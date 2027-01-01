@@ -1,7 +1,10 @@
+#include "bssystem/bsfixedstring.h"
 #include "shared/tesforms/character/bgsbasealias.h"
 #include "shared/tesforms/character/bgslocalias.h"
 #include "shared/tesforms/character/tesquest.h"
 #include "shared/tesforms/world/bgslocation.h"
+
+BSFixedString BGSLocAlias::Type("Loc");
 
 BGSBaseAlias *BGSLocAlias::GetLinkedAlias() const {
     TESQuest *pExternalQuest2 = QExternalQuest();

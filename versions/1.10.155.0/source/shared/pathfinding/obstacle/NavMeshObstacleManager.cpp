@@ -1,7 +1,9 @@
 #include "bscore/bsassert.h"
 #include "bscore/bsautolock.h"
 #include "bscore/bscoretypes.h"
+#include "bscore/bscriticalsection.h"
 #include "bscore/bsreadwritelock.h"
+#include "bscore/bsspinlock.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
 #include "bscore/memorycontexttracker.h"
@@ -18,6 +20,11 @@
 #include "shared/pathfinding/obstacle/navmeshobstaclemanager.local.h"
 #include "shared/pathfinding/obstacle/navmeshobstacletask.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
+#ifdef BETAVERSION
+#include "gamebryo/corelibs/nimain/bsdynamictrishape.h"
+#include "gamebryo/corelibs/nimain/niavobject.h"
+#include "gamebryo/corelibs/nimain/ninode.h"
+#endif
 
 namespace { extern BSReadWriteLock UpdateLock; }
 #undef BS_FILE
@@ -32,6 +39,10 @@ namespace {
 
 SettingT<INISettingCollection> fObstacleManagerMinHeightS("fObstacleManagerMinHeight:Pathfinding", 48.0f);
 SettingT<INISettingCollection> fObstacleManagerMinWidthS("fObstacleManagerMinWidth:Pathfinding", 16.0f);
+BSReadWriteLock UpdateLock;
+BSCriticalSection LostCollisionSetLock;
+BSSpinLock AddObstaclesLock;
+BSSpinLock RemoveObstaclesLock;
 
 }  // namespace
 
@@ -65,6 +76,15 @@ bool NavMeshObstacleManager::DeleteCurrentTasks() {
 }
 
 void NavMeshObstacleManager::CheckObstaclesMotion() {}
+
+#ifdef BETAVERSION
+void NavMeshObstacleManager::RemoveBoundingBox3DNode(const NiPointer<BSNavmeshObstacleData> &aBox) {
+    if (spObstacleRootNode && aBox->sp3DNode) {
+        spObstacleRootNode->DetachChild(aBox->sp3DNode);
+        aBox->sp3DNode = 0;
+    }
+}
+#endif
 
 namespace {
 

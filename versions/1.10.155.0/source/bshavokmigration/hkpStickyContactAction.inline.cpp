@@ -2,6 +2,8 @@
 // Once the code there uses them itself, their lines can go.
 #ifdef BETAVERSION
 class __declspec(dllexport) hkpContactListener;
+class __declspec(dllexport) hkpEntityActivationListener;
+class __declspec(dllexport) hkpCollisionEvent;
 #endif
 
 #ifdef BETAVERSION

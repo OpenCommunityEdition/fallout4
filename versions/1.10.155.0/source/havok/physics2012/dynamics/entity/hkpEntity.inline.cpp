@@ -1,6 +1,8 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hkpEntity.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) hkpMaterial;
+class __declspec(dllexport) hkpCollidable;
+class __declspec(dllexport) hkpLinkedCollidable;
 class __declspec(dllexport) hkpBoxMotion;
 class __declspec(dllexport) hkpEntity;
 class __declspec(dllexport) hkpFixedRigidMotion;
@@ -26,9 +28,17 @@ class __declspec(dllexport) hkpWorldObject;
 #include "havok/source/common/base/types/hkrefptr.h"
 #include "havok/source/common/base/types/properties/hksimpleproperty.h"
 
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
+
 template void hkCheckDeterminismUtil::checkMt<unsigned short>(int, unsigned short const &);
 template void hkArrayUtil::construct<hkpConstraintInstance *>(hkpConstraintInstance **, int, hkTrait::TraitBool<1>);
 template void hkArrayUtil::destruct<hkpConstraintInstance *>(hkpConstraintInstance **, int, hkTrait::TraitBool<1>);
+
 
 
 
@@ -70,6 +80,12 @@ template void hkArray<hkpConstraintInstance *, hkContainerHeapAllocator>::clearA
 
 template void hkArray<hkSimpleProperty, hkContainerHeapAllocator>::clearAndDeallocate();
 template int hkArrayBase<hkpConstraintInstance *>::getCapacity() const;
+
+
+
+
+
+
 
 
 

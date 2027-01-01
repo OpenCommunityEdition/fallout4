@@ -89,29 +89,6 @@ extern "C" void SlowTimeEffect_dtor(SlowTimeEffect_140c830f0* self)
 }
 }   // namespace f4m_140c830f0
 
-// @f4 0x140c83160
-// SlowTimeEffect::EvaluateConditions   slowtimeeffect.cpp:169
-namespace f4m_140c83170 {
-// Base-class handler forwarded to when this override is inactive.
-void ActiveEffect_EvaluateConditions(void* self);
-
-// State used by this override: an activity byte and a cached value.
-struct SlowTimeEffectData {
-    unsigned char pad00[0x88];
-    unsigned int value;
-    unsigned char pad8C[0x30];
-    unsigned char active;
-};
-
-void SlowTimeEffect_EvaluateConditions(SlowTimeEffectData* self) {
-    if (self->active) {
-        self->value = 0;
-        return;
-    }
-    ActiveEffect_EvaluateConditions(self);
-}
-}   // namespace f4m_140c83170
-
 // @f4 0x140c83180
 // SlowTimeEffect::Update   slowtimeeffect.cpp:144
 namespace f4m_140c83190 {
@@ -443,39 +420,6 @@ void* ScalarDeletingDestructor(SlowTimeEffect* object, unsigned int flags)
 }
 }   // namespace f4m_140c83890
 
-// @f4 0x140c83910
-// `anonymous namespace'::TargetIsPlayer   slowtimeeffect.cpp:38
-namespace f4m_140c83920 {
-struct Object;
-
-struct Object
-{
-	unsigned __int64 u0;
-};
-
-extern unsigned __int64 TESObjectREFR_pPlayerRefr;
-unsigned __int64 MagicTarget_GetTargetAsActor(unsigned __int64);
-
-unsigned char TargetIsPlayer_f(Object* apThis)
-{
-	unsigned __int64 v0 = apThis->u0;
-	if (v0)
-	{
-	unsigned __int64 r0 = MagicTarget_GetTargetAsActor(v0);
-	if (r0)
-	{
-	unsigned __int64 r1 = MagicTarget_GetTargetAsActor(apThis->u0);
-	unsigned __int64 v1 = r1;
-	if (v1 == TESObjectREFR_pPlayerRefr)
-	{
-	return 1;
-	}
-	}
-	}
-	return 0;
-}
-}   // namespace f4m_140c83920
-
 // @f4 0x142a98500
 // `dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity''   bsresourceentrydb.h:534
 namespace f4m_142a98510 {
@@ -497,19 +441,3 @@ void init_Identity()
     Render_Matrix3x4_Identity.entry[2][2] = 1.0f;
 }
 }   // namespace f4m_142a98510
-
-// @f4 0x142a98650
-// `anonymous namespace'::`dynamic initializer for 'slowtimeRegistrar''   slowtimeeffect.cpp:55
-namespace f4m_142a98660 {
-extern unsigned char DAT_145a6adf0[];
-
-void ActiveEffectFactory_AutoAERegistrar_ctor(void*, uint32_t, void (*)(), void (*)(), void (*)());
-void SlowTimeEffect_Instantiate();
-void TimeNotAlreadySlowed();
-void TargetIsPlayer_f();
-
-void init_slowtimeRegistrar()
-{
-    ActiveEffectFactory_AutoAERegistrar_ctor(DAT_145a6adf0, 37, SlowTimeEffect_Instantiate, TimeNotAlreadySlowed, TargetIsPlayer_f);
-}
-}   // namespace f4m_142a98660

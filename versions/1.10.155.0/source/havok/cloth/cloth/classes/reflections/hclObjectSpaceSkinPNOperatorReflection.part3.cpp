@@ -99,31 +99,6 @@ hclObjectSpaceSkinPNOperator::hclObjectSpaceSkinPNOperator()
 }
 }   // namespace f4m_141dfea00
 
-// @f4 0x142b0d130
-// `dynamic initializer for 'hclObjectSpaceSkinPNOperatorClass''   hclobjectspaceskinpnoperatorreflection.cpp:62
-namespace f4m_142b0d140 {
-class hkClass;
-class hkClassEnum;
-class hkClassMember;
-class hkCustomAttributes;
-struct hkClassInterface;
-
-extern hkClass hclObjectSpaceSkinPNOperatorClass_f;
-extern const hkClass hclObjectSpaceSkinOperatorClass;
-extern const hkClassMember hclObjectSpaceSkinPNOperatorClass_Members[];
-
-hkClass* hkClass_ctor(hkClass* type, const char* name, const hkClass* parent, int32_t objectSize,
-    const hkClassInterface* interfaces, int32_t interfaceCount, const hkClassEnum* enums, int32_t enumCount,
-    const hkClassMember* members, int32_t memberCount, const void* defaults,
-    const hkCustomAttributes* attributes, uint32_t flags, int32_t version);
-
-void init_hclObjectSpaceSkinPNOperatorClass()
-{
-    hkClass_ctor(&hclObjectSpaceSkinPNOperatorClass_f, "hclObjectSpaceSkinPNOperator", &hclObjectSpaceSkinOperatorClass, 0xc0,
-        0, 0, 0, 0, hclObjectSpaceSkinPNOperatorClass_Members, 2, 0, 0, 0, 1);
-}
-}   // namespace f4m_142b0d140
-
 // @f4 0x142b0d1a0
 // `dynamic initializer for 'hclObjectSpaceSkinPNOperatorTypeInfo''   hclobjectspaceskinpnoperatorreflection.cpp:104
 namespace f4m_142b0d1b0 {

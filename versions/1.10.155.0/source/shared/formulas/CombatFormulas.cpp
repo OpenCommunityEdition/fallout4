@@ -215,6 +215,7 @@ SettingT<GameSettingCollection> fCombatDialogueBlockDistanceMult("fCombatDialogu
 SettingT<GameSettingCollection> fCombatDialogueTauntDistanceMult("fCombatDialogueTauntDistanceMult", 0.75f);
 SettingT<GameSettingCollection> fCombatDialogueAllyKilledDistanceMult("fCombatDialogueAllyKilledDistanceMult", 0.75f);
 SettingT<GameSettingCollection> fCombatDialogueStandardDistanceMult("fCombatDialogueStandardDistanceMult", 1.0f);
+BGSDefaultObject FailSafeCameraPath_DO("FailSafeCameraPath_DO", 100, "Dialogue CameraPath to use if all else fails");
 SettingT<GameSettingCollection> fCombatMusicUpdateTime("fCombatMusicUpdateTime", 1.0f);
 SettingT<GameSettingCollection> fCombatMusicStopTime("fCombatMusicStopTime", 5.0f);
 SettingT<GameSettingCollection> fCombatMusicNearCombatInnerRadius("fCombatMusicNearCombatInnerRadius", 2500.0f);
@@ -290,6 +291,7 @@ SettingT<GameSettingCollection> fVATSCameraCutAwayDistance("fVATSCameraCutAwayDi
 SettingT<GameSettingCollection> fVATSPlayerDamageMult("fVATSPlayerDamageMult", 0.1f);
 SettingT<GameSettingCollection> fVATSPlayerMenuDamageMult("fVATSPlayerMenuDamageMult", 1.0f);
 SettingT<GameSettingCollection> fVATSMeleeReachMult("fVATSMeleeReachMult", 2.0f);
+BGSDefaultObject VATSStrangerChance("VATSStrangerChance", 11, "Global variable for odds of Mysterious Stranger");
 SettingT<GameSettingCollection> fVATSStrangerDistance("fVATSStrangerDistance", 256.0f);
 SettingT<GameSettingCollection> fVATSStrangerMaxDistance("fVATSStrangerMaxDistance", 1000.0f);
 SettingT<GameSettingCollection> iVATSStrangerMaxHP("iVATSStrangerMaxHP", 50);
@@ -693,6 +695,21 @@ SettingT<GameSettingCollection> iPlayerCoverPeekIntervalCount("iPlayerCoverPeekI
 SettingT<GameSettingCollection> iPlayerCoverPeekOverIntervalCount("iPlayerCoverPeekOverIntervalCount", 2);
 SettingT<GameSettingCollection> fPlayerCoverPeekMaxMovementDistance("fPlayerCoverPeekMaxMovementDistance", 16.0f);
 SettingT<GameSettingCollection> fPlayerCoverMoveHeightCheck("fPlayerCoverMoveHeightCheck", 32.0f);
+BGSDefaultObject PlayerCoverSoundWeaponAIn("PlayerCoverSoundWeaponAIn", 132, "Sound played when entering cover with Weapon A");
+BGSDefaultObject PlayerCoverSoundWeaponAOut("PlayerCoverSoundWeaponAOut", 132, "Sound played when exiting cover with Weapon A");
+
+BGSDefaultObject PlayerCoverSoundWeaponDefaultIn("PlayerCoverSoundWeaponDefaultIn", 132,
+    "Sound played when entering cover with default weapon");
+
+BGSDefaultObject PlayerCoverSoundWeaponDefaultOut("PlayerCoverSoundWeaponDefaultOut", 132,
+    "Sound played when exiting cover with default weapon");
+
+BGSDefaultObject PlayerCoverSoundWeaponAKeyword("PlayerCoverSoundWeaponAKeyword", 4,
+    "Keyword used to identify weapons that play cover sounds");
+
+BGSDefaultObject PlayerGrenadeMineArmedSound_DO("PlayerGrenadeMineArmedSound_DO", 132,
+    "Sound played when the player's grenade/mine is armed and ready to throw");
+
 SettingT<GameSettingCollection> fPlayerDialogueGunDownAimConeAngle("fPlayerDialogueGunDownAimConeAngle", 90.0f);
 SettingT<GameSettingCollection> fPlayerDialogueGunDownDistance("fPlayerDialogueGunDownDistance", 192.0f);
 SettingT<GameSettingCollection> iPartialCrippleAV("iPartialCrippleAV", 30);
@@ -716,6 +733,60 @@ SettingT<GameSettingCollection> fDispMeleeRoFHitsPerFile("fDispMeleeRoFHitsPerFi
 SettingT<GameSettingCollection> fDispRoFShotsPerFile("fDispRoFShotsPerFile", 20.0f);
 SettingT<GameSettingCollection> fDispRoFMult("fDispRoFMult", 10.0f);
 SettingT<GameSettingCollection> fDispRoFMaxShotsPerSecond("fDispRoFMaxShotsPerSecond", 10.0f);
+BGSDefaultObject AttackInjuredRight("AttackInjuredRight", 4, "Keyword applied to indicate actor's right attack condition has been injured");
+BGSDefaultObject AttackInjuredLeft("AttackInjuredLeft", 4, "Keyword applied to indicate actor's left attack condition has been injured");
+BGSDefaultObject AttackInjuredAlt1("AttackInjuredAlt1", 4, "Keyword applied to indicate actor's Alt1 attack condition has been injured");
+BGSDefaultObject AttackInjuredAlt2("AttackInjuredAlt2", 4, "Keyword applied to indicate actor's Alt2 attack condition has been injured");
+
+BGSDefaultObject MobilityInjuredRight("MobilityInjuredRight", 4,
+    "Keyword applied to indicate actor's right mobility condition has been injured");
+
+BGSDefaultObject MobilityInjuredLeft("MobilityInjuredLeft", 4,
+    "Keyword applied to indicate actor's left mobility condition has been injured");
+
+BGSDefaultObject ActionLegsCritical("ActionLegsCritical_DO", 6, "Action performed when an actor's legs hit critical condition");
+BGSDefaultObject ActionLegsHeal("ActionLegsHeal_DO", 6, "Action performed when an actor's legs recover from critical condition");
+BGSDefaultObject StumbleStartAction("ActionStumbleStart_DO", 6, "Action sent when the actor should attempt to stumble after being hit.");
+BGSDefaultObject ActionAttackMissed("ActionAttackMissed_DO", 6, "Action sent when the actor performs an attack, but misses");
+
+BGSDefaultObject DeathclawAOEAttackExplosion("DeathclawAOEAttackExplosion_DO", 90,
+    "Explosion effect used by the deathclaw's area-of-effect attack");
+
+BGSDefaultObject SubsegmentDefaultExplosion("SubsegmentDefaultExplosion_DO", 90,
+    "Default explosion effect used when we remove a subsegment based on limb damage.");
+
+BGSDefaultObject ActorPreventSubsegmentDamage_DO("ActorPreventSubsegmentDamage_DO", 4,
+    "Actors with this keyword will not take subsegment damage.");
+
+BGSDefaultObject ActorAllowSubsegmentDamage_DO("ActorAllowSubsegmentDamage_DO", 4,
+    "Actors with this keyword will take subsegment damage even if they are the player's teammate.");
+
+BGSDefaultObject KeywordCanBeThrownDO_SC("KeywordCanBeThrown_DO", 4,
+    "Keyword used to denote movable statics that can be thrown by an actor using the 'charging' combat style.");
+
+BGSDefaultObject OneHandBlockEquipSlot("OneHandBlockEquipSlot_DO", 124, "Equip slot used for blocking with one-handed weapons");
+
+BGSDefaultObject IgnoreExplosionKnockdownAV_DO("IgnoreExplosionKnockdownAV_DO", 98,
+    "if not zero for an actor, the actor will never be knocked down by explosions");
+
+BGSDefaultObject FatManExplosionsFormList_DO("FatManExplosionsFormList_DO", 94,
+    "The list of explosions which can spawn from a fatman shell.");
+
+BGSDefaultObject KeywordDisableTunneling_DO("KeywordDisableTunneling_DO", 4, "Keyword used to disable tunneling for an actor");
+
+BGSDefaultObject KeywordCanUnarmedBlock_DO("KeywordCanUnarmedBlock_DO", 4,
+    "Keyword to indicate an unarmed weapon can be used for blocking");
+
+BGSDefaultObject KeywordTeammateDontUseAmmo_DO("KeywordTeammateDontUseAmmo_DO", 4, "Keyword to indicate a teammate who shouldn't use ammo");
+
+BGSDefaultObject KeywordCannotUsePowerArmor_DO("KeywordCannotUsePowerArmor_DO", 4,
+    "Keyword for preventing an actor from being able to use power armor");
+
+BGSDefaultObject IgnoreWeapAccBonusInUI("IgnoreWeapAccBonusInUI", 4,
+    "If a weapon has this keyword, its accuracy bonus is ignored in the UI.  (Still used in combat accuracy formulas.)");
+
+BGSDefaultObject CombatGunButtImageSpaceModifier_DO("CombatGunButtImageSpaceModifier_DO", 93,
+    "Imagespace modifier applied when a gun butt attack is used.");
 
 float CombatFormulas::ChooseMeleeWeapon(float afValue, int aiValue, bool abValue) {
     if (abValue)

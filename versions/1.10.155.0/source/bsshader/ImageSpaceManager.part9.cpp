@@ -5,30 +5,6 @@
 #include <stdint.h>
 #include <xmmintrin.h>
 
-// @f4 0x142801980
-// ImageSpaceLUTData::`scalar deleting destructor'
-namespace f4m_142801990 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void ImageSpaceLUTData_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
-void* ImageSpaceLUTData_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    ImageSpaceLUTData_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_142801990
-
 // @f4 0x142801cc0
 // BSImagespaceShaderCopy::CopyRenderTarget   bsimagespaceshadercopy.h:74
 namespace f4m_142801cd0 {

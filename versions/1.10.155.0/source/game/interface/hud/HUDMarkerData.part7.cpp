@@ -452,32 +452,6 @@ void init_MaxKeyValue_5()
 }
 }   // namespace f4m_142a7a700
 
-// @f4 0x142a7a700
-// `dynamic initializer for 'HUDMarkerData::fMarkerFullAlphaDistanceSqr''   hudmarkerdata.cpp:143
-namespace f4m_142a7a710 {
-extern int32_t DAT_143730340;
-extern float HUDMarkerData_fMarkerFullAlphaDistanceSqr;
-
-// Stores the square of the setting at 0x143730340 as a float in 0x145a61484.
-void init_fMarkerFullAlphaDistanceSqr()
-{
-    HUDMarkerData_fMarkerFullAlphaDistanceSqr = static_cast<float>(DAT_143730340 * DAT_143730340);
-}
-}   // namespace f4m_142a7a710
-
-// @f4 0x142a7a720
-// `dynamic initializer for 'HUDMarkerData::fMarkerRevealDistSqr''   hudmarkerdata.cpp:142
-namespace f4m_142a7a730 {
-extern int32_t DAT_143730358;
-extern float HUDMarkerData_fMarkerRevealDistSqr;
-
-// Stores the square of the setting at 0x143730358 as a float in 0x145a61480.
-void init_fMarkerRevealDistSqr()
-{
-    HUDMarkerData_fMarkerRevealDistSqr = static_cast<float>(DAT_143730358 * DAT_143730358);
-}
-}   // namespace f4m_142a7a730
-
 // @f4 0x142bc8d90
 // `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''
 namespace f4m_142bc8da0 {

@@ -1,3 +1,9 @@
+#include <ctype.h>
+#include <float.h>
+#include <math.h>
+#include <stdlib.h>
+#include <string.h>
+#include <time.h>
 #include "bssystem/bsfixedstring.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "shared/ai/actorvalue.h"
@@ -51,6 +57,21 @@ bool HitReactionData::operator==(const HitReactionData &arData) const {
 }
 
 }  // namespace BGSBodyPartDefs
+
+bool BGSBodyPartDefs::HitReactionData::operator!=(const BGSBodyPartDefs::HitReactionData &arData) const {
+    return !(*this == arData);
+}
+
+BGSBodyPart::BGSBodyPart() {
+    memset(&Data, 0, 168);
+    Data.Initialize();
+    ExplosionSpecialDebris.InitializeDataComponent();
+    pBloodImpactMaterial = 0;
+    pOnCrippleBloodImpactMaterial = 0;
+    pDismemberBlood = 0;
+    pMeatCapTextureSet = 0;
+    pMeatCollarTextureSet = 0;
+}
 
 BGSBodyPart::~BGSBodyPart() {
     ExplosionSpecialDebris.ClearDataComponent();

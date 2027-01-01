@@ -114,31 +114,3 @@ void* TESRegionDataMap_Copy(void* source)
     return memory;
 }
 }   // namespace f4m_14028e7d0
-
-// @f4 0x1429bf6d0
-// `anonymous namespace'::`dynamic initializer for 'strDefaultRegionName''   tesregiondatamap.cpp:20
-namespace f4m_1429bf6e0 {
-class BSFixedString;
-
-extern BSFixedString strDefaultRegionName_f;
-extern void BSFixedString_ctor(BSFixedString* value, const char* text);
-extern void destroy_strDefaultRegionName();
-extern int atexit_f(void (*cleanup)());
-
-void init_strDefaultRegionName()
-{
-    BSFixedString_ctor(&strDefaultRegionName_f, "Default Region Name");
-    atexit_f(destroy_strDefaultRegionName);
-}
-}   // namespace f4m_1429bf6e0
-
-// @f4 0x142b61d30
-// `anonymous namespace'::`dynamic atexit destructor for 'strDefaultRegionName''
-namespace f4m_142b61d40 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char strDefaultRegionName_f;
-void BSFixedString_dtor(void *object);
-
-void destroy_strDefaultRegionName() { BSFixedString_dtor(&strDefaultRegionName_f); }
-}   // namespace f4m_142b61d40

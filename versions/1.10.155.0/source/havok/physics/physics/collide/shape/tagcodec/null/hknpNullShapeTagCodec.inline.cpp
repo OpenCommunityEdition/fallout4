@@ -1,7 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hknpNullShapeTagCodec.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
-class __declspec(dllexport) hknpNullShapeTagCodec;
 class __declspec(dllexport) hknpShapeTagCodec;
+class __declspec(dllexport) hknpNullShapeTagCodec;
 
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/physics/physics/collide/shape/tagcodec/hknpshapetagcodec.h"

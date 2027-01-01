@@ -52,19 +52,6 @@ void* BSOcclusionPlane_CreateClone(BSOcclusionPlane* self, void* arg)
 }
 }   // namespace f4m_141cc9a10
 
-// @f4 0x141cc9f90
-// BSOcclusionPlane::GetVertices   bsocclusionplane.cpp:151
-namespace f4m_141cc9fa0 {
-extern "C" void BSOcclusionPlane_UpdateVertices(void* self);
-extern "C" void* imp_memcpy_s;
-
-extern "C" int BSOcclusionPlane_GetVertices(void* self, void* dest)
-{
-    BSOcclusionPlane_UpdateVertices(self);
-    return reinterpret_cast<int(__cdecl*)(void*, size_t, const void*, size_t)>(imp_memcpy_s)(dest, 0x30, reinterpret_cast<uint8_t*>(self) + 0xD8, 0x30);
-}
-}   // namespace f4m_141cc9fa0
-
 // @f4 0x141cc9fd0
 // BSOcclusionPlane::GetAdjustedVertices   bsocclusionplane.cpp:165
 namespace f4m_141cc9fe0 {
@@ -176,90 +163,6 @@ void BSOcclusionPlane::UpdateFrustum(const NiPoint3& eye)
     if (disabledPlanes[3] == true) frustum.DisablePlane(NiFrustumPlanes::Bottom);
 }
 }   // namespace f4m_141cca0f0
-
-// @f4 0x141cca3a0
-// BSOcclusionPlane::GetFrustumPlanes   bsocclusionplane.cpp:241
-namespace f4m_141cca3b0 {
-uint64_t BSOcclusionPlane_UpdateFrustumPlanes();
-
-uint32_t BSOcclusionPlane_GetFrustumPlanes(uint64_t arg1, uint64_t arg2, uint64_t arg3)
-{
-    BSOcclusionPlane_UpdateFrustumPlanes();
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arg1 + 0x68);
-    *reinterpret_cast<uint32_t*>(arg3) = value2;
-    const uint32_t value4 = *reinterpret_cast<const uint32_t*>(arg1 + 0x6c);
-    *reinterpret_cast<uint32_t*>(arg3 + 0x4) = value4;
-    const uint32_t value6 = *reinterpret_cast<const uint32_t*>(arg1 + 0x70);
-    *reinterpret_cast<uint32_t*>(arg3 + 0x8) = value6;
-    const uint32_t value8 = *reinterpret_cast<const uint32_t*>(arg1 + 0x74);
-    *reinterpret_cast<uint32_t*>(arg3 + 0xc) = value8;
-    const uint32_t value10 = *reinterpret_cast<const uint32_t*>(arg1 + 0x78);
-    *reinterpret_cast<uint32_t*>(arg3 + 0x10) = value10;
-    const uint32_t value12 = *reinterpret_cast<const uint32_t*>(arg1 + 0x7c);
-    *reinterpret_cast<uint32_t*>(arg3 + 0x14) = value12;
-    const uint32_t value14 = *reinterpret_cast<const uint32_t*>(arg1 + 0x80);
-    *reinterpret_cast<uint32_t*>(arg3 + 0x18) = value14;
-    const uint32_t value16 = *reinterpret_cast<const uint32_t*>(arg1 + 0x84);
-    *reinterpret_cast<uint32_t*>(arg3 + 0x1c) = value16;
-    const uint32_t value18 = *reinterpret_cast<const uint32_t*>(arg1 + 0x88);
-    *reinterpret_cast<uint32_t*>(arg3 + 0x20) = value18;
-    const uint32_t value20 = *reinterpret_cast<const uint32_t*>(arg1 + 0x8c);
-    *reinterpret_cast<uint32_t*>(arg3 + 0x24) = value20;
-    const uint32_t value22 = *reinterpret_cast<const uint32_t*>(arg1 + 0x90);
-    *reinterpret_cast<uint32_t*>(arg3 + 0x28) = value22;
-    const uint32_t value24 = *reinterpret_cast<const uint32_t*>(arg1 + 0x94);
-    *reinterpret_cast<uint32_t*>(arg3 + 0x2c) = value24;
-    const uint32_t value26 = *reinterpret_cast<const uint32_t*>(arg1 + 0x98);
-    *reinterpret_cast<uint32_t*>(arg3 + 0x30) = value26;
-    const uint32_t value28 = *reinterpret_cast<const uint32_t*>(arg1 + 0x9c);
-    *reinterpret_cast<uint32_t*>(arg3 + 0x34) = value28;
-    const uint32_t value30 = *reinterpret_cast<const uint32_t*>(arg1 + 0xa0);
-    *reinterpret_cast<uint32_t*>(arg3 + 0x38) = value30;
-    const uint32_t value32 = *reinterpret_cast<const uint32_t*>(arg1 + 0xa4);
-    *reinterpret_cast<uint32_t*>(arg3 + 0x3c) = value32;
-    const uint32_t value34 = *reinterpret_cast<const uint32_t*>(arg1 + 0xa8);
-    *reinterpret_cast<uint32_t*>(arg3 + 0x40) = value34;
-    const uint32_t value36 = *reinterpret_cast<const uint32_t*>(arg1 + 0xac);
-    *reinterpret_cast<uint32_t*>(arg3 + 0x44) = value36;
-    const uint32_t value38 = *reinterpret_cast<const uint32_t*>(arg1 + 0xb0);
-    *reinterpret_cast<uint32_t*>(arg3 + 0x48) = value38;
-    const uint32_t value40 = *reinterpret_cast<const uint32_t*>(arg1 + 0xb4);
-    *reinterpret_cast<uint32_t*>(arg3 + 0x4c) = value40;
-    const uint32_t value42 = *reinterpret_cast<const uint32_t*>(arg1 + 0xb8);
-    *reinterpret_cast<uint32_t*>(arg3 + 0x50) = value42;
-    const uint32_t value44 = *reinterpret_cast<const uint32_t*>(arg1 + 0xbc);
-    *reinterpret_cast<uint32_t*>(arg3 + 0x54) = value44;
-    const uint32_t value46 = *reinterpret_cast<const uint32_t*>(arg1 + 0xc0);
-    *reinterpret_cast<uint32_t*>(arg3 + 0x58) = value46;
-    const uint32_t value48 = *reinterpret_cast<const uint32_t*>(arg1 + 0xc4);
-    *reinterpret_cast<uint32_t*>(arg3 + 0x5c) = value48;
-    const uint32_t value50 = *reinterpret_cast<const uint32_t*>(arg1 + 0xc8);
-    *reinterpret_cast<uint32_t*>(arg3 + 0x60) = value50;
-    const uint32_t value52 = *reinterpret_cast<const uint32_t*>(arg1 + 0xcc);
-    *reinterpret_cast<uint32_t*>(arg3 + 0x64) = value52;
-    const uint32_t value54 = *reinterpret_cast<const uint32_t*>(arg1 + 0xd0);
-    *reinterpret_cast<uint32_t*>(arg3 + 0x68) = value54;
-    const uint32_t value56 = *reinterpret_cast<const uint32_t*>(arg1 + 0xd4);
-    *reinterpret_cast<uint32_t*>(arg3 + 0x6c) = value56;
-    return value56;
-}
-}   // namespace f4m_141cca3b0
-
-// @f4 0x141cca5f0
-// BSOcclusionPlane::WithinAdjustedFrustum   bsocclusionplane.cpp:303
-namespace f4m_141cca600 {
-extern char BSOcclusionShape_kAdjustedViewPlanes[];
-extern void BSOcclusionPlane_GetAdjustedVertices(void* object, char* key, void* source);
-extern void BSOcclusionShape_TestQuadVisible(void* table, char* key, void* entry);
-
-// src: reasoned name (builds a key from the source, then registers the object's entry at +0x108 under it)
-void BSOcclusionPlane_WithinAdjustedFrustum(char* object, void* source)
-{
-    char key[0x30];
-    BSOcclusionPlane_GetAdjustedVertices(object, key, source);
-    BSOcclusionShape_TestQuadVisible(BSOcclusionShape_kAdjustedViewPlanes, key, object + 0x108);
-}
-}   // namespace f4m_141cca600
 
 // @f4 0x141cca630
 // BSOcclusionPlane::WithinFrustumFullTest   bsocclusionplane.cpp:321

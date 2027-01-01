@@ -118,81 +118,6 @@ uint32_t NiPSysMeshEmitter_CopyMembers(uint64_t arg1, uint64_t arg2)
 }
 }   // namespace f4m_141c589e0
 
-// @f4 0x141c58bd0
-// NiPSysMeshEmitter::SaveBinary   nipsysmeshemitter.cpp:684
-namespace f4m_141c58be0 {
-class NiBinaryStream {
-public:
-    virtual void v00();
-    virtual void v01();
-    virtual void v02();
-    virtual void v03();
-    virtual void v04();
-    virtual void v05();
-    virtual uint64_t Write(const void* buffer, uint32_t size);
-
-    uint64_t position;
-};
-
-class NiObject;
-
-class NiStream {
-public:
-    virtual void v00();
-    virtual void v01();
-    virtual void v02();
-    virtual void v03();
-    virtual void v04();
-    virtual void v05();
-    virtual void v06();
-    virtual void v07();
-    virtual void v08();
-    virtual void v09();
-    virtual void v0a();
-    virtual void SaveLinkID(NiObject* object);
-
-    uint8_t unk08[0x3a0 - 8];
-    NiBinaryStream* output;
-};
-
-__forceinline void WriteValue(NiStream* stream, const void* value) {
-    NiBinaryStream* output = stream->output;
-    output->position += output->Write(value, 4);
-}
-
-struct NiBoundData {
-    void NiPoint3_SaveBinary(NiStream* stream);
-};
-
-struct NiSkinPartitionHolder {
-    void NiPSysEmitter_SaveBinary(NiStream* stream);
-    void NiPSysMeshEmitter_SaveBinary(NiStream* stream);
-
-    uint8_t unk00[0xb8];
-    NiObject** objects;
-    uint8_t unkc0[2];
-    uint16_t objectCount;
-    uint8_t unkc4[0x1c];
-    uint32_t first;
-    uint32_t second;
-    uint8_t unke8[8];
-    NiBoundData bound;
-};
-
-// Saves the holder to the stream.
-void NiSkinPartitionHolder::NiPSysMeshEmitter_SaveBinary(NiStream* stream) {
-    NiPSysEmitter_SaveBinary(stream);
-    uint32_t count = objectCount;
-    WriteValue(stream, &count);
-    for (uint32_t i = 0; i < count; ++i) {
-        stream->SaveLinkID(objects[i]);
-    }
-    WriteValue(stream, &first);
-    WriteValue(stream, &second);
-    bound.NiPoint3_SaveBinary(stream);
-}
-}   // namespace f4m_141c58be0
-
 // @f4 0x141c590a0
 // NiPSysMeshEmitter::AddGeometryEmitter   nipsysmeshemitter.cpp:565
 namespace f4m_141c590b0 {
@@ -637,30 +562,6 @@ void NiPSysMeshEmitter::RecomputeCDFs()
     }
 }
 }   // namespace f4m_141c5a0e0
-
-// @f4 0x141c5b830
-// NiPSysMeshEmitter::`scalar deleting destructor'
-namespace f4m_141c5b840 {
-extern int DAT_1438cce00;      // memory manager init state
-extern uint8_t DAT_1438cc980[]; // memory manager
-
-void NiPSysMeshEmitter_dtor(void* object);
-void MemoryManager_UpdateInitState(void* manager, int* initState);
-void MemoryManager_Deallocate(void* manager, void* block, bool aligned);
-
-// Scalar deleting destructor: destroys the object and frees it through the game heap when asked.
-void* NiPSysMeshEmitter_scalar_deleting_destructor(void* object, uint32_t flags)
-{
-    NiPSysMeshEmitter_dtor(object);
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, object, true);
-    }
-    return object;
-}
-}   // namespace f4m_141c5b840
 
 // @f4 0x142af23f0
 // `dynamic initializer for 'NiPSysMeshEmitter::ms_RTTI''   nipsysmeshemitter.cpp:33

@@ -227,27 +227,6 @@ int BSGameDataSystemUtility_IsCCFile(__int64 filename)
 }
 }   // namespace f4m_14292baa0
 
-// @f4 0x14292bb50
-// BSGameDataSystemUtility::IsDLCMasterFile   bsgamedatasystemutility.cpp:242
-namespace f4m_14292bb60 {
-extern "C" const char* DAT_1438cbee0[7];
-
-bool BSGameDataSystemUtility_IsDLCMasterFile(const char* name) {    int found = -1;
-    uint32_t i = 0;
-    do {
-        if (i >= 7) {
-            break;
-        }
-        const char* entry = DAT_1438cbee0[i];
-        if (_stricmp(entry, name) == 0) {
-            found = i;
-        }
-        ++i;
-    } while (found == -1);
-    return found != -1;
-}
-}   // namespace f4m_14292bb60
-
 // @f4 0x14292bc10
 // BSGameDataSystemUtility::ShouldRegisterArchive   bsgamedatasystemutility.cpp:274
 namespace f4m_14292bc20 {
@@ -293,110 +272,6 @@ uint8_t BSGameDataSystemUtility_ShouldRegisterArchive(char *argument1)
 
 }
 }   // namespace f4m_14292bc20
-
-// @f4 0x14292bcc0
-// BSGameDataSystemUtility::GetDLCTitleForDLCMasterFile   bsgamedatasystemutility.cpp:266
-namespace f4m_14292bcd0 {
-extern const char* const DAT_1438cbee0[7];
-extern const char* const DAT_1438cbf18[7];
-
-const char* BSGameDataSystemUtility_GetDLCTitleForDLCMasterFile(const char* name)
-{
-    uint32_t found = 0xffffffff;
-    uint32_t i = 0;
-    do
-    {
-        if (i >= 7)
-            break;
-        if (_stricmp(DAT_1438cbee0[i], name) == 0)
-            found = i;
-        ++i;
-    } while (found == 0xffffffff);
-    if (found < 7)
-        return DAT_1438cbf18[found];
-    return 0;
-}
-}   // namespace f4m_14292bcd0
-
-// @f4 0x14292bd40
-// BSGameDataSystemUtility::BSGameDataSystemUtility   bsgamedatasystemutility.cpp:68
-namespace f4m_14292bd50 {
-// src: PC_PDB_2019 0x14292bd50
-// BSSystemUtilities/BSGameDataSystemUtility.cpp
-
-// BSTArrayHeapAllocator::BSTArrayHeapAllocator and BSTArrayBase::BSTArrayBase (not declared in BSTArray.h yet; see there)
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* pAllocator);
-void BSTArrayBase_ctor(BSTArrayBase* pBase);
-
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    // The real constructor runs both base constructors; they are called by placeholder (see BSTArray.h).
-    // __assume stands in for base-subobject construction, which never null-checks this.
-    BSTArray()
-    {
-        __assume(this != 0);
-        BSTArrayHeapAllocator_ctor(this);
-        BSTArrayBase_ctor(this);
-    }
-};
-
-class BSFixedString;
-
-namespace BSResource
-{
-    class LooseFileLocation;
-}
-
-class BSGameDataSystemUtility
-{
-public:
-    enum GAMEDATA_STATUS
-    {
-        GAMEDATA_STATUS_NONE = 0
-    };
-
-protected:
-    BSGameDataSystemUtility();
-    virtual ~BSGameDataSystemUtility();
-
-    bool bBootCheck;
-    bool bIsActive;
-    bool bNewGameData;
-    volatile GAMEDATA_STATUS eGameDataStatus_;
-    char cGameDataDir[1055];
-    unsigned int _TotalModSpaceKB;
-    unsigned int uiErrNeedSizeKB;
-    const char** pcCacheDrivePartitionPrefixesA;
-    unsigned int uiNumCacheDrivePartitions;
-    unsigned int uiAppType;
-    unsigned int uiAttributes;
-    char cModsStagingDirectory[260];
-    char cTempDownloadDirectory[260];
-    BSTArray<BSFixedString, BSTArrayHeapAllocator> PatchFiles;
-    bool bPatchBoot;
-    bool DLCNewlyInstalled;
-    unsigned int UnreservedDLCLocationsIndex;
-    BSResource::LooseFileLocation* DLCLocations[7];
-    BSTArray<BSFixedString, BSTArrayHeapAllocator> DLCArchives;
-    BSTArray<BSFixedString, BSTArrayHeapAllocator> DLCMasterFilesAndPlugins;
-};
-
-BSGameDataSystemUtility::BSGameDataSystemUtility()
-    : bBootCheck(false), bIsActive(false), bNewGameData(false), eGameDataStatus_(GAMEDATA_STATUS_NONE), _TotalModSpaceKB(0),
-      uiErrNeedSizeKB(0), pcCacheDrivePartitionPrefixesA(0), uiNumCacheDrivePartitions(0), uiAppType(0), uiAttributes(0),
-      bPatchBoot(false), DLCNewlyInstalled(false), UnreservedDLCLocationsIndex(0)
-{
-    cGameDataDir[0] = 0;
-    cModsStagingDirectory[0] = 0;
-    cTempDownloadDirectory[0] = 0;
-    BSResource::LooseFileLocation** ppLocation = DLCLocations;
-    BSResource::LooseFileLocation** ppEnd = ppLocation + 7;
-    for (; ppLocation != ppEnd; ++ppLocation)
-        *ppLocation = 0;
-}
-}   // namespace f4m_14292bd50
 
 // @f4 0x14292be30
 // `anonymous namespace'::ReadInCCList   bsgamedatasystemutility.cpp:24
@@ -521,56 +396,6 @@ void ReadInCCList_f()
 }
 }   // namespace f4m_14292be40
 
-// @f4 0x14292bfc0
-// `anonymous namespace'::GetIndexForDLCFilename   bsgamedatasystemutility.cpp:180
-namespace f4m_14292bfd0 {
-extern const char* DAT_1438cbee0[];
-extern int (*imp_stricmp)(const char*, const char*);
-
-int GetIndexForDLCFilename_f(const char* name)
-{
-    int result = -1;
-    const char* target = name;
-    const char** table = DAT_1438cbee0;
-    uint32_t index = 0;
-    do
-    {
-        if (index >= 7)
-            break;
-        if (imp_stricmp(table[index], target) == 0)
-            result = (int)index;
-        ++index;
-    } while (result == -1);
-    return result;
-}
-}   // namespace f4m_14292bfd0
-
-// @f4 0x14292c020
-// BSGameDataSystemUtility::`scalar deleting destructor'
-namespace f4m_14292c030 {
-struct MemoryManager;
-struct Object;
-
-extern MemoryManager DAT_1438cc980;
-extern int32_t DAT_1438cce00;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-void BSGameDataSystemUtility_dtor(Object* object);
-
-Object* BSGameDataSystemUtility_scalar_deleting_destructor(Object* object, uint32_t flags)
-{
-    BSGameDataSystemUtility_dtor(object);
-    if (flags & 1)
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(&DAT_1438cc980, object, false);
-    }
-    return object;
-}
-}   // namespace f4m_14292c030
-
 // @f4 0x14292c080
 // BSGameDataSystemUtility::DoCheckSpace   bsgamedatasystemutility.h:171
 namespace f4m_14292c090 {
@@ -650,51 +475,3 @@ void BSGameDataSystemUtility_UnregisterDLC(BSGameDataSystemUtility*)
 {
 }
 }   // namespace f4m_14292c100
-
-// @f4 0x142b50810
-// `anonymous namespace'::`dynamic initializer for 'CCFileNamesA''   bsgamedatasystemutility.cpp:20
-namespace f4m_142b50820 {
-extern unsigned char DAT_146733978[];
-extern unsigned char DAT_146733988[];
-void BSTArrayBase_ctor(void*);
-void BSTArrayHeapAllocator_ctor(void*);
-void atexit_f(void (*)());
-void destroy_CCFileNamesA();
-
-void init_CCFileNamesA()
-{
-    BSTArrayHeapAllocator_ctor(DAT_146733978);
-    BSTArrayBase_ctor(DAT_146733988);
-    atexit_f(destroy_CCFileNamesA);
-}
-}   // namespace f4m_142b50820
-
-// @f4 0x142c0bcd0
-// `anonymous namespace'::`dynamic atexit destructor for 'CCFileNamesA''
-namespace f4m_142c0bce0 {
-extern "C" void BSFixedString_dtor(void* self);
-extern "C" void BSTArrayBase_dtor(void* self);
-extern "C" void BSTArrayHeapAllocator_dtor(void* self);
-
-extern "C" void* DAT_146733978;
-extern "C" uint32_t DAT_146733988;
-
-extern "C" void destroy_CCFileNamesA()
-{
-    void* data = DAT_146733978;
-    if (data != nullptr) {
-        uint32_t size = DAT_146733988;
-        if (size != 0) {
-            uint8_t* p = static_cast<uint8_t*>(data);
-            for (uint32_t i = 0; i < size; ++i) {
-                BSFixedString_dtor(p);
-                p += 8;
-            }
-        }
-        reinterpret_cast<BSTArrayHeapAllocator*>(&DAT_146733978)->Deallocate();
-        DAT_146733988 = 0;
-    }
-    BSTArrayBase_dtor(&DAT_146733988);
-    BSTArrayHeapAllocator_dtor(&DAT_146733978);
-}
-}   // namespace f4m_142c0bce0

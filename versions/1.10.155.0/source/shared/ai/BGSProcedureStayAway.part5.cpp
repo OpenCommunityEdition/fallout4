@@ -316,19 +316,6 @@ void BGSProcedureStayAway_ProcessHigh(void* a1, A2* a2)
 }
 }   // namespace f4m_140027a30
 
-// @f4 0x140027cc0
-// BGSProcedureStayAwayExecState::RecycleChildren   bgsprocedurestayaway.cpp:414
-namespace f4m_140027cc0 {
-void FUN_0(BSTArrayHeapAllocator* allocators)
-{
-    BSTArrayHeapAllocator* allocator = allocators + 2;
-    if (allocator->data) {
-        allocator->Deallocate();
-        reinterpret_cast<BSTArrayBase*>(allocator + 1)->size = 0;
-    }
-}
-}   // namespace f4m_140027cc0
-
 // @f4 0x140027cf0
 // BGSProcedureStayAwayExecState::CleanUp   bgsprocedurestayaway.cpp:389
 namespace f4m_140027cf0 {
@@ -1200,64 +1187,6 @@ void Array::BSTArrayRefCounted_dtor()
     return BSTArrayHeapAllocator_dtor(&storage);
 }
 }   // namespace f4m_140029310
-
-// @f4 0x140029560
-// BGSTypedItem<BGSProcedureStayAwayExecState,IProcedureTreeExecState>::`scalar deleting destructor'
-#pragma push_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
-namespace f4m_140029560 {
-extern unsigned char DAT_1438cc980[];
-extern uint32_t DAT_1438cce00;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
-
-#ifndef IProcedureTreeExecState_DESTRUCTOR_DECLARED
-#define IProcedureTreeExecState_DESTRUCTOR_DECLARED
-class IProcedureTreeExecState {
-public:
-    virtual ~IProcedureTreeExecState() {}
-};
-#endif
-
-IProcedureTreeExecState* BGSTypedItem_scalar_deleting_destructor(IProcedureTreeExecState* object, unsigned int flags)
-{
-    object->IProcedureTreeExecState::~IProcedureTreeExecState();
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, object, false);
-    }
-    return object;
-}
-}   // namespace f4m_140029560
-#pragma pop_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
-
-// @f4 0x140029660
-// BGSProcedureStayAwayExecState::`scalar deleting destructor'
-namespace f4m_140029660 {
-class BGSProcedureStayAwayExecState {
-public:
-    void* BGSProcedureStayAwayExecState_scalar_deleting_destructor(unsigned int flags);
-};
-
-extern unsigned char DAT_1438cc980[];
-extern uint32_t DAT_1438cce00;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
-extern void BGSProcedureStayAwayExecState_dtor(void* object);
-
-void* BGSProcedureStayAwayExecState::BGSProcedureStayAwayExecState_scalar_deleting_destructor(unsigned int flags)
-{
-    BGSProcedureStayAwayExecState_dtor(this);
-    if (flags & 1u) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, this, false);
-    }
-    return this;
-}
-}   // namespace f4m_140029660
 
 // @f4 0x140029720
 // BSTArray<BSPathingAvoidNode,BSTArrayHeapAllocator>::Add   bstarray.inl:584

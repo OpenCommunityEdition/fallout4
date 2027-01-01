@@ -9,8 +9,6 @@
 "?AddUninitialized@BSTArrayBase@@QEAAIAEAUIAllocatorFunctor@1@II@Z": "?AddUninitialized@BSTArrayBase@@QEAAIAEBUIAllocatorFunctor@1@II@Z",
 "?BGSAudio_GetSoundDescriptor@f4m_1405a1b60@@YAPEAUActorValueInfo@1@I@Z": "?GetSoundDescriptor@BGSAudio@@YAPEAVBGSSoundDescriptorForm@@I@Z",
 "?BGSAudio_GetSoundDescriptor@f4m_1405a1f40@@YAPEAXI@Z": "?GetSoundDescriptor@BGSAudio@@YAPEAVBGSSoundDescriptorForm@@I@Z",
-"?BSFixedString_ctor@f4m_1429d5730@@YAXPEAVBSFixedString@1@PEBD@Z": "??0BSFixedString@@QEAA@PEBD@Z",
-"?BSFixedString_dtor@f4m_142b6e160@@YAXPEAX@Z": "??1BSFixedString@@QEAA@XZ",
 "?BSTArrayBase_SetAllocSize@f4m_1405a1880@@YA_NPEAUBSTArrayBase@@PEAXIII@Z": "?SetAllocSize@BSTArrayBase@@QEAA_NAEBUIAllocatorFunctor@1@III@Z",
 "?BSTArray_ForEach@KeywordEntryArray@f4m_1405a1f40@@QEAAIPEAPEAULoadContext@2@@Z": "??$ForEach@V<lambda_4031924efe53d62d2ba4b44753a2c5ed>@@@?$BSTArray@UCREATURE_SOUND@@VBSTArrayHeapAllocator@@@@QEAA?AW4ForEachResult@BSContainer@@AEBV<lambda_4031924efe53d62d2ba4b44753a2c5ed>@@@Z",
 "?BSTArray_ForEach@f4m_1405a1a60@@YA_NPEAUFormIdArray@1@AEBQEAPEAUTESForm@1@@Z": "??$ForEach@V<lambda_4031924efe53d62d2ba4b44753a2c5ed>@@@?$BSTArray@UCREATURE_SOUND@@VBSTArrayHeapAllocator@@@@QEAA?AW4ForEachResult@BSContainer@@AEBV<lambda_4031924efe53d62d2ba4b44753a2c5ed>@@@Z",
@@ -25,13 +23,16 @@
 "?TESFile_NextChunk@f4m_1405a1880@@YA_NPEAVTESFile@1@@Z": "?NextChunk@TESFile@@QEAA_NXZ",
 "?TESForm_GetFormByNumericID@f4m_1405a1b60@@YAPEAVTESForm@1@I@Z": "?GetFormByNumericID@TESForm@@SAPEAV1@I@Z",
 "?TESForm_GetFormByNumericID@f4m_1405a1f40@@YAPEAVTESForm@1@I@Z": "?GetFormByNumericID@TESForm@@SAPEAV1@I@Z",
-"?atexit_f@f4m_1429d5730@@YAHP6AXXZ@Z": "atexit",
-"?awakeTagC_f@f4m_1429d5730@@3VBSFixedString@1@A": "awakeTagC",
-"?awakeTagC_f@f4m_142b6e160@@3DA": "awakeTagC",
-"?destroy_awakeTagC@f4m_1429d5730@@YAXXZ": "`anonymous namespace'::`dynamic atexit destructor for 'awakeTagC''",
-"?destroy_awakeTagC@f4m_142b6e160@@YAXXZ": "`anonymous namespace'::`dynamic atexit destructor for 'awakeTagC''",
-"?init_awakeTagC@f4m_1429d5730@@YAXXZ": "`anonymous namespace'::`dynamic initializer for 'awakeTagC''",
 "?lambda_4031924e_op_call@KeywordResolver@f4m_1405a1b60@@QEAAIPEAUKeywordValue@2@@Z": "<lambda_4031924efe53d62d2ba4b44753a2c5ed>::operator()",
+"BSTArray_CopyTo": "??$CopyTo@UCREATURE_SOUND@@VBSTArrayHeapAllocator@@@?$BSTArray@UCREATURE_SOUND@@VBSTArrayHeapAllocator@@@@QEBA_NAEAV0@@Z",
+"CreatureSounds_Copy": "?Copy@CreatureSounds@@QEAAXPEAV1@@Z"
+},
+"3": {
+"?AddUninitialized@BSTArrayBase@@QEAAIAEAUIAllocatorFunctor@1@II@Z": "?AddUninitialized@BSTArrayBase@@QEAAIAEBUIAllocatorFunctor@1@II@Z",
+"?CreatureSounds_QAwakeTag@f4m_1405a1b40@@YAPEAXXZ": "?QAwakeTag@CreatureSounds@@SAAEBVBSFixedString@@XZ",
+"?PickCreatureSound@CreatureSounds@f4m_1405a1ae0@@QEBAPEBVBGSSoundDescriptorForm@2@AEBVBSFixedString@2@PEBVBGSKeyword@2@@Z": "?PickCreatureSound@CreatureSounds@@QEBAPEBVBGSSoundDescriptorForm@@AEBVBSFixedString@@PEBVBGSKeyword@@@Z",
+"?awakeTagC_f@f4m_1405a1ae0@@3VBSFixedString@1@A": "awakeTagC",
+"?awakeTagC_f@f4m_1405a1b40@@3PEAXEA": "awakeTagC",
 "BSTArray_CopyTo": "??$CopyTo@UCREATURE_SOUND@@VBSTArrayHeapAllocator@@@?$BSTArray@UCREATURE_SOUND@@VBSTArrayHeapAllocator@@@@QEBA_NAEAV0@@Z",
 "CreatureSounds_Copy": "?Copy@CreatureSounds@@QEAAXPEAV1@@Z"
 }

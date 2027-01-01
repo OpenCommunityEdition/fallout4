@@ -1,4 +1,5 @@
 #include <math.h>
+#include "gamebryo/corelibs/nimain/nimath.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/niquaternion.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
@@ -41,6 +42,22 @@ NiQuaternion NiQuaternion::UnitInverse(const NiQuaternion &p) {
     return kQuaternion;
 }
 
+NiQuaternion NiQuaternion::Log(const NiQuaternion &q) {
+    float angle = q.m_fW > -1.0f ? q.m_fW < 1.0f ? acosf(q.m_fW) : 0.0f : 3.1415927f;
+    float sine = NiSin(angle);
+    float coeff;
+    if (NiAbs(sine) < 0.001f)
+        coeff = 1.0f;
+    else
+        coeff = angle / sine;
+    NiQuaternion kQuaternion;
+    kQuaternion.m_fW = 0.0f;
+    kQuaternion.m_fX = coeff * q.m_fX;
+    kQuaternion.m_fY = coeff * q.m_fY;
+    kQuaternion.m_fZ = coeff * q.m_fZ;
+    return kQuaternion;
+}
+
 void NiQuaternion::Squad(float t, const NiQuaternion &p, const NiQuaternion &a, const NiQuaternion &b, const NiQuaternion &q) {
     NiQuaternion kQuaternion;
     kQuaternion.Slerp(t, p, q);
@@ -78,3 +95,9 @@ float NiQuaternion::Lerp(float v0, float v1, float fPerc) {
 float NiQuaternion::CounterWarp(float t, float fCos) {
     return t * (0.5854922f * ((1.0f - 0.8227969f * fCos) * (1.0f - 0.8227969f * fCos)) + (1.0f + t * (0.5854922f * ((1.0f - 0.8227969f * fCos) * (1.0f - 0.8227969f * fCos))) * (2.0f * t - 3.0f)));
 }
+
+#ifdef BETAVERSION
+bool NiQuaternion::isNormalized() const {
+    return fabsf(m_fW * m_fW + m_fX * m_fX + m_fY * m_fY + m_fZ * m_fZ - 1.0f) < 0.001f;
+}
+#endif

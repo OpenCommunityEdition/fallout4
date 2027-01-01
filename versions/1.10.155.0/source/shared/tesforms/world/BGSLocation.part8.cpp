@@ -4783,36 +4783,6 @@ void init_PluginLocData()
 }
 }   // namespace f4m_1429cae40
 
-// @f4 0x1429cae40
-// `anonymous namespace'::`dynamic initializer for 'BossLocRefTypeList''   bgslocation.cpp:79
-namespace f4m_1429cae50 {
-extern unsigned char DAT_1459d6500[];
-void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
-void atexit_f(void (*)());
-void destroy_BossLocRefTypeList();
-
-void init_BossLocRefTypeList()
-{
-    BGSDefaultObject_ctor(DAT_1459d6500, "BossLocRefTypeList_DO", 0x5e, "LocRefTypes that indicate actor is a boss.");
-    atexit_f(destroy_BossLocRefTypeList);
-}
-}   // namespace f4m_1429cae50
-
-// @f4 0x1429caed0
-// `anonymous namespace'::`dynamic initializer for 'MetaMapLock''   bgslocation.cpp:81
-namespace f4m_1429caee0 {
-// The dynamic initializer of a static object, written out as the function the compiler generates, because the
-// checker binds only placeholders.
-
-extern unsigned char DAT_1459d6538[];
-void BSReadWriteLock_ctor(void*);
-
-void init_MetaMapLock()
-{
-    BSReadWriteLock_ctor(DAT_1459d6538);
-}
-}   // namespace f4m_1429caee0
-
 // @f4 0x1429caf60
 // `anonymous namespace'::`dynamic initializer for 'sLocationFactory''   bgslocation.cpp:77
 namespace f4m_1429caf70 {
@@ -4964,17 +4934,6 @@ void BSTScatterTableBase_dtor_4(void *object);
 
 void destroy_PluginLocData() { BSTScatterTableBase_dtor_4(&DAT_1436e8c88); }
 }   // namespace f4m_142b68340
-
-// @f4 0x142b68340
-// `anonymous namespace'::`dynamic atexit destructor for 'BossLocRefTypeList''
-namespace f4m_142b68350 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char DAT_1459d6500;
-void BGSDefaultObject_dtor(void *object);
-
-void destroy_BossLocRefTypeList() { BGSDefaultObject_dtor(&DAT_1459d6500); }
-}   // namespace f4m_142b68350
 
 // @f4 0x142b68350
 // `LocationCleared::`anonymous namespace'::QEventSource'::`2'::`dynamic atexit destructor for 'evtSource''

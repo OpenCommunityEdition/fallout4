@@ -5,60 +5,6 @@
 #include <intrin.h>
 #include <new>
 
-// @f4 0x141f51dd0
-// hkbPinBonesGenerator::~hkbPinBonesGenerator   hkbpinbonesgenerator.cpp:57
-namespace f4m_141f51de0 {
-// src: PC_PDB_2019 0x141f51de0 hkbPinBonesGenerator::~hkbPinBonesGenerator
-class hkReferencedObject {
-public:
-    virtual ~hkReferencedObject();
-    virtual void v1();
-    virtual void v2();
-    virtual void deleteThis();
-    long m_refDword;
-    void removeReference() {
-        if ((short)(m_refDword >> 16)) {
-            long cur, nxt;
-            do {
-                cur = m_refDword;
-                nxt = cur ^ (((cur - 1) ^ cur) & 0xffff);
-            } while (_InterlockedCompareExchange(&m_refDword, nxt, cur) != cur);
-            if ((short)nxt == 0)
-                deleteThis();
-        }
-    }
-};
-
-template <class T> class hkRefPtr {
-public:
-    T* m_pntr;
-    ~hkRefPtr() {
-        if (m_pntr) m_pntr->removeReference();
-        m_pntr = 0;
-    }
-};
-
-class hkbGenerator : public hkReferencedObject {
-public:
-    virtual ~hkbGenerator();
-    char pad[0x88 - 0x10];
-};
-class hkbBoneIndexArray : public hkReferencedObject {};
-
-class hkbPinBonesGenerator : public hkbGenerator {
-public:
-    virtual ~hkbPinBonesGenerator() throw();
-    hkRefPtr<hkbGenerator> m_referenceFrameGenerator;
-    hkRefPtr<hkbGenerator> m_pinnedGenerator;
-    hkRefPtr<hkbBoneIndexArray> m_boneIndices;
-    float m_fraction;
-};
-
-hkbPinBonesGenerator::~hkbPinBonesGenerator() throw()
-{
-}
-}   // namespace f4m_141f51de0
-
 // @f4 0x141f51f40
 // hkbPinBonesGenerator::getChildren   hkbpinbonesgenerator.cpp:73
 namespace f4m_141f51f50 {

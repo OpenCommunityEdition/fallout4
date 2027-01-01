@@ -13,6 +13,7 @@
 
 BGSImpactDataSet::~BGSImpactDataSet() {}
 
+#ifndef BETAVERSION
 void BGSImpactDataSet::CreateDefaultImpactDataSet() {
     AutoMemContext tempMemContext(MC_GAME_FORMS, true, BS_FILE, 58);
     pDefaultImpactDataSet = dynamic_cast<BGSImpactDataSet *>(GetFormByNumericID(630));
@@ -23,6 +24,7 @@ void BGSImpactDataSet::CreateDefaultImpactDataSet() {
         TESDataHandler::QInstance().AddFormToDataHandler(pDefaultImpactDataSet);
     }
 }
+#endif
 
 namespace {
 

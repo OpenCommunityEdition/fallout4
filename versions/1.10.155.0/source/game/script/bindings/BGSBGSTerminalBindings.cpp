@@ -6,7 +6,6 @@
 
 #undef BS_FILE
 #define BS_FILE "g:\\_f4\\code\\gamesln\\game\\script\\bindings\\BGSBGSTerminalBindings.cpp"
-namespace GameScript { namespace { void mem_Terminal_ShowOnPipboy(BSScript::IVirtualMachine *, unsigned int, BGSTerminal *); }}
 
 namespace GameScript { namespace {
 

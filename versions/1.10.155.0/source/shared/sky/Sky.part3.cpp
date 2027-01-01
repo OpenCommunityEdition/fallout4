@@ -12,63 +12,6 @@
 #include "Setting.h"
 #include <algorithm>
 
-// @f4 0x14064bf10
-// SkySound::Play   sky.cpp:3199
-namespace f4m_14064bf20 {
-class BF20SoundObject;
-class BF20AudioManager;
-
-// A sound handle as this code uses it: the sound object at +0x10 and its state at +0x18.
-struct BF20SoundHandle {
-    char unk00[0x10];             // 00
-    BF20SoundObject* object;      // 10
-    uint32_t state;               // 18
-};
-
-// The settings that can silence sounds: a count at +0x1E0.
-struct BF20SoundSettings {
-    char unk000[0x1E0];   // 000
-    uint32_t muteCount;   // 1E0
-};
-
-extern BF20SoundSettings* DAT_1458d0898;  // the sound settings
-extern bool TES_bLoadingMenuOpen;                // whether sounds are off
-
-bool BSSoundHandle_IsValid(BF20SoundHandle* handle);                     // whether the handle's sound is ready
-BF20AudioManager* BSAudioManager_QInstance();                               // the audio manager
-void BSAudioManager_GetSoundHandle(BF20AudioManager* manager, BF20SoundHandle* handle, void* source, float delay, uint32_t flags,
-                   void* unk);                                   // starts the sound
-bool SkySound_HandleCheckTime(BF20SoundHandle* handle, uint32_t timeout);   // waits for the sound
-bool BSSoundHandle_IsPlaying(BF20SoundHandle* handle);                     // whether the sound is playing
-void BSSoundHandle_Play(BF20SoundHandle* handle);                     // plays the sound
-float BSSoundHandle_GetVolume(BF20SoundHandle* handle);                    // the sound's volume
-void BSSoundHandle_SetVolume(BF20SoundHandle* handle, float volume);       // sets the sound's volume
-
-// src: reasoned name (plays a sound at a volume; the real name is not known yet).
-// Unless sounds are muted or off: makes sure the handle's sound is started and playing, then sets its volume when it
-// differs by more than 0.01.
-void SkySound_Play(BF20SoundHandle* handle, float volume)
-{
-    if (DAT_1458d0898->muteCount > 0 || TES_bLoadingMenuOpen) {
-        return;
-    }
-    const bool notReady = handle->state != 3;
-    if (handle->object && !BSSoundHandle_IsValid(handle)) {
-        void* source = handle->object ? reinterpret_cast<char*>(handle->object) + 0x20 : NULL;
-        const uint32_t flags = notReady ? 0x800 : 0;
-        BSAudioManager_GetSoundHandle(BSAudioManager_QInstance(), handle, source, 0.0f, flags, NULL);
-    }
-    if (!notReady || SkySound_HandleCheckTime(handle, 1000)) {
-        if (!BSSoundHandle_IsPlaying(handle)) {
-            BSSoundHandle_Play(handle);
-        }
-    }
-    if (fabsf(BSSoundHandle_GetVolume(handle) - volume) > 0.01f) {
-        BSSoundHandle_SetVolume(handle, volume);
-    }
-}
-}   // namespace f4m_14064bf20
-
 // @f4 0x14064cb30
 // Sky::GetGodraysSettings   sky.cpp:1932
 namespace f4m_14064cb40 {
@@ -2900,63 +2843,6 @@ bool Sky::UpdateSkyStaticReference(SkyStaticRefData& data)
 }
 }   // namespace f4m_140655f60
 
-// @f4 0x140656260
-// Sky::GetCurrentWeatherDuration   sky.cpp:2532
-namespace f4m_140656270 {
-// src: PC_PDB_2019 0x140656270
-// Shared/Sky/Sky.cpp
-
-class TESClimate;
-class TESWeather;
-
-class Sky
-{
-public:
-    float GetCurrentWeatherDuration() const;
-
-    uint8_t unk00[0x40];          // 0x00
-    TESClimate* pCurrentClimate;  // 0x40
-    TESWeather* pCurrentWeather;  // 0x48
-};
-
-class TESClimate
-{
-public:
-    uint8_t unk00[0x84];  // 0x00
-    uint8_t unk84;        // 0x84
-};
-
-class TESWeather
-{
-public:
-    uint8_t unk00[0xFB0];  // 0x00
-    float unkFB0;          // 0xFB0
-};
-
-extern const float DAT_143719008;  // 23.0f
-extern const float DAT_143718ff0;  // 1.0f
-extern const float DAT_142c5b73c;  // 1/255
-
-float Sky::GetCurrentWeatherDuration() const
-{
-    float fResult = 0.1f;
-    if (pCurrentClimate && pCurrentWeather)
-    {
-        float fWeatherPct = (float)pCurrentClimate->unk84 * pCurrentWeather->unkFB0;
-        if (fWeatherPct > 255.0f)
-            fWeatherPct = 255.0f;
-        else if (fWeatherPct < 0.0f)
-            fWeatherPct = 0.0f;
-
-        fResult = (DAT_143719008 - DAT_143718ff0) * (255.0f - fWeatherPct) * DAT_142c5b73c + DAT_143718ff0;
-    }
-
-    if (fResult < 0.1f)
-        return 0.1f;
-    return fResult;
-}
-}   // namespace f4m_140656270
-
 // @f4 0x1406562f0
 // Sky::GetCurrentWeatherTimeElapsed   sky.cpp:2551
 namespace f4m_140656300 {
@@ -3101,42 +2987,6 @@ void ConvertLabToRGB(const LabColor& lab, RGBColor& rgb) {
     rgb.blue = b;
 }
 }   // namespace f4m_140657890
-
-// @f4 0x140657ac0
-// ColorRGBtoCIELab   sky.cpp:2034
-namespace f4m_140657ad0 {
-extern "C" float powf(float, float);
-
-struct ColorRGB {
-    float red, green, blue;
-};
-
-struct ColorLab {
-    float lightness, a, b;
-};
-
-void ColorRGBtoCIELab_f(const ColorRGB& rgb, ColorLab& lab) {
-    float r = rgb.red;
-    float g = rgb.green;
-    float b = rgb.blue;
-    r = r > 0.04045f ? powf((r + 0.055f) / 1.055f, 2.4f) : r / 12.92f;
-    g = g > 0.04045f ? powf((g + 0.055f) / 1.055f, 2.4f) : g / 12.92f;
-    b = b > 0.04045f ? powf((b + 0.055f) / 1.055f, 2.4f) : b / 12.92f;
-    r *= 100.0f;
-    g *= 100.0f;
-    b *= 100.0f;
-
-    float x = (r * 0.4124f + g * 0.3576f + b * 0.1805f) / 95.047f;
-    float y = (r * 0.2126f + g * 0.7152f + b * 0.0722f) / 100.0f;
-    float z = (r * 0.0193f + g * 0.1192f + b * 0.9505f) / 108.883f;
-    x = x > 0.008856f ? powf(x, 1.0f / 3.0f) : 7.787f * x + 16.0f / 116.0f;
-    y = y > 0.008856f ? powf(y, 1.0f / 3.0f) : 7.787f * y + 16.0f / 116.0f;
-    z = z > 0.008856f ? powf(z, 1.0f / 3.0f) : 7.787f * z + 16.0f / 116.0f;
-    lab.lightness = 116.0f * y - 16.0f;
-    lab.a = 500.0f * (x - y);
-    lab.b = 200.0f * (y - z);
-}
-}   // namespace f4m_140657ad0
 
 // @f4 0x140658080
 // Sky::GetBeginSunriseColors   sky.h:762

@@ -8,61 +8,6 @@
 #include <cstdint>
 #include <windows.h>
 
-// @f4 0x141fa3a70
-// hkaPredictiveCompressedAnimation::hkaPredictiveCompressedAnimation   hkapredictivecompressedanimationctor.cpp:309
-namespace f4m_141fa3a80 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    uint8_t pad0[0x18];
-    void* m18; // +0x18
-};
-
-struct Object2
-{
-    void* m0; // +0x0
-    uint8_t pad8[0x30];
-    void* m38; // +0x38
-    int m40; // +0x40
-    unsigned int m44; // +0x44
-    void* m48; // +0x48
-    int m50; // +0x50
-    unsigned int m54; // +0x54
-    uint8_t pad58[0x28];
-    void* m80; // +0x80
-    int m88; // +0x88
-    unsigned int m8c; // +0x8c
-};
-
-extern unsigned char DAT_142ea9f78[];
-void hkaAnimation_ctor(void*, void*, void*);
-void hkaPredictiveCompressedAnimation_build(void*, void*, void*, void*);
-void hkaPredictiveCompressedAnimation_CompressionParams_dtor(void*);
-void hkaPredictiveCompressedAnimation_CompressionParams_ctor(void*);
-
-void* hkaPredictiveCompressedAnimation_ctor(Object2* apArg1, Object* apArg2, void* apArg3)
-{
-    unsigned char tmp[48];
-    hkaAnimation_ctor(apArg1, apArg2->m18, apArg3);
-    apArg1->m0 = DAT_142ea9f78;
-    apArg1->m44 = 0x80000000;
-    apArg1->m38 = 0;
-    apArg1->m40 = 0;
-    apArg1->m48 = 0;
-    apArg1->m50 = 0;
-    (&apArg1->m54)[0] = 0x80000000;
-    apArg1->m80 = 0;
-    apArg1->m88 = 0;
-    apArg1->m8c = 0x80000000;
-    hkaPredictiveCompressedAnimation_CompressionParams_ctor(tmp);
-    hkaPredictiveCompressedAnimation_build(apArg1, apArg2, apArg3, tmp);
-    hkaPredictiveCompressedAnimation_CompressionParams_dtor(tmp);
-    return apArg1;
-}
-}   // namespace f4m_141fa3a80
-
 // @f4 0x141fa3bb0
 // hkaPredictiveCompressedAnimation::hkaPredictiveCompressedAnimation   hkapredictivecompressedanimationctor.cpp:325
 namespace f4m_141fa3bc0 {
@@ -264,66 +209,6 @@ struct hkArray_141fa6740 {
 
 template struct hkArray_141fa6740<Elem_141fa6740>;
 }   // namespace f4m_141fa6740
-
-// @f4 0x141fa67d0
-// hkaPredictiveCompressedAnimation::CompressionParams::~CompressionParams
-namespace f4m_141fa67e0 {
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-    virtual void* bufAlloc(int& reqNumBytes);
-    virtual void bufFree(void* p, int numBytes);   // 0x20
-};
-
-struct hkContainerHeapAllocator
-{
-    static hkMemoryAllocator& get();
-};
-extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-inline hkMemoryAllocator& hkContainerHeapAllocator::get() { return hkContainerHeapAllocator_s_alloc; }
-
-template <typename T>
-struct hkArray
-{
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void clearAndDeallocate()
-    {
-        m_size = 0;
-        if (m_capacityAndFlags >= 0)
-            hkContainerHeapAllocator::get().bufFree(m_data, (m_capacityAndFlags & 0x3fffffff) * (int)sizeof(T));
-        m_data = 0;
-        m_capacityAndFlags = (int)0x80000000;
-    }
-};
-
-class hkaPredictiveCompressedAnimation
-{
-public:
-    struct TrackCompressionParams { char pad[32]; };
-
-    struct CompressionParams
-    {
-        hkArray<TrackCompressionParams> m_parameterPalette;
-        hkArray<unsigned int> m_trackIndexToPaletteIndex;
-        hkArray<unsigned int> m_floatTrackIndexToPaletteIndex;
-        ~CompressionParams();
-    };
-};
-
-// src: PC_PDB_2019 0x141fa67e0
-hkaPredictiveCompressedAnimation::CompressionParams::~CompressionParams()
-{
-    m_floatTrackIndexToPaletteIndex.clearAndDeallocate();
-    m_trackIndexToPaletteIndex.clearAndDeallocate();
-    m_parameterPalette.clearAndDeallocate();
-}
-}   // namespace f4m_141fa67e0
 
 // @f4 0x141fa6890
 // hkaPredictiveCompressedAnimationUtil::Remapper::~Remapper

@@ -121,68 +121,6 @@ hkResult hkTrackerSnapshot::checkConsistent() const
 }
 }   // namespace f4m_141abba10
 
-// @f4 0x141abbb70
-// hkTrackerSnapshot::findAllocationForClassAllocation   hktrackersnapshot.cpp:344
-namespace f4m_141abbb80 {
-// src: PC_PDB_2019 0x141abbb80
-
-namespace hkMemorySnapshot {
-struct Allocation {
-    const void* m_start;
-    int m_size;
-    int m_sourceId;
-    int m_traceId;
-    signed char m_status;
-};
-}
-
-namespace hkDefaultMemoryTracker {
-struct ClassAlloc {
-    const char* m_typeName;
-    unsigned __int64 m_size;
-    void* m_ptr;
-    int m_flags;
-};
-}
-
-struct hkTrackerSnapshot {
-    char m_pad00[0x20];
-    hkMemorySnapshot::Allocation* m_allocations;
-    int m_numAllocations;
-    char m_pad2c[0x68];
-
-    hkMemorySnapshot::Allocation const* findAllocationForClassAllocation(
-        hkDefaultMemoryTracker::ClassAlloc const& classAlloc);
-};
-
-// src: PC_PDB_2019 0x141abbb80
-hkMemorySnapshot::Allocation const* hkTrackerSnapshot::findAllocationForClassAllocation(
-    hkDefaultMemoryTracker::ClassAlloc const& classAlloc)
-{
-    hkMemorySnapshot::Allocation* base = m_allocations;
-    int num = m_numAllocations;
-
-    for (;;) {
-        if (num <= 0) return 0;
-        const char* ws = (const char*)classAlloc.m_ptr;
-        const char* we = ws + classAlloc.m_size;
-        int half = num / 2;
-        hkMemorySnapshot::Allocation* a = base + half;
-        const char* as = (const char*)a->m_start;
-
-        if (we < as) {
-            num = half;
-        } else if (ws >= as + a->m_size) {
-            num = num + (-1 - half);
-            base = base + (half + 1);
-        } else {
-            if (ws < as || we > as + a->m_size) return 0;
-            return a;
-        }
-    }
-}
-}   // namespace f4m_141abbb80
-
 // @f4 0x141abbdb0
 // hkTrackerSnapshot::~hkTrackerSnapshot   hktrackersnapshot.cpp:58
 namespace f4m_141abbdc0 {

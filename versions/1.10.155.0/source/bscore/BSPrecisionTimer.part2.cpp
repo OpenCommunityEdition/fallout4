@@ -4,39 +4,6 @@
 #include <string.h>
 #include <windows.h>
 
-// @f4 0x141b15890
-// BSPrecisionTimer::Initialize   bsprecisiontimer.cpp:27
-namespace f4m_141b158a0 {
-extern "C" __declspec(dllimport) int __stdcall QueryPerformanceFrequency(int64_t* frequency);
-
-extern float BSPrecisionTimer_fFrequencyMS;
-extern float BSPrecisionTimer_fFrequencyMSRecip;
-
-void BSPrecisionTimer_Initialize()
-{
-    int64_t frequency;
-    QueryPerformanceFrequency(&frequency);
-    const float ticksPerMillisecond = static_cast<float>(frequency) * 0.001f;
-    const float millisecondsPerTick = 1.0f / ticksPerMillisecond;
-    BSPrecisionTimer_fFrequencyMS = ticksPerMillisecond;
-    BSPrecisionTimer_fFrequencyMSRecip = millisecondsPerTick;
-}
-}   // namespace f4m_141b158a0
-
-// @f4 0x141b158e0
-// BSPrecisionTimer::GetTimer   bsprecisiontimer.cpp:44
-namespace f4m_141b158f0 {
-extern "C" __declspec(dllimport) int __stdcall QueryPerformanceCounter(long long* count);
-
-// src: Windows import (QueryPerformanceCounter); the current performance counter. Name unknown.
-long long BSPrecisionTimer_GetTimer()
-{
-    long long count = 0;
-    QueryPerformanceCounter(&count);
-    return count;
-}
-}   // namespace f4m_141b158f0
-
 // @f4 0x141b15910
 // BSPrecisionTimerInitializer::BSPrecisionTimerInitializer   bsprecisiontimer.cpp:59
 namespace f4m_141b15920 {

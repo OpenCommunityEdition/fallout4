@@ -988,36 +988,3 @@ void BSImagespaceShaderGammaCorrectLUT::BSImagespaceShaderGammaCorrectLUT_SetupG
     }
 }
 }   // namespace f4m_142805ee0
-
-// @f4 0x142b4b280
-// `dynamic initializer for 'ImageSpaceManager::kBaseDataLock''   imagespacemanager.cpp:131
-namespace f4m_142b4b290 {
-extern char ImageSpaceManager_kBaseDataLock;
-void BSReadWriteLock_ctor(void *object);
-
-void init_kBaseDataLock() { BSReadWriteLock_ctor(&ImageSpaceManager_kBaseDataLock); }
-}   // namespace f4m_142b4b290
-
-// @f4 0x142b4b290
-// `dynamic initializer for 'ImageSpaceManager::kInitBaseData''   imagespacemanager.cpp:130
-namespace f4m_142b4b2a0 {
-extern unsigned char ImageSpaceManager_kInitBaseData[];
-void ImageSpaceBaseData_ctor(void*);
-
-void init_kInitBaseData()
-{
-    ImageSpaceBaseData_ctor(ImageSpaceManager_kInitBaseData);
-}
-}   // namespace f4m_142b4b2a0
-
-// @f4 0x142b4b2a0
-// `anonymous namespace'::`dynamic initializer for 'PushedData''   imagespacemanager.cpp:1450
-namespace f4m_142b4b2b0 {
-extern unsigned char DAT_146722150[];
-void ImageSpaceBaseData_ctor(void*);
-
-void init_PushedData()
-{
-    ImageSpaceBaseData_ctor(DAT_146722150);
-}
-}   // namespace f4m_142b4b2b0

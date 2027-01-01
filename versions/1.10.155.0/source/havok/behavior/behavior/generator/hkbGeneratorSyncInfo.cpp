@@ -27,6 +27,38 @@ bool hkbGeneratorSyncInfo::computeActiveIntervalFromCommonPoints(int *apValue, i
     return true;
 }
 
+bool hkbGeneratorSyncInfo::computeActiveIntervalFromOther(const hkbGeneratorSyncInfo &other, bool syncLocalTime) {
+    if (other.m_activeInterval.m_syncPoints[1].m_id == -2) {
+        m_activeInterval.m_syncPoints[1].m_id = -2;
+        m_activeInterval.m_syncPoints[1].m_time = m_duration;
+    } else {
+        findNextSyncPoint(syncLocalTime ? 0.0f : m_localTime, &other.m_activeInterval.m_syncPoints[1].m_id, 1,
+            m_activeInterval.m_syncPoints[1]);
+    }
+    if (other.m_activeInterval.m_syncPoints[0].m_id == -2) {
+        m_activeInterval.m_syncPoints[0].m_time = 0.0f;
+        m_activeInterval.m_syncPoints[0].m_id = -2;
+    } else {
+        findPreviousSyncPoint(syncLocalTime ? m_activeInterval.m_syncPoints[1].m_time : m_localTime,
+            &other.m_activeInterval.m_syncPoints[0].m_id, 1, m_activeInterval.m_syncPoints[0]);
+    }
+    bool bResult = m_localTime < m_activeInterval.m_syncPoints[0].m_time && !syncLocalTime;
+    if (bResult) {
+        findNextSyncPoint(m_localTime, &other.m_activeInterval.m_syncPoints[0].m_id, 1, m_activeInterval.m_syncPoints[0]);
+        findNextSyncPoint(m_activeInterval.m_syncPoints[0].m_time, &other.m_activeInterval.m_syncPoints[1].m_id, 1,
+            m_activeInterval.m_syncPoints[1]);
+    } else if (syncLocalTime)
+        computeLocalTimeFromOther(other);
+    m_activeInterval.m_fraction = computeActiveIntervalFraction(m_localTime, m_activeInterval.m_syncPoints[1].m_time,
+        m_activeInterval.m_syncPoints[0].m_time);
+    bool valid = true;
+    if (!m_isCyclic && !other.m_isCyclic) {
+        valid = true;
+    } else if (!m_isCyclic && m_activeInterval.m_syncPoints[1].m_id == -2)
+        valid = false;
+    return valid;
+}
+
 float hkbGeneratorSyncInfo::computeLocalTimeFromActiveInterval() const {
     return m_activeInterval.m_syncPoints[1].m_time - ((m_activeInterval.m_syncPoints[1].m_time - m_activeInterval.m_syncPoints[0].m_time) * m_activeInterval.m_fraction + m_activeInterval.m_syncPoints[0].m_time);
 }

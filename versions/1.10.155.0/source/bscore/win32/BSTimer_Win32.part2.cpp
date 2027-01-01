@@ -66,17 +66,3 @@ void BSTimer_Init(uint64_t *argument1,uint32_t argument2)
 
 }
 }   // namespace f4m_141b1a0f0
-
-// @f4 0x141b1a190
-// BSTimer::GetHighPrecisionTime   bstimer_win32.cpp:49
-namespace f4m_141b1a1a0 {
-extern "C" __declspec(dllimport) int __stdcall QueryPerformanceCounter(long long* count);
-
-// src: Windows import (QueryPerformanceCounter); the current performance counter (a member form). Name unknown.
-long long BSTimer_GetHighPrecisionTime(void* unused)
-{
-    long long count = 0;
-    QueryPerformanceCounter(&count);
-    return count;
-}
-}   // namespace f4m_141b1a1a0

@@ -1838,24 +1838,6 @@ void init_Identity()
 }
 }   // namespace f4m_142a86900
 
-// @f4 0x142a869e0
-// nsPauseMenu::`dynamic initializer for 'TogglePauseFS''   pausemenu.cpp:84
-namespace f4m_142a869f0 {
-class BSFixedString;
-
-extern BSFixedString TogglePauseFS_f;
-extern BSFixedString* BSFixedString_ctor(BSFixedString* string, const char* text);
-extern int atexit_f(void (*callback)());
-extern void nsPauseMenu_destroy_TogglePauseFS();
-
-// src: The initializer's string literal supplies the name.
-void InitializeTogglePauseFSFixedString()
-{
-    BSFixedString_ctor(&TogglePauseFS_f, "TogglePauseFS");
-    atexit_f(nsPauseMenu_destroy_TogglePauseFS);
-}
-}   // namespace f4m_142a869f0
-
 // @f4 0x142a86b60
 // `dynamic initializer for 'g_PauseMenuFactory''   pausemenu.cpp:74
 namespace f4m_142a86b70 {
@@ -1886,14 +1868,3 @@ void BSFixedString_dtor(void *object);
 
 void QQuitToDesktop_2_destroy_QuitToDesktopStr() { BSFixedString_dtor(&DAT_145a67df0); }
 }   // namespace f4m_142bce490
-
-// @f4 0x142bce490
-// nsPauseMenu::`dynamic atexit destructor for 'TogglePauseFS''
-namespace f4m_142bce4a0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char TogglePauseFS_f;
-void BSFixedString_dtor(void *object);
-
-void nsPauseMenu_destroy_TogglePauseFS() { BSFixedString_dtor(&TogglePauseFS_f); }
-}   // namespace f4m_142bce4a0

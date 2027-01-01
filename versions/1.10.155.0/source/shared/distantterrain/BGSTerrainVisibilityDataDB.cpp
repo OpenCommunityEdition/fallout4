@@ -9,6 +9,8 @@ namespace BGSTerrainVisibilityDataDB { namespace {
 
 NameContext::~NameContext() {}
 
+BSResource::ID ExtensionID(".vis");
+
 }}  // namespace BGSTerrainVisibilityDataDB
 
 namespace BGSTerrainVisibilityDataDB {

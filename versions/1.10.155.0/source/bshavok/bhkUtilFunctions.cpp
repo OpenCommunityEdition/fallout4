@@ -1,7 +1,9 @@
 #include "bscore/bstobjectarena.h"
 #include "bshavok/bhknpcollisionobject.h"
+#include "bshavok/bhkutilfunctions.h"
 #include "bshavok/bhkutilfunctions.local.h"
 #include "bshavok/bhkworld.h"
+#include "bssystem/bsfixedstring.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/nicollisionobject.h"
 #include "gamebryo/corelibs/nimain/ninode.h"
@@ -19,6 +21,12 @@ namespace { template <class T> hknpCompressedMeshShape *TGenerateCombinedShape(c
 extern bool (*pfGetMaterialStairCallback)(unsigned int);
 
 void hkProductFeatures::initialize() {}
+
+namespace bhkUtilFunctions { namespace RagdollSkeletonData {
+
+const BSFixedString sBonePrefixSC("NPC");
+
+}}  // namespace bhkUtilFunctions::RagdollSkeletonData
 
 namespace bhkUtilFunctions {
 
@@ -69,6 +77,10 @@ BSVisit::BSVisitControl ScaleDynamicMassFunctor::operator()(NiAVObject *apObject
 
 MaterialData::MaterialData(const hknpBodyCinfo &arBodyCInfo) : FilterInfo(arBodyCInfo.m_collisionFilterInfo),
                            MaterialCRC(static_cast<unsigned int>(arBodyCInfo.m_shape->m_userData)) {}
+
+bool operator==(const MaterialData &arMaterialA, const MaterialData &arMaterialB) {
+    return arMaterialA.FilterInfo == arMaterialB.FilterInfo && arMaterialA.MaterialCRC == arMaterialB.MaterialCRC;
+}
 
 }  // namespace
 

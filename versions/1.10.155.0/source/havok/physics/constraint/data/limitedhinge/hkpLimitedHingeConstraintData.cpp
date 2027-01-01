@@ -5,6 +5,11 @@
 #include "havok/source/physics/constraint/data/limitedhinge/hkplimitedhingeconstraintdata.h"
 #include "havok/source/physics/constraint/motor/hkpconstraintmotor.h"
 
+hkpLimitedHingeConstraintData::~hkpLimitedHingeConstraintData() {
+    if (m_atoms.m_angMotor.m_motor)
+        m_atoms.m_angMotor.m_motor->removeReference();
+}
+
 void hkpLimitedHingeConstraintData::setBreachImpulse(float afValue) {
     m_atoms.m_ballSocket.m_breachImpulse = afValue;
 }

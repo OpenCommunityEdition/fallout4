@@ -1,15 +1,74 @@
 #include "scaleform/gfx/gfx_loader.h"
 #include "scaleform/gfx/text/text_editorkit.h"
 #include "scaleform/kernel/sf_autoptr.h"
+#include "scaleform/kernel/sf_refcount.h"
 #include "scaleform/kernel/sf_string.h"
+#include "scaleform/render/render_types2d.h"
 #include "scaleform/render/text/text_core.h"
 #include "scaleform/render/text/text_docview.h"
 #include "scaleform/render/text/text_highlight.h"
 #include "scaleform/render/text/text_styledtext.h"
 
+Scaleform::GFx::Text::EditorKit::EditorKit(Scaleform::Render::Text::DocView *pdocview) : pDocView(pdocview), Flags(0) {
+    CursorTimer = 0.0;
+    CursorPos = 0;
+    CursorColor = 0xFF000000;
+    LastAdvanceTime = 0.0;
+    LastHorizCursorPos = -1.0f;
+    LastClickTime = 0;
+    CursorRect.Value.SetRect(0.0f, 0.0f, Scaleform::Render::Size<float>(0.0f, 0.0f));
+    ActiveSelectionBkColor = 0xFF000000;
+    ActiveSelectionTextColor = 0xFFFFFFFF;
+    InactiveSelectionBkColor = 4286611584;
+    InactiveSelectionTextColor = 0xFFFFFFFF;
+    pdocview->SetEditorKit(this);
+}
+
 namespace Scaleform { namespace GFx { namespace Text {
 
 EditorKit::~EditorKit() {}
+
+}}}  // namespace Scaleform::GFx::Text
+
+void Scaleform::GFx::Text::EditorKit::Advance(double timer) {
+    double delta = timer - LastAdvanceTime;
+    LastAdvanceTime = timer;
+    if (HasCursor()) {
+        if (CursorTimer + delta > 0.5) {
+            if (!IsCursorTimerBlocked()) {
+                if (IsCursorBlink())
+                    ClearCursorBlink();
+                else
+                    SetCursorBlink();
+                if (pDocView->GetDocumentListener())
+                    pDocView->GetDocumentListener()->Editor_OnCursorBlink(*this, IsCursorBlink());
+            }
+            CursorTimer = 0.0;
+            ClearCursorTimerBlocked();
+        } else {
+            CursorTimer += delta;
+        }
+    }
+    if (IsMouseCaptured()) {
+        if (LastMousePos.y <= pDocView->GetViewRect().y1) {
+            unsigned int line = pDocView->GetVScrollOffsetValue();
+            if (line > 0) {
+                unsigned __int64 pos = pDocView->GetCursorPosInLine(line - 1, LastMousePos.y);
+                if (pos != CursorPos)
+                    SetCursorPos(pos);
+            }
+        } else if (LastMousePos.y >= pDocView->GetViewRect().y2) {
+            unsigned int uiValue = pDocView->GetBottomVScroll() + 1;
+            if (uiValue < pDocView->GetLinesCount()) {
+                unsigned __int64 otherPos = pDocView->GetCursorPosInLine(uiValue, LastMousePos.y);
+                if (otherPos != CursorPos)
+                    SetCursorPos(otherPos);
+            }
+        }
+    }
+}
+
+namespace Scaleform { namespace GFx { namespace Text {
 
 void EditorKit::ResetBlink(bool abValue, bool abValue2) {
     if (!IsReadOnly() && abValue)
@@ -47,6 +106,22 @@ void EditorKit::InvalidateSelectionColors() {
         pDocView->SetSelectionBackgroundColor(InactiveSelectionBkColor);
     }
 }
+
+}}}  // namespace Scaleform::GFx::Text
+
+void Scaleform::GFx::Text::EditorKit::ReleaseCompositionString() {
+    CompositionString *pCompositionString = pComposStr;
+    if (pCompositionString) {
+        pCompositionString->AddRef();
+        CompositionString *pOtherCompositionString = pComposStr;
+        pComposStr.Clear();
+        pOtherCompositionString->Reformat();
+        if (pOtherCompositionString)
+            pOtherCompositionString->Release();
+    }
+}
+
+namespace Scaleform { namespace GFx { namespace Text {
 
 unsigned __int64 EditorKit::TextPos2GlyphOffset(unsigned __int64 aiValue) {
     if (HasCompositionString() && aiValue > pComposStr->GetPosition())

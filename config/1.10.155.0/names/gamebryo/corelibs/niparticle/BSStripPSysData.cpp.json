@@ -11,33 +11,15 @@
 "ISQRT_ADDITIVE_CONSTANT_f": "ISQRT_ADDITIVE_CONSTANT",
 "ISQRT_FACTOR_f": "ISQRT_FACTOR"
 },
-"3": {
-"??0BSStripPSysData@f4m_141c7d600@@QEAA@G_NGMM0@Z": "??0BSStripPSysData@@QEAA@G_NGMM0@Z",
-"??0NiPSysData@f4m_141c7d070@@IEAA@XZ": "??0NiPSysData@@IEAA@XZ",
-"??0NiPSysData@f4m_141c7d600@@QEAA@G_N0@Z": "??0NiPSysData@@QEAA@G_N0@Z",
-"??_7BSStripPSysData@f4m_141c7d070@@6B@": "??_7BSStripPSysData@@6B@",
-"??_7BSStripPSysData@f4m_141c7d600@@6B@": "??_7BSStripPSysData@@6B@",
-"?Allocate@MemoryManager@f4m_141c7d070@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
-"?CopyMembers@BSStripPSysData@f4m_141c7d070@@QEAAXPEAV12@AEAVNiCloningProcess@2@@Z": "?CopyMembers@BSStripPSysData@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z",
-"?CreateClone@BSStripPSysData@f4m_141c7d070@@UEAAPEAVNiObject@2@AEAVNiCloningProcess@2@@Z": "?CreateClone@BSStripPSysData@@UEAAPEAVNiObject@@AEAVNiCloningProcess@@@Z",
-"?DAT_1438cc980@f4m_141c7d070@@3PADA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@f4m_141c7d070@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?NiMalloc@f4m_141c7d600@@YAPEAX_K@Z": "?_NiMalloc@@YAPEAX_K@Z",
-"?UpdateInitState@MemoryManager@f4m_141c7d070@@KAXPEADPEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?etMemContextS@f4m_141c7d070@@3W4MEM_CONTEXT@1@A": "?etMemContextS@@3W4MEM_CONTEXT@@A"
-},
 "4": {
 "?DAT_142c97370@f4m_141c7d930@@3MB": "__real@3c888889",
 "?PackParticleStripUtil_GetVerts@f4m_141c7d930@@YA_NQEAPEBVNiPoint3@@PEBV2@1MQEAV2@2AEAV2@@Z": "?PackParticleStripUtil_GetVerts@@YA_NQEAPEBVNiPoint3@@PEBV1@1MQEAV1@2AEAV1@@Z",
 "?UpdatePoints@BSStripPSysData@f4m_141c7d930@@QEAAXGMPEAVNiPoint3@@PEAVNiColorA@2@@Z": "?UpdatePoints@BSStripPSysData@@QEAAXGMPEAVNiPoint3@@PEAVNiColorA@@@Z"
 },
 "5": {
-"?CopyMembers@BSStripPSysData@f4m_141c7d160@@QEAAXPEAV12@AEAVNiCloningProcess@2@@Z": "?CopyMembers@BSStripPSysData@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z",
-"?CopyMembers@NiPSysData@f4m_141c7d160@@QEAAXPEAV12@AEAVNiCloningProcess@2@@Z": "?CopyMembers@NiPSysData@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z",
 "?CreatePointData@BSStripPSysData@f4m_141c7d2c0@@IEAAXG@Z": "?CreatePointData@BSStripPSysData@@IEAAXG@Z",
 "?LoadBinary@BSStripPSysData@f4m_141c7d2c0@@UEAAXAEAVNiStream@2@@Z": "?LoadBinary@BSStripPSysData@@UEAAXAEAVNiStream@@@Z",
 "?LoadBinary@NiPSysData@f4m_141c7d2c0@@UEAAXAEAVNiStream@2@@Z": "?LoadBinary@NiPSysData@@UEAAXAEAVNiStream@@@Z",
-"?NiMalloc@f4m_141c7d160@@YAPEAX_K@Z": "?_NiMalloc@@YAPEAX_K@Z",
 "?NiMalloc@f4m_141c7d2c0@@YAPEAX_K@Z": "?_NiMalloc@@YAPEAX_K@Z",
 "?RegisterType_BSStripPSysData@f4m_142af3ef0@@YAXXZ": "`dynamic initializer for 'BSStripPSysData::ms_RTTI''",
 "BSStripPSysData_GetPointColor": "?GetPointColor@BSStripPSysData@@QEBAPEBVNiColorA@@GG@Z",

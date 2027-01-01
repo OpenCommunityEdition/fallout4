@@ -12,26 +12,6 @@
 #include <xmmintrin.h>
 #include <emmintrin.h>
 
-// @f4 0x142934790
-// FffTriFileDataS::GetDiffMorph   trifileio.cpp:635
-namespace f4m_1429347a0 {
-struct Entry_1429347a0 {
-    char data[0x38];
-};
-struct Array_1429347a0 {
-    Entry_1429347a0* data;  // 00
-    char pad08[8];
-    uint32_t count;         // 10
-};
-
-// Entry index (relative to null when the array is empty).
-Entry_1429347a0* FffTriFileDataS_GetDiffMorph(Array_1429347a0* array, void* unused, uint32_t index)
-{
-    Entry_1429347a0* data = array->count ? array->data : 0;
-    return &data[index];
-}
-}   // namespace f4m_1429347a0
-
 // @f4 0x1429347c0
 // FffTriFileDataS::AccessDMVBuffer   trifileio.cpp:649
 namespace f4m_1429347d0 {
@@ -323,27 +303,6 @@ BSFixedString const& FffTriFileDataS::GetDMName(unsigned int auiIndex) const
     return *result;
 }
 }   // namespace f4m_1429349d0
-
-// @f4 0x142934a60
-// FffTriFileDataS::GetStatMorph   trifileio.cpp:745
-namespace f4m_142934a70 {
-struct Entry_142934a70 {
-    char data[0x30];
-};
-struct Array_142934a70 {
-    char pad00[0x18];
-    Entry_142934a70* data;  // 18
-    char pad20[8];
-    uint32_t count;         // 28
-};
-
-// Entry index (relative to null when the array is empty).
-Entry_142934a70* FffTriFileDataS_GetStatMorph(Array_142934a70* array, void* unused, uint32_t index)
-{
-    Entry_142934a70* data = array->count ? array->data : 0;
-    return &data[index];
-}
-}   // namespace f4m_142934a70
 
 // @f4 0x142934a90
 // FffTriFileDataS::AccessSMVBuffer   trifileio.cpp:756

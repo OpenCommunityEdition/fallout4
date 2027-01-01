@@ -1,5 +1,7 @@
 #include "bscore/memorycontexttracker.h"
 #include "bscore/memorydefs.h"
+#include "bscore/memorymanager.h"
+#include "bscore/newoverloads.h"
 #include "bsmenu/bsscaleformfileopener.h"
 #include "bsmenu/bsscaleformfileopener.local.h"
 #include "bsresource/bsresourceentrydb.h"
@@ -17,6 +19,16 @@ FileData::FileData(unsigned int auiFileSize, const BSFixedString &arTextName) : 
 
 FileData::~FileData() {}
 
+}  // namespace ScaleformFile
+
+void *ScaleformFile::FileData::QFileData() { return uiFileSize ? this + 1 : nullptr; }
+
+void *ScaleformFile::FileData::operator new(unsigned __int64 auiObjectSize, unsigned int auiBufferSize) {
+    return ourMalloc(auiObjectSize + auiBufferSize);
+}
+
+namespace ScaleformFile {
+
 DBTraits::ArgsType::ArgsType() {}
 
 DBTraits::ArgsType::ArgsType(const char *apRealPath) : RealPath(apRealPath) {}
@@ -26,6 +38,9 @@ bool DBTraits::IsReleasable(const BSResource::ID &arID, FileData *const &arFileD
 }
 
 MemoryFile::~MemoryFile() {}
+
+BSResource::ID SWFExt(".swf");
+BSResource::ID GFXExt(".gfx");
 
 }  // namespace ScaleformFile
 
@@ -38,6 +53,10 @@ Scaleform::File *BSScaleformFileOpener::OpenFile(const char *purl, int flags, in
 
 __int64 BSScaleformFileOpener::GetFileModifyTime(const char *apString) {
     return 0;
+}
+
+bool BSScaleformFileOpener::ExistsIn(const char *apFilePath) {
+    return BSResource::EntryDB<ScaleformFile::DBTraits>::QInstance().ExistsIn(BSResource::ID(apFilePath));
 }
 
 void BSScaleformFileOpener::FlushReleases(bool abAllBuckets) {

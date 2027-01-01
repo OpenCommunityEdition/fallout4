@@ -136,49 +136,6 @@ extern "C" uint8_t* hclUpdateAllVertexFramesOperator_spuSupported(Cls_141e27ec0*
 }
 }   // namespace f4m_141e27ec0
 
-// @f4 0x141e27f60
-// hclUpdateAllVertexFramesOperator::getBufferUsage   hclupdateallvertexframesoperatorcpu.cpp:40
-namespace f4m_141e27f70 {
-struct hclBufferUsage;
-
-void hclBufferUsageTracker_flagTrianglesRead(hclBufferUsage* usage, uint32_t bufferIndex);
-void hclBufferUsageTracker_flagAllVerticesRead(hclBufferUsage* usage, uint32_t bufferIndex, uint32_t component);
-void hclBufferUsageTracker_flagAllVerticesWritten(hclBufferUsage* usage, uint32_t bufferIndex, uint32_t component);
-
-// src: RTTI (class name)
-class hclUpdateAllVertexFramesOperator {
-public:
-    void registerBufferUsage(hclBufferUsage* usage) const;
-
-    char base[0x80];
-    uint32_t bufferIdx;
-    uint32_t pad84;
-    bool updateNormals;
-    bool updateTangents;
-    bool updateBiTangents;
-};
-
-// src: reasoned name (virtual slot 7: declares which buffer components the operator reads and writes)
-void hclUpdateAllVertexFramesOperator::registerBufferUsage(hclBufferUsage* usage) const
-{
-    if (updateNormals) {
-        hclBufferUsageTracker_flagTrianglesRead(usage, bufferIdx);
-        hclBufferUsageTracker_flagAllVerticesRead(usage, bufferIdx, 0);
-        hclBufferUsageTracker_flagAllVerticesWritten(usage, bufferIdx, 1);
-    }
-    if (updateTangents) {
-        hclBufferUsageTracker_flagAllVerticesRead(usage, bufferIdx, 0);
-        hclBufferUsageTracker_flagAllVerticesRead(usage, bufferIdx, 1);
-        hclBufferUsageTracker_flagAllVerticesWritten(usage, bufferIdx, 2);
-    }
-    if (updateBiTangents) {
-        hclBufferUsageTracker_flagAllVerticesRead(usage, bufferIdx, 0);
-        hclBufferUsageTracker_flagAllVerticesRead(usage, bufferIdx, 1);
-        hclBufferUsageTracker_flagAllVerticesWritten(usage, bufferIdx, 3);
-    }
-}
-}   // namespace f4m_141e27f70
-
 // @f4 0x141e28060
 // hclUpdateAllVertexFramesOperator::executeCpu   hclupdateallvertexframesoperatorcpu.cpp:71
 namespace f4m_141e28070 {
@@ -357,4 +314,3 @@ void hclNormalsFlipper::hclNormalsFlipper_flip_8_normals(hkUint8 byte_flip, hkVe
     N7.mul(f7);
 }
 }   // namespace f4m_141e282b0
-

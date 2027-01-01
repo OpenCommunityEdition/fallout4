@@ -3,18 +3,6 @@
 #include <string.h>
 #include <stdint.h>
 
-// @f4 0x14296e980
-// BSSHA1::Value::Value   bssha1.cpp:157
-namespace f4m_14296e990 {
-void BSSHA1_Generate(void* apThis);
-
-void* BSSHA1_Value_ctor(void* apThis)
-{
-	BSSHA1_Generate(apThis);
-	return apThis;
-}
-}   // namespace f4m_14296e990
-
 // @f4 0x14296e9a0
 // BSSHA1::Generate   bssha1.cpp:40
 namespace f4m_14296e9b0 {

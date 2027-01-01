@@ -1,15 +1,4 @@
 {
-"3": {
-"??0Ctor_FUN_141bda940@f4m_141bcf770@@QEAA@XZ": "??0NiBackToFrontAccumulator@@QEAA@XZ",
-"??_7NiAlphaAccumulator@f4m_141bcf770@@6B@": "??_7NiAlphaAccumulator@@6B@",
-"?DAT_1438cc980@f4m_141bcf770@@3UHeap@1@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@f4m_141bcf770@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?MemoryManager_Allocate@Heap@f4m_141bcf770@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
-"?MemoryManager_UpdateInitState@Heap@f4m_141bcf770@@QEAAXPEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?NiAlphaAccumulator_CreateClone@NiAlphaAccumulator@f4m_141bcf770@@QEAAPEAU12@AEAUClone@2@@Z": "?CreateClone@NiAlphaAccumulator@@UEAAPEAVNiObject@@AEAVNiCloningProcess@@@Z",
-"?NiBackToFrontAccumulator_CopyMembers@Ctor_FUN_141bda940@f4m_141bcf770@@QEAAXPEAU12@PEAUClone@2@@Z": "?CopyMembers@NiBackToFrontAccumulator@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z",
-"?etMemContextS@f4m_141bcf770@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
-},
 "4": {
 "?DAT_142e19488@f4m_141bcf900@@3UAlphaAccumulatorDispatch@1@B": "??_7NiAlphaAccumulator@@6B@",
 "?DAT_1438cc980@f4m_141bcf900@@3VMemoryManager@@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",

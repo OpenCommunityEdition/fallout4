@@ -1,19 +1,11 @@
 {
-"2": {
-"?IsEqual@BSWindModifier@f4m_141cbba00@@UEAA_NPEAVNiObject@@@Z": "?IsEqual@BSWindModifier@@UEAA_NPEAVNiObject@@@Z",
-"?IsEqual@NiPSysModifier@f4m_141cbba00@@UEAA_NPEAVNiObject@@@Z": "?IsEqual@NiPSysModifier@@UEAA_NPEAVNiObject@@@Z"
-},
 "3": {
 "?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
-"?BSWindModifier_CreateObject@f4m_141cbba50@@YAPEAUResult1@1@XZ": "?CreateObject@BSWindModifier@@SAPEAVNiObject@@XZ",
 "?BSWindModifier_SetWind@f4m_141cbbb10@@YAXMM@Z": "?SetWind@BSWindModifier@@SAXMM@Z",
 "?BSWindModifier_WindDir@f4m_141cbbb10@@3VNiPoint3@1@A": "?WindDir@BSWindModifier@@1VNiPoint3@@A",
 "?BSWindModifier_WindDir@f4m_141cbbba0@@3MA": "?WindDir@BSWindModifier@@1VNiPoint3@@A",
 "?BSWindModifier_WindDir@f4m_142af4770@@3MA": "?WindDir@BSWindModifier@@1VNiPoint3@@A",
 "?BSWindModifier_ms_RTTI@f4m_142af47b0@@3EA": "?ms_RTTI@BSWindModifier@@2VNiRTTI@@B",
-"?DAT_142e2f118@f4m_141cbba50@@3PAPEAXA": "??_7BSWindModifier@@6B@",
-"?DAT_1438cc980@f4m_141cbba50@@3VMemoryManager@@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@f4m_141cbba50@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
 "?DAT_145c08da4@f4m_142af4770@@3MA": "?ZERO@NiPoint3@@2V1@B+0x4",
 "?DAT_145c08da8@f4m_141cbbb10@@3MA": "?ZERO@NiPoint3@@2V1@B+0x8",
 "?DAT_145c08da8@f4m_142af4770@@3MA": "?ZERO@NiPoint3@@2V1@B+0x8",
@@ -21,8 +13,6 @@
 "?DAT_146098bf4@f4m_142af4770@@3MA": "?WindDir@BSWindModifier@@1VNiPoint3@@A+0x4",
 "?DAT_146098bf8@f4m_141cbbba0@@3MA": "?WindDir@BSWindModifier@@1VNiPoint3@@A+0x8",
 "?DAT_146098bf8@f4m_142af4770@@3MA": "?WindDir@BSWindModifier@@1VNiPoint3@@A+0x8",
-"?MemoryManager_UpdateInitState@f4m_141cbba50@@YAXPEAX0@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?NiPSysModifier_ctor@f4m_141cbba50@@YAXPEAUResult1@1@@Z": "??0NiPSysModifier@@IEAA@XZ",
 "?NiPSysModifier_ms_RTTI@f4m_142af47b0@@3EA": "?ms_RTTI@NiPSysModifier@@2VNiRTTI@@B",
 "?NiPoint3_ZERO@f4m_142af4770@@3MA": "?ZERO@NiPoint3@@2V1@B",
 "?NiRTTI_ctor@f4m_142af47b0@@YAXPEAXPEBD0@Z": "??0NiRTTI@@QEAA@PEBDPEBV0@@Z",

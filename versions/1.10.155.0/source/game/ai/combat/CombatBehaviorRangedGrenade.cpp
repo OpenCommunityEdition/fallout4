@@ -91,3 +91,7 @@ void CombatBehaviorContextGrenade::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer)
     apLoadGameBuffer->LoadDataEndian(&fExplosionRadius, 4, 4);
     fLastThrowTimeStamp.LoadGame(apLoadGameBuffer);
 }
+
+void CombatBehaviorGrenadeThrow::Exit() {
+    GetContext()->FinishThrow();
+}

@@ -30,6 +30,8 @@ SettingT<INISettingCollection> bSaveGameOnQuitToMainMenu("bSaveGameOnQuitToMainM
 
 namespace nsPauseMenu {
 
+BSFixedString TogglePauseFS("TogglePauseFS");
+
 PopulateHelpFunctor::PopulateHelpFunctor(Scaleform::GFx::Movie &arMovie, Scaleform::GFx::Value &arHelpTopicList) : rMovie(arMovie),
                                          rHelpTopicList(arHelpTopicList), uiHelpIndex(0) {}
 

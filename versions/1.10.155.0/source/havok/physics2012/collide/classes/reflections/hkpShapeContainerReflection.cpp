@@ -5,9 +5,9 @@
 #include "havok/physics2012/collide/shape/hkpshapecontainer.h"
 
 extern hkClass hkpShapeContainerClass;
-extern const hkClass hkpSingleShapeContainerClass;
 extern const hkClass hkpShapeClass;
-extern const hkClass hkpShapeContainerClass;
+
+extern const hkClass hkpSingleShapeContainerClass;
 extern const hkTypeInfo hkpSingleShapeContainerTypeInfo;
 
 const hkClass &hkpShapeContainer::staticClass() {

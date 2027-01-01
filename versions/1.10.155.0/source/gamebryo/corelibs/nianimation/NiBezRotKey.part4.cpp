@@ -52,19 +52,6 @@ uint32_t NiBezRotKey_RegisterLoader()
 }
 }   // namespace f4m_141c4c5f0
 
-// @f4 0x141c4c890
-// NiBezRotKey::Copy   nibezrotkey.cpp:49
-namespace f4m_141c4c8a0 {
-// Same code as 0x1402a2c30 (matched). Original name unknown.
-struct S_141c4c8a0 { uint32_t f0,f1,f2,f3,f4,f5,f6,f7,f8; };
-void NiBezRotKey_Copy_2(S_141c4c8a0* self, S_141c4c8a0* src)
-{
-    self->f0 = src->f0; self->f1 = src->f1; self->f2 = src->f2;
-    self->f3 = src->f3; self->f4 = src->f4; self->f5 = src->f5;
-    self->f6 = src->f6; self->f7 = src->f7; self->f8 = src->f8;
-}
-}   // namespace f4m_141c4c8a0
-
 // @f4 0x141c4cd00
 // NiBezRotKey::FillDerivedVals   nibezrotkey.cpp:80
 namespace f4m_141c4cd10 {

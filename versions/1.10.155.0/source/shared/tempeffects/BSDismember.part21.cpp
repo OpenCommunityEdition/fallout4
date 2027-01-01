@@ -6989,67 +6989,6 @@ void* init_MaxKeyValue_6(void) {
 }
 }   // namespace f4m_1429bfb60
 
-// @f4 0x1429bfc20
-// `dynamic initializer for 'BSDismembermentExtraData::ms_RTTI''   bsdismember.cpp:674
-namespace f4m_1429bfc30 {
-void NiRTTI_ctor(void* typeInfo, const char* typeName, void* typeData);
-extern uint8_t BSDismembermentExtraData_ms_RTTI;
-extern uint8_t NiIntegerExtraData_ms_RTTI;
-
-// Registers the BSDismembermentExtraData type.
-// src: string "BSDismembermentExtraData" in the executable
-void init_ms_RTTI()
-{
-    NiRTTI_ctor(&BSDismembermentExtraData_ms_RTTI, "BSDismembermentExtraData", &NiIntegerExtraData_ms_RTTI);
-}
-}   // namespace f4m_1429bfc30
-
-// @f4 0x1429bfc40
-// `dynamic initializer for 'BSDismembermentLimbExtraData::ms_RTTI''   bsdismember.cpp:692
-namespace f4m_1429bfc50 {
-extern "C" {
-void NiRTTI_ctor(void* a, const char* name, void* c);
-extern uint8_t BSDismembermentLimbExtraData_ms_RTTI;
-extern uint8_t NiIntegerExtraData_ms_RTTI;
-}
-
-// src: string BSDismembermentLimbExtraData; registers this Gamebryo type.
-void RegisterType_BSDismembermentLimbExtraData()
-{
-    NiRTTI_ctor(&BSDismembermentLimbExtraData_ms_RTTI, "BSDismembermentLimbExtraData", &NiIntegerExtraData_ms_RTTI);
-}
-}   // namespace f4m_1429bfc50
-
-// @f4 0x1429bfc60
-// `dynamic initializer for 'BSDismembermentExtraData::sTag''   bsdismember.cpp:675
-namespace f4m_1429bfc70 {
-extern unsigned char BSDismembermentExtraData_sTag[];
-void BSFixedString_ctor(void*, const char*);
-void atexit_f(void (*)());
-void destroy_sTag();
-
-void init_sTag()
-{
-    BSFixedString_ctor(BSDismembermentExtraData_sTag, "BDY");
-    atexit_f(destroy_sTag);
-}
-}   // namespace f4m_1429bfc70
-
-// @f4 0x1429bfc90
-// `dynamic initializer for 'BSDismembermentLimbExtraData::sTag''   bsdismember.cpp:693
-namespace f4m_1429bfca0 {
-extern unsigned char BSDismembermentLimbExtraData_sTag[];
-void BSFixedString_ctor(void*, const char*);
-void atexit_f(void (*)());
-void destroy_sTag_2();
-
-void init_sTag_2()
-{
-    BSFixedString_ctor(BSDismembermentLimbExtraData_sTag, "LMB");
-    atexit_f(destroy_sTag_2);
-}
-}   // namespace f4m_1429bfca0
-
 // @f4 0x142b61fd0
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSRes
 namespace f4m_142b61fe0 {
@@ -7069,25 +7008,3 @@ void destroy_MaxKeyValue_12()
 {
 }
 }   // namespace f4m_142b61ff0
-
-// @f4 0x142b62070
-// `dynamic atexit destructor for 'BSDismembermentExtraData::sTag''
-namespace f4m_142b62080 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char BSDismembermentExtraData_sTag;
-void BSFixedString_dtor(void *object);
-
-void destroy_sTag() { BSFixedString_dtor(&BSDismembermentExtraData_sTag); }
-}   // namespace f4m_142b62080
-
-// @f4 0x142b62080
-// `dynamic atexit destructor for 'BSDismembermentLimbExtraData::sTag''
-namespace f4m_142b62090 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char BSDismembermentLimbExtraData_sTag;
-void BSFixedString_dtor(void *object);
-
-void destroy_sTag_2() { BSFixedString_dtor(&BSDismembermentLimbExtraData_sTag); }
-}   // namespace f4m_142b62090

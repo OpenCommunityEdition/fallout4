@@ -700,18 +700,6 @@ void PathBuilderFlight_init_autoRegisterPathBuilderFlyTakeOffPath()
 }
 }   // namespace f4m_142a66b30
 
-// @f4 0x142a66c40
-// `anonymous namespace'::`dynamic initializer for 'fFlightPathDefaultTurnSpeed''   pathbuilderflight.cpp:49
-namespace f4m_142a66c50 {
-extern float DEG_90_f;
-extern float fFlightPathDefaultTurnSpeed_f;
-
-void init_fFlightPathDefaultTurnSpeed()
-{
-    fFlightPathDefaultTurnSpeed_f = DEG_90_f;
-}
-}   // namespace f4m_142a66c50
-
 // @f4 0x142bbe6f0
 // PathBuilderFlight::`dynamic atexit destructor for 'autoRegisterPathBuilderFlyActionPath''
 namespace f4m_142bbe700 {

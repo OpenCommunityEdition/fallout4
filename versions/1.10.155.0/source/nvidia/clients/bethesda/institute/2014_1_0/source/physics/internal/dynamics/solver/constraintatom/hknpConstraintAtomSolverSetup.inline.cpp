@@ -1,8 +1,10 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hknpConstraintAtomSolverSetup.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) hkpConstraintQueryIn;
 class __declspec(dllexport) hknpConstraint;
 namespace hknpConstraintAtomSolverSetup { struct __declspec(dllexport) ConstraintState; }
 class __declspec(dllexport) hkpVelocityAccumulator;
+class __declspec(dllexport) hkpJacobianSchema;
 
 #include "havok/common/base/algorithm/sort/hksort.h"
 #include "havok/common/base/container/array/hkarray.h"
@@ -25,6 +27,7 @@ class __declspec(dllexport) hkpVelocityAccumulator;
 #include "havok/source/common/base/container/blockstream/hkblockstream.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/types/hkhandle.h"
+#include "havok/source/physics/constraintsolver/constraint/hkpconstraintqueryin.h"
 #include "havok/source/physics/constraintsolver/solve/hkpsolverinfo.h"
 #include "havok/source/physics/internal/dynamics/solver/constraintatom/hknpconstraintatomsolversetup.h"
 #include "havok/source/physics/physics/dynamics/constraint/hknpconstraint.h"

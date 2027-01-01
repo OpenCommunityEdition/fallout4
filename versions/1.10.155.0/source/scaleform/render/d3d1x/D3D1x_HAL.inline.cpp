@@ -1,5 +1,6 @@
 // The inline functions and templates of headers that the original's compiler wrote out for D3D1x_HAL.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+namespace Scaleform { namespace Render { struct __declspec(dllexport) BlurFilterParams; } }
 namespace Scaleform { namespace Render { struct __declspec(dllexport) ImageFillMode; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) RenderBuffer; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) ScopedRenderEvent; } }
@@ -65,6 +66,7 @@ namespace Scaleform { namespace Render { class __declspec(dllexport) RenderEvent
 #include "scaleform/render/render_containers.h"
 #include "scaleform/render/render_cxform.h"
 #include "scaleform/render/render_events.h"
+#include "scaleform/render/render_filterparams.h"
 #include "scaleform/render/render_filters.h"
 #include "scaleform/render/render_filtersle.h"
 #include "scaleform/render/render_hal.h"

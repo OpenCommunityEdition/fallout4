@@ -50,6 +50,7 @@ template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
 #ifdef BETAVERSION
+template BSTSmartPointer<BSNavmesh, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(BSTSmartPointer<NavMesh, ::BSTSmartPointerIntrusiveRefCount> const &);
 template unsigned int BSCRC32::CRC<NavMesh *>(NavMesh *const &, unsigned int);
 template unsigned int BSCRC32::CRC<NavMesh *>(NavMesh *const &, unsigned int, BSIntToType<8>);
 template bool BSTScatterTableKernel<BSTScatterTableTraits<TESObjectCELL *, NiPointer<NiNode>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESObjectCELL *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESObjectCELL *, NiPointer<NiNode>, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConditionalRemoveAt<BSTScatterTableKernel<BSTScatterTableTraits<TESObjectCELL *, NiPointer<NiNode>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESObjectCELL *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESObjectCELL *, NiPointer<NiNode>, ::BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchFunctor>(BSTScatterTableEntry<TESObjectCELL *, NiPointer<NiNode>, ::BSTScatterTableDefaultKVStorage> *, unsigned int, TESObjectCELL *const &, BSTScatterTableKernel<BSTScatterTableTraits<TESObjectCELL *, NiPointer<NiNode>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESObjectCELL *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESObjectCELL *, NiPointer<NiNode>, ::BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchFunctor &);

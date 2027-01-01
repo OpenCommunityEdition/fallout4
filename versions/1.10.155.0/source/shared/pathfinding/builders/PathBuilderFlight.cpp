@@ -18,11 +18,13 @@ namespace PathBuilderFlight { bool BuildFlightLandPath(const BSTSmartPointer<Pat
 namespace PathBuilderFlight { bool BuildFlightOrbitPath(const BSTSmartPointer<PathingRequestFlyOrbit, BSTSmartPointerIntrusiveRefCount> &, const BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> &); }
 namespace PathBuilderFlight { bool BuildFlightPath(const BSTSmartPointer<PathingRequestFly, BSTSmartPointerIntrusiveRefCount> &, const BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> &); }
 namespace PathBuilderFlight { bool BuildFlightTakeOffPath(const BSTSmartPointer<PathingRequestFlyTakeOff, BSTSmartPointerIntrusiveRefCount> &, const BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> &); }
+extern const float DEG_90;
 
 SettingT<INISettingCollection> fFlightLandingSearchRadiusBaseDefault("fFlightLandingSearchRadiusBaseDefault:Pathfinding", 550.0f);
 
 namespace {
 
+const float fFlightPathDefaultTurnSpeed = DEG_90;
 SettingT<INISettingCollection> bFlightFavorXYCorrectionOnPathFailure("bFlightFavorXYCorrectionOnPathFailure:Pathfinding", true);
 
 }  // namespace

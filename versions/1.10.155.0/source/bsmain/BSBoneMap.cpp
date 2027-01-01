@@ -13,6 +13,8 @@
 #include "gamebryo/corelibs/nimain/nirefobject.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
 
+const BSFixedString BSBoneMap::TagS("BOM");
+
 BSBoneMap::BSBoneMap() : NiExtraData(TagS) {}
 
 namespace {
@@ -66,3 +68,7 @@ bool BoneMapCompareFunc::QIsEqual() const {
 }
 
 }  // namespace
+
+NiObject *BSBoneMap::CreateObject() {
+    return new BSBoneMap;
+}

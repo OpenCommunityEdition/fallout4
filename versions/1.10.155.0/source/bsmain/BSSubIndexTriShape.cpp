@@ -1,16 +1,30 @@
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
+#include "bscore/memorycontexttracker.h"
+#include "bscore/memorydefs.h"
 #include "bsgraphics/bsgraphicsrenderer.h"
 #include "bsgraphics/win32/bsgraphicsrenderer_win32.h"
 #include "bsmain/bssubindextrishape.h"
 #include "gamebryo/corelibs/nimain/bsgeometry.h"
 #include "gamebryo/corelibs/nimain/bsgeometrysegmentdata.h"
+#include "gamebryo/corelibs/nimain/bsskininstance.h"
 #include "gamebryo/corelibs/nimain/bstrishape.h"
 #include "gamebryo/corelibs/nimain/nicloningprocess.h"
+#include "gamebryo/corelibs/nimain/nicollisionobject.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
+#include "gamebryo/corelibs/nimain/nitimecontroller.h"
 
+#undef BS_FILE
+#define BS_FILE "BSSubIndexTriShape.cpp"
 namespace BSGraphics { extern Renderer gRenderer; }
+
+BSSubIndexTriShape::BSSubIndexTriShape(void *apRendererData, unsigned __int64 auiVertexDesc, unsigned int auiVertexCount,
+    unsigned int auiTriangleCount, unsigned int auiSegmentCount) : BSTriShape(apRendererData, auiVertexDesc, auiVertexCount,
+    auiTriangleCount), spSegmentData(new BSGeometrySegmentData(auiSegmentCount, auiTriangleCount)), pCustomIndexBuffer(0),
+    uiNumCustomIndices(0) {
+    ucType = 8;
+}
 
 BSSubIndexTriShape::BSSubIndexTriShape() {
     spSegmentData = 0;
@@ -55,6 +69,11 @@ void BSSubIndexTriShape::KillCustomIndexBuffer() {
         pCustomIndexBuffer = 0;
         uiNumCustomIndices = 0;
     }
+}
+
+NiObject *BSSubIndexTriShape::CreateObject() {
+    AutoMemContext tempMemContext(MC_GB_SYSTEM, true, BS_FILE, 128);
+    return new BSSubIndexTriShape;
 }
 
 namespace CreateNS_BSSubIndexTriShape {

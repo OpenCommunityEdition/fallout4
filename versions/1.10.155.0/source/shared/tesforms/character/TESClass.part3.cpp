@@ -643,19 +643,6 @@ void TESDataHandler::TESDataHandler_ForEachFormOfType(int aeType, Lambda& arFunc
 }
 }   // namespace f4m_1405a3880
 
-// @f4 0x1429d5930
-// `anonymous namespace'::`dynamic initializer for 'TESClassregister''   tesclass.cpp:66
-namespace f4m_1429d5940 {
-extern unsigned char DAT_1459dac40[];
-void RegisterComponentAccessFunction_ctor(void*, unsigned char, void (*)());
-void GetComponentsTESClass_f();
-
-void init_TESClassregister()
-{
-    RegisterComponentAccessFunction_ctor(DAT_1459dac40, 0xd, GetComponentsTESClass_f);
-}
-}   // namespace f4m_1429d5940
-
 // @f4 0x1429d5950
 // `anonymous namespace'::`dynamic initializer for 'sClassFactory''   tesclass.cpp:64
 namespace f4m_1429d5960 {

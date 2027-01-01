@@ -1185,18 +1185,6 @@ int MoveMapRefFunctor_op_call(Mgr_140841e10* self, Target_140841e10* target)
 }
 }   // namespace f4m_140841e10
 
-// @f4 0x142a6fbc0
-// `dynamic initializer for 'WorldCameraMode::MapTimer''   worldcameramode.cpp:70
-namespace f4m_142a6fbd0 {
-extern unsigned char WorldCameraMode_MapTimer[];
-void BSTimer_Init(void* apData, int aiValue);
-
-void init_MapTimer()
-{
-	BSTimer_Init(WorldCameraMode_MapTimer, 0);
-}
-}   // namespace f4m_142a6fbd0
-
 // @f4 0x142a6fc10
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTraits<BGSTerrainVisibilityDataDB::DBTraits,BSResource::Ent   bsresourcestreamer.h:162
 namespace f4m_142a6fc20 {

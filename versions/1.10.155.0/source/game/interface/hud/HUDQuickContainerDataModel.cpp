@@ -18,6 +18,7 @@
 #include "game/ai/powerarmor.h"
 #include "game/ai/processlists.h"
 #include "game/ai/viewcaster.h"
+#include "game/debug/overlay/hudmenuoverlay.h"
 #include "game/interface/hud/hudevents.h"
 #include "game/interface/hud/hudmodes.h"
 #include "game/interface/hud/hudquickcontainerdatamodel.h"
@@ -282,7 +283,7 @@ HUDQuickContainerDataModel::~HUDQuickContainerDataModel() {
 }
 
 void HUDQuickContainerDataModel::UpdateHUDModel() {
-    AutoMemContext tempMemContext35(MC_UI_SYSTEM, true, BS_FILE, 883);
+    AutoMemContext tempMemContext35(MC_UI_SYSTEM, true, BS_FILE, 420);
 
     UI_DEBUG_CALCULATION(userEventActivationEnabled, [&]() {
         return BSInputEnableManager::QInstance().UserEventEnabled(UserEvents::UEF_ACTIVATE | UserEvents::UEF_MENU);
@@ -845,7 +846,7 @@ void HUDQuickContainerDataModel::HandleEvent(const ButtonEvent *apEvent) {
 
 float HUDQuickContainerDataModel::GetHoldDownTime() const {
     if (LastRepeatTime.QHasValue())
-        return fKeyboardRepeatRate_G.Float() + LastRepeatTime.QValue();
+        return LastRepeatTime.QValue() + fKeyboardRepeatRate_G.Float();
     return fKeyboardRepeatDelay_G.Float();
 }
 

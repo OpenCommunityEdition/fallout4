@@ -205,50 +205,6 @@ void hkBlockStreamBase_Writer_setToEndOfStream(int64_t *argument1,int64_t argume
 }
 }   // namespace f4m_14175e650
 
-// @f4 0x14175e680
-// hkBlockStreamBase::Writer::batchReserveAndAdvance   hkblockstreambaseiterators.cpp:287
-namespace f4m_14175e690 {
-class hkBlockStreamBase
-{
-public:
-	class Writer
-	{
-	public:
-		void batchReserveAndAdvance(int numElements, int elementSize);
-
-	protected:
-		void* allocateAndAccessNewBlock();
-
-	public:
-		uint8_t unk00[0x10];
-		int m_currentByteLocation;     // 10
-		int m_numElementsInCurrentBlock;  // 14
-	};
-};
-
-static inline int Min2(int a, int b) { return a < b ? a : b; }
-
-// src: PC_PDB_2019 0x14175e690
-void hkBlockStreamBase::Writer::batchReserveAndAdvance(int numElements, int elementSize)
-{
-	const int byteLocation = m_currentByteLocation;
-	const int numInBlock = Min2(numElements, (0xFE0 - byteLocation) / elementSize);
-	if (numInBlock > 0) {
-		m_currentByteLocation = numInBlock * elementSize + byteLocation;
-		m_numElementsInCurrentBlock += numInBlock;
-		numElements -= numInBlock;
-	}
-	const int perBlock = 0xFE0 / elementSize;
-	while (numElements > 0) {
-		const int num = Min2(numElements, perBlock);
-		allocateAndAccessNewBlock();
-		m_numElementsInCurrentBlock += num;
-		m_currentByteLocation += num * elementSize;
-		numElements -= num;
-	}
-}
-}   // namespace f4m_14175e690
-
 // @f4 0x14175e730
 // hkBlockStreamBase::Writer::finalize   hkblockstreambaseiterators.cpp:327
 namespace f4m_14175e740 {

@@ -2,8 +2,9 @@
 // Once the code there uses them itself, their lines can go.
 #ifdef BETAVERSION
 class __declspec(dllexport) hkpCollisionFilter;
-class __declspec(dllexport) bhkMigrationCollisionFilter;
 class __declspec(dllexport) CMigrationFilter;
+class __declspec(dllexport) bhkMigrationCollisionFilter;
+class __declspec(dllexport) hkpCdBody;
 #endif
 
 #ifdef BETAVERSION

@@ -5,6 +5,8 @@ extern Scaleform::Alg::Random::Generator Generator_1;
 
 namespace Scaleform { namespace Alg {
 
+Scaleform::Alg::Random::Generator Generator_1;
+
 void Random::SeedRandom(unsigned long aiValue) {
     Generator_1.SeedRandom(aiValue);
 }

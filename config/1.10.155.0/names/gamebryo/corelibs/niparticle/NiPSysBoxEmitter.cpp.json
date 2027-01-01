@@ -1,32 +1,9 @@
 {
-"2": {
-"?init_ISQRT_ADDITIVE_CONSTANT@f4m_142af3080@@YAXXZ": "`dynamic initializer for 'ISQRT_ADDITIVE_CONSTANT''",
-"?init_ISQRT_FACTOR@f4m_142af30a0@@YAXXZ": "`dynamic initializer for 'ISQRT_FACTOR''",
-"DAT_142c5d278": "__real@bf000000",
-"DAT_142d055b0": "__real@3f758559",
-"DAT_142d055b4": "__real@3f800a31",
-"ISQRT_ADDITIVE_CONSTANT_f": "ISQRT_ADDITIVE_CONSTANT",
-"ISQRT_FACTOR_f": "ISQRT_FACTOR"
-},
-"3": {
-"??0NiPSysVolumeEmitter@f4m_141c6c990@@IEAA@XZ": "??0NiPSysVolumeEmitter@@IEAA@XZ",
-"??_7NiPSysBoxEmitter@f4m_141c6c990@@6B@": "??_7NiPSysBoxEmitter@@6B@",
-"?Allocate@MemoryManager@f4m_141c6c990@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
-"?CopyMembers@NiPSysVolumeEmitter@f4m_141c6c990@@QEAAXPEAV12@AEAVNiCloningProcess@2@@Z": "?CopyMembers@NiPSysVolumeEmitter@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z",
-"?CreateClone@NiPSysBoxEmitter@f4m_141c6c990@@UEAAPEAVNiObject@2@AEAVNiCloningProcess@2@@Z": "?CreateClone@NiPSysBoxEmitter@@UEAAPEAVNiObject@@AEAVNiCloningProcess@@@Z",
-"?DAT_1438cc980@f4m_141c6c990@@3PADA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@f4m_141c6c990@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?UpdateInitState@MemoryManager@f4m_141c6c990@@KAXPEADPEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?etMemContextS@f4m_141c6c990@@3W4MEM_CONTEXT@1@A": "?etMemContextS@@3W4MEM_CONTEXT@@A"
-},
 "4": {
 "?ComputeVolumeInitialPositionAndVelocity@NiPSysBoxEmitter@f4m_141c6ce70@@MEAAXAEAVNiTransform@@AEAVNiPoint3@@1@Z": "?ComputeVolumeInitialPositionAndVelocity@NiPSysBoxEmitter@@MEAAXAEAVNiTransform@@AEAVNiPoint3@@1@Z",
 "?Float0To1@BSRandom@f4m_141c6ce70@@YAMXZ": "?Float0To1@BSRandom@@YAMXZ"
 },
 "5": {
-"??0NiPSysBoxEmitter@f4m_141c6cd10@@QEAA@PEBDPEAVNiAVObject@1@MMMMMMMMMVNiColorA@1@MMMM@Z": "??0NiPSysBoxEmitter@@QEAA@PEBDPEAVNiAVObject@@MMMMMMMMMVNiColorA@@MMMM@Z",
-"??0NiPSysVolumeEmitter@f4m_141c6cd10@@IEAA@PEBDPEAVNiAVObject@1@MMMMMMVNiColorA@1@MMMM@Z": "??0NiPSysVolumeEmitter@@IEAA@PEBDPEAVNiAVObject@@MMMMMMVNiColorA@@MMMM@Z",
-"??_7NiPSysBoxEmitter@f4m_141c6cd10@@6B@": "??_7NiPSysBoxEmitter@@6B@",
 "?NiPSysBoxEmitter_ms_RTTI@f4m_142af3060@@3UTypeRegistration@1@A": "?ms_RTTI@NiPSysBoxEmitter@@2VNiRTTI@@B",
 "?NiPSysVolumeEmitter_ms_RTTI@f4m_142af3060@@3UTypeInfo@1@A": "?ms_RTTI@NiPSysVolumeEmitter@@2VNiRTTI@@B",
 "?NiRTTI_ctor@f4m_142af3060@@YAXPEAUTypeRegistration@1@PEBDPEAUTypeInfo@1@@Z": "??0NiRTTI@@QEAA@PEBDPEBV0@@Z",

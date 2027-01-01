@@ -3181,17 +3181,6 @@ uint16_t DirectX_PackedVector_XMConvertFloatToHalf(float Value)
 }
 }   // namespace f4m_1403aa990
 
-// @f4 0x1429cb6d0
-// `anonymous namespace'::`dynamic initializer for 'LoadedLandDataCacheLock''   tesland.cpp:5763
-namespace f4m_1429cb6e0 {
-extern int DAT_1459d6b9c;
-
-void init_LoadedLandDataCacheLock()
-{
-    DAT_1459d6b9c = 0;
-}
-}   // namespace f4m_1429cb6e0
-
 // @f4 0x1429cbe10
 // `anonymous namespace'::`dynamic initializer for 'sLandFactory''   tesland.cpp:123
 namespace f4m_1429cbe20 {

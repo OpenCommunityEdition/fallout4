@@ -2,6 +2,7 @@
 #include "bscore/bstarray.h"
 #include "bsmenu/components/bsgfxshaderfxtarget.h"
 #include "bsshader/uishaderfxinfo.h"
+#include "gamebryo/corelibs/nimain/nicolor.h"
 #include "gamebryo/corelibs/nimain/nirect.h"
 
 void BSGFxShaderFXTarget::AppendShaderFXInfos(BSTArray<UIShaderFXInfo, BSTAlignedHeapArrayAllocator<16>::Allocator> &arColorFXInfosA,
@@ -9,6 +10,12 @@ void BSGFxShaderFXTarget::AppendShaderFXInfos(BSTArray<UIShaderFXInfo, BSTAligne
                                               BSTAlignedHeapArrayAllocator<16>::Allocator> &arBackgroundFXInfosA) const {
     GetColorQuads(arColorFXInfosA);
     GetBackgroundQuads(arBackgroundFXInfosA);
+}
+
+void BSGFxShaderFXTarget::SetToHUDColor(bool aUseWarningColor) {
+    eHUDColorType = static_cast<HUDColorTypes>(aUseWarningColor ? 5 : 2);
+    NiColor clipColor = GetColorMultipliersFromType();
+    EnableColorMultipliers(clipColor, 1.0f);
 }
 
 bool BSGFxShaderFXTarget::ShouldUseChildQuads() const {
@@ -29,4 +36,10 @@ void BSGFxShaderFXTarget::SetUseAlphaForDropshadow(bool aUseAlpha) {
         ShaderFX.EnabledStates |= UIShaderColors::F_UseAlphaForDropshadow;
     else
         ShaderFX.EnabledStates &= ~UIShaderColors::F_UseAlphaForDropshadow;
+}
+
+void BSGFxShaderFXTarget::CreateAndSetFiltersToHUD(HUDColorTypes aeColorType, float aBrightness) {
+    eHUDColorType = aeColorType;
+    NiColor clipColor = GetColorMultipliersFromType();
+    EnableColorMultipliers(clipColor, aBrightness);
 }

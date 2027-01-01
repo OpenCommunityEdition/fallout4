@@ -27,6 +27,19 @@ NiPSysTurbulenceFieldModifier::NiPSysTurbulenceFieldModifier() : m_fFrequency(0.
     m_fFrequencyUpdateTime = 10000.0f;
 }
 
+NiObject *NiPSysTurbulenceFieldModifier::CreateClone(NiCloningProcess &kCloning) {
+    AutoMemContext memContext(MC_GB_PARTICLES, true, __FILE__, __LINE__);
+    NiPSysTurbulenceFieldModifier *pPSysTurbulenceFieldModifier = new NiPSysTurbulenceFieldModifier;
+    NiPSysFieldModifier::CopyMembers(pPSysTurbulenceFieldModifier, kCloning);
+    float fFrequency = m_fFrequency;
+    pPSysTurbulenceFieldModifier->m_fFrequency = fFrequency;
+    if (fFrequency < 0.0001f)
+        pPSysTurbulenceFieldModifier->m_fFrequencyUpdateTime = 10000.0f;
+    else
+        pPSysTurbulenceFieldModifier->m_fFrequencyUpdateTime = 1.0f / fFrequency;
+    return pPSysTurbulenceFieldModifier;
+}
+
 void NiPSysTurbulenceFieldModifier::CopyMembers(NiPSysTurbulenceFieldModifier *pkDest, NiCloningProcess &kCloning) {
     NiPSysFieldModifier::CopyMembers(pkDest, kCloning);
     float fFrequency = m_fFrequency;

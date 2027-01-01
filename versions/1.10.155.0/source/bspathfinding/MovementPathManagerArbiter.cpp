@@ -14,6 +14,7 @@
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstsmartpointer.h"
 #ifdef BETAVERSION
+#include "bspathfinding/bspathingsolution.h"
 #include "bspathfinding/imovementdebugrenderinginterface.h"
 #endif
 
@@ -37,7 +38,17 @@ IPipelineStageInterface *MovementPathManagerAgent::GetPipelineStageInterface(con
     return 0;
 }
 
+IMovementPathManagerDataTracker::~IMovementPathManagerDataTracker() {
+}
+
+MovementPathManagerNullTracker::~MovementPathManagerNullTracker() {
+}
+
 IStaticAvoidNodeManager::~IStaticAvoidNodeManager() {}
+
+const BSFixedString IMovementSetGoal::TypeString("IMovementSetGoal");
+const BSFixedString IMovementQueryPathingState::TypeString("IMovementQueryPathingState");
+const BSFixedString IMovementPathManagerAgent::StageString("Path Manager Stage");
 
 const BSFixedString &MovementPathManagerArbiter::GetPipelineStage() const {
     return IMovementPathManagerAgent::StageString;
@@ -107,6 +118,14 @@ IMovementQueryPathingState::REQUEST_STATE MovementPathManagerArbiter::GetRequest
         return static_cast<IMovementQueryPathingState::REQUEST_STATE>(eState);
     return IMovementQueryPathingState::REQUEST_STATE_INTERRUPTED;
 }
+
+#ifdef BETAVERSION
+void MovementPathManagerArbiter::EnableDebugRendering() {
+    BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> autoLock(Lock);
+    if (spPath && spRequest)
+        CreateRequestDebugGeometry();
+}
+#endif
 
 void MovementPathManagerArbiter::SetDataTracker(IMovementPathManagerDataTracker &arTracker) {
     pDataTracker = &arTracker;

@@ -7,6 +7,9 @@
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #endif
 
+extern const float CELL_WIDTH_FLOAT;
+
+const float SeenData::fPosSize = CELL_WIDTH_FLOAT * 0.0625f;
 SettingT<INISettingCollection> iNumBitsForFullySeen("iNumBitsForFullySeen:General", 248);
 
 SeenData::SeenData() {

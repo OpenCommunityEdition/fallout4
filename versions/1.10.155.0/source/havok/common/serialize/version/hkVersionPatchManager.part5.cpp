@@ -209,26 +209,6 @@ void hkVersionPatchManager::addPatch(const PatchInfo* p)
 }
 }   // namespace f4m_1417f5170
 
-// @f4 0x1417f5f40
-// hkVersionPatchManager::applyPatchesDebug   hkversionpatchmanager.cpp:1047
-namespace f4m_1417f5f50 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x18];
-    unsigned char m18; // +0x18
-};
-
-void applyPatchesFinally(void*, void*, void*);
-
-void* hkVersionPatchManager_applyPatchesDebug(Object* apArg1, void* apArg2, void* apArg3)
-{
-    applyPatchesFinally(apArg2, apArg3, &apArg1->m18);
-    return apArg2;
-}
-}   // namespace f4m_1417f5f50
-
 // @f4 0x1417f6140
 // hkVersionPatchManager::clearProductPatches   hkversionpatchmanager.cpp:191
 namespace f4m_1417f6150 {
@@ -455,115 +435,6 @@ void* hkVersionPatchManager_UidFromClassVersion_cache(Object* apArg1, void* apAr
     return 0;
 }
 }   // namespace f4m_1417f6460
-
-// @f4 0x1417f6fe0
-// hkDefaultClassWrapper::wrapClass   hkversionpatchmanager.cpp:53
-namespace f4m_1417f6ff0 {
-class hkDataObjectImpl;
-class hkDataArrayImpl;
-class hkDataClassImpl;
-class hkTypeManager;
-struct hkDataClass_MemberInfo;
-struct hkDataObject_Handle;
-
-// Havok 2014.1 hkDataObjectDeclarations.h
-struct _hkDataObject_MemberHandle;
-typedef const _hkDataObject_MemberHandle* hkDataObject_MemberHandle;
-
-// Havok 2014.1 hkDataObject.h
-class hkDataClass
-{
-	public:
-		typedef hkDataClass_MemberInfo MemberInfo;
-		struct Cinfo;
-};
-
-// Havok 2014.1 hkDataObject.h
-class hkDataObject
-{
-	public:
-		typedef hkDataObject_MemberHandle MemberHandle;
-		typedef hkDataObject_Handle Handle;
-};
-
-// Havok 2014.1 hkDataObject.h
-class hkDataWorld : public hkReferencedObject
-{
-	public:
-		virtual hkDataClassImpl* newClass(const hkDataClass::Cinfo& cinfo) = 0;
-		virtual hkDataObjectImpl* newObject(const hkDataClass& klass, bool createdDuringPatching = false) const = 0;
-		virtual hkDataArrayImpl* newArray(hkDataObject& obj, hkDataObject::MemberHandle handle, const hkDataClass::MemberInfo& minfo) const = 0;
-
-		enum DataWorldType
-		{
-			TYPE_NATIVE,
-			TYPE_DICTIONARY
-		};
-
-		virtual hkEnum<DataWorldType, hkInt32> getType() const = 0;
-		virtual hkDataObject getContents() const = 0;
-		virtual void findAllClasses(hkArray<hkDataClassImpl*>::Temp& classesOut) const = 0;
-		virtual hkDataClassImpl* findClass(const char* name) const = 0;
-		virtual hkDataObject findObject(const hkDataObject::Handle& handle) const = 0;
-		virtual hkTypeManager& getTypeManager() = 0;
-};
-
-// Havok 2014.1 hkDataObjectDict.h
-class hkDataWorldDict : public hkDataWorld
-{
-	public:
-		hkDataClassImpl* wrapClass(const hkClass& klass);
-};
-
-// Havok 2014.1 hkClassNameRegistry.h
-class hkClassNameRegistry : public hkReferencedObject
-{
-	public:
-		virtual const char* getName() const = 0;
-		virtual const hkClass* getClassByName(const char* className) const = 0;
-};
-
-// Havok 2014.1 hkVersionPatchManager.h
-class hkVersionPatchManager
-{
-	public:
-		class ClassWrapper : public hkReferencedObject
-		{
-			public:
-				virtual hkDataClassImpl* wrapClass(hkDataWorld* world, const char* typeName) = 0;
-		};
-};
-
-// Havok 2014.1 hkVersionPatchManager.h
-class hkDefaultClassWrapper : public hkVersionPatchManager::ClassWrapper
-{
-	public:
-		virtual hkDataClassImpl* wrapClass(hkDataWorld* world, const char* typeName);
-
-	protected:
-		hkRefPtr<const hkClassNameRegistry> m_nameReg;
-};
-
-// src: PC_PDB_2019 0x1417f6ff0
-hkDataClassImpl* hkDefaultClassWrapper::wrapClass(hkDataWorld* world, const char* typeName)
-{
-	hkDataClassImpl* clsImpl = world->findClass(typeName);
-	if (clsImpl)
-	{
-		return clsImpl;
-	}
-	const hkClass* klass = m_nameReg->getClassByName(typeName);
-	if (!klass)
-	{
-		return 0;
-	}
-	if (world->getType() == hkDataWorld::TYPE_DICTIONARY)
-	{
-		return static_cast<hkDataWorldDict*>(world)->wrapClass(*klass);
-	}
-	return 0;
-}
-}   // namespace f4m_1417f6ff0
 
 // @f4 0x1417f7130
 // hkVersionPatchManagercreate   hkversionpatchmanager.cpp:29
@@ -884,56 +755,6 @@ void setAllDependeciesToDo(HeapArray<UidItem>& todo, const char* classname, int 
 }
 }   // namespace f4m_1417f7400
 
-// @f4 0x1417f80d0
-// hkVersionPatchManager::UidFromClassVersion::UidFromClassVersion
-namespace f4m_1417f80e0 {
-struct hkStringMapOperations {};
-struct hkContainerHeapAllocator {};
-
-template <typename Ops, typename Alloc>
-class hkCachedHashMap
-{
-public:
-    hkCachedHashMap(Ops ops);
-    char m_storage[0x18];
-};
-
-template <typename V, typename Alloc>
-class hkStringMap : public hkCachedHashMap<hkStringMapOperations, Alloc>
-{
-public:
-    hkStringMap() : hkCachedHashMap<hkStringMapOperations, Alloc>(hkStringMapOperations()) {}
-};
-
-template <typename T, typename Alloc>
-class hkArray
-{
-public:
-    hkArray() : m_data(0), m_size(0), m_capacityAndFlags(0x80000000) {}
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-namespace hkVersionPatchManager
-{
-    class UidFromClassVersion
-    {
-    public:
-        UidFromClassVersion();
-
-        hkStringMap<int, hkContainerHeapAllocator> m_indexFromName;     // 0x00
-        hkArray<const char*, hkContainerHeapAllocator> m_names;         // 0x18
-        hkStringMap<char*, hkContainerHeapAllocator> m_cachedNames;     // 0x28
-    };
-}
-
-// src: PC_PDB_2019 0x1417f80e0
-hkVersionPatchManager::UidFromClassVersion::UidFromClassVersion()
-{
-}
-}   // namespace f4m_1417f80e0
-
 // @f4 0x1417f8110
 // HeapArray<UidItem>::~HeapArray<UidItem>
 namespace f4m_1417f8120 {
@@ -1101,70 +922,6 @@ void hkSerializeMultiMap_dtor_3(BufferOwner_1417f8530* buffer)
     buffer->count = static_cast<int32_t>(0x80000000u);
 }
 }   // namespace f4m_1417f8530
-
-// @f4 0x1417f85a0
-// hkVersionPatchManager::UidFromClassVersion::operator new   hkversionpatchmanager.h:230
-namespace f4m_1417f85b0 {
-typedef void (*Callback2V)(uint64_t, uint64_t);
-extern uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
-
-void hkVersionPatchManager_UidFromClassVersion_op_new(void)
-{
-  int64_t value1;
-
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-                     ((Callback2V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 8)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(0x40));
-  return;
-}
-}   // namespace f4m_1417f85b0
-
-// @f4 0x1417f8650
-// hkVersionPatchManager::UidFromClassVersion::operator delete   hkversionpatchmanager.h:230
-namespace f4m_1417f8660 {
-typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
-extern uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
-
-void hkVersionPatchManager_UidFromClassVersion_op_delete(int64_t argument1)
-{
-  int64_t value1;
-
-  if (argument1 != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(argument1), (uint64_t)(0x40));
-  }
-  return;
-}
-}   // namespace f4m_1417f8660
-
-// @f4 0x1417f8860
-// hkVersionPatchManager::UidFromClassVersion::`scalar deleting destructor'
-namespace f4m_1417f8870 {
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
-extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" void hkVersionPatchManager_UidFromClassVersion_dtor(void* self);
-
-struct Allocator {
-    virtual void v0();
-    virtual void v1();
-    virtual void Free(void* p, uint32_t size);
-};
-
-struct TlsBlock {
-    uint8_t unk00[0x58];
-    Allocator* alloc58;
-};
-
-void* target_1417f8870(void* self, uint32_t flags) {
-    hkVersionPatchManager_UidFromClassVersion_dtor(self);
-    if ((flags & 1) && self) {
-        TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, 0x40);
-    }
-    return self;
-}
-}   // namespace f4m_1417f8870
 
 // @f4 0x1417f8960
 // hkVersionPatchManager::`scalar deleting destructor'

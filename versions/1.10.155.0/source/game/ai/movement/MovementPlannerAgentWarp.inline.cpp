@@ -2,6 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 struct __declspec(dllexport) IMovementSetWarp;
 class __declspec(dllexport) MovementPlannerAgentWarp;
+class __declspec(dllexport) BSVirtualPathingNode;
 class __declspec(dllexport) BSPathingActorAttributes;
 class __declspec(dllexport) BSPathingRequest;
 

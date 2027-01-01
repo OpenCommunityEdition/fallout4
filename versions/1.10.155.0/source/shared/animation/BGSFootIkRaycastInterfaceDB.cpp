@@ -1,8 +1,10 @@
+#include "bscore/bsspinlock.h"
 #include "bscore/bstarray.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
 #include "bscore/bsttuple.h"
 #include "bsmain/bspointerhandle.h"
+#include "bssystem/bsfixedstring.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
 #include "havok/common/base/object/hkreferencedobject.h"
@@ -17,6 +19,11 @@
 #endif
 
 namespace {
+
+BSFixedString IsSyncedNameSC("bIsSynced");
+BSFixedString FootIKEnabledNameSC("FootIKEnable");
+BSFixedString LegCastResultsSC("bLegCastResults");
+BSSpinLock CachedCharacterMapLockS;
 
 #ifdef BETAVERSION
 SettingT<INISettingCollection> bDisplayFootIKDebug("bDisplayFootIKDebug:Animation", false);

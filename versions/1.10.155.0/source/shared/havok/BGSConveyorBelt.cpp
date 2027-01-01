@@ -32,6 +32,9 @@ unsigned int ConveyorBelt::GetType() const {
     return 2;
 }
 
+BSFixedString ConveyorBeltsNodeNameSC("ConveyorBeltsNode");
+BSFixedString ConveyorBeltVelocityNodeNameSC("ConveyorBeltVelocityNode");
+
 bool ContainsConveyorBelt(NiAVObject &ar3d) {
     return BSUtilities::GetObjectByName(&ar3d, ConveyorBeltsNodeNameSC) ? true : false;
 }

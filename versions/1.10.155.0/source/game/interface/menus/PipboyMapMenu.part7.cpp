@@ -1454,14 +1454,6 @@ void InitIdentityMatrix_142a87130()
 }
 }   // namespace f4m_142a87130
 
-// @f4 0x142a87220
-// nsPipboy_LocalMap::`dynamic initializer for 'RendererLock''   pipboymapmenu.cpp:160
-namespace f4m_142a87230 {
-extern uint32_t DAT_145a67eec;
-
-void nsPipboy_LocalMap_init_RendererLock() { DAT_145a67eec = 0; }
-}   // namespace f4m_142a87230
-
 // @f4 0x142bce720
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimD
 namespace f4m_142bce730 {

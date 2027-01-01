@@ -1,4 +1,5 @@
 #include "bscore/bsautolock.h"
+#include "bscore/bsreadwritelock.h"
 #include "bscore/bsspinlock.h"
 #include "bscore/bsstring.h"
 #include "bscore/bstarrayalg.h"
@@ -40,6 +41,13 @@ extern BGSSaveLoadGame *pSaveLoadGame;
 namespace  {
 extern BSReadWriteLock MetaMapLock;
 }
+
+namespace {
+
+BGSDefaultObject BossLocRefTypeList("BossLocRefTypeList_DO", 94, "LocRefTypes that indicate actor is a boss.");
+BSReadWriteLock MetaMapLock;
+
+}  // namespace
 
 namespace LocationCleared {
 
@@ -170,34 +178,7 @@ unsigned int RefTypeFlagCheckCounter::QTotalCount() {
     return uiTotalCount;
 }
 
-void BGSLocation::OutputSpecialRefData() const {
-    ForEachSpecialRef([](const SpecialRefData &arData) -> BSContainer::ForEachResult {
-        BSString status(" ");
-        if (IsRefDisabled(arData.RefData.iRefID))
-            status += "Disabled  ";
 
-        SpecialRefMetaData metadata;
-        if (GetRefMetaData(arData.RefData.iRefID, metadata)) {
-            if (metadata.GetFlag(SpecialRefMetaData::DEAD)) {
-                status += "Dead";
-                if (metadata.uiLastSeenTime == 0xFFFFFFFF)
-                    status += "[NR]  ";
-                else if (TESObjectCELL::CheckShouldReset(Calendar::QInstance().GetHoursPassed(), metadata.uiLastSeenTime, true))
-                    status += "[R]  ";
-                else
-                    status += "  ";
-            }
-            if (metadata.GetFlag(SpecialRefMetaData::DESTROYED))
-                status += "Destroyed  ";
-        }
-
-        BGSListForm *pbossList = BossLocRefTypeList.QFormT<BGSListForm>();
-        const char *pboss = pbossList && pbossList->GetItemIndex(arData.pType) >= 0 ? "[B]" : "";
-        ConsoleLog::QInstance().PrintLine("%s%s:  (%08X) %s", arData.pType->GetFormEditorID(), pboss, arData.RefData.iRefID,
-                                          status.QString());
-        return BSContainer::Continue;
-    });
-}
 
 void BGSLocation::Reset() {
     TESDataHandler::QInstance().ForEachFormOfType(ECZN_ID, [this](TESForm *apForm) -> BSContainer::ForEachResult {

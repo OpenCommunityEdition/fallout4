@@ -3,7 +3,9 @@
 class __declspec(dllexport) BSPortal;
 class __declspec(dllexport) BSPortalSharedNode;
 class __declspec(dllexport) BSMultiBound;
+class __declspec(dllexport) BSMultiBoundNode;
 
 #include "bsmain/bsmultibound.h"
+#include "bsmain/bsmultiboundnode.h"
 #include "bsmain/bsportal.h"
 

@@ -30,7 +30,6 @@
 "??_7hkbModifier@f4m_141ede260@@6B@": "??_7hkbModifier@@6B@",
 "?hkString_memCpy@f4m_141ede260@@YAXPEAXPEBXH@Z": "?memCpy@hkString@@YAXPEAXPEBXH@Z",
 "?target_141edee10@f4m_141edee10@@YAPEAUhkObj@1@PEAU21@I@Z": "??_EhkbGetUpModifier@@UEAAPEAXI@Z",
-"?update@hkbGetUpModifier@f4m_141ede2f0@@UEAAXAEBVhkbContext@2@M@Z": "?update@hkbGetUpModifier@@UEAAXAEBVhkbContext@@M@Z",
 "hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "hkbNode_dtor": "??1hkbNode@@UEAA@XZ"
 }

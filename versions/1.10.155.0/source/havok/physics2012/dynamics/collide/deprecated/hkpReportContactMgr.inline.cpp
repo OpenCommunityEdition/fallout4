@@ -1,6 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hkpReportContactMgr.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) hkpReportContactMgr;
+class __declspec(dllexport) hkpProcessCollisionData;
 class __declspec(dllexport) hkContactPointMaterial;
 
 #include "havok/common/base/math/functions/hkmathfuncs.h"

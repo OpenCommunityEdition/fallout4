@@ -31,6 +31,13 @@ struct __declspec(dllexport) PathingCellInfo;
 #include "shared/pathfinding/pathing/pathingcellinfo.h"
 #include "shared/pathfinding/pathing/pathingdoor.h"
 
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
+
 template BSTSmartPointer<BSPathingDoor const, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(BSTSmartPointer<PathingDoor, ::BSTSmartPointerIntrusiveRefCount> const &);
 template unsigned int BSTArray<BSNavmeshInfo *, BSTArrayHeapAllocator>::Add<NavMeshInfo *>(NavMeshInfo *);
 template unsigned int AddUnique<BSNavmeshInfo *, BSTArrayHeapAllocator>(BSTArray<BSNavmeshInfo *, BSTArrayHeapAllocator> &, BSNavmeshInfo *const &);
@@ -230,6 +237,7 @@ template void BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64, BSTA
 template void BSTArray<BSNavmeshInfo *, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 template void BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, NavMeshInfo *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, NavMeshInfo *, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpFunctor(unsigned int const &, NavMeshInfo *const &);
 template void BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64, BSTArray<BSNavmeshInfo *, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, BSTArray<BSNavmeshInfo *, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpFunctor(unsigned __int64 const &, BSTArray<BSNavmeshInfo *, BSTArrayHeapAllocator> *const &);
+template struct Emit<const BSTSmartPointer<BSPathingCell, BSTSmartPointerIntrusiveRefCount> & (BSNavmeshInfo::*)() const, &BSNavmeshInfo::QCell>;
 template unsigned int const & BSTScatterTableDefaultKVStorage<unsigned int, NavMeshInfo *>::QKey() const;
 template unsigned __int64 const & BSTScatterTableDefaultKVStorage<unsigned __int64, BSTArray<BSNavmeshInfo *, BSTArrayHeapAllocator> *>::QKey() const;
 template unsigned int const & BSTScatterTableEntry<unsigned int, NavMeshInfo *, ::BSTScatterTableDefaultKVStorage>::QKey() const;

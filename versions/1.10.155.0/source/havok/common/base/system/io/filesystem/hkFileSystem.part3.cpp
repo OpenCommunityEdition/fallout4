@@ -125,37 +125,6 @@ bool hkFileSystem::Iterator::advance()
 }
 }   // namespace f4m_1416de6a0
 
-// @f4 0x1416de7c0
-// hkFileSystem::Iterator::nameAcceptable   hkfilesystem.cpp:123
-namespace f4m_1416de7d0 {
-extern "C" char* hkString_endsWith(char* result, const char* str, const char* suffix);
-
-typedef struct
-{
-    typedef struct
-    {
-        static bool nameAcceptable(const char* name, const char* wildcard);
-    } Iterator;
-} hkFileSystem;
-
-bool hkFileSystem::Iterator::nameAcceptable(const char* name, const char* wildcard) // src: PC_PDB_2019 0x1416de7d0
-{
-    const char first = name[0];
-    if (first == 0)
-        return false;
-    if (first == '.')
-    {
-        const char second = name[1];
-        if (second == 0 || (second == '.' && name[2] == 0))
-            return false;
-    }
-    if (wildcard == nullptr)
-        return true;
-    char result;
-    return hkString_endsWith(&result, name, wildcard + 1)[0] != 0;
-}
-}   // namespace f4m_1416de7d0
-
 // @f4 0x1416ded00
 // hkFileSystem::Iterator::~Iterator
 namespace f4m_1416ded10 {

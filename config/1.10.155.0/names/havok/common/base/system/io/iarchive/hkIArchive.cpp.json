@@ -5,15 +5,11 @@
 "?hkSingleton_s_instance@f4m_141941160@@3PEAVhkFileSystem@1@EA": "?s_instance@?$hkSingleton@VhkFileSystem@@@@2PEAVhkFileSystem@@EA"
 },
 "3": {
-"??0hkIArchive@f4m_141941100@@QEAA@PEAVhkStreamReader@1@VhkBool@1@@Z": "??0hkIArchive@@QEAA@PEAVhkStreamReader@@VhkBool@@@Z",
-"?DAT_142dd8640@f4m_141941100@@3PEAXEA": "??_7hkIArchive@@6B@",
 "?DAT_142dd8640@f4m_141941200@@3PAEA": "??_7hkIArchive@@6B@",
 "?hkIArchive_ctor@f4m_141941200@@YAPEAUObject@1@PEAU21@PEAXHE@Z": "??0hkIArchive@@QEAA@PEBXHVhkBool@@@Z",
 "?hkIArchive_isOk@f4m_141941520@@YAPEAXPEAUObject@1@PEAUObject4@1@@Z": "?isOk@hkIArchive@@QEBA?AVhkBool@@XZ",
 "?hkMemoryRouter_s_memoryRouter@f4m_141941200@@3HA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "?hkMemoryStreamReader_ctor@f4m_141941200@@YAPEAXPEAX0HH@Z": "??0hkMemoryStreamReader@@QEAA@PEBXHW4MemoryType@0@@Z",
-"?readArrayFloat32@hkIArchive@f4m_141941360@@QEAAXPEANH@Z": "?readArrayFloat32@hkIArchive@@QEAAXPEANH@Z",
-"?readArrayGeneric@hkIArchive@f4m_141941360@@QEAAXPEAXHH@Z": "?readArrayGeneric@hkIArchive@@QEAAXPEAXHH@Z",
 "?readArrayGeneric@hkIArchive@f4m_1419413e0@@QEAAXPEAXHH@Z": "?readArrayGeneric@hkIArchive@@QEAAXPEAXHH@Z"
 }
 }

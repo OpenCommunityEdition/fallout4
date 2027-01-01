@@ -406,47 +406,6 @@ __int64 Scaleform::FILEFile::LTell()
 }
 }   // namespace f4m_14241c700
 
-// @f4 0x14241c780
-// Scaleform::FILEFile::Read   sf_filefile.cpp:382
-namespace f4m_14241c790 {
-void fflush(uint64_t);
-uint64_t fread(uint64_t, uint64_t, uint64_t, uint64_t);
-uint64_t errno_f();
-
-uint64_t Scaleform_FILEFile_Read(int64_t argument1,uint64_t argument2,int argument3)
-
-{
-  uint64_t value1;
-  int *destination2;
-  int value3;
-  
-  if (1 < *(uint32_t *)(argument1 + 0x30)) {
-    fflush((uint64_t)(*(uint64_t *)(argument1 + 0x20)));
-  }
-  *(uint32_t *)(argument1 + 0x30) = 1;
-  value1 = fread((uint64_t)(argument2),(uint64_t)(1),(uint64_t)((int64_t)argument3),(uint64_t)(*(uint64_t *)(argument1 + 0x20)));
-  if ((int)value1 < argument3) {
-    destination2 = (int *)errno_f();
-    if (*destination2 == 2) {
-      value3 = 0x1001;
-    }
-    else {
-      destination2 = (int *)errno_f();
-      if ((*destination2 == 0xd) || (destination2 = (int *)errno_f(), *destination2 == 1)) {
-        value3 = 0x1002;
-      }
-      else {
-        destination2 = (int *)errno_f();
-        value3 = (*destination2 == 0x1c) + 0x1003;
-      }
-    }
-    *(int *)(argument1 + 0x2c) = value3;
-    return value1 & 0xffffffff;
-  }
-  return value1;
-}
-}   // namespace f4m_14241c790
-
 // @f4 0x14241c820
 // Scaleform::SFerror   sf_filefile.cpp:48
 namespace f4m_14241c830 {
@@ -580,44 +539,3 @@ long FileStream::Scaleform_FILEFile_Tell()
     return position;
 }
 }   // namespace f4m_14241c970
-
-// @f4 0x14241c9f0
-// Scaleform::FILEFile::Write   sf_filefile.cpp:365
-namespace f4m_14241ca00 {
-void fflush(uint64_t);
-uint64_t fwrite(uint64_t, uint64_t, uint64_t, uint64_t);
-uint64_t errno_f();
-
-uint64_t Scaleform_FILEFile_Write(int64_t argument1,uint64_t argument2,int argument3)
-
-{
-  uint64_t value1;
-  int *destination2;
-  int value3;
-  
-  if ((*(uint32_t *)(argument1 + 0x30) & 0xfffffffd) != 0) {
-    fflush((uint64_t)(*(uint64_t *)(argument1 + 0x20)));
-  }
-  *(uint32_t *)(argument1 + 0x30) = 2;
-  value1 = fwrite((uint64_t)(argument2),(uint64_t)(1),(uint64_t)((int64_t)argument3),(uint64_t)(*(uint64_t *)(argument1 + 0x20)));
-  if ((int)value1 < argument3) {
-    destination2 = (int *)errno_f();
-    if (*destination2 == 2) {
-      value3 = 0x1001;
-    }
-    else {
-      destination2 = (int *)errno_f();
-      if ((*destination2 == 0xd) || (destination2 = (int *)errno_f(), *destination2 == 1)) {
-        value3 = 0x1002;
-      }
-      else {
-        destination2 = (int *)errno_f();
-        value3 = (*destination2 == 0x1c) + 0x1003;
-      }
-    }
-    *(int *)(argument1 + 0x2c) = value3;
-    return value1 & 0xffffffff;
-  }
-  return value1;
-}
-}   // namespace f4m_14241ca00

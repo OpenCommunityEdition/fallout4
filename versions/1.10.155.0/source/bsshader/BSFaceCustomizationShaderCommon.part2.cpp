@@ -21,28 +21,6 @@ const char* BSFaceCustomizationShaderVertexConstants_GetString(uint32_t index)
 }
 }   // namespace f4m_1428defc0
 
-// @f4 0x1428df050
-// BSFaceCustomizationShaderPixelConstants::GetSize   bsfacecustomizationshadercommon.cpp:73
-namespace f4m_1428df060 {
-int BSFaceCustomizationShaderPixelConstants_GetSize(int type)
-{
-    switch (type) {
-    case 0:
-        return 1;
-    case 1:
-        return 0;
-    case 2:
-        return 0;
-    case 3:
-        return 0;
-    case 4:
-        return 0;
-    default:
-        return 0;
-    }
-}
-}   // namespace f4m_1428df060
-
 // @f4 0x1428df070
 // BSFaceCustomizationShaderSamplers::GetString   bsfacecustomizationshadercommon.cpp:91
 namespace f4m_1428df080 {

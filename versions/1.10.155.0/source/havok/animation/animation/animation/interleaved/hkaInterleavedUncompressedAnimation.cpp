@@ -1,7 +1,13 @@
 #include "havok/common/base/math/qstransform/hkqstransformf.h"
 #include "havok/source/animation/animation/animation/hkaanimation.h"
 #include "havok/source/animation/animation/animation/interleaved/hkainterleaveduncompressedanimation.h"
+#include "havok/source/animation/animation/motion/hkaanimatedreferenceframe.h"
 #include "havok/source/common/base/container/array/hkarray.h"
+
+hkaInterleavedUncompressedAnimation::hkaInterleavedUncompressedAnimation(const hkaInterleavedUncompressedAnimation &that) : hkaAnimation(that) {
+    m_transforms = that.m_transforms;
+    m_floats = that.m_floats;
+}
 
 int hkaInterleavedUncompressedAnimation::getSizeInBytes() const {
     return (m_floats.getSize() + static_cast<__int64>(m_transforms.getSize()) * 3 * 4) * 4 + 88;

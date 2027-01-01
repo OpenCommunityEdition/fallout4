@@ -1,5 +1,6 @@
 #include "shared/ai/actorvalue.h"
 #include "shared/formcomponents/tesform.h"
+#include "shared/formcomponents/tesformdef.h"
 #include "shared/misc/xgamesetting.h"
 #include "shared/tesforms/character/bgskeyword.h"
 #include "shared/tesforms/character/bgsperk.h"
@@ -46,6 +47,83 @@ namespace PowerArmor { extern BGSDefaultObject FusionCoreLaunchPerkDO_SC; }
 namespace PowerArmor { extern BGSDefaultObject FusionCoreLaunchWeaponDO_SC; }
 
 namespace PowerArmor {
+
+BGSDefaultObject PowerArmorLinkedFurnitureKeywordDO_SC("PowerArmorLinkedFurnitureKeyword_DO", KYWD_ID,
+                                                       "Keyword that marks the link from an actor to the power armor furniture they are using or will use");
+
+BGSDefaultObject BatteryKeywordDO_SC("PowerArmorBatteryKeyword_DO", KYWD_ID, "Keyword used to identify power armor battery misc objects");
+
+BGSDefaultObject FurnitureKeywordDO_SC("PowerArmorKeyword_DO", KYWD_ID,
+                                       "Keyword present on furniture that when activated causes a special race swap to occur on the activator");
+
+BGSDefaultObject PipboyLightOverrideKeywordDO_SC("PipboyLightOverrideKeyword_DO", KYWD_ID,
+                                                 "Keyword that if present on an actor specifies the actor uses the pipboy override light");
+
+BGSDefaultObject ArmorKeywordDO_SC("PowerArmorArmorKeyword_DO", KYWD_ID,
+                                   "Keyword found on armor made to be worn over the power armor frame");
+
+BGSDefaultObject FrameKeywordDO_SC("PowerArmorFrameKeyword_DO", KYWD_ID, "Keyword necessary on base power armor frame armor objects");
+
+BGSDefaultObject PreventCoreStealingKeywordDO_SC("PowerArmorPreventCoreStealingKeyword_DO", KYWD_ID,
+                                                 "If this keyword is present on an actor's armor the player will be unable to steal their fusion core");
+
+BGSDefaultObject PreventArmorDamage_SC("PowerArmorPreventArmorDamageKeyword_DO", KYWD_ID,
+                                       "If this keyword is present on an actor, power armor they wear will never take damage");
+
+BGSDefaultObject PreventExitTriggerKeywordDO_SC("PowerArmorPreventExitTriggerKeyword_DO", KYWD_ID,
+                                                "If this keyword is present on a trigger, nobody will be able to exit power armor inside the trigger");
+
+BGSDefaultObject CoreEjectCountdownStartSoundDO_SC("PowerArmorCoreEjectCountdownStartSound_DO", SNDR_ID,
+                                                   "Sound played when battery health has reached zero and the core ejection sequence has started");
+
+BGSDefaultObject CoreEjectCountdownSoundDO_SC("PowerArmorCoreCountdownSound_DO", SNDR_ID,
+                                              "Sound played with each passing second of the core ejection sequence countdown");
+
+BGSDefaultObject CoreEjectSoundDO_SC("PowerArmorCoreEjectSound_DO", SNDR_ID, "Sound played when fusion core is actually ejected");
+
+BGSDefaultObject PowerDownSoundDO_SC("PowerArmorPowerDownSound_DO", SNDR_ID,
+                                     "Sound played after the core has ejected as the armor begins to grind to a halt");
+
+BGSDefaultObject BatteryCritcalSoundDO_SC("PowerArmorBatteryCriticalSound_DO", SNDR_ID,
+                                          "Sound played when the battery health becomes critically low");
+
+BGSDefaultObject BatteryRechargeSoundDO_SC("PowerArmorBatteryRechargeSound_DO", SNDR_ID,
+                                           "Sound played when the battery charge begins to recharge");
+
+BGSDefaultObject BatteryDrainSoundDO_SC("PowerArmorBatteryDrainSound_DO", SNDR_ID, "Sound played when the battery charge begins to drain");
+
+BGSDefaultObject BatteryMaximumSoundDO_SC("PowerArmorBatteryLevelMaximumSound_DO", SNDR_ID,
+                                          "Sound played when the battery charge reaches its maximum");
+
+BGSDefaultObject BatteryDepletedSoundDO_SC("PowerArmorBatteryLevelDepleted_DO", SNDR_ID,
+                                           "Sound played when the battery charge is completely depleted");
+
+BGSDefaultObject InteriorHumSoundDO_SC("PowerArmorInteriorHumSound_DO", SNDR_ID, "Looping sound played while in 1st person in power armor");
+
+BGSDefaultObject BatteryAutoLoadSoundDO_SC("PowerArmorBatteryAutoLoadSound_DO", SNDR_ID,
+                                           "Sound that plays when a fusion core is automatically inserted after one is completely drained while the user is in power armor");
+
+BGSDefaultObject PowerArmorRaceDO_SC("PowerArmorRace_DO", RACE_ID, "Race used for visuals for actors when they are in power armor");
+BGSDefaultObject DefaultFrameDO_SC("PowerArmorDefaultFrameArmor_DO", ARMO_ID, "Default power armor frame armor object");
+BGSDefaultObject DefaultFrameFurnitureDO_SC("PowerArmorDefaultFrameFurniture_DO", FURN_ID, "default empty frame furniture");
+
+BGSDefaultObject BatteryDamageRateValueDO_SC("PowerArmorBatteryDamageRateValue_DO", AVIF_ID,
+                                             "Rate at which the power armor battery takes damage");
+
+BGSDefaultObject PipboyLightOverrideDO_SC("PipboyLightOverride_DO", LIGH_ID,
+                                          "Light used instead of the pipboy light if the PipboyLightOverrideKeyword is present. Used for power armor helmet light");
+
+BGSDefaultObject CombatStyleDO_SC("PowerArmorCombatStyle_DO", CSTY_ID, "Combat style used by all actors while they are inside power armor");
+BGSDefaultObject DefaultBatteryObject_SC("PowerArmorDefaultBatteryObject_DO", AMMO_ID, "Default power armor battery object");
+
+BGSDefaultObject InteriorSoundCategorySnapshot("PowerArmorInteriorSoundCategorySnapshot_DO", SCSN_ID,
+                                               "Sound category snapshot applied when in 1st person in power armor");
+
+BGSDefaultObject FusionCoreLaunchPerkDO_SC("PowerArmorFusionCoreLaunchPerk_DO", PERK_ID,
+                                           "Perk that allows the player to fire the fusion core out the back of his power armor like a weapon");
+
+BGSDefaultObject FusionCoreLaunchWeaponDO_SC("PowerArmorFusionCoreLaunchWeapon_DO", WEAP_ID,
+                                             "Weapon used to fire the fusion core out of the back of the power armor");
 
 SettingT<GameSettingCollection> fWorkbenchMaxPowerArmorDistance("fPowerArmorWorkbenchMaxPowerArmorDistance:General", 500.0f);
 

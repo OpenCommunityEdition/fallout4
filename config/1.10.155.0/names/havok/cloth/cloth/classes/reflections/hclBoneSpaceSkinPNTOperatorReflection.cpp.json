@@ -13,7 +13,6 @@
 "??0hclBoneSpaceSkinPNTOperator@f4m_141df7cf0@@QEAA@XZ": "??0hclBoneSpaceSkinPNTOperator@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
 "??_7hclBoneSpaceSkinPNTOperator@f4m_141df7cf0@@6B@": "??_7hclBoneSpaceSkinPNTOperator@@6B@",
 "??_7hclOperator@f4m_141df7cf0@@6B@": "??_7hclOperator@@6B@",
-"?DAT_142e86440@f4m_142b0b8c0@@3QBDB": "??_C@_0BM@PBIAMBFI@hclBoneSpaceSkinPNTOperator?$AA@",
 "?DAT_142e86440@f4m_142b0b930@@3PADA": "??_C@_0BM@PBIAMBFI@hclBoneSpaceSkinPNTOperator?$AA@",
 "?DAT_142e86460@f4m_142b0b930@@3PADA": "??_C@_0BN@MPEDLGPI@?$CBhclBoneSpaceSkinPNTOperator?$AA@",
 "?DAT_146571388@f4m_142b0b930@@3PEBXEB": "?hclBoneSpaceSkinPNTOperatorTypeInfo@@3VhkTypeInfo@@B+0x8",
@@ -25,13 +24,8 @@
 "?cleanupLoadedObjecthclBoneSpaceSkinPNTOperator_f@f4m_142b0b930@@YAXXZ": "cleanupLoadedObjecthclBoneSpaceSkinPNTOperator",
 "?finishLoadedObjecthclBoneSpaceSkinPNTOperator@f4m_142b0b930@@YAXXZ": "finishLoadedObjecthclBoneSpaceSkinPNTOperator",
 "?getVtablehclBoneSpaceSkinPNTOperator@f4m_142b0b930@@YAPEAXXZ": "getVtablehclBoneSpaceSkinPNTOperator",
-"?hclBoneSpaceSkinOperatorClass@f4m_142b0b8c0@@3PAEA": "?hclBoneSpaceSkinOperatorClass@@3VhkClass@@B",
-"?hclBoneSpaceSkinPNTOperatorClass_Members@f4m_142b0b8c0@@3QBEB": "hclBoneSpaceSkinPNTOperatorClass_Members",
-"?hclBoneSpaceSkinPNTOperatorClass_f@f4m_142b0b8c0@@3PAEA": "?hclBoneSpaceSkinPNTOperatorClass@@3VhkClass@@B",
 "?hclBoneSpaceSkinPNTOperatorTypeInfo_f@f4m_142b0b930@@3PEBXEB": "?hclBoneSpaceSkinPNTOperatorTypeInfo@@3VhkTypeInfo@@B",
-"?hkClass_ctor@f4m_142b0b8c0@@YAPEAXPEAEPEBDPEBEHPEBXH3H2H33II@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
 "?hkStringPtr_ctor@NameString_141df7cf0@f4m_141df7cf0@@QEAAXXZ": "??0hkStringPtr@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
-"?init_hclBoneSpaceSkinPNTOperatorClass@f4m_142b0b8c0@@YAPEAXXZ": "`dynamic initializer for 'hclBoneSpaceSkinPNTOperatorClass''",
 "?init_hclBoneSpaceSkinPNTOperatorTypeInfo@f4m_142b0b930@@YAXXZ": "`dynamic initializer for 'hclBoneSpaceSkinPNTOperatorTypeInfo''"
 }
 }

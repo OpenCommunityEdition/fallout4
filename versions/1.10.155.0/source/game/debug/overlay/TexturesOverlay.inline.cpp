@@ -1,6 +1,10 @@
 // The inline functions and templates of headers that the original's compiler wrote out for TexturesOverlay.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 #ifdef BETAVERSION
+class __declspec(dllexport) BGSTextureSearch;
+#endif
+
+#ifdef BETAVERSION
 #include "bsanimation/bshkbhkxdb.h"
 #include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bscoretypes.h"
@@ -26,6 +30,9 @@ template unsigned int BSCRC32::CRC<void *>(void *const &, unsigned int, BSIntToT
 template void BSTArray<NiTexture *, BSTArrayHeapAllocator>::ConstructItems<NiTexture *const &>(unsigned int, unsigned int, NiTexture *const &);
 template unsigned int FindFirstGreaterEqualSorted<NiTexture *, int (*)(NiTexture const *, NiTexture const *), BSTArrayHeapAllocator, NiTexture *>(BSTArray<NiTexture *, BSTArrayHeapAllocator> const &, NiTexture *const &, int (*const &)(NiTexture const *, NiTexture const *));
 template unsigned int FindFirstGreaterEqualSorted<NiTexture *, int (*)(NiTexture const *, NiTexture const *), BSTArrayHeapAllocator, NiTexture *>(BSTArray<NiTexture *, BSTArrayHeapAllocator> const &, NiTexture *const &, int (*const &)(NiTexture const *, NiTexture const *), bool &);
+#ifndef BETAVERSION
+template void BSTHashMapBase<BSTHashMapTraits<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTDefaultScatterTable<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>>>>::ForEach<BGSTextureSearch::ForEachRefVisitor>(BGSTextureSearch::ForEachRefVisitor &) const;
+#endif
 template void BSTScatterTableBase<BSTScatterTableTraits<void *, NiTexture *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<void *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<void *, NiTexture *, ::BSTScatterTableDefaultKVStorage>>, 8>>::KillTable<void (void *const &, NiTexture *const &)>(void (&)(void *const &, NiTexture *const &), bool);
 template bool BSTScatterTableKernel<BSTScatterTableTraits<void *, NiTexture *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<void *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<void *, NiTexture *, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetAt<BSTScatterTableKernel<BSTScatterTableTraits<void *, NiTexture *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<void *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<void *, NiTexture *, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor>(BSTScatterTableEntry<void *, NiTexture *, ::BSTScatterTableDefaultKVStorage> *, unsigned int, void *const &, NiTexture *const &, BSTScatterTableKernel<BSTScatterTableTraits<void *, NiTexture *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<void *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<void *, NiTexture *, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor &);
 template bool BSTScatterTableBase<BSTScatterTableTraits<void *, NiTexture *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<void *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<void *, NiTexture *, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetAtImpl<BSTScatterTableKernel<BSTScatterTableTraits<void *, NiTexture *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<void *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<void *, NiTexture *, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor>(void *const &, NiTexture *const &, BSTScatterTableKernel<BSTScatterTableTraits<void *, NiTexture *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<void *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<void *, NiTexture *, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor &);

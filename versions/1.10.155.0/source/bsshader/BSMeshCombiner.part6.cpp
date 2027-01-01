@@ -12,34 +12,6 @@
 #include <stdint.h>
 #include "NiPoint3.h"
 
-// @f4 0x14283b590
-// BSMeshCombiner::AddLODTriShape   bsmeshcombiner.cpp:142
-namespace f4m_14283b5a0 {
-struct Context_14283b5a0 {
-    uint8_t unk00[0x170];
-    uint32_t counts[3];             
-};
-
-void BSMeshCombiner_AddTriShape(void* a, Context_14283b5a0* ctx, uint8_t flag, uint16_t index, int slot, uint32_t count, void* arg, int* out);
-
-void BSMeshCombiner_AddLODTriShape(void* a, Context_14283b5a0* ctx, uint8_t flag, void* arg)
-{
-    int out = -1;
-    uint16_t total = 0;
-    uint32_t i = 0;
-    while (i < 3) {
-        uint32_t count = ctx->counts[i];
-        if (count != 0) {
-            BSMeshCombiner_AddTriShape(a, ctx, flag, total, (int)count, i, arg, &out);
-        }
-        uint16_t c = (uint16_t)count;
-        c = (uint16_t)(c + c * 2);
-        total = (uint16_t)(total + c);
-        ++i;
-    }
-}
-}   // namespace f4m_14283b5a0
-
 // @f4 0x14283b640
 // BSMeshCombiner::AddAllMeshes   bsmeshcombiner.cpp:159
 namespace f4m_14283b650 {
@@ -72,37 +44,6 @@ unsigned int BSMeshCombiner_AddAllMeshes(unsigned __int64 auiArg0, unsigned __in
 	return kLocal8.u0;
 }
 }   // namespace f4m_14283b650
-
-// @f4 0x14283b930
-// BSMeshCombiner::CanCombine   bsmeshcombiner.cpp:205
-namespace f4m_14283b940 {
-extern "C" uint64_t BSGeometry_GetVertexDesc(void* self);
-extern "C" bool BSMeshCombiner_MaterialsCompatible(void* self, void* other);
-
-struct Cls_14283b940 {
-    uint8_t unk00[0x138];
-    uint8_t* unk138;
-};
-
-extern "C" bool BSMeshCombiner_CanCombine(Cls_14283b940* self, Cls_14283b940* other)
-{
-    uint64_t a = BSGeometry_GetVertexDesc(self);
-    uint64_t b = BSGeometry_GetVertexDesc(other);
-    bool same = (a == b);
-    bool r = BSMeshCombiner_MaterialsCompatible(self, other);
-    if (same && r) {
-        uint8_t* p1 = self->unk138;
-        uint8_t* p2 = other->unk138;
-        uint64_t v1 = *reinterpret_cast<uint64_t*>(p1 + 0x30);
-        uint64_t v2 = *reinterpret_cast<uint64_t*>(p2 + 0x30);
-        uint64_t diff = v1 ^ v2;
-        if ((diff & 0xfffffdffffffffffULL) == 0) {
-            return true;
-        }
-    }
-    return false;
-}
-}   // namespace f4m_14283b940
 
 // @f4 0x14283e640
 // BSMeshCombiner::MaterialsCompatible   bsmeshcombiner.cpp:1039
@@ -818,31 +759,3 @@ unsigned int BSTArray_Add(DescEntryArray* array)
     return index;
 }
 }   // namespace f4m_142840920
-
-// @f4 0x142b4be80
-// `anonymous namespace'::`dynamic initializer for 'MarkerName''   bsmeshcombiner.cpp:49
-namespace f4m_142b4be90 {
-class BSFixedString;
-
-extern BSFixedString DAT_146723160;
-extern void BSFixedString_ctor(BSFixedString* value, const char* text);
-extern void destroy_MarkerName();
-extern int atexit_f(void (*cleanup)());
-
-void init_MarkerName()
-{
-    BSFixedString_ctor(&DAT_146723160, "EditorMarker");
-    atexit_f(destroy_MarkerName);
-}
-}   // namespace f4m_142b4be90
-
-// @f4 0x142c094d0
-// `anonymous namespace'::`dynamic atexit destructor for 'MarkerName''
-namespace f4m_142c094e0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char DAT_146723160;
-void BSFixedString_dtor(void *object);
-
-void destroy_MarkerName() { BSFixedString_dtor(&DAT_146723160); }
-}   // namespace f4m_142c094e0

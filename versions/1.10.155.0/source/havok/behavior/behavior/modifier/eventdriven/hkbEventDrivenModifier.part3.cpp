@@ -3,37 +3,6 @@
 #include <new>
 #include <xmmintrin.h>
 
-// @f4 0x141ed36d0
-// hkbEventDrivenModifier::hkbEventDrivenModifier   hkbeventdrivenmodifier.cpp:21
-namespace f4m_141ed36e0 {
-struct Object;
-
-struct Object
-{
-    void* m0;
-    uint8_t pad8[0x28];
-    __int64 m30;
-    uint8_t pad38[0x28];
-    __int64 m60;
-    uint8_t m68;
-    uint8_t pad69;
-};
-
-extern unsigned char DAT_142e9e858[];
-void hkbModifierWrapper_ctor(void*, int);
-
-void* hkbEventDrivenModifier_ctor(Object* apArg1)
-{
-    hkbModifierWrapper_ctor(apArg1, 0x4b);
-    apArg1->m60 = -1;
-    apArg1->m0 = DAT_142e9e858;
-    (&apArg1->m68)[0] = 0x0;
-    apArg1->pad69 = 0x0;
-    apArg1->m30 |= 1;
-    return apArg1;
-}
-}   // namespace f4m_141ed36e0
-
 // @f4 0x141ed3710
 // hkbEventDrivenModifier::hkbEventDrivenModifier   hkbeventdrivenmodifier.cpp:33
 namespace f4m_141ed3720 {
@@ -245,39 +214,3 @@ EventDrivenModifier_141ed3ab0* hkbEventDrivenModifier_ctor_3(EventDrivenModifier
     return self;
 }
 }   // namespace f4m_141ed3ab0
-
-// @f4 0x141ed3b70
-// hkbEventDrivenModifier::`scalar deleting destructor'
-namespace f4m_141ed3b80 {
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
-extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" void hkbModifierWrapper_dtor(void* self);
-
-struct Allocator {
-    virtual void v0();
-    virtual void v1();
-    virtual void Free(void* p, uint32_t size);
-};
-
-struct TlsBlock {
-    uint8_t unk00[0x58];
-    Allocator* alloc58;
-};
-
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
-};
-
-hkObj* target_141ed3b80(hkObj* self, uint32_t flags) {
-    hkbModifierWrapper_dtor(self);
-    if (flags & 1) {
-        uint16_t sz = self->memSizeAndFlags;
-        uint32_t allocSize = (sz == 0xffff) ? 0x70 : sz;
-        TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, allocSize);
-    }
-    return self;
-}
-}   // namespace f4m_141ed3b80

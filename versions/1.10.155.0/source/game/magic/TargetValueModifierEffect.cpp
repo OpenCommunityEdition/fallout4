@@ -4,6 +4,29 @@
 #include "game/magic/targetvaluemodifiereffect.h"
 #include "game/magic/targetvaluemodifiereffect.local.h"
 #include "game/magic/valuemodifiereffect.h"
+#include "shared/magic/effectarchetype.h"
+
+namespace {
+
+ActiveEffectFactory::AutoAERegistrar demoralizeRegistrar(EffectArchetypes::DEMORALIZE, TargetValueModifierEffect::Instantiate, 0,
+    TargetValueModifierEffect::CheckTarget);
+
+ActiveEffectFactory::AutoAERegistrar turnUndeadRegistrar(EffectArchetypes::TURN_UNDEAD, TargetValueModifierEffect::Instantiate, 0,
+    TurnUndeadEffect::CheckTarget);
+
+ActiveEffectFactory::AutoAERegistrar rallyRegistrar(EffectArchetypes::RALLY, TargetValueModifierEffect::Instantiate, 0,
+    TargetValueModifierEffect::CheckTarget);
+
+ActiveEffectFactory::AutoAERegistrar calmRegistrar(EffectArchetypes::CALM, TargetValueModifierEffect::Instantiate, 0,
+    TargetValueModifierEffect::CheckTarget);
+
+ActiveEffectFactory::AutoAERegistrar frenzyRegistrar(EffectArchetypes::FRENZY, TargetValueModifierEffect::Instantiate, 0,
+    TargetValueModifierEffect::CheckTarget);
+
+ActiveEffectFactory::AutoAERegistrar banishRegistrar(EffectArchetypes::BANISH, TargetValueModifierEffect::Instantiate, 0,
+    TargetValueModifierEffect::CheckTarget);
+
+}  // namespace
 
 void FrenzyEffect::Start() {
     if (QTarget()) {

@@ -3,6 +3,7 @@
 class __declspec(dllexport) hkpSimulation;
 class __declspec(dllexport) hkContactPointMaterial;
 class __declspec(dllexport) hkContactPoint;
+class __declspec(dllexport) hkpWorld;
 
 #include <xmmintrin.h>
 #include "havok/common/base/config/hkoptionalcomponent.h"

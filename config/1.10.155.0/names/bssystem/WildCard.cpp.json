@@ -8,7 +8,6 @@
 "3": {
 "?MakeString@WildCard@f4m_141b46bc0@@YAXPEADPEBD_KI@Z": "?MakeString@WildCard@@YAXPEADPEBD_KI@Z",
 "?MatchAny@WildCard@f4m_141b468b0@@YA_NPEBD0I@Z": "?MatchAny@WildCard@@YA_NPEBD0I@Z",
-"?WildCard_RecMatch@f4m_141b46cf0@@YA?AW4PatternResult@1@PEBD0I@Z": "?RecMatch@WildCard@@YAHPEBD0I@Z",
 "MemoryManager_AutoScrapBuffer_ctor": "??0AutoScrapBuffer@MemoryManager@@QEAA@_K0@Z",
 "MemoryManager_AutoScrapBuffer_dtor": "??1AutoScrapBuffer@MemoryManager@@QEAA@XZ",
 "WildCard_MakeString": "?MakeString@WildCard@@YAXPEADPEBD_KI@Z",

@@ -720,60 +720,6 @@ void hkaSplineCompressedAnimation::getDataChunks(hkUint32 frame, hkReal delta, D
 }   // namespace f4m_141ec4ed0
 #pragma pop_macro("HK_NEXT_MULTIPLE_OF")
 
-// @f4 0x141ec4f50
-// hkaSplineCompressedAnimation::getMaxSizeOfCombinedDataChunks   hkasplinecompressedanimation.cpp:216
-namespace f4m_141ec4f60 {
-// src: PC_PDB_2019 0x141ec4f60
-// Largest combined data chunk: walk the per-block offsets backwards from the end of
-// the data block, keep the widest span, then round up to 16 and add the chunk header.
-
-template <typename T, typename ALLOC = void>
-struct hkArray
-{
-	T* m_data;              // 0x00
-	int m_size;             // 0x08
-	int m_capacityAndFlags; // 0x0c
-
-	T& operator[](int i) { return m_data[i]; }
-	const T& operator[](int i) const { return m_data[i]; }
-};
-
-class hkaSplineCompressedAnimation
-{
-public:
-	virtual int getMaxSizeOfCombinedDataChunks() const;
-
-	char m_pad0[0x30];                                  // 0x008
-	int m_numFrames;                                    // 0x038
-	int m_numBlocks;                                    // 0x03c
-	int m_maxFramesPerBlock;                            // 0x040
-	int m_maskAndQuantizationSize;                      // 0x044
-	float m_blockDuration;                              // 0x048
-	float m_blockInverseDuration;                       // 0x04c
-	float m_frameDuration;                              // 0x050
-	char m_pad1[4];                                     // 0x054
-	hkArray<unsigned int> m_blockOffsets;               // 0x058
-	hkArray<unsigned int> m_floatBlockOffsets;          // 0x068
-	hkArray<unsigned int> m_transformOffsets;           // 0x078
-	hkArray<unsigned int> m_floatOffsets;               // 0x088
-	hkArray<unsigned char> m_data;                      // 0x098
-	int m_endian;                                       // 0x0a8
-};
-
-int hkaSplineCompressedAnimation::getMaxSizeOfCombinedDataChunks() const
-{
-	int iMaxSize = 0;
-	int iEndOffset = m_data.m_size;
-	for (int i = m_blockOffsets.m_size - 1; i >= 0; --i)
-	{
-		iEndOffset -= (int)m_blockOffsets[i];
-		iMaxSize = iMaxSize > iEndOffset ? iMaxSize : iEndOffset;
-		iEndOffset = (int)m_blockOffsets[i];
-	}
-	return (int)(((unsigned __int64)(iMaxSize + 0xf) & ~(unsigned __int64)0xf) + 0xc0);
-}
-}   // namespace f4m_141ec4f60
-
 // @f4 0x141ec4fa0
 // hkaSplineCompressedAnimation::samplePartialWithDataChunks   hkasplinecompressedanimation.cpp:1110
 namespace f4m_141ec4fb0 {

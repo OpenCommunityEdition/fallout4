@@ -6,3 +6,10 @@ class __declspec(dllexport) hkpSphereCapsuleAgent;
 #include "havok/common/base/math/functions/hkmathfuncs.h"
 
 __m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
+
+
+
+
+
+
+

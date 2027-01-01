@@ -3,6 +3,8 @@
 #ifdef BETAVERSION
 class __declspec(dllexport) hkPackedNiTriStripsData;
 class __declspec(dllexport) hkpTriangleShape;
+class __declspec(dllexport) hkNormalTriangleShape;
+class __declspec(dllexport) hkpShapeCollection;
 class __declspec(dllexport) hkVector4f;
 #endif
 

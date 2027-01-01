@@ -1,8 +1,11 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hknpTriggerModifier.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+struct __declspec(dllexport) hknpValidateTriggerEventCommand;
+
 #include <xmmintrin.h>
 #include "havok/common/base/math/functions/hkmathfuncs.h"
 #include "havok/common/base/types/hkbasetypes.h"
+#include "havok/physics/physics/dynamics/world/commands/hknpinternalcommands.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/physics/physics/collide/narrowphase/detector/convexconvex/hknpconvexconvexcollisioncache.h"
 #include "havok/source/physics/physics/collide/narrowphase/hknpmanifold.h"

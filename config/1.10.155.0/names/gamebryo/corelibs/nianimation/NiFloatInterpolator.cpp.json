@@ -1,12 +1,7 @@
 {
 "2": {
-"?GenInterp@NiFloatKey@f4m_141c1df80@@SAMMPEAV12@W4KeyType@NiAnimationKey@2@IAEAIE@Z": "?GenInterp@NiFloatKey@@SAMMPEAV1@W4KeyType@NiAnimationKey@@IAEAIE@Z",
-"?IsEqual@f4m_141c1dd90@@YA_NPEAVNiFloatInterpolator@1@0@Z": "?IsEqual@NiFloatInterpolator@@UEAA_NPEAVNiObject@@@Z",
 "?NiFloatInterpolator_Collapse@f4m_141c1e160@@YAXPEAUInterpolator_141c1e160@1@@Z": "?Collapse@NiFloatInterpolator@@UEAAXXZ",
-"?NiInterpolator_INVALID_FLOAT@f4m_141c1df80@@3MB": "?INVALID_FLOAT@NiInterpolator@@2MB",
-"?NiInterpolator_INVALID_FLOAT@f4m_141c1e160@@3MA": "?INVALID_FLOAT@NiInterpolator@@2MB",
-"?NiKeyBasedInterpolator_IsEqual@f4m_141c1dd90@@YA_NPEAVNiFloatInterpolator@1@0@Z": "?IsEqual@NiKeyBasedInterpolator@@UEAA_NPEAVNiObject@@@Z",
-"?Update@NiFloatInterpolator@f4m_141c1df80@@UEAA_NMPEAVNiObjectNET@2@AEAM@Z": "?Update@NiFloatInterpolator@@UEAA_NMPEAVNiObjectNET@@AEAM@Z"
+"?NiInterpolator_INVALID_FLOAT@f4m_141c1e160@@3MA": "?INVALID_FLOAT@NiInterpolator@@2MB"
 },
 "3": {
 "??0NiKeyBasedInterpolator@f4m_141c1dad0@@IEAA@XZ": "??0NiKeyBasedInterpolator@@IEAA@XZ",
@@ -27,10 +22,7 @@
 "?DAT_1438cc980@f4m_141c1de10@@3VMemoryManager@@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
 "?DAT_1438cce00@f4m_141c1de10@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
 "?Deallocate@MemoryManager@@QEAAXPEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
-"?GetSequenceInterpolator@NiFloatInterpolator@f4m_141c1e260@@UEAAPEAVNiInterpolator@2@MM@Z": "?GetSequenceInterpolator@NiFloatInterpolator@@UEAAPEAVNiInterpolator@@MM@Z",
-"?GetSequenceInterpolator@NiInterpolator@f4m_141c1e260@@UEAAPEAV12@MM@Z": "?GetSequenceInterpolator@NiInterpolator@@UEAAPEAV1@MM@Z",
 "?MemoryManager_UpdateInitState@f4m_141c1de10@@YAXPEAVMemoryManager@@PEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?NiFloatData_GetSequenceData@f4m_141c1e260@@YAXPEAVNiFloatData_c1e260@1@MMPEAV?$NiPointer_141c1e260@VNiFloatData_c1e260@f4m_141c1e260@@@1@@Z": "?GetSequenceData@NiFloatData@@QEAAXMMAEAV?$NiPointer@VNiFloatData@@@@@Z",
 "?NiFloatInterpolator_CreateObject@f4m_141c1de10@@YAPEAVNiFloatInterpolator@1@XZ": "?CreateObject@NiFloatInterpolator@@SAPEAVNiObject@@XZ",
 "?NiFloatInterpolator_GetKeyArray@NiFloatInterpolator@f4m_141c1e0f0@@QEBAPEAXG@Z": "?GetKeyArray@NiFloatInterpolator@@UEBAPEAVNiAnimationKey@@G@Z",
 "?NiFloatInterpolator_GetKeyStride@NiFloatInterpolator@f4m_141c1e110@@QEBAEG@Z": "?GetKeyStride@NiFloatInterpolator@@UEBAEG@Z",

@@ -8,50 +8,6 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x141fcb520
-// hkbEvaluateExpressionModifier::createInternalState   hkbevaluateexpressionmodifierinternalstate.cpp:16
-namespace f4m_141fcb530 {
-extern unsigned long hkMemoryRouter_s_memoryRouter;
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
-class hkMemoryAllocator {
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int size) = 0;
-};
-struct hkMemoryRouter {
-    char stackAndTemp[0x58];
-    hkMemoryAllocator* heap;
-};
-class hkReferencedObject {
-public:
-    virtual ~hkReferencedObject();
-    unsigned short referenceCount, memSizeAndFlags;
-    hkReferencedObject() : referenceCount(1), memSizeAndFlags(0xffff) {}
-};
-class hkbEvaluateExpressionModifierInternalState : public hkReferencedObject {
-public:
-    virtual ~hkbEvaluateExpressionModifierInternalState();
-    static void* operator new(size_t size) {
-        hkMemoryRouter* router = static_cast<hkMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        return router->heap->blockAlloc(static_cast<int>(size));
-    }
-    struct ExpressionArray {
-        void* data;
-        int size;
-        unsigned capacityAndFlags;
-        ExpressionArray() : data(0), size(0), capacityAndFlags(0x80000000) {}
-    } expressions;
-};
-class hkbEvaluateExpressionModifier {
-public:
-    virtual hkReferencedObject* createInternalState();
-};
-// src: PC_PDB_2019 0x141fcb530
-hkReferencedObject* hkbEvaluateExpressionModifier::createInternalState() {
-    return new hkbEvaluateExpressionModifierInternalState;
-}
-}   // namespace f4m_141fcb530
-
 // @f4 0x141fcb580
 // hkbEvaluateExpressionModifier::getInternalState   hkbevaluateexpressionmodifierinternalstate.cpp:21
 namespace f4m_141fcb590 {

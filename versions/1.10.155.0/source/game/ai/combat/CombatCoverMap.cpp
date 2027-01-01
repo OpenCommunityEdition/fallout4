@@ -35,6 +35,14 @@ void CombatCoverSegment::SetData(float afStart, float afEnd, CombatCoverLocation
 
 CombatCoverReservation::CombatCoverReservation(const CombatCoverEdge &arCoverEdge) : CoverEdge(arCoverEdge) {}
 
+unsigned int CombatCoverReservation::FindSegment(float afOffset) const {
+    for (unsigned int i = 0; i < SegmentArray.QSize(); i++) {
+        if (afOffset >= SegmentArray[i].QStart() && afOffset <= SegmentArray[i].QEnd())
+            return i;
+    }
+    return UINT_MAX;
+}
+
 bool CombatCoverReservation::FindSegmentIntersection(const CombatCoverSegment &arSegment1, const CombatCoverSegment &arSegment2,
     float afWidth, CombatCoverSegment &arIntersectionSegment) const {
     afWidth *= 0.5f;

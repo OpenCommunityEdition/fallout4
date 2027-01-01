@@ -15,6 +15,7 @@
 #include "shared/sharedenums.h"
 #include "shared/tesforms/character/bgsnote.h"
 #include "shared/tesforms/character/bgsscene.h"
+#include "shared/tesforms/gameplay/bgsdefaultobject.h"
 #include "shared/tesforms/gameplay/bgssounddescriptorform.h"
 #include "shared/tesforms/objects/bgsterminal.h"
 #include "shared/tesforms/objects/tesobject.h"
@@ -24,6 +25,8 @@
 #define BS_FILE "..\\Shared\\TESForms\\Character\\BGSNote.cpp"
 extern __declspec(thread) MEM_CONTEXT etMemContextS;
 extern NiPointer<PlayerCharacter> pPlayer;
+
+BGSDefaultObject FutureRetroHolotapes_DO("FutureRetroHolotapes_DO", 94, "A list of holotapes that satisfy the future retro achievement.");
 
 BGSNote::BGSNote() {
     SetFormType(NOTE_ID);

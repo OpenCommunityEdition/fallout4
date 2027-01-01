@@ -7,65 +7,6 @@
 #include <xmmintrin.h>
 #include <emmintrin.h>
 
-// @f4 0x141ec3840
-// hclPointContactPlanesShape::hclPointContactPlanesShape   hclpointcontactplanesshape.cpp:20
-namespace f4m_141ec3850 {
-struct Object
-{
-	void** pVtable;
-	unsigned int u8;
-	char pad0c[0x4];
-	unsigned int u10;
-};
-extern void* DAT_142e9d278[];
-
-Object* hclPointContactPlanesShape_ctor(Object* apThis)
-{
-	apThis->u8 = 0xffff0001;
-	apThis->u10 = 0xa;
-	apThis->pVtable = DAT_142e9d278;
-	return apThis;
-}
-}   // namespace f4m_141ec3850
-
-// @f4 0x141ec3890
-// hclPointContactPlanesShape::~hclPointContactPlanesShape
-namespace f4m_141ec38a0 {
-// BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
-
-extern "C" {
-    extern char DAT_142c4a7c0[];
-}
-
-void hclPointContactPlanesShape_dtor(void* self)
-{
-    *(void**)self = DAT_142c4a7c0;
-}
-}   // namespace f4m_141ec38a0
-
-// @f4 0x141ec38f0
-// hclPointContactPlanesShape::`scalar deleting destructor'
-namespace f4m_141ec3900 {
-extern const void* const DAT_142c4a7c0[];
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
-extern unsigned long hkMemoryRouter_s_memoryRouter;
-typedef void (*FreePhysicsStorage)(void*, void*, uint32_t);
-
-// src: RTTI hclPointContactPlanesShape; REASONED destroys the object and conditionally releases its storage.
-void* DeletehclPointContactPlanesShape(void* object, uint32_t flags) {
-    *static_cast<const void* const**>(object) = DAT_142c4a7c0;
-    if (flags & 1) {
-        uint16_t storedSize = *reinterpret_cast<uint16_t*>(static_cast<unsigned char*>(object) + 0xA);
-        const uint32_t size = storedSize == 0xFFFF ? 32 : storedSize;
-        auto context = static_cast<unsigned char*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        void* allocator = *reinterpret_cast<void**>(context + 0x58);
-        auto methods = *static_cast<FreePhysicsStorage**>(allocator);
-        methods[2](allocator, object, size);
-    }
-    return object;
-}
-}   // namespace f4m_141ec3900
-
 // @f4 0x141ec3960
 // hclPointContactPlanesShape::createTransformedShapeVirtual   hclpointcontactplanesshape.h:37
 namespace f4m_141ec3970 {

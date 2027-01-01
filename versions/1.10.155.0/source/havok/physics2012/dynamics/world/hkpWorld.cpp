@@ -35,7 +35,9 @@
 #include "havok/source/physics2012/dynamics/phantom/hkpphantomlistener.h"
 #include "havok/source/physics2012/dynamics/world/hkpworld.h"
 
-hkpMultithreadConfig::hkpMultithreadConfig() : m_maxNumConstraintsSolvedSingleThreaded(70) {}
+hkpMultithreadConfig::hkpMultithreadConfig() :
+    m_maxNumConstraintsSolvedSingleThreaded(70) {
+}
 
 hkpConstraintInstance *hkpWorld::createAndAddConstraintInstance(hkpRigidBody *apRigidBody, hkpRigidBody *apRigidBody2,
                                                                 hkpConstraintData *apConstraintData) {

@@ -691,34 +691,6 @@ void BSPackedCombinedSharedGeomDataExtra_SaveBinary(int64_t a1, int64_t a2)
 }
 }   // namespace f4m_142846220
 
-// @f4 0x142846470
-// BSPackedCombinedSharedGeomDataExtra::~BSPackedCombinedSharedGeomDataExtra   bspackedcombinedgeomdataextra.cpp:1629
-namespace f4m_142846480 {
-extern "C" void* DAT_143097de8;
-extern "C" uint32_t DAT_1438cce00;
-extern "C" void* DAT_1438cc980;
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" void BSPackedCombinedGeomDataExtra_dtor(void* self);
-
-struct BSPackedCombinedSharedGeomDataExtra_142846480 {
-    void* vtable;
-    uint8_t unk08[0xa8];
-    void* ptr0b0;
-};
-
-extern "C" void BSPackedCombinedSharedGeomDataExtra_dtor(BSPackedCombinedSharedGeomDataExtra_142846480* self)
-{
-    void* p = self->ptr0b0;
-    self->vtable = &DAT_143097de8;
-    if (DAT_1438cce00 != 2U) {
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-    }
-    MemoryManager_Deallocate(&DAT_1438cc980, p, false);
-    BSPackedCombinedGeomDataExtra_dtor(self);
-}
-}   // namespace f4m_142846480
-
 // @f4 0x1428464f0
 // <lambda_39f59bf97055abac54645ec16e0165c5>::operator()   bspackedcombinedgeomdataextra.cpp:42
 namespace f4m_142846500 {
@@ -2192,44 +2164,6 @@ PooledArray142848f40* DestroyPooledArray_142848f40(PooledArray142848f40* array, 
 }
 }   // namespace f4m_142848f40
 
-// @f4 0x142848fb0
-// BSPackedCombinedSharedGeomDataExtra::`scalar deleting destructor'
-namespace f4m_142848fc0 {
-extern const unsigned char DAT_143097de8[];  // BSPackedCombinedSharedGeomDataExtra vftable  // src: RTTI
-extern unsigned char DAT_1438cc980[];        // MemoryManager cbuffer
-extern unsigned DAT_1438cce00;               // MemoryManager initFence
-
-// BSPackedCombinedSharedGeomDataExtra  // src: PDB 1.10.155
-struct BSPackedCombinedSharedGeomDataExtra
-{
-    const unsigned char* vftable;  // +0
-    char pad[0xb0 - 8];
-    void* pGeomDataIDA;            // +0xb0
-};
-
-extern void MemoryManager_UpdateInitState(void* cbuffer, void* initFence);       // MemoryManager::UpdateInitState  // src: PDB 1.10.155
-extern void MemoryManager_Deallocate(void* cbuffer, void* ptr, bool zero);  // MemoryManager::Deallocate  // src: PDB 1.10.155
-extern void BSPackedCombinedGeomDataExtra_dtor(void* self);                           // ~BSPackedCombinedGeomDataExtra  // src: PDB 1.10.155
-
-// BSPackedCombinedSharedGeomDataExtra::`scalar deleting destructor'  // src: PDB 1.10.155
-BSPackedCombinedSharedGeomDataExtra* BSPackedCombinedSharedGeomDataExtra_scalar_deleting_destructor(BSPackedCombinedSharedGeomDataExtra* self, int flags)
-{
-    void* pGeomDataIDA = self->pGeomDataIDA;
-    self->vftable = DAT_143097de8;
-    if (DAT_1438cce00 != 2)
-        MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-    MemoryManager_Deallocate(DAT_1438cc980, pGeomDataIDA, false);
-    BSPackedCombinedGeomDataExtra_dtor(self);
-    if (flags & 1)
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(DAT_1438cc980, self, false);
-    }
-    return self;
-}
-}   // namespace f4m_142848fc0
-
 // @f4 0x142849060
 // BSPackedSharedGeometryBuilder::`scalar deleting destructor'
 namespace f4m_142849070 {
@@ -2310,24 +2244,6 @@ void AlignedArrayOwner::BSFadeNode_SetMergedGeomBoundArrayAllocSize(uint32_t new
 }
 }   // namespace f4m_14284a1d0
 
-// @f4 0x142b4bf40
-// `dynamic initializer for 'BSPackedCombinedGeomDataExtra::TagS''   bspackedcombinedgeomdataextra.cpp:37
-namespace f4m_142b4bf50 {
-class BSFixedString;
-
-extern BSFixedString BSPackedCombinedGeomDataExtra_TagS;
-extern BSFixedString* BSFixedString_ctor(BSFixedString* string, const char* text);
-extern int atexit_f(void (*callback)());
-extern void destroy_TagS();
-
-// src: The initializer's string literal supplies the name.
-void InitializePCDFixedString()
-{
-    BSFixedString_ctor(&BSPackedCombinedGeomDataExtra_TagS, "PCD");
-    atexit_f(destroy_TagS);
-}
-}   // namespace f4m_142b4bf50
-
 // @f4 0x142b4bf70
 // `dynamic initializer for 'BSPackedCombinedGeomDataExtra::ms_RTTI''   bspackedcombinedgeomdataextra.cpp:34
 namespace f4m_142b4bf80 {
@@ -2359,14 +2275,3 @@ void init_ms_RTTI_2()
     NiRTTI_ctor(&BSPackedCombinedSharedGeomDataExtra_ms_RTTI, "BSPackedCombinedSharedGeomDataExtra", &NiExtraData_ms_RTTI);
 }
 }   // namespace f4m_142b4bfa0
-
-// @f4 0x142c09550
-// `dynamic atexit destructor for 'BSPackedCombinedGeomDataExtra::TagS''
-namespace f4m_142c09560 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char BSPackedCombinedGeomDataExtra_TagS;
-void BSFixedString_dtor(void *object);
-
-void destroy_TagS() { BSFixedString_dtor(&BSPackedCombinedGeomDataExtra_TagS); }
-}   // namespace f4m_142c09560

@@ -100,21 +100,3 @@ void convexHullSimplePolyline(const hkArrayBase<hkVector2f> &line, hkArray<int> 
 }
 }
 }   // namespace f4m_141a846d0
-
-// @f4 0x141a84b60
-// hkVector2Util::convexHullVertices   hkvector2futil.cpp:288
-namespace f4m_141a84b70 {
-namespace hkVector2Util {
-    hkResult convexHullIndices(const hkArrayBase<hkVector2f>& points, hkArrayBase<int>& indicesOut);
-}
-
-void hkVector2Util_convexHullVertices(const hkArrayBase<hkVector2f>& points, hkArray<hkVector2f>& hullOut) {
-    hkArray<int, hkContainerTempAllocator> indices;
-    indices.setSize(points.getSize());
-    hkVector2Util::convexHullIndices(points, indices);
-    hullOut.reserveExactly(indices.getSize());
-    for (int i = 0; i < indices.getSize(); ++i) {
-        hullOut.pushBackUnchecked(points[indices[i]]);
-    }
-}
-}   // namespace f4m_141a84b70

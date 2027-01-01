@@ -6,34 +6,6 @@
 #include <cstdint>
 #include <stdint.h>
 
-// @f4 0x1414b0940
-// hknpMaterial::hknpMaterial   hknpmaterial.cpp:38
-namespace f4m_1414b0950 {
-void hkStringPtr_ctor(void* apThis);
-
-void* hknpMaterial_ctor(void* apThis)
-{
-	hkStringPtr_ctor(apThis);
-	return apThis;
-}
-}   // namespace f4m_1414b0950
-
-// @f4 0x1414b0960
-// hknpMaterial::hknpMaterial   hknpmaterial.cpp:43
-namespace f4m_1414b0970 {
-extern "C" void hkStringPtr_ctor_2(void* self, void* src);
-extern "C" void hkStringPtr_op_assign(void* self, void* src);
-extern "C" void hkString_memCpy(void* dst, void* src, uint64_t size);
-
-extern "C" void* hknpMaterial_ctor_2(void* self, void* src)
-{
-    hkStringPtr_ctor_2(self, src);
-    hkStringPtr_op_assign(self, src);
-    hkString_memCpy(reinterpret_cast<uint8_t*>(self) + 8, reinterpret_cast<uint8_t*>(src) + 8, 0x48);
-    return self;
-}
-}   // namespace f4m_1414b0970
-
 // @f4 0x1414b0f20
 // hkMath::max2<hkUFloat8,hkUFloat8>   hkssemathfuncs.inl:823
 namespace f4m_1414b0f30 {

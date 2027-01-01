@@ -24,13 +24,8 @@
 "?cleanupLoadedObjecthclInputConvertOperator_f@f4m_142b0c8a0@@YAXXZ": "cleanupLoadedObjecthclInputConvertOperator",
 "?finishLoadedObjecthclInputConvertOperator@f4m_142b0c8a0@@YAXXZ": "finishLoadedObjecthclInputConvertOperator",
 "?getVtablehclInputConvertOperator@f4m_142b0c8a0@@YAPEAXXZ": "getVtablehclInputConvertOperator",
-"?hclInputConvertOperatorClass_Members@f4m_142b0c830@@3PAEA": "hclInputConvertOperatorClass_Members",
-"?hclInputConvertOperatorClass_f@f4m_142b0c830@@3PAEA": "?hclInputConvertOperatorClass@@3VhkClass@@B",
 "?hclInputConvertOperatorTypeInfo_f@f4m_142b0c8a0@@3PEBXEB": "?hclInputConvertOperatorTypeInfo@@3VhkTypeInfo@@B",
-"?hclOperatorClass@f4m_142b0c830@@3PAEA": "?hclOperatorClass@@3VhkClass@@B",
-"?hkClass_ctor@f4m_142b0c830@@YAXPEAXPEBD0I_JH2H0I22HH@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
 "?hkStringPtr_ctor@NameString_141dfbea0@f4m_141dfbea0@@QEAAXXZ": "??0hkStringPtr@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
-"?init_hclInputConvertOperatorClass@f4m_142b0c830@@YAXXZ": "`dynamic initializer for 'hclInputConvertOperatorClass''",
 "?init_hclInputConvertOperatorTypeInfo@f4m_142b0c8a0@@YAXXZ": "`dynamic initializer for 'hclInputConvertOperatorTypeInfo''"
 }
 }

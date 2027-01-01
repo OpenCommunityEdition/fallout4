@@ -6,6 +6,10 @@ DetectionCollector::DetectionCollector(unsigned int auiFlags) : uiCount(0), uiFl
 
 DetectionCollector::~DetectionCollector() {}
 
+bool DetectionCollector::CheckFinished() {
+    return KnowledgeArray.QSize() == uiCount || (QFlag(DETECTED) && QFlag(CHECK_DETECTED));
+}
+
 void DetectionCollector::Finish() {
     uiFlags |= FINISHED;
     DetectionFinished();

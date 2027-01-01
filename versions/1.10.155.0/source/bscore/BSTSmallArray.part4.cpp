@@ -8,53 +8,6 @@
 #include <random>
 #include <utility>
 
-// @f4 0x141b11990
-// BSTSmallArrayHeapAllocatorCore::Allocate   bstsmallarray.cpp:22
-namespace f4m_141b119a0 {
-class BSTSmallArrayHeapAllocatorCore
-{
-public:
-    bool Allocate(unsigned int auiMinNewSize, unsigned int auiElemSize, unsigned int auiActualInternalBufferSize);
-
-    unsigned int uiAllocSize : 31;
-    unsigned int uiUsingInternalBuffer : 1;
-    union
-    {
-        void* pHeapBuffer;
-        char cInternalBuffer[8];
-    } Buffer;
-};
-
-// src: PC_PDB_2019 0x141b119a0
-bool BSTSmallArrayHeapAllocatorCore::Allocate(unsigned int auiMinNewSize, unsigned int auiElemSize, unsigned int auiActualInternalBufferSize)
-{
-    bool bResult = true;
-    if (auiMinNewSize * auiElemSize <= auiActualInternalBufferSize)
-    {
-        uiAllocSize = auiActualInternalBufferSize / auiElemSize;
-    }
-    else
-    {
-        unsigned int uiNewSize = (16 + auiElemSize - 1) / auiElemSize;
-        if (auiMinNewSize > uiNewSize)
-            uiNewSize = auiMinNewSize;
-        const unsigned int uiBytes = uiNewSize * auiElemSize;
-        void* pBuffer = MemoryManager::Instance().Allocate(uiBytes, 0, false);
-        Buffer.pHeapBuffer = pBuffer;
-        if (pBuffer)
-        {
-            uiAllocSize = uiNewSize;
-            uiUsingInternalBuffer = 0;
-        }
-        else
-        {
-            bResult = false;
-        }
-    }
-    return bResult;
-}
-}   // namespace f4m_141b119a0
-
 // @f4 0x141b11a50
 // BSTSmallArrayHeapAllocatorCore::Reallocate   bstsmallarray.cpp:69
 namespace f4m_141b11a60 {

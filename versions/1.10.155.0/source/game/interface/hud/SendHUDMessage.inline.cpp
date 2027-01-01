@@ -156,6 +156,7 @@ template HUDData * std::pointer_traits<HUDData *>::pointer_to(HUDData &);
 template HUDData * std::unique_ptr<HUDData, std::default_delete<HUDData>>::release();
 
 #ifdef BETAVERSION
+template HUDData & mustDerefHelper::mustDerefT<std::unique_ptr<HUDData, std::default_delete<HUDData>>>(std::unique_ptr<HUDData, std::default_delete<HUDData>> const &, char const *);
 template HUDData & mustDerefHelper::mustDerefT<HUDData>(HUDData *, char const *);
 template HUDData * std::unique_ptr<HUDData, std::default_delete<HUDData>>::get() const;
 #endif

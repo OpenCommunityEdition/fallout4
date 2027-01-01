@@ -462,15 +462,3 @@ uint32_t ItemArray::BSTArray_ForEach()
     return 1;
 }
 }   // namespace f4m_14074be80
-
-// @f4 0x142a64ad0
-// `dynamic initializer for 'NavMeshArray::ArrayAccessLock''   navmesharray.cpp:19
-namespace f4m_142a64ae0 {
-void BSReadWriteLock_ctor(void* object);
-extern char NavMeshArray_ArrayAccessLock;
-
-void init_ArrayAccessLock()
-{
-    BSReadWriteLock_ctor(&NavMeshArray_ArrayAccessLock);
-}
-}   // namespace f4m_142a64ae0

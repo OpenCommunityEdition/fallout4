@@ -3,13 +3,14 @@
 class __declspec(dllexport) BSFlattenedBoneRef;
 class __declspec(dllexport) InitActionI;
 class __declspec(dllexport) hkVector4f;
+struct __declspec(dllexport) hknpCollisionFlags;
 class __declspec(dllexport) hknpLinearSurfaceVelocity;
 class __declspec(dllexport) hkSimdFloat32;
 class __declspec(dllexport) MemoryManager;
 class __declspec(dllexport) NiAVObject;
 class __declspec(dllexport) BSUtilities;
-class __declspec(dllexport) hknpWorld;
 class __declspec(dllexport) hkReferencedObject;
+class __declspec(dllexport) hknpMaterialLibrary;
 
 #include "bsanimation/bshkbhkxdb.h"
 #include "bsanimation/bssubgraphdatatypes.h"
@@ -36,24 +37,18 @@ class __declspec(dllexport) hkReferencedObject;
 #include "havok/common/base/math/vector/hksimdfloat32.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
 #include "havok/common/base/object/hkreferencedobject.h"
-#include "havok/physics/physics/dynamics/body/hknpbodyqualitylibrary.h"
-#include "havok/physics/physics/dynamics/world/commands/hknpinternalcommands.h"
 #include "havok/source/common/base/container/array/hkarray.h"
-#include "havok/source/common/base/container/blockstream/allocator/hkblockstreamallocator.h"
 #include "havok/source/common/base/container/freelistarray/hkfreelistarray.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/types/hkhandle.h"
 #include "havok/source/common/base/types/hkrefptr.h"
 #include "havok/source/physics/physics/base/threadsafetycheck/hknpthreadsafetycheck.h"
-#include "havok/source/physics/physics/collide/shape/tagcodec/hknpshapetagcodec.h"
+#include "havok/source/physics/physics/collide/hknpcollisionflags.h"
 #include "havok/source/physics/physics/dynamics/material/hknpmaterial.h"
 #include "havok/source/physics/physics/dynamics/material/hknpmaterialid.h"
 #include "havok/source/physics/physics/dynamics/material/hknpmateriallibrary.h"
 #include "havok/source/physics/physics/dynamics/modifier/surfacevelocity/hknpsurfacevelocity.h"
 #include "havok/source/physics/physics/dynamics/modifier/surfacevelocity/linearsurfacevelocity/hknplinearsurfacevelocity.h"
-#include "havok/source/physics/physics/dynamics/motion/hknpmotionpropertieslibrary.h"
-#include "havok/source/physics/physics/dynamics/solver/hknpsolvervelocity.h"
-#include "havok/source/physics/physics/dynamics/world/events/hknpeventdispatcher.h"
 #include "havok/source/physics/physics/dynamics/world/hknpworld.h"
 #include "shared/extradata/extrainitactions.h"
 #include "shared/havok/bgsconveyorbelt.local.h"
@@ -127,13 +122,10 @@ template void BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, IBSTCrea
 template void BSTScatterTableDefaultKVStorage<unsigned int, IBSTCreator<InitActionI> const *>::SetValue(IBSTCreator<InitActionI> const *const &);
 template void BSTScatterTableEntry<unsigned int, IBSTCreator<InitActionI> const *, ::BSTScatterTableDefaultKVStorage>::SetValue(IBSTCreator<InitActionI> const *const &);
 template struct Emit<void (bhkAutoWorldMark::*)() const, &bhkAutoWorldMark::UnmarkWorld>;
+template struct Emit<hknpMaterialLibrary * (hknpWorld::*)(), &hknpWorld::accessMaterialLibrary>;
+template struct Emit<void (hknpWorld::*)(int) const, &hknpWorld::checkNotInSimulation>;
+template struct Emit<const hknpMaterialLibrary * (hknpWorld::*)() const, &hknpWorld::getMaterialLibrary>;
 template void hkRefPtr<hknpLinearSurfaceVelocity>::setAndDontIncrementRefCount(hknpLinearSurfaceVelocity *);
 template hknpLinearSurfaceVelocity * hkRefPtr<hknpLinearSurfaceVelocity>::val() const;
 template hknpMaterialLibrary * hkRefPtr<hknpMaterialLibrary>::val() const;
 template unsigned short hkHandle<unsigned short, 65535, hknpMaterialIdBaseDiscriminant>::value() const;
-
-#ifdef BETAVERSION
-template struct Emit<hknpMaterialLibrary * (hknpWorld::*)(), &hknpWorld::accessMaterialLibrary>;
-template struct Emit<void (hknpWorld::*)(int) const, &hknpWorld::checkNotInSimulation>;
-template struct Emit<const hknpMaterialLibrary * (hknpWorld::*)() const, &hknpWorld::getMaterialLibrary>;
-#endif

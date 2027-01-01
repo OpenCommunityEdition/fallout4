@@ -200,53 +200,6 @@ Object* GFx_Params_ctor(Object* apArg1, void* apArg2, int apArg3, int apArg4)
 }
 }   // namespace f4m_142301db0
 
-// @f4 0x142301f50
-// Scaleform::GFx::ZlibImageSource::ZlibImageSource   gfx_imagesupport.cpp:564
-namespace f4m_142301f60 {
-struct Object;
-struct Arg3;
-
-struct Object
-{
-	char* p0;
-	char pad08[0xc];
-	unsigned int u14;
-	unsigned int u18;
-	char pad1c[0x1c];
-	unsigned __int64 u38;
-	unsigned short u40;
-	char pad42[0x2];
-	unsigned int u44;
-};
-
-struct Arg3
-{
-	unsigned int u0;
-	unsigned int u4;
-};
-
-extern char DAT_142ee9800[];
-void Render_FileImageSource_ctor(Object*, unsigned __int64, unsigned int, unsigned __int64);
-void Scaleform_RefCountImpl_AddRef(unsigned __int64);
-
-Object* GFx_ZlibImageSource_ctor(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, Arg3* apArg3, unsigned int auiArg4, unsigned int auiArg5, unsigned short auiArg6, unsigned __int64 auiArg7)
-{
-	Render_FileImageSource_ctor(apThis, auiArg2, (unsigned int)auiArg5, auiArg7);
-	apThis->p0 = DAT_142ee9800;
-	if (auiArg1)
-	{
-	Scaleform_RefCountImpl_AddRef(auiArg1);
-	}
-	apThis->u38 = auiArg1;
-	apThis->u40 = (unsigned short)((unsigned short)auiArg6);
-	apThis->u44 = (unsigned int)auiArg4;
-	unsigned int v0 = apArg3->u4;
-	apThis->u14 = apArg3->u0;
-	apThis->u18 = v0;
-	return apThis;
-}
-}   // namespace f4m_142301f60
-
 // @f4 0x142302130
 // Scaleform::GFx::`anonymous namespace'::Params::~Params
 namespace f4m_142302140 {
@@ -461,4 +414,3 @@ void Scaleform_GFx_UndoPremultiplyAlpha(uint8_t* rgb, uint8_t alpha)
     rgb[2] = static_cast<uint8_t>(((rgb[2] <= alpha ? rgb[2] : alpha) * scale) >> 8);
 }
 }   // namespace f4m_1423027b0
-

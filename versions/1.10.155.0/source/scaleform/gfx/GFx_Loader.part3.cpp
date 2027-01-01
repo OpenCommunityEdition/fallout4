@@ -335,35 +335,6 @@ done:
 }
 }   // namespace f4m_142041230
 
-// @f4 0x1420412f0
-// Scaleform::GFx::Loader::GetMovieInfo   gfx_loader.cpp:370
-namespace f4m_142041300 {
-struct Target_142041300;
-bool GFx_LoaderImpl_GetMovieInfo(Target_142041300* target, const char* name, void* a, void* b, uint32_t flags) throw();
-
-struct Owner_142041300
-{
-    uint64_t pad;
-    Target_142041300* target;   // 0x08
-    uint64_t pad2;
-    uint32_t flags;             // 0x18
-
-    int Send(const char* name, void* a, void* b, uint32_t extra)
-    {
-        if (target)
-            return GFx_LoaderImpl_GetMovieInfo(target, name, a, b, flags | extra);
-        return 0;
-    }
-};
-
-uint8_t GFx_Loader_GetMovieInfo(Owner_142041300* self, const char* name, void* a, void* b, uint32_t extra)
-{
-    if (name && *name && a)
-        return self->Send(name, a, b, extra);
-    return 0;
-}
-}   // namespace f4m_142041300
-
 // @f4 0x1420414a0
 // Scaleform::GFx::System::Init   gfx_loader.cpp:449
 namespace f4m_1420414b0 {

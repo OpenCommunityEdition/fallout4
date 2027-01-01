@@ -465,16 +465,6 @@ void AlchemyData_14006a1d0::LoadFrom(LoadBuf_14006a1d0* buf) {
 }
 }   // namespace f4m_14006a1d0
 
-// @f4 0x1429a2fa0
-// `anonymous namespace'::`dynamic initializer for 'ALCHregister''   alchemyitem.cpp:58
-namespace f4m_1429a2fb0 {
-extern char GetComponentsALCH_f;
-extern char DAT_1458cf1d1;
-void RegisterComponentAccessFunction_ctor(void *text, uint8_t value, void *data);
-
-void init_ALCHregister() { RegisterComponentAccessFunction_ctor(&DAT_1458cf1d1, 0x30, &GetComponentsALCH_f); }
-}   // namespace f4m_1429a2fb0
-
 // @f4 0x1429a2fc0
 // `anonymous namespace'::`dynamic initializer for 'sAlchemyFactory''   alchemyitem.cpp:57
 namespace f4m_1429a2fd0 {

@@ -134,6 +134,7 @@ void ManagerJL::SetEndFunc(const JOBFUNC *apEnd) {
 }
 
 SettingT<INISettingCollection> bMultiThreadMovement("bMultiThreadMovement:General", true);
+BSTArray<JobListManager::ManagerJL *, BSTArrayHeapAllocator> pJobListA;
 
 bool QInitialized() {
     return &ServingThread::QInstance() != 0;

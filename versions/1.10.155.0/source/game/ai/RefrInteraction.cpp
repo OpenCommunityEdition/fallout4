@@ -54,6 +54,11 @@ bool RefrInteraction::IsInteractionTarget(const BSPointerHandle<TESObjectREFR> &
     return false;
 }
 
+void RefrInteraction::SetInteractionPair(BSPointerHandle<Actor> ahActor, BSPointerHandle<TESObjectREFR> ahTargetRefr) {
+    hActor = ahActor;
+    hTargetRefr = ahTargetRefr;
+}
+
 void RefrInteraction::Revert() {
     ClearHelper(false);
 }

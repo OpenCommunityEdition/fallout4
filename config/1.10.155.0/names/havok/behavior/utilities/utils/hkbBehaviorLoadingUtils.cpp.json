@@ -49,10 +49,5 @@
 "?setAnimationControl@hkbClipGenerator@f4m_1418b7570@@QEAAXPEAVhkaDefaultAnimationControl@2@@Z": "?setAnimationControl@hkbClipGenerator@@QEAAXPEAVhkaDefaultAnimationControl@@@Z",
 "?setBehavior@hkbBehaviorReferenceGenerator@f4m_1418b7230@@QEAAXPEAVhkbBehaviorGraph@2@@Z": "?setBehavior@hkbBehaviorReferenceGenerator@@QEAAXPEAVhkbBehaviorGraph@@@Z",
 "?unloadAnimations@hkbBehaviorLoadingUtils@f4m_1418b7ec0@@SA?AVhkBool@@PEBVhkbCharacterStringData@2@PEAVhkbAnimationBindingSet@2@AEAVhkbAssetLoader@2@PEBDPEBV?$hkArrayBase@PEBD@@PEAV?$hkPointerMap@PEAXHUhkContainerHeapAllocator@@@@PEAV?$hkArray@VhkBool@@UhkContainerHeapAllocator@@@@@Z": "?unloadAnimations@hkbBehaviorLoadingUtils@@SA?AVhkBool@@PEBVhkbCharacterStringData@@PEAVhkbAnimationBindingSet@@AEAVhkbAssetLoader@@PEBDPEBV?$hkArrayBase@PEBD@@PEAV?$hkPointerMap@PEAXHUhkContainerHeapAllocator@@@@PEAV?$hkArray@VhkBool@@UhkContainerHeapAllocator@@@@@Z"
-},
-"3": {
-"?assignAnimationBinding@hkbBehaviorLoadingUtils@f4m_1418b8710@@CA_NPEAVhkbAnimationBindingWithTriggers@2@PEAVhkaAnimationBinding@2@PEBV?$hkStringMap@HUhkContainerHeapAllocator@@@2@AEBVhkaSkeleton@2@@Z": "?assignAnimationBinding@hkbBehaviorLoadingUtils@@CA_NPEAVhkbAnimationBindingWithTriggers@@PEAVhkaAnimationBinding@@PEBV?$hkStringMap@HUhkContainerHeapAllocator@@@@AEBVhkaSkeleton@@@Z",
-"?convertAnnotationsToTriggers@hkbBehaviorLinkingUtils@f4m_1418b8710@@SAXPEAVhkbAnimationBindingWithTriggers@2@AEBV?$hkStringMap@HUhkContainerHeapAllocator@@@2@@Z": "?convertAnnotationsToTriggers@hkbBehaviorLinkingUtils@@SAXPEAVhkbAnimationBindingWithTriggers@@AEBV?$hkStringMap@HUhkContainerHeapAllocator@@@@@Z",
-"?hasValidPartitions@hkaPartitionedAnimationUtility@f4m_1418b8710@@SA_NAEBVhkaAnimationBinding@2@AEBVhkaSkeleton@2@@Z": "?hasValidPartitions@hkaPartitionedAnimationUtility@@SA_NAEBVhkaAnimationBinding@@AEBVhkaSkeleton@@@Z"
 }
 }

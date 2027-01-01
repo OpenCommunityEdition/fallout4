@@ -5,13 +5,17 @@
 #include "bsmain/bsmultiboundshape.h"
 #include "bsmain/bsninode.h"
 #include "bsmain/bsocclusionshape.h"
+#include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/nibound.h"
 #include "gamebryo/corelibs/nimain/nicloningprocess.h"
+#include "gamebryo/corelibs/nimain/nicollisionobject.h"
 #include "gamebryo/corelibs/nimain/nicullingprocess.h"
 #include "gamebryo/corelibs/nimain/ninode.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
+#include "gamebryo/corelibs/nimain/nirtti.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
+#include "gamebryo/corelibs/nimain/nitimecontroller.h"
 #include "gamebryo/corelibs/nisystem/nibinarystream.h"
 
 BSMultiBoundNode::BSMultiBoundNode() : CullingMode(BSCullingProcess::BSCP_CULL_NORMAL), fLastAccumTime(0.0f) {}
@@ -34,6 +38,12 @@ BSMultiBoundNode::BSMultiBoundNode(NiNode *apNode) : BSNiNode(apNode, true), Cul
 
 BSMultiBoundNode::~BSMultiBoundNode() {
     spMultiBound = 0;
+}
+
+NiObject *BSMultiBoundNode::CreateClone(NiCloningProcess &arCloneData) {
+    BSMultiBoundNode *pobj = new BSMultiBoundNode;
+    CopyMembers(pobj, arCloneData);
+    return pobj;
 }
 
 void BSMultiBoundNode::CopyMembers(BSMultiBoundNode *pDest, NiCloningProcess &arCloneData) {
@@ -84,6 +94,19 @@ NiObject *Create() {
 
 bool BSMultiBoundNode::VisibleAgainstActiveOccluders(NiPoint3 &akViewPoint, NiCullingProcess &akCuller, BSOcclusionShape *apOccluder) {
     return spMultiBound->QShape()->VisibleAgainstActiveOccluders(akViewPoint, akCuller, apOccluder);
+}
+
+BSMultiBoundNode *BSMultiBoundNode::FindMultiboundNode(NiAVObject *apObject) {
+    if (apObject) {
+        while (!(apObject && apObject->IsExactKindOf(&ms_RTTI) ? apObject : 0)) {
+            if (!apObject->GetParent())
+                return 0;
+            apObject = apObject->GetParent();
+        }
+    }
+    if (apObject && apObject->IsExactKindOf(&ms_RTTI))
+        return static_cast<BSMultiBoundNode *>(apObject);
+    return 0;
 }
 
 bool BSMultiBoundNode::QPointWithin(const NiPoint3 &aPoint) {

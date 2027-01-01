@@ -22,6 +22,10 @@ void BSWindModifier::CopyMembers(BSWindModifier *apDest, NiCloningProcess &arClo
     apDest->fStrength = fStrength;
 }
 
+NiObject *BSWindModifier::CreateObject() {
+    return new BSWindModifier;
+}
+
 namespace CreateNS_BSWindModifier {
 
 NiObject *Create() {
@@ -46,4 +50,11 @@ bool BSWindModifier::RegisterStreamables(NiStream &arStream) {
 void BSWindModifier::SaveBinary(NiStream &arStream) {
     NiPSysModifier::SaveBinary(arStream);
     NiStreamSaveBinary(arStream, fStrength);
+}
+
+bool BSWindModifier::IsEqual(NiObject *apObject) {
+    bool bres = NiPSysModifier::IsEqual(apObject);
+    if (bres)
+        bres = fStrength == static_cast<BSWindModifier *>(apObject)->fStrength;
+    return bres;
 }

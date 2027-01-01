@@ -991,46 +991,6 @@ uint64_t BShkbAnimationGraph_PostGenerate(uint64_t arg1, uint64_t arg2)
 }
 }   // namespace f4m_14161ccd0
 
-// @f4 0x14161d2c0
-// BShkbAnimationGraph::KillNonTransControllers   bshkbanimationgraph.cpp:656
-namespace f4m_14161d2d0 {
-class BShkNonTransformController
-{
-public:
-    virtual ~BShkNonTransformController();
-};
-
-template <class T>
-class BSTArray_14161d2d0 : public BSTArrayHeapAllocator, public BSTArrayBase
-{
-public:
-    T& operator[](uint32_t i) { return ((T*)data)[i]; }
-    uint32_t QSize() const { return size; }
-    void Clear() { if (data) { Deallocate(); size = 0; } }
-};
-
-class BShkbAnimationGraph
-{
-public:
-    void KillNonTransControllers();
-
-    char pad000[0x2b8];
-    BSTArray_14161d2d0<BShkNonTransformController*> NonTransControllerA;  // 0x2b8
-};
-
-// src: PC_PDB_2019 0x14161d2d0
-void BShkbAnimationGraph::KillNonTransControllers()
-{
-    for (uint32_t i = 0; i < NonTransControllerA.QSize(); ++i)
-    {
-        BShkNonTransformController* controller = NonTransControllerA[i];
-        if (controller)
-            delete controller;
-    }
-    NonTransControllerA.Clear();
-}
-}   // namespace f4m_14161d2d0
-
 // @f4 0x14161d340
 // BShkbAnimationGraph::OutputToGamebryo   bshkbanimationgraph.cpp:1592
 namespace f4m_14161d350 {
@@ -3216,93 +3176,6 @@ hkbBehaviorGraph* p = arContext.m_behavior ? arContext.m_behavior : arContext.m_
 }
 }
 }   // namespace f4m_141627da0
-
-// @f4 0x141627ee0
-// `anonymous namespace'::FindRootRagdollBoneChain   bshkbanimationgraph.cpp:401
-namespace f4m_141627ef0 {
-// Layout of the Havok 2014 skeleton and skeleton mapper (only the used fields are named).
-class hkaSkeleton
-{
-public:
-    char pad00[0x18];
-    hkArray<short, hkContainerHeapAllocator> m_parentIndices; // 0x18
-};
-
-struct hkaSkeletonMapperData
-{
-    struct SimpleMapping
-    {
-        short m_boneA;
-        short m_boneB;
-        __m128 m_aFromBTransform[3];
-    };
-
-    const hkaSkeleton* m_skeletonA;                                      // 0x00
-    const hkaSkeleton* m_skeletonB;                                      // 0x08
-    char pad10[0x30];
-    hkArray<SimpleMapping, hkContainerHeapAllocator> m_simpleMappings;   // 0x40
-};
-
-class hkaSkeletonMapper
-{
-public:
-    char pad00[0x10];
-    hkaSkeletonMapperData m_mapping; // 0x10
-};
-
-namespace BShkbUtils
-{
-    bool GetRootIndex(const hkaSkeleton& arSkeleton, short& arRootIdx);
-}
-
-class hkaSkeletonUtils
-{
-public:
-    static hkBool getBoneChain(const hkaSkeleton& arSkeleton, short asStart, short asEnd,
-                               hkArray<short, hkContainerHeapAllocator>& arBoneChain);
-};
-
-// Returns the bone that the first matching simple mapping assigns to asBone, or -1.
-static inline short FindMappedBone(const hkaSkeletonMapperData& arData, short asBone)
-{
-    short sResult = -1;
-    for (int i = 0; i < arData.m_simpleMappings.getSize() && sResult == -1; ++i)
-    {
-        if (arData.m_simpleMappings[i].m_boneA == asBone)
-            sResult = arData.m_simpleMappings[i].m_boneB;
-    }
-    return sResult;
-}
-
-namespace
-{
-    // src: PC_PDB_2019 0x141627ef0
-    bool FindRootRagdollBoneChain(const hkaSkeletonMapper& arRagdollToAnimMapper,
-                                  hkArray<short, hkContainerHeapAllocator>& arBoneChainOutA)
-    {
-        short sragdollRootIdx = -1;
-        short sAnimBone = -1;
-        const hkaSkeletonMapperData& data = arRagdollToAnimMapper.m_mapping;
-        if (!data.m_skeletonA || !data.m_skeletonB)
-            return false;
-        if (!BShkbUtils::GetRootIndex(*data.m_skeletonA, sragdollRootIdx) || sragdollRootIdx == -1)
-            return false;
-        sAnimBone = FindMappedBone(data, sragdollRootIdx);
-        if (sAnimBone == -1)
-            return false;
-        const hkaSkeleton* pAnim = data.m_skeletonB;
-        short sRoot = sAnimBone;
-        for (short sParent = pAnim->m_parentIndices[sAnimBone]; sParent != -1; sParent = pAnim->m_parentIndices[sParent])
-        {
-            sRoot = sParent;
-        }
-        // Q14: explicit true/false returns instead of returning the hkBool conversion directly.
-        if (hkaSkeletonUtils::getBoneChain(*pAnim, sRoot, sAnimBone, arBoneChainOutA))
-            return true;
-        return false;
-    }
-}
-}   // namespace f4m_141627ef0
 
 // @f4 0x141627ff0
 // `anonymous namespace'::SetRagdollInterfaceOnCharacter   bshkbanimationgraph.cpp:478
@@ -6076,67 +5949,6 @@ void BSScrapArray_dtor(Object* object)
 }
 }   // namespace f4m_141634b10
 
-// @f4 0x1416378e0
-// BSTSmallArray<BSTTuple<int,BShkbAnimationGraph::PushediStateInfo>,1>::~BSTSmallArray<BSTTuple<int,BShkbAnimationGraph::PushediStateInfo>,1>
-namespace f4m_1416378f0 {
-// BSTSmallArray_dtor: the destructor body of a small array: frees its block and zeroes the count if it has one, then destroys the BSTArrayBase part (BSTArrayBase_dtor).
-// src: reasoned (the shape of BSTArray with a small-array allocator; BSTArrayBase from the shared header)
-
-// The allocator: bit 31 of its word says the inline buffer is in use; otherwise +0x08 holds the heap block.
-struct SmallArrayAllocator_1416378f0 {
-    void* Data() { return (flags & 0x80000000) ? static_cast<void*>(&local) : heap; }
-    void  BSTSmallArrayHeapAllocatorCore_Deallocate();  // frees the block
-
-    uint32_t flags;  // 00
-    uint32_t unk04;  // 04
-    union {
-        void*    heap;   // 08
-        uint64_t local;  // 08, the start of the inline buffer
-    };
-    uint64_t buffer10;  // 10
-    uint64_t buffer18;  // 18
-};
-
-void BSTArrayBase_dtor(BSTArrayBase* a_base);  // BSTArrayBase's destructor
-
-struct SmallArray_1416378f0 {
-    void BSTSmallArray_dtor();
-
-    SmallArrayAllocator_1416378f0 allocator;  // 00
-    BSTArrayBase              base;       // 20
-};
-
-void SmallArray_1416378f0::BSTSmallArray_dtor()
-{
-    if (allocator.Data()) {
-        allocator.BSTSmallArrayHeapAllocatorCore_Deallocate();
-        base.size = 0;
-    }
-    BSTArrayBase_dtor(&base);
-}
-}   // namespace f4m_1416378f0
-
-// @f4 0x141637930
-// BSTSmallArray<hkRefPtr<hkbEventPayload>,1>::~BSTSmallArray<hkRefPtr<hkbEventPayload>,1>
-namespace f4m_141637940 {
-struct Obj_141637940
-{
-    char pad[0x10];
-    char sub[1];            // 0x10
-
-    void BSTSmallArray_dtor_2();
-};
-
-void BSTArray_Clear(Obj_141637940* self, bool flag);
-void BSTArrayBase_dtor(void* sub);
-
-void Obj_141637940::BSTSmallArray_dtor_2()
-{
-    BSTArray_Clear(this, true);
-    BSTArrayBase_dtor(sub);
-}
-}   // namespace f4m_141637940
-
 // @f4 0x1416385d0
 // BShkbUtils::GraphTraverser::~GraphTraverser
 namespace f4m_1416385e0 {
@@ -7136,29 +6948,6 @@ template <> SavedStateEntry* BSTScatterTableKernel<SavedStateTraits>::GetNewEntr
 }
 }   // namespace f4m_141641ac0
 
-// @f4 0x141645390
-// `anonymous namespace'::BShkbAnimationGraphLoadScrapper::ScrapLoadDataImpl   bshkbanimationgraph.cpp:3451
-namespace f4m_1416453a0 {
-struct Localm3d8;
-
-struct Localm3d8
-{
-	char pad00[0x3d0];
-};
-
-void BShkbAnimationGraph_ctor(void*, unsigned int, unsigned int);
-void BShkbAnimationGraph_LoadImpl(void*, unsigned __int64);
-void BShkbAnimationGraph_dtor(void*);
-
-void BShkbAnimationGraphLoadScrapper_ScrapLoadDataImpl(void*, unsigned __int64 auiArg1)
-{
-	Localm3d8 kLocalm3d8;
-	BShkbAnimationGraph_ctor(&kLocalm3d8, 0, 0);
-	BShkbAnimationGraph_LoadImpl(&kLocalm3d8, auiArg1);
-	BShkbAnimationGraph_dtor(&kLocalm3d8);
-}
-}   // namespace f4m_1416453a0
-
 // @f4 0x141647300
 // BSTArray<LoadedBehavior,BSTSmallArrayHeapAllocator<8> >::SetSize   bstarray.inl:380
 namespace f4m_141647310 {
@@ -7461,134 +7250,6 @@ void hkbBehaviorGraph_publicUpdateActiveNodes(uint64_t arg1, uint64_t arg2)
 }
 }   // namespace f4m_14164a5c0
 
-// @f4 0x14164ac90
-// hkbCharacter::setProjectData   hkbcharacter.inl:106
-namespace f4m_14164aca0 {
-// src: reasoned (Havok hkReferencedObject: the low 16 bits of the word count references, the high 16 bits hold the
-// memory size, 0 for objects that are not reference counted)
-class hkReferencedObject {
-public:
-    virtual ~hkReferencedObject();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void deleteThisReferencedObject();
-
-    void addReference()
-    {
-        if (memSize != 0) {
-            long oldValue, newValue;
-            do {
-                oldValue = memSizeAndRefCount;
-                newValue = oldValue ^ ((oldValue ^ (oldValue + 1)) & 0xffff);
-            } while (_InterlockedCompareExchange(&memSizeAndRefCount, newValue, oldValue) != oldValue);
-        }
-    }
-
-    void removeReference()
-    {
-        if (memSize != 0) {
-            long oldValue, newValue;
-            do {
-                oldValue = memSizeAndRefCount;
-                newValue = oldValue ^ ((oldValue ^ (oldValue - 1)) & 0xffff);
-            } while (_InterlockedCompareExchange(&memSizeAndRefCount, newValue, oldValue) != oldValue);
-            if ((uint16_t)newValue == 0)
-                deleteThisReferencedObject();
-        }
-    }
-
-    union {
-        volatile long memSizeAndRefCount;
-        struct {
-            uint16_t refCount;
-            uint16_t memSize;
-        };
-    };
-};
-
-// An hkRefPtr<T> (one reference-counted Havok object pointer).  src: reasoned
-struct hkRefPtr_14164aca0 {
-    // Takes the new reference, drops the old one.
-    __forceinline hkRefPtr_14164aca0& operator=(hkReferencedObject* pointer)
-    {
-        if (pointer)
-            pointer->addReference();
-        if (object)
-            object->removeReference();
-        object = pointer;
-        return *this;
-    }
-    hkReferencedObject* object;
-};
-
-// An object holding an hkRefPtr<T> at +0x88.  src: reasoned
-struct HavokReferenceOwner_14164aca0 {
-    void SetReference(hkReferencedObject* pointer);
-
-    uint8_t unk000[0x88];
-    hkRefPtr_14164aca0 object;
-};
-
-// src: reasoned name (replaces the held object)
-void HavokReferenceOwner_14164aca0::SetReference(hkReferencedObject* pointer)
-{
-    object = pointer;
-}
-}   // namespace f4m_14164aca0
-
-// @f4 0x142ae00b0
-// `dynamic initializer for 'BShkbAnimationGraph::GraphTypeName''   bshkbanimationgraph.cpp:598
-namespace f4m_142ae00c0 {
-class BSFixedString;
-extern BSFixedString BShkbAnimationGraph_GraphTypeName;
-
-void BSFixedString_ctor(BSFixedString* string, const char* value);
-void destroy_GraphTypeName();
-int atexit_f(void (*cleanup)());
-
-// src: reasoned from the "BShkbAnimationGraph" string literal.
-void InitializeBShkbAnimationGraphFixedString()
-{
-    BSFixedString_ctor(&BShkbAnimationGraph_GraphTypeName, "BShkbAnimationGraph");
-    atexit_f(destroy_GraphTypeName);
-}
-}   // namespace f4m_142ae00c0
-
-// @f4 0x142ae0100
-// `anonymous namespace'::`dynamic initializer for 'NoMoreVariablesNameSC''   bshkbanimationgraph.cpp:112
-namespace f4m_142ae0110 {
-class BSFixedString;
-
-extern BSFixedString NoMoreVariablesNameSC_f;
-extern void BSFixedString_ctor(BSFixedString* value, const char* text);
-extern void destroy_NoMoreVariablesNameSC();
-extern int atexit_f(void (*cleanup)());
-
-void init_NoMoreVariablesNameSC()
-{
-    BSFixedString_ctor(&NoMoreVariablesNameSC_f, "$-NoMoreVariables-$");
-    atexit_f(destroy_NoMoreVariablesNameSC);
-}
-}   // namespace f4m_142ae0110
-
-// @f4 0x142ae0130
-// `anonymous namespace'::`dynamic initializer for 'StateIDVariableNameSC''   bshkbanimationgraph.cpp:111
-namespace f4m_142ae0140 {
-class BSFixedString;
-extern BSFixedString StateIDVariableNameSC_f;
-
-void BSFixedString_ctor(BSFixedString* string, const char* value);
-void destroy_StateIDVariableNameSC();
-int atexit_f(void (*cleanup)());
-
-// src: reasoned from the "iState" string literal.
-void InitializeIStateFixedString()
-{
-    BSFixedString_ctor(&StateIDVariableNameSC_f, "iState");
-    atexit_f(destroy_StateIDVariableNameSC);
-}
-}   // namespace f4m_142ae0140
-
 // @f4 0x142ae0660
 // `anonymous namespace'::`dynamic initializer for 'fminDynamicMotionLinVelSqrSC''   bshkbanimationgraph.cpp:3836
 namespace f4m_142ae0670 {
@@ -7693,56 +7354,6 @@ void init_registerBShkbAnimationGraphLoadScrapper(void)
 }
 }   // namespace f4m_142ae06b0
 
-// @f4 0x142ae0760
-// `anonymous namespace'::`dynamic initializer for 's_stepListener''   bshkbanimationgraph.cpp:395
-namespace f4m_142ae0770 {
-struct GlobalObject;
-extern GlobalObject DAT_145b02d10;
-void GraphPhysicsStepListener_ctor(GlobalObject* object);
-void destroy_s_stepListener();
-int atexit_f(void (*function)());
-
-// Constructs a global object and schedules its destruction.
-int init_s_stepListener()
-{
-    GraphPhysicsStepListener_ctor(&DAT_145b02d10);
-    return atexit_f(destroy_s_stepListener);
-}
-}   // namespace f4m_142ae0770
-
-// @f4 0x142bfc0e0
-// `dynamic atexit destructor for 'BShkbAnimationGraph::GraphTypeName''
-namespace f4m_142bfc0f0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char BShkbAnimationGraph_GraphTypeName;
-void BSFixedString_dtor(void *object);
-
-void destroy_GraphTypeName() { BSFixedString_dtor(&BShkbAnimationGraph_GraphTypeName); }
-}   // namespace f4m_142bfc0f0
-
-// @f4 0x142bfc100
-// `anonymous namespace'::`dynamic atexit destructor for 'NoMoreVariablesNameSC''
-namespace f4m_142bfc110 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char NoMoreVariablesNameSC_f;
-void BSFixedString_dtor(void *object);
-
-void destroy_NoMoreVariablesNameSC() { BSFixedString_dtor(&NoMoreVariablesNameSC_f); }
-}   // namespace f4m_142bfc110
-
-// @f4 0x142bfc130
-// `anonymous namespace'::`dynamic atexit destructor for 'StateIDVariableNameSC''
-namespace f4m_142bfc140 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char StateIDVariableNameSC_f;
-void BSFixedString_dtor(void *object);
-
-void destroy_StateIDVariableNameSC() { BSFixedString_dtor(&StateIDVariableNameSC_f); }
-}   // namespace f4m_142bfc140
-
 // @f4 0x142bfc440
 // `anonymous namespace'::`dynamic atexit destructor for 'registerBShkbAnimationGraphLoadScrapper''
 namespace f4m_142bfc450 {
@@ -7756,14 +7367,3 @@ void destroy_registerBShkbAnimationGraphLoadScrapper_2()
     registerBShkbAnimationGraphLoadScrapper_f = &DAT_142dbede0;
 }
 }   // namespace f4m_142bfc450
-
-// @f4 0x142bfc450
-// `anonymous namespace'::`dynamic atexit destructor for 's_stepListener''
-namespace f4m_142bfc460 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char DAT_145b02d10;
-void GraphPhysicsStepListener_dtor(void *object);
-
-void destroy_s_stepListener() { GraphPhysicsStepListener_dtor(&DAT_145b02d10); }
-}   // namespace f4m_142bfc460

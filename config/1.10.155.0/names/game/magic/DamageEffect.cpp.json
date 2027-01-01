@@ -18,7 +18,6 @@
 "?etMemContextS@f4m_140c59e60@@3HA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
 },
 "3": {
-"?ActiveEffectFactory_AutoAERegistrar_ctor@f4m_142a951b0@@YAXPEAXIP6AXXZH1@Z": "??0AutoAERegistrar@ActiveEffectFactory@@QEAA@W4ArchetypeID@EffectArchetypes@@P6APEAVActiveEffect@@PEAVActor@@PEAVMagicItem@@PEAVEffectItem@@@ZP6A_NPEAVMagicCaster@@23AEAI@ZP6A_NAEAUCheckTargetArgs@1@@Z@Z",
 "?ActiveEffect_dtor@f4m_140c59be0@@YAXPEAVDamageEffect@1@@Z": "??1ActiveEffect@@UEAA@XZ",
 "?BSResource_EntryDBBase_ForceLoadEntry@f4m_140c59ab0@@YAXPEAXPEAUEntry140c59ab0@1@@Z": "?ForceLoadEntry@?$EntryDBBase@U?$EntryDBTraits@UDBTraits@BSModelDB@@V?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@@BSResource@@@BSResource@@IEAAXPEAV?$Entry@V?$NiPointer@VNiNode@@@@UCArgs@?$EntryDBTraits@UDBTraits@BSModelDB@@V?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@@BSResource@@@2@@Z",
 "?BSResource_Streamer_RescheduleEntry@f4m_140c59900@@YAXPEAX0I@Z": "?RescheduleEntry@?$Streamer@V?$RHandleType@V?$Entry@V?$NiPointer@VNiNode@@@@UCArgs@?$EntryDBTraits@UDBTraits@BSModelDB@@V?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@@BSResource@@@BSResource@@V?$EntryDB@UDBTraits@BSModelDB@@@2@@BSResource@@$0BAAA@@BSResource@@QEAAXPEAV?$Entry@V?$NiPointer@VNiNode@@@@UCArgs@?$EntryDBTraits@UDBTraits@BSModelDB@@V?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@@BSResource@@@2@I@Z",
@@ -28,15 +27,11 @@
 "?DAT_1438cce00@f4m_140c59be0@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
 "?DAT_1458cd0a0@f4m_140c59900@@3PEAEEA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@V?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@U?$BSTSingletonSDMOpStaticBuffer@V?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@@@@@@@CAAEAPEAV?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@XZ@4PEAV34@EA",
 "?DAT_1458cd0a0@f4m_140c59ab0@@3PEAUEntryManager140c59ab0@1@EA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@V?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@U?$BSTSingletonSDMOpStaticBuffer@V?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@@@@@@@CAAEAPEAV?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@XZ@4PEAV34@EA",
-"?DAT_145a6a0f0@f4m_142a951b0@@3PAEA": "?damageRegistrar@?A0xd3234b3a@@3VAutoAERegistrar@ActiveEffectFactory@@A",
-"?DamageEffect_Instantiate@f4m_142a951b0@@YAXXZ": "?Instantiate@DamageEffect@@SAPEAVActiveEffect@@PEAVActor@@PEAVMagicItem@@PEAVEffectItem@@@Z",
 "?DamageEffect_ctor@f4m_140c59b60@@YAPEADPEAD000@Z": "??0DamageEffect@@QEAA@PEAVActor@@PEAVMagicItem@@PEAVEffectItem@@@Z",
 "?Deallocate@MemoryManager@@QEAAXPEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
 "?MemoryManager_UpdateInitState@f4m_140c59be0@@YAXPEAVMemoryManager@@PEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "?ScalarDeletingDestructor@f4m_140c59be0@@YAPEAXPEAVDamageEffect@1@I@Z": "??_EDamageEffect@@UEAAPEAXI@Z",
-"?ValueModifierEffect_CheckTarget@f4m_142a951b0@@YAXXZ": "?CheckTarget@ValueModifierEffect@@SA_NAEAUCheckTargetArgs@ActiveEffectFactory@@@Z",
 "?ValueModifierEffect_ctor@f4m_140c59b60@@YAXPEAD0000@Z": "??0ValueModifierEffect@@QEAA@PEAVActor@@PEAVMagicItem@@PEAVEffectItem@@AEBVActorValueInfo@@@Z",
-"?init_damageRegistrar@f4m_142a951b0@@YAXXZ": "`anonymous namespace'::`dynamic initializer for 'damageRegistrar''",
 "?lambda_07af6b5c_op_call@f4m_140c59ab0@@YA_NPEAXPEAPEAUEntry140c59ab0@1@@Z": "<lambda_07af6b5c3e293f9a86e2b19a310ad2cc>::operator()",
 "?lambda_b8a964ed_op_call@f4m_140c59900@@YA_NPEAIPEAPEAX@Z": "<lambda_b8a964edfabe1efe5689aa8afab6eda2>::operator()",
 "DAT_1458cd038": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VPathing@@U?$BSTSingletonSDMOpStaticBuffer@VPathing@@@@@@@@CAAEAPEAVPathing@@XZ@4PEAV3@EA"

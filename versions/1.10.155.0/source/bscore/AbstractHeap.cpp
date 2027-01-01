@@ -1,6 +1,9 @@
+#include <stdlib.h>
+#include <string.h>
 #include "bscore/abstractheap.h"
 #include "bscore/heapblocks.h"
 #include "bscore/memorydefs.h"
+#include "bscore/memorymanager.h"
 #include "bscore/memoryreportingstructs.h"
 
 AbstractHeap::~AbstractHeap() {}
@@ -24,6 +27,14 @@ unsigned __int64 AbstractHeap::CleanExtraPages(void *apBuffer, unsigned __int64 
 void AbstractHeap::DecommitPages(HeapBlock *apHeapBlock) {}
 
 void AbstractHeap::CommitPages(HeapBlock *apHeapBlock, unsigned int auiValue) {}
+
+void AbstractHeap::InitHeap() {
+    pMemHeap = static_cast<char *>(DoHeapAllocation(MemHeapSize, iCurrentSize));
+    if (!pMemHeap)
+        exit(0);
+    BSmemset(SmallFreeListsA, 0, 256);
+    BSmemset(LargeFreeTreeA, 0, 256);
+}
 
 void *AbstractHeap::AllocateAlignImpl(unsigned __int64 auiSize, unsigned int auiAlignment) {
     return BaseAllocate(auiSize, auiAlignment, true);
@@ -53,3 +64,9 @@ void AbstractHeap::GetMemoryStats(MemoryStats *apStats) {
 bool AbstractHeap::ShouldTrySmallBlockPools(unsigned __int64 auiSize, MEM_CONTEXT aeContext) {
     return true;
 }
+
+#ifdef BETAVERSION
+void AbstractHeap::TogglePoolAllocations() {
+    bEnablePool = !bEnablePool;
+}
+#endif

@@ -10,16 +10,12 @@
 "?getNearbyFrames@hkSimpleLocalFrame@f4m_14198b910@@UEBAXAEBVhkVector4f@@MAEAVhkLocalFrameCollector@2@@Z": "?getNearbyFrames@hkSimpleLocalFrame@@UEBAXAEBVhkVector4f@@MAEAVhkLocalFrameCollector@@@Z"
 },
 "4": {
-"?_reserveMore@hkArrayUtil@f4m_14198b6c0@@SAXAEAVhkMemoryAllocator@2@PEAXH@Z": "?_reserveMore@hkArrayUtil@@SAXAEAVhkMemoryAllocator@@PEAXH@Z",
-"?getDescendants@hkLocalFrame@f4m_14198b6c0@@UEBAXAEAV?$hkArrayBase@PEBVhkLocalFrame@f4m_14198b6c0@@@2@AEAVhkMemoryAllocator@2@@Z": "?getDescendants@hkLocalFrame@@UEBAXAEAV?$hkArrayBase@PEBVhkLocalFrame@@@@AEAVhkMemoryAllocator@@@Z",
-"?getLocalPosition@hkLocalFrame@f4m_14198b690@@UEBAXAEAUhkVector4f@2@@Z": "?getLocalPosition@hkLocalFrame@@UEBAXAEAVhkVector4f@@@Z",
 "?getLocalPosition@hkSimpleLocalFrame@f4m_14198b900@@UEBAXAEAVhkVector4f@2@@Z": "?getLocalPosition@hkSimpleLocalFrame@@UEBAXAEAVhkVector4f@@@Z",
 "?hkLocalFrame_getPositionInRoot@f4m_14198b620@@YAXPEA_J_K@Z": "?getPositionInRoot@hkLocalFrame@@QEBAXAEAVhkVector4f@@@Z",
 "?hkSimpleLocalFrame_getGroup@f4m_14198bc40@@YA_JPEAUObj_14198bc40@1@@Z": "?getGroup@hkSimpleLocalFrame@@UEBAPEBVhkLocalFrameGroup@@XZ",
 "?hkSimpleLocalFrame_getLocalTransform@f4m_14198b8a0@@YAXPEAUSourceData@1@PEAT__m128@@@Z": "?getLocalTransform@hkSimpleLocalFrame@@UEBAXAEAVhkTransformf@@@Z",
 "?hkSimpleLocalFrame_getName@f4m_14198bc50@@YA_KPEAUUnkObject_14198bc50@1@@Z": "?getName@hkSimpleLocalFrame@@UEBAPEBDXZ",
 "?hkSimpleLocalFrame_getParentFrame@Obj_14198bc60@f4m_14198bc60@@QEAA_JXZ": "?getParentFrame@hkSimpleLocalFrame@@UEBAPEBVhkLocalFrame@@XZ",
-"?hkSimpleLocalFrame_setLocalTransform@f4m_14198b8d0@@YAXPEAVhkSimpleLocalFrame@1@AEBUhkTransformf@1@@Z": "?setLocalTransform@hkSimpleLocalFrame@@UEAAXAEBVhkTransformf@@@Z",
 "?hkVector4f_setTransformedPos@f4m_14198b620@@YAX_K00@Z": "?setTransformedPos@hkVector4f@@QEAAXAEBVhkTransformf@@AEBV1@@Z",
 "?setParentFrame@hkSimpleLocalFrame@f4m_14198bc70@@UEAAXPEBVhkLocalFrame@2@@Z": "?setParentFrame@hkSimpleLocalFrame@@UEAAXPEBVhkLocalFrame@@@Z",
 "hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",

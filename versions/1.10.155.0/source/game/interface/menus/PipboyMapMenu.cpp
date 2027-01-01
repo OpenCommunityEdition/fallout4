@@ -1,4 +1,5 @@
 #include "bscore/bsassert.h"
+#include "bscore/bsspinlock.h"
 #include "bscore/bsstring.h"
 #include "bscore/bstevent.h"
 #include "bscore/memorycontexttracker.h"
@@ -95,6 +96,8 @@ void UnregisterSink(BSTEventSink<Event> *apSink) {
 }  // namespace LocalMapPostRendered
 
 namespace nsPipboy_LocalMap {
+
+BSSpinLock RendererLock;
 
 void GetLoadedAreaExtents(NiPoint3 &arMinExtent, NiPoint3 &arMaxExtent) {
     GetLoadedAreaExtents(arMinExtent, arMaxExtent, false);

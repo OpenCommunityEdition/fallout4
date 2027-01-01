@@ -33,37 +33,6 @@ extern "C" BSThread_141b15980* BSThread_ctor(BSThread_141b15980* self)
 }
 }   // namespace f4m_141b15980
 
-// @f4 0x141b159b0
-// BSThread::~BSThread   bsthread_win32.cpp:69
-namespace f4m_141b159c0 {
-extern "C" void* DAT_142e0ae68;
-extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
-extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);
-extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* handle);
-extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(void* cs);
-
-struct BSThread_141b159c0 {
-    void* vtable;
-    uint8_t unk08[0x28];
-    void* handle;
-    uint8_t unk38[0x10];
-    uint8_t flag48;
-};
-
-extern "C" void BSThread_dtor(BSThread_141b159c0* self)
-{
-    self->vtable = &DAT_142e0ae68;
-    if (self->handle != nullptr) {
-        self->flag48 = 0;
-        EnterCriticalSection(&self->unk08);
-        CloseHandle(self->handle);
-        self->handle = nullptr;
-        LeaveCriticalSection(&self->unk08);
-    }
-    DeleteCriticalSection(&self->unk08);
-}
-}   // namespace f4m_141b159c0
-
 // @f4 0x141b15a20
 // BSThread::Initialize   bsthread_win32.cpp:92
 namespace f4m_141b15a30 {
@@ -130,18 +99,6 @@ bool BSThread::Initialize(StackSize aeStackSize, const char* apName)
 }
 }   // namespace f4m_141b15a30
 
-// @f4 0x141b15b60
-// BSThread::Exit   bsthread_win32.cpp:166
-namespace f4m_141b15b70 {
-extern "C" __declspec(dllimport) __declspec(noreturn) void __stdcall ExitThread(unsigned long exitCode);
-
-// src: Windows import (ExitThread); ends the calling thread with the code. Name unknown.
-void BSThread_Exit(void* unused, unsigned long exitCode)
-{
-    ExitThread(exitCode);
-}
-}   // namespace f4m_141b15b70
-
 // @f4 0x141b15b90
 // BSThread::SetThreadPriority   bsthread_win32.cpp:159
 namespace f4m_141b15ba0 {
@@ -174,52 +131,3 @@ void cThreadProc_f(void)
     return;
 }
 }   // namespace f4m_141b15bd0
-
-// @f4 0x141b15bd0
-// BSThread::`scalar deleting destructor'
-namespace f4m_141b15be0 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-    unsigned char m8; // +0x8
-    uint8_t pad9[0x27];
-    void* m30; // +0x30
-    uint8_t pad38[0x10];
-    unsigned char m48; // +0x48
-};
-
-extern int DAT_1438cce00;
-extern unsigned char DAT_142e0ae68[];
-extern unsigned char DAT_1438cc980[];
-extern "C" __declspec(dllimport) void* __stdcall CloseHandle(void*);
-extern "C" __declspec(dllimport) void* __stdcall DeleteCriticalSection(void*);
-extern "C" __declspec(dllimport) void* __stdcall EnterCriticalSection(void*);
-void* MemoryManager_Deallocate(void*, Object*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
-extern "C" __declspec(dllimport) void* __stdcall LeaveCriticalSection(void*);
-
-Object* BSThread_scalar_deleting_destructor(Object* apArg1, int apArg2)
-{
-    apArg1->m0 = DAT_142e0ae68;
-    if (apArg1->m30 != 0)
-    {
-        apArg1->m48 = 0;
-        EnterCriticalSection(&apArg1->m8);
-        CloseHandle(apArg1->m30);
-        apArg1->m30 = 0;
-        LeaveCriticalSection(&apArg1->m8);
-    }
-    DeleteCriticalSection(&apArg1->m8);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_141b15be0

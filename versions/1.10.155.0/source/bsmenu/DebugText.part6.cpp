@@ -190,35 +190,6 @@ void Object::DebugText_PrintLine(void* a, void* b, uint64_t c, ...)
 }
 }   // namespace f4m_14211adc0
 
-// @f4 0x14211ade0
-// DebugText::VAPrintLine   debugtext.cpp:463
-namespace f4m_14211adf0 {
-// src: the C runtime (msvcr110), declared here without the deprecation the CRT header attaches
-extern "C" __declspec(dllimport) int __cdecl _vsnprintf(char* buffer, size_t count, const char* format, va_list args);
-
-// src: RTTI (.?AVDebugText@@, an IDebugText); fields from this function
-struct DebugTextView {
-    uint8_t unk00[0x40];
-    int lineHeight;   // 40
-    int lineY[3];     // 44 the next line's position for each corner
-    int lineX[3];     // 50
-};
-
-uint32_t DebugText_Print(DebugTextView* text, const char* line, float x, float y, uint32_t color, int unk1, float duration,
-                   int unk2, void* unk3);  // queues one line of debug text; returns its ID
-
-// src: RTTI (slot 7 of DebugText's vtable); the function's name is not known. Formats the line,
-// queues it at the corner's position, moves the corner down one line and returns the queued line's ID.
-uint32_t DebugText_VAPrintLine(DebugTextView* text, int corner, uint32_t color, const char* format, va_list args, void* extra)
-{
-    char line[256];
-    _vsnprintf(line, sizeof(line), format, args);
-    uint32_t id = DebugText_Print(text, line, (float)text->lineX[corner], (float)text->lineY[corner], color, -1, -1.0f, 0, extra);
-    text->lineY[corner] += text->lineHeight;
-    return id;
-}
-}   // namespace f4m_14211adf0
-
 // @f4 0x14211ae90
 // DebugText::PrintXC   debugtext.cpp:475
 namespace f4m_14211aea0 {
@@ -410,33 +381,6 @@ void DebugText::SetColor(DebugTextData& text, const NiColorA* color)
     text.drawText->SetColor(packed, 0, size_t(-1));
 }
 }   // namespace f4m_14211bb10
-
-// @f4 0x14211bc10
-// DebugText::ClearFloatingText   debugtext.cpp:825
-namespace f4m_14211bc20 {
-extern "C" void DebugText_ClearFloatingText(void* self, uint32_t value);
-
-struct Cls_14211bc20 {
-    void** vtable;
-    uint8_t unk08[0x20];
-    void* ptr28;
-};
-
-extern "C" void DebugText_ClearFloatingText_2(Cls_14211bc20* self, uint32_t value)
-{
-    if (self == nullptr) {
-        return;
-    }
-    void* result = reinterpret_cast<void*(*)(Cls_14211bc20*)>(self->vtable[4])(self);
-    if (result == nullptr) {
-        result = self->ptr28;
-        if (result == nullptr) {
-            return;
-        }
-    }
-    DebugText_ClearFloatingText(result, value);
-}
-}   // namespace f4m_14211bc20
 
 // @f4 0x14211bc60
 // DebugText::ClearFloatingText   debugtext.cpp:844
@@ -792,30 +736,6 @@ void* ScalarDeletingDestructor(DebugText* object, unsigned int flags)
 }
 }   // namespace f4m_14211c720
 
-// @f4 0x14211c770
-// DebugTextData::`scalar deleting destructor'
-namespace f4m_14211c780 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void DebugTextData_dtor(void*, int);
-
-void* DebugTextData_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    DebugTextData_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_14211c780
-
 // @f4 0x14211c9f0
 // NiTPointerListBase<DFALL<NiTListItem<DebugTextData *> >,DebugTextData *>::Remove   nitpointerlistbase.inl:323
 namespace f4m_14211ca00 {
@@ -907,46 +827,3 @@ void init_ms_RTTI()
     NiRTTI_ctor(&DebugTextExtraData_ms_RTTI, "DebugTextExtraData", &NiExtraData_ms_RTTI);
 }
 }   // namespace f4m_142b15bf0
-
-// @f4 0x142b15d10
-// `anonymous namespace'::`dynamic initializer for 'pDebugTextList''   debugtext.cpp:79
-namespace f4m_142b15d20 {
-extern unsigned char DAT_146578a30[];
-void DebugTextData_ctor(void*);
-void atexit_f(void (*)());
-void destroy_pDebugTextList();
-
-void init_pDebugTextList()
-{
-    void* cur = DAT_146578a30;
-    int cur2 = 0xc7;
-    do
-    {
-        DebugTextData_ctor(cur);
-        cur = (uint8_t*)cur + 0x48;
-        cur2 = cur2 - 1;
-    } while ((cur2) >= 0);
-    atexit_f(destroy_pDebugTextList);
-}
-}   // namespace f4m_142b15d20
-
-// @f4 0x142c015f0
-// `anonymous namespace'::`dynamic atexit destructor for 'pDebugTextList''
-namespace f4m_142c01600 {
-struct Element_142c01600 {
-    char data[0x48];
-};
-extern Element_142c01600 DAT_146578a30[200];
-void DebugTextData_dtor(Element_142c01600* element);  // destroys one element
-
-// Destroys the 200 elements of the global array at 0x146578a30 at exit, last first.
-void destroy_pDebugTextList()
-{
-    Element_142c01600* element = DAT_146578a30 + 200;
-    int count = 199;
-    do {
-        --element;
-        DebugTextData_dtor(element);
-    } while (--count >= 0);
-}
-}   // namespace f4m_142c01600

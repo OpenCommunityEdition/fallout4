@@ -1,3 +1,4 @@
+#include <intrin.h>
 #include "gamebryo/corelibs/nianimation/nibsplinebasisdata.h"
 #include "gamebryo/corelibs/nianimation/nibsplinedata.h"
 #include "gamebryo/corelibs/nianimation/nibsplineinterpolator.h"
@@ -5,6 +6,8 @@
 #include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
+#include "gamebryo/corelibs/nimain/nirefobject.h"
+#include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
 #include "gamebryo/corelibs/nisystem/nibinarystream.h"
 
@@ -24,6 +27,22 @@ bool NiBSplinePoint3Interpolator::IsPoint3ValueSupported() const {
 
 unsigned short NiBSplinePoint3Interpolator::GetChannelCount() const {
     return 1;
+}
+
+bool NiBSplinePoint3Interpolator::GetChannelPosed(unsigned short usChannel) const {
+    unsigned short expectedIndex = 0;
+    if (expectedIndex == usChannel)
+        return const_cast<NiBSplinePoint3Interpolator *>(this)->GetControlPointCount(expectedIndex) == expectedIndex;
+    return false;
+}
+
+void NiBSplinePoint3Interpolator::SetPoseValue(NiPoint3 &rkPoseValue) {
+    m_kPoint3Value = rkPoseValue;
+    NiBSplineData *ptmp = m_spData;
+    if (ptmp) {
+        m_kPoint3CPHandle = 65535;
+        m_spData = 0;
+    }
 }
 
 unsigned int NiBSplinePoint3Interpolator::GetControlHandle(unsigned short usChannel) const {
@@ -71,4 +90,13 @@ void NiBSplinePoint3Interpolator::SaveBinary(NiStream &kStream) {
     NiBSplineInterpolator::SaveBinary(kStream);
     m_kPoint3Value.SaveBinary(kStream);
     NiStreamSaveBinary(kStream, m_kPoint3CPHandle);
+}
+
+bool NiBSplinePoint3Interpolator::IsEqual(NiObject *pkObject) {
+    bool equal = false;
+    if (NiBSplineInterpolator::IsEqual(pkObject)) {
+        if (m_kPoint3Value == static_cast<NiBSplinePoint3Interpolator *>(pkObject)->m_kPoint3Value)
+            equal = static_cast<NiBSplinePoint3Interpolator *>(pkObject)->m_kPoint3CPHandle == m_kPoint3CPHandle;
+    }
+    return equal;
 }

@@ -25,6 +25,7 @@ extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 namespace {
 
+BSFixedStringCS ErrorStringC("LOOKUP FAILED!");
 SettingT<INISettingCollection> bKeepDLStringBlocksLoaded("bKeepDLStringBlocksLoaded:General", false);
 SettingT<INISettingCollection> bKeepILStringBlocksLoaded("bKeepILStringBlocksLoaded:General", true);
 SettingT<INISettingCollection> bReconstructIDTags("bReconstructIDTags:General", false);

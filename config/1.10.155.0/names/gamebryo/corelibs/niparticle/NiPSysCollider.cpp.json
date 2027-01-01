@@ -12,7 +12,6 @@
 "?BSCRC32_GenerateCRC@f4m_141c81110@@YAXAEAI_KI@Z": "?GenerateCRC@BSCRC32@@YAXAEAI_KI@Z",
 "?NiObject_ProcessClone@f4m_141c81110@@YAXPEAVNiObject@1@AEAVNiCloningProcess@1@@Z": "?ProcessClone@NiObject@@UEAAXAEAVNiCloningProcess@@@Z",
 "?NiObject_ms_RTTI@f4m_142af41c0@@3UTypeInfo@1@A": "?ms_RTTI@NiObject@@2VNiRTTI@@B",
-"?NiPSysCollider_Resolve@f4m_141c81020@@YAPEAXPEAUContainer@1@NNNGPEAX@Z": "?Resolve@NiPSysCollider@@UEAAPEAV1@MAEAMPEAVNiPSysData@@GAEBVNiPoint3@@@Z",
 "?NiPSysCollider_SaveBinary@f4m_141c80e50@@YAXPEAUCollider@1@PEAUColContext@1@@Z": "?SaveBinary@NiPSysCollider@@UEAAXAEAVNiStream@@@Z",
 "?NiPSysCollider_ms_RTTI@f4m_142af41c0@@3UTypeRegistration@1@A": "?ms_RTTI@NiPSysCollider@@2VNiRTTI@@B",
 "?NiRTTI_ctor@f4m_142af41c0@@YAXPEAUTypeRegistration@1@PEBDPEAUTypeInfo@1@@Z": "??0NiRTTI@@QEAA@PEBDPEBV0@@Z",

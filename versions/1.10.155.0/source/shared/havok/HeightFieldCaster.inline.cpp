@@ -4,13 +4,13 @@ namespace hkcdGsk { struct __declspec(dllexport) GetClosestPointInput; }
 class __declspec(dllexport) NiPoint3A;
 class __declspec(dllexport) hkMatrix3f;
 class __declspec(dllexport) hkTransformf;
+class __declspec(dllexport) hknpBSCustomCollisionFilter;
 struct __declspec(dllexport) hknpBodyId;
 class __declspec(dllexport) hknpCollisionFilter;
 struct __declspec(dllexport) hknpShapeCastQuery;
 struct __declspec(dllexport) hknpShapeKeyPath;
 struct __declspec(dllexport) hknpShapeQueryInfo;
 class __declspec(dllexport) hknpAllHitsCollector;
-class __declspec(dllexport) hknpBSCustomCollisionFilter;
 class __declspec(dllexport) hknpFlippedGetClosestPointsQueryCollector;
 class __declspec(dllexport) CFilter;
 class __declspec(dllexport) hkSimdFloat32;
@@ -133,18 +133,10 @@ Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator 
 __m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
 __m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
 __m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
-#ifdef BETAVERSION
-// template struct Emit<void (*)(hknpCollisionQueryContext *, const hknpClosestPointsQuery &, const hknpShapeQueryInfo &, const hknpShape *, const hknpQueryFilterData &, const hknpShapeQueryInfo &, const hkTransformf &, bool, hknpCollisionQueryCollector *), &notImplementedClosestPoints>;
-#endif
-#ifdef BETAVERSION
-// template struct Emit<void (*)(hknpCollisionQueryContext *, const hknpClosestPointsQuery &, const hknpShapeQueryInfo &, const hknpShape *, const hknpQueryFilterData &, const hknpShapeQueryInfo &, const hkTransformf &, bool, hknpCollisionQueryCollector *), &nopClosestPoints>;
-#endif
-#ifdef BETAVERSION
-// template struct Emit<void (*)(hknpCollisionQueryContext *, const hknpShapeCastQuery &, const hknpShapeQueryInfo &, const hknpShape *, const hknpQueryFilterData &, const hknpShapeQueryInfo &, const hkTransformf &, bool, hknpCollisionQueryCollector *, hknpCollisionQueryCollector *), &notImplementedShapeCast>;
-#endif
-#ifdef BETAVERSION
-// template struct Emit<void (*)(hknpCollisionQueryContext *, const hknpShapeCastQuery &, const hknpShapeQueryInfo &, const hknpShape *, const hknpQueryFilterData &, const hknpShapeQueryInfo &, const hkTransformf &, bool, hknpCollisionQueryCollector *, hknpCollisionQueryCollector *), &nopShapeCast>;
-#endif
+template struct Emit<void (*)(hknpCollisionQueryContext *, const hknpClosestPointsQuery &, const hknpShapeQueryInfo &, const hknpShape *, const hknpQueryFilterData &, const hknpShapeQueryInfo &, const hkTransformf &, bool, hknpCollisionQueryCollector *), &notImplementedClosestPoints>;
+template struct Emit<void (*)(hknpCollisionQueryContext *, const hknpClosestPointsQuery &, const hknpShapeQueryInfo &, const hknpShape *, const hknpQueryFilterData &, const hknpShapeQueryInfo &, const hkTransformf &, bool, hknpCollisionQueryCollector *), &nopClosestPoints>;
+template struct Emit<void (*)(hknpCollisionQueryContext *, const hknpShapeCastQuery &, const hknpShapeQueryInfo &, const hknpShape *, const hknpQueryFilterData &, const hknpShapeQueryInfo &, const hkTransformf &, bool, hknpCollisionQueryCollector *, hknpCollisionQueryCollector *), &notImplementedShapeCast>;
+template struct Emit<void (*)(hknpCollisionQueryContext *, const hknpShapeCastQuery &, const hknpShapeQueryInfo &, const hknpShape *, const hknpQueryFilterData &, const hknpShapeQueryInfo &, const hkTransformf &, bool, hknpCollisionQueryCollector *, hknpCollisionQueryCollector *), &nopShapeCast>;
 template unsigned int BSCRC32::CRC<int>(int const &, unsigned int);
 template unsigned int BSCRC32::CRC<int>(int const &, unsigned int, BSIntToType<4>);
 template unsigned int BSCRC32::CRC<TESObjectREFR *>(TESObjectREFR *const &, unsigned int);
@@ -368,6 +360,7 @@ template void hkArrayBase<hknpCollisionResult>::clear();
 template void hkArray<hknpCollisionResult, hkContainerHeapAllocator>::clearAndDeallocate();
 template struct Emit<void (*)(const hkVector4f &, const hkVector4f &, const hkVector4f &, const hkVector4f &, const hkVector4f &, const hkVector4f &, hkVector4f &), &hkVector4UtilImpl<float>::dot3_3vs3>;
 template unsigned short hkFlags<hknpShape::FlagsEnum, unsigned short>::get(unsigned short) const;
+template struct Emit<const hknpBody & (hknpWorld::*)(hknpBodyId) const, &hknpWorld::getBody>;
 template int hkArrayBase<hknpCollisionResult>::getCapacity() const;
 template int hkFreeListArray<hknpShapeInstance, hkHandle<short, 32767, hknpShapeInstanceIdDiscriminant>, 8, hknpShapeInstance>::getCapacity() const;
 template hkHandle<short, 32767, hknpShapeInstanceIdDiscriminant> hkFreeListArray<hknpShapeInstance, hkHandle<short, 32767, hknpShapeInstanceIdDiscriminant>, 8, hknpShapeInstance>::Iterator::getIndex() const;
@@ -386,7 +379,6 @@ template hknpShape const * hkPadSpu<hknpShape const *>::val() const;
 template hknpBSWorld * hkRefPtr<hknpBSWorld>::val() const;
 template hknpSphereShape * hkRefPtr<hknpSphereShape>::val() const;
 template short hkHandle<short, 32767, hknpShapeInstanceIdDiscriminant>::value() const;
-template struct Emit<const hknpBody & (hknpWorld::*)(hknpBodyId) const, &hknpWorld::getBody>;
 
 // Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
 #pragma inline_depth(0)

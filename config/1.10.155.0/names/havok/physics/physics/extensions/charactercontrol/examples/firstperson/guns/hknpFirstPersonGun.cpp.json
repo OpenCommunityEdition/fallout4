@@ -17,7 +17,6 @@
 "?DAT_142c4bb83@f4m_141f8ba60@@3QBDB": "??_C@_00CNPNBAHC@?$AA@",
 "?DAT_142ea8cc8@f4m_141f8bb10@@3DB": "??_7hknpFirstPersonGun@@6B@",
 "?calcVelocityToTarget@hknpFirstPersonGun@f4m_141f8bf90@@SAXAEBVhkVector4f@@00MAEAV3@@Z": "?calcVelocityToTarget@hknpFirstPersonGun@@SAXAEBVhkVector4f@@00MAEAV2@@Z",
-"?getName@hknpFirstPersonGun@f4m_141f8bc10@@UEBAPEBDXZ": "?getName@hknpFirstPersonGun@@UEBAPEBDXZ",
 "?hkContainerHeapAllocator_s_alloc@f4m_141f8bb10@@3UHeapAllocator@1@A": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
 "?hkStringPtr_ctor@f4m_141f8ba60@@YAXPEAUhkStringPtr_141f8ba60@1@PEBD@Z": "??0hkStringPtr@@QEAA@PEBD@Z",
 "?hkStringPtr_ctor_2@hknpGunMember@f4m_141f8bac0@@QEAAXXZ": "??0hkStringPtr@@QEAA@VhkFinishLoadedObjectFlag@@@Z",

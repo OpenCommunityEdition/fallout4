@@ -1,31 +1,10 @@
 {
-"2": {
-"?CreateCompositionString@TextField@GFx@Scaleform@f4m_1422e3c60@@QEAAXXZ": "?CreateCompositionString@TextField@GFx@Scaleform@@QEAAXXZ",
-"?GetBeginIndex@TextField@GFx@Scaleform@f4m_1422e3c60@@QEBA_KXZ": "?GetBeginIndex@TextField@GFx@Scaleform@@QEBA_KXZ",
-"?GetEndIndex@TextField@GFx@Scaleform@f4m_1422e3c60@@QEBA_KXZ": "?GetEndIndex@TextField@GFx@Scaleform@@QEBA_KXZ",
-"?IsIMEEnabled@TextField@GFx@Scaleform@f4m_1422e3c60@@QEBA_NXZ": "?IsIMEEnabled@TextField@GFx@Scaleform@@QEBA_NXZ",
-"?Release@RefCountNTSImpl@Scaleform@f4m_1422e3c60@@QEBAXXZ": "?Release@RefCountNTSImpl@Scaleform@@QEBAXXZ",
-"?ReplaceTextA@TextField@GFx@Scaleform@f4m_1422e3c60@@QEAAXPEB_W_K11@Z": "?ReplaceTextA@TextField@GFx@Scaleform@@QEAAXPEB_W_K11@Z",
-"?Scaleform_Memory_pGlobalHeap@f4m_1422e3c60@@3PEAVIMemoryHeap@1@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",
-"?SetSelection@TextField@GFx@Scaleform@f4m_1422e3c60@@QEAAX_J0@Z": "?SetSelection@TextField@GFx@Scaleform@@QEAAX_J0@Z",
-"?StartComposition@IMEManagerBase@GFx@Scaleform@f4m_1422e3c60@@QEAAXXZ": "?StartComposition@IMEManagerBase@GFx@Scaleform@@QEAAXXZ"
-},
-"3": {
-"?EncloseTransform@?$Matrix2x4@M@Render@Scaleform@f4m_1422e3430@@QEBAXPEAV?$Rect@M@234@AEBV5234@@Z": "?EncloseTransform@?$Matrix2x4@M@Render@Scaleform@@QEBAXPEAV?$Rect@M@23@AEBV423@@Z",
-"?GetCaretIndex@TextField@GFx@Scaleform@f4m_1422e3430@@QEBA_JXZ": "?GetCaretIndex@TextField@GFx@Scaleform@@QEBA_JXZ",
-"?GetCompositionStringLength@TextField@GFx@Scaleform@f4m_1422e3430@@QEBA_KXZ": "?GetCompositionStringLength@TextField@GFx@Scaleform@@QEBA_KXZ",
-"?GetCompositionStringPosition@TextField@GFx@Scaleform@f4m_1422e3430@@QEBA_KXZ": "?GetCompositionStringPosition@TextField@GFx@Scaleform@@QEBA_KXZ",
-"?GetCursorBounds@TextField@GFx@Scaleform@f4m_1422e3430@@QEAA?AV?$Rect@M@Render@34@_KPEAM1@Z": "?GetCursorBounds@TextField@GFx@Scaleform@@QEAA?AV?$Rect@M@Render@3@_KPEAM1@Z",
-"?GetMetrics@IMEManagerBase@GFx@Scaleform@f4m_1422e3430@@QEAAXPEAV?$Rect@M@Render@34@0H@Z": "?GetMetrics@IMEManagerBase@GFx@Scaleform@@QEAAXPEAV?$Rect@M@Render@3@0H@Z",
-"?GetWorldMatrix@DisplayObjectBase@GFx@Scaleform@f4m_1422e3430@@QEBAXPEAV?$Matrix2x4@M@Render@34@@Z": "?GetWorldMatrix@DisplayObjectBase@GFx@Scaleform@@QEBAXPEAV?$Matrix2x4@M@Render@3@@Z"
-},
 "4": {
 "?AddRef@RefCountVImpl@Scaleform@f4m_1422e38b0@@QEAAXXZ": "?AddRef@RefCountImpl@Scaleform@@QEAAXXZ",
 "?DAT_142d274a0@Scaleform@f4m_1422e38b0@@3_KB": "??_7RefCountImplCore@Scaleform@@6B@",
 "?DAT_142eb8ff8@GFx@Scaleform@f4m_1422e2880@@3PAPEBXA": "??_7State@GFx@Scaleform@@6B@",
 "?DAT_142ee7fc8@Scaleform@f4m_1422e38b0@@3_KB": "??_7IMEFuncHandler@ASIMEManager@GFx@Scaleform@@6B@",
 "?DAT_142ee7fe0@GFx@Scaleform@f4m_1422e2880@@3PAPEBXA": "??_7IMEManagerBase@GFx@Scaleform@@6B@",
-"?GFx_IMEManagerBase_ClearActiveMovie@f4m_1422e2f90@@YAXPEAUResourceHolder1422e2f90_1422e2f90@1@@Z": "?ClearActiveMovie@IMEManagerBase@GFx@Scaleform@@UEAAXXZ",
 "?GFx_IMEManagerBase_FinalizeComposition@IMEManagerBase@f4m_1422e30a0@@QEAAXPEB_W_K@Z": "?FinalizeComposition@IMEManagerBase@GFx@Scaleform@@QEAAXPEB_W_K@Z",
 "?GFx_IMEManagerBase_GetCompositionString@f4m_1422e32a0@@YAPEAXPEAUObject@1@@Z": "?GetCompositionString@IMEManagerBase@GFx@Scaleform@@UEAAPEB_WXZ",
 "?GFx_IMEManagerBase_dtor@IMEManagerBase@GFx@Scaleform@f4m_1422e2880@@QEAAXXZ": "??1IMEManagerBase@GFx@Scaleform@@UEAA@XZ",
@@ -38,7 +17,6 @@
 "?Release@RefCountNTSImpl@Scaleform@f4m_1422e38b0@@QEBAXXZ": "?Release@RefCountNTSImpl@Scaleform@@QEBAXXZ",
 "?Release@RefCountVImpl@Scaleform@f4m_1422e38b0@@QEAAXXZ": "?Release@RefCountImpl@Scaleform@@QEAAXXZ",
 "?Render_Matrix3x4_Identity@f4m_142b24200@@3UNiMatrix3@1@A": "?Identity@?$Matrix3x4@M@Render@Scaleform@@2V123@A",
-"?Scaleform_HashSetBase_RemoveAlt@f4m_1422e2f90@@YAXPEAX0@Z": "??$RemoveAlt@PEAVMovie@GFx@Scaleform@@@?$HashSetBase@U?$HashNode@PEAVMovie@GFx@Scaleform@@V?$Ptr@VASIMEManager@GFx@Scaleform@@@3@V?$FixedSizeHash@PEAVMovie@GFx@Scaleform@@@3@@Scaleform@@UNodeHashF@12@UNodeAltHashF@12@U?$AllocatorGH@PEAVMovie@GFx@Scaleform@@$01@2@V?$HashsetCachedNodeEntry@U?$HashNode@PEAVMovie@GFx@Scaleform@@V?$Ptr@VASIMEManager@GFx@Scaleform@@@3@V?$FixedSizeHash@PEAVMovie@GFx@Scaleform@@@3@@Scaleform@@UNodeHashF@12@@2@@Scaleform@@QEAAXAEBQEAVMovie@GFx@1@@Z",
 "?Scaleform_HashSetBase_add@GFx@Scaleform@f4m_1422e38b0@@YAXPEAUMovieManagerHash@123@PEAXAEBUNodeRef@4123@_K@Z": "??$add@UNodeRef@?$HashNode@PEAVMovie@GFx@Scaleform@@V?$Ptr@VASIMEManager@GFx@Scaleform@@@3@V?$FixedSizeHash@PEAVMovie@GFx@Scaleform@@@3@@Scaleform@@@?$HashSetBase@U?$HashNode@PEAVMovie@GFx@Scaleform@@V?$Ptr@VASIMEManager@GFx@Scaleform@@@3@V?$FixedSizeHash@PEAVMovie@GFx@Scaleform@@@3@@Scaleform@@UNodeHashF@12@UNodeAltHashF@12@U?$AllocatorGH@PEAVMovie@GFx@Scaleform@@$01@2@V?$HashsetCachedNodeEntry@U?$HashNode@PEAVMovie@GFx@Scaleform@@V?$Ptr@VASIMEManager@GFx@Scaleform@@@3@V?$FixedSizeHash@PEAVMovie@GFx@Scaleform@@@3@@Scaleform@@UNodeHashF@12@@2@@Scaleform@@AEAAXPEAXAEBUNodeRef@?$HashNode@PEAVMovie@GFx@Scaleform@@V?$Ptr@VASIMEManager@GFx@Scaleform@@@3@V?$FixedSizeHash@PEAVMovie@GFx@Scaleform@@@3@@1@_K@Z",
 "?Scaleform_HashSetBase_dtor@MovieIMEManagerHash@GFx@Scaleform@f4m_1422e2880@@QEAAXXZ": "??1?$HashSetBase@U?$HashNode@PEAVMovie@GFx@Scaleform@@V?$Ptr@VASIMEManager@GFx@Scaleform@@@3@V?$FixedSizeHash@PEAVMovie@GFx@Scaleform@@@3@@Scaleform@@UNodeHashF@12@UNodeAltHashF@12@U?$AllocatorGH@PEAVMovie@GFx@Scaleform@@$01@2@V?$HashsetCachedNodeEntry@U?$HashNode@PEAVMovie@GFx@Scaleform@@V?$Ptr@VASIMEManager@GFx@Scaleform@@@3@V?$FixedSizeHash@PEAVMovie@GFx@Scaleform@@@3@@Scaleform@@UNodeHashF@12@@2@@Scaleform@@QEAA@XZ",
 "?Scaleform_HashSetBase_findIndexAlt@GFx@Scaleform@f4m_1422e38b0@@YA_JPEBUMovieManagerHash@123@AEBQEAVMovie@123@@Z": "??$findIndexAlt@PEAVMovie@GFx@Scaleform@@@?$HashSetBase@U?$HashNode@PEAVMovie@GFx@Scaleform@@V?$Ptr@VASIMEManager@GFx@Scaleform@@@3@V?$FixedSizeHash@PEAVMovie@GFx@Scaleform@@@3@@Scaleform@@UNodeHashF@12@UNodeAltHashF@12@U?$AllocatorGH@PEAVMovie@GFx@Scaleform@@$01@2@V?$HashsetCachedNodeEntry@U?$HashNode@PEAVMovie@GFx@Scaleform@@V?$Ptr@VASIMEManager@GFx@Scaleform@@@3@V?$FixedSizeHash@PEAVMovie@GFx@Scaleform@@@3@@Scaleform@@UNodeHashF@12@@2@@Scaleform@@AEBA_JAEBQEAVMovie@GFx@1@@Z",
@@ -47,7 +25,6 @@
 "?Scaleform_Memory_pGlobalHeap@f4m_1422e32a0@@3PEAUObject6@1@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",
 "?Scaleform_RefCountImplCore_dtor@Scaleform@f4m_1422e2880@@YAXPEAX@Z": "??1RefCountImplCore@Scaleform@@UEAA@XZ",
 "?Scaleform_RefCountImpl_Release@RefCountVImpl@Scaleform@f4m_1422e2880@@QEAAXXZ": "?Release@RefCountImpl@Scaleform@@QEAAXXZ",
-"?Scaleform_RefCountNTSImpl_Release@f4m_1422e2f90@@YAXPEAX@Z": "?Release@RefCountNTSImpl@Scaleform@@QEBAXXZ",
 "?Scaleform_RefCountNTSImpl_Release@f4m_1422e30a0@@YAXPEAX@Z": "?Release@RefCountNTSImpl@Scaleform@@QEBAXXZ",
 "?Scaleform_RefCountNTSImpl_Release@f4m_1422e32a0@@YAPEAXPEAX@Z": "?Release@RefCountNTSImpl@Scaleform@@QEBAXXZ",
 "?SetActiveMovie@IMEManagerBase@GFx@Scaleform@f4m_1422e38b0@@UEAAXPEAVMovie@234@@Z": "?SetActiveMovie@IMEManagerBase@GFx@Scaleform@@UEAAXPEAVMovie@23@@Z",

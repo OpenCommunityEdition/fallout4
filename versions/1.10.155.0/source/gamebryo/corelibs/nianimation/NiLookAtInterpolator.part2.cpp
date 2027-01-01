@@ -94,55 +94,6 @@ NiLookAtInterpolator::NiLookAtInterpolator(NiAVObject* pkLookAt, Axis eAxis, boo
 }
 }   // namespace f4m_141c3e560
 
-// @f4 0x141c3e690
-// NiLookAtInterpolator::~NiLookAtInterpolator   nilookatinterpolator.cpp:39
-namespace f4m_141c3e6a0 {
-class BSFixedString {
-public:
-    const char* data;
-    BSFixedString(const char*);
-    ~BSFixedString();
-    BSFixedString& operator=(const BSFixedString&);
-};
-extern unsigned int DAT_1458d4178;
-extern BSFixedString DAT_1458d4170;
-extern const char DAT_142c4bb83[];
-extern void QEmptyString_2_destroy_empty();
-class NiInterpolator : public NiObject {
-public:
-    float m_fLastTime;
-    virtual ~NiInterpolator();
-};
-template<class T> class NiPointer {
-public:
-    T* pObject;
-    ~NiPointer() { T* object = pObject; if(object) object->DecRefCount(); }
-};
-class NiAVObject;
-struct NiQuatTransform { float rotation[4]; float translation[3]; float scale; };
-class NiLookAtInterpolator : public NiInterpolator {
-public:
-    unsigned short m_uFlags;
-    NiAVObject* m_pkLookAt;
-    BSFixedString m_kLookAtName;
-    NiQuatTransform m_kTransformValue;
-    NiPointer<NiInterpolator> m_aspInterpolators[3];
-    virtual ~NiLookAtInterpolator();
-};
-// src: PC_PDB_2019 0x141c3e6a0
-NiLookAtInterpolator::~NiLookAtInterpolator()
-{
-    if (!(DAT_1458d4178 & 1)) {
-        DAT_1458d4178 |= 1;
-        new(&DAT_1458d4170) BSFixedString(DAT_142c4bb83);
-        atexit(QEmptyString_2_destroy_empty);
-    }
-    m_kLookAtName = DAT_1458d4170;
-}
-
-
-}   // namespace f4m_141c3e6a0
-
 // @f4 0x141c3f1c0
 // NiLookAtInterpolator::SetUpDependencies   nilookatinterpolator.cpp:287
 namespace f4m_141c3f1d0 {

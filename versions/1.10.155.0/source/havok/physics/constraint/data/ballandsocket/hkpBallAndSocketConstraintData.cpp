@@ -5,6 +5,11 @@
 #include "havok/source/physics/constraint/data/ballandsocket/hkpballandsocketconstraintdata.h"
 #include "havok/source/physics/constraint/data/hkpconstraintdata.h"
 
+hkpBallAndSocketConstraintData::hkpBallAndSocketConstraintData() {
+    m_atoms.m_pivots.m_translationA.setZero();
+    m_atoms.m_pivots.m_translationB.setZero();
+}
+
 void hkpBallAndSocketConstraintData::setInBodySpace(const hkVector4f &arVector4f, const hkVector4f &arVector4f2) {
     m_atoms.m_pivots.m_translationA = arVector4f;
     m_atoms.m_pivots.m_translationB = arVector4f2;

@@ -1115,18 +1115,6 @@ void init_RayCastResultA()
 }
 }   // namespace f4m_142af8800
 
-// @f4 0x142af88b0
-// `anonymous namespace'::`dynamic initializer for 'RequestBufferALock''   bhkcollisionquery.cpp:34
-namespace f4m_142af88c0 {
-extern unsigned char DAT_1465443b0[];
-void BSReadWriteLock_ctor(void*);
-
-void init_RequestBufferALock()
-{
-    BSReadWriteLock_ctor(DAT_1465443b0);
-}
-}   // namespace f4m_142af88c0
-
 // @f4 0x142af88c0
 // `anonymous namespace'::`dynamic initializer for 'ShapeCastRequestA''   bhkcollisionquery.cpp:267
 namespace f4m_142af88d0 {

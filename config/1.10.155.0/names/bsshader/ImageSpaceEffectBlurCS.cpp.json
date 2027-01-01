@@ -16,14 +16,8 @@
 },
 "3": {
 "?DAT_14309dfb8@f4m_1428d3180@@3PAPEAXA": "??_7ImageSpaceEffectBlurCS@@6B@",
-"?GetDimensions@ImageSpaceTexture@f4m_1428d3520@@QEBAXAEAH0@Z": "?GetDimensions@ImageSpaceTexture@@QEBAXAEAH0@Z",
 "?ImageSpaceEffectBlurCS_dtor@f4m_1428d3180@@YAXPEAUObject@1@@Z": "??1ImageSpaceEffectBlurCS@@UEAA@XZ",
-"?ImageSpaceEffectBlurCS_fBrightPassOffset@f4m_1428d3520@@3MA": "?fBrightPassOffset@ImageSpaceEffectBlurCS@@2MA",
-"?ImageSpaceEffectBlurCS_fBrightPassThresh@f4m_1428d3520@@3MA": "?fBrightPassThresh@ImageSpaceEffectBlurCS@@2MA",
 "?ImageSpaceEffect_dtor@f4m_1428d3180@@YAXPEAUObject@1@@Z": "??1ImageSpaceEffect@@UEAA@XZ",
-"?SetBlurClearMode@ImageSpaceShaderParam@f4m_1428d3520@@QEAAXXZ": "?SetBlurClearMode@ImageSpaceShaderParam@@QEAAXXZ",
-"?SetPixelConstant@ImageSpaceShaderParam@f4m_1428d3520@@QEAAXHMMMM@Z": "?SetPixelConstant@ImageSpaceShaderParam@@QEAAXHMMMM@Z",
-"?UpdateParams@ImageSpaceEffectBlurCS@f4m_1428d3520@@UEAA_NPEAVImageSpaceEffectParam@2@@Z": "?UpdateParams@ImageSpaceEffectBlurCS@@UEAA_NPEAVImageSpaceEffectParam@@@Z",
 "ImageSpaceEffect_ctor": "??0ImageSpaceEffect@@QEAA@XZ",
 "NiTArray_SetSize": "?SetSize@?$NiTArray@PEAVImageSpaceTexture@@V?$NiTMallocInterface@PEAVImageSpaceTexture@@@@@@QEAAXI@Z"
 }

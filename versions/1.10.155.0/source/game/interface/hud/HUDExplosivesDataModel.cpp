@@ -3,6 +3,7 @@
 #include "bscore/bscoremath.inl"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bstevent.h"
+#include "bscore/bstglobalevent.h"
 #include "bsmain/bspointerhandlesmartpointer.h"
 #include "game/ai/combat/grenadeprojectile.h"
 #include "game/ai/combat/projectile.h"
@@ -34,6 +35,14 @@ SettingT<GameSettingCollection> fExplosiveIndicatorRadiusBuffer("fExplosiveIndic
 SettingT<GameSettingCollection> fExplosiveIndicatorEvalRange("fExplosiveIndicatorEvalRange", 1024.0f);
 SettingT<GameSettingCollection> fExplosiveIndicatorMinDamage("fExplosiveIndicatorMinDamage", 0.0001f);
 SettingT<GameSettingCollection> fExplosiveIndicatorMinTime("fExplosiveIndicatorMinTime", 3.0f);
+
+HUDExplosivesDataModel::HUDExplosivesDataModel() : ValidHUDModes(nsHUDModes::QExplosiveIndicatorsModesA()) {
+    BSTGlobalEvent::RegisterSink<HUDModeEvent>(this);
+}
+
+HUDExplosivesDataModel::~HUDExplosivesDataModel() {
+    BSTGlobalEvent::UnregisterSink<HUDModeEvent>(this);
+}
 
 BSEventNotifyControl HUDExplosivesDataModel::ProcessEvent(const HUDModeEvent &arHUDModeEvent,
                                                           BSTEventSource<HUDModeEvent> *apTEventSource) {

@@ -1,6 +1,10 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BSScaleformGraphWidget.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 #ifdef BETAVERSION
+class __declspec(dllexport) BSScaleformGraphWidget;
+#endif
+
+#ifdef BETAVERSION
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstpoint2.h"

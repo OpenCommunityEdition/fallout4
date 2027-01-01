@@ -7,40 +7,25 @@
 "ISQRT_FACTOR_f": "ISQRT_FACTOR"
 },
 "3": {
-"??0NiCamera@f4m_141babb70@@QEAA@XZ": "??0NiCamera@@QEAA@XZ",
-"?Allocate@MemoryManager@f4m_141babb70@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
-"?CopyMembers@NiCamera@f4m_141babb70@@QEAAXPEAV12@AEAVNiCloningProcess@2@@Z": "?CopyMembers@NiCamera@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z",
-"?CreateClone@NiCamera@f4m_141babb70@@UEAAPEAVNiObject@@AEAVNiCloningProcess@2@@Z": "?CreateClone@NiCamera@@UEAAPEAVNiObject@@AEAVNiCloningProcess@@@Z",
 "?CreateObject@NiCamera@f4m_141bac360@@SAPEAVNiObject@@XZ": "?CreateObject@NiCamera@@SAPEAVNiObject@@XZ",
-"?DAT_1438cc980@f4m_141babb70@@3PADA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
 "?DAT_1438cc980@f4m_141bac360@@3VMemoryManager@1@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@f4m_141babb70@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
 "?DAT_1438cce00@f4m_141bac360@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
 "?MemoryManager_Allocate@MemoryManager@f4m_141bac360@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
 "?MemoryManager_UpdateInitState@MemoryManager@f4m_141bac360@@SAXPEAV12@PEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "?NiCamera_ctor@NiCamera@f4m_141bac360@@QEAAPEAV12@XZ": "??0NiCamera@@QEAA@XZ",
-"?UpdateInitState@MemoryManager@f4m_141babb70@@KAXPEADPEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?etMemContextS@f4m_141babb70@@3W4MEM_CONTEXT@1@A": "?etMemContextS@@3W4MEM_CONTEXT@@A",
 "?etMemContextS@f4m_141bac360@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
 },
 "4": {
 "?LookAtWorldPoint@NiCamera@f4m_141bac740@@QEAA_NAEBVNiPoint3@@0@Z": "?LookAtWorldPoint@NiCamera@@QEAA_NAEBVNiPoint3@@0@Z",
 "?TransposeTimes@NiMatrix3@f4m_141bac740@@QEBA?AV12@AEBV12@@Z": "?TransposeTimes@NiMatrix3@@QEBA?AV1@AEBV1@@Z"
 },
-"5": {
-"?ScreenSpaceBoundSize@NiCamera@f4m_141bad6a0@@QEBAXAEBVNiBound@2@AEAVNiPoint2@2@M@Z": "?ScreenSpaceBoundSize@NiCamera@@QEBAXAEBVNiBound@@AEAVNiPoint2@@M@Z"
-},
 "6": {
 "??0NiAVObject@f4m_141bac3f0@@IEAA@XZ": "??0NiAVObject@@IEAA@XZ",
 "??0NiCamera@f4m_141bac3f0@@QEAA@XZ": "??0NiCamera@@QEAA@XZ",
 "??0NiFrustum@f4m_141bac3f0@@QEAA@_N@Z": "??0NiFrustum@@QEAA@_N@Z",
 "??_7NiCamera@f4m_141bac3f0@@6B@": "??_7NiCamera@@6B@",
-"?FitNearAndFarToBound@NiCamera@f4m_141bac650@@QEAA_NAEBVNiBound@2@@Z": "?FitNearAndFarToBound@NiCamera@@QEAA_NAEBVNiBound@@@Z",
-"?NiAVObject_CopyMembers@f4m_141babc40@@YAXPEAUNiCamera@1@0PEAUNiCloningProcess@1@@Z": "?CopyMembers@NiAVObject@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z",
 "?NiAVObject_LoadBinary@f4m_141babd50@@YAXXZ": "?LoadBinary@NiAVObject@@UEAAXAEAVNiStream@@@Z",
-"?NiAVObject_SaveBinary@f4m_141bac030@@YAXPEAUNiCamera@1@AEAUNiStream@1@@Z": "?SaveBinary@NiAVObject@@UEAAXAEAVNiStream@@@Z",
 "?NiAVObject_ms_RTTI@f4m_142aef040@@3UTypeInfo@1@A": "?ms_RTTI@NiAVObject@@2VNiRTTI@@B",
-"?NiCamera_CopyMembers@f4m_141babc40@@YAXPEAUNiCamera@1@0PEAUNiCloningProcess@1@@Z": "?CopyMembers@NiCamera@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z",
 "?NiCamera_LoadBinary@f4m_141babd50@@YAX_J0@Z": "?LoadBinary@NiCamera@@UEAAXAEAVNiStream@@@Z",
 "?NiCamera_ScreenSpaceBoundBoundNoClip@f4m_141bad300@@YAXAEBUCameraProjection@1@AEBUCameraSphere@1@AEAUCameraPoint@1@2M@Z": "?ScreenSpaceBoundBoundNoClip@NiCamera@@QEBAXAEBVNiBound@@AEAVNiPoint3@@1M@Z",
 "?NiCamera_WorldPtToScreenPtNoClip@f4m_141bad940@@YAXPEAE0PEAM1M@Z": "?WorldPtToScreenPtNoClip@NiCamera@@QEBAXAEBVNiPoint3@@AEAM1M@Z",
@@ -48,7 +33,6 @@
 "?NiRTTI_ctor@f4m_142aef040@@YAXPEAUTypeRegistration@1@PEBDPEAUTypeInfo@1@@Z": "??0NiRTTI@@QEAA@PEBDPEBV0@@Z",
 "?NiStream_ReadLinkID@f4m_141babd50@@YAX_K@Z": "?ReadLinkID@NiStream@@QEAAXXZ",
 "?NiStream_ReadMultipleLinkIDs@f4m_141babd50@@YAX_K@Z": "?ReadMultipleLinkIDs@NiStream@@QEAAIXZ",
-"?SaveBinary@NiCamera@f4m_141bac030@@QEAAXAEAUNiStream@2@@Z": "?SaveBinary@NiCamera@@UEAAXAEAVNiStream@@@Z",
 "?Unitize@NiPoint3@f4m_141bacca0@@QEAAXXZ": "?Unitize@NiPoint3@@QEAAXXZ",
 "?UpdateWorldData@NiAVObject@f4m_141bac3f0@@QEAAXPEAUNiUpdateData@2@@Z": "?UpdateWorldData@NiAVObject@@UEAAXPEAVNiUpdateData@@@Z",
 "?ViewPointToRay@NiCamera@f4m_141bacba0@@QEBAXMMAEAVNiPoint3@2@0@Z": "?ViewPointToRay@NiCamera@@QEBAXMMAEAVNiPoint3@@0@Z",

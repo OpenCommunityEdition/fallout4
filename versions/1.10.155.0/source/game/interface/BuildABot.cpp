@@ -7,6 +7,7 @@
 #include "bscore/bstobjectarena.h"
 #include "bscore/bstscrapset.h"
 #include "bscore/bstset.h"
+#include "bscore/bsttuple.h"
 #include "bsdevices/bsinputevent.h"
 #include "bshavok/bsconnectpoint.h"
 #include "bsmain/bsnodevisitation.h"
@@ -291,6 +292,11 @@ void ModTreeNode::RebuildChildArray() {
     }
 }
 
+BSTArray<BSTTuple<unsigned int, unsigned int>, BSTArrayHeapAllocator> CodsworthReplacementA;
+BSTArray<BSTTuple<unsigned int, unsigned int>, BSTArrayHeapAllocator> CurieReplacementA;
+BSTArray<BSTTuple<unsigned int, unsigned int>, BSTArrayHeapAllocator> ModExclusionA;
+BSTArray<BSTTuple<unsigned int, unsigned int>, BSTArrayHeapAllocator> DirectionalExclusionA;
+
 void SetBuildRobot(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahBuildRobot) {
     hBuildRobot = ahBuildRobot;
 }
@@ -306,6 +312,8 @@ bool HasBuildRobot() {
 bool QEnabled() {
     return bEnabled;
 }
+
+BGSLoadFormBuffer AnimLoadFormBuffer;
 
 bool UpdateRobotAndModTreeSelection(TESObjectREFR &arRobot, BGSObjectInstanceExtra *apObjectInstanceExtra) {
     bool modTreeChanged = false;

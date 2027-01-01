@@ -7,50 +7,6 @@
 #include <new>
 #include "MemoryManager.h"
 
-// @f4 0x140a03570
-// HUDActionPointMeter::~HUDActionPointMeter   hudactionpointmeter.cpp:47
-namespace f4m_140a03580 {
-extern uint8_t DAT_142d13688[];
-extern uint8_t DAT_142d136a0[];
-extern uint8_t DAT_142d136b8[];
-extern uint8_t DAT_142d136d8[];
-extern uint8_t DAT_142d13760[];
-extern uint8_t DAT_142d13778[];
-extern uint64_t DAT_145a601b8;
-extern uint64_t DAT_145a601c0;
-extern void HUDMeterBase_dtor(uint64_t);
-extern void BSTEventSource_UnregisterSink(uint64_t, uint64_t);
-extern void BSTEventSource_UnregisterSink_2(uint64_t, uint64_t);
-extern void BSFixedString_dtor(uint64_t);
-extern void BSGFxShaderFXTarget_dtor(uint64_t);
-
-void HUDActionPointMeter_dtor(uint64_t *argument1)
-{
-  *argument1 = reinterpret_cast<uint64_t>(DAT_142d136d8);
-  argument1[10] = reinterpret_cast<uint64_t>(DAT_142d13760);
-  argument1[0x81] = reinterpret_cast<uint64_t>(DAT_142d13778);
-  if (DAT_145a601b8 != 0) {
-    BSTEventSource_UnregisterSink((uint64_t)(DAT_145a601b8 + 0x10), (uint64_t)(argument1 + 0x81));
-  }
-  BSGFxShaderFXTarget_dtor((uint64_t)(argument1 + 0x85));
-  argument1[0x82] = reinterpret_cast<uint64_t>(DAT_142d136b8);
-  if (DAT_145a601c0 != 0) {
-    BSTEventSource_UnregisterSink_2((uint64_t)(DAT_145a601c0 + 0x10), (uint64_t)(argument1 + 0x82));
-  }
-  if (*(char *)((int64_t)argument1 + 0x419) != '\0') {
-    *(uint8_t *)((int64_t)argument1 + 0x419) = 0;
-  }
-  argument1[0x82] = reinterpret_cast<uint64_t>(DAT_142d136a0);
-  argument1[0x81] = reinterpret_cast<uint64_t>(DAT_142d13688);
-  BSFixedString_dtor((uint64_t)(argument1 + 0x7e));
-  BSFixedString_dtor((uint64_t)(argument1 + 0x7d));
-  BSFixedString_dtor((uint64_t)(argument1 + 0x7c));
-  BSGFxShaderFXTarget_dtor((uint64_t)(argument1 + 0x66));
-  HUDMeterBase_dtor((uint64_t)(argument1));
-  return;
-}
-}   // namespace f4m_140a03580
-
 // @f4 0x140a03670
 // HUDActionPointMeter::UpdateDisplayObject   hudactionpointmeter.cpp:95
 namespace f4m_140a03680 {
@@ -195,56 +151,3 @@ void FaceAnimation::HUDActionPointMeter_SetColor() {
     BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(jaw, 5, value);
 }
 }   // namespace f4m_140a03900
-
-// @f4 0x140a04f40
-// HUDActorValueMeterBase::~HUDActorValueMeterBase
-namespace f4m_140a04f50 {
-// src: reasoned name. The object being torn down, seen as the members its destructor visits.
-struct MemberChain_140a04f50 {
-    char unk0[0x330];  // 0
-    char part330[8];    // 330
-    char unk338[0xa8];  // 338
-    char part3e0[8];    // 3e0
-    char part3e8[8];    // 3e8
-    char part3f0[8];    // 3f0
-};
-
-void BSFixedString_dtor(void* part);  // destroys one member
-void BSGFxShaderFXTarget_dtor(void* part);  // destroys one member
-void HUDMeterBase_dtor(MemberChain_140a04f50* object);  // the rest of the teardown (base part)
-
-// src: reasoned name (a destructor body, written out as a free function). Destroys the members in reverse order
-// of declaration, then runs the base part's teardown.
-void HUDActorValueMeterBase_dtor(MemberChain_140a04f50* object)
-{
-    BSFixedString_dtor(object->part3f0);
-    BSFixedString_dtor(object->part3e8);
-    BSFixedString_dtor(object->part3e0);
-    BSGFxShaderFXTarget_dtor(object->part330);
-    HUDMeterBase_dtor(object);
-}
-}   // namespace f4m_140a04f50
-
-// @f4 0x140a054b0
-// HUDActionPointMeter::`scalar deleting destructor'
-namespace f4m_140a054c0 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void HUDActionPointMeter_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
-void* HUDActionPointMeter_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    HUDActionPointMeter_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_140a054c0

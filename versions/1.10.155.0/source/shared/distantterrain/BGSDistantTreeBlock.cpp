@@ -2,10 +2,14 @@
 #include "bscore/bsthashmap.h"
 #include "bscore/memorycontexttracker.h"
 #include "bscore/memorydefs.h"
+#include "bscore/memorymanager.h"
 #include "bsmain/bsmultistreaminstancetrishape.h"
 #include "bsmain/bsutilities.h"
 #include "bsmain/xinisetting.h"
 #include "bsresource/bsresourceid.h"
+#include "bsresource/bsresourcestream.h"
+#include "bssystem/bstsmartpointer.h"
+#include "gamebryo/corelibs/nimain/bsresourcenibinarystream.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "shared/distantterrain/bgsdistanttreeblock.h"
 #include "shared/distantterrain/bgsterrainmanager.h"
@@ -15,6 +19,7 @@
 #define BS_FILE "..\\Shared\\DistantTerrain\\BGSDistantTreeBlock.cpp"
 extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
+BSTArray<BGSDistantTreeBlock::TreeType, BSTArrayHeapAllocator> BGSDistantTreeBlock::TreeTypes;
 SettingT<INISettingCollection> uDistantTreeBlockCacheSizePerCell("uDistantTreeBlockCacheSizePerCell:TerrainManager", 1u);
 
 BGSDistantTreeBlock::BGSDistantTreeBlock(BGSTerrainNode *apNode, unsigned int auiLevel) : pNode(apNode), bDoneLoading(false),
@@ -73,6 +78,12 @@ void BGSDistantTreeBlock::ExpandInstance(const BGSDistantTreeBlock::InstanceData
     aDestInstance.bHidden = aSourceInstance.bHidden;
 }
 
+namespace BGSBttDB { namespace {
+
+BSResource::ID BttID(".btt");
+
+}}  // namespace BGSBttDB
+
 namespace BGSBttDB {
 
 DBTraits::ArgsType::ArgsType() : pNode(0), uiLevel(0) {}
@@ -85,6 +96,16 @@ const DBTraits::ArgsType &DBTraits::ArgsType::operator=(const DBTraits::ArgsType
     pNode = aRhs.pNode;
     uiLevel = aRhs.uiLevel;
     return *this;
+}
+
+void DBTraits::Create(BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount> &arTSmartPointer, const char *apString,
+                      const DBTraits::ArgsType &arArgsType, BGSDistantTreeBlock *&arValue) {
+    AutoMemContext memContext(MC_LOD_TREE, true, __FILE__, __LINE__);
+    BSResourceNiBinaryStream kResourceNiBinaryStream(arTSmartPointer, true, false);
+    BGSDistantTreeBlock *pDistantTreeBlock = new BGSDistantTreeBlock(arArgsType.QNode(), arArgsType.QLevel());
+    arValue = pDistantTreeBlock;
+    pDistantTreeBlock->Read(kResourceNiBinaryStream);
+    arValue->OnLoadFinished();
 }
 
 }  // namespace BGSBttDB

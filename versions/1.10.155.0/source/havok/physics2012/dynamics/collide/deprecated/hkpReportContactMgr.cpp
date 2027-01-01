@@ -3,6 +3,7 @@
 #include "havok/physics2012/dynamics/collide/deprecated/hkpreportcontactmgr.h"
 #include "havok/physics2012/dynamics/world/hkpworld.h"
 
-hkpReportContactMgr::~hkpReportContactMgr() {}
+hkpReportContactMgr::~hkpReportContactMgr() {
+}
 
 hkpReportContactMgr::Factory::Factory(hkpWorld *apWorld) : m_world(apWorld) {}

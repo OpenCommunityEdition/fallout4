@@ -4,12 +4,16 @@
 #include "bscore/bstarrayalg.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
+#include "bscore/memorymanager.h"
 #include "bsmain/xinisetting.h"
 #include "bspathfinding/movementdefines.h"
 #include "bssystem/bsfixedstring.h"
+#include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "shared/ai/bgsattackdata.h"
+#include "shared/formcomponents/bgsmodelmaterialswap.h"
 #include "shared/formcomponents/bgssoundtagcomponent.h"
 #include "shared/formcomponents/tesform.h"
+#include "shared/formcomponents/tesmodel.h"
 #include "shared/misc/xgamesetting.h"
 #include "shared/tesforms/character/bgsbodypart.h"
 #include "shared/tesforms/character/bgsbodypartdata.h"
@@ -19,16 +23,23 @@
 #include "shared/tesforms/character/bgsequipslot.h"
 #include "shared/tesforms/character/bgsheadpart.h"
 #include "shared/tesforms/character/bgsmovementtype.h"
+#include "shared/tesforms/character/bgsvoicetype.h"
 #include "shared/tesforms/character/tesnpc.h"
 #include "shared/tesforms/character/tesnpcdef.h"
 #include "shared/tesforms/character/tesrace.h"
 #include "shared/tesforms/character/tesrace.local.h"
 #include "shared/tesforms/gameplay/bgscolorform.h"
+#include "shared/tesforms/gameplay/bgsdefaultobject.h"
 #include "shared/tesforms/gameplay/bgsmaterialtype.h"
+#include "shared/tesforms/gameplay/bgssounddescriptorform.h"
 #include "shared/tesforms/gameplay/bgstextureset.h"
 #include "shared/tesforms/objects/bgsexplosion.h"
+#include "shared/tesforms/objects/tesobjectweap.h"
 #include "shared/tesforms/objects/tesobjectweapdef.h"
 
+extern const char *sexName[2];
+int BSsprintf(char *, unsigned __int64, const char *, ...);
+namespace BGSCharacterMorph { const char *GetWeightComponentName(WeightComponent); }
 extern SettingT<GameSettingCollection> iHairColor00;
 extern SettingT<GameSettingCollection> iHairColor01;
 extern SettingT<GameSettingCollection> iHairColor02;
@@ -66,6 +77,11 @@ bool CollectCombatData(const TESRace &arRace, SEX aeSex, const IKeywordFormBase 
                        const BSScrapArray<const IKeywordFormBase *> &arWeaponA, BSScrapArray<InteractionCombatData> &arCombatData);
 }
 
+BGSDefaultObject ActorTypeHuman_DO("ActorTypeHuman_DO", 4, "Keyword - Human");
+BGSDefaultObject ActorTypeSynth_DO("ActorTypeSynth_DO", 4, "Keyword - Synth");
+BGSDefaultObject ActorTypeTurret_DO("ActorTypeTurret_DO", 4, "Keyword - Turret");
+BGSDefaultObject ActorTypeCreatureDLC03_DO("ActorTypeCreatureDLC03_DO", 4, "Keyword - DLC03 Creature");
+BGSDefaultObject ActorTypeCreatureNukaWorld_DO("ActorTypeCreatureNukaWorld_DO", 4, "Keyword - Nuka-World Creature");
 SettingT<INISettingCollection> bValidateStanceData("bValidateStanceData:Animation", false);
 
 namespace {
@@ -94,6 +110,7 @@ SettingT<GameSettingCollection> fDefaultHealth("fDefaultHealth", 50.0f);
 SettingT<GameSettingCollection> fDefaultActionPoints("fDefaultActionPoints", 50.0f);
 SettingT<GameSettingCollection> fDefaultStamina("fDefaultStamina", 50.0f);
 SettingT<GameSettingCollection> fDefaultMass("fDefaultMass", 1.0f);
+BGSDefaultObject ChargenOptionSortedList_DO("ChargenOptionSortedList", 94, "A sorted list of every option available in chargen");
 
 namespace {
 
@@ -105,6 +122,8 @@ AgeTextureSetLoadStruct::AgeTextureSetLoadStruct() {
 
 }  // namespace
 
+BSFixedString TESRace::strUnknownBipedObjectName("Unnamed");
+
 TESRace::TESRace() {
     SetFormType(RACE_ID);
     TESRace::InitializeData();
@@ -114,12 +133,40 @@ TESRace::~TESRace() {
     TESRace::ClearData();
 }
 
+void TESRace::SetDefaultVoiceType(SEX aeSex, BGSVoiceType *apVoiceType) {
+    if (!apVoiceType)
+        pDefaultVoiceType[aeSex] = BGSVoiceType::QDefaultVoiceType(aeSex);
+    else
+        pDefaultVoiceType[aeSex] = apVoiceType;
+}
+
 BGSBodyPartData *TESRace::GetBodyPartData() const {
     return pBodyPartData ? pBodyPartData : BGSBodyPartData::pDefaultBodyPartData;
 }
 
 void TESRace::SetBodyPartData(BGSBodyPartData *apData) {
     pBodyPartData = apData;
+}
+
+void TESRace::SetDefaultHairColor(SEX aeSex, BGSColorForm *apCol) {
+    if (apCol && !pFaceRelatedData[aeSex])
+        pFaceRelatedData[aeSex] = new TESRace::FaceRelatedData;
+    if (pFaceRelatedData[aeSex])
+        pFaceRelatedData[aeSex]->pDefaultHairColor = apCol;
+}
+
+void TESRace::SetDefaultFaceDetailsTextureSet(SEX aeSex, BGSTextureSet *apSet) {
+    if (apSet && !pFaceRelatedData[aeSex])
+        pFaceRelatedData[aeSex] = new TESRace::FaceRelatedData;
+    if (pFaceRelatedData[aeSex])
+        pFaceRelatedData[aeSex]->pDefaultFaceDetailsTextureSet = apSet;
+}
+
+TESModel *TESRace::GetHeadPartModel(SEX aeSex, unsigned int auiIndex) {
+    if (pFaceRelatedData[aeSex] && pFaceRelatedData[aeSex]->pHeadPartsA && auiIndex < pFaceRelatedData[aeSex]->pHeadPartsA->QSize() &&
+        (*pFaceRelatedData[aeSex]->pHeadPartsA)[auiIndex])
+        return (*pFaceRelatedData[aeSex]->pHeadPartsA)[auiIndex];
+    return 0;
 }
 
 const TESModelTri *TESRace::GetRaceMorph(SEX aeSex, unsigned int auiIndex) const {
@@ -135,6 +182,13 @@ const TESModelTri *TESRace::GetRaceMorph(SEX aeSex, unsigned int auiIndex) const
 void TESRace::SetBodyTextureModel(SEX aeSex, const char *apFilename) {
     if (aeSex == SEX_MALE || aeSex == SEX_FEMALE)
         pBodyTextureModels[aeSex].SetModel(apFilename);
+}
+
+BGSTextureSet *TESRace::GetHeadPartTextureSet(SEX aeSex, unsigned int auiIndex) const {
+    if (pFaceRelatedData[aeSex] && pFaceRelatedData[aeSex]->pHeadPartsA && auiIndex < pFaceRelatedData[aeSex]->pHeadPartsA->QSize() &&
+        (*pFaceRelatedData[aeSex]->pHeadPartsA)[auiIndex])
+        return (*pFaceRelatedData[aeSex]->pHeadPartsA)[auiIndex]->QTextureSet();
+    return 0;
 }
 
 int TESRace::GetHairColor(char aiIndex) {
@@ -257,6 +311,10 @@ void TESRace::RemoveEquipSlot(BGSEquipSlot *apEquipSlot) {
         EquipSlotArray.Remove(uiindex);
 }
 
+void TESRace::SetUnarmedWeapon(TESObjectWEAP *apWeapon) {
+    pUnarmedWeapon = apWeapon;
+}
+
 bool TESRace::QCanUseWeaponType(WEAPON_TYPE aeType) const {
     return (uiValidEquipTypes & (1 << aeType)) != 0;
 }
@@ -278,6 +336,13 @@ void TESRace::SetCanUseEquipType(unsigned int auiEquipType, bool abValue) {
 
 bool TESRace::QCanUseEquipType(unsigned int auiEquipType) const {
     return (uiValidEquipTypes & (1 << auiEquipType)) != 0;
+}
+
+BGSTextureSet *TESRace::GetFaceDetailsTextureSet(SEX aeSex, unsigned int auiIndex) const {
+    if (pFaceRelatedData[aeSex] && pFaceRelatedData[aeSex]->pFaceDetailsTextureSetsA &&
+        auiIndex < pFaceRelatedData[aeSex]->pFaceDetailsTextureSetsA->QSize())
+        return (*pFaceRelatedData[aeSex]->pFaceDetailsTextureSetsA)[auiIndex];
+    return 0;
 }
 
 void TESRace::GetAttackAnimationArray(SEX aeSex, const IKeywordFormBase *apActor,
@@ -360,6 +425,14 @@ BGSMaterialType *TESRace::GetBloodImpactMaterial(BGSBodyPartDefs::LIMB_ENUM aeLi
     return pret;
 }
 
+void TESRace::SetMeatCapTextureSet(BGSTextureSet *apTextureSet) {
+    pMeatCapTextureSet = apTextureSet;
+}
+
+void TESRace::SetMeatCollarTextureSet(BGSTextureSet *apTextureSet) {
+    pMeatCollarTextureSet = apTextureSet;
+}
+
 BSTHashMap<BSFixedString, BGSCharacterMorph::BoneBaseScales *, BSTDefaultScatterTable> *TESRace::GetBoneBaseScales(SEX aeSex) const {
     BodyMorphData *pRet = 0;
     if (aeSex == SEX_FEMALE) {
@@ -392,6 +465,12 @@ BGSCharacterMorph::Preset *TESRace::GetMorphPreset(unsigned int auiID) const {
             static_cast<SEX>(i));
     }
     return pret;
+}
+
+BGSCharacterMorph::Group *TESRace::GetMorphGroup(SEX aeSex, unsigned int auiIndex) const {
+    if (pFaceRelatedData[aeSex] && pFaceRelatedData[aeSex]->pMorphGroupsA && auiIndex < pFaceRelatedData[aeSex]->pMorphGroupsA->QSize())
+        return (*pFaceRelatedData[aeSex]->pMorphGroupsA)[auiIndex];
+    return 0;
 }
 
 const BGSCharacterMorph::Group *TESRace::GetOwnerMorphGroupForPreset(unsigned int auiPresetID) const {
@@ -460,6 +539,32 @@ BGSSoundTagComponent *TESRace::GetSoundTagComponent() {
     return &SoundTagComponent;
 }
 
+BGSSoundDescriptorForm *TESRace::GetSoundForTag(const BSFixedString &arTag) const {
+    return SoundTagComponent.LookupTag(arTag);
+}
+
+void TESRace::GetBodyMorphBoneModifierFilename(SEX aeSex, char *apBuffer, unsigned __int64 auiBufferSize) const {
+    BSsprintf(apBuffer, auiBufferSize, "Meshes\\Actors\\Character\\CharacterAssets\\%sBoneModifiers%s.txt", GetFormEditorID(),
+        sexName[aeSex]);
+}
+
+void TESRace::GetBodyMorphBoneBaseScalesFilename(SEX aeSex, BGSCharacterMorph::WeightComponent aeComponent, char *apBuffer,
+                                                 unsigned __int64 auiBufferSize) const {
+    BSsprintf(apBuffer, auiBufferSize, "Meshes\\Actors\\Character\\CharacterAssets\\%sBoneScales%s%s.txt", GetFormEditorID(),
+        sexName[aeSex], BGSCharacterMorph::GetWeightComponentName(aeComponent));
+}
+
+void TESRace::GetFacialBoneRegionsFilename(SEX aeSex, char *apBuffer, unsigned __int64 auiBufferSize) const {
+    BSsprintf(apBuffer, auiBufferSize, "Meshes\\Actors\\Character\\CharacterAssets\\%sFacialBoneRegions%s.txt", GetFormEditorID(),
+        sexName[aeSex]);
+}
+
+const NiPoint3 &TESRace::GetWeight(SEX aeSex) const {
+    if (aeSex >= SEX_MALE && aeSex <= SEX_FEMALE)
+        return Data.kWeight[aeSex];
+    return TESNPC::QDefaultMorphWeight();
+}
+
 BGSCharacterMorph::FacialBoneRegion *TESRace::GetFacialBoneRegion(unsigned int auiID) const {
     BGSCharacterMorph::FacialBoneRegion *pret = nullptr;
     for (unsigned int i = 0; !pret && i < SEX_COUNT; ++i) {
@@ -523,4 +628,14 @@ bool TESRace::RemoveFacialBoneRegion(unsigned int auiID) {
         }
     }
     return bremoved;
+}
+
+void TESRace::SetWrinkleMapPath(SEX aSex, const char *apPath) {
+    TESRace::FaceRelatedData *pFaceRelatedData2 = pFaceRelatedData[aSex];
+    if (!pFaceRelatedData[aSex]) {
+        TESRace::FaceRelatedData *pFaceRelatedData3 = new TESRace::FaceRelatedData;
+        pFaceRelatedData[aSex] = pFaceRelatedData3;
+        pFaceRelatedData2 = pFaceRelatedData3;
+    }
+    pFaceRelatedData2->WrinkleMapPath << apPath;
 }

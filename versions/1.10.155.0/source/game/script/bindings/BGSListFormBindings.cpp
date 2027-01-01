@@ -1,3 +1,4 @@
+#include "bscore/bstarrayalg.h"
 #include "bscore/memorycontexttracker.h"
 #include "bsscript/bsscripterrorlogger.h"
 #include "bsscript/bsscriptivirtualmachine.h"

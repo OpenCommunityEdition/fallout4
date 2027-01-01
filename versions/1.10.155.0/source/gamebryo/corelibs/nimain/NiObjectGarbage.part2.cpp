@@ -382,17 +382,6 @@ void NiObjectGarbage_ClearAll(bool tryOnly) {
 }
 }   // namespace f4m_141ba5b50
 
-// @f4 0x142aeed10
-// `dynamic initializer for 'NiObjectGarbage::CritSec''   niobjectgarbage.cpp:34
-namespace f4m_142aeed20 {
-extern uint32_t DAT_145c08fbc;
-
-void init_CritSec()
-{
-    DAT_145c08fbc = 0;
-}
-}   // namespace f4m_142aeed20
-
 // @f4 0x142aeed20
 // `dynamic initializer for 'NiObjectGarbage::ObjectGarbageA''   niobjectgarbage.cpp:32
 namespace f4m_142aeed30 {

@@ -21,3 +21,8 @@ void *hkMemoryAllocator::bufRealloc(void *apBuffer, int aiValue, int &arValue) {
     bufFree(apBuffer, aiValue);
     return pBufAlloc;
 }
+
+void hkMemoryAllocator::blockAllocBatch(void **ptrsOut, int numPtrs, int blockSize) {
+    for (int i = 0; i < numPtrs; ++i)
+        ptrsOut[i] = blockAlloc(blockSize);
+}

@@ -7,44 +7,6 @@
 #include "havok_base.h"
 #include <xmmintrin.h>
 
-// @f4 0x141f50da0
-// hkbBlendingTransitionEffect::createInternalState   hkbblendingtransitioneffectinternalstate.cpp:16
-namespace f4m_141f50db0 {
-class hkbBlendingTransitionEffectInternalState : public hkReferencedObject
-{
-public:
-    hkbBlendingTransitionEffectInternalState() {}
-    virtual ~hkbBlendingTransitionEffectInternalState() {}
-
-    hkVector4f m_fromPos;
-    hkQuaternionf m_fromRot;
-    hkVector4f m_toPos;
-    hkQuaternionf m_toRot;
-    hkVector4f m_lastPos;
-    hkQuaternionf m_lastRot;
-    hkArray<hkQsTransformf, hkContainerHeapAllocator> m_characterPoseAtBeginningOfTransition;
-    float m_timeRemaining;
-    float m_timeInTransition;
-    signed char m_toGeneratorSelfTranstitionMode;
-    hkBool m_initializeCharacterPose;
-    hkBool m_alignThisFrame;
-    hkBool m_alignmentFinished;
-    uint32_t m_pad8c;
-};
-
-class hkbBlendingTransitionEffect
-{
-public:
-    virtual hkReferencedObject* createInternalState();
-};
-
-// src: PC_PDB_2019 0x141f50db0
-hkReferencedObject* hkbBlendingTransitionEffect::createInternalState()
-{
-    return new hkbBlendingTransitionEffectInternalState();
-}
-}   // namespace f4m_141f50db0
-
 // @f4 0x141f50e00
 // hkbBlendingTransitionEffect::getInternalState   hkbblendingtransitioneffectinternalstate.cpp:21
 namespace f4m_141f50e10 {

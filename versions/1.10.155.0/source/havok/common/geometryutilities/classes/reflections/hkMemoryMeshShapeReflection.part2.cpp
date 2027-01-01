@@ -2,17 +2,16 @@
 #include <intrin.h>
 #include <stdint.h>
 
-// @f4 0x142b06020
-// `dynamic initializer for 'hkMemoryMeshShape_SectionClass_Members''   hkmemorymeshshapereflection.cpp:49
-namespace f4m_142b06030 {
-extern uint64_t hkMeshSectionPrimitiveTypeEnum;
-extern uint64_t DAT_14385cc58;
-extern uint64_t hkMeshSectionMeshSectionIndexTypeEnum;
-extern uint64_t DAT_14385cca8;
+// @f4 0x142b05f60
+// `dynamic initializer for 'hkMemoryMeshShapeSectionClass''   hkmemorymeshshapereflection.cpp:70
+namespace f4m_142b05f70 {
+extern unsigned char hkMemoryMeshShape_SectionClass_Members_f[];
+extern unsigned char hkMemoryMeshShapeSectionClass_f[];
 
-// src: REASONED; Copies two static values in order.
-void init_hkMemoryMeshShape_SectionClass_Members() {
-    DAT_14385cc58 = hkMeshSectionPrimitiveTypeEnum;
-    DAT_14385cca8 = hkMeshSectionMeshSectionIndexTypeEnum;
+void hkClass_ctor(void*, const char*, int, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, int);
+
+void init_hkMemoryMeshShapeSectionClass()
+{
+    hkClass_ctor(hkMemoryMeshShapeSectionClass_f, "hkMemoryMeshShapeSection", 0, 56, 0, 0, 0, 0, hkMemoryMeshShape_SectionClass_Members_f, 9, 0, 0, 0, 0);
 }
-}   // namespace f4m_142b06030
+}   // namespace f4m_142b05f70

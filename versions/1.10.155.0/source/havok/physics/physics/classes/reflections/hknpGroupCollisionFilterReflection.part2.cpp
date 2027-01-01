@@ -46,21 +46,6 @@ void* getVtablehknpGroupCollisionFilterBasehknpGroupCollisionFilterTypesConfig55
 }
 }   // namespace f4m_141e06360
 
-// @f4 0x142b10d30
-// `dynamic initializer for 'hknpGroupCollisionFilterBasehknpGroupCollisionFilterTypesConfig55516Class''   hknpgroupcollisionfilterreflection.cpp:126
-namespace f4m_142b10d40 {
-extern unsigned char hknpGroupCollisionFilterBasehknpGroupCollisionFilterTypesConfig55516_typenameClass_Members[];
-extern unsigned char hknpCollisionFilterClass[];
-extern unsigned char hknpGroupCollisionFilterBasehknpGroupCollisionFilterTypesConfig55516Class_f[];
-
-void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, int);
-
-void init_hknpGroupCollisionFilterBasehknpGroupCollisionFilterTypesConfig55516Class()
-{
-    hkClass_ctor(hknpGroupCollisionFilterBasehknpGroupCollisionFilterTypesConfig55516Class_f, "hknpGroupCollisionFilterBasehknpGroupCollisionFilterTypesConfig55516", hknpCollisionFilterClass, 176, 0, 0, 0, 0, hknpGroupCollisionFilterBasehknpGroupCollisionFilterTypesConfig55516_typenameClass_Members, 2, 0, 0, 0, 0);
-}
-}   // namespace f4m_142b10d40
-
 // @f4 0x142b10da0
 // `dynamic initializer for 'hknpGroupCollisionFilterBasehknpGroupCollisionFilterTypesConfig55516TypeInfo''   hknpgroupcollisionfilterreflection.cpp:164
 namespace f4m_142b10db0 {

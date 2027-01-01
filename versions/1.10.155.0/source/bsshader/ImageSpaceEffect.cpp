@@ -6,6 +6,10 @@
 #undef BS_FILE
 #define BS_FILE "ImageSpaceEffect.cpp"
 
+ImageSpaceEffect::ImageSpaceEffect() : bIsActive(false), bParamsChanged(true), bIsComputeShader(false), iNbOutput(1),
+    bUseDynamicResolution(true) {
+}
+
 void ImageSpaceEffect::Dispatch(ImageSpaceEffectParam *apImageSpaceEffectParam, bool abValue, unsigned int auiValue,
                                 ImageSpaceEffect::EffectDesc *apEffectDesc) {
     BSASSERT(291, false, "Only BSImagespaceComputeShaders should call dispatch.");

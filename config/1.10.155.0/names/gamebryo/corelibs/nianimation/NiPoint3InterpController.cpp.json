@@ -8,11 +8,8 @@
 "?NiPoint3InterpController_CreatePoseInterpolator@Source@f4m_141c561a0@@QEBAPEAVPositionedObject@2@XZ": "?CreatePoseInterpolator@NiPoint3InterpController@@UEAAPEAVNiInterpolator@@G@Z",
 "?NiPoint3InterpController_ms_RTTI@f4m_142af2330@@3UTypeRegistration@1@A": "?ms_RTTI@NiPoint3InterpController@@2VNiRTTI@@B",
 "?NiPoint3Interpolator_ctor@PositionedObject@f4m_141c561a0@@QEAAPEAV12@UNiPoint3@2@@Z": "??0NiPoint3Interpolator@@QEAA@VNiPoint3@@@Z",
-"?NiPoint3Interpolator_ms_RTTI@f4m_141c56230@@3VNiRTTI@1@B": "?ms_RTTI@NiPoint3Interpolator@@2VNiRTTI@@B",
 "?NiRTTI_ctor@f4m_142af2330@@YAXPEAUTypeRegistration@1@PEBDPEAUTypeInfo@1@@Z": "??0NiRTTI@@QEAA@PEBDPEBV0@@Z",
 "?NiSingleInterpController_ms_RTTI@f4m_142af2330@@3UTypeInfo@1@A": "?ms_RTTI@NiSingleInterpController@@2VNiRTTI@@B",
-"?SetPoseValue@NiPoint3Interpolator@f4m_141c56230@@QEAAXVNiPoint3@2@@Z": "?SetPoseValue@NiPoint3Interpolator@@QEAAXVNiPoint3@@@Z",
-"?SynchronizePoseInterpolator@NiPoint3InterpController@f4m_141c56230@@QEAAXPEAVNiInterpolator@2@G@Z": "?SynchronizePoseInterpolator@NiPoint3InterpController@@UEAAXPEAVNiInterpolator@@G@Z",
 "?init_ms_RTTI@f4m_142af2330@@YAXXZ": "`dynamic initializer for 'NiPoint3InterpController::ms_RTTI''"
 }
 }

@@ -180,52 +180,6 @@ void DisguiseEffect_InitiateDetectionCheck(Object* apThis)
 }
 }   // namespace f4m_140c5b3f0
 
-// @f4 0x140c5b4e0
-// DisguiseEffect::Instantiate   disguiseeffect.cpp:154
-namespace f4m_140c5b4f0 {
-extern "C" {
-extern __declspec(thread) uint32_t etMemContextS;
-extern uint32_t DAT_1438cce00;
-extern uint8_t DAT_1438cc980[];
-extern void* DAT_142d2ec18[];
-void __fastcall MemoryManager_UpdateInitState(void* mgr, uint32_t* state);
-void* __fastcall MemoryManager_Allocate(void* mgr, uint64_t size, uint32_t align, bool aligned);
-void __fastcall ActiveEffect_ctor(void* mem, void* a, void* b, void* c);
-void __fastcall DisguiseEffect_InitiateDetectionCheck(void* obj);
-}
-
-struct AutoTag_140c5b4f0 {
-    uint32_t prev;
-    AutoTag_140c5b4f0(uint32_t v) : prev(etMemContextS) { etMemContextS = v; }
-    ~AutoTag_140c5b4f0() { etMemContextS = prev; }
-};
-
-struct Effect_140c5b4f0 {
-    void* vtbl;
-    uint8_t pad08[0x90];
-    uint32_t f98;
-};
-
-// Allocates, constructs, and initializes an active effect instance under guarded TLS tag 0x5c.
-// src: PC_PDB_2019 0x140c5b4f0
-void* CreateEffect_140c5b4f0(void* a, void* b, void* c) {
-    AutoTag_140c5b4f0 guard(0x5c);
-    if (DAT_1438cce00 != 2) {
-        MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-    }
-    Effect_140c5b4f0* obj = reinterpret_cast<Effect_140c5b4f0*>(MemoryManager_Allocate(DAT_1438cc980, 0xa0, 0, false));
-    if (obj) {
-        ActiveEffect_ctor(obj, a, b, c);
-        obj->f98 = 0;
-        obj->vtbl = DAT_142d2ec18;
-    } else {
-        obj = 0;
-    }
-    DisguiseEffect_InitiateDetectionCheck(obj);
-    return obj;
-}
-}   // namespace f4m_140c5b4f0
-
 // @f4 0x140c5b6a0
 // DisguiseEffect::DetectionChecker::DetectionChecker   disguiseeffect.cpp:248
 namespace f4m_140c5b6b0 {
@@ -584,18 +538,3 @@ void* DisguiseEffect_DetectionChecker_scalar_deleting_destructor(void* apArg1, i
     return apArg1;
 }
 }   // namespace f4m_140c5be60
-
-// @f4 0x142a958e0
-// `anonymous namespace'::`dynamic initializer for 'disguiseRegistrar''   disguiseeffect.cpp:99
-namespace f4m_142a958f0 {
-extern unsigned char DAT_145a6a230[];
-
-void DisguiseEffect_Instantiate();
-void DisguiseEffect_CheckTarget();
-void ActiveEffectFactory_AutoAERegistrar_ctor(void*, uint32_t, void (*)(), int, void (*)());
-
-void init_disguiseRegistrar()
-{
-    ActiveEffectFactory_AutoAERegistrar_ctor(DAT_145a6a230, 44, DisguiseEffect_Instantiate, 0, DisguiseEffect_CheckTarget);
-}
-}   // namespace f4m_142a958f0

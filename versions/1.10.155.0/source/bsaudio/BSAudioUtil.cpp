@@ -1,7 +1,9 @@
+#include <ctype.h>
 #include <float.h>
 #include <math.h>
 #include <stdlib.h>
 #include <string.h>
+#include <time.h>
 #include "bsaudio/bsisoundoutputmodel.h"
 
 extern const float fDecibelsPerMillibelC;
@@ -58,12 +60,20 @@ float AmplitudeRatioToDecibels(float afVolume) {
     return -FLT_MAX;
 }
 
+}  // namespace BSAudioUtil
+
+namespace {
+
+const float SliderTranslationLogInvC = 1.0f / logf(10.0f);
+
+}  // namespace
+
+namespace BSAudioUtil {
+
 float AudioSliderToVolume(float aSliderValue) {
     return (powf(10.0f, aSliderValue) - 1.0f) * 0.11111111f;
 }
 
-float AudioVolumeToSlider(float aVolume) {
-    return logf(aVolume * 9.0f + 1.0f) * SliderTranslationLogInvC;
-}
+
 
 }  // namespace BSAudioUtil

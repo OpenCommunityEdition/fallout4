@@ -20,6 +20,12 @@ void NiFloatKey::RegisterSupportedFunctions(NiAnimationKey::KeyContent eContent,
     NiAnimationKey::ms_fillderived[eType + eContent * 3 * 2] = FillDerivedVals;
 }
 
+bool NiFloatKey::Equal(const NiAnimationKey &key0, const NiAnimationKey &key1) {
+    if (!NiAnimationKey::Equal(key0, key1))
+        return false;
+    return static_cast<const NiFloatKey &>(key0).m_fValue == static_cast<const NiFloatKey &>(key1).m_fValue;
+}
+
 void NiFloatKey::Interpolate(float, const NiAnimationKey *, const NiAnimationKey *, void *) {
 }
 

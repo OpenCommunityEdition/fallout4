@@ -8,7 +8,6 @@ class __declspec(dllexport) BSBloodSplatterShaderProperty;
 #include "bscore/bsrandom.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstsingleton.h"
-#include "bsgraphics/win32/bsgraphicsrenderer_win32.h"
 #include "bsmain/bsutilities.h"
 #include "bsshader/shaders/bsbloodsplattershader.h"
 #include "bsshader/shaders/bsbloodsplattershaderproperty.h"

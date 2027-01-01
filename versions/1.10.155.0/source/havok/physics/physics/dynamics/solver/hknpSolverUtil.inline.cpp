@@ -1,6 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hknpSolverUtil.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) hknpCsAbstractJacGrid;
+class __declspec(dllexport) hknpDeactivationManager;
 class __declspec(dllexport) hknpCsJacGridSchedulerInfo;
 
 #include "havok/common/base/container/array/hkarray.h"
@@ -15,17 +16,18 @@ class __declspec(dllexport) hknpCsJacGridSchedulerInfo;
 #include "havok/physics/physics/dynamics/simulation/deactivation/hknpdeactivationmanager.h"
 #include "havok/physics/physics/dynamics/simulation/spacesplitter/hknpspacesplitter.h"
 #include "havok/physics/physics/dynamics/solver/hknpconstraintsolver.h"
+#include "havok/physics/physics/dynamics/solver/hknpsolverutil.h"
 #include "havok/physics/physics/dynamics/world/grid/hknpgrid.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/types/geometry/intspaceutil/hkintspaceutil.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/physics/physics/dynamics/body/hknpbodyid.h"
 #include "havok/source/physics/physics/dynamics/constraint/hknpconstraint.h"
+#include "havok/source/physics/physics/dynamics/simulation/deactivation/hknpdeactivationmanager.h"
 #include "havok/source/physics/physics/dynamics/simulation/deactivation/hknpdeactivationstate.h"
 #include "havok/source/physics/physics/dynamics/solver/hknpconstraintsolver.h"
 #include "havok/source/physics/physics/dynamics/solver/hknpsolvervelocity.h"
 #include "havok/source/physics/physics/dynamics/world/grid/hknpgrid.h"
-#include "havok/physics/physics/dynamics/solver/hknpsolverutil.h"
 
 template <class Function, Function pFunction>
 struct Emit {

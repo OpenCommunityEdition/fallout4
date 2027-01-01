@@ -1,3 +1,4 @@
+#include "bscore/bsspinlock.h"
 #include "bsmain/bspointerhandle.h"
 #include "game/ai/actor.h"
 #include "game/ai/aitimer.h"
@@ -17,3 +18,9 @@ unsigned __int64 MakeKey(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > 
 }
 
 }  // namespace AttractionObjectLOSUtils
+
+namespace {
+
+BSSpinLock AttractMapLock;
+
+}  // namespace

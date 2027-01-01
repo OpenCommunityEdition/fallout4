@@ -20,24 +20,6 @@
 "?ImageSpaceEffect_dtor@f4m_1428c8290@@YAX_K@Z": "??1ImageSpaceEffect@@UEAA@XZ",
 "?SetupTechnique@BSImagespaceShader@f4m_1428c83d0@@QEAA_NI@Z": "?SetupTechnique@BSImagespaceShader@@UEAA_NI@Z"
 },
-"3": {
-"?BSBatchRenderer_EndPass@f4m_1428c8d90@@YAXXZ": "?EndPass@BSBatchRenderer@@SAXXZ",
-"?BSGraphics_RenderTargetManager_SetCSUnorderedAccessTarget@f4m_1428c8d90@@YAXPEAXIH@Z": "?SetCSUnorderedAccessTarget@RenderTargetManager@BSGraphics@@QEAAXIH@Z",
-"?BSGraphics_RenderTargetManager_SetCurrentRenderTarget@f4m_1428c8d90@@YAXPEAXHHH@Z": "?SetCurrentRenderTarget@RenderTargetManager@BSGraphics@@QEAAXHHW4SetRenderTargetMode@2@@Z",
-"?BSGraphics_Renderer_ClearColor@f4m_1428c8d90@@YAXPEAX@Z": "?ClearColor@Renderer@BSGraphics@@QEAAXXZ",
-"?BSGraphics_Renderer_RestorePreviousClearColor@f4m_1428c8d90@@YAXPEAX@Z": "?RestorePreviousClearColor@Renderer@BSGraphics@@QEAAXXZ",
-"?BSGraphics_Renderer_RunComputeShader@f4m_1428c8d90@@YAXPEAX0IIH@Z": "?RunComputeShader@Renderer@BSGraphics@@QEAAXPEAVComputeShader@2@III@Z",
-"?BSGraphics_Renderer_SetClearColor@f4m_1428c8d90@@YAXPEAXMMMM@Z": "?SetClearColor@Renderer@BSGraphics@@QEAAXMMMM@Z",
-"?BSGraphics_gRenderTargetManager@f4m_1428c8d90@@3DA": "?gRenderTargetManager@BSGraphics@@3VRenderTargetManager@1@A",
-"?BSGraphics_gRenderer@f4m_1428c8d90@@3DA": "?gRenderer@BSGraphics@@3VRenderer@1@A",
-"?BSImagespaceShader_DefaultParam@f4m_1428c8d90@@3URenderView@1@A": "?DefaultParam@BSImagespaceShader@@2VImageSpaceShaderParam@@A",
-"?BSImagespaceShader_Dispatch@f4m_1428c8d90@@YAXPEAURenderTargetSet@1@PEAURenderView@1@PEAXIPEAUPassHolder@1@@Z": "?Dispatch@BSImagespaceShader@@UEAAXPEAVImageSpaceEffectParam@@_NIPEAUEffectDesc@ImageSpaceEffect@@@Z",
-"?BSShader_pCurrentComputeShader@f4m_1428c8d90@@3PEAXEA": "?pCurrentComputeShader@BSShader@@1PEAVComputeShader@BSGraphics@@EA",
-"?DAT_142c48d60@f4m_1428c8d90@@3MB": "__real@3f800000",
-"?DAT_146541f91@f4m_1428c8d90@@3_NA": "?gState@BSGraphics@@3VState@1@A+0xa1",
-"?DAT_146733330@f4m_1428c8d90@@3PEAURenderView@1@EA": "?pCurrentParam@?A0x2f344928@@3PEAVImageSpaceShaderParam@@EA",
-"?ImageSpaceTexture_GetRenderTarget@f4m_1428c8d90@@YAHPEAX@Z": "?GetRenderTarget@ImageSpaceTexture@@QEBAHXZ"
-},
 "4": {
 "?BSGraphics_CheckCurrentThread@f4m_1428c8520@@YAXXZ": "?CheckCurrentThread@BSGraphics@@YAXXZ",
 "?BSGraphics_Context_GetConstantBuffer@f4m_1428c8520@@YAPEAUShaderBufferSlot@1@PEAURenderContext@1@PEBUShaderBufferLayout@1@H@Z": "?GetConstantBuffer@Context@BSGraphics@@QEAAAEAVConstantGroup@2@PEAVVertexShader@2@W4ConstantGroupLevel@2@@Z",
@@ -68,20 +50,12 @@
 "?SetupComputeShaderResources@BSImagespaceShader@f4m_1428c8980@@UEAAX_N@Z": "?SetupComputeShaderResources@BSImagespaceShader@@UEAAX_N@Z"
 },
 "6": {
-"??0BSImagespaceShader@f4m_1428c8150@@QEAA@PEBD@Z": "??0BSImagespaceShader@@QEAA@PEBD@Z",
-"??0BSShader@f4m_1428c8150@@QEAA@PEBD@Z": "??0BSShader@@QEAA@PEBD@Z",
-"??0ImageSpaceEffect@f4m_1428c8150@@QEAA@XZ": "??0ImageSpaceEffect@@QEAA@XZ",
-"??_7BSImagespaceShader@f4m_1428c8150@@6B@": "??_7BSImagespaceShader@@6B@",
-"??_7BSImagespaceShader@f4m_1428c8150@@6BBSReloadShaderI@1@@": "??_7BSImagespaceShader@@6BBSReloadShaderI@@@",
-"??_7BSImagespaceShader@f4m_1428c8150@@6BNiRefObject@1@@": "??_7BSImagespaceShader@@6BNiRefObject@@@",
 "?AddUninitialized@BSTArrayBase@@QEAAIAEAUIAllocatorFunctor@1@II@Z": "?AddUninitialized@BSTArrayBase@@QEAAIAEBUIAllocatorFunctor@1@II@Z",
 "?BSGraphics_gRenderTargetManager@f4m_1428c8b30@@3VRenderTargetManager@BSGraphics@1@A": "?gRenderTargetManager@BSGraphics@@3VRenderTargetManager@1@A",
 "?BSGraphics_gRenderer@f4m_1428c8b30@@3VRenderer@BSGraphics@1@A": "?gRenderer@BSGraphics@@3VRenderer@1@A",
 "?BSImagespaceShader_DefaultParam@f4m_1428c8b30@@3VImageSpaceShaderParam@1@A": "?DefaultParam@BSImagespaceShader@@2VImageSpaceShaderParam@@A",
 "?BSRenderPass_ctor@f4m_1428c8b30@@YAXPEAVBSRenderPass@1@PEAVBSShader@1@PEAVBSShaderProperty@1@PEAVBSGeometry@1@IEPEAPEAVBSLight@1@@Z": "??0BSRenderPass@@QEAA@PEAVBSShader@@PEAVBSShaderProperty@@PEAVBSGeometry@@IEPEAPEAVBSLight@@@Z",
 "?BSRenderPass_dtor@f4m_1428c8b30@@YAXPEAVBSRenderPass@1@@Z": "??1BSRenderPass@@QEAA@XZ",
-"?BSTArrayBase_ctor@f4m_1428c8150@@YAXPEAUBSTArrayBase@@@Z": "??0BSTArrayBase@@QEAA@XZ",
-"?BSTArrayHeapAllocator_ctor@f4m_1428c8150@@YAXPEAVBSTArrayHeapAllocator@@@Z": "??0BSTArrayHeapAllocator@@QEAA@XZ",
 "?DAT_142c48d60@f4m_1428c8b30@@3MB": "__real@3f800000",
 "?DAT_146541f91@f4m_1428c8b30@@3_NA": "?gState@BSGraphics@@3VState@1@A+0xa1",
 "?DAT_146733330@f4m_1428c8b30@@3PEAVImageSpaceShaderParam@1@EA": "?pCurrentParam@?A0x2f344928@@3PEAVImageSpaceShaderParam@@EA",
@@ -100,20 +74,6 @@
 },
 "7": {
 "??_EBSImagespaceShader@f4m_1428c900c@@UEAAPEAXI@Z": "??_EBSImagespaceShader@@UEAAPEAXI@Z",
-"??_EBSImagespaceShader@f4m_1428c900c@@WBBI@EAAPEAXI@Z": "??_EBSImagespaceShader@@WBBI@EAAPEAXI@Z",
-"?BSImagespaceShader_DefaultParam@f4m_142b4fc80@@3UGlobalObject@1@A": "?DefaultParam@BSImagespaceShader@@2VImageSpaceShaderParam@@A",
-"?BSImagespaceShader_DefaultParam@f4m_142c0b880@@3DA": "?DefaultParam@BSImagespaceShader@@2VImageSpaceShaderParam@@A",
-"?BSImagespaceShader_dtor@f4m_1428c9020@@YAXPEAXH@Z": "??1BSImagespaceShader@@UEAA@XZ",
-"?BSImagespaceShader_scalar_deleting_destructor@f4m_1428c9020@@YAPEAXPEAXH@Z": "??_EBSImagespaceShader@@UEAAPEAXI@Z",
-"?DAT_1438cc980@f4m_1428c9020@@3PAEA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@f4m_1428c9020@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?ImageSpaceShaderParam_ctor@f4m_142b4fc80@@YAXPEAUGlobalObject@1@@Z": "??0ImageSpaceShaderParam@@QEAA@XZ",
-"?ImageSpaceShaderParam_dtor@f4m_142c0b880@@YAXPEAX@Z": "??1ImageSpaceShaderParam@@UEAA@XZ",
-"?MemoryManager_Deallocate@f4m_1428c9020@@YAXPEAX0H@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
-"?MemoryManager_UpdateInitState@f4m_1428c9020@@YAXPEAX0@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?atexit_f@f4m_142b4fc80@@YAHP6AXXZ@Z": "atexit",
-"?destroy_DefaultParam@f4m_142b4fc80@@YAXXZ": "`dynamic atexit destructor for 'BSImagespaceShader::DefaultParam''",
-"?destroy_DefaultParam@f4m_142c0b880@@YAXXZ": "`dynamic atexit destructor for 'BSImagespaceShader::DefaultParam''",
-"?init_DefaultParam@f4m_142b4fc80@@YAHXZ": "`dynamic initializer for 'BSImagespaceShader::DefaultParam''"
+"??_EBSImagespaceShader@f4m_1428c900c@@WBBI@EAAPEAXI@Z": "??_EBSImagespaceShader@@WBBI@EAAPEAXI@Z"
 }
 }

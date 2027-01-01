@@ -8,6 +8,16 @@
 #include "gamebryo/corelibs/nimain/nistream.h"
 #include "gamebryo/corelibs/nisystem/nibinarystream.h"
 
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
+
+NiObject *NiIntegerExtraData::CreateClone(NiCloningProcess &kCloning) {
+    AutoMemContext memContext(MC_GB_EXTRADATA, true, __FILE__, __LINE__);
+    NiIntegerExtraData *pIntegerExtraData = new NiIntegerExtraData;
+    NiExtraData::CopyMembers(pIntegerExtraData, kCloning);
+    pIntegerExtraData->m_iValue = m_iValue;
+    return pIntegerExtraData;
+}
+
 void NiIntegerExtraData::CopyMembers(NiIntegerExtraData *pDest, NiCloningProcess &kCloning) {
     NiExtraData::CopyMembers(pDest, kCloning);
     int iValue = m_iValue;

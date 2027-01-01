@@ -25,13 +25,17 @@ namespace BSModelDB { namespace { extern __declspec(thread) bool bForceRelease; 
 
 namespace BSModelDB {
 
+const BSResource::ID NifExt(".nif");
 SettingT<INISettingCollection> bForbidNifErrorMarkers("bForbidNifErrorMarkers:General", false);
+BSFixedString ErrorObjectName("Meshes\\Marker_Error.NIF");
 
 NameContext::~NameContext() {}
 
 }  // namespace BSModelDB
 
 namespace BSModelDB { namespace {
+
+BSResource::ID NifID(".nif");
 
 OutputModelInfoFunctor::OutputModelInfoFunctor(NiBinaryStream *apStream, unsigned int auiMinReferences) : pStream(apStream),
                                                uiMinReferences(auiMinReferences) {}

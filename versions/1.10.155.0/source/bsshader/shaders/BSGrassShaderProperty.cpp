@@ -8,6 +8,7 @@
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/niobjectnet.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
+#include "gamebryo/corelibs/nimain/nitimecontroller.h"
 
 #undef BS_FILE
 #define BS_FILE "Shaders\\BSGrassShaderProperty.cpp"
@@ -49,10 +50,27 @@ void BSGrassShaderProperty::PostLinkObject(NiStream &kStream) {
     NiObjectNET::PostLinkObject(kStream);
 }
 
+BSGrassShaderProperty::BSGrassShaderProperty() {
+    AutoMemContext tempMemContext(MC_RENDER_PROPERTY, true, BS_FILE, 114);
+    SetMaterial(pMaterial, true);
+    pDepthRenderPass = 0;
+    fWavePeriod = 0.0f;
+    fPreviousTimer = 0.0f;
+}
+
 BSGrassShaderProperty::~BSGrassShaderProperty() {}
 
 int BSGrassShaderProperty::QShader() const {
     return 4;
+}
+
+NiObject *BSGrassShaderProperty::CreateClone(NiCloningProcess &arCloneData) {
+    AutoMemContext tempMemContext(MC_RENDER_PROPERTY, true, BS_FILE, 155);
+    BSGrassShaderProperty *pprop = new BSGrassShaderProperty;
+    BSLightingShaderProperty::CopyMembers(pprop, arCloneData);
+    pprop->TextureClampMode = TextureClampMode;
+    pprop->fWavePeriod = fWavePeriod;
+    return pprop;
 }
 
 void BSGrassShaderProperty::CopyMembers(BSGrassShaderProperty *pDest, NiCloningProcess &arCloneData) {

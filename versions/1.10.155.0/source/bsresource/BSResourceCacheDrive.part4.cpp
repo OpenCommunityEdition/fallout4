@@ -10,14 +10,6 @@
 #include "MemoryManager.h"
 #include "BSSpinLock.h"
 
-// @f4 0x141b886b0
-// BSResource::CacheDrive::VMessage   bsresourcecachedrive.cpp:986
-namespace f4m_141b886c0 {
-void BSResource_CacheDrive_VMessage(const char* apFormat, ...)
-{
-}
-}   // namespace f4m_141b886c0
-
 // @f4 0x141b888d0
 // BSResource::CacheDrive::Pause   bsresourcecachedrive.cpp:704
 namespace f4m_141b888e0 {
@@ -1225,33 +1217,6 @@ uint32_t BatchedHandlerList::ProcessAll(void* target, void* arg2, void* arg3, bo
 }
 }   // namespace f4m_141b8a400
 
-// @f4 0x141b8a490
-// BSResource::CacheDrive::DoTraversePrefix   bsresourcecachedrive.cpp:873
-namespace f4m_141b8a4a0 {
-struct Cls_141b8a4a0 {
-    uint8_t unk00[0x20];
-    void* items;
-    uint32_t count;
-};
-
-extern "C" uint32_t BSResource_CacheDrive_DoTraversePrefix(Cls_141b8a4a0* self, void* a, void* b)
-{
-    uint32_t count = self->count;
-    uint8_t* item = static_cast<uint8_t*>(self->items);
-    if (count != 0) {
-        do {
-            void** vtable = *reinterpret_cast<void***>(item);
-            typedef void (*Fn)(void*, void*, void*);
-            Fn fn = reinterpret_cast<Fn>(vtable[5]);
-            fn(item, a, b);
-            item += 0x20;
-            --count;
-        } while (count != 0);
-    }
-    return 0;
-}
-}   // namespace f4m_141b8a4a0
-
 // @f4 0x141b8a500
 // BSResource::CacheDrive::DoGetInfo   bsresourcecachedrive.cpp:896
 namespace f4m_141b8a510 {
@@ -1293,65 +1258,6 @@ int BSResource_CacheDrive_DoGetInfo(Queue* self, void* arg2, void* arg3, void* a
     return keepGoing;
 }
 }   // namespace f4m_141b8a510
-
-// @f4 0x141b8a580
-// BSResource::CacheDrive::DoGetInfo   bsresourcecachedrive.cpp:919
-namespace f4m_141b8a590 {
-// BSResource::CacheDrive, virtual function slot 6.  src: RTTI (owner description).
-// Walks the drive's record array and invokes the per-record virtual predicate
-// (vtable +0x38).  The first record that rejects the query is written to *out,
-// and the walk stops; the return value reports whether every record accepted.
-
-struct CacheRecord;
-
-struct CacheRecordVTable {
-    void* fn00;
-    void* fn08;
-    void* fn10;
-    void* fn18;
-    void* fn20;
-    void* fn28;
-    void* fn30;
-    int (*accepts)(CacheRecord* self, void* query, void* context, uint32_t zero);
-};
-
-struct CacheRecord {
-    CacheRecordVTable* vtable;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-};
-
-struct CacheDrive {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    CacheRecord* records;
-    uint32_t count;
-};
-
-int BSResource_CacheDrive_DoGetInfo_2(CacheDrive* drive, void* query, void* context, CacheRecord** out)
-{
-    int allAccepted = 1;
-    uint32_t remaining = drive->count;
-    CacheRecord* record = drive->records;
-
-    if (remaining != 0) {
-        do {
-            --remaining;
-            if (!allAccepted)
-                break;
-            allAccepted = record->vtable->accepts(record, query, context, 0);
-            if (!allAccepted)
-                *out = record;
-            ++record;
-        } while (remaining != 0);
-    }
-
-    return allAccepted;
-}
-}   // namespace f4m_141b8a590
 
 // @f4 0x141b8a600
 // BSResource::CacheDrive::DoDelete   bsresourcecachedrive.cpp:942
@@ -2632,44 +2538,6 @@ extern "C" Cls_141b8b580* BSResource_PauseBlockMutex_ctor(Cls_141b8b580* self)
 }
 }   // namespace f4m_141b8b580
 
-// @f4 0x141b8b750
-// BSTEventSource<BSResource::CacheEvent>::~BSTEventSource<BSResource::CacheEvent>
-namespace f4m_141b8b760 {
-void BSTArrayBase_dtor(BSTArrayBase* base) throw();
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator) throw();
-
-// A BSTArray<T, BSTArrayHeapAllocator> as its destructor sees it.  src: reasoned name (BSTArray layout from BSTArray.h)
-struct HeapArray {
-    ~HeapArray() throw()
-    {
-        if (allocator.data) {
-            allocator.Deallocate();
-            base.size = 0;
-        }
-        BSTArrayBase_dtor(&base);
-        BSTArrayHeapAllocator_dtor(&allocator);
-    }
-
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// A static object holding three heap arrays; its exit-time destructor calls this.  src: reasoned name
-struct HeapArrayTriple {
-    ~HeapArrayTriple();
-
-    void* owner;
-    HeapArray first;
-    HeapArray second;
-    HeapArray third;
-};
-
-// src: reasoned name (destroys the three arrays in reverse order)
-HeapArrayTriple::~HeapArrayTriple()
-{
-}
-}   // namespace f4m_141b8b760
-
 // @f4 0x141b8b8d0
 // BSResource::CacheDrive::CacheContext::~CacheContext   bsresourcecachedrive.cpp:446
 namespace f4m_141b8b8e0 {
@@ -2756,49 +2624,6 @@ extern "C" void BSResource_CleanFilesFunctor_op_call(Holder* holder, void* argum
     }
 }
 }   // namespace f4m_141b8bba0
-
-// @f4 0x141b8bf00
-// BSResource::CacheDrive::ValidateContext::AllocatePartition   bsresourcecachedrive.cpp:62
-namespace f4m_141b8bf10 {
-namespace BSResource {
-	class LooseFileLocation;
-	class CacheDrive;
-
-	class CacheDrive {
-	public:
-		struct ValidateContext {
-			unsigned __int64 uiPartitionFreeSpace[2];
-			LooseFileLocation* pPartitionsA[2];
-			CacheDrive& rCacheDrive;
-			unsigned __int64 uiTotalSize;
-			unsigned __int64 uiInitialTargetPriority;
-			bool bFullyCached;
-			unsigned int uiNumPartitions;
-
-			LooseFileLocation* AllocatePartition(unsigned __int64 auiSize);
-		};
-	};
-
-	// src: PC_PDB_2019 0x141b8bf10
-	LooseFileLocation* CacheDrive::ValidateContext::AllocatePartition(unsigned __int64 auiSize)
-	{
-		unsigned __int64 uiBestSize = (unsigned __int64)-1;
-		unsigned __int64 uiBestIndex = (unsigned __int64)-1;
-		LooseFileLocation* pResult = 0;
-		for (unsigned int i = 0; i < uiNumPartitions; ++i) {
-			if (uiPartitionFreeSpace[i] >= auiSize && uiPartitionFreeSpace[i] < uiBestSize) {
-				uiBestSize = uiPartitionFreeSpace[i];
-				uiBestIndex = i;
-			}
-		}
-		if (uiBestIndex != (unsigned __int64)-1) {
-			uiPartitionFreeSpace[uiBestIndex] -= auiSize;
-			pResult = pPartitionsA[uiBestIndex];
-		}
-		return pResult;
-	}
-}
-}   // namespace f4m_141b8bf10
 
 // @f4 0x141b8bfe0
 // BSResource::CacheDrive::Impl::Begin   bsresourcecachedrive.cpp:542
@@ -3494,92 +3319,3 @@ int StreamCursor::Read(uint64_t* size)
     return result;
 }
 }   // namespace f4m_141b8cd50
-
-// @f4 0x142aee5a0
-// BSResource::`dynamic initializer for 'AllocNameC''   bsresourcecachedrive.cpp:29
-namespace f4m_142aee5b0 {
-class BSFixedString;
-
-extern BSFixedString AllocNameC_f;
-extern BSFixedString* BSFixedString_ctor_2(BSFixedString* string, const char* text);
-extern int atexit_f(void (*callback)());
-extern void BSResource_destroy_AllocNameC();
-
-// src: The initializer's string literal supplies the name.
-void InitializeCacheBufferFixedString()
-{
-    BSFixedString_ctor_2(&AllocNameC_f, "CacheBuffer");
-    atexit_f(BSResource_destroy_AllocNameC);
-}
-}   // namespace f4m_142aee5b0
-
-// @f4 0x142aee5d0
-// BSResource::`dynamic initializer for 'CacheEventSource''   bsresourcecachedrive.cpp:31
-namespace f4m_142aee5e0 {
-class BSTArrayHeapAllocator_FUN_141b10fd0 : public BSTArrayHeapAllocator
-{
-public:
-    BSTArrayHeapAllocator_FUN_141b10fd0() throw();
-};
-
-struct BSTArrayBase_FUN_141b10d00 : public BSTArrayBase
-{
-    BSTArrayBase_FUN_141b10d00() throw();
-};
-
-struct ArrayPair_142aee5e0
-{
-    BSTArrayHeapAllocator_FUN_141b10fd0 allocator;
-    BSTArrayBase_FUN_141b10d00 base;
-};
-
-struct Container_142aee5e0
-{
-    union {
-        volatile uint64_t word;
-        BSSpinLock lock;        // 0x00
-    };
-    ArrayPair_142aee5e0 a;      // 0x08
-    ArrayPair_142aee5e0 b;      // 0x20
-    ArrayPair_142aee5e0 c;      // 0x38
-    bool flag;                  // 0x50
-};
-
-extern Container_142aee5e0 BSResource_CacheEventSource;
-void BSResource_destroy_CacheEventSource();
-int atexit_f(void (*function)());
-
-void BSResource_init_CacheEventSource()
-{
-    Container_142aee5e0* p = &BSResource_CacheEventSource;
-    p->lock.lockCount = 0;
-    (void)p->word;
-    new (&p->a) ArrayPair_142aee5e0();
-    new (&p->b) ArrayPair_142aee5e0();
-    new (&p->c) ArrayPair_142aee5e0();
-    p->flag = false;
-    atexit_f(BSResource_destroy_CacheEventSource);
-}
-}   // namespace f4m_142aee5e0
-
-// @f4 0x142bfdf50
-// BSResource::`dynamic atexit destructor for 'AllocNameC''
-namespace f4m_142bfdf60 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char AllocNameC_f;
-void BSFixedString_dtor(void *object);
-
-void BSResource_destroy_AllocNameC() { BSFixedString_dtor(&AllocNameC_f); }
-}   // namespace f4m_142bfdf60
-
-// @f4 0x142bfdf60
-// BSResource::`dynamic atexit destructor for 'CacheEventSource''
-namespace f4m_142bfdf70 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char BSResource_CacheEventSource;
-void BSTEventSource_dtor(void *object);
-
-void BSResource_destroy_CacheEventSource() { BSTEventSource_dtor(&BSResource_CacheEventSource); }
-}   // namespace f4m_142bfdf70

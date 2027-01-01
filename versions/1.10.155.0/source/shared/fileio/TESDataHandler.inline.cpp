@@ -20,7 +20,6 @@ class __declspec(dllexport) BGSSaveLoadScrapBuffer;
 class __declspec(dllexport) Main;
 class __declspec(dllexport) BGSStoryManagerBranchNode;
 class __declspec(dllexport) TESFile;
-class __declspec(dllexport) TESActorBaseData;
 class __declspec(dllexport) BGSAddonNode;
 class __declspec(dllexport) BGSBodyPart;
 class __declspec(dllexport) TESObjectLIGH;
@@ -198,6 +197,7 @@ class __declspec(dllexport) NiBinaryStream;
 #include "shared/tesforms/world/tesobjectrefr.h"
 #include "shared/tesforms/world/tesworldspace.h"
 #ifdef BETAVERSION
+#include <new>
 #include "bscore/bscoreutils.h"
 #include "bsmain/bsmaterialobject.h"
 #include "bssystem/filefinder.h"
@@ -673,11 +673,13 @@ template bool BSTScatterTableBase<BSTScatterTableTraits<unsigned int, TESForm *,
 template bool BSTScatterTableBase<BSTScatterTableTraits<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, char const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, char const *, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAtImpl(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> const &, char const *&) const;
 template struct Emit<bool (TESDataHandler::*)(), &TESDataHandler::GetClearingData>;
 template unsigned int NiTArray<TESObjectCELL *, NiTMallocInterface<TESObjectCELL *>>::GetEffectiveSize() const;
+template struct Emit<bool (TESActorBaseData::*)(int) const, &TESActorBaseData::GetFlagBit>;
 template void * NiTListBase<DFALL<NiTListItem<TESForm *>>, TESForm *>::GetHeadPos() const;
 template char *const & BSSimpleList<char *>::GetItem() const;
 template TESFile *const & BSSimpleList<TESFile *>::GetItem() const;
 template unsigned int & BSTArray<unsigned int, BSTArrayHeapAllocator>::GetLast();
 template struct Emit<bool (BGSSaveLoadGame::*)() const, &BGSSaveLoadGame::GetLoadingMovedRefs>;
+template struct Emit<bool (TESActorBaseData::*)() const, &TESActorBaseData::GetMatchesPCLevel>;
 template BSTScatterTableEntry<unsigned int, bool, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, bool, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, bool, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetNewEntry(BSTScatterTableEntry<unsigned int, bool, ::BSTScatterTableDefaultKVStorage> *);
 template BSTScatterTableEntry<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, char const *, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, char const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, char const *, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetNewEntry(BSTScatterTableEntry<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, char const *, ::BSTScatterTableDefaultKVStorage> *);
 template BSTScatterTableEntry<BSFixedString, TESForm *, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, TESForm *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, TESForm *, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetNewEntry(BSTScatterTableEntry<BSFixedString, TESForm *, ::BSTScatterTableDefaultKVStorage> *);
@@ -685,6 +687,7 @@ template BSTScatterTableEntry<BSFixedString, BSTSmartPointer<BSResource::Stream,
 template BSSimpleList<char *> * BSSimpleList<char *>::GetNext() const;
 template BSSimpleList<TESFile *> * BSSimpleList<TESFile *>::GetNext() const;
 template TESForm *const & NiTPointerListBase<DFALL<NiTListItem<TESForm *>>, TESForm *>::GetNext(void *&) const;
+template struct Emit<bool (TESActorBaseData::*)(), &TESActorBaseData::GetNotEffectStealthMeter>;
 template BSTScatterTableEntry<unsigned int, TESForm *, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, TESForm *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, TESForm *, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetOccupied(BSTScatterTableEntry<unsigned int, TESForm *, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<unsigned int, TESForm *, ::BSTScatterTableDefaultKVStorage> const *);
 template BSTScatterTableEntry<BSFixedString, BSTSmartPointer<BSResource::Stream, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, BSTSmartPointer<BSResource::Stream, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BSTSmartPointer<BSResource::Stream, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetOccupied(BSTScatterTableEntry<BSFixedString, BSTSmartPointer<BSResource::Stream, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<BSFixedString, BSTSmartPointer<BSResource::Stream, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage> const *);
 template BGSInventoryItem::Stack * BSTSmartPointer<BGSInventoryItem::Stack, ::BSTSmartPointerIntrusiveRefCount>::GetPtr() const;
@@ -911,11 +914,16 @@ template BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, BSTSmartPointe
 template BSTScatterTableBase<BSTScatterTableTraits<unsigned int, TESForm *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, TESForm *, ::BSTScatterTableDefaultKVStorage>>, 8>>::Iterator::Iterator(BSTScatterTableEntry<unsigned int, TESForm *, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<unsigned int, TESForm *, ::BSTScatterTableDefaultKVStorage> const *, unsigned int);
 template BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, BSTSmartPointer<BSResource::Stream, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BSTSmartPointer<BSResource::Stream, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage>>, 8>>::Iterator::Iterator(BSTScatterTableEntry<BSFixedString, BSTSmartPointer<BSResource::Stream, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<BSFixedString, BSTSmartPointer<BSResource::Stream, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage> const *, unsigned int);
 template struct Emit<int (*)(char *, unsigned __int64, const char *, const char *, const char *, const char *), &BSmakepath>;
-template struct Emit<bool (TESActorBaseData::*)(int) const, &TESActorBaseData::GetFlagBit>;
-template struct Emit<bool (TESActorBaseData::*)() const, &TESActorBaseData::GetMatchesPCLevel>;
-template struct Emit<bool (TESActorBaseData::*)(), &TESActorBaseData::GetNotEffectStealthMeter>;
 template ConsoleLog & BSTSingletonSDM<ConsoleLog, ::BSTSingletonSDMOpStaticBuffer>::QInstance();
 template ConsoleLog & BSTSingletonSDMBase<BSTSDMTraits<ConsoleLog, BSTSingletonSDMOpStaticBuffer<ConsoleLog>>>::QInstance();
 template ConsoleLog *& BSTSingletonSDMBase<BSTSDMTraits<ConsoleLog, BSTSingletonSDMOpStaticBuffer<ConsoleLog>>>::QInstancePtr();
 template struct Emit<void (TESDataHandler::*)(bool), &TESDataHandler::SetCheckingModels>;
 #endif
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+#ifdef BETAVERSION
+void EmitCall1(void *p, const TESForm * a0) { ::new (p) TESForm::AutoWarningScope(a0); }
+void EmitCall2(TESForm::AutoWarningScope *p) { p->TESForm::AutoWarningScope::~AutoWarningScope(); }
+#endif
+#pragma inline_depth()

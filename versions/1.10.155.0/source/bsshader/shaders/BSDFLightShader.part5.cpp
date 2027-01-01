@@ -848,28 +848,3 @@ void BSDFLightShader::BSDFLightShader_RestoreGeometry()
     }
 }
 }   // namespace f4m_1428c4290
-
-// @f4 0x1428c43b0
-// BSDFLightShader::GetTechniqueName   bsdflightshader.cpp:1163
-namespace f4m_1428c43c0 {
-extern const char DAT_14309c960[];
-extern const char DAT_14309c96c[];
-extern const char DAT_14309c970[];
-
-int FormatTextBuffer(char* output, size_t size, const char* format, ...);
-
-struct BSDFLightShader {
-    void BSDFLightShader_GetTechniqueName(uint32_t flags, char* output, uint32_t size) const;
-};
-
-void BSDFLightShader::BSDFLightShader_GetTechniqueName(uint32_t flags, char* output, uint32_t size) const
-{
-    FormatTextBuffer(output, size, DAT_14309c960);
-    if (flags & 1) {
-        strcat_s(output, size, DAT_14309c96c);
-    }
-    if (flags & 4) {
-        strcat_s(output, size, DAT_14309c970);
-    }
-}
-}   // namespace f4m_1428c43c0

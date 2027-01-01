@@ -3,6 +3,7 @@
 namespace NVFlex { struct __declspec(dllexport) Triangle; }
 struct __declspec(dllexport) hkGeometry;
 struct __declspec(dllexport) hkStridedVertices;
+struct __declspec(dllexport) hknpShapeCollector;
 struct __declspec(dllexport) hknpShapeCollectorWithInplaceTriangle;
 class __declspec(dllexport) NiPoint3;
 class __declspec(dllexport) hkSimdFloat32;
@@ -14,7 +15,9 @@ class __declspec(dllexport) bhkNPCollisionObjectBase;
 class __declspec(dllexport) bhkNPCollisionObject;
 class __declspec(dllexport) hkVector4f;
 class __declspec(dllexport) hkIntVector;
+class __declspec(dllexport) hknpTriangleShape;
 class __declspec(dllexport) hkcdVertex;
+class __declspec(dllexport) hknpInplaceTriangleShape;
 class __declspec(dllexport) hknpBSWorld;
 class __declspec(dllexport) hkAabb;
 class __declspec(dllexport) hknpBody;
@@ -71,6 +74,7 @@ class __declspec(dllexport) hknpShape;
 #include "havok/source/geometry/internal/types/hkcdvertex.h"
 #include "havok/source/physics/physics/collide/query/hknpcollisionquery.h"
 #include "havok/source/physics/physics/collide/shape/composite/compound/hknpshapeinstance.h"
+#include "havok/source/physics/physics/collide/shape/convex/triangle/hknptriangleshape.h"
 #include "havok/source/physics/physics/collide/shape/hknpshape.h"
 #include "havok/source/physics/physics/collide/shape/hknpshapecollector.h"
 #include "havok/source/physics/physics/dynamics/body/hknpbody.h"
@@ -206,6 +210,7 @@ template BSTScatterTableEntry<NiPoint3, unsigned int, ::BSTScatterTableDefaultKV
 template bool BSTScatterTableBase<BSTScatterTableTraits<NiPoint3, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NiPoint3>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiPoint3, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAtImpl(NiPoint3 const &, unsigned int &) const;
 template BSTScatterTableEntry<NiPoint3, unsigned int, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<NiPoint3, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NiPoint3>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiPoint3, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetNewEntry(BSTScatterTableEntry<NiPoint3, unsigned int, ::BSTScatterTableDefaultKVStorage> *);
 template struct Emit<NiQuaternion & (*)(NiQuaternion &, const hkQuaternionf &), &HK2NI>;
+template struct Emit<NiPoint3 & (*)(NiPoint3 &, const hkVector4f &), &HK2NINS>;
 template unsigned int BSTScatterTableDefaultHashPolicy<NiPoint3>::Hash(NiPoint3 const &) const;
 template BSTScatterTableEntry<NiPoint3, unsigned int, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<NiPoint3, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NiPoint3>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiPoint3, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::HashToEntry(BSTScatterTableEntry<NiPoint3, unsigned int, ::BSTScatterTableDefaultKVStorage> *, unsigned int);
 template BSTScatterTableEntry<NiPoint3, unsigned int, ::BSTScatterTableDefaultKVStorage> const * BSTScatterTableKernel<BSTScatterTableTraits<NiPoint3, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NiPoint3>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiPoint3, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::HashToEntry(BSTScatterTableEntry<NiPoint3, unsigned int, ::BSTScatterTableDefaultKVStorage> const *, unsigned int) const;

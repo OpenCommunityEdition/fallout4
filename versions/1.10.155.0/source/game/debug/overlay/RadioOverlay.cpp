@@ -40,12 +40,6 @@ typedef BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREF
 
 namespace {
 
-TabLite::~TabLite() {}
-
-void TabLite::NextPrev(bool aNext) {}
-
-void TabLite::HandleButton(unsigned int aButtonVal) {}
-
 const char *MenuItemNamesC[RadioOverlay::MI_COUNT] = {"Transmitters", "Receivers", "PgUp", "PgDn"};
 
 TabGroupLite::TabGroupLite() : CurrTab(UINT_MAX) {

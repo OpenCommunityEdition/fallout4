@@ -2053,44 +2053,6 @@ void _142501660_Arr::Clear() {
 }
 }   // namespace f4m_142501660
 
-// @f4 0x142501850
-// MovementMessageNewPath::~MovementMessageNewPath   movementmessagenewpath.h:73
-namespace f4m_142501860 {
-extern "C" void BSPathingSolution_dtor(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" void MovementMessagePathEvent_dtor(void* self);
-extern "C" void* DAT_1430300a8;
-extern "C" uint32_t DAT_1438cce00;
-extern "C" void* DAT_1438cc980;
-
-struct RefCounted_142501860 {
-    volatile long refCount;
-};
-
-struct Cls_142501860 {
-    void* vtable;
-    uint8_t unk08[0x10];
-    RefCounted_142501860* unk18;
-};
-
-extern "C" void MovementMessageNewPath_dtor(Cls_142501860* self)
-{
-    RefCounted_142501860* rbx = self->unk18;
-    self->vtable = &DAT_1430300a8;
-    if (rbx != nullptr) {
-        if (_InterlockedDecrement(&rbx->refCount) == 0) {
-            BSPathingSolution_dtor(rbx);
-            if (DAT_1438cce00 != 2U) {
-                MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-            }
-            MemoryManager_Deallocate(&DAT_1438cc980, rbx, false);
-        }
-    }
-    MovementMessagePathEvent_dtor(self);
-}
-}   // namespace f4m_142501860
-
 // @f4 0x1425019e0
 // AutoRegisterMovementArbiterCreator<MovementPathManagerArbiter>::`scalar deleting destructor'
 namespace f4m_1425019f0 {
@@ -2125,30 +2087,6 @@ void* IBSTCreator<MovementArbiter>::AutoRegisterMovementArbiterCreator_scalar_de
 	return this;
 }
 }   // namespace f4m_1425019f0
-
-// @f4 0x142501c40
-// MovementMessageNewPath::`scalar deleting destructor'
-namespace f4m_142501c50 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void MovementMessageNewPath_dtor(void*, int);
-
-void* MovementMessageNewPath_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    MovementMessageNewPath_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_142501c50
 
 // @f4 0x142501de0
 // MovementPathManagerArbiter::`scalar deleting destructor'
@@ -2233,92 +2171,6 @@ bool ScrapArray_142502220::BSTArray_InitialSetup(uint32_t minCount, uint32_t cou
     return ok;
 }
 }   // namespace f4m_142502220
-
-// @f4 0x142b3a810
-// `dynamic initializer for 'IMovementPathManagerAgent::StageString''   movementpathmanagerarbiter.cpp:123
-namespace f4m_142b3a820 {
-class BSFixedString;
-
-extern BSFixedString IMovementPathManagerAgent_StageString;
-extern void BSFixedString_ctor(BSFixedString* value, const char* text);
-extern void destroy_StageString();
-extern int atexit_f(void (*cleanup)());
-
-void init_StageString()
-{
-    BSFixedString_ctor(&IMovementPathManagerAgent_StageString, "Path Manager Stage");
-    atexit_f(destroy_StageString);
-}
-}   // namespace f4m_142b3a820
-
-// @f4 0x142b3a840
-// `dynamic initializer for 'IMovementQueryPathingState::TypeString''   movementpathmanagerarbiter.cpp:122
-namespace f4m_142b3a850 {
-class BSFixedString;
-
-extern BSFixedString IMovementQueryPathingState_TypeString;
-extern BSFixedString* BSFixedString_ctor(BSFixedString* string, const char* text);
-extern int atexit_f(void (*callback)());
-extern void destroy_TypeString();
-
-// src: The initializer's string literal supplies the name.
-void InitializeIMovementQueryPathingStateFixedString()
-{
-    BSFixedString_ctor(&IMovementQueryPathingState_TypeString, "IMovementQueryPathingState");
-    atexit_f(destroy_TypeString);
-}
-}   // namespace f4m_142b3a850
-
-// @f4 0x142b3a870
-// `dynamic initializer for 'IMovementSetGoal::TypeString''   movementpathmanagerarbiter.cpp:121
-namespace f4m_142b3a880 {
-class BSFixedString;
-
-extern BSFixedString IMovementSetGoal_TypeString;
-extern BSFixedString* BSFixedString_ctor(BSFixedString* string, const char* text);
-extern int atexit_f(void (*callback)());
-extern void destroy_TypeString_2();
-
-// src: The initializer's string literal supplies the name.
-void InitializeIMovementSetGoalFixedString()
-{
-    BSFixedString_ctor(&IMovementSetGoal_TypeString, "IMovementSetGoal");
-    atexit_f(destroy_TypeString_2);
-}
-}   // namespace f4m_142b3a880
-
-// @f4 0x142c02730
-// `dynamic atexit destructor for 'IMovementPathManagerAgent::StageString''
-namespace f4m_142c02740 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char IMovementPathManagerAgent_StageString;
-void BSFixedString_dtor(void *object);
-
-void destroy_StageString() { BSFixedString_dtor(&IMovementPathManagerAgent_StageString); }
-}   // namespace f4m_142c02740
-
-// @f4 0x142c02740
-// `dynamic atexit destructor for 'IMovementQueryPathingState::TypeString''
-namespace f4m_142c02750 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char IMovementQueryPathingState_TypeString;
-void BSFixedString_dtor(void *object);
-
-void destroy_TypeString() { BSFixedString_dtor(&IMovementQueryPathingState_TypeString); }
-}   // namespace f4m_142c02750
-
-// @f4 0x142c02750
-// `dynamic atexit destructor for 'IMovementSetGoal::TypeString''
-namespace f4m_142c02760 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char IMovementSetGoal_TypeString;
-void BSFixedString_dtor(void *object);
-
-void destroy_TypeString_2() { BSFixedString_dtor(&IMovementSetGoal_TypeString); }
-}   // namespace f4m_142c02760
 
 // @f4 0x142c02760
 // `anonymous namespace'::`dynamic atexit destructor for 'autoRegisterPathManagerArbiter''

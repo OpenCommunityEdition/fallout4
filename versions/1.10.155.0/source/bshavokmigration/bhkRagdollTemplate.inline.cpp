@@ -4,6 +4,7 @@
 class __declspec(dllexport) bhkConstraint;
 class __declspec(dllexport) bhkRagdollTemplateData;
 class __declspec(dllexport) bhkRagdollTemplate;
+class __declspec(dllexport) bhkRigidBody;
 #endif
 
 #ifdef BETAVERSION

@@ -2542,28 +2542,6 @@ int Text_Paragraph_FreeText(Object2* apArg1)
 }
 }   // namespace f4m_14227a890
 
-// @f4 0x14227aa10
-// Scaleform::Render::Text::StyledText::GetHtml   text_styledtext.cpp:1482
-namespace f4m_14227aa20 {
-extern uint64_t Scaleform_Memory_pGlobalHeap;
-extern void Scaleform_String_ctor(uint64_t, uint64_t);
-extern void Scaleform_StringBuffer_ctor(uint64_t, uint64_t);
-extern void Scaleform_StringBuffer_dtor(uint64_t);
-extern uint64_t Text_StyledText_GetHtml(uint64_t, uint64_t);
-
-uint64_t Text_StyledText_GetHtml_2(uint64_t argument1,uint64_t argument2)
-{
-  uint64_t value1;
-  uint8_t buffer38 [48];
-
-  Scaleform_StringBuffer_ctor((uint64_t)(buffer38), (uint64_t)(Scaleform_Memory_pGlobalHeap));
-  value1 = Text_StyledText_GetHtml((uint64_t)(argument1), (uint64_t)(buffer38));
-  Scaleform_String_ctor((uint64_t)(argument2), (uint64_t)(value1));
-  Scaleform_StringBuffer_dtor((uint64_t)(buffer38));
-  return argument2;
-}
-}   // namespace f4m_14227aa20
-
 // @f4 0x14227aa70
 // Scaleform::Render::Text::StyledText::GetHtml   text_styledtext.cpp:1488
 namespace f4m_14227aa80 {
@@ -4838,4 +4816,3 @@ namespace Scaleform
 	}
 }
 }   // namespace f4m_142280be0
-

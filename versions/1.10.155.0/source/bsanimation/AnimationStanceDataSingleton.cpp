@@ -7,6 +7,12 @@
 extern BSFixedString AnimationStanceDBDataNameSC;
 extern const char AnimationStanceDataRelativePathSC[40];
 
+namespace {
+
+BSFixedString AnimationStanceDBDataNameSC("AnimationStanceDBData");
+
+}  // namespace
+
 AnimationStanceDataHelperSingleton::~AnimationStanceDataHelperSingleton() {}
 
 AnimationStanceDataSingletonDBData::~AnimationStanceDataSingletonDBData() {
@@ -14,15 +20,11 @@ AnimationStanceDataSingletonDBData::~AnimationStanceDataSingletonDBData() {
         AnimationStanceDataHelperSingleton::QInstance().RemoveStanceDataForSubgraph(IdentifierForData);
 }
 
-const BSFixedString &AnimationStanceDataSingletonDBData::GetDBDataTypeImpl() const {
-    return AnimationStanceDBDataNameSC;
-}
+
 
 namespace AnimationStanceDataSingleton {
 
-const BSFixedString &GetStanceDataTypeName() {
-    return AnimationStanceDBDataNameSC;
-}
+
 
 const char *GetAnimationStanceDataRelativePath() {
     return AnimationStanceDataRelativePathSC;

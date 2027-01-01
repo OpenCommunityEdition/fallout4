@@ -1,6 +1,10 @@
 #include "bscore/bstarray.h"
 #include "bsplatform/bsbnetaccountinfo.h"
 
+BSPlatform::BSBNetAccountInfo::BSBNetAccountInfo() : sEmailAddress(""), sUsername(""), bNewsOptIn(false), bCoppaCompliant(false),
+    AcceptedLegalDocuments(10) {
+}
+
 namespace BSPlatform {
 
 void BSBNetAccountInfo::AcceptLegalDocument(int aiDocumentId) {

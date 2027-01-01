@@ -1,10 +1,8 @@
 {
 "3": {
-"?Alloc@LinearHeap@Render@Scaleform@f4m_1424770c0@@QEAAPEAX_K@Z": "?Alloc@LinearHeap@Render@Scaleform@@QEAAPEAX_K@Z",
 "?DAT_142eeade0@f4m_1424765f0@@3PAEA": "??_7TessBase@Render@Scaleform@@6B@",
 "?DAT_14302b4c0@f4m_1424764d0@@3PAEA": "??_7GlyphFitter@Render@Scaleform@@6B@",
 "?LineTo@GlyphFitter@Render@Scaleform@f4m_1424769d0@@QEAAXMM@Z": "?LineTo@GlyphFitter@Render@Scaleform@@QEAAXMM@Z",
-"?Render_ArrayPaged_allocPage@?$ArrayPaged@UVertexType@Render@Scaleform@f4m_1424770c0@@$03$0BA@@Render@Scaleform@f4m_1424770c0@@QEAAX_K@Z": "?allocPage@?$ArrayPaged@UVertexType@GlyphFitter@Render@Scaleform@@$03$0BA@@Render@Scaleform@@AEAAX_K@Z",
 "?Render_ArrayPaged_allocPage@Render@Scaleform@f4m_1424769d0@@YAXPEAX_K@Z": "?allocPage@?$ArrayPaged@UVertexType@GlyphFitter@Render@Scaleform@@$03$0BA@@Render@Scaleform@@AEAAX_K@Z",
 "?Render_GlyphFitter_Clear@f4m_142476690@@YAXPEAUOwner_142476690@1@@Z": "?Clear@GlyphFitter@Render@Scaleform@@UEAAXXZ",
 "?Render_GlyphFitter_ClosePath@Sizer@f4m_142476770@@QEAAXXZ": "?ClosePath@GlyphFitter@Render@Scaleform@@UEAAXXZ",
@@ -17,10 +15,7 @@
 "?Render_LinearHeap_ClearAndRelease@f4m_142476690@@YAXPEAUBlock_142476690@1@@Z": "?ClearAndRelease@LinearHeap@Render@Scaleform@@QEAAXXZ",
 "?ReserveSlot_142476dd0@f4m_142476ab0@@YAPEAXPEAUHashTbl_142476dd0@1@_K@Z": "?allocPage@?$ArrayPaged@UContourType@GlyphFitter@Render@Scaleform@@$01$03@Render@Scaleform@@AEAAX_K@Z",
 "?ReserveSlot_142476e70@f4m_142476ab0@@YAPEAXPEAUHashTbl_142476e70@1@_K@Z": "?allocPage@?$ArrayPaged@UVertexType@GlyphFitter@Render@Scaleform@@$03$0BA@@Render@Scaleform@@AEAAX_K@Z",
-"?Resize@?$ArrayUnsafe@E@Render@Scaleform@f4m_1424775c0@@QEAAX_K@Z": "?Resize@?$ArrayUnsafe@E@Render@Scaleform@@QEAAX_K@Z",
 "?computeBounds@GlyphFitter@Render@Scaleform@f4m_142476f10@@QEAAXXZ": "?computeBounds@GlyphFitter@Render@Scaleform@@AEAAXXZ",
-"?computeLerpRamp@GlyphFitter@Render@Scaleform@f4m_1424770c0@@QEAAXW4FitDir@1234@HHHH@Z": "?computeLerpRamp@GlyphFitter@Render@Scaleform@@AEAAXW4FitDir@123@HHHH@Z",
-"?detectEvents@GlyphFitter@Render@Scaleform@f4m_1424775c0@@QEAAXW4FitDir@1234@@Z": "?detectEvents@GlyphFitter@Render@Scaleform@@AEAAXW4FitDir@123@@Z",
 "?op_delete@f4m_1424765f0@@YAX_K@Z": "??3@YAXPEAX@Z",
 "?removeDuplicateClosures@GlyphFitter@Render@Scaleform@f4m_142477830@@QEAAXXZ": "?removeDuplicateClosures@GlyphFitter@Render@Scaleform@@AEAAXXZ",
 "Render_LinearHeap_Alloc": "?Alloc@LinearHeap@Render@Scaleform@@QEAAPEAX_K@Z",

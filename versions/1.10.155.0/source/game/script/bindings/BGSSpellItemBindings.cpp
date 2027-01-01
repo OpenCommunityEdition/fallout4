@@ -22,6 +22,8 @@ DelayFunctor::FunctorType CastFunctor::GetType() const {
     return DelayFunctor::FUNCTOR_CAST;
 }
 
+GameScript::ConcreteDelayFunctorFactory<CastFunctor, 21> sCastFunctorFactory;
+
 }}  // namespace GameScript
 
 namespace GameScript {

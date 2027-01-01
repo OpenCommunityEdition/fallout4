@@ -2,6 +2,10 @@
 // Once the code there uses them itself, their lines can go.
 #ifdef BETAVERSION
 class __declspec(dllexport) bhkRagdollLimitsConstraint;
+class __declspec(dllexport) hkpRagdollLimitsData;
 #endif
 
+#ifdef BETAVERSION
+#include "havok/source/physics/constraint/data/ragdolllimits/hkpragdolllimitsdata.h"
+#endif
 

@@ -73,6 +73,26 @@ void NiObjectNET::SetControllers(NiTimeController *pkControl) {
     m_spControllers = pkControl;
 }
 
+void NiObjectNET::RemoveController(NiTimeController *pkControl) {
+    if (pkControl && m_spControllers) {
+        if (m_spControllers == pkControl) {
+            NiPointer<NiTimeController> spSave(pkControl);
+            m_spControllers = pkControl->GetNext();
+            spSave->SetNext(0);
+        } else {
+            NiTimeController *pkPrev = m_spControllers;
+            NiTimeController *pkCurr;
+            for (pkCurr = pkPrev->GetNext(); pkCurr && pkCurr != pkControl; pkCurr = pkCurr->GetNext())
+                pkPrev = pkCurr;
+            if (pkCurr) {
+                NiPointer<NiTimeController> spControl(pkControl);
+                pkPrev->SetNext(pkControl->GetNext());
+                spControl->SetNext(0);
+            }
+        }
+    }
+}
+
 void NiObjectNET::RemoveAllControllers() {
     m_spControllers = 0;
 }

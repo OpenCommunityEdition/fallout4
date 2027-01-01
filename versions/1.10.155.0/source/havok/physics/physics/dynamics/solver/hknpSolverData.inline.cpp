@@ -1,11 +1,12 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hknpSolverData.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+struct __declspec(dllexport) hknpAddContactConstraintRangeCommand;
 class __declspec(dllexport) hknpConstraint;
 class __declspec(dllexport) hknpMxJacobianSorter;
 class __declspec(dllexport) hknpSolverData;
-struct __declspec(dllexport) hknpAddContactConstraintRangeCommand;
 class __declspec(dllexport) hknpSingleThreadedSolverData;
 
+#include <new>
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/blockstream/hkblockstream.h"
@@ -18,6 +19,7 @@ class __declspec(dllexport) hknpSingleThreadedSolverData;
 #include "havok/common/base/types/hksignalslots.h"
 #include "havok/common/base/types/hktrait.h"
 #include "havok/physics/internal/dynamics/solver/contact/mx/hknpmxcontactjacobian.h"
+#include "havok/physics/internal/dynamics/solver/contact/mx/hknpmxcontactsolversetup.h"
 #include "havok/physics/physics/dynamics/constraint/hknpconstraint.h"
 #include "havok/physics/physics/dynamics/simulation/deactivation/hknpcollisionpair.h"
 #include "havok/physics/physics/dynamics/solver/hknpsolverdata.h"
@@ -94,3 +96,8 @@ template void hkArray<hknpCsAtomJacRange, hkContainerHeapAllocator>::setSize(int
 template void hkArray<hknpCsContactJacRange, hkContainerHeapAllocator>::setSize(int);
 template void hknpGrid<hknpCsAtomJacRange>::setSize(int);
 template void hknpGrid<hknpCsContactJacRange>::setSize(int);
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p) { ::new (p) hknpMxContactSolverSetup::BuildContactInput(); }
+#pragma inline_depth()

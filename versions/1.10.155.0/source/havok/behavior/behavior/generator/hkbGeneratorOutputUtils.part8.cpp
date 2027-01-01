@@ -263,52 +263,6 @@ void hkbGeneratorOutputUtils::scaleTracksOnFraction(float fraction, hkbGenerator
 }
 }   // namespace f4m_14188ace0
 
-// @f4 0x14188b370
-// hkbGeneratorOutputUtils::initTrackInfos   hkbgeneratoroutpututils.cpp:914
-namespace f4m_14188b380 {
-// src: PC_PDB_2019 0x14188b380 hkbGeneratorOutputUtils::initTrackInfos
-struct hkBitField_x {
-    unsigned int* words;
-    int pad;
-    int pad2;
-    int numBits;
-};
-
-#pragma pack(push, 1)
-struct TrackInfo {
-    short m_capacity;
-    short m_elementSizeBytes;
-    signed char m_flags;
-    signed char m_type;
-};
-#pragma pack(pop)
-
-namespace hkString { void memCpy(void* dst, const void* value, int numBytes); }
-extern char hkbGeneratorOutputUtils_m_defaultTrackInfos[];   // src: reasoned
-
-void hkbGeneratorOutputUtils_initTrackInfos(int numBones, int numRagdollBones, int numAttributes, int numHands, int numFloatSlots, int numTracks, TrackInfo* trackInfos, const hkBitField_x& enabledTracks)
-{
-    hkString::memCpy(trackInfos, (const void*)hkbGeneratorOutputUtils_m_defaultTrackInfos, numTracks * 6);
-    if (numTracks > 2) trackInfos[2].m_capacity = (short)numBones;
-    if (numTracks > 5) trackInfos[5].m_capacity = (short)numFloatSlots;
-    if (numTracks > 13) trackInfos[13].m_capacity = (short)numRagdollBones;
-    if (numTracks > 15) trackInfos[15].m_capacity = (short)numRagdollBones;
-    if (numTracks > 17) trackInfos[17].m_capacity = (short)numRagdollBones;
-    if (numTracks > 18) trackInfos[18].m_capacity = (short)numRagdollBones;
-    if (numTracks > 6) trackInfos[6].m_capacity = (short)numAttributes;
-    if (numTracks > 3) trackInfos[3].m_capacity = (short)(numBones * 2);
-    if (numTracks > 4) trackInfos[4].m_capacity = (short)numBones;
-    if (enabledTracks.numBits != 0) {
-        for (int i = 0; i < numTracks; ++i) {
-            if (!((enabledTracks.words[(long long)i >> 5] >> (i & 0x1f)) & 1)) {
-                trackInfos[i].m_flags |= 0x10;
-                trackInfos[i].m_capacity = 0;
-            }
-        }
-    }
-}
-}   // namespace f4m_14188b380
-
 // @f4 0x14188b490
 // hkbGeneratorOutputUtils::computeTrackBufferSizeBytes   hkbgeneratoroutpututils.cpp:979
 namespace f4m_14188b4a0 {
@@ -345,29 +299,6 @@ int hkbGeneratorOutputUtils::computeTrackBufferSizeBytes(int numTracks, TrackInf
     return int(16 + numTracks * sizeof(hkUint64[2]) + sizeBytes);
 }
 }   // namespace f4m_14188b4a0
-
-// @f4 0x14188b520
-// hkbGeneratorOutputUtils::adjustTrackBufferSizeBytes   hkbgeneratoroutpututils.cpp:1007
-namespace f4m_14188b530 {
-int hkbGeneratorOutputUtils_getSizeOfBoneWeightsBuffer(int numBones);
-
-namespace hkbGeneratorOutputUtils
-{
-	// src: PC_PDB_2019 0x14188b530
-	int adjustTrackBufferSizeBytes(int trackBufferSizeBytesIn, int numBonesIn, int numBonesOut)
-	{
-		int delta = numBonesIn - numBonesOut;
-		int result = trackBufferSizeBytesIn;
-		if (delta != 0)
-		{
-			result -= (delta * 48 + 15) & ~15;
-			result -= hkbGeneratorOutputUtils_getSizeOfBoneWeightsBuffer(numBonesIn);
-			result += hkbGeneratorOutputUtils_getSizeOfBoneWeightsBuffer(numBonesOut);
-		}
-		return result;
-	}
-}
-}   // namespace f4m_14188b530
 
 // @f4 0x14188b590
 // hkbGeneratorOutputUtils::initTracks   hkbgeneratoroutpututils.cpp:1027

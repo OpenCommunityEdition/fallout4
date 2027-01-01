@@ -1,3 +1,4 @@
+#include "bscore/bstimer.h"
 #include "bsmain/bsportalgraph.h"
 #include "bsmain/setting.h"
 #include "bsmain/xinisetting.h"
@@ -33,6 +34,7 @@ SettingT<INISettingCollection> fWorldCameraFocalDepth("fWorldCameraFocalDepth:Ca
 SettingT<INISettingCollection> fWorldCameraMaximumDepthBlur("fWorldCameraMaximumDepthBlur:Camera", 0.45f);
 SettingT<INISettingCollection> fWorldCameraDepthBlurScale("fWorldCameraDepthBlurScale:Camera", 0.3f);
 SettingT<INISettingCollection> fWorldCameraNearDepthBlurScale("fWorldCameraNearDepthBlurScale:Camera", 4.0f);
+BSTimer WorldCameraMode::MapTimer;
 
 namespace {
 

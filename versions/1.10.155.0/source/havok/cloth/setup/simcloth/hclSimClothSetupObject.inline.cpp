@@ -3,6 +3,7 @@
 class __declspec(dllexport) hclSimClothPose;
 class __declspec(dllexport) hclAntiPinchConstraintSet;
 class __declspec(dllexport) hclSimClothData;
+class __declspec(dllexport) hclVertexSelectionInput;
 
 #include <xmmintrin.h>
 #include "havok/cloth/cloth/constraint/antipinch/hclantipinchconstraintset.h"

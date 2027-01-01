@@ -1,10 +1,4 @@
 {
-"2": {
-"??0?$hkCachedHashMap@UhkStringMapOperations@f4m_141941f30@@UhkContainerHeapAllocator@@@f4m_141941f30@@QEAA@UhkStringMapOperations@1@@Z": "??0?$hkCachedHashMap@UhkStringMapOperations@@UhkContainerHeapAllocator@@@@QEAA@UhkStringMapOperations@@@Z",
-"??0hkXmlLexAnalyzer@f4m_141941f30@@QEAA@PEAVhkStreamReader@1@@Z": "??0hkXmlLexAnalyzer@@QEAA@PEAVhkStreamReader@@@Z",
-"??0hkXmlStreamParser@f4m_141941f30@@QEAA@PEAVhkStreamReader@1@@Z": "??0hkXmlStreamParser@@QEAA@PEAVhkStreamReader@@@Z",
-"??_7hkXmlStreamParser@f4m_141941f30@@6B@": "??_7hkXmlStreamParser@@6B@"
-},
 "3": {
 "?parseFloat@hkFloatParseUtil@f4m_141942860@@SA?AUhkResult@@AEBUhkSubString@2@AEAM@Z": "?parseFloat@hkFloatParseUtil@@SA?AUhkResult@@AEBUhkSubString@@AEAM@Z",
 "?parseReal@hkXmlStreamParser@f4m_141942860@@SA?AUhkResult@@AEBUhkSubString@2@AEAM@Z": "?parseReal@hkXmlStreamParser@@SA?AUhkResult@@AEBUhkSubString@@AEAM@Z"
@@ -14,22 +8,13 @@
 "?DAT_142c4c170@f4m_141942ed0@@3PAEA": "??_C@_01NEMOKFLO@?$DN?$AA@",
 "?DAT_142c50118@f4m_141942ed0@@3PAEA": "??_C@_01CLKCMJKC@?5?$AA@",
 "?_advance@hkXmlStreamParser@f4m_141942dc0@@IEAA?AW4Token@12@XZ": "?_advance@hkXmlStreamParser@@IEAA?AW4Token@1@XZ",
-"?_extractAttributes@hkXmlStreamParser@f4m_141942aa0@@IEAAXXZ": "?_extractAttributes@hkXmlStreamParser@@IEAAXXZ",
-"?_extractAttributes@hkXmlStreamParser@f4m_141942bc0@@IEAAXXZ": "?_extractAttributes@hkXmlStreamParser@@IEAAXXZ",
-"?_parseBlock@hkXmlStreamParser@f4m_141942aa0@@IEAA?AW4Token@12@XZ": "?_parseBlock@hkXmlStreamParser@@IEAA?AW4Token@1@XZ",
 "?_parseBlock@hkXmlStreamParser@f4m_141942dc0@@IEAA?AW4Token@12@XZ": "?_parseBlock@hkXmlStreamParser@@IEAA?AW4Token@1@XZ",
-"?_parseQBlock@hkXmlStreamParser@f4m_141942bc0@@IEAA?AW4Token@12@XZ": "?_parseQBlock@hkXmlStreamParser@@IEAA?AW4Token@1@XZ",
 "?_parseQBlock@hkXmlStreamParser@f4m_141942dc0@@IEAA?AW4Token@12@XZ": "?_parseQBlock@hkXmlStreamParser@@IEAA?AW4Token@1@XZ",
-"?_pushLexeme@hkXmlStreamParser@f4m_141942aa0@@IEAAXXZ": "?_pushLexeme@hkXmlStreamParser@@IEAAXXZ",
-"?_pushLexeme@hkXmlStreamParser@f4m_141942bc0@@IEAAXXZ": "?_pushLexeme@hkXmlStreamParser@@IEAAXXZ",
-"?advance@hkXmlLexAnalyzer@f4m_141942aa0@@QEAA?AW4Token@12@XZ": "?advance@hkXmlLexAnalyzer@@QEAA?AW4Token@1@XZ",
-"?advance@hkXmlLexAnalyzer@f4m_141942bc0@@QEAA?AW4Token@12@XZ": "?advance@hkXmlLexAnalyzer@@QEAA?AW4Token@1@XZ",
 "?advance@hkXmlLexAnalyzer@f4m_141942dc0@@QEAA?AW4Token@12@XZ": "?advance@hkXmlLexAnalyzer@@QEAA?AW4Token@1@XZ",
 "?advance@hkXmlStreamParser@f4m_141942250@@QEAA?AW4Token@12@XZ": "?advance@hkXmlStreamParser@@QEAA?AW4Token@1@XZ",
 "?bufferCommit@hkParserBuffer@f4m_141942dc0@@QEAAXXZ": "?bufferCommit@hkParserBuffer@@QEAAXXZ",
 "?clear@?$hkCachedHashMap@UhkStringMapOperations@f4m_141942c60@@UhkContainerHeapAllocator@@@f4m_141942c60@@QEAAXXZ": "?clear@?$hkCachedHashMap@UhkStringMapOperations@@UhkContainerHeapAllocator@@@@QEAAXXZ",
 "?clear@?$hkCachedHashMap@UhkStringMapOperations@f4m_141942dc0@@UhkContainerHeapAllocator@2@@f4m_141942dc0@@QEAAXXZ": "?clear@?$hkCachedHashMap@UhkStringMapOperations@@UhkContainerHeapAllocator@@@@QEAAXXZ",
-"?decodeString@hkXmlStreamParser@f4m_1419423e0@@SA?AUhkResult@@AEBUhkSubString@2@AEAVhkStringBuf@@@Z": "?decodeString@hkXmlStreamParser@@SA?AUhkResult@@AEBUhkSubString@@AEAVhkStringBuf@@@Z",
 "?dumpAttributes@f4m_141942250@@YAXAEAVhkXmlStreamParser@1@AEAVhkOstream@@@Z": "_dumpAttributes",
 "?dumpAttributes@f4m_141942ed0@@YAX_J_K@Z": "_dumpAttributes",
 "?dumpParse@hkXmlStreamParser@f4m_141942250@@QEAAXAEAVhkOstream@@@Z": "?dumpParse@hkXmlStreamParser@@QEAAXAEAVhkOstream@@@Z",
@@ -60,7 +45,6 @@
 "?parseInt@hkXmlStreamParser@f4m_141942650@@SA?AUhkResult@@AEBUhkSubString@2@AEAHAEA_K@Z": "?parseInt@hkXmlStreamParser@@SA?AUhkResult@@AEBUhkSubString@@AEAHAEA_K@Z",
 "?parseInt@hkXmlStreamParser@f4m_141942780@@SA?AUhkResult@2@AEBUhkSubString@2@AEA_J@Z": "?parseInt@hkXmlStreamParser@@SA?AUhkResult@@AEBUhkSubString@@AEA_J@Z",
 "?strNcpy@hkString@f4m_141942780@@YAXPEADPEBDH@Z": "?strNcpy@hkString@@YAXPEADPEBDH@Z",
-"?target_141943080@f4m_141943080@@YAPEAUhkObj@1@PEAU21@I@Z": "??_EhkXmlStreamParser@@UEAAPEAXI@Z",
 "__ImageBase": "_sub_140000000",
 "hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "hkXmlStreamParser_dtor": "??1hkXmlStreamParser@@UEAA@XZ"

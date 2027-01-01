@@ -40,30 +40,6 @@ const char* BSDistantTreeShaderVertexConstants_GetString(uint32_t index)
 }
 }   // namespace f4m_1428dfa00
 
-// @f4 0x1428dfa70
-// BSDistantTreeShaderVertexConstants::GetSize   bsdistanttreeshadercommon.cpp:54
-namespace f4m_1428dfa80 {
-// src: reasoned name (maps a small type code to its value; unknown codes give 0)
-int BSDistantTreeShaderVertexConstants_GetSize(uint32_t type)
-{
-    switch (type) {
-    case 1:
-        return 4;
-    case 2:
-        return 1;
-    case 3:
-        return 1;
-    case 4:
-        return 1;
-    case 5:
-        return 1;
-    case 0:
-        return 0x96;
-    }
-    return 0;
-}
-}   // namespace f4m_1428dfa80
-
 // @f4 0x1428dfac0
 // BSDistantTreeShaderPixelConstants::GetString   bsdistanttreeshadercommon.cpp:71
 namespace f4m_1428dfad0 {
@@ -119,27 +95,3 @@ const char* BSDistantTreeShaderSamplers::GetString(uint32_t index)
     }
 }
 }   // namespace f4m_1428dfb20
-
-// @f4 0x1428dfb30
-// BSDistantTreeShaderMacros::Get   bsdistanttreeshadercommon.cpp:115
-namespace f4m_1428dfb40 {
-struct ShaderMacro
-{
-    const char* name;
-    const char* value;
-};
-
-ShaderMacro* BSDistantTreeShaderMacros_Get(uint32_t mode, ShaderMacro* macros)
-{
-    uint32_t count = 0;
-    if (mode == 1)
-    {
-        count = mode;
-        macros[0].name = "RENDER_DEPTH";
-        macros[0].value = "";
-    }
-    macros[count].name = 0;
-    macros[count].value = 0;
-    return macros;
-}
-}   // namespace f4m_1428dfb40

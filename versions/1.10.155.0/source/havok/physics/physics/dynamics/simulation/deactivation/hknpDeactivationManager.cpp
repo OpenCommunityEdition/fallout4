@@ -9,6 +9,10 @@
 #include "havok/source/physics/physics/dynamics/world/hknpworld.h"
 #include "havok/source/physics/physics/hknptypes.h"
 
+hknpDeactivationThreadData &hknpDeactivationStepInfo::getThreadData(int index) {
+    return m_data[index];
+}
+
 void hknpDeactivationStepInfo::addActiveBodyPairsBegin() {
     m_unionFind->m_isCollapsed = 0;
 }

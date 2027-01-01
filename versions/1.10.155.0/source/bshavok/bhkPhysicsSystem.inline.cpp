@@ -1,7 +1,6 @@
 // The inline functions and templates of headers that the original's compiler wrote out for bhkPhysicsSystem.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) hknpRagdollData;
-class __declspec(dllexport) bhkPhysicsSystem;
 class __declspec(dllexport) bhkRagdollSystem;
 
 #include <xmmintrin.h>
@@ -105,7 +104,5 @@ template hkBool hkLocalArray<hknpShapeScalingUtil::ShapePair>::wasReallocated() 
 
 // Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
 #pragma inline_depth(0)
-#ifdef BETAVERSION
 void EmitCall1(const bhkPhysicsSystem *p) { p->bhkPhysicsSystem::GetRTTI(); }
-#endif
 #pragma inline_depth()

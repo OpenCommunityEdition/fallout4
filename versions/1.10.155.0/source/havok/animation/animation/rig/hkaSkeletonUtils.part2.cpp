@@ -2,43 +2,6 @@
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #include "hkPlanarPrelude.h"
 
-// @f4 0x1418853c0
-// hkaSkeletonUtils::transformLocalBoneToModelBone   hkaskeletonutils.cpp:33
-#pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-#pragma push_macro("g_vectorfConstants")
-#pragma push_macro("hkSse_floatHalf")
-#pragma push_macro("hkSse_floatThree")
-#pragma push_macro("hkSse_floatTwo")
-namespace f4m_1418853d0 {
-#define HK_DISABLE_MATH_CONSTRUCTORS
-#define hkSse_floatTwo hkMath_hkSse_floatTwo
-#define hkSse_floatThree hkMath_hkSse_floatThree
-#define hkSse_floatHalf hkMath_hkSse_floatHalf
-#define g_vectorfConstants g_vectorfConstants_f
-
-
-class hkaSkeletonUtils {
-public:
-    static void transformLocalBoneToModelBone(int, const short *, const hkQsTransformf *, hkQsTransformf &);
-};
-
-// src: PC_PDB_2019 0x1418853d0
-void hkaSkeletonUtils::transformLocalBoneToModelBone(int boneIndex, const short *parentIndices,
-        const hkQsTransformf *poseLocal, hkQsTransformf &boneModelOut) {
-    boneModelOut = poseLocal[boneIndex];
-    int parent = parentIndices[boneIndex];
-    while (parent >= 0) {
-        boneModelOut.setMul(poseLocal[parent], boneModelOut);
-        parent = parentIndices[parent];
-    }
-}
-}   // namespace f4m_1418853d0
-#pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-#pragma pop_macro("g_vectorfConstants")
-#pragma pop_macro("hkSse_floatHalf")
-#pragma pop_macro("hkSse_floatThree")
-#pragma pop_macro("hkSse_floatTwo")
-
 // @f4 0x141885570
 // hkaSkeletonUtils::transformModelPoseToWorldPose   hkaskeletonutils.cpp:72
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -414,4 +377,3 @@ void hkaSkeletonUtils::normalizeRotations(hkQsTransformf* transformsInOut, int n
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
 #pragma pop_macro("hkSse_floatTwo")
-

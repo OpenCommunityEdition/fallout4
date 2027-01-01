@@ -6,11 +6,16 @@
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/source/animation/animation/rig/hkaskeleton.h"
 #include "havok/source/animation/physicsbridge/ragdoll/hknpragdoll.h"
+#include "havok/source/behavior/physicsbridge/ragdoll/hkbnpragdollinterface.h"
 #include "havok/source/behavior/utilities/physics/interface/hkbphysicsinterface.h"
 #include "havok/source/behavior/utilities/physics/interface/hkbragdollinterface.h"
 
 #undef BS_FILE
 #define BS_FILE "BSRagdollUtils.cpp"
+
+hkbnpRagdollScaledSkeletonClass hkbnpRagdollScaledSkeletonClass::sInstance;
+hkbnpRagdollSkeletonRemapDataClass hkbnpRagdollSkeletonRemapDataClass::sInstance;
+hkbnpSerializedRagdollInterfaceClass hkbnpSerializedRagdollInterfaceClass::sInstance;
 
 hkbnpSerializedRagdollInterfaceClass::hkbnpSerializedRagdollInterfaceClass() : hkClass("hkbnpSerializedRagdollInterfaceClass", 0, 0, 0, 0,
                                                                            0, 0, 0, 0, 0, 0, 0, 0) {}
@@ -115,3 +120,15 @@ const hkClass *hkbnpRagdollScaledSkeleton::getClassType() const {
 }
 
 hkbnpRagdollScaledSkeleton::hkbnpRagdollScaledSkeleton(float afScale) : fScale(afScale) {}
+
+namespace BSRagdollUtils {
+
+hkbnpRagdollInterface *GetNPRagdollInterface(hkbRagdollInterface *apRagdollInterface) {
+    if (apRagdollInterface) {
+        if (apRagdollInterface->getClassType() == &hkbnpSerializedRagdollInterfaceClass::sInstance)
+            return 0;
+    }
+    return static_cast<hkbnpRagdollInterface *>(apRagdollInterface);
+}
+
+}  // namespace BSRagdollUtils

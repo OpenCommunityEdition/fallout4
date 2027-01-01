@@ -88,34 +88,6 @@ float Abc_ConstPool_GetDouble(Holder_1421aff30* holder, uint64_t index)
 }
 }   // namespace f4m_1421aff30
 
-// @f4 0x1421aff60
-// Scaleform::GFx::AS3::Abc::NamespaceSetInfo::GetSize   as3_abc_constpool.cpp:197
-namespace f4m_1421aff70 {
-// src: PC_PDB_2019 0x1421aff70
-// Scaleform::GFx::AS3::Abc::NamespaceSetInfo::GetSize
-
-extern "C" int AS3_Abc_ReadU30(const unsigned char*& p);
-
-namespace Scaleform { namespace GFx { namespace AS3 { namespace Abc {
-
-class NamespaceSetInfo
-{
-public:
-    unsigned __int64 GetSize() const;
-
-private:
-    const unsigned char* m_pData;   // 0x00
-};
-
-} } } } // namespace Scaleform::GFx::AS3::Abc
-
-unsigned __int64 Scaleform::GFx::AS3::Abc::NamespaceSetInfo::GetSize() const
-{
-    const unsigned char* p = m_pData;
-    return static_cast<unsigned int>(AS3_Abc_ReadU30(p));
-}
-}   // namespace f4m_1421aff70
-
 // @f4 0x1421aff80
 // Scaleform::GFx::AS3::Abc::Multiname::IsBoolean   as3_abc_constpool.cpp:27
 namespace f4m_1421aff90 {

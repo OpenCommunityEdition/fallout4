@@ -57,30 +57,6 @@ BoneModifier_141f42bb0* hkbAlignBoneModifier_ctor(BoneModifier_141f42bb0* object
 }
 }   // namespace f4m_141f42bb0
 
-// @f4 0x141f42c30
-// hkbAlignBoneModifier::update   hkbalignbonemodifier.cpp:112
-namespace f4m_141f42c40 {
-// src: PC_PDB_2019 0x141f42c40
-
-class hkbContext;
-
-class hkbAlignBoneModifier
-{
-public:
-    virtual void update(const hkbContext& context, float deltaTime);
-
-    unsigned char m_reserved00[0x94];
-    float         m_elapsedTime;    // +0x9c
-    float         m_lastDeltaTime;  // +0xa0
-};
-
-void hkbAlignBoneModifier::update(const hkbContext& context, float deltaTime)
-{
-    m_elapsedTime += deltaTime;
-    m_lastDeltaTime = deltaTime;
-}
-}   // namespace f4m_141f42c40
-
 // @f4 0x141f42d70
 // hkbAlignBoneModifier::hkbAlignBoneModifier   hkbalignbonemodifier.cpp:32
 namespace f4m_141f42d80 {

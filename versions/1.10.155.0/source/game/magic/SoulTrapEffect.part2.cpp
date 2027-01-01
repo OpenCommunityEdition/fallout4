@@ -652,18 +652,3 @@ void SoulTrapEffect_Finish(Object* apArg1)
     }
 }
 }   // namespace f4m_140c83d00
-
-// @f4 0x142a98830
-// `anonymous namespace'::`dynamic initializer for 'soultrapRegistrar''   soultrapeffect.cpp:30
-namespace f4m_142a98840 {
-extern unsigned char DAT_145a6ae40[];
-
-void ActiveEffectFactory_AutoAERegistrar_ctor(void*, uint32_t, void (*)(), int, void (*)());
-void SoulTrapEffect_Instantiate();
-void SoulTrapEffect_CheckTarget();
-
-void init_soultrapRegistrar()
-{
-    ActiveEffectFactory_AutoAERegistrar_ctor(DAT_145a6ae40, 23, SoulTrapEffect_Instantiate, 0, SoulTrapEffect_CheckTarget);
-}
-}   // namespace f4m_142a98840

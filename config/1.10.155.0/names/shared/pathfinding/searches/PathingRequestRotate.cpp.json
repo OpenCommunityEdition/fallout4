@@ -14,7 +14,6 @@
 "?MemoryManager_UpdateInitState@f4m_140798520@@YAXPEAE0@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "?PathingRequestRotate_GetType@f4m_140798140@@YAHXZ": "?GetType@PathingRequestRotate@@UEBAIXZ",
 "?PathingRequest_ctor@f4m_140798520@@YAXPEAE@Z": "??0PathingRequest@@QEAA@XZ",
-"?SetDwordBitAtD8Mask200@f4m_1407985d0@@YAXPEAI_N@Z": "?SetSkipRepathRestrictions@BSPathingRequest@@QEAAX_N@Z",
 "?atexit_f@f4m_142a66550@@YAXP6AXXZ@Z": "atexit",
 "?destroy_autoRegisterPathingRequestRotate@f4m_142a66550@@YAXXZ": "`anonymous namespace'::`dynamic atexit destructor for 'autoRegisterPathingRequestRotate''",
 "?destroy_autoRegisterPathingRequestRotate@f4m_142bbe5c0@@YAXXZ": "`anonymous namespace'::`dynamic atexit destructor for 'autoRegisterPathingRequestRotate''",

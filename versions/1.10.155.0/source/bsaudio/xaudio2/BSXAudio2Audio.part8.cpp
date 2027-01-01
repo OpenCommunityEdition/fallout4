@@ -68,106 +68,6 @@ IXAudio2MasteringVoice* BSXAudio2Audio::QMasteringVoice(bool useAlternate) const
 }
 }   // namespace f4m_141af1310
 
-// @f4 0x141af1370
-// BSXAudio2Audio::GetCompatableSourceVoice   bsxaudio2audio.cpp:922
-namespace f4m_141af1380 {
-struct Manager_141af1380;
-extern Manager_141af1380* DAT_145b0d6c0; // default manager
-extern Manager_141af1380* DAT_145b0d6c8; // alternate manager
-
-void BSXAudio2Graph_GetCompatableSourceVoice(Manager_141af1380* manager, void* a, void* b, void* c, bool d, bool e);
-
-struct Object_141af1380
-{
-    void BSXAudio2Audio_GetCompatableSourceVoice(void* a, void* b, void* c, bool d, bool e, bool useAlternate);
-};
-
-// Forwards to the alternate manager when asked and present, otherwise to the default one.
-void Object_141af1380::BSXAudio2Audio_GetCompatableSourceVoice(void* a, void* b, void* c, bool d, bool e, bool useAlternate)
-{
-    Manager_141af1380** manager = useAlternate && DAT_145b0d6c8 ? &DAT_145b0d6c8 : &DAT_145b0d6c0;
-    BSXAudio2Graph_GetCompatableSourceVoice(*manager, a, b, c, d, e);
-}
-}   // namespace f4m_141af1380
-
-// @f4 0x141af1410
-// BSXAudio2Audio::PatchVoiceToReverbIndex   bsxaudio2audio.cpp:935
-namespace f4m_141af1420 {
-extern void* DAT_145b0d6c0;
-extern void* DAT_145b0d6c8;
-
-void BSXAudio2Graph_PatchVoiceToReverbIndex(void* object, uint64_t source, uint64_t count, uint64_t index, uint8_t value);
-
-void BSXAudio2Audio_PatchVoiceToReverbIndex(void* object, uint64_t source, uint64_t count, uint64_t index, uint8_t value, uint64_t data, uint8_t flag)
-{
-    void** target;
-    if (flag != 0 && DAT_145b0d6c8 != 0)
-        target = &DAT_145b0d6c8;
-    else
-        target = &DAT_145b0d6c0;
-    BSXAudio2Graph_PatchVoiceToReverbIndex(*target, source, count, index, value);
-}
-}   // namespace f4m_141af1420
-
-// @f4 0x141af1450
-// BSXAudio2Audio::SetReverbSendOnVoice   bsxaudio2audio.cpp:947
-namespace f4m_141af1460 {
-extern void* DAT_145b0d6c8;
-extern void* DAT_145b0d6c0;
-
-void BSXAudio2Graph_SetReverbSendOnVoice(void* target, void* a, void* b, void* c, uint8_t flag);
-
-void BSXAudio2Audio_SetReverbSendOnVoice(void* unused, void* a, void* b, void* c, uint8_t flag, bool useOverride)
-{
-    void** slot;
-    if (useOverride && DAT_145b0d6c8)
-        slot = &DAT_145b0d6c8;
-    else
-        slot = &DAT_145b0d6c0;
-    BSXAudio2Graph_SetReverbSendOnVoice(*slot, a, b, c, flag);
-}
-}   // namespace f4m_141af1460
-
-// @f4 0x141af1490
-// BSXAudio2Audio::SetMonitorSendOnVoice   bsxaudio2audio.cpp:959
-namespace f4m_141af14a0 {
-extern void* DAT_145b0d6c0;
-extern void* DAT_145b0d6c8;
-void* BSXAudio2Graph_SetMonitorSendOnVoice(void* a, void* b, void* c, void* d);
-
-void* BSXAudio2Audio_SetMonitorSendOnVoice(void* a, void* b, void* c, void* d, void* e, bool flag)
-{
-    void** slot;
-    if (flag && DAT_145b0d6c8 != 0)
-        slot = &DAT_145b0d6c8;
-    else
-        slot = &DAT_145b0d6c0;
-    return BSXAudio2Graph_SetMonitorSendOnVoice(*slot, b, c, d);
-}
-}   // namespace f4m_141af14a0
-
-// @f4 0x141af1810
-// BSXAudio2Audio::ApplyReverbType   bsxaudio2audio.cpp:969
-namespace f4m_141af1820 {
-struct EffectDispatcher;
-struct TimedEffect;
-struct EffectManager;
-
-extern EffectDispatcher* DAT_145b0d6c0;
-extern EffectDispatcher* DAT_145b0d6c8;
-
-void BSXAudio2Graph_ApplyReverbType(EffectDispatcher* dispatcher, uint8_t channel, const TimedEffect* effect, uint64_t duration);
-
-void BSXAudio2Audio_ApplyReverbType(EffectManager*, uint8_t channel, const TimedEffect* effect, uint64_t duration)
-{
-    if (DAT_145b0d6c0)
-        BSXAudio2Graph_ApplyReverbType(DAT_145b0d6c0, channel, effect, duration);
-
-    if (DAT_145b0d6c8)
-        BSXAudio2Graph_ApplyReverbType(DAT_145b0d6c0, channel, effect, duration);
-}
-}   // namespace f4m_141af1820
-
 // @f4 0x141af1d10
 // BSXAudio2Audio::GetReceiver   bsxaudio2audio.cpp:1067
 namespace f4m_141af1d20 {
@@ -650,59 +550,6 @@ void AllocatorArray::BSScrapArray_dtor()
     BSTArrayBase_dtor(&count);
 }
 }   // namespace f4m_141af28d0
-
-// @f4 0x141af2990
-// BSTSmallArray<`anonymous namespace'::XAudio2Monitor,8>::~BSTSmallArray<`anonymous namespace'::XAudio2Monitor,8>
-namespace f4m_141af29a0 {
-// BSTSmallArray_dtor: the destructor body of a small array: frees its block and zeroes the count if it has one, then destroys the BSTArrayBase part (BSTArrayBase_dtor).
-// src: reasoned (the shape of BSTArray with a small-array allocator; BSTArrayBase from the shared header)
-
-// The allocator: bit 31 of its word says the inline buffer is in use; otherwise +0x08 holds the heap block.
-struct SmallArrayAllocator_141af29a0 {
-    void* Data() { return (flags & 0x80000000) ? static_cast<void*>(&local) : heap; }
-    void  BSTSmallArrayHeapAllocatorCore_Deallocate();  // frees the block
-
-    uint32_t flags;  // 00
-    uint32_t unk04;  // 04
-    union {
-        void*    heap;   // 08
-        uint64_t local;  // 08, the start of the inline buffer
-    };
-    uint64_t buffer10;  // 10
-    uint64_t buffer18;  // 18
-    uint64_t buffer20;  // 20
-    uint64_t buffer28;  // 28
-    uint64_t buffer30;  // 30
-    uint64_t buffer38;  // 38
-    uint64_t buffer40;  // 40
-    uint64_t buffer48;  // 48
-    uint64_t buffer50;  // 50
-    uint64_t buffer58;  // 58
-    uint64_t buffer60;  // 60
-    uint64_t buffer68;  // 68
-    uint64_t buffer70;  // 70
-    uint64_t buffer78;  // 78
-    uint64_t buffer80;  // 80
-};
-
-void BSTArrayBase_dtor(BSTArrayBase* a_base);  // BSTArrayBase's destructor
-
-struct SmallArray_141af29a0 {
-    void BSTSmallArray_dtor();
-
-    SmallArrayAllocator_141af29a0 allocator;  // 00
-    BSTArrayBase              base;       // 88
-};
-
-void SmallArray_141af29a0::BSTSmallArray_dtor()
-{
-    if (allocator.Data()) {
-        allocator.BSTSmallArrayHeapAllocatorCore_Deallocate();
-        base.size = 0;
-    }
-    BSTArrayBase_dtor(&base);
-}
-}   // namespace f4m_141af29a0
 
 // @f4 0x141af2a70
 // BSTSmartPointer<`anonymous namespace'::BSXAudio2Graph,BSTSmartPointerAutoPtr>::operator=   bstsmartpointer.h:175
@@ -1604,51 +1451,6 @@ namespace
 }
 }   // namespace f4m_141af4d20
 
-// @f4 0x142aebdb0
-// `anonymous namespace'::`dynamic initializer for 'ActiveMonitorsA''   bsxaudio2audio.cpp:202
-namespace f4m_142aebdc0 {
-struct GlobalObject;
-extern GlobalObject DAT_1438428f8;
-void BSTArrayBase_ctor(GlobalObject* object);
-void destroy_ActiveMonitorsA();
-int atexit_f(void (*function)());
-
-// Constructs a global object and schedules its destruction.
-int init_ActiveMonitorsA()
-{
-    BSTArrayBase_ctor(&DAT_1438428f8);
-    return atexit_f(destroy_ActiveMonitorsA);
-}
-}   // namespace f4m_142aebdc0
-
-// @f4 0x142aebdd0
-// `anonymous namespace'::`dynamic initializer for 'InactiveMonitorsA''   bsxaudio2audio.cpp:203
-namespace f4m_142aebde0 {
-struct GlobalObject;
-extern GlobalObject DAT_143842988;
-void BSTArrayBase_ctor(GlobalObject* object);
-void destroy_InactiveMonitorsA();
-int atexit_f(void (*function)());
-
-// Constructs a global object and schedules its destruction.
-int init_InactiveMonitorsA()
-{
-    BSTArrayBase_ctor(&DAT_143842988);
-    return atexit_f(destroy_InactiveMonitorsA);
-}
-}   // namespace f4m_142aebde0
-
-// @f4 0x142aebdf0
-// `anonymous namespace'::`dynamic initializer for 'MonitorLock''   bsxaudio2audio.cpp:201
-namespace f4m_142aebe00 {
-extern uint32_t DAT_145b0d6bc;
-
-void init_MonitorLock()
-{
-    DAT_145b0d6bc = 0;
-}
-}   // namespace f4m_142aebe00
-
 // @f4 0x142aebe00
 // `anonymous namespace'::`dynamic initializer for 'MonitorRegC''   bsxaudio2audio.cpp:88
 namespace f4m_142aebe10 {
@@ -1677,24 +1479,6 @@ void init_MonitorRegC()
 }
 }   // namespace f4m_142aebe10
 
-// @f4 0x142aebee0
-// `anonymous namespace'::`dynamic initializer for 'XAudio2Name''   bsxaudio2audio.cpp:43
-namespace f4m_142aebef0 {
-class BSFixedString;
-
-extern BSFixedString DAT_145b0d6b0;
-extern BSFixedString* BSFixedString_ctor_2(BSFixedString* string, const char* text);
-extern int atexit_f(void (*callback)());
-extern void destroy_XAudio2Name();
-
-// src: The initializer's string literal supplies the name.
-void InitializeXAudio2FixedString()
-{
-    BSFixedString_ctor_2(&DAT_145b0d6b0, "XAudio2");
-    atexit_f(destroy_XAudio2Name);
-}
-}   // namespace f4m_142aebef0
-
 // @f4 0x142aebf10
 // `anonymous namespace'::`dynamic initializer for 'spMainGraph''   bsxaudio2audio.cpp:751
 namespace f4m_142aebf20 {
@@ -1720,63 +1504,6 @@ void init_spProtectedGraph()
     atexit_f(destroy_spProtectedGraph);
 }
 }   // namespace f4m_142aebf30
-
-// @f4 0x142bfcdf0
-// `anonymous namespace'::`dynamic atexit destructor for 'ActiveMonitorsA''
-namespace f4m_142bfce00 {
-extern uint32_t DAT_143842870;
-extern uint64_t DAT_143842878;
-extern uint32_t DAT_1438428f8;
-
-void BSTArray_DestructItems_2(uint32_t* object, uint32_t mode, uint32_t value);
-void BSTSmallArrayHeapAllocatorCore_Deallocate(uint32_t* object);
-void BSTArrayBase_dtor(uint32_t* state);
-
-void destroy_ActiveMonitorsA()
-{
-    if ((DAT_143842870 & 0x80000000u) != 0 || DAT_143842878 != 0)
-    {
-        BSTArray_DestructItems_2(&DAT_143842870, 0, DAT_1438428f8);
-        BSTSmallArrayHeapAllocatorCore_Deallocate(&DAT_143842870);
-        DAT_1438428f8 = 0;
-    }
-    BSTArrayBase_dtor(&DAT_1438428f8);
-}
-}   // namespace f4m_142bfce00
-
-// @f4 0x142bfce50
-// `anonymous namespace'::`dynamic atexit destructor for 'InactiveMonitorsA''
-namespace f4m_142bfce60 {
-extern uint32_t DAT_143842900;
-extern uint64_t DAT_143842908;
-extern uint32_t DAT_143842988;
-
-void BSTArray_DestructItems_2(uint32_t* object, uint32_t mode, uint32_t value);
-void BSTSmallArrayHeapAllocatorCore_Deallocate(uint32_t* object);
-void BSTArrayBase_dtor(uint32_t* state);
-
-void destroy_InactiveMonitorsA()
-{
-    if ((DAT_143842900 & 0x80000000u) != 0 || DAT_143842908 != 0)
-    {
-        BSTArray_DestructItems_2(&DAT_143842900, 0, DAT_143842988);
-        BSTSmallArrayHeapAllocatorCore_Deallocate(&DAT_143842900);
-        DAT_143842988 = 0;
-    }
-    BSTArrayBase_dtor(&DAT_143842988);
-}
-}   // namespace f4m_142bfce60
-
-// @f4 0x142bfceb0
-// `anonymous namespace'::`dynamic atexit destructor for 'XAudio2Name''
-namespace f4m_142bfcec0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char DAT_145b0d6b0;
-void BSFixedString_dtor(void *object);
-
-void destroy_XAudio2Name() { BSFixedString_dtor(&DAT_145b0d6b0); }
-}   // namespace f4m_142bfcec0
 
 // @f4 0x142bfcec0
 // `anonymous namespace'::`dynamic atexit destructor for 'spMainGraph''

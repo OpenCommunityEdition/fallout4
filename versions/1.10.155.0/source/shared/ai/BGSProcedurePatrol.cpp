@@ -1,9 +1,14 @@
 #include "bscore/bsscraparray.h"
 #include "bscore/bstsingleton.h"
+#include "bscore/memorycontexttracker.h"
+#include "bscore/memorydefs.h"
+#include "bscore/memorymanager.h"
 #include "bsmain/setting.h"
 #include "bspathfinding/bspathinggoal.h"
 #include "bspathfinding/bspathinglocation.h"
 #include "bspathfinding/bspathingrequest.h"
+#include "bspathfinding/bspathingsolution.h"
+#include "bspathfinding/bspathmanager.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstcreatefactory.h"
 #include "bssystem/bstfactory.h"
@@ -29,6 +34,8 @@
 #include "shared/tesforms/world/tesobjectrefr.h"
 
 extern SettingT<GameSettingCollection> fAIPatrolMinSecondsAtNormalFurniture;
+#undef BS_FILE
+#define BS_FILE "..\\Shared\\AI\\BGSProcedurePatrol.cpp"
 
 namespace {
 
@@ -58,6 +65,13 @@ float BGSProcedurePatrol::GetWaitTimeForPatrolPoint(const BGSPackageDataList &ar
         }
     }
     return ftime;
+}
+
+BGSProcedurePatrolExecState::BGSProcedurePatrolExecState() : fStandardPatrolPointRadius(0.0f), pPatrolData(0),
+    pUseIdleMarkerExecState(0), pSitSleepExecState(0), bPathThroughMarker(false), bCompleted(false), bInitInFlight(false) {
+    AutoMemContext tempMemContext(MC_AI_PROCESS, true, BS_FILE, 790);
+    PatrolActorPackageData *data = new PatrolActorPackageData;
+    pPatrolData = data;
 }
 
 namespace {

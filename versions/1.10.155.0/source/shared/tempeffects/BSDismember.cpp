@@ -1,3 +1,4 @@
+#include <math.h>
 #include "bscore/bsassert.h"
 #include "bscore/bscoretypes.h"
 #include "bscore/bstbtree.h"
@@ -26,8 +27,15 @@
 #include "gamebryo/corelibs/nimain/bsskininstance.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/nicloningprocess.h"
+#include "gamebryo/corelibs/nimain/nicollisionobject.h"
+#include "gamebryo/corelibs/nimain/niintegerextradata.h"
 #include "gamebryo/corelibs/nimain/ninode.h"
+#include "gamebryo/corelibs/nimain/niobject.h"
+#include "gamebryo/corelibs/nimain/niobjectnet.h"
+#include "gamebryo/corelibs/nimain/nirtti.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "gamebryo/corelibs/nimain/nitimecontroller.h"
+#include "gamebryo/corelibs/nimain/nitransform.h"
 #include "shared/tempeffects/bsdismember.h"
 #include "shared/tempeffects/bsdismember.local.h"
 #include "shared/tesforms/character/bgsbodypartdefs.h"
@@ -113,6 +121,17 @@ void AttachSkinPart(BSGeometry *apGeom, NiNode *apRoot) {
     }
 }
 
+NiNode *CloneBone(NiNode *apBone, BSCloningProcess &arCProc, bool abCollisionNeeded) {
+    NiNode *pclonebone = new NiNode(0);
+    pclonebone->SetName(apBone->GetName());
+    pclonebone->SetTranslate(apBone->GetTranslate());
+    pclonebone->SetRotate(apBone->GetRotate());
+    pclonebone->SetScale(apBone->GetScale());
+    if (abCollisionNeeded && apBone->GetCollisionObject())
+        pclonebone->SetCollisionObject(static_cast<NiCollisionObject *>(apBone->GetCollisionObject()->Clone(arCProc)));
+    return pclonebone;
+}
+
 void Dismember(NiAVObject *apObject, Blade &arHitData, const DISMEMBERMENT_CREATION_DATA &arShaderData, bool abMeatCollar) {
     if (apObject) {
         BSVisit::TraverseScenegraphGeometries(apObject, [&](BSGeometry *apGeometry) -> BSVisit::BSVisitControl {
@@ -175,6 +194,11 @@ void DismemberCSData::DeleteBuffers() {
 }
 
 }  // namespace BSDismember
+
+const NiRTTI BSDismembermentExtraData::ms_RTTI("BSDismembermentExtraData", &NiIntegerExtraData::ms_RTTI);
+const BSFixedString BSDismembermentExtraData::sTag("BDY");
+const NiRTTI BSDismembermentLimbExtraData::ms_RTTI("BSDismembermentLimbExtraData", &NiIntegerExtraData::ms_RTTI);
+const BSFixedString BSDismembermentLimbExtraData::sTag("LMB");
 
 BSDismembermentLimbExtraData::BSDismembermentLimbExtraData(int aiValue, BSDismembermentLimbExtraData::GEOMETRY_TYPE aeGeometryType) :
                                                            iValue(aiValue), eGeometryType(aeGeometryType) {

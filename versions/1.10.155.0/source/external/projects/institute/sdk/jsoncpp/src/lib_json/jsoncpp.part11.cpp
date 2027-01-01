@@ -25,46 +25,6 @@
 #include <utility>
 #include <string.h>
 
-// @f4 0x141488590
-// std::map<Json::Value::CZString,Json::Value,std::less<Json::Value::CZString>,std::allocator<std::pair<Json::Value::CZString const ,Json::Value> > >::map<Json::Value::CZString,Json::Value,std::less<Json   map:110
-namespace f4m_1414885a0 {
-// src: reasoned (an empty tag passed by address)
-struct Tag_1414885a0
-{
-};
-
-// src: reasoned
-struct Object_1414885a0
-{
-    Object_1414885a0* std_map_ctor(void* source);
-};
-
-void std_Tree_ctor(Object_1414885a0* object, void* source, Tag_1414885a0* tag);
-
-// Initialises the object from the source and returns it.
-Object_1414885a0* Object_1414885a0::std_map_ctor(void* source)
-{
-    Tag_1414885a0 tag;
-    std_Tree_ctor(this, source, &tag);
-    return this;
-}
-}   // namespace f4m_1414885a0
-
-// @f4 0x1414885b0
-// std::map<Json::Value::CZString,Json::Value,std::less<Json::Value::CZString>,std::allocator<std::pair<Json::Value::CZString const ,Json::Value> > >::map<Json::Value::CZString,Json::Value,std::less<Json   map:92
-namespace f4m_1414885c0 {
-void* std_Tree_alloc_Buyheadnode(void*);
-
-void* std_map_ctor_2(void* apArg1)
-{
-    *(void**)((uint8_t*)apArg1 + 0) = nullptr;
-    *(void**)((uint8_t*)apArg1 + 8) = nullptr;
-    void* result = std_Tree_alloc_Buyheadnode(apArg1);
-    *(void**)apArg1 = result;
-    return apArg1;
-}
-}   // namespace f4m_1414885c0
-
 // @f4 0x141488810
 // Json::BuiltStyledStreamWriter::BuiltStyledStreamWriter   jsoncpp.cpp:4781
 #pragma push_macro("CPPTL_AUTOLINK_DLL")
@@ -1010,28 +970,6 @@ Json::Value::CZString* Json::Value::CZString::Value_CZString_ctor(const Json::Va
     return this;
 }
 }   // namespace f4m_141488940
-
-// @f4 0x141488c00
-// Json::FastWriter::FastWriter   jsoncpp.cpp:4232
-namespace f4m_141488c10 {
-namespace Json {
-// src: RTTI (jsoncpp)
-class Writer { public: virtual ~Writer(); };
-// src: RTTI (jsoncpp)
-class FastWriter : public Writer {
-public:
-    FastWriter();
-    virtual ~FastWriter();
-private:
-    std::string document_;
-    bool yamlCompatiblityEnabled_;
-    bool dropNullPlaceholders_;
-    bool omitEndingLineFeed_;
-};
-// src: RTTI (jsoncpp)
-FastWriter::FastWriter() : yamlCompatiblityEnabled_(false), dropNullPlaceholders_(false), omitEndingLineFeed_(false) {}
-}
-}   // namespace f4m_141488c10
 
 // @f4 0x141488e20
 // Json::Path::Path   jsoncpp.cpp:3811

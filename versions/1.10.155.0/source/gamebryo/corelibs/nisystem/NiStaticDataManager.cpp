@@ -1,7 +1,33 @@
+#include "bscore/memorycontexttracker.h"
+#include "bscore/memorydefs.h"
 #include "bscore/memorymanager.h"
 #include "gamebryo/corelibs/nisystem/niinitoptions.h"
 #include "gamebryo/corelibs/nisystem/nistaticdatamanager.h"
 #include "gamebryo/corelibs/nisystem/nisystemsdm.h"
+
+#undef BS_FILE
+#define BS_FILE "NiStaticDataManager.cpp"
+
+void NiStaticDataManager::Init(const NiInitOptions *pkOptions) {
+    {
+        AutoMemContext tempMemContext(MC_GB_SYSTEM, true, BS_FILE, 38);
+        if (!pkOptions && !ms_pkInitOptions) {
+            pkOptions = new NiInitOptions;
+            ms_bAutoCreatedInitOptions = true;
+        } else {
+            if (ms_pkInitOptions)
+                pkOptions = ms_pkInitOptions;
+            ms_bAutoCreatedInitOptions = false;
+        }
+        ms_pkInitOptions = pkOptions;
+        NiSystemSDM::Init();
+        if (ms_pfnRootInitFunction)
+            ms_pfnRootInitFunction();
+        for (unsigned int ui = 0; ui < ms_uiNumLibraries; ++ui)
+            ms_apfnInitFunctions[ui]();
+    }
+    ms_bInitialized = true;
+}
 
 void NiStaticDataManager::Shutdown() {
     for (unsigned int i = 0; i < ms_uiNumLibraries; ++i)

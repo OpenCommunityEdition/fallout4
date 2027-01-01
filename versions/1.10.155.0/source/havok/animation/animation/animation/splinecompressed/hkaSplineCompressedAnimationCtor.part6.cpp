@@ -122,27 +122,6 @@ void hkaSplineCompressedAnimation::writeReal(hkReal f, hkArray<hkUint8, hkContai
 }
 }   // namespace f4m_141ec7ed0
 
-// @f4 0x141ec7f00
-// hkaSplineCompressedAnimation::writeZeros   hkasplinecompressedanimationctor.cpp:752
-namespace f4m_141ec7f10 {
-// Havok 2014.1 hkaSplineCompressedAnimation.h
-
-class hkaSplineCompressedAnimation
-{
-	private:
-		static void writeZeros( int, hkArray< hkUint8 >& );
-};
-
-// src: PC_PDB_2019 0x141ec7f10
-void hkaSplineCompressedAnimation::writeZeros( int n, hkArray< hkUint8 >& dataInOut )
-{
-	for ( int i = 0; i < n; i++ )
-	{
-		dataInOut.pushBack( 0 );
-	}
-}
-}   // namespace f4m_141ec7f10
-
 // @f4 0x141ec8040
 // hkaSplineCompressedAnimation::writeKnots   hkasplinecompressedanimationctor.cpp:683
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -479,30 +458,6 @@ hkUint8 hkaSplineCompressedAnimation::pack8(float minp, float maxp, float val)
     return static_cast<hkUint8>(result);
 }
 }   // namespace f4m_141ec9770
-
-// @f4 0x141ec9850
-// hkaSplineCompressedAnimation::packQuaternion   hkasplinecompressedanimationctor.cpp:818
-namespace f4m_141ec9860 {
-void hkaSignedQuaternion_packSignedQuaternion32(void* a, void* b);
-void hkaSignedQuaternion_packSignedQuaternion40(void* a, void* b);
-void hkaSignedQuaternion_packSignedQuaternion48(void* a, void* b);
-void hkaSignedQuaternion_packSignedQuaternion24(void* a, void* b);
-void hkaSignedQuaternion_packSignedQuaternion16(void* a, void* b);
-void hkaSignedQuaternion_packSignedQuaternion128(void* a, void* b);
-
-void hkaSplineCompressedAnimation_packQuaternion(int kind, void* a, void* b)
-{
-    switch (kind)
-    {
-    case 0: hkaSignedQuaternion_packSignedQuaternion32(a, b); break;
-    case 1: hkaSignedQuaternion_packSignedQuaternion40(a, b); break;
-    case 2: hkaSignedQuaternion_packSignedQuaternion48(a, b); break;
-    case 3: hkaSignedQuaternion_packSignedQuaternion24(a, b); break;
-    case 4: hkaSignedQuaternion_packSignedQuaternion16(a, b); break;
-    case 5: hkaSignedQuaternion_packSignedQuaternion128(a, b); break;
-    }
-}
-}   // namespace f4m_141ec9860
 
 // @f4 0x141ec98e0
 // hkaSplineCompressedAnimation::handleEndianQuaternion   hkasplinecompressedanimationctor.cpp:916
@@ -915,52 +870,3 @@ void hkaSplineCompressedAnimation_handleEndianRotationControlPoints(uint8_t flag
     }
 }
 }   // namespace f4m_141ec9f00
-
-// @f4 0x141eca3d0
-// hkaSplineCompressedAnimation::PerTrackCompressionParams::~PerTrackCompressionParams
-namespace f4m_141eca3e0 {
-class Object_141ecc360;
-
-class MemoryAllocator_141eca3e0 {
-public:
-    virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20(void* block, uint32_t size);
-};
-
-struct Block_141eca3e0 {
-    void* data;             
-    uint32_t size;          
-    uint32_t capacity;      
-};
-
-struct TripleArray_141eca3e0 {
-    Block_141eca3e0 blocks[3];  
-};
-
-extern Object_141ecc360 hkContainerHeapAllocator_s_alloc;
-
-static inline MemoryAllocator_141eca3e0* Allocator_141eca3e0()
-{
-    return reinterpret_cast<MemoryAllocator_141eca3e0*>(reinterpret_cast<uint8_t*>(&hkContainerHeapAllocator_s_alloc));
-}
-
-static inline void ClearBlock_141eca3e0(Block_141eca3e0* block, uint32_t itemSize)
-{
-    uint32_t capacity = block->capacity;
-    block->size = 0;
-    if ((int)capacity >= 0)
-        Allocator_141eca3e0()->unk20(block->data, (capacity & 0x3fffffff) * itemSize);
-    block->data = 0;
-    block->capacity = 0x80000000;
-}
-
-void hkaSplineCompressedAnimation_PerTrackCompressionParams_dtor(TripleArray_141eca3e0* array)
-{
-    ClearBlock_141eca3e0(&array->blocks[2], 4);
-    ClearBlock_141eca3e0(&array->blocks[1], 4);
-    ClearBlock_141eca3e0(&array->blocks[0], 28);
-}
-}   // namespace f4m_141eca3e0

@@ -7,6 +7,12 @@ namespace { extern bool bMiscStatsInitialized; }
 namespace { bool AddStatPriv(MiscStatManager::MISC_STAT_TYPE, const BSFixedString &, const char *, int, bool, bool); }
 namespace { extern BSTArray<MiscStat, BSTArrayHeapAllocator> MiscStatsA; }
 
+namespace {
+
+BSTArray<MiscStat, BSTArrayHeapAllocator> MiscStatsA;
+
+}  // namespace
+
 namespace MiscStatManager {
 
 void InitSDM() {

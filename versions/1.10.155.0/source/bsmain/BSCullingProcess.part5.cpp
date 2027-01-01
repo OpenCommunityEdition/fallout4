@@ -2446,56 +2446,6 @@ extern "C" void* CullingJob_SubGroupScrapHeap_scalar_deleting_destructor(void* s
 }
 }   // namespace f4m_141cd0730
 
-// @f4 0x141cd07a0
-// BSTArray<CullingJob::BatchCull::BatchParam,BSTArrayHeapAllocator>::Add   bstarray.inl:616
-namespace f4m_141cd07b0 {
-// Two flags that start as set and clear.  src: reasoned (stored as one 16-bit 1)
-struct BatchFlags {
-    BatchFlags() : enabled(true), flag2(false) {}
-
-    bool enabled;
-    bool flag2;
-};
-
-// CullingJob::BatchCull::BatchParam  src: modding community (Buffout 4 PDB, name); layout src: reasoned (from the default constructor)
-struct BatchParam {
-    BatchParam() : object0(0), object1(0), object2(0), object3(0), object4(0), object5(0), object6(0), object7(0), object8(0), object9(0), object10(0), object11(0),
-        count(0) {}
-
-    void* object0;  // src: reasoned (cleared)
-    void* object1;  // src: reasoned (cleared)
-    void* object2;  // src: reasoned (cleared)
-    void* object3;  // src: reasoned (cleared)
-    void* object4;  // src: reasoned (cleared)
-    void* object5;  // src: reasoned (cleared)
-    void* object6;  // src: reasoned (cleared)
-    void* object7;  // src: reasoned (cleared)
-    void* object8;  // src: reasoned (cleared)
-    void* object9;  // src: reasoned (cleared)
-    void* object10;  // src: reasoned (cleared)
-    void* object11;  // src: reasoned (cleared)
-    uint32_t count;  // src: reasoned (0)
-    BatchFlags flags;  // src: reasoned
-};
-
-// BSTArray<CullingJob::BatchCull::BatchParam, BSTArrayHeapAllocator>
-struct BatchParamArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add();  // BSTArray::Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Adds a default item at the end; returns its index, or -1 when the block could not grow.
-uint32_t BatchParamArray::Add()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BatchParam));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BatchParam*>(data)[index]) BatchParam;
-    }
-    return index;
-}
-}   // namespace f4m_141cd07b0
-
 // @f4 0x141cd0910
 // BSCullingGroup::AddP1FadeNode   bscullingprocess.cpp:624
 namespace f4m_141cd0920 {
@@ -3427,33 +3377,6 @@ void BSTObjectArena<BSCuller, CullingJob::SubGroupAlloc, 1>::Clear(bool abFreeMe
 }
 }   // namespace f4m_141cd1710
 
-// @f4 0x141cd1910
-// BSTObjectArena<BSCuller,CullingJob::SubGroupAlloc,1>::ClearFront   bstobjectarena.h:346
-namespace f4m_141cd1920 {
-extern "C" void BSTObjectArena_RemoveHeadPage(void* self);
-
-// A 0x3a70-byte block header; the fields below are the ones this unit touches.
-struct Block {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint32_t unk30;
-};
-
-void BSTObjectArena_ClearFront(Block* self) {
-    uint64_t base = self->unk00;
-    self->unk28 += 0x3a70;
-    uint64_t limit = base + 0x3a70;
-    if (self->unk28 >= limit) {
-        BSTObjectArena_RemoveHeadPage(self);
-    }
-    --self->unk30;
-}
-}   // namespace f4m_141cd1920
-
 // @f4 0x141cd1a10
 // BSTSingletonSDMOpStaticBuffer<`anonymous namespace'::CullerArenaScrapHeap>::Create   bstsingleton.h:217
 namespace f4m_141cd1a20 {
@@ -3847,44 +3770,6 @@ uint8_t BSCuller_QVis(FlagTable* object, uint32_t index)
     return object->entries[index].high | object->entries[index].low;
 }
 }   // namespace f4m_141cd2d60
-
-// @f4 0x141cd2eb0
-// BSTObjectArena<BSCuller,CullingJob::SubGroupAlloc,1>::RemoveHeadPage   bstobjectarena.h:105
-namespace f4m_141cd2ec0 {
-uint64_t CullingJob_SubGroupScrapHeap_Deallocate(uint64_t, uint64_t);
-
-extern uint64_t DAT_146098e38;
-
-uint64_t BSTObjectArena_RemoveHeadPage(uint64_t arg1, uint64_t arg2)
-{
-    uint64_t result;
-    const uint64_t value131 = *reinterpret_cast<const uint64_t*>(arg1);
-    const uint64_t value161 = *reinterpret_cast<const uint64_t*>(value131 + 0x3a70);
-    const uint64_t value231 = *reinterpret_cast<const uint64_t*>(arg1 + 0x10);
-    if (!(value131 != value231)) {
-        *reinterpret_cast<uint64_t*>(arg1 + 0x8) = arg1;
-        *reinterpret_cast<uint64_t*>(arg1 + 0x20) = static_cast<uint64_t>(0);
-        *reinterpret_cast<uint64_t*>(arg1 + 0x28) = static_cast<uint64_t>(0);
-        *reinterpret_cast<uint64_t*>(arg1 + 0x10) = static_cast<uint64_t>(0);
-    } else {
-        *reinterpret_cast<uint64_t*>(arg1 + 0x28) = value161;
-    }
-    if (!(static_cast<uint8_t>(arg2) == 0)) {
-        const uint64_t value601 = DAT_146098e38;
-        const uint64_t callResult671 = CullingJob_SubGroupScrapHeap_Deallocate(value601, value131);
-        *reinterpret_cast<uint64_t*>(arg1) = value161;
-        result = callResult671;
-    } else {
-        const uint64_t value861 = *reinterpret_cast<const uint64_t*>(arg1 + 0x18);
-        *reinterpret_cast<uint64_t*>(value131 + 0x3a70) = value861;
-        const uint64_t value971 = *reinterpret_cast<const uint64_t*>(arg1);
-        *reinterpret_cast<uint64_t*>(arg1) = value161;
-        *reinterpret_cast<uint64_t*>(arg1 + 0x18) = value971;
-        result = value971;
-    }
-    return result;
-}
-}   // namespace f4m_141cd2ec0
 
 // @f4 0x141cd2f30
 // BSTObjectArena<CullingJob::SubGroup,BSCullingGroup::CullerArenaAlloc,16>::Reserve   bstobjectarena.h:72

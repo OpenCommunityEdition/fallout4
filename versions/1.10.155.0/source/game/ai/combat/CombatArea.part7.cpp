@@ -1736,15 +1736,3 @@ extern "C" uint32_t init_uiEventID_2()
     return value;
 }
 }   // namespace f4m_142ab78c0
-
-// @f4 0x142ab7b20
-// `anonymous namespace'::`dynamic initializer for 'usCombatAreaShapeIDConst''   combatarea.cpp:74
-namespace f4m_142ab7b30 {
-extern unsigned short usCombatAreaShapeIDConst_f;
-unsigned short CombatObjectBase_GenerateClassType(const char*);
-
-void init_usCombatAreaShapeIDConst()
-{
-    usCombatAreaShapeIDConst_f = CombatObjectBase_GenerateClassType("Combat Area Shape");
-}
-}   // namespace f4m_142ab7b30

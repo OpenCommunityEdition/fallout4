@@ -67,6 +67,13 @@ NiObject *Create() {
 
 }  // namespace CreateNS_NiBlendColorInterpolator
 
+void NiBlendColorInterpolator::LoadBinary(NiStream &kStream) {
+    NiBlendInterpolator::LoadBinary(kStream);
+    m_kColorValue.LoadBinary(kStream);
+    if (m_kColorValue != INVALID_COLORA)
+        m_bValidValue = true;
+}
+
 void NiBlendColorInterpolator::LinkObject(NiStream &kStream) {
     NiBlendInterpolator::LinkObject(kStream);
 }

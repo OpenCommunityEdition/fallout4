@@ -5,6 +5,7 @@
 #include "bscore/memorycontexttracker.h"
 #include "bscore/memorydefs.h"
 #include "bscore/memorymanager.h"
+#include "bssystem/bsfixedstring.h"
 #include "gamebryo/corelibs/nianimation/niinterpcontroller.h"
 #include "gamebryo/corelibs/nianimation/niinterpolator.h"
 #include "gamebryo/corelibs/nianimation/nisingleinterpcontroller.h"
@@ -18,6 +19,13 @@
 #include "gamebryo/corelibs/niparticle/nipsysmodifierctlr.h"
 
 extern __declspec(thread) MEM_CONTEXT etMemContextS;
+
+NiPSysEmitterCtlr::NiPSysEmitterCtlr(const char *pcModifierName) : NiPSysModifierCtlr(BSFixedString(pcModifierName)) {
+    m_pkLastBirthRateInterpolator = 0;
+    m_fLastScaledTime = -FLT_MAX;
+    fFracParticle = 0.0f;
+    m_bLastActive = false;
+}
 
 NiPSysEmitterCtlr::NiPSysEmitterCtlr() {
     m_pkLastBirthRateInterpolator = 0;

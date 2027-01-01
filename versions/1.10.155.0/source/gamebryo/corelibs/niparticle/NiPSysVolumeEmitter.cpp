@@ -1,9 +1,17 @@
 #include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/nicloningprocess.h"
+#include "gamebryo/corelibs/nimain/nicolor.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
 #include "gamebryo/corelibs/niparticle/nipsysemitter.h"
 #include "gamebryo/corelibs/niparticle/nipsysvolumeemitter.h"
+
+NiPSysVolumeEmitter::NiPSysVolumeEmitter(const char *pcName, NiAVObject *pkEmitterObj, float fSpeed, float fSpeedVar,
+    float fDeclination, float fDeclinationVar, float fPlanarAngle, float fPlanarAngleVar, NiColorA kInitialColor, float fInitialRadius,
+    float fLifeSpan, float fLifeSpanVar, float fRadiusVar) : NiPSysEmitter(pcName, 1000, fSpeed, fSpeedVar, fDeclination,
+    fDeclinationVar, fPlanarAngle, fPlanarAngleVar, kInitialColor, fInitialRadius, fLifeSpan, fLifeSpanVar, fRadiusVar),
+    m_pkEmitterObj(pkEmitterObj) {
+}
 
 NiPSysVolumeEmitter::NiPSysVolumeEmitter() {
     m_pkEmitterObj = 0;

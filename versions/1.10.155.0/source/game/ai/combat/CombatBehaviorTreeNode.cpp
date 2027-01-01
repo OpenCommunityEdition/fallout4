@@ -10,6 +10,12 @@
 #include "game/savegame/buffers/bgsloadformbuffer.h"
 #include "game/savegame/buffers/bgssaveformbuffer.h"
 #ifdef BETAVERSION
+#include <ctype.h>
+#include <float.h>
+#include <math.h>
+#include <stdlib.h>
+#include <string.h>
+#include <time.h>
 #include "game/ai/combat/combatdebugtext.h"
 #endif
 
@@ -74,6 +80,14 @@ unsigned int CombatBehaviorTreeNode::FindChildIndex(const BSFixedString &arID) c
     }
     return 0xFFFFFFFF;
 }
+
+#ifdef BETAVERSION
+void CombatBehaviorTreeNode::DisplayDebugText(const CombatBehaviorThread *apThread, const CombatDebugText &arDebugText) const {
+    const char *pString = GetName().QString();
+    if (pString && strlen(pString) != 0)
+        arDebugText.PrintLine("%s", pString);
+}
+#endif
 
 bool CombatBehaviorTreeRootNode::Validate(const CombatBehaviorTreeNode *apNode) const {
     return apNode->QChildCount() == 1 && !apNode->QParent();

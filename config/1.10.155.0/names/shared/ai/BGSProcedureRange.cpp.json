@@ -568,7 +568,6 @@
 "?atexit_f@f4m_1429a0cc0@@YAXP6AXXZ@Z": "atexit",
 "?atexit_f@f4m_1429a1600@@YAHP6AXXZ@Z": "atexit",
 "?autoRegBGSProcedureRange_f@f4m_142b51d70@@3PEAXEA": "autoRegBGSProcedureRange",
-"?bhkPickData_dtor@f4m_1400203f0@@YAXPEAUSelf@1@@Z": "??1bhkPickData@@QEAA@XZ",
 "?destroy_MaxKeyValue_11@f4m_142b51c60@@YAXXZ": "`dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSResource::EntryDBTraits<BSPrecomputedVisibility::BSVisDB::DBTraits,BSResource::EntryDB<BSPrecomputedVisibility::BSVisDB::DBTraits> >::CArgs>,BSResource::EntryDB<BSPrecomputedVisibility::BSVisDB::DBTraits> >,64>::MaxKeyValue''",
 "?destroy_MaxKeyValue_12@f4m_142b51c70@@YAXXZ": "`dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTraits> >::CArgs>,BSResource::EntryDB<BSModelDB::DBTraits> >,4096>::MaxKeyValue''",
 "?destroy_MaxKeyValue_5@f4m_1429a0b00@@YAXXZ": "`dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSResource::EntryDBTraits<BSPrecomputedVisibility::BSVisDB::DBTraits,BSResource::EntryDB<BSPrecomputedVisibility::BSVisDB::DBTraits> >::CArgs>,BSResource::EntryDB<BSPrecomputedVisibility::BSVisDB::DBTraits> >,64>::MaxKeyValue''",

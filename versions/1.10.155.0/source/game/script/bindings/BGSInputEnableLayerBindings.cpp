@@ -13,38 +13,16 @@
 #undef BS_FILE
 #define BS_FILE "g:\\_f4\\code\\gamesln\\game\\script\\bindings\\BGSInputEnableLayerBindings.cpp"
 namespace GameScript { namespace { BSInputEnableLayer *st_InputEnableLayer_Create(BSScript::IVirtualMachine *, unsigned int, void *); }}
-namespace GameScript { namespace { void mem_InputEnableLayer_DisablePlayerControls(BSScript::IVirtualMachine *, unsigned int, BSInputEnableLayer *, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool); }}
-namespace GameScript { namespace { void mem_InputEnableLayer_EnableActivate(BSScript::IVirtualMachine *, unsigned int, BSInputEnableLayer *, bool); }}
-namespace GameScript { namespace { void mem_InputEnableLayer_EnableVATS(BSScript::IVirtualMachine *, unsigned int, BSInputEnableLayer *, bool); }}
-namespace GameScript { namespace { void mem_InputEnableLayer_EnableCamSwitch(BSScript::IVirtualMachine *, unsigned int, BSInputEnableLayer *, bool); }}
-namespace GameScript { namespace { void mem_InputEnableLayer_EnableFastTravel(BSScript::IVirtualMachine *, unsigned int, BSInputEnableLayer *, bool); }}
-namespace GameScript { namespace { void mem_InputEnableLayer_EnableFavorites(BSScript::IVirtualMachine *, unsigned int, BSInputEnableLayer *, bool); }}
-namespace GameScript { namespace { void mem_InputEnableLayer_EnableFighting(BSScript::IVirtualMachine *, unsigned int, BSInputEnableLayer *, bool); }}
-namespace GameScript { namespace { void mem_InputEnableLayer_EnableJournal(BSScript::IVirtualMachine *, unsigned int, BSInputEnableLayer *, bool); }}
-namespace GameScript { namespace { void mem_InputEnableLayer_EnableJumping(BSScript::IVirtualMachine *, unsigned int, BSInputEnableLayer *, bool); }}
-namespace GameScript { namespace { void mem_InputEnableLayer_EnableLooking(BSScript::IVirtualMachine *, unsigned int, BSInputEnableLayer *, bool); }}
-namespace GameScript { namespace { void mem_InputEnableLayer_EnableMenu(BSScript::IVirtualMachine *, unsigned int, BSInputEnableLayer *, bool); }}
-namespace GameScript { namespace { void mem_InputEnableLayer_EnableMovement(BSScript::IVirtualMachine *, unsigned int, BSInputEnableLayer *, bool); }}
-namespace GameScript { namespace { void mem_InputEnableLayer_EnableRunning(BSScript::IVirtualMachine *, unsigned int, BSInputEnableLayer *, bool); }}
-namespace GameScript { namespace { void mem_InputEnableLayer_EnableSprinting(BSScript::IVirtualMachine *, unsigned int, BSInputEnableLayer *, bool); }}
-namespace GameScript { namespace { void mem_InputEnableLayer_EnableZKey(BSScript::IVirtualMachine *, unsigned int, BSInputEnableLayer *, bool); }}
-namespace GameScript { namespace { void mem_InputEnableLayer_EnablePlayerControls(BSScript::IVirtualMachine *, unsigned int, BSInputEnableLayer *, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool); }}
-namespace GameScript { namespace { void mem_InputEnableLayer_EnableSneaking(BSScript::IVirtualMachine *, unsigned int, BSInputEnableLayer *, bool); }}
 namespace GameScript { namespace { bool mem_InputEnableLayer_IsActivateEnabled(BSScript::IVirtualMachine *, unsigned int, BSInputEnableLayer *); }}
 namespace GameScript { namespace { bool mem_InputEnableLayer_IsVATSEnabled(BSScript::IVirtualMachine *, unsigned int, BSInputEnableLayer *); }}
 namespace GameScript { namespace { bool mem_InputEnableLayer_IsCamSwitchEnabled(BSScript::IVirtualMachine *, unsigned int, BSInputEnableLayer *); }}
 namespace GameScript { namespace { bool mem_InputEnableLayer_IsFastTravelEnabled(BSScript::IVirtualMachine *, unsigned int, BSInputEnableLayer *); }}
 namespace GameScript { namespace { bool mem_InputEnableLayer_IsFavoritesEnabled(BSScript::IVirtualMachine *, unsigned int, BSInputEnableLayer *); }}
-namespace GameScript { namespace { bool mem_InputEnableLayer_IsFightingEnabled(BSScript::IVirtualMachine *, unsigned int, BSInputEnableLayer *); }}
 namespace GameScript { namespace { bool mem_InputEnableLayer_IsJournalEnabled(BSScript::IVirtualMachine *, unsigned int, BSInputEnableLayer *); }}
-namespace GameScript { namespace { bool mem_InputEnableLayer_IsJumpingEnabled(BSScript::IVirtualMachine *, unsigned int, BSInputEnableLayer *); }}
-namespace GameScript { namespace { bool mem_InputEnableLayer_IsLookingEnabled(BSScript::IVirtualMachine *, unsigned int, BSInputEnableLayer *); }}
-namespace GameScript { namespace { bool mem_InputEnableLayer_IsMenuEnabled(BSScript::IVirtualMachine *, unsigned int, BSInputEnableLayer *); }}
 namespace GameScript { namespace { bool mem_InputEnableLayer_IsMovementEnabled(BSScript::IVirtualMachine *, unsigned int, BSInputEnableLayer *); }}
 namespace GameScript { namespace { bool mem_InputEnableLayer_IsRunningEnabled(BSScript::IVirtualMachine *, unsigned int, BSInputEnableLayer *); }}
 namespace GameScript { namespace { bool mem_InputEnableLayer_IsSprintingEnabled(BSScript::IVirtualMachine *, unsigned int, BSInputEnableLayer *); }}
 namespace GameScript { namespace { bool mem_InputEnableLayer_IsZKeyEnabled(BSScript::IVirtualMachine *, unsigned int, BSInputEnableLayer *); }}
-namespace GameScript { namespace { bool mem_InputEnableLayer_IsSneakingEnabled(BSScript::IVirtualMachine *, unsigned int, BSInputEnableLayer *); }}
 
 namespace GameScript { namespace {
 

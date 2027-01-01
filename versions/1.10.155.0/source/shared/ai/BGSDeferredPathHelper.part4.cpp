@@ -220,27 +220,6 @@ S14000d3a0* BSActorPathingMessageQueue_ctor(S14000d3a0* self)
 }
 }   // namespace f4m_14000d3a0
 
-// @f4 0x14000e820
-// BSPathManager::QInstance   bspathmanager.h:260
-namespace f4m_14000e820 {
-extern uint32_t DAT_1458cd0c8;
-extern char DAT_1458cd0a8;
-extern char QInstance_2_destroy_instance;
-void BSPathManager_ctor(void*);
-void atexit_f(void*);
-char* BSPathManager_QInstance()
-{
-    char* p = &DAT_1458cd0a8;
-    uint32_t v = DAT_1458cd0c8;
-    if (!(v & 1)) {
-        DAT_1458cd0c8 = v | 1;
-        BSPathManager_ctor(p);
-        atexit_f(&QInstance_2_destroy_instance);
-    }
-    return p;
-}
-}   // namespace f4m_14000e820
-
 // @f4 0x1429a0000
 // `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615
 namespace f4m_1429a0010 {
@@ -306,14 +285,3 @@ void destroy_HandleEntries() {
     }
 }
 }   // namespace f4m_142b517c0
-
-// @f4 0x142b51840
-// `BSPathManager::QInstance'::`2'::`dynamic atexit destructor for 'instance''
-namespace f4m_142b51850 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char DAT_1458cd0a8;
-void BSPathManager_dtor(void *object);
-
-void QInstance_2_destroy_instance_2() { BSPathManager_dtor(&DAT_1458cd0a8); }
-}   // namespace f4m_142b51850

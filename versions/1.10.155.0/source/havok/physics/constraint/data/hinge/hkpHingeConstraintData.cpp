@@ -1,6 +1,13 @@
+#include "havok/common/base/math/matrix/hktransformf.h"
 #include "havok/source/physics/constraint/atom/hkpconstraintatom.h"
 #include "havok/source/physics/constraint/data/hinge/hkphingeconstraintdata.h"
 #include "havok/source/physics/constraint/data/hkpconstraintdata.h"
+
+hkpHingeConstraintData::hkpHingeConstraintData() {
+    m_atoms.m_transforms.m_transformA.setIdentity();
+    m_atoms.m_transforms.m_transformB.setIdentity();
+    m_atoms.m_2dAng.m_freeRotationAxis = 0;
+}
 
 void hkpHingeConstraintData::setBreachImpulse(float afValue) {
     m_atoms.m_ballSocket.m_breachImpulse = afValue;

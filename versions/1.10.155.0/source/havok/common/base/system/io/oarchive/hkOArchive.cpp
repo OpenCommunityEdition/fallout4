@@ -3,6 +3,9 @@
 #include "havok/common/base/system/io/writer/hkstreamwriter.h"
 #include "havok/common/base/types/hkbasetypes.h"
 
+hkOArchive::hkOArchive(hkStreamWriter *sw, hkBool bs) : m_writer(sw), m_byteSwap(bs) {
+}
+
 hkOArchive::~hkOArchive() {}
 
 void hkOArchive::write8(signed char aiValue) {

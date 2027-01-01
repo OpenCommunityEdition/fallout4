@@ -168,36 +168,6 @@ hkpDeformableFixedConstraintData::hkpDeformableFixedConstraintData()
 }   // namespace f4m_14192baa0
 #pragma pop_macro("HK_FORCE_INLINE")
 
-// @f4 0x14192bba0
-// hkpDeformableFixedConstraintData::setInBodySpace   hkpdeformablefixedconstraintdata.cpp:45
-namespace f4m_14192bbb0 {
-struct Matrix_14192bbb0
-{
-    __m128 unk00; 
-    __m128 unk10; 
-    __m128 unk20; 
-    __m128 unk30; 
-};
-
-struct Transform_14192bbb0
-{
-    uint64_t unk00; 
-    uint64_t unk08; 
-    uint64_t unk10; 
-    uint64_t unk18; 
-    uint64_t unk20; 
-    uint64_t unk28; 
-    Matrix_14192bbb0 unk30; 
-    Matrix_14192bbb0 unk70; 
-};
-
-void hkpDeformableFixedConstraintData_setInBodySpace(Transform_14192bbb0* transform, const Matrix_14192bbb0* first, const Matrix_14192bbb0* second)
-{
-    transform->unk30 = *first;
-    transform->unk70 = *second;
-}
-}   // namespace f4m_14192bbb0
-
 // @f4 0x14192bc00
 // hkpDeformableFixedConstraintData::setInWorldSpace   hkpdeformablefixedconstraintdata.cpp:27
 #pragma push_macro("hkSse_floatHalf")

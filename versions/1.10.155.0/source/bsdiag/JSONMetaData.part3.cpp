@@ -266,42 +266,6 @@ extern "C" void* BGSJSONUtil_CreateBoolType(void* self)
 }
 }   // namespace f4m_14296f170
 
-// @f4 0x14296f1b0
-// BGSJSONUtil::CreateFloatType   jsonmetadata.cpp:179
-namespace f4m_14296f1c0 {
-// BGSJSONUtil_CreateFloatType: builds a token from the first registered string and adds it to the list
-// selected by the second registered string.
-
-struct StringToken141489d30
-{
-    StringToken141489d30* InitFromString(const char* a_text);
-
-    unsigned char data[0x30];
-};
-
-struct TokenList
-{
-    void Json_Value_op_assign(StringToken141489d30* a_token);
-};
-
-extern const char* DAT_1438cc6e8;
-extern const char* BGSJSONUtil_TYPE_JSON_NAME;
-
-struct TokenRegistry
-{
-    TokenRegistry* BGSJSONUtil_CreateFloatType();
-    TokenList* Json_Value_op_at(const char* a_name);
-};
-
-TokenRegistry* TokenRegistry::BGSJSONUtil_CreateFloatType()
-{
-    StringToken141489d30 token;
-    StringToken141489d30* initialised = token.InitFromString(DAT_1438cc6e8);
-    Json_Value_op_at(BGSJSONUtil_TYPE_JSON_NAME)->Json_Value_op_assign(initialised);
-    return this;
-}
-}   // namespace f4m_14296f1c0
-
 // @f4 0x14296f200
 // BGSJSONUtil::CreateStringType   jsonmetadata.cpp:185
 namespace f4m_14296f210 {
@@ -708,58 +672,6 @@ uint64_t BGSJSONUtil_CreateTupleArrayType(uint64_t argument1,uint64_t argument2,
   return argument1;
 }
 }   // namespace f4m_14296f7e0
-
-// @f4 0x14296f8c0
-// BGSJSONUtil::GetIsTupleArrayType   jsonmetadata.cpp:288
-namespace f4m_14296f8d0 {
-namespace Json
-{
-    class Value;
-}
-
-extern const char* BGSJSONUtil_TYPE_JSON_NAME;
-extern const char* BGSJSONUtil_TYPE_ARRAY_JSON_VALUE;
-extern const char* BGSJSONUtil_TYPE_ARRAYTYPE_JSON_VALUE;
-extern const char* DAT_1438cc720;
-
-bool Json_Value_isMember(const Json::Value* self, const char* key);
-Json::Value& Json_Value_op_at(Json::Value* self, const char* key);
-const char* Json_Value_asCString(const Json::Value* self);
-
-extern "C" __declspec(dllimport) int __stdcall _stricmp(const char*, const char*);
-
-class BGSJSONUtil
-{
-public:
-    static bool GetIsTupleArrayType(Json::Value& arHelpData);
-};
-
-// src: PC_PDB_2019 0x14296f8d0
-bool BGSJSONUtil::GetIsTupleArrayType(Json::Value& arHelpData)
-{
-    bool isTuple = false;
-    if (Json_Value_isMember(&arHelpData, BGSJSONUtil_TYPE_JSON_NAME))
-    {
-        const char* type = Json_Value_asCString(&Json_Value_op_at(&arHelpData, BGSJSONUtil_TYPE_JSON_NAME));
-        if (type)
-        {
-            isTuple = _stricmp(type, BGSJSONUtil_TYPE_ARRAY_JSON_VALUE) == 0;
-            if (isTuple)
-            {
-                if (Json_Value_isMember(&arHelpData, BGSJSONUtil_TYPE_ARRAYTYPE_JSON_VALUE))
-                {
-                    type = Json_Value_asCString(&Json_Value_op_at(&arHelpData, BGSJSONUtil_TYPE_ARRAYTYPE_JSON_VALUE));
-                }
-                if (type)
-                {
-                    isTuple = _stricmp(type, DAT_1438cc720) == 0;
-                }
-            }
-        }
-    }
-    return isTuple;
-}
-}   // namespace f4m_14296f8d0
 
 // @f4 0x14296fa60
 // BGSJSONUtil::AddSpinnerData   jsonmetadata.cpp:340

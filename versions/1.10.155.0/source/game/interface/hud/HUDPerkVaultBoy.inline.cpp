@@ -175,6 +175,7 @@ template void BSTArray<BSTEventSink<HUDPerkVaultBoySwfDisplayEvent> *, BSTArrayH
 template void BSTArray<BSTEventSink<ShowingPerkVaultBoyState> *, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTOptional<HUDPerkVaultBoyData>::ClearValue();
 template void BSTValueEventSource<ShowingPerkVaultBoyState>::ClearValue();
+template BSTValueEventSink<HUDPerkVaultBoySwfDisplayEvent>::BSTEventValueData BSTValueEventSink<HUDPerkVaultBoySwfDisplayEvent>::CopyEventData(CopyEventDataAction);
 template BSTValueEventSink<HUDPerkVaultBoySwfDisplayEvent>::BSTEventValueData BSTValueEventSink<HUDPerkVaultBoySwfDisplayEvent>::CopyEventData() const;
 template void BSTOptional<HUDPerkVaultBoyData>::Create(HUDPerkVaultBoyData const &);
 template void BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDPerkVaultBoySwfDisplayEvent>>>::Destroy(BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDPerkVaultBoySwfDisplayEvent>> *);

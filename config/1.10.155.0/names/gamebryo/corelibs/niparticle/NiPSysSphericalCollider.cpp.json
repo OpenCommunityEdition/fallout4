@@ -1,14 +1,4 @@
 {
-"3": {
-"??0NiPSysSphericalCollider@f4m_141c79ad0@@QEAA@M_N0PEAVNiPSysSpawnModifier@1@PEAVNiAVObject@1@M@Z": "??0NiPSysSphericalCollider@@QEAA@M_N0PEAVNiPSysSpawnModifier@@PEAVNiAVObject@@M@Z",
-"?CopyMembers@NiPSysCollider@f4m_141c79ad0@@QEAAXPEAV12@AEAVNiCloningProcess@2@@Z": "?CopyMembers@NiPSysCollider@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z",
-"?CreateClone@NiPSysSphericalCollider@f4m_141c79ad0@@UEAAPEAVNiObject@2@AEAVNiCloningProcess@2@@Z": "?CreateClone@NiPSysSphericalCollider@@UEAAPEAVNiObject@@AEAVNiCloningProcess@@@Z",
-"?DAT_1438cc980@f4m_141c79ad0@@3UHeap@1@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@f4m_141c79ad0@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?MemoryManager_Allocate@Heap@f4m_141c79ad0@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
-"?MemoryManager_UpdateInitState@Heap@f4m_141c79ad0@@QEAAXPEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?etMemContextS@f4m_141c79ad0@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
-},
 "4": {
 "?Resolve@NiPSysCollider@f4m_141c7a0a0@@UEAAPEAV12@MAEAMPEAVNiPSysData@2@GAEBVNiPoint3@@@Z": "?Resolve@NiPSysCollider@@UEAAPEAV1@MAEAMPEAVNiPSysData@@GAEBVNiPoint3@@@Z",
 "?Resolve@NiPSysSphericalCollider@f4m_141c7a0a0@@UEAAPEAVNiPSysCollider@2@MAEAMPEAVNiPSysData@2@GAEBVNiPoint3@@@Z": "?Resolve@NiPSysSphericalCollider@@UEAAPEAVNiPSysCollider@@MAEAMPEAVNiPSysData@@GAEBVNiPoint3@@@Z"
@@ -27,23 +17,11 @@
 },
 "7": {
 "?BSCRC32_GenerateCRC@f4m_141c7ab10@@YAXPEAI_KI@Z": "?GenerateCRC@BSCRC32@@YAXAEAI_KI@Z",
-"?DAT_142c4cc38@f4m_141c7ac70@@3PAPEBXA": "??_7NiRefObject@@6B@",
-"?DAT_142e2c8d8@f4m_141c79e50@@3QBQEBXB": "??_7NiPSysSphericalCollider@@6B@",
-"?DAT_1438cc980@f4m_141c7ac70@@3VHeapManager@1@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@f4m_141c7ac70@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?InitializeSphericalCollider@f4m_141c79e50@@YAPEAUNiPSysSphericalCollider@1@PEAU21@M_N1PEAUNiPSysSpawnModifier@1@PEAUNiAVObject@1@M@Z": "??0NiPSysSphericalCollider@@QEAA@M_N0PEAVNiPSysSpawnModifier@@PEAVNiAVObject@@M@Z",
-"?MemoryManager_Deallocate@f4m_141c7ac70@@YAXPEAVHeapManager@1@PEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
-"?MemoryManager_UpdateInitState@f4m_141c7ac70@@YAXPEAVHeapManager@1@PEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?NiMatrix3_ZERO@f4m_141c79e50@@3UColliderRotation@1@B": "?ZERO@NiMatrix3@@2V1@B",
 "?NiPSysCollider_ProcessClone@f4m_141c7ab10@@YAXPEAUNiObject@1@PEAX@Z": "?ProcessClone@NiPSysCollider@@UEAAXAEAVNiCloningProcess@@@Z",
-"?NiPSysCollider_ctor@f4m_141c79e50@@YAXPEAUNiPSysCollider@1@M_N1PEAUNiPSysSpawnModifier@1@@Z": "??0NiPSysCollider@@IEAA@M_N0PEAVNiPSysSpawnModifier@@@Z",
 "?NiPSysCollider_ms_RTTI@f4m_142af3da0@@3UTypeInfo@1@A": "?ms_RTTI@NiPSysCollider@@2VNiRTTI@@B",
 "?NiPSysSphericalCollider_ProcessClone@f4m_141c7ab10@@YAXPEAUOwner_141c7ab10@1@PEAUNiCloningProcess@1@@Z": "?ProcessClone@NiPSysSphericalCollider@@UEAAXAEAVNiCloningProcess@@@Z",
 "?NiPSysSphericalCollider_ms_RTTI@f4m_142af3da0@@3UTypeRegistration@1@A": "?ms_RTTI@NiPSysSphericalCollider@@2VNiRTTI@@B",
-"?NiPSysSphericalCollider_scalar_deleting_destructor@NiPSysSphericalCollider@f4m_141c7ac70@@QEAAPEAU12@I@Z": "??_ENiPSysSphericalCollider@@UEAAPEAXI@Z",
-"?NiPoint3_ZERO@f4m_141c79e50@@3UColliderPoint@1@B": "?ZERO@NiPoint3@@2V1@B",
 "?NiRTTI_ctor@f4m_142af3da0@@YAXPEAUTypeRegistration@1@PEBDPEAUTypeInfo@1@@Z": "??0NiRTTI@@QEAA@PEBDPEBV0@@Z",
-"?NiRefObject_ms_uiObjects@f4m_141c7ac70@@3JA": "?ms_uiObjects@NiRefObject@@0IA",
 "?init_ms_RTTI@f4m_142af3da0@@YAXXZ": "`dynamic initializer for 'NiPSysSphericalCollider::ms_RTTI''",
 "DAT_142c4cc38": "??_7NiRefObject@@6B@",
 "NiPSysCollider_SaveBinary": "?SaveBinary@NiPSysCollider@@UEAAXAEAVNiStream@@@Z",

@@ -5,41 +5,6 @@
 #include <new>
 #include "NiPoint3.h"
 
-// @f4 0x140a30a50
-// HUDExplosivesDataModel::HUDExplosivesDataModel   hudexplosivesdatamodel.cpp:42
-namespace f4m_140a30a60 {
-extern "C" void BSTValueEventSource_ctor(void* self);
-extern "C" void* nsHUDModes_QExplosiveIndicatorsModesA();
-extern "C" void HUDModes_ctor(void* self, void* arg);
-extern "C" void* BSTGlobalEvent_EventSource_ctor(void* self, void* arg);
-extern "C" void BSTEventSource_RegisterSink(void* self, void* arg);
-extern "C" void* DAT_145a60e70;
-extern "C" void* DAT_1458cec18;
-extern "C" void* DAT_145a60e90;
-extern "C" void* DAT_142d15998;
-
-struct Cls_140a30a60 {
-    void* vftable;
-    uint8_t unk08[0x30];
-    uint8_t unk38[0x8];
-};
-
-extern "C" void* HUDExplosivesDataModel_ctor(Cls_140a30a60* self)
-{
-    self->vftable = &DAT_142d15998;
-    BSTValueEventSource_ctor(&self->unk08);
-    void* r = nsHUDModes_QExplosiveIndicatorsModesA();
-    HUDModes_ctor(&self->unk38, r);
-    void* ev = DAT_145a60e70;
-    if (ev == nullptr) {
-        ev = BSTGlobalEvent_EventSource_ctor(&DAT_145a60e90, static_cast<uint8_t*>(DAT_1458cec18) + 0x10);
-        DAT_145a60e70 = ev;
-    }
-    BSTEventSource_RegisterSink(static_cast<uint8_t*>(ev) + 0x10, self);
-    return self;
-}
-}   // namespace f4m_140a30a60
-
 // @f4 0x140a31b60
 // BSTArray<HUDExplosiveIndicatorData,BSTArrayHeapAllocator>::CopyTo<HUDExplosiveIndicatorData,BSTArrayHeapAllocator>   bstarray.inl:166
 namespace f4m_140a31b70 {
@@ -225,30 +190,6 @@ void LockedItemList::LoadedReferenceMap_ForEachRef(void* a_item)
     items.BSTScatterTableBase_ForEachImpl(&item);
 }
 }   // namespace f4m_140a32170
-
-// @f4 0x140a333c0
-// HUDExplosivesDataModel::`scalar deleting destructor'
-namespace f4m_140a333d0 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void HUDExplosivesDataModel_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
-void* HUDExplosivesDataModel_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    HUDExplosivesDataModel_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_140a333d0
 
 // @f4 0x142a79fa0
 // `dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity''   bsresourceentrydb.h:534

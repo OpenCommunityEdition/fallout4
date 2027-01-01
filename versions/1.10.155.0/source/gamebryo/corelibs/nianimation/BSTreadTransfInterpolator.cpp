@@ -5,10 +5,15 @@
 #include "gamebryo/corelibs/nianimation/nianimationkey.h"
 #include "gamebryo/corelibs/nianimation/nifloatdata.h"
 #include "gamebryo/corelibs/nianimation/nikeybasedinterpolator.h"
+#include "gamebryo/corelibs/nianimation/niquattransform.h"
+#include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
+#include "gamebryo/corelibs/nisystem/nibinarystream.h"
 
+#undef BS_FILE
+#define BS_FILE "BSTreadTransfInterpolator.cpp"
 extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 BSTreadTransfInterpolator::BSTreadTransfInterpolator() : Links(0), uiNumLinks(0), fCurrLerp(0.0f), fDiffLerp(0.0f), uiLastLerpIdx(0) {
@@ -35,8 +40,37 @@ void BSTreadTransfInterpolator::LinkObject(NiStream &arStream) {
     NiKeyBasedInterpolator::LinkObject(arStream);
 }
 
+bool BSTreadTransfInterpolator::RegisterStreamables(NiStream &arStream) {
+    bool bret = NiKeyBasedInterpolator::RegisterStreamables(arStream);
+    if (bret) {
+        for (unsigned int ui = 0; ui < uiNumLinks; ++ui)
+            arStream.RegisterFixedString(Links[ui].Name);
+        if (spLerpData)
+            spLerpData->RegisterStreamables(arStream);
+    }
+    return bret;
+}
+
+void BSTreadTransfInterpolator::SaveBinary(NiStream &arStream) {
+    NiKeyBasedInterpolator::SaveBinary(arStream);
+    NiStreamSaveBinary(arStream, uiNumLinks);
+    for (unsigned int ui = 0; ui < uiNumLinks; ++ui) {
+        arStream.SaveFixedString(Links[ui].Name);
+        Links[ui].Start.SaveBinary(arStream);
+        Links[ui].End.SaveBinary(arStream);
+    }
+    arStream.SaveLinkID(spLerpData);
+}
+
 bool BSTreadTransfInterpolator::IsEqual(NiObject *apObject) {
     return NiKeyBasedInterpolator::IsEqual(apObject);
+}
+
+NiObject *BSTreadTransfInterpolator::CreateClone(NiCloningProcess &kCloning) {
+    AutoMemContext tempMemContext(MC_GB_ANIMATION, true, BS_FILE, 139);
+    BSTreadTransfInterpolator *pkObject = new BSTreadTransfInterpolator;
+    CopyMembers(pkObject, kCloning);
+    return pkObject;
 }
 
 unsigned short BSTreadTransfInterpolator::GetKeyChannelCount() const {

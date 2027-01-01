@@ -1,14 +1,26 @@
 #include "bscore/bsassert.h"
+#include "bscore/memorycontexttracker.h"
+#include "bscore/memorydefs.h"
 #include "bsgraphics/bsgraphicsrenderer.h"
 #include "bsmain/bsmergeinstancedtrishape.h"
+#include "bsshader/bsfadenode.h"
+#include "bsshader/bsshaderproperty.h"
+#include "gamebryo/corelibs/nimain/bsgeometry.h"
+#include "gamebryo/corelibs/nimain/bsskininstance.h"
 #include "gamebryo/corelibs/nimain/bstrishape.h"
+#include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/nicloningprocess.h"
+#include "gamebryo/corelibs/nimain/nicollisionobject.h"
+#include "gamebryo/corelibs/nimain/nicullingprocess.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
+#include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
+#include "gamebryo/corelibs/nimain/nitimecontroller.h"
 
-namespace BSGraphics { extern Renderer gRenderer; }
 #undef BS_FILE
 #define BS_FILE "BSMergeInstancedTriShape.cpp"
+namespace BSGraphics { extern BSGraphics::Renderer gRenderer; }
+namespace BSGraphics { extern Renderer gRenderer; }
 
 BSMergeInstancedTriShape::BSMergeInstancedTriShape() : pShapeDataBuffer(0), pLookupTableBuffer(0) {}
 
@@ -21,6 +33,21 @@ BSMergeInstancedTriShape::~BSMergeInstancedTriShape() {
         BSGraphics::gRenderer.DecRef(pLookupTableBuffer);
         pLookupTableBuffer = 0;
     }
+}
+
+NiObject *BSMergeInstancedTriShape::CreateClone(NiCloningProcess &kCloning) {
+    AutoMemContext tempMemContext(MC_GB_SYSTEM, true, BS_FILE, 62);
+    BSMergeInstancedTriShape *pkObject = new BSMergeInstancedTriShape;
+    BSTriShape::CopyMembers(pkObject, kCloning);
+    if (pShapeDataBuffer) {
+        BSGraphics::gRenderer.IncRef(pShapeDataBuffer);
+        pkObject->pShapeDataBuffer = pShapeDataBuffer;
+    }
+    if (pLookupTableBuffer) {
+        BSGraphics::gRenderer.IncRef(pLookupTableBuffer);
+        pkObject->pLookupTableBuffer = pLookupTableBuffer;
+    }
+    return pkObject;
 }
 
 void BSMergeInstancedTriShape::CopyMembers(BSMergeInstancedTriShape *pkDest, NiCloningProcess &kCloning) {
@@ -69,4 +96,24 @@ void BSMergeInstancedTriShape::SetupShapeDataBuffer(BSMergeInstancedTriShape::Sh
 
 void BSMergeInstancedTriShape::SetupShapeIdLookupTable(void *apLookupTableData, unsigned int aDataSize) {
     pLookupTableBuffer = BSGraphics::gRenderer.CreateByteBuffer(aDataSize, apLookupTableData);
+}
+
+void BSMergeInstancedTriShape::OnVisible(NiCullingProcess &kCuller) {
+    AutoMemContext tempMemContext(MC_GB_MESH, false, __FILE__, __LINE__);
+    const BSFadeNode *pfadenode = static_cast<BSShaderProperty *>(spProperties[1].getPtr())->QFadeNode();
+    unsigned int uiValue = pfadenode->QCurrentMeshLODLevel();
+    bool bmeshlodtorender = pfadenode->IsMeshLODFading();
+    bool first = GetNumPrimitivesAtLodMode(uiValue) != 0;
+    if (bmeshlodtorender)
+        bmeshlodtorender = GetNumPrimitivesAtLodMode(uiValue | 0x80) != 0;
+    if (first || bmeshlodtorender)
+        BSGeometry::OnVisible(kCuller);
+}
+
+bool BSMergeInstancedTriShape::GetRenderable(unsigned int auiLODMode, unsigned int auiFadeLOD, bool abMeshLODFade) {
+    bool bmeshlodtorender = GetNumPrimitivesAtLodMode(auiLODMode) != 0;
+    bool fadeRenderable = abMeshLODFade;
+    if (abMeshLODFade)
+        fadeRenderable = GetNumPrimitivesAtLodMode(auiFadeLOD) != 0;
+    return bmeshlodtorender || fadeRenderable;
 }

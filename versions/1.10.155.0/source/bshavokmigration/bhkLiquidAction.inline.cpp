@@ -1,9 +1,11 @@
 // The inline functions and templates of headers that the original's compiler wrote out for bhkLiquidAction.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 #ifdef BETAVERSION
+class __declspec(dllexport) bhkLiquidAction;
 class __declspec(dllexport) hkLiquidActionCinfo;
 class __declspec(dllexport) hkpUnaryAction;
 class __declspec(dllexport) hkLiquidAction;
+class __declspec(dllexport) hkpDynamicsCpIdMgr;
 #endif
 
 #ifdef BETAVERSION
@@ -16,55 +18,23 @@ class __declspec(dllexport) hkLiquidAction;
 #endif
 
 #ifdef BETAVERSION
-// template bool BSTScatterTableKernel<BSTScatterTableTraits<NiAVObject *, BSTList<bhkLiquidAction *, ::BSTListHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NiAVObject *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiAVObject *, BSTList<bhkLiquidAction *, ::BSTListHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConditionalRemoveAt<BSTScatterTableKernel<BSTScatterTableTraits<NiAVObject *, BSTList<bhkLiquidAction *, ::BSTListHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NiAVObject *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiAVObject *, BSTList<bhkLiquidAction *, ::BSTListHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchExtractValueFunctor>(BSTScatterTableEntry<NiAVObject *, BSTList<bhkLiquidAction *, ::BSTListHeapAllocator> *, ::BSTScatterTableDefaultKVStorage> *, unsigned int, NiAVObject *const &, BSTScatterTableKernel<BSTScatterTableTraits<NiAVObject *, BSTList<bhkLiquidAction *, ::BSTListHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NiAVObject *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiAVObject *, BSTList<bhkLiquidAction *, ::BSTListHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchExtractValueFunctor &);
-#ifndef BETAVERSION
+template bool BSTScatterTableKernel<BSTScatterTableTraits<NiAVObject *, BSTList<bhkLiquidAction *, ::BSTListHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NiAVObject *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiAVObject *, BSTList<bhkLiquidAction *, ::BSTListHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConditionalRemoveAt<BSTScatterTableKernel<BSTScatterTableTraits<NiAVObject *, BSTList<bhkLiquidAction *, ::BSTListHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NiAVObject *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiAVObject *, BSTList<bhkLiquidAction *, ::BSTListHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchExtractValueFunctor>(BSTScatterTableEntry<NiAVObject *, BSTList<bhkLiquidAction *, ::BSTListHeapAllocator> *, ::BSTScatterTableDefaultKVStorage> *, unsigned int, NiAVObject *const &, BSTScatterTableKernel<BSTScatterTableTraits<NiAVObject *, BSTList<bhkLiquidAction *, ::BSTListHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NiAVObject *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiAVObject *, BSTList<bhkLiquidAction *, ::BSTListHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchExtractValueFunctor &);
 template bool BSTScatterTableKernel<BSTScatterTableTraits<NiAVObject *, BSTList<bhkLiquidAction *, ::BSTListHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NiAVObject *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiAVObject *, BSTList<bhkLiquidAction *, ::BSTListHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAt<BSTList<bhkLiquidAction *, ::BSTListHeapAllocator> *>(BSTScatterTableEntry<NiAVObject *, BSTList<bhkLiquidAction *, ::BSTListHeapAllocator> *, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, NiAVObject *const &, BSTList<bhkLiquidAction *, ::BSTListHeapAllocator> *&) const;
-#endif
-#ifndef BETAVERSION
 template void BSTScatterTableBase<BSTScatterTableTraits<NiAVObject *, BSTList<bhkLiquidAction *, ::BSTListHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NiAVObject *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiAVObject *, BSTList<bhkLiquidAction *, ::BSTListHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::KillTable<void (NiAVObject *const &, BSTList<bhkLiquidAction *, ::BSTListHeapAllocator> *const &)>(void (&)(NiAVObject *const &, BSTList<bhkLiquidAction *, ::BSTListHeapAllocator> *const &), bool);
-#endif
-#ifndef BETAVERSION
 template bool BSTScatterTableKernel<BSTScatterTableTraits<NiAVObject *, BSTList<bhkLiquidAction *, ::BSTListHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NiAVObject *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiAVObject *, BSTList<bhkLiquidAction *, ::BSTListHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetAt<BSTScatterTableKernel<BSTScatterTableTraits<NiAVObject *, BSTList<bhkLiquidAction *, ::BSTListHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NiAVObject *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiAVObject *, BSTList<bhkLiquidAction *, ::BSTListHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor>(BSTScatterTableEntry<NiAVObject *, BSTList<bhkLiquidAction *, ::BSTListHeapAllocator> *, ::BSTScatterTableDefaultKVStorage> *, unsigned int, NiAVObject *const &, BSTList<bhkLiquidAction *, ::BSTListHeapAllocator> *const &, BSTScatterTableKernel<BSTScatterTableTraits<NiAVObject *, BSTList<bhkLiquidAction *, ::BSTListHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NiAVObject *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiAVObject *, BSTList<bhkLiquidAction *, ::BSTListHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor &);
-#endif
-#ifndef BETAVERSION
 template bool BSTScatterTableBase<BSTScatterTableTraits<NiAVObject *, BSTList<bhkLiquidAction *, ::BSTListHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NiAVObject *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiAVObject *, BSTList<bhkLiquidAction *, ::BSTListHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetAtImpl<BSTScatterTableKernel<BSTScatterTableTraits<NiAVObject *, BSTList<bhkLiquidAction *, ::BSTListHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NiAVObject *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiAVObject *, BSTList<bhkLiquidAction *, ::BSTListHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor>(NiAVObject *const &, BSTList<bhkLiquidAction *, ::BSTListHeapAllocator> *const &, BSTScatterTableKernel<BSTScatterTableTraits<NiAVObject *, BSTList<bhkLiquidAction *, ::BSTListHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NiAVObject *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiAVObject *, BSTList<bhkLiquidAction *, ::BSTListHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor &);
-#endif
-#ifndef BETAVERSION
 template BSTDefaultScatterTable<NiAVObject *, BSTList<bhkLiquidAction *, ::BSTListHeapAllocator> *>::BSTDefaultScatterTable();
-#endif
-#ifndef BETAVERSION
 template BSTHashMap<NiAVObject *, BSTList<bhkLiquidAction *, ::BSTListHeapAllocator> *, ::BSTDefaultScatterTable>::BSTHashMap();
-#endif
-#ifndef BETAVERSION
 template BSTHashMapBase<BSTHashMapTraits<NiAVObject *, BSTList<bhkLiquidAction *, ::BSTListHeapAllocator> *, BSTDefaultScatterTable<NiAVObject *, BSTList<bhkLiquidAction *, ::BSTListHeapAllocator> *>>>::BSTHashMapBase();
-#endif
-#ifndef BETAVERSION
 template BSTList<bhkLiquidAction *, ::BSTListHeapAllocator>::BSTList();
-#endif
-#ifndef BETAVERSION
 template BSTListConstIterator<bhkLiquidAction *>::BSTListConstIterator(BSTListNode<bhkLiquidAction *> *);
-#endif
-#ifndef BETAVERSION
 template BSTListConstIterator<bhkLiquidAction *>::BSTListConstIterator(BSTListConstIterator<bhkLiquidAction *> const &);
-#endif
-#ifndef BETAVERSION
 template BSTListHeapAllocator<bhkLiquidAction *>::BSTListHeapAllocator();
-#endif
-#ifndef BETAVERSION
 template BSTListIterator<bhkLiquidAction *>::BSTListIterator(BSTListNode<bhkLiquidAction *> *);
-#endif
-#ifndef BETAVERSION
 template BSTListIterator<bhkLiquidAction *>::BSTListIterator(BSTListIterator<bhkLiquidAction *> const &);
-#endif
-#ifndef BETAVERSION
 template BSTScatterTable<NiAVObject *, BSTList<bhkLiquidAction *, ::BSTListHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, ::BSTScatterTableDefaultHashPolicy, ::BSTScatterTableHeapAllocator, 8>::BSTScatterTable();
-#endif
-#ifndef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<NiAVObject *, BSTList<bhkLiquidAction *, ::BSTListHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NiAVObject *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiAVObject *, BSTList<bhkLiquidAction *, ::BSTListHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::BSTScatterTableBase();
-#endif
-#ifndef BETAVERSION
 template BSTScatterTableDefaultKVStorage<NiAVObject *, BSTList<bhkLiquidAction *, ::BSTListHeapAllocator> *>::BSTScatterTableDefaultKVStorage(NiAVObject *const &, BSTList<bhkLiquidAction *, ::BSTListHeapAllocator> *const &);
-#endif
 template BSTScatterTableEntry<NiAVObject *, BSTList<bhkLiquidAction *, ::BSTListHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>::BSTScatterTableEntry(BSTScatterTableEntry<NiAVObject *, BSTList<bhkLiquidAction *, ::BSTListHeapAllocator> *, ::BSTScatterTableDefaultKVStorage> *, NiAVObject *const &, BSTList<bhkLiquidAction *, ::BSTListHeapAllocator> *const &);
 template BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiAVObject *, BSTList<bhkLiquidAction *, ::BSTListHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>::BSTScatterTableHeapAllocator();
 template BSTScatterTableKernel<BSTScatterTableTraits<NiAVObject *, BSTList<bhkLiquidAction *, ::BSTListHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NiAVObject *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiAVObject *, BSTList<bhkLiquidAction *, ::BSTListHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::BSTScatterTableKernel();

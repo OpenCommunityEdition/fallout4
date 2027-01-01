@@ -1,20 +1,12 @@
 {
 "2": {
-"??$Add@PEAVUIMessage@f4m_14204cb90@@@?$BSTArray@V?$unique_ptr@VUIMessage@f4m_14204cb90@@U?$default_delete@VUIMessage@f4m_14204cb90@@@std@2@@std@f4m_14204cb90@@V?$BSTSmallArrayHeapAllocator@$0CAA@@3@@f4m_14204cb90@@QEAAIPEAVUIMessage@1@@Z": "??$Add@PEAVUIMessage@@@?$BSTArray@V?$unique_ptr@VUIMessage@@U?$default_delete@VUIMessage@@@std@@@std@@V?$BSTSmallArrayHeapAllocator@$0CAA@@@@@QEAAIPEAVUIMessage@@@Z",
-"??0UIMessage@f4m_14204cb90@@QEAA@AEBVBSFixedString@1@W4UI_MESSAGE_TYPE@1@@Z": "??0UIMessage@@QEAA@AEBVBSFixedString@@W4UI_MESSAGE_TYPE@@@Z",
-"?AddMessage@UIMessageQueue@f4m_14204cb90@@QEAAXAEBVBSFixedString@2@W4UI_MESSAGE_TYPE@2@@Z": "?AddMessage@UIMessageQueue@@QEAAXAEBVBSFixedString@@W4UI_MESSAGE_TYPE@@@Z",
 "?AddUninitialized@BSTArrayBase@@QEAAIAEAUIAllocatorFunctor@1@II@Z": "?AddUninitialized@BSTArrayBase@@QEAAIAEBUIAllocatorFunctor@1@II@Z",
-"?Allocate@MemoryManager@f4m_14204cb90@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
 "?BSSpinLock_Lock@f4m_14204cd20@@YAXPEAUBSSpinLock@@I@Z": "?Lock@BSSpinLock@@QEAAXPEBD@Z",
 "?BSTArray_ForEach@f4m_14204cd20@@YAXPEAUVisitKey@1@PEAUVisitContext@1@@Z": "??$ForEach@V<lambda_87a3a50d16cf5c86cf023771cc8e144f>@@@?$BSTArray@VBSFixedString@@VBSTArrayHeapAllocator@@@@QEBA?AW4ForEachResult@BSContainer@@AEAV<lambda_87a3a50d16cf5c86cf023771cc8e144f>@@@Z",
 "?CopyOutCurrentMessages@UIMessageQueue@f4m_14204cdd0@@QEAAXAEAV?$BSTSmallArray@V?$unique_ptr@VUIMessage@f4m_14204cdd0@@U?$default_delete@VUIMessage@f4m_14204cdd0@@@std@@@std@@$0EA@@2@@Z": "?CopyOutCurrentMessages@UIMessageQueue@@QEAAXAEAV?$BSTSmallArray@V?$unique_ptr@VUIMessage@@U?$default_delete@VUIMessage@@@std@@@std@@$0EA@@@@Z",
 "?DAT_142c496c8@f4m_14204cdd0@@3PAPEBXA": "??_7IAllocatorFunctor@BSTArrayBase@@6B@",
 "?DAT_142c894f8@f4m_14204cdd0@@3PAPEBXA": "??_7?$BSTArrayAllocatorFunctor@V?$BSTSmallArrayHeapAllocator@$0CAA@@@@@6B@",
-"?DAT_1438cc980@f4m_14204cb90@@3VMemoryManager@1@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@f4m_14204cb90@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?UIMessageQueue_HasMessage@RegistryOwner@f4m_14204cd20@@QEAA_NPEAUVisitKey@2@I@Z": "?HasMessage@UIMessageQueue@@QEBA_NAEBV?$BSTArray@VBSFixedString@@VBSTArrayHeapAllocator@@@@W4UI_MESSAGE_TYPE@@@Z",
-"?UpdateInitState@MemoryManager@f4m_14204cb90@@KAXPEADPEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?etMemContextS@f4m_14204cb90@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
+"?UIMessageQueue_HasMessage@RegistryOwner@f4m_14204cd20@@QEAA_NPEAUVisitKey@2@I@Z": "?HasMessage@UIMessageQueue@@QEBA_NAEBV?$BSTArray@VBSFixedString@@VBSTArrayHeapAllocator@@@@W4UI_MESSAGE_TYPE@@@Z"
 },
 "3": {
 "??$ForEach@UFindUIMessageFunc@?A0x@f4m_14204d1f0@@@?$BSTArray@V?$unique_ptr@VUIMessage@f4m_14204d1f0@@U?$default_delete@VUIMessage@f4m_14204d1f0@@@std@@@std@@V?$BSTSmallArrayHeapAllocator@$0CAA@@f4m_14204d1f0@@@f4m_14204d1f0@@QEBA?AW4ForEachResult@BSContainer@1@AEAUFindUIMessageFunc@?A0x@1@@Z": "??$ForEach@VFindUIMessageFunc@?A0xf003a657@@@?$BSTArray@V?$unique_ptr@VUIMessage@@U?$default_delete@VUIMessage@@@std@@@std@@V?$BSTSmallArrayHeapAllocator@$0CAA@@@@@QEBA?AW4ForEachResult@BSContainer@@AEAVFindUIMessageFunc@?A0xf003a657@@@Z",

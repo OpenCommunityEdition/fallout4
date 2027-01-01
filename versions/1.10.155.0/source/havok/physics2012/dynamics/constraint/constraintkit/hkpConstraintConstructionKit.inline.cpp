@@ -8,8 +8,10 @@
 #include "havok/common/base/types/hktrait.h"
 #include "havok/physics/constraint/data/hkpconstraintinfo.h"
 #include "havok/source/common/base/container/array/hkarray.h"
+#include "havok/source/physics/constraint/data/hkpconstraintinfo.h"
 #include "havok/source/physics/constraint/motor/hkpconstraintmotor.h"
 
+template void hkpConstraintInfo::add<hkpJacobianSchemaInfo::AngularFriction1D>();
 
 
 

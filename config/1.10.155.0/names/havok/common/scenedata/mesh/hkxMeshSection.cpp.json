@@ -5,16 +5,10 @@
 "?_append@?$hkArrayBase@F@f4m_141a9a4c0@@QEAAXAEAVhkMemoryAllocator@2@PEBFH@Z": "?_append@?$hkArrayBase@F@@QEAAXAEAVhkMemoryAllocator@@PEBFH@Z",
 "?_reserve@hkArrayUtil@f4m_141a9a4c0@@SA?AUhkResult@2@AEAVhkMemoryAllocator@2@PEAXHH@Z": "?_reserve@hkArrayUtil@@SA?AUhkResult@@AEAVhkMemoryAllocator@@PEAXHH@Z",
 "?_reserveMore@hkArrayUtil@f4m_141a9a4c0@@SAXAEAVhkMemoryAllocator@2@PEAXH@Z": "?_reserveMore@hkArrayUtil@@SAXAEAVhkMemoryAllocator@@PEAXH@Z",
-"?appendGeometry@hkxMeshSection@f4m_141a9ab20@@QEAAXAEAUhkGeometry@2@H@Z": "?appendGeometry@hkxMeshSection@@QEAAXAEAUhkGeometry@@H@Z",
-"?collectVertexPositions@hkxMeshSection@f4m_141a9ab20@@QEBAXAEAV?$hkArray@VhkVector4f@@UhkContainerHeapAllocator@@@@@Z": "?collectVertexPositions@hkxMeshSection@@QEBAXAEAV?$hkArray@VhkVector4f@@UhkContainerHeapAllocator@@@@@Z",
-"?hkContainerHeapAllocator_s_alloc@f4m_141a9a4c0@@3VhkMemoryAllocator@1@A": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
-"?hkError_messageWarning@f4m_141a9ab20@@YAHHPEBD0H@Z": "?messageWarning@hkError@@SAHHPEBD0H@Z"
+"?hkContainerHeapAllocator_s_alloc@f4m_141a9a4c0@@3VhkMemoryAllocator@1@A": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A"
 },
 "3": {
 "?collectVertexPositions@hkxMeshSection@f4m_141a9a9f0@@QEBAXAEAV?$hkArray@VhkVector4f@@UhkContainerHeapAllocator@@@@@Z": "?collectVertexPositions@hkxMeshSection@@QEBAXAEAV?$hkArray@VhkVector4f@@UhkContainerHeapAllocator@@@@@Z",
-"?getNumTriangles@hkxIndexBuffer@f4m_141a9a940@@QEBAHXZ": "?getNumTriangles@hkxIndexBuffer@@QEBAHXZ",
-"?getTriangleIndices@hkxIndexBuffer@f4m_141a9a940@@QEAA_NIAEAI00@Z": "?getTriangleIndices@hkxIndexBuffer@@QEAA_NIAEAI00@Z",
-"?getTriangleIndices@hkxMeshSection@f4m_141a9a940@@QEBAXIAEAI00@Z": "?getTriangleIndices@hkxMeshSection@@QEBAXIAEAI00@Z",
 "?getVertexDataPtr@hkxVertexBuffer@f4m_141a9a9f0@@QEAAPEAXAEBUElementDecl@hkxVertexDescription@2@@Z": "?getVertexDataPtr@hkxVertexBuffer@@QEAAPEAXAEBUElementDecl@hkxVertexDescription@@@Z",
 "?hkContainerHeapAllocator_s_alloc@f4m_141a9a9f0@@3UAllocator@hkContainerHeapAllocator@@A": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A"
 }

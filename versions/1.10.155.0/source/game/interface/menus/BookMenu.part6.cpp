@@ -1403,18 +1403,6 @@ void init_strBookText()
 }
 }   // namespace f4m_142ac65f0
 
-// @f4 0x142ac65f0
-// `anonymous namespace'::`dynamic initializer for 'BookMovement''   bookmenu.cpp:192
-namespace f4m_142ac6600 {
-extern unsigned char DAT_145adb250[];
-void LocationRotationInterpolator_ctor(void*);
-
-void init_BookMovement()
-{
-    LocationRotationInterpolator_ctor(DAT_145adb250);
-}
-}   // namespace f4m_142ac6600
-
 // @f4 0x142ac6dd0
 // `dynamic initializer for 'g_BookMenuFactory''   bookmenu.cpp:51
 namespace f4m_142ac6de0 {
@@ -1434,91 +1422,6 @@ uint64_t init_g_BookMenuFactory()
     return UI_RegisterMenu(DAT_1458d0898, "BookMenu", (void*)&TMenuFactory_CreateMenu, 0);
 }
 }   // namespace f4m_142ac6de0
-
-// @f4 0x142ac6e10
-// `anonymous namespace'::`dynamic initializer for 'strClose''   bookmenu.cpp:116
-namespace f4m_142ac6e20 {
-class BSFixedString;
-
-extern BSFixedString strClose_f;
-extern void BSFixedString_ctor(BSFixedString* value, const char* text);
-extern void destroy_strClose();
-extern int atexit_f(void (*cleanup)());
-
-void init_strClose()
-{
-    BSFixedString_ctor(&strClose_f, "Close");
-    atexit_f(destroy_strClose);
-}
-}   // namespace f4m_142ac6e20
-
-// @f4 0x142ac6e40
-// `anonymous namespace'::`dynamic initializer for 'strNext''   bookmenu.cpp:117
-namespace f4m_142ac6e50 {
-class BSFixedString;
-
-extern BSFixedString strNext_f;
-extern void BSFixedString_ctor(BSFixedString* value, const char* text);
-extern void destroy_strNext();
-extern int atexit_f(void (*cleanup)());
-
-void init_strNext()
-{
-    BSFixedString_ctor(&strNext_f, "PageForward");
-    atexit_f(destroy_strNext);
-}
-}   // namespace f4m_142ac6e50
-
-// @f4 0x142ac6e70
-// `anonymous namespace'::`dynamic initializer for 'strOpen''   bookmenu.cpp:115
-namespace f4m_142ac6e80 {
-class BSFixedString;
-
-extern BSFixedString strOpen_f;
-extern void BSFixedString_ctor(BSFixedString* value, const char* text);
-extern void destroy_strOpen();
-extern int atexit_f(void (*cleanup)());
-
-void init_strOpen()
-{
-    BSFixedString_ctor(&strOpen_f, "Open");
-    atexit_f(destroy_strOpen);
-}
-}   // namespace f4m_142ac6e80
-
-// @f4 0x142ac6ea0
-// `anonymous namespace'::`dynamic initializer for 'strPageFlipping''   bookmenu.cpp:119
-namespace f4m_142ac6eb0 {
-class BSFixedString;
-
-extern BSFixedString strPageFlipping_f;
-extern void BSFixedString_ctor(BSFixedString* value, const char* text);
-extern void destroy_strPageFlipping();
-extern int atexit_f(void (*cleanup)());
-
-void init_strPageFlipping()
-{
-    BSFixedString_ctor(&strPageFlipping_f, "bPageFlipping");
-    atexit_f(destroy_strPageFlipping);
-}
-}   // namespace f4m_142ac6eb0
-
-// @f4 0x142ac6ed0
-// `anonymous namespace'::`dynamic initializer for 'strPrevious''   bookmenu.cpp:118
-namespace f4m_142ac6ee0 {
-class BSFixedString;
-
-extern BSFixedString strPrevious_f;
-extern void BSFixedString_ctor(BSFixedString* value, const char* text);
-extern void destroy_strPrevious();
-extern int atexit_f(void (*cleanup)());
-
-void init_strPrevious()
-{
-    BSFixedString_ctor(&strPrevious_f, "PageBack");
-    atexit_f(destroy_strPrevious);
-}
-}   // namespace f4m_142ac6ee0
 
 // @f4 0x142bf0370
 // `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''
@@ -1629,58 +1532,3 @@ void BSFixedString_dtor(void *object);
 
 void QPrevPage_2_destroy_PrevPageStr() { BSFixedString_dtor(&DAT_145adb2e0); }
 }   // namespace f4m_142bf04e0
-
-// @f4 0x142bf08f0
-// `anonymous namespace'::`dynamic atexit destructor for 'strClose''
-namespace f4m_142bf0900 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char strClose_f;
-void BSFixedString_dtor(void *object);
-
-void destroy_strClose() { BSFixedString_dtor(&strClose_f); }
-}   // namespace f4m_142bf0900
-
-// @f4 0x142bf0900
-// `anonymous namespace'::`dynamic atexit destructor for 'strNext''
-namespace f4m_142bf0910 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char strNext_f;
-void BSFixedString_dtor(void *object);
-
-void destroy_strNext() { BSFixedString_dtor(&strNext_f); }
-}   // namespace f4m_142bf0910
-
-// @f4 0x142bf0910
-// `anonymous namespace'::`dynamic atexit destructor for 'strOpen''
-namespace f4m_142bf0920 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char strOpen_f;
-void BSFixedString_dtor(void *object);
-
-void destroy_strOpen() { BSFixedString_dtor(&strOpen_f); }
-}   // namespace f4m_142bf0920
-
-// @f4 0x142bf0920
-// `anonymous namespace'::`dynamic atexit destructor for 'strPageFlipping''
-namespace f4m_142bf0930 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char strPageFlipping_f;
-void BSFixedString_dtor(void *object);
-
-void destroy_strPageFlipping() { BSFixedString_dtor(&strPageFlipping_f); }
-}   // namespace f4m_142bf0930
-
-// @f4 0x142bf0930
-// `anonymous namespace'::`dynamic atexit destructor for 'strPrevious''
-namespace f4m_142bf0940 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char strPrevious_f;
-void BSFixedString_dtor(void *object);
-
-void destroy_strPrevious() { BSFixedString_dtor(&strPrevious_f); }
-}   // namespace f4m_142bf0940

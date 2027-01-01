@@ -1,23 +1,8 @@
 {
-"2": {
-"?IsEqual@BSPSysStripUpdateModifier@f4m_141cfd730@@UEAA_NPEAVNiObject@@@Z": "?IsEqual@BSPSysStripUpdateModifier@@UEAA_NPEAVNiObject@@@Z",
-"?IsEqual@NiPSysModifier@f4m_141cfd730@@UEAA_NPEAVNiObject@@@Z": "?IsEqual@NiPSysModifier@@UEAA_NPEAVNiObject@@@Z"
-},
-"3": {
-"??0BSFixedString@f4m_141cfd830@@QEAA@PEBD@Z": "??0BSFixedString@@QEAA@PEBD@Z",
-"??1BSFixedString@f4m_141cfd830@@QEAA@XZ": "??1BSFixedString@@QEAA@XZ",
-"?BSPSysStripUpdateModifier_ctor@BSPSysStripUpdateModifier@f4m_141cfd830@@QEAAPEAU12@PEBDM@Z": "??0BSPSysStripUpdateModifier@@QEAA@PEBDM@Z",
-"?DAT_142e34508@f4m_141cfd830@@3PAPEBXA": "??_7BSPSysStripUpdateModifier@@6B@",
-"?NiPSysModifier_ctor@f4m_141cfd830@@YAXPEAUBSPSysStripUpdateModifier@1@AEBVBSFixedString@1@I@Z": "??0NiPSysModifier@@IEAA@AEBVBSFixedString@@I@Z"
-},
 "4": {
 "?BSPSysStripUpdateModifier_ms_RTTI@f4m_142af5980@@3UTypeRegistration@1@A": "?ms_RTTI@BSPSysStripUpdateModifier@@2VNiRTTI@@B",
-"?BSStripPSysData_GetPointLastUpdateTime@f4m_141cfd8b0@@YAMPEAUStripParticleData@1@G@Z": "?GetPointLastUpdateTime@BSStripPSysData@@QEBAMG@Z",
-"?BSStripPSysData_UpdatePoints@f4m_141cfd8b0@@YAXPEAUStripParticleData@1@GMPEAX1@Z": "?UpdatePoints@BSStripPSysData@@QEAAXGMPEAVNiPoint3@@PEAVNiColorA@@@Z",
-"?Create_BSPSysStripUpdateModifier_141cfd780@f4m_141cfd780@@YAPEAXXZ": "?CreateObject@BSPSysStripUpdateModifier@@SAPEAVNiObject@@XZ",
 "?NiPSysModifier_ms_RTTI@f4m_142af5980@@3UTypeInfo@1@A": "?ms_RTTI@NiPSysModifier@@2VNiRTTI@@B",
 "?NiRTTI_ctor@f4m_142af5980@@YAXPEAUTypeRegistration@1@PEBDPEAUTypeInfo@1@@Z": "??0NiRTTI@@QEAA@PEBDPEBV0@@Z",
-"?Update@f4m_141cfd8b0@@YA_NPEAVBSPSysStripUpdateModifier@1@MPEAUStripParticleData@1@PEAX22@Z": "?Update@BSPSysStripUpdateModifier@@UEAA_NMPEAVNiPSysData@@PEAVNiPoint3@@1PEAVNiColorA@@@Z",
 "?init_ms_RTTI@f4m_142af5980@@YAXXZ": "`dynamic initializer for 'BSPSysStripUpdateModifier::ms_RTTI''",
 "DAT_142e34508": "??_7BSPSysStripUpdateModifier@@6B@",
 "DAT_1438cc980": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",

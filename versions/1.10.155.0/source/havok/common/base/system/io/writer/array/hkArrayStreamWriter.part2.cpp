@@ -132,36 +132,6 @@ void hkMemoryTrack::write(const void* data, int numBytes)
 }
 }   // namespace f4m_1418e2bf0
 
-// @f4 0x1418e2cf0
-// hkMemoryTrack::unloadReadSectors   hkarraystreamwriter.cpp:127
-namespace f4m_1418e2d00 {
-class hkMemoryTrack
-{
-public:
-    int m_numBytesPerSector;
-    int m_numBytesLastSector;
-    int m_numBytesRead;
-    int m_numSectorsUnloaded;
-    hkArray<unsigned char*, hkContainerHeapAllocator> m_sectors;
-
-    void unloadReadSectors();
-};
-
-// src: PC_PDB_2019 0x1418e2d00
-void hkMemoryTrack::unloadReadSectors()
-{
-    int count = (m_numBytesRead - m_numBytesPerSector * m_numSectorsUnloaded) / m_numBytesPerSector;
-    for (int i = 0; i < count; ++i)
-    {
-        int sectorSize = m_numBytesPerSector;
-        unsigned char* sector = m_sectors[0];
-        hkMemoryRouter::getInstance().heap().blockFree(sector, sectorSize);
-        m_sectors.removeAtAndCopy(0);
-        m_numSectorsUnloaded++;
-    }
-}
-}   // namespace f4m_1418e2d00
-
 // @f4 0x1418e2db0
 // hkMemoryTrack::appendByMove   hkarraystreamwriter.cpp:76
 namespace f4m_1418e2dc0 {
@@ -308,90 +278,6 @@ Object* hkMemoryTrackStreamReader_ctor(Object* apArg1, void* apArg2, int apArg3,
     return apArg1;
 }
 }   // namespace f4m_1418e2fe0
-
-// @f4 0x1418e3090
-// hkMemoryTrackStreamReader::read   hkarraystreamwriter.cpp:198
-namespace f4m_1418e30a0 {
-// src: PC_PDB_2019 0x1418e2ef0
-class hkMemoryTrack
-{
-public:
-    void read(void* buf, int nbytes);
-    void unloadReadSectors();
-    void clear();
-
-    int getSize() const
-    {
-        return (m_numUnloadedSectors - 1 + m_sectors.getSize()) * m_sectorSize + m_lastSectorSize;
-    }
-
-    int getAvailable() const
-    {
-        return getSize() - m_readOffset;
-    }
-
-    int getReadOffset() const
-    {
-        return m_readOffset;
-    }
-
-private:
-    // src: reasoned from the track size and read position
-    int m_sectorSize;
-    int m_lastSectorSize;
-    int m_readOffset;
-    int m_numUnloadedSectors;
-    hkArray<unsigned char*> m_sectors;
-};
-
-// src: RTTI and stream reader virtual methods
-class hkStreamReader : public hkReferencedObject
-{
-public:
-    virtual hkBool isOk() const = 0;
-    virtual int read(void* buf, int nbytes) = 0;
-};
-
-// src: PC_PDB_2019 0x1418e30a0
-class hkMemoryTrackStreamReader : public hkStreamReader
-{
-public:
-    virtual hkBool isOk() const;
-    virtual int read(void* buf, int nbytes);
-
-private:
-    enum MemoryType : int;
-    const hkMemoryTrack* m_track;
-    int m_overflowOffset;
-    MemoryType m_memType;
-    bool m_unloadSectorsAfterRead;
-};
-
-// src: PC_PDB_2019 0x1418e30a0
-int hkMemoryTrackStreamReader::read(void* buf, int nbytes)
-{
-    if (isOk()) {
-        const int bytesRead = hkMath::min2(nbytes, m_track->getAvailable());
-        if (nbytes > m_track->getAvailable()) {
-            m_overflowOffset = m_track->getReadOffset() + nbytes;
-            return 0;
-        }
-
-        const_cast<hkMemoryTrack*>(m_track)->read(buf, bytesRead);
-        if (m_unloadSectorsAfterRead) {
-            const_cast<hkMemoryTrack*>(m_track)->unloadReadSectors();
-            if (m_track->getReadOffset() == m_track->getSize()) {
-                const_cast<hkMemoryTrack*>(m_track)->clear();
-                m_overflowOffset = -1;
-            }
-        }
-
-        return bytesRead;
-    }
-
-    return 0;
-}
-}   // namespace f4m_1418e30a0
 
 // @f4 0x1418e3190
 // hkArrayStreamWriter::clear   hkarraystreamwriter.cpp:152
@@ -639,16 +525,3 @@ hkResult hkArrayStreamWriter::seek(int offset, SeekWhence whence)
     return HK_FAILURE;
 }
 }   // namespace f4m_1418e32e0
-
-// @f4 0x142ae3000
-// `dynamic initializer for 'hkArrayStreamWriterClass''   hkarraystreamwriter.cpp:15
-namespace f4m_142ae3010 {
-extern unsigned char hkArrayStreamWriterClass_f[];
-
-void hkClass_ctor(void*, const char*, int, uint32_t, int64_t, int, int64_t, int, int64_t, int, int64_t, int64_t, int, int);
-
-void init_hkArrayStreamWriterClass()
-{
-    hkClass_ctor(hkArrayStreamWriterClass_f, "hkArrayStreamWriter", 0, 40, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
-}
-}   // namespace f4m_142ae3010

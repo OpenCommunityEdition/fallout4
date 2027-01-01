@@ -144,63 +144,6 @@ void hkbJigglerModifier_collectBindables(Container_141ee5f40* container, Visitor
 }
 }   // namespace f4m_141ee5f40
 
-// @f4 0x141ee5fa0
-// hkbJigglerModifier::activate   hkbjigglermodifier.cpp:90
-#pragma push_macro("g_vectorfConstants")
-namespace f4m_141ee5fb0 {
-#define g_vectorfConstants g_vectorfConstants_f
-
-class hkbContext;
-
-class hkbBoneIndexArray
-{
-public:
-    char m_pad[0x30];
-    hkArray<hkInt16> m_boneIndices;
-};
-
-class hkbJigglerGroup
-{
-public:
-    char m_pad[0x30];
-    hkbBoneIndexArray* m_boneIndices;
-};
-
-class hkbJigglerModifier
-{
-public:
-    virtual void activate(const hkbContext& context);
-
-    char m_pad0[0x58 - 8];
-    hkArray<hkbJigglerGroup*> m_jigglerGroups;
-    char m_pad1[0x70 - 0x68];
-    hkArray<hkVector4f> m_currentVelocitiesWS;
-    hkArray<hkVector4f> m_currentPositions;
-    float m_timeStep;
-    hkBool m_initNextModify;
-};
-
-// src: PC_PDB_2019 0x141ee5fb0
-void hkbJigglerModifier::activate(const hkbContext& context)
-{
-    int numBones = 0;
-    for (int i = 0; i < m_jigglerGroups.getSize(); i++)
-    {
-        const hkbBoneIndexArray* boneIndices = m_jigglerGroups[i]->m_boneIndices;
-        numBones += !boneIndices ? 0 : boneIndices->m_boneIndices.getSize();
-    }
-
-    m_currentVelocitiesWS.setSize(0);
-    m_currentVelocitiesWS.reserveExactly(numBones);
-    m_currentVelocitiesWS.setSize(numBones, hkVector4f::getZero());
-    m_currentPositions.reserveExactly(numBones);
-    m_currentPositions.setSize(numBones);
-    m_timeStep = 0.0f;
-    m_initNextModify = true;
-}
-}   // namespace f4m_141ee5fb0
-#pragma pop_macro("g_vectorfConstants")
-
 // @f4 0x141ee6170
 // hkbJigglerModifier::isValid   hkbjigglermodifier.cpp:448
 namespace f4m_141ee6180 {
@@ -471,69 +414,6 @@ void hkbJigglerModifier::computeJiggleBoneTransform(const hkQsTransformf& worldF
 }
 }   // namespace f4m_141ee77c0
 
-// @f4 0x141ee7a70
-// hkbJigglerModifier::computeJiggleBoneTransformIgnoreSiblings   hkbjigglermodifier.cpp:660
-#pragma push_macro("g_vectorfConstants")
-#pragma push_macro("hkSse_floatTwo")
-namespace f4m_141ee7a80 {
-#define hkSse_floatTwo hkMath_hkSse_floatTwo
-#define g_vectorfConstants g_vectorfConstants_f
-
-class hkbJigglerGroup {
-public:
-    char groupProperties[0x4c];
-    hkBool m_propagateToChildren;
-};
-class hkbJigglerModifier {
-    void computeJiggleBoneTransformIgnoreSiblings(const hkQsTransformf& worldFromModel, const hkbJigglerGroup& jigglerGroup,
-                                                   const hkQuaternionf& rotationWS, bool hasChildBones,
-                                                   hkQsTransformf& modelFromBone, bool& propagetOrNot);
-};
-
-// src: PC_PDB_2019 0x141ee7a80
-void hkbJigglerModifier::computeJiggleBoneTransformIgnoreSiblings(const hkQsTransformf& worldFromModel,
-    const hkbJigglerGroup& jigglerGroup, const hkQuaternionf& rotationWS, bool hasChildBones,
-    hkQsTransformf& modelFromBone, bool& propagetOrNot) {
-    hkQsTransformf worldFromBone;
-    worldFromBone.setMul(worldFromModel, modelFromBone);
-    if (!jigglerGroup.m_propagateToChildren && !hasChildBones) {
-        worldFromBone.m_rotation.setMul(rotationWS, worldFromBone.m_rotation);
-        propagetOrNot = false;
-    } else {
-        worldFromBone.m_rotation.setMul(rotationWS, worldFromBone.m_rotation);
-        propagetOrNot = true;
-    }
-    modelFromBone.setMulInverseMul(worldFromModel, worldFromBone);
-}
-}   // namespace f4m_141ee7a80
-#pragma pop_macro("g_vectorfConstants")
-#pragma pop_macro("hkSse_floatTwo")
-
-// @f4 0x141ee7da0
-// hkbJigglerModifier::computeJiggleBoneOrientation   hkbjigglermodifier.cpp:639
-#pragma push_macro("g_vectorfConstants")
-namespace f4m_141ee7db0 {
-#define g_vectorfConstants g_vectorfConstants_f
-
-class hkbJigglerModifier {
-    void computeRotation(const hkVector4f&, const hkVector4f&, const hkVector4f&, hkQuaternionf&);
-    void computeJiggleBoneOrientation(const hkQsTransformf&, const hkQsTransformf&, const hkQsTransformf&,
-                                      const hkQsTransformf&, hkQuaternionf&);
-};
-
-// src: PC_PDB_2019 0x141ee7db0
-void hkbJigglerModifier::computeJiggleBoneOrientation(const hkQsTransformf& modelFromParent, const hkQsTransformf& modelFromBone,
-    const hkQsTransformf& initialChild, const hkQsTransformf& jiggleChild, hkQuaternionf& orientation) {
-    hkQsTransformf initialModel, jiggleModel;
-    initialModel.setMul(modelFromParent, initialChild);
-    jiggleModel.setMul(modelFromParent, jiggleChild);
-    hkQuaternionf delta;
-    computeRotation(modelFromBone.m_translation, initialModel.m_translation, jiggleModel.m_translation, delta);
-    orientation.setMul(delta, modelFromBone.m_rotation);
-}
-}   // namespace f4m_141ee7db0
-#pragma pop_macro("g_vectorfConstants")
-
 // @f4 0x141ee8070
 // hkbJigglerModifier::computeRotation   hkbjigglermodifier.cpp:692
 #pragma push_macro("g_vectorfConstants")
@@ -562,33 +442,6 @@ void hkbJigglerModifier::computeRotation(const hkVector4f &a, const hkVector4f &
 #pragma pop_macro("g_vectorfConstants")
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
-
-// @f4 0x141ee8340
-// hkbJigglerModifier::rotateModelFromBone   hkbjigglermodifier.cpp:707
-#pragma push_macro("g_vectorfConstants")
-#pragma push_macro("hkSse_floatTwo")
-namespace f4m_141ee8350 {
-#define g_vectorfConstants g_vectorfConstants_f
-#define hkSse_floatTwo hkMath_hkSse_floatTwo
-
-class hkbJigglerModifier {
-    void rotateModelFromBone(const hkQuaternionf& rotation, const hkQsTransformf& modelFromParent,
-                             hkQsTransformf& parentFromBone);
-};
-
-// src: PC_PDB_2019 0x141ee8350
-void hkbJigglerModifier::rotateModelFromBone(const hkQuaternionf& rotation, const hkQsTransformf& modelFromParent,
-                                           hkQsTransformf& parentFromBone) {
-    hkQsTransformf modelFromBone;
-    modelFromBone.setMul(modelFromParent, parentFromBone);
-    hkQuaternionf rotated;
-    rotated.setMul(rotation, modelFromBone.m_rotation);
-    modelFromBone.m_rotation = rotated;
-    parentFromBone.setMulInverseMul(modelFromParent, modelFromBone);
-}
-}   // namespace f4m_141ee8350
-#pragma pop_macro("g_vectorfConstants")
-#pragma pop_macro("hkSse_floatTwo")
 
 // @f4 0x141ee8630
 // hkbJigglerModifier::hkbJigglerModifier   hkbjigglermodifier.cpp:60

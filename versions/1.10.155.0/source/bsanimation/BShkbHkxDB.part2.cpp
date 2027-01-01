@@ -2,25 +2,6 @@
 #include <intrin.h>
 #include <stdint.h>
 
-// @f4 0x1414aa2c0
-// BSTSmallArray<LoadedBehavior,1>::~BSTSmallArray<LoadedBehavior,1>
-namespace f4m_1414aa2d0 {
-struct Object
-{
-    uint8_t unknown000[0x10];
-    uint8_t unknown010;
-};
-
-void BSTArray_Clear_2(Object* object, bool flag);
-void BSTArrayBase_dtor(uint8_t* field);
-
-void BSTSmallArray_dtor_2(Object* object)
-{
-    BSTArray_Clear_2(object, true);
-    BSTArrayBase_dtor(&object->unknown010);
-}
-}   // namespace f4m_1414aa2d0
-
 // @f4 0x1414aa760
 // BShkbHkxDB::StreamAdaptor::~StreamAdaptor   bshkbhkxdb.cpp:150
 namespace f4m_1414aa770 {

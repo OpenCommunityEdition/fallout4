@@ -1,6 +1,7 @@
 #include "bscore/memorycontexttracker.h"
 #include "bscore/memorydefs.h"
 #include "bscore/memorymanager.h"
+#include "bssystem/bsfixedstring.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
@@ -13,6 +14,8 @@
 #undef BS_FILE
 #define BS_FILE "BSPSysRecycleBoundModifier.cpp"
 
+const BSFixedString BSPSysRecycleBoundModifier::ModifierTagS("BSPSysRecycleBoundModifier");
+
 BSPSysRecycleBoundModifier::BSPSysRecycleBoundModifier() : NiPSysModifier(ModifierTagS, 6500), BoundOffset(NiPoint3::ZERO),
     BoundExtents(NiPoint3::ZERO) {
     spBound = 0;
@@ -22,6 +25,15 @@ BSPSysRecycleBoundModifier::~BSPSysRecycleBoundModifier() {}
 
 void BSPSysRecycleBoundModifier::SetBoundObject(NiAVObject *apBound) {
     spBound = apBound;
+}
+
+NiObject *BSPSysRecycleBoundModifier::CreateClone(NiCloningProcess &kCloning) {
+    AutoMemContext tempMemContext(MC_GB_PARTICLES, true, BS_FILE, 86);
+    BSPSysRecycleBoundModifier *pkObject = new BSPSysRecycleBoundModifier;
+    NiPSysModifier::CopyMembers(pkObject, kCloning);
+    pkObject->BoundOffset = BoundOffset;
+    pkObject->BoundExtents = BoundExtents;
+    return pkObject;
 }
 
 void BSPSysRecycleBoundModifier::CopyMembers(BSPSysRecycleBoundModifier *apDest, NiCloningProcess &arCloning) {

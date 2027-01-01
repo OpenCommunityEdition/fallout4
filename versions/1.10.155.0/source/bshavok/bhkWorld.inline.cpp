@@ -14,6 +14,7 @@ class __declspec(dllexport) hknpBackfaceCollisionModifier;
 class __declspec(dllexport) hknpCollisionFilter;
 class __declspec(dllexport) hknpPhysicsSystem;
 class __declspec(dllexport) bhkWorld;
+struct __declspec(dllexport) WindUpdateData;
 class __declspec(dllexport) bhkIWorldStepListener;
 class __declspec(dllexport) bhkCollisionFilter;
 namespace BSClothUtils { class __declspec(dllexport) BSTransformSet; }
@@ -27,7 +28,6 @@ class __declspec(dllexport) hclClothInstance;
 class __declspec(dllexport) hknpBodyManager;
 struct __declspec(dllexport) hknpRayCastQueryResult;
 class __declspec(dllexport) hclBSClothParameterizedWindAction;
-class __declspec(dllexport) hknpWorld;
 
 #include <xmmintrin.h>
 #include "bscore/bsautolock.h"
@@ -52,6 +52,7 @@ class __declspec(dllexport) hknpWorld;
 #include "bshavok/bhkcollisionfilter.h"
 #include "bshavok/bhkconvert.h"
 #include "bshavok/bhkiworldsteplistener.h"
+#include "bshavok/bhkmemory.h"
 #include "bshavok/bhkmultithreadedsystem.h"
 #include "bshavok/bhknpcollisionobject.h"
 #include "bshavok/bhkworld.h"
@@ -69,10 +70,8 @@ class __declspec(dllexport) hknpWorld;
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/base/types/hktrait.h"
-#include "havok/physics/physics/dynamics/body/hknpbodyqualitylibrary.h"
 #include "havok/physics/physics/dynamics/solver/hknpsolverdata.h"
 #include "havok/physics/physics/dynamics/world/commands/hknpcommands.h"
-#include "havok/physics/physics/dynamics/world/commands/hknpinternalcommands.h"
 #include "havok/source/behavior/physicsbridge/hkbnpphysicsinterface.h"
 #include "havok/source/cloth/cloth/action/simplewind/hclsimplewindaction.h"
 #include "havok/source/cloth/cloth/cloth/hclclothdata.h"
@@ -106,9 +105,6 @@ class __declspec(dllexport) hknpWorld;
 #include "havok/source/physics/physics/dynamics/constraint/hknpconstraintid.h"
 #include "havok/source/physics/physics/dynamics/constraint/hknpconstraintmanager.h"
 #include "havok/source/physics/physics/dynamics/motion/hknpmotionmanager.h"
-#include "havok/source/physics/physics/dynamics/motion/hknpmotionpropertieslibrary.h"
-#include "havok/source/physics/physics/dynamics/solver/hknpsolvervelocity.h"
-#include "havok/source/physics/physics/dynamics/world/events/hknpeventdispatcher.h"
 #include "havok/source/physics/physics/dynamics/world/events/hknpevents.h"
 #include "havok/source/physics/physics/dynamics/world/hknpworld.h"
 #include "havok/source/physics/physics/extensions/charactercontrol/proxy/hknpcharacterproxy.h"
@@ -238,6 +234,7 @@ template hkSignal3<hknpWorld *, hknpConstraintCinfo const *, hkHandle<unsigned i
 template hkSignal2<hknpWorld *, hkHandle<unsigned int, 2147483647, hknpConstraintIdDiscriminant>>::MemberSlot<hknpBSWorld, void (hknpBSWorld::*)(hknpWorld *, hkHandle<unsigned int, 2147483647, hknpConstraintIdDiscriminant>)>::MemberSlot(hkPtrAndInt<hkSlot, unsigned int, 3> &, hknpBSWorld *, void (hknpBSWorld::*)(hknpWorld *, hkHandle<unsigned int, 2147483647, hknpConstraintIdDiscriminant>), char const *);
 template hkSignal2<hknpWorld *, hknpBodyId>::MemberSlot<hknpBSWorld, void (hknpBSWorld::*)(hknpWorld *, hknpBodyId)>::MemberSlot(hkPtrAndInt<hkSlot, unsigned int, 3> &, hknpBSWorld *, void (hknpBSWorld::*)(hknpWorld *, hknpBodyId), char const *);
 template BSTLocklessQueue::PtrMultiProdCons<hkBlockStreamBase::Block, 4096, 0>::PtrMultiProdCons();
+template bhkBlockStreamAllocator<2048>::bhkBlockStreamAllocator();
 template hkArray<hclFullClothJob, hkContainerHeapAllocator>::hkArray();
 template hkArrayBase<hclFullClothJob>::hkArrayBase();
 template hkRefPtr<hclBSClothParameterizedWindAction>::hkRefPtr();
@@ -325,6 +322,7 @@ template hkSignal2<hknpWorld *, hknpSolverData *>::MemberSlot<hknpBSWorld, void 
 template hkSignal3<hknpWorld *, hknpConstraintCinfo const *, hkHandle<unsigned int, 2147483647, hknpConstraintIdDiscriminant>>::MemberSlot<hknpBSWorld, void (hknpBSWorld::*)(hknpWorld *, hknpConstraintCinfo const *, hkHandle<unsigned int, 2147483647, hknpConstraintIdDiscriminant>)>::~MemberSlot();
 template hkSignal2<hknpWorld *, hkHandle<unsigned int, 2147483647, hknpConstraintIdDiscriminant>>::MemberSlot<hknpBSWorld, void (hknpBSWorld::*)(hknpWorld *, hkHandle<unsigned int, 2147483647, hknpConstraintIdDiscriminant>)>::~MemberSlot();
 template hkSignal2<hknpWorld *, hknpBodyId>::MemberSlot<hknpBSWorld, void (hknpBSWorld::*)(hknpWorld *, hknpBodyId)>::~MemberSlot();
+template bhkBlockStreamAllocator<2048>::~bhkBlockStreamAllocator();
 template hkArray<hknpCharacterProxy::ObjectInteraction, hkContainerHeapAllocator>::~hkArray();
 template hkArray<hclFullClothJob, hkContainerHeapAllocator>::~hkArray();
 template hkArrayBase<hknpCharacterProxy::ObjectInteraction>::~hkArrayBase();
@@ -456,6 +454,7 @@ template void BSTScatterTableKernel<BSTScatterTableTraits<hknpBSWorld *, hknpBSW
 template bhkBipedOrientationController * BSTSingletonSDMOpStaticBuffer<bhkBipedOrientationController>::Create();
 template bhkCollisionFilter * BSTSingletonSDMOpStaticBuffer<bhkCollisionFilter>::Create();
 template bhkMultithreadedSystem * BSTSingletonSDMOpStaticBuffer<bhkMultithreadedSystem>::Create();
+template hknpBSShapeCodec * BSTSingletonSDMOpStaticBuffer<hknpBSShapeCodec>::Create();
 template hknpBackfaceCollisionModifier * BSTSingletonSDMOpStaticBuffer<hknpBackfaceCollisionModifier>::Create();
 template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<bhkCharProxyController *, unsigned int, ::BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<bhkCharProxyController *, unsigned int, ::BSTScatterTableDefaultKVStorage> *) const;
 template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<bhkCharRigidBodyController *, unsigned int, ::BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<bhkCharRigidBodyController *, unsigned int, ::BSTScatterTableDefaultKVStorage> *) const;
@@ -500,10 +499,12 @@ template unsigned int BSTScatterTableKernel<BSTScatterTableTraits<hknpBSWorld *,
 template void BSTSingletonSDM<bhkBipedOrientationController, ::BSTSingletonSDMOpStaticBuffer>::InitSDM();
 template void BSTSingletonSDM<bhkCollisionFilter, ::BSTSingletonSDMOpStaticBuffer>::InitSDM();
 template void BSTSingletonSDM<bhkMultithreadedSystem, ::BSTSingletonSDMOpStaticBuffer>::InitSDM();
+template void BSTSingletonSDM<hknpBSShapeCodec, ::BSTSingletonSDMOpStaticBuffer>::InitSDM();
 template void BSTSingletonSDM<hknpBackfaceCollisionModifier, ::BSTSingletonSDMOpStaticBuffer>::InitSDM();
 template void BSTSingletonSDMBase<BSTSDMTraits<bhkBipedOrientationController, BSTSingletonSDMOpStaticBuffer<bhkBipedOrientationController>>>::InitSDM();
 template void BSTSingletonSDMBase<BSTSDMTraits<bhkCollisionFilter, BSTSingletonSDMOpStaticBuffer<bhkCollisionFilter>>>::InitSDM();
 template void BSTSingletonSDMBase<BSTSDMTraits<bhkMultithreadedSystem, BSTSingletonSDMOpStaticBuffer<bhkMultithreadedSystem>>>::InitSDM();
+template void BSTSingletonSDMBase<BSTSDMTraits<hknpBSShapeCodec, BSTSingletonSDMOpStaticBuffer<hknpBSShapeCodec>>>::InitSDM();
 template void BSTSingletonSDMBase<BSTSDMTraits<hknpBackfaceCollisionModifier, BSTSingletonSDMOpStaticBuffer<hknpBackfaceCollisionModifier>>>::InitSDM();
 template void BSTScatterTableKernel<BSTScatterTableTraits<hknpBSWorld *, hknpBSWorld *, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<hknpBSWorld *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<hknpBSWorld *, hknpBSWorld *, ::BSTSetKeyValuePolicy>>, 8>>::InitializeTable(BSTScatterTableEntry<hknpBSWorld *, hknpBSWorld *, ::BSTSetKeyValuePolicy> *);
 template void BSTSingletonSDM<bhkBipedOrientationController, ::BSTSingletonSDMOpStaticBuffer>::KillSDM();
@@ -530,6 +531,7 @@ template hknpBSShapeCodec & BSTSingletonSDM<hknpBSShapeCodec, ::BSTSingletonSDMO
 template hknpBSShapeCodec & BSTSingletonSDMBase<BSTSDMTraits<hknpBSShapeCodec, BSTSingletonSDMOpStaticBuffer<hknpBSShapeCodec>>>::QInstance();
 template bhkBipedOrientationController *& BSTSingletonSDMBase<BSTSDMTraits<bhkBipedOrientationController, BSTSingletonSDMOpStaticBuffer<bhkBipedOrientationController>>>::QInstancePtr();
 template hknpBSShapeCodec *& BSTSingletonSDMBase<BSTSDMTraits<hknpBSShapeCodec, BSTSingletonSDMOpStaticBuffer<hknpBSShapeCodec>>>::QInstancePtr();
+template bool bhkBlockStreamAllocator<2048>::QIsRootBlock(hkBlockStreamBase::Block const *) const;
 template bhkCharProxyController *const & BSTScatterTableDefaultKVStorage<bhkCharProxyController *, unsigned int>::QKey() const;
 template bhkCharRigidBodyController *const & BSTScatterTableDefaultKVStorage<bhkCharRigidBodyController *, unsigned int>::QKey() const;
 template bhkCharProxyController *const & BSTScatterTableEntry<bhkCharProxyController *, unsigned int, ::BSTScatterTableDefaultKVStorage>::QKey() const;
@@ -571,6 +573,8 @@ template hclClothInstance ** hkArrayBase<hclClothInstance *>::begin();
 template hclSimClothInstance ** hkArrayBase<hclSimClothInstance *>::begin();
 template hclTransformSet ** hkArrayBase<hclTransformSet *>::begin();
 template hclFullClothJob * hkArrayBase<hclFullClothJob>::begin();
+template void bhkBlockStreamAllocator<2048>::blockAllocBatch(hkBlockStreamBase::Block **, int);
+template void bhkBlockStreamAllocator<2048>::blockFreeBatch(hkBlockStreamBase::Block **, int);
 template void hkSignal2<hknpWorld *, hknpBodyManager *>::GlobalSlot<void (*)(hknpWorld *, hknpBodyManager *)>::call(hknpWorld *, hknpBodyManager *);
 template void hkSignal2<hknpWorld *, hknpConstraintManager *>::GlobalSlot<void (*)(hknpWorld *, hknpConstraintManager *)>::call(hknpWorld *, hknpConstraintManager *);
 template void hkSignal2<hknpWorld *, hknpMotionManager *>::GlobalSlot<void (*)(hknpWorld *, hknpMotionManager *)>::call(hknpWorld *, hknpMotionManager *);
@@ -596,7 +600,11 @@ template hclSimClothInstance ** hkArrayBase<hclSimClothInstance *>::end();
 template hclTransformSet ** hkArrayBase<hclTransformSet *>::end();
 template hclFullClothJob * hkArrayBase<hclFullClothJob>::end();
 template unsigned int hkMultiMapOperations<unsigned int>::equal(unsigned int, unsigned int);
+template void bhkBlockStreamAllocator<2048>::freeAllRemainingAllocations();
+template int bhkBlockStreamAllocator<2048>::getBytesUsed() const;
 template int hkArrayBase<hclFullClothJob>::getCapacity() const;
+template int bhkBlockStreamAllocator<2048>::getMaxBytesUsed() const;
+template void bhkBlockStreamAllocator<2048>::getMemoryStatistics(hkMemoryAllocator::MemoryStatistics &) const;
 template Dummy * hkMultiMap<unsigned int, unsigned int, hkMultiMapOperations<unsigned int>, hkContainerHeapAllocator>::getNext(Dummy *, unsigned int) const;
 template int hkArrayBase<hclClothInstance *>::getSize() const;
 template int hkArrayBase<hclTransformSet *>::getSize() const;
@@ -623,6 +631,8 @@ template void hkRefPtr<hkTaskQueue>::setAndDontIncrementRefCount(hkTaskQueue *);
 template void hkRefPtr<hkbnpPhysicsInterface>::setAndDontIncrementRefCount(hkbnpPhysicsInterface *);
 template void hkRefPtr<hknpBSWorld>::setAndDontIncrementRefCount(hknpBSWorld *);
 template void hkRefPtr<hknpBroadPhaseConfig>::setAndDontIncrementRefCount(hknpBroadPhaseConfig *);
+template struct Emit<void (hknpWorld::*)(hknpBodyId, hknpWorld::RebuildCachesMode), &hknpWorld::setBodyKeyframed>;
+template struct Emit<void (hknpWorld::*)(hknpBodyId, hknpWorld::RebuildCachesMode), &hknpWorld::setBodyStatic>;
 template hknpBSWorld const * hkRefPtr<hknpBSWorld const>::val() const;
 template hclBSClothParameterizedWindAction * hkRefPtr<hclBSClothParameterizedWindAction>::val() const;
 template hclClothInstance * hkRefPtr<hclClothInstance>::val() const;
@@ -634,11 +644,6 @@ template void DeferredPhysicsWorld::Command<hknpSetBodyPositionCommand>::operato
 template void DeferredPhysicsWorld::Command<hknpSetBodyTransformCommand>::operator delete(void *, void *);
 template void DeferredPhysicsWorld::Command<hknpSetBodyVelocityCommand>::operator delete(void *, void *);
 template void hkRefPtr<hclBSClothParameterizedWindAction>::operator delete(void *, void *);
-template hknpBSShapeCodec * BSTSingletonSDMOpStaticBuffer<hknpBSShapeCodec>::Create();
-template void BSTSingletonSDM<hknpBSShapeCodec, ::BSTSingletonSDMOpStaticBuffer>::InitSDM();
-template void BSTSingletonSDMBase<BSTSDMTraits<hknpBSShapeCodec, BSTSingletonSDMOpStaticBuffer<hknpBSShapeCodec>>>::InitSDM();
 template bool BSTArray<hkRefPtr<hclBSClothParameterizedWindAction>, BSTArrayHeapAllocator>::SetSize(unsigned int);
 template hkBool hkArrayBase<hclFullClothJob>::isEmpty() const;
-template struct Emit<void (hknpWorld::*)(hknpBodyId, hknpWorld::RebuildCachesMode), &hknpWorld::setBodyKeyframed>;
-template struct Emit<void (hknpWorld::*)(hknpBodyId, hknpWorld::RebuildCachesMode), &hknpWorld::setBodyStatic>;
 #endif

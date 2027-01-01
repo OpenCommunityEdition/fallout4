@@ -35,83 +35,6 @@ Object_14220ac40* GFx_MouseState_ctor(Object_14220ac40* object)
 }
 }   // namespace f4m_14220ac40
 
-// @f4 0x14220ac80
-// Scaleform::GFx::InputEventsQueue::AddAccelerometerEvent   gfx_input.cpp:273
-namespace f4m_14220ac90 {
-// src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
-
-namespace Scaleform { namespace GFx { class InputEventsQueue; } }
-
-void GFx_InputEventsQueue_AddAccelerometerEvent(Scaleform::GFx::InputEventsQueue* object, int type, double first, double second, double third, double fourth);
-
-namespace Scaleform { namespace GFx {
-
-class InputEventsQueueEntry
-{
-public:
-    uint32_t unknown000;
-    uint8_t unknown004[4];
-    int unknown008;
-    double unknown010;
-    double unknown018;
-    double unknown020;
-    double unknown028;
-};
-
-class InputEventsQueue
-{
-    friend void f4m_14220ac90::GFx_InputEventsQueue_AddAccelerometerEvent(InputEventsQueue* object, int type, double first, double second, double third, double fourth);
-protected:
-    InputEventsQueueEntry* AddEmptyQueueEntry();
-};
-
-} }
-
-void GFx_InputEventsQueue_AddAccelerometerEvent(Scaleform::GFx::InputEventsQueue* object, int type, double first, double second, double third, double fourth)
-{
-    Scaleform::GFx::InputEventsQueueEntry* entry = object->AddEmptyQueueEntry();
-    entry->unknown000 = 5;
-    entry->unknown008 = type;
-    entry->unknown010 = first;
-    entry->unknown018 = second;
-    entry->unknown020 = third;
-    entry->unknown028 = fourth;
-}
-}   // namespace f4m_14220ac90
-
-// @f4 0x14220ace0
-// Scaleform::GFx::InputEventsQueue::AddEmptyQueueEntry   gfx_input.cpp:141
-namespace f4m_14220acf0 {
-struct RingBuffer_14220acf0
-{
-    uint8_t unk00[0x1f40];
-    uint64_t head;      
-    uint64_t tail;      
-};
-
-uint8_t* GFx_InputEventsQueue_AddEmptyQueueEntry(RingBuffer_14220acf0* buffer)
-{
-    if (buffer->tail == 0x64)
-    {
-        ++buffer->head;
-        uint64_t next = buffer->head;
-        buffer->tail = 0x63;
-        if (next == 0x64)
-            next = 0;
-        buffer->head = next;
-    }
-
-    uint64_t tail = buffer->tail;
-    uint64_t index = buffer->head + tail;
-    if (index >= 0x64)
-        index -= 0x64;
-
-    buffer->tail = tail + 1;
-
-    return (uint8_t*)buffer + index * 0x50;
-}
-}   // namespace f4m_14220acf0
-
 // @f4 0x14220ada0
 // Scaleform::GFx::InputEventsQueue::AddGeolocationEvent   gfx_input.cpp:285
 namespace f4m_14220adb0 {
@@ -349,43 +272,6 @@ namespace Scaleform
 	}
 }
 }   // namespace f4m_14220afe0
-
-// @f4 0x14220b0e0
-// Scaleform::GFx::EventId::ConvertToButtonKeyCode   gfx_input.cpp:412
-namespace f4m_14220b0f0 {
-struct EventId_14220b0f0 {
-    unsigned long long unk00;
-    unsigned int keyCode;
-    unsigned char asciiCode;
-};
-
-// src: PC_PDB_2019 0x14220b0f0
-int fn_14220b0f0(const EventId_14220b0f0* ev) {
-    int res = 0;
-    switch (ev->keyCode) {
-    case 37: res = 1; break;
-    case 39: res = 2; break;
-    case 36: res = 3; break;
-    case 35: res = 4; break;
-    case 45: res = 5; break;
-    case 46: res = 6; break;
-    case 8:  res = 8; break;
-    case 13: res = 13; break;
-    case 38: res = 14; break;
-    case 40: res = 15; break;
-    case 33: res = 16; break;
-    case 34: res = 17; break;
-    case 9:  res = 18; break;
-    case 27: res = 19; break;
-    default:
-        if (ev->asciiCode >= 0x20) {
-            res = ev->asciiCode;
-        }
-        break;
-    }
-    return res;
-}
-}   // namespace f4m_14220b0f0
 
 // @f4 0x14220b250
 // Scaleform::GFx::InputEventsQueue::GetEntry   gfx_input.cpp:312

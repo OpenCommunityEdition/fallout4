@@ -1,3 +1,4 @@
+#include "bscore/bsspinlock.h"
 #include "bshavok/bhkvisualdebugger.h"
 #include "bshavok/bhkworld.h"
 #include "bsmain/xinisetting.h"
@@ -23,6 +24,8 @@ namespace { extern bhkVisualDebugger::ColorQueryI *pColorQuery; }
 namespace {
 
 SettingT<INISettingCollection> bregisterAllVDBViewersS("bRegisterAllVDBViewers:HAVOK", false);
+BSSpinLock ColorLock;
+BSSpinLock WorldLock;
 
 void UpdateDebugColor() {}
 

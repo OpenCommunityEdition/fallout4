@@ -66,3 +66,13 @@ void NiBSplineCompPoint3Interpolator::SaveBinary(NiStream &kStream) {
     NiBinaryStream *s = &kStream.Ostr();
     s->Write(m_afCompScalars, 8);
 }
+
+bool NiBSplineCompPoint3Interpolator::IsEqual(NiObject *pkObject) {
+    if (!NiBSplinePoint3Interpolator::IsEqual(pkObject))
+        return false;
+    for (unsigned int ui = 0; ui < 2; ++ui) {
+        if (m_afCompScalars[ui] != static_cast<NiBSplineCompPoint3Interpolator *>(pkObject)->m_afCompScalars[ui])
+            return false;
+    }
+    return true;
+}

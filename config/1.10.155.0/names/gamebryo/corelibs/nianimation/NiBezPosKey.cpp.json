@@ -19,8 +19,6 @@
 },
 "3": {
 "?MaxBezierTangentRate@f4m_141c4bf10@@YAMPEBUBezierPositionKey@1@I@Z": "?ComputeMaxCurvature@NiBezPosKey@@KAMPEAVNiAnimationKey@@I@Z",
-"?NiBezPosKey_Equal@f4m_141c4c2e0@@YA_NPEBUNiBezPosKey@1@0@Z": "?Equal@NiBezPosKey@@KA_NAEBVNiAnimationKey@@0@Z",
-"?NiPosKey_Equal@f4m_141c4c2e0@@YA_NPEBUNiPosKey@1@0@Z": "?Equal@NiPosKey@@KA_NAEBVNiAnimationKey@@0@Z",
 "?NiPosKey_ms_fSampleDelta@f4m_141c4bf10@@3MA": "?ms_fSampleDelta@NiPosKey@@1MA",
 "?NiPosKey_ms_iSampleSize@f4m_141c4bf10@@3HA": "?ms_iSampleSize@NiPosKey@@1HA"
 },

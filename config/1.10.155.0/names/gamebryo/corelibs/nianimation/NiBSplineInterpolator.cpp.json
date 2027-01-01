@@ -1,8 +1,4 @@
 {
-"2": {
-"?IsEqual@NiBSplineInterpolator@f4m_141c55b80@@UEAA_NPEAVNiObject@2@@Z": "?IsEqual@NiBSplineInterpolator@@UEAA_NPEAVNiObject@@@Z",
-"?NiInterpolator_IsEqual@NiInterpolator@f4m_141c55b80@@QEAA_NPEAVNiObject@2@@Z": "?IsEqual@NiInterpolator@@UEAA_NPEAVNiObject@@@Z"
-},
 "3": {
 "?GetAllocatedSize@NiBSplineInterpolator@f4m_141c55d20@@UEBAIG@Z": "?GetAllocatedSize@NiBSplineInterpolator@@UEBAIG@Z",
 "?NiBSplineBasisData_GetDegree3Basis@f4m_141c55ca0@@YA_K_K@Z": "?GetDegree3Basis@NiBSplineBasisData@@QEAAAEAV?$NiBSplineBasis@M$02@@XZ",

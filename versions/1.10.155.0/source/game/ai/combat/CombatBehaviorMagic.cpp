@@ -89,6 +89,12 @@ float CombatBehaviorContextMagic::CalcMagicHoldTime() const {
     return spCaster->CalcMagicHoldTime(CombatBehaviorController::QCurrentThread()->QController()->QCombatController());
 }
 
+void CombatBehaviorCastImmediateSpell::Exit() {
+    CombatBehaviorContextMagic *pcontext = GetContext();
+    if (pcontext->CheckCasting())
+        pcontext->StopCast();
+}
+
 void CombatBehaviorCastImmediateSpell::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) const {
     HoldTimer.SaveGame(apSaveGameBuffer);
     apSaveGameBuffer->SaveData(&bDualCast, 1, 0);
@@ -97,6 +103,12 @@ void CombatBehaviorCastImmediateSpell::SaveGame(BGSSaveFormBuffer *apSaveGameBuf
 void CombatBehaviorCastImmediateSpell::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
     HoldTimer.LoadGame(apLoadGameBuffer);
     apLoadGameBuffer->LoadData(&bDualCast, 1);
+}
+
+void CombatBehaviorCastConcentrationSpell::Exit() {
+    CombatBehaviorContextMagic *pcontext = GetContext();
+    if (pcontext->CheckCasting())
+        pcontext->StopCast();
 }
 
 void CombatBehaviorCastConcentrationSpell::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) const {

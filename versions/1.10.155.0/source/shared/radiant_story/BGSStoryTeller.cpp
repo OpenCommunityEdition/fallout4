@@ -1,3 +1,4 @@
+#include "bscore/bsspinlock.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstevent.h"
 #include "bscore/bstsingleton.h"
@@ -15,6 +16,8 @@ namespace { extern bool bUseTimedFind; }
 namespace {
 
 SettingT<INISettingCollection> fStoryTellerQuestFindTime("fStoryTellerQuestFindTime:General", 2.0f);
+BSSpinLock QuestArrayLock;
+BSSpinLock FindQuestLock;
 
 #ifdef BETAVERSION
 SettingT<INISettingCollection> bShowStartUpQuestTiming("bShowStartUpQuestTiming:General", false);

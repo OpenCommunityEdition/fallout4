@@ -6,22 +6,12 @@
 "?g_XMOne@DirectX@f4m_141c6f420@@3UXMVECTORF32@12@B": "?g_XMOne@DirectX@@3UXMVECTORF32@1@B"
 },
 "5": {
-"??0ContextSave_NiPSysDragModifier_CreateClone@f4m_141c6ef50@@QEAA@I@Z": "?CreateClone@NiPSysDragModifier@@UEAAPEAVNiObject@@AEAVNiCloningProcess@@@Z",
 "?BSCRC32_GenerateCRC@f4m_141c6f8b0@@YAXPEAI_KI@Z": "?GenerateCRC@BSCRC32@@YAXAEAI_KI@Z",
-"?DAT_1438cc980@f4m_141c6ef50@@3DA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@f4m_141c6ef50@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?MemoryManager_Allocate@f4m_141c6ef50@@YAPEAXPEAXII_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
-"?MemoryManager_UpdateInitState@f4m_141c6ef50@@YAXPEAX0@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?NiPSysDragModifier_CreateClone@f4m_141c6ef50@@YAPEAUNiObject@1@PEAUNiPSysDragModifier@1@PEAUNiCloningProcess@1@@Z": "?CreateClone@NiPSysDragModifier@@UEAAPEAVNiObject@@AEAVNiCloningProcess@@@Z",
 "?NiPSysDragModifier_ProcessClone@f4m_141c6f8b0@@YAXPEAUNiPSysDragModifier@1@PEAUNiCloningProcess@1@@Z": "?ProcessClone@NiPSysDragModifier@@UEAAXAEAVNiCloningProcess@@@Z",
-"?NiPSysDragModifier_ctor@f4m_141c6ef50@@YAPEAUNiPSysDragModifier@1@PEAX@Z": "??0NiPSysDragModifier@@IEAA@XZ",
 "?NiPSysDragModifier_ms_RTTI@f4m_142af3220@@3UTypeRegistration@1@A": "?ms_RTTI@NiPSysDragModifier@@2VNiRTTI@@B",
-"?NiPSysModifier_CopyMembers@f4m_141c6ef50@@YAXPEAX00@Z": "?CopyMembers@NiPSysModifier@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z",
 "?NiPSysModifier_ProcessClone@f4m_141c6f8b0@@YAXPEAVNiObject@@PEAX@Z": "?ProcessClone@NiPSysModifier@@UEAAXAEAVNiCloningProcess@@@Z",
 "?NiPSysModifier_ms_RTTI@f4m_142af3220@@3UTypeInfo@1@A": "?ms_RTTI@NiPSysModifier@@2VNiRTTI@@B",
 "?NiRTTI_ctor@f4m_142af3220@@YAXPEAUTypeRegistration@1@PEBDPEAUTypeInfo@1@@Z": "??0NiRTTI@@QEAA@PEBDPEBV0@@Z",
-"?Restore@ContextSave_NiPSysDragModifier_CreateClone@f4m_141c6ef50@@QEAAXXZ": "?CreateClone@NiPSysDragModifier@@UEAAPEAVNiObject@@AEAVNiCloningProcess@@@Z",
-"?etMemContextS@f4m_141c6ef50@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A",
 "?init_ms_RTTI@f4m_142af3220@@YAXXZ": "`dynamic initializer for 'NiPSysDragModifier::ms_RTTI''"
 }
 }

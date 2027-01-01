@@ -218,66 +218,6 @@ void HUDCrosshair::UpdateReticleState() throw()
 }
 }   // namespace f4m_140a23e40
 
-// @f4 0x140a25fa0
-// BSTValueEventSink<HUDRolloverIsCrime>::CopyEventData   bstvalueevent.h:238
-namespace f4m_140a25fb0 {
-// BSSpinLock::Lock  // src: PDB 1.10.155
-extern void BSSpinLock_Lock(BSSpinLock* apLock, const char* apId);
-
-struct BSTOptionalBool {
-    char value;
-    bool hasValue;
-};
-
-struct BSTEventValueData {
-    BSTOptionalBool OptionalValue;
-    bool EventReceived;
-};
-
-// BSTValueEventSink_140a25fb0<PlayerWeaponReloadEvent>  // src: PDB 1.10.155
-struct BSTValueEventSink_140a25fb0 {
-    void* vftable;
-    BSTEventValueData EventDataStruct;
-    BSSpinLock DataLock;
-
-    BSTEventValueData* CopyEventData(BSTEventValueData* result, int eActionFlag);
-};
-
-BSTEventValueData* BSTValueEventSink_140a25fb0::CopyEventData(BSTEventValueData* result, int eActionFlag)
-{
-    BSSpinLock* p_DataLock = &DataLock;
-    BSSpinLock_Lock(p_DataLock, nullptr);
-    result->OptionalValue.hasValue = false;
-    if (EventDataStruct.OptionalValue.hasValue)
-    {
-        result->OptionalValue.value = EventDataStruct.OptionalValue.value;
-        std::atomic_signal_fence(std::memory_order_seq_cst);
-        result->OptionalValue.hasValue = true;
-    }
-    result->EventReceived = EventDataStruct.EventReceived;
-    if (0 != (eActionFlag & 1))
-        EventDataStruct.EventReceived = false;
-    if (0 != (eActionFlag & 2) && EventDataStruct.OptionalValue.hasValue)
-        EventDataStruct.OptionalValue.hasValue = false;
-    if (p_DataLock != nullptr)
-    {
-        long lockCount = (long)p_DataLock->lockCount;
-        long last = lockCount - 1;
-        if (last == 0)
-        {
-            p_DataLock->owningThread = (unsigned)last;
-            _mm_mfence();
-            _InterlockedCompareExchange((long*)&p_DataLock->lockCount, last, lockCount);
-        }
-        else
-        {
-            _InterlockedDecrement((long*)&p_DataLock->lockCount);
-        }
-    }
-    return result;
-}
-}   // namespace f4m_140a25fb0
-
 // @f4 0x142a79650
 // `dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity''   bsresourceentrydb.h:534
 namespace f4m_142a79660 {

@@ -5,10 +5,10 @@ class __declspec(dllexport) CombatBehaviorEnableBlackboardFlag;
 class __declspec(dllexport) CombatBehaviorFlee;
 class __declspec(dllexport) CombatBehaviorHide;
 class __declspec(dllexport) CombatBehaviorMoveToReference;
+class __declspec(dllexport) CombatPathingGoalPolicyFindCover;
 class __declspec(dllexport) CombatPathingSearchArea;
 class __declspec(dllexport) CombatBehaviorForceSuccess;
 class __declspec(dllexport) CombatBehaviorAccessors;
-class __declspec(dllexport) CombatState;
 class __declspec(dllexport) BGSWorldLocation;
 class __declspec(dllexport) CombatBehaviorTrackTarget;
 
@@ -71,7 +71,6 @@ class __declspec(dllexport) CombatBehaviorTrackTarget;
 #include "game/ai/combat/combatsharedpath.h"
 #include "game/ai/combat/combatsharedpath.inl"
 #include "game/ai/combat/combatstate.h"
-#include "game/ai/combat/combatthreatmap.h"
 #include "game/ai/combat/combattunnelpath.h"
 #include "game/ai/combat/combatutilities.h"
 #include "game/ai/playercharacter.h"
@@ -543,6 +542,7 @@ template CombatBehaviorContextFlee * CombatBehaviorContext<CombatBehaviorContext
 template CombatBehaviorContextFlee * CombatBehaviorContextChild<CombatBehaviorContextFlee, CombatBehaviorAction>::GetContext() const;
 template CombatPathingGoalPolicy * CombatNavmeshSearchT<CombatPathingGoalPolicyFlee, CombatPathingSearchPolicyTunnel<CombatPathingSearchPolicyStandard>>::GetGoalPolicy(unsigned int);
 template CombatPathingGoalPolicy * CombatNavmeshSearchT<CombatPathingGoalPolicyFlee, CombatPathingSearchPolicyStandard>::GetGoalPolicy(unsigned int);
+template struct Emit<AITimeStamp (CombatState::*)(), &CombatState::GetLastDamagedTimeStamp>;
 template unsigned int CombatBehaviorStaticBlackboardBase<CombatBehaviorContextFlee, CombatBehaviorContextBase>::GetMemberSize();
 template unsigned int CombatBehaviorContext<CombatBehaviorContextFlee>::GetObjectExtraSize();
 template unsigned int CombatBlackboardMember<CombatBlackboardMemberBase, BSTTuple<TESObjectREFR *, AITimeStamp>>::GetObjectSize() const;
@@ -653,6 +653,7 @@ template void CombatStaticBlackboard<CombatBehaviorStaticBlackboardBase<CombatBe
 template void CombatBlackboardMember<CombatBlackboardMemberBase, BSTTuple<TESObjectREFR *, AITimeStamp>>::SaveObject(BGSSaveGameBuffer *, void *) const;
 template CombatNavmeshSearch::STATE CombatNavmeshSearchT<CombatPathingGoalPolicyFlee, CombatPathingSearchPolicyTunnel<CombatPathingSearchPolicyStandard>>::Search();
 template CombatNavmeshSearch::STATE CombatNavmeshSearchT<CombatPathingGoalPolicyFlee, CombatPathingSearchPolicyStandard>::Search();
+template struct Emit<void (CombatState::*)(bool), &CombatState::SetFleeing>;
 template void CombatPathRequest<CombatPathingRequestGeneric<CombatPathingGoalPolicyFlee, CombatPathingSearchPolicyStandard>>::SetRequest(CombatPathingRequest *);
 template void CombatPathT<CombatSharedPathT<CombatCoveredPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyFlee, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>::SetupDestination();
 template void CombatPathT<CombatSharedPathT<CombatPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyFlee, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>::SetupDestination();
@@ -730,8 +731,6 @@ template void CombatPathT<CombatSharedPathT<CombatCoveredPath>, CombatPathReques
 template void CombatPathT<CombatSharedPathT<CombatPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyFlee, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>::DisplayRequestDebugText(CombatDebugText const &) const;
 template void CombatPathT<CombatCoveredPath, CombatPathRequestGeneric<CombatPathingGoalPolicyFlee, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>::DisplayRequestDebugText(CombatDebugText const &) const;
 template void CombatPathT<CombatPath, CombatPathRequestGeneric<CombatPathingGoalPolicyFlee, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>::DisplayRequestDebugText(CombatDebugText const &) const;
-template struct Emit<AITimeStamp (CombatState::*)(), &CombatState::GetLastDamagedTimeStamp>;
 template char const * CombatPathRequestGeneric<CombatPathingGoalPolicyFlee, CombatPathingSearchPolicyStandard>::GetRequestType();
 template CombatNavmeshSearch::STATE CombatNavmeshSearchTunnel<CombatPathingGoalPolicyFlee, CombatPathingSearchPolicyStandard>::Search();
-template struct Emit<void (CombatState::*)(bool), &CombatState::SetFleeing>;
 #endif

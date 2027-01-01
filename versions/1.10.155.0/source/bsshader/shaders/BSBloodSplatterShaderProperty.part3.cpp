@@ -6,71 +6,6 @@
 #include "NiRefObject.h"
 #include "BSTArray.h"
 
-// @f4 0x1428326c0
-// BSBloodSplatterShaderProperty::CopyMembers   bsbloodsplattershaderproperty.cpp:67
-namespace f4m_1428326d0 {
-class NiCloningProcess;
-
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount()
-    {
-        long lNewCount = _InterlockedDecrement(&m_uiRefCount);
-        if (lNewCount == 0)
-            DeleteThis();
-    }
-    long m_uiRefCount;
-};
-
-class NiSourceTexture : public NiRefObject {
-};
-
-template <class T>
-class NiPointer {
-public:
-    NiPointer& operator=(const NiPointer& arPointer)
-    {
-        T* pOld = m_pObject;
-        T* pNew = arPointer.m_pObject;
-        if (pOld != pNew) {
-            if (pNew)
-                pNew->IncRefCount();
-            m_pObject = pNew;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    T* m_pObject;
-};
-
-class BSShaderProperty {
-public:
-    void CopyMembers(BSShaderProperty* apDest, NiCloningProcess& arProcess);
-    unsigned char pad00[0x70];
-};
-
-class BSBloodSplatterShaderProperty : public BSShaderProperty {
-public:
-    void CopyMembers(BSBloodSplatterShaderProperty* apDest, NiCloningProcess& arProcess);
-
-    NiPointer<NiSourceTexture> spBloodTextures[3];
-    uint32_t uiTextureType;
-};
-
-// src: PC_PDB_2019 0x1428326d0
-void BSBloodSplatterShaderProperty::CopyMembers(BSBloodSplatterShaderProperty* apDest, NiCloningProcess& arProcess)
-{
-    BSShaderProperty::CopyMembers(apDest, arProcess);
-    for (int i = 0; i < 3; ++i)
-        apDest->spBloodTextures[i] = spBloodTextures[i];
-    apDest->uiTextureType = uiTextureType;
-}
-}   // namespace f4m_1428326d0
-
 // @f4 0x142832750
 // BSBloodSplatterShaderProperty::BSBloodSplatterShaderProperty   bsbloodsplattershaderproperty.cpp:84
 namespace f4m_142832760 {
@@ -159,40 +94,6 @@ BloodSplatterPassList* GetRenderPasses(BloodSplatterShaderPropertyView* property
     return &property->renderPasses;
 }
 }   // namespace f4m_142832860
-
-// @f4 0x142832900
-// BSBloodSplatterShaderProperty::ForEachTexture   bsbloodsplattershaderproperty.cpp:158
-namespace f4m_142832910 {
-struct BloodSplatterTexture_142832910;
-
-struct TextureVisitor_142832910 {
-    virtual void Slot0();
-    virtual int Visit(BloodSplatterTexture_142832910* texture);
-};
-
-struct BSBloodSplatterShaderProperty {
-    char unknown[0x70];
-    BloodSplatterTexture_142832910* textures[3];
-
-    int BSBloodSplatterShaderProperty_ForEachTexture(TextureVisitor_142832910* visitor);
-};
-
-int BSBloodSplatterShaderProperty::BSBloodSplatterShaderProperty_ForEachTexture(TextureVisitor_142832910* visitor)
-{
-    unsigned index = 0;
-    BloodSplatterTexture_142832910* const* texture = textures;
-    int result;
-    do {
-        result = visitor->Visit(*texture);
-        if (result <= 0) {
-            break;
-        }
-        ++index;
-        ++texture;
-    } while (index < 3);
-    return result;
-}
-}   // namespace f4m_142832910
 
 // @f4 0x1428329a0
 // BSBloodSplatterShaderProperty::SetFadeSourceRecurse   bsbloodsplattershaderproperty.cpp:190

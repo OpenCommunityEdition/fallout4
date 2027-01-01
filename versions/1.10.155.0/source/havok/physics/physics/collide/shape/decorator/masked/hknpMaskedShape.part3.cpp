@@ -63,65 +63,6 @@ uint64_t * hknpMaskedShape_ctor(uint64_t * __restrict a1)
 }
 }   // namespace f4m_141e14310
 
-// @f4 0x141e14450
-// hknpMaskedShape::hknpMaskedShape   hknpmaskedshape.cpp:47
-namespace f4m_141e14460 {
-class hknpShapeKeyMask;
-class hknpMaskedShape;
-
-// hknpDecoratorShape: polymorphic base, 64 bytes (the decorated shape is its last member).
-class hknpDecoratorShape
-{
-public:
-    hknpDecoratorShape(hkFinishLoadedObjectFlag f);
-    virtual void unused0();
-    char m_base[56];
-};
-
-// hknpShapeSignals: the two handlers of a shape, both null on a freshly constructed one.
-struct hknpShapeSignals
-{
-    void* m_shapeMutated;
-    void* m_shapeDestroyed;
-};
-
-class hknpMaskedShape : public hknpDecoratorShape
-{
-public:
-    struct MaskWrapper
-    {
-        // Q14: noalias says what the constructor does (it writes only through its own object); declared so, the
-        // constructor below is the game's register for register (this kept in rdi), otherwise it keeps this in rbx.
-        __declspec(noalias) void hknpMaskedShape_MaskWrapper_ctor_2(hkFinishLoadedObjectFlag f);
-        void* m_vtable;
-        hknpMaskedShape* m_maskedShape;
-    };
-
-    hknpMaskedShape(hkFinishLoadedObjectFlag f);
-
-    hknpShapeKeyMask* m_mask;
-    MaskWrapper m_maskWrapper;
-    hknpShapeSignals m_mutationSignals;
-    int m_maskSize;
-};
-
-// src: PC_PDB_2019 0x141e14460
-// hknpMaskedShape::MaskWrapper::MaskWrapper (0x141e14890) is not bound by its name: it is called as hknpMaskedShape_MaskWrapper_ctor_2.
-hknpMaskedShape::hknpMaskedShape(hkFinishLoadedObjectFlag f)
-    : hknpDecoratorShape(f)
-{
-    m_maskWrapper.hknpMaskedShape_MaskWrapper_ctor_2(f);
-
-    m_mutationSignals.m_shapeMutated = 0;
-    m_mutationSignals.m_shapeDestroyed = 0;
-
-    if (f.m_finishing)
-    {
-        m_maskWrapper.m_maskedShape = this;
-    }
-}
-}   // namespace f4m_141e14460
-
 // @f4 0x141e144a0
 // hknpMaskedShape::resetMask   hknpmaskedshape.cpp:91
 namespace f4m_141e144b0 {
@@ -215,70 +156,6 @@ void hknpMaskedShape_resetMask(MainObject_141e144b0* object)
     object->unkf8();
 }
 }   // namespace f4m_141e144b0
-
-// @f4 0x141e14560
-// hknpMaskedShape::getShapeKeys   hknpmaskedshape.cpp:183
-namespace f4m_141e14570 {
-class hknpShapeKeyMask;
-struct hknpShapeKeyPath { unsigned int m_key; unsigned int m_pad; };
-
-class hknpShape
-{
-public:
-    struct GetShapeKeysConfig
-    {
-        hknpShapeKeyPath m_parentShapeKeyPath;
-        const hknpShapeKeyMask* m_mask;
-        int m_levelOfDetail;
-    };
-
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
-    virtual void vf18();
-    virtual void vf19();
-    virtual int getShapeKeys(unsigned int* shapeKeysOut, int capacity, unsigned int previousKey, const GetShapeKeysConfig& config) const;
-    unsigned char pad08[0x28];
-};
-
-class hknpDecoratorShape : public hknpShape
-{
-public:
-    const hknpShape* m_child;   // 0x30
-    unsigned char pad38[8];
-};
-
-class hknpMaskedShape : public hknpDecoratorShape
-{
-public:
-    virtual int getShapeKeys(unsigned int* shapeKeysOut, int capacity, unsigned int previousKey, const GetShapeKeysConfig& config) const;
-    hknpShapeKeyMask* m_mask;   // 0x40
-};
-
-// src: PC_PDB_2019 0x141e14570
-int hknpMaskedShape::getShapeKeys(unsigned int* shapeKeysOut, int capacity, unsigned int previousKey, const GetShapeKeysConfig& config) const
-{
-    const hknpShape* child = m_child;
-    GetShapeKeysConfig childConfig = config;
-    childConfig.m_mask = m_mask;
-    return child->getShapeKeys(shapeKeysOut, capacity, previousKey, childConfig);
-}
-}   // namespace f4m_141e14570
 
 // @f4 0x141e145e0
 // hknpMaskedShape::queryAabbImpl   hknpmaskedshape.cpp:130

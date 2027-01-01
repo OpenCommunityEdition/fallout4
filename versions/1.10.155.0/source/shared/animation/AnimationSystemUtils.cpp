@@ -66,8 +66,61 @@ namespace { extern BSTSmartPointer<BShkbHkxDB::QueuedHandles, BSTSmartPointerGam
 
 namespace {
 
+BGSDefaultObject ActionInitializeToBaseStateDO_SC("ActionInitializeToBaseState_DO", 6,
+    "The action to get called to reinitialize the graph into it's current default state.");
+
+BGSDefaultObject ActionInstantInitializeToBaseStateDO_SC("ActionInstantInitializeToBaseState_DO", 6,
+    "The action to get called to reinitialize the graph into it's current default state instantly.");
+
+BGSDefaultObject ActionIdleFlavorDO_SC("ActionIdleFlavor_DO", 6, "The action to get called to play a flavor idle.");
+
+BGSDefaultObject ActionChangeAnimArchetypeDO_SC("ActionChangeAnimArchetype_DO", 6,
+    "The action to get called to transition to a new anim archetype.");
+
+BGSDefaultObject ActionChangeAnimFlavorDO_SC("ActionChangeAnimFlavor_DO", 6,
+    "The action to get called to transition to a new anim flavor type.");
+
+BGSDefaultObject ActionEnterDialogueCameraStateDO_SC("ActionEnterDialogueCameraState_DO", 6,
+    "The action to get called when entering the dialogue camera state.");
+
+BGSDefaultObject ActionDeferredKillDO_SC("ActionDeferredKill_DO", 6, "The action to get called when a deferred kill occurs.");
+
+BGSDefaultObject ActionUnconsciousStateStartDO_SC("ActionUnconsciousStateStart_DO", 6,
+    "The action that gets called when entering into the unconscious state.");
+
+BGSDefaultObject ActionUnconsciousStateEndDO_SC("ActionUnconsciousStateEnd_DO", 6,
+    "he action that gets called when exiting from the unconscious state.");
+
+BGSDefaultObject ActionInstantAttackReset_DO("ActionInstantAttackReset_DO", 6,
+    "The action to call when you only want to instant reset the graph's attack state.");
+
+BGSDefaultObject ActionPerkCannibalDO_SC("ActionPerkCannibal_DO", 6, "The action that gets called when beginning the cannibal state.");
+BGSDefaultObject ActionPerkSandmanDO_SC("ActionPerkSandman_DO", 6, "The action that gets called when beginning a sandman kill.");
+
+BGSDefaultObject ActionFlinchStartDO_SC("ActionFlinchStart_DO", 6,
+    "The action that gets called when an actor has been hit with a basic damaging attack.");
+
+BGSDefaultObject RobotModCameraSwitchDO_SC("RobotModCameraSwitchDO_SC", 6,
+    "The action that gets called when the player presses a camera switch button in robot mod menu.");
+
+BGSDefaultObject IdleFemaleToMaleSwitchDO_SC("IdleFemaleToMaleSwitch_DO", 81, "Chargen Only: The idle to change the female to male");
+BGSDefaultObject IdleMaleToFemaleSwitchDO_SC("IdleMaleToFemaleSwitch_DO", 81, "Chargen Only: The idle to change the male to female.");
+
+BGSDefaultObject IdleFemaleFrontBodyMenuDO_SC("IdleFemaleFrontBodyMenu_DO", 81,
+    "Chargen Only: The idle to change the camera/actor into female body modification mode.");
+
+BGSDefaultObject IdleMaleFrontBodyMenuDO_SC("IdleMaleFrontBodyMenu_DO", 81,
+    "Chargen Only: The idle to change the camera/actor into male body modification mode.");
+
+BGSDefaultObject IdleSurgeryMenuBodyCamStartDO_SC("IdleSurgeryMenuBodyCamStart_DO", 81,
+    "Plastic Surgery: The idle to change the camera/actor into male body modification mode.");
+
+BGSDefaultObject IdleSurgeryMenuBodyCamEndDO_SC("IdleSurgeryMenuBodyCamEnd_DO", 81,
+    "Plastic Surgery: The idle to change the camera/actor out of male body modification mode.");
+
 SettingT<INISettingCollection> bApplyFootSyncVelocityChangeS("bApplyFootSyncVelocityChange:Animation", true);
 SettingT<INISettingCollection> fMaxVelocityChangePercentS("fMaxVelocityAdjustPercent:Animation", 0.3f);
+BSTSmallArray<BSFixedString, 4> SyncPointEventNames;
 
 float ConvertToClipTime(const AnimationSystemUtils::UtilsClipData &arClipData, float afTime) {
     if (arClipData.fPlaybackSpeed > 0.0f)

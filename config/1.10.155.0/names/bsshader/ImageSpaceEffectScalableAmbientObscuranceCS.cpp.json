@@ -47,7 +47,6 @@
 "?ImageSpaceEffectScalableAmbientObscuranceCS_ActivateEditorMode@f4m_14286c920@@YAXPEAUImageEffect@1@@Z": "?ActivateEditorMode@ImageSpaceEffectScalableAmbientObscuranceCS@@QEAAXXZ",
 "?ImageSpaceEffectScalableAmbientObscuranceCS_ActivateFullResolution@f4m_14286d3b0@@YAXPEAUImageEffect@1@@Z": "?ActivateFullResolution@ImageSpaceEffectScalableAmbientObscuranceCS@@QEAAXXZ",
 "?ImageSpaceEffectScalableAmbientObscuranceCS_IsDownscaled@f4m_14286c140@@3_NA": "?IsDownscaled@ImageSpaceEffectScalableAmbientObscuranceCS@@2_NA",
-"?ImageSpaceEffectScalableAmbientObscuranceCS_ToggleSAO@f4m_14286c540@@YAXPEAUObject_14286c540@1@@Z": "?ToggleSAO@ImageSpaceEffectScalableAmbientObscuranceCS@@QEAAXXZ",
 "?ImageSpaceEffectScalableAmbientObscuranceCS_dtor@f4m_14286d8d0@@YAXPEAXH@Z": "??1ImageSpaceEffectScalableAmbientObscuranceCS@@UEAA@XZ",
 "?ImageSpaceEffectScalableAmbientObscuranceCS_scalar_deleting_destructor@f4m_14286d8d0@@YAPEAXPEAXH@Z": "??_EImageSpaceEffectScalableAmbientObscuranceCS@@UEAAPEAXI@Z",
 "?ImageSpaceEffectScalableAmbientObscurance_fBias@f4m_14286c140@@3MA": "?fBias@ImageSpaceEffectScalableAmbientObscurance@@2MA",

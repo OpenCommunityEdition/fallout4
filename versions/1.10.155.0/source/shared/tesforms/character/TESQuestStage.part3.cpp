@@ -753,23 +753,6 @@ void* init_HandleManagerLock(void) {
 }
 }   // namespace f4m_1429d7570
 
-// @f4 0x1429d75a0
-// `dynamic initializer for '`anonymous namespace'::StageItemFinishedCallback::sCallbackTypeC''   tesqueststage.cpp:98
-namespace f4m_1429d75b0 {
-class BSFixedString;
-
-extern BSFixedString DAT_1459db198;
-extern void BSFixedString_ctor(BSFixedString* value, const char* text);
-extern void destroy_sCallbackTypeC();
-extern int atexit_f(void (*cleanup)());
-
-void init_sCallbackTypeC()
-{
-    BSFixedString_ctor(&DAT_1459db198, "QuestStage");
-    atexit_f(destroy_sCallbackTypeC);
-}
-}   // namespace f4m_1429d75b0
-
 // @f4 0x1429d7620
 // `anonymous namespace'::`dynamic initializer for 'LogEntryS''   tesqueststage.cpp:28
 namespace f4m_1429d7630 {
@@ -838,17 +821,6 @@ void DestroyNiPtrArray_142b6f240() {
     }
 }
 }   // namespace f4m_142b6f240
-
-// @f4 0x142b6f2c0
-// `dynamic atexit destructor for '`anonymous namespace'::StageItemFinishedCallback::sCallbackTypeC''
-namespace f4m_142b6f2d0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char DAT_1459db198;
-void BSFixedString_dtor(void *object);
-
-void destroy_sCallbackTypeC() { BSFixedString_dtor(&DAT_1459db198); }
-}   // namespace f4m_142b6f2d0
 
 // @f4 0x142b6f2d0
 // `anonymous namespace'::`dynamic atexit destructor for 'LogEntryS''

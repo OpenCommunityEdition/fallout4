@@ -7,9 +7,11 @@
 #include "game/interface/hud/hudcompassmarker.h"
 #include "game/interface/hud/hudcomponentbase.h"
 
+extern const float DEG_1;
 const unsigned int HUDCompassBase::NumDirectionMarkers_SC = 4;
 const float HUDCompassBase::CompassBarLineWidth_SC = 2.0f;
 
+const float HUDCompassBase::CompassViewAngle_SC = DEG_1 * 50.0f;
 SettingT<INISettingCollection> bCompMarkerLog("bCompMarkerLog:Interface", false);
 SettingT<INIPrefSettingCollection> bShowCompass("bShowCompass:Interface", true);
 

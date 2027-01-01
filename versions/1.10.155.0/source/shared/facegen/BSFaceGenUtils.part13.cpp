@@ -7660,62 +7660,6 @@ ValueIterator ValueList::std_vector_erase(ValueIterator first, ValueIterator las
 }
 }   // namespace f4m_140694a30
 
-// @f4 0x142a54360
-// `anonymous namespace'::`dynamic initializer for 'HeadNodeNameC''   bsfacegenutils.cpp:155
-namespace f4m_142a54370 {
-extern void* RACE_HEAD_NODE_NAME_SKINNED;
-extern unsigned char HeadNodeNameC_f[];
-
-void BSFixedString_ctor(void*, void*);
-void atexit_f(void (*)());
-void destroy_HeadNodeNameC();
-
-void init_HeadNodeNameC()
-{
-    BSFixedString_ctor(HeadNodeNameC_f, RACE_HEAD_NODE_NAME_SKINNED);
-    atexit_f(destroy_HeadNodeNameC);
-}
-}   // namespace f4m_142a54370
-
-// @f4 0x142a54390
-// `anonymous namespace'::`dynamic initializer for 'bted''   bsfacegenutils.cpp:154
-namespace f4m_142a543a0 {
-class BSFixedString;
-
-extern BSFixedString bted_f;
-extern void BSFixedString_ctor(BSFixedString* value, const char* text);
-extern void destroy_bted();
-extern int atexit_f(void (*cleanup)());
-
-void init_bted()
-{
-    BSFixedString_ctor(&bted_f, "BTED");
-    atexit_f(destroy_bted);
-}
-}   // namespace f4m_142a543a0
-
-// @f4 0x142bb7630
-// `anonymous namespace'::`dynamic atexit destructor for 'HeadNodeNameC''
-namespace f4m_142bb7640 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char HeadNodeNameC_f;
-void BSFixedString_dtor(void *object);
-
-void destroy_HeadNodeNameC() { BSFixedString_dtor(&HeadNodeNameC_f); }
-}   // namespace f4m_142bb7640
-
-// @f4 0x142bb7640
-// `anonymous namespace'::`dynamic atexit destructor for 'bted''
-namespace f4m_142bb7650 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char bted_f;
-void BSFixedString_dtor(void *object);
-
-void destroy_bted() { BSFixedString_dtor(&bted_f); }
-}   // namespace f4m_142bb7650
-
 // @f4 0x142bb7790
 // `BSFaceGenUtils::StartFaceCustomizationGenerationForNPC'::`118'::`dynamic atexit destructor for 'facegenName''
 namespace f4m_142bb77a0 {

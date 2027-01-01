@@ -43,6 +43,19 @@ void NiPSysModifier::CopyMembers(NiPSysModifier *pkDest, NiCloningProcess &kClon
     pkDest->m_bActive = m_bActive;
 }
 
+void NiPSysModifier::LoadBinary(NiStream &kStream) {
+    NiObject::LoadBinary(kStream);
+    if (kStream.GetFileVersion() < 0x14010001)
+        kStream.LoadCStringAsFixedString(m_kName);
+    else
+        kStream.LoadFixedString(m_kName);
+    NiStreamLoadBinary(kStream, m_uiOrder);
+    kStream.ReadLinkID();
+    char iValue;
+    NiStreamLoadBinary(kStream, iValue);
+    m_bActive = iValue != 0;
+}
+
 void NiPSysModifier::LinkObject(NiStream &kStream) {
     NiObject::LinkObject(kStream);
     kStream.GetObjectFromLinkID();

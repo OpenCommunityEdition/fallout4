@@ -11,9 +11,12 @@ class __declspec(dllexport) hkSimdFloat32;
 class __declspec(dllexport) hkVector4fComparison;
 class __declspec(dllexport) hknpShape;
 class __declspec(dllexport) hkVector4f;
+struct __declspec(dllexport) hknpCompressedMeshShapeInternals;
 namespace hkcdStaticTree { struct __declspec(dllexport) Codec3Axis4; }
 namespace hkcdStaticTree { struct __declspec(dllexport) Codec3Axis5; }
+class __declspec(dllexport) hknpCompressedMeshShape;
 class __declspec(dllexport) hkAabb;
+class __declspec(dllexport) hknpScaledConvexShapeBase;
 class __declspec(dllexport) hkIntVector;
 
 #include <new>
@@ -57,6 +60,7 @@ class __declspec(dllexport) hkIntVector;
 #include "havok/geometry/internal/types/hkcdfouraabb.h"
 #include "havok/geometry/internal/types/hkcdray.h"
 #include "havok/physics/internal/collide/shape/composite/mesh/compressed/hknpcompressedmeshshapeinternals.h"
+#include "havok/physics/physics/collide/query/dispatcher/hknpcollisionquerydispatcher.h"
 #include "havok/physics/physics/collide/query/hknpcollisionquery.h"
 #include "havok/physics/physics/collide/shape/composite/mesh/compressed/hknpcompressedmeshshape.h"
 #include "havok/physics/physics/collide/shape/decorator/scaled/hknpscaledconvexshape.h"
@@ -70,10 +74,11 @@ class __declspec(dllexport) hkIntVector;
 #include "havok/source/geometry/internal/types/hkcdray.h"
 #include "havok/source/physics/physics/collide/query/collector/hknpcollisionquerycollector.h"
 #include "havok/source/physics/physics/collide/query/hknpcollisionquery.h"
+#include "havok/source/physics/physics/collide/shape/composite/mesh/compressed/hknpcompressedmeshshape.h"
+#include "havok/source/physics/physics/collide/shape/decorator/scaled/hknpscaledconvexshape.h"
 #include "havok/source/physics/physics/collide/shape/hknpshape.h"
 #include "havok/source/physics/physics/collide/shape/hknpshapekeymask.h"
 #include "havok/common/base/math/vector/hkvector4util.h"
-#include "havok/physics/physics/collide/query/dispatcher/hknpcollisionquerydispatcher.h"
 
 template <class Function, Function pFunction>
 struct Emit {
@@ -102,7 +107,19 @@ template unsigned __int64 hkPointerMap<unsigned __int64, unsigned __int64, hkCon
 template short * hkMemoryAllocator::_bufAlloc<short>(int &);
 template hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned __int64, 11, 21>, hknpCompressedMeshShapeTreeDataRun>::RootToSectionData * hkMemoryAllocator::_bufAlloc<hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned __int64, 11, 21>, hknpCompressedMeshShapeTreeDataRun>::RootToSectionData>(int &);
 template hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned __int64, 11, 21>, hknpCompressedMeshShapeTreeDataRun>::VertexMap * hkMemoryAllocator::_bufAlloc<hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned __int64, 11, 21>, hknpCompressedMeshShapeTreeDataRun>::VertexMap>(int &);
+template hkSimdFloat32 hknpCompressedMeshShapeInternals::GetClosestPointsToConvexQueryScaled::aabbAabbDistanceSquared<hkcdStaticMeshTreeBase::Section, hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage4>::NodeContext>(hkAabb const &, hkAabb const &) const;
+template hkSimdFloat32 hknpCompressedMeshShapeInternals::GetClosestPointsToConvexQueryScaled::aabbAabbDistanceSquared<hknpCompressedMeshShapeTree, hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage5>::NodeContext>(hkAabb const &, hkAabb const &) const;
 template unsigned int hkVector4fComparison::anyIsSet<15>() const;
+template void hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned __int64, 11, 21>, hknpCompressedMeshShapeTreeDataRun>::BranchLeavesRemapCollector::append<hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStoragePtr>, unsigned __int64>(hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStoragePtr> const *, unsigned __int64);
+template void hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned __int64, 11, 21>, hknpCompressedMeshShapeTreeDataRun>::LeavesDataCollector::append<hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStoragePtr>, unsigned __int64>(hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStoragePtr> const *, unsigned __int64);
+template int hkcdStaticMeshTreeBase::arraySizeInBytes<unsigned short>(hkArrayBase<unsigned short> const &);
+template int hkcdStaticMeshTreeBase::arraySizeInBytes<unsigned int>(hkArrayBase<unsigned int> const &);
+template int hkcdStaticMeshTreeBase::arraySizeInBytes<hkcdStaticTree::Codec3Axis4>(hkArrayBase<hkcdStaticTree::Codec3Axis4> const &);
+template int hkcdStaticMeshTreeBase::arraySizeInBytes<hkcdStaticTree::Codec3Axis5>(hkArrayBase<hkcdStaticTree::Codec3Axis5> const &);
+template int hkcdStaticMeshTreeBase::arraySizeInBytes<hkcdStaticMeshTreeBase::Primitive>(hkArrayBase<hkcdStaticMeshTreeBase::Primitive> const &);
+template int hkcdStaticMeshTreeBase::arraySizeInBytes<hkcdStaticMeshTreeBase::Section>(hkArrayBase<hkcdStaticMeshTreeBase::Section> const &);
+template int hkcdStaticMeshTreeBase::arraySizeInBytes<hknpCompressedMeshShapeTreeDataRun>(hkArrayBase<hknpCompressedMeshShapeTreeDataRun> const &);
+template int hkcdStaticMeshTreeBase::arraySizeInBytes<unsigned __int64>(hkArrayBase<unsigned __int64> const &);
 template void hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::binary<hknpCompressedMeshShapeTree, hknpCompressedMeshShapeTree, hknpCompressedMeshShapeInternals::GetClosestPointsToMeshQueryScaled>(bool, hknpCompressedMeshShapeTree const &, hknpCompressedMeshShapeTree const &, hknpCompressedMeshShapeInternals::GetClosestPointsToMeshQueryScaled &, hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage5>::NodeContext const *, hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage5>::NodeContext const *);
 template void hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::binary<hknpCompressedMeshShapeTree, hknpCompressedMeshShapeTree, hknpCompressedMeshShapeInternals::GetClosestPointsToMeshQueryUnscaled>(bool, hknpCompressedMeshShapeTree const &, hknpCompressedMeshShapeTree const &, hknpCompressedMeshShapeInternals::GetClosestPointsToMeshQueryUnscaled &, hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage5>::NodeContext const *, hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage5>::NodeContext const *);
 template unsigned int hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::IfFilterNode<hknpCompressedMeshShapeInternals::AabbOverlaps<hkArray<unsigned int, hkContainerHeapAllocator>>, hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage4>::NodeContext>::call<hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage4>::NodeContext>(hknpCompressedMeshShapeInternals::AabbOverlaps<hkArray<unsigned int, hkContainerHeapAllocator>> &, hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage4>::NodeContext const &);
@@ -492,6 +509,8 @@ template void hkArrayUtil::construct<hkcdStaticTree::Codec3Axis5>(hkcdStaticTree
 template void hkArrayUtil::construct<hkcdSimdTree::Node>(hkcdSimdTree::Node *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::construct<hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStoragePtr>::NodeContext>(hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStoragePtr>::NodeContext *, int, hkTrait::TraitBool<1>);
 template void hkArrayUtil::construct<hkcdStaticMeshTreeBase::Primitive>(hkcdStaticMeshTreeBase::Primitive *, int, hkTrait::TraitBool<1>);
+template void hkArrayUtil::construct<hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned __int64, 11, 21>, hknpCompressedMeshShapeTreeDataRun>::Quad>(hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned __int64, 11, 21>, hknpCompressedMeshShapeTreeDataRun>::Quad *, int, hkTrait::TraitBool<0>);
+template void hkArrayUtil::construct<hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned __int64, 11, 21>, hknpCompressedMeshShapeTreeDataRun>::RootToSectionData>(hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned __int64, 11, 21>, hknpCompressedMeshShapeTreeDataRun>::RootToSectionData *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::construct<hkcdStaticMeshTreeBase::Connectivity::SectionHeader>(hkcdStaticMeshTreeBase::Connectivity::SectionHeader *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::construct<hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage4>::Slot>(hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage4>::Slot *, int, hkTrait::TraitBool<1>);
 template void hkArrayUtil::construct<hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage5>::Slot>(hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage5>::Slot *, int, hkTrait::TraitBool<1>);
@@ -579,6 +598,9 @@ template hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage5>::Slot * hkAllocat
 template void hkDeallocateStack<hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned __int64, 11, 21>, hknpCompressedMeshShapeTreeDataRun>::DynamicTree *>(hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned __int64, 11, 21>, hknpCompressedMeshShapeTreeDataRun>::DynamicTree **, int);
 template void hkDeallocateStack<hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::SlotPair<hknpCompressedMeshShapeTree, hknpCompressedMeshShapeTree>>(hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::SlotPair<hknpCompressedMeshShapeTree, hknpCompressedMeshShapeTree> *, int);
 template void hkDeallocateStack<hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage5>::Slot>(hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage5>::Slot *, int);
+template void hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::BaseWrapper<hknpCompressedMeshShapeInternals::AabbOverlaps<hkArray<unsigned int, hkContainerHeapAllocator>>>::leaveSubTree<hkcdStaticMeshTreeBase::Section, hknpCompressedMeshShapeTree>(hkcdStaticMeshTreeBase::Section const &, hknpCompressedMeshShapeTree const &) const;
+template void hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::BaseWrapper<hknpCompressedMeshShapeInternals::AabbOverlaps<hknpCollisionQueryCollector>>::leaveSubTree<hkcdStaticMeshTreeBase::Section, hknpCompressedMeshShapeTree>(hkcdStaticMeshTreeBase::Section const &, hknpCompressedMeshShapeTree const &) const;
+template void hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::BaseWrapper<hknpCompressedMeshShapeInternals::GetClosestPointsToConvexQueryUnscaled>::leaveSubTree<hkcdStaticMeshTreeBase::Section, hknpCompressedMeshShapeTree>(hkcdStaticMeshTreeBase::Section const &, hknpCompressedMeshShapeTree const &) const;
 template void hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::BaseWrapper<hknpCompressedMeshShapeInternals::ShapeCastQueryUnscaled>::leaveSubTree<hkcdStaticMeshTreeBase::Section, hknpCompressedMeshShapeTree>(hkcdStaticMeshTreeBase::Section const &, hknpCompressedMeshShapeTree const &) const;
 template void hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::RayCastWrapperExternal<hknpCompressedMeshShapeInternals::RayCastQuery<0>>::leaveSubTree<hkcdStaticMeshTreeBase::Section, hknpCompressedMeshShapeTree>(hkcdStaticMeshTreeBase::Section const &, hknpCompressedMeshShapeTree const &);
 template void hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::VisibilityWrapper<hknpCompressedMeshShapeInternals::RayCastQuery<1>>::leaveSubTree<hkcdStaticMeshTreeBase::Section, hknpCompressedMeshShapeTree>(hkcdStaticMeshTreeBase::Section const &, hknpCompressedMeshShapeTree const &);
@@ -589,15 +611,13 @@ template void hkVector4f::load<3, (hkMathIoMode)1>(float const *);
 template void hkVector4f::load<4, (hkMathIoMode)1>(float const *);
 template void hkMemUtil::memCpyOneAligned<12, 4>(void *, void const *);
 template hkSimdFloat32 const hkVector4f::normalizeWithLength<3, (hkMathAccuracyMode)1, (hkMathNegSqrtMode)0>();
-template void hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage4>::processLeaf<hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::ClosestFromAabbWrapper<hknpCompressedMeshShapeInternals::GetClosestPointsToConvexQueryUnscaled>>(hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::ClosestFromAabbWrapper<hknpCompressedMeshShapeInternals::GetClosestPointsToConvexQueryUnscaled> &, hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage4>::NodeContext const &) const;
 template void hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage4>::processLeaf<hknpCompressedMeshShapeInternals::GetClosestPointsToConvexQueryScaled>(hknpCompressedMeshShapeInternals::GetClosestPointsToConvexQueryScaled &, hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage4>::NodeContext const &) const;
 template void hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage4>::processLeaf<hknpCompressedMeshShapeInternals::GetClosestPointsToHeightFieldQueryScaled0>(hknpCompressedMeshShapeInternals::GetClosestPointsToHeightFieldQueryScaled0 &, hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage4>::NodeContext const &) const;
 template void hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage4>::processLeaf<hknpCompressedMeshShapeInternals::GetClosestPointsToHeightFieldQueryScaled1>(hknpCompressedMeshShapeInternals::GetClosestPointsToHeightFieldQueryScaled1 &, hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage4>::NodeContext const &) const;
 template void hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage4>::processLeaf<hknpCompressedMeshShapeInternals::GetClosestPointsToHeightFieldQueryScaled2>(hknpCompressedMeshShapeInternals::GetClosestPointsToHeightFieldQueryScaled2 &, hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage4>::NodeContext const &) const;
 template void hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage4>::processLeaf<hknpCompressedMeshShapeInternals::GetClosestPointsToHeightFieldQueryUnscaled>(hknpCompressedMeshShapeInternals::GetClosestPointsToHeightFieldQueryUnscaled &, hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage4>::NodeContext const &) const;
-template void hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::ClosestFromAabbWrapper<hknpCompressedMeshShapeInternals::GetClosestPointsToConvexQueryUnscaled>::processLeaf<hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage4>::NodeContext>(hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage4>::NodeContext const &);
 template unsigned int hknpCompressedMeshShapeInternals::GetClosestPointsToConvexQueryBase::processLeaf<hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage4>::NodeContext>(hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage4>::NodeContext const &);
-template void hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::UnaryTrampoline<hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>, 0>::processLeaf<hkcdStaticMeshTreeBase::Section, hkcdTreeQueriesStacks::Dynamic<64, hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage4>::Slot>, hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::ClosestFromAabbWrapper<hknpCompressedMeshShapeInternals::GetClosestPointsToConvexQueryUnscaled>>(hkcdStaticMeshTreeBase::Section const &, hkcdTreeQueriesStacks::Dynamic<64, hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage4>::Slot> &, hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::ClosestFromAabbWrapper<hknpCompressedMeshShapeInternals::GetClosestPointsToConvexQueryUnscaled> &, hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage4>::NodeContext const &);
+template unsigned int hknpCompressedMeshShapeInternals::GetClosestPointsToConvexQueryUnscaled::processLeaf<hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage4>::NodeContext>(hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage4>::NodeContext const &, hkAabb const &, hkSimdFloat32 &);
 template void hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::UnaryTrampoline<hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>, 0>::processLeaf<hkcdStaticMeshTreeBase::Section, hkcdTreeQueriesStacks::Dynamic<64, hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage4>::Slot>, hknpCompressedMeshShapeInternals::GetClosestPointsToConvexQueryScaled>(hkcdStaticMeshTreeBase::Section const &, hkcdTreeQueriesStacks::Dynamic<64, hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage4>::Slot> &, hknpCompressedMeshShapeInternals::GetClosestPointsToConvexQueryScaled &, hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage4>::NodeContext const &);
 template void hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::UnaryTrampoline<hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>, 0>::processLeaf<hkcdStaticMeshTreeBase::Section, hkcdTreeQueriesStacks::Dynamic<64, hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage4>::Slot>, hknpCompressedMeshShapeInternals::GetClosestPointsToHeightFieldQueryScaled0>(hkcdStaticMeshTreeBase::Section const &, hkcdTreeQueriesStacks::Dynamic<64, hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage4>::Slot> &, hknpCompressedMeshShapeInternals::GetClosestPointsToHeightFieldQueryScaled0 &, hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage4>::NodeContext const &);
 template void hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::UnaryTrampoline<hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>, 0>::processLeaf<hkcdStaticMeshTreeBase::Section, hkcdTreeQueriesStacks::Dynamic<64, hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage4>::Slot>, hknpCompressedMeshShapeInternals::GetClosestPointsToHeightFieldQueryScaled1>(hkcdStaticMeshTreeBase::Section const &, hkcdTreeQueriesStacks::Dynamic<64, hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage4>::Slot> &, hknpCompressedMeshShapeInternals::GetClosestPointsToHeightFieldQueryScaled1 &, hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage4>::NodeContext const &);
@@ -622,6 +642,8 @@ template void hkAlgorithm::quickSort<hkcdStaticMeshTree<hkcdStaticMeshTreeCommon
 template void hkAlgorithm::quickSort<hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned __int64, 11, 21>, hknpCompressedMeshShapeTreeDataRun>::HalfEdge, hkAlgorithm::less<hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned __int64, 11, 21>, hknpCompressedMeshShapeTreeDataRun>::HalfEdge>>(hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned __int64, 11, 21>, hknpCompressedMeshShapeTreeDataRun>::HalfEdge *, int, hkAlgorithm::less<hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned __int64, 11, 21>, hknpCompressedMeshShapeTreeDataRun>::HalfEdge>);
 template void hkAlgorithm::quickSort<hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned __int64, 11, 21>, hknpCompressedMeshShapeTreeDataRun>::Quad>(hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned __int64, 11, 21>, hknpCompressedMeshShapeTreeDataRun>::Quad *, int);
 template void hkAlgorithm::quickSort<hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned __int64, 11, 21>, hknpCompressedMeshShapeTreeDataRun>::Quad, hkAlgorithm::less<hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned __int64, 11, 21>, hknpCompressedMeshShapeTreeDataRun>::Quad>>(hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned __int64, 11, 21>, hknpCompressedMeshShapeTreeDataRun>::Quad *, int, hkAlgorithm::less<hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned __int64, 11, 21>, hknpCompressedMeshShapeTreeDataRun>::Quad>);
+template void hkAlgorithm::quickSortRecursive<int, hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned __int64, 11, 21>, hknpCompressedMeshShapeTreeDataRun>::DataSorter>(int *, int, int, hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned __int64, 11, 21>, hknpCompressedMeshShapeTreeDataRun>::DataSorter);
+template void hkAlgorithm::quickSortRecursive<hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned __int64, 11, 21>, hknpCompressedMeshShapeTreeDataRun>::Quad, hkAlgorithm::less<hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned __int64, 11, 21>, hknpCompressedMeshShapeTreeDataRun>::Quad>>(hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned __int64, 11, 21>, hknpCompressedMeshShapeTreeDataRun>::Quad *, int, int, hkAlgorithm::less<hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned __int64, 11, 21>, hknpCompressedMeshShapeTreeDataRun>::Quad>);
 template int hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::AabbCastWrapperExternal<hknpCompressedMeshShapeInternals::ShapeCastQueryUnscaled>::select<hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage4>::NodeContext>(hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage4>::NodeContext const *) const;
 template int hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::ClosestFromAabbWrapper<hknpCompressedMeshShapeInternals::GetClosestPointsToConvexQueryUnscaled>::select<hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage4>::NodeContext>(hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage4>::NodeContext const *) const;
 template int hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::RayCastWrapperExternal<hknpCompressedMeshShapeInternals::RayCastQuery<0>>::select<hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage4>::NodeContext>(hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage4>::NodeContext const *) const;
@@ -677,6 +699,8 @@ template void hkVector4f::store<3, (hkMathIoMode)1>(float *) const;
 template void hkVector4f::store<4, (hkMathIoMode)1>(float *) const;
 template void hkMath::swap<int>(int &, int &);
 template void hkMath::swap<hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStoragePtr>::NodeContext>(hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStoragePtr>::NodeContext &, hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStoragePtr>::NodeContext &);
+template void hkcdStaticMeshTreeBase::swapBlocks<unsigned short, unsigned __int64>(unsigned __int64 *, int);
+template void hkcdStaticMeshTreeBase::swapBlocks<unsigned int, unsigned __int64>(unsigned __int64 *, int);
 template hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::AabbCastWrapperExternal<hknpCompressedMeshShapeInternals::ShapeCastQueryUnscaled>::AabbCastWrapperExternal(hknpCompressedMeshShapeInternals::ShapeCastQueryUnscaled &);
 template hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::AabbOverlapsNearMissAabbWrapper<hknpCompressedMeshShapeInternals::AabbOverlaps<hkArray<unsigned int, hkContainerHeapAllocator>>>::AabbOverlapsNearMissAabbWrapper(hknpCompressedMeshShapeInternals::AabbOverlaps<hkArray<unsigned int, hkContainerHeapAllocator>> &);
 template hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::AabbOverlapsNearMissAabbWrapper<hknpCompressedMeshShapeInternals::AabbOverlaps<hknpCollisionQueryCollector>>::AabbOverlapsNearMissAabbWrapper(hknpCompressedMeshShapeInternals::AabbOverlaps<hknpCollisionQueryCollector> &);
@@ -698,6 +722,7 @@ template hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::SlotPair<hkcdSt
 template hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::SlotPair<hkcdStaticMeshTreeBase::Section, hkcdStaticMeshTreeBase::Section>::SlotPair();
 template hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::SlotPair<hknpCompressedMeshShapeTree, hknpCompressedMeshShapeTree>::SlotPair(hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage5>::Slot const &, hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage5>::Slot const &);
 template hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::SlotPair<hknpCompressedMeshShapeTree, hknpCompressedMeshShapeTree>::SlotPair();
+template hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned __int64, 11, 21>, hknpCompressedMeshShapeTreeDataRun>::SubTree::VertexCounter<hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned __int64, 11, 21>, hknpCompressedMeshShapeTreeDataRun>::BuildGeometryProvider<hknpCompressedMeshShapeInternals::GeometryProvider>>::VertexCounter(hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned __int64, 11, 21>, hknpCompressedMeshShapeTreeDataRun>::BuildGeometryProvider<hknpCompressedMeshShapeInternals::GeometryProvider> const &, hkArray<hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned __int64, 11, 21>, hknpCompressedMeshShapeTreeDataRun>::Quad, hkContainerHeapAllocator> const &);
 template hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::VisibilityWrapper<hknpCompressedMeshShapeInternals::RayCastQuery<1>>::VisibilityWrapper(hknpCompressedMeshShapeInternals::RayCastQuery<1> &);
 template hkArray<unsigned char, hkContainerHeapAllocator>::hkArray();
 template hkArray<short, hkContainerTempAllocator>::hkArray(int);
@@ -714,6 +739,7 @@ template hkArray<hkcdSimdTree::Node, hkContainerHeapAllocator>::hkArray();
 template hkArray<hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStoragePtr>::NodeContext, hkContainerHeapAllocator>::hkArray(hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStoragePtr>::NodeContext *, int, int);
 template hkArray<hkcdStaticMeshTreeBase::Primitive, hkContainerHeapAllocator>::hkArray();
 template hkArray<hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned __int64, 11, 21>, hknpCompressedMeshShapeTreeDataRun>::Quad, hkContainerHeapAllocator>::hkArray();
+template hkArray<hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned __int64, 11, 21>, hknpCompressedMeshShapeTreeDataRun>::RootToSectionData, hkContainerHeapAllocator>::hkArray(int);
 template hkArray<hkcdStaticMeshTreeBase::Section, hkContainerHeapAllocator>::hkArray();
 template hkArray<hkcdStaticMeshTreeBase::Connectivity::SectionHeader, hkContainerHeapAllocator>::hkArray();
 template hkArray<hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage5>::Slot, hkContainerHeapAllocator>::hkArray();
@@ -761,10 +787,24 @@ template hkLocalArray<hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage5>::Slo
 template hkPadSpu<hkArray<unsigned int, hkContainerHeapAllocator> *>::hkPadSpu();
 template hkPadSpu<hknpCollisionQueryCollector *>::hkPadSpu();
 template hkPointerMap<unsigned __int64, unsigned __int64, hkContainerHeapAllocator>::hkPointerMap();
+template hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned __int64, 11, 21>, hknpCompressedMeshShapeTreeDataRun>::hkcdStaticMeshTree();
+template hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned __int64, 11, 21>, hknpCompressedMeshShapeTreeDataRun>::BaseUnaryQuery::BaseUnaryQuery(hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned __int64, 11, 21>, hknpCompressedMeshShapeTreeDataRun> const *);
+template hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned __int64, 11, 21>, hknpCompressedMeshShapeTreeDataRun>::BranchLeavesRemapCollector::BranchLeavesRemapCollector();
+template hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned __int64, 11, 21>, hknpCompressedMeshShapeTreeDataRun>::DataSorter::DataSorter(hknpCompressedMeshShapeTreeDataRunData const *);
+template hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned __int64, 11, 21>, hknpCompressedMeshShapeTreeDataRun>::Decoder::Decoder();
+template hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned __int64, 11, 21>, hknpCompressedMeshShapeTreeDataRun>::EdgeBase::EdgeBase(int, int);
+template hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned __int64, 11, 21>, hknpCompressedMeshShapeTreeDataRun>::EdgeBase::EdgeBase();
+template hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned __int64, 11, 21>, hknpCompressedMeshShapeTreeDataRun>::HalfEdge::HalfEdge(int, int, int, int);
+template hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned __int64, 11, 21>, hknpCompressedMeshShapeTreeDataRun>::HalfEdge::HalfEdge();
+template hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned __int64, 11, 21>, hknpCompressedMeshShapeTreeDataRun>::LeavesDataCollector::LeavesDataCollector(hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned __int64, 11, 21>, hknpCompressedMeshShapeTreeDataRun>::RootToSectionData &);
 template hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage4>::NodeContext::NodeContext();
 template hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage5>::NodeContext::NodeContext();
+template hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned __int64, 11, 21>, hknpCompressedMeshShapeTreeDataRun>::Quad::Quad();
+template hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned __int64, 11, 21>, hknpCompressedMeshShapeTreeDataRun>::Utilities::QuantizersInfos::QuantizersInfos();
+template hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned __int64, 11, 21>, hknpCompressedMeshShapeTreeDataRun>::RootToSectionData::RootToSectionData();
 template hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage4>::Slot::Slot();
 template hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage5>::Slot::Slot();
+template hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned __int64, 11, 21>, hknpCompressedMeshShapeTreeDataRun>::VertexMap::VertexMap();
 template hkcdTreeQueriesStacks::Dynamic<64, hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::SlotPair<hknpCompressedMeshShapeTree, hknpCompressedMeshShapeTree>>::~Dynamic();
 template hkcdTreeQueriesStacks::Dynamic<64, hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage5>::Slot>::~Dynamic();
 template hkcdStaticTree::DynamicStorage<hkcdStaticTree::Codec3Axis4>::~DynamicStorage();
@@ -839,6 +879,8 @@ template hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage4>::NodeContext cons
 template hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage5>::NodeContext const & hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage5>::NodeContext::operator=(hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage5>::NodeContext const &);
 template hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage4>::Slot const & hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage4>::Slot::operator=(hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage4>::Slot const &);
 template hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage5>::Slot const & hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage5>::Slot::operator=(hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage5>::Slot const &);
+template bool hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned __int64, 11, 21>, hknpCompressedMeshShapeTreeDataRun>::BuildEdge::operator==(hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned __int64, 11, 21>, hknpCompressedMeshShapeTreeDataRun>::BuildEdge const &);
+template bool hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned __int64, 11, 21>, hknpCompressedMeshShapeTreeDataRun>::HalfEdge::operator==(hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned __int64, 11, 21>, hknpCompressedMeshShapeTreeDataRun>::HalfEdge const &) const;
 template short & hkArrayBase<short>::operator[](int);
 template hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned __int64, 11, 21>, hknpCompressedMeshShapeTreeDataRun>::DynamicTree *& hkArrayBase<hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned __int64, 11, 21>, hknpCompressedMeshShapeTreeDataRun>::DynamicTree *>::operator[](int);
 template hknpCompressedMeshShapeInternals::GeometryProvider::PrimitiveCache *& hkArrayBase<hknpCompressedMeshShapeInternals::GeometryProvider::PrimitiveCache *>::operator[](int);
@@ -879,6 +921,11 @@ template struct EmitConversion<hkPadSpu<hknpCollisionQueryCollector *>, hknpColl
 template hkcdDynamicTree::CodecRawUlong const * hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStoragePtr>::NodeContext::operator->() const;
 template hkcdStaticTree::Codec3Axis4 const * hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage4>::NodeContext::operator->() const;
 template hkcdStaticTree::Codec3Axis5 const * hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage5>::NodeContext::operator->() const;
+template bool hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned __int64, 11, 21>, hknpCompressedMeshShapeTreeDataRun>::HalfEdge::operator<(hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned __int64, 11, 21>, hknpCompressedMeshShapeTreeDataRun>::HalfEdge const &) const;
+template unsigned int hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned __int64, 11, 21>, hknpCompressedMeshShapeTreeDataRun>::Quad::operator<(hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned __int64, 11, 21>, hknpCompressedMeshShapeTreeDataRun>::Quad const &) const;
+template unsigned int hkAlgorithm::less<hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned __int64, 11, 21>, hknpCompressedMeshShapeTreeDataRun>::HalfEdge>::operator()(hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned __int64, 11, 21>, hknpCompressedMeshShapeTreeDataRun>::HalfEdge const &, hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned __int64, 11, 21>, hknpCompressedMeshShapeTreeDataRun>::HalfEdge const &);
+template unsigned int hkAlgorithm::less<hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned __int64, 11, 21>, hknpCompressedMeshShapeTreeDataRun>::Quad>::operator()(hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned __int64, 11, 21>, hknpCompressedMeshShapeTreeDataRun>::Quad const &, hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned __int64, 11, 21>, hknpCompressedMeshShapeTreeDataRun>::Quad const &);
+template bool hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned __int64, 11, 21>, hknpCompressedMeshShapeTreeDataRun>::DataSorter::operator()(int, int) const;
 template hkSimdFloat32 hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::ClosestFromAabbWrapper<hknpCompressedMeshShapeInternals::GetClosestPointsToConvexQueryUnscaled>::AabbAabbDistanceSquared(hkAabb const &) const;
 template unsigned __int64 hkPointerMapCast<unsigned __int64, unsigned __int64>::LoadCast(unsigned __int64);
 template void hkArrayBase<hkVector4f>::_append(hkMemoryAllocator &, hkVector4f const *, int);
@@ -913,6 +960,7 @@ template hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::SlotPair<hknpCo
 template hkcdSimdTree::Node & hkArrayBase<hkcdSimdTree::Node>::_expandOne(hkMemoryAllocator &);
 template hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStoragePtr>::NodeContext & hkArrayBase<hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStoragePtr>::NodeContext>::_expandOne(hkMemoryAllocator &);
 template hkcdStaticMeshTreeBase::Primitive & hkArrayBase<hkcdStaticMeshTreeBase::Primitive>::_expandOne(hkMemoryAllocator &);
+template hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned __int64, 11, 21>, hknpCompressedMeshShapeTreeDataRun>::Quad & hkArrayBase<hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned __int64, 11, 21>, hknpCompressedMeshShapeTreeDataRun>::Quad>::_expandOne(hkMemoryAllocator &);
 template hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage4>::Slot & hkArrayBase<hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage4>::Slot>::_expandOne(hkMemoryAllocator &);
 template hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage5>::Slot & hkArrayBase<hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage5>::Slot>::_expandOne(hkMemoryAllocator &);
 template hknpCompressedMeshShapeTreeDataRun & hkArrayBase<hknpCompressedMeshShapeTreeDataRun>::_expandOne(hkMemoryAllocator &);
@@ -956,6 +1004,7 @@ template void hkArrayBase<hkcdStaticTree::Codec3Axis4>::_setSize(hkMemoryAllocat
 template void hkArrayBase<hkcdStaticTree::Codec3Axis5>::_setSize(hkMemoryAllocator &, int);
 template void hkArrayBase<hkcdSimdTree::Node>::_setSize(hkMemoryAllocator &, int);
 template void hkArrayBase<hkcdStaticMeshTreeBase::Primitive>::_setSize(hkMemoryAllocator &, int);
+template void hkArrayBase<hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned __int64, 11, 21>, hknpCompressedMeshShapeTreeDataRun>::Quad>::_setSize(hkMemoryAllocator &, int);
 template void hkArrayBase<hkcdStaticMeshTreeBase::Connectivity::SectionHeader>::_setSize(hkMemoryAllocator &, int);
 template void hkArrayBase<hkPointerMap<int, int, hkContainerHeapAllocator>>::_setSize(hkMemoryAllocator &, int);
 template void hkArrayBase<hkVector4f>::_setSize(hkMemoryAllocator &, int);
@@ -1026,9 +1075,12 @@ template void hkArray<hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned
 template void hkArray<hknpCompressedMeshShapeTreeDataRun, hkContainerHeapAllocator>::clearAndDeallocate();
 template void hkArray<hkArray<hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned __int64, 11, 21>, hknpCompressedMeshShapeTreeDataRun>::BuildEdge, hkContainerHeapAllocator>, hkContainerHeapAllocator>::clearAndDeallocate();
 template void hkArray<hkPointerMap<int, int, hkContainerHeapAllocator>, hkContainerHeapAllocator>::clearAndDeallocate();
+template void hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned __int64, 11, 21>, hknpCompressedMeshShapeTreeDataRun>::BuildGeometryProvider<hknpCompressedMeshShapeInternals::GeometryProvider>::clrValid(int);
 template void hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStoragePtr>::collectNodes(unsigned __int64, hkArray<unsigned __int64, hkContainerHeapAllocator> &) const;
+template int hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned __int64, 11, 21>, hknpCompressedMeshShapeTreeDataRun>::HalfEdge::compare(hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned __int64, 11, 21>, hknpCompressedMeshShapeTreeDataRun>::HalfEdge const &) const;
 template int hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStoragePtr>::countLeaves(unsigned __int64) const;
 template void hkBitFieldStorage<hkArray<unsigned int, hkContainerHeapAllocator>>::deallocate();
+template void hkcdStaticMeshTreeBase::VertexCODEC<unsigned int, 11, 11>::decode(hkAabb const &, unsigned int const &, hkVector4f &);
 template void hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::unaryStackless<0, hkcdStaticMeshTreeBase::Section, hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::AabbCastWrapperExternal<hknpCompressedMeshShapeInternals::ShapeCastQueryUnscaled>>::evaluate(hkcdStaticMeshTreeBase::Section const &, hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage4>::NodeContext const &, hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::AabbCastWrapperExternal<hknpCompressedMeshShapeInternals::ShapeCastQueryUnscaled> &);
 template void hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::unaryStackless<0, hkcdStaticMeshTreeBase::Section, hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::AabbOverlapsNearMissAabbWrapper<hknpCompressedMeshShapeInternals::AabbOverlaps<hkArray<unsigned int, hkContainerHeapAllocator>>>>::evaluate(hkcdStaticMeshTreeBase::Section const &, hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage4>::NodeContext const &, hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::AabbOverlapsNearMissAabbWrapper<hknpCompressedMeshShapeInternals::AabbOverlaps<hkArray<unsigned int, hkContainerHeapAllocator>>> &);
 template void hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::unaryStackless<0, hkcdStaticMeshTreeBase::Section, hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::AabbOverlapsNearMissAabbWrapper<hknpCompressedMeshShapeInternals::AabbOverlaps<hknpCollisionQueryCollector>>>::evaluate(hkcdStaticMeshTreeBase::Section const &, hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage4>::NodeContext const &, hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::AabbOverlapsNearMissAabbWrapper<hknpCompressedMeshShapeInternals::AabbOverlaps<hknpCollisionQueryCollector>> &);
@@ -1066,6 +1118,7 @@ template hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::SlotPair<hknpCo
 template hkcdSimdTree::Node & hkArray<hkcdSimdTree::Node, hkContainerHeapAllocator>::expandOne();
 template hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStoragePtr>::NodeContext & hkArray<hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStoragePtr>::NodeContext, hkContainerHeapAllocator>::expandOne();
 template hkcdStaticMeshTreeBase::Primitive & hkArray<hkcdStaticMeshTreeBase::Primitive, hkContainerHeapAllocator>::expandOne();
+template hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned __int64, 11, 21>, hknpCompressedMeshShapeTreeDataRun>::Quad & hkArray<hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned __int64, 11, 21>, hknpCompressedMeshShapeTreeDataRun>::Quad, hkContainerHeapAllocator>::expandOne();
 template hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage4>::Slot & hkArray<hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage4>::Slot, hkContainerHeapAllocator>::expandOne();
 template hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage5>::Slot & hkArray<hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage5>::Slot, hkContainerHeapAllocator>::expandOne();
 template hknpCompressedMeshShapeTreeDataRun & hkArray<hknpCompressedMeshShapeTreeDataRun, hkContainerHeapAllocator>::expandOne();
@@ -1083,6 +1136,7 @@ template struct Emit<bool (hknpCompressedMeshShapeInternals::BaseBinaryQuery::*)
 template Dummy * hkPointerMap<int, int, hkContainerHeapAllocator>::findKey(int) const;
 template Dummy * hkPointerMap<unsigned __int64, unsigned __int64, hkContainerHeapAllocator>::findKey(unsigned __int64) const;
 template hkResult hkPointerMap<int, int, hkContainerHeapAllocator>::get(int, int *) const;
+template struct Emit<unsigned int (hknpCompressedMeshShapeInternals::KeyMask::*)(const hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage5>::NodeContext &) const, &hknpCompressedMeshShapeInternals::KeyMask::get>;
 template int hkArrayBase<short>::getCapacity() const;
 template int hkArrayBase<hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned __int64, 11, 21>, hknpCompressedMeshShapeTreeDataRun>::DynamicTree *>::getCapacity() const;
 template int hkArrayBase<hknpCompressedMeshShapeInternals::GeometryProvider::PrimitiveCache *>::getCapacity() const;
@@ -1108,21 +1162,47 @@ template int hkArrayBase<hknpCompressedMeshShapeTreeDataRun>::getCapacity() cons
 template int hkArrayBase<hkArray<hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned __int64, 11, 21>, hknpCompressedMeshShapeTreeDataRun>::BuildEdge, hkContainerHeapAllocator>>::getCapacity() const;
 template int hkArrayBase<hkPointerMap<int, int, hkContainerHeapAllocator>>::getCapacity() const;
 template struct Emit<unsigned int (hkcdSimdTree::Node::*)(int) const, &hkcdSimdTree::Node::getChildData>;
+template int hkcdStaticMeshTreeBase::PrimitiveDataRunBase<hknpCompressedMeshShapeTreeDataRunData>::getCount() const;
+template struct Emit<unsigned int (hkcdStaticMeshTreeBase::Section::DataRuns::*)() const, &hkcdStaticMeshTreeBase::Section::DataRuns::getCount>;
+template struct Emit<unsigned int (hkcdStaticMeshTreeBase::Section::Primitives::*)() const, &hkcdStaticMeshTreeBase::Section::Primitives::getCount>;
+template void hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned __int64, 11, 21>, hknpCompressedMeshShapeTreeDataRun>::BuildGeometryProvider<hknpCompressedMeshShapeInternals::GeometryProvider>::getCustomPrimitiveInfos(int, hkcdStaticMeshTreeBase::BuildCustomInfos &) const;
+template unsigned int hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned __int64, 11, 21>, hknpCompressedMeshShapeTreeDataRun>::Decoder::getCustomPrimitiveKey(int) const;
+template void hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned __int64, 11, 21>, hknpCompressedMeshShapeTreeDataRun>::BuildGeometryProvider<hknpCompressedMeshShapeInternals::GeometryProvider>::getCustomPrimitiveVertex(int, int, hkVector4f &) const;
+template struct Emit<void (hknpCompressedMeshShapeInternals::GeometryProvider::*)(int, int, hkVector4f &) const, &hknpCompressedMeshShapeInternals::GeometryProvider::getCustomPrimitiveVertex>;
 template unsigned __int64 hkcdDynamicTree::CodecRaw<unsigned __int64>::getData() const;
 template void hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStoragePtr>::getDomain(hkAabb &) const;
 template void hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage4>::getDomain(hkAabb &) const;
 template struct Emit<unsigned int (hkcdStaticMeshTreeBase::Section::DataRuns::*)() const, &hkcdStaticMeshTreeBase::Section::DataRuns::getFirst>;
 template struct Emit<unsigned int (hkcdStaticMeshTreeBase::Section::Primitives::*)() const, &hkcdStaticMeshTreeBase::Section::Primitives::getFirst>;
+template unsigned int hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned __int64, 11, 21>, hknpCompressedMeshShapeTreeDataRun>::getFirstKey() const;
+template struct Emit<unsigned int (hkcdStaticMeshTreeBase::Section::SharedVertices::*)() const, &hkcdStaticMeshTreeBase::Section::SharedVertices::getFirstLocal>;
 template struct Emit<unsigned int (hkcdStaticMeshTreeBase::Section::SharedVertices::*)() const, &hkcdStaticMeshTreeBase::Section::SharedVertices::getFirstShared>;
 template struct Emit<hkSimdFloat32 (hknpCompressedMeshShapeInternals::RayCastQueryBase::*)() const, &hknpCompressedMeshShapeInternals::RayCastQueryBase::getFraction>;
 template struct Emit<hkSimdFloat32 (hknpCompressedMeshShapeInternals::ShapeCastQueryBase::*)() const, &hknpCompressedMeshShapeInternals::ShapeCastQueryBase::getFraction>;
+template int hkcdStaticMeshTreeBase::PrimitiveDataRunBase<hknpCompressedMeshShapeTreeDataRunData>::getIndex() const;
+template struct Emit<void (hknpCompressedMeshShapeInternals::GeometryProvider::*)(int, int *) const, &hknpCompressedMeshShapeInternals::GeometryProvider::getIndices>;
+template unsigned int hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned __int64, 11, 21>, hknpCompressedMeshShapeTreeDataRun>::Iterator::getKey() const;
+template struct Emit<const hkcdStaticMeshTreeBase::Section & (hkcdStaticMeshTreeBase::*)(const hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage5>::NodeContext &) const, &hkcdStaticMeshTreeBase::getLeafTree>;
 template int hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStoragePtr>::getLevel(unsigned __int64) const;
+template unsigned int hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned __int64, 11, 21>, hknpCompressedMeshShapeTreeDataRun>::getNextKey(unsigned int) const;
 template hkcdStaticTree::Codec3Axis4 * hkcdStaticTree::DynamicStorage<hkcdStaticTree::Codec3Axis4>::getNode(int);
 template hkcdStaticTree::Codec3Axis4 const * hkcdStaticTree::DynamicStorage<hkcdStaticTree::Codec3Axis4>::getNode(int, bool) const;
 template hkcdStaticTree::Codec3Axis5 * hkcdStaticTree::DynamicStorage<hkcdStaticTree::Codec3Axis5>::getNode(int);
 template hkcdStaticTree::Codec3Axis5 const * hkcdStaticTree::DynamicStorage<hkcdStaticTree::Codec3Axis5>::getNode(int, bool) const;
+template struct Emit<unsigned int (hkcdStaticMeshTreeBase::*)(const hkArray<unsigned int, hkContainerHeapAllocator> &, const hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage5>::NodeContext &) const, &hkcdStaticMeshTreeBase::getNodeFilter>;
+template int hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned __int64, 11, 21>, hknpCompressedMeshShapeTreeDataRun>::BuildGeometryProvider<hknpCompressedMeshShapeInternals::GeometryProvider>::getNumCustomPrimitives() const;
+template struct Emit<int (hknpCompressedMeshShapeInternals::GeometryProvider::*)() const, &hknpCompressedMeshShapeInternals::GeometryProvider::getNumCustomPrimitives>;
 template int hkcdStaticTree::DynamicStorage<hkcdStaticTree::Codec3Axis4>::getNumNodes() const;
 template int hkcdStaticTree::DynamicStorage<hkcdStaticTree::Codec3Axis5>::getNumNodes() const;
+template int hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned __int64, 11, 21>, hknpCompressedMeshShapeTreeDataRun>::BuildGeometryProvider<hknpCompressedMeshShapeInternals::GeometryProvider>::getNumTriangles() const;
+template struct Emit<int (hknpCompressedMeshShapeInternals::GeometryProvider::*)() const, &hknpCompressedMeshShapeInternals::GeometryProvider::getNumTriangles>;
+template struct Emit<int (hkcdStaticMeshTreeBase::Primitive::*)() const, &hkcdStaticMeshTreeBase::Primitive::getNumTriangles>;
+template struct Emit<int (hknpCompressedMeshShapeInternals::GeometryProvider::*)() const, &hknpCompressedMeshShapeInternals::GeometryProvider::getNumVertices>;
+template hkcdStaticMeshTreeBase::Primitive const * hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned __int64, 11, 21>, hknpCompressedMeshShapeTreeDataRun>::Decoder::getPrimitive(int) const;
+template unsigned int hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned __int64, 11, 21>, hknpCompressedMeshShapeTreeDataRun>::Decoder::getPrimitiveKey(int, int) const;
+template struct Emit<unsigned int (hkcdStaticMeshTreeBase::ExpandedPrimitiveKey::*)() const, &hkcdStaticMeshTreeBase::ExpandedPrimitiveKey::getPrimitiveKey>;
+template int hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned __int64, 11, 21>, hknpCompressedMeshShapeTreeDataRun>::Decoder::getPrimitiveTriangleCount(int) const;
+template hkcdStaticMeshTreeBase::Primitive::Type hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned __int64, 11, 21>, hknpCompressedMeshShapeTreeDataRun>::getPrimitiveType(unsigned int) const;
 template unsigned __int64 hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStoragePtr>::getRoot() const;
 template int hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage4>::getRoot() const;
 template int hkcdTreeQueriesStacks::Dynamic<64, hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::SlotPair<hkcdStaticMeshTreeBase::Section, hkcdStaticMeshTreeBase::Section>>::getSize() const;
@@ -1153,14 +1233,22 @@ template int hkFixedInplaceArray<int, 256>::getSize() const;
 template int hkFixedInplaceArray<int, 128>::getSize() const;
 template int hkFixedInplaceArray<hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned __int64, 11, 21>, hknpCompressedMeshShapeTreeDataRun>::PrimitiveMap, 128>::getSize() const;
 template int hkFixedInplaceArray<unsigned __int64, 128>::getSize() const;
+template unsigned char hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned __int64, 11, 21>, hknpCompressedMeshShapeTreeDataRun>::BuildGeometryProvider<hknpCompressedMeshShapeInternals::GeometryProvider>::getTriangleLayerData(int) const;
 template struct Emit<unsigned char (hknpCompressedMeshShapeInternals::GeometryProvider::*)(int) const, &hknpCompressedMeshShapeInternals::GeometryProvider::getTriangleLayerData>;
+template struct Emit<hkcdStaticMeshTreeBase::Primitive::Type (hkcdStaticMeshTreeBase::Primitive::*)() const, &hkcdStaticMeshTreeBase::Primitive::getType>;
+template struct Emit<hkcdStaticMeshTreeBase::Primitive::Type (*)(int, int, int, int), &hkcdStaticMeshTreeBase::Primitive::getType>;
+template hknpCompressedMeshShapeTreeDataRunData const & hkcdStaticMeshTreeBase::PrimitiveDataRunBase<hknpCompressedMeshShapeTreeDataRunData>::getValue() const;
 template int hkPointerMap<int, int, hkContainerHeapAllocator>::getValue(Dummy *) const;
 template unsigned __int64 hkPointerMap<unsigned __int64, unsigned __int64, hkContainerHeapAllocator>::getValue(Dummy *) const;
+template struct Emit<void (hknpCompressedMeshShapeInternals::GeometryProvider::*)(int, hkVector4f &) const, &hknpCompressedMeshShapeInternals::GeometryProvider::getVertex>;
 template hkBool hkMapBase<unsigned __int64, unsigned __int64, hkMapOperations<unsigned __int64>>::hasKey(unsigned __int64) const;
 template hkBool hkPointerMap<int, int, hkContainerHeapAllocator>::hasKey(int) const;
+template struct Emit<bool (hknpCompressedMeshShapeData::*)() const, &hknpCompressedMeshShapeData::hasSimdTree>;
 template struct Emit<unsigned int (*)(unsigned int), &hkNextPowerOf2>;
 template int hkArrayBase<unsigned int>::indexOf(unsigned int const &, int, int) const;
 template int hkFixedInplaceArray<int, 256>::indexOf(int const &) const;
+template struct Emit<void (hknpCompressedMeshShapeInternals::BaseUnaryQuery::*)(const hknpCompressedMeshShapeTree *, const hknpShapeKeyMask *), &hknpCompressedMeshShapeInternals::BaseUnaryQuery::initialize>;
+template void hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned __int64, 11, 21>, hknpCompressedMeshShapeTreeDataRun>::Decoder::initialize(hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned __int64, 11, 21>, hknpCompressedMeshShapeTreeDataRun> const *);
 template void hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStoragePtr>::initializeRootContext(hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStoragePtr>::NodeContext &, bool) const;
 template void hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage4>::initializeRootContext(hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage4>::NodeContext &, bool) const;
 template void hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage5>::initializeRootContext(hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage5>::NodeContext &, bool) const;
@@ -1170,8 +1258,11 @@ template bool hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStoragePtr>::isEmpty
 template bool hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage4>::isEmpty() const;
 template bool hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage5>::isEmpty() const;
 template bool hkFixedInplaceArray<int, 256>::isFull() const;
+template void hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned __int64, 11, 21>, hknpCompressedMeshShapeTreeDataRun>::BaseUnaryQuery::leaveSubTree(hkcdStaticMeshTreeBase::Section const &, hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned __int64, 11, 21>, hknpCompressedMeshShapeTreeDataRun> const &) const;
 template struct Emit<void (hknpCompressedMeshShapeInternals::RayCastQueryBase::*)(const hkcdStaticMeshTreeBase::Section &, const hknpCompressedMeshShapeTree &, const hkcdRay &) const, &hknpCompressedMeshShapeInternals::RayCastQueryBase::leaveSubTree>;
 template struct Emit<void (hknpCompressedMeshShapeInternals::ShapeCastQueryBase::*)(const hkcdStaticMeshTreeBase::Section &, const hknpCompressedMeshShapeTree &) const, &hknpCompressedMeshShapeInternals::ShapeCastQueryBase::leaveSubTree>;
+template void hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned __int64, 11, 21>, hknpCompressedMeshShapeTreeDataRun>::BaseBinaryQuery::leaveSubTrees(hkcdStaticMeshTreeBase::Section const &, hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned __int64, 11, 21>, hknpCompressedMeshShapeTreeDataRun> const &, hkcdStaticMeshTreeBase::Section const &, hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned __int64, 11, 21>, hknpCompressedMeshShapeTreeDataRun> const &) const;
+template int hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned __int64, 11, 21>, hknpCompressedMeshShapeTreeDataRun>::RootToSectionData::numPrimitives() const;
 template void hkArray<unsigned char, hkContainerHeapAllocator>::optimizeCapacity(int, unsigned int);
 template void hkArray<unsigned short, hkContainerHeapAllocator>::optimizeCapacity(int, unsigned int);
 template void hkArray<unsigned int, hkContainerHeapAllocator>::optimizeCapacity(int, unsigned int);
@@ -1181,6 +1272,7 @@ template void hkArray<hkcdStaticMeshTreeBase::Primitive, hkContainerHeapAllocato
 template void hkArray<hkcdStaticMeshTreeBase::Connectivity::SectionHeader, hkContainerHeapAllocator>::optimizeCapacity(int, unsigned int);
 template void hkArray<hknpCompressedMeshShapeTreeDataRun, hkContainerHeapAllocator>::optimizeCapacity(int, unsigned int);
 template void hkArray<unsigned __int64, hkContainerHeapAllocator>::optimizeCapacity(int, unsigned int);
+template void hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned __int64, 11, 21>, hknpCompressedMeshShapeTreeDataRun>::BuildGeometryProvider<hknpCompressedMeshShapeInternals::GeometryProvider>::overrideDomain(hkAabb &) const;
 template struct Emit<void (hknpCompressedMeshShapeInternals::GeometryProvider::*)(hkAabb &) const, &hknpCompressedMeshShapeInternals::GeometryProvider::overrideDomain>;
 template hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::SlotPair<hkcdStaticMeshTreeBase::Section, hkcdStaticMeshTreeBase::Section> const & hkcdTreeQueriesStacks::Dynamic<64, hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::SlotPair<hkcdStaticMeshTreeBase::Section, hkcdStaticMeshTreeBase::Section>>::pop();
 template hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::SlotPair<hknpCompressedMeshShapeTree, hknpCompressedMeshShapeTree> const & hkcdTreeQueriesStacks::Dynamic<64, hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::SlotPair<hknpCompressedMeshShapeTree, hknpCompressedMeshShapeTree>>::pop();
@@ -1220,13 +1312,21 @@ template void hkcdStaticTree::DynamicStorage<hkcdStaticTree::Codec3Axis4>::reser
 template void hkcdStaticTree::DynamicStorage<hkcdStaticTree::Codec3Axis5>::reserveNodes(int);
 template unsigned __int64 hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStoragePtr>::rotateLeft(unsigned __int64);
 template unsigned __int64 hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStoragePtr>::rotateRight(unsigned __int64);
+template int hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned __int64, 11, 21>, hknpCompressedMeshShapeTreeDataRun>::EdgeBase::s(int) const;
+template int hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned __int64, 11, 21>, hknpCompressedMeshShapeTreeDataRun>::EdgeBase::s() const;
 template struct Emit<void (hkcdSimdTree::Node::*)(int, unsigned int), &hkcdSimdTree::Node::setChildData>;
 template void hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStoragePtr>::setContextFromSlot(unsigned __int64 const &, hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStoragePtr>::NodeContext &, bool) const;
 template void hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage4>::setContextFromSlot(hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage4>::Slot const &, hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage4>::NodeContext &, bool) const;
 template void hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage5>::setContextFromSlot(hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage5>::Slot const &, hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage5>::NodeContext &, bool) const;
+template void hkcdStaticMeshTreeBase::PrimitiveDataRunBase<hknpCompressedMeshShapeTreeDataRunData>::setCount(int);
+template struct Emit<void (hkcdStaticMeshTreeBase::Section::DataRuns::*)(unsigned int), &hkcdStaticMeshTreeBase::Section::DataRuns::setCount>;
+template struct Emit<void (hkcdStaticMeshTreeBase::Section::Primitives::*)(unsigned int), &hkcdStaticMeshTreeBase::Section::Primitives::setCount>;
 template struct Emit<void (hkcdStaticMeshTreeBase::Section::DataRuns::*)(unsigned int), &hkcdStaticMeshTreeBase::Section::DataRuns::setFirst>;
 template struct Emit<void (hkcdStaticMeshTreeBase::Section::Primitives::*)(unsigned int), &hkcdStaticMeshTreeBase::Section::Primitives::setFirst>;
+template struct Emit<void (hkcdStaticMeshTreeBase::Section::SharedVertices::*)(unsigned int), &hkcdStaticMeshTreeBase::Section::SharedVertices::setFirstLocal>;
 template struct Emit<void (hkcdStaticMeshTreeBase::Section::SharedVertices::*)(unsigned int), &hkcdStaticMeshTreeBase::Section::SharedVertices::setFirstShared>;
+template void hkcdStaticMeshTreeBase::PrimitiveDataRunBase<hknpCompressedMeshShapeTreeDataRunData>::setIndex(int);
+template struct Emit<void (hkcdStaticMeshTreeBase::ExpandedPrimitiveKey::*)(unsigned int), &hkcdStaticMeshTreeBase::ExpandedPrimitiveKey::setPrimitiveKey>;
 template void hkArray<unsigned char, hkContainerHeapAllocator>::setSize(int, unsigned char const &);
 template void hkArray<int, hkContainerHeapAllocator>::setSize(int);
 template void hkArray<hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned __int64, 11, 21>, hknpCompressedMeshShapeTreeDataRun>::DynamicTree *, hkContainerHeapAllocator>::setSize(int, hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned __int64, 11, 21>, hknpCompressedMeshShapeTreeDataRun>::DynamicTree *const &);
@@ -1235,6 +1335,7 @@ template void hkArray<hkcdStaticTree::Codec3Axis4, hkContainerHeapAllocator>::se
 template void hkArray<hkcdStaticTree::Codec3Axis5, hkContainerHeapAllocator>::setSize(int);
 template void hkArray<hkcdSimdTree::Node, hkContainerHeapAllocator>::setSize(int);
 template void hkArray<hkcdStaticMeshTreeBase::Primitive, hkContainerHeapAllocator>::setSize(int);
+template void hkArray<hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned __int64, 11, 21>, hknpCompressedMeshShapeTreeDataRun>::Quad, hkContainerHeapAllocator>::setSize(int);
 template void hkArray<hkcdStaticMeshTreeBase::Connectivity::SectionHeader, hkContainerHeapAllocator>::setSize(int);
 template void hkArray<hkPointerMap<int, int, hkContainerHeapAllocator>, hkContainerHeapAllocator>::setSize(int);
 template void hkArray<hkVector4f, hkContainerHeapAllocator>::setSize(int);
@@ -1244,9 +1345,12 @@ template void hkFixedInplaceArray<hkcdStaticMeshTree<hkcdStaticMeshTreeCommonCon
 template void hkFixedInplaceArray<hknpCompressedMeshShapeTreeDataRunData, 128>::setSize(int);
 template void hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage4>::setSlotFromContext(hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage4>::NodeContext const &, hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage4>::Slot &) const;
 template void hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage5>::setSlotFromContext(hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage5>::NodeContext const &, hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage5>::Slot &) const;
+template void hkcdStaticMeshTreeBase::PrimitiveDataRunBase<hknpCompressedMeshShapeTreeDataRunData>::setValue(hknpCompressedMeshShapeTreeDataRunData const &);
 template struct Emit<void (hkcdSimdTree::TransposedAabb::*)(const hkAabb &), &hkcdSimdTree::TransposedAabb::splat>;
 template struct Emit<void (hkcdSimdTree::TransposedPoint::*)(const hkVector4f &), &hkcdSimdTree::TransposedPoint::splat>;
 template hkSimdFloat32 hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStoragePtr>::surfaceArea(unsigned __int64) const;
+template int hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned __int64, 11, 21>, hknpCompressedMeshShapeTreeDataRun>::EdgeBase::t() const;
+template void hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned __int64, 11, 21>, hknpCompressedMeshShapeTreeDataRun>::Decoder::waitForCompletion() const;
 template hkBool hkLocalArray<hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned __int64, 11, 21>, hknpCompressedMeshShapeTreeDataRun>::DynamicTree *>::wasReallocated() const;
 template hkBool hkLocalArray<hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::SlotPair<hknpCompressedMeshShapeTree, hknpCompressedMeshShapeTree>>::wasReallocated() const;
 template hkBool hkLocalArray<hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage5>::Slot>::wasReallocated() const;
@@ -1256,11 +1360,15 @@ template struct Emit<void (*)(const hkVector4f &, const hkVector4f &, const hkVe
 
 // Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
 #pragma inline_depth(0)
-void EmitCall1(void *p) { ::new (p) hkcdSimdTree::Node(); }
-void EmitCall2(void *p, const hkAabb & a0) { ::new (p) hkcdSimdTree::TransposedAabb(a0); }
-void EmitCall3(void *p, const hkVector4f & a0) { ::new (p) hkcdSimdTree::TransposedPoint(a0); }
-void EmitCall4(hkGeometryUtils::IVertices *p) { p->hkGeometryUtils::IVertices::~IVertices(); }
-void EmitCall5(hkcdSimdTree::LeafCollector *p) { p->hkcdSimdTree::LeafCollector::~LeafCollector(); }
-void EmitCall6(const hknpCompressedMeshShapeInternals::KeyMask *p) { p->hknpCompressedMeshShapeInternals::KeyMask::calcSize(); }
-void EmitCall7(const hkGeometryUtils::IVertices *p, int a0, int a1) { p->hkGeometryUtils::IVertices::isWeldingAllowed(a0, a1); }
+void EmitCall1(void *p) { ::new (p) hkcdStaticMeshTreeBase::BuildConfig(); }
+void EmitCall2(void *p) { ::new (p) hkcdStaticMeshTreeBase::CodecParameters(); }
+void EmitCall3(void *p, unsigned int a0, unsigned int a1) { ::new (p) hkcdStaticMeshTreeBase::Edge(a0, a1); }
+void EmitCall4(void *p, unsigned int a0) { ::new (p) hkcdStaticMeshTreeBase::ExpandedPrimitiveKey(a0); }
+void EmitCall5(void *p) { ::new (p) hkcdSimdTree::Node(); }
+void EmitCall6(void *p, const hkAabb & a0) { ::new (p) hkcdSimdTree::TransposedAabb(a0); }
+void EmitCall7(void *p, const hkVector4f & a0) { ::new (p) hkcdSimdTree::TransposedPoint(a0); }
+void EmitCall8(hkGeometryUtils::IVertices *p) { p->hkGeometryUtils::IVertices::~IVertices(); }
+void EmitCall9(hkcdSimdTree::LeafCollector *p) { p->hkcdSimdTree::LeafCollector::~LeafCollector(); }
+void EmitCall10(const hknpCompressedMeshShapeInternals::KeyMask *p) { p->hknpCompressedMeshShapeInternals::KeyMask::calcSize(); }
+void EmitCall11(const hkGeometryUtils::IVertices *p, int a0, int a1) { p->hkGeometryUtils::IVertices::isWeldingAllowed(a0, a1); }
 #pragma inline_depth()

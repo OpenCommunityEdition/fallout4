@@ -1,4 +1,6 @@
+#include <intrin.h>
 #include "bscore/bstarray.h"
+#include "bscore/memorymanager.h"
 #include "bsmain/bsfurnituremarker.h"
 #include "bssystem/bsfixedstring.h"
 #include "gamebryo/corelibs/nimain/nicloningprocess.h"
@@ -11,6 +13,8 @@ namespace BSFurnitureMarkerUtils { extern BSFixedString FurnitureAnimationFilter
 
 namespace BSFurnitureMarkerUtils {
 
+BSFixedString FurnitureAnimationFilterNames[5];
+
 void InitSDM() {
     FurnitureAnimationFilterNames[0] << "Front";
     FurnitureAnimationFilterNames[1] << "Rear";
@@ -19,7 +23,36 @@ void InitSDM() {
     FurnitureAnimationFilterNames[4] << "Other";
 }
 
+FurnitureAnimationFilterTypes GetFurnitureAnimationFilterTypeFromString(const BSFixedString &arString) {
+    unsigned int index;
+    for (index = 0; index < 5; ++index) {
+        if (FurnitureAnimationFilterNames[index] == arString)
+            break;
+    }
+    unsigned int uiValue = 0;
+    if (index < 5)
+        uiValue = 1 << index;
+    return static_cast<FurnitureAnimationFilterTypes>(uiValue);
+}
+
+const BSFixedString &GetFurnitureAnimationFilterName(FurnitureAnimationFilterTypes aeFilterType) {
+    unsigned int index = 5;
+    unsigned int uiValue = 0;
+    unsigned int filter = 1;
+    do {
+        if (filter == aeFilterType)
+            break;
+        filter = _rotl(filter, 1);
+        ++uiValue;
+    } while (uiValue < index);
+    if (uiValue < index)
+        return FurnitureAnimationFilterNames[uiValue];
+    return BSFixedString::QEmptyString();
+}
+
 }  // namespace BSFurnitureMarkerUtils
+
+const BSFixedString BSFurnitureMarkerNode::TagS("FRN");
 
 BSFurnitureMarkerNode::BSFurnitureMarkerNode() {
     SetName(TagS);
@@ -41,6 +74,12 @@ bool BSFurnitureMarkerNode::RegisterStreamables(NiStream &aStream) {
 
 bool BSFurnitureMarkerNode::IsEqual(NiObject *apObject) {
     return NiExtraData::IsEqual(apObject);
+}
+
+NiObject *BSFurnitureMarkerNode::CreateObject() {
+    BSFurnitureMarkerNode *pmarkerNode = new BSFurnitureMarkerNode;
+    pmarkerNode->SetName(BSFixedString::QEmptyString());
+    return pmarkerNode;
 }
 
 void BSFurnitureMarkerNode::AddMarker(const BSFurnitureMarker &aMarker) {

@@ -9,6 +9,7 @@ extern const hkClass hkxMaterialClass;
 extern const hkClass hkxMaterialTextureStageClass;
 extern const hkClass hkxMaterialPropertyClass;
 extern const hkClass hkReferencedObjectClass;
+extern const hkClassEnum *hkxMaterialTextureTypeEnum;
 extern const hkTypeInfo hkxMaterialTextureStageTypeInfo;
 extern const hkTypeInfo hkxMaterialPropertyTypeInfo;
 extern const hkClassEnum *hkxMaterialUVMappingAlgorithmEnum;
@@ -16,37 +17,13 @@ extern const hkClassEnum *hkxMaterialTransparencyEnum;
 extern const hkClass hkxAttributeHolderClass;
 extern const hkTypeInfo hkxMaterialTypeInfo;
 
-static const hkInternalClassMember hkxMaterial_TextureStageClass_Members[] = {
-    {"texture", &hkReferencedObjectClass, 0, hkClassMember::TYPE_POINTER, hkClassMember::TYPE_STRUCT, 0, 0, HK_OFFSET_OF(hkxMaterial::TextureStage, m_texture), 0},
-    {"usageHint", 0, 0, hkClassMember::TYPE_ENUM, hkClassMember::TYPE_INT32, 0, 0, HK_OFFSET_OF(hkxMaterial::TextureStage, m_usageHint), 0},
-    {"tcoordChannel", 0, 0, hkClassMember::TYPE_INT32, hkClassMember::TYPE_VOID, 0, 0, HK_OFFSET_OF(hkxMaterial::TextureStage, m_tcoordChannel), 0},
+const hkInternalClassMember hkxMaterial_TextureStageClass_Members[] = {
+    { "texture", &hkReferencedObjectClass, 0, hkClassMember::TYPE_POINTER, hkClassMember::TYPE_STRUCT, 0, hkClassMember::FLAGS_NONE, 0, 0 },
+    { "usageHint", 0, hkxMaterialTextureTypeEnum, hkClassMember::TYPE_ENUM, hkClassMember::TYPE_INT32, 0, hkClassMember::FLAGS_NONE, 8, 0 },
+    { "tcoordChannel", 0, 0, hkClassMember::TYPE_INT32, hkClassMember::TYPE_VOID, 0, hkClassMember::FLAGS_NONE, 12, 0 },
 };
 
-namespace {
-struct hkxMaterialTextureStage_DefaultStruct {
-    int s_defaultOffsets[3];
-    int m_tcoordChannel;
-};
-const hkxMaterialTextureStage_DefaultStruct hkxMaterialTextureStage_Default = {
-    {-1, -1, HK_OFFSET_OF(hkxMaterialTextureStage_DefaultStruct, m_tcoordChannel)},
-    -1,
-};
-}  // namespace
 
-const hkClass hkxMaterialTextureStageClass(
-    "hkxMaterialTextureStage",
-    0,
-    sizeof(hkxMaterial::TextureStage),
-    0,
-    0,
-    0,
-    0,
-    reinterpret_cast<const hkClassMember *>(hkxMaterial_TextureStageClass_Members),
-    3,
-    &hkxMaterialTextureStage_Default,
-    0,
-    0,
-    1);
 
 const hkClass &hkxMaterial::TextureStage::staticClass() {
     return hkxMaterialTextureStageClass;

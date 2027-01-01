@@ -195,41 +195,6 @@ void RingBuffer::MovementErrorTracker_WriteFrameBuffer(SaveStream* stream) {
 }
 }   // namespace f4m_14256ae50
 
-// @f4 0x14256af50
-// MovementErrorFrame::Write   movementerror.cpp:253
-namespace f4m_14256af60 {
-class Stream_FUN_14256af60
-{
-public:
-    virtual void v0();
-    virtual void WriteFloat(float value);
-};
-
-struct Floats13_FUN_14256af60
-{
-    float v[13];
-
-    void MovementErrorFrame_Write(Stream_FUN_14256af60* s);
-};
-
-void Floats13_FUN_14256af60::MovementErrorFrame_Write(Stream_FUN_14256af60* s)
-{
-    s->WriteFloat(v[0]);
-    s->WriteFloat(v[1]);
-    s->WriteFloat(v[2]);
-    s->WriteFloat(v[3]);
-    s->WriteFloat(v[4]);
-    s->WriteFloat(v[5]);
-    s->WriteFloat(v[6]);
-    s->WriteFloat(v[7]);
-    s->WriteFloat(v[8]);
-    s->WriteFloat(v[9]);
-    s->WriteFloat(v[10]);
-    s->WriteFloat(v[11]);
-    s->WriteFloat(v[12]);
-}
-}   // namespace f4m_14256af60
-
 // @f4 0x14256b030
 // MovementErrorFrame::Read   movementerror.cpp:265
 namespace f4m_14256b040 {

@@ -24,22 +24,6 @@ void init_MaxKeyValue_4()
 }
 }   // namespace f4m_142aa3940
 
-// @f4 0x142aa3940
-// `dynamic initializer for 'SceneGraph::ms_RTTI''   scenegraph.cpp:31
-namespace f4m_142aa3950 {
-extern "C" {
-void NiRTTI_ctor(void* a, const char* name, void* c);
-extern uint8_t SceneGraph_ms_RTTI;
-extern uint8_t BSSceneGraph_ms_RTTI;
-}
-
-// src: string SceneGraph; registers this Gamebryo type.
-void RegisterType_SceneGraph()
-{
-    NiRTTI_ctor(&SceneGraph_ms_RTTI, "SceneGraph", &BSSceneGraph_ms_RTTI);
-}
-}   // namespace f4m_142aa3950
-
 // @f4 0x142bdc4e0
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSRes
 namespace f4m_142bdc4f0 {

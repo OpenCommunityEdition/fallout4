@@ -4,8 +4,24 @@
 
 hkbEventSequencedData::hkbEventSequencedData() {}
 
+hkbEventSequencedData::hkbEventSequencedData(const hkbEventSequencedData &data) {
+    m_events = data.m_events;
+}
+
 hkbRealVariableSequencedData::hkbRealVariableSequencedData() {}
+
+hkbRealVariableSequencedData::hkbRealVariableSequencedData(const hkbRealVariableSequencedData &data) : m_variableIndex(data.m_variableIndex) {
+    m_samples = data.m_samples;
+}
 
 hkbBoolVariableSequencedData::hkbBoolVariableSequencedData() {}
 
+hkbBoolVariableSequencedData::hkbBoolVariableSequencedData(const hkbBoolVariableSequencedData &data) : m_variableIndex(data.m_variableIndex) {
+    m_samples = data.m_samples;
+}
+
 hkbIntVariableSequencedData::hkbIntVariableSequencedData() {}
+
+hkbIntVariableSequencedData::hkbIntVariableSequencedData(const hkbIntVariableSequencedData &data) : m_variableIndex(data.m_variableIndex) {
+    m_samples = data.m_samples;
+}

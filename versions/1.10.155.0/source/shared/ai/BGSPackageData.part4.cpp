@@ -223,54 +223,6 @@ void BGSPackageDataBool::SaveGame(BGSSaveFormBuffer* buffer) const
 }
 }   // namespace f4m_1406a96e0
 
-// @f4 0x1406a9730
-// BGSPackageDataBool::LoadGame   bgspackagedata.cpp:698
-namespace f4m_1406a9740 {
-extern "C" void BGSLoadGameBuffer_LoadDataEndian(void* self, void* out, uint32_t a, uint32_t b);
-
-struct Obj_1406a9740 {
-    uint64_t unk00;
-    uint64_t flags;
-};
-
-extern "C" void BGSPackageDataBool_LoadGame(Obj_1406a9740* self, void* arg)
-{
-    uint8_t v = static_cast<uint8_t>((self->flags >> 1) & 1);
-    BGSLoadGameBuffer_LoadDataEndian(arg, &v, 1, 1);
-    if (v != 0) {
-        self->flags |= 2;
-    } else {
-        self->flags &= 0xFFFFFFFFFFFFFFFDULL;
-    }
-}
-}   // namespace f4m_1406a9740
-
-// @f4 0x1406a97d0
-// BGSPackageDataFloat::SaveGame   bgspackagedata.cpp:597
-namespace f4m_1406a97e0 {
-extern "C" void BGSSaveGameBuffer_ExpandBuffer(void* self, uint32_t count);
-
-struct Container_1406a97e0 {
-    uint64_t unk00;
-    void* data;
-    uint32_t capacity;
-    uint32_t size;
-};
-
-extern "C" void BGSPackageDataFloat_SaveGame(void* src, Container_1406a97e0* dst)
-{
-    uint32_t newSize = dst->size + 4;
-    float value = *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(src) + 0x10);
-    if (newSize > dst->capacity) {
-        BGSSaveGameBuffer_ExpandBuffer(dst, newSize);
-    }
-    uint32_t idx = dst->size;
-    uint8_t* data = static_cast<uint8_t*>(dst->data);
-    *reinterpret_cast<float*>(data + idx) = value;
-    dst->size = newSize;
-}
-}   // namespace f4m_1406a97e0
-
 // @f4 0x1406a9830
 // BGSPackageDataFloat::LoadGame   bgspackagedata.cpp:604
 namespace f4m_1406a9840 {
@@ -285,34 +237,6 @@ extern "C" void BGSPackageDataFloat_LoadGame(void* rcx, void* rdx) {
 }
 }   // namespace f4m_1406a9840
 
-// @f4 0x1406a9880
-// BGSPackageDataInt::SaveGame   bgspackagedata.cpp:626
-namespace f4m_1406a9890 {
-struct ByteBuffer_1406a9890 {
-    void* vtable;        
-    char* data;          
-    uint32_t size;       
-    uint32_t position;   
-};
-
-struct ValueSource_1406a9890 {
-    uint8_t unk00[0x10];
-    uint32_t value;      
-};
-
-void BGSSaveGameBuffer_ExpandBuffer(ByteBuffer_1406a9890* buffer, uint32_t newSize);
-
-void BGSPackageDataInt_SaveGame(ValueSource_1406a9890* source, ByteBuffer_1406a9890* buffer)
-{
-    uint32_t value = source->value;
-    uint32_t newPosition = buffer->position + 4;
-    if (newPosition > buffer->size)
-        BGSSaveGameBuffer_ExpandBuffer(buffer, newPosition);
-    *reinterpret_cast<uint32_t*>(buffer->data + buffer->position) = value;
-    buffer->position = newPosition;
-}
-}   // namespace f4m_1406a9890
-
 // @f4 0x1406a98d0
 // BGSPackageDataInt::LoadGame   bgspackagedata.cpp:633
 namespace f4m_1406a98e0 {
@@ -326,38 +250,6 @@ extern "C" void BGSPackageDataInt_LoadGame(void* rcx, void* rdx) {
     BGSLoadGameBuffer_LoadDataEndian(rcx_val, rdx_val, (uint32_t)r8_val, 4);
 }
 }   // namespace f4m_1406a98e0
-
-// @f4 0x1406a9900
-// BGSPackageDataRefOLD::InitItem   bgspackagedata.cpp:161
-namespace f4m_1406a9910 {
-extern "C" void* TESForm_GetFormByNumericID(uint32_t id);
-extern "C" void BSPointerHandleManagerInterface_CreateHandle(void* out, void* obj);
-extern "C" uint32_t BSUntypedPointerHandle_hNull;
-
-struct Cls_1406a9910 {
-    uint8_t unk00[0x10];
-    uint32_t field10;
-};
-
-extern "C" void BGSPackageDataRefOLD_InitItem(Cls_1406a9910* self)
-{
-    void* obj = TESForm_GetFormByNumericID(self->field10);
-    if (obj != nullptr) {
-        void** vtable = *reinterpret_cast<void***>(obj);
-        typedef void* (__fastcall *Fn)(void*);
-        void* result = reinterpret_cast<Fn>(vtable[0x198 / 8])(obj);
-        if (result != nullptr) {
-            if ((*reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(result) + 0x28) & 0x3FF) != 0) {
-                uint32_t out;
-                BSPointerHandleManagerInterface_CreateHandle(&out, result);
-                self->field10 = out;
-                return;
-            }
-        }
-    }
-    self->field10 = BSUntypedPointerHandle_hNull;
-}
-}   // namespace f4m_1406a9910
 
 // @f4 0x1406a9a30
 // BGSPackageDataRefOLD::GetObjectA   bgspackagedata.cpp:83
@@ -1548,17 +1440,6 @@ extern "C" void BGSAIWorldLocationFactory_DestroySafe(void* self)
 }
 }   // namespace f4m_1406ad9d0
 
-// @f4 0x142a560c0
-// `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleManagerLock''   bspointerhandlemanager.h:614
-namespace f4m_142a560d0 {
-extern uint8_t BSPointerHandleManager_HandleManagerLock;
-void* BSReadWriteLock_ctor(void*);
-
-void* init_HandleManagerLock(void) {
-    return BSReadWriteLock_ctor(&BSPointerHandleManager_HandleManagerLock);
-}
-}   // namespace f4m_142a560d0
-
 // @f4 0x142a56110
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSResource:   bsresourcestreamer.h:162
 namespace f4m_142a56120 {
@@ -1999,72 +1880,6 @@ int InitCreator_142a56710() {
 }
 }   // namespace f4m_142a56710
 
-// @f4 0x142a567f0
-// `dynamic initializer for 'kPackageDataBoolTypeName''   bgspackagedata.cpp:47
-namespace f4m_142a56800 {
-class BSFixedString;
-
-extern BSFixedString kPackageDataBoolTypeName_f;
-extern void BSFixedString_ctor_3(BSFixedString* value, const char* text);
-extern void destroy_kPackageDataBoolTypeName();
-extern int atexit_f(void (*cleanup)());
-
-void init_kPackageDataBoolTypeName()
-{
-    BSFixedString_ctor_3(&kPackageDataBoolTypeName_f, "Bool");
-    atexit_f(destroy_kPackageDataBoolTypeName);
-}
-}   // namespace f4m_142a56800
-
-// @f4 0x142a56820
-// `dynamic initializer for 'kPackageDataFloatTypeName''   bgspackagedata.cpp:46
-namespace f4m_142a56830 {
-class BSFixedString;
-
-extern BSFixedString kPackageDataFloatTypeName_f;
-extern void BSFixedString_ctor_3(BSFixedString* value, const char* text);
-extern void destroy_kPackageDataFloatTypeName();
-extern int atexit_f(void (*cleanup)());
-
-void init_kPackageDataFloatTypeName()
-{
-    BSFixedString_ctor_3(&kPackageDataFloatTypeName_f, "Float");
-    atexit_f(destroy_kPackageDataFloatTypeName);
-}
-}   // namespace f4m_142a56830
-
-// @f4 0x142a56850
-// `dynamic initializer for 'kPackageDataIntTypeName''   bgspackagedata.cpp:48
-namespace f4m_142a56860 {
-extern unsigned char kPackageDataIntTypeName_f[];
-void BSFixedString_ctor_3(void*, const char*);
-void atexit_f(void (*)());
-void destroy_kPackageDataIntTypeName();
-
-void init_kPackageDataIntTypeName()
-{
-    BSFixedString_ctor_3(kPackageDataIntTypeName_f, "Int");
-    atexit_f(destroy_kPackageDataIntTypeName);
-}
-}   // namespace f4m_142a56860
-
-// @f4 0x142a56880
-// `dynamic initializer for 'kPackageDataLocationTypeName''   bgspackagedata.cpp:49
-namespace f4m_142a56890 {
-class BSFixedString;
-
-extern BSFixedString kPackageDataLocationTypeName_f;
-extern void BSFixedString_ctor_3(BSFixedString* value, const char* text);
-extern void destroy_kPackageDataLocationTypeName();
-extern int atexit_f(void (*cleanup)());
-
-void init_kPackageDataLocationTypeName()
-{
-    BSFixedString_ctor_3(&kPackageDataLocationTypeName_f, "Location");
-    atexit_f(destroy_kPackageDataLocationTypeName);
-}
-}   // namespace f4m_142a56890
-
 // @f4 0x142a568b0
 // `dynamic initializer for 'kPackageDataLocationWrapperTypeName''   bgspackagedata.cpp:51
 namespace f4m_142a568c0 {
@@ -2081,38 +1896,6 @@ void init_kPackageDataLocationWrapperTypeName()
     atexit_f(destroy_kPackageDataLocationWrapperTypeName);
 }
 }   // namespace f4m_142a568c0
-
-// @f4 0x142a568e0
-// `dynamic initializer for 'kPackageDataRefTypeName''   bgspackagedata.cpp:45
-namespace f4m_142a568f0 {
-extern unsigned char kPackageDataRefTypeName_f[];
-void BSFixedString_ctor_3(void*, const char*);
-void atexit_f(void (*)());
-void destroy_kPackageDataRefTypeName();
-
-void init_kPackageDataRefTypeName()
-{
-    BSFixedString_ctor_3(kPackageDataRefTypeName_f, "Ref");
-    atexit_f(destroy_kPackageDataRefTypeName);
-}
-}   // namespace f4m_142a568f0
-
-// @f4 0x142a56910
-// `dynamic initializer for 'kPackageDataTargetSelectorTypeName''   bgspackagedata.cpp:50
-namespace f4m_142a56920 {
-class BSFixedString;
-
-extern BSFixedString kPackageDataTargetSelectorTypeName_f;
-extern void BSFixedString_ctor_3(BSFixedString* value, const char* text);
-extern void destroy_kPackageDataTargetSelectorTypeName();
-extern int atexit_f(void (*cleanup)());
-
-void init_kPackageDataTargetSelectorTypeName()
-{
-    BSFixedString_ctor_3(&kPackageDataTargetSelectorTypeName_f, "TargetSelector");
-    atexit_f(destroy_kPackageDataTargetSelectorTypeName);
-}
-}   // namespace f4m_142a56920
 
 // @f4 0x142bb84c0
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSRes
@@ -2257,50 +2040,6 @@ void destroy_autoRegBGSPackageDataTargetSelector()
 }
 }   // namespace f4m_142bb8570
 
-// @f4 0x142bb8570
-// `dynamic atexit destructor for 'kPackageDataBoolTypeName''
-namespace f4m_142bb8580 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char kPackageDataBoolTypeName_f;
-void BSFixedString_dtor(void *object);
-
-void destroy_kPackageDataBoolTypeName() { BSFixedString_dtor(&kPackageDataBoolTypeName_f); }
-}   // namespace f4m_142bb8580
-
-// @f4 0x142bb8580
-// `dynamic atexit destructor for 'kPackageDataFloatTypeName''
-namespace f4m_142bb8590 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char kPackageDataFloatTypeName_f;
-void BSFixedString_dtor(void *object);
-
-void destroy_kPackageDataFloatTypeName() { BSFixedString_dtor(&kPackageDataFloatTypeName_f); }
-}   // namespace f4m_142bb8590
-
-// @f4 0x142bb8590
-// `dynamic atexit destructor for 'kPackageDataIntTypeName''
-namespace f4m_142bb85a0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char kPackageDataIntTypeName_f;
-void BSFixedString_dtor(void *object);
-
-void destroy_kPackageDataIntTypeName() { BSFixedString_dtor(&kPackageDataIntTypeName_f); }
-}   // namespace f4m_142bb85a0
-
-// @f4 0x142bb85a0
-// `dynamic atexit destructor for 'kPackageDataLocationTypeName''
-namespace f4m_142bb85b0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char kPackageDataLocationTypeName_f;
-void BSFixedString_dtor(void *object);
-
-void destroy_kPackageDataLocationTypeName() { BSFixedString_dtor(&kPackageDataLocationTypeName_f); }
-}   // namespace f4m_142bb85b0
-
 // @f4 0x142bb85b0
 // `dynamic atexit destructor for 'kPackageDataLocationWrapperTypeName''
 namespace f4m_142bb85c0 {
@@ -2311,25 +2050,3 @@ void BSFixedString_dtor(void *object);
 
 void destroy_kPackageDataLocationWrapperTypeName() { BSFixedString_dtor(&kPackageDataLocationWrapperTypeName_f); }
 }   // namespace f4m_142bb85c0
-
-// @f4 0x142bb85c0
-// `dynamic atexit destructor for 'kPackageDataRefTypeName''
-namespace f4m_142bb85d0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char kPackageDataRefTypeName_f;
-void BSFixedString_dtor(void *object);
-
-void destroy_kPackageDataRefTypeName() { BSFixedString_dtor(&kPackageDataRefTypeName_f); }
-}   // namespace f4m_142bb85d0
-
-// @f4 0x142bb85d0
-// `dynamic atexit destructor for 'kPackageDataTargetSelectorTypeName''
-namespace f4m_142bb85e0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char kPackageDataTargetSelectorTypeName_f;
-void BSFixedString_dtor(void *object);
-
-void destroy_kPackageDataTargetSelectorTypeName() { BSFixedString_dtor(&kPackageDataTargetSelectorTypeName_f); }
-}   // namespace f4m_142bb85e0

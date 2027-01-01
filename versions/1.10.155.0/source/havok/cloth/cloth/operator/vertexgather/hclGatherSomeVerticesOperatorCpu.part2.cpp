@@ -46,52 +46,6 @@ void* hclGatherSomeVerticesOperator_ctor(Object* apArg1)
 }
 }   // namespace f4m_141e267b0
 
-// @f4 0x141e26840
-// hclGatherSomeVerticesOperator::getBufferUsage   hclgathersomeverticesoperatorcpu.cpp:224
-namespace f4m_141e26850 {
-struct hclBufferUsageTracker {
-};
-
-extern "C" void hclBufferUsageTracker_flagVertexRead(hclBufferUsageTracker* tracker, uint32_t bufferIdx, uint32_t vertexIdx, uint32_t component);
-extern "C" void hclBufferUsageTracker_flagVertexWritten(hclBufferUsageTracker* tracker, uint32_t bufferIdx, uint32_t vertexIdx, uint32_t component);
-
-struct VertexPair {
-    uint16_t a;
-    uint16_t b;
-};
-
-struct hclGatherSomeVerticesOperator {
-    uint64_t pad0;
-    uint64_t pad1;
-    uint64_t pad2;
-    uint64_t pad3;
-    VertexPair* m_data;
-    int32_t m_size;
-    uint32_t pad4;
-    uint32_t m_inputBufferIdx;
-    uint32_t m_outputBufferIdx;
-    uint8_t m_gatherNormals;
-
-    void hclGatherSomeVerticesOperator_getBufferUsage(hclBufferUsageTracker& tracker) const;
-};
-
-void hclGatherSomeVerticesOperator::hclGatherSomeVerticesOperator_getBufferUsage(hclBufferUsageTracker& tracker) const
-{
-    for (int32_t i = 0; i < m_size; ++i)
-    {
-        uint32_t a = m_data[i].a;
-        uint32_t b = m_data[i].b;
-        hclBufferUsageTracker_flagVertexRead(&tracker, m_inputBufferIdx, a, 0);
-        hclBufferUsageTracker_flagVertexWritten(&tracker, m_outputBufferIdx, b, 0);
-        if (m_gatherNormals)
-        {
-            hclBufferUsageTracker_flagVertexRead(&tracker, m_inputBufferIdx, a, 1);
-            hclBufferUsageTracker_flagVertexWritten(&tracker, m_outputBufferIdx, b, 1);
-        }
-    }
-}
-}   // namespace f4m_141e26850
-
 // @f4 0x141e26910
 // hclGatherSomeVerticesOperator::executeCpu   hclgathersomeverticesoperatorcpu.cpp:26
 namespace f4m_141e26920 {

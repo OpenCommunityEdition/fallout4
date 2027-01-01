@@ -26,44 +26,6 @@ void* hkRotationd_setAxisAngle(void* arg)
 }
 }   // namespace f4m_141a95ff0
 
-// @f4 0x141a96020
-// hkRotationd::setAxisAngle   hkrotationd.cpp:25
-namespace f4m_141a96030 {
-// src: PC_PDB_2019 0x141a96030
-
-// A quaternion stored as four doubles, aligned for SIMD access.
-struct __declspec(align(32)) hkQuaterniond
-{
-    double m_quad[4];
-};
-
-struct hkVector4d
-{
-    double m_quad[4];
-};
-
-struct hkSimdDouble64
-{
-    double m_real;
-};
-
-struct hkRotationd
-{
-    double m_matrix[9];
-};
-
-// Builds a quaternion from an axis and an angle, then installs it as the rotation.
-void hkQuaterniond_setAxisAngle_2(hkQuaterniond* q, const hkVector4d* axis, const hkSimdDouble64* angle);
-void hkRotationd_set(hkRotationd* self, const hkQuaterniond* q);
-
-void hkRotationd_setAxisAngle_2(hkRotationd* self, const hkVector4d* axis, const hkSimdDouble64* angle)
-{
-    hkQuaterniond q;
-    hkQuaterniond_setAxisAngle_2(&q, axis, angle);
-    hkRotationd_set(self, &q);
-}
-}   // namespace f4m_141a96030
-
 // @f4 0x141a96210
 // hkRotationd::isOk   hkrotationd.cpp:68
 namespace f4m_141a96220 {

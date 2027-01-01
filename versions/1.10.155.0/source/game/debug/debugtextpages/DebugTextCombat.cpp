@@ -1,3 +1,4 @@
+#include "bscore/bsstring.h"
 #include "bscore/bstevent.h"
 #include "bscore/bstpoint2.h"
 #include "bscore/memorycontexttracker.h"
@@ -25,6 +26,7 @@
 #include "game/ai/combat/combatgroup.h"
 #include "game/ai/combat/combatinventory.h"
 #include "game/ai/combat/combatmanager.h"
+#include "game/ai/combat/combatpathingrequest.h"
 #include "game/ai/playercharacter.h"
 #include "game/debug/debugtextpages/debugtextcombat.h"
 #include "game/debug/debugtextpages/debugtextcombat.local.h"
@@ -112,6 +114,8 @@ void CombatOverlayManager::Update() {
     }
 }
 
+static AutoRegisterCreator<CombatPathingOverlay, BSTCreateFactoryManager<BSFixedString, BSGUIOverlay, 64> > registerCombatPathingOverlay(CombatOverlayDataArray[0].OverlayName);
+
 CombatPathingOverlay::CombatPathingOverlay()
     : BasicOverlay(CInfo(CombatOverlayDataArray[0].OverlayName, BSTPoint2<unsigned int>(10, 60), BSTPoint2<unsigned int>(150, 20))), pButtons(nullptr) {
     AutoMemContext tempMemContext39(MC_DEBUG_DATA, true, "Debug\\DebugTextPages\\DebugTextCombat.cpp", 347);
@@ -142,6 +146,8 @@ void CombatPathingOverlay::ButtonCallback(const IBSButtonBar::PressResult &arRes
     if (CombatDebugManager::QInitialized())
         CombatDebugManager::QInstance().QPathingDebugMap()->SetActiveIndex(arResult.uiCallbackValue);
 }
+
+static AutoRegisterCreator<CombatCoverSearchOverlay, BSTCreateFactoryManager<BSFixedString, BSGUIOverlay, 64> > registerCombatCoverSearchOverlay(CombatOverlayDataArray[1].OverlayName);
 
 CombatCoverSearchOverlay::CombatCoverSearchOverlay()
     : BasicOverlay(CInfo(CombatOverlayDataArray[1].OverlayName, BSTPoint2<unsigned int>(10, 520), BSTPoint2<unsigned int>(200, 20))), pButtons(nullptr) {
@@ -178,6 +184,8 @@ void CombatCoverSearchOverlay::SecondaryButtonCallback(const IBSButtonBar::Press
     if (CombatDebugManager::QInitialized())
         CombatDebugManager::QInstance().QCoverSearchDebugMap()->SetActiveSecondaryIndex(arResult.uiCallbackValue);
 }
+
+static AutoRegisterCreator<CombatCoveredPathOverlay, BSTCreateFactoryManager<BSFixedString, BSGUIOverlay, 64> > registerCoveredPathOverlay(CombatOverlayDataArray[2].OverlayName);
 
 CombatCoveredPathOverlay::CombatCoveredPathOverlay()
     : BasicOverlay(CInfo(CombatOverlayDataArray[2].OverlayName, BSTPoint2<unsigned int>(1400, 60), BSTPoint2<unsigned int>(200, 20))), pButtons(nullptr) {
@@ -227,6 +235,8 @@ void CombatCoveredPathOverlay::TertiaryButtonCallback(const IBSButtonBar::PressR
         CombatDebugManager::QInstance().QCoveredPathDebugMap()->SetActiveTertiaryIndex(arResult.uiCallbackValue);
 }
 
+static AutoRegisterCreator<CombatMeleeOverlay, BSTCreateFactoryManager<BSFixedString, BSGUIOverlay, 64> > registerCombatMeleeOverlay(CombatOverlayDataArray[3].OverlayName);
+
 CombatMeleeOverlay::CombatMeleeOverlay()
     : BasicOverlay(CInfo(CombatOverlayDataArray[3].OverlayName, BSTPoint2<unsigned int>(1500, 60), BSTPoint2<unsigned int>(150, 20))), pButtons(nullptr) {
     AutoMemContext tempMemContext45(MC_DEBUG_DATA, true, "Debug\\DebugTextPages\\DebugTextCombat.cpp", 823);
@@ -262,6 +272,8 @@ void CombatMeleeOverlay::SecondaryButtonCallback(const IBSButtonBar::PressResult
     if (CombatDebugManager::QInitialized())
         CombatDebugManager::QInstance().QMeleeDebugMap()->SetActiveSecondaryIndex(arResult.uiCallbackValue);
 }
+
+static AutoRegisterCreator<CombatProjectileOverlay, BSTCreateFactoryManager<BSFixedString, BSGUIOverlay, 64> > registerCombatProjectileOverlay(CombatOverlayDataArray[4].OverlayName);
 
 CombatProjectileOverlay::CombatProjectileOverlay()
     : BasicOverlay(CInfo(CombatOverlayDataArray[4].OverlayName, BSTPoint2<unsigned int>(10, 60), BSTPoint2<unsigned int>(150, 20))), pButtons(nullptr) {
@@ -310,6 +322,8 @@ void CombatProjectileOverlay::SecondaryButtonCallback(const IBSButtonBar::PressR
     if (CombatDebugManager::QInitialized())
         CombatDebugManager::QInstance().QProjectileDebugMap()->SetActiveSecondaryIndex(arResult.uiCallbackValue);
 }
+
+static AutoRegisterCreator<CombatAcquireSearchOverlay, BSTCreateFactoryManager<BSFixedString, BSGUIOverlay, 64> > registerCombatAcquireSearchOverlay(CombatOverlayDataArray[5].OverlayName);
 
 CombatAcquireSearchOverlay::CombatAcquireSearchOverlay()
     : BasicOverlay(CInfo(CombatOverlayDataArray[5].OverlayName, BSTPoint2<unsigned int>(10, 660), BSTPoint2<unsigned int>(150, 20))), pButtons(nullptr) {

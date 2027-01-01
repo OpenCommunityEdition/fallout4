@@ -488,21 +488,6 @@ void init_MaxKeyValue_5()
 }
 }   // namespace f4m_142a99280
 
-// @f4 0x142a99350
-// `anonymous namespace'::`dynamic initializer for 'telekinesisRegistrar''   telekinesiseffect.cpp:485
-namespace f4m_142a99360 {
-extern unsigned char DAT_145a6afe0[];
-
-void ActiveEffectFactory_AutoAERegistrar_ctor(void*, uint32_t, void (*)(), void (*)(), int64_t);
-void TelekinesisEffect_CheckCastFunction();
-void TelekinesisEffect_Instantiate();
-
-void init_telekinesisRegistrar()
-{
-    ActiveEffectFactory_AutoAERegistrar_ctor(DAT_145a6afe0, 20, TelekinesisEffect_Instantiate, TelekinesisEffect_CheckCastFunction, 0);
-}
-}   // namespace f4m_142a99360
-
 // @f4 0x142bd6450
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSRes
 namespace f4m_142bd6460 {

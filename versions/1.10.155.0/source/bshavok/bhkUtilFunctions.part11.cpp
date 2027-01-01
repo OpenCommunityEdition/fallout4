@@ -5001,32 +5001,3 @@ public:
 
 template hknpBSMaterial& hkArray<hknpBSMaterial, hkContainerHeapAllocator>::expandOne();
 }   // namespace f4m_141d95730
-
-// @f4 0x142af7a90
-// `dynamic initializer for 'bhkUtilFunctions::RagdollSkeletonData::sBonePrefixSC''   bhkutilfunctions.cpp:242
-namespace f4m_142af7aa0 {
-class BSFixedString;
-
-extern BSFixedString bhkUtilFunctions_RagdollSkeletonData_sBonePrefixSC;
-extern BSFixedString* BSFixedString_ctor(BSFixedString* string, const char* text);
-extern int atexit_f(void (*callback)());
-extern void destroy_sBonePrefixSC();
-
-// src: The initializer's string literal supplies the name.
-void InitializeNPCFixedString()
-{
-    BSFixedString_ctor(&bhkUtilFunctions_RagdollSkeletonData_sBonePrefixSC, "NPC");
-    atexit_f(destroy_sBonePrefixSC);
-}
-}   // namespace f4m_142af7aa0
-
-// @f4 0x142bfff00
-// `dynamic atexit destructor for 'bhkUtilFunctions::RagdollSkeletonData::sBonePrefixSC''
-namespace f4m_142bfff10 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char bhkUtilFunctions_RagdollSkeletonData_sBonePrefixSC;
-void BSFixedString_dtor(void *object);
-
-void destroy_sBonePrefixSC() { BSFixedString_dtor(&bhkUtilFunctions_RagdollSkeletonData_sBonePrefixSC); }
-}   // namespace f4m_142bfff10

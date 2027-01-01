@@ -10,9 +10,11 @@ class __declspec(dllexport) CombatDebugTask;
 struct __declspec(dllexport) BSNavmeshTriHandle;
 class __declspec(dllexport) CombatMeleeDebugData;
 class __declspec(dllexport) BSBound;
+class __declspec(dllexport) CombatDebugTaskPath;
 class __declspec(dllexport) BSPathingAvoidNode;
 class __declspec(dllexport) CombatPathingGoalPolicy;
 class __declspec(dllexport) BSPathingSolution;
+class __declspec(dllexport) BSVirtualPathingNode;
 class __declspec(dllexport) CombatAcquireSearchDebugData;
 class __declspec(dllexport) CombatMember;
 class __declspec(dllexport) CombatProjectileDebugData;
@@ -72,10 +74,13 @@ class __declspec(dllexport) BSPathingRequest;
 #include "bspathfinding/bsfastnavmeshhandles.h"
 #include "bspathfinding/bsfastnavmeshlocation.h"
 #include "bspathfinding/bsnavmeshhandles.h"
+#include "bspathfinding/bspathfind.h"
 #include "bspathfinding/bspathingavoidnode.h"
 #include "bspathfinding/bspathingrequest.h"
 #include "bspathfinding/bspathingsolution.h"
 #include "bspathfinding/bspathingstart.h"
+#include "bspathfinding/bstpathingfactory.h"
+#include "bspathfinding/bsvirtualpathingnode.h"
 #include "bspathfinding/movementmessage.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstcreatefactory.h"
@@ -102,7 +107,9 @@ class __declspec(dllexport) BSPathingRequest;
 #include "game/ai/combat/combatpathbuilder.h"
 #include "game/ai/combat/combatpathingpolicy.h"
 #include "game/ai/combat/combatpathingrequestgeneric.h"
+#include "game/ai/combat/combatpathutilities.h"
 #include "game/ai/combat/combatptr.h"
+#include "game/ai/combat/combatsharedpath.h"
 #include "game/ai/combat/combatsharedpath.inl"
 #include "game/ai/combat/combattargetmap.h"
 #include "game/ai/combat/combattunnelpath.h"
@@ -142,6 +149,12 @@ Object EmitCopy(const Object &aOther) {
 
 #ifdef BETAVERSION
 __m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
+#ifndef BETAVERSION
+template BSTSmartPointer<CombatPathingRequest, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(BSTSmartPointer<CombatPathingRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, ::BSTSmartPointerIntrusiveRefCount> &&);
+#endif
+#ifndef BETAVERSION
+template BSTSmartPointer<CombatPathingRequest, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(BSTSmartPointer<CombatPathingRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, ::BSTSmartPointerIntrusiveRefCount> const &);
+#endif
 template BSTSmartPointer<CombatPathingRequest, BSTSmartPointerIntrusiveRefCount> EmitCopy<BSTSmartPointer<CombatPathingRequest, BSTSmartPointerIntrusiveRefCount>>(const BSTSmartPointer<CombatPathingRequest, BSTSmartPointerIntrusiveRefCount> &);
 template struct EmitConversion<CombatPtr, CombatDebugManager *>;
 template unsigned int BSTArray<NiPointer<CombatDebugTask>, BSTArrayHeapAllocator>::Add<CombatDebugTask *>(CombatDebugTask *);
@@ -177,8 +190,32 @@ template void BSTArray<CombatMeleeDebugData::AttackData, BSTArrayHeapAllocator>:
 template void BSTArray<NiPointer<CombatDebugTask>, BSTArrayHeapAllocator>::ConstructItems<CombatDebugTask *>(unsigned int, unsigned int, CombatDebugTask *);
 template void BSTArray<BSNavmeshTriHandle, BSTArrayHeapAllocator>::ConstructItems<BSNavmeshTriLocation>(unsigned int, unsigned int, BSNavmeshTriLocation);
 template void BSTArray<BSTTuple<NiPoint3, bool>, BSScrapArrayAllocator>::ConstructItems<NiPoint3, bool>(unsigned int, unsigned int, NiPoint3, bool);
+#ifndef BETAVERSION
+template CombatPathBuilder * CombatPathBuilderUtilities::CreateBuilder<CombatPathingRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>>(CombatPathingRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard> *, BSTSmartPointer<BSPathingSolution, ::BSTSmartPointerIntrusiveRefCount> const &);
+#endif
+#ifndef BETAVERSION
+template CombatPathBuilder * CombatPathBuilderUtilities::CreateBuilder<CombatPathingRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>(CombatPathingRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard> *, BSTSmartPointer<BSPathingSolution, ::BSTSmartPointerIntrusiveRefCount> const &);
+#endif
+#ifndef BETAVERSION
+template CombatPathBuilder * CombatPathBuilderUtilities::CreateBuilder<CombatPathingRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, CombatPathingGoalPolicyStandard, CombatPathingSearchPolicyStandard>(CombatPathingRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard> *, BSTSmartPointer<BSPathingSolution, ::BSTSmartPointerIntrusiveRefCount> const &);
+#endif
+#ifndef BETAVERSION
+template CombatPath * CombatPathUtilities::CreateCombatPath<CombatPathRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>(Actor *, CombatPathRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard> const &, CombatPathDestinationNone const &, CombatFlagsT<__int64>);
+#endif
+#ifndef BETAVERSION
+template CombatPath * CombatPathUtilities::CreateGenericPath<CombatPathingGoalPolicyFindPotentialCoverLocations>(Actor *, CombatPathingGoalPolicyFindPotentialCoverLocations const &, CombatFlagsT<__int64>);
+#endif
+#ifndef BETAVERSION
+template CombatPath * CombatPathUtilities::CreateGenericPath<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>(Actor *, CombatPathingGoalPolicyFindPotentialCoverLocations const &, CombatPathingSearchPolicyStandard const &, CombatFlagsT<__int64>);
+#endif
+#ifndef BETAVERSION
+template CombatPath * CombatPathUtilities::CreateGenericPath<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard, CombatPathDestinationNone>(Actor *, CombatPathingGoalPolicyFindPotentialCoverLocations const &, CombatPathingSearchPolicyStandard const &, CombatPathDestinationNone const &, CombatFlagsT<__int64>);
+#endif
 template unsigned int Find<BSNavmeshTriHandle, ArrayEqualFunctor<BSNavmeshTriHandle, BSNavmeshTriLocation>, BSTArrayHeapAllocator, BSNavmeshTriLocation>(BSTArray<BSNavmeshTriHandle, BSTArrayHeapAllocator> const &, BSNavmeshTriLocation const &, unsigned int, ArrayEqualFunctor<BSNavmeshTriHandle, BSNavmeshTriLocation> const &);
 template bool BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, NiPointer<CombatDebugTaskArray>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, NiPointer<CombatDebugTaskArray>, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAt<NiPointer<CombatDebugTaskArray>>(BSTScatterTableEntry<unsigned int, NiPointer<CombatDebugTaskArray>, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, unsigned int const &, NiPointer<CombatDebugTaskArray> &) const;
+#ifndef BETAVERSION
+template unsigned int CombatPathBuilderUtilities::GetBuilderType<CombatPathingRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard> const>(CombatPathingRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard> const *);
+#endif
 #ifndef BETAVERSION
 template unsigned int CombatPathBuilderUtilities::GetBuilderType<CombatPathingGoalPolicyFindPotentialCoverLocations>();
 #endif
@@ -215,9 +252,73 @@ template bool BSTScatterTableBase<BSTScatterTableTraits<BSPointerHandle<Actor, B
 template HandleDetail::AsKeyStorage<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatAcquireSearchDebugData>>, BSTArrayHeapAllocator> *>::AsKeyStorage(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatAcquireSearchDebugData>>, BSTArrayHeapAllocator> *const &);
 template HandleDetail::AsKeyStorage<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatMeleeDebugData>>, BSTArrayHeapAllocator> *>::AsKeyStorage(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatMeleeDebugData>>, BSTArrayHeapAllocator> *const &);
 template HandleDetail::AsKeyStorage<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatPathingDebugData>>, BSTArrayHeapAllocator> *>::AsKeyStorage(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatPathingDebugData>>, BSTArrayHeapAllocator> *const &);
+#ifndef BETAVERSION
+template AutoRegisterCombatObject<CombatPathT<CombatSharedPathT<CombatCoveredPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>>::AutoRegisterCombatObject();
+#endif
+#ifndef BETAVERSION
+template AutoRegisterCombatObject<CombatPathT<CombatSharedPathT<CombatPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>>::AutoRegisterCombatObject();
+#endif
+#ifndef BETAVERSION
+template AutoRegisterCombatObject<CombatPathT<CombatCoveredPath, CombatPathRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>>::AutoRegisterCombatObject();
+#endif
+#ifndef BETAVERSION
+template AutoRegisterCombatObject<CombatPathT<CombatPath, CombatPathRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>>::AutoRegisterCombatObject();
+#endif
+template AutoRegisterCombatObject<CombatDebugTaskPath>::AutoRegisterCombatObject();
+#ifndef BETAVERSION
+template AutoRegisterCombatPathingRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard, CombatPathDestinationNone>::AutoRegisterCombatPathingRequestGeneric();
+#endif
+#ifndef BETAVERSION
+template AutoRegisterCombatPathingRequestGenericPath<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard, CombatPathDestinationNone>::AutoRegisterCombatPathingRequestGenericPath();
+#endif
+#ifndef BETAVERSION
+template AutoRegisterCreator<CombatPathT<CombatSharedPathT<CombatCoveredPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::AutoRegisterCreator(unsigned int const &);
+#endif
+#ifndef BETAVERSION
+template AutoRegisterCreator<CombatPathT<CombatSharedPathT<CombatPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::AutoRegisterCreator(unsigned int const &);
+#endif
+#ifndef BETAVERSION
+template AutoRegisterCreator<CombatPathT<CombatCoveredPath, CombatPathRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::AutoRegisterCreator(unsigned int const &);
+#endif
+#ifndef BETAVERSION
+template AutoRegisterCreator<CombatPathT<CombatPath, CombatPathRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::AutoRegisterCreator(unsigned int const &);
+#endif
+#ifndef BETAVERSION
+template AutoRegisterCreator<CombatPathingRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64>>::AutoRegisterCreator(unsigned int const &);
+#endif
 template AutoRegisterCreator<CombatDebugTaskPath, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::AutoRegisterCreator(unsigned int const &);
+#ifndef BETAVERSION
+template AutoRegisterFactory<BSTDerivedCreator<CombatPathT<CombatSharedPathT<CombatCoveredPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::AutoRegisterFactory(unsigned int const &);
+#endif
+#ifndef BETAVERSION
+template AutoRegisterFactory<BSTDerivedCreator<CombatPathT<CombatSharedPathT<CombatPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::AutoRegisterFactory(unsigned int const &);
+#endif
+#ifndef BETAVERSION
+template AutoRegisterFactory<BSTDerivedCreator<CombatPathT<CombatCoveredPath, CombatPathRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::AutoRegisterFactory(unsigned int const &);
+#endif
+#ifndef BETAVERSION
+template AutoRegisterFactory<BSTDerivedCreator<CombatPathT<CombatPath, CombatPathRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::AutoRegisterFactory(unsigned int const &);
+#endif
+#ifndef BETAVERSION
+template AutoRegisterFactory<BSTDerivedCreator<CombatPathingRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, BSPathingRequest>, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64>>::AutoRegisterFactory(unsigned int const &);
+#endif
 template AutoRegisterFactory<BSTDerivedCreator<CombatDebugTaskPath, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::AutoRegisterFactory(unsigned int const &);
+#ifndef BETAVERSION
+template AutoRegisterPathBuilderFactory<CombatPathingRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, CombatPathingRequestBuilder>::AutoRegisterPathBuilderFactory(unsigned int);
+#endif
+#ifndef BETAVERSION
+template AutoRegisterSmartPtrDerivedPathingType<CombatPathingRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, BSPathingRequest, 64>::AutoRegisterSmartPtrDerivedPathingType(unsigned int);
+#endif
+#ifndef BETAVERSION
+template BSModifiedShapeConstructor<BSCylinderConstructor, VisualDetectionRangeSupportFunctor>::BSModifiedShapeConstructor(BSCylinderConstructor &, VisualDetectionRangeSupportFunctor const &);
+#endif
+#ifndef BETAVERSION
+template BSModifiedShapeConstructor<BSSphereConstructor, VisualDetectionRange3DSupportFunctor>::BSModifiedShapeConstructor(BSSphereConstructor &, VisualDetectionRange3DSupportFunctor const &);
+#endif
 template BSScrapArray<BSTTuple<NiPoint3, bool>>::BSScrapArray(unsigned int);
+#ifndef BETAVERSION
+template BSSupported2DShapeConstructor<VisualDetectionRangeSupportFunctor>::BSSupported2DShapeConstructor(VisualDetectionRangeSupportFunctor const &);
+#endif
 template BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatAcquireSearchDebugData>>, BSTArrayHeapAllocator>::BSTArray();
 template BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatMeleeDebugData>>, BSTArrayHeapAllocator>::BSTArray();
 template BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatPathingDebugData>>, BSTArrayHeapAllocator>::BSTArray();
@@ -247,6 +348,21 @@ template BSTDefaultScatterTable<BSPointerHandle<Actor, BSUntypedPointerHandle<21
 template BSTDefaultScatterTable<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatMeleeDebugData>>, BSTArrayHeapAllocator> *>::BSTDefaultScatterTable();
 template BSTDefaultScatterTable<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatPathingDebugData>>, BSTArrayHeapAllocator> *>::BSTDefaultScatterTable();
 template BSTDefaultScatterTable<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatProjectileDebugData>>, BSTArrayHeapAllocator> *>::BSTDefaultScatterTable();
+#ifndef BETAVERSION
+template BSTDerivedCreator<CombatPathT<CombatSharedPathT<CombatCoveredPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>, CombatObjectBase>::BSTDerivedCreator();
+#endif
+#ifndef BETAVERSION
+template BSTDerivedCreator<CombatPathT<CombatSharedPathT<CombatPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>, CombatObjectBase>::BSTDerivedCreator();
+#endif
+#ifndef BETAVERSION
+template BSTDerivedCreator<CombatPathT<CombatCoveredPath, CombatPathRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>, CombatObjectBase>::BSTDerivedCreator();
+#endif
+#ifndef BETAVERSION
+template BSTDerivedCreator<CombatPathT<CombatPath, CombatPathRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>, CombatObjectBase>::BSTDerivedCreator();
+#endif
+#ifndef BETAVERSION
+template BSTDerivedCreator<CombatPathingRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, BSPathingRequest>::BSTDerivedCreator();
+#endif
 template BSTDerivedCreator<CombatDebugTaskPath, CombatObjectBase>::BSTDerivedCreator();
 template BSTHashMap<unsigned int, NiPointer<CombatDebugTaskArray>, ::BSTDefaultScatterTable>::BSTHashMap();
 template BSTHashMap<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatAcquireSearchDebugData>>, BSTArrayHeapAllocator> *, ::BSTDefaultScatterTable>::BSTHashMap();
@@ -301,6 +417,9 @@ template BSTScatterTableKernel<BSTScatterTableTraits<BSPointerHandle<Actor, BSUn
 template BSTSingletonSDM<CombatDebugManager, ::BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM();
 template BSTSingletonSDMBase<BSTSDMTraits<CombatDebugManager, BSTSingletonSDMOpStaticBuffer<CombatDebugManager>>>::BSTSingletonSDMBase();
 template BSTSingletonSDMOpStaticBuffer<CombatDebugManager>::BSTSingletonSDMOpStaticBuffer();
+#ifndef BETAVERSION
+template BSTSmartPointer<CombatPathingRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(CombatPathingRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard> *);
+#endif
 template BSTTuple<AITimeStamp, NiPointer<CombatAcquireSearchDebugData>>::BSTTuple();
 template BSTTuple<AITimeStamp, NiPointer<CombatCoverSearchDebugData>>::BSTTuple();
 template BSTTuple<AITimeStamp, NiPointer<CombatCoveredPathDebugData>>::BSTTuple();
@@ -316,6 +435,39 @@ template CombatDebugDataMap<CombatPathingDebugData>::CombatDebugDataMap(unsigned
 template CombatDebugDataMap<CombatProjectileDebugData>::CombatDebugDataMap(unsigned int, float);
 template CombatDelegate<void (CombatMeleeAttackEvent const &)>::CombatDelegate(void const *, void (*)(CombatPtr const &, CombatMeleeAttackEvent const &));
 template CombatDelegate<void (CombatProjectileFiredEvent const &)>::CombatDelegate(void const *, void (*)(CombatPtr const &, CombatProjectileFiredEvent const &));
+#ifndef BETAVERSION
+template CombatNavmeshSearchTunnel<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>::CombatNavmeshSearchTunnel(CombatPathBuilder *, BSTSmartPointer<CombatPathingRequest, ::BSTSmartPointerIntrusiveRefCount> const &);
+#endif
+#ifndef BETAVERSION
+template CombatPathBuilderT<CombatPathBuilderOpen, CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>::CombatPathBuilderT(BSTSmartPointer<CombatPathingRequest, ::BSTSmartPointerIntrusiveRefCount> const &, BSTSmartPointer<BSPathingSolution, ::BSTSmartPointerIntrusiveRefCount> const &);
+#endif
+#ifndef BETAVERSION
+template CombatPathRequest<CombatPathingRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>>::CombatPathRequest(CombatPathRequest<CombatPathingRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>> const &);
+#endif
+#ifndef BETAVERSION
+template CombatPathRequest<CombatPathingRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>>::CombatPathRequest();
+#endif
+#ifndef BETAVERSION
+template CombatPathRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>::CombatPathRequestGeneric(CombatPathRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard> const &);
+#endif
+#ifndef BETAVERSION
+template CombatPathRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>::CombatPathRequestGeneric(CombatPathingGoalPolicyFindPotentialCoverLocations const &, CombatPathingSearchPolicyStandard const &);
+#endif
+#ifndef BETAVERSION
+template CombatPathT<CombatSharedPathT<CombatCoveredPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>::CombatPathT(Actor *, CombatPathRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard> const &, CombatPathDestinationNone const &, CombatFlagsT<__int64>);
+#endif
+#ifndef BETAVERSION
+template CombatPathT<CombatSharedPathT<CombatPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>::CombatPathT(Actor *, CombatPathRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard> const &, CombatPathDestinationNone const &, CombatFlagsT<__int64>);
+#endif
+#ifndef BETAVERSION
+template CombatPathT<CombatCoveredPath, CombatPathRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>::CombatPathT(Actor *, CombatPathRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard> const &, CombatPathDestinationNone const &, CombatFlagsT<__int64>);
+#endif
+#ifndef BETAVERSION
+template CombatPathT<CombatPath, CombatPathRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>::CombatPathT(Actor *, CombatPathRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard> const &, CombatPathDestinationNone const &, CombatFlagsT<__int64>);
+#endif
+#ifndef BETAVERSION
+template CombatPathingRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>::CombatPathingRequestGeneric(CombatPathingGoalPolicyFindPotentialCoverLocations const &, CombatPathingSearchPolicyStandard const &);
+#endif
 template NiPointer<CombatAcquireSearchDebugData>::NiPointer();
 template NiPointer<CombatCluster>::NiPointer(NiPointer<CombatCluster> const &);
 template NiPointer<CombatCluster>::NiPointer(CombatCluster *);
@@ -345,9 +497,72 @@ template BSTScatterTableBase<BSTScatterTableTraits<unsigned int, NiPointer<Comba
 template HandleDetail::AsKeyStorage<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatAcquireSearchDebugData>>, BSTArrayHeapAllocator> *>::~AsKeyStorage();
 template HandleDetail::AsKeyStorage<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatMeleeDebugData>>, BSTArrayHeapAllocator> *>::~AsKeyStorage();
 template HandleDetail::AsKeyStorage<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatPathingDebugData>>, BSTArrayHeapAllocator> *>::~AsKeyStorage();
+#ifndef BETAVERSION
+template AutoRegisterCombatObject<CombatPathT<CombatSharedPathT<CombatCoveredPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>>::~AutoRegisterCombatObject();
+#endif
+#ifndef BETAVERSION
+template AutoRegisterCombatObject<CombatPathT<CombatSharedPathT<CombatPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>>::~AutoRegisterCombatObject();
+#endif
+#ifndef BETAVERSION
+template AutoRegisterCombatObject<CombatPathT<CombatCoveredPath, CombatPathRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>>::~AutoRegisterCombatObject();
+#endif
+#ifndef BETAVERSION
+template AutoRegisterCombatObject<CombatPathT<CombatPath, CombatPathRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>>::~AutoRegisterCombatObject();
+#endif
 template AutoRegisterCombatObject<CombatDebugTaskPath>::~AutoRegisterCombatObject();
+#ifndef BETAVERSION
+template AutoRegisterCombatPathingRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard, CombatPathDestinationNone>::~AutoRegisterCombatPathingRequestGeneric();
+#endif
+#ifndef BETAVERSION
+template AutoRegisterCombatPathingRequestGenericPath<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard, CombatPathDestinationNone>::~AutoRegisterCombatPathingRequestGenericPath();
+#endif
+#ifndef BETAVERSION
+template AutoRegisterCreator<CombatPathT<CombatSharedPathT<CombatCoveredPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator();
+#endif
+#ifndef BETAVERSION
+template AutoRegisterCreator<CombatPathT<CombatSharedPathT<CombatPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator();
+#endif
+#ifndef BETAVERSION
+template AutoRegisterCreator<CombatPathT<CombatCoveredPath, CombatPathRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator();
+#endif
+#ifndef BETAVERSION
+template AutoRegisterCreator<CombatPathT<CombatPath, CombatPathRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator();
+#endif
+#ifndef BETAVERSION
+template AutoRegisterCreator<CombatPathingRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64>>::~AutoRegisterCreator();
+#endif
 template AutoRegisterCreator<CombatDebugTaskPath, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator();
+#ifndef BETAVERSION
+template AutoRegisterFactory<BSTDerivedCreator<CombatPathT<CombatSharedPathT<CombatCoveredPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterFactory();
+#endif
+#ifndef BETAVERSION
+template AutoRegisterFactory<BSTDerivedCreator<CombatPathT<CombatSharedPathT<CombatPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterFactory();
+#endif
+#ifndef BETAVERSION
+template AutoRegisterFactory<BSTDerivedCreator<CombatPathT<CombatCoveredPath, CombatPathRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterFactory();
+#endif
+#ifndef BETAVERSION
+template AutoRegisterFactory<BSTDerivedCreator<CombatPathT<CombatPath, CombatPathRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterFactory();
+#endif
+#ifndef BETAVERSION
+template AutoRegisterFactory<BSTDerivedCreator<CombatPathingRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, BSPathingRequest>, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64>>::~AutoRegisterFactory();
+#endif
 template AutoRegisterFactory<BSTDerivedCreator<CombatDebugTaskPath, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterFactory();
+#ifndef BETAVERSION
+template AutoRegisterPathBuilderFactory<CombatPathingRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, CombatPathingRequestBuilder>::~AutoRegisterPathBuilderFactory();
+#endif
+#ifndef BETAVERSION
+template AutoRegisterSmartPtrDerivedPathingType<CombatPathingRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, BSPathingRequest, 64>::~AutoRegisterSmartPtrDerivedPathingType();
+#endif
+#ifndef BETAVERSION
+template BSModifiedShapeConstructor<BSCylinderConstructor, VisualDetectionRangeSupportFunctor>::~BSModifiedShapeConstructor();
+#endif
+#ifndef BETAVERSION
+template BSModifiedShapeConstructor<BSSphereConstructor, VisualDetectionRange3DSupportFunctor>::~BSModifiedShapeConstructor();
+#endif
+#ifndef BETAVERSION
+template BSSupported2DShapeConstructor<VisualDetectionRangeSupportFunctor>::~BSSupported2DShapeConstructor();
+#endif
 template BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatAcquireSearchDebugData>>, BSTArrayHeapAllocator>::~BSTArray();
 template BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatCoverSearchDebugData>>, BSTArrayHeapAllocator>::~BSTArray();
 template BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatCoveredPathDebugData>>, BSTArrayHeapAllocator>::~BSTArray();
@@ -376,6 +591,21 @@ template BSTDefaultScatterTable<BSPointerHandle<Actor, BSUntypedPointerHandle<21
 template BSTDefaultScatterTable<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatMeleeDebugData>>, BSTArrayHeapAllocator> *>::~BSTDefaultScatterTable();
 template BSTDefaultScatterTable<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatPathingDebugData>>, BSTArrayHeapAllocator> *>::~BSTDefaultScatterTable();
 template BSTDefaultScatterTable<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatProjectileDebugData>>, BSTArrayHeapAllocator> *>::~BSTDefaultScatterTable();
+#ifndef BETAVERSION
+template BSTDerivedCreator<CombatPathT<CombatSharedPathT<CombatCoveredPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>, CombatObjectBase>::~BSTDerivedCreator();
+#endif
+#ifndef BETAVERSION
+template BSTDerivedCreator<CombatPathT<CombatSharedPathT<CombatPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>, CombatObjectBase>::~BSTDerivedCreator();
+#endif
+#ifndef BETAVERSION
+template BSTDerivedCreator<CombatPathT<CombatCoveredPath, CombatPathRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>, CombatObjectBase>::~BSTDerivedCreator();
+#endif
+#ifndef BETAVERSION
+template BSTDerivedCreator<CombatPathT<CombatPath, CombatPathRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>, CombatObjectBase>::~BSTDerivedCreator();
+#endif
+#ifndef BETAVERSION
+template BSTDerivedCreator<CombatPathingRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, BSPathingRequest>::~BSTDerivedCreator();
+#endif
 template BSTDerivedCreator<CombatDebugTaskPath, CombatObjectBase>::~BSTDerivedCreator();
 template BSTHashMap<unsigned int, NiPointer<CombatDebugTaskArray>, ::BSTDefaultScatterTable>::~BSTHashMap();
 template BSTHashMap<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatAcquireSearchDebugData>>, BSTArrayHeapAllocator> *, ::BSTDefaultScatterTable>::~BSTHashMap();
@@ -433,6 +663,9 @@ template BSTScatterTableKernel<BSTScatterTableTraits<BSPointerHandle<Actor, BSUn
 template BSTSingletonSDM<CombatDebugManager, ::BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM();
 template BSTSingletonSDMBase<BSTSDMTraits<CombatDebugManager, BSTSingletonSDMOpStaticBuffer<CombatDebugManager>>>::~BSTSingletonSDMBase();
 template BSTSingletonSDMOpStaticBuffer<CombatDebugManager>::~BSTSingletonSDMOpStaticBuffer();
+#ifndef BETAVERSION
+template BSTSmartPointer<CombatPathingRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, ::BSTSmartPointerIntrusiveRefCount>::~BSTSmartPointer();
+#endif
 template BSTTuple<AITimeStamp, NiPointer<CombatAcquireSearchDebugData>>::~BSTTuple();
 template BSTTuple<AITimeStamp, NiPointer<CombatMeleeDebugData>>::~BSTTuple();
 template BSTTuple<AITimeStamp, NiPointer<CombatPathingDebugData>>::~BSTTuple();
@@ -442,6 +675,39 @@ template CombatDebugDataMap<CombatCoveredPathDebugData>::~CombatDebugDataMap();
 template CombatDebugDataMap<CombatMeleeDebugData>::~CombatDebugDataMap();
 template CombatDebugDataMap<CombatPathingDebugData>::~CombatDebugDataMap();
 template CombatDebugDataMap<CombatProjectileDebugData>::~CombatDebugDataMap();
+#ifndef BETAVERSION
+template CombatNavmeshSearchT<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyTunnel<CombatPathingSearchPolicyStandard>>::~CombatNavmeshSearchT();
+#endif
+#ifndef BETAVERSION
+template CombatNavmeshSearchT<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>::~CombatNavmeshSearchT();
+#endif
+#ifndef BETAVERSION
+template CombatNavmeshSearchTunnel<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>::~CombatNavmeshSearchTunnel();
+#endif
+#ifndef BETAVERSION
+template CombatPathBuilderT<CombatPathBuilderOpen, CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>::~CombatPathBuilderT();
+#endif
+#ifndef BETAVERSION
+template CombatPathRequest<CombatPathingRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>>::~CombatPathRequest();
+#endif
+#ifndef BETAVERSION
+template CombatPathRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>::~CombatPathRequestGeneric();
+#endif
+#ifndef BETAVERSION
+template CombatPathT<CombatSharedPathT<CombatCoveredPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>::~CombatPathT();
+#endif
+#ifndef BETAVERSION
+template CombatPathT<CombatSharedPathT<CombatPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>::~CombatPathT();
+#endif
+#ifndef BETAVERSION
+template CombatPathT<CombatCoveredPath, CombatPathRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>::~CombatPathT();
+#endif
+#ifndef BETAVERSION
+template CombatPathT<CombatPath, CombatPathRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>::~CombatPathT();
+#endif
+#ifndef BETAVERSION
+template CombatPathingRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>::~CombatPathingRequestGeneric();
+#endif
 template NiPointer<CombatCluster>::~NiPointer();
 template NiPointer<CombatDebugTask>::~NiPointer();
 template NiPointer<CombatDebugTaskArray>::~NiPointer();
@@ -545,6 +811,9 @@ template bool BSTScatterTableKernel<BSTScatterTableTraits<BSPointerHandle<Actor,
 template bool BSTScatterTableKernel<BSTScatterTableTraits<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatPathingDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatPathingDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchExtractValueFunctor::operator()(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> const &, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatPathingDebugData>>, BSTArrayHeapAllocator> *const &) const;
 template bool BSTScatterTableKernel<BSTScatterTableTraits<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatProjectileDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatProjectileDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchExtractValueFunctor::operator()(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> const &, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatProjectileDebugData>>, BSTArrayHeapAllocator> *const &) const;
 template bool BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, NiPointer<CombatDebugTaskArray>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, NiPointer<CombatDebugTaskArray>, ::BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchFunctor::operator()(unsigned int const &, NiPointer<CombatDebugTaskArray> const &) const;
+#ifndef BETAVERSION
+template CombatPathingRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard> * BSTSmartPointerIntrusiveRefCount<CombatPathingRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>>::Acquire(CombatPathingRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard> *);
+#endif
 template CombatCluster * NiPointer<CombatCluster>::Acquire(CombatCluster *);
 template CombatDebugTask * NiPointer<CombatDebugTask>::Acquire(CombatDebugTask *);
 template CombatDebugTaskArray * NiPointer<CombatDebugTaskArray>::Acquire(CombatDebugTaskArray *);
@@ -602,6 +871,21 @@ template BSTScatterTableBase<BSTScatterTableTraits<BSPointerHandle<Actor, BSUnty
 #ifndef BETAVERSION
 template bool CombatPathRequest<CombatPathingRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>>::Build(CombatPath *);
 #endif
+#ifndef BETAVERSION
+template bool AutoRegisterPathBuilderFactory<CombatPathingRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, CombatPathingRequestBuilder>::BuildPath(BSTSmartPointer<BSPathingRequest, ::BSTSmartPointerIntrusiveRefCount> const &, BSTSmartPointer<BSPathingSolution, ::BSTSmartPointerIntrusiveRefCount>) const;
+#endif
+#ifndef BETAVERSION
+template bool CombatPathT<CombatSharedPathT<CombatCoveredPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>::BuildPath();
+#endif
+#ifndef BETAVERSION
+template bool CombatPathT<CombatSharedPathT<CombatPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>::BuildPath();
+#endif
+#ifndef BETAVERSION
+template bool CombatPathT<CombatCoveredPath, CombatPathRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>::BuildPath();
+#endif
+#ifndef BETAVERSION
+template bool CombatPathT<CombatPath, CombatPathRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>::BuildPath();
+#endif
 template void BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatAcquireSearchDebugData>>, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatMeleeDebugData>>, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatPathingDebugData>>, BSTArrayHeapAllocator>::Clear(bool);
@@ -609,6 +893,21 @@ template void BSTArray<BSTTuple<NiPoint3, bool>, BSScrapArrayAllocator>::Clear(b
 template void BSTArray<CombatDebugManager::AnticipatedLocationSample, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTArray<BSNavmeshTriHandle, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTArray<NiPointer<CombatDebugTask>, BSTArrayHeapAllocator>::Clear(bool);
+#ifndef BETAVERSION
+template CombatPathingRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard> * CombatPathRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>::CloneRequest();
+#endif
+#ifndef BETAVERSION
+template CombatPathingRequest * CombatPathT<CombatSharedPathT<CombatCoveredPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>::CloneRequest();
+#endif
+#ifndef BETAVERSION
+template CombatPathingRequest * CombatPathT<CombatSharedPathT<CombatPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>::CloneRequest();
+#endif
+#ifndef BETAVERSION
+template CombatPathingRequest * CombatPathT<CombatCoveredPath, CombatPathRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>::CloneRequest();
+#endif
+#ifndef BETAVERSION
+template CombatPathingRequest * CombatPathT<CombatPath, CombatPathRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>::CloneRequest();
+#endif
 template void BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatAcquireSearchDebugData>>, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned int, unsigned int);
 template void BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatCoverSearchDebugData>>, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned int, unsigned int);
 template void BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatCoveredPathDebugData>>, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned int, unsigned int);
@@ -622,15 +921,60 @@ template void BSTScatterTableKernel<BSTScatterTableTraits<BSPointerHandle<Actor,
 template void BSTScatterTableKernel<BSTScatterTableTraits<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatMeleeDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatMeleeDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstructEntry(BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatMeleeDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatMeleeDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage> *, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> const &, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatMeleeDebugData>>, BSTArrayHeapAllocator> *const &);
 template void BSTScatterTableKernel<BSTScatterTableTraits<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatPathingDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatPathingDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstructEntry(BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatPathingDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatPathingDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage> *, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> const &, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatPathingDebugData>>, BSTArrayHeapAllocator> *const &);
 #ifndef BETAVERSION
+template void CombatPathingRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>::CopyTo(BSPathingRequest *) const;
+#endif
+#ifndef BETAVERSION
+template CombatPathBuilder * CombatPathingRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>::CreateBuilder(BSTSmartPointer<BSPathingSolution, ::BSTSmartPointerIntrusiveRefCount> const &);
+#endif
+#ifndef BETAVERSION
+template CombatNavmeshSearch * CombatPathBuilderT<CombatPathBuilderOpen, CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>::CreateNavmeshSearch();
+#endif
+#ifndef BETAVERSION
 template AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle> * CombatNavmeshSearchT<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyTunnel<CombatPathingSearchPolicyStandard>>::CreateNode(AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle> const *, CombatNavmeshSearchNode const &, BSFastNavmeshEdgeHandle const &);
 #endif
 #ifndef BETAVERSION
 template AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle> * CombatNavmeshSearchT<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>::CreateNode(AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle> const *, CombatNavmeshSearchNode const &, BSFastNavmeshEdgeHandle const &);
 #endif
+#ifndef BETAVERSION
+template CombatPathingRequest * CombatPathRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>::CreateRequest();
+#endif
+#ifndef BETAVERSION
+template CombatPathingRequest * CombatPathT<CombatSharedPathT<CombatCoveredPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>::CreateRequest();
+#endif
+#ifndef BETAVERSION
+template CombatPathingRequest * CombatPathT<CombatSharedPathT<CombatPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>::CreateRequest();
+#endif
+#ifndef BETAVERSION
+template CombatPathingRequest * CombatPathT<CombatCoveredPath, CombatPathRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>::CreateRequest();
+#endif
+#ifndef BETAVERSION
+template CombatPathingRequest * CombatPathT<CombatPath, CombatPathRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>::CreateRequest();
+#endif
+#ifndef BETAVERSION
+template bool BSModifiedShapeConstructor<BSSphereConstructor, VisualDetectionRange3DSupportFunctor>::CreateTriangleData(BSScrapArray<NiPoint3> &, BSScrapArray<NiColorA> &, BSScrapArray<unsigned short> &);
+#endif
+#ifndef BETAVERSION
+template bool BSModifiedShapeConstructor<BSSphereConstructor, VisualDetectionRange3DSupportFunctor>::CreateWireData(BSScrapArray<NiPoint3> &, BSScrapArray<NiColorA> &, BSScrapArray<unsigned char> &);
+#endif
 template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, NiPointer<CombatDebugTaskArray>, ::BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<unsigned int, NiPointer<CombatDebugTaskArray>, ::BSTScatterTableDefaultKVStorage> *) const;
 template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatAcquireSearchDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatAcquireSearchDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage> *) const;
 template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatMeleeDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatMeleeDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage> *) const;
 template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatPathingDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatPathingDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage> *) const;
+#ifndef BETAVERSION
+template void BSTDerivedCreator<CombatPathT<CombatSharedPathT<CombatCoveredPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>, CombatObjectBase>::Destroy(CombatObjectBase const *) const;
+#endif
+#ifndef BETAVERSION
+template void BSTDerivedCreator<CombatPathT<CombatSharedPathT<CombatPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>, CombatObjectBase>::Destroy(CombatObjectBase const *) const;
+#endif
+#ifndef BETAVERSION
+template void BSTDerivedCreator<CombatPathT<CombatCoveredPath, CombatPathRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>, CombatObjectBase>::Destroy(CombatObjectBase const *) const;
+#endif
+#ifndef BETAVERSION
+template void BSTDerivedCreator<CombatPathT<CombatPath, CombatPathRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>, CombatObjectBase>::Destroy(CombatObjectBase const *) const;
+#endif
+#ifndef BETAVERSION
+template void BSTDerivedCreator<CombatPathingRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, BSPathingRequest>::Destroy(BSPathingRequest const *) const;
+#endif
 template void BSTDerivedCreator<CombatDebugTaskPath, CombatObjectBase>::Destroy(CombatObjectBase const *) const;
 template void BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, NiPointer<CombatDebugTaskArray>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, NiPointer<CombatDebugTaskArray>, ::BSTScatterTableDefaultKVStorage>>, 8>>::DestructEntry(BSTScatterTableEntry<unsigned int, NiPointer<CombatDebugTaskArray>, ::BSTScatterTableDefaultKVStorage> *);
 template void BSTScatterTableKernel<BSTScatterTableTraits<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatAcquireSearchDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatAcquireSearchDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::DestructEntry(BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatAcquireSearchDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage> *);
@@ -646,6 +990,30 @@ template void BSTArray<BSTTuple<NiPoint3, bool>, BSScrapArrayAllocator>::Destruc
 template void BSTArray<CombatDebugManager::AnticipatedLocationSample, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 template void BSTArray<BSNavmeshTriHandle, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 template void BSTArray<NiPointer<CombatDebugTask>, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
+#ifndef BETAVERSION
+template void CombatPathT<CombatSharedPathT<CombatCoveredPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>::DisplayDestinationDebugText(CombatDebugText const &) const;
+#endif
+#ifndef BETAVERSION
+template void CombatPathT<CombatSharedPathT<CombatPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>::DisplayDestinationDebugText(CombatDebugText const &) const;
+#endif
+#ifndef BETAVERSION
+template void CombatPathT<CombatCoveredPath, CombatPathRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>::DisplayDestinationDebugText(CombatDebugText const &) const;
+#endif
+#ifndef BETAVERSION
+template void CombatPathT<CombatPath, CombatPathRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>::DisplayDestinationDebugText(CombatDebugText const &) const;
+#endif
+#ifndef BETAVERSION
+template void CombatPathT<CombatSharedPathT<CombatCoveredPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>::DisplayRequestDebugText(CombatDebugText const &) const;
+#endif
+#ifndef BETAVERSION
+template void CombatPathT<CombatSharedPathT<CombatPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>::DisplayRequestDebugText(CombatDebugText const &) const;
+#endif
+#ifndef BETAVERSION
+template void CombatPathT<CombatCoveredPath, CombatPathRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>::DisplayRequestDebugText(CombatDebugText const &) const;
+#endif
+#ifndef BETAVERSION
+template void CombatPathT<CombatPath, CombatPathRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>::DisplayRequestDebugText(CombatDebugText const &) const;
+#endif
 template BSTScatterTableBase<BSTScatterTableTraits<unsigned int, NiPointer<CombatDebugTaskArray>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, NiPointer<CombatDebugTaskArray>, ::BSTScatterTableDefaultKVStorage>>, 8>>::Iterator BSTHashMapBase<BSTHashMapTraits<unsigned int, NiPointer<CombatDebugTaskArray>, BSTDefaultScatterTable<unsigned int, NiPointer<CombatDebugTaskArray>>>>::End();
 template BSTScatterTableBase<BSTScatterTableTraits<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatAcquireSearchDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatAcquireSearchDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator BSTHashMapBase<BSTHashMapTraits<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatAcquireSearchDebugData>>, BSTArrayHeapAllocator> *, BSTDefaultScatterTable<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatAcquireSearchDebugData>>, BSTArrayHeapAllocator> *>>>::End() const;
 template BSTScatterTableBase<BSTScatterTableTraits<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatCoverSearchDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatCoverSearchDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator BSTHashMapBase<BSTHashMapTraits<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatCoverSearchDebugData>>, BSTArrayHeapAllocator> *, BSTDefaultScatterTable<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatCoverSearchDebugData>>, BSTArrayHeapAllocator> *>>>::End() const;
@@ -688,6 +1056,21 @@ template void BSTScatterTableBase<BSTScatterTableTraits<BSPointerHandle<Actor, B
 template void BSTScatterTableBase<BSTScatterTableTraits<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatMeleeDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatMeleeDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAtImpl(BSTScatterTableBase<BSTScatterTableTraits<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatMeleeDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatMeleeDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator const &, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> &, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatMeleeDebugData>>, BSTArrayHeapAllocator> *&) const;
 template void BSTScatterTableBase<BSTScatterTableTraits<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatPathingDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatPathingDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAtImpl(BSTScatterTableBase<BSTScatterTableTraits<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatPathingDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatPathingDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator const &, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> &, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatPathingDebugData>>, BSTArrayHeapAllocator> *&) const;
 template void BSTScatterTableBase<BSTScatterTableTraits<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatProjectileDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatProjectileDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAtImpl(BSTScatterTableBase<BSTScatterTableTraits<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatProjectileDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatProjectileDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator const &, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> &, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatProjectileDebugData>>, BSTArrayHeapAllocator> *&) const;
+#ifndef BETAVERSION
+template unsigned int CombatPathingRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>::GetBuilderType() const;
+#endif
+#ifndef BETAVERSION
+template unsigned int CombatPathT<CombatSharedPathT<CombatCoveredPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>::GetClassType();
+#endif
+#ifndef BETAVERSION
+template unsigned int CombatPathT<CombatSharedPathT<CombatPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>::GetClassType();
+#endif
+#ifndef BETAVERSION
+template unsigned int CombatPathT<CombatCoveredPath, CombatPathRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>::GetClassType();
+#endif
+#ifndef BETAVERSION
+template unsigned int CombatPathT<CombatPath, CombatPathRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>::GetClassType();
+#endif
 template unsigned int BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatPathingDebugData>>, BSTArrayHeapAllocator>::GetIndex(BSTArrayIterator<BSTTuple<AITimeStamp, NiPointer<CombatPathingDebugData>>>);
 template unsigned int BSTArray<NiPointer<CombatDebugTask>, BSTArrayHeapAllocator>::GetIndex(BSTArrayIterator<NiPointer<CombatDebugTask>>);
 template BSTTuple<AITimeStamp, NiPointer<CombatCoveredPathDebugData>> & BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatCoveredPathDebugData>>, BSTArrayHeapAllocator>::GetLast();
@@ -697,6 +1080,18 @@ template BSTScatterTableEntry<unsigned int, NiPointer<CombatDebugTaskArray>, ::B
 template BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatAcquireSearchDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatAcquireSearchDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatAcquireSearchDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetNewEntry(BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatAcquireSearchDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage> *);
 template BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatMeleeDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatMeleeDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatMeleeDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetNewEntry(BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatMeleeDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage> *);
 template BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatPathingDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatPathingDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatPathingDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetNewEntry(BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatPathingDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage> *);
+#ifndef BETAVERSION
+template unsigned int CombatPathT<CombatSharedPathT<CombatCoveredPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>::GetObjectType() const;
+#endif
+#ifndef BETAVERSION
+template unsigned int CombatPathT<CombatSharedPathT<CombatPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>::GetObjectType() const;
+#endif
+#ifndef BETAVERSION
+template unsigned int CombatPathT<CombatCoveredPath, CombatPathRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>::GetObjectType() const;
+#endif
+#ifndef BETAVERSION
+template unsigned int CombatPathT<CombatPath, CombatPathRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>::GetObjectType() const;
+#endif
 template BSTScatterTableEntry<unsigned int, NiPointer<CombatDebugTaskArray>, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, NiPointer<CombatDebugTaskArray>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, NiPointer<CombatDebugTaskArray>, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetOccupied(BSTScatterTableEntry<unsigned int, NiPointer<CombatDebugTaskArray>, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<unsigned int, NiPointer<CombatDebugTaskArray>, ::BSTScatterTableDefaultKVStorage> const *);
 template BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatAcquireSearchDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatAcquireSearchDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatAcquireSearchDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetOccupied(BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatAcquireSearchDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatAcquireSearchDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage> const *);
 template BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatCoverSearchDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatCoverSearchDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatCoverSearchDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetOccupied(BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatCoverSearchDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatCoverSearchDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage> const *);
@@ -705,16 +1100,94 @@ template BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 
 template BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatPathingDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatPathingDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatPathingDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetOccupied(BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatPathingDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatPathingDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage> const *);
 template BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatProjectileDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatProjectileDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatProjectileDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetOccupied(BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatProjectileDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatProjectileDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage> const *);
 #ifndef BETAVERSION
+template void * CombatPathT<CombatSharedPathT<CombatCoveredPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>::GetPathDestination(unsigned int);
+#endif
+#ifndef BETAVERSION
+template void * CombatPathT<CombatSharedPathT<CombatPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>::GetPathDestination(unsigned int);
+#endif
+#ifndef BETAVERSION
+template void * CombatPathT<CombatCoveredPath, CombatPathRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>::GetPathDestination(unsigned int);
+#endif
+#ifndef BETAVERSION
+template void * CombatPathT<CombatPath, CombatPathRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>::GetPathDestination(unsigned int);
+#endif
+#ifndef BETAVERSION
+template void * CombatPathT<CombatSharedPathT<CombatCoveredPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>::GetPathRequest(unsigned int);
+#endif
+#ifndef BETAVERSION
+template void * CombatPathT<CombatSharedPathT<CombatPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>::GetPathRequest(unsigned int);
+#endif
+#ifndef BETAVERSION
+template void * CombatPathT<CombatCoveredPath, CombatPathRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>::GetPathRequest(unsigned int);
+#endif
+#ifndef BETAVERSION
+template void * CombatPathT<CombatPath, CombatPathRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>::GetPathRequest(unsigned int);
+#endif
+#ifndef BETAVERSION
+template unsigned int CombatPathT<CombatSharedPathT<CombatCoveredPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>::GetPathType() const;
+#endif
+#ifndef BETAVERSION
+template unsigned int CombatPathT<CombatSharedPathT<CombatPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>::GetPathType() const;
+#endif
+#ifndef BETAVERSION
+template unsigned int CombatPathT<CombatCoveredPath, CombatPathRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>::GetPathType() const;
+#endif
+#ifndef BETAVERSION
+template unsigned int CombatPathT<CombatPath, CombatPathRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>::GetPathType() const;
+#endif
+#ifndef BETAVERSION
 template BSPathingRequest * CombatPathRequest<CombatPathingRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>>::GetPathingRequest() const;
 #endif
 #ifndef BETAVERSION
+template BSPathingRequest * CombatPathT<CombatSharedPathT<CombatCoveredPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>::GetPathingRequest() const;
+#endif
+#ifndef BETAVERSION
+template BSPathingRequest * CombatPathT<CombatSharedPathT<CombatPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>::GetPathingRequest() const;
+#endif
+#ifndef BETAVERSION
+template BSPathingRequest * CombatPathT<CombatCoveredPath, CombatPathRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>::GetPathingRequest() const;
+#endif
+#ifndef BETAVERSION
+template BSPathingRequest * CombatPathT<CombatPath, CombatPathRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>::GetPathingRequest() const;
+#endif
+#ifndef BETAVERSION
+template CombatPathingRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard> * CombatPathRequest<CombatPathingRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>>::GetRequest() const;
+#endif
+#ifndef BETAVERSION
+template CombatPathingRequest * CombatPathT<CombatSharedPathT<CombatCoveredPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>::GetRequest() const;
+#endif
+#ifndef BETAVERSION
+template CombatPathingRequest * CombatPathT<CombatSharedPathT<CombatPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>::GetRequest() const;
+#endif
+#ifndef BETAVERSION
+template CombatPathingRequest * CombatPathT<CombatCoveredPath, CombatPathRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>::GetRequest() const;
+#endif
+#ifndef BETAVERSION
+template CombatPathingRequest * CombatPathT<CombatPath, CombatPathRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>::GetRequest() const;
+#endif
+#ifndef BETAVERSION
 template char const * CombatPathRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>::GetRequestType();
+#endif
+#ifndef BETAVERSION
+template unsigned int CombatPathT<CombatSharedPathT<CombatCoveredPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>::GetRequestType() const;
+#endif
+#ifndef BETAVERSION
+template unsigned int CombatPathT<CombatSharedPathT<CombatPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>::GetRequestType() const;
+#endif
+#ifndef BETAVERSION
+template unsigned int CombatPathT<CombatCoveredPath, CombatPathRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>::GetRequestType() const;
+#endif
+#ifndef BETAVERSION
+template unsigned int CombatPathT<CombatPath, CombatPathRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>::GetRequestType() const;
 #endif
 #ifndef BETAVERSION
 template CombatPathingSearchPolicy * CombatNavmeshSearchT<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyTunnel<CombatPathingSearchPolicyStandard>>::GetSearchPolicy(unsigned int);
 #endif
 #ifndef BETAVERSION
 template CombatPathingSearchPolicy * CombatNavmeshSearchT<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>::GetSearchPolicy(unsigned int);
+#endif
+#ifndef BETAVERSION
+template unsigned int CombatPathingRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>::GetType() const;
 #endif
 template BSTScatterTableEntry<unsigned int, NiPointer<CombatDebugTaskArray>, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, NiPointer<CombatDebugTaskArray>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, NiPointer<CombatDebugTaskArray>, ::BSTScatterTableDefaultKVStorage>>, 8>>::HashToEntry(BSTScatterTableEntry<unsigned int, NiPointer<CombatDebugTaskArray>, ::BSTScatterTableDefaultKVStorage> *, unsigned int);
 template BSTScatterTableEntry<unsigned int, NiPointer<CombatDebugTaskArray>, ::BSTScatterTableDefaultKVStorage> const * BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, NiPointer<CombatDebugTaskArray>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, NiPointer<CombatDebugTaskArray>, ::BSTScatterTableDefaultKVStorage>>, 8>>::HashToEntry(BSTScatterTableEntry<unsigned int, NiPointer<CombatDebugTaskArray>, ::BSTScatterTableDefaultKVStorage> const *, unsigned int) const;
@@ -733,6 +1206,21 @@ template void CombatPathRequest<CombatPathingRequestGeneric<CombatPathingGoalPol
 #endif
 #ifndef BETAVERSION
 template void CombatPathRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>::LoadGame(BGSLoadGameBuffer *);
+#endif
+#ifndef BETAVERSION
+template void CombatPathT<CombatSharedPathT<CombatCoveredPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>::LoadGame(BGSLoadGameBuffer *);
+#endif
+#ifndef BETAVERSION
+template void CombatPathT<CombatSharedPathT<CombatPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>::LoadGame(BGSLoadGameBuffer *);
+#endif
+#ifndef BETAVERSION
+template void CombatPathT<CombatCoveredPath, CombatPathRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>::LoadGame(BGSLoadGameBuffer *);
+#endif
+#ifndef BETAVERSION
+template void CombatPathT<CombatPath, CombatPathRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>::LoadGame(BGSLoadGameBuffer *);
+#endif
+#ifndef BETAVERSION
+template void CombatPathingRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>::LoadGame(BGSLoadGameBuffer *);
 #endif
 template void BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatPathingDebugData>>, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 template void BSTArray<CombatDebugManager::AnticipatedLocationSample, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
@@ -759,6 +1247,9 @@ template CombatPathingGoalPolicyFindPotentialCoverLocations & CombatNavmeshSearc
 #ifndef BETAVERSION
 template CombatPathingGoalPolicyFindPotentialCoverLocations & CombatNavmeshSearchT<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>::QGoalPolicy();
 #endif
+#ifndef BETAVERSION
+template CombatPathingGoalPolicyFindPotentialCoverLocations & CombatPathingRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>::QGoalPolicy();
+#endif
 template CombatTargetMap & BSTSingletonSDM<CombatTargetMap, ::BSTSingletonSDMOpStaticBuffer>::QInstance();
 template CombatTargetMap & BSTSingletonSDMBase<BSTSDMTraits<CombatTargetMap, BSTSingletonSDMOpStaticBuffer<CombatTargetMap>>>::QInstance();
 template CombatTargetMap *& BSTSingletonSDMBase<BSTSDMTraits<CombatTargetMap, BSTSingletonSDMOpStaticBuffer<CombatTargetMap>>>::QInstancePtr();
@@ -778,6 +1269,9 @@ template CombatPathingSearchPolicyTunnel<CombatPathingSearchPolicyStandard> & Co
 #endif
 #ifndef BETAVERSION
 template CombatPathingSearchPolicyStandard & CombatNavmeshSearchT<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>::QSearchPolicy();
+#endif
+#ifndef BETAVERSION
+template CombatPathingSearchPolicyStandard & CombatPathingRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>::QSearchPolicy();
 #endif
 template unsigned int BSTHashMapBase<BSTHashMapTraits<unsigned int, NiPointer<CombatDebugTaskArray>, BSTDefaultScatterTable<unsigned int, NiPointer<CombatDebugTaskArray>>>>::QSize() const;
 template unsigned int BSTHashMapBase<BSTHashMapTraits<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatAcquireSearchDebugData>>, BSTArrayHeapAllocator> *, BSTDefaultScatterTable<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatAcquireSearchDebugData>>, BSTArrayHeapAllocator> *>>>::QSize() const;
@@ -806,10 +1300,25 @@ template NiPointer<CombatDebugTaskArray> const & BSTScatterTableEntry<unsigned i
 #ifndef BETAVERSION
 template bool CombatPathRequest<CombatPathingRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>>::Queue(CombatPath *);
 #endif
+#ifndef BETAVERSION
+template bool CombatPathT<CombatSharedPathT<CombatCoveredPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>::QueueRequest();
+#endif
+#ifndef BETAVERSION
+template bool CombatPathT<CombatSharedPathT<CombatPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>::QueueRequest();
+#endif
+#ifndef BETAVERSION
+template bool CombatPathT<CombatCoveredPath, CombatPathRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>::QueueRequest();
+#endif
+#ifndef BETAVERSION
+template bool CombatPathT<CombatPath, CombatPathRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>::QueueRequest();
+#endif
 template void BSTScatterTableBase<BSTScatterTableTraits<unsigned int, NiPointer<CombatDebugTaskArray>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, NiPointer<CombatDebugTaskArray>, ::BSTScatterTableDefaultKVStorage>>, 8>>::Rehash();
 template void BSTScatterTableBase<BSTScatterTableTraits<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatAcquireSearchDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatAcquireSearchDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::Rehash();
 template void BSTScatterTableBase<BSTScatterTableTraits<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatMeleeDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatMeleeDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::Rehash();
 template void BSTScatterTableBase<BSTScatterTableTraits<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatPathingDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatPathingDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::Rehash();
+#ifndef BETAVERSION
+template void BSTSmartPointerIntrusiveRefCount<CombatPathingRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>>::Release(CombatPathingRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard> *);
+#endif
 template void NiPointer<CombatCluster>::Release(CombatCluster *);
 template void NiPointer<CombatDebugTask>::Release(CombatDebugTask *);
 template void NiPointer<CombatDebugTaskArray>::Release(CombatDebugTaskArray *);
@@ -860,6 +1369,21 @@ template void CombatPathRequest<CombatPathingRequestGeneric<CombatPathingGoalPol
 template void CombatPathRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>::SaveGame(BGSSaveGameBuffer *) const;
 #endif
 #ifndef BETAVERSION
+template void CombatPathT<CombatSharedPathT<CombatCoveredPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>::SaveGame(BGSSaveGameBuffer *) const;
+#endif
+#ifndef BETAVERSION
+template void CombatPathT<CombatSharedPathT<CombatPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>::SaveGame(BGSSaveGameBuffer *) const;
+#endif
+#ifndef BETAVERSION
+template void CombatPathT<CombatCoveredPath, CombatPathRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>::SaveGame(BGSSaveGameBuffer *) const;
+#endif
+#ifndef BETAVERSION
+template void CombatPathT<CombatPath, CombatPathRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>::SaveGame(BGSSaveGameBuffer *) const;
+#endif
+#ifndef BETAVERSION
+template void CombatPathingRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>::SaveGame(BGSSaveGameBuffer *) const;
+#endif
+#ifndef BETAVERSION
 template CombatNavmeshSearch::STATE CombatNavmeshSearchTunnel<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>::Search();
 #endif
 template void BSTScatterTableDefaultKVStorage<unsigned int, NiPointer<CombatDebugTaskArray>>::Set(unsigned int const &, NiPointer<CombatDebugTaskArray> const &);
@@ -906,18 +1430,40 @@ template void BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle
 template void BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatMeleeDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>::SetValue(BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatMeleeDebugData>>, BSTArrayHeapAllocator> *const &);
 template void BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatPathingDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>::SetValue(BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatPathingDebugData>>, BSTArrayHeapAllocator> *const &);
 #ifndef BETAVERSION
+template void CombatPathT<CombatSharedPathT<CombatCoveredPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>::SetupDestination();
+#endif
+#ifndef BETAVERSION
+template void CombatPathT<CombatSharedPathT<CombatPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>::SetupDestination();
+#endif
+#ifndef BETAVERSION
+template void CombatPathT<CombatCoveredPath, CombatPathRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>::SetupDestination();
+#endif
+#ifndef BETAVERSION
+template void CombatPathT<CombatPath, CombatPathRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>::SetupDestination();
+#endif
+#ifndef BETAVERSION
 template void CombatPathRequest<CombatPathingRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>>::SetupRequest(CombatPath *);
 #endif
 #ifndef BETAVERSION
+template void CombatPathT<CombatSharedPathT<CombatCoveredPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>::SetupRequest();
+#endif
+#ifndef BETAVERSION
+template void CombatPathT<CombatSharedPathT<CombatPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>::SetupRequest();
+#endif
+template void CombatPathT<CombatCoveredPath, CombatPathRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>::SetupRequest();
+template void CombatPathT<CombatPath, CombatPathRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>::SetupRequest();
 template bool CombatPathRequest<CombatPathingRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>>::Start(CombatPath *);
-#endif
-#ifndef BETAVERSION
+template bool CombatPathT<CombatSharedPathT<CombatCoveredPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>::StartRequest();
+template bool CombatPathT<CombatSharedPathT<CombatPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>::StartRequest();
+template bool CombatPathT<CombatCoveredPath, CombatPathRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>::StartRequest();
+template bool CombatPathT<CombatPath, CombatPathRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>::StartRequest();
 template bool CombatNavmeshSearchT<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyTunnel<CombatPathingSearchPolicyStandard>>::StartSearch();
-#endif
-#ifndef BETAVERSION
 template bool CombatNavmeshSearchT<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>::StartSearch();
-#endif
 template void CombatDebugDataMap<CombatProjectileDebugData>::UpdateDebugData() const;
+template void CombatPathT<CombatSharedPathT<CombatCoveredPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>::UpdateDestination();
+template void CombatPathT<CombatSharedPathT<CombatPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>::UpdateDestination();
+template void CombatPathT<CombatCoveredPath, CombatPathRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>::UpdateDestination();
+template void CombatPathT<CombatPath, CombatPathRequestGeneric<CombatPathingGoalPolicyFindPotentialCoverLocations, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>::UpdateDestination();
 template BSTArrayIterator<BSTTuple<AITimeStamp, NiPointer<CombatPathingDebugData>>> BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatPathingDebugData>>, BSTArrayHeapAllocator>::begin();
 template BSTArrayConstIterator<BSTTuple<AITimeStamp, NiPointer<CombatProjectileDebugData>>> BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatProjectileDebugData>>, BSTArrayHeapAllocator>::begin() const;
 template BSTArrayConstIterator<BSNavmeshTriLocation> BSTArray<BSNavmeshTriLocation, BSTArrayHeapAllocator>::begin() const;

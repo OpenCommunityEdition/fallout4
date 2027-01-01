@@ -1,69 +1,56 @@
-// @f4 0x141a08fa0
-// hkbInternal::hks::GarbageCollector::markClosure_common   garbagecollector.cpp:798
 #include "f4_common.h"
+#include <intrin.h>
+#include <stdarg.h>
+#include "hkPlanarPrelude.h"
+#include <stddef.h>
+#include <stdlib.h>
+#include <stdio.h>
+#include <wchar.h>
+#include <math.h>
+#include <cstring>
+#include <stdint.h>
+#include <windows.h>
+#include <setjmp.h>
+#include <string.h>
+#include <limits.h>
+#include "MemoryManager.h"
+#include <new>
+#include <atomic>
+#include <pshpack1.h>
+#include <poppack.h>
+#include <share.h>
+#include <ctype.h>
+#include <cstddef>
+#include <cstdint>
+#include <xmmintrin.h>
+#include <emmintrin.h>
+#include <locale.h>
+#include "BSTArray.h"
+#include "BSSpinLock.h"
+#include "BSSimpleList.h"
+#include "Setting.h"
+#include <type_traits>
+#include <utility>
+#include <time.h>
+#include <errno.h>
 
-namespace hkbInternal {
-struct HksObject;
-namespace hks {
-class GarbageCollector;
-struct HashTable;
-struct HksClosure;
-struct Method;
-struct VisitData_Closure;
-struct VisitData_Header;
-}
-}
-namespace hkbInternal {
-namespace hks {
-class GarbageCollector {
-private:
-    static int markMethod(::hkbInternal::hks::Method *);
-    void markTable_extend(::hkbInternal::hks::HashTable *, ::hkbInternal::hks::VisitData_Header *, unsigned __int64);
-    void markClosure_common(::hkbInternal::hks::HksClosure * c, ::hkbInternal::hks::VisitData_Closure * visitData, unsigned __int64 depthCount);
-    void markTObject(::hkbInternal::HksObject *, ::hkbInternal::hks::VisitData_Header *, unsigned __int64);
-};
-}
-}
+// @f4 0x141a4e7d0
+// hkbInternal::hks::HksDynamicVector<hkbInternal::hks::Preprocessor::Statement,4,1>::destructDecrement   hksbuffer.h:460
+namespace f4m_141a4e7e0 {
+struct Object;
 
-// src: PC_PDB_2019 0x141a08fb0
-void hkbInternal::hks::GarbageCollector::markClosure_common(::hkbInternal::hks::HksClosure * c, ::hkbInternal::hks::VisitData_Closure * visitData, unsigned __int64 depthCount)
+struct Object
 {
-    uint8_t *self = (uint8_t *)this;
-    uint8_t * a1 = (uint8_t *)c;
-    uint8_t * a2 = (uint8_t *)visitData;
-    uint64_t *v1;
-    int v2;
-    uint32_t v3;
-    uint8_t *v4;
+    uint8_t pad0[0x1990];
+    void* m1990; // +0x1990
+};
 
-    v3 = *(uint32_t *)(a2 + 0x18);
-    if (v3 == 0xfffffffe) {
-        *(uint32_t *)(a2 + 0x18) = 0xffffffff;
-        if (*(uint8_t **)(a1 + 0x18) != (uint8_t *)0x0) {
-            ((::hkbInternal::hks::GarbageCollector *)(self))->markTable_extend((::hkbInternal::hks::HashTable *)(*(uint8_t **)(a1 + 0x18)), (::hkbInternal::hks::VisitData_Header *)((uint8_t *)a2), depthCount - 1) ;
-        }
-    }
-    else if (v3 != 0xffffffff) goto LAB_141a0900a;
-    v3 = (uint32_t)*(uint16_t *)(*(int64_t *)(a1 + 0x10) + 0x10);
-    *(uint32_t *)(a2 + 0x18) = v3;
-LAB_141a0900a:
-    if (0 < (int)v3) {
-        v4 = a1 + ((int64_t)(int)v3 + 7) * 8;
-        do {
-            v3 = v3 - 1;
-            v4 = v4 + -8;
-            *(uint32_t *)(a2 + 0x18) = v3;
-            v1 = *(uint64_t **)v4;
-            if (v1 != (uint64_t *)0x0) {
-                *v1 = *v1 | 1;
-                *(int *)(self + 4) = *(int *)(self + 4) - *(int *)(self + 0x20);
-                ((::hkbInternal::hks::GarbageCollector *)(self))->markTObject((::hkbInternal::HksObject *)((uint8_t *)v1[4]), (::hkbInternal::hks::VisitData_Header *)((uint8_t *)a2), depthCount - 2);
-            }
-        } while (v3 != 0);
-    }
-    if (((uint8_t)**(uint8_t **)(a1 + 0x10) & 1) == 0) {
-        v2 = ::hkbInternal::hks::GarbageCollector::markMethod((::hkbInternal::hks::Method *)(*(uint8_t **)(a1 + 0x10)));
-        *(int *)(self + 4) = *(int *)(self + 4) - *(int *)(self + 0x20) * v2;
-    }
-    return;
+void hks_HksDynamicVector_dtor(void*);
+void hks_HksDynamicVector_decrement_6(void*);
+
+void hks_HksDynamicVector_destructDecrement(Object* apArg1)
+{
+    hks_HksDynamicVector_dtor(apArg1->m1990);
+    hks_HksDynamicVector_decrement_6(apArg1);
 }
+}   // namespace f4m_141a4e7e0

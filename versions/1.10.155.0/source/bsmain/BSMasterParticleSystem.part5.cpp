@@ -284,35 +284,6 @@ void BSMasterParticleSystem_ClearAllEmitterObj(Object* apArg1)
 }
 }   // namespace f4m_141cfa4a0
 
-// @f4 0x141cfa510
-// BSMasterParticleSystem::ClearAllParticles   bsmasterparticlesystem.cpp:232
-namespace f4m_141cfa520 {
-struct FlagHolder
-{
-    uint8_t unknown000[0x19c];
-    uint8_t flag19c;
-};
-
-struct Object
-{
-    uint8_t unknown000[0x158];
-    FlagHolder** entries;
-    uint8_t unknown160[0x8];
-    uint32_t count168;
-};
-
-void BSMasterParticleSystem_ClearAllParticles(Object* object)
-{
-    uint32_t count = object->count168;
-    for (uint32_t i = 0; i < count; ++i)
-    {
-        FlagHolder* holder = object->entries[i];
-        if (holder)
-            holder->flag19c = 1;
-    }
-}
-}   // namespace f4m_141cfa520
-
 // @f4 0x141cfa550
 // BSMasterParticleSystem::UpdateParticleSystemList   bsmasterparticlesystem.cpp:137
 namespace f4m_141cfa560 {
@@ -629,100 +600,6 @@ void BSMasterParticleSystem_GetDebugInfo(Owner141cfa810* owner, Result141cfa810*
     result->total = total;
 }
 }   // namespace f4m_141cfa810
-
-// @f4 0x141cfa960
-// BSMasterParticleSystem::IsMasterParticleSystem   bsmasterparticlesystem.cpp:299
-namespace f4m_141cfa970 {
-// src: PC_PDB_2019 0x141cfa970 (function name, parameter name)
-// src: PDB 1.10.155 (class, member and method names, layouts)
-
-class NiRTTI;
-
-// src: PDB 1.10.155 (members, slots 0-2, both IsExactKindOf members as the root class declares them)
-class NiObject
-{
-public:
-    virtual ~NiObject();
-    virtual void DeleteThis();
-    virtual const NiRTTI* GetRTTI() const;
-
-    static bool IsExactKindOf(const NiRTTI* pkRTTI, const NiObject* pkObject)
-    {
-        if (!pkObject)
-            return false;
-        return pkObject->IsExactKindOf(pkRTTI);
-    }
-    bool IsExactKindOf(const NiRTTI* pkRTTI) const { return GetRTTI() == pkRTTI; }
-
-protected:
-    unsigned int m_uiRefCount;
-};
-
-// src: PDB 1.10.155 (the smart pointer's member and its conversion)
-template <class T>
-class NiPointer
-{
-public:
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
-
-// src: PDB 1.10.155 (member, GetNext); a private stand-in until include/ has it
-class NiTimeController : public NiObject
-{
-public:
-    NiTimeController* GetNext() const { return m_spNext; }
-
-private:
-    uint8_t unknown010[0x30];
-    NiPointer<NiTimeController> m_spNext;
-};
-
-// src: PDB 1.10.155 (member, GetControllers); a private stand-in until include/ has it
-class NiObjectNET : public NiObject
-{
-public:
-    NiTimeController* GetControllers() const { return m_spControllers; }
-
-private:
-    uint8_t unknown010[0x8];
-    NiPointer<NiTimeController> m_spControllers;
-};
-
-// src: PDB 1.10.155 (bases)
-class NiAVObject : public NiObjectNET
-{
-};
-
-class BSGeometry : public NiAVObject
-{
-};
-
-class NiParticles : public BSGeometry
-{
-};
-
-// BSPSysMultiTargetEmitterCtlr::ms_RTTI (src: PDB 1.10.155), a static member the shared map does not name
-extern const NiRTTI BSPSysMultiTargetEmitterCtlr_ms_RTTI;
-
-class BSMasterParticleSystem
-{
-public:
-    static bool IsMasterParticleSystem(NiParticles* apSystem);
-};
-
-// Whether one of the particle system's controllers is exactly a multi-target emitter controller.
-bool BSMasterParticleSystem::IsMasterParticleSystem(NiParticles* apSystem)
-{
-    for (NiTimeController* controller = apSystem->GetControllers(); controller; controller = controller->GetNext())
-    {
-        if (NiObject::IsExactKindOf(&BSPSysMultiTargetEmitterCtlr_ms_RTTI, controller))
-            return true;
-    }
-    return false;
-}
-}   // namespace f4m_141cfa970
 
 // @f4 0x141cfa9c0
 // BSMasterParticleSystem::ClearUnreferencedEmitters   bsmasterparticlesystem.cpp:323

@@ -3,8 +3,6 @@
 "?DAT_142c4b1f4@f4m_141c2e6f0@@3MA": "__real@ff7fffff",
 "?DAT_145c0adf0@f4m_141c2e8f0@@3PAP6AXMPEBUNiPosKey@1@0AEAUNiPoint3@1@@ZA": "?ms_interpd1s@NiAnimationKey@@1PAP6AXMPEBV1@0PEAX@ZA+0x30",
 "?DAT_145c0af10@f4m_141c2e8f0@@3PAP6AXMPEBUNiPosKey@1@0AEAUNiPoint3@1@@ZA": "?ms_interpd2s@NiAnimationKey@@1PAP6AXMPEBV1@0PEAX@ZA+0x30",
-"?Equal@NiAnimationKey@f4m_141c2e680@@KA_NAEBV12@0@Z": "?Equal@NiAnimationKey@@KA_NAEBV1@0@Z",
-"?Equal@NiPosKey@f4m_141c2e680@@KA_NAEBVNiAnimationKey@2@0@Z": "?Equal@NiPosKey@@KA_NAEBVNiAnimationKey@@0@Z",
 "?GenInterp@NiPosKey@f4m_141c2e6f0@@SA?AVNiPoint3@2@MPEAV12@W4KeyType@NiAnimationKey@2@IAEAIE@Z": "?GenInterp@NiPosKey@@SA?AVNiPoint3@@MPEAV1@W4KeyType@NiAnimationKey@@IAEAIE@Z",
 "?NiPoint3_Unitize@NiPoint3@f4m_141c2e8f0@@QEAAMXZ": "?Unitize@NiPoint3@@QEAAXXZ",
 "?NiPosKey_CoordinateFrame@f4m_141c2e8f0@@YAXMPEBUNiPosKey@1@0HAEAUNiPoint3@1@11AEAM@Z": "?CoordinateFrame@NiPosKey@@SAXMPEAV1@0W4KeyType@NiAnimationKey@@AEAVNiPoint3@@22AEAM@Z",
@@ -12,7 +10,6 @@
 "__ImageBase": "_sub_140000000"
 },
 "4": {
-"?DAT_142c48d60@f4m_142af1340@@3MA": "__real@3f800000",
 "?DAT_145c08da4@f4m_142af1360@@3MA": "?ZERO@NiPoint3@@2V1@B+0x4",
 "?DAT_145c08da8@f4m_142af1360@@3MA": "?ZERO@NiPoint3@@2V1@B+0x8",
 "?DAT_145c0aa90@f4m_141c2e480@@3PEAXEA": "?ms_loaders@NiAnimationKey@@1PAP6APEAV1@AEAVNiStream@@I@ZA+0x30",
@@ -48,13 +45,10 @@
 "?NiPosKey_RegisterLoader@f4m_141c2e480@@YAHXZ": "?RegisterLoader@NiPosKey@@SAHXZ",
 "?NiPosKey_RegisterLoader@f4m_142af13a0@@YAIXZ": "?RegisterLoader@NiPosKey@@SAHXZ",
 "?NiPosKey_SaveToStream@f4m_141c2e480@@3PAEA": "?SaveToStream@NiPosKey@@KAXAEAVNiStream@@PEAVNiAnimationKey@@I@Z",
-"?NiPosKey_ms_fSampleDelta@f4m_142af1340@@3MA": "?ms_fSampleDelta@NiPosKey@@1MA",
-"?NiPosKey_ms_iSampleSize@f4m_142af1340@@3HA": "?ms_iSampleSize@NiPosKey@@1HA",
 "?NiPosKey_ms_kDefault@f4m_141c2ebf0@@3MA": "?ms_kDefault@NiPosKey@@1VNiPoint3@@A",
 "?NiPosKey_ms_kDefault@f4m_142af1360@@3MA": "?ms_kDefault@NiPosKey@@1VNiPoint3@@A",
 "?NiPosKeyautoloaderresult@f4m_142af13a0@@3IA": "?NiPosKeyautoloaderresult@@3HA",
 "?bRegistered@f4m_141c2e480@@3EA": "bRegistered",
-"?init_ms_fSampleDelta@f4m_142af1340@@YAXXZ": "`dynamic initializer for 'NiPosKey::ms_fSampleDelta''",
 "?init_ms_kDefault@f4m_142af1360@@YAXXZ": "`dynamic initializer for 'NiPosKey::ms_kDefault''",
 "?init_theNiPosKeyautoloader@f4m_142af13a0@@YAXXZ": "`dynamic initializer for 'theNiPosKeyautoloader''",
 "__ImageBase": "_sub_140000000"

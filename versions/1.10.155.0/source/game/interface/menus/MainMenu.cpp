@@ -107,6 +107,11 @@ namespace LoginFunctions { void SteamAuthLinkCallback(int aResult); }
 namespace LoginFunctions { void SteamAuthLoginCallback(int aResult); }
 namespace LoginFunctions { bool AttemptLogin(const char *astrUsername, const char *astrPassword); }
 
+const BSFixedString MainMenu::UserSignEventFS("UserSignEventFS");
+const BSFixedString MainMenu::RefreshUserNameAndIconFS("RefreshUserNameAndIconFS");
+const BSFixedString MainMenu::LaunchDurangoUserSignIn("LaunchDurangoUserSignIn");
+const BSFixedString MainMenu::ValidateUserFinishedFS("ValidateUserFinishedFS");
+const BSFixedString MainMenu::LoadSaveListFinishedFS("LoadSaveListFinishedFS");
 SettingT<INISettingCollection> sCharGenQuest_G("sCharGenQuest:General", "0001ED86");
 SettingT<INISettingCollection> bPlayMainMenuMusic("bPlayMainMenuMusic:General", true);
 SettingT<INISettingCollection> sMainMenuMusic("sMainMenuMusic:General", "\\Data\\Music\\Special\\MUS_MainTheme.xwm");
@@ -148,6 +153,9 @@ void nsMainMenu::DLCChanged_ConfirmResetCallback::operator()(char acButtonPresse
 }
 
 namespace LoginFunctions {
+
+BSTArray<BSPlatform::BSLegalDocument, BSTArrayHeapAllocator> _LegalDocsA;
+BSTArray<bool, BSTArrayHeapAllocator> _DocsAcceptedA;
 
 void PopulateEmailCallback(BSPlatform::BNetResult aeResult, unsigned __int64 auiRequestId, const char *apString1, const char *apString2) {
     if (aeResult == BSPlatform::BNET_SUCCESS)

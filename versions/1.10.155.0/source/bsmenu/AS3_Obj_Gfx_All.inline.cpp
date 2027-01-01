@@ -2,6 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 namespace Scaleform { namespace GFx { class __declspec(dllexport) TextField; } }
 namespace Scaleform { namespace Render { namespace Text { class __declspec(dllexport) DocView; } } }
+namespace Scaleform { namespace GFx { namespace AS3 { class __declspec(dllexport) AvmInteractiveObj; } } }
 namespace Scaleform { namespace GFx { class __declspec(dllexport) IMECandidateListStyle; } }
 namespace Scaleform { namespace GFx { class __declspec(dllexport) MovieImpl; } }
 namespace Scaleform { namespace GFx { namespace AS3 { class __declspec(dllexport) ASVM; } } }
@@ -13,6 +14,7 @@ namespace Scaleform { namespace GFx { class __declspec(dllexport) InteractiveObj
 namespace Scaleform { namespace GFx { class __declspec(dllexport) DisplayObjectBase; } }
 
 #include "scaleform/gfx/as3/abc/as3_abc_type.h"
+#include "scaleform/gfx/as3/as3_avminteractiveobj.h"
 #include "scaleform/gfx/as3/as3_marshalling.h"
 #include "scaleform/gfx/as3/as3_movieroot.h"
 #include "scaleform/gfx/as3/as3_object.h"

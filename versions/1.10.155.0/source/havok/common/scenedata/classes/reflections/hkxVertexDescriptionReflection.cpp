@@ -7,32 +7,23 @@
 
 extern const hkClass hkxVertexDescriptionClass;
 extern const hkClass hkxVertexDescriptionElementDeclClass;
+extern const hkClassEnum *hkxVertexDescriptionDataTypeEnum;
+extern const hkClassEnum *hkxVertexDescriptionDataUsageEnum;
 extern const hkTypeInfo hkxVertexDescriptionElementDeclTypeInfo;
 extern const hkTypeInfo hkxVertexDescriptionTypeInfo;
 
-static const hkInternalClassMember hkxVertexDescription_ElementDeclClass_Members[] = {
-    {"byteOffset", 0, 0, hkClassMember::TYPE_UINT32, hkClassMember::TYPE_VOID, 0, 0, HK_OFFSET_OF(hkxVertexDescription::ElementDecl, m_byteOffset), 0},
-    {"type", 0, 0, hkClassMember::TYPE_ENUM, hkClassMember::TYPE_UINT16, 0, 0, HK_OFFSET_OF(hkxVertexDescription::ElementDecl, m_type), 0},
-    {"usage", 0, 0, hkClassMember::TYPE_ENUM, hkClassMember::TYPE_UINT16, 0, 0, HK_OFFSET_OF(hkxVertexDescription::ElementDecl, m_usage), 0},
-    {"byteStride", 0, 0, hkClassMember::TYPE_UINT32, hkClassMember::TYPE_VOID, 0, 0, HK_OFFSET_OF(hkxVertexDescription::ElementDecl, m_byteStride), 0},
-    {"numElements", 0, 0, hkClassMember::TYPE_UINT8, hkClassMember::TYPE_VOID, 0, 0, HK_OFFSET_OF(hkxVertexDescription::ElementDecl, m_numElements), 0},
-    {"channelID", 0, 0, hkClassMember::TYPE_STRINGPTR, hkClassMember::TYPE_VOID, 0, 0, HK_OFFSET_OF(hkxVertexDescription::ElementDecl, m_channelID), 0},
+const hkInternalClassMember hkxVertexDescription_ElementDeclClass_Members[] = {
+    { "byteOffset", 0, 0, hkClassMember::TYPE_UINT32, hkClassMember::TYPE_VOID, 0, hkClassMember::FLAGS_NONE, 0, 0 },
+    { "type", 0, hkxVertexDescriptionDataTypeEnum, hkClassMember::TYPE_ENUM, hkClassMember::TYPE_UINT16, 0, hkClassMember::FLAGS_NONE, 4,
+        0 },
+    { "usage", 0, hkxVertexDescriptionDataUsageEnum, hkClassMember::TYPE_ENUM, hkClassMember::TYPE_UINT16, 0, hkClassMember::FLAGS_NONE, 6,
+        0 },
+    { "byteStride", 0, 0, hkClassMember::TYPE_UINT32, hkClassMember::TYPE_VOID, 0, hkClassMember::FLAGS_NONE, 8, 0 },
+    { "numElements", 0, 0, hkClassMember::TYPE_UINT8, hkClassMember::TYPE_VOID, 0, hkClassMember::FLAGS_NONE, 12, 0 },
+    { "channelID", 0, 0, hkClassMember::TYPE_STRINGPTR, hkClassMember::TYPE_VOID, 0, hkClassMember::FLAGS_NONE, 16, 0 },
 };
 
-const hkClass hkxVertexDescriptionElementDeclClass(
-    "hkxVertexDescriptionElementDecl",
-    0,
-    sizeof(hkxVertexDescription::ElementDecl),
-    0,
-    0,
-    0,
-    0,
-    reinterpret_cast<const hkClassMember *>(hkxVertexDescription_ElementDeclClass_Members),
-    6,
-    0,
-    0,
-    0,
-    4);
+
 
 const hkClass &hkxVertexDescription::ElementDecl::staticClass() {
     return hkxVertexDescriptionElementDeclClass;

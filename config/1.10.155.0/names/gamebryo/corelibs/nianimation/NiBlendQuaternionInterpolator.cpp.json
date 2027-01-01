@@ -3,27 +3,13 @@
 "??0NiQuaternion@f4m_141c330e0@@QEAA@MMMM@Z": "??0NiQuaternion@@QEAA@MMMM@Z",
 "??GNiQuaternion@f4m_141c330e0@@QEBA?AV01@XZ": "??GNiQuaternion@@QEBA?AV0@XZ",
 "?BlendValues@NiBlendQuaternionInterpolator@f4m_141c330e0@@IEAA_NMPEAVNiObjectNET@2@AEAVNiQuaternion@2@@Z": "?BlendValues@NiBlendQuaternionInterpolator@@IEAA_NMPEAVNiObjectNET@@AEAVNiQuaternion@@@Z",
-"?NiBlendInterpolator_INVALID_TIME@f4m_141c32fe0@@3MA": "?INVALID_TIME@NiBlendInterpolator@@2MB",
 "?NiBlendInterpolator_INVALID_TIME@f4m_141c330e0@@3MB": "?INVALID_TIME@NiBlendInterpolator@@2MB",
-"?NiBlendQuaternionInterpolator_StoreSingleValue@QuaternionEvaluator_141c32fe0@f4m_141c32fe0@@QEAA_NMPEAXPEAUNiQuaternion@2@@Z": "?StoreSingleValue@NiBlendQuaternionInterpolator@@IEAA_NMPEAVNiObjectNET@@AEAVNiQuaternion@@@Z",
-"?NiInterpolator_INVALID_QUATERNION@f4m_141c32fe0@@3UNiQuaternion@1@A": "?INVALID_QUATERNION@NiInterpolator@@2VNiQuaternion@@B",
 "?NiInterpolator_INVALID_QUATERNION@f4m_141c330e0@@3VNiQuaternion@1@B": "?INVALID_QUATERNION@NiInterpolator@@2VNiQuaternion@@B",
 "DAT_142c5d278": "__real@bf000000",
 "DAT_142d055b0": "__real@3f758559",
 "DAT_142d055b4": "__real@3f800a31",
 "ISQRT_ADDITIVE_CONSTANT_f": "ISQRT_ADDITIVE_CONSTANT",
 "ISQRT_FACTOR_f": "ISQRT_FACTOR"
-},
-"3": {
-"??0NiBlendInterpolator@f4m_141c32dc0@@IEAA@XZ": "??0NiBlendInterpolator@@IEAA@XZ",
-"??_7NiBlendQuaternionInterpolator@f4m_141c32dc0@@6B@": "??_7NiBlendQuaternionInterpolator@@6B@",
-"?CreateObject@NiBlendQuaternionInterpolator@f4m_141c32dc0@@SAPEAVNiObject@2@XZ": "?CreateObject@NiBlendQuaternionInterpolator@@SAPEAVNiObject@@XZ",
-"?DAT_1438cc980@f4m_141c32dc0@@3UHeap@1@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@f4m_141c32dc0@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?MemoryManager_Allocate@Heap@f4m_141c32dc0@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
-"?MemoryManager_UpdateInitState@Heap@f4m_141c32dc0@@QEAAXPEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?NiInterpolator_INVALID_QUATERNION@f4m_141c32dc0@@3VNiQuaternion@1@A": "?INVALID_QUATERNION@NiInterpolator@@2VNiQuaternion@@B",
-"?etMemContextS@f4m_141c32dc0@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
 },
 "4": {
 "?CreateClone_141c32b60@f4m_141c32b60@@YAPEAUObj_141c32b60@1@PEAU21@PEAX@Z": "?CreateClone@NiBlendQuaternionInterpolator@@UEAAPEAVNiObject@@AEAVNiCloningProcess@@@Z",

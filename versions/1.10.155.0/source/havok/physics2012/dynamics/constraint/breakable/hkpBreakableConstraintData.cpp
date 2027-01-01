@@ -1,12 +1,14 @@
 #include "havok/common/base/object/hkreferencedobject.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/physics/constraint/data/wrapper/hkpwrappedconstraintdata.h"
+#include "havok/physics2012/dynamics/constraint/breakable/hkpbreakableconstraintdata.h"
 #include "havok/source/physics/constraint/data/hkpconstraintdata.h"
 #include "havok/source/physics/constraintsolver/constraint/hkpconstraintqueryin.h"
 #include "havok/source/physics/constraintsolver/constraint/hkpconstraintqueryout.h"
 #include "havok/source/physics2012/dynamics/constraint/breakable/hkpbreakableconstraintdata.h"
 
-hkpBreakableConstraintData::~hkpBreakableConstraintData() {}
+hkpBreakableConstraintData::~hkpBreakableConstraintData() {
+}
 
 void hkpBreakableConstraintData::buildNopJacobian(const hkpConstraintQueryIn &arConstraintQueryIn,
                                                   hkpConstraintQueryOut &arConstraintQueryOut) {

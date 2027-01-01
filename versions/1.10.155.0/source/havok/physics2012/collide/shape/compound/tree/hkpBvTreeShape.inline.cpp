@@ -7,4 +7,5 @@
 
 int (*phkMath__min2_int)(int, int) = &hkMath::_min2<int>;
 int (*phkMath_min2_int_int)(int, int) = &hkMath::min2<int, int>;
+template bool hkShrinkAllocatedStack<unsigned int>(unsigned int *, int);
 

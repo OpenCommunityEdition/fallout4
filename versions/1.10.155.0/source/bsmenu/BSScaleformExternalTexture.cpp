@@ -20,6 +20,20 @@ void BSScaleformExternalTexture::ReleaseTexture() {
     TexturePath << 0;
 }
 
+bool BSScaleformExternalTexture::SetTexture(NiTexture *apNewTexture) {
+    if (spGamebryoTexture != apNewTexture) {
+        if (spGamebryoTexture || TexturePath.QLength() != 0)
+            BSScaleformManager::QInstance().QImageLoader()->RemoveTexture(*this);
+        spGamebryoTexture = 0;
+        TexturePath << 0;
+        spGamebryoTexture = apNewTexture;
+        if (spGamebryoTexture)
+            return BSScaleformManager::QInstance().QImageLoader()->AddTexture(*this);
+        return false;
+    }
+    return false;
+}
+
 bool BSScaleformExternalTexture::SetTextureRenderTarget(const BSFixedString &arName, unsigned int auiTarget) {
     uiRenderTarget = auiTarget;
     TexturePath = arName;

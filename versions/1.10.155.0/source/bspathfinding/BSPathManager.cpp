@@ -26,6 +26,9 @@
 #include "bssystem/bstsmartpointer.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
+#ifdef BETAVERSION
+#include "bsmenu/idebugtext.h"
+#endif
 
 #undef BS_FILE
 #define BS_FILE "BSPathManager.cpp"
@@ -97,6 +100,14 @@ IPathBuilder *PathingTaskData::QPathBuilder() const {
 
 namespace {
 
+void PathManagerServer::QueueTask(const BSTSmartPointer<PathingTaskData> &aspTask) {
+    aspTask->IncRef();
+    aspTask->pNext = nullptr;
+    aspTask->bYielding = false;
+    *ppTail = GetPtr(aspTask);
+    ppTail = &aspTask->pNext;
+}
+
 PathManagerServer::~PathManagerServer() {}
 
 void PathManagerServer::OpenAttach() {
@@ -149,13 +160,10 @@ PathManagerMessage &PathManagerMessage::operator=(const PathManagerMessage &aMsg
 }
 
 bool PathManagerImpl::DrawPath(NiPointer<NiAVObject> &aspNode, bool abDraw) {
-    PathManagerImpl *pPathManagerImpl = this;
-    BSTCommonStaticMessageQueue<NiPointer<NiAVObject>, 256> *obj;
     if (abDraw)
-        obj = &pPathManagerImpl->PathsToDraw;
+        PathsToDraw.Push(aspNode);
     else
-        obj = &pPathManagerImpl->PathsToRemove;
-    obj->Push(aspNode);
+        PathsToRemove.Push(aspNode);
     return true;
 }
 
@@ -195,6 +203,27 @@ void PathManagerImpl::SendMessageTo(const PathManagerMessage &aMsg) {
 
 #ifdef BETAVERSION
 BSPathManager::PathBuiltDebugStruct::PathBuiltDebugStruct() : iLastTime(0), iPathCount(1), eState(BSPathManager::PRS_PENDING) {}
+
+bool PathManagerImpl::FindInfoForRequest(const BSPathManager::PathBuiltDebugStruct &arDebugInfo,
+                                         const BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount> &aspRequest) {
+    return arDebugInfo.spRequest == aspRequest;
+}
+
+void PathManagerImpl::OnRequestSubmitted(const BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount> &aspRequest) {
+    BSAutoLock<BSSpinLock> autoLock(DebugPathRequestsSpinLock);
+    OnNewRequest(aspRequest).eState = BSPathManager::PRS_PENDING;
+}
+
+void PathManagerImpl::OnRequestSubmittedRequiresHavok(const BSTSmartPointer<BSPathingRequest,
+                                                      BSTSmartPointerIntrusiveRefCount> &aspRequest) {
+    BSAutoLock<BSSpinLock> autoLock(DebugPathRequestsSpinLock);
+    OnNewRequest(aspRequest).eState = BSPathManager::PRS_PENDING_HAVOK;
+}
+
+void PathManagerImpl::OnRequestSubmittedAndDenied(const BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount> &aspRequest) {
+    BSAutoLock<BSSpinLock> autoLock(DebugPathRequestsSpinLock);
+    OnNewRequest(aspRequest).eState = BSPathManager::PRS_REJECTED;
+}
 #endif
 
 BSPathManager::~BSPathManager() {
@@ -261,6 +290,12 @@ void BSPathManager::CompleteAllBackgroundPaths() {
     pImpl->CompleteAllBackgroundPaths();
 }
 
+#ifdef BETAVERSION
+void BSPathManager::PrintDebugText(IDebugText *apText) {
+    pImpl->PrintDebugText(apText);
+}
+#endif
+
 void BSPathManager::SetRequestPathBuilder(const BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount> &aspRequest,
                                           IPathBuilder *apPathBuilder) {
     pImpl->SetRequestPathBuilder(aspRequest, apPathBuilder);
@@ -273,4 +308,8 @@ IPathBuilder *BSPathManager::GetRequestPathBuilder(const BSTSmartPointer<BSPathi
 
 #ifdef BETAVERSION
 BSPathManager::IPendingRequestVisitor::~IPendingRequestVisitor() {}
+
+void BSPathManager::VisitPendingRequests(BSPathManager::IPendingRequestVisitor &arVisitor) const {
+    pImpl->VisitPendingRequests(arVisitor);
+}
 #endif

@@ -4,8 +4,20 @@
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/geometryutilities/mesh/hkmeshtexture.h"
 #include "havok/common/geometryutilities/mesh/memory/hkmemorymeshtexture.h"
+#include "havok/source/common/base/container/array/hkarray.h"
+#include "havok/source/common/base/types/hkbasetypes.h"
 
 extern hkClass hkMemoryMeshTextureClass;
+
+void hkMemoryMeshTexture::getData(unsigned char *&data, int &size, hkMeshTexture::Format &format) {
+    data = m_data.begin();
+    size = m_data.getSize();
+    format = static_cast<hkMeshTexture::Format>(m_format.val());
+}
+
+hkMeshTexture::Format hkMemoryMeshTexture::getFormat() const {
+    return static_cast<hkMeshTexture::Format>(m_format.val());
+}
 
 void hkMemoryMeshTexture::setFilename(const char *apString) {
     m_filename = apString;
@@ -17,6 +29,14 @@ bool hkMemoryMeshTexture::getHasMipMaps() const {
 
 void hkMemoryMeshTexture::setHasMipMaps(bool abValue) {
     m_hasMipMaps = abValue;
+}
+
+hkMeshTexture::FilterMode hkMemoryMeshTexture::getFilterMode() const {
+    return static_cast<hkMeshTexture::FilterMode>(m_filterMode.val());
+}
+
+hkMeshTexture::TextureUsageType hkMemoryMeshTexture::getUsageHint() const {
+    return static_cast<hkMeshTexture::TextureUsageType>(m_usageHint.val());
 }
 
 int hkMemoryMeshTexture::getTextureCoordChannel() const {

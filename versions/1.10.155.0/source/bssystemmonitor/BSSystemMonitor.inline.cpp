@@ -17,6 +17,7 @@ class __declspec(dllexport) BSSystemMonitorMessageToggleCellInfo;
 class __declspec(dllexport) BSSystemMonitorMessageToggleMemOps;
 #ifdef BETAVERSION
 class __declspec(dllexport) BSSystemMonitorMessageMemoryCaptureBegin;
+class __declspec(dllexport) PlatformVirtualAllocLog;
 #endif
 
 #include <new>
@@ -68,6 +69,7 @@ template BSTEventSource<BSSysMonFrameCaptured>::BSTEventSource();
 template BSTSingletonSDM<BSSystemMonitor, ::BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM();
 template BSTSingletonSDMBase<BSTSDMTraits<BSSystemMonitor, BSTSingletonSDMOpStaticBuffer<BSSystemMonitor>>>::BSTSingletonSDMBase();
 template BSTSingletonSDMOpStaticBuffer<BSSystemMonitor>::BSTSingletonSDMOpStaticBuffer();
+template BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<BSSystemMonitorMessageMemOps::MemOp, 2048, 0>, BSSystemMonitorMessageMemOps::MemOp, 1024, 0>::ObjQueueBase();
 template BSTLocklessQueue::PtrMultiProdCons<BSSystemMonitorMessageMemOps::MemOp, 2048, 0>::PtrMultiProdCons();
 template BSTArray<BSTEventSink<BSSysMonFrameCaptured> *, BSTArrayHeapAllocator>::~BSTArray();
 template BSTArrayConstIterator<BSTEventSink<BSSysMonFrameCaptured> *>::~BSTArrayConstIterator();

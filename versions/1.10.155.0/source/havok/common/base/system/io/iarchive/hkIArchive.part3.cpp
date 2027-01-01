@@ -3,77 +3,6 @@
 #include <cstdint>
 #include "hkPlanarPrelude.h"
 
-// @f4 0x1419410f0
-// hkIArchive::hkIArchive   hkiarchive.cpp:16
-namespace f4m_141941100 {
-// src: PC_PDB_2019 0x141941100
-class hkBool
-{
-public:
-    char m_bool;
-};
-
-extern void* DAT_142dd8640; // hkIArchive vtable (unnamed in the symbol map)
-
-// hkBaseObject's vtable pointer is written by hand because the game's vtable has no symbol.
-class hkReferencedObject
-{
-public:
-    hkReferencedObject(void** vtable) : m_countAndSize(0xFFFF0001) { vtbl = vtable; }
-    void** vtbl;
-    void addReference() const
-    {
-        if (m_memSizeAndFlags != 0)
-        {
-            for (;;)
-            {
-                long old = m_countAndSize;
-                long updated = ((old + 1) ^ old) & 0xFFFF ^ old;
-                if (_InterlockedCompareExchange(&m_countAndSize, updated, old) == old)
-                    break;
-            }
-        }
-    }
-    union
-    {
-        mutable volatile long m_countAndSize; // 0x08
-        struct
-        {
-            unsigned short m_referenceCount;  // 0x08
-            unsigned short m_memSizeAndFlags; // 0x0A
-        };
-    };
-};
-
-class hkStreamReader : public hkReferencedObject
-{
-};
-
-template <class T> class hkRefPtr
-{
-public:
-    hkRefPtr(T* e)
-    {
-        if (e)
-            e->addReference();
-        m_pntr = e;
-    }
-    T* m_pntr;
-};
-
-class hkIArchive : public hkReferencedObject
-{
-public:
-    hkIArchive(hkStreamReader* sb, hkBool bs);
-    hkRefPtr<hkStreamReader> m_streamReader;
-    hkBool m_byteSwap;
-};
-
-hkIArchive::hkIArchive(hkStreamReader* sb, hkBool bs) : hkReferencedObject(&DAT_142dd8640), m_streamReader(sb), m_byteSwap(bs)
-{
-}
-}   // namespace f4m_141941100
-
 // @f4 0x1419411f0
 // hkIArchive::hkIArchive   hkiarchive.cpp:27
 namespace f4m_141941200 {
@@ -158,37 +87,6 @@ Object* hkIArchive_ctor(Object* apArg1, void* apArg2, int apArg3, unsigned char 
     return apArg1;
 }
 }   // namespace f4m_141941200
-
-// @f4 0x141941350
-// hkIArchive::readArrayFloat32   hkiarchive.cpp:43
-namespace f4m_141941360 {
-class hkStreamReader;
-
-class hkReferencedObject {
-public:
-    virtual ~hkReferencedObject();
-    uint32_t m_memSizeAndRefCount;
-};
-
-class hkIArchive : public hkReferencedObject {
-public:
-    void readArrayGeneric(void* buf, int elemsize, int nelem);
-    void readArrayFloat32(double* buf, int nelem);
-
-    hkStreamReader* m_streamReader;
-    char m_byteSwap;
-};
-
-// src: PC_PDB_2019 0x141941360
-void hkIArchive::readArrayFloat32(double* buf, int nelem)
-{
-    for (int i = 0; i < nelem; ++i) {
-        float f;
-        readArrayGeneric(&f, sizeof(float), 1);
-        buf[i] = f;
-    }
-}
-}   // namespace f4m_141941360
 
 // @f4 0x1419413d0
 // hkIArchive::readArrayGeneric   hkiarchive.cpp:53

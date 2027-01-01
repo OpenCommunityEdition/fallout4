@@ -1,5 +1,6 @@
 #include "bscore/bstevent.h"
 #include "bsresource/bsresourcecachedrive.h"
+#include "bsresource/bsresourceid.h"
 #include "bsresource/bsresourcelocation.h"
 #include "bssystem/bsfixedstring.h"
 #include "game/misc/appresourcecaching.local.h"
@@ -19,6 +20,10 @@ SettingT<INISettingCollection> bAppShowFileCachingOutput("bShowFileCachingOutput
 }  // namespace AppResourceCaching
 
 namespace AppResourceCaching { namespace {
+
+BSResource::ID FullDir("*");
+BSResource::ID ArchiveExt(".bsa");
+BSResource::ID ESMExt(".esm");
 
 CacheESMOp::CacheESMOp(const BSFixedString &arPath, BSResource::Location &arSource) : BSResource::CacheDrive::Op(arPath, arSource) {}
 

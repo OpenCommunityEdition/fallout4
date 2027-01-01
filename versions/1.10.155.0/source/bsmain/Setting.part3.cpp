@@ -262,34 +262,6 @@ void SettingUpdated(const Setting& arSetting) {
 }
 }   // namespace f4m_141c91e10
 
-// @f4 0x141c91ee0
-// Setting::~Setting   setting.cpp:31
-namespace f4m_141c91ef0 {
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" void* DAT_142c4a690;
-extern "C" uint32_t DAT_1438cce00;
-extern "C" char DAT_1438cc980;
-
-struct Setting_141c91ef0 {
-    void* vtable;
-    uint64_t unk08;
-    char* name;
-};
-
-extern "C" void Setting_dtor(Setting_141c91ef0* self)
-{
-    char* name = self->name;
-    self->vtable = &DAT_142c4a690;
-    if (name != nullptr && *name == 'S') {
-        if (DAT_1438cce00 != 2U) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(&DAT_1438cc980, name, false);
-    }
-}
-}   // namespace f4m_141c91ef0
-
 // @f4 0x141c91f40
 // Setting::operator=   setting.cpp:181
 namespace f4m_141c91f50 {
@@ -356,49 +328,6 @@ Setting& Setting_op_assign(Setting* setting, const char* apString)
     return *setting;
 }
 }   // namespace f4m_141c91f50
-
-// @f4 0x141c920d0
-// Setting::DataSize   setting.cpp:93
-namespace f4m_141c920e0 {
-// A value described by a one-letter type code.
-struct TypedValue {
-    uint32_t Setting_DataSize() const;
-
-    uint64_t unk00;
-    const char* text;
-    const char* typeCode;
-};
-
-// The number of bytes the value takes when stored: 1 for the byte-sized codes, 4 for the four-byte codes, the
-// length with its terminator for strings, and 0 for anything else.
-uint32_t TypedValue::Setting_DataSize() const
-{
-    uint32_t size = 0;
-    if (typeCode) {
-        switch (*typeCode) {
-        case 'b':
-        case 'c':
-        case 'h':
-            size = 1;
-            break;
-        case 'a':
-        case 'f':
-        case 'i':
-        case 'r':
-        case 'u':
-            size = 4;
-            break;
-        case 'S':
-        case 's':
-            if (text) {
-                size = static_cast<uint32_t>(strlen(text)) + 1;
-            }
-            break;
-        }
-    }
-    return size;
-}
-}   // namespace f4m_141c920e0
 
 // @f4 0x141c92250
 // SettingHandlerMap::`anonymous namespace'::QSettingEventHandlers   setting.cpp:45

@@ -125,48 +125,6 @@ bool* hclMeshMeshDeformOperator_spuSupported(Source_141eb2140* source, bool* res
 }
 }   // namespace f4m_141eb2140
 
-// @f4 0x141eb2180
-// hclMeshMeshDeformOperator::getBufferUsage   hclmeshmeshdeformoperatorcpu.cpp:284
-namespace f4m_141eb2190 {
-struct Context_141eb2190;
-
-void hclBufferUsageTracker_flagTrianglesRead(Context_141eb2190* context, int index);
-void hclBufferUsageTracker_flagAllVerticesRead(Context_141eb2190* context, int index, int mode);
-void hclBufferUsageTracker_flagVertexWritten(Context_141eb2190* context, int index, uint32_t item, int pass);
-
-// src: RTTI
-class hclMeshMeshDeformOperator {
-public:
-    uint64_t unk00, unk08, unk10, unk18;
-    uint64_t unk20, unk28, unk30, unk38;
-    uint16_t* ranges;
-    uint64_t unk48;
-    int firstIndex;
-    int secondIndex;
-    uint16_t rangeStart;
-    uint16_t rangeEnd;
-    uint32_t unk5c;
-    uint8_t secondPass;
-
-    void hclMeshMeshDeformOperator_getBufferUsage(Context_141eb2190* context);
-};
-
-void hclMeshMeshDeformOperator::hclMeshMeshDeformOperator_getBufferUsage(Context_141eb2190* context)
-{
-    hclBufferUsageTracker_flagTrianglesRead(context, firstIndex);
-    hclBufferUsageTracker_flagAllVerticesRead(context, firstIndex, 0);
-    uint32_t count = rangeEnd - rangeStart + 1;
-    for (uint32_t i = 0; i < count; i++) {
-        int index = (int)i;
-        if (ranges[index + 1] - ranges[index] > 0) {
-            hclBufferUsageTracker_flagVertexWritten(context, secondIndex, index, 0);
-            if (secondPass)
-                hclBufferUsageTracker_flagVertexWritten(context, secondIndex, index, 1);
-        }
-    }
-}
-}   // namespace f4m_141eb2190
-
 // @f4 0x141eb2830
 // hclMeshMeshDeformOperator::_calculateTriangleTransform   hclmeshmeshdeformoperatorcpu.cpp:106
 namespace f4m_141eb2840 {

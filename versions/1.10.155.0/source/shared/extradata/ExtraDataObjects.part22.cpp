@@ -15503,28 +15503,6 @@ void hkArray_pushBack(ValueArray* array, const uint32_t& value)
 }
 }   // namespace f4m_1400de700
 
-// @f4 0x1429a6160
-// `dynamic initializer for 'ExtraLargeRefOwnerCells::Lock''   extradataobjects.cpp:4002
-namespace f4m_1429a6170 {
-extern uint32_t DAT_1458d06fc;
-
-void init_Lock()
-{
-    DAT_1458d06fc = 0;
-}
-}   // namespace f4m_1429a6170
-
-// @f4 0x1429a6170
-// `dynamic initializer for 'ExtraPromotedRef::Lock''   extradataobjects.cpp:3962
-namespace f4m_1429a6180 {
-extern uint32_t DAT_1458d06f4;
-
-void init_Lock_2()
-{
-    DAT_1458d06f4 = 0;
-}
-}   // namespace f4m_1429a6180
-
 // @f4 0x1429a61d0
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTraits>    bsresourcestreamer.h:162
 namespace f4m_1429a61e0 {
@@ -15538,27 +15516,6 @@ int init_MaxKeyValue_6()
 }
 }   // namespace f4m_1429a61e0
 
-// @f4 0x1429a61e0
-// BreakableFXManager::`dynamic initializer for 'ActiveBreakableFXA''   extradataobjects.cpp:6463
-namespace f4m_1429a61f0 {
-// The dynamic initializer of a static object, written out as the function the compiler generates, because the
-// checker binds only placeholders.
-
-extern unsigned char BreakableFXManager_ActiveBreakableFXA[];
-extern unsigned char DAT_1458d0728[];
-void BSTArrayBase_ctor(void*);
-void BSTArrayHeapAllocator_ctor(void*);
-void atexit_f(void (*)());
-void BreakableFXManager_destroy_ActiveBreakableFXA();
-
-void BreakableFXManager_init_ActiveBreakableFXA()
-{
-    BSTArrayHeapAllocator_ctor(BreakableFXManager_ActiveBreakableFXA);
-    BSTArrayBase_ctor(DAT_1458d0728);
-    atexit_f(BreakableFXManager_destroy_ActiveBreakableFXA);
-}
-}   // namespace f4m_1429a61f0
-
 // @f4 0x1429a6210
 // BreakableFXManager::`dynamic initializer for 'ActiveFXLock''   extradataobjects.cpp:6428
 namespace f4m_1429a6220 {
@@ -15571,23 +15528,6 @@ int BreakableFXManager_init_ActiveFXLock()
     return atexit_f(BreakableFXManager_destroy_ActiveFXLock);
 }
 }   // namespace f4m_1429a6220
-
-// @f4 0x1429a62a0
-// ExtraObjectBreakableNS::`dynamic initializer for 'DestructionNodeNameSC''   extradataobjects.cpp:6142
-namespace f4m_1429a62b0 {
-struct BSFixedString;
-extern BSFixedString DestructionNodeNameSC_f;
-void BSFixedString_ctor(BSFixedString* string, const char* text);
-void ExtraObjectBreakableNS_destroy_DestructionNodeNameSC();
-int atexit_f(void (*function)());
-
-// Builds the global "DestructionNode" string and schedules its release.  src: STRING "DestructionNode"
-int ExtraObjectBreakableNS_init_DestructionNodeNameSC()
-{
-    BSFixedString_ctor(&DestructionNodeNameSC_f, "DestructionNode");
-    return atexit_f(ExtraObjectBreakableNS_destroy_DestructionNodeNameSC);
-}
-}   // namespace f4m_1429a62b0
 
 // @f4 0x1429a62e0
 // BreakableFXManager::`dynamic initializer for 'LoadedBreakableFXMap''   extradataobjects.cpp:6477
@@ -15668,32 +15608,6 @@ void destroy_MaxKeyValue_12()
 }
 }   // namespace f4m_142b54550
 
-// @f4 0x142b54550
-// BreakableFXManager::`dynamic atexit destructor for 'ActiveBreakableFXA''
-namespace f4m_142b54560 {
-// Global array storage and its element count.
-extern "C" {
-extern BSTArrayHeapAllocator BreakableFXManager_ActiveBreakableFXA;
-extern uint32_t DAT_1458d0728;
-void BSTArray_DestructItems(BSTArrayHeapAllocator* allocator, uint32_t, uint32_t count);
-void BSTArrayBase_dtor(uint32_t* size);
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-}
-
-// Tears down the global array and frees its block.
-void BreakableFXManager_destroy_ActiveBreakableFXA()
-{
-    if (BreakableFXManager_ActiveBreakableFXA.data)
-    {
-        BSTArray_DestructItems(&BreakableFXManager_ActiveBreakableFXA, 0, DAT_1458d0728);
-        BreakableFXManager_ActiveBreakableFXA.Deallocate();
-        DAT_1458d0728 = 0;
-    }
-    BSTArrayBase_dtor(&DAT_1458d0728);
-    BSTArrayHeapAllocator_dtor(&BreakableFXManager_ActiveBreakableFXA);
-}
-}   // namespace f4m_142b54560
-
 // @f4 0x142b545b0
 // BreakableFXManager::`dynamic atexit destructor for 'ActiveFXLock''
 namespace f4m_142b545c0 {
@@ -15703,17 +15617,6 @@ void BreakableFXManager_destroy_ActiveFXLock_2()
 {
 }
 }   // namespace f4m_142b545c0
-
-// @f4 0x142b545c0
-// ExtraObjectBreakableNS::`dynamic atexit destructor for 'DestructionNodeNameSC''
-namespace f4m_142b545d0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char DestructionNodeNameSC_f;
-void BSFixedString_dtor(void *object);
-
-void ExtraObjectBreakableNS_destroy_DestructionNodeNameSC() { BSFixedString_dtor(&DestructionNodeNameSC_f); }
-}   // namespace f4m_142b545d0
 
 // @f4 0x142b545d0
 // BreakableFXManager::`dynamic atexit destructor for 'LoadedBreakableFXMap''

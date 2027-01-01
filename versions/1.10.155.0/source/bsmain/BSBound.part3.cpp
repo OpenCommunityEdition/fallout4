@@ -109,24 +109,6 @@ ListOwner* BSBound_Find(NiObjectNET* object)
 }
 }   // namespace f4m_141cd7920
 
-// @f4 0x142af4d70
-// `dynamic initializer for 'BSBound::TagS''   bsbound.cpp:29
-namespace f4m_142af4d80 {
-class BSFixedString;
-
-extern BSFixedString BSBound_TagS;
-extern BSFixedString* BSFixedString_ctor(BSFixedString* string, const char* text);
-extern int atexit_f(void (*callback)());
-extern void destroy_TagS();
-
-// src: The initializer's string literal supplies the name.
-void InitializeBBXFixedString()
-{
-    BSFixedString_ctor(&BSBound_TagS, "BBX");
-    atexit_f(destroy_TagS);
-}
-}   // namespace f4m_142af4d80
-
 // @f4 0x142af4da0
 // `dynamic initializer for 'BSBound::ms_RTTI''   bsbound.cpp:24
 namespace f4m_142af4db0 {
@@ -142,14 +124,3 @@ void init_ms_RTTI()
     NiRTTI_ctor(&BSBound_ms_RTTI, "BSBound", &NiExtraData_ms_RTTI);
 }
 }   // namespace f4m_142af4db0
-
-// @f4 0x142bfe720
-// `dynamic atexit destructor for 'BSBound::TagS''
-namespace f4m_142bfe730 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char BSBound_TagS;
-void BSFixedString_dtor(void *object);
-
-void destroy_TagS() { BSFixedString_dtor(&BSBound_TagS); }
-}   // namespace f4m_142bfe730

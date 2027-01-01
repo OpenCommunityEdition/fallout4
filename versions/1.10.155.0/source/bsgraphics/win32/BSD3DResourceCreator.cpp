@@ -30,6 +30,8 @@ const unsigned int EVENT_FLAG_COUNT = 4096;
 const unsigned int CopyBufferSizeC = 0x400000;
 const unsigned char BUSY_UPGRADING_OR_DEGRADING = 2;
 }
+#undef BS_FILE
+#define BS_FILE "Win32\\BSD3DResourceCreator.cpp"
 
 SettingT<INISettingCollection> iMaxNumberOfCopiesPerFrame("iMaxNumberOfCopiesPerFrame:Display", 32);
 

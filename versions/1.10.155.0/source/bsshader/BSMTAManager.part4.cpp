@@ -294,69 +294,6 @@ uint64_t BSMTAManager_DeferRegisterBatchRendererPass(uint64_t arg1, uint64_t arg
 }
 }   // namespace f4m_142860b80
 
-// @f4 0x142860da0
-// BSMTAManager::ExecuteDeferredTasks   bsmtamanager.cpp:429
-namespace f4m_142860db0 {
-extern "C" uint32_t _tls_index;
-// The allocation context of the current thread.  src: reasoned
-extern __declspec(thread) int32_t etMemContextS;
-
-// Sets the thread's allocation context until it is restored.  src: reasoned
-struct MemoryContextScope {
-    MemoryContextScope(int32_t context) : saved(etMemContextS) { etMemContextS = context; }
-    void Restore() { etMemContextS = saved; }
-
-    int32_t saved;
-};
-
-
-class BSRenderPass;
-class BSBatchRenderer {
-public:
-    class GeometryGroup;
-    enum GEOMETRY_GROUP_ENUM { GG_DUMMY };
-    void RegisterPass(BSRenderPass* pass);
-    void RegisterGeometryGroupPass(BSRenderPass* pass, GEOMETRY_GROUP_ENUM group, GeometryGroup* geom, bool flag);
-    char pad[0x159];
-    bool deferredFlag;
-};
-struct PassEntry_x { BSBatchRenderer* renderer; BSRenderPass* pass; };
-struct GroupEntry_x { BSBatchRenderer* renderer; BSRenderPass* pass; BSBatchRenderer::GeometryGroup* geom; BSBatchRenderer::GEOMETRY_GROUP_ENUM group; bool flag; };
-struct PassArray_x { PassEntry_x* data; };
-struct GroupArray_x { char pad[0x18]; GroupEntry_x* data; };
-struct Lists_x { PassEntry_x* passes; char pad[0x10]; GroupEntry_x* groups; };
-struct Slot_x {
-    BSBatchRenderer* batch;
-    char pad[0x20 - 8];
-    Lists_x* lists;
-    unsigned int passStart;
-    unsigned int passCount;
-    unsigned int groupStart;
-    unsigned int groupCount;
-};
-
-extern Slot_x* BSMTAManager_RegisterObjectTasksA;
-extern unsigned int DAT_146723a78;
-
-void BSMTAManager_ExecuteDeferredTasks()
-{
-    MemoryContextScope scope(0x1e);
-    for (unsigned int i = 0; i < DAT_146723a78; ++i) {
-        Slot_x* s = &BSMTAManager_RegisterObjectTasksA[i];
-        for (unsigned int j = 0; j < s->passCount; ++j) {
-            PassEntry_x* e = &s->lists->passes[s->passStart + j];
-            e->renderer->RegisterPass(e->pass);
-        }
-        for (unsigned int j = 0; j < s->groupCount; ++j) {
-            GroupEntry_x* e = &s->lists->groups[s->groupStart + j];
-            e->renderer->RegisterGeometryGroupPass(e->pass, e->group, e->geom, e->flag);
-        }
-        s->batch->deferredFlag = false;
-    }
-    scope.Restore();
-}
-}   // namespace f4m_142860db0
-
 // @f4 0x142860eb0
 // BSMTAManager::Reset   bsmtamanager.cpp:478
 namespace f4m_142860ec0 {
@@ -420,60 +357,6 @@ void BSMTAManager_JobFunc(Object_142860fa0* object)
     SetEvent(object->done);
 }
 }   // namespace f4m_142860fa0
-
-// @f4 0x142860ff0
-// BSMTAManager::SubmitJobs   bsmtamanager.cpp:622
-namespace f4m_142861000 {
-struct Job_142861000 {
-    char data[0x38];
-};
-extern void* BSMTAManager_pJobList;
-extern Job_142861000 BSMTAManager_JobDataA[3];
-void BSMTAManager_JobFunc(void* job);
-void BSJobs_JobList_AddJob(void* pool, void (*run)(void* job), Job_142861000* job, void* extra);
-void BSJobs_JobList_Submit(void* pool, void* a, void* b);
-
-// Queues the three jobs at 0x146723aa0 on the pool at 0x146723a48, then runs it (BSJobs_JobList_Submit).
-void BSMTAManager_SubmitJobs()
-{
-    Job_142861000* job = BSMTAManager_JobDataA;
-    for (size_t n = 3; n; --n) {
-        BSJobs_JobList_AddJob(BSMTAManager_pJobList, BSMTAManager_JobFunc, job, 0);
-        ++job;
-    }
-    BSJobs_JobList_Submit(BSMTAManager_pJobList, 0, 0);
-}
-}   // namespace f4m_142861000
-
-// @f4 0x142861060
-// BSMTAManager::WaitForJobs   bsmtamanager.cpp:635
-namespace f4m_142861070 {
-extern "C" bool BSGraphics_Renderer_TryUnlockForDebugGeometry(char* self);
-extern "C" void BSGraphics_Renderer_LockForDebugGeometry(char* self);
-extern "C" void BSJobs_JobList_Wait(void* handle);
-extern "C" void* imp_WaitForSingleObjectEx;
-extern "C" void* DAT_146723ad0;
-extern "C" void* BSMTAManager_pJobList;
-
-extern "C" char BSGraphics_gRenderer;
-
-extern "C" void BSMTAManager_WaitForJobs()
-{
-    bool flag = BSGraphics_Renderer_TryUnlockForDebugGeometry(&BSGraphics_gRenderer);
-    uint8_t* rbx = reinterpret_cast<uint8_t*>(&DAT_146723ad0);
-    uint64_t count = 3;
-    do {
-        void* handle = *reinterpret_cast<void**>(rbx);
-        reinterpret_cast<uint32_t(__stdcall*)(void*, uint32_t, uint32_t)>(imp_WaitForSingleObjectEx)(handle, 0xFFFFFFFFU, 0);
-        rbx += 0x38;
-        --count;
-    } while (count != 0);
-    BSJobs_JobList_Wait(BSMTAManager_pJobList);
-    if (flag) {
-        BSGraphics_Renderer_LockForDebugGeometry(&BSGraphics_gRenderer);
-    }
-}
-}   // namespace f4m_142861070
 
 // @f4 0x1428610e0
 // BSTArray<BSMTAManager::RegisterBatchRendererPassTask,BSTArrayHeapAllocator>::Add<BSBatchRenderer *,BSRenderPass *>   bstarray.inl:641
@@ -743,42 +626,6 @@ uint32_t Find_2(Array_1428614a0* array, Object_1428614a0** target)
 }
 }   // namespace f4m_1428614a0
 
-// @f4 0x142861580
-// BSMTAManager::JobData::JobData   bsmtamanager.cpp:242
-namespace f4m_142861590 {
-// BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_ctor(void* array);
-// BSTArrayHeapAllocator::BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_ctor(void* allocator);
-
-// An array on the heap.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-struct BSTArray {
-    BSTArray() { BSTArrayHeapAllocator_ctor(&allocator); BSTArrayBase_ctor(&base); }
-
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-extern "C" __declspec(dllimport) void* __stdcall CreateEventA(void* attributes, int manualReset, int initialState, const char* name);
-
-namespace BSMTAManager {
-// The jobs of one render thread.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-class JobData {
-public:
-    JobData();
-
-    BSTArray jobs;
-    BSTArray done;
-    void* event;
-};
-
-// src: modding community (Buffout 4 PDB)
-JobData::JobData() : event(CreateEventA(0, 0, 0, 0))
-{
-}
-}
-}   // namespace f4m_142861590
-
 // @f4 0x142861730
 // BSMTAManager::JobData::~JobData
 namespace f4m_142861740 {
@@ -894,32 +741,6 @@ void TaskContext::BSMTAManager_RegisterObjectTask_Execute()
 }
 }   // namespace f4m_142861af0
 
-// @f4 0x142861b90
-// BSMTAManager::JobData::Kill   bsmtamanager.cpp:255
-namespace f4m_142861ba0 {
-struct HeapArray_142861ba0 : BSTArrayHeapAllocator, BSTArrayBase { void Clear() { if (data) { Deallocate(); size = 0; } } };
-struct ArrayPair_142861ba0 { HeapArray_142861ba0 first; HeapArray_142861ba0 second; void Clear(); };
-void ArrayPair_142861ba0::Clear() { first.Clear(); second.Clear(); }
-}   // namespace f4m_142861ba0
-
-// @f4 0x142b4cb00
-// BSMTAManager::`dynamic initializer for 'CalculateBoneMatricesTasksA''   bsmtamanager.cpp:301
-namespace f4m_142b4cb10 {
-extern unsigned char BSMTAManager_CalculateBoneMatricesTasksA[];
-extern unsigned char DAT_146723a90[];
-void BSTArrayBase_ctor(void*);
-void BSTArrayHeapAllocator_ctor(void*);
-void atexit_f(void (*)());
-void BSMTAManager_destroy_CalculateBoneMatricesTasksA();
-
-void BSMTAManager_init_CalculateBoneMatricesTasksA()
-{
-    BSTArrayHeapAllocator_ctor(BSMTAManager_CalculateBoneMatricesTasksA);
-    BSTArrayBase_ctor(DAT_146723a90);
-    atexit_f(BSMTAManager_destroy_CalculateBoneMatricesTasksA);
-}
-}   // namespace f4m_142b4cb10
-
 // @f4 0x142b4cb30
 // BSMTAManager::`dynamic initializer for 'Data''   bsmtamanager.cpp:305
 namespace f4m_142b4cb40 {
@@ -978,70 +799,6 @@ void dynamic_initializer_for_JobDataA() {
 }
 }   // namespace f4m_142b4cba0
 
-// @f4 0x142b4cc00
-// BSMTAManager::`dynamic initializer for 'JobListNameC''   bsmtamanager.cpp:20
-namespace f4m_142b4cc10 {
-class BSFixedString;
-
-extern BSFixedString JobListNameC_f;
-extern BSFixedString* BSFixedString_ctor(BSFixedString* string, const char* text);
-extern int atexit_f(void (*callback)());
-extern void BSMTAManager_destroy_JobListNameC();
-
-// src: The initializer's string literal supplies the name.
-void InitializeMTAFixedString()
-{
-    BSFixedString_ctor(&JobListNameC_f, "MTA");
-    atexit_f(BSMTAManager_destroy_JobListNameC);
-}
-}   // namespace f4m_142b4cc10
-
-// @f4 0x142b4cc30
-// BSMTAManager::`dynamic initializer for 'RegisterObjectTasksA''   bsmtamanager.cpp:300
-namespace f4m_142b4cc40 {
-extern unsigned char BSMTAManager_RegisterObjectTasksA[];
-extern unsigned char DAT_146723a78[];
-void BSTArrayBase_ctor(void*);
-void BSTArrayHeapAllocator_ctor(void*);
-void atexit_f(void (*)());
-void BSMTAManager_destroy_RegisterObjectTasksA();
-
-void BSMTAManager_init_RegisterObjectTasksA()
-{
-    BSTArrayHeapAllocator_ctor(BSMTAManager_RegisterObjectTasksA);
-    BSTArrayBase_ctor(DAT_146723a78);
-    atexit_f(BSMTAManager_destroy_RegisterObjectTasksA);
-}
-}   // namespace f4m_142b4cc40
-
-// @f4 0x142c09e00
-// BSMTAManager::`dynamic atexit destructor for 'CalculateBoneMatricesTasksA''
-namespace f4m_142c09e10 {
-// A global array: the heap block, then the count.  src: modding community (BSTArray layout)
-struct GlobalArray {
-    BSTArrayHeapAllocator heap;
-    BSTArrayBase base;
-};
-
-extern GlobalArray BSMTAManager_CalculateBoneMatricesTasksA;
-void BSTArray_DestructItems(GlobalArray* array, uint32_t first, uint32_t count);
-// The array halves' destructors.  src: BSTArray.h note
-void BSTArrayBase_dtor(BSTArrayBase* base);
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// Exit: destroys the elements, frees the block and tears the array down.
-void BSMTAManager_destroy_CalculateBoneMatricesTasksA()
-{
-    if (BSMTAManager_CalculateBoneMatricesTasksA.heap.data) {
-        BSTArray_DestructItems(&BSMTAManager_CalculateBoneMatricesTasksA, 0, BSMTAManager_CalculateBoneMatricesTasksA.base.size);
-        BSMTAManager_CalculateBoneMatricesTasksA.heap.Deallocate();
-        BSMTAManager_CalculateBoneMatricesTasksA.base.size = 0;
-    }
-    BSTArrayBase_dtor(&BSMTAManager_CalculateBoneMatricesTasksA.base);
-    BSTArrayHeapAllocator_dtor(&BSMTAManager_CalculateBoneMatricesTasksA.heap);
-}
-}   // namespace f4m_142c09e10
-
 // @f4 0x142c09e60
 // BSMTAManager::`dynamic atexit destructor for 'Data''
 namespace f4m_142c09e70 {
@@ -1078,42 +835,3 @@ void BSMTAManager_destroy_Data()
     BSTArrayHeapAllocator_dtor(&BSMTAManager_Data);
 }
 }   // namespace f4m_142c09e70
-
-// @f4 0x142c09fc0
-// BSMTAManager::`dynamic atexit destructor for 'JobListNameC''
-namespace f4m_142c09fd0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char JobListNameC_f;
-void BSFixedString_dtor(void *object);
-
-void BSMTAManager_destroy_JobListNameC() { BSFixedString_dtor(&JobListNameC_f); }
-}   // namespace f4m_142c09fd0
-
-// @f4 0x142c09fd0
-// BSMTAManager::`dynamic atexit destructor for 'RegisterObjectTasksA''
-namespace f4m_142c09fe0 {
-// A global array: the heap block, then the count.  src: modding community (BSTArray layout)
-struct GlobalArray {
-    BSTArrayHeapAllocator heap;
-    BSTArrayBase base;
-};
-
-extern GlobalArray BSMTAManager_RegisterObjectTasksA;
-void BSTArray_DestructItems_4(GlobalArray* array, uint32_t first, uint32_t count);
-// The array halves' destructors.  src: BSTArray.h note
-void BSTArrayBase_dtor(BSTArrayBase* base);
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// Exit: destroys the elements, frees the block and tears the array down.
-void BSMTAManager_destroy_RegisterObjectTasksA()
-{
-    if (BSMTAManager_RegisterObjectTasksA.heap.data) {
-        BSTArray_DestructItems_4(&BSMTAManager_RegisterObjectTasksA, 0, BSMTAManager_RegisterObjectTasksA.base.size);
-        BSMTAManager_RegisterObjectTasksA.heap.Deallocate();
-        BSMTAManager_RegisterObjectTasksA.base.size = 0;
-    }
-    BSTArrayBase_dtor(&BSMTAManager_RegisterObjectTasksA.base);
-    BSTArrayHeapAllocator_dtor(&BSMTAManager_RegisterObjectTasksA.heap);
-}
-}   // namespace f4m_142c09fe0

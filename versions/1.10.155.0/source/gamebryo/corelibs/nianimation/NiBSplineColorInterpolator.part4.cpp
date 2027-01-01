@@ -5,56 +5,6 @@
 #include "NiRefObject.h"
 #include <float.h>
 
-// @f4 0x141c36800
-// NiBSplineColorInterpolator::SetPoseValue   nibsplinecolorinterpolator.cpp:108
-namespace f4m_141c36810 {
-// Reference-counted object: the count at +0x08, DeleteThis in vtable slot 1.
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    long refCount;
-};
-
-// Four 32-bit values copied as a block.
-struct Rect141c36810 {
-    float left;
-    float right;
-    float top;
-    float bottom;
-};
-
-// Stand-in: a cached object at +0x20, a rectangle at +0x30 and an index at +0x40.
-struct Stand141c36810 {
-    void* unk00;
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    NiRefObject* object;
-    void* unk28;
-    Rect141c36810 rect;
-    uint32_t index;
-
-    void NiBSplineColorInterpolator_SetPoseValue(const Rect141c36810& value);
-};
-
-void Stand141c36810::NiBSplineColorInterpolator_SetPoseValue(const Rect141c36810& value)
-{
-    rect.left = value.left;
-    rect.right = value.right;
-    rect.top = value.top;
-    rect.bottom = value.bottom;
-    NiRefObject* current = object;
-    if (current) {
-        index = 0xFFFF;
-        object = 0;
-        if (_InterlockedDecrement(&current->refCount) == 0)
-            current->DeleteThis();
-    }
-}
-}   // namespace f4m_141c36810
-
 // @f4 0x141c36860
 // NiBSplineColorInterpolator::GetDimension   nibsplinecolorinterpolator.cpp:91
 namespace f4m_141c36870 {

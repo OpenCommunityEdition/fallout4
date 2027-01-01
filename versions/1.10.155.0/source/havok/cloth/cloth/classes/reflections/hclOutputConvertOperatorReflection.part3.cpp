@@ -61,21 +61,6 @@ hclOutputConvertOperator::hclOutputConvertOperator()
 }
 }   // namespace f4m_141dff2f0
 
-// @f4 0x142b0d660
-// `dynamic initializer for 'hclOutputConvertOperatorClass''   hcloutputconvertoperatorreflection.cpp:62
-namespace f4m_142b0d670 {
-extern unsigned char hclOutputConvertOperatorClass_Members[];
-extern unsigned char hclOperatorClass[];
-extern unsigned char hclOutputConvertOperatorClass_f[];
-
-void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, int);
-
-void init_hclOutputConvertOperatorClass()
-{
-    hkClass_ctor(hclOutputConvertOperatorClass_f, "hclOutputConvertOperator", hclOperatorClass, 88, 0, 0, 0, 0, hclOutputConvertOperatorClass_Members, 3, 0, 0, 0, 0);
-}
-}   // namespace f4m_142b0d670
-
 // @f4 0x142b0d6d0
 // `dynamic initializer for 'hclOutputConvertOperatorTypeInfo''   hcloutputconvertoperatorreflection.cpp:104
 namespace f4m_142b0d6e0 {

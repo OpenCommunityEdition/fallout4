@@ -1,13 +1,5 @@
 {
-"2": {
-"?ConvertVertices_Buffered@Render@Scaleform@f4m_14233eb00@@YAXAEBUVertexFormat@123@PEAX01IPEAPEAX@Z": "?ConvertVertices_Buffered@Render@Scaleform@@YAXAEBUVertexFormat@12@PEAX01IPEAPEAX@Z",
-"?CopyVertexElements@Render@Scaleform@f4m_14233eb00@@YAXPEAE_K0111@Z": "?CopyVertexElements@Render@Scaleform@@YAXPEAE_K0111@Z",
-"?VertexConvertTable@Render@Scaleform@f4m_14233eb00@@3PAPEAUConvertTarget@123@A": "VertexConvertTable",
-"?VertexTypeSizes@Render@Scaleform@f4m_14233eb00@@3PAIA": "VertexTypeSizes",
-"__ImageBase": "_sub_140000000"
-},
 "3": {
-"?ConvertVertexData_XY16i_XY32f@Render@Scaleform@f4m_14233e5d0@@YAXPEBUVertexElement@123@0PEAEII1IIIPEBX@Z": "?ConvertVertexData_XY16i_XY32f@Render@Scaleform@@YAXPEBUVertexElement@12@0PEAEII1IIIPEBX@Z",
 "?ConvertVertexU16x2ToU16x3@f4m_14233e650@@YAXPEBX0PEBEIIPEAEIII@Z": "?ConvertVertexData_XY16i_XYZ16i@Render@Scaleform@@YAXPEBUVertexElement@12@0PEAEII1IIIPEBX@Z",
 "?ConvertVertices@Render@Scaleform@f4m_14233e950@@YAXAEBUVertexFormat@123@PEAX01IPEAPEAX@Z": "?ConvertVertices@Render@Scaleform@@YAXAEBUVertexFormat@12@PEAX01IPEAPEAX@Z",
 "?CopyVertexElements@Render@Scaleform@f4m_14233e950@@YAXPEAE_K0111@Z": "?CopyVertexElements@Render@Scaleform@@YAXPEAE_K0111@Z",

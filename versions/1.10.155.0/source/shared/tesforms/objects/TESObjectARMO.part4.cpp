@@ -2609,19 +2609,6 @@ void* init_MaxKeyValue_4(void) {
 }
 }   // namespace f4m_1429c5190
 
-// @f4 0x1429c5190
-// `anonymous namespace'::`dynamic initializer for 'ARMOregister''   tesobjectarmo.cpp:75
-namespace f4m_1429c51a0 {
-extern unsigned char DAT_1458e3934[];
-void RegisterComponentAccessFunction_ctor(void*, unsigned char, void (*)());
-void GetComponentsARMO_f();
-
-void init_ARMOregister()
-{
-    RegisterComponentAccessFunction_ctor(DAT_1458e3934, 0x1d, GetComponentsARMO_f);
-}
-}   // namespace f4m_1429c51a0
-
 // @f4 0x1429c5500
 // `anonymous namespace'::`dynamic initializer for 'sArmorFactory''   tesobjectarmo.cpp:73
 namespace f4m_1429c5510 {

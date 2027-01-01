@@ -4,13 +4,15 @@
 #include "havok/common/base/object/hkreferencedobject.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 
-hclSimClothSetupObject::PerInstanceCollidable::PerInstanceCollidable(hkFinishLoadedObjectFlag aFinishLoadedObjectFlag) :
-                                                                     m_collidingParticles(aFinishLoadedObjectFlag),
-                                                                     m_drivingBoneName(aFinishLoadedObjectFlag) {}
+hclSimClothSetupObject::PerInstanceCollidable::PerInstanceCollidable(hkFinishLoadedObjectFlag flag) :
+    m_collidingParticles(flag),
+    m_drivingBoneName(flag) {
+}
 
-hclSimClothSetupObject::TransferMotionSetupData::TransferMotionSetupData(hkFinishLoadedObjectFlag aFinishLoadedObjectFlag) :
-                                                                         m_transferMotionTransformSetSetup(aFinishLoadedObjectFlag),
-                                                                         m_transferMotionTransformName(aFinishLoadedObjectFlag) {}
+hclSimClothSetupObject::TransferMotionSetupData::TransferMotionSetupData(hkFinishLoadedObjectFlag flag) :
+    m_transferMotionTransformSetSetup(flag),
+    m_transferMotionTransformName(flag) {
+}
 
 void hclSimClothSetupObject::addConstraintSetSetupObject(const hclConstraintSetSetupObject *apHclConstraintSetSetupObject) {
     apHclConstraintSetSetupObject->addReference();

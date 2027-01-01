@@ -21,6 +21,7 @@ class __declspec(dllexport) hkRefCountedProperties;
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/types/properties/hkrefcountedproperties.h"
 #include "havok/source/physics/physics/collide/shape/hknpshape.h"
+#include "havok/source/physics/physics/collide/shape/hknpshapekeyiterator.h"
 #include "havok/source/physics/physics/collide/shape/hknpshapetype.h"
 
 __m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
@@ -29,5 +30,7 @@ template hknpShape::SdfContactPoint * hkAllocateStack<hknpShape::SdfContactPoint
 template void hkDeallocateStack<hknpShape::SdfContactPoint>(hknpShape::SdfContactPoint *, int);
 template void hkSimdFloat32::store<1>(float *) const;
 template hkBool hkEnum<hknpCollisionDispatchType::Enum, unsigned char>::operator==(hknpCollisionDispatchType::Enum) const;
+template unsigned int const & hknpShapeKeyIterator<256>::getShapeKey() const;
+template bool hknpShapeKeyIterator<256>::isValid() const;
 template hknpShape::SdfContactPoint * hkBlockStream<hknpShape::SdfContactPoint>::Writer::reserve(int);
 template void hkVector4UtilImpl<float>::transformPoints(hkTransformf const &, hkVector4f const *, int, hkVector4f *);

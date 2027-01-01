@@ -42,6 +42,18 @@ void NiStepBoolKey::RegisterSupportedFunctions(NiAnimationKey::KeyContent eConte
     SetInsertFunction(eContent, eType, Insert);
 }
 
+void NiStepBoolKey::Interpolate(float fTime, const NiAnimationKey *pKey0, const NiAnimationKey *pKey1, void *pResult) {
+    if (fTime < 1.0f)
+        *static_cast<unsigned char *>(pResult) = static_cast<const NiStepBoolKey *>(pKey0)->m_bBool;
+    else
+        *static_cast<unsigned char *>(pResult) = static_cast<const NiStepBoolKey *>(pKey1)->m_bBool;
+}
+
+void NiStepBoolKey::Copy(NiAnimationKey *pkNewKey, const NiAnimationKey *pkOrigKey) {
+    pkNewKey->SetTime(pkOrigKey->GetTime());
+    static_cast<NiStepBoolKey *>(pkNewKey)->m_bBool = static_cast<const NiStepBoolKey *>(pkOrigKey)->m_bBool;
+}
+
 void NiStepBoolKey::DeleteArray(NiAnimationKey *pkKeyArray) {
     if (pkKeyArray) {
         NiAnimationKey *rbx = &pkKeyArray[-1];

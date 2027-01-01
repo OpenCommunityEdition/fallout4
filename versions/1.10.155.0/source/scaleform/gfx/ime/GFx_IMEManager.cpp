@@ -6,6 +6,7 @@
 #include "scaleform/gfx/gfx_textfield.h"
 #include "scaleform/gfx/ime/gfx_imemanager.h"
 #include "scaleform/gfx/text/text_editorkit.h"
+#include "scaleform/kernel/sf_allocator.h"
 #include "scaleform/kernel/sf_hash.h"
 #include "scaleform/kernel/sf_refcount.h"
 #include "scaleform/kernel/sf_string.h"
@@ -77,6 +78,22 @@ void IMEManagerBase::HighlightText(unsigned __int64 aiValue, unsigned __int64 ai
         }
     }
 }
+
+}}  // namespace Scaleform::GFx
+
+void Scaleform::GFx::IMEManagerBase::ClearActiveMovie() {
+    if (pMovie) {
+        MovieASIMEManagerHash.mHash.RemoveAlt(*reinterpret_cast<Movie *const *>(&pMovie));
+        ASIMEManager *callback = pASIMEManager;
+        if (callback)
+            callback->ShutDown();
+        pTextField.Clear();
+        pMovie = 0;
+        OnShutdown();
+    }
+}
+
+namespace Scaleform { namespace GFx {
 
 bool IMEManagerBase::IsMovieActive(Movie *apMovie) const {
     return pMovie == apMovie;

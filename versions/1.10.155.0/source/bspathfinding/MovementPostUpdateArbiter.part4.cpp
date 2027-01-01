@@ -453,63 +453,6 @@ void* IBSTCreator<MovementArbiter>::AutoRegisterMovementArbiterCreator_scalar_de
 }
 }   // namespace f4m_142539f90
 
-// @f4 0x142b3c8b0
-// `dynamic initializer for 'IMovementDeltaStore::TypeString''   movementpostupdatearbiter.cpp:41
-namespace f4m_142b3c8c0 {
-class BSFixedString;
-
-extern BSFixedString IMovementDeltaStore_TypeString;
-extern BSFixedString* BSFixedString_ctor(BSFixedString* string, const char* text);
-extern int atexit_f(void (*callback)());
-extern void destroy_TypeString();
-
-// src: The initializer's string literal supplies the name.
-void InitializeIMovementDeltaStoreFixedString()
-{
-    BSFixedString_ctor(&IMovementDeltaStore_TypeString, "IMovementDeltaStore");
-    atexit_f(destroy_TypeString);
-}
-}   // namespace f4m_142b3c8c0
-
-// @f4 0x142b3c8e0
-// `dynamic initializer for 'IMovementQueryDeltas::TypeString''   movementpostupdatearbiter.cpp:38
-namespace f4m_142b3c8f0 {
-class BSFixedString;
-
-extern BSFixedString IMovementQueryDeltas_TypeString;
-extern void BSFixedString_ctor(BSFixedString* value, const char* text);
-extern void destroy_TypeString_2();
-extern int atexit_f(void (*cleanup)());
-
-void init_TypeString()
-{
-    BSFixedString_ctor(&IMovementQueryDeltas_TypeString, "IMovementQueryDeltas");
-    atexit_f(destroy_TypeString_2);
-}
-}   // namespace f4m_142b3c8f0
-
-// @f4 0x142c03240
-// `dynamic atexit destructor for 'IMovementDeltaStore::TypeString''
-namespace f4m_142c03250 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char IMovementDeltaStore_TypeString;
-void BSFixedString_dtor(void *object);
-
-void destroy_TypeString() { BSFixedString_dtor(&IMovementDeltaStore_TypeString); }
-}   // namespace f4m_142c03250
-
-// @f4 0x142c03250
-// `dynamic atexit destructor for 'IMovementQueryDeltas::TypeString''
-namespace f4m_142c03260 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char IMovementQueryDeltas_TypeString;
-void BSFixedString_dtor(void *object);
-
-void destroy_TypeString_2() { BSFixedString_dtor(&IMovementQueryDeltas_TypeString); }
-}   // namespace f4m_142c03260
-
 // @f4 0x142c03260
 // `anonymous namespace'::`dynamic atexit destructor for 'autoRegisterMovementPostUpdateArbiter''
 namespace f4m_142c03270 {

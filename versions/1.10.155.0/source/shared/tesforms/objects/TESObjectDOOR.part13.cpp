@@ -3145,88 +3145,6 @@ void init_MaxKeyValue_8()
 }
 }   // namespace f4m_1429c5e40
 
-// @f4 0x1429c5e80
-// `anonymous namespace'::`dynamic initializer for 'DOORregister''   tesobjectdoor.cpp:146
-namespace f4m_1429c5e90 {
-extern unsigned char DAT_1458e3ac1[];
-void RegisterComponentAccessFunction_ctor(void*, unsigned char, void (*)());
-void GetComponentsDOOR_f();
-
-void init_DOORregister()
-{
-    RegisterComponentAccessFunction_ctor(DAT_1458e3ac1, 0x20, GetComponentsDOOR_f);
-}
-}   // namespace f4m_1429c5e90
-
-// @f4 0x1429c5eb0
-// `dynamic initializer for 'KeywordNoPackageLockUnlockDO_SC''   tesobjectdoor.cpp:106
-namespace f4m_1429c5ec0 {
-struct Setting;
-extern Setting KeywordNoPackageLockUnlockDO_SC_f;
-extern const char DAT_142c7dd30[];
-
-void BGSDefaultObject_ctor(Setting* setting, const char* name, uint8_t kind, const char* description);
-void destroy_KeywordNoPackageLockUnlockDO_SC();
-void atexit_f(void (*cleanup)());
-
-void init_KeywordNoPackageLockUnlockDO_SC()
-{
-    BGSDefaultObject_ctor(&KeywordNoPackageLockUnlockDO_SC_f, "KeywordNoPackageLockUnlock_DO", 4, DAT_142c7dd30);
-    atexit_f(destroy_KeywordNoPackageLockUnlockDO_SC);
-}
-}   // namespace f4m_1429c5ec0
-
-// @f4 0x1429c5ef0
-// `dynamic initializer for 'TransitionCellBoundObject''   tesobjectdoor.cpp:103
-namespace f4m_1429c5f00 {
-struct Setting_1429c5f00;
-struct Default_1429c5f00;
-
-extern Setting_1429c5f00 TransitionCellBoundObject_f;
-extern Default_1429c5f00 DAT_142c7dba0;
-
-void BGSDefaultObject_ctor(Setting_1429c5f00* object, const char* name, uint8_t formType, Default_1429c5f00* defaults);
-void destroy_TransitionCellBoundObject();                   // exit-time clean-up for this initialiser
-int  atexit_f(void (*function)()); // atexit
-
-// Start-up initialiser for the "TransitionCellBoundObject_DO" default object.
-void init_TransitionCellBoundObject()
-{
-    BGSDefaultObject_ctor(&TransitionCellBoundObject_f, "TransitionCellBoundObject_DO", 0x1B, &DAT_142c7dba0);
-    atexit_f(destroy_TransitionCellBoundObject);
-}
-}   // namespace f4m_1429c5f00
-
-// @f4 0x1429c5f30
-// `dynamic initializer for 'TransitionCellEnterEffect''   tesobjectdoor.cpp:104
-namespace f4m_1429c5f40 {
-extern unsigned char TransitionCellEnterEffect_f[];
-void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
-void atexit_f(void (*)());
-void destroy_TransitionCellEnterEffect();
-
-void init_TransitionCellEnterEffect()
-{
-    BGSDefaultObject_ctor(TransitionCellEnterEffect_f, "TransitionCellEnterEffect_DO", 0x5d, "This image space effect is played on entering an transition cell.");
-    atexit_f(destroy_TransitionCellEnterEffect);
-}
-}   // namespace f4m_1429c5f40
-
-// @f4 0x1429c5f70
-// `dynamic initializer for 'TransitionCellExitEffect''   tesobjectdoor.cpp:105
-namespace f4m_1429c5f80 {
-extern unsigned char TransitionCellExitEffect_f[];
-void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
-void atexit_f(void (*)());
-void destroy_TransitionCellExitEffect();
-
-void init_TransitionCellExitEffect()
-{
-    BGSDefaultObject_ctor(TransitionCellExitEffect_f, "TransitionCellExitEffect_DO", 0x5d, "This image space effect is played on exiting an transition cell.");
-    atexit_f(destroy_TransitionCellExitEffect);
-}
-}   // namespace f4m_1429c5f80
-
 // @f4 0x1429c62f0
 // `anonymous namespace'::`dynamic initializer for 'sDoorFactory''   tesobjectdoor.cpp:129
 namespace f4m_1429c6300 {
@@ -3263,50 +3181,6 @@ void destroy_MaxKeyValue_8()
 {
 }
 }   // namespace f4m_142b65220
-
-// @f4 0x142b65220
-// `dynamic atexit destructor for 'KeywordNoPackageLockUnlockDO_SC''
-namespace f4m_142b65230 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char KeywordNoPackageLockUnlockDO_SC_f;
-void BGSDefaultObject_dtor(void *object);
-
-void destroy_KeywordNoPackageLockUnlockDO_SC() { BGSDefaultObject_dtor(&KeywordNoPackageLockUnlockDO_SC_f); }
-}   // namespace f4m_142b65230
-
-// @f4 0x142b65230
-// `dynamic atexit destructor for 'TransitionCellBoundObject''
-namespace f4m_142b65240 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char TransitionCellBoundObject_f;
-void BGSDefaultObject_dtor(void *object);
-
-void destroy_TransitionCellBoundObject_2() { BGSDefaultObject_dtor(&TransitionCellBoundObject_f); }
-}   // namespace f4m_142b65240
-
-// @f4 0x142b65240
-// `dynamic atexit destructor for 'TransitionCellEnterEffect''
-namespace f4m_142b65250 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char TransitionCellEnterEffect_f;
-void BGSDefaultObject_dtor(void *object);
-
-void destroy_TransitionCellEnterEffect() { BGSDefaultObject_dtor(&TransitionCellEnterEffect_f); }
-}   // namespace f4m_142b65250
-
-// @f4 0x142b65250
-// `dynamic atexit destructor for 'TransitionCellExitEffect''
-namespace f4m_142b65260 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char TransitionCellExitEffect_f;
-void BGSDefaultObject_dtor(void *object);
-
-void destroy_TransitionCellExitEffect() { BGSDefaultObject_dtor(&TransitionCellExitEffect_f); }
-}   // namespace f4m_142b65260
 
 // @f4 0x142b65260
 // `DoorLockpick::`anonymous namespace'::QEventSource'::`2'::`dynamic atexit destructor for 'evtSource''

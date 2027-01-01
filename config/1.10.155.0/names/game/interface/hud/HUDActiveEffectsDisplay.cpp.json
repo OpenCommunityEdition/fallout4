@@ -1,6 +1,5 @@
 {
 "2": {
-"??0PlayerActiveEffectIcons@f4m_140a08da0@@QEAA@AEBU01@@Z": "??0PlayerActiveEffectIcons@@QEAA@AEBU0@@Z",
 "??1?$BSTArray@V?$unique_ptr@VBSGFxShaderFXTarget@f4m_140a08580@@U?$default_delete@VBSGFxShaderFXTarget@f4m_140a08580@@@std@@@std@@VBSTArrayHeapAllocator@@@f4m_140a08580@@QEAA@XZ": "??1?$BSTArray@V?$unique_ptr@VBSGFxShaderFXTarget@@U?$default_delete@VBSGFxShaderFXTarget@@@std@@@std@@VBSTArrayHeapAllocator@@@@QEAA@XZ",
 "??1BSFixedStringCS@f4m_140a08580@@QEAA@XZ": "??1BSFixedStringCS@@QEAA@XZ",
 "??1BSGFxShaderFXTarget@f4m_140a08580@@UEAA@XZ": "??1BSGFxShaderFXTarget@@UEAA@XZ",
@@ -9,7 +8,6 @@
 "??_7?$BSTEventSink@UPlayerActiveEffectIconsEvent@f4m_140a08580@@@f4m_140a08580@@6B@": "??_7?$BSTEventSink@UPlayerActiveEffectIconsEvent@@@@6B@",
 "??_7?$BSTValueEventSink@UPlayerActiveEffectIconsEvent@f4m_140a08580@@@f4m_140a08580@@6B@": "??_7?$BSTValueEventSink@UPlayerActiveEffectIconsEvent@@@@6B@",
 "?AddUninitialized@BSTArrayBase@@QEAAIAEAUIAllocatorFunctor@1@II@Z": "?AddUninitialized@BSTArrayBase@@QEAAIAEBUIAllocatorFunctor@1@II@Z",
-"?CopyEventData@?$BSTValueEventSink@UPlayerActiveEffectIconsEvent@f4m_140a08da0@@@f4m_140a08da0@@QEAA?AVBSTEventValueData@12@W4CopyEventDataAction@2@@Z": "?CopyEventData@?$BSTValueEventSink@UPlayerActiveEffectIconsEvent@@@@QEAA?AVBSTEventValueData@1@W4CopyEventDataAction@@@Z",
 "?DAT_145a60368@f4m_140a08580@@3PEAUGlobalPlayerActiveEffectIconsEventSource@1@EA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@V?$EventSource@UPlayerActiveEffectIconsEvent@@@BSTGlobalEvent@@U?$BSTSingletonSDMOpStaticBuffer@V?$EventSource@UPlayerActiveEffectIconsEvent@@@BSTGlobalEvent@@@@@@@@CAAEAPEAV?$EventSource@UPlayerActiveEffectIconsEvent@@@BSTGlobalEvent@@XZ@4PEAV34@EA",
 "?UnregisterSink@?$BSTEventSource@UPlayerActiveEffectIconsEvent@f4m_140a08580@@@f4m_140a08580@@QEAAXPEAV?$BSTEventSink@UPlayerActiveEffectIconsEvent@f4m_140a08580@@@2@@Z": "?UnregisterSink@?$BSTEventSource@UPlayerActiveEffectIconsEvent@@@@QEAAXPEAV?$BSTEventSink@UPlayerActiveEffectIconsEvent@@@@@Z"
 },
@@ -100,27 +98,6 @@
 "?destroy_HandleEntries@f4m_142a77e70@@YAXXZ": "`dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''",
 "?init_HandleEntries@f4m_142a77e70@@YAHXZ": "`dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''",
 "?init_HandleManagerLock@f4m_142a77ea0@@YAXXZ": "`dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleManagerLock''",
-"BSSpinLock_Lock": "?Lock@BSSpinLock@@QEAAXPEBD@Z",
-"BSTArrayBase_dtor": "??1BSTArrayBase@@IEAA@XZ",
-"BSTArrayHeapAllocator_Deallocate": "?Deallocate@BSTArrayHeapAllocator@@QEAAXXZ",
-"BSTArrayHeapAllocator_dtor": "??1BSTArrayHeapAllocator@@IEAA@XZ",
-"BSTArray_RemoveFast": "?RemoveFast@?$BSTArray@PEAV?$BSTEventSink@UPlayerActiveEffectIconsEvent@@@@VBSTArrayHeapAllocator@@@@QEAAXII@Z",
-"BSTEventSource_Notify": "?Notify@?$BSTEventSource@V?$BSTValueRequestEvent@UPlayerActiveEffectIconsEvent@@@@@@QEAAXAEBV?$BSTValueRequestEvent@UPlayerActiveEffectIconsEvent@@@@@Z",
-"BSTGlobalEvent_EventSource_ctor_2": "??0?$EventSource@V?$BSTValueRequestEvent@UPlayerActiveEffectIconsEvent@@@@@BSTGlobalEvent@@QEAA@PEAVKillSDMEventSource@1@@Z",
-"DAT_1438cc980": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"DAT_1458cd038": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VPathing@@U?$BSTSingletonSDMOpStaticBuffer@VPathing@@@@@@@@CAAEAPEAVPathing@@XZ@4PEAV3@EA",
-"DAT_1458cec18": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VBSTGlobalEvent@@U?$BSTSingletonSDMOpStaticBuffer@VBSTGlobalEvent@@@@@@@@CAAEAPEAVBSTGlobalEvent@@XZ@4PEAV3@EA",
-"DAT_145a60360": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@V?$EventSource@V?$BSTValueRequestEvent@UPlayerActiveEffectIconsEvent@@@@@BSTGlobalEvent@@U?$BSTSingletonSDMOpStaticBuffer@V?$EventSource@V?$BSTValueRequestEvent@UPlayerActiveEffectIconsEvent@@@@@BSTGlobalEvent@@@@@@@@CAAEAPEAV?$EventSource@V?$BSTValueRequestEvent@UPlayerActiveEffectIconsEvent@@@@@BSTGlobalEvent@@XZ@4PEAV34@EA",
-"DAT_145a60370": "?cBuffer@?1??QBuffer@?$BSTSingletonSDMOpStaticBuffer@V?$EventSource@V?$BSTValueRequestEvent@UPlayerActiveEffectIconsEvent@@@@@BSTGlobalEvent@@@@SAPEAXXZ@4PADA",
-"MemoryManager_Deallocate": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
-"MemoryManager_UpdateInitState": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"Scaleform_Memory_pGlobalHeap": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA"
-},
-"5": {
-"?AddUninitialized@BSTArrayBase@@QEAAIAEAUIAllocatorFunctor@1@II@Z": "?AddUninitialized@BSTArrayBase@@QEAAIAEBUIAllocatorFunctor@1@II@Z",
-"?BSTValueEventSink_BSTEventValueData_ctor@f4m_140a07fe0@@YAPEAUOptionalWithByte_20_28@1@PEAU21@PEBU21@@Z": "??0BSTEventValueData@?$BSTValueEventSink@UPlayerActiveEffectIconsEvent@@@@QEAA@AEBV01@@Z",
-"?Deallocate@MemoryManager@@QEAAXPEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
-"?PlayerActiveEffectIcons_ctor@f4m_140a07fe0@@YAXPEAUOptionalWithByte_20_28@1@PEBU21@@Z": "??0PlayerActiveEffectIcons@@QEAA@AEBU0@@Z",
 "BSSpinLock_Lock": "?Lock@BSSpinLock@@QEAAXPEBD@Z",
 "BSTArrayBase_dtor": "??1BSTArrayBase@@IEAA@XZ",
 "BSTArrayHeapAllocator_Deallocate": "?Deallocate@BSTArrayHeapAllocator@@QEAAXXZ",

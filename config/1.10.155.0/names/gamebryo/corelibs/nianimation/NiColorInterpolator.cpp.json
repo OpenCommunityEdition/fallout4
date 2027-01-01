@@ -1,13 +1,4 @@
 {
-"2": {
-"?Collapse@NiColorInterpolator@f4m_141c1f3b0@@UEAAXXZ": "?Collapse@NiColorInterpolator@@UEAAXXZ",
-"?GenInterp@NiColorKey@f4m_141c1f0f0@@SA?AVNiColorA@2@MPEAV12@W4KeyType@NiAnimationKey@2@IAEAIE@Z": "?GenInterp@NiColorKey@@SA?AVNiColorA@@MPEAV1@W4KeyType@NiAnimationKey@@IAEAIE@Z",
-"?IsEqual@f4m_141c1eea0@@YA_NPEAVNiColorInterpolator@1@0@Z": "?IsEqual@NiColorInterpolator@@UEAA_NPEAVNiObject@@@Z",
-"?NiInterpolator_INVALID_COLORA@f4m_141c1f0f0@@3VNiColorA@1@B": "?INVALID_COLORA@NiInterpolator@@2VNiColorA@@B",
-"?NiInterpolator_INVALID_COLORA@f4m_141c1f3b0@@3VNiColorA@1@B": "?INVALID_COLORA@NiInterpolator@@2VNiColorA@@B",
-"?NiKeyBasedInterpolator_IsEqual@f4m_141c1eea0@@YA_NPEAVNiColorInterpolator@1@0@Z": "?IsEqual@NiKeyBasedInterpolator@@UEAA_NPEAVNiObject@@@Z",
-"?Update@NiColorInterpolator@f4m_141c1f0f0@@UEAA_NMPEAVNiObjectNET@2@AEAVNiColorA@2@@Z": "?Update@NiColorInterpolator@@UEAA_NMPEAVNiObjectNET@@AEAVNiColorA@@@Z"
-},
 "3": {
 "??0NiKeyBasedInterpolator@f4m_141c1ebe0@@IEAA@XZ": "??0NiKeyBasedInterpolator@@IEAA@XZ",
 "??_7NiColorInterpolator@f4m_141c1ebe0@@6B@": "??_7NiColorInterpolator@@6B@",
@@ -15,9 +6,6 @@
 "?CreateClone@NiColorInterpolator@f4m_141c1ebe0@@UEAAPEAVNiObject@2@AEAVNiCloningProcess@2@@Z": "?CreateClone@NiColorInterpolator@@UEAAPEAVNiObject@@AEAVNiCloningProcess@@@Z",
 "?DAT_1438cc980@f4m_141c1ebe0@@3PADA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
 "?DAT_1438cce00@f4m_141c1ebe0@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?GetSequenceData@NiColorData@f4m_141c1f530@@QEAAXMMAEAV?$NiPointer@VNiColorData@f4m_141c1f530@@@2@@Z": "?GetSequenceData@NiColorData@@QEAAXMMAEAV?$NiPointer@VNiColorData@@@@@Z",
-"?GetSequenceInterpolator@NiColorInterpolator@f4m_141c1f530@@UEAAPEAVNiInterpolator@2@MM@Z": "?GetSequenceInterpolator@NiColorInterpolator@@UEAAPEAVNiInterpolator@@MM@Z",
-"?GetSequenceInterpolator@NiInterpolator@f4m_141c1f530@@UEAAPEAV12@MM@Z": "?GetSequenceInterpolator@NiInterpolator@@UEAAPEAV1@MM@Z",
 "?NiInterpolator_INVALID_COLORA@f4m_141c1ebe0@@3UNiColorA@1@B": "?INVALID_COLORA@NiInterpolator@@2VNiColorA@@B",
 "?UpdateInitState@MemoryManager@f4m_141c1ebe0@@KAXPEADPEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "?etMemContextS@f4m_141c1ebe0@@3W4MEM_CONTEXT@1@A": "?etMemContextS@@3W4MEM_CONTEXT@@A",

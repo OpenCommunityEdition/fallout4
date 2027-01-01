@@ -1,16 +1,28 @@
+#include <intrin.h>
 #include "bscore/bstarray.h"
+#include "bscore/bstarrayalg.h"
+#include "bscore/memorycontexttracker.h"
+#include "bscore/memorydefs.h"
 #include "bsmain/bspointerhandle.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/setting.h"
 #include "bssystem/bsfixedstring.h"
 #include "game/savegame/buffers/bgsloadformbuffer.h"
+#include "gamebryo/corelibs/nimain/nirefobject.h"
+#include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/ai/bgspackagedataobjectlist.h"
+#include "shared/ai/bgspackagedataobjectlist.local.h"
 #include "shared/ai/iaitarget.h"
+#include "shared/ai/iaiworldlocation.h"
 #include "shared/ai/ipackagedata.h"
 #include "shared/formcomponents/tesform.h"
+#include "shared/misc/handlemanager.h"
 #include "shared/misc/xgamesetting.h"
 #include "shared/tesforms/objects/tesobject.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
 
+#undef BS_FILE
+#define BS_FILE "..\\Shared\\AI\\BGSPackageDataObjectList.cpp"
 extern SettingT<GameSettingCollection> fAIDistanceRadiusMinLocation;
 
 ObjectListItem::ObjectListItem() : hRef(BSUntypedPointerHandle<21, 5>::hNull), pObject(0), iAmount(1), uiAcquireType(0xFFFFFFFF),
@@ -78,6 +90,8 @@ const BSFixedString &ObjectListItem::QType() const {
 void ObjectListItem::InitLoadGame(BGSLoadFormBuffer *) {
 }
 
+const BSFixedString kPackageDataObjectListTypeName("ObjectList");
+
 void BGSPackageDataObjectList::Copy(const IPackageData *apSource) {
     const BGSPackageDataObjectList *pPackageDataObjectList = dynamic_cast<const BGSPackageDataObjectList *>(apSource);
     if (pPackageDataObjectList) {
@@ -86,10 +100,28 @@ void BGSPackageDataObjectList::Copy(const IPackageData *apSource) {
     }
 }
 
+bool BGSPackageDataObjectList::IsRefAtLocation(AIWorldLocationContext &arContext, TESObjectREFR *apThatRef) const {
+    AutoMemContext tempMemContext(MC_AI_PROCESS, true, BS_FILE, 484);
+    if (Array.QSize())
+        return Array.GetFirst().IsRefAtLocation(arContext, apThatRef);
+    return false;
+}
+
 unsigned int BGSPackageDataObjectList::GetAcquireType() const {
     if (Array.QSize() == 0)
         return 0xFFFFFFFF;
     return Array[0].uiAcquireType;
+}
+
+bool ObjectListValidTargetFunctor::operator()(const ObjectListItem &arArrayElement, const TESObjectREFR &arRef) const {
+    NiPointer<TESObjectREFR> ref;
+    BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(arArrayElement.hRef, ref);
+    return ref == &arRef;
+}
+
+bool BGSPackageDataObjectList::IsValidTarget(AITargetContext &, const TESObjectREFR &apRef) const {
+    unsigned __int64 out;
+    return Find(Array, apRef, 0, *reinterpret_cast<const ObjectListValidTargetFunctor *>(&out)) != -1;
 }
 
 bool BGSPackageDataObjectList::GetHasFurtherTargets() const {

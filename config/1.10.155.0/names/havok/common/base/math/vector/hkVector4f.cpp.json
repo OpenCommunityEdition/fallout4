@@ -12,9 +12,6 @@
 "6": {
 "?g_vectorfConstants_f@@3QBT__m128@@B": "?g_vectorfConstants@@3QBT__m128@@B"
 },
-"7": {
-"?g_vectorfConstants_f@@3QBT__m128@@B": "?g_vectorfConstants@@3QBT__m128@@B"
-},
 "8": {
 "?DAT_143828570@f4m_141654640@@3T__m128@@B": "?g_vectorfConstants@@3QBT__m128@@B+0x120",
 "?_setTransformedPos@Vec4f_1416546c0@f4m_1416546c0@@QEAAXAEBUQsTransformf_1416546c0@2@AEBU12@@Z": "?_setTransformedPos@hkVector4f@@QEAAXAEBVhkQsTransformf@@AEBV1@@Z",

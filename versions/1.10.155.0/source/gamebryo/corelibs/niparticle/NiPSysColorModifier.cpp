@@ -2,18 +2,28 @@
 #include "bscore/memorydefs.h"
 #include "bscore/memorymanager.h"
 #include "gamebryo/corelibs/nianimation/nicolordata.h"
+#include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
 #include "gamebryo/corelibs/niparticle/nipsyscolormodifier.h"
 #include "gamebryo/corelibs/niparticle/nipsysmodifier.h"
 
+#undef BS_FILE
+#define BS_FILE "NiPSysColorModifier.cpp"
 extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 NiPSysColorModifier::NiPSysColorModifier() {
     m_spColorData = 0;
     m_fLoKeyTime = 0.0f;
     m_fHiKeyTime = 0.0f;
+}
+
+NiObject *NiPSysColorModifier::CreateClone(NiCloningProcess &kCloning) {
+    AutoMemContext tempMemContext(MC_GB_PARTICLES, true, BS_FILE, 99);
+    NiPSysColorModifier *pkObject = new NiPSysColorModifier;
+    CopyMembers(pkObject, kCloning);
+    return pkObject;
 }
 
 namespace CreateNS_NiPSysColorModifier {

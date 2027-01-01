@@ -6,26 +6,16 @@
 "?NiPoint3_ZERO@f4m_141c32860@@3UNiPoint3@1@B": "?ZERO@NiPoint3@@2V1@B"
 },
 "3": {
-"??0NiBlendInterpolator@f4m_141c322f0@@IEAA@XZ": "??0NiBlendInterpolator@@IEAA@XZ",
-"??_7NiBlendPoint3Interpolator@f4m_141c322f0@@6B@": "??_7NiBlendPoint3Interpolator@@6B@",
 "?Allocate@MemoryManager@f4m_141c32570@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
-"?CopyMembers@NiBlendInterpolator@f4m_141c322f0@@QEAAXPEAV12@AEAVNiCloningProcess@2@@Z": "?CopyMembers@NiBlendInterpolator@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z",
-"?CreateClone@NiBlendPoint3Interpolator@f4m_141c322f0@@UEAAPEAVNiObject@2@AEAVNiCloningProcess@2@@Z": "?CreateClone@NiBlendPoint3Interpolator@@UEAAPEAVNiObject@@AEAVNiCloningProcess@@@Z",
 "?CreateObject@NiBlendPoint3Interpolator@f4m_141c32570@@SAPEAVNiObject@2@XZ": "?CreateObject@NiBlendPoint3Interpolator@@SAPEAVNiObject@@XZ",
 "?DAT_142e1fd88@f4m_141c32570@@3EA": "??_7NiBlendPoint3Interpolator@@6B@",
 "?DAT_14384aa64@f4m_141c32570@@3MA": "?INVALID_POINT3@NiInterpolator@@2VNiPoint3@@B+0x4",
 "?DAT_14384aa68@f4m_141c32570@@3MA": "?INVALID_POINT3@NiInterpolator@@2VNiPoint3@@B+0x8",
-"?DAT_1438cc980@f4m_141c322f0@@3UHeap@1@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
 "?DAT_1438cc980@f4m_141c32570@@3EA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@f4m_141c322f0@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
 "?DAT_1438cce00@f4m_141c32570@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?MemoryManager_Allocate@Heap@f4m_141c322f0@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
-"?MemoryManager_UpdateInitState@Heap@f4m_141c322f0@@QEAAXPEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "?NiBlendInterpolator_ctor@f4m_141c32570@@YAEPEAE@Z": "??0NiBlendInterpolator@@IEAA@XZ",
-"?NiInterpolator_INVALID_POINT3@f4m_141c322f0@@3VNiPoint3@1@A": "?INVALID_POINT3@NiInterpolator@@2VNiPoint3@@B",
 "?NiInterpolator_INVALID_POINT3@f4m_141c32570@@3MA": "?INVALID_POINT3@NiInterpolator@@2VNiPoint3@@B",
 "?UpdateInitState@MemoryManager@f4m_141c32570@@KAXPEADPEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?etMemContextS@f4m_141c322f0@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A",
 "?etMemContextS@f4m_141c32570@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
 },
 "4": {

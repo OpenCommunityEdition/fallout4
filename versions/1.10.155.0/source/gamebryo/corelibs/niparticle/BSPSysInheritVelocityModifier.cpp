@@ -4,17 +4,36 @@
 #include "bscore/memorymanager.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/nicloningprocess.h"
+#include "gamebryo/corelibs/nimain/nicolor.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
+#include "gamebryo/corelibs/nimain/nitransform.h"
 #include "gamebryo/corelibs/niparticle/bspsysinheritvelocitymodifier.h"
+#include "gamebryo/corelibs/niparticle/nipsysdata.h"
 #include "gamebryo/corelibs/niparticle/nipsysmodifier.h"
 #include "gamebryo/corelibs/nisystem/nibinarystream.h"
+
+#undef BS_FILE
+#define BS_FILE "BSPSysInheritVelocityModifier.cpp"
 
 BSPSysInheritVelocityModifier::~BSPSysInheritVelocityModifier() {}
 
 void BSPSysInheritVelocityModifier::SetEmitter(NiAVObject *apEmitter) {
     pEmitter = apEmitter;
+}
+
+bool BSPSysInheritVelocityModifier::Update(float afTime, NiPSysData *, NiPoint3 *, NiPoint3 *, NiColorA *) {
+    if (pEmitter && fPreviousUpdateTime != afTime) {
+        if (fPreviousUpdateTime != FLT_MAX) {
+            NiPoint3 kMoved = pEmitter->GetWorldTranslate() - *reinterpret_cast<const NiPoint3A *>(&PreviousPosition);
+            float fInvScalar = 1.0f / (afTime - fPreviousUpdateTime);
+            CurrentVelocity = kMoved * fInvScalar;
+        }
+        PreviousPosition = pEmitter->GetWorldTranslate();
+        fPreviousUpdateTime = afTime;
+    }
+    return true;
 }
 
 void BSPSysInheritVelocityModifier::HandleReset() {
@@ -23,6 +42,16 @@ void BSPSysInheritVelocityModifier::HandleReset() {
     CurrentVelocity.y = NiPoint3::ZERO.y;
     float fValue = NiPoint3::ZERO.z;
     CurrentVelocity.z = fValue;
+}
+
+NiObject *BSPSysInheritVelocityModifier::CreateClone(NiCloningProcess &kCloning) {
+    AutoMemContext tempMemContext(MC_GB_PARTICLES, true, BS_FILE, 96);
+    BSPSysInheritVelocityModifier *pkObject = new BSPSysInheritVelocityModifier;
+    NiPSysModifier::CopyMembers(pkObject, kCloning);
+    pkObject->fChanceToInherit = fChanceToInherit;
+    pkObject->fVelocityMultiplier = fVelocityMultiplier;
+    pkObject->fVelocityVariation = fVelocityVariation;
+    return pkObject;
 }
 
 void BSPSysInheritVelocityModifier::CopyMembers(BSPSysInheritVelocityModifier *apDest, NiCloningProcess &arCloning) {

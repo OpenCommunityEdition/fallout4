@@ -261,62 +261,6 @@ void hkgpCgoInternal::reset()
 }
 }   // namespace f4m_1419ef9d0
 
-// @f4 0x1419f1590
-// hkgpCgoInternal::getBestEdge   hkgpcgointernals.cpp:506
-namespace f4m_1419f15a0 {
-extern float DAT_142cbf224;
-
-struct hkgpCgoInternal
-{
-    struct EdgeInfo
-    {
-        char unk00[0x20];
-        float m_error;
-    };
-    struct TreeNode
-    {
-        EdgeInfo* m_key;
-        int m_left;
-        int m_right;
-        int m_parent;
-        int m_pad;
-    };
-    struct SortedTree
-    {
-        TreeNode* m_nodes;
-        char pad[0xc];
-        int m_root;
-    };
-
-    char unk00[0x120];
-    SortedTree m_edgesTree;
-
-    // src: PC_PDB_2019 0x1419f15a0
-    EdgeInfo* getBestEdge();
-};
-
-// src: PC_PDB_2019 0x1419f15a0
-hkgpCgoInternal::EdgeInfo* hkgpCgoInternal::getBestEdge()
-{
-    SortedTree* tree = &m_edgesTree;
-    if (m_edgesTree.m_root != 0)
-    {
-        int node = tree->m_root;
-        while (node != 0)
-        {
-            int left = tree->m_nodes[node].m_left;
-            if (left == 0)
-                break;
-            node = left;
-        }
-        EdgeInfo* best = m_edgesTree.m_nodes[node].m_key;
-        if (DAT_142cbf224 > best->m_error)
-            return best;
-    }
-    return 0;
-}
-}   // namespace f4m_1419f15a0
-
 // @f4 0x1419f15f0
 // hkgpCgoInternal::getErrors   hkgpcgointernals.cpp:521
 namespace f4m_1419f1600 {
@@ -1002,71 +946,6 @@ void hkgpCgoInternal_invalidateEdgeInfo(Owner_1419f3bb0* owner, Object_1419f3bb0
     }
 }
 }   // namespace f4m_1419f3bb0
-
-// @f4 0x1419f3c70
-// hkgpCgoInternal::removeEdgeInfoFromInvalidQueue   hkgpcgointernals.cpp:1206
-namespace f4m_1419f3c80 {
-template <class T>
-inline void copyElements(T* dst, const T* src, int count)
-{
-    int n = count; while (n > 0) { *dst++ = *src++; --n; }
-}
-
-template <class T>
-struct hkArrayBase
-{
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    T& back() { return m_data[m_size - 1]; }
-
-    void removeAt(int i)
-    {
-        m_size--;
-        if (m_size != i)
-        {
-            copyElements(m_data + i, m_data + m_size, 1);
-        }
-    }
-};
-
-struct hkgpCgoInternal
-{
-    struct EdgeInfo
-    {
-        uint64_t m_edge[2];
-        float m_vertex[4];
-        float m_error;
-        int m_action;
-        int m_nodeIndex;
-        int m_invalidIndex;
-    };
-
-    uint8_t m_config[80];
-    void* m_cstMetric;
-    void* m_geometry;
-    uint8_t m_topology[144];
-    hkArrayBase<void*> m_vertices;
-    hkArrayBase<void*> m_triangles;
-    hkArrayBase<void*> m_edgesStorage;
-    uint8_t m_edgesTree[48];
-    hkArrayBase<EdgeInfo*> m_invalidEdges;
-
-    void removeEdgeInfoFromInvalidQueue(EdgeInfo* edgeInfo);
-};
-
-// src: PC_PDB_2019 0x1419f3c80
-void hkgpCgoInternal::removeEdgeInfoFromInvalidQueue(EdgeInfo* edgeInfo)
-{
-    if (edgeInfo->m_invalidIndex != -1)
-    {
-        m_invalidEdges.back()->m_invalidIndex = edgeInfo->m_invalidIndex;
-        m_invalidEdges.removeAt(edgeInfo->m_invalidIndex);
-        edgeInfo->m_invalidIndex = -1;
-    }
-}
-}   // namespace f4m_1419f3c80
 
 // @f4 0x1419f3cd0
 // hkgpCgoInternal::getRing   hkgpcgointernals.cpp:1217

@@ -7,6 +7,12 @@
 #include "havok/source/behavior/behavior/modifier/hkbmodifier.h"
 #include "havok/source/behavior/behavior/modifier/wrapper/hkbmodifierwrapper.h"
 #include "havok/source/behavior/behavior/node/hkbnode.h"
+#include "havok/source/behavior/behavior/variables/hkbvariablebindingset.h"
+
+hkbEventDrivenModifier::hkbEventDrivenModifier() : hkbModifierWrapper(HKB_NODE_TYPE_EVENT_DRIVEN_MODIFIER), m_activateEventId(-1),
+    m_deactivateEventId(-1), m_activeByDefault('\0'), m_isActive('\0') {
+    m_userData |= 1;
+}
 
 void hkbEventDrivenModifier::activate(const hkbContext &arHkbContext) {
     m_isActive = m_activeByDefault;

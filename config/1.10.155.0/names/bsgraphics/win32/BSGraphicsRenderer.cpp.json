@@ -234,18 +234,6 @@
 "?BSD3DResourceCreator_bCreateBypassHeap@@3EA": "?bCreateBypassHeap@BSD3DResourceCreator@@2_NA",
 "?DAT_1461e2f40@@3PEAV?$TLockingUserPool@$0CA@UResourceCacheAllocator@BSGraphics@@VBSNonReentrantSpinLock@@@BSSmallBlockAllocatorUtil@@EA": "?TriShapeCache@BSGraphics@@3V?$ResourceCache@VTriShape@BSGraphics@@@1@A+0x40"
 },
-"43": {
-"??0?$ObjQueueBase@V?$PtrMultiProdCons@I$03$0A@@BSTLocklessQueue@f4m_141d1c9d0@@I$01$0A@@BSTLocklessQueue@f4m_141d1c9d0@@AEAA@XZ": "??0?$ObjQueueBase@V?$PtrMultiProdCons@I$03$0A@@BSTLocklessQueue@@I$01$0A@@BSTLocklessQueue@@AEAA@XZ",
-"?Add@?$PtrMultiProdCons@I$03$0A@@BSTLocklessQueue@f4m_141d1c9d0@@QEAAXPEAI@Z": "?Add@?$PtrMultiProdCons@I$03$0A@@BSTLocklessQueue@@QEAAXPEAI@Z"
-},
-"44": {
-"??0?$ObjQueueBase@V?$PtrMultiProdCons@I$0BAA@$0A@@BSTLocklessQueue@f4m_141d1cba0@@I$0IA@$0A@@BSTLocklessQueue@f4m_141d1cba0@@AEAA@XZ": "??0?$ObjQueueBase@V?$PtrMultiProdCons@I$0BAA@$0A@@BSTLocklessQueue@@I$0IA@$0A@@BSTLocklessQueue@@AEAA@XZ",
-"?Add@?$PtrMultiProdCons@I$0BAA@$0A@@BSTLocklessQueue@f4m_141d1cba0@@QEAAXPEAI@Z": "?Add@?$PtrMultiProdCons@I$0BAA@$0A@@BSTLocklessQueue@@QEAAXPEAI@Z"
-},
-"45": {
-"??0?$ObjQueueBase@V?$PtrMultiProdCons@I$0CA@$0A@@BSTLocklessQueue@f4m_141d1cd70@@I$0BA@$0A@@BSTLocklessQueue@f4m_141d1cd70@@AEAA@XZ": "??0?$ObjQueueBase@V?$PtrMultiProdCons@I$0CA@$0A@@BSTLocklessQueue@@I$0BA@$0A@@BSTLocklessQueue@@AEAA@XZ",
-"?Add@?$PtrMultiProdCons@I$0CA@$0A@@BSTLocklessQueue@f4m_141d1cd70@@QEAAXPEAI@Z": "?Add@?$PtrMultiProdCons@I$0CA@$0A@@BSTLocklessQueue@@QEAAXPEAI@Z"
-},
 "50": {
 "?BSGraphics_CopyBitmapToClipboard@f4m_141d15ce0@@YAEPEAXH@Z": "?CopyBitmapToClipboard@?A0x68292f87@BSGraphics@@YA_NPEADI@Z",
 "?BSGraphics_DebugPrintLastComError@f4m_141d15ce0@@YAPEAXXZ": "?DebugPrintLastComError@?A0x68292f87@BSGraphics@@YAXXZ",

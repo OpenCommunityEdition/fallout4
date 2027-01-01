@@ -1,7 +1,0 @@
-{
-"2": {
-"?acquireReadAccess@hknpThreadSafetyCheck@f4m_141658300@@QEAAXXZ": "?acquireReadAccess@hknpThreadSafetyCheck@@QEAAXXZ",
-"?initializeFromWorld@hknpCollisionQueryContext@f4m_141658300@@QEAAXPEAVhknpWorld@2@@Z": "?initializeFromWorld@hknpCollisionQueryContext@@QEAAXPEAVhknpWorld@@@Z",
-"?releaseReadAccess@hknpThreadSafetyCheck@f4m_141658300@@QEAAXXZ": "?releaseReadAccess@hknpThreadSafetyCheck@@QEAAXXZ"
-}
-}

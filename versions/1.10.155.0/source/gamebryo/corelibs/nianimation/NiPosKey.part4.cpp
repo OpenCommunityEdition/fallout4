@@ -107,20 +107,6 @@ Vec3_141c2ebf0* NiPosKey_GenInterpDefault(Vec3_141c2ebf0* out, float t, const ch
 }
 }   // namespace f4m_141c2ebf0
 
-// @f4 0x142af1330
-// `dynamic initializer for 'NiPosKey::ms_fSampleDelta''   niposkey.cpp:25
-namespace f4m_142af1340 {
-extern int32_t NiPosKey_ms_iSampleSize;
-extern float DAT_142c48d60;
-extern float NiPosKey_ms_fSampleDelta;
-
-// Stores the constant at 0x142c48d60 divided by the count at 0x14384ab00.
-void init_ms_fSampleDelta()
-{
-    NiPosKey_ms_fSampleDelta = DAT_142c48d60 / static_cast<float>(NiPosKey_ms_iSampleSize);
-}
-}   // namespace f4m_142af1340
-
 // @f4 0x142af1350
 // `dynamic initializer for 'NiPosKey::ms_kDefault''   niposkey.cpp:26
 namespace f4m_142af1360 {

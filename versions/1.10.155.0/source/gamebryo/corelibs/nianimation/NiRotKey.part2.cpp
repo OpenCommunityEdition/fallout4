@@ -4,57 +4,6 @@
 #include <math.h>
 #include <cmath>
 
-// @f4 0x141c2de00
-// NiRotKey::Equal   nirotkey.cpp:153
-namespace f4m_141c2de10 {
-class NiAnimationKey
-{
-public:
-    float m_fTime;
-
-protected:
-    static bool Equal(NiAnimationKey const& key0, NiAnimationKey const& key1);
-};
-
-class NiQuaternion
-{
-public:
-    float m_fW;
-    float m_fX;
-    float m_fY;
-    float m_fZ;
-
-    bool operator==(const NiQuaternion& q) const
-    {
-        return m_fW == q.m_fW &&
-               m_fX == q.m_fX &&
-               m_fY == q.m_fY &&
-               m_fZ == q.m_fZ;
-    }
-};
-
-class NiRotKey : public NiAnimationKey
-{
-public:
-    NiQuaternion m_quat;
-
-protected:
-    // src: PC_PDB_2019 0x141c2de10
-    static bool Equal(NiAnimationKey const& key0, NiAnimationKey const& key1);
-};
-
-bool NiRotKey::Equal(NiAnimationKey const& key0, NiAnimationKey const& key1)
-{
-    if (!NiAnimationKey::Equal(key0, key1))
-        return false;
-
-    const NiRotKey& rotKey0 = (const NiRotKey&)key0;
-    const NiRotKey& rotKey1 = (const NiRotKey&)key1;
-
-    return rotKey0.m_quat == rotKey1.m_quat;
-}
-}   // namespace f4m_141c2de10
-
 // @f4 0x141c2de80
 // NiRotKey::FillDerivedVals   nirotkey.cpp:165
 namespace f4m_141c2de90 {

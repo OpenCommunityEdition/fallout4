@@ -1,27 +1,4 @@
 {
-"3": {
-"??0NiPSysModifier@f4m_141c6a660@@IEAA@XZ": "??0NiPSysModifier@@IEAA@XZ",
-"??0NiPSysModifier@f4m_141c6aa80@@IEAA@XZ": "??0NiPSysModifier@@IEAA@XZ",
-"??_7NiPSysBombModifier@f4m_141c6a660@@6B@": "??_7NiPSysBombModifier@@6B@",
-"??_7NiPSysBombModifier@f4m_141c6aa80@@6B@": "??_7NiPSysBombModifier@@6B@",
-"?Allocate@MemoryManager@f4m_141c6a660@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
-"?Allocate@MemoryManager@f4m_141c6aa80@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
-"?CopyMembers@NiPSysModifier@f4m_141c6a660@@QEAAXPEAV12@AEAVNiCloningProcess@2@@Z": "?CopyMembers@NiPSysModifier@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z",
-"?CreateClone@NiPSysBombModifier@f4m_141c6a660@@UEAAPEAVNiObject@2@AEAVNiCloningProcess@2@@Z": "?CreateClone@NiPSysBombModifier@@UEAAPEAVNiObject@@AEAVNiCloningProcess@@@Z",
-"?CreateObject@NiPSysBombModifier@f4m_141c6aa80@@SAPEAVNiObject@2@XZ": "?CreateObject@NiPSysBombModifier@@SAPEAVNiObject@@XZ",
-"?DAT_1438487a4@f4m_141c6a660@@3MB": "?UNIT_X@NiPoint3@@2V1@B+0x4",
-"?DAT_1438487a8@f4m_141c6a660@@3MB": "?UNIT_X@NiPoint3@@2V1@B+0x8",
-"?DAT_1438cc980@f4m_141c6a660@@3PADA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cc980@f4m_141c6aa80@@3PADA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@f4m_141c6a660@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?DAT_1438cce00@f4m_141c6aa80@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?NiPoint3_UNIT_X@f4m_141c6a660@@3MB": "?UNIT_X@NiPoint3@@2V1@B",
-"?NiPoint3_UNIT_X@f4m_141c6aa80@@3VNiPoint3@1@B": "?UNIT_X@NiPoint3@@2V1@B",
-"?UpdateInitState@MemoryManager@f4m_141c6a660@@KAXPEADPEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?UpdateInitState@MemoryManager@f4m_141c6aa80@@KAXPEADPEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?etMemContextS@f4m_141c6a660@@3W4MEM_CONTEXT@1@A": "?etMemContextS@@3W4MEM_CONTEXT@@A",
-"?etMemContextS@f4m_141c6aa80@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
-},
 "4": {
 "?DirectX_g_XMIdentityR3@f4m_141c6ac00@@3QBMB": "?g_XMIdentityR3@DirectX@@3UXMVECTORF32@1@B",
 "?DirectX_g_XMMask3@f4m_141c6ac00@@3T__m128@@B": "?g_XMMask3@DirectX@@3UXMVECTORI32@1@B",

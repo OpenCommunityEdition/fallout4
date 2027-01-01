@@ -1,7 +1,8 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hknpMultithreadedSimulation.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
-class __declspec(dllexport) hknpBuildConstraintJacobiansTask;
+class __declspec(dllexport) hknpInternalCollideSharedData;
 class __declspec(dllexport) hknpNarrowPhaseTask;
+class __declspec(dllexport) hknpBuildConstraintJacobiansTask;
 class __declspec(dllexport) hknpPrepare2ndRoundNarrowPhaseTask;
 class __declspec(dllexport) hknpPrepareConstraintsTask;
 class __declspec(dllexport) hknpPrepareNarrowPhaseTask;
@@ -12,7 +13,6 @@ class __declspec(dllexport) hknpSpaceSplitter;
 class __declspec(dllexport) hknpGridSpaceSplitter;
 class __declspec(dllexport) hknpSingleCellSpaceSplitter;
 class __declspec(dllexport) hknpBodyManager;
-class __declspec(dllexport) hknpWorld;
 namespace hkBlockStreamBase { class __declspec(dllexport) Stream; }
 
 #include "havok/common/base/container/array/hkarray.h"
@@ -33,7 +33,6 @@ namespace hkBlockStreamBase { class __declspec(dllexport) Stream; }
 #include "havok/physics/internal/dynamics/solver/scheduler/hknpsolverscheduler.h"
 #include "havok/physics/physics/collide/hknpcollideshareddata.h"
 #include "havok/physics/physics/dynamics/body/hknpbodymanager.h"
-#include "havok/physics/physics/dynamics/body/hknpbodyqualitylibrary.h"
 #include "havok/physics/physics/dynamics/simulation/hknpsimulationcontext.h"
 #include "havok/physics/physics/dynamics/simulation/multithreaded/hknpconstraintsetuptask.h"
 #include "havok/physics/physics/dynamics/simulation/multithreaded/hknpmultithreadedsimulation.h"
@@ -43,7 +42,6 @@ namespace hkBlockStreamBase { class __declspec(dllexport) Stream; }
 #include "havok/physics/physics/dynamics/simulation/multithreaded/hknpsolvertask.h"
 #include "havok/physics/physics/dynamics/simulation/spacesplitter/hknpspacesplitter.h"
 #include "havok/physics/physics/dynamics/solver/hknpsolverdata.h"
-#include "havok/physics/physics/dynamics/world/commands/hknpinternalcommands.h"
 #include "havok/physics/physics/dynamics/world/grid/hknpgrid.h"
 #include "havok/physics/physics/dynamics/world/hknpworld.h"
 #include "havok/source/common/base/container/array/hkarray.h"
@@ -58,16 +56,12 @@ namespace hkBlockStreamBase { class __declspec(dllexport) Stream; }
 #include "havok/source/common/base/types/hkhandle.h"
 #include "havok/source/common/base/types/hkrefptr.h"
 #include "havok/source/physics/internal/dynamics/solver/constraintatom/hknpconstraintatomsolversetup.h"
+#include "havok/source/physics/physics/collide/hknpcollideshareddata.h"
 #include "havok/source/physics/physics/collide/narrowphase/detector/hknpcollisioncache.h"
-#include "havok/source/physics/physics/collide/shape/tagcodec/hknpshapetagcodec.h"
 #include "havok/source/physics/physics/dynamics/body/hknpbody.h"
 #include "havok/source/physics/physics/dynamics/body/hknpbodymanager.h"
-#include "havok/source/physics/physics/dynamics/material/hknpmateriallibrary.h"
 #include "havok/source/physics/physics/dynamics/motion/hknpmotion.h"
-#include "havok/source/physics/physics/dynamics/motion/hknpmotionpropertieslibrary.h"
 #include "havok/source/physics/physics/dynamics/solver/hknpconstraintsolver.h"
-#include "havok/source/physics/physics/dynamics/solver/hknpsolvervelocity.h"
-#include "havok/source/physics/physics/dynamics/world/events/hknpeventdispatcher.h"
 #include "havok/source/physics/physics/dynamics/world/hknpworld.h"
 #include "havok/source/common/base/container/blockstream/hkblockstreambaseblock.h"
 
@@ -204,6 +198,7 @@ template int hkArrayBase<hknpNarrowPhaseTask::ThreadOutput>::getCapacity() const
 template int hkArrayBase<hknpNarrowPhaseTask::ExistingPairsSubTask>::getSize() const;
 template int hkArrayBase<hknpNarrowPhaseTask::NewPairSubTask>::getSize() const;
 template int hkArrayBase<hknpNarrowPhaseTask::ThreadOutput>::getSize() const;
+template struct Emit<unsigned int (hknpWorld::*)() const, &hknpWorld::getStepCount>;
 template hkHandle<unsigned short, 65535, hkTaskGraph::TaskIdDiscriminant> hkHandle<unsigned short, 65535, hkTaskGraph::TaskIdDiscriminant>::invalid();
 template bool hkHandle<unsigned short, 65535, hkTaskGraph::TaskIdDiscriminant>::isValid() const;
 template void hkArrayBase<hkBlockStreamBase::Range const *>::pushBackUnchecked(hkBlockStreamBase::Range const *const &);
@@ -223,4 +218,3 @@ template hkBool hkLocalArray<hkBlockStreamBase::Range const *>::wasReallocated()
 template hkBool hkLocalArray<hknpCsContactJacRange const *>::wasReallocated() const;
 
 template int hkArrayBase<hkBlockStreamBase::Block *>::getSize() const;
-template struct Emit<unsigned int (hknpWorld::*)() const, &hknpWorld::getStepCount>;

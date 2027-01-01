@@ -1,3 +1,7 @@
+#include "bscore/memorycontexttracker.h"
+#include "bscore/memorydefs.h"
+#include "bscore/memorymanager.h"
+#include "bssystem/bsfixedstring.h"
 #include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
@@ -6,9 +10,27 @@
 #include "gamebryo/corelibs/niparticle/nipsysspawnmodifier.h"
 #include "gamebryo/corelibs/nisystem/nibinarystream.h"
 
+#undef BS_FILE
+#define BS_FILE "NiPSysAgeDeathModifier.cpp"
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
+
+NiPSysAgeDeathModifier::NiPSysAgeDeathModifier(const char *pcName, bool bSpawnOnDeath,
+    NiPSysSpawnModifier *pkSpawnModifier) : NiPSysModifier(BSFixedString(pcName), 0) {
+    m_bSpawnOnDeath = bSpawnOnDeath;
+    m_pkSpawnModifier = pkSpawnModifier;
+}
+
 NiPSysAgeDeathModifier::NiPSysAgeDeathModifier() {
     m_bSpawnOnDeath = false;
     m_pkSpawnModifier = 0;
+}
+
+NiObject *NiPSysAgeDeathModifier::CreateClone(NiCloningProcess &kCloning) {
+    AutoMemContext memContext(MC_GB_PARTICLES, true, __FILE__, __LINE__);
+    NiPSysAgeDeathModifier *pPSysAgeDeathModifier = new NiPSysAgeDeathModifier;
+    NiPSysModifier::CopyMembers(pPSysAgeDeathModifier, kCloning);
+    pPSysAgeDeathModifier->m_bSpawnOnDeath = m_bSpawnOnDeath;
+    return pPSysAgeDeathModifier;
 }
 
 void NiPSysAgeDeathModifier::CopyMembers(NiPSysAgeDeathModifier *pkDest, NiCloningProcess &kCloning) {
@@ -24,6 +46,11 @@ NiObject *Create() {
 }
 
 }  // namespace CreateNS_NiPSysAgeDeathModifier
+
+NiObject *NiPSysAgeDeathModifier::CreateObject() {
+    AutoMemContext tempMemContext(MC_GB_PARTICLES, true, BS_FILE, 141);
+    return new NiPSysAgeDeathModifier;
+}
 
 void NiPSysAgeDeathModifier::LoadBinary(NiStream &kStream) {
     NiPSysModifier::LoadBinary(kStream);

@@ -1,8 +1,13 @@
+#include "bscore/memorymanager.h"
 #include "bsmain/bswarray.h"
+#include "bssystem/bsfixedstring.h"
 #include "gamebryo/corelibs/nimain/nicloningprocess.h"
+#include "gamebryo/corelibs/nimain/niextradata.h"
 #include "gamebryo/corelibs/nimain/niintegersextradata.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
+
+const BSFixedString BSWArray::TagS("BSW");
 
 BSWArray::BSWArray() {
     SetName(TagS);
@@ -40,6 +45,12 @@ void BSWArray::SaveBinary(NiStream &arStream) {
 
 bool BSWArray::IsEqual(NiObject *apObject) {
     return NiIntegersExtraData::IsEqual(apObject);
+}
+
+NiObject *BSWArray::CreateObject() {
+    BSWArray *pf = new BSWArray;
+    pf->SetName(BSFixedString::QEmptyString());
+    return pf;
 }
 
 namespace CreateNS_BSWArray {

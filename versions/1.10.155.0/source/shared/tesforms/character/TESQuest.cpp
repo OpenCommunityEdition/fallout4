@@ -1,3 +1,4 @@
+#include "bscore/bsassert.h"
 #include "bscore/bsautolock.h"
 #include "bscore/bscoretypes.h"
 #include "bscore/bsprecisiontimer.h"
@@ -28,6 +29,7 @@
 #include "gamebryo/corelibs/nimain/niflags.h"
 #include "havok/common/serialize/copier/hkdeepcopier.local.h"
 #include "shared/ai/tescondition.h"
+#include "shared/events/bgsstoryeventmanager.h"
 #include "shared/fileio/tesdatahandler.h"
 #include "shared/fileio/tesfile.h"
 #include "shared/formcomponents/tesform.h"
@@ -51,11 +53,11 @@
 #include "shared/tesforms/character/tesqueststage.h"
 #include "shared/tesforms/character/testopic.h"
 #include "shared/tesforms/character/testopicinfo.h"
+#include "shared/tesforms/gameplay/bgsdefaultobject.h"
 #include "shared/tesforms/gameplay/tesglobal.h"
 #include "shared/tesforms/world/bgslocation.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
 #ifdef BETAVERSION
-#include "bscore/bsassert.h"
 #include "bscore/bscoremessage.h"
 #include "bsmain/xinisetting.h"
 #endif
@@ -73,6 +75,11 @@ int BSsprintf(char *, unsigned __int64, const char *, ...);
 #ifdef BETAVERSION
 SettingT<INISettingCollection> bQuestSWFLog("bQuestSWFLog:Interface", false);
 #endif
+
+BGSDefaultObject HelloTopicSubtypeKeyword_DO("HelloTopicSubtypeKeyword_DO", 4,
+    "Keyword indicating infos should be extracted from the hello topic.");
+
+BGSDefaultObject IdleSubtypeKeyword_DO("IdleSubtypeKeyword_DO", 4, "Keyword indicating infos should be extracted from the idle topic.");
 
 namespace QuestStatus {
 
@@ -114,6 +121,12 @@ SettingT<INISettingCollection> bTrackAliasReservation_G("bTrackAliasReservation:
 
 SettingT<INISettingCollection> bShowEventHandlingOutput("bShowEventHandlingOutput:General", false);
 #endif
+
+namespace {
+
+BSReadWriteLock AliasAccessLock;
+
+}  // namespace
 
 const QUEST_DATA &QUEST_DATA::operator=(const QUEST_DATA_PERSIST &arThat) {
     usFlags = arThat.usFlags;
@@ -214,6 +227,12 @@ BSContainer::ForEachResult FindUnloadedDataForSpecialRefVisitor::operator()(cons
     }
     return BSContainer::Continue;
 }
+
+namespace {
+
+BSTArray<SharedConditionCache *, BSTArrayHeapAllocator> ConditionCacheA;
+
+}  // namespace
 
 void TESQuest::ClearAliasFromRef(const BGSRefAlias &arAlias, TESObjectREFR &arRef) {
     BGSScene *pscene = arRef.GetCurrentScene();
@@ -443,8 +462,24 @@ void TESQuest::SetEnabled(bool abEnabled) {
     if (abEnabled)
         data.usFlags |= 1;
     else
-        data.usFlags &= ~0x1;
+        data.usFlags &= ~1;
     AddChange(2);
+}
+
+void TESQuest::SetWantDormant(bool abVal) {
+    if (abVal != QWantDormant()) {
+        if (abVal) {
+            data.usFlags |= 0x4000;
+            BGSStoryTeller::QInstance().HandleGoDormant(*this);
+        } else {
+            if (QEnabled()) {
+                LoadAllChildData();
+                BGSStoryTeller::QInstance().AddQuestToTopicArrays(*this);
+            }
+            data.usFlags &= ~0x4000;
+        }
+        AddChange(2);
+    }
 }
 
 void TESQuest::SetConditions(TESCondition *apCond) {
@@ -460,6 +495,118 @@ void TESQuest::SetStoryManagerConditions(TESCondition *apCond) {
     else
         StoryManagerConditions.ClearAllConditionItems();
 }
+
+#ifndef BETAVERSION
+void TESQuest::InitItemImpl() {
+    AutoMemContext tempMemContext(MC_GAME_QUESTS, true, "..\\Shared\\TESForms\\Character\\TESQuest.cpp", 4652);
+    if (!GetInitialized()) {
+        if (pSaveLoadGame->GetSaveGameLoading())
+            InitSearchTables();
+
+        if (uiEventID != 0xFFFFFFFF) {
+            unsigned int uiindex = BGSStoryEventManager::QInstance().GetEventIndex(uiEventID);
+            if (uiindex == 0xFFFFFFFF) {
+                BSWARNING(WARN_QUESTS, "Invalid event %08X for quest '%s' (%08X)", uiEventID, GetFormEditorID(), GetFormID());
+                uiEventID = 0xFFFFFFFF;
+            } else {
+                uiEventID = uiindex;
+            }
+            if (QEnabled()) {
+                BSWARNING(WARN_QUESTS, "Clearing invalid 'Starts Enabled' flag on event scoped quest '%s' (%08X).", GetFormEditorID(),
+                          GetFormID());
+                SetEnabled(false);
+            }
+        }
+
+        unsigned int icount = pAliasesA.QSize();
+        for (unsigned int i = 0; i < icount; ++i) {
+            if (pAliasesA[i])
+                pAliasesA[i]->InitItem(this);
+        }
+        UpdateAliasForcedFromFlags();
+
+        if (pTextGlobalA) {
+            unsigned int uicount = pTextGlobalA->QSize();
+            for (unsigned int i = 0; i < uicount; ++i) {
+                unsigned int uiglobid = *reinterpret_cast<unsigned int *>(&(*pTextGlobalA)[i]);
+                if (uiglobid) {
+                    AddCompileIndex(uiglobid, GetFile(-1));
+                    TESForm *pform = GetFormByNumericID(uiglobid);
+                    if (pform && pform->GetFormType() == GLOB_ID) {
+                        (*pTextGlobalA)[i] = static_cast<TESGlobal *>(pform);
+                    } else {
+                        BSWARNING(WARN_QUESTS, "Could not find text global (%08X) for quest '%s' (%08X)", uiglobid, GetFormEditorID(),
+                                  GetFormID());
+                        pTextGlobalA->Remove(i);
+                        --i;
+                        --uicount;
+                    }
+                }
+            }
+            if (pTextGlobalA->QEmpty()) {
+                delete pTextGlobalA;
+                pTextGlobalA = nullptr;
+            }
+        }
+
+#ifdef BETAVERSION
+        CheckAliasDependencies();
+        unsigned int uiwarn = BGSMessageHandler::QWarningCount();
+#endif
+        QConditions()->InitItem(this);
+#ifdef BETAVERSION
+        if (BGSMessageHandler::QWarningCount() != uiwarn)
+            BSWARNING(WARN_MASTERFILE, "Warnings were encountered while initializing conditions for quest '%s' (%08X).", GetFormEditorID(),
+                      GetFormID());
+        uiwarn = BGSMessageHandler::QWarningCount();
+#endif
+        QStoryManagerConditions()->InitItem(this);
+#ifdef BETAVERSION
+        if (BGSMessageHandler::QWarningCount() > uiwarn)
+            BSWARNING(WARN_MASTERFILE, "Warnings were encountered while initializing story manager conditions for quest '%s' (%08X).",
+                      GetFormEditorID(), GetFormID());
+#endif
+
+        for (TESQuestStage *pstage : m_listStages)
+            pstage->InitItem(this);
+        for (BGSQuestObjective *pobjective : m_listObjectives)
+            pobjective->InitItem(this);
+
+        unsigned int uitempint;
+        if (!InitItemT(pNonDormantLocation, uitempint, this)) {
+            BSWARNING(WARN_MASTERFILE, "Could not find non dormant location (%08X) on quest '%s' (%08X)", uitempint, GetFormEditorID(),
+                      GetFormID());
+        } else if (pNonDormantLocation) {
+            SetWantDormant(true);
+        }
+        if (!InitItemT(pQuestCompleteXPGlobal, uitempint, this))
+            BSWARNING(WARN_MASTERFILE, "Could not find quest completion XP (%08X) on quest '%s' (%08X)", uitempint, GetFormEditorID(),
+                      GetFormID());
+
+        if (!m_listObjectives.QEmpty() && data.ucQuestType != 6 && data.ucQuestType != 0) {
+            bool questCompletes = false;
+            for (TESQuestStage *pstage : m_listStages) {
+                pstage->ForEachStageItem([&questCompletes](TESQuestStageItem *apItem) -> BSContainer::ForEachResult {
+                    questCompletes = apItem->GetEndQuest();
+                    return questCompletes ? BSContainer::Stop : BSContainer::Continue;
+                });
+                if (questCompletes)
+                    break;
+            }
+            if (questCompletes) {
+                if (!pQuestCompleteXPGlobal)
+                    BSWARNING(WARN_MASTERFILE, "Quest '%s' (%08X) has no completion XP.", GetFormEditorID(), GetFormID());
+                else if (pQuestCompleteXPGlobal->GetValue() == 0.0f)
+                    BSWARNING(WARN_MASTERFILE, "Quest '%s' (%08X) has a completion XP of zero.", GetFormEditorID(), GetFormID());
+            }
+        }
+
+        SetStartsEnabled(QEnabled());
+        CheckForRepeatConditions();
+        SetInitialized(true);
+    }
+}
+#endif
 
 #ifdef BETAVERSION
 void AliasFollowingDependencyWarn(BGSBaseAlias *apAlias, BGSBaseAlias *apDependentAlias) {

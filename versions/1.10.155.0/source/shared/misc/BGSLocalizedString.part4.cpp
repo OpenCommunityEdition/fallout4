@@ -952,23 +952,6 @@ void* init_DLInfoMap(void) {
 }
 }   // namespace f4m_1429af2a0
 
-// @f4 0x1429af2a0
-// `anonymous namespace'::`dynamic initializer for 'ErrorStringC''   bgslocalizedstring.cpp:48
-namespace f4m_1429af2b0 {
-struct BSFixedString;
-extern BSFixedString DAT_1458d4ad8;
-void BSFixedStringCS_ctor(BSFixedString* string, const char* text);
-void destroy_ErrorStringC();
-int atexit_f(void (*function)());
-
-// Builds the global "LOOKUP FAILED!" string and schedules its release.  src: STRING "LOOKUP FAILED!"
-int init_ErrorStringC()
-{
-    BSFixedStringCS_ctor(&DAT_1458d4ad8, "LOOKUP FAILED!");
-    return atexit_f(destroy_ErrorStringC);
-}
-}   // namespace f4m_1429af2b0
-
 // @f4 0x1429af2d0
 // `anonymous namespace'::`dynamic initializer for 'ILInfoMap''   bgslocalizedstring.cpp:59
 namespace f4m_1429af2e0 {
@@ -1001,17 +984,6 @@ void BSTScatterTableBase_dtor_3(void *object);
 
 void destroy_DLInfoMap_2() { BSTScatterTableBase_dtor_3(&DAT_1436d9568); }
 }   // namespace f4m_142b59830
-
-// @f4 0x142b59830
-// `anonymous namespace'::`dynamic atexit destructor for 'ErrorStringC''
-namespace f4m_142b59840 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char DAT_1458d4ad8;
-void BSFixedStringCS_dtor(void *object);
-
-void destroy_ErrorStringC() { BSFixedStringCS_dtor(&DAT_1458d4ad8); }
-}   // namespace f4m_142b59840
 
 // @f4 0x142b59840
 // `anonymous namespace'::`dynamic atexit destructor for 'ILInfoMap''

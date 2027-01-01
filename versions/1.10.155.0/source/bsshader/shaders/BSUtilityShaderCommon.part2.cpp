@@ -2,33 +2,6 @@
 #include <stdint.h>
 #include <windows.h>
 
-// @f4 0x14291b380
-// BSUtilityShaderVertexConstants::GetSize   bsutilityshadercommon.cpp:63
-namespace f4m_14291b390 {
-// Maps a small code (0 to 13) to a count: 4 for code 0, 2 for code 13, 1 for codes 2 and 5 to 9, 11 and 12, 0 for the rest.
-uint32_t BSUtilityShaderVertexConstants_GetSize(uint32_t a_code)
-{
-	switch (a_code)
-	{
-	case 0: return 4;
-	case 1: return 0;
-	case 2: return 1;
-	case 3: return 0;
-	case 4: return 0;
-	case 5: return 1;
-	case 6: return 1;
-	case 7: return 1;
-	case 8: return 1;
-	case 9: return 1;
-	case 10: return 0;
-	case 11: return 1;
-	case 12: return 1;
-	case 13: return 2;
-	}
-	return 0;
-}
-}   // namespace f4m_14291b390
-
 // @f4 0x14291b3f0
 // BSUtilityShaderPixelConstants::GetString   bsutilityshadercommon.cpp:93
 namespace f4m_14291b400 {
@@ -51,36 +24,6 @@ const char* BSUtilityShaderPixelConstants_GetString(uint32_t index)
     return DAT_1430a1300;
 }
 }   // namespace f4m_14291b400
-
-// @f4 0x14291b490
-// BSUtilityShaderPixelConstants::GetSize   bsutilityshadercommon.cpp:112
-namespace f4m_14291b4a0 {
-// Maps a node kind to its code.
-// src: reasoned name
-int MapKind(unsigned int kind)
-{
-    switch (kind) {
-    case 0:
-        return 1;
-    case 2:
-        return 1;
-    case 3:
-        return 4;
-    case 4:
-        return 1;
-    case 5:
-        return 1;
-    case 6:
-        return 1;
-    case 7:
-        return 1;
-    case 8:
-        return 0;
-    default:
-        return 0;
-    }
-}
-}   // namespace f4m_14291b4a0
 
 // @f4 0x14291b4f0
 // BSUtilityShaderSamplers::GetString   bsutilityshadercommon.cpp:132
@@ -289,25 +232,6 @@ ShaderDefine* BSUtilityShaderMacros_Get(unsigned flags, ShaderDefine* defines)
     return defines;
 }
 }   // namespace f4m_14291b550
-
-// @f4 0x14291b990
-// BSUtilityShaderMacros::GetPixelShaderID   bsutilityshadercommon.cpp:315
-namespace f4m_14291b9a0 {
-uint32_t BSUtilityShaderMacros_GetPixelShaderID(uint32_t flags)
-{
-    flags &= 0xfffffffb;
-    if ((flags & 0x20000000) != 0)
-        flags &= 0xfffffff7;
-    flags &= 0xfffffb8f;
-    if ((flags & 0x800000) != 0 && (flags & 0x200000) != 0)
-    {
-        flags &= 0xff5fffff;
-        return flags;
-    }
-    flags &= 0xff7fffff;
-    return flags;
-}
-}   // namespace f4m_14291b9a0
 
 // @f4 0x14291b9e0
 // <lambda_e5e578d48b21fe6cc66d561f43c9daed>::operator()   bsutilityshadercommon.cpp:230

@@ -570,35 +570,6 @@ void DrawingContext::EndFill()
 } // namespace Scaleform
 }   // namespace f4m_142266990
 
-// @f4 0x142266b20
-// Scaleform::GFx::DrawingContext::FinishPath   gfx_drawingcontext.cpp:319
-namespace f4m_142266b30 {
-struct Object_142266b30 {
-    uint8_t unk00[0xbc];
-    float x0;        
-    float y0;        
-    float x1;        
-    float y1;        
-    uint8_t unkcc;   
-};
-
-void GFx_DrawingContext_LineTo(Object_142266b30* object, float x1, float y1);
-
-void GFx_DrawingContext_FinishPath(Object_142266b30* object)
-{
-    if ((object->unkcc & 0x10) != 0)
-    {
-        float x0 = object->x0;
-        float x1 = object->x1;
-        object->unkcc &= 0xef;
-        if (x0 != x1 || object->y0 != object->y1)
-        {
-            GFx_DrawingContext_LineTo(object, object->x1, object->y1);
-        }
-    }
-}
-}   // namespace f4m_142266b30
-
 // @f4 0x142266bf0
 // Scaleform::Render::TreeShape::GetShape   render_treeshape.h:70
 namespace f4m_142266c00 {

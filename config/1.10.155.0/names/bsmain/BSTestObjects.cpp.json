@@ -31,11 +31,5 @@
 "?DirectX_g_XMNegateY@f4m_141cdf900@@3T__m128@@B": "?g_XMNegateY@DirectX@@3UXMVECTORF32@1@B",
 "?MemoryManager_Allocate@f4m_141cdf900@@YAPEAXPEAVMemoryManager@1@_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
 "?MemoryManager_UpdateInitState@f4m_141cdf900@@YAXPEADPEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z"
-},
-"6": {
-"?CreateSphere@BSTestObjects@f4m_141cdf890@@SAPEAVNiAVObject@2@MGGPEBVNiColorA@2@@Z": "?CreateSphere@BSTestObjects@@SAPEAVNiAVObject@@MGGPEBVNiColorA@@@Z",
-"?GenerateSphere@BSShaderUtil@f4m_141cdf890@@SAPEAVNiNode@2@MVNiColorA@2@0HH@Z": "?GenerateSphere@BSShaderUtil@@SAPEAVNiNode@@MVNiColorA@@0HH@Z",
-"?NiColorA_WHITE@f4m_141cdf890@@3VNiColorA@1@B": "?WHITE@NiColorA@@2V1@B",
-"BSTestObjects_CreateBox": "?CreateBox@BSTestObjects@@SAPEAVNiAVObject@@AEBVNiPoint3@@0MMMMPEBVNiColorA@@1@Z"
 }
 }

@@ -22,7 +22,6 @@ class __declspec(dllexport) BSSystemUtility;
 class __declspec(dllexport) BSTimer;
 class __declspec(dllexport) BSSceneGraph;
 class __declspec(dllexport) BGSTerrainManager;
-class __declspec(dllexport) Sky;
 class __declspec(dllexport) BSAwardsSystemUtility;
 class __declspec(dllexport) BSGameStreamUtility;
 class __declspec(dllexport) CharacterCollisionHandler;
@@ -77,8 +76,10 @@ class __declspec(dllexport) BSPerformanceTimer;
 class __declspec(dllexport) BSResourceStreamParser;
 namespace StackTrace { class __declspec(dllexport) StackFrameDatum; }
 class __declspec(dllexport) BSExceptionHandler;
+namespace StackTrace { class __declspec(dllexport) PCPolicy; }
 class __declspec(dllexport) TES;
 class __declspec(dllexport) BSShaderProperty;
+class __declspec(dllexport) NiTreeCtrl;
 class __declspec(dllexport) DebugTextManager;
 #endif
 
@@ -227,7 +228,6 @@ class __declspec(dllexport) DebugTextManager;
 #include "game/interface/uiblurmanager.h"
 #include "game/interface/uisaveloadmanager.h"
 #include "game/magic/nonactormagiccaster.h"
-#include "game/magic/referenceeffect.h"
 #include "game/misc/bgscreatedobjectmanager.h"
 #include "game/misc/bgsimpactmanager.h"
 #include "game/misc/calendar.h"
@@ -778,6 +778,7 @@ template UI3DSceneManager * BSTSingletonSDMOpStaticBuffer<UI3DSceneManager>::Cre
 template UIBlurManager * BSTSingletonSDMOpStaticBuffer<UIBlurManager>::Create();
 template UISaveLoadManager * BSTSingletonSDMOpStaticBuffer<UISaveLoadManager>::Create();
 template VATS * BSTSingletonSDMOpStaticBuffer<VATS>::Create();
+template struct Emit<void (Sky::*)(), &Sky::DeleteInstance>;
 template void BSTSingletonSDMOpStaticBuffer<MovementControllerSetDescriptions>::Destroy(MovementControllerSetDescriptions *);
 template void BSTSingletonSDMOpStaticBuffer<ActorEquipManager>::Destroy(ActorEquipManager *);
 template void BSTSingletonSDMOpStaticBuffer<ActorMediator>::Destroy(ActorMediator *);
@@ -1326,6 +1327,9 @@ template BSTObjectArena<BSTTuple<float, BSPointerHandle<TESObjectREFR, BSUntyped
 template DebugProcessMemoryProblemOverlay * BSTSmartPointerIntrusiveRefCount<DebugProcessMemoryProblemOverlay>::Acquire(DebugProcessMemoryProblemOverlay *);
 #endif
 template bool BSStreamParser<char>::BeginParse();
+#ifndef BETAVERSION
+template int StackTrace::StackTraceCapture<StackTrace::PCPolicy>::CaptureCallStack(StackTrace::StackFrameDatum &, _CONTEXT *, int);
+#endif
 template void BSTObjectArena<BSTTuple<float, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>>, BSTObjectArenaScrapAlloc, 32>::ClearFront(bool);
 template void BSTObjectArena<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTObjectArenaScrapAlloc, 32>::ClearFront(bool);
 template BSNavmeshRender * BSTSingletonSDMOpStaticBuffer<BSNavmeshRender>::Create();
@@ -1350,7 +1354,6 @@ template NavMeshRender * BSTSingletonSDMOpStaticBuffer<NavMeshRender>::Create();
 #ifndef BETAVERSION
 template NavmeshDebugManager * BSTSingletonSDMOpStaticBuffer<NavmeshDebugManager>::Create();
 #endif
-template struct Emit<void (Sky::*)(), &Sky::DeleteInstance>;
 template void BSTSingletonSDMOpStaticBuffer<BSNavmeshRender>::Destroy(BSNavmeshRender *);
 template void BSTSingletonSDMOpStaticBuffer<BSOverlayManager>::Destroy(BSOverlayManager *);
 template void BSTSingletonSDMOpStaticBuffer<BSPathingDebugManager>::Destroy(BSPathingDebugManager *);
@@ -1480,6 +1483,9 @@ template void * BSTSingletonSDMOpStaticBuffer<NavMeshRender>::QBuffer();
 template void * BSTSingletonSDMOpStaticBuffer<NavmeshDebugManager>::QBuffer();
 #endif
 #ifndef BETAVERSION
+template bool BSTSingletonSDMBase<BSTSDMTraits<StackTrace::MemoryTraceWrite, BSTSingletonSDMOpStaticBuffer<StackTrace::MemoryTraceWrite>>>::QInitialized();
+#endif
+#ifndef BETAVERSION
 template StackTrace::StackTraceTranslate & BSTSingletonExplicit<StackTrace::StackTraceTranslate>::QInstance();
 #endif
 #ifndef BETAVERSION
@@ -1505,6 +1511,9 @@ template struct Emit<MEM_CONTEXT (*)(), &QMemContext>;
 template StackTrace::StackTraceTranslate *& BSTSingletonExplicit<StackTrace::StackTraceTranslate>::QinstancePtr();
 #endif
 template void NiTArray<NiParticleSystem *, NiTMallocInterface<NiParticleSystem *>>::RemoveAll();
+#ifndef BETAVERSION
+template void StackTrace::MemoryTrace<StackTrace::TranslatedData>::WritePRE();
+#endif
 #endif
 
 // Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.

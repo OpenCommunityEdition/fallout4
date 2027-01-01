@@ -1,9 +1,14 @@
+#include "bscore/bsspinlock.h"
 #include "bscore/bstarray.h"
 #include "game/ai/detection/actorknowledge.h"
 #include "game/ai/detection/detectiondefs.h"
 #include "game/ai/detection/detectionstate.h"
+#include "gamebryo/corelibs/nimain/nismartpointer.h"
 
 extern float fPriorityThresholds[6][2];
+
+BSSpinLock ActorKnowledge::QueuedDetectionListenerLock;
+BSTArray<NiPointer<ActorKnowledge>, BSTArrayHeapAllocator> ActorKnowledge::QueuedDetectionListenerArray;
 
 void ActorKnowledge::SetDetectionState(DetectionState *apState) {
     spDetectionState = apState;

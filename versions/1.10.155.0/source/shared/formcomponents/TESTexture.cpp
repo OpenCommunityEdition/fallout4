@@ -1,6 +1,7 @@
 #include "bscore/bsstring.h"
 #include "bscore/memorycontexttracker.h"
 #include "bscore/memorydefs.h"
+#include "bssystem/bsfixedstring.h"
 #include "shared/formcomponents/baseformcomponent.h"
 #include "shared/formcomponents/bgsmessageicon.h"
 #include "shared/formcomponents/tesbipedmodelform.h"
@@ -19,6 +20,11 @@ TESTexture::TESTexture() {
 }
 
 TESTexture::~TESTexture() {}
+
+void TESTexture::InitializeDataComponent() {
+    AutoMemContext tempMemContext(MC_GAME_FORMS, true, BS_FILE, 42);
+    TextureName = BSFixedString::QEmptyString();
+}
 
 void TESTexture::ClearDataComponent() {}
 

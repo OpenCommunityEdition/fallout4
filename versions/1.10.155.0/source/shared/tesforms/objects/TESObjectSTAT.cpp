@@ -2,15 +2,26 @@
 #include "bsshader/bsleafanimnode.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "shared/formcomponents/baseformcomponent.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/pathfinding/navmesh/navmesh.h"
 #include "shared/tesforms/objects/tesobject.h"
 #include "shared/tesforms/objects/tesobjectstat.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
 
+BaseFormComponent *GetComponentsTESObjectSTAT(TESForm *, unsigned int);
+
+namespace {
+
+RegisterComponentAccessFunction STATregister(36, GetComponentsTESObjectSTAT);
+
+}  // namespace
+
 TESObjectSTAT::TESObjectSTAT() {
     SetFormType(STAT_ID);
 }
+
+TESObjectSTAT::~TESObjectSTAT() {}
 
 void TESObjectSTAT::ClearData() {}
 

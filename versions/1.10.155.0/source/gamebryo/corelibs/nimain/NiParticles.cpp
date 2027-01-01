@@ -4,12 +4,20 @@
 #include "gamebryo/corelibs/nimain/irendererresourcemanager.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/nicloningprocess.h"
+#include "gamebryo/corelibs/nimain/nicollisionobject.h"
 #include "gamebryo/corelibs/nimain/niflags.h"
+#include "gamebryo/corelibs/nimain/nigeometry.h"
+#include "gamebryo/corelibs/nimain/nigeometrydata.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
+#include "gamebryo/corelibs/nimain/niobjectnet.h"
 #include "gamebryo/corelibs/nimain/niparticles.h"
 #include "gamebryo/corelibs/nimain/niparticlesdata.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
+#include "gamebryo/corelibs/nimain/nirefobject.h"
+#include "gamebryo/corelibs/nimain/niskininstance.h"
+#include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
+#include "gamebryo/corelibs/nimain/nitimecontroller.h"
 #include "gamebryo/corelibs/nisystem/nibinarystream.h"
 
 NiParticles::NiParticles(NiParticlesData *pModelData) {
@@ -63,6 +71,36 @@ NiObject *Create() {
 }
 
 }  // namespace CreateNS_NiParticles
+
+void NiParticles::LoadBinary(NiStream &stream) {
+    if (stream.m_BSStreamHeader.uiVersion < 100) {
+        NiGeometry geom;
+        geom.LoadBinary(stream);
+        CopyTransforms(&geom);
+        SetName(geom.GetName());
+        NiCollisionObject *ptmp = geom.GetCollisionObject();
+        NiCollisionObject *previous = GetCollisionObject();
+        m_spCollisionObject = ptmp;
+        NiCollisionObject *current = GetCollisionObject();
+        if (current && current->GetSceneGraphObject() != this)
+            current->SetSceneGraphObject(this);
+        SetFlags(geom.QFlags());
+    } else {
+        BSGeometry::LoadBinary(stream);
+    }
+    if (stream.m_BSStreamHeader.uiVersion >= 73) {
+        NiBinaryStream *pBinaryStream = &stream.Istr();
+        NiStreamLoadBinary(stream, sFarFadeBegin);
+        pBinaryStream = &stream.Istr();
+        NiStreamLoadBinary(stream, sFarFadeEnd);
+        pBinaryStream = &stream.Istr();
+        NiStreamLoadBinary(stream, sNearFadeBegin);
+        pBinaryStream = &stream.Istr();
+        NiStreamLoadBinary(stream, sNearFadeEnd);
+    }
+    if (stream.m_BSStreamHeader.uiVersion >= 101)
+        stream.ReadLinkID();
+}
 
 bool NiParticles::RegisterStreamables(NiStream &stream) {
     m_spModelData->RegisterStreamables(stream);

@@ -6,10 +6,8 @@
 "?HeapPT_FreeBin_PullBest@FreeBin@f4m_1424585a0@@QEAAPEAUFreeNode@2@_K@Z": "?PullBest@FreeBin@HeapPT@Scaleform@@QEAAPEAE_K@Z",
 "?HeapPT_FreeBin_Push@FreeBin@f4m_1424585a0@@QEAAXPEAUFreeNode@2@@Z": "?Push@FreeBin@HeapPT@Scaleform@@QEAAXPEAE@Z",
 "?HeapPT_FreeBin_ctor@f4m_142458570@@YAXPEAX@Z": "??0FreeBin@HeapPT@Scaleform@@QEAA@XZ",
-"?InitSegment@AllocBitSet1@HeapPT@Scaleform@f4m_142458880@@QEAAXPEAUHeapSegment@Heap@34@@Z": "?InitSegment@AllocBitSet1@HeapPT@Scaleform@@QEAAXPEAUHeapSegment@Heap@3@@Z",
 "?Merge@FreeBin@HeapPT@Scaleform@f4m_142458710@@QEAAXPEAE_K_N2@Z": "?Merge@FreeBin@HeapPT@Scaleform@@QEAAXPEAE_K_N2@Z",
 "?Push@FreeBin@HeapPT@Scaleform@f4m_142458710@@QEAAXPEAE@Z": "?Push@FreeBin@HeapPT@Scaleform@@QEAAXPEAE@Z",
-"?Push@FreeBin@HeapPT@Scaleform@f4m_142458880@@QEAAXPEAE@Z": "?Push@FreeBin@HeapPT@Scaleform@@QEAAXPEAE@Z",
 "HeapPT_FreeBin_Pull": "?Pull@FreeBin@HeapPT@Scaleform@@QEAAXPEAE@Z"
 }
 }

@@ -1,13 +1,74 @@
+#include "bscore/memorycontexttracker.h"
+#include "bscore/memorydefs.h"
+#include "bscore/memorymanager.h"
+#include "gamebryo/corelibs/nimain/niadditionalgeometrydata.h"
+#include "gamebryo/corelibs/nimain/nicolor.h"
+#include "gamebryo/corelibs/nimain/nigeometrydata.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/niobjectgroup.h"
+#include "gamebryo/corelibs/nimain/nipoint2.h"
+#include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
 #include "gamebryo/corelibs/nimain/nitribasedgeomdata.h"
 #include "gamebryo/corelibs/nimain/nitristripsdata.h"
+#include "gamebryo/corelibs/nisystem/nimemorydefines.h"
+
+#undef BS_FILE
+#define BS_FILE "NiTriStripsData.cpp"
+
+NiTriStripsData::NiTriStripsData(unsigned short usVertices, NiGeometryData::TPtrAllocation<NiPoint3> pkVertex,
+    NiGeometryData::TPtrAllocation<NiPoint3> pkNormal, NiGeometryData::TPtrAllocation<NiColorA> pkColor,
+    NiGeometryData::DataFlags eNBTMethod, unsigned short usTriangles, unsigned short usStrips, unsigned short *pusStripLengths,
+    unsigned short *pusStripLists) : NiTriBasedGeomData(usVertices, pkVertex, pkNormal, pkColor,
+    NiGeometryData::TPtrAllocation<NiPoint2>(), 0, eNBTMethod, usTriangles), m_usStrips(usStrips), m_pusStripLengths(pusStripLengths),
+    m_pusStripLists(pusStripLists) {
+}
+
+NiTriStripsData::NiTriStripsData(unsigned short usVertices, NiGeometryData::TPtrAllocation<NiPoint3> pkVertex,
+    NiGeometryData::TPtrAllocation<NiColorA> pkColor, unsigned short usTriangles, unsigned short usStrips,
+    unsigned short *pusStripLengths, unsigned short *pusStripLists) : NiTriBasedGeomData(usVertices, pkVertex,
+    NiGeometryData::TPtrAllocation<NiPoint3>(), pkColor, NiGeometryData::TPtrAllocation<NiPoint2>(), 0, NBT_METHOD_NONE, usTriangles),
+    m_usStrips(usStrips), m_pusStripLengths(pusStripLengths), m_pusStripLists(pusStripLists) {
+}
+
+NiTriStripsData::NiTriStripsData(unsigned short usVertices, NiGeometryData::TPtrAllocation<NiPoint3> pkVertex,
+    NiGeometryData::TPtrAllocation<NiPoint3> pkNormal, NiGeometryData::DataFlags eNBTMethod, unsigned short usTriangles,
+    unsigned short usStrips, unsigned short *pusStripLengths, unsigned short *pusStripLists) : NiTriBasedGeomData(usVertices, pkVertex,
+    pkNormal, NiGeometryData::TPtrAllocation<NiColorA>(0), NiGeometryData::TPtrAllocation<NiPoint2>(0), 0, eNBTMethod, usTriangles),
+    m_usStrips(usStrips), m_pusStripLengths(pusStripLengths), m_pusStripLists(pusStripLists) {
+}
+
+NiTriStripsData::NiTriStripsData(unsigned short usVertices, NiGeometryData::TPtrAllocation<NiPoint3> pkVertex,
+    unsigned short usTriangles, unsigned short usStrips, unsigned short *pusStripLengths,
+    unsigned short *pusStripLists) : NiTriBasedGeomData(usVertices, pkVertex, NiGeometryData::TPtrAllocation<NiPoint3>(0),
+    NiGeometryData::TPtrAllocation<NiColorA>(0), NiGeometryData::TPtrAllocation<NiPoint2>(0), 0, NBT_METHOD_NONE, usTriangles),
+    m_usStrips(usStrips), m_pusStripLengths(pusStripLengths), m_pusStripLists(pusStripLists) {
+}
 
 NiTriStripsData::NiTriStripsData() {
     m_usStrips = 0;
     m_pusStripLengths = 0;
     m_pusStripLists = 0;
+}
+
+void NiTriStripsData::Replace(unsigned short usStrips, unsigned short *pusStripLengths, unsigned short *pusStripLists) {
+    if (GetGroup()) {
+        if (pusStripLengths != m_pusStripLengths)
+            GetGroup()->DecRefCount();
+        if (pusStripLists != m_pusStripLists)
+            GetGroup()->DecRefCount();
+    } else {
+        if (pusStripLengths != m_pusStripLengths)
+            _NiFree(m_pusStripLengths);
+        if (pusStripLists != m_pusStripLists)
+            _NiFree(m_pusStripLists);
+    }
+    m_usStrips = usStrips;
+    m_pusStripLengths = pusStripLengths;
+    m_pusStripLists = pusStripLists;
+    m_usTriangles = 0;
+    for (unsigned short i = 0; i < usStrips; ++i)
+        m_usTriangles += pusStripLengths[i] - 2;
 }
 
 void NiTriStripsData::GetStripData(unsigned short &usStrips, const unsigned short *&pusStripLengths, const unsigned short *&pusTriList,
@@ -27,6 +88,11 @@ NiObject *Create() {
 }
 
 }  // namespace CreateNS_NiTriStripsData
+
+NiObject *NiTriStripsData::CreateObject() {
+    AutoMemContext tempMemContext(MC_GB_SYSTEM, true, BS_FILE, 250);
+    return new NiTriStripsData;
+}
 
 void NiTriStripsData::LinkObject(NiStream &kStream) {
     NiTriBasedGeomData::LinkObject(kStream);

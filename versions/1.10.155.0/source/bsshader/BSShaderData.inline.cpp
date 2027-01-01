@@ -39,9 +39,11 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
+template BSStreamer::BaseT<BSStreamer::ScrapAllocator> const & BSStreamer::BaseT<BSStreamer::ScrapAllocator>::operator>><NiColor>(NiColor &) const;
 template BSStreamer::BaseT<BSStreamer::ScrapAllocator> const & BSStreamer::BaseT<BSStreamer::ScrapAllocator>::operator>><NiAlphaProperty::AlphaFunction>(NiAlphaProperty::AlphaFunction &) const;
 template BSStreamer::BaseT<BSStreamer::ScrapAllocator> const & BSStreamer::BaseT<BSStreamer::ScrapAllocator>::operator>><BSGraphics::TextureAddressMode>(BSGraphics::TextureAddressMode &) const;
 template BSStreamer::BaseT<BSStreamer::ScrapAllocator> & BSStreamer::BaseT<BSStreamer::ScrapAllocator>::operator<<<char>(char);
+template BSStreamer::BaseT<BSStreamer::ScrapAllocator> & BSStreamer::BaseT<BSStreamer::ScrapAllocator>::operator<<<NiColor>(NiColor);
 template BSStreamer::BaseT<BSStreamer::ScrapAllocator> & BSStreamer::BaseT<BSStreamer::ScrapAllocator>::operator<<<NiAlphaProperty::AlphaFunction>(NiAlphaProperty::AlphaFunction);
 template BSStreamer::BaseT<BSStreamer::ScrapAllocator> & BSStreamer::BaseT<BSStreamer::ScrapAllocator>::operator<<<BSGraphics::TextureAddressMode>(BSGraphics::TextureAddressMode);
 template BSTArray<BSEffectShaderPropertyColorController *, BSTArrayHeapAllocator>::BSTArray();

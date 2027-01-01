@@ -1,4 +1,7 @@
 #include <string.h>
+#include "bscore/memorycontexttracker.h"
+#include "bscore/memorydefs.h"
+#include "bscore/memorymanager.h"
 #include "bscore/win32/bsstring_win32.h"
 #include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/niextradata.h"
@@ -8,11 +11,20 @@
 #include "gamebryo/corelibs/nisystem/nibinarystream.h"
 #include "gamebryo/corelibs/nisystem/nimemorydefines.h"
 
+#undef BS_FILE
+#define BS_FILE "NiSwitchStringExtraData.cpp"
 void *_NiMalloc(unsigned __int64);
 
 NiSwitchStringExtraData::NiSwitchStringExtraData(unsigned int uiSize, const char **ppcValue, int iIndex) {
     m_ppcValue = 0;
     SetValue(uiSize, ppcValue, iIndex);
+}
+
+NiObject *NiSwitchStringExtraData::CreateClone(NiCloningProcess &kCloning) {
+    AutoMemContext tempMemContext(MC_GB_EXTRADATA, true, BS_FILE, 84);
+    NiSwitchStringExtraData *pkObject = new NiSwitchStringExtraData;
+    CopyMembers(pkObject, kCloning);
+    return pkObject;
 }
 
 void NiSwitchStringExtraData::CopyMembers(NiSwitchStringExtraData *pDest, NiCloningProcess &kCloning) {

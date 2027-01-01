@@ -1850,39 +1850,3 @@ __int64 AppResourceCaching_Manager_UpcasePath(__int64 a0, __int64 a1, __int64 a2
     return (__int64)(v1039);
 }
 }   // namespace f4m_140d11160
-
-// @f4 0x142a9e0b0
-// AppResourceCaching::`anonymous namespace'::`dynamic initializer for 'ArchiveExt''   appresourcecaching.cpp:79
-namespace f4m_142a9e0c0 {
-extern unsigned char ArchiveExt_f[];
-void BSResource_ID_ctor(void*, const char*);
-
-void AppResourceCaching_init_ArchiveExt()
-{
-    BSResource_ID_ctor(ArchiveExt_f, ".bsa");
-}
-}   // namespace f4m_142a9e0c0
-
-// @f4 0x142a9e0d0
-// AppResourceCaching::`anonymous namespace'::`dynamic initializer for 'ESMExt''   appresourcecaching.cpp:80
-namespace f4m_142a9e0e0 {
-extern unsigned char ESMExt_f[];
-void BSResource_ID_ctor(void*, const char*);
-
-void AppResourceCaching_init_ESMExt()
-{
-    BSResource_ID_ctor(ESMExt_f, ".esm");
-}
-}   // namespace f4m_142a9e0e0
-
-// @f4 0x142a9e0f0
-// AppResourceCaching::`anonymous namespace'::`dynamic initializer for 'FullDir''   appresourcecaching.cpp:78
-namespace f4m_142a9e100 {
-extern unsigned char FullDir_f[];
-void BSResource_ID_ctor(void*, const char*);
-
-void AppResourceCaching_init_FullDir()
-{
-    BSResource_ID_ctor(FullDir_f, "*");
-}
-}   // namespace f4m_142a9e100

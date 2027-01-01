@@ -1,17 +1,8 @@
 {
-"2": {
-"?BSNonUniformScaleExtraData_ms_RTTI@f4m_141cff680@@3UScaleExtraDataRTTI@1@A": "?ms_RTTI@BSNonUniformScaleExtraData@@2VNiRTTI@@B",
-"?IsEqual@f4m_141cff680@@YA_NPEAVNonUniformScaleExtraDataView@1@0@Z": "?IsEqual@BSNonUniformScaleExtraData@@UEAA_NPEAVNiObject@@@Z",
-"?NiExtraData_IsEqual@f4m_141cff680@@YA_NPEAVNonUniformScaleExtraDataView@1@0@Z": "?IsEqual@NiExtraData@@UEAA_NPEAVNiObject@@@Z"
-},
 "3": {
 "?BSFixedString_ctor@f4m_141cff710@@YAXPEAUFixedString@1@PEBD@Z": "??0BSFixedString@@QEAA@PEBD@Z",
-"?BSFixedString_ctor@f4m_142af5a00@@YAPEAVBSFixedString@1@PEAV21@PEBD@Z": "??0BSFixedString@@QEAA@PEBD@Z",
-"?BSFixedString_dtor@f4m_142bfec50@@YAXPEAX@Z": "??1BSFixedString@@QEAA@XZ",
 "?BSNonUniformScaleExtraData_CreateObject@f4m_141cff710@@YAPEAUScaleExtraData@1@XZ": "?CreateObject@BSNonUniformScaleExtraData@@SAPEAVNiObject@@XZ",
 "?BSNonUniformScaleExtraData_TagS@f4m_141cff710@@3UFixedString@1@B": "?TagS@BSNonUniformScaleExtraData@@1VBSFixedString@@B",
-"?BSNonUniformScaleExtraData_TagS@f4m_142af5a00@@3VBSFixedString@1@A": "?TagS@BSNonUniformScaleExtraData@@1VBSFixedString@@B",
-"?BSNonUniformScaleExtraData_TagS@f4m_142bfec50@@3DA": "?TagS@BSNonUniformScaleExtraData@@1VBSFixedString@@B",
 "?BSNonUniformScaleExtraData_ms_RTTI@f4m_142af5a30@@3UTypeRegistration@1@A": "?ms_RTTI@BSNonUniformScaleExtraData@@2VNiRTTI@@B",
 "?DAT_142c4bb83@f4m_141cff710@@3QBDB": "??_C@_00CNPNBAHC@?$AA@",
 "?DAT_142e34b08@f4m_141cff710@@3QBQEBXB": "??_7BSNonUniformScaleExtraData@@6B@",
@@ -19,7 +10,6 @@
 "?DAT_1438cce00@f4m_141cff710@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
 "?DAT_1458d4170@f4m_141cff710@@3UFixedString@1@A": "?empty@?1??QEmptyString@BSFixedString@@SAAEBV2@XZ@4V2@A",
 "?DAT_1458d4178@f4m_141cff710@@3IA": "??_B?1??QEmptyString@BSFixedString@@SAAEBV1@XZ@51",
-"?InitializeBSNUScaleFixedString@f4m_142af5a00@@YAXXZ": "`dynamic initializer for 'BSNonUniformScaleExtraData::TagS''",
 "?MemoryManager_Allocate@f4m_141cff710@@YAPEAXPEAUMemoryManager@1@_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
 "?MemoryManager_UpdateInitState@f4m_141cff710@@YAXPEAUMemoryManager@1@PEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "?NiExtraData_SetName@f4m_141cff710@@YAXPEAUScaleExtraData@1@AEBUFixedString@1@@Z": "?SetName@NiExtraData@@QEAAXAEBVBSFixedString@@@Z",
@@ -29,9 +19,6 @@
 "?NiRTTI_ctor@f4m_142af5a30@@YAXPEAUTypeRegistration@1@PEBDPEAUTypeInfo@1@@Z": "??0NiRTTI@@QEAA@PEBDPEBV0@@Z",
 "?QEmptyString_2_destroy_empty@f4m_141cff710@@YAXXZ": "??__Fempty@?1??QEmptyString@BSFixedString@@SAAEBV1@XZ@YAXXZ",
 "?atexit_f@f4m_141cff710@@YAHP6AXXZ@Z": "atexit",
-"?atexit_f@f4m_142af5a00@@YAHP6AXXZ@Z": "atexit",
-"?destroy_TagS@f4m_142af5a00@@YAXXZ": "`dynamic atexit destructor for 'BSNonUniformScaleExtraData::TagS''",
-"?destroy_TagS@f4m_142bfec50@@YAXXZ": "`dynamic atexit destructor for 'BSNonUniformScaleExtraData::TagS''",
 "?init_ms_RTTI@f4m_142af5a30@@YAXXZ": "`dynamic initializer for 'BSNonUniformScaleExtraData::ms_RTTI''",
 "NiExtraData_LoadBinary": "?LoadBinary@NiExtraData@@UEAAXAEAVNiStream@@@Z",
 "NiPoint3_LoadBinary": "?LoadBinary@NiPoint3@@QEAAXAEAVNiStream@@@Z"

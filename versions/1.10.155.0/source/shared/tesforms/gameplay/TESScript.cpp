@@ -24,6 +24,7 @@ extern __declspec(thread) MEM_CONTEXT etMemContextS;
 extern bool bProcessScripts;
 
 SettingT<INISettingCollection> fQuestScriptDelayTime("fQuestScriptDelayTime:MAIN", 5.0f);
+BSCriticalSection Script::ScriptRefListCrit;
 
 void ScriptLocals::ClearActionList() {
     if (m_pActionList) {

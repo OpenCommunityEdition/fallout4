@@ -4,7 +4,6 @@
 "?extractAndAdvanceString_f@f4m_1418e20d0@@YAPEBDPEBXAEAH@Z": "?extractAndAdvanceString@?A0xf18b858d@@YAPEBDPEBXAEAH@Z",
 "?extractAndAdvanceString_f@f4m_1418e21b0@@YAPEADPEADPEAUStringTableEntry_1418e21b0@1@@Z": "?extractAndAdvanceString@?A0xf18b858d@@YAPEBDPEBXAEAH@Z",
 "?extractAndAdvance_f@f4m_1418e20d0@@YAHPEBXAEAH@Z": "??$extractAndAdvance@H@?A0xf18b858d@@YAHPEBXAEAH@Z",
-"?hkPackfileSectionHeader_getExports@f4m_1418e1ff0@@YAXPEIBVhkPackfileSectionHeader@1@PEBXAEAV?$hkArray@UhkResourceExport@f4m_1418e1ff0@@UhkContainerHeapAllocator@@@@@Z": "?getExports@hkPackfileSectionHeader@@QEBAXPEBXAEAV?$hkArray@UExport@hkResource@@UhkContainerHeapAllocator@@@@@Z",
 "?hkPackfileSectionHeader_getImports@f4m_1418e20d0@@YAXPEIBVhkPackfileSectionHeader@1@PEBXAEAV?$hkArray@UImport@hkResource@f4m_1418e20d0@@UhkContainerHeapAllocator@@@@@Z": "?getImports@hkPackfileSectionHeader@@QEBAXPEBXAEAV?$hkArray@UImport@hkResource@@UhkContainerHeapAllocator@@@@@Z"
 }
 }

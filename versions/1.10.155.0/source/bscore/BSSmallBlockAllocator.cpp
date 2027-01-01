@@ -89,6 +89,96 @@ void Pool::InsertEmptyPage(BlockPage *apPage) {
 
 }  // namespace BSSmallBlockAllocatorUtil
 
+void *BSSmallBlockAllocatorUtil::Pool::AllocateFromPage(BSSmallBlockAllocatorUtil::BlockPage *apPage) {
+    FreeBlock *pblock = apPage->pBlocks;
+    apPage->pBlocks = pblock->pNext;
+    --apPage->FreeElem;
+    --TotalFreeBlocks;
+    ++TotalAllocatedBlocks;
+    if (!apPage->FreeElem) {
+        BlockPage *next = apPage->pRight;
+        if (next == apPage) {
+            pPageList = 0;
+        } else {
+            if (apPage == pPageList)
+                pPageList = next;
+            next->pLeft = apPage->pLeft;
+            apPage->pLeft->pRight = next;
+        }
+        if (apPage == pCurrAlloc)
+            pCurrAlloc = 0;
+        unsigned int free = apPage->FreeElem;
+        TotalFreeBlocks -= free;
+        TotalAllocatedBlocks -= apPage->TotalElem - free;
+        TotalBytes -= 8192;
+        apPage->pRight = 0;
+        apPage->pLeft = 0;
+        unsigned int uiValue = apPage->FreeElem;
+        TotalFreeBlocks += uiValue;
+        TotalAllocatedBlocks += apPage->TotalElem - uiValue;
+        TotalBytes += 8192;
+        if (pPageList) {
+            apPage->pRight = pPageList;
+            apPage->pLeft = pPageList->pLeft;
+            pPageList->pLeft->pRight = apPage;
+            pPageList->pLeft = apPage;
+        } else {
+            apPage->pRight = apPage;
+            apPage->pLeft = apPage;
+            pPageList = apPage;
+        }
+    } else {
+        pCurrAlloc = apPage;
+    }
+    return pblock;
+}
+
+bool BSSmallBlockAllocatorUtil::Pool::DeallocateToPage(BSSmallBlockAllocatorUtil::BlockPage *apPage, void *apPtr) {
+    static_cast<Pool *>(apPtr)->pPageList = reinterpret_cast<BlockPage *>(apPage->pBlocks);
+    ++apPage->FreeElem;
+    apPage->pBlocks = static_cast<FreeBlock *>(apPtr);
+    --TotalAllocatedBlocks;
+    ++TotalFreeBlocks;
+    bool bresult = false;
+    if (apPage->FreeElem != 1 || apPage == pPageList) {
+        bresult = apPage->FreeElem == apPage->TotalElem;
+    } else {
+        BlockPage *prev = apPage->pRight;
+        BlockPage *null = 0;
+        if (prev == apPage) {
+            pPageList = null;
+        } else {
+            prev->pLeft = apPage->pLeft;
+            apPage->pLeft->pRight = prev;
+        }
+        if (apPage == pCurrAlloc)
+            pCurrAlloc = null;
+        int n = apPage->FreeElem;
+        TotalFreeBlocks -= n;
+        TotalAllocatedBlocks += n - apPage->TotalElem;
+        TotalBytes -= 8192;
+        apPage->pRight = null;
+        apPage->pLeft = null;
+        n = apPage->FreeElem;
+        TotalFreeBlocks += n;
+        TotalAllocatedBlocks += apPage->TotalElem - n;
+        TotalBytes += 8192;
+        if (pPageList) {
+            apPage->pRight = pPageList;
+            apPage->pLeft = pPageList->pLeft;
+            pPageList->pLeft->pRight = apPage;
+            pPageList->pLeft = apPage;
+        } else {
+            apPage->pRight = apPage;
+            apPage->pLeft = apPage;
+        }
+        pPageList = apPage;
+        if (pCurrAlloc == null)
+            pCurrAlloc = apPage;
+    }
+    return bresult;
+}
+
 #ifdef BETAVERSION
 void BSSmallBlockAllocator::SetBlockAllocContext(const void *apBlock, MEM_CONTEXT aeContext) {}
 

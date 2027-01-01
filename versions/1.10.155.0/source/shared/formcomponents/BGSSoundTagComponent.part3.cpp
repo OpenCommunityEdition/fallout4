@@ -586,20 +586,6 @@ int init_ComponentMap()
 }
 }   // namespace f4m_1429a2a50
 
-// @f4 0x1429a2a50
-// `anonymous namespace'::`dynamic initializer for 'ComponentMapLock''   bgssoundtagcomponent.cpp:19
-namespace f4m_1429a2a60 {
-// The dynamic initializer of a static object, written out as the function the compiler generates, because the
-// checker binds only placeholders.
-
-extern int DAT_1458cf0cc;
-
-void init_ComponentMapLock()
-{
-    DAT_1458cf0cc = 0;
-}
-}   // namespace f4m_1429a2a60
-
 // @f4 0x142b52970
 // `anonymous namespace'::`dynamic atexit destructor for 'ComponentMap''
 namespace f4m_142b52980 {

@@ -4,6 +4,7 @@
 #include "gamebryo/corelibs/nimain/nistream.h"
 #include "gamebryo/corelibs/niparticle/nipsysmodifier.h"
 #include "gamebryo/corelibs/niparticle/nipsysrotationmodifier.h"
+#include "gamebryo/corelibs/nisystem/nibinarystream.h"
 
 NiPSysRotationModifier::NiPSysRotationModifier() : m_fInitialRotSpeed(0.0f), m_fInitialRotSpeedVar(0.0f), m_fInitialRotAngle(0.0f),
                                                m_fInitialRotAngleVar(0.0f), m_kInitialAxis(NiPoint3::UNIT_X), m_bRandomInitialAxis(true),
@@ -30,6 +31,23 @@ NiObject *Create() {
 }
 
 }  // namespace CreateNS_NiPSysRotationModifier
+
+void NiPSysRotationModifier::LoadBinary(NiStream &kStream) {
+    NiPSysModifier::LoadBinary(kStream);
+    NiStreamLoadBinary(kStream, m_fInitialRotSpeed);
+    if (kStream.GetFileVersion() >= 0x14000002) {
+        NiStreamLoadBinary(kStream, m_fInitialRotSpeedVar);
+        NiStreamLoadBinary(kStream, m_fInitialRotAngle);
+        NiStreamLoadBinary(kStream, m_fInitialRotAngleVar);
+        unsigned char bRandomInitialAxis;
+        NiStreamLoadBinary(kStream, bRandomInitialAxis);
+        m_bRandomRotSpeedSign = bRandomInitialAxis != 0;
+    }
+    unsigned char bRandomRotSpeedSign;
+    NiStreamLoadBinary(kStream, bRandomRotSpeedSign);
+    m_bRandomInitialAxis = bRandomRotSpeedSign != 0;
+    m_kInitialAxis.LoadBinary(kStream);
+}
 
 void NiPSysRotationModifier::LinkObject(NiStream &kStream) {
     NiPSysModifier::LinkObject(kStream);

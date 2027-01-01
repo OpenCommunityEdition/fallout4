@@ -37,6 +37,7 @@ class __declspec(dllexport) hknpConstraint;
 #include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/niextradata.h"
 #include "gamebryo/corelibs/nimain/niobjectnet.h"
+#include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nitarray.h"
 #include "gamebryo/corelibs/nimain/nitcollection.h"
@@ -112,6 +113,7 @@ template _TREEITEM *const & BSSimpleList<_TREEITEM *>::GetItem() const;
 template BSSimpleList<_TREEITEM *> * BSSimpleList<_TREEITEM *>::GetNext() const;
 template unsigned int NiTArray<char const *, NiTMallocInterface<char const *>>::GetSize() const;
 template unsigned int NiTListBase<NiTPointerAllocator<unsigned __int64>, NiPointer<NiPSysModifier>>::GetSize() const;
+template struct Emit<NiPoint3 & (*)(NiPoint3 &, const hkVector4f &), &HK2NI>;
 template struct Emit<NiTransform & (*)(NiTransform &, const hkTransformf &), &HK2NI>;
 template struct Emit<float (*)(float), &HK2NI>;
 template bool NiTMapBase<DFALL<NiTMapItem<NiAVObject *, _TREEITEM *>>, NiAVObject *, _TREEITEM *>::IsKeysEqual(NiAVObject *, NiAVObject *) const;

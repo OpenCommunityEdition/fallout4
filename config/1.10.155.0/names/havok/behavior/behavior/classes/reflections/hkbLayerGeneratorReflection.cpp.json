@@ -1,7 +1,9 @@
 {
 "2": {
-"?DAT_1438587b8@f4m_142afd770@@3_KA": "hkbLayerGenerator_LayerInternalStateClass_Members+0x88",
-"?hkbLayerGeneratorLayerInternalStateFadingStateEnum@f4m_142afd770@@3_KA": "?hkbLayerGeneratorLayerInternalStateFadingStateEnum@@3PEBVhkClassEnum@@EB",
-"?init_hkbLayerGenerator_LayerInternalStateClass_Members@f4m_142afd770@@YAXXZ": "`dynamic initializer for 'hkbLayerGenerator_LayerInternalStateClass_Members''"
+"?hkClass_ctor@f4m_142afd6a0@@YAXPEAXPEBDHI_JH0I0I22HH@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
+"?hkbLayerGeneratorLayerInternalStateClass_f@f4m_142afd6a0@@3PAEA": "?hkbLayerGeneratorLayerInternalStateClass@@3VhkClass@@B",
+"?hkbLayerGeneratorLayerInternalStateEnums@f4m_142afd6a0@@3PAEA": "hkbLayerGeneratorLayerInternalStateEnums",
+"?hkbLayerGenerator_LayerInternalStateClass_Members_f@f4m_142afd6a0@@3PAEA": "hkbLayerGenerator_LayerInternalStateClass_Members",
+"?init_hkbLayerGeneratorLayerInternalStateClass@f4m_142afd6a0@@YAXXZ": "`dynamic initializer for 'hkbLayerGeneratorLayerInternalStateClass''"
 }
 }

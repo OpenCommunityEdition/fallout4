@@ -5,3 +5,5 @@
 
 template void hkAlgorithm::quickSort<hknpSparseCompactMapUtil::Entry>(hknpSparseCompactMapUtil::Entry *, int);
 template void hkAlgorithm::quickSort<hknpSparseCompactMapUtil::Entry, hkAlgorithm::less<hknpSparseCompactMapUtil::Entry>>(hknpSparseCompactMapUtil::Entry *, int, hkAlgorithm::less<hknpSparseCompactMapUtil::Entry>);
+template void hkAlgorithm::quickSortRecursive<hknpSparseCompactMapUtil::Entry, hkAlgorithm::less<hknpSparseCompactMapUtil::Entry>>(hknpSparseCompactMapUtil::Entry *, int, int, hkAlgorithm::less<hknpSparseCompactMapUtil::Entry>);
+template unsigned int hkAlgorithm::less<hknpSparseCompactMapUtil::Entry>::operator()(hknpSparseCompactMapUtil::Entry const &, hknpSparseCompactMapUtil::Entry const &);

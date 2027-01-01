@@ -363,18 +363,3 @@ bool lambda_14721343_op_call(void* context, ManagedObject* const& object)
     return true;
 }
 }   // namespace f4m_140c79590
-
-// @f4 0x142a97940
-// `anonymous namespace'::`dynamic initializer for 'paralyzeRegistrar''   paralysiseffect.cpp:54
-namespace f4m_142a97950 {
-extern unsigned char DAT_145a6abe4[];
-
-void ActiveEffectFactory_AutoAERegistrar_ctor(void*, uint32_t, void (*)(), int, void (*)());
-void ParalysisEffect_Instantiate();
-void CheckTarget_f();
-
-void init_paralyzeRegistrar()
-{
-    ActiveEffectFactory_AutoAERegistrar_ctor(DAT_145a6abe4, 21, ParalysisEffect_Instantiate, 0, CheckTarget_f);
-}
-}   // namespace f4m_142a97950

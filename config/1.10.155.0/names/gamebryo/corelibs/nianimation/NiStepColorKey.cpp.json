@@ -1,11 +1,8 @@
 {
 "2": {
 "?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
-"?GenInterpDefault@NiColorKey@f4m_141c50960@@KA?AVNiColorA@2@MPEAV12@W4KeyType@NiAnimationKey@2@IE@Z": "?GenInterpDefault@NiColorKey@@KA?AVNiColorA@@MPEAV1@W4KeyType@NiAnimationKey@@IE@Z",
-"?Insert@NiStepColorKey@f4m_141c50960@@KA_NMAEAPEAVNiAnimationKey@2@AEAI@Z": "?Insert@NiStepColorKey@@KA_NMAEAPEAVNiAnimationKey@@AEAI@Z",
 "?NiColorKey_LoadBinary@f4m_141c506a0@@YAXPEAUWeightSlot@1@PEAUOwner@1@@Z": "?LoadBinary@NiColorKey@@IEAAXAEAVNiStream@@@Z",
 "?NiStepColorKey_CreateFromStream@f4m_141c506a0@@YAPEAUWeightSlot@1@PEAUOwner@1@I@Z": "?CreateFromStream@NiStepColorKey@@KAPEAVNiAnimationKey@@AEAVNiStream@@I@Z",
-"?OkayToInsert@NiAnimationKey@f4m_141c50960@@SA_NMPEBV12@IAEAIE@Z": "?OkayToInsert@NiAnimationKey@@SA_NMPEBV1@IAEAIE@Z",
 "DAT_1438cc980": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
 "DAT_1438cce00": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
 "MemoryManager_UpdateInitState": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z"
@@ -14,7 +11,6 @@
 "?Interpolate@NiStepColorKey@f4m_141c50b40@@KAXMPEBVNiAnimationKey@2@0PEAX@Z": "?Interpolate@NiStepColorKey@@KAXMPEBVNiAnimationKey@@0PEAX@Z"
 },
 "4": {
-"?NiStepColorKey_Copy@f4m_141c50810@@YAXPEAI0@Z": "?Copy@NiStepColorKey@@KAXPEAVNiAnimationKey@@PEBV2@@Z",
 "?NiStepColorKey_RegisterLoader@f4m_142af2150@@YAIXZ": "?RegisterLoader@NiStepColorKey@@SAHXZ",
 "?NiStepColorKeyautoloaderresult@f4m_142af2150@@3IA": "?NiStepColorKeyautoloaderresult@@3HA",
 "?init_theNiStepColorKeyautoloader@f4m_142af2150@@YAXXZ": "`dynamic initializer for 'theNiStepColorKeyautoloader''",

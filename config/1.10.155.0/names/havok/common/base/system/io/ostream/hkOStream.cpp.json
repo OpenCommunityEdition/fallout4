@@ -9,8 +9,6 @@
 "?DAT_142dc3e70@@3DA": "??_C@_0M@HDGLHCEF@?$HM?$CFf?0?$CFf?0?$CFf?$HM?6?$AA@"
 },
 "6": {
-"??0hkOstream@f4m_14174cba0@@QEAA@PEBD@Z": "??0hkOstream@@QEAA@PEBD@Z",
-"??6hkOstream@f4m_14174cfc0@@QEAAAEAV01@VhkBool@1@@Z": "??6hkOstream@@QEAAAEAV0@VhkBool@@@Z",
 "??6hkOstream@f4m_14174d200@@QEAAAEAV01@AEBVhkSimdFloat32@1@@Z": "??6hkOstream@@QEAAAEAV0@AEBVhkSimdFloat32@@@Z",
 "??6hkOstream@f4m_14174d3a0@@QEAAAEAV01@AEBUhkTransformf@1@@Z": "??6hkOstream@@QEAAAEAV0@AEBVhkTransformf@@@Z",
 "??6hkOstream@f4m_14174d3a0@@QEAAAEAV01@AEBVhkMatrix3f@1@@Z": "??6hkOstream@@QEAAAEAV0@AEBVhkMatrix3f@@@Z",
@@ -20,7 +18,6 @@
 "??6hkOstream@f4m_14174d550@@QEAAAEAV01@AEBUhkTransformd@1@@Z": "??6hkOstream@@QEAAAEAV0@AEBVhkTransformd@@@Z",
 "??6hkOstream@f4m_14174d550@@QEAAAEAV01@AEBVhkMatrix3d@1@@Z": "??6hkOstream@@QEAAAEAV0@AEBVhkMatrix3d@@@Z",
 "??6hkOstream@f4m_14174d550@@QEAAAEAV01@AEBVhkVector4d@1@@Z": "??6hkOstream@@QEAAAEAV0@AEBVhkVector4d@@@Z",
-"??_7hkOstream@f4m_14174cba0@@6B@": "??_7hkOstream@@6B@",
 "?DAT_142c4bde0@f4m_14174d0b0@@3EA": "??_C@_02GMHACPFF@?$CFu?$AA@",
 "?DAT_142c4bde0@f4m_14174d150@@3PADA": "??_C@_02GMHACPFF@?$CFu?$AA@",
 "?DAT_142c4c190@f4m_14174d1a0@@3QBDB": "??_C@_02NJPGOMH@?$CFf?$AA@",
@@ -58,7 +55,6 @@
 "?hkOstream_op_shift_left_7@f4m_14174d150@@YAPEAUParserContext_14174d150@1@PEAU21@I@Z": "??6hkOstream@@QEAAAEAV0@I@Z",
 "?hkOstream_op_shift_left_8@f4m_14174d260@@YAAEAVhkOstream@1@PEAV21@AEBUhkVector4f@1@@Z": "??6hkOstream@@QEAAAEAV0@AEBVhkVector4f@@@Z",
 "?hkOstream_op_shift_left_9@f4m_14174d2c0@@YAAEAVhkOstream@1@PEAV21@AEBUhkVector4f@1@@Z": "??6hkOstream@@QEAAAEAV0@AEBVhkQuaternionf@@@Z",
-"?hkSingleton_s_instance@f4m_14174cba0@@3PEAVhkFileSystem@1@EA": "?s_instance@?$hkSingleton@VhkFileSystem@@@@2PEAVhkFileSystem@@EA",
 "?hkString_snprintf@f4m_14174cf70@@YAXPEAXIPEBD0@Z": "?snprintf@hkString@@YAHPEADHPEBDZZ",
 "?hkString_snprintf@f4m_14174d060@@YAXPEAXIPEBEH@Z": "?snprintf@hkString@@YAHPEADHPEBDZZ",
 "?hkString_snprintf@f4m_14174d0b0@@YAXPEAXIPEBXG@Z": "?snprintf@hkString@@YAHPEADHPEBDZZ",
@@ -79,7 +75,6 @@
 "?vsnprintf@hkString@f4m_14174d710@@YAHPEADHPEBDPEAX@Z": "?vsnprintf@hkString@@YAHPEADHPEBDPEAX@Z",
 "?writeString@f4m_14174d830@@YAXPEAUhkOStreamVtable_14174d830@1@PEBD@Z": "writeString",
 "?writeString_f@f4m_14174cf70@@YAXPEAX0@Z": "writeString",
-"?writeString_f@f4m_14174cfc0@@YAXPEAVhkStreamWriter@1@PEBD@Z": "writeString",
 "?writeString_f@f4m_14174d030@@YAXPEAX@Z": "writeString",
 "?writeString_f@f4m_14174d060@@YAXPEAXPEBX@Z": "writeString",
 "?writeString_f@f4m_14174d0b0@@YAXPEAXPEBX@Z": "writeString",

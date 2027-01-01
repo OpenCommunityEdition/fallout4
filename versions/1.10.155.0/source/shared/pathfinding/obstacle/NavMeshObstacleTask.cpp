@@ -1,5 +1,6 @@
 #include "bsmenu/idebugtext.h"
 #include "bsmenu/idebugtextdefs.h"
+#include "bspathfinding/bsnavmesh.h"
 #include "bspathfinding/bsnavmeshobstacledata.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/pathfinding/obstacle/navmeshobstacletask.h"
@@ -30,3 +31,5 @@ void ObstacleTaskNavMeshOperation::PrintDebugText(DEBUGTEXT_LOCATION aLoc, IDebu
     }
     apText->PrintLine(aLoc, DTJ_LEFT, format, spObstacle->SourceFormID);
 }
+
+ObstacleTaskData::~ObstacleTaskData() {}

@@ -84,24 +84,9 @@
 "__ImageBase": "_sub_140000000"
 },
 "6": {
-"??$_collideAndSolveSingleCollidable@VhclSphereShape@f4m_14202b8d0@@VhclRegularContactHandler@2@@f4m_14202b8d0@@YAXPEBVhclCollidable@0@AEBV?$hkArray@GUhkContainerHeapAllocator@@@@AEBV?$hkArray@MUhkContainerHeapAllocator@@@@2PEAVhclSimClothInstance@0@MAEAVhclRegularContactHandler@0@@Z": "_collideAndSolveSingleCollidable<hclSphereShape,hclRegularContactHandler>",
 "??0hclPlaneShape@f4m_142029fc0@@QEAA@AEBVhkVector4f@@@Z": "??0hclPlaneShape@@QEAA@AEBVhkVector4f@@@Z",
-"??0hclSphereShape@f4m_14202b8d0@@QEAA@AEBVhkSphere@1@@Z": "??0hclSphereShape@@QEAA@AEBVhkSphere@@@Z",
 "?collideAndSolveSingleCollidable@f4m_142029fc0@@YAXPEBVhclCollidable@1@AEBV?$hkArrayBase@G@@AEBV?$hkArrayBase@M@@2PEAVhclSimClothInstance@1@MAEAVhclPinchedContactHandlerCPU@1@@Z": "_collideAndSolveSingleCollidable<hclPlaneShape,hclPinchedContactHandlerCPU>",
-"?hclShape_s_kEpsilon@f4m_14202b8d0@@3VhkVector4f@@B": "?s_kEpsilon@hclShape@@2T__m128@@A",
 "hkVector4fComparison_maskToComparison_3": "hkVector4fComparison_maskToComparison"
-},
-"7": {
-"??$_collideAndSolveSingleCollidable@VhclCapsuleShape@f4m_142026100@@VhclPinchedContactHandlerCPU@2@@f4m_142026100@@YAXPEBVhclCollidable@0@AEBU?$hkLocalArray@G@0@AEBU?$hkLocalArray@M@0@2PEAUhclSimClothInstance@0@MAEAVhclPinchedContactHandlerCPU@0@@Z": "_collideAndSolveSingleCollidable<hclCapsuleShape,hclPinchedContactHandlerCPU>",
-"??0hclCapsuleShape@f4m_142026100@@QEAA@AEBVhkVector4f@@0M@Z": "??0hclCapsuleShape@@QEAA@AEBVhkVector4f@@0M@Z",
-"?hclShape_s_kEpsilon@f4m_142026100@@3VhkVector4f@@B": "?s_kEpsilon@hclShape@@2T__m128@@A",
-"hkVector4fComparison_maskToComparison_f": "hkVector4fComparison_maskToComparison"
-},
-"8": {
-"??$_collideAndSolveSingleCollidable@VhclCapsuleShape@f4m_142026b80@@VhclRegularContactHandler@2@@f4m_142026b80@@YAXPEBVhclCollidable@0@AEBV?$hkLocalArray@G@0@AEBV?$hkLocalArray@M@0@2PEAVhclSimClothInstance@0@MAEAVhclRegularContactHandler@0@@Z": "_collideAndSolveSingleCollidable<hclCapsuleShape,hclRegularContactHandler>",
-"??0hclCapsuleShape@f4m_142026b80@@QEAA@AEBVhkVector4f@@0M@Z": "??0hclCapsuleShape@@QEAA@AEBVhkVector4f@@0M@Z",
-"?hclShape_s_kEpsilon@hclShape@f4m_142026b80@@2VhkVector4f@@B": "?s_kEpsilon@hclShape@@2T__m128@@A",
-"hkVector4fComparison_maskToComparison_f": "hkVector4fComparison_maskToComparison"
 },
 "9": {
 "??$_collideAndSolveSingleCollidable@VhclPlaneShape@f4m_14202a860@@VhclRegularContactHandler@2@@f4m_14202a860@@YAXPEBVhclCollidable@0@AEBU?$hkLocalArray@G@0@AEBU?$hkLocalArray@M@0@2PEAUhclSimClothInstance@0@MAEAVhclRegularContactHandler@0@@Z": "_collideAndSolveSingleCollidable<hclPlaneShape,hclRegularContactHandler>",

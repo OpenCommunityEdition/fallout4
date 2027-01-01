@@ -9,52 +9,6 @@
 #include "BSTArray.h"
 #include <intrin.h>
 
-// @f4 0x1401690f0
-// TESTexture::InitializeDataComponent   testexture.cpp:41
-namespace f4m_140169100 {
-// AlchemyItem, virtual function slot 2 (src: RTTI).
-struct BSFixedString {
-    void BSFixedString_ctor_2(const char* text);   // BSFixedString::BSFixedString(char const*)
-    void* data;
-};
-
-// Stand-in for the subobject at offset 8 of the item.
-struct ItemSubobject {
-    void BSFixedString_op_assign(const BSFixedString& text);
-};
-
-struct AlchemyItem {
-    void* vtable;                 // 0x00
-    ItemSubobject sub;            // 0x08
-
-    void TESTexture_InitializeDataComponent();
-};
-
-extern int DAT_1458d4178;                        // one-time initialization flag
-extern BSFixedString DAT_1458d4170;              // lazily constructed static string
-extern char DAT_142c4bb83[];                     // string used to build the static
-extern char QEmptyString_2_destroy_empty[];                     // argument passed to atexit_f
-extern __declspec(thread) int etMemContextS;     // thread-local slot (SECREL 0x9c0)
-extern int _tls_index;
-void atexit_f(void* arg);
-
-struct TlsSave { int value; };
-
-void AlchemyItem::TESTexture_InitializeDataComponent() {
-    TlsSave saved;
-    saved.value = etMemContextS;
-    etMemContextS = 0x62;
-    int flags = DAT_1458d4178;
-    if (!(flags & 1)) {
-        DAT_1458d4178 = flags | 1;
-        DAT_1458d4170.BSFixedString_ctor_2(DAT_142c4bb83);
-        atexit_f(QEmptyString_2_destroy_empty);
-    }
-    sub.BSFixedString_op_assign(DAT_1458d4170);
-    etMemContextS = saved.value;
-}
-}   // namespace f4m_140169100
-
 // @f4 0x140169220
 // TESTexture::CompareComponent   testexture.cpp:124
 namespace f4m_140169230 {

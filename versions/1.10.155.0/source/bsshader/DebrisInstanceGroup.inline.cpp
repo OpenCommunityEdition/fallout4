@@ -12,7 +12,6 @@ namespace NVFlex { class __declspec(dllexport) DebrisInstanceGroupPass; }
 #include "bscore/bstalignedheaparrayallocator.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
-#include "bsgraphics/win32/bsgraphicsrenderer_win32.h"
 #include "bsmain/bsqueuedresourcecollection.h"
 #include "bsmain/bstexturedb.h"
 #include "bsresource/bsresourceentrydb.h"

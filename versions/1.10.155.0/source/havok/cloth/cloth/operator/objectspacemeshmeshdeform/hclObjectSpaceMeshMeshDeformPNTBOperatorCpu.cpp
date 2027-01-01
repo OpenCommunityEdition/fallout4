@@ -4,16 +4,14 @@
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/source/cloth/cloth/buffer/usage/hclbufferusage.h"
 #include "havok/source/cloth/cloth/cloth/hclclothinstance.h"
-#include "havok/source/cloth/cloth/operator/hcloperator.h"
-#include "havok/source/cloth/cloth/operator/hcloperatortype.h"
-#include "havok/source/common/base/container/array/hkarray.h"
 
 hclObjectSpaceMeshMeshDeformPNTBOperator::hclObjectSpaceMeshMeshDeformPNTBOperator() :
-                                                                                   hclObjectSpaceMeshMeshDeformOperator(HCL_OPERATOR_OBJECTSPACE_MESH_MESH_DEFORM_PNTB) {
+    hclObjectSpaceMeshMeshDeformOperator(HCL_OPERATOR_OBJECTSPACE_MESH_MESH_DEFORM_PNTB) {
     m_name = "Object-Space Mesh Mesh Deform Operator (PNTB)";
 }
 
-hclObjectSpaceMeshMeshDeformPNTBOperator::~hclObjectSpaceMeshMeshDeformPNTBOperator() {}
+hclObjectSpaceMeshMeshDeformPNTBOperator::~hclObjectSpaceMeshMeshDeformPNTBOperator() {
+}
 
 unsigned int hclObjectSpaceMeshMeshDeformPNTBOperator::spuElfsSupported() const {
     return 1;

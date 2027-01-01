@@ -506,69 +506,6 @@ const IAIWorldLocation* BGSPackageDataObjectList::AllocateLocation(AIWorldLocati
 }
 }   // namespace f4m_1406af1a0
 
-// @f4 0x1406af2f0
-// BGSPackageDataObjectList::IsRefAtLocation   bgspackagedataobjectlist.cpp:483
-namespace f4m_1406af300 {
-extern __declspec(thread) int32_t etMemContextS;
-
-struct MemoryContextGuard {
-    int32_t iPrevious;
-
-    MemoryContextGuard(int32_t iNewContext)
-        : iPrevious(etMemContextS)
-    {
-        etMemContextS = iNewContext;
-    }
-
-    ~MemoryContextGuard() {
-        etMemContextS = iPrevious;
-    }
-};
-
-class AIWorldLocationContext;
-class TESObjectREFR;
-
-class ObjectListItem {
-public:
-    virtual ~ObjectListItem();
-    virtual void v1();
-    virtual void v2();
-    virtual bool IsRefAtLocation(AIWorldLocationContext& arContext, TESObjectREFR* apThatRef) const;
-};
-
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    T& operator[](uint32_t aIndex) const {
-        return static_cast<T*>(Allocator::data)[aIndex];
-    }
-};
-
-class BGSPackageDataObjectList {
-public:
-    virtual ~BGSPackageDataObjectList();
-    virtual void v1();
-    virtual void v2();
-    virtual bool IsRefAtLocation(AIWorldLocationContext& arContext, TESObjectREFR* apThatRef) const;
-
-    uint8_t pad08[0x18];
-    BSTArray<ObjectListItem, BSTArrayHeapAllocator> Array;
-    float fRadius;
-};
-
-// src: PC_PDB_2019 0x1406af300
-bool BGSPackageDataObjectList::IsRefAtLocation(
-    AIWorldLocationContext& arContext,
-    TESObjectREFR* apThatRef) const
-{
-    MemoryContextGuard kGuard(0x70);
-    if (Array.size != 0) {
-        return Array[0].IsRefAtLocation(arContext, apThatRef);
-    }
-    return false;
-}
-}   // namespace f4m_1406af300
-
 // @f4 0x1406af380
 // BGSPackageDataObjectList::GetObjectA   bgspackagedataobjectlist.cpp:508
 namespace f4m_1406af390 {

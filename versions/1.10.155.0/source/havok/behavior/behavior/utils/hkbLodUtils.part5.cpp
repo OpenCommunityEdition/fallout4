@@ -361,22 +361,3 @@ void hkbLodUtils_fillWeights(int count, float* dest)
     }
 }
 }   // namespace f4m_1418a6e70
-
-// @f4 0x1418a6f80
-// hkbLodUtils::clearWeights   hkblodutils.cpp:316
-namespace f4m_1418a6f90 {
-class hkbLodUtils
-{
-public:
-    static void clearWeights(int numWeightsBones, float* weightsInOut);
-};
-
-// src: PC_PDB_2019 0x1418a6f90
-void hkbLodUtils::clearWeights(int numWeightsBones, float* weightsInOut)
-{
-    size_t bytes = (size_t)numWeightsBones * sizeof(float);
-    float* p = weightsInOut;
-    for (int n = (int)(bytes >> 2) - 1; n >= 0; --n)
-        *p++ = 0.0f;
-}
-}   // namespace f4m_1418a6f90

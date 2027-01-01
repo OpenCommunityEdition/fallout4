@@ -1,20 +1,6 @@
 #include "f4_common.h"
 
 
-// @f4 0x1427db1a0
-// ImageSpaceManager::CreatePartialScreenGeometry   imagespacemanager.cpp:693
-namespace f4m_1427db1b0 {
-extern uint32_t BSGraphics_gRenderTargetManager;
-extern uint32_t DAT_14384fd34;
-void ImageSpaceManager_CreatePartialScreenGeometry(void* object, float x, float y);
-
-// Runs ImageSpaceManager_CreatePartialScreenGeometry with the position scaled by the screen size at 0x14384fd30.
-void ImageSpaceManager_CreatePartialScreenGeometry_2(void* object, uint32_t x, uint32_t y)
-{
-    ImageSpaceManager_CreatePartialScreenGeometry(object, static_cast<float>(x) / static_cast<float>(BSGraphics_gRenderTargetManager), static_cast<float>(y) / static_cast<float>(DAT_14384fd34));
-}
-}   // namespace f4m_1427db1b0
-
 // @f4 0x142802900
 // BSImagespaceShaderBrightPassHDRBlurY15_1024CS::GetImagespaceFXMacros   bsimagespaceshaderblurcs.h:763
 namespace f4m_142802910 {

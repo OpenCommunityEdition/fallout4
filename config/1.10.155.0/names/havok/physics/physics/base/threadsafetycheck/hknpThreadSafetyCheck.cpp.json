@@ -1,8 +1,5 @@
 {
 "2": {
-"??0hkCriticalSection@f4m_1414b2460@@QEAA@H@Z": "??0hkCriticalSection@@QEAA@H@Z",
-"??0hknpThreadSafetyCheck@f4m_1414b2460@@QEAA@XZ": "??0hknpThreadSafetyCheck@@QEAA@XZ",
-"?DAT_142dba240@f4m_1414b2460@@3QBDB": "??_C@_0DB@NBGBDCPF@Base?2ThreadSafetyCheck?2hknpThrea@",
 "?releaseReadAccess@hknpThreadSafetyCheck@f4m_1414b2640@@QEAAXXZ": "?releaseReadAccess@hknpThreadSafetyCheck@@QEAAXXZ"
 },
 "3": {

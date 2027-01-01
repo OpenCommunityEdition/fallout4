@@ -10,48 +10,6 @@
 #include "BSTArray.h"
 #include <stdlib.h>
 
-// @f4 0x1416e6f60
-// hknpMotionPropertiesLibrary::hknpMotionPropertiesLibrary   hknpmotionpropertieslibrary.cpp:18
-namespace f4m_1416e6f70 {
-class hkReferencedObject {
-public:
-    hkReferencedObject() throw() : m_referenceCount(1), m_memSizeAndFlags(0xffff) {}
-    virtual ~hkReferencedObject();
-
-    uint16_t m_referenceCount;
-    uint16_t m_memSizeAndFlags;
-};
-
-struct hkSignal {
-    hkSignal() throw() : slots(0) {}
-    void* slots;
-};
-
-struct hkFreeListArray {
-    hkFreeListArray() throw() : elements(0), numElements(0), firstFree(0x80000000), lastFree(-1) {}
-    void* elements;
-    int numElements;
-    uint32_t firstFree;
-    int lastFree;
-};
-
-class hknpMotionPropertiesLibrary : public hkReferencedObject {
-public:
-    hknpMotionPropertiesLibrary(int initialCapacity) throw();
-    virtual ~hknpMotionPropertiesLibrary();
-
-    hkSignal m_entryAddedSignal;
-    hkSignal m_entryModifiedSignal;
-    hkSignal m_entryRemovedSignal;
-    hkFreeListArray m_entries;
-};
-
-// src: PC_PDB_2019 0x1416e6f70
-hknpMotionPropertiesLibrary::hknpMotionPropertiesLibrary(int initialCapacity) throw()
-{
-}
-}   // namespace f4m_1416e6f70
-
 // @f4 0x1416e6fa0
 // hknpMotionPropertiesLibrary::hknpMotionPropertiesLibrary   hknpmotionpropertieslibrary.cpp:33
 namespace f4m_1416e6fb0 {
@@ -468,42 +426,6 @@ void hknpMotionPropertiesLibrary::updateEntry(hknpMotionPropertiesId id, hknpMot
 }
 }   // namespace f4m_1416e72c0
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-
-// @f4 0x1416e7f60
-// hknpMotionPropertiesLibrary::`scalar deleting destructor'
-namespace f4m_1416e7f70 {
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
-extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" void hknpMotionPropertiesLibrary_dtor(void* self);
-
-struct Allocator {
-    virtual void v0();
-    virtual void v1();
-    virtual void Free(void* p, uint32_t size);
-};
-
-struct TlsBlock {
-    uint8_t unk00[0x58];
-    Allocator* alloc58;
-};
-
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
-};
-
-hkObj* target_1416e7f70(hkObj* self, uint32_t flags) {
-    hknpMotionPropertiesLibrary_dtor(self);
-    if (flags & 1) {
-        uint16_t sz = self->memSizeAndFlags;
-        uint32_t allocSize = (sz == 0xffff) ? 0x40 : sz;
-        TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, allocSize);
-    }
-    return self;
-}
-}   // namespace f4m_1416e7f70
 
 // @f4 0x1416e8170
 // hkFreeListArray<hknpMotionProperties,hknpMotionPropertiesId,8,hknpMotionProperties::FreeListArrayOperations>::allocate   hkfreelistarray.inl:121

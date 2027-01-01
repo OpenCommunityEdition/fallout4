@@ -122,6 +122,13 @@ NiColor GetHUDAltWarningColor() {
 
 namespace {
 
+BSFixedString HealthMeterFunc("SetHealthMeterPercent");
+BSFixedString MagickaMeterFunc("SetMagickaMeterPercent");
+BSFixedString StaminaMeterFunc("SetStaminaMeterPercent");
+BSFixedString MagickaFlashFunc("StartMagickaBlinking");
+BSFixedString StaminaFlashFunc("StartStaminaBlinking");
+BSFixedString StaminaHideFunc("FadeOutStamina");
+
 const BSFixedString &QfHUD_HPDial() {
     static BSFixedString fHUD_HPDialStr("fHUD_HPDial");
     return fHUD_HPDialStr;
@@ -286,6 +293,8 @@ BSEventNotifyControl MainStatusHandler::ProcessEvent(const MainStatus::StageEven
         InitPAHUDActorValuePointers();
     return Continue;
 }
+
+PowerArmorHUDUtils::MainStatusHandler StatusHandler;
 
 void UpdateModStatusIndicator() {
     for (unsigned int i = 0; i < 6; ++i) {

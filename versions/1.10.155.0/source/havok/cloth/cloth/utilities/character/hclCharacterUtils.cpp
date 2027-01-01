@@ -48,6 +48,13 @@ void hclCharacterUtils::transferMotionPrevBufferOnly(hclSimClothInstance *apHclS
             apHclSimClothInstance->m_particlePositionsPrevious[static_cast<int>(i)]);
 }
 
+void hclCharacterUtils::_calculateWorldDelta(const hkQsTransformf &worldFromOldModelTransform,
+    const hkQsTransformf &worldFromNewModelTransform, hkQsTransformf &worldDeltaOut) {
+    hkQsTransformf oldModelFromWorld;
+    oldModelFromWorld.setInverse(worldFromOldModelTransform);
+    worldDeltaOut.setMul(worldFromNewModelTransform, oldModelFromWorld);
+}
+
 void hclCharacterUtils::teleport(hclClothInstance *apHclClothInstance, const hkQsTransformf &arQsTransformf,
                                  const hkQsTransformf &arQsTransformf2, hkQsTransformf &arQsTransformf3, hkBool aBool) {
     _calculateWorldDelta(arQsTransformf, arQsTransformf2, arQsTransformf3);

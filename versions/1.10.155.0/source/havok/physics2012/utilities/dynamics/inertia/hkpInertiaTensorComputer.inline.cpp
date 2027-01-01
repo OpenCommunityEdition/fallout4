@@ -1,6 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hkpInertiaTensorComputer.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) hkpMultiSphereShape;
+class __declspec(dllexport) hkpConvexTransformShape;
 
 #include <xmmintrin.h>
 #include "havok/common/base/container/array/hkarray.h"
@@ -28,6 +29,8 @@ __m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
 
 
 template void hkSimdFloat32::div<(hkMathAccuracyMode)0, (hkMathDivByZeroMode)0>(hkSimdFloat32 const &);
+template hkVector4f const & hkpCapsuleShape::getVertex<1>() const;
+template hkVector4f const & hkpCapsuleShape::getVertex<0>() const;
 
 
 template void hkSimdFloat32::setDiv<(hkMathAccuracyMode)0, (hkMathDivByZeroMode)0>(hkSimdFloat32 const &, hkSimdFloat32 const &);

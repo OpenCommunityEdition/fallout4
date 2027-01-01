@@ -7,3 +7,10 @@ class __declspec(dllexport) hkpSphereBoxAgent;
 
 __m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
 __m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
+
+
+
+
+
+
+

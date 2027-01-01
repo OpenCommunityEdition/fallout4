@@ -46,76 +46,6 @@ Holder_140cda2f0* BGSSaveLoadFile_ctor(Holder_140cda2f0* holder, Source_140cda2f
 }
 }   // namespace f4m_140cda2f0
 
-// @f4 0x140cda3d0
-// BGSSaveLoadFile::Read   bgssaveloadfile.cpp:45
-namespace f4m_140cda3e0 {
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void BGSSaveLoadFile_Read(char* arg0)
-{
-    char* value1 = *reinterpret_cast<char**>((arg0 + 0x108));
-    char* value2 = *reinterpret_cast<char**>(value1);
-    char* result3 = (*reinterpret_cast<char* (***)(char*)>(value1))[5](value1);
-    *reinterpret_cast<uint64_t*>((value1 + 0x8)) += reinterpret_cast<uint64_t>(result3);
-}
-}   // namespace f4m_140cda3e0
-
-// @f4 0x140cda400
-// BGSSaveLoadFile::Write   bgssaveloadfile.cpp:50
-namespace f4m_140cda410 {
-// A file object whose concrete write routine sits at vtable slot 0x30 (BSFile::DoWrite).
-struct BSFileVtbl {
-    char pad[0x30];
-    __int64(__fastcall* DoWrite)(void* apFile, const void* apBuffer, unsigned __int64 aiBytes);
-};
-
-struct BSFile {
-    BSFileVtbl* vtable;             // 0x00
-    __int64 m_uiAbsoluteCurrentPos; // 0x08
-
-    __int64 DoWrite(const void* apBuffer, unsigned __int64 aiBytes) {
-        return vtable->DoWrite(this, apBuffer, aiBytes);
-    }
-};
-
-// src: PDB 1.10.155
-struct BGSSaveLoadFile {
-    char pSaveFileName[260];             // 0x000
-    BSFile* pFile;                       // 0x108
-    unsigned int iSimulatedFileSize;     // 0x110
-    unsigned int iSimulatedFilePosition; // 0x114
-
-    unsigned __int64 Write(const void* apBuffer, unsigned __int64 aiBytes);
-};
-
-// src: PDB 1.10.155 (the save/load manager behind pSaveLoadManager)
-struct BGSSaveLoadManager {
-    char pad[0x3C];
-    bool bSimulatedMode;
-};
-
-extern BGSSaveLoadManager* pSaveLoadManager_f; // src: PDB 1.10.155
-
-// src: PDB 1.10.155  BGSSaveLoadFile::Write
-unsigned __int64 BGSSaveLoadFile::Write(const void* apBuffer, unsigned __int64 aiBytes) {
-    if (pSaveLoadManager_f->bSimulatedMode) {
-        unsigned int iSize = iSimulatedFileSize;
-        unsigned int iPosition = iSimulatedFilePosition;
-        unsigned int iRoom = iSize - iPosition;
-        if (aiBytes > iRoom) {
-            iSimulatedFileSize = iSimulatedFileSize - iRoom + (unsigned int)aiBytes;
-        }
-        unsigned int iNewPosition = iSimulatedFilePosition + (unsigned int)aiBytes;
-        iSimulatedFilePosition = iNewPosition;
-        return aiBytes;
-    }
-
-    BSFile* pFile = this->pFile;
-    __int64 iWritten = pFile->DoWrite(apBuffer, aiBytes);
-    pFile->m_uiAbsoluteCurrentPos += iWritten;
-    return iWritten;
-}
-}   // namespace f4m_140cda410
-
 // @f4 0x140cda4b0
 // BGSSaveLoadFile::GetFilePosition   bgssaveloadfile.cpp:81
 namespace f4m_140cda4c0 {
@@ -138,30 +68,6 @@ uint64_t BGSSaveLoadFile_GetFilePosition(uint64_t arg1)
     return value5;
 }
 }   // namespace f4m_140cda4c0
-
-// @f4 0x140cda5a0
-// BGSSaveLoadFile::GetFileName   bgssaveloadfile.cpp:114
-namespace f4m_140cda5b0 {
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* BGSSaveLoadFile_GetFileName(char* arg0)
-{
-    char* value1 = *reinterpret_cast<char**>((arg0 + 0x108));
-    if (value1 != 0) {
-        return (value1 + 0x6C);
-    }
-    return "Unknown";
-}
-}   // namespace f4m_140cda5b0
-
-// @f4 0x140cda680
-// BGSSaveLoadFile::SetSaveFileName   bgssaveloadfile.cpp:119
-namespace f4m_140cda690 {
-// Copies a_source into a 260-character buffer (MAX_PATH) with the bounds-checked C runtime copy.
-void BGSSaveLoadFile_SetSaveFileName(char* a_buffer, const char* a_source)
-{
-	strcpy_s(a_buffer, 260, a_source);
-}
-}   // namespace f4m_140cda690
 
 // @f4 0x140cda6a0
 // BGSSaveLoadFileEntry::BGSSaveLoadFileEntry   bgssaveloadfile.cpp:137
@@ -203,56 +109,6 @@ uint64_t BGSSaveLoadFileEntry_ctor(uint8_t* a0, uint8_t* a1, uint32_t a2)
 }
 }   // namespace f4m_140cda6b0
 
-// @f4 0x140cda770
-// BGSSaveLoadFileEntry::~BGSSaveLoadFileEntry   bgssaveloadfile.cpp:146
-namespace f4m_140cda780 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager DAT_1438cc980;  // the heap manager singleton
-extern int DAT_1438cce00;            // its construction state, 2 once constructed
-
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void BGSSaveLoadFileEntry_dtor(char* arg0)
-{
-    int value1 = DAT_1438cce00;
-    char* value2 = *reinterpret_cast<char**>(arg0);
-    if (value1 != 2) {
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-    }
-    DAT_1438cc980.Deallocate(value2, false);
-    int value5 = DAT_1438cce00;
-    char* value6 = *reinterpret_cast<char**>((arg0 + 0x20));
-    if (value5 != 2) {
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-    }
-    DAT_1438cc980.Deallocate(value6, false);
-    int value10 = DAT_1438cce00;
-    char* value11 = *reinterpret_cast<char**>((arg0 + 0x18));
-    if (value10 != 2) {
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-    }
-    DAT_1438cc980.Deallocate(value11, false);
-    int value15 = DAT_1438cce00;
-    char* value16 = *reinterpret_cast<char**>((arg0 + 0x8));
-    if (value15 != 2) {
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-    }
-    DAT_1438cc980.Deallocate(value16, false);
-    int value20 = DAT_1438cce00;
-    char* value21 = *reinterpret_cast<char**>((arg0 + 0x10));
-    if (value20 != 2) {
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-    }
-    DAT_1438cc980.Deallocate(value21, false);
-    int value25 = DAT_1438cce00;
-    char* value26 = *reinterpret_cast<char**>((arg0 + 0x28));
-    if (value25 != 2) {
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-    }
-    DAT_1438cc980.Deallocate(value26, false);
-}
-}   // namespace f4m_140cda780
-
 // @f4 0x140cda9f0
 // BGSSaveLoadFileEntry::GetPlayerName   bgssaveloadfile.cpp:355
 namespace f4m_140cdaa00 {
@@ -273,51 +129,6 @@ void* LazyObject::BGSSaveLoadFileEntry_GetPlayerName()
     return object;
 }
 }   // namespace f4m_140cdaa00
-
-// @f4 0x140cdaa90
-// BGSSaveLoadFileEntry::GetScreenshot   bgssaveloadfile.cpp:204
-namespace f4m_140cdaaa0 {
-struct Manager_140cdaaa0;
-struct Entry_140cdaaa0;
-struct Target_140cdaaa0;
-
-struct Request_140cdaaa0 {
-	void* unk00;
-	uint8_t unk08[0x3c];
-	uint32_t unk44;
-	uint32_t unk48;
-	uint32_t unk4c;
-	uint8_t unk50[0x10];
-	uint32_t unk60;
-	uint8_t unk64;
-};
-
-extern Manager_140cdaaa0* pSaveLoadManager_f;
-
-Entry_140cdaaa0* BGSSaveLoadManager_OpenSaveFile(Manager_140cdaaa0* manager, void* source, uint32_t first, uint32_t second, uint32_t extra);
-void BGSSaveLoadFileEntry_LoadData_2(Request_140cdaaa0* request, Entry_140cdaaa0* entry);
-void BGSSaveLoadHeader_LoadScreenshot(Target_140cdaaa0* target, Entry_140cdaaa0* entry, uint32_t a, uint32_t b, uint32_t c, uint32_t mode, uint32_t d);
-void BGSSaveLoadManager_CloseSaveFile(Manager_140cdaaa0* manager, Entry_140cdaaa0* entry, uint32_t flags);
-
-void BGSSaveLoadFileEntry_GetScreenshot(Request_140cdaaa0* request, uint32_t mode, Target_140cdaaa0* target, uint32_t last)
-{
-	uint32_t a, b, c;
-	if (mode == 0) {
-		a = request->unk4c;
-		b = request->unk44;
-		c = request->unk48;
-	} else {
-		c = b = a = 0;
-	}
-	Entry_140cdaaa0* entry = BGSSaveLoadManager_OpenSaveFile(pSaveLoadManager_f, request->unk00, 0, 0, request->unk60);
-	if (entry) {
-		if (!request->unk64)
-			BGSSaveLoadFileEntry_LoadData_2(request, entry);
-		BGSSaveLoadHeader_LoadScreenshot(target, entry, a, b, c, mode, last);
-		BGSSaveLoadManager_CloseSaveFile(pSaveLoadManager_f, entry, 0);
-	}
-}
-}   // namespace f4m_140cdaaa0
 
 // @f4 0x140cdabf0
 // BGSSaveLoadFileEntry::CalculateFileTime   bgssaveloadfile.cpp:271
@@ -445,50 +256,3 @@ void BGSSaveLoadFileEntry_LoadData(Object* apThis)
 	}
 }
 }   // namespace f4m_140cdad80
-
-// @f4 0x140cdae10
-// BGSSaveLoadFileEntry::LoadData   bgssaveloadfile.cpp:254
-namespace f4m_140cdae20 {
-extern "C" void BGSSaveLoadHeader_LoadHeaderData(void* self, void* a);
-extern "C" bool BGSSaveLoadManager_IsSaveFileNameCustom(void* self, void* a);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" void* MemoryManager_Allocate(void* self, uint64_t size, uint32_t a, bool flag);
-extern "C" int DAT_1438cce00;
-extern "C" void* pSaveLoadManager_f;
-extern "C" void* DAT_1438cc980;
-extern "C" __declspec(dllimport) int __cdecl strcpy_s(char* dest, size_t size, const char* src);
-
-struct Cls_140cdae20 {
-    void* unk00;
-    uint8_t unk08[0x10];
-    void* unk18;
-    uint8_t unk20[0x44];
-    uint8_t unk64;
-};
-
-extern "C" void BGSSaveLoadFileEntry_LoadData_2(Cls_140cdae20* self, void* a)
-{
-    BGSSaveLoadHeader_LoadHeaderData(a, self);
-    char* ptr = static_cast<char*>(self->unk00);
-    if (BGSSaveLoadManager_IsSaveFileNameCustom(pSaveLoadManager_f, ptr)) {
-        void* rbx = self->unk18;
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(&DAT_1438cc980, rbx, false);
-        int64_t len = -1;
-        char* rax = static_cast<char*>(self->unk00);
-        do {
-            ++len;
-        } while (rax[len] != 0);
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        void* mem = MemoryManager_Allocate(&DAT_1438cc980, (uint64_t)(len + 1), 0, false);
-        self->unk18 = mem;
-        strcpy_s(static_cast<char*>(mem), (size_t)(len + 1), static_cast<const char*>(self->unk00));
-    }
-    self->unk64 = 1;
-}
-}   // namespace f4m_140cdae20

@@ -1,5 +1,6 @@
 #include "bscore/bsassert.h"
 #include "bscore/bscoretypes.h"
+#include "bscore/bsspinlock.h"
 #include "bscore/win32/bsstring_win32.h"
 #include "bsshader/imagespacedata.h"
 #include "bsshader/imagespacemanager.h"
@@ -15,6 +16,12 @@ bool operator==(const BSFixedString &, const char *);
 #undef BS_FILE
 #define BS_FILE "..\\Shared\\TESForms\\World\\ImageSpaceModifierInstance.cpp"
 int BSsprintf(char *, unsigned __int64, const char *, ...);
+
+namespace {
+
+BSSpinLock CrossFadeLock;
+
+}  // namespace
 
 bool ImageSpaceModifierInstanceForm::IsExpired() {
     if (pImageSpaceMod)

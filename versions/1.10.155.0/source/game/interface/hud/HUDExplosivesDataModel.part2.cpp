@@ -11,41 +11,6 @@
 #include <new>
 #include <stdint.h>
 
-// @f4 0x140a30ad0
-// HUDExplosivesDataModel::~HUDExplosivesDataModel   hudexplosivesdatamodel.cpp:47
-namespace f4m_140a30ae0 {
-class BSFixedString {const char* data;public:~BSFixedString();};
-typedef BSFixedString HUDModeType;
-extern void BSTArrayBase_dtor(BSTArrayBase*);
-extern void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator*);
-template<class T,class Allocator> class BSTArray {
- Allocator allocator;BSTArrayBase base;
-public:~BSTArray() {
-  T* p=static_cast<T*>(allocator.data);
-  if(p) {unsigned int count=base.size;if(count) {size_t remaining=count;do {p->~T();++p;}while(--remaining);}allocator.Deallocate();base.size=0;}
-  BSTArrayBase_dtor(&base);BSTArrayHeapAllocator_dtor(&allocator);
- }
-};
-class HUDModes {BSTArray<HUDModeType,BSTArrayHeapAllocator> ValidHUDModesA;int ePowerArmorHUDVisibilityRule;bool bCanBeVisible;};
-struct HUDModeEvent;
-class ExplosiveIndicatorResultEvent;
-template<class T> class BSTEventSink {public:virtual ~BSTEventSink(){};};
-template<class T> class BSTEventSource {public:void UnregisterSink(BSTEventSink<T>*);};
-namespace BSTGlobalEvent {template<class T> class EventSource {unsigned char base[16];public:BSTEventSource<T> source;};}
-extern BSTGlobalEvent::EventSource<HUDModeEvent>* DAT_145a60e70;
-template<class T> class BSTValueEventSource {unsigned char storage[40];public:virtual ~BSTValueEventSource();};
-class HUDExplosivesDataModel:public BSTEventSink<HUDModeEvent> {
- BSTValueEventSource<ExplosiveIndicatorResultEvent> CurrentExplosiveIndicators;
- HUDModes ValidHUDModes;
-public:virtual ~HUDExplosivesDataModel();
-};
-// src: PC_PDB_2019 0x140a30ae0
-HUDExplosivesDataModel::~HUDExplosivesDataModel() {
- if(DAT_145a60e70) DAT_145a60e70->source.UnregisterSink(this);
-}
-
-}   // namespace f4m_140a30ae0
-
 // @f4 0x140a30b90
 // HUDExplosivesDataModel::UpdateHUDModel   hudexplosivesdatamodel.cpp:58
 namespace f4m_140a30ba0 {

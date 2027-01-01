@@ -1,15 +1,6 @@
 #include "f4_common.h"
 
 
-// @f4 0x141e04540
-// cleanupLoadedObjecthclUpdateSomeVertexFramesOperatorTriangle   hclupdatesomevertexframesoperatorreflection.cpp:67
-namespace f4m_141e04550 {
-// Does nothing (an empty override or callback).
-void cleanupLoadedObjecthclUpdateSomeVertexFramesOperatorTriangle_f()
-{
-}
-}   // namespace f4m_141e04550
-
 // @f4 0x141e04590
 // cleanupLoadedObjecthclUpdateSomeVertexFramesOperator   hclupdatesomevertexframesoperatorreflection.cpp:134
 namespace f4m_141e045a0 {
@@ -67,48 +58,6 @@ hclUpdateSomeVertexFramesOperator::hclUpdateSomeVertexFramesOperator()
     type = 13;
 }
 }   // namespace f4m_141e04610
-
-// @f4 0x141e046b0
-// hclUpdateSomeVertexFramesOperator::~hclUpdateSomeVertexFramesOperator   hclupdatesomevertexframesoperator.h:36
-namespace f4m_141e046c0 {
-// src: RTTI hclUpdateSomeVertexFramesOperator -> hclOperator -> hkBaseObject; FNV owned-array teardown reference.
-extern const unsigned char DAT_142e8f6c8[];
-extern const unsigned char DAT_142e858f8[];
-extern const unsigned char DAT_142c4a7c0[];
-struct Allocator{virtual void slot0();virtual void slot1();virtual void slot2();virtual void slot3();virtual void Free(void*,unsigned);};extern Allocator hkContainerHeapAllocator_s_alloc;
-struct Triple{unsigned short a,b,c;};template<class T>struct Array{T* data;int count;unsigned capacity;void Clear(Allocator& allocator){unsigned cap=capacity;count=0;if((cap&0x80000000u)==0)allocator.Free(data,(cap&0x3fffffffu)*sizeof(T));data=0;capacity=0x80000000u;}};
-struct Member{void* value;void hkStringPtr_dtor();};struct OperatorView{const void* vptr;void* field8;Member member;void* field18;Array<Triple> array20;Array<unsigned short> array30,array40,array50;Array<unsigned char> array60;Array<unsigned short> array70;Array<unsigned> array80,array90,arraya0;void hclUpdateSomeVertexFramesOperator_dtor();};
-void OperatorView::hclUpdateSomeVertexFramesOperator_dtor(){vptr=DAT_142e8f6c8;arraya0.Clear(hkContainerHeapAllocator_s_alloc);array90.Clear(hkContainerHeapAllocator_s_alloc);array80.Clear(hkContainerHeapAllocator_s_alloc);array70.Clear(hkContainerHeapAllocator_s_alloc);array60.Clear(hkContainerHeapAllocator_s_alloc);array50.Clear(hkContainerHeapAllocator_s_alloc);array40.Clear(hkContainerHeapAllocator_s_alloc);array30.Clear(hkContainerHeapAllocator_s_alloc);array20.Clear(hkContainerHeapAllocator_s_alloc);vptr=DAT_142e858f8;member.hkStringPtr_dtor();vptr=DAT_142c4a7c0;}
-}   // namespace f4m_141e046c0
-
-// @f4 0x142b0fd70
-// `dynamic initializer for 'hclUpdateSomeVertexFramesOperatorClass''   hclupdatesomevertexframesoperatorreflection.cpp:118
-namespace f4m_142b0fd80 {
-extern unsigned char hclUpdateSomeVertexFramesOperatorClass_Members[];
-extern unsigned char hclOperatorClass[];
-extern unsigned char hclUpdateSomeVertexFramesOperatorClass_f[];
-
-void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, uint32_t);
-
-void init_hclUpdateSomeVertexFramesOperatorClass()
-{
-    hkClass_ctor(hclUpdateSomeVertexFramesOperatorClass_f, "hclUpdateSomeVertexFramesOperator", hclOperatorClass, 192, 0, 0, 0, 0, hclUpdateSomeVertexFramesOperatorClass_Members, 14, 0, 0, 0, 3);
-}
-}   // namespace f4m_142b0fd80
-
-// @f4 0x142b0fde0
-// `dynamic initializer for 'hclUpdateSomeVertexFramesOperatorTriangleClass''   hclupdatesomevertexframesoperatorreflection.cpp:57
-namespace f4m_142b0fdf0 {
-extern unsigned char hclUpdateSomeVertexFramesOperator_TriangleClass_Members[];
-extern unsigned char hclUpdateSomeVertexFramesOperatorTriangleClass_f[];
-
-void hkClass_ctor(void*, const char*, int, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, int);
-
-void init_hclUpdateSomeVertexFramesOperatorTriangleClass()
-{
-    hkClass_ctor(hclUpdateSomeVertexFramesOperatorTriangleClass_f, "hclUpdateSomeVertexFramesOperatorTriangle", 0, 6, 0, 0, 0, 0, hclUpdateSomeVertexFramesOperator_TriangleClass_Members, 1, 0, 0, 0, 0);
-}
-}   // namespace f4m_142b0fdf0
 
 // @f4 0x142b0fe40
 // `dynamic initializer for 'hclUpdateSomeVertexFramesOperatorTypeInfo''   hclupdatesomevertexframesoperatorreflection.cpp:160

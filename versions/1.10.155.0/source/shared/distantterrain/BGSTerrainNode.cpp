@@ -4,6 +4,9 @@
 #include "gamebryo/corelibs/nimain/nipoint2.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "shared/distantterrain/bgsterrainnode.h"
+#ifdef BETAVERSION
+#include "bsmain/bscullingprocess.h"
+#endif
 
 extern SettingT<INIPrefSettingCollection> fBlockLevel0Distance;
 extern SettingT<INIPrefSettingCollection> fBlockLevel1Distance;
@@ -14,6 +17,7 @@ extern SettingT<INIPrefSettingCollection> fTreeLoadDistance;
 extern SettingT<INIPrefSettingCollection> uGridsToLoad;
 extern SettingT<INISettingCollection> uLockedObjectMapLOD;
 extern SettingT<INISettingCollection> uLockedTerrainLOD;
+extern const float CELL_WIDTH_FLOAT;
 
 SettingT<INIPrefSettingCollection> fSplitDistanceMult("fSplitDistanceMult:TerrainManager", 0.75f);
 SettingT<INIPrefSettingCollection> fBlockLevel0Distance("fBlockLevel0Distance:TerrainManager", 14336.0f);
@@ -26,6 +30,7 @@ SettingT<INISettingCollection> bEnableCrossfading("bEnableCrossfading:TerrainMan
 SettingT<INISettingCollection> fFadeSeconds("fFadeSeconds:TerrainManager", 1.0f);
 SettingT<INISettingCollection> uLockedTerrainLOD("uLockedTerrainLOD:MapMenu", 32u);
 SettingT<INISettingCollection> uLockedObjectMapLOD("uLockedObjectMapLOD:MapMenu", 16u);
+const float BGSTerrainNode::fCellWidth = CELL_WIDTH_FLOAT;
 
 bool BGSTerrainNode::GetInRangeSq(const NiPoint3 &aViewPosition, float afRangeSq) {
     return afRangeSq > GetRangeSq(aViewPosition);
@@ -78,6 +83,10 @@ BGSTerrainNode *BGSTerrainNode::GetNodeForPoint(const NiPoint3 &aPoint, unsigned
     }
     return pnode;
 }
+
+#ifdef BETAVERSION
+void BGSTerrainNode::AddMultiBoundDebugLines(BSCullingProcess *apCullingProcess) {}
+#endif
 
 void BGSTerrainNode::Debug_CheckCleared(bool abMapCleared) {}
 

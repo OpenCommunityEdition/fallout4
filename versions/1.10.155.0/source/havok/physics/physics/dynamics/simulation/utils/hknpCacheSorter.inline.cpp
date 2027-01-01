@@ -1,6 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hknpCacheSorter.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 struct __declspec(dllexport) hknpBodyIdPair;
+class __declspec(dllexport) hknpBodyManager;
 namespace hkBlockStreamBase { class __declspec(dllexport) Writer; }
 namespace hkBlockStreamBase { class __declspec(dllexport) Range; }
 
@@ -25,6 +26,7 @@ namespace hkBlockStreamBase { class __declspec(dllexport) Range; }
 #include "havok/source/common/base/container/localarray/hklocalarray.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/physics/physics/dynamics/body/hknpbodyid.h"
+#include "havok/source/physics/physics/dynamics/body/hknpbodymanager.h"
 
 // A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
 template <class Class, class Type>

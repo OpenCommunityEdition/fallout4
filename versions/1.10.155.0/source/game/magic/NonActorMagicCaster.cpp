@@ -1,3 +1,4 @@
+#include "bscore/bsspinlock.h"
 #include "bsmain/bsutilities.h"
 #include "bssystem/bsfixedstring.h"
 #include "game/ai/actor.h"
@@ -20,7 +21,12 @@ bool SpellRequiresUpdate(const MagicItem &arSpell) {
     return arSpell.GetDelivery() == MagicSystem::AIMED && arSpell.GetCastingType() == MagicSystem::CONCENTRATION;
 }
 
+BSSpinLock ListDataLock;
+
 }  // namespace
+
+NonActorMagicCaster::Manager::Manager() {
+}
 
 NonActorMagicCaster::~NonActorMagicCaster() {
     NonActorMagicCaster::Manager::QInstance().Remove(pCasterObject);

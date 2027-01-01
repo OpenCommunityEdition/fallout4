@@ -8,6 +8,7 @@
 #include "shared/misc/xgamesetting.h"
 #include "shared/sharedenums.h"
 #include "shared/tesforms/character/bgsentrypoint.h"
+#include "shared/tesforms/gameplay/bgsdefaultobject.h"
 
 extern SettingT<GameSettingCollection> fMagicExplosionAgilityMult;
 extern SettingT<GameSettingCollection> fMagicExplosionPowerBase;
@@ -198,6 +199,7 @@ SettingT<GameSettingCollection> sMagicGuideNoPath("sMagicGuideNoPath",
     "There's no way to get to the nearest active quest location or map marker.");
 
 SettingT<GameSettingCollection> fVANSButtonHeldThreshold("fVANSButtonHeldThreshold", 0.25f);
+BGSDefaultObject VANSpellObject("VANSpellObject", 25, "Spell used for the VANS perk effect. Should be Concentration on Self.");
 SettingT<GameSettingCollection> fWardAngleForExplosions("fWardAngleForExplosions", 90.0f);
 SettingT<GameSettingCollection> fMagicLesserPowerCooldownTimer("fMagicLesserPowerCooldownTimer", 3.0f);
 SettingT<GameSettingCollection> fMagicConcentrationNotCasterMaintainedTimer("fMagicConcentrationNotCasterMaintainedTimer", 1.0f);

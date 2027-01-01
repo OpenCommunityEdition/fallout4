@@ -22,14 +22,8 @@
 "?FindIntersection@NiOBBLeaf@f4m_141c07210@@KAHQEAPEBVNiPoint3@@0AEBV3@MAEAMAEAV3@@Z": "?FindIntersection@NiOBBLeaf@@KAHQEAPEBVNiPoint3@@0AEBV2@MAEAMAEAV2@@Z"
 },
 "6": {
-"?CollisionCallback@NiOBBNode@f4m_141c07460@@IEAAHAEAVIntersect@NiCollisionGroup@2@@Z": "?CollisionCallback@NiOBBNode@@IEAAHAEAVIntersect@NiCollisionGroup@@@Z",
 "?ComputeBarycenter@NiOBBLeaf@f4m_141c060f0@@SAXAEBVNiPoint3@2@000PEAM@Z": "?ComputeBarycenter@NiOBBLeaf@@KAXAEBVNiPoint3@@000QEAM@Z",
-"?ComputeNormal@NiOBBox@f4m_141c07460@@QEBAXAEBVNiPoint3@2@AEAV32@@Z": "?ComputeNormal@NiOBBox@@QEBAXAEBVNiPoint3@@AEAV2@@Z",
-"?DAT_145c08da4@f4m_141c07460@@3MA": "?ZERO@NiPoint3@@2V1@B+0x4",
-"?DAT_145c08da8@f4m_141c07460@@3MA": "?ZERO@NiPoint3@@2V1@B+0x8",
-"?FaceFaceCollision@NiOBBLeaf@f4m_141c07460@@IEAAHPEAV12@PEAVNiAVObject@2@111AEA_N@Z": "?FaceFaceCollision@NiOBBLeaf@@IEAAHPEAV1@PEAVNiAVObject@@111AEA_N@Z",
 "?FindIntersection@NiOBBLeaf@f4m_141c07050@@KAHQEAPEBVNiPoint3@2@0AEBV32@MAEAMAEAV32@@Z": "?FindIntersection@NiOBBLeaf@@KAHQEAPEBVNiPoint3@@0AEBV2@MAEAMAEAV2@@Z",
-"?FindIntersection@NiOBBLeaf@f4m_141c07460@@KAHPEAV12@0AEAMAEAVNiPoint3@2@@Z": "?FindIntersection@NiOBBLeaf@@KAHPEAV1@0AEAMAEAVNiPoint3@@@Z",
 "?NiOBBLeaf_FaceFaceCollision@Node@f4m_141c05ca0@@QEAAHPEAU12@PEAX1PEAUBody@2@21@Z": "?FaceFaceCollision@NiOBBLeaf@@IEAAHPEAV1@PEAVNiAVObject@@111AEA_N@Z",
 "?NiOBBLeaf_FindCollisions@Node@f4m_141c05ca0@@UEAAHPEAU12@PEAX1PEAUBody@2@2HHHH1@Z": "?FindCollisions@NiOBBLeaf@@UEAAHPEAVNiOBBNode@@PEAVNiAVObject@@111HHIIAEA_N@Z",
 "?NiOBBLeaf_TestCollision@CollisionNode@f4m_141c05b50@@QEAA_NPEAU12@PEAE1IIHH@Z": "?TestCollision@NiOBBLeaf@@UEAA_NPEAVNiOBBNode@@PEAVNiAVObject@@1HHII@Z",
@@ -38,7 +32,6 @@
 "?NiOBBox_TestIntersection@Bounds@f4m_141c05ca0@@QEAAHAEBU12@@Z": "?TestIntersection@NiOBBox@@QEAAHAEBV1@@Z",
 "?NiOBBox_Transform@Bounds@f4m_141c05b50@@QEAAXPEAX@Z": "?Transform@NiOBBox@@QEAAXAEBVNiTransform@@@Z",
 "?NiOBBox_Transform@Bounds@f4m_141c05ca0@@QEAAXAEBUTransform@2@@Z": "?Transform@NiOBBox@@QEAAXAEBVNiTransform@@@Z",
-"?NiPoint3_ZERO@f4m_141c07460@@3MA": "?ZERO@NiPoint3@@2V1@B",
 "?TestEdgeTri@NiOBBLeaf@f4m_141c07050@@KAHAEBVNiPoint3@2@0QEAPEBV32@0M0MAEAMAEAV32@@Z": "?TestEdgeTri@NiOBBLeaf@@KAHAEBVNiPoint3@@0QEAPEBV2@0M0MAEAMAEAV2@@Z"
 }
 }

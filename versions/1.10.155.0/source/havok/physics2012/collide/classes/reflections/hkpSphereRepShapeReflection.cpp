@@ -29,16 +29,4 @@ static void cleanupLoadedObjecthkpSphereRepShape(void *p) {
     static_cast<hkpSphereRepShape *>(p)->~hkpSphereRepShape();
 }
 
-static void finishLoadedObjecthkpSphereRepShape(void *p, int finishing) {
-    hkFinishLoadedObjectFlag f;
-    f.m_finishing = finishing;
-    new (p) hkpSphereRepShape(f);
-}
 
-const hkTypeInfo hkpSphereRepShapeTypeInfo(
-    "hkpSphereRepShape",
-    "!hkpSphereRepShape",
-    finishLoadedObjecthkpSphereRepShape,
-    cleanupLoadedObjecthkpSphereRepShape,
-    getVtablehkpSphereRepShape(),
-    sizeof(hkpSphereRepShape));

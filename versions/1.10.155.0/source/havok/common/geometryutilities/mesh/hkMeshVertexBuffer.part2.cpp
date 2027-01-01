@@ -3,74 +3,6 @@
 #include <limits.h>
 #include <stdint.h>
 
-// @f4 0x141ac7a20
-// hkVertexFormat::operator==   hkmeshvertexbuffer.cpp:90
-namespace f4m_141ac7a30 {
-typedef unsigned char hkUint8;
-
-template<typename ENUM, typename STORAGE>
-class hkEnum
-{
-public:
-    bool operator==(ENUM e) const { return m_storage == static_cast<STORAGE>(e); }
-    bool operator!=(ENUM e) const { return m_storage != static_cast<STORAGE>(e); }
-    operator ENUM() const { return static_cast<ENUM>(m_storage); }
-
-    STORAGE m_storage;
-};
-
-template<typename BITS, typename STORAGE>
-class hkFlags
-{
-public:
-    STORAGE get() const { return m_storage; }
-    bool operator==(const hkFlags& f) const { return f.m_storage == m_storage; }
-
-    STORAGE m_storage;
-};
-
-struct hkVertexFormat
-{
-    enum ComponentType {};
-    enum ComponentUsage {};
-    enum HintFlags {};
-
-    struct Element
-    {
-        bool operator==(const Element& rhs) const
-        {
-            return m_dataType == rhs.m_dataType && m_numValues == rhs.m_numValues && m_usage == rhs.m_usage &&
-                   m_subUsage == rhs.m_subUsage && m_flags == rhs.m_flags;
-        }
-
-        hkEnum<ComponentType, hkUint8> m_dataType;
-        hkUint8 m_numValues;
-        hkEnum<ComponentUsage, hkUint8> m_usage;
-        hkUint8 m_subUsage;
-        hkFlags<HintFlags, hkUint8> m_flags;
-        hkUint8 m_pad[3]; // the Havok header's own member (Element is 8 bytes)
-    };
-
-    bool operator==(const hkVertexFormat& rhs) const;
-
-    Element m_elements[32];
-    int m_numElements;
-};
-
-// src: PC_PDB_2019 0x141ac7a30
-bool hkVertexFormat::operator==(const hkVertexFormat& rhs) const
-{
-    if (m_numElements != rhs.m_numElements)
-        return false;
-    for (int i = 0; i < m_numElements; i++)
-    {
-        if (!(m_elements[i] == rhs.m_elements[i]))
-            return false;
-    }
-    return true;
-}
-}   // namespace f4m_141ac7a30
-
 // @f4 0x141ac7a90
 // hkVertexFormat::set   hkmeshvertexbuffer.cpp:110
 namespace f4m_141ac7aa0 {
@@ -89,31 +21,6 @@ extern "C" void hkVertexFormat_set(void* dst, void* src)
     }
 }
 }   // namespace f4m_141ac7aa0
-
-// @f4 0x141ac7ae0
-// hkVertexFormat::makeCanonicalOrder   hkmeshvertexbuffer.cpp:190
-namespace f4m_141ac7af0 {
-extern "C" bool hkVertexFormat_isCanonicalOrder(void* self);
-extern "C" void hkVertexFormat_orderComponents_f(void);
-extern "C" void hkAlgorithm_quickSortRecursive(void* self, int index, int count, void* fn);
-
-struct Obj_141ac7af0 {
-    uint8_t unk00[0x100];
-    int32_t count;
-};
-
-extern "C" void hkVertexFormat_makeCanonicalOrder(Obj_141ac7af0* self)
-{
-    if (hkVertexFormat_isCanonicalOrder(self)) {
-        return;
-    }
-    int32_t n = self->count;
-    if (n <= 1) {
-        return;
-    }
-    hkAlgorithm_quickSortRecursive(self, 0, n - 1, reinterpret_cast<void*>(&hkVertexFormat_orderComponents_f));
-}
-}   // namespace f4m_141ac7af0
 
 // @f4 0x141ac7b30
 // hkVertexFormat::isCanonicalOrder   hkmeshvertexbuffer.cpp:154
@@ -259,57 +166,6 @@ void hkVertexFormat::addElement(ComponentUsage usage, ComponentType type, int nu
     element.m_flags = static_cast<unsigned char>(flags);
 }
 }   // namespace f4m_141ac7c20
-
-// @f4 0x141ac7c90
-// hkVertexFormat::addElement   hkmeshvertexbuffer.cpp:222
-namespace f4m_141ac7ca0 {
-extern "C" int hkVertexFormat_findElementIndex(void* self, uint32_t a, uint32_t b);
-
-struct Cls_141ac7ca0 {
-    uint8_t unk00[0x100];
-    int32_t count;
-};
-
-extern "C" void hkVertexFormat_addElement(Cls_141ac7ca0* self, uint8_t* data)
-{
-    if (self->count < 0x20) {
-        uint32_t b = data[3];
-        uint32_t a = data[2];
-        if (hkVertexFormat_findElementIndex(self, a, b) < 0) {
-            int64_t idx = self->count;
-            uint64_t value = *reinterpret_cast<uint64_t*>(data);
-            *reinterpret_cast<uint64_t*>(reinterpret_cast<uint8_t*>(self) + idx * 8) = value;
-            self->count++;
-        }
-    }
-}
-}   // namespace f4m_141ac7ca0
-
-// @f4 0x141ac7ce0
-// hkVertexFormat::calculateSharingType   hkmeshvertexbuffer.cpp:239
-namespace f4m_141ac7cf0 {
-extern "C" int32_t hkVertexFormat_calculateSharingType(uint8_t* self)
-{
-    int32_t count = *reinterpret_cast<int32_t*>(self + 0x100);
-    int32_t result = 0;
-    int32_t flagged = result;
-    int64_t remaining = count;
-    if (count > 0) {
-        uint8_t* p = self + 4;
-        do {
-            if ((*p & 8) != 0) {
-                ++flagged;
-            }
-            p += 8;
-            --remaining;
-        } while (remaining != 0);
-        if (flagged != 0) {
-            result = (flagged != count) ? 2 : 1;
-        }
-    }
-    return result;
-}
-}   // namespace f4m_141ac7cf0
 
 // @f4 0x141ac7d20
 // hkMeshVertexBuffer::LockedVertices::findBufferIndex   hkmeshvertexbuffer.cpp:269

@@ -8,42 +8,6 @@
 #include <intrin.h>
 #include <type_traits>
 
-// @f4 0x1418f6ec0
-// hknpConstraintAtomSolverSetup::ConstraintStates::clearAndDeallocate   hknpconstraintatomsolversetup.cpp:523
-namespace f4m_1418f6ed0 {
-extern hkContainerHeapAllocator::Allocator hkContainerHeapAllocator_s_alloc;
-
-class hknpConstraintAtomSolverSetup
-{
-public:
-    struct ConstraintState
-    {
-        hkUint16 m_islandId;
-        hkUint16 m_sortKey;
-        hkUint32 m_constraintIndex;
-    };
-
-    struct ConstraintStates
-    {
-    public:
-        void clearAndDeallocate();
-
-    private:
-        hkArray<ConstraintState, hkContainerHeapAllocator> m_states;
-        int m_numActiveConstraints;
-        int m_numInactiveConstraints;
-    };
-};
-
-// src: PC_PDB_2019 0x1418f6ed0
-void hknpConstraintAtomSolverSetup::ConstraintStates::clearAndDeallocate()
-{
-    m_states._clearAndDeallocate(hkContainerHeapAllocator_s_alloc);
-    m_numActiveConstraints = 0;
-    m_numInactiveConstraints = 0;
-}
-}   // namespace f4m_1418f6ed0
-
 // @f4 0x1418f72b0
 // hknpConstraintAtomSolverSetup::ConstraintStates::sortReactivated   hknpconstraintatomsolversetup.cpp:632
 namespace f4m_1418f72c0 {

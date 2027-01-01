@@ -46,6 +46,14 @@ void NiStepRotKey::FillDerivedVals(NiAnimationKey *pkKeys, unsigned int uiNumKey
     NiRotKey::FillDerivedVals(pkKeys, uiNumKeys, ucSize);
 }
 
+void NiStepRotKey::Copy(NiAnimationKey *pkNewKey, const NiAnimationKey *pkOrigKey) {
+    pkNewKey->SetTime(pkOrigKey->GetTime());
+    pkNewKey[1].SetTime(pkOrigKey[1].GetTime());
+    pkNewKey[2].SetTime(pkOrigKey[2].GetTime());
+    pkNewKey[3].SetTime(pkOrigKey[3].GetTime());
+    pkNewKey[4].SetTime(pkOrigKey[4].GetTime());
+}
+
 void NiStepRotKey::DeleteArray(NiAnimationKey *pkKeyArray) {
     if (pkKeyArray) {
         NiAnimationKey *rbx = &pkKeyArray[-1];

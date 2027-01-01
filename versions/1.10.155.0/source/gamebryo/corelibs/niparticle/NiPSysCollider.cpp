@@ -19,6 +19,17 @@ NiPSysCollider::NiPSysCollider() : m_fBounce(1.0f), m_bSpawnOnCollide(false), m_
     m_kCollisionPoint(NiPoint3::ZERO), m_fCollisionTime(0.0f), m_pkManager(0) {
 }
 
+NiPSysCollider *NiPSysCollider::Resolve(float fInitialTime, float &fCollisionTime, NiPSysData *pkData, unsigned short usCurParticle,
+    const NiPoint3 &arPosition) {
+    NiPSysCollider *pkResult = m_spNext;
+    if (pkResult) {
+        NiPSysCollider *pPSysCollider = pkResult->Resolve(fInitialTime, fCollisionTime, pkData, usCurParticle, arPosition);
+        if (pPSysCollider)
+            return pPSysCollider;
+    }
+    return 0;
+}
+
 void NiPSysCollider::Update(float afValue, NiPSysData *apPSysData, unsigned short ausValue, NiPoint3 *apPoint3, NiPoint3 *apPoint32,
                             NiColorA *apColorA) {
     apPoint3[ausValue] = m_kCollisionPoint;

@@ -83,3 +83,36 @@ void NiFixedAllocator::Deallocate(void *p) {
     DoDeallocate(p);
     m_kCriticalSection.Unlock();
 }
+
+NiFixedAllocator::Chunk *NiFixedAllocator::VicinityFind(void *p) {
+    Chunk *hi = m_pkDeallocChunk;
+    Chunk *loBound = &m_pkDeallocChunk[1];
+    Chunk *hiBound = m_pkChunks;
+    Chunk *lo = &m_pkChunks[m_stNumChunks];
+    unsigned __int64 stChunkLength = m_ucNumBlocks * m_stBlockSize;
+    if (loBound == lo)
+        loBound = 0;
+    for (;;) {
+        if (hi) {
+            if (hi->HasBlock(static_cast<unsigned char *>(p), stChunkLength))
+                return hi;
+            if (hi == hiBound) {
+                hi = 0;
+                if (!loBound)
+                    break;
+            } else {
+                --hi;
+            }
+        }
+        if (loBound) {
+            if (loBound->HasBlock(static_cast<unsigned char *>(p), stChunkLength))
+                return loBound;
+            if (++loBound == lo) {
+                loBound = 0;
+                if (!hi)
+                    break;
+            }
+        }
+    }
+    return 0;
+}

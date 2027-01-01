@@ -30,6 +30,9 @@ class __declspec(dllexport) NiTexture;
 #include "bssystem/bsfixedstring.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nitexture.h"
+#ifdef BETAVERSION
+#include "bscore/memorydefs.h"
+#endif
 
 template <class Function, Function pFunction>
 struct Emit {
@@ -53,6 +56,7 @@ template BSResource::EntryDBBase<BSResource::EntryDBTraits<BSTextureDB::DBTraits
 template BSResource::EntryQueue<BSResource::Entry<NiPointer<NiTexture>, BSResource::EntryDBTraits<BSTextureDB::DBTraits, BSResource::EntryDB<BSTextureDB::DBTraits>>::CArgs>>::EntryQueue();
 template BSTextureStreamer::NativeDesc<BSGraphics::TextureHeader>::NativeDesc();
 template BSTLocklessQueue::ObjMultiProdCons<BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>, BSResource::EntryDBTraits<BSTextureDB::DBTraits, BSResource::EntryDB<BSTextureDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSTextureDB::DBTraits>>, 1024>::StreamRequest, 1024, 0>::ObjMultiProdCons();
+template BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>, BSResource::EntryDBTraits<BSTextureDB::DBTraits, BSResource::EntryDB<BSTextureDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSTextureDB::DBTraits>>, 1024>::StreamRequest, 2048, 0>, BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>, BSResource::EntryDBTraits<BSTextureDB::DBTraits, BSResource::EntryDB<BSTextureDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSTextureDB::DBTraits>>, 1024>::StreamRequest, 1024, 0>::ObjQueueBase();
 template BSTLocklessQueue::PtrMultiProdCons<BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>, BSResource::EntryDBTraits<BSTextureDB::DBTraits, BSResource::EntryDB<BSTextureDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSTextureDB::DBTraits>>, 1024>::StreamRequest, 2048, 0>::PtrMultiProdCons();
 template BSResource::REntryCache<BSResource::EntryCacheTraits<NiPointer<NiTexture>, BSResource::EntryDBTraits<BSTextureDB::DBTraits, BSResource::EntryDB<BSTextureDB::DBTraits>>::CArgs, BSResource::DAP, 64>>::REntryCache();
 template BSResource::Streamer<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>, BSResource::EntryDBTraits<BSTextureDB::DBTraits, BSResource::EntryDB<BSTextureDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSTextureDB::DBTraits>>, 1024>::Streamer();
@@ -154,6 +158,7 @@ template BSResource::ErrorCode BSResource::EntryDB<BSTextureDB::DBTraits>::WaitF
 
 #ifdef BETAVERSION
 template BSResource::Entry<NiPointer<NiTexture>, BSResource::EntryDBTraits<BSTextureDB::DBTraits, BSResource::EntryDB<BSTextureDB::DBTraits>>::CArgs> * BSResource::REntryCache<BSResource::EntryCacheTraits<NiPointer<NiTexture>, BSResource::EntryDBTraits<BSTextureDB::DBTraits, BSResource::EntryDB<BSTextureDB::DBTraits>>::CArgs, BSResource::DAP, 64>>::AcquireFresh(BSResource::ID const &);
+template struct Emit<MEM_CONTEXT (BSTextureDB::DBTraits::ArgsType::*)() const, &BSTextureDB::DBTraits::ArgsType::QContext>;
 #endif
 
 // Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.

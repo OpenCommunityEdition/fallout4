@@ -1049,6 +1049,7 @@ template BSTObjectArena<SubGraphData, BSTObjectArenaScrapAlloc, 32>::Iterator BS
 template BSTObjectArena<SubgraphHandle, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<SubgraphHandle, BSTObjectArenaScrapAlloc, 32>::end() const;
 template hknpBodyId * hkArrayBase<hknpBodyId>::end();
 template int hkArrayBase<hknpBodyId>::getCapacity() const;
+template struct Emit<const hknpMotion & (hknpWorld::*)(hknpMotionId) const, &hknpWorld::getMotion>;
 template Actor * NiPointer<Actor>::getPtr() const;
 template int hkArrayBase<hknpBodyId>::getSize() const;
 template int hkArrayBase<hknpBodyId>::indexOf(hknpBodyId const &, int, int) const;
@@ -1057,7 +1058,6 @@ template void hkArrayBase<hknpBodyId>::popBack(int);
 template unsigned int hkHandle<unsigned int, 2147483647, hknpMotionIdBaseDiscriminant>::value() const;
 template unsigned short hkHandle<unsigned short, 65535, hknpMotionPropertiesIdBaseDiscriminant>::valueUnchecked() const;
 template hkBool hkLocalArray<hknpBodyId>::wasReallocated() const;
-template struct Emit<const hknpMotion & (hknpWorld::*)(hknpMotionId) const, &hknpWorld::getMotion>;
 
 #ifdef BETAVERSION
 template bool CompareArrays<BSTTuple<BGSKeyword const *, bool>, ArrayEqualFunctor<BSTTuple<BGSKeyword const *, bool>, BSTTuple<BGSKeyword const *, bool>>, BSTArrayHeapAllocator, BSTArrayHeapAllocator>(BSTArray<BSTTuple<BGSKeyword const *, bool>, BSTArrayHeapAllocator> const &, BSTArray<BSTTuple<BGSKeyword const *, bool>, BSTArrayHeapAllocator> const &, ArrayEqualFunctor<BSTTuple<BGSKeyword const *, bool>, BSTTuple<BGSKeyword const *, bool>> const &);

@@ -11,6 +11,7 @@
 #include "gamebryo/corelibs/nimain/nirtti.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
 #include "gamebryo/corelibs/nimain/nitimecontroller.h"
+#include "gamebryo/corelibs/nimain/nitransform.h"
 #include "gamebryo/corelibs/nisystem/nibinarystream.h"
 
 #undef BS_FILE
@@ -27,6 +28,19 @@ NiObject *BSLagBoneController::CreateClone(NiCloningProcess &arCloneData) {
     return pLagBoneController;
 }
 
+void BSLagBoneController::LoadBinary(NiStream &arStream) {
+    AutoMemContext tempMemContext(MC_GB_ANIMATION, true, BS_FILE, 85);
+    NiTimeController::LoadBinary(arStream);
+    NiBinaryStream *stream = &arStream.Istr();
+    NiStreamLoadBinary(arStream, fLinVelocity);
+    stream = &arStream.Istr();
+    NiStreamLoadBinary(arStream, fRotVelocity);
+    float minimum = 1.57f;
+    fRotVelocity = fRotVelocity > minimum ? minimum : fRotVelocity;
+    stream = &arStream.Istr();
+    NiStreamLoadBinary(arStream, fMaxDistance);
+}
+
 void BSLagBoneController::LinkObject(NiStream &arStream) {
     NiTimeController::LinkObject(arStream);
     SetTargetLocalData();
@@ -41,6 +55,15 @@ void BSLagBoneController::SaveBinary(NiStream &arStream) {
     NiStreamSaveBinary(arStream, fLinVelocity);
     NiStreamSaveBinary(arStream, fRotVelocity);
     NiStreamSaveBinary(arStream, fMaxDistance);
+}
+
+bool BSLagBoneController::IsEqual(NiObject *apObject) {
+    bool bres = NiTimeController::IsEqual(apObject);
+    if (bres)
+        bres = fLinVelocity == static_cast<BSLagBoneController *>(apObject)->fLinVelocity
+            && fRotVelocity == static_cast<BSLagBoneController *>(apObject)->fRotVelocity
+            && fMaxDistance == static_cast<BSLagBoneController *>(apObject)->fMaxDistance;
+    return bres;
 }
 
 NiObject *BSLagBoneController::CreateObject() {
@@ -74,4 +97,13 @@ bool BSLagBoneController::TargetIsRequiredType() const {
 void BSLagBoneController::SetTarget(NiObjectNET *apTarget) {
     NiTimeController::SetTarget(apTarget);
     SetTargetLocalData();
+}
+
+void BSLagBoneController::SetTargetLocalData() {
+    if (GetTarget()) {
+        LocalPosition = NiPoint3(static_cast<NiAVObject *>(GetTarget())->GetTranslate().x,
+            static_cast<NiAVObject *>(GetTarget())->GetTranslate().y, static_cast<NiAVObject *>(GetTarget())->GetTranslate().z);
+        static_cast<NiAVObject *>(GetTarget())->GetRotate(LocalRotation);
+        LocalRotation.Normalize();
+    }
 }

@@ -3,7 +3,10 @@
 #include "bscore/bstarrayalg.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bsttuple.h"
+#include "bscore/memorymanager.h"
+#include "shared/fileio/tesfile.h"
 #include "shared/formcomponents/bgsattachparentarray.h"
+#include "shared/formcomponents/tesform.h"
 #include "shared/tesforms/character/bgskeyword.h"
 
 namespace  {
@@ -62,4 +65,32 @@ bool BGSAttachParentArray::GetParentGroup(BGSKeyword *apParent, BSScrapArray<BGS
         });
     }
     return bretval;
+}
+
+void BGSAttachParentArray::Load(TESFile *apFile, TESForm *apOwner) {
+    switch (apFile->GetTESChunk()) {
+    case APPR_ID:
+    case PNAM_ID:
+        LoadData(apFile, apOwner);
+        break;
+    case GNAM_ID:
+    case APGD_ID: {
+        unsigned int uiindex = apFile->GetChunkSize();
+        MemoryManager::AutoScrapBuffer buff(uiindex, 8);
+        unsigned int *pfiledataA = static_cast<unsigned int *>(buff.QPtr());
+        unsigned int uisize = uiindex / 4;
+        apFile->GetChunkData(pfiledataA, uisize * 4);
+        for (unsigned int uiid = 0; uiid < uisize;) {
+            unsigned int uinum = pfiledataA[uiid++];
+            unsigned int group = pfiledataA[uiid++];
+            if (group) {
+                TESForm::AddCompileIndex(uinum, apOwner->GetFile(-1));
+                TESForm *pform = TESForm::GetFormByNumericID(uinum);
+                if (pform && pform->GetFormTypeAsChar() == KYWD_ID)
+                    SetParentGroupNumber(static_cast<BGSKeyword *>(pform), group);
+            }
+        }
+        break;
+    }
+    }
 }

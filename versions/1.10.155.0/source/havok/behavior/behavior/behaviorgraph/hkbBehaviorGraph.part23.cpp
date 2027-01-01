@@ -35,31 +35,6 @@ void hkbBehaviorGraph_requestUpdateActiveNodes(int64_t argument1,int64_t *argume
 }
 }   // namespace f4m_14173e6f0
 
-// @f4 0x14173e790
-// hkbBehaviorGraph::computeCheckSumOfActiveNodeIds   hkbbehaviorgraph.cpp:3293
-namespace f4m_14173e7a0 {
-// src: reasoned 0x14173e7a0
-struct NodeInfo_x { char pad[0x40]; unsigned short id; };
-struct NodeRef_x { char pad[8]; NodeInfo_x* info; };
-struct ActiveNodes_x { NodeRef_x** data; int size; };
-class hkbBehaviorGraph {
-public:
-    int computeCheckSumOfActiveNodeIds() const;
-    char pad[0xe0];
-    ActiveNodes_x* m_activeNodes;
-};
-int hkbBehaviorGraph::computeCheckSumOfActiveNodeIds() const
-{
-    int sum = 0;
-    ActiveNodes_x* a = m_activeNodes;
-    if (a) {
-        for (int i = 0; i < a->size; ++i)
-            sum += a->data[i]->info->id;
-    }
-    return sum;
-}
-}   // namespace f4m_14173e7a0
-
 // @f4 0x14173ffb0
 // hkbBehaviorGraph::clearAllJobs   hkbbehaviorgraph.cpp:510
 namespace f4m_14173ffc0 {
@@ -260,73 +235,6 @@ void hkbBehaviorGraph::processGlobalTransitions(const hkbContext& context, hkbEv
     }
 }
 }   // namespace f4m_1417404a0
-
-// @f4 0x141740560
-// hkbBehaviorGraph::processEventlessGlobalTransitions   hkbbehaviorgraph.cpp:1413
-namespace f4m_141740570 {
-// src: PC_PDB_2019 0x141740570
-
-class hkbContext;
-
-template <typename T>
-struct hkArrayStandIn
-{
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    int getSize() const { return m_size; }
-    T& operator[](int index) { return m_data[index]; }
-};
-
-class hkbBehaviorGraph
-{
-public:
-    struct StateMachineInfo
-    {
-        void* m_stateMachine;
-        void* m_unused08;
-        hkArrayStandIn<short>* m_eventlessTransitions;
-        char m_pad18[0x18];
-    };
-
-    struct GlobalTransitionData
-    {
-        void* m_vtable;
-        int m_memSizeAndRefCount;
-        hkArrayStandIn<StateMachineInfo> m_stateMachineInfos;
-        hkArrayStandIn<int> m_eventlessStateMachineIndices;
-    };
-
-    char m_generatorBase[0xe8];
-    GlobalTransitionData* m_globalTransitionData;
-
-    void processEventlessGlobalTransitions(const hkbContext& context);
-
-private:
-    bool processGlobalTransition(const hkbContext& context, StateMachineInfo* info, int transitionIndex);
-};
-
-void hkbBehaviorGraph::processEventlessGlobalTransitions(const hkbContext& context)
-{
-    GlobalTransitionData* globalData = m_globalTransitionData;
-    if (globalData)
-    {
-        for (int i = 0; i < globalData->m_eventlessStateMachineIndices.getSize(); i++)
-        {
-            StateMachineInfo* info = &m_globalTransitionData->m_stateMachineInfos[globalData->m_eventlessStateMachineIndices[i]];
-            hkArrayStandIn<short>* transitions = info->m_eventlessTransitions;
-            for (int j = 0; j < transitions->getSize(); j++)
-            {
-                if (processGlobalTransition(context, info, (*transitions)[j]))
-                {
-                    break;
-                }
-            }
-        }
-    }
-}
-}   // namespace f4m_141740570
 
 // @f4 0x141745690
 // hkbBehaviorGraph::GenerateWorkingData::~GenerateWorkingData

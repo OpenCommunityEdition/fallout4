@@ -2,15 +2,6 @@
 #include "hkPlanarPrelude.h"
 #include <xmmintrin.h>
 
-// @f4 0x141e014f0
-// cleanupLoadedObjecthclSkinOperatorBoneInfluence   hclskinoperatorreflection.cpp:84
-namespace f4m_141e01500 {
-// Does nothing (an empty override or callback).
-void cleanupLoadedObjecthclSkinOperatorBoneInfluence_f()
-{
-}
-}   // namespace f4m_141e01500
-
 // @f4 0x141e01540
 // cleanupLoadedObjecthclSkinOperator   hclskinoperatorreflection.cpp:153
 namespace f4m_141e01550 {
@@ -68,36 +59,6 @@ hclSkinOperator::hclSkinOperator()
     type = 8;
 }
 }   // namespace f4m_141e015c0
-
-// @f4 0x142b0e800
-// `dynamic initializer for 'hclSkinOperatorBoneInfluenceClass''   hclskinoperatorreflection.cpp:74
-namespace f4m_142b0e810 {
-extern unsigned char hclSkinOperator_BoneInfluenceClass_Members[];
-extern unsigned char hclSkinOperatorBoneInfluenceClass_f[];
-
-void hkClass_ctor(void*, const char*, int, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, uint32_t);
-
-void init_hclSkinOperatorBoneInfluenceClass()
-{
-    hkClass_ctor(hclSkinOperatorBoneInfluenceClass_f, "hclSkinOperatorBoneInfluence", 0, 2, 0, 0, 0, 0, hclSkinOperator_BoneInfluenceClass_Members, 2, 0, 0, 0, 2);
-}
-}   // namespace f4m_142b0e810
-
-// @f4 0x142b0e870
-// `dynamic initializer for 'hclSkinOperatorClass''   hclskinoperatorreflection.cpp:137
-namespace f4m_142b0e880 {
-extern unsigned char hclSkinOperatorEnums[];
-extern unsigned char hclSkinOperatorClass_Members[];
-extern unsigned char hclOperatorClass[];
-extern unsigned char hclSkinOperatorClass_f[];
-
-void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, void*, uint32_t, void*, uint32_t, int64_t, int64_t, int, uint32_t);
-
-void init_hclSkinOperatorClass()
-{
-    hkClass_ctor(hclSkinOperatorClass_f, "hclSkinOperator", hclOperatorClass, 120, 0, 0, hclSkinOperatorEnums, 1, hclSkinOperatorClass_Members, 16, 0, 0, 0, 4);
-}
-}   // namespace f4m_142b0e880
 
 // @f4 0x142b0e8e0
 // `dynamic initializer for 'hclSkinOperatorTypeInfo''   hclskinoperatorreflection.cpp:179

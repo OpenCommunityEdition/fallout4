@@ -50,28 +50,6 @@ uint32_t NiColorKey_RegisterLoader()
 }
 }   // namespace f4m_141c2d620
 
-// @f4 0x142af1220
-// `dynamic initializer for 'NiColorKey::ms_kDefault''   nicolorkey.cpp:24
-namespace f4m_142af1230 {
-extern int NiColorA_BLACK;
-extern int DAT_143848cb4;
-extern int DAT_143848cb8;
-extern int DAT_143848cbc;
-extern int NiColorKey_ms_kDefault;
-extern int DAT_145c0b844;
-extern int DAT_145c0b848;
-extern int DAT_145c0b84c;
-
-int init_ms_kDefault()
-{
-    NiColorKey_ms_kDefault = NiColorA_BLACK;
-    DAT_145c0b844 = DAT_143848cb4;
-    DAT_145c0b848 = DAT_143848cb8;
-    DAT_145c0b84c = DAT_143848cbc;
-    return DAT_143848cbc;
-}
-}   // namespace f4m_142af1230
-
 // @f4 0x142af1260
 // `dynamic initializer for 'theNiColorKeyautoloader''   nicolorkey.cpp:22
 namespace f4m_142af1270 {

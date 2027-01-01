@@ -174,6 +174,43 @@ bool TESCondition::IsTrue(ConditionCheckParams &aParamData) const {
     return IsTrue(aParamData, kConditionItemIsTrue);
 }
 
+bool TESCondition::MoveConditionItem(TESConditionItem *apCondItem, bool abDown) {
+    bool bResult = false;
+    TESConditionItem *pitem = GetConditions();
+    TESConditionItem *plastLastItem = 0;
+    TESConditionItem *plastItem = 0;
+    while (pitem && pitem != apCondItem) {
+        plastItem = plastLastItem;
+        plastLastItem = pitem;
+        pitem = pitem->QNext();
+    }
+    if (pitem) {
+        if (abDown) {
+            TESConditionItem *pnext = pitem->QNext();
+            if (pnext) {
+                TESConditionItem *pAfter = pnext->QNext();
+                if (!plastLastItem)
+                    pHead = pnext;
+                else
+                    plastLastItem->SetNext(pnext);
+                pitem->QNext()->SetNext(pitem);
+                pitem->SetNext(pAfter);
+                bResult = true;
+            }
+        } else if (plastLastItem) {
+            if (plastItem)
+                plastItem->SetNext(pitem);
+            else
+                pHead = pitem;
+            TESConditionItem *pNext = pitem->QNext();
+            pitem->SetNext(plastLastItem);
+            plastLastItem->SetNext(pNext);
+            bResult = true;
+        }
+    }
+    return bResult;
+}
+
 const char *TESCondition::GetComparisonConditionSymbol(ENUM_COMPARISON_CONDITION aiComp) {
     if (static_cast<unsigned int>(aiComp) <= 5)
         return ComparisonConditionSymbols[aiComp];

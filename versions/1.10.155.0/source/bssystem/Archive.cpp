@@ -3,7 +3,9 @@
 #include <windows.h>
 #include "bscore/bscriticalsection.h"
 #include "bscore/bsstring.h"
+#include "bscore/bstarray.h"
 #include "bscore/memorymanager.h"
+#include "bscore/win32/bsstring_win32.h"
 #include "bssystem/archive.h"
 #include "bssystem/bsarchive.h"
 #include "bssystem/bsfile.h"
@@ -55,6 +57,25 @@ bool ArchiveManager::OutputProfileStats(char *apFileName) {
     return false;
 }
 
+void ArchiveManager::Init(bool abUseArchives, const char *apMasterFilePath, const char *apArchiveList, unsigned __int64 auiFileBufferSize) {
+    bUseArchives = abUseArchives;
+    if (apArchiveList) {
+        unsigned __int64 ilistSize = BSstrlen(apArchiveList);
+        char *buffer = new char[ilistSize + 1];
+        sMasterArchiveList = buffer;
+        BSstrcpy(buffer, ilistSize + 1, apArchiveList);
+    } else {
+        char *pcString = new char[0];
+        sMasterArchiveList = pcString;
+        *pcString = '\0';
+    }
+    if (apMasterFilePath)
+        BSstrcpy(sMasterFilePath, 260, apMasterFilePath);
+    else
+        BSstrcpy(sMasterFilePath, 260, "");
+    uiArchiveFileBufferSizeS = auiFileBufferSize;
+}
+
 void ArchiveManager::SetRuntimeCollisions(bool abCheckRuntimeCollisions) {
     bCheckRuntimeCollisions = abCheckRuntimeCollisions;
 }
@@ -63,6 +84,15 @@ void ArchiveManager::SetRetainTables(int aiDirString, int aiFileString, int aiFi
     iRetainDirectoryStringTable = aiDirString;
     iRetainFilenameStringTable = aiFileString;
     iRetainFilenameOffsetTable = aiFileOffset;
+}
+
+void ArchiveManager::SetInvalidation(bool abInvalidate, const char *apInvalidationFile) {
+    bInvalidateOlderFiles = abInvalidate;
+    if (apInvalidationFile) {
+        unsigned __int64 ilistSize = BSstrlen(apInvalidationFile);
+        sArchiveInvalidationFile = new char[ilistSize + 1];
+        BSstrcpy(sArchiveInvalidationFile, ilistSize + 1, apInvalidationFile);
+    }
 }
 
 void ArchiveManager::Shutdown() {
@@ -78,12 +108,61 @@ void ArchiveManager::SetStartupFinished() {
     uiArchiveFileBufferSizeS = 0x20000;
 }
 
+Archive *ArchiveManager::GetArchive(const char *apArchiveName) {
+    Archive *pResult = 0;
+    if (pArchiveList) {
+        BSTArrayIterator<NiPointer<Archive> > it = pArchiveList->begin();
+        for (BSTArrayIterator<NiPointer<Archive> > itEnd = pArchiveList->end(); it != itEnd; ++it) {
+            NiPointer<Archive> curr = *it;
+            if (curr && !BSstricmp(curr->FileName(), apArchiveName)) {
+                pResult = curr;
+                break;
+            }
+        }
+    }
+    return pResult;
+}
+
+bool ArchiveManager::RemoveArchive(Archive *apArchive) {
+    if (!pArchiveList || !apArchive)
+        return false;
+    unsigned int uipos = 0xFFFFFFFF;
+    unsigned int uiSize = pArchiveList->QSize();
+    for (unsigned int i = 0; i < uiSize && uipos == 0xFFFFFFFF; ++i) {
+        if ((*pArchiveList)[i] == apArchive)
+            uipos = i;
+    }
+    if (uipos != 0xFFFFFFFF)
+        pArchiveList->Remove(uipos, 1);
+    for (unsigned int j = 0; j < 9; ++j) {
+        if (spMasterArchives[0][j] == apArchive)
+            SetMasterArchive(0, static_cast<ARCHIVE_TYPE_INDEX>(j), 0);
+        if (spMasterArchives[1][j] == apArchive)
+            SetMasterArchive(0, static_cast<ARCHIVE_TYPE_INDEX>(j), 1);
+    }
+    if (spLastArchive == apArchive)
+        spLastArchive = 0;
+    return true;
+}
+
 bool ArchiveManager::CloseArchive(Archive *apArchiveName) {
     return RemoveArchive(apArchiveName);
 }
 
 bool ArchiveManager::FindFile(const char *apFileName, ARCHIVE_TYPE aeArchiveType) {
     return GetArchiveForFile(apFileName, aeArchiveType) != 0;
+}
+
+ArchiveFile *ArchiveManager::GetFileByFileEntry(ARCHIVE_TYPE_INDEX aeArchiveTypeIndex, BSFileEntry *apFileEntry,
+    unsigned int aiBufferSize, const char *apFileName) {
+    ArchiveFile *pfile = 0;
+    Archive *pArchive = GetMasterArchive(aeArchiveTypeIndex, apFileEntry->GetSecondaryArchiveFlag());
+    if (pArchive) {
+        pArchive->IncRefCount();
+        pfile = pArchive->GetFileByFileEntry(apFileEntry, aiBufferSize, apFileName);
+        pArchive->DecRefCount();
+    }
+    return pfile;
 }
 
 BSFileEntry *ArchiveManager::GetFileEntryForFile(ARCHIVE_TYPE_INDEX aeArchiveTypeIndex, BSHash &arDirectoryHash, BSHash &arFileNameHash,
@@ -133,6 +212,14 @@ bool ArchiveManager::WildCardMatch(const char *apSearchName, BSHash *apHash) {
     return !apHash->WildCardCompare(hash);
 }
 
+#ifdef BETAVERSION
+void ArchiveManager::ClearFileEntryTracking() {
+    BSTArray<BSFileEntry *, BSTArrayHeapAllocator> *pFileEntryTrackingArray2 = pFileEntryTrackingArray;
+    delete pFileEntryTrackingArray2;
+    pFileEntryTrackingArray = 0;
+}
+#endif
+
 Archive::~Archive() {
     DeleteDirectoryStringArray();
     DeleteFilenameStringArray(false);
@@ -154,6 +241,28 @@ void Archive::DeleteFilenameStringArray(bool abPreserveOffsets) {
     cArchiveFlags &= ~0x20;
 }
 
+char *Archive::GetDirectoryString(unsigned __int64 auiDirectoryIndex) {
+    if (cArchiveFlags & 0x10)
+        return &pDirectoryStringArray[pDirectoryStringOffsets[auiDirectoryIndex]];
+    if (QDirStrings()) {
+        unsigned char clength;
+        Seek(36 + static_cast<unsigned __int64>(uiDirectories) * 24, ms_iSeekSet);
+        for (unsigned int i = 0; i < auiDirectoryIndex; ++i) {
+            Read(&clength, 1);
+            Seek(static_cast<unsigned __int64>(pDirectories[i].QFileCount()) * 16 + clength, ms_iSeekCur);
+        }
+        Read(&clength, 1);
+        if (pDirectoryStringArray) {
+            delete[] pDirectoryStringArray;
+            pDirectoryStringArray = 0;
+        }
+        pDirectoryStringArray = new char[clength];
+        Read(pDirectoryStringArray, clength);
+        return pDirectoryStringArray;
+    }
+    return 0;
+}
+
 bool Archive::FindFile(BSHash &arDirectoryHash, BSHash &arFileNameHash, unsigned __int64 &aruiDirectoryIndex,
                        unsigned __int64 &aruiFileIndex, const char *apFileName) {
     return FindDirectory(arDirectoryHash, aruiDirectoryIndex, apFileName) &&
@@ -162,6 +271,32 @@ bool Archive::FindFile(BSHash &arDirectoryHash, BSHash &arFileNameHash, unsigned
 
 void ArchiveFile::Seek(__int64 aiOffset) {
     Seek(aiOffset, 1);
+}
+
+void ArchiveFile::Seek(__int64 aiOffset, int aiSeekFlags) {
+    unsigned __int64 uioldFilePos = uiTrueFilePos;
+    switch (aiSeekFlags) {
+    case 1:
+        uiTrueFilePos = uioldFilePos + aiOffset;
+        if (uiTrueFilePos > uiFileSize)
+            uiTrueFilePos = uiFileSize;
+        break;
+    case 2:
+        if (aiOffset < 0)
+            aiOffset = -aiOffset;
+        if (aiOffset > uiFileSize)
+            aiOffset = uiFileSize;
+        uiTrueFilePos = uiFileSize - aiOffset;
+        break;
+    default:
+        if (aiOffset > uiFileSize)
+            aiOffset = uiFileSize;
+        uiTrueFilePos = aiOffset;
+        break;
+    }
+    m_uiPos += uiTrueFilePos - uioldFilePos;
+    if (m_uiPos > m_uiBufferReadSize)
+        Flush();
 }
 
 unsigned __int64 ArchiveFile::GetSize() {

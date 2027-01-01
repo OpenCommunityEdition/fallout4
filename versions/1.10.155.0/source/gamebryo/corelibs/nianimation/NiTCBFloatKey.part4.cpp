@@ -3,34 +3,6 @@
 #include <stdint.h>
 #include <new>
 
-// @f4 0x141c52660
-// NiTCBFloatKey::Copy   nitcbfloatkey.cpp:67
-namespace f4m_141c52670 {
-// Same code as 0x142433c40 (matched). Original name unknown.
-
-struct DataBlock7
-{
-    uint32_t field00;
-    uint32_t field04;
-    uint32_t field08;
-    uint32_t field0c;
-    uint32_t field10;
-    uint32_t field14;
-    uint32_t field18;
-};
-
-extern "C" void NiTCBFloatKey_Copy(DataBlock7* dest, DataBlock7* src)
-{
-    dest->field00 = src->field00;
-    dest->field04 = src->field04;
-    dest->field08 = src->field08;
-    dest->field0c = src->field0c;
-    dest->field10 = src->field10;
-    dest->field14 = src->field14;
-    dest->field18 = src->field18;
-}
-}   // namespace f4m_141c52670
-
 // @f4 0x141c52960
 // NiTCBFloatKey::Interpolate   nitcbfloatkey.cpp:56
 namespace f4m_141c52970 {
@@ -131,40 +103,6 @@ void NiTCBFloatKey::CalculateDVals(NiTCBFloatKey& result, float fValSub1, float 
     result.m_fDD *= fNextLen * scale;
 }
 }   // namespace f4m_141c52b40
-
-// @f4 0x141c52c80
-// NiTCBFloatKey::`vector deleting destructor'
-namespace f4m_141c52c90 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
-void* NiTCBFloatKey_vector_deleting_destructor(void* apArg1, unsigned char apArg2)
-{
-    if ((apArg2 & 2) != 0)
-    {
-        if ((apArg2 & 1) != 0)
-        {
-            if (DAT_1438cce00 != 2)
-            {
-                MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-            }
-            MemoryManager_Deallocate(DAT_1438cc980, (void*)((uintptr_t)apArg1 - 4), 0);
-        }
-        return (void*)((uintptr_t)apArg1 - 4);
-    }
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_141c52c90
 
 // @f4 0x142af2210
 // `dynamic initializer for 'theNiTCBFloatKeyautoloader''   nitcbfloatkey.cpp:23

@@ -8,7 +8,6 @@ class __declspec(dllexport) bhkCharacterController;
 class __declspec(dllexport) Actor;
 class __declspec(dllexport) bhkRagdollPenetrationUtil;
 class __declspec(dllexport) hknpBodyManager;
-class __declspec(dllexport) hknpWorld;
 class __declspec(dllexport) hkVector4fComparison;
 struct __declspec(dllexport) hknpEvent;
 class __declspec(dllexport) hkAabb;
@@ -38,15 +37,13 @@ class __declspec(dllexport) hkVector4f;
 #include "game/ai/actor.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
+#include "havok/common/base/math/matrix/hktransformf.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
 #include "havok/common/base/math/vector/hkvector4fcomparison.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/base/types/hktrait.h"
-#include "havok/physics/physics/dynamics/body/hknpbodyqualitylibrary.h"
-#include "havok/physics/physics/dynamics/world/commands/hknpinternalcommands.h"
 #include "havok/source/common/base/container/array/hkarray.h"
-#include "havok/source/common/base/container/blockstream/allocator/hkblockstreamallocator.h"
 #include "havok/source/common/base/types/geometry/aabb/hkaabb.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/types/hkhandle.h"
@@ -54,23 +51,16 @@ class __declspec(dllexport) hkVector4f;
 #include "havok/source/physics/physics/collide/event/hknpcollideevents.h"
 #include "havok/source/physics/physics/collide/shape/convex/hknpconvexshape.h"
 #include "havok/source/physics/physics/collide/shape/decorator/scaled/hknpscaledconvexshape.h"
-#include "havok/source/physics/physics/collide/shape/tagcodec/hknpshapetagcodec.h"
 #include "havok/source/physics/physics/dynamics/body/hknpbody.h"
 #include "havok/source/physics/physics/dynamics/body/hknpbodyid.h"
 #include "havok/source/physics/physics/dynamics/body/hknpbodymanager.h"
 #include "havok/source/physics/physics/dynamics/body/hknpbodyqualityid.h"
-#include "havok/source/physics/physics/dynamics/material/hknpmateriallibrary.h"
-#include "havok/source/physics/physics/dynamics/motion/hknpmotionpropertieslibrary.h"
-#include "havok/source/physics/physics/dynamics/solver/hknpsolvervelocity.h"
 #include "havok/source/physics/physics/dynamics/world/events/hknpeventdispatcher.h"
 #include "havok/source/physics/physics/dynamics/world/events/hknpevents.h"
 #include "havok/source/physics/physics/dynamics/world/hknpworld.h"
 #include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
 #include "shared/havok/loadedareabound.h"
 #include "shared/misc/gridcell.h"
-#ifdef BETAVERSION
-#include "havok/common/base/math/matrix/hktransformf.h"
-#endif
 
 template <class Function, Function pFunction>
 struct Emit {
@@ -154,15 +144,15 @@ template void BSTScatterTableKernel<BSTScatterTableTraits<hknpBodyId, hknpBodyId
 template void BSTScatterTableEntry<hknpBodyId, hknpBodyId, ::BSTSetKeyValuePolicy>::SetValue(hknpBodyId const &);
 template void BSTSetKeyValuePolicy<hknpBodyId, hknpBodyId>::SetValue(hknpBodyId const &);
 template hkResult hkArrayBase<hknpBodyId>::_reserve(hkMemoryAllocator &, int);
+template struct Emit<hknpBody & (hknpWorld::*)(hknpBodyId), &hknpWorld::accessBody>;
 template void hkArray<hknpBodyId, hkContainerHeapAllocator>::append(hknpBodyId const *, int);
 template hknpBodyId const * hkArrayBase<hknpBodyId>::begin() const;
 template struct Emit<hknpBodyId (hknpBodyManager::BodyIterator::*)() const, &hknpBodyManager::BodyIterator::getBodyId>;
+template struct Emit<const hkTransformf & (hknpWorld::*)(hknpBodyId) const, &hknpWorld::getBodyTransform>;
+template struct Emit<unsigned int (hknpWorld::*)(hknpBodyId) const, &hknpWorld::isBodyAdded>;
 template void hkRefPtr<hknpConvexShape const>::setAndDontIncrementRefCount(hknpConvexShape const *);
 template hknpConvexShape const * hkRefPtr<hknpConvexShape const>::val() const;
 
 #ifdef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<hknpBodyId, hknpBodyId, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<hknpBodyId>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<hknpBodyId, hknpBodyId, ::BSTSetKeyValuePolicy>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<hknpBodyId, hknpBodyId, ::BSTSetKeyValuePolicy> *, BSTScatterTableEntry<hknpBodyId, hknpBodyId, ::BSTSetKeyValuePolicy> const *, unsigned int);
-template struct Emit<hknpBody & (hknpWorld::*)(hknpBodyId), &hknpWorld::accessBody>;
-template struct Emit<const hkTransformf & (hknpWorld::*)(hknpBodyId) const, &hknpWorld::getBodyTransform>;
-template struct Emit<unsigned int (hknpWorld::*)(hknpBodyId) const, &hknpWorld::isBodyAdded>;
 #endif

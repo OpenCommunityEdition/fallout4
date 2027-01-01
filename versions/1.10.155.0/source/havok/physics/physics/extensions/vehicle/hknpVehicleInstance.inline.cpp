@@ -1,7 +1,10 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hknpVehicleInstance.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 struct __declspec(dllexport) hkpVehicleFrictionStatus;
+class __declspec(dllexport) hknpVehicleInstance;
+struct __declspec(dllexport) hkpVehicleFrictionSolverAxleParams;
 class __declspec(dllexport) hkContactPoint;
+class __declspec(dllexport) hkpVelocityAccumulator;
 
 #include <xmmintrin.h>
 #include "havok/common/base/container/array/hkarray.h"
@@ -16,6 +19,7 @@ class __declspec(dllexport) hkContactPoint;
 #include "havok/common/base/types/physics/contactpoint/hkcontactpoint.h"
 #include "havok/physics/constraintsolver/accumulator/hkpvelocityaccumulator.h"
 #include "havok/physics/constraintsolver/vehiclefriction/hkpvehiclefriction.h"
+#include "havok/physics/constraintsolver/vehiclefriction/hkpvehiclefrictionsolver.h"
 #include "havok/physics/physics/extensions/actions/hknpactionmanager.h"
 #include "havok/physics/physics/extensions/vehicle/hknpvehicleinstance.h"
 #include "havok/physics/physics/extensions/vehicle/wheelcollide/hknpvehiclewheelcollide.h"

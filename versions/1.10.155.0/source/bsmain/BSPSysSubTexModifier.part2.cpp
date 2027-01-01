@@ -4,50 +4,6 @@
 #include "NiRefObject.h"
 #include <intrin.h>
 
-// @f4 0x141cfdda0
-// BSPSysSubTexModifier::IsEqual   bspsyssubtexmodifier.cpp:156
-namespace f4m_141cfddb0 {
-// src: RTTI (.?AVBSPSysSubTexModifier@@); fields from this function, names from the modding community (nif format)
-class BSPSysSubTexModifier {
-public:
-    virtual ~BSPSysSubTexModifier();
-
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    float startFrame;  // 30
-    float startFrameFudge;  // 34
-    float endFrame;  // 38
-    float loopStartFrame;  // 3C
-    float loopStartFrameFudge;  // 40
-    float frameCount;  // 44
-    float frameCountFudge;  // 48
-};
-
-bool NiPSysModifier_IsEqual(BSPSysSubTexModifier* modifier, BSPSysSubTexModifier* other);  // NiPSysModifier::IsEqual
-
-// src: modding community (NiObject::IsEqual, slot 31, overridden by BSPSysSubTexModifier) and RTTI. Equal when the
-// modifier base is equal and all sub-texture frame settings match.
-bool IsEqual(BSPSysSubTexModifier* modifier, BSPSysSubTexModifier* other)
-{
-    if (!NiPSysModifier_IsEqual(modifier, other)) {
-        return false;
-    }
-    if (other->startFrame != modifier->startFrame ||
-        other->startFrameFudge != modifier->startFrameFudge ||
-        other->endFrame != modifier->endFrame ||
-        other->loopStartFrame != modifier->loopStartFrame ||
-        other->loopStartFrameFudge != modifier->loopStartFrameFudge ||
-        other->frameCount != modifier->frameCount ||
-        other->frameCountFudge != modifier->frameCountFudge) {
-        return false;
-    }
-    return true;
-}
-}   // namespace f4m_141cfddb0
-
 // @f4 0x141cfdf90
 // BSPSysSubTexModifier::Update   bspsyssubtexmodifier.cpp:55
 namespace f4m_141cfdfa0 {

@@ -24,13 +24,8 @@
 "?cleanupLoadedObjecthclBoneSpaceSkinPNTBOperator_f@f4m_142b0b860@@YAXXZ": "cleanupLoadedObjecthclBoneSpaceSkinPNTBOperator",
 "?finishLoadedObjecthclBoneSpaceSkinPNTBOperator@f4m_142b0b860@@YAXXZ": "finishLoadedObjecthclBoneSpaceSkinPNTBOperator",
 "?getVtablehclBoneSpaceSkinPNTBOperator@f4m_142b0b860@@YAPEAXXZ": "getVtablehclBoneSpaceSkinPNTBOperator",
-"?hclBoneSpaceSkinOperatorClass@f4m_142b0b7f0@@3PAEA": "?hclBoneSpaceSkinOperatorClass@@3VhkClass@@B",
-"?hclBoneSpaceSkinPNTBOperatorClass_Members@f4m_142b0b7f0@@3PAEA": "hclBoneSpaceSkinPNTBOperatorClass_Members",
-"?hclBoneSpaceSkinPNTBOperatorClass_f@f4m_142b0b7f0@@3PAEA": "?hclBoneSpaceSkinPNTBOperatorClass@@3VhkClass@@B",
 "?hclBoneSpaceSkinPNTBOperatorTypeInfo_f@f4m_142b0b860@@3PEBXEB": "?hclBoneSpaceSkinPNTBOperatorTypeInfo@@3VhkTypeInfo@@B",
-"?hkClass_ctor@f4m_142b0b7f0@@YAXPEAXPEBD0I_JH2H0I22HI@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
 "?hkStringPtr_ctor@NameString_141df7b60@f4m_141df7b60@@QEAAXXZ": "??0hkStringPtr@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
-"?init_hclBoneSpaceSkinPNTBOperatorClass@f4m_142b0b7f0@@YAXXZ": "`dynamic initializer for 'hclBoneSpaceSkinPNTBOperatorClass''",
 "?init_hclBoneSpaceSkinPNTBOperatorTypeInfo@f4m_142b0b860@@YAXXZ": "`dynamic initializer for 'hclBoneSpaceSkinPNTBOperatorTypeInfo''"
 }
 }

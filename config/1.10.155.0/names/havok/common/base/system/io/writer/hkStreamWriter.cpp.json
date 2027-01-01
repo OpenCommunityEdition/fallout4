@@ -1,6 +1,0 @@
-{
-"2": {
-"?hkStreamWriter_isBuffered@hkStreamWriter@f4m_1416dc4f0@@UEBA?AVhkBool@2@XZ": "?isBuffered@hkStreamWriter@@UEBA?AVhkBool@@XZ",
-"?isBuffered@hkStreamWriter@f4m_1416dc4c0@@UEBA?AVhkBool@2@XZ": "?seekTellSupported@hkStreamWriter@@UEBA?AVhkBool@@XZ"
-}
-}

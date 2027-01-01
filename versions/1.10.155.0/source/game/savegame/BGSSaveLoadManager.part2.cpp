@@ -1129,63 +1129,6 @@ bool BGSSaveLoadManager::Quickload()
 }
 }   // namespace f4m_140cee030
 
-// @f4 0x140cefc20
-// BGSSaveLoadManager::IsSaveFileNameModded   bgssaveloadmanager.cpp:3671
-namespace f4m_140cefc30 {
-struct SavefileMetadata
-{
-    char szFileName[260];                 // fixed path buffer (strcpy_s 0x104)
-    uint32_t uiUnknown104;
-    uint64_t uiUnknown108;
-    uint64_t uiUnknown110;
-    uint32_t uiUnknown118;
-    uint32_t uiUnknown11C;
-    uint64_t uiUnknown120;
-    void* pUnknown128;
-    uint32_t uiUnknown130;
-    uint32_t uiUnknown134;
-    void* pUnknown138;
-    uint32_t uiUnknown140;
-    uint32_t uiUnknown144;
-    void* pUnknown148;
-    uint32_t uiUnknown150;
-    uint32_t uiUnknown154;
-    bool bUnknown158;
-    bool bUnknown159;
-    bool bUnknown15A;
-    bool bModded;                         // guess: set from the file name
-    bool bUnknown15C;
-
-    SavefileMetadata()
-        : uiUnknown110(0), uiUnknown118(0), uiUnknown11C(0), uiUnknown120(0), pUnknown128(0), uiUnknown130(0),
-          pUnknown138(0), uiUnknown140(0), pUnknown148(0), uiUnknown150(0), bUnknown158(false),
-          bUnknown159(false), bUnknown15A(false), bModded(false), bUnknown15C(false)
-    {
-        memset(szFileName, 0, sizeof(szFileName));
-    }
-    ~SavefileMetadata();
-    void FillDataFromFileName(const char* apFileName);
-};
-
-class BGSSaveLoadManager
-{
-public:
-    static bool IsSaveFileNameModded(char const* apSaveFileName);
-};
-
-// src: PC_PDB_2019 0x140cefc30
-bool BGSSaveLoadManager::IsSaveFileNameModded(char const* apSaveFileName)
-{
-    if (apSaveFileName)
-    {
-        SavefileMetadata nameParser;
-        nameParser.FillDataFromFileName(apSaveFileName);
-        return nameParser.bModded;
-    }
-    return false;
-}
-}   // namespace f4m_140cefc30
-
 // @f4 0x140cf07f0
 // BGSSaveLoadManager::ExecuteSystemUtilityLoad   bgssaveloadmanager.cpp:4214
 namespace f4m_140cf0800 {
@@ -1990,74 +1933,6 @@ BGSSaveLoadFileEntry* BGSSaveLoadManager::AddSaveGame(const SavefileMetadata& ar
     return entry;
 }
 }   // namespace f4m_140cf2e10
-
-// @f4 0x140cf33e0
-// `anonymous namespace'::TranslatePlayerIDToPlayerNameSuffix   bgssaveloadmanager.cpp:284
-namespace f4m_140cf33f0 {
-inline void* operator new(size_t, void* where) throw() { return where; }
-inline void operator delete(void*, void*) throw() {}
-
-// src: PC_PDB_2019 0x140cf33f0
-
-class BSFixedString {
-public:
-    BSFixedString(const char* text);
-    BSFixedString& operator=(const BSFixedString& other);
-    BSFixedString& operator=(const char* text);
-    void* pData;
-};
-
-extern "C" BSFixedString DAT_1458d4170;
-extern "C" unsigned int DAT_1458d4178;
-extern "C" void QEmptyString_2_destroy_empty();
-extern "C" char DAT_142c4bb83[];
-extern "C" char DAT_142d38000[];
-extern "C" char DAT_142c50118[];
-extern "C" char DAT_142d38004[];
-extern "C" const char* DAT_143731888;
-extern "C" const char* DAT_1437318a0;
-extern "C" unsigned int DAT_143789b18;
-extern "C" unsigned int DAT_143789b1c;
-
-namespace {
-void TranslatePlayerIDToPlayerNameSuffix(unsigned __int64 aPlayerID, BSFixedString& arNameSuffix)
-{
-    if (!(DAT_1458d4178 & 1))
-    {
-        DAT_1458d4178 |= 1;
-        new (&DAT_1458d4170) BSFixedString(DAT_142c4bb83);
-        atexit(&QEmptyString_2_destroy_empty);
-    }
-
-    arNameSuffix = DAT_1458d4170;
-
-    uint64_t highFlags = aPlayerID >> 32;
-    if (!highFlags)
-        return;
-
-    char buffer[0x104];
-    memset(buffer, 0, 0x104);
-    strcat_s(buffer, 0x104, DAT_142d38000);
-
-    bool hasFirst = false;
-    if (highFlags & DAT_143789b18)
-    {
-        strcat_s(buffer, 0x104, DAT_143731888);
-        hasFirst = true;
-    }
-
-    if (highFlags & DAT_143789b1c)
-    {
-        if (hasFirst)
-            strcat_s(buffer, 0x104, DAT_142c50118);
-        strcat_s(buffer, 0x104, DAT_1437318a0);
-    }
-
-    strcat_s(buffer, 0x104, DAT_142d38004);
-    arNameSuffix = buffer;
-}
-} // namespace
-}   // namespace f4m_140cf33f0
 
 // @f4 0x140cf4560
 // <lambda_5e6a89b4fd22cafb97abff21b4cdf78a>::operator()   bgssaveloadmanager.cpp:3035

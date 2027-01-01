@@ -287,92 +287,6 @@ void TESActorBaseData::InitComponent(TESForm *owner) {
 }
 }   // namespace f4m_140148490
 
-// @f4 0x1401488e0
-// TESActorBaseData::SetTemplateForm   tesactorbasedata.cpp:308
-#pragma push_macro("MemoryManager_1401488f0")
-namespace f4m_1401488f0 {
-// addr: 0x1401488f0
-// src: reasoned from PC_PDB_2019 0x1401488f0
-
-#define MemoryManager_1401488f0 MemoryManager
-
-class TESForm_1401488f0;
-
-extern char DAT_1438cc980[];
-extern unsigned int DAT_1438cce00;
-
-class MemoryManager_1401488f0 {
-public:
-    static MemoryManager_1401488f0& GetSingleton() {
-        if (DAT_1438cce00 != 2) {
-            UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        return *reinterpret_cast<MemoryManager_1401488f0*>(DAT_1438cc980);
-    }
-
-    void* Allocate(uint64_t auiSize, uint32_t auiAlignment, bool abAligned) throw();
-    void Deallocate(void* apMemory, bool abAligned) throw();
-
-protected:
-    static void UpdateInitState(char* apBuffer, unsigned int* apInitFence) throw();
-};
-
-// Which part of an actor base a template form supplies.
-enum TEMPLATE_USE_FLAG_1401488f0 {
-    TEMPLATE_USE_FLAG_COUNT_1401488f0 = 13
-};
-
-class TESActorBaseData_1401488f0 {
-public:
-    // SetTemplateForm
-    void TESActorBaseData_SetTemplateForm(TESForm_1401488f0* apTemplate, TEMPLATE_USE_FLAG_1401488f0 aeFlag);
-
-private:
-    void* pVtbl;                            // +0x00
-    uint8_t actorData[20];                  // +0x08
-    int32_t iChangeFlags;                   // +0x1c
-    void* pDeathItem;                       // +0x20
-    void* pVoiceType;                       // +0x28
-    TESForm_1401488f0* pBaseTemplateForm;   // +0x30
-    TESForm_1401488f0** ppTemplateFormA;    // +0x38
-};
-
-// Stores the template form for one use flag. The per-flag table is allocated on
-// first use and released again once every slot is empty.
-void TESActorBaseData_1401488f0::TESActorBaseData_SetTemplateForm(TESForm_1401488f0* apTemplate, TEMPLATE_USE_FLAG_1401488f0 aeFlag)
-{
-    if (aeFlag >= TEMPLATE_USE_FLAG_COUNT_1401488f0)
-        return;
-
-    if (apTemplate != nullptr)
-    {
-        if (ppTemplateFormA == nullptr)
-        {
-            ppTemplateFormA = (TESForm_1401488f0**)MemoryManager_1401488f0::GetSingleton().Allocate(
-                sizeof(TESForm_1401488f0*) * TEMPLATE_USE_FLAG_COUNT_1401488f0, 0, false);
-            memset(ppTemplateFormA, 0, sizeof(TESForm_1401488f0*) * TEMPLATE_USE_FLAG_COUNT_1401488f0);
-        }
-        ppTemplateFormA[aeFlag] = apTemplate;
-        return;
-    }
-
-    if (ppTemplateFormA == nullptr)
-        return;
-
-    ppTemplateFormA[aeFlag] = nullptr;
-    bool bAnyRemaining = false;
-    for (uint32_t i = 0; i < TEMPLATE_USE_FLAG_COUNT_1401488f0 && !bAnyRemaining; ++i)
-        bAnyRemaining = (ppTemplateFormA[i] != nullptr);
-    if (bAnyRemaining)
-        return;
-
-    TESForm_1401488f0** ppOldForms = ppTemplateFormA;
-    MemoryManager_1401488f0::GetSingleton().Deallocate(ppOldForms, false);
-    ppTemplateFormA = nullptr;
-}
-}   // namespace f4m_1401488f0
-#pragma pop_macro("MemoryManager_1401488f0")
-
 // @f4 0x140148a10
 // TESActorBaseData::GetUsesLeveledTemplate   tesactorbasedata.cpp:352
 namespace f4m_140148a20 {
@@ -682,71 +596,6 @@ void TESActorBaseData::SetFlag(uint32_t mask, bool value, bool notify)
         flags &= ~mask;
 }
 }   // namespace f4m_140149720
-
-// @f4 0x1401497e0
-// TESActorBaseData::GetLevel   tesactorbasedata.cpp:1152
-namespace f4m_1401497f0 {
-// src: PC_PDB_2019 0x1401497f0
-
-extern float DAT_142c4b194;                   // level multiplier
-extern struct PlayerCharacter* pPlayer; // player singleton
-
-struct TESNPC;
-
-struct PlayerCharacter
-{
-    uint8_t pad00[0xe0];
-    TESNPC* actorBase;                        // 0xe0
-};
-
-struct TESActorBaseData
-{
-    void* vtable;                             // 0x00
-    uint32_t flags;                           // 0x08
-    uint16_t unk0C;                           // 0x0c
-    uint16_t level;                           // 0x0e
-    uint16_t calcMinLevel;                    // 0x10
-    uint16_t calcMaxLevel;                    // 0x12
-
-    unsigned short GetLevel() const;
-};
-
-struct TESNpcHead
-{
-    void* vtable;                             // 0x00
-    uint8_t pad[0x60];                        // 0x08
-};
-
-struct TESNPC : TESNpcHead, TESActorBaseData
-{
-};
-
-unsigned short TESActorBaseData::GetLevel() const
-{
-    const bool pcLevelMult = ((this->flags >> 7) & 1) != 0;
-    unsigned short level = this->level;
-
-    if (pcLevelMult) {
-        float mult = (float)level * DAT_142c4b194;
-
-        TESNPC* npc = pPlayer->actorBase;
-        TESActorBaseData* base = npc;
-        if (base != 0) {
-            level = (unsigned short)((float)base->level * mult);
-        }
-
-        if (this->calcMinLevel != 0 && level < this->calcMinLevel) {
-            return this->calcMinLevel;
-        }
-
-        if (this->calcMaxLevel != 0 && level > this->calcMaxLevel) {
-            level = this->calcMaxLevel;
-        }
-    }
-
-    return level;
-}
-}   // namespace f4m_1401497f0
 
 // @f4 0x140149860
 // TESActorBaseData::SetLevel   tesactorbasedata.cpp:1186
@@ -1383,39 +1232,6 @@ bool TESActorBaseData_IsInFaction(Table_14014a1e0* self, uint64_t key)
 }
 }   // namespace f4m_14014a1e0
 
-// @f4 0x14014a220
-// TESActorBaseData::ClearFactions   tesactorbasedata.cpp:172
-namespace f4m_14014a230 {
-// The thread-local state word at .tls offset 0x9c0.  src: data in the executable
-extern "C" { extern __declspec(thread) uint32_t etMemContextS; }
-
-// The saved thread-local state.  src: reasoned name
-struct TlsState {
-    uint32_t m_uSaved;   // +0x00
-};
-
-// The object whose field is cleared.  src: reasoned name
-struct GuardObject {
-    uint8_t m_pad00[0x50];
-    void* m_pField50;      // +0x50
-    uint8_t m_pad58[8];
-    uint32_t m_uField60;   // +0x60
-};
-
-// Guards the thread-local state while clearing the field.  src: reasoned name
-void TESActorBaseData_ClearFactions(GuardObject* self)
-{
-    TlsState state;
-    state.m_uSaved = etMemContextS;
-    etMemContextS = 0x62;
-
-    if (self->m_pField50)
-        self->m_uField60 = 0;
-
-    etMemContextS = state.m_uSaved;
-}
-}   // namespace f4m_14014a230
-
 // @f4 0x14014a260
 // TESActorBaseData::CopyFactions   tesactorbasedata.cpp:179
 namespace f4m_14014a270 {
@@ -1689,38 +1505,6 @@ TESActorBaseData* TESActorBaseData_scalar_deleting_destructor(TESActorBaseData* 
 }
 }   // namespace f4m_14014b930
 
-// @f4 0x1429ab250
-// `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615
-namespace f4m_1429ab260 {
-extern unsigned char DAT_1438cd038[];
-void destroy_HandleEntries();
-int atexit_f(void (*callback)());
-
-// src: REASONED; clears the entry pointers and registers the exit callback.
-int init_HandleEntries() {
-    struct StaticPointerTableEntry { void* pointer; uint64_t state; };
-    const int entryCount = 0x200000;
-    int remaining = entryCount - 1;
-    auto entry = reinterpret_cast<StaticPointerTableEntry*>(DAT_1438cd038);
-    do {
-        entry->pointer = nullptr;
-        ++entry;
-    } while (--remaining >= 0);
-    return atexit_f(destroy_HandleEntries);
-}
-}   // namespace f4m_1429ab260
-
-// @f4 0x1429ab280
-// `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleManagerLock''   bspointerhandlemanager.h:614
-namespace f4m_1429ab290 {
-extern uint8_t BSPointerHandleManager_HandleManagerLock;
-void* BSReadWriteLock_ctor(void*);
-
-void* init_HandleManagerLock(void) {
-    return BSReadWriteLock_ctor(&BSPointerHandleManager_HandleManagerLock);
-}
-}   // namespace f4m_1429ab290
-
 // @f4 0x1429ab2c0
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTraits>    bsresourcestreamer.h:162
 namespace f4m_1429ab2d0 {
@@ -1732,55 +1516,6 @@ void* init_MaxKeyValue_4(void) {
 }
 }   // namespace f4m_1429ab2d0
 
-// @f4 0x1429ab540
-// `dynamic initializer for 'FallBackLeveledActorBase''   tesactorbasedata.cpp:100
-namespace f4m_1429ab550 {
-extern unsigned char FallBackLeveledActorBase_f[];
-void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
-void atexit_f(void (*)());
-void destroy_FallBackLeveledActorBase();
-
-void init_FallBackLeveledActorBase()
-{
-    BGSDefaultObject_ctor(FallBackLeveledActorBase_f, "FallBackLeveledActorBase_DO", 0x2d, "If a leveled actor fails to calculate a base object in game, use this instead.");
-    atexit_f(destroy_FallBackLeveledActorBase);
-}
-}   // namespace f4m_1429ab550
-
-// @f4 0x142b57580
-// `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''
-namespace f4m_142b57590 {
-class BSHandleRefObject142b57590 {
-public:
-    virtual ~BSHandleRefObject142b57590();
-    virtual void DeleteThis();
-
-    volatile long referenceCountAndFlags;
-};
-
-struct ObjectHandleSlot142b57590 {
-    BSHandleRefObject142b57590* object;
-    uint64_t handleState;
-};
-
-const int objectHandleSlotCount = 1 << 21;
-extern ObjectHandleSlot142b57590 DAT_1438cd038[objectHandleSlotCount];
-
-// src: reasoned name from releasing every object reference in the global handle table.
-void ReleaseObjectHandleTable_142b57590()
-{
-    const long referenceCountMask = 0x3ff;
-    int remaining = objectHandleSlotCount - 1;
-    ObjectHandleSlot142b57590* slot = DAT_1438cd038 + objectHandleSlotCount;
-    do {
-        BSHandleRefObject142b57590* object = (--slot)->object;
-        if (object && (_InterlockedDecrement(&object->referenceCountAndFlags) & referenceCountMask) == 0) {
-            object->DeleteThis();
-        }
-    } while (--remaining >= 0);
-}
-}   // namespace f4m_142b57590
-
 // @f4 0x142b57610
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTr
 namespace f4m_142b57620 {
@@ -1790,14 +1525,3 @@ void destroy_MaxKeyValue_8()
 {
 }
 }   // namespace f4m_142b57620
-
-// @f4 0x142b57760
-// `dynamic atexit destructor for 'FallBackLeveledActorBase''
-namespace f4m_142b57770 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char FallBackLeveledActorBase_f;
-void BGSDefaultObject_dtor(void *object);
-
-void destroy_FallBackLeveledActorBase() { BGSDefaultObject_dtor(&FallBackLeveledActorBase_f); }
-}   // namespace f4m_142b57770

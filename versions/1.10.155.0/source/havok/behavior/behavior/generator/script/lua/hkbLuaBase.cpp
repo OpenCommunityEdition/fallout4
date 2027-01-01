@@ -1,5 +1,6 @@
 #include <xmmintrin.h>
 #include "havok/behavior/behavior/generator/script/lua/hkbluabase.h"
+#include "havok/behavior/behavior/generator/script/lua/hkbluauser.h"
 #include "havok/behavior/utilities/utils/hkbbehaviorqueryutils.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/math/qstransform/hkqstransformf.h"
@@ -9,6 +10,7 @@
 #include "havok/common/base/object/hkreferencedobject.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/script/vm/lauxlib.h"
+#include "havok/script/vm/lua.h"
 #include "havok/script/vm/virtualmachine/state.h"
 #include "havok/source/animation/animation/rig/hkaskeleton.h"
 #include "havok/source/behavior/behavior/behaviorgraph/hkbbehaviorgraph.h"
@@ -60,6 +62,9 @@ extern const hkbInternal::luaL_Reg hkQuaternion_lib_members[28];
 extern const hkbInternal::luaL_Reg hkQuaternion_lib_functions[2];
 extern const hkbInternal::luaL_Reg hkQsTransform_lib_members[26];
 extern const hkbInternal::luaL_Reg hkQsTransform_lib_functions[2];
+namespace hkbInternal { int lua_tointeger(lua_State *, int); }
+namespace hkbInternal { void lua_replace(lua_State *, int); }
+namespace hkbInternal { void lua_gettable(lua_State *, int); }
 
 int hkbLuaBase::hkQsTransform_set(hkbInternal::lua_State *apLua_State) {
     checkNumArgs(apLua_State, 4, "hkQsTransform:set");
@@ -73,6 +78,19 @@ int hkbLuaBase::hkQsTransform_set(hkbInternal::lua_State *apLua_State) {
     return 0;
 }
 
+int hkbLuaBase::hkQuaternion_set(hkbInternal::lua_State *L) {
+    checkNumArgs(L, 5, "hkQuaternion:set");
+    hkQuaternion_check(L, 1).m_vec.set(hkReal_check(L, 2), hkReal_check(L, 3), hkReal_check(L, 4), hkReal_check(L, 5));
+    return 0;
+}
+
+int hkbLuaBase::hkQsTransform_setIdentity(hkbInternal::lua_State *L) {
+    checkNumArgs(L, 1, "hkQsTransform:setIdentity");
+    hkQsTransformf &t = hkQsTransform_check(L, 1);
+    t.setIdentity();
+    return 0;
+}
+
 int hkbLuaBase::hkQsTransform_getTranslation(hkbInternal::lua_State *apLua_State) {
     checkNumArgs(apLua_State, 1, "hkQsTransform:getTranslation");
     hkVector4_push(apLua_State, hkQsTransform_check(apLua_State, 1).m_translation);
@@ -83,6 +101,12 @@ int hkbLuaBase::hkQsTransform_setTranslation(hkbInternal::lua_State *apLua_State
     checkNumArgs(apLua_State, 2, "hkQsTransform:setTranslation");
     hkVector4f &kHkVector4_check = hkVector4_check(apLua_State, 2);
     hkQsTransform_check(apLua_State, 1).m_translation = kHkVector4_check;
+    return 0;
+}
+
+int hkbLuaBase::hkQuaternion_normalize(hkbInternal::lua_State *state) {
+    checkNumArgs(state, 1, "hkQuaternion:normalize");
+    hkQuaternion_check(state, 1).normalize();
     return 0;
 }
 
@@ -105,10 +129,47 @@ int hkbLuaBase::hkQsTransform_getRotation(hkbInternal::lua_State *apLua_State) {
     return 1;
 }
 
+int hkbLuaBase::hkQuaternion_setMul(hkbInternal::lua_State *state) {
+    checkNumArgs(state, 3, "hkQuaternion:setMul");
+    hkQuaternionf &right = hkQuaternion_check(state, 3);
+    hkQuaternionf &left = hkQuaternion_check(state, 2);
+    hkQuaternionf &output = hkQuaternion_check(state, 1);
+    output.setMul(left, right);
+    return 0;
+}
+
 int hkbLuaBase::hkQsTransform_setRotation(hkbInternal::lua_State *apLua_State) {
     checkNumArgs(apLua_State, 2, "hkQsTransform:setRotation");
     hkQuaternionf &kHkQuaternion_check = hkQuaternion_check(apLua_State, 2);
     hkQsTransform_check(apLua_State, 1).m_rotation = kHkQuaternion_check;
+    return 0;
+}
+
+int hkbLuaBase::hkQuaternion_mul(hkbInternal::lua_State *L) {
+    checkNumArgs(L, 2, "hkQuaternion:mul");
+    hkQuaternionf &b = hkQuaternion_check(L, 2);
+    hkQuaternionf &a = hkQuaternion_check(L, 1);
+    a.setMul(a, b);
+    return 0;
+}
+
+int hkbLuaBase::hkVector4_sub4(hkbInternal::lua_State *L) {
+    checkNumArgs(L, 2, "hkVector4:sub4");
+    hkVector4_check(L, 1).sub(hkVector4_check(L, 2));
+    return 0;
+}
+
+int hkbLuaBase::hkVector4_sub3clobberW(hkbInternal::lua_State *L) {
+    checkNumArgs(L, 2, "hkVector4:sub3clobberW");
+    hkVector4_check(L, 1).sub(hkVector4_check(L, 2));
+    return 0;
+}
+
+int hkbLuaBase::hkQsTransform_setInverse(hkbInternal::lua_State *L) {
+    checkNumArgs(L, 2, "hkQsTransform:setInverse");
+    hkQsTransformf &source = hkQsTransform_check(L, 2);
+    hkQsTransformf &destination = hkQsTransform_check(L, 1);
+    destination.setInverse(source);
     return 0;
 }
 
@@ -120,6 +181,20 @@ int hkbLuaBase::hkQuaternion_setAxisAngle(hkbInternal::lua_State *apLua_State) {
     return 0;
 }
 
+int hkbLuaBase::hkVector4_mul4(hkbInternal::lua_State *L) {
+    checkNumArgs(L, 2, "hkVector4:mul4");
+    hkVector4_check(L, 1).mul(*reinterpret_cast<const hkSimdFloat32 *>(&hkVector4_check(L, 2)));
+    return 0;
+}
+
+int hkbLuaBase::hkQsTransform_setMulInverseMul(hkbInternal::lua_State *L) {
+    checkNumArgs(L, 3, "hkQsTransform:setMulInverseMul");
+    hkQsTransformf &right = hkQsTransform_check(L, 3);
+    hkQsTransformf &left = hkQsTransform_check(L, 2);
+    hkQsTransform_check(L, 1).setMulInverseMul(left, right);
+    return 0;
+}
+
 int hkbLuaBase::hkQuaternion_removeAxisComponent(hkbInternal::lua_State *apLua_State) {
     checkNumArgs(apLua_State, 2, "hkQuaternion:removeAxisComponent");
     hkVector4f &kHkVector4_check = hkVector4_check(apLua_State, 2);
@@ -127,10 +202,24 @@ int hkbLuaBase::hkQuaternion_removeAxisComponent(hkbInternal::lua_State *apLua_S
     return 0;
 }
 
+int hkbLuaBase::hkQsTransform_setMulMulInverse(hkbInternal::lua_State *L) {
+    checkNumArgs(L, 3, "hkQsTransform:setMulMulInverse");
+    hkQsTransform_check(L, 1).setMulMulInverse(hkQsTransform_check(L, 2), hkQsTransform_check(L, 3));
+    return 0;
+}
+
 int hkbLuaBase::hkQuaternion_setReal(hkbInternal::lua_State *apLua_State) {
     checkNumArgs(apLua_State, 2, "hkQuaternion:setReal");
     float fHkReal_check = hkReal_check(apLua_State, 2);
     hkQuaternion_check(apLua_State, 1).m_vec.m_quad.m128_f32[3] = fHkReal_check;
+    return 0;
+}
+
+int hkbLuaBase::hkVector4_subMul4(hkbInternal::lua_State *L) {
+    checkNumArgs(L, 3, "hkVector4:subMul4");
+    hkVector4f &c = hkVector4_check(L, 3);
+    hkVector4f &b = hkVector4_check(L, 2);
+    hkVector4_check(L, 1).subMul(*reinterpret_cast<const hkSimdFloat32 *>(&b), c);
     return 0;
 }
 
@@ -241,6 +330,12 @@ int hkbLuaBase::hkVector4_dot3fpu(hkbInternal::lua_State *apLua_State) {
     return 1;
 }
 
+int hkbLuaBase::hkVector4_setDot4(hkbInternal::lua_State *L) {
+    checkNumArgs(L, 3, "hkVector4:setDot4");
+    hkVector4_check(L, 1).setDot4(hkVector4_check(L, 2), hkVector4_check(L, 3));
+    return 0;
+}
+
 void hkbLuaBase::hkReal_open(hkbInternal::lua_State *apLua_State) {}
 
 hkBool hkbLuaBase::hkBool_check(hkbInternal::lua_State *apLua_State, int aiValue) {
@@ -255,11 +350,62 @@ unsigned int hkbLuaBase::hkBool32_check(hkbInternal::lua_State *apLua_State, int
     return hkbInternal::lua_toboolean(apLua_State, aiValue) != 0 ? 1 : 0;
 }
 
+int hkbLuaBase::hkVector4_fastNormalize3(hkbInternal::lua_State *L) {
+    checkNumArgs(L, 1, "hkVector4:fastNormalize3");
+    hkVector4_check(L, 1).fastNormalize3();
+    return 0;
+}
+
+int hkbLuaBase::hkVector4_fastNormalizeWithLength3(hkbInternal::lua_State *L) {
+    checkNumArgs(L, 1, "hkVector4:fastNormalizeWithLength3");
+    hkVector4f &vector = hkVector4_check(L, 1);
+    hkSimdFloat32 length = vector.fastNormalizeWithLength3();
+    hkReal_push(L, length.getReal());
+    return 1;
+}
+
 void hkbLuaBase::hkBool32_push(hkbInternal::lua_State *apLua_State, int aiValue) {
     hkbInternal::lua_pushboolean(apLua_State, aiValue != 0);
 }
 
+void *hkbLuaBase::initLua() {
+    hkbInternal::lua_State *result = convertToLuaState(openLua());
+    if (result) {
+        openLuaStdLibs(result);
+        openLuaBase(result);
+        openLuaBehaviorBase(result);
+        openLuaCharacterBase(result);
+        openLuaModifierBase(result);
+        openLuaUtilsBase(result);
+        hkbLuaUser::openLuaUser(result);
+    }
+    return result;
+}
+
+int hkbLuaBase::hkVector4_setXYZ0(hkbInternal::lua_State *L) {
+    checkNumArgs(L, 2, "hkVector4:setXYZ0");
+    hkVector4f &v = hkVector4_check(L, 2);
+    hkVector4f &rVector4f = hkVector4_check(L, 1);
+    rVector4f.setXYZ_0(v);
+    return 0;
+}
+
+int hkbLuaBase::hkVector4_setReciprocal3(hkbInternal::lua_State *L) {
+    checkNumArgs(L, 2, "hkVector4:setReciprocal3");
+    hkVector4f &v = hkVector4_check(L, 2);
+    hkVector4f &rVector4f = hkVector4_check(L, 1);
+    rVector4f.setReciprocal(v);
+    rVector4f.setW(*reinterpret_cast<const hkSimdFloat32 *>(&g_vectorfConstants[3]));
+    return 0;
+}
+
 void hkbLuaBase::hkBool_open(hkbInternal::lua_State *apLua_State) {}
+
+int hkbLuaBase::hkVector4_setSqrtInverse4(hkbInternal::lua_State *L) {
+    checkNumArgs(L, 2, "hkVector4:setSqrtInverse4");
+    hkVector4_check(L, 1).setSqrtInverse4(hkVector4_check(L, 2));
+    return 0;
+}
 
 void hkbLuaBase::closeLua(void *apBuffer) {
     hkbInternal::lua_State *pConvertToLuaState = convertToLuaState(apBuffer);
@@ -269,6 +415,12 @@ void hkbLuaBase::closeLua(void *apBuffer) {
 
 void hkbLuaBase::openLuaStdLibs(hkbInternal::lua_State *apLua_State) {
     hkbInternal::luaL_openlibs(apLua_State);
+}
+
+hkQuaternionf &hkbLuaBase::hkQuaternion_check(hkbInternal::lua_State *object, int typeIndex) {
+    void **slot = static_cast<void **>(hkbInternal::luaL_checkudata(object, typeIndex, "Havok.hkQuaternion"));
+    hkbInternal::luaL_argcheck(object, slot != 0, typeIndex, "'hkQuaternion' expected");
+    return *static_cast<hkQuaternionf *>(*slot);
 }
 
 void hkbLuaBase::openLuaBase(hkbInternal::lua_State *apLua_State) {
@@ -302,6 +454,29 @@ int hkbLuaBase::hkQuaternion___tostring(hkbInternal::lua_State *apLua_State) {
     return 1;
 }
 
+hkQsTransformf &hkbLuaBase::hkQsTransform_check(hkbInternal::lua_State *object, int typeIndex) {
+    void **slot = static_cast<void **>(hkbInternal::luaL_checkudata(object, typeIndex, "Havok.hkQsTransform"));
+    hkbInternal::luaL_argcheck(object, slot != 0, typeIndex, "'hkQsTransform' expected");
+    return *static_cast<hkQsTransformf *>(*slot);
+}
+
+int hkbLuaBase::hkQuaternion___index(hkbInternal::lua_State *apLua_State) {
+    checkNumArgs(apLua_State, 2, "[]");
+    hkQuaternionf &kHkQuaternion_check = hkQuaternion_check(apLua_State, 1);
+    if (hkbInternal::lua_isnumber(apLua_State, 2) != 0) {
+        int iLua_tointeger = hkbInternal::lua_tointeger(apLua_State, 2);
+        hklua_error(apLua_State, iLua_tointeger >= 0 && iLua_tointeger <= 3, "Requested index between 0 and 3 expected.  Got %d",
+            iLua_tointeger);
+        hkReal_push(apLua_State, kHkQuaternion_check.m_vec.m_quad.m128_f32[iLua_tointeger]);
+    } else {
+        hkbInternal::lua_getmetatable(apLua_State, 1);
+        hkbInternal::lua_replace(apLua_State, 1);
+        hkbInternal::lua_gettable(apLua_State, 1);
+        hkbInternal::lua_replace(apLua_State, 1);
+    }
+    return 1;
+}
+
 bool hkbLuaBase::hkQsTransform_isType(hkbInternal::lua_State *apLua_State, int aiValue) {
     return isUserData(apLua_State, aiValue, "Havok.hkQsTransform");
 }
@@ -310,6 +485,23 @@ int hkbLuaBase::hkQsTransform___gc(hkbInternal::lua_State *apLua_State) {
     hkQsTransformf &kHkQsTransform_check = hkQsTransform_check(apLua_State, 1);
     delete &kHkQsTransform_check;
     return 0;
+}
+
+int hkbLuaBase::hkQsTransform___tostring(hkbInternal::lua_State *L) {
+    hkQsTransformf &t = hkQsTransform_check(L, 1);
+    hkbInternal::lua_pushfstring(L, "Translation: %f %f %f  Rotation: %f %f %f %f  Scale: %f %f %f", t.m_translation(0),
+        t.m_translation(1), t.m_translation(2), t.m_rotation.m_vec(0), t.m_rotation.m_vec(1), t.m_rotation.m_vec(2),
+        t.m_rotation.m_vec(3), t.m_scale(0), t.m_scale(1), t.m_scale(2));
+    return 1;
+}
+
+int hkbLuaBase::hkQuaternion___mul(hkbInternal::lua_State *L) {
+    hkQuaternionf &right = hkQuaternion_check(L, 2);
+    hkQuaternionf &left = hkQuaternion_check(L, 1);
+    hkQuaternionf kQuaternionf;
+    kQuaternionf.setMul(left, right);
+    hkQuaternion_push(L, kQuaternionf);
+    return 1;
 }
 
 bool hkbLuaBase::hkVector4_isType(hkbInternal::lua_State *apLua_State, int aiValue) {
@@ -322,10 +514,66 @@ int hkbLuaBase::hkVector4___gc(hkbInternal::lua_State *apLua_State) {
     return 0;
 }
 
+void hkbLuaBase::openLuaCharacterBase(hkbInternal::lua_State *apLua_State) {
+    registerFunction(apLua_State, "hkbGetNumBones", hklua_hkbGetNumBones);
+    registerFunction(apLua_State, "hkbGetBoneName", hklua_hkbGetBoneName);
+    registerFunction(apLua_State, "hkbGetBoneIndex", hklua_hkbGetBoneIndex);
+    registerFunction(apLua_State, "hkbGetBoneParent", hklua_hkbGetBoneParent);
+    registerFunction(apLua_State, "hkbGetOldBoneLocalSpace", hklua_hkbGetOldBoneLocalSpace);
+    registerFunction(apLua_State, "hkbGetOldBoneModelSpace", hklua_hkbGetOldBoneModelSpace);
+    registerFunction(apLua_State, "hkbGetOldWorldFromModel", hklua_hkbGetOldWorldFromModel);
+    registerFunction(apLua_State, "hkbGetCharacterControllerVelocity", hklua_hkbGetCharacterControllerVelocity);
+    registerFunction(apLua_State, "hkbGetCharacterControllerIsSupported", hklua_hkbGetCharacterControllerIsSupported);
+    registerFunction(apLua_State, "hkbGetCharacterControllerSupportingNormal", hklua_hkbGetCharacterControllerSupportingNormal);
+    registerFunction(apLua_State, "hkbAssignPlaneDockingTarget", hklua_hkbAssignPlaneDockingTarget);
+    registerFunction(apLua_State, "hkbAssignLineDockingTarget", hklua_hkbAssignLineDockingTarget);
+    registerFunction(apLua_State, "hkbAssignNullDockingTarget", hklua_hkbAssignNullDockingTarget);
+    registerFunction(apLua_State, "hkbLoadAnimationAssets", hklua_hkbLoadAnimationAssets);
+    registerFunction(apLua_State, "hkbUnloadAnimationAssets", hklua_hkbUnloadAnimationAssets);
+    registerFunction(apLua_State, "hkbGetUpAxis", hklua_hkbGetUpAxis);
+}
+
 int hkbLuaBase::hkVector4___tostring(hkbInternal::lua_State *apLua_State) {
     hkVector4f &kHkVector4_check = hkVector4_check(apLua_State, 1);
     hkbInternal::lua_pushfstring(apLua_State, "%f %f %f %f", kHkVector4_check.m_quad.m128_f32[0], kHkVector4_check.m_quad.m128_f32[1],
         kHkVector4_check.m_quad.m128_f32[2], kHkVector4_check.m_quad.m128_f32[3]);
+    return 1;
+}
+
+int hkbLuaBase::hkVector4___index(hkbInternal::lua_State *apLua_State) {
+    checkNumArgs(apLua_State, 2, "[]");
+    hkVector4f &kHkVector4_check = hkVector4_check(apLua_State, 1);
+    if (hkbInternal::lua_isnumber(apLua_State, 2) != 0) {
+        int iLua_tointeger = hkbInternal::lua_tointeger(apLua_State, 2);
+        hklua_error(apLua_State, iLua_tointeger >= 0 && iLua_tointeger <= 3, "Requested index between 0 and 3 expected.  Got %d",
+            iLua_tointeger);
+        hkReal_push(apLua_State, kHkVector4_check.m_quad.m128_f32[iLua_tointeger]);
+    } else {
+        hkbInternal::lua_getmetatable(apLua_State, 1);
+        hkbInternal::lua_replace(apLua_State, 1);
+        hkbInternal::lua_gettable(apLua_State, 1);
+        hkbInternal::lua_replace(apLua_State, 1);
+    }
+    return 1;
+}
+
+int hkbLuaBase::hkQsTransform___pow(hkbInternal::lua_State *L) {
+    hkQsTransformf &transform = hkQsTransform_check(L, 1);
+    float exponent = hkReal_check(L, 2);
+    hklua_error(L, exponent == -1.0f, "QsTransform power operator can currently only handle the power -1.  Found %f instead.", exponent);
+    hkQsTransformf kQsTransformf;
+    kQsTransformf.setInverse(transform);
+    hkQsTransform_push(L, kQsTransformf);
+    return 1;
+}
+
+int hkbLuaBase::hkQuaternion___pow(hkbInternal::lua_State *L) {
+    hkQuaternionf &rQuaternionf = hkQuaternion_check(L, 1);
+    float power = hkReal_check(L, 2);
+    hklua_error(L, power == -1.0f, "Quaternion power operator can currently only handle the power -1.  Found %f instead.", power);
+    hkQuaternionf kQuaternionf;
+    kQuaternionf.setInverse(rQuaternionf);
+    hkQuaternion_push(L, kQuaternionf);
     return 1;
 }
 
@@ -509,6 +757,36 @@ int hkbLuaBase::hklua_hkbGetCharacterControllerIsSupported(hkbInternal::lua_Stat
     return 1;
 }
 
+int hkbLuaBase::hklua_hkbGetBoneModelSpace(hkbInternal::lua_State *L) {
+    checkNumArgs(L, 1, "getBoneModelSpace");
+    const LuaOptions *options = getOptions(L);
+    hkbGeneratorOutput *output = accessGeneratorOutput(L, options);
+    const hkaSkeleton *skeleton = accessSkeleton(L, options);
+    int boneIndex = checkBoneIndexInternal(L, 1, skeleton, true, output);
+    hkQsTransformf *localPose = getLocalPose(L, output);
+    hklua_error(L, localPose != 0, "Local pose is not available.");
+    hkQsTransformf boneMS;
+    getBoneModelSpaceInternal(boneIndex, skeleton, localPose, boneMS);
+    hkQsTransform_push(L, boneMS);
+    return 1;
+}
+
+int hkbLuaBase::hklua_hkbSetBoneModelSpace(hkbInternal::lua_State *L) {
+    checkNumArgs(L, 2, "setBoneModelSpace");
+    const LuaOptions *options = getOptions(L);
+    hkbGeneratorOutput *output = accessGeneratorOutput(L, options);
+    const hkaSkeleton *skeleton = accessSkeleton(L, options);
+    int boneIndex = checkBoneIndexInternal(L, 1, skeleton, true, output);
+    hkQsTransformf &boneMS = hkQsTransform_check(L, 2);
+    hkQsTransformf *pose = getLocalPose(L, output);
+    hkQsTransformf parentMS;
+    getBoneModelSpaceInternal(skeleton->m_parentIndices[boneIndex], skeleton, pose, parentMS);
+    hkQsTransformf boneLocal;
+    boneLocal.setMulInverseMul(parentMS, boneMS);
+    pose[boneIndex] = boneLocal;
+    return 0;
+}
+
 int hkbLuaBase::hklua_hkbAssignNullDockingTarget(hkbInternal::lua_State *apLua_State) {
     const hkbCharacter *pAccessCharacter = accessCharacter(apLua_State, accessContext(apLua_State, getOptions(apLua_State)));
     hklua_error(apLua_State, pAccessCharacter->getDockingDriver() != 0,
@@ -532,8 +810,30 @@ int hkbLuaBase::hklua_hkbIsBoneValid(hkbInternal::lua_State *apLua_State) {
     return 1;
 }
 
+void hkbLuaBase::getBoneModelSpaceInternal(int bone, const hkaSkeleton *skeleton, const hkQsTransformf *poseLocal,
+    hkQsTransformf &boneMSOut) {
+    boneMSOut.setIdentity();
+    if (!poseLocal || bone < 0)
+        return;
+    for (int index = bone; index >= 0; index = skeleton->m_parentIndices[index])
+        boneMSOut.setMul(poseLocal[index], boneMSOut);
+}
+
 int hkbLuaBase::luaGarbageCollect(hkbInternal::lua_State *apLua_State, int aiValue, int aiValue2) {
     return hkbInternal::lua_gc(apLua_State, aiValue, aiValue2);
+}
+
+void hkbLuaBase::openLuaModifierBase(hkbInternal::lua_State *apLua_State) {
+    registerFunction(apLua_State, "hkbGetHandleEventName", hklua_hkbGetHandleEventName);
+    registerFunction(apLua_State, "hkbFireEvent", hklua_hkbFireEvent);
+    registerFunction(apLua_State, "hkbIsNodeActive", hklua_hkbIsNodeActive);
+    registerFunction(apLua_State, "hkbIsBoneValid", hklua_hkbIsBoneValid);
+    registerFunction(apLua_State, "hkbGetWorldFromModel", hklua_hkbGetWorldFromModel);
+    registerFunction(apLua_State, "hkbSetWorldFromModel", hklua_hkbSetWorldFromModel);
+    registerFunction(apLua_State, "hkbGetBoneLocalSpace", hklua_hkbGetBoneLocalSpace);
+    registerFunction(apLua_State, "hkbSetBoneLocalSpace", hklua_hkbSetBoneLocalSpace);
+    registerFunction(apLua_State, "hkbGetBoneModelSpace", hklua_hkbGetBoneModelSpace);
+    registerFunction(apLua_State, "hkbSetBoneModelSpace", hklua_hkbSetBoneModelSpace);
 }
 
 bool hkbLuaBase::isLuaAvailable() {

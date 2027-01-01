@@ -88,50 +88,6 @@ hkpPulleyConstraintData::hkpPulleyConstraintData()
 }
 }   // namespace f4m_141930db0
 
-// @f4 0x141930e60
-// hkpPulleyConstraintData::getRuntimeInfo   hkppulleyconstraintdata.cpp:29
-namespace f4m_141930e70 {
-// src: PC_PDB_2019 0x141930e70
-
-// A one-byte boolean the engine passes by value.
-class hkBool
-{
-public:
-    char m_bool;  // 0x00
-};
-
-// The constraint data interface; only the runtime-info fields this function writes are described.
-class hkpConstraintData
-{
-public:
-    struct RuntimeInfo
-    {
-        int m_sizeOfExternalRuntime;  // 0x00
-        int m_numSolverResults;       // 0x04
-    };
-};
-
-class hkpPulleyConstraintData
-{
-public:
-    virtual void getRuntimeInfo(hkBool wantRuntime, hkpConstraintData::RuntimeInfo& infoOut) const;
-};
-
-void hkpPulleyConstraintData::getRuntimeInfo(hkBool wantRuntime, hkpConstraintData::RuntimeInfo& infoOut) const
-{
-    if (wantRuntime.m_bool)
-    {
-        infoOut.m_numSolverResults = 1;
-        infoOut.m_sizeOfExternalRuntime = 8;
-    }
-    else
-    {
-        infoOut.m_sizeOfExternalRuntime = 0;
-        infoOut.m_numSolverResults = 0;
-    }
-}
-}   // namespace f4m_141930e70
-
 // @f4 0x141930e80
 // hkpPulleyConstraintData::Atoms::Atoms   hkppulleyconstraintdata.h:38
 namespace f4m_141930e90 {

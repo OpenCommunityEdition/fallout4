@@ -101,6 +101,7 @@ const InternalEcosystemType ToInternalEcossystemType(BSPlatform::BSBizIntEventMa
     return array[aeIndex];
 }
 
+#ifndef BETAVERSION
 void GenerateUuid(BSStaticStringT<40> &asUuidStringOut, bool abWriteToPrefs) {
     unsigned int uuidData[4];
 
@@ -129,7 +130,9 @@ void GenerateUuid(BSStaticStringT<40> &asUuidStringOut, bool abWriteToPrefs) {
         SettingT<INIPrefSettingCollection>::QCollection().WriteSettingsToFile();
     }
 }
+#endif
 
+#ifndef BETAVERSION
 const void ClearPersistentUuid() {
 #ifdef BETAVERSION
     BSCoreMessage::DebugString("BSBizIntEventHelper: ClearPersistentUuid");
@@ -139,7 +142,9 @@ const void ClearPersistentUuid() {
     uPersistentUuidData2 = 0u;
     uPersistentUuidData3 = 0u;
 }
+#endif
 
+#ifndef BETAVERSION
 void GetPersistentUuid(BSStaticStringT<40> &asUuidStringOut) {
     if (!BSSystemUtility::QInstance().GetUserSignedIn()) {
         ClearPersistentUuid();
@@ -157,6 +162,7 @@ void GetPersistentUuid(BSStaticStringT<40> &asUuidStringOut) {
 #endif
     }
 }
+#endif
 
 void LogClientEventToBNet(InternalEventType aeInternalEventType, const BSPlatform::BSBizIntEventManager &aBizIntEventManager,
                           const char *apFormat, ...) {
@@ -200,6 +206,7 @@ void BSBizIntEventManager::HandleBNetInitialize() {
 
 void BSBizIntEventManager::HandleBNetShutdown() {}
 
+#ifndef BETAVERSION
 void BSBizIntEventManager::HandleBNetLogin(const char *apAccountId) {
     if (sSessionUuid.IsEmpty())
         GenerateUuid(sSessionUuid, false);
@@ -217,6 +224,7 @@ void BSBizIntEventManager::HandleBNetLogin(const char *apAccountId) {
         LogClientEventToBNet(Refresh, *this, "BI Event: Login (Refresh)");
     }
 }
+#endif
 
 void BSBizIntEventManager::HandleBNetLogout() {}
 
@@ -224,6 +232,7 @@ void BSBizIntEventManager::HandleClientTrackingEvent(BizInt::ClientTrackingEvent
     eMenuTypeOn = ToTrackedMenuType(aeClientEvent);
 }
 
+#ifndef BETAVERSION
 void BSBizIntEventManager::HandleFirstPartyUserSignedIn() {
     if (bDidInitialDauEvent)
         HandleFirstPartyUserSignedOut();
@@ -234,6 +243,7 @@ void BSBizIntEventManager::HandleFirstPartyUserSignedIn() {
 
     LogClientEventToBNet(Startup, *this, "BI Event: BSG DAU (BNET Initialize)");
 }
+#endif
 
 void BSBizIntEventManager::HandleFirstPartyUserSignedOut() {
     bDidInitialDauEvent = false;
@@ -242,6 +252,7 @@ void BSBizIntEventManager::HandleFirstPartyUserSignedOut() {
     sAccountId.Set("", 0);
 }
 
+#ifndef BETAVERSION
 void BSBizIntEventManager::HandleAppConstrained(bool aIsConstrained) {
     if (bDidInitialDauEvent && !aIsConstrained) {
         if (sSessionUuid.IsEmpty())
@@ -253,5 +264,6 @@ void BSBizIntEventManager::HandleAppConstrained(bool aIsConstrained) {
         LogClientEventToBNet(Resume, *this, "BI Event: DAU Resume");
     }
 }
+#endif
 
 }  // namespace BSPlatform

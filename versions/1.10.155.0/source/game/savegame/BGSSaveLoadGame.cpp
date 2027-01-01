@@ -1,6 +1,9 @@
 #include "bscore/bscoretypes.h"
+#include "bscore/bstarray.h"
+#include "bscore/bstarrayalg.h"
 #include "bsmain/bspointerhandle.h"
 #include "bsmenu/idebugtext.h"
+#include "bssystem/bsfixedstring.h"
 #include "game/misc/calendar.h"
 #include "game/savegame/bgschangeflags.h"
 #include "game/savegame/bgssaveloadchangesmap.h"
@@ -11,12 +14,20 @@
 #include "game/savegame/buffers/bgsloadformbuffer.h"
 #include "shared/fileio/tesdatahandler.h"
 #include "shared/formcomponents/tesform.h"
+#include "shared/formcomponents/tesformdef.h"
 #include "shared/misc/bgsconstructformsinallfilesmap.h"
 #include "shared/tesforms/world/tesobjectcell.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
 
+void SaveGameWarning(const char *apMessage, ...);
 extern BGSSaveLoadGame *pSaveLoadGame;
 namespace DeferredDeleter { void Add(const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > &); }
+
+namespace {
+
+BSFixedString UnknownGameVersionC("<Unknown>");
+
+}  // namespace
 
 unsigned char BGSSaveLoadGame::GetCurrentMinorVersion() {
     return cCurrentMinorVersion;
@@ -50,6 +61,11 @@ InitPackageLocationsFunctor::InitPackageLocationsFunctor() {}
 
 }  // namespace BGSSaveLoadGameUtil
 
+void BGSSaveLoadGame::QueueMoveToEditorLocation(TESObjectREFR &arRef) {
+    AddUnique<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<>>, BSTArrayHeapAllocator>(QueuedMoveToEditorLocationArray,
+        arRef.GetHandle());
+}
+
 bool BGSSaveLoadGame::AddChange(TESForm *apForm, BGSChangeFlags aiChanges, bool abForceAdd) {
     if (!ShouldAddChanges(apForm, abForceAdd))
         return false;
@@ -63,6 +79,13 @@ bool BGSSaveLoadGame::GetChange(TESForm *apForm, BGSChangeFlags aiChanges) const
 
 BGSChangeFlags BGSSaveLoadGame::GetChangeFlags(TESForm *apForm) const {
     return pChangesMap->GetChangeFlags(apForm->GetFormID());
+}
+
+bool BGSSaveLoadGame::ShouldRemoveChanges(TESForm *apForm) const {
+    if (static_cast<unsigned char>(~iThreadSpecificFlags) & 1
+        && static_cast<unsigned char>(~static_cast<int>(static_cast<unsigned char>(iGlobalFlags))) & 1 && !apForm->GetTemporary())
+        return true;
+    return false;
 }
 
 void BGSSaveLoadGame::ClearChanges(unsigned int aiFormID) {
@@ -89,6 +112,42 @@ void BGSSaveLoadGame::RevertAllChanges() {
     iGlobalFlags &= ~0x2;
 }
 
+void BGSSaveLoadGame::ClearForm(TESForm *apForm) {
+    if (!apForm)
+        return;
+    ENUM_FORM_ID eformType = apForm->GetFormType();
+    switch (eformType) {
+    case REFR_ID:
+    case ACHR_ID:
+    case PMIS_ID:
+    case PARW_ID:
+    case PGRE_ID:
+    case PBEA_ID:
+    case PFLA_ID:
+    case PCON_ID:
+    case PBAR_ID:
+    case PHZD_ID:
+    case RELA_ID:
+        DeleteForm(apForm);
+        break;
+    case TXST_ID:
+    case SCPT_ID:
+    case LTEX_ID:
+    case NPC__ID:
+    case CELL_ID:
+    case LAND_ID:
+    case NAVM_ID:
+    case PACK_ID:
+        apForm->SetFormID(TESDataHandler::QInstance().GetNextID(), true);
+        break;
+    default:
+        SaveGameWarning("FORMS: Form %08X with form type %i %s was re-numbered by BGSSaveLoadGame::ClearForm()", apForm->GetFormID(),
+            eformType, TESForm::GetFormTypeString(eformType));
+        apForm->SetFormID(TESDataHandler::QInstance().GetNextID(), true);
+        break;
+    }
+}
+
 void BGSSaveLoadGame::ClearFormID(unsigned int aiFormID) {
     ClearForm(TESForm::GetFormByNumericID(aiFormID));
 }
@@ -105,6 +164,14 @@ void BGSSaveLoadGame::DeleteForm(TESForm *apForm) {
     } else {
         delete apForm;
     }
+}
+
+bool BGSSaveLoadGame::HasLoadFormBuffer(unsigned int aiFormID) const {
+    for (BGSLoadFormData *pdata : FormDataArray) {
+        if (pdata && pdata->GetFormID() == aiFormID)
+            return true;
+    }
+    return false;
 }
 
 bool BGSSaveLoadGame::IsFormIDInUse(unsigned int aiFormID) const {

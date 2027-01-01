@@ -99,21 +99,6 @@ hclBoneSpaceSkinPNOperator::hclBoneSpaceSkinPNOperator()
 }
 }   // namespace f4m_141df7920
 
-// @f4 0x142b0b710
-// `dynamic initializer for 'hclBoneSpaceSkinPNOperatorClass''   hclbonespaceskinpnoperatorreflection.cpp:62
-namespace f4m_142b0b720 {
-extern unsigned char hclBoneSpaceSkinPNOperatorClass_Members[];
-extern unsigned char hclBoneSpaceSkinOperatorClass[];
-extern unsigned char hclBoneSpaceSkinPNOperatorClass_f[];
-
-void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, uint32_t);
-
-void init_hclBoneSpaceSkinPNOperatorClass()
-{
-    hkClass_ctor(hclBoneSpaceSkinPNOperatorClass_f, "hclBoneSpaceSkinPNOperator", hclBoneSpaceSkinOperatorClass, 176, 0, 0, 0, 0, hclBoneSpaceSkinPNOperatorClass_Members, 2, 0, 0, 0, 1);
-}
-}   // namespace f4m_142b0b720
-
 // @f4 0x142b0b780
 // `dynamic initializer for 'hclBoneSpaceSkinPNOperatorTypeInfo''   hclbonespaceskinpnoperatorreflection.cpp:104
 namespace f4m_142b0b790 {

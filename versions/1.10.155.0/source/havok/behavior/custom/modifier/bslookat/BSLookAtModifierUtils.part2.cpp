@@ -4,68 +4,6 @@
 #include "havok_base.h"
 #include <intrin.h>
 
-// @f4 0x14200a240
-// BSLookAtModifierUtils::GetBoneAngleOffsetFwd   bslookatmodifierutils.cpp:1071
-namespace f4m_14200a250 {
-class hkVector4f
-{
-public:
-	float getComponent2() const { return m_quad.m128_f32[2]; }
-
-	__m128 m_quad;
-};
-
-class hkQuaternionf
-{
-public:
-	hkVector4f m_vec;
-};
-
-class hkQsTransformf
-{
-public:
-	hkVector4f m_translation;
-	hkQuaternionf m_rotation;
-	hkVector4f m_scale;
-};
-
-struct BSLookAtModifierBoneData
-{
-	void GetFwdAxisMS(const hkQsTransformf& arBoneMS, hkVector4f& arAxisMS) const;
-	void GetUpAxisMS(const hkQsTransformf& arBoneMS, hkVector4f& arAxisMS) const;
-	void GetSideAxisMS(const hkQsTransformf& arBoneMS, hkVector4f& arAxisMS) const;
-};
-
-class BSLookAtModifierUtils
-{
-public:
-	static float GetFwdPlaneAngleToTarget_f(const hkVector4f& arFwd, const hkVector4f& arUp, const hkVector4f& arSide, const hkVector4f& arAxis);
-	static void GetBoneAngleOffsetFwd(const BSLookAtModifierBoneData& arBoneC, const hkQsTransformf& arBoneMSC,
-	                                  const BSLookAtModifierBoneData& arParentBoneC, const hkQsTransformf& arParentBoneMSC,
-	                                  float& arAngleOffsetFwd);
-};
-
-// src: PC_PDB_2019 0x14200a250
-void BSLookAtModifierUtils::GetBoneAngleOffsetFwd(const BSLookAtModifierBoneData& arBoneC, const hkQsTransformf& arBoneMSC,
-                                                  const BSLookAtModifierBoneData& arParentBoneC, const hkQsTransformf& arParentBoneMSC,
-                                                  float& arAngleOffsetFwd)
-{
-	hkVector4f upAxisMS;
-	hkVector4f fwdAxisMS;
-	hkVector4f parentUpAxisMS;
-	hkVector4f parentSideAxisMS;
-	hkVector4f parentFwdAxisMS;
-	arParentBoneC.GetFwdAxisMS(arParentBoneMSC, parentFwdAxisMS);
-	arParentBoneC.GetUpAxisMS(arParentBoneMSC, parentUpAxisMS);
-	arParentBoneC.GetSideAxisMS(arParentBoneMSC, parentSideAxisMS);
-	arBoneC.GetFwdAxisMS(arBoneMSC, fwdAxisMS);
-	arBoneC.GetUpAxisMS(arBoneMSC, upAxisMS);
-	arAngleOffsetFwd = GetFwdPlaneAngleToTarget_f(parentFwdAxisMS, parentUpAxisMS, parentSideAxisMS, fwdAxisMS);
-	if (upAxisMS.getComponent2() < 0.0f)
-		arAngleOffsetFwd = -arAngleOffsetFwd;
-}
-}   // namespace f4m_14200a250
-
 // @f4 0x14200b900
 // `anonymous namespace'::GetBoneLimitsFwd   bslookatmodifierutils.cpp:112
 namespace f4m_14200b910 {

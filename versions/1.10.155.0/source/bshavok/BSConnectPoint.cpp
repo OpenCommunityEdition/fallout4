@@ -67,6 +67,18 @@ const char *ConnectPointName::QSuffix() const {
     return SuffixA;
 }
 
+void ConnectPointName::SetSuffix(const char *apSuffix) {
+    char *psuffix = SuffixA;
+    char *pend = psuffix + sizeof(SuffixA);
+    if (apSuffix) {
+        while (*apSuffix && psuffix < pend)
+            *psuffix++ = *apSuffix++;
+    }
+    *psuffix = 0;
+}
+
+bool ConnectPointName::BaseEqual(const ConnectPointName &arSrc) const { return strcmp(BaseNameA, arSrc.BaseNameA) == 0; }
+
 }  // namespace BSConnectPoint
 
 bool BSConnectPoint::ConnectPointName::operator==(const BSConnectPoint::ConnectPointName &arSrc) const {
@@ -91,6 +103,8 @@ BSFixedString BSConnectPoint::ConnectPointName::GetFullName(const char *apPrefix
 }
 
 namespace BSConnectPoint {
+
+const BSFixedString Children::TagS("CPT");
 
 NiObject *Children::CreateClone(NiCloningProcess &arCloningProcess) {
     return this;
@@ -228,6 +242,8 @@ NiNode *FindRoot(NiAVObject *apObject) {
 
 namespace BSConnectPoint {
 
+const BSFixedString Parents::TagS("CPA");
+
 Parents::Parents() : NiExtraData(TagS) {}
 
 NiObject *Parents::CreateClone(NiCloningProcess &arCloningProcess) {
@@ -261,6 +277,8 @@ NiObject *Create() {
 }}  // namespace BSConnectPoint::CreateNS_Parents
 
 namespace BSConnectPoint {
+
+const BSFixedString ChildOrigin::TagS("ChildOrigin");
 
 NiObject *ChildOrigin::CreateClone(NiCloningProcess &arCloningProcess) {
     return this;

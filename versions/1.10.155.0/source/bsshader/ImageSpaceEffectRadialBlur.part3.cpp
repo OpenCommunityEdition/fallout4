@@ -1,27 +1,6 @@
 #include "f4_common.h"
 #include <math.h>
 
-// @f4 0x142899fa0
-// ImageSpaceEffectRadialBlur::IsActive   imagespaceeffectradialblur.cpp:91
-namespace f4m_142899fb0 {
-struct GlobalData
-{
-    uint8_t unknown000[0xf0];
-    float unknown0f0;
-};
-
-extern uint8_t ImageSpaceEffectRadialBlur_bDisable;
-extern GlobalData* ImageSpaceManager_pInstance;
-extern uint8_t DAT_1438cacc0;
-
-bool ImageSpaceEffectRadialBlur_IsActive()
-{
-    if (ImageSpaceEffectRadialBlur_bDisable == 0 && ImageSpaceManager_pInstance->unknown0f0 > 0.0f && DAT_1438cacc0 != 0)
-        return true;
-    return false;
-}
-}   // namespace f4m_142899fb0
-
 // @f4 0x14289a0a0
 // ImageSpaceEffectRadialBlur::GetBoundParams   imagespaceeffectradialblur.cpp:100
 namespace f4m_14289a0b0 {

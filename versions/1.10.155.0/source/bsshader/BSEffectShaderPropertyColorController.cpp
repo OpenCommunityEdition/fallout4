@@ -1,12 +1,27 @@
+#include "bscore/memorycontexttracker.h"
+#include "bscore/memorydefs.h"
 #include "bsshader/bseffectshaderpropertycolorcontroller.h"
 #include "bsshader/shaders/bseffectshaderproperty.h"
+#include "gamebryo/corelibs/nianimation/niinterpolator.h"
 #include "gamebryo/corelibs/nianimation/nipoint3interpcontroller.h"
 #include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/niobjectnet.h"
 #include "gamebryo/corelibs/nimain/nirtti.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
+#include "gamebryo/corelibs/nimain/nitimecontroller.h"
 #include "gamebryo/corelibs/nisystem/nibinarystream.h"
+
+#undef BS_FILE
+#define BS_FILE "BSEffectShaderPropertyColorController.cpp"
+
+NiObject *BSEffectShaderPropertyColorController::CreateClone(NiCloningProcess &kCloning) {
+    AutoMemContext tempMemContext(MC_GB_SYSTEM, true, BS_FILE, 23);
+    BSEffectShaderPropertyColorController *pkObject = new BSEffectShaderPropertyColorController;
+    NiPoint3InterpController::CopyMembers(pkObject, kCloning);
+    pkObject->SetType(QType());
+    return pkObject;
+}
 
 namespace CreateNS_BSEffectShaderPropertyColorController {
 

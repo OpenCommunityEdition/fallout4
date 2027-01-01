@@ -9,6 +9,8 @@
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 
 SettingT<INISettingCollection> fTweenerAnimDurationOffsetS("fTweenerAnimDurationOffset:Pathfinding", 0.1f);
+const BSFixedString IMovementSetCorrectionData::TypeString("Fixed Delta Set Correction Data");
+const BSFixedString IMovementQueryTweenerState::TypeString("Fixed Delta Query Tweener State");
 
 IMovementSetCorrectionData::~IMovementSetCorrectionData() {}
 

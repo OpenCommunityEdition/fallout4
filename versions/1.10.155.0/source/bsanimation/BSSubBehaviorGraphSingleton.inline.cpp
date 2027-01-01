@@ -95,6 +95,7 @@ template NiPointer<BSSubBehaviorGraphSingletonData>::NiPointer();
 template NiPointer<BSSubBehaviorGraphSingletonDataAddToDeferredDeleterTask>::NiPointer(BSSubBehaviorGraphSingletonDataAddToDeferredDeleterTask *);
 template NiPointer<QueuedSubBehaviorHandles>::NiPointer(QueuedSubBehaviorHandles *);
 template BSTLocklessQueue::ObjMultiProdCons<NiPointer<BSSubBehaviorGraphSingletonData>, 64, 0>::ObjMultiProdCons();
+template BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<NiPointer<BSSubBehaviorGraphSingletonData>, 128, 0>, NiPointer<BSSubBehaviorGraphSingletonData>, 64, 0>::ObjQueueBase();
 template BSTLocklessQueue::PtrMultiProdCons<NiPointer<BSSubBehaviorGraphSingletonData>, 128, 0>::PtrMultiProdCons();
 template QueueWithOverflow<NiPointer<BSSubBehaviorGraphSingletonData>, 64>::QueueWithOverflow();
 #ifndef BETAVERSION
@@ -235,6 +236,7 @@ template void CleanupQueue<BSSubBehaviorGraphSingletonDataQueuePolicy, ::DoNothi
 template bool CleanupQueue<BSSubBehaviorGraphSingletonDataQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>::ProcessNextItem();
 template ProcessResult DoNothingProcessPolicy<BSSubBehaviorGraphSingletonDataQueuePolicy>::ProcessNow(NiPointer<BSSubBehaviorGraphSingletonData> const &, NiPointer<BSSubBehaviorGraphSingletonData> &) const;
 template void BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<NiPointer<BSSubBehaviorGraphSingletonData>, 128, 0>, NiPointer<BSSubBehaviorGraphSingletonData>, 64, 0>::Produce(NiPointer<BSSubBehaviorGraphSingletonData> *);
+template bool CleanupQueue<BSSubBehaviorGraphSingletonDataQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>::PumpQueue();
 template bool DoNothingPostCleanupPolicy<BSSubBehaviorGraphSingletonDataQueuePolicy>::Push(NiPointer<BSSubBehaviorGraphSingletonData> const &);
 template bool DoNothingProcessPolicy<BSSubBehaviorGraphSingletonDataQueuePolicy>::Push(NiPointer<BSSubBehaviorGraphSingletonData> const &);
 template void QueueWithOverflow<NiPointer<BSSubBehaviorGraphSingletonData>, 64>::Push(NiPointer<BSSubBehaviorGraphSingletonData> const &);

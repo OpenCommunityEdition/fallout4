@@ -2,8 +2,6 @@
 "2": {
 "??4BSFixedString@f4m_140cda100@@QEAAAEAV01@PEBD@Z": "??6BSFixedString@@QEAAAEAV0@PEBD@Z",
 "?BGSSaveLoadFile_Read@Reader_140cda100@f4m_140cda100@@QEAA_KPEAXI@Z": "?Read@BGSSaveLoadFile@@QEAA_KPEAX_K@Z",
-"?BGSSaveLoadFile_Write@f4m_140cd9e60@@YAXPEAUByteWriter@1@PEBXI@Z": "?Write@BGSSaveLoadFile@@QEAA_KPEBX_K@Z",
-"?BGSSaveLoadFile_Write@f4m_140cda090@@YAXPEAXPEBXI@Z": "?Write@BGSSaveLoadFile@@QEAA_KPEBX_K@Z",
 "?BGSSaveLoadGame_SaveGameWarningFunction@f4m_140cd9da0@@YAXPEAULog@1@PEBDPEAD@Z": "?SaveGameWarningFunction@BGSSaveLoadGame@@QEAAXPEBDPEAD@Z",
 "?BSCoreMessage_DoWarning@f4m_140cd9da0@@YAXHPEBDPEAPEAD@Z": "?DoWarning@BSCoreMessage@@YAXW4WARNING_TYPES@@PEBDAEBQEAD@Z",
 "?BSFixedString_QEmptyString@f4m_140cda100@@YAPEBXXZ": "?QEmptyString@BSFixedString@@SAAEBV1@XZ",
@@ -16,8 +14,6 @@
 "?MemoryManager_AutoScrapBuffer_ctor@f4m_140cda100@@YAXPEAPEAD_KI@Z": "??0AutoScrapBuffer@MemoryManager@@QEAA@_K0@Z",
 "?MemoryManager_AutoScrapBuffer_dtor@f4m_140cda100@@YAXPEAPEAD@Z": "??1AutoScrapBuffer@MemoryManager@@QEAA@XZ",
 "?SaveGameSizeToBuffer_f@f4m_140cd9ed0@@YAXPEAXIH@Z": "?SaveGameSizeToBuffer@@YAXPEADIW4SIZE_TYPE@@@Z",
-"?SaveGameSizeToFile_f@f4m_140cd9e60@@YAXPEAUByteWriter@1@II@Z": "?SaveGameSizeToFile@@YAXPEAVBGSSaveLoadFile@@IW4SIZE_TYPE@@@Z",
-"?SaveGameStringToFile_f@f4m_140cda090@@YAXPEAXPEBD@Z": "?SaveGameStringToFile@@YAXPEAVBGSSaveLoadFile@@PEBD@Z",
 "?SaveGameWarning@f4m_140cd9da0@@YAXPEBDZZ": "?SaveGameWarning@@YAXPEBDZZ",
 "?SaveGameWarning_f@f4m_140cd9ff0@@YAXPEAX@Z": "?SaveGameWarning@@YAXPEBDZZ",
 "?SaveVariableSizedValueToBuffer_f@f4m_140cd9ff0@@YAXPEAXI@Z": "?SaveVariableSizedValueToBuffer@@YAXPEADI@Z",

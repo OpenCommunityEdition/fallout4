@@ -2,7 +2,10 @@
 #include "gamebryo/corelibs/nianimation/nisingleinterpcontroller.h"
 #include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
+#include "gamebryo/corelibs/nimain/niobjectnet.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
+#include "gamebryo/corelibs/nimain/nitimecontroller.h"
+#include "gamebryo/corelibs/niparticle/niparticlesystem.h"
 #include "gamebryo/corelibs/niparticle/nipsysmodifier.h"
 #include "gamebryo/corelibs/niparticle/nipsysmodifierctlr.h"
 
@@ -16,6 +19,13 @@ NiPSysModifierCtlr::NiPSysModifierCtlr() {
 }
 
 NiPSysModifierCtlr::~NiPSysModifierCtlr() {}
+
+void NiPSysModifierCtlr::SetTarget(NiObjectNET *pkTarget) {
+    m_pkModifier = 0;
+    NiTimeController::SetTarget(pkTarget);
+    if (m_pkTarget)
+        GetModifierPointerFromName();
+}
 
 void NiPSysModifierCtlr::HandleReset() {
 }
@@ -39,6 +49,12 @@ void NiPSysModifierCtlr::LoadBinary(NiStream &kStream) {
 
 void NiPSysModifierCtlr::LinkObject(NiStream &kStream) {
     NiSingleInterpController::LinkObject(kStream);
+}
+
+void NiPSysModifierCtlr::PostLinkObject(NiStream &kStream) {
+    NiObject::PostLinkObject(kStream);
+    if (m_pkTarget)
+        GetModifierPointerFromName();
 }
 
 bool NiPSysModifierCtlr::RegisterStreamables(NiStream &kStream) {

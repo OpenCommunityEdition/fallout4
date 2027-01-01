@@ -3,6 +3,7 @@
 class __declspec(dllexport) hkpPhysicsSystemWithContacts;
 class __declspec(dllexport) hkpWorld;
 class __declspec(dllexport) hkpWorldCinfo;
+class __declspec(dllexport) hkpPhysicsSystem;
 
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
@@ -13,12 +14,12 @@ class __declspec(dllexport) hkpWorldCinfo;
 
 
 
+template hkArray<hkpPhysicsSystem *, hkContainerHeapAllocator>::hkArray();
+
+template hkArrayBase<hkpPhysicsSystem *>::hkArrayBase();
 
 
-
-
-
-
+template hkpPhysicsSystem *& hkArrayBase<hkpPhysicsSystem *>::operator[](int);
 
 
 

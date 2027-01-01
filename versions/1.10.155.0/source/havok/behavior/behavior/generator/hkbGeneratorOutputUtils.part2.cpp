@@ -61,53 +61,6 @@ void hkbGeneratorOutputUtils::scaleTracks(hkReal scalar, hkbGeneratorOutput &out
 }
 }   // namespace f4m_14188ab20
 
-// @f4 0x14188b7f0
-// hkbGeneratorOutputUtils::isOutputPoseDense   hkbgeneratoroutpututils.cpp:1089
-namespace f4m_14188b800 {
-bool hkbGeneratorOutputUtils_isOutputPoseDense(float* output, int count)
-{
-    for (int index = 0; index < count; ++index)
-    {
-        if (output[index] == 0.0f)
-            return false;
-    }
-    return true;
-}
-}   // namespace f4m_14188b800
-
-// @f4 0x14188b820
-// hkbGeneratorOutputUtils::fillInMissingBones   hkbgeneratoroutpututils.cpp:1102
-#pragma push_macro("g_vectorfConstants")
-namespace f4m_14188b830 {
-#define g_vectorfConstants g_vectorfConstants_f
-
-class hkbGeneratorOutputUtils {
-public:
-  static void fillInMissingBones(int numPoseLocal, hkQsTransformf *poseLocal,
-                                 const float *boneWeights, const hkQsTransformf *referencePose);
-};
-
-// src: PC_PDB_2019 0x14188b830
-void hkbGeneratorOutputUtils::fillInMissingBones(int numPoseLocal, hkQsTransformf *poseLocal,
-                                                 const float *boneWeights,
-                                                 const hkQsTransformf *referencePose) {
-  if (boneWeights[numPoseLocal] != 0.0f)
-    return;
-  if (!referencePose) {
-    for (long long i = 0; i < numPoseLocal; ++i) {
-      if (boneWeights[i] == 0.0f)
-        poseLocal[i].setIdentity();
-    }
-  } else {
-    for (long long i = 0; i < numPoseLocal; ++i) {
-      if (boneWeights[i] == 0.0f)
-        poseLocal[i] = referencePose[i];
-    }
-  }
-}
-}   // namespace f4m_14188b830
-#pragma pop_macro("g_vectorfConstants")
-
 // @f4 0x14188bac0
 // hkbGeneratorOutputUtils::forceDensePose   hkbgeneratoroutpututils.cpp:1157
 namespace f4m_14188bad0 {
@@ -371,4 +324,3 @@ void hkbGeneratorOutputUtils::blendInPaletteTrack(const hkbGeneratorOutput::Cons
   }
 }
 }   // namespace f4m_14188d1b0
-

@@ -15,83 +15,6 @@
 #include <DirectXMath.h>
 #include <stddef.h>
 
-// @f4 0x1401392d0
-// DestructibleObjectStage::Copy   bgsdestructibleobjectform.cpp:2440
-namespace f4m_1401392e0 {
-// Copy-assignment of a polymorphic record with a smart pointer and an owned array.
-// src: reasoned name
-
-extern "C" {
-    void MemoryManager_UpdateInitState(void* manager, void* state);
-    void* MemoryManager_Allocate(void* manager, uint32_t size, uint32_t count, uint32_t flags);
-    void* BGSModelMaterialSwap_ctor(void* block);
-    void BSFixedString_op_assign(void* dst, void* src);
-}
-
-extern int DAT_1438cce00;
-extern char DAT_1438cc980[];
-
-struct Clonable {
-    virtual void Release(uint32_t amount) = 0;
-    virtual void vf02() = 0;
-    virtual void vf03() = 0;
-    virtual void vf04() = 0;
-    virtual void vf05() = 0;
-    virtual void vf06() = 0;
-    virtual void CopyFrom(void* other) = 0;
-};
-
-struct OwnedArray {
-    uint32_t size;
-};
-
-struct Record {
-    uint8_t f00;
-    uint8_t f01;
-    uint8_t f02;
-    uint8_t pad03;
-    uint32_t f04;
-    uint64_t f08;
-    uint64_t f10;
-    uint32_t f18;
-    uint32_t pad1c;
-    Clonable* ptr20;
-    OwnedArray arr28;
-};
-
-void DestructibleObjectStage_Copy(Record* self, Record* src)
-{
-    if (!src) return;
-
-    self->f01 = src->f01;
-    self->f04 = src->f04;
-    self->f00 = src->f00;
-    self->f02 = src->f02;
-    self->f08 = src->f08;
-    self->f10 = src->f10;
-    self->f18 = src->f18;
-
-    if (self->ptr20) {
-        self->ptr20->Release(1);
-        self->ptr20 = nullptr;
-    }
-
-    if (src->ptr20) {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        void* block = MemoryManager_Allocate(DAT_1438cc980, 0x40, 0, 0);
-        Clonable* clone = nullptr;
-        if (block)
-            clone = static_cast<Clonable*>(BGSModelMaterialSwap_ctor(block));
-        self->ptr20 = clone;
-        Clonable*& target = self->ptr20;
-        target->CopyFrom(src->ptr20);
-    }
-
-    BSFixedString_op_assign(&self->arr28, &src->arr28);
-}
-}   // namespace f4m_1401392e0
-
 // @f4 0x140139940
 // BGSDestructibleObjectForm::CopyComponent   bgsdestructibleobjectform.cpp:2083
 namespace f4m_140139950 {
@@ -287,71 +210,6 @@ extern "C" void BGSDestructibleObjectForm_InitHealthFromOwner(Cls_140139e00* sel
     *out = static_cast<int>(result);
 }
 }   // namespace f4m_140139e00
-
-// @f4 0x14013a080
-// BGSDestructibleObjectForm::AddStage   bgsdestructibleobjectform.cpp:2379
-namespace f4m_14013a090 {
-// Engine heap; the state word reaches 2 once it is set up.
-struct MemoryManager
-{
-    void MemoryManager_UpdateInitState(int* initState);              // finishes setting the heap up
-    void MemoryManager_Deallocate(void* block, bool aligned);  // frees a block
-};
-
-extern MemoryManager DAT_1438cc980;
-extern int           DAT_1438cce00;
-
-struct PrioritizedEntry
-{
-    uint8_t unk00;
-    uint8_t priority;  // 01: higher sorts first
-};
-
-// Entry list kept sorted by descending priority.
-struct PrioritizedEntryList
-{
-    uint32_t           unk00;
-    uint8_t            count;  // 04
-    PrioritizedEntry** items;  // 08
-};
-
-struct PrioritizedEntryOwner
-{
-    PrioritizedEntry** BGSDestructibleObjectForm_AllocateStages(uint8_t capacity);  // allocates an item array
-    void BGSDestructibleObjectForm_AddStage(PrioritizedEntry* entry);
-
-    void*                 unk00;
-    PrioritizedEntryList* entries;  // 08
-};
-
-// Inserts entry ahead of the first item with a lower priority, reallocating the item array.
-void PrioritizedEntryOwner::BGSDestructibleObjectForm_AddStage(PrioritizedEntry* entry)
-{
-    uint8_t newCount = entries->count + 1;
-    PrioritizedEntry** newItems = BGSDestructibleObjectForm_AllocateStages(newCount);
-
-    uint32_t written = 0;
-    bool inserted = false;
-    for (uint32_t index = 0; index < entries->count; ++index) {
-        if (entry->priority > entries->items[index]->priority && !inserted) {
-            newItems[written++] = entry;
-            inserted = true;
-        }
-        newItems[written++] = entries->items[index];
-    }
-    if (!inserted) {
-        newItems[written] = entry;
-    }
-
-    PrioritizedEntry** oldItems = entries->items;
-    if (DAT_1438cce00 != 2) {
-        DAT_1438cc980.MemoryManager_UpdateInitState(&DAT_1438cce00);
-    }
-    DAT_1438cc980.MemoryManager_Deallocate(oldItems, false);
-    entries->count = newCount;
-    entries->items = newItems;
-}
-}   // namespace f4m_14013a090
 
 // @f4 0x14013a190
 // BGSDestructibleObjectForm::RemoveStage   bgsdestructibleobjectform.cpp:2412
@@ -831,71 +689,6 @@ struct Walker{void BGSDestructibleObjectForm_FindDamageStageNodes(Object*,unsign
 inline Object* AsRangeObject(Object* o){Type* type=o->GetType();while(type){if(type==&BSDamageStage_ms_RTTI)return o;type=type->parent;}return 0;}
 void Walker::BGSDestructibleObjectForm_FindDamageStageNodes(Object* object,unsigned level,Result* result){if(object){Object* ranged=AsRangeObject(object);if(ranged&&level>=ranged->low&&level<=ranged->high)result->BSTArray_Add_3(ranged);NodeView* node=(NodeView*)object->AsNode();if(node&&node->name!=FixedStrings_strRefAttachNode){for(unsigned i=0;i<node->count;++i)BGSDestructibleObjectForm_FindDamageStageNodes(node->children[i],level,result);}}}
 }   // namespace f4m_14013bf40
-
-// @f4 0x14013c2d0
-// BGSDestructibleObjectForm::FindModelSwapNodes   bgsdestructibleobjectform.cpp:1135
-namespace f4m_14013c2e0 {
-struct NiNode;
-
-extern BSFixedString FixedStrings_strRefAttachNode;
-extern BSFixedString FixedStrings_strModelSwapNode;
-
-const char* BSFixedString_QString(const BSFixedString* string);
-
-// Scene-graph object.
-struct NiAVObject
-{
-    virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual NiNode* GetAsNiNode();  // slot 4
-};
-
-// Scene-graph node with a name and children.
-struct NiNode : NiAVObject
-{
-    uint8_t pad08[0x10 - 0x08];
-    BSFixedString name;             // 0x10
-    uint8_t pad18[0x128 - 0x18];
-    NiAVObject** children;          // 0x128
-    uint16_t childCapacity;         // 0x130
-    uint16_t childCount;            // 0x132
-};
-
-// BSTArray<NiNode*>: the shared heap block followed by the element count.
-struct NodeArray : BSTArrayHeapAllocator, BSTArrayBase
-{
-    NiNode** items() const { return static_cast<NiNode**>(data); }
-
-};
-
-// Walks a scene graph collecting nodes with a given name.
-struct NodeCollector
-{
-    void BGSDestructibleObjectForm_FindModelSwapNodes(NiAVObject* object, NodeArray& nodes);
-};
-
-// Collects every node under object named FixedStrings_strModelSwapNode, skipping subtrees named FixedStrings_strRefAttachNode.
-void NodeCollector::BGSDestructibleObjectForm_FindModelSwapNodes(NiAVObject* object, NodeArray& nodes)
-{
-    if (!object)
-        return;
-    NiNode* node = object->GetAsNiNode();
-    if (node && node->name.pData != FixedStrings_strRefAttachNode.pData)
-    {
-        if (BSFixedString_QString(&node->name) && node->name.pData == FixedStrings_strModelSwapNode.pData)
-        {
-            BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&nodes);
-            uint32_t index = nodes.AddUninitialized(allocator, nodes.capacity, sizeof(NiNode*));
-            if (index != (uint32_t)-1)
-                new (&nodes.items()[index]) NiNode*(node);
-        }
-        for (uint32_t i = 0; i < node->childCount; ++i)
-            BGSDestructibleObjectForm_FindModelSwapNodes(node->children[i], nodes);
-    }
-}
-}   // namespace f4m_14013c2e0
 
 // @f4 0x14013c550
 // BGSDestructibleObjectForm::RemoveDestructibleObject   bgsdestructibleobjectform.cpp:1178
@@ -1403,26 +1196,6 @@ void* init_MaxKeyValue_5(void) {
 }
 }   // namespace f4m_1429aa9e0
 
-// @f4 0x1429aaa30
-// Destructible::`dynamic initializer for 'PreloadedModelLock''   bgsdestructibleobjectform.cpp:148
-namespace f4m_1429aaa40 {
-// The dynamic initializer of a static object, written out as the function the compiler generates, because the
-// checker binds only placeholders.
-
-extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(void* lpCriticalSection);
-
-void atexit_f(void* destructor);
-
-extern unsigned char Destructible_PreloadedModelLock[];
-extern unsigned char Destructible_destroy_PreloadedModelLock[];
-
-void Destructible_init_PreloadedModelLock()
-{
-    InitializeCriticalSection(Destructible_PreloadedModelLock);
-    atexit_f(Destructible_destroy_PreloadedModelLock);
-}
-}   // namespace f4m_1429aaa40
-
 // @f4 0x142b57190
 // `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''
 namespace f4m_142b571a0 {
@@ -1516,16 +1289,3 @@ void QDestructibleObjects_2_destroy_DestructibleObjects()
     NiFree_f(DestructibleObjects_f.buckets);
 }
 }   // namespace f4m_142b57250
-
-// @f4 0x142b57290
-// Destructible::`dynamic atexit destructor for 'PreloadedModelLock''
-namespace f4m_142b572a0 {
-struct _RTL_CRITICAL_SECTION;
-extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(_RTL_CRITICAL_SECTION*);
-extern _RTL_CRITICAL_SECTION Destructible_PreloadedModelLock;
-
-void Destructible_destroy_PreloadedModelLock_2()
-{
-    DeleteCriticalSection(&Destructible_PreloadedModelLock);
-}
-}   // namespace f4m_142b572a0

@@ -278,33 +278,6 @@ BSPlatform_BSUserContent_ctor::BSPlatform_BSUserContent_ctor(const Content& cont
 }
 }   // namespace f4m_14256cfa0
 
-// @f4 0x14256d1d0
-// BSPlatform::BSUserContent::SetContentIdString   bsusercontent.cpp:110
-namespace f4m_14256d1e0 {
-extern "C" void BSStringT_Set(void* self, const char* str, uint32_t flags);
-extern "C" void* imp_strtoi64;
-extern "C" char DAT_142c4bb83;
-
-struct Cls_14256d1e0 {
-    uint8_t unk00[0x48];
-    uint8_t unk48[0x10];
-    uint32_t unk58;
-};
-
-extern "C" void BSPlatform_BSUserContent_SetContentIdString(Cls_14256d1e0* self, const char* str)
-{
-    if (str != nullptr && *str != 0) {
-        BSStringT_Set(&self->unk48, str, 0);
-        typedef long long (__cdecl *StrToI64Fn)(const char*, char**, int);
-        self->unk58 = static_cast<uint32_t>(
-            reinterpret_cast<StrToI64Fn>(imp_strtoi64)(str, nullptr, 10));
-        return;
-    }
-    BSStringT_Set(&self->unk48, &DAT_142c4bb83, 0);
-    self->unk58 = 0;
-}
-}   // namespace f4m_14256d1e0
-
 // @f4 0x14256d240
 // BSPlatform::BSUserContent::AddPlatform   bsusercontent.cpp:230
 namespace f4m_14256d250 {
@@ -440,23 +413,6 @@ void BSPlatform_BSUserContent_RemovePlatform(Object* apArg1, int apArg2)
     }
 }
 }   // namespace f4m_14256d320
-
-// @f4 0x14256d3c0
-// BSPlatform::BSUserContent::ClearPlatforms   bsusercontent.cpp:277
-namespace f4m_14256d3d0 {
-struct Array_14256d3d0 : public BSTArrayHeapAllocator, public BSTArrayBase {
-};
-
-// Frees the block of the array at +0xE0 and empties it, when it has a block.
-void BSPlatform_BSUserContent_ClearPlatforms(char* object)
-{
-    Array_14256d3d0* array = reinterpret_cast<Array_14256d3d0*>(object + 0xE0);
-    if (array->data) {
-        array->Deallocate();
-        array->size = 0;
-    }
-}
-}   // namespace f4m_14256d3d0
 
 // @f4 0x14256d3f0
 // BSPlatform::BSUserContent::AddCategory   bsusercontent.cpp:286
@@ -883,23 +839,6 @@ void Owner14256d8d0::BSPlatform_BSUserContent_RemoveRequiredDLC(uint32_t id)
 }
 }   // namespace f4m_14256d8d0
 
-// @f4 0x14256d980
-// BSPlatform::BSUserContent::ClearRequiredDLC   bsusercontent.cpp:463
-namespace f4m_14256d990 {
-struct Array_14256d990 : public BSTArrayHeapAllocator, public BSTArrayBase {
-};
-
-// Frees the block of the array at +0x128 and sets its size to 0, when it has a block.
-void BSPlatform_BSUserContent_ClearRequiredDLC(char* object)
-{
-    Array_14256d990* array = reinterpret_cast<Array_14256d990*>(object + 0x128);
-    if (array->data) {
-        array->Deallocate();
-        array->size = 0;
-    }
-}
-}   // namespace f4m_14256d990
-
 // @f4 0x14256d9b0
 // BSPlatform::BSUserContent::GetDetailedImageURL   bsusercontent.cpp:129
 namespace f4m_14256d9c0 {
@@ -1238,156 +1177,6 @@ void BSUserContent::Clear() {
 }
 } // namespace BSPlatform
 }   // namespace f4m_14256e320
-
-// @f4 0x14256e540
-// BSPlatform::BSUserContent::operator=   bsusercontent.cpp:629
-namespace f4m_14256e550 {
-extern unsigned char DAT_142c4bb83[];
-void BSStringT_Set(void*, const void*, uint64_t);
-bool BSTArray_CopyTo_4(const void*, void*);
-bool BSTArray_CopyTo(const void*, void*);
-bool BSTArray_CopyTo_2(const void*, void*);
-bool BSTArray_CopyTo_3(const void*, void*);
-bool BSTArray_CopyTo_5(const void*, void*);
-
-struct BSString
-{
-    const char* data;
-    uint32_t len;
-    uint32_t cap;
-
-    const char* c_str() const
-    {
-        return data ? data : (const char*)DAT_142c4bb83;
-    }
-
-    BSString& operator=(const BSString& rhs)
-    {
-        BSStringT_Set(this, rhs.c_str(), 0);
-        return *this;
-    }
-};
-
-struct BNetImage
-{
-    BSString sUrl;
-    uint64_t unk10;
-};
-
-struct Arr : public BSTArrayHeapAllocator, public BSTArrayBase
-{
-};
-
-struct BSUserContent
-{
-    bool bIsBrief;
-    BSString sTitle;
-    BSString sDescription;
-    BSString sAuthorName;
-    BSString sAuthorId;
-    BSString sContentId;
-    int iContentId;
-    int iEntitlementId;
-    bool bIsPublished;
-    bool bIsPublic;
-    bool bIsWIP;
-    BSString sLastUpdated;
-    int iProjectId;
-    int iBranchId;
-    int iVersion;
-    uint64_t uiFileSize;
-    float fRating;
-    int iRatingCount;
-    int iViewCount;
-    int iLikeCount;
-    int iFollowerCount;
-    int iTotalDownloadCount;
-    int iWeekDownloadCount;
-    BNetImage PreviewImage;
-    Arr DetailedImages;
-    Arr Platforms;
-    Arr Categories;
-    Arr RequiredMods;
-    Arr RequiredDLC;
-    Arr ReleaseNotes;
-
-    BSUserContent& BSPlatform_BSUserContent_op_assign(const BSUserContent& rhs);
-};
-
-BSUserContent& BSUserContent::BSPlatform_BSUserContent_op_assign(const BSUserContent& rhs)
-{
-    if (this != &rhs)
-    {
-        bIsBrief = rhs.bIsBrief;
-        sTitle = rhs.sTitle;
-        sDescription = rhs.sDescription;
-        sAuthorName = rhs.sAuthorName;
-        sAuthorId = rhs.sAuthorId;
-        sContentId = rhs.sContentId;
-        iContentId = rhs.iContentId;
-        iEntitlementId = rhs.iEntitlementId;
-        bIsPublished = rhs.bIsPublished;
-        bIsPublic = rhs.bIsPublic;
-        bIsWIP = rhs.bIsWIP;
-        sLastUpdated = rhs.sLastUpdated;
-        iProjectId = rhs.iProjectId;
-        iBranchId = rhs.iBranchId;
-        iVersion = rhs.iVersion;
-        uiFileSize = rhs.uiFileSize;
-        fRating = rhs.fRating;
-        iRatingCount = rhs.iRatingCount;
-        iViewCount = rhs.iViewCount;
-        iLikeCount = rhs.iLikeCount;
-        iFollowerCount = rhs.iFollowerCount;
-        iTotalDownloadCount = rhs.iTotalDownloadCount;
-        iWeekDownloadCount = rhs.iWeekDownloadCount;
-        PreviewImage = rhs.PreviewImage;
-        BSTArray_CopyTo_4(&rhs.DetailedImages, &DetailedImages);
-        BSTArray_CopyTo(&rhs.Platforms, &Platforms);
-        BSTArray_CopyTo_2(&rhs.Categories, &Categories);
-        BSTArray_CopyTo_2(&rhs.RequiredMods, &RequiredMods);
-        BSTArray_CopyTo_3(&rhs.RequiredDLC, &RequiredDLC);
-        BSTArray_CopyTo_5(&rhs.ReleaseNotes, &ReleaseNotes);
-    }
-    return *this;
-}
-}   // namespace f4m_14256e550
-
-// @f4 0x14256e780
-// BSPlatform::BSUserContent::ConvertDLC   bsusercontent.cpp:715
-namespace f4m_14256e790 {
-__declspec(dllimport) int __cdecl _stricmp(const char *s1, const char *s2);
-
-extern const char DAT_1430371a8[];  // "automatron"
-extern const char DAT_1430371b8[];  // "wasteland_workshop"
-extern const char DAT_1430371d0[];  // "far_harbor"
-extern const char DAT_1430371e0[];  // "contraptions"
-extern const char DAT_1430371f0[];  // "vault-tec"
-extern const char DAT_143037200[];  // "nuka-world"
-
-struct BSUserContent;  // src: PDB 1.10.155
-
-unsigned int __fastcall BSPlatform_BSUserContent_ConvertDLC(BSUserContent *restrict /*this*/, const char *apDLC)  // src: PDB 1.10.155 (BSPlatform::BSUserContent::ConvertDLC)
-{
-    unsigned int result = 0;
-    if (apDLC != nullptr && *apDLC != 0)
-    {
-        if (_stricmp(apDLC, DAT_1430371a8) == 0)
-            return 1;
-        if (_stricmp(apDLC, DAT_1430371b8) == 0)
-            return 2;
-        if (_stricmp(apDLC, DAT_1430371d0) == 0)
-            return 3;
-        if (_stricmp(apDLC, DAT_1430371e0) == 0)
-            return 4;
-        if (_stricmp(apDLC, DAT_1430371f0) == 0)
-            return 5;
-        if (_stricmp(apDLC, DAT_143037200) == 0)
-            result = 6;
-    }
-    return result;
-}
-}   // namespace f4m_14256e790
 
 // @f4 0x14256e880
 // BSPlatform::BSCreation::BSCreation   bsusercontent.cpp:776
@@ -1761,32 +1550,6 @@ void BSCreation::ClearCategories()
 }
 }
 }   // namespace f4m_14256edd0
-
-// @f4 0x14256ee30
-// BSPlatform::BSCreation::SetContentIdString   bsusercontent.cpp:912
-namespace f4m_14256ee40 {
-struct BSFixedString;
-void BSStringT_Set(BSFixedString* string, const char* text, bool caseSensitive);
-
-struct IntSetting {
-    void BSPlatform_BSCreation_SetContentIdString(const char* text);
-
-    uint8_t unk00[0x98];
-    uint8_t name[0x10];
-    int32_t value;
-};
-
-// Stores the text and its integer value.
-void IntSetting::BSPlatform_BSCreation_SetContentIdString(const char* text) {
-    if (text && *text) {
-        BSStringT_Set(reinterpret_cast<BSFixedString*>(name), text, false);
-        value = static_cast<int32_t>(_strtoi64(text, 0, 10));
-    } else {
-        BSStringT_Set(reinterpret_cast<BSFixedString*>(name), "", false);
-        value = 0;
-    }
-}
-}   // namespace f4m_14256ee40
 
 // @f4 0x14256f2d0
 // BSPlatform::BSCreation::Clear   bsusercontent.cpp:1036

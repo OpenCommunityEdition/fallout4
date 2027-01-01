@@ -1,9 +1,4 @@
 {
-"2": {
-"?Inflate@ZLibFileImpl@GFx@Scaleform@f4m_1424004c0@@QEAAHPEAXH@Z": "?Inflate@ZLibFileImpl@GFx@Scaleform@@QEAAHPEAXH@Z",
-"?Reset@ZLibFileImpl@GFx@Scaleform@f4m_1424004c0@@QEAAXXZ": "?Reset@ZLibFileImpl@GFx@Scaleform@@QEAAXXZ",
-"?SetPosition@ZLibFileImpl@GFx@Scaleform@f4m_1424004c0@@QEAAHH@Z": "?SetPosition@ZLibFileImpl@GFx@Scaleform@@QEAAHH@Z"
-},
 "3": {
 "??0InflateReader@f4m_1423ffc60@@QEAA@PEAVSourceStream@1@@Z": "??0ZLibFileImpl@GFx@Scaleform@@QEAA@PEAVFile@2@@Z",
 "?DAT_142c57bb0@f4m_1423ffc60@@3QBDB": "??_C@_05HBMOAMF@1?42?47?$AA@",

@@ -1,13 +1,10 @@
 {
 "2": {
-"??4?$hkBitFieldStorage@V?$hkInplaceArray@I$07UhkContainerHeapAllocator@@@@@f4m_1418878e0@@QEAAAEAU01@AEBU01@@Z": "??4?$hkBitFieldStorage@V?$hkInplaceArray@I$07UhkContainerHeapAllocator@@@@@@QEAAAEAU0@AEBU0@@Z",
 "?blendPartialPoses@hkaSkeletonUtils@f4m_1418861f0@@SAXIPEAFPEIBVhkQsTransformf@@1MPEIAV3@@Z": "?blendPartialPoses@hkaSkeletonUtils@@SAXIPEAFPEIBVhkQsTransformf@@1MPEIAV2@@Z",
 "?blendPoses@hkaSkeletonUtils@f4m_141885e10@@SAXIPEIBVhkQsTransformf@@PEBV3@MPEAV3@@Z": "?blendPoses@hkaSkeletonUtils@@SAXIPEIBVhkQsTransformf@@PEBV2@MPEAV2@@Z",
 "?blendPosesNoAlias@hkaSkeletonUtils@f4m_141885f30@@SAXIPEIBVhkQsTransformf@@0PEIBMPEIAV3@@Z": "?blendPosesNoAlias@hkaSkeletonUtils@@SAXIPEIBVhkQsTransformf@@0PEIBMPEIAV2@@Z",
 "?blendPosesNoAlias@hkaSkeletonUtils@f4m_141886090@@SAXIPEIBVhkQsTransformf@@0MPEIAV3@@Z": "?blendPosesNoAlias@hkaSkeletonUtils@@SAXIPEIBVhkQsTransformf@@0MPEIAV2@@Z",
-"?hasValidPartitions@hkaSkeletonUtils@f4m_1418878e0@@SA?AVhkBool@@AEBVhkaSkeleton@2@@Z": "?hasValidPartitions@hkaSkeletonUtils@@SA?AVhkBool@@AEBVhkaSkeleton@@@Z",
 "?normalizeRotations@hkaSkeletonUtils@f4m_141887300@@SAXPEAVhkQsTransformf@@H@Z": "?normalizeRotations@hkaSkeletonUtils@@SAXPEAVhkQsTransformf@@H@Z",
-"?transformLocalBoneToModelBone@hkaSkeletonUtils@f4m_1418853d0@@SAXHPEBFPEBVhkQsTransformf@@AEAV3@@Z": "?transformLocalBoneToModelBone@hkaSkeletonUtils@@SAXHPEBFPEBVhkQsTransformf@@AEAV2@@Z",
 "?transformLocalPoseToWorldPose@hkaSkeletonUtils@f4m_141885920@@SAXHPEBFAEBVhkQsTransformf@@PEIBV3@PEIAV3@@Z": "?transformLocalPoseToWorldPose@hkaSkeletonUtils@@SAXHPEBFAEBVhkQsTransformf@@PEIBV2@PEIAV2@@Z",
 "?transformModelPoseToWorldPose@hkaSkeletonUtils@f4m_141885580@@SAXHAEBVhkQsTransformf@@PEIBV3@PEIAV3@@Z": "?transformModelPoseToWorldPose@hkaSkeletonUtils@@SAXHAEBVhkQsTransformf@@PEIBV2@PEIAV2@@Z",
 "?transformWorldPoseToLocalPose@hkaSkeletonUtils@f4m_141885aa0@@SAXHPEBFAEBVhkQsTransformf@@PEIBV3@PEIAV3@@Z": "?transformWorldPoseToLocalPose@hkaSkeletonUtils@@SAXHPEBFAEBVhkQsTransformf@@PEIBV2@PEIAV2@@Z",
@@ -15,13 +12,11 @@
 },
 "3": {
 "?bindByName@hkaSkeletonUtils@f4m_141887460@@SA?AUhkResult@@AEBVhkaSkeleton@2@AEBVhkaAnimation@2@P6AHPEBD2@ZAEAVhkaAnimationBinding@2@@Z": "?bindByName@hkaSkeletonUtils@@SA?AUhkResult@@AEBVhkaSkeleton@@AEBVhkaAnimation@@P6AHPEBD2@ZAEAVhkaAnimationBinding@@@Z",
-"?calcAabb@hkaSkeletonUtils@f4m_1418877b0@@SAXIPEBVhkQsTransformf@@PEBFAEBV3@AEAVhkAabb@@@Z": "?calcAabb@hkaSkeletonUtils@@SAXIPEBVhkQsTransformf@@PEBFAEBV2@AEAVhkAabb@@@Z",
 "?getBoneChain@hkaSkeletonUtils@f4m_141886730@@SA?AVhkBool@@AEBVhkaSkeleton@2@FFAEAV?$hkArray@FUhkContainerHeapAllocator@@@@@Z": "?getBoneChain@hkaSkeletonUtils@@SA?AVhkBool@@AEBVhkaSkeleton@@FFAEAV?$hkArray@FUhkContainerHeapAllocator@@@@@Z",
 "?getBoneChainWithinPartition@hkaSkeletonUtils@f4m_1418869b0@@SA?AVhkBool@@AEBVhkaSkeleton@2@FFAEAV?$hkArray@FUhkContainerHeapAllocator@@@@@Z": "?getBoneChainWithinPartition@hkaSkeletonUtils@@SA?AVhkBool@@AEBVhkaSkeleton@@FFAEAV?$hkArray@FUhkContainerHeapAllocator@@@@@Z",
 "?getDescendants@hkaSkeletonUtils@f4m_141886ce0@@SAXAEBVhkaSkeleton@2@FAEAV?$hkArray@FUhkContainerHeapAllocator@@@@_N@Z": "?getDescendants@hkaSkeletonUtils@@SAXAEBVhkaSkeleton@@FAEAV?$hkArray@FUhkContainerHeapAllocator@@@@_N@Z",
 "?getLeaves@hkaSkeletonUtils@f4m_141887060@@SAXAEBVhkaSkeleton@2@AEAV?$hkArray@FUhkContainerHeapAllocator@@@@@Z": "?getLeaves@hkaSkeletonUtils@@SAXAEBVhkaSkeleton@@AEAV?$hkArray@FUhkContainerHeapAllocator@@@@@Z",
-"?hkError_messageWarning@f4m_141887460@@YAHHPEBD0H@Z": "?messageWarning@hkError@@SAHHPEBD0H@Z",
-"?transformLocalPoseToWorldPose@hkaSkeletonUtils@f4m_1418877b0@@SAXHPEBFAEBVhkQsTransformf@@PEIBV3@PEIAV3@@Z": "?transformLocalPoseToWorldPose@hkaSkeletonUtils@@SAXHPEBFAEBVhkQsTransformf@@PEIBV2@PEIAV2@@Z"
+"?hkError_messageWarning@f4m_141887460@@YAHHPEBD0H@Z": "?messageWarning@hkError@@SAHHPEBD0H@Z"
 },
 "4": {
 "??4?$hkBitFieldStorage@V?$hkInplaceArray@I$07UhkContainerHeapAllocator@f4m_1418885b0@@@f4m_1418885b0@@@f4m_1418885b0@@QEAAAEAU01@AEBU01@@Z": "??4?$hkBitFieldStorage@V?$hkInplaceArray@I$07UhkContainerHeapAllocator@@@@@@QEAAAEAU0@AEBU0@@Z",

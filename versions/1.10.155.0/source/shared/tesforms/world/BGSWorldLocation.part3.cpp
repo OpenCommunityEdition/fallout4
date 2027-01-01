@@ -253,24 +253,6 @@ void SavedFormRecord::BGSWorldLocation_LoadGame(SaveBuffer* a_buffer)
 }
 }   // namespace f4m_140390fa0
 
-// @f4 0x1429cb0f0
-// `dynamic initializer for 'BGSWorldLocation::INVALID''   bgsworldlocation.cpp:25
-namespace f4m_1429cb100 {
-extern float NiPoint3_ZERO;
-extern float DAT_145c08da4;
-extern float DAT_145c08da8;
-extern float BGSWorldLocation_INVALID;
-extern float DAT_1459d669c;
-extern float DAT_1459d66a0;
-
-void init_INVALID()
-{
-    BGSWorldLocation_INVALID = NiPoint3_ZERO;
-    DAT_1459d669c = DAT_145c08da4;
-    DAT_1459d66a0 = DAT_145c08da8;
-}
-}   // namespace f4m_1429cb100
-
 // @f4 0x1429cb140
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTraits<BGSTerrainVisibilityDataDB::DBTraits,BSResource::Ent   bsresourcestreamer.h:162
 namespace f4m_1429cb150 {

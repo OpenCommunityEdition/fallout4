@@ -17,13 +17,10 @@
 "MemoryManager_UpdateInitState": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z"
 },
 "3": {
-"?DAT_142c48d60@f4m_141c50450@@3MB": "__real@3f800000",
 "?DAT_1438cc980@f4m_141c504c0@@3PAEA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
 "?DAT_1438cce00@f4m_141c504c0@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
 "?MemoryManager_Deallocate@f4m_141c504c0@@YAXPEAX0H@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
 "?MemoryManager_UpdateInitState@f4m_141c504c0@@YAXPEAX0@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?NiStepBoolKey_Copy@f4m_141c50190@@YAXPEAURecord_141c50190@1@PEBU21@@Z": "?Copy@NiStepBoolKey@@KAXPEAVNiAnimationKey@@PEBV2@@Z",
-"?NiStepBoolKey_Interpolate_2@f4m_141c50450@@YAXMPEBUEntry_141c50450@1@0PEAE@Z": "?Interpolate@NiStepBoolKey@@KAXMPEBVNiAnimationKey@@0PEAX@Z",
 "?NiStepBoolKey_RegisterLoader@f4m_142af2130@@YAIXZ": "?RegisterLoader@NiStepBoolKey@@SAHXZ",
 "?NiStepBoolKey_vector_deleting_destructor@f4m_141c504c0@@YAPEAXPEAXE@Z": "??_ENiStepBoolKey@@QEAAPEAXI@Z",
 "?NiStepBoolKeyautoloaderresult@f4m_142af2130@@3IA": "?NiStepBoolKeyautoloaderresult@@3HA",

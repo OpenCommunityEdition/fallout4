@@ -1082,19 +1082,6 @@ void InitIdentityMatrix_1429c2b20()
 }
 }   // namespace f4m_1429c2b20
 
-// @f4 0x1429c2bf0
-// `anonymous namespace'::`dynamic initializer for 'TERMregister''   bgsterminal.cpp:78
-namespace f4m_1429c2c00 {
-extern unsigned char DAT_1458e31c4[];
-void RegisterComponentAccessFunction_ctor(void*, unsigned char, void (*)());
-void GetComponentsTERM_f();
-
-void init_TERMregister()
-{
-    RegisterComponentAccessFunction_ctor(DAT_1458e31c4, 0x37, GetComponentsTERM_f);
-}
-}   // namespace f4m_1429c2c00
-
 // @f4 0x1429c2e40
 // `anonymous namespace'::`dynamic initializer for 'sTreeFactory''   bgsterminal.cpp:56
 namespace f4m_1429c2e50 {

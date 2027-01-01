@@ -62,13 +62,6 @@
 "?CreateUniqueSystem@bhkPhysicsSystem@f4m_141d84090@@UEAAPEAV12@AEBV?$BSScrapArray@I@2@@Z": "?CreateUniqueSystem@bhkPhysicsSystem@@UEAAPEAV1@AEBV?$BSScrapArray@I@@@Z",
 "?setPreset@hknpMotionProperties@f4m_141d84090@@QEAAXW4Preset@hknpMotionPropertiesId@2@MM@Z": "?setPreset@hknpMotionProperties@@QEAAXW4Preset@hknpMotionPropertiesId@@MM@Z"
 },
-"6": {
-"??0hknpRagdollData@f4m_141d851d0@@QEAA@XZ": "??0hknpRagdollData@@QEAA@XZ",
-"??4LocalFrameOnBone@hkaSkeleton@f4m_141d851d0@@QEAAAEAU012@AEBU012@@Z": "??4LocalFrameOnBone@hkaSkeleton@@QEAAAEAU01@AEBU01@@Z",
-"??_7hkaSkeleton@f4m_141d851d0@@6B@": "??_7hkaSkeleton@@6B@",
-"?CopyMembers@NiObject@f4m_141d851d0@@QEAAXPEAV12@AEAVNiCloningProcess@2@@Z": "?CopyMembers@NiObject@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z",
-"?CopyMembers@bhkRagdollSystem@f4m_141d851d0@@QEAAXPEAV12@AEAVNiCloningProcess@2@@Z": "?CopyMembers@bhkRagdollSystem@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z"
-},
 "7": {
 "??0hknpBodyCinfo@f4m_141d85e50@@QEAA@AEBU01@@Z": "??0hknpBodyCinfo@@QEAA@AEBU0@@Z",
 "??0hknpMaterial@f4m_141d85e50@@QEAA@AEBV01@@Z": "??0hknpMaterial@@QEAA@AEBV0@@Z",

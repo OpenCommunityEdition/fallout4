@@ -29,6 +29,14 @@
 namespace BSFaceGenUtils { void PrepareHeadGeometry(const TESNPC *apNPC, NiAVObject *apHeadGeometry, const BGSHeadPart *apHeadPart); }
 namespace BSFaceGenUtils { void AddHeadPartOnActor(Actor *apActor, BGSHeadPart *apHeadPartToAdd); }
 extern BSFixedString bted;
+extern const char *const RACE_HEAD_NODE_NAME_SKINNED;
+
+namespace {
+
+BSFixedString bted("BTED");
+BSFixedString HeadNodeNameC(RACE_HEAD_NODE_NAME_SKINNED);
+
+}  // namespace
 
 namespace BSFaceGenUtils {
 
@@ -170,15 +178,7 @@ bool DoBoneNamesMatch(const BSFixedString &arName1, const BSFixedString &arName2
     return bresult;
 }
 
-void RemoveHairHighlight(BSTriShape *apHair) {
-    if (apHair) {
-        BSShaderProperty *pShaderProperty = apHair->QShaderProperty();
-        if (pShaderProperty && (pShaderProperty->QFlags() & 2) > 0) {
-            apHair->RemoveExtraData(bted);
-            pShaderProperty->iLastRenderPassState = 0x7FFFFFFF;
-        }
-    }
-}
+
 
 SettingT<INISettingCollection> fGeneticBlendFactorSkinTone("fGeneticBlendFactorSkinTone:Facegen", 0.5f);
 SettingT<INISettingCollection> fGeneticBlendFactorWeight("fGeneticBlendFactorWeight:Facegen", 0.5f);

@@ -10,32 +10,13 @@
 "ISQRT_ADDITIVE_CONSTANT_f": "ISQRT_ADDITIVE_CONSTANT",
 "ISQRT_FACTOR_f": "ISQRT_FACTOR"
 },
-"3": {
-"??0Ctor_FUN_141c56350@f4m_141c3c120@@QEAA@XZ": "??0NiPoint3InterpController@@IEAA@XZ",
-"??_7NiLightColorController@f4m_141c3c120@@6B@": "??_7NiLightColorController@@6B@",
-"?DAT_1438cc980@f4m_141c3c120@@3UHeap@1@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@f4m_141c3c120@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?MemoryManager_Allocate@Heap@f4m_141c3c120@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
-"?MemoryManager_UpdateInitState@Heap@f4m_141c3c120@@QEAAXPEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?NiLightColorController_CreateClone@NiLightColorController@f4m_141c3c120@@QEAAPEAU12@AEAUClone@2@@Z": "?CreateClone@NiLightColorController@@UEAAPEAVNiObject@@AEAVNiCloningProcess@@@Z",
-"?NiPoint3InterpController_CopyMembers@Ctor_FUN_141c56350@f4m_141c3c120@@QEAAXPEAU12@PEAUClone@2@@Z": "?CopyMembers@NiPoint3InterpController@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z",
-"?etMemContextS@f4m_141c3c120@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
-},
 "4": {
-"??0NiPoint3InterpController@f4m_141c3c340@@IEAA@XZ": "??0NiPoint3InterpController@@IEAA@XZ",
-"??_7NiLightColorController@f4m_141c3c340@@6B@": "??_7NiLightColorController@@6B@",
-"?Allocate@MemoryManager@f4m_141c3c340@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
-"?CreateObject@NiLightColorController@f4m_141c3c340@@SAPEAVNiObject@2@XZ": "?CreateObject@NiLightColorController@@SAPEAVNiObject@@XZ",
-"?DAT_1438cc980@f4m_141c3c340@@3PADA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@f4m_141c3c340@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
 "?GetTargetPoint3Value@NiLightColorController@f4m_141c3c680@@UEAAXAEAVNiPoint3@@@Z": "?GetTargetPoint3Value@NiLightColorController@@MEAAXAEAVNiPoint3@@@Z",
 "?NiLightColorController_RegisterStreamables@f4m_141c3c290@@YA_NXZ": "?RegisterStreamables@NiLightColorController@@UEAA_NAEAVNiStream@@@Z",
 "?NiLightColorController_ms_RTTI@f4m_142af1880@@3UTypeRegistration@1@A": "?ms_RTTI@NiLightColorController@@2VNiRTTI@@B",
 "?NiPoint3InterpController_RegisterStreamables@f4m_141c3c290@@YAEXZ": "?RegisterStreamables@NiPoint3InterpController@@UEAA_NAEAVNiStream@@@Z",
 "?NiPoint3InterpController_ms_RTTI@f4m_142af1880@@3UTypeInfo@1@A": "?ms_RTTI@NiPoint3InterpController@@2VNiRTTI@@B",
 "?NiRTTI_ctor@f4m_142af1880@@YAXPEAUTypeRegistration@1@PEBDPEAUTypeInfo@1@@Z": "??0NiRTTI@@QEAA@PEBDPEBV0@@Z",
-"?UpdateInitState@MemoryManager@f4m_141c3c340@@KAXPEADPEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?etMemContextS@f4m_141c3c340@@3W4MEM_CONTEXT@1@A": "?etMemContextS@@3W4MEM_CONTEXT@@A",
 "?init_ms_RTTI@f4m_142af1880@@YAXXZ": "`dynamic initializer for 'NiLightColorController::ms_RTTI''",
 "NiTimeController_dtor": "??1NiTimeController@@UEAA@XZ"
 }

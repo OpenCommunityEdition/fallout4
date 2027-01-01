@@ -578,20 +578,6 @@ uint64_t hkTrackerScanSnapshot_calcOrderedTotalUsed(Node_141abaa40** nodes, int 
 }
 }   // namespace f4m_141abaa40
 
-// @f4 0x141abaaa0
-// hkTrackerScanSnapshot::orderBlocks   hktrackerscansnapshot.cpp:167
-namespace f4m_141abaab0 {
-void hkAlgorithm_quickSortRecursive(void* object, int start, int count, void (*fn)(void*, int));
-
-void orderBlocks_f(void* object, int index);
-
-void hkTrackerScanSnapshot_orderBlocks(void* object, int count)
-{
-    if (count > 1)
-        hkAlgorithm_quickSortRecursive(object, 0, count - 1, orderBlocks_f);
-}
-}   // namespace f4m_141abaab0
-
 // @f4 0x141abaac0
 // _orderBlocks   hktrackerscansnapshot.cpp:129
 namespace f4m_141abaad0 {
@@ -618,39 +604,3 @@ CompareKey_141abaad0* orderBlocks_f(CompareKey_141abaad0* a,
     return a;
 }
 }   // namespace f4m_141abaad0
-
-// @f4 0x141abb230
-// hkTrackerScanSnapshot::`scalar deleting destructor'
-namespace f4m_141abb240 {
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
-extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" void hkTrackerScanSnapshot_dtor(void* self);
-
-struct Allocator {
-    virtual void v0();
-    virtual void v1();
-    virtual void Free(void* p, uint32_t size);
-};
-
-struct TlsBlock {
-    uint8_t unk00[0x58];
-    Allocator* alloc58;
-};
-
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
-};
-
-hkObj* target_141abb240(hkObj* self, uint32_t flags) {
-    hkTrackerScanSnapshot_dtor(self);
-    if (flags & 1) {
-        uint16_t sz = self->memSizeAndFlags;
-        uint32_t allocSize = (sz == 0xffff) ? 0x158 : sz;
-        TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, allocSize);
-    }
-    return self;
-}
-}   // namespace f4m_141abb240

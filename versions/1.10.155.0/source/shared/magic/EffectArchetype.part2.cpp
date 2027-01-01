@@ -304,35 +304,3 @@ void EffectArchetypes_init_Archetypes() {
     DAT_1436cf1a0[43].valueMode = 0;
 }
 }   // namespace f4m_1429a3060
-
-// @f4 0x1429a3870
-// EffectArchetypes::`dynamic initializer for 'StatusHandler''   effectarchetype.cpp:149
-namespace f4m_1429a3880 {
-void MainStatus_RegisterForStageEvents(void* object);
-void atexit_f(void (*callback)());
-void EffectArchetypes_destroy_StatusHandler();
-extern uint64_t EffectArchetypes_StatusHandler;
-
-// Runs the setup routine on the static object, then hands the completion
-// callback to the registrar.
-void EffectArchetypes_init_StatusHandler() {
-    MainStatus_RegisterForStageEvents(&EffectArchetypes_StatusHandler);
-    atexit_f(EffectArchetypes_destroy_StatusHandler);
-}
-}   // namespace f4m_1429a3880
-
-// @f4 0x142b52b20
-// EffectArchetypes::`dynamic atexit destructor for 'StatusHandler''
-namespace f4m_142b52b30 {
-extern void* EffectArchetypes_StatusHandler;
-extern void* DAT_142c4df50[];
-extern void* DAT_142c4df38[];
-void MainStatus_UnregisterForStageEvents(void* apThis);
-
-void EffectArchetypes_destroy_StatusHandler()
-{
-	EffectArchetypes_StatusHandler = DAT_142c4df50;
-	MainStatus_UnregisterForStageEvents(&EffectArchetypes_StatusHandler);
-	EffectArchetypes_StatusHandler = DAT_142c4df38;
-}
-}   // namespace f4m_142b52b30

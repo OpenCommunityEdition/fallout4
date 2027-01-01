@@ -15,28 +15,6 @@
 "?parseAttributes@f4m_141944d80@@YA?AUhkResult@@PEBDAEAV?$hkArray@UAttrPair@f4m_141944d80@@UhkContainerHeapAllocator@@@@@Z": "extractAttributes",
 "?remove@?$hkTree@V?$hkRefPtr@UNode@hkXmlParser@f4m_141944610@@@@@f4m_141944610@@QEAAXPEAUNode@12@@Z": "?remove@?$hkTree@V?$hkRefPtr@UNode@hkXmlParser@@@@@@QEAAXPEAUNode@1@@Z"
 },
-"3": {
-"??0EndElement@hkXmlParser@f4m_141943f50@@QEAA@PEBD@Z": "??0EndElement@hkXmlParser@@QEAA@PEBD@Z",
-"??0StartElement@hkXmlParser@f4m_141943f50@@QEAA@PEBD@Z": "??0StartElement@hkXmlParser@@QEAA@PEBD@Z",
-"??0hkIstream@f4m_141943f50@@QEAA@PEAVhkStreamReader@1@@Z": "??0hkIstream@@QEAA@PEAVhkStreamReader@@@Z",
-"??1hkIstream@f4m_141943f50@@UEAA@XZ": "??1hkIstream@@UEAA@XZ",
-"??_7Characters@hkXmlParser@f4m_141943f50@@6B@": "??_7Characters@hkXmlParser@@6B@",
-"?eatComment_f@f4m_141943f50@@YAXPEADHHPEAVhkStreamReader@1@@Z": "eatComment",
-"?eatTag@f4m_141943f50@@YAXPEADHHPEAVhkStreamReader@1@PEAV?$hkArray@DUhkContainerHeapAllocator@@@@@Z": "eatTag",
-"?eatText@f4m_141943f50@@YAXPEADHHPEAVhkStreamReader@1@AEAV?$hkArray@DUhkContainerHeapAllocator@@@@@Z": "eatText",
-"?extractAttributes_f@f4m_141943f50@@YA?AUhkResult@@PEBDAEAV?$hkArray@UAttribute@hkXmlParser@f4m_141943f50@@UhkContainerHeapAllocator@@@@@Z": "extractAttributes",
-"?hkXmlParser_Characters_ctor@Characters@hkXmlParser@f4m_141943f50@@QEAAPEAU123@PEBDH@Z": "??0Characters@hkXmlParser@@QEAA@PEBDH@Z",
-"?isOk@hkIstream@f4m_141943f50@@QEBA?AVhkBool@@XZ": "?isOk@hkIstream@@QEBA?AVhkBool@@XZ",
-"?nextNode@hkXmlParser@f4m_141943f50@@UEAA?AUhkResult@@PEAPEAUNode@12@PEAVhkStreamReader@2@@Z": "?nextNode@hkXmlParser@@UEAA?AUhkResult@@PEAPEAUNode@1@PEAVhkStreamReader@@@Z",
-"?swap@?$hkArray@UAttribute@hkXmlParser@f4m_141943f50@@UhkContainerHeapAllocator@@@@QEAAXAEAV1@@Z": "?swap@?$hkArray@UAttribute@hkXmlParser@@UhkContainerHeapAllocator@@@@QEAAXAEAV1@@Z",
-"?translateEntities@hkXmlParser@f4m_141943f50@@SAHPEADPEBD@Z": "?translateEntities@hkXmlParser@@SAHPEADPEBD@Z"
-},
-"4": {
-"?eatTag@@YAXPEADHHPEAVhkStreamReader@@PEAV?$hkArray@DUhkContainerHeapAllocator@@@@@Z": "eatTag"
-},
-"5": {
-"?eatText@@YAXPEADHHPEAVhkStreamReader@@AEAV?$hkArray@DUhkContainerHeapAllocator@@@@@Z": "eatText"
-},
 "6": {
 "?DAT_142de09f0@f4m_141945380@@3PAEA": "??_7Characters@hkXmlParser@@6B@",
 "?canonicalize@hkXmlParser@f4m_141944c40@@SAHPEADPEBD1@Z": "?canonicalize@hkXmlParser@@SAHPEADPEBD1@Z",

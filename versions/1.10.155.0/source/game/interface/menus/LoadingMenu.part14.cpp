@@ -1180,23 +1180,6 @@ void init_spModel()
 }
 }   // namespace f4m_142acb740
 
-// @f4 0x142acb790
-// `dynamic initializer for 'LoadingMenuZoomTargetName''   loadingmenu.cpp:73
-namespace f4m_142acb7a0 {
-class BSFixedString;
-
-extern BSFixedString LoadingMenuZoomTargetName_f;
-extern void BSFixedString_ctor(BSFixedString* value, const char* text);
-extern void destroy_LoadingMenuZoomTargetName();
-extern int atexit_f(void (*cleanup)());
-
-void init_LoadingMenuZoomTargetName()
-{
-    BSFixedString_ctor(&LoadingMenuZoomTargetName_f, "LoadingMenuZoomTarget");
-    atexit_f(destroy_LoadingMenuZoomTargetName);
-}
-}   // namespace f4m_142acb7a0
-
 // @f4 0x142accbc0
 // `dynamic initializer for 'g_LoadingMenuFactory''   loadingmenu.cpp:145
 namespace f4m_142accbd0 {
@@ -1217,84 +1200,6 @@ uint64_t init_g_LoadingMenuFactory()
 }
 }   // namespace f4m_142accbd0
 
-// @f4 0x142acccc0
-// nsLoadingMenu::`dynamic initializer for 'strBackPCKey''   loadingmenu.cpp:139
-namespace f4m_142acccd0 {
-struct FixedString;
-
-extern FixedString nsLoadingMenu_strBackPCKey;
-extern void nsLoadingMenu_destroy_strBackPCKey();
-
-FixedString* BSFixedStringCS_ctor(FixedString* destination);
-int atexit_f(void (*cleanup)());
-
-int nsLoadingMenu_init_strBackPCKey()
-{
-    BSFixedStringCS_ctor(&nsLoadingMenu_strBackPCKey);
-    return atexit_f(nsLoadingMenu_destroy_strBackPCKey);
-}
-}   // namespace f4m_142acccd0
-
-// @f4 0x142accce0
-// nsLoadingMenu::`dynamic initializer for 'strForwardPCKey''   loadingmenu.cpp:138
-namespace f4m_142acccf0 {
-extern unsigned char nsLoadingMenu_strForwardPCKey[];
-void BSFixedStringCS_ctor(void*);
-void atexit_f(void (*)());
-void nsLoadingMenu_destroy_strForwardPCKey();
-
-void nsLoadingMenu_init_strForwardPCKey()
-{
-    BSFixedStringCS_ctor(nsLoadingMenu_strForwardPCKey);
-    atexit_f(nsLoadingMenu_destroy_strForwardPCKey);
-}
-}   // namespace f4m_142acccf0
-
-// @f4 0x142accd00
-// nsLoadingMenu::`dynamic initializer for 'strStrafeLeftPCKey''   loadingmenu.cpp:140
-namespace f4m_142accd10 {
-extern unsigned char nsLoadingMenu_strStrafeLeftPCKey[];
-void BSFixedStringCS_ctor(void*);
-void atexit_f(void (*)());
-void nsLoadingMenu_destroy_strStrafeLeftPCKey();
-
-void nsLoadingMenu_init_strStrafeLeftPCKey()
-{
-    BSFixedStringCS_ctor(nsLoadingMenu_strStrafeLeftPCKey);
-    atexit_f(nsLoadingMenu_destroy_strStrafeLeftPCKey);
-}
-}   // namespace f4m_142accd10
-
-// @f4 0x142accd20
-// nsLoadingMenu::`dynamic initializer for 'strStrafeRightPCKey''   loadingmenu.cpp:141
-namespace f4m_142accd30 {
-extern unsigned char nsLoadingMenu_strStrafeRightPCKey[];
-void BSFixedStringCS_ctor(void*);
-void atexit_f(void (*)());
-void nsLoadingMenu_destroy_strStrafeRightPCKey();
-
-void nsLoadingMenu_init_strStrafeRightPCKey()
-{
-    BSFixedStringCS_ctor(nsLoadingMenu_strStrafeRightPCKey);
-    atexit_f(nsLoadingMenu_destroy_strStrafeRightPCKey);
-}
-}   // namespace f4m_142accd30
-
-// @f4 0x142accd40
-// nsLoadingMenu::`dynamic initializer for 'strVATSPCKey''   loadingmenu.cpp:142
-namespace f4m_142accd50 {
-extern unsigned char nsLoadingMenu_strVATSPCKey[];
-void BSFixedStringCS_ctor(void*);
-void atexit_f(void (*)());
-void nsLoadingMenu_destroy_strVATSPCKey();
-
-void nsLoadingMenu_init_strVATSPCKey()
-{
-    BSFixedStringCS_ctor(nsLoadingMenu_strVATSPCKey);
-    atexit_f(nsLoadingMenu_destroy_strVATSPCKey);
-}
-}   // namespace f4m_142accd50
-
 // @f4 0x142bf33b0
 // `dynamic atexit destructor for 'LoadingMenu::spModel''
 namespace f4m_142bf33c0 {
@@ -1314,17 +1219,6 @@ void destroy_spModel()
 }
 }   // namespace f4m_142bf33c0
 
-// @f4 0x142bf33d0
-// `dynamic atexit destructor for 'LoadingMenuZoomTargetName''
-namespace f4m_142bf33e0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char LoadingMenuZoomTargetName_f;
-void BSFixedString_dtor(void *object);
-
-void destroy_LoadingMenuZoomTargetName() { BSFixedString_dtor(&LoadingMenuZoomTargetName_f); }
-}   // namespace f4m_142bf33e0
-
 // @f4 0x142bf33e0
 // `UserEvents::QVATS'::`2'::`dynamic atexit destructor for 'VATSStr''
 namespace f4m_142bf33f0 {
@@ -1335,58 +1229,3 @@ void BSFixedString_dtor(void *object);
 
 void QVATS_2_destroy_VATSStr() { BSFixedString_dtor(&DAT_145adbe90); }
 }   // namespace f4m_142bf33f0
-
-// @f4 0x142bf3fb0
-// nsLoadingMenu::`dynamic atexit destructor for 'strBackPCKey''
-namespace f4m_142bf3fc0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char nsLoadingMenu_strBackPCKey;
-void BSFixedStringCS_dtor(void *object);
-
-void nsLoadingMenu_destroy_strBackPCKey_2() { BSFixedStringCS_dtor(&nsLoadingMenu_strBackPCKey); }
-}   // namespace f4m_142bf3fc0
-
-// @f4 0x142bf3fc0
-// nsLoadingMenu::`dynamic atexit destructor for 'strForwardPCKey''
-namespace f4m_142bf3fd0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char nsLoadingMenu_strForwardPCKey;
-void BSFixedStringCS_dtor(void *object);
-
-void nsLoadingMenu_destroy_strForwardPCKey() { BSFixedStringCS_dtor(&nsLoadingMenu_strForwardPCKey); }
-}   // namespace f4m_142bf3fd0
-
-// @f4 0x142bf3fd0
-// nsLoadingMenu::`dynamic atexit destructor for 'strStrafeLeftPCKey''
-namespace f4m_142bf3fe0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char nsLoadingMenu_strStrafeLeftPCKey;
-void BSFixedStringCS_dtor(void *object);
-
-void nsLoadingMenu_destroy_strStrafeLeftPCKey() { BSFixedStringCS_dtor(&nsLoadingMenu_strStrafeLeftPCKey); }
-}   // namespace f4m_142bf3fe0
-
-// @f4 0x142bf3fe0
-// nsLoadingMenu::`dynamic atexit destructor for 'strStrafeRightPCKey''
-namespace f4m_142bf3ff0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char nsLoadingMenu_strStrafeRightPCKey;
-void BSFixedStringCS_dtor(void *object);
-
-void nsLoadingMenu_destroy_strStrafeRightPCKey() { BSFixedStringCS_dtor(&nsLoadingMenu_strStrafeRightPCKey); }
-}   // namespace f4m_142bf3ff0
-
-// @f4 0x142bf3ff0
-// nsLoadingMenu::`dynamic atexit destructor for 'strVATSPCKey''
-namespace f4m_142bf4000 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char nsLoadingMenu_strVATSPCKey;
-void BSFixedStringCS_dtor(void *object);
-
-void nsLoadingMenu_destroy_strVATSPCKey() { BSFixedStringCS_dtor(&nsLoadingMenu_strVATSPCKey); }
-}   // namespace f4m_142bf4000

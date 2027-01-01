@@ -11,6 +11,17 @@ extern BSFixedString sErrorSeverityC;
 extern BSFixedString sWarningSeverityC;
 extern BSFixedString sInfoSeverityC;
 
+namespace BSScript { namespace {
+
+BSFixedString sEmptyStackTraceC("<empty stack>");
+BSFixedString sInfoSeverityC("info");
+BSFixedString sErrorSeverityC("error");
+BSFixedString sWarningSeverityC("warning");
+BSFixedString sFatalSeverityC("fatal");
+BSFixedString sInvalidSeverityC("invalid severity");
+
+}}  // namespace BSScript
+
 namespace BSScript {
 
 ICachedErrorMessage::ICachedErrorMessage() {}

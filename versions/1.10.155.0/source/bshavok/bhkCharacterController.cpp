@@ -40,10 +40,20 @@ extern const float fBS2HkScaleSC;
 namespace { extern SettingT<INISettingCollection> fStepHeightModifier; }
 extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
+bool bhkCharacterControllerShapeManager::ConvexKey::operator==(const ConvexKey &other) {
+    return Top == other.Top && Bottom == other.Bottom && fRadius == other.fRadius && fStepHeight == other.fStepHeight && bShrinkConvex == other.bShrinkConvex;
+}
+
 bool bhkCharacterControllerShapeManager::CapsuleKey::operator==(const bhkCharacterControllerShapeManager::CapsuleKey &other) {
     return VertA.x == other.VertA.x && VertA.y == other.VertA.y && VertA.z == other.VertA.z && VertB.x == other.VertB.x &&
         VertB.y == other.VertB.y && VertB.z == other.VertB.z && fRadius == other.fRadius;
 }
+
+namespace {
+
+const float fCheckDistanceSC = fBS2HkScaleSC * 32.0f;
+
+}  // namespace
 
 DamageImpactData &DamageImpactData::operator=(const DamageImpactData &arSource) {
     if (this != &arSource) {
@@ -271,6 +281,23 @@ void bhkCharacterController::SetSize(float afNewSize) {
 }
 
 namespace {
+
+void GenerateLayerForCheckPos(unsigned __int64 &aruiLayer, const bhkCharacterController::CheckGoodType &arCheckType) {
+    aruiLayer = 0;
+    if (arCheckType.bCheckDangerous)
+        aruiLayer |= 1ULL << L_TRIGGER | 1ULL << L_TRAP | 1ULL << L_CLOUDTRAP | 1ULL << L_ACTORZONE | 1ULL << L_PROJECTILEZONE | 1ULL << L_GASTRAP;
+
+    if (arCheckType.bCheckActors)
+        aruiLayer |= 1ULL << L_BIPED | 1ULL << L_CHARCONTROLLER | 1ULL << L_DEADBIP | 1ULL << L_BIPED_NO_CC;
+
+    if (arCheckType.bCheckGround)
+        aruiLayer |= 1ULL << L_GROUND;
+
+    if (arCheckType.bCheckEnvironment) {
+        aruiLayer |= 1ULL << L_STATIC | 1ULL << L_ANIMSTATIC | 1ULL << L_TRANSPARENT | 1ULL << L_TREES | 1ULL << L_TERRAIN | 1ULL << L_TRANSPARENT_SMALL | 1ULL << L_INVISIBLE_WALL |
+                     1ULL << L_TRANSPARENT_SMALL_ANIM | 1ULL << L_STAIRHELPER;
+    }
+}
 
 SettingT<INISettingCollection> fGoodPosCheckDepthS("fGoodPosCheckDepth:HAVOK", 0.1f);
 SettingT<INISettingCollection> fGoodPosCastCheckDepthS("fGoodPosCastCheckDepth:HAVOK", 0.1f);

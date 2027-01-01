@@ -2952,64 +2952,6 @@ bool BSTArray<T, Allocator>::SetSize(uint32_t aiNewSize)
 template bool BSTArray<BSTTuple<uint32_t, AnimationStanceNodeLocationData<NiPoint3> >, BSTArrayHeapAllocator>::SetSize(uint32_t);
 }   // namespace f4m_1416b27b0
 
-// @f4 0x142ae0bd0
-// `anonymous namespace'::`dynamic initializer for 'AnimationStanceDataType_AnimationBoneTransform''   animationstancedata.cpp:21
-namespace f4m_142ae0be0 {
-class BSFixedString;
-extern BSFixedString DAT_145b03108;
-
-void BSFixedString_ctor_2(BSFixedString* string, const char* value);
-void destroy_AnimationStanceDataType_AnimationBoneTransform();
-int atexit_f(void (*cleanup)());
-
-// src: reasoned from the "AnimationBoneTransform" string literal.
-void InitializeAnimationBoneTransformFixedString()
-{
-    BSFixedString_ctor_2(&DAT_145b03108, "AnimationBoneTransform");
-    atexit_f(destroy_AnimationStanceDataType_AnimationBoneTransform);
-}
-}   // namespace f4m_142ae0be0
-
-// @f4 0x142ae0c00
-// `anonymous namespace'::`dynamic initializer for 'AnimationStanceDataType_NiPoint3''   animationstancedata.cpp:20
-namespace f4m_142ae0c10 {
-class BSFixedString;
-extern BSFixedString DAT_145b03100;
-
-void BSFixedString_ctor_2(BSFixedString* string, const char* value);
-void destroy_AnimationStanceDataType_NiPoint3();
-int atexit_f(void (*cleanup)());
-
-// src: reasoned from the "NiPoint3" string literal.
-void InitializeNiPoint3FixedString()
-{
-    BSFixedString_ctor_2(&DAT_145b03100, "NiPoint3");
-    atexit_f(destroy_AnimationStanceDataType_NiPoint3);
-}
-}   // namespace f4m_142ae0c10
-
-// @f4 0x142bfc6a0
-// `anonymous namespace'::`dynamic atexit destructor for 'AnimationStanceDataType_AnimationBoneTransform''
-namespace f4m_142bfc6b0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char DAT_145b03108;
-void BSFixedString_dtor(void *object);
-
-void destroy_AnimationStanceDataType_AnimationBoneTransform() { BSFixedString_dtor(&DAT_145b03108); }
-}   // namespace f4m_142bfc6b0
-
-// @f4 0x142bfc6b0
-// `anonymous namespace'::`dynamic atexit destructor for 'AnimationStanceDataType_NiPoint3''
-namespace f4m_142bfc6c0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char DAT_145b03100;
-void BSFixedString_dtor(void *object);
-
-void destroy_AnimationStanceDataType_NiPoint3() { BSFixedString_dtor(&DAT_145b03100); }
-}   // namespace f4m_142bfc6c0
-
 // @f4 0x142bfc6c0
 // `AnimationStanceDataUtils::InitSDM'::`2'::`dynamic atexit destructor for 'registerAnimationStanceData_AnimationBoneTransform''
 namespace f4m_142bfc6d0 {

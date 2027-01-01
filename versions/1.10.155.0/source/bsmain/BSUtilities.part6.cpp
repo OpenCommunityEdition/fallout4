@@ -429,37 +429,6 @@ void Object_141c94030::BSUtilities_SetSequenceFileName(const char* name)
 }
 }   // namespace f4m_141c94030
 
-// @f4 0x141c940f0
-// BSUtilities::GetSequenceFileName   bsutilities.cpp:323
-namespace f4m_141c94100 {
-class NiControllerSequence
-{
-public:
-    char pad00[0x10];
-    BSFixedString m_kName;      // 0x10
-};
-
-class BSUtilities
-{
-public:
-    static const char* GetSequenceFileName(NiControllerSequence* apSequence);
-};
-
-// src: PC_PDB_2019 0x141c94100
-const char* BSUtilities::GetSequenceFileName(NiControllerSequence* apSequence)
-{
-    const char* pName = apSequence->m_kName.QString();
-    const char* pResult = 0;
-    if (pName)
-    {
-        pResult = strstr(pName, "_:");
-        if (pResult)
-            pResult += 2;
-    }
-    return pResult;
-}
-}   // namespace f4m_141c94100
-
 // @f4 0x141c944d0
 // BSUtilities::HasParticleSystem   bsutilities.cpp:663
 namespace f4m_141c944e0 {
@@ -765,34 +734,6 @@ void BSUtilities::ApplyTransformToVerticesAndNormals(const NiTransform& aTrans, 
     }
 }
 }   // namespace f4m_141c95150
-
-// @f4 0x141c952e0
-// BSUtilities::SetLocalAppDataPath   bsutilities.cpp:679
-namespace f4m_141c952f0 {
-extern "C" __declspec(dllimport) int __cdecl strcpy_s(char* destination, unsigned long long size, const char* source);
-
-extern char BSUtilities_pLocalAppDataPath[];
-
-// src: CRT import (strcpy_s); copies the text into the first global MAX_PATH buffer. Name unknown.
-int BSUtilities_SetLocalAppDataPath(const char* text)
-{
-    return strcpy_s(BSUtilities_pLocalAppDataPath, 0x104, text);
-}
-}   // namespace f4m_141c952f0
-
-// @f4 0x141c95300
-// BSUtilities::SetPersonalPath   bsutilities.cpp:688
-namespace f4m_141c95310 {
-extern "C" __declspec(dllimport) int __cdecl strcpy_s(char* destination, unsigned long long size, const char* source);
-
-extern char BSUtilities_pPersonalPath[];
-
-// src: CRT import (strcpy_s); copies the text into the second global MAX_PATH buffer. Name unknown.
-int BSUtilities_SetPersonalPath(const char* text)
-{
-    return strcpy_s(BSUtilities_pPersonalPath, 0x104, text);
-}
-}   // namespace f4m_141c95310
 
 // @f4 0x141c95320
 // <lambda_0df0698454927feecf6ebad7548010e1>::<lambda_0df0698454927feecf6ebad7548010e1>   bsutilities.cpp:563

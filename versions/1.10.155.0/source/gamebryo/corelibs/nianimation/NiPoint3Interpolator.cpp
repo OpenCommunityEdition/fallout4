@@ -1,9 +1,12 @@
 #include "gamebryo/corelibs/nianimation/nianimationkey.h"
+#include "gamebryo/corelibs/nianimation/niinterpolator.h"
 #include "gamebryo/corelibs/nianimation/nikeybasedinterpolator.h"
 #include "gamebryo/corelibs/nianimation/nipoint3interpolator.h"
 #include "gamebryo/corelibs/nianimation/niposdata.h"
+#include "gamebryo/corelibs/nianimation/niposkey.h"
 #include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
+#include "gamebryo/corelibs/nimain/niobjectnet.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
@@ -40,6 +43,36 @@ bool NiPoint3Interpolator::GetChannelPosed(unsigned short usChannel) const {
     return false;
 }
 
+void NiPoint3Interpolator::Collapse() {
+    if (m_spPoint3Data) {
+        unsigned int uiNumKeys;
+        NiAnimationKey::KeyType eType;
+        unsigned char ucSize;
+        NiPosKey *pkKeys = m_spPoint3Data->GetAnim(uiNumKeys, eType, ucSize);
+        if (!uiNumKeys) {
+            m_spPoint3Data = 0;
+            m_kPoint3Value = INVALID_POINT3;
+        } else {
+            NiPoint3 kValue = pkKeys->GetKeyAt(0, ucSize)->GetPos();
+            bool bCollapse = false;
+            if (uiNumKeys == 1) {
+                bCollapse = true;
+            } else if (eType == NiAnimationKey::LINKEY || eType == NiAnimationKey::STEPKEY) {
+                bCollapse = true;
+                for (unsigned int ui = 1; bCollapse && ui < uiNumKeys; ++ui) {
+                    NiPosKey *pkKey = pkKeys->GetKeyAt(ui, ucSize);
+                    if (pkKey->GetPos() != kValue)
+                        bCollapse = false;
+                }
+            }
+            if (bCollapse) {
+                m_spPoint3Data = 0;
+                m_kPoint3Value = kValue;
+            }
+        }
+    }
+}
+
 void NiPoint3Interpolator::SetPoseValue(NiPoint3 kPoseValue) {
     m_spPoint3Data = 0;
     m_kPoint3Value = kPoseValue;
@@ -48,6 +81,37 @@ void NiPoint3Interpolator::SetPoseValue(NiPoint3 kPoseValue) {
 void NiPoint3Interpolator::GuaranteeTimeRange(float fStartTime, float fEndTime) {
     if (m_spPoint3Data)
         m_spPoint3Data->GuaranteeKeysAtStartAndEnd(fStartTime, fEndTime);
+}
+
+NiInterpolator *NiPoint3Interpolator::GetSequenceInterpolator(float aStartTime, float aEndTime) {
+    NiInterpolator *sequenceInterpolator = NiInterpolator::GetSequenceInterpolator(aStartTime, aEndTime);
+    if (m_spPoint3Data && sequenceInterpolator) {
+        NiPointer<NiPosData> spnewPoint3Data;
+        m_spPoint3Data->GetSequenceData(aStartTime, aEndTime, spnewPoint3Data);
+        static_cast<NiPoint3Interpolator *>(sequenceInterpolator)->SetPoint3Data(spnewPoint3Data);
+        static_cast<NiPoint3Interpolator *>(sequenceInterpolator)->m_uiLastIdx = 0;
+    }
+    return sequenceInterpolator;
+}
+
+bool NiPoint3Interpolator::Update(float fTime, NiObjectNET *pkInterpTarget, NiPoint3 &kValue) {
+    if (!TimeHasChanged(fTime)) {
+        kValue = m_kPoint3Value;
+        if (m_kPoint3Value == INVALID_POINT3)
+            return false;
+        return true;
+    }
+    unsigned int uiNumKeys;
+    NiAnimationKey::KeyType eType;
+    unsigned char ucSize;
+    NiPosKey *pkKeys = GetKeys(uiNumKeys, eType, ucSize);
+    if (uiNumKeys > 0)
+        m_kPoint3Value = NiPosKey::GenInterp(fTime, pkKeys, eType, uiNumKeys, m_uiLastIdx, ucSize);
+    if (m_kPoint3Value == INVALID_POINT3)
+        return false;
+    kValue = m_kPoint3Value;
+    m_fLastTime = fTime;
+    return true;
 }
 
 void NiPoint3Interpolator::CopyMembers(NiPoint3Interpolator *pkDest, NiCloningProcess &kCloning) {
@@ -88,4 +152,18 @@ void NiPoint3Interpolator::SaveBinary(NiStream &kStream) {
     NiKeyBasedInterpolator::SaveBinary(kStream);
     m_kPoint3Value.SaveBinary(kStream);
     kStream.SaveLinkID(m_spPoint3Data);
+}
+
+bool NiPoint3Interpolator::IsEqual(NiObject *pkObject) {
+    if (!NiKeyBasedInterpolator::IsEqual(pkObject)
+        || m_kPoint3Value.x != static_cast<NiPoint3Interpolator *>(pkObject)->m_kPoint3Value.x
+        || m_kPoint3Value.y != static_cast<NiPoint3Interpolator *>(pkObject)->m_kPoint3Value.y
+        || m_kPoint3Value.z != static_cast<NiPoint3Interpolator *>(pkObject)->m_kPoint3Value.z)
+        return false;
+    if ((m_spPoint3Data && !static_cast<NiPoint3Interpolator *>(pkObject)->m_spPoint3Data) || (!m_spPoint3Data
+        && static_cast<NiPoint3Interpolator *>(pkObject)->m_spPoint3Data))
+        return false;
+    if (m_spPoint3Data && !m_spPoint3Data->IsEqual(static_cast<NiPoint3Interpolator *>(pkObject)->m_spPoint3Data))
+        return false;
+    return true;
 }

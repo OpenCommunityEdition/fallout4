@@ -61,8 +61,6 @@
 "?CollectAttachments@Container@BGSMod@f4m_14004a7d0@@QEBAXAEBUINSTANCE_FILTER@3@AEAV?$BSScrapArray@UInstance@Attachment@BGSMod@f4m_14004a7d0@@@3@AEAV?$BSScrapArray@PEBVBGSKeyword@f4m_14004a7d0@@@3@AEAV?$BSScrapArray@U?$BSTTuple@PEBVBGSKeyword@f4m_14004a7d0@@I@f4m_14004a7d0@@@3@@Z": "?CollectAttachments@Container@BGSMod@@QEBAXAEBUINSTANCE_FILTER@@AEAV?$BSScrapArray@UInstance@Attachment@BGSMod@@@@AEAV?$BSScrapArray@PEBVBGSKeyword@@@@AEAV?$BSScrapArray@U?$BSTTuple@PEBVBGSKeyword@@I@@@@@Z",
 "?CollectUniquePointer_14004c2a0@f4m_14004c2a0@@YAHAEBQEAV?$BSTArray@PEAXVBSScrapArrayAllocator@f4m_14004c2a0@@@1@PEAX@Z": "<lambda_4067664c7d6828bd6866f8e73cc2b239>::operator()",
 "?CollectUniquePointer_14004c530@f4m_14004c530@@YAHAEBQEAV?$BSTArray@PEAXVBSScrapArrayAllocator@f4m_14004c530@@@1@PEAX@Z": "<lambda_d416128daad4ee2229b6c14787f05cf2>::operator()",
-"?Compare@Data@Container@BGSMod@f4m_14004a320@@QEBA_NAEBU1234@@Z": "?Compare@Data@Container@BGSMod@@QEBA_NAEBU123@@Z",
-"?Compare@Mod@Property@BGSMod@f4m_14004a320@@QEBA_NAEBV1234@@Z": "?Compare@Mod@Property@BGSMod@@QEBA_NAEBV123@@Z",
 "?Container_Data_Compare@f4m_14004b000@@YA_K_K0@Z": "?Compare@Data@Container@BGSMod@@QEBA_NAEBU123@@Z",
 "?Container_Data_Load@Data@f4m_14004a400@@QEAAXAEAUScrapStreamer@2@@Z": "?Load@Data@Container@BGSMod@@QEAAXAEAVScrapStreamer@BSStreamer@@@Z",
 "?Deallocate@MemoryManager@@QEAAXPEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",

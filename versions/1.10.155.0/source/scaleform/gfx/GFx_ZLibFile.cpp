@@ -7,6 +7,31 @@ namespace Scaleform { namespace GFx {
 
 ZLibFileImpl::~ZLibFileImpl() {}
 
+}}  // namespace Scaleform::GFx
+
+int Scaleform::GFx::ZLibFileImpl::SetPosition(int offset) {
+    unsigned char aBuffer[4096];
+    if (offset < LogicalStreamPos) {
+        if (offset >= LogicalStreamPos - BacktrackSize) {
+            UserPos = offset;
+            return offset;
+        }
+        Reset();
+    } else if (offset > LogicalStreamPos)
+        UserPos = LogicalStreamPos;
+    while (UserPos < offset) {
+        int count = offset - UserPos;
+        int chunk = 4096;
+        if (count < chunk)
+            chunk = count;
+        if (!Inflate(aBuffer, chunk))
+            break;
+    }
+    return UserPos;
+}
+
+namespace Scaleform { namespace GFx {
+
 void ZLibFileImpl::RewindUnusedBytes() {
     if (ZStream.avail_in > 0) {
         int iTell = pIn->Tell();
@@ -34,6 +59,22 @@ __int64 ZLibFile::LTell() {
     return Tell();
 }
 
+}}  // namespace Scaleform::GFx
+
+int Scaleform::GFx::ZLibFile::GetLength() {
+    ZLibFileImpl *sub = pImpl;
+    if (!sub)
+        return 0;
+    if (sub->ErrorCode)
+        return 0;
+    int saved = sub->UserPos;
+    int iValue = Seek(0, 2);
+    Seek(saved, 0);
+    return iValue;
+}
+
+namespace Scaleform { namespace GFx {
+
 __int64 ZLibFile::LGetLength() {
     return GetLength();
 }
@@ -57,6 +98,22 @@ int ZLibFile::Read(unsigned char *apValue, int aiValue) {
 int ZLibFile::SkipBytes(int aiValue) {
     return Seek(aiValue, 1);
 }
+
+}}  // namespace Scaleform::GFx
+
+int Scaleform::GFx::ZLibFile::BytesAvailable() {
+    ZLibFileImpl *sub = pImpl;
+    if (!sub)
+        return 0;
+    if (sub->ErrorCode)
+        return 0;
+    int saved = sub->UserPos;
+    int a = Seek(0, 2);
+    int b = Seek(saved, 0);
+    return a - saved;
+}
+
+namespace Scaleform { namespace GFx {
 
 bool ZLibFile::Flush() {
     return true;

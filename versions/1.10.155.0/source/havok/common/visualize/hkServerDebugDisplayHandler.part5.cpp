@@ -1858,66 +1858,6 @@ hkResult hkServerDebugDisplayHandler::addGeometryPart(hkArrayBase<hkDisplayGeome
 }
 }   // namespace f4m_141a93d80
 
-// @f4 0x141a940a0
-// hkServerDebugDisplayHandler::processGeometryWithHashRequested   hkserverdebugdisplayhandler.cpp:814
-namespace f4m_141a940b0 {
-// Havok 2014.1 hkProcess.h
-class hkDisplaySerializeIStream;
-class hkDisplaySerializeOStream;
-class hkDebugDisplayHandler;
-class hkProcessHandler;
-class hkDisplayGeometryBuilder;
-
-class hkProcess
-{
-public:
-	virtual ~hkProcess();
-	virtual int getProcessTag() = 0;
-
-	hkBool m_selectable;
-	hkDisplaySerializeIStream* m_inStream;
-	hkDisplaySerializeOStream* m_outStream;
-	hkDebugDisplayHandler* m_displayHandler;
-	hkProcessHandler* m_processHandler;
-};
-
-// Havok 2014.1 hkDebugDisplayHandler.h
-class hkDebugDisplayHandler
-{
-public:
-	typedef hkUint64 Hash;
-	virtual ~hkDebugDisplayHandler();
-};
-
-// Havok 2014.1 hkServerDebugDisplayHandler.h
-class hkServerDebugDisplayHandler : public hkReferencedObject, public hkProcess, public hkDebugDisplayHandler
-{
-protected:
-	mutable class hkCriticalSection* m_outstreamLock;
-
-	void processGeometryWithHashRequested(const Hash& hash);
-	int findIndexForGeometryAwaitingRequest(const Hash& m_hash) const;
-
-	struct UnbuiltGeometryInfo
-	{
-		Hash m_hash;
-		const hkReferencedObject* m_source;
-		hkDisplayGeometryBuilder* m_builder;
-	};
-
-	hkArray<UnbuiltGeometryInfo> m_geometriesAwaitingRequests;
-	hkArray<UnbuiltGeometryInfo> m_geometriesAwaitingDeparture;
-};
-
-// src: PC_PDB_2019 0x141a940b0
-void hkServerDebugDisplayHandler::processGeometryWithHashRequested(const Hash& hash)
-{
-	int index = findIndexForGeometryAwaitingRequest(hash);
-	m_geometriesAwaitingDeparture.expandOne() = m_geometriesAwaitingRequests[index];
-	m_geometriesAwaitingRequests.removeAt(index);
-}
-}   // namespace f4m_141a940b0
-
 // @f4 0x141a941a0
 // hkServerDebugDisplayHandler::processGeometryWithHashNotRequested   hkserverdebugdisplayhandler.cpp:825
 namespace f4m_141a941b0 {
@@ -2005,36 +1945,6 @@ finish:
 }
 }   // namespace f4m_141a94760
 
-// @f4 0x141a94820
-// hkServerDebugDisplayHandler::findIndexForGeometryAwaitingRequest   hkserverdebugdisplayhandler.cpp:846
-namespace f4m_141a94830 {
-struct LookupTable_141a94830 {
-    uint8_t unk00[0x50];
-    uint8_t* entries;   
-    int32_t count;      
-};
-
-int32_t hkServerDebugDisplayHandler_findIndexForGeometryAwaitingRequest(LookupTable_141a94830* table, void** key)
-{
-    int64_t count = table->count;
-    int32_t index = 0;
-    int64_t i = 0;
-    if (count > 0)
-    {
-        void* target = *key;
-        uint8_t* entry = table->entries;
-        do {
-            if (target == *(void**)entry)
-                return index;
-            ++i;
-            ++index;
-            entry += 0x18;
-        } while (i < count);
-    }
-    return -1;
-}
-}   // namespace f4m_141a94830
-
 // @f4 0x141a94860
 // _getGeometryByteSize   hkserverdebugdisplayhandler.cpp:57
 namespace f4m_141a94870 {
@@ -2075,39 +1985,3 @@ void updateGeometry_f(void* apArg1, void* apArg2, void* apArg3, int apArg4)
     hkOArchive_write32(apArg1, apArg4);
 }
 }   // namespace f4m_141a948e0
-
-// @f4 0x141a94b00
-// hkServerDebugDisplayHandler::`scalar deleting destructor'
-namespace f4m_141a94b10 {
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
-extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" void hkServerDebugDisplayHandler_dtor(void* self);
-
-struct Allocator {
-    virtual void v0();
-    virtual void v1();
-    virtual void Free(void* p, uint32_t size);
-};
-
-struct TlsBlock {
-    uint8_t unk00[0x58];
-    Allocator* alloc58;
-};
-
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
-};
-
-hkObj* target_141a94b10(hkObj* self, uint32_t flags) {
-    hkServerDebugDisplayHandler_dtor(self);
-    if (flags & 1) {
-        uint16_t sz = self->memSizeAndFlags;
-        uint32_t allocSize = (sz == 0xffff) ? 0x98 : sz;
-        TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, allocSize);
-    }
-    return self;
-}
-}   // namespace f4m_141a94b10

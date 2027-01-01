@@ -239,31 +239,3 @@ float init_Float2PIDist()
     return TWOPI - 1e-05f;
 }
 }   // namespace f4m_142aecd40
-
-// @f4 0x142aecd50
-// `anonymous namespace'::`dynamic initializer for 'Generator''   bsrandom.cpp:27
-namespace f4m_142aecd60 {
-extern uint32_t DAT_143844430;
-extern uint32_t DAT_143844438[];
-extern uint32_t DAT_143844df4;
-
-// src: PC_PDB_2019 0x142aecd60 (`anonymous namespace'::`dynamic initializer for 'Generator'')
-void GeneratorDynamicInitializer()
-{
-    intptr_t value = 0x1571;
-    uint32_t index = 1;
-    uint32_t* current = DAT_143844438;
-    uint32_t* end = &DAT_143844df4;
-
-    do
-    {
-        uint32_t shifted = (uint32_t)value >> 30;
-        value = (intptr_t)((uint32_t)value ^ shifted);
-        value = (intptr_t)((uint32_t)value * 0x6c078965 + index);
-        ++index;
-        *current++ = (uint32_t)value;
-    } while ((intptr_t)current < (intptr_t)end);
-
-    DAT_143844430 = 0x270;
-}
-}   // namespace f4m_142aecd60

@@ -646,38 +646,6 @@ namespace BSVisit
 }
 }   // namespace f4m_1401b1c00
 
-// @f4 0x1401b2280
-// BSConnectPoint::ChildOrigin::~ChildOrigin   bsconnectpoint.h:303
-namespace f4m_1401b2290 {
-uint64_t NiExtraData_dtor(uint64_t);
-class DispatchInterface1401b2290_2b {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
-};
-
-extern unsigned char DAT_142c5cd88[];
-
-uint64_t BSConnectPoint_ChildOrigin_dtor(uint64_t arg1)
-{
-    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(arg1 + 0x18);
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(DAT_142c5cd88);
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg1 + 0x20);
-    if (value1 != 0) {
-        return NiExtraData_dtor(arg1);
-    }
-    if (value3 == 0) {
-        return NiExtraData_dtor(arg1);
-    }
-    const uint32_t atomicValue4 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value3 + 0x8)->fetch_sub(1) - 1);
-    if (atomicValue4 != 0) {
-        return NiExtraData_dtor(arg1);
-    }
-    reinterpret_cast<DispatchInterface1401b2290_2b*>(value3)->Invoke();
-    return NiExtraData_dtor(arg1);
-}
-}   // namespace f4m_1401b2290
-
 // @f4 0x1401b22c0
 // BGSKeywordFunc::KeywordFunctionParameters::~KeywordFunctionParameters
 namespace f4m_1401b22d0 {

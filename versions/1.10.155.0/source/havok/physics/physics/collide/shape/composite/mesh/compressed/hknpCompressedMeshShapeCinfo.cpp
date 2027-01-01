@@ -1,3 +1,4 @@
+#include "havok/common/base/math/vector/hkvector4f.h"
 #include "havok/common/base/types/geometry/hkgeometry.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/physics/physics/collide/shape/composite/compound/hknpshapeinstance.h"
@@ -13,6 +14,14 @@ int hknpDefaultCompressedMeshShapeCinfo::getNumTriangles() const {
     if (m_geometry)
         return m_geometry->m_triangles.getSize();
     return 0;
+}
+
+void hknpDefaultCompressedMeshShapeCinfo::getVertex(int vi, hkVector4f &vertexOut) const {
+    vertexOut.m_quad = m_geometry->m_vertices[vi].m_quad;
+}
+
+unsigned short hknpDefaultCompressedMeshShapeCinfo::getTriangleShapeTag(int index) const {
+    return m_geometry->m_triangles[index].m_material;
 }
 
 int hknpDefaultCompressedMeshShapeCinfo::getNumConvexShapes() const {

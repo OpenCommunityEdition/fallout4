@@ -80,29 +80,6 @@ hknpDummyShape::hknpDummyShape()
 }
 }   // namespace f4m_141e25090
 
-// @f4 0x141e250d0
-// hknpDummyShape::hknpDummyShape   hknpdummyshape.cpp:23
-namespace f4m_141e250e0 {
-struct Object
-{
-	void** pVtable;
-	char pad08[0x48];
-	unsigned __int64 u50;
-	unsigned __int64 u58;
-};
-extern void* DAT_142e9b938[];
-void hknpShape_ctor(Object* apThis);
-
-Object* hknpDummyShape_ctor(Object* apThis)
-{
-	hknpShape_ctor(apThis);
-	apThis->pVtable = DAT_142e9b938;
-	apThis->u50 = 0;
-	apThis->u58 = 0;
-	return apThis;
-}
-}   // namespace f4m_141e250e0
-
 // @f4 0x141e25110
 // hknpDummyShape::~hknpDummyShape   hknpdummyshape.cpp:28
 namespace f4m_141e25120 {

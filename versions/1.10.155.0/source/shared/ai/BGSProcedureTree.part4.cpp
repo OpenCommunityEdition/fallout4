@@ -1219,40 +1219,6 @@ void BGSProcedureTreeSequence::Process(BGSProcessContext& arContext) const
 }
 }   // namespace f4m_140706840
 
-// @f4 0x140706b30
-// BGSProcedureTreeSequenceExecState::SaveGame   bgsproceduretree.cpp:868
-namespace f4m_140706b40 {
-extern "C" void BGSProcedureTreeOneChildExecState_SaveGame(void* self);
-extern "C" void BGSSaveGameBuffer_ExpandBuffer(void* self, uint32_t newSize);
-
-struct BSWriter_140706b40 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint32_t unk10;
-    uint32_t unk14;
-};
-
-struct Source_140706b40 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint32_t unk10;
-};
-
-extern "C" void BGSProcedureTreeSequenceExecState_SaveGame(Source_140706b40* self, BSWriter_140706b40* writer)
-{
-    BGSProcedureTreeOneChildExecState_SaveGame(self);
-    uint32_t value = self->unk10;
-    uint32_t newSize = writer->unk14 + 4;
-    if (newSize > writer->unk10) {
-        BGSSaveGameBuffer_ExpandBuffer(writer, newSize);
-    }
-    uint32_t pos = writer->unk14;
-    uint8_t* data = reinterpret_cast<uint8_t*>(writer->unk08);
-    *reinterpret_cast<uint32_t*>(data + pos) = value;
-    writer->unk14 = newSize;
-}
-}   // namespace f4m_140706b40
-
 // @f4 0x140706bf0
 // BGSProcedureTreeStacked::Process   bgsproceduretree.cpp:892
 namespace f4m_140706c00 {
@@ -1466,48 +1432,6 @@ void BGSProcedureTreeStacked::Process(BGSProcessContext& arContext) const
     }
 }
 }   // namespace f4m_140706c00
-
-// @f4 0x140706e70
-// BGSProcedureTreeStackedExecState::SaveGame   bgsproceduretree.cpp:1026
-namespace f4m_140706e80 {
-struct ByteWriter_140706e80
-{
-    char pad00[8];
-    uint8_t* data;              // 0x08
-    uint32_t capacity;          // 0x10
-    uint32_t size;              // 0x14
-};
-
-void BGSSaveGameBuffer_ExpandBuffer(ByteWriter_140706e80* writer, uint32_t newCapacity);
-
-class BGSProcedureTreeStackedExecState
-{
-public:
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void BGSProcedureTreeStackedExecState_SaveGame(ByteWriter_140706e80* writer);
-
-    void BGSProcedureTreeOneChildExecState_SaveGame(ByteWriter_140706e80* writer);
-
-    char pad08[8];
-    uint32_t value10;
-};
-
-void BGSProcedureTreeStackedExecState::BGSProcedureTreeStackedExecState_SaveGame(ByteWriter_140706e80* writer)
-{
-    BGSProcedureTreeOneChildExecState_SaveGame(writer);
-    uint32_t value = value10;
-    uint32_t newSize = writer->size + 4;
-    if (newSize > writer->capacity)
-        BGSSaveGameBuffer_ExpandBuffer(writer, newSize);
-    *(uint32_t*)(writer->data + writer->size) = value;
-    writer->size = newSize;
-}
-}   // namespace f4m_140706e80
 
 // @f4 0x140706f30
 // BGSProcedureTreeSimultaneous::Process   bgsproceduretree.cpp:1050
@@ -1858,102 +1782,6 @@ void BGSProcedureTreeSimultaneous::Process(BGSProcessContext& arContext) const
 }
 }   // namespace f4m_140706f40
 
-// @f4 0x140707340
-// BGSProcedureTreeSimultaneous::Load   bgsproceduretree.cpp:1215
-namespace f4m_140707350 {
-void MemoryManager_UpdateInitState(MemoryManager* apInstance, uint32_t* apState);     // UpdateInitState: creates the singleton
-extern MemoryManager DAT_1438cc980;                                   // the memory manager singleton
-extern uint32_t DAT_1438cce00;                                        // its initialization state (2 = ready)
-
-__forceinline MemoryManager& GetMemoryManager()
-{
-    if (DAT_1438cce00 != 2)
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-    return DAT_1438cc980;
-}
-
-extern __declspec(thread) uint32_t etMemContextS;  // memory context (form type) of this thread
-
-// Saves the thread's form type and sets a new one.  src: reasoned name
-struct FormTypeScope
-{
-    FormTypeScope(uint32_t type) : m_saved(etMemContextS) { etMemContextS = type; }
-    void Restore() { etMemContextS = m_saved; }
-    uint32_t m_saved;
-};
-
-// src: PC_PDB_2019
-enum CHUNK_ID
-{
-    CHUNK_PFO2 = 0x324F4650,
-    CHUNK_PFOR = 0x524F4650,
-};
-
-// src: PC_PDB_2019
-class TESFile
-{
-public:
-    CHUNK_ID GetTESChunk();
-};
-
-// src: PC_PDB_2019
-class BGSPackageFlagOverrides
-{
-public:
-    BGSPackageFlagOverrides()
-        : uiSetFlags(0), uiClearFlags(0), sSetInterruptFlags(0), sClearInterruptFlags(0), cPreferredSpeed(0)
-    {
-    }
-
-    void Load(TESFile* apFile);
-    void Load_DEPRECATED(TESFile* apFile);
-
-    uint32_t uiSetFlags;                // 00
-    uint32_t uiClearFlags;              // 04
-    uint16_t sSetInterruptFlags;        // 08
-    uint16_t sClearInterruptFlags;      // 0a
-    uint8_t cPreferredSpeed;            // 0c
-};
-
-// src: PC_PDB_2019
-class BGSProcedureTreeBranch
-{
-public:
-    virtual ~BGSProcedureTreeBranch();
-    virtual void Load(TESFile* apFile);
-
-    uint8_t pad08[0x30 - 0x08];
-};
-
-// src: PC_PDB_2019
-class BGSProcedureTreeSimultaneous : public BGSProcedureTreeBranch
-{
-public:
-    virtual void Load(TESFile* apFile);
-
-    BGSPackageFlagOverrides* pFlagOverrides;    // 30
-    bool bRequireAllChildrenToComplete;         // 38
-};
-
-// src: PC_PDB_2019 0x140707350
-void BGSProcedureTreeSimultaneous::Load(TESFile* apFile)
-{
-    FormTypeScope scope(0x70);
-    BGSProcedureTreeBranch::Load(apFile);
-    const CHUNK_ID chunk = apFile->GetTESChunk();
-    if (chunk == CHUNK_PFO2) {
-        void* pMemory = GetMemoryManager().Allocate(sizeof(BGSPackageFlagOverrides), 0, false);
-        pFlagOverrides = pMemory ? new (pMemory) BGSPackageFlagOverrides : 0;
-        pFlagOverrides->Load(apFile);
-    } else if (chunk == CHUNK_PFOR) {
-        void* pMemory = GetMemoryManager().Allocate(sizeof(BGSPackageFlagOverrides), 0, false);
-        pFlagOverrides = pMemory ? new (pMemory) BGSPackageFlagOverrides : 0;
-        pFlagOverrides->Load_DEPRECATED(apFile);
-    }
-    scope.Restore();
-}
-}   // namespace f4m_140707350
-
 // @f4 0x140707480
 // BGSProcedureTreeSimultaneous::ValidateExecState   bgsproceduretree.cpp:1176
 namespace f4m_140707490 {
@@ -2052,62 +1880,6 @@ bool BGSProcedureTreeSimultaneous::ValidateExecState(const IProcedureTreeExecSta
     return valid;
 }
 }   // namespace f4m_140707490
-
-// @f4 0x140707530
-// BGSProcedureTreeSimultaneous::GetCanSucceed   bgsproceduretree.cpp:1235
-namespace f4m_140707540 {
-class Child_140707540
-{
-public:
-    virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
-    virtual void Unknown07();
-    virtual void Unknown08();
-    virtual void Unknown09();
-    virtual void Unknown10();
-    virtual bool Process();     // slot 11
-};
-
-class BGSProcedureTreeSimultaneous
-{
-public:
-    virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
-    virtual void Unknown07();
-    virtual void Unknown08();
-    virtual void Unknown09();
-    virtual void Unknown10();
-    virtual bool BGSProcedureTreeSimultaneous_GetCanSucceed();   // slot 11
-
-    uint8_t pad08[8];
-    Child_140707540** children;     // 0x10
-    uint32_t pad18[2];
-    uint32_t count;                 // 0x20
-};
-
-bool BGSProcedureTreeSimultaneous::BGSProcedureTreeSimultaneous_GetCanSucceed()
-{
-    bool result = false;
-    uint32_t n = count;
-    for (uint32_t i = 0; i < n; ++i)
-    {
-        if (result)
-            break;
-        result = children[i]->Process();
-    }
-    return result;
-}
-}   // namespace f4m_140707540
 
 // @f4 0x140707590
 // BGSProcedureTreeSimultaneousExecState::ChildInfo::SaveGame   bgsproceduretree.cpp:1288
@@ -2254,62 +2026,6 @@ void BGSProcedureTreeSimultaneousExecState_SaveGame(BGSProcedureTreeSimultaneous
     }
 }
 }   // namespace f4m_140707780
-
-// @f4 0x1407078e0
-// BGSProcedureTreeSimultaneousExecState::InitLoadGame   bgsproceduretree.cpp:1350
-namespace f4m_1407078f0 {
-// The virtual interface of a running procedure.  src: reasoned name
-struct ProcedureTreeExecStateVtable {
-    void* unused00[8];                          // +0x00..+0x3f
-    void (*run)(void* self, void* argument);    // +0x40 (slot 8)
-};
-
-// A running child procedure.  src: reasoned name
-struct IProcedureTreeExecState {
-    ProcedureTreeExecStateVtable* vtable;  // +0x00
-};
-
-// One child entry of a simultaneous tree (0x10 bytes).  src: reasoned name
-struct ChildInfo {
-    void* pad00;                     // +0x00
-    IProcedureTreeExecState* state;  // +0x08
-};
-
-// The exec state's child array: data at +0, capacity at +8, count at +0x10.
-// src: RTTI (?Clear@BGSProcedureTreeSimultaneousExecState_ChildInfoArray)
-struct ChildInfoArray {
-    ChildInfo* data;    // +0x00
-    uint32_t capacity;  // +0x08
-    uint32_t pad0c;     // +0x0c
-    uint32_t size;      // +0x10
-
-    // First child, or null when the array is empty.  src: reasoned name
-    ChildInfo* begin() const { return size == 0 ? 0 : data; }
-
-    // One past the last child, or null when the array is empty.
-    // src: reasoned name
-    ChildInfo* end() const { return size == 0 ? 0 : data + size; }
-};
-
-// A running simultaneous tree.  src: RTTI
-// (BGSProcedureTreeSimultaneousExecState, virtual function slot 8)
-struct BGSProcedureTreeSimultaneousExecState {
-    char pad00[8];            // +0x000
-    ChildInfoArray children;  // +0x008
-};
-
-// Runs every valid child once.  src: reasoned name
-void RunChildren(BGSProcedureTreeSimultaneousExecState* self, void* argument)
-{
-    ChildInfo* first = self->children.begin();
-    ChildInfo* last = self->children.end();
-
-    for (ChildInfo* child = first; child != last; ++child) {
-        if (child->state != NULL)
-            child->state->vtable->run(child->state, argument);
-    }
-}
-}   // namespace f4m_1407078f0
 
 // @f4 0x140707950
 // BGSProcedureTreeRandom::Process   bgsproceduretree.cpp:1429
@@ -2769,31 +2485,6 @@ void BGSProcedureTreeRandomExecState_SaveGame(BGSProcedureTreeRandomExecState* a
     }
 }
 }   // namespace f4m_140707d50
-
-// @f4 0x140707e10
-// BGSProcedureTreeRandomExecState::LoadGame   bgsproceduretree.cpp:1397
-namespace f4m_140707e20 {
-struct Owner_140707e20 {
-    uint8_t unk00[0x10];
-    uint32_t value;
-    uint32_t* array;
-};
-
-void BGSProcedureTreeOneChildExecState_LoadGame(Owner_140707e20* owner);
-uint32_t BGSLoadGameBuffer_LoadVariableSizedValue(void* stream);
-void BGSLoadGameBuffer_LoadDataEndian(void* stream, void* destination, uint32_t size, uint32_t count);
-void BSTArray_SetSize_2(uint32_t** array, uint32_t count);
-
-void BGSProcedureTreeRandomExecState_LoadGame(Owner_140707e20* owner, void* stream)
-{
-    BGSProcedureTreeOneChildExecState_LoadGame(owner);
-    BGSLoadGameBuffer_LoadDataEndian(stream, &owner->value, 4, 4);
-    uint32_t count = BGSLoadGameBuffer_LoadVariableSizedValue(stream);
-    BSTArray_SetSize_2(&owner->array, count);
-    for (uint32_t i = 0; i < count; i++)
-        BGSLoadGameBuffer_LoadDataEndian(stream, &owner->array[i], 4, 4);
-}
-}   // namespace f4m_140707e20
 
 // @f4 0x140707f30
 // `anonymous namespace'::ApplyFlagOverrides   bgsproceduretree.cpp:60

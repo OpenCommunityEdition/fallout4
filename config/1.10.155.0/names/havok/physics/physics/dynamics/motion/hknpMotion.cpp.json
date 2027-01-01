@@ -1,10 +1,4 @@
 {
-"2": {
-"?getAngularVelocity@hknpMotion@f4m_14174e900@@QEBAXAEAVhkVector4f@@@Z": "?getAngularVelocity@hknpMotion@@QEBAXAEAVhkVector4f@@@Z",
-"?setFromMassProperties@hknpMotion@f4m_14174e900@@QEAAXAEBUhkMassProperties@2@AEBVhkTransformf@@@Z": "?setFromMassProperties@hknpMotion@@QEAAXAEBUhkMassProperties@@AEBVhkTransformf@@@Z",
-"?setPreviousStepVelocities@hknpMotion@f4m_14174e900@@QEAAXAEBVhkVector4f@@00@Z": "?setPreviousStepVelocities@hknpMotion@@QEAAXAEBVhkVector4f@@00@Z",
-"?setVelocities@hknpMotion@f4m_14174e900@@QEAAXAEBVhkVector4f@@00@Z": "?setVelocities@hknpMotion@@QEAAXAEBVhkVector4f@@00@Z"
-},
 "3": {
 "?buildEffMassMatrixAt@hknpMotion@f4m_14174f400@@QEBAXAEBVhkVector4f@@AEAVhkMatrix3f@@@Z": "?buildEffMassMatrixAt@hknpMotion@@QEBAXAEBVhkVector4f@@AEAVhkMatrix3f@@@Z",
 "?getInverseInertiaWorld@hknpMotion@f4m_14174f400@@QEBAXAEAVhkMatrix3f@@@Z": "?getInverseInertiaWorld@hknpMotion@@QEBAXAEAVhkMatrix3f@@@Z",
@@ -23,9 +17,7 @@
 "?integrateMotionTransform@hknpMotionUtil@f4m_14174f370@@SAXAEBVhkVector4f@2@0AEBVhkSimdFloat32@2@PEIAVhknpMotion@2@@Z": "?integrateMotionTransform@hknpMotionUtil@@SAXAEBVhkVector4f@@0AEBVhkSimdFloat32@@PEIAVhknpMotion@@@Z",
 "?reduceKineticEnergy@hknpMotion@f4m_14174f720@@QEAAXAEBVhkSimdFloat32@@@Z": "?reduceKineticEnergy@hknpMotion@@QEAAXAEBVhkSimdFloat32@@@Z",
 "?reintegrate@hknpMotion@f4m_14174f370@@QEAAXAEBVhkSimdFloat32@2@0@Z": "?reintegrate@hknpMotion@@QEAAXAEBVhkSimdFloat32@@0@Z",
-"?setAngularVelocity@hknpMotion@f4m_14174f180@@QEAAXAEBVhkVector4f@@@Z": "?setAngularVelocity@hknpMotion@@QEAAXAEBVhkVector4f@@@Z",
 "?setPointVelocity@hknpMotion@f4m_14174ef80@@QEAAXAEBVhkVector4f@@0@Z": "?setPointVelocity@hknpMotion@@QEAAXAEBVhkVector4f@@0@Z",
-"?setPreviousStepVelocities@hknpMotion@f4m_14174f2c0@@QEAAXAEBVhkVector4f@@00@Z": "?setPreviousStepVelocities@hknpMotion@@QEAAXAEBVhkVector4f@@00@Z",
 "?setVelocities@hknpMotion@f4m_14174f210@@QEAAXAEBVhkVector4f@@00@Z": "?setVelocities@hknpMotion@@QEAAXAEBVhkVector4f@@00@Z",
 "DAT_143828570": "?g_vectorfConstants@@3QBT__m128@@B+0x120"
 }

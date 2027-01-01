@@ -62,39 +62,6 @@ hkImage* hkMemoryMeshTexture::Sampler::getImage(int mipLevel) const
 }
 }   // namespace f4m_141f5d400
 
-// @f4 0x141f5d4a0
-// hkMemoryMeshTexture::getData   hkmemorymeshtexture.cpp:25
-namespace f4m_141f5d4b0 {
-// src: PDB 1.10.155 (names and layouts of this function and its classes)
-
-class hkMeshTexture {
-public:
-    enum Format {
-        INVALID = 0,
-        RGBA8 = 1
-    };
-    uint8_t unknown000[8];
-    uint8_t unknown008[8];
-};
-
-class hkMemoryMeshTexture : public hkMeshTexture {
-public:
-    uint8_t unknown010[8];
-    unsigned char* data;
-    int size;
-    uint8_t unknown024[4];
-    signed char format;
-    uint8_t unknown029[7];
-};
-
-void hkMemoryMeshTexture_getData(hkMemoryMeshTexture* const object, unsigned char*& data, int& size, hkMeshTexture::Format& format)
-{
-    data = object->data;
-    size = object->size;
-    format = (hkMeshTexture::Format)object->format;
-}
-}   // namespace f4m_141f5d4b0
-
 // @f4 0x141f5d4c0
 // hkMemoryMeshTexture::setData   hkmemorymeshtexture.cpp:32
 namespace f4m_141f5d4d0 {
@@ -154,13 +121,6 @@ void hkMemoryMeshTexture::setData(unsigned char* data, int size, Format format)
 }
 }   // namespace f4m_141f5d4d0
 
-// @f4 0x141f5d560
-// hkMemoryMeshTexture::getFormat   hkmemorymeshtexture.cpp:48
-namespace f4m_141f5d570 {
-struct Obj_141f5d570 { char pad[40]; signed char f; int hkMemoryMeshTexture_getFormat(); };
-int Obj_141f5d570::hkMemoryMeshTexture_getFormat() { return f; }
-}   // namespace f4m_141f5d570
-
 // @f4 0x141f5d570
 // hkMemoryMeshTexture::getFilename   hkmemorymeshtexture.cpp:53
 namespace f4m_141f5d580 {
@@ -176,13 +136,6 @@ uint64_t hkMemoryMeshTexture_getFilename(UnkObject_141f5d580* obj)
 }
 }   // namespace f4m_141f5d580
 
-// @f4 0x141f5d5b0
-// hkMemoryMeshTexture::getFilterMode   hkmemorymeshtexture.cpp:73
-namespace f4m_141f5d5c0 {
-struct Obj_141f5d5c0 { char pad[42]; signed char f; int hkMemoryMeshTexture_getFilterMode(); };
-int Obj_141f5d5c0::hkMemoryMeshTexture_getFilterMode() { return f; }
-}   // namespace f4m_141f5d5c0
-
 // @f4 0x141f5d5c0
 // hkMemoryMeshTexture::setFilterMode   hkmemorymeshtexture.cpp:78
 namespace f4m_141f5d5d0 {
@@ -197,26 +150,6 @@ void hkMemoryMeshTexture_setFilterMode(Obj_141f5d5d0* p, char v)
     p->f = v;
 }
 }   // namespace f4m_141f5d5d0
-
-// @f4 0x141f5d5d0
-// hkMemoryMeshTexture::getUsageHint   hkmemorymeshtexture.cpp:83
-namespace f4m_141f5d5e0 {
-struct Record_141f5d5e0
-{
-    unsigned __int64 unk00;
-    unsigned __int64 unk08;
-    unsigned __int64 unk10;
-    unsigned __int64 unk18;
-    unsigned __int64 unk20;
-    unsigned short unk28;
-    unsigned char unk2a;
-    signed char value;
-};
-int hkMemoryMeshTexture_getUsageHint(const Record_141f5d5e0* record)
-{
-    return record->value;
-}
-}   // namespace f4m_141f5d5e0
 
 // @f4 0x141f5d5e0
 // hkMemoryMeshTexture::setUsageHint   hkmemorymeshtexture.cpp:88

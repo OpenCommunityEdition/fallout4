@@ -1,17 +1,6 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 
-// @f4 0x141e36b00
-// hclSkinOperator::~hclSkinOperator   hclskinoperatorcpu.cpp:33
-namespace f4m_141e36b10 {
-// src: checked FO4 array-release reference. Destructor identities follow RTTI hclSkinOperator, hclOperator, hkBaseObject; field offsets and element strides recovered from target.
-struct Allocator{virtual void slot0();virtual void slot1();virtual void slot2();virtual void slot3();virtual void Free(void*,unsigned);};extern Allocator hkContainerHeapAllocator_s_alloc;
-template<class T>struct Array{T* data;int count;unsigned capacity;void Clear(Allocator& allocator){unsigned cap=capacity;count=0;if((cap&0x80000000u)==0)allocator.Free(data,(cap&0x3fffffffu)*sizeof(T));data=0;capacity=0x80000000u;}~Array(){Clear(hkContainerHeapAllocator_s_alloc);}};
-struct Record64{float field0,field4,field8,fieldc,field10,field14,field18,field1c,field20,field24,field28,field2c,field30,field34,field38,field3c;};struct String{const char* value;void hkStringPtr_dtor();~String(){hkStringPtr_dtor();}};
-struct hkBaseObject{virtual ~hkBaseObject(){}};struct hclOperator:hkBaseObject{unsigned short field8,fielda;unsigned fieldc;String name;unsigned field18,field1c;virtual ~hclOperator(){}};
-struct hclSkinOperator:hclOperator{Array<unsigned short> array20,array30;Array<Record64> array40;Array<unsigned short> array50;virtual ~hclSkinOperator();};hclSkinOperator::~hclSkinOperator(){}
-}   // namespace f4m_141e36b10
-
 // @f4 0x141e36de0
 // hclSkinOperator::executeCpu_linear   hclskinoperatorcpu.cpp:58
 namespace f4m_141e36df0 {

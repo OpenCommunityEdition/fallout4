@@ -14,22 +14,10 @@ extern NiPointer<PlayerCharacter> pPlayer;
 #undef BS_FILE
 #define BS_FILE "g:\\_f4\\code\\gamesln\\game\\script\\bindings\\BGSTESFactionBindings.cpp"
 namespace GameScript { namespace { bool mem_Faction_CanPayCrimeGold(BSScript::IVirtualMachine *, unsigned int, TESFaction *); }}
-namespace GameScript { namespace { unsigned int mem_Faction_GetCrimeGold(BSScript::IVirtualMachine *, unsigned int, TESFaction *); }}
-namespace GameScript { namespace { unsigned int mem_Faction_GetCrimeGoldNonViolent(BSScript::IVirtualMachine *, unsigned int, TESFaction *); }}
-namespace GameScript { namespace { unsigned int mem_Faction_GetCrimeGoldViolent(BSScript::IVirtualMachine *, unsigned int, TESFaction *); }}
-namespace GameScript { namespace { unsigned int mem_Faction_GetInfamy(BSScript::IVirtualMachine *, unsigned int, TESFaction *); }}
-namespace GameScript { namespace { unsigned int mem_Faction_GetInfamyNonViolent(BSScript::IVirtualMachine *, unsigned int, TESFaction *); }}
-namespace GameScript { namespace { unsigned int mem_Faction_GetInfamyViolent(BSScript::IVirtualMachine *, unsigned int, TESFaction *); }}
 namespace GameScript { namespace { unsigned int mem_Faction_GetFactionReaction(BSScript::IVirtualMachine *, unsigned int, TESFaction *, Actor *); }}
-namespace GameScript { namespace { unsigned int mem_Faction_GetStolenItemValueCrime(BSScript::IVirtualMachine *, unsigned int, TESFaction *); }}
-namespace GameScript { namespace { unsigned int mem_Faction_GetStolenItemValueNoCrime(BSScript::IVirtualMachine *, unsigned int, TESFaction *); }}
-namespace GameScript { namespace { void mem_Faction_ModCrimeGold(BSScript::IVirtualMachine *, unsigned int, TESFaction *, int, bool); }}
-namespace GameScript { namespace { void mem_Faction_PlayerPayCrimeGold(BSScript::IVirtualMachine *, unsigned int, TESFaction *, bool, bool); }}
 namespace GameScript { namespace { void mem_Faction_SendAssaultAlarm(BSScript::IVirtualMachine *, unsigned int, TESFaction *); }}
 namespace GameScript { namespace { bool latentMem_Faction_SendPlayerToJail(BSScript::IVirtualMachine *, unsigned int, TESFaction *, bool, bool); }}
 namespace GameScript { namespace { void mem_Faction_SetAlly(BSScript::IVirtualMachine *, unsigned int, TESFaction *, TESFaction *, bool, bool); }}
-namespace GameScript { namespace { void mem_Faction_SetCrimeGold(BSScript::IVirtualMachine *, unsigned int, TESFaction *, unsigned int); }}
-namespace GameScript { namespace { void mem_Faction_SetCrimeGoldViolent(BSScript::IVirtualMachine *, unsigned int, TESFaction *, unsigned int); }}
 namespace GameScript { namespace { void mem_Faction_SetEnemy(BSScript::IVirtualMachine *, unsigned int, TESFaction *, TESFaction *, bool, bool); }}
 
 namespace GameScript { namespace {
@@ -41,6 +29,8 @@ bool SendPlayerToJailFunctor::IsLatent() const {
 DelayFunctor::FunctorType SendPlayerToJailFunctor::GetType() const {
     return DelayFunctor::FUNCTOR_SEND_PLAYER_TO_JAIL;
 }
+
+GameScript::ConcreteDelayFunctorFactory<SendPlayerToJailFunctor, 18> sSendPlayerToJailFunctorFactory;
 
 bool SendPlayerToJailFunctor::LoadImpl(const BSStorage &arStorage, unsigned int auiValue, bool &arValue) {
     if (ReadFormIDFromSave(arStorage, uiFactionFormID)) {

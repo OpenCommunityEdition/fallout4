@@ -33,6 +33,7 @@ struct __declspec(dllexport) hkpSetupStabilizationAtom;
 #include "havok/physics/constraint/data/hkpconstraintinfo.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/physics/constraint/atom/hkpconstraintatom.h"
+#include "havok/source/physics/constraint/data/hkpconstraintinfo.h"
 
 // A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
 template <class Class, class Type>
@@ -44,5 +45,16 @@ Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator 
 
 int (*phkMath_max2_int_int)(int, int) = &hkMath::max2<int, int>;
 int (*phkMath__max2_int)(int, int) = &hkMath::_max2<int>;
+template void hkpConstraintInfo::add<hkpJacobianSchemaInfo::AngularLimits1D>();
+template void hkpConstraintInfo::add<hkpJacobianSchemaInfo::AngularMotor1D>();
+template void hkpConstraintInfo::add<hkpJacobianSchemaInfo::Bilateral1D>();
+template void hkpConstraintInfo::add<hkpJacobianSchemaInfo::BilateralUserTau1D>();
+template void hkpConstraintInfo::add<hkpJacobianSchemaInfo::DeformableAngular3D>();
+template void hkpConstraintInfo::add<hkpJacobianSchemaInfo::DeformableLinear3D>();
+template void hkpConstraintInfo::add<hkpJacobianSchemaInfo::LinearMotor1D>();
+template void hkpConstraintInfo::add<hkpJacobianSchemaInfo::Pulley1D>();
+template void hkpConstraintInfo::add<hkpJacobianSchemaInfo::StableAngular3D>();
+template void hkpConstraintInfo::add<hkpJacobianSchemaInfo::StableStiffSpring>();
+template void hkpConstraintInfo::add<hkpJacobianSchemaInfo::WheelFriction>();
 template hkpConstraintAtom const * hkAddByteOffsetConst<hkpConstraintAtom const>(hkpConstraintAtom const *, __int64);
 template struct EmitConversion<hkEnum<hkpConstraintAtom::AtomType, unsigned short>, hkpConstraintAtom::AtomType>;

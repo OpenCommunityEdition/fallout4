@@ -4,7 +4,6 @@ class __declspec(dllexport) hkReferencedObject;
 class __declspec(dllexport) hkSimdFloat32;
 class __declspec(dllexport) hknpAction;
 class __declspec(dllexport) hknpUnaryAction;
-class __declspec(dllexport) hknpWorld;
 class __declspec(dllexport) hknpBodyManager;
 class __declspec(dllexport) hkVector4f;
 class __declspec(dllexport) hknpBody;
@@ -24,22 +23,13 @@ class __declspec(dllexport) hknpBody;
 #include "havok/common/base/math/vector/hksimdfloat32.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
 #include "havok/common/base/object/hkreferencedobject.h"
-#include "havok/physics/physics/dynamics/body/hknpbodyqualitylibrary.h"
-#include "havok/physics/physics/dynamics/world/commands/hknpinternalcommands.h"
 #include "havok/source/common/base/container/array/hkarray.h"
-#include "havok/source/common/base/container/blockstream/allocator/hkblockstreamallocator.h"
-#include "havok/source/common/base/container/commandstream/hkcommandstream.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/types/hkhandle.h"
 #include "havok/source/common/base/types/hkrefptr.h"
-#include "havok/source/physics/physics/collide/shape/tagcodec/hknpshapetagcodec.h"
 #include "havok/source/physics/physics/dynamics/body/hknpbody.h"
 #include "havok/source/physics/physics/dynamics/body/hknpbodyid.h"
 #include "havok/source/physics/physics/dynamics/body/hknpbodymanager.h"
-#include "havok/source/physics/physics/dynamics/material/hknpmateriallibrary.h"
-#include "havok/source/physics/physics/dynamics/motion/hknpmotionpropertieslibrary.h"
-#include "havok/source/physics/physics/dynamics/solver/hknpsolvervelocity.h"
-#include "havok/source/physics/physics/dynamics/world/events/hknpeventdispatcher.h"
 #include "havok/source/physics/physics/dynamics/world/hknpworld.h"
 #include "havok/source/physics/physics/extensions/actions/hknpaction.h"
 #include "shared/extradata/extrainitactions.h"
@@ -78,12 +68,9 @@ template BGSMotorAction::Action * hkRefPtr<BGSMotorAction::Action>::operator->()
 template struct Emit<bool (*)(float, float, float), &BSCloseTo>;
 template void BSTDerivedCreator<BGSMotorAction::FanMotor, InitActionI>::Destroy(InitActionI const *) const;
 template unsigned int hkFlags<void, int>::anyIsSet(int) const;
+template struct Emit<const hknpBody & (hknpWorld::*)(hknpBodyId) const, &hknpWorld::getBodyUnchecked>;
 template int hkArrayBase<hknpBody>::getCapacity() const;
+template struct Emit<unsigned int (hknpWorld::*)(hknpBodyId) const, &hknpWorld::isBodyValid>;
 template bool hkHandle<unsigned int, 2147483647, hknpBodyIdBaseDiscriminant>::isValid() const;
 template BGSMotorAction::Action * hkRefPtr<BGSMotorAction::Action>::val() const;
 template unsigned int hkHandle<unsigned int, 2147483647, hknpBodyIdBaseDiscriminant>::value() const;
-
-#ifdef BETAVERSION
-template struct Emit<const hknpBody & (hknpWorld::*)(hknpBodyId) const, &hknpWorld::getBodyUnchecked>;
-template struct Emit<unsigned int (hknpWorld::*)(hknpBodyId) const, &hknpWorld::isBodyValid>;
-#endif

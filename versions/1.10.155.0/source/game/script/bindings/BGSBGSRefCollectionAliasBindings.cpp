@@ -1,3 +1,4 @@
+#include "bscore/bstarrayalg.h"
 #include "bscore/memorycontexttracker.h"
 #include "bsscript/bsscripterrorlogger.h"
 #include "bsscript/bsscriptivirtualmachine.h"
@@ -11,10 +12,8 @@
 namespace GameScript { void LogAliasError(const BGSBaseAlias *, const char *, BSScript::IVirtualMachine *, unsigned int, BSScript::ErrorLogger::Severity); }
 #undef BS_FILE
 #define BS_FILE "g:\\_f4\\code\\gamesln\\game\\script\\bindings\\BGSBGSRefCollectionAliasBindings.cpp"
-namespace GameScript { namespace { void mem_RefCollectionAlias_AddRef(BSScript::IVirtualMachine *, unsigned int, BGSRefCollectionAlias *, TESObjectREFR *); }}
 namespace GameScript { namespace { int mem_RefCollectionAlias_Find(BSScript::IVirtualMachine *, unsigned int, BGSRefCollectionAlias *, TESObjectREFR *); }}
 namespace GameScript { namespace { TESObjectREFR *mem_RefCollectionAlias_GetAt(BSScript::IVirtualMachine *, unsigned int, BGSRefCollectionAlias *, unsigned int); }}
-namespace GameScript { namespace { void mem_RefCollectionAlias_RemoveRef(BSScript::IVirtualMachine *, unsigned int, BGSRefCollectionAlias *, TESObjectREFR *); }}
 
 namespace GameScript { namespace {
 

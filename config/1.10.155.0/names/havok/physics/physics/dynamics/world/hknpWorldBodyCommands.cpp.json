@@ -124,11 +124,8 @@
 "?acquireWriteAccess@hknpThreadSafetyCheck@f4m_1414b6500@@QEAAXXZ": "?acquireWriteAccess@hknpThreadSafetyCheck@@QEAAXXZ",
 "?activateBody@hknpWorld@f4m_1414b3940@@QEAAXUhknpBodyId@2@@Z": "?activateBody@hknpWorld@@QEAAXUhknpBodyId@@@Z",
 "?forceBodyPairCollisions@hknpWorld@f4m_1414b6500@@QEAAXPEAUhknpBodyIdPair@2@H@Z": "?forceBodyPairCollisions@hknpWorld@@QEAAXPEAUhknpBodyIdPair@@H@Z",
-"?getBodyAabb@hknpWorld@f4m_1414b7110@@QEBAXUhknpBodyId@2@AEAVhkAabb@@@Z": "?getBodyAabb@hknpWorld@@QEBAXUhknpBodyId@@AEAVhkAabb@@@Z",
-"?hkIntSpaceUtil_s_aabb16Max@f4m_1414b7110@@3VhkVector4f@@B": "?s_aabb16Max@hkIntSpaceUtil@@2T__m128@@B",
 "?hkSignal2_fire@f4m_1414b3940@@YAXPEAUhkSignal@1@PEAVhknpWorld@1@UhknpBodyId@1@@Z": "?fire@?$hkSignal2@PEAVhknpWorld@@UhknpBodyId@@@@QEAAXPEAVhknpWorld@@UhknpBodyId@@@Z",
 "?hkSignal2_fire@f4m_1414b5120@@YAXPEAUhkSignal@1@PEAVhknpWorld@1@UhknpBodyId@1@@Z": "?fire@?$hkSignal2@PEAVhknpWorld@@UhknpBodyId@@@@QEAAXPEAVhknpWorld@@UhknpBodyId@@@Z",
-"?hknpWorld_expandBodyAabb@f4m_1414b7110@@YAXPEAVhknpWorld@1@UhknpBodyId@1@AEBVhkVector4f@@@Z": "?hknpWorld_expandBodyAabb@@YAXPEAVhknpWorld@@UhknpBodyId@@AEBVhkVector4f@@@Z",
 "?hknpWorld_updateBodyAabbOfAcceleratedMotion_f@f4m_1414b3940@@YAXPEAVhknpWorld@1@UhknpBodyId@1@AEBVhknpMotion@1@@Z": "?hknpWorld_updateBodyAabbOfAcceleratedMotion@@YAXPEAVhknpWorld@@UhknpBodyId@@AEBVhknpMotion@@@Z",
 "?releaseReadAccess@hknpThreadSafetyCheck@f4m_1414b3940@@QEAAXXZ": "?releaseReadAccess@hknpThreadSafetyCheck@@QEAAXXZ",
 "?releaseReadAccess@hknpThreadSafetyCheck@f4m_1414b5120@@QEAAXXZ": "?releaseReadAccess@hknpThreadSafetyCheck@@QEAAXXZ",
@@ -164,31 +161,12 @@
 "?updateComCenteredBoundingRadius@hknpBody@f4m_1414b4880@@QEAAXAEBVhknpMotion@2@@Z": "?updateComCenteredBoundingRadius@hknpBody@@QEAAXAEBVhknpMotion@@@Z",
 "?updateMotionAndAttachedBodiesAfterModifyingTransform@hknpWorld@f4m_1414b4880@@IEAAXUhknpBodyId@2@PEBVhkQuaternionf@@W4PivotLocation@12@W4Enum@hknpActivationBehavior@2@@Z": "?updateMotionAndAttachedBodiesAfterModifyingTransform@hknpWorld@@IEAAXUhknpBodyId@@PEBVhkQuaternionf@@W4PivotLocation@1@W4Enum@hknpActivationBehavior@@@Z"
 },
-"5": {
-"?acquireReadAccess@hknpThreadSafetyCheck@f4m_1414b2f90@@QEAAXXZ": "?acquireReadAccess@hknpThreadSafetyCheck@@QEAAXXZ",
-"?acquireWriteAccess@hknpThreadSafetyCheck@f4m_1414b2f90@@QEAAXXZ": "?acquireWriteAccess@hknpThreadSafetyCheck@@QEAAXXZ",
-"?releaseReadAccess@hknpThreadSafetyCheck@f4m_1414b2f90@@QEAAXXZ": "?releaseReadAccess@hknpThreadSafetyCheck@@QEAAXXZ",
-"?releaseWriteAccess@hknpThreadSafetyCheck@f4m_1414b2f90@@QEAAXXZ": "?releaseWriteAccess@hknpThreadSafetyCheck@@QEAAXXZ",
-"?setBodyOrientation@hknpWorld@f4m_1414b2f90@@QEAAXUhknpBodyId@2@AEBVhkQuaternionf@@W4PivotLocation@12@W4Enum@hknpActivationBehavior@2@@Z": "?setBodyOrientation@hknpWorld@@QEAAXUhknpBodyId@@AEBVhkQuaternionf@@W4PivotLocation@1@W4Enum@hknpActivationBehavior@@@Z",
-"?updateMotionAndAttachedBodiesAfterModifyingTransform@hknpWorld@f4m_1414b2f90@@IEAAXUhknpBodyId@2@PEBVhkQuaternionf@@W4PivotLocation@12@W4Enum@hknpActivationBehavior@2@@Z": "?updateMotionAndAttachedBodiesAfterModifyingTransform@hknpWorld@@IEAAXUhknpBodyId@@PEBVhkQuaternionf@@W4PivotLocation@1@W4Enum@hknpActivationBehavior@@@Z"
-},
 "6": {
 "?DAT_142dba610@f4m_1414b42b0@@3MB": "__real@379268aa",
 "?DAT_142dba614@f4m_1414b42b0@@3MB": "__real@3e79db23",
 "?acquireReadAccess@hknpThreadSafetyCheck@f4m_1414b42b0@@QEAAXXZ": "?acquireReadAccess@hknpThreadSafetyCheck@@QEAAXXZ",
 "?computeHardKeyFrame@hknpWorld@f4m_1414b42b0@@QEBAXUhknpBodyId@2@AEBVhkVector4f@@AEBVhkQuaternionf@@MAEAV4@3@Z": "?computeHardKeyFrame@hknpWorld@@QEBAXUhknpBodyId@@AEBVhkVector4f@@AEBVhkQuaternionf@@MAEAV3@3@Z",
 "?releaseReadAccess@hknpThreadSafetyCheck@f4m_1414b42b0@@QEAAXXZ": "?releaseReadAccess@hknpThreadSafetyCheck@@QEAAXXZ"
-},
-"7": {
-"?acquireReadAccess@hknpThreadSafetyCheck@f4m_1414b4d30@@QEAAXXZ": "?acquireReadAccess@hknpThreadSafetyCheck@@QEAAXXZ",
-"?acquireWriteAccess@hknpThreadSafetyCheck@f4m_1414b4d30@@QEAAXXZ": "?acquireWriteAccess@hknpThreadSafetyCheck@@QEAAXXZ",
-"?activateBody@hknpWorld@f4m_1414b4d30@@QEAAXUhknpBodyId@2@@Z": "?activateBody@hknpWorld@@QEAAXUhknpBodyId@@@Z",
-"?hkSignal2_fire@f4m_1414b4d30@@YAXPEAXPEAVhknpWorld@1@UhknpBodyId@1@@Z": "?fire@?$hkSignal2@PEAVhknpWorld@@UhknpBodyId@@@@QEAAXPEAVhknpWorld@@UhknpBodyId@@@Z",
-"?hknpWorld_expandBodyAabb@f4m_1414b4d30@@YAXPEAVhknpWorld@1@UhknpBodyId@1@AEBVhkVector4f@@@Z": "?hknpWorld_expandBodyAabb@@YAXPEAVhknpWorld@@UhknpBodyId@@AEBVhkVector4f@@@Z",
-"?hknpWorld_updateBodyAabbOfAcceleratedMotion@f4m_1414b4d30@@YAXPEAVhknpWorld@1@UhknpBodyId@1@AEBVhknpMotion@1@@Z": "?hknpWorld_updateBodyAabbOfAcceleratedMotion@@YAXPEAVhknpWorld@@UhknpBodyId@@AEBVhknpMotion@@@Z",
-"?releaseReadAccess@hknpThreadSafetyCheck@f4m_1414b4d30@@QEAAXXZ": "?releaseReadAccess@hknpThreadSafetyCheck@@QEAAXXZ",
-"?releaseWriteAccess@hknpThreadSafetyCheck@f4m_1414b4d30@@QEAAXXZ": "?releaseWriteAccess@hknpThreadSafetyCheck@@QEAAXXZ",
-"?setBodyCollisionLookAheadDistance@hknpWorld@f4m_1414b4d30@@QEAAXUhknpBodyId@2@MAEBVhkVector4f@@@Z": "?setBodyCollisionLookAheadDistance@hknpWorld@@QEAAXUhknpBodyId@@MAEBVhkVector4f@@@Z"
 },
 "8": {
 "?accessProperty@hkRefCountedProperties@f4m_1414b5250@@QEBAPEAVhkReferencedObject@@G@Z": "?accessProperty@hkRefCountedProperties@@QEBAPEAVhkReferencedObject@@G@Z",

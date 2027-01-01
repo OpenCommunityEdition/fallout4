@@ -1,7 +1,9 @@
 // The inline functions and templates of headers that the original's compiler wrote out for bhkNiCollisionObject.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 #ifdef BETAVERSION
+class __declspec(dllexport) bhkWorldObject;
 class __declspec(dllexport) NiCollisionObject;
+class __declspec(dllexport) bhkNiCollisionObject;
 #endif
 
 #ifdef BETAVERSION
@@ -37,17 +39,11 @@ template void NiBinaryStreamLoad<NiTFlags<unsigned short, bhkNiCollisionObject>>
 template void NiBinaryStreamSave<NiTFlags<unsigned short, bhkNiCollisionObject>>(NiBinaryStream &, NiTFlags<unsigned short, bhkNiCollisionObject> const *, unsigned int);
 template void NiStreamLoadBinary<NiTFlags<unsigned short, bhkNiCollisionObject>>(NiStream &, NiTFlags<unsigned short, bhkNiCollisionObject> &);
 template void NiStreamSaveBinary<NiTFlags<unsigned short, bhkNiCollisionObject>>(NiStream &, NiTFlags<unsigned short, bhkNiCollisionObject> const &);
-#ifndef BETAVERSION
 template NiPointer<bhkWorldObject>::NiPointer();
-#endif
 template NiTFlags<unsigned short, bhkNiCollisionObject>::NiTFlags();
-#ifndef BETAVERSION
 template NiPointer<bhkWorldObject> & NiPointer<bhkWorldObject>::operator=(bhkWorldObject *);
-#endif
 template NiTFlags<unsigned short, bhkNiCollisionObject> & NiTFlags<unsigned short, bhkNiCollisionObject>::operator=(unsigned short const &);
-#ifndef BETAVERSION
 template bool NiPointer<bhkWorldObject>::operator==(bhkWorldObject *) const;
-#endif
 template struct EmitConversion<NiTFlags<unsigned short, bhkNiCollisionObject>, unsigned short>;
 template bool BSTHashMapBase<BSTHashMapTraits<NiObject *, NiObject *, NiCloningProcess::TableType<NiObject *, NiObject *>>>::GetAt(NiObject *const &, NiObject *&) const;
 template BSTScatterTableEntry<NiObject *, NiObject *, ::BSTScatterTableDefaultKVStorage> const * BSTScatterTableKernel<BSTScatterTableTraits<NiObject *, NiObject *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NiObject *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiObject *, NiObject *, ::BSTScatterTableDefaultKVStorage>>, 256>>::GetAt(BSTScatterTableEntry<NiObject *, NiObject *, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, NiObject *const &) const;

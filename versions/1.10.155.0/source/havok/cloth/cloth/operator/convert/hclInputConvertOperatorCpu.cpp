@@ -2,7 +2,8 @@
 #include "havok/cloth/cloth/operator/convert/hclinputconvertoperator.h"
 #include "havok/cloth/cloth/transformset/usage/hcltransformsetusagetracker.h"
 
-hclInputConvertOperator::~hclInputConvertOperator() {}
+hclInputConvertOperator::~hclInputConvertOperator() {
+}
 
 unsigned int hclInputConvertOperator::spuElfsSupported() const {
     return 1;

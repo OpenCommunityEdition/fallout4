@@ -1,3 +1,4 @@
+#include <windows.h>
 #include "bscore/memorydefs.h"
 #include "bscore/zerooverheadheap.h"
 #ifdef BETAVERSION
@@ -7,6 +8,11 @@
 #undef BS_FILE
 #define BS_FILE "ZeroOverheadHeap.cpp"
 #endif
+
+ZeroOverheadHeap::~ZeroOverheadHeap() {
+    if (pHeap)
+        VirtualFree(pHeap, 0, 0x8000);
+}
 
 const char *ZeroOverheadHeap::GetName() const {
     return pName;

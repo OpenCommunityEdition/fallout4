@@ -303,77 +303,6 @@ BSRenderPassList* BSWaterShaderProperty::BSWaterShaderProperty_GetRenderPasses(v
 }
 }   // namespace f4m_142831b10
 
-// @f4 0x142832020
-// BSWaterShaderProperty::GetRenderPasses_ShadowMapOrMask   bswatershaderproperty.cpp:515
-namespace f4m_142832030 {
-// src: modding community (BSRenderPass: its pass-group byte at +0x4C)
-struct BloodSplatterRenderPass {
-    uint8_t unk00[0x4c];
-    uint8_t passGroup;  // 4C
-};
-
-// src: modding community (BSShaderProperty::RenderPassArray, the property's render-pass list)
-struct BloodSplatterPassList {
-    void* head;  // 00
-};
-
-class BSShader;
-extern BSShader* BSWaterShader_pInstance;  // the water shader
-
-void BSShaderProperty_RenderPassArray_Clear(BloodSplatterPassList* list);  // RenderPassArray::Clear
-BloodSplatterRenderPass* BSShaderProperty_RenderPassArray_Add(BloodSplatterPassList* list, BSShader* shader, void* property, void* geometry,
-                                       uint32_t technique, bool unk, void* light0, void* light1, void* light2, void* light3);  // RenderPassArray::EmplacePass
-
-// src: reasoned layout from this function: a render pass, its technique at +0x48
-struct WaterRenderPassView {
-    uint8_t unk00[0x48];
-    uint32_t technique;  // 48
-};
-
-extern bool BSWaterShaderProperty_bEnabled;  // water depth passes enabled
-
-// src: RTTI (.?AVBSWaterShaderProperty@@, a BSShaderProperty); fields from this function
-struct WaterShaderPropertyView {
-    void* vtable;
-    void* unk008;
-    void* unk010;
-    void* unk018;
-    void* unk020;
-    void* unk028;
-    void* unk030;
-    void* unk038;
-    void* unk040;
-    void* unk048;
-    void* unk050;
-    void* unk058;
-    void* unk060;
-    void* unk068;
-    void* unk070;
-    void* unk078;
-    void* unk080;
-    void* unk088;
-    BloodSplatterPassList depthPasses;  // 90
-};
-
-// src: modding community (BSShaderProperty::GetDepthPasses(geometry, renderMode, accumulator), slot 44) and RTTI.
-// For render mode 14 (with water depth passes enabled) keeps one pass of technique 0x10800 for the water shader and
-// returns the list; other modes have none.
-BloodSplatterPassList* GetDepthPasses(WaterShaderPropertyView* property, void* geometry, uint32_t renderMode, void* accumulator)
-{
-    if (renderMode != 0xe || !BSWaterShaderProperty_bEnabled) {
-        return 0;
-    }
-    WaterRenderPassView* first = static_cast<WaterRenderPassView*>(property->depthPasses.head);
-    if (first && first->technique != 0x10800) {
-        BSShaderProperty_RenderPassArray_Clear(&property->depthPasses);
-    }
-    if (!property->depthPasses.head) {
-        BSShaderProperty_RenderPassArray_Add(&property->depthPasses, BSWaterShader_pInstance, property, geometry, 0x10800, false, 0, 0, 0, 0);
-    }
-    return &property->depthPasses;
-}
-}   // namespace f4m_142832030
-
 // @f4 0x1428320e0
 // BSWaterShaderProperty::GetRenderPasses_LocalMap   bswatershaderproperty.cpp:550
 namespace f4m_1428320f0 {
@@ -614,52 +543,6 @@ BSShaderProperty::RenderPassArray* BSWaterShaderProperty::GetDebugRenderPasses(B
 }
 }   // namespace f4m_1428321d0
 
-// @f4 0x1428322f0
-// BSWaterShaderProperty::ForEachTexture   bswatershaderproperty.cpp:580
-namespace f4m_142832300 {
-struct TextureResource;
-
-template <class T>
-struct Ptr_142832300 {
-    T* object;
-    operator T*() const { return object; }
-    T* get() const { return object; }
-};
-
-class TextureVisitor {
-public:
-    virtual void UnusedSlot0();
-    virtual int Visit(TextureResource* texture);
-};
-
-struct WaterTextureSet {
-    char reserved[0x40];
-    Ptr_142832300<TextureResource> textures[3];
-    TextureResource* Get(int i) const { return textures[i]; }
-};
-
-struct BSWaterShaderProperty {
-    char reserved[0x58];
-    WaterTextureSet* textureSet;
-    WaterTextureSet* GetTextureSet() const { return textureSet; }
-};
-int BSWaterShaderProperty_ForEachTexture(BSWaterShaderProperty* property, TextureVisitor* visitor)
-{
-    int result = 1;
-    if (property->textureSet)
-    {
-        result = visitor->Visit(property->textureSet->textures[0]);
-        if (result <= 0)
-            return result;
-        result = visitor->Visit(property->textureSet->textures[1]);
-        if (result <= 0)
-            return result;
-        result = visitor->Visit(property->textureSet->textures[2]);
-    }
-    return result;
-}
-}   // namespace f4m_142832300
-
 // @f4 0x142832360
 // BSWaterShaderProperty::GetSimpleRenderPassArray   bswatershaderproperty.cpp:611
 namespace f4m_142832370 {
@@ -826,28 +709,6 @@ void* BSWaterShaderProperty_QWaterShaderMaterial(UnkObject* self) {
     return self->unk58;
 }
 }   // namespace f4m_1428325d0
-
-// @f4 0x142b4bbd0
-// `dynamic initializer for 'BSWaterShaderProperty::WaterColorMult''   bswatershaderproperty.cpp:21
-namespace f4m_142b4bbe0 {
-extern int NiColorA_WHITE;
-extern int DAT_143848ca4;
-extern int DAT_143848ca8;
-extern int DAT_143848cac;
-extern int BSWaterShaderProperty_WaterColorMult;
-extern int DAT_146723074;
-extern int DAT_146723078;
-extern int DAT_14672307c;
-
-int init_WaterColorMult()
-{
-    BSWaterShaderProperty_WaterColorMult = NiColorA_WHITE;
-    DAT_146723074 = DAT_143848ca4;
-    DAT_146723078 = DAT_143848ca8;
-    DAT_14672307c = DAT_143848cac;
-    return DAT_143848cac;
-}
-}   // namespace f4m_142b4bbe0
 
 // @f4 0x142b4bc70
 // `dynamic initializer for 'BSWaterShaderProperty::ms_RTTI''   bswatershaderproperty.cpp:106

@@ -5,59 +5,6 @@
 #include <stdint.h>
 #include <windows.h>
 
-// @f4 0x142422fd0
-// Scaleform::Render::FileHeaderReaderImpl::FileHeaderReaderImpl   render_imagefileutil.cpp:120
-namespace f4m_142422fe0 {
-struct Item_142422fe0;
-
-class Object_142422fe0
-{
-public:
-    virtual void v0();
-    virtual void v1();
-    virtual bool v2();
-    virtual void v3();
-    virtual void v4();
-    virtual Item_142422fe0* v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual int v10(void* arg, int flag);
-    virtual void v11();
-    virtual void v12();
-    virtual void v13();
-    virtual void v14();
-    virtual void v15(Item_142422fe0* item, int flag);
-};
-
-struct Result_142422fe0
-{
-    void* value;
-};
-
-Result_142422fe0* Render_FileHeaderReaderImpl_ctor(Result_142422fe0* out, Object_142422fe0* object, void* first, uint64_t limit, void* second, uint8_t flag)
-{
-    out->value = 0;
-    if (object && object->v2())
-    {
-        if (first && limit >= flag)
-        {
-            out->value = first;
-        }
-        else
-        {
-            Item_142422fe0* item = object->v5();
-            int result = object->v10(second, flag);
-            object->v15(item, 0);
-            if (result >= flag)
-                out->value = second;
-        }
-    }
-    return out;
-}
-}   // namespace f4m_142422fe0
-
 // @f4 0x1424230b0
 // Scaleform::Render::FileImageSource::FileImageSource   render_imagefileutil.cpp:30
 namespace f4m_1424230c0 {
@@ -313,4 +260,3 @@ void ImageScanlineBufferImpl::ConvertReadBuffer(uint8_t* dest, Palette* pal, Cop
 
 }}
 }   // namespace f4m_142423530
-

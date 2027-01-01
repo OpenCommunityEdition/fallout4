@@ -201,59 +201,6 @@ bool BSBoneMap::IsEqual(NiObject* apObject)
 }
 }   // namespace f4m_141cdd530
 
-// @f4 0x141cdd670
-// BSBoneMap::CreateObject   bsbonemap.cpp:278
-namespace f4m_141cdd680 {
-extern char DAT_1438cc980;      // the memory manager
-extern int DAT_1438cce00;       // its initialization state (2 = ready)
-extern const char DAT_14384965c[];
-
-void MemoryManager_UpdateInitState(void* manager, int* state) throw();
-
-extern BSFixedString BSBoneMap_TagS;
-
-class NiExtraData_FUN_141b96610
-{
-public:
-    NiExtraData_FUN_141b96610(const BSFixedString& name) throw();
-    virtual ~NiExtraData_FUN_141b96610() throw();
-
-    char pad08[0x18 - 0x8];
-};
-
-
-// src: RTTI
-class BSBoneMap : public NiExtraData_FUN_141b96610
-{
-public:
-    BSBoneMap() throw() : NiExtraData_FUN_141b96610(BSBoneMap_TagS), traits(DAT_14384965c), count(0), count2(0), pad2c(0), tail(0) {}
-    virtual ~BSBoneMap() throw();
-
-    static void* operator new(size_t size) throw()
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        return ((MemoryManager*)&DAT_1438cc980)->Allocate(size, 0, false);
-    }
-
-    static NiObject* CreateObject();
-
-    char pad18[0xc];
-    uint32_t count;             // 0x24
-    uint32_t count2;            // 0x28
-    uint32_t pad2c;
-    const char* traits;         // 0x30
-    char pad38[8];
-    void* tail;                 // 0x40
-};
-
-// src: PC_PDB_2019 0x141cdd680
-NiObject* BSBoneMap::CreateObject()
-{
-    return (NiObject*)new BSBoneMap;
-}
-}   // namespace f4m_141cdd680
-
 // @f4 0x141cdd750
 // BSBoneMap::BSBoneMap   bsbonemap.cpp:31
 namespace f4m_141cdd760 {
@@ -651,24 +598,6 @@ int FillBoneMapFunctor_op_call(__int64 a0, __int64 a1)
 }
 }   // namespace f4m_141cddf30
 
-// @f4 0x142af4ef0
-// `dynamic initializer for 'BSBoneMap::TagS''   bsbonemap.cpp:19
-namespace f4m_142af4f00 {
-class BSFixedString;
-
-extern BSFixedString BSBoneMap_TagS;
-extern BSFixedString* BSFixedString_ctor(BSFixedString* string, const char* text);
-extern int atexit_f(void (*callback)());
-extern void destroy_TagS();
-
-// src: The initializer's string literal supplies the name.
-void InitializeBOMFixedString()
-{
-    BSFixedString_ctor(&BSBoneMap_TagS, "BOM");
-    atexit_f(destroy_TagS);
-}
-}   // namespace f4m_142af4f00
-
 // @f4 0x142af4f20
 // `dynamic initializer for 'BSBoneMap::ms_RTTI''   bsbonemap.cpp:14
 namespace f4m_142af4f30 {
@@ -684,14 +613,3 @@ void init_ms_RTTI()
     NiRTTI_ctor(&BSBoneMap_ms_RTTI, "BSBoneMap", &NiExtraData_ms_RTTI);
 }
 }   // namespace f4m_142af4f30
-
-// @f4 0x142bfe7c0
-// `dynamic atexit destructor for 'BSBoneMap::TagS''
-namespace f4m_142bfe7d0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char BSBoneMap_TagS;
-void BSFixedString_dtor(void *object);
-
-void destroy_TagS() { BSFixedString_dtor(&BSBoneMap_TagS); }
-}   // namespace f4m_142bfe7d0

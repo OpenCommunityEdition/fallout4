@@ -1,6 +1,0 @@
-{
-"3": {
-"NiParticleInfo_LoadBinary": "?LoadBinary@NiParticleInfo@@QEAAXAEAVNiStream@@@Z",
-"NiPoint3_LoadBinary": "?LoadBinary@NiPoint3@@QEAAXAEAVNiStream@@@Z"
-}
-}

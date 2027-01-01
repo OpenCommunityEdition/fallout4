@@ -188,21 +188,6 @@ void MovementHandlerArbiter::MovementHandlerArbiter_Init(NameSource_1424e7f70* s
 }
 }   // namespace f4m_1424e7f70
 
-// @f4 0x1424e80d0
-// MovementHandlerArbiter::UpdateSmallDelta   movementhandlerarbiter.cpp:222
-namespace f4m_1424e80e0 {
-class MovementHandlerArbiter;
-
-void MovementHandlerArbiter_UpdateSmallDelta(MovementHandlerArbiter* object, void* first, void* second);
-
-// src: RTTI (slot 8 of MovementHandlerArbiter's vtable); the function's name is not known. Hands the two parts of the
-// record it is given (at +0x10 and +0xF0) on to MovementHandlerArbiter_UpdateSmallDelta.
-void MovementHandlerArbiter_UpdateSmallDelta_2(MovementHandlerArbiter* object, char* record)
-{
-    MovementHandlerArbiter_UpdateSmallDelta(object, record + 0x10, record + 0xF0);
-}
-}   // namespace f4m_1424e80e0
-
 // @f4 0x1424e81d0
 // MovementHandlerArbiter::RemoveAgent   movementhandlerarbiter.cpp:333
 namespace f4m_1424e81e0 {
@@ -530,23 +515,6 @@ void* IBSTCreator<MovementArbiter>::AutoRegisterMovementArbiterCreator_scalar_de
 }
 }   // namespace f4m_1424e8d70
 
-// @f4 0x142b39580
-// `dynamic initializer for 'IMovementHandlerAgent::StageString''   movementhandlerarbiter.cpp:67
-namespace f4m_142b39590 {
-class BSFixedString;
-
-extern BSFixedString IMovementHandlerAgent_StageString;
-extern void BSFixedString_ctor(BSFixedString* value, const char* text);
-extern void destroy_StageString();
-extern int atexit_f(void (*cleanup)());
-
-void init_StageString()
-{
-    BSFixedString_ctor(&IMovementHandlerAgent_StageString, "Handler Stage");
-    atexit_f(destroy_StageString);
-}
-}   // namespace f4m_142b39590
-
 // @f4 0x142b39610
 // `anonymous namespace'::`dynamic initializer for 'autoRegisterMovementHandlerArbiter''   movementhandlerarbiter.cpp:73
 namespace f4m_142b39620 {
@@ -640,17 +608,6 @@ void init_autoRegisterMovementHandlerArbiter()
     return atexit_f(destroy_autoRegisterMovementHandlerArbiter);
 }
 }   // namespace f4m_142b39620
-
-// @f4 0x142c02290
-// `dynamic atexit destructor for 'IMovementHandlerAgent::StageString''
-namespace f4m_142c022a0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char IMovementHandlerAgent_StageString;
-void BSFixedString_dtor(void *object);
-
-void destroy_StageString() { BSFixedString_dtor(&IMovementHandlerAgent_StageString); }
-}   // namespace f4m_142c022a0
 
 // @f4 0x142c022a0
 // `anonymous namespace'::`dynamic atexit destructor for 'autoRegisterMovementHandlerArbiter''

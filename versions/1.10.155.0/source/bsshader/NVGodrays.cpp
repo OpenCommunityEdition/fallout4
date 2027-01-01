@@ -1,3 +1,5 @@
+#include "bscore/bstpoint3.h"
+#include "bscore/bstpointbase.h"
 #include "bsdevices/xprefsettings.h"
 #include "bsmain/setting.h"
 #include "bsshader/nvgodrays.local.h"
@@ -10,6 +12,8 @@ SettingT<INIPrefSettingCollection> bNVGodraysEnable("bVolumetricLightingEnable:D
 SettingT<INIPrefSettingCollection> iNVGodraysQuality("iVolumetricLightingQuality:Display", 0);
 
 namespace NVGodrays {
+
+BSTPoint3<float, BSTPointDefaultOps<float> > absorption_color;
 
 bool IsEnabled() {
     return bNVGodraysEnable.Bool() && !override_disable;

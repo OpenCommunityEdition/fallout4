@@ -23,6 +23,16 @@ void NiTCBRotKey::RegisterSupportedFunctions(NiAnimationKey::KeyContent eContent
     NiAnimationKey::ms_inserts[eType + eContent * 3 * 2] = Insert;
 }
 
+bool NiTCBRotKey::Equal(const NiAnimationKey &key0, const NiAnimationKey &key1) {
+    if (!NiRotKey::Equal(key0, key1))
+        return false;
+    return static_cast<const NiTCBRotKey &>(key0).m_fTension == static_cast<const NiTCBRotKey &>(key1).m_fTension
+        && static_cast<const NiTCBRotKey &>(key0).m_fContinuity == static_cast<const NiTCBRotKey &>(key1).m_fContinuity
+        && static_cast<const NiTCBRotKey &>(key0).m_fBias == static_cast<const NiTCBRotKey &>(key1).m_fBias
+        && static_cast<const NiTCBRotKey &>(key0).m_A == static_cast<const NiTCBRotKey &>(key1).m_A
+        && static_cast<const NiTCBRotKey &>(key0).m_B == static_cast<const NiTCBRotKey &>(key1).m_B;
+}
+
 void NiTCBRotKey::Copy(NiAnimationKey *pkNewKey, const NiAnimationKey *pkOrigKey) {
     *static_cast<NiTCBRotKey *>(pkNewKey) = *static_cast<const NiTCBRotKey *>(pkOrigKey);
 }

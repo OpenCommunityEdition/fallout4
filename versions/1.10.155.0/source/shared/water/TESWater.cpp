@@ -1,7 +1,9 @@
 #include "bscore/bstarray.h"
 #include "bsdevices/xprefsettings.h"
+#include "bsmain/bspointerhandle.h"
 #include "bsmain/xinisetting.h"
 #include "gamebryo/corelibs/nimain/nitpointermap.h"
+#include "shared/tesforms/world/tesobjectrefr.h"
 #include "shared/water/teswater.h"
 #include "shared/water/teswater.local.h"
 
@@ -38,6 +40,7 @@ SettingT<INIPrefSettingCollection> TESWaterSystem::bUseWaterDisplacements("bUseW
 SettingT<INISettingCollection> TESWaterSystem::bUseBulletWaterDisplacements("bUseBulletWaterDisplacements:Water", true);
 SettingT<INISettingCollection> TESWaterSystem::bUseWaterLOD("bUseWaterLOD:Water", true);
 SettingT<INISettingCollection> TESWaterSystem::iAnimFPS("uSurfaceFPS:Water", 12u);
+BSTArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, BSTArrayHeapAllocator> TESWaterReflections::ExplosionsList;
 
 DoRemoveWater::DoRemoveWater() {}
 

@@ -6,30 +6,6 @@
 #include <cstdint>
 #include <new>
 
-// @f4 0x141fa8030
-// hkaQuantizedAnimation::TrackCompressionParams::TrackCompressionParams   hkaquantizedanimationctor.cpp:567
-namespace f4m_141fa8040 {
-struct Object;
-
-struct Object
-{
-    int m0; // +0x0
-    int m4; // +0x4
-    int m8; // +0x8
-    int mc; // +0xc
-};
-
-
-Object* hkaQuantizedAnimation_TrackCompressionParams_ctor(Object* apArg1)
-{
-    apArg1->mc = 0x38d1b717;
-    apArg1->m8 = 0x38d1b717;
-    apArg1->m4 = 0x38d1b717;
-    apArg1->m0 = 0x38d1b717;
-    return apArg1;
-}
-}   // namespace f4m_141fa8040
-
 // @f4 0x141fa86c0
 // hkaQuantizedAnimation::handleEndian   hkaquantizedanimationctor.cpp:781
 namespace f4m_141fa86d0 {
@@ -538,84 +514,6 @@ void hkaQuantizedAnimationBuilder::appendValues(const hkArray<StaticScalar, hkCo
 }
 }   // namespace f4m_141faa320
 
-// @f4 0x141faa380
-// hkaQuantizedAnimationBuilder::appendValues   hkaquantizedanimationctor.cpp:662
-namespace f4m_141faa390 {
-struct SourceEntry_141faa390 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-};
-
-struct SourceList_141faa390 {
-    SourceEntry_141faa390* entries;
-    int count;
-};
-
-void hkaQuantizedAnimationBuilder_quantizeQuaternion(void* out, SourceEntry_141faa390* entry);
-void hkaQuantizedAnimationBuilder_appendData_2(void* writer, void* field);
-
-void hkaQuantizedAnimationBuilder_appendValues(void* writer, SourceList_141faa390* list)
-{
-    for (int i = 0; i < list->count; ++i) {
-        uint8_t buffer[8];
-        hkaQuantizedAnimationBuilder_quantizeQuaternion(buffer, &list->entries[i]);
-        hkaQuantizedAnimationBuilder_appendData_2(writer, buffer);
-        hkaQuantizedAnimationBuilder_appendData_2(writer, buffer + 2);
-        hkaQuantizedAnimationBuilder_appendData_2(writer, buffer + 4);
-    }
-}
-}   // namespace f4m_141faa390
-
-// @f4 0x141faa400
-// hkaQuantizedAnimationBuilder::appendRangeMinimums   hkaquantizedanimationctor.cpp:677
-namespace f4m_141faa410 {
-// src: PC_PDB_2019 0x141faa410
-class hkSimdFloat32
-{
-public:
-    float getReal() const { return _mm_cvtss_f32(m_real); }
-    __m128 m_real;
-};
-
-struct hkContainerHeapAllocator;
-
-template <class T, class A> class hkArray
-{
-public:
-    int getSize() const { return m_size; }
-    const T& operator[](int i) const { return m_data[i]; }
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-class hkaQuantizedAnimationBuilder
-{
-public:
-    struct DynamicScalar
-    {
-        hkSimdFloat32 m_minimum;
-        hkSimdFloat32 m_span;
-        hkSimdFloat32 m_extra;
-    };
-    void appendRangeMinimums(const hkArray<DynamicScalar, hkContainerHeapAllocator>& data);
-    void align(int alignment);
-    void appendData(const float& value);
-};
-
-void hkaQuantizedAnimationBuilder::appendRangeMinimums(const hkArray<DynamicScalar, hkContainerHeapAllocator>& data)
-{
-    align(4);
-    for (int i = 0; i < data.getSize(); i++)
-    {
-        float minimum = data[i].m_minimum.getReal();
-        appendData(minimum);
-    }
-}
-}   // namespace f4m_141faa410
-
 // @f4 0x141faa470
 // hkaQuantizedAnimationBuilder::appendRangeSpans   hkaquantizedanimationctor.cpp:689
 namespace f4m_141faa480 {
@@ -696,43 +594,6 @@ void hkaQuantizedAnimationBuilder::appendValues( const hkArray< DynamicScalar >&
 	}
 }
 }   // namespace f4m_141faa520
-
-// @f4 0x141faa590
-// hkaQuantizedAnimationBuilder::appendValues   hkaquantizedanimationctor.cpp:718
-namespace f4m_141faa5a0 {
-struct SourceEntry_141faa390;
-
-struct IndexEntry_141faa5a0 {
-    uint16_t index;
-    uint16_t unk02;
-};
-
-struct IndexList_141faa5a0 {
-    IndexEntry_141faa5a0* indices;
-    int count;
-};
-
-struct Vertex_141faa5a0 {
-    uint64_t unk00;
-    uint64_t unk08;
-};
-
-struct Writer_141faa5a0;
-void hkaQuantizedAnimationBuilder_quantizeQuaternion(void*,SourceEntry_141faa390*);
-void hkaQuantizedAnimationBuilder_appendData_2(void*,void*);
-
-void hkaQuantizedAnimationBuilder_appendValues_2(Writer_141faa5a0* writer, IndexList_141faa5a0* list, Vertex_141faa5a0* vertices)
-{
-    for (int i = 0; i < list->count; ++i) {
-        uint16_t index = list->indices[i].index;
-        uint8_t buffer[8];
-        hkaQuantizedAnimationBuilder_quantizeQuaternion(buffer, (SourceEntry_141faa390*)(&vertices[index]));
-        hkaQuantizedAnimationBuilder_appendData_2((void*)writer, buffer);
-        hkaQuantizedAnimationBuilder_appendData_2((void*)writer, buffer + 2);
-        hkaQuantizedAnimationBuilder_appendData_2((void*)writer, buffer + 4);
-    }
-}
-}   // namespace f4m_141faa5a0
 
 // @f4 0x141faa630
 // hkaQuantizedAnimationBuilder::quantize16   hkaquantizedanimationctor.cpp:893

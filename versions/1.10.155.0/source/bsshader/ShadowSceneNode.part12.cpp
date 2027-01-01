@@ -3447,31 +3447,3 @@ void init_ms_RTTI()
     NiRTTI_ctor(&ShadowSceneNode_ms_RTTI, "ShadowSceneNode", &NiNode_ms_RTTI);
 }
 }   // namespace f4m_142b4b5a0
-
-// @f4 0x142b4b610
-// `anonymous namespace'::`dynamic initializer for 'kTempFrustum''   shadowscenenode.cpp:2924
-namespace f4m_142b4b620 {
-struct GlobalObject;
-extern GlobalObject DAT_146722320;
-void BSCompoundFrustum_ctor(GlobalObject* object);
-void destroy_kTempFrustum();
-int atexit_f(void (*function)());
-
-// Constructs a global object and schedules its destruction.
-int init_kTempFrustum()
-{
-    BSCompoundFrustum_ctor(&DAT_146722320);
-    return atexit_f(destroy_kTempFrustum);
-}
-}   // namespace f4m_142b4b620
-
-// @f4 0x142c08fe0
-// `anonymous namespace'::`dynamic atexit destructor for 'kTempFrustum''
-namespace f4m_142c08ff0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char DAT_146722320;
-void BSCompoundFrustum_dtor(void *object);
-
-void destroy_kTempFrustum() { BSCompoundFrustum_dtor(&DAT_146722320); }
-}   // namespace f4m_142c08ff0

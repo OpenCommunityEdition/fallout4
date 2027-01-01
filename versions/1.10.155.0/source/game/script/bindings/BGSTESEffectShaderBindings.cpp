@@ -10,7 +10,6 @@
 #undef BS_FILE
 #define BS_FILE "g:\\_f4\\code\\gamesln\\game\\script\\bindings\\BGSTESEffectShaderBindings.cpp"
 namespace GameScript { namespace { void mem_EffectShader_Play(BSScript::IVirtualMachine *, unsigned int, TESEffectShader *, TESObjectREFR *, float); }}
-namespace GameScript { namespace { void mem_EffectShader_Stop(BSScript::IVirtualMachine *, unsigned int, TESEffectShader *, TESObjectREFR *); }}
 
 namespace GameScript { namespace {
 

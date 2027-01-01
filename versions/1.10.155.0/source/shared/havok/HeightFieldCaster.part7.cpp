@@ -413,164 +413,6 @@ void convexVsConvex(hknpCollisionQueryContext* queryContext,
 } // namespace anon_140060f60
 }   // namespace f4m_140060f60
 
-// @f4 0x1400619c0
-// `anonymous namespace'::hknpClosestPointFuncs::externMeshVsShape   hknpcollisionquerydispatcher.inl:588
-namespace f4m_1400619c0 {
-// The masks that keep the leading bits of a key, indexed by the bits in use.
-extern unsigned int hknpShapeKeyPath_usedBitsMaskTable[];
-
-// A sub-shape key and the number of bits it uses so far.
-struct KeyPath_1400619c0
-{
-    // Appends a child index in the next numBits bits; the unused low bits stay set.
-    void Append(int index, int numBits)
-    {
-        int newSize = size + numBits;
-        key = (key & hknpShapeKeyPath_usedBitsMaskTable[size]) | (((index + 1) << (sizeof(key) * 8 - newSize)) - 1);
-        size += numBits;
-    }
-
-    unsigned int key;           // 0x00
-    int size;                   // 0x04
-};
-
-// A collection of child shapes.
-struct ChildCollection_1400619c0
-{
-    virtual void Unk00();
-    virtual void Unk08();
-    virtual void Unk10();
-    virtual void Unk18();
-    virtual int GetCount();
-    virtual void GetChild(int index, void* child);
-    virtual unsigned short GetChildKey(int index);
-};
-
-// A shape whose children are walked.
-struct Shape_1400619c0
-{
-    char pad00[0x12];
-    unsigned char keyBits;                  // 0x12
-    char pad13[0x60 - 0x13];
-    ChildCollection_1400619c0* children;    // 0x60
-};
-
-// The shape a child is unpacked into.
-struct ChildShape_1400619c0
-{
-    char pad00[0x14];
-    unsigned int filterInfo;    // 0x14
-};
-
-// The query being run (0x38 bytes).
-struct Query_1400619c0
-{
-    void* unk00;                // 0x00
-    void* unk08;                // 0x08
-    void* unk10;                // 0x10
-    void* unk18;                // 0x18
-    void* shape;                // 0x20
-    void* unk28;                // 0x28
-    void* unk30;                // 0x30
-};
-
-// The per-shape context of the query (0x60 bytes).
-struct Context_1400619c0
-{
-    Context_1400619c0(const Context_1400619c0& other)
-        : unk00(other.unk00), unk08(other.unk08), unk10(other.unk10), path(other.path), unk20(other.unk20),
-          unk34(other.unk34), unk38(other.unk38), unk40(other.unk40), unk50(other.unk50)
-    {
-        unk28 = 0;
-        unk30 = other.unk30;
-    }
-
-    void* unk00;                // 0x00
-    void* unk08;                // 0x08
-    void* unk10;                // 0x10
-    KeyPath_1400619c0 path;     // 0x18
-    void* unk20;                // 0x20
-    void* unk28;                // 0x28
-    int unk30;                  // 0x30
-    int unk34;                  // 0x34
-    int unk38;                  // 0x38
-    __m128 unk40;               // 0x40
-    __m128 unk50;               // 0x50
-};
-
-struct Filter_1400619c0
-{
-    char pad00[0x14];
-    unsigned int filterInfo;    // 0x14
-};
-
-// Told about each child before it is processed.
-struct ChildListener_1400619c0
-{
-    virtual void Unk00();
-    virtual void Unk08();
-    virtual void Unk10();
-    virtual void Unk18();
-    virtual void Unk20();
-    virtual void OnChild(unsigned short childKey, int kind, void* context0, void* context8, Shape_1400619c0* shape,
-                         unsigned int key, ChildShape_1400619c0* child, void** queryData);
-};
-
-struct Walker_1400619c0
-{
-    void* dispatcher;                       // 0x00
-    ChildListener_1400619c0* listener;      // 0x08
-    ChildShape_1400619c0* childShape;       // 0x10
-};
-
-struct ChildData_1400619c0
-{
-    __m128 unk00;
-};
-
-// The bounds of a child: lower and upper corner.
-struct ChildBounds_1400619c0
-{
-    ChildData_1400619c0 lower;
-    ChildData_1400619c0 upper;
-};
-
-void hknpTriangleShape_setVertices(ChildShape_1400619c0* child, ChildData_1400619c0* data, ChildData_1400619c0* out0,
-                   ChildData_1400619c0* out1);
-void hknpCollisionQueryDispatcherBase_getClosestPoints(void* dispatcher, Walker_1400619c0* walker, Query_1400619c0* query, Context_1400619c0* context,
-                   const Filter_1400619c0* filter, void* arg5, void* arg6, void* arg7, bool arg8, void* arg9);
-
-void hknpClosestPointFuncs_externMeshVsShape(Walker_1400619c0* walker, const Query_1400619c0* query, const Context_1400619c0* context,
-                   const Filter_1400619c0* filter, void* arg5, void* arg6, void* arg7, bool arg8, void* arg9)
-{
-    Shape_1400619c0* shape = (Shape_1400619c0*)query->shape;
-    ChildCollection_1400619c0* children = shape->children;
-    for (int i = 0; i < children->GetCount(); ++i)
-    {
-        ChildData_1400619c0 data;
-        children->GetChild(i, &data);
-        ChildShape_1400619c0* child = walker->childShape;
-        ChildBounds_1400619c0 bounds;
-        hknpTriangleShape_setVertices(child, &data, &bounds.lower, &bounds.upper);
-        child->filterInfo = filter->filterInfo;
-
-        Context_1400619c0 childContext(*context);
-        childContext.path.Append(i, shape->keyBits);
-
-        Query_1400619c0 childQuery = *query;
-        childQuery.shape = child;
-
-        if (walker->listener)
-        {
-            unsigned short childKey = children->GetChildKey(i);
-            walker->listener->OnChild(childKey, 4, context->unk00, context->unk08, shape, childContext.path.key, child,
-                                      &childQuery.unk08);
-        }
-        hknpCollisionQueryDispatcherBase_getClosestPoints(walker->dispatcher, walker, &childQuery, &childContext, filter, arg5, arg6, arg7, arg8, arg9);
-    }
-}
-}   // namespace f4m_1400619c0
-
 // @f4 0x140061c00
 // `anonymous namespace'::hknpClosestPointFuncs::compoundVsShape   hknpcollisionquerydispatcher.inl:635
 namespace f4m_140061c00 {
@@ -774,33 +616,6 @@ void hknpClosestPointFuncs_compoundVsShape(hknpCollisionQueryContext* context, c
     }
 }
 }   // namespace f4m_140061c00
-
-// @f4 0x140061f40
-// `anonymous namespace'::hknpClosestPointFuncs::compoundVsCompound   hknpcollisionquerydispatcher.inl:694
-namespace f4m_140061f40 {
-struct DispatchField
-{
-    uint8_t unknown000[0x12];
-    uint8_t unknown012;
-};
-
-struct DispatchSource
-{
-    uint8_t unknown000[0x20];
-    DispatchField* unknown020;
-};
-
-void hknpClosestPointFuncs_getClosestPointsFlipped(void* object, DispatchSource* source, void* count, DispatchField* context, uint64_t value, uint64_t index, uint64_t flags, uint8_t mode, uint64_t data);
-void hknpClosestPointFuncs_compoundVsShape(void* object, DispatchSource* source, void* count, DispatchField* context, uint64_t value, uint64_t index, uint64_t flags, uint8_t mode, uint64_t data);
-
-void hknpClosestPointFuncs_compoundVsCompound(void* object, DispatchSource* source, void* count, DispatchField* context, uint64_t value, uint64_t index, uint64_t flags, uint8_t mode, uint64_t data)
-{
-    if (source->unknown020->unknown012 > context->unknown012)
-        hknpClosestPointFuncs_getClosestPointsFlipped(object, source, count, context, value, index, flags, mode, data);
-    else
-        hknpClosestPointFuncs_compoundVsShape(object, source, count, context, value, index, flags, mode, data);
-}
-}   // namespace f4m_140061f40
 
 // @f4 0x140062f70
 // `anonymous namespace'::InitHiResData   heightfieldcaster.cpp:377
@@ -2501,35 +2316,6 @@ hkBool32  hkcdPointTriangleProject(	hkVector4Parameter x,
 #pragma pop_macro("hkSse_floatThree")
 #pragma pop_macro("hkSse_floatTwo")
 
-// @f4 0x140069620
-// hknpAllHitsCollector::reset   hknpallhitscollector.inl:21
-namespace f4m_140069620 {
-extern const __m128 DAT_143828670;
-
-class hknpCollisionQueryCollector {
-public:
-    virtual ~hknpCollisionQueryCollector();
-    virtual void reset();
-
-    __m128 m_earlyOut;
-};
-
-class hknpAllHitsCollector : public hknpCollisionQueryCollector {
-public:
-    virtual void reset();
-
-    void* m_hitsData;
-    int m_hitsSize;
-    int m_hitsCapacityAndFlags;
-};
-
-// src: PC_PDB_2019 0x140069620
-void hknpAllHitsCollector::reset() {
-    _mm_store_ps(reinterpret_cast<float*>(&m_earlyOut), DAT_143828670);
-    m_hitsSize = 0;
-}
-}   // namespace f4m_140069620
-
 // @f4 0x140069640
 // hknpFlippedGetClosestPointsQueryCollector::reset   hknpflippedgetclosestpointsquerycollector.inl:18
 namespace f4m_140069640 {
@@ -2581,19 +2367,6 @@ int init_CellsWithHiRes()
     return atexit_f(destroy_CellsWithHiRes);
 }
 }   // namespace f4m_1429a2ed0
-
-// @f4 0x1429a2f00
-// `dynamic initializer for 'fsphereRadC''   heightfieldcaster.cpp:52
-namespace f4m_1429a2f10 {
-extern float fstepC;
-extern float fsphereRadC_f;
-
-// Derives one global setting from another at startup.
-void init_fsphereRadC()
-{
-    fsphereRadC_f = fstepC * 0.5f;
-}
-}   // namespace f4m_1429a2f10
 
 // @f4 0x142b52a30
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSRes

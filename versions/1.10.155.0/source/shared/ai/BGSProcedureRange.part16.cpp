@@ -3075,41 +3075,6 @@ void GameSettingCollection_dtor(SettingCollection<Setting>* self)
 }
 }   // namespace f4m_140020330
 
-// @f4 0x1400203f0
-// bhkPickData::~bhkPickData
-namespace f4m_1400203f0 {
-struct RefObj {
-    void** vtbl;
-    uint32_t ref;
-};
-struct Self {
-    char pad[0xc0];
-    RefObj* ptr;
-};
-
-void bhkPickData_dtor(Self* self)
-{
-    RefObj* p = self->ptr;
-    if (!p || !*(uint16_t*)((char*)p + 0xa)) {
-        self->ptr = nullptr;
-        return;
-    }
-    uint32_t oldv;
-    uint32_t desired;
-    do {
-        oldv = p->ref;
-        desired = oldv ^ (((oldv - 1) ^ oldv) & 0xffff);
-    } while (_InterlockedCompareExchange((long*)&p->ref, desired, oldv) != oldv);
-    if ((uint16_t)desired != 0) {
-        self->ptr = nullptr;
-        return;
-    }
-    void** vt = p->vtbl;
-    ((void (*)(RefObj*))vt[3])(p);
-    self->ptr = nullptr;
-}
-}   // namespace f4m_1400203f0
-
 // @f4 0x1400218d0
 // GameSettingCollection::`scalar deleting destructor'
 namespace f4m_1400218d0 {

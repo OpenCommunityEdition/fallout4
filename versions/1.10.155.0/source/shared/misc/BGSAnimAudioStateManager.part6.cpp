@@ -1076,17 +1076,6 @@ void* init_HandleManagerLock(void) {
 }
 }   // namespace f4m_1429ad120
 
-// @f4 0x1429ad160
-// `anonymous namespace'::`dynamic initializer for 'AnimSoundLock''   bgsanimaudiostatemanager.cpp:73
-namespace f4m_1429ad170 {
-extern uint32_t DAT_1458d442c;
-
-void init_AnimSoundLock()
-{
-    DAT_1458d442c = 0;
-}
-}   // namespace f4m_1429ad170
-
 // @f4 0x1429ad170
 // `anonymous namespace'::`dynamic initializer for 'AnimSoundMap''   bgsanimaudiostatemanager.cpp:72
 namespace f4m_1429ad180 {
@@ -1095,91 +1084,6 @@ void atexit_f(void (*callback)());
 
 void init_AnimSoundMap() { atexit_f(destroy_AnimSoundMap); }
 }   // namespace f4m_1429ad180
-
-// @f4 0x1429ad1d0
-// `anonymous namespace'::`dynamic initializer for 'PlayAtTagC''   bgsanimaudiostatemanager.cpp:76
-namespace f4m_1429ad1e0 {
-struct BSFixedString;
-extern BSFixedString PlayAtTagC_f;
-void BSFixedString_ctor_2(BSFixedString* string, const char* text);
-void destroy_PlayAtTagC();
-int atexit_f(void (*function)());
-
-// Builds the global "SoundPlayAt" string and schedules its release.  src: STRING "SoundPlayAt"
-int init_PlayAtTagC()
-{
-    BSFixedString_ctor_2(&PlayAtTagC_f, "SoundPlayAt");
-    return atexit_f(destroy_PlayAtTagC);
-}
-}   // namespace f4m_1429ad1e0
-
-// @f4 0x1429ad200
-// `anonymous namespace'::`dynamic initializer for 'PlayTagC''   bgsanimaudiostatemanager.cpp:75
-namespace f4m_1429ad210 {
-struct BSFixedString;
-extern BSFixedString PlayTagC_f;
-void BSFixedString_ctor_2(BSFixedString* string, const char* text);
-void destroy_PlayTagC();
-int atexit_f(void (*function)());
-
-// Builds the global "SoundPlay" string and schedules its release.  src: STRING "SoundPlay"
-int init_PlayTagC()
-{
-    BSFixedString_ctor_2(&PlayTagC_f, "SoundPlay");
-    return atexit_f(destroy_PlayTagC);
-}
-}   // namespace f4m_1429ad210
-
-// @f4 0x1429ad230
-// `anonymous namespace'::`dynamic initializer for 'ReleaseAllTagC''   bgsanimaudiostatemanager.cpp:79
-namespace f4m_1429ad240 {
-struct BSFixedString;
-extern BSFixedString ReleaseAllTagC_f;
-void BSFixedString_ctor_2(BSFixedString* string, const char* text);
-void destroy_ReleaseAllTagC();
-int atexit_f(void (*function)());
-
-// Builds the global "SoundAnimationEnd" string and schedules its release.  src: STRING "SoundAnimationEnd"
-int init_ReleaseAllTagC()
-{
-    BSFixedString_ctor_2(&ReleaseAllTagC_f, "SoundAnimationEnd");
-    return atexit_f(destroy_ReleaseAllTagC);
-}
-}   // namespace f4m_1429ad240
-
-// @f4 0x1429ad260
-// `anonymous namespace'::`dynamic initializer for 'ReleaseTagC''   bgsanimaudiostatemanager.cpp:78
-namespace f4m_1429ad270 {
-struct BSFixedString;
-extern BSFixedString ReleaseTagC_f;
-void BSFixedString_ctor_2(BSFixedString* string, const char* text);
-void destroy_ReleaseTagC();
-int atexit_f(void (*function)());
-
-// Builds the global "SoundRelease" string and schedules its release.  src: STRING "SoundRelease"
-int init_ReleaseTagC()
-{
-    BSFixedString_ctor_2(&ReleaseTagC_f, "SoundRelease");
-    return atexit_f(destroy_ReleaseTagC);
-}
-}   // namespace f4m_1429ad270
-
-// @f4 0x1429ad290
-// `anonymous namespace'::`dynamic initializer for 'StopTagC''   bgsanimaudiostatemanager.cpp:77
-namespace f4m_1429ad2a0 {
-struct BSFixedString;
-extern BSFixedString StopTagC_f;
-void BSFixedString_ctor_2(BSFixedString* string, const char* text);
-void destroy_StopTagC();
-int atexit_f(void (*function)());
-
-// Builds the global "SoundStop" string and schedules its release.  src: STRING "SoundStop"
-int init_StopTagC()
-{
-    BSFixedString_ctor_2(&StopTagC_f, "SoundStop");
-    return atexit_f(destroy_StopTagC);
-}
-}   // namespace f4m_1429ad2a0
 
 // @f4 0x142b58650
 // `anonymous namespace'::`dynamic atexit destructor for 'AnimSoundMap''
@@ -1195,58 +1099,3 @@ void destroy_AnimSoundMap()
     BSTScatterTableKernel_dtor(DAT_1436d7f98);
 }
 }   // namespace f4m_142b58660
-
-// @f4 0x142b58680
-// `anonymous namespace'::`dynamic atexit destructor for 'PlayAtTagC''
-namespace f4m_142b58690 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char PlayAtTagC_f;
-void BSFixedString_dtor(void *object);
-
-void destroy_PlayAtTagC() { BSFixedString_dtor(&PlayAtTagC_f); }
-}   // namespace f4m_142b58690
-
-// @f4 0x142b58690
-// `anonymous namespace'::`dynamic atexit destructor for 'PlayTagC''
-namespace f4m_142b586a0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char PlayTagC_f;
-void BSFixedString_dtor(void *object);
-
-void destroy_PlayTagC() { BSFixedString_dtor(&PlayTagC_f); }
-}   // namespace f4m_142b586a0
-
-// @f4 0x142b586a0
-// `anonymous namespace'::`dynamic atexit destructor for 'ReleaseAllTagC''
-namespace f4m_142b586b0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char ReleaseAllTagC_f;
-void BSFixedString_dtor(void *object);
-
-void destroy_ReleaseAllTagC() { BSFixedString_dtor(&ReleaseAllTagC_f); }
-}   // namespace f4m_142b586b0
-
-// @f4 0x142b586b0
-// `anonymous namespace'::`dynamic atexit destructor for 'ReleaseTagC''
-namespace f4m_142b586c0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char ReleaseTagC_f;
-void BSFixedString_dtor(void *object);
-
-void destroy_ReleaseTagC() { BSFixedString_dtor(&ReleaseTagC_f); }
-}   // namespace f4m_142b586c0
-
-// @f4 0x142b586c0
-// `anonymous namespace'::`dynamic atexit destructor for 'StopTagC''
-namespace f4m_142b586d0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char StopTagC_f;
-void BSFixedString_dtor(void *object);
-
-void destroy_StopTagC() { BSFixedString_dtor(&StopTagC_f); }
-}   // namespace f4m_142b586d0

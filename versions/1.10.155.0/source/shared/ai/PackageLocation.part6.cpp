@@ -1127,54 +1127,6 @@ bool PackageLocation::GetIsValidLocation(TESForm* apForm) const
 }
 }   // namespace f4m_140726f30
 
-// @f4 0x1407270c0
-// PackageLocation::GetAsInteriorCell   packagelocation.cpp:2772
-namespace f4m_1407270d0 {
-class TESObjectCELL {
-public:
-    enum { kInterior = 1 };
-
-    char unknown00[0x40];
-    unsigned char cellFlags;
-};
-
-class Actor {
-public:
-    TESObjectCELL* GetEditorLocationInteriorCell();
-};
-
-enum PACK_LOC_TYPE : signed char {
-    kInCell = 1,
-    kEditorLocation = 13
-};
-
-class PackageLocation {
-public:
-    TESObjectCELL* GetAsInteriorCell(Actor& actor) const;
-
-private:
-    char unknown00[0x08];
-    PACK_LOC_TYPE locationType;
-    char unknown09[0x0F];
-    TESObjectCELL* cell;
-};
-
-// src: PC_PDB_2019 0x1407270d0
-TESObjectCELL* PackageLocation::GetAsInteriorCell(Actor& actor) const {
-    TESObjectCELL* result = 0;
-    switch (locationType) {
-    case kInCell:
-        if (cell) {
-            result = (cell->cellFlags & TESObjectCELL::kInterior) != 0 ? cell : 0;
-        }
-        break;
-    case kEditorLocation:
-        return actor.GetEditorLocationInteriorCell();
-    }
-    return result;
-}
-}   // namespace f4m_1407270d0
-
 // @f4 0x140728180
 // PackageLocation::GetRunningPackageLocReference   packagelocation.cpp:888
 namespace f4m_140728190 {

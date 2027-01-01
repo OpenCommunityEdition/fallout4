@@ -105,5 +105,7 @@ template struct Emit<void (Movie::PlaybackSettings::*)(unsigned char, bool), &Mo
 
 #ifdef BETAVERSION
 template nsPlayBinkMenu::InitDataMessage & mustDerefHelper::mustDerefT<nsPlayBinkMenu::InitDataMessage>(nsPlayBinkMenu::InitDataMessage *, char const *);
+template nsPlayBinkMenu::InitDataMessage const & mustDerefHelper::mustDerefT<nsPlayBinkMenu::InitDataMessage>(nsPlayBinkMenu::InitDataMessage const *, char const *);
+template nsPlayBinkMenu::InitDataMessage & mustDerefHelper::mustDerefT<std::unique_ptr<nsPlayBinkMenu::InitDataMessage, std::default_delete<nsPlayBinkMenu::InitDataMessage>>>(std::unique_ptr<nsPlayBinkMenu::InitDataMessage, std::default_delete<nsPlayBinkMenu::InitDataMessage>> const &, char const *);
 template nsPlayBinkMenu::InitDataMessage * std::unique_ptr<nsPlayBinkMenu::InitDataMessage, std::default_delete<nsPlayBinkMenu::InitDataMessage>>::get() const;
 #endif

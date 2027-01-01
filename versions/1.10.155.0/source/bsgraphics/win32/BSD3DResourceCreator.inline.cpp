@@ -22,6 +22,8 @@ template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
 template void BSSwap<StoreBlock *>(StoreBlock *&, StoreBlock *&);
+template BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<BSD3DResourceCreator::Request, 8192, 1>, BSD3DResourceCreator::Request, 4096, 1>::ObjQueueBase();
+template BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<BSD3DResourceCreator::ResourceToEscalatePriority, 64, 1>, BSD3DResourceCreator::ResourceToEscalatePriority, 32, 1>::ObjQueueBase();
 template BSTLocklessQueue::PtrMultiProdCons<BSD3DResourceCreator::Request, 8192, 1>::PtrMultiProdCons();
 template BSTLocklessQueue::PtrMultiProdCons<BSD3DResourceCreator::ResourceToEscalatePriority, 64, 1>::PtrMultiProdCons();
 template BSTLocklessQueue::PtrSingleProdCons<BSGraphics::DeferredTextureCopyInfo, 32768>::PtrSingleProdCons();

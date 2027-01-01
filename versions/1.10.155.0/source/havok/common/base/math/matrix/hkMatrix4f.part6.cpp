@@ -129,38 +129,6 @@ void hkMatrix4f::transpose()
 }
 }   // namespace f4m_14197dc70
 
-// @f4 0x14197dcf0
-// hkMatrix4f::sub   hkmatrix4f.cpp:53
-namespace f4m_14197dd00 {
-class hkVector4f
-{
-public:
-    void sub(const hkVector4f& v) { m_quad = _mm_sub_ps(m_quad, v.m_quad); }
-
-    __m128 m_quad;
-};
-
-class hkMatrix4f
-{
-public:
-    void sub(const hkMatrix4f& a);
-
-    hkVector4f m_col0;
-    hkVector4f m_col1;
-    hkVector4f m_col2;
-    hkVector4f m_col3;
-};
-
-// src: PC_PDB_2019 0x14197dd00
-void hkMatrix4f::sub(const hkMatrix4f& a)
-{
-    m_col0.sub(a.m_col0);
-    m_col1.sub(a.m_col1);
-    m_col2.sub(a.m_col2);
-    m_col3.sub(a.m_col3);
-}
-}   // namespace f4m_14197dd00
-
 // @f4 0x14197dd30
 // hkMatrix4f::isOk   hkmatrix4f.cpp:13
 namespace f4m_14197dd40 {

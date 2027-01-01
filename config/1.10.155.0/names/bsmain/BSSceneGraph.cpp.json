@@ -29,18 +29,11 @@
 "?iAutoViewMinDistance@f4m_141cde800@@3V?$SettingT@VINISettingCollection@@@@A": "?iAutoViewMinDistance@@3V?$SettingT@VINISettingCollection@@@@A"
 },
 "5": {
-"?BSSceneGraph_GetFarDistance@f4m_141cde7b0@@YAMPEAUObject_141cde7b0@1@@Z": "?GetFarDistance@BSSceneGraph@@UEAAMXZ",
-"?BSSceneGraph_GetNearDistance@f4m_141cde7f0@@YAMXZ": "?GetNearDistance@BSSceneGraph@@UEAAMXZ",
 "?BSSceneGraph_dtor@f4m_141cde650@@YAXPEAUObject@1@@Z": "??1BSSceneGraph@@UEAA@XZ",
 "?BSSceneGraph_dtor@f4m_141cde9b0@@YAXPEAXH@Z": "??1BSSceneGraph@@UEAA@XZ",
 "?BSSceneGraph_ms_RTTI@f4m_142af5260@@3UTypeRegistration@1@A": "?ms_RTTI@BSSceneGraph@@2VNiRTTI@@B",
 "?BSSceneGraph_scalar_deleting_destructor@f4m_141cde9b0@@YAPEAXPEAXH@Z": "??_EBSSceneGraph@@UEAAPEAXI@Z",
-"?DAT_142d3ddc4@f4m_141cde7b0@@3MA": "__real@46a00000",
 "?DAT_142e322f8@f4m_141cde650@@3PAEA": "??_7BSSceneGraph@@6B@",
-"?DAT_14384e900@f4m_141cde7b0@@3MA": "?fNoLODFarDistanceMin@BSSceneGraph@@2V?$SettingT@VINISettingCollection@@@@A+0x8",
-"?DAT_14384e918@f4m_141cde7b0@@3MA": "?fNoLODFarDistanceMax@BSSceneGraph@@2V?$SettingT@VINISettingCollection@@@@A+0x8",
-"?DAT_14384e930@f4m_141cde7b0@@3MA": "?fNoLODFarDistancePct@BSSceneGraph@@2V?$SettingT@VINISettingCollection@@@@A+0x8",
-"?DAT_14384e948@f4m_141cde7f0@@3MA": "?fNearDistance@BSSceneGraph@@2V?$SettingT@VINISettingCollection@@@@A+0x8",
 "?DAT_1438cc980@f4m_141cde650@@3PAEA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
 "?DAT_1438cc980@f4m_141cde9b0@@3PAEA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
 "?DAT_1438cc980@f4m_141cdea10@@3UMemoryManager@1@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",

@@ -98,64 +98,6 @@ Object_141f84b50* hclConvexPlanesShape_ctor(Object_141f84b50* object, Source_141
 }
 }   // namespace f4m_141f84b50
 
-// @f4 0x141f84c50
-// hclConvexPlanesShape::~hclConvexPlanesShape   hclconvexplanesshape.cpp:87
-namespace f4m_141f84c60 {
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() throw() {}
-};
-
-class hkMemoryAllocator {
-public:
-    virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Free(void*, int) throw();
-};
-
-extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-
-struct Plane_141f84c60 { float v[4]; };
-
-struct PlaneArray_141f84c60
-{
-    ~PlaneArray_141f84c60() throw()
-    {
-        count = 0;
-        const uint32_t capacity = capacityAndFlags;
-        if ((int32_t)capacity >= 0)
-        {
-            hkMemoryAllocator& allocator = hkContainerHeapAllocator_s_alloc;
-            allocator.Free(planes, (capacity & 0x3fffffff) * sizeof(Plane_141f84c60));
-        }
-        planes = 0;
-        capacityAndFlags = 0x80000000;
-    }
-
-    Plane_141f84c60* planes;    // 0x18
-    int count;                  // 0x20
-    uint32_t capacityAndFlags;  // 0x24
-};
-
-// src: RTTI (class name)
-class hclConvexPlanesShape : public hkBaseObject
-{
-public:
-    virtual ~hclConvexPlanesShape() throw() {}
-
-    char pad08[0x10];
-    PlaneArray_141f84c60 planes;
-};
-
-void hclConvexPlanesShape_dtor(hclConvexPlanesShape* shape)
-{
-    shape->hclConvexPlanesShape::~hclConvexPlanesShape();
-}
-}   // namespace f4m_141f84c60
-
 // @f4 0x141f84f00
 // hclConvexPlanesShape::createTransformedShape   hclconvexplanesshape.cpp:164
 namespace f4m_141f84f10 {

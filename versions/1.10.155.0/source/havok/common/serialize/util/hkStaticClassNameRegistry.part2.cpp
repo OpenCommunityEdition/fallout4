@@ -5,46 +5,6 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x1417fb430
-// hkStaticClassNameRegistry::getClassByName   hkstaticclassnameregistry.cpp:45
-namespace f4m_1417fb440 {
-struct hkClass;
-
-class hkStaticClassNameRegistry
-{
-public:
-    virtual const hkClass* getClassByName(const char* className) const; // src: PC_PDB_2019 0x1417fb440
-
-private:
-    unsigned int m_refCount;
-    unsigned char pad[4];
-    const char* m_name;
-    const hkClass* const* m_classes;
-    int m_classVersion;
-    unsigned int m_ready;
-};
-
-extern "C" {
-void hkStaticClassNameRegistry_checkIfReady(void* thisPtr); // hkStaticClassNameRegistry::checkIfReady
-const char* hkClass_getName(const hkClass* cls); // hkClass::getName
-int hkString_strCmp(const char* lhs, const char* rhs); // hkString::strCmp
-}
-
-const hkClass* hkStaticClassNameRegistry::getClassByName(const char* className) const
-{
-    hkStaticClassNameRegistry_checkIfReady(const_cast<hkStaticClassNameRegistry*>(this));
-    int index = 0;
-    while (m_classes[index] != nullptr)
-    {
-        const char* name = hkClass_getName(m_classes[index]);
-        if (hkString_strCmp(className, name) == 0)
-            return m_classes[index];
-        ++index;
-    }
-    return nullptr;
-}
-}   // namespace f4m_1417fb440
-
 // @f4 0x1417fb4c0
 // hkStaticClassNameRegistry::getClasses   hkstaticclassnameregistry.cpp:30
 namespace f4m_1417fb4d0 {

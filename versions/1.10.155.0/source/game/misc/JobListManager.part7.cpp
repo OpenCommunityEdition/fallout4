@@ -1475,24 +1475,6 @@ void init_TypeName_11()
 }
 }   // namespace f4m_142a9b5d0
 
-// @f4 0x142a9b710
-// JobListManager::`dynamic initializer for 'pJobListA''   joblistmanager.cpp:525
-namespace f4m_142a9b720 {
-extern unsigned char JobListManager_pJobListA[];
-extern unsigned char DAT_145a6bd50[];
-void BSTArrayBase_ctor(void*);
-void BSTArrayHeapAllocator_ctor(void*);
-void atexit_f(void (*)());
-void JobListManager_destroy_pJobListA();
-
-void JobListManager_init_pJobListA()
-{
-    BSTArrayHeapAllocator_ctor(JobListManager_pJobListA);
-    BSTArrayBase_ctor(DAT_145a6bd50);
-    atexit_f(JobListManager_destroy_pJobListA);
-}
-}   // namespace f4m_142a9b720
-
 // @f4 0x142a9b740
 // JobListManager::`dynamic initializer for 'pPlayerClothJobList''   joblistmanager.cpp:523
 namespace f4m_142a9b750 {
@@ -1709,34 +1691,6 @@ void BSFixedString_dtor(void *object);
 
 void destroy_TypeName_11() { BSFixedString_dtor(&BGSTypedItem_TypeName_11); }
 }   // namespace f4m_142bd7840
-
-// @f4 0x142bd7880
-// JobListManager::`dynamic atexit destructor for 'pJobListA''
-namespace f4m_142bd7890 {
-// A global array: the heap block, then the count.  src: modding community (BSTArray layout)
-struct GlobalArray {
-    BSTArrayHeapAllocator heap;
-    BSTArrayBase base;
-};
-
-extern GlobalArray JobListManager_pJobListA;
-void BSTArray_DestructItems(GlobalArray* array, uint32_t first, uint32_t count);
-// The array halves' destructors.  src: BSTArray.h note
-void BSTArrayBase_dtor(BSTArrayBase* base);
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// Exit: destroys the elements, frees the block and tears the array down.
-void JobListManager_destroy_pJobListA()
-{
-    if (JobListManager_pJobListA.heap.data) {
-        BSTArray_DestructItems(&JobListManager_pJobListA, 0, JobListManager_pJobListA.base.size);
-        JobListManager_pJobListA.heap.Deallocate();
-        JobListManager_pJobListA.base.size = 0;
-    }
-    BSTArrayBase_dtor(&JobListManager_pJobListA.base);
-    BSTArrayHeapAllocator_dtor(&JobListManager_pJobListA.heap);
-}
-}   // namespace f4m_142bd7890
 
 // @f4 0x142bd78e0
 // JobListManager::`dynamic atexit destructor for 'pPlayerClothJobList''

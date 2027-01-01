@@ -832,40 +832,6 @@ void init_MaxKeyValue_6()
 }
 }   // namespace f4m_142a86cf0
 
-// @f4 0x142a86cf0
-// `dynamic initializer for 'HolotapeMenu::QuitMinigameMenuTitleKeySC''   holotapemenu.cpp:42
-namespace f4m_142a86d00 {
-struct BSFixedString;
-extern BSFixedString HolotapeMenu_QuitMinigameMenuTitleKeySC;
-void BSFixedStringCS_ctor(BSFixedString* string, const char* text);
-void destroy_QuitMinigameMenuTitleKeySC();
-int atexit_f(void (*function)());
-
-// Builds the global "$LeaveMinigame" string and schedules its release.  src: STRING "$LeaveMinigame"
-int init_QuitMinigameMenuTitleKeySC()
-{
-    BSFixedStringCS_ctor(&HolotapeMenu_QuitMinigameMenuTitleKeySC, "$LeaveMinigame");
-    return atexit_f(destroy_QuitMinigameMenuTitleKeySC);
-}
-}   // namespace f4m_142a86d00
-
-// @f4 0x142a86d20
-// `dynamic initializer for 'HolotapeMenu::strHolotapePath''   holotapemenu.cpp:41
-namespace f4m_142a86d30 {
-struct GlobalObject;
-extern GlobalObject HolotapeMenu_strHolotapePath;
-void BSFixedString_ctor_3(GlobalObject* object);
-void destroy_strHolotapePath();
-int atexit_f(void (*function)());
-
-// Constructs a global object and schedules its destruction.
-int init_strHolotapePath()
-{
-    BSFixedString_ctor_3(&HolotapeMenu_strHolotapePath);
-    return atexit_f(destroy_strHolotapePath);
-}
-}   // namespace f4m_142a86d30
-
 // @f4 0x142a86e10
 // `dynamic initializer for 'g_PipboyHolotapeMenuFactory''   holotapemenu.cpp:613
 namespace f4m_142a86e20 {
@@ -915,25 +881,3 @@ void destroy_MaxKeyValue_6()
 {
 }
 }   // namespace f4m_142bce5e0
-
-// @f4 0x142bce5e0
-// `dynamic atexit destructor for 'HolotapeMenu::QuitMinigameMenuTitleKeySC''
-namespace f4m_142bce5f0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char HolotapeMenu_QuitMinigameMenuTitleKeySC;
-void BSFixedStringCS_dtor(void *object);
-
-void destroy_QuitMinigameMenuTitleKeySC() { BSFixedStringCS_dtor(&HolotapeMenu_QuitMinigameMenuTitleKeySC); }
-}   // namespace f4m_142bce5f0
-
-// @f4 0x142bce5f0
-// `dynamic atexit destructor for 'HolotapeMenu::strHolotapePath''
-namespace f4m_142bce600 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char HolotapeMenu_strHolotapePath;
-void BSFixedString_dtor(void *object);
-
-void destroy_strHolotapePath() { BSFixedString_dtor(&HolotapeMenu_strHolotapePath); }
-}   // namespace f4m_142bce600

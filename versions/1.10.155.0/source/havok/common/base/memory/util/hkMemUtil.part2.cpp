@@ -74,16 +74,6 @@ void hkMemUtil::memCpyBackwards(void* dst, const void* src, int nbytes)
 }
 }   // namespace f4m_1417c6080
 
-// @f4 0x1417c61f0
-// hkMemUtil::memSet   hkmemutil.cpp:69
-namespace f4m_1417c6200 {
-void memset(void*, void*, uint64_t) throw();
-void hkMemUtil_memSet(void* apArg1, void* apArg2, uint32_t apArg3)
-{
-    memset(apArg1, apArg2, apArg3);
-}
-}   // namespace f4m_1417c6200
-
 // @f4 0x1417c6200
 // memCopyBackwards<8>   hkmemutil.cpp:49
 namespace f4m_1417c6210 {

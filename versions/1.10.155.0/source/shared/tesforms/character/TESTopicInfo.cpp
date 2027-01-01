@@ -1,4 +1,5 @@
 #include "bscore/bsassert.h"
+#include "bscore/bsreadwritelock.h"
 #include "bscore/bsstring.h"
 #include "bscore/bsstringutilities.h"
 #include "bscore/memorycontexttracker.h"
@@ -45,6 +46,12 @@ SettingT<GameSettingCollection> sDefaultPlayerAddressDisplayMale("sDefaultPlayer
 SettingT<GameSettingCollection> sDefaultPlayerAddressFileMale("sDefaultPlayerAddressFileMale", "Sir");
 SettingT<GameSettingCollection> sDefaultPlayerAddressDisplayFemale("sDefaultPlayerAddressDisplayFemale", "Madam");
 SettingT<GameSettingCollection> sDefaultPlayerAddressFileFemale("sDefaultPlayerAddressFileFemale", "Madam");
+
+namespace {
+
+BSReadWriteLock InfoMapLock;
+
+}  // namespace
 
 TOPIC_INFO_QUESTSTAGEDATA::TOPIC_INFO_QUESTSTAGEDATA()
     : usBeginStageID(TESQuestStage::usInvalidStageIndexC), usEndStageID(TESQuestStage::usInvalidStageIndexC) {
@@ -189,6 +196,8 @@ void TopicResultCallBack::operator()() {
 const BSFixedString &TopicResultCallBack::GetType() const {
     return sCallbackTypeC;
 }
+
+const BSFixedString TopicResultCallBack::sCallbackTypeC("TopicInfo");
 
 }  // namespace
 

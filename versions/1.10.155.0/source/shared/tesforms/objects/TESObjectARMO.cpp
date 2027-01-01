@@ -4,6 +4,7 @@
 #include "bscore/bsttuple.h"
 #include "bscore/memorymanager.h"
 #include "bssystem/bstsmartpointer.h"
+#include "shared/formcomponents/baseformcomponent.h"
 #include "shared/formcomponents/bgsblockbashdata.h"
 #include "shared/formcomponents/bgskeywordform.h"
 #include "shared/formcomponents/bgsmod_filter.h"
@@ -23,6 +24,7 @@
 
 namespace BGSTypedFormValuePair { void ModValues(BSTArray<BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal>> *&arpPairs, const BGSMod::Property::Mod &arMod, const TESBoundObject *apObj, BSTArray<BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal>> *apOrigPairs, unsigned char acRank); }
 namespace BGSTypedFormValuePair { void Clear(BSTArray<BSTTuple<TESForm *, SharedVal>, BSTArrayHeapAllocator> *&); }
+BaseFormComponent *GetComponentsARMO(TESForm *, unsigned int);
 
 namespace {
 
@@ -51,6 +53,8 @@ void ModActorValues(TESObjectARMO::InstanceData &arData, const BGSMod::Property:
         static_cast<const TESObjectARMO::InstanceData *>(const_cast<TESBoundObject *>(apObj)->GetBaseInstanceData())->pActorValuesA,
         acRank);
 }
+
+RegisterComponentAccessFunction ARMOregister(29, GetComponentsARMO);
 
 bool GetActorValues(const TESObjectARMO::InstanceData &arData, BGSMod::Filter::Value &arDest) {
     BSTArray<BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal>, BSTArrayHeapAllocator> *pActorValuesA = arData.pActorValuesA;

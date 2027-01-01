@@ -47,16 +47,3 @@ void* BSNavmeshObstacleData_scalar_deleting_destructor(void* apArg1, int apArg2)
     return apArg1;
 }
 }   // namespace f4m_1424fb460
-
-// @f4 0x142b3a600
-// `anonymous namespace'::`dynamic initializer for 'OBSTACLE_MIN_ANGLE_DELTA''   bsnavmeshobstacledata.cpp:29
-namespace f4m_142b3a610 {
-extern float DEG_1_f;
-extern float DAT_142c4b1b8;
-extern float OBSTACLE_MIN_ANGLE_DELTA_f;
-
-void init_OBSTACLE_MIN_ANGLE_DELTA()
-{
-	OBSTACLE_MIN_ANGLE_DELTA_f = DAT_142c4b1b8 * DEG_1_f;
-}
-}   // namespace f4m_142b3a610

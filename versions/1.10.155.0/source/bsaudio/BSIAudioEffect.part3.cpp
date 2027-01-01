@@ -1445,24 +1445,6 @@ void BSAudioEffects_init_BSStateVariableFilterParamsEffectIDData()
 }
 }   // namespace f4m_142aeb640
 
-// @f4 0x142aeb6e0
-// `anonymous namespace'::`dynamic initializer for 'EffectIDA''   bsiaudioeffect.cpp:21
-namespace f4m_142aeb6f0 {
-extern unsigned char DAT_145b0d590[];
-extern unsigned char DAT_145b0d5a0[];
-void BSTArrayBase_ctor(void*);
-void BSTArrayHeapAllocator_ctor(void*);
-void atexit_f(void (*)());
-void destroy_EffectIDA();
-
-void init_EffectIDA()
-{
-    BSTArrayHeapAllocator_ctor(DAT_145b0d590);
-    BSTArrayBase_ctor(DAT_145b0d5a0);
-    atexit_f(destroy_EffectIDA);
-}
-}   // namespace f4m_142aeb6f0
-
 // @f4 0x142aeb710
 // BSAudioEffects::`dynamic initializer for 'sBSDelayEffectParamsCreator''   bsiaudioeffect.cpp:256
 namespace f4m_142aeb720 {
@@ -1576,24 +1558,6 @@ void InitializeDelayEffectFactory()
     return atexit_f(BSAudioEffects_destroy_sBSDelayEffectParamsCreator);
 }
 }   // namespace f4m_142aeb720
-
-// @f4 0x142aeb820
-// BSAudioEffects::`dynamic initializer for 'sBSDelayEffectParamsNameC''   bsiaudioeffect.cpp:256
-namespace f4m_142aeb830 {
-class BSFixedString;
-
-extern BSFixedString BSAudioEffects_sBSDelayEffectParamsNameC;
-extern BSFixedString* BSFixedString_ctor(BSFixedString* string, const char* text);
-extern int atexit_f(void (*callback)());
-extern void BSAudioEffects_destroy_sBSDelayEffectParamsNameC();
-
-// src: The initializer's string literal supplies the name.
-void InitializeBSDelayEffectFixedString()
-{
-    BSFixedString_ctor(&BSAudioEffects_sBSDelayEffectParamsNameC, "BSDelayEffect");
-    atexit_f(BSAudioEffects_destroy_sBSDelayEffectParamsNameC);
-}
-}   // namespace f4m_142aeb830
 
 // @f4 0x142aeb850
 // BSAudioEffects::`dynamic initializer for 'sBSOverdriveParamsCreator''   bsiaudioeffect.cpp:69
@@ -1709,24 +1673,6 @@ void InitializeOverdriveEffectFactory()
 }
 }   // namespace f4m_142aeb860
 
-// @f4 0x142aeb960
-// BSAudioEffects::`dynamic initializer for 'sBSOverdriveParamsNameC''   bsiaudioeffect.cpp:69
-namespace f4m_142aeb970 {
-class BSFixedString;
-
-extern BSFixedString BSAudioEffects_sBSOverdriveParamsNameC;
-extern BSFixedString* BSFixedString_ctor(BSFixedString* string, const char* text);
-extern int atexit_f(void (*callback)());
-extern void BSAudioEffects_destroy_sBSOverdriveParamsNameC();
-
-// src: The initializer's string literal supplies the name.
-void InitializeBSOverdriveFixedString()
-{
-    BSFixedString_ctor(&BSAudioEffects_sBSOverdriveParamsNameC, "BSOverdrive");
-    atexit_f(BSAudioEffects_destroy_sBSOverdriveParamsNameC);
-}
-}   // namespace f4m_142aeb970
-
 // @f4 0x142aeb990
 // BSAudioEffects::`dynamic initializer for 'sBSStateVariableFilterParamsCreator''   bsiaudioeffect.cpp:154
 namespace f4m_142aeb9a0 {
@@ -1841,52 +1787,6 @@ void InitializeStateVariableFilterEffectFactory()
 }
 }   // namespace f4m_142aeb9a0
 
-// @f4 0x142aebaa0
-// BSAudioEffects::`dynamic initializer for 'sBSStateVariableFilterParamsNameC''   bsiaudioeffect.cpp:154
-namespace f4m_142aebab0 {
-class BSFixedString;
-
-extern BSFixedString BSAudioEffects_sBSStateVariableFilterParamsNameC;
-extern BSFixedString* BSFixedString_ctor(BSFixedString* string, const char* text);
-extern int atexit_f(void (*callback)());
-extern void BSAudioEffects_destroy_sBSStateVariableFilterParamsNameC();
-
-// src: The initializer's string literal supplies the name.
-void InitializeBSStateVariableFilterFixedString()
-{
-    BSFixedString_ctor(&BSAudioEffects_sBSStateVariableFilterParamsNameC, "BSStateVariableFilter");
-    atexit_f(BSAudioEffects_destroy_sBSStateVariableFilterParamsNameC);
-}
-}   // namespace f4m_142aebab0
-
-// @f4 0x142bfccf0
-// `anonymous namespace'::`dynamic atexit destructor for 'EffectIDA''
-namespace f4m_142bfcd00 {
-// A global array: the heap block, then the count.  src: modding community (BSTArray layout)
-struct GlobalArray {
-    BSTArrayHeapAllocator heap;
-    BSTArrayBase base;
-};
-
-extern GlobalArray DAT_145b0d590;
-void BSTArray_DestructItems(GlobalArray* array, uint32_t first, uint32_t count);
-// The array halves' destructors.  src: BSTArray.h note
-void BSTArrayBase_dtor(BSTArrayBase* base);
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// Exit: destroys the elements, frees the block and tears the array down.
-void destroy_EffectIDA()
-{
-    if (DAT_145b0d590.heap.data) {
-        BSTArray_DestructItems(&DAT_145b0d590, 0, DAT_145b0d590.base.size);
-        DAT_145b0d590.heap.Deallocate();
-        DAT_145b0d590.base.size = 0;
-    }
-    BSTArrayBase_dtor(&DAT_145b0d590.base);
-    BSTArrayHeapAllocator_dtor(&DAT_145b0d590.heap);
-}
-}   // namespace f4m_142bfcd00
-
 // @f4 0x142bfcd50
 // BSAudioEffects::`dynamic atexit destructor for 'sBSDelayEffectParamsCreator''
 namespace f4m_142bfcd60 {
@@ -1900,17 +1800,6 @@ void BSAudioEffects_destroy_sBSDelayEffectParamsCreator_2()
     BSAudioEffects_sBSDelayEffectParamsCreator = &DAT_142e094d0;
 }
 }   // namespace f4m_142bfcd60
-
-// @f4 0x142bfcd60
-// BSAudioEffects::`dynamic atexit destructor for 'sBSDelayEffectParamsNameC''
-namespace f4m_142bfcd70 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char BSAudioEffects_sBSDelayEffectParamsNameC;
-void BSFixedString_dtor(void *object);
-
-void BSAudioEffects_destroy_sBSDelayEffectParamsNameC() { BSFixedString_dtor(&BSAudioEffects_sBSDelayEffectParamsNameC); }
-}   // namespace f4m_142bfcd70
 
 // @f4 0x142bfcd70
 // BSAudioEffects::`dynamic atexit destructor for 'sBSOverdriveParamsCreator''
@@ -1926,17 +1815,6 @@ void BSAudioEffects_destroy_sBSOverdriveParamsCreator_2()
 }
 }   // namespace f4m_142bfcd80
 
-// @f4 0x142bfcd80
-// BSAudioEffects::`dynamic atexit destructor for 'sBSOverdriveParamsNameC''
-namespace f4m_142bfcd90 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char BSAudioEffects_sBSOverdriveParamsNameC;
-void BSFixedString_dtor(void *object);
-
-void BSAudioEffects_destroy_sBSOverdriveParamsNameC() { BSFixedString_dtor(&BSAudioEffects_sBSOverdriveParamsNameC); }
-}   // namespace f4m_142bfcd90
-
 // @f4 0x142bfcd90
 // BSAudioEffects::`dynamic atexit destructor for 'sBSStateVariableFilterParamsCreator''
 namespace f4m_142bfcda0 {
@@ -1950,14 +1828,3 @@ void BSAudioEffects_destroy_sBSStateVariableFilterParamsCreator_2()
     BSAudioEffects_sBSStateVariableFilterParamsCreator = &DAT_142e094d0;
 }
 }   // namespace f4m_142bfcda0
-
-// @f4 0x142bfcda0
-// BSAudioEffects::`dynamic atexit destructor for 'sBSStateVariableFilterParamsNameC''
-namespace f4m_142bfcdb0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char BSAudioEffects_sBSStateVariableFilterParamsNameC;
-void BSFixedString_dtor(void *object);
-
-void BSAudioEffects_destroy_sBSStateVariableFilterParamsNameC() { BSFixedString_dtor(&BSAudioEffects_sBSStateVariableFilterParamsNameC); }
-}   // namespace f4m_142bfcdb0

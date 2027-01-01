@@ -311,17 +311,6 @@ void* init_MaxKeyValue_5(void) {
 }
 }   // namespace f4m_142a6e520
 
-// @f4 0x142a6e520
-// `anonymous namespace'::`dynamic initializer for 'AttractMapLock''   attractionobjectlos.cpp:65
-namespace f4m_142a6e530 {
-extern uint32_t DAT_145a590e4;
-
-void init_AttractMapLock()
-{
-    DAT_145a590e4 = 0;
-}
-}   // namespace f4m_142a6e530
-
 // @f4 0x142bc3720
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSRes
 namespace f4m_142bc3730 {

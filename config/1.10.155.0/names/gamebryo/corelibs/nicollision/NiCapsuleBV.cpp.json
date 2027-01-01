@@ -1,17 +1,13 @@
 {
 "2": {
-"??0NiCapsuleBV@f4m_141becc40@@QEAA@MMVNiPoint3@1@0@Z": "??0NiCapsuleBV@@QEAA@MMVNiPoint3@@0@Z",
 "??0NiCapsuleSphereIntersector@f4m_141bed5f0@@QEAA@AEBVNiCapsuleBV@1@AEBVNiSphereBV@1@MMMH@Z": "??0NiCapsuleSphereIntersector@@QEAA@AEBVNiCapsuleBV@@AEBVNiSphereBV@@MMMH@Z",
 "??1NiIntersector@f4m_141bed5f0@@UEAA@XZ": "??1NiIntersector@@UEAA@XZ",
-"??_7NiCapsuleBV@f4m_141becc40@@6B@": "??_7NiCapsuleBV@@6B@",
-"?CalculateCapsule@NiCapsuleBV@f4m_141becc40@@IEAAXXZ": "?CalculateCapsule@NiCapsuleBV@@IEAAXXZ",
 "?CapsuleSphereFindIntersect@NiCapsuleBV@f4m_141bed5f0@@SA_NMAEBVNiBoundingVolume@2@AEBVNiPoint3@2@01AEAMAEAV42@_N33@Z": "?CapsuleSphereFindIntersect@NiCapsuleBV@@SA_NMAEBVNiBoundingVolume@@AEBVNiPoint3@@01AEAMAEAV3@_N33@Z",
 "?Find@NiIntersector@f4m_141bed5f0@@UEAAXAEBVNiPoint3@2@0@Z": "?Find@NiIntersector@@UEAAXAEBVNiPoint3@@0@Z",
 "?GetContactTime@NiIntersector@f4m_141bed5f0@@QEBAMXZ": "?GetContactTime@NiIntersector@@QEBAMXZ",
 "?GetIntersectionType@NiIntersector@f4m_141bed5f0@@QEBA?AW4IntersectionType@12@XZ": "?GetIntersectionType@NiIntersector@@QEBA?AW4IntersectionType@1@XZ",
 "?NiIntersector_GetContactNormal@NiIntersector@f4m_141bed5f0@@QEBAAEBVNiPoint3@2@XZ": "?GetContactNormal@NiIntersector@@QEBAAEBVNiPoint3@@XZ",
-"?NiIntersector_GetContactPoint@NiIntersector@f4m_141bed5f0@@QEBAAEBVNiPoint3@2@XZ": "?GetContactPoint@NiIntersector@@QEBAAEBVNiPoint3@@XZ",
-"?NiPoint3_ZERO@f4m_141becc40@@3VNiPoint3@1@A": "?ZERO@NiPoint3@@2V1@B"
+"?NiIntersector_GetContactPoint@NiIntersector@f4m_141bed5f0@@QEBAAEBVNiPoint3@2@XZ": "?GetContactPoint@NiIntersector@@QEBAAEBVNiPoint3@@XZ"
 },
 "3": {
 "?CapsuleCapsuleTestIntersect@NiCapsuleBV@f4m_141bed080@@SA_NMAEBVNiBoundingVolume@2@AEBVNiPoint3@2@01@Z": "?CapsuleCapsuleTestIntersect@NiCapsuleBV@@SA_NMAEBVNiBoundingVolume@@AEBVNiPoint3@@01@Z",
@@ -50,12 +46,8 @@
 "?DAT_1438cce00@f4m_141beca40@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
 "?MemoryManager_Allocate@f4m_141beca40@@YAPEAXPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
 "?MemoryManager_UpdateInitState@f4m_141beca40@@YAXPEAXPEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?NiCapsuleBV_CalculateCapsule@f4m_141bece80@@YAXXZ": "?CalculateCapsule@NiCapsuleBV@@IEAAXXZ",
-"?NiCapsuleBV_Copy@f4m_141bece80@@YAXPEAUObject@1@PEAUArg1@1@@Z": "?Copy@NiCapsuleBV@@UEAAXAEBVNiBoundingVolume@@@Z",
 "?NiCapsuleBV_CreateFromStream@f4m_141beca40@@YAPEAVPointPairObject@1@PEAX@Z": "?CreateFromStream@NiCapsuleBV@@SAPEAVNiBoundingVolume@@AEAVNiStream@@@Z",
 "?NiCapsuleBV_ctor@f4m_141beca40@@YAPEAVPointPairObject@1@PEAXMMAEBUNiPoint3@1@1@Z": "??0NiCapsuleBV@@QEAA@MMVNiPoint3@@0@Z",
-"?NiCapsuleBV_op_equals@NiCapsuleBV@f4m_141becf20@@QEBA_NAEBVNiBoundingVolume@2@@Z": "??8NiCapsuleBV@@UEBA_NAEBVNiBoundingVolume@@@Z",
-"?NiCapsule_op_equals@CapsuleBV@f4m_141becf20@@QEBA_NAEBV12@@Z": "??8NiCapsule@@QEBA_NAEBV0@@Z",
 "?NiPoint3_UNIT_X@f4m_141beca40@@3UNiPoint3@1@A": "?UNIT_X@NiPoint3@@2V1@B",
 "?NiPoint3_ZERO@f4m_141beca40@@3UNiPoint3@1@A": "?ZERO@NiPoint3@@2V1@B",
 "NiBoundingVolume_SaveBinary": "?SaveBinary@NiBoundingVolume@@UEAAXAEAVNiStream@@@Z",

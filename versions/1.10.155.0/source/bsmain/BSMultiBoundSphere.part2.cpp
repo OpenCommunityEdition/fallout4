@@ -49,40 +49,6 @@ bool IsEqual(BSMultiBoundSphere* sphere, BSMultiBoundSphere* other)
 }
 }   // namespace f4m_141cc7430
 
-// @f4 0x141cc7570
-// BSMultiBoundSphere::CheckBound   bsmultiboundsphere.cpp:185
-namespace f4m_141cc7580 {
-struct Sphere_141cc7580
-{
-    float x;      // 0x00
-    float y;      // 0x04
-    float z;      // 0x08
-    float radius; // 0x0C
-};
-
-struct Bound_141cc7580
-{
-    uint32_t BSMultiBoundSphere_CheckBound(const Sphere_141cc7580& sphere) const;
-
-    uint8_t          unk00[0x18];
-    Sphere_141cc7580 sphere; // 0x18
-};
-
-// Classifies the sphere against this bound: 0 outside, 1 intersecting, 2 inside.
-uint32_t Bound_141cc7580::BSMultiBoundSphere_CheckBound(const Sphere_141cc7580& other) const
-{
-    float dx = sphere.x - other.x;
-    float dy = sphere.y - other.y;
-    float dz = sphere.z - other.z;
-    float distance = sqrtf(dx * dx + dy * dy + dz * dz);
-    if (distance - (sphere.radius - other.radius) <= 0.0f)
-    {
-        return 2;
-    }
-    return distance - (other.radius + sphere.radius) <= 0.0f ? 1 : 0;
-}
-}   // namespace f4m_141cc7580
-
 // @f4 0x141cc75f0
 // BSMultiBoundSphere::CheckBound   bsmultiboundsphere.cpp:209
 namespace f4m_141cc7600 {
@@ -234,33 +200,3 @@ bool CompletelyWithinFrustum(BSMultiBoundSphere* sphere, const NiFrustumPlanes& 
     return true;
 }
 }   // namespace f4m_141cc7840
-
-// @f4 0x141cc7900
-// BSMultiBoundSphere::GetPointWithin   bsmultiboundsphere.cpp:379
-namespace f4m_141cc7910 {
-struct Point {
-    float x;
-    float y;
-    float z;
-};
-
-struct Sphere {
-    uint8_t pad0[0x18];
-    float center_x;
-    float center_y;
-    float center_z;
-    float radius;
-};
-
-bool BSMultiBoundSphere_GetPointWithin(Sphere* sphere, Point* point)
-{
-    float dx = point->x - sphere->center_x;
-    float dy = point->y - sphere->center_y;
-    float dz = point->z - sphere->center_z;
-
-    float distance_squared = dx * dx + dy * dy + dz * dz;
-    float distance = sqrtf(distance_squared);
-
-    return distance < sphere->radius;
-}
-}   // namespace f4m_141cc7910

@@ -6,8 +6,13 @@
 #include "game/magic/accumulatingvaluemodifiereffect.h"
 #include "game/magic/accumulatingvaluemodifiereffect.local.h"
 #include "game/magic/activeeffect.h"
+#include "game/magic/magictarget.h"
 #include "game/magic/valuemodifiereffect.h"
 #include "game/savegame/buffers/bgsloadformbuffer.h"
+#include "game/savegame/buffers/bgssaveformbuffer.h"
+#include "game/savegame/buffers/bgssavegamebuffer.h"
+#include "game/savegame/buffers/bgssaveloadbuffer.h"
+#include "shared/magic/effectarchetype.h"
 #include "shared/magic/effectitem.h"
 #include "shared/magic/magicitem.h"
 #include "shared/misc/xgamesetting.h"
@@ -17,9 +22,23 @@
 extern __declspec(thread) MEM_CONTEXT etMemContextS;
 extern SettingT<GameSettingCollection> fMagicAccumulatingModifierEffectHoldDuration;
 
+namespace {
+
+ActiveEffectFactory::AutoAERegistrar accumulatorRegistrar(EffectArchetypes::ACCUMULATING_MAGNITUDE,
+    AccumulatingValueModifierEffect::Instantiate, 0, ValueModifierEffect::CheckTarget);
+
+}  // namespace
+
 ActiveEffect *AccumulatingValueModifierEffect::Instantiate(Actor *apCaster, MagicItem *apSpell, EffectItem *apEffect) {
     AutoMemContext memContext(MC_GAME_EFFECTS, true, BS_FILE, 64);
     return new AccumulatingValueModifierEffect(apCaster, apSpell, apEffect);
+}
+
+void AccumulatingValueModifierEffect::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) const {
+    const_cast<AccumulatingValueModifierEffect *>(this)->ActiveEffect::SaveGame(apSaveGameBuffer);
+    apSaveGameBuffer->SaveData(&fAccumulatedMagnitude, 4, 0);
+    apSaveGameBuffer->SaveData(&fMaximumMagnitude, 4, 0);
+    apSaveGameBuffer->SaveData(&fHoldTimer, 4, 0);
 }
 
 void AccumulatingValueModifierEffect::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {

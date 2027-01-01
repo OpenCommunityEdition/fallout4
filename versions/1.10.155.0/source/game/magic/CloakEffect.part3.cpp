@@ -11,42 +11,6 @@
 #include "TESObjectREFR.h"
 #include "NiRefObject.h"
 
-// @f4 0x140c57230
-// CloakEffect::Update   cloakeffect.cpp:69
-namespace f4m_140c57240 {
-// Updates the cloak: once the tick count reaches the next check time at +0x98, it looks for targets.
-// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
-
-
-// Private stand-ins until include/ has the types.
-
-// src: RTTI (ActiveEffect; BSIntrusiveRefCounted at +8)
-class ActiveEffect
-{
-public:
-    virtual ~ActiveEffect();
-
-    unsigned char unknown008[0x8];
-};
-
-// src: RTTI (CloakEffect); the check time is named in our own words
-class CloakEffect : public ActiveEffect
-{
-public:
-    void CloakEffect_Update(float elapsed);   // the cloak's Update
-    void CloakEffect_FindTargets(float elapsed);   // looks for targets
-
-    unsigned char unknown010[0x88];
-    ULONGLONG nextCheckTick;   // 098
-};
-
-void CloakEffect::CloakEffect_Update(float elapsed)
-{
-    if (GetTickCount64() >= nextCheckTick)
-        CloakEffect_FindTargets(elapsed);
-}
-}   // namespace f4m_140c57240
-
 // @f4 0x140c57780
 // <lambda_adf91ab5738386da839d4593378ff81d>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_140c57790 {
@@ -88,17 +52,3 @@ bool lambda_27489beb_op_call(void* context, ManagedObject* const& object)
     return true;
 }
 }   // namespace f4m_140c57940
-
-// @f4 0x142a94990
-// `anonymous namespace'::`dynamic initializer for 'cloakRegistrar''   cloakeffect.cpp:36
-namespace f4m_142a949a0 {
-extern unsigned char DAT_145a69fc0[];
-
-void CloakEffect_Instantiate();
-void ActiveEffectFactory_AutoAERegistrar_ctor(void*, uint32_t, void (*)(), int, int64_t);
-
-void init_cloakRegistrar()
-{
-    ActiveEffectFactory_AutoAERegistrar_ctor(DAT_145a69fc0, 35, CloakEffect_Instantiate, 0, 0);
-}
-}   // namespace f4m_142a949a0

@@ -23,8 +23,10 @@ class __declspec(dllexport) hkSimdFloat32;
 #include "havok/common/base/types/geometry/aabb/hkaabb.h"
 #include "havok/common/base/types/geometry/hkgeometry.h"
 #include "havok/common/base/types/hktrait.h"
+#include "havok/geometry/internal/algorithms/distance/hkcddistanceaabbaabb.h"
 #include "havok/geometry/internal/algorithms/intersect/hkcdintersectrayaabb.inl"
 #include "havok/geometry/internal/types/hkcdray.h"
+#include "havok/physics/physics/collide/query/dispatcher/hknpcollisionquerydispatcher.h"
 #include "havok/physics/physics/collide/query/hknpcollisionresult.h"
 #include "havok/physics/physics/collide/shape/composite/heightfield/hknpheightfieldshapeutils.h"
 #include "havok/physics/physics/collide/shape/composite/heightfield/hknpminmaxquadtree.h"
@@ -36,7 +38,6 @@ class __declspec(dllexport) hkSimdFloat32;
 #include "havok/source/geometry/internal/types/hkcdray.h"
 #include "havok/source/physics/physics/collide/shape/composite/heightfield/hknpminmaxquadtree.h"
 #include "havok/source/physics/physics/collide/shape/hknpshapecollector.h"
-#include "havok/physics/physics/collide/query/dispatcher/hknpcollisionquerydispatcher.h"
 
 template <class Function, Function pFunction>
 struct Emit {

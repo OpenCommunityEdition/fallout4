@@ -7,69 +7,6 @@
 #include "BSTArray.h"
 #include <emmintrin.h>
 
-// @f4 0x141b6ccb0
-// BSWin32TaskletGroupData::BSWin32TaskletGroupData   bswin32taskletgroupdata.cpp:30
-namespace f4m_141b6ccc0 {
-// BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_ctor(void* array);
-// BSTArrayHeapAllocator::BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_ctor(void* allocator);
-
-// An array on the heap.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-struct BSTArray {
-    BSTArray() { BSTArrayHeapAllocator_ctor(&allocator); BSTArrayBase_ctor(&base); }
-
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-extern "C" __declspec(dllimport) void* __stdcall CreateSemaphoreA(void* attributes, long initialCount, long maximumCount,
-    const char* name);
-
-// The Windows critical section, as the Windows SDK defines it.  src: public documentation
-struct _RTL_CRITICAL_SECTION {
-    void* DebugInfo;
-    long LockCount;
-    long RecursionCount;
-    void* OwningThread;
-    void* LockSemaphore;
-    uint64_t SpinCount;
-};
-typedef _RTL_CRITICAL_SECTION CRITICAL_SECTION;
-
-extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(CRITICAL_SECTION* section);
-
-// A critical section owned by an object.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-struct BSCriticalSection {
-    BSCriticalSection() { InitializeCriticalSection(&section); }
-
-    CRITICAL_SECTION section;
-};
-
-// The tasklets of one group, and their semaphore.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-class BSWin32TaskletGroupData {
-public:
-    BSWin32TaskletGroupData();
-
-    virtual ~BSWin32TaskletGroupData();
-    bool enabled;
-    void* semaphore;
-    BSCriticalSection section;
-    bool running;
-    bool paused;
-    bool done;
-    uint8_t unknown43;
-    uint32_t count;
-    uint32_t started;
-    uint32_t finished;
-};
-
-// src: modding community (Buffout 4 PDB)
-BSWin32TaskletGroupData::BSWin32TaskletGroupData() : enabled(true), semaphore(CreateSemaphoreA(0, 0, 1, 0)), running(false), paused(false), done(false), count(0), started(0), finished(0)
-{
-}
-}   // namespace f4m_141b6ccc0
-
 // @f4 0x141b6cd10
 // BSWin32TaskletGroupData::~BSWin32TaskletGroupData   bswin32taskletgroupdata.cpp:37
 namespace f4m_141b6cd20 {

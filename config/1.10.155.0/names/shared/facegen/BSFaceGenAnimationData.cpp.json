@@ -32,9 +32,6 @@
 "?Tag_2_destroy_tag@@YAXXZ": "`BSFaceGenAnimationData::Tag'::`2'::`dynamic atexit destructor for 'tag''",
 "?tag_f@@3VBSFixedString@@A": "tag"
 },
-"9": {
-"?FaceEmotionalIdles_InstanceData_op_assign@@YAPEAUInstanceData@FaceEmotionalIdles@@PEAU12@PEBU12@@Z": "??4InstanceData@FaceEmotionalIdles@@QEAAAEAU01@AEAU01@@Z"
-},
 "10": {
 "?DAT_1437333e0@@3MB": "?fFGBlinkClosedValue@?A0x921d2c37@@3V?$SettingT@VGameSettingCollection@@@@A+0x8",
 "?DAT_1437333f8@@3IB": "?uFGBlinkLeftEyeMorphIndex@?A0x921d2c37@@3V?$SettingT@VGameSettingCollection@@@@A+0x8",

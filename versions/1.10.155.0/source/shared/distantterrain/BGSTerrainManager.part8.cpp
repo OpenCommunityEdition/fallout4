@@ -1556,26 +1556,6 @@ void* init_spLODLandRoot(void) {
 }
 }   // namespace f4m_142a67460
 
-// @f4 0x142a67460
-// `dynamic initializer for 'BGSTerrainManager::spLODLandRootPerLevel''   bgsterrainmanager.cpp:67
-namespace f4m_142a67470 {
-extern void* BGSTerrainManager_spLODLandRootPerLevel;
-extern void* DAT_145a544e8;
-extern void* DAT_145a544f0;
-extern void* DAT_145a544f8;
-void atexit_f(void (*)());
-void destroy_spLODLandRootPerLevel();
-
-void init_spLODLandRootPerLevel()
-{
-    BGSTerrainManager_spLODLandRootPerLevel = 0;
-    DAT_145a544e8 = 0;
-    DAT_145a544f0 = 0;
-    DAT_145a544f8 = 0;
-    atexit_f(destroy_spLODLandRootPerLevel);
-}
-}   // namespace f4m_142a67470
-
 // @f4 0x142a67490
 // `dynamic initializer for 'BGSTerrainManager::spLODObjectRoot''   bgsterrainmanager.cpp:65
 namespace f4m_142a674a0 {
@@ -1586,26 +1566,6 @@ void* init_spLODObjectRoot(void) {
     return atexit_f(&destroy_spLODObjectRoot);
 }
 }   // namespace f4m_142a674a0
-
-// @f4 0x142a674a0
-// `dynamic initializer for 'BGSTerrainManager::spLODObjectRootPerLevel''   bgsterrainmanager.cpp:68
-namespace f4m_142a674b0 {
-extern void* BGSTerrainManager_spLODObjectRootPerLevel;
-extern void* DAT_145a54508;
-extern void* DAT_145a54510;
-extern void* DAT_145a54518;
-void atexit_f(void (*)());
-void destroy_spLODObjectRootPerLevel();
-
-void init_spLODObjectRootPerLevel()
-{
-    BGSTerrainManager_spLODObjectRootPerLevel = 0;
-    DAT_145a54508 = 0;
-    DAT_145a54510 = 0;
-    DAT_145a54518 = 0;
-    atexit_f(destroy_spLODObjectRootPerLevel);
-}
-}   // namespace f4m_142a674b0
 
 // @f4 0x142a674d0
 // `dynamic initializer for 'BGSTerrainManager::spLODRoot''   bgsterrainmanager.cpp:63
@@ -1639,17 +1599,6 @@ void* init_spWaterNode(void) {
     return atexit_f(&destroy_spWaterNode);
 }
 }   // namespace f4m_142a67500
-
-// @f4 0x142a67670
-// `dynamic initializer for 'cameraTerrainLock''   bgsterrainmanager.cpp:302
-namespace f4m_142a67680 {
-extern uint32_t DAT_145a54524;
-
-void init_cameraTerrainLock()
-{
-    DAT_145a54524 = 0;
-}
-}   // namespace f4m_142a67680
 
 // @f4 0x142bbeb60
 // `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''
@@ -1710,55 +1659,6 @@ void destroy_spLODLandRoot_2()
 }
 }   // namespace f4m_142bbec50
 
-// @f4 0x142bbec60
-// `dynamic atexit destructor for 'BGSTerrainManager::spLODLandRootPerLevel''
-namespace f4m_142bbec70 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
-
-template <class T>
-class NiPointer
-{
-public:
-	void Release()
-	{
-		if (m_object) {
-			m_object->DecRefCount();
-		}
-	}
-
-	T* m_object;
-};
-
-// A static array of 4 reference-counted pointers; destroy_spLODLandRootPerLevel is its atexit destructor.
-extern NiPointer<NiRefObject> BGSTerrainManager_spLODLandRootPerLevel[4];
-
-void destroy_spLODLandRootPerLevel()
-{
-	NiPointer<NiRefObject>* element = BGSTerrainManager_spLODLandRootPerLevel + 4;
-	for (int count = 3; count >= 0; --count) {
-		--element;
-		element->Release();
-	}
-}
-}   // namespace f4m_142bbec70
-
 // @f4 0x142bbecb0
 // `dynamic atexit destructor for 'BGSTerrainManager::spLODObjectRoot''
 namespace f4m_142bbecc0 {
@@ -1777,55 +1677,6 @@ void destroy_spLODObjectRoot_2()
         object->DeleteThis();
 }
 }   // namespace f4m_142bbecc0
-
-// @f4 0x142bbecd0
-// `dynamic atexit destructor for 'BGSTerrainManager::spLODObjectRootPerLevel''
-namespace f4m_142bbece0 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
-
-template <class T>
-class NiPointer
-{
-public:
-	void Release()
-	{
-		if (m_object) {
-			m_object->DecRefCount();
-		}
-	}
-
-	T* m_object;
-};
-
-// A static array of 4 reference-counted pointers; destroy_spLODObjectRootPerLevel is its atexit destructor.
-extern NiPointer<NiRefObject> BGSTerrainManager_spLODObjectRootPerLevel[4];
-
-void destroy_spLODObjectRootPerLevel()
-{
-	NiPointer<NiRefObject>* element = BGSTerrainManager_spLODObjectRootPerLevel + 4;
-	for (int count = 3; count >= 0; --count) {
-		--element;
-		element->Release();
-	}
-}
-}   // namespace f4m_142bbece0
 
 // @f4 0x142bbed20
 // `dynamic atexit destructor for 'BGSTerrainManager::spLODRoot''

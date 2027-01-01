@@ -1,17 +1,4 @@
 {
-"2": {
-"?AddUninitialized@BSTArrayBase@@QEAAIAEAUIAllocatorFunctor@1@II@Z": "?AddUninitialized@BSTArrayBase@@QEAAIAEBUIAllocatorFunctor@1@II@Z",
-"?CopyEventData@?$BSTValueEventSink@VViewCasterUpdateEvent@f4m_140aa17c0@@@f4m_140aa17c0@@QEAA?AVBSTEventValueData@12@W4CopyEventDataAction@2@@Z": "?CopyEventData@?$BSTValueEventSink@VViewCasterUpdateEvent@@@@QEAA?AVBSTEventValueData@1@W4CopyEventDataAction@@@Z",
-"?Deallocate@MemoryManager@@QEAAXPEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
-"?etMemContextS@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A",
-"BSFixedStringCS_dtor": "??1BSFixedStringCS@@QEAA@XZ",
-"BSFixedString_dtor": "??1BSFixedString@@QEAA@XZ",
-"BSTArray_dtor": "??1?$BSTArray@VInventoryItemDisplayData@@V?$BSTSmallArrayHeapAllocator@$0HI@@@@@QEAA@XZ",
-"DAT_1438cc980": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"DAT_1438cce00": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"DAT_1458d0ac8": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VUIMessageQueue@@U?$BSTSingletonSDMOpStaticBuffer@VUIMessageQueue@@@@@@@@CAAEAPEAVUIMessageQueue@@XZ@4PEAV3@EA",
-"__ImageBase": "_sub_140000000"
-},
 "18": {
 "??$CopyTo@GV?$BSTSmallArrayHeapAllocator@$07@@@?$BSTArray@GV?$BSTSmallArrayHeapAllocator@$07@@@f4m_140a97480@@QEBA_NAEAV01@@Z": "??$CopyTo@GV?$BSTSmallArrayHeapAllocator@$07@@@?$BSTArray@GV?$BSTSmallArrayHeapAllocator@$07@@@@QEBA_NAEAV0@@Z",
 "??$CopyTo@VInventoryItemDisplayData@f4m_140a97600@@V?$BSTSmallArrayHeapAllocator@$0HI@@2@@?$BSTArray@VInventoryItemDisplayData@f4m_140a97600@@V?$BSTSmallArrayHeapAllocator@$0HI@@2@@f4m_140a97600@@QEBA_NAEAV01@@Z": "??$CopyTo@VInventoryItemDisplayData@@V?$BSTSmallArrayHeapAllocator@$0HI@@@@?$BSTArray@VInventoryItemDisplayData@@V?$BSTSmallArrayHeapAllocator@$0HI@@@@@QEBA_NAEAV0@@Z",

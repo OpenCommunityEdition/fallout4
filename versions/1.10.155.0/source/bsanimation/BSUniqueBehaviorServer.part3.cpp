@@ -52,48 +52,6 @@ void SharedObject_EnsureCreated()
 }
 }   // namespace f4m_141717820
 
-// @f4 0x141718b20
-// BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<BSTSmartPointer<hkbBehaviorGraph,BSTSmartPointerHavokRefCount>,128,0>,BSTSmartPointer<hkbBehaviorGraph,BSTSmartPointerHavokRefCount>,6   bstlocklessqueue.h:386
-namespace f4m_141718b30 {
-struct BehaviorGraphQueueItem {
-    void* object;
-
-    BehaviorGraphQueueItem() : object(0) {}
-};
-
-struct BehaviorGraphPointerQueue {
-    BehaviorGraphQueueItem* entries[128];
-    __declspec(align(128)) volatile unsigned int start;
-    __declspec(align(128)) volatile unsigned int fetched;
-    __declspec(align(128)) volatile unsigned int end;
-    __declspec(align(128)) volatile unsigned int allocated;
-
-    BehaviorGraphPointerQueue() {
-        memset(entries, 0, sizeof(entries));
-        start = 0;
-        end = 0;
-        fetched = 0;
-        allocated = 0;
-    }
-};
-
-extern void BSTLocklessQueue_PtrMultiProdCons_Add(BehaviorGraphPointerQueue* queue, BehaviorGraphQueueItem* item);
-
-// src: Reasoned from the BehaviorGraphQueuePolicy caller and the BSTLocklessQueue object layout.
-struct BehaviorGraphObjectQueue {
-    BehaviorGraphQueueItem data[64];
-    BehaviorGraphPointerQueue queued;
-    BehaviorGraphPointerQueue free;
-
-    BehaviorGraphObjectQueue();
-};
-
-BehaviorGraphObjectQueue::BehaviorGraphObjectQueue() {
-    for (unsigned int i = 0; i != 64; ++i)
-        BSTLocklessQueue_PtrMultiProdCons_Add(&free, &data[i]);
-}
-}   // namespace f4m_141718b30
-
 // @f4 0x141718e80
 // BSScrapArray<LoadedBehavior>::~BSScrapArray<LoadedBehavior>
 namespace f4m_141718e90 {

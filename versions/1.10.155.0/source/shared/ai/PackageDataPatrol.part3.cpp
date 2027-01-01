@@ -46,38 +46,3 @@ bool TESPatrolPackageData::Compare(TESPackageData* apCompare) {
     return bool(bStartAtNearestPoint != pOther->bStartAtNearestPoint);
 }
 }   // namespace f4m_140723980
-
-// @f4 0x1407239e0
-// TESPatrolPackageData::SaveGame   packagedatapatrol.cpp:128
-namespace f4m_1407239f0 {
-// A growable byte buffer.
-struct ByteBuffer {
-    uint64_t unk00;
-    uint8_t* data;
-    uint32_t capacity;
-    uint32_t size;
-};
-
-void BGSSaveGameBuffer_ExpandBuffer(ByteBuffer* buffer, uint32_t capacity);
-
-inline void WriteByte(ByteBuffer* buffer, uint8_t value) {
-    uint32_t newSize = buffer->size + 1;
-    if (newSize > buffer->capacity) {
-        BGSSaveGameBuffer_ExpandBuffer(buffer, newSize);
-    }
-    buffer->data[buffer->size] = value;
-    buffer->size = newSize;
-}
-
-struct BytePair {
-    uint64_t unk00;
-    uint8_t first;
-    uint8_t second;
-};
-
-// Appends both bytes to the buffer.
-void TESPatrolPackageData_SaveGame(const BytePair* pair, ByteBuffer* buffer) {
-    WriteByte(buffer, pair->first);
-    WriteByte(buffer, pair->second);
-}
-}   // namespace f4m_1407239f0

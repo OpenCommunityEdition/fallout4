@@ -1,14 +1,4 @@
 {
-"2": {
-"??0BSOcclusionBox@f4m_141cc7bd0@@QEAA@XZ": "??0BSOcclusionBox@@QEAA@XZ",
-"??0BSOcclusionBox@f4m_141cc7ca0@@QEAA@AEBVNiPoint3@@0AEBVNiMatrix3@1@@Z": "??0BSOcclusionBox@@QEAA@AEBVNiPoint3@@0AEBVNiMatrix3@@@Z",
-"??0BSOcclusionShape@f4m_141cc7bd0@@QEAA@XZ": "??0BSOcclusionShape@@QEAA@XZ",
-"??0BSOcclusionShape@f4m_141cc7ca0@@QEAA@AEBVNiPoint3@@AEBVNiMatrix3@1@@Z": "??0BSOcclusionShape@@QEAA@AEBVNiPoint3@@AEBVNiMatrix3@@@Z",
-"??0NiPlane@f4m_141cc7bd0@@QEAA@XZ": "??0NiPlane@@QEAA@XZ",
-"??0NiPlane@f4m_141cc7ca0@@QEAA@XZ": "??0NiPlane@@QEAA@XZ",
-"??_7BSOcclusionBox@f4m_141cc7bd0@@6B@": "??_7BSOcclusionBox@@6B@",
-"??_7BSOcclusionBox@f4m_141cc7ca0@@6B@": "??_7BSOcclusionBox@@6B@"
-},
 "3": {
 "?BSOcclusionBox_CompletelyWithinFrustum@f4m_141cc90f0@@YA_NPEAUVolume@1@PEAUPlaneSet@1@@Z": "?CompletelyWithinFrustum@BSOcclusionBox@@QEAA_NAEBVNiFrustumPlanes@@@Z"
 },

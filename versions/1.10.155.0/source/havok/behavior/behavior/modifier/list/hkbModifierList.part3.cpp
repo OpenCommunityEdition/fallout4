@@ -135,36 +135,6 @@ void hkbModifierList::getChildren(int flags, ChildrenInfo &childrenInfo) {
 }
 }   // namespace f4m_141ef0570
 
-// @f4 0x141ef06a0
-// hkbModifierList::isValid   hkbmodifierlist.cpp:90
-namespace f4m_141ef06b0 {
-struct ModifierList_141ef06b0 {
-    uint8_t unk00[0x58];
-    void** modifiers;
-    int count;
-};
-
-void hkStringPtr_op_assign(void* log, const char* message);
-
-bool hkbModifierList_isValid(ModifierList_141ef06b0* list, void* unused, void* log)
-{
-    int64_t count = list->count;
-    int64_t i = 0;
-    if (count > 0) {
-        void** modifier = list->modifiers;
-        do {
-            if (*modifier == 0) {
-                hkStringPtr_op_assign(log, "There is a null modifier in a modifier list.");
-                return false;
-            }
-            ++i;
-            modifier = modifier + 1;
-        } while (i < count);
-    }
-    return true;
-}
-}   // namespace f4m_141ef06b0
-
 // @f4 0x141ef0740
 // hkbModifierList::modify   hkbmodifierlist.cpp:121
 namespace f4m_141ef0750 {

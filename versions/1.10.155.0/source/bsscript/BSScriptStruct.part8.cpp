@@ -920,16 +920,3 @@ void BSTThreadScrapSTLAllocator_deallocate(ScrapAllocator*, void* block)
     ScrapHeap_Deallocate(heap, block);
 }
 }   // namespace f4m_14271d1f0
-
-// @f4 0x142b48880
-// BSScript::`anonymous namespace'::`dynamic initializer for 'uiTerminatorLenC''   bsscriptstruct.cpp:28
-namespace f4m_142b48890 {
-extern unsigned __int64 uiEllipsisLenC;
-extern unsigned __int64 uiTerminatorLenC_f;
-
-void BSScript_init_uiTerminatorLenC()
-{
-	unsigned __int64 v0 = uiEllipsisLenC + 2;
-	uiTerminatorLenC_f = v0;
-}
-}   // namespace f4m_142b48890

@@ -6,68 +6,6 @@
 #include <stdlib.h>
 #include <windows.h>
 
-// @f4 0x14285a080
-// BSMeshCombinerUtility::TryScrapAlloc   bsmeshcombinerutility.cpp:17
-namespace f4m_14285a090 {
-void* MemoryManager_Allocate(void* pool, size_t size, size_t alignment, bool flag);
-void MemoryManager_UpdateInitState(void* pool, void* flag);
-void* MemoryManager_GetThreadScrapHeap(void* pool);
-void* ScrapHeap_Allocate(void* allocator, size_t size, size_t alignment);
-
-extern int DAT_1438cce00;
-extern char DAT_1438cc980;
-
-// Allocates sixteen-byte aligned memory: small sizes come from the pool's allocator, large ones directly from the pool.
-void* BSMeshCombinerUtility_TryScrapAlloc(uint32_t size)
-{
-    if (size < 0x100000) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        return ScrapHeap_Allocate(MemoryManager_GetThreadScrapHeap(&DAT_1438cc980), size, 16);
-    }
-    if (DAT_1438cce00 != 2) {
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-    }
-    return MemoryManager_Allocate(&DAT_1438cc980, size, 16, true);
-}
-}   // namespace f4m_14285a090
-
-// @f4 0x14285a110
-// BSMeshCombinerUtility::TryScrapFree   bsmeshcombinerutility.cpp:29
-namespace f4m_14285a120 {
-class ScrapHeap;
-
-class MemoryManager
-{
-public:
-	ScrapHeap* GetThreadScrapHeap();
-	void Deallocate(void* memory, bool aligned);
-};
-
-extern MemoryManager DAT_1438cc980;
-extern int DAT_1438cce00;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-bool ScrapHeap_IsHeapOf(ScrapHeap* heap, void* block);
-void ScrapHeap_Deallocate(ScrapHeap* heap, void* block);
-
-inline MemoryManager* GetManager_14285a120()
-{
-	if (DAT_1438cce00 != 2)
-		MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-	return &DAT_1438cc980;
-}
-
-void BSMeshCombinerUtility_TryScrapFree(void* block)
-{
-	if (ScrapHeap_IsHeapOf(GetManager_14285a120()->GetThreadScrapHeap(), block))
-		ScrapHeap_Deallocate(GetManager_14285a120()->GetThreadScrapHeap(), block);
-	else
-		GetManager_14285a120()->Deallocate(block, true);
-}
-}   // namespace f4m_14285a120
-
 // @f4 0x14285a1d0
 // BSMeshCombinerUtility::CopyVertexBuffer   bsmeshcombinerutility.cpp:63
 namespace f4m_14285a1e0 {

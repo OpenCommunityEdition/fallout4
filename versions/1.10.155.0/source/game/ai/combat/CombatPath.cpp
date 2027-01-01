@@ -18,14 +18,11 @@
 #include "shared/tesforms/world/bgsworldlocation.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
 #ifdef BETAVERSION
+#include "bscore/bscoremath.h"
 #include "game/ai/combat/combatdebugtext.h"
 #endif
 
 static SettingT<GameSettingCollection> *pCombatPathSpeedValues[8];
-
-#ifdef BETAVERSION
-extern const float RAD_TO_DEG;
-#endif
 
 void CombatPath::SetLastState(CombatPath::STATE aeState) {
     eLastState = aeState;

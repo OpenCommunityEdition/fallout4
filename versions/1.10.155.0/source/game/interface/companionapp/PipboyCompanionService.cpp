@@ -19,6 +19,12 @@ namespace BSGraphics { extern RenderTargetManager gRenderTargetManager; }
 namespace LocalMapRendered { void UnregisterSink(BSTEventSink<Event> *); }
 namespace LocalMapPostRendered { void UnregisterSink(BSTEventSink<Event> *); }
 
+const BSFixedStringCS PipboyCompanionService::CommandIdKeySC("id");
+const BSFixedStringCS PipboyCompanionService::CommandTypeKeySC("type");
+const BSFixedStringCS PipboyCompanionService::CommandArgumentsKeySC("args");
+const BSFixedStringCS PipboyCompanionService::SettingsVersionKeySC("version");
+const BSFixedStringCS PipboyCompanionService::SettingsLangKeySC("lang");
+
 void PipboyCompanionService::Update() {
     PipboyDataManager::QInstance().Update();
     if (&QInstance())

@@ -73,39 +73,6 @@ void* hkbCustomTestGeneratorComplexTypes_ctor(Object* apArg1, Object2* apArg2)
 }
 }   // namespace f4m_141f49a40
 
-// @f4 0x141f4b2a0
-// hkbCustomTestGeneratorAnnotatedTypes::hkbCustomTestGeneratorAnnotatedTypes   hkbcustomtestgenerator.cpp:167
-namespace f4m_141f4b2b0 {
-extern uint8_t DAT_142ea2f98[];
-extern void hkStringPtr_ctor(uint64_t);
-extern void hkStringPtr_ctor_2(uint64_t, uint64_t);
-extern void hkStringPtr_op_assign(uint64_t, uint64_t);
-extern void hkString_memCpy(uint64_t, uint64_t, uint64_t);
-extern void hkbCustomTestGeneratorBoneTypes_ctor_2(void);
-
-uint64_t * hkbCustomTestGeneratorAnnotatedTypes_ctor(uint64_t *argument1,int64_t argument2)
-{
-  hkbCustomTestGeneratorBoneTypes_ctor_2();
-  *argument1 = reinterpret_cast<uint64_t>(DAT_142ea2f98);
-  argument1[0xb8] = *(uint64_t *)(argument2 + 0x5c0);
-  hkStringPtr_ctor_2((uint64_t)(argument1 + 0xb9), (uint64_t)(argument2 + 0x5c8));
-  argument1[0xba] = *(uint64_t *)(argument2 + 0x5d0);
-  hkStringPtr_ctor_2((uint64_t)(argument1 + 0xbb), (uint64_t)(argument2 + 0x5d8));
-  argument1[0xbc] = *(uint64_t *)(argument2 + 0x5e0);
-  hkStringPtr_ctor_2((uint64_t)(argument1 + 0xbd), (uint64_t)(argument2 + 0x5e8));
-  argument1[0xbe] = *(uint64_t *)(argument2 + 0x5f0);
-  hkStringPtr_ctor_2((uint64_t)(argument1 + 0xbf), (uint64_t)(argument2 + 0x5f8));
-  hkStringPtr_ctor((uint64_t)(argument1 + 0xca));
-  hkStringPtr_ctor((uint64_t)(argument1 + 0xcc));
-  hkString_memCpy((uint64_t)(argument1 + 0xc0), (uint64_t)(argument2 + 0x600), (uint64_t)(0x79));
-  argument1[0xc9] = *(uint64_t *)(argument2 + 0x648);
-  hkStringPtr_op_assign((uint64_t)(argument1 + 0xca), (uint64_t)(argument2 + 0x650));
-  argument1[0xcb] = *(uint64_t *)(argument2 + 0x658);
-  hkStringPtr_op_assign((uint64_t)(argument1 + 0xcc), (uint64_t)(argument2 + 0x660));
-  return argument1;
-}
-}   // namespace f4m_141f4b2b0
-
 // @f4 0x141f4bc70
 // hkbCustomTestGeneratorComplexTypes::hkbCustomTestGeneratorComplexTypes   hkbcustomtestgenerator.h:157
 namespace f4m_141f4bc80 {

@@ -424,25 +424,3 @@ void* BSPortal::BSPortal_scalar_deleting_destructor(uint32_t flags)
     return this;
 }
 }   // namespace f4m_1401bd390
-
-// @f4 0x1429af440
-// `dynamic initializer for 'BGSPrimitive::Color''   bgsprimitive.cpp:37
-namespace f4m_1429af450 {
-extern int NiColorA_WHITE;
-extern int DAT_143848ca4;
-extern int DAT_143848ca8;
-extern int DAT_143848cac;
-extern int BGSPrimitive_Color;
-extern int DAT_1458d4aec;
-extern int DAT_1458d4af0;
-extern int DAT_1458d4af4;
-
-int init_Color()
-{
-    BGSPrimitive_Color = NiColorA_WHITE;
-    DAT_1458d4aec = DAT_143848ca4;
-    DAT_1458d4af0 = DAT_143848ca8;
-    DAT_1458d4af4 = DAT_143848cac;
-    return DAT_143848cac;
-}
-}   // namespace f4m_1429af450

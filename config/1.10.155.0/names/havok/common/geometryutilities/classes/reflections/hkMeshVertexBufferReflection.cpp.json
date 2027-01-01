@@ -1,11 +1,8 @@
 {
 "2": {
-"?DAT_143841890@f4m_142aeb250@@3PEAXEA": "hkVertexFormat_ElementClass_Members+0x10",
-"?DAT_1438418e0@f4m_142aeb250@@3PEAXEA": "hkVertexFormat_ElementClass_Members+0x60",
-"?DAT_143841930@f4m_142aeb250@@3PEAXEA": "hkVertexFormat_ElementClass_Members+0xb0",
-"?hkVertexFormatComponentTypeEnum@f4m_142aeb250@@3PEAXEA": "?hkVertexFormatComponentTypeEnum@@3PEBVhkClassEnum@@EB",
-"?hkVertexFormatComponentUsageEnum@f4m_142aeb250@@3PEAXEA": "?hkVertexFormatComponentUsageEnum@@3PEBVhkClassEnum@@EB",
-"?hkVertexFormatHintFlagsEnum@f4m_142aeb250@@3PEAXEA": "?hkVertexFormatHintFlagsEnum@@3PEBVhkClassEnum@@EB",
-"?init_hkVertexFormat_ElementClass_Members@f4m_142aeb250@@YAXXZ": "`dynamic initializer for 'hkVertexFormat_ElementClass_Members''"
+"?hkClass_ctor@f4m_142aeb1f0@@YAXPEAXPEBDHI_JH2H0I22HH@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
+"?hkVertexFormatElementClass_f@f4m_142aeb1f0@@3PAEA": "?hkVertexFormatElementClass@@3VhkClass@@B",
+"?hkVertexFormat_ElementClass_Members_f@f4m_142aeb1f0@@3PAEA": "hkVertexFormat_ElementClass_Members",
+"?init_hkVertexFormatElementClass@f4m_142aeb1f0@@YAXXZ": "`dynamic initializer for 'hkVertexFormatElementClass''"
 }
 }

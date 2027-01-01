@@ -3,54 +3,6 @@
 #include <intrin.h>
 #include "BSTArray.h"
 
-// @f4 0x14287abe0
-// BSSkyShader::BSSkyShader   bsskyshader.cpp:52
-namespace f4m_14287abf0 {
-struct NiColorA
-{
-    float r;
-    float g;
-    float b;
-    float a;
-};
-
-class BSSkyShader;
-
-extern const void* DAT_1430990c8[];
-extern const void* DAT_143099138[];
-extern NiColorA NiColorA_BLACK;
-extern NiColorA BSSkyShader_pSkyColor;
-extern NiColorA DAT_1467329e8;
-extern NiColorA DAT_1467329f8;
-extern BSSkyShader* BSSkyShader_pInstance;
-
-class BSSkyShader
-{
-public:
-    const void* const* vtable;
-    uint64_t unk08;
-    const void* const* vtable10;
-    uint32_t unk18;
-
-    BSSkyShader* BSSkyShader_ctor();
-    void BSShader_ctor(const char* name);
-};
-
-// Builds the sky shader on top of the base shader and resets the shared colours.
-BSSkyShader* BSSkyShader::BSSkyShader_ctor()
-{
-    BSShader_ctor("Sky");
-    unk18 = 7;
-    vtable = DAT_1430990c8;
-    vtable10 = DAT_143099138;
-    BSSkyShader_pSkyColor = NiColorA_BLACK;
-    DAT_1467329e8 = NiColorA_BLACK;
-    DAT_1467329f8 = NiColorA_BLACK;
-    BSSkyShader_pInstance = this;
-    return this;
-}
-}   // namespace f4m_14287abf0
-
 // @f4 0x14287acc0
 // BSSkyShader::RestoreTechnique   bsskyshader.cpp:189
 namespace f4m_14287acd0 {
@@ -678,50 +630,6 @@ tail_p2:
 }
 }   // namespace f4m_14287bad0
 
-// @f4 0x14287bb20
-// BSSkyShader::GetTechniqueName   bsskyshader.cpp:453
-namespace f4m_14287bb30 {
-int BSsprintf(char* buffer, size_t bufferSize, const char* format, ...);
-
-class BSSkyShader {
-public:
-    virtual void GetTechniqueName(uint32_t techniqueID, char* buffer, uint32_t bufferSize);
-};
-
-// src: reasoned name from the technique name strings; stand-in class declaration
-void BSSkyShader::GetTechniqueName(uint32_t techniqueID, char* buffer, uint32_t bufferSize) {
-    switch (techniqueID) {
-        case 0:
-            BSsprintf(buffer, bufferSize, "BSSkySunOcclude");
-            break;
-        case 8:
-            BSsprintf(buffer, bufferSize, "BSSkySunGlare");
-            break;
-        case 2:
-            BSsprintf(buffer, bufferSize, "BSSkyMoonAndStarsMask");
-            break;
-        case 3:
-            BSsprintf(buffer, bufferSize, "BSSkyStars");
-            break;
-        case 5:
-            BSsprintf(buffer, bufferSize, "BSSkyClouds");
-            break;
-        case 6:
-            BSsprintf(buffer, bufferSize, "BSSkyCloudsLerp");
-            break;
-        case 7:
-            BSsprintf(buffer, bufferSize, "BSSkyCloudsFade");
-            break;
-        case 4:
-            BSsprintf(buffer, bufferSize, "BSSkyTexture");
-            break;
-        case 1:
-            BSsprintf(buffer, bufferSize, "BSSky");
-            break;
-    }
-}
-}   // namespace f4m_14287bb30
-
 // @f4 0x14287bc20
 // BSSkyShader::ResetCloudTexcoordOffsets   bsskyshader.cpp:506
 namespace f4m_14287bc30 {
@@ -743,29 +651,3 @@ void BSSkyShader::ResetCloudTexcoordOffsets()
 	}
 }
 }   // namespace f4m_14287bc30
-
-// @f4 0x142b4dea0
-// `dynamic initializer for 'BSSkyShader::pSkyColor''   bsskyshader.cpp:37
-namespace f4m_142b4deb0 {
-struct GlobalBlock {
-  float f[12];
-};
-
-extern GlobalBlock BSSkyShader_pSkyColor;
-
-void init_pSkyColor(void)
-{
-  BSSkyShader_pSkyColor.f[0] = 0.0f;
-  BSSkyShader_pSkyColor.f[1] = 0.0f;
-  BSSkyShader_pSkyColor.f[2] = 0.0f;
-  BSSkyShader_pSkyColor.f[3] = 0.0f;
-  BSSkyShader_pSkyColor.f[4] = 0.0f;
-  BSSkyShader_pSkyColor.f[5] = 0.0f;
-  BSSkyShader_pSkyColor.f[6] = 0.0f;
-  BSSkyShader_pSkyColor.f[7] = 0.0f;
-  BSSkyShader_pSkyColor.f[8] = 0.0f;
-  BSSkyShader_pSkyColor.f[9] = 0.0f;
-  BSSkyShader_pSkyColor.f[10] = 0.0f;
-  BSSkyShader_pSkyColor.f[11] = 0.0f;
-}
-}   // namespace f4m_142b4deb0

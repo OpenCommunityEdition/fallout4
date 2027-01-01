@@ -4,6 +4,7 @@
 struct __declspec(dllexport) AngleSinCos;
 struct __declspec(dllexport) AngleSinCosArc;
 class __declspec(dllexport) BSPathingSolution;
+class __declspec(dllexport) BSVirtualPathingNode;
 class __declspec(dllexport) BSPathingAvoidNode;
 class __declspec(dllexport) BSPathingRequest;
 #endif

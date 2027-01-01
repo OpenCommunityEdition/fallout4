@@ -174,41 +174,6 @@ int BSSystemFile_RenameFile(__int64 a0, __int64 a1, unsigned char a2)
 }
 }   // namespace f4m_141b47520
 
-// @f4 0x141b475c0
-// BSSystemFile::SetTime   bssystemfile_win32.cpp:553
-namespace f4m_141b475d0 {
-struct FileTime {
-    unsigned long lo;
-    unsigned long hi;
-};
-
-struct OpenedFile {
-    unsigned int status;
-    void* handle;
-};
-
-extern "C" __declspec(dllimport) int __stdcall SetFileTime(void* file, const FileTime* created, const FileTime* accessed, const FileTime* written);
-extern "C" __declspec(dllimport) unsigned long __stdcall GetLastError(void);
-
-void BSSystemFile_ctor_3(OpenedFile* out, const char* path, int create, int share, bool a, void* b, bool c);
-void BSSystemFile_dtor(OpenedFile* file);
-unsigned int BSTranslateFileError_f(unsigned long err);
-
-unsigned int BSSystemFile_SetTime(const char* path, const FileTime* created, const FileTime* accessed, const FileTime* written)
-{
-    OpenedFile file;
-    BSSystemFile_ctor_3(&file, path, 1, 0, false, 0, false);
-    unsigned int result = file.status & 0x3fffffff;
-    if (result == 0) {
-        if (!SetFileTime(file.handle, created, accessed, written)) {
-            result = BSTranslateFileError_f(GetLastError());
-        }
-    }
-    BSSystemFile_dtor(&file);
-    return result;
-}
-}   // namespace f4m_141b475d0
-
 // @f4 0x141b47660
 // BSSystemFile::DoOpen   bssystemfile_win32.cpp:104
 namespace f4m_141b47670 {
@@ -395,28 +360,6 @@ int BSSystemFile_DoSetEndOfFile(const File_141b47ad0* file)
     return BSTranslateFileError_f(GetLastError());
 }
 }   // namespace f4m_141b47ad0
-
-// @f4 0x141b47af0
-// BSSystemFile::DoGetSize   bssystemfile_win32.cpp:386
-namespace f4m_141b47b00 {
-extern "C" __declspec(dllimport) int __stdcall GetFileSizeEx(void* handle, void* size);
-
-struct File_141b47b00 {
-    uint64_t unk00;
-    void* handle;
-};
-
-extern "C" int BSSystemFile_DoGetSize(File_141b47b00* self, uint64_t* outSize)
-{
-    int64_t size;
-    if (GetFileSizeEx(self->handle, &size)) {
-        *outSize = static_cast<uint64_t>(size);
-        return 0;
-    }
-    *outSize = 0;
-    return 6;
-}
-}   // namespace f4m_141b47b00
 
 // @f4 0x141b47b70
 // BSSystemFile::DoReadAsync   bssystemfile_win32.cpp:432

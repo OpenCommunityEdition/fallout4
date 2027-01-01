@@ -89,27 +89,6 @@ Object* Workshop_CheckBuildRadiusCollector_ctor(Object* apArg1, void* apArg2, vo
 }
 }   // namespace f4m_140235ba0
 
-// @f4 0x140235cc0
-// hknpCollisionFilter::FilterInput::FilterInput
-namespace f4m_140235cd0 {
-struct Object
-{
-	unsigned short u0;
-	char pad02[0x2];
-	unsigned int u4;
-	unsigned __int64 u8;
-};
-
-
-Object* hknpCollisionFilter_FilterInput_ctor(Object* apThis)
-{
-	apThis->u0 = 0xffff;
-	apThis->u4 = 0;
-	apThis->u8 = 0;
-	return apThis;
-}
-}   // namespace f4m_140235cd0
-
 // @f4 0x140235d10
 // Workshop::ForwardCastCollector::ForwardCastCollector   workshop.cpp:10311
 namespace f4m_140235d20 {

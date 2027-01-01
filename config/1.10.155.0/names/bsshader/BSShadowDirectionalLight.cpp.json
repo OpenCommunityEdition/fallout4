@@ -80,9 +80,6 @@
 "?NiPlane_ctor_2@f4m_1428ccda0@@YAPEAUClipPlane@1@PEAU21@AEBUClipVector@1@1@Z": "??0NiPlane@@QEAA@AEBVNiPoint3@@0@Z"
 },
 "7": {
-"??1BSShadowDirectionalLight@f4m_1428ca600@@UEAA@XZ": "??1BSShadowDirectionalLight@@UEAA@XZ",
-"??1BSShadowLight@f4m_1428ca600@@UEAA@XZ": "??1BSShadowLight@@UEAA@XZ",
-"??_7BSShadowDirectionalLight@f4m_1428ca600@@6B@": "??_7BSShadowDirectionalLight@@6B@",
 "?BSCullingProcess_SetRecurseToGeometry@f4m_1428cd270@@YAXPEAUObj@1@E@Z": "?SetRecurseToGeometry@BSCullingProcess@@QEAAX_N@Z",
 "?BSShadowDirectionalLight_dtor@f4m_1428cd1d0@@YAXPEAXH@Z": "??1BSShadowDirectionalLight@@UEAA@XZ",
 "?BSShadowDirectionalLight_op_delete@f4m_1428cd190@@YAXPEAX@Z": "??3BSShadowDirectionalLight@@SAXPEAX@Z",

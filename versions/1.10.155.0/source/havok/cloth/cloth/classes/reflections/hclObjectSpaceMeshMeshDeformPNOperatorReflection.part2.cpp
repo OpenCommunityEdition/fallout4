@@ -223,28 +223,6 @@ hclObjectSpaceMeshMeshDeformPNOperator::hclObjectSpaceMeshMeshDeformPNOperator()
 }
 }   // namespace f4m_141dfd0a0
 
-// @f4 0x142b0cdf0
-// `dynamic initializer for 'hclObjectSpaceMeshMeshDeformPNOperatorClass''   hclobjectspacemeshmeshdeformpnoperatorreflection.cpp:62
-namespace f4m_142b0ce00 {
-// The dynamic initializer of a static object, written out as the function the compiler generates, because the
-// checker binds only placeholders.
-
-extern unsigned char hclObjectSpaceMeshMeshDeformPNOperatorClass_Members[];
-extern unsigned char hclObjectSpaceMeshMeshDeformOperatorClass[];
-extern unsigned char hclObjectSpaceMeshMeshDeformPNOperatorClass_f[];
-
-void hkClass_ctor(void* registry, const char* name, void* typeInfo, int typeSize,
-                   void* primary, int primaryFlags, void* secondary, int secondaryFlags,
-                   void* tertiary, int tertiaryFlags, void* auxiliary, void* context,
-                   int auxiliaryFlags, int contextFlags);
-
-void init_hclObjectSpaceMeshMeshDeformPNOperatorClass()
-{
-    hkClass_ctor(hclObjectSpaceMeshMeshDeformPNOperatorClass_f, "hclObjectSpaceMeshMeshDeformPNOperator", hclObjectSpaceMeshMeshDeformOperatorClass, 0xc8,
-                  0, 0, 0, 0, hclObjectSpaceMeshMeshDeformPNOperatorClass_Members, 2, 0, 0, 0, 1);
-}
-}   // namespace f4m_142b0ce00
-
 // @f4 0x142b0ce60
 // `dynamic initializer for 'hclObjectSpaceMeshMeshDeformPNOperatorTypeInfo''   hclobjectspacemeshmeshdeformpnoperatorreflection.cpp:104
 namespace f4m_142b0ce70 {

@@ -2209,53 +2209,6 @@ void Owner::BGSProcedureFleeExecState_UpdateAvoidedRefList()
 }
 }   // namespace f4m_1406d5e20
 
-// @f4 0x1406d6060
-// BGSProcedureFleeExecState::AddAvoidedRef   bgsprocedureflee.cpp:746
-namespace f4m_1406d6070 {
-extern void* DAT_142c4a948;
-extern uint32_t BSTArrayBase_AddUninitialized(void* pArrayBase, void* pFunctor, uint32_t nCapacity, uint32_t nElemSize);
-
-struct Functor_1406d6070 {
-    void* m_o0;
-    void* m_o8;
-};
-
-struct Array_1406d6070 {
-    uint32_t* m_o0;
-    uint32_t m_o8;
-    uint32_t m_oc;
-    uint32_t m_o10;
-};
-
-struct Obj_1406d6070 {
-    uint8_t m_o0[0x40];
-    Array_1406d6070 m_o40;
-};
-
-void BGSProcedureFleeExecState_AddAvoidedRef(Obj_1406d6070* pThis, const uint32_t* pVal) {
-    Array_1406d6070* pArr = &pThis->m_o40;
-    uint32_t found = static_cast<uint32_t>(-1);
-    uint32_t size = pArr->m_o10;
-    for (uint32_t i = 0; i < size && found == static_cast<uint32_t>(-1); ++i) {
-        if (pArr->m_o0[i] == *pVal) {
-            found = i;
-        }
-    }
-    if (found == static_cast<uint32_t>(-1)) {
-        Functor_1406d6070 functor;
-        functor.m_o0 = &DAT_142c4a948;
-        functor.m_o8 = pArr;
-        uint32_t idx = BSTArrayBase_AddUninitialized(&pArr->m_o10, &functor, pArr->m_o8, 4);
-        if (idx != static_cast<uint32_t>(-1)) {
-            uint32_t* pDst = pArr->m_o0 + idx;
-            if (pDst) {
-                *pDst = *pVal;
-            }
-        }
-    }
-}
-}   // namespace f4m_1406d6070
-
 // @f4 0x1406d6100
 // BGSProcedureFleeExecState::RemoveAvoidedRef   bgsprocedureflee.cpp:754
 namespace f4m_1406d6110 {
@@ -2326,29 +2279,6 @@ void BGSProcedureFleeExecState::RemoveAvoidedRef(BSPointerHandle<TESObjectREFR, 
 
 }
 }   // namespace f4m_1406d6110
-
-// @f4 0x1406d61e0
-// BGSProcedureFleeExecState::SetTeleportDoor   bgsprocedureflee.cpp:695
-namespace f4m_1406d61f0 {
-extern "C" uint32_t BSUntypedPointerHandle_hNull;
-extern "C" void BSPointerHandleManagerInterface_CreateHandle(uint32_t* out);
-
-struct Cls_1406d61f0 {
-    uint8_t unk00[0x58];
-    uint32_t field58;
-};
-
-extern "C" void BGSProcedureFleeExecState_SetTeleportDoor(Cls_1406d61f0* self, void* obj)
-{
-    uint32_t value;
-    if (obj != nullptr && (*reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(obj) + 0x28) & 0x3FF) == 0) {
-        value = BSUntypedPointerHandle_hNull;
-    } else {
-        BSPointerHandleManagerInterface_CreateHandle(&value);
-    }
-    self->field58 = value;
-}
-}   // namespace f4m_1406d61f0
 
 // @f4 0x1406d6450
 // BGSProcedureFleeExecState::EvaluateReferenceforTeleportDoor   bgsprocedureflee.cpp:804

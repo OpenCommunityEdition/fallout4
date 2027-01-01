@@ -7,7 +7,6 @@
 "?OkayToInsert@NiAnimationKey@f4m_141c4e740@@SA_NMPEBV12@IAEAIE@Z": "?OkayToInsert@NiAnimationKey@@SA_NMPEBV1@IAEAIE@Z"
 },
 "3": {
-"?NiLinColorKey_Copy@f4m_141c4e5f0@@YAXPEAI0@Z": "?Copy@NiLinColorKey@@KAXPEAVNiAnimationKey@@PEBV2@@Z",
 "?NiLinColorKey_RegisterLoader@f4m_142af2060@@YAIXZ": "?RegisterLoader@NiLinColorKey@@SAHXZ",
 "?NiLinColorKeyautoloaderresult@f4m_142af2060@@3IA": "?NiLinColorKeyautoloaderresult@@3HA",
 "?init_theNiLinColorKeyautoloader@f4m_142af2060@@YAXXZ": "`dynamic initializer for 'theNiLinColorKeyautoloader''",

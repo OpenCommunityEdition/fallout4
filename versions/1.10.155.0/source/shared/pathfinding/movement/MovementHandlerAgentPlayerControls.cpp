@@ -15,6 +15,9 @@
 namespace { extern SettingT<INISettingCollection> fLockToWalkTimeSC; }
 namespace { extern SettingT<INISettingCollection> fLockCooldownFromRunTimeSC; }
 
+const BSFixedString IMovementPlayerControls::TypeString("IMovementPlayerControls");
+const BSFixedString IMovementPlayerControlsFilter::TypeString("IMovementPlayerControlsFilter");
+
 const PlayerControlsMovementData &PlayerControlsMovementData::operator=(const PlayerControlsMovementData &arData) {
     MovementRotation = arData.MovementRotation;
     RotationSpeed = arData.RotationSpeed;
@@ -35,6 +38,8 @@ SettingT<INISettingCollection> ThirdPersonAngularAccelerationMultSC("fThirdPerso
 SettingT<INISettingCollection> ThirdPersonTransitionExtraAngularSpeed("fThirdPersonTransitionExtraAngularSpeed", 90.0f);
 
 }  // namespace
+
+const BSFixedString IMovementSetPlayerControls::TypeString("Set Player Controls");
 
 MovementHandlerAgentPlayerControls::MovementHandlerAgentPlayerControls() : LastSelectedIdleToDirection(0.0f),
                                                                        CurrentFrameToDirection(0.0f), NewIdleSelectionDelay(0.0f),

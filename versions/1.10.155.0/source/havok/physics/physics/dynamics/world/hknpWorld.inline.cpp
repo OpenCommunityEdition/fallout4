@@ -8,6 +8,8 @@ struct __declspec(dllexport) hkMassElement;
 class __declspec(dllexport) hkTask;
 struct __declspec(dllexport) hknpAddBodyCommand;
 class __declspec(dllexport) hknpApiCommandProcessor;
+class __declspec(dllexport) hknpCollisionDetector;
+class __declspec(dllexport) hknpCompositeCollisionDetector;
 struct __declspec(dllexport) hknpCreateBodyCommand;
 struct __declspec(dllexport) hknpDestroyBodyCommand;
 struct __declspec(dllexport) hknpDetachBodyCommand;
@@ -17,13 +19,12 @@ class __declspec(dllexport) hknpNeighborWeldingModifier;
 struct __declspec(dllexport) hknpRemoveBodyCommand;
 class __declspec(dllexport) hknpRestitutionModifier;
 class __declspec(dllexport) hknpTriangleWeldingModifier;
+class __declspec(dllexport) hknpTriggerCollisionDetector;
 class __declspec(dllexport) hkSecondaryCommandDispatcher;
 class __declspec(dllexport) hkThreadLocalBlockStreamAllocator;
-class __declspec(dllexport) hknpCollisionDetector;
 class __declspec(dllexport) hknpConstraint;
 class __declspec(dllexport) hknpConstraintSolver;
 class __declspec(dllexport) hknpSimulation;
-class __declspec(dllexport) hknpTriggerCollisionDetector;
 class __declspec(dllexport) hknpWeldingModifier;
 class __declspec(dllexport) hkPrimaryCommandDispatcher;
 class __declspec(dllexport) hknpActionManager;
@@ -58,12 +59,12 @@ class __declspec(dllexport) hknpMassChangerModifier;
 class __declspec(dllexport) hknpSignedDistanceFieldCollisionDetector;
 class __declspec(dllexport) hknpSoftContactModifier;
 class __declspec(dllexport) hknpTriggerModifier;
-class __declspec(dllexport) hknpWorld;
 class __declspec(dllexport) hkSimdFloat32;
 class __declspec(dllexport) hknpBodyManager;
 class __declspec(dllexport) hknpConstraintManager;
 namespace hkBlockStreamBase { class __declspec(dllexport) Writer; }
 namespace hkBlockStreamBase { struct __declspec(dllexport) Block; }
+class __declspec(dllexport) hknpMotionUtil;
 class __declspec(dllexport) hknpBody;
 struct __declspec(dllexport) hkContainerTempAllocator;
 class __declspec(dllexport) hknpMotionManager;
@@ -74,6 +75,7 @@ class __declspec(dllexport) hknpMotion;
 class __declspec(dllexport) hknpSpaceSplitter;
 struct __declspec(dllexport) hkSignal;
 class __declspec(dllexport) hknpDeactivationManager;
+struct __declspec(dllexport) hknpDeactivationState;
 struct __declspec(dllexport) hkAabb16;
 
 #include <new>
@@ -143,6 +145,7 @@ struct __declspec(dllexport) hkAabb16;
 #include "havok/physics/physics/dynamics/motion/hknpmotion.h"
 #include "havok/physics/physics/dynamics/motion/hknpmotionmanager.h"
 #include "havok/physics/physics/dynamics/motion/hknpmotionpropertieslibrary.h"
+#include "havok/physics/physics/dynamics/motion/hknpmotionutil.h"
 #include "havok/physics/physics/dynamics/simulation/deactivation/hknpdeactivationmanager.h"
 #include "havok/physics/physics/dynamics/simulation/deactivation/hknpdeactivationstate.h"
 #include "havok/physics/physics/dynamics/simulation/hknpsimulation.h"
@@ -255,10 +258,10 @@ __m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
 __m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
 __m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
 int (*phkMath_min2_int_int)(int, int) = &hkMath::min2<int, int>;
-
-
-
-
+template struct Emit<void (*)(hknpCollisionQueryContext *, const hknpClosestPointsQuery &, const hknpShapeQueryInfo &, const hknpShape *, const hknpQueryFilterData &, const hknpShapeQueryInfo &, const hkTransformf &, bool, hknpCollisionQueryCollector *), &notImplementedClosestPoints>;
+template struct Emit<void (*)(hknpCollisionQueryContext *, const hknpClosestPointsQuery &, const hknpShapeQueryInfo &, const hknpShape *, const hknpQueryFilterData &, const hknpShapeQueryInfo &, const hkTransformf &, bool, hknpCollisionQueryCollector *), &nopClosestPoints>;
+template struct Emit<void (*)(hknpCollisionQueryContext *, const hknpShapeCastQuery &, const hknpShapeQueryInfo &, const hknpShape *, const hknpQueryFilterData &, const hknpShapeQueryInfo &, const hkTransformf &, bool, hknpCollisionQueryCollector *, hknpCollisionQueryCollector *), &notImplementedShapeCast>;
+template struct Emit<void (*)(hknpCollisionQueryContext *, const hknpShapeCastQuery &, const hknpShapeQueryInfo &, const hknpShape *, const hknpQueryFilterData &, const hknpShapeQueryInfo &, const hkTransformf &, bool, hknpCollisionQueryCollector *, hknpCollisionQueryCollector *), &nopShapeCast>;
 template hkSignal1<hknpBodyQualityId>::Slot::Slot(hkPtrAndInt<hkSlot, unsigned int, 3> &, hknpWorldEx *, char const *);
 template hkSignal1<hknpMaterialId>::Slot::Slot(hkPtrAndInt<hkSlot, unsigned int, 3> &, hknpWorldEx *, char const *);
 template hkSignal2<hknpEventHandlerInput const &, hknpEvent const &>::Slot::Slot(hkPtrAndInt<hkSlot, unsigned int, 3> &, hknpWorldEx *, char const *);
@@ -502,11 +505,11 @@ template void hkSignal3<hknpWorld *, hknpMotionCinfo const *, hknpMotionId>::_fi
 template void hkSignal3<hknpWorld *, hknpConstraintCinfo const *, hkHandle<unsigned int, 2147483647, hknpConstraintIdDiscriminant>>::_fire(hknpWorld *, hknpConstraintCinfo const *, hkHandle<unsigned int, 2147483647, hknpConstraintIdDiscriminant>);
 template void hkSignal3<hknpWorld *, hknpBodyId, hknpBodyId>::_fire(hknpWorld *, hknpBodyId, hknpBodyId);
 template void hkSignal3<hknpWorld *, hknpBodyId, hknpMotionId>::_fire(hknpWorld *, hknpBodyId, hknpMotionId);
-
-
-
-
-
+template struct Emit<hknpCollisionQueryDispatcherBase::BaseType (*)(hknpShapeType::Enum), &_getDefaultBaseType>;
+template struct Emit<void (*)(unsigned int, hknpCollisionQueryDispatcherBase::DispatchTable<void (*)(hknpCollisionQueryContext *, const hknpClosestPointsQuery &, const hknpShapeQueryInfo &, const hknpShape *, const hknpQueryFilterData &, const hknpShapeQueryInfo &, const hkTransformf &, bool, hknpCollisionQueryCollector *)> &), &_initializeGetClosestPoints>;
+template struct Emit<void (*)(unsigned int, hknpCollisionQueryDispatcherBase::DispatchTable<void (*)(hknpCollisionQueryContext *, const hknpShapeCastQuery &, const hknpShapeQueryInfo &, const hknpShape *, const hknpQueryFilterData &, const hknpShapeQueryInfo &, const hkTransformf &, bool, hknpCollisionQueryCollector *, hknpCollisionQueryCollector *)> &), &_initializeShapeCast>;
+template struct Emit<void (*)(unsigned int, hknpCollisionQueryDispatcherBase::DispatchTable<void (*)(hknpCollisionQueryContext *, const hknpClosestPointsQuery &, const hknpShapeQueryInfo &, const hknpShape *, const hknpQueryFilterData &, const hknpShapeQueryInfo &, const hkTransformf &, bool, hknpCollisionQueryCollector *)> &), &_initializeUnwrapClosestPointsFunctions>;
+template struct Emit<void (*)(unsigned int, hknpCollisionQueryDispatcherBase::DispatchTable<void (*)(hknpCollisionQueryContext *, const hknpShapeCastQuery &, const hknpShapeQueryInfo &, const hknpShape *, const hknpQueryFilterData &, const hknpShapeQueryInfo &, const hkTransformf &, bool, hknpCollisionQueryCollector *, hknpCollisionQueryCollector *)> &), &_initializeUnwrapShapeCastFunctions>;
 template void hkArrayBase<hkHandle<unsigned int, 2147483647, hknpConstraintIdDiscriminant>>::_pushBack(hkMemoryAllocator &, hkHandle<unsigned int, 2147483647, hknpConstraintIdDiscriminant> const &);
 template hkResult hkArrayBase<hknpDeactivationState>::_reserve(hkMemoryAllocator &, int);
 template hkResult hkArrayBase<hkBlockStreamBase::LinkedRange>::_reserve(hkMemoryAllocator &, int);
@@ -514,6 +517,7 @@ template hkResult hkArrayBase<hknpSolverSumVelocity>::_reserve(hkMemoryAllocator
 template hkResult hkArrayBase<hknpSolverVelocity>::_reserve(hkMemoryAllocator &, int);
 template void hkArrayBase<hknpDeactivationState>::_setSize(hkMemoryAllocator &, int);
 template void hkArrayBase<hkBlockStreamBase::LinkedRange>::_setSize(hkMemoryAllocator &, int);
+template struct Emit<hknpConstraint & (hknpWorld::*)(hkHandle<unsigned int, 2147483647, hknpConstraintIdDiscriminant>), &hknpWorld::accessConstraint>;
 template struct Emit<hkHandle<unsigned short, 65535, hkTaskGraph::TaskIdDiscriminant> (hkTaskGraph::*)(hkTask *, int), &hkTaskGraph::addTask>;
 template unsigned int hkFlags<hknpWorld::AdditionFlagsEnum, unsigned char>::anyIsSet(unsigned char) const;
 template unsigned int hkFlags<hknpBodyQuality::FlagsEnum, unsigned int>::anyIsSet(unsigned int) const;
@@ -578,6 +582,9 @@ template int hkArrayBase<hknpSolverSumVelocity>::getCapacity() const;
 template int hkArrayBase<hknpSolverVelocity>::getCapacity() const;
 template struct Emit<const hknpConstraint & (hknpConstraintManager::Iterator::*)() const, &hknpConstraintManager::Iterator::getConstraint>;
 template struct Emit<hkHandle<unsigned int, 2147483647, hknpConstraintIdDiscriminant> (hknpConstraintManager::Iterator::*)() const, &hknpConstraintManager::Iterator::getConstraintId>;
+template struct Emit<hknpConstraintManager::Iterator (hknpWorld::*)() const, &hknpWorld::getConstraintIterator>;
+template struct Emit<hknpEventDispatcher * (hknpWorld::*)() const, &hknpWorld::getEventDispatcher>;
+template struct Emit<void (hknpWorld::*)(hknpMotionId, hknpMotionCinfo &) const, &hknpWorld::getMotionCinfo>;
 template int hkArrayBase<unsigned int>::getSize() const;
 template int hkArrayBase<hknpDeactivatedIsland *>::getSize() const;
 template int hkArrayBase<hkTaskGraph::TaskInfo>::getSize() const;
@@ -619,11 +626,6 @@ template hknpBroadPhaseConfig * hkRefPtr<hknpBroadPhaseConfig>::val() const;
 template hknpEventDispatcher * hkRefPtr<hknpEventDispatcher>::val() const;
 template hknpShapeTagCodec * hkRefPtr<hknpShapeTagCodec>::val() const;
 template unsigned int hkHandle<unsigned int, 2147483647, hknpConstraintIdDiscriminant>::value() const;
-
-template struct Emit<hknpConstraint & (hknpWorld::*)(hkHandle<unsigned int, 2147483647, hknpConstraintIdDiscriminant>), &hknpWorld::accessConstraint>;
-template struct Emit<hknpConstraintManager::Iterator (hknpWorld::*)() const, &hknpWorld::getConstraintIterator>;
-template struct Emit<hknpEventDispatcher * (hknpWorld::*)() const, &hknpWorld::getEventDispatcher>;
-template struct Emit<void (hknpWorld::*)(hknpMotionId, hknpMotionCinfo &) const, &hknpWorld::getMotionCinfo>;
 
 // Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
 #pragma inline_depth(0)

@@ -111,6 +111,18 @@ template BSTLocklessQueue::ObjMultiProdCons<NiPointer<BSTempEffect>, 16, 0>::Obj
 template BSTLocklessQueue::ObjMultiProdCons<NiPointer<BSTempEffect>, 2048, 0>::ObjMultiProdCons();
 template BSTLocklessQueue::ObjMultiProdCons<NiPointer<NiAVObject>, 64, 0>::ObjMultiProdCons();
 template BSTLocklessQueue::ObjMultiProdCons<NiPointer<QueuedFile>, 64, 0>::ObjMultiProdCons();
+template BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<TESBoundObject *, 128, 0>, TESBoundObject *, 64, 0>::ObjQueueBase();
+template BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<MuzzleFlash const *, 64, 0>, MuzzleFlash const *, 32, 0>::ObjQueueBase();
+template BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<MovieResource, 8, 0>, MovieResource, 4, 0>::ObjQueueBase();
+template BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, 4096, 0>, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, 2048, 0>::ObjQueueBase();
+template BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, 128, 0>, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, 64, 0>::ObjQueueBase();
+template BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<BSTSmartPointer<BSAnimationGraphManager, ::BSTSmartPointerIntrusiveRefCount>, 128, 0>, BSTSmartPointer<BSAnimationGraphManager, ::BSTSmartPointerIntrusiveRefCount>, 64, 0>::ObjQueueBase();
+template BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<BSTSmartPointer<BipedAnim, ::BSTSmartPointerIntrusiveRefCount>, 128, 0>, BSTSmartPointer<BipedAnim, ::BSTSmartPointerIntrusiveRefCount>, 64, 0>::ObjQueueBase();
+template BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<NiPointer<BSCloneReserver>, 128, 0>, NiPointer<BSCloneReserver>, 64, 0>::ObjQueueBase();
+template BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<NiPointer<BSTempEffect>, 4096, 0>, NiPointer<BSTempEffect>, 2048, 0>::ObjQueueBase();
+template BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<NiPointer<BSTempEffect>, 32, 0>, NiPointer<BSTempEffect>, 16, 0>::ObjQueueBase();
+template BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<NiPointer<NiAVObject>, 128, 0>, NiPointer<NiAVObject>, 64, 0>::ObjQueueBase();
+template BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<NiPointer<QueuedFile>, 128, 0>, NiPointer<QueuedFile>, 64, 0>::ObjQueueBase();
 template BSTLocklessQueue::PtrMultiProdCons<TESBoundObject *, 128, 0>::PtrMultiProdCons();
 template BSTLocklessQueue::PtrMultiProdCons<MuzzleFlash const *, 64, 0>::PtrMultiProdCons();
 template BSTLocklessQueue::PtrMultiProdCons<MovieResource, 8, 0>::PtrMultiProdCons();

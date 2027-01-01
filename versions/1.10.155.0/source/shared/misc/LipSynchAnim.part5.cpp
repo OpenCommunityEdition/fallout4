@@ -1269,75 +1269,6 @@ void* BSResource_StreamRequestGetStreamKey(Object* object)
 }
 }   // namespace f4m_1401d85c0
 
-// @f4 0x1401d8880
-// BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits   bstlocklessqueue.h:386
-namespace f4m_1401d8890 {
-typedef __declspec(align(64)) uint32_t AlignedQueueCounter;
-
-// Queue entry for BSResource::EntryDB<LipSynchAnimDB::DBTraits>.
-// src: RTTI (??_7?$EntryDB@UDBTraits@LipSynchAnimDB@@@BSResource@@6B@)
-struct LipSynchAnimQueueEntry {
-    int64_t nameHash;
-    int64_t pathHash;
-    uint64_t data0;
-    uint64_t data1;
-    uint64_t data2;
-    uint64_t data3;
-    uint64_t data4;
-    uint64_t data5;
-
-    LipSynchAnimQueueEntry()
-        : nameHash(-1),
-          pathHash(-1),
-          data0(0),
-          data1(0),
-          data2(0),
-          data3(0),
-          data4(0),
-          data5(0) {}
-};
-
-template <class T, uint32_t SIZE>
-struct LipSynchAnimPtrMultiProdCons {
-    T* data[SIZE];
-    volatile AlignedQueueCounter start;
-    uint8_t padStart[64];
-    volatile AlignedQueueCounter fetched;
-    uint8_t padFetched[64];
-    volatile AlignedQueueCounter end;
-    uint8_t padEnd[64];
-    volatile AlignedQueueCounter allocated;
-    uint8_t padAllocated[64];
-
-    LipSynchAnimPtrMultiProdCons() {
-        memset(data, 0, sizeof(data));
-        start = 0;
-        end = 0;
-        fetched = 0;
-        allocated = 0;
-    }
-};
-
-extern "C" void BSTLocklessQueue_PtrMultiProdCons_Add(LipSynchAnimPtrMultiProdCons<LipSynchAnimQueueEntry, 128>* queue,
-                              LipSynchAnimQueueEntry* item);
-
-// Lockless object queue base used by BSResource::EntryDB<LipSynchAnimDB::DBTraits>.
-// src: RTTI (??_7?$EntryDB@UDBTraits@LipSynchAnimDB@@@BSResource@@6B@)
-struct LipSynchAnimObjQueueBase {
-    LipSynchAnimQueueEntry entries[64];
-    LipSynchAnimPtrMultiProdCons<LipSynchAnimQueueEntry, 128> queued;
-    LipSynchAnimPtrMultiProdCons<LipSynchAnimQueueEntry, 128> freeList;
-
-    LipSynchAnimObjQueueBase();
-};
-
-LipSynchAnimObjQueueBase::LipSynchAnimObjQueueBase() {
-    for (uint32_t i = 0; i < 64; ++i) {
-        BSTLocklessQueue_PtrMultiProdCons_Add(&freeList, &entries[i]);
-    }
-}
-}   // namespace f4m_1401d8890
-
 // @f4 0x1401d8d30
 // LipSynchAnimDB::`anonymous namespace'::NameContext::NameContext   lipsynchanim.cpp:374
 namespace f4m_1401d8d40 {
@@ -2078,45 +2009,6 @@ int RegisterExitDestructor_LipSynchAnimDB_LipAudioInterface()
     return atexit_f(LipSynchAnimDB_destroy_AudioInterface);
 }
 }   // namespace f4m_1429b27d0
-
-// @f4 0x1429b27d0
-// LipSynchAnimDB::`anonymous namespace'::`dynamic initializer for 'LipID''   lipsynchanim.cpp:383
-namespace f4m_1429b27e0 {
-extern unsigned char DAT_1458dbb80[];
-extern void* DAT_1436d9f40;
-void BSResource_ID_ctor(void*, void*);
-
-void LipSynchAnimDB_init_LipID()
-{
-    BSResource_ID_ctor(DAT_1458dbb80, DAT_1436d9f40);
-}
-}   // namespace f4m_1429b27e0
-
-// @f4 0x1429b27f0
-// LipSynchAnimDB::`dynamic initializer for 'LipVoiceID''   lipsynchanim.cpp:398
-namespace f4m_1429b2800 {
-extern unsigned char LipSynchAnimDB_LipVoiceID[];
-extern void* DAT_1436d9f50;
-void BSResource_ID_ctor(void*, void*);
-
-void LipSynchAnimDB_init_LipVoiceID()
-{
-    BSResource_ID_ctor(LipSynchAnimDB_LipVoiceID, DAT_1436d9f50);
-}
-}   // namespace f4m_1429b2800
-
-// @f4 0x1429b2810
-// LipSynchAnimDB::`anonymous namespace'::`dynamic initializer for 'WavID''   lipsynchanim.cpp:384
-namespace f4m_1429b2820 {
-extern unsigned char DAT_1458dbb90[];
-extern void* DAT_1436d9f48;
-void BSResource_ID_ctor(void*, void*);
-
-void LipSynchAnimDB_init_WavID()
-{
-    BSResource_ID_ctor(DAT_1458dbb90, DAT_1436d9f48);
-}
-}   // namespace f4m_1429b2820
 
 // @f4 0x142b5aca0
 // LipSynchAnimDB::`dynamic atexit destructor for 'AudioInterface''

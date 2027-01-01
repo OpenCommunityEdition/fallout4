@@ -13,27 +13,18 @@
 "?updateEdge@hkgpCgoInternal@f4m_1419f6c40@@QEAAXAEAUProcessConfig@12@PEAUEdgeInfo@12@@Z": "?updateEdge@hkgpCgoInternal@@QEAAXAEAUProcessConfig@1@PEAUEdgeInfo@1@@Z"
 },
 "3": {
-"??$quickSortRecursive@HV?$less@H@hkAlgorithm@f4m_1419efdc0@@@hkAlgorithm@f4m_1419efdc0@@YAXPEAHHHV?$less@H@01@@Z": "??$quickSortRecursive@HV?$less@H@hkAlgorithm@@@hkAlgorithm@@YAXPEAHHHV?$less@H@0@@Z",
-"??$quickSortRecursive@UHTriangle@hkgpCgoInternal@f4m_1419efdc0@@V?$less@UHTriangle@hkgpCgoInternal@f4m_1419efdc0@@@hkAlgorithm@3@@hkAlgorithm@f4m_1419efdc0@@YAXPEAUHTriangle@hkgpCgoInternal@1@HHV?$less@UHTriangle@hkgpCgoInternal@f4m_1419efdc0@@@01@@Z": "??$quickSortRecursive@UHTriangle@hkgpCgoInternal@@V?$less@UHTriangle@hkgpCgoInternal@@@hkAlgorithm@@@hkAlgorithm@@YAXPEAUHTriangle@hkgpCgoInternal@@HHV?$less@UHTriangle@hkgpCgoInternal@@@0@@Z",
-"??$quickSortRecursive@USet@hkgpCgoInternal@f4m_1419efdc0@@V?$greater@USet@hkgpCgoInternal@f4m_1419efdc0@@@hkAlgorithm@3@@hkAlgorithm@f4m_1419efdc0@@YAXPEAUSet@hkgpCgoInternal@1@HHV?$greater@USet@hkgpCgoInternal@f4m_1419efdc0@@@01@@Z": "??$quickSortRecursive@USet@hkgpCgoInternal@@V?$greater@USet@hkgpCgoInternal@@@hkAlgorithm@@@hkAlgorithm@@YAXPEAUSet@hkgpCgoInternal@@HHV?$greater@USet@hkgpCgoInternal@@@0@@Z",
-"??1VertexInfo@hkgpCgoInternal@f4m_1419efdc0@@QEAA@XZ": "??1VertexInfo@hkgpCgoInternal@@QEAA@XZ",
-"??_7?$Box@UUpdateJob@hkgpCgoInternal@f4m_1419f1380@@@hkgpJobQueue@f4m_1419f1380@@6B@": "??_7?$Box@UUpdateJob@hkgpCgoInternal@@@hkgpJobQueue@@6B@",
-"??_7EdgeBarrier@hkgpIndexedMesh@f4m_1419efdc0@@6B@": "??_7EdgeBarrier@hkgpIndexedMesh@@6B@",
 "??_7ICollapse@hkgpCgoInternal@f4m_1419f2f90@@6B@": "??_7ICollapse@hkgpCgoInternal@@6B@",
 "??_7IVertexRemoval@hkgpIndexedMesh@f4m_1419f2f90@@6B@": "??_7IVertexRemoval@hkgpIndexedMesh@@6B@",
 "?DAT_142df14e8@f4m_1419f2f90@@3QBDB": "??_C@_0L@LLJBELAF@Flip?5edge?5?$AA@",
-"?appendFromGeometry@hkgpIndexedMesh@f4m_1419efdc0@@QEAAXAEBUhkGeometry@2@@Z": "?appendFromGeometry@hkgpIndexedMesh@@QEAAXAEBUhkGeometry@@@Z",
 "?checkTwist@hkgpCgoInternal@f4m_1419f2f90@@QEBA_NHHAEBVhkVector4f@@AEBV?$hkArrayBase@UHTriangle@hkgpCgoInternal@f4m_1419f2f90@@@@@Z": "?checkTwist@hkgpCgoInternal@@QEBA_NHHAEBVhkVector4f@@AEBV?$hkArrayBase@UHTriangle@hkgpCgoInternal@@@@@Z",
 "?collapseEdge@hkgpCgoInternal@f4m_1419f2f90@@QEAA_NPEAUEdgeInfo@12@@Z": "?collapseEdge@hkgpCgoInternal@@QEAA_NPEAUEdgeInfo@1@@Z",
 "?collapseEdge@hkgpIndexedMesh@f4m_1419f2f90@@QEAAXUEdge@hkgpIndexedMeshDefinitions@2@PEAU342@PEAUIEdgeCollapse@12@@Z": "?collapseEdge@hkgpIndexedMesh@@QEAAXUEdge@hkgpIndexedMeshDefinitions@@PEAU23@PEAUIEdgeCollapse@1@@Z",
-"?computeSets@hkgpIndexedMesh@f4m_1419efdc0@@QEAAXAEBUEdgeBarrier@12@@Z": "?computeSets@hkgpIndexedMesh@@QEAAXAEBUEdgeBarrier@1@@Z",
 "?computeUnionOfSortedArray@f4m_1419f2f90@@YAXAEBV?$hkArray@UHTriangle@hkgpCgoInternal@f4m_1419f2f90@@UhkContainerHeapAllocator@@@@0AEAV2@@Z": "computeUnionOfSortedArray<hkgpCgoInternal::HTriangle>",
 "?computeUnionOfSortedArray@f4m_1419f34f0@@YAXAEBV?$hkArray@UHTriangle@hkgpCgoInternal@f4m_1419f34f0@@UhkContainerHeapAllocator@@@@0AEAV2@@Z": "computeUnionOfSortedArray<hkgpCgoInternal::HTriangle>",
 "?computeUnionOfSortedArray_2@f4m_1419f2f90@@YAXAEBV?$hkArray@HUhkContainerHeapAllocator@@@@0AEAV2@@Z": "computeUnionOfSortedArray<int>",
 "?flipEdge@hkgpCgoInternal@f4m_1419f2f90@@QEAAXPEAUEdgeInfo@12@@Z": "?flipEdge@hkgpCgoInternal@@QEAAXPEAUEdgeInfo@1@@Z",
 "?flipEdge@hkgpCgoInternal@f4m_1419f34f0@@QEAAXPEAUEdgeInfo@12@@Z": "?flipEdge@hkgpCgoInternal@@QEAAXPEAUEdgeInfo@1@@Z",
 "?flipEdge@hkgpIndexedMesh@f4m_1419f34f0@@QEAA?AUEdge@hkgpIndexedMeshDefinitions@2@U342@@Z": "?flipEdge@hkgpIndexedMesh@@QEAA?AUEdge@hkgpIndexedMeshDefinitions@@U23@@Z",
-"?getBestEdge@hkgpCgoInternal@f4m_1419f1380@@QEAAPEAUEdgeInfo@12@XZ": "?getBestEdge@hkgpCgoInternal@@QEAAPEAUEdgeInfo@1@XZ",
 "?getEdgeInfo@hkgpCgoInternal@f4m_1419f34f0@@QEBAPEAUEdgeInfo@12@UEdge@hkgpIndexedMeshDefinitions@2@@Z": "?getEdgeInfo@hkgpCgoInternal@@QEBAPEAUEdgeInfo@1@UEdge@hkgpIndexedMeshDefinitions@@@Z",
 "?hkAlgorithm_quickSortRecursive@f4m_1419f34f0@@YAXPEAUHTriangle@hkgpCgoInternal@1@HHV?$less@UHTriangle@hkgpCgoInternal@f4m_1419f34f0@@@hkAlgorithm@1@@Z": "??$quickSortRecursive@UHTriangle@hkgpCgoInternal@@V?$less@UHTriangle@hkgpCgoInternal@@@hkAlgorithm@@@hkAlgorithm@@YAXPEAUHTriangle@hkgpCgoInternal@@HHV?$less@UHTriangle@hkgpCgoInternal@@@0@@Z",
 "?hkArrayBase_append@f4m_1419f2f90@@YAXPEAV?$hkArrayBase@H@@AEAVhkMemoryAllocator@@PEBHH@Z": "?_append@?$hkArrayBase@H@@QEAAXAEAVhkMemoryAllocator@@PEBHH@Z",
@@ -41,21 +32,9 @@
 "?hkArray_swap_2@f4m_1419f2f90@@YAXPEAV?$hkArray@UHTriangle@hkgpCgoInternal@f4m_1419f2f90@@UhkContainerHeapAllocator@@@@0@Z": "?swap@?$hkArray@UHTriangle@hkgpCgoInternal@@UhkContainerHeapAllocator@@@@QEAAXAEAV1@@Z",
 "?invalidateEdgeInfo@hkgpCgoInternal@f4m_1419f2f90@@QEAAXPEAUEdgeInfo@12@@Z": "?invalidateEdgeInfo@hkgpCgoInternal@@QEAAXPEAUEdgeInfo@1@@Z",
 "?invalidateEdgeInfo@hkgpCgoInternal@f4m_1419f34f0@@QEAAXPEAUEdgeInfo@12@@Z": "?invalidateEdgeInfo@hkgpCgoInternal@@QEAAXPEAUEdgeInfo@1@@Z",
-"?load@hkgpCgoInternal@f4m_1419efdc0@@QEAAXPEAUhkGeometry@2@@Z": "?load@hkgpCgoInternal@@QEAAXPEAUhkGeometry@@@Z",
-"?next@EdgeIterator@?$hkgpAbstractMesh@UEdge@hkgpIndexedMeshDefinitions@f4m_1419efdc0@@UVertex@23@UTriangle@23@UhkContainerHeapAllocator@@@f4m_1419efdc0@@AEAAXXZ": "?next@EdgeIterator@?$hkgpAbstractMesh@UEdge@hkgpIndexedMeshDefinitions@@UVertex@2@UTriangle@2@UhkContainerHeapAllocator@@@@AEAAXXZ",
-"?preAllocateNodes@?$hkSortedTree@PEAUEdgeInfo@hkgpCgoInternal@f4m_1419efdc0@@U123@H$0BA@@f4m_1419efdc0@@QEAAXH@Z": "?preAllocateNodes@?$hkSortedTree@PEAUEdgeInfo@hkgpCgoInternal@@U12@H$0BA@@@QEAAXH@Z",
-"?push@hkgpJobQueue@f4m_1419f1380@@AEAAXPEAUIJob@12@@Z": "?push@hkgpJobQueue@@AEAAXPEAUIJob@1@@Z",
-"?reset@hkgpCgoInternal@f4m_1419efdc0@@QEAAXXZ": "?reset@hkgpCgoInternal@@QEAAXXZ",
-"?setEdgeInfo@hkgpCgoInternal@f4m_1419efdc0@@QEAAXUEdge@hkgpIndexedMeshDefinitions@2@PEAUEdgeInfo@12@@Z": "?setEdgeInfo@hkgpCgoInternal@@QEAAXUEdge@hkgpIndexedMeshDefinitions@@PEAUEdgeInfo@1@@Z",
 "?setEdgeInfo@hkgpCgoInternal@f4m_1419f34f0@@QEAAXUEdge@hkgpIndexedMeshDefinitions@2@PEAUEdgeInfo@12@@Z": "?setEdgeInfo@hkgpCgoInternal@@QEAAXUEdge@hkgpIndexedMeshDefinitions@@PEAUEdgeInfo@1@@Z",
-"?setSizeAndFill@?$hkBitFieldBase@U?$hkBitFieldStorage@V?$hkArray@IUhkContainerHeapAllocator@@@@@f4m_1419efdc0@@@f4m_1419efdc0@@QEAAXHHH@Z": "?setSizeAndFill@?$hkBitFieldBase@U?$hkBitFieldStorage@V?$hkArray@IUhkContainerHeapAllocator@@@@@@@@QEAAXHHH@Z",
-"?update@hkgpCgoInternal@f4m_1419efdc0@@QEAA_NXZ": "?update@hkgpCgoInternal@@QEAA_NXZ",
-"?update@hkgpCgoInternal@f4m_1419f1380@@QEAA_NXZ": "?update@hkgpCgoInternal@@QEAA_NXZ",
-"?updateEdge@hkgpCgoInternal@f4m_1419f1380@@QEAAXAEAUProcessConfig@12@PEAUEdgeInfo@12@@Z": "?updateEdge@hkgpCgoInternal@@QEAAXAEAUProcessConfig@1@PEAUEdgeInfo@1@@Z",
 "?updatePlane@hkgpCgoInternal@f4m_1419f2f90@@QEAAXPEBUTriangle@hkgpIndexedMeshDefinitions@2@@Z": "?updatePlane@hkgpCgoInternal@@QEAAXPEBUTriangle@hkgpIndexedMeshDefinitions@@@Z",
-"?updatePlane@hkgpCgoInternal@f4m_1419f34f0@@QEAAXPEBUTriangle@hkgpIndexedMeshDefinitions@2@@Z": "?updatePlane@hkgpCgoInternal@@QEAAXPEBUTriangle@hkgpIndexedMeshDefinitions@@@Z",
-"?waitForCompletion@hkgpJobQueue@f4m_1419f1380@@QEAAXXZ": "?waitForCompletion@hkgpJobQueue@@QEAAXXZ",
-"?weldVertices@hkGeometryUtils@f4m_1419efdc0@@SAXAEAUhkGeometry@2@M@Z": "?weldVertices@hkGeometryUtils@@SAXAEAUhkGeometry@@M@Z"
+"?updatePlane@hkgpCgoInternal@f4m_1419f34f0@@QEAAXPEBUTriangle@hkgpIndexedMeshDefinitions@2@@Z": "?updatePlane@hkgpCgoInternal@@QEAAXPEBUTriangle@hkgpIndexedMeshDefinitions@@@Z"
 },
 "4": {
 "??$quickSortRecursive@UClusterData@hkgpCgo@f4m_1419f5080@@V?$less@UClusterData@hkgpCgo@f4m_1419f5080@@@hkAlgorithm@3@@hkAlgorithm@f4m_1419f5080@@YAXPEAUClusterData@hkgpCgo@1@HHV?$less@UClusterData@hkgpCgo@f4m_1419f5080@@@01@@Z": "??$quickSortRecursive@UClusterData@hkgpCgo@@V?$less@UClusterData@hkgpCgo@@@hkAlgorithm@@@hkAlgorithm@@YAXPEAUClusterData@hkgpCgo@@HHV?$less@UClusterData@hkgpCgo@@@0@@Z"
@@ -79,10 +58,7 @@
 "?validTriangleSet@ICollapse@hkgpCgoInternal@f4m_1419ef660@@UEAA_NAEBV?$hkArrayBase@PEAUTriangle@hkgpIndexedMeshDefinitions@f4m_1419ef660@@@@PEBUVertex@hkgpIndexedMeshDefinitions@3@1@Z": "?validTriangleSet@ICollapse@hkgpCgoInternal@@UEAA_NAEBV?$hkArrayBase@PEAUTriangle@hkgpIndexedMeshDefinitions@@@@PEBUVertex@hkgpIndexedMeshDefinitions@@1@Z"
 },
 "6": {
-"?processVertex@hkgpCgoInternal@f4m_1419f2ef0@@QEBA_NAEBUProcessConfig@12@AEBVhkVector4f@@AEAUProcessedVertex@12@@Z": "?processVertex@hkgpCgoInternal@@QEBA_NAEBUProcessConfig@1@AEBVhkVector4f@@AEAUProcessedVertex@1@@Z",
-"?projectVertex@hkgpCgoInternal@f4m_1419f2380@@QEBA_NAEBV?$hkArray@VhkVector4f@@UhkContainerHeapAllocator@@@@AEAVhkVector4f@@@Z": "?projectVertex@hkgpCgoInternal@@QEBA_NAEBV?$hkArray@VhkVector4f@@UhkContainerHeapAllocator@@@@AEAVhkVector4f@@@Z",
-"?projectVertex@hkgpCgoInternal@f4m_1419f2ef0@@QEBA_NAEBV?$hkArray@VhkVector4f@@UhkContainerHeapAllocator@@@@AEAVhkVector4f@@@Z": "?projectVertex@hkgpCgoInternal@@QEBA_NAEBV?$hkArray@VhkVector4f@@UhkContainerHeapAllocator@@@@AEAVhkVector4f@@@Z",
-"?solveVertex@hkgpCgoInternal@f4m_1419f2ef0@@QEBA_NAEAUProcessConfig@12@_NAEBVhkVector4f@@@Z": "?solveVertex@hkgpCgoInternal@@QEBA_NAEAUProcessConfig@1@_NAEBVhkVector4f@@@Z"
+"?projectVertex@hkgpCgoInternal@f4m_1419f2380@@QEBA_NAEBV?$hkArray@VhkVector4f@@UhkContainerHeapAllocator@@@@AEAVhkVector4f@@@Z": "?projectVertex@hkgpCgoInternal@@QEBA_NAEBV?$hkArray@VhkVector4f@@UhkContainerHeapAllocator@@@@AEAVhkVector4f@@@Z"
 },
 "7": {
 "?checkTwist@hkgpCgoInternal@f4m_1419f1750@@QEBA_NHHAEBVhkVector4f@@AEBV?$hkArrayBase@UHTriangle@hkgpCgoInternal@f4m_1419f1750@@@@@Z": "?checkTwist@hkgpCgoInternal@@QEBA_NHHAEBVhkVector4f@@AEBV?$hkArrayBase@UHTriangle@hkgpCgoInternal@@@@@Z",
@@ -102,7 +78,6 @@
 "??$computeUnionOfSortedArray@UHTriangle@hkgpCgoInternal@f4m_1419f4780@@U?$ArrayCollector@UHTriangle@hkgpCgoInternal@f4m_1419f4780@@@23@@f4m_1419f4780@@YAXAEBV?$hkArray@UHTriangle@hkgpCgoInternal@f4m_1419f4780@@UhkContainerHeapAllocator@@@@0AEAU?$ArrayCollector@UHTriangle@hkgpCgoInternal@f4m_1419f4780@@@hkgpCgoInternal@0@@Z": "computeUnionOfSortedArray<hkgpCgoInternal::HTriangle,hkgpCgoInternal::ArrayCollector<hkgpCgoInternal::HTriangle> >",
 "??$quickSortRecursive@MV?$less@M@hkAlgorithm@f4m_1419f1600@@@hkAlgorithm@f4m_1419f1600@@YAXPEAMHHV?$less@M@01@@Z": "??$quickSortRecursive@MV?$less@M@hkAlgorithm@@@hkAlgorithm@@YAXPEAMHHV?$less@M@0@@Z",
 "??1VertexInfo@hkgpCgoInternal@f4m_1419ef9d0@@QEAA@XZ": "??1VertexInfo@hkgpCgoInternal@@QEAA@XZ",
-"?DAT_142cbf224@f4m_1419f15a0@@3MA": "__real@7f7fffee",
 "?DAT_142cbf224@f4m_1419f53a0@@3MB": "__real@7f7fffee",
 "?DAT_142de1458@f4m_1419f5c50@@3PAEA": "??_7IVertexRemoval@hkgpIndexedMesh@@6B@",
 "?DAT_143828470@f4m_1419f45e0@@3T__m128@@A": "?g_vectorfConstants@@3QBT__m128@@B+0x20",
@@ -123,7 +98,6 @@
 "?computeUnionOfSortedArray_f@f4m_1419f3ce0@@YAXPEAX00@Z": "computeUnionOfSortedArray<hkgpCgoInternal::HTriangle>",
 "?computeUnionOfSortedArray_f@f4m_1419f4660@@YAXAEBUSortedArray@hkgpCgoInternal@1@0AEAU231@@Z": "computeUnionOfSortedArray<hkgpCgoInternal::HTriangle>",
 "?cos_1419ef370@hkMath@f4m_1419ef370@@YAMM@Z": "hkMath::cos",
-"?getBestEdge@hkgpCgoInternal@f4m_1419f15a0@@QEAAPEAUEdgeInfo@12@XZ": "?getBestEdge@hkgpCgoInternal@@QEAAPEAUEdgeInfo@1@XZ",
 "?getRing@hkgpCgoInternal@f4m_1419f3ce0@@QEBAXHHPEAX@Z": "?getRing@hkgpCgoInternal@@QEBAXHHAEAV?$hkArray@UHTriangle@hkgpCgoInternal@@UhkContainerHeapAllocator@@@@@Z",
 "?hkAlgorithm_quickSortRecursive_4@f4m_1419f4ea0@@YAXPEAVHTriangle@1@HHVLess@1@@Z": "??$quickSortRecursive@UHTriangle@hkgpCgoInternal@@V?$less@UHTriangle@hkgpCgoInternal@@@hkAlgorithm@@@hkAlgorithm@@YAXPEAUHTriangle@hkgpCgoInternal@@HHV?$less@UHTriangle@hkgpCgoInternal@@@0@@Z",
 "?hkAlgorithm_quickSortRecursive_4@hkAlgorithm@f4m_1419f51c0@@YAXPEAUHTriangle@hkgpCgoInternal@2@HHU?$less@UHTriangle@hkgpCgoInternal@f4m_1419f51c0@@@12@@Z": "??$quickSortRecursive@UHTriangle@hkgpCgoInternal@@V?$less@UHTriangle@hkgpCgoInternal@@@hkAlgorithm@@@hkAlgorithm@@YAXPEAUHTriangle@hkgpCgoInternal@@HHV?$less@UHTriangle@hkgpCgoInternal@@@0@@Z",
@@ -152,7 +126,6 @@
 "?processVertex@hkgpCgoInternal@f4m_1419f24b0@@QEBA_NAEBUProcessConfig@12@AEBVhkVector4f@@AEAUProcessedVertex@12@@Z": "?processVertex@hkgpCgoInternal@@QEBA_NAEBUProcessConfig@1@AEBVhkVector4f@@AEAUProcessedVertex@1@@Z",
 "?projectOnPlanes_f@f4m_1419f45e0@@YAXPEAUVector4List_1419f45e0@1@PEBT__m128@@PEAT3@@Z": "projectOnPlanes",
 "?quadCos_1419ef240@hkMath@f4m_1419ef240@@YA?AT__m128@@AEBT3@@Z": "hkMath::quadCos",
-"?removeEdgeInfoFromInvalidQueue@hkgpCgoInternal@f4m_1419f3c80@@QEAAXPEAUEdgeInfo@12@@Z": "?removeEdgeInfoFromInvalidQueue@hkgpCgoInternal@@QEAAXPEAUEdgeInfo@1@@Z",
 "?removeNode@?$hkSortedTree@PEAUEdgeInfo@hkgpCgoInternal@f4m_1419f6930@@UCompareValues@hkSortedTreeBase@3@H$09@f4m_1419f6930@@QEAAXH@Z": "?removeNode@?$hkSortedTree@PEAUEdgeInfo@hkgpCgoInternal@@U12@H$0BA@@@QEAAXH@Z",
 "?reset@hkgpCgoInternal@f4m_1419ef9d0@@QEAAXXZ": "?reset@hkgpCgoInternal@@QEAAXXZ",
 "?updatePlane@hkgpCgoInternal@f4m_1419f2100@@QEAAXPEBUTriangle@hkgpIndexedMeshDefinitions@2@@Z": "?updatePlane@hkgpCgoInternal@@QEAAXPEBUTriangle@hkgpIndexedMeshDefinitions@@@Z",

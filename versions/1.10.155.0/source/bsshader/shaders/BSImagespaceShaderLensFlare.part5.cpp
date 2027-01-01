@@ -859,42 +859,6 @@ void* BSLensFlareSpriteRenderData_GetLoadedTexture(Object* apArg1)
 }
 }   // namespace f4m_14281a770
 
-// @f4 0x142b4b640
-// `dynamic initializer for 'BSImagespaceShaderLensFlare::SceneLights''   bsimagespaceshaderlensflare.cpp:39
-namespace f4m_142b4b650 {
-extern unsigned char BSImagespaceShaderLensFlare_SceneLights[];
-extern unsigned char DAT_146722c00[];
-void BSTArrayBase_ctor(void*);
-void BSTArrayHeapAllocator_ctor(void*);
-void atexit_f(void (*)());
-void destroy_SceneLights();
-
-void init_SceneLights()
-{
-    BSTArrayHeapAllocator_ctor(BSImagespaceShaderLensFlare_SceneLights);
-    BSTArrayBase_ctor(DAT_146722c00);
-    atexit_f(destroy_SceneLights);
-}
-}   // namespace f4m_142b4b650
-
-// @f4 0x142b4b670
-// `anonymous namespace'::`dynamic initializer for 'LightPosData''   bsimagespaceshaderlensflare.cpp:53
-namespace f4m_142b4b680 {
-extern uint64_t DAT_146722c28;
-
-void init_LightPosData()
-{
-    int i = 15;
-    uint64_t* p = &DAT_146722c28;
-    for (; i >= 0; --i)
-    {
-        p[-1] = 0;
-        p[0] = 0;
-        p += 2;
-    }
-}
-}   // namespace f4m_142b4b680
-
 // @f4 0x142b4b770
 // `anonymous namespace'::`dynamic initializer for 'spLensFlareSprite''   bsimagespaceshaderlensflare.cpp:46
 namespace f4m_142b4b780 {
@@ -906,68 +870,6 @@ void init_spLensFlareSprite()
     atexit_f(destroy_spLensFlareSprite);
 }
 }   // namespace f4m_142b4b780
-
-// @f4 0x142c09000
-// `dynamic atexit destructor for 'BSImagespaceShaderLensFlare::SceneLights''
-namespace f4m_142c09010 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    Object2* m0; // +0x0
-};
-
-struct Object2
-{
-    virtual void vf0();
-    virtual void vf1();
-    int m8; // +0x8
-};
-
-
-extern int DAT_146722c00;
-extern void* BSImagespaceShaderLensFlare_SceneLights;
-void BSTArrayBase_dtor(void*);
-void BSTArrayHeapAllocator_Deallocate(void*);
-void BSTArrayHeapAllocator_dtor(void*);
-
-void destroy_SceneLights()
-{
-    Object* value7 = (Object*)BSImagespaceShaderLensFlare_SceneLights;
-    if (BSImagespaceShaderLensFlare_SceneLights != 0)
-    {
-        Object* value6 = (Object*)BSImagespaceShaderLensFlare_SceneLights;
-        if (DAT_146722c00 != 0)
-        {
-            void* value = BSImagespaceShaderLensFlare_SceneLights;
-            int value2 = DAT_146722c00;
-            Object* cur = (Object*)value;
-            unsigned __int64 cur2 = (unsigned int)value2;
-            do
-            {
-                if (cur->m0 != 0)
-                {
-                    Object2* value5 = cur->m0;
-                    long count0 = _InterlockedDecrement((long*)&cur->m0->m8);
-                    if (count0 == 0)
-                    {
-                        value5->vf1();
-                    }
-                }
-                cur = (Object*)((uint8_t*)cur + 0x8);
-                cur2 = cur2 - 1;
-            } while ((cur2) != 0);
-            value6 = cur;
-        }
-        BSTArrayHeapAllocator_Deallocate(&BSImagespaceShaderLensFlare_SceneLights);
-        DAT_146722c00 = 0;
-        value7 = value6;
-    }
-    BSTArrayBase_dtor(&DAT_146722c00);
-    BSTArrayHeapAllocator_dtor(&BSImagespaceShaderLensFlare_SceneLights);
-}
-}   // namespace f4m_142c09010
 
 // @f4 0x142c09100
 // `anonymous namespace'::`dynamic atexit destructor for 'spLensFlareSprite''

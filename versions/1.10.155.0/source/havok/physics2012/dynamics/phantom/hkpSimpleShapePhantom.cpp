@@ -2,9 +2,11 @@
 #include "havok/physics2012/collide/agent/collidable/hkpcollidable.h"
 #include "havok/physics2012/collide/broadphase/hkpbroadphasehandle.h"
 #include "havok/physics2012/collide/dispatch/broadphase/hkptypedbroadphasehandle.h"
+#include "havok/physics2012/dynamics/phantom/hkpsimpleshapephantom.h"
 #include "havok/source/physics2012/dynamics/phantom/hkpsimpleshapephantom.h"
 
-hkpSimpleShapePhantom::~hkpSimpleShapePhantom() {}
+hkpSimpleShapePhantom::~hkpSimpleShapePhantom() {
+}
 
 hkpPhantomType hkpSimpleShapePhantom::getType() const {
     return HK_PHANTOM_SIMPLE_SHAPE;

@@ -89,31 +89,3 @@ int HandleOwner::BSPCOrbisGamepadDevice_ResetDeviceLight()
 	return scePadResetLightBar(m_handle);
 }
 }   // namespace f4m_141b33d50
-
-// @f4 0x141b33d50
-// BSPCOrbisGamepadDevice::NormalizeThumbstickValue   bspcorbisgamepaddevice.cpp:41
-namespace f4m_141b33d60 {
-class BSPCOrbisGamepadDevice;
-
-float BSGamepadDevice_FLerp(float outLow, float outHigh, float inLow, float inHigh, float value);  // maps value from [inLow, inHigh] to [outLow, outHigh]
-
-// src: modding community (NiClamp, inlined)
-inline float ClampStick(float value, float low, float high)
-{
-    if (value > high) {
-        return high;
-    }
-    if (!(value >= low)) {
-        return low;
-    }
-    return value;
-}
-
-// src: RTTI (slot 12 of BSPCOrbisGamepadDevice's vtable); the function's name is not known. Turns the raw stick
-// position (0..255 per axis) into [-1, 1] on both axes; the vertical axis is flipped.
-void BSPCOrbisGamepadDevice_NormalizeThumbstickValue(BSPCOrbisGamepadDevice* device, int x, int y, float* outX, float* outY)
-{
-    *outX = ClampStick(BSGamepadDevice_FLerp(-1.0f, 1.0f, 0.0f, 255.0f, (float)x), -1.0f, 1.0f);
-    *outY = ClampStick(BSGamepadDevice_FLerp(-1.0f, 1.0f, 255.0f, 0.0f, (float)y), -1.0f, 1.0f);
-}
-}   // namespace f4m_141b33d60

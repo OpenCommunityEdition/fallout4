@@ -1,8 +1,6 @@
 {
 "3": {
-"?allocateFromNewSlab@hkLifoAllocator@f4m_141506d40@@IEAAPEAXH@Z": "?allocateFromNewSlab@hkLifoAllocator@@IEAAPEAXH@Z",
 "?allocateFromNewSlab@hkLifoAllocator@f4m_141506dc0@@IEAAPEAXH@Z": "?allocateFromNewSlab@hkLifoAllocator@@IEAAPEAXH@Z",
-"?blockAlloc@hkLifoAllocator@f4m_141506d40@@UEAAPEAXH@Z": "?blockAlloc@hkLifoAllocator@@UEAAPEAXH@Z",
 "?bufAlloc@hkLifoAllocator@f4m_141506dc0@@UEAAPEAXAEAH@Z": "?bufAlloc@hkLifoAllocator@@UEAAPEAXAEAH@Z",
 "?bufFree@hkLifoAllocator@f4m_141506e00@@UEAAXPEAXH@Z": "?bufFree@hkLifoAllocator@@UEAAXPEAXH@Z",
 "?hkLifoAllocator_allocateFromNewSlab@Lifo_141506f20@f4m_141506f20@@QEAAPEAXH@Z": "?allocateFromNewSlab@hkLifoAllocator@@IEAAPEAXH@Z",

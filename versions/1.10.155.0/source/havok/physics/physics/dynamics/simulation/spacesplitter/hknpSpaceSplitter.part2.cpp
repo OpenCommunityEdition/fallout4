@@ -1,40 +1,6 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 
-// @f4 0x141777250
-// hknpSpaceSplitter::initSortedLinks   hknpspacesplitter.cpp:149
-namespace f4m_141777260 {
-struct hknpSpaceSplitter {
-    struct Link {
-        hkUint8 m_a;
-        hkUint8 m_b;
-        Link() {}
-        Link(hkUint8 a, hkUint8 b) : m_a(a), m_b(b) {}
-    };
-    static void scheduleLinks(int n, int numLinks, Link* inLinks, Link* outLinks);
-};
-
-struct SplitterTarget_777260 {
-    hkUint64 m_pad;
-    hkArray<hknpSpaceSplitter::Link> m_links;
-
-    void init(int n);
-};
-
-void SplitterTarget_777260::init(int n) {
-    int numLinks = (n * (n + 1)) >> 1;
-    hkArray<hknpSpaceSplitter::Link> links;
-    for (int s = 0; s < n; ++s) {
-        for (int i = 0; i + s < n; ++i) {
-            hknpSpaceSplitter::Link l((hkUint8)i, (hkUint8)(i + s));
-            links.pushBack(l);
-        }
-    }
-    m_links.setSize(links.getSize());
-    hknpSpaceSplitter::scheduleLinks(n, numLinks, links.begin(), m_links.begin());
-}
-}   // namespace f4m_141777260
-
 // @f4 0x1417773b0
 // hknpSpaceSplitter::scheduleLinks   hknpspacesplitter.cpp:69
 namespace f4m_1417773c0 {
@@ -96,34 +62,3 @@ void hknpSpaceSplitter::scheduleLinks(int numCells, int numLinks,
   }
 }
 }   // namespace f4m_1417773c0
-
-// @f4 0x141777680
-// hknpSingleCellSpaceSplitter::hknpSingleCellSpaceSplitter   hknpspacesplitter.cpp:181
-namespace f4m_141777690 {
-class hknpSpaceSplitter : public hkBaseObject {
-public:
-    enum SpaceSplitterType { SINGLE_CELL = 0 };
-    struct Link {
-        hkUint8 m_cellA, m_cellB;
-        Link() {}
-        Link(hkUint8 a, hkUint8 b):m_cellA(a),m_cellB(b) {}
-    };
-    hkArray<Link> m_linksSortedForMultithreadedSolving;
-    hkPadSpu<unsigned int> m_type;
-    hkPadSpu<int> m_numGridCells;
-    hkPadSpu<int> m_numLinks;
-    hknpSpaceSplitter(SpaceSplitterType type);
-    void setNumCells(int count);
-};
-class hknpSingleCellSpaceSplitter : public hknpSpaceSplitter {
-public:
-    hknpSingleCellSpaceSplitter();
-    virtual ~hknpSingleCellSpaceSplitter();
-};
-// src: PC_PDB_2019 0x141777690
-hknpSingleCellSpaceSplitter::hknpSingleCellSpaceSplitter():hknpSpaceSplitter(SINGLE_CELL) {
-    setNumCells(1);
-    m_linksSortedForMultithreadedSolving.setSize(1);
-    m_linksSortedForMultithreadedSolving[0] = Link(0,0);
-}
-}   // namespace f4m_141777690

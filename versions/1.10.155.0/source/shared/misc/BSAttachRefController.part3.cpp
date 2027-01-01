@@ -378,19 +378,3 @@ void* BSAttachRefController_scalar_deleting_destructor(Object* apArg1, int apArg
     return apArg1;
 }
 }   // namespace f4m_1401c9750
-
-// @f4 0x1429af8f0
-// `dynamic initializer for 'BSAttachRefController::ms_RTTI''   bsattachrefcontroller.cpp:25
-namespace f4m_1429af900 {
-extern "C" {
-void NiRTTI_ctor(void* a, const char* name, void* c);
-extern uint8_t BSAttachRefController_ms_RTTI;
-extern uint8_t NiTimeController_ms_RTTI;
-}
-
-// src: string BSAttachRefController; registers this Gamebryo type.
-void RegisterType_BSAttachRefController()
-{
-    NiRTTI_ctor(&BSAttachRefController_ms_RTTI, "BSAttachRefController", &NiTimeController_ms_RTTI);
-}
-}   // namespace f4m_1429af900

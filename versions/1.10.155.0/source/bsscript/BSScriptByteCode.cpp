@@ -2,6 +2,12 @@
 #include "bscore/win32/bsmemoryutility_win32.inl"
 #include "bsscript/bsscriptbytecode.h"
 
+namespace BSScript { namespace ByteCode {
+
+const BSScript::ByteCode::Argument BSScript::ByteCode::Argument::NoneArgument;
+
+}}  // namespace BSScript::ByteCode
+
 void BSScript::ByteCode::Argument::Swap(BSScript::ByteCode::Argument &arOther) {
     if (&arOther == this)
         return;

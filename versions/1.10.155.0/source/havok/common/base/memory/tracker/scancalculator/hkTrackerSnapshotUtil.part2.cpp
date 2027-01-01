@@ -1,25 +1,6 @@
 #include "f4_common.h"
 #include "havok_base.h"
 
-// @f4 0x141a9dd00
-// hkTrackerSnapshotUtil::createSnapshot   hktrackersnapshotutil.cpp:22
-namespace f4m_141a9dd10 {
-extern uint64_t makeSnapshot_f(uint64_t);
-extern void hkTrackerSnapshot_ctor(uint64_t);
-extern void hkTrackerSnapshot_dtor(uint64_t);
-
-uint64_t hkTrackerSnapshotUtil_createSnapshot(void)
-{
-  uint64_t value1;
-  uint8_t buffer98 [144];
-
-  hkTrackerSnapshot_ctor((uint64_t)(buffer98));
-  value1 = makeSnapshot_f((uint64_t)(buffer98));
-  hkTrackerSnapshot_dtor((uint64_t)(buffer98));
-  return value1;
-}
-}   // namespace f4m_141a9dd10
-
 // @f4 0x141a9dd40
 // hkTrackerSnapshotUtil::createSnapshot   hktrackersnapshotutil.cpp:28
 namespace f4m_141a9dd50 {

@@ -28,7 +28,6 @@
 "DAT_142c48d60": "__real@3f800000"
 },
 "5": {
-"?FUN@f4m_1418a8360@@YAXPEAX00HM@Z": "?getApproxCurrentPoseWorldSpace@hkbRagdollUtils@@SAXPEAVhkbPhysicsInterface@@PEAVhkbRagdollInterface@@PEAVhkQsTransformf@@HM@Z",
 "?accumulateRagdollBoneCenterOfMassFromModelPose@hkbRagdollUtils@f4m_1418a87f0@@SAXHAEAVhkbPhysicsInterface@2@AEBVhkbRagdollInterface@2@PEBVhkQsTransformf@2@AEBV52@AEAVhkVector4f@2@AEAM@Z": "?accumulateRagdollBoneCenterOfMassFromModelPose@hkbRagdollUtils@@SAXHAEAVhkbPhysicsInterface@@AEBVhkbRagdollInterface@@PEBVhkQsTransformf@@AEBV4@AEAVhkVector4f@@AEAM@Z",
 "?addCharacterPropertyToRagdollRigidBodies@hkbRagdollUtils@f4m_1418a7160@@SAXPEAVhkbPhysicsInterface@2@PEAVhkbCharacter@2@GPEAHH@Z": "?addCharacterPropertyToRagdollRigidBodies@hkbRagdollUtils@@SAXPEAVhkbPhysicsInterface@@PEAVhkbCharacter@@GPEAHH@Z",
 "?computeRagdollBoneCenterOfMassFromModelPose@hkbRagdollUtils@f4m_1418a8460@@SAXHPEAVhkbPhysicsInterface@2@PEBVhkbRagdollInterface@2@PEBVhkQsTransformf@2@AEBV52@AEAVhkVector4f@2@@Z": "?computeRagdollBoneCenterOfMassFromModelPose@hkbRagdollUtils@@SAXHPEAVhkbPhysicsInterface@@PEBVhkbRagdollInterface@@PEBVhkQsTransformf@@AEBV4@AEAVhkVector4f@@@Z",
@@ -42,7 +41,6 @@
 "?hkaSkeletonMapper_mapPose@f4m_1418a8c10@@YAXPEBUhkaSkeletonMapper_x@1@PEBUhkQsTransformf_x@1@1PEAU31@H@Z": "?mapPose@hkaSkeletonMapper@@QEBAXPEBVhkQsTransformf@@0PEAV2@W4ConstraintSource@1@@Z",
 "?hkaSkeletonUtils_transformLocalPoseToModelPose@f4m_1418a8c10@@YAXHPEBFPEBUhkQsTransformf_x@1@PEAU21@@Z": "?transformLocalPoseToModelPose@hkaSkeletonUtils@@SAXHPEBFPEIBVhkQsTransformf@@PEIAV2@@Z",
 "?hkbRagdollUtils_driveControllerToPose@f4m_1418a83f0@@YAXPEAUSource_1418a83f0@1@PEAX1PEAUContext_1418a83f0@1@E_K3M333PEAPEAUTarget_1418a83f0@1@@Z": "?driveControllerToPose@hkbRagdollUtils@@SAXPEAVhkbPhysicsInterface@@AEAUhkbRagdollControllerSetup@@AEAUhkbRagdollControllerInstanceSetup@@AEAUhkbRagdollControllerData@@VhkBool@@PEAMHMPEBVhkQsTransformf@@HAEBV7@AEAPEAVhkbRagdollController@@@Z",
-"?hkbRagdollUtils_getApproxCurrentPoseWorldSpaceInternal@f4m_1418a8360@@YAXPEAX0H0M@Z": "?getApproxCurrentPoseWorldSpaceInternal@hkbRagdollUtils@@KAXPEAVhkbPhysicsInterface@@PEAVhkbRagdollInterface@@HAEAVhkQsTransformf@@M@Z",
 "?hkbRagdollUtils_mapAnimationPoseLocalToRagdollPoseModel@f4m_1418a8c10@@YAXPEBUhkQsTransformf_x@1@PEBUhkaSkeletonMapper_x@1@PEAU21@@Z": "?mapAnimationPoseLocalToRagdollPoseModel@hkbRagdollUtils@@SAXPEBVhkQsTransformf@@PEBVhkaSkeletonMapper@@PEAV2@@Z",
 "?setPoseAndVelocitiesModelSpace@hkbRagdollUtils@f4m_1418a7e00@@SAXPEAVhkbPhysicsInterface@2@PEAVhkbRagdollInterface@2@PEBVhkQsTransformf@@HAEBV5@2H3M@Z": "?setPoseAndVelocitiesModelSpace@hkbRagdollUtils@@SAXPEAVhkbPhysicsInterface@@PEAVhkbRagdollInterface@@PEBVhkQsTransformf@@HAEBV4@2H3M@Z",
 "?setRigidBodyProperty@hkbPhysicsInterface@f4m_1418a9130@@QEBAXPEAVhkReferencedObject@2@GThkSimplePropertyValue@2@@Z": "?setRigidBodyProperty@hkbPhysicsInterface@@QEBAXPEAVhkReferencedObject@@GUhkSimplePropertyValue@@@Z",

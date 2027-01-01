@@ -18,3 +18,7 @@ void hkSolverAllocator::blockFree(void *apBuffer, int aiValue) {
 void *hkSolverAllocator::bufAlloc(int &arValue) {
     return allocate(arValue, false);
 }
+
+bool hkSolverAllocator::canAllocSingleBlock(int numBytes) {
+    return numBytes <= static_cast<int>(m_bufferEnd - m_bufferStart);
+}

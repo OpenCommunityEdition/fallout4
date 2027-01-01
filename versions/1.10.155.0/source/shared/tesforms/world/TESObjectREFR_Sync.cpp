@@ -1,9 +1,11 @@
 #include "bscore/memorycontexttracker.h"
 #include "bscore/memorydefs.h"
+#include "bscore/memorymanager.h"
 #include "bshavok/bhknpcollisionobject.h"
 #include "bsmain/bspointerhandle.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/nicloningprocess.h"
+#include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nirtti.h"
 #include "gamebryo/corelibs/nimain/nitimecontroller.h"
 #include "gamebryo/corelibs/nimain/nitransform.h"
@@ -12,6 +14,7 @@
 
 #undef BS_FILE
 #define BS_FILE "..\\Shared\\TESForms\\World\\TESObjectREFR_Sync.cpp"
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 namespace TESObjectREFRSync {
 
@@ -31,6 +34,14 @@ NiAVObject *REFRSyncController::GetAVTarget() const {
 
 REFRSyncController::REFRSyncController() {
     ExtraTrans.m_fScale = 1.0f;
+}
+
+NiObject *REFRSyncController::CreateClone(NiCloningProcess &arCloneData) {
+    AutoMemContext memContext(MC_GB_ANIMATION, true, __FILE__, __LINE__);
+    REFRSyncController *pREFRSyncController = new REFRSyncController;
+    etMemContextS = MC_GB_ANIMATION;
+    NiTimeController::CopyMembers(pREFRSyncController, arCloneData);
+    return pREFRSyncController;
 }
 
 void REFRSyncController::CopyMembers(REFRSyncController *pDest, NiCloningProcess &arCloneData) {

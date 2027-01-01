@@ -275,32 +275,6 @@ bool ReferenceInitialData::GetLocationCellAndWorld(TESObjectCELL*& arpCell, TESW
 }
 }   // namespace f4m_140cea910
 
-// @f4 0x140cea9f0
-// ReferenceInitialData::GetOriginalLocationCellAndWorld   bgssaveloadinitialdata.cpp:152
-namespace f4m_140ceaa00 {
-char* TESForm_GetFormByNumericID(uint32_t);
-bool GetLocationCellOrWorld_f(char*, char*, char*);
-char* TESWorldSpace_GetCellFromKey(char*, uint32_t, uint16_t);
-
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-bool ReferenceInitialData_GetOriginalLocationCellAndWorld(char* arg0, char* arg1, char* arg2)
-{
-    uint32_t value1 = *reinterpret_cast<uint32_t*>((arg0 + 0x8));
-    char* result2 = TESForm_GetFormByNumericID(value1);
-    bool result3 = GetLocationCellOrWorld_f(result2, arg1, arg2);
-    char* value4 = *reinterpret_cast<char**>(arg2);
-    if (value4 != 0) {
-        int16_t value5 = *reinterpret_cast<int16_t*>((arg0 + 0xC));
-        uint16_t value6 = *reinterpret_cast<uint16_t*>((arg0 + 0x10));
-        uint32_t value7 = value5 << 0x10;
-        uint32_t value8 = value7 | value6;
-        char* result9 = TESWorldSpace_GetCellFromKey(value4, value8, value6);
-        *reinterpret_cast<char**>(arg1) = result9;
-    }
-    return result3;
-}
-}   // namespace f4m_140ceaa00
-
 // @f4 0x140ceaa70
 // BGSSaveLoadInitialData::GetInitialDataType   bgssaveloadinitialdata.cpp:167
 namespace f4m_140ceaa80 {
@@ -560,28 +534,6 @@ uint64_t BGSSaveLoadInitialData_LoadInitialDataStruct_2(uint64_t argument1,int a
   return value1;
 }
 }   // namespace f4m_140cead00
-
-// @f4 0x140cead70
-// BGSSaveLoadInitialData::LoadInitialDataStruct   bgssaveloadinitialdata.cpp:271
-namespace f4m_140cead80 {
-extern uint8_t BGSSaveLoadInitialData_iInitialDataTypeData[];
-void BGSUnloadedFormBuffer_CopyData(uint64_t, uint64_t, uint64_t);
-uint64_t BGSSaveLoadInitialData_LoadInitialDataStruct(uint64_t, uint32_t, uint64_t);
-
-uint64_t BGSSaveLoadInitialData_LoadInitialDataStruct_3(uint64_t argument1,int argument2,uint64_t argument3)
-
-{
-  uint64_t value1;
-  uint8_t value2 [128];
-  
-  if (argument2 == 0) {
-    return 0;
-  }
-  BGSUnloadedFormBuffer_CopyData((uint64_t)(argument1),(uint64_t)(value2),(uint64_t)(*(uint8_t *)((int64_t)argument2 * 3 + reinterpret_cast<uintptr_t>(BGSSaveLoadInitialData_iInitialDataTypeData))));
-  value1 = BGSSaveLoadInitialData_LoadInitialDataStruct((uint64_t)(value2),(uint32_t)(argument2),(uint64_t)(argument3));
-  return value1;
-}
-}   // namespace f4m_140cead80
 
 // @f4 0x140ceade0
 // BGSSaveLoadInitialData::LoadInitialDataStruct   bgssaveloadinitialdata.cpp:289
@@ -1165,55 +1117,6 @@ BGSSaveLoadInitialData::SaveInitialData(BGSSaveFormBuffer *apSaveGameBuffer,
   return eType;
 }
 }   // namespace f4m_140ceb030
-
-// @f4 0x140cebf70
-// `anonymous namespace'::GetSaveLocationFormForRef   bgssaveloadinitialdata.cpp:41
-namespace f4m_140cebf80 {
-// src: reasoned (field offset only)
-class TESForm {
-public:
-    bool GetFlag13() const { return (formFlags >> 13) & 1; }  // src: reasoned
-
-    char pad[0x10];
-    uint32_t formFlags;
-};
-
-class TESWorldSpace : public TESForm {
-};
-
-class TESObjectCELL : public TESForm {
-};
-
-// src: PC_PDB_2019 0x140cebf80
-class TESObjectREFR {
-public:
-    TESWorldSpace* GetWorldspace();
-
-    char pad[0xb8];
-    TESObjectCELL* pParentCell;
-};
-
-namespace {
-
-// src: PC_PDB_2019 0x140cebf80
-TESForm* GetSaveLocationFormForRef(TESObjectREFR* apRef)
-{
-    if (apRef) {
-        TESWorldSpace* worldSpace = apRef->GetWorldspace();
-        TESObjectCELL* cell = apRef->pParentCell;
-        if (worldSpace) {
-            if (!cell)
-                return worldSpace;
-            if (!cell->GetFlag13())
-                return worldSpace;
-        }
-        return cell;
-    }
-    return NULL;
-}
-
-}
-}   // namespace f4m_140cebf80
 
 // @f4 0x142bd8310
 // `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''

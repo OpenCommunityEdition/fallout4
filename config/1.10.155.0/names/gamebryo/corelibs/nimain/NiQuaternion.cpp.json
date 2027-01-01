@@ -7,7 +7,6 @@
 "?Exp@NiQuaternion@f4m_141ba8f50@@SA?AV12@AEBV12@@Z": "?Exp@NiQuaternion@@SA?AV1@AEBV1@@Z",
 "?FromRotation@NiQuaternion@f4m_141ba94c0@@QEAAXAEBVNiMatrix3@2@@Z": "?FromRotation@NiQuaternion@@QEAAXAEBVNiMatrix3@@@Z",
 "?Intermediate@NiQuaternion@f4m_141ba8f50@@SA?AV12@AEBV12@00@Z": "?Intermediate@NiQuaternion@@SA?AV1@AEBV1@00@Z",
-"?NiQuaternion_Log@f4m_141ba8e90@@YA?AUQuaternion@1@AEBU21@@Z": "?Log@NiQuaternion@@SA?AV1@AEBV1@@Z",
 "?NiQuaternion_ToAngleAxis@Quaternion@f4m_141ba9290@@QEAAXPEAM0@Z": "?ToAngleAxis@NiQuaternion@@QEBAXAEAMAEAVNiPoint3@@@Z",
 "?Slerp@NiQuaternion@f4m_141ba8c10@@QEAAXMAEBV12@0@Z": "?Slerp@NiQuaternion@@QEAAXMAEBV1@0@Z",
 "?acosf_f@f4m_141ba9290@@YAMM@Z": "acosf",

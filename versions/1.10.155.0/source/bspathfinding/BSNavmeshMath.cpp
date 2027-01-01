@@ -5,6 +5,7 @@
 #include "bspathfinding/anglesincos.h"
 #include "bspathfinding/bsnavmeshmath.h"
 #include "bspathfinding/bsnavmeshprimitives.h"
+#include "gamebryo/corelibs/nimain/nimath.h"
 #include "gamebryo/corelibs/nimain/nipoint2.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 
@@ -65,6 +66,26 @@ float BSNavmeshMath::DistanceFromSegment2D(const NiPoint3 &arPoint, const NiPoin
     return deltaPointStart.XYLength();
 }
 
+void BSNavmeshMath::ProjectPointOntoSegment2D(const NiPoint2 &aPoint, const NiPoint2 &aSegmentStart, const NiPoint2 &aSegmentEnd, NiPoint2 &arRetPoint) {
+    NiPoint2 v = aSegmentEnd - aSegmentStart;
+    NiPoint2 w = aPoint - aSegmentStart;
+    float c1 = w * v;
+    if (c1 <= 0.0f) {
+        arRetPoint = aSegmentStart;
+    } else {
+        float c2 = v * v;
+        if (c2 <= c1)
+            arRetPoint = aSegmentEnd;
+        else
+            arRetPoint = aSegmentStart + v * (c1 / c2);
+    }
+}
+
+void BSNavmeshMath::ProjectVectorOntoPlane(const NiPoint3 &aVec, const NiPoint3 &aPlaneNormal, NiPoint3 &arRetVector) {
+    arRetVector = aVec;
+    arRetVector -= aPlaneNormal * aVec.Dot(aPlaneNormal);
+}
+
 float Cross2D(const NiPoint3 &arV0, const NiPoint3 &arV1) {
     return arV1.y * arV0.x - arV0.y * arV1.x;
 }
@@ -72,6 +93,22 @@ float Cross2D(const NiPoint3 &arV0, const NiPoint3 &arV1) {
 bool BSNavmeshMath::LineSegment2DIntersection(const NiPoint2 &aSegmentStart, const NiPoint2 &aSegmentEnd, const NiPoint2 &aLineStart,
                                               const NiPoint2 &aLineEnd) {
     return ((aLineStart.x - aSegmentStart.x) * (aLineEnd.y - aSegmentStart.y) - (aLineEnd.x - aSegmentStart.x) * (aLineStart.y - aSegmentStart.y)) * ((aLineStart.x - aSegmentEnd.x) * (aLineEnd.y - aSegmentEnd.y) - (aLineEnd.x - aSegmentEnd.x) * (aLineStart.y - aSegmentEnd.y)) <= 0.0f;
+}
+
+bool BSNavmeshMath::IsIn2DSegment(const NiPoint2 &aPoint, const NiPoint2 &aSegmentStart, const NiPoint2 &aSegmentEnd) {
+    if (aSegmentStart.x != aSegmentEnd.x) {
+        if (aSegmentStart.x <= aPoint.x && aPoint.x <= aSegmentEnd.x)
+            return true;
+        if (aSegmentStart.x >= aPoint.x && aPoint.x >= aSegmentEnd.x)
+            return true;
+    } else {
+        // It is vertical.
+        if (aSegmentStart.y <= aPoint.y && aPoint.y <= aSegmentEnd.y)
+            return true;
+        if (aSegmentStart.y >= aPoint.y && aPoint.y >= aSegmentEnd.y)
+            return true;
+    }
+    return false;
 }
 
 bool BSNavmeshMath::ComputeNormalAngleToTangentsFromPoint(const Sphere &arSphere, const NiPoint3 &arPoint,
@@ -89,6 +126,22 @@ bool BSNavmeshMath::ComputeNormalAngleToTangentsFromPoint(const Sphere &arSphere
     arOutLeftTangentNormAngle.fCos = kDelta.y * fsphereRadiusOverSqrLength + kDelta.x * finvSqrLength;
     arOutLeftTangentNormAngle.fSin = kDelta.y * finvSqrLength - kDelta.x * fsphereRadiusOverSqrLength;
     return true;
+}
+
+float BSNavmeshMath::ArcLength(float afRadius, float afStartAngle, float afGoalAngle, bool abCCW) {
+    float fangleDelta;
+    if (abCCW) {
+        if (afStartAngle > afGoalAngle)
+            fangleDelta = TWOPI + afGoalAngle - afStartAngle;
+        else
+            fangleDelta = afGoalAngle - afStartAngle;
+    } else {
+        if (afGoalAngle > afStartAngle)
+            fangleDelta = TWOPI + afStartAngle - afGoalAngle;
+        else
+            fangleDelta = afStartAngle - afGoalAngle;
+    }
+    return afRadius * fangleDelta;
 }
 
 bool BSNavmeshMath::AngleWithinRange(float afAngle, float afRangeStart, float afRangeEnd, bool abCCW) {

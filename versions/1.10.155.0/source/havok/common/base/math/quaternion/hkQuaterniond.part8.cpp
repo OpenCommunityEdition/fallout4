@@ -620,40 +620,6 @@ double hkMath_cos(const double r)
 }
 }   // namespace f4m_141aace10
 
-// @f4 0x141aacfc0
-// hkQuaterniond::setAxisAngle   hkquaterniond.cpp:26
-namespace f4m_141aacfd0 {
-class hkSimdDouble64
-{
-public:
-    void setFromFloat(const double& x) { m_real = _mm_load1_pd(&x); }
-
-    __m128d m_real;
-};
-
-class hkVector4d
-{
-public:
-    __m128d m_quad[2];
-};
-
-class hkQuaterniond
-{
-public:
-    void setAxisAngle(const hkVector4d& axis, double angle);
-    void setAxisAngle(const hkVector4d& axis, const hkSimdDouble64& angle);
-    hkVector4d m_vec;
-};
-
-// src: PC_PDB_2019 0x141aacfd0
-void hkQuaterniond::setAxisAngle(const hkVector4d& axis, double angle)
-{
-    hkSimdDouble64 a;
-    a.setFromFloat(angle);
-    setAxisAngle(axis, a);
-}
-}   // namespace f4m_141aacfd0
-
 // @f4 0x141aacff0
 // hkQuaterniond::setAxisAngle   hkquaterniond.cpp:15
 namespace f4m_141aad000 {

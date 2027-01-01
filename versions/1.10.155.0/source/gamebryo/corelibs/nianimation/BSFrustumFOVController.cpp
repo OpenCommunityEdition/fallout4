@@ -3,13 +3,17 @@
 #include "bscore/memorymanager.h"
 #include "gamebryo/corelibs/nianimation/bsfrustumfovcontroller.h"
 #include "gamebryo/corelibs/nianimation/nifloatinterpcontroller.h"
+#include "gamebryo/corelibs/nianimation/niinterpolator.h"
 #include "gamebryo/corelibs/nimain/nicamera.h"
 #include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/niobjectnet.h"
 #include "gamebryo/corelibs/nimain/nirtti.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
+#include "gamebryo/corelibs/nimain/nitimecontroller.h"
 
+#undef BS_FILE
+#define BS_FILE "BSFrustumFOVController.cpp"
 extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 BSFrustumFOVController::BSFrustumFOVController() {
@@ -36,6 +40,11 @@ NiObject *BSFrustumFOVController::CreateClone(NiCloningProcess &kCloning) {
 
 void BSFrustumFOVController::CopyMembers(BSFrustumFOVController *pkDest, NiCloningProcess &kCloning) {
     NiFloatInterpController::CopyMembers(pkDest, kCloning);
+}
+
+NiObject *BSFrustumFOVController::CreateObject() {
+    AutoMemContext tempMemContext(MC_GB_ANIMATION, true, BS_FILE, 82);
+    return new BSFrustumFOVController;
 }
 
 namespace CreateNS_BSFrustumFOVController {

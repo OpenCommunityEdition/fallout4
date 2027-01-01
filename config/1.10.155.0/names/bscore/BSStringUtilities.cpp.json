@@ -1,10 +1,5 @@
 {
 "2": {
-"?BSStringUtilities_IsWhitespace@f4m_141b13b50@@YA_ND@Z": "?IsWhitespace@BSStringUtilities@@YA_ND@Z",
-"?BSStringUtilities_IsWhitespaceString@f4m_141b13b80@@YA_NPEBD@Z": "?IsWhitespaceString@BSStringUtilities@@YA_NPEBD@Z",
-"?BSStringUtilities_Rstrip@f4m_141b13c20@@YAPEADPEAD@Z": "?Rstrip@BSStringUtilities@@YAPEADPEAD@Z",
-"?FindTrimmedStringBounds@f4m_141b13cf0@@YA_NPEBDPEA_K1@Z": "?FindStrippedEnds@BSStringUtilities@@YA_NPEBDAEA_K1@Z",
-"?IsValidNumberString@f4m_141b13bc0@@YA_NPEBD@Z": "?IsNumericString@BSStringUtilities@@YA_NPEBD@Z",
 "?Strip@BSStringUtilities@f4m_141b13c80@@YAPEADPEAD@Z": "?Strip@BSStringUtilities@@YAPEADPEAD@Z"
 }
 }

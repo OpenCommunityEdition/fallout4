@@ -7,10 +7,6 @@
 "?DAT_143828630@f4m_141aa9fa0@@3VhkVector4f@@B": "?g_vectorfConstants@@3QBT__m128@@B+0x1e0",
 "?DAT_143828640@f4m_141aa9fa0@@3VhkVector4f@@B": "?g_vectorfConstants@@3QBT__m128@@B+0x1f0"
 },
-"3": {
-"?generatePoints@hkDisplaySemiCircle@f4m_141aaa230@@IEAAXAEAV?$hkArray@VhkVector4f@@UhkContainerHeapAllocator@@@@@Z": "?generatePoints@hkDisplaySemiCircle@@IEAAXAEAV?$hkArray@VhkVector4f@@UhkContainerHeapAllocator@@@@@Z",
-"?getWireframeGeometry@hkDisplaySemiCircle@f4m_141aaa230@@UEAAXAEAV?$hkArrayBase@VhkVector4f@@@@AEAVhkMemoryAllocator@@@Z": "?getWireframeGeometry@hkDisplaySemiCircle@@UEAAXAEAV?$hkArrayBase@VhkVector4f@@@@AEAVhkMemoryAllocator@@@Z"
-},
 "4": {
 "?_reserve@hkArrayUtil@f4m_141aaa450@@SA?AUhkResult@2@AEAVhkMemoryAllocator@2@PEAXHH@Z": "?_reserve@hkArrayUtil@@SA?AUhkResult@@AEAVhkMemoryAllocator@@PEAXHH@Z",
 "?generatePoints@hkDisplaySemiCircle@f4m_141aaa450@@IEAAXAEAV?$hkArray@VhkVector4f@f4m_141aaa450@@UhkContainerHeapAllocator@2@@2@@Z": "?generatePoints@hkDisplaySemiCircle@@IEAAXAEAV?$hkArray@VhkVector4f@@UhkContainerHeapAllocator@@@@@Z",

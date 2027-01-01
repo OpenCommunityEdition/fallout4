@@ -1,4 +1,5 @@
 #include <windows.h>
+#include "bscore/memorymanager.h"
 #include "bssystem/bsfile.h"
 #include "bssystem/bssystemfile.h"
 #include "bssystem/bstsmartpointer.h"
@@ -59,11 +60,59 @@ void BSFile::EnableReadThroughStreamer(bool abEnable, unsigned int auiPriority) 
     }
 }
 
+void BSFile::Seek(__int64 aiOffset, int aiWhence) {
+    unsigned __int64 ipos = 0;
+    __int64 iNewPos;
+    if (aiWhence == ms_iSeekSet) {
+        iNewPos = aiOffset;
+        if (!m_eMode) {
+            aiWhence = ms_iSeekCur;
+            aiOffset -= uiTrueFilePos;
+        }
+    } else if (aiWhence == ms_iSeekCur) {
+        iNewPos = uiTrueFilePos + aiOffset;
+    } else if (aiWhence == ms_iSeekEnd) {
+        ipos = GetSize();
+        iNewPos = ipos - aiOffset;
+    } else {
+        iNewPos = uiTrueFilePos;
+    }
+    if (iNewPos == uiTrueFilePos)
+        return;
+    uiTrueFilePos = iNewPos;
+    bool bResult = !bReadThroughStreamer && !spPageCache.GetPtr();
+    if (bResult) {
+        NiFile::Seek(aiOffset, aiWhence);
+        return;
+    }
+    if (aiWhence == ms_iSeekCur) {
+        unsigned __int64 iend = m_uiPos + aiOffset;
+        if (static_cast<__int64>(iend) >= 0 && static_cast<__int64>(iend) < static_cast<__int64>(m_uiBufferReadSize)) {
+            m_uiPos = iend;
+            m_uiAbsoluteCurrentPos += aiOffset;
+            return;
+        }
+        m_uiCurrentFilePos += m_uiPos - m_uiBufferReadSize + aiOffset;
+    } else if (aiWhence == ms_iSeekSet)
+        m_uiCurrentFilePos = static_cast<unsigned int>(aiOffset);
+    else
+        m_uiCurrentFilePos = static_cast<unsigned int>(ipos - aiOffset);
+    Flush();
+}
+
 bool BSFile::AddAuxBuffer(unsigned int aiMinIndex, unsigned int aiMaxIndex) {
     return true;
 }
 
 void BSFile::RemoveAuxBuffer() {}
+
+void BSFile::FreeBuffer() {
+    char *m_pBuffer = this->m_pBuffer;
+    if (m_pBuffer) {
+        delete[] m_pBuffer;
+        this->m_pBuffer = 0;
+    }
+}
 
 void BSFile::SetPageCache(const BSTSmartPointer<BSFile::PageCache, BSTSmartPointerIntrusiveRefCount> &aspPageCache,
                           unsigned char aBasePageOffset) {

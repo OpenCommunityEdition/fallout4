@@ -67,42 +67,6 @@ void BShkNonTransformController::ConstructionInfo::ParseName()
 }
 }   // namespace f4m_1416e6880
 
-// @f4 0x1416e6980
-// BShkNonTransformController::ConstructionInfo::SetString   bshknontransformcontroller.cpp:177
-namespace f4m_1416e6990 {
-bool BSStringUtilities_FindStrippedEnds(const char* text, size_t* start, size_t* end);
-
-// Copies a string into a local buffer, trims it and copies the trimmed text out when it fits.
-bool BShkNonTransformController_ConstructionInfo_SetString(char* dest, const char* source, uint32_t sourceLength, uint32_t destSize)
-{
-    dest[0] = 0;
-
-    bool result = sourceLength < 0x7f;
-    if (result)
-    {
-        char buffer[0x80];
-        size_t copyLength = sourceLength;
-        strncpy_s(buffer, copyLength + 1, source, copyLength);
-        buffer[copyLength] = 0;
-
-        size_t start;
-        size_t end;
-        result = BSStringUtilities_FindStrippedEnds(buffer, &start, &end);
-        if (result)
-        {
-            size_t length = end - start + 1;
-            result = length < destSize - 1;
-            if (result)
-            {
-                strncpy_s(dest, length + 1, buffer + start, length);
-                dest[length] = 0;
-            }
-        }
-    }
-    return result;
-}
-}   // namespace f4m_1416e6990
-
 // @f4 0x1416e6a50
 // BShkNonTransformController::Create   bshknontransformcontroller.cpp:55
 namespace f4m_1416e6a60 {

@@ -36,55 +36,6 @@ ConvexCellsTree3D_141fd5650* hkcdConvexCellsTree3D_ctor(ConvexCellsTree3D_141fd5
 }
 }   // namespace f4m_141fd5650
 
-// @f4 0x141fd5690
-// hkcdConvexCellsTree3D::hkcdConvexCellsTree3D   hkcdconvexcellstree3d.cpp:39
-namespace f4m_141fd56a0 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    void* m0; // +0x0
-    uint8_t pad8[0x20];
-    int m28; // +0x28
-    int m2c; // +0x2c
-    int m30; // +0x30
-    int m34; // +0x34
-    int m38; // +0x38
-    int m3c; // +0x3c
-    unsigned char m40; // +0x40
-};
-
-struct Object2
-{
-    uint8_t pad0[0x28];
-    int m28; // +0x28
-    int m2c; // +0x2c
-    int m30; // +0x30
-    int m34; // +0x34
-    int m38; // +0x38
-    int m3c; // +0x3c
-    unsigned char m40; // +0x40
-};
-
-extern unsigned char DAT_142eabab8[];
-void hkcdConvexCellsTree_ctor_2(void*, void*, void*, void*);
-
-void* hkcdConvexCellsTree3D_ctor_2(Object* apArg1, void* apArg2, void* apArg3, Object2* apArg4)
-{
-    hkcdConvexCellsTree_ctor_2(apArg1, apArg2, apArg3, apArg4);
-    apArg1->m0 = DAT_142eabab8;
-    apArg1->m40 = apArg4->m40;
-    apArg1->m28 = apArg4->m28;
-    apArg1->m2c = apArg4->m2c;
-    apArg1->m30 = apArg4->m30;
-    apArg1->m34 = apArg4->m34;
-    apArg1->m38 = apArg4->m38;
-    apArg1->m3c = apArg4->m3c;
-    return apArg1;
-}
-}   // namespace f4m_141fd56a0
-
 // @f4 0x141fd56f0
 // hkcdConvexCellsTree3D::hkcdConvexCellsTree3D   hkcdconvexcellstree3d.cpp:53
 namespace f4m_141fd5700 {
@@ -102,55 +53,6 @@ uint64_t * hkcdConvexCellsTree3D_ctor_3(uint64_t *argument1,uint64_t argument2,u
   return argument1;
 }
 }   // namespace f4m_141fd5700
-
-// @f4 0x141fd5740
-// hkcdConvexCellsTree3D::hkcdConvexCellsTree3D   hkcdconvexcellstree3d.cpp:67
-namespace f4m_141fd5750 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    void* m0; // +0x0
-    uint8_t pad8[0x20];
-    int m28; // +0x28
-    int m2c; // +0x2c
-    int m30; // +0x30
-    int m34; // +0x34
-    int m38; // +0x38
-    int m3c; // +0x3c
-    unsigned char m40; // +0x40
-};
-
-struct Object2
-{
-    uint8_t pad0[0x28];
-    int m28; // +0x28
-    int m2c; // +0x2c
-    int m30; // +0x30
-    int m34; // +0x34
-    int m38; // +0x38
-    int m3c; // +0x3c
-    unsigned char m40; // +0x40
-};
-
-extern unsigned char DAT_142eabab8[];
-void hkcdConvexCellsTree_ctor_3(void*, void*);
-
-void* hkcdConvexCellsTree3D_ctor_4(Object* apArg1, Object2* apArg2)
-{
-    hkcdConvexCellsTree_ctor_3(apArg1, apArg2);
-    apArg1->m0 = DAT_142eabab8;
-    apArg1->m40 = apArg2->m40;
-    apArg1->m28 = apArg2->m28;
-    apArg1->m2c = apArg2->m2c;
-    apArg1->m30 = apArg2->m30;
-    apArg1->m34 = apArg2->m34;
-    apArg1->m38 = apArg2->m38;
-    apArg1->m3c = apArg2->m3c;
-    return apArg1;
-}
-}   // namespace f4m_141fd5750
 
 // @f4 0x141fd6970
 // hkcdConvexCellsTree3D::createBoundaryCell   hkcdconvexcellstree3d.cpp:160

@@ -1,3 +1,4 @@
+#include "bscore/bstarray.h"
 #include "bscore/bstevent.h"
 #include "bscore/memorycontexttracker.h"
 #include "bscore/memorydefs.h"
@@ -66,6 +67,8 @@ SettingT<INISettingCollection> fGamepadCursorSpeedLooksMenu_G("fGamepadCursorSpe
 
 namespace LooksMenuUtils {
 
+BSTArray<unsigned char, BSTArrayHeapAllocator> FaceRegionPickMask[2];
+
 void ClearCachedCharGenData() {
     if (pChargenUtils[0])
         pChargenUtils[0]->UnloadAllPresetTextures();
@@ -85,6 +88,14 @@ void ResetLooksMenuUtilsOnModGameReset() {
 }
 
 }  // namespace LooksMenuUtils
+
+namespace {
+
+BSFixedString DoNotInterruptSC("bDoNotInterrupt");
+BSFixedString BodyCameraRotationSC("fBodyCameraRotation");
+BSFixedString strLookAtGainC("LookAtHead_OnGain");
+
+}  // namespace
 
 UI_MESSAGE_RESULTS LooksMenu::ProcessMessage(UIMessage &arMessage) {
     switch (arMessage.QType()) {
@@ -200,17 +211,7 @@ void LooksMenu::ChangePresetIntensity(unsigned int auiRegionID, float afNewInten
     }
 }
 
-void LooksMenu::MoveAroundBody(float aDelta) {
-    TESObjectREFR *player = LooksMenuUtils::pTarget1->GetFormTypeAsChar() == ACHR_ID ? LooksMenuUtils::pTarget1 : 0;
-    float frotation;
-    player->GetGraphVariable(BodyCameraRotationSC, frotation);
-    frotation += aDelta;
-    if (frotation > 1.0f) {
-        frotation = 1.0f;
-    } else if (frotation < 0.0f)
-        frotation = 0.0f;
-    player->SetGraphVariable(BodyCameraRotationSC, frotation);
-}
+
 
 LooksInputRepeatHandler::LooksInputRepeatHandler() : fLongRepeatRate(fLooksMenuDirectionRepeatRateLong.uValue.f),
     fShortRepeatRate(fLooksMenuDirectionRepeatRateShort.uValue.f), SculptMode(false), FeatureMode(false), BumpersRepeat(true) {

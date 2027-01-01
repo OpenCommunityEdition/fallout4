@@ -46,75 +46,6 @@ BSSystemUtilitiesStrings& BSSystemUtilitiesStrings::QInstance()
 }
 }   // namespace f4m_14292d4c0
 
-// @f4 0x14292d540
-// BSSystemUtilitiesStrings::Destroy   bssystemutilitiesstrings.cpp:51
-namespace f4m_14292d550 {
-extern int DAT_1438cce00;
-extern uint8_t DAT_1438cc980;
-
-void MemoryManager_UpdateInitState(void*, int*);
-void MemoryManager_Deallocate(void*, void*, bool);
-
-struct SlotArray_14292d550
-{
-    uint64_t unk00;
-    void* slots[16];
-};
-
-void BSSystemUtilitiesStrings_Destroy(SlotArray_14292d550* array)
-{
-    for (uint32_t i = 0; i < 16; ++i)
-    {
-        void* item = array->slots[i];
-        if (item != nullptr)
-        {
-            if (DAT_1438cce00 != 2)
-                MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-            MemoryManager_Deallocate(&DAT_1438cc980, item, false);
-            array->slots[i] = nullptr;
-        }
-    }
-}
-}   // namespace f4m_14292d550
-
-// @f4 0x14292d5c0
-// BSSystemUtilitiesStrings::SetString   bssystemutilitiesstrings.cpp:69
-namespace f4m_14292d5d0 {
-extern uint8_t DAT_1438cc980[]; // memory manager
-extern int DAT_1438cce00;       // its initialization state
-void MemoryManager_UpdateInitState(void* manager, int* state);
-void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned);
-void MemoryManager_Deallocate(void* manager, void* block, bool aligned);
-
-struct StringTable14292d5d0 {
-    void* header;
-    char* strings[1];
-
-    void SetString(int index, const char* text);
-};
-
-// src: reasoned name (frees the slot's old copy and stores a heap copy of the new string)
-void StringTable14292d5d0::SetString(int index, const char* text)
-{
-    char*& slot = strings[index];
-    char* old = slot;
-    if (old) {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(DAT_1438cc980, old, false);
-        slot = 0;
-    }
-    if (text) {
-        size_t size = strlen(text) + 1;
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        slot = static_cast<char*>(MemoryManager_Allocate(DAT_1438cc980, size, 0, false));
-        memset(slot, 0, size);
-        strcpy_s(slot, size, text);
-    }
-}
-}   // namespace f4m_14292d5d0
-
 // @f4 0x14292d6a0
 // BSSystemUtilitiesStrings::BSSystemUtilitiesStrings   bssystemutilitiesstrings.cpp:16
 namespace f4m_14292d6b0 {
@@ -127,37 +58,6 @@ uint64_t BSSystemUtilitiesStrings_ctor(uint64_t arg1)
     return arg1;
 }
 }   // namespace f4m_14292d6b0
-
-// @f4 0x14292d6d0
-// BSSystemUtilitiesStrings::`scalar deleting destructor'
-namespace f4m_14292d6e0 {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager DAT_1438cc980;
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-// src: RTTI (BSSystemUtilitiesStrings, vtable slot 0 is its scalar deleting destructor)
-class BSSystemUtilitiesStrings
-{
-public:
-	virtual ~BSSystemUtilitiesStrings() {}
-
-	void* BSSystemUtilitiesStrings_scalar_deleting_destructor(unsigned int flags);
-};
-
-void* BSSystemUtilitiesStrings::BSSystemUtilitiesStrings_scalar_deleting_destructor(unsigned int flags)
-{
-	this->BSSystemUtilitiesStrings::~BSSystemUtilitiesStrings();
-	if (flags & 1) {
-		if (DAT_1438cce00 != 2)
-			MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-		MemoryManager_Deallocate(&DAT_1438cc980, this, false);
-	}
-	return this;
-}
-}   // namespace f4m_14292d6e0
 
 // @f4 0x142c0be30
 // `BSSystemUtilitiesStrings::QInstance'::`2'::`dynamic atexit destructor for 'ststringsUtility''

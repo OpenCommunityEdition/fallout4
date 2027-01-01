@@ -609,41 +609,6 @@ void hkbBehaviorClient::setNodeProperty(unsigned __int64 characterId, char const
 }
 }   // namespace f4m_141f449f0
 
-// @f4 0x141f44bf0
-// hkbBehaviorClient::getCharacterStateById   hkbbehaviorclient.cpp:379
-namespace f4m_141f44c00 {
-struct Object_141f44c00 {
-    uint8_t unk00[0x70];
-    void* key;             
-};
-
-struct Table_141f44c00 {
-    uint8_t unk00[0x20];
-    Object_141f44c00** entries;  
-    int32_t count;              
-};
-
-Object_141f44c00* hkbBehaviorClient_getCharacterStateById(Table_141f44c00* table, void* key)
-{
-    int64_t count = table->count;
-    int32_t index = 0;
-    int64_t i = 0;
-    if (count > 0)
-    {
-        Object_141f44c00** entry = table->entries;
-        do
-        {
-            if ((*entry)->key == key)
-                return table->entries[index];
-            ++i;
-            ++index;
-            ++entry;
-        } while (i < count);
-    }
-    return 0;
-}
-}   // namespace f4m_141f44c00
-
 // @f4 0x141f44c30
 // hkbBehaviorClient::clearCharacters   hkbbehaviorclient.cpp:392
 namespace f4m_141f44c40 {
@@ -1128,38 +1093,6 @@ void hkbBehaviorClient::computeAabb(unsigned __int64 id, hkAabb& aabb)
 }
 }   // namespace f4m_141f44eb0
 
-// @f4 0x141f45020
-// hkbBehaviorClient::computeWorldSpaceTransform   hkbbehaviorclient.cpp:465
-#pragma push_macro("g_vectorfConstants")
-namespace f4m_141f45030 {
-#define g_vectorfConstants g_vectorfConstants_f
-
-class hkbClientCharacterState : public hkReferencedObject {
-public:
-  char m_pad0[0xac];
-  float m_elapsedSimulationTime;
-  char m_pad1[0x10];
-  hkQsTransformf m_worldFromModel;
-  hkArray<hkQsTransformf> m_poseModelSpace;
-  hkArray<hkQsTransformf> m_rigidAttachmentTransforms;
-};
-
-class hkbBehaviorClient : public hkReferencedObject {
-public:
-  hkbClientCharacterState *getCharacterStateById(hkUint64 id) const throw();
-  void computeWorldSpaceTransform(hkUint64 characterId, unsigned short boneIndex, hkQsTransformf &out);
-};
-
-// src: PC_PDB_2019 0x141f45030
-void hkbBehaviorClient::computeWorldSpaceTransform(hkUint64 characterId, unsigned short boneIndex, hkQsTransformf &out) {
-  hkbClientCharacterState *state = getCharacterStateById(characterId);
-  out.setIdentity();
-  if (state && boneIndex < state->m_poseModelSpace.getSize())
-    out.setMul(state->m_worldFromModel, state->m_poseModelSpace[boneIndex]);
-}
-}   // namespace f4m_141f45030
-#pragma pop_macro("g_vectorfConstants")
-
 // @f4 0x141f451b0
 // hkbBehaviorClient::getNodeInternalState   hkbbehaviorclient.cpp:482
 namespace f4m_141f451c0 {
@@ -1327,69 +1260,6 @@ void hkbBehaviorClient_receiveObjectCallback(int64_t argument1,uint64_t argument
   return;
 }
 }   // namespace f4m_141f45280
-
-// @f4 0x141f45c00
-// hkbBehaviorClient::handleCharacterSteppedInfo   hkbbehaviorclient.cpp:697
-namespace f4m_141f45c10 {
-class hkbCharacterSteppedInfo : public hkReferencedObject {
-public:
-  hkUint64 m_characterId;
-  float m_deltaTime;
-  hkQsTransformf m_worldFromModel;
-  hkArray<hkQsTransformf> m_poseModelSpace;
-  hkArray<hkQsTransformf> m_rigidAttachmentTransforms;
-};
-
-class hkbClientCharacterState : public hkReferencedObject {
-public:
-  char m_pad0[0xac];
-  float m_elapsedSimulationTime;
-  char m_pad1[0x10];
-  hkQsTransformf m_worldFromModel;
-  hkArray<hkQsTransformf> m_poseModelSpace;
-  hkArray<hkQsTransformf> m_rigidAttachmentTransforms;
-};
-
-class hkbBehaviorClient;
-class hkbBehaviorClientListener {
-public:
-  virtual ~hkbBehaviorClientListener();
-  virtual void onCharacterAdded(hkbBehaviorClient *, hkUint64, const char *);
-  virtual void onCharacterRemoved(hkbBehaviorClient *, hkUint64, const char *);
-  virtual void onCharacterHidden(hkbBehaviorClient *, hkUint64, const char *);
-  virtual void onCharacterShown(hkbBehaviorClient *, hkUint64, const char *);
-  virtual void onCharacterActivated(hkbBehaviorClient *, hkUint64, const char *);
-  virtual void onCharacterDeactivated(hkbBehaviorClient *, hkUint64, const char *);
-  virtual void onCharacterSkinChanged(hkbBehaviorClient *, hkUint64);
-  virtual void onCharacterBehaviorChanged(hkbBehaviorClient *, hkUint64, const char *, const void *);
-  virtual void OnCharacterStepped(hkbBehaviorClient *, hkUint64, float);
-};
-
-extern void hkString_memCpy(void *dst, const void *src, int n) throw();
-
-class hkbBehaviorClient : public hkReferencedObject {
-public:
-  char m_pad[0x20];
-  hkArray<hkbBehaviorClientListener *> m_listeners;
-  hkbClientCharacterState *getCharacterStateById(hkUint64 id) const throw();
-  void handleCharacterSteppedInfo(const hkbCharacterSteppedInfo &info);
-};
-
-// src: PC_PDB_2019 0x141f45c10
-void hkbBehaviorClient::handleCharacterSteppedInfo(const hkbCharacterSteppedInfo &info) {
-  hkbClientCharacterState *state = getCharacterStateById(info.m_characterId);
-  if (state) {
-    state->m_elapsedSimulationTime += info.m_deltaTime;
-    state->m_worldFromModel = info.m_worldFromModel;
-    state->m_poseModelSpace.setSize(info.m_poseModelSpace.getSize());
-    hkString_memCpy(state->m_poseModelSpace.begin(), info.m_poseModelSpace.begin(), info.m_poseModelSpace.getSize() * 48);
-    state->m_rigidAttachmentTransforms.setSize(info.m_rigidAttachmentTransforms.getSize());
-    hkString_memCpy(state->m_rigidAttachmentTransforms.begin(), info.m_rigidAttachmentTransforms.begin(), info.m_rigidAttachmentTransforms.getSize() * 48);
-    for (int i = 0; i < m_listeners.getSize(); ++i)
-      m_listeners[i]->OnCharacterStepped(this, info.m_characterId, info.m_deltaTime);
-  }
-}
-}   // namespace f4m_141f45c10
 
 // @f4 0x141f46080
 // hkbBehaviorClient::handleCharacterSkinInfo   hkbbehaviorclient.cpp:763
@@ -1573,63 +1443,3 @@ void hkbBehaviorClient::handleLinkedSymbolInfo(const hkbLinkedSymbolInfo& info)
     }
 }
 }   // namespace f4m_141f46fb0
-
-// @f4 0x141f48450
-// hkPointerMap<unsigned short,hkReferencedObject *,hkContainerHeapAllocator>::`scalar deleting destructor'
-namespace f4m_141f48460 {
-typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
-extern uint8_t hkContainerHeapAllocator_s_alloc[];
-extern uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
-extern void hkMapBase_dtor(uint64_t);
-extern void hkMapBase_clearAndDeallocate(uint64_t, uint64_t);
-
-int64_t hkPointerMap_scalar_deleting_destructor(int64_t argument1,uint32_t argument2)
-{
-  int64_t value1;
-
-  hkMapBase_clearAndDeallocate((uint64_t)(argument1), (uint64_t)(hkContainerHeapAllocator_s_alloc));
-  hkMapBase_dtor((uint64_t)(argument1));
-  if (((argument2 & 1) != 0) && (argument1 != 0)) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(argument1), (uint64_t)(0x10));
-  }
-  return argument1;
-}
-}   // namespace f4m_141f48460
-
-// @f4 0x141f48560
-// hkbBehaviorClient::`scalar deleting destructor'
-namespace f4m_141f48570 {
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
-extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" void hkbBehaviorClient_dtor(void* self);
-
-struct Allocator {
-    virtual void v0();
-    virtual void v1();
-    virtual void Free(void* p, uint32_t size);
-};
-
-struct TlsBlock {
-    uint8_t unk00[0x58];
-    Allocator* alloc58;
-};
-
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
-};
-
-hkObj* target_141f48570(hkObj* self, uint32_t flags) {
-    hkbBehaviorClient_dtor(self);
-    if (flags & 1) {
-        uint16_t sz = self->memSizeAndFlags;
-        uint32_t allocSize = (sz == 0xffff) ? 0x88 : sz;
-        TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, allocSize);
-    }
-    return self;
-}
-}   // namespace f4m_141f48570

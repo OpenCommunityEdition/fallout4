@@ -15,7 +15,7 @@ namespace Scaleform { namespace Render { class __declspec(dllexport) ShapeMeshPr
 #include "scaleform/render/render_shapedatadefs.h"
 #include "scaleform/render/render_shapedatapacked.h"
 #include "scaleform/render/render_shapemeshprovider.h"
-#include "scaleform/render/render_treenode.h"
+#include "scaleform/render/render_treeshape.h"
 
 template <class Function, Function pFunction>
 struct Emit {

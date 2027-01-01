@@ -4,36 +4,6 @@
 #include <new>
 #include <xmmintrin.h>
 
-// @f4 0x141ecbe70
-// hkbAttributeModifier::isValid   hkbattributemodifier.cpp:37
-namespace f4m_141ecbe80 {
-struct IndexList_141ecbe80 {
-    uint8_t unk00[0x58];
-    int64_t* indices;
-    int32_t count;
-};
-
-void hkStringPtr_op_assign(void* context, const char* message);
-
-bool hkbAttributeModifier_isValid(IndexList_141ecbe80* list, void* unused, void* context)
-{
-    int64_t count = list->count;
-    int64_t i = 0;
-    if (count > 0) {
-        int64_t* index = list->indices;
-        do {
-            if (*(int32_t*)index == -1) {
-                hkStringPtr_op_assign(context, "One of the assignment index is unspecified.");
-                return false;
-            }
-            ++i;
-            index = index + 1;
-        } while (i < count);
-    }
-    return true;
-}
-}   // namespace f4m_141ecbe80
-
 // @f4 0x141ecbee0
 // hkbAttributeModifier::hkbAttributeModifier   hkbattributemodifier.cpp:24
 namespace f4m_141ecbef0 {

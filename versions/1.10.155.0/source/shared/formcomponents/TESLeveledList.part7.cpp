@@ -869,78 +869,6 @@ extern "C" void TESLeveledList_SaveGame(Src_14015d490* src, Dst_14015d490* dst)
 }
 }   // namespace f4m_14015d490
 
-// @f4 0x14015d590
-// TESLeveledList::LoadGame   tesleveledlist.cpp:1317
-namespace f4m_14015d5a0 {
-struct SavedForm;
-
-struct SavedFormReference
-{
-    uint32_t formId;
-    uint32_t referenceKind;
-    void* owningPlugin;
-    SavedForm* resolvedForm;
-    uint32_t flags;
-    uint32_t resolutionState;
-    uint8_t resolutionFlags;
-};
-
-struct ImportStream
-{
-    void* operations;
-    const uint8_t* data;
-    uint64_t chunkPosition;
-    uint64_t chunkSize;
-    uint32_t bufferSize;
-    uint32_t cursor;
-    SavedFormReference owner;
-};
-
-struct FormImportTable
-{
-    void* operations;
-    void* owner;
-    void* entries;
-    void* index;
-    void* allocator;
-    uint8_t entryCount;
-};
-
-void TESLeveledList_RemoveAllScriptAddedLeveledObjects(FormImportTable* table);
-void BGSLoadGameBuffer_LoadDataEndian(ImportStream* stream, void* output, uint32_t size, uint32_t outputSize);
-void BGSLoadGameBuffer_LoadFormID(ImportStream* stream, uint32_t* formId);
-SavedForm* TESForm_GetFormByNumericID(uint32_t formId);
-SavedForm* BGSLoadFormData_GetForm(SavedFormReference* reference);
-void TESLeveledList_AddScriptAddedLeveledObject(FormImportTable* table, SavedForm* owner, uint16_t firstIndex,
-                  uint16_t secondIndex, SavedForm* form);
-
-void TESLeveledList_LoadGame(FormImportTable* table, ImportStream* stream)
-{
-    if (stream->owner.flags & 0x80000000u)
-    {
-        if (table->entryCount > 0)
-            TESLeveledList_RemoveAllScriptAddedLeveledObjects(table);
-
-        uint8_t remaining = 0;
-        BGSLoadGameBuffer_LoadDataEndian(stream, &remaining, sizeof(remaining), sizeof(remaining));
-        while (remaining != 0)
-        {
-            --remaining;
-            uint16_t secondIndex = 0;
-            uint16_t firstIndex = 0;
-            uint32_t formId = 0;
-            BGSLoadGameBuffer_LoadFormID(stream, &formId);
-
-            SavedForm* form = TESForm_GetFormByNumericID(formId);
-            BGSLoadGameBuffer_LoadDataEndian(stream, &firstIndex, sizeof(firstIndex), sizeof(firstIndex));
-            BGSLoadGameBuffer_LoadDataEndian(stream, &secondIndex, sizeof(secondIndex), sizeof(secondIndex));
-            if (form)
-                TESLeveledList_AddScriptAddedLeveledObject(table, BGSLoadFormData_GetForm(&stream->owner), firstIndex, secondIndex, form);
-        }
-    }
-}
-}   // namespace f4m_14015d5a0
-
 // @f4 0x14015da80
 // <lambda_41c785e89b0c22645a817f859c160f73>::operator()   tesleveledlist.cpp:430
 namespace f4m_14015da90 {
@@ -1404,26 +1332,6 @@ void* init_AllSpecialChanceGlobalsMap(void) {
 }
 }   // namespace f4m_1429ac1e0
 
-// @f4 0x1429ac230
-// `dynamic initializer for 'EpicLootEpicKeyword''   tesleveledlist.cpp:55
-namespace f4m_1429ac240 {
-// The dynamic initializer of a static object, written out as the function the compiler generates, because the
-// checker binds only placeholders.
-
-void BGSDefaultObject_ctor(void* object, const char* name, uint8_t count, void* data);
-int atexit_f(void* destructor);
-
-extern unsigned char EpicLootEpicKeyword_f[];
-extern unsigned char DAT_142c59f00[];
-extern unsigned char destroy_EpicLootEpicKeyword[];
-
-void init_EpicLootEpicKeyword()
-{
-    BGSDefaultObject_ctor(EpicLootEpicKeyword_f, "EpicLootEpicKeyword", 4, DAT_142c59f00);
-    atexit_f(destroy_EpicLootEpicKeyword);
-}
-}   // namespace f4m_1429ac240
-
 // @f4 0x142b57d80
 // `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''
 namespace f4m_142b57d90 {
@@ -1473,14 +1381,3 @@ void BSTScatterTableBase_dtor(void *object);
 
 void destroy_AllSpecialChanceGlobalsMap_2() { BSTScatterTableBase_dtor(&DAT_1436d7a08); }
 }   // namespace f4m_142b57e20
-
-// @f4 0x142b57e20
-// `dynamic atexit destructor for 'EpicLootEpicKeyword''
-namespace f4m_142b57e30 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char EpicLootEpicKeyword_f;
-void BGSDefaultObject_dtor(void *object);
-
-void destroy_EpicLootEpicKeyword_2() { BGSDefaultObject_dtor(&EpicLootEpicKeyword_f); }
-}   // namespace f4m_142b57e30

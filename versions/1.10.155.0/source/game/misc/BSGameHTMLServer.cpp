@@ -7,16 +7,14 @@
 
 namespace {
 
-TextureAmalgamator::TextureAmalgamator(BSScrapArray<NiTexture *> &arArray) : TexturesA(arArray) {}
 
-GeometryAndTextureCounter::GeometryAndTextureCounter() : uiCount(0), uiTriCount(0), uiBoneCount(0) {}
 
-BSVisit::BSVisitControl GeometryAndTextureCounter::operator()(NiAVObject *apGeometry) {
-    if (apGeometry && !apGeometry->IsGeometry())
-        ++uiBoneCount;
-    return BSVisit::Continue;
-}
 
-OutputFaceGenNodes::OutputFaceGenNodes(int (*ahPrintF)(const char *, ...)) : bComma(false), hPrintF(ahPrintF) {}
+
+
+
+
+
+
 
 }  // namespace

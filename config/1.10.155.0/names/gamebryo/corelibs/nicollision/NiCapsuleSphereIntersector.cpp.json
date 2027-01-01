@@ -1,10 +1,4 @@
 {
-"2": {
-"?ComputeContactInformation@NiCapsuleSphereIntersector@f4m_141bfea80@@QEAAXAEBUNiPoint3@2@0@Z": "?ComputeContactInformation@NiCapsuleSphereIntersector@@EEAAXAEBVNiPoint3@@0@Z",
-"?NiPoint3_UNIT_Z@f4m_141bfea80@@3UNiPoint3@1@B": "?UNIT_Z@NiPoint3@@2V1@B",
-"?NiPoint3_Unitize@f4m_141bfea80@@YAMAEAUNiPoint3@1@@Z": "?Unitize@NiPoint3@@QEAAXXZ",
-"?NiSegment_GetPoint@f4m_141bfea80@@YAXAEBUSegment@1@AEAUNiPoint3@1@M@Z": "?GetPoint@NiSegment@@QEBA?AVNiPoint3@@M@Z"
-},
 "3": {
 "??0NiCapsuleSphereIntersector@f4m_141bfe8e0@@QEAA@PEAUCapsule_141bfe8e0@1@PEAUSphere_141bfe8e0@1@MMMI@Z": "??0NiCapsuleSphereIntersector@@QEAA@AEBVNiCapsuleBV@@AEBVNiSphereBV@@MMMH@Z",
 "??0NiIntersector_NiIntersector_ctor@f4m_141bfe8e0@@QEAA@MMMI@Z": "??0NiIntersector@@QEAA@MMMH@Z",

@@ -36,47 +36,6 @@ void time_f(void)
 }
 }   // namespace f4m_141cf37e0
 
-// @f4 0x141cf38e0
-// BSLog::~BSLog   bslog.cpp:317
-namespace f4m_141cf38f0 {
-struct BSFixedString { void* data; ~BSFixedString(); };
-struct PoolState { int state; };
-struct MemoryManager { unsigned char pad[0x10]; void Deallocate(void*, bool); };
-extern MemoryManager DAT_1438cc980;
-extern PoolState DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager*, PoolState*);
-struct Stream { unsigned int state; void* data; void BSSystemFile_dtor(); };
-struct Registry { void LogWriteThread_RemoveLog(void*); };
-Registry* BSTSingletonImplicit_QInstance();
-extern char DAT_142e33718;
-struct ScriptObj {
-    BSFixedString name;
-    BSFixedString type;
-    char pad[0x10];
-    void* buffer;
-    char pad2[8];
-    void* a;
-    void* b;
-    char pad3[8];
-    Stream stream;
-    void BSLog_WriteEntry(const char*, bool);
-    void BSLog_dtor();
-};
-void ScriptObj::BSLog_dtor() {
-    if (buffer) BSTSingletonImplicit_QInstance()->LogWriteThread_RemoveLog(this);
-    BSLog_WriteEntry(&DAT_142e33718, true);
-    void* p = buffer;
-    if (DAT_1438cce00.state != 2) MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-    DAT_1438cc980.Deallocate(p, false);
-    buffer = 0;
-    a = 0;
-    b = 0;
-    stream.BSSystemFile_dtor();
-    type.~BSFixedString();
-    name.~BSFixedString();
-}
-}   // namespace f4m_141cf38f0
-
 // @f4 0x141cf3fb0
 // BSLog::MakeLogPath   bslog.cpp:451
 namespace f4m_141cf3fc0 {

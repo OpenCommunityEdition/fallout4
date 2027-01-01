@@ -26,6 +26,7 @@ class __declspec(dllexport) BSXFlags;
 class __declspec(dllexport) TESObjectCELL;
 class __declspec(dllexport) TESForm;
 class __declspec(dllexport) NiCamera;
+class __declspec(dllexport) TESWaterSystem;
 class __declspec(dllexport) BGSEncounterZone;
 class __declspec(dllexport) TESWorldSpace;
 class __declspec(dllexport) BSNavmesh;
@@ -49,8 +50,8 @@ class __declspec(dllexport) NiControllerManager;
 class __declspec(dllexport) NiControllerSequence;
 struct __declspec(dllexport) hknpRayCastQueryResult;
 #ifdef BETAVERSION
+namespace BCEvents { class __declspec(dllexport) BetaCommentEvent; }
 class __declspec(dllexport) NavMeshRender;
-class __declspec(dllexport) TESWaterSystem;
 class __declspec(dllexport) BSPackedSharedGeometryBuilder;
 class __declspec(dllexport) LoadedAreaBound;
 class __declspec(dllexport) NiAlphaProperty;
@@ -59,7 +60,6 @@ class __declspec(dllexport) hkVector4f;
 
 #include <new>
 #include <xmmintrin.h>
-#include "bsmain/setting.h"
 #include "bsanimation/bshkbhkxdb.h"
 #include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bscoremath.h"
@@ -84,6 +84,7 @@ class __declspec(dllexport) hkVector4f;
 #include "bscore/bstsingleton.h"
 #include "bscore/bstsmallarray.h"
 #include "bscore/bsttuple.h"
+#include "bsdevices/xprefsettings.h"
 #include "bshavok/bhkcharactercontroller.h"
 #include "bshavok/bhkconvert.h"
 #include "bshavok/bhknpcollisionobject.h"
@@ -104,6 +105,7 @@ class __declspec(dllexport) hkVector4f;
 #include "bsmain/bsscenegraph.h"
 #include "bsmain/bsstatictrishapedb.h"
 #include "bsmain/bsxflags.h"
+#include "bsmain/setting.h"
 #include "bspathfinding/bsnavmesh.h"
 #include "bspathfinding/bsnavmeshmath.h"
 #include "bspathfinding/bspathingcell.h"
@@ -198,13 +200,12 @@ class __declspec(dllexport) hkVector4f;
 #include "shared/tesforms/world/tesobjectrefr_events.h"
 #include "shared/tesforms/world/tesworldspace.h"
 #include "shared/water/bgswatercollisionmanager.h"
+#include "shared/water/teswater.h"
 #ifdef BETAVERSION
-#include "bsdevices/xprefsettings.h"
 #include "bsshader/bspackedcombinedgeomdataextra.h"
 #include "gamebryo/corelibs/nimain/nialphaproperty.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
 #include "shared/havok/loadedareabound.h"
-#include "shared/water/teswater.h"
 #endif
 
 template <class Function, Function pFunction>
@@ -225,18 +226,10 @@ Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator 
 __m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
 __m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
 __m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
-#ifdef BETAVERSION
-// template struct Emit<void (*)(hknpCollisionQueryContext *, const hknpClosestPointsQuery &, const hknpShapeQueryInfo &, const hknpShape *, const hknpQueryFilterData &, const hknpShapeQueryInfo &, const hkTransformf &, bool, hknpCollisionQueryCollector *), &notImplementedClosestPoints>;
-#endif
-#ifdef BETAVERSION
-// template struct Emit<void (*)(hknpCollisionQueryContext *, const hknpClosestPointsQuery &, const hknpShapeQueryInfo &, const hknpShape *, const hknpQueryFilterData &, const hknpShapeQueryInfo &, const hkTransformf &, bool, hknpCollisionQueryCollector *), &nopClosestPoints>;
-#endif
-#ifdef BETAVERSION
-// template struct Emit<void (*)(hknpCollisionQueryContext *, const hknpShapeCastQuery &, const hknpShapeQueryInfo &, const hknpShape *, const hknpQueryFilterData &, const hknpShapeQueryInfo &, const hkTransformf &, bool, hknpCollisionQueryCollector *, hknpCollisionQueryCollector *), &notImplementedShapeCast>;
-#endif
-#ifdef BETAVERSION
-// template struct Emit<void (*)(hknpCollisionQueryContext *, const hknpShapeCastQuery &, const hknpShapeQueryInfo &, const hknpShape *, const hknpQueryFilterData &, const hknpShapeQueryInfo &, const hkTransformf &, bool, hknpCollisionQueryCollector *, hknpCollisionQueryCollector *), &nopShapeCast>;
-#endif
+template struct Emit<void (*)(hknpCollisionQueryContext *, const hknpClosestPointsQuery &, const hknpShapeQueryInfo &, const hknpShape *, const hknpQueryFilterData &, const hknpShapeQueryInfo &, const hkTransformf &, bool, hknpCollisionQueryCollector *), &notImplementedClosestPoints>;
+template struct Emit<void (*)(hknpCollisionQueryContext *, const hknpClosestPointsQuery &, const hknpShapeQueryInfo &, const hknpShape *, const hknpQueryFilterData &, const hknpShapeQueryInfo &, const hkTransformf &, bool, hknpCollisionQueryCollector *), &nopClosestPoints>;
+template struct Emit<void (*)(hknpCollisionQueryContext *, const hknpShapeCastQuery &, const hknpShapeQueryInfo &, const hknpShape *, const hknpQueryFilterData &, const hknpShapeQueryInfo &, const hkTransformf &, bool, hknpCollisionQueryCollector *, hknpCollisionQueryCollector *), &notImplementedShapeCast>;
+template struct Emit<void (*)(hknpCollisionQueryContext *, const hknpShapeCastQuery &, const hknpShapeQueryInfo &, const hknpShape *, const hknpQueryFilterData &, const hknpShapeQueryInfo &, const hkTransformf &, bool, hknpCollisionQueryCollector *, hknpCollisionQueryCollector *), &nopShapeCast>;
 template hkSignal2<hknpEventHandlerInput const &, hknpEvent const &>::Slot::Slot(hkPtrAndInt<hkSlot, unsigned int, 3> &, FOCollisionListener *, char const *);
 template bool BSTSmartPointer<BGSWaterCollisionManager::BGSWaterUpdateI, ::BSTSmartPointerIntrusiveRefCount>::operator==<BGSWaterCollisionManager::BGSWaterUpdateI, ::BSTSmartPointerIntrusiveRefCount>(BSTSmartPointer<BGSWaterCollisionManager::BGSWaterUpdateI, ::BSTSmartPointerIntrusiveRefCount> const &) const;
 template unsigned int BSTObjectArena<NiPointer<Actor>, BSTObjectArenaScrapAlloc, 64>::Add<Actor *>(Actor *);
@@ -815,6 +808,7 @@ template void BSTScatterTableBase<BSTScatterTableTraits<BSPointerHandle<TESObjec
 template void BSTScatterTableBase<BSTScatterTableTraits<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, NiPointer<BSMultiBoundNode>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, NiPointer<BSMultiBoundNode>, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAtImpl(BSTScatterTableBase<BSTScatterTableTraits<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, NiPointer<BSMultiBoundNode>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, NiPointer<BSMultiBoundNode>, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator const &, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> &, NiPointer<BSMultiBoundNode> &) const;
 template bool BSTScatterTableBase<BSTScatterTableTraits<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, NiPointer<BSMultiBoundNode>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, NiPointer<BSMultiBoundNode>, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAtImpl(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> const &, NiPointer<BSMultiBoundNode> &) const;
 template struct Emit<bool (BGSSaveLoadGame::*)() const, &BGSSaveLoadGame::GetDeferInitForms>;
+template struct Emit<float (Sky::*)() const, &Sky::GetFlash>;
 template ENUM_FORM_ID ConcreteFormFactory<TESObjectCELL, 63>::GetFormID() const;
 template char const * ConcreteFormFactory<TESObjectCELL, 63>::GetFormName() const;
 template void * NiTListBase<DFALL<NiTListItem<TESObjectCELL *>>, TESObjectCELL *>::GetHeadPos() const;
@@ -836,6 +830,7 @@ template BGSWaterCollisionManager::AutoWater * BSTSmartPointer<BGSWaterCollision
 template BSPrecomputedVisibility::CellVisibilityData * BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData, ::BSTSmartPointerIntrusiveRefCount>::GetPtr() const;
 template struct Emit<bool (TESDataHandler::*)(), &TESDataHandler::GetSaveLoadGame>;
 template unsigned int NiTListBase<NiTPointerAllocator<unsigned __int64>, BSPortal *>::GetSize() const;
+template struct Emit<float (Sky::*)() const, &Sky::GetWindTurbulence>;
 template unsigned int BSTScatterTableDefaultHashPolicy<NiNode *>::Hash(NiNode *const &) const;
 template unsigned int BSTScatterTableDefaultHashPolicy<bhkPhysicsSystem *>::Hash(bhkPhysicsSystem *const &) const;
 template unsigned int BSTScatterTableDefaultHashPolicy<BSTSmartPointer<BGSWaterCollisionManager::BGSWaterUpdateI, ::BSTSmartPointerIntrusiveRefCount>>::Hash(BSTSmartPointer<BGSWaterCollisionManager::BGSWaterUpdateI, ::BSTSmartPointerIntrusiveRefCount> const &) const;
@@ -1055,17 +1050,11 @@ template unsigned int hkPtrAndInt<hkSlot, unsigned int, 3>::getInt() const;
 template BSLeafAnimNode * NiPointer<BSLeafAnimNode>::getPtr() const;
 template hkSlot * hkPtrAndInt<hkSlot, unsigned int, 3>::getPtr() const;
 template void hkPtrAndInt<hkSlot, unsigned int, 3>::setPtr(hkSlot *);
-template struct Emit<float (Sky::*)() const, &Sky::GetFlash>;
-template struct Emit<float (Sky::*)() const, &Sky::GetWindTurbulence>;
 
 #ifdef BETAVERSION
-// template void BSTArray<BSTEventSink<BCEvents::BetaCommentEvent> *, BSTArrayHeapAllocator>::ConstructItems<BSTEventSink<BCEvents::BetaCommentEvent> *const &>(unsigned int, unsigned int, BSTEventSink<BCEvents::BetaCommentEvent> *const &);
-#ifndef BETAVERSION
+template void BSTArray<BSTEventSink<BCEvents::BetaCommentEvent> *, BSTArrayHeapAllocator>::ConstructItems<BSTEventSink<BCEvents::BetaCommentEvent> *const &>(unsigned int, unsigned int, BSTEventSink<BCEvents::BetaCommentEvent> *const &);
 template unsigned int Find<BSTEventSink<BCEvents::BetaCommentEvent> *, ArrayEqualFunctor<BSTEventSink<BCEvents::BetaCommentEvent> *, BSTEventSink<BCEvents::BetaCommentEvent> *>, BSTArrayHeapAllocator, BSTEventSink<BCEvents::BetaCommentEvent> *>(BSTArray<BSTEventSink<BCEvents::BetaCommentEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<BCEvents::BetaCommentEvent> *const &, unsigned int, ArrayEqualFunctor<BSTEventSink<BCEvents::BetaCommentEvent> *, BSTEventSink<BCEvents::BetaCommentEvent> *> const &);
-#endif
-#ifndef BETAVERSION
 template unsigned int Find<BSTEventSink<BCEvents::BetaCommentEvent> *, BSTArrayHeapAllocator, BSTEventSink<BCEvents::BetaCommentEvent> *>(BSTArray<BSTEventSink<BCEvents::BetaCommentEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<BCEvents::BetaCommentEvent> *const &);
-#endif
 template BSContainer::ForEachResult BSTArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTArrayHeapAllocator>::ForEach<TESObjectCELL::IDecalRefFunctor>(TESObjectCELL::IDecalRefFunctor &);
 template bool BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, NiColorA, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<unsigned int, NiColorA, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAt<NiColorA>(BSTScatterTableEntry<unsigned int, NiColorA, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, unsigned int const &, NiColorA &) const;
 template bool IsInArray<BSTEventSink<BCEvents::BetaCommentEvent> *, ArrayEqualFunctor<BSTEventSink<BCEvents::BetaCommentEvent> *, BSTEventSink<BCEvents::BetaCommentEvent> *>, BSTArrayHeapAllocator, BSTEventSink<BCEvents::BetaCommentEvent> *>(BSTArray<BSTEventSink<BCEvents::BetaCommentEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<BCEvents::BetaCommentEvent> *const &, ArrayEqualFunctor<BSTEventSink<BCEvents::BetaCommentEvent> *, BSTEventSink<BCEvents::BetaCommentEvent> *> const &);

@@ -75,32 +75,6 @@ void* BSPSysScaleModifier_CreateObject()
 }
 }   // namespace f4m_141cfe420
 
-// @f4 0x141cfe4d0
-// BSPSysScaleModifier::BSPSysScaleModifier   bspsysscalemodifier.cpp:30
-namespace f4m_141cfe4e0 {
-extern uint8_t DAT_142e347e8[];
-uint64_t BSFixedString_ctor(uint64_t);
-void NiPSysModifier_ctor_2(uint64_t, uint64_t, uint64_t);
-void BSFixedString_dtor(uint64_t);
-
-uint64_t * BSPSysScaleModifier_ctor(uint64_t *argument1,uint64_t argument2,int64_t argument3)
-
-{
-  uint64_t value1;
-  uint8_t auStackX_8 [8];
-  
-  value1 = BSFixedString_ctor((uint64_t)(auStackX_8));
-  NiPSysModifier_ctor_2((uint64_t)(argument1),(uint64_t)(value1),(uint64_t)(3000));
-  BSFixedString_dtor((uint64_t)(auStackX_8));
-  *argument1 = (uint64_t)DAT_142e347e8;
-  argument1[6] = argument3;
-  if (argument3 != 0) {
-        _InterlockedIncrement((long *)((int *)(argument3 + 8)));
-  }
-  return argument1;
-}
-}   // namespace f4m_141cfe4e0
-
 // @f4 0x141cfe5a0
 // BSPSysScaleModifier::Update   bspsysscalemodifier.cpp:57
 namespace f4m_141cfe5b0 {

@@ -9,3 +9,14 @@ hkRefCountedProperties::hkRefCountedProperties(const hkRefCountedProperties &arR
 }
 
 hkRefCountedProperties::hkRefCountedProperties(hkFinishLoadedObjectFlag aFinishLoadedObjectFlag) : m_entries(aFinishLoadedObjectFlag) {}
+
+hkRefCountedProperties::~hkRefCountedProperties() {}
+
+void hkRefCountedProperties::removeProperty(unsigned short key) {
+    for (int i = m_entries.getSize() - 1; i >= 0; --i) {
+        if (m_entries[i].m_key == key) {
+            m_entries.removeAt(i);
+            return;
+        }
+    }
+}

@@ -2,11 +2,16 @@
 #include <stdlib.h>
 #include <string.h>
 #include "game/savegame/buffers/bgsloadgamebuffer.h"
+#include "game/savegame/buffers/bgssavegamebuffer.h"
+#include "game/savegame/buffers/bgssaveloadbuffer.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
+#include "gamebryo/corelibs/nimain/nirtti.h"
 #include "shared/tempeffects/bstempeffect.h"
 
 extern bool bTempEffectFactoriesInitialized;
 extern ITempEffectFactory *pTempEffectFactoriesA[12];
+
+const NiRTTI BSTempEffect::ms_RTTI("BSTempEffect", nullptr);
 
 namespace {
 
@@ -47,6 +52,15 @@ void ITempEffectFactory::UnregisterFactory(unsigned char aucType) {
         pTempEffectFactoriesA[aucType] = 0;
 }
 
+namespace {
+
+ConcreteTempEffectFactory<BSTempEffect, 7> sDefaultTempEffectFactory;
+ConcreteTempEffectFactory<BSTempEffect, 1> sWeaponBloodTempEffectFactory;
+ConcreteTempEffectFactory<BSTempEffect, 4> sParticleTempEffectFactory;
+ConcreteTempEffectFactory<BSTempEffect, 5> sDebrisTempEffectFactory;
+
+}  // namespace
+
 BSTempEffect::BSTempEffect() : fLifetime(0.0f), pCell(0), fAge(0.0f), bInitialized(false), uiEffectID(0) {}
 
 BSTempEffect::~BSTempEffect() {
@@ -64,6 +78,13 @@ BSTempEffect *BSTempEffect::CreateEffectForLoadGame(TEMP_EFFECT_TYPE aeType) {
     if (static_cast<unsigned char>(aeType) < 12 && pTempEffectFactoriesA[static_cast<unsigned char>(aeType)])
         return pTempEffectFactoriesA[static_cast<unsigned char>(aeType)]->Create();
     return 0;
+}
+
+void BSTempEffect::SaveGame(BGSSaveGameBuffer *apSaveGameBuffer) {
+    apSaveGameBuffer->SaveData(&fLifetime, 4, 0);
+    apSaveGameBuffer->SaveData(&fAge, 4, 0);
+    apSaveGameBuffer->SaveData(&bInitialized, 1, 0);
+    apSaveGameBuffer->SaveData(&uiEffectID, 4, 0);
 }
 
 void BSTempEffect::LoadGame(BGSLoadGameBuffer *apLoadGameBuffer) {

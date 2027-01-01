@@ -80,3 +80,7 @@ void CombatBehaviorContextThrow::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
     EquipIndex.LoadGame(apLoadGameBuffer);
     fLastThrowTimeStamp.LoadGame(apLoadGameBuffer);
 }
+
+void CombatBehaviorThrow::Exit() {
+    GetContext()->FinishThrow();
+}

@@ -231,27 +231,6 @@ void Matrix::hkMatrix3f_sub(const Matrix& other)
 }
 }   // namespace f4m_14169ce20
 
-// @f4 0x14169ce40
-// hkMatrix3f::mul   hkmatrix3f.cpp:231
-namespace f4m_14169ce50 {
-extern "C" void hkMatrix3f_setMul(void* out, void* a, void* b);
-
-struct Result_14169ce50 {
-    __m128 unk00;
-    __m128 unk10;
-    __m128 unk20;
-};
-
-extern "C" void hkMatrix3f_mul(Result_14169ce50* self, void* a, void* b)
-{
-    Result_14169ce50 tmp;
-    hkMatrix3f_setMul(&tmp, self, a);
-    self->unk00 = tmp.unk00;
-    self->unk10 = tmp.unk10;
-    self->unk20 = tmp.unk20;
-}
-}   // namespace f4m_14169ce50
-
 // @f4 0x14169ce80
 // hkMatrix3f::mul   hkmatrix3f.cpp:94
 namespace f4m_14169ce90 {

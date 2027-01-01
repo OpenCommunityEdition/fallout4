@@ -49,40 +49,6 @@ Object* hclTaperedCapsuleShape_ctor(Object* apThis)
 }
 }   // namespace f4m_141e038b0
 
-// @f4 0x141e038c0
-// hclTaperedCapsuleShape::~hclTaperedCapsuleShape
-namespace f4m_141e038d0 {
-extern void* DAT_142c4a7c0[];
-
-void hclTaperedCapsuleShape_dtor(void** apObject)
-{
-	*apObject = DAT_142c4a7c0;
-}
-}   // namespace f4m_141e038d0
-
-// @f4 0x141e03930
-// hclTaperedCapsuleShape::`scalar deleting destructor'
-namespace f4m_141e03940 {
-extern const void* const DAT_142c4a7c0[];
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
-extern unsigned long hkMemoryRouter_s_memoryRouter;
-typedef void (*FreePhysicsStorage)(void*, void*, uint32_t);
-
-// src: RTTI hclTaperedCapsuleShape; REASONED destroys the object and conditionally releases its storage.
-void* DeletehclTaperedCapsuleShape(void* object, uint32_t flags) {
-    *static_cast<const void* const**>(object) = DAT_142c4a7c0;
-    if (flags & 1) {
-        uint16_t storedSize = *reinterpret_cast<uint16_t*>(static_cast<unsigned char*>(object) + 0xA);
-        const uint32_t size = storedSize == 0xFFFF ? 176 : storedSize;
-        auto context = static_cast<unsigned char*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        void* allocator = *reinterpret_cast<void**>(context + 0x58);
-        auto methods = *static_cast<FreePhysicsStorage**>(allocator);
-        methods[2](allocator, object, size);
-    }
-    return object;
-}
-}   // namespace f4m_141e03940
-
 // @f4 0x141e039a0
 // hclTaperedCapsuleShape::getClosestPoint4Virtual   hcltaperedcapsuleshape.h:57
 namespace f4m_141e039b0 {

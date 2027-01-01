@@ -70,27 +70,6 @@ ZeroOverheadHeap::ZeroOverheadHeap(unsigned __int64 aiSize, const char* apName, 
 }
 }   // namespace f4m_141b1aa10
 
-// @f4 0x141b1aab0
-// ZeroOverheadHeap::~ZeroOverheadHeap   zerooverheadheap.cpp:45
-namespace f4m_141b1aac0 {
-extern "C" void* DAT_142e0b248;
-extern "C" void* imp_VirtualFree;
-extern "C" void IMemoryHeap_dtor(void* self);
-
-extern "C" void ZeroOverheadHeap_dtor(void* self)
-{
-    uint8_t* p = reinterpret_cast<uint8_t*>(self);
-    *reinterpret_cast<void**>(p) = &DAT_142e0b248;
-    void* block = *reinterpret_cast<void**>(p + 0x18);
-    if (block != nullptr) {
-        typedef int (__stdcall *VirtualFreeFn)(void*, uint32_t, uint32_t);
-        VirtualFreeFn VirtualFree = reinterpret_cast<VirtualFreeFn>(imp_VirtualFree);
-        VirtualFree(block, 0, 0x8000);
-    }
-    IMemoryHeap_dtor(self);
-}
-}   // namespace f4m_141b1aac0
-
 // @f4 0x141b1ab30
 // ZeroOverheadHeap::PointerInHeap   zerooverheadheap.cpp:103
 namespace f4m_141b1ab40 {
@@ -400,58 +379,3 @@ void* UnitTestZeroOverheadHeap_scalar_deleting_destructor(Object* apArg1, int ap
     return apArg1;
 }
 }   // namespace f4m_141b1aec0
-
-// @f4 0x141b1af30
-// ZeroOverheadHeap::`scalar deleting destructor'
-namespace f4m_141b1af40 {
-// ZeroOverheadHeap_scalar_deleting_destructor: ZeroOverheadHeap, virtual function slot 0 (deleting destructor): releases the
-// reserved address range, runs the base heap teardown and returns the object to the
-// small-block pool when bit 0 of a_flags asks for it.
-
-extern "C" __declspec(dllimport) int __stdcall VirtualFree(void* a_address, unsigned long long a_size,
-                                                           unsigned long a_freeType);
-
-struct PoolState
-{
-    int state;
-};
-
-struct InstancePool
-{
-    unsigned char pad00[0x10];
-};
-
-extern InstancePool DAT_1438cc980;
-extern PoolState DAT_1438cce00;
-
-void MemoryManager_UpdateInitState(InstancePool* a_pool, PoolState* a_state);
-void MemoryManager_Deallocate(InstancePool* a_pool, void* a_block, int a_unk);
-
-class ZeroOverheadHeap
-{
-public:
-    virtual ~ZeroOverheadHeap() {}
-
-    ZeroOverheadHeap* ZeroOverheadHeap_scalar_deleting_destructor(unsigned int a_flags);
-    void IMemoryHeap_dtor();
-
-    unsigned char pad08[0x10];
-    void* memory;
-};
-
-ZeroOverheadHeap* ZeroOverheadHeap::ZeroOverheadHeap_scalar_deleting_destructor(unsigned int a_flags)
-{
-    this->ZeroOverheadHeap::~ZeroOverheadHeap();
-    if (memory) {
-        VirtualFree(memory, 0, 0x8000);
-    }
-    IMemoryHeap_dtor();
-    if (a_flags & 1) {
-        if (DAT_1438cce00.state != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(&DAT_1438cc980, this, 0);
-    }
-    return this;
-}
-}   // namespace f4m_141b1af40

@@ -6,68 +6,6 @@
 #include <stdint.h>
 #include <new>
 
-// @f4 0x141c6b540
-// NiPSysBoundUpdateModifier::CreateClone   nipsysboundupdatemodifier.cpp:364
-namespace f4m_141c6b550 {
-// NiPSysBoundUpdateModifier::CreateClone (vtable slot 26): makes a new modifier
-// on the game heap (memory context 0x3E), copies the base modifier members, then
-// sets the update skip count through its setter.
-
-extern __declspec(thread) uint32_t etMemContextS;
-
-struct NiCloningProcess;
-
-struct NiPSysBoundUpdateModifier
-{
-	void* vtbl;
-	char pad08[0x28];
-	uint16_t updateSkip;    // +0x30
-	uint16_t updateCount;   // +0x32
-	char pad34[4];
-	void* system;           // +0x38
-};
-
-extern void* DAT_142e28b38;  // NiPSysBoundUpdateModifier vtable
-
-void MemoryManager_UpdateInitState(void* heap, void* initState);
-void* MemoryManager_Allocate(void* heap, unsigned int size, unsigned int alignment, bool aligned);
-void NiPSysModifier_ctor(void* memory);
-void NiPSysModifier_CopyMembers(void* self, void* clone, void* cloning);
-void NiPSysBoundUpdateModifier_SetUpdateSkip(NiPSysBoundUpdateModifier* self, uint16_t updateSkip);
-
-extern int DAT_1438cce00;
-extern char DAT_1438cc980;
-
-struct ContextSave_FUN_141c6b550
-{
-	explicit ContextSave_FUN_141c6b550(uint32_t a_context) : old(etMemContextS) { etMemContextS = a_context; }
-	void Restore() { etMemContextS = old; }
-	uint32_t old;
-};
-
-NiObject* NiPSysBoundUpdateModifier_CreateClone(NiPSysBoundUpdateModifier* self, NiCloningProcess* cloning)
-{
-	ContextSave_FUN_141c6b550 save(0x3E);
-	if (DAT_1438cce00 != 2)
-		MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-	void* memory = MemoryManager_Allocate(&DAT_1438cc980, sizeof(NiPSysBoundUpdateModifier), 0, false);
-	NiPSysBoundUpdateModifier* clone;
-	if (memory) {
-		NiPSysModifier_ctor(memory);
-		clone = (NiPSysBoundUpdateModifier*)memory;
-		clone->vtbl = &DAT_142e28b38;
-		clone->updateSkip = 0;
-		clone->updateCount = 0;
-		clone->system = 0;
-	} else
-		clone = 0;
-	NiPSysModifier_CopyMembers(self, clone, cloning);
-	NiPSysBoundUpdateModifier_SetUpdateSkip(clone, self->updateSkip);
-	save.Restore();
-	return (NiObject*)clone;
-}
-}   // namespace f4m_141c6b550
-
 // @f4 0x141c6b860
 // NiPSysBoundUpdateModifier::NiPSysBoundUpdateModifier   nipsysboundupdatemodifier.cpp:32
 namespace f4m_141c6b870 {

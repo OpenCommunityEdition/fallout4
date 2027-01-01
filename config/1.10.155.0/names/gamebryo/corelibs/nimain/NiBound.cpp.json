@@ -11,7 +11,6 @@
 "?ISQRT_ADDITIVE_CONSTANT_f@f4m_142aef140@@3MA": "ISQRT_ADDITIVE_CONSTANT",
 "?NiPoint3_Unitize@f4m_141bb2160@@YAMPEAUNiPoint3@1@@Z": "?Unitize@NiPoint3@@QEAAXXZ",
 "?NiPoint3_ZERO@f4m_141bb1a90@@3UNiPoint3@1@B": "?ZERO@NiPoint3@@2V1@B",
-"?TestIntersect@NiBound@f4m_141bb2000@@SA_NMAEBV12@AEBVNiPoint3@2@01@Z": "?TestIntersect@NiBound@@SA_NMAEBV1@AEBVNiPoint3@@01@Z",
 "?init_ISQRT_ADDITIVE_CONSTANT@f4m_142aef140@@YAXXZ": "`dynamic initializer for 'ISQRT_ADDITIVE_CONSTANT''",
 "?init_ISQRT_FACTOR@f4m_142aef160@@YAXXZ": "`dynamic initializer for 'ISQRT_FACTOR''",
 "DAT_142c5d278": "__real@bf000000",

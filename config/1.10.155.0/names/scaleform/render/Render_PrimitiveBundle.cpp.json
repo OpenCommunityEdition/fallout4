@@ -1,15 +1,9 @@
 {
 "2": {
-"??0ProjectionMatrix3DBundle@Render@Scaleform@f4m_1423982c0@@QEAA@PEAV?$Matrix4x4Ref@M@123@@Z": "??0ProjectionMatrix3DBundle@Render@Scaleform@@QEAA@PEAV?$Matrix4x4Ref@M@12@@Z",
 "??0UserDataBundle@Render@Scaleform@f4m_142398960@@QEAA@PEAUData@UserDataState@123@@Z": "??0UserDataBundle@Render@Scaleform@@QEAA@PEAUData@UserDataState@12@@Z",
 "??1CacheablePrimitive@Render@Scaleform@f4m_142399940@@UEAA@XZ": "??1CacheablePrimitive@Render@Scaleform@@UEAA@XZ",
 "??1RefCountNTSImplCore@Scaleform@f4m_142399940@@UEAA@XZ": "??1RefCountNTSImplCore@Scaleform@@UEAA@XZ",
 "??1UserDataBundle@Render@Scaleform@f4m_142399270@@UEAA@XZ": "??1UserDataBundle@Render@Scaleform@@UEAA@XZ",
-"??_7Bundle@Render@Scaleform@f4m_1423982c0@@6B@": "??_7Bundle@Render@Scaleform@@6B@",
-"??_7ProjectionMatrix3DBundle@Render@Scaleform@f4m_1423982c0@@6B@": "??_7ProjectionMatrix3DBundle@Render@Scaleform@@6B@",
-"??_7ProjectionMatrix3DPrimitive@Render@Scaleform@f4m_1423982c0@@6B?$RefCountBase@VProjectionMatrix3DPrimitive@Render@Scaleform@f4m_1423982c0@@$0ED@@23@@": "??_7ProjectionMatrix3DPrimitive@Render@Scaleform@@6B?$RefCountBase@VProjectionMatrix3DPrimitive@Render@Scaleform@@$0ED@@2@@",
-"??_7ProjectionMatrix3DPrimitive@Render@Scaleform@f4m_1423982c0@@6BInterface@RenderQueueItem@123@@": "??_7ProjectionMatrix3DPrimitive@Render@Scaleform@@6BInterface@RenderQueueItem@12@@",
-"??_7RefCountImplCore@Scaleform@f4m_1423982c0@@6B@": "??_7RefCountImplCore@Scaleform@@6B@",
 "??_7RefCountImplCore@Scaleform@f4m_142398960@@6B@": "??_7RefCountImplCore@Scaleform@@6B@",
 "?AddRef@RefCountVImpl@Scaleform@f4m_142398960@@QEAAXXZ": "?AddRef@RefCountImpl@Scaleform@@QEAAXXZ",
 "?DAT_142eeb0a8@f4m_142399270@@3QBQEBXB": "??_7Interface@RenderQueueItem@Render@Scaleform@@6B@",
@@ -38,13 +32,7 @@
 "?Scaleform_Memory_pGlobalHeap@f4m_142399940@@3PEAVMemoryHeap@Scaleform@1@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",
 "?Scaleform_RefCountImplCore_dtor@f4m_142399270@@YAXPEAX@Z": "??1RefCountImplCore@Scaleform@@UEAA@XZ",
 "?Scaleform_RefCountNTSImplCore_dtor@f4m_142399270@@YAXPEAX@Z": "??1RefCountNTSImplCore@Scaleform@@UEAA@XZ",
-"?UpdateChain@Bundle@Render@Scaleform@f4m_1423982c0@@QEAAXPEAVBundleEntry@234@@Z": "?UpdateChain@Bundle@Render@Scaleform@@QEAAXPEAVBundleEntry@23@@Z",
 "?UpdateChain@Bundle@Render@Scaleform@f4m_142398960@@QEAAXPEAVBundleEntry@234@@Z": "?UpdateChain@Bundle@Render@Scaleform@@QEAAXPEAVBundleEntry@23@@Z"
-},
-"3": {
-"?Append@?$Matrix2x4@M@Render@Scaleform@f4m_14239a090@@QEAAAEAV1234@AEBV1234@@Z": "?Append@?$Matrix2x4@M@Render@Scaleform@@QEAAAEAV123@AEBV123@@Z",
-"?CheckMatrixConsistency@PrimitiveBundle@Render@Scaleform@f4m_14239a090@@QEAAXXZ": "?CheckMatrixConsistency@PrimitiveBundle@Render@Scaleform@@QEAAXXZ",
-"?Render_Matrix2x4_Identity@?$Matrix2x4@M@Render@Scaleform@f4m_14239a090@@2V1234@A": "?Identity@?$Matrix2x4@M@Render@Scaleform@@2V123@A"
 },
 "4": {
 "??0BlendModeBundle@Render@Scaleform@f4m_142397e20@@QEAA@W4BlendMode@123@_N@Z": "??0BlendModeBundle@Render@Scaleform@@QEAA@W4BlendMode@12@_N@Z",
@@ -117,7 +105,6 @@
 "?DestroyAlternateManagedDisplayNode@f4m_142399340@@YAXPEAX@Z": "??1ViewMatrix3DBundle@Render@Scaleform@@UEAA@XZ",
 "?Draw@PrimitiveBundle@Render@Scaleform@f4m_14239a530@@QEAAXXZ": "?Draw@PrimitiveBundle@Render@Scaleform@@QEAAXXZ",
 "?DrawBundleEntry@SKI_Primitive@Render@Scaleform@f4m_14239a770@@UEAAXPEAXPEAUBundleEntry@234@PEAURenderer2DImpl@234@@Z": "?DrawBundleEntry@SKI_Primitive@Render@Scaleform@@UEAAXPEAXPEAVBundleEntry@23@PEAVRenderer2DImpl@23@@Z",
-"?EmitToHAL@ComplexPrimitiveBundle@Render@Scaleform@f4m_14239a8c0@@UEAAXAEAVRenderQueueItem@234@AEAVRenderQueueProcessor@234@@Z": "?EmitToHAL@ComplexPrimitiveBundle@Render@Scaleform@@UEAAXAEAVRenderQueueItem@23@AEAVRenderQueueProcessor@23@@Z",
 "?FreeDefaultAlignedAllocation@f4m_142399c60@@YAXPEAX@Z": "??3@YAXPEAX@Z",
 "?InitIdentityMatrix142b318f0@f4m_142b318f0@@YAXXZ": "`dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity''",
 "?IsInValueSet2_7_13_14@f4m_142398880@@YA_NI@Z": "?IsTargetAllocationNeededForBlendMode@BlendState@Render@Scaleform@@SA_NW4BlendMode@23@@Z",

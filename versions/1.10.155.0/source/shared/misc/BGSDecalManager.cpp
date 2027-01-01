@@ -1,4 +1,5 @@
 #include "bscore/bscoretypes.h"
+#include "bscore/bscriticalsection.h"
 #include "bscore/bstarray.h"
 #include "bsdevices/xprefsettings.h"
 #include "bsmain/xinisetting.h"
@@ -55,6 +56,18 @@ const bool BSTempEffectScreenSpaceDecal::QDynamic() const {
     return spDecal && spDecal->uiStencilRef > 0;
 }
 
+const NiPoint3A &BSTempEffectScreenSpaceDecal::GetOrigin() const {
+    return spDecal->QOrigin();
+}
+
+const float BSTempEffectScreenSpaceDecal::GetWidth() const {
+    return spDecal->QDecalWidth();
+}
+
+const float BSTempEffectScreenSpaceDecal::GetHeight() const {
+    return spDecal->QDecalHeight();
+}
+
 const unsigned short BSTempEffectScreenSpaceDecal::QStencilRef() const {
     return spDecal->uiStencilRef;
 }
@@ -68,6 +81,8 @@ NiAVObject *BSTempEffectScreenSpaceDecal::QDynamicObject() const {
 }
 
 }  // namespace
+
+ConcreteTempEffectFactory<BSTempEffectScreenSpaceDecal, 2> sDecalTempEffectFactory;
 
 void BGSDecalManager::ClearDecalsThisFrame() {
     uiDecalsThisFrame = 0;
@@ -120,6 +135,12 @@ void BGSDecalManager::AddDecalEmitter(BGSDecalEmitter *apEmitter) {
 
 void BGSDecalManager::Spray(int aiValue, NiPoint3 *apPoint3, NiPoint3 *apPoint32, float afValue, float afValue2, float afValue3,
                             float afValue4) {}
+
+namespace {
+
+BSCriticalSection DecalDataLock;
+
+}  // namespace
 
 BGSDecalEmitter::~BGSDecalEmitter() {
     spParticleData = 0;

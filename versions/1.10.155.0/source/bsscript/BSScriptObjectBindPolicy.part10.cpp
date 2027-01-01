@@ -280,19 +280,6 @@ namespace BSScript
 }
 }   // namespace f4m_1426e29d0
 
-// @f4 0x1426e46d0
-// BSScript::ObjectBindPolicy::GetStringSaveSize   bsscriptobjectbindpolicy.cpp:1009
-namespace f4m_1426e46e0 {
-struct FUN_1426e46e0_Object;
-const char* BSFixedString_QString(FUN_1426e46e0_Object* object);
-
-// Reasoned: the buffer size needed for the object's name (length plus two).
-int32_t BSScript_ObjectBindPolicy_GetStringSaveSize(FUN_1426e46e0_Object* object)
-{
-    return (int32_t)strlen(BSFixedString_QString(object)) + 2;
-}
-}   // namespace f4m_1426e46e0
-
 // @f4 0x1426e4890
 // BSScript::ObjectBindPolicy::WriteString   bsscriptobjectbindpolicy.cpp:1044
 namespace f4m_1426e48a0 {

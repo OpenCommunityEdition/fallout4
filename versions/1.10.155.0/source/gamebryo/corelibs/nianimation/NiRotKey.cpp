@@ -31,6 +31,8 @@ int NiRotKey::RegisterLoader() {
     return 1;
 }
 
+NiQuaternion NiRotKey::ms_kDefault = NiQuaternion::IDENTITY;
+
 void NiRotKey::RegisterSupportedFunctions(NiAnimationKey::KeyContent eContent, NiAnimationKey::KeyType eType) {
     ms_interps[eType + eContent * 3 * 2] = Interpolate;
     ms_curves[eType + eContent * 3 * 2] = 0;
@@ -41,8 +43,27 @@ void NiRotKey::RegisterSupportedFunctions(NiAnimationKey::KeyContent eContent, N
     ms_fillderived[eType + eContent * 3 * 2] = FillDerivedVals;
 }
 
+NiQuaternion NiRotKey::GenInterpDefault(float fTime, NiRotKey *pkKeys, NiAnimationKey::KeyType eType, unsigned int uiNumKeys,
+    unsigned char ucSize) {
+    if (uiNumKeys) {
+        if (fTime < pkKeys->GetTime())
+            return pkKeys->GetQuaternion();
+        if (fTime > pkKeys->GetKeyAt(uiNumKeys - 1, ucSize)->GetTime())
+            return pkKeys->GetKeyAt(uiNumKeys - 1, ucSize)->GetQuaternion();
+        unsigned int uiLastIdx = 0;
+        return GenInterp(fTime, pkKeys, eType, uiNumKeys, uiLastIdx, ucSize);
+    }
+    return ms_kDefault;
+}
+
 void NiRotKey::SetDefault(const NiQuaternion &kDefault) {
     ms_kDefault = kDefault;
+}
+
+bool NiRotKey::Equal(const NiAnimationKey &key0, const NiAnimationKey &key1) {
+    if (!NiAnimationKey::Equal(key0, key1))
+        return false;
+    return static_cast<const NiRotKey &>(key0).m_quat == static_cast<const NiRotKey &>(key1).m_quat;
 }
 
 NiAnimationKey *NiRotKey::CreateFromStream(NiStream &, unsigned int) {

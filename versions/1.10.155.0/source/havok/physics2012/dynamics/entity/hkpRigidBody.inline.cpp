@@ -1,13 +1,18 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hkpRigidBody.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) hkpKeyframedRigidMotion;
+class __declspec(dllexport) hkpMaxSizeMotion;
 class __declspec(dllexport) hkpBoxMotion;
 class __declspec(dllexport) hkpCharacterMotion;
 class __declspec(dllexport) hkpFixedRigidMotion;
-class __declspec(dllexport) hkpKeyframedRigidMotion;
-class __declspec(dllexport) hkpMaxSizeMotion;
 class __declspec(dllexport) hkpRigidBody;
 class __declspec(dllexport) hkpSphereMotion;
 class __declspec(dllexport) hkpThinBoxMotion;
+class __declspec(dllexport) hkpWorld;
+class __declspec(dllexport) hkpMotion;
+class __declspec(dllexport) hkpCollidable;
+class __declspec(dllexport) hkpMaterial;
+class __declspec(dllexport) hkpEntity;
 class __declspec(dllexport) hkReferencedObject;
 class __declspec(dllexport) hkMotionState;
 
@@ -37,6 +42,13 @@ class __declspec(dllexport) hkMotionState;
 #include "havok/source/common/base/types/hkrefptr.h"
 #include "havok/source/common/base/types/physics/motionstate/hkmotionstate.h"
 #include "havok/source/common/base/types/properties/hksimpleproperty.h"
+
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
 
 // A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
 template <class Class, class Type>
@@ -85,4 +97,5 @@ template void hkArrayBase<hkSimpleProperty>::copy(hkSimpleProperty *, hkSimplePr
 template hkArrayBase<hkSimpleProperty> & hkArrayBase<hkSimpleProperty>::copyFromArray(hkMemoryAllocator &, hkArrayBase<hkSimpleProperty> const &, hkTrait::TraitBool<0>);
 template int hkArrayBase<hkSimpleProperty>::getCapacity() const;
 template int hkArrayBase<hkSimpleProperty>::getSize() const;
+
 template hkLocalFrame * hkRefPtr<hkLocalFrame>::val() const;

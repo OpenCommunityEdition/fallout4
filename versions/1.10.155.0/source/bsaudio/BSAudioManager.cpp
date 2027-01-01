@@ -31,6 +31,7 @@
 #ifdef BETAVERSION
 #include "bsaudio/bsaudiodebugdata.h"
 #include "bscore/bsassert.h"
+#include "bscore/memorymanager.h"
 #include "bsmain/setting.h"
 #include "bsmain/xinisetting.h"
 #endif
@@ -715,6 +716,12 @@ BSAudioDebugData &BSAudioManager::QDebugData() {
 void BSAudioManager::ResetDebugData() {
     if (pDebugData)
         pDebugData->Reset();
+}
+
+void BSAudioManager::KillDebugData() {
+    BSAudioDebugData *pDebugData2 = pDebugData;
+    delete pDebugData2;
+    pDebugData = 0;
 }
 #endif
 

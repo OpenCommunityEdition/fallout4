@@ -119,6 +119,7 @@ const BSFixedString &BGSTextureSet::GetTextureFilenameFS(BSShaderProperty::Textu
     return TexturesA[uiretIndex].GetTextureNameFS();
 }
 
+#ifndef BETAVERSION
 void BGSTextureSet::CreateNullTextureSet() {
     AutoMemContext tempMemContext(MC_GAME_FORMS, true, BS_FILE, 534);
     if (!pNullTextureSet) {
@@ -128,6 +129,7 @@ void BGSTextureSet::CreateNullTextureSet() {
         TESDataHandler::QInstance().AddFormToDataHandler(pNullTextureSet);
     }
 }
+#endif
 
 void BGSTextureSet::ClearNullTextureSet() {
     pNullTextureSet = 0;

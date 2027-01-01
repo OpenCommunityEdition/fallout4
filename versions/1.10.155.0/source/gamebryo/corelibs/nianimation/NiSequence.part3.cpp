@@ -573,30 +573,6 @@ void CreateNS_NiSequence_Create()
 }
 }   // namespace f4m_141c45570
 
-// @f4 0x141c45ae0
-// NiSequence::`scalar deleting destructor'
-namespace f4m_141c45af0 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void NiSequence_dtor(void*, int);
-
-void* NiSequence_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    NiSequence_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_141c45af0
-
 // @f4 0x142af1ca0
 // `dynamic initializer for 'NiSequence::ms_RTTI''   nisequence.cpp:22
 namespace f4m_142af1cb0 {

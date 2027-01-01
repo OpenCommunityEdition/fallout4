@@ -18,6 +18,15 @@
 
 NiImplementRTTI(bhkHingeConstraint, bhkConstraint);
 
+void hkHingeConstraintCinfo::ApplyScale(float afScale, hkpConstraintData *apInfo) {
+    if (apInfo && afScale != 1.0f) {
+        hkpHingeConstraintData *pdata = static_cast<hkpHingeConstraintData *>(apInfo);
+        hkSimdFloat32 scale(afScale);
+        pdata->m_atoms.m_transforms.m_transformA.getTranslation().mul4(scale);
+        pdata->m_atoms.m_transforms.m_transformB.getTranslation().mul4(scale);
+    }
+}
+
 void hkHingeConstraintCinfo::SaveBinary(NiStream &arStream) {
     hkConstraintCinfo::SaveBinary(arStream);
     hkpHingeConstraintData *pd = static_cast<hkpHingeConstraintData *>(pData);

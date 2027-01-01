@@ -1,25 +1,9 @@
 {
-"2": {
-"?g_vectorfConstants_f@@3QBT__m128@@B": "?g_vectorfConstants@@3QBT__m128@@B"
-},
-"3": {
-"?g_vectorfConstants_f@@3QBT__m128@@B": "?g_vectorfConstants@@3QBT__m128@@B",
-"?hkMath_hkSse_floatHalf@hkMath@@3QBHB": "?hkSse_floatHalf@hkMath@@3QBHB",
-"?hkMath_hkSse_floatThree@hkMath@@3QBHB": "?hkSse_floatThree@hkMath@@3QBHB"
-},
 "4": {
 "?hkMath_hkSse_floatHalf@hkMath@@3QBHB": "?hkSse_floatHalf@hkMath@@3QBHB",
 "?hkMath_hkSse_floatThree@hkMath@@3QBHB": "?hkSse_floatThree@hkMath@@3QBHB"
 },
 "5": {
-"?hkMath_hkSse_floatHalf@hkMath@@3QBHB": "?hkSse_floatHalf@hkMath@@3QBHB",
-"?hkMath_hkSse_floatThree@hkMath@@3QBHB": "?hkSse_floatThree@hkMath@@3QBHB"
-},
-"6": {
-"?g_vectorfConstants_f@@3QBT__m128@@B": "?g_vectorfConstants@@3QBT__m128@@B"
-},
-"7": {
-"?g_vectorfConstants_f@@3QBT__m128@@B": "?g_vectorfConstants@@3QBT__m128@@B",
 "?hkMath_hkSse_floatHalf@hkMath@@3QBHB": "?hkSse_floatHalf@hkMath@@3QBHB",
 "?hkMath_hkSse_floatThree@hkMath@@3QBHB": "?hkSse_floatThree@hkMath@@3QBHB"
 },
@@ -32,9 +16,6 @@
 "?g_vectorfConstants_f@@3QBT__m128@@B": "?g_vectorfConstants@@3QBT__m128@@B",
 "?hkMath_hkSse_floatHalf@hkMath@@3QBHB": "?hkSse_floatHalf@hkMath@@3QBHB",
 "?hkMath_hkSse_floatThree@hkMath@@3QBHB": "?hkSse_floatThree@hkMath@@3QBHB"
-},
-"10": {
-"?g_vectorfConstants_f@@3QBT__m128@@B": "?g_vectorfConstants@@3QBT__m128@@B"
 },
 "11": {
 "?DAT_142c4b194@f4m_142006f30@@3MA": "__real@3a83126f",

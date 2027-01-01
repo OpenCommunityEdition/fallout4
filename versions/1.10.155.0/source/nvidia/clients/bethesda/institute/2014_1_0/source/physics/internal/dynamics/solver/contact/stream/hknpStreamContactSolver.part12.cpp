@@ -522,62 +522,6 @@ void hknpStreamContactSolver_buildJacobian(void* object, Source* source, void* c
 }
 }   // namespace f4m_1416b6800
 
-// @f4 0x1416b6860
-// hknpStreamContactSolver::buildJacobianV   hknpstreamcontactsolver.cpp:2687
-namespace f4m_1416b6870 {
-extern void hknpStreamContactSolver_buildJacobian(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
-
-void hknpStreamContactSolver_buildJacobianV(uint64_t argument1,uint64_t argument2,uint64_t argument3,uint64_t argument4, uint64_t argument5,uint64_t argument6,uint64_t argument7,uint64_t argument8)
-{
-  uint8_t buffer48 [64];
-
-  buffer48[0] = 0;
-  hknpStreamContactSolver_buildJacobian((uint64_t)(argument2), (uint64_t)(argument3), (uint64_t)(argument4), (uint64_t)(buffer48), (uint64_t)(argument5), (uint64_t)(argument6), (uint64_t)(argument7), (uint64_t)(argument8));
-  return;
-}
-}   // namespace f4m_1416b6870
-
-// @f4 0x1416b68d0
-// hknpStreamContactSolver::cloneJacobianIntoStream   hknpstreamcontactsolver.cpp:3023
-namespace f4m_1416b68e0 {
-// src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
-
-struct hknpStreamContactJacobian;
-struct hknpManifoldCollisionCache;
-class hknpCsUint8Reader;
-class hknpCsContactJacWriter;
-
-namespace hkBlockStreamBase
-{
-    struct Block;
-}
-
-struct JacobianData
-{
-    uint8_t unknown000[2];
-    uint8_t unknown002;
-    uint8_t unknown003;
-    uint8_t unknown004;
-};
-
-hknpStreamContactJacobian* hknpStreamContactSolver_copyJacobianIntoStream(void const*, hknpManifoldCollisionCache*, int, unsigned char, unsigned char, hknpCsUint8Reader*, hknpCsContactJacWriter*, hkBlockStreamBase::Block**);
-
-hknpStreamContactJacobian* hknpStreamContactSolver_cloneJacobianIntoStream(
-    void const* source,
-    hknpManifoldCollisionCache* cache,
-    hknpCsUint8Reader* reader,
-    hknpCsContactJacWriter* writer,
-    hkBlockStreamBase::Block** block)
-{
-    return hknpStreamContactSolver_copyJacobianIntoStream(
-        source, cache,
-        static_cast<JacobianData const*>(source)->unknown002,
-        static_cast<JacobianData const*>(source)->unknown003,
-        static_cast<JacobianData const*>(source)->unknown004,
-        reader, writer, block);
-}
-}   // namespace f4m_1416b68e0
-
 // @f4 0x1416b86a0
 // hknpStreamContactSolver::createInjectors   hknpstreamcontactsolver.cpp:2835
 namespace f4m_1416b86b0 {
@@ -7150,28 +7094,6 @@ void StreamContactSolver::allocateTemps(hknpCsContactJacRange* jacRange, hknpCsU
     range->setEndPoint(writer);
 }
 }   // namespace f4m_1416d18a0
-
-// @f4 0x1416d1ad0
-// StreamContactSolver::WriterHelperContig::begin   hknpstreamcontactsolverhelper.h:41
-namespace f4m_1416d1ae0 {
-extern void* hkBlockStreamBase_Writer_allocateAndAccessNewBlock();
-
-void StreamContactSolver_WriterHelperContig_begin(void* apArg1, int apArg2, void*& apArg3)
-{
-    int size = *(int*)((uint8_t*)apArg1 + 0x10);
-    int offset = size + apArg2;
-    if (offset <= 0xfe0)
-    {
-        void* block = *(void**)((uint8_t*)apArg1 + 0x8);
-        block = (uint8_t*)block + 0x20 + size;
-        apArg3 = block;
-    }
-    else
-    {
-        apArg3 = hkBlockStreamBase_Writer_allocateAndAccessNewBlock();
-    }
-}
-}   // namespace f4m_1416d1ae0
 
 // @f4 0x1416d4970
 // StreamContactSolver::firePostBuildModifiers   hknpstreamcontactjacobianutil.h:206

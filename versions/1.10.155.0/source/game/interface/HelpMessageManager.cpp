@@ -70,6 +70,18 @@ void HelpMessageManager::EndCurrentShowing() {
     }
 }
 
+void HelpMessageManager::LoadGame(BGSLoadGameBuffer *apLoadGameBuffer) {
+    BSAutoLock<BSSpinLock> autoLock(HelpMessageArrayLock);
+    unsigned int uiLoadVariableSizedValue = apLoadGameBuffer->LoadVariableSizedValue();
+    ActiveArray.SetSize(uiLoadVariableSizedValue);
+    for (unsigned int i = 0; i < uiLoadVariableSizedValue; ++i)
+        ActiveArray[i].LoadGame(apLoadGameBuffer);
+    apLoadGameBuffer->LoadDataEndian(&uiCurrentMessageIndex, 4, 4);
+    if (apLoadGameBuffer->GetVersion() >= 5)
+        apLoadGameBuffer->LoadDataEndian(&iCurrentMessageGroup, 4, 4);
+    QueueRefreshDescriptions = true;
+}
+
 void HelpMessageManager::Data::LoadGame(BGSLoadGameBuffer *apLoadGameBuffer) {
     apLoadGameBuffer->LoadStringA(strEvent);
     apLoadGameBuffer->LoadStringA(strMsg);

@@ -46,6 +46,34 @@ void hknpGunProjectile::update(hknpWorld *apHknpWorld, float afValue) {
 
 hknpProjectileGun::hknpProjectileGun(hkFinishLoadedObjectFlag aFinishLoadedObjectFlag) : hknpFirstPersonGun(aFinishLoadedObjectFlag) {}
 
+void hknpProjectileGun::destroyAgedProjectiles(float time) {
+    int n = m_projectiles.getSize();
+    for (int i = 0; i < n; ++i) {
+        hknpGunProjectile *pGunProjectile = m_projectiles[i];
+        if (time < pGunProjectile->getExistenceTime())
+            pGunProjectile->destroy(m_npWorld);
+    }
+}
+
+void hknpProjectileGun::updateProjectiles(float deltaTime) {
+    int count = m_projectiles.getSize();
+    for (int i = 0; i < count; ++i)
+        m_projectiles[i]->update(m_npWorld, deltaTime);
+}
+
+void hknpProjectileGun::removeDestroyedProjectiles() {
+    int numProjectiles = m_projectiles.getSize();
+    for (int i = 0; i < numProjectiles; ++i) {
+        hknpGunProjectile *projectile = m_projectiles[i];
+        if (projectile->isDestroyed()) {
+            projectile->removeReference();
+            m_projectiles.removeAt(i);
+            --numProjectiles;
+            --i;
+        }
+    }
+}
+
 void hknpProjectileGun::addProjectile(hknpWorld *apHknpWorld, hknpGunProjectile *apHknpGunProjectile) {
     apHknpGunProjectile->addReference();
     m_projectiles.pushBack(apHknpGunProjectile);

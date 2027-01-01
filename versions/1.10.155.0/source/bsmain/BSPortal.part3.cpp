@@ -391,41 +391,6 @@ BSPortal* BSPortal::Clone()
 }
 }   // namespace f4m_141ccb2e0
 
-// @f4 0x141ccb520
-// BSMultiBoundNode::QCullResult   bsmultiboundnode.h:77
-namespace f4m_141ccb530 {
-struct InnerData
-{
-    uint8_t unk00[0x10];
-    int32_t value;
-};
-
-struct MiddleData
-{
-    uint8_t unk00[0x18];
-    InnerData* inner;
-};
-
-struct TargetStruct
-{
-    uint8_t unk00[0x140];
-    MiddleData* middle;
-};
-
-extern "C" int32_t BSMultiBoundNode_QCullResult(TargetStruct* self)
-{
-    if (self->middle != nullptr)
-    {
-        if (self->middle->inner != nullptr)
-        {
-            return self->middle->inner->value;
-        }
-    }
-
-    return 0;
-}
-}   // namespace f4m_141ccb530
-
 // @f4 0x142af4bc0
 // `dynamic initializer for 'BSPortal::ms_RTTI''   bsportal.cpp:29
 namespace f4m_142af4bd0 {

@@ -232,47 +232,6 @@ bool BSReadWriteLock::TryLockWrite()
 }
 }   // namespace f4m_141b10ba0
 
-// @f4 0x141b10be0
-// BSReadWriteLock::UnlockRead   bsreadwritelock.cpp:224
-namespace f4m_141b10bf0 {
-// Object with a reference count at offset 4.
-struct FUN_141b10bf0_Object {
-    uint32_t unk00;
-    long refCount;
-};
-
-// Atomically decrement the object's reference count.
-void BSReadWriteLock_UnlockRead(FUN_141b10bf0_Object* obj)
-{
-    _InterlockedDecrement(&obj->refCount);
-}
-}   // namespace f4m_141b10bf0
-
-// @f4 0x141b10bf0
-// BSReadWriteLock::UnlockWrite   bsreadwritelock.cpp:240
-namespace f4m_141b10c00 {
-// A reader/writer lock: the writing thread at 0, the lock count at 4 (bit 31: held for writing).  src: modding community (F4SE BSReadWriteLock)
-class BSReadWriteLock {
-public:
-    void UnlockWrite();
-
-    volatile uint32_t threadID;
-    volatile long lockValue;
-};
-
-// Releases one write hold: the last one clears the owner and the count, others just count down.  src: modding community (F4SE 0.6.23)
-void BSReadWriteLock::UnlockWrite()
-{
-    if (lockValue - 1 == 0x80000000) {
-        threadID = 0;
-        _mm_mfence();
-        _InterlockedExchange(&lockValue, 0);
-    } else {
-        _InterlockedDecrement(&lockValue);
-    }
-}
-}   // namespace f4m_141b10c00
-
 // @f4 0x141b10c40
 // BSAutoReadAndWriteLock::BSAutoReadAndWriteLock   bsreadwritelock.cpp:279
 namespace f4m_141b10c50 {

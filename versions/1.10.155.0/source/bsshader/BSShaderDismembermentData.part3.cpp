@@ -186,32 +186,3 @@ void init_ms_RTTI()
     NiRTTI_ctor(&BSDismember_BSShaderDismembermentExtraData_ms_RTTI, "BSShaderDismembermentExtraData", &NiExtraData_ms_RTTI);
 }
 }   // namespace f4m_142b4bdd0
-
-// @f4 0x142b4bde0
-// `dynamic initializer for 'BSDismember::BSShaderDismembermentExtraData::sTag''   bsshaderdismembermentdata.cpp:21
-namespace f4m_142b4bdf0 {
-class BSFixedString;
-
-extern BSFixedString BSDismember_BSShaderDismembermentExtraData_sTag;
-extern BSFixedString* BSFixedString_ctor(BSFixedString* string, const char* text);
-extern int atexit_f(void (*callback)());
-extern void destroy_sTag();
-
-// src: The initializer's string literal supplies the name.
-void InitializeDISFixedString()
-{
-    BSFixedString_ctor(&BSDismember_BSShaderDismembermentExtraData_sTag, "DIS");
-    atexit_f(destroy_sTag);
-}
-}   // namespace f4m_142b4bdf0
-
-// @f4 0x142c09490
-// `dynamic atexit destructor for 'BSDismember::BSShaderDismembermentExtraData::sTag''
-namespace f4m_142c094a0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char BSDismember_BSShaderDismembermentExtraData_sTag;
-void BSFixedString_dtor(void *object);
-
-void destroy_sTag() { BSFixedString_dtor(&BSDismember_BSShaderDismembermentExtraData_sTag); }
-}   // namespace f4m_142c094a0

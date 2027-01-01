@@ -12,7 +12,6 @@
 "?isOrthonormal@hkRotationf@f4m_141f73830@@QEBA_NM@Z": "?isOrthonormal@hkRotationf@@QEBA_NM@Z",
 "?isValid@hkpLinearClearanceConstraintData@f4m_141f73830@@UEBA?AVhkBool@2@XZ": "?isValid@hkpLinearClearanceConstraintData@@UEBA?AVhkBool@@XZ",
 "?setInBodySpace@hkpLinearClearanceConstraintData@f4m_141f732e0@@QEAAXW4Type@12@AEBVhkVector4f@@11111@Z": "?setInBodySpace@hkpLinearClearanceConstraintData@@QEAAXW4Type@1@AEBVhkVector4f@@11111@Z",
-"?setInBodySpace@hkpLinearClearanceConstraintData@f4m_141f73550@@QEAAXW4Type@12@AEBVhkVector4f@@11111@Z": "?setInBodySpace@hkpLinearClearanceConstraintData@@QEAAXW4Type@1@AEBVhkVector4f@@11111@Z",
 "?setInWorldSpace@hkpLinearClearanceConstraintData@f4m_141f732e0@@QEAAXW4Type@12@AEBVhkTransformf@@1AEBVhkVector4f@@22@Z": "?setInWorldSpace@hkpLinearClearanceConstraintData@@QEAAXW4Type@1@AEBVhkTransformf@@1AEBVhkVector4f@@22@Z",
 "DAT_142e7d028": "??_7hkpLinearClearanceConstraintData@@6B@",
 "DAT_143828620": "?g_vectorfConstants@@3QBT__m128@@B+0x1d0",

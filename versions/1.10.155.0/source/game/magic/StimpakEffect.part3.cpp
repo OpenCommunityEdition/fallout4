@@ -294,17 +294,6 @@ void* ScalarDeletingDestructor(StimpakEffect* object, unsigned int flags)
 }
 }   // namespace f4m_140c84c60
 
-// @f4 0x140c84cc0
-// StimpakEffect::GetAdditionalActorValue   stimpakeffect.cpp:48
-namespace f4m_140c84cd0 {
-extern const uint64_t* BSTSingletonImplicit_QInstance();
-
-// src: REASONED reads the requested slot from the shared object.
-uint64_t ReadSharedQwordSlotD8() {
-    return BSTSingletonImplicit_QInstance()[27];
-}
-}   // namespace f4m_140c84cd0
-
 // @f4 0x140c84ce0
 // StimpakEffect::Instantiate   stimpakeffect.cpp:39
 namespace f4m_140c84cf0 {
@@ -525,18 +514,3 @@ extern "C" void StimpakEffect_SaveGame(Cls_140c84f10* self, Vec_140c84f10* vec)
     vec->size = newSize;
 }
 }   // namespace f4m_140c84f10
-
-// @f4 0x142a98b00
-// `dynamic initializer for 'StimpakEffect::stimpakRegistrar''   stimpakeffect.cpp:159
-namespace f4m_142a98b10 {
-extern unsigned char StimpakEffect_stimpakRegistrar[];
-
-void ActiveEffectFactory_AutoAERegistrar_ctor(void*, uint32_t, void (*)(), int, void (*)());
-void StimpakEffect_Instantiate();
-void ValueModifierEffect_CheckTarget();
-
-void init_stimpakRegistrar()
-{
-    ActiveEffectFactory_AutoAERegistrar_ctor(StimpakEffect_stimpakRegistrar, 31, StimpakEffect_Instantiate, 0, ValueModifierEffect_CheckTarget);
-}
-}   // namespace f4m_142a98b10

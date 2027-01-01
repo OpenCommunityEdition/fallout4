@@ -1710,21 +1710,6 @@ void* init_MaxKeyValue_6(void) {
 }
 }   // namespace f4m_1429d47d0
 
-// @f4 0x1429d47d0
-// `dynamic initializer for 'BGSRefAlias::Type''   bgsrefalias.cpp:55
-namespace f4m_1429d47e0 {
-extern unsigned char BGSRefAlias_Type[];
-void BSFixedString_ctor(void*, const char*);
-void atexit_f(void (*)());
-void destroy_Type();
-
-void init_Type()
-{
-    BSFixedString_ctor(BGSRefAlias_Type, "Ref");
-    atexit_f(destroy_Type);
-}
-}   // namespace f4m_1429d47e0
-
 // @f4 0x1429d4800
 // `anonymous namespace'::`dynamic initializer for 'AllDeathItemMap''   bgsrefalias.cpp:73
 namespace f4m_1429d4810 {
@@ -1876,17 +1861,6 @@ void destroy_MaxKeyValue_12()
 {
 }
 }   // namespace f4m_142b6dbb0
-
-// @f4 0x142b6dbb0
-// `dynamic atexit destructor for 'BGSRefAlias::Type''
-namespace f4m_142b6dbc0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char BGSRefAlias_Type;
-void BSFixedString_dtor(void *object);
-
-void destroy_Type() { BSFixedString_dtor(&BGSRefAlias_Type); }
-}   // namespace f4m_142b6dbc0
 
 // @f4 0x142b6dbc0
 // `anonymous namespace'::`dynamic atexit destructor for 'AllDeathItemMap''

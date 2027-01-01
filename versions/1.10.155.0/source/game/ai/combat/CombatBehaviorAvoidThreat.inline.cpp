@@ -4,7 +4,6 @@ class __declspec(dllexport) CombatBehaviorAvoidThreat;
 class __declspec(dllexport) CombatBehaviorResetResource;
 class __declspec(dllexport) CombatBehaviorAccessors;
 class __declspec(dllexport) CombatPathingGoalPolicy;
-class __declspec(dllexport) CombatState;
 class __declspec(dllexport) CombatThreat;
 class __declspec(dllexport) CombatPath;
 class __declspec(dllexport) AITimer;
@@ -451,6 +450,7 @@ template unsigned int CombatPathT<CombatCoveredPath, CombatPathRequestGeneric<Co
 template unsigned int CombatPathT<CombatPath, CombatPathRequestGeneric<CombatPathingGoalPolicyAvoidThreat, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>::GetRequestType() const;
 template CombatPathingSearchPolicy * CombatNavmeshSearchT<CombatPathingGoalPolicyAvoidThreat, CombatPathingSearchPolicyTunnel<CombatPathingSearchPolicyStandard>>::GetSearchPolicy(unsigned int);
 template CombatPathingSearchPolicy * CombatNavmeshSearchT<CombatPathingGoalPolicyAvoidThreat, CombatPathingSearchPolicyStandard>::GetSearchPolicy(unsigned int);
+template struct Emit<float (CombatState::*)(), &CombatState::GetThreatScore>;
 template BSFixedString const & CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorContextAvoidThreat, bool (CombatBehaviorContextAvoidThreat::*)() const>>>::GetType() const;
 template BSFixedString const & CombatBehaviorTreeNodeEvaluateFunction<CombatBehaviorExpression<CombatBehaviorUnaryExpression<CombatBehaviorMemberFunc<CombatBehaviorContextAvoidThreat, bool (CombatBehaviorContextAvoidThreat::*)()>, OpNot>>>::GetType() const;
 template BSFixedString const & CombatBehaviorTreeNodeObjectBase<CombatBehaviorImmediateFallbackSelector<NextChildSelector>>::GetType() const;
@@ -483,6 +483,7 @@ template CombatStaticBlackboardMemberArray<CombatBehaviorStaticBlackboardBase<Co
 template CombatStaticBlackboardMemberBase const * CombatStaticBlackboardMemberArray<CombatBehaviorStaticBlackboardBase<CombatBehaviorContextAvoidThreat, CombatBehaviorContextBase>>::QMember(unsigned int) const;
 template unsigned int CombatStaticBlackboardMemberArray<CombatBehaviorStaticBlackboardBase<CombatBehaviorContextAvoidThreat, CombatBehaviorContextBase>>::QMemberCount() const;
 template unsigned int CombatStaticBlackboardMemberArray<CombatBehaviorStaticBlackboardBase<CombatBehaviorContextAvoidThreat, CombatBehaviorContextBase>>::QMemberSize() const;
+template struct Emit<AITimeStamp (CombatState::*)() const, &CombatState::QPathStartedTimeStamp>;
 template CombatPathingSearchPolicyTunnel<CombatPathingSearchPolicyStandard> & CombatNavmeshSearchT<CombatPathingGoalPolicyAvoidThreat, CombatPathingSearchPolicyTunnel<CombatPathingSearchPolicyStandard>>::QSearchPolicy();
 template CombatPathingSearchPolicyStandard & CombatNavmeshSearchT<CombatPathingGoalPolicyAvoidThreat, CombatPathingSearchPolicyStandard>::QSearchPolicy();
 template CombatPathingSearchPolicyStandard & CombatPathingRequestGeneric<CombatPathingGoalPolicyAvoidThreat, CombatPathingSearchPolicyStandard>::QSearchPolicy();
@@ -575,6 +576,5 @@ template void CombatPathT<CombatCoveredPath, CombatPathRequestGeneric<CombatPath
 template void CombatPathT<CombatPath, CombatPathRequestGeneric<CombatPathingGoalPolicyAvoidThreat, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>::DisplayRequestDebugText(CombatDebugText const &) const;
 template char const * CombatPathRequestGeneric<CombatPathingGoalPolicyAvoidThreat, CombatPathingSearchPolicyStandard>::GetRequestType();
 template void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextAvoidThreat>::LoadGame(CombatBehaviorThread *, BGSLoadFormBuffer *) const;
-template struct Emit<AITimeStamp (CombatState::*)() const, &CombatState::QPathStartedTimeStamp>;
 template CombatNavmeshSearch::STATE CombatNavmeshSearchTunnel<CombatPathingGoalPolicyAvoidThreat, CombatPathingSearchPolicyStandard>::Search();
 #endif

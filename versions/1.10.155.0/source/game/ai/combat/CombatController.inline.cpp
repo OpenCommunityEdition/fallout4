@@ -16,7 +16,6 @@ class __declspec(dllexport) CombatInventory;
 class __declspec(dllexport) CombatAreaHoldPosition;
 class __declspec(dllexport) ActorPackage;
 class __declspec(dllexport) CombatGroup;
-class __declspec(dllexport) CombatState;
 class __declspec(dllexport) CombatTargetSelector;
 class __declspec(dllexport) CombatController;
 class __declspec(dllexport) TESRace;
@@ -88,7 +87,6 @@ class __declspec(dllexport) ActorValue;
 #include "game/ai/combat/combatptr.h"
 #include "game/ai/combat/combatstate.h"
 #include "game/ai/combat/combattargetselector.h"
-#include "game/ai/combat/combatthreatmap.h"
 #include "game/ai/combat/combatutilities.h"
 #include "game/ai/combat/combatviewcontroller.h"
 #include "game/ai/combat/projectile.h"
@@ -421,6 +419,7 @@ template NiPointer<CombatArea> const & BSTArray<NiPointer<CombatArea>, BSTArrayH
 template bool BSTHashMapBase<BSTHashMapTraits<BSFixedString, CombatBehaviorTree const *, BSTDefaultScatterTable<BSFixedString, CombatBehaviorTree const *>>>::GetAt(BSFixedString const &, CombatBehaviorTree const *&) const;
 template BSTScatterTableEntry<BSFixedString, CombatBehaviorTree const *, ::BSTScatterTableDefaultKVStorage> const * BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, CombatBehaviorTree const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, CombatBehaviorTree const *, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAt(BSTScatterTableEntry<BSFixedString, CombatBehaviorTree const *, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, BSFixedString const &) const;
 template bool BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, CombatBehaviorTree const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, CombatBehaviorTree const *, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAtImpl(BSFixedString const &, CombatBehaviorTree const *&) const;
+template struct Emit<bool (CombatState::*)(), &CombatState::GetInitializing>;
 template BSTScatterTableEntry<BSFixedString, CombatBehaviorTree const *, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, CombatBehaviorTree const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, CombatBehaviorTree const *, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetNewEntry(BSTScatterTableEntry<BSFixedString, CombatBehaviorTree const *, ::BSTScatterTableDefaultKVStorage> *);
 template BSTScatterTableEntry<BSNavmeshInfo const *, StaticAvoidNodeArray *, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<BSNavmeshInfo const *, StaticAvoidNodeArray *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSNavmeshInfo const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSNavmeshInfo const *, StaticAvoidNodeArray *, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetOccupied(BSTScatterTableEntry<BSNavmeshInfo const *, StaticAvoidNodeArray *, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<BSNavmeshInfo const *, StaticAvoidNodeArray *, ::BSTScatterTableDefaultKVStorage> const *);
 template BSTScatterTableEntry<BSFixedString, CombatBehaviorTree const *, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, CombatBehaviorTree const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, CombatBehaviorTree const *, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetOccupied(BSTScatterTableEntry<BSFixedString, CombatBehaviorTree const *, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<BSFixedString, CombatBehaviorTree const *, ::BSTScatterTableDefaultKVStorage> const *);
@@ -445,6 +444,7 @@ template unsigned int CombatEventT<CombatAreaChangedEvent>::QEventID();
 template unsigned int CombatEventT<CombatPathStartedEvent>::QEventID();
 template unsigned int CombatEventT<CombatPathStateChangeEvent>::QEventID();
 template unsigned int CombatEventT<CombatProjectileFiredEvent>::QEventID();
+template struct Emit<bool (CombatState::*)() const, &CombatState::QFleeing>;
 template CombatBehaviorTreeManager & BSTSingletonImplicit<CombatBehaviorTreeManager>::QInstance();
 template CombatPositionMap & BSTSingletonSDM<CombatPositionMap, ::BSTSingletonSDMOpStaticBuffer>::QInstance();
 template StaticAvoidNodeManager & BSTSingletonSDM<StaticAvoidNodeManager, ::BSTSingletonSDMOpStaticBuffer>::QInstance();
@@ -491,6 +491,7 @@ template bool BSTArray<CombatDelegateBase, BSTSmallArrayHeapAllocator<384>>::Set
 template bool BSTHashMapBase<BSTHashMapTraits<BSFixedString, CombatBehaviorTree const *, BSTDefaultScatterTable<BSFixedString, CombatBehaviorTree const *>>>::SetAt(BSFixedString const &, CombatBehaviorTree const *const &);
 template bool BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, CombatBehaviorTree const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, CombatBehaviorTree const *, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetAt(BSTScatterTableEntry<BSFixedString, CombatBehaviorTree const *, ::BSTScatterTableDefaultKVStorage> *, unsigned int, BSTScatterTableEntry<BSFixedString, CombatBehaviorTree const *, ::BSTScatterTableDefaultKVStorage> *);
 template bool BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, CombatBehaviorTree const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, CombatBehaviorTree const *, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetAtImpl(BSFixedString const &, CombatBehaviorTree const *const &);
+template struct Emit<void (CombatState::*)(float), &CombatState::SetPathStartedTimeStamp>;
 template bool BSTArray<CombatAimController *, BSTArrayHeapAllocator>::SetSize(unsigned int);
 template bool BSTArray<CombatTargetSelector *, BSTArrayHeapAllocator>::SetSize(unsigned int);
 template bool BSTArray<CombatViewController *, BSTArrayHeapAllocator>::SetSize(unsigned int);
@@ -540,9 +541,7 @@ template NiPointer<CombatArea> & BSTArrayIterator<NiPointer<CombatArea>>::operat
 template BSTArrayIterator<CombatTargetSelector *> & BSTArrayIterator<CombatTargetSelector *>::operator++();
 template BSTArrayIterator<NiPointer<CombatArea>> & BSTArrayIterator<NiPointer<CombatArea>>::operator++();
 template CombatUnreachableTarget const & BSTArray<CombatUnreachableTarget, BSTArrayHeapAllocator>::GetAt(unsigned int) const;
-template struct Emit<bool (CombatState::*)(), &CombatState::GetInitializing>;
 template struct Emit<float (CombatState::*)(), &CombatState::GetThreatScore>;
-template struct Emit<bool (CombatState::*)() const, &CombatState::QFleeing>;
 template unsigned int BSTHashMapBase<BSTHashMapTraits<CombatBlackboardMemberBase const *, unsigned int, BSTDefaultScatterTable<CombatBlackboardMemberBase const *, unsigned int>>>::QSize() const;
 template unsigned int BSTScatterTableBase<BSTScatterTableTraits<CombatBlackboardMemberBase const *, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<CombatBlackboardMemberBase const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<CombatBlackboardMemberBase const *, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::QSizeImpl() const;
 template struct Emit<ACTOR_LOS_LOCATION (CombatState::*)() const, &CombatState::QTargetLOSLocation>;
@@ -551,7 +550,6 @@ template struct Emit<const BGSWorldLocation & (CombatState::*)(unsigned int) con
 template struct Emit<unsigned int (CombatState::*)() const, &CombatState::QUnreachableLocationCount>;
 template struct Emit<const CombatUnreachableTarget & (CombatState::*)(unsigned int) const, &CombatState::QUnreachableTarget>;
 template struct Emit<unsigned int (CombatState::*)() const, &CombatState::QUnreachableTargetCount>;
-template struct Emit<void (CombatState::*)(float), &CombatState::SetPathStartedTimeStamp>;
 template BSTArrayIterator<CombatTargetSelector *> BSTArray<CombatTargetSelector *, BSTArrayHeapAllocator>::begin();
 template BSTArrayIterator<NiPointer<CombatArea>> BSTArray<NiPointer<CombatArea>, BSTArrayHeapAllocator>::begin();
 template BSTArrayIterator<CombatTargetSelector *> BSTArray<CombatTargetSelector *, BSTArrayHeapAllocator>::end();

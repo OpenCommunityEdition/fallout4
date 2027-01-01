@@ -1069,48 +1069,6 @@ void FormCollection::BGSConstructibleObject_CalcRequiredItemListForTier(Collecte
 }
 }   // namespace f4m_1402e80e0
 
-// @f4 0x1402e81d0
-// BGSConstructibleObject::ListHasRequiredItems   bgsconstructibleobject.cpp:603
-namespace f4m_1402e81e0 {
-struct Node_1402e81e0 {
-    uint64_t unk00;                 
-    uint64_t unk08;                 
-    uint64_t unk10;                 
-    uint32_t unk18;                 
-};
-
-struct CallArgs_1402e81e0 {
-    bool* flagArg;                  
-    bool* result;                   
-    void* value;                    
-    Node_1402e81e0** node;          
-    void** context;                 
-};
-
-void BSScrapArrayAllocator_Deallocate(Node_1402e81e0* node);
-void BGSTypedFormValuePair_ForEachPair(CallArgs_1402e81e0* args, void* context);
-
-bool BGSConstructibleObject_ListHasRequiredItems(void* context, void* value, Node_1402e81e0* node, bool flag)
-{
-    bool result = true;
-    Node_1402e81e0* activeNode = node;
-    if (node != 0 && node->unk08 != 0) {
-        BSScrapArrayAllocator_Deallocate(activeNode);
-        activeNode->unk18 = 0;
-    }
-    if (context != 0) {
-        CallArgs_1402e81e0 args;
-        args.flagArg = &flag;
-        args.result = &result;
-        args.value = value;
-        args.node = &node;
-        args.context = &context;
-        BGSTypedFormValuePair_ForEachPair(&args, context);
-    }
-    return result;
-}
-}   // namespace f4m_1402e81e0
-
 // @f4 0x1402e8270
 // BGSConstructibleObject::RequiredItemArrayHasItem   bgsconstructibleobject.cpp:641
 namespace f4m_1402e8280 {
@@ -1559,29 +1517,6 @@ BSContainer::ForEachResult Lambda::lambda_8bb27b98_op_call(TESForm* apForm, unsi
 }
 }   // namespace f4m_1402e8640
 
-// @f4 0x1402e8a40
-// <lambda_b5ffa1317ad6589e8baee38b5e83aeb4>::operator()   bgsconstructibleobject.cpp:611
-namespace f4m_1402e8a50 {
-unsigned GetWorkshopComponentCount(bool flag, unsigned id);
-bool ListHasItem_f(void* owner, void* item, unsigned count, void* extra, uint64_t zero, void* other);
-
-struct ComponentCheckClosure {
-    bool* flag;
-    bool* result;
-    void* owner;
-    void** extra;
-    void** other;
-
-    uint32_t lambda_b5ffa131_op_call(void* item, unsigned id);
-};
-
-uint32_t ComponentCheckClosure::lambda_b5ffa131_op_call(void* item, unsigned id) {
-    unsigned count = GetWorkshopComponentCount(*flag, id);
-    *result = ListHasItem_f(owner, item, count, *extra, 0, *other) && *result;
-    return 1;
-}
-}   // namespace f4m_1402e8a50
-
 // @f4 0x1402e8af0
 // <lambda_aa5ef5230115dd9bb3aca6976dacdb7e>::operator()   bgsconstructibleobject.cpp:664
 namespace f4m_1402e8b00 {
@@ -1704,162 +1639,6 @@ void BGSTypedFormValuePair_ForEachPair_2(void* self, Arr* arr) {
 }
 }   // namespace f4m_1402e9330
 
-// @f4 0x1402e9390
-// BGSTypedFormValuePair::ForEachPair<<lambda_b5ffa1317ad6589e8baee38b5e83aeb4> >   tesform.h:1571
-namespace f4m_1402e93a0 {
-class TESForm;
-class BGSInventoryList;
-struct ItemTupleArray;
-unsigned int GetWorkshopComponentCount(bool,unsigned int);
-bool ListHasItem(BGSInventoryList&,TESForm*,unsigned int,ItemTupleArray*,unsigned int*,void*);
-template<class A,class B>struct BSTTuple {A first;B second;};
-template<class T>class BSTArrayConstIterator {
- const T* item;
-public:BSTArrayConstIterator():item(0){}explicit BSTArrayConstIterator(const T* p):item(p){}
- const T& operator*()const{return *item;}bool operator!=(const T* end)const{return item!=end;}
- BSTArrayConstIterator& operator++(){++item;return *this;}
-};
-template<class T,class A=BSTArrayHeapAllocator>class BSTArray:public A,public BSTArrayBase {
-public:BSTArrayConstIterator<T> begin()const{if(size==0)return BSTArrayConstIterator<T>();return BSTArrayConstIterator<T>(static_cast<const T*>(this->data));}
- const T* end()const{if(size==0)return 0;return static_cast<const T*>(this->data)+size;}
-};
-namespace BGSTypedFormValuePair {
-union SharedVal {unsigned int i;float f;};
-template<class F>void ForEachPair(const F&,const BSTArray<BSTTuple<TESForm*,SharedVal> >*);
-}
-struct WorkshopInventoryVisitor {
- const bool& useWorkshopCounts;bool& result;BGSInventoryList& inventory;ItemTupleArray*& tuples;void*& context;
- void operator()(TESForm* form,BGSTypedFormValuePair::SharedVal value)const {
-  unsigned int count=GetWorkshopComponentCount(useWorkshopCounts,value.i);
-  result=ListHasItem(inventory,form,count,tuples,0,context)&&result;
- }
-};
-// src: PC_PDB_2019 0x1402e93a0
-// src: reasoned name for inventory-validation callback captures
-namespace BGSTypedFormValuePair {
-template<>
-void ForEachPair<WorkshopInventoryVisitor>(const WorkshopInventoryVisitor& arFunc,const BSTArray<BSTTuple<TESForm*,SharedVal> >* apPairs) {
- if(apPairs){
-  BSTArrayConstIterator<BSTTuple<TESForm*,SharedVal> > current=apPairs->begin();const BSTTuple<TESForm*,SharedVal>* end=apPairs->end();
-  for(;current!=end;++current)arFunc((*current).first,(*current).second);
- }
-}
-}
-}   // namespace f4m_1402e93a0
-
-// @f4 0x1402e9d00
-// `anonymous namespace'::ComponentFinder::operator()   bgsconstructibleobject.cpp:415
-namespace f4m_1402e9d10 {
-class TESBoundObject : public TESForm {
-public:
-  char boundObjectData[0x48];
-};
-class TESObjectMISC : public TESBoundObject {
-public:
-  char miscComponents[0xf0];
-  void *pComponentDataA;
-  void *GetComponentData() const { return pComponentDataA; }
-};
-class BGSComponent : public TESBoundObject {
-public:
-  char componentData[0x30];
-  TESObjectMISC *pScrapItem;
-};
-class ExtraDataList;
-class BGSInventoryItem {
-public:
-  TESBoundObject *pObject;
-  void *spStackData;
-  TESBoundObject *GetObject() const { return pObject; }
-};
-
-struct OwnedItem {
-  TESBoundObject *first;
-  unsigned int second;
-  OwnedItem(TESBoundObject *apFirst, unsigned int auiSecond) : first(apFirst), second(auiSecond) {}
-  OwnedItem(const OwnedItem &arOther) : first(arOther.first), second(arOther.second) {}
-  OwnedItem &operator=(const OwnedItem &arOther) {
-    if (&arOther != this) {
-      first = arOther.first;
-      second = arOther.second;
-    }
-    return *this;
-  }
-};
-
-struct OwnedItemArray : BSScrapArrayAllocator, BSTArrayBase {
-  OwnedItem &operator[](unsigned int index) {
-    return static_cast<OwnedItem *>(data)[index];
-  }
-};
-
-namespace BSContainer { enum ForEachResult : int { kStop, kContinue }; }
-
-class ComponentFinder {
-  BGSComponent *pComponent;
-  OwnedItemArray *pOut;
-  void *pPairs;
-  unsigned int requested;
-  unsigned int remaining;
-  bool bMatch;
-
-public:
-  BSContainer::ForEachResult operator()(const BGSInventoryItem &arItem);
-};
-
-// Each method call passes the object first. The pair lookup and array insertion pass only pointers to their containers.
-extern const ExtraDataList *BGSInventoryItem_GetExtraDataAt(const BGSInventoryItem *self, unsigned int auiIndex);
-extern bool ExtraDataList_HasQuestObjectAlias(const ExtraDataList *self);
-extern unsigned int BGSTypedFormValuePair_GetFormValue(void *apPairs, const TESForm *apForm);
-extern unsigned int BGSInventoryItem_SumStackCounts(const BGSInventoryItem *self);
-extern unsigned int BSTArray_Add(void *self, TESBoundObject *aP0, unsigned int aP1);
-
-// src: PC_PDB_2019 0x1402e9d10
-BSContainer::ForEachResult ComponentFinder::operator()(const BGSInventoryItem &arItem) {
-  if (arItem.GetObject() && arItem.GetObject()->cFormType == 0x23 &&
-      !ExtraDataList_HasQuestObjectAlias(BGSInventoryItem_GetExtraDataAt(&arItem, 0)) &&
-      bMatch == (pComponent->pScrapItem == arItem.GetObject())) {
-    unsigned int uiScale = BGSTypedFormValuePair_GetFormValue(
-        static_cast<TESObjectMISC *>(arItem.GetObject())->GetComponentData(), pComponent);
-    if (uiScale) {
-      unsigned int alreadyCounted;
-      unsigned int &itemCredit = alreadyCounted;
-      unsigned int uiCount = BGSInventoryItem_SumStackCounts(&arItem);
-      itemCredit = 0;
-      if (pPairs)
-        itemCredit = BGSTypedFormValuePair_GetFormValue(pPairs, arItem.GetObject());
-      uiCount -= alreadyCounted;
-      unsigned int uiNeeded = uiCount * uiScale;
-      if (remaining > uiNeeded) {
-        remaining -= uiNeeded;
-      } else {
-        uiCount = remaining / uiScale;
-        if (remaining % uiScale)
-          ++uiCount;
-        remaining = 0;
-      }
-      OwnedItemArray *items = pOut;
-      if (items) {
-        TESBoundObject *pFind = arItem.GetObject();
-        unsigned int uiIndex = 0xffffffff;
-        for (unsigned int i = 0; i < items->size && uiIndex == 0xffffffff; ++i) {
-          if (pFind == (*items)[i].first)
-            uiIndex = i;
-        }
-        if (uiIndex != 0xffffffff) {
-          OwnedItem data((*items)[uiIndex].first, uiCount + alreadyCounted);
-          if ((*items)[uiIndex].second < data.second)
-            (*items)[uiIndex] = data;
-        } else {
-          BSTArray_Add(items, arItem.GetObject(), uiCount);
-        }
-      }
-    }
-  }
-  return static_cast<BSContainer::ForEachResult>(remaining > 0);
-}
-}   // namespace f4m_1402e9d10
-
 // @f4 0x1402e9e70
 // `anonymous namespace'::RecipeFinder::operator()   bgsconstructibleobject.cpp:339
 namespace f4m_1402e9e80 {
@@ -1968,36 +1747,6 @@ void* BGSConstructibleObject_scalar_deleting_destructor(void* object, uint32_t f
 }
 }   // namespace f4m_1402ea020
 
-// @f4 0x1429c1250
-// `dynamic initializer for 'CraftedItemDLC03_DO''   bgsconstructibleobject.cpp:56
-namespace f4m_1429c1260 {
-extern unsigned char CraftedItemDLC03_DO_f[];
-void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
-void atexit_f(void (*)());
-void destroy_CraftedItemDLC03_DO();
-
-void init_CraftedItemDLC03_DO()
-{
-    BGSDefaultObject_ctor(CraftedItemDLC03_DO_f, "CraftedItemDLC03_DO", 4, "Keyword to designate an item that can be crafted in Far Harbor.");
-    atexit_f(destroy_CraftedItemDLC03_DO);
-}
-}   // namespace f4m_1429c1260
-
-// @f4 0x1429c12e0
-// `dynamic initializer for 'NukaColaRecipe_DO''   bgsconstructibleobject.cpp:57
-namespace f4m_1429c12f0 {
-extern unsigned char NukaColaRecipe_DO_f[];
-void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
-void atexit_f(void (*)());
-void destroy_NukaColaRecipe_DO();
-
-void init_NukaColaRecipe_DO()
-{
-    BGSDefaultObject_ctor(NukaColaRecipe_DO_f, "NukaColaRecipe_DO", 4, "Keyword designating a recipe for a Nuka Cola flavor");
-    atexit_f(destroy_NukaColaRecipe_DO);
-}
-}   // namespace f4m_1429c12f0
-
 // @f4 0x1429c1320
 // `anonymous namespace'::`dynamic initializer for 'RecipeMenuArtMap''   bgsconstructibleobject.cpp:50
 namespace f4m_1429c1330 {
@@ -2025,28 +1774,6 @@ void init_sConstructibleFactory()
 	atexit_f(destroy_sConstructibleFactory);
 }
 }   // namespace f4m_1429c14e0
-
-// @f4 0x142b62a30
-// `dynamic atexit destructor for 'CraftedItemDLC03_DO''
-namespace f4m_142b62a40 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char CraftedItemDLC03_DO_f;
-void BGSDefaultObject_dtor(void *object);
-
-void destroy_CraftedItemDLC03_DO() { BGSDefaultObject_dtor(&CraftedItemDLC03_DO_f); }
-}   // namespace f4m_142b62a40
-
-// @f4 0x142b62a40
-// `dynamic atexit destructor for 'NukaColaRecipe_DO''
-namespace f4m_142b62a50 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char NukaColaRecipe_DO_f;
-void BGSDefaultObject_dtor(void *object);
-
-void destroy_NukaColaRecipe_DO() { BGSDefaultObject_dtor(&NukaColaRecipe_DO_f); }
-}   // namespace f4m_142b62a50
 
 // @f4 0x142b62a50
 // `anonymous namespace'::`dynamic atexit destructor for 'RecipeMenuArtMap''

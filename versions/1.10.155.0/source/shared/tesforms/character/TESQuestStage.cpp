@@ -28,6 +28,8 @@ const BSFixedString &StageItemFinishedCallback::GetType() const {
     return sCallbackTypeC;
 }
 
+const BSFixedString StageItemFinishedCallback::sCallbackTypeC("QuestStage");
+
 }  // namespace
 
 void TESQuestStage::AddStageItem(TESQuestStageItem *apItem) {

@@ -4,22 +4,6 @@
 #include <stdint.h>
 #include <new>
 
-// @f4 0x141c51cf0
-// NiStepRotKey::Copy   nisteprotkey.cpp:43
-namespace f4m_141c51d00 {
-// Same code as 0x1420863b0 (matched). Original name unknown.
-
-void NiStepRotKey_Copy(uint32_t *argument1,uint32_t *argument2)
-{
-  *argument1 = *argument2;
-  argument1[1] = argument2[1];
-  argument1[2] = argument2[2];
-  argument1[3] = argument2[3];
-  argument1[4] = argument2[4];
-  return;
-}
-}   // namespace f4m_141c51d00
-
 // @f4 0x141c52150
 // NiStepRotKey::`vector deleting destructor'
 namespace f4m_141c52160 {

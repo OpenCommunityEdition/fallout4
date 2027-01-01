@@ -26,7 +26,19 @@ Function Emit<Function, pFunction>::pAddress = pFunction;
 template BSTMessageQueue<StackTrace::StackFrameDatum>::BSTMessageQueue();
 #endif
 #ifndef BETAVERSION
+template BSTSingletonSDM<StackTrace::MemoryTraceWrite, ::BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM();
+#endif
+#ifndef BETAVERSION
+template BSTSingletonSDMBase<BSTSDMTraits<StackTrace::MemoryTraceWrite, BSTSingletonSDMOpStaticBuffer<StackTrace::MemoryTraceWrite>>>::BSTSingletonSDMBase();
+#endif
+#ifndef BETAVERSION
+template BSTSingletonSDMOpStaticBuffer<StackTrace::MemoryTraceWrite>::BSTSingletonSDMOpStaticBuffer();
+#endif
+#ifndef BETAVERSION
 template BSTLocklessQueue::ObjMultiProdCons<StackTrace::StackFrameDatum, 256, 0>::ObjMultiProdCons();
+#endif
+#ifndef BETAVERSION
+template BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<StackTrace::StackFrameDatum, 512, 0>, StackTrace::StackFrameDatum, 256, 0>::ObjQueueBase();
 #endif
 #ifndef BETAVERSION
 template BSTLocklessQueue::PtrMultiProdCons<StackTrace::StackFrameDatum, 512, 0>::PtrMultiProdCons();
@@ -36,6 +48,15 @@ template BSTCommonStaticMessageQueue<StackTrace::StackFrameDatum, 256>::~BSTComm
 #endif
 #ifndef BETAVERSION
 template BSTMessageQueue<StackTrace::StackFrameDatum>::~BSTMessageQueue();
+#endif
+#ifndef BETAVERSION
+template BSTSingletonSDM<StackTrace::MemoryTraceWrite, ::BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM();
+#endif
+#ifndef BETAVERSION
+template BSTSingletonSDMBase<BSTSDMTraits<StackTrace::MemoryTraceWrite, BSTSingletonSDMOpStaticBuffer<StackTrace::MemoryTraceWrite>>>::~BSTSingletonSDMBase();
+#endif
+#ifndef BETAVERSION
+template BSTSingletonSDMOpStaticBuffer<StackTrace::MemoryTraceWrite>::~BSTSingletonSDMOpStaticBuffer();
 #endif
 #ifndef BETAVERSION
 template void BSTLocklessQueue::PtrMultiProdCons<StackTrace::StackFrameDatum, 512, 0>::Add(StackTrace::StackFrameDatum *);

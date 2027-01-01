@@ -231,34 +231,3 @@ Object* f_2_Databuffer_ctor(Object* apThis)
 	return apThis;
 }
 }   // namespace f4m_14288aab0
-
-// @f4 0x14288ab30
-// BSWaterShaderMaterial::`scalar deleting destructor'
-namespace f4m_14288ab40 {
-struct MemoryManager;
-
-extern int32_t DAT_1438cce00;
-extern MemoryManager DAT_1438cc980;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* allocation, bool aligned);
-
-class BSWaterShaderMaterial {
-public:
-    BSWaterShaderMaterial* BSWaterShaderMaterial_scalar_deleting_destructor(uint32_t destructionFlags);
-};
-
-void BSWaterShaderMaterial_dtor(BSWaterShaderMaterial* material);
-
-BSWaterShaderMaterial* BSWaterShaderMaterial::BSWaterShaderMaterial_scalar_deleting_destructor(uint32_t destructionFlags)
-{
-    BSWaterShaderMaterial_dtor(this);
-    if (destructionFlags & 1)
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(&DAT_1438cc980, this, false);
-    }
-    return this;
-}
-}   // namespace f4m_14288ab40

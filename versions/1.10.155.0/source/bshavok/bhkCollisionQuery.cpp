@@ -1,4 +1,5 @@
 #include <xmmintrin.h>
+#include "bscore/bsreadwritelock.h"
 #include "bshavok/bhkcollisionquery.h"
 #include "bsmain/xinisetting.h"
 #include "havok/common/base/math/matrix/hkrotationf.h"
@@ -16,6 +17,7 @@
 
 namespace {
 
+BSReadWriteLock RequestBufferALock;
 SettingT<INISettingCollection> bForceToPPU("bForceToPPU:CollisionQuery", true);
 SettingT<INISettingCollection> bDrawVDBRaycastResults("bDrawVDBRaycastResults:CollisionQuery", true);
 SettingT<INISettingCollection> bDrawVDBContactResults("bDrawVDBContactResults:CollisionQuery", false);

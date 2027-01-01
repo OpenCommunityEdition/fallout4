@@ -5709,23 +5709,6 @@ void InitIdentityMatrix_1429d88a0()
 }
 }   // namespace f4m_1429d88a0
 
-// @f4 0x1429d8910
-// `dynamic initializer for '`anonymous namespace'::TopicResultCallBack::sCallbackTypeC''   testopicinfo.cpp:1816
-namespace f4m_1429d8920 {
-class BSFixedString;
-
-extern BSFixedString DAT_1459db518;
-extern void BSFixedString_ctor_2(BSFixedString* value, const char* text);
-extern void destroy_sCallbackTypeC();
-extern int atexit_f(void (*cleanup)());
-
-void init_sCallbackTypeC()
-{
-    BSFixedString_ctor_2(&DAT_1459db518, "TopicInfo");
-    atexit_f(destroy_sCallbackTypeC);
-}
-}   // namespace f4m_1429d8920
-
 // @f4 0x1429d8940
 // `anonymous namespace'::`dynamic initializer for 'AllForcedREFAliasMap''   testopicinfo.cpp:77
 namespace f4m_1429d8950 {
@@ -5858,17 +5841,6 @@ void* init_AllSuccessChallengeMap(void) {
 }
 }   // namespace f4m_1429d8a00
 
-// @f4 0x1429d8a50
-// `anonymous namespace'::`dynamic initializer for 'InfoMapLock''   testopicinfo.cpp:80
-namespace f4m_1429d8a60 {
-extern uint8_t DAT_1459db510;
-void* BSReadWriteLock_ctor(void*);
-
-void* init_InfoMapLock(void) {
-    return BSReadWriteLock_ctor(&DAT_1459db510);
-}
-}   // namespace f4m_1429d8a60
-
 // @f4 0x1429d8e40
 // `anonymous namespace'::`dynamic initializer for 'sTopicInfoCallbackFactory''   testopicinfo.cpp:1817
 namespace f4m_1429d8e50 {
@@ -5912,17 +5884,6 @@ void init_sTopicInfoFactory()
     atexit_f(destroy_sTopicInfoFactory);
 }
 }   // namespace f4m_1429d8eb0
-
-// @f4 0x142b6fd20
-// `dynamic atexit destructor for '`anonymous namespace'::TopicResultCallBack::sCallbackTypeC''
-namespace f4m_142b6fd30 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char DAT_1459db518;
-void BSFixedString_dtor(void *object);
-
-void destroy_sCallbackTypeC() { BSFixedString_dtor(&DAT_1459db518); }
-}   // namespace f4m_142b6fd30
 
 // @f4 0x142b6fd30
 // `anonymous namespace'::`dynamic atexit destructor for 'AllForcedREFAliasMap''

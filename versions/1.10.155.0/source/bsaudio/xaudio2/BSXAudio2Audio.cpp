@@ -1,14 +1,20 @@
 #include <math.h>
+#include <objbase.h>
 #include <stdlib.h>
 #include <string.h>
+#include <windows.h>
 #include "bsaudio/bsaudio.h"
 #include "bsaudio/bsaudiolistener.h"
 #include "bsaudio/bsgamesound.h"
+#include "bsaudio/bsireverbtype.h"
 #include "bsaudio/xaudio2/bsxaudio2audio.h"
 #include "bsaudio/xaudio2/bsxaudio2audio.local.h"
 #include "bsaudio/xaudio2/bsxaudio2datasrc.h"
 #include "bsaudio/xaudio2/bsxaudio2gamesound.h"
+#include "bscore/bsspinlock.h"
 #include "bscore/bsstring.h"
+#include "bscore/bstarray.h"
+#include "bscore/bstsmallarray.h"
 #include "bscore/memorycontexttracker.h"
 #include "bscore/memorydefs.h"
 #include "bscore/memorymanager.h"
@@ -21,14 +27,19 @@
 #include "sdk/directx/include/xapobase.h"
 #include "sdk/directx/include/xaudio2.h"
 
+namespace { extern BSTSmartPointer<BSXAudio2Graph, BSTSmartPointerAutoPtr> spMainGraph; }
+namespace { extern BSTSmartPointer<BSXAudio2Graph, BSTSmartPointerAutoPtr> spProtectedGraph; }
+namespace { extern BSFixedString XAudio2Name; }
+static AutoRegisterCreator<BSXAudio2Audio, BSTCreateFactoryManager<BSFixedString, BSAudio, 4> > *registerBSXAudio2Audio = 0;
 #undef BS_FILE
 #define BS_FILE "XAudio2\\BSXAudio2Audio.cpp"
-namespace { extern BSFixedString XAudio2Name; }
 extern AutoRegisterCreator<BSXAudio2Audio, BSTCreateFactoryManager<BSFixedString, BSAudio, 4> > *registerBSXAudio2Audio;
-namespace { extern BSTSmartPointer<BSXAudio2Graph, BSTSmartPointerAutoPtr> spMainGraph; }
 extern __declspec(thread) MEM_CONTEXT etMemContextS;
+namespace { extern BSTSmallArray<XAudio2Monitor, 8> ActiveMonitorsA; }
 
 namespace {
+
+BSFixedString XAudio2Name("XAudio2");
 
 int ReverbILerp(int aiItem1, int aiItem2, float afPct) {
     return static_cast<int>((static_cast<float>(aiItem2) - static_cast<float>(aiItem1)) * afPct + static_cast<float>(aiItem1));
@@ -47,6 +58,12 @@ long MonitorAPO::LockForProcess(unsigned int auiInputParamCount, const XAPO_LOCK
     return CXAPOBase::LockForProcess(auiInputParamCount, apInputParams, auiOutputParamCount, apOutputParams);
 }
 
+BSSpinLock MonitorLock;
+BSTSmallArray<XAudio2Monitor, 8> ActiveMonitorsA;
+BSTSmallArray<XAudio2Monitor, 8> InactiveMonitorsA;
+
+bool HasMonitor(unsigned int auiID) { return ActiveMonitorsA[auiID].pDSP && ActiveMonitorsA[auiID].pSubmixVoice; }
+
 XAUDIO2_WINDOWS_PROCESSOR_SPECIFIER QPreferredProcessor() {
     return XAUDIO2_ANY_PROCESSOR;
 }
@@ -58,6 +75,10 @@ unsigned int QXAudio2InitFlags() {
 unsigned int QSourceVoiceFlags(bool abMusic) {
     return 0;
 }
+
+void CoInit() { CoInitializeEx(nullptr, COINIT_MULTITHREADED); }
+
+void CoUninit() { CoUninitialize(); }
 
 bool SetupXAudio2Debugging(IXAudio2 &arXAudio2) {
     return true;
@@ -117,6 +138,10 @@ const BSFixedString &BSXAudio2Audio::GetSystemName() {
     return XAudio2Name;
 }
 
+void BSXAudio2Audio::InitSDM() {
+    registerBSXAudio2Audio = new AutoRegisterCreator<BSXAudio2Audio, BSTCreateFactoryManager<BSFixedString, BSAudio, 4> >(XAudio2Name);
+}
+
 void BSXAudio2Audio::KillSDM() {
     BSXAudio2DataSrc::KillSDM();
     delete registerBSXAudio2Audio;
@@ -147,6 +172,50 @@ IXAudio2 *BSXAudio2Audio::QXAudio2InstancePtr() const {
     if (spMainGraph)
         return spMainGraph->QXAudio2Instance();
     return 0;
+}
+
+IXAudio2SourceVoice *BSXAudio2Audio::GetCompatableSourceVoice(const tWAVEFORMATEX *apFormat,
+    const BSTSmallArray<BSAudioMonitor::Request, 3> &arMonitorsA, IXAudio2VoiceCallback *apCallbackInterface, bool abMusicVoice,
+    unsigned char aucDesiredReverb, bool aProtected) {
+    return (*(aProtected && spProtectedGraph.GetPtr() ? &spProtectedGraph : &spMainGraph))->GetCompatableSourceVoice(apFormat,
+        arMonitorsA, apCallbackInterface, abMusicVoice, aucDesiredReverb);
+}
+
+void BSXAudio2Audio::PatchVoiceToReverbIndex(IXAudio2SourceVoice *apVoice, unsigned int auiSrcChannels,
+    const BSTSmallArray<BSAudioMonitor::Request, 3> &arMonitorsA, unsigned char aucDesiredReverb, float afReverbLevel, bool aProtected) {
+    BSTSmartPointer<BSXAudio2Graph, BSTSmartPointerAutoPtr> *target;
+    if (aProtected && spProtectedGraph.GetPtr())
+        target = &spProtectedGraph;
+    else
+        target = &spMainGraph;
+    (*target)->PatchVoiceToReverbIndex(apVoice, auiSrcChannels, arMonitorsA, aucDesiredReverb, afReverbLevel);
+}
+
+void BSXAudio2Audio::SetReverbSendOnVoice(IXAudio2SourceVoice *apVoice, unsigned int auiVoiceChannelsC, float afSendLevelC,
+    unsigned char aucDesiredReverb, bool aProtected) {
+    BSTSmartPointer<BSXAudio2Graph, BSTSmartPointerAutoPtr> *slot;
+    if (aProtected && spProtectedGraph.GetPtr())
+        slot = &spProtectedGraph;
+    else
+        slot = &spMainGraph;
+    (*slot)->SetReverbSendOnVoice(apVoice, auiVoiceChannelsC, afSendLevelC, aucDesiredReverb);
+}
+
+void BSXAudio2Audio::SetMonitorSendOnVoice(IXAudio2SourceVoice *apVoice, unsigned int auiInChannels, unsigned int auiMonitorID,
+    float afSendLevel, bool aProtected) {
+    BSTSmartPointer<BSXAudio2Graph, BSTSmartPointerAutoPtr> *slot;
+    if (aProtected && spProtectedGraph.GetPtr())
+        slot = &spProtectedGraph;
+    else
+        slot = &spMainGraph;
+    (*slot)->SetMonitorSendOnVoice(apVoice, auiInChannels, auiMonitorID, afSendLevel);
+}
+
+void BSXAudio2Audio::ApplyReverbType(unsigned char aucReverbIndex, const BSIReverbType *apReverb, unsigned __int64 auiTransitionMS) {
+    if (spMainGraph.GetPtr())
+        spMainGraph->ApplyReverbType(aucReverbIndex, apReverb, auiTransitionMS);
+    if (spProtectedGraph.GetPtr())
+        spMainGraph->ApplyReverbType(aucReverbIndex, apReverb, auiTransitionMS);
 }
 
 void BSXAudio2Audio::ReleaseSourceVoice(IXAudio2SourceVoice *apVoice) {

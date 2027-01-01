@@ -696,52 +696,6 @@ void* init_MaxKeyValue_6(void) {
 }
 }   // namespace f4m_1429c42c0
 
-// @f4 0x1429c4660
-// `dynamic initializer for 'LightBoxLink_DO''   teslight.cpp:143
-namespace f4m_1429c4670 {
-extern unsigned char LightBoxLink_DO_f[];
-void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
-void atexit_f(void (*)());
-void destroy_LightBoxLink_DO();
-
-void init_LightBoxLink_DO()
-{
-    BGSDefaultObject_ctor(LightBoxLink_DO_f, "LightBoxLink_DO", 4, "Keyword for linking a light to a light box");
-    atexit_f(destroy_LightBoxLink_DO);
-}
-}   // namespace f4m_1429c4670
-
-// @f4 0x1429c46a0
-// `dynamic initializer for 'LightEquipSlot''   teslight.cpp:146
-namespace f4m_1429c46b0 {
-extern unsigned char LightEquipSlot_f[];
-void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
-void atexit_f(void (*)());
-void destroy_LightEquipSlot();
-
-void init_LightEquipSlot()
-{
-    BGSDefaultObject_ctor(LightEquipSlot_f, "Light Equip Slot", 0x7c, "Default Equip Slot for lights");
-    atexit_f(destroy_LightEquipSlot);
-}
-}   // namespace f4m_1429c46b0
-
-// @f4 0x1429c46e0
-// `anonymous namespace'::`dynamic initializer for 'TESObjectLIGHregister''   teslight.cpp:524
-namespace f4m_1429c46f0 {
-extern unsigned char DAT_1458e3742[];
-
-typedef void (*GetComponentsFunc)(void*, unsigned int);
-
-void __fastcall RegisterComponentAccessFunction_ctor(void* a1, unsigned char a2, GetComponentsFunc a3);
-void GetComponentsTESObjectLIGH_f(void);
-
-void __fastcall init_TESObjectLIGHregister(void)
-{
-    RegisterComponentAccessFunction_ctor(DAT_1458e3742, 0x22u, (GetComponentsFunc)GetComponentsTESObjectLIGH_f);
-}
-}   // namespace f4m_1429c46f0
-
 // @f4 0x1429c4700
 // `dynamic initializer for 'bAttenuationInitialized''   teslight.cpp:193
 namespace f4m_1429c4710 {
@@ -800,25 +754,3 @@ void destroy_MaxKeyValue_12()
 {
 }
 }   // namespace f4m_142b643c0
-
-// @f4 0x142b645c0
-// `dynamic atexit destructor for 'LightBoxLink_DO''
-namespace f4m_142b645d0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char LightBoxLink_DO_f;
-void BGSDefaultObject_dtor(void *object);
-
-void destroy_LightBoxLink_DO() { BGSDefaultObject_dtor(&LightBoxLink_DO_f); }
-}   // namespace f4m_142b645d0
-
-// @f4 0x142b645d0
-// `dynamic atexit destructor for 'LightEquipSlot''
-namespace f4m_142b645e0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char LightEquipSlot_f;
-void BGSDefaultObject_dtor(void *object);
-
-void destroy_LightEquipSlot() { BGSDefaultObject_dtor(&LightEquipSlot_f); }
-}   // namespace f4m_142b645e0

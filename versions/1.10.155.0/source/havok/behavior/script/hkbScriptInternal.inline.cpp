@@ -58,6 +58,7 @@ namespace hkbInternal { namespace hks { class __declspec(dllexport) netTransport
 #include "havok/script/vm/luaplus/luaobject.h"
 #include "havok/script/vm/luaplus/luastackobject.h"
 #include "havok/script/vm/luaplus/luastate.h"
+#include "havok/script/vm/luaplus/luastate_dumpobject.local.h"
 #include "havok/script/vm/luaplus/luatableiterator.h"
 #include "havok/script/vm/platform/hksutil.h"
 #include "havok/script/vm/platform/timers/hkstimerswin.inl"
@@ -205,6 +206,8 @@ template hkbInternal::hks::HksDynamicVector<hkbInternal::hks::CodeGenerator::Upv
 template hkbInternal::hks::HksStaticVector<unsigned char, 16>::HksStaticVector();
 template hkbInternal::hks::HksStaticVector<hkbInternal::hks::CodeGenerator::StructResolutionChain::Entry, 15>::HksStaticVector();
 template hkbInternal::LuaPlus::LuaFunction<void>::LuaFunction(hkbInternal::LuaPlus::LuaObject &);
+template hkbInternal::LuaPlus::SimpleList<hkbInternal::LuaPlus::KeyValue>::SimpleList();
+template hkbInternal::LuaPlus::SimpleList<hkbInternal::LuaPlus::KeyValue>::CNode::CNode(hkbInternal::LuaPlus::KeyValue &);
 template hkbInternal::hks::HksDynamicVector<unsigned short, 16, 2>::Node::Node(hkbInternal::hks::HksDynamicVector<unsigned short, 16, 2>::Node *);
 template hkbInternal::hks::HksDynamicVector<unsigned short, 16, 2>::Node::Node();
 template hkbInternal::hks::HksDynamicVector<unsigned int, 256, 2>::Node::Node(hkbInternal::hks::HksDynamicVector<unsigned int, 256, 2>::Node *);
@@ -287,6 +290,8 @@ template hkbInternal::hks::HksDynamicVector<hkbInternal::hks::CodeGenerator::Loo
 template hkbInternal::hks::HksDynamicVector<hkbInternal::hks::CodeGenerator::FunctionGenerationState::TypeInfo, 4, 2>::~HksDynamicVector();
 template hkbInternal::hks::HksDynamicVector<hkbInternal::hks::CodeGenerator::FunctionGenerationState::TypeInfo, 16, 2>::~HksDynamicVector();
 template hkbInternal::hks::HksDynamicVector<hkbInternal::hks::CodeGenerator::UpvalueDescription, 8, 2>::~HksDynamicVector();
+template hkbInternal::LuaPlus::SimpleList<hkbInternal::LuaPlus::KeyValue>::~SimpleList();
+template hkbInternal::LuaPlus::SimpleList<hkbInternal::LuaPlus::KeyValue>::CNode::~CNode();
 template hkbInternal::hks::HksStaticVector<unsigned char, 16> & hkbInternal::hks::HksStaticVector<unsigned char, 16>::operator=(hkbInternal::hks::HksStaticVector<unsigned char, 16> const &);
 template unsigned short & hkbInternal::hks::HksDynamicVector<unsigned short, 16, 2>::operator[](unsigned int) const;
 template hkbInternal::hks::Preprocessor::Action & hkbInternal::hks::HksDynamicVector<hkbInternal::hks::Preprocessor::Action, 32, 2>::operator[](unsigned int) const;
@@ -297,6 +302,9 @@ template hkbInternal::hksInstruction & hkbInternal::hks::HksDynamicVector<hkbInt
 template hkbInternal::hks::CodeGenerator::FunctionGenerationState & hkbInternal::hks::HksDynamicVector<hkbInternal::hks::CodeGenerator::FunctionGenerationState, 4, 4>::operator[](unsigned int) const;
 template hkbInternal::hks::CodeGenerator::FunctionGenerationState::TypeInfo & hkbInternal::hks::HksDynamicVector<hkbInternal::hks::CodeGenerator::FunctionGenerationState::TypeInfo, 16, 2>::operator[](unsigned int) const;
 template hkbInternal::hks::CodeGenerator::StructResolutionChain::Entry const & hkbInternal::hks::HksStaticVector<hkbInternal::hks::CodeGenerator::StructResolutionChain::Entry, 15>::operator[](unsigned int) const;
+template void hkbInternal::LuaPlus::SimpleList<hkbInternal::LuaPlus::KeyValue>::AddTail(hkbInternal::LuaPlus::KeyValue &);
+template void * hkbInternal::LuaPlus::SimpleList<hkbInternal::LuaPlus::KeyValue>::GetHeadPosition() const;
+template hkbInternal::LuaPlus::KeyValue & hkbInternal::LuaPlus::SimpleList<hkbInternal::LuaPlus::KeyValue>::GetNext(void *&);
 template int hkbInternal::hks::HksStaticVector<hkbInternal::hks::CodeGenerator::StructResolutionChain::Entry, 15>::canPush() const;
 template struct Emit<bool (hkbInternal::hks::Visitor::Node::*)(const void *), &hkbInternal::hks::Visitor::Node::contains>;
 template void hkbInternal::hks::HksDynamicVector<unsigned int, 256, 2>::copyOut(unsigned int *, unsigned __int64);
@@ -316,7 +324,6 @@ template void hkbInternal::hks::HksDynamicVector<hkbInternal::hks::CodeGenerator
 template void hkbInternal::hks::HksDynamicVector<hkbInternal::hks::CodeGenerator::FunctionGenerationState::TypeInfo, 4, 2>::decrement();
 template void hkbInternal::hks::HksStaticVector<hkbInternal::hks::CodeGenerator::StructResolutionChain::Entry, 15>::decrement();
 template struct Emit<void (hkbInternal::hks::Visitor::Node::*)(hkbInternal::lua_State *), &hkbInternal::hks::Visitor::Node::destroy>;
-template void hkbInternal::hks::HksDynamicVector<hkbInternal::hks::Preprocessor::Statement, 4, 1>::destructDecrement();
 template void hkbInternal::hks::HksDynamicVector<hkbInternal::hks::CodeGenerator::ExpDescription, 4, 2>::destructDecrement();
 template void hkbInternal::hks::HksDynamicVector<hkbInternal::hks::CodeGenerator::ExpDescription, 8, 2>::destructDecrement();
 template void hkbInternal::hks::HksDynamicVector<hkbInternal::hks::CodeGenerator::LoopState, 4, 2>::destructDecrement();
@@ -327,6 +334,7 @@ template hkbInternal::hks::HksDynamicVector<hkbInternal::hks::CodeGenerator::Fun
 template hkbInternal::hks::HksDynamicVector<hkbInternal::hks::CodeGenerator::FunctionGenerationState::TypeInfo, 4, 2>::iterator hkbInternal::hks::HksDynamicVector<hkbInternal::hks::CodeGenerator::FunctionGenerationState::TypeInfo, 4, 2>::getEndIterator();
 template unsigned int hkbInternal::hks::HksDynamicVector<hkbInternal::hks::Preprocessor::Action, 32, 2>::iterator::getIndex() const;
 template unsigned int hkbInternal::hks::HksDynamicVector<hkbInternal::hks::CodeGenerator::UpvalueDescription, 8, 2>::iterator::getIndex() const;
+template struct Emit<int (hkbInternal::hks::CodeGenerator::ExpDescription::*)() const, &hkbInternal::hks::CodeGenerator::ExpDescription::getInfo>;
 template struct Emit<hkbInternal::HksObject (hkbInternal::hks::HashTable::Node::*)() const, &hkbInternal::hks::HashTable::Node::getKeyAsObject>;
 template struct Emit<float (hkbInternal::hks::HashTable::Node::*)() const, &hkbInternal::hks::HashTable::Node::getKeyNumber>;
 template struct Emit<hkbInternal::HksObject (hkbInternal::hks::HashTable::Node::*)() const, &hkbInternal::hks::HashTable::Node::getKeyOfValidNode>;
@@ -370,6 +378,7 @@ template hkbInternal::hks::HksDynamicVector<hkbInternal::hks::CodeGenerator::Loo
 template hkbInternal::hks::HksDynamicVector<hkbInternal::hks::CodeGenerator::FunctionGenerationState::TypeInfo, 4, 2>::iterator hkbInternal::hks::HksDynamicVector<hkbInternal::hks::CodeGenerator::FunctionGenerationState::TypeInfo, 4, 2>::getStartIterator();
 template hkbInternal::hks::HksDynamicVector<hkbInternal::hks::CodeGenerator::FunctionGenerationState::TypeInfo, 16, 2>::iterator hkbInternal::hks::HksDynamicVector<hkbInternal::hks::CodeGenerator::FunctionGenerationState::TypeInfo, 16, 2>::getStartIterator();
 template hkbInternal::hks::HksDynamicVector<hkbInternal::hks::CodeGenerator::UpvalueDescription, 8, 2>::iterator hkbInternal::hks::HksDynamicVector<hkbInternal::hks::CodeGenerator::UpvalueDescription, 8, 2>::getStartIterator();
+template struct Emit<hkbInternal::HksObject (hkbInternal::hks::CodeGenerator::ExpDescription::*)() const, &hkbInternal::hks::CodeGenerator::ExpDescription::getStructIndex>;
 template unsigned int & hkbInternal::hks::HksDynamicVector<unsigned int, 256, 2>::getTop() const;
 template hkbInternal::hks::Preprocessor::Action & hkbInternal::hks::HksDynamicVector<hkbInternal::hks::Preprocessor::Action, 32, 2>::getTop() const;
 template hkbInternal::hks::Preprocessor::Statement & hkbInternal::hks::HksDynamicVector<hkbInternal::hks::Preprocessor::Statement, 4, 1>::getTop() const;
@@ -460,6 +469,7 @@ template unsigned int hkbInternal::hks::HksStaticVector<hkbInternal::hks::CodeGe
 template void hkbInternal::hks::HksDynamicVector<hkbInternal::hks::CodeGenerator::NamePart, 4, 2>::reset();
 template void hkbInternal::hks::HksDynamicVector<hkbInternal::hks::CodeGenerator::FunctionGenerationState::TypeInfo, 4, 2>::reset();
 template struct Emit<void (hkbInternal::hks::CodeGenerator::ExpDescription::*)(int), &hkbInternal::hks::CodeGenerator::ExpDescription::setAux>;
+template struct Emit<void (hkbInternal::hks::CodeGenerator::ExpDescription::*)(int), &hkbInternal::hks::CodeGenerator::ExpDescription::setInfo>;
 template struct Emit<void (hkbInternal::hks::HashTable::Node::*)(hkbInternal::HksObject), &hkbInternal::hks::HashTable::Node::setKey>;
 template struct Emit<void (hkbInternal::hks::CodeGenerator::ExpDescription::*)(float), &hkbInternal::hks::CodeGenerator::ExpDescription::setNumericValue>;
 template struct Emit<void (hkbInternal::hks::Preprocessor::PreprocessorStateProxy::*)(hkbInternal::hks::Preprocessor *), &hkbInternal::hks::Preprocessor::PreprocessorStateProxy::setOwner>;
@@ -482,26 +492,31 @@ template char * hkMemHeapBlockAlloc<char>(int);
 // Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
 #pragma inline_depth(0)
 void EmitCall1(void *p, int a0, unsigned short a1) { ::new (p) hkbInternal::hks::CodeGenerator::BlockState(a0, a1); }
-void EmitCall2(void *p, const hkbInternal::hks::StructProto * a0, const hkbInternal::hks::StructSlot * a1, int a2) { ::new (p) hkbInternal::hks::CodeGenerator::StructResolutionChain::Entry(a0, a1, a2); }
-void EmitCall3(void *p) { ::new (p) hkbInternal::hks::CodeGenerator::ExpDescription(); }
-void EmitCall4(void *p, hkbInternal::hks::CodeGenerator::LoopState::LoopKind a0) { ::new (p) hkbInternal::hks::CodeGenerator::LoopState(a0); }
-void EmitCall5(void *p, hkbInternal::hks::InternString * a0, hkbInternal::hks::CodeGenerator::NamePart::Type a1) { ::new (p) hkbInternal::hks::CodeGenerator::NamePart(a0, a1); }
-void EmitCall6(void *p, const void * a0) { ::new (p) hkbInternal::hks::Visitor::Node(a0); }
-void EmitCall7(void *p, hkbInternal::lua_State * a0, hkbInternal::hks::CompilerStateInterface * a1) { ::new (p) hkbInternal::hks::Preprocessor::PreprocessorStateProxy(a0, a1); }
-void EmitCall8(void *p, hkbInternal::lua_State * a0) { ::new (p) hkbInternal::hks::Preprocessor::Statement(a0); }
-void EmitCall9(void *p) { ::new (p) hkbInternal::hks::Preprocessor::StrippableAssertMatcher(); }
-void EmitCall10(void *p) { ::new (p) hkbInternal::hks::CodeGenerator::StructResolutionChain(); }
-void EmitCall11(void *p, const hkbInternal::hks::StructProto * a0) { ::new (p) hkbInternal::hks::CodeGenerator::FunctionGenerationState::TypeInfo(a0); }
-void EmitCall12(void *p, hkbInternal::HksObjectType a0) { ::new (p) hkbInternal::hks::CodeGenerator::FunctionGenerationState::TypeInfo(a0); }
-void EmitCall13(void *p) { ::new (p) hkbInternal::hks::CodeGenerator::FunctionGenerationState::TypeInfo(); }
-void EmitCall14(void *p, hkbInternal::hks::InternString * a0, int a1, unsigned int a2) { ::new (p) hkbInternal::hks::CodeGenerator::UpvalueDescription(a0, a1, a2); }
-void EmitCall15(void *p) { ::new (p) hkbInternal::hks::netTransport::packetHeader(); }
-void EmitCall16(void *p, __int64 a0) { ::new (p) hkbInternal::hks::netTransport::packetHeader(a0); }
-void EmitCall17(hkbInternal::hks::Preprocessor::PreprocessorStateProxy *p) { p->hkbInternal::hks::Preprocessor::PreprocessorStateProxy::getCurrentLine(); }
-void EmitCall18(hkbInternal::hks::Preprocessor::PreprocessorStateProxy *p) { p->hkbInternal::hks::Preprocessor::PreprocessorStateProxy::getCurrentToken(); }
-void EmitCall19(hkbInternal::hks::Preprocessor::PreprocessorStateProxy *p) { p->hkbInternal::hks::Preprocessor::PreprocessorStateProxy::getLastLine(); }
-void EmitCall20(hkbInternal::hks::Preprocessor::PreprocessorStateProxy *p) { p->hkbInternal::hks::Preprocessor::PreprocessorStateProxy::getSourceName(); }
-void EmitCall21(hkbInternal::hks::Preprocessor::PreprocessorStateProxy *p, hkbInternal::hks::CompilerLexer * a0) { p->hkbInternal::hks::Preprocessor::PreprocessorStateProxy::setLexer(a0); }
-void EmitCall22(hkbInternal::hks::Preprocessor::PreprocessorStateProxy *p, const char * a0) { p->hkbInternal::hks::Preprocessor::PreprocessorStateProxy::signalError(a0); }
-void EmitCall23(hkbInternal::hks::Preprocessor::PreprocessorStateProxy *p, const char * a0, const hkbInternal::hks::CompilerToken & a1) { p->hkbInternal::hks::Preprocessor::PreprocessorStateProxy::signalError(a0, a1); }
+void EmitCall2(void *p, hkbInternal::hks::CodeGenerator::ExpDescription * a0, unsigned int a1) { ::new (p) hkbInternal::hks::CodeGenerator::ConstructorState(a0, a1); }
+void EmitCall3(void *p, const hkbInternal::hks::StructProto * a0, const hkbInternal::hks::StructSlot * a1, int a2) { ::new (p) hkbInternal::hks::CodeGenerator::StructResolutionChain::Entry(a0, a1, a2); }
+void EmitCall4(void *p, float a0) { ::new (p) hkbInternal::hks::CodeGenerator::ExpDescription(a0); }
+void EmitCall5(void *p, hkbInternal::hks::CodeGenerator::ExpressionKind a0) { ::new (p) hkbInternal::hks::CodeGenerator::ExpDescription(a0); }
+void EmitCall6(void *p, hkbInternal::hks::CodeGenerator::ExpressionKind a0, int a1, hkbInternal::HksObjectType a2, const hkbInternal::hks::StructProto * a3) { ::new (p) hkbInternal::hks::CodeGenerator::ExpDescription(a0, a1, a2, a3); }
+void EmitCall7(void *p) { ::new (p) hkbInternal::hks::CodeGenerator::ExpDescription(); }
+void EmitCall8(void *p, hkbInternal::lua_State * a0) { ::new (p) hkbInternal::hks::CodeGenerator::FunctionGenerationState::ExpListEntry(a0); }
+void EmitCall9(void *p, hkbInternal::hks::CodeGenerator::LoopState::LoopKind a0) { ::new (p) hkbInternal::hks::CodeGenerator::LoopState(a0); }
+void EmitCall10(void *p, hkbInternal::hks::InternString * a0, hkbInternal::hks::CodeGenerator::NamePart::Type a1) { ::new (p) hkbInternal::hks::CodeGenerator::NamePart(a0, a1); }
+void EmitCall11(void *p, const void * a0) { ::new (p) hkbInternal::hks::Visitor::Node(a0); }
+void EmitCall12(void *p, hkbInternal::lua_State * a0, hkbInternal::hks::CompilerStateInterface * a1) { ::new (p) hkbInternal::hks::Preprocessor::PreprocessorStateProxy(a0, a1); }
+void EmitCall13(void *p, hkbInternal::lua_State * a0) { ::new (p) hkbInternal::hks::Preprocessor::Statement(a0); }
+void EmitCall14(void *p) { ::new (p) hkbInternal::hks::Preprocessor::StrippableAssertMatcher(); }
+void EmitCall15(void *p) { ::new (p) hkbInternal::hks::CodeGenerator::StructResolutionChain(); }
+void EmitCall16(void *p, const hkbInternal::hks::StructProto * a0) { ::new (p) hkbInternal::hks::CodeGenerator::FunctionGenerationState::TypeInfo(a0); }
+void EmitCall17(void *p, hkbInternal::HksObjectType a0) { ::new (p) hkbInternal::hks::CodeGenerator::FunctionGenerationState::TypeInfo(a0); }
+void EmitCall18(void *p) { ::new (p) hkbInternal::hks::CodeGenerator::FunctionGenerationState::TypeInfo(); }
+void EmitCall19(void *p, hkbInternal::hks::InternString * a0, int a1, unsigned int a2) { ::new (p) hkbInternal::hks::CodeGenerator::UpvalueDescription(a0, a1, a2); }
+void EmitCall20(void *p) { ::new (p) hkbInternal::hks::netTransport::packetHeader(); }
+void EmitCall21(void *p, __int64 a0) { ::new (p) hkbInternal::hks::netTransport::packetHeader(a0); }
+void EmitCall22(hkbInternal::hks::Preprocessor::PreprocessorStateProxy *p) { p->hkbInternal::hks::Preprocessor::PreprocessorStateProxy::getCurrentLine(); }
+void EmitCall23(hkbInternal::hks::Preprocessor::PreprocessorStateProxy *p) { p->hkbInternal::hks::Preprocessor::PreprocessorStateProxy::getCurrentToken(); }
+void EmitCall24(hkbInternal::hks::Preprocessor::PreprocessorStateProxy *p) { p->hkbInternal::hks::Preprocessor::PreprocessorStateProxy::getLastLine(); }
+void EmitCall25(hkbInternal::hks::Preprocessor::PreprocessorStateProxy *p) { p->hkbInternal::hks::Preprocessor::PreprocessorStateProxy::getSourceName(); }
+void EmitCall26(hkbInternal::hks::Preprocessor::PreprocessorStateProxy *p, hkbInternal::hks::CompilerLexer * a0) { p->hkbInternal::hks::Preprocessor::PreprocessorStateProxy::setLexer(a0); }
+void EmitCall27(hkbInternal::hks::Preprocessor::PreprocessorStateProxy *p, const char * a0) { p->hkbInternal::hks::Preprocessor::PreprocessorStateProxy::signalError(a0); }
+void EmitCall28(hkbInternal::hks::Preprocessor::PreprocessorStateProxy *p, const char * a0, const hkbInternal::hks::CompilerToken & a1) { p->hkbInternal::hks::Preprocessor::PreprocessorStateProxy::signalError(a0, a1); }
 #pragma inline_depth()

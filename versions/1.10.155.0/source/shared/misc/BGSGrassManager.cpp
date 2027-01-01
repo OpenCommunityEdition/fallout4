@@ -2,6 +2,7 @@
 #include "bsdevices/xprefsettings.h"
 #include "bsmain/setting.h"
 #include "bsmain/xinisetting.h"
+#include "bsresource/bsresourceid.h"
 #include "shared/misc/bgsgrassmanager.h"
 #include "shared/misc/bgsgrassmanager.local.h"
 
@@ -27,6 +28,8 @@ SettingT<INISettingCollection> bAllowLoadGrass("bAllowLoadGrass:Grass", false);
 namespace {
 
 NameContext::~NameContext() {}
+
+BSResource::ID CellGrassDir("meshes\\landscape\\cellgrass\\");
 
 }  // namespace
 

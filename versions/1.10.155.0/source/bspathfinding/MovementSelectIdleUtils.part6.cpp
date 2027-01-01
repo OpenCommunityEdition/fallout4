@@ -780,39 +780,3 @@ bool MovementSelectIdleUtils::PathStartIdleSelector::BuildSelectionData(IdleSele
     return true;
 }
 }   // namespace f4m_1424f5c60
-
-// @f4 0x142b39b50
-// `anonymous namespace'::`dynamic initializer for 'fIdleSelectMaxAngleDifferenceInPathSC''   movementselectidleutils.cpp:35
-namespace f4m_142b39b60 {
-extern float DEG_5_f;
-extern float fIdleSelectMaxAngleDifferenceInPathSC_f;
-
-void init_fIdleSelectMaxAngleDifferenceInPathSC()
-{
-    fIdleSelectMaxAngleDifferenceInPathSC_f = DEG_5_f;
-}
-}   // namespace f4m_142b39b60
-
-// @f4 0x142b39b70
-// `anonymous namespace'::`dynamic initializer for 'fIdleSelectMovementAngleMaxDifferenceSC''   movementselectidleutils.cpp:34
-namespace f4m_142b39b80 {
-extern float DEG_45_f;
-extern float fIdleSelectMovementAngleMaxDifferenceSC_f;
-
-void init_fIdleSelectMovementAngleMaxDifferenceSC()
-{
-    fIdleSelectMovementAngleMaxDifferenceSC_f = DEG_45_f;
-}
-}   // namespace f4m_142b39b80
-
-// @f4 0x142b39d70
-// `anonymous namespace'::`dynamic initializer for 'fPathSelectRotationAngleEpsilonSC''   movementselectidleutils.cpp:33
-namespace f4m_142b39d80 {
-extern float DEG_15_f;
-extern float fPathSelectRotationAngleEpsilonSC_f;
-
-void init_fPathSelectRotationAngleEpsilonSC()
-{
-    fPathSelectRotationAngleEpsilonSC_f = DEG_15_f;
-}
-}   // namespace f4m_142b39d80

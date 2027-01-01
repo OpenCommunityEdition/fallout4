@@ -37,6 +37,7 @@ AutoRegisterSmartPtrDerivedPathingType<CombatPathingRequestCovered, BSPathingReq
 AutoRegisterPathBuilderFactory<CombatPathingRequestCovered, CombatPathingRequestBuilder> autoRegisterCombatPathingRequestCoveredBuilder(CombatPathingRequestCovered::GetClassType());
 AutoRegisterCombatObject<CombatPathT<CombatPath, CombatPathRequestCovered, CombatPathDestinationNone> > registerCombatPath_Covered_None;
 AutoRegisterCombatObject<CombatCoveredPathDebugData> registerCombatCoveredPathDebugData;
+const unsigned short usCoveredPathShapeIDConst = static_cast<unsigned short>(CombatObjectBase::GenerateClassType("Covered Path Shape"));
 
 }  // namespace
 
@@ -49,6 +50,10 @@ CombatCoveredPath::CombatCoveredPath(Actor *apActor, CombatFlagsT<__int64> aPara
 
 CombatCoveredPath::~CombatCoveredPath() {
     LeaveCoverLocation();
+}
+
+bool CombatCoveredPath::IsInCover() const {
+    return spCoverLocation && QFlag(IN_COVER);
 }
 
 void CombatCoveredPath::RetryPath() {
@@ -108,6 +113,18 @@ void CombatCoveredPathParameters::LoadGame(BGSLoadGameBuffer *apLoadGameBuffer) 
     apLoadGameBuffer->LoadData(&fStopDistance, sizeof(fStopDistance));
     apLoadGameBuffer->LoadData(&fActorHeading, sizeof(fActorHeading));
     apLoadGameBuffer->LoadData(&uiCoverKey, sizeof(uiCoverKey));
+}
+
+CombatPathRequestCovered::CombatPathRequestCovered() {}
+
+CombatPathRequestCovered::CombatPathRequestCovered(CombatCoverSearch *apCoverSearch, const BSTSmartPointer<BSPathingSolution> &arspPath, const CombatCoveredPathParameters &arParameters) :
+    spCoverSearch(apCoverSearch),
+    spPath(arspPath),
+    Parameters(arParameters) {
+}
+
+void CombatPathRequestCovered::SetupRequest(CombatPath *) {
+    GetRequest()->SetData(spCoverSearch, spPath, Parameters);
 }
 
 void CombatPathingGoalPolicyCovered::FinishSearch(CombatNavmeshSearch *apCombatNavmeshSearch) {}

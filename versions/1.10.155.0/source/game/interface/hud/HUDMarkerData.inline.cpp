@@ -19,5 +19,9 @@ class __declspec(dllexport) HUDMarkerData;
 #include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
 #ifdef BETAVERSION
 #include "bscore/bscoremessage.h"
+#include "shared/extradata/mapmarkerdata.h"
 #endif
 
+#ifdef BETAVERSION
+template MapMarkerData const & mustDerefHelper::mustDerefT<MapMarkerData>(MapMarkerData const *, char const *);
+#endif

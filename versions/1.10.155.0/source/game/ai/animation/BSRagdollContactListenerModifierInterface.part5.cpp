@@ -2458,17 +2458,6 @@ int init_ContactListenerDataA()
 }
 }   // namespace f4m_142ab4200
 
-// @f4 0x142ab4220
-// `anonymous namespace'::`dynamic initializer for 'QueueLock''   bsragdollcontactlistenermodifierinterface.cpp:36
-namespace f4m_142ab4230 {
-extern uint32_t DAT_145ad6af4;
-
-void init_QueueLock()
-{
-    DAT_145ad6af4 = 0;
-}
-}   // namespace f4m_142ab4230
-
 // @f4 0x142be80b0
 // `anonymous namespace'::`dynamic atexit destructor for 'ContactListenerDataA''
 namespace f4m_142be80c0 {

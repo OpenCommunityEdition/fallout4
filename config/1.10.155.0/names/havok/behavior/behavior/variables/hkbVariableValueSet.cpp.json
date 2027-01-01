@@ -1,10 +1,4 @@
 {
-"2": {
-"??4hkbVariableValueSet@f4m_1418dec30@@QEAAXAEBV01@@Z": "??4hkbVariableValueSet@@QEAAXAEBV0@@Z",
-"?addObject@hkbVariableValueSet@f4m_1418deae0@@QEAAHPEAVhkReferencedObject@@@Z": "?addObject@hkbVariableValueSet@@QEAAHPEAVhkReferencedObject@@@Z",
-"?hkContainerHeapAllocator_s_alloc@f4m_1418deae0@@3UAllocator@hkContainerHeapAllocator@@A": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
-"?hkContainerHeapAllocator_s_alloc@f4m_1418dec30@@3UAllocator@hkContainerHeapAllocator@@A": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A"
-},
 "3": {
 "??4hkRefVariant@f4m_1418df100@@QEAAXPEAX@Z": "??4hkRefVariant@@QEAAXPEBVhkReferencedObject@@@Z",
 "?hkbVariableValueSet_setObject@f4m_1418dea30@@YAXPEAUObject@1@HPEAX@Z": "?setObject@hkbVariableValueSet@@QEAAXHPEAVhkReferencedObject@@@Z"

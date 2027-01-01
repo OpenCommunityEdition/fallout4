@@ -42,6 +42,29 @@ hkHandle<unsigned short, 65535, hkTaskGraph::TaskIdDiscriminant> hknpHybridBroad
 void hknpHybridBroadPhaseUtils::checkConsistency(const hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16> *tree, hknpBody *bodies,
                                                  hknpBodyId *idx, int numObjects) {}
 
+void hknpHybridBroadPhase::getExtents(hkAabb16 &extents) const {
+    extents.m_min[0] = extents.m_min[1] = extents.m_min[2] = 65535;
+    extents.m_key = 0;
+    extents.m_max[0] = extents.m_max[1] = extents.m_max[2] = 0;
+    extents.m_key1 = 0;
+    for (unsigned char i = 0; i < m_numLayers; ++i) {
+        hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16> *pTree = m_trees[i];
+        int iNode = pTree->m_rootNodeIdx;
+        if (iNode == 0x7FFFFFFF)
+            continue;
+        const hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::Node *root = pTree->m_nodeManager.getNode(iNode);
+        if (!root)
+            continue;
+        extents.m_max[0] = extents.m_max[0] > root->m_volume.m_max[0] ? extents.m_max[0] : root->m_volume.m_max[0];
+        extents.m_max[1] = extents.m_max[1] > root->m_volume.m_max[1] ? extents.m_max[1] : root->m_volume.m_max[1];
+        extents.m_max[2] = extents.m_max[2] > root->m_volume.m_max[2] ? extents.m_max[2] : root->m_volume.m_max[2];
+        extents.m_min[0] = extents.m_min[0] < root->m_volume.m_min[0] ? extents.m_min[0] : root->m_volume.m_min[0];
+        extents.m_min[1] = extents.m_min[1] < root->m_volume.m_min[1] ? extents.m_min[1] : root->m_volume.m_min[1];
+        unsigned short minZ = root->m_volume.m_min[2];
+        extents.m_min[2] = extents.m_min[2] < minZ ? extents.m_min[2] : minZ;
+    }
+}
+
 unsigned int Less::operator()(const hkRadixSort::SortData32 &a, const hkRadixSort::SortData32 &b) {
     return a.m_key < b.m_key;
 }

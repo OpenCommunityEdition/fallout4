@@ -1,3 +1,6 @@
+#include "bscore/memorycontexttracker.h"
+#include "bscore/memorydefs.h"
+#include "bscore/memorymanager.h"
 #include "gamebryo/corelibs/nianimation/niblendinterpolator.h"
 #include "gamebryo/corelibs/nianimation/niblendpoint3interpolator.h"
 #include "gamebryo/corelibs/nianimation/niinterpolator.h"
@@ -7,6 +10,9 @@
 #include "gamebryo/corelibs/nimain/niobjectnet.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
+
+#undef BS_FILE
+#define BS_FILE "NiBlendPoint3Interpolator.cpp"
 
 NiBlendPoint3Interpolator::NiBlendPoint3Interpolator(bool bManagerControlled, float fWeightThreshold, unsigned char ucArraySize) :
                                                      NiBlendInterpolator(bManagerControlled, fWeightThreshold, ucArraySize),
@@ -46,6 +52,15 @@ bool NiBlendPoint3Interpolator::Update(float fTime, NiObjectNET *pkInterpTarget,
     }
     m_fLastTime = fTime;
     return bReturnValue;
+}
+
+NiObject *NiBlendPoint3Interpolator::CreateClone(NiCloningProcess &kCloning) {
+    AutoMemContext tempMemContext(MC_GB_ANIMATION, true, BS_FILE, 142);
+    NiBlendPoint3Interpolator *pkObject = new NiBlendPoint3Interpolator;
+    NiBlendInterpolator::CopyMembers(pkObject, kCloning);
+    pkObject->m_kPoint3Value = m_kPoint3Value;
+    pkObject->m_bValidValue = m_bValidValue;
+    return pkObject;
 }
 
 void NiBlendPoint3Interpolator::CopyMembers(NiBlendPoint3Interpolator *pkDest, NiCloningProcess &kCloning) {

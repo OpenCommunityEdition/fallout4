@@ -65,18 +65,6 @@ void NiQuaternion::Slerp(float t, const NiQuaternion& p, const NiQuaternion& q)
 }
 }   // namespace f4m_141ba8c10
 
-// @f4 0x141ba8e80
-// NiQuaternion::Log   niquaternion.cpp:61
-namespace f4m_141ba8e90 {
-struct Quaternion{float w,x,y,z;Quaternion(){} };
-inline float ClampedACos(float x){if(x>-1.0f){if(x<1.0f)return acosf(x);return 0.0f;}return 3.1415927410125732f;}
-Quaternion NiQuaternion_Log(const Quaternion& q){
- float angle=ClampedACos(q.w);float sine=sinf(angle);float coeff;
- if(fabsf(sine)<0.001f)coeff=1.0f;else coeff=angle/sine;
- Quaternion result;result.w=0.0f;result.x=coeff*q.x;result.y=coeff*q.y;result.z=coeff*q.z;return result;
-}
-}   // namespace f4m_141ba8e90
-
 // @f4 0x141ba8f40
 // NiQuaternion::Intermediate   niquaternion.cpp:77
 #pragma push_macro("NI_PI")

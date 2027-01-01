@@ -12,6 +12,8 @@
 #include "gamebryo/corelibs/niparticle/nipsysmodifier.h"
 #include "gamebryo/corelibs/nisystem/nibinarystream.h"
 
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
+
 NiPSysDragModifier::NiPSysDragModifier(const char *pcName, NiAVObject *pkDragObj, NiPoint3 kDragAxis, float fPercentage, float fRange,
     float fFalloff) : NiPSysModifier(BSFixedString(pcName), 4000) {
     m_pkDragObj = pkDragObj;
@@ -23,6 +25,17 @@ NiPSysDragModifier::NiPSysDragModifier(const char *pcName, NiAVObject *pkDragObj
 
 NiPSysDragModifier::NiPSysDragModifier() : m_pkDragObj(0), m_kDragAxis(NiPoint3::UNIT_X), m_fPercentage(0.05f), m_fRange(FLT_MAX),
                                        m_fFalloff(FLT_MAX) {}
+
+NiObject *NiPSysDragModifier::CreateClone(NiCloningProcess &kCloning) {
+    AutoMemContext memContext(MC_GB_PARTICLES, true, __FILE__, __LINE__);
+    NiPSysDragModifier *pPSysDragModifier = new NiPSysDragModifier;
+    NiPSysModifier::CopyMembers(pPSysDragModifier, kCloning);
+    pPSysDragModifier->m_kDragAxis = m_kDragAxis;
+    pPSysDragModifier->m_fPercentage = m_fPercentage;
+    pPSysDragModifier->m_fRange = m_fRange;
+    pPSysDragModifier->m_fFalloff = m_fFalloff;
+    return pPSysDragModifier;
+}
 
 void NiPSysDragModifier::CopyMembers(NiPSysDragModifier *pkDest, NiCloningProcess &kCloning) {
     NiPSysModifier::CopyMembers(pkDest, kCloning);

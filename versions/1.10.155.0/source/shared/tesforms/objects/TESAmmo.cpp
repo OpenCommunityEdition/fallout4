@@ -25,6 +25,10 @@ extern BGSDefaultObject AmmoSyringer_DO;
 namespace GamePlayFormulas { float GetActorAmmoDesirability(unsigned short); }
 
 SettingT<GameSettingCollection> iMaxArrowsInQuiver("iMaxArrowsInQuiver", 20);
+BGSDefaultObject AmmoJunkJet_DO("AmmoJunkJet_DO", 44, "Ammo used by the Junk Jet");
+BGSDefaultObject NotJunkJetAmmo_DO("NotJunkJetAmmo_DO", 4, "Marks a misc item as being invalid junk jet ammo");
+BGSDefaultObject AmmoSyringer_DO("AmmoSyringer_DO", 44, "Ammo used by the Syringer");
+BGSDefaultObject ObjectTypeSyringerAmmo_DO("ObjectTypeSyringerAmmo_DO", 4, "Marks a potion item as being valid syringer ammo");
 
 AMMO_SAVE_DATA::AMMO_SAVE_DATA(const AMMO_DATA &arData) : uiProjectile(arData.pProjectile ? arData.pProjectile->GetFormID() : 0),
                                cFlags(arData.cFlags), fDamage(arData.fDamage), uiHealth(arData.uiHealth) {}

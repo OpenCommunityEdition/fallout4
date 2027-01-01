@@ -3,6 +3,7 @@
 class __declspec(dllexport) hkIntVector;
 struct __declspec(dllexport) hknpManifoldCollisionCache;
 class __declspec(dllexport) hk4xVector2f;
+class __declspec(dllexport) hknpModifierManager;
 struct __declspec(dllexport) hknpConvexConvexManifoldCollisionCache;
 class __declspec(dllexport) hkTransformf;
 class __declspec(dllexport) hkVector4fComparison;
@@ -28,6 +29,7 @@ class __declspec(dllexport) hkVector4fComparison;
 #include "havok/physics/physics/hknptypes.h"
 #include "havok/source/physics/physics/collide/filter/hknpcollisionfilter.h"
 #include "havok/source/physics/physics/collide/narrowphase/detector/convexconvex/hknpconvexconvexcollisioncache.h"
+#include "havok/source/physics/physics/dynamics/world/modifiermanager/hknpmodifiermanager.h"
 #include "havok/common/base/types/hkbasedefs.h"
 #include "havok/source/common/base/types/hkbasedefs.h"
 

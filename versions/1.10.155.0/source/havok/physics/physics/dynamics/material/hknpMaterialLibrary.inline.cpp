@@ -4,6 +4,7 @@ struct __declspec(dllexport) hkSignal;
 class __declspec(dllexport) hknpMaterialLibrary;
 struct __declspec(dllexport) hkSlot;
 
+#include <new>
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/freelistarray/hkfreelistarray.h"
@@ -84,3 +85,10 @@ template hkResult hkArray<hkFreeListArrayElement<hknpMaterial>, hkContainerHeapA
 template struct Emit<void (*)(hknpMaterial &, unsigned int), &hknpMaterial::FreeListArrayOperations::setEmpty>;
 template void hkPtrAndInt<hkSlot, unsigned int, 3>::setInt(unsigned int);
 template hknpRefMaterial * hkRefPtr<hknpRefMaterial>::val() const;
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p) { ::new (p) hknpMaterialLibrary::MaterialAddedSignal(); }
+void EmitCall2(void *p) { ::new (p) hknpMaterialLibrary::MaterialModifiedSignal(); }
+void EmitCall3(void *p) { ::new (p) hknpMaterialLibrary::MaterialRemovedSignal(); }
+#pragma inline_depth()

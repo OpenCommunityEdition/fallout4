@@ -22,6 +22,7 @@ class __declspec(dllexport) HUDDataBase;
 #include "scaleform/gfx/gfx_player.h"
 #ifdef BETAVERSION
 #include "bscore/bscoremessage.h"
+#include "shared/ai/actorvalue.h"
 #endif
 
 template unsigned int BSTArray<std::unique_ptr<BSGFxFunctionBase, std::default_delete<BSGFxFunctionBase>>, BSTArrayHeapAllocator>::Add<BSTFunction<HUDActorValueMeterBase> *>(BSTFunction<HUDActorValueMeterBase> *);
@@ -32,5 +33,6 @@ template BSTFunction<HUDActorValueMeterBase>::~BSTFunction();
 template void BSTFunction<HUDActorValueMeterBase>::CallFlashFunction(Scaleform::GFx::FunctionHandler::Params const &);
 
 #ifdef BETAVERSION
+template ActorValueInfo const & mustDerefHelper::mustDerefT<ActorValueInfo>(ActorValueInfo const *, char const *);
 template HUDActorValueMeterBase & mustDerefHelper::mustDerefT<HUDActorValueMeterBase>(HUDActorValueMeterBase *, char const *);
 #endif

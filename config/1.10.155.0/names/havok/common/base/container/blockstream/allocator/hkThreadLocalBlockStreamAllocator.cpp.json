@@ -1,7 +1,5 @@
 {
 "2": {
-"?blockFreeBatch@hkThreadLocalBlockStreamAllocator@f4m_141764e60@@QEAAXPEAPEAUBlock@hkBlockStreamBase@2@H@Z": "?blockFreeBatch@hkThreadLocalBlockStreamAllocator@@QEAAXPEAPEAUBlock@hkBlockStreamBase@@H@Z",
-"?hkThreadLocalBlockStreamAllocator_blockAlloc@f4m_141764db0@@YAPEAXPEAUObjectPool_141764db0@1@@Z": "?blockAlloc@hkThreadLocalBlockStreamAllocator@@QEAAPEAUBlock@hkBlockStreamBase@@XZ",
 "?hkThreadLocalBlockStreamAllocator_blockFree@f4m_141764e00@@YAXPEAUItemBatch_141764e00@1@PEAX@Z": "?blockFree@hkThreadLocalBlockStreamAllocator@@QEAAXPEAUBlock@hkBlockStreamBase@@@Z"
 }
 }

@@ -14,6 +14,9 @@
 extern SettingT<INISettingCollection> fLinePrimitiveWidth;
 
 SettingT<INISettingCollection> fLinePrimitiveWidth("fLinePrimitiveWidth:Display", 8.0f);
+#ifndef BETAVERSION
+NiColorA BGSPrimitive::Color = NiColorA::WHITE;
+#endif
 
 BGSPrimitive::BGSPrimitive() {}
 

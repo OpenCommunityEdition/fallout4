@@ -10,6 +10,12 @@
 #define BS_FILE "BSNavmeshCoverEdge.cpp"
 namespace BSNavmeshCoverUtilities { void GetCoverEdgeVertices(const BSNavmesh *, unsigned short, unsigned short, NiPoint3 &, NiPoint3 &); }
 
+const unsigned int BSNavmeshCoverEdgeBase::HEIGHT_GRANULARITY = 1 << BSNavmeshCoverEdgeBase::HEIGHT_MASK.uiGranularity;
+const float BSNavmeshCoverEdgeBase::HEIGHT_GRANULARITY_INVERSE = 1.0f / static_cast<float>(BSNavmeshCoverEdgeBase::HEIGHT_GRANULARITY);
+
+const unsigned char BSNavmeshCoverEdgeBase::CONNECTED_HEIGHT_MAX =
+    BSNavmeshCoverEdgeBase::CONNECTED_MASK[0].uiMask >> BSNavmeshCoverEdgeBase::CONNECTED_MASK[0].uiShift;
+
 BSNavmeshCoverEdge::BSNavmeshCoverEdge(unsigned short ausLeftVertex, unsigned short ausRightVertex) : uiData(0) {
     usVertexArray[0] = ausLeftVertex;
     usVertexArray[1] = ausRightVertex;

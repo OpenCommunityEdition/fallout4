@@ -1,3 +1,5 @@
+#include "bscore/memorycontexttracker.h"
+#include "bscore/memorydefs.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
@@ -6,6 +8,9 @@
 #include "gamebryo/corelibs/niparticle/nipsysbombmodifier.h"
 #include "gamebryo/corelibs/niparticle/nipsysmodifier.h"
 #include "gamebryo/corelibs/nisystem/nibinarystream.h"
+
+#undef BS_FILE
+#define BS_FILE "NiPSysBombModifier.cpp"
 
 NiPSysBombModifier::NiPSysBombModifier() {
     m_pkBombObj = 0;
@@ -17,6 +22,13 @@ NiPSysBombModifier::NiPSysBombModifier() {
     m_fDeltaV = 0.0f;
     m_eDecayType = NONE;
     m_eSymmType = SPHERICAL;
+}
+
+NiObject *NiPSysBombModifier::CreateClone(NiCloningProcess &kCloning) {
+    AutoMemContext tempMemContext(MC_GB_PARTICLES, true, BS_FILE, 148);
+    NiPSysBombModifier *pkObject = new NiPSysBombModifier;
+    CopyMembers(pkObject, kCloning);
+    return pkObject;
 }
 
 void NiPSysBombModifier::CopyMembers(NiPSysBombModifier *pkDest, NiCloningProcess &kCloning) {
@@ -36,6 +48,11 @@ NiObject *Create() {
 }
 
 }  // namespace CreateNS_NiPSysBombModifier
+
+NiObject *NiPSysBombModifier::CreateObject() {
+    AutoMemContext tempMemContext(MC_GB_PARTICLES, true, BS_FILE, 186);
+    return new NiPSysBombModifier;
+}
 
 void NiPSysBombModifier::LoadBinary(NiStream &kStream) {
     NiPSysModifier::LoadBinary(kStream);

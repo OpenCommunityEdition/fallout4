@@ -7,7 +7,13 @@
 
 extern BSFixedString strDefaultRegionName;
 
-TESRegionDataMap::TESRegionDataMap() : MapName(strDefaultRegionName.QString()) {}
+namespace {
+
+BSFixedString strDefaultRegionName("Default Region Name");
+
+}  // namespace
+
+
 
 TESRegionDataMap::~TESRegionDataMap() {}
 

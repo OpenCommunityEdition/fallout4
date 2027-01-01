@@ -1,16 +1,22 @@
 #include "bsanimation/animationspeedinformation.h"
+#include "bsanimation/bshkbutils.h"
+#include "bscore/bsstring.h"
 #include "bscore/bsthashmap.h"
 #include "bsmain/xinisetting.h"
+#include "bssystem/bsfixedstring.h"
 #include "bssystem/bstsmartpointer.h"
+#include "gamebryo/corelibs/nisystem/nibinarystream.h"
 #ifdef BETAVERSION
 #include <windows.h>
-#include "bssystem/bsfixedstring.h"
 #endif
 
+namespace { template <class T> void LoadStringHelper(NiBinaryStream &, T &); }
 namespace { bool AreDirectionsCloseEnough(float, float); }
+extern const float DEG_90;
 
 namespace {
 
+const float fMaxDirectionAngleDifferenceToConsiderForSpeedSC = DEG_90;
 SettingT<INISettingCollection> fSameBinAdjustmentFactorS("fSameBinAdjustment:Animation", 0.03f);
 
 }  // namespace
@@ -53,3 +59,15 @@ void AnimationSpeedInformation::SetModifyTime(const _FILETIME &arModifyTime) {
     ModifyTime = arModifyTime;
 }
 #endif
+
+namespace SaveLoadBinaryHelpers {
+
+void LoadFixedString(NiBinaryStream &arStream, BSFixedString &arFixedString) {
+    LoadStringHelper(arStream, arFixedString);
+}
+
+void LoadStringA(NiBinaryStream &arStream, BSStaticStringT<260> &arString) {
+    LoadStringHelper(arStream, arString);
+}
+
+}  // namespace SaveLoadBinaryHelpers

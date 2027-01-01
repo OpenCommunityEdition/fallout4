@@ -1,9 +1,9 @@
 {
 "2": {
-"?DAT_143856c08@f4m_142afa9a0@@3_KA": "hkbCompiledExpressionSet_TokenClass_Members+0x38",
-"?DAT_143856c30@f4m_142afa9a0@@3_KA": "hkbCompiledExpressionSet_TokenClass_Members+0x60",
-"?hkbCompiledExpressionSetTokenOperatorEnum@f4m_142afa9a0@@3_KA": "?hkbCompiledExpressionSetTokenOperatorEnum@@3PEBVhkClassEnum@@EB",
-"?hkbCompiledExpressionSetTokenTokenTypeEnum@f4m_142afa9a0@@3_KA": "?hkbCompiledExpressionSetTokenTokenTypeEnum@@3PEBVhkClassEnum@@EB",
-"?init_hkbCompiledExpressionSet_TokenClass_Members@f4m_142afa9a0@@YAXXZ": "`dynamic initializer for 'hkbCompiledExpressionSet_TokenClass_Members''"
+"?hkClass_ctor@f4m_142afa8d0@@YAXPEAXPEBDHI_JH0I0I22HH@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
+"?hkbCompiledExpressionSetTokenClass_f@f4m_142afa8d0@@3PAEA": "?hkbCompiledExpressionSetTokenClass@@3VhkClass@@B",
+"?hkbCompiledExpressionSetTokenEnums@f4m_142afa8d0@@3PAEA": "hkbCompiledExpressionSetTokenEnums",
+"?hkbCompiledExpressionSet_TokenClass_Members_f@f4m_142afa8d0@@3PAEA": "hkbCompiledExpressionSet_TokenClass_Members",
+"?init_hkbCompiledExpressionSetTokenClass@f4m_142afa8d0@@YAXXZ": "`dynamic initializer for 'hkbCompiledExpressionSetTokenClass''"
 }
 }

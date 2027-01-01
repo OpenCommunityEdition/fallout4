@@ -73,24 +73,6 @@ void hknpConvexPolytopeShape::getFaceInfo(int faceId, hkVector4f& planeOut, int&
 }
 }   // namespace f4m_140254200
 
-// @f4 0x140254220
-// hknpCollisionQueryDispatcherBase::DispatchTable<void (__cdecl*)(hknpCollisionQueryContext *,hknpClosestPointsQuery const &,hknpShapeQueryInfo const &,hknpShape const *,hknpQueryFilterData const &,hknp   hknpcollisionquerydispatcher.inl:1258
-namespace f4m_140254230 {
-void* hknpCollisionQueryDispatcherBase_DispatchTable_getFunction(void** table, int row, int col)
-{
-    return table[(int64_t)row * 11 + (int64_t)col];
-}
-}   // namespace f4m_140254230
-
-// @f4 0x140254240
-// hknpCollisionQueryDispatcherBase::DispatchTable<void (__cdecl*)(hknpCollisionQueryContext *,hknpShapeCastQuery const &,hknpShapeQueryInfo const &,hknpShape const *,hknpQueryFilterData const &,hknpShap   hknpcollisionquerydispatcher.inl:1258
-namespace f4m_140254250 {
-void* hknpCollisionQueryDispatcherBase_DispatchTable_getFunction_2(void** table, int row, int col)
-{
-    return table[(int64_t)row * 11 + (int64_t)col];
-}
-}   // namespace f4m_140254250
-
 // @f4 0x140254280
 // hknpFlippedShapeCastQueryCollector::getHits   hknpflippedshapecastquerycollector.inl:34
 namespace f4m_140254290 {

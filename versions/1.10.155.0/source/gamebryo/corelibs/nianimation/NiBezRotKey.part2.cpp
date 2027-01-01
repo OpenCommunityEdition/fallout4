@@ -1,66 +1,6 @@
 #include "f4_common.h"
 #include "MemoryManager.h"
 
-// @f4 0x141c4c720
-// NiBezRotKey::CreateFromStream   nibezrotkey.cpp:154
-namespace f4m_141c4c730 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_UpdateInitState(void*, void*) throw();
-void* MemoryManager_Allocate(void*, size_t, uint32_t, uint8_t) throw();
-void NiQuaternion_ctor(void*, float, float, float, float) throw();
-void NiRotKey_LoadBinary(void*, void*) throw();
-
-struct NiStream;
-
-struct NiQuaternion
-{
-    float w;
-    float x;
-    float y;
-    float z;
-    NiQuaternion() throw() {}
-    NiQuaternion(float fW, float fX, float fY, float fZ) throw()
-    {
-        NiQuaternion_ctor(this, fW, fX, fY, fZ);
-    }
-};
-
-struct NiRotKey
-{
-    float m_fTime;
-    NiQuaternion m_quat;
-    NiRotKey() throw() : m_fTime(-1.0f), m_quat(0.0f, 0.0f, 0.0f, 0.0f) {}
-    void LoadBinary(NiStream& stream)
-    {
-        NiRotKey_LoadBinary(this, &stream);
-    }
-};
-
-struct NiBezRotKey : NiRotKey
-{
-    NiQuaternion m_IntQuat;
-    NiBezRotKey() throw() {}
-    ~NiBezRotKey() throw() {}
-    void* operator new[](size_t size) throw()
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980[0], &DAT_1438cce00);
-        return MemoryManager_Allocate(&DAT_1438cc980[0], size, 0, 0);
-    }
-};
-
-NiBezRotKey* NiBezRotKey_CreateFromStream(NiStream& stream, unsigned int uiNumKeys)
-{
-    NiBezRotKey* pkKeys = new NiBezRotKey[uiNumKeys];
-    for (unsigned int uiI = 0; uiI < uiNumKeys; ++uiI)
-    {
-        pkKeys[uiI].LoadBinary(stream);
-    }
-    return pkKeys;
-}
-}   // namespace f4m_141c4c730
-
 // @f4 0x141c4ca00
 // NiBezRotKey::Insert   nibezrotkey.cpp:110
 namespace f4m_141c4ca10 {

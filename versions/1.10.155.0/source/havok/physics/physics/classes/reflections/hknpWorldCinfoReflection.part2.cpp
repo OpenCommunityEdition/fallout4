@@ -81,18 +81,3 @@ void init_hknpWorldCinfoClass()
         0, 0, &hknpWorldCinfoEnums, 3, &hknpWorldCinfoClass_Members_f, 37, &hknpWorldCinfo_Default, 0, 0, 5);
 }
 }   // namespace f4m_142b13350
-
-// @f4 0x142b133c0
-// `dynamic initializer for 'hknpWorldCinfoClass_Members''   hknpworldcinforeflection.cpp:108
-namespace f4m_142b133d0 {
-extern uint64_t hknpWorldCinfoSimulationTypeEnum;
-extern uint64_t DAT_143862dc0;
-extern uint64_t hknpWorldCinfoLeavingBroadPhaseBehaviorEnum;
-extern uint64_t DAT_143862e88;
-
-// src: REASONED; Copies two static values in order.
-void init_hknpWorldCinfoClass_Members() {
-    DAT_143862dc0 = hknpWorldCinfoSimulationTypeEnum;
-    DAT_143862e88 = hknpWorldCinfoLeavingBroadPhaseBehaviorEnum;
-}
-}   // namespace f4m_142b133d0

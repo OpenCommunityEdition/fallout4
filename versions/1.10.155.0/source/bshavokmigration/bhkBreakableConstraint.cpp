@@ -9,6 +9,7 @@
 #include "gamebryo/corelibs/nimain/nistream.h"
 #include "havok/common/base/object/hkbaseobject.h"
 #include "havok/common/base/object/hkreferencedobject.h"
+#include "havok/physics2012/dynamics/constraint/breakable/hkpbreakableconstraintdata.h"
 #include "havok/source/physics/constraint/data/hkpconstraintdata.h"
 #include "havok/source/physics2012/dynamics/constraint/breakable/hkpbreakableconstraintdata.h"
 
@@ -16,6 +17,18 @@
 #define BS_FILE "bhkBreakableConstraint.cpp"
 
 NiImplementRTTI(bhkBreakableConstraint, bhkConstraint);
+
+void hkBreakableConstraintCinfo::SetThreshold(float afValue) {
+    hkpBreakableConstraintData *pdata = static_cast<hkpBreakableConstraintData *>(pData);
+    if (pdata)
+        pdata->setThreshold(afValue);
+}
+
+void hkBreakableConstraintCinfo::SetRemoveWhenBroken(bool abTF) {
+    hkpBreakableConstraintData *pdata = static_cast<hkpBreakableConstraintData *>(pData);
+    if (pdata)
+        pdata->setRemoveWhenBroken(abTF);
+}
 
 float hkBreakableConstraintCinfo::GetThreshold() {
     if (pData)

@@ -1834,55 +1834,6 @@ void TESQuest_RemoveScene(AttachmentOwner* owner, Attachment* attachment) {
 }
 }   // namespace f4m_1405d6510
 
-// @f4 0x1405d65f0
-// TESQuest::SetWantDormant   tesquest.cpp:4576
-namespace f4m_1405d6600 {
-class DispatchInterface1405d6600_7d {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual void ReservedSlot3() = 0;
-    virtual void ReservedSlot4() = 0;
-    virtual void ReservedSlot5() = 0;
-    virtual void ReservedSlot6() = 0;
-    virtual void ReservedSlot7() = 0;
-    virtual void ReservedSlot8() = 0;
-    virtual void ReservedSlot9() = 0;
-    virtual void ReservedSlot10() = 0;
-    virtual void ReservedSlot11() = 0;
-    virtual void ReservedSlot12() = 0;
-    virtual uint64_t Invoke(uint32_t) = 0;
-};
-uint64_t TESQuest_LoadAllChildData(uint64_t);
-uint64_t BGSStoryTeller_AddQuestToTopicArrays(uint64_t, uint64_t);
-uint64_t BGSStoryTeller_HandleGoDormant(uint64_t, uint64_t);
-
-extern uint64_t DAT_1458d0778;
-
-void TESQuest_SetWantDormant(uint64_t arg1, uint64_t arg2)
-{
-    const uint16_t value91 = *reinterpret_cast<const uint16_t*>(arg1 + 0xf4);
-    if (!(static_cast<uint8_t>(arg2) == (static_cast<uint8_t>((static_cast<uint16_t>(static_cast<uint32_t>(static_cast<uint16_t>(static_cast<uint32_t>(value91)))) >> 14)) & 1))) {
-        if (!(static_cast<uint8_t>(arg2) == 0)) {
-            *reinterpret_cast<uint16_t*>(arg1 + 0xf4) = (static_cast<uint16_t>(static_cast<uint32_t>(value91)) | static_cast<uint16_t>(0x4000));
-            const uint64_t value511 = DAT_1458d0778;
-            BGSStoryTeller_HandleGoDormant(value511, arg1);
-        } else {
-            const uint8_t value651 = *reinterpret_cast<const uint8_t*>(arg1 + 0xf4);
-            if (!((value651 & 1) == 0)) {
-                TESQuest_LoadAllChildData(arg1);
-                const uint64_t value821 = DAT_1458d0778;
-                BGSStoryTeller_AddQuestToTopicArrays(value821, arg1);
-            }
-            *reinterpret_cast<uint16_t*>(arg1 + 0xf4) = (*reinterpret_cast<const uint16_t*>(arg1 + 0xf4) & static_cast<uint16_t>(0xbfff));
-        }
-        const uint64_t value1091 = *reinterpret_cast<const uint64_t*>(arg1);
-        reinterpret_cast<DispatchInterface1405d6600_7d*>(arg1)->Invoke(2);
-    }
-}
-}   // namespace f4m_1405d6600
-
 // @f4 0x1405d6680
 // TESQuest::SetFailed   tesquest.cpp:4534
 namespace f4m_1405d6690 {
@@ -16698,42 +16649,6 @@ int TextDataClearFunc::operator()(BGSBaseAlias* apAlias)
 }
 }   // namespace f4m_1405f0bd0
 
-// @f4 0x1405f0d20
-// BSTArray<TESGlobal *,BSTArrayHeapAllocator>::`scalar deleting destructor'
-namespace f4m_1405f0d30 {
-extern int DAT_1438cce00;
-extern char DAT_1438cc980;
-
-void BSTArrayBase_dtor(void* object);
-void BSTArrayHeapAllocator_dtor(void* object);
-void MemoryManager_UpdateInitState(void* context, void* kind);
-void MemoryManager_Deallocate(void* context, void* memory, uint32_t flags);
-
-// Array object: allocator block at offset 0, element count at 0x10.
-struct ArrayObject {
-    BSTArrayHeapAllocator allocator;
-    uint32_t size;
-};
-
-// Releases the array contents, then frees the object itself when the
-// destructor flags ask for deallocation.
-void* BSTArray_scalar_deleting_destructor_2(ArrayObject* object, uint32_t flags)
-{
-    if (object->allocator.data != 0) {
-        object->allocator.Deallocate();
-        object->size = 0;
-    }
-    BSTArrayBase_dtor(&object->size);
-    BSTArrayHeapAllocator_dtor(object);
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(&DAT_1438cc980, object, 0);
-    }
-    return object;
-}
-}   // namespace f4m_1405f0d30
-
 // @f4 0x1405f1260
 // QueuedPromoteQuestTask::`scalar deleting destructor'
 namespace f4m_1405f1270 {
@@ -17733,65 +17648,6 @@ void* init_pLocationsTestCharacter(void) {
 }
 }   // namespace f4m_1429d7140
 
-// @f4 0x1429d7140
-// `anonymous namespace'::`dynamic initializer for 'AliasAccessLock''   tesquest.cpp:191
-namespace f4m_1429d7150 {
-extern uint8_t DAT_1459db060;
-void* BSReadWriteLock_ctor(void*);
-
-void* init_AliasAccessLock(void) {
-    return BSReadWriteLock_ctor(&DAT_1459db060);
-}
-}   // namespace f4m_1429d7150
-
-// @f4 0x1429d7150
-// `anonymous namespace'::`dynamic initializer for 'ConditionCacheA''   tesquest.cpp:1108
-namespace f4m_1429d7160 {
-extern unsigned char DAT_1459db068[];
-extern unsigned char DAT_1459db078[];
-void BSTArrayBase_ctor(void*);
-void BSTArrayHeapAllocator_ctor(void*);
-void atexit_f(void (*)());
-void destroy_ConditionCacheA();
-
-void init_ConditionCacheA()
-{
-    BSTArrayHeapAllocator_ctor(DAT_1459db068);
-    BSTArrayBase_ctor(DAT_1459db078);
-    atexit_f(destroy_ConditionCacheA);
-}
-}   // namespace f4m_1429d7160
-
-// @f4 0x1429d71d0
-// `dynamic initializer for 'HelloTopicSubtypeKeyword_DO''   tesquest.cpp:118
-namespace f4m_1429d71e0 {
-extern unsigned char HelloTopicSubtypeKeyword_DO_f[];
-void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
-void atexit_f(void (*)());
-void destroy_HelloTopicSubtypeKeyword_DO();
-
-void init_HelloTopicSubtypeKeyword_DO()
-{
-    BGSDefaultObject_ctor(HelloTopicSubtypeKeyword_DO_f, "HelloTopicSubtypeKeyword_DO", 4, "Keyword indicating infos should be extracted from the hello topic.");
-    atexit_f(destroy_HelloTopicSubtypeKeyword_DO);
-}
-}   // namespace f4m_1429d71e0
-
-// @f4 0x1429d7210
-// `dynamic initializer for 'IdleSubtypeKeyword_DO''   tesquest.cpp:119
-namespace f4m_1429d7220 {
-extern unsigned char IdleSubtypeKeyword_DO_f[];
-void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
-void atexit_f(void (*)());
-void destroy_IdleSubtypeKeyword_DO();
-
-void init_IdleSubtypeKeyword_DO()
-{
-    BGSDefaultObject_ctor(IdleSubtypeKeyword_DO_f, "IdleSubtypeKeyword_DO", 4, "Keyword indicating infos should be extracted from the idle topic.");
-    atexit_f(destroy_IdleSubtypeKeyword_DO);
-}
-}   // namespace f4m_1429d7220
-
 // @f4 0x1429d7250
 // `anonymous namespace'::`dynamic initializer for 'LocalStateData''   tesquest.cpp:2577
 namespace f4m_1429d7260 {
@@ -17956,55 +17812,6 @@ void destroy_pLocationsTestCharacter_2()
     TESQuest_pLocationsTestCharacter.~NiPointer<ReferenceObject>();
 }
 }   // namespace f4m_142b6ef10
-
-// @f4 0x142b6ef30
-// `anonymous namespace'::`dynamic atexit destructor for 'ConditionCacheA''
-namespace f4m_142b6ef40 {
-struct StaticArray_142b6ef40 : BSTArrayHeapAllocator, BSTArrayBase
-{
-};
-
-extern StaticArray_142b6ef40 DAT_1459db068;
-
-void BSTArray_DestructItems(StaticArray_142b6ef40* array, uint32_t first, uint32_t count); // destroys a range of items
-void BSTArrayBase_dtor(BSTArrayBase* base);                                           // destructor
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);                             // destructor
-
-// Runs at exit: destroys the static array.
-void destroy_ConditionCacheA()
-{
-    if (DAT_1459db068.data)
-    {
-        BSTArray_DestructItems(&DAT_1459db068, 0, DAT_1459db068.size);
-        DAT_1459db068.Deallocate();
-        DAT_1459db068.size = 0;
-    }
-    BSTArrayBase_dtor(&DAT_1459db068);
-    BSTArrayHeapAllocator_dtor(&DAT_1459db068);
-}
-}   // namespace f4m_142b6ef40
-
-// @f4 0x142b6ef90
-// `dynamic atexit destructor for 'HelloTopicSubtypeKeyword_DO''
-namespace f4m_142b6efa0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char HelloTopicSubtypeKeyword_DO_f;
-void BGSDefaultObject_dtor(void *object);
-
-void destroy_HelloTopicSubtypeKeyword_DO() { BGSDefaultObject_dtor(&HelloTopicSubtypeKeyword_DO_f); }
-}   // namespace f4m_142b6efa0
-
-// @f4 0x142b6efa0
-// `dynamic atexit destructor for 'IdleSubtypeKeyword_DO''
-namespace f4m_142b6efb0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char IdleSubtypeKeyword_DO_f;
-void BGSDefaultObject_dtor(void *object);
-
-void destroy_IdleSubtypeKeyword_DO() { BGSDefaultObject_dtor(&IdleSubtypeKeyword_DO_f); }
-}   // namespace f4m_142b6efb0
 
 // @f4 0x142b6efb0
 // `anonymous namespace'::`dynamic atexit destructor for 'LocalStateData''

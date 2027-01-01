@@ -4,68 +4,6 @@
 #include "NiObject.h"
 #include <new>
 
-// @f4 0x141cf9ca0
-// BSMasterParticleSystem::CreateClone   bsmasterparticlesystem.cpp:434
-namespace f4m_141cf9cb0 {
-// src: PC_PDB_2019 0x141cf9cb0
-extern __declspec(thread) int etMemContextS;
-struct MemoryCategory{int old;MemoryCategory():old(etMemContextS){etMemContextS=0x3b;}~MemoryCategory(){etMemContextS=old;}};
-extern int DAT_1438cce00;struct Heap{void MemoryManager_UpdateInitState(int*);void*MemoryManager_Allocate(size_t,unsigned,bool);};extern Heap DAT_1438cc980;
-inline void*operator new(size_t n){if(DAT_1438cce00!=2)DAT_1438cc980.MemoryManager_UpdateInitState(&DAT_1438cce00);return DAT_1438cc980.MemoryManager_Allocate(n,16,true);}
-class NiCloningProcess;
-class NiObject{public:virtual void slot0();unsigned references;unsigned unk0c;void NiNode_CopyMembers(NiObject*,NiCloningProcess&);};
-class BSMasterParticleSystem:public NiObject{public:
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    void* unk60;
-    void* unk68;
-    void* unk70;
-    void* unk78;
-    void* unk80;
-    void* unk88;
-    void* unk90;
-    void* unk98;
-    void* unka0;
-    void* unka8;
-    void* unkb0;
-    void* unkb8;
-    void* unkc0;
-    void* unkc8;
-    void* unkd0;
-    void* unkd8;
-    void* unke0;
-    void* unke8;
-    void* unkf0;
-    void* unkf8;
-    void* unk100;
-    void* unk108;
-    void* unk110;
-    void* unk118;
-    void* unk120;
-    void* unk128;
-    void* unk130;
-    void* unk138;
-    void* unk140;
-    void* unk148;
-    void* unk150;
-    void* unk158;
-    void* unk160;
-    void* unk168;
-    void* unk170;
-    unsigned short usActiveEmitterObjCount,usMaxEmitterObj,usMaxParticlesPerFrame;bool bDestroyWhenNotInUse;
-    BSMasterParticleSystem();virtual NiObject*CreateClone(NiCloningProcess&);
-};
-NiObject*BSMasterParticleSystem::CreateClone(NiCloningProcess&kCloning){MemoryCategory category;BSMasterParticleSystem*result=new BSMasterParticleSystem;NiNode_CopyMembers(result,kCloning);result->usMaxEmitterObj=usMaxEmitterObj;return result;}
-}   // namespace f4m_141cf9cb0
-
 // @f4 0x141cf9fd0
 // BSMasterParticleSystem::CreateObject   bsmasterparticlesystem.cpp:451
 namespace f4m_141cf9fe0 {

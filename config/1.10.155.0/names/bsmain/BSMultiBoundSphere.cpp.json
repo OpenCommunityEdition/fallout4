@@ -3,9 +3,7 @@
 "?BSMultiBoundAABB_GetVertices@AABB@f4m_141cc7600@@QEAAXPEAUBoundPoint@2@@Z": "?GetVertices@BSMultiBoundAABB@@QEBAXPEAVNiPoint3@@@Z",
 "?BSMultiBoundOBB_GetVertices@OBB@f4m_141cc7600@@QEAAXPEAUBoundPoint@2@@Z": "?GetVertices@BSMultiBoundOBB@@QEBAXPEAVNiPoint3@@@Z",
 "?BSMultiBoundShape_IsEqual@f4m_141cc7430@@YA_NPEAVBSMultiBoundSphere@1@0@Z": "?IsEqual@BSMultiBoundShape@@UEAA_NPEAVNiObject@@@Z",
-"?BSMultiBoundSphere_CheckBound@Bound_141cc7580@f4m_141cc7580@@QEBAIAEBUSphere_141cc7580@2@@Z": "?CheckBound@BSMultiBoundSphere@@UEBA?AW4BSMBIntersectResult@BSMultiBoundShape@@AEBVNiBound@@@Z",
 "?BSMultiBoundSphere_CheckBound_2@Sphere@f4m_141cc7600@@QEAAHPEAUBound@2@@Z": "?CheckBound@BSMultiBoundSphere@@UEBA?AW4BSMBIntersectResult@BSMultiBoundShape@@AEBVBSMultiBound@@@Z",
-"?BSMultiBoundSphere_GetPointWithin@f4m_141cc7910@@YA_NPEAUSphere@1@PEAUPoint@1@@Z": "?GetPointWithin@BSMultiBoundSphere@@UEBA_NAEBVNiPoint3@@@Z",
 "?CompletelyWithinFrustum@f4m_141cc7840@@YA_NPEAVBSMultiBoundSphere@1@AEBUNiFrustumPlanes@1@@Z": "?CompletelyWithinFrustum@BSMultiBoundSphere@@UEBA_NAEBVNiFrustumPlanes@@@Z",
 "?IsEqual@f4m_141cc7430@@YA_NPEAVBSMultiBoundSphere@1@0@Z": "?IsEqual@BSMultiBoundSphere@@UEAA_NPEAVNiObject@@@Z",
 "?WithinFrustum@f4m_141cc77a0@@YA_NPEAVBSMultiBoundSphere@1@AEBUNiFrustumPlanes@1@@Z": "?WithinFrustum@BSMultiBoundSphere@@UEBA_NAEBVNiFrustumPlanes@@@Z"

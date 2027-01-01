@@ -1,11 +1,28 @@
 #include <float.h>
+#include "gamebryo/corelibs/nimain/bsgeometry.h"
+#include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/niflags.h"
+#include "gamebryo/corelibs/nimain/ninode.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/niobjectnet.h"
+#include "gamebryo/corelibs/nimain/niproperty.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
+#include "gamebryo/corelibs/nimain/nitarray.h"
+#include "gamebryo/corelibs/nimain/nitcollection.h"
 #include "gamebryo/corelibs/nimain/nitimecontroller.h"
+#include "gamebryo/corelibs/nisystem/nibinarystream.h"
+#ifdef BETAVERSION
+#include <ctype.h>
+#include <math.h>
+#include <stdlib.h>
+#include <string.h>
+#include <time.h>
+
+void *_NiMalloc(unsigned __int64);
+int BSsprintf(char *, unsigned __int64, const char *, ...);
+#endif
 
 NiTimeController::~NiTimeController() {}
 
@@ -28,6 +45,50 @@ void NiTimeController::Stop() {
     m_fLastTime = -FLT_MAX;
     if ((m_uFlags.QFlags() & 1) != 0)
         m_fStartTime = -FLT_MAX;
+}
+
+void NiTimeController::StartAnimations(NiObjectNET *pkObj) {
+    NiTimeController *pkControl = pkObj->GetControllers();
+    while (pkControl) {
+        pkControl->Start(-FLT_MAX);
+        pkControl = pkControl->m_spNext;
+    }
+    BSGeometry *pgeom = pkObj->IsGeometry();
+    if (pgeom) {
+        if (pgeom->QProperty(1) && pgeom->QProperty(1)->GetControllers())
+            StartAnimations(pgeom->QProperty(1));
+        if (pgeom->QProperty(0) && pgeom->QProperty(0)->GetControllers())
+            StartAnimations(pgeom->QProperty(0));
+    }
+    if (pkObj->IsNode()) {
+        for (unsigned int i = 0; i < static_cast<NiNode *>(pkObj)->GetArrayCount(); ++i) {
+            NiAVObject *pkChild = static_cast<NiNode *>(pkObj)->GetAt(i);
+            if (pkChild)
+                StartAnimations(pkChild);
+        }
+    }
+}
+
+void NiTimeController::StartAnimations(NiObjectNET *pkObj, float fTime) {
+    NiTimeController *pkControl = pkObj->GetControllers();
+    while (pkControl) {
+        pkControl->Start(fTime);
+        pkControl = pkControl->m_spNext;
+    }
+    BSGeometry *pgeom = pkObj->IsGeometry();
+    if (pgeom) {
+        if (pgeom->QProperty(1) && pgeom->QProperty(1)->GetControllers())
+            StartAnimations(pgeom->QProperty(1), fTime);
+        if (pgeom->QProperty(0) && pgeom->QProperty(0)->GetControllers())
+            StartAnimations(pgeom->QProperty(0), fTime);
+    }
+    if (pkObj->IsNode()) {
+        for (unsigned int i = 0; i < static_cast<NiNode *>(pkObj)->GetArrayCount(); ++i) {
+            NiAVObject *pkChild = static_cast<NiNode *>(pkObj)->GetAt(i);
+            if (pkChild)
+                StartAnimations(pkChild, fTime);
+        }
+    }
 }
 
 void NiTimeController::SetTarget(NiObjectNET *pkTarget) {
@@ -72,6 +133,28 @@ bool NiTimeController::RegisterStreamables(NiStream &kStream) {
     return true;
 }
 
+void NiTimeController::SaveBinary(NiStream &kStream) {
+    NiObject::SaveBinary(kStream);
+    NiTimeController *pkController = m_spNext;
+    while (pkController) {
+        if (pkController->IsStreamable())
+            break;
+        pkController = pkController->m_spNext;
+    }
+    kStream.SaveLinkID(pkController);
+    NiBinaryStream *m_pkOstr = &kStream.Ostr();
+    NiStreamSaveBinary(kStream, m_uFlags);
+    m_pkOstr = &kStream.Ostr();
+    NiStreamSaveBinary(kStream, m_fFrequency);
+    m_pkOstr = &kStream.Ostr();
+    NiStreamSaveBinary(kStream, m_fPhase);
+    m_pkOstr = &kStream.Ostr();
+    NiStreamSaveBinary(kStream, m_fLoKeyTime);
+    m_pkOstr = &kStream.Ostr();
+    NiStreamSaveBinary(kStream, m_fHiKeyTime);
+    kStream.SaveLinkID(m_pkTarget);
+}
+
 bool NiTimeController::IsEqual(NiObject *pkObject) {
     if (!NiObject::IsEqual(pkObject) || m_uFlags.QFlags() != static_cast<NiTimeController *>(pkObject)->m_uFlags.QFlags()
         || m_fFrequency != static_cast<NiTimeController *>(pkObject)->m_fFrequency
@@ -85,3 +168,19 @@ bool NiTimeController::IsEqual(NiObject *pkObject) {
         return false;
     return true;
 }
+
+#ifdef BETAVERSION
+char *NiTimeController::GetViewerString(const char *pcPrefix, NiTimeController::AnimType eType) {
+    unsigned __int64 uiValue = strlen(pcPrefix) + 12;
+    void *p_NiMalloc = _NiMalloc(uiValue);
+    switch (eType) {
+    case APP_INIT:
+        BSsprintf(static_cast<char *>(p_NiMalloc), uiValue, "%s = APP_INIT", pcPrefix);
+        break;
+    case APP_TIME:
+        BSsprintf(static_cast<char *>(p_NiMalloc), uiValue, "%s = APP_TIME", pcPrefix);
+        break;
+    }
+    return static_cast<char *>(p_NiMalloc);
+}
+#endif

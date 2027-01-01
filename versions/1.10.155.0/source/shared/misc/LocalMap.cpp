@@ -20,6 +20,8 @@ SettingT<INISettingCollection> uiCompanionLocalMapMaxCells("uiCompanionLocalMapM
 
 namespace {
 
+const float fLocalCameraFarPlane = fMapLocalHeight_G.Float();
+
 ScopedCull::~ScopedCull() {
     spObject->SetAppCulled(bOriginalState);
     spObject = 0;

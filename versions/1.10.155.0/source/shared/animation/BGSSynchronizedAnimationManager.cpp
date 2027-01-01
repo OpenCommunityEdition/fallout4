@@ -9,6 +9,7 @@
 #include "bsmain/bspointerhandle.h"
 #include "bsmain/xinisetting.h"
 #include "bssystem/bsfixedstring.h"
+#include "bssystem/bstsmartpointer.h"
 #include "game/ai/actor.h"
 #include "gamebryo/corelibs/nimain/bsresourcenibinarystream.h"
 #include "gamebryo/corelibs/nimain/nitransform.h"
@@ -63,6 +64,8 @@ bool GetMatchingSyncEvent(const TESObjectREFR *apRef, const BSFixedString &arEve
     }
     return bsyncEvent;
 }
+
+BSTArray<BSTSmartPointer<BGSSynchronizedAnimationInstance, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator> DeferredSceneRemovalA;
 
 ChangeRegistrationForTransformDelta::ChangeRegistrationForTransformDelta(Actor &arActor, BGSSynchronizedAnimationInstance &arSyncScene,
                                                                          bool abRegisterScene) : rSyncScene(arSyncScene), rActor(arActor),

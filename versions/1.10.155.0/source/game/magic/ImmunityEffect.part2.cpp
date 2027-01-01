@@ -161,18 +161,3 @@ void* CreateEffect_140c5fcd0(void* a, void* b, void* c) {
     return 0;
 }
 }   // namespace f4m_140c5fcd0
-
-// @f4 0x142a96270
-// `anonymous namespace'::`dynamic initializer for 'immunityRegistrar''   immunityeffect.cpp:59
-namespace f4m_142a96280 {
-extern unsigned char DAT_145a6a3c0[];
-
-void ActiveEffect_CheckTargetActorsOnly();
-void ImmunityEffect_Instantiate();
-void ActiveEffectFactory_AutoAERegistrar_ctor(void*, uint32_t, void (*)(), int, void (*)());
-
-void init_immunityRegistrar()
-{
-    ActiveEffectFactory_AutoAERegistrar_ctor(DAT_145a6a3c0, 46, ImmunityEffect_Instantiate, 0, ActiveEffect_CheckTargetActorsOnly);
-}
-}   // namespace f4m_142a96280

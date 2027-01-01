@@ -23,24 +23,11 @@
 "?png_sig_cmp_f@f4m_1424210b0@@YAHPEAXHH@Z": "png_sig_cmp",
 "?strcpy_s@f4m_1424210b0@@YAPEAXPEAXH0@Z": "strcpy_s"
 },
-"4": {
-"??0ImageScanlineBufferImpl@Render@Scaleform@f4m_142421810@@QEAA@W4ImageFormat@123@I0PEAE_K@Z": "??0ImageScanlineBufferImpl@Render@Scaleform@@QEAA@W4ImageFormat@12@I0PEAE_K@Z",
-"??1ImageScanlineBufferImpl@Render@Scaleform@f4m_142421810@@QEAA@XZ": "??1ImageScanlineBufferImpl@Render@Scaleform@@QEAA@XZ",
-"?ConvertReadBuffer@ImageScanlineBufferImpl@Render@Scaleform@f4m_142421810@@QEAAXPEAEPEAVPalette@234@P6AX0PEBE_K1PEAX@Z4@Z": "?ConvertReadBuffer@ImageScanlineBufferImpl@Render@Scaleform@@QEAAXPEAEPEAVPalette@23@P6AX0PEBE_K1PEAX@Z4@Z",
-"?Decode@LibPNGInput@PNG@Render@Scaleform@f4m_142421810@@UEAA_NW4ImageFormat@345@PEAVImageData@345@P6AXPEAEPEBE_KPEAVPalette@345@PEAX@Z6@Z": "?Decode@LibPNGInput@PNG@Render@Scaleform@@UEAA_NW4ImageFormat@34@PEAVImageData@34@P6AXPEAEPEBE_KPEAVPalette@34@PEAX@Z6@Z",
-"?GetPixelInScanline@ImageData@Render@Scaleform@f4m_142421810@@QEBA?AVColor@234@PEBEI@Z": "?GetPixelInScanline@ImageData@Render@Scaleform@@QEBA?AVColor@23@PEBEI@Z",
-"?Scaleform_Memory_pGlobalHeap@Memory@Scaleform@f4m_142421810@@2PEAVMemoryHeap@23@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",
-"?SetPixelInScanline@ImageData@Render@Scaleform@f4m_142421810@@QEAAXPEAEIK@Z": "?SetPixelInScanline@ImageData@Render@Scaleform@@QEAAXPEAEIK@Z",
-"?StartImage@LibPNGInput@PNG@Render@Scaleform@f4m_142421810@@QEAA_NXZ": "?StartImage@LibPNGInput@PNG@Render@Scaleform@@QEAA_NXZ"
-},
 "5": {
 "?Write@FileWriter@PNG@Render@Scaleform@f4m_142422410@@UEBA_NPEAVFile@45@AEBVImageData@345@PEBUImageWriteArgs@345@@Z": "?Write@FileWriter@PNG@Render@Scaleform@@UEBA_NPEAVFile@4@AEBVImageData@34@PEBUImageWriteArgs@34@@Z",
 "Render_PNG_png_error_handler": "Scaleform::Render::PNG::png_error_handler",
 "Render_PNG_png_write_data": "Scaleform::Render::PNG::png_write_data",
 "Scaleform_Memory_pGlobalHeap": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA"
-},
-"6": {
-"?Scaleform_Memory_pGlobalHeap@@3PEAVMemoryHeap@Scaleform@@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA"
 },
 "7": {
 "?DAT_142f1a740@f4m_142c01bb0@@3DA": "??_7ImageFileHandler@Render@Scaleform@@6B@",

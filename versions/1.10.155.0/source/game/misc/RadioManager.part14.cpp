@@ -5426,18 +5426,6 @@ void init_PlayerFreqsMap()
 }
 }   // namespace f4m_142a9bb40
 
-// @f4 0x142a9bb40
-// `anonymous namespace'::`dynamic initializer for 'RadioStateLock''   radiomanager.cpp:353
-namespace f4m_142a9bb50 {
-extern unsigned char DAT_145a6d678[];
-void BSReadWriteLock_ctor(void*);
-
-void init_RadioStateLock()
-{
-    BSReadWriteLock_ctor(DAT_145a6d678);
-}
-}   // namespace f4m_142a9bb50
-
 // @f4 0x142a9bb50
 // `anonymous namespace'::`dynamic initializer for 'RangeInfoCache''   radiomanager.cpp:349
 namespace f4m_142a9bb60 {

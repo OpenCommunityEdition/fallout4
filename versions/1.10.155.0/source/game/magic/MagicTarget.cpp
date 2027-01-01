@@ -1,6 +1,9 @@
+#include <intrin.h>
 #include "bscore/bscoretypes.h"
 #include "bscore/bstarray.h"
+#include "bscore/win32/bsstring_win32.h"
 #include "bsmain/bspointerhandle.h"
+#include "bsmain/setting.h"
 #include "bssystem/bstsmartpointer.h"
 #include "game/ai/actor.h"
 #include "game/magic/activeeffect.h"
@@ -11,6 +14,8 @@
 #include "shared/extradata/extradatalist.h"
 #include "shared/formcomponents/tesenchantableform.h"
 #include "shared/formcomponents/tesform.h"
+#include "shared/formcomponents/tesfullname.h"
+#include "shared/formulas/magicformulas.h"
 #include "shared/magic/alchemyitem.h"
 #include "shared/magic/effectarchetype.h"
 #include "shared/magic/effectitem.h"
@@ -22,10 +27,13 @@
 #include "shared/magic/magicitemtraversalfunctor.h"
 #include "shared/magic/magicsystemdefs.h"
 #include "shared/magic/spellitem.h"
+#include "shared/misc/xgamesetting.h"
 #include "shared/tesforms/character/bgskeyword.h"
 #include "shared/tesforms/objects/tesobject.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
 
+extern SettingT<GameSettingCollection> sMagicEffectResisted;
+namespace SendHUDMessage { void ShowHUDMessage(const char *apcMessageA, const char *apcSoundA, bool abThrottle, bool abWarning); }
 extern ActiveEffect *(*InstantiateFunctionsA[50])(Actor *, MagicItem *, EffectItem *);
 extern bool (*CheckCastFunctionsA[50])(MagicCaster *, MagicItem *, EffectItem *, unsigned int &);
 extern bool (*CheckTargetFunctionsA[50])(ActiveEffectFactory::CheckTargetArgs &);
@@ -56,6 +64,24 @@ bool CheckCast(MagicCaster *apCaster, MagicItem *apSpell, EffectItem *apEffectIt
         CheckCastFunctionsA[apEffectItem->QEffectSetting()->QEffectArchetype()](apCaster, apSpell, apEffectItem, auiReason));
 }
 
+void ReportAddTargetFailure(const CheckTargetArgs &arArgs) {
+    if (arArgs.pCaster && arArgs.pCaster->QIsPlayer()) {
+        char msg[1024];
+        msg[0] = '\0';
+        if (arArgs.eFailReason != CheckTargetArgs::CTFR_TARGET_LEVEL_TOO_HIGH || !arArgs.pTarget)
+            return;
+        TESObjectREFR *ptargetREFR = arArgs.pTarget->GetTargetStatsObject();
+        if (ptargetREFR && arArgs.pSpell && arArgs.pSpell->GetFullNameLength()) {
+            const char *format = sMagicEffectResisted.String();
+            const char *spell = arArgs.pSpell->GetFullName();
+            const char *name = ptargetREFR->GetBaseFullName();
+            BSsprintf(msg, 1024, format, name, spell);
+        }
+        if (msg[0])
+            SendHUDMessage::ShowHUDMessage(msg, 0, true, true);
+    }
+}
+
 }  // namespace ActiveEffectFactory
 
 KeywordDispelFunctor::KeywordDispelFunctor(ActiveEffect &arThisEffect) : spThisEffect(&arThisEffect), pCurrentKeyword(0) {}
@@ -68,13 +94,30 @@ BSContainer::ForEachResult KeywordDispelFunctor::operator()(const BSTSmartPointe
     return BSContainer::Continue;
 }
 
+Actor *MagicTarget::GetTargetAsActor() {
+    if (MagicTargetIsActor())
+        return static_cast<Actor *>(this);
+    return 0;
+}
+
 IsSpellTargetFunctor::IsSpellTargetFunctor(MagicItem *apSpell) : pCheckSpell(apSpell), bFound(false) {}
+
+BSContainer::ForEachResult IsSpellTargetFunctor::operator()(const BSTSmartPointer<ActiveEffect> &arspEffect) {
+    ActiveEffect *effect = arspEffect.GetPtr();
+    bFound = effect && effect->QSpell() == pCheckSpell && !effect->QEffectItem()->IsUsageMonitorEffect();
+    return static_cast<BSContainer::ForEachResult>(!bFound);
+}
 
 bool IsSpellTargetFunctor::QFound() const {
     return bFound;
 }
 
 IsSpellTypeTargetFunctor::IsSpellTypeTargetFunctor(MagicSystem::SpellType aeSpellType) : eSpellType(aeSpellType), bFound(false) {}
+
+BSContainer::ForEachResult IsSpellTypeTargetFunctor::operator()(const BSTSmartPointer<ActiveEffect> &arspEffect) {
+    bFound = arspEffect.GetPtr() && arspEffect->QSpell() && arspEffect->QSpell()->GetSpellType() == eSpellType && !arspEffect->IsDone();
+    return static_cast<BSContainer::ForEachResult>(!bFound);
+}
 
 bool IsSpellTypeTargetFunctor::QFound() const {
     return bFound;
@@ -121,6 +164,19 @@ namespace {
 
 HasSameUsageEffect::HasSameUsageEffect(const EffectItem *apUsage) : pUsage(apUsage) {}
 
+float CalcEffectiveMagnitude(EffectItem *apEffectItem) {
+    EffectSetting *state = apEffectItem->QEffectSetting();
+    float rangeMax = state->GetTaperCurve();
+    EffectSetting *pEffectSetting = apEffectItem->QEffectSetting();
+    float pitch = pEffectSetting->GetTaperWeight();
+    EffectSetting *otherState = apEffectItem->QEffectSetting();
+    float rangeMin = otherState->GetTaperDuration();
+    EffectSetting *newState = apEffectItem->QEffectSetting();
+    float offset = newState->GetTaperDuration();
+    MagicFormulas::CalcActiveEffectMagnitude(0.0f, apEffectItem->GetFullDuration(), rangeMin, pitch, rangeMax);
+    return 0.0f;
+}
+
 ResetElapsedTimeMatchingEffects::ResetElapsedTimeMatchingEffects(const MagicTarget::AddTargetData &arData, float afResistance) :
                                                                  rData(arData), fResistance(afResistance), bResetOne(false) {}
 
@@ -150,6 +206,17 @@ BSContainer::ForEachResult DoneEffectGatherFunctor::operator()(const BSTSmartPoi
 
 }  // namespace StartSpellHelpers
 
+void MagicTarget::DispelQueuedSpells() {
+    while (pPostUpdateDispelList) {
+        SpellDispelData *pcurr = pPostUpdateDispelList;
+        pPostUpdateDispelList = pPostUpdateDispelList->pNext;
+        if (pcurr) {
+            Dispel(pcurr->pSpell, pcurr->hCaster, pcurr->spActiveEffect.GetPtr());
+            delete pcurr;
+        }
+    }
+}
+
 MagicTarget::DispelFromBoundObject::DispelFromBoundObject(const MagicItem *apSpell,
                                                           BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ahCaster,
                                                           const TESBoundObject *apSource, const EffectItem *apSourceEffect,
@@ -157,7 +224,49 @@ MagicTarget::DispelFromBoundObject::DispelFromBoundObject(const MagicItem *apSpe
                                                           hCaster(ahCaster), pObject(apSource), pEffectItem(apSourceEffect),
                                                           pTarget(apTarget), eOnlyThisSource(aeSource) {}
 
+BSContainer::ForEachResult MagicTarget::DispelFromBoundObject::operator()(const BSTSmartPointer<ActiveEffect> &arspEffect) {
+    ActiveEffect *pActiveEffect = arspEffect.GetPtr();
+    if (pActiveEffect && !pActiveEffect->IsDone() && pActiveEffect->QSpell() == pSpell && (hCaster == BSUntypedPointerHandle<>::hNull
+        || pActiveEffect->QCaster() == hCaster) && (!pObject || pObject == pActiveEffect->QEnchantmentSource())) {
+        bool bResult;
+        if (pEffectItem && (bResult = const_cast<EffectItem *>(pEffectItem)->Compare(pActiveEffect->QEffectItem()), bResult))
+            return BSContainer::Continue;
+        if (eOnlyThisSource == MagicSystem::CASTING_SOURCE_COUNT || arspEffect->QCastingSource() == eOnlyThisSource) {
+            if (pTarget->QUpdating()) {
+                BSPointerHandle<Actor> home = hCaster;
+                pTarget->QueueSpellDispel(pSpell, home, arspEffect);
+                return BSContainer::Continue;
+            }
+            arspEffect->Dispel(true);
+        }
+    }
+    return BSContainer::Continue;
+}
+
 namespace {
+
+bool GetEffectsDispel(const MagicItem &arSpell) {
+    bool bdispel = !arSpell.IsPermanent();
+    if (bdispel) {
+        switch (arSpell.GetSpellType()) {
+        case MagicSystem::SPELL:
+        case MagicSystem::POWER:
+        case MagicSystem::LESSER_POWER:
+        case MagicSystem::POTION:
+        case MagicSystem::WORTCRAFT:
+        case MagicSystem::VOICE_POWER:
+        case MagicSystem::SCROLL:
+            bdispel = true;
+            break;
+        case MagicSystem::ENCHANTMENT:
+            bdispel = arSpell.GetCastingType() != 0;
+            break;
+        default:
+            break;
+        }
+    }
+    return bdispel;
+}
 
 DispelEffectFunctor::DispelEffectFunctor(bool abDispelImmediately) : bDispelImmediately(abDispelImmediately) {}
 
@@ -216,7 +325,31 @@ bool MagicTarget::CheckAbsorb(Actor *apActor, MagicItem *apMagicItem, const Effe
 
 FindActiveEffectByIDFunctor::FindActiveEffectByIDFunctor(unsigned short ausID) : usID(ausID) {}
 
+BSContainer::ForEachResult FindActiveEffectByIDFunctor::operator()(const BSTSmartPointer<ActiveEffect> &arspEffect) {
+    ActiveEffect *pActiveEffect = arspEffect.GetPtr();
+    if (pActiveEffect) {
+        if (pActiveEffect->QUniqueID() == usID) {
+            spFoundEffect = pActiveEffect;
+            return BSContainer::Stop;
+        }
+        return BSContainer::Continue;
+    }
+    return BSContainer::Continue;
+}
+
 void MagicTarget::InvalidateCommandedActorEffect(ActiveEffect *apActiveEffect) {}
+
+void MagicTarget::HandleRemoveActiveEffect(const BSTSmartPointer<ActiveEffect> &arspEffect) {
+    ActiveEffect *pEffect = arspEffect.GetPtr();
+    if (pEffect) {
+        ActiveEffectList *plist = GetActiveEffectList();
+        if (plist) {
+            EffectRemoved(pEffect);
+            pEffect->OnRemove();
+            plist->Remove(*pEffect);
+        }
+    }
+}
 
 void ActiveEffectList::Save(BGSSaveFormBuffer *apSaveGameBuffer) const {
     unsigned int uiValue = this ? DataA.QSize() : 0;

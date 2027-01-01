@@ -5759,56 +5759,6 @@ void init_MaxKeyValue_5()
 }
 }   // namespace f4m_142a64d80
 
-// @f4 0x142a64d80
-// `anonymous namespace'::`dynamic initializer for 'AddObstaclesLock''   navmeshobstaclemanager.cpp:270
-namespace f4m_142a64d90 {
-extern uint32_t DAT_145a06044;
-
-void init_AddObstaclesLock()
-{
-    DAT_145a06044 = 0;
-}
-}   // namespace f4m_142a64d90
-
-// @f4 0x142a64de0
-// `anonymous namespace'::`dynamic initializer for 'LostCollisionSetLock''   navmeshobstaclemanager.cpp:176
-namespace f4m_142a64df0 {
-extern unsigned char DAT_145a06018[];
-extern unsigned char destroy_LostCollisionSetLock[];
-extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(void*);
-
-void atexit_f(void (*)());
-
-void init_LostCollisionSetLock()
-{
-    InitializeCriticalSection(&DAT_145a06018);
-    atexit_f((void (*)())&destroy_LostCollisionSetLock);
-}
-}   // namespace f4m_142a64df0
-
-// @f4 0x142a64e10
-// `anonymous namespace'::`dynamic initializer for 'RemoveObstaclesLock''   navmeshobstaclemanager.cpp:271
-namespace f4m_142a64e20 {
-extern uint32_t DAT_145a0604c;
-
-void init_RemoveObstaclesLock()
-{
-    DAT_145a0604c = 0;
-}
-}   // namespace f4m_142a64e20
-
-// @f4 0x142a64e20
-// `anonymous namespace'::`dynamic initializer for 'UpdateLock''   navmeshobstaclemanager.cpp:175
-namespace f4m_142a64e30 {
-void BSReadWriteLock_ctor(void* object);
-extern char DAT_145a06010;
-
-void init_UpdateLock()
-{
-    BSReadWriteLock_ctor(&DAT_145a06010);
-}
-}   // namespace f4m_142a64e30
-
 // @f4 0x142bbdcf0
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSRes
 namespace f4m_142bbdd00 {
@@ -5828,16 +5778,3 @@ void destroy_MaxKeyValue_5()
 {
 }
 }   // namespace f4m_142bbdd10
-
-// @f4 0x142bbdd10
-// `anonymous namespace'::`dynamic atexit destructor for 'LostCollisionSetLock''
-namespace f4m_142bbdd20 {
-struct _RTL_CRITICAL_SECTION;
-extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(_RTL_CRITICAL_SECTION*);
-extern _RTL_CRITICAL_SECTION DAT_145a06018;
-
-void destroy_LostCollisionSetLock_2()
-{
-    DeleteCriticalSection(&DAT_145a06018);
-}
-}   // namespace f4m_142bbdd20

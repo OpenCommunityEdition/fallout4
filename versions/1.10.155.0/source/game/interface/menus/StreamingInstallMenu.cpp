@@ -17,6 +17,7 @@ SettingT<INISettingCollection> sStreamInstallVideoPlayList("sStreamInstallVideoP
 
 SettingT<INISettingCollection> uPlayVideoDelay("uInstallMenuPlayVideoDelay:General", 30u);
 SettingT<INISettingCollection> bLoadVideoAsync("bInstallMenuLoadVideoAsync:General", false);
+const BSFixedString StreamingInstallMenu::MsgThreadHasFinishedPreLoadingVideo("MsgFinishedPreLoadingVideo");
 
 void StreamingInstallMenu::CloseMenuBink() {
     if (pMoviePlayer)

@@ -1,3 +1,4 @@
+#include <windows.h>
 #include "bsanimation/bsanimationgraphmanager.h"
 #include "bsanimation/bssubgraphdatatypes.h"
 #include "bsaudio/bssoundhandle.h"
@@ -131,6 +132,8 @@ bool BSExtraData::Compare(const BSExtraData *apCompare) const {
 bool BSExtraData::CompareImpl(const BSExtraData &arCompare) const {
     return false;
 }
+
+BSSpinLock BaseExtraList::ExtraCritSection;
 
 BaseExtraList::BaseExtraList() : pHead(0), ppTail(&pHead), pFlags(0) {}
 
@@ -2405,6 +2408,21 @@ TESActorBase *ExtraDataList::GetLevCreaTemplate(unsigned int auiTemplateUseFlag)
     return 0;
 }
 
+void ExtraDataList::SetLeveledCreature(TESActorBase *apOriginalBase, TESActorBase **appTemplateA) {
+    AutoMemContext memContext(MC_GAME_EXTRADATA, true, __FILE__, __LINE__);
+    if (apOriginalBase && appTemplateA) {
+        ExtraLeveledCreature *pExtraData = static_cast<ExtraLeveledCreature *>(GetExtraData(EXTRA_LEVELEDCREATURE));
+        if (!pExtraData) {
+            pExtraData = new ExtraLeveledCreature;
+            AddExtra(pExtraData);
+        }
+        pExtraData->pOriginalBase = apOriginalBase;
+        memcpy_s(pExtraData->pTemplateA, 104, appTemplateA, 104);
+    } else {
+        RemoveExtra(EXTRA_LEVELEDCREATURE);
+    }
+}
+
 unsigned int ExtraDataList::GetDetachTime() {
     BSExtraData *pExtraData = GetExtraData(10);
     if (pExtraData)
@@ -3495,6 +3513,8 @@ void ExtraDataList::RemoveAddGrassTask() {
         }
     }
 }
+
+BSSpinLock ExtraInteraction::Lock;
 
 void ExtraDataList::SetInteraction(const BSTSmartPointer<RefrInteraction> &arspInteraction) {
     AutoMemContext tempMemContext(MC_GAME_EXTRADATA, false, __FILE__, __LINE__);

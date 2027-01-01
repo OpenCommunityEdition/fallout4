@@ -59,21 +59,6 @@ hclObjectSpaceMeshMeshDeformPNTOperator::hclObjectSpaceMeshMeshDeformPNTOperator
 }
 }   // namespace f4m_141dfe120
 
-// @f4 0x142b0cf90
-// `dynamic initializer for 'hclObjectSpaceMeshMeshDeformPNTOperatorClass''   hclobjectspacemeshmeshdeformpntoperatorreflection.cpp:62
-namespace f4m_142b0cfa0 {
-extern const char hclObjectSpaceMeshMeshDeformPNTOperatorClass_Members[];
-extern unsigned char hclObjectSpaceMeshMeshDeformOperatorClass[];
-extern unsigned char hclObjectSpaceMeshMeshDeformPNTOperatorClass_f[];
-
-void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, const char*, uint32_t, int64_t, int64_t, int, uint32_t);
-
-void init_hclObjectSpaceMeshMeshDeformPNTOperatorClass()
-{
-    hkClass_ctor(hclObjectSpaceMeshMeshDeformPNTOperatorClass_f, "hclObjectSpaceMeshMeshDeformPNTOperator", hclObjectSpaceMeshMeshDeformOperatorClass, 200, 0, 0, 0, 0, hclObjectSpaceMeshMeshDeformPNTOperatorClass_Members, 2, 0, 0, 0, 1);
-}
-}   // namespace f4m_142b0cfa0
-
 // @f4 0x142b0d000
 // `dynamic initializer for 'hclObjectSpaceMeshMeshDeformPNTOperatorTypeInfo''   hclobjectspacemeshmeshdeformpntoperatorreflection.cpp:104
 namespace f4m_142b0d010 {

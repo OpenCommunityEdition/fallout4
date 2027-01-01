@@ -5,6 +5,7 @@
 #include "bsanimation/bshkbanimationgraph.h"
 #include "bscore/bstevent.h"
 #include "bsmain/bspointerhandle.h"
+#include "bssystem/bsfixedstring.h"
 #include "bssystem/bstsmartpointer.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
 #include "shared/animation/ianimationgraphmanagerholder.h"
@@ -33,6 +34,12 @@ bool WeaponAnimationGraphManagerHolder::TargetWeaponManager(NiAVObject &ar3DToAn
 void WeaponAnimationGraphManagerHolder::UpdateWeaponManager(const BSAnimationUpdateData &arUpdateData) {
     UpdateAnimationGraphManager(arUpdateData);
 }
+
+namespace {
+
+BSFixedString UncullBoneTagC("UncullBone");
+
+}  // namespace
 
 bool WeaponAnimationGraphManagerHolder::SetAnimationGraphManagerImpl(const BSTSmartPointer<BSAnimationGraphManager,
                                                                      BSTSmartPointerIntrusiveRefCount> &arspAnimGraphMgr) {

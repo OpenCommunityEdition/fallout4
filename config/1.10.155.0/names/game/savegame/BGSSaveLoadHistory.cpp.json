@@ -1,24 +1,12 @@
 {
-"2": {
-"??0BGSSaveGameBuffer@f4m_140ce9d60@@QEAA@XZ": "??0BGSSaveGameBuffer@@QEAA@XZ",
-"??1BGSSaveGameBuffer@f4m_140ce9d60@@UEAA@XZ": "??1BGSSaveGameBuffer@@UEAA@XZ",
-"?ExpandBuffer@BGSSaveGameBuffer@f4m_140ce9d60@@IEAAXI@Z": "?ExpandBuffer@BGSSaveGameBuffer@@IEAAXI@Z",
-"?Save@BGSSaveGameBuffer@f4m_140ce9d60@@QEAAXPEAVBGSSaveLoadFile@2@@Z": "?Save@BGSSaveGameBuffer@@QEAAXPEAVBGSSaveLoadFile@@@Z",
-"?Save@BGSSaveLoadHistory@f4m_140ce9d60@@QEAAXPEAVBGSSaveLoadFile@2@@Z": "?Save@BGSSaveLoadHistory@@QEAAXPEAVBGSSaveLoadFile@@@Z",
-"?SaveString@BGSSaveGameBuffer@f4m_140ce9d60@@QEAAXPEBDI@Z": "?SaveString@BGSSaveGameBuffer@@QEAAXPEBDI@Z",
-"?etMemContextS@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
-},
 "3": {
-"?AddNoteVarArgs@BGSSaveLoadHistory@f4m_140ce9c70@@QEAAXPEBDPEAD@Z": "?AddNoteVarArgs@BGSSaveLoadHistory@@QEAAXPEBDPEAD@Z",
 "?AddUninitialized@BSTArrayBase@@QEAAIAEAUIAllocatorFunctor@1@II@Z": "?AddUninitialized@BSTArrayBase@@QEAAIAEBUIAllocatorFunctor@1@II@Z",
-"?Allocate@MemoryManager@f4m_140ce9c70@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
 "?BGSLoadGameBuffer_ctor@f4m_140ce9e10@@YAEPEAE@Z": "??0BGSLoadGameBuffer@@QEAA@XZ",
 "?BGSLoadGameBuffer_dtor@f4m_140ce9e10@@YAXPEAE@Z": "??1BGSLoadGameBuffer@@UEAA@XZ",
 "?BGSSaveLoadHistory_AddHistory@f4m_140cea030@@YAX_KPEA_J@Z": "?AddHistory@BGSSaveLoadHistory@@QEAAXPEAV1@@Z",
 "?BGSSaveLoadHistory_AddNote@f4m_140ce9c40@@YAXPEAXPEBDZZ": "?AddNote@BGSSaveLoadHistory@@QEAAXPEBDZZ",
 "?BGSSaveLoadHistory_AddNote@f4m_140cea030@@YAX_K0@Z": "?AddNote@BGSSaveLoadHistory@@QEAAXPEBDZZ",
 "?BGSSaveLoadHistory_AddNoteVarArgs@f4m_140ce9c40@@YAXPEAXPEBDPEAD@Z": "?AddNoteVarArgs@BGSSaveLoadHistory@@QEAAXPEBDPEAD@Z",
-"?BGSSaveLoadHistory_Clear@f4m_140ce9c30@@YAXXZ": "?Clear@BGSSaveLoadHistory@@QEAAX_N@Z",
 "?BGSSaveLoadHistory_Swap@f4m_140cea0a0@@YAXPEAUNoteArray@1@0@Z": "?Swap@BGSSaveLoadHistory@@QEAAXAEAV1@@Z",
 "?BGSSaveLoadHistory_ctor@f4m_140ce9b70@@YAPEADPEAD@Z": "??0BGSSaveLoadHistory@@QEAA@XZ",
 "?BGSSaveLoadHistory_dtor@ElementArray@f4m_140ce9be0@@QEAAXXZ": "??1BGSSaveLoadHistory@@QEAA@XZ",
@@ -30,24 +18,14 @@
 "?BSTArrayHeapAllocator_ctor@f4m_140ce9b70@@YAXXZ": "??0BSTArrayHeapAllocator@@QEAA@XZ",
 "?BSTArrayHeapAllocator_dtor@f4m_140ce9be0@@YAXPEAVBSTArrayHeapAllocator@@@Z": "??1BSTArrayHeapAllocator@@IEAA@XZ",
 "?ClearArrayOfArrays_f@ElementArray@f4m_140ce9be0@@QEAAX_N@Z": "??$ClearArrayOfArrays@DVBSTArrayHeapAllocator@@@@YAXAEAV?$BSTArray@PEADVBSTArrayHeapAllocator@@@@_N@Z",
-"?ClearArrayOfArrays_f@f4m_140ce9c30@@YAXXZ": "??$ClearArrayOfArrays@DVBSTArrayHeapAllocator@@@@YAXAEAV?$BSTArray@PEADVBSTArrayHeapAllocator@@@@_N@Z",
 "?DAT_142c496c8@f4m_140ce9e10@@3EA": "??_7IAllocatorFunctor@BSTArrayBase@@6B@",
 "?DAT_142c4a948@f4m_140ce9b70@@3PADA": "??_7?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@6B@",
 "?DAT_142c4a948@f4m_140ce9e10@@3EA": "??_7?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@6B@",
 "?DAT_143789ab0@f4m_140ce9b70@@3EA": "?bUseSaveGameHistory@@3V?$SettingT@VINISettingCollection@@@@A+0x8",
-"?DAT_143789ab0@f4m_140ce9c70@@3_NA": "?bUseSaveGameHistory@@3V?$SettingT@VINISettingCollection@@@@A+0x8",
-"?DAT_1438cc980@f4m_140ce9c70@@3VMemoryManager@1@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cc980@f4m_140ce9f50@@3PADA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@f4m_140ce9c70@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?DAT_1438cce00@f4m_140ce9f50@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
 "?Deallocate@MemoryManager@@QEAAXPEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
-"?Deallocate@MemoryManager@f4m_140ce9f50@@QEAAXPEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
 "?Load@BGSLoadGameBuffer@f4m_140ce9e10@@QEAAXPEAVBGSSaveLoadFile@2@@Z": "?Load@BGSLoadGameBuffer@@QEAAXPEAVBGSSaveLoadFile@@@Z",
 "?Load@BGSSaveLoadHistory@f4m_140ce9e10@@QEAAXPEAVBGSSaveLoadFile@2@@Z": "?Load@BGSSaveLoadHistory@@QEAAXPEAVBGSSaveLoadFile@@@Z",
 "?LoadDataEndian@BGSLoadGameBuffer@f4m_140ce9e10@@QEAAXPEAXII@Z": "?LoadDataEndian@BGSLoadGameBuffer@@QEAAXPEAXII@Z",
-"?LoadStringA@BGSLoadGameBuffer@f4m_140ce9e10@@QEAAPEADPEAD@Z": "?LoadStringA@BGSLoadGameBuffer@@QEAAPEADPEAD@Z",
-"?Rewind@BGSSaveLoadHistory@f4m_140ce9f50@@QEAAXI@Z": "?Rewind@BGSSaveLoadHistory@@QEAAXI@Z",
-"?UpdateInitState@MemoryManager@f4m_140ce9c70@@KAXPEADPEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?UpdateInitState@MemoryManager@f4m_140ce9f50@@KAXPEADPEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z"
+"?LoadStringA@BGSLoadGameBuffer@f4m_140ce9e10@@QEAAPEADPEAD@Z": "?LoadStringA@BGSLoadGameBuffer@@QEAAPEADPEAD@Z"
 }
 }

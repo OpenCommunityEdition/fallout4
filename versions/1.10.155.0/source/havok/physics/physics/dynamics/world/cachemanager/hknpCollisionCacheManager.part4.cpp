@@ -235,56 +235,6 @@ hknpCollisionCacheManager::hknpCollisionCacheManager(hkThreadLocalBlockStreamAll
 }
 }   // namespace f4m_14176e4f0
 
-// @f4 0x14176ed60
-// hknpCollisionCacheManager::clear   hknpcollisioncachemanager.cpp:47
-namespace f4m_14176ed70 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x100];
-    unsigned char m100; // +0x100
-    uint8_t pad101[0xff];
-    unsigned char m200; // +0x200
-    uint8_t pad201[0xff];
-    unsigned char m300; // +0x300
-    uint8_t pad301[0xff];
-    unsigned char m400; // +0x400
-    uint8_t pad401[0xff];
-    unsigned char m500; // +0x500
-    uint8_t pad501[0xff];
-    unsigned char m600; // +0x600
-    uint8_t pad601[0xff];
-    unsigned char m700; // +0x700
-    uint8_t pad701[0xff];
-    unsigned char m800; // +0x800
-    uint8_t pad801[0xff];
-    unsigned char m900; // +0x900
-    uint8_t pad901[0xff];
-    unsigned char ma00; // +0xa00
-    uint8_t pada01[0xff];
-    unsigned char mb00; // +0xb00
-};
-
-void hkBlockStreamBase_Stream_clear(void*, void*);
-
-void hknpCollisionCacheManager_clear(Object* apArg1, void* apArg2)
-{
-    hkBlockStreamBase_Stream_clear(apArg1, apArg2);
-    hkBlockStreamBase_Stream_clear(&apArg1->m400, apArg2);
-    hkBlockStreamBase_Stream_clear(&apArg1->m200, apArg2);
-    hkBlockStreamBase_Stream_clear(&apArg1->m800, apArg2);
-    hkBlockStreamBase_Stream_clear(&apArg1->m600, apArg2);
-    hkBlockStreamBase_Stream_clear(&apArg1->ma00, apArg2);
-    hkBlockStreamBase_Stream_clear(&apArg1->m100, apArg2);
-    hkBlockStreamBase_Stream_clear(&apArg1->m500, apArg2);
-    hkBlockStreamBase_Stream_clear(&apArg1->m300, apArg2);
-    hkBlockStreamBase_Stream_clear(&apArg1->m900, apArg2);
-    hkBlockStreamBase_Stream_clear(&apArg1->m700, apArg2);
-    hkBlockStreamBase_Stream_clear(&apArg1->mb00, apArg2);
-}
-}   // namespace f4m_14176ed70
-
 // @f4 0x14176ee30
 // hknpCollisionCacheManager::dispatchBodyPairs   hknpcollisioncachemanager.cpp:65
 namespace f4m_14176ee40 {
@@ -375,42 +325,3 @@ void hknpCollisionCacheManager::sortNewCaches(const hknpSimulationThreadContext&
     }
 }
 }   // namespace f4m_14176eeb0
-
-// @f4 0x14176f0d0
-// hknpGrid<hkBlockStreamBase::Range>::~hknpGrid<hkBlockStreamBase::Range>
-namespace f4m_14176f0e0 {
-// src: PC_PDB_2019 0x140060630 (twin 0x14176f0e0)
-
-struct hkMemoryAllocator_14176f0e0 {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
-
-extern "C" void* hkContainerHeapAllocator_s_alloc;
-
-struct Elem_14176f0e0 {
-    uint64_t f[2];
-};
-
-template <typename T>
-struct hkArray_14176f0e0 {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void clearAndDeallocate() {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            reinterpret_cast<hkMemoryAllocator_14176f0e0*>(&hkContainerHeapAllocator_s_alloc)->bufFree(
-                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
-
-template struct hkArray_14176f0e0<Elem_14176f0e0>;
-}   // namespace f4m_14176f0e0

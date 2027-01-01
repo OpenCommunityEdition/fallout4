@@ -49,6 +49,9 @@ class __declspec(dllexport) NiSwitchNode;
 #include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
 #include "shared/misc/lipsynchanimdb.h"
 #include "shared/misc/vatseffectcontrol.h"
+#ifdef BETAVERSION
+#include "shared/facegen/bsfacegenmanager.h"
+#endif
 
 template void BSAnimationGraphManager::ForEachAnimationGraph<RagdollSystemUtils::AddRagdollToWorldFunctor>(RagdollSystemUtils::AddRagdollToWorldFunctor &);
 template void IAnimationGraphManagerHolder::ForEachAnimationGraph<RagdollSystemUtils::AddRagdollToWorldFunctor>(RagdollSystemUtils::AddRagdollToWorldFunctor &);

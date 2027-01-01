@@ -112,7 +112,6 @@
 "?BSReadWriteLock_ctor@f4m_142aaf8b0@@YAXPEAX@Z": "??0BSReadWriteLock@@QEAA@XZ",
 "?BSSpinLock_Lock@f4m_140f3da50@@YAXPEAUBSSpinLock@@PEBD@Z": "?Lock@BSSpinLock@@QEAAXPEBD@Z",
 "?BSSpinLock_Lock@f4m_140f3dae0@@YAXPEAUBSSpinLock@@I@Z": "?Lock@BSSpinLock@@QEAAXPEBD@Z",
-"?BSVirtualPathingNode_GetLocation@f4m_140f3eda0@@YAPEAXPEAX@Z": "?GetLocation@BSVirtualPathingNode@@QEBAAEBVBSPathingLocation@@XZ",
 "?BuildForwardRequest@MovementPlannerAgentWarp@f4m_140f3e300@@AEAA_NAEAV?$BSTSmartPointer@VBSPathingRequest@f4m_140f3e300@@UBSTSmartPointerIntrusiveRefCount@2@@2@AEBVBSPathingRequest@2@@Z": "?BuildForwardRequest@MovementPlannerAgentWarp@@AEAA_NAEAV?$BSTSmartPointer@VBSPathingRequest@@UBSTSmartPointerIntrusiveRefCount@@@@AEBVBSPathingRequest@@@Z",
 "?DAT_1438cc980@f4m_140f3ec60@@3VMemoryManager@@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
 "?DAT_1438cce00@f4m_140f3ec60@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",

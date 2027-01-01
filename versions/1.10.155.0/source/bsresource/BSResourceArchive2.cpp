@@ -1,4 +1,5 @@
 #include <intrin.h>
+#include <utility>
 #include "bscore/bsassert.h"
 #include "bscore/bstevent.h"
 #include "bscore/bstsmallindexscattertable.h"
@@ -23,6 +24,7 @@
 #undef BS_FILE
 #define BS_FILE "BSResourceArchive2.cpp"
 extern __declspec(thread) MEM_CONTEXT etMemContextS;
+extern "C" int inflateEnd(z_stream_s *apStream);
 
 namespace BSResource { namespace Archive2 {
 
@@ -78,9 +80,35 @@ const char *DataReader::StringLoader::QCurrentString() const {
     return CurrentString;
 }
 
+ErrorCode DataReader::StringLoader::Reset(const BSTSmartPointer<Stream> &arspStream) {
+    DataLoader::Reset();
+    NextStringIndex = 0;
+    CurrentStringLength = 0;
+    return NextString(arspStream);
+}
+
 BSALoader::~BSALoader() {}
 
+DataReader::DataReader(const BSTSmartPointer<Stream> &arspStream, DataLoader *apDataLoader, StringLoader *apStringLoader, unsigned int aTotalFiles) :
+    spStream(arspStream), pDataLoader(apDataLoader), pStringLoader(apStringLoader), TotalFiles(aTotalFiles) {
+}
+
+DataReader::DataReader(DataReader &&amRhs) :
+    spStream(std::move(amRhs.spStream)), pDataLoader(amRhs.pDataLoader), pStringLoader(amRhs.pStringLoader), TotalFiles(amRhs.TotalFiles) {
+    amRhs.pDataLoader = nullptr;
+    amRhs.pStringLoader = nullptr;
+    amRhs.TotalFiles = 0;
+}
+
 DataReader::~DataReader() {}
+
+DataReader &DataReader::operator=(DataReader &&amRhs) {
+    spStream = std::move(amRhs.spStream);
+    BSSwap(pDataLoader, amRhs.pDataLoader);
+    BSSwap(pStringLoader, amRhs.pStringLoader);
+    BSSwap(TotalFiles, amRhs.TotalFiles);
+    return *this;
+}
 
 ErrorCode DataReader::GetData(void *apBuffer, unsigned __int64 aSize) const {
     BSASSERT(387, pDataLoader != 0, "Should have data loader.");
@@ -116,8 +144,28 @@ bool Index::Entry::QIsChunk() const {
     return ChunkOffsetOrType != 0;
 }
 
+const Index::Chunk *Index::Entry::QChunk() const {
+    BSASSERT(515, QIsChunk(), "QIsChunk()");
+    return reinterpret_cast<const Chunk *>(Buffer);
+}
+
+Index::Chunk *Index::Entry::QChunk() {
+    BSASSERT(518, QIsChunk(), "QIsChunk()");
+    return reinterpret_cast<Chunk *>(Buffer);
+}
+
 bool Index::Entry::QIsLoose() const {
     return ChunkOffsetOrType == 0;
+}
+
+const Index::Loose *Index::Entry::QLoose() const {
+    BSASSERT(524, QIsLoose(), "QIsLoose()");
+    return reinterpret_cast<const Loose *>(Buffer);
+}
+
+Index::Loose *Index::Entry::QLoose() {
+    BSASSERT(527, QIsLoose(), "QIsLoose()");
+    return reinterpret_cast<Loose *>(Buffer);
 }
 
 const ID &Index::Entry::QKey() const {
@@ -263,6 +311,8 @@ void *scrapAlloc(void *apBuffer, unsigned int auiValue, unsigned int auiValue2) 
 void scrapFree(void *apBuffer, void *apBuffer2) {
     MemoryManager::Instance().GetThreadScrapHeap()->Deallocate(apBuffer2);
 }
+
+ReaderStream::StandardContext::~StandardContext() { inflateEnd(&ZStream); }
 
 }}  // namespace BSResource::Archive2
 

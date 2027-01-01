@@ -23,7 +23,6 @@
 "?DAT_1438cce00@f4m_141ca8080@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
 "?DAT_1438cce00@f4m_141ca8410@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
 "?GetAllChildrenFinished@QueuedFile@f4m_141ca7d20@@QEBA_NXZ": "?GetAllChildrenFinished@QueuedFile@@QEBA_NXZ",
-"?GetName@QueuedNamedFile@f4m_141ca8220@@QEAA_NPEADI@Z": "?GetDescription@QueuedNamedFile@@UEBA_NPEADI@Z",
 "?IOManager_RequeueTask@f4m_141ca7f00@@YAX_K0H@Z": "?RequeueTask@IOManager@@QEAA_NPEAVIOTask@@W4IO_TASK_PRIORITY@@@Z",
 "?MemoryManager_Allocate@f4m_141ca8080@@YAPEAUObject2@1@PEAXHHH@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
 "?MemoryManager_Deallocate@f4m_141ca8410@@YAXPEAX0H@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",

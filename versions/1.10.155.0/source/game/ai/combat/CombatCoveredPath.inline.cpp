@@ -427,6 +427,7 @@ template CombatPathingSearchPolicyCovered & CombatNavmeshSearchT<CombatPathingGo
 template CombatPathingSearchPolicyStandard & CombatNavmeshSearchT<CombatPathingGoalPolicyCovered, CombatPathingSearchPolicyStandard>::QSearchPolicy();
 template CombatPathingSearchPolicyTunnel<CombatPathingSearchPolicyStandard> & CombatNavmeshSearchT<CombatPathingGoalPolicyStandard, CombatPathingSearchPolicyTunnel<CombatPathingSearchPolicyStandard>>::QSearchPolicy();
 template CombatPathingSearchPolicyStandard & CombatNavmeshSearchT<CombatPathingGoalPolicyStandard, CombatPathingSearchPolicyStandard>::QSearchPolicy();
+template struct Emit<bool (CombatState::*)() const, &CombatState::QTargetUnknown>;
 template bool CombatPathingSearchPolicyTunnel<CombatPathingSearchPolicyStandard>::QTunneled() const;
 template bool CombatPathRequest<CombatPathingRequestCovered>::Queue(CombatPath *);
 template bool CombatPathT<CombatSharedPathT<CombatCoveredPath>, CombatPathRequestCovered, CombatPathDestinationNone>::QueueRequest();
@@ -480,7 +481,6 @@ template BSTArrayConstIterator<BSFastNavmeshEdgeHandle> BSTArray<BSFastNavmeshEd
 template BSTArrayConstIterator<CombatNavmeshSearchNode> BSTArray<CombatNavmeshSearchNode, BSScrapArrayAllocator>::begin() const;
 template BSTArrayConstIterator<BSFastNavmeshEdgeHandle> BSTArray<BSFastNavmeshEdgeHandle, BSScrapArrayAllocator>::end() const;
 template BSTArrayConstIterator<CombatNavmeshSearchNode> BSTArray<CombatNavmeshSearchNode, BSScrapArrayAllocator>::end() const;
-template struct Emit<bool (CombatState::*)() const, &CombatState::QTargetUnknown>;
 
 #ifdef BETAVERSION
 template unsigned int BSTArray<BSTTuple<unsigned int, NiPointer<CombatCoverSearchDebugData>>, BSTArrayHeapAllocator>::Add<unsigned int, CombatCoverSearchDebugData *>(unsigned int, CombatCoverSearchDebugData *);

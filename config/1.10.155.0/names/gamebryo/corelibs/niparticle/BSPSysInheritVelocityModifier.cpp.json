@@ -1,17 +1,4 @@
 {
-"3": {
-"??0BSPSysInheritVelocityModifier@f4m_141c5c6a0@@QEAA@XZ": "??0BSPSysInheritVelocityModifier@@QEAA@XZ",
-"?Allocate@MemoryManager@f4m_141c5c6a0@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
-"?CopyMembers@NiPSysModifier@f4m_141c5c6a0@@QEAAXPEAV12@AEAVNiCloningProcess@2@@Z": "?CopyMembers@NiPSysModifier@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z",
-"?CreateClone@BSPSysInheritVelocityModifier@f4m_141c5c6a0@@UEAAPEAVNiObject@2@AEAVNiCloningProcess@2@@Z": "?CreateClone@BSPSysInheritVelocityModifier@@UEAAPEAVNiObject@@AEAVNiCloningProcess@@@Z",
-"?UpdateInitState@MemoryManager@f4m_141c5c6a0@@KAXPEADPEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?etMemContextS@f4m_141c5c6a0@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A",
-"DAT_1438cc980": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"DAT_1438cce00": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA"
-},
-"4": {
-"?Update@BSPSysInheritVelocityModifier@f4m_141c5cbb0@@UEAA_NMPEAVNiPSysData@2@PEAVNiPoint3@@1PEAVNiColorA@2@@Z": "?Update@BSPSysInheritVelocityModifier@@UEAA_NMPEAVNiPSysData@@PEAVNiPoint3@@1PEAVNiColorA@@@Z"
-},
 "5": {
 "?BSPSysInheritVelocityModifier_ctor@f4m_141c5caa0@@YAPEAUInheritVelocityModifier141c5caa0@1@PEAU21@@Z": "??0BSPSysInheritVelocityModifier@@QEAA@XZ",
 "?BSPSysInheritVelocityModifier_ms_RTTI@f4m_142af2470@@3UTypeRegistration@1@A": "?ms_RTTI@BSPSysInheritVelocityModifier@@2VNiRTTI@@B",

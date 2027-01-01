@@ -1,15 +1,10 @@
 {
 "4": {
 "?AddUninitialized@BSTArrayBase@@QEAAIAEAUIAllocatorFunctor@1@II@Z": "?AddUninitialized@BSTArrayBase@@QEAAIAEBUIAllocatorFunctor@1@II@Z",
-"?BSIdleInputWatcher_ProcessEvent@f4m_1409e6010@@YAHPEAUState_1409e6010@1@PEAUKey_1409e6010@1@@Z": "?ProcessEvent@BSIdleInputWatcher@@UEAA?AW4BSEventNotifyControl@@AEBVMenuOpenCloseEvent@@PEAV?$BSTEventSource@VMenuOpenCloseEvent@@@@@Z",
-"?BSIdleInputWatcher_ResetInputTime@f4m_1409e6090@@YAXPEAUTickStampOwner@1@@Z": "?ResetInputTime@BSIdleInputWatcher@@QEAAXXZ",
 "?BSIdleInputWatcher_ShouldCheckForIdleness@f4m_1409e6240@@YA_NPEAUSelf@1@@Z": "?ShouldCheckForIdleness@BSIdleInputWatcher@@AEBA_NXZ",
 "?DAT_143759740@f4m_1409e60c0@@3MA": "?fSecsBeforeIdle@@3V?$SettingT@VINISettingCollection@@@@A+0x8",
 "?DAT_1458d0780@f4m_1409e60c0@@3PEAVBSInputEnableManager@1@EA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VBSInputEnableManager@@U?$BSTSingletonSDMOpStaticBuffer@VBSInputEnableManager@@@@@@@@CAAEAPEAVBSInputEnableManager@@XZ@4PEAV3@EA",
 "?DAT_145a5f668@f4m_1409e60c0@@3PEAXEA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VBSInputDeviceManager@@U?$BSTSingletonSDMOpStaticBuffer@VBSInputDeviceManager@@@@@@@@CAAEAPEAVBSInputDeviceManager@@XZ@4PEAV3@EA",
-"?InterfaceStrings_QConsole@f4m_1409e6010@@YAPEAXXZ": "?QConsole@InterfaceStrings@@YAAEBVBSFixedString@@XZ",
-"?InterfaceStrings_QLoadingMenu@f4m_1409e6010@@YAPEAXXZ": "?QLoadingMenu@InterfaceStrings@@YAAEBVBSFixedString@@XZ",
-"?InterfaceStrings_QMainMenu@f4m_1409e6010@@YAPEAXXZ": "?QMainMenu@InterfaceStrings@@YAAEBVBSFixedString@@XZ",
 "?Notify@?$BSTEventSource@UIdleInputEvent@f4m_1409e60c0@@@f4m_1409e60c0@@QEAAXAEBUIdleInputEvent@2@@Z": "?Notify@?$BSTEventSource@UIdleInputEvent@@@@QEAAXAEBUIdleInputEvent@@@Z",
 "?PerformInputProcessing@BSIdleInputWatcher@f4m_1409e60c0@@EEAAXPEBVInputEvent@2@@Z": "?PerformInputProcessing@BSIdleInputWatcher@@EEAAXPEBVInputEvent@@@Z",
 "?UserEventEnabled@BSInputEnableManager@f4m_1409e60c0@@QEBA_NI@Z": "?UserEventEnabled@BSInputEnableManager@@QEBA_NI@Z",

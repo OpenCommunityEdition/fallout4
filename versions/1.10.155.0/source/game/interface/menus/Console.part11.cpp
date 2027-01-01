@@ -2231,42 +2231,6 @@ void* UserEvents_QPickPrevious()
 }
 }   // namespace f4m_141262aa0
 
-// @f4 0x142ac6f60
-// `dynamic initializer for 'Console::ConsolePickRefs''   console.cpp:681
-namespace f4m_142ac6f70 {
-extern unsigned char Console_ConsolePickRefs[];
-extern unsigned char DAT_145adb498[];
-void BSTArrayBase_ctor(void*);
-void BSTArrayHeapAllocator_ctor(void*);
-void atexit_f(void (*)());
-void destroy_ConsolePickRefs();
-
-void init_ConsolePickRefs()
-{
-    BSTArrayHeapAllocator_ctor(Console_ConsolePickRefs);
-    BSTArrayBase_ctor(DAT_145adb498);
-    atexit_f(destroy_ConsolePickRefs);
-}
-}   // namespace f4m_142ac6f70
-
-// @f4 0x142ac7080
-// `dynamic initializer for 'Console::QueuedCommandArray''   console.cpp:694
-namespace f4m_142ac7090 {
-extern unsigned char Console_QueuedCommandArray[];
-extern unsigned char DAT_145adb4c0[];
-void BSTArrayBase_ctor(void*);
-void BSTArrayHeapAllocator_ctor(void*);
-void atexit_f(void (*)());
-void destroy_QueuedCommandArray();
-
-void init_QueuedCommandArray()
-{
-    BSTArrayHeapAllocator_ctor(Console_QueuedCommandArray);
-    BSTArrayBase_ctor(DAT_145adb4c0);
-    atexit_f(destroy_QueuedCommandArray);
-}
-}   // namespace f4m_142ac7090
-
 // @f4 0x142ac70b0
 // `dynamic initializer for 'Console::hPickRef''   console.cpp:684
 namespace f4m_142ac70c0 {
@@ -2292,42 +2256,6 @@ void init_spNonRefPick3D()
 }
 }   // namespace f4m_142ac70d0
 
-// @f4 0x142ac70d0
-// `anonymous namespace'::`dynamic initializer for 'ConsoleHotkeyArray''   console.cpp:212
-namespace f4m_142ac70e0 {
-extern unsigned char DAT_145adb468[];
-extern unsigned char DAT_145adb478[];
-void BSTArrayBase_ctor(void*);
-void BSTArrayHeapAllocator_ctor(void*);
-void atexit_f(void (*)());
-void destroy_ConsoleHotkeyArray();
-
-void init_ConsoleHotkeyArray()
-{
-    BSTArrayHeapAllocator_ctor(DAT_145adb468);
-    BSTArrayBase_ctor(DAT_145adb478);
-    atexit_f(destroy_ConsoleHotkeyArray);
-}
-}   // namespace f4m_142ac70e0
-
-// @f4 0x142ac7100
-// `anonymous namespace'::`dynamic initializer for 'ConsoleMacroArray''   console.cpp:167
-namespace f4m_142ac7110 {
-extern unsigned char DAT_145adb450[];
-extern unsigned char DAT_145adb460[];
-void BSTArrayBase_ctor(void*);
-void BSTArrayHeapAllocator_ctor(void*);
-void atexit_f(void (*)());
-void destroy_ConsoleMacroArray();
-
-void init_ConsoleMacroArray()
-{
-    BSTArrayHeapAllocator_ctor(DAT_145adb450);
-    BSTArrayBase_ctor(DAT_145adb460);
-    atexit_f(destroy_ConsoleMacroArray);
-}
-}   // namespace f4m_142ac7110
-
 // @f4 0x142ac7280
 // `dynamic initializer for 'g_ConsoleFactory''   console.cpp:679
 namespace f4m_142ac7290 {
@@ -2348,111 +2276,6 @@ uint64_t init_g_ConsoleFactory()
 }
 }   // namespace f4m_142ac7290
 
-// @f4 0x142bf0940
-// `dynamic atexit destructor for 'Console::ConsolePickRefs''
-namespace f4m_142bf0950 {
-// A global array: the heap block, then the count.  src: modding community (BSTArray layout)
-struct GlobalArray {
-    BSTArrayHeapAllocator heap;
-    BSTArrayBase base;
-};
-
-extern GlobalArray Console_ConsolePickRefs;
-void BSTArray_DestructItems_4(GlobalArray* array, uint32_t first, uint32_t count);
-// The array halves' destructors.  src: BSTArray.h note
-void BSTArrayBase_dtor(BSTArrayBase* base);
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// Exit: destroys the elements, frees the block and tears the array down.
-void destroy_ConsolePickRefs()
-{
-    if (Console_ConsolePickRefs.heap.data) {
-        BSTArray_DestructItems_4(&Console_ConsolePickRefs, 0, Console_ConsolePickRefs.base.size);
-        Console_ConsolePickRefs.heap.Deallocate();
-        Console_ConsolePickRefs.base.size = 0;
-    }
-    BSTArrayBase_dtor(&Console_ConsolePickRefs.base);
-    BSTArrayHeapAllocator_dtor(&Console_ConsolePickRefs.heap);
-}
-}   // namespace f4m_142bf0950
-
-// @f4 0x142bf0a60
-// `dynamic atexit destructor for 'Console::QueuedCommandArray''
-namespace f4m_142bf0a70 {
-struct Form
-{
-    void* dispatch;
-    void* sourceFiles;
-    uint32_t flags;
-    uint32_t id;
-    uint16_t runtimeFlags;
-    uint8_t type;
-};
-
-struct ScriptHeader
-{
-    uint32_t variableCount;
-    uint32_t referenceCount;
-    uint32_t bytecodeSize;
-    uint32_t lastId;
-    bool questScript;
-    bool magicEffectScript;
-    bool compiled;
-};
-struct ScriptList
-{
-    void* value;
-    ScriptList* next;
-};
-struct Script : Form
-{
-    ScriptHeader header;
-    char* source;
-    uint8_t* bytecode;
-    float profilerTimer;
-    float questDelay;
-    float elapsedSeconds;
-    void* quest;
-    ScriptList references;
-    ScriptList variables;
-};
-
-struct ScriptPair
-{
-    Script first;
-    Script second;
-};
-
-extern ScriptPair* Console_QueuedCommandArray;
-extern uint32_t DAT_145adb4c0;
-void Script_dtor(Script* script);
-void BSTArrayHeapAllocator_Deallocate(ScriptPair** data);
-void BSTArrayBase_dtor(uint32_t* count);
-void BSTArrayHeapAllocator_dtor(ScriptPair** data);
-
-void destroy_QueuedCommandArray()
-{
-    if (ScriptPair* pair = Console_QueuedCommandArray)
-    {
-        uint32_t count = DAT_145adb4c0;
-        if (count)
-        {
-            size_t remaining = count;
-            do
-            {
-                Script_dtor(&pair->second);
-                Script_dtor(&pair->first);
-                ++pair;
-            } while (--remaining);
-        }
-        BSTArrayHeapAllocator_Deallocate(&Console_QueuedCommandArray);
-        DAT_145adb4c0 = 0;
-    }
-    BSTArrayBase_dtor(&DAT_145adb4c0);
-    return BSTArrayHeapAllocator_dtor(&Console_QueuedCommandArray);
-}
-}   // namespace f4m_142bf0a70
-
 // @f4 0x142bf0ae0
 // `dynamic atexit destructor for 'Console::spNonRefPick3D''
 namespace f4m_142bf0af0 {
@@ -2471,69 +2294,6 @@ void destroy_spNonRefPick3D()
         object->DeleteThis();
 }
 }   // namespace f4m_142bf0af0
-
-// @f4 0x142bf0b00
-// `anonymous namespace'::`dynamic atexit destructor for 'ConsoleHotkeyArray''
-namespace f4m_142bf0b10 {
-extern BSTArrayHeapAllocator DAT_145adb468;
-extern BSTArrayBase DAT_145adb478;
-void ConsoleHotkey_dtor(void* item);
-void BSTArrayBase_dtor(BSTArrayBase* base);
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// Destroys the global array at 0x145adb468: its items (ConsoleHotkey_dtor), its block, then the base and allocator.
-void destroy_ConsoleHotkeyArray()
-{
-    char* item = static_cast<char*>(DAT_145adb468.data);
-    if (item) {
-        uint32_t count = DAT_145adb478.size;
-        if (count) {
-            size_t n = count;
-            do {
-                ConsoleHotkey_dtor(item);
-                item += 0x30;
-            } while (--n);
-        }
-        DAT_145adb468.Deallocate();
-        DAT_145adb478.size = 0;
-    }
-    BSTArrayBase_dtor(&DAT_145adb478);
-    BSTArrayHeapAllocator_dtor(&DAT_145adb468);
-}
-}   // namespace f4m_142bf0b10
-
-// @f4 0x142bf0b70
-// `anonymous namespace'::`dynamic atexit destructor for 'ConsoleMacroArray''
-namespace f4m_142bf0b80 {
-// `dynamic atexit destructor for 'ConsoleMacroArray'`  // src: PDB 1.10.155
-
-extern unsigned __int64 DAT_145adb450; // ConsoleMacroArray data buffer
-extern unsigned DAT_145adb460;         // ConsoleMacroArray element count
-
-void ConsoleMacro_dtor(void* element);                    // ~ConsoleMacro
-void BSTArrayHeapAllocator_Deallocate(BSTArrayHeapAllocator* allocator); // Deallocate
-void BSTArrayBase_dtor(BSTArrayBase* base);               // ~BSTArrayBase
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator); // ~BSTArrayHeapAllocator
-
-void destroy_ConsoleMacroArray()
-{
-    unsigned char (*pBuffer)[0x30] = (unsigned char (*)[0x30])DAT_145adb450; // src: PDB 1.10.155
-    if (pBuffer != nullptr) {
-        unsigned count = DAT_145adb460;
-        if (count != 0) {
-            __int64 remaining = count;
-            do {
-                ConsoleMacro_dtor(pBuffer++);
-                --remaining;
-            } while (remaining != 0);
-        }
-        BSTArrayHeapAllocator_Deallocate((BSTArrayHeapAllocator*)&DAT_145adb450);
-        DAT_145adb460 = 0;
-    }
-    BSTArrayBase_dtor((BSTArrayBase*)&DAT_145adb460);
-    BSTArrayHeapAllocator_dtor((BSTArrayHeapAllocator*)&DAT_145adb450);
-}
-}   // namespace f4m_142bf0b80
 
 // @f4 0x142bf0be0
 // `UserEvents::QPickNext'::`2'::`dynamic atexit destructor for 'PickNextStr''

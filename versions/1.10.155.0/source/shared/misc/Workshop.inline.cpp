@@ -66,6 +66,7 @@ struct __declspec(dllexport) hknpRayCastQueryResult;
 struct __declspec(dllexport) hkcdRay;
 struct __declspec(dllexport) hknpClosestPointsQueryResult;
 class __declspec(dllexport) hknpLodShape;
+class __declspec(dllexport) hknpScaledConvexShapeBase;
 class __declspec(dllexport) hkVector4fComparison;
 class __declspec(dllexport) hkSimdFloat32;
 #ifdef BETAVERSION
@@ -155,10 +156,7 @@ class __declspec(dllexport) hkDebugDisplayProcess;
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/base/types/hktrait.h"
-#include "havok/physics/physics/dynamics/body/hknpbodyqualitylibrary.h"
-#include "havok/physics/physics/dynamics/world/commands/hknpinternalcommands.h"
 #include "havok/source/common/base/container/array/hkarray.h"
-#include "havok/source/common/base/container/blockstream/allocator/hkblockstreamallocator.h"
 #include "havok/source/common/base/container/localarray/hklocalarray.h"
 #include "havok/source/common/base/container/relarray/hkrelarray.h"
 #include "havok/source/common/base/monitor/hkmonitorstream.h"
@@ -183,6 +181,7 @@ class __declspec(dllexport) hkDebugDisplayProcess;
 #include "havok/source/physics/physics/collide/shape/convex/hknpconvexshape.h"
 #include "havok/source/physics/physics/collide/shape/convex/polytope/hknpconvexpolytopeshape.h"
 #include "havok/source/physics/physics/collide/shape/convex/triangle/hknptriangleshape.h"
+#include "havok/source/physics/physics/collide/shape/decorator/scaled/hknpscaledconvexshape.h"
 #include "havok/source/physics/physics/collide/shape/hknpshape.h"
 #include "havok/source/physics/physics/collide/shape/hknpshapequeryinterface.h"
 #include "havok/source/physics/physics/collide/shape/hknpshapetype.h"
@@ -190,9 +189,6 @@ class __declspec(dllexport) hkDebugDisplayProcess;
 #include "havok/source/physics/physics/dynamics/body/hknpbodyid.h"
 #include "havok/source/physics/physics/dynamics/material/hknpmaterial.h"
 #include "havok/source/physics/physics/dynamics/material/hknpmaterialid.h"
-#include "havok/source/physics/physics/dynamics/material/hknpmateriallibrary.h"
-#include "havok/source/physics/physics/dynamics/motion/hknpmotionpropertieslibrary.h"
-#include "havok/source/physics/physics/dynamics/world/events/hknpeventdispatcher.h"
 #include "havok/source/physics/physics/dynamics/world/hknpworld.h"
 #include "havok/source/physics/physics/dynamics/world/modifiermanager/hknpmodifiermanager.h"
 #include "havok/source/physics/physics/extensions/physicssystem/hknpphysicssystem.h"
@@ -265,18 +261,10 @@ __m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
 __m128 (*phkMath_quadAsin)(const __m128 &) = &hkMath::quadAsin;
 __m128 (*phkMath_quadAcos)(const __m128 &) = &hkMath::quadAcos;
 int (*phkMath_min2_int_int)(int, int) = &hkMath::min2<int, int>;
-#ifdef BETAVERSION
-// template struct Emit<void (*)(hknpCollisionQueryContext *, const hknpClosestPointsQuery &, const hknpShapeQueryInfo &, const hknpShape *, const hknpQueryFilterData &, const hknpShapeQueryInfo &, const hkTransformf &, bool, hknpCollisionQueryCollector *), &notImplementedClosestPoints>;
-#endif
-#ifdef BETAVERSION
-// template struct Emit<void (*)(hknpCollisionQueryContext *, const hknpClosestPointsQuery &, const hknpShapeQueryInfo &, const hknpShape *, const hknpQueryFilterData &, const hknpShapeQueryInfo &, const hkTransformf &, bool, hknpCollisionQueryCollector *), &nopClosestPoints>;
-#endif
-#ifdef BETAVERSION
-// template struct Emit<void (*)(hknpCollisionQueryContext *, const hknpShapeCastQuery &, const hknpShapeQueryInfo &, const hknpShape *, const hknpQueryFilterData &, const hknpShapeQueryInfo &, const hkTransformf &, bool, hknpCollisionQueryCollector *, hknpCollisionQueryCollector *), &notImplementedShapeCast>;
-#endif
-#ifdef BETAVERSION
-// template struct Emit<void (*)(hknpCollisionQueryContext *, const hknpShapeCastQuery &, const hknpShapeQueryInfo &, const hknpShape *, const hknpQueryFilterData &, const hknpShapeQueryInfo &, const hkTransformf &, bool, hknpCollisionQueryCollector *, hknpCollisionQueryCollector *), &nopShapeCast>;
-#endif
+template struct Emit<void (*)(hknpCollisionQueryContext *, const hknpClosestPointsQuery &, const hknpShapeQueryInfo &, const hknpShape *, const hknpQueryFilterData &, const hknpShapeQueryInfo &, const hkTransformf &, bool, hknpCollisionQueryCollector *), &notImplementedClosestPoints>;
+template struct Emit<void (*)(hknpCollisionQueryContext *, const hknpClosestPointsQuery &, const hknpShapeQueryInfo &, const hknpShape *, const hknpQueryFilterData &, const hknpShapeQueryInfo &, const hkTransformf &, bool, hknpCollisionQueryCollector *), &nopClosestPoints>;
+template struct Emit<void (*)(hknpCollisionQueryContext *, const hknpShapeCastQuery &, const hknpShapeQueryInfo &, const hknpShape *, const hknpQueryFilterData &, const hknpShapeQueryInfo &, const hkTransformf &, bool, hknpCollisionQueryCollector *, hknpCollisionQueryCollector *), &notImplementedShapeCast>;
+template struct Emit<void (*)(hknpCollisionQueryContext *, const hknpShapeCastQuery &, const hknpShapeQueryInfo &, const hknpShape *, const hknpQueryFilterData &, const hknpShapeQueryInfo &, const hkTransformf &, bool, hknpCollisionQueryCollector *, hknpCollisionQueryCollector *), &nopShapeCast>;
 template bool BSTSmartPointer<BSConnectPoint::Parent, ::BSTSmartPointerIntrusiveRefCount>::operator==<BSConnectPoint::Parent, ::BSTSmartPointerIntrusiveRefCount>(BSTSmartPointer<BSConnectPoint::Parent, ::BSTSmartPointerIntrusiveRefCount> const &) const;
 template unsigned int BSTArray<BSTTuple<TESBoundObject *, unsigned int>, BSScrapArrayAllocator>::Add<TESBoundObject *, unsigned int>(TESBoundObject *, unsigned int);
 template unsigned int BSTArray<BSTTuple<TESForm *, unsigned int>, BSScrapArrayAllocator>::Add<TESForm *, unsigned int>(TESForm *, unsigned int);
@@ -1436,21 +1424,11 @@ template void std::_Func_class<BSContainer::ForEachResult, PowerUtils::GridConne
 template void hkArrayBase<hknpShapeInstance>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<hkAabb>::_clearAndDeallocate(hkMemoryAllocator &);
 template hknpBodyCinfo & hkArrayBase<hknpBodyCinfo>::_expandOne(hkMemoryAllocator &);
-#ifdef BETAVERSION
-// template struct Emit<hknpCollisionQueryDispatcherBase::BaseType (*)(hknpShapeType::Enum), &_getDefaultBaseType>;
-#endif
-#ifdef BETAVERSION
-// template struct Emit<void (*)(unsigned int, hknpCollisionQueryDispatcherBase::DispatchTable<void (*)(hknpCollisionQueryContext *, const hknpClosestPointsQuery &, const hknpShapeQueryInfo &, const hknpShape *, const hknpQueryFilterData &, const hknpShapeQueryInfo &, const hkTransformf &, bool, hknpCollisionQueryCollector *)> &), &_initializeGetClosestPoints>;
-#endif
-#ifdef BETAVERSION
-// template struct Emit<void (*)(unsigned int, hknpCollisionQueryDispatcherBase::DispatchTable<void (*)(hknpCollisionQueryContext *, const hknpShapeCastQuery &, const hknpShapeQueryInfo &, const hknpShape *, const hknpQueryFilterData &, const hknpShapeQueryInfo &, const hkTransformf &, bool, hknpCollisionQueryCollector *, hknpCollisionQueryCollector *)> &), &_initializeShapeCast>;
-#endif
-#ifdef BETAVERSION
-// template struct Emit<void (*)(unsigned int, hknpCollisionQueryDispatcherBase::DispatchTable<void (*)(hknpCollisionQueryContext *, const hknpClosestPointsQuery &, const hknpShapeQueryInfo &, const hknpShape *, const hknpQueryFilterData &, const hknpShapeQueryInfo &, const hkTransformf &, bool, hknpCollisionQueryCollector *)> &), &_initializeUnwrapClosestPointsFunctions>;
-#endif
-#ifdef BETAVERSION
-// template struct Emit<void (*)(unsigned int, hknpCollisionQueryDispatcherBase::DispatchTable<void (*)(hknpCollisionQueryContext *, const hknpShapeCastQuery &, const hknpShapeQueryInfo &, const hknpShape *, const hknpQueryFilterData &, const hknpShapeQueryInfo &, const hkTransformf &, bool, hknpCollisionQueryCollector *, hknpCollisionQueryCollector *)> &), &_initializeUnwrapShapeCastFunctions>;
-#endif
+template struct Emit<hknpCollisionQueryDispatcherBase::BaseType (*)(hknpShapeType::Enum), &_getDefaultBaseType>;
+template struct Emit<void (*)(unsigned int, hknpCollisionQueryDispatcherBase::DispatchTable<void (*)(hknpCollisionQueryContext *, const hknpClosestPointsQuery &, const hknpShapeQueryInfo &, const hknpShape *, const hknpQueryFilterData &, const hknpShapeQueryInfo &, const hkTransformf &, bool, hknpCollisionQueryCollector *)> &), &_initializeGetClosestPoints>;
+template struct Emit<void (*)(unsigned int, hknpCollisionQueryDispatcherBase::DispatchTable<void (*)(hknpCollisionQueryContext *, const hknpShapeCastQuery &, const hknpShapeQueryInfo &, const hknpShape *, const hknpQueryFilterData &, const hknpShapeQueryInfo &, const hkTransformf &, bool, hknpCollisionQueryCollector *, hknpCollisionQueryCollector *)> &), &_initializeShapeCast>;
+template struct Emit<void (*)(unsigned int, hknpCollisionQueryDispatcherBase::DispatchTable<void (*)(hknpCollisionQueryContext *, const hknpClosestPointsQuery &, const hknpShapeQueryInfo &, const hknpShape *, const hknpQueryFilterData &, const hknpShapeQueryInfo &, const hkTransformf &, bool, hknpCollisionQueryCollector *)> &), &_initializeUnwrapClosestPointsFunctions>;
+template struct Emit<void (*)(unsigned int, hknpCollisionQueryDispatcherBase::DispatchTable<void (*)(hknpCollisionQueryContext *, const hknpShapeCastQuery &, const hknpShapeQueryInfo &, const hknpShape *, const hknpQueryFilterData &, const hknpShapeQueryInfo &, const hkTransformf &, bool, hknpCollisionQueryCollector *, hknpCollisionQueryCollector *)> &), &_initializeUnwrapShapeCastFunctions>;
 template void hkArrayBase<hkAabb>::_pushBack(hkMemoryAllocator &, hkAabb const &);
 template void hkRelArray<unsigned char>::_setOffset(int);
 template void hkRelArray<hknpConvexPolytopeShape::Face>::_setOffset(int);
@@ -1556,6 +1534,7 @@ template hknpShapeInstance * hkArrayBase<hknpShapeInstance>::end();
 template hknpBodyCinfo & hkArray<hknpBodyCinfo, hkContainerHeapAllocator>::expandOne();
 template int hkArrayBase<hknpShapeInstance>::getCapacity() const;
 template int hkArrayBase<hkAabb>::getCapacity() const;
+template struct Emit<hknpCollisionFilter * (hknpWorld::*)() const, &hknpWorld::getCollisionFilter>;
 template hkMonitorStream * hkThreadLocalData<hkMonitorStream *>::getData() const;
 template int hkArrayBase<hknpShapeInstance>::getSize() const;
 template int hkArrayBase<hkAabb>::getSize() const;
@@ -1575,7 +1554,6 @@ template hknpPhysicsSystemData * hkRefPtr<hknpPhysicsSystemData>::val() const;
 template hknpTriangleShape * hkRefPtr<hknpTriangleShape>::val() const;
 template hkBool hkLocalArray<hknpShapeInstance>::wasReallocated() const;
 template hkBool hkLocalArray<hkAabb>::wasReallocated() const;
-template struct Emit<hknpCollisionFilter * (hknpWorld::*)() const, &hknpWorld::getCollisionFilter>;
 
 #ifdef BETAVERSION
 template void ClearArray<Workshop::WorkshopMenuNode, BSTArrayHeapAllocator>(BSTArray<Workshop::WorkshopMenuNode *, BSTArrayHeapAllocator> &, bool);

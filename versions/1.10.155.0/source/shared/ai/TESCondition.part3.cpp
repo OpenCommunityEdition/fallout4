@@ -214,60 +214,6 @@ void ConditionCheckParams_InitFromForm(UnkQuestContext_14072a820* self, TESForm*
 }
 }   // namespace f4m_14072a820
 
-// @f4 0x14072ae00
-// TESCondition::MoveConditionItem   tescondition.cpp:509
-namespace f4m_14072ae10 {
-class TESConditionItem {
-public:
-    TESConditionItem* pNext;
-};
-
-class TESCondition {
-public:
-    TESConditionItem* pHead;
-    bool MoveConditionItem(TESConditionItem* apCondItem, bool abDown);
-};
-
-// src: PC_PDB_2019 0x14072ae10
-bool TESCondition::MoveConditionItem(TESConditionItem* apCondItem, bool abDown)
-{
-    bool bResult = false;
-    TESConditionItem* pCurrent = pHead;
-    TESConditionItem* pPrev = 0;
-    TESConditionItem* pPrevPrev = 0;
-    while (pCurrent && pCurrent != apCondItem) {
-        pPrevPrev = pPrev;
-        pPrev = pCurrent;
-        pCurrent = pCurrent->pNext;
-    }
-    if (pCurrent) {
-        if (abDown) {
-            TESConditionItem* pNext = pCurrent->pNext;
-            if (pNext) {
-                TESConditionItem* pAfter = pNext->pNext;
-                if (!pPrev)
-                    pHead = pNext;
-                else
-                    pPrev->pNext = pNext;
-                pCurrent->pNext->pNext = pCurrent;
-                pCurrent->pNext = pAfter;
-                bResult = true;
-            }
-        } else if (pPrev) {
-            if (pPrevPrev)
-                pPrevPrev->pNext = pCurrent;
-            else
-                pHead = pCurrent;
-            TESConditionItem* pNext = pCurrent->pNext;
-            pCurrent->pNext = pPrev;
-            pPrev->pNext = pNext;
-            bResult = true;
-        }
-    }
-    return bResult;
-}
-}   // namespace f4m_14072ae10
-
 // @f4 0x14072af70
 // TESCondition::IsTrue   tescondition.cpp:375
 namespace f4m_14072af80 {

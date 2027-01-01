@@ -139,6 +139,8 @@ namespace BSModelDB { BSResource::ErrorCode Demand(const char *apNameText, NiPoi
 namespace ExitPowerArmor { void NotifyOfExitPowerArmor(); }
 namespace SendHUDMessage { void SetPowerArmorMode(bool abInPowerArmor); }
 namespace BSPrecomputedVisibility { void EnableCameraZShift(bool abEnable); }
+#undef BS_FILE
+#define BS_FILE "AI\\PowerArmor.cpp"
 extern SettingT<GameSettingCollection> fAPRestoredOnPowerArmorExit;
 extern SettingT<GameSettingCollection> fPowerArmorPowerDrainPerSecondRunning;
 namespace FusionCoreConsumed { void NotifyOfFusionCoreConsumed(); }

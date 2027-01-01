@@ -5,6 +5,7 @@
 #include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/fileio/tesfile.h"
+#include "shared/formcomponents/baseformcomponent.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/tesforms/character/bgskeyword.h"
 #include "shared/tesforms/gameplay/bgsdefaultobject.h"
@@ -25,10 +26,50 @@ namespace { extern BGSDefaultObject IgnoreWorkbenchData_DO; }
 namespace { extern BGSDefaultObject KeywordFurnitureThirdPersonOnlyDO_SC; }
 namespace { extern BGSDefaultObject KeywordPlayerShouldPathToFurnitureDO_SC; }
 namespace { extern BGSDefaultObject KeywordCanUseThisFurnitureForCombatDO_SC; }
+namespace { BaseFormComponent *GetComponentsFURN(TESForm *, unsigned int); }
 
 SettingT<INISettingCollection> bSkipFurnitureMarkerVisualization("bSkipFurnitureMarkerVisualization", false);
 SettingT<INISettingCollection> bShowFurnitureEntryMarker("bShowFurnitureEntryMarkers:AI", true);
 SettingT<INISettingCollection> bShowFurnitureExitMarker("bShowFurnitureExitMarkers:AI", true);
+
+BGSDefaultObject DetectWhileSleepingKeywordDO_SC("DetectWhileSleepingKeyword_DO", 4,
+    "Keyword to indicate sleep furniture in which an actor should still do detection.");
+
+BGSDefaultObject CantWaitKeyword_DO("FurnitureCantWaitKeyword_DO", 4, "Keyword to indicate furniture in which an actor can't pass time.");
+BGSDefaultObject WorkbenchCookingKeyword_DO("WorkbenchCookingKeyword_DO", 4, "Keyword indicating a workbench used for cooking food.");
+BGSDefaultObject WorkbenchChemlabKeyword_DO("WorkbenchChemlabKeyword_DO", 4, "Keyword indicating a workbench used for making chems.");
+
+BGSDefaultObject LinkedWorkbenchContainer_DO("LinkedWorkbenchContainer_DO", 4,
+    "The container we should use in addition to this workbench's container as an item source.");
+
+BGSDefaultObject FurnitureAllowPerspectiveSwitchAfterSitting_DO("FurnitureAllowPerspectiveSwitchAfterSitting_DO", 4,
+    "Furnitures with this keyword will allow perspective switching, even if the furniture is marked as 1st/3rd Only");
+
+namespace {
+
+BGSDefaultObject FurnitureFullAction("FurnitureFullAction_DO", 6,
+    "Action sent when a piece of furniture is full and has the play anim when full flag set.");
+
+BGSDefaultObject FurnitureNoLongerFullAction("FurnitureNoLongerFullAction_DO", 6,
+    "Action sent when a piece of furniture, with the play anim when full flag set, was full but one actor is exiting.");
+
+BGSDefaultObject IsSleepFurnitureKeyword_S("IsSleepFurniture_DO", 4, "Keyword applied to furniture to determine it's a sleep furniture.");
+
+BGSDefaultObject KeywordPlayerShouldPathToFurnitureDO_SC("PlayerShouldPathToFurniture_DO", 4,
+    "The keyword to add to furniture to have the player path to it rather than pop instantly.");
+
+BGSDefaultObject KeywordCanUseThisFurnitureForCombatDO_SC("CanUseThisFurnitureForCombat_DO", 4,
+    "The keyword to add to furniture to allow people to use it while in combat.");
+
+BGSDefaultObject KeywordFurnitureThirdPersonOnlyDO_SC("FurnitureThirdPersonOnly_DO", 4,
+    "The keyword to add to furniture to force it to be 3rd person only.");
+
+BGSDefaultObject IgnoreWorkbenchData_DO("IgnoreWorkbenchDataKeyword_DO", 4,
+    "Keyword to make the game ignore the workbench data on a furniture.");
+
+RegisterComponentAccessFunction FURNregister(42, GetComponentsFURN);
+
+}  // namespace
 
 namespace FurnitureStaticData {
 
@@ -180,3 +221,12 @@ void TESFurniture::SetDropStaticAvoidNode(bool aFlagValue) {
     else
         iFurnFlags &= ~0x10000000;
 }
+
+#ifdef BETAVERSION
+void TESFurniture::SetAttachedMarkersVisible(NiAVObject *apObject, bool abVisible) {
+    if (abVisible)
+        Visualize(apObject, 0);
+    else
+        UnVisualize(apObject);
+}
+#endif

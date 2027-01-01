@@ -113,58 +113,6 @@ void FanFgFileDataS::setResiduals(const FR2MatrixVTC<float>& mat)
 }
 }   // namespace f4m_14292ece0
 
-// @f4 0x14292f1b0
-// fanIsFgFile   fanfgfile.cpp:84
-namespace f4m_14292f1c0 {
-class MemoryManager;
-void operator delete(void* apMemory);
-
-// The engine's memory manager singleton lives in a static buffer that is set up on first use.
-extern char DAT_1438cc980[];           // MemoryManager cbuffer
-extern unsigned int DAT_1438cce00;     // MemoryManager uiinitFence
-
-class MemoryManager {
-public:
-    void Deallocate(void* apMemory, bool abAligned);
-
-    static MemoryManager& GetSingleton()
-    {
-        if (DAT_1438cce00 != 2)
-            UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        return *(MemoryManager*)DAT_1438cc980;
-    }
-
-protected:
-    static void UpdateInitState(char* apBuffer, unsigned int* apInitFence);
-};
-
-// The game replaces the global operator delete with the memory manager's.
-inline void operator delete(void* apMemory)
-{
-    MemoryManager::GetSingleton().Deallocate(apMemory, false);
-}
-
-
-// FaceGen binary file reader (only what this function needs).
-class FutBinaryFileC {
-public:
-    FutBinaryFileC(const std::string& aFileName);
-    virtual ~FutBinaryFileC();
-
-    bool isCorrectFileId(const std::string& aFileName);
-
-    std::string m_fileName;
-    std::string m_fileId;
-};
-
-// src: PC_PDB_2019 0x14292f1c0
-bool fanIsFgFile(const std::string& fname)
-{
-    FutBinaryFileC bfile(std::string("FRFG0001"));
-    return bfile.isCorrectFileId(fname);
-}
-}   // namespace f4m_14292f1c0
-
 // @f4 0x14292f290
 // fanReadFgFile   fanfgfile.cpp:187
 namespace f4m_14292f2a0 {
@@ -429,61 +377,6 @@ bool fanReadFgFile(FutBinaryFileC& file, FanFgFileDataS& fgData)
 }
 }   // namespace f4m_14292f560
 
-// @f4 0x14292f980
-// fanReadFgFile   fanfgfile.cpp:314
-namespace f4m_14292f990 {
-extern char DAT_1438cc980[];          // MemoryManager cbuffer
-extern unsigned int DAT_1438cce00;    // MemoryManager uiinitFence
-
-// src: PC_PDB_2019 (member names)
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (DAT_1438cce00 != 2) {
-            UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        return *reinterpret_cast<MemoryManager*>(DAT_1438cc980);
-    }
-
-    void* Allocate(size_t size, unsigned int alignment, bool alignedBlock);
-    void Deallocate(void* pBlock, bool alignedBlock);
-
-protected:
-    static void UpdateInitState(char* buffer, unsigned int* initFence);
-};
-
-// FaceGen units route the global heap to the game's memory manager.
-inline void* operator new(size_t stSize) { return MemoryManager::GetSingleton().Allocate(stSize, 0, false); }
-inline void operator delete(void* pvMem) { MemoryManager::GetSingleton().Deallocate(pvMem, false); }
-
-
-// src: PC_PDB_2019 (class and member names)
-class FutBinaryFileC {
-public:
-    explicit FutBinaryFileC(const std::string& fileType);
-    virtual ~FutBinaryFileC();
-    virtual bool openForRead(const std::string& fname);
-
-    uint8_t pad08[0x50 - 0x08];
-};
-
-// src: PC_PDB_2019 (struct name)
-struct FanFgFileDataS;
-
-bool fanReadFgFile(FutBinaryFileC& ff, FanFgFileDataS& fgData);
-
-// src: PC_PDB_2019 0x14292f990
-bool fanReadFgFile(const std::string& fname, FanFgFileDataS& fgData)
-{
-    FutBinaryFileC ff(std::string("FRFG0001"));
-    const bool bOpened = ff.openForRead(fname);
-    if (bOpened)
-        fanReadFgFile(ff, fgData);
-    return bOpened;
-}
-}   // namespace f4m_14292f990
-
 // @f4 0x14292fa80
 // fanReadFgFromBuffer   fanfgfile.cpp:361
 namespace f4m_14292fa90 {
@@ -638,66 +531,6 @@ bool fanReadFgFromBuffer(const std::vector<char>& buffer, FanFgFileDataS& fgData
     return true;
 }
 }   // namespace f4m_14292fa90
-
-// @f4 0x142930470
-// fanWriteFgFile   fanfgfile.cpp:601
-namespace f4m_142930480 {
-extern char DAT_1438cc980[];      // MemoryManager cbuffer
-extern unsigned int DAT_1438cce00;    // MemoryManager uiinitFence
-
-class MemoryManager {
-public:
-    void Deallocate(void* apMemory, bool abAligned);
-    static MemoryManager& GetSingleton()
-    {
-        if (DAT_1438cce00 != 2)
-            UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        return *(MemoryManager*)DAT_1438cc980;
-    }
-
-protected:
-    static void UpdateInitState(char* apBuffer, unsigned int* apFence);
-};
-
-// The engine's global operator delete (header inline, routes every free through the MemoryManager).
-inline void operator delete(void* apMemory)
-{
-    MemoryManager::GetSingleton().Deallocate(apMemory, false);
-}
-
-
-template <class T>
-class FR2MatrixVTC {
-public:
-    std::vector<T> data;
-    unsigned int nrows;
-    unsigned int ncols;
-};
-
-class FutBinaryFileC {
-public:
-    FutBinaryFileC(const std::string& magic);
-    virtual ~FutBinaryFileC();
-    virtual bool openForOverwrite(const std::string& fname);
-
-    char pad08[0x50 - 0x08];
-};
-
-bool writeCoordData_f(FutBinaryFileC& bfile, unsigned int egmKey, unsigned int egtKey, unsigned int a4, unsigned int a5,
-                   const FR2MatrixVTC<float>& coordGs, const FR2MatrixVTC<float>& coordGa,
-                   const FR2MatrixVTC<float>& coordTs, const FR2MatrixVTC<float>& coordTa);   // writeCoordData
-
-// src: PC_PDB_2019 0x142930480
-bool fanWriteFgFile(const std::string& fname, unsigned int egmKey, unsigned int egtKey,
-                    const FR2MatrixVTC<float>& coordGs, const FR2MatrixVTC<float>& coordGa,
-                    const FR2MatrixVTC<float>& coordTs, const FR2MatrixVTC<float>& coordTa)
-{
-    FutBinaryFileC bfile(std::string("FRFG0001"));
-    if (!bfile.openForOverwrite(fname))
-        return false;
-    return writeCoordData_f(bfile, egmKey, egtKey, 0, 0, coordGs, coordGa, coordTs, coordTa);
-}
-}   // namespace f4m_142930480
 
 // @f4 0x1429305d0
 // fanWriteFgFile   fanfgfile.cpp:623

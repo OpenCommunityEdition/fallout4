@@ -6,7 +6,6 @@
 "?Scaleform_Render_TestQuadCollinearity@Render@Scaleform@f4m_1423956d0@@YA_NPEAVTessBase@123@PEBUToleranceParams@123@MMMMMM@Z": "?TestQuadCollinearity@Render@Scaleform@@YA_NPEAVTessBase@12@AEBUToleranceParams@12@MMMMMM@Z",
 "?TessellateCubicRecursively@Render@Scaleform@f4m_142394fc0@@YAXPEAVTessBase@123@MMMMMMMMMH@Z": "?TessellateCubicRecursively@Render@Scaleform@@YAXPEAVTessBase@12@MMMMMMMMMH@Z",
 "?TessellateQuadCurve@Render@Scaleform@f4m_1423956d0@@YAXPEAVTessBase@123@PEBUToleranceParams@123@MMMM@Z": "?TessellateQuadCurve@Render@Scaleform@@YAXPEAVTessBase@12@AEBUToleranceParams@12@MMMM@Z",
-"?TessellateQuadRecursively@Render@Scaleform@f4m_1423957e0@@YAXPEAVTessBase@3@MMMMMMMH@Z": "?TessellateQuadRecursively@Render@Scaleform@@YAXPEAVTessBase@12@MMMMMMMH@Z",
-"?TestQuadCollinearity@Render@Scaleform@f4m_142395a20@@YA_NPEAVTessBase@123@AEBUToleranceParams@123@MMMMMM@Z": "?TestQuadCollinearity@Render@Scaleform@@YA_NPEAVTessBase@12@AEBUToleranceParams@12@MMMMMM@Z"
+"?TessellateQuadRecursively@Render@Scaleform@f4m_1423957e0@@YAXPEAVTessBase@3@MMMMMMMH@Z": "?TessellateQuadRecursively@Render@Scaleform@@YAXPEAVTessBase@12@MMMMMMMH@Z"
 }
 }

@@ -2,7 +2,6 @@
 "2": {
 "?DAT_142dd50d8@f4m_1419292c0@@3PAPEAXA": "??_7hkDisplayGeometry@@6B@",
 "?DAT_142dd5290@f4m_1419292c0@@3PAPEAXA": "??_7hkDisplayConvex@@6B@",
-"?getWireframeGeometry@hkDisplayConvex@f4m_141929330@@UEAAXAEAV?$hkArrayBase@VhkVector4f@@@@AEAVhkMemoryAllocator@@@Z": "?getWireframeGeometry@hkDisplayConvex@@UEAAXAEAV?$hkArrayBase@VhkVector4f@@@@AEAVhkMemoryAllocator@@@Z",
 "?hkDisplayConvex_ctor@f4m_1419292c0@@YAPEAUDisplayConvex_1419292c0@1@PEAU21@PEAX@Z": "??0hkDisplayConvex@@QEAA@PEAUhkGeometry@@@Z",
 "DAT_143828620": "?g_vectorfConstants@@3QBT__m128@@B+0x1d0",
 "DAT_143828630": "?g_vectorfConstants@@3QBT__m128@@B+0x1e0",

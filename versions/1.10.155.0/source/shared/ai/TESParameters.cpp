@@ -18,6 +18,31 @@ VMConditionalVariableExistsFunc::VMConditionalVariableExistsFunc(BSFixedString &
 
 }  // namespace
 
+bool TESParameters::Compare(const FUNCTION_DATA &arFuncData, const FUNCTION_DATA &arCompareToFuncData) {
+    if (arCompareToFuncData.iFunction == arFuncData.iFunction) {
+        bool bdifferent = false;
+        for (unsigned int i = 0; i < scriptFunctions[arFuncData.iFunction].sParamCount; ++i) {
+            if (bdifferent || i >= 2)
+                return bdifferent;
+            if (i < scriptFunctions[arFuncData.iFunction].sParamCount
+                && (scriptFunctions[arFuncData.iFunction].pParameters[i].eParamType == SCRIPT_PARAM_VM_SCRIPT_VAR
+                || !scriptFunctions[arFuncData.iFunction].pParameters[i].eParamType
+                || scriptFunctions[arFuncData.iFunction].pParameters[i].eParamType == SCRIPT_PARAM_VM_REF_OR_ALIAS_SCRIPT)) {
+                const void **pOther = static_cast<const void **>(arFuncData.pParam[i]);
+                const void **pParam = static_cast<const void **>(arCompareToFuncData.pParam[i]);
+                if (pOther && pParam) {
+                    if (*pOther != *pParam)
+                        bdifferent = true;
+                } else if (pOther || pParam)
+                    bdifferent = true;
+            } else if (arCompareToFuncData.pParam[i] != arFuncData.pParam[i])
+                bdifferent = true;
+        }
+        return bdifferent;
+    }
+    return true;
+}
+
 bool TESParameters::GetParamIsScriptVariable(const FUNCTION_DATA &arFuncData, unsigned int aiParam) {
     if (aiParam < scriptFunctions[arFuncData.iFunction].sParamCount
         && scriptFunctions[arFuncData.iFunction].pParameters[aiParam].eParamType == SCRIPT_PARAM_SCRIPT_VAR)

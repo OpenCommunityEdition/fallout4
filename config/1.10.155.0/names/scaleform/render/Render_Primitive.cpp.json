@@ -1,27 +1,15 @@
 {
 "2": {
-"??$add@PEAVGradientImage@Render@Scaleform@f4m_14232ee90@@@?$HashSetBase@PEAVGradientImage@Render@Scaleform@f4m_14232ee90@@UPtrHashFunctor@1234@U51234@U?$AllocatorLH@PEAVGradientImage@Render@Scaleform@f4m_14232ee90@@$01@34@V?$HashsetCachedEntry@PEAVGradientImage@Render@Scaleform@f4m_14232ee90@@UPtrHashFunctor@1234@@34@@Scaleform@f4m_14232ee90@@AEAAXPEAXAEBQEAVGradientImage@Render@12@_K@Z": "??$add@PEAVGradientImage@Render@Scaleform@@@?$HashSetBase@PEAVGradientImage@Render@Scaleform@@UPtrHashFunctor@123@U4123@U?$AllocatorLH@PEAVGradientImage@Render@Scaleform@@$01@3@V?$HashsetCachedEntry@PEAVGradientImage@Render@Scaleform@@UPtrHashFunctor@123@@3@@Scaleform@@AEAAXPEAXAEBQEAVGradientImage@Render@1@_K@Z",
-"??$findIndexCore@UGradientKey@Render@Scaleform@f4m_14232ee90@@@?$HashSetBase@PEAVGradientImage@Render@Scaleform@f4m_14232ee90@@UPtrHashFunctor@1234@U51234@U?$AllocatorLH@PEAVGradientImage@Render@Scaleform@f4m_14232ee90@@$01@34@V?$HashsetCachedEntry@PEAVGradientImage@Render@Scaleform@f4m_14232ee90@@UPtrHashFunctor@1234@@34@@Scaleform@f4m_14232ee90@@AEBA_JAEBUGradientKey@Render@12@_K@Z": "??$findIndexCore@UGradientKey@Render@Scaleform@@@?$HashSetBase@PEAVGradientImage@Render@Scaleform@@UPtrHashFunctor@123@U4123@U?$AllocatorLH@PEAVGradientImage@Render@Scaleform@@$01@3@V?$HashsetCachedEntry@PEAVGradientImage@Render@Scaleform@@UPtrHashFunctor@123@@3@@Scaleform@@AEBA_JAEBUGradientKey@Render@1@_K@Z",
-"??0GradientImage@Render@Scaleform@f4m_14232ee90@@QEAA@PEAVPrimitiveFillManager@123@PEAVGradientData@123@M@Z": "??0GradientImage@Render@Scaleform@@QEAA@PEAVPrimitiveFillManager@12@PEAVGradientData@12@M@Z",
 "?AddComplexMeshToUpdateList@Renderer2DImpl@Render@Scaleform@f4m_14232d2f0@@IEAAXAEAUUpdateNode@ComplexMesh@234@@Z": "?AddComplexMeshToUpdateList@Renderer2DImpl@Render@Scaleform@@IEAAXAEAUUpdateNode@ComplexMesh@23@@Z",
 "?CreateMergedFill@PrimitiveFillManager@Render@Scaleform@f4m_14232d2f0@@QEAAPEAVPrimitiveFill@234@IPEBUVertexFormat@234@PEBVFillData@234@1PEAV?$Ptr@VImage@Render@Scaleform@f4m_14232d2f0@@@34@2PEAVTextureManager@234@M@Z": "?CreateMergedFill@PrimitiveFillManager@Render@Scaleform@@QEAAPEAVPrimitiveFill@23@IPEBUVertexFormat@23@PEBVFillData@23@1PEAV?$Ptr@VImage@Render@Scaleform@@@3@2PEAVTextureManager@23@M@Z",
-"?CreateMergedFill@PrimitiveFillManager@Render@Scaleform@f4m_14232f4d0@@QEAAPEAVPrimitiveFill@234@IPEBUVertexFormat@234@PEBVFillData@234@1PEAV?$Ptr@VImage@Render@Scaleform@f4m_14232f4d0@@@34@2PEAVTextureManager@234@M@Z": "?CreateMergedFill@PrimitiveFillManager@Render@Scaleform@@QEAAPEAVPrimitiveFill@23@IPEBUVertexFormat@23@PEBVFillData@23@1PEAV?$Ptr@VImage@Render@Scaleform@@@3@2PEAVTextureManager@23@M@Z",
 "?FillTypeMergeTable_f@f4m_14232d2f0@@3PAUFillTypeMergeInfo@Render@Scaleform@1@A": "FillTypeMergeTable",
 "?InitFillRecords@ComplexMesh@Render@Scaleform@f4m_14232d2f0@@QEAA_NPEBUFill@VertexOutput@234@IAEBV?$Matrix2x4@M@234@PEAVHAL@234@PEA_KPEAI4@Z": "?InitFillRecords@ComplexMesh@Render@Scaleform@@QEAA_NPEBUFill@VertexOutput@23@IAEBV?$Matrix2x4@M@23@PEAVHAL@23@PEA_KPEAI4@Z",
 "?Release@RefCountNTSImpl@Scaleform@f4m_14232d2f0@@QEBAXXZ": "?Release@RefCountNTSImpl@Scaleform@@QEBAXXZ",
-"?Release@RefCountNTSImpl@Scaleform@f4m_14232f4d0@@QEBAXXZ": "?Release@RefCountNTSImpl@Scaleform@@QEBAXXZ",
-"?Render_GradientData_GetHashValue@GradientData@Render@Scaleform@f4m_14232ee90@@QEBA_KM@Z": "?GetHashValue@GradientData@Render@Scaleform@@QEBA_KM@Z",
-"?Render_VertexXY16iCF32_Format@VertexXY16i@Render@Scaleform@f4m_14232f4d0@@2UVertexFormat@234@A": "?Format@VertexXY16iCF32@Render@Scaleform@@2UVertexFormat@23@A",
-"?Render_VertexXY16iCF32_Format@VertexXY16iCF32@Render@Scaleform@f4m_14232f4d0@@2UVertexFormat@234@A": "?Format@VertexXY16iCF32@Render@Scaleform@@2UVertexFormat@23@A",
 "?Render_VertexXY16iCF32_Format@f4m_14232d2f0@@3UVertexFormat@Render@Scaleform@1@A": "?Format@VertexXY16iCF32@Render@Scaleform@@2UVertexFormat@23@A",
 "?Render_VertexXY16i_Format@f4m_14232d2f0@@3UVertexFormat@Render@Scaleform@1@A": "?Format@VertexXY16i@Render@Scaleform@@2UVertexFormat@23@A",
 "?ResizeNoConstruct@?$ArrayDataBase@UFillRecord@ComplexMesh@Render@Scaleform@f4m_14232d2f0@@U?$AllocatorLH@UFillRecord@ComplexMesh@Render@Scaleform@f4m_14232d2f0@@$01@45@UArrayDefaultPolicy@45@@Scaleform@f4m_14232d2f0@@QEAAXPEBX_K@Z": "?ResizeNoConstruct@?$ArrayDataBase@UFillRecord@ComplexMesh@Render@Scaleform@@U?$AllocatorLH@UFillRecord@ComplexMesh@Render@Scaleform@@$01@4@UArrayDefaultPolicy@4@@Scaleform@@QEAAXPEBX_K@Z",
 "?ResizeNoConstruct@?$ArrayDataBase@V?$Ptr@VImage@Render@Scaleform@f4m_14232d2f0@@@Scaleform@f4m_14232d2f0@@U?$AllocatorLH@V?$Ptr@VImage@Render@Scaleform@f4m_14232d2f0@@@Scaleform@f4m_14232d2f0@@$01@23@UArrayDefaultPolicy@23@@Scaleform@f4m_14232d2f0@@QEAAXPEBX_K@Z": "?ResizeNoConstruct@?$ArrayDataBase@V?$Ptr@VImage@Render@Scaleform@@@Scaleform@@U?$AllocatorLH@V?$Ptr@VImage@Render@Scaleform@@@Scaleform@@$01@2@UArrayDefaultPolicy@2@@Scaleform@@QEAAXPEBX_K@Z",
-"?Scaleform_Memory_pGlobalHeap@Memory@Scaleform@f4m_14232ee90@@2PEAVMemoryHeap@23@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",
-"?createGradientImage@PrimitiveFillManager@Render@Scaleform@f4m_14232ee90@@AEAAPEAVImage@234@PEAVGradientData@234@M@Z": "?createGradientImage@PrimitiveFillManager@Render@Scaleform@@AEAAPEAVImage@23@PEAVGradientData@23@M@Z",
-"?updateFillMatrixCache@ComplexMesh@Render@Scaleform@f4m_14232d2f0@@AEAAXAEBV?$Matrix2x4@M@234@@Z": "?updateFillMatrixCache@ComplexMesh@Render@Scaleform@@AEAAXAEBV?$Matrix2x4@M@23@@Z",
-"?updateFillMatrixCache@ComplexMesh@Render@Scaleform@f4m_14232f4d0@@AEAAXAEBV?$Matrix2x4@M@234@@Z": "?updateFillMatrixCache@ComplexMesh@Render@Scaleform@@AEAAXAEBV?$Matrix2x4@M@23@@Z",
-"?updateFills@ComplexMesh@Render@Scaleform@f4m_14232f4d0@@AEAA_NXZ": "?updateFills@ComplexMesh@Render@Scaleform@@AEAA_NXZ"
+"?updateFillMatrixCache@ComplexMesh@Render@Scaleform@f4m_14232d2f0@@AEAAXAEBV?$Matrix2x4@M@234@@Z": "?updateFillMatrixCache@ComplexMesh@Render@Scaleform@@AEAAXAEBV?$Matrix2x4@M@23@@Z"
 },
 "3": {
 "?AddRef@RefCountVImpl@Scaleform@f4m_14232c560@@QEAAXXZ": "?AddRef@RefCountImpl@Scaleform@@QEAAXXZ",
@@ -38,13 +26,7 @@
 "__ImageBase": "_sub_140000000"
 },
 "4": {
-"?MatrixPoolImpl_HMatrixConstants_MatrixElementSizeTable@HMatrixConstants@MatrixPoolImpl@Render@Scaleform@f4m_14232f270@@2PAUElementsInfo@12345@A": "?MatrixElementSizeTable@HMatrixConstants@MatrixPoolImpl@Render@Scaleform@@2PAUElementsInfo@1234@A",
-"?MatrixPoolImpl_HMatrix_NullHandle@HMatrix@MatrixPoolImpl@Render@Scaleform@f4m_14232f270@@0UEntryHandle@2345@A": "?NullHandle@HMatrix@MatrixPoolImpl@Render@Scaleform@@0UEntryHandle@234@A",
-"?Render_Matrix2x4_Identity@?$Matrix2x4@M@Render@Scaleform@f4m_14232f270@@2V1234@A": "?Identity@?$Matrix2x4@M@Render@Scaleform@@2V123@A",
 "?Resize@?$ArrayData@V?$Matrix2x4@M@Render@Scaleform@f4m_14232f330@@U?$AllocatorLH@V?$Matrix2x4@M@Render@Scaleform@f4m_14232f330@@$01@34@UArrayDefaultPolicy@34@@Scaleform@f4m_14232f330@@QEAAX_K@Z": "?Resize@?$ArrayData@V?$Matrix2x4@M@Render@Scaleform@@U?$AllocatorLH@V?$Matrix2x4@M@Render@Scaleform@@$01@3@UArrayDefaultPolicy@3@@Scaleform@@QEAAX_K@Z",
-"?SetMatrix2D@HMatrix@MatrixPoolImpl@Render@Scaleform@f4m_14232f270@@QEAAXAEBV?$Matrix2x4@M@345@@Z": "?SetMatrix2D@HMatrix@MatrixPoolImpl@Render@Scaleform@@QEAAXAEBV?$Matrix2x4@M@34@@Z",
-"?SetTextureMatrix@HMatrix@MatrixPoolImpl@Render@Scaleform@f4m_14232f270@@QEAAXAEBV?$Matrix2x4@M@345@I@Z": "?SetTextureMatrix@HMatrix@MatrixPoolImpl@Render@Scaleform@@QEAAXAEBV?$Matrix2x4@M@34@I@Z",
-"?uncachePrimitive@FilterPrimitive@Render@Scaleform@f4m_14232f270@@MEAAX_K@Z": "?uncachePrimitive@FilterPrimitive@Render@Scaleform@@MEAAX_K@Z",
 "?updateFillMatrixCache@ComplexMesh@Render@Scaleform@f4m_14232f330@@AEAAXAEBV?$Matrix2x4@M@234@@Z": "?updateFillMatrixCache@ComplexMesh@Render@Scaleform@@AEAAXAEBV?$Matrix2x4@M@23@@Z"
 },
 "6": {
@@ -147,9 +129,7 @@
 "?Scaleform_RefCountImplCore_dtor@f4m_14232ae90@@YAXPEAUResourceOwner@1@@Z": "??1RefCountImplCore@Scaleform@@UEAA@XZ",
 "?Scaleform_RefCountImplCore_dtor@f4m_14232af80@@YAXPEAX@Z": "??1RefCountImplCore@Scaleform@@UEAA@XZ",
 "?Scaleform_RefCountImplCore_dtor@f4m_14232b270@@YAXPEAUEntryOwner@1@@Z": "??1RefCountImplCore@Scaleform@@UEAA@XZ",
-"?Scaleform_RefCountImpl_AddRef@RefCountImpl@Scaleform@f4m_14232ed50@@QEAAXXZ": "?AddRef@RefCountImpl@Scaleform@@QEAAXXZ",
 "?Scaleform_RefCountImpl_AddRef@f4m_14232d770@@YAX_J@Z": "?AddRef@RefCountImpl@Scaleform@@QEAAXXZ",
-"?Scaleform_RefCountImpl_Release@RefCountImpl@Scaleform@f4m_14232ed50@@QEAAXXZ": "?Release@RefCountImpl@Scaleform@@QEAAXXZ",
 "?Scaleform_RefCountImpl_Release@f4m_14232af80@@YAPEAXPEAX@Z": "?Release@RefCountImpl@Scaleform@@QEAAXXZ",
 "?Scaleform_RefCountImpl_Release@f4m_14232b360@@YAXPEAX@Z": "?Release@RefCountImpl@Scaleform@@QEAAXXZ",
 "?Scaleform_RefCountImpl_Release@f4m_14232d770@@YAE_J@Z": "?Release@RefCountImpl@Scaleform@@QEAAXXZ",
@@ -157,7 +137,6 @@
 "?Scaleform_RefCountNTSImpl_Release@f4m_14232b270@@YAXPEAX@Z": "?Release@RefCountNTSImpl@Scaleform@@QEBAXXZ",
 "?Scaleform_Render_GetMergedFillType@f4m_14232d0c0@@YAEIII@Z": "?GetMergedFillType@Render@Scaleform@@YA?AW4PrimitiveFillType@12@W4FillType@12@0I@Z",
 "?Scaleform_Render_PrimitiveFill_FormatCheck@Render@Scaleform@f4m_14232bee0@@3PAPEBDA": "?PrimitiveFill_FormatCheck@Render@Scaleform@@3PAPEBDA",
-"?SetMesh@Primitive@Render@Scaleform@f4m_14232ed50@@QEAAXIPEAVMesh@234@@Z": "?SetMesh@Primitive@Render@Scaleform@@QEAAXIPEAVMesh@23@@Z",
 "?init_Identity@f4m_142b24920@@YAXXZ": "`dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity''",
 "?memmove_f@f4m_14232de40@@YAPEAXPEAXPEBX_K@Z": "memmove",
 "ComplexMesh_FillRecord_scalar_deleting_destructor": "??_GFillRecord@ComplexMesh@Render@Scaleform@@QEAAPEAXI@Z",

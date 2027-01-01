@@ -14149,24 +14149,6 @@ void SlotPool::BSTObjectArena_ClearFront_2(bool releaseBlock)
 }
 }   // namespace f4m_140e8d650
 
-// @f4 0x142aa8890
-// `dynamic initializer for '`anonymous namespace'::EditorDeadClothCacheExtraData::ExtraDataStr''   aiprocess_middlehigh.cpp:10069
-namespace f4m_142aa88a0 {
-class BSFixedString;
-
-extern BSFixedString DAT_145ac79d0;
-extern BSFixedString* BSFixedString_ctor(BSFixedString* string, const char* text);
-extern int atexit_f(void (*callback)());
-extern void destroy_ExtraDataStr();
-
-// src: The initializer's string literal supplies the name.
-void InitializeCcedFixedString()
-{
-    BSFixedString_ctor(&DAT_145ac79d0, "CCED");
-    atexit_f(destroy_ExtraDataStr);
-}
-}   // namespace f4m_142aa88a0
-
 // @f4 0x142aa89d0
 // `dynamic initializer for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureSandboxParamTypes>::ProcedureTypeName''   bgsprocedure.h:361
 namespace f4m_142aa89e0 {
@@ -14338,54 +14320,6 @@ void init_TypeName_10()
 }
 }   // namespace f4m_142aa8b40
 
-// @f4 0x142aa8b50
-// `anonymous namespace'::`dynamic initializer for 'CommandedActorDataSpinLock''   aiprocess_middlehigh.cpp:302
-namespace f4m_142aa8b60 {
-extern int DAT_145ac79b4;
-
-void init_CommandedActorDataSpinLock()
-{
-    DAT_145ac79b4 = 0;
-}
-}   // namespace f4m_142aa8b60
-
-// @f4 0x142aa8bd0
-// `anonymous namespace'::`dynamic initializer for 'MountNodeCreateLock''   aiprocess_middlehigh.cpp:5124
-namespace f4m_142aa8be0 {
-extern int DAT_145ac79cc;
-
-void init_MountNodeCreateLock()
-{
-    DAT_145ac79cc = 0;
-}
-}   // namespace f4m_142aa8be0
-
-// @f4 0x142aa8be0
-// `dynamic initializer for 'WeaponCullBooleanMask''   aiprocess_middlehigh.cpp:213
-namespace f4m_142aa8bf0 {
-extern uint32_t WeaponCullBooleanNumBits_f;
-extern uint32_t WeaponCullBooleanMask_f;
-
-// Stores a mask of the low N bits (N at 0x145ac7994) into 0x145ac79a8.
-void init_WeaponCullBooleanMask()
-{
-    WeaponCullBooleanMask_f = (1 << WeaponCullBooleanNumBits_f) - 1;
-}
-}   // namespace f4m_142aa8bf0
-
-// @f4 0x142aa8c00
-// `dynamic initializer for 'WeaponCullBooleanNumBits''   aiprocess_middlehigh.cpp:209
-namespace f4m_142aa8c10 {
-extern int WeaponCullCounterNumBits;
-extern int WeaponCullBooleanNumBits_f;
-
-// Static initialiser: the remaining slot count out of eight.
-void init_WeaponCullBooleanNumBits()
-{
-    WeaponCullBooleanNumBits_f = 8 - WeaponCullCounterNumBits;
-}
-}   // namespace f4m_142aa8c10
-
 // @f4 0x142aa9180
 // `anonymous namespace'::`dynamic initializer for 'spPoseBoundUnitBoxShape''   aiprocess_middlehigh.cpp:1009
 namespace f4m_142aa9190 {
@@ -14445,17 +14379,6 @@ void destroy_DoorRefListCrime()
     MiddleHighProcessData_DoorRefListCrime = 0;
 }
 }   // namespace f4m_142bdf960
-
-// @f4 0x142bdf9e0
-// `dynamic atexit destructor for '`anonymous namespace'::EditorDeadClothCacheExtraData::ExtraDataStr''
-namespace f4m_142bdf9f0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char DAT_145ac79d0;
-void BSFixedString_dtor(void *object);
-
-void destroy_ExtraDataStr() { BSFixedString_dtor(&DAT_145ac79d0); }
-}   // namespace f4m_142bdf9f0
 
 // @f4 0x142bdfac0
 // `dynamic atexit destructor for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureSandboxParamTypes>::ProcedureTypeName''

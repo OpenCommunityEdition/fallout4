@@ -82,7 +82,7 @@ IDebugTextPage *DebugTextAnimation::_DTPFactory::_FactoryNew(TESObjectREFR *apRe
     return new DebugTextAnimation(apRefr);
 }
 
-IMPLEMENT_DEBUG_TEXT_PAGE(DebugTextAnimation, "Animation")
+
 
 DebugTextAnimation::AnimEventSink DebugTextAnimation::EventSinkS;
 

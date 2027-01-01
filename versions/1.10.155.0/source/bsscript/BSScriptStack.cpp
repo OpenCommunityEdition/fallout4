@@ -8,6 +8,7 @@
 #include "bsscript/bsscriptstack.h"
 #include "bsscript/bsscripttypeinfo.h"
 #include "bsscript/bsscriptvariable.h"
+#include "bssystem/bsfixedstring.h"
 #include "bssystem/bstsmartpointer.h"
 #include "shared/tesforms/gameplay/genericstack.h"
 
@@ -15,6 +16,9 @@
 #define BS_FILE "BSScriptStack.cpp"
 
 namespace BSScript { namespace {
+
+BSFixedString sEmptyStackTraceC("<empty stack>");
+BSFixedString sSaveFilenameC("<savegame>");
 
 const char *StackStateToString(BSScript::Stack::State aeState) {
     const char *sretVal = "<invalid stack state>";

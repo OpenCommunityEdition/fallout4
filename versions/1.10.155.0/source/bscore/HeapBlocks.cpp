@@ -43,3 +43,22 @@ HeapBlockFreeHead *RightLeft::QOtherSide(HeapBlockFreeHead *apNode) {
 }
 
 }  // namespace
+
+HeapBlockFreeHead *HeapBlockFreeHead::TreeSearch(HeapBlockFreeHead *apTreeRoot, unsigned __int64 auiMinimumSize) {
+    HeapBlockFreeHead *pbestNode = 0;
+    unsigned __int64 uibestSize = 0xffffffffffffffff;
+    while (apTreeRoot) {
+        if (uibestSize == auiMinimumSize)
+            break;
+        unsigned __int64 uinodeSize = apTreeRoot->GetSize();
+        if (auiMinimumSize <= uinodeSize && uinodeSize < uibestSize) {
+            pbestNode = apTreeRoot;
+            uibestSize = uinodeSize;
+        }
+        if (auiMinimumSize < uinodeSize) {
+            apTreeRoot = apTreeRoot->QLeftChild();
+        } else if (auiMinimumSize > uinodeSize)
+            apTreeRoot = apTreeRoot->QRightChild();
+    }
+    return pbestNode;
+}

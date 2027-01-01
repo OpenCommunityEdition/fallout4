@@ -10,6 +10,8 @@
 #include "havok/common/base/math/vector/hkvector4f.h"
 #include "havok/common/base/object/hkbaseobject.h"
 #include "havok/common/base/object/hkreferencedobject.h"
+#include "havok/physics/constraint/data/ragdoll/hkpragdollconstraintdata.h"
+#include "havok/physics2012/dynamics/entity/hkprigidbody.h"
 #include "havok/source/physics/constraint/data/hkpconstraintdata.h"
 #include "havok/source/physics/constraint/data/ragdoll/hkpragdollconstraintdata.h"
 
@@ -18,6 +20,12 @@
 
 NiImplementRTTI(bhkRagdollConstraint, bhkConstraint);
 
+void hkRagdollConstraintCinfo::SetInWorldSpace(hkpRigidBody *apBodyA, hkpRigidBody *apBodyB, const hkVector4f &arPivot, const hkVector4f &arTwistAxisW, const hkVector4f &arPlaneAxisW) {
+    hkpRagdollConstraintData *pdata = static_cast<hkpRagdollConstraintData *>(pData);
+    if (pdata)
+        pdata->setInWorldSpace(apBodyA->getTransform(), apBodyB->getTransform(), arPivot, arTwistAxisW, arPlaneAxisW);
+}
+
 void hkRagdollConstraintCinfo::SetInBodySpace(hkVector4f &arPivotInA, hkVector4f &arPivotInB, hkVector4f &arPlaneInA,
                                               hkVector4f &arPlaneInB, hkVector4f &arTwistInA, hkVector4f &arTwistInB) {
     if (pData)
@@ -25,9 +33,59 @@ void hkRagdollConstraintCinfo::SetInBodySpace(hkVector4f &arPivotInA, hkVector4f
             arTwistInB);
 }
 
+void hkRagdollConstraintCinfo::SetConeMinAngle(float afVal) {
+    hkpRagdollConstraintData *pdata = static_cast<hkpRagdollConstraintData *>(pData);
+    if (pdata)
+        pdata->setConeAngularLimit(afVal);
+}
+
+void hkRagdollConstraintCinfo::SetPlaneMinAngle(float afVal) {
+    hkpRagdollConstraintData *pdata = static_cast<hkpRagdollConstraintData *>(pData);
+    if (pdata)
+        pdata->setPlaneMinAngularLimit(afVal);
+}
+
+void hkRagdollConstraintCinfo::SetPlaneMaxAngle(float afVal) {
+    hkpRagdollConstraintData *pdata = static_cast<hkpRagdollConstraintData *>(pData);
+    if (pdata)
+        pdata->setPlaneMaxAngularLimit(afVal);
+}
+
+void hkRagdollConstraintCinfo::SetTwistMinAngle(float afVal) {
+    hkpRagdollConstraintData *pdata = static_cast<hkpRagdollConstraintData *>(pData);
+    if (pdata)
+        pdata->setTwistMinAngularLimit(afVal);
+}
+
+void hkRagdollConstraintCinfo::SetTwistMaxAngle(float afVal) {
+    hkpRagdollConstraintData *pdata = static_cast<hkpRagdollConstraintData *>(pData);
+    if (pdata)
+        pdata->setTwistMaxAngularLimit(afVal);
+}
+
 void hkRagdollConstraintCinfo::SetMaxFrictionTorque(float afVal) {
     if (pData)
         static_cast<hkpRagdollConstraintData *>(pData)->setMaxFrictionTorque(afVal);
+}
+
+void hkRagdollConstraintCinfo::SetPivotInB(hkVector4f &arPivot) {
+    hkpRagdollConstraintData *pdata = static_cast<hkpRagdollConstraintData *>(pData);
+    if (pdata)
+        pdata->m_atoms.m_transforms.m_transformB.getTranslation() = arPivot;
+}
+
+const hkVector4f &hkRagdollConstraintCinfo::GetPivotInB() {
+    hkpRagdollConstraintData *pdata = static_cast<hkpRagdollConstraintData *>(pData);
+    return pdata ? pdata->m_atoms.m_transforms.m_transformB.getTranslation() : hkVector4f::getZero();
+}
+
+void hkRagdollConstraintCinfo::ApplyScale(float afScale, hkpConstraintData *apInfo) {
+    if (apInfo && afScale != 1.0f) {
+        hkpRagdollConstraintData *pdata = static_cast<hkpRagdollConstraintData *>(apInfo);
+        hkSimdFloat32 scale(afScale);
+        pdata->m_atoms.m_transforms.m_transformA.getTranslation().mul4(scale);
+        pdata->m_atoms.m_transforms.m_transformB.getTranslation().mul4(scale);
+    }
 }
 
 unsigned int hkRagdollConstraintCinfo::CreateData() {

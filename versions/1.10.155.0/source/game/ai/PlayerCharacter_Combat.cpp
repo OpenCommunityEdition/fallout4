@@ -1,4 +1,3 @@
-#include "bscore/bstarray.h"
 #include "bsmain/xinisetting.h"
 #include "game/ai/actor.h"
 #include "game/ai/aiprocess.h"
@@ -6,9 +5,13 @@
 #include "game/ai/combat/combatmanager.h"
 #include "game/ai/playercharacter.h"
 #include "game/ai/playercharacter_combat.local.h"
+#include "game/ai/processlists.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "shared/misc/bipedanim.h"
+#include "shared/tesforms/character/bgsequipindex.h"
 #include "shared/tesforms/character/bgsequipslot.h"
+#include "shared/tesforms/world/imagespacemodifierinstance.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
 
 namespace { float CalculatePickHitFraction(const NiPoint3 &, const NiPoint3 &, bool); }
@@ -27,12 +30,16 @@ int PlayerCharacter::GetNumberActorsInCombat() {
     return pCombatGroup ? pCombatGroup->GetTargetCount() : 0;
 }
 
+void PlayerCharacter::RemoveActorFromPlayercombatList(Actor *apActor) {
+    if (pCombatGroup)
+        pCombatGroup->RemoveTarget(apActor);
+}
+
 void PlayerCharacter::AddActorToPlayerCombatList(Actor *apActor) {
     bool bcreateCombatGroup = !pCombatGroup;
     if (bcreateCombatGroup) {
-        CombatGroup *obj = CombatManager::QInstance().CreateCombatGroup();
-        pCombatGroup = obj;
-        obj->AddMember(this);
+        pCombatGroup = CombatManager::QInstance().CreateCombatGroup();
+        pCombatGroup->AddMember(this);
     }
     pCombatGroup->AddTarget(apActor);
     if (bcreateCombatGroup)
@@ -41,11 +48,19 @@ void PlayerCharacter::AddActorToPlayerCombatList(Actor *apActor) {
 
 PlayerEvaluateCombatFunctor::PlayerEvaluateCombatFunctor() : uiActiveCombatantCount(0), uiTotalCombatantCount(0) {}
 
+bool PlayerEvaluateCombatFunctor::operator()(CombatGroup *apCombatGroup) {
+    bool bresult = false;
+    if (apCombatGroup->IsTarget(pPlayer)) {
+        uiTotalCombatantCount += apCombatGroup->GetMemberCount();
+        bresult = !apCombatGroup->IsSearching();
+    }
+    return bresult;
+}
+
 void PlayerCharacter::StopPlayerCombat() {
-    CombatGroup *ptr = pCombatGroup;
-    if (ptr) {
-        ptr->RemoveMember(this);
-        pCombatGroup = 0;
+    if (pCombatGroup) {
+        pCombatGroup->RemoveMember(this);
+        pCombatGroup = nullptr;
         NotifyCombatStateChanged(ACTOR_COMBAT_STATE_NONE);
     }
 }
@@ -61,6 +76,17 @@ bool CheckLineOfFire(const NiPoint3 &arLocation, const NiPoint3 &arVector) {
 }
 
 }  // namespace
+
+void PlayerCharacter::StopIronSightsImageSpace() {
+    if (spIronsightsDOFInstance) {
+        ImageSpaceModifierInstance::Stop(spIronsightsDOFInstance);
+        spIronsightsDOFInstance = nullptr;
+    }
+}
+
+float PlayerCharacter::GetAutoAimDistance() const {
+    return NiPoint3A(BulletAutoAim - GetLocationOnReference()).Length();
+}
 
 SettingT<INISettingCollection> fMagnetismZeroInputFalloffSec("fMagnetismZeroInputFalloffSec:Combat", 0.33f);
 SettingT<INISettingCollection> fMagnetismMinActorWidth("fMagnetismMinActorWidth:Combat", 60.0f);
@@ -116,8 +142,25 @@ const NiPoint3 &ActorTargetFinder::QAimingPos() const {
 
 }  // namespace PlayerMagnetismUtil
 
+void PlayerCharacter::AttachArrow(const BSTSmartPointer<BipedAnim> &, BGSEquipIndex aEquipIndex) {
+    Actor::AttachArrow(GetBiped(false), aEquipIndex);
+    Actor::AttachArrow(GetBiped(true), aEquipIndex);
+}
+
+void PlayerCharacter::DetachArrow(const BSTSmartPointer<BipedAnim> &, BGSEquipIndex aEquipIndex) {
+    Actor::DetachArrow(GetBiped(false), aEquipIndex);
+    Actor::DetachArrow(GetBiped(true), aEquipIndex);
+}
+
+void PlayerCharacter::ClearLastOneHandItems() {
+    LastOneHandItemArray.Clear(true);
+}
+
 void PlayerCharacter::AddLastOneHandItem(const EquippedItem &arEquippedItem) {
-    const BGSEquipSlot *rax = arEquippedItem.QEquipSlot();
-    if (rax->QParentCount() < 2)
+    if (arEquippedItem.QEquipSlot()->QParentCount() < 2)
         LastOneHandItemArray.Add(arEquippedItem);
+}
+
+const EquippedItem &PlayerCharacter::GetLastOneHandItem(unsigned int auiIndex) const {
+    return LastOneHandItemArray.GetAt(auiIndex);
 }

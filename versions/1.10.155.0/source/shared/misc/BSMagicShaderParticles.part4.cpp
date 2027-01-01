@@ -1266,31 +1266,3 @@ int BSVisit_TraverseScenegraphAVObjects(TraversalNode* node, TraversalVisitor* v
     return result;
 }
 }   // namespace f4m_1401cd900
-
-// @f4 0x1429af9b0
-// `anonymous namespace'::`dynamic initializer for 'MSParticleRootName''   bsmagicshaderparticles.cpp:26
-namespace f4m_1429af9c0 {
-struct BSFixedString;
-extern BSFixedString MSParticleRootName_f;
-void BSFixedString_ctor(BSFixedString* string, const char* text);
-void destroy_MSParticleRootName();
-int atexit_f(void (*function)());
-
-// Builds the global "Magic Shader Particles" string and schedules its release.  src: STRING "Magic Shader Particles"
-int init_MSParticleRootName()
-{
-    BSFixedString_ctor(&MSParticleRootName_f, "Magic Shader Particles");
-    return atexit_f(destroy_MSParticleRootName);
-}
-}   // namespace f4m_1429af9c0
-
-// @f4 0x142b59bd0
-// `anonymous namespace'::`dynamic atexit destructor for 'MSParticleRootName''
-namespace f4m_142b59be0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char MSParticleRootName_f;
-void BSFixedString_dtor(void *object);
-
-void destroy_MSParticleRootName() { BSFixedString_dtor(&MSParticleRootName_f); }
-}   // namespace f4m_142b59be0

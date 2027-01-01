@@ -1,27 +1,13 @@
 {
-"2": {
-"??1BSShaderMaterial@f4m_142889ef0@@UEAA@XZ": "??1BSShaderMaterial@@UEAA@XZ",
-"??1BSWaterShaderMaterial@f4m_142889ef0@@UEAA@XZ": "??1BSWaterShaderMaterial@@UEAA@XZ",
-"??_7BSWaterShaderMaterial@f4m_142889ef0@@6B@": "??_7BSWaterShaderMaterial@@6B@"
-},
-"3": {
-"?DoIsCopy@BSWaterShaderMaterial@f4m_14288a650@@QEAA_NPEBVBSShaderMaterial@2@@Z": "?DoIsCopy@BSWaterShaderMaterial@@EEBA_NPEBVBSShaderMaterial@@@Z"
-},
 "4": {
 "??0NiPlane@f4m_14288a3d0@@QEAA@XZ": "??0NiPlane@@QEAA@XZ",
 "?BSCRC32_CRC@f4m_14288aa50@@YAIPEAUObject@1@I@Z": "??$CRC@UDatabuffer@?1??ComputeCRC32@BSWaterShaderMaterial@@UEBAII_N@Z@@BSCRC32@@YAIAEBUDatabuffer@?1??ComputeCRC32@BSWaterShaderMaterial@@UEBAII_N@Z@I@Z",
 "?BSCRC32_CRC_2@f4m_14288aa80@@YAIPEBXIPEAX@Z": "??$CRC@UDatabuffer@?1??ComputeCRC32@BSWaterShaderMaterial@@UEBAII_N@Z@U?$BSIntToType@$0MM@@@@BSCRC32@@YAIAEBUDatabuffer@?1??ComputeCRC32@BSWaterShaderMaterial@@UEBAII_N@Z@IU?$BSIntToType@$0MM@@@@Z",
 "?BSCRC32_GenerateCRC@f4m_14288aa50@@YAXPEAUHandle@1@PEAUObject@1@HI@Z": "?GenerateCRC@BSCRC32@@YAXAEAIPEIBXII@Z",
 "?BSCRC32_GenerateCRC@f4m_14288aa80@@YAXPEAIPEBXII@Z": "?GenerateCRC@BSCRC32@@YAXAEAIPEIBXII@Z",
-"?BSWaterShaderMaterial_dtor@f4m_14288ab40@@YAXPEAVBSWaterShaderMaterial@1@@Z": "??1BSWaterShaderMaterial@@UEAA@XZ",
-"?BSWaterShaderMaterial_scalar_deleting_destructor@BSWaterShaderMaterial@f4m_14288ab40@@QEAAPEAV12@I@Z": "??_EBSWaterShaderMaterial@@UEAAPEAXI@Z",
 "?ComputeCRC32@BSShaderMaterial@f4m_14288a3d0@@UEBAII_N@Z": "?ComputeCRC32@BSShaderMaterial@@UEBAII_N@Z",
 "?ComputeCRC32@BSWaterShaderMaterial@f4m_14288a3d0@@UEBAII_N@Z": "?ComputeCRC32@BSWaterShaderMaterial@@UEBAII_N@Z",
-"?DAT_1438cc980@f4m_14288ab40@@3UMemoryManager@1@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@f4m_14288ab40@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
 "?GenerateCRC@BSCRC32@f4m_14288a3d0@@YAXAEAIPEIBXII@Z": "?GenerateCRC@BSCRC32@@YAXAEAIPEIBXII@Z",
-"?MemoryManager_Deallocate@f4m_14288ab40@@YAXPEAUMemoryManager@1@PEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
-"?MemoryManager_UpdateInitState@f4m_14288ab40@@YAXPEAUMemoryManager@1@PEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "?NiPlane_ctor@f4m_14288aab0@@YAXPEAX@Z": "??0NiPlane@@QEAA@XZ",
 "?f_2_Databuffer_ctor@f4m_14288aab0@@YAPEAUObject@1@PEAU21@@Z": "??0Databuffer@?1??ComputeCRC32@BSWaterShaderMaterial@@UEBAII_N@Z@QEAA@XZ"
 }

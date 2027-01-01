@@ -1,4 +1,5 @@
 #include "bsmain/bspointerhandle.h"
+#include "bsmain/setting.h"
 #include "bsmain/xinisetting.h"
 #include "bssystem/bsfixedstring.h"
 #include "game/interface/hud/hudmarkerdata.h"
@@ -11,6 +12,8 @@ namespace nsHUDMarkerData { const BSFixedStringCS &QCSPlayerSet(); }
 namespace nsHUDMarkerData { const BSFixedStringCS &QCSQuest(); }
 namespace nsHUDMarkerData { const BSFixedStringCS &QCSQuestDoor(); }
 namespace nsHUDMarkerData { const BSFixedStringCS &QCSRecon(); }
+extern SettingT<GameSettingCollection> iMapMarkerFullAlphaDistance;
+extern SettingT<GameSettingCollection> iMapMarkerFadeStartDistance;
 extern SettingT<GameSettingCollection> fFloatQuestMarkerMaxDistance;
 
 SettingT<INISettingCollection> fCompMarkerHeight("fCompMarkerHeight:Interface", 18.0f);
@@ -533,6 +536,11 @@ const BSFixedStringCS &QCSOperatorsMarker() {
 }
 
 }  // namespace nsHUDMarkerData
+
+float HUDMarkerData::fMarkerRevealDistSqr = static_cast<float>(iMapMarkerFadeStartDistance.Int() * iMapMarkerFadeStartDistance.Int());
+
+float HUDMarkerData::fMarkerFullAlphaDistanceSqr =
+    static_cast<float>(iMapMarkerFullAlphaDistance.Int() * iMapMarkerFullAlphaDistance.Int());
 
 const BSFixedStringCS &HUDMarkerData::GetMajorFrame() const {
     switch (eMarkerIconType) {

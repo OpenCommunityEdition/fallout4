@@ -654,34 +654,6 @@ __m128* hkGeometryProcessing_computeMedian_2(__m128* result, const __m128* a, co
 }
 }   // namespace f4m_1418064b0
 
-// @f4 0x1418064d0
-// hkGeometryProcessing::weldVertices   hkgeometryprocessing.cpp:724
-namespace f4m_1418064e0 {
-struct VisitorContext_1418064e0
-{
-    uint8_t data[0xa0];
-};
-
-extern uint8_t DAT_143828620;
-
-void hkgpMesh_ctor(VisitorContext_1418064e0* context);
-void hkgpMesh_appendFromGeometry(VisitorContext_1418064e0* context, void* target, uint8_t* filter,
-                   int flags, uint8_t a, uint8_t b);
-void hkGeometry_clear(void* target);
-void hkgpMesh_appendToGeometry(VisitorContext_1418064e0* context, void* target, int mode);
-void hkgpMesh_dtor(VisitorContext_1418064e0* context);
-
-void hkGeometryProcessing_weldVertices(void* target)
-{
-    VisitorContext_1418064e0 context;
-    hkgpMesh_ctor(&context);
-    hkgpMesh_appendFromGeometry(&context, target, &DAT_143828620, -1, 0, 0);
-    hkGeometry_clear(target);
-    hkgpMesh_appendToGeometry(&context, target, 0);
-    hkgpMesh_dtor(&context);
-}
-}   // namespace f4m_1418064e0
-
 // @f4 0x1418065a0
 // hkGeometryProcessing::computeSurfaceArea   hkgeometryprocessing.cpp:741
 namespace f4m_1418065b0 {

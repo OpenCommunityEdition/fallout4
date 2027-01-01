@@ -5,6 +5,14 @@
 #include "gamebryo/corelibs/nimain/bsdynamictrishape.h"
 #include "gamebryo/corelibs/nimain/nirefobject.h"
 
+extern const float DEG_1;
+
+namespace {
+
+const float OBSTACLE_MIN_ANGLE_DELTA = DEG_1 * 5.0f;
+
+}  // namespace
+
 BSNavmeshObstacleData::BSNavmeshObstacleData() : iLastUpdateTime(0), SourceFormID(0xFFFFFFFF), SourceScale(1.0f), bActive(true),
                                              bExterior(true), bExternallyControlled(false) {}
 

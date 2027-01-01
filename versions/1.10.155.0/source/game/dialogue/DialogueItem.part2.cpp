@@ -270,26 +270,6 @@ Record_140ca0ae0* DialogueItem_op_assign(Record_140ca0ae0* self, Record_140ca0ae
 }
 }   // namespace f4m_140ca0ae0
 
-// @f4 0x140ca0bc0
-// DialogueItem::NextResponse   dialogueitem.cpp:151
-namespace f4m_140ca0bd0 {
-// name: cursor advance
-
-// src: reasoned name (advances a cursor field while it is below a count field, returning whether it did)
-bool TryAdvanceIndex_140ca0bd0(void* self)
-{
-    uint32_t index = *reinterpret_cast<uint32_t*>(static_cast<char*>(self) + 0x38);
-    uint32_t count = *reinterpret_cast<uint32_t*>(static_cast<char*>(self) + 0x10);
-    bool advanced = index < count;
-    if (advanced) {
-        uint32_t next = index + 1;
-        *reinterpret_cast<uint32_t*>(static_cast<char*>(self) + 0x38) = next;
-        advanced = next < count;
-    }
-    return advanced;
-}
-}   // namespace f4m_140ca0bd0
-
 // @f4 0x140ca0c30
 // DialogueItem::RunResult   dialogueitem.cpp:174
 namespace f4m_140ca0c40 {
@@ -371,61 +351,6 @@ void Owner_140ca0cc0::DialogueItem_RunStartSceneOnEndResult()
     }
 }
 }   // namespace f4m_140ca0cc0
-
-// @f4 0x140ca0d20
-// DialogueItem::SetCurrentResponse   dialogueitem.cpp:188
-namespace f4m_140ca0d30 {
-struct SearchArray
-{
-    void** entries;
-    uint8_t unknown008[0x8];
-    uint32_t count;
-    uint8_t unknown014[0x24];
-    uint32_t found;
-};
-
-void DialogueItem_SetCurrentResponse(SearchArray* array, void* target)
-{
-    if (target != 0)
-    {
-        uint32_t count = array->count;
-        int index = -1;
-        uint32_t i = 0;
-        for (; i < count && index == -1; ++i)
-        {
-            if (array->entries[i] == target)
-                index = i;
-        }
-        if (index != -1)
-            array->found = index;
-    }
-    else
-    {
-        array->found = 0xffffffff;
-    }
-}
-}   // namespace f4m_140ca0d30
-
-// @f4 0x140ca0d80
-// DialogueItem::GetDialogueResponseIndex   dialogueitem.cpp:212
-namespace f4m_140ca0d90 {
-struct PointerArray {
-    void** data;
-    void* reserved;
-    unsigned size;
-};
-
-int DialogueItem_GetDialogueResponseIndex(PointerArray* self, void* target) {
-    int found = -1;
-    for (unsigned i = 0; i < self->size; i++) {
-        if (found != -1)
-            break;
-        if (self->data[i] == target)
-            found = i;
-    }
-    return found == -1 ? 0 : found;
-}
-}   // namespace f4m_140ca0d90
 
 // @f4 0x140ca0e50
 // DialogueItem::SaveGame   dialogueitem.cpp:265

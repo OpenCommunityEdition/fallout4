@@ -15,7 +15,6 @@ class __declspec(dllexport) CombatInventoryItemSlot;
 class __declspec(dllexport) CombatProjectileAimController;
 class __declspec(dllexport) CombatInventoryItem;
 class __declspec(dllexport) AITimer;
-class __declspec(dllexport) CombatState;
 class __declspec(dllexport) CombatRange;
 
 #include "bsanimation/bshkbhkxdb.h"
@@ -67,7 +66,6 @@ class __declspec(dllexport) CombatRange;
 #include "game/ai/combat/combatptr.h"
 #include "game/ai/combat/combatstate.h"
 #include "game/ai/combat/combattacticalutilities.h"
-#include "game/ai/combat/combatthreatmap.h"
 #include "game/savegame/buffers/bgsloadformbuffer.h"
 #include "game/savegame/buffers/bgsloadgamebuffer.h"
 #include "game/savegame/buffers/bgssaveformbuffer.h"
@@ -351,6 +349,8 @@ template BSFixedString const & BSTScatterTableEntry<BSFixedString, CombatBlackbo
 template CombatStaticBlackboardMemberBase const * CombatStaticBlackboardMemberArray<CombatBehaviorStaticBlackboardBase<CombatBehaviorContextGrenade, CombatBehaviorContextBase>>::QMember(unsigned int) const;
 template unsigned int CombatStaticBlackboardMemberArray<CombatBehaviorStaticBlackboardBase<CombatBehaviorContextGrenade, CombatBehaviorContextBase>>::QMemberCount() const;
 template unsigned int CombatStaticBlackboardMemberArray<CombatBehaviorStaticBlackboardBase<CombatBehaviorContextGrenade, CombatBehaviorContextBase>>::QMemberSize() const;
+template struct Emit<AITimeStamp (CombatState::*)() const, &CombatState::QTargetLastSeenTimeStamp>;
+template struct Emit<bool (CombatState::*)() const, &CombatState::QTargetObstructed>;
 template BSTScatterTableEntry<unsigned int, CombatBlackboardFlag const *, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, CombatBlackboardFlag const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, CombatBlackboardFlag const *, ::BSTScatterTableDefaultKVStorage>>, 8>>::QTerminatorAddr();
 template BSTScatterTableEntry<BSFixedString, CombatBlackboardMemberBase const *, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, CombatBlackboardMemberBase const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, CombatBlackboardMemberBase const *, ::BSTScatterTableDefaultKVStorage>>, 8>>::QTerminatorAddr();
 template CombatBlackboardFlag const *const & BSTScatterTableDefaultKVStorage<unsigned int, CombatBlackboardFlag const *>::QValue() const;
@@ -404,6 +404,4 @@ template unsigned int CombatBehaviorStaticBlackboardBase<CombatBehaviorEquipCont
 template unsigned int CombatBehaviorContext<CombatBehaviorEquipContext>::GetObjectExtraSize();
 template CombatStaticBlackboardMemberArray<CombatBehaviorStaticBlackboardBase<CombatBehaviorEquipContext, CombatBehaviorContextBase>> & BSTSingletonImplicit<CombatStaticBlackboardMemberArray<CombatBehaviorStaticBlackboardBase<CombatBehaviorEquipContext, CombatBehaviorContextBase>>>::QInstance();
 template unsigned int CombatStaticBlackboardMemberArray<CombatBehaviorStaticBlackboardBase<CombatBehaviorEquipContext, CombatBehaviorContextBase>>::QMemberSize() const;
-template struct Emit<AITimeStamp (CombatState::*)() const, &CombatState::QTargetLastSeenTimeStamp>;
-template struct Emit<bool (CombatState::*)() const, &CombatState::QTargetObstructed>;
 #endif

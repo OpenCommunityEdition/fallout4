@@ -1,12 +1,4 @@
 {
-"2": {
-"??0Atoms@hkpHingeConstraintData@f4m_14192e760@@QEAA@XZ": "??0Atoms@hkpHingeConstraintData@@QEAA@XZ",
-"??0hkpHingeConstraintData@f4m_14192e760@@QEAA@XZ": "??0hkpHingeConstraintData@@QEAA@XZ",
-"??_7hkpHingeConstraintData@f4m_14192e760@@6B@": "??_7hkpHingeConstraintData@@6B@",
-"?DAT_143828620@f4m_14192e760@@3T__m128@@B": "?g_vectorfConstants@@3QBT__m128@@B+0x1d0",
-"?DAT_143828630@f4m_14192e760@@3T__m128@@B": "?g_vectorfConstants@@3QBT__m128@@B+0x1e0",
-"?DAT_143828640@f4m_14192e760@@3T__m128@@B": "?g_vectorfConstants@@3QBT__m128@@B+0x1f0"
-},
 "3": {
 "?setInBodySpace@hkpHingeConstraintData@f4m_14192e800@@QEAAXAEBVhkVector4f@@000@Z": "?setInBodySpace@hkpHingeConstraintData@@QEAAXAEBVhkVector4f@@000@Z"
 },

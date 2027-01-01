@@ -781,67 +781,6 @@ float GetMaximumSoundCategoryValue(const void *category) {
 }
 }   // namespace f4m_1404bd860
 
-// @f4 0x1404bdc70
-// BSTEventSource<BGSSoundCategoryUtils::MenuCategoryVolumeChangedEvent>::~BSTEventSource<BGSSoundCategoryUtils::MenuCategoryVolumeChangedEvent>
-namespace f4m_1404bdc80 {
-struct BGSSoundCategoryUtils_MenuCategoryVolumeChangedEventSink;  // BSTEventSink<BGSSoundCategoryUtils::MenuCategoryVolumeChangedEvent>
-
-// BSTArrayHeapAllocator: the heap block of a BSTArray.
-struct BSTArrayHeapAllocator {
-    void* data;
-    uint32_t capacity;
-
-    void BSTArrayHeapAllocator_Deallocate();  // BSTArrayHeapAllocator::Deallocate  // src: modding community (Buffout 4 PDB)
-    void BSTArrayHeapAllocator_dtor();  // BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-};
-
-// BSTArrayBase: the element count of a BSTArray.
-struct BSTArrayBase {
-    uint32_t size;
-
-    void BSTArrayBase_dtor();  // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-};
-
-// BSTArray<BSTEventSink<BGSSoundCategoryUtils::MenuCategoryVolumeChangedEvent>*, BSTArrayHeapAllocator>
-struct BGSSoundCategoryUtils_MenuCategoryVolumeChangedEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    // ~BSTArray: frees the block, then runs the base destructors.
-    void Destroy()
-    {
-        if (data) {
-            BSTArrayHeapAllocator_Deallocate();
-            size = 0;
-        }
-        BSTArrayBase_dtor();
-        BSTArrayHeapAllocator_dtor();
-    }
-};
-
-// BSSpinLock
-struct BSSpinLock {
-    uint32_t owningThread;
-    uint32_t lockCount;
-};
-
-// BSTEventSource<BGSSoundCategoryUtils::MenuCategoryVolumeChangedEvent>
-struct BGSSoundCategoryUtils_MenuCategoryVolumeChangedEventSource {
-    BSSpinLock lock;
-    BGSSoundCategoryUtils_MenuCategoryVolumeChangedEventSinkPtrArray sinks;
-    BGSSoundCategoryUtils_MenuCategoryVolumeChangedEventSinkPtrArray pendingRegisters;
-    BGSSoundCategoryUtils_MenuCategoryVolumeChangedEventSinkPtrArray pendingUnregisters;
-    bool notifying;
-
-    void BSTEventSource_dtor();  // ~BSTEventSource  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the three sink lists in reverse order of declaration.
-void BGSSoundCategoryUtils_MenuCategoryVolumeChangedEventSource::BSTEventSource_dtor()
-{
-    pendingUnregisters.Destroy();
-    pendingRegisters.Destroy();
-    sinks.Destroy();
-}
-}   // namespace f4m_1404bdc80
-
 // @f4 0x1404be150
 // BSISoundCategoryUtils::IsExclusiveFadeType   bsisoundcategory.h:34
 namespace f4m_1404be160 {
@@ -850,46 +789,6 @@ bool BSISoundCategoryUtils_IsExclusiveFadeType(unsigned int value)
     return value <= 0x2u;
 }
 }   // namespace f4m_1404be160
-
-// @f4 0x1429d0770
-// BGSSoundCategoryUtils::`dynamic initializer for 'MenuVolChangedSrc''   bgssoundcategory.cpp:59
-namespace f4m_1429d0780 {
-// src: PC_PDB_2019 0x1429d0780
-// BGSSoundCategoryUtils::`dynamic initializer for 'MenuVolChangedSrc''
-// Shared/TESForms/Gameplay/BGSSoundCategory.cpp
-
-extern volatile unsigned long long BGSSoundCategoryUtils_MenuVolChangedSrc;
-extern volatile unsigned int DAT_1459d9bd4;
-extern char DAT_1459d9bd8[];
-extern char DAT_1459d9be8[];
-extern char DAT_1459d9bf0[];
-extern char DAT_1459d9c00[];
-extern char DAT_1459d9c08[];
-extern char DAT_1459d9c18[];
-extern char DAT_1459d9c20[];
-extern void BGSSoundCategoryUtils_destroy_MenuVolChangedSrc();
-
-extern "C" {
-    void BSTArrayHeapAllocator_ctor(void*);   // BSTArrayHeapAllocator::BSTArrayHeapAllocator
-    void BSTArrayBase_ctor(void*);   // BSTArrayBase::BSTArrayBase
-}
-
-namespace BGSSoundCategoryUtils {
-void dynamic_initializer_for_MenuVolChangedSrc() {
-    DAT_1459d9bd4 = 0;
-    unsigned long long guard = BGSSoundCategoryUtils_MenuVolChangedSrc;
-    (void)guard;
-    BSTArrayHeapAllocator_ctor(DAT_1459d9bd8);
-    BSTArrayBase_ctor(DAT_1459d9be8);
-    BSTArrayHeapAllocator_ctor(DAT_1459d9bf0);
-    BSTArrayBase_ctor(DAT_1459d9c00);
-    BSTArrayHeapAllocator_ctor(DAT_1459d9c08);
-    BSTArrayBase_ctor(DAT_1459d9c18);
-    *(char*)DAT_1459d9c20 = 0;
-    atexit(BGSSoundCategoryUtils_destroy_MenuVolChangedSrc);
-}
-}
-}   // namespace f4m_1429d0780
 
 // @f4 0x1429d07f0
 // `anonymous namespace'::`dynamic initializer for 'sSoundCategoryFactory''   bgssoundcategory.cpp:29
@@ -907,14 +806,3 @@ void init_sSoundCategoryFactory()
 	atexit_f(destroy_sSoundCategoryFactory);
 }
 }   // namespace f4m_1429d0800
-
-// @f4 0x142b6bf20
-// BGSSoundCategoryUtils::`dynamic atexit destructor for 'MenuVolChangedSrc''
-namespace f4m_142b6bf30 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char BGSSoundCategoryUtils_MenuVolChangedSrc;
-void BSTEventSource_dtor(void *object);
-
-void BGSSoundCategoryUtils_destroy_MenuVolChangedSrc_2() { BSTEventSource_dtor(&BGSSoundCategoryUtils_MenuVolChangedSrc); }
-}   // namespace f4m_142b6bf30

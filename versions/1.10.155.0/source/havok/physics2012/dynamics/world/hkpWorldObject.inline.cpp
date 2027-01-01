@@ -2,6 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) hkSimpleProperty;
 class __declspec(dllexport) hkpBroadPhaseHandle;
+class __declspec(dllexport) hkpCdBody;
 class __declspec(dllexport) hkpTypedBroadPhaseHandle;
 
 #include "havok/common/base/container/array/hkarray.h"

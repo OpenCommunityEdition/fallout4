@@ -1,14 +1,34 @@
 #include <math.h>
 #include "bscore/bsrandom.h"
 #include "gamebryo/corelibs/nimain/bstrishape.h"
+#include "gamebryo/corelibs/nimain/nicolor.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
+#include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
+#include "gamebryo/corelibs/nimain/nitarray.h"
+#include "gamebryo/corelibs/nimain/nitcollection.h"
 #include "gamebryo/corelibs/niparticle/nipsysemitter.h"
 #include "gamebryo/corelibs/niparticle/nipsysmeshemitter.h"
 #include "gamebryo/corelibs/nisystem/nibinarystream.h"
 
 namespace DirectX { namespace PackedVector { float XMConvertHalfToFloat(unsigned short Value); } }
+
+NiPSysMeshEmitter::NiPSysMeshEmitter(const char *pcName, BSTriShape *pkGeomEmitter,
+    NiPSysMeshEmitter::MeshEmissionType eMeshEmissionType, NiPSysMeshEmitter::InitialVelocityType eInitialVelocityType,
+    NiPoint3 kEmitAxis, float fSpeed, float fSpeedVar, float fDeclination, float fDeclinationVar, float fPlanarAngle,
+    float fPlanarAngleVar, NiColorA kInitialColor, float fInitialRadius, float fLifeSpan, float fLifeSpanVar,
+    float fRadiusVar) : NiPSysEmitter(pcName, 1000, fSpeed, fSpeedVar, fDeclination, fDeclinationVar, fPlanarAngle, fPlanarAngleVar,
+    kInitialColor, fInitialRadius, fLifeSpan, fLifeSpanVar, fRadiusVar), bGeomListChanged(false), fSurfaceArea(0.0f),
+    bUseEmitterSizeAdjustments(false), m_kGeomEmitterArray(1, 2), m_kNiGeomEmitterArray(0, 1),
+    m_eInitVelocityType(eInitialVelocityType), m_eEmissionType(eMeshEmissionType), m_kEmitAxis(kEmitAxis) {
+    if (pkGeomEmitter)
+        m_kGeomEmitterArray.Add(NiPointer<BSTriShape>(pkGeomEmitter));
+}
+
+NiPSysMeshEmitter::NiPSysMeshEmitter() : bUseEmitterSizeAdjustments(false), m_kGeomEmitterArray(1, 2), m_kNiGeomEmitterArray(0, 1),
+    m_eInitVelocityType(NI_VELOCITY_USE_NORMALS), m_eEmissionType(NI_EMIT_FROM_VERTICES), m_kEmitAxis(NiPoint3::UNIT_X) {
+}
 
 namespace {
 
@@ -95,4 +115,15 @@ void NiPSysMeshEmitter::LoadBinary(NiStream &kStream) {
 
 bool NiPSysMeshEmitter::RegisterStreamables(NiStream &kStream) {
     return NiPSysEmitter::RegisterStreamables(kStream);
+}
+
+void NiPSysMeshEmitter::SaveBinary(NiStream &kStream) {
+    NiPSysEmitter::SaveBinary(kStream);
+    unsigned int uiGeomEmittersSize = m_kGeomEmitterArray.GetSize();
+    NiStreamSaveBinary(kStream, uiGeomEmittersSize);
+    for (unsigned int i = 0; i < uiGeomEmittersSize; ++i)
+        kStream.SaveLinkID(m_kGeomEmitterArray.GetAt(i));
+    NiStreamSaveEnum(kStream, m_eInitVelocityType);
+    NiStreamSaveEnum(kStream, m_eEmissionType);
+    m_kEmitAxis.SaveBinary(kStream);
 }

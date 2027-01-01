@@ -58,7 +58,6 @@
 "?BSPointerHandleManager_HandleManagerLock@f4m_142a841d0@@3PAEA": "?HandleManagerLock@?$BSPointerHandleManager@V?$BSUntypedPointerHandle@$0BF@$04@@@@1VBSReadWriteLock@@A",
 "?BSReadWriteLock_ctor@f4m_142a841d0@@YAXPEAX@Z": "??0BSReadWriteLock@@QEAA@XZ",
 "?BSTValueEventSink_ctor@f4m_140b34ab0@@YA_K_K@Z": "??0?$BSTValueEventSink@VConditionBoyEvent@@@@QEAA@XZ",
-"?CopyEventData@?$BSTValueEventSink@VConditionBoyEvent@f4m_140b37130@@@f4m_140b37130@@QEAA?AVBSTEventValueData@12@W4CopyEventDataAction@2@@Z": "?CopyEventData@?$BSTValueEventSink@VConditionBoyEvent@@@@QEAA?AVBSTEventValueData@1@W4CopyEventDataAction@@@Z",
 "?DAT_142c4b194@f4m_140b34a40@@3MA": "__real@3a83126f",
 "?DAT_142c4cd98@f4m_140b34fb0@@3MB": "__real@42b40000",
 "?DAT_142d1d490@f4m_140b367c0@@3QBEB": "??_7?$BSTEventSink@VConditionBoyEvent@@@@6B@",

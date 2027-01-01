@@ -2,7 +2,8 @@
 #include "havok/physics2012/internal/collide/mopp/builder/splitter/hkpmoppdefaultsplitter.h"
 #include "havok/physics2012/internal/collide/mopp/builder/splitter/hkpmoppsplittypes.h"
 
-hkpMoppDefaultSplitter::~hkpMoppDefaultSplitter() {}
+hkpMoppDefaultSplitter::~hkpMoppDefaultSplitter() {
+}
 
 float hkpMoppDefaultSplitter::calcAxisLengthCost(float afValue, float afValue2) {
     return (afValue - afValue2) / afValue * ((afValue - afValue2) / afValue) * ((afValue - afValue2) / afValue) * 16.0f;

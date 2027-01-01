@@ -24,5 +24,6 @@ Function Emit<Function, pFunction>::pAddress = pFunction;
 
 #ifdef BETAVERSION
 template BSTEventSink<BSCoreMessage::Event>::~BSTEventSink();
+template struct Emit<void (*)(const char *), &BSOutputDebugString>;
 template struct Emit<int (*)(char *, const char *, char *), &BSvsprintf>;
 #endif

@@ -8,6 +8,7 @@
 extern const hkClass hclRuntimeConversionInfoClass;
 extern const hkClass hclRuntimeConversionInfoSlotConversionClass;
 extern const hkClass hclRuntimeConversionInfoElementConversionClass;
+extern const hkClassEnum *hclRuntimeConversionInfoVectorConversionEnum;
 extern const hkTypeInfo hclRuntimeConversionInfoSlotConversionTypeInfo;
 extern const hkTypeInfo hclRuntimeConversionInfoElementConversionTypeInfo;
 extern const hkTypeInfo hclRuntimeConversionInfoTypeInfo;
@@ -50,26 +51,14 @@ const hkTypeInfo hclRuntimeConversionInfoSlotConversionTypeInfo(
     0,
     sizeof(hclRuntimeConversionInfo::SlotConversion));
 
-static const hkInternalClassMember hclRuntimeConversionInfo_ElementConversionClass_Members[] = {
-    {"index", 0, 0, hkClassMember::TYPE_UINT8, hkClassMember::TYPE_VOID, 0, 0, HK_OFFSET_OF(hclRuntimeConversionInfo::ElementConversion, m_index), 0},
-    {"offset", 0, 0, hkClassMember::TYPE_UINT8, hkClassMember::TYPE_VOID, 0, 0, HK_OFFSET_OF(hclRuntimeConversionInfo::ElementConversion, m_offset), 0},
-    {"conversion", 0, 0, hkClassMember::TYPE_ENUM, hkClassMember::TYPE_UINT8, 0, 0, HK_OFFSET_OF(hclRuntimeConversionInfo::ElementConversion, m_conversion), 0},
+const hkInternalClassMember hclRuntimeConversionInfo_ElementConversionClass_Members[] = {
+    { "index", 0, 0, hkClassMember::TYPE_UINT8, hkClassMember::TYPE_VOID, 0, hkClassMember::FLAGS_NONE, 0, 0 },
+    { "offset", 0, 0, hkClassMember::TYPE_UINT8, hkClassMember::TYPE_VOID, 0, hkClassMember::FLAGS_NONE, 1, 0 },
+    { "conversion", 0, hclRuntimeConversionInfoVectorConversionEnum, hkClassMember::TYPE_ENUM, hkClassMember::TYPE_UINT8, 0,
+        hkClassMember::FLAGS_NONE, 2, 0 },
 };
 
-const hkClass hclRuntimeConversionInfoElementConversionClass(
-    "hclRuntimeConversionInfoElementConversion",
-    0,
-    sizeof(hclRuntimeConversionInfo::ElementConversion),
-    0,
-    0,
-    0,
-    0,
-    reinterpret_cast<const hkClassMember *>(hclRuntimeConversionInfo_ElementConversionClass_Members),
-    3,
-    0,
-    0,
-    0,
-    0);
+
 
 const hkClass &hclRuntimeConversionInfo::ElementConversion::staticClass() {
     return hclRuntimeConversionInfoElementConversionClass;

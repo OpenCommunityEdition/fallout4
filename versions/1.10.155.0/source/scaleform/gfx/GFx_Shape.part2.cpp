@@ -1,56 +1,6 @@
 #include "f4_common.h"
 #include <string.h>
 
-// @f4 0x1421e33a0
-// Scaleform::GFx::PathAllocator::~PathAllocator   gfx_shape.cpp:33
-namespace f4m_1421e33b0 {
-class Manager_1421e33b0;
-
-struct List_1421e33b0
-{
-    void* head;      
-    void* unk08;     
-    uint16_t unk10;  
-};
-
-class Manager_1421e33b0
-{
-public:
-    virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
-    virtual void unk40();
-    virtual void unk48();
-    virtual void unk50();
-    virtual void unk58();
-    virtual void unk60(void* item);
-};
-
-extern Manager_1421e33b0* Scaleform_Memory_pGlobalHeap;
-
-void GFx_PathAllocator_dtor(List_1421e33b0* list)
-{
-    void* item = list->head;
-    if (item != 0)
-    {
-        do
-        {
-            void* next = *(void**)item;
-            Scaleform_Memory_pGlobalHeap->unk60(item);
-            item = next;
-        } while (item != 0);
-    }
-    list->head = 0;
-    list->unk08 = 0;
-    list->unk10 = 0;
-}
-}   // namespace f4m_1421e33b0
-
 // @f4 0x1421e33f0
 // Scaleform::GFx::PathAllocator::AllocMemoryBlock   gfx_shape.cpp:99
 namespace f4m_1421e3400 {
@@ -152,44 +102,6 @@ unsigned char* PathAllocator::AllocMemoryBlock(unsigned long sizeForCurrentPage,
 }  // namespace GFx
 }  // namespace Scaleform
 }   // namespace f4m_1421e3400
-
-// @f4 0x1421e35a0
-// Scaleform::GFx::PathAllocator::Clear   gfx_shape.cpp:38
-namespace f4m_1421e35b0 {
-namespace Scaleform {
-namespace GFx {
-
-struct PathAllocator {
-    void* pFirstPage;
-    void* pLastPage;
-    unsigned short FreeBytes;
-    unsigned short DefaultPageSize;
-    void Clear();
-};
-
-} // namespace GFx
-} // namespace Scaleform
-
-extern void* Scaleform_Memory_pGlobalHeap;
-
-// src: PC_PDB_2019 0x1421e35b0
-void Scaleform::GFx::PathAllocator::Clear()
-{
-    void* page = pFirstPage;
-    if (page) {
-        do {
-            void** manager = (void**)Scaleform_Memory_pGlobalHeap;
-            void* next = *(void**)page;
-            void** vtable = *(void***)manager;
-            ((void (*)(void*, void*))vtable[0x60 / sizeof(void*)])(manager, page);
-            page = next;
-        } while (page);
-    }
-    pFirstPage = 0;
-    pLastPage = 0;
-    FreeBytes = 0;
-}
-}   // namespace f4m_1421e35b0
 
 // @f4 0x1421e35f0
 // Scaleform::GFx::ShapeBaseCharacterDef::CreateTreeShape   gfx_shape.cpp:172

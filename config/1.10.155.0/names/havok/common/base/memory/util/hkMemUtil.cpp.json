@@ -1,11 +1,9 @@
 {
 "2": {
 "??$memCopyBackwards@$00@f4m_1417c62d0@@YAXPEAE0I@Z": "memCopyBackwards<1>",
-"?hkMemUtil_memSet@f4m_1417c6200@@YAXPEAX0I@Z": "?memSet@hkMemUtil@@YAXPEAXHH@Z",
 "?memCopyBackwards_2@f4m_1417c6250@@YAXPEAIPEBIH@Z": "memCopyBackwards<4>",
 "?memCopyBackwards_3@f4m_1417c6290@@YAXPEAXPEBXH@Z": "memCopyBackwards<2>",
 "?memCopyBackwards_f@f4m_1417c6210@@YAXPEA_KPEB_KH@Z": "memCopyBackwards<8>",
-"?memCpyBackwards@hkMemUtil@f4m_1417c6080@@YAXPEAXPEBXH@Z": "?memCpyBackwards@hkMemUtil@@YAXPEAXPEBXH@Z",
-"?memset@f4m_1417c6200@@YAXPEAX0_K@Z": "memset"
+"?memCpyBackwards@hkMemUtil@f4m_1417c6080@@YAXPEAXPEBXH@Z": "?memCpyBackwards@hkMemUtil@@YAXPEAXPEBXH@Z"
 }
 }

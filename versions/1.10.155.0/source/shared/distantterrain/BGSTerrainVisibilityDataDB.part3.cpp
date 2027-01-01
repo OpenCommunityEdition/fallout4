@@ -751,71 +751,6 @@ void* BSResource_StreamRequestGetStreamKey(Object* object)
 }
 }   // namespace f4m_1407ccf20
 
-// @f4 0x1407cd1c0
-// BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTraits<BGSTerrainVi   bstlocklessqueue.h:386
-namespace f4m_1407cd1d0 {
-namespace BGSTerrainVisibilityDataDB {
-
-struct QueuedEntry {
-    int64_t key0;
-    int64_t key1;
-    uint64_t data[6];
-
-    QueuedEntry() {
-        key0 = -1;
-        key1 = -1;
-        data[0] = 0;
-        data[1] = 0;
-        data[2] = 0;
-        data[3] = 0;
-        data[4] = 0;
-        data[5] = 0;
-    }
-};
-
-__declspec(align(64)) struct PtrMultiProdCons {
-    QueuedEntry* data[128];
-    volatile uint32_t start;
-    uint8_t padStart[0x7c];
-    volatile uint32_t fetched;
-    uint8_t padFetched[0x7c];
-    volatile uint32_t end;
-    uint8_t padEnd[0x7c];
-    volatile uint32_t allocated;
-    uint8_t padAllocated[0x7c];
-
-    PtrMultiProdCons() {
-        memset(data, 0, sizeof(data));
-        start = 0;
-        end = 0;
-        fetched = 0;
-        allocated = 0;
-    }
-};
-
-struct ObjQueueBase {
-    QueuedEntry data[64];
-    PtrMultiProdCons queued;
-    PtrMultiProdCons free;
-
-    ObjQueueBase();
-};
-
-} // namespace BGSTerrainVisibilityDataDB
-
-extern void BSTLocklessQueue_PtrMultiProdCons_Add(
-    BGSTerrainVisibilityDataDB::PtrMultiProdCons* queue,
-    BGSTerrainVisibilityDataDB::QueuedEntry* entry);
-
-// Initializes the lockless entry pool and free queue for terrain visibility data.
-// src: RTTI (BSResource_EntryDBBGSTerrainVisibilityDataDB_DBTraitsSingleton)
-BGSTerrainVisibilityDataDB::ObjQueueBase::ObjQueueBase() {
-    for (uint32_t i = 0; i < 64; ++i) {
-        BSTLocklessQueue_PtrMultiProdCons_Add(&free, &data[i]);
-    }
-}
-}   // namespace f4m_1407cd1d0
-
 // @f4 0x1407cd480
 // BSResource::Streamer<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTraits<BGSTerrainVisibilityDataDB::DBTraits,BSResource::EntryDB<BGSTerrainVisibilityDataDB:   bsresourcestreamer.h:441
 namespace f4m_1407cd490 {
@@ -1497,15 +1432,3 @@ HashKey_1407d0c80** BSResource_REntryCache_Search(HashTable* table, const HashKe
     return result;
 }
 }   // namespace f4m_1407d0c80
-
-// @f4 0x142a67e10
-// BGSTerrainVisibilityDataDB::`anonymous namespace'::`dynamic initializer for 'ExtensionID''   bgsterrainvisibilitydatadb.cpp:40
-namespace f4m_142a67e20 {
-extern unsigned char DAT_145a545a8[];
-void BSResource_ID_ctor(void*, const char*);
-
-void BGSTerrainVisibilityDataDB_init_ExtensionID()
-{
-    BSResource_ID_ctor(DAT_145a545a8, ".vis");
-}
-}   // namespace f4m_142a67e20

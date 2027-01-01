@@ -8,10 +8,19 @@
 #include "gamebryo/corelibs/niparticle/nipsysradialfieldmodifier.h"
 #include "gamebryo/corelibs/nisystem/nibinarystream.h"
 
+#undef BS_FILE
+#define BS_FILE "NiPSysRadialFieldModifier.cpp"
 extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 NiPSysRadialFieldModifier::NiPSysRadialFieldModifier() {
     m_fRadialType = 0.0f;
+}
+
+NiObject *NiPSysRadialFieldModifier::CreateClone(NiCloningProcess &kCloning) {
+    AutoMemContext tempMemContext(MC_GB_PARTICLES, true, BS_FILE, 211);
+    NiPSysRadialFieldModifier *pkObject = new NiPSysRadialFieldModifier;
+    NiPSysFieldModifier::CopyMembers(pkObject, kCloning);
+    return pkObject;
 }
 
 void NiPSysRadialFieldModifier::CopyMembers(NiPSysRadialFieldModifier *pkDest, NiCloningProcess &kCloning) {

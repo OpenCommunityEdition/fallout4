@@ -8,62 +8,6 @@
 #include <new>
 #include "BSFixedString.h"
 
-// @f4 0x141cf7aa0
-// BSBezierCurve::GenerateCurve   bsbeziercurve.cpp:147
-namespace f4m_141cf7ab0 {
-struct Object;
-
-struct Member18_Object
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	char pad00[0x18];
-	Member18_Object k18;
-};
-
-void GenerateCurveHelper(unsigned __int64, unsigned int, Object*, void*, Object*);
-
-void BSBezierCurve_GenerateCurve(Object* apThis, unsigned __int64 auiArg1, unsigned int auiArg2)
-{
-	GenerateCurveHelper(auiArg1, (unsigned int)auiArg2, apThis, &apThis->k18, apThis);
-}
-}   // namespace f4m_141cf7ab0
-
-// @f4 0x141cf7ad0
-// BSBezierCurve::GenerateCurve   bsbeziercurve.cpp:152
-namespace f4m_141cf7ae0 {
-struct Object;
-
-struct Member18_Object
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	char pad00[0x18];
-	Member18_Object k18;
-};
-
-void GenerateCurveHelper_2(unsigned __int64, unsigned int, Object*, void*, Object*);
-
-void BSBezierCurve_GenerateCurve_2(Object* apThis, unsigned __int64 auiArg1, unsigned int auiArg2)
-{
-	GenerateCurveHelper_2(auiArg1, (unsigned int)auiArg2, apThis, &apThis->k18, apThis);
-}
-}   // namespace f4m_141cf7ae0
-
-// @f4 0x141cf7b00
-// BSBezierCurve::Clear   bsbeziercurve.cpp:160
-namespace f4m_141cf7b10 {
-struct HeapArray_141cf7b10 : BSTArrayHeapAllocator, BSTArrayBase { void Clear() { if (data) { Deallocate(); size = 0; } } };
-struct ArrayPair_141cf7b10 { HeapArray_141cf7b10 first; HeapArray_141cf7b10 second; void Clear(); };
-void ArrayPair_141cf7b10::Clear() { first.Clear(); second.Clear(); }
-}   // namespace f4m_141cf7b10
-
 // @f4 0x141cf7df0
 // BSBezierCurve::GetTangentAtDistance   bsbeziercurve.cpp:251
 namespace f4m_141cf7e00 {
@@ -124,38 +68,6 @@ void BSBezierCurve_GetTangentAtDistance(Object_141cf7e00* object, float value, D
     }
 }
 }   // namespace f4m_141cf7e00
-
-// @f4 0x141cf7e90
-// BSBezierCurve::QApproximateLength   bsbeziercurve.cpp:170
-namespace f4m_141cf7ea0 {
-// src: PDB 1.10.155
-struct BSBezierCurveSample
-{
-    NiPoint3 Position;
-    float fApproximateDistance;
-};
-
-template <class T, class Allocator>
-struct BSTArray : Allocator, BSTArrayBase
-{
-};
-
-// src: PDB 1.10.155
-struct BSBezierCurve
-{
-    BSTArray<NiPoint3, BSTArrayHeapAllocator> PointsA;
-    BSTArray<BSBezierCurveSample, BSTArrayHeapAllocator> SamplesA;
-};
-
-// BSBezierCurve::QApproximateLength  // src: PDB 1.10.155
-float BSBezierCurve_QApproximateLength(BSBezierCurve* curve)
-{
-    if (curve->SamplesA.size != 0)
-        return ((BSBezierCurveSample*)curve->SamplesA.data)[curve->SamplesA.size - 1].fApproximateDistance;
-
-    return 0.0f;
-}
-}   // namespace f4m_141cf7ea0
 
 // @f4 0x141cf82e0
 // BSTArray<NiPoint3,BSScrapArrayAllocator>::CopyTo<NiPoint3,BSTArrayHeapAllocator>   bstarray.inl:166

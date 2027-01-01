@@ -19,7 +19,6 @@ namespace GameScript { void LogFormError(const TESForm *, const char *, BSScript
 namespace GameScript { namespace { bool mem_Quest_IsObjectiveCompleted(BSScript::IVirtualMachine *, unsigned int, TESQuest *, unsigned int); }}
 namespace GameScript { namespace { bool mem_Quest_IsObjectiveDisplayed(BSScript::IVirtualMachine *, unsigned int, TESQuest *, unsigned int); }}
 namespace GameScript { namespace { bool mem_Quest_IsObjectiveFailed(BSScript::IVirtualMachine *, unsigned int, TESQuest *, unsigned int); }}
-namespace GameScript { namespace { bool mem_Quest_IsStageDone(BSScript::IVirtualMachine *, unsigned int, TESQuest *, unsigned int); }}
 namespace GameScript { namespace { bool latentMem_Quest_SetCurrentStageID(BSScript::IVirtualMachine *, unsigned int, TESQuest *, int); }}
 namespace GameScript { namespace { void mem_Quest_SetObjectiveCompleted(BSScript::IVirtualMachine *, unsigned int, TESQuest *, unsigned int, bool); }}
 namespace GameScript { namespace { void mem_Quest_SetObjectiveDisplayed(BSScript::IVirtualMachine *, unsigned int, TESQuest *, unsigned int, bool, bool); }}

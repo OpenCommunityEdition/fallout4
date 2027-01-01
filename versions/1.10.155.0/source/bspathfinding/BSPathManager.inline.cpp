@@ -68,6 +68,7 @@ template BSTSmartPointer<PathingTaskData, ::BSTSmartPointerIntrusiveRefCount>::B
 template BSTSmartPointer<PathingTaskData, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(PathingTaskData *);
 template BSTSmartPointer<PathingTaskData, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer();
 template BSTLocklessQueue::ObjMultiProdCons<NiPointer<NiAVObject>, 256, 0>::ObjMultiProdCons();
+template BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<NiPointer<NiAVObject>, 512, 0>, NiPointer<NiAVObject>, 256, 0>::ObjQueueBase();
 template BSTLocklessQueue::PtrMultiProdCons<NiPointer<NiAVObject>, 512, 0>::PtrMultiProdCons();
 #ifndef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<BSPathingRequest *, BSTSmartPointer<PathingTaskData, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSPathingRequest *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPathingRequest *, BSTSmartPointer<PathingTaskData, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<BSPathingRequest *, BSTSmartPointer<PathingTaskData, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<BSPathingRequest *, BSTSmartPointer<PathingTaskData, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage> const *);

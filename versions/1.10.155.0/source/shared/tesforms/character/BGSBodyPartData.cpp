@@ -39,6 +39,7 @@ void BGSBodyPartData::ClearParts() {
     }
 }
 
+#ifndef BETAVERSION
 void BGSBodyPartData::GenerateDefaultBodyPartData() {
     pDefaultBodyPartData = dynamic_cast<BGSBodyPartData *>(GetFormByNumericID(29));
     if (!pDefaultBodyPartData) {
@@ -58,6 +59,7 @@ void BGSBodyPartData::GenerateDefaultBodyPartData() {
         pPlayerBodyPartData = 0;
     }
 }
+#endif
 
 void BGSBodyPartData::QueueModelsImpl(BSAutoQueuedResourceCollection<AnimationSystemUtils::TESModelAndAnimationHandles> &arAutoQueuedResourceCollection, IO_TASK_PRIORITY aeIO_TASK_PRIORITY, QueuedFile *apQueuedFile, const TBO_InstanceData *apTBO_InstanceData) {
     for (unsigned int i = 0; i < 26; ++i) {

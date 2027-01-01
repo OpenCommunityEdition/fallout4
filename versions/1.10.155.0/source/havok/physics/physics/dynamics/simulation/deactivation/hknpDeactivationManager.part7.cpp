@@ -4059,28 +4059,6 @@ void hknpDeactivationManager::sortIslandsMarkedForActivation() {
 }
 }   // namespace f4m_141757690
 
-// @f4 0x1417578b0
-// hknpDeactivationStepInfo::getThreadData   hknpdeactivationmanager.cpp:1193
-namespace f4m_1417578c0 {
-// src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
-
-struct hknpDeactivationThreadData
-{
-    uint8_t unknown000[0x20];
-};
-
-struct hknpDeactivationStepInfo
-{
-    uint8_t unknown000[0x10];
-    hknpDeactivationThreadData threadData[1];
-};
-
-hknpDeactivationThreadData& hknpDeactivationStepInfo_getThreadData(hknpDeactivationStepInfo* info, int index)
-{
-    return info->threadData[index];
-}
-}   // namespace f4m_1417578c0
-
 // @f4 0x1417578d0
 // hknpDeactivationStepInfo::addBodyPair   hknpdeactivationmanager.cpp:1206
 namespace f4m_1417578e0 {

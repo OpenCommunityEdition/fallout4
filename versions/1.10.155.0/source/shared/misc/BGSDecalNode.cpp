@@ -12,6 +12,8 @@
 #include "shared/tempeffects/bstempeffect.h"
 #include "shared/tempeffects/bstempeffectgeometrydecal.h"
 
+const NiRTTI BGSDecalNode::ms_RTTI("BGSDecalNode", &NiNode::ms_RTTI);
+
 void BGSDecalNode::AttachChildEffect(BSTempEffect *apDecal, bool bFirstAvail) {
     NiNode::AttachChild(apDecal->Get3D(), bFirstAvail);
 }

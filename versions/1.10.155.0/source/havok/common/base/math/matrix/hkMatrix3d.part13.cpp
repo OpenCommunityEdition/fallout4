@@ -120,49 +120,6 @@ bool hkMatrix3d_isSymmetric(const hkMatrix3d& matrix, double tolerance)
 }
 }   // namespace f4m_141ab0c40
 
-// @f4 0x141ab1580
-// hkMatrix3d::frobeniusNormSqr   hkmatrix3d.cpp:303
-namespace f4m_141ab1590 {
-// src: PC_PDB_2019 0x141ab1590
-class hkSimdDouble64
-{
-public:
-    hkSimdDouble64() {}
-    hkSimdDouble64(__m128d v) : m_real(v) {}
-    hkSimdDouble64 operator+(const hkSimdDouble64& r) const { return hkSimdDouble64(_mm_add_pd(m_real, r.m_real)); }
-    __m128d m_real;
-};
-
-class hkSimdDouble64;
-class hkVector4d
-{
-public:
-    __m128d xy;
-    __m128d zw;
-    hkSimdDouble64 lengthSquared3() const
-    {
-        __m128d xy2 = _mm_mul_pd(xy, xy);
-        __m128d zw2 = _mm_mul_pd(zw, zw);
-        __m128d s = _mm_add_pd(_mm_unpacklo_pd(xy2, xy2), _mm_unpackhi_pd(xy2, xy2));
-        return hkSimdDouble64(_mm_add_pd(s, _mm_unpacklo_pd(zw2, zw2)));
-    }
-};
-
-class hkMatrix3d
-{
-public:
-    hkVector4d m_col0;
-    hkVector4d m_col1;
-    hkVector4d m_col2;
-    hkSimdDouble64 frobeniusNormSqr() const;
-};
-
-hkSimdDouble64 hkMatrix3d::frobeniusNormSqr() const
-{
-    return m_col1.lengthSquared3() + m_col0.lengthSquared3() + m_col2.lengthSquared3();
-}
-}   // namespace f4m_141ab1590
-
 // @f4 0x141ab1630
 // hkMatrix3d::transpose   hkmatrix3d.cpp:37
 namespace f4m_141ab1640 {
@@ -236,71 +193,6 @@ void hkMatrix3d::setMul(const hkMatrix3d& aTb, const hkMatrix3d& bTc)
     }
 }
 }   // namespace f4m_141ab1730
-
-// @f4 0x141ab1df0
-// hkMatrix3d::changeBasis   hkmatrix3d.cpp:74
-namespace f4m_141ab1e00 {
-struct __declspec(align(32)) AlignedState_141ab1e00
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-};
-
-void hkMatrix3d_setMulInverse(AlignedState_141ab1e00* state, void* first, void* second);
-void hkMatrix3d_setMul(void* first, void* second, AlignedState_141ab1e00* state);
-
-void hkMatrix3d_changeBasis(void* first, void* second)
-{
-    AlignedState_141ab1e00 state;
-    hkMatrix3d_setMulInverse(&state, first, second);
-    hkMatrix3d_setMul(first, second, &state);
-}
-}   // namespace f4m_141ab1e00
-
-// @f4 0x141ab1f10
-// hkMatrix3d::mul   hkmatrix3d.cpp:235
-namespace f4m_141ab1f20 {
-struct __declspec(align(32)) hkQuadDouble64
-{
-	__m128d xy;
-	__m128d zw;
-};
-
-class hkVector4d
-{
-public:
-	hkQuadDouble64 m_quad;
-};
-
-class hkMatrix3d
-{
-public:
-	void setMul(const hkMatrix3d& a, const hkMatrix3d& b);
-	void mul(const hkMatrix3d& a);
-
-	hkVector4d m_col0;
-	hkVector4d m_col1;
-	hkVector4d m_col2;
-};
-
-// src: PC_PDB_2019 0x141ab1f20
-void hkMatrix3d::mul(const hkMatrix3d& a)
-{
-	hkMatrix3d temp;
-	temp.setMul(*this, a);
-	*this = temp;
-}
-}   // namespace f4m_141ab1f20
 
 // @f4 0x141ab1fe0
 // hkMatrix3d::isOk   hkmatrix3d.cpp:14

@@ -12,6 +12,7 @@
 #include "game/debug/debugtextpages/debugtextcaching.local.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
 
+namespace BSResource { BSTEventSource<CacheEvent> *QCacheEventSource(); }
 namespace BSResource { BSTEventSource<BSResource::CacheEvent> *QCacheEventSource(); }
 #undef BS_FILE
 #define BS_FILE "Debug\\DebugTextPages\\DebugTextCaching.cpp"
@@ -20,7 +21,6 @@ BSTArray<CachedFileData> CachedFileDataA;
 BSSpinLock CachedFileDataLock;
 bool bCachingPaused;
 DebugTextCacheEventSink CacheEventSink;
-namespace BSResource { BSTEventSource<CacheEvent> *QCacheEventSource(); }
 
 namespace {
 

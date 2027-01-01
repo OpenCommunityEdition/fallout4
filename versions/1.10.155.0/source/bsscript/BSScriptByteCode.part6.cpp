@@ -1244,25 +1244,3 @@ void ByteCode_PackedInstructionStream_RemoveInstructions(uint32_t *a1)
   return;
 }
 }   // namespace f4m_14278a880
-
-// @f4 0x142b490d0
-// `dynamic initializer for 'BSScript::ByteCode::Argument::NoneArgument''   bsscriptbytecode.cpp:21
-namespace f4m_142b490e0 {
-struct GlobalState_142b490e0 {
-    union {
-        uint64_t qwordValue;  
-        uint32_t dwordValue;  
-    };
-};
-
-extern GlobalState_142b490e0 DAT_14671eae4;
-extern uint8_t destroy_NoneArgument;
-
-void atexit_f(void* state);
-
-void init_NoneArgument() {
-    DAT_14671eae4.qwordValue = 0;
-    DAT_14671eae4.dwordValue = 0;
-    atexit_f(&destroy_NoneArgument);
-}
-}   // namespace f4m_142b490e0

@@ -2,31 +2,6 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x141935bc0
-// hkTypeManager::Type::asString   hktypemanager.cpp:137
-namespace f4m_141935bd0 {
-class hkTypeManager
-{
-	public:
-		class Type
-		{
-			public:
-				void asText(hkOstream& stream) const;
-				hkStringPtr asString() const;
-		};
-};
-
-// src: PC_PDB_2019 0x141935bd0
-hkStringPtr hkTypeManager::Type::asString() const
-{
-	hkArray<char> buf;
-	hkOstream stream(buf);
-	asText(stream);
-	buf.pushBack(0);
-	return buf.begin();
-}
-}   // namespace f4m_141935bd0
-
 // @f4 0x1419366c0
 // hkTypeManager::copyType   hktypemanager.cpp:577
 namespace f4m_1419366d0 {

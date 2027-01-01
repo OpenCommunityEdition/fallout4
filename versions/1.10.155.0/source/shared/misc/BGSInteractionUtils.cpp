@@ -13,6 +13,7 @@
 #include "shared/animation/bgsanimationsubgraphdatasingleton.h"
 #include "shared/formcomponents/ikeywordformbase.h"
 #include "shared/formcomponents/tesform.h"
+#include "shared/formcomponents/tesformdef.h"
 #include "shared/misc/bgsinteractionutils.h"
 #include "shared/misc/bgsinteractionutils.local.h"
 #include "shared/misc/xgamesetting.h"
@@ -54,6 +55,29 @@ CollectQualifyingIdlesHelperData::CollectQualifyingIdlesHelperData(const TESIdle
 
 namespace {
 
+BGSDefaultObject PassengerMountKeywordDO_SC("PassengerMountKeyword_DO", KYWD_ID, "Keyword used to flag things that can have passengers");
+
+BGSDefaultObject GunnerSeatKeywordDO_SC("GunnerSeatKeyword_DO", KYWD_ID,
+                                        "Keyword that should match the attach point on a PassengerMount acctor where the gunner goes");
+
+BGSDefaultObject PassengerSeatKeywordDO_SC("PassengerSeatKeyword_DO", KYWD_ID,
+                                           "Keyword that should match the attach point on a PassengerMount actor where the passenger goes");
+
+BGSDefaultObject VehicleLinkedRefKeywordDO_SC("VehicleLinkedRefKeyword_DO", KYWD_ID,
+                                              "Keyword used when a linked ref is the vehicle an actor should get onto/into if they desire to ride one");
+
+BGSDefaultObject FurnitureAllowExitThroughGeometryDO_SC("FurnitureAllowExitThroughGeometry_DO", KYWD_ID,
+                                                        "Keyword used to indicate that we should not check for the exit anim being blocked.  Mainly for ambush furniture.");
+
+BGSDefaultObject FurnitureAllowEnterThroughGeometryDO_SC("FurnitureAllowEnterThroughGeometry_DO", KYWD_ID,
+                                                         "Keyword used to indicate that we should not check for the enter anim being blocked.  Use only for one-off furniture where it is intended that the animations pass through world geometry");
+
+BGSDefaultObject CutNavmeshWhenLandedKeywordDO_SC("CutNavmeshWhenLandedKeyword_DO", KYWD_ID,
+                                                  "Keyword used to indicate that a flying actor should cut the navmesh when landed on the ground (not in perches)");
+
+BGSDefaultObject StayInFurnitureOnDeathKeywordDO_SC("StayInFurnitureOnDeathKeyword_DO", KYWD_ID,
+                                                    "Keyword used on an actor to indicate that they shouldn't be forced out of their furniture when they die");
+
 void CalculateUprightAngleCosine() {
     float degreesToRadians = 0.017453292f;
     UprightAngleCosine = BSCos((fFurnitureUprightAngle.uValue.f + 0.001f) * degreesToRadians);
@@ -70,6 +94,14 @@ bool CollectQualifyingSubgraphsFunctor::QSuccess() const {
 }
 
 }  // namespace
+
+namespace InteractionUtils {
+
+InteractionData::InteractionData(const TESIdleForm &arIdleToPlayC, const BSFixedString &arDynamicAnimationFilenameC,
+                                 const SubgraphIdentifier &arIdentifierC) : Identifier(arIdentifierC),
+                                 DynamicAnimationFilename(arDynamicAnimationFilenameC), rIdleToPlay(arIdleToPlayC) {}
+
+}  // namespace InteractionUtils
 
 InteractionCombatDataCollectFunctor::InteractionCombatDataCollectFunctor(const SubgraphIdentifier &arIdentifier,
                                                                          BSScrapArray<InteractionUtils::InteractionCombatData> &arCombatData) : Identifier(arIdentifier), rCombatData(arCombatData), bSuccess(false) {}

@@ -260,36 +260,6 @@ void hknpMotionManager::rebuildFreeList()
 }
 }   // namespace f4m_14175f500
 
-// @f4 0x14175f740
-// hknpMotionManager::calcNumActiveMotions   hknpmotionmanager.cpp:260
-namespace f4m_14175f750 {
-struct hknpMotionIdDiscriminant;
-struct hknpMotionId : hkHandle<hkUint32, 0x7fffffff, hknpMotionIdDiscriminant> {};
-
-class hknpMotionManager {
-public:
-    int calcNumActiveMotions() const;
-
-private:
-    struct CellData {
-        hkArray<hknpMotionId> m_solverIdToMotionId;
-    };
-
-    unsigned char m_motionStorageState[0x30];
-    hkArray<CellData> m_cellData;
-};
-
-// src: PC_PDB_2019 0x14175f750
-int hknpMotionManager::calcNumActiveMotions() const
-{
-    int numActiveMotions = 0;
-    for (int cellIndex = 0; cellIndex < m_cellData.getSize(); ++cellIndex) {
-        numActiveMotions += m_cellData[cellIndex].m_solverIdToMotionId.getSize() - 1;
-    }
-    return numActiveMotions;
-}
-}   // namespace f4m_14175f750
-
 // @f4 0x14175f830
 // hknpMotionManager::buildSolverIdToMotionIdMap   hknpmotionmanager.cpp:469
 namespace f4m_14175f840 {

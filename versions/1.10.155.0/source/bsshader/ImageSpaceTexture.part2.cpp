@@ -2,52 +2,6 @@
 #include <emmintrin.h>
 #include "MemoryManager.h"
 
-// @f4 0x1428cd990
-// ImageSpaceTexture::GetDimensions   imagespacetexture.cpp:278
-namespace f4m_1428cd9a0 {
-extern int32_t BSGraphics_gRenderTargetManager[];
-
-struct IndexedPairTable_1428cd9a0 {
-    uint64_t unk00;
-    uint64_t unk08;
-    int32_t indexA;
-    int32_t indexB;
-    int32_t indexC;
-};
-
-void ImageSpaceTexture_GetDimensions(IndexedPairTable_1428cd9a0* table, int32_t* outFirst, int32_t* outSecond)
-{
-    if (table->unk08 != 0)
-        return;
-
-    if (table->indexA >= 0)
-    {
-        int64_t index = (int64_t)table->indexA;
-        *outFirst = BSGraphics_gRenderTargetManager[index * 8];
-        index = (int64_t)table->indexA;
-        *outSecond = BSGraphics_gRenderTargetManager[index * 8 + 1];
-        return;
-    }
-
-    if (table->indexB >= 0)
-    {
-        int64_t index = (int64_t)table->indexB;
-        *outFirst = BSGraphics_gRenderTargetManager[index * 6 + 800];
-        index = (int64_t)table->indexB;
-        *outSecond = BSGraphics_gRenderTargetManager[index * 6 + 801];
-        return;
-    }
-
-    if (table->indexC >= 0)
-    {
-        int64_t index = (int64_t)table->indexC;
-        *outFirst = BSGraphics_gRenderTargetManager[index * 6 + 800];
-        index = (int64_t)table->indexC;
-        *outSecond = BSGraphics_gRenderTargetManager[index * 6 + 801];
-    }
-}
-}   // namespace f4m_1428cd9a0
-
 // @f4 0x1428cdac0
 // ImageSpaceTexture::SetToDevice   imagespacetexture.cpp:165
 namespace f4m_1428cdad0 {

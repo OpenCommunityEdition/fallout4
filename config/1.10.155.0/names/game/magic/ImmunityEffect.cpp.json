@@ -1,7 +1,5 @@
 {
 "2": {
-"?ActiveEffectFactory_AutoAERegistrar_ctor@f4m_142a96280@@YAXPEAXIP6AXXZH1@Z": "??0AutoAERegistrar@ActiveEffectFactory@@QEAA@W4ArchetypeID@EffectArchetypes@@P6APEAVActiveEffect@@PEAVActor@@PEAVMagicItem@@PEAVEffectItem@@@ZP6A_NPEAVMagicCaster@@23AEAI@ZP6A_NAEAUCheckTargetArgs@1@@Z@Z",
-"?ActiveEffect_CheckTargetActorsOnly@f4m_142a96280@@YAXXZ": "?CheckTargetActorsOnly@ActiveEffect@@SA_NAEAUCheckTargetArgs@ActiveEffectFactory@@@Z",
 "?ActiveEffect_QEffectSetting@f4m_140c5fc10@@YAPEADPEAD@Z": "?QEffectSetting@ActiveEffect@@QEBAPEAVEffectSetting@@XZ",
 "?ActiveEffect_dtor@f4m_140c5fc70@@YAXPEAVImmunityEffect@1@@Z": "??1ActiveEffect@@UEAA@XZ",
 "?BSResource_EntryDBBase_ForceLoadEntry@f4m_140c5fb60@@YAXPEAXPEAUManagedObject@1@@Z": "?ForceLoadEntry@?$EntryDBBase@U?$EntryDBTraits@UDBTraits@BSModelDB@@V?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@@BSResource@@@BSResource@@IEAAXPEAV?$Entry@V?$NiPointer@VNiNode@@@@UCArgs@?$EntryDBTraits@UDBTraits@BSModelDB@@V?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@@BSResource@@@2@@Z",
@@ -12,14 +10,11 @@
 "?DAT_1438cce00@f4m_140c5fc70@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
 "?DAT_1458cd0a0@f4m_140c5f9b0@@3PEAEEA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@V?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@U?$BSTSingletonSDMOpStaticBuffer@V?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@@@@@@@CAAEAPEAV?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@XZ@4PEAV34@EA",
 "?DAT_1458cd0a0@f4m_140c5fb60@@3PEAXEA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@V?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@U?$BSTSingletonSDMOpStaticBuffer@V?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@@@@@@@CAAEAPEAV?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@XZ@4PEAV34@EA",
-"?DAT_145a6a3c0@f4m_142a96280@@3PAEA": "?immunityRegistrar@?A0xed21c840@@3VAutoAERegistrar@ActiveEffectFactory@@A",
 "?Deallocate@MemoryManager@@QEAAXPEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
-"?ImmunityEffect_Instantiate@f4m_142a96280@@YAXXZ": "?Instantiate@ImmunityEffect@@SAPEAVActiveEffect@@PEAVActor@@PEAVMagicItem@@PEAVEffectItem@@@Z",
 "?ImmunityEffect_ctor@f4m_140c5fc10@@YAPEADPEAD@Z": "??0ImmunityEffect@@QEAA@PEAVActor@@PEAVMagicItem@@PEAVEffectItem@@@Z",
 "?MemoryManager_UpdateInitState@f4m_140c5fc70@@YAXPEAVMemoryManager@@PEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "?ScalarDeletingDestructor@f4m_140c5fc70@@YAPEAXPEAVImmunityEffect@1@I@Z": "??_EImmunityEffect@@UEAAPEAXI@Z",
 "?ValueModifierEffect_ctor@f4m_140c5fc10@@YAXXZ": "??0ValueModifierEffect@@QEAA@PEAVActor@@PEAVMagicItem@@PEAVEffectItem@@@Z",
-"?init_immunityRegistrar@f4m_142a96280@@YAXXZ": "`anonymous namespace'::`dynamic initializer for 'immunityRegistrar''",
 "?lambda_a18914ab_op_call@f4m_140c5f9b0@@YA_NPEAIPEAPEAX@Z": "<lambda_a18914ab7815ab49d6030069d0bac1ba>::operator()",
 "?lambda_aeed3b54_op_call@f4m_140c5fb60@@YA_NPEAXAEBQEAUManagedObject@1@@Z": "<lambda_aeed3b54c1ca09042a0889ee48533470>::operator()",
 "ActiveEffect_QEffectSetting": "?QEffectSetting@ActiveEffect@@QEBAPEAVEffectSetting@@XZ",

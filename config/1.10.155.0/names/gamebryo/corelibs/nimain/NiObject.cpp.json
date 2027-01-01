@@ -1,16 +1,4 @@
 {
-"2": {
-"?BSTScatterTableBase_dtor@f4m_141b94b00@@YAXPEAX@Z": "??1?$BSTScatterTableBase@U?$BSTScatterTableTraits@PEAVNiObject@@PEAV1@UBSTScatterTableDefaultKVStorage@@U?$BSTScatterTableDefaultHashPolicy@PEAVNiObject@@@@U?$BSTScatterTableHeapAllocator@U?$BSTScatterTableEntry@PEAVNiObject@@PEAV1@UBSTScatterTableDefaultKVStorage@@@@@@$0BAA@@@@@IEAA@XZ",
-"?BSTScatterTableBase_dtor_2@f4m_141b94b00@@YAXPEAX@Z": "??1?$BSTScatterTableBase@U?$BSTScatterTableTraits@PEAVNiObject@@_NUBSTScatterTableDefaultKVStorage@@U?$BSTScatterTableDefaultHashPolicy@PEAVNiObject@@@@U?$BSTScatterTableHeapAllocator@U?$BSTScatterTableEntry@PEAVNiObject@@_NUBSTScatterTableDefaultKVStorage@@@@@@$0BAA@@@@@IEAA@XZ",
-"?DAT_1436d8ca8@f4m_141b94b00@@3IA": "?deadbeef@?1??QTerminatorAddr@?$BSTScatterTableKernel@U?$BSTScatterTableTraits@PEAVNiObject@@PEAV1@UBSTScatterTableDefaultKVStorage@@U?$BSTScatterTableDefaultHashPolicy@PEAVNiObject@@@@U?$BSTScatterTableHeapAllocator@U?$BSTScatterTableEntry@PEAVNiObject@@PEAV1@UBSTScatterTableDefaultKVStorage@@@@@@$0BAA@@@@@SAPEAU?$BSTScatterTableEntry@PEAVNiObject@@PEAV1@UBSTScatterTableDefaultKVStorage@@@@XZ@4PAEA",
-"?DAT_1436d8cac@f4m_141b94b00@@3IA": "?deadbeef@?1??QTerminatorAddr@?$BSTScatterTableKernel@U?$BSTScatterTableTraits@PEAVNiObject@@_NUBSTScatterTableDefaultKVStorage@@U?$BSTScatterTableDefaultHashPolicy@PEAVNiObject@@@@U?$BSTScatterTableHeapAllocator@U?$BSTScatterTableEntry@PEAVNiObject@@_NUBSTScatterTableDefaultKVStorage@@@@@@$0BAA@@@@@SAPEAU?$BSTScatterTableEntry@PEAVNiObject@@_NUBSTScatterTableDefaultKVStorage@@@@XZ@4PAEA",
-"?DAT_1438487d4@f4m_141b94b00@@3MA": "?UNIT_ALL@NiPoint3@@2V1@B+0x4",
-"?DAT_1438487d8@f4m_141b94b00@@3MA": "?UNIT_ALL@NiPoint3@@2V1@B+0x8",
-"?NiObjectNET_ms_cAppendCharacter@f4m_141b94b00@@3EA": "?ms_cAppendCharacter@NiObjectNET@@1DA",
-"?NiObjectNET_ms_eCopyType@f4m_141b94b00@@3IA": "?ms_eCopyType@NiObjectNET@@1W4CopyType@1@A",
-"?NiObject_Clone@f4m_141b94b00@@YAPEAXPEAURequestTarget@1@@Z": "?Clone@NiObject@@QEAAPEAV1@XZ",
-"?NiPoint3_UNIT_ALL@f4m_141b94b00@@3MA": "?UNIT_ALL@NiPoint3@@2V1@B"
-},
 "3": {
 "?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
 "?BSCRC32_GenerateCRC@f4m_141b949a0@@YAXPEAX0H@Z": "?GenerateCRC@BSCRC32@@YAXAEAI_KI@Z",
@@ -30,12 +18,7 @@
 "?GenerateCRC@BSCRC32@f4m_141b94ce0@@YAXAEAI_KI@Z": "?GenerateCRC@BSCRC32@@YAXAEAI_KI@Z",
 "?MemoryManager_UpdateInitState@f4m_141b95610@@YAXPEAVMemoryManager@@PEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "?NiFree@f4m_141b94d80@@YAXPEAX@Z": "?_NiFree@@YAXPEAX@Z",
-"?NiMainSDMObject_f@f4m_142aee9c0@@3PAEA": "NiMainSDMObject",
-"?NiMainSDM_ctor@f4m_142aee9c0@@YAXPEAX@Z": "??0NiMainSDM@@QEAA@XZ",
 "?NiObject_CopyMembers@f4m_141b949a0@@YAXPEAX0PEAUObject@1@@Z": "?CopyMembers@NiObject@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z",
-"?NiObject_IsEqual@NiObject@f4m_141b94a90@@QEAA_NPEAV12@@Z": "?IsEqual@NiObject@@UEAA_NPEAV1@@Z",
-"?NiObject_ms_RTTI@f4m_142aee9a0@@3PAEA": "?ms_RTTI@NiObject@@2VNiRTTI@@B",
-"?NiRTTI_ctor@f4m_142aee9a0@@YAXPEAXPEBDH@Z": "??0NiRTTI@@QEAA@PEBDPEBV0@@Z",
 "?NiStream_InsertObject@f4m_141b94d80@@YAXPEAUDeepCopyStream_141b94d80@1@PEAUNiObject@1@@Z": "?InsertObject@NiStream@@QEAAXPEAVNiObject@@@Z",
 "?NiStream_Load@f4m_141b94d80@@YAXPEAUDeepCopyStream_141b94d80@1@PEAX_K@Z": "?Load@NiStream@@UEAA_NPEAD_K@Z",
 "?NiStream_Save@f4m_141b94d80@@YAXPEAUDeepCopyStream_141b94d80@1@PEAPEAXPEA_K@Z": "?Save@NiStream@@UEAA_NAEAPEADAEA_K@Z",
@@ -45,8 +28,6 @@
 "?NiStream_dtor@f4m_141b95610@@YAXPEAVDeepCopyStream@1@@Z": "??1NiStream@@UEAA@XZ",
 "?ProcessClone@NiObject@f4m_141b94ce0@@UEAAXAEAUNiCloningProcess@2@@Z": "?ProcessClone@NiObject@@UEAAXAEAVNiCloningProcess@@@Z",
 "?ScalarDeletingDestructor@f4m_141b95610@@YAPEAXPEAVDeepCopyStream@1@I@Z": "??_EDeepCopyStream@?A0x3f176177@@UEAAPEAXI@Z",
-"?init_NiMainSDMObject@f4m_142aee9c0@@YAXXZ": "`dynamic initializer for 'NiMainSDMObject''",
-"?init_ms_RTTI@f4m_142aee9a0@@YAXXZ": "`dynamic initializer for 'NiObject::ms_RTTI''",
 "BSCRC32_GenerateCRC": "?GenerateCRC@BSCRC32@@YAXAEAI_KI@Z",
 "BSTScatterTableKernel_GetNewEntry": "?GetNewEntry@?$BSTScatterTableKernel@U?$BSTScatterTableTraits@PEAVNiObject@@PEAV1@UBSTScatterTableDefaultKVStorage@@U?$BSTScatterTableDefaultHashPolicy@PEAVNiObject@@@@U?$BSTScatterTableHeapAllocator@U?$BSTScatterTableEntry@PEAVNiObject@@PEAV1@UBSTScatterTableDefaultKVStorage@@@@@@$0BAA@@@@@QEAAPEAU?$BSTScatterTableEntry@PEAVNiObject@@PEAV1@UBSTScatterTableDefaultKVStorage@@@@PEAU2@@Z",
 "DAT_1438cc980": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",

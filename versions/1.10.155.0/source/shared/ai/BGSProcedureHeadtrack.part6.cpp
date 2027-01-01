@@ -134,27 +134,6 @@ void BGSProcedureHeadtrackExecState_CleanUp(int a1, T_f9f0** a2)
 }
 }   // namespace f4m_14000f9f0
 
-// @f4 0x14000fa30
-// BGSProcedureHeadtrackExecState::SaveGame   bgsprocedureheadtrack.cpp:184
-namespace f4m_14000fa30 {
-extern "C" void AITimeStamp_SaveGame(void*);
-extern "C" void BGSSaveGameBuffer_ExpandBuffer(void*, uint32_t);
-
-struct Src_fa30 { char pad[0xc]; uint8_t val; };
-struct Arr_fa30 { char pad[8]; uint8_t* data; uint32_t cap; uint32_t pos; };
-
-void BGSProcedureHeadtrackExecState_SaveGame(Src_fa30* src, Arr_fa30* arr)
-{
-    AITimeStamp_SaveGame((char*)src + 8);
-    uint8_t v = src->val;
-    uint32_t n = arr->pos + 1;
-    if (n > arr->cap)
-        BGSSaveGameBuffer_ExpandBuffer(arr, n);
-    arr->data[arr->pos] = v;
-    arr->pos = n;
-}
-}   // namespace f4m_14000fa30
-
 // @f4 0x14000fb40
 // UnitTestBGSProcedureHeadtrack   bgsprocedureheadtrack.cpp:245
 namespace f4m_14000fb40 {

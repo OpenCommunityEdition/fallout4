@@ -2,6 +2,7 @@
 #include "bsmain/bspointerhandle.h"
 #include "bsmain/xinisetting.h"
 #include "game/ai/viewcaster.h"
+#include "game/dialogue/menutopic.h"
 #include "shared/formcomponents/tescontainer.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
@@ -67,5 +68,9 @@ bool IsPreferrablePickTarget(const TESObjectREFR *apRef1, const TESObjectREFR *a
 }
 
 }  // namespace
+
+bool ViewCaster::IsValidDialoguePickRef(const BSPointerHandle<TESObjectREFR> &ahRef) const {
+    return MenuTopicManager::QInstance().QDialogueMenuOpen() && MenuTopicManager::QInstance().QSpeaker() == ahRef;
+}
 
 SettingT<INISettingCollection> fTeammateCommandMenuDegrees("fTeammateCommandMenuDegrees:Combat", 16.0f);

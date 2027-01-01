@@ -20,6 +20,8 @@ DelayFunctor::FunctorType ScrollCastFunctor::GetType() const {
     return DelayFunctor::FUNCTOR_SCROLL_CAST;
 }
 
+GameScript::ConcreteDelayFunctorFactory<ScrollCastFunctor, 22> sScrollCastFunctorFactory;
+
 }}  // namespace GameScript
 
 namespace GameScript {

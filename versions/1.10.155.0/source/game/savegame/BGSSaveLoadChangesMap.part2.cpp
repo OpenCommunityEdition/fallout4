@@ -149,39 +149,6 @@ bool BGSSaveLoadChangesMap_HasChanges(LockedTable_140cd80c0* table, uint32_t key
 }
 }   // namespace f4m_140cd80c0
 
-// @f4 0x140cd8150
-// BGSSaveLoadChangesMap::GetChanges   bgssaveloadchangesmap.cpp:48
-namespace f4m_140cd8160 {
-// The two words a slot stores.
-struct SlotValue_140cd8160 {
-    uint32_t first;     // 0x00
-    uint32_t unk04;
-    uint64_t second;    // 0x08
-};
-
-struct LockedTable_140cd8160 {
-    uint8_t unk00[8];
-    uint8_t inner[0x28];
-    uint8_t lock[8];            // 0x30
-};
-
-void BSReadWriteLock_LockForRead(void* lock);
-void BSReadWriteLock_UnlockRead(void* lock);
-bool BSTScatterTableBase_GetAtImpl(void* inner, uint32_t* key, SlotValue_140cd8160* value);
-
-struct ReadGuard_140cd8160 {
-    void* lock;
-    explicit ReadGuard_140cd8160(void* l) : lock(l) { BSReadWriteLock_LockForRead(lock); }
-    ~ReadGuard_140cd8160() { if (lock) BSReadWriteLock_UnlockRead(lock); }
-};
-
-bool BGSSaveLoadChangesMap_GetChanges(LockedTable_140cd8160* table, uint32_t key, SlotValue_140cd8160* value)
-{
-    ReadGuard_140cd8160 guard(table->lock);
-    return BSTScatterTableBase_GetAtImpl(table->inner, &key, value);
-}
-}   // namespace f4m_140cd8160
-
 // @f4 0x140cd81b0
 // BGSSaveLoadChangesMap::GetChangeFlags   bgssaveloadchangesmap.cpp:57
 namespace f4m_140cd81c0 {

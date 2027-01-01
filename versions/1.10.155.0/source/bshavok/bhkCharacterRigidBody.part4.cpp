@@ -486,14 +486,3 @@ void init_ms_RTTI()
     NiRTTI_ctor(&bhkCharacterRigidBody_ms_RTTI, "bhkCharacterRigidBody", &NiObject_ms_RTTI);
 }
 }   // namespace f4m_142b14d50
-
-// @f4 0x142b14d60
-// `anonymous namespace'::`dynamic initializer for 'CloneCrit''   bhkcharacterrigidbody.cpp:26
-namespace f4m_142b14d70 {
-extern int DAT_14657737c;
-
-void init_CloneCrit()
-{
-    DAT_14657737c = 0;
-}
-}   // namespace f4m_142b14d70

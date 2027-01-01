@@ -5,7 +5,10 @@
 #endif
 
 #ifdef BETAVERSION
-// template bool BSTSingletonExplicit<StackTrace::StackTraceRecorder>::QInitialized();
+// template BSTSingletonImplicit<MemoryBlockWriterEventSink>::BSTSingletonImplicit();
+#ifndef BETAVERSION
+template bool BSTSingletonExplicit<StackTrace::StackTraceRecorder>::QInitialized();
+#endif
 #ifndef BETAVERSION
 template StackTrace::StackTraceRecorder & BSTSingletonExplicit<StackTrace::StackTraceRecorder>::QInstance();
 #endif

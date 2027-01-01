@@ -5,9 +5,12 @@
 #include "scaleform/gfx/gfx_displayobjcontainer.h"
 #include "scaleform/gfx/gfx_displayobject.h"
 #include "scaleform/gfx/gfx_fontmanager.h"
+#include "scaleform/gfx/gfx_input.h"
 #include "scaleform/gfx/gfx_interactiveobject.h"
 #include "scaleform/gfx/gfx_playerimpl.h"
 #include "scaleform/gfx/gfx_sprite.h"
+#include "scaleform/gfx/gfx_types.h"
+#include "scaleform/kernel/sf_refcount.h"
 
 namespace Scaleform { namespace GFx {
 
@@ -56,6 +59,28 @@ Render::Rect<float> Sprite::GetRectBounds(const Render::Matrix2x4<float> &arMatr
 
 void Sprite::SetPause(bool abValue) {}
 
+}}  // namespace Scaleform::GFx
+
+void Scaleform::GFx::Sprite::IncrementFrameAndCheckForLoop() {
+    ++CurrentFrame;
+    unsigned int loopFrame = GetLoadingFrame();
+    unsigned int frameCount = (*pDef).GetFrameCount();
+    if (loopFrame < frameCount && CurrentFrame >= loopFrame) {
+        CurrentFrame = loopFrame ? loopFrame - 1 : 0;
+        return;
+    }
+    if (CurrentFrame >= frameCount) {
+        Flags |= 2;
+        CurrentFrame = 0;
+        if (frameCount > 1)
+            mDisplayList.MarkAllEntriesForRemoval(this, 0);
+        else
+            SetPlayState(State_Stopped);
+    }
+}
+
+namespace Scaleform { namespace GFx {
+
 bool Sprite::GotoLabeledFrame(const char *apString, int aiValue) {
     unsigned int uiValue = 0xFFFFFFFF;
     if (pDef->GetLabeledFrame(apString, &uiValue, false)) {
@@ -66,6 +91,29 @@ bool Sprite::GotoLabeledFrame(const char *apString, int aiValue) {
     return false;
 }
 
+}}  // namespace Scaleform::GFx
+
+void Scaleform::GFx::Sprite::CloneInternalData(const Scaleform::GFx::InteractiveObject *src) {
+    InteractiveObject::CloneInternalData(src);
+    if (HasAvmObject())
+        const_cast<AvmSpriteBase *>(GetAvmSprite())->CloneInternalData(src);
+}
+
+int Scaleform::GFx::Sprite::CheckAdvanceStatus(bool playingNow) {
+    int rv = 0;
+    bool advanceDisabled = IsAdvanceDisabled() || !CanAdvanceChar();
+    if (!advanceDisabled && !GetPlayState()) {
+        rv = !playingNow;
+    } else if (playingNow) {
+        if (advanceDisabled || !AvmObjOffset || !const_cast<AvmDisplayObjBase *>(GetAvmObjImpl())->ToAvmSpriteBase()->MustBeInPlaylist())
+            rv = -1;
+    } else if (!advanceDisabled && AvmObjOffset && const_cast<AvmDisplayObjBase *>(GetAvmObjImpl())->ToAvmSpriteBase()->MustBeInPlaylist())
+        rv = 1;
+    return rv;
+}
+
+namespace Scaleform { namespace GFx {
+
 void Sprite::CreateAndReplaceDisplayObject(const CharPosInfo &arCharPosInfo, const ASString &arASString,
                                            DisplayObjectBase **apDisplayObjectBase) {
     if (apDisplayObjectBase)
@@ -74,6 +122,16 @@ void Sprite::CreateAndReplaceDisplayObject(const CharPosInfo &arCharPosInfo, con
     if (apDisplayObjectBase && *apDisplayObjectBase)
         (*apDisplayObjectBase)->SetCreateFrame(CurrentFrame);
 }
+
+}}  // namespace Scaleform::GFx
+
+bool Scaleform::GFx::Sprite::OnEvent(const Scaleform::GFx::EventId &id) {
+    if (HasAvmObject())
+        return const_cast<AvmSpriteBase *>(GetAvmSprite())->OnEvent(id);
+    return false;
+}
+
+namespace Scaleform { namespace GFx {
 
 void Sprite::OnEventIntervalTimer() {}
 

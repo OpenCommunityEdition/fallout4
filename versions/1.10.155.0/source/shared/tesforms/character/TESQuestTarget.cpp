@@ -17,6 +17,15 @@ TESQuestTarget::TESQuestTarget() {
     pKeyword = 0;
 }
 
+void QUEST_TARGET_FILEDATA::LoadFrom(const BSStreamer::ScrapStreamer &arStreamer) {
+    arStreamer >> uiTargetAlias;
+    arStreamer >> cFlags;
+    unsigned char cpad[3];
+    arStreamer >> cpad[0] >> cpad[1] >> cpad[2];
+    if (arStreamer.IsVersionGE(82))
+        arStreamer >> uiKeywordID;
+}
+
 namespace {
 
 void ProcessActiveTargetHelper(TESQuestTarget::REF_DATA *apRefData, bool aForceRebuild, bool aIgnorelocks, bool aStraightLinePath) {

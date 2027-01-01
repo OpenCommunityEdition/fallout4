@@ -1,10 +1,16 @@
 #include <string.h>
+#include "bscore/memorycontexttracker.h"
+#include "bscore/memorydefs.h"
+#include "bscore/memorymanager.h"
 #include "gamebryo/corelibs/nimain/niadditionalgeometrydata.h"
 #include "gamebryo/corelibs/nimain/niflags.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
+#include "gamebryo/corelibs/nisystem/nibinarystream.h"
 #include "gamebryo/corelibs/nisystem/nimemorydefines.h"
 
+#undef BS_FILE
+#define BS_FILE "NiAdditionalGeometryData.cpp"
 void *_NiMalloc(unsigned __int64);
 
 void NiAdditionalGeometryData::NiAGDDataStream::FillInByteSizeArray(unsigned int *pauiDataArray, unsigned int &uiIndex,
@@ -87,6 +93,20 @@ void NiAdditionalGeometryData::NiAGDDataStream::FillInByteSizeArray(unsigned int
     }
 }
 
+void NiAdditionalGeometryData::NiAGDDataStream::LoadBinary(NiStream &kStream) {
+    unsigned char outputValue;
+    NiStreamLoadBinary(kStream, &outputValue, 4);
+    m_uiType = outputValue;
+    NiStreamLoadBinary(kStream, &outputValue, 4);
+    m_uiUnitSize = outputValue;
+    NiStreamLoadBinary(kStream, m_uiTotalSize);
+    NiStreamLoadBinary(kStream, &outputValue, 4);
+    m_uiStride = outputValue;
+    NiStreamLoadBinary(kStream, &outputValue, 4);
+    NiStreamLoadBinary(kStream, m_uiBlockOffset);
+    kStream.Istr().Read(this, 1);
+}
+
 bool NiAdditionalGeometryData::NiAGDDataStream::IsEqual(const NiAdditionalGeometryData::NiAGDDataStream *pkOther) {
     return m_uiType == pkOther->m_uiType && m_uiUnitSize == pkOther->m_uiUnitSize && m_uiTotalSize == pkOther->m_uiTotalSize &&
         m_uiStride == pkOther->m_uiStride && m_uiBlockOffset == pkOther->m_uiBlockOffset && m_uFlags.QFlags() == pkOther->m_uFlags.QFlags();
@@ -163,6 +183,11 @@ NiObject *Create() {
 }
 
 }  // namespace CreateNS_NiAdditionalGeometryData
+
+NiObject *NiAdditionalGeometryData::CreateObject() {
+    AutoMemContext tempMemContext(MC_GB_SYSTEM, true, BS_FILE, 929);
+    return new NiAdditionalGeometryData;
+}
 
 void NiAdditionalGeometryData::LinkObject(NiStream &kStream) {
     NiObject::LinkObject(kStream);

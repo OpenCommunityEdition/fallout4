@@ -24,6 +24,8 @@
 
 #undef BS_FILE
 #define BS_FILE "BSTextureStreamer.cpp"
+const unsigned int LOCAL_HEAP_SIZE = 0x2000000;
+const unsigned __int64 BLOCK_SIZE_MASK = 0x3FFFFFFFFFFFFFFF;
 
 namespace BSTextureStreamer {
 
@@ -58,6 +60,8 @@ StreamDetailI::~StreamDetailI() {}
 bool StreamDetailI::IsSoftwareStream() const {
     return isSoftware;
 }
+
+zlibStreamDetail::zlibStreamDetail() : StreamDetailI(true) {}
 
 void zlibStreamDetail::SetAllocators(void *(*alloc)(void *, unsigned int, unsigned int), void (*dealloc)(void *, void *)) {
     zlibStream.zalloc = alloc;
@@ -233,8 +237,19 @@ void LocalHeap::InsertFreeBlock(LocalHeap::FreeBlock *apFreeBlock) {
     ++uiFreeBlocks;
 }
 
+LocalHeap::Block *LocalHeap::GetSuccessor(Block *apBlock) const {
+    char *pend = pMemoryBase + LOCAL_HEAP_SIZE;
+    char *pblockEnd = reinterpret_cast<char *>(apBlock + 1) + (apBlock->uiSizeFlags & BLOCK_SIZE_MASK);
+    return pblockEnd < pend ? reinterpret_cast<Block *>(pblockEnd) : nullptr;
+}
+
 LocalHeap::Block *LocalHeap::GetPredecessor(const LocalHeap::Block *apBlock) {
     return apBlock->pPrev;
+}
+
+LocalHeap::~LocalHeap() {
+    if (pMemoryBase)
+        VirtualFree(pMemoryBase, 0, MEM_RELEASE);
 }
 
 unsigned int LocalHeap::QLargestSupportedBlockSize() {
@@ -291,12 +306,50 @@ void TextureRequestAccess::SetRootPtr(TextureRequest *apReq, TextureRequest **ap
     apReq->ppRoot = appRoot;
 }
 
+unsigned __int64 TextureRequestAccess::QKey(const TextureRequest *apReq) {
+    return (((static_cast<unsigned __int64>(apReq->eType) << 28) | apReq->uiPriority) << 32) | apReq->uiReqID;
+}
+
+BSResource::ID TDXEXT(".tdx");
+BSResource::ID DDSEXT(".dds");
+BSResource::ID DDXEXT(".ddx");
+BSResource::ID GNFEXT(".gnf");
+
+Manager::UpdateContext::~UpdateContext() {}
+
 void *Manager::zscrapAllocate(void *apHeap, unsigned int auiNumItems, unsigned int auiSize) {
     return MemoryManager::Instance().GetThreadScrapHeap()->Allocate(auiNumItems * auiSize, 8);
 }
 
 void Manager::zscrapDeallocate(void *apHeap, void *apPtr) {
     MemoryManager::Instance().GetThreadScrapHeap()->Deallocate(apPtr);
+}
+
+}  // namespace BSTextureStreamer
+
+void BSTextureStreamer::Manager::Schedule(BSTextureStreamer::TextureRequest *apReq) {
+    TextureRequest *pcurr = pLowestRequest;
+    if (pcurr) {
+        if (static_cast<unsigned __int64>((static_cast<__int64>(apReq->eType) << 28 | apReq->uiPriority) << 32 | apReq->uiReqID) < ((static_cast<__int64>(pcurr->eType) << 28 | pcurr->uiPriority) << 32 | pcurr->uiReqID))
+            pLowestRequest = apReq;
+    } else {
+        pLowestRequest = apReq;
+    }
+    TextureRequest *key;
+    BSTIntrusiveRBTree<TextureRequest, unsigned __int64, TextureRequestAccess>::Insert(pRootRequest, apReq, key);
+}
+
+namespace BSTextureStreamer {
+
+void Manager::PushBatch(TextureModifyBatch &arBatch, TextureRequest *apReq) {
+    *arBatch.ppTail = apReq;
+    arBatch.ppTail = &apReq->pNext;
+    apReq->pNext = nullptr;
+}
+
+void Manager::ResetBatch(TextureModifyBatch &arBatch) {
+    arBatch.ppTail = &arBatch.pHead;
+    arBatch.pHead = nullptr;
 }
 
 BSEventNotifyControl Manager::ProcessEvent(const BSResource::Archive2::ClearRegistryEvent &arClearRegistryEvent,
@@ -312,13 +365,31 @@ BSResource::ErrorCode Manager::LoadChunks(TextureRequest *apReq) {
         apReq->usLastDesiredChunk, apReq->eType == TRT_ARRAY_LOAD, apReq->uiMinLODOrSlice);
 }
 
+}  // namespace BSTextureStreamer
+
+bool BSTextureStreamer::Manager::RequestPrefetch(const BSResource::ID &arID, unsigned int auiMinLOD, unsigned int auiPriority) {
+    BSTextureStreamer::NativeDesc<BSGraphics::TextureHeader> desc;
+    bool bresult = GetDesc(arID, desc);
+    if (bresult)
+        bresult = RequestPrefetch(desc, auiMinLOD, auiPriority);
+    return bresult;
+}
+
+namespace BSTextureStreamer {
+
 void Manager::SignalWork() {
     HasWork.Signal();
 }
 
+TextureRequest *Manager::RequestQueueAlloc() { return RequestQueue.AllocObject(); }
+
 TextureModifyBatch::TextureModifyBatch() : pHead(0), ppTail(&pHead) {}
 
 TextureModifyBatch::~TextureModifyBatch() {}
+
+void KillSDM() {
+    Manager::KillSDM();
+}
 
 void RefreshFromSources() {
     Manager::QInstance().Refresh();
@@ -385,6 +456,8 @@ bool RequestPrefetch(const BSResource::ID &arDesc, unsigned int auiMinLOD, unsig
     return Manager::QInstance().RequestPrefetch(arDesc, auiMinLOD, auiPriority);
 }
 
+void ReadState::Wait(Stream &arStream) { spStream->WaitTags(&uiTags[uiWhichWait], uiTagVals[uiWhichWait], arStream.pEventFlag); }
+
 void GetChunkUncompressedSizesFromStream(const Stream &arStream, const unsigned int *&apOutSizes, unsigned int &auiOutChunkCount) {
     auiOutChunkCount = arStream.uiChunkCount;
     apOutSizes = arStream.puiUncompressedSizesA;
@@ -401,6 +474,21 @@ bool ReadMipsToTexture(Stream &arStream, void *apDest) {
     if (arStream.pRead)
         return arStream.pRead->ReadMipsToTexture(arStream, static_cast<char *>(apDest));
     return arStream.pRead != 0;
+}
+
+bool BeginMipIteration(Stream &arStream, unsigned int &auiStartMip, unsigned int &auiEndMip) {
+    const ChunkDesc *entries = arStream.pChunkA;
+    bool bresult = false;
+    unsigned short current = entries[arStream.uiFirstAvailChunk].usMipFirst;
+    arStream.uiCurrentChunk = 0;
+    arStream.uiCurrentMip = current;
+    auiEndMip = entries[arStream.uiLastAvailChunk].usMipLast;
+    if (arStream.pPreload) {
+        bresult = arStream.pPreload->BeginMipIteration(arStream);
+    } else if (arStream.pRead)
+        bresult = arStream.pRead->BeginMipIteration(arStream);
+    auiStartMip = arStream.uiCurrentMip;
+    return bresult;
 }
 
 bool ReadNextMip(Stream &arStream, void *apDest, unsigned __int64 auiDestSize) {
@@ -423,5 +511,7 @@ bool SkipBytes(Stream &arStream, unsigned __int64 aSkipCount) {
 }
 
 void SetThreadAffinityEnabled(bool aEnabled) {}
+
+TextureModifyBatchNoLimit::TextureModifyBatchNoLimit() : pAvailRequests(nullptr), pPendingDegradeRequests(nullptr), bCleanupPassPending(false) {}
 
 }  // namespace BSTextureStreamer

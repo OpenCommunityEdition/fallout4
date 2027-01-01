@@ -1,10 +1,4 @@
 {
-"2": {
-"?sampleFullPose@hkaQuantizedAnimation@f4m_141faba60@@QEBAXHHPEAVhkQsTransformf@@PEAM11M_NM@Z": "?sampleFullPose@hkaQuantizedAnimation@@QEBAXHHPEAVhkQsTransformf@@PEAM11M_NM@Z",
-"?sampleFullPose@hkaQuantizedAnimation@f4m_141fabf00@@QEBAXHHPEAVhkQsTransformf@@PEAM11M_NM@Z": "?sampleFullPose@hkaQuantizedAnimation@@QEBAXHHPEAVhkQsTransformf@@PEAM11M_NM@Z",
-"?samplePartialTracks@hkaQuantizedAnimation@f4m_141fabf00@@UEBAXMIPEAVhkQsTransformf@@IPEAM@Z": "?samplePartialTracks@hkaQuantizedAnimation@@UEBAXMIPEAVhkQsTransformf@@IPEAM@Z",
-"?sampleTracks@hkaQuantizedAnimation@f4m_141faba60@@UEBAXMPEAVhkQsTransformf@@PEAM@Z": "?sampleTracks@hkaQuantizedAnimation@@UEBAXMPEAVhkQsTransformf@@PEAM@Z"
-},
 "3": {
 "?DAT_142c4b194@f4m_141fad040@@3MB": "__real@3a83126f",
 "?sampleFullPose@hkaQuantizedAnimation@f4m_141fac710@@SAXPEBE00HHPEAVhkQsTransformf@@PEAM22PEBV3@PEBM1122M_NM@Z": "?sampleFullPose@hkaQuantizedAnimation@@SAXPEBE00HHPEAVhkQsTransformf@@PEAM22PEBV2@PEBM1122M_NM@Z",
@@ -17,23 +11,11 @@
 "?sampleFullPose@hkaQuantizedAnimation@f4m_141fac420@@SAXPEBEHHPEAVhkQsTransformf@@PEAM22PEBV3@PEBM1122M_NM@Z": "?sampleFullPose@hkaQuantizedAnimation@@SAXPEBEHHPEAVhkQsTransformf@@PEAM22PEBV2@PEBM1122M_NM@Z",
 "?sampleFullPose@hkaQuantizedAnimation@f4m_141fac420@@SAXPEBEHHPEAVhkQsTransformf@@PEAM22PEBV3@PEBMM_NM@Z": "?sampleFullPose@hkaQuantizedAnimation@@SAXPEBEHHPEAVhkQsTransformf@@PEAM22PEBV2@PEBMM_NM@Z"
 },
-"5": {
-"?blend@hkaBlender@f4m_141fac8b0@@YAXPEIAMPEIBM1AEBVhkSimdFloat32@@HW4BLEND_MODE@12@@Z": "?blend@hkaBlender@@YAXPEIAMPEIBM1AEBVhkSimdFloat32@@HW4BLEND_MODE@1@@Z",
-"?blend@hkaBlender@f4m_141fac8b0@@YAXPEIAVhkQsTransformf@@PEIBV3@1AEBVhkSimdFloat32@@HW4BLEND_MODE@12@W4ROTATION_MODE@12@@Z": "?blend@hkaBlender@@YAXPEIAVhkQsTransformf@@PEIBV2@1AEBVhkSimdFloat32@@HW4BLEND_MODE@1@W4ROTATION_MODE@1@@Z",
-"?copyReferencePose@hkaSampleAndCombineUtils@f4m_141fac8b0@@SAXPEAVhkQsTransformf@@PEAMPEBV3@IPEBMI@Z": "?copyReferencePose@hkaSampleAndCombineUtils@@SAXPEAVhkQsTransformf@@PEAMPEBV2@IPEBMI@Z",
-"?hkMonitorStream_m_instance@f4m_141fac8b0@@3V?$hkThreadLocalData@PEAVhkMonitorStream@f4m_141fac8b0@@@@A": "?hkMonitorStream__m_instance@@3V?$hkThreadLocalData@PEAVhkMonitorStream@@@@A",
-"?sampleDynamicScalars@hkaQuantizedAnimation@f4m_141fac8b0@@CAXPEAMHPEBGPEBM21H@Z": "?sampleDynamicScalars@hkaQuantizedAnimation@@CAXPEAMHPEBGPEBM21H@Z",
-"?sampleFullPose@hkaQuantizedAnimation@f4m_141fac8b0@@SAXPEBE00HHPEAVhkQsTransformf@@PEAM22PEBV3@PEBM1122M_NM@Z": "?sampleFullPose@hkaQuantizedAnimation@@SAXPEBE00HHPEAVhkQsTransformf@@PEAM22PEBV2@PEBM1122M_NM@Z",
-"?sampleRotations@hkaQuantizedAnimation@f4m_141fac8b0@@CAXPEAVhkQuaternionf@@HPEBG1H@Z": "?sampleRotations@hkaQuantizedAnimation@@CAXPEAVhkQuaternionf@@HPEBG1H@Z",
-"?sampleStaticScalars@hkaQuantizedAnimation@f4m_141fac8b0@@CAXPEAMHPEBGPEBMH@Z": "?sampleStaticScalars@hkaQuantizedAnimation@@CAXPEAMHPEBGPEBMH@Z",
-"hkVector4fComparison_maskToComparison_f": "hkVector4fComparison_maskToComparison"
-},
 "6": {
 "?getDataChunks@hkaQuantizedAnimation@f4m_141facf80@@UEBAXIMPEAUDataChunk@hkaAnimation@2@H@Z": "?getDataChunks@hkaQuantizedAnimation@@UEBAXIMPEAUDataChunk@hkaAnimation@@H@Z",
 "?getMaxDecompressionTempBytes@hkaQuantizedAnimation@f4m_141fad010@@UEBAHXZ": "?getMaxDecompressionTempBytes@hkaQuantizedAnimation@@UEBAHXZ",
 "?getMaxSizeOfCombinedDataChunks@hkaQuantizedAnimation@f4m_141facfe0@@UEBAHXZ": "?getMaxSizeOfCombinedDataChunks@hkaQuantizedAnimation@@UEBAHXZ",
 "?hkaQuantizedAnimation_getNumOriginalFrames@f4m_141fac410@@YAHPEAUObject@1@@Z": "?getNumOriginalFrames@hkaQuantizedAnimation@@UEBAHXZ",
-"?hkaQuantizedAnimation_sampleStaticScalars@f4m_141fad840@@YAXPEAIHPEBGPEBIH@Z": "?sampleStaticScalars@hkaQuantizedAnimation@@CAXPEAMHPEBGPEBMH@Z",
 "?sampleFullPose@hkaQuantizedAnimation@f4m_141fab890@@QEBAXPEAVhkQsTransformf@2@PEAM11M_NM@Z": "?sampleFullPose@hkaQuantizedAnimation@@QEBAXPEAVhkQsTransformf@@PEAM11M_NM@Z",
 "?sampleFullPose@hkaQuantizedAnimation@f4m_141fab890@@SAXPEBEHHPEAVhkQsTransformf@2@PEAM22PEBV32@PEBMM_NM@Z": "?sampleFullPose@hkaQuantizedAnimation@@SAXPEBEHHPEAVhkQsTransformf@@PEAM22PEBV2@PEBMM_NM@Z",
 "?sampleRotations@hkaQuantizedAnimation@f4m_141fad8d0@@CAXPEAVhkQuaternionf@@HPEBG1H@Z": "?sampleRotations@hkaQuantizedAnimation@@CAXPEAVhkQuaternionf@@HPEBG1H@Z",

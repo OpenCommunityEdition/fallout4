@@ -7,10 +7,22 @@ unsigned short NoOffsetCalc::offset(unsigned short ausValue, unsigned short ausV
     return ausValue;
 }
 
-hclLocalRangeConstraintSet::LocalConstraint::LocalConstraint() : m_particleIndex(0), m_referenceVertex(0), m_maximumDistance(3.40282e+38f),
-                                                             m_maxNormalDistance(3.40282e+38f), m_minNormalDistance(-3.40282e+38f) {}
+hclLocalRangeConstraintSet::LocalConstraint::LocalConstraint() {
+    m_particleIndex = 0;
+    m_referenceVertex = 0;
+    m_maximumDistance = 3.40282e+38f;
+    m_maxNormalDistance = 3.40282e+38f;
+    m_minNormalDistance = -3.40282e+38f;
+}
 
-hclLocalRangeConstraintSet::~hclLocalRangeConstraintSet() {}
+hclLocalRangeConstraintSet::hclLocalRangeConstraintSet() :
+    hclConstraintSet(HCL_CONSTRAINTSET_LOCAL_RANGE),
+    m_stiffness(1.0f),
+    m_shapeType(SHAPE_SPHERE) {
+}
+
+hclLocalRangeConstraintSet::~hclLocalRangeConstraintSet() {
+}
 
 hkBool hclLocalRangeConstraintSet::spuSupported(const hclSimClothInstance *apHclSimClothInstance) const {
     return hkBool(true);

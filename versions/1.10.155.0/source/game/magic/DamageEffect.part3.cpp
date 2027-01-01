@@ -95,18 +95,3 @@ void* ScalarDeletingDestructor(DamageEffect* object, unsigned int flags)
     return object;
 }
 }   // namespace f4m_140c59be0
-
-// @f4 0x142a951a0
-// `anonymous namespace'::`dynamic initializer for 'damageRegistrar''   damageeffect.cpp:89
-namespace f4m_142a951b0 {
-extern unsigned char DAT_145a6a0f0[];
-
-void DamageEffect_Instantiate();
-void ActiveEffectFactory_AutoAERegistrar_ctor(void*, uint32_t, void (*)(), int, void (*)());
-void ValueModifierEffect_CheckTarget();
-
-void init_damageRegistrar()
-{
-    ActiveEffectFactory_AutoAERegistrar_ctor(DAT_145a6a0f0, 45, DamageEffect_Instantiate, 0, ValueModifierEffect_CheckTarget);
-}
-}   // namespace f4m_142a951b0

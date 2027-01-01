@@ -443,21 +443,6 @@ void OLD_Data::LoadFrom(const BSStreamer::ScrapStreamer& arStreamer)
 }
 }   // namespace f4m_1402d1ad0
 
-// @f4 0x1429c0c00
-// `dynamic initializer for 'DamageTypePhysical_DO''   bgsdamagetype.cpp:36
-namespace f4m_1429c0c10 {
-extern unsigned char DamageTypePhysical_DO_f[];
-void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
-void atexit_f(void (*)());
-void destroy_DamageTypePhysical_DO();
-
-void init_DamageTypePhysical_DO()
-{
-    BGSDefaultObject_ctor(DamageTypePhysical_DO_f, "DamageTypePhysical_DO", 0xc, "Physical damage type form");
-    atexit_f(destroy_DamageTypePhysical_DO);
-}
-}   // namespace f4m_1429c0c10
-
 // @f4 0x1429c0c40
 // `anonymous namespace'::`dynamic initializer for 'sDamageTypeFactory''   bgsdamagetype.cpp:40
 namespace f4m_1429c0c50 {
@@ -474,14 +459,3 @@ void init_sDamageTypeFactory()
 	atexit_f(destroy_sDamageTypeFactory);
 }
 }   // namespace f4m_1429c0c50
-
-// @f4 0x142b62530
-// `dynamic atexit destructor for 'DamageTypePhysical_DO''
-namespace f4m_142b62540 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char DamageTypePhysical_DO_f;
-void BGSDefaultObject_dtor(void *object);
-
-void destroy_DamageTypePhysical_DO() { BGSDefaultObject_dtor(&DamageTypePhysical_DO_f); }
-}   // namespace f4m_142b62540

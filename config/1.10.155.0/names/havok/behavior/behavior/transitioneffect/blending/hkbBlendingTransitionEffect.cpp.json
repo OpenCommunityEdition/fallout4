@@ -2,7 +2,6 @@
 "2": {
 "??0hkbGeneratorSyncInfo@f4m_141ecd550@@QEAA@XZ": "??0hkbGeneratorSyncInfo@@QEAA@XZ",
 "?getNodeClone@hkbBehaviorGraph@f4m_141ecd770@@QEBAPEAVhkbNode@2@PEAV32@@Z": "?getNodeClone@hkbBehaviorGraph@@QEBAPEAVhkbNode@@PEAV2@@Z",
-"?isDone@hkbBlendingTransitionEffect@f4m_141ecca80@@UEAA_NXZ": "?isDone@hkbBlendingTransitionEffect@@UEAA_NXZ",
 "?isSyncable@hkbBlendingTransitionEffect@f4m_141ecd770@@MEAA_NAEAVhkbBehaviorGraph@2@@Z": "?isSyncable@hkbBlendingTransitionEffect@@MEAA_NAEAVhkbBehaviorGraph@@@Z",
 "?update@hkbBlendingTransitionEffect@f4m_141ecd550@@QEAAXAEBVhkbContext@2@MPEBVhkbGenerator@2@@Z": "?update@hkbBlendingTransitionEffect@@QEAAXAEBVhkbContext@@MPEBVhkbGenerator@@@Z",
 "?updateTimeRemaining@hkbBlendingTransitionEffect@f4m_141ecd6b0@@IEAAXMAEBVhkbGeneratorSyncInfo@2@@Z": "?updateTimeRemaining@hkbBlendingTransitionEffect@@IEAAXMAEBVhkbGeneratorSyncInfo@@@Z"

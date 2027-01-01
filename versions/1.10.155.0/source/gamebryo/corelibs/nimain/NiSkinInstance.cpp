@@ -7,6 +7,7 @@
 #include "gamebryo/corelibs/nimain/niskininstance.h"
 #include "gamebryo/corelibs/nimain/niskininstance.local.h"
 #include "gamebryo/corelibs/nimain/niskinpartition.h"
+#include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
 #include "gamebryo/corelibs/nimain/nitransform.h"
 #include "gamebryo/corelibs/nisystem/nibinarystream.h"
@@ -58,6 +59,18 @@ void NiSkinInstance::SaveBinary(NiStream &kStream) {
     NiStreamSaveBinary(kStream, uiBoneCount);
     for (unsigned int i = 0; i < uiBoneCount; ++i)
         kStream.SaveLinkID(m_ppkBones[i]);
+}
+
+bool NiSkinInstance::IsEqual(NiObject *pkObject) {
+    if (!NiObject::IsEqual(pkObject))
+        return false;
+    if (!m_spSkinData->IsEqual(static_cast<NiSkinInstance *>(pkObject)->m_spSkinData))
+        return false;
+    if (m_spSkinPartition && !m_spSkinPartition->IsEqual(static_cast<NiSkinInstance *>(pkObject)->m_spSkinPartition))
+        return false;
+    if (!m_spSkinPartition && static_cast<NiSkinInstance *>(pkObject)->m_spSkinPartition)
+        return false;
+    return true;
 }
 
 NiAVObject *NiSkinInstance::GetLowestCommonAncestor(NiAVObject *pkBone, NiAVObject *pkRoot) const {

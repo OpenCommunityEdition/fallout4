@@ -3,6 +3,11 @@
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/source/cloth/cloth/utilities/visualdebugger/clothpickingaction/hclclothpickingaction.h"
 
+hclClothPickingAction::hclClothPickingAction() :
+    m_beingDragged(false),
+    m_stiffness(1.0f) {
+}
+
 hkBool hclClothPickingAction::isActive() const {
     return m_beingDragged;
 }

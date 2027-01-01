@@ -19,6 +19,8 @@ namespace BSSystemFileStreamer {
 BSSystemFile::ErrorCode ReadAtAsync(const BSSystemFile *apFile, const ID &arID, void *apBuffer, unsigned __int64 auiBytes, unsigned __int64 auiOffset, unsigned int auiPriority,
                                     volatile unsigned int *apSignal, unsigned int &arSignalsToWait, BSEventFlag *apEventFlag, bool abCache, unsigned __int64 *apRead);
 }
+#undef BS_FILE
+#define BS_FILE "BSResourceLooseFiles.cpp"
 
 namespace BSResource {
 

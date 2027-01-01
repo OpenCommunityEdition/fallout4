@@ -1607,14 +1607,3 @@ void* ImageSpaceModifierInstanceTemp_scalar_deleting_destructor(void* object, ui
     return object;
 }
 }   // namespace f4m_1403984b0
-
-// @f4 0x1429cb290
-// `anonymous namespace'::`dynamic initializer for 'CrossFadeLock''   imagespacemodifierinstance.cpp:30
-namespace f4m_1429cb2a0 {
-extern int DAT_1459d66dc;
-
-void init_CrossFadeLock()
-{
-    DAT_1459d66dc = 0;
-}
-}   // namespace f4m_1429cb2a0

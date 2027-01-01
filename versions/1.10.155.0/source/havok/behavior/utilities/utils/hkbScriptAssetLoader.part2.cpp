@@ -2,34 +2,6 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x141a5db30
-// hkbScriptAssetLoader::ScriptEntry::ScriptEntry   hkbscriptassetloader.cpp:17
-namespace f4m_141a5db40 {
-extern hkContainerHeapAllocator::Allocator hkContainerHeapAllocator_s_alloc;
-
-namespace hkbScriptAssetLoader
-{
-
-struct ScriptEntry
-{
-    ScriptEntry(const hkStringPtr& filePath, int contentBufferSize);
-
-    bool m_precompiled;
-    hkArray<char, hkContainerHeapAllocator> m_content;
-    hkStringPtr m_filePath;
-};
-
-// src: PC_PDB_2019 0x141a5db40
-ScriptEntry::ScriptEntry(const hkStringPtr& filePath, int contentBufferSize)
-{
-    m_precompiled = false;
-    m_filePath = filePath;
-    m_content._setSize(hkContainerHeapAllocator_s_alloc, contentBufferSize);
-}
-
-}
-}   // namespace f4m_141a5db40
-
 // @f4 0x141a5dbd0
 // hkbScriptAssetLoader::loadScript   hkbscriptassetloader.cpp:34
 namespace f4m_141a5dbe0 {

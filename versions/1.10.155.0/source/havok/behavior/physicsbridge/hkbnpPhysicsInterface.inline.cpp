@@ -3,13 +3,13 @@
 namespace hkSerializeUtil { struct __declspec(dllexport) SaveOptions; }
 struct __declspec(dllexport) hkSimplePropertyValue;
 class __declspec(dllexport) hkbPhysicsInterface;
+struct __declspec(dllexport) hknpStepInput;
 class __declspec(dllexport) hkFixedBlockStreamAllocator;
 class __declspec(dllexport) hkbnpCharacterProxyController;
 class __declspec(dllexport) hkbnpCharacterRigidBodyController;
 class __declspec(dllexport) hkbnpRagdollPoweredConstraintController;
 class __declspec(dllexport) hkbnpRagdollRigidBodyController;
 class __declspec(dllexport) hknpGroupCollisionFilter;
-class __declspec(dllexport) hknpWorld;
 class __declspec(dllexport) hkbnpPhysicsInterface;
 struct __declspec(dllexport) hknpCharacterProxyCinfo;
 struct __declspec(dllexport) hknpCharacterRigidBodyCinfo;
@@ -43,10 +43,8 @@ class __declspec(dllexport) hkpRagdollConstraintData;
 #include "havok/physics/constraint/data/ragdoll/hkpragdollconstraintdata.h"
 #include "havok/physics/physics/collide/filter/group/hknpgroupcollisionfilter.h"
 #include "havok/physics/physics/dynamics/body/hknpbodymanager.h"
-#include "havok/physics/physics/dynamics/body/hknpbodyqualitylibrary.h"
 #include "havok/physics/physics/dynamics/motion/hknpmotioncinfo.h"
 #include "havok/physics/physics/dynamics/motion/hknpmotionmanager.h"
-#include "havok/physics/physics/dynamics/world/commands/hknpinternalcommands.h"
 #include "havok/physics/physics/dynamics/world/hknpstepinput.h"
 #include "havok/physics/physics/dynamics/world/hknpworld.h"
 #include "havok/physics/physics/dynamics/world/hknpworldsignals.h"
@@ -58,7 +56,6 @@ class __declspec(dllexport) hkpRagdollConstraintData;
 #include "havok/source/behavior/utilities/physics/interface/hkbphysicsinterface.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/container/blockstream/allocator/hkblockstreamallocator.h"
-#include "havok/source/common/base/container/commandstream/hkcommandstream.h"
 #include "havok/source/common/base/thread/pool/hkthreadpool.h"
 #include "havok/source/common/base/thread/task/hktaskqueue.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
@@ -72,15 +69,11 @@ class __declspec(dllexport) hkpRagdollConstraintData;
 #include "havok/source/physics/constraint/data/ragdoll/hkpragdollconstraintdata.h"
 #include "havok/source/physics/physics/collide/query/hknpcollisionquery.h"
 #include "havok/source/physics/physics/collide/shape/hknpshape.h"
-#include "havok/source/physics/physics/collide/shape/tagcodec/hknpshapetagcodec.h"
 #include "havok/source/physics/physics/dynamics/body/hknpbody.h"
 #include "havok/source/physics/physics/dynamics/body/hknpbodyid.h"
 #include "havok/source/physics/physics/dynamics/constraint/hknpconstraintid.h"
-#include "havok/source/physics/physics/dynamics/material/hknpmateriallibrary.h"
 #include "havok/source/physics/physics/dynamics/motion/hknpmotionmanager.h"
-#include "havok/source/physics/physics/dynamics/motion/hknpmotionpropertieslibrary.h"
-#include "havok/source/physics/physics/dynamics/solver/hknpsolvervelocity.h"
-#include "havok/source/physics/physics/dynamics/world/events/hknpeventdispatcher.h"
+#include "havok/source/physics/physics/dynamics/world/hknpstepinput.h"
 #include "havok/source/physics/physics/dynamics/world/hknpworld.h"
 #include "havok/source/physics/physics/extensions/charactercontrol/proxy/hknpcharacterproxycinfo.h"
 #include "havok/source/physics/physics/extensions/charactercontrol/rigidbody/hknpcharacterrigidbodycinfo.h"
@@ -184,6 +177,7 @@ template void hkArrayBase<hkbnpRefCountedId<hkHandle<unsigned int, 2147483647, h
 template void hkArrayBase<hkbnpRefCountedId<hknpBodyId> *>::clear();
 template void hkArray<hkbnpRefCountedId<hkHandle<unsigned int, 2147483647, hknpConstraintIdDiscriminant>> *, hkContainerHeapAllocator>::clearAndDeallocate();
 template void hkArray<hkbnpRefCountedId<hknpBodyId> *, hkContainerHeapAllocator>::clearAndDeallocate();
+template struct Emit<void (hknpWorld::*)(hknpBodyId, unsigned short), &hknpWorld::clearBodyProperty>;
 template int hkArrayBase<hkbnpRefCountedId<hkHandle<unsigned int, 2147483647, hknpConstraintIdDiscriminant>> *>::getCapacity() const;
 template int hkArrayBase<hkbnpRefCountedId<hknpBodyId> *>::getCapacity() const;
 template int hkArrayBase<hkbnpRefCountedId<hkHandle<unsigned int, 2147483647, hknpConstraintIdDiscriminant>> *>::getSize() const;
@@ -201,5 +195,3 @@ template void hkRefPtr<hknpGroupCollisionFilter>::setAndDontIncrementRefCount(hk
 template hkTaskQueue * hkRefPtr<hkTaskQueue>::val() const;
 template hkThreadPool * hkRefPtr<hkThreadPool>::val() const;
 template hknpGroupCollisionFilter * hkRefPtr<hknpGroupCollisionFilter>::val() const;
-
-template struct Emit<void (hknpWorld::*)(hknpBodyId, unsigned short), &hknpWorld::clearBodyProperty>;

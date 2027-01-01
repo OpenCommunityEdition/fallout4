@@ -1,7 +1,13 @@
+#include "bscore/memorycontexttracker.h"
+#include "bscore/memorydefs.h"
+#include "bscore/memorymanager.h"
 #include "gamebryo/corelibs/nianimation/nianimationkey.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
 #include "gamebryo/corelibs/niparticle/nipsysemitterctlrdata.h"
+
+#undef BS_FILE
+#define BS_FILE "NiPSysEmitterCtlrData.cpp"
 
 NiPSysEmitterCtlrData::NiPSysEmitterCtlrData() {
     m_uiNumBirthRateKeys = 0;
@@ -21,6 +27,11 @@ NiObject *Create() {
 }
 
 }  // namespace CreateNS_NiPSysEmitterCtlrData
+
+NiObject *NiPSysEmitterCtlrData::CreateObject() {
+    AutoMemContext tempMemContext(MC_GB_PARTICLES, true, BS_FILE, 81);
+    return new NiPSysEmitterCtlrData;
+}
 
 void NiPSysEmitterCtlrData::LinkObject(NiStream &kStream) {
     NiObject::LinkObject(kStream);

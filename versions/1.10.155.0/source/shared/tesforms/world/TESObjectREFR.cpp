@@ -3,6 +3,8 @@
 #include "bsaudio/bssoundhandle.h"
 #include "bscore/bsassert.h"
 #include "bscore/bsautolock.h"
+#include "bscore/bscoremath.h"
+#include "bscore/bscoremessage.h"
 #include "bscore/bscoretypes.h"
 #include "bscore/bsreadwritelock.h"
 #include "bscore/bsscraparray.h"
@@ -29,6 +31,7 @@
 #include "bsmain/iomanagerdef.h"
 #include "bsmain/setting.h"
 #include "bsmain/xinisetting.h"
+#include "bspathfinding/bsnavmeshmath.h"
 #include "bsshader/bsfadenode.h"
 #include "bsshader/bslight.h"
 #include "bsshader/bsshadermanager.h"
@@ -148,16 +151,34 @@
 #include "shared/tesforms/world/tesworldspace.h"
 #include "shared/water/teswater.h"
 #ifdef BETAVERSION
-#include "bscore/bscoremessage.h"
+#include <functional>
+#include "bsshader/bsshaderutil.h"
+#include "sdk/jsoncpp/include/json/json.h"
+#include "shared/ai/packagedatapatrol.h"
+#include "shared/extradata/mapmarkerdata.h"
+#include "shared/extradata/multiboundmarkerdata.h"
+#include "shared/extradata/teleportdata.h"
+#include "shared/formcomponents/bgsmodelmaterialswap.h"
+#include "shared/formcomponents/bgsopencloseform.h"
+#include "shared/formcomponents/teshealthform.h"
+#include "shared/misc/bgsjsonutil.h"
+#include "shared/misc/bgsprimitive.h"
+#include "shared/tesforms/gameplay/bgscollisionlayer.h"
+#include "shared/tesforms/gameplay/bgsmaterialswap.h"
+#include "shared/tesforms/objects/teskey.h"
+#include "shared/tesforms/objects/teslevitem.h"
+#include "shared/tesforms/objects/tesobjectstat.h"
+#include "shared/tesforms/world/bgsencounterzone.h"
+#include "shared/tesforms/world/bgslightingtemplate.h"
+#include "shared/tesforms/world/bgslocationreftype.h"
+#include "shared/tesforms/world/tesimagespace.h"
 #endif
 
 namespace BSPreCulledObjects { void UpdateIDto3DMap(unsigned int auiID, NiAVObject *ap3D); }
 extern SettingT<INISettingCollection> bPreventHavokAddAll;
 extern SettingT<INISettingCollection> bPreventHavokAddClutter;
 namespace Activation { namespace { BSTEventSource<Activation::Event> &QEventSource(); } }
-extern SettingT<GameSettingCollection> fSubtitleSpeechDelay;
 extern TESObjectDOOR *pJailMarker;
-namespace TESObjectREFR_Events { void SendUniqueIDChange(unsigned short ausOldUniqueID, unsigned int auiOldBaseID, unsigned short ausNewUniqueID, unsigned int auiNewBaseID, unsigned int auiObjectID); }
 namespace ActorUtils { bool IsImmobile(const TESObjectREFR &arRef); }
 namespace TESAudio { void RegisterRepeaterRef(TESObjectREFR &arMarkerRef); }
 namespace TESAudio { void UnregisterRepeaterRef(TESObjectREFR &arMarkerRef); }
@@ -221,6 +242,181 @@ bool HasRecipe(const TESObjectREFR &arRef);
 namespace Workshop {
 TESObjectREFR *FindNearestValidWorkshop(const TESObjectREFR &arRef);
 }
+extern SettingT<GameSettingCollection> fSubtitleSpeechDelay;
+namespace TESObjectREFR_Events { void SendUniqueIDChange(unsigned short ausOldUniqueID, unsigned int auiOldBaseID, unsigned short ausNewUniqueID, unsigned int auiNewBaseID, unsigned int auiObjectID); }
+
+#ifdef BETAVERSION
+typedef BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > TESObjectREFRPtr;
+extern const char *pLevCreaModNames[5];
+extern SettingT<GameSettingCollection> *pLockLevelNames[9];
+extern TESObjectSTAT *pMapMarker;
+extern TESObjectSTAT *pXMarker;
+namespace BGSJSONUtil {
+Json::Value &AddDependency(Json::Value &arType, const char *apName, bool abInverse);
+Json::Value &AddGroup(Json::Value &arType, const char *apName);
+Json::Value &AttachHelpData(Json::Value &arType, const char *apName, const char *apHelp);
+Json::Value &CreateBoolType(Json::Value &arType);
+Json::Value &CreateBoundObjectType(Json::Value &arType);
+Json::Value &CreateColorType(Json::Value &arType);
+Json::Value &CreateEnumeratedType(Json::Value &arType, const char **apNames, unsigned int auiCount);
+Json::Value &CreateFloatType(Json::Value &arType);
+Json::Value &CreateFormType(Json::Value &arType, ENUM_FORM_ID aeFormType);
+Json::Value &CreateSignedIntType(Json::Value &arType);
+Json::Value &CreateStringType(Json::Value &arType);
+Json::Value &CreateTupleArrayType(Json::Value &arType, Json::Value &arFirst, Json::Value &arSecond);
+Json::Value &CreateUnsignedIntType(Json::Value &arType);
+extern const char *ELEMENT_DELETED_JSON_NAME;
+extern const char *ELEMENT_SHARED_JSON_NAME;
+extern const char *TUPLE_FIRST_JSON_NAME;
+extern const char *TUPLE_SECOND_JSON_NAME;
+}
+namespace MapMarkerDataUtils {
+extern const char *pMarkerTypeNamesA[];
+}
+namespace TESObjectREFRJSON { namespace {
+const char *GROUP_BASE_DATA_NAME = "Base Data";
+const char *BASE_OBJECT_JSON_NAME = "pBaseObject";
+const char *LAYER_JSON_NAME = "pRefLayer";
+const char *ENCOUNTER_ZONE_JSON_NAME = "pEncounterZone";
+const char *COMMENTS_JSON_NAME = "sComments";
+const char *MATERIAL_COUNT_JSON_NAME = "uMaterialCount";
+const char *GROUP_FLAGS_NAME = "Flags";
+const char *TURN_OFF_FIRE_JSON_NAME = "bTurnOffFire";
+const char *NO_AI_ACQUIRE_JSON_NAME = "bNoAIAcquire";
+const char *INITIALLY_DISABLED_JSON_NAME = "bInitiallyDisabled";
+const char *HIDDEN_FROM_LOCAL_MAP_JSON_NAME = "bHiddenFromLocalMap";
+const char *INACCESSIBLE_JSON_NAME = "bInaccessible";
+const char *OPEN_BY_DEFAULT_JSON_NAME = "bOpenByDefault";
+const char *MOTION_BLUR_JSON_NAME = "bMotionBlur";
+const char *STARTS_DEAD_JSON_NAME = "bStartsDead";
+const char *RESPAWNS_JSON_NAME = "bRespawns";
+const char *REFLECTED_BY_AUTOWATER_JSON_NAME = "bReflectedByAutowater";
+const char *IGNORED_BY_SANDBOX_JSON_NAME = "bIgnoredBySandbox";
+const char *IS_FULL_LOD_JSON_NAME = "bIsFullLOD";
+const char *DONT_HAVOK_SETTLE_JSON_NAME = "bDontHavokSettle";
+const char *GROUND_PIECE_JSON_NAME = "bIsGroundPiece";
+const char *LOD_RESPECTS_ENABLE_STATE_JSON_NAME = "bLODRespectsEnableState";
+const char *GROUP_3D_DATA_NAME = "3D Data";
+const char *POSX_JSON_NAME = "fPosX";
+const char *POSY_JSON_NAME = "fPosY";
+const char *POSZ_JSON_NAME = "fPosZ";
+const char *ROTX_JSON_NAME = "fRotX";
+const char *ROTY_JSON_NAME = "fRotY";
+const char *ROTZ_JSON_NAME = "fRotZ";
+const char *SCALE_JSON_NAME = "fScale";
+const char *TEST_RADIUS_JSON_NAME = "fTestRadius";
+const char *GROUP_PRIMITIVE_NAME = "Primitive Data";
+const char *PRIMITIVE_COLOR_JSON_NAME = "cPrimitiveColor";
+const char *PRIMITIVE_COLLISION_LAYER_JSON_NAME = "uPrimitiveCollisionLayer";
+const char *PRIMITIVE_PLAYER_ACTIVATION_NAME = "bPlayerActivation";
+const char *PRIMITIVE_BOUNDS_X_JSON_NAME = "fPrimitiveBoundsX";
+const char *PRIMITIVE_BOUNDS_Y_JSON_NAME = "fPrimitiveBoundsY";
+const char *PRIMITIVE_BOUNDS_Z_JSON_NAME = "fPrimitiveBoundsZ";
+const char *GROUP_EXTRA_DATA_NAME = "Extra Data";
+const char *COUNT_JSON_NAME = "uCount";
+const char *HEALTH_JSON_NAME = "fHealth";
+const char *AMMO_COUNT_JSON_NAME = "uAmmoCount";
+const char *TIME_LEFT_JSON_NAME = "fTimeLeft";
+const char *ALPHA_CUTOFF_JSON_NAME = "uAlphaCutoff";
+const char *RADIATION_JSON_NAME = "fRadiation";
+const char *RADIUS_JSON_NAME = "fRadius";
+const char *HEAD_TRACKING_WEIGHT_JSON_NAME = "fHeadTrackingWeight";
+const char *FAVOR_COST_JSON_NAME = "fFavorCost";
+const char *MATERIAL_SWAP_JSON_NAME = "pMaterialSwap";
+const char *SKY_MARKER_JSON_NAME = "bSkyMarker";
+const char *GROUP_EMITTANCE_NAME = "Emittance Data";
+const char *INTERIOR_LIGHT_JSON_NAME = "pInteriorLight";
+const char *EXTERIOR_LIGHT_JSON_NAME = "pExteriorLight";
+const char *GROUP_LIGHT_NAME = "Light Data";
+const char *FOV_JSON_NAME = "fFOV";
+const char *FADE_JSON_NAME = "fFade";
+const char *NEAR_CLIP_JSON_NAME = "fNearClip";
+const char *END_DISTANCE_CAP_JSON_NAME = "fEndDistanceCap";
+const char *SHADOW_DEPTH_BIAS_JSON_NAME = "fShadowDepthBias";
+const char *DOESNT_LIGHT_LANDSCAPE_JSON_NAME = "bDoesntLightLandscape";
+const char *NEVER_FADES_JSON_NAME = "bNeverFades";
+const char *DOESNT_LIGHT_WATER_JSON_NAME = "bDoesntLightWater";
+const char *GROUP_LEVELED_DATA_NAME = "Leveled Data";
+const char *LEVELED_CREATURE_LEVEL_MODIFIER_JSON_NAME = "eLeveledCreatureModifier";
+const char *LEVELED_ITEM_BASE_OBJECT_JSON_NAME = "pLeveledItemBaseObject";
+const char *GROUP_LOCATION_ITEM_NAME = "Leveled Item Data";
+const char *PERSISTENCE_LOCATION_JSON_NAME = "pPersistenceLocation";
+const char *GROUP_LOCK_NAME = "Lock Data";
+const char *LOCKED_JSON_NAME = "bLocked";
+const char *LOCK_LEVEL_JSON_NAME = "eLockLevel";
+const char *LOCK_LEVELED_JSON_NAME = "bLockLeveled";
+const char *KEY_JSON_NAME = "pKey";
+const char *GROUP_LOCATION_NAME = "Location Data";
+const char *LOCATION_REFERENCE_TYPE_JSON_NAME = "pLocationReferenceType";
+const char *GROUP_MAP_MARKER_NAME = "Map Marker Data";
+const char *MAP_MARKER_DATA_JSON_NAME = "bMapMarker";
+const char *MAP_MARKER_NAME_JSON_NAME = "sMapMarkerName";
+const char *MAP_MARKER_TYPE_JSON_NAME = "eMapMarkerType";
+const char *MAP_MARKER_VISIBLE_JSON_NAME = "bMapMarkerVisible";
+const char *MAP_MARKER_CAN_TRAVEL_TO_JSON_NAME = "bMapMarkerCanTravelTo";
+const char *MAP_MARKER_USE_LOC_NAME_JSON_NAME = "bMapMarkerUseLocName";
+const char *MAP_MARKER_SHOW_ALL_HIDDEN_JSON_NAME = "bMapMarkerShowAllHidden";
+const char *GROUP_MULTIBOUND_NAME = "Multibound Data";
+const char *MULTIBOUND_HALFEXTENTS_X_JSON_NAME = "fMultiboundHalfExtentsX";
+const char *MULTIBOUND_HALFEXTENTS_Y_JSON_NAME = "fMultiboundHalfExtentsY";
+const char *MULTIBOUND_HALFEXTENTS_Z_JSON_NAME = "fMultiboundHalfExtentsZ";
+const char *GROUP_NAVMESH_GENERATION_IMPORT_OPTIONS_NAME = "Navmesh Generation Import Options";
+const char *NAVMESH_IMPORT_TYPE_JSON_NAME = "eNavmeshImportType";
+const char *GROUP_OWNER_NAME = "Owner";
+const char *OWNER_NPC_JSON_NAME = "pOwnerNPC";
+const char *OWNER_FACTION_JSON_NAME = "pOwnerFaction";
+const char *OWNER_REQUIRED_RANK_JSON_NAME = "eRequiredRank";
+const char *GROUP_PATROL_NAME = "Patrol Data";
+const char *PATROL_DATA_JSON_NAME = "bPatrolData";
+const char *PATROL_IDLE_TIME_JSON_NAME = "fPatrolIdleTime";
+const char *GROUP_PROJECTED_DECAL_NAME = "Projected Decal";
+const char *PROJECTED_DECAL_WIDTH_JSON_NAME = "fProjectedDecalWidth";
+const char *PROJECTED_DECAL_HEIGHT_JSON_NAME = "fProjectedDecalHeight";
+const char *GROUP_RADIO_NAME = "Radio Data";
+const char *RADIO_STATION_JSON_NAME = "fRadioStation";
+const char *RADIO_IGNORES_DISTANCE_CHECKS_JSON_NAME = "bIgnoresDistanceChecks";
+const char *RADIO_MIN_WEAK_DISTANCE_JSON_NAME = "fRadioMinWeakDistance";
+const char *RADIO_MAX_WEAK_DISTANCE_JSON_NAME = "fRadioMinWeakDistance";
+const char *GROUP_ROOM_NAME = "Room Data";
+const char *ROOM_IMAGE_SPACE_JSON_NAME = "pRoomImageSpace";
+const char *ROOM_LIGHTING_TEMPLATE_JSON_NAME = "pRoomLightingTemplate";
+const char *GROUP_SPLINE_NAME = "Spline Data";
+const char *SPLINE_THICKNESS_JSON_NAME = "fSplineThickness";
+const char *SPLINE_SLACK_JSON_NAME = "fSplineSlack";
+const char *SPLINE_FLEXIBILITY_JSON_NAME = "fSplineFlexibility";
+const char *SPLINE_WIND_SENSIBILITY_JSON_NAME = "fSplineWindSensibility";
+const char *SPLINE_DETACHED_END_JSON_NAME = "bSplineDetachedEnd";
+const char *GROUP_TELEPORT_NAME = "Teleport";
+const char *TELEPORT_DATA_JSON_NAME = "bTeleportData";
+const char *LINKED_DOOR_JSON_NAME = "pLinkedDoor";
+const char *NO_ALARM_JSON_NAME = "bNoAlarm";
+const char *TELEPORT_LOC_NAME_JSON_NAME = "pTeleportLocName";
+const char *GROUP_WATER_CURRENT_DATA_NAME = "Water Current";
+const char *WATER_CURRENT_LINEARX_JSON_NAME = "fLinearX";
+const char *WATER_CURRENT_LINEARY_JSON_NAME = "fLinearY";
+const char *WATER_CURRENT_LINEARZ_JSON_NAME = "fLinearZ";
+const char *WATER_CURRENT_ANGULARX_JSON_NAME = "fAngularX";
+const char *WATER_CURRENT_ANGULARY_JSON_NAME = "fAngularY";
+const char *WATER_CURRENT_ANGULARZ_JSON_NAME = "fAngularZ";
+const char *GROUP_ASSOCIATED_REFERENCES_NAME = "Associated References";
+const char *ATTACH_REFERENCE_JSON_NAME = "pAttachReference";
+const char *ENABLE_STATE_PARENT_JSON_NAME = "pEnableStateParent";
+const char *ENABLE_STATE_OPPOSITE_JSON_NAME = "bEnableStateOpposite";
+const char *LINKED_REFERENCE_JSON_NAME = "pLinkedReference";
+const char *KEYWORD_LINKED_REFERENCES_JSON_NAME = "atKeywordLinkedReferences";
+const char *ACTIVATE_PARENTS_JSON_NAME = "atActivateParents";
+const char *ACTIVATE_PARENT_ONLY_JSON_NAME = "bActivateParentOnly";
+const char *RANDOM_MARKER_JSON_NAME = "pRandomMarker";
+const char *MULTIBOUND_REF_JSON_NAME = "pMultiboundRef";
+const char *SPAWN_CONTAINER_JSON_NAME = "pSpawnContainer";
+const char *ACOUSTIC_PARENT_JSON_NAME = "pAcousticParent";
+const char *STARTS_UNCONSCIOUS_JSON_NAME = "bStartUnconscious";
+}}
+#endif
+
+BGSDefaultObject LODLinkDO("LODLinkDO", 4, "Multiref LOD Object");
+BGSDefaultObject BobbleheadKeyword_DO("BobbleheadKeyword_DO", 4, "Keyword designating a bobblehead");
+BGSDefaultObject FlightAvoidAreaObjDO("FlightAvoidAreaObj_DO", 27, "Activator whose primitive should be used as a flight avoidance area.");
 
 const char *TESObjectREFRFactory::GetFormName() const {
     return "Reference";
@@ -232,6 +428,7 @@ ENUM_FORM_ID TESObjectREFRFactory::GetFormID() const {
 
 namespace {
 
+BSFixedString cWaterfallCollisionNodeName("WaterfallCollisionNode");
 SettingT<INISettingCollection> uiDefaultReferenceSoundFadeTimeMS("uiDefaultReferenceSoundFadeTimeMS:Audio", 1000u);
 SettingT<INISettingCollection> uiParentedMarkerSoundFadeTimeMS("uiParentedMarkerSoundFadeTimeMS:Audio", 500u);
 
@@ -270,6 +467,40 @@ SettingT<GameSettingCollection> fDogmeatAttachWEAPRotX("fDogmeatAttachWEAPRotX",
 SettingT<GameSettingCollection> fDogmeatAttachWEAPRotY("fDogmeatAttachWEAPRotY", 90.0f);
 SettingT<GameSettingCollection> fDogmeatAttachWEAPRotZ("fDogmeatAttachWEAPRotZ", 90.0f);
 SettingT<GameSettingCollection> bDogmeatDropNonCarryItem("bDogmeatDropNonCarryItem", true);
+BGSDefaultObject LegendaryNPCKeyword("LegendaryNPCKeyword_DO", 4, "This NPC is Legendary.");
+
+BGSDefaultObject PersistAllLocation("PersistAllLocation_DO", 107,
+    "All actors tagged to persist in this location will be flagged as persistent and thus persist in all locations. Should be used only for actors that travle from one location to another.");
+
+BGSDefaultObject VirtualLocation("VirtualLocation_DO", 107,
+    "Actors tagged to this location do not need to actually be inside it in the editor. Should be used for actors we need to be able to find for radiant story but which do not otherwise have a specific location.");
+
+BGSDefaultObject DogmeatKeyword("DogmeatKeyword_DO", 4, "This actor is Dogmeat.");
+BGSDefaultObject DogmeatCanNotCarryKeyword("DogmeatCanNotCarryKeyword_DO", 4, "Don't let Dogmeat carry this object.");
+BGSDefaultObject DogmeatCanNotRetrieveKeyword("DogmeatCanNotRetrieveKeyword_DO", 4, "Don't let Dogmeat retrieve this object.");
+BGSDefaultObject MustPersistKeyword("MustPersistKeyword_DO", 4, "Refs to base objects with this keyword will be forced to persist.");
+
+BGSDefaultObject NoLiveDismemberKeyword("NoLiveDismemberKeyword_DO", 4,
+    "This actor cannot be dismembered while alive regardless of race setting.");
+
+BGSDefaultObject WorkShopObject_DO("WorkShopObject_DO", 4, "Keyword used to flag a ref that an actor can use in workshop command mode");
+BGSDefaultObject WNPC_Command_KW("WNPC_Command_DO", 4, "This actor is may be commanded during workshop mode.");
+BGSDefaultObject WNPC_Caravan_KW("WNPC_Caravan_KW", 4, "This actor is may be told to lead a caravan during workshop mode.");
+BGSDefaultObject WNPC_Move_KW("WNPC_Move_KW", 4, "This actor is may be told to move between settlements during workshop mode.");
+
+BGSDefaultObject WorkshopAssignCaravan_DO("WorkshopAssignCaravan_DO", 4,
+    "Keyword passed to script to signify that we want to assign a caravan to a location.");
+
+BGSDefaultObject WorkshopAssignHome_DO("WorkshopAssignHome_DO", 4,
+    "Keyword passed to script to signify that we want to set a new home for a WNPC to a location.");
+
+BGSDefaultObject WorkshopLocalLeaderPerk_DO("WorkshopLocalLeaderPerk_DO", 95,
+    "Perk that enables/disables certain workshop functionalities.");
+
+BGSDefaultObject FeaturedItem_DO("FeaturedItem_DO", 4,
+    "Keyword to indicate a reference is a featured item, triggering the inspect menu the first time the player activates it.");
+
+BGSDefaultObject IsAshPile_DO("IsAshPile_DO", 4, "Keyword on base object to indicate a reference is an AshPile.");
 
 LOADED_REF_DATA::LOADED_REF_DATA()
     : pCurrentWaterType(nullptr), fRelevantWaterHeight(-FLT_MAX), fCachedRadius(-1.0f), iFlags(0), iUnderwaterCount(0) {}
@@ -306,8 +537,8 @@ void TESObjectREFR::DestroyInventoryList() {
 }
 
 bool TESObjectREFR::GetIsOfType(TESBoundObject *apObj) {
-    TESBoundObject *pbase = spExtraList->GetLevCreaOriginalBase();
-    TESBoundObject *ptemplate = spExtraList->GetLevCreaTemplate(0);
+    TESBoundObject *pbase = QExtra().GetLevCreaOriginalBase();
+    TESBoundObject *ptemplate = QExtra().GetLevCreaTemplate(0);
     if (data.pObjectReference != apObj) {
         if (pbase != apObj) {
             if (ptemplate != apObj)
@@ -332,7 +563,7 @@ const char *TESObjectREFR::GetFormEditorID() const {
         && !TESDataHandler::QInstance().GetClearingData()) {
         const char *pbaseid = data.pObjectReference->GetFormEditorID();
         if (!pbaseid || !*pbaseid) {
-            TESActorBase *pbase = spExtraList->GetLevCreaOriginalBase();
+            TESActorBase *pbase = QExtra().GetLevCreaOriginalBase();
             if (pbase)
                 pbaseid = pbase->GetFormEditorID();
         }
@@ -362,7 +593,7 @@ ExtraTextDisplayData *FindTextDataFunctor::QExtra() const {
 }
 
 bool TESObjectREFR::GetActivateText(BSStringT<char, -1, DynamicMemoryManagementPol> &arstrResultString) {
-    ExtraActivateText *pExtraData = static_cast<ExtraActivateText *>(spExtraList->GetExtraData(EXTRA_ACTIVATE_TEXT));
+    ExtraActivateText *pExtraData = static_cast<ExtraActivateText *>(QExtra().GetExtraData(EXTRA_ACTIVATE_TEXT));
     if (pExtraData && pExtraData->pActivateText) {
         arstrResultString.SPrintF("%s\n%s", GetDisplayFullName(), pExtraData->pActivateText->GetFullName());
         return true;
@@ -375,13 +606,11 @@ const char *TESObjectREFR::GetBaseFullName() const {
 }
 
 void TESObjectREFR::SetNoCollision(bool abNoCollide) {
-    LOADED_REF_DATA *pLOADED_REF_DATA = pLoadedData;
-    if (pLOADED_REF_DATA) {
-        if (abNoCollide) {
-            pLOADED_REF_DATA->iFlags |= 2048;
-            return;
-        }
-        pLOADED_REF_DATA->iFlags &= 0xF7FF;
+    if (pLoadedData) {
+        if (abNoCollide)
+            pLoadedData->iFlags |= 0x800;
+        else
+            pLoadedData->iFlags &= ~0x800;
     }
 }
 
@@ -637,7 +866,7 @@ void TESObjectREFR::SetDelete(bool abDeleted) {
 
         // The item that stands for this reference in a container forgets it.
         BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > spcontref(
-            spExtraList->GetContainerReferenceHandle());
+            QExtra().GetContainerReferenceHandle());
         if (spcontref && spcontref->HasInventoryChanges()) {
             BSPointerHandle<TESObjectREFR> hthis = GetHandle();
             unsigned int foundstack = 0xFFFFFFFF;
@@ -673,11 +902,15 @@ bool TESObjectREFR::GetCastShadows() const {
 }
 
 bool TESObjectREFR::GetNeverFades() const {
-    TESBoundObject *baseObject = data.pObjectReference;
-    unsigned char light = 34;
-    if (baseObject->GetFormTypeAsChar() == light)
-        return CheckFormFlags(0x10000);
-    return false;
+    bool bret = false;
+    if (GetObjectReference()->GetFormType() == LIGH_ID)
+        bret = CheckFormFlags(0x10000);
+    return bret;
+}
+
+void TESObjectREFR::SetNeverFades(bool abVal) {
+    if (GetObjectReference()->GetFormType() == LIGH_ID)
+        SetFormFlags(0x10000, abVal);
 }
 
 bool TESObjectREFR::GetVolumetric() const {
@@ -692,6 +925,11 @@ bool TESObjectREFR::GetMotionBlur() const {
     return CheckFormFlags(0x200);
 }
 
+void TESObjectREFR::SetMotionBlur(bool abVal) {
+    if (GetObjectReference()->GetFormType() == MSTT_ID)
+        SetFormFlags(0x200, abVal);
+}
+
 bool TESObjectREFR::GetEditorDead() const {
     bool hasFlag = false;
     const TESObjectREFR *typed = GetFormTypeAsChar() == ACHR_ID ? this : 0;
@@ -700,8 +938,25 @@ bool TESObjectREFR::GetEditorDead() const {
     return hasFlag;
 }
 
+void TESObjectREFR::SetEditorDead(bool abVal) {
+    if (IsActor())
+        SetFormFlags(0x200, abVal);
+}
+
+void TESObjectREFR::SetEditorUnconscious(bool abVal) {
+    if (IsActor())
+        SetFormFlags(0x2000, abVal);
+}
+
+bool TESObjectREFR::GetEditorUnconscious() const {
+    bool bretval = false;
+    if (IsActor())
+        bretval = CheckFormFlags(0x2000);
+    return bretval;
+}
+
 bool TESObjectREFR::GetDangerous() const {
-    return GetObjectReference()->GetDangerous();
+    return data.pObjectReference->GetDangerous();
 }
 
 bool TESObjectREFR::GetObstacle() const {
@@ -722,12 +977,21 @@ void TESObjectREFR::SetTargeted(bool abVal) {
     SetFormFlags(mask, abVal);
 }
 
+bool TESObjectREFR::GetBypassHavokSettleOnLoad() const {
+    int iflags = GetFormFlags();
+    return (iflags & 0x20000000) != 0;
+}
+
+void TESObjectREFR::SetBypassHavokSettleOnLoad(bool abVal) {
+    SetFormFlags(0x20000000, abVal);
+}
+
 bool TESObjectREFR::HasTemp3D() {
-    return CheckFormFlags(0x80000);
+    return (GetFormFlags() & 0x80000) ? true : false;
 }
 
 bool TESObjectREFR::IsPromoted() const {
-    ExtraPromotedRef *pExtraData = static_cast<ExtraPromotedRef *>(spExtraList->GetExtraData(EXTRA_PROMOTED_REF));
+    ExtraPromotedRef *pExtraData = static_cast<ExtraPromotedRef *>(QExtra().GetExtraData(EXTRA_PROMOTED_REF));
     return pExtraData && pExtraData->QOwnerCount() != 0;
 }
 
@@ -821,12 +1085,7 @@ bool TESObjectREFR::IsWater() const {
 }
 
 bool TESObjectREFR::IsSpline() const {
-    TESBoundObject *target = data.pObjectReference;
-    if (target) {
-        if (target->GetFormTypeAsChar() == BNDS_ID)
-            return true;
-    }
-    return false;
+    return data.pObjectReference && data.pObjectReference->GetFormTypeAsChar() == 53;
 }
 
 bool TESObjectREFR::IsNotWaterRef(TESObjectREFR *apRef, __int64 aiFilterData) {
@@ -841,11 +1100,11 @@ bool TESObjectREFR::IsNotWaterRef(TESObjectREFR *apRef, __int64 aiFilterData) {
 }
 
 bool TESObjectREFR::GetRefPersists() const {
-    return CheckFormFlags(0x400);
+    return (GetFormFlags() & 0x400) ? true : false;
 }
 
 bool TESObjectREFR::GetPersistFlagValue() const {
-    return CheckFormFlags(0x400);
+    return (GetFormFlags() & 0x400) ? true : false;
 }
 
 bool TESObjectREFR::GetPermanentlyPersistent() const {
@@ -944,7 +1203,7 @@ bool TESObjectREFR::IsHavokStillActive(NiAVObject *ap3D) {
 }
 
 bool TESObjectREFR::GetQuestObject() const {
-    return spExtraList->HasQuestObjectAlias();
+    return QExtra().HasQuestObjectAlias();
 }
 
 bool TESObjectREFR::IsEditorMarker() const {
@@ -959,14 +1218,11 @@ float TESObjectREFR::GetScale() const {
     return fscale;
 }
 
-void TESObjectREFR::AdjustQueuePriority(IO_TASK_PRIORITY &aerPriority) {
-}
+void TESObjectREFR::AdjustQueuePriority(IO_TASK_PRIORITY &aerPriority) {}
 
 namespace {
 
 BSTextureExtra::BSTextureExtra(NiTexture *apTexture) : spTexture(apTexture) {}
-
-}  // namespace
 
 bool BSTextureExtra::IsStreamable() const {
     return false;
@@ -975,6 +1231,8 @@ bool BSTextureExtra::IsStreamable() const {
 bool BSTextureExtra::IsCloneable() const {
     return false;
 }
+
+}  // namespace
 
 void TESObjectREFR::AttachEmbeddedWeapons(NiAVObject *apRef3D) {
     if (IsActor() && apRef3D && MakeInventoryChanges()) {
@@ -1058,6 +1316,8 @@ BSVisit::BSVisitControl CurrentPlaneCollector::operator()(NiAVObject *apObject) 
     return BSVisit::Continue;
 }
 
+BSFixedString CurrentPlaneCollector::cCurrentPlaneID("CurrentPlane");
+
 }  // namespace
 
 NiAVObject *TESObjectREFR::Get3D() const {
@@ -1073,7 +1333,7 @@ bool TESObjectREFR::Get3D(BSScrapArray<NiAVObject *> &ar3DA) const {
 }
 
 bool TESObjectREFR::GetRandomAnim() const {
-    return GetObjectReference()->GetRandomAnim();
+    return data.pObjectReference->GetRandomAnim();
 }
 
 void TESObjectREFR::InitCollisionObject(NiNode *apNode, bool abValue, NiCollisionGroup *apCollisionGroup) {
@@ -1214,7 +1474,7 @@ bool TESObjectREFR::IsWorkshopNPC() const {
 bool TESObjectREFR::HasKeyword(const BGSKeyword *apKeyword, const TBO_InstanceData *apData) const {
     bool bHasKeywordHelper = HasKeywordHelper(apKeyword, apData);
     if (apKeyword)
-        return spExtraList->ApplyKeywordOverrides(*apKeyword, bHasKeywordHelper);
+        return QExtra().ApplyKeywordOverrides(*apKeyword, bHasKeywordHelper);
     return bHasKeywordHelper;
 }
 
@@ -1281,69 +1541,73 @@ bool TESObjectREFR::DoesFloat() const {
 }
 
 bool TESObjectREFR::GetLight(REFR_LIGHT &arLightOut) const {
-    return spExtraList->GetLight(arLightOut);
+    return QExtra().GetLight(arLightOut);
 }
 
 bool TESObjectREFR::HasLight() const {
-    return spExtraList->HasExtra(41);
-}
-
-void TESObjectREFR::SetLightState(NiAVObject *apObj, bool abStateOn) {
-    if (apObj) {
-        NiAVObject *pObjectByName = BSUtilities::GetObjectByName(apObj, FixedStrings::strLightOff, true, true);
-        if (pObjectByName)
-            pObjectByName->SetAppCulled(abStateOn);
-        NiAVObject *pObjectByName2 = BSUtilities::GetObjectByName(apObj, FixedStrings::strLightOn, true, true);
-        if (pObjectByName2)
-            pObjectByName2->SetAppCulled(!abStateOn);
-        if (apObj->QTopFadeNode()) {
-            BSFadeNode *pFadeNode = apObj->IsFadeNode();
-            if (pFadeNode)
-                pFadeNode->UpdateGeomArray(0xFFFFFFFF);
-        }
-    }
+    return QExtra().HasExtra(41);
 }
 
 bool TESObjectREFR::GetSpellEffectLight(REFR_LIGHT &arLightData) const {
-    return spExtraList->GetSpellEffectLight(arLightData);
+    return QExtra().GetSpellEffectLight(arLightData);
 }
 
 bool TESObjectREFR::HasSpellEffectLight() const {
-    return spExtraList->HasExtra(63);
+    return QExtra().HasExtra(63);
 }
 
 NiPoint3 TESObjectREFR::GetStartingAngle() {
-    return spExtraList->GetStartingAngle(this);
+    return QExtra().GetStartingAngle(this);
 }
 
 NiPoint3 TESObjectREFR::GetStartingLocation() {
-    return spExtraList->GetStartingLocation(this);
+    return QExtra().GetStartingLocation(this);
 }
 
 unsigned int TESObjectREFR::GetActionFlag() {
-    return spExtraList->GetActionFlag();
+    return QExtra().GetActionFlag();
 }
 
 bool TESObjectREFR::GetAction(OBJECT_ACTION type) const {
-    return spExtraList->GetAction(type);
+    return QExtra().GetAction(type);
 }
 
 void TESObjectREFR::SetActionFlag(OBJECT_ACTION type) {
-    spExtraList->SetActionFlag(type);
+    QExtra().SetActionFlag(type);
+}
+
+void TESObjectREFR::SetAction(OBJECT_ACTION type) {
+    if (type == OBJECT_ACTION_OPEN) {
+        if (GetOriginalOpenByDefaultState())
+            RemoveChange(0x800000);
+        else
+            AddChange(0x800000);
+    }
+    QExtra().SetAction(type);
+}
+
+void TESObjectREFR::ClearAction(OBJECT_ACTION type) {
+    if (type == OBJECT_ACTION_OPEN) {
+        if (GetOriginalOpenByDefaultState())
+            AddChange(0x800000);
+        else
+            RemoveChange(0x800000);
+    }
+    QExtra().ClearAction(type);
 }
 
 void TESObjectREFR::SetActionRef(TESObjectREFR *apRefIn) {
-    spExtraList->SetActionRef(apRefIn);
+    QExtra().SetActionRef(apRefIn);
 }
 
 TESObjectREFR *TESObjectREFR::GetActionRef() {
-    return spExtraList->GetActionRef();
+    return QExtra().GetActionRef();
 }
 
 void TESObjectREFR::SetDismembered(BGSBodyPartDefs::LIMB_ENUM aeLimb, const BGSObjectInstance &arDeathObject,
                                    BGSBodyPartDefs::CAUSE_OF_DEATH aeDeath, BGSBodyPartDefs::LIMB_ENUM aeLastHitLimb, bool abExplodedLimb,
                                    const BSFixedString &arSeverRoot, float afOffset) {
-    ExtraDismemberedLimbs *pAddDismembermentExtra = spExtraList->AddDismembermentExtra();
+    ExtraDismemberedLimbs *pAddDismembermentExtra = QExtra().AddDismembermentExtra();
     if (aeLimb != BGSBodyPartDefs::LIMB_NONE)
         pAddDismembermentExtra->Dismember(this, aeLimb, abExplodedLimb, arSeverRoot, afOffset);
     pAddDismembermentExtra->eCauseofDeath = aeDeath;
@@ -1353,33 +1617,33 @@ void TESObjectREFR::SetDismembered(BGSBodyPartDefs::LIMB_ENUM aeLimb, const BGSO
 }
 
 void TESObjectREFR::SetLimbRemoved(BGSBodyPartDefs::LIMB_ENUM aeLimb, bool abRemoved) {
-    ExtraDismemberedLimbs *pDismembermentExtra = spExtraList->GetDismembermentExtra();
+    ExtraDismemberedLimbs *pDismembermentExtra = QExtra().GetDismembermentExtra();
     if (pDismembermentExtra)
         pDismembermentExtra->RemoveLimb(aeLimb, abRemoved);
 }
 
 void TESObjectREFR::SetDismembermentAppliedTo3D(BGSBodyPartDefs::LIMB_ENUM aeLimb) {
-    ExtraDismemberedLimbs *pDismembermentExtra = spExtraList->GetDismembermentExtra();
+    ExtraDismemberedLimbs *pDismembermentExtra = QExtra().GetDismembermentExtra();
     if (pDismembermentExtra && aeLimb != BGSBodyPartDefs::LIMB_NONE)
         pDismembermentExtra->AppliedTo3D |= 1 << aeLimb;
 }
 
 BGSBodyPartDefs::CAUSE_OF_DEATH TESObjectREFR::GetCauseofDeath() {
-    ExtraDismemberedLimbs *pDismembermentExtra = spExtraList->GetDismembermentExtra();
+    ExtraDismemberedLimbs *pDismembermentExtra = QExtra().GetDismembermentExtra();
     if (pDismembermentExtra)
         return pDismembermentExtra->eCauseofDeath;
     return BGSBodyPartDefs::CAUSE_OF_DEATH_NONE;
 }
 
 TESForm *TESObjectREFR::GetDeathObject() {
-    ExtraDismemberedLimbs *pDismembermentExtra = spExtraList->GetDismembermentExtra();
+    ExtraDismemberedLimbs *pDismembermentExtra = QExtra().GetDismembermentExtra();
     if (pDismembermentExtra)
         return pDismembermentExtra->pDeathObject;
     return 0;
 }
 
 BGSBodyPartDefs::LIMB_ENUM TESObjectREFR::GetLastHitLimb() {
-    ExtraDismemberedLimbs *pDismembermentExtra = spExtraList->GetDismembermentExtra();
+    ExtraDismemberedLimbs *pDismembermentExtra = QExtra().GetDismembermentExtra();
     if (pDismembermentExtra)
         return pDismembermentExtra->eLastHitLimb;
     return BGSBodyPartDefs::LIMB_NONE;
@@ -1391,6 +1655,12 @@ const BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount> &TESObjectREF
 
 void TESObjectREFR::SetBiped(const BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount> &aspBiped) {}
 
+namespace {
+
+BSSpinLock RefActivateLock;
+
+}  // namespace
+
 void TESObjectREFR::AddWornOutfit(BGSOutfit *apOutfit, bool abQueueItem) {
     AddWornOutfitImpl(apOutfit, abQueueItem);
 }
@@ -1400,7 +1670,7 @@ void TESObjectREFR::DoTrap(TrapEntry *apTrapEntry, TargetEntry *apTargetEntry) {
 void TESObjectREFR::DoTrap(TrapData &arTrapData) {}
 
 TESBoundObject *TESObjectREFR::GetOriginalObjectReference() const {
-    TESActorBase *pLevCreaOriginalBase = spExtraList->GetLevCreaOriginalBase();
+    TESActorBase *pLevCreaOriginalBase = QExtra().GetLevCreaOriginalBase();
     if (!pLevCreaOriginalBase)
         return data.pObjectReference;
     return pLevCreaOriginalBase;
@@ -1409,6 +1679,16 @@ TESBoundObject *TESObjectREFR::GetOriginalObjectReference() const {
 void TESObjectREFR::SetObjectReference(TESBoundObject *apObject) {
     data.pObjectReference = apObject;
     SetDestructible(BGSDestructibleObjectForm::IsDestructible(apObject));
+}
+
+void TESObjectREFR::SetAngleOnReference(const NiPoint3 &arPoint) {
+    if (arPoint != data.Angle) {
+        EnsureStartingPosition();
+        data.Angle = arPoint;
+        if (IsActor())
+            data.Angle.z = BSNavmeshMath::ClampAngle(data.Angle.z);
+        AddMoveChangeFlag();
+    }
 }
 
 void TESObjectREFR::SetAngleOnReferenceX(float afx) {
@@ -1429,13 +1709,41 @@ void TESObjectREFR::SetAngleOnReferenceX(float afx) {
     pLoadedData->iFlags |= 0x10;
 }
 
+void TESObjectREFR::SetLocationOnReference(const NiPoint3 &arPoint) {
+    BSASSERT(11784, arPoint.x != FLT_MAX && arPoint.x != -FLT_MAX, "A Ref is being shot to FLT_MAX X");
+    BSASSERT(11785, arPoint.y != FLT_MAX && arPoint.y != -FLT_MAX, "A Ref is being shot to FLT_MAX Y");
+    BSASSERT(11786, arPoint.z != FLT_MAX && arPoint.z != -FLT_MAX, "A Ref is being shot to FLT_MAX Z");
+#ifdef BETAVERSION
+    if (arPoint.x >= CELL_WIDTH_FLOAT * 1000.0f || arPoint.x <= CELL_WIDTH_FLOAT * -1000.0f)
+        BSWARNING(WARN_DEFAULT, "Ref %s (%08x) is being shot to BAD X %.3f", GetFormEditorID(), GetFormID(), arPoint.x);
+    if (arPoint.y >= CELL_WIDTH_FLOAT * 1000.0f || arPoint.y <= CELL_WIDTH_FLOAT * -1000.0f)
+        BSWARNING(WARN_DEFAULT, "Ref %s (%08x) is being shot to BAD Y %.3f", GetFormEditorID(), GetFormID(), arPoint.y);
+#endif
+    BSASSERT(11795, arPoint.x < CELL_WIDTH_FLOAT * 1000.0f && arPoint.x > CELL_WIDTH_FLOAT * -1000.0f, "A Ref is being shot to BAD X");
+    BSASSERT(11796, arPoint.y < CELL_WIDTH_FLOAT * 1000.0f && arPoint.y > CELL_WIDTH_FLOAT * -1000.0f, "A Ref is being shot to BAD Y");
+
+    TESWorldSpace *pworld = nullptr;
+    if (GetPersistFlagValue() && TESWorldSpace::IsFixedRef(this)) {
+        pworld = GetWorldSpace();
+        if (pworld)
+            pworld->RemoveFromPersistentRefData(this);
+    }
+    if (arPoint != data.Location) {
+        EnsureStartingPosition();
+        data.Location = arPoint;
+        AddMoveChangeFlag();
+    }
+    if (pworld)
+        pworld->AddToPersistentRefData(this);
+}
+
 void TESObjectREFR::SetLocationOnReferenceZ(float afZ) {
     NiPoint3 kPoint3(data.Location.x, data.Location.y, afZ);
     SetLocationOnReference(kPoint3);
 }
 
 void TESObjectREFR::MoveToStartingLocation() {
-    ExtraStartingPosition *pExtraData = static_cast<ExtraStartingPosition *>(spExtraList->GetExtraData(EXTRA_STARTINGPOSITION));
+    ExtraStartingPosition *pExtraData = static_cast<ExtraStartingPosition *>(QExtra().GetExtraData(EXTRA_STARTINGPOSITION));
     if (pExtraData) {
         SetAngleOnReference(pExtraData->startPosition.rot);
         SetLocationOnReference(pExtraData->startPosition.pos);
@@ -1443,13 +1751,13 @@ void TESObjectREFR::MoveToStartingLocation() {
 }
 
 void TESObjectREFR::GetStartingPosition(NiPoint3 &arOutLoc) const {
-    BSExtraData *pExtraData = spExtraList->GetExtraData(14);
+    BSExtraData *pExtraData = QExtra().GetExtraData(14);
     if (pExtraData)
         arOutLoc = static_cast<ExtraStartingPosition *>(pExtraData)->startPosition.pos;
 }
 
 void TESObjectREFR::ForceEditorLocation(BGSLocation *apLocation) {
-    spExtraList->SetEditorLocation(apLocation);
+    QExtra().SetEditorLocation(apLocation);
 }
 
 void TESObjectREFR::QuickRelease(const MagicUtilities::QuickReleaseParameters &arParams) {
@@ -1532,7 +1840,7 @@ bool TESObjectREFR::CheckAndAddHavokChangeFlag(NiAVObject *) {
 
 void TESObjectREFR::SaveRagDollData() {
     if (Get3D())
-        spExtraList->SetRagDollData(this);
+        QExtra().SetRagDollData(this);
 }
 
 NiAVObject *TESObjectREFR::GetFullyLoaded3D() const {
@@ -1549,7 +1857,7 @@ void TESObjectREFR::BeginDeferredTransChangeCallback(BSScrapArray<BSTTuple<NiPoi
 }
 
 bool TESObjectREFR::HasNonStartsEnabledAlias() const {
-    BSExtraData *pExtraData = spExtraList->GetExtraData(136);
+    BSExtraData *pExtraData = QExtra().GetExtraData(136);
     return pExtraData && static_cast<ExtraAliasInstanceArray *>(pExtraData)->HasNonStartsEnabledAlias();
 }
 
@@ -1705,14 +2013,14 @@ void TESObjectREFR::MoveHavok(bool abForceRec) {
 }
 
 void TESObjectREFR::SetLastFinishedSequence(const char *apSequenceName) {
-    if (!pSaveLoadGame->GetSaveGameLoading() || !spExtraList->GetLastFinishedSequence())
-        spExtraList->SetLastFinishedSequence(apSequenceName);
+    if (!pSaveLoadGame->GetSaveGameLoading() || !QExtra().GetLastFinishedSequence())
+        QExtra().SetLastFinishedSequence(apSequenceName);
 }
 
 BGSVoiceType *TESObjectREFR::GetVoiceType() const {
-    BGSVoiceType *pForcedVoiceType = spExtraList->GetForcedVoiceType();
+    BGSVoiceType *pForcedVoiceType = QExtra().GetForcedVoiceType();
     if (!pForcedVoiceType) {
-        BGSVoiceType *pOverrideVoiceType = spExtraList->GetOverrideVoiceType();
+        BGSVoiceType *pOverrideVoiceType = QExtra().GetOverrideVoiceType();
         if (!pOverrideVoiceType)
             return data.pObjectReference->GetObjectVoiceType();
         return pOverrideVoiceType;
@@ -1721,7 +2029,7 @@ BGSVoiceType *TESObjectREFR::GetVoiceType() const {
 }
 
 void TESObjectREFR::PauseCurrentDialogue() {
-    ExtraSayToTopicInfo *psayextra = spExtraList->GetSayToExtra();
+    ExtraSayToTopicInfo *psayextra = QExtra().GetSayToExtra();
     if (psayextra) {
         BSSoundHandle handle = psayextra->SoundHandle;
         if (handle.IsValid() || psayextra->fVoiceTimer > 0.0f)
@@ -1731,7 +2039,7 @@ void TESObjectREFR::PauseCurrentDialogue() {
 }
 
 void TESObjectREFR::ResumeCurrentDialogue() {
-    ExtraSayToTopicInfo *psayextra = spExtraList->GetSayToExtra();
+    ExtraSayToTopicInfo *psayextra = QExtra().GetSayToExtra();
     if (psayextra) {
         BSSoundHandle handle = psayextra->SoundHandle;
         if (handle.IsValid() || psayextra->fVoiceTimer > 0.0f)
@@ -1769,7 +2077,7 @@ void TESObjectREFR::SayToCallBack(void *apRef, bool abSucceeded) {
     TESObjectREFR *pref = static_cast<TESObjectREFR *>(pform->IsReference());
     if (!pref)
         return;
-    void *c = pref->spExtraList->GetSayToExtra();
+    void *c = pref->QExtra().GetSayToExtra();
     if (!c)
         return;
     ExtraSayToTopicInfo *psayextra = static_cast<ExtraSayToTopicInfo *>(c);
@@ -1819,6 +2127,8 @@ void ControlParentedMarkers(TESObjectREFR &arRef, bool aActivate, bool aImmediat
 
 RefrLoopingSoundEntry::RefrLoopingSoundEntry(const BGSSoundDescriptorForm *apSound, float aMaxDistSq, bool aActive) : pSound(apSound),
                                              MaxDistSq(aMaxDistSq), Active(aActive) {}
+
+BSSpinLock RefrLoopLock;
 
 }  // namespace RefrAudioUtils
 
@@ -1903,6 +2213,11 @@ bool TESObjectREFR::GetInaccessible() const {
     return bResult;
 }
 
+void TESObjectREFR::SetInaccessible(bool abVal) {
+    if (GetObjectReference()->GetFormType() == DOOR_ID)
+        SetFormFlags(0x100, abVal);
+}
+
 bool TESObjectREFR::GetIsHiddenDoor() {
     bool bResult = false;
     if (data.pObjectReference->GetFormTypeAsChar() == 32 && (GetFormFlags() & 0x40) != 0)
@@ -1910,12 +2225,17 @@ bool TESObjectREFR::GetIsHiddenDoor() {
     return bResult;
 }
 
+void TESObjectREFR::SetIsHiddenDoor(bool abVal) {
+    if (GetObjectReference()->GetFormType() == DOOR_ID)
+        SetFormFlags(0x40, abVal);
+}
+
 bool TESObjectREFR::GetIgnoredBySandbox() const {
-    return data.pObjectReference->GetIgnoredBySandbox() || spExtraList->GetIgnoredBySandbox();
+    return data.pObjectReference->GetIgnoredBySandbox() || QExtra().GetIgnoredBySandbox();
 }
 
 void TESObjectREFR::SetIgnoredBySandbox(bool abVal) {
-    spExtraList->SetIgnoredBySandbox(abVal);
+    QExtra().SetIgnoredBySandbox(abVal);
 }
 
 bool TESObjectREFR::IsChild() const {
@@ -1935,21 +2255,21 @@ bool TESObjectREFR::IsCellAttached() const {
 }
 
 bool TESObjectREFR::HasAlias() const {
-    return spExtraList->GetExtraAliasInstanceArray() != 0;
+    return QExtra().GetExtraAliasInstanceArray() != 0;
 }
 
 void TESObjectREFR::AddQuestAlias(TESQuest *apQuest, const BGSRefAlias *apAlias,
                                   const BSTArray<TESPackage *, BSTArrayHeapAllocator> *apPackArrayA) {
     AddChange(-2147483648);
-    spExtraList->AddAliasToExtraInstanceArray(apQuest, apAlias, apPackArrayA);
+    QExtra().AddAliasToExtraInstanceArray(apQuest, apAlias, apPackArrayA);
 }
 
 void TESObjectREFR::ForEachAlias(TESObjectREFRDef::IAliasFunctor &arkFunctor) const {
-    spExtraList->ForEachAliasInExtraInstanceArray(arkFunctor);
+    QExtra().ForEachAliasInExtraInstanceArray(arkFunctor);
 }
 
 BGSAnimationSequencer *TESObjectREFR::GetSequencer() const {
-    BSExtraData *pExtraData = spExtraList->GetExtraData(141);
+    BSExtraData *pExtraData = QExtra().GetExtraData(141);
     if (pExtraData)
         return static_cast<ExtraAnimationSequencer *>(pExtraData)->QSequencer();
     return 0;
@@ -1965,14 +2285,14 @@ void TESObjectREFR::SaveGameTest() {
 }
 
 BGSDialogueBranch *TESObjectREFR::GetExclusiveBranch() const {
-    ExtraSayToTopicInfo *pSayToExtra = spExtraList->GetSayToExtra();
+    ExtraSayToTopicInfo *pSayToExtra = QExtra().GetSayToExtra();
     if (pSayToExtra)
         return pSayToExtra->pExclusiveBranch;
     return 0;
 }
 
 void TESObjectREFR::SetExclusiveBranch(BGSDialogueBranch *apExclusiveBranch) {
-    ExtraSayToTopicInfo *pSayToExtra = spExtraList->GetSayToExtra();
+    ExtraSayToTopicInfo *pSayToExtra = QExtra().GetSayToExtra();
     if (pSayToExtra)
         pSayToExtra->pExclusiveBranch = apExclusiveBranch;
 }
@@ -2004,7 +2324,7 @@ void TESObjectREFR::SetSceneDialogueActionsComplete() {
 }
 
 BGSScene *TESObjectREFR::GetCurrentScene() const {
-    return spExtraList->GetSceneExtra();
+    return QExtra().GetSceneExtra();
 }
 
 BIPED_OBJECT TESObjectREFR::GetBodyObject() {
@@ -2023,7 +2343,7 @@ void TESObjectREFR::UpdateDecal() {
     BGSDecalGroup *pDecalGroup = GetDecalGroup();
     if (pDecalGroup) {
         pDecalGroup->RemoveAllDecals();
-        spExtraList->SetDecalGroup(0);
+        QExtra().SetDecalGroup(0);
     }
     ApplyDecal();
 }
@@ -2032,7 +2352,7 @@ void TESObjectREFR::RemoveDecal() {
     BGSDecalGroup *pDecalGroup = GetDecalGroup();
     if (pDecalGroup) {
         pDecalGroup->RemoveAllDecals();
-        spExtraList->SetDecalGroup(0);
+        QExtra().SetDecalGroup(0);
     }
 }
 
@@ -2043,11 +2363,11 @@ BSContainer::ForEachResult TESObjectREFR::CullOrShowReferencesFunctor::operator(
 }
 
 BGSDecalGroup *TESObjectREFR::GetDecalGroup() const {
-    return spExtraList->GetDecalGroup();
+    return QExtra().GetDecalGroup();
 }
 
 ExtraInteraction *TESObjectREFR::GetInteractionExtra() const {
-    return static_cast<ExtraInteraction *>(spExtraList->GetExtraData(169));
+    return static_cast<ExtraInteraction *>(QExtra().GetExtraData(169));
 }
 
 bool TESObjectREFR::ApplyCurrent(float afValue, const hkVector4f &arVector4f, const hkVector4f &arVector4f2) {
@@ -2070,19 +2390,25 @@ const Hazard *TESObjectREFR::IsHazard() const {
     return 0;
 }
 
+bool TESObjectREFR::IsCurrentRecipient() const {
+    bool bret = IsWater();
+    if (!bret && GetObjectReference()) {
+        switch (GetObjectReference()->GetFormType()) {
+        case STAT_ID:
+        case MSTT_ID:
+            bret = GetObjectReference()->QHasCurrents();
+            break;
+        }
+    }
+    return bret;
+}
+
 NiAVObject *TESObjectREFR::GetActorBone(NiAVObject *apRoot, const char *apSearch) {
     return BSUtilities::GetObjectByName(apRoot, BSFixedString(apSearch), true, true);
 }
 
 NiAVObject *TESObjectREFR::GetActorBone(NiAVObject *apRoot, BSFixedString &apSearch) {
     return BSUtilities::GetObjectByName(apRoot, apSearch, true, true);
-}
-
-NiAVObject *TESObjectREFR::GetLookAtNode() const {
-    NiAVObject *pGet3D = Get3D();
-    if (pGet3D)
-        return BSUtilities::GetObjectByName(pGet3D, FixedStrings::strLookAtNode, true, true);
-    return 0;
 }
 
 TESObjectREFR::TESAudioAcousticSpaceAutoLocker::TESAudioAcousticSpaceAutoLocker() {
@@ -2480,9 +2806,9 @@ void TESObjectREFR::UniqueIDUpdate(TESObjectREFR *apDroppedRef, int aiNumberDrop
     unsigned int uireferenceFormID = apDroppedRef->GetFormID();
     unsigned short uioldID = 0;
     unsigned int uibaseObjFormID = 0;
-    apDroppedRef->spExtraList->GetUniqueID(uioldID, uibaseObjFormID);
+    apDroppedRef->QExtra().GetUniqueID(uioldID, uibaseObjFormID);
     if (uioldID) {
-        apDroppedRef->spExtraList->SetUniqueID(0, 0);
+        apDroppedRef->QExtra().SetUniqueID(0, 0);
         apDroppedRef->SetFormRetainsID(true);
         TESObjectREFR_Events::SendUniqueIDChange(uioldID, uibaseObjFormID, 0, uireferenceFormID, uioldbaseID);
     }
@@ -2625,9 +2951,9 @@ bool TESObjectREFR::HasAliasedObject() const {
 
 void TESObjectREFR::RemoveQuestAlias(const BGSRefAlias *apRefAlias) {
     if (apRefAlias) {
-        spExtraList->RemoveAliasFromExtraInstanceArray(apRefAlias);
+        QExtra().RemoveAliasFromExtraInstanceArray(apRefAlias);
         if (pInventoryList)
-            pInventoryList->RemoveQuestAlias(spExtraList->GetOriginalReferenceHandle(), *apRefAlias);
+            pInventoryList->RemoveQuestAlias(QExtra().GetOriginalReferenceHandle(), *apRefAlias);
     }
 }
 
@@ -2865,6 +3191,1454 @@ bool TESObjectREFR::IsFlightAvoidanceArea() const {
     return FlightAvoidAreaObjDO.QForm() == data.pObjectReference;
 }
 
+bool TESObjectREFR::GetCanHaveOwner() const {
+    bool bret = true;
+    switch (GetObjectReference()->GetFormType()) {
+    case TXST_ID:
+    case TREE_ID:
+        bret = false;
+        break;
+    case DOOR_ID:
+        bret = !static_cast<TESObjectDOOR *>(GetObjectReference())->IsRandomDoor();
+        break;
+    }
+    return bret;
+}
+
+namespace TESObjectREFRJSON {
+
+#ifdef BETAVERSION
+void PersistentReferenceReplace(TESObjectREFR *apRef, unsigned int auiNewReferenceID,
+    std::function<BSPointerHandle<TESObjectREFR>()> apGetOldValueFunc,
+    std::function<void(BSPointerHandle<TESObjectREFR>)> apSetNewValueFunc) {
+    BSPointerHandle<TESObjectREFR> holdValue = apGetOldValueFunc();
+    TESObjectREFRPtr spoldValue(holdValue);
+
+    TESForm *prefForm = TESForm::GetFormByNumericID(auiNewReferenceID);
+    TESObjectREFR *pnewValue = prefForm && prefForm->GetFormType() == REFR_ID ? static_cast<TESObjectREFR *>(prefForm) : nullptr;
+    if (pnewValue != apRef)
+        apSetNewValueFunc(pnewValue ? pnewValue->GetHandle() : BSPointerHandle<TESObjectREFR>());
+}
+
+void UserFormReplace(TESObjectREFR *apRef, unsigned int auiNewFormID, ENUM_FORM_ID aeFormType,
+    std::function<TESForm *()> apGetOldValueFunc, std::function<void(TESForm *)> apSetNewValueFunc) {
+    TESForm *pnew = TESForm::GetFormByNumericID(auiNewFormID);
+    if (pnew && pnew->GetFormType() == aeFormType) {
+        if (pnew != apRef)
+            apSetNewValueFunc(pnew);
+    } else {
+        apSetNewValueFunc(nullptr);
+    }
+}
+
+void ApplyValues(TESObjectREFR *apRef, const Json::Value &arRoot) {
+    unsigned int uiid = 0;
+
+    TESBoundObject *poldObj = apRef->GetObjectReference();
+    ENUM_FORM_ID eobjType = poldObj ? poldObj->GetFormType() : NO_FORM;
+
+    // Base data
+    if (!poldObj->GetRequiresHelperObject() && arRoot.isMember(BASE_OBJECT_JSON_NAME)) {
+        uiid = arRoot[BASE_OBJECT_JSON_NAME].asUInt();
+        TESForm *pbo = TESForm::GetFormByNumericID(uiid);
+        if (pbo && pbo->IsBoundObject() && !static_cast<TESBoundObject *>(pbo)->GetRequiresHelperObject())
+            apRef->SetObjectReference(static_cast<TESBoundObject *>(pbo));
+    }
+
+    if (arRoot.isMember(ENCOUNTER_ZONE_JSON_NAME)) {
+        UserFormReplace(
+            apRef, arRoot[ENCOUNTER_ZONE_JSON_NAME].asUInt(), ECZN_ID, [&]() -> TESForm * { return apRef->GetEncounterZone(); },
+            [&](TESForm *apValue) { apRef->SetEncounterZone(static_cast<BGSEncounterZone *>(apValue)); });
+    }
+
+    // Flags
+    if (arRoot.isMember(TURN_OFF_FIRE_JSON_NAME))
+        apRef->SetFireOff(arRoot[TURN_OFF_FIRE_JSON_NAME].asBool());
+    if (arRoot.isMember(NO_AI_ACQUIRE_JSON_NAME))
+        apRef->SetNoAIAcquire(arRoot[NO_AI_ACQUIRE_JSON_NAME].asBool());
+    if (arRoot.isMember(INITIALLY_DISABLED_JSON_NAME))
+        apRef->SetDisabled(arRoot[INITIALLY_DISABLED_JSON_NAME].asBool());
+    if (arRoot.isMember(HIDDEN_FROM_LOCAL_MAP_JSON_NAME)) {
+        bool bval = arRoot[HIDDEN_FROM_LOCAL_MAP_JSON_NAME].asBool();
+        apRef->SetIsHiddenDoor(bval);
+        apRef->SetOnLocalMap(!bval);
+    }
+    if (arRoot.isMember(INACCESSIBLE_JSON_NAME))
+        apRef->SetInaccessible(arRoot[INACCESSIBLE_JSON_NAME].asBool());
+    if ((eobjType == DOOR_ID || eobjType == CONT_ID) && arRoot.isMember(OPEN_BY_DEFAULT_JSON_NAME)) {
+        if (arRoot[OPEN_BY_DEFAULT_JSON_NAME].asBool()) {
+            apRef->SetAction(OBJECT_ACTION_OPEN_BY_DEFAULT);
+            BGSOpenCloseForm::SetOpenState(apRef, true, true);
+        } else {
+            apRef->ClearAction(OBJECT_ACTION_OPEN_BY_DEFAULT);
+        }
+    }
+    if (arRoot.isMember(MOTION_BLUR_JSON_NAME))
+        apRef->SetMotionBlur(arRoot[MOTION_BLUR_JSON_NAME].asBool());
+    if (eobjType == NPC__ID) {
+        if (arRoot.isMember(STARTS_DEAD_JSON_NAME))
+            apRef->SetEditorDead(arRoot[STARTS_DEAD_JSON_NAME].asBool());
+    } else if (eobjType != CONT_ID && arRoot.isMember(RESPAWNS_JSON_NAME)) {
+        apRef->SetFormFlags(0x40000000, !arRoot[RESPAWNS_JSON_NAME].asBool());
+    }
+    if (arRoot.isMember(REFLECTED_BY_AUTOWATER_JSON_NAME))
+        apRef->SetReflectedByAutoWater(arRoot[REFLECTED_BY_AUTOWATER_JSON_NAME].asBool());
+    if (arRoot.isMember(IGNORED_BY_SANDBOX_JSON_NAME))
+        apRef->SetIgnoredBySandbox(arRoot[IGNORED_BY_SANDBOX_JSON_NAME].asBool());
+    if (arRoot.isMember(IS_FULL_LOD_JSON_NAME))
+        apRef->SetFullLODRef(arRoot[IS_FULL_LOD_JSON_NAME].asBool());
+    if (arRoot.isMember(DONT_HAVOK_SETTLE_JSON_NAME))
+        apRef->SetBypassHavokSettleOnLoad(arRoot[DONT_HAVOK_SETTLE_JSON_NAME].asBool());
+    if (arRoot.isMember(STARTS_UNCONSCIOUS_JSON_NAME))
+        apRef->SetEditorUnconscious(arRoot[STARTS_UNCONSCIOUS_JSON_NAME].asBool());
+    if (arRoot.isMember(GROUND_PIECE_JSON_NAME))
+        apRef->SetIsGroundPiece(arRoot[GROUND_PIECE_JSON_NAME].asBool());
+    if (arRoot.isMember(LOD_RESPECTS_ENABLE_STATE_JSON_NAME)) {
+        if (apRef->GetObjectReference() &&
+            (apRef->GetObjectReference()->GetFormType() == STAT_ID || apRef->GetObjectReference()->GetFormType() == SCOL_ID))
+            apRef->SetLODRespectsEnableState(arRoot[LOD_RESPECTS_ENABLE_STATE_JSON_NAME].asBool());
+    }
+
+    // 3D data
+    {
+        NiPoint3 kpos = apRef->GetLocationOnReference();
+        if (arRoot.isMember(POSX_JSON_NAME))
+            kpos.x = arRoot.get(POSX_JSON_NAME, kpos.x).asFloat();
+        if (arRoot.isMember(POSY_JSON_NAME))
+            kpos.y = arRoot.get(POSY_JSON_NAME, kpos.y).asFloat();
+        if (arRoot.isMember(POSZ_JSON_NAME))
+            kpos.z = arRoot.get(POSZ_JSON_NAME, kpos.z).asFloat();
+        if (arRoot.isMember(POSX_JSON_NAME) || arRoot.isMember(POSY_JSON_NAME) || arRoot.isMember(POSZ_JSON_NAME))
+            apRef->SetLocationOnReference(kpos);
+    }
+    {
+        NiPoint3 krot = apRef->GetAngleOnReference();
+        if (arRoot.isMember(ROTX_JSON_NAME))
+            krot.x = arRoot.get(ROTX_JSON_NAME, krot.x).asFloat() * DEG_TO_RAD;
+        if (arRoot.isMember(ROTY_JSON_NAME))
+            krot.y = arRoot.get(ROTY_JSON_NAME, krot.y).asFloat() * DEG_TO_RAD;
+        if (arRoot.isMember(ROTZ_JSON_NAME))
+            krot.z = arRoot.get(ROTZ_JSON_NAME, krot.z).asFloat() * DEG_TO_RAD;
+        if (arRoot.isMember(ROTX_JSON_NAME) || arRoot.isMember(ROTY_JSON_NAME) || arRoot.isMember(ROTZ_JSON_NAME))
+            apRef->SetAngleOnReference(krot);
+    }
+    if (arRoot.isMember(SCALE_JSON_NAME))
+        apRef->SetScale(arRoot[SCALE_JSON_NAME].asFloat());
+
+    // Primitive data
+    BGSPrimitive *pprim = apRef->QExtra().GetPrimitive();
+    if (pprim) {
+        if (arRoot.isMember(PRIMITIVE_COLOR_JSON_NAME)) {
+            unsigned int uicolor = arRoot[PRIMITIVE_COLOR_JSON_NAME].asUInt();
+            NiColorA clra = pprim->GetColor();
+            clra.ExtractRGB(uicolor);
+            pprim->SetColor(clra);
+        }
+
+        bool bplayeractivate = false;
+        if (arRoot.isMember(PRIMITIVE_PLAYER_ACTIVATION_NAME)) {
+            bplayeractivate = arRoot[PRIMITIVE_PLAYER_ACTIVATION_NAME].asBool();
+            CollisionData *pdata = apRef->QExtra().GetCollisionData();
+            if (bplayeractivate) {
+                if (!pdata) {
+                    pdata = new CollisionData();
+                    apRef->QExtra().SetCollisionData(pdata);
+                }
+                pdata->SetLayer(L_NONCOLLIDABLE);
+            } else if (pdata) {
+                pdata->SetLayer(L_ACTORZONE);
+            }
+        }
+        if (!bplayeractivate && arRoot.isMember(PRIMITIVE_COLLISION_LAYER_JSON_NAME)) {
+            uiid = arRoot[PRIMITIVE_COLLISION_LAYER_JSON_NAME].asUInt();
+            BGSCollisionLayer *pcollisionLayer = static_cast<BGSCollisionLayer *>(TESForm::GetFormByNumericID(uiid));
+            if (pcollisionLayer) {
+                CollisionData *pdata = apRef->QExtra().GetCollisionData();
+                if (!pdata) {
+                    pdata = new CollisionData();
+                    apRef->QExtra().SetCollisionData(pdata);
+                }
+                pdata->SetLayer(static_cast<COL_LAYER>(pcollisionLayer->QCollisionIdx()));
+            }
+        }
+
+        NiPoint3 kbounds = pprim->GetRadii() * 2.0f;
+        kbounds.x = arRoot.get(PRIMITIVE_BOUNDS_X_JSON_NAME, kbounds.x).asFloat();
+        kbounds.y = arRoot.get(PRIMITIVE_BOUNDS_Y_JSON_NAME, kbounds.y).asFloat();
+        kbounds.z = arRoot.get(PRIMITIVE_BOUNDS_Z_JSON_NAME, kbounds.z).asFloat();
+        kbounds *= 0.5f;
+        pprim->SetRadii(kbounds);
+    }
+
+    // Extra data
+    if (arRoot.isMember(COUNT_JSON_NAME))
+        apRef->QExtra().SetCount(arRoot[COUNT_JSON_NAME].asUInt());
+    if (arRoot.isMember(HEALTH_JSON_NAME))
+        apRef->QExtra().SetHealthPerc(arRoot[HEALTH_JSON_NAME].asFloat());
+    if (arRoot.isMember(AMMO_COUNT_JSON_NAME))
+        apRef->QExtra().SetAmmoCount(arRoot[AMMO_COUNT_JSON_NAME].asUInt());
+    if (arRoot.isMember(TIME_LEFT_JSON_NAME))
+        apRef->QExtra().SetTimeLeft(arRoot[TIME_LEFT_JSON_NAME].asFloat());
+    if (arRoot.isMember(ALPHA_CUTOFF_JSON_NAME)) {
+        ExtraAlphaCutoff *palphaCutoff = static_cast<ExtraAlphaCutoff *>(apRef->QExtra().GetExtraData(EXTRA_ALPHA_CUTOFF));
+        apRef->QExtra().SetAlphaCutoff(arRoot[ALPHA_CUTOFF_JSON_NAME].asUInt(),
+            palphaCutoff ? palphaCutoff->ucOriginalCutoff
+                         : static_cast<unsigned char>(BSLimit<short>(BSShaderUtil::GetEditorAlphaTestRef(apRef->Get3D()), 0, 255)));
+        BSShaderUtil::SetEditorAlphaTestRef(apRef->Get3D(), apRef->QExtra().GetAlphaCutoff());
+    }
+    if (arRoot.isMember(RADIUS_JSON_NAME))
+        apRef->QExtra().SetRadius(arRoot[RADIUS_JSON_NAME].asFloat());
+    if (arRoot.isMember(HEAD_TRACKING_WEIGHT_JSON_NAME))
+        apRef->QExtra().SetHeadTrackingWeight(arRoot[HEAD_TRACKING_WEIGHT_JSON_NAME].asFloat());
+    if (arRoot.isMember(FAVOR_COST_JSON_NAME))
+        apRef->QExtra().SetFavorCost(arRoot[FAVOR_COST_JSON_NAME].asFloat());
+    if (arRoot.isMember(MATERIAL_SWAP_JSON_NAME)) {
+        UserFormReplace(
+            apRef, arRoot[MATERIAL_SWAP_JSON_NAME].asUInt(), MSWP_ID, [&]() -> TESForm * { return apRef->QExtra().GetMaterialSwap(); },
+            [&](TESForm *apValue) { apRef->QExtra().SetMaterialSwap(static_cast<BGSMaterialSwap *>(apValue)); });
+    }
+    if (arRoot.isMember(SKY_MARKER_JSON_NAME))
+        apRef->SetFormFlags(0x2000, arRoot[SKY_MARKER_JSON_NAME].asBool());
+
+    // Emittance data
+    if (arRoot.isMember(INTERIOR_LIGHT_JSON_NAME)) {
+        UserFormReplace(
+            apRef, arRoot[INTERIOR_LIGHT_JSON_NAME].asUInt(), LIGH_ID,
+            [&]() -> TESForm * { return apRef->QExtra().GetEmittanceSource(); },
+            [&](TESForm *apValue) { apRef->QExtra().SetEmittanceSource(apValue); });
+    }
+    if (arRoot.isMember(EXTERIOR_LIGHT_JSON_NAME)) {
+        UserFormReplace(
+            apRef, arRoot[EXTERIOR_LIGHT_JSON_NAME].asUInt(), REGN_ID,
+            [&]() -> TESForm * { return apRef->QExtra().GetEmittanceSource(); },
+            [&](TESForm *apValue) { apRef->QExtra().SetEmittanceSource(apValue); });
+    }
+
+    // Light data
+    if (poldObj && poldObj->GetFormType() == LIGH_ID) {
+        if (arRoot.isMember(FOV_JSON_NAME))
+            apRef->QExtra().SetLightFOV(arRoot[FOV_JSON_NAME].asFloat());
+        if (arRoot.isMember(FADE_JSON_NAME))
+            apRef->SetFade(arRoot[FADE_JSON_NAME].asFloat());
+        if (arRoot.isMember(NEAR_CLIP_JSON_NAME))
+            apRef->QExtra().SetLightSpotNearClip(arRoot[NEAR_CLIP_JSON_NAME].asFloat());
+        if (arRoot.isMember(END_DISTANCE_CAP_JSON_NAME))
+            apRef->QExtra().SetLightEndDistanceCap(arRoot[END_DISTANCE_CAP_JSON_NAME].asFloat());
+        if (arRoot.isMember(SHADOW_DEPTH_BIAS_JSON_NAME))
+            apRef->QExtra().SetLightShadowDepthBias(arRoot[SHADOW_DEPTH_BIAS_JSON_NAME].asFloat());
+        if (arRoot.isMember(DOESNT_LIGHT_LANDSCAPE_JSON_NAME))
+            apRef->SetFormFlags(0x20000, arRoot[DOESNT_LIGHT_LANDSCAPE_JSON_NAME].asBool());
+        if (arRoot.isMember(NEVER_FADES_JSON_NAME))
+            apRef->SetNeverFades(arRoot[NEVER_FADES_JSON_NAME].asBool());
+        if (arRoot.isMember(DOESNT_LIGHT_WATER_JSON_NAME))
+            apRef->SetFormFlags(0x100, arRoot[DOESNT_LIGHT_WATER_JSON_NAME].asBool());
+    }
+
+    // Leveled data
+    if (arRoot.isMember(LEVELED_CREATURE_LEVEL_MODIFIER_JSON_NAME)) {
+        const char *pval = arRoot[LEVELED_CREATURE_LEVEL_MODIFIER_JSON_NAME].asCString();
+        if (!BSstrempty(pval)) {
+            for (unsigned int i = 0; i < 5; ++i) {
+                if (BSstricmp(pLevCreaModNames[i], pval) == 0) {
+                    apRef->QExtra().SetLevCreaModifier(i);
+                    i = 5;
+                }
+            }
+        }
+    }
+    if (arRoot.isMember(LEVELED_ITEM_BASE_OBJECT_JSON_NAME)) {
+        UserFormReplace(
+            apRef, arRoot[LEVELED_ITEM_BASE_OBJECT_JSON_NAME].asUInt(), LVLI_ID,
+            [&]() -> TESForm * { return apRef->QExtra().GetLeveledItemBase(); },
+            [&](TESForm *apValue) { apRef->QExtra().SetLeveledItemBase(static_cast<TESLevItem *>(apValue)); });
+    }
+    if (arRoot.isMember(PERSISTENCE_LOCATION_JSON_NAME)) {
+        UserFormReplace(
+            apRef, arRoot[PERSISTENCE_LOCATION_JSON_NAME].asUInt(), LCTN_ID, [&]() -> TESForm * { return apRef->QExtra().GetLocation(); },
+            [&](TESForm *apValue) { apRef->QExtra().SetLocation(static_cast<BGSLocation *>(apValue)); });
+    }
+
+    // Lock data
+    REFR_LOCK *plock = apRef->GetMyLock();
+    if (arRoot.isMember(LOCKED_JSON_NAME)) {
+        bool blocked = arRoot[LOCKED_JSON_NAME].asBool();
+        if (blocked && !plock) {
+            plock = new REFR_LOCK();
+            apRef->QExtra().SetLockPtr(plock);
+        } else if (!blocked && plock) {
+            apRef->QExtra().SetLockPtr(nullptr);
+            plock = nullptr;
+        }
+    }
+    if (plock) {
+        if (arRoot.isMember(LOCK_LEVEL_JSON_NAME)) {
+            const char *plevel = arRoot[LOCK_LEVEL_JSON_NAME].asCString();
+            unsigned int uilevel = UINT_MAX;
+            for (unsigned int i = 0; uilevel == UINT_MAX && i < 9; ++i) {
+                char ccomp[MAX_PATH];
+                BSsprintf(ccomp, MAX_PATH, "%u: %s", i, pLockLevelNames[i]->String());
+                if (BSstricmp(plevel, ccomp) == 0)
+                    uilevel = i;
+            }
+            if (uilevel == UINT_MAX)
+                uilevel = 0;
+            plock->cBaseLevel = REFR_LOCK::EnumToNumericValue(static_cast<LOCK_LEVEL>(uilevel));
+        }
+        if (arRoot.isMember(LOCK_LEVELED_JSON_NAME))
+            plock->SetLeveled(arRoot[LOCK_LEVELED_JSON_NAME].asBool());
+        if (arRoot.isMember(KEY_JSON_NAME)) {
+            UserFormReplace(
+                apRef, arRoot[KEY_JSON_NAME].asUInt(), KEYM_ID, [&]() -> TESForm * { return plock->pKey; },
+                [&](TESForm *apValue) { plock->pKey = static_cast<TESKey *>(apValue); });
+        }
+    }
+
+    // Location data
+    if (arRoot.isMember(LOCATION_REFERENCE_TYPE_JSON_NAME)) {
+        UserFormReplace(
+            apRef, arRoot[LOCATION_REFERENCE_TYPE_JSON_NAME].asUInt(), LCRT_ID,
+            [&]() -> TESForm * { return apRef->GetFirstLocationRefType(); },
+            [&](TESForm *apValue) {
+                apRef->QExtra().RemoveLocationRefType(apRef->GetFirstLocationRefType());
+                if (!apRef->GetBaseLocationRefType())
+                    apRef->QExtra().AddLocationRefType(static_cast<BGSLocationRefType *>(apValue));
+            });
+    }
+
+    // Map marker data
+    MapMarkerData *pmapData = apRef->QExtra().GetMapMarkerData();
+    if (arRoot.isMember(MAP_MARKER_DATA_JSON_NAME)) {
+        bool bhasData = arRoot[MAP_MARKER_DATA_JSON_NAME].asBool();
+        if (bhasData && !pmapData) {
+            pmapData = new MapMarkerData();
+            apRef->QExtra().SetMapMarkerPtr(pmapData);
+        } else if (!bhasData && pmapData) {
+            apRef->QExtra().SetMapMarkerPtr(nullptr);
+            pmapData = nullptr;
+        }
+    }
+    if (pmapData) {
+        if (arRoot.isMember(MAP_MARKER_NAME_JSON_NAME))
+            pmapData->SetLocationName(arRoot[MAP_MARKER_NAME_JSON_NAME].asCString());
+        if (arRoot.isMember(MAP_MARKER_TYPE_JSON_NAME)) {
+            const char *pdata = arRoot[MAP_MARKER_TYPE_JSON_NAME].asCString();
+            for (unsigned int i = 0; i < MARKER_COUNT_EDITOR; ++i) {
+                if (BSstricmp(MapMarkerData::QMarkerTypeName(static_cast<MARKER_TYPE>(i)), pdata) == 0) {
+                    pmapData->SetMarkerType(static_cast<MARKER_TYPE>(i));
+                    break;
+                }
+            }
+        }
+        if (arRoot.isMember(MAP_MARKER_VISIBLE_JSON_NAME))
+            pmapData->SetVisible(arRoot[MAP_MARKER_VISIBLE_JSON_NAME].asBool());
+        if (arRoot.isMember(MAP_MARKER_CAN_TRAVEL_TO_JSON_NAME))
+            pmapData->SetTravelLoc(arRoot[MAP_MARKER_CAN_TRAVEL_TO_JSON_NAME].asBool());
+        if (arRoot.isMember(MAP_MARKER_USE_LOC_NAME_JSON_NAME))
+            pmapData->SetUseLocName(arRoot[MAP_MARKER_USE_LOC_NAME_JSON_NAME].asBool());
+        if (arRoot.isMember(MAP_MARKER_SHOW_ALL_HIDDEN_JSON_NAME))
+            pmapData->SetHidden(arRoot[MAP_MARKER_SHOW_ALL_HIDDEN_JSON_NAME].asBool());
+    }
+
+    // Multibound data
+    MultiBoundMarkerData *pmbmData = apRef->QExtra().GetMultiBoundData();
+    if (pmbmData) {
+        NiPoint3 khalfExtents = pmbmData->GetHalfExtents();
+        khalfExtents.x = arRoot.get(MULTIBOUND_HALFEXTENTS_X_JSON_NAME, khalfExtents.x).asFloat();
+        khalfExtents.y = arRoot.get(MULTIBOUND_HALFEXTENTS_Y_JSON_NAME, khalfExtents.y).asFloat();
+        khalfExtents.z = arRoot.get(MULTIBOUND_HALFEXTENTS_Z_JSON_NAME, khalfExtents.z).asFloat();
+        pmbmData->SetHalfExtents(khalfExtents);
+    }
+
+    // Owner
+    if (arRoot.isMember(OWNER_NPC_JSON_NAME)) {
+        UserFormReplace(
+            apRef, arRoot[OWNER_NPC_JSON_NAME].asUInt(), NPC__ID, [&]() -> TESForm * { return apRef->GetOwner(); },
+            [&](TESForm *apValue) { apRef->SetOwner(apValue); });
+        apRef->QExtra().SetRank(0);
+    }
+    if (arRoot.isMember(OWNER_FACTION_JSON_NAME)) {
+        UserFormReplace(
+            apRef, arRoot[OWNER_FACTION_JSON_NAME].asUInt(), FACT_ID, [&]() -> TESForm * { return apRef->GetOwner(); },
+            [&](TESForm *apValue) {
+                apRef->SetOwner(apValue);
+                if (!apValue)
+                    apRef->QExtra().SetRank(0);
+            });
+    }
+    if (arRoot.isMember(OWNER_REQUIRED_RANK_JSON_NAME))
+        apRef->QExtra().SetRank(arRoot[OWNER_REQUIRED_RANK_JSON_NAME].asInt());
+
+    // Patrol data
+    PatrolRefData *ppatrolData = apRef->QExtra().GetPatrolRefData();
+    if (arRoot.isMember(PATROL_DATA_JSON_NAME)) {
+        bool bhasData = arRoot[PATROL_DATA_JSON_NAME].asBool();
+        if (bhasData && !ppatrolData) {
+            ppatrolData = new PatrolRefData();
+            apRef->QExtra().SetPatrolRefData(ppatrolData);
+        } else if (!bhasData && ppatrolData) {
+            apRef->QExtra().SetPatrolRefData(nullptr);
+            ppatrolData = nullptr;
+        }
+    }
+    if (ppatrolData) {
+        if (arRoot.isMember(PATROL_IDLE_TIME_JSON_NAME))
+            ppatrolData->SetTimeAtRef(arRoot[PATROL_IDLE_TIME_JSON_NAME].asFloat());
+    }
+
+    // Projected decal
+    if (arRoot.isMember(PROJECTED_DECAL_WIDTH_JSON_NAME))
+        apRef->QExtra().SetProjectedDecalWidthScale(arRoot[PROJECTED_DECAL_WIDTH_JSON_NAME].asFloat());
+    if (arRoot.isMember(PROJECTED_DECAL_HEIGHT_JSON_NAME))
+        apRef->QExtra().SetProjectedDecalHeightScale(arRoot[PROJECTED_DECAL_HEIGHT_JSON_NAME].asFloat());
+
+    // Radio data
+    RADIO_DATA *pradioData = apRef->QExtra().GetRadioData();
+    if (pradioData) {
+        if (arRoot.isMember(RADIO_STATION_JSON_NAME))
+            pradioData->fRadioStation = arRoot[RADIO_STATION_JSON_NAME].asFloat();
+        if (arRoot.isMember(RADIO_IGNORES_DISTANCE_CHECKS_JSON_NAME))
+            pradioData->bIgnoreDistanceCheck = arRoot[RADIO_IGNORES_DISTANCE_CHECKS_JSON_NAME].asBool();
+        if (arRoot.isMember(RADIO_MIN_WEAK_DISTANCE_JSON_NAME))
+            pradioData->fMinWeakSignalRange = arRoot[RADIO_MIN_WEAK_DISTANCE_JSON_NAME].asFloat();
+        if (arRoot.isMember(RADIO_MAX_WEAK_DISTANCE_JSON_NAME))
+            pradioData->fMaxWeakSignalRange = arRoot[RADIO_MAX_WEAK_DISTANCE_JSON_NAME].asFloat();
+    }
+
+    // Room data
+    if (arRoot.isMember(ROOM_IMAGE_SPACE_JSON_NAME)) {
+        UserFormReplace(
+            apRef, arRoot[ROOM_IMAGE_SPACE_JSON_NAME].asUInt(), IMGS_ID,
+            [&]() -> TESForm * { return apRef->QExtra().GetRoomImageSpace(); },
+            [&](TESForm *apValue) { apRef->QExtra().SetRoomImageSpace(static_cast<TESImageSpace *>(apValue)); });
+    }
+    if (arRoot.isMember(ROOM_LIGHTING_TEMPLATE_JSON_NAME)) {
+        UserFormReplace(
+            apRef, arRoot[ROOM_LIGHTING_TEMPLATE_JSON_NAME].asUInt(), LGTM_ID,
+            [&]() -> TESForm * { return apRef->QExtra().GetRoomLightingTemplate(); },
+            [&](TESForm *apValue) { apRef->QExtra().SetRoomLightingTemplate(static_cast<BGSLightingTemplate *>(apValue)); });
+    }
+
+    // Spline data
+    const bool bthickness = arRoot.isMember(SPLINE_THICKNESS_JSON_NAME);
+    const bool bslack = arRoot.isMember(SPLINE_SLACK_JSON_NAME);
+    const bool bflexibility = arRoot.isMember(SPLINE_FLEXIBILITY_JSON_NAME);
+    const bool bwindSensibility = arRoot.isMember(SPLINE_WIND_SENSIBILITY_JSON_NAME);
+    const bool bhasDetachedEnd = arRoot.isMember(SPLINE_DETACHED_END_JSON_NAME);
+    if (bthickness || bslack || bflexibility || bwindSensibility) {
+        float fthickness = bthickness ? arRoot[SPLINE_THICKNESS_JSON_NAME].asFloat() : 0.0f;
+        float fslack = bslack ? arRoot[SPLINE_SLACK_JSON_NAME].asFloat() : 0.0f;
+        bool bdetachedEnd = bhasDetachedEnd ? arRoot[SPLINE_DETACHED_END_JSON_NAME].asBool() : false;
+        apRef->QExtra().SetBendableSplineInfo(
+            bthickness ? &fthickness : nullptr, bslack ? &fslack : nullptr, nullptr, bhasDetachedEnd ? &bdetachedEnd : nullptr);
+    }
+
+    // Teleport
+    DoorTeleportData *pteleportData = apRef->GetTeleport();
+    if (arRoot.isMember(TELEPORT_DATA_JSON_NAME)) {
+        bool bhasData = arRoot[TELEPORT_DATA_JSON_NAME].asBool();
+        if (bhasData && !pteleportData) {
+            apRef->AddTeleport();
+        } else if (!bhasData && pteleportData) {
+            UserFormReplace(
+                apRef, uiid, MESG_ID, [&]() -> TESForm * { return apRef->QExtra().GetTeleportNameMessage(); },
+                [&](TESForm *) { apRef->QExtra().SetTeleportNameMessage(nullptr); });
+            apRef->RemoveTeleport();
+            pteleportData = nullptr;
+        }
+    }
+    if (pteleportData) {
+        if (arRoot.isMember(LINKED_DOOR_JSON_NAME)) {
+            uiid = arRoot[LINKED_DOOR_JSON_NAME].asUInt();
+            PersistentReferenceReplace(
+                apRef, uiid,
+                [&]() -> BSPointerHandle<TESObjectREFR> {
+                    DoorTeleportData *pteleportData = apRef->GetTeleport();
+                    NiPointer<TESObjectREFR> spref;
+                    pteleportData->GetLinkedDoorPtr(spref);
+                    return spref ? spref->GetHandle() : BSPointerHandle<TESObjectREFR>();
+                },
+                [&](BSPointerHandle<TESObjectREFR> ahDoor) {
+                    DoorTeleportData *pteleportData = apRef->GetTeleport();
+                    pteleportData->SetLinkedDoor(ahDoor);
+                });
+        }
+        if (arRoot.isMember(NO_ALARM_JSON_NAME))
+            pteleportData->SetNoAlarm(arRoot[NO_ALARM_JSON_NAME].asBool());
+        if (arRoot.isMember(TELEPORT_LOC_NAME_JSON_NAME)) {
+            uiid = arRoot[TELEPORT_LOC_NAME_JSON_NAME].asUInt();
+            UserFormReplace(
+                apRef, uiid, MESG_ID, [&]() -> TESForm * { return apRef->QExtra().GetTeleportNameMessage(); },
+                [&](TESForm *apMessage) { apRef->QExtra().SetTeleportNameMessage(static_cast<BGSMessage *>(apMessage)); });
+        }
+    }
+    if (poldObj && static_cast<TESObjectDOOR *>(poldObj)->IsRandomDoor()) {
+        if (arRoot.isMember(RANDOM_MARKER_JSON_NAME)) {
+            uiid = arRoot[RANDOM_MARKER_JSON_NAME].asUInt();
+            PersistentReferenceReplace(
+                apRef, uiid,
+                [&]() -> BSPointerHandle<TESObjectREFR> {
+                    TESObjectREFR *pmarker = apRef->QExtra().GetRandomTeleportMarker();
+                    return pmarker ? pmarker->GetHandle() : BSPointerHandle<TESObjectREFR>();
+                },
+                [&](BSPointerHandle<TESObjectREFR> ahMarker) { apRef->QExtra().SetRandomTeleportMarker(TESObjectREFRPtr(ahMarker)); });
+        }
+    }
+
+    // Water current
+    if (apRef->IsCurrentRecipient() || poldObj == pWaterCurrentZoneMarker) {
+        NiPoint3 klinearVelocity = NiPoint3::ZERO;
+        apRef->QExtra().GetWaterCurrentLinearVelocity(klinearVelocity);
+        NiPoint3 kangularVelocity = NiPoint3::ZERO;
+        apRef->QExtra().GetWaterCurrentAngularVelocity(kangularVelocity);
+        klinearVelocity.x = arRoot.get(WATER_CURRENT_LINEARX_JSON_NAME, klinearVelocity.x).asFloat();
+        klinearVelocity.y = arRoot.get(WATER_CURRENT_LINEARY_JSON_NAME, klinearVelocity.y).asFloat();
+        klinearVelocity.z = arRoot.get(WATER_CURRENT_LINEARZ_JSON_NAME, klinearVelocity.z).asFloat();
+        apRef->QExtra().SetWaterCurrentLinearVelocity(klinearVelocity);
+        kangularVelocity.x = arRoot.get(WATER_CURRENT_ANGULARX_JSON_NAME, kangularVelocity.x).asFloat();
+        kangularVelocity.y = arRoot.get(WATER_CURRENT_ANGULARY_JSON_NAME, kangularVelocity.y).asFloat();
+        kangularVelocity.z = arRoot.get(WATER_CURRENT_ANGULARZ_JSON_NAME, kangularVelocity.z).asFloat();
+        apRef->QExtra().SetWaterCurrentAngularVelocity(kangularVelocity);
+    }
+
+    // Associated references
+    if (arRoot.isMember(ATTACH_REFERENCE_JSON_NAME)) {
+        uiid = arRoot[ATTACH_REFERENCE_JSON_NAME].asUInt();
+        PersistentReferenceReplace(
+            apRef, uiid,
+            [&]() -> BSPointerHandle<TESObjectREFR> {
+                NiPointer<TESObjectREFR> spattach;
+                apRef->QExtra().GetAttachRef(spattach);
+                return spattach ? spattach->GetHandle() : BSPointerHandle<TESObjectREFR>();
+            },
+            [&](BSPointerHandle<TESObjectREFR> ahAttach) {
+                NiPointer<TESObjectREFR> spoldAttach;
+                apRef->QExtra().GetAttachRef(spoldAttach);
+                if (spoldAttach != nullptr)
+                    spoldAttach->QExtra().RemoveAttachRefChild(apRef->GetHandle());
+                apRef->QExtra().SetAttachRef(ahAttach);
+                TESObjectREFRPtr spnewAttach(ahAttach);
+                if (spnewAttach != nullptr)
+                    spnewAttach->QExtra().AddAttachRefChild(apRef->GetHandle());
+            });
+    }
+    if (arRoot.isMember(ENABLE_STATE_PARENT_JSON_NAME)) {
+        uiid = arRoot[ENABLE_STATE_PARENT_JSON_NAME].asUInt();
+        PersistentReferenceReplace(
+            apRef, uiid, [&]() -> BSPointerHandle<TESObjectREFR> { return apRef->QExtra().GetEnableStateParent(); },
+            [&](BSPointerHandle<TESObjectREFR> ahParent) { apRef->SetEnableStateParent(ahParent, true); });
+    }
+    if (arRoot.isMember(ENABLE_STATE_OPPOSITE_JSON_NAME))
+        apRef->QExtra().SetEnableStateInverse(arRoot[ENABLE_STATE_OPPOSITE_JSON_NAME].asBool());
+    if (arRoot.isMember(LINKED_REFERENCE_JSON_NAME)) {
+        uiid = arRoot[LINKED_REFERENCE_JSON_NAME].asUInt();
+        TESForm *pref = TESForm::GetFormByNumericID(uiid);
+        apRef->SetLinkedRef(pref && pref->GetFormType() == REFR_ID ? static_cast<TESObjectREFR *>(pref) : nullptr, nullptr);
+    }
+    if (arRoot.isMember(KEYWORD_LINKED_REFERENCES_JSON_NAME)) {
+        const Json::Value &rvalue = arRoot[KEYWORD_LINKED_REFERENCES_JSON_NAME];
+        unsigned int uicount = rvalue.size();
+        for (unsigned int i = 0; i < uicount; ++i) {
+            BGSKeyword *pkeyword =
+                static_cast<BGSKeyword *>(TESForm::GetFormByNumericID(rvalue[i][BGSJSONUtil::TUPLE_FIRST_JSON_NAME].asUInt()));
+            TESObjectREFR *pref =
+                static_cast<TESObjectREFR *>(TESForm::GetFormByNumericID(rvalue[i][BGSJSONUtil::TUPLE_SECOND_JSON_NAME].asUInt()));
+            if (rvalue[i].isMember(BGSJSONUtil::ELEMENT_DELETED_JSON_NAME) && rvalue[i][BGSJSONUtil::ELEMENT_DELETED_JSON_NAME].asBool()) {
+                if (apRef->GetLinkedRef(pkeyword) == pref)
+                    apRef->SetLinkedRef(nullptr, pkeyword);
+            } else if (rvalue[i].isMember(BGSJSONUtil::ELEMENT_SHARED_JSON_NAME) &&
+                       rvalue[i][BGSJSONUtil::ELEMENT_SHARED_JSON_NAME].asBool()) {
+                apRef->SetLinkedRef(pref, pkeyword);
+            }
+        }
+    }
+    if (arRoot.isMember(ACTIVATE_PARENTS_JSON_NAME)) {
+        const Json::Value &rvalue = arRoot[ACTIVATE_PARENTS_JSON_NAME];
+        unsigned int uicount = rvalue.size();
+        for (unsigned int i = 0; i < uicount; ++i) {
+            TESObjectREFR *pref =
+                static_cast<TESObjectREFR *>(TESForm::GetFormByNumericID(rvalue[i][BGSJSONUtil::TUPLE_FIRST_JSON_NAME].asUInt()));
+            float fdelay = rvalue[i][BGSJSONUtil::TUPLE_SECOND_JSON_NAME].asFloat();
+            if (rvalue[i].isMember(BGSJSONUtil::ELEMENT_DELETED_JSON_NAME) && rvalue[i][BGSJSONUtil::ELEMENT_DELETED_JSON_NAME].asBool()) {
+                apRef->QExtra().RemoveActivateParent(pref);
+            } else if (rvalue[i].isMember(BGSJSONUtil::ELEMENT_SHARED_JSON_NAME) &&
+                       rvalue[i][BGSJSONUtil::ELEMENT_SHARED_JSON_NAME].asBool()) {
+                if (TESObjectREFR::CanBeActivateParent(pref, reinterpret_cast<__int64>(apRef))) {
+                    apRef->QExtra().AddActivateParent(pref);
+                    apRef->QExtra().SetActivateDelay(pref, fdelay);
+                }
+            }
+        }
+    }
+    if (arRoot.isMember(ACTIVATE_PARENT_ONLY_JSON_NAME)) {
+        const Json::Value &rvalue = arRoot[ACTIVATE_PARENT_ONLY_JSON_NAME];
+        apRef->QExtra().SetActivateParentOnly(rvalue.asBool());
+    }
+    if (arRoot.isMember(MULTIBOUND_REF_JSON_NAME)) {
+        uiid = arRoot[MULTIBOUND_REF_JSON_NAME].asUInt();
+        PersistentReferenceReplace(
+            apRef, uiid,
+            [&]() -> BSPointerHandle<TESObjectREFR> {
+                TESObjectREFR *pmb = apRef->GetMultiBoundRef();
+                return pmb ? pmb->GetHandle() : BSPointerHandle<TESObjectREFR>();
+            },
+            [&](BSPointerHandle<TESObjectREFR> ahMultibound) { apRef->QExtra().SetMultiBoundRef(TESObjectREFRPtr(ahMultibound)); });
+    }
+    if (TESContainer::ContainerCanHoldType(eobjType)) {
+        if (arRoot.isMember(SPAWN_CONTAINER_JSON_NAME)) {
+            uiid = arRoot[SPAWN_CONTAINER_JSON_NAME].asUInt();
+            PersistentReferenceReplace(
+                apRef, uiid, [&]() -> BSPointerHandle<TESObjectREFR> { return apRef->QExtra().GetSpawnContainer(); },
+                [&](BSPointerHandle<TESObjectREFR> ahContainer) { apRef->QExtra().SetSpawnContainer(ahContainer); });
+        }
+    }
+    if (arRoot.isMember(ACOUSTIC_PARENT_JSON_NAME)) {
+        uiid = arRoot[ACOUSTIC_PARENT_JSON_NAME].asUInt();
+        PersistentReferenceReplace(
+            apRef, uiid, [&]() -> BSPointerHandle<TESObjectREFR> { return apRef->QExtra().GetAcousticParent(); },
+            [&](BSPointerHandle<TESObjectREFR> aParent) { apRef->QExtra().SetAcousticParent(aParent); });
+    }
+
+    if (arRoot.isMember(COMMENTS_JSON_NAME))
+        apRef->SetComments(arRoot[COMMENTS_JSON_NAME].asCString());
+}
+
+void CollectValues(const TESObjectREFR *apRef, Json::Value &arRoot) {
+    TESBoundObject *pobjRef = apRef->GetObjectReference();
+    if (!pobjRef)
+        return;
+    ENUM_FORM_ID eobjType = pobjRef->GetFormType();
+
+    // Base data
+    if (!pobjRef->GetRequiresHelperObject())
+        arRoot[BASE_OBJECT_JSON_NAME] = Json::Value(pobjRef->GetFormID());
+    arRoot[ENCOUNTER_ZONE_JSON_NAME] =
+        Json::Value(apRef->QExtra().GetEncounterZone() ? apRef->GetEncounterZone()->GetFormID() : 0);
+
+    // Flags
+    arRoot[TURN_OFF_FIRE_JSON_NAME] = Json::Value(apRef->GetFireOff());
+    arRoot[INITIALLY_DISABLED_JSON_NAME] = Json::Value(apRef->GetInitiallyDisabled());
+    arRoot[HIDDEN_FROM_LOCAL_MAP_JSON_NAME] = Json::Value(!apRef->GetOnLocalMap());
+    arRoot[INACCESSIBLE_JSON_NAME] = Json::Value(apRef->GetInaccessible());
+    if (eobjType == DOOR_ID || eobjType == CONT_ID)
+        arRoot[OPEN_BY_DEFAULT_JSON_NAME] = Json::Value(apRef->GetAction(OBJECT_ACTION_OPEN_BY_DEFAULT));
+    arRoot[MOTION_BLUR_JSON_NAME] = Json::Value(apRef->GetMotionBlur());
+    if (eobjType == NPC__ID) {
+        arRoot[STARTS_DEAD_JSON_NAME] = Json::Value(apRef->GetEditorDead());
+        arRoot[STARTS_UNCONSCIOUS_JSON_NAME] = Json::Value(apRef->GetEditorUnconscious());
+    } else if (eobjType != CONT_ID) {
+        arRoot[RESPAWNS_JSON_NAME] = Json::Value(apRef->GetRefRespawns());
+    }
+    arRoot[REFLECTED_BY_AUTOWATER_JSON_NAME] = Json::Value(apRef->GetReflectedByAutoWater());
+    arRoot[IGNORED_BY_SANDBOX_JSON_NAME] = Json::Value(apRef->GetIgnoredBySandbox());
+    arRoot[IS_FULL_LOD_JSON_NAME] = Json::Value(apRef->GetFullLODRef());
+    arRoot[DONT_HAVOK_SETTLE_JSON_NAME] = Json::Value(apRef->GetBypassHavokSettleOnLoad());
+    arRoot[GROUND_PIECE_JSON_NAME] = Json::Value(apRef->QIsGroundPiece());
+    arRoot[LOD_RESPECTS_ENABLE_STATE_JSON_NAME] = Json::Value(apRef->QLODRespectsEnableState());
+
+    // 3D data
+    arRoot[POSX_JSON_NAME] = Json::Value(apRef->GetLocationOnReference().x);
+    arRoot[POSY_JSON_NAME] = Json::Value(apRef->GetLocationOnReference().y);
+    arRoot[POSZ_JSON_NAME] = Json::Value(apRef->GetLocationOnReference().z);
+    NiPoint3 krot = apRef->GetAngleOnReference();
+    krot *= RAD_TO_DEG;
+    arRoot[ROTX_JSON_NAME] = Json::Value(krot.x);
+    arRoot[ROTY_JSON_NAME] = Json::Value(krot.y);
+    arRoot[ROTZ_JSON_NAME] = Json::Value(krot.z);
+    arRoot[SCALE_JSON_NAME] = Json::Value(apRef->GetScale());
+
+    // Primitive data
+    BGSPrimitive *pprim = apRef->QExtra().GetPrimitive();
+    if (pprim) {
+        unsigned int uicol;
+        pprim->GetColor().GetRGBA(&uicol);
+        arRoot[PRIMITIVE_COLOR_JSON_NAME] = Json::Value(uicol);
+
+        CollisionData *pcoll = apRef->QExtra().GetCollisionData();
+        const BGSCollisionLayer *pcollisionLayer = pcoll ? BGSCollisionLayer::GetCollisionLayerFromIndex(pcoll->QLayer()) : nullptr;
+        bool bplayeractivate = false;
+        if (apRef->GetObjectReference()->GetFormType() == ACTI_ID) {
+            bplayeractivate = pcoll && pcoll->QLayer() == L_NONCOLLIDABLE;
+            arRoot[PRIMITIVE_PLAYER_ACTIVATION_NAME] = Json::Value(bplayeractivate);
+        }
+        if (!bplayeractivate)
+            arRoot[PRIMITIVE_COLLISION_LAYER_JSON_NAME] = Json::Value(pcollisionLayer ? pcollisionLayer->GetFormID() : 0);
+
+        NiPoint3 kbounds = pprim->GetRadii() * 2.0f;
+        arRoot[PRIMITIVE_BOUNDS_X_JSON_NAME] = Json::Value(kbounds.x);
+        arRoot[PRIMITIVE_BOUNDS_Y_JSON_NAME] = Json::Value(kbounds.y);
+        arRoot[PRIMITIVE_BOUNDS_Z_JSON_NAME] = Json::Value(kbounds.z);
+    }
+
+    // Extra data
+    bool bcountEnabled = false;
+    bool bhealthEnabled = false;
+    bool bammoEnabled = false;
+    bool blightEnabled = false;
+    bool bradiusEnabled = false;
+    bool balphaCutoffEnabled = false;
+    switch (eobjType) {
+    case ACTI_ID:
+    case TACT_ID:
+    case CONT_ID:
+    case DOOR_ID:
+    case FURN_ID:
+    case NPC__ID:
+    case IDLM_ID:
+        break;
+    default:
+        bcountEnabled = TESContainer::ContainerCanHoldType(pobjRef->GetFormType());
+        bhealthEnabled = TESHealthForm::GetFormHealth(pobjRef, nullptr) != 0;
+        if (pobjRef->GetFormType() == LIGH_ID)
+            blightEnabled = static_cast<TESObjectLIGH *>(pobjRef)->GetCanCarry();
+        else if (pobjRef->GetFormType() == WEAP_ID)
+            bammoEnabled = static_cast<TESObjectWEAP *>(pobjRef)->QAmmo(nullptr) != nullptr;
+        bradiusEnabled = true;
+        apRef->IsMarker();
+        balphaCutoffEnabled = !apRef->IsMarker() && BSShaderUtil::GetEditorAlphaTestRef(apRef->Get3D()) >= 0;
+        break;
+    }
+    if (bcountEnabled)
+        arRoot[COUNT_JSON_NAME] = Json::Value(apRef->QExtra().GetCount());
+    if (bhealthEnabled)
+        arRoot[HEALTH_JSON_NAME] = Json::Value(apRef->QExtra().GetHealthPerc());
+    if (bammoEnabled)
+        arRoot[AMMO_COUNT_JSON_NAME] = Json::Value(apRef->QExtra().GetAmmoCount());
+    if (blightEnabled)
+        arRoot[TIME_LEFT_JSON_NAME] = Json::Value(apRef->QExtra().GetTimeLeft());
+    if (balphaCutoffEnabled)
+        arRoot[ALPHA_CUTOFF_JSON_NAME] = Json::Value(apRef->QExtra().GetAlphaCutoff());
+    if (bradiusEnabled)
+        arRoot[RADIUS_JSON_NAME] = Json::Value(apRef->QExtra().GetRadius());
+    arRoot[HEAD_TRACKING_WEIGHT_JSON_NAME] = Json::Value(apRef->QExtra().GetHeadTrackingWeight());
+    arRoot[FAVOR_COST_JSON_NAME] = Json::Value(apRef->QExtra().GetFavorCost());
+    BGSMaterialSwap *pms = apRef->QExtra().GetMaterialSwap();
+    arRoot[MATERIAL_SWAP_JSON_NAME] = Json::Value(pms ? pms->GetFormID() : 0);
+    arRoot[SKY_MARKER_JSON_NAME] = Json::Value(apRef->IsSkyMarker());
+
+    // Emittance data
+    TESForm *pemittanceSource = apRef->QExtra().GetEmittanceSource();
+    arRoot[INTERIOR_LIGHT_JSON_NAME] =
+        Json::Value(pemittanceSource && pemittanceSource->GetFormType() == LIGH_ID ? pemittanceSource->GetFormID() : 0);
+    arRoot[EXTERIOR_LIGHT_JSON_NAME] =
+        Json::Value(pemittanceSource && pemittanceSource->GetFormType() == REGN_ID ? pemittanceSource->GetFormID() : 0);
+
+    // Light data
+    if (eobjType == LIGH_ID) {
+        arRoot[FOV_JSON_NAME] = Json::Value(apRef->QExtra().GetLightFOV());
+        arRoot[FADE_JSON_NAME] = Json::Value(apRef->GetFade(static_cast<TESObjectLIGH *>(pobjRef)->GetFade()));
+        arRoot[NEAR_CLIP_JSON_NAME] = Json::Value(apRef->QExtra().GetLightSpotNearClip());
+        arRoot[END_DISTANCE_CAP_JSON_NAME] = Json::Value(apRef->QExtra().GetLightEndDistanceCap());
+        arRoot[SHADOW_DEPTH_BIAS_JSON_NAME] = Json::Value(apRef->QExtra().GetLightShadowDepthBias());
+        arRoot[DOESNT_LIGHT_LANDSCAPE_JSON_NAME] = Json::Value((apRef->GetFormFlags() & 0x20000) ? true : false);
+        arRoot[NEVER_FADES_JSON_NAME] = Json::Value(apRef->GetNeverFades());
+        arRoot[DOESNT_LIGHT_WATER_JSON_NAME] = Json::Value((apRef->GetFormFlags() & 0x100) ? true : false);
+    }
+
+    // Leveled data
+    if (eobjType == NPC__ID && static_cast<TESNPC *>(pobjRef)->GetUsesLeveledTemplate(UINT_MAX))
+        arRoot[LEVELED_CREATURE_LEVEL_MODIFIER_JSON_NAME] = Json::Value(pLevCreaModNames[apRef->QExtra().GetLevCreaModifier()]);
+    if (TESContainer::ContainerCanHoldType(eobjType)) {
+        TESLevItem *pitem = apRef->QExtra().GetLeveledItemBase();
+        arRoot[LEVELED_ITEM_BASE_OBJECT_JSON_NAME] = Json::Value(pitem ? pitem->GetFormID() : 0);
+    }
+
+    // Location and lock data
+    if (eobjType == NPC__ID) {
+        BGSLocation *ploc = apRef->QExtra().GetLocation();
+        arRoot[PERSISTENCE_LOCATION_JSON_NAME] = Json::Value(ploc ? ploc->GetFormID() : 0);
+    } else if (eobjType == DOOR_ID || eobjType == CONT_ID) {
+        REFR_LOCK *plock = apRef->GetMyLock();
+        arRoot[LOCKED_JSON_NAME] = Json::Value(plock != nullptr);
+        unsigned int uival = REFR_LOCK::NumericValueToEnum(plock ? plock->cBaseLevel : 0);
+        char cval[MAX_PATH];
+        BSsprintf(cval, MAX_PATH, "%u: %s", uival, pLockLevelNames[uival]->String());
+        arRoot[LOCK_LEVEL_JSON_NAME] = Json::Value(cval);
+        arRoot[LOCK_LEVELED_JSON_NAME] = Json::Value(plock ? plock->QLeveled() : false);
+        arRoot[KEY_JSON_NAME] = Json::Value(plock && plock->pKey ? plock->pKey->GetFormID() : 0);
+    }
+    BGSLocationRefType *plrt = apRef->GetFirstLocationRefType();
+    arRoot[LOCATION_REFERENCE_TYPE_JSON_NAME] = Json::Value(plrt ? plrt->GetFormID() : 0);
+
+    // Map marker data
+    if (pobjRef == pMapMarker) {
+        MapMarkerData *pmmData = apRef->QExtra().GetMapMarkerData();
+        arRoot[MAP_MARKER_DATA_JSON_NAME] = Json::Value(pmmData != nullptr);
+        arRoot[MAP_MARKER_NAME_JSON_NAME] = Json::Value(pmmData ? pmmData->GetLocationName() : "");
+        arRoot[MAP_MARKER_TYPE_JSON_NAME] = Json::Value(pmmData ? MapMarkerDataUtils::pMarkerTypeNamesA[pmmData->GetMarkerType()] : "");
+        arRoot[MAP_MARKER_VISIBLE_JSON_NAME] = Json::Value(pmmData ? pmmData->GetVisible() : false);
+        arRoot[MAP_MARKER_CAN_TRAVEL_TO_JSON_NAME] = Json::Value(pmmData ? pmmData->GetTravelLoc() : false);
+        arRoot[MAP_MARKER_USE_LOC_NAME_JSON_NAME] = Json::Value(pmmData ? pmmData->GetUseLocName() : false);
+        arRoot[MAP_MARKER_SHOW_ALL_HIDDEN_JSON_NAME] = Json::Value(pmmData ? pmmData->GetHidden() : false);
+    }
+
+    // Multibound data
+    if (pobjRef == pBoundMarker) {
+        MultiBoundMarkerData *pmmData = apRef->QExtra().GetMultiBoundData();
+        if (pmmData) {
+            arRoot[MULTIBOUND_HALFEXTENTS_X_JSON_NAME] = Json::Value(pmmData->GetHalfExtents().x);
+            arRoot[MULTIBOUND_HALFEXTENTS_Y_JSON_NAME] = Json::Value(pmmData->GetHalfExtents().y);
+            arRoot[MULTIBOUND_HALFEXTENTS_Z_JSON_NAME] = Json::Value(pmmData->GetHalfExtents().z);
+        }
+    }
+
+    // Owner
+    if (apRef->GetCanHaveOwner()) {
+        TESForm *powner = apRef->GetOwner();
+        if (powner && powner->GetFormType() == NPC__ID) {
+            arRoot[OWNER_NPC_JSON_NAME] = Json::Value(powner->GetFormID());
+            arRoot[OWNER_FACTION_JSON_NAME] = Json::Value(0);
+            arRoot[OWNER_REQUIRED_RANK_JSON_NAME] = Json::Value(0);
+        } else if (powner && powner->GetFormType() == FACT_ID) {
+            arRoot[OWNER_NPC_JSON_NAME] = Json::Value(0);
+            arRoot[OWNER_FACTION_JSON_NAME] = Json::Value(powner->GetFormID());
+            arRoot[OWNER_REQUIRED_RANK_JSON_NAME] = Json::Value(apRef->QExtra().GetRank());
+        } else {
+            arRoot[OWNER_NPC_JSON_NAME] = Json::Value(0);
+            arRoot[OWNER_FACTION_JSON_NAME] = Json::Value(0);
+            arRoot[OWNER_REQUIRED_RANK_JSON_NAME] = Json::Value(0);
+        }
+    }
+
+    // Patrol data
+    if (apRef->IsFurniture() || pobjRef == pXMarker || pobjRef->IsHeadingMarker() || pobjRef->GetFormType() == IDLM_ID) {
+        PatrolRefData *pdata = apRef->QExtra().GetPatrolRefData();
+        arRoot[PATROL_DATA_JSON_NAME] = Json::Value(pdata != nullptr);
+        arRoot[PATROL_IDLE_TIME_JSON_NAME] = Json::Value(pdata ? pdata->GetTimeAtRef() : 0.0f);
+    }
+
+    // Projected decal and radio data
+    if (eobjType == TXST_ID) {
+        arRoot[PROJECTED_DECAL_WIDTH_JSON_NAME] = Json::Value(apRef->QExtra().GetProjectedDecalWidthScale());
+        arRoot[PROJECTED_DECAL_HEIGHT_JSON_NAME] = Json::Value(apRef->QExtra().GetProjectedDecalHeightScale());
+    } else if (eobjType == ACTI_ID) {
+        RADIO_DATA *pradioData = apRef->QExtra().GetRadioData();
+        arRoot[RADIO_STATION_JSON_NAME] = Json::Value(pradioData ? pradioData->fRadioStation : 0.0f);
+        arRoot[RADIO_IGNORES_DISTANCE_CHECKS_JSON_NAME] = Json::Value(pradioData ? pradioData->bIgnoreDistanceCheck : false);
+        arRoot[RADIO_MIN_WEAK_DISTANCE_JSON_NAME] = Json::Value(pradioData ? pradioData->fMinWeakSignalRange : 0.0f);
+        arRoot[RADIO_MAX_WEAK_DISTANCE_JSON_NAME] = Json::Value(pradioData ? pradioData->fMaxWeakSignalRange : 0.0f);
+    }
+
+    // Room data
+    if (pobjRef == pRoomMarker) {
+        TESImageSpace *pris = apRef->QExtra().GetRoomImageSpace();
+        arRoot[ROOM_IMAGE_SPACE_JSON_NAME] = Json::Value(pris ? pris->GetFormID() : 0);
+        BGSLightingTemplate *prlt = apRef->QExtra().GetRoomLightingTemplate();
+        arRoot[ROOM_LIGHTING_TEMPLATE_JSON_NAME] = Json::Value(prlt ? prlt->GetFormID() : 0);
+    }
+
+    // Spline data
+    if (apRef->IsSpline()) {
+        float fthickness = 0.0f;
+        float fslack = 0.0f;
+        bool bEndDetached = false;
+        apRef->QExtra().GetBendableSplineInfo(&fthickness, &fslack, nullptr, &bEndDetached);
+        arRoot[SPLINE_THICKNESS_JSON_NAME] = Json::Value(fthickness);
+        arRoot[SPLINE_SLACK_JSON_NAME] = Json::Value(fslack);
+        arRoot[SPLINE_DETACHED_END_JSON_NAME] = Json::Value(bEndDetached);
+    }
+
+    // Teleport
+    if (eobjType == DOOR_ID) {
+        if (static_cast<TESObjectDOOR *>(pobjRef)->IsRandomDoor()) {
+            TESObjectREFR *pmarker = apRef->QExtra().GetRandomTeleportMarker();
+            arRoot[RANDOM_MARKER_JSON_NAME] = Json::Value(pmarker ? pmarker->GetFormID() : 0);
+        } else {
+            DoorTeleportData *pteleportData = apRef->GetTeleport();
+            arRoot[TELEPORT_DATA_JSON_NAME] = Json::Value(pteleportData != nullptr);
+            NiPointer<TESObjectREFR> splinkedDoor;
+            if (pteleportData)
+                pteleportData->GetLinkedDoorPtr(splinkedDoor);
+            arRoot[LINKED_DOOR_JSON_NAME] = Json::Value(splinkedDoor ? splinkedDoor->GetFormID() : 0);
+            arRoot[NO_ALARM_JSON_NAME] = Json::Value(pteleportData ? pteleportData->GetNoAlarm() : false);
+            BGSMessage *ptm = apRef->QExtra().GetTeleportNameMessage();
+            arRoot[TELEPORT_LOC_NAME_JSON_NAME] = Json::Value(ptm ? ptm->GetFormID() : 0);
+        }
+    }
+
+    // Water current
+    if (apRef->IsCurrentRecipient() || pobjRef == pWaterCurrentZoneMarker) {
+        NiPoint3 klinearVelocity = NiPoint3::ZERO;
+        apRef->QExtra().GetWaterCurrentLinearVelocity(klinearVelocity);
+        NiPoint3 kangularVelocity = NiPoint3::ZERO;
+        apRef->QExtra().GetWaterCurrentAngularVelocity(kangularVelocity);
+        arRoot[WATER_CURRENT_LINEARX_JSON_NAME] = Json::Value(klinearVelocity.x);
+        arRoot[WATER_CURRENT_LINEARY_JSON_NAME] = Json::Value(klinearVelocity.y);
+        arRoot[WATER_CURRENT_LINEARZ_JSON_NAME] = Json::Value(klinearVelocity.z);
+        arRoot[WATER_CURRENT_ANGULARX_JSON_NAME] = Json::Value(kangularVelocity.x);
+        arRoot[WATER_CURRENT_ANGULARY_JSON_NAME] = Json::Value(kangularVelocity.y);
+        arRoot[WATER_CURRENT_ANGULARZ_JSON_NAME] = Json::Value(kangularVelocity.z);
+    }
+
+    // Associated references
+    NiPointer<TESObjectREFR> spattach;
+    apRef->QExtra().GetAttachRef(spattach);
+    arRoot[ATTACH_REFERENCE_JSON_NAME] = Json::Value(spattach ? spattach->GetFormID() : 0);
+
+    TESObjectREFRPtr spparent(apRef->QExtra().GetEnableStateParent());
+    arRoot[ENABLE_STATE_PARENT_JSON_NAME] = Json::Value(spparent ? spparent->GetFormID() : 0);
+    ExtraEnableStateParent *pextraParent = static_cast<ExtraEnableStateParent *>(apRef->GetExtraData(EXTRA_ENABLESTATEPARENT));
+    arRoot[ENABLE_STATE_OPPOSITE_JSON_NAME] = Json::Value(pextraParent ? pextraParent->IsInverse() : false);
+
+    TESObjectREFR *plr = apRef->QExtra().GetLinkedRef(nullptr, true);
+    arRoot[LINKED_REFERENCE_JSON_NAME] = Json::Value(plr ? plr->GetFormID() : 0);
+
+    unsigned int uiindex = 0;
+    apRef->QExtra().ForEachLinkedRef([&](BGSKeyword *apKeyword, TESObjectREFR *apLinkedRef) -> BSContainer::ForEachResult {
+        if (apKeyword && apLinkedRef) {
+            arRoot[KEYWORD_LINKED_REFERENCES_JSON_NAME][uiindex][BGSJSONUtil::TUPLE_FIRST_JSON_NAME] = Json::Value(apKeyword->GetFormID());
+            arRoot[KEYWORD_LINKED_REFERENCES_JSON_NAME][uiindex++][BGSJSONUtil::TUPLE_SECOND_JSON_NAME] =
+                Json::Value(apLinkedRef->GetFormID());
+        }
+        return BSContainer::Continue;
+    });
+    if (arRoot[KEYWORD_LINKED_REFERENCES_JSON_NAME].size() == 0) {
+        arRoot[KEYWORD_LINKED_REFERENCES_JSON_NAME][uiindex][BGSJSONUtil::TUPLE_FIRST_JSON_NAME] = Json::Value(0u);
+        arRoot[KEYWORD_LINKED_REFERENCES_JSON_NAME][uiindex][BGSJSONUtil::TUPLE_SECOND_JSON_NAME] = Json::Value(0u);
+    }
+
+    uiindex = 0;
+    BSSimpleList<REF_ACTIVATE_DATA *> *plist = apRef->QExtra().GetActivateParentList();
+    if (plist && plist->GetItem()) {
+        while (plist && plist->GetItem()) {
+            REF_ACTIVATE_DATA *pdata = plist->GetItem();
+            TESObjectREFRPtr spref(pdata->hActivateRef);
+            arRoot[ACTIVATE_PARENTS_JSON_NAME][uiindex][BGSJSONUtil::TUPLE_FIRST_JSON_NAME] = Json::Value(spref ? spref->GetFormID() : 0);
+            arRoot[ACTIVATE_PARENTS_JSON_NAME][uiindex++][BGSJSONUtil::TUPLE_SECOND_JSON_NAME] = Json::Value(pdata->fActivateDelay);
+            plist = plist->GetNext();
+        }
+    } else {
+        arRoot[ACTIVATE_PARENTS_JSON_NAME][uiindex][BGSJSONUtil::TUPLE_FIRST_JSON_NAME] = Json::Value(0u);
+        arRoot[ACTIVATE_PARENTS_JSON_NAME][uiindex][BGSJSONUtil::TUPLE_SECOND_JSON_NAME] = Json::Value(0.0f);
+    }
+    arRoot[ACTIVATE_PARENT_ONLY_JSON_NAME] = Json::Value(apRef->QExtra().IsActivateParentOnly());
+
+    TESObjectREFR *pmb = apRef->GetMultiBoundRef();
+    arRoot[MULTIBOUND_REF_JSON_NAME] = Json::Value(pmb ? pmb->GetFormID() : 0);
+    if (TESContainer::ContainerCanHoldType(eobjType)) {
+        TESObjectREFRPtr spspawnCont(apRef->GetSpawnContainer());
+        arRoot[SPAWN_CONTAINER_JSON_NAME] = Json::Value(spspawnCont ? spspawnCont->GetFormID() : 0);
+    }
+    if (eobjType == SOUN_ID) {
+        TESObjectREFRPtr spacousticParent(apRef->GetAcousticParent());
+        arRoot[ACOUSTIC_PARENT_JSON_NAME] = Json::Value(spacousticParent ? spacousticParent->GetFormID() : 0);
+    }
+
+    arRoot[COMMENTS_JSON_NAME] = Json::Value(apRef->GetComments());
+    arRoot[MATERIAL_COUNT_JSON_NAME] = Json::Value(apRef->Get3D() ? BGSModelMaterialSwap::CountMaterials(apRef->Get3D()) : 0);
+}
+
+void TESObjectREFR_MetaData(Json::Value &arRoot) {
+    Json::Value wip;
+
+    arRoot[BASE_OBJECT_JSON_NAME] = BGSJSONUtil::AddGroup(
+        BGSJSONUtil::AttachHelpData(BGSJSONUtil::CreateBoundObjectType(wip),
+            "Base Object", "The reference's base object"), GROUP_BASE_DATA_NAME);
+    wip.clear();
+
+    arRoot[LAYER_JSON_NAME] = BGSJSONUtil::AddGroup(
+        BGSJSONUtil::AttachHelpData(BGSJSONUtil::CreateFormType(wip, LAYR_ID),
+            "Layer", "The layer the reference is in"), GROUP_BASE_DATA_NAME);
+    wip.clear();
+
+    arRoot[ENCOUNTER_ZONE_JSON_NAME] = BGSJSONUtil::AddGroup(
+        BGSJSONUtil::AttachHelpData(BGSJSONUtil::CreateFormType(wip, ECZN_ID),
+            "Encounter Zone", "The reference's encounter zone"), GROUP_BASE_DATA_NAME);
+    wip.clear();
+
+    arRoot[COMMENTS_JSON_NAME] = BGSJSONUtil::AddGroup(
+        BGSJSONUtil::AttachHelpData(BGSJSONUtil::CreateStringType(wip),
+            "Comments", "Comments associated with this reference"), GROUP_BASE_DATA_NAME);
+    wip.clear();
+
+    arRoot[MATERIAL_COUNT_JSON_NAME] = BGSJSONUtil::AddGroup(
+        BGSJSONUtil::AttachHelpData(BGSJSONUtil::CreateUnsignedIntType(wip),
+            "Num. Materials", "Number of materials this reference uses"), GROUP_BASE_DATA_NAME);
+    wip.clear();
+
+    arRoot[TURN_OFF_FIRE_JSON_NAME] = BGSJSONUtil::AddGroup(
+        BGSJSONUtil::AttachHelpData(BGSJSONUtil::CreateBoolType(wip),
+            "Turn Off Fire", "Todo because I don't know what this means"), GROUP_FLAGS_NAME);
+    wip.clear();
+
+    arRoot[INITIALLY_DISABLED_JSON_NAME] = BGSJSONUtil::AddGroup(
+        BGSJSONUtil::AttachHelpData(BGSJSONUtil::CreateBoolType(wip),
+            "Initially Disabled", "True if this reference is initially disabled"), GROUP_FLAGS_NAME);
+    wip.clear();
+
+    arRoot[HIDDEN_FROM_LOCAL_MAP_JSON_NAME] = BGSJSONUtil::AddGroup(
+        BGSJSONUtil::AttachHelpData(BGSJSONUtil::CreateBoolType(wip),
+            "Hidden From Local Map", "True if this reference is hidden from the local map"), GROUP_FLAGS_NAME);
+    wip.clear();
+
+    arRoot[INACCESSIBLE_JSON_NAME] = BGSJSONUtil::AddGroup(
+        BGSJSONUtil::AttachHelpData(BGSJSONUtil::CreateBoolType(wip),
+            "Inaccessible", "True if this reference is inaccessible"), GROUP_FLAGS_NAME);
+    wip.clear();
+
+    arRoot[OPEN_BY_DEFAULT_JSON_NAME] = BGSJSONUtil::AddGroup(
+        BGSJSONUtil::AttachHelpData(BGSJSONUtil::CreateBoolType(wip),
+            "Open by Default", "True if this reference is open by default"), GROUP_FLAGS_NAME);
+    wip.clear();
+
+    arRoot[MOTION_BLUR_JSON_NAME] = BGSJSONUtil::AddGroup(
+        BGSJSONUtil::AttachHelpData(BGSJSONUtil::CreateBoolType(wip),
+            "Motion Blur", "True if this reference has motion blur"), GROUP_FLAGS_NAME);
+    wip.clear();
+
+    arRoot[STARTS_DEAD_JSON_NAME] = BGSJSONUtil::AddGroup(
+        BGSJSONUtil::AttachHelpData(BGSJSONUtil::CreateBoolType(wip),
+            "Starts Dead", "True if this reference starts dead"), GROUP_FLAGS_NAME);
+    wip.clear();
+
+    arRoot[STARTS_UNCONSCIOUS_JSON_NAME] = BGSJSONUtil::AddGroup(
+        BGSJSONUtil::AttachHelpData(BGSJSONUtil::CreateBoolType(wip),
+            "Starts Unconscious", "True if this reference starts unconscious"), GROUP_FLAGS_NAME);
+    wip.clear();
+
+    arRoot[RESPAWNS_JSON_NAME] = BGSJSONUtil::AddGroup(
+        BGSJSONUtil::AttachHelpData(BGSJSONUtil::CreateBoolType(wip), "Respawn", "True if this reference respawns"), GROUP_FLAGS_NAME);
+    wip.clear();
+
+    arRoot[REFLECTED_BY_AUTOWATER_JSON_NAME] = BGSJSONUtil::AddGroup(
+        BGSJSONUtil::AttachHelpData(BGSJSONUtil::CreateBoolType(wip),
+            "Reflected by Autowater", "True if this reference is reflected by autowater"), GROUP_FLAGS_NAME);
+    wip.clear();
+
+    arRoot[IGNORED_BY_SANDBOX_JSON_NAME] = BGSJSONUtil::AddGroup(
+        BGSJSONUtil::AttachHelpData(BGSJSONUtil::CreateBoolType(wip),
+            "Ignored by Sandbox", "True if this reference should be ignored by sandbox packages"), GROUP_FLAGS_NAME);
+    wip.clear();
+
+    arRoot[IS_FULL_LOD_JSON_NAME] = BGSJSONUtil::AddGroup(
+        BGSJSONUtil::AttachHelpData(BGSJSONUtil::CreateBoolType(wip),
+            "Is Full LOD", "True if this reference has full LOD"), GROUP_FLAGS_NAME);
+    wip.clear();
+
+    arRoot[DONT_HAVOK_SETTLE_JSON_NAME] = BGSJSONUtil::AddGroup(
+        BGSJSONUtil::AttachHelpData(BGSJSONUtil::CreateBoolType(wip),
+            "Don't Havok Settle", "True if this reference should not be subject to havok settling"), GROUP_FLAGS_NAME);
+    wip.clear();
+
+    arRoot[GROUND_PIECE_JSON_NAME] = BGSJSONUtil::AddGroup(
+        BGSJSONUtil::AttachHelpData(BGSJSONUtil::CreateBoolType(wip),
+            "Is Ground Piece", "True if this reference is a ground piece"), GROUP_FLAGS_NAME);
+    wip.clear();
+
+    arRoot[LOD_RESPECTS_ENABLE_STATE_JSON_NAME] = BGSJSONUtil::AddGroup(
+        BGSJSONUtil::AttachHelpData(BGSJSONUtil::CreateBoolType(wip),
+            "LOD Respects Enable State", "True if this reference's LOD respects the enable state"), GROUP_FLAGS_NAME);
+    wip.clear();
+
+    arRoot[POSX_JSON_NAME] = BGSJSONUtil::AddGroup(
+        BGSJSONUtil::AttachHelpData(BGSJSONUtil::CreateFloatType(wip), "Pos X", "X location of the reference"), GROUP_3D_DATA_NAME);
+    wip.clear();
+
+    arRoot[POSY_JSON_NAME] = BGSJSONUtil::AddGroup(
+        BGSJSONUtil::AttachHelpData(BGSJSONUtil::CreateFloatType(wip), "Pos Y", "Y location of the reference"), GROUP_3D_DATA_NAME);
+    wip.clear();
+
+    arRoot[POSZ_JSON_NAME] = BGSJSONUtil::AddGroup(
+        BGSJSONUtil::AttachHelpData(BGSJSONUtil::CreateFloatType(wip), "Pos Z", "Z location of the reference"), GROUP_3D_DATA_NAME);
+    wip.clear();
+
+    arRoot[ROTX_JSON_NAME] = BGSJSONUtil::AddGroup(
+        BGSJSONUtil::AttachHelpData(BGSJSONUtil::CreateFloatType(wip), "Rot X", "X rotation of the reference"), GROUP_3D_DATA_NAME);
+    wip.clear();
+
+    arRoot[ROTY_JSON_NAME] = BGSJSONUtil::AddGroup(
+        BGSJSONUtil::AttachHelpData(BGSJSONUtil::CreateFloatType(wip), "Rot Y", "Y rotation of the reference"), GROUP_3D_DATA_NAME);
+    wip.clear();
+
+    arRoot[ROTZ_JSON_NAME] = BGSJSONUtil::AddGroup(
+        BGSJSONUtil::AttachHelpData(BGSJSONUtil::CreateFloatType(wip), "Rot Z", "Z rotation of the reference"), GROUP_3D_DATA_NAME);
+    wip.clear();
+
+    arRoot[SCALE_JSON_NAME] = BGSJSONUtil::AddGroup(
+        BGSJSONUtil::AttachHelpData(BGSJSONUtil::CreateFloatType(wip), "Scale", "The reference's scale"), GROUP_3D_DATA_NAME);
+    wip.clear();
+
+    arRoot[TEST_RADIUS_JSON_NAME] = BGSJSONUtil::AddGroup(
+        BGSJSONUtil::AttachHelpData(BGSJSONUtil::CreateFloatType(wip), "Test radius", "The reference's test radius"), GROUP_3D_DATA_NAME);
+    wip.clear();
+
+    arRoot[PRIMITIVE_COLOR_JSON_NAME] = BGSJSONUtil::AddGroup(
+        BGSJSONUtil::AttachHelpData(BGSJSONUtil::CreateColorType(wip), "Color", "Primitive color"), GROUP_PRIMITIVE_NAME);
+    wip.clear();
+
+    arRoot[PRIMITIVE_PLAYER_ACTIVATION_NAME] = BGSJSONUtil::AddGroup(
+        BGSJSONUtil::AttachHelpData(BGSJSONUtil::CreateBoolType(wip), "Player Activate", "Player Activatable"), GROUP_PRIMITIVE_NAME);
+    wip.clear();
+
+    arRoot[PRIMITIVE_COLLISION_LAYER_JSON_NAME] = BGSJSONUtil::AddGroup(
+        BGSJSONUtil::AttachHelpData(BGSJSONUtil::CreateFormType(wip, COLL_ID),
+            "Collision Layer", "Primitive collision layer"), GROUP_PRIMITIVE_NAME);
+    wip.clear();
+
+    arRoot[PRIMITIVE_BOUNDS_X_JSON_NAME] = BGSJSONUtil::AddGroup(
+        BGSJSONUtil::AttachHelpData(BGSJSONUtil::CreateFloatType(wip), "Bound X", "X bound of the primitive"), GROUP_PRIMITIVE_NAME);
+    wip.clear();
+
+    arRoot[PRIMITIVE_BOUNDS_Y_JSON_NAME] = BGSJSONUtil::AddGroup(
+        BGSJSONUtil::AttachHelpData(BGSJSONUtil::CreateFloatType(wip), "Bound Y", "Y bound of the primitive"), GROUP_PRIMITIVE_NAME);
+    wip.clear();
+
+    arRoot[PRIMITIVE_BOUNDS_Z_JSON_NAME] = BGSJSONUtil::AddGroup(
+        BGSJSONUtil::AttachHelpData(BGSJSONUtil::CreateFloatType(wip), "Bound Z", "Z bound of the primitive"), GROUP_PRIMITIVE_NAME);
+    wip.clear();
+
+    arRoot[COUNT_JSON_NAME] = BGSJSONUtil::AddGroup(
+        BGSJSONUtil::AttachHelpData(BGSJSONUtil::CreateUnsignedIntType(wip), "Count", "Reference count data"), GROUP_EXTRA_DATA_NAME);
+    wip.clear();
+
+    arRoot[HEALTH_JSON_NAME] = BGSJSONUtil::AddGroup(
+        BGSJSONUtil::AttachHelpData(BGSJSONUtil::CreateFloatType(wip), "Health", "Reference health"), GROUP_EXTRA_DATA_NAME);
+    wip.clear();
+
+    arRoot[AMMO_COUNT_JSON_NAME] = BGSJSONUtil::AddGroup(
+        BGSJSONUtil::AttachHelpData(BGSJSONUtil::CreateUnsignedIntType(wip),
+            "Ammo Count", "Reference ammo count data"), GROUP_EXTRA_DATA_NAME);
+    wip.clear();
+
+    arRoot[TIME_LEFT_JSON_NAME] = BGSJSONUtil::AddGroup(
+        BGSJSONUtil::AttachHelpData(BGSJSONUtil::CreateFloatType(wip), "Time Left", "Reference time left"), GROUP_EXTRA_DATA_NAME);
+    wip.clear();
+
+    arRoot[ALPHA_CUTOFF_JSON_NAME] = BGSJSONUtil::AddGroup(
+        BGSJSONUtil::AttachHelpData(BGSJSONUtil::CreateFloatType(wip), "Alpha Cutoff", "Reference alpha cutoff"), GROUP_EXTRA_DATA_NAME);
+    wip.clear();
+
+    arRoot[RADIATION_JSON_NAME] = BGSJSONUtil::AddGroup(
+        BGSJSONUtil::AttachHelpData(BGSJSONUtil::CreateFloatType(wip),
+            "Radiation", "Radiation the reference emits"), GROUP_EXTRA_DATA_NAME);
+    wip.clear();
+
+    arRoot[RADIUS_JSON_NAME] = BGSJSONUtil::AddGroup(
+        BGSJSONUtil::AttachHelpData(BGSJSONUtil::CreateFloatType(wip), "Radius", "Reference radius"), GROUP_EXTRA_DATA_NAME);
+    wip.clear();
+
+    arRoot[HEAD_TRACKING_WEIGHT_JSON_NAME] = BGSJSONUtil::AddGroup(
+        BGSJSONUtil::AttachHelpData(BGSJSONUtil::CreateFloatType(wip),
+            "Head-tracking Weight", "Reference head-tracking weight"), GROUP_EXTRA_DATA_NAME);
+    wip.clear();
+
+    arRoot[FAVOR_COST_JSON_NAME] = BGSJSONUtil::AddGroup(
+        BGSJSONUtil::AttachHelpData(BGSJSONUtil::CreateFloatType(wip), "Favor Cost", "Reference favor cost"), GROUP_EXTRA_DATA_NAME);
+    wip.clear();
+
+    arRoot[MATERIAL_SWAP_JSON_NAME] = BGSJSONUtil::AddGroup(
+        BGSJSONUtil::AttachHelpData(BGSJSONUtil::CreateFormType(wip, MSWP_ID),
+            "Material Swap", "Reference material swap"), GROUP_EXTRA_DATA_NAME);
+    wip.clear();
+
+    arRoot[SKY_MARKER_JSON_NAME] = BGSJSONUtil::AddGroup(
+        BGSJSONUtil::AttachHelpData(BGSJSONUtil::CreateBoolType(wip),
+            "Sky Marker", "True if a reference is a sky marker"), GROUP_EXTRA_DATA_NAME);
+    wip.clear();
+
+    arRoot[INTERIOR_LIGHT_JSON_NAME] = BGSJSONUtil::AddDependency(BGSJSONUtil::AddGroup(
+        BGSJSONUtil::AttachHelpData(BGSJSONUtil::CreateFormType(wip, LIGH_ID),
+            "Interior Light", "Interior light emittance source "), GROUP_EMITTANCE_NAME), EXTERIOR_LIGHT_JSON_NAME, true);
+    wip.clear();
+
+    arRoot[EXTERIOR_LIGHT_JSON_NAME] = BGSJSONUtil::AddDependency(BGSJSONUtil::AddGroup(
+        BGSJSONUtil::AttachHelpData(BGSJSONUtil::CreateFormType(wip, REGN_ID),
+            "Exterior Light", "Exterior light emittance source "), GROUP_EMITTANCE_NAME), INTERIOR_LIGHT_JSON_NAME, true);
+    wip.clear();
+
+    arRoot[FOV_JSON_NAME] = BGSJSONUtil::AddGroup(
+        BGSJSONUtil::AttachHelpData(BGSJSONUtil::CreateFloatType(wip), "FOV", "Light FOV"), GROUP_LIGHT_NAME);
+    wip.clear();
+
+    arRoot[FADE_JSON_NAME] = BGSJSONUtil::AddGroup(
+        BGSJSONUtil::AttachHelpData(BGSJSONUtil::CreateFloatType(wip), "Fade", "Light fade"), GROUP_LIGHT_NAME);
+    wip.clear();
+
+    arRoot[NEAR_CLIP_JSON_NAME] = BGSJSONUtil::AddGroup(
+        BGSJSONUtil::AttachHelpData(BGSJSONUtil::CreateFloatType(wip), "Near Clip", "Light near clip"), GROUP_LIGHT_NAME);
+    wip.clear();
+
+    arRoot[END_DISTANCE_CAP_JSON_NAME] = BGSJSONUtil::AddGroup(
+        BGSJSONUtil::AttachHelpData(BGSJSONUtil::CreateFloatType(wip), "End Distance Cap", "Light end distance cap"), GROUP_LIGHT_NAME);
+    wip.clear();
+
+    arRoot[SHADOW_DEPTH_BIAS_JSON_NAME] = BGSJSONUtil::AddGroup(
+        BGSJSONUtil::AttachHelpData(BGSJSONUtil::CreateFloatType(wip), "Shadow Depth Bias", "Light shadow depth bias"), GROUP_LIGHT_NAME);
+    wip.clear();
+
+    arRoot[DOESNT_LIGHT_LANDSCAPE_JSON_NAME] = BGSJSONUtil::AddGroup(
+        BGSJSONUtil::AttachHelpData(BGSJSONUtil::CreateBoolType(wip),
+            "Doesn't light landscape", "True if the light doesn't light landscape"), GROUP_LIGHT_NAME);
+    wip.clear();
+
+    arRoot[NEVER_FADES_JSON_NAME] = BGSJSONUtil::AddGroup(
+        BGSJSONUtil::AttachHelpData(BGSJSONUtil::CreateBoolType(wip), "Never fades", "True if the light never fades"), GROUP_LIGHT_NAME);
+    wip.clear();
+
+    arRoot[DOESNT_LIGHT_WATER_JSON_NAME] = BGSJSONUtil::AddGroup(
+        BGSJSONUtil::AttachHelpData(BGSJSONUtil::CreateBoolType(wip),
+            "Doesn't light water", "True if the light doesn't light water"), GROUP_LIGHT_NAME);
+    wip.clear();
+
+    arRoot[LEVELED_CREATURE_LEVEL_MODIFIER_JSON_NAME] = BGSJSONUtil::AddGroup(
+        BGSJSONUtil::AttachHelpData(BGSJSONUtil::CreateEnumeratedType(wip, pLevCreaModNames, 5),
+            "Level Modifier", ""), GROUP_LEVELED_DATA_NAME);
+    wip.clear();
+
+    arRoot[LEVELED_ITEM_BASE_OBJECT_JSON_NAME] = BGSJSONUtil::AddGroup(
+        BGSJSONUtil::AttachHelpData(BGSJSONUtil::CreateFormType(wip, LVLI_ID), "Base Object", ""), GROUP_LEVELED_DATA_NAME);
+    wip.clear();
+
+    arRoot[PERSISTENCE_LOCATION_JSON_NAME] = BGSJSONUtil::AddGroup(
+        BGSJSONUtil::AttachHelpData(BGSJSONUtil::CreateBoolType(wip), "Persistence Location", ""), GROUP_LOCATION_ITEM_NAME);
+    wip.clear();
+
+    arRoot[LOCKED_JSON_NAME] = BGSJSONUtil::AddGroup(
+        BGSJSONUtil::AttachHelpData(BGSJSONUtil::CreateBoolType(wip), "Locked", "Is this reference locked?"), GROUP_LOCK_NAME);
+    wip.clear();
+
+    const char *plockLevelNameStringsA[9];
+    for (unsigned int i = 0; i < 9; ++i) {
+        char *pbuffer = new char[MAX_PATH];
+        BSsprintf(pbuffer, MAX_PATH, "%u: %s", i, pLockLevelNames[i]->String());
+        plockLevelNameStringsA[i] = pbuffer;
+    }
+    arRoot[LOCK_LEVEL_JSON_NAME] = BGSJSONUtil::AddGroup(
+        BGSJSONUtil::AttachHelpData(BGSJSONUtil::CreateEnumeratedType(wip, plockLevelNameStringsA, 9), "Lock Level", ""), GROUP_LOCK_NAME);
+    wip.clear();
+
+    for (const char *pname : plockLevelNameStringsA)
+        delete pname;
+    arRoot[LOCK_LEVELED_JSON_NAME] = BGSJSONUtil::AddDependency(BGSJSONUtil::AddGroup(
+        BGSJSONUtil::AttachHelpData(BGSJSONUtil::CreateBoolType(wip), "Lock Leveled", ""), GROUP_LOCK_NAME), LOCKED_JSON_NAME, false);
+    wip.clear();
+
+    arRoot[KEY_JSON_NAME] = BGSJSONUtil::AddDependency(BGSJSONUtil::AddGroup(
+        BGSJSONUtil::AttachHelpData(BGSJSONUtil::CreateFormType(wip, KEYM_ID), "Key", ""), GROUP_LOCK_NAME), LOCKED_JSON_NAME, false);
+    wip.clear();
+
+    arRoot[LOCATION_REFERENCE_TYPE_JSON_NAME] = BGSJSONUtil::AddGroup(
+        BGSJSONUtil::AttachHelpData(BGSJSONUtil::CreateFormType(wip, LCRT_ID), "Location Ref Type", ""), GROUP_LOCATION_NAME);
+    wip.clear();
+
+    arRoot[MAP_MARKER_DATA_JSON_NAME] = BGSJSONUtil::AddGroup(
+        BGSJSONUtil::AttachHelpData(BGSJSONUtil::CreateBoolType(wip), "Has Map Marker Data", ""), GROUP_MAP_MARKER_NAME);
+    wip.clear();
+
+    arRoot[MAP_MARKER_NAME_JSON_NAME] = BGSJSONUtil::AddDependency(BGSJSONUtil::AddGroup(
+        BGSJSONUtil::AttachHelpData(BGSJSONUtil::CreateStringType(wip),
+            "Name", ""), GROUP_MAP_MARKER_NAME), MAP_MARKER_DATA_JSON_NAME, false);
+    wip.clear();
+
+    arRoot[MAP_MARKER_TYPE_JSON_NAME] = BGSJSONUtil::AddDependency(BGSJSONUtil::AddGroup(
+        BGSJSONUtil::AttachHelpData(BGSJSONUtil::CreateEnumeratedType(wip, MapMarkerDataUtils::pMarkerTypeNamesA, MARKER_COUNT_EDITOR),
+            "Type", ""), GROUP_MAP_MARKER_NAME), MAP_MARKER_DATA_JSON_NAME, false);
+    wip.clear();
+
+    arRoot[MAP_MARKER_VISIBLE_JSON_NAME] = BGSJSONUtil::AddDependency(BGSJSONUtil::AddGroup(
+        BGSJSONUtil::AttachHelpData(BGSJSONUtil::CreateBoolType(wip),
+            "Visible", ""), GROUP_MAP_MARKER_NAME), MAP_MARKER_DATA_JSON_NAME, false);
+    wip.clear();
+
+    arRoot[MAP_MARKER_CAN_TRAVEL_TO_JSON_NAME] = BGSJSONUtil::AddDependency(BGSJSONUtil::AddGroup(
+        BGSJSONUtil::AttachHelpData(BGSJSONUtil::CreateBoolType(wip),
+            "Is Travel Location", ""), GROUP_MAP_MARKER_NAME), MAP_MARKER_DATA_JSON_NAME, false);
+    wip.clear();
+
+    arRoot[MAP_MARKER_USE_LOC_NAME_JSON_NAME] = BGSJSONUtil::AddDependency(BGSJSONUtil::AddGroup(
+        BGSJSONUtil::AttachHelpData(BGSJSONUtil::CreateBoolType(wip),
+            "Use Location Name", ""), GROUP_MAP_MARKER_NAME), MAP_MARKER_DATA_JSON_NAME, false);
+    wip.clear();
+
+    arRoot[MAP_MARKER_SHOW_ALL_HIDDEN_JSON_NAME] = BGSJSONUtil::AddDependency(BGSJSONUtil::AddGroup(
+        BGSJSONUtil::AttachHelpData(BGSJSONUtil::CreateBoolType(wip),
+            "Hidden", "True if this map marker is hidden even when showing all map markers"), GROUP_MAP_MARKER_NAME), MAP_MARKER_DATA_JSON_NAME, false);
+    wip.clear();
+
+    arRoot[MULTIBOUND_HALFEXTENTS_X_JSON_NAME] = BGSJSONUtil::AddGroup(
+        BGSJSONUtil::AttachHelpData(BGSJSONUtil::CreateFloatType(wip), "Half-extents X", ""), GROUP_MULTIBOUND_NAME);
+    wip.clear();
+
+    arRoot[MULTIBOUND_HALFEXTENTS_Y_JSON_NAME] = BGSJSONUtil::AddGroup(
+        BGSJSONUtil::AttachHelpData(BGSJSONUtil::CreateFloatType(wip), "Half-extents Y", ""), GROUP_MULTIBOUND_NAME);
+    wip.clear();
+
+    arRoot[MULTIBOUND_HALFEXTENTS_Z_JSON_NAME] = BGSJSONUtil::AddGroup(
+        BGSJSONUtil::AttachHelpData(BGSJSONUtil::CreateFloatType(wip), "Half-extents Z", ""), GROUP_MULTIBOUND_NAME);
+    wip.clear();
+
+    arRoot[NAVMESH_IMPORT_TYPE_JSON_NAME] = BGSJSONUtil::AddGroup(
+        BGSJSONUtil::AttachHelpData(BGSJSONUtil::CreateUnsignedIntType(wip),
+            "Import Type", ""), GROUP_NAVMESH_GENERATION_IMPORT_OPTIONS_NAME);
+    wip.clear();
+
+    arRoot[OWNER_NPC_JSON_NAME] = BGSJSONUtil::AddDependency(BGSJSONUtil::AddGroup(
+        BGSJSONUtil::AttachHelpData(BGSJSONUtil::CreateFormType(wip, NPC__ID),
+            "Owner Actor", ""), GROUP_OWNER_NAME), OWNER_FACTION_JSON_NAME, true);
+    wip.clear();
+
+    arRoot[OWNER_FACTION_JSON_NAME] = BGSJSONUtil::AddDependency(BGSJSONUtil::AddGroup(
+        BGSJSONUtil::AttachHelpData(BGSJSONUtil::CreateFormType(wip, FACT_ID),
+            "Owner Faction", ""), GROUP_OWNER_NAME), OWNER_NPC_JSON_NAME, true);
+    wip.clear();
+
+    arRoot[OWNER_REQUIRED_RANK_JSON_NAME] = BGSJSONUtil::AddDependency(BGSJSONUtil::AddGroup(
+        BGSJSONUtil::AttachHelpData(BGSJSONUtil::CreateSignedIntType(wip),
+            "Required Rank", ""), GROUP_OWNER_NAME), OWNER_FACTION_JSON_NAME, false);
+    wip.clear();
+
+    arRoot[PATROL_DATA_JSON_NAME] = BGSJSONUtil::AddGroup(
+        BGSJSONUtil::AttachHelpData(BGSJSONUtil::CreateBoolType(wip), "Has Patrol Data", ""), GROUP_PATROL_NAME);
+    wip.clear();
+
+    arRoot[PATROL_IDLE_TIME_JSON_NAME] = BGSJSONUtil::AddDependency(BGSJSONUtil::AddGroup(
+        BGSJSONUtil::AttachHelpData(BGSJSONUtil::CreateFloatType(wip), "Idle Time", ""), GROUP_PATROL_NAME), PATROL_DATA_JSON_NAME, false);
+    wip.clear();
+
+    arRoot[PROJECTED_DECAL_WIDTH_JSON_NAME] = BGSJSONUtil::AddGroup(
+        BGSJSONUtil::AttachHelpData(BGSJSONUtil::CreateFloatType(wip), "Width", ""), GROUP_PROJECTED_DECAL_NAME);
+    wip.clear();
+
+    arRoot[PROJECTED_DECAL_HEIGHT_JSON_NAME] = BGSJSONUtil::AddGroup(
+        BGSJSONUtil::AttachHelpData(BGSJSONUtil::CreateFloatType(wip), "Height", ""), GROUP_PROJECTED_DECAL_NAME);
+    wip.clear();
+
+    arRoot[RADIO_STATION_JSON_NAME] = BGSJSONUtil::AddGroup(
+        BGSJSONUtil::AttachHelpData(BGSJSONUtil::CreateFloatType(wip), "Radio Station", ""), GROUP_RADIO_NAME);
+    wip.clear();
+
+    arRoot[RADIO_IGNORES_DISTANCE_CHECKS_JSON_NAME] = BGSJSONUtil::AddGroup(
+        BGSJSONUtil::AttachHelpData(BGSJSONUtil::CreateFloatType(wip), "Ignores Distance Check", ""), GROUP_RADIO_NAME);
+    wip.clear();
+
+    arRoot[RADIO_MIN_WEAK_DISTANCE_JSON_NAME] = BGSJSONUtil::AddGroup(
+        BGSJSONUtil::AttachHelpData(BGSJSONUtil::CreateBoolType(wip), "Min Weak Distance", ""), GROUP_RADIO_NAME);
+    wip.clear();
+
+    arRoot[RADIO_MAX_WEAK_DISTANCE_JSON_NAME] = BGSJSONUtil::AddGroup(
+        BGSJSONUtil::AttachHelpData(BGSJSONUtil::CreateFloatType(wip), "Max Weak Distance", ""), GROUP_RADIO_NAME);
+    wip.clear();
+
+    arRoot[ROOM_IMAGE_SPACE_JSON_NAME] = BGSJSONUtil::AddGroup(
+        BGSJSONUtil::AttachHelpData(BGSJSONUtil::CreateFormType(wip, IMGS_ID), "Imagespace", ""), GROUP_ROOM_NAME);
+    wip.clear();
+
+    arRoot[ROOM_LIGHTING_TEMPLATE_JSON_NAME] = BGSJSONUtil::AddGroup(
+        BGSJSONUtil::AttachHelpData(BGSJSONUtil::CreateFormType(wip, LGTM_ID), "Lighting Template", ""), GROUP_ROOM_NAME);
+    wip.clear();
+
+    arRoot[SPLINE_THICKNESS_JSON_NAME] = BGSJSONUtil::AddGroup(
+        BGSJSONUtil::AttachHelpData(BGSJSONUtil::CreateFloatType(wip), "Thickness", ""), GROUP_SPLINE_NAME);
+    wip.clear();
+
+    arRoot[SPLINE_SLACK_JSON_NAME] = BGSJSONUtil::AddGroup(
+        BGSJSONUtil::AttachHelpData(BGSJSONUtil::CreateFloatType(wip), "Slack", ""), GROUP_SPLINE_NAME);
+    wip.clear();
+
+    arRoot[TELEPORT_DATA_JSON_NAME] = BGSJSONUtil::AddGroup(
+        BGSJSONUtil::AttachHelpData(BGSJSONUtil::CreateBoolType(wip), "Has Teleport Data", ""), GROUP_TELEPORT_NAME);
+    wip.clear();
+
+    arRoot[LINKED_DOOR_JSON_NAME] = BGSJSONUtil::AddDependency(BGSJSONUtil::AddGroup(
+        BGSJSONUtil::AttachHelpData(BGSJSONUtil::CreateFormType(wip, REFR_ID),
+            "Linked Door", ""), GROUP_TELEPORT_NAME), TELEPORT_DATA_JSON_NAME, false);
+    wip.clear();
+
+    arRoot[NO_ALARM_JSON_NAME] = BGSJSONUtil::AddDependency(BGSJSONUtil::AddGroup(
+        BGSJSONUtil::AttachHelpData(BGSJSONUtil::CreateBoolType(wip),
+            "No Alarm", ""), GROUP_TELEPORT_NAME), TELEPORT_DATA_JSON_NAME, false);
+    wip.clear();
+
+    arRoot[TELEPORT_LOC_NAME_JSON_NAME] = BGSJSONUtil::AddDependency(BGSJSONUtil::AddGroup(
+        BGSJSONUtil::AttachHelpData(BGSJSONUtil::CreateFormType(wip, MESG_ID),
+            "Teleport Loc Name", ""), GROUP_TELEPORT_NAME), TELEPORT_DATA_JSON_NAME, false);
+    wip.clear();
+
+    arRoot[RANDOM_MARKER_JSON_NAME] = BGSJSONUtil::AddGroup(
+        BGSJSONUtil::AttachHelpData(BGSJSONUtil::CreateFormType(wip, REFR_ID), "Random Teleport Marker", ""), GROUP_TELEPORT_NAME);
+    wip.clear();
+
+    arRoot[WATER_CURRENT_LINEARX_JSON_NAME] = BGSJSONUtil::AddGroup(
+        BGSJSONUtil::AttachHelpData(BGSJSONUtil::CreateFloatType(wip), "Linear Velocity X", ""), GROUP_WATER_CURRENT_DATA_NAME);
+    wip.clear();
+
+    arRoot[WATER_CURRENT_LINEARY_JSON_NAME] = BGSJSONUtil::AddGroup(
+        BGSJSONUtil::AttachHelpData(BGSJSONUtil::CreateFloatType(wip), "Linear Velocity Y", ""), GROUP_WATER_CURRENT_DATA_NAME);
+    wip.clear();
+
+    arRoot[WATER_CURRENT_LINEARZ_JSON_NAME] = BGSJSONUtil::AddGroup(
+        BGSJSONUtil::AttachHelpData(BGSJSONUtil::CreateFloatType(wip), "Linear Velocity Z", ""), GROUP_WATER_CURRENT_DATA_NAME);
+    wip.clear();
+
+    arRoot[WATER_CURRENT_ANGULARX_JSON_NAME] = BGSJSONUtil::AddGroup(
+        BGSJSONUtil::AttachHelpData(BGSJSONUtil::CreateFloatType(wip), "Angular Velocity X", ""), GROUP_WATER_CURRENT_DATA_NAME);
+    wip.clear();
+
+    arRoot[WATER_CURRENT_ANGULARY_JSON_NAME] = BGSJSONUtil::AddGroup(
+        BGSJSONUtil::AttachHelpData(BGSJSONUtil::CreateFloatType(wip), "Angular Velocity Y", ""), GROUP_WATER_CURRENT_DATA_NAME);
+    wip.clear();
+
+    arRoot[WATER_CURRENT_ANGULARZ_JSON_NAME] = BGSJSONUtil::AddGroup(
+        BGSJSONUtil::AttachHelpData(BGSJSONUtil::CreateFloatType(wip), "Angular Velocity Z", ""), GROUP_WATER_CURRENT_DATA_NAME);
+    wip.clear();
+
+    arRoot[ATTACH_REFERENCE_JSON_NAME] = BGSJSONUtil::AddGroup(
+        BGSJSONUtil::AttachHelpData(BGSJSONUtil::CreateFormType(wip, REFR_ID), "Attach Reference", ""), GROUP_ASSOCIATED_REFERENCES_NAME);
+    wip.clear();
+
+    arRoot[ENABLE_STATE_PARENT_JSON_NAME] = BGSJSONUtil::AddGroup(
+        BGSJSONUtil::AttachHelpData(BGSJSONUtil::CreateFormType(wip, REFR_ID),
+            "Enable State Parent", ""), GROUP_ASSOCIATED_REFERENCES_NAME);
+    wip.clear();
+
+    arRoot[ENABLE_STATE_OPPOSITE_JSON_NAME] = BGSJSONUtil::AddDependency(BGSJSONUtil::AddGroup(
+        BGSJSONUtil::AttachHelpData(BGSJSONUtil::CreateBoolType(wip),
+            "Enable State Opposite", ""), GROUP_ASSOCIATED_REFERENCES_NAME), ENABLE_STATE_PARENT_JSON_NAME, false);
+    wip.clear();
+
+    arRoot[LINKED_REFERENCE_JSON_NAME] = BGSJSONUtil::AddGroup(
+        BGSJSONUtil::AttachHelpData(BGSJSONUtil::CreateFormType(wip, REFR_ID), "Linked Reference", ""), GROUP_ASSOCIATED_REFERENCES_NAME);
+    wip.clear();
+
+    Json::Value first, second;
+    BGSJSONUtil::CreateFormType(first, KYWD_ID);
+    BGSJSONUtil::CreateFormType(second, REFR_ID);
+    arRoot[KEYWORD_LINKED_REFERENCES_JSON_NAME] = BGSJSONUtil::AddGroup(
+        BGSJSONUtil::AttachHelpData(BGSJSONUtil::CreateTupleArrayType(wip, first, second),
+            "Keyword Linked References", ""), GROUP_ASSOCIATED_REFERENCES_NAME);
+    wip.clear();
+
+    first.clear();
+    second.clear();
+    BGSJSONUtil::CreateFormType(first, REFR_ID);
+    BGSJSONUtil::CreateFloatType(second);
+    arRoot[ACTIVATE_PARENTS_JSON_NAME] = BGSJSONUtil::AddGroup(
+        BGSJSONUtil::AttachHelpData(BGSJSONUtil::CreateTupleArrayType(wip, first, second),
+            "Activate Parents", ""), GROUP_ASSOCIATED_REFERENCES_NAME);
+    wip.clear();
+
+    arRoot[ACTIVATE_PARENT_ONLY_JSON_NAME] = BGSJSONUtil::AddGroup(
+        BGSJSONUtil::AttachHelpData(BGSJSONUtil::CreateBoolType(wip), "Activate Parent Only", ""), GROUP_ASSOCIATED_REFERENCES_NAME);
+    wip.clear();
+
+    arRoot[MULTIBOUND_REF_JSON_NAME] = BGSJSONUtil::AddGroup(
+        BGSJSONUtil::AttachHelpData(BGSJSONUtil::CreateFormType(wip, REFR_ID), "Multibound Ref", ""), GROUP_ASSOCIATED_REFERENCES_NAME);
+    wip.clear();
+
+    arRoot[SPAWN_CONTAINER_JSON_NAME] = BGSJSONUtil::AddGroup(
+        BGSJSONUtil::AttachHelpData(BGSJSONUtil::CreateFormType(wip, REFR_ID), "Spawn Container", ""), GROUP_ASSOCIATED_REFERENCES_NAME);
+    wip.clear();
+
+    arRoot[ACOUSTIC_PARENT_JSON_NAME] = BGSJSONUtil::AddGroup(
+        BGSJSONUtil::AttachHelpData(BGSJSONUtil::CreateFormType(wip, REFR_ID), "Acoustic Parent", ""), GROUP_ASSOCIATED_REFERENCES_NAME);
+    wip.clear();
+
+    first.clear();
+    second.clear();
+}
+#endif
+
+}  // namespace TESObjectREFRJSON
+
 void TESObjectREFR::SetBaseActorValue(const ActorValueInfo &arInfo, float afValue) {
     CreateActorValueStorage(*this)->SetBaseActorValue(arInfo, afValue);
     CheckActorValueStorage(arInfo);
@@ -2885,7 +4659,7 @@ void TESObjectREFR::ModBaseActorValue(const ActorValueInfo &arInfo, float afDelt
 }
 
 float TESObjectREFR::GetModifier(ACTOR_VALUE_MODIFIER aeModifier, const ActorValueInfo &arInfo) const {
-    ExtraActorValueStorage *pExtraData = static_cast<ExtraActorValueStorage *>(spExtraList->GetExtraData(EXTRA_ACTOR_VALUE_STORAGE));
+    ExtraActorValueStorage *pExtraData = static_cast<ExtraActorValueStorage *>(QExtra().GetExtraData(EXTRA_ACTOR_VALUE_STORAGE));
     if (pExtraData) {
         ActorValueStorage *pActorValueStorage = &pExtraData->kStorage;
         if (pActorValueStorage) {
@@ -2904,10 +4678,10 @@ bool TESObjectREFR::SetBoneCulled(const BSFixedString &arBoneNameC, bool abCull)
     bool bCullBoneHelper = AnimationUtils::CullBoneHelper(*this, arBoneNameC, abCull, kFixedString);
     if (bCullBoneHelper) {
         if (abCull) {
-            spExtraList->AddCulledBone(arBoneNameC, kFixedString);
+            QExtra().AddCulledBone(arBoneNameC, kFixedString);
             AddChange(-2147483648);
         } else {
-            spExtraList->RemoveCulledBone(arBoneNameC);
+            QExtra().RemoveCulledBone(arBoneNameC);
         }
     }
     return bCullBoneHelper;
@@ -3019,6 +4793,9 @@ bool TESObjectREFR::InvalidatesPreCalcDataForCell(TESObjectCELL *apCell) const {
     return false;
 }
 
+BGSDefaultObject ActivationBlockedKeywordObject("ActivationBlockedKeywordObject", 4,
+    "Activation is blocked if the reference has this keyword.");
+
 bool TESObjectREFR::IsAshPile(const TESForm &arForm) {
     const BGSKeywordForm *pkeys;
     if (arForm.IsReference()) {
@@ -3060,7 +4837,7 @@ TESObjectREFR *TESObjectREFR::GetWorldLocationMarkerRef() const {
 
 void TESObjectREFR::DisableInputForPlayer(const char *astrDisableReason, unsigned int auiDisableFlags) {
     BSTSmartPointer<BSInputEnableLayer> penableLayer;
-    spExtraList->GetInputEnableLayer(penableLayer);
+    QExtra().GetInputEnableLayer(penableLayer);
     if (!penableLayer) {
         BSInputEnableManager::QInstance().AllocateNewLayer(penableLayer, [&](BSFixedString &arsStringOut) {
             BSStaticStringT<256> buffer;
@@ -3069,7 +4846,7 @@ void TESObjectREFR::DisableInputForPlayer(const char *astrDisableReason, unsigne
         });
         if (penableLayer) {
             AddChange(0x80000000);
-            spExtraList->SetInputEnableLayer(penableLayer);
+            QExtra().SetInputEnableLayer(penableLayer);
         }
     }
     if (penableLayer)
@@ -3078,9 +4855,9 @@ void TESObjectREFR::DisableInputForPlayer(const char *astrDisableReason, unsigne
 
 void TESObjectREFR::ReenableInputForPlayer() {
     BSTSmartPointer<BSInputEnableLayer> penableLayer;
-    spExtraList->GetInputEnableLayer(penableLayer);
+    QExtra().GetInputEnableLayer(penableLayer);
     if (penableLayer) {
         AddChange(0x80000000);
-        spExtraList->SetInputEnableLayer(BSTSmartPointer<BSInputEnableLayer>());
+        QExtra().SetInputEnableLayer(BSTSmartPointer<BSInputEnableLayer>());
     }
 }

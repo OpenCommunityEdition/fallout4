@@ -1,6 +1,8 @@
 #include <xmmintrin.h>
 #include "bscore/bsassert.h"
+#include "bscore/bsspinlock.h"
 #include "bscore/bstevent.h"
+#include "bscore/bstsmallarray.h"
 #include "bshavok/bhkcharactercontroller.h"
 #include "bshavok/bhkcharacterproxy.h"
 #include "bshavok/bhkcharproxycontroller.h"
@@ -21,6 +23,13 @@
 
 #undef BS_FILE
 #define BS_FILE "bhkCharProxyController.cpp"
+
+namespace {
+
+BSTSmallArray<bhkCharProxyController *, 20> ProxyControllerA;
+BSSpinLock ProxyControllerALock;
+
+}  // namespace
 
 bhkCharProxyControllerCinfo::~bhkCharProxyControllerCinfo() {}
 

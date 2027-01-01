@@ -22,8 +22,6 @@
 "?scePadSetVibration@f4m_141b33ca0@@YAXIPEAURumble_141b33ca0@1@@Z": "scePadSetVibration"
 },
 "3": {
-"?BSGamepadDevice_FLerp@f4m_141b33d60@@YAMMMMMM@Z": "?FLerp@BSGamepadDevice@@KAMMMMMM@Z",
-"?BSPCOrbisGamepadDevice_NormalizeThumbstickValue@f4m_141b33d60@@YAXPEAVBSPCOrbisGamepadDevice@1@HHPEAM1@Z": "?NormalizeThumbstickValue@BSPCOrbisGamepadDevice@@MEBAXHHAEAM0@Z",
 "?BSPCOrbisGamepadDevice_ResetDeviceLight@HandleOwner@f4m_141b33d50@@QEAAHXZ": "?ResetDeviceLight@BSPCOrbisGamepadDevice@@UEAAXXZ",
 "?BSPCOrbisGamepadDevice_SetDeviceLight@BSPCOrbisGamepadDevice@f4m_141b33d10@@QEAAXPEBUColorInput@2@@Z": "?SetDeviceLight@BSPCOrbisGamepadDevice@@UEAAXAEAY02$$CBI@Z",
 "?BSPCOrbisGamepadDevice_Shutdown@f4m_141b33c40@@YAXPEBUObject_141b33c40@1@@Z": "?Shutdown@BSPCOrbisGamepadDevice@@UEAAXXZ",

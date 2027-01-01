@@ -1,5 +1,12 @@
 #include <intrin.h>
+#include <string.h>
+#include "bscore/bstarray.h"
+#include "bscore/memorycontexttracker.h"
+#include "bscore/memorydefs.h"
+#include "bscore/memorymanager.h"
 #include "bsmain/setting.h"
+#include "game/ai/playercharacter.h"
+#include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nitmap.h"
 #include "shared/formcomponents/tesactorbasedata.h"
 #include "shared/formcomponents/tesform.h"
@@ -7,6 +14,13 @@
 #include "shared/tesforms/character/bgsvoicetype.h"
 #include "shared/tesforms/character/tesactorbase.h"
 #include "shared/tesforms/character/tesfaction.h"
+#include "shared/tesforms/character/tesnpc.h"
+#include "shared/tesforms/gameplay/bgsdefaultobject.h"
+#include "shared/tesforms/objects/tesobject.h"
+#include "shared/tesforms/world/tesobjectrefr.h"
+
+#undef BS_FILE
+#define BS_FILE "..\\Shared\\FormComponents\\TESActorBaseData.cpp"
 
 SettingT<GameSettingCollection> TESActorBaseData::iBaseDisposition("iBaseDisposition", 35);
 SettingT<GameSettingCollection> TESActorBaseData::fAlignEvilMaxKarma("fAlignEvilMaxKarma", -250.0f);
@@ -16,6 +30,9 @@ SettingT<GameSettingCollection> TESActorBaseData::fAlignVeryGoodMinKarma("fAlign
 SettingT<GameSettingCollection> uLegendaryRarity("uLegendaryRarity", 200u);
 SettingT<GameSettingCollection> fAlignMinKarma("fAlignMinKarma", -1000.0f);
 SettingT<GameSettingCollection> fAlignMaxKarma("fAlignMaxKarma", 1000.0f);
+
+BGSDefaultObject FallBackLeveledActorBase("FallBackLeveledActorBase_DO", 45,
+    "If a leveled actor fails to calculate a base object in game, use this instead.");
 
 TESActorBaseData::TESActorBaseData() {
     actorData.iActorBaseFlags = 0;
@@ -52,6 +69,11 @@ void TESActorBaseData::InitializeDataComponent() {
     actorData.sTemplateUseFlags = 0;
     actorData.sBleedoutOverride = 0;
     iChangeFlags = 0;
+}
+
+void TESActorBaseData::ClearFactions() {
+    AutoMemContext tempMemContext(MC_GAME_FORMS, true, BS_FILE, 173);
+    FactionsA.Clear();
 }
 
 bool TESActorBaseData::QCopiedTemplate() {
@@ -100,6 +122,30 @@ TESForm *TESActorBaseData::GetTemplateForm(TESActorBaseData::TEMPLATE_USE_FLAG a
 
 void TESActorBaseData::SetBaseTemplateForm(TESForm *apTemplate) {
     pBaseTemplateForm = apTemplate;
+}
+
+void TESActorBaseData::SetTemplateForm(TESForm *apTemplate, TESActorBaseData::TEMPLATE_USE_FLAG aeFlag) {
+    if (aeFlag >= TU_COUNT)
+        return;
+    if (apTemplate) {
+        if (!ppTemplateFormA) {
+            ppTemplateFormA = new TESForm *[13];
+            BSmemset(ppTemplateFormA, 0, 104);
+        }
+        ppTemplateFormA[aeFlag] = apTemplate;
+        return;
+    }
+    if (!ppTemplateFormA)
+        return;
+    ppTemplateFormA[aeFlag] = 0;
+    bool bkeep = false;
+    for (unsigned int i = 0; i < 13 && !bkeep; ++i)
+        bkeep = ppTemplateFormA[i] != 0;
+    if (bkeep)
+        return;
+    TESForm **ppOldForms = ppTemplateFormA;
+    delete[] ppOldForms;
+    ppTemplateFormA = 0;
 }
 
 unsigned short TESActorBaseData::QTemplateUseFlags() {
@@ -210,6 +256,23 @@ bool TESActorBaseData::IsInCombatantFaction() const {
             break;
     }
     return bretval;
+}
+
+unsigned short TESActorBaseData::GetLevel() const {
+    bool pcLevelMult = (static_cast<unsigned int>(actorData.iActorBaseFlags) & 0x80) != 0;
+    unsigned short slevel = GetLevelExact();
+    if (pcLevelMult) {
+        float fmult = slevel * 0.001f;
+        TESNPC *npc = static_cast<TESNPC *>(pPlayer->GetObjectReference());
+        TESActorBaseData *pPlayerNPC = npc;
+        if (pPlayerNPC)
+            slevel = static_cast<unsigned short>(pPlayerNPC->GetLevelExact() * fmult);
+        if (actorData.usCalcLevelMin && slevel < actorData.usCalcLevelMin)
+            return actorData.usCalcLevelMin;
+        if (actorData.usCalcLevelMax && slevel > actorData.usCalcLevelMax)
+            slevel = actorData.usCalcLevelMax;
+    }
+    return slevel;
 }
 
 void TESActorBaseData::AddChangeFlags(int aiChangeFlags) {

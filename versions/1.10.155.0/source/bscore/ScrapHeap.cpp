@@ -1,4 +1,7 @@
+#include <windows.h>
 #include "bscore/bsassert.h"
+#include "bscore/bstintrusiverbtree.h"
+#include "bscore/imemorystore.h"
 #include "bscore/memoryreportingstructs.h"
 #include "bscore/scrapheap.h"
 #include "bscore/scrapheap.local.h"
@@ -80,12 +83,49 @@ bool ScrapHeap::IsHeapOf(const void *apMem) const {
     return apMem >= pBaseAddress && apMem <= pEndAddress;
 }
 
+ScrapHeap::~ScrapHeap() {
+    VirtualFree(pBaseAddress, 0, 32768);
+}
+
 unsigned int ScrapHeap::GetSmallBlockIndex(unsigned __int64 aSize) {
     return (aSize + 7 >> 3) - 1;
 }
 
 void ScrapHeap::SetKeepPages() {
     ++KeepPagesRequest;
+}
+
+void ScrapHeap::InsertFreeBlock(ScrapHeap::FreeBlock *apBlock) {
+    unsigned int bin = static_cast<unsigned int>(apBlock->SizeFlags + 7 >> 3) - 1;
+    if (bin < 6) {
+        FreeBlock **head = &pSmallBlockA[bin];
+        if (*head) {
+            apBlock->pRight = *head;
+            apBlock->pLeft = (*head)->pLeft;
+            (*head)->pLeft->pRight = apBlock;
+            (*head)->pLeft = apBlock;
+        } else {
+            apBlock->pRight = apBlock;
+            apBlock->pLeft = apBlock;
+        }
+        *head = apBlock;
+        ++FreeSmallBlocks;
+    } else {
+        FreeTreeNode *pcurrent = 0;
+        BSTIntrusiveRBTree<FreeTreeNode, unsigned __int64, FreeTreeNodeAccess>::Insert(pFreeList, static_cast<FreeTreeNode *>(apBlock),
+            pcurrent);
+        if (pcurrent == apBlock) {
+            apBlock->pRight = apBlock;
+            apBlock->pLeft = apBlock;
+            apBlock->SizeFlags |= 0x4000000000000000;
+        } else {
+            apBlock->pRight = pcurrent;
+            apBlock->pLeft = pcurrent->pLeft;
+            pcurrent->pLeft->pRight = apBlock;
+            pcurrent->pLeft = apBlock;
+        }
+    }
+    ++TotalFreeBlocks;
 }
 
 void ScrapHeap::ClearKeepPages() {

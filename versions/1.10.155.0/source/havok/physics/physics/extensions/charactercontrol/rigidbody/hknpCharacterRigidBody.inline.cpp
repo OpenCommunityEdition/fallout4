@@ -116,4 +116,5 @@ template hknpCharacterRigidBodyListener * hkRefPtr<hknpCharacterRigidBodyListene
 // Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
 #pragma inline_depth(0)
 void EmitCall1(void *p) { ::new (p) hknpCharacterRigidBody::ContactPointInfo(); }
+void EmitCall2(void *p) { ::new (p) hknpSolverData::SimpleMaterial(); }
 #pragma inline_depth()

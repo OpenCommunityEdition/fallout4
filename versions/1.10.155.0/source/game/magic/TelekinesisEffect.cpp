@@ -1,5 +1,7 @@
 #include "bsmain/setting.h"
+#include "game/magic/magictarget.h"
 #include "game/magic/telekinesiseffect.local.h"
+#include "shared/magic/effectarchetype.h"
 #include "shared/misc/xgamesetting.h"
 
 extern SettingT<GameSettingCollection> fMagicTelekinesisThrowMax;
@@ -44,3 +46,10 @@ void TelekinesisEffect::AdjustMoveVelocity(float afSecondsElapsed) {
 const char *TelekinesisEffect::GetNoRecastString() {
     return sMagicTelekinesisNoRecast.String();
 }
+
+namespace {
+
+ActiveEffectFactory::AutoAERegistrar telekinesisRegistrar(EffectArchetypes::TELEKINESIS, TelekinesisEffect::Instantiate,
+    TelekinesisEffect::CheckCastFunction, 0);
+
+}  // namespace

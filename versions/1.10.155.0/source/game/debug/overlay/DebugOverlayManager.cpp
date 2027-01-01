@@ -1,5 +1,6 @@
 #include "bscore/bsassert.h"
 #include "bscore/bstarray.h"
+#include "bscore/bstarrayalg.h"
 #include "bscore/bstpoint2.h"
 #include "bscore/bsttuple.h"
 #include "bsdiag/idebugvariablecollection.h"
@@ -62,6 +63,18 @@ void DebugOverlayVariableCollection::Init() {
     SetDimensions(dimensions);
 }
 
+void DebugOverlayVariableCollection::Kill() {
+    for (auto it = Viewers.Begin(); it != Viewers.End(); ++it) {
+        BSFixedString ignoreString;
+        BSTTuple<DebugVariableViewer *, BSFixedString> viewer;
+        Viewers.GetAt(it, ignoreString, viewer);
+        delete viewer.First;
+    }
+    Viewers.Clear();
+    ClearArray(Lines, true);
+    CurrentWidgetPosition = BSTPoint2<unsigned int>::ZERO;
+}
+
 // The position is relative to the current line.
 BSGUIWidget *DebugOverlayVariableCollection::AddWidget(const BSFixedString &arWidgetType, const BSTPoint2<unsigned int> &arPosition,
                                                        const BSTPoint2<unsigned int> &arDimensions) {
@@ -91,6 +104,23 @@ void DebugOverlayVariableCollection::RemoveWidget(BSGUIWidget *apWidget) {
         WidgetToLineInfoMap.Remove(apWidget);
     }
     BSGUIOverlay::RemoveWidget(apWidget);
+}
+
+// The lines below move up.
+void DebugOverlayVariableCollection::RemoveLine(unsigned int aiLine) {
+    unsigned int ilineHeight = Lines[aiLine]->Height;
+    Lines.Remove(aiLine, 1);
+
+    // The widgets of the lines below move up.
+    for (unsigned int i = aiLine; i < Lines.QSize(); ++i) {
+        for (unsigned int j = 0; j < Lines[i]->pWidgetsA.QSize(); ++j) {
+            WidgetToLineInfoMap.SetAt(Lines[i]->pWidgetsA[j], i);
+            MoveWidget(Lines[i]->pWidgetsA[j], BSTPoint2<unsigned int>(0, -static_cast<int>(ilineHeight)));
+        }
+    }
+
+    SetDimensions(QInfo().Dimensions - BSTPoint2<unsigned int>(0, ilineHeight));
+    DebugOverlayManager::QInstance().RepositionOverlays();
 }
 
 // SetPosition makes the widget visible again.
@@ -193,6 +223,12 @@ bool DebugOverlayVariableCollection::IsExpanded() const {
     return bExpanded;
 }
 
+void DebugOverlayVariableCollection::StartNewLine() {
+    LineInfo *pinfo = new LineInfo;
+    pinfo->Height = 0;
+    Lines.Add(pinfo);
+}
+
 void DebugOverlayVariableCollection::MoveToNextLine() {
     CurrentWidgetPosition.y += Lines.GetLast()->Height;
     CurrentWidgetPosition.y += WidgetMarginsC.y;
@@ -259,6 +295,47 @@ void DebugOverlayVariableCollection::MoveVariable(const BSFixedString &arName, u
         MoveVariable(ioldLineIndex, aiNewLineIndex);
 }
 
+// The lines between the old place and the new one move up or down by the height of the line.
+void DebugOverlayVariableCollection::MoveVariable(unsigned int aiOldLineIndex, unsigned int aiNewLineIndex) {
+    if (aiOldLineIndex != aiNewLineIndex) {
+        int ilineHeight = Lines[aiOldLineIndex]->Height;
+        LineInfo *pinfo = Lines[aiOldLineIndex];
+        unsigned int ioldLineY = 0;
+        unsigned int inewLineY = 0;
+        for (unsigned int i = 0; i < Lines.QSize(); ++i) {
+            if (i < aiOldLineIndex)
+                ioldLineY += Lines[i]->Height + WidgetMarginsC.y;
+            if (i < aiNewLineIndex)
+                inewLineY += Lines[i]->Height + WidgetMarginsC.y;
+        }
+
+        int ioffset = inewLineY - ioldLineY;
+        if (ioldLineY > inewLineY) {
+            for (int i = aiOldLineIndex - 1; i >= static_cast<int>(aiNewLineIndex); --i) {
+                for (unsigned int j = 0; j < Lines[i]->pWidgetsA.QSize(); ++j) {
+                    WidgetToLineInfoMap.SetAt(Lines[i]->pWidgetsA[j], i + 1);
+                    MoveWidget(Lines[i]->pWidgetsA[j], BSTPoint2<unsigned int>(0, ilineHeight + WidgetMarginsC.y));
+                }
+                Lines[i + 1] = Lines[i];
+            }
+        } else {
+            for (unsigned int i = aiOldLineIndex + 1; i <= aiNewLineIndex; ++i) {
+                for (unsigned int j = 0; j < Lines[i]->pWidgetsA.QSize(); ++j) {
+                    WidgetToLineInfoMap.SetAt(Lines[i]->pWidgetsA[j], i - 1);
+                    MoveWidget(Lines[i]->pWidgetsA[j], BSTPoint2<unsigned int>(0, -static_cast<int>(ilineHeight + WidgetMarginsC.y)));
+                }
+                Lines[i - 1] = Lines[i];
+            }
+        }
+
+        for (unsigned int j = 0; j < pinfo->pWidgetsA.QSize(); ++j) {
+            WidgetToLineInfoMap.SetAt(pinfo->pWidgetsA[j], aiNewLineIndex);
+            MoveWidget(pinfo->pWidgetsA[j], BSTPoint2<unsigned int>(0, ioffset));
+        }
+        Lines[aiNewLineIndex] = pinfo;
+    }
+}
+
 void DebugOverlayVariableCollection::SetEnable(const BSFixedString &arName, bool abEnable) {
     BSTTuple<DebugVariableViewer *, BSFixedString> viewer;
     if (Viewers.GetAt(arName, viewer))
@@ -292,6 +369,55 @@ DebugOverlayManager::DebugOverlayManager() : CurrentOverlayPosition(ScreenMargin
 
 DebugOverlayManager::~DebugOverlayManager() {
     Kill();
+}
+
+void DebugOverlayManager::Kill() {
+    for (unsigned int i = 0; i < spOverlaysA.QSize(); ++i)
+        spOverlaysA[i]->Kill();
+    spOverlaysA.Clear(true);
+}
+
+bool DebugOverlayManager::AddCollection(BSTSmartPointer<IDebugVariableCollection> &aspRetCollection) {
+    bool bret = false;
+    unsigned int uioverlayWidth = ComputeOverlayWidth();
+    BSTSmartPointer<DebugOverlayVariableCollection> spdebugOverlay(new DebugOverlayVariableCollection);
+    if (spdebugOverlay) {
+        BSOverlayManager::QInstance().AddOverlay(BSTSmartPointer<BSGUIOverlay>(spdebugOverlay));
+        spdebugOverlay->SetDimensions(BSTPoint2<unsigned int>(uioverlayWidth, 20));
+        spOverlaysA.Add(spdebugOverlay);
+        spdebugOverlay->Init();
+        PositionOverlay(spdebugOverlay);
+        BSOverlayManager::QInstance().ShowOverlay(BSTSmartPointer<BSGUIOverlay>(spdebugOverlay));
+        aspRetCollection = spdebugOverlay;
+        bret = true;
+    }
+    return bret;
+}
+
+void DebugOverlayManager::RemoveCollection(const BSTSmartPointer<IDebugVariableCollection> &aspCollection) {
+    BSTSmartPointer<DebugOverlayVariableCollection> spdebugOverlay(BSBetaDyncast<DebugOverlayVariableCollection *>(GetPtr(aspCollection)));
+    unsigned int uioverlayIndex = Find(spOverlaysA, spdebugOverlay);
+    if (uioverlayIndex != UINT_MAX) {
+        spdebugOverlay->Kill();
+        spOverlaysA.Remove(uioverlayIndex, 1);
+        if (BSOverlayManager::QInitialized())
+            BSOverlayManager::QInstance().RemoveOverlay(BSTSmartPointer<BSGUIOverlay>(spdebugOverlay));
+        RepositionOverlays();
+    } else {
+        BSWARNING(WARN_MENUS, "Collection was not found in the Debug Overlay Manager's list");
+    }
+}
+
+void DebugOverlayManager::RemoveOverlay(const BSTSmartPointer<DebugOverlayVariableCollection> &aspOverlay) {
+    unsigned int uioverlayIndex = Find(spOverlaysA, aspOverlay);
+    if (uioverlayIndex != UINT_MAX) {
+        aspOverlay->Kill();
+        spOverlaysA.Remove(uioverlayIndex, 1);
+        BSOverlayManager::QInstance().RemoveOverlay(BSTSmartPointer<BSGUIOverlay>(aspOverlay));
+        RepositionOverlays();
+    } else {
+        BSWARNING(WARN_MENUS, "Overlay was not found in the Debug Overlay Manager's list");
+    }
 }
 
 void DebugOverlayManager::RepositionOverlays() {

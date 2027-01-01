@@ -12,11 +12,6 @@ extern TES *tes;
 namespace GameScript { void LogFormError(const TESForm *, const char *, BSScript::IVirtualMachine *, unsigned int, BSScript::ErrorLogger::Severity); }
 #undef BS_FILE
 #define BS_FILE "g:\\_f4\\code\\gamesln\\game\\script\\bindings\\BGSTESObjectCELLBindings.cpp"
-namespace GameScript { namespace { void mem_Cell_EnableFastTravel(BSScript::IVirtualMachine *, unsigned int, TESObjectCELL *, bool); }}
-namespace GameScript { namespace { TESNPC *mem_Cell_GetActorOwner(BSScript::IVirtualMachine *, unsigned int, TESObjectCELL *); }}
-namespace GameScript { namespace { TESFaction *mem_Cell_GetFactionOwner(BSScript::IVirtualMachine *, unsigned int, TESObjectCELL *); }}
-namespace GameScript { namespace { bool mem_Cell_IsLoaded(BSScript::IVirtualMachine *, unsigned int, TESObjectCELL *); }}
-namespace GameScript { namespace { void mem_Cell_Reset(BSScript::IVirtualMachine *, unsigned int, TESObjectCELL *); }}
 namespace GameScript { namespace { void mem_Cell_SetFogColor(BSScript::IVirtualMachine *, unsigned int, TESObjectCELL *, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int); }}
 namespace GameScript { namespace { void mem_Cell_SetFogPlanes(BSScript::IVirtualMachine *, unsigned int, TESObjectCELL *, float, float); }}
 

@@ -20,8 +20,7 @@
 "hkMonitorStream_m_instance": "?hkMonitorStream__m_instance@@3V?$hkThreadLocalData@PEAVhkMonitorStream@@@@A"
 },
 "4": {
-"?getSupportingVertices2@hknpConvexShapeUtil@f4m_141782280@@SAXPEBVhkVector4f@@H0HAEBV3@1PEAV3@2@Z": "?getSupportingVertices2@hknpConvexShapeUtil@@SAXPEBVhkVector4f@@H0HAEBV2@1PEAV2@2@Z",
-"?setupMotionWeldConfigBodyA@?A0x@f4m_141780bc0@@YA?AUhkResult@@PEIBUhknpSolverInfo@@AEBUhknpCdBody@2@AEBUhknpCdBodyBase@2@AEBVhkSimdFloat32@@PEAV?$hkLocalBuffer@VhkcdVertex@f4m_141780bc0@@@2@AEAUMotionWeldConfig@hkcdWeldingUtil@2@@Z": "?setupMotionWeldConfigBodyA@?A0x6aad2d58@@YA?AUhkResult@@PEIBUhknpSolverInfo@@AEBUhknpCdBody@@AEBUhknpCdBodyBase@@AEBVhkSimdFloat32@@PEAV?$hkLocalBuffer@VhkcdVertex@@@@AEAUMotionWeldConfig@hkcdWeldingUtil@@@Z"
+"?getSupportingVertices2@hknpConvexShapeUtil@f4m_141782280@@SAXPEBVhkVector4f@@H0HAEBV3@1PEAV3@2@Z": "?getSupportingVertices2@hknpConvexShapeUtil@@SAXPEBVhkVector4f@@H0HAEBV2@1PEAV2@2@Z"
 },
 "2": {
 "?DAT_142c54428@f4m_141781ab0@@3MB": "__real@3d4ccccd",

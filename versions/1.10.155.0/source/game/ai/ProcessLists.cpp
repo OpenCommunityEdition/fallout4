@@ -1,9 +1,11 @@
 #include <float.h>
 #include <windows.h>
+#include "bsaudio/bsaudioenums.h"
 #include "bscore/bscoretypes.h"
 #include "bscore/bseventflags.h"
 #include "bscore/bsprecisiontimer.h"
 #include "bscore/bssimplelist.h"
+#include "bscore/bsspinlock.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstevent.h"
 #include "bsmain/bspointerhandle.h"
@@ -115,6 +117,9 @@ BSContainer::ForEachResult DetachTempEffectFunctor::operator()(BSTempEffect *apE
     return BSContainer::Continue;
 }
 
+BSSpinLock TempChangeListLock;
+BSSpinLock ProcessArraysLock;
+
 }  // namespace
 
 namespace ActorRelativeToPlayer {
@@ -139,6 +144,8 @@ bool Entry::operator>(float afDist) const {
 bool Entry::operator==(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ahHandle) const {
     return hHandle == ahHandle;
 }
+
+ActorRelativeToPlayer::Entry ActorsA[2][64];
 
 unsigned int QFront() {
     return uiFront;
@@ -174,6 +181,14 @@ void Start() {
 
 }  // namespace ActorRelativeToPlayer
 
+LowListIndex::~LowListIndex() {
+    End();
+}
+
+void LowListIndex::WaitReady() {
+    StartEvent.Wait();
+}
+
 void LowListIndex::SetReady() {
     StartEvent.Signal();
 }
@@ -188,6 +203,15 @@ float LowListIndex::QDelta() {
 
 bool LowListIndex::QSleeping() {
     return bSleeping;
+}
+
+void LowListIndex::Start() {
+    ++Active;
+}
+
+void LowListIndex::End() {
+    --Active;
+    EndEvent.Signal();
 }
 
 bool LowListIndex::CheckTime(bool abCheckTime) {

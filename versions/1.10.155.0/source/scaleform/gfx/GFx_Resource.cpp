@@ -8,6 +8,17 @@ long Resource::GetRefCount() const {
     return RefCount.Value;
 }
 
+}}  // namespace Scaleform::GFx
+
+Scaleform::GFx::ResourceLib::ResourceSlot::ResourceSlot(Scaleform::GFx::ResourceWeakLib *plib, const Scaleform::GFx::ResourceKey &key) {
+    pLib = plib;
+    State = Resolve_InProgress;
+    pResource = 0;
+    Key = key;
+}
+
+namespace Scaleform { namespace GFx {
+
 ResourceFileInfo::ResourceFileInfo() {
     Format = FileTypeConstants::File_Unknown;
     pExporterInfo = 0;

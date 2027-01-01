@@ -1,26 +1,6 @@
 #include "f4_common.h"
 #include <float.h>
 
-// @f4 0x141c2d160
-// NiFloatKey::Equal   nifloatkey.cpp:104
-namespace f4m_141c2d170 {
-struct Obj_141c2d170
-{
-    char pad00[4];
-    float value;    // 4
-    bool NiFloatKey_Equal(const Obj_141c2d170* other) const;
-};
-
-bool NiAnimationKey_Equal(const Obj_141c2d170* a, const Obj_141c2d170* b);
-
-bool Obj_141c2d170::NiFloatKey_Equal(const Obj_141c2d170* other) const
-{
-    if (!NiAnimationKey_Equal(this, other))
-        return false;
-    return value == other->value;
-}
-}   // namespace f4m_141c2d170
-
 // @f4 0x141c2d1c0
 // NiFloatKey::GenInterp   nifloatkey.cpp:41
 namespace f4m_141c2d1d0 {

@@ -10,6 +10,8 @@ NiPosKeyautoloader::NiPosKeyautoloader() {
     NiPosKeyautoloaderresult = NiPosKey::RegisterLoader();
 }
 
+float NiPosKey::ms_fSampleDelta = 1.0f / static_cast<float>(NiPosKey::ms_iSampleSize);
+
 void NiPosKey::RegisterSupportedFunctions(NiAnimationKey::KeyContent eContent, NiAnimationKey::KeyType eType) {
     NiAnimationKey::ms_curves[eType + eContent * 3 * 2] = ComputeMaxCurvature;
     NiAnimationKey::ms_inserts[eType + eContent * 3 * 2] = 0;
@@ -22,6 +24,12 @@ void NiPosKey::RegisterSupportedFunctions(NiAnimationKey::KeyContent eContent, N
 
 void NiPosKey::SetDefault(const NiPoint3 &kDefault) {
     ms_kDefault = kDefault;
+}
+
+bool NiPosKey::Equal(const NiAnimationKey &key0, const NiAnimationKey &key1) {
+    if (!NiAnimationKey::Equal(key0, key1))
+        return false;
+    return static_cast<const NiPosKey &>(key0).m_Pos == static_cast<const NiPosKey &>(key1).m_Pos;
 }
 
 NiAnimationKey *NiPosKey::CreateFromStream(NiStream &, unsigned int) {

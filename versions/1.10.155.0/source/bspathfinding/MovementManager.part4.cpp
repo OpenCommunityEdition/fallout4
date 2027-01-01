@@ -340,32 +340,3 @@ void* NullMovementSelectIdleResult_scalar_deleting_destructor(void* apArg1, int 
     return apArg1;
 }
 }   // namespace f4m_142518f40
-
-// @f4 0x142b3b370
-// `dynamic initializer for 'MovementManager::CurrentMovementStateInterfaceName''   movementmanager.cpp:31
-namespace f4m_142b3b380 {
-class BSFixedString;
-
-extern BSFixedString MovementManager_CurrentMovementStateInterfaceName;
-extern BSFixedString* BSFixedString_ctor(BSFixedString* string, const char* text);
-extern int atexit_f(void (*callback)());
-extern void destroy_CurrentMovementStateInterfaceName();
-
-// src: The initializer's string literal supplies the name.
-void InitializeCurrentMovementStateFixedString()
-{
-    BSFixedString_ctor(&MovementManager_CurrentMovementStateInterfaceName, "CurrentMovementState");
-    atexit_f(destroy_CurrentMovementStateInterfaceName);
-}
-}   // namespace f4m_142b3b380
-
-// @f4 0x142c02a90
-// `dynamic atexit destructor for 'MovementManager::CurrentMovementStateInterfaceName''
-namespace f4m_142c02aa0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char MovementManager_CurrentMovementStateInterfaceName;
-void BSFixedString_dtor(void *object);
-
-void destroy_CurrentMovementStateInterfaceName() { BSFixedString_dtor(&MovementManager_CurrentMovementStateInterfaceName); }
-}   // namespace f4m_142c02aa0

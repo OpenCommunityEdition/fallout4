@@ -766,25 +766,6 @@ int32_t* BGSPackageDataObjectList_GetRefOrContainer(Object* object, int32_t* res
 }
 }   // namespace f4m_1406af360
 
-// @f4 0x1406af420
-// BGSPackageDataObjectList::IsValidTarget   bgspackagedataobjectlist.cpp:544
-namespace f4m_1406af430 {
-struct Table1406af430 {
-    uint64_t value;
-};
-struct Owner1406af430 {
-    uint8_t pad00[0x20];
-    Table1406af430 table;   // 0x20
-};
-int Find_f(Table1406af430* table, void* key, void* hint, void* out);
-
-bool BGSPackageDataObjectList_IsValidTarget(Owner1406af430* owner, void* b, void* c)
-{
-    uint64_t out;
-    return Find_f(&owner->table, c, NULL, &out) != -1;
-}
-}   // namespace f4m_1406af430
-
 // @f4 0x1406af4e0
 // BGSPackageDataObjectList::Clear   bgspackagedataobjectlist.cpp:589
 namespace f4m_1406af4f0 {
@@ -1206,69 +1187,6 @@ bool BSTArray<ObjectListItem, BSTArrayHeapAllocator>::CopyTo<ObjectListItem, BST
 }
 }   // namespace f4m_1406afeb0
 
-// @f4 0x1406b0050
-// Find<ObjectListItem,ObjectListValidTargetFunctor,BSTArrayHeapAllocator,TESObjectREFR>   bstarrayalg.h:197
-namespace f4m_1406b0060 {
-struct HandleRefObject_1406b0060
-{
-    virtual void Unknown00();
-    virtual void DeleteThis();          // 0x08
-    volatile long refCount;
-};
-
-class Reference_1406b0060
-{
-public:
-    virtual void Unknown00();
-    char pad008[0x18];
-    HandleRefObject_1406b0060 handleRef;     // 0x20
-};
-
-struct ReferencePtr_1406b0060
-{
-    Reference_1406b0060* pointer;
-};
-
-struct HandleEntry_1406b0060
-{
-    char data[0x30];
-};
-
-struct HandleArray_1406b0060
-{
-    char* data;             // 0x00
-    char pad08[8];
-    uint32_t size;          // 0x10
-
-    uint32_t Find_f(Reference_1406b0060* target, uint32_t start);
-};
-
-void BSPointerHandleManagerInterface_GetSmartPointer(void* handle, ReferencePtr_1406b0060* reference);
-
-uint32_t HandleArray_1406b0060::Find_f(Reference_1406b0060* target, uint32_t start)
-{
-    uint32_t found = (uint32_t)-1;
-    uint32_t count = size;
-    for (uint32_t i = start; i < count && found == (uint32_t)-1; ++i)
-    {
-        ReferencePtr_1406b0060 ref;
-        ref.pointer = 0;
-        BSPointerHandleManagerInterface_GetSmartPointer(&((HandleEntry_1406b0060*)(data + 0x10))[i], &ref);
-        Reference_1406b0060* r = ref.pointer;
-        bool same = r == target;
-        if (r)
-        {
-            HandleRefObject_1406b0060* h = &r->handleRef;
-            if ((_InterlockedDecrement(&h->refCount) & 0x3ff) == 0)
-                h->DeleteThis();
-        }
-        if (same)
-            found = i;
-    }
-    return found;
-}
-}   // namespace f4m_1406b0060
-
 // @f4 0x1406b0220
 // IsInArray<ObjectListItem,ObjectListValidTargetFunctor,BSTArrayHeapAllocator,TESObjectREFR>   bstarrayalg.h:305
 namespace f4m_1406b0230 {
@@ -1354,59 +1272,6 @@ unsigned int SortedInsert(BSTArray<ObjectListItem, BSTArrayHeapAllocator>& arArr
 }
 }   // namespace f4m_1406b02a0
 
-// @f4 0x1406b0740
-// ObjectListValidTargetFunctor::operator()   bgspackagedataobjectlist.cpp:535
-namespace f4m_1406b0750 {
-struct HandleRefObject_1406b0750
-{
-    virtual void Unknown00();
-    virtual void DeleteThis();          // 0x08
-    volatile long refCount;
-};
-
-class Reference_1406b0750
-{
-public:
-    virtual void Unknown00();
-    char pad008[0x18];
-    HandleRefObject_1406b0750 handleRef;     // 0x20
-};
-
-struct ReferencePtr_1406b0750
-{
-    Reference_1406b0750* pointer;
-};
-
-struct Holder_1406b0750
-{
-    char pad00[0x10];
-    char handle[0x10];                  // 0x10
-};
-
-void BSPointerHandleManagerInterface_GetSmartPointer(void* handle, ReferencePtr_1406b0750* reference);
-
-struct Owner_1406b0750
-{
-    bool ObjectListValidTargetFunctor_op_call(Holder_1406b0750* holder, Reference_1406b0750* target);
-};
-
-bool Owner_1406b0750::ObjectListValidTargetFunctor_op_call(Holder_1406b0750* holder, Reference_1406b0750* target)
-{
-    ReferencePtr_1406b0750 ref;
-    ref.pointer = 0;
-    BSPointerHandleManagerInterface_GetSmartPointer(holder->handle, &ref);
-    Reference_1406b0750* r = ref.pointer;
-    bool same = r == target;
-    if (r)
-    {
-        HandleRefObject_1406b0750* h = &r->handleRef;
-        if ((_InterlockedDecrement(&h->refCount) & 0x3ff) == 0)
-            h->DeleteThis();
-    }
-    return same;
-}
-}   // namespace f4m_1406b0750
-
 // @f4 0x142a569c0
 // `dynamic initializer for 'BGSTypedItem<BGSAIWorldLocationPrimitive,BGSAIWorldLocation>::TypeName''   bgstypeditem.h:57
 namespace f4m_142a569d0 {
@@ -1491,23 +1356,6 @@ int InitCreator_142a56a60() {
 }
 }   // namespace f4m_142a56a60
 
-// @f4 0x142a56b40
-// `dynamic initializer for 'kPackageDataObjectListTypeName''   bgspackagedataobjectlist.cpp:354
-namespace f4m_142a56b50 {
-class BSFixedString;
-
-extern BSFixedString kPackageDataObjectListTypeName_f;
-extern void BSFixedString_ctor_2(BSFixedString* value, const char* text);
-extern void destroy_kPackageDataObjectListTypeName();
-extern int atexit_f(void (*cleanup)());
-
-void init_kPackageDataObjectListTypeName()
-{
-    BSFixedString_ctor_2(&kPackageDataObjectListTypeName_f, "ObjectList");
-    atexit_f(destroy_kPackageDataObjectListTypeName);
-}
-}   // namespace f4m_142a56b50
-
 // @f4 0x142bb8680
 // `dynamic atexit destructor for 'BGSTypedItem<BGSAIWorldLocationPrimitive,BGSAIWorldLocation>::TypeName''
 namespace f4m_142bb8690 {
@@ -1543,14 +1391,3 @@ void destroy_autoRegBGSPackageDataObjectList()
     autoRegBGSPackageDataObjectList_f = &DAT_142ceec90;
 }
 }   // namespace f4m_142bb86b0
-
-// @f4 0x142bb86b0
-// `dynamic atexit destructor for 'kPackageDataObjectListTypeName''
-namespace f4m_142bb86c0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char kPackageDataObjectListTypeName_f;
-void BSFixedString_dtor(void *object);
-
-void destroy_kPackageDataObjectListTypeName() { BSFixedString_dtor(&kPackageDataObjectListTypeName_f); }
-}   // namespace f4m_142bb86c0

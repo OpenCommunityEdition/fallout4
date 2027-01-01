@@ -11,7 +11,6 @@ class __declspec(dllexport) BGSLoadGameBuffer;
 class __declspec(dllexport) SkySound;
 class __declspec(dllexport) TESWeather;
 class __declspec(dllexport) Clouds;
-class __declspec(dllexport) Sky;
 class __declspec(dllexport) BGSSaveGameBuffer;
 class __declspec(dllexport) TESClimate;
 class __declspec(dllexport) BSSkyShaderProperty;
@@ -65,6 +64,7 @@ class __declspec(dllexport) BSImagespaceShaderLensFlare;
 #include "gamebryo/corelibs/nimain/bstrishape.h"
 #include "gamebryo/corelibs/nimain/nibillboardnode.h"
 #include "gamebryo/corelibs/nimain/nicolor.h"
+#include "gamebryo/corelibs/nimain/ninode.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nitexture.h"
 #include "shared/distantterrain/bgsterrainmanager.h"
@@ -80,9 +80,6 @@ class __declspec(dllexport) BSImagespaceShaderLensFlare;
 #include "shared/tesforms/world/tesclimate.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
 #include "shared/tesforms/world/tesweather.h"
-#ifdef BETAVERSION
-#include "gamebryo/corelibs/nimain/ninode.h"
-#endif
 
 template <class Function, Function pFunction>
 struct Emit {
@@ -149,43 +146,43 @@ template void BSTArray<Sky::SkyStaticRefData, BSTArrayHeapAllocator>::Clear(bool
 template void BSTArray<TESRegion *, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 template void BSTArray<NiPointer<NiTexture>, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 template void BSTArray<Sky::SkyStaticRefData, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
+template struct Emit<const NiColor & (Sky::*)() const, &Sky::GetAmbientLightColor>;
 template bool BSTHashMapBase<BSTHashMapTraits<BSMultiBoundNode *, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTDefaultScatterTable<BSMultiBoundNode *, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>>>>::GetAt(BSMultiBoundNode *const &, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> &) const;
 template BSTScatterTableEntry<BSMultiBoundNode *, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, ::BSTScatterTableDefaultKVStorage> const * BSTScatterTableKernel<BSTScatterTableTraits<BSMultiBoundNode *, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSMultiBoundNode *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSMultiBoundNode *, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAt(BSTScatterTableEntry<BSMultiBoundNode *, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, BSMultiBoundNode *const &) const;
 template bool BSTScatterTableBase<BSTScatterTableTraits<BSMultiBoundNode *, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSMultiBoundNode *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSMultiBoundNode *, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAtImpl(BSMultiBoundNode *const &, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> &) const;
+template struct Emit<Clouds * (Sky::*)() const, &Sky::GetClouds>;
+template struct Emit<bool (Sky::*)() const, &Sky::GetHideSky>;
 template ReferenceEffect *const & BSSimpleList<ReferenceEffect *>::GetItem() const;
 template SkySound *const & BSSimpleList<SkySound *>::GetItem() const;
+template struct Emit<NiNode * (Sky::*)() const, &Sky::GetMoonsRoot>;
 template BSSimpleList<SkySound *> * BSSimpleList<SkySound *>::GetNext() const;
 template struct Emit<bool (BGSSaveLoadGame::*)() const, &BGSSaveLoadGame::GetPlayerLocationInvalid>;
 template struct Emit<const NiPointer<BSTriShape> & (Sun::*)() const, &Sun::GetSunBaseGeo>;
 template struct Emit<const NiPointer<NiBillboardNode> & (Sun::*)() const, &Sun::GetSunBaseNode>;
 template struct Emit<const NiPointer<BSTriShape> & (Sun::*)() const, &Sun::GetSunGlareGeo>;
 template struct Emit<const NiPointer<NiBillboardNode> & (Sun::*)() const, &Sun::GetSunGlareNode>;
+template struct Emit<const NiColor & (Sky::*)() const, &Sky::GetSunLightColor>;
+template struct Emit<bool (Sky::*)() const, &Sky::GetUseCachedSkyStaticData>;
 template BSTScatterTableEntry<BSMultiBoundNode *, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, ::BSTScatterTableDefaultKVStorage> const * BSTScatterTableKernel<BSTScatterTableTraits<BSMultiBoundNode *, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSMultiBoundNode *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSMultiBoundNode *, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, ::BSTScatterTableDefaultKVStorage>>, 8>>::HashToEntry(BSTScatterTableEntry<BSMultiBoundNode *, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, ::BSTScatterTableDefaultKVStorage> const *, unsigned int) const;
 template struct Emit<bool (Sky::SkyStaticRefData::*)() const, &Sky::SkyStaticRefData::IsValidForCurrentWeather>;
 template struct Emit<bool (Sky::SkyStaticRefData::*)() const, &Sky::SkyStaticRefData::IsValidForLastWeather>;
 template void BSTArray<Sky::SkyStaticRefData, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
+template struct Emit<bool (Sky::*)() const, &Sky::QIsSkyBlending>;
 template struct Emit<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > (Sky::SkyStaticRefData::*)() const, &Sky::SkyStaticRefData::QRefrHandle>;
 template void NiPointer<ReferenceEffect>::Release(ReferenceEffect *);
 template void BSSimpleList<ReferenceEffect *>::RemoveAll(void (*)(BSSimpleList<ReferenceEffect *> *, void *), void *);
 template void BSTArray<Sky::SkyStaticRefData, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
+template struct Emit<void (Sky::*)(), &Sky::RestoreSavedWeatherState>;
+template struct Emit<void (Sky::*)(), &Sky::SaveWeatherState>;
+template struct Emit<void (Sky::*)(bool), &Sky::SetUseCachedSkyStaticData>;
 template struct Emit<void (Sky::SkyStaticRefData::*)(bool), &Sky::SkyStaticRefData::SetValidForCurrentWeather>;
 template struct Emit<void (Sky::SkyStaticRefData::*)(bool), &Sky::SkyStaticRefData::SetValidForLastWeather>;
+template struct Emit<void (Sky::*)(bool), &Sky::UpdateMoonPhase>;
 template BSTArrayConstIterator<TESObjectSTAT *> BSTArray<TESObjectSTAT *, BSTArrayHeapAllocator>::begin() const;
 template BSTArrayConstIterator<TESObjectSTAT *> BSTArray<TESObjectSTAT *, BSTArrayHeapAllocator>::end() const;
 
 #ifdef BETAVERSION
-template struct Emit<const NiColor & (Sky::*)() const, &Sky::GetAmbientLightColor>;
-template struct Emit<Clouds * (Sky::*)() const, &Sky::GetClouds>;
-template struct Emit<bool (Sky::*)() const, &Sky::GetHideSky>;
-template struct Emit<NiNode * (Sky::*)() const, &Sky::GetMoonsRoot>;
 template BSSimpleList<ReferenceEffect *> * BSSimpleList<ReferenceEffect *>::GetNext() const;
-template struct Emit<const NiColor & (Sky::*)() const, &Sky::GetSunLightColor>;
-template struct Emit<bool (Sky::*)() const, &Sky::GetUseCachedSkyStaticData>;
-template struct Emit<bool (Sky::*)() const, &Sky::QIsSkyBlending>;
-template struct Emit<void (Sky::*)(), &Sky::RestoreSavedWeatherState>;
-template struct Emit<void (Sky::*)(), &Sky::SaveWeatherState>;
-template struct Emit<void (Sky::*)(bool), &Sky::SetUseCachedSkyStaticData>;
-template struct Emit<void (Sky::*)(bool), &Sky::UpdateMoonPhase>;
 #endif
 
 // Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.

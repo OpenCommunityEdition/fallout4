@@ -10,20 +10,6 @@
 "?DAT_145b5b6d8@f4m_140a27820@@3_KA": "?appTimer@@3VBSTimer@@A+0x18",
 "?lambda_932a4241_op_call@f4m_140a27820@@YAXPEAUHitIndicatorLambda_140a27820@1@PEAUHitIndicatorData_140a27820@1@PEAUActorPtr_140a27820@1@@Z": "<lambda_932a4241b36cac71527c14c78c8bfd9e>::operator()"
 },
-"4": {
-"??0?$BSTValueEventSource@VDirectionalHitIndicatorResultEvent@f4m_140a26db0@@@f4m_140a26db0@@QEAA@XZ": "??0?$BSTValueEventSource@VDirectionalHitIndicatorResultEvent@@@@QEAA@XZ",
-"??0?$EventSource@UHUDModeEvent@f4m_140a26db0@@@BSTGlobalEvent@f4m_140a26db0@@QEAA@PEAVKillSDMEventSource@12@@Z": "??0?$EventSource@UHUDModeEvent@@@BSTGlobalEvent@@QEAA@PEAVKillSDMEventSource@1@@Z",
-"??0HUDDirectionalHitIndicatorDataModel@f4m_140a26db0@@QEAA@XZ": "??0HUDDirectionalHitIndicatorDataModel@@QEAA@XZ",
-"??0HUDModes@f4m_140a26db0@@QEAA@AEBUHUDModeInitParams@1@@Z": "??0HUDModes@@QEAA@AEBUHUDModeInitParams@@@Z",
-"??_7HUDDirectionalHitIndicatorDataModel@f4m_140a26db0@@6B?$BSTEventSink@UHUDModeEvent@f4m_140a26db0@@@@@": "??_7HUDDirectionalHitIndicatorDataModel@@6B?$BSTEventSink@UHUDModeEvent@@@@@",
-"??_7HUDDirectionalHitIndicatorDataModel@f4m_140a26db0@@6B?$BSTEventSink@VTESHitEvent@f4m_140a26db0@@@@@": "??_7HUDDirectionalHitIndicatorDataModel@@6B?$BSTEventSink@VTESHitEvent@@@@@",
-"?BSTEventSource_RegisterSink@f4m_140a26db0@@YAXPEAV?$BSTEventSource@UHUDModeEvent@f4m_140a26db0@@@@PEAV?$BSTEventSink@UHUDModeEvent@f4m_140a26db0@@@@@Z": "?RegisterSink@?$BSTEventSource@UHUDModeEvent@@@@QEAAXPEAV?$BSTEventSink@UHUDModeEvent@@@@@Z",
-"?DAT_1458cec18@f4m_140a26db0@@3PEAUGlobalEventKillOwner@1@EA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VBSTGlobalEvent@@U?$BSTSingletonSDMOpStaticBuffer@VBSTGlobalEvent@@@@@@@@CAAEAPEAVBSTGlobalEvent@@XZ@4PEAV3@EA",
-"?DAT_145a60e70@f4m_140a26db0@@3PEAV?$EventSource@UHUDModeEvent@f4m_140a26db0@@@BSTGlobalEvent@1@EA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@V?$EventSource@UHUDModeEvent@@@BSTGlobalEvent@@U?$BSTSingletonSDMOpStaticBuffer@V?$EventSource@UHUDModeEvent@@@BSTGlobalEvent@@@@@@@@CAAEAPEAV?$EventSource@UHUDModeEvent@@@BSTGlobalEvent@@XZ@4PEAV34@EA",
-"?DAT_145a60e90@f4m_140a26db0@@3PADA": "?cBuffer@?1??QBuffer@?$BSTSingletonSDMOpStaticBuffer@V?$EventSource@UHUDModeEvent@@@BSTGlobalEvent@@@@SAPEAXXZ@4PADA",
-"?TESObjectREFR_Events_RegisterForHit@f4m_140a26db0@@YAXPEAV?$BSTEventSink@VTESHitEvent@f4m_140a26db0@@@@@Z": "?RegisterForHit@TESObjectREFR_Events@@YAXPEAV?$BSTEventSink@VTESHitEvent@@@@@Z",
-"?nsHUDModes_QDirectionalHitIndicatorsModesA@f4m_140a26db0@@YAAEBUHUDModeInitParams@1@XZ": "?QDirectionalHitIndicatorsModesA@nsHUDModes@@YAAEBUHUDModeInitParams@@XZ"
-},
 "5": {
 "??$CompareArrays@UHUDDirectionalHitIndicatorData@f4m_140a26f60@@U?$ArrayEqualFunctor@UHUDDirectionalHitIndicatorData@f4m_140a26f60@@U12@@2@VBSTArrayHeapAllocator@@V4@@f4m_140a26f60@@YA_NAEBV?$BSTArray@UHUDDirectionalHitIndicatorData@f4m_140a26f60@@VBSTArrayHeapAllocator@@@0@0AEBU?$ArrayEqualFunctor@UHUDDirectionalHitIndicatorData@f4m_140a26f60@@U12@@0@@Z": "??$CompareArrays@UHUDDirectionalHitIndicatorData@@U?$ArrayEqualFunctor@UHUDDirectionalHitIndicatorData@@U1@@@VBSTArrayHeapAllocator@@V3@@@YA_NAEBV?$BSTArray@UHUDDirectionalHitIndicatorData@@VBSTArrayHeapAllocator@@@@0AEBU?$ArrayEqualFunctor@UHUDDirectionalHitIndicatorData@@U1@@@@Z",
 "??$CopyTo@UHUDDirectionalHitIndicatorData@f4m_140a26f60@@VBSTArrayHeapAllocator@@@?$BSTArray@UHUDDirectionalHitIndicatorData@f4m_140a26f60@@VBSTArrayHeapAllocator@@@f4m_140a26f60@@QEBA_NAEAV01@@Z": "??$CopyTo@UHUDDirectionalHitIndicatorData@@VBSTArrayHeapAllocator@@@?$BSTArray@UHUDDirectionalHitIndicatorData@@VBSTArrayHeapAllocator@@@@QEBA_NAEAV0@@Z",

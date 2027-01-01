@@ -206,19 +206,6 @@ void* GetComponentsFLOR_f(Object_140313ab0* apArg1, int apArg2)
 }
 }   // namespace f4m_140313ab0
 
-// @f4 0x1429c34f0
-// `anonymous namespace'::`dynamic initializer for 'FLORregister''   tesflora.cpp:53
-namespace f4m_1429c3500 {
-extern unsigned char DAT_1458e3364[];
-void RegisterComponentAccessFunction_ctor(void*, unsigned char, void (*)());
-void GetComponentsFLOR_f();
-
-void init_FLORregister()
-{
-    RegisterComponentAccessFunction_ctor(DAT_1458e3364, 0x29, GetComponentsFLOR_f);
-}
-}   // namespace f4m_1429c3500
-
 // @f4 0x1429c35b0
 // `anonymous namespace'::`dynamic initializer for 'sFloraFactory''   tesflora.cpp:34
 namespace f4m_1429c35c0 {

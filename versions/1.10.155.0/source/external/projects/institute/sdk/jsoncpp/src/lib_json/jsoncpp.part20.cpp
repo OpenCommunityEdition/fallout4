@@ -40,26 +40,6 @@ std::string valueToString(bool value) { return value ? "true" : "false"; }
 }
 }   // namespace f4m_1414a2740
 
-// @f4 0x1414a2790
-// Json::Exception::what   jsoncpp.cpp:2556
-namespace f4m_1414a27a0 {
-struct StandInStruct {
-    uint8_t pad0[0x18];
-    void* field18;
-    uint8_t pad20[0x10];
-    uint64_t field30;
-};
-
-void* Json_Exception_what(StandInStruct* obj)
-{
-    void* result = reinterpret_cast<void*>(&obj->field18);
-    if (obj->field30 >= 0x10) {
-        result = *reinterpret_cast<void**>(result);
-    }
-    return result;
-}
-}   // namespace f4m_1414a27a0
-
 // @f4 0x1414a27a0
 // Json::BuiltStyledStreamWriter::write   jsoncpp.cpp:4784
 namespace f4m_1414a27b0 {

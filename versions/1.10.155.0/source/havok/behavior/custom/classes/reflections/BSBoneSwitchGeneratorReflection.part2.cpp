@@ -54,28 +54,6 @@ void* getVtableBSBoneSwitchGenerator_f()
 }
 }   // namespace f4m_141df0ad0
 
-// @f4 0x142b063b0
-// `dynamic initializer for 'BSBoneSwitchGeneratorClass''   bsboneswitchgeneratorreflection.cpp:80
-namespace f4m_142b063c0 {
-// The dynamic initializer of a static object, written out as the function the compiler generates, because the
-// checker binds only placeholders.
-
-extern unsigned char BSBoneSwitchGeneratorClass_Members[];
-extern unsigned char hkbGeneratorClass[];
-extern unsigned char BSBoneSwitchGeneratorClass_f[];
-
-void hkClass_ctor(void* registry, const char* name, void* typeInfo, int typeSize,
-                   void* primary, int primaryFlags, void* secondary, int secondaryFlags,
-                   void* tertiary, int tertiaryFlags, void* auxiliary, void* context,
-                   int auxiliaryFlags, int contextFlags);
-
-void init_BSBoneSwitchGeneratorClass()
-{
-    hkClass_ctor(BSBoneSwitchGeneratorClass_f, "BSBoneSwitchGenerator", hkbGeneratorClass, 0xb0,
-                  0, 0, 0, 0, BSBoneSwitchGeneratorClass_Members, 2, 0, 0, 0, 1);
-}
-}   // namespace f4m_142b063c0
-
 // @f4 0x142b06420
 // `dynamic initializer for 'BSBoneSwitchGeneratorTypeInfo''   bsboneswitchgeneratorreflection.cpp:122
 namespace f4m_142b06430 {

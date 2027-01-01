@@ -14,6 +14,18 @@
 #define BS_FILE "BSScriptLinkerProcessor.cpp"
 extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
+namespace BSScript { namespace {
+
+BSFixedString sNoneTypeC("NONE");
+BSFixedString sStringTypeC("STRING");
+BSFixedString sIntTypeC("INT");
+BSFixedString sFloatTypeC("FLOAT");
+BSFixedString sBoolTypeC("BOOL");
+BSFixedString sVarTypeC("VAR");
+BSFixedString sPropertyAutoArg1C("arg1");
+
+}}  // namespace BSScript
+
 namespace BSScript {
 
 LinkerProcessor::LinkerProcessor(ErrorLogger &arErrorHandler, BSTHashMap<BSFixedString, BSTSmartPointer<ObjectTypeInfo,

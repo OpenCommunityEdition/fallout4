@@ -1788,73 +1788,6 @@ void Actor::CalculateCurrentVendorFaction() {
 }
 }   // namespace f4m_140d7ef90
 
-// @f4 0x140d86920
-// Actor::GetSneakHeight   actor.cpp:5296
-namespace f4m_140d86930 {
-struct ResponseKey
-{
-    uint8_t a;
-    uint8_t b;
-    uint8_t c;
-};
-
-struct Process
-{
-    Process* QChild() const { return *(Process* const*)((const char*)this + 0x58); }
-};
-
-extern "C" float Actor_GetHeight(void*);
-float Actor_CalculateCachedEyeLevel(__int64);
-float AIProcess_GetStanceHeight(__int64, __int64);
-
-float Actor_GetSneakHeight(__int64 self, bool abEyeLevel)
-{
-    if (abEyeLevel)
-    {
-        ResponseKey key;
-        key.a = 1;
-        key.b = 0;
-        key.c = 0;
-        float eye;
-        Process* proc = *(Process**)((uint8_t*)self + 0x300);
-        Process* child = proc ? proc->QChild() : NULL;
-        if (child != 0)
-        {
-            uint32_t flags = *(uint32_t*)((uint8_t*)child + 0x2c);
-            uint32_t shifted = flags >> 9;
-            uint8_t inv = (uint8_t)(~(uint8_t)shifted);
-            if ((uint8_t)(inv & 1) == 0)
-            {
-                eye = *(float*)((uint8_t*)child + 0x14);
-                goto haveEye;
-            }
-        }
-        eye = Actor_CalculateCachedEyeLevel(self);
-    haveEye:
-        float height = Actor_GetHeight((void*)self);
-        __int64 combat = *(__int64*)((uint8_t*)self + 0x300);
-        float diff = height - eye;
-        float value = 0.0f;
-        if (combat != 0)
-            value = AIProcess_GetStanceHeight(combat, (__int64)&key);
-        if (value == 0.0f)
-            value = Actor_GetHeight((void*)self);
-        return value - diff;
-    }
-    ResponseKey key2;
-    key2.a = 1;
-    key2.b = 0;
-    key2.c = 0;
-    float value = 0.0f;
-    __int64 sneak = *(__int64*)((uint8_t*)self + 0x300);
-    if (sneak != 0)
-        value = AIProcess_GetStanceHeight(sneak, (__int64)&key2);
-    if (value == 0.0f)
-        value = Actor_GetHeight((void*)self);
-    return value;
-}
-}   // namespace f4m_140d86930
-
 // @f4 0x140d86a00
 // Actor::GetCurrentHeight   actor.cpp:5303
 namespace f4m_140d86a10 {
@@ -2309,74 +2242,6 @@ void Actor::Actor_GetStanceHeights(Unknown140d86c70Heights& arHeightArray) const
 }
 }   // namespace f4m_140d86c70
 
-// @f4 0x140d86d90
-// Actor::GetStanceEyeLevel   actor.cpp:5340
-namespace f4m_140d86da0 {
-struct Process {
-    Process* QInner() const { return *(Process* const*)((const char*)this + 0x58); }
-};
-
-float Actor_GetHeight(__int64);
-float Actor_CalculateCachedEyeLevel(__int64, __int64, __int64);
-float AIProcess_GetStanceHeight(__int64, __int64);
-
-float Actor_GetStanceEyeLevel(__int64 a0, __int64 a1)
-{
-    __int64 v1005;
-    __int64 v1006;
-    __int64 v1007;
-    unsigned int v1008;
-    unsigned int v1009;
-    unsigned char v1010;
-    float v1011;
-    float v1019;
-    __int64 v1025;
-    float v1033;
-    __int64 v1039;
-    float v1040;
-    float v1041;
-    __int64 v1042;
-    float v1050;
-    float v1056;
-    __int64 v1057;
-    float v1072;
-    unsigned char t3;
-    v1005 = (__int64)(*(__int64*)((char*)((__int64)(a0)) + 768));
-    v1006 = (__int64)((__int64)(a1));
-    v1007 = (__int64)((__int64)(a0));
-    v1005 = (__int64)(v1005 != (__int64)0 ? ((Process*)v1005)->QInner() : NULL);
-    if (v1005 != (__int64)0) {
-        v1008 = (unsigned int)(*(int*)((char*)(v1005) + 44));
-        v1009 = (unsigned int)(v1008 >> (unsigned char)9);
-        v1010 = (unsigned char)(~(unsigned char)(v1009));
-        t3 = (unsigned char)(v1010 & (unsigned char)1);
-        if (t3 == (unsigned char)0) {
-            v1011 = (float)(*(float*)((char*)(v1005) + 20));
-            goto L140d86dec;
-        }
-    }
-    v1019 = (float)Actor_CalculateCachedEyeLevel((__int64)((__int64)(a0)), (__int64)((__int64)(a1)), (__int64)(v1005));
-    v1011 = (float)(v1019);
-    L140d86dec:;
-    v1025 = (__int64)(v1007);
-    v1033 = (float)Actor_GetHeight((__int64)(v1025));
-    v1039 = (__int64)(*(__int64*)((char*)(v1007) + 768));
-    v1040 = (float)(v1033);
-    v1041 = (float)(v1040 - v1011);
-    if (v1039 != (__int64)0) {
-        v1042 = (__int64)(v1006);
-        v1050 = (float)AIProcess_GetStanceHeight((__int64)(v1039), (__int64)(v1042));
-        v1056 = (float)((float)0);
-        if (v1050 != v1056) goto L140d86e1f;
-    }
-    v1057 = (__int64)(v1007);
-    v1050 = (float)Actor_GetHeight((__int64)(v1057));
-    L140d86e1f:;
-    v1072 = (float)(v1050 - v1041);
-    return (float)(v1072);
-}
-}   // namespace f4m_140d86da0
-
 // @f4 0x140d872e0
 // Actor::GetNormalizedSpeedFromMoveMode   actor.cpp:14416
 namespace f4m_140d872f0 {
@@ -2659,46 +2524,6 @@ bool Actor::ShouldTalkTo(TESObjectREFR* target)
     return shouldTalk;
 }
 }   // namespace f4m_140d888c0
-
-// @f4 0x140d97bf0
-// Actor::GetFlyRunSpeed   actor.cpp:5635
-namespace f4m_140d97c00 {
-extern "C" bool Actor_IsOnMount(void* self);
-extern "C" float Actor_CalcEquippedWeight(void* self);
-extern "C" float GamePlayFormulas_GetActorFlyRunSpeed(void* self, float a, uint32_t b, uint8_t c);
-extern "C" float TESObjectREFR_GetScale(void* self);
-
-struct Cls_140d97c00 {
-    uint8_t unk00[0x58];
-    uint8_t unk58[0x354];
-    float unk_3ac;
-    uint8_t unk_3b0[0x128];
-};
-
-extern "C" float Actor_GetFlyRunSpeed(Cls_140d97c00* self)
-{
-    float xmm6;
-    if (Actor_IsOnMount(self)) {
-        xmm6 = 0.0f;
-    } else {
-        xmm6 = self->unk_3ac;
-        if (xmm6 < 0.0f) {
-            xmm6 = Actor_CalcEquippedWeight(self);
-        }
-    }
-    void* rdi;
-    if (self != nullptr) {
-        rdi = reinterpret_cast<uint8_t*>(self) + 0x58;
-    } else {
-        rdi = nullptr;
-    }
-    void** vtbl = *reinterpret_cast<void***>(reinterpret_cast<uint8_t*>(self) + 0x128);
-    uint8_t al = reinterpret_cast<uint8_t(*)(void*)>(vtbl[0x1f])(reinterpret_cast<uint8_t*>(self) + 0x128);
-    float r = GamePlayFormulas_GetActorFlyRunSpeed(rdi, xmm6, 0, al);
-    float s = TESObjectREFR_GetScale(self);
-    return s * r;
-}
-}   // namespace f4m_140d97c00
 
 // @f4 0x140d97ef0
 // Actor::ModifyMoveModeForFollow   actor.cpp:5555

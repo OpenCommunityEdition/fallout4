@@ -47,6 +47,66 @@ bool NiSkinPartition::BoneSet::Contains(const NiSkinPartition::BoneSet &kThat) c
     return true;
 }
 
+unsigned int NiSkinPartition::BoneSet::MergedSize(const NiSkinPartition::BoneSet &kThat) const {
+    unsigned int uiMergeSize = 65535;
+    unsigned int thatIndex = 0;
+    unsigned int uiValue = 0;
+    unsigned int mergedSize = 0;
+    unsigned short uiOtherValue = GetAt(uiValue);
+    unsigned int thatBone = kThat.GetAt(thatIndex);
+    while (uiOtherValue != uiMergeSize || static_cast<unsigned short>(thatBone) != uiMergeSize) {
+        unsigned short thatBoneIndex = thatBone;
+        if (thatBoneIndex < uiOtherValue) {
+            unsigned int nextIndex = thatIndex + 1;
+            thatBone = nextIndex < kThat.m_uiUsed ? kThat.GetAt(nextIndex) : uiMergeSize;
+            thatIndex = nextIndex;
+        } else {
+            if (thatBoneIndex == uiOtherValue) {
+                unsigned int otherNextIndex = thatIndex + 1;
+                thatBone = otherNextIndex < kThat.m_uiUsed ? kThat.GetAt(otherNextIndex) : uiMergeSize;
+                thatIndex = otherNextIndex;
+            }
+            unsigned int newNextIndex = uiValue + 1;
+            uiOtherValue = newNextIndex < m_uiUsed ? GetAt(newNextIndex) : uiMergeSize;
+            uiValue = newNextIndex;
+        }
+        ++mergedSize;
+    }
+    return mergedSize;
+}
+
+void NiSkinPartition::BoneSet::Merge(const NiSkinPartition::BoneSet &kThat) {
+    unsigned short usNext = 65535;
+    unsigned short leftBone = *m_pBase;
+    unsigned int uiNewAlloced = *kThat.m_pBase;
+    unsigned int uiMergeSize = 0;
+    unsigned int left = 0;
+    unsigned int mergedCount = 0;
+    unsigned int mergedCapacity = m_uiUsed + kThat.m_uiUsed;
+    unsigned short *pusNewBase = static_cast<unsigned short *>(_NiMalloc(static_cast<unsigned __int64>(mergedCapacity) * 2));
+    while (leftBone != usNext || static_cast<unsigned short>(uiNewAlloced) != usNext) {
+        unsigned short bone;
+        if (static_cast<unsigned short>(uiNewAlloced) < leftBone) {
+            bone = uiNewAlloced;
+            unsigned int index = ++uiMergeSize;
+            uiNewAlloced = index < kThat.m_uiUsed ? kThat.GetAt(index) : 65535;
+        } else {
+            bone = leftBone;
+            if (static_cast<unsigned short>(uiNewAlloced) == leftBone) {
+                unsigned int uiValue = ++uiMergeSize;
+                uiNewAlloced = uiValue < kThat.m_uiUsed ? kThat.GetAt(uiValue) : 65535;
+            }
+            unsigned int otherIndex = ++left;
+            leftBone = otherIndex < m_uiUsed ? GetAt(otherIndex) : 65535;
+        }
+        pusNewBase[mergedCount++] = bone;
+    }
+    _NiFree(m_pBase);
+    m_uiAlloced = mergedCapacity;
+    m_pBase = pusNewBase;
+    m_uiUsed = mergedCount;
+}
+
 NiSkinPartition::BoneSetMerger::BoneSetMerger(const NiSkinPartition::BoneSet &kSet0, const NiSkinPartition::BoneSet &kSet1) :
                                               m_kSet0(kSet0), m_kSet1(kSet1) {
     m_uiIndex[0] = 0;

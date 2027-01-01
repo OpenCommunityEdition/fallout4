@@ -2,8 +2,6 @@
 "2": {
 "??0hknpCompressedMeshShapeCinfo@f4m_141e13ba0@@QEAA@XZ": "??0hknpCompressedMeshShapeCinfo@@QEAA@XZ",
 "??_7hknpCompressedMeshShapeCinfo@f4m_141e13ba0@@6B@": "??_7hknpCompressedMeshShapeCinfo@@6B@",
-"?getVertex@hknpDefaultCompressedMeshShapeCinfo@f4m_141e13c30@@UEBAXHAEAVhkVector4f@2@@Z": "?getVertex@hknpDefaultCompressedMeshShapeCinfo@@UEBAXHAEAVhkVector4f@@@Z",
-"?hknpDefaultCompressedMeshShapeCinfo_getIndices@f4m_141e13c50@@YAX_JHPEAI@Z": "?getIndices@hknpDefaultCompressedMeshShapeCinfo@@UEBAXHPEAH@Z",
-"?hknpDefaultCompressedMeshShapeCinfo_getTriangleShapeTag@f4m_141e13c80@@YAGPEBUhknpDefaultCompressedMeshShapeCinfo@1@H@Z": "?getTriangleShapeTag@hknpDefaultCompressedMeshShapeCinfo@@UEBAGH@Z"
+"?hknpDefaultCompressedMeshShapeCinfo_getIndices@f4m_141e13c50@@YAX_JHPEAI@Z": "?getIndices@hknpDefaultCompressedMeshShapeCinfo@@UEBAXHPEAH@Z"
 }
 }

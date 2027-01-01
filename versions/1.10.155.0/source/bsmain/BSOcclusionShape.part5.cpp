@@ -158,39 +158,6 @@ extern "C" void* BSOcclusionShape_scalar_deleting_destructor(void* self, uint8_t
 }
 }   // namespace f4m_141cbfb10
 
-// @f4 0x142af47e0
-// `dynamic initializer for 'BSOcclusionShape::kAdjustedViewPlanes''   bsocclusionshape.cpp:25
-namespace f4m_142af47f0 {
-struct Plane
-{
-    float normalX;
-    float normalY;
-    float normalZ;
-    float distance;
-};
-
-enum { FrustumPlaneCount = 6 };
-
-extern Plane BSOcclusionShape_kAdjustedViewPlanes[FrustumPlaneCount];
-extern uint32_t DAT_146098c80;
-extern uint32_t DAT_146098c84;
-Plane* NiPlane_ctor(Plane* plane);
-
-void init_kAdjustedViewPlanes()
-{
-    Plane* plane = BSOcclusionShape_kAdjustedViewPlanes;
-    for (int32_t remaining = FrustumPlaneCount - 1; remaining >= 0; --remaining)
-    {
-        NiPlane_ctor(plane);
-        ++plane;
-    }
-
-    const uint32_t allPlanes = (1u << FrustumPlaneCount) - 1;
-    DAT_146098c80 = allPlanes;
-    DAT_146098c84 = allPlanes;
-}
-}   // namespace f4m_142af47f0
-
 // @f4 0x142af4830
 // `dynamic initializer for 'BSOcclusionShape::ms_RTTI''   bsocclusionshape.cpp:23
 namespace f4m_142af4840 {

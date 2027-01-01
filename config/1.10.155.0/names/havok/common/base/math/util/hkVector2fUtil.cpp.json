@@ -1,17 +1,13 @@
 {
 "2": {
-"?edgesIntersect@hkVector2Util@f4m_141a845e0@@YA?AVhkBool@@AEBVhkVector2f@@000@Z": "?edgesIntersect@hkVector2Util@@YA?AVhkBool@@AEBVhkVector2f@@000@Z",
-"?hkAlgorithm_quickSortRecursive@f4m_141a85bb0@@YAXPEAHHHUIndexedLess@1@@Z": "??$quickSortRecursive@HUIndexedLess@?A0x17e3a8b2@hkVector2Util@@@hkAlgorithm@@YAXPEAHHHUIndexedLess@?A0x17e3a8b2@hkVector2Util@@@Z"
+"?edgesIntersect@hkVector2Util@f4m_141a845e0@@YA?AVhkBool@@AEBVhkVector2f@@000@Z": "?edgesIntersect@hkVector2Util@@YA?AVhkBool@@AEBVhkVector2f@@000@Z"
 },
 "3": {
-"?convexHullIndices@hkVector2Util@f4m_141a84b70@@YA?AUhkResult@@AEBV?$hkArrayBase@VhkVector2f@@@@AEAV?$hkArrayBase@H@@@Z": "?convexHullIndices@hkVector2Util@@YA?AUhkResult@@AEBV?$hkArrayBase@VhkVector2f@@@@AEAV?$hkArrayBase@H@@@Z",
 "?convexHullSimplePolyline@hkVector2Util@f4m_141a846d0@@YAXAEBV?$hkArrayBase@VhkVector2f@@@@AEAV?$hkArray@HUhkContainerHeapAllocator@@@@@Z": "?convexHullSimplePolyline@hkVector2Util@@YAXAEBV?$hkArrayBase@VhkVector2f@@@@AEAV?$hkArray@HUhkContainerHeapAllocator@@@@@Z",
-"?hkVector2Util_Deque_get@f4m_141a846d0@@YAXPEAU?$Deque@H@?A0x@hkVector2Util@1@AEAV?$hkArray@HUhkContainerHeapAllocator@@@@@Z": "?get@?$Deque@H@?A0x17e3a8b2@hkVector2Util@@QEAAXAEAV?$hkArray@HUhkContainerHeapAllocator@@@@@Z",
-"?hkVector2Util_convexHullVertices@f4m_141a84b70@@YAXAEBV?$hkArrayBase@VhkVector2f@@@@AEAV?$hkArray@VhkVector2f@@UhkContainerHeapAllocator@@@@@Z": "?convexHullVertices@hkVector2Util@@YAXAEBV?$hkArrayBase@VhkVector2f@@@@AEAV?$hkArray@VhkVector2f@@UhkContainerHeapAllocator@@@@@Z"
+"?hkVector2Util_Deque_get@f4m_141a846d0@@YAXPEAU?$Deque@H@?A0x@hkVector2Util@1@AEAV?$hkArray@HUhkContainerHeapAllocator@@@@@Z": "?get@?$Deque@H@?A0x17e3a8b2@hkVector2Util@@QEAAXAEAV?$hkArray@HUhkContainerHeapAllocator@@@@@Z"
 },
 "4": {
 "?computeObb@hkVector2Util@f4m_141a85660@@YAMAEBV?$hkArrayBase@VhkVector2f@@@@AEAVhkVector2f@@11AEAUhkResult@@@Z": "?computeObb@hkVector2Util@@YAMAEBV?$hkArrayBase@VhkVector2f@@@@AEAVhkVector2f@@11AEAUhkResult@@@Z",
-"?convexHullIndices@hkVector2Util@f4m_141a84ca0@@YA?AUhkResult@@AEBV?$hkArrayBase@VhkVector2f@@@@AEAV?$hkArrayBase@H@@@Z": "?convexHullIndices@hkVector2Util@@YA?AUhkResult@@AEBV?$hkArrayBase@VhkVector2f@@@@AEAV?$hkArrayBase@H@@@Z",
 "?convexHullIndices@hkVector2Util@f4m_141a85660@@YA?AUhkResult@@AEBV?$hkArrayBase@VhkVector2f@@@@AEAV?$hkArrayBase@H@@@Z": "?convexHullIndices@hkVector2Util@@YA?AUhkResult@@AEBV?$hkArrayBase@VhkVector2f@@@@AEAV?$hkArrayBase@H@@@Z"
 },
 "5": {

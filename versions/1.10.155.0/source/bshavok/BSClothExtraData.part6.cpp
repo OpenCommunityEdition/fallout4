@@ -1094,24 +1094,6 @@ bool BSTArraySetSize_141daa8c0::SetSize(uint32_t newSize) {
 }
 }   // namespace f4m_141daa8c0
 
-// @f4 0x142af7ec0
-// `dynamic initializer for 'BSClothExtraData::ExtraDataStr''   bsclothextradata.cpp:32
-namespace f4m_142af7ed0 {
-class BSFixedString;
-
-extern BSFixedString BSClothExtraData_ExtraDataStr;
-extern BSFixedString* BSFixedString_ctor(BSFixedString* string, const char* text);
-extern int atexit_f(void (*callback)());
-extern void destroy_ExtraDataStr();
-
-// src: The initializer's string literal supplies the name.
-void InitializeCEDFixedString()
-{
-    BSFixedString_ctor(&BSClothExtraData_ExtraDataStr, "CED");
-    atexit_f(destroy_ExtraDataStr);
-}
-}   // namespace f4m_142af7ed0
-
 // @f4 0x142af7ef0
 // `dynamic initializer for 'BSClothExtraData::ms_RTTI''   bsclothextradata.cpp:34
 namespace f4m_142af7f00 {
@@ -1127,14 +1109,3 @@ void init_ms_RTTI()
     NiRTTI_ctor(&BSClothExtraData_ms_RTTI, "BSClothExtraData", &NiExtraData_ms_RTTI);
 }
 }   // namespace f4m_142af7f00
-
-// @f4 0x142c00100
-// `dynamic atexit destructor for 'BSClothExtraData::ExtraDataStr''
-namespace f4m_142c00110 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char BSClothExtraData_ExtraDataStr;
-void BSFixedString_dtor(void *object);
-
-void destroy_ExtraDataStr() { BSFixedString_dtor(&BSClothExtraData_ExtraDataStr); }
-}   // namespace f4m_142c00110

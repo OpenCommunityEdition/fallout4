@@ -14,8 +14,6 @@
 "?DAT_1438551e8@f4m_141dc9770@@3HA": "?LocalProcessA@?A0x87e90d2f@@3V?$hkArray@PEAVhkProcess@@UhkContainerHeapAllocator@@@@A+0x8",
 "?DAT_1438551e8@f4m_142c00760@@3IA": "?LocalProcessA@?A0x87e90d2f@@3V?$hkArray@PEAVhkProcess@@UhkContainerHeapAllocator@@@@A+0x8",
 "?DAT_1438551ec@f4m_142c00760@@3IA": "?LocalProcessA@?A0x87e90d2f@@3V?$hkArray@PEAVhkProcess@@UhkContainerHeapAllocator@@@@A+0xc",
-"?DAT_146565444@f4m_142af8c90@@3HA": "?ColorLock@?A0x87e90d2f@@3VBSSpinLock@@A+0x4",
-"?DAT_14656544c@f4m_142af8cb0@@3HA": "?WorldLock@?A0x87e90d2f@@3VBSSpinLock@@A+0x4",
 "?GetLocalShapeViewer_f@f4m_141dc9770@@YAPEAUResult_141dc9770@1@XZ": "?GetLocalShapeViewer@?A0x87e90d2f@@YAPEAVhknpShapeViewer@@XZ",
 "?atexit_f@f4m_142af8ca0@@YAXP6AXXZ@Z": "atexit",
 "?bhkVisualDebugger_SetObjectColor@f4m_141dc92f0@@YAXXZ": "?SetObjectColor@bhkVisualDebugger@@YAXAEBUhknpBodyId@@I@Z",
@@ -25,9 +23,7 @@
 "?hkContainerHeapAllocator_s_alloc@f4m_142c00760@@3VObj142c00760@1@A": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
 "?hkProcessFactory_getProcessId@f4m_141dc9770@@YAHPEAXPEBD@Z": "?getProcessId@hkProcessFactory@@QEAAHPEBD@Z",
 "?hkSingleton_s_instance@f4m_141dc9770@@3PEAXEA": "?s_instance@?$hkSingleton@VhkProcessFactory@@@@2PEAVhkProcessFactory@@EA",
-"?init_ColorLock@f4m_142af8c90@@YAXXZ": "`anonymous namespace'::`dynamic initializer for 'ColorLock''",
 "?init_LocalProcessA@f4m_142af8ca0@@YAXXZ": "`anonymous namespace'::`dynamic initializer for 'LocalProcessA''",
-"?init_WorldLock@f4m_142af8cb0@@YAXXZ": "`anonymous namespace'::`dynamic initializer for 'WorldLock''",
 "?lambda_c9146813_op_call@f4m_141dc9850@@YAIPEAPEAUTarget_141dc9850@1@PEAPEAX@Z": "<lambda_c91468132bc73de1078835e19681cd75>::operator()"
 }
 }

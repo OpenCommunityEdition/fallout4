@@ -14,20 +14,6 @@
 "?setToEndOfStream@Writer@hkBlockStreamBase@f4m_1418f7c40@@QEAAXPEAVhkThreadLocalBlockStreamAllocator@3@PEAVStream@23@@Z": "?setToEndOfStream@Writer@hkBlockStreamBase@@QEAAXPEAVhkThreadLocalBlockStreamAllocator@@PEAVStream@2@@Z",
 "?setupConstraintStepInfo@hknpConstraintAtomSolverSetup@f4m_1418f7c40@@YAXAEBUhknpSolverInfo@@PEIAVhkpConstraintQueryStepInfo@2@@Z": "?setupConstraintStepInfo@hknpConstraintAtomSolverSetup@@YAXAEBUhknpSolverInfo@@PEIAVhkpConstraintQueryStepInfo@@@Z"
 },
-"3": {
-"?DAT_142c630d0@f4m_1418f6f30@@3QBDB": "??_C@_02DNLMNFDE@Et?$AA@",
-"?hkMonitorStream__m_instance@@3V?$hkThreadLocalData@PEAVhkMonitorStream@f4m_1418f6f30@@@@A": "?hkMonitorStream__m_instance@@3V?$hkThreadLocalData@PEAVhkMonitorStream@@@@A",
-"?init@ConstraintStates@hknpConstraintAtomSolverSetup@f4m_1418f6f30@@QEAAXPEBVhknpWorld@3@PEBVhknpConstraint@3@H@Z": "?init@ConstraintStates@hknpConstraintAtomSolverSetup@@QEAAXPEBVhknpWorld@@PEBVhknpConstraint@@H@Z",
-"?sort32@hkRadixSort@f4m_1418f6f30@@SAXPEAUSortData32@12@H0@Z": "?sort32@hkRadixSort@@SAXPEAUSortData32@1@H0@Z",
-"hknpSpaceSplitter_s_cellPairToLinkIdlookup": "?s_cellPairToLinkIdlookup@hknpSpaceSplitter@@2PAEA"
-},
-"4": {
-"??0ConstraintStates@hknpConstraintAtomSolverSetup@f4m_1418f83f0@@QEAA@XZ": "??0ConstraintStates@hknpConstraintAtomSolverSetup@@QEAA@XZ",
-"?buildJacobianMt@hknpConstraintAtomSolverSetup@f4m_1418f83f0@@YAXAEBVhknpSimulationThreadContext@2@PEAVhknpWorld@2@PEAVhknpConstraint@2@AEAVhknpCsAtomJacGrid@2@PEAV?$hkBlockStream@E@2@4PEAVhknpCdPairStream@2@@Z": "?buildJacobianMt@hknpConstraintAtomSolverSetup@@YAXAEBVhknpSimulationThreadContext@@PEAVhknpWorld@@PEAVhknpConstraint@@AEAVhknpCsAtomJacGrid@@PEAV?$hkBlockStream@E@@4PEAVhknpCdPairStream@@@Z",
-"?buildJacobiansMt@hknpConstraintAtomSolverSetup@f4m_1418f83f0@@YAXAEBVhknpSimulationThreadContext@2@PEAVhknpWorld@2@PEAVhknpConstraint@2@AEBV?$hkArray@UConstraintState@hknpConstraintAtomSolverSetup@f4m_1418f83f0@@UhkContainerHeapAllocator@3@@2@HHAEAVhknpCsAtomJacGrid@2@PEAV?$hkBlockStream@E@2@5PEAVhknpCdPairStream@2@@Z": "?buildJacobiansMt@hknpConstraintAtomSolverSetup@@YAXAEBVhknpSimulationThreadContext@@PEAVhknpWorld@@PEAVhknpConstraint@@AEBV?$hkArray@UConstraintState@hknpConstraintAtomSolverSetup@@UhkContainerHeapAllocator@@@@HHAEAVhknpCsAtomJacGrid@@PEAV?$hkBlockStream@E@@5PEAVhknpCdPairStream@@@Z",
-"?hkContainerHeapAllocator_s_alloc@f4m_1418f83f0@@3VhkMemoryAllocator@1@A": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
-"?init@ConstraintStates@hknpConstraintAtomSolverSetup@f4m_1418f83f0@@QEAAXPEBVhknpWorld@3@PEBVhknpConstraint@3@H@Z": "?init@ConstraintStates@hknpConstraintAtomSolverSetup@@QEAAXPEBVhknpWorld@@PEBVhknpConstraint@@H@Z"
-},
 "5": {
 "??$_explicitStackQuickSort@UConstraintState@hknpConstraintAtomSolverSetup@f4m_1418f87b0@@USortReactivatedConstraintState@23@@hkAlgorithm@f4m_1418f87b0@@YAXPEAUConstraintState@hknpConstraintAtomSolverSetup@1@HUSortReactivatedConstraintState@31@@Z": "??$_explicitStackQuickSort@UConstraintState@hknpConstraintAtomSolverSetup@@USortReactivatedConstraintState@2@@hkAlgorithm@@YAXPEAUConstraintState@hknpConstraintAtomSolverSetup@@HUSortReactivatedConstraintState@2@@Z",
 "??$explicitStackQuickSort@UConstraintGroup@hknpConstraintAtomSolverSetup@f4m_1418f74b0@@USortConstraintGroup@23@@hkAlgorithm@f4m_1418f74b0@@YAXPEAUConstraintGroup@hknpConstraintAtomSolverSetup@1@HUSortConstraintGroup@31@@Z": "??$explicitStackQuickSort@UConstraintGroup@hknpConstraintAtomSolverSetup@@USortConstraintGroup@2@@hkAlgorithm@@YAXPEAUConstraintGroup@hknpConstraintAtomSolverSetup@@HUSortConstraintGroup@2@@Z",
@@ -36,11 +22,9 @@
 "?DAT_142c630d0@f4m_1418f74b0@@3QBDB": "??_C@_02DNLMNFDE@Et?$AA@",
 "?DAT_142dd4610@f4m_1418f74b0@@3QBDB": "??_C@_06CFGKPAHA@TtSort?$AA@",
 "?_initVelocityAccumulator@?A0x@f4m_1418f8530@@YAXPEIBUhknpMotion@2@PEAUhkpVelocityAccumulator2@2@@Z": "`anonymous namespace'::_initVelocityAccumulator",
-"?clearAndDeallocate@ConstraintStates@hknpConstraintAtomSolverSetup@f4m_1418f6ed0@@QEAAXXZ": "?clearAndDeallocate@ConstraintStates@hknpConstraintAtomSolverSetup@@QEAAXXZ",
 "?fn_1418f85f0@f4m_1418f85f0@@YAXPEAUElem_1418f85f0@1@H@Z": "??$_explicitStackQuickSort@UConstraintGroup@hknpConstraintAtomSolverSetup@@USortConstraintGroup@2@@hkAlgorithm@@YAXPEAUConstraintGroup@hknpConstraintAtomSolverSetup@@HUSortConstraintGroup@2@@Z",
 "?fn_1418f89a0@f4m_1418f89a0@@YAXPEAUElem_1418f89a0@1@H@Z": "??$explicitStackQuickSort@UConstraintGroup@hknpConstraintAtomSolverSetup@@USortConstraintGroup@2@@hkAlgorithm@@YAXPEAUConstraintGroup@hknpConstraintAtomSolverSetup@@HUSortConstraintGroup@2@@Z",
 "?hkAlgorithm_explicitStackQuickSort@f4m_1418f72c0@@YAXPEAUConstraintState@hknpConstraintAtomSolverSetup@1@HH@Z": "??$explicitStackQuickSort@UConstraintState@hknpConstraintAtomSolverSetup@@USortReactivatedConstraintState@2@@hkAlgorithm@@YAXPEAUConstraintState@hknpConstraintAtomSolverSetup@@HUSortReactivatedConstraintState@2@@Z",
-"?hkContainerHeapAllocator_s_alloc@f4m_1418f6ed0@@3UAllocator@hkContainerHeapAllocator@@A": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
 "?hkMonitorStream_m_instance@f4m_1418f72c0@@3KA": "?hkMonitorStream__m_instance@@3V?$hkThreadLocalData@PEAVhkMonitorStream@@@@A",
 "?hkMonitorStream_m_instance@f4m_1418f74b0@@3IA": "?hkMonitorStream__m_instance@@3V?$hkThreadLocalData@PEAVhkMonitorStream@@@@A",
 "?hkRotationf_set@f4m_1418f8530@@YAXPEAVhkRotationf@@AEBVhkQuaternionf@@@Z": "?set@hkRotationf@@QEAAXAEBVhkQuaternionf@@@Z",

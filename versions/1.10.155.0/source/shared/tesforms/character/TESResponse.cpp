@@ -1,4 +1,5 @@
 #include <string.h>
+#include "bscore/bsreadwritelock.h"
 #include "bscore/win32/bsstring_win32.h"
 #include "bsmain/xinisetting.h"
 #include "shared/fileio/tesfile.h"
@@ -17,6 +18,18 @@ SettingT<INISettingCollection> TESResponse::sFileTypeLip("sFileTypeLip:Voice", "
 SettingT<INISettingCollection> TESResponse::sFileTypeLTF("sFileTypeLTF:Voice", "ltf");
 SettingT<INISettingCollection> TESResponse::sFileTypeFUZ("sFileTypeFUZ:Voice", "fuz");
 SettingT<GameSettingCollection> TESResponse::iStandardEmotionValue("iStandardEmotionValue", 0);
+
+namespace {
+
+BSReadWriteLock CameraPathMapLock;
+BSReadWriteLock StopOnSceneEndMapLock;
+BSReadWriteLock CamTargetMapLock;
+BSReadWriteLock CamLocMapLock;
+BSReadWriteLock SpeakIdleMapLock;
+BSReadWriteLock ListenIdleMapLock;
+BSReadWriteLock VoiceSoundMapLock;
+
+}  // namespace
 
 TESResponse::~TESResponse() {
     SetCameraPath(0);

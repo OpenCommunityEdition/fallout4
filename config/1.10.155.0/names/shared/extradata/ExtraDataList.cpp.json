@@ -1391,13 +1391,6 @@
 "?ExtraActivateRef_ctor@@YA_KPEAE@Z": "??0ExtraActivateRef@@QEAA@XZ",
 "?etMemContextS@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
 },
-"43": {
-"?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
-"?DAT_1438cc980@@3EA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?ExtraLeveledCreature_ctor@@YA_KPEAE@Z": "??0ExtraLeveledCreature@@QEAA@XZ",
-"?etMemContextS@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
-},
 "44": {
 "?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
 "?BSUntypedPointerHandle_hNull@@3HA": "?hNull@?$BSUntypedPointerHandle@$0BF@$04@@2V1@B",
@@ -1699,8 +1692,6 @@
 "?DAT_1438cce00@f4m_142b54440@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
 "?DAT_1458cd0a0@f4m_1400a3110@@3PEAXEA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@V?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@U?$BSTSingletonSDMOpStaticBuffer@V?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@@@@@@@CAAEAPEAV?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@XZ@4PEAV34@EA",
 "?DAT_1458cd0a0@f4m_1400a32e0@@3PEAXEA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@V?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@U?$BSTSingletonSDMOpStaticBuffer@V?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@@@@@@@CAAEAPEAV?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@XZ@4PEAV34@EA",
-"?DAT_1458d0654@f4m_1429a5ec0@@3IA": "?ExtraCritSection@BaseExtraList@@1VBSSpinLock@@A+0x4",
-"?DAT_1458d065c@f4m_1429a5f10@@3IA": "?Lock@ExtraInteraction@@2VBSSpinLock@@A+0x4",
 "?DAT_1458d0690@f4m_1400b39c0@@3PAEA": "?empty@?1??QEmptyString@BGSLocalizedString@@SAAEBV2@XZ@4V2@A",
 "?DAT_1458d0690@f4m_142b543e0@@3DA": "?empty@?1??QEmptyString@BGSLocalizedString@@SAAEBV2@XZ@4V2@A",
 "?DAT_1458d0698@f4m_1400b39c0@@3HA": "??_B?1??QEmptyString@BGSLocalizedString@@SAAEBV1@XZ@51",
@@ -2082,8 +2073,6 @@
 "?etMemContextS@f4m_140099d50@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A",
 "?fn_1400a1bb0@f4m_1400a1bb0@@YAXPEBUExtraDataList@1@@Z": "?VerifyExtraData@ExtraDataList@@QEBAXXZ",
 "?iExtraChangeFlags@f4m_1400a1000@@3QBIB": "?iExtraChangeFlags@@3PAHA",
-"?init_ExtraCritSection@f4m_1429a5ec0@@YAXXZ": "`dynamic initializer for 'BaseExtraList::ExtraCritSection''",
-"?init_Lock@f4m_1429a5f10@@YAXXZ": "`dynamic initializer for 'ExtraInteraction::Lock''",
 "?init_MaxKeyValue_6@f4m_1429a5f70@@YAHXZ": "`dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTraits> >::CArgs>,BSResource::EntryDB<BSModelDB::DBTraits> >,4096>::MaxKeyValue''",
 "?lambda_003bac73_op_call@InventoryVisitor@f4m_1400a2ac0@@QEAAIPEAUInventoryEntry@2@PEAUObjectReference@2@@Z": "<lambda_003bac73af97e0c12dd9518c467834d5>::operator()",
 "?lambda_017f9f11_op_call@LinkedReferenceVisitor@f4m_1400a3470@@QEAAIPEAULinkedReferenceEntry@2@@Z": "<lambda_017f9f11c840b987b9b16f33a4b6212b>::operator()",

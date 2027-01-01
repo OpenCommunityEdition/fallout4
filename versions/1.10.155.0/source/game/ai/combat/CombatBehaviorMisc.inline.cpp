@@ -2,7 +2,6 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) CombatDisableActionController;
 class __declspec(dllexport) CombatUtilities;
-class __declspec(dllexport) CombatState;
 class __declspec(dllexport) Actor;
 
 #include "bsanimation/bshkbhkxdb.h"
@@ -61,7 +60,6 @@ class __declspec(dllexport) Actor;
 #include "game/ai/combat/combatsharedpath.h"
 #include "game/ai/combat/combatsharedpath.inl"
 #include "game/ai/combat/combatstate.h"
-#include "game/ai/combat/combatthreatmap.h"
 #include "game/ai/combat/combattunnelpath.h"
 #include "game/ai/combat/combatutilities.h"
 #include "game/savegame/buffers/bgsloadformbuffer.h"
@@ -70,9 +68,9 @@ class __declspec(dllexport) Actor;
 #include "game/savegame/buffers/bgssavegamebuffer.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/misc/handletypes.h"
+#include "shared/tesforms/world/bgsworldlocation.h"
 #ifdef BETAVERSION
 #include "gamebryo/corelibs/nimain/nipoint3.h"
-#include "shared/tesforms/world/bgsworldlocation.h"
 #endif
 
 template <class Function, Function pFunction>
@@ -641,6 +639,8 @@ template CombatPathingSearchPolicyStandard & CombatPathingRequestGeneric<CombatP
 template unsigned int BSTHashMapBase<BSTHashMapTraits<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, AITimeStamp, BSTDefaultScatterTable<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, AITimeStamp>>>::QSize() const;
 template unsigned int BSTScatterTableBase<BSTScatterTableTraits<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, AITimeStamp, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, AITimeStamp, ::BSTScatterTableDefaultKVStorage>>, 8>>::QSizeImpl() const;
 template BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, AITimeStamp, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, AITimeStamp, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, AITimeStamp, ::BSTScatterTableDefaultKVStorage>>, 8>>::QTerminatorAddr();
+template struct Emit<const CombatUnreachableTarget & (CombatState::*)(unsigned int) const, &CombatState::QUnreachableTarget>;
+template struct Emit<unsigned int (CombatState::*)() const, &CombatState::QUnreachableTargetCount>;
 template AITimeStamp const & HandleDetail::AsKeyStorage<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, AITimeStamp>::QValue() const;
 template AITimeStamp const & BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, AITimeStamp, ::BSTScatterTableDefaultKVStorage>::QValue() const;
 template bool CombatPathRequest<CombatPathingRequestGeneric<CombatPathingGoalPolicyFindValidLocation, CombatPathingSearchPolicyStandard>>::Queue(CombatPath *);
@@ -656,6 +656,7 @@ template bool CombatPathT<CombatPath, CombatPathRequestGeneric<CombatPathingGoal
 template void BSTScatterTableBase<BSTScatterTableTraits<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, AITimeStamp, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, AITimeStamp, ::BSTScatterTableDefaultKVStorage>>, 8>>::Rehash();
 template void BSTSmartPointerIntrusiveRefCount<CombatPathingRequestGeneric<CombatPathingGoalPolicyFindValidLocation, CombatPathingSearchPolicyStandard>>::Release(CombatPathingRequestGeneric<CombatPathingGoalPolicyFindValidLocation, CombatPathingSearchPolicyStandard> *);
 template void BSTSmartPointerIntrusiveRefCount<CombatPathingRequestGeneric<CombatPathingGoalPolicyReturnToCombatArea, CombatPathingSearchPolicyStandard>>::Release(CombatPathingRequestGeneric<CombatPathingGoalPolicyReturnToCombatArea, CombatPathingSearchPolicyStandard> *);
+template struct Emit<void (CombatState::*)(unsigned int), &CombatState::RemoveUnreachableTarget>;
 template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorWaitForEvent<CombatUnreachableTargetAddedEvent const>>::SaveGame(CombatBehaviorThread *, BGSSaveFormBuffer *) const;
 template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorCheckUnreachableTarget>::SaveGame(CombatBehaviorThread *, BGSSaveFormBuffer *) const;
 template void CombatBehaviorWaitForEventBase<CombatBehaviorWaitForEvent<CombatUnreachableTargetAddedEvent const>, CombatUnreachableTargetAddedEvent const>::SaveGame(BGSSaveFormBuffer *) const;
@@ -680,6 +681,7 @@ template void CombatBehaviorWaitForEventBase<CombatBehaviorWaitForEvent<CombatUn
 template void CombatPathRequest<CombatPathingRequestGeneric<CombatPathingGoalPolicyFindValidLocation, CombatPathingSearchPolicyStandard>>::SetRequest(CombatPathingRequest *);
 template void CombatPathRequest<CombatPathingRequestGeneric<CombatPathingGoalPolicyReturnToCombatArea, CombatPathingSearchPolicyStandard>>::SetRequest(CombatPathingRequest *);
 template void BSTScatterTableKernel<BSTScatterTableTraits<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, AITimeStamp, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, AITimeStamp, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetTableCounters(unsigned int);
+template struct Emit<void (CombatState::*)(Actor *, const BGSWorldLocation &, float), &CombatState::SetUnreachableTarget>;
 template void HandleDetail::AsKeyStorage<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, AITimeStamp>::SetValue(AITimeStamp const &);
 template void BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, AITimeStamp, ::BSTScatterTableDefaultKVStorage>::SetValue(AITimeStamp const &);
 template void CombatPathT<CombatSharedPathT<CombatCoveredPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyFindValidLocation, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>::SetupDestination();
@@ -765,8 +767,6 @@ template void CombatPathT<CombatPath, CombatPathRequestGeneric<CombatPathingGoal
 template void CombatPathT<CombatPath, CombatPathRequestGeneric<CombatPathingGoalPolicyReturnToCombatArea, CombatPathingSearchPolicyStandard>, CombatPathDestinationLocation>::DisplayRequestDebugText(CombatDebugText const &) const;
 template char const * CombatPathRequestGeneric<CombatPathingGoalPolicyFindValidLocation, CombatPathingSearchPolicyStandard>::GetRequestType();
 template char const * CombatPathRequestGeneric<CombatPathingGoalPolicyReturnToCombatArea, CombatPathingSearchPolicyStandard>::GetRequestType();
-template struct Emit<void (CombatState::*)(unsigned int), &CombatState::RemoveUnreachableTarget>;
 template CombatNavmeshSearch::STATE CombatNavmeshSearchTunnel<CombatPathingGoalPolicyFindValidLocation, CombatPathingSearchPolicyStandard>::Search();
 template CombatNavmeshSearch::STATE CombatNavmeshSearchTunnel<CombatPathingGoalPolicyReturnToCombatArea, CombatPathingSearchPolicyStandard>::Search();
-template struct Emit<void (CombatState::*)(Actor *, const BGSWorldLocation &, float), &CombatState::SetUnreachableTarget>;
 #endif

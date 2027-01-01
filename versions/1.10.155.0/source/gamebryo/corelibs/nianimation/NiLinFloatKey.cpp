@@ -1,6 +1,7 @@
 #include "bscore/memorymanager.h"
 #include "gamebryo/corelibs/nianimation/nianimationkey.h"
 #include "gamebryo/corelibs/nianimation/nifloatkey.h"
+#include "gamebryo/corelibs/nianimation/niinterpscalar.h"
 #include "gamebryo/corelibs/nianimation/nilinfloatkey.h"
 #include "gamebryo/corelibs/nianimation/nilinfloatkey.local.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
@@ -49,11 +50,27 @@ bool NiLinFloatKey::Equal(const NiAnimationKey &key0, const NiAnimationKey &key1
     return NiFloatKey::Equal(key0, key1);
 }
 
+void NiLinFloatKey::Interpolate(float fTime, const NiAnimationKey *pKey0, const NiAnimationKey *pKey1, void *pResult) {
+    static_cast<NiLinFloatKey *>(pResult)->SetTime(NiInterpScalar::Linear(fTime, pKey0[1].GetTime(), pKey1[1].GetTime()));
+}
+
+void NiLinFloatKey::Copy(NiAnimationKey *pkNewKey, const NiAnimationKey *pkOrigKey) {
+    pkNewKey->SetTime(pkOrigKey->GetTime());
+    pkNewKey[1].SetTime(pkOrigKey[1].GetTime());
+}
+
 void NiLinFloatKey::DeleteArray(NiAnimationKey *pkKeyArray) {
     if (pkKeyArray) {
         NiAnimationKey *rbx = &pkKeyArray[-1];
         MemoryManager::Instance().Deallocate(rbx);
     }
+}
+
+NiAnimationKey *NiLinFloatKey::CreateFromStream(NiStream &stream, unsigned int uiNumKeys) {
+    NiLinFloatKey *pkLinFloatKeys = new NiLinFloatKey[uiNumKeys];
+    for (unsigned int i = 0; i < uiNumKeys; ++i)
+        pkLinFloatKeys[i].LoadBinary(stream);
+    return pkLinFloatKeys;
 }
 
 void NiLinFloatKey::LoadBinary(NiStream &stream) {

@@ -5,6 +5,10 @@
 #include "shared/tesforms/character/testopicinfo.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
 
+#ifdef BETAVERSION
+extern const char *sPackEventActionDebugNames[4];
+#endif
+
 PackageEventAction::PackageEventAction() {
     pIdle = 0;
     eType = PEAT_BEGIN;
@@ -35,3 +39,9 @@ bool PackageEventAction::Compare(PackageEventAction *apCompare) {
         return 1 != 0;
     return static_cast<unsigned __int64>(TopicSubtypeUnion.Compare(&apCompare->TopicSubtypeUnion)) != 0;
 }
+
+#ifdef BETAVERSION
+const char *PackageEventAction::GetDebugName() const {
+    return sPackEventActionDebugNames[eType];
+}
+#endif

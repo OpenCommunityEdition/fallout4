@@ -1,13 +1,35 @@
 #include "gamebryo/corelibs/nimain/nicloningprocess.h"
+#include "gamebryo/corelibs/nimain/nicolor.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
+#include "gamebryo/corelibs/nimain/niparticlesdata.h"
+#include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
+#include "gamebryo/corelibs/niparticle/niparticleinfo.h"
+#include "gamebryo/corelibs/niparticle/niparticlesystem.h"
 #include "gamebryo/corelibs/niparticle/nipsyscollider.h"
 #include "gamebryo/corelibs/niparticle/nipsyscollidermanager.h"
+#include "gamebryo/corelibs/niparticle/nipsysdata.h"
 #include "gamebryo/corelibs/niparticle/nipsysmodifier.h"
 
 NiPSysColliderManager::NiPSysColliderManager() {
     m_spColliders = 0;
+}
+
+bool NiPSysColliderManager::Update(float fTime, NiPSysData *pkData, NiPoint3 *apVerts, NiPoint3 *apNormals, NiColorA *apColors) {
+    if (m_spColliders && pkData->GetNumParticles() > 0)
+        m_spColliders->SetResolveConstants();
+    for (unsigned short us = 0; us < pkData->GetNumParticles(); ++us) {
+        float fTimeStepStart = m_pkTarget->GetLastTime();
+        float fCollisionTime = fTime;
+        NiPSysCollider *pkFirstCollider;
+        if (m_spColliders && (pkFirstCollider = m_spColliders->Resolve(fTimeStepStart, fCollisionTime, pkData, us, apVerts[us])))
+            pkFirstCollider->Update(fTime, pkData, us, apVerts, apNormals, apColors);
+        else
+            fCollisionTime = fTimeStepStart;
+        pkData->GetParticleInfo()[us].SetLastUpdate(fCollisionTime);
+    }
+    return true;
 }
 
 void NiPSysColliderManager::CopyMembers(NiPSysColliderManager *pkDest, NiCloningProcess &kCloning) {

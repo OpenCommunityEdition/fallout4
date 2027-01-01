@@ -2,16 +2,12 @@
 "2": {
 "??0hknpMaterial@f4m_141a725d0@@QEAA@XZ": "??0hknpMaterial@@QEAA@XZ",
 "?DAT_142c630d0@f4m_141a72020@@3QBDB": "??_C@_02DNLMNFDE@Et?$AA@",
-"?acquireReadAccess@hknpThreadSafetyCheck@f4m_141a72c10@@QEAAXXZ": "?acquireReadAccess@hknpThreadSafetyCheck@@QEAAXXZ",
 "?checkSupport@hknpCharacterRigidBody@f4m_141a72020@@UEBAXAEBVhkStepInfo@2@AEAUhknpCharacterSurfaceInfo@2@@Z": "?checkSupport@hknpCharacterRigidBody@@UEBAXAEBVhkStepInfo@@AEAUhknpCharacterSurfaceInfo@@@Z",
-"?findSupportingContacts@hknpCharacterRigidBody@f4m_141a72c10@@IEBA?AW4SupportedState@hknpCharacterSurfaceInfo@2@AEBVhkStepInfo@2@AEAV?$hkArray@HUhkContainerHeapAllocator@@@@AEBV?$hkArray@UContactPointInfo@hknpCharacterRigidBody@f4m_141a72c10@@UhkContainerHeapAllocator@@@@@Z": "?findSupportingContacts@hknpCharacterRigidBody@@IEBA?AW4SupportedState@hknpCharacterSurfaceInfo@@AEBVhkStepInfo@@AEAV?$hkArray@HUhkContainerHeapAllocator@@@@AEBV?$hkArray@UContactPointInfo@hknpCharacterRigidBody@@UhkContainerHeapAllocator@@@@@Z",
-"?hkMonitorStream__m_instance@f4m_141a72c10@@3V?$hkThreadLocalData@PEAVhkMonitorStream@f4m_141a72c10@@@@A": "?hkMonitorStream__m_instance@@3V?$hkThreadLocalData@PEAVhkMonitorStream@@@@A",
 "?hkMonitorStream_m_instance@f4m_141a72020@@3KA": "?hkMonitorStream__m_instance@@3V?$hkThreadLocalData@PEAVhkMonitorStream@@@@A",
 "?hknpThreadSafetyCheck_acquireReadAccess@f4m_141a72020@@YAXPEAVhknpThreadSafetyCheck@1@@Z": "?acquireReadAccess@hknpThreadSafetyCheck@@QEAAXXZ",
 "?hknpThreadSafetyCheck_releaseReadAccess@f4m_141a72020@@YAXPEAVhknpThreadSafetyCheck@1@@Z": "?releaseReadAccess@hknpThreadSafetyCheck@@QEAAXXZ",
 "?init@?$hknpPaddedManifold@$0A@@f4m_141a725d0@@QEAAXAEBVhkVector4f@@0M@Z": "?init@?$hknpPaddedManifold@$0A@@@QEAAXAEBVhkVector4f@@0M@Z",
-"?onPostCollideSignal@hknpCharacterRigidBody@f4m_141a725d0@@QEAAXPEAVhknpWorld@2@PEAVhknpSolverData@2@@Z": "?onPostCollideSignal@hknpCharacterRigidBody@@QEAAXPEAVhknpWorld@@PEAVhknpSolverData@@@Z",
-"?releaseReadAccess@hknpThreadSafetyCheck@f4m_141a72c10@@QEAAXXZ": "?releaseReadAccess@hknpThreadSafetyCheck@@QEAAXXZ"
+"?onPostCollideSignal@hknpCharacterRigidBody@f4m_141a725d0@@QEAAXPEAVhknpWorld@2@PEAVhknpSolverData@2@@Z": "?onPostCollideSignal@hknpCharacterRigidBody@@QEAAXPEAVhknpWorld@@PEAVhknpSolverData@@@Z"
 },
 "3": {
 "??$subscribe@VhknpCharacterRigidBody@f4m_141a71380@@P812@EAAXAEBUhknpEventHandlerInput@2@AEBUhknpEvent@2@@Z@?$hkSignal2@AEBUhknpEventHandlerInput@f4m_141a71380@@AEBUhknpEvent@2@@f4m_141a71380@@QEAAPEAUSlot@01@PEAVhknpCharacterRigidBody@1@P831@EAAXAEBUhknpEventHandlerInput@1@AEBUhknpEvent@1@@ZPEBD@Z": "??$subscribe@VhknpCharacterRigidBody@@P81@EAAXAEBUhknpEventHandlerInput@@AEBUhknpEvent@@@Z@?$hkSignal2@AEBUhknpEventHandlerInput@@AEBUhknpEvent@@@@QEAAPEAUSlot@0@PEAVhknpCharacterRigidBody@@P82@EAAXAEBUhknpEventHandlerInput@@AEBUhknpEvent@@@ZPEBD@Z",
@@ -73,13 +69,6 @@
 "?releaseReadAccess@hknpThreadSafetyCheck@f4m_141a72390@@QEAAXXZ": "?releaseReadAccess@hknpThreadSafetyCheck@@QEAAXXZ",
 "?setAngularVelocity@hknpCharacterRigidBody@f4m_141a72390@@QEAAXAEBVhkVector4f@@@Z": "?setAngularVelocity@hknpCharacterRigidBody@@QEAAXAEBVhkVector4f@@@Z",
 "?setBodyVelocity@hknpWorld@f4m_141a72390@@QEAAXUhknpBodyId@2@AEBVhkVector4f@@1@Z": "?setBodyVelocity@hknpWorld@@QEAAXUhknpBodyId@@AEBVhkVector4f@@1@Z"
-},
-"5": {
-"?acquireReadAccess@hknpThreadSafetyCheck@f4m_141a728c0@@QEAAXXZ": "?acquireReadAccess@hknpThreadSafetyCheck@@QEAAXXZ",
-"?getGround@hknpCharacterRigidBody@f4m_141a728c0@@IEBAXAEBV?$hkArray@HUhkContainerHeapAllocator@@@@AEAUhknpCharacterSurfaceInfo@2@AEBV?$hkArray@UContactPointInfo@hknpCharacterRigidBody@f4m_141a728c0@@UhkContainerHeapAllocator@@@@@Z": "?getGround@hknpCharacterRigidBody@@IEBAXAEBV?$hkArray@HUhkContainerHeapAllocator@@@@AEAUhknpCharacterSurfaceInfo@@AEBV?$hkArray@UContactPointInfo@hknpCharacterRigidBody@@UhkContainerHeapAllocator@@@@@Z",
-"?getPointVelocity@hknpMotion@f4m_141a728c0@@QEBAXAEBVhkVector4f@@AEAV3@@Z": "?getPointVelocity@hknpMotion@@QEBAXAEBVhkVector4f@@AEAV2@@Z",
-"?hkMonitorStream_m_instance@f4m_141a728c0@@3V?$hkThreadLocalData@PEAVhkMonitorStream@f4m_141a728c0@@@@A": "?hkMonitorStream__m_instance@@3V?$hkThreadLocalData@PEAVhkMonitorStream@@@@A",
-"?releaseReadAccess@hknpThreadSafetyCheck@f4m_141a728c0@@QEAAXXZ": "?releaseReadAccess@hknpThreadSafetyCheck@@QEAAXXZ"
 },
 "6": {
 "??0hknpCharacterRigidBodyCinfo@f4m_141a712f0@@QEAA@XZ": "??0hknpCharacterRigidBodyCinfo@@QEAA@XZ",

@@ -7,7 +7,10 @@
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
 #include "gamebryo/corelibs/nimain/nivectorextradata.h"
+#include "gamebryo/corelibs/nisystem/nibinarystream.h"
 
+#undef BS_FILE
+#define BS_FILE "NiVectorExtraData.cpp"
 extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 NiVectorExtraData::NiVectorExtraData() {
@@ -47,6 +50,17 @@ void NiVectorExtraData::SetValue(NiPoint3 pfVector4) {
     m_afVector[2] = pfVector4.z;
 }
 
+NiObject *NiVectorExtraData::CreateClone(NiCloningProcess &kCloning) {
+    AutoMemContext tempMemContext(MC_GB_EXTRADATA, true, BS_FILE, 57);
+    NiVectorExtraData *pkObject = new NiVectorExtraData;
+    NiExtraData::CopyMembers(pkObject, kCloning);
+    pkObject->m_afVector[0] = m_afVector[0];
+    pkObject->m_afVector[1] = m_afVector[1];
+    pkObject->m_afVector[2] = m_afVector[2];
+    pkObject->m_afVector[3] = m_afVector[3];
+    return pkObject;
+}
+
 void NiVectorExtraData::CopyMembers(NiVectorExtraData *pDest, NiCloningProcess &kCloning) {
     NiExtraData::CopyMembers(pDest, kCloning);
     pDest->m_afVector[0] = m_afVector[0];
@@ -74,6 +88,14 @@ void NiVectorExtraData::LinkObject(NiStream &kStream) {
 
 bool NiVectorExtraData::RegisterStreamables(NiStream &kStream) {
     return NiExtraData::RegisterStreamables(kStream);
+}
+
+void NiVectorExtraData::SaveBinary(NiStream &kStream) {
+    NiExtraData::SaveBinary(kStream);
+    NiStreamSaveBinary(kStream, *m_afVector);
+    NiStreamSaveBinary(kStream, m_afVector[1]);
+    NiStreamSaveBinary(kStream, m_afVector[2]);
+    NiStreamSaveBinary(kStream, m_afVector[3]);
 }
 
 bool NiVectorExtraData::IsEqual(NiObject *pObject) {

@@ -92,6 +92,8 @@ void CombatMovementRequest::LoadGame(BGSLoadGameBuffer *apLoadGameBuffer) {
     Flags.LoadGame(apLoadGameBuffer);
 }
 
+CombatMovementRequestFollowActor::CombatMovementRequestFollowActor() : CombatMovementRequest(LOW), fDistance(0.0f) {}
+
 #ifdef BETAVERSION
 void CombatMovementRequestFollowActor::DisplayDebugText(const CombatDebugText &arDebugText) const {
     if (spPath)

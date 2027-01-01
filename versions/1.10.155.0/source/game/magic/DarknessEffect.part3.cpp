@@ -64,18 +64,3 @@ void DarknessEffect_Finish(Menu* menu)
     }
 }
 }   // namespace f4m_140c5a200
-
-// @f4 0x142a95370
-// `anonymous namespace'::`dynamic initializer for 'darknessRegistrar''   darknesseffect.cpp:29
-namespace f4m_142a95380 {
-extern unsigned char DAT_145a6a140[];
-
-void ActiveEffect_CheckTargetActorsOnly();
-void DarknessEffect_Instantiate();
-void ActiveEffectFactory_AutoAERegistrar_ctor(void*, uint32_t, void (*)(), int, void (*)());
-
-void init_darknessRegistrar()
-{
-    ActiveEffectFactory_AutoAERegistrar_ctor(DAT_145a6a140, 13, DarknessEffect_Instantiate, 0, ActiveEffect_CheckTargetActorsOnly);
-}
-}   // namespace f4m_142a95380

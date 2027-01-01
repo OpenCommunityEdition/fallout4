@@ -3,21 +3,11 @@
 "?compFaceIntegrals@InternalInertiaTensorComputer@f4m_1417685c0@@QEAAXPEBVhkVector4f@@AEBV3@@Z": "?compFaceIntegrals@InternalInertiaTensorComputer@@QEAAXPEBVhkVector4f@@AEBV2@@Z",
 "?compProjectionIntegrals@InternalInertiaTensorComputer@f4m_141768230@@QEAAXPEBVhkVector4f@@@Z": "?compProjectionIntegrals@InternalInertiaTensorComputer@@QEAAXPEBVhkVector4f@@@Z",
 "?compProjectionIntegrals@InternalInertiaTensorComputer@f4m_1417685c0@@QEAAXPEBVhkVector4f@@@Z": "?compProjectionIntegrals@InternalInertiaTensorComputer@@QEAAXPEBVhkVector4f@@@Z",
-"?computeSphereSurfaceMassProperties@hkInertiaTensorComputer@f4m_141765e50@@SA?AUhkResult@@MMMAEAUhkMassProperties@2@@Z": "?computeSphereSurfaceMassProperties@hkInertiaTensorComputer@@SA?AUhkResult@@MMMAEAUhkMassProperties@@@Z",
-"?computeSphereVolumeMassProperties@hkInertiaTensorComputer@f4m_141765e50@@SA?AUhkResult@@MMAEAUhkMassProperties@2@@Z": "?computeSphereVolumeMassProperties@hkInertiaTensorComputer@@SA?AUhkResult@@MMAEAUhkMassProperties@@@Z",
 "?convertInertiaTensorToPrincipleAxis@hkInertiaTensorComputer@f4m_141767e90@@SAXAEAVhkMatrix3f@@AEAVhkRotationf@@@Z": "?convertInertiaTensorToPrincipleAxis@hkInertiaTensorComputer@@SAXAEAVhkMatrix3f@@AEAVhkRotationf@@@Z",
 "DAT_1438287a0": "?g_vectorfConstants@@3QBT__m128@@B+0x350",
 "InternalInertiaTensorComputer_mod3table_f": "InternalInertiaTensorComputer_mod3table",
 "InternalInertiaTensorComputer_scaleConst_f": "InternalInertiaTensorComputer_scaleConst",
 "hkMatrix3f_sub": "?sub@hkMatrix3f@@QEAAXAEBV1@@Z"
-},
-"3": {
-"?combineMassProperties@hkInertiaTensorComputer@f4m_141765490@@SA?AUhkResult@@AEBV?$hkArray@UhkMassElement@f4m_141765490@@UhkContainerHeapAllocator@@@@AEAUhkMassProperties@2@@Z": "?combineMassProperties@hkInertiaTensorComputer@@SA?AUhkResult@@AEBV?$hkArray@UhkMassElement@@UhkContainerHeapAllocator@@@@AEAUhkMassProperties@@@Z",
-"?combineMassProperties@hkInertiaTensorComputer@f4m_1417668e0@@SA?AUhkResult@@AEBV?$hkArray@UhkMassElement@f4m_1417668e0@@UhkContainerHeapAllocator@@@@AEAUhkMassProperties@2@@Z": "?combineMassProperties@hkInertiaTensorComputer@@SA?AUhkResult@@AEBV?$hkArray@UhkMassElement@@UhkContainerHeapAllocator@@@@AEAUhkMassProperties@@@Z",
-"?computeCapsuleVolumeMassProperties@hkInertiaTensorComputer@f4m_141765490@@SA?AUhkResult@@AEBVhkVector4f@@0MMAEAUhkMassProperties@2@@Z": "?computeCapsuleVolumeMassProperties@hkInertiaTensorComputer@@SA?AUhkResult@@AEBVhkVector4f@@0MMAEAUhkMassProperties@@@Z",
-"?computeCylinderVolumeMassProperties@hkInertiaTensorComputer@f4m_1417668e0@@SA?AUhkResult@@AEBVhkVector4f@@0MMAEAUhkMassProperties@2@@Z": "?computeCylinderVolumeMassProperties@hkInertiaTensorComputer@@SA?AUhkResult@@AEBVhkVector4f@@0MMAEAUhkMassProperties@@@Z",
-"?computeSphereVolumeMassProperties@hkInertiaTensorComputer@f4m_141765490@@SA?AUhkResult@@MMAEAUhkMassProperties@2@@Z": "?computeSphereVolumeMassProperties@hkInertiaTensorComputer@@SA?AUhkResult@@MMAEAUhkMassProperties@@@Z",
-"?shiftInertiaToCom@hkInertiaTensorComputer@f4m_141765490@@SAXAEBVhkVector4f@@AEBVhkSimdFloat32@@AEAVhkMatrix3f@@@Z": "?shiftInertiaToCom@hkInertiaTensorComputer@@SAXAEBVhkVector4f@@AEBVhkSimdFloat32@@AEAVhkMatrix3f@@@Z"
 },
 "4": {
 "??1hkGeometry@f4m_141766260@@UEAA@XZ": "??1hkGeometry@@UEAA@XZ",
@@ -37,26 +27,6 @@
 "?shiftInertiaFromCom@hkInertiaTensorComputer@f4m_1417671b0@@SAXAEBVhkVector4f@@AEBVhkSimdFloat32@@AEAVhkMatrix3f@@@Z": "?shiftInertiaFromCom@hkInertiaTensorComputer@@SAXAEBVhkVector4f@@AEBVhkSimdFloat32@@AEAVhkMatrix3f@@@Z",
 "?shiftInertiaToCom@hkInertiaTensorComputer@f4m_1417671b0@@SAXAEBVhkVector4f@@AEBVhkSimdFloat32@@AEAVhkMatrix3f@@@Z": "?shiftInertiaToCom@hkInertiaTensorComputer@@SAXAEBVhkVector4f@@AEBVhkSimdFloat32@@AEAVhkMatrix3f@@@Z",
 "hkMatrix3f_add": "?add@hkMatrix3f@@QEAAXAEBV1@@Z"
-},
-"7": {
-"?compGeometryAabb@InternalInertiaTensorComputer@f4m_141767590@@SAXPEBMHHAEAVhkVector4f@@1@Z": "?compGeometryAabb@InternalInertiaTensorComputer@@SAXPEBMHHAEAVhkVector4f@@1@Z",
-"?compVolumeIntegrals@InternalInertiaTensorComputer@f4m_141767590@@QEAAXPEBUhkGeometry@2@AEBVhkVector4f@@@Z": "?compVolumeIntegrals@InternalInertiaTensorComputer@@QEAAXPEBUhkGeometry@@AEBVhkVector4f@@@Z",
-"?computeBoxVolumeMassProperties@hkInertiaTensorComputer@f4m_141767590@@SA?AUhkResult@@AEBVhkVector4f@@MAEAUhkMassProperties@2@@Z": "?computeBoxVolumeMassProperties@hkInertiaTensorComputer@@SA?AUhkResult@@AEBVhkVector4f@@MAEAUhkMassProperties@@@Z",
-"?computeGeometryVolumeMassProperties@hkInertiaTensorComputer@f4m_141767590@@SAXPEBUhkGeometry@2@MAEAUhkMassProperties@2@@Z": "?computeGeometryVolumeMassProperties@hkInertiaTensorComputer@@SAXPEBUhkGeometry@@MAEAUhkMassProperties@@@Z",
-"?computeInertialTensorInternal@InternalInertiaTensorComputer@f4m_141767590@@QEAAXAEBVhkSimdFloat32@@0AEAVhkVector4f@@AEAVhkMatrix3f@@@Z": "?computeInertialTensorInternal@InternalInertiaTensorComputer@@QEAAXAEBVhkSimdFloat32@@0AEAVhkVector4f@@AEAVhkMatrix3f@@@Z",
-"hkVector4fComparison_maskToComparison_f": "hkVector4fComparison_maskToComparison"
-},
-"8": {
-"?compGeometryAabb@InternalInertiaTensorComputer@f4m_1417678c0@@SAXPEBMHHAEAVhkVector4f@@1@Z": "?compGeometryAabb@InternalInertiaTensorComputer@@SAXPEBMHHAEAVhkVector4f@@1@Z",
-"?compVolumeIntegrals@InternalInertiaTensorComputer@f4m_1417678c0@@QEAAXPEBUhkGeometry@2@AEBVhkVector4f@@@Z": "?compVolumeIntegrals@InternalInertiaTensorComputer@@QEAAXPEBUhkGeometry@@AEBVhkVector4f@@@Z",
-"?computeBoxVolumeMassProperties@hkInertiaTensorComputer@f4m_1417678c0@@SA?AUhkResult@@AEBVhkVector4f@@MAEAUhkMassProperties@2@@Z": "?computeBoxVolumeMassProperties@hkInertiaTensorComputer@@SA?AUhkResult@@AEBVhkVector4f@@MAEAUhkMassProperties@@@Z",
-"?computeGeometryVolumeMassPropertiesChecked@hkInertiaTensorComputer@f4m_1417678c0@@SA?AUhkResult@@PEBUhkGeometry@2@MAEAUhkMassProperties@2@@Z": "?computeGeometryVolumeMassPropertiesChecked@hkInertiaTensorComputer@@SA?AUhkResult@@PEBUhkGeometry@@MAEAUhkMassProperties@@@Z",
-"?computeInertialTensorInternal@InternalInertiaTensorComputer@f4m_1417678c0@@QEAAXAEBVhkSimdFloat32@@0AEAVhkVector4f@@AEAVhkMatrix3f@@@Z": "?computeInertialTensorInternal@InternalInertiaTensorComputer@@QEAAXAEBVhkSimdFloat32@@0AEAVhkVector4f@@AEAVhkMatrix3f@@@Z",
-"hkVector4fComparison_maskToComparison_f": "hkVector4fComparison_maskToComparison"
-},
-"9": {
-"?shiftInertiaToCom@hkInertiaTensorComputer@f4m_141768030@@SAXAEBVhkVector4f@@AEBVhkSimdFloat32@@AEAVhkMatrix3f@@@Z": "?shiftInertiaToCom@hkInertiaTensorComputer@@SAXAEBVhkVector4f@@AEBVhkSimdFloat32@@AEAVhkMatrix3f@@@Z",
-"hkVector4fComparison_maskToComparison_f": "hkVector4fComparison_maskToComparison"
 },
 "10": {
 "?computeInertialTensorInternal@InternalInertiaTensorComputer@f4m_141768140@@QEAAXAEBVhkSimdFloat32@@0AEAVhkVector4f@@AEAVhkMatrix3f@@@Z": "?computeInertialTensorInternal@InternalInertiaTensorComputer@@QEAAXAEBVhkSimdFloat32@@0AEAVhkVector4f@@AEAVhkMatrix3f@@@Z",

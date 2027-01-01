@@ -1,9 +1,7 @@
 {
 "2": {
 "?GenInterp@NiFloatKey@f4m_141c2d1d0@@SAMMPEAV12@W4KeyType@NiAnimationKey@2@IAEAIE@Z": "?GenInterp@NiFloatKey@@SAMMPEAV1@W4KeyType@NiAnimationKey@@IAEAIE@Z",
-"?NiAnimationKey_Equal@f4m_141c2d170@@YA_NPEBUObj_141c2d170@1@0@Z": "?Equal@NiAnimationKey@@KA_NAEBV1@0@Z",
 "?NiAnimationKey_ms_interps@f4m_141c2d1d0@@3PAP6AXMPEAVNiFloatKey@1@0PEAM@ZA": "?ms_interps@NiAnimationKey@@1PAP6AXMPEBV1@0PEAX@ZA",
-"?NiFloatKey_Equal@Obj_141c2d170@f4m_141c2d170@@QEBA_NPEBU12@@Z": "?Equal@NiFloatKey@@KA_NAEBVNiAnimationKey@@0@Z",
 "?NiFloatKey_GenInterp@f4m_141c2d3a0@@YAMIPEBDHIPEAIE@Z": "?GenInterp@NiFloatKey@@SAMMPEAV1@W4KeyType@NiAnimationKey@@IAEAIE@Z",
 "?NiFloatKey_GenInterpDefault@f4m_141c2d3a0@@YAMMPEBDHIE@Z": "?GenInterpDefault@NiFloatKey@@KAMMPEAV1@W4KeyType@NiAnimationKey@@IE@Z",
 "?NiFloatKey_ms_fDefault@f4m_141c2d3a0@@3MA": "?ms_fDefault@NiFloatKey@@1MA"

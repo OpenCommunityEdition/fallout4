@@ -4,12 +4,14 @@
 #include "havok/physics2012/collide/agent/collidable/hkpcollidable.h"
 #include "havok/physics2012/collide/broadphase/hkpbroadphasehandle.h"
 #include "havok/physics2012/collide/dispatch/broadphase/hkptypedbroadphasehandle.h"
+#include "havok/physics2012/dynamics/phantom/hkpaabbphantom.h"
 #include "havok/physics2012/dynamics/phantom/hkpphantomoverlaplistener.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/types/geometry/aabb/hkaabb.h"
 #include "havok/source/physics2012/dynamics/phantom/hkpaabbphantom.h"
 
-hkpAabbPhantom::~hkpAabbPhantom() {}
+hkpAabbPhantom::~hkpAabbPhantom() {
+}
 
 hkpPhantomType hkpAabbPhantom::getType() const {
     return HK_PHANTOM_AABB;

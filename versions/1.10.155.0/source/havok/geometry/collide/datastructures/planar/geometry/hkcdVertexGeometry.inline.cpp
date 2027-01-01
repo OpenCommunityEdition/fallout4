@@ -2,6 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) hkcdVertexGeometry;
 class __declspec(dllexport) hkIntVector;
+struct __declspec(dllexport) hkcdIntAabb;
 
 #include <emmintrin.h>
 #include <xmmintrin.h>

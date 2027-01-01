@@ -85,6 +85,7 @@ template Workshop_CaravanMenu::FXWorkshopCaravanMenu * std::unique_ptr<Workshop_
 template nsWS_Caravan::MessageData * std::unique_ptr<nsWS_Caravan::MessageData, std::default_delete<nsWS_Caravan::MessageData>>::release();
 
 #ifdef BETAVERSION
+template nsWS_Caravan::MessageData & mustDerefHelper::mustDerefT<std::unique_ptr<nsWS_Caravan::MessageData, std::default_delete<nsWS_Caravan::MessageData>>>(std::unique_ptr<nsWS_Caravan::MessageData, std::default_delete<nsWS_Caravan::MessageData>> const &, char const *);
 template nsWS_Caravan::MessageData & mustDerefHelper::mustDerefT<nsWS_Caravan::MessageData>(nsWS_Caravan::MessageData *, char const *);
 template nsWS_Caravan::MessageData * std::unique_ptr<nsWS_Caravan::MessageData, std::default_delete<nsWS_Caravan::MessageData>>::get() const;
 #endif

@@ -512,36 +512,6 @@ void bhkMemorySystem_garbageCollectThread(bhkMemorySystem* object, const char* c
 }
 }   // namespace f4m_141dd6bd0
 
-// @f4 0x142af9320
-// `dynamic initializer for 'bhkThreadMemoryRouter::LockS''   bhkmemory.cpp:16
-namespace f4m_142af9330 {
-extern uint32_t DAT_1465655cc;
-
-// Static initialiser: clears the value.
-void init_LockS()
-{
-    DAT_1465655cc = 0;
-}
-}   // namespace f4m_142af9330
-
-// @f4 0x142af9330
-// `anonymous namespace'::`dynamic initializer for 'AllocNameC''   bhkmemory.cpp:22
-namespace f4m_142af9340 {
-class BSFixedString;
-
-extern BSFixedString AllocNameC_f;
-extern BSFixedString* BSFixedString_ctor_2(BSFixedString* string, const char* text);
-extern int atexit_f(void (*callback)());
-extern void destroy_AllocNameC();
-
-// src: The initializer's string literal supplies the name.
-void InitializeBhkMemorySystemFixedString()
-{
-    BSFixedString_ctor_2(&AllocNameC_f, "bhkMemorySystem");
-    atexit_f(destroy_AllocNameC);
-}
-}   // namespace f4m_142af9340
-
 // @f4 0x142af9360
 // `anonymous namespace'::`dynamic initializer for 'tempAlloc''   bhkmemory.cpp:49
 namespace f4m_142af9370 {
@@ -554,17 +524,6 @@ void init_tempAlloc()
     atexit_f(destroy_tempAlloc);
 }
 }   // namespace f4m_142af9370
-
-// @f4 0x142c008e0
-// `anonymous namespace'::`dynamic atexit destructor for 'AllocNameC''
-namespace f4m_142c008f0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char AllocNameC_f;
-void BSFixedString_dtor(void *object);
-
-void destroy_AllocNameC() { BSFixedString_dtor(&AllocNameC_f); }
-}   // namespace f4m_142c008f0
 
 // @f4 0x142c008f0
 // `anonymous namespace'::`dynamic atexit destructor for 'tempAlloc''

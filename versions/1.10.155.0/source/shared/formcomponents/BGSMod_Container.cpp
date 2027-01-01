@@ -130,6 +130,32 @@ void Container::Set(const Container::Data &arData) {
     }
 }
 
+}  // namespace BGSMod
+
+bool BGSMod::Container::Data::Compare(const BGSMod::Container::Data &arData) const {
+    bool bdifferent = false;
+    if (uiAttachmentCount != arData.uiAttachmentCount) {
+        bdifferent = true;
+    } else if (uiPropertyModCount != arData.uiPropertyModCount) {
+        bdifferent = true;
+    } else {
+        unsigned int i;
+        for (i = 0; !bdifferent && i < uiAttachmentCount; ++i) {
+            if (AttachmentA[i].pMod == arData.AttachmentA[i].pMod && AttachmentA[i].ucIndex == arData.AttachmentA[i].ucIndex
+                && AttachmentA[i].bOptional == arData.AttachmentA[i].bOptional
+                && AttachmentA[i].bChildrenExclusive == arData.AttachmentA[i].bChildrenExclusive)
+                bdifferent = false;
+            else
+                bdifferent = true;
+        }
+        for (i = 0; !bdifferent && i < uiPropertyModCount; ++i)
+            bdifferent = PropertyModA[i].Compare(arData.PropertyModA[i]);
+    }
+    return bdifferent;
+}
+
+namespace BGSMod {
+
 unsigned int Container::Data::GetSaveSize() const {
     unsigned int uisize = sizeof(uiAttachmentCount) + sizeof(uiPropertyModCount);
     ForEachAttachment([&](const Attachment::Instance &arMod) -> BSContainer::ForEachResult {
@@ -173,6 +199,7 @@ void Container::LoadMods(BSStreamer::ScrapStreamer &arStream) {
     });
 }
 
+#ifndef BETAVERSION
 void Container::Init(TESForm *apOwner) {
     ForEachAttachment([&](Attachment::Instance &arMod) -> BSContainer::ForEachResult {
         arMod.Init(apOwner);
@@ -201,5 +228,6 @@ void Container::Init(TESForm *apOwner) {
 #endif
     SortPropertyMods(pbridge);
 }
+#endif
 
 }  // namespace BGSMod

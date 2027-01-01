@@ -317,18 +317,10 @@ Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator 
 __m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
 __m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
 __m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
-#ifdef BETAVERSION
-// template struct Emit<void (*)(hknpCollisionQueryContext *, const hknpClosestPointsQuery &, const hknpShapeQueryInfo &, const hknpShape *, const hknpQueryFilterData &, const hknpShapeQueryInfo &, const hkTransformf &, bool, hknpCollisionQueryCollector *), &notImplementedClosestPoints>;
-#endif
-#ifdef BETAVERSION
-// template struct Emit<void (*)(hknpCollisionQueryContext *, const hknpClosestPointsQuery &, const hknpShapeQueryInfo &, const hknpShape *, const hknpQueryFilterData &, const hknpShapeQueryInfo &, const hkTransformf &, bool, hknpCollisionQueryCollector *), &nopClosestPoints>;
-#endif
-#ifdef BETAVERSION
-// template struct Emit<void (*)(hknpCollisionQueryContext *, const hknpShapeCastQuery &, const hknpShapeQueryInfo &, const hknpShape *, const hknpQueryFilterData &, const hknpShapeQueryInfo &, const hkTransformf &, bool, hknpCollisionQueryCollector *, hknpCollisionQueryCollector *), &notImplementedShapeCast>;
-#endif
-#ifdef BETAVERSION
-// template struct Emit<void (*)(hknpCollisionQueryContext *, const hknpShapeCastQuery &, const hknpShapeQueryInfo &, const hknpShape *, const hknpQueryFilterData &, const hknpShapeQueryInfo &, const hkTransformf &, bool, hknpCollisionQueryCollector *, hknpCollisionQueryCollector *), &nopShapeCast>;
-#endif
+template struct Emit<void (*)(hknpCollisionQueryContext *, const hknpClosestPointsQuery &, const hknpShapeQueryInfo &, const hknpShape *, const hknpQueryFilterData &, const hknpShapeQueryInfo &, const hkTransformf &, bool, hknpCollisionQueryCollector *), &notImplementedClosestPoints>;
+template struct Emit<void (*)(hknpCollisionQueryContext *, const hknpClosestPointsQuery &, const hknpShapeQueryInfo &, const hknpShape *, const hknpQueryFilterData &, const hknpShapeQueryInfo &, const hkTransformf &, bool, hknpCollisionQueryCollector *), &nopClosestPoints>;
+template struct Emit<void (*)(hknpCollisionQueryContext *, const hknpShapeCastQuery &, const hknpShapeQueryInfo &, const hknpShape *, const hknpQueryFilterData &, const hknpShapeQueryInfo &, const hkTransformf &, bool, hknpCollisionQueryCollector *, hknpCollisionQueryCollector *), &notImplementedShapeCast>;
+template struct Emit<void (*)(hknpCollisionQueryContext *, const hknpShapeCastQuery &, const hknpShapeQueryInfo &, const hknpShape *, const hknpQueryFilterData &, const hknpShapeQueryInfo &, const hkTransformf &, bool, hknpCollisionQueryCollector *, hknpCollisionQueryCollector *), &nopShapeCast>;
 template BSTSmartPointer<ExtraDataList const, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(BSTSmartPointer<ExtraDataList, ::BSTSmartPointerIntrusiveRefCount> const &);
 template hkSignal2<hknpEventHandlerInput const &, hknpEvent const &>::Slot::Slot(hkPtrAndInt<hkSlot, unsigned int, 3> &, void *, char const *);
 template bool BGSObjectInstance::operator!=<TESObjectARMO>(TESObjectARMO *) const;
@@ -777,6 +769,7 @@ template struct Emit<BShkbAnimationGraph * (*)(const BSTSmartPointer<BShkbAnimat
 template struct Emit<bool (TESObjectREFR::*)() const, &TESObjectREFR::GetRefOriginalPersistent>;
 template struct Emit<bool (TESObjectREFR::*)() const, &TESObjectREFR::GetRefPermanentlyDeleted>;
 template struct Emit<bool (TESObjectREFR::*)() const, &TESObjectREFR::GetRefSearchForLights>;
+template struct Emit<bool (TESActorBaseData::*)() const, &TESActorBaseData::GetRespawn>;
 template struct Emit<bool (BGSSaveLoadGame::*)() const, &BGSSaveLoadGame::GetSaveGameSaving>;
 template unsigned int NiTSet<NiControllerSequence *, NiTMallocInterface<NiControllerSequence *>>::GetSize() const;
 template unsigned int BSTScatterTableDefaultHashPolicy<unsigned short>::Hash(unsigned short const &) const;
@@ -883,6 +876,7 @@ template void * BSTObjectArena<HavokBodySaveLoad, BSTObjectArenaScrapAlloc, 32>:
 template int BSStringT<char, 256, ::FixedLengthMemoryManagementPol>::SPrintF(char const *, ...);
 template void HandleDetail::AsKeyStorage<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTSmartPointer<RefrAudioUtils::RefrLoopingSoundEntry, ::BSTSmartPointerIntrusiveRefCount>>::Set(HandleDetail::AsKeyStorage<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTSmartPointer<RefrAudioUtils::RefrLoopingSoundEntry, ::BSTSmartPointerIntrusiveRefCount>> const &);
 template bool BSStringT<char, 256, ::FixedLengthMemoryManagementPol>::Set(char const *, unsigned __int64);
+template struct Emit<void (bhkPhysicsSystem::*)(bool), &bhkPhysicsSystem::SetActivateOnAdd>;
 template bool BSTArray<unsigned int, BSTSmallArrayHeapAllocator<16>>::SetAllocSize(unsigned int);
 template bool BSTArray<TESObjectCELL *, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 template bool BSTHashMapBase<BSTHashMapTraits<unsigned short, bool, BSTDefaultScatterTable<unsigned short, bool>>>::SetAt(unsigned short const &, bool const &);
@@ -939,8 +933,6 @@ template BSTArrayIterator<ColObjSaveLoad> BSTArray<ColObjSaveLoad, BSScrapArrayA
 template BSTArrayIterator<BSTSmartPointer<BipedAnim, ::BSTSmartPointerIntrusiveRefCount>> BSTArray<BSTSmartPointer<BipedAnim, ::BSTSmartPointerIntrusiveRefCount>, BSScrapArrayAllocator>::end();
 template unsigned int hkSignal2<hknpEventHandlerInput const &, hknpEvent const &>::GlobalSlot<void (*)(hknpEventHandlerInput const &, hknpEvent const &)>::matchMethod(void const *, int) const;
 template void hkFlags<void, int>::orWith(int);
-template struct Emit<bool (TESActorBaseData::*)() const, &TESActorBaseData::GetRespawn>;
-template struct Emit<void (bhkPhysicsSystem::*)(bool), &bhkPhysicsSystem::SetActivateOnAdd>;
 
 #ifdef BETAVERSION
 template short BSLimit<short>(short, short, short);
@@ -958,6 +950,7 @@ template bool BSTScatterTableKernel<BSTScatterTableTraits<TESObjectREFR const *,
 template bool BSTScatterTableBase<BSTScatterTableTraits<TESObjectREFR const *, BSFixedString, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESObjectREFR const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESObjectREFR const *, BSFixedString, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetAtImpl<BSTScatterTableKernel<BSTScatterTableTraits<TESObjectREFR const *, BSFixedString, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESObjectREFR const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESObjectREFR const *, BSFixedString, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor>(TESObjectREFR const *const &, BSFixedString const &, BSTScatterTableKernel<BSTScatterTableTraits<TESObjectREFR const *, BSFixedString, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESObjectREFR const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESObjectREFR const *, BSFixedString, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor &);
 template TESForm *&& std::forward<TESForm *>(TESForm *&);
 template BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> && std::forward<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>>(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> &);
+template ExtraDataList & mustDerefHelper::mustDerefT<BSTSmartPointer<ExtraDataList, ::BSTSmartPointerIntrusiveRefCount>>(BSTSmartPointer<ExtraDataList, ::BSTSmartPointerIntrusiveRefCount> const &, char const *);
 template ExtraDataList & mustDerefHelper::mustDerefT<ExtraDataList>(ExtraDataList *, char const *);
 template BSTDefaultScatterTable<TESObjectREFR const *, BSFixedString>::BSTDefaultScatterTable();
 template BSTHashMap<TESObjectREFR const *, BSFixedString, ::BSTDefaultScatterTable>::BSTHashMap();
@@ -1033,6 +1026,7 @@ template bool BSTHashMapBase<BSTHashMapTraits<TESObjectREFR const *, BSFixedStri
 template bool BSTScatterTableKernel<BSTScatterTableTraits<TESObjectREFR const *, BSFixedString, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESObjectREFR const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESObjectREFR const *, BSFixedString, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetAt(BSTScatterTableEntry<TESObjectREFR const *, BSFixedString, ::BSTScatterTableDefaultKVStorage> *, unsigned int, BSTScatterTableEntry<TESObjectREFR const *, BSFixedString, ::BSTScatterTableDefaultKVStorage> *);
 template bool BSTScatterTableBase<BSTScatterTableTraits<TESObjectREFR const *, BSFixedString, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESObjectREFR const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESObjectREFR const *, BSFixedString, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetAtImpl(TESObjectREFR const *const &, BSFixedString const &);
 template struct Emit<void (TESObjectREFR::*)(bool), &TESObjectREFR::SetIsGroundPiece>;
+template struct Emit<void (TESObjectREFR::*)(bool), &TESObjectREFR::SetLODRespectsEnableState>;
 template void BSTScatterTableKernel<BSTScatterTableTraits<TESObjectREFR const *, BSFixedString, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESObjectREFR const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESObjectREFR const *, BSFixedString, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetTableCounters(unsigned int);
 template void BSTScatterTableDefaultKVStorage<TESObjectREFR const *, BSFixedString>::SetValue(BSFixedString const &);
 template void BSTScatterTableEntry<TESObjectREFR const *, BSFixedString, ::BSTScatterTableDefaultKVStorage>::SetValue(BSFixedString const &);

@@ -451,24 +451,6 @@ void BSTSingletonSDMBase_KillSDM()
 }
 }   // namespace f4m_14164c390
 
-// @f4 0x142ae07c0
-// `anonymous namespace'::`dynamic initializer for 'AnimationSpeedInformationDBDataNameSC''   animationspeedinformationsingleton.cpp:28
-namespace f4m_142ae07d0 {
-class BSFixedString;
-extern BSFixedString AnimationSpeedInformationDBDataNameSC_f;
-
-void BSFixedString_ctor(BSFixedString* string, const char* value);
-void destroy_AnimationSpeedInformationDBDataNameSC();
-int atexit_f(void (*cleanup)());
-
-// src: reasoned from the "AnimationSpeedInformationDBData" string literal.
-void InitializeAnimationSpeedInformationDBDataFixedString()
-{
-    BSFixedString_ctor(&AnimationSpeedInformationDBDataNameSC_f, "AnimationSpeedInformationDBData");
-    atexit_f(destroy_AnimationSpeedInformationDBDataNameSC);
-}
-}   // namespace f4m_142ae07d0
-
 // @f4 0x142ae0860
 // `anonymous namespace'::`dynamic initializer for 'registerAnimationSpeedInformationDBData''   animationspeedinformationsingleton.cpp:156
 namespace f4m_142ae0870 {
@@ -545,17 +527,6 @@ void init_registerAnimationSpeedInformationDBData(void)
     atexit((void (*)())v1088);
 }
 }   // namespace f4m_142ae0870
-
-// @f4 0x142bfc470
-// `anonymous namespace'::`dynamic atexit destructor for 'AnimationSpeedInformationDBDataNameSC''
-namespace f4m_142bfc480 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char AnimationSpeedInformationDBDataNameSC_f;
-void BSFixedString_dtor(void *object);
-
-void destroy_AnimationSpeedInformationDBDataNameSC() { BSFixedString_dtor(&AnimationSpeedInformationDBDataNameSC_f); }
-}   // namespace f4m_142bfc480
 
 // @f4 0x142bfc480
 // `anonymous namespace'::`dynamic atexit destructor for 'registerAnimationSpeedInformationDBData''

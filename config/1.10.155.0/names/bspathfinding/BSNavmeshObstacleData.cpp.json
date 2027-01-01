@@ -1,13 +1,4 @@
 {
-"2": {
-"?CheckMoved@BSNavmeshObstacleData@f4m_1424faf60@@QEBA_NXZ": "?CheckMoved@BSNavmeshObstacleData@@QEBA_NXZ",
-"?DAT_142c5c8d8@f4m_1424faf60@@3MB": "__real@41c80000",
-"?GetBody@bhkNPCollisionObject@f4m_1424faf60@@QEBAPEBVhknpBody@2@XZ": "?GetBody@bhkNPCollisionObject@@QEBAPEBVhknpBody@@XZ",
-"?GetBodyId@bhkNPCollisionObject@f4m_1424faf60@@QEBA?AUhknpBodyId@2@XZ": "?GetBodyId@bhkNPCollisionObject@@QEBA?AUhknpBodyId@@XZ",
-"?OBSTACLE_MIN_ANGLE_DELTA_f@f4m_1424faf60@@3MB": "OBSTACLE_MIN_ANGLE_DELTA",
-"?fHk2BSScaleSC_f@f4m_1424faf60@@3MB": "fHk2BSScaleSC",
-"hkVector4fComparison_maskToComparison_f": "hkVector4fComparison_maskToComparison"
-},
 "4": {
 "?IsPointInBox@f4m_1424fb250@@YA_NAEBVNiPoint3@@AEBV?$NiPointer@VBSNavmeshObstacleData@f4m_1424fb250@@@1@MM@Z": "?IsPointInBox@@YA_NAEBVNiPoint3@@AEBV?$NiPointer@VBSNavmeshObstacleData@@@@MM@Z"
 },
@@ -16,18 +7,14 @@
 "?BSNavmeshObstacleData_dtor@f4m_1424fb460@@YAXPEAXH@Z": "??1BSNavmeshObstacleData@@UEAA@XZ",
 "?BSNavmeshObstacleData_op_delete@f4m_1424fb380@@YAXPEAX@Z": "??3BSNavmeshObstacleData@@SAXPEAX@Z",
 "?BSNavmeshObstacleData_scalar_deleting_destructor@f4m_1424fb460@@YAPEAXPEAXH@Z": "??_EBSNavmeshObstacleData@@UEAAPEAXI@Z",
-"?DAT_142c4b1b8@f4m_142b3a610@@3MA": "__real@40a00000",
 "?DAT_1438cc980@f4m_1424fb380@@3VMemoryManager@1@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
 "?DAT_1438cc980@f4m_1424fb460@@3PAEA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
 "?DAT_1438cce00@f4m_1424fb380@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
 "?DAT_1438cce00@f4m_1424fb460@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?DEG_1_f@f4m_142b3a610@@3MA": "DEG_1",
 "?MemoryManager_Deallocate@f4m_1424fb380@@YAXPEAVMemoryManager@1@PEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
 "?MemoryManager_Deallocate@f4m_1424fb460@@YAXPEAX0E@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
 "?MemoryManager_UpdateInitState@f4m_1424fb380@@YAXPEAVMemoryManager@1@PEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "?MemoryManager_UpdateInitState@f4m_1424fb460@@YAXPEAX0@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?OBSTACLE_MIN_ANGLE_DELTA_f@f4m_142b3a610@@3MA": "OBSTACLE_MIN_ANGLE_DELTA",
-"?init_OBSTACLE_MIN_ANGLE_DELTA@f4m_142b3a610@@YAXXZ": "`anonymous namespace'::`dynamic initializer for 'OBSTACLE_MIN_ANGLE_DELTA''",
 "BSTArrayBase_ctor": "??0BSTArrayBase@@QEAA@XZ",
 "BSTArrayHeapAllocator_ctor": "??0BSTArrayHeapAllocator@@QEAA@XZ",
 "NiRefObject_ms_uiObjects": "?ms_uiObjects@NiRefObject@@0IA"

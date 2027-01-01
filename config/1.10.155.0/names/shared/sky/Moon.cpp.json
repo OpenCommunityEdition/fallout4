@@ -1,16 +1,4 @@
 {
-"2": {
-"??0NiNode@f4m_1406473e0@@QEAA@I@Z": "??0NiNode@@QEAA@I@Z",
-"??_7NiBillboardNode@f4m_1406473e0@@6B@": "??_7NiBillboardNode@@6B@",
-"?Allocate@MemoryManager@f4m_1406473e0@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
-"?DAT_1438cc980@f4m_1406473e0@@3VMemoryManager@1@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@f4m_1406473e0@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?Init@Moon@f4m_1406473e0@@QEAAXPEAVNiNode@2@@Z": "?Init@Moon@@QEAAXPEAVNiNode@@@Z",
-"?MemoryManager_UpdateInitState@f4m_1406473e0@@YAXPEAVMemoryManager@1@PEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?Moon_RecreateGeometry@f4m_1406473e0@@YAXPEAVMoon@1@@Z": "?RecreateGeometry@Moon@@QEAAXXZ",
-"?SkyObject_InitSkyObj@f4m_1406473e0@@YAXPEAVMoon@1@PEAVNiNode@1@@Z": "?InitSkyObj@SkyObject@@QEAAXPEAVNiNode@@@Z",
-"?etMemContextS@f4m_1406473e0@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
-},
 "3": {
 "??0NiObjectNET@f4m_140647620@@IEAA@XZ": "??0NiObjectNET@@IEAA@XZ",
 "??_7NiAlphaProperty@f4m_140647620@@6B@": "??_7NiAlphaProperty@@6B@",

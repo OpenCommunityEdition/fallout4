@@ -1,6 +1,7 @@
 #include "havok/behavior/behavior/generator/hkbgeneratoroutpututils.h"
 #include "havok/behavior/behavior/transitioneffect/manualselector/hkbmanualselectortransitioneffect.h"
 #include "havok/behavior/behavior/utils/hkbcustomidselector.h"
+#include "havok/common/base/object/hkreferencedobject.h"
 #include "havok/source/behavior/behavior/behaviorgraph/hkbbehaviorgraph.h"
 #include "havok/source/behavior/behavior/character/hkbcharacter.h"
 #include "havok/source/behavior/behavior/context/hkbcontext.h"
@@ -11,6 +12,7 @@
 #include "havok/source/behavior/behavior/project/hkbprojectdata.h"
 #include "havok/source/behavior/behavior/statemachine/hkbstatemachine.h"
 #include "havok/source/behavior/behavior/transitioneffect/hkbtransitioneffect.h"
+#include "havok/source/behavior/behavior/variables/hkbvariablebindingset.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 
@@ -20,6 +22,21 @@ hkbManualSelectorTransitionEffect::hkbManualSelectorTransitionEffect() : hkbTran
     m_currentTransitionEffect = 0;
     m_parentStateMachine = 0;
     m_referenceBehavior = 0;
+}
+
+hkbManualSelectorTransitionEffect::~hkbManualSelectorTransitionEffect() {
+    for (int i = 0; i < m_transitionEffects.getSize(); ++i) {
+        if (m_transitionEffects[i])
+            m_transitionEffects[i]->removeReference();
+    }
+}
+
+hkbManualSelectorTransitionEffect::hkbManualSelectorTransitionEffect(const hkbManualSelectorTransitionEffect &te) : hkbTransitionEffect(te), m_selectedIndex(te.m_selectedIndex), m_indexSelector(te.m_indexSelector), m_currentTransitionEffect(0), m_parentStateMachine(0), m_referenceBehavior(0) {
+    m_transitionEffects = te.m_transitionEffects;
+    for (int i = 0; i < m_transitionEffects.getSize(); ++i) {
+        if (m_transitionEffects[i])
+            m_transitionEffects[i]->addReference();
+    }
 }
 
 void hkbManualSelectorTransitionEffect::activate(const hkbContext &arHkbContext) {
@@ -35,6 +52,12 @@ void hkbManualSelectorTransitionEffect::activate(const hkbContext &arHkbContext)
 
 void hkbManualSelectorTransitionEffect::deactivate(const hkbContext &arHkbContext) {
     m_currentTransitionEffect = 0;
+}
+
+int hkbManualSelectorTransitionEffect::getMaxNumChildren(int flags) {
+    if (flags & 1)
+        return 1;
+    return m_transitionEffects.getSize();
 }
 
 hkbNode *hkbManualSelectorTransitionEffect::cloneNode(hkbBehaviorGraph &arHkbBehaviorGraph) const {

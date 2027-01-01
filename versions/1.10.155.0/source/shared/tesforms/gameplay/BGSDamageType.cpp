@@ -1,5 +1,8 @@
 #include "shared/tesforms/gameplay/bgsdamagetype.h"
 #include "shared/tesforms/gameplay/bgsdamagetype.local.h"
+#include "shared/tesforms/gameplay/bgsdefaultobject.h"
+
+BGSDefaultObject DamageTypePhysical_DO("DamageTypePhysical_DO", 12, "Physical damage type form");
 
 BGSDamageType::~BGSDamageType() {}
 

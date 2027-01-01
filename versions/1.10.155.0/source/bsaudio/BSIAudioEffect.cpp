@@ -2,6 +2,8 @@
 #include <stdlib.h>
 #include <string.h>
 #include "bsaudio/bsiaudioeffect.h"
+#include "bsaudio/bsiaudioeffect.local.h"
+#include "bscore/bstarray.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bsmemstorage.h"
 #include "bssystem/bsstorage.h"
@@ -16,7 +18,15 @@ BSIAudioEffectParameters::~BSIAudioEffectParameters() {}
 
 BSIAudioEffectChain::~BSIAudioEffectChain() {}
 
+namespace {
+
+BSTArray<EffectIDData *, BSTArrayHeapAllocator> EffectIDA;
+
+}  // namespace
+
 namespace BSAudioEffects {
+
+BSFixedString sBSOverdriveParamsNameC("BSOverdrive");
 
 const BSFixedString &BSOverdriveParams::GetName() const {
     return sBSOverdriveParamsNameC;
@@ -47,6 +57,8 @@ unsigned int BSAudioEffects::BSOverdriveParams::QSerializationSize() const {
 }
 
 namespace BSAudioEffects {
+
+BSFixedString sBSStateVariableFilterParamsNameC("BSStateVariableFilter");
 
 const BSFixedString &BSStateVariableFilterParams::GetName() const {
     return sBSStateVariableFilterParamsNameC;
@@ -86,6 +98,8 @@ unsigned int BSAudioEffects::BSStateVariableFilterParams::QSerializationSize() c
 }
 
 namespace BSAudioEffects {
+
+BSFixedString sBSDelayEffectParamsNameC("BSDelayEffect");
 
 const BSFixedString &BSDelayEffectParams::GetName() const {
     return sBSDelayEffectParamsNameC;

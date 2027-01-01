@@ -8,9 +8,13 @@
 #include "gamebryo/corelibs/nianimation/nifloatextradatacontroller.h"
 #include "gamebryo/corelibs/nianimation/niinterpolator.h"
 #include "gamebryo/corelibs/nimain/nicloningprocess.h"
+#include "gamebryo/corelibs/nimain/niextradata.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
+#include "gamebryo/corelibs/nimain/nitimecontroller.h"
 
+#undef BS_FILE
+#define BS_FILE "NiFloatExtraDataController.cpp"
 extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 NiFloatExtraDataController::NiFloatExtraDataController(const BSFixedString &kFloatExtraDataName) : NiExtraDataController(kFloatExtraDataName) {
@@ -46,6 +50,11 @@ NiObject *Create() {
 }
 
 }  // namespace CreateNS_NiFloatExtraDataController
+
+NiObject *NiFloatExtraDataController::CreateObject() {
+    AutoMemContext tempMemContext(MC_GB_ANIMATION, true, BS_FILE, 122);
+    return new NiFloatExtraDataController;
+}
 
 void NiFloatExtraDataController::LoadBinary(NiStream &kStream) {
     NiExtraDataController::LoadBinary(kStream);

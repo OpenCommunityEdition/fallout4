@@ -2,68 +2,6 @@
 #include <stdint.h>
 #include <intrin.h>
 
-// @f4 0x1428c6130
-// BSEffectShaderPropertyColorController::CreateClone   bseffectshaderpropertycolorcontroller.cpp:23
-namespace f4m_1428c6140 {
-extern __declspec(thread) uint32_t etMemContextS;
-extern int DAT_1438cce00;
-extern char DAT_1438cc980[];
-extern void MemoryManager_UpdateInitState(void* pool, int* initFlag) throw();
-extern void* MemoryManager_Allocate(void* pool, size_t size, uint32_t alignment, bool aligned) throw();
-extern void MemoryManager_Deallocate(void* pool, void* block, int flags) throw();
-extern const void* const DAT_14309d268[];
-
-// Sets the thread's current memory context for the lifetime of the scope.
-struct ScopedMemoryContext {
-    ScopedMemoryContext(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
-    ~ScopedMemoryContext() { etMemContextS = saved; }
-    uint32_t saved;
-};
-
-class BSEffectShaderPropertyColorController;
-extern void NiPoint3InterpController_ctor(BSEffectShaderPropertyColorController* controller) throw();
-extern void NiPoint3InterpController_CopyMembers(BSEffectShaderPropertyColorController* source, BSEffectShaderPropertyColorController* clone, void* cloning) throw();
-
-// src: RTTI (class key)
-class BSEffectShaderPropertyColorController {
-public: // members
-    static void* operator new(size_t size)
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        return MemoryManager_Allocate(DAT_1438cc980, size, 0, false);
-    }
-    static void operator delete(void* block)
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(DAT_1438cc980, block, 0);
-    }
-    BSEffectShaderPropertyColorController()
-    {
-        NiPoint3InterpController_ctor(this);
-        controlledVariable = 0;
-        vtable = DAT_14309d268;
-    }
-    BSEffectShaderPropertyColorController* CreateClone(void* cloning);
-
-    const void* const* vtable;
-    char baseData[0x48];
-    uint32_t controlledVariable;
-    uint32_t pad54;
-};
-
-// src: RTTI (vtable slot of BSEffectShaderPropertyColorController, NiObject clone)
-BSEffectShaderPropertyColorController* BSEffectShaderPropertyColorController::CreateClone(void* cloning)
-{
-    ScopedMemoryContext context(0x3b);
-    BSEffectShaderPropertyColorController* clone = new BSEffectShaderPropertyColorController;
-    NiPoint3InterpController_CopyMembers(this, clone, cloning);
-    clone->controlledVariable = controlledVariable;
-    return clone;
-}
-}   // namespace f4m_1428c6140
-
 // @f4 0x1428c6310
 // BSEffectShaderPropertyColorController::CreateObject   bseffectshaderpropertycolorcontroller.cpp:24
 namespace f4m_1428c6320 {

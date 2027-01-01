@@ -3,44 +3,6 @@
 #include <xmmintrin.h>
 #include <emmintrin.h>
 
-// @f4 0x141f7e9e0
-// hclBonePlanesConstraintSet::getTransformSetUsage   hclboneplanesconstraintsetcpu.cpp:113
-namespace f4m_141f7e9f0 {
-struct hclTransformSetUsage {
-    enum Component {
-        COMPONENT_TRANSLATION = 0,
-        COMPONENT_ROTATION = 1,
-    };
-};
-
-class hclTransformSetUsageTracker {
-public:
-    void flagTransformRead(unsigned int setIdx, unsigned int transformIdx, hclTransformSetUsage::Component comp);
-};
-
-struct Entry32_f7e9f0 {
-    char pad[0x12];
-    hkUint16 m_idx;
-    char pad2[0x20 - 0x14];
-};
-
-struct Obj_141f7e9f0 {
-    char pad[0x20];
-    hkArray<Entry32_f7e9f0> m_entries;
-    unsigned int m_setIdx;
-
-    void hclBonePlanesConstraintSet_getTransformSetUsage(hclTransformSetUsageTracker* tracker);
-};
-
-void Obj_141f7e9f0::hclBonePlanesConstraintSet_getTransformSetUsage(hclTransformSetUsageTracker* tracker) {
-    const int n = m_entries.getSize();
-    const Entry32_f7e9f0* entry = m_entries.begin();
-    for (int i = 0; i < n; ++i, ++entry) {
-        tracker->flagTransformRead(m_setIdx, entry->m_idx, hclTransformSetUsage::COMPONENT_ROTATION);
-    }
-}
-}   // namespace f4m_141f7e9f0
-
 // @f4 0x141f7ea50
 // hclBonePlanesConstraintSet::apply   hclboneplanesconstraintsetcpu.cpp:47
 namespace f4m_141f7ea60 {

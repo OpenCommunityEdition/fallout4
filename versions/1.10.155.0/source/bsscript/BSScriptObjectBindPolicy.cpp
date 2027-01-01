@@ -1,3 +1,9 @@
+#include <ctype.h>
+#include <float.h>
+#include <math.h>
+#include <stdlib.h>
+#include <string.h>
+#include <time.h>
 #include "bscore/bscoretypes.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstobjectarena.h"
@@ -132,6 +138,10 @@ void ObjectBindPolicy::HandleLoadedBinding(const BSTSmartPointer<Object, BSTSmar
     AutoMemContext memContext(MC_VM_BINDING, true, BS_FILE, 844);
     if (pBindInterface)
         pBindInterface->HandleLoadedBinding(apObj, auiCObjHandle, abLoadedFromDisk);
+}
+
+unsigned int ObjectBindPolicy::GetStringSaveSize(const BSFixedString &asStr) {
+    return static_cast<unsigned int>(strlen(asStr.QString())) + 2;
 }
 
 bool ObjectBindPolicy::WriteObjectHandle(BSStorage &arkStorage, const IHandleReaderWriter &akHandleReaderWriter,

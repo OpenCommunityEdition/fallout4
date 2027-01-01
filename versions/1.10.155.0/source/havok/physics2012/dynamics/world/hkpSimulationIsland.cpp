@@ -3,7 +3,8 @@
 #include "havok/physics2012/dynamics/world/hkpsimulationisland.h"
 #include "havok/source/physics/constraint/data/hkpconstraintinfo.h"
 
-hkpSimulationIsland::~hkpSimulationIsland() {}
+hkpSimulationIsland::~hkpSimulationIsland() {
+}
 
 void hkpSimulationIsland::isValid() {}
 

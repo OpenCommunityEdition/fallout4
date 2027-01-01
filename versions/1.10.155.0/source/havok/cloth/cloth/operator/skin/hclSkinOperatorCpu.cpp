@@ -1,3 +1,4 @@
+#include "havok/cloth/cloth/buffer/usage/hclbufferusagetracker.h"
 #include "havok/cloth/cloth/operator/skin/hclskinoperator.h"
 #include "havok/cloth/cloth/operator/skin/hclskinoperator.local.h"
 #include "havok/cloth/cloth/transformset/usage/hcltransformsetusagetracker.h"
@@ -5,9 +6,13 @@
 #include "havok/common/base/math/quaternion/hkquaternionf.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
 #include "havok/common/base/types/hkbasetypes.h"
+#include "havok/source/cloth/cloth/buffer/usage/hclbufferusage.h"
 #include "havok/source/cloth/cloth/cloth/hclclothinstance.h"
 #include "havok/source/cloth/cloth/transformset/usage/hcltransformsetusage.h"
 #include "havok/source/common/base/container/array/hkarray.h"
+
+hclSkinOperator::~hclSkinOperator() {
+}
 
 unsigned int hclSkinOperator::spuElfsSupported() const {
     return 1;
@@ -19,6 +24,32 @@ hkBool hclSkinOperator::spuSupported(const hclClothInstance *apHclClothInstance)
 
 const void *LinearBlendSkinning::getBones(const hclSkinningParameters &arHclSkinningParameters) {
     return arHclSkinningParameters.m_compositeMatrices;
+}
+
+void hclSkinOperator::getBufferUsage(hclBufferUsageTracker &tracker) const {
+    for (unsigned short vertex = m_startVertex; vertex < m_endVertex + 1; ++vertex) {
+        __int64 offset = static_cast<__int64>(vertex) - m_startVertex;
+        const unsigned short *influenceStarts = m_boneInfluenceStartPerVertex.begin();
+        int influenceCount = influenceStarts[offset + 1] - influenceStarts[offset];
+        if (!influenceCount)
+            continue;
+        if (m_skinPositions) {
+            tracker.flagVertexRead(m_inputBufferIndex, vertex, hclBufferUsage::COMPONENT_POSITION);
+            tracker.flagVertexWritten(m_outputBufferIndex, vertex, hclBufferUsage::COMPONENT_POSITION);
+        }
+        if (m_skinNormals) {
+            tracker.flagVertexRead(m_inputBufferIndex, vertex, hclBufferUsage::COMPONENT_NORMAL);
+            tracker.flagVertexWritten(m_outputBufferIndex, vertex, hclBufferUsage::COMPONENT_NORMAL);
+        }
+        if (m_skinTangents) {
+            tracker.flagVertexRead(m_inputBufferIndex, vertex, hclBufferUsage::COMPONENT_TANGENT);
+            tracker.flagVertexWritten(m_outputBufferIndex, vertex, hclBufferUsage::COMPONENT_TANGENT);
+        }
+        if (m_skinBiTangents) {
+            tracker.flagVertexRead(m_inputBufferIndex, vertex, hclBufferUsage::COMPONENT_BITANGENT);
+            tracker.flagVertexWritten(m_outputBufferIndex, vertex, hclBufferUsage::COMPONENT_BITANGENT);
+        }
+    }
 }
 
 void hclSkinOperator::getTransformSetUsage(hclTransformSetUsageTracker &arHclTransformSetUsageTracker) const {

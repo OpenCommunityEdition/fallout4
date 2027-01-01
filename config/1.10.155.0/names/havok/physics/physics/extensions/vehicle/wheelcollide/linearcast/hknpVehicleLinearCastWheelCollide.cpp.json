@@ -22,9 +22,7 @@
 "?castSingleWheel@hknpVehicleLinearCastWheelCollide@f4m_141f9c600@@UEBA?AVhkBool@@PEBVhknpVehicleInstance@2@EPEAVhknpWorld@2@AEAUhknpCollisionResult@2@@Z": "?castSingleWheel@hknpVehicleLinearCastWheelCollide@@UEBA?AVhkBool@@PEBVhknpVehicleInstance@@EPEAVhknpWorld@@AEAUhknpCollisionResult@@@Z",
 "?centerWheelContactPoint@hknpVehicleLinearCastWheelCollide@f4m_141f9c100@@QEBAXPEBVhknpVehicleInstance@2@EAEAUCollisionDetectionWheelOutput@hknpVehicleWheelCollide@2@@Z": "?centerWheelContactPoint@hknpVehicleLinearCastWheelCollide@@QEBAXPEBVhknpVehicleInstance@@EAEAUCollisionDetectionWheelOutput@hknpVehicleWheelCollide@@@Z",
 "?collideWheels@hknpVehicleLinearCastWheelCollide@f4m_141f9c170@@UEAAXMPEBVhknpVehicleInstance@2@PEAUCollisionDetectionWheelOutput@hknpVehicleWheelCollide@2@PEAVhknpWorld@2@@Z": "?collideWheels@hknpVehicleLinearCastWheelCollide@@UEAAXMPEBVhknpVehicleInstance@@PEAUCollisionDetectionWheelOutput@hknpVehicleWheelCollide@@PEAVhknpWorld@@@Z",
-"?createCylinderShape@f4m_141f9bf40@@YAPEAVhknpConvexShape@1@MMHAEBVhkVector4f@1@@Z": "?createCylinderShape@?A0x35188073@@YAPEAVhknpConvexShape@@MMHAEBVhkVector4f@@@Z",
 "?createWheelShape@hknpVehicleLinearCastWheelCollide@f4m_141f9be40@@QEAAPEAVhknpConvexShape@2@MM@Z": "?createWheelShape@hknpVehicleLinearCastWheelCollide@@QEAAPEAVhknpConvexShape@@MM@Z",
-"?createWheelShape@hknpVehicleLinearCastWheelCollide@f4m_141f9bf40@@QEAAPEAVhknpConvexShape@2@MM@Z": "?createWheelShape@hknpVehicleLinearCastWheelCollide@@QEAAPEAVhknpConvexShape@@MM@Z",
 "?getCollisionOutputFromCastResult@hknpVehicleLinearCastWheelCollide@f4m_141f9c8d0@@UEBAXPEBVhknpVehicleInstance@2@EAEBUhknpCollisionResult@2@PEAUhknpWorld@2@AEAUCollisionDetectionWheelOutput@hknpVehicleWheelCollide@2@@Z": "?getCollisionOutputFromCastResult@hknpVehicleLinearCastWheelCollide@@UEBAXPEBVhknpVehicleInstance@@EAEBUhknpCollisionResult@@PEAVhknpWorld@@AEAUCollisionDetectionWheelOutput@hknpVehicleWheelCollide@@@Z",
 "?getPointVelocity@hknpMotion@f4m_141f9c8d0@@QEBAXAEBVhkVector4f@@AEAV3@@Z": "?getPointVelocity@hknpMotion@@QEBAXAEBVhkVector4f@@AEAV2@@Z",
 "?hknpVehicleLinearCastWheelCollide_getCollisionOutputWithoutHit@f4m_141f9cbf0@@YAXPEAXPEAUContext_141f9cbf0@1@EPEAUOutput_141f9cbf0@1@@Z": "?getCollisionOutputWithoutHit@hknpVehicleLinearCastWheelCollide@@UEBAXPEBVhknpVehicleInstance@@EAEAUCollisionDetectionWheelOutput@hknpVehicleWheelCollide@@@Z",
@@ -33,7 +31,6 @@
 "?releaseReadAccess@hknpThreadSafetyCheck@f4m_141f9c8d0@@QEAAXXZ": "?releaseReadAccess@hknpThreadSafetyCheck@@QEAAXXZ",
 "?setTransformedInversePos@hkVector4f@f4m_141f9c100@@QEAAXAEBVhkTransformf@2@AEBV12@@Z": "?setTransformedInversePos@hkVector4f@@QEAAXAEBVhkTransformf@@AEBV1@@Z",
 "?setTransformedPos@hkVector4f@f4m_141f9c100@@QEAAXAEBVhkTransformf@2@AEBV12@@Z": "?setTransformedPos@hkVector4f@@QEAAXAEBVhkTransformf@@AEBV1@@Z",
-"?setWheelShapes@hknpVehicleLinearCastWheelCollide@f4m_141f9bf80@@QEAAXPEBVhknpVehicleInstance@2@AEBV?$hkArray@PEAVhknpShape@f4m_141f9bf80@@UhkContainerHeapAllocator@@@@@Z": "?setWheelShapes@hknpVehicleLinearCastWheelCollide@@QEAAXPEBVhknpVehicleInstance@@AEBV?$hkArray@PEAVhknpShape@@UhkContainerHeapAllocator@@@@@Z",
 "?updateWheelState@hknpVehicleLinearCastWheelCollide@f4m_141f9be40@@QEAAXPEBVhknpVehicleInstance@2@E@Z": "?updateWheelState@hknpVehicleLinearCastWheelCollide@@QEAAXPEBVhknpVehicleInstance@@E@Z",
 "hkContainerHeapAllocator_s_alloc": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A"
 }

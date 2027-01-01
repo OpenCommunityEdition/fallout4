@@ -1979,28 +1979,6 @@ void* BGSStoryTeller_scalar_deleting_destructor(void* object, uint32_t flags)
 }
 }   // namespace f4m_1407fcd60
 
-// @f4 0x142a6b4e0
-// `anonymous namespace'::`dynamic initializer for 'FindQuestLock''   bgsstoryteller.cpp:62
-namespace f4m_142a6b4f0 {
-extern uint32_t DAT_145a57ffc;
-
-void init_FindQuestLock()
-{
-    DAT_145a57ffc = 0;
-}
-}   // namespace f4m_142a6b4f0
-
-// @f4 0x142a6b4f0
-// `anonymous namespace'::`dynamic initializer for 'QuestArrayLock''   bgsstoryteller.cpp:60
-namespace f4m_142a6b500 {
-extern uint32_t DAT_145a57ff4;
-
-void init_QuestArrayLock()
-{
-    DAT_145a57ff4 = 0;
-}
-}   // namespace f4m_142a6b500
-
 // @f4 0x142bc2170
 // `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''
 namespace f4m_142bc2180 {

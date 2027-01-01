@@ -1,6 +1,5 @@
 {
 "2": {
-"?calculateContactPointsPosition@hknpMxContactJacobianUtil@f4m_1419982e0@@YAXAEBUhknpSolverInfo@@PEBU?$hknpMxContactJacobianBase@$00@2@AEBVhknpMotion@2@2PEIAUhkcdManifold4@2@@Z": "?calculateContactPointsPosition@hknpMxContactJacobianUtil@@YAXAEBUhknpSolverInfo@@PEBU?$hknpMxContactJacobianBase@$00@@AEBVhknpMotion@@2PEIAUhkcdManifold4@@@Z",
 "?scaleAngularPart@hknpMxContactJacobianUtil@f4m_141997e10@@YAXPEAU?$hknpMxContactJacobianBase@$00@2@HUhknpBodyId@2@AEBVhkVector4f@@M@Z": "?scaleAngularPart@hknpMxContactJacobianUtil@@YAXPEAU?$hknpMxContactJacobianBase@$00@@HUhknpBodyId@@AEBVhkVector4f@@M@Z"
 },
 "3": {
@@ -10,7 +9,6 @@
 "??$rotateDirection@$03@hkMxVectorUtil@f4m_141998ed0@@YAXAEBV?$hkMxQuaternionf@$03@@AEBV?$hkMxVectorf@$03@@AEAV3@@Z": "??$rotateDirection@$03@hkMxVectorUtil@@YAXAEBV?$hkMxQuaternionf@$03@@AEBV?$hkMxVectorf@$03@@AEAV2@@Z",
 "?DAT_143828570@f4m_141998ed0@@3T__m128@@B": "?g_vectorfConstants@@3QBT__m128@@B+0x120",
 "?hkHalf8Util_unpackInterleaved@f4m_141997c40@@YAXAEBVhkIntVector_141997c40@1@AEAVhkVector4f_141997c40@1@1@Z": "hkHalf8Util::unpackInterleaved",
-"?hknpMxContactJacobianUtil_disableContacts@f4m_141997cb0@@YAX_JH@Z": "?disableContacts@hknpMxContactJacobianUtil@@YAXPEAU?$hknpMxContactJacobianBase@$00@@H@Z",
 "?hknpMxContactJacobianUtil_scaleEffectiveMass@f4m_141997d10@@YAXPEIAUFogData@1@HPEIBM@Z": "?scaleEffectiveMass@hknpMxContactJacobianUtil@@YAXPEAU?$hknpMxContactJacobianBase@$00@@HAEBVhkVector4f@@@Z",
 "?scalePenetrations@hknpMxContactJacobianUtil@f4m_141997d80@@YAXPEAU?$hknpMxContactJacobianBase@$00@2@HAEBVhkVector4f@2@@Z": "?scalePenetrations@hknpMxContactJacobianUtil@@YAXPEAU?$hknpMxContactJacobianBase@$00@@HAEBVhkVector4f@@@Z"
 }

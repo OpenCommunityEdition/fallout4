@@ -5,6 +5,7 @@
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
 #include "bsmain/bspointerhandle.h"
+#include "bssystem/bsfixedstring.h"
 #include "game/ai/bgsactorevents.h"
 #include "game/ai/playercharacter.h"
 #include "game/interface/mapmarker.h"
@@ -33,6 +34,43 @@ const float PipboyMapData::UpdateQuestTargetFunctor::QUEST_LOCAL_UPDATE_DISTANCE
 const float PipboyMapData::UpdateQuestTargetFunctor::QUEST_UPDATE_DELAY_MS = 500.0f;
 const float PipboyMapData::PLAYER_ROTATION_UPDATE_THRESHOLD = 5.0f;
 const float PipboyMapData::PLAYER_UPDATE_DELAY_MS = 333.33f;
+
+const BSFixedString PipboyMapData::CurrWorldspaceNameKeySC("CurrWorldspace");
+const BSFixedString PipboyMapData::CurrCellNameKeySC("CurrCell");
+const BSFixedString PipboyMapData::WorldMapTextureKeySC("WorldMapTexture");
+const BSFixedString PipboyMapData::LocalMarkerKeySC("Local");
+const BSFixedString PipboyMapData::WorldMarkerKeySC("World");
+const BSFixedString PipboyMapData::PlayerMarkerKeySC("Player");
+const BSFixedString PipboyMapData::TravelLocationMarkersKeySC("Locations");
+const BSFixedString PipboyMapData::DoorMarkersKeySC("Doors");
+const BSFixedString PipboyMapData::QuestMarkersKeySC("Quests");
+const BSFixedString PipboyMapData::CustomMarkerKeySC("Custom");
+const BSFixedString PipboyMapData::PowerArmorMarkerKeySC("PowerArmor");
+const BSFixedString PipboyMapData::MarkerNameKeySC("Name");
+const BSFixedString PipboyMapData::MarkerIconTypeKeySC("Type");
+const BSFixedString PipboyMapData::MarkerPositionXKeySC("X");
+const BSFixedString PipboyMapData::MarkerPositionYKeySC("Y");
+const BSFixedString PipboyMapData::MarkerHeightStateKeySC("Height");
+const BSFixedString PipboyMapData::MarkerRotationKeySC("Rotation");
+const BSFixedString PipboyMapData::MarkerVisibleKeySC("Visible");
+const BSFixedString PipboyMapData::LocationFormIdKeySC("LocationFormId");
+const BSFixedString PipboyMapData::LocationMarkerFormIdKeySC("LocationMarkerFormId");
+const BSFixedString PipboyMapData::LocationDiscoveredFlagKeySC("Discovered");
+const BSFixedString PipboyMapData::QuestMarkerSharedFlagSC("Shared");
+const BSFixedString PipboyMapData::QuestMarkerOnDoorFlagSC("OnDoor");
+const BSFixedString PipboyMapData::QuestMarkerQuestIdSC("QuestId");
+const BSFixedString PipboyMapData::DungeonClearedStatusSC("ClearedStatus");
+const BSFixedString PipboyMapData::WorkshopOwnedSC("WorkshopOwned");
+const BSFixedString PipboyMapData::WorkshopPopulationSC("WorkshopPopulation");
+const BSFixedString PipboyMapData::WorkshopHappinessPctSC("WorkshopHappinessPct");
+const BSFixedString PipboyMapData::WorkshopLinkedLocationsSC("WorkshopLinkedLocations");
+const BSFixedString PipboyMapData::MapExtentsKeySC("Extents");
+const BSFixedString PipboyMapData::MapExtentsNorthWestXKeySC("NWX");
+const BSFixedString PipboyMapData::MapExtentsNorthWestYKeySC("NWY");
+const BSFixedString PipboyMapData::MapExtentsNorthEastXKeySC("NEX");
+const BSFixedString PipboyMapData::MapExtentsNorthEastYKeySC("NEY");
+const BSFixedString PipboyMapData::MapExtentsSouthWestXKeySC("SWX");
+const BSFixedString PipboyMapData::MapExtentsSouthWestYKeySC("SWY");
 
 const PipboyObject &PipboyMapData::GetPlayerMarker(MapMarker::MARKER_SCOPE aeScope) const {
     PipboyObject *pPipboyObject = 0;

@@ -1,8 +1,11 @@
 // The inline functions and templates of headers that the original's compiler wrote out for WorldCamera.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 #ifdef BETAVERSION
+namespace WorldCameraStates { class __declspec(dllexport) Exit; }
+namespace WorldCameraStates { class __declspec(dllexport) Transition; }
 class __declspec(dllexport) TransitionState;
 class __declspec(dllexport) IWorldCameraCallbacks;
+namespace WorldCameraStates { class __declspec(dllexport) World; }
 #endif
 
 #ifdef BETAVERSION

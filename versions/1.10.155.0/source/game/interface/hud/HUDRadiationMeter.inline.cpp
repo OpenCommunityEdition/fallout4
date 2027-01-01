@@ -98,6 +98,7 @@ template unsigned int BSTArray<BSTEventSink<BSTValueRequestEvent<CurrentRadsDisp
 template unsigned __int64 FixedLengthMemoryManagementPol<char, 16>::Allocate(unsigned __int64, char *&);
 template void BSTArray<BSTEventSink<CurrentRadsDisplayMagnitude> *, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTArray<BSTEventSink<BSTValueRequestEvent<CurrentRadsDisplayMagnitude>> *, BSTArrayHeapAllocator>::Clear(bool);
+template BSTValueEventSink<CurrentRadsDisplayMagnitude>::BSTEventValueData BSTValueEventSink<CurrentRadsDisplayMagnitude>::CopyEventData(CopyEventDataAction);
 template void BSStringT<char, 16, ::FixedLengthMemoryManagementPol>::CopyFrom(unsigned __int64, char const *, unsigned __int64);
 template void FixedLengthMemoryManagementPol<char, 16>::Deallocate(char *&);
 template void BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<CurrentRadsDisplayMagnitude>>::Destroy(BSTGlobalEvent::EventSource<CurrentRadsDisplayMagnitude> *);

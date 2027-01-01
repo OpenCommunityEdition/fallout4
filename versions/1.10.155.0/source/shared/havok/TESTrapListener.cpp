@@ -1,4 +1,6 @@
 #include "bscore/bsassert.h"
+#include "bscore/bsspinlock.h"
+#include "bscore/bstarray.h"
 #include "bsmain/bspointerhandle.h"
 #include "bsmain/xinisetting.h"
 #include "shared/formcomponents/tesform.h"
@@ -16,6 +18,9 @@ SettingT<INISettingCollection> fTrapHitEventDelayMS("fTrapHitEventDelayMS:Havok"
 SettingT<INISettingCollection> fTriggerEventDelayMS("fTriggerEventDelayMS:Havok", 500.0f);
 
 namespace ActiveTriggers {
+
+BSTArray<ActiveTriggers::TrapTriggerInfo, BSTArrayHeapAllocator> ActiveTriggersA;
+BSSpinLock TriggerDataLock;
 
 bool FindTrigger(const TrapTriggerInfo &arOne, const TrapTriggerInfo &arTwo) {
     return arOne.hTriggerRef == arTwo.hTriggerRef;

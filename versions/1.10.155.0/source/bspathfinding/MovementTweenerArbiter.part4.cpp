@@ -198,21 +198,6 @@ void MovementTweenerArbiter_Activate(MovementTweenerArbiter* object)
 }
 }   // namespace f4m_1424f6810
 
-// @f4 0x1424f6890
-// MovementTweenerArbiter::UpdateSmallDelta   movementtweenerarbiter.cpp:228
-namespace f4m_1424f68a0 {
-class MovementTweenerArbiter;
-
-void MovementTweenerArbiter_Update(MovementTweenerArbiter* object, void* first, void* second);
-
-// src: RTTI (slot 8 of MovementTweenerArbiter's vtable); the function's name is not known. Hands the two parts of the
-// record it is given (at +0xF0 and +0x130) on to MovementTweenerArbiter_Update.
-void MovementTweenerArbiter_UpdateSmallDelta(MovementTweenerArbiter* object, char* record)
-{
-    MovementTweenerArbiter_Update(object, record + 0xF0, record + 0x130);
-}
-}   // namespace f4m_1424f68a0
-
 // @f4 0x1424f68f0
 // MovementTweenerArbiter::InitTweeningCorrection   movementtweenerarbiter.cpp:196
 namespace f4m_1424f6900 {
@@ -785,63 +770,6 @@ void* MovementTweenerArbiter_scalar_deleting_destructor(void* apArg1, int apArg2
     return apArg1;
 }
 }   // namespace f4m_1424f7b80
-
-// @f4 0x142b3a050
-// `dynamic initializer for 'IMovementTweenerAgent::StageString''   movementtweenerarbiter.cpp:63
-namespace f4m_142b3a060 {
-class BSFixedString;
-
-extern BSFixedString IMovementTweenerAgent_StageString;
-extern void BSFixedString_ctor(BSFixedString* value, const char* text);
-extern void destroy_StageString();
-extern int atexit_f(void (*cleanup)());
-
-void init_StageString()
-{
-    BSFixedString_ctor(&IMovementTweenerAgent_StageString, "Tweener Stage");
-    atexit_f(destroy_StageString);
-}
-}   // namespace f4m_142b3a060
-
-// @f4 0x142b3a080
-// `dynamic initializer for 'IMovementQueryTweener::TypeString''   movementtweenerarbiter.cpp:62
-namespace f4m_142b3a090 {
-class BSFixedString;
-
-extern BSFixedString IMovementQueryTweener_TypeString;
-extern BSFixedString* BSFixedString_ctor(BSFixedString* string, const char* text);
-extern int atexit_f(void (*callback)());
-extern void destroy_TypeString();
-
-// src: The initializer's string literal supplies the name.
-void InitializeIMovementQueryTweenerFixedString()
-{
-    BSFixedString_ctor(&IMovementQueryTweener_TypeString, "IMovementQueryTweener");
-    atexit_f(destroy_TypeString);
-}
-}   // namespace f4m_142b3a090
-
-// @f4 0x142c025a0
-// `dynamic atexit destructor for 'IMovementTweenerAgent::StageString''
-namespace f4m_142c025b0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char IMovementTweenerAgent_StageString;
-void BSFixedString_dtor(void *object);
-
-void destroy_StageString() { BSFixedString_dtor(&IMovementTweenerAgent_StageString); }
-}   // namespace f4m_142c025b0
-
-// @f4 0x142c025b0
-// `dynamic atexit destructor for 'IMovementQueryTweener::TypeString''
-namespace f4m_142c025c0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char IMovementQueryTweener_TypeString;
-void BSFixedString_dtor(void *object);
-
-void destroy_TypeString() { BSFixedString_dtor(&IMovementQueryTweener_TypeString); }
-}   // namespace f4m_142c025c0
 
 // @f4 0x142c025c0
 // `anonymous namespace'::`dynamic atexit destructor for 'autoRegisterMovementTweenerArbiter''

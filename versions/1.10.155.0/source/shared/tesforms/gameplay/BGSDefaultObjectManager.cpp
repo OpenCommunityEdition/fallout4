@@ -4,8 +4,8 @@
 #include "bscore/bstevent.h"
 #include "shared/tesforms/gameplay/bgsdefaultobjectmanager.h"
 
-extern DEFAULT_OBJECT_DATA pDefaultObjectData[394];
 namespace DefaultObjectsReadyEvent { namespace { BSTEventSource<Event> &QEventSource(); } }
+extern DEFAULT_OBJECT_DATA pDefaultObjectData[394];
 
 namespace DefaultObjectsReadyEvent {
 

@@ -1,3 +1,4 @@
+#include "bscore/bsspinlock.h"
 #include "bshavok/bhkcollisionfilter.h"
 #include "bshavok/bhkcollisionfilterdefs.h"
 #include "bshavok/bhknpcollisionobject.h"
@@ -9,6 +10,13 @@
 
 SettingT<INISettingCollection> bRunProcessQueueTiming("bRunProcessQueueTiming:General", false);
 #endif
+
+namespace {
+
+BSSpinLock DeferredCellNodeLock;
+BSSpinLock ActiveQueueLock;
+
+}  // namespace
 
 TaskQueueInterface::TaskQueueInterface(BSPackedTaskQueue &apQueue, BSPackedTaskQueue &apSecondaryQueue) : pQueue(&apQueue),
                                        pSecondaryQueue(&apSecondaryQueue), pActiveQueue(&apQueue) {}

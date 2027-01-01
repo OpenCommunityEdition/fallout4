@@ -35,7 +35,6 @@
 "?target_1419eed20@f4m_1419eed20@@YAPEAXPEAXI@Z": "??_GhkThread@@QEAAPEAXI@Z",
 "?threadMain@hkgpJobQueue@f4m_1419ee700@@AEAAXXZ": "?threadMain@hkgpJobQueue@@AEAAXXZ",
 "?threadStart@hkgpJobQueue@f4m_1419edfb0@@CAPEAXPEAX@Z": "?threadStart@hkgpJobQueue@@CAPEAXPEAX@Z",
-"?waitForCompletion@hkgpJobQueue@f4m_1419ee4f0@@QEAAXXZ": "?waitForCompletion@hkgpJobQueue@@QEAAXXZ",
 "hkContainerHeapAllocator_s_alloc": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
 "hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "hkSemaphore_acquire": "?acquire@hkSemaphore@@QEAAXXZ",

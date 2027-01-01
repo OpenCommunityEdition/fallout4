@@ -526,23 +526,6 @@ int InitCreator_142a56c80() {
 }
 }   // namespace f4m_142a56c80
 
-// @f4 0x142a56d60
-// `dynamic initializer for 'kPackageDataRef2TypeName''   bgspackagedataref.cpp:45
-namespace f4m_142a56d70 {
-class BSFixedString;
-
-extern BSFixedString kPackageDataRef2TypeName_f;
-extern void BSFixedString_ctor_2(BSFixedString* value, const char* text);
-extern void destroy_kPackageDataRef2TypeName();
-extern int atexit_f(void (*cleanup)());
-
-void init_kPackageDataRef2TypeName()
-{
-    BSFixedString_ctor_2(&kPackageDataRef2TypeName_f, "SingleRef");
-    atexit_f(destroy_kPackageDataRef2TypeName);
-}
-}   // namespace f4m_142a56d70
-
 // @f4 0x142bb8760
 // `dynamic atexit destructor for 'BGSTypedItem<BGSAIWorldLocationPrimitive,BGSAIWorldLocation>::TypeName''
 namespace f4m_142bb8770 {
@@ -578,14 +561,3 @@ void destroy_autoRegBGSPackageDataRef()
     autoRegBGSPackageDataRef_f = &DAT_142ceec90;
 }
 }   // namespace f4m_142bb8790
-
-// @f4 0x142bb8790
-// `dynamic atexit destructor for 'kPackageDataRef2TypeName''
-namespace f4m_142bb87a0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char kPackageDataRef2TypeName_f;
-void BSFixedString_dtor(void *object);
-
-void destroy_kPackageDataRef2TypeName() { BSFixedString_dtor(&kPackageDataRef2TypeName_f); }
-}   // namespace f4m_142bb87a0

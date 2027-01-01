@@ -142,32 +142,3 @@ void SkyObject_InitSkyObj(Object* apArg1, Object4* apArg2)
     }
 }
 }   // namespace f4m_140658c10
-
-// @f4 0x140658cd0
-// SkyObject::SetDisplayObject   skyobject.cpp:73
-namespace f4m_140658ce0 {
-extern "C" void SkyObject_SetDisplayObject(void* rcx, uint8_t r8)
-{
-    struct InnerStruct {
-        uint8_t unk00[0x108];
-        uint64_t value;
-    };
-
-    struct OuterStruct {
-        uint8_t unk00[0x8];
-        InnerStruct* inner;
-    };
-
-    OuterStruct* outer = (OuterStruct*)rcx;
-    InnerStruct* inner = outer->inner;
-
-    if (r8 != 0)
-    {
-        inner->value |= 0x20;
-    }
-    else
-    {
-        inner->value &= 0xffffffffffffffdf;
-    }
-}
-}   // namespace f4m_140658ce0

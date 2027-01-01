@@ -1,7 +1,9 @@
 #include "bscore/bstarray.h"
+#include "bsmain/bspointerhandle.h"
 #include "bsmain/setting.h"
 #include "bspathfinding/bspathinglocation.h"
 #include "bspathfinding/bspathinglockdata.h"
+#include "bspathfinding/bspathinglosgridmap.h"
 #include "bssystem/bstcreatefactory.h"
 #include "game/ai/actor.h"
 #include "game/ai/actorstate.h"
@@ -41,6 +43,7 @@
 
 extern SettingT<GameSettingCollection> fCombatSearchLocationCheckDistance;
 extern SettingT<GameSettingCollection> fCombatSearchLocationLOSGoalHeuristic;
+extern SettingT<GameSettingCollection> fCombatSearchCheckInterruptInitialTime;
 extern SettingT<GameSettingCollection> fCombatSearchInvestigateTime;
 extern SettingT<GameSettingCollection> fCombatSearchLookTime;
 
@@ -97,6 +100,10 @@ void CombatBehaviorTreeSearch::Initialize() {
 }
 
 CombatBehaviorTreeSearch SearchTree;
+
+void CombatBehaviorContextSearch::Enter() {
+    CheckInterruptTimer.Reset(fCombatSearchCheckInterruptInitialTime.Float());
+}
 
 void CombatBehaviorContextSearch::Exit() {
     CombatBehaviorController::QCurrentThread()->QController()->QCombatController()->ClearStance();
@@ -158,7 +165,13 @@ void CombatBehaviorSearch::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
     CheckTimer.LoadGame(apLoadGameBuffer);
 }
 
+CombatPathingGoalPolicySearchWander::CombatPathingGoalPolicySearchWander(const BSPointerHandle<Actor> &arhActor, const BSTSmartPointer<BSPathingLOSGridMap> &arspLOSGridMap) : hActor(arhActor), spLOSGridMap(arspLOSGridMap) {}
+
 AutoRegisterCombatPathingRequestGeneric<CombatPathingGoalPolicySearchWander, CombatPathingSearchPolicyStandard, CombatPathDestinationNone> autoRegisterCombatPathingRequestSearchWander;
+
+float CombatPathingGoalPolicySearchWander::GetHeuristic(const CombatNavmeshSearchNode &arNode) {
+    return (arNode.Location - WanderLocation).Length();
+}
 
 void CombatPathingGoalPolicySearchWander::SaveGame(BGSSaveGameBuffer *apSaveGameBuffer) const {
     apSaveGameBuffer->SaveFormID(hActor, 0);
@@ -177,6 +190,8 @@ void CombatBehaviorSearchWander::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) c
 void CombatBehaviorSearchWander::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
     CombatObject::Load(apLoadGameBuffer, spPath);
 }
+
+CombatPathingGoalPolicyInvestigateLocation::CombatPathingGoalPolicyInvestigateLocation(CombatCoverSearch *apCoverSearch, float afLOSDistance) : CombatPathingGoalPolicyFindCover(apCoverSearch), fLOSDistance(afLOSDistance) {}
 
 AutoRegisterCombatPathingRequestGeneric<CombatPathingGoalPolicyInvestigateLocation, CombatPathingSearchPolicyStandard, CombatPathDestinationLocation> autoRegisterCombatPathingRequestInvestigateLocation;
 

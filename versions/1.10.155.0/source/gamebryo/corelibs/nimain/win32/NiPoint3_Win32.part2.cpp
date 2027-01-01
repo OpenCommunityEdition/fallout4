@@ -90,45 +90,6 @@ void NiPoint3::PointsEqualFloatTimesPoints(NiPoint3* __restrict result, float sc
 }
 }   // namespace f4m_141bc5950
 
-// @f4 0x141bc5aa0
-// NiPoint3::PointsPlusEqualFloatTimesPoints   nipoint3_win32.cpp:107
-namespace f4m_141bc5ab0 {
-class NiPoint3
-{
-public:
-    float x;  // +0x0
-    float y;  // +0x4
-    float z;  // +0x8
-
-    NiPoint3() {}
-    NiPoint3(float fX, float fY, float fZ) { x = fX; y = fY; z = fZ; }
-
-    NiPoint3& operator+=(const NiPoint3& pt)
-    {
-        x += pt.x;
-        y += pt.y;
-        z += pt.z;
-        return *this;
-    }
-
-    static void PointsPlusEqualFloatTimesPoints(NiPoint3* pkDst, float f, const NiPoint3* pkSrc, unsigned int uiVerts);
-};
-
-inline NiPoint3 operator*(float fScalar, const NiPoint3& pt)
-{
-    return NiPoint3(fScalar * pt.x, fScalar * pt.y, fScalar * pt.z);
-}
-
-// src: PC_PDB_2019 0x141bc5ab0
-void NiPoint3::PointsPlusEqualFloatTimesPoints(NiPoint3* pkDst, float f, const NiPoint3* pkSrc, unsigned int uiVerts)
-{
-    for (unsigned int i = 0; i < uiVerts; i++)
-    {
-        pkDst[i] += f * pkSrc[i];
-    }
-}
-}   // namespace f4m_141bc5ab0
-
 // @f4 0x141bc5c50
 // NiPoint3::WeightedPointsPlusWeightedPoints   nipoint3_win32.cpp:115
 namespace f4m_141bc5c60 {

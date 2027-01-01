@@ -1,14 +1,4 @@
 {
-"2": {
-"??0NiObject@f4m_141c475f0@@IEAA@XZ": "??0NiObject@@IEAA@XZ",
-"??_7NiUVData@f4m_141c475f0@@6B@": "??_7NiUVData@@6B@",
-"?Allocate@MemoryManager@f4m_141c475f0@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
-"?CreateObject@NiUVData@f4m_141c475f0@@SAPEAVNiObject@2@XZ": "?CreateObject@NiUVData@@SAPEAVNiObject@@XZ",
-"?DAT_1438cc980@f4m_141c475f0@@3PADA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@f4m_141c475f0@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?UpdateInitState@MemoryManager@f4m_141c475f0@@KAXPEADPEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?etMemContextS@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
-},
 "3": {
 "??1NiUVData@f4m_141c47730@@UEAA@XZ": "??1NiUVData@@UEAA@XZ",
 "??_7NiRefObject@f4m_141c47730@@6B@": "??_7NiRefObject@@6B@",
@@ -18,7 +8,6 @@
 "?IsEqual@NiObject@f4m_141c47440@@UEAA_NPEAV12@@Z": "?IsEqual@NiObject@@UEAA_NPEAV1@@Z",
 "?IsEqual@NiUVData@f4m_141c47440@@UEAA_NPEAVNiObject@2@@Z": "?IsEqual@NiUVData@@UEAA_NPEAVNiObject@@@Z",
 "?LoadBinary@NiUVData@f4m_141c47000@@UEAAXAEAVNiStream@2@@Z": "?LoadBinary@NiUVData@@UEAAXAEAVNiStream@@@Z",
-"?NiAnimationKey_GuaranteeKeyAtStartAndEnd@f4m_141c47af0@@YA_KII_K0MM@Z": "?GuaranteeKeyAtStartAndEnd@NiAnimationKey@@SAXW4KeyContent@1@W4KeyType@1@AEAPEAV1@AEAIMM@Z",
 "?NiAnimationKey_ms_deletes@f4m_141c47730@@3PAP6AXPEAX@ZA": "?ms_deletes@NiAnimationKey@@1PAP6AXPEAV1@@ZA",
 "?NiAnimationKey_ms_deletes@f4m_141c47840@@3PAP6AXPEAVNiAnimationKey@1@@ZA": "?ms_deletes@NiAnimationKey@@1PAP6AXPEAV1@@ZA",
 "?NiAnimationKey_ms_deletes@f4m_141c47950@@3PAP6AXPEAVNiAnimationKey@1@@ZA": "?ms_deletes@NiAnimationKey@@1PAP6AXPEAV1@@ZA",
@@ -28,12 +17,10 @@
 "?NiAnimationKey_ms_keysizes@f4m_141c47840@@3PAEA": "?ms_keysizes@NiAnimationKey@@1PAEA",
 "?NiAnimationKey_ms_keysizes@f4m_141c47950@@3PAEA": "?ms_keysizes@NiAnimationKey@@1PAEA",
 "?NiAnimationKey_ms_loaders@f4m_141c47000@@3PAP6APEAVNiFloatKey@1@AEAVNiStream@1@I@ZA": "?ms_loaders@NiAnimationKey@@1PAP6APEAV1@AEAVNiStream@@I@ZA",
-"?NiAnimationKey_ms_saves@f4m_141c472a0@@3PAP6AXAEAVNiStream@1@PEAVNiAnimationKey@1@I@ZA": "?ms_saves@NiAnimationKey@@1PAP6AXAEAVNiStream@@PEAV1@I@ZA",
 "?NiObject_LoadBinary@f4m_141c47000@@YAXPEAVNiObject@1@AEAVNiStream@1@@Z": "?LoadBinary@NiObject@@UEAAXAEAVNiStream@@@Z",
 "?NiObject_ms_RTTI@f4m_142af1d30@@3PAEA": "?ms_RTTI@NiObject@@2VNiRTTI@@B",
 "?NiRTTI_ctor@f4m_142af1d30@@YAXPEAEPEBDPEBE@Z": "??0NiRTTI@@QEAA@PEBDPEBV0@@Z",
 "?NiRefObject_ms_uiObjects@f4m_141c47730@@3JC": "?ms_uiObjects@NiRefObject@@0IA",
-"?NiUVData_GuaranteeKeysAtStartAndEnd@f4m_141c47af0@@YAXPEAUObservedLayout1@1@MM@Z": "?GuaranteeKeysAtStartAndEnd@NiUVData@@QEAAXMM@Z",
 "?NiUVData_ReplaceUOffsetAnim@f4m_141c47000@@YAXPEAVNiUVData@1@PEAVNiFloatKey@1@IW4KeyType@NiAnimationKey@1@@Z": "?ReplaceUOffsetAnim@NiUVData@@QEAAXPEAVNiFloatKey@@IW4KeyType@NiAnimationKey@@@Z",
 "?NiUVData_ReplaceUTilingAnim@f4m_141c47000@@YAXPEAVNiUVData@1@PEAVNiFloatKey@1@IW4KeyType@NiAnimationKey@1@@Z": "?ReplaceUTilingAnim@NiUVData@@QEAAXPEAVNiFloatKey@@IW4KeyType@NiAnimationKey@@@Z",
 "?NiUVData_ReplaceVOffsetAnim@f4m_141c47000@@YAXPEAVNiUVData@1@PEAVNiFloatKey@1@IW4KeyType@NiAnimationKey@1@@Z": "?ReplaceVOffsetAnim@NiUVData@@QEAAXPEAVNiFloatKey@@IW4KeyType@NiAnimationKey@@@Z",
@@ -43,8 +30,6 @@
 "?ReplaceUOffsetAnim@NiUVData@f4m_141c477b0@@QEAAXPEAVNiFloatKey@2@IW4KeyType@NiAnimationKey@2@@Z": "?ReplaceUOffsetAnim@NiUVData@@QEAAXPEAVNiFloatKey@@IW4KeyType@NiAnimationKey@@@Z",
 "?ReplaceUTilingAnim@NiUVData@f4m_141c47950@@QEAAXPEAVNiFloatKey@2@IW4KeyType@NiAnimationKey@2@@Z": "?ReplaceUTilingAnim@NiUVData@@QEAAXPEAVNiFloatKey@@IW4KeyType@NiAnimationKey@@@Z",
 "?ReplaceVOffsetAnim@NiUVData@f4m_141c47840@@QEAAXPEAVNiFloatKey@2@IW4KeyType@NiAnimationKey@2@@Z": "?ReplaceVOffsetAnim@NiUVData@@QEAAXPEAVNiFloatKey@@IW4KeyType@NiAnimationKey@@@Z",
-"?SaveBinary@NiObject@f4m_141c472a0@@UEAAXAEAVNiStream@2@@Z": "?SaveBinary@NiObject@@UEAAXAEAVNiStream@@@Z",
-"?SaveBinary@NiUVData@f4m_141c472a0@@UEAAXAEAVNiStream@2@@Z": "?SaveBinary@NiUVData@@UEAAXAEAVNiStream@@@Z",
 "?init_ms_RTTI@f4m_142af1d30@@YAXXZ": "`dynamic initializer for 'NiUVData::ms_RTTI''",
 "DAT_140000000": "_sub_140000000",
 "__ImageBase": "_sub_140000000"

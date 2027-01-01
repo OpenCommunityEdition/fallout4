@@ -47,6 +47,13 @@ float NiStepPosKey::ComputeMaxCurvature(NiAnimationKey *, unsigned int) {
     return 0.0f;
 }
 
+void NiStepPosKey::Copy(NiAnimationKey *pkNewKey, const NiAnimationKey *pkOrigKey) {
+    pkNewKey->SetTime(pkOrigKey->GetTime());
+    pkNewKey[1].SetTime(pkOrigKey[1].GetTime());
+    pkNewKey[2].SetTime(pkOrigKey[2].GetTime());
+    pkNewKey[3].SetTime(pkOrigKey[3].GetTime());
+}
+
 void NiStepPosKey::DeleteArray(NiAnimationKey *pkKeyArray) {
     if (pkKeyArray) {
         NiAnimationKey *rbx = &pkKeyArray[-1];
@@ -59,6 +66,17 @@ void NiStepPosKey::Interpolate(float fTime, const NiAnimationKey *pkKey0, const 
         *static_cast<NiPoint3 *>(pvResult) = static_cast<const NiStepPosKey *>(pkKey0)->m_Pos;
     else
         *static_cast<NiPoint3 *>(pvResult) = static_cast<const NiStepPosKey *>(pkKey1)->m_Pos;
+}
+
+void NiStepPosKey::InterpolateD1(float fTime, const NiAnimationKey *pKey0, const NiAnimationKey *pKey1, void *pResult) {
+    *static_cast<NiPoint3 *>(pResult) = static_cast<const NiStepPosKey *>(pKey0)->m_Pos - *reinterpret_cast<const NiPoint3A *>(&pKey1[1]);
+}
+
+NiAnimationKey *NiStepPosKey::CreateFromStream(NiStream &stream, unsigned int uiNumKeys) {
+    NiStepPosKey *pkStepPosKeys = new NiStepPosKey[uiNumKeys];
+    for (unsigned int ui = 0; ui < uiNumKeys; ++ui)
+        pkStepPosKeys[ui].LoadBinary(stream);
+    return pkStepPosKeys;
 }
 
 void NiStepPosKey::LoadBinary(NiStream &stream) {

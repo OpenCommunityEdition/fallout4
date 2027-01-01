@@ -17,3 +17,7 @@ template unsigned int BSTArray<HUDModeType, BSTArrayHeapAllocator>::AddUninitial
 template HUDModeType const & BSTArray<HUDModeType, BSTArrayHeapAllocator>::GetLast() const;
 template bool BSTArray<HUDModeType, BSTArrayHeapAllocator>::InitialReserve(unsigned int);
 template bool BSTArray<HUDModeType, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
+
+#ifdef BETAVERSION
+template HUDModeType const & mustDerefHelper::mustDerefT<HUDModeType>(HUDModeType const *, char const *);
+#endif

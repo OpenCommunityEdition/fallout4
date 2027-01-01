@@ -37,7 +37,6 @@
 "?hkbCharacter_activateInternal@f4m_14198d0e0@@YAXPEAUObject_14198d0e0@1@PEAX@Z": "?activateInternal@hkbCharacter@@AEAAXPEBVhkbContext@@@Z",
 "?hkbCharacter_clearLuaState@f4m_14198cba0@@YAXPEAUTask_14198cba0@1@@Z": "?clearLuaState@hkbCharacter@@QEAAXXZ",
 "?hkbCharacter_connectLuaDebugger@f4m_14198cba0@@YA_NPEAUOuter_14198cca0@1@@Z": "?connectLuaDebugger@hkbCharacter@@QEAA_NXZ",
-"?hkbCharacter_connectLuaDebugger@f4m_14198cca0@@YA_NPEAUOuter_14198cca0@1@@Z": "?connectLuaDebugger@hkbCharacter@@QEAA_NXZ",
 "?hkbCharacter_disconnectLuaDebugger@f4m_14198cba0@@YAXPEAUObject_14198cce0@1@@Z": "?disconnectLuaDebugger@hkbCharacter@@QEAAXXZ",
 "?hkbCharacter_getFilenameFromFunction@f4m_14198cd20@@YA_K_J_KPEA_K@Z": "?getFilenameFromFunction@hkbCharacter@@QEBA?AVhkStringPtr@@AEBV2@@Z",
 "?hkbCharacter_getLineNumberFromFunction@f4m_14198cdd0@@YAHPEAULookupContext_14198cdd0@1@PEA_K@Z": "?getLineNumberFromFunction@hkbCharacter@@QEBAHAEBVhkStringPtr@@@Z",
@@ -54,7 +53,6 @@
 "?hkbLuaBase_callLua@f4m_14198d0e0@@YAXPEAUEventData_14198d0e0@1@II@Z": "?callLua@hkbLuaBase@@SAHPEBVLuaOptions@1@_NPEA_N@Z",
 "?hkbLuaBase_getFileInfoFromFunction@f4m_14198cd20@@YA_K_K00@Z": "?getFileInfoFromFunction@hkbLuaBase@@SAHPEAXPEBDAEAULuaFileInfo@1@@Z",
 "?hkbLuaBase_getFileInfoFromFunction@f4m_14198cdd0@@YAHPEAX_KPEAULookupResult_14198cdd0@1@@Z": "?getFileInfoFromFunction@hkbLuaBase@@SAHPEAXPEBDAEAULuaFileInfo@1@@Z",
-"?hkbLuaBase_initDebugger@f4m_14198cca0@@YA_NPEAXI@Z": "?initDebugger@hkbLuaBase@@SA_NPEAXH@Z",
 "?hkbLuaBase_initLua@f4m_14198cba0@@YA_KXZ": "?initLua@hkbLuaBase@@SAPEAXXZ"
 }
 }

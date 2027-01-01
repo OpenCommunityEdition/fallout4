@@ -18,25 +18,6 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 
-// @f4 0x14259bda0
-// BSPlatform::ConvertBdk   bsbdkhelpers.cpp:38
-namespace f4m_14259bdb0 {
-uint8_t BSPlatform_ConvertBdk(int value)
-{
-    switch (value)
-    {
-    case 1: return 0;
-    case 2: return 1;
-    case 3: return 2;
-    case 4: return 6;
-    case 5: return 3;
-    case 6: return 4;
-    case 7: return 5;
-    default: return 8;
-    }
-}
-}   // namespace f4m_14259bdb0
-
 // @f4 0x14259be00
 // BSPlatform::GetBDKPlatform   bsbdkhelpers.cpp:61
 namespace f4m_14259be10 {
@@ -55,97 +36,6 @@ int ReverseThreeWayIndex(int value)
     }
 }
 }   // namespace f4m_14259be10
-
-// @f4 0x14259be30
-// BSPlatform::GetBDKAbuseType   bsbdkhelpers.cpp:79
-namespace f4m_14259be40 {
-// src: reasoned name. The only caller passes the result as the reason of a "bnet::Ugc::Flag" request from BSModsManager;
-// reasons 1..7 carry over unchanged and anything else becomes 0.
-int ToBNetUgcFlagReason(int reason)
-{
-    switch (reason) {
-    case 0: return 0;
-    case 1: return 1;
-    case 2: return 2;
-    case 3: return 3;
-    case 4: return 4;
-    case 5: return 5;
-    case 6: return 6;
-    case 7: return 7;
-    default: return 0;
-    }
-}
-}   // namespace f4m_14259be40
-
-// @f4 0x14259bea0
-// BSPlatform::GetBDKSortType   bsbdkhelpers.cpp:102
-namespace f4m_14259beb0 {
-// Maps a kind to a value (1 -> 1; 2 -> 2; 3 -> 3; 4 -> 4; 5 -> 5; 6 -> 6; 7 -> 7; 8 -> 8; 9 -> 9; 10 -> 10; 11 ->
-// 11; 12 -> 12; 13 -> 13; 14 -> 14; 15 -> 15; 16 -> 16; anything else -> 0). Real names unknown.
-
-int32_t BSPlatform_GetBDKSortType(int32_t kind)
-{
-    switch (kind) {
-    case 1:
-        return 1;
-    case 2:
-        return 2;
-    case 3:
-        return 3;
-    case 4:
-        return 4;
-    case 5:
-        return 5;
-    case 6:
-        return 6;
-    case 7:
-        return 7;
-    case 8:
-        return 8;
-    case 9:
-        return 9;
-    case 10:
-        return 10;
-    case 11:
-        return 11;
-    case 12:
-        return 12;
-    case 13:
-        return 13;
-    case 14:
-        return 14;
-    case 15:
-        return 15;
-    case 16:
-        return 16;
-    case 0:
-        return 0;
-    default:
-        return 0;
-    }
-}
-}   // namespace f4m_14259beb0
-
-// @f4 0x14259bf80
-// BSPlatform::GetBDKLanguageFromBGSLanguage   bsbdkhelpers.cpp:150
-namespace f4m_14259bf90 {
-extern "C" __declspec(dllimport) int __stdcall _stricmp(const char*, const char*);
-extern "C" const char DAT_14303c70c;
-extern "C" const char DAT_14303c714;
-extern "C" const char DAT_14303c71c;
-extern "C" const char DAT_14303c724;
-
-extern "C" const char* BSPlatform_GetBDKLanguageFromBGSLanguage(const char* name)
-{
-    if (_stricmp(name, &DAT_14303c70c) == 0) {
-        return &DAT_14303c714;
-    }
-    if (_stricmp(name, &DAT_14303c71c) == 0) {
-        return &DAT_14303c724;
-    }
-    return name;
-}
-}   // namespace f4m_14259bf90
 
 // @f4 0x14259bfe0
 // BSPlatform::GetBNetPlatform   bsbdkhelpers.cpp:173

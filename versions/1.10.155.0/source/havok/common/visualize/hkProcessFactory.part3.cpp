@@ -131,64 +131,6 @@ void hkProcessFactorycreate_f(void)
 }
 }   // namespace f4m_1419d1200
 
-// @f4 0x1419d14e0
-// hkProcessFactory::`scalar deleting destructor'
-namespace f4m_1419d14f0 {
-extern "C" void* (__stdcall* imp_TlsGetValue)(unsigned long dwTlsIndex);   // __imp_TlsGetValue
-extern unsigned long hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
-class hkMemoryAllocator {
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-};
-class hkMemoryRouter {
-public:
-    static hkMemoryRouter& getInstance() { return *static_cast<hkMemoryRouter*>(imp_TlsGetValue(hkMemoryRouter_s_memoryRouter)); }
-    hkMemoryAllocator& heap() { return *m_heap; }
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    hkMemoryAllocator* m_heap;   // 58
-};
-
-class hkReferencedObject {
-public:
-    virtual ~hkReferencedObject();
-    uint16_t m_referenceCount;    // 08
-    uint16_t m_memSizeAndFlags;   // 0a
-    uint32_t m_pad;
-};
-template <class T> class hkSingleton { public: virtual ~hkSingleton(); };
-class hkProcessFactory : public hkReferencedObject, public hkSingleton<hkProcessFactory> {
-public:
-    static void operator delete(void* p, size_t nbytes) {
-        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
-        hkMemoryRouter::getInstance().heap().blockFree(p, (b->m_memSizeAndFlags == 0xffff) ? static_cast<int>(nbytes) : b->m_memSizeAndFlags);
-    }
-    virtual ~hkProcessFactory();
-    void* hkProcessFactory_scalar_deleting_destructor(unsigned flags);   // scalar deleting destructor
-    uint64_t m_name2creationFunction[2];
-    uint64_t m_unk28;
-};
-
-// src: PC_PDB_2019 0x1419d14f0
-void* hkProcessFactory::hkProcessFactory_scalar_deleting_destructor(unsigned flags) {
-    this->hkProcessFactory::~hkProcessFactory();
-    if (flags & 1)
-        hkProcessFactory::operator delete(this, sizeof(hkProcessFactory));
-    return this;
-}
-}   // namespace f4m_1419d14f0
-
 // @f4 0x142ae68a0
 // `dynamic initializer for 'hkSingletonRegisterhkProcessFactory''   hkprocessfactory.cpp:105
 namespace f4m_142ae68b0 {

@@ -1,6 +1,7 @@
 #include "bscore/memoryheap.h"
 #include "scaleform/gfx/as3/abc/as3_abc.h"
 #include "scaleform/gfx/as3/abc/as3_abc_type.h"
+#include "scaleform/gfx/as3/as3_aotc2execute.h"
 #include "scaleform/gfx/as3/as3_avmbitmap.h"
 #include "scaleform/gfx/as3/as3_avmbutton.h"
 #include "scaleform/gfx/as3/as3_avmdisplayobj.h"
@@ -11,14 +12,18 @@
 #include "scaleform/gfx/as3/as3_avmstage.local.h"
 #include "scaleform/gfx/as3/as3_avmstatictext.h"
 #include "scaleform/gfx/as3/as3_avmtextfield.h"
+#include "scaleform/gfx/as3/as3_flashui.h"
 #include "scaleform/gfx/as3/as3_gc.h"
 #include "scaleform/gfx/as3/as3_gfxvalueimpl.local.h"
+#include "scaleform/gfx/as3/as3_index.h"
 #include "scaleform/gfx/as3/as3_instance.h"
 #include "scaleform/gfx/as3/as3_intervaltimer.h"
+#include "scaleform/gfx/as3/as3_marshalling.h"
 #include "scaleform/gfx/as3/as3_movieroot.h"
 #include "scaleform/gfx/as3/as3_object.h"
 #include "scaleform/gfx/as3/as3_slot.h"
 #include "scaleform/gfx/as3/as3_socketbuffer.h"
+#include "scaleform/gfx/as3/as3_stringmanager.h"
 #include "scaleform/gfx/as3/as3_tracer.h"
 #include "scaleform/gfx/as3/as3_traits.h"
 #include "scaleform/gfx/as3/as3_traits.local.h"
@@ -29,14 +34,23 @@
 #include "scaleform/gfx/as3/as3_vtable.h"
 #include "scaleform/gfx/as3/as3_xmlsupport.local.h"
 #include "scaleform/gfx/as3/obj/as3_obj_boolean.h"
+#include "scaleform/gfx/as3/obj/as3_obj_function.h"
+#include "scaleform/gfx/as3/obj/as3_obj_global.h"
 #include "scaleform/gfx/as3/obj/as3_obj_int.h"
+#include "scaleform/gfx/as3/obj/as3_obj_namespace.h"
 #include "scaleform/gfx/as3/obj/as3_obj_number.h"
+#include "scaleform/gfx/as3/obj/as3_obj_qname.h"
 #include "scaleform/gfx/as3/obj/as3_obj_string.h"
 #include "scaleform/gfx/as3/obj/as3_obj_uint.h"
 #include "scaleform/gfx/as3/obj/as3_obj_xml.h"
 #include "scaleform/gfx/as3/obj/as3_obj_xmllist.h"
 #include "scaleform/gfx/as3/obj/display/as3_obj_display_displayobject.h"
+#include "scaleform/gfx/as3/obj/events/as3_obj_events_eventdispatcher.h"
+#include "scaleform/gfx/as3/obj/sensors/as3_obj_sensors_accelerometer.h"
+#include "scaleform/gfx/as3/obj/sensors/as3_obj_sensors_geolocation.h"
+#include "scaleform/gfx/as3/obj/text/as3_obj_text_stylesheet.h"
 #include "scaleform/gfx/gfx_asmovierootbase.h"
+#include "scaleform/gfx/gfx_asstring.h"
 #include "scaleform/gfx/gfx_button.h"
 #include "scaleform/gfx/gfx_displayobjcontainer.h"
 #include "scaleform/gfx/gfx_displayobject.h"
@@ -52,15 +66,28 @@
 #include "scaleform/gfx/gfx_resource.h"
 #include "scaleform/gfx/gfx_shape.h"
 #include "scaleform/gfx/gfx_statictext.h"
+#include "scaleform/gfx/gfx_textfield.h"
 #include "scaleform/gfx/gfx_types.h"
+#include "scaleform/gfx/text/text_stylesheet.h"
+#include "scaleform/kernel/sf_allocator.h"
+#include "scaleform/kernel/sf_allocinfo.h"
+#include "scaleform/kernel/sf_ampinterface.h"
 #include "scaleform/kernel/sf_array.h"
 #include "scaleform/kernel/sf_arraypaged.h"
+#include "scaleform/kernel/sf_autoptr.h"
+#include "scaleform/kernel/sf_file.h"
 #include "scaleform/kernel/sf_hash.h"
 #include "scaleform/kernel/sf_list.h"
+#include "scaleform/kernel/sf_log.h"
 #include "scaleform/kernel/sf_memory.h"
 #include "scaleform/kernel/sf_memoryheap.h"
+#include "scaleform/kernel/sf_refcount.h"
 #include "scaleform/kernel/sf_string.h"
+#include "scaleform/render/render_image.h"
+#include "scaleform/render/render_types2d.h"
 
+namespace Scaleform { namespace GFx { namespace AS3 { void FindGOProperty(Scaleform::GFx::AS3::PropRef &, Scaleform::GFx::AS3::VM &, const Scaleform::ArrayLH<Scaleform::GFx::AS3::Instances::fl::GlobalObject *, 2, Scaleform::ArrayDefaultPolicy> &, const Scaleform::GFx::AS3::Multiname &, const Scaleform::GFx::AS3::ClassTraits::Traits *); } } }
+namespace Scaleform { namespace GFx { namespace AS3 { void FindScopeProperty(Scaleform::GFx::AS3::PropRef &, Scaleform::GFx::AS3::VM &, unsigned __int64, const Scaleform::ArrayDH<Scaleform::GFx::AS3::Value, 2, Scaleform::ArrayDefaultPolicy> &, const Scaleform::GFx::AS3::Multiname &); } } }
 namespace Scaleform { namespace GFx { namespace AS3 { namespace fl { extern TypeInfo ErrorTI; } } } }
 namespace Scaleform { namespace GFx { namespace AS3 { namespace fl { extern TypeInfo EvalErrorTI; } } } }
 namespace Scaleform { namespace GFx { namespace AS3 { namespace fl { extern TypeInfo RangeErrorTI; } } } }
@@ -81,6 +108,34 @@ namespace Scaleform { namespace GFx { namespace AS3 {
 AvmDisplayObjContainer::~AvmDisplayObjContainer() {}
 
 AvmStaticText::AvmStaticText(StaticTextCharacter *apStaticTextCharacter) : AvmDisplayObj(apStaticTextCharacter) {}
+
+}}}  // namespace Scaleform::GFx::AS3
+
+namespace Scaleform { namespace GFx { namespace AS3 { namespace AOT {
+
+const AOReg *GetAOReg(unsigned long ind, const AOReg *t, unsigned long size) {
+    unsigned long lo = 0;
+    unsigned long hi = size - 1;
+    while (lo <= hi) {
+        unsigned long mid = lo + hi >> 1;
+        const AOReg *e = &t[mid];
+        if (e->MBInd == ind) {
+            lo = mid;
+            break;
+        }
+        if (ind < e->MBInd)
+            hi = mid - 1;
+        else
+            lo = mid + 1;
+    }
+    if (t[lo].MBInd == ind)
+        return &t[lo];
+    return 0;
+}
+
+}}}}  // namespace Scaleform::GFx::AS3::AOT
+
+namespace Scaleform { namespace GFx { namespace AS3 {
 
 VTable::VTable(Traits &arTraits) : pTraits(&arTraits) {}
 
@@ -129,6 +184,13 @@ Traits::~Traits() {}
 
 }}}}  // namespace Scaleform::GFx::AS3::InstanceTraits
 
+bool Scaleform::GFx::AS3::AvmTextField::HasStyleSheet() const {
+    CSSHolder *pCSSHolder = static_cast<CSSHolder *>(static_cast<TextField *>(pDispObj)->GetCSSData());
+    if (!pCSSHolder || !pCSSHolder->pASStyleSheet)
+        return false;
+    return true;
+}
+
 namespace Scaleform { namespace GFx { namespace AS3 {
 
 int FrameCounter::CheckAdvanceStatus(bool abValue) {
@@ -163,6 +225,14 @@ CharacterDef *FrameCounter::GetCharacterDef() const {
     return 0;
 }
 
+}}}  // namespace Scaleform::GFx::AS3
+
+bool Scaleform::GFx::AS3::AvmSprite::IsLevelMovie() const {
+    return !pDispObj->GetParent();
+}
+
+namespace Scaleform { namespace GFx { namespace AS3 {
+
 AvmBitmap::~AvmBitmap() {
     if (pDefImpl)
         pASRoot->GetMovieImpl()->AddMovieDefToKillList(pDefImpl);
@@ -172,6 +242,23 @@ AvmBitmap::~AvmBitmap() {
 __int64 SocketBuffer::LSeek(__int64 aiValue, int aiValue2) {
     return Seek(aiValue, aiValue2);
 }
+
+}}}  // namespace Scaleform::GFx::AS3
+
+void Scaleform::GFx::AS3::Slots::SetSlotInfo(Scaleform::GFx::AS3::AbsoluteIndex index, const Scaleform::GFx::ASString &key,
+    const Scaleform::GFx::AS3::SlotInfo &info) {
+    VArray.GetDataPtr()[static_cast<unsigned int>(index.Get()) - FirstOwnSlotNum].Value = info;
+    SetKey(index, key);
+}
+
+const Scaleform::GFx::Text::StyleManager *Scaleform::GFx::AS3::AvmTextField::GetStyleSheet() const {
+    CSSHolder *pCSSHolder = static_cast<CSSHolder *>(static_cast<TextField *>(pDispObj)->GetCSSData());
+    if (HasStyleSheet())
+        return (*pCSSHolder->pASStyleSheet).GetTextStyleManager();
+    return 0;
+}
+
+namespace Scaleform { namespace GFx { namespace AS3 {
 
 bool SocketBuffer::ChangeSize(int aiValue) {
     return false;
@@ -222,6 +309,14 @@ void UserDefinedFunction::ExecuteUnsafe(const Value &arValue, Value &arValue2, u
 
 }}}  // namespace Scaleform::GFx::AS3
 
+void Scaleform::GFx::AS3::SocketBuffer::Read(Scaleform::File &str) {
+    unsigned long size = str.ReadUInt32();
+    Data.Resize(size);
+    for (unsigned long i = 0; i < size; ++i)
+        Data.GetDataPtr()[i] = str.ReadUByte();
+    SeekToBegin();
+}
+
 namespace Scaleform { namespace GFx { namespace AS3 { namespace TR {
 
 void StackReader::CheckObject(const Value &arValue) const {}
@@ -230,11 +325,61 @@ void StackReader::CheckObject(const Value &arValue) const {}
 
 namespace Scaleform { namespace GFx { namespace AS3 {
 
+const char *AsString(Abc::NamespaceKind kind) {
+    switch (kind) {
+    case Abc::NS_Public:
+        return "public";
+    case Abc::NS_Protected:
+        return "protected";
+    case Abc::NS_StaticProtected:
+        return "static protected";
+    case Abc::NS_Private:
+        return "private";
+    case Abc::NS_Explicit:
+        return "explicit";
+    case Abc::NS_PackageInternal:
+        return "package internal";
+    }
+    return "Invalid Namespace type";
+}
+
 unsigned long UserDefinedFunction::GetMaxParamNum() const {
     return 4095;
 }
 
+}}}  // namespace Scaleform::GFx::AS3
+
+void Scaleform::GFx::AS3::ValueStack::Reserve(unsigned short n) {
+    if (&pCurrent[n] < &pCurrentPage->Values[pCurrentPage->PageSize]) {
+        pStack = &pCurrent[1];
+    } else {
+        Page *page = NewPage(n);
+        page->pNext = 0;
+        page->pPrev = pCurrentPage;
+        pCurrentPage->pNext = page;
+        pCurrentPage->pCurrent = pCurrent;
+        pCurrentPage = page;
+        pStack = pCurrentPage->Values;
+        pCurrent = &pStack[-1];
+    }
+    ++pCurrentPage->ReservationNum;
+}
+
+namespace Scaleform { namespace GFx { namespace AS3 {
+
 void AvmInteractiveObj::CloneInternalData(const InteractiveObject *apInteractiveObject) {}
+
+}}}  // namespace Scaleform::GFx::AS3
+
+void Scaleform::GFx::AS3::SocketBuffer::Write(Scaleform::File &obj) const {
+    unsigned int count = Data.GetSize();
+    unsigned int local = count;
+    obj.Write(reinterpret_cast<const unsigned char *>(&local), 4);
+    if (count)
+        obj.Write(Data.GetDataPtr(), Data.GetSize());
+}
+
+namespace Scaleform { namespace GFx { namespace AS3 {
 
 void AvmInteractiveObj::CopyPhysicalProperties(const InteractiveObject *apInteractiveObject) {}
 
@@ -259,7 +404,80 @@ void AvmSprite::OnEventUnload() {
     AvmDisplayObj::OnEventUnload();
 }
 
+}}}  // namespace Scaleform::GFx::AS3
+
+unsigned long Scaleform::GFx::AS3::IntervalTimer::GetNextInterval(unsigned __int64 elapsed, unsigned __int64 limit) const {
+    unsigned int active = RepeatCount;
+    if (active && CurrentCount >= active)
+        return 0;
+    unsigned long count = Interval;
+    if (10 * count < limit)
+        count = static_cast<unsigned int>(limit) / 10;
+    if (!count)
+        return 0;
+    return (count + (static_cast<unsigned int>(elapsed) - static_cast<unsigned int>(InvokeTime))) / count * count;
+}
+
+namespace Scaleform { namespace GFx { namespace AS3 {
+
 void VM::exec_nop() {}
+
+}}}  // namespace Scaleform::GFx::AS3
+
+void Scaleform::GFx::AS3::ASRefCountCollector::AdvanceFrame(unsigned int *movieFrameCnt, unsigned int *movieLastCollectFrame,
+    Scaleform::AmpStats *ampStats) {
+    if (*movieLastCollectFrame != LastCollectionFrameNum) {
+        *movieLastCollectFrame = LastCollectionFrameNum;
+        *movieFrameCnt = 1;
+        return;
+    }
+    unsigned int frame = FrameCnt;
+    if (*movieFrameCnt < frame) {
+        ++*movieFrameCnt;
+        return;
+    }
+    unsigned int generation = 0;
+    bool upgrade = false;
+    if (RunsCnt) {
+        if (!(RunsCnt % RunsToCollectOld)) {
+            generation = 2;
+        } else if (!(RunsCnt % RunsToCollectYoung))
+            generation = 1;
+        if (!(RunsCnt % RunsToUpgradeGen))
+            upgrade = true;
+    }
+    unsigned int roots = GetRootsCount(generation);
+    ++TotalFramesCount;
+    FrameCnt = ++frame;
+    PeakRootCount = roots < PeakRootCount ? PeakRootCount : roots;
+    bool bResult = SuspendCnt <= 0 && ((PresetMaxRootCount && roots > MaxRootCount) || (MaxFramesBetweenCollections
+        && FrameCnt >= MaxFramesBetweenCollections && roots > PresetMaxRootCount));
+    if (bResult) {
+        AS3::RefCountCollector<328>::Stats stats(ampStats);
+        AS3::RefCountCollector<328>::Collect(generation, upgrade, &stats);
+        ++RunsCnt;
+        if (stats.RootsFreedTotal > PresetMaxRootCount) {
+            PeakRootCount = roots;
+            MaxRootCount = PresetMaxRootCount;
+        }
+        if (roots > stats.RootsFreedTotal) {
+            unsigned int remaining = roots - stats.RootsFreedTotal;
+            MaxRootCount = remaining < MaxRootCount ? MaxRootCount : remaining;
+        }
+        unsigned int threshold = static_cast<unsigned int>(0.7 * MaxRootCount);
+        if (PeakRootCount < threshold)
+            MaxRootCount = threshold;
+        LastPeakRootCount = PeakRootCount;
+        LastCollectionFrameNum = TotalFramesCount;
+        FrameCnt = 0;
+        LastCollectedRoots = stats.RootsFreedTotal;
+    }
+    LastRootCount = roots;
+    *movieFrameCnt = FrameCnt;
+    *movieLastCollectFrame = LastCollectionFrameNum;
+}
+
+namespace Scaleform { namespace GFx { namespace AS3 {
 
 bool AvmSprite::OnUnloading(bool abValue) {
     return AvmDisplayObj::OnUnloading(abValue);
@@ -289,6 +507,27 @@ unsigned __int64 SocketBuffer::GetBufferSize() const {
     return Data.GetSize();
 }
 
+}}}  // namespace Scaleform::GFx::AS3
+
+Scaleform::GFx::AS3::SlotInfo &Scaleform::GFx::AS3::SlotInfo::operator=(const Scaleform::GFx::AS3::SlotInfo &other) {
+    if (this != &other) {
+        ReadOnly = other.ReadOnly;
+        DontEnum = other.DontEnum;
+        DontDelete = other.DontDelete;
+        Internal = other.Internal;
+        CppBinding = other.CppBinding;
+        BindType = other.BindType;
+        pNs = other.pNs;
+        CTraits = other.CTraits;
+        File = other.File;
+        TI = other.TI;
+        ValueInd = other.ValueInd;
+    }
+    return *this;
+}
+
+namespace Scaleform { namespace GFx { namespace AS3 {
+
 CheckResult XMLSupportImpl::EqualsXMLList(bool &arValue, Instances::fl::XMLList &arXMLList, const Value &arValue2) const {
     return arXMLList.Equals(arValue, arValue2);
 }
@@ -301,6 +540,13 @@ void Prototype::MakeObject(Value &arValue, Traits &arTraits) {}
 
 }}}}  // namespace Scaleform::GFx::AS3::InstanceTraits
 
+Scaleform::GFx::InteractiveObject *Scaleform::GFx::AS3::AvmInteractiveObj::GetTopParent(bool ignoreLockRoot) const {
+    bool bResult = pDispObj->GetParent() && pDispObj->GetParent()->IsAVM2();
+    if (bResult)
+        return pDispObj->GetParent()->GetTopParent(ignoreLockRoot);
+    return static_cast<InteractiveObject *>(pDispObj);
+}
+
 namespace Scaleform { namespace GFx { namespace AS3 {
 
 bool AvmButton::OnButtonKeyEvent(const EventId &arEventId, int *apValue) {
@@ -311,11 +557,37 @@ int SocketBuffer::GetReadPosition() {
     return readPosition;
 }
 
+}}}  // namespace Scaleform::GFx::AS3
+
+void Scaleform::GFx::AS3::Value::AddRefWeakRef() const {
+    Bonus.pWeakProxy->AddRef();
+}
+
+namespace Scaleform { namespace GFx { namespace AS3 {
+
 Stage::~Stage() {}
 
 int SocketBuffer::SeekToBegin() {
     return Seek(0, 0);
 }
+
+}}}  // namespace Scaleform::GFx::AS3
+
+bool Scaleform::GFx::AS3::AvmBitmap::PointTestLocal(const Scaleform::Render::Point<float> &pt, unsigned char hitTestMask) const {
+    if (pImage) {
+        Scaleform::Render::Rect<unsigned long> rect = (*pImage).GetImage()->GetRect();
+        Scaleform::Render::Rect<float> bounds;
+        bounds.x1 = 0.0f;
+        bounds.y1 = 0.0f;
+        bounds.x2 = 0.0f + (rect.x2 - rect.x1) * 20.0f;
+        bounds.y2 = 0.0f + (rect.y2 - rect.y1) * 20.0f;
+        if (pt.x <= bounds.x2 && pt.x >= bounds.x1 && pt.y <= bounds.y2 && pt.y >= bounds.y1)
+            return true;
+    }
+    return false;
+}
+
+namespace Scaleform { namespace GFx { namespace AS3 {
 
 void Stage::ForceShutdown() {
     FrameCounterObj->RemoveFromPlayList();
@@ -341,6 +613,17 @@ AmpStats *Value::ObjectInterface::GetAdvanceStats() const {
 
 }}  // namespace Scaleform::GFx
 
+bool Scaleform::GFx::AS3::AvmTextField::IsTabable() const {
+    if (!pDispObj->GetVisible())
+        return false;
+    TextField *owner = static_cast<TextField *>(pDispObj);
+    if (owner->IsTabEnabledFlagDefined())
+        return owner->IsTabEnabledFlagTrue();
+    if (owner->IsTabIndexed())
+        return true;
+    return !owner->IsReadOnly();
+}
+
 namespace Scaleform { namespace GFx { namespace AS3 {
 
 bool Traits::IsGlobal() const {
@@ -362,6 +645,17 @@ ValueRegisterFile::ValueRegisterFile() : VRFBase(0, 0), MaxReservedPageSize(0), 
 Instances::fl::GlobalObjectScript *Traits::GetGlobalObjectScript() const {
     return 0;
 }
+
+}}}  // namespace Scaleform::GFx::AS3
+
+void *Scaleform::GFx::AS3::Traits::Alloc() const {
+    VM *pVM = this->pVM;
+    unsigned int uiValue = MemSize;
+    int iValue = 337;
+    return pVM->GetMemoryHeap()->Alloc(uiValue, reinterpret_cast<const AllocInfo *>(&iValue));
+}
+
+namespace Scaleform { namespace GFx { namespace AS3 {
 
 void ASRefCountCollector::ForceEmergencyCollect(AmpStats *apAmpStats) {
     if (SuspendCnt > 0) {
@@ -425,9 +719,66 @@ int VM::exec_jump(long aiValue) {
     return aiValue;
 }
 
+}}}  // namespace Scaleform::GFx::AS3
+
+Scaleform::GFx::AS3::ValueRegisterFile::Page *Scaleform::GFx::AS3::ValueRegisterFile::NewPage(unsigned short pageSize) {
+    if (pageSize <= MaxReservedPageSize) {
+        for (Page *pPage = pReserved; pPage; pPage = pPage->pNext) {
+            if (pPage->PageSize >= pageSize) {
+                if (pPage == pReserved) {
+                    pReserved = pPage->pNext;
+                    if (pReserved)
+                        pReserved->pPrev = 0;
+                    pPage->pNext = 0;
+                    return pPage;
+                } else {
+                    pPage->pPrev->pNext = pPage->pNext;
+                    if (pPage->pNext)
+                        pPage->pNext->pPrev = pPage->pPrev;
+                    pPage->pNext = 0;
+                    pPage->pPrev = 0;
+                }
+                return pPage;
+            }
+        }
+    }
+    return AllocPage(pageSize);
+}
+
+namespace Scaleform { namespace GFx { namespace AS3 {
+
 void AvmBitmap::SetResourceMovieDef(MovieDefImpl *apMovieDefImpl) {
     pDefImpl = apMovieDefImpl;
 }
+
+}}}  // namespace Scaleform::GFx::AS3
+
+void Scaleform::GFx::AS3::MovieRoot::Output(Scaleform::GFx::AS3::FlashUI::OutputMessageType type, const char *msg) {
+    MovieImpl *movie = pMovieImpl;
+    Log *log = movie->GetCachedLog();
+    if (log) {
+        unsigned int flags;
+        switch (type) {
+        case Output_Error:
+            flags = 0x34000;
+            break;
+        case Output_Warning:
+            flags = 0x24000;
+            break;
+        case Output_Action:
+            flags = 24576;
+            break;
+        default:
+            flags = 4096;
+            break;
+        }
+        log->LogMessageById(LogMessageId(flags), "%s", msg);
+    } else {
+        return;
+    }
+}
+
+namespace Scaleform { namespace GFx { namespace AS3 {
 
 unsigned int Stage::GetCurrentFrame() const {
     if (pRoot)
@@ -516,6 +867,14 @@ unsigned int AvmSprite::GetCursorType() const {
 
 void AvmSprite::ExecuteFrame0Events() {}
 
+}}}  // namespace Scaleform::GFx::AS3
+
+Scaleform::GFx::AS3::VMAbcFile::~VMAbcFile() {
+    GetVM().RemoveVMAbcFileWeak(this);
+}
+
+namespace Scaleform { namespace GFx { namespace AS3 {
+
 void VMAbcFile::Finalize_GC() {
     UnRegister();
 }
@@ -524,16 +883,44 @@ MemoryHeap *AvmDisplayObj::GetHeap() const {
     return pDispObj->GetASMovieRoot()->GetMovieImpl()->pHeap;
 }
 
+}}}  // namespace Scaleform::GFx::AS3
+
+Scaleform::GFx::AS3::SlotInfo::BindingType Scaleform::GFx::AS3::Traits::GetNewBT(Scaleform::GFx::AS3::SlotInfo::BindingType bt,
+    Scaleform::GFx::AS3::SlotInfo::BindingType new_bt) {
+    if ((bt == SlotInfo::BT_Get && new_bt == SlotInfo::BT_Set) || (bt == SlotInfo::BT_Set && new_bt == SlotInfo::BT_Get))
+        return SlotInfo::BT_GetSet;
+    return bt;
+}
+
+namespace Scaleform { namespace GFx { namespace AS3 {
+
 Stage *AvmDisplayObj::GetStage() {
     return reinterpret_cast<Stage *>(pDispObj->GetASMovieRoot()[8].GetASSupport());
 }
 
 AvmMovieClip::~AvmMovieClip() {}
 
+}}}  // namespace Scaleform::GFx::AS3
+
+void Scaleform::GFx::AS3::VM::exec_popscope() {
+    ScopeStack.PopBack();
+}
+
+namespace Scaleform { namespace GFx { namespace AS3 {
+
 void AvmDisplayObj::SetAppDomain(VMAppDomain &arVMAppDomain) {
     if (VMAppDomain::IsEnabled())
         AppDomain = &arVMAppDomain;
 }
+
+}}}  // namespace Scaleform::GFx::AS3
+
+void Scaleform::GFx::AS3::VM::exec_pushshort(long v) {
+    OpStack.Acquire1();
+    OpStack.Top0().SetSInt32Unsafe(v);
+}
+
+namespace Scaleform { namespace GFx { namespace AS3 {
 
 Instances::fl::Namespace &Traits::GetPublicNamespace() const {
     return pVM->GetPublicNamespace();
@@ -550,6 +937,35 @@ const ClassTraits::Traits *XMLSupportImpl::GetClassTraitsXML() const {
 const ClassTraits::Traits *XMLSupportImpl::GetClassTraitsXMLList() const {
     return TraitsXMLList;
 }
+
+}}}  // namespace Scaleform::GFx::AS3
+
+void Scaleform::GFx::AS3::VM::exec_pushint(long v) {
+    OpStack.Acquire1();
+    OpStack.Top0().SetSInt32Unsafe(v);
+}
+
+Scaleform::GFx::DisplayObjectBase::TopMostResult Scaleform::GFx::AS3::ShapeObject::GetTopMostMouseEntity(const Scaleform::Render::Point<float> &pt, Scaleform::GFx::DisplayObjectBase::TopMostDescr *pdescr) {
+    if (pDrawing) {
+        Scaleform::Render::Point<float> kPoint;
+        if (TransformPointToLocalAndCheckBounds(&kPoint, pt, true, 0) && (*pDrawing).DefPointTestLocal(kPoint, true, this)) {
+            pdescr->pResult = pParent;
+            return TopMost_Found;
+        }
+    } else {
+        pdescr->pResult = GetTopMostMouseEntityDef(pDef, pt, pdescr->TestAll, pdescr->pIgnoreMC);
+        if (pdescr->pResult)
+            return TopMost_Continue;
+    }
+    return TopMost_FoundNothing;
+}
+
+void Scaleform::GFx::AS3::VM::exec_pushdouble(double v) {
+    OpStack.Acquire1();
+    OpStack.Top0().SetNumberUnsafe(v);
+}
+
+namespace Scaleform { namespace GFx { namespace AS3 {
 
 bool ShapeObject::PointTestLocal(const Render::Point<float> &arPoint, unsigned char aucValue) const {
     if (pDrawing && pDrawing->DefPointTestLocal(arPoint, (aucValue & 1) != 0, this))
@@ -689,6 +1105,17 @@ VMAbcFile *Traits::GetFilePtr() const {
     return 0;
 }
 
+}}}  // namespace Scaleform::GFx::AS3
+
+Scaleform::GFx::AS3::VMAppDomain &Scaleform::GFx::AS3::Traits::GetAppDomain() const {
+    VMAbcFile *pVMAbcFile = const_cast<Traits *>(this)->GetFilePtr();
+    if (pVMAbcFile)
+        return pVMAbcFile->GetAppDomain();
+    return pVM->GetSystemAppDomain();
+}
+
+namespace Scaleform { namespace GFx { namespace AS3 {
+
 void VM::exec_coerce_a() {}
 
 const Class &Traits::GetConstructor() const {
@@ -703,6 +1130,17 @@ Class &Traits::GetConstructor() {
     return *pConstructor;
 }
 
+}}}  // namespace Scaleform::GFx::AS3
+
+bool Scaleform::GFx::AS3::Value::IsValidWeakRef() const {
+    bool bResult = true;
+    if (IsWeakRef())
+        bResult = Bonus.pWeakProxy->IsAlive();
+    return bResult;
+}
+
+namespace Scaleform { namespace GFx { namespace AS3 {
+
 void MovieRoot::NotifyGamePadAnalogEvent(const EventId *apEventId) {
     pStage->OnEvent(*apEventId);
 }
@@ -714,11 +1152,60 @@ void MovieRoot::NotifyQueueSetFocus(InteractiveObject *apInteractiveObject, unsi
 void MovieRoot::NotifyTransferFocus(InteractiveObject *apInteractiveObject, InteractiveObject *apInteractiveObject2,
                                     unsigned int auiValue) {}
 
+}}}  // namespace Scaleform::GFx::AS3
+
+void Scaleform::GFx::AS3::Traits::ForEachChild_GC_Slot(Scaleform::GFx::AS3::RefCountCollector<328> *prcc,
+    const Scaleform::GFx::AS3::Object &obj, void (*op)(Scaleform::GFx::AS3::RefCountCollector<328> *,
+    const Scaleform::GFx::AS3::RefCountBaseGC<328> **)) const {
+    unsigned __int64 size = GetSlotInfoNum();
+    for (unsigned __int64 i = 0; i < size; ++i) {
+        const SlotInfo &si = GetSlotInfo(AbsoluteIndex(i));
+        si.ForEachChild_GC(prcc, obj, op);
+    }
+}
+
+namespace Scaleform { namespace GFx { namespace AS3 {
+
+typedef ThunkFunc0<Class, 1358, Value> TFunc_Class_Class_prototypeGet;
+template <> const TFunc_Class_Class_prototypeGet::TMethod TFunc_Class_Class_prototypeGet::Method = &Class::prototypeGet;
+
+typedef ThunkFunc0<Class, 1359, long> TFunc_Class_Class_lengthGet;
+template <> const TFunc_Class_Class_lengthGet::TMethod TFunc_Class_Class_lengthGet::Method = &Class::lengthGet;
+
 void MovieRoot::PrintObjectsReport(unsigned long aiValue, Log *apLog, const char *apString) {}
+
+typedef ThunkFunc0<Class, 1360, ASString> TFunc_Class_Class_toString;
+template <> const TFunc_Class_Class_toString::TMethod TFunc_Class_Class_toString::Method = &Class::toString;
 
 void MovieRoot::GetObjectsTree(Array<Ptr<AmpMovieObjectDesc>, 2, ArrayDefaultPolicy> *apArray, MemoryHeap *apMemoryHeap) {}
 
 void Object::GetDescendants(Instances::fl::XMLList &arXMLList, const Multiname &arMultiname) {}
+
+}}}  // namespace Scaleform::GFx::AS3
+
+void Scaleform::GFx::AS3::MovieRoot::SuspendGC(bool suspend) {
+    (*(*MemContext).ASGC).SuspendGC(suspend);
+}
+
+void Scaleform::GFx::AS3::MovieRoot::ScheduleGC(unsigned int mode) {
+    switch (mode) {
+    case 0:
+        mode = 8;
+        break;
+    case 1:
+        mode = 16;
+        break;
+    case 2:
+        mode = 32;
+        break;
+    default:
+        mode = 0;
+        break;
+    }
+    (*(*MemContext).ASGC).ScheduleCollect(mode);
+}
+
+namespace Scaleform { namespace GFx { namespace AS3 {
 
 CallFrame &CallFrame::operator=(const CallFrame &arCallFrame) {
     if (this != &arCallFrame) {
@@ -756,11 +1243,33 @@ namespace Scaleform { namespace GFx { namespace AS3 {
 
 void MovieRoot::Update(const EventId &arEventId) {}
 
+}}}  // namespace Scaleform::GFx::AS3
+
+void Scaleform::GFx::AS3::MovieRoot::OnMovieFocus(bool set) {
+    if (set)
+        mEventChains.Dispatch(EventId::Event_Activate);
+    else
+        mEventChains.Dispatch(EventId::Event_Deactivate);
+}
+
+namespace Scaleform { namespace GFx { namespace AS3 {
+
 void MovieRoot::OnNextFrame() {
     mEventChains.QueueEvents(EventId::Event_EnterFrame);
 }
 
 }}}  // namespace Scaleform::GFx::AS3
+
+void Scaleform::GFx::AS3::MovieRoot::SetExternalInterfaceRetVal(const Scaleform::GFx::Value &apArg2) {
+    GFxValue2ASValue(apArg2, &ExternalIntfRetVal);
+}
+
+void Scaleform::GFx::AS3::Object::AddDynamicSlotValuePair(const Scaleform::GFx::AS3::Value &prop_name,
+    const Scaleform::GFx::AS3::Value &v, Scaleform::GFx::AS3::SlotInfo::Attribute a) {
+    ASString name((*pTraits).GetVM().GetStringManager().GetStringManager()->GetEmptyStringNode());
+    if (prop_name.Convert2String(name))
+        DynAttrs.Set(DynAttrsKey(name, a == SlotInfo::aDontEnum), v);
+}
 
 namespace Scaleform { namespace GFx { namespace AS3 { namespace ClassTraits {
 
@@ -826,6 +1335,21 @@ void Object::UserDataHolder::NotifyDestroy(Object *apObject) {
 
 VMAppDomain::~VMAppDomain() {}
 
+}}}  // namespace Scaleform::GFx::AS3
+
+Scaleform::GFx::AS3::ClassTraits::Traits **Scaleform::GFx::AS3::VMAppDomain::GetClassTrait(const Scaleform::GFx::ASString &name,
+    const Scaleform::GFx::AS3::Instances::fl::Namespace &ns) {
+    VMAppDomain *parent = ParentDomain;
+    if (parent) {
+        AS3::ClassTraits::Traits **pData = parent->GetClassTrait(name, ns);
+        if (pData)
+            return pData;
+    }
+    return ClassTraitsSet.Get(name, ns);
+}
+
+namespace Scaleform { namespace GFx { namespace AS3 {
+
 ClassTraits::Traits **VMAppDomain::GetClassTraitNoParent(const ASString &arASString, const Instances::fl::Namespace &arNamespace) {
     return ClassTraitsSet.Get(arASString, arNamespace);
 }
@@ -850,6 +1374,17 @@ CheckResult Class::PreInit(const Value &arValue) const {
     return CheckResult(true);
 }
 
+}}}  // namespace Scaleform::GFx::AS3
+
+void Scaleform::GFx::AS3::Class::InitPrototype(Scaleform::GFx::AS3::Object &obj) const {
+    if (ParentClass)
+        (*ParentClass).InitPrototype(obj);
+    InitPrototypeFromVTable(obj, &Class::ConvertCheckType);
+    AddConstructor(obj);
+}
+
+namespace Scaleform { namespace GFx { namespace AS3 {
+
 bool VM::RemoveAppDomain(VMAppDomain &arVMAppDomain) {
     if (!LoadingAbcFile)
         return SystemDomain->RemoveChild(arVMAppDomain);
@@ -864,6 +1399,37 @@ Class &Class::ApplyTypeArgs(unsigned int auiValue, const Value *apValue) {
     return *this;
 }
 
+}}}  // namespace Scaleform::GFx::AS3
+
+unsigned __int64 Scaleform::GFx::AS3::VM::GetAllLoadedAbcFiles(Scaleform::Array<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::VMAbcFile>, 2, Scaleform::ArrayDefaultPolicy> *destArray) const {
+    unsigned __int64 i = 0;
+    if (!InDestructor) {
+        unsigned __int64 size = VMAbcFilesWeak.GetSize();
+        for (; i < size; ++i)
+            destArray->PushBack(AS3::SPtr<VMAbcFile>(VMAbcFilesWeak.GetDataPtr()[i]));
+    }
+    return i;
+}
+
+Scaleform::ArrayDH<Scaleform::GFx::AS3::Value, 2,
+    Scaleform::ArrayDefaultPolicy> &Scaleform::GFx::AS3::TR::State::GetValueArray(Scaleform::GFx::AS3::TR::MergeSet ms) {
+    Scaleform::ArrayDH<Value, 2, ArrayDefaultPolicy> *pArray = 0;
+    switch (ms) {
+    case msOpStack:
+        pArray = &OpStack;
+        break;
+    case msScopeStack:
+        pArray = &ScopeStack;
+        break;
+    case msRegisterFile:
+        pArray = &Registers;
+        break;
+    }
+    return *pArray;
+}
+
+namespace Scaleform { namespace GFx { namespace AS3 {
+
 bool VM::NeedToStepInto(unsigned __int64 aiValue, VM::State &arState) {
     if (aiValue != CallStack.GetSize()) {
         arState = sStepInto;
@@ -873,6 +1439,29 @@ bool VM::NeedToStepInto(unsigned __int64 aiValue, VM::State &arState) {
 }
 
 }}}  // namespace Scaleform::GFx::AS3
+
+void Scaleform::GFx::AS3::Value::PickUnsafe(Scaleform::GFx::AS3::Object *v) {
+    Flags = Flags & 0xFFFFFFEC | 0xC;
+    VU kVU;
+    kVU.VS._1.VStr = reinterpret_cast<ASStringNode *>(v);
+    value = kVU;
+}
+
+void Scaleform::GFx::AS3::Value::PickUnsafe(Scaleform::GFx::AS3::Class *v) {
+    Flags = Flags & 0xFFFFFFED | 0xD;
+    VU kVU;
+    kVU.VS._1.VStr = reinterpret_cast<ASStringNode *>(v);
+    value = kVU;
+}
+
+void Scaleform::GFx::AS3::VM::UnregisterGlobalObject(Scaleform::GFx::AS3::Instances::fl::GlobalObject &go) {
+    for (unsigned __int64 i = 0; i < GlobalObjects.GetSize(); ++i) {
+        if (GlobalObjects[i] == &go) {
+            GlobalObjects.RemoveAt(i);
+            break;
+        }
+    }
+}
 
 namespace Scaleform { namespace GFx { namespace AS3 { namespace TR {
 
@@ -961,6 +1550,82 @@ MovieRoot::ActionQueueIterator::~ActionQueueIterator() {
         pActionQueue->AddToFreeList(pLastEntry);
 }
 
+}}}  // namespace Scaleform::GFx::AS3
+
+const Scaleform::GFx::AS3::MovieRoot::ActionEntry *Scaleform::GFx::AS3::MovieRoot::ActionQueueIterator::getNext() {
+    if (pActionQueue->ModId != ModId) {
+        ModId = pActionQueue->ModId;
+        pCurEntry = pRootEntry ? pRootEntry->pNextEntry : pActionQueue->Entries[Level].pActionRoot;
+    }
+    ActionEntry *cur = pCurEntry;
+    if (cur) {
+        if (cur == pActionQueue->Entries[Level].pInsertEntry) {
+            ActionEntry *next = cur->pNextEntry;
+            pActionQueue->Entries[Level].pInsertEntry = next ? next : pRootEntry;
+        }
+        if (pCurEntry == pActionQueue->Entries[Level].pActionRoot) {
+            pActionQueue->Entries[Level].pActionRoot = pCurEntry->pNextEntry;
+        } else if (pRootEntry)
+            pRootEntry->pNextEntry = pCurEntry->pNextEntry;
+        pCurEntry = pCurEntry->pNextEntry;
+    }
+    if (!pActionQueue->Entries[Level].pActionRoot) {
+        pActionQueue->Entries[Level].pInsertEntry = 0;
+        pActionQueue->Entries[Level].pLastEntry = 0;
+    }
+    if (pLastEntry) {
+        pLastEntry->pNextEntry = 0;
+        pActionQueue->AddToFreeList(pLastEntry);
+        ++pActionQueue->ModId;
+        ModId = pActionQueue->ModId;
+    }
+    pLastEntry = cur;
+    return cur;
+}
+
+void Scaleform::GFx::AS3::MovieRoot::AddScriptableMovieClip(Scaleform::GFx::DisplayObjContainer *pspr) {
+    if (!pspr->GetParent()) {
+        pspr->AddToPlayList();
+        int status = pspr->CheckAdvanceStatus(pspr->IsOptAdvListFlagSet() && !pspr->IsMarkedToRemoveFromOptimizedPlayList());
+        if (status != -1) {
+            if (status == 1)
+                pspr->AddToOptimizedPlayList();
+        } else {
+            pspr->MarkToRemoveFromOptimizedPlayList();
+        }
+    }
+}
+
+void Scaleform::GFx::AS3::MovieRoot::NotifyAccelerometerEvent(const Scaleform::GFx::EventId *id, int evtIdAcc) {
+    if (AccelerometerArray.GetPtr()) {
+        for (unsigned __int64 i = AccelerometerArray.GetPtr()->GetSize() - 1; static_cast<__int64>(i) >= 0; --i) {
+            AS3::Instances::fl_sensors::Accelerometer *acc = AccelerometerArray.GetPtr()->GetDataPtr()[i];
+            if (!acc) {
+                AccelerometerArray.GetPtr()->RemoveAt(i);
+            } else if (acc->AccelerometerId == evtIdAcc) {
+                acc->Dispatch(*id, 0);
+                break;
+            }
+        }
+    }
+}
+
+void Scaleform::GFx::AS3::MovieRoot::NotifyGeolocationEvent(const Scaleform::GFx::EventId *id, int evtIdGeo) {
+    if (GeolocationArray.GetPtr()) {
+        for (unsigned __int64 i = GeolocationArray.GetPtr()->GetSize() - 1; static_cast<__int64>(i) >= 0; --i) {
+            AS3::Instances::fl_sensors::Geolocation *geo = GeolocationArray.GetPtr()->GetDataPtr()[i];
+            if (!geo) {
+                GeolocationArray.GetPtr()->RemoveAt(i);
+            } else if (geo->GeolocationId == evtIdGeo) {
+                geo->Dispatch(*id, 0);
+                break;
+            }
+        }
+    }
+}
+
+namespace Scaleform { namespace GFx { namespace AS3 {
+
 LoadQueueEntryMT_LoadMovie::~LoadQueueEntryMT_LoadMovie() {}
 
 }}}  // namespace Scaleform::GFx::AS3
@@ -975,6 +1640,18 @@ void State::exec_jump(unsigned __int64 &arValue) {
 }
 
 }}}}  // namespace Scaleform::GFx::AS3::TR
+
+void Scaleform::GFx::AS3::VM::FindProperty(Scaleform::GFx::AS3::PropRef &result, const Scaleform::GFx::AS3::Multiname &mn,
+    const Scaleform::ArrayDH<Scaleform::GFx::AS3::Value, 2, Scaleform::ArrayDefaultPolicy> &ss,
+    Scaleform::GFx::AS3::VMAppDomain &appDomain) {
+    AS3::FindScopeProperty(result, *this, GetScopeStackBaseInd(), GetScopeStack(), mn);
+    if (!result.IsFound() && !ss.IsEmpty())
+        AS3::FindScopeProperty(result, *this, 0, ss, mn);
+    if (!result.IsFound()) {
+        const AS3::ClassTraits::Traits *ctr = GetRegisteredClassTraits(mn, appDomain);
+        AS3::FindGOProperty(result, *this, GetGlobalObjects(), mn, ctr);
+    }
+}
 
 namespace Scaleform { namespace GFx { namespace AS3 {
 
@@ -1009,6 +1686,26 @@ Block::~Block() {}
 
 }}}}  // namespace Scaleform::GFx::AS3::TR
 
+void Scaleform::GFx::AS3::MovieRoot::GetMouseCursorTypeString(Scaleform::GFx::ASString &result, unsigned int cursorType) const {
+    switch (cursorType) {
+    case 0:
+        result = GetStringManager()->CreateConstString("arrow");
+        break;
+    case 1:
+        result = GetStringManager()->CreateConstString("hand");
+        break;
+    case 2:
+        result = GetStringManager()->CreateConstString("ibeam");
+        break;
+    case 3:
+        result = GetStringManager()->CreateConstString("button");
+        break;
+    default:
+        result = GetStringManager()->CreateConstString("auto");
+        break;
+    }
+}
+
 namespace Scaleform { namespace GFx { namespace AS3 {
 
 void MemoryContextImpl::HeapLimit::OnFreeSegment(MemoryHeap *apMemoryHeap, unsigned __int64 aiValue) {
@@ -1023,6 +1720,22 @@ void MemoryContextImpl::HeapLimit::Reset(MemoryHeap *apMemoryHeap) {
     apMemoryHeap->SetLimit(0x20000);
     CurrentLimit = apMemoryHeap->GetLimit();
 }
+
+}}}  // namespace Scaleform::GFx::AS3
+
+Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl::Namespace> Scaleform::GFx::AS3::VM::MakeInternedNamespace(Scaleform::GFx::AS3::Abc::NamespaceKind flags, const Scaleform::StringDataPtr &pair) const {
+    ASStringManager *manager = StringManagerRef.GetStringManager();
+    ASStringNode *ref = manager->CreateStringNode(pair.Begin(), pair.GetSize());
+    ++ref->RefCount;
+    Scaleform::Pickable<AS3::Instances::fl::Namespace> kPickable = const_cast<VM *>(this)->MakeInternedNamespace(flags,
+        *reinterpret_cast<const ASString *>(&ref));
+    ASStringNode *local = ref;
+    if (!--local->RefCount)
+        local->ReleaseNode();
+    return kPickable;
+}
+
+namespace Scaleform { namespace GFx { namespace AS3 {
 
 bool VM::IsNumericType(const ClassTraits::Traits &arTraits) const {
     return &arTraits == TraitsInt || &arTraits == TraitsUint || &arTraits == TraitsNumber;
@@ -1055,6 +1768,15 @@ Abc::Code::OpCode Tracer::GetOrigPrevOpCode(unsigned __int64 aiValue) const {
         return static_cast<Abc::Code::OpCode>(pCode[OrigOpcodePos[OrigOpcodePos.GetSize() - aiValue + -1]]);
     return Abc::Code::op_nop;
 }
+
+}}}  // namespace Scaleform::GFx::AS3
+
+void Scaleform::GFx::AS3::VM::GetCodeFileName(Scaleform::GFx::ASString &result) const {
+    const String &name = CallStack.Back().GetFile().GetAbcFile().GetName();
+    result.AssignNode(result.GetManager()->CreateStringNode(name.ToCStr(), name.GetSize()));
+}
+
+namespace Scaleform { namespace GFx { namespace AS3 {
 
 void Tracer::JoinSNodesNoAssignment(unsigned __int64 aiValue, Value &arValue, const Value &arValue2, TR::MergeSet aeMergeSet) {}
 
@@ -1125,6 +1847,14 @@ void Tracer::EmitGetAbsSlot(TR::State &arState, unsigned __int64 aiValue) {
     PushNewOpCode(Abc::Code::op_getabsslot, static_cast<unsigned int>(aiValue) + 1);
 }
 
+void Tracer::EmitSetAbsSlot(TR::State &arState, const SlotInfo &arSlotInfo, const Traits *apTraits, unsigned __int64 aiValue) {
+    PushNewOpCode(Abc::Code::op_setabsslot, static_cast<unsigned int>(aiValue) + 1);
+}
+
+void Tracer::EmitInitAbsSlot(TR::State &arState, unsigned __int64 aiValue) {
+    PushNewOpCode(Abc::Code::op_initabsslot, static_cast<unsigned int>(aiValue) + 1);
+}
+
 void Tracer::EmitGetOuterScope(TR::State &arState, unsigned __int64 aiValue) {
     PushNewOpCode(Abc::Code::op_getouterscope, aiValue);
 }
@@ -1132,6 +1862,16 @@ void Tracer::EmitGetOuterScope(TR::State &arState, unsigned __int64 aiValue) {
 bool Tracer::OnOpCode(unsigned __int64 aiValue) {
     return false;
 }
+
+}}}  // namespace Scaleform::GFx::AS3
+
+void Scaleform::GFx::AS3::Tracer::PopNewOpCode() {
+    unsigned __int64 pos = NewOpcodePos.Back();
+    NewOpcodePos.PopBack(1);
+    MI.OpCode.Resize(pos);
+}
+
+namespace Scaleform { namespace GFx { namespace AS3 {
 
 unsigned __int64 Tracer::GetNewOpCode() const {
     return MI.OpCode[MI.OpCode.GetSize() + -1];

@@ -105,38 +105,6 @@ void BSScaleformManager_dtor(BSScaleformManager* self)
 }
 }   // namespace f4m_142110970
 
-// @f4 0x142110de0
-// BSScaleformManager::GetTextManager   bsscaleformmanager.cpp:310
-namespace f4m_142110df0 {
-// src: reasoned (a counted object: count at 0x08, not atomic)
-struct Counted_142110df0
-{
-    uint64_t unk00;
-    int32_t  refCount; // 0x08
-};
-
-void Scaleform_RefCountNTSImpl_Release(Counted_142110df0* object); // releases a reference
-
-// src: reasoned
-struct Owner_142110df0
-{
-    void BSScaleformManager_GetTextManager(Counted_142110df0** out) const;
-
-    uint8_t            unk00[0x20];
-    Counted_142110df0* object; // 0x20
-};
-
-// Hands out a counted reference to the object, releasing what out held.
-void Owner_142110df0::BSScaleformManager_GetTextManager(Counted_142110df0** out) const
-{
-    if (object)
-        ++object->refCount;
-    if (*out)
-        Scaleform_RefCountNTSImpl_Release(*out);
-    *out = object;
-}
-}   // namespace f4m_142110df0
-
 // @f4 0x142110f20
 // BSScaleformManager::IsNameValid   bsscaleformmanager.cpp:640
 namespace f4m_142110f30 {
@@ -288,50 +256,6 @@ bool MovieLoader_142111190::BSScaleformManager_LoadMovieDef(Scaleform::GFx::Movi
     return false;
 }
 }   // namespace f4m_142111190
-
-// @f4 0x142111a80
-// BSScaleformManager::IsNameValidANSI   bsscaleformmanager.cpp:672
-namespace f4m_142111a90 {
-extern const char DAT_142c4bb83[];
-
-struct NamedObject {
-    bool BSScaleformManager_IsNameValidANSI(const char* characters);
-
-
-    uint8_t unk00[0x30];
-    char* data;
-    uint16_t length;
-    uint16_t capacity;
-};
-
-// Whether every one of the characters occurs in the name.
-bool NamedObject::BSScaleformManager_IsNameValidANSI(const char* characters) {
-    size_t count = strlen(characters);
-    bool found = count != 0;
-    const char* text = data ? data : DAT_142c4bb83;
-    if (found) {
-        do {
-            char c = *characters;
-            if (!c) {
-                break;
-            }
-            found = false;
-            uint32_t i = 0;
-            do {
-                if (i >= (length == 0xffff ? static_cast<uint32_t>(strlen(data)) : length)) {
-                    break;
-                }
-                if (c == text[i]) {
-                    found = true;
-                }
-                ++i;
-            } while (!found);
-            ++characters;
-        } while (found);
-    }
-    return found;
-}
-}   // namespace f4m_142111a90
 
 // @f4 0x142111b50
 // BSScaleformManager::IsNameValidUTF8   bsscaleformmanager.cpp:693
@@ -1273,37 +1197,6 @@ template bool BSStreamParser<char>::GetToken(BSStringT<char, -1, DynamicMemoryMa
                                              const char* apDelimiters);
 }   // namespace f4m_142113210
 
-// @f4 0x142113580
-// `anonymous namespace'::BSScaleformSysMemMapper::MapPages   bsscaleformmanager.cpp:126
-namespace f4m_142113590 {
-extern void* imp_VirtualAlloc;
-
-void* BSScaleformSysMemMapper_MapPages(void* unused, void* address, SIZE_T size)
-{
-    void* result = ((void* (*)(void*, SIZE_T, DWORD, DWORD))imp_VirtualAlloc)(address, size, 0x1000, 4);
-    return (result != 0) ? address : 0;
-}
-}   // namespace f4m_142113590
-
-// @f4 0x142113820
-// `anonymous namespace'::BSScaleformSysMemMapper::ReleaseAddrSpace   bsscaleformmanager.cpp:116
-namespace f4m_142113830 {
-bool BSScaleformSysMemMapper_ReleaseAddrSpace(void* unused, void* address)
-{
-    VirtualFree(address, 0, MEM_RELEASE);
-    return true;
-}
-}   // namespace f4m_142113830
-
-// @f4 0x142113840
-// `anonymous namespace'::BSScaleformSysMemMapper::ReserveAddrSpace   bsscaleformmanager.cpp:108
-namespace f4m_142113850 {
-void* BSScaleformSysMemMapper_ReserveAddrSpace(void* object, uint64_t size)
-{
-    return VirtualAlloc(nullptr, size, MEM_RESERVE, PAGE_READWRITE);
-}
-}   // namespace f4m_142113850
-
 // @f4 0x142113870
 // Scaleform::Render::Color::SetColorRGB   render_color.h:209
 namespace f4m_142113880 {
@@ -1396,12 +1289,3 @@ void GFx_StateBag_SetImageCreator(Object* apArg1, void* apArg2)
     apArg1->vf2(0xe, apArg2);
 }
 }   // namespace f4m_1421138f0
-
-// @f4 0x142113910
-// `anonymous namespace'::BSScaleformSysMemMapper::UnmapPages   bsscaleformmanager.cpp:143
-namespace f4m_142113920 {
-bool BSScaleformSysMemMapper_UnmapPages(void* object, void* address, SIZE_T size)
-{
-    return VirtualFree(address, size, MEM_DECOMMIT) == 1;
-}
-}   // namespace f4m_142113920

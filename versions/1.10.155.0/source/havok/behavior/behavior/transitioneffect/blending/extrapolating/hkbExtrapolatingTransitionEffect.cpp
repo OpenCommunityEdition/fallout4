@@ -1,5 +1,6 @@
 #include "havok/behavior/behavior/transitioneffect/blending/extrapolating/hkbextrapolatingtransitioneffect.h"
 #include "havok/behavior/behavior/transitioneffect/blending/hkbblendingtransitioneffect.h"
+#include "havok/common/base/math/qstransform/hkqstransformf.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/source/behavior/behavior/behaviorgraph/hkbbehaviorgraph.h"
 #include "havok/source/behavior/behavior/character/hkbcharacter.h"
@@ -17,6 +18,12 @@ void hkbExtrapolatingTransitionEffect::update(const hkbContext &arHkbContext, fl
 
 bool hkbExtrapolatingTransitionEffect::canRecycleOutput() const {
     return m_isFromGeneratorActive;
+}
+
+bool hkbExtrapolatingTransitionEffect::hasToGeneratorBeenActivatedInThisFrame() const {
+    if ((m_timeInTransition == 0.0f || !m_additivePose.getSize()) && !m_isFromGeneratorActive)
+        return true;
+    return false;
 }
 
 bool hkbExtrapolatingTransitionEffect::useFromGeneratorToSyncOnly() const {

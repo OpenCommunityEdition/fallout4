@@ -1759,28 +1759,6 @@ void init_MaxKeyValue_8()
 }
 }   // namespace f4m_1429ccc20
 
-// @f4 0x1429ccc20
-// `anonymous namespace'::`dynamic initializer for 'AddRefLock''   tesobjectcell_reference.cpp:848
-namespace f4m_1429ccc30 {
-extern int DAT_1459d6e44;
-
-void init_AddRefLock()
-{
-    DAT_1459d6e44 = 0;
-}
-}   // namespace f4m_1429ccc30
-
-// @f4 0x1429ccc30
-// `anonymous namespace'::`dynamic initializer for 'ChildLockLock''   tesobjectcell_reference.cpp:187
-namespace f4m_1429ccc40 {
-extern int DAT_1459d6e3c;
-
-void init_ChildLockLock()
-{
-    DAT_1459d6e3c = 0;
-}
-}   // namespace f4m_1429ccc40
-
 // @f4 0x1429ccc90
 // `anonymous namespace'::`dynamic initializer for 'LoadedRefArrayLock''   tesobjectcell_reference.cpp:1937
 namespace f4m_1429ccca0 {
@@ -1806,21 +1784,6 @@ void init_LoadedRefArrayRefOpMap()
     atexit_f(destroy_LoadedRefArrayRefOpMap);
 }
 }   // namespace f4m_1429cccb0
-
-// @f4 0x1429cccb0
-// `anonymous namespace'::`dynamic initializer for 'NodeChildLockTag''   tesobjectcell_reference.cpp:139
-namespace f4m_1429cccc0 {
-extern unsigned char NodeChildLockTag_f[];
-void BSFixedString_ctor(void*, const char*);
-void atexit_f(void (*)());
-void destroy_NodeChildLockTag();
-
-void init_NodeChildLockTag()
-{
-    BSFixedString_ctor(NodeChildLockTag_f, "NCL");
-    atexit_f(destroy_NodeChildLockTag);
-}
-}   // namespace f4m_1429cccc0
 
 // @f4 0x142b69870
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSRes
@@ -1862,14 +1825,3 @@ void BSTScatterTableBase_dtor_2(void *object);
 
 void destroy_LoadedRefArrayRefOpMap() { BSTScatterTableBase_dtor_2(&DAT_1436ea028); }
 }   // namespace f4m_142b698b0
-
-// @f4 0x142b698b0
-// `anonymous namespace'::`dynamic atexit destructor for 'NodeChildLockTag''
-namespace f4m_142b698c0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char NodeChildLockTag_f;
-void BSFixedString_dtor(void *object);
-
-void destroy_NodeChildLockTag() { BSFixedString_dtor(&NodeChildLockTag_f); }
-}   // namespace f4m_142b698c0

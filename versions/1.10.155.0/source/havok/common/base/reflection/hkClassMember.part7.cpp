@@ -5,23 +5,6 @@
 #include <stdint.h>
 #include <algorithm>
 
-// @f4 0x1417c4710
-// hkClassMember::getArrayType   hkclassmember.cpp:346
-namespace f4m_1417c4720 {
-struct Record_1417c4720
-{
-    unsigned __int64 unk00;
-    unsigned __int64 unk08;
-    unsigned __int64 unk10;
-    unsigned char unk18;
-    unsigned char value;
-};
-unsigned char hkClassMember_getArrayType(const Record_1417c4720* record)
-{
-    return record->value;
-}
-}   // namespace f4m_1417c4720
-
 // @f4 0x1417c4cf0
 // hkClassMember::getEnumValue   hkclassmember.cpp:407
 namespace f4m_1417c4d00 {

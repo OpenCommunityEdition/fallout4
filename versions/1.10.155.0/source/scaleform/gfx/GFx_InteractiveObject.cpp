@@ -28,6 +28,20 @@ bool InteractiveObject::OnUnloading() {
     return DisplayObjectBase::OnUnloading();
 }
 
+}}  // namespace Scaleform::GFx
+
+void Scaleform::GFx::InteractiveObject::InsertToPlayListAfter(Scaleform::GFx::InteractiveObject *pafterCh) {
+    if (!IsUnloaded() && !IsUnloading() && GetDepth() >= -1) {
+        pPlayPrev = pafterCh;
+        pPlayNext = pafterCh->pPlayNext;
+        pafterCh->pPlayNext = this;
+        if (pPlayNext)
+            pPlayNext->pPlayPrev = this;
+    }
+}
+
+namespace Scaleform { namespace GFx {
+
 bool InteractiveObject::IsFocusRectEnabled() const {
     if ((Flags & Mask_FocusRect) != 0)
         return (Flags & Mask_FocusRect) == 384;
@@ -58,3 +72,25 @@ unsigned short InteractiveObject::GetFocusGroupMask() {
 }
 
 }}  // namespace Scaleform::GFx
+
+bool Scaleform::GFx::InteractiveObject::IsFocusAllowed(Scaleform::GFx::MovieImpl *base, unsigned int index) const {
+    unsigned int bit = base->FocusGroupIndexes[index];
+    const InteractiveObject *current = this;
+    unsigned short mask = current->FocusGroupMask;
+    if (!mask) {
+        InteractiveObject *parent = current->pParent;
+        current = parent;
+        if (!parent->FocusGroupMask) {
+            InteractiveObject *grandparent = parent->pParent;
+            if (grandparent)
+                parent->FocusGroupMask = grandparent->GetFocusGroupMask();
+        }
+        mask = current->FocusGroupMask;
+    }
+    return (mask & 1 << bit) != 0;
+}
+
+bool Scaleform::GFx::InteractiveObject::IsFocusAllowed(Scaleform::GFx::MovieImpl *proot, unsigned int controllerIdx) {
+    unsigned int focusGroupIdx = proot->FocusGroupIndexes[controllerIdx];
+    return (GetFocusGroupMask() & 1 << focusGroupIdx) != 0;
+}

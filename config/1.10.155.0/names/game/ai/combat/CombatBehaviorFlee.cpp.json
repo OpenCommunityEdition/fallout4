@@ -304,7 +304,6 @@
 "?TESObjectREFR_GetWorldLocation@@YAAEAVBGSWorldLocation@@PEBVTESObjectREFR@@AEAV1@@Z": "?GetWorldLocation@TESObjectREFR@@QEBA?AVBGSWorldLocation@@XZ"
 },
 "9": {
-"??$Deallocate@VCombatBehaviorContextFlee@f4m_141149690@@@CombatBehaviorStack@f4m_141149690@@QEAAXXZ": "??$Deallocate@VCombatBehaviorContextFlee@@@CombatBehaviorStack@@QEAAXXZ",
 "?AccessLockedKeyTable@f4m_141141fa0@@YAXPEAVLockedKeyCollection@1@_K@Z": "??$ForEachRef@V<lambda_074c1d2b3d0e4cfbe2e3b96685d91d9d>@@@LoadedReferenceMap@@QEBAXAEBV<lambda_074c1d2b3d0e4cfbe2e3b96685d91d9d>@@@Z",
 "?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
 "?BSReadWriteLock_LockForRead@f4m_141141fa0@@YAXPEAUBSSpinLock@@@Z": "?LockForRead@BSReadWriteLock@@QEAAXXZ",
@@ -312,15 +311,12 @@
 "?BSTScatterTableBase_ForEachImpl@f4m_141141fa0@@YAXPEAVKeyTable@1@PEB_K@Z": "??$ForEachImpl@V<lambda_6f261b383fd71c0bdcb72bf30231e68a>@@@?$BSTScatterTableBase@U?$BSTScatterTableTraits@IV?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BF@$04@@@@UBSTScatterTableDefaultKVStorage@@U?$BSTScatterTableDefaultHashPolicy@I@@U?$BSTScatterTableHeapAllocator@U?$BSTScatterTableEntry@IV?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BF@$04@@@@UBSTScatterTableDefaultKVStorage@@@@@@$07@@@@IEBAXAEBV<lambda_6f261b383fd71c0bdcb72bf30231e68a>@@@Z",
 "?CheckLocationForThreats@CombatThreatMap@f4m_14113e370@@QEBA_NV?$BSPointerHandle@VActor@f4m_14113e370@@V?$BSUntypedPointerHandle@$0BF@$04@2@@2@AEBVNiPoint3@@MM@Z": "?CheckLocationForThreats@CombatThreatMap@@QEBA_NV?$BSPointerHandle@VActor@@V?$BSUntypedPointerHandle@$0BF@$04@@@@AEBVNiPoint3@@MM@Z",
 "?CombatBehaviorController_pCurrentThread@f4m_14113ab30@@3PEAUCombatContext@1@EA": "?pCurrentThread@CombatBehaviorController@@1PEAVCombatBehaviorThread@@EA",
-"?CombatBehaviorController_pCurrentThread@f4m_141149690@@3PEAVCombatBehaviorThread@1@EA": "?pCurrentThread@CombatBehaviorController@@1PEAVCombatBehaviorThread@@EA",
 "?CombatBehaviorFleeBase_Update@CombatTaskOwner@f4m_14113ab30@@QEAAXXZ": "?Update@CombatBehaviorFleeBase@@QEAAXXZ",
 "?CombatBehaviorThread_Ascend@f4m_14113ab30@@YAXPEAUCombatContext@1@@Z": "?Ascend@CombatBehaviorThread@@QEAAXXZ",
 "?CombatBehaviorThread_SetFailed@f4m_14113ab30@@YAXPEAUCombatContext@1@_N@Z": "?SetFailed@CombatBehaviorThread@@QEAAX_N@Z",
-"?CombatController_ClearStance@CombatController@f4m_141149690@@QEAAXXZ": "?ClearStance@CombatController@@QEAAXXZ",
 "?CombatStaticBlackboard_LoadGame@Context140886780@f4m_14114cef0@@QEAAXPEAX@Z": "?LoadGame@?$CombatStaticBlackboard@V?$CombatBehaviorStaticBlackboardBase@VCombatBehaviorContextFlee@@VCombatBehaviorContextBase@@@@@@QEAAXPEAVBGSLoadGameBuffer@@@Z",
 "?DAT_1458d3478@f4m_14113e370@@3PEAVCombatThreatMap@1@EA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VCombatThreatMap@@U?$BSTSingletonSDMOpStaticBuffer@VCombatThreatMap@@@@@@@@CAAEAPEAVCombatThreatMap@@XZ@4PEAV3@EA",
 "?Deallocate@MemoryManager@@QEAAXPEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
-"?Exit@?$CombatBehaviorTreeCreateContextNode@VCombatBehaviorContextFlee@f4m_141149690@@@f4m_141149690@@UEBAXPEAVCombatBehaviorThread@2@@Z": "?Exit@?$CombatBehaviorTreeCreateContextNode@VCombatBehaviorContextFlee@@@@UEBAXPEAVCombatBehaviorThread@@@Z",
 "?GetPlayer_f@f4m_14113edd0@@YAPEAXXZ": "GetPlayer",
 "?GetSpeed@CombatPathingRequest@f4m_14113e370@@QEBAMXZ": "?GetSpeed@CombatPathingRequest@@QEBAMXZ",
 "?IsGoal@CombatPathingGoalPolicyFlee@f4m_14113e370@@QEAA_NAEBVCombatNavmeshSearchNode@2@@Z": "?IsGoal@CombatPathingGoalPolicyFlee@@QEAA_NAEBVCombatNavmeshSearchNode@@@Z",

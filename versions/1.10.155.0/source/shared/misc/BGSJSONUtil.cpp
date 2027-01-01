@@ -92,19 +92,7 @@ IJSONSerializer::~IJSONSerializer() {
 
 namespace {
 
-bool EncodeFormUtil(std::string &arIntoResult, TESForm *apForm) {
-    bool bresult = false;
-    Json::Value root;
-    Json::FastWriter writer;
-    IJSONSerializer *pfunc;
-    if (apForm && QMap().GetAt(apForm->GetFormType(), pfunc)) {
-        pfunc->CollectValues(apForm, root);
-        PackFormDetails(apForm, root);
-        arIntoResult = writer.write(root);
-        bresult = true;
-    }
-    return bresult;
-}
+
 
 }  // namespace
 
@@ -119,41 +107,13 @@ bool FormTypeSupportsMetaData(ENUM_FORM_ID auiType) {
     return QMap().GetAt(auiType, pfunc) && pfunc->QSupportsMetaData();
 }
 
-bool EncodeForm(char *apDestBuffer, unsigned int auiBufferSize, TESForm *apForm) {
-    bool bresult = false;
-    if (auiBufferSize <= 0x2000) {
-        std::string result;
-        bresult = EncodeFormUtil(result, apForm);
-        if (bresult && result.size() < auiBufferSize)
-            BSstrcpy(apDestBuffer, auiBufferSize, result.c_str());
-    }
-    return bresult;
-}
 
-bool ApplyFormPush(const char *apBuffer) {
-    bool bapplied = false;
-    Json::Value root;
-    Json::Reader reader;
-    const char *pend = strrchr(apBuffer, '}');
-    if (pend) {
-        ++pend;
-        if (reader.parse(apBuffer, pend, root, false)) {
-            TESForm *pform = ExtractFormFromValue(root, NO_FORM);
-            IJSONSerializer *pfunc;
-            if (pform && QMap().GetAt(pform->GetFormType(), pfunc)) {
-                pfunc->ApplyValues(pform, root);
-                bapplied = true;
-            }
-        }
-    }
-    return bapplied;
-}
 
-TESForm *FormFromValue(const Json::Value &arValue, ENUM_FORM_ID aeCheckType) { return ExtractFormFromValue(arValue, aeCheckType); }
 
-void ValueFromForm(Json::Value &arValue, const TESForm *apForm) {
-    PackFormDetails(apForm, arValue);
-}
+
+
+
+
 
 void NiPoint3FromValue(const Json::Value &arValue, NiPoint3 &arOut) {
     arOut.x = arValue[X_JSON_NAME].asFloat();
@@ -188,18 +148,7 @@ const char *GetFormEditorIDJSONName() {
     return FORM_EDITOR_ID_JSON_NAME;
 }
 
-const void *SendJSONForm(TESForm *apForm, HPrintF hPrintF) {
-    const void *presult = HTMLCallbackHash::FAIL;
-    if (apForm) {
-        std::string result;
-        bool bresult = EncodeFormUtil(result, apForm);
-        if (bresult) {
-            ChunkHPrint(hPrintF, result.c_str());
-            presult = HTMLCallbackHash::SUCCESS;
-        }
-    }
-    return presult;
-}
+
 
 const void *SendJSONFormMetaData(ENUM_FORM_ID auiID, HPrintF hPrintF) {
     Json::Value root;

@@ -1,6 +1,11 @@
 #include "scaleform/kernel/sf_array.h"
 #include "scaleform/kernel/sf_memory.h"
 #include "scaleform/kernel/sf_memoryheap.h"
+#include "scaleform/render/render_color.h"
+#include "scaleform/render/render_filterparams.h"
+#include "scaleform/render/render_glyphparam.h"
+#include "scaleform/render/render_types2d.h"
+#include "scaleform/render/text/text_filterdesc.h"
 #include "scaleform/render/text/text_linebuffer.h"
 
 namespace Scaleform { namespace Render { namespace Text {
@@ -45,6 +50,25 @@ void LineBuffer::ResetCache() {}
 
 void LineBuffer::SetHScrollOffset(unsigned int auiValue) {
     Geom.HScrollOffset = auiValue;
+}
+
+void LoadTextFieldParamFromTextFilter(TextFieldParam &arTextFieldParam, const TextFilter &arTextFilter) {
+    arTextFieldParam.TextParam.BlurX = static_cast<unsigned short>(static_cast<__int64>(arTextFilter.BlurX * 16.0f + 0.5f));
+    arTextFieldParam.TextParam.BlurY = static_cast<unsigned short>(static_cast<__int64>(arTextFilter.BlurY * 16.0f + 0.5f));
+    arTextFieldParam.TextParam.Flags = 128;
+    arTextFieldParam.TextParam.BlurStrength = static_cast<unsigned short>(static_cast<__int64>(arTextFilter.BlurStrength * 16.0f + 0.5f));
+    if ((arTextFilter.ShadowFlags & 1) == 0) {
+        arTextFieldParam.ShadowParam.Flags = arTextFilter.ShadowFlags & 0xFFFE;
+        arTextFieldParam.ShadowParam.BlurX =
+            static_cast<unsigned short>(static_cast<__int64>(arTextFilter.ShadowParams.BlurX * 16.0f + 0.5f));
+        arTextFieldParam.ShadowParam.BlurY =
+            static_cast<unsigned short>(static_cast<__int64>(arTextFilter.ShadowParams.BlurX * 16.0f + 0.5f));
+        arTextFieldParam.ShadowParam.BlurStrength =
+            static_cast<unsigned short>(static_cast<__int64>(arTextFilter.ShadowParams.Strength * 16.0f + 0.5f));
+        arTextFieldParam.ShadowColor = arTextFilter.ShadowParams.Colors[0].Raw;
+        arTextFieldParam.ShadowOffsetX = arTextFilter.ShadowParams.Offset.x;
+        arTextFieldParam.ShadowOffsetY = arTextFilter.ShadowParams.Offset.y;
+    }
 }
 
 }}}  // namespace Scaleform::Render::Text

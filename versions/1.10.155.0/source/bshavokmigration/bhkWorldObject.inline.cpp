@@ -2,6 +2,8 @@
 // Once the code there uses them itself, their lines can go.
 #ifdef BETAVERSION
 struct __declspec(dllexport) hkSimplePropertyValue;
+class __declspec(dllexport) bhkShape;
+class __declspec(dllexport) bhkWorldObject;
 class __declspec(dllexport) NiStream;
 class __declspec(dllexport) CMigrationFilter;
 class __declspec(dllexport) hkSerializableCinfo;

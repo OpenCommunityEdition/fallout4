@@ -1537,24 +1537,6 @@ void* InterfaceStrings_QRobotModMenu()
 }
 }   // namespace f4m_140bedb80
 
-// @f4 0x142a8da90
-// `anonymous namespace'::`dynamic initializer for 'strWorkbenchItem3D''   workbenchmenubase.cpp:90
-namespace f4m_142a8daa0 {
-class BSFixedString;
-
-extern BSFixedString strWorkbenchItem3D_f;
-extern BSFixedString* BSFixedString_ctor(BSFixedString* string, const char* text);
-extern int atexit_f(void (*callback)());
-extern void destroy_strWorkbenchItem3D();
-
-// src: The initializer's string literal supplies the name.
-void InitializeWorkbenchItem3DFixedString()
-{
-    BSFixedString_ctor(&strWorkbenchItem3D_f, "WorkbenchItem3D");
-    atexit_f(destroy_strWorkbenchItem3D);
-}
-}   // namespace f4m_142a8daa0
-
 // @f4 0x142bd1c20
 // `InterfaceStrings::QRobotModMenu'::`2'::`dynamic atexit destructor for 'RobotModMenuStr''
 namespace f4m_142bd1c30 {
@@ -1565,14 +1547,3 @@ void BSFixedString_dtor(void *object);
 
 void QRobotModMenu_2_destroy_RobotModMenuStr() { BSFixedString_dtor(&DAT_145a69120); }
 }   // namespace f4m_142bd1c30
-
-// @f4 0x142bd1d30
-// `anonymous namespace'::`dynamic atexit destructor for 'strWorkbenchItem3D''
-namespace f4m_142bd1d40 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char strWorkbenchItem3D_f;
-void BSFixedString_dtor(void *object);
-
-void destroy_strWorkbenchItem3D() { BSFixedString_dtor(&strWorkbenchItem3D_f); }
-}   // namespace f4m_142bd1d40

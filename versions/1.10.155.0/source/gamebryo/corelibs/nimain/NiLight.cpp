@@ -1,9 +1,24 @@
 #include "gamebryo/corelibs/nimain/niavobject.h"
+#include "gamebryo/corelibs/nimain/nibound.h"
+#include "gamebryo/corelibs/nimain/nicloningprocess.h"
+#include "gamebryo/corelibs/nimain/nicolor.h"
 #include "gamebryo/corelibs/nimain/nilight.h"
+#include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
 #include "gamebryo/corelibs/nisystem/nibinarystream.h"
 
 NiLight::~NiLight() {
+}
+
+void NiLight::CopyMembers(NiLight *pDest, NiCloningProcess &kCloning) {
+    NiAVObject::CopyMembers(pDest, kCloning);
+    pDest->m_fDimmer = m_fDimmer;
+    pDest->m_kAmb = m_kAmb;
+    pDest->m_kDiff = m_kDiff;
+    pDest->m_kSpec = m_kSpec;
+    float fRadius = ModelBound.m_fRadius;
+    pDest->ModelBound.m_kCenter = ModelBound.m_kCenter;
+    pDest->ModelBound.m_fRadius = fRadius;
 }
 
 void NiLight::LoadBinary(NiStream &stream) {

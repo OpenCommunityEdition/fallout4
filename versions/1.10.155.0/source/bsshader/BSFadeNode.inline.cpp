@@ -4,6 +4,7 @@ class __declspec(dllexport) BSShaderPropertyLightData;
 class __declspec(dllexport) NiAVObject;
 class __declspec(dllexport) BSShaderManager;
 class __declspec(dllexport) BSFadeNode;
+class __declspec(dllexport) ShadowSceneNode;
 class __declspec(dllexport) NiUpdateData;
 class __declspec(dllexport) BSShaderProperty;
 class __declspec(dllexport) BSGeometryListCullingProcess;
@@ -21,6 +22,7 @@ class __declspec(dllexport) BSGeometryListCullingProcess;
 #include "bsshader/bsshadermanager.h"
 #include "bsshader/bsshaderproperty.h"
 #include "bsshader/bsshaderpropertylightdata.h"
+#include "bsshader/shadowscenenode.h"
 #include "gamebryo/corelibs/nimain/bsgeometry.h"
 #include "gamebryo/corelibs/nimain/niaccumulator.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"

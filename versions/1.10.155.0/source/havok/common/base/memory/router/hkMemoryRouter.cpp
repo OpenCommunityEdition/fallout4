@@ -3,6 +3,8 @@
 #include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/source/common/base/thread/thread/hkthreadlocaldata.h"
 
+hkThreadLocalData<hkMemoryRouter *> hkMemoryRouter::s_memoryRouter;
+
 void hkMemoryRouter::replaceInstance(hkMemoryRouter *apMemoryRouter) {
     TlsSetValue(s_memoryRouter.m_slotID, apMemoryRouter);
 }

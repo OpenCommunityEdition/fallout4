@@ -6,6 +6,7 @@
 #include "bsaudio/bsaudiomanager.h"
 #include "bscore/bscoretypes.h"
 #include "bscore/bscoreutils.h"
+#include "bscore/bssimplelist.h"
 #include "bscore/bsstring.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
@@ -14,13 +15,16 @@
 #include "bscore/bstscrapfunction.h"
 #include "bscore/bstsingleton.h"
 #include "bscore/bsttuple.h"
+#include "bscore/imemorytracker.h"
 #include "bscore/memorycontexttracker.h"
 #include "bscore/memorymanager.h"
+#include "bscore/memoryusagetracker.h"
 #include "bscore/win32/bsstring_win32.h"
 #include "bsdevices/bsinputenablemanager.h"
 #include "bsdevices/controlmap.h"
 #include "bsdevices/usereventdefines.h"
 #include "bsdevices/xprefsettings.h"
+#include "bsdiag/memoryblockwriter.h"
 #include "bsgraphics/bsgraphicsrendertargetmanager.h"
 #include "bsgraphics/bsgraphicsstate.h"
 #include "bshavok/bhkworld.h"
@@ -29,6 +33,7 @@
 #include "bsmain/bspointerhandlesmartpointer.h"
 #include "bsmain/bsportalgraph.h"
 #include "bsmain/bsscenegraph.h"
+#include "bsmain/bsutilities.h"
 #include "bsmain/iomanager.h"
 #include "bsmain/setting.h"
 #include "bsmain/xinisetting.h"
@@ -52,6 +57,7 @@
 #include "bsshader/imagespacemanager.h"
 #include "bsshader/shaders/bseffectshaderproperty.h"
 #include "bsshader/shadowscenenode.h"
+#include "bssystem/archive.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bssystemfile.h"
 #include "bssystem/bstsmartpointer.h"
@@ -73,7 +79,9 @@
 #include "game/interface/uisaveloadmanager.h"
 #include "game/magic/activeeffect.h"
 #include "game/misc/main.h"
+#include "game/misc/memorymanagerfile.h"
 #include "game/misc/scenegraph.h"
+#include "game/misc/seendata.h"
 #include "game/misc/taskqueueinterface.h"
 #include "game/savegame/bgssaveloadgame.h"
 #include "game/savegame/bgssaveloadmanager.h"
@@ -117,9 +125,13 @@
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesfullname.h"
 #include "shared/formcomponents/tesproduceform.h"
+#include "shared/magic/spellitem.h"
 #include "shared/misc/bgsdynamicpersistencemanager.h"
 #include "shared/misc/bgsgrassmanager.h"
 #include "shared/misc/bgsinventoryitem.h"
+#include "shared/misc/bgstextureusemap.h"
+#include "shared/misc/localmap.h"
+#include "shared/misc/refvisualization.h"
 #include "shared/misc/screensplatter.h"
 #include "shared/misc/workshop.h"
 #include "shared/misc/xgamesetting.h"
@@ -134,6 +146,7 @@
 #include "shared/tesforms/character/tesquest.h"
 #include "shared/tesforms/character/tesqueststage.h"
 #include "shared/tesforms/character/tesquesttarget.h"
+#include "shared/tesforms/character/testopic.h"
 #include "shared/tesforms/character/testopicinfo.h"
 #include "shared/tesforms/gameplay/bgsinstancenamingrules.h"
 #include "shared/tesforms/gameplay/bgslistform.h"
@@ -197,6 +210,15 @@ namespace BSDismember { void CalculateValidDismembermentLocations(Actor *, bool)
 namespace MagicSystem { bool GetShowMagicStats(); }
 namespace MagicSystem { void SetShowMagicStats(bool); }
 extern Main *appMain;
+#undef BS_FILE
+#define BS_FILE "..\\Shared\\TESForms\\Gameplay\\TESScriptFunctions_Console.cpp"
+extern const char *pAppININame;
+extern const char *pAppCustomININame;
+extern const char *pAppPrefININame;
+extern SettingT<INISettingCollection> uGridsToLoad;
+namespace DPageSettings {
+void Write(const char *apFileName);
+}
 extern BGSSaveLoadGame *pSaveLoadGame;
 extern TES *tes;
 namespace BSSystemFileStreamer { void QueryHitMissStats(unsigned __int64 &, unsigned __int64 &, unsigned __int64 &, unsigned __int64 &); }
@@ -2562,6 +2584,10 @@ bool Script::TestCode(const SCRIPT_PARAMETER *apSCRIPT_PARAMETER, const char *ap
     return true;
 }
 
+#ifdef BETAVERSION
+#pragma optimize("", off)
+#endif
+
 bool Script::TogglePreCulling(const SCRIPT_PARAMETER *apSCRIPT_PARAMETER, const char *apString, TESObjectREFR *apREFR,
                               TESObjectREFR *apREFR2, Script *apScript, ScriptLocals *apScriptLocals, float &arValue,
                               unsigned int &arValue2) {
@@ -2690,6 +2716,26 @@ bool Script::TestDegradeFunction(const SCRIPT_PARAMETER *apSCRIPT_PARAMETER, con
     return true;
 }
 
+bool Script::ToggleConversationStatsFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                             TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals,
+                                                 float &afReturnValue,
+                                             unsigned int &auiOffset) {
+    TESTopic::SetShowConversationStats(!TESTopic::GetShowConversationStats());
+    ConsoleLog::QInstance().PrintLine("Conversation stats %s", TESTopic::GetShowConversationStats() ? "shown." : "hidden.");
+    return true;
+}
+
+bool Script::SaveWorldFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                               TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                               unsigned int &auiOffset) {
+    char pfileName[512];
+    if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, pfileName))
+        return false;
+
+    tes->SaveWorld(pfileName);
+    return true;
+}
+
 namespace {
 
 BSContainer::ForEachResult ShowQuestTargetsFunctor::operator()(TESQuest *const &arQuest, QuestTargetArray *arpTargetList) {
@@ -2736,6 +2782,67 @@ BSContainer::ForEachResult ShowQuestTargetsFunctor::operator()(TESQuest *const &
 
 }  // namespace
 
+bool Script::ShowQuestTargetsFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                      TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                      unsigned int &auiOffset) {
+    ShowQuestTargetsFunctor showFunc;
+    pPlayer->ForEachQuestTarget(showFunc);
+    return true;
+}
+
+bool Script::ShowQuestLogFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                  TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                  unsigned int &auiOffset) {
+    int iShowCompleted = 0;
+    if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &iShowCompleted))
+        return false;
+
+    bool bShowCompleted = iShowCompleted != 0;
+    BSSimpleList<TESQuestStageItem *> questLog;
+    TESQuest::GetQuestLog(&questLog, nullptr, bShowCompleted, false, false);
+
+    BSSimpleList<TESQuestStageItem *> *pList = &questLog;
+    while (pList && pList->GetItem()) {
+        TESQuestStageItem *pItem = pList->GetItem();
+        TESQuest *pOwner = pItem->GetOwner();
+        pList = pList->GetNext();
+
+        char message[MAX_PATH];
+        ourMemset(message, 0, sizeof(message));
+        BSstrncpy(message, pItem->GetLogEntry(pOwner), sizeof(message) - 1);
+        ConsoleLog::QInstance().PrintLine("------------------------------------------------");
+        ConsoleLog::QInstance().PrintLine("%s", pItem->GetOwner()->GetFullName());
+        ConsoleLog::QInstance().PrintLine("%s", message);
+    }
+    return true;
+}
+
+bool Script::ShowFullQuestLogFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                      TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                      unsigned int &auiOffset) {
+    TESQuest *pQuest = nullptr;
+    if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pQuest))
+        return false;
+
+    BSSimpleList<TESQuestStageItem *> questLog;
+    TESQuest::GetQuestLog(&questLog, pQuest, false, false, false);
+
+    BSSimpleList<TESQuestStageItem *> *pList = &questLog;
+    while (pList && pList->GetItem()) {
+        TESQuestStageItem *pItem = pList->GetItem();
+        TESQuest *pOwner = pItem->GetOwner();
+        pList = pList->GetNext();
+
+        char message[MAX_PATH];
+        ourMemset(message, 0, sizeof(message));
+        BSstrncpy(message, pItem->GetLogEntry(pOwner), sizeof(message) - 1);
+        ConsoleLog::QInstance().PrintLine("------------------------------------------------");
+        ConsoleLog::QInstance().PrintLine("%s", pItem->GetOwner()->GetFullName());
+        ConsoleLog::QInstance().PrintLine("%s", message);
+    }
+    return true;
+}
+
 bool Script::ToggleGodModeFunction(const SCRIPT_PARAMETER *apSCRIPT_PARAMETER, const char *apString, TESObjectREFR *apREFR,
                                    TESObjectREFR *apREFR2, Script *apScript, ScriptLocals *apScriptLocals, float &arValue,
                                    unsigned int &arValue2) {
@@ -2778,9 +2885,68 @@ bool Script::ToggleGrassFunction(const SCRIPT_PARAMETER *apParameters, const cha
     return true;
 }
 
-bool Script::TestAllCellsFunction(const SCRIPT_PARAMETER *apSCRIPT_PARAMETER, const char *apString, TESObjectREFR *apREFR,
-                                  TESObjectREFR *apREFR2, Script *apScript, ScriptLocals *apScriptLocals, float &arValue,
-                                  unsigned int &arValue2) {
+bool Script::TestAllCellsFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                  TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                  unsigned int &auiOffset) {
+#ifdef BETAVERSION
+    int testValue = 0;
+    unsigned int mode = 0;
+    unsigned int currentSet = 0;
+    unsigned int totalSets = 0;
+    char pcellListFile[MAX_PATH] = "";
+    char pspecifiedWorld[MAX_PATH] = "";
+    if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &testValue, &mode,
+            &currentSet, &totalSets,
+            pcellListFile))
+        return false;
+
+    if (testValue == 0)
+        testValue = -1;
+    TESWaterSystem::QInstance().SetUseWaterDisplacements(false);
+    Main::DoBeforeNewOrLoad();
+
+    if (BSstrlen(Main::QCommandLine())) {
+        const char strcommand[] = "-runbatch:BatchFiles\\tac";
+        char *prun = BSstristr(Main::QCommandLine(), strcommand);
+        if (prun) {
+            char *ptokContext = nullptr;
+            const char *pmode = BSstrtok(prun, " ", &ptokContext);
+            pmode = pmode ? BSstrtok(nullptr, " ", &ptokContext) : nullptr;
+            if (!BSstrempty(pmode)) {
+                bool subsets = false;
+                if (BSstricmp(pmode, "other") == 0) {
+                    mode = 2;
+                } else if (BSstricmp(pmode, "main") == 0) {
+                    mode = 1;
+                    subsets = true;
+                } else if (BSstricmp(pmode, "ints") == 0) {
+                    mode = 3;
+                    subsets = true;
+                } else if (BSstricmp(pmode, "specified") == 0) {
+                    mode = 4;
+                    const char *pworld = BSstrtok(nullptr, " ", &ptokContext);
+                    if (pworld)
+                        BSstrcpy(pspecifiedWorld, sizeof(pspecifiedWorld), pworld);
+                } else {
+                    BSstrcpy(pcellListFile, sizeof(pcellListFile), pmode);
+                }
+
+                if (subsets) {
+                    const char *pcurrset = BSstrtok(nullptr, " ", &ptokContext);
+                    const char *psetcount = pcurrset ? BSstrtok(nullptr, " ", &ptokContext) : nullptr;
+                    if (pcurrset && psetcount) {
+                        currentSet = atoi(pcurrset);
+                        totalSets = atoi(psetcount);
+                    }
+                }
+            }
+        }
+    }
+
+    tes->TestAllCells(testValue, mode, currentSet, totalSets, pcellListFile, pspecifiedWorld);
+    UI::QInstance().CloseAllMenus();
+    ConsoleLog::QInstance().PrintLine("TestAllCells %s", tes->CellTestRunning() ? "running" : "stopped");
+#endif
     return true;
 }
 
@@ -2793,6 +2959,44 @@ bool Script::RenderTestCellFunction(const SCRIPT_PARAMETER *apSCRIPT_PARAMETER, 
     } else {
         ConsoleLog::QInstance().PrintLine("RenderTestCell failed: no cell");
     }
+    return true;
+}
+
+bool Script::RenderTestHereFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                    TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                    unsigned int &auiOffset) {
+    if (pPlayer->GetParentCell()) {
+        NiPoint3 playerloc(pPlayer->Get3D()->GetWorldTranslate());
+        TESObjectCELL::RenderTestCell(pPlayer->GetParentCell(), nullptr, &playerloc);
+        ConsoleLog::QInstance().PrintLine("RenderTestCell complete. Check warnings file for more info.");
+    } else {
+        ConsoleLog::QInstance().PrintLine("RenderTestCell failed: no cell");
+    }
+    return true;
+}
+
+bool Script::RefreshINIFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                unsigned int &auiOffset) {
+    if (pAppININame) {
+        char piniPath[MAX_PATH];
+        BSstrcpy(piniPath, sizeof(piniPath), BSUtilities::GetPersonalPath());
+        BSstrcat(piniPath, sizeof(piniPath), pAppININame);
+        SettingT<INISettingCollection>::QCollection().ReadSettingsFromFile(piniPath);
+    }
+    if (pAppCustomININame) {
+        char piniPath[MAX_PATH];
+        BSstrcpy(piniPath, sizeof(piniPath), BSUtilities::GetPersonalPath());
+        BSstrcat(piniPath, sizeof(piniPath), pAppCustomININame);
+        SettingT<INISettingCollection>::QCollection().ReadSettingsFromFile(piniPath);
+    }
+    if (pAppPrefININame) {
+        char piniPath[MAX_PATH];
+        BSstrcpy(piniPath, sizeof(piniPath), BSUtilities::GetPersonalPath());
+        BSstrcat(piniPath, sizeof(piniPath), pAppPrefININame);
+        SettingT<INIPrefSettingCollection>::QCollection().ReadSettingsFromFile(piniPath);
+    }
+    ConsoleLog::QInstance().PrintLine("The in-game settings have been refreshed from the %s file.", pAppININame ? pAppININame : "UNKNOWN");
     return true;
 }
 
@@ -2841,50 +3045,214 @@ bool Script::RevertWorld(const SCRIPT_PARAMETER *apSCRIPT_PARAMETER, const char 
     return true;
 }
 
-bool Script::OutputTextureUseMap(const SCRIPT_PARAMETER *apSCRIPT_PARAMETER, const char *apString, TESObjectREFR *apREFR,
-                                 TESObjectREFR *apREFR2, Script *apScript, ScriptLocals *apScriptLocals, float &arValue,
-                                 unsigned int &arValue2) {
+bool Script::OutputTextureUseMap(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                 TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                 unsigned int &auiOffset) {
+#ifdef BETAVERSION
+    char pfilename[512] = {0};
+    BSstrcpy(pfilename, sizeof(pfilename), "TextureUseMap.txt");
+    if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, pfilename))
+        BSstrcpy(pfilename, sizeof(pfilename), "TextureUseMap.txt");
+
+    BGSTextureUseMap texusemap;
+    if (apRefObject && apRefObject->Get3D())
+        texusemap.CollectTexUseDataRecursive(apRefObject->Get3D(), true);
+    else
+        texusemap.CollectTextureUseDataForLoadedArea(true);
+    if (texusemap.WriteToFile(pfilename))
+        ConsoleLog::QInstance().PrintLine("map written to file '%s'", pfilename);
+    else
+        ConsoleLog::QInstance().PrintLine("FAILED to write to '%s'", pfilename);
+
+    BSString output;
+    unsigned int itotsize = texusemap.GetTotalTextureSize();
+    if (itotsize > 1024 * 1024) {
+        itotsize /= 1024 * 1024;
+        output.SPrintF("%u MB", itotsize);
+    } else if (itotsize > 1024) {
+        itotsize /= 1024;
+        output.SPrintF("%u KB", itotsize);
+    } else {
+        output.SPrintF("%u bytes", itotsize);
+    }
+    output += " textures in use.";
+    ConsoleLog::QInstance().PrintLine(output.QString());
+#endif
     return true;
 }
 
-bool Script::SetMemCheckPoint(const SCRIPT_PARAMETER *apSCRIPT_PARAMETER, const char *apString, TESObjectREFR *apREFR,
-                              TESObjectREFR *apREFR2, Script *apScript, ScriptLocals *apScriptLocals, float &arValue,
-                              unsigned int &arValue2) {
+bool Script::OutputMemStatsFullWalk(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                    TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                    unsigned int &auiOffset) {
+    char input[512] = {0};
+    BSstrncpy(input, "OutputMemStats.mhd", sizeof(input) - 1);
+    if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, input))
+        BSstrncpy(input, "OutputMemStats.mhd", sizeof(input) - 1);
+
+    MemoryManagerFile file(input);
+    MemoryManager::Instance().OutputDebugInfo(&file, true);
     return true;
 }
 
-bool Script::GetMemCheckPoint(const SCRIPT_PARAMETER *apSCRIPT_PARAMETER, const char *apString, TESObjectREFR *apREFR,
-                              TESObjectREFR *apREFR2, Script *apScript, ScriptLocals *apScriptLocals, float &arValue,
-                              unsigned int &arValue2) {
+bool Script::SetMemCheckPoint(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                              TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                              unsigned int &auiOffset) {
+#ifdef BETAVERSION
+    int icheckPoint = 0;
+    char contextName[512] = "";
+    if (ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &icheckPoint,
+            contextName)) {
+        MEM_CONTEXT econtext = contextName[0] ? MemoryUsageTracker::GetMemContextByName(contextName) : MC_TOTAL;
+        MemoryManager::Instance().GetContextTracker().SetCheckPoint(icheckPoint, econtext);
+        if (econtext == MC_TOTAL)
+            ConsoleLog::QInstance().PrintLine("All contexts set checkpoint %d.", icheckPoint);
+        else
+            ConsoleLog::QInstance().PrintLine("Context %s set to checkpoint %d.", MemoryUsageTracker::GetMemContextName(econtext),
+                icheckPoint);
+    }
+#endif
     return true;
 }
 
-bool Script::IncMemCheckPoint(const SCRIPT_PARAMETER *apSCRIPT_PARAMETER, const char *apString, TESObjectREFR *apREFR,
-                              TESObjectREFR *apREFR2, Script *apScript, ScriptLocals *apScriptLocals, float &arValue,
-                              unsigned int &arValue2) {
+bool Script::GetMemCheckPoint(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                              TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                              unsigned int &auiOffset) {
+#ifdef BETAVERSION
+    char contextName[512] = "";
+    if (ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, contextName)) {
+        MEM_CONTEXT econtext = MemoryUsageTracker::GetMemContextByName(contextName);
+        unsigned int uicheckPoint = MemoryManager::Instance().GetContextTracker().GetCheckPoint(econtext);
+        ConsoleLog::QInstance().PrintLine("Context %s is at checkpoint %u.", MemoryUsageTracker::GetMemContextName(econtext), uicheckPoint);
+    }
+#endif
     return true;
 }
 
-bool Script::OutputAllocations(const SCRIPT_PARAMETER *apSCRIPT_PARAMETER, const char *apString, TESObjectREFR *apREFR,
-                               TESObjectREFR *apREFR2, Script *apScript, ScriptLocals *apScriptLocals, float &arValue,
-                               unsigned int &arValue2) {
+bool Script::IncMemCheckPoint(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                              TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                              unsigned int &auiOffset) {
+#ifdef BETAVERSION
+    char contextName[512] = "";
+    if (ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, contextName)) {
+        if (contextName[0]) {
+            MEM_CONTEXT econtext = MemoryUsageTracker::GetMemContextByName(contextName);
+            unsigned int uicheckPoint = MemoryManager::Instance().GetContextTracker().GetCheckPoint(econtext);
+            ++uicheckPoint;
+            MemoryManager::Instance().GetContextTracker().SetCheckPoint(uicheckPoint, econtext);
+            ConsoleLog::QInstance().PrintLine("Context %s advanced to checkpoint %u.", MemoryUsageTracker::GetMemContextName(econtext),
+                uicheckPoint);
+        } else {
+            for (unsigned int ui = 0; ui < MC_TOTAL; ++ui) {
+                MEM_CONTEXT econtext = static_cast<MEM_CONTEXT>(ui);
+                unsigned int uicheckPoint = MemoryManager::Instance().GetContextTracker().GetCheckPoint(econtext);
+                ++uicheckPoint;
+                MemoryManager::Instance().GetContextTracker().SetCheckPoint(uicheckPoint, econtext);
+            }
+            ConsoleLog::QInstance().PrintLine("All memory contexts incremented (%s=%u).",
+                MemoryUsageTracker::GetMemContextName(MC_CORE_SYSTEM),
+                MemoryManager::Instance().GetContextTracker().GetCheckPoint(MC_CORE_SYSTEM));
+        }
+    }
+#endif
     return true;
 }
 
-bool Script::AddWatchAddress(const SCRIPT_PARAMETER *apSCRIPT_PARAMETER, const char *apString, TESObjectREFR *apREFR,
-                             TESObjectREFR *apREFR2, Script *apScript, ScriptLocals *apScriptLocals, float &arValue,
-                             unsigned int &arValue2) {
+bool Script::OutputAllocations(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                               TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                               unsigned int &auiOffset) {
+#ifdef BETAVERSION
+    char fileName[512] = "";
+    char contextName[512] = "";
+    int ifirstCheckPoint = -1;
+    int ilastCheckPoint = -1;
+    if (ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, fileName,
+            contextName, &ifirstCheckPoint,
+            &ilastCheckPoint)) {
+        if (ifirstCheckPoint < 0) {
+            // everything
+            ifirstCheckPoint = 0;
+            ilastCheckPoint = INT_MAX;
+        } else if (ilastCheckPoint < ifirstCheckPoint) {
+            // only this one
+            ilastCheckPoint = ifirstCheckPoint;
+        }
+
+        MEM_CONTEXT econtext = contextName[0] ? MemoryUsageTracker::GetMemContextByName(contextName) : MC_TOTAL;
+        unsigned int uiRecordsWritten =
+            MemoryBlockWriterEventSink::QInstance().WalkAndWrite(fileName, true, econtext, ifirstCheckPoint, ilastCheckPoint);
+        ConsoleLog::QInstance().PrintLine("Wrote %u records to file %s.rcs", uiRecordsWritten, fileName);
+    }
+#endif
     return true;
 }
 
-bool Script::RemoveWatchAddress(const SCRIPT_PARAMETER *apSCRIPT_PARAMETER, const char *apString, TESObjectREFR *apREFR,
-                                TESObjectREFR *apREFR2, Script *apScript, ScriptLocals *apScriptLocals, float &arValue,
-                                unsigned int &arValue2) {
+bool Script::AddWatchAddress(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                             TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                             unsigned int &auiOffset) {
+#ifdef BETAVERSION
+    char pAddress[512] = "";
+    unsigned int uiRange = 0;
+    if (ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, pAddress,
+            &uiRange)) {
+        unsigned int uiAddress = 0;
+        sscanf_s(pAddress, "%X", &uiAddress);
+        MemoryManager::Instance().QTrackerPtr()->AddWatchedAddress(reinterpret_cast<char *>(uiAddress), uiRange);
+        unsigned int uitail = uiAddress + uiRange;
+        ConsoleLog::QInstance().PrintLine("Watching the range 0x%8X - 0x%8X", uiAddress, uitail);
+    }
+#endif
     return true;
 }
 
-bool Script::DPageSnapshot(const SCRIPT_PARAMETER *apSCRIPT_PARAMETER, const char *apString, TESObjectREFR *apREFR, TESObjectREFR *apREFR2,
-                           Script *apScript, ScriptLocals *apScriptLocals, float &arValue, unsigned int &arValue2) {
+bool Script::RemoveWatchAddress(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                unsigned int &auiOffset) {
+#ifdef BETAVERSION
+    char pAddress[512] = "";
+    if (ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, pAddress)) {
+        unsigned int uiAddress = 0;
+        sscanf_s(pAddress, "%X", &uiAddress);
+        MemoryManager::Instance().QTrackerPtr()->RemoveWatchedAddress(reinterpret_cast<char *>(uiAddress));
+        ConsoleLog::QInstance().PrintLine("0x%8X removed from the watch range.", uiAddress);
+    }
+#endif
+    return true;
+}
+
+bool Script::OutputArchiveProfile(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                  TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                  unsigned int &auiOffset) {
+    char input[512];
+    BSstrcpy(input, sizeof(input), "ArchiveProfile.txt");
+    if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, input))
+        BSstrcpy(input, sizeof(input), "ArchiveProfile.txt");
+
+    if (!strstr(input, ".txt"))
+        BSstrcat(input, sizeof(input), ".txt");
+    if (ArchiveManager::OutputProfileStats(input))
+        ConsoleLog::QInstance().PrintLine("Outputting Archive profile to file %s", input);
+    else
+        ConsoleLog::QInstance().PrintLine("Archive profiling is not enabled");
+    return true;
+}
+
+bool Script::SaveIniFiles(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                          TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                          unsigned int &auiOffset) {
+    SettingT<INISettingCollection>::QCollection().WriteSettingsToFile(
+        SettingT<INISettingCollection>::QCollection().SettingFile());
+    SettingT<INIPrefSettingCollection>::QCollection().WriteSettingsToFile(
+        SettingT<INIPrefSettingCollection>::QCollection().SettingFile());
+    return true;
+}
+
+bool Script::DPageSnapshot(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                           TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                           unsigned int &auiOffset) {
+#ifdef BETAVERSION
+    DPageSettings::Write(nullptr);
+    ConsoleLog::QInstance().PrintLine("Saved Debug Text Page settings.");
+#endif
     return true;
 }
 
@@ -2908,8 +3276,42 @@ bool Script::Screenshot(const SCRIPT_PARAMETER *apSCRIPT_PARAMETER, const char *
     return true;
 }
 
-bool Script::TestSeenData(const SCRIPT_PARAMETER *apSCRIPT_PARAMETER, const char *apString, TESObjectREFR *apREFR, TESObjectREFR *apREFR2,
-                          Script *apScript, ScriptLocals *apScriptLocals, float &arValue, unsigned int &arValue2) {
+bool Script::TestSeenData(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                          TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                          unsigned int &auiOffset) {
+#ifdef BETAVERSION
+    NiNode *pnode = new NiNode(0);
+    TESObjectCELL *pcell = pPlayer->GetParentCell();
+    if (pcell->GetInterior()) {
+        SeenData *pdata = pcell->GetSeenData();
+        if (pdata) {
+            NiPoint3 coord(0.0f, 0.0f, pPlayer->GetLocationOnReference().z);
+            pdata->DrawSeenData(pnode, coord, true);
+            float frot = -1.0f * pcell->GetNorthRotation();
+            if (frot != 0.0f) {
+                NiMatrix3 rot(NiMatrix3::IDENTITY);
+                rot.MakeZRotation(frot);
+                pnode->SetRotate(rot);
+            }
+        }
+    } else {
+        for (unsigned int x = 0; x < uGridsToLoad.UInt(); ++x) {
+            for (unsigned int y = 0; y < uGridsToLoad.UInt(); ++y) {
+                TESObjectCELL *pcell2 = tes->GetGridCell(x, y)->pCell;
+                SeenData *pdata = pcell2 ? pcell2->GetSeenData() : nullptr;
+                if (pdata && pcell2) {
+                    NiPoint3 coord(CellToWorldCoord(pcell2->GetDataX()), CellToWorldCoord(pcell2->GetDataY()),
+                        pPlayer->GetLocationOnReference().z);
+                    pdata->DrawSeenData(pnode, coord, true);
+                }
+            }
+        }
+    }
+
+    NiUpdateData UpdateData(0.0f, 0);
+    pnode->Update(UpdateData);
+    tes->AddTempDebugObject(pnode, 30.0f);
+#endif
     return true;
 }
 
@@ -2931,6 +3333,14 @@ bool Script::FreezeRendererAccumulation(const SCRIPT_PARAMETER *apSCRIPT_PARAMET
     return true;
 }
 
+bool Script::ToggleOcclusion(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                             TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                             unsigned int &auiOffset) {
+    BSShaderManager::bOcclusionQuery = BSShaderManager::bOcclusionQuery ? false : true;
+    ConsoleLog::QInstance().PrintLine("Occlusion Query : %s", BSShaderManager::bOcclusionQuery ? "on" : "off");
+    return true;
+}
+
 bool Script::OutputMemContexts(const SCRIPT_PARAMETER *apSCRIPT_PARAMETER, const char *apString, TESObjectREFR *apREFR,
                                TESObjectREFR *apREFR2, Script *apScript, ScriptLocals *apScriptLocals, float &arValue,
                                unsigned int &arValue2) {
@@ -2949,16 +3359,44 @@ namespace {
 
 AddSpellFunctor::AddSpellFunctor() : uiCount(0) {}
 
+BSContainer::ForEachResult AddSpellFunctor::operator()(TESForm *apForm) {
+    SpellItem *pspell = static_cast<SpellItem *>(apForm);
+    MagicSystem::SpellType etype = pspell->GetSpellType();
+    if (etype == MagicSystem::SPELL || etype == MagicSystem::POWER || etype == MagicSystem::LESSER_POWER) {
+        if (pPlayer->AddSpell(pspell))
+            ++uiCount;
+    }
+    return BSContainer::Continue;
+}
+
 }  // namespace
 
-bool Script::ShowWhoDetectsPlayer(const SCRIPT_PARAMETER *apSCRIPT_PARAMETER, const char *apString, TESObjectREFR *apREFR,
-                                  TESObjectREFR *apREFR2, Script *apScript, ScriptLocals *apScriptLocals, float &arValue,
-                                  unsigned int &arValue2) {
+bool Script::PlayerSpellBook(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                             TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                             unsigned int &auiOffset) {
+    AddSpellFunctor spellfunc;
+    TESDataHandler::QInstance().ForEachFormOfType(SPEL_ID, spellfunc);
+    ConsoleLog::QInstance().PrintLine("%u spells added to Player Character", spellfunc.uiCount);
     return true;
 }
 
-bool Script::PrintAILists(const SCRIPT_PARAMETER *apSCRIPT_PARAMETER, const char *apString, TESObjectREFR *apREFR, TESObjectREFR *apREFR2,
-                          Script *apScript, ScriptLocals *apScriptLocals, float &arValue, unsigned int &arValue2) {
+bool Script::ShowWhoDetectsPlayer(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                  TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                  unsigned int &auiOffset) {
+#ifdef BETAVERSION
+    ProcessLists::QInstance().PrintLists(true, -1);
+    ConsoleLog::QInstance().PrintLine("Detection list printed");
+#endif
+    return true;
+}
+
+bool Script::PrintAILists(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                          TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                          unsigned int &auiOffset) {
+#ifdef BETAVERSION
+    ProcessLists::QInstance().PrintLists(false, -1);
+    ConsoleLog::QInstance().PrintLine("Ai Lists Printed");
+#endif
     return true;
 }
 
@@ -2966,6 +3404,23 @@ bool Script::PrintNPCDialog(const SCRIPT_PARAMETER *apSCRIPT_PARAMETER, const ch
                             TESObjectREFR *apREFR2, Script *apScript, ScriptLocals *apScriptLocals, float &arValue,
                             unsigned int &arValue2) {
     ProcessLists::QInstance().PrintActorsInDialog();
+    return true;
+}
+
+bool Script::SetCinematicParamFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                       TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                       unsigned int &auiOffset) {
+    float fbrightness = 0.0f;
+    float fsaturation = 0.0f;
+    float fcontrast = 0.0f;
+    if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &fsaturation,
+            &fbrightness, &fcontrast))
+        return false;
+
+    ImageSpaceBaseData *pbasedata = ImageSpaceManager::pInstance->GetConsoleBaseData();
+    pbasedata->fCinematicDataA[1] = fbrightness;
+    pbasedata->fCinematicDataA[0] = fsaturation;
+    pbasedata->fCinematicDataA[2] = fcontrast;
     return true;
 }
 
@@ -2988,15 +3443,54 @@ bool Script::SetTintParamFunction(const SCRIPT_PARAMETER *apParameters, const ch
     return true;
 }
 
-bool Script::ToggleHDRDebugFunction(const SCRIPT_PARAMETER *apSCRIPT_PARAMETER, const char *apString, TESObjectREFR *apREFR,
-                                    TESObjectREFR *apREFR2, Script *apScript, ScriptLocals *apScriptLocals, float &arValue,
-                                    unsigned int &arValue2) {
+bool Script::SetHDRParamFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                 TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                 unsigned int &auiOffset) {
+    float ftargetLUMmin = 0.0f;
+    float ftargetLUMmax = 0.0f;
+    float fbrightpassThresh = 0.0f;
+    float fbrightpassOffset = 0.0f;
+    float feyeAdapt = 0.0f;
+    float feyeAdaptStr = 0.0f;
+    float fblurRadius = 0.0f;
+    float fsunlightScale = 0.0f;
+    float fskyScale = 0.0f;
+    if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &feyeAdapt,
+            &feyeAdaptStr, &fblurRadius,
+            &fbrightpassThresh, &fbrightpassOffset, &ftargetLUMmin, &ftargetLUMmax, &fsunlightScale, &fskyScale))
+        return false;
+
+    ImageSpaceBaseData *pbasedata = ImageSpaceManager::pInstance->GetConsoleBaseData();
+    pbasedata->fHDRDataA[4] = ftargetLUMmin;
+    pbasedata->fHDRDataA[5] = ftargetLUMmax;
+    pbasedata->fHDRDataA[2] = fbrightpassThresh;
+    pbasedata->fHDRDataA[3] = fbrightpassOffset;
+    pbasedata->fHDRDataA[0] = feyeAdapt;
+    pbasedata->fHDRDataA[1] = fblurRadius;
+    pbasedata->fHDRDataA[6] = fsunlightScale;
+    pbasedata->fHDRDataA[7] = fskyScale;
+    pbasedata->fHDRDataA[8] = feyeAdaptStr;
     return true;
 }
 
-bool Script::ShowRefPositionFunction(const SCRIPT_PARAMETER *apSCRIPT_PARAMETER, const char *apString, TESObjectREFR *apREFR,
-                                     TESObjectREFR *apREFR2, Script *apScript, ScriptLocals *apScriptLocals, float &arValue,
-                                     unsigned int &arValue2) {
+bool Script::ToggleHDRDebugFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                    TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                    unsigned int &auiOffset) {
+#ifdef BETAVERSION
+    ImageSpaceEffectHDR::bShowDebugTextures = !ImageSpaceEffectHDR::bShowDebugTextures;
+#endif
+    return true;
+}
+
+bool Script::ShowRefPositionFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                     TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                     unsigned int &auiOffset) {
+#ifdef BETAVERSION
+    if (apRefObject)
+        RefVisualizationController::CreateIndicator(apRefObject);
+    else
+        ConsoleLog::QInstance().PrintLine("No reference selected.");
+#endif
     return true;
 }
 
@@ -3059,15 +3553,26 @@ bool Script::SetDepthOfField(const SCRIPT_PARAMETER *apSCRIPT_PARAMETER, const c
     return true;
 }
 
-bool Script::SetDepthOfFieldRange(const SCRIPT_PARAMETER *apSCRIPT_PARAMETER, const char *apString, TESObjectREFR *apREFR,
-                                  TESObjectREFR *apREFR2, Script *apScript, ScriptLocals *apScriptLocals, float &arValue,
-                                  unsigned int &arValue2) {
-    float fValue = 0.0f;
-    if (!ParseParameters(apSCRIPT_PARAMETER, apString, arValue2, apREFR, apREFR2, apScript, apScriptLocals, &fValue))
+bool Script::SetDepthOfFieldRange(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                  TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                  unsigned int &auiOffset) {
+    float flodlevel = 0.0f;
+    if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &flodlevel))
         return false;
-    BSShaderManager::ucCurrentMeshLODLevel = static_cast<unsigned char>(static_cast<__int64>(fValue));
+
+    unsigned char uclevel = static_cast<unsigned char>(flodlevel);
+    BSShaderManager::ucCurrentMeshLODLevel = uclevel;
     if (m_bSystemOutput)
-        ConsoleLog::QInstance().PrintLine("Mesh LOD level override set to %u", static_cast<unsigned char>(static_cast<__int64>(fValue)));
+        ConsoleLog::QInstance().PrintLine("Mesh LOD level override set to %u", uclevel);
+    return true;
+}
+
+bool Script::WasteMemory(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                         TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                         unsigned int &auiOffset) {
+    float fmbytes = 0.0f;
+    if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &fmbytes))
+        return false;
     return true;
 }
 
@@ -3090,10 +3595,24 @@ bool Script::RunCellTest(const SCRIPT_PARAMETER *apSCRIPT_PARAMETER, const char 
 namespace {
 
 BSContainer::ForEachResult StartQuestsFunctor(TESForm *apForm) {
-    if ((apForm[7].GetFormID() & 1) == 0)
-        BGSStoryTeller::QInstance().BeginStartUpQuest(static_cast<TESQuest *>(apForm));
+    TESQuest *pquest = static_cast<TESQuest *>(apForm);
+    if (!pquest->QEnabled())
+        BGSStoryTeller::QInstance().BeginStartUpQuest(pquest);
     return BSContainer::Continue;
 }
+
+}  // namespace
+
+bool Script::StartAllQuests(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                            TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                            unsigned int &auiOffset) {
+    TESDataHandler::QInstance().ForEachFormOfType(QUST_ID, StartQuestsFunctor);
+    if (m_bSystemOutput)
+        ConsoleLog::QInstance().PrintLine("All Quests Enabled.");
+    return true;
+}
+
+namespace {
 
 BSContainer::ForEachResult CompleteAllQuestStagesFunctor(TESForm *apForm) {
     TESQuest *pquest = static_cast<TESQuest *>(apForm);
@@ -3110,6 +3629,18 @@ BSContainer::ForEachResult CompleteAllQuestStagesFunctor(TESForm *apForm) {
 }
 
 }  // namespace
+
+bool Script::CompleteAllQuestStages(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                    TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                    unsigned int &auiOffset) {
+    bool bwason = GetProcessScripts();
+    SetProcessScripts(false);
+    TESDataHandler::QInstance().ForEachFormOfType(QUST_ID, CompleteAllQuestStagesFunctor);
+    SetProcessScripts(bwason);
+    if (m_bSystemOutput)
+        ConsoleLog::QInstance().PrintLine("All Quest Stages Completed.");
+    return true;
+}
 
 bool Script::ToggleCastShadows(const SCRIPT_PARAMETER *apSCRIPT_PARAMETER, const char *apString, TESObjectREFR *apREFR,
                                TESObjectREFR *apREFR2, Script *apScript, ScriptLocals *apScriptLocals, float &arValue,
@@ -3549,6 +4080,10 @@ bool Script::ToggleContextOverlay(const SCRIPT_PARAMETER *apSCRIPT_PARAMETER, co
     return true;
 }
 
+#ifdef BETAVERSION
+#pragma optimize("", on)
+#endif
+
 bool Script::CreateGrassAt(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
                            TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
                            unsigned int &auiOffset) {
@@ -3579,6 +4114,13 @@ bool FadeNodeIntegrityChecker::FadeNodeEQ(const BSFadeNode *apFadeNode) {
 void FadeNodeIntegrityChecker::ClearFadeNode(BSFadeNode *apFadeNode) {
     if (pFadeNode == apFadeNode)
         pFadeNode = 0;
+}
+
+bool FadeNodeIntegrityChecker::SetFadeNode(BSFadeNode *apFadeNode) {
+    bool bResult = !pFadeNode;
+    if (bResult)
+        pFadeNode = apFadeNode;
+    return bResult;
 }
 #endif
 
@@ -4844,10 +5386,10 @@ bool Script::StoreInWorkshopFunction(const SCRIPT_PARAMETER *apParameters, const
 }
 
 bool Script::ExportInstanceNamingRulesFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams,
-    TESObjectREFR *apRefObject, TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
-    unsigned int &auiOffset) {
+                                               TESObjectREFR *apRefObject, TESObjectREFR *apContainer, Script *apScript,
+                                               ScriptLocals *apScriptLocals, float &afReturnValue, unsigned int &auiOffset) {
     BGSInstanceNamingRules::Export();
-    return 1 != 0;
+    return true;
 }
 
 bool Script::GetOrbisModInfoFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,

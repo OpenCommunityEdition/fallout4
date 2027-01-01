@@ -5,13 +5,9 @@
 "?DAT_142c4bc50@f4m_14175b3b0@@3QBDB": "??_C@_01KICIPPFI@?2?$AA@",
 "?_printStackTrace@f4m_14175b3b0@@YAXPEBDPEAX@Z": "?_printStackTrace@@YAXPEBDPEAX@Z",
 "?chompStart@hkStringBuf@f4m_14175b3b0@@QEAAXH@Z": "?chompStart@hkStringBuf@@QEAAXH@Z",
-"?getMyThreadId@hkThread@f4m_14175b1d0@@SA_KXZ": "?getMyThreadId@hkThread@@SA_KXZ",
-"?getMyThreadId@hkThread@f4m_14175b240@@SA_KXZ": "?getMyThreadId@hkThread@@SA_KXZ",
 "?hkContainerTempAllocator_s_alloc@f4m_14175b3b0@@3VhkMemoryAllocator@1@A": "?s_alloc@hkContainerTempAllocator@@2UAllocator@1@A",
 "?indexOf@hkStringBuf@f4m_14175b3b0@@QEBAHPEBDHH@Z": "?indexOf@hkStringBuf@@QEBAHPEBDHH@Z",
-"?isMarkedForWriteImpl@hkMultiThreadCheck@f4m_14175b240@@IEAA_NXZ": "?isMarkedForWriteImpl@hkMultiThreadCheck@@IEAA_NXZ",
 "?lastIndexOf@hkStringBuf@f4m_14175b3b0@@QEBAHPEBDHH@Z": "?lastIndexOf@hkStringBuf@@QEBAHPEBDHH@Z",
-"?markForWriteImpl@hkMultiThreadCheck@f4m_14175b1d0@@IEAAXXZ": "?markForWriteImpl@hkMultiThreadCheck@@IEAAXXZ",
 "hkMultiThreadCheck_m_criticalSection": "?m_criticalSection@hkMultiThreadCheck@@2PEAVhkCriticalSection@@EA"
 },
 "3": {
@@ -19,9 +15,6 @@
 "?DAT_145b06b8c@f4m_14175b040@@3IA": "s_stackTreeMemory+0xc",
 "?DAT_145b06b90@f4m_14175b040@@3PEAXEA": "s_stackTreeMemory+0x10",
 "?DAT_145b06b98@f4m_14175b040@@3_JA": "s_stackTreeMemory+0x18",
-"?atexit_f@f4m_142ae1a20@@YAHP6AXXZ@Z": "atexit",
-"?destroy_s_stackTracer@f4m_142ae1a20@@YAXXZ": "`dynamic atexit destructor for 'hkMultiThreadCheck::s_stackTracer''",
-"?destroy_s_stackTracer@f4m_142bfca70@@YAXXZ": "`dynamic atexit destructor for 'hkMultiThreadCheck::s_stackTracer''",
 "?hkCriticalSection_ctor@f4m_14175b040@@YAPEAXPEAXH@Z": "??0hkCriticalSection@@QEAA@H@Z",
 "?hkCriticalSection_scalar_deleting_destructor@f4m_14175b590@@YAPEAU_RTL_CRITICAL_SECTION@@PEAU2@I@Z": "??_GhkCriticalSection@@QEAAPEAXI@Z",
 "?hkMemoryRouter_s_memoryRouter@f4m_14175b040@@3HA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
@@ -29,8 +22,6 @@
 "?hkMemoryRouter_s_memoryRouter@f4m_14175b590@@3HA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "?hkMultiThreadCheck_m_criticalSection@f4m_14175b040@@3PEAXEA": "?m_criticalSection@hkMultiThreadCheck@@2PEAVhkCriticalSection@@EA",
 "?hkMultiThreadCheck_m_criticalSection@f4m_14175b0e0@@3PEAXEA": "?m_criticalSection@hkMultiThreadCheck@@2PEAVhkCriticalSection@@EA",
-"?hkMultiThreadCheck_s_stackTracer@f4m_142ae1a20@@3UGlobalObject@1@A": "?s_stackTracer@hkMultiThreadCheck@@2VhkStackTracer@@A",
-"?hkMultiThreadCheck_s_stackTracer@f4m_142bfca70@@3DA": "?s_stackTracer@hkMultiThreadCheck@@2VhkStackTracer@@A",
 "?hkMultiThreadCheck_s_stackTree@f4m_14175b040@@3PEAXEA": "?s_stackTree@hkMultiThreadCheck@@2PEAVCallTree@hkStackTracer@@EA",
 "?hkMultiThreadCheck_s_stackTree@f4m_14175b0e0@@3PEAXEA": "?s_stackTree@hkMultiThreadCheck@@2PEAVCallTree@hkStackTracer@@EA",
 "?hkMultiThreadCheck_staticInit@f4m_14175b040@@YAPEAXPEAX@Z": "?staticInit@hkMultiThreadCheck@@SAXPEAVhkMemoryAllocator@@@Z",
@@ -39,13 +30,7 @@
 "?hkStackTracer_CallTree_dtor@f4m_14175b570@@YAXPEAX@Z": "??1CallTree@hkStackTracer@@QEAA@XZ",
 "?hkStackTracer_CallTree_quit@f4m_14175b0e0@@YAXPEAX@Z": "?quit@CallTree@hkStackTracer@@QEAAXXZ",
 "?hkStackTracer_CallTree_scalar_deleting_destructor@f4m_14175b570@@YAPEAXPEAX@Z": "??_GCallTree@hkStackTracer@@QEAAPEAXI@Z",
-"?hkStackTracer_ctor@f4m_142ae1a20@@YAXPEAUGlobalObject@1@@Z": "??0hkStackTracer@@QEAA@XZ",
-"?hkStackTracer_dtor@f4m_142bfca70@@YAXPEAX@Z": "??1hkStackTracer@@UEAA@XZ",
-"?init_s_stackTracer@f4m_142ae1a20@@YAHXZ": "`dynamic initializer for 'hkMultiThreadCheck::s_stackTracer''",
-"?markForReadImpl@hkMultiThreadCheck@f4m_14175b150@@IEAAXW4ReadMode@12@@Z": "?markForReadImpl@hkMultiThreadCheck@@IEAAXW4ReadMode@1@@Z",
 "?s_stackTreeMemory@f4m_14175b040@@3PEAXEA": "s_stackTreeMemory",
-"?unmarkForReadImpl@hkMultiThreadCheck@f4m_14175b2b0@@IEAAXXZ": "?unmarkForReadImpl@hkMultiThreadCheck@@IEAAXXZ",
-"?unmarkForWriteImpl@hkMultiThreadCheck@f4m_14175b320@@IEAAXXZ": "?unmarkForWriteImpl@hkMultiThreadCheck@@IEAAXXZ",
 "hkMultiThreadCheck_m_criticalSection": "?m_criticalSection@hkMultiThreadCheck@@2PEAVhkCriticalSection@@EA"
 }
 }

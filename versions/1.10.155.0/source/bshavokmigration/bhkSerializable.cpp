@@ -1,6 +1,7 @@
 #include "bscore/bsspinlock.h"
 #include "bscore/memorycontexttracker.h"
 #include "bshavokmigration/bhkserializable.h"
+#include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nirtti.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
@@ -24,6 +25,14 @@ bhkSerializable::~bhkSerializable() {
     bhkSerializable::KillCinfo(true);
 }
 
+void bhkSerializable::CopyMembers(bhkSerializable *pDest, NiCloningProcess &arCloneData) {
+    NiObject::CopyMembers(pDest, arCloneData);
+    bool bResult;
+    hkSerializableCinfo &kCreateCinfo = CreateCinfo(bResult);
+    pDest->Init(kCreateCinfo);
+    KillCinfo(true);
+}
+
 void bhkSerializable::LoadBinary(NiStream &arStream) {
     NiObject::LoadBinary(arStream);
     LoadCInfo(arStream);
@@ -37,6 +46,12 @@ void bhkSerializable::LinkObject(NiStream &arStream) {
 
 bool bhkSerializable::RegisterStreamables(NiStream &arStream) {
     return NiObject::RegisterStreamables(arStream);
+}
+
+void bhkSerializable::SaveBinary(NiStream &arStream) {
+    NiObject::SaveBinary(arStream);
+    bool bWriteCInfo = WriteCInfo(arStream);
+    KillCinfo(bWriteCInfo);
 }
 
 void bhkSerializable::GetViewerStrings(NiTPrimitiveArray<const char *> *apStrings) {

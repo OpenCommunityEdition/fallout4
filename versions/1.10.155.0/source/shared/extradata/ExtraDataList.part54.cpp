@@ -8331,28 +8331,6 @@ void* ExtraDataHolder::ExtraDataList_UnlinkExtra( uint8_t type )
 }
 }   // namespace f4m_1400b6a30
 
-// @f4 0x1429a5eb0
-// `dynamic initializer for 'BaseExtraList::ExtraCritSection''   extradatalist.cpp:278
-namespace f4m_1429a5ec0 {
-extern uint32_t DAT_1458d0654;
-
-void init_ExtraCritSection()
-{
-    DAT_1458d0654 = 0;
-}
-}   // namespace f4m_1429a5ec0
-
-// @f4 0x1429a5f00
-// `dynamic initializer for 'ExtraInteraction::Lock''   extradatalist.cpp:16246
-namespace f4m_1429a5f10 {
-extern uint32_t DAT_1458d065c;
-
-void init_Lock()
-{
-    DAT_1458d065c = 0;
-}
-}   // namespace f4m_1429a5f10
-
 // @f4 0x1429a5f60
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTraits>    bsresourcestreamer.h:162
 namespace f4m_1429a5f70 {

@@ -40,6 +40,9 @@ namespace TESAudio { void ActivateCategoryDucking(CategoryDuckingType); }
 namespace nsHolotapeMenu { extern NiRect<float> RenderArea; }
 namespace nsHolotapeMenu { extern NiRect<float> RenderAreaPowerArmor; }
 
+BSFixedString HolotapeMenu::strHolotapePath;
+const BSFixedStringCS HolotapeMenu::QuitMinigameMenuTitleKeySC("$LeaveMinigame");
+
 HolotapeDataManager::HolotapeDataManager() {
 }
 

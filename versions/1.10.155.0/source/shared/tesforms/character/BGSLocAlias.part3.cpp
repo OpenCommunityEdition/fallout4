@@ -479,29 +479,3 @@ void BGSLocAlias::InitItem(void* apOwner)
     }
 }
 }   // namespace f4m_14056aec0
-
-// @f4 0x1429d3cb0
-// `dynamic initializer for 'BGSLocAlias::Type''   bgslocalias.cpp:29
-namespace f4m_1429d3cc0 {
-extern unsigned char BGSLocAlias_Type[];
-void BSFixedString_ctor(void*, const char*);
-void atexit_f(void (*)());
-void destroy_Type();
-
-void init_Type()
-{
-    BSFixedString_ctor(BGSLocAlias_Type, "Loc");
-    atexit_f(destroy_Type);
-}
-}   // namespace f4m_1429d3cc0
-
-// @f4 0x142b6d450
-// `dynamic atexit destructor for 'BGSLocAlias::Type''
-namespace f4m_142b6d460 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char BGSLocAlias_Type;
-void BSFixedString_dtor(void *object);
-
-void destroy_Type() { BSFixedString_dtor(&BGSLocAlias_Type); }
-}   // namespace f4m_142b6d460

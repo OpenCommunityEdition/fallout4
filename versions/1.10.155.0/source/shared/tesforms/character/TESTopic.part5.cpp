@@ -656,54 +656,6 @@ EntryItem* EntryOwner::TESTopic_GetValidInfoByIndex( uint32_t targetIndex ) // s
 }
 }   // namespace f4m_1406196f0
 
-// @f4 0x1406197f0
-// TESTopic::GetFullNameLength   testopic.cpp:2086
-namespace f4m_140619800 {
-namespace detail
-{
-    template <class C, bool I> class BSFixedString;
-}
-
-unsigned int GetLocalizedFullNameLength(const detail::BSFixedString<char, true>& name);
-
-// Type info with its default name at 8.
-struct TypeInfo_1406598e0
-{
-    void*       unk00;
-    const char* name; // 0x08
-};
-
-// A 40-byte per-type table entry.
-struct Entry_1406598e0
-{
-    TypeInfo_1406598e0* info; // 0x00
-    uint8_t             unk08[0x20];
-};
-
-extern Entry_1406598e0 DAT_143716448[];
-
-struct Object_1406598e0
-{
-    uint32_t Sun_GetSunOcclusionPercent();
-
-    void*    unk00;
-    uint8_t  name[8]; // 0x08
-    uint8_t  unk10[2];
-    uint16_t type;    // 0x12
-};
-
-// The localised name's length, or the type's default name length.
-uint32_t Object_1406598e0::Sun_GetSunOcclusionPercent()
-{
-    uint32_t length = GetLocalizedFullNameLength(*(const detail::BSFixedString<char, true>*)name);
-    if (length)
-    {
-        return length;
-    }
-    return (uint32_t)strlen(DAT_143716448[type].info->name);
-}
-}   // namespace f4m_140619800
-
 // @f4 0x140619910
 // TESTopic::InsertInfo   testopic.cpp:874
 namespace f4m_140619920 {

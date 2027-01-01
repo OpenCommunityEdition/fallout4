@@ -1,6 +1,5 @@
 // The inline functions and templates of headers that the original's compiler wrote out for TESActorBaseData.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
-class __declspec(dllexport) TESActorBaseData;
 class __declspec(dllexport) TESFaction;
 class __declspec(dllexport) TESForm;
 
@@ -32,13 +31,12 @@ class __declspec(dllexport) TESForm;
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesleveledlist.h"
 #include "shared/misc/lipsynchanimdb.h"
+#include "shared/tesforms/character/bgsvoicetype.h"
+#include "shared/tesforms/character/tesactorbase.h"
 #include "shared/tesforms/character/tesfaction.h"
 #include "shared/tesforms/gameplay/tesglobal.h"
 #include "shared/tesforms/objects/teslevcharacter.h"
-#ifdef BETAVERSION
-#include "shared/tesforms/character/tesactorbase.h"
 #include "shared/tesforms/objects/teslevitem.h"
-#endif
 
 template <class Function, Function pFunction>
 struct Emit {
@@ -113,7 +111,14 @@ template bool BSTHashMapBase<BSTHashMapTraits<TESLevCharacter *, TESForm *, BSTD
 template BSTScatterTableEntry<TESLevCharacter *, TESForm *, ::BSTScatterTableDefaultKVStorage> const * BSTScatterTableKernel<BSTScatterTableTraits<TESLevCharacter *, TESForm *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESLevCharacter *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<TESLevCharacter *, TESForm *, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAt(BSTScatterTableEntry<TESLevCharacter *, TESForm *, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, TESLevCharacter *const &) const;
 template bool NiTMapBase<DFALL<NiTMapItem<TESForm *, bool>>, TESForm *, bool>::GetAt(TESForm *, bool &) const;
 template bool BSTScatterTableBase<BSTScatterTableTraits<TESLevCharacter *, TESForm *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESLevCharacter *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<TESLevCharacter *, TESForm *, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAtImpl(TESLevCharacter *const &, TESForm *&) const;
+template struct Emit<unsigned short (TESActorBaseData::*)(), &TESActorBaseData::GetBaseDisposition>;
+template struct Emit<unsigned short (TESActorBaseData::*)() const, &TESActorBaseData::GetCalcLevelMax>;
+template struct Emit<unsigned short (TESActorBaseData::*)() const, &TESActorBaseData::GetCalcLevelMin>;
+template struct Emit<TESLevItem * (TESActorBaseData::*)(), &TESActorBaseData::GetDeathItem>;
+template struct Emit<int * (TESActorBaseData::*)(), &TESActorBaseData::GetFlags>;
+template struct Emit<unsigned short (TESActorBaseData::*)() const, &TESActorBaseData::GetLevelExact>;
 template BSTScatterTableEntry<TESLevCharacter *, TESForm *, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<TESLevCharacter *, TESForm *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESLevCharacter *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<TESLevCharacter *, TESForm *, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetNewEntry(BSTScatterTableEntry<TESLevCharacter *, TESForm *, ::BSTScatterTableDefaultKVStorage> *);
+template struct Emit<BGSVoiceType * (TESActorBaseData::*)() const, &TESActorBaseData::GetVoiceType>;
 template unsigned int BSTScatterTableDefaultHashPolicy<TESLevCharacter *>::Hash(TESLevCharacter *const &) const;
 template BSTScatterTableEntry<TESLevCharacter *, TESForm *, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<TESLevCharacter *, TESForm *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESLevCharacter *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<TESLevCharacter *, TESForm *, ::BSTScatterTableDefaultKVStorage>>, 8>>::HashToEntry(BSTScatterTableEntry<TESLevCharacter *, TESForm *, ::BSTScatterTableDefaultKVStorage> *, unsigned int);
 template BSTScatterTableEntry<TESLevCharacter *, TESForm *, ::BSTScatterTableDefaultKVStorage> const * BSTScatterTableKernel<BSTScatterTableTraits<TESLevCharacter *, TESForm *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESLevCharacter *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<TESLevCharacter *, TESForm *, ::BSTScatterTableDefaultKVStorage>>, 8>>::HashToEntry(BSTScatterTableEntry<TESLevCharacter *, TESForm *, ::BSTScatterTableDefaultKVStorage> const *, unsigned int) const;
@@ -129,11 +134,13 @@ template unsigned int BSTArray<FACTION_RANK, BSTArrayHeapAllocator>::QAllocSize(
 template unsigned int BSTSmallArrayHeapAllocator<1024>::QAllocSize() const;
 template void * BSTSmallArrayHeapAllocator<1024>::QBuffer();
 template void const * BSTSmallArrayHeapAllocator<1024>::QBuffer() const;
+template struct Emit<bool (TESActorBaseData::*)() const, &TESActorBaseData::QCalcForAllTemplates>;
 template TESLevCharacter *const & BSTScatterTableDefaultKVStorage<TESLevCharacter *, TESForm *>::QKey() const;
 template TESLevCharacter *const & BSTScatterTableEntry<TESLevCharacter *, TESForm *, ::BSTScatterTableDefaultKVStorage>::QKey() const;
 template BSTScatterTableEntry<TESLevCharacter *, TESForm *, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<TESLevCharacter *, TESForm *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESLevCharacter *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<TESLevCharacter *, TESForm *, ::BSTScatterTableDefaultKVStorage>>, 8>>::QTerminatorAddr();
 template TESForm *const & BSTScatterTableDefaultKVStorage<TESLevCharacter *, TESForm *>::QValue() const;
 template TESForm *const & BSTScatterTableEntry<TESLevCharacter *, TESForm *, ::BSTScatterTableDefaultKVStorage>::QValue() const;
+template struct Emit<short (TESActorBaseData::*)() const, &TESActorBaseData::QXPValueOffset>;
 template bool BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<1024>>::Reallocate(unsigned int, unsigned int, unsigned int, unsigned int, unsigned int) const;
 template bool BSTSmallArrayHeapAllocator<1024>::Reallocate(unsigned int, unsigned int, unsigned int, unsigned int, unsigned int);
 template void BSTScatterTableBase<BSTScatterTableTraits<TESLevCharacter *, TESForm *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESLevCharacter *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<TESLevCharacter *, TESForm *, ::BSTScatterTableDefaultKVStorage>>, 8>>::Rehash();
@@ -145,28 +152,15 @@ template bool BSTHashMapBase<BSTHashMapTraits<TESLevCharacter *, TESForm *, BSTD
 template bool BSTScatterTableKernel<BSTScatterTableTraits<TESLevCharacter *, TESForm *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESLevCharacter *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<TESLevCharacter *, TESForm *, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetAt(BSTScatterTableEntry<TESLevCharacter *, TESForm *, ::BSTScatterTableDefaultKVStorage> *, unsigned int, BSTScatterTableEntry<TESLevCharacter *, TESForm *, ::BSTScatterTableDefaultKVStorage> *);
 template void NiTMapBase<DFALL<NiTMapItem<TESForm *, bool>>, TESForm *, bool>::SetAt(TESForm *, bool);
 template bool BSTScatterTableBase<BSTScatterTableTraits<TESLevCharacter *, TESForm *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESLevCharacter *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<TESLevCharacter *, TESForm *, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetAtImpl(TESLevCharacter *const &, TESForm *const &);
+template struct Emit<void (TESActorBaseData::*)(TESLevItem *), &TESActorBaseData::SetDeathItem>;
 template void BSTScatterTableKernel<BSTScatterTableTraits<TESLevCharacter *, TESForm *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESLevCharacter *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<TESLevCharacter *, TESForm *, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetTableCounters(unsigned int);
 template void BSTScatterTableDefaultKVStorage<TESLevCharacter *, TESForm *>::SetValue(TESForm *const &);
 template void BSTScatterTableEntry<TESLevCharacter *, TESForm *, ::BSTScatterTableDefaultKVStorage>::SetValue(TESForm *const &);
 template void NiTMapBase<DFALL<NiTMapItem<TESForm *, bool>>, TESForm *, bool>::SetValue(NiTMapItem<TESForm *, bool> *, TESForm *, bool);
 
-#ifdef BETAVERSION
-template struct Emit<unsigned short (TESActorBaseData::*)(), &TESActorBaseData::GetBaseDisposition>;
-template struct Emit<unsigned short (TESActorBaseData::*)() const, &TESActorBaseData::GetCalcLevelMax>;
-template struct Emit<unsigned short (TESActorBaseData::*)() const, &TESActorBaseData::GetCalcLevelMin>;
-template struct Emit<TESLevItem * (TESActorBaseData::*)(), &TESActorBaseData::GetDeathItem>;
-template struct Emit<int * (TESActorBaseData::*)(), &TESActorBaseData::GetFlags>;
-template struct Emit<unsigned short (TESActorBaseData::*)() const, &TESActorBaseData::GetLevelExact>;
-template struct Emit<bool (TESActorBaseData::*)() const, &TESActorBaseData::QCalcForAllTemplates>;
-template struct Emit<short (TESActorBaseData::*)() const, &TESActorBaseData::QXPValueOffset>;
-template struct Emit<void (TESActorBaseData::*)(TESLevItem *), &TESActorBaseData::SetDeathItem>;
-#endif
-
 // Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
 #pragma inline_depth(0)
-#ifdef BETAVERSION
 void EmitCall1(TESActorBaseData *p, TESActorBase ** a0) { p->TESActorBaseData::CopyFromTemplateForms(a0); }
 void EmitCall2(const TESActorBaseData *p) { p->TESActorBaseData::GetInvulnerable(); }
 void EmitCall3(const TESActorBaseData *p) { p->TESActorBaseData::GetIsGhost(); }
-#endif
 #pragma inline_depth()

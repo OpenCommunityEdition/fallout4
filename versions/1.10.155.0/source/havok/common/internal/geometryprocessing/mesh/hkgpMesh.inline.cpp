@@ -3,6 +3,7 @@
 class __declspec(dllexport) hkgpMesh;
 class __declspec(dllexport) hkgpTriangulatorBase;
 class __declspec(dllexport) hkMatrix4f;
+struct __declspec(dllexport) hkGeometryProcessing;
 class __declspec(dllexport) hkgpTopology;
 
 #include <new>

@@ -4,7 +4,6 @@ class __declspec(dllexport) hkBlockStreamCommandWriter;
 class __declspec(dllexport) hkThreadLocalBlockStreamAllocator;
 class __declspec(dllexport) hknpBodyQualityLibrary;
 class __declspec(dllexport) hknpSimulationThreadContext;
-class __declspec(dllexport) hknpWorld;
 class __declspec(dllexport) hkCommand;
 namespace hkBlockStreamBase { class __declspec(dllexport) Stream; }
 
@@ -16,9 +15,7 @@ namespace hkBlockStreamBase { class __declspec(dllexport) Stream; }
 #include "havok/physics/physics/dynamics/simulation/hknpsimulationthreadcontext.h"
 #include "havok/physics/physics/dynamics/simulation/spacesplitter/hknpspacesplitter.h"
 #include "havok/physics/physics/dynamics/solver/hknpsolverstepinfo.h"
-#include "havok/physics/physics/dynamics/world/commands/hknpinternalcommands.h"
 #include "havok/physics/physics/dynamics/world/hknpworld.h"
-#include "havok/source/common/base/container/blockstream/allocator/hkblockstreamallocator.h"
 #include "havok/source/common/base/container/blockstream/hkblockstream.h"
 #include "havok/source/common/base/container/commandstream/hkcommandstream.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
@@ -26,13 +23,9 @@ namespace hkBlockStreamBase { class __declspec(dllexport) Stream; }
 #include "havok/source/physics/physics/collide/shape/tagcodec/hknpshapetagcodec.h"
 #include "havok/source/physics/physics/dynamics/body/hknpbodyquality.h"
 #include "havok/source/physics/physics/dynamics/material/hknpmaterial.h"
-#include "havok/source/physics/physics/dynamics/material/hknpmateriallibrary.h"
 #include "havok/source/physics/physics/dynamics/motion/hknpmotionproperties.h"
-#include "havok/source/physics/physics/dynamics/motion/hknpmotionpropertieslibrary.h"
 #include "havok/source/physics/physics/dynamics/simulation/deactivation/hknpdeactivationmanager.h"
 #include "havok/source/physics/physics/dynamics/simulation/hknpsimulationthreadcontext.h"
-#include "havok/source/physics/physics/dynamics/solver/hknpsolvervelocity.h"
-#include "havok/source/physics/physics/dynamics/world/events/hknpeventdispatcher.h"
 #include "havok/source/physics/physics/dynamics/world/grid/hknpgrid.h"
 #include "havok/source/physics/physics/dynamics/world/hknpworld.h"
 #include "havok/source/physics/physics/dynamics/world/modifiermanager/hknpmodifiermanager.h"
@@ -89,5 +82,4 @@ template hkThreadLocalBlockStreamAllocator * hkPadSpu<hkThreadLocalBlockStreamAl
 template hkCommand const * hkBlockStream<hkCommand>::Reader::access();
 template hkCommand const * hkBlockStream<hkCommand>::Reader::advanceAndAccessNext(int);
 template hkCommand const * hkBlockStream<hkCommand>::Reader::advanceAndAccessNext(hkCommand const *__restrict);
-
 template struct Emit<hknpModifierManager * (hknpWorld::*)(), &hknpWorld::getModifierManager>;

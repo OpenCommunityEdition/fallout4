@@ -1,6 +1,9 @@
+#include "havok/common/base/container/localarray/hklocalbuffer.h"
+#include "havok/common/base/container/string/hkstring.h"
 #include "havok/common/base/container/substring/hksubstring.h"
 #include "havok/common/base/memory/tracker/hkmemorytracker.h"
 #include "havok/common/base/memory/tracker/hkmemorytracker.local.h"
+#include "havok/source/common/base/types/hkbasetypes.h"
 
 void hkDummyMemoryTrackerImpl::onNewReferencedObject(const char *apString, unsigned __int64 aiValue, void *apBuffer) {}
 
@@ -28,6 +31,13 @@ void hkDummyMemoryTrackerImpl::clearTypeDefinitions() {}
 
 void hkMemoryTracker::setInstance(hkMemoryTracker *apMemoryTracker) {
     s_singleton = apMemoryTracker;
+}
+
+const hkMemoryTracker::TypeDefinition *hkMemoryTracker::findTypeDefinition(const hkSubString &name) {
+    hkLocalBuffer<char> buffer(name.length() + 1);
+    hkString::strNcpy(const_cast<char *>(buffer.begin()), name.m_start, name.length());
+    buffer[name.length()] = '\0';
+    return findTypeDefinition(buffer.begin());
 }
 
 const hkMemoryTracker::ClassDefinition *hkMemoryTracker::findClassDefinition(const hkSubString &arSubString) {

@@ -41,6 +41,8 @@ void BGSCameraShotContext::ResetContext() {
 
 namespace {
 
+BGSCameraShotContext CamShotContext;
+
 #ifdef BETAVERSION
 BSFixedString camFlagsTag("iFlags");
 

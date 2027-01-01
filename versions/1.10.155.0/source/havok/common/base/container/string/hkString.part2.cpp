@@ -11,39 +11,6 @@
 #include <ctype.h>
 #include "hkPlanarPrelude.h"
 
-// @f4 0x141654750
-// hkString::toUpper   hkstring.cpp:52
-namespace f4m_141654760 {
-// The engine's string type.
-class hkString
-{
-public:
-    static char toLower(char c);
-};
-
-// src: PC_PDB_2019 0x141654760
-char hkString::toLower(char c)
-{
-    if (c >= 'a' && c <= 'z')
-        c -= 'a' - 'A';
-    return c;
-}
-}   // namespace f4m_141654760
-
-// @f4 0x141654770
-// hkString::toLower   hkstring.cpp:58
-namespace f4m_141654780 {
-// addr: 0x141654780
-// src: REASONED: ASCII upper-to-lower fold on one byte; the address is unnamed in the symbol map.
-
-unsigned char hkString_toLower(unsigned char c)
-{
-    if (c >= 'A' && c <= 'Z')
-        c += 'a' - 'A';
-    return c;
-}
-}   // namespace f4m_141654780
-
 // @f4 0x141654790
 // hkString::snprintf   hkstring.cpp:91
 namespace f4m_1416547a0 {
@@ -85,79 +52,6 @@ int hkString_sprintf(char* buffer, const char* format, ...)
 }
 }   // namespace f4m_141654810
 
-// @f4 0x141654830
-// hkString::strCmp   hkstring.cpp:109
-namespace f4m_141654840 {
-// addr: 0x141654840
-// src: reasoned name
-
-int hkString_strCmp(const char* a, const char* b)
-{
-    return strcmp(a, b);
-}
-}   // namespace f4m_141654840
-
-// @f4 0x141654860
-// hkString::strNcmp   hkstring.cpp:116
-namespace f4m_141654870 {
-int hkString_strNcmp(const char* a, const char* b, uint32_t count)
-{
-    return strncmp(a, b, count);
-}
-}   // namespace f4m_141654870
-
-// @f4 0x141654870
-// hkString::strCasecmp   hkstring.cpp:123
-namespace f4m_141654880 {
-uint8_t hkString_toLower(uint8_t);
-
-int hkString_strCasecmp(const char* a, const char* b)
-{
-    ptrdiff_t diff = a - b;
-    for (;;) {
-        uint8_t ca = (uint8_t)diff[b];
-        if (ca == 0 && *b == 0)
-            return 0;
-
-        int8_t ra = hkString_toLower(ca);
-        int8_t rb = hkString_toLower((uint8_t)*b);
-
-        if (ra < rb)
-            return -1;
-        if (ra > rb)
-            return 1;
-        ++b;
-    }
-}
-}   // namespace f4m_141654880
-
-// @f4 0x1416548f0
-// hkString::strNcasecmp   hkstring.cpp:144
-namespace f4m_141654900 {
-char hkString_toLower(char ch);
-
-namespace hkString {
-int strNcasecmp(const char* a, const char* b, int n);
-}
-
-// src: PC_PDB_2019 0x141654900
-int hkString::strNcasecmp(const char* a, const char* b, int n)
-{
-    for (int i = 0; a[i] != 0 || b[i] != 0; ++i)
-    {
-        if (i >= n)
-            break;
-        char ca = hkString_toLower(a[i]);
-        char cb = hkString_toLower(b[i]);
-        if (ca < cb)
-            return -1;
-        if (ca > cb)
-            return 1;
-    }
-    return 0;
-}
-}   // namespace f4m_141654900
-
 // @f4 0x141654980
 // hkString::strCpy   hkstring.cpp:167
 namespace f4m_141654990 {
@@ -174,59 +68,6 @@ void hkString_strCpy(int64_t argument1,char *argument2)
   return;
 }
 }   // namespace f4m_141654990
-
-// @f4 0x1416549b0
-// hkString::strNcpy   hkstring.cpp:174
-namespace f4m_1416549c0 {
-// src: PC_PDB_2019 0x1416549c0
-
-namespace hkString
-{
-    // Copies up to n bytes of src into dst, skipping the call for an empty copy.
-    // src: PC_PDB_2019 0x1416549c0
-    void strNcpy(char* dst, char const* src, int n)
-    {
-        if (n)
-            strncpy(dst, src, (unsigned int)n);
-    }
-}
-}   // namespace f4m_1416549c0
-
-// @f4 0x141654a30
-// hkString::strNcat   hkstring.cpp:197
-namespace f4m_141654a40 {
-// src: PC_PDB_2019 0x141654a40
-
-// The string helpers the engine's own string class carries.
-class hkString
-{
-public:
-    static void strNcat(char* dst, const char* src, int count);
-};
-
-void hkString::strNcat(char* dst, const char* src, int count)
-{
-    if (count != 0)
-        strncat(dst, src, (unsigned int)count);
-}
-}   // namespace f4m_141654a40
-
-// @f4 0x141654a50
-// hkString::atoi   hkstring.cpp:207
-namespace f4m_141654a60 {
-// src: PC_PDB_2019 0x141654a60
-//
-// Converts a string to an integer in the given base.
-
-namespace hkString {
-    int atoi(char const* in, int base);
-}
-
-int hkString::atoi(char const* in, int base)
-{
-    return strtoul(in, 0, base);
-}
-}   // namespace f4m_141654a60
 
 // @f4 0x141654a70
 // hkString::atoll   hkstring.cpp:212
@@ -508,24 +349,6 @@ namespace hkString
 }
 }   // namespace f4m_141654d50
 
-// @f4 0x141654e00
-// hkString::lastIndexOf   hkstring.cpp:434
-namespace f4m_141654e10 {
-extern "C" char* hkString_strRchr(const char* str, int c);
-
-namespace hkString {
-int lastIndexOf(const char* str, char c);
-}
-
-// src: PC_PDB_2019 0x141654e10
-int hkString::lastIndexOf(const char* str, char c)
-{
-    const char* found = hkString_strRchr(str, c);
-    if (found != nullptr) return (int)(size_t)(found - str);
-    return -1;
-}
-}   // namespace f4m_141654e10
-
 // @f4 0x141654ee0
 // hkString::strNdup   hkstring.cpp:260
 namespace f4m_141654ef0 {
@@ -612,80 +435,6 @@ void hkString_strNdup_2(void* self, uint32_t index, void* value)
 }
 }   // namespace f4m_141654fe0
 
-// @f4 0x141655010
-// hkString::strLwr   hkstring.cpp:286
-namespace f4m_141655020 {
-uint8_t hkString_toLower(uint8_t character);
-
-char* hkString_strLwr(char* text)
-{
-    char* original = text;
-    if (*text != 0)
-    {
-        char* current = text;
-        while (*current != 0)
-        {
-            *current++ = hkString_toLower((uint8_t)*current);
-        }
-    }
-    return original;
-}
-}   // namespace f4m_141655020
-
-// @f4 0x141655050
-// hkString::strUpr   hkstring.cpp:298
-namespace f4m_141655060 {
-uint8_t hkString_toUpper(uint8_t character);
-
-char* hkString_strUpr(char* text)
-{
-    char* original = text;
-    if (*text != 0)
-    {
-        char* current = text;
-        while (*current != 0)
-        {
-            *current++ = hkString_toUpper((uint8_t)*current);
-        }
-    }
-    return original;
-}
-}   // namespace f4m_141655060
-
-// @f4 0x141655090
-// hkString::memCpy   hkstring.cpp:333
-namespace f4m_1416550a0 {
-void memcpy_f(void*, void*, uint64_t) throw();
-void hkString_memCpy(void* apArg1, void* __restrict apArg2, uint32_t apArg3)
-{
-    memcpy_f(apArg1, apArg2, apArg3);
-}
-}   // namespace f4m_1416550a0
-
-// @f4 0x1416550a0
-// hkString::memMove   hkstring.cpp:338
-namespace f4m_1416550b0 {
-// src: PC_PDB_2019 0x1416550b0
-
-namespace hkString
-{
-void memMove(void* dst, void const* src, int n)
-{
-    memmove(dst, src, (unsigned int)n);
-}
-}
-}   // namespace f4m_1416550b0
-
-// @f4 0x1416550b0
-// hkString::memSet   hkstring.cpp:343
-namespace f4m_1416550c0 {
-void memset(void*, void*, uint64_t) throw();
-void hkString_memSet(void* apArg1, void* apArg2, uint32_t apArg3)
-{
-    memset(apArg1, apArg2, apArg3);
-}
-}   // namespace f4m_1416550c0
-
 // @f4 0x1416550c0
 // hkString::memClear128   hkstring.cpp:463
 namespace f4m_1416550d0 {
@@ -707,23 +456,6 @@ void hkString_memClear128(uint8_t* dest, int byteCount)
     }
 }
 }   // namespace f4m_1416550d0
-
-// @f4 0x1416550f0
-// hkString::memCmp   hkstring.cpp:349
-namespace f4m_141655100 {
-// src: PC_PDB_2019 (hkString, Havok string helpers)
-class hkString {
-public:
-    static int memCmp(const void* buf1, const void* buf2, int n);
-};
-
-// Compares the first n bytes of two buffers like memcmp.
-// src: PC_PDB_2019 0x141655100
-int hkString::memCmp(const void* buf1, const void* buf2, int n)
-{
-    return memcmp(buf1, buf2, (unsigned int)n);
-}
-}   // namespace f4m_141655100
 
 // @f4 0x142ae0930
 // `dynamic initializer for 'cLocale''   hkstring.cpp:28

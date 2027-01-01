@@ -33,7 +33,6 @@
 "?DAT_1438cce00@f4m_141c52160@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
 "?MemoryManager_Deallocate@f4m_141c52160@@YAXPEAX0H@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
 "?MemoryManager_UpdateInitState@f4m_141c52160@@YAXPEAX0@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?NiStepRotKey_Copy@f4m_141c51d00@@YAXPEAI0@Z": "?Copy@NiStepRotKey@@KAXPEAVNiAnimationKey@@PEBV2@@Z",
 "?NiStepRotKey_RegisterLoader@f4m_142af2200@@YAIXZ": "?RegisterLoader@NiStepRotKey@@SAHXZ",
 "?NiStepRotKey_vector_deleting_destructor@f4m_141c52160@@YAPEAXPEAXE@Z": "??_ENiStepRotKey@@QEAAPEAXI@Z",
 "?NiStepRotKeyautoloaderresult@f4m_142af2200@@3IA": "?NiStepRotKeyautoloaderresult@@3HA",

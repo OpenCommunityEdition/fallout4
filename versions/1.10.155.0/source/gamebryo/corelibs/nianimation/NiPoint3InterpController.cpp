@@ -3,12 +3,22 @@
 #include "gamebryo/corelibs/nianimation/niblendpoint3interpolator.h"
 #include "gamebryo/corelibs/nianimation/niinterpolator.h"
 #include "gamebryo/corelibs/nianimation/nipoint3interpcontroller.h"
+#include "gamebryo/corelibs/nianimation/nipoint3interpolator.h"
 #include "gamebryo/corelibs/nianimation/nisingleinterpcontroller.h"
 #include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
+#include "gamebryo/corelibs/nimain/nipoint3.h"
+#include "gamebryo/corelibs/nimain/nirtti.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
 
 NiPoint3InterpController::NiPoint3InterpController() {
+}
+
+void NiPoint3InterpController::SynchronizePoseInterpolator(NiInterpolator *pkInterp, unsigned short usIndex) {
+    NiPoint3Interpolator *pkPoint3Interp = static_cast<NiPoint3Interpolator *>(DynamicCast(&NiPoint3Interpolator::ms_RTTI, pkInterp));
+    NiPoint3 kValue;
+    GetTargetPoint3Value(kValue);
+    pkPoint3Interp->SetPoseValue(kValue);
 }
 
 NiBlendInterpolator *NiPoint3InterpController::CreateBlendInterpolator(unsigned short usIndex, bool bManagerControlled,

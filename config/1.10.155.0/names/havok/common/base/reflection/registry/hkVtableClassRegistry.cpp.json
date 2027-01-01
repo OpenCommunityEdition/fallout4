@@ -7,7 +7,6 @@
 "?hkVtableClassRegistry_registerVtable@f4m_1417fb1e0@@YAXPEAUObject@1@PEAX1@Z": "?registerVtable@hkVtableClassRegistry@@UEAAXPEBXPEBVhkClass@@@Z",
 "?hkVtableClassRegistrycreate_f@f4m_1417fb330@@YAPEAVhkVtableClassRegistry@1@XZ": "hkVtableClassRegistrycreate",
 "?init_hkSingletonRegisterhkVtableClassRegistry@f4m_142ae1eb0@@YAXXZ": "`dynamic initializer for 'hkSingletonRegisterhkVtableClassRegistry''",
-"?merge@hkVtableClassRegistry@f4m_1417fb260@@QEAAXAEBV12@@Z": "?merge@hkVtableClassRegistry@@QEAAXAEBV1@@Z",
 "DAT_143830ce8": "hkSingletonRegisterhkVtableClassRegistry+0x10",
 "hkSingletonInitList_f": "?hkSingletonInitList@@3PEAUhkSingletonInitNode@@EA",
 "hkSingletonRegisterhkVtableClassRegistry_f": "hkSingletonRegisterhkVtableClassRegistry"

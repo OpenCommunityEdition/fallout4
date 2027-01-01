@@ -1,6 +1,8 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hkpAgentNnMachine.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) hkpAgent3Input;
 class __declspec(dllexport) hkpCdBody;
+class __declspec(dllexport) hkpAgentNnTrack;
 class __declspec(dllexport) hkpTransformShape;
 
 #include "havok/common/base/container/array/hkarray.h"

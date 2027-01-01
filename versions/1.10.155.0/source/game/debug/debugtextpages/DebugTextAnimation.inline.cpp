@@ -187,6 +187,7 @@ template unsigned int BSTArray<DebugTextAnimation::AnimEventSink::EventData, BST
 template void BSTArray<BSFixedString, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 template void BSTArray<DebugTextAnimation::AnimEventSink::EventData, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 template struct Emit<const BSTArray<DebugTextAnimation::AnimEventSink::EventData, BSTArrayHeapAllocator> & (DebugTextAnimation::AnimEventSink::*)() const, &DebugTextAnimation::AnimEventSink::QEventA>;
+template struct Emit<const BSTArray<BSAnimationGraphManager::DependentManagerSmartPtr, BSTArrayHeapAllocator> & (BSAnimationGraphManager::*)() const, &BSAnimationGraphManager::QSubGraphManagers>;
 template struct Emit<const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > & (DebugTextAnimation::AnimEventSink::*)() const, &DebugTextAnimation::AnimEventSink::QTargetedRefr>;
 template void BSTArray<BSFixedString, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 template void BSTArray<DebugTextAnimation::AnimEventSink::EventData, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);

@@ -7,7 +7,6 @@ namespace DirectX { struct __declspec(dllexport) XMFLOAT4A; }
 namespace DirectX { struct __declspec(dllexport) XMFLOAT4X4; }
 namespace DirectX { struct __declspec(dllexport) XMFLOAT4X4A; }
 class __declspec(dllexport) BGSShaderParticleGeometryData;
-class __declspec(dllexport) Sky;
 class __declspec(dllexport) TESWeather;
 class __declspec(dllexport) ShadowSceneNode;
 namespace BSGraphics { class __declspec(dllexport) Renderer; }
@@ -34,7 +33,6 @@ class __declspec(dllexport) Main;
 #include "bsresource/bsresourcestreamer.h"
 #include "bsshader/shadowscenenode.h"
 #include "bsshader/visibility/bsvisdb.h"
-#include "game/magic/referenceeffect.h"
 #include "game/misc/main.h"
 #include "gamebryo/corelibs/nimain/bsgeometry.h"
 #include "gamebryo/corelibs/nimain/nicamera.h"
@@ -43,13 +41,11 @@ class __declspec(dllexport) Main;
 #include "gamebryo/corelibs/nimain/nimatrix3.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
+#include "shared/sky/precipitation.h"
 #include "shared/sky/sky.h"
 #include "shared/tesforms/world/bgsshaderparticlegeometrydata.h"
 #include "shared/tesforms/world/tesweather.h"
 #include "shared/water/teswater.h"
-#ifdef BETAVERSION
-#include "shared/sky/precipitation.h"
-#endif
 
 template <class Function, Function pFunction>
 struct Emit {
@@ -72,18 +68,15 @@ template void BSTObjectArena<CullingJob::SubGroup, BSCullingGroup::CullerArenaAl
 template void BSTObjectArena<BSCuller, BSCullingGroup::CullerArenaAlloc, 1>::Clear(bool);
 template void BSTObjectArena<CullingJob::SubGroup, BSCullingGroup::CullerArenaAlloc, 16>::ClearFront(bool);
 template void BSTObjectArena<BSCuller, BSCullingGroup::CullerArenaAlloc, 1>::ClearFront(bool);
+template struct Emit<bool (Sky::*)() const, &Sky::GetIsUnderwater>;
+template struct Emit<Precipitation * (Sky::*)() const, &Sky::GetPrecip>;
+template struct Emit<bool (Sky::*)() const, &Sky::GetWindUpdateFlag>;
 template char const * BSTObjectArena<BSCuller, BSCullingGroup::CullerArenaAlloc, 1>::PageEnd(BSTObjectArena<BSCuller, BSCullingGroup::CullerArenaAlloc, 1>::Page const *);
 template bool BSTObjectArena<CullingJob::SubGroup, BSCullingGroup::CullerArenaAlloc, 16>::QEmpty() const;
 template bool BSTObjectArena<BSCuller, BSCullingGroup::CullerArenaAlloc, 1>::QEmpty() const;
 template void BSTObjectArena<CullingJob::SubGroup, BSCullingGroup::CullerArenaAlloc, 16>::RemoveHeadPage(bool);
 template void BSTObjectArena<BSCuller, BSCullingGroup::CullerArenaAlloc, 1>::RemoveHeadPage(bool);
 template void * BSTObjectArena<BSCuller, BSCullingGroup::CullerArenaAlloc, 1>::Reserve();
-
-#ifdef BETAVERSION
-template struct Emit<bool (Sky::*)() const, &Sky::GetIsUnderwater>;
-template struct Emit<Precipitation * (Sky::*)() const, &Sky::GetPrecip>;
-template struct Emit<bool (Sky::*)() const, &Sky::GetWindUpdateFlag>;
-#endif
 
 // Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
 #pragma inline_depth(0)

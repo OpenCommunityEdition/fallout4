@@ -12,7 +12,6 @@
 "?NiObject_ms_RTTI@f4m_142b14ce0@@3UNiRTTI@1@A": "?ms_RTTI@NiObject@@2VNiRTTI@@B",
 "?NiRTTI_ctor@f4m_142b14ce0@@YAXPEAUNiRTTI@1@PEBDPEBU21@@Z": "??0NiRTTI@@QEAA@PEBDPEBV0@@Z",
 "?NiRefObject_ms_uiObjects@f4m_141e1ce60@@3IA": "?ms_uiObjects@NiRefObject@@0IA",
-"?SyncCharCollectorBodyId@bhkCharacterProxy@f4m_141e1d0c0@@QEAAXXZ": "?SyncCharCollectorBodyId@bhkCharacterProxy@@QEAAXXZ",
 "?bhkCharacterPointCollector_dtor@f4m_141e1ce60@@YAXPEAX@Z": "??1bhkCharacterPointCollector@@UEAA@XZ",
 "?bhkCharacterProxy_CleanUp@f4m_141e1d080@@YAXPEAUProxy@1@@Z": "?CleanUp@bhkCharacterProxy@@QEAAXXZ",
 "?bhkCharacterProxy_GethknpBSWorldRw@f4m_141e1d060@@YAPEAXPEAUObj@1@@Z": "?GethknpBSWorldRw@bhkCharacterProxy@@QEBAPEAVhknpBSWorld@@XZ",

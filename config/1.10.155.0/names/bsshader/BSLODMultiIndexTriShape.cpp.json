@@ -15,28 +15,14 @@
 "?etMemContextS@f4m_1428dd480@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
 },
 "3": {
-"?BSLODMultiIndexTriShape_GetNumPrimitivesAtLodMode@ChannelSet@f4m_1428dd410@@QEAAIII@Z": "?GetNumPrimitivesAtLodMode@BSLODMultiIndexTriShape@@QEBAIII@Z",
-"?BSLODMultiIndexTriShape_GetRenderable@ChannelSet@f4m_1428dd410@@QEAA_NIII_N@Z": "?GetRenderable@BSLODMultiIndexTriShape@@QEAA_NIII_N@Z",
 "?BSLODMultiIndexTriShape_GetStartIndex@f4m_1428dd5a0@@YAH_JHH@Z": "?GetStartIndex@BSLODMultiIndexTriShape@@QEBAIII@Z",
-"?BSLODMultiIndexTriShape_ctor@f4m_1428dd300@@YAPEAEPEAE0PEAI@Z": "??0BSLODMultiIndexTriShape@@QEAA@PEAVBSMeshLODTriShape@@PEAI@Z",
 "?BSLODMultiIndexTriShape_ctor_2@f4m_1428dd3b0@@YAPEAUObject@1@PEAU21@@Z": "??0BSLODMultiIndexTriShape@@QEAA@XZ",
 "?BSLODMultiIndexTriShape_ms_RTTI@f4m_142b502d0@@3UTypeRegistration@1@A": "?ms_RTTI@BSLODMultiIndexTriShape@@2VNiRTTI@@B",
-"?BSLODMultiIndexTriShape_scalar_deleting_destructor@f4m_1428dd700@@YAPEAUAlignedResource@1@PEAU21@I@Z": "??_EBSLODMultiIndexTriShape@@UEAAPEAXI@Z",
-"?BSMultiIndexTriShape_ctor@f4m_1428dd300@@YAEPEAE0@Z": "??0BSMultiIndexTriShape@@QEAA@PEAVBSTriShape@@@Z",
 "?BSMultiIndexTriShape_ctor_2@f4m_1428dd3b0@@YAXPEAUObject@1@@Z": "??0BSMultiIndexTriShape@@QEAA@XZ",
-"?BSMultiIndexTriShape_dtor@f4m_1428dd700@@YAXPEAUAlignedResource@1@@Z": "??1BSMultiIndexTriShape@@UEAA@XZ",
 "?BSMultiIndexTriShape_ms_RTTI@f4m_142b502d0@@3UTypeInfo@1@A": "?ms_RTTI@BSMultiIndexTriShape@@2VNiRTTI@@B",
-"?CopyMembers@BSLODMultiIndexTriShape@f4m_1428dd2a0@@QEAAXPEAV12@AEAVNiCloningProcess@2@@Z": "?CopyMembers@BSLODMultiIndexTriShape@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z",
-"?CopyMembers@BSMultiIndexTriShape@f4m_1428dd2a0@@QEAAXPEAV12@AEAVNiCloningProcess@2@@Z": "?CopyMembers@BSMultiIndexTriShape@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z",
-"?DAT_14309edb8@f4m_1428dd300@@3EA": "??_7BSLODMultiIndexTriShape@@6B@",
 "?DAT_14309edb8@f4m_1428dd3b0@@3PAPEAXA": "??_7BSLODMultiIndexTriShape@@6B@",
-"?DAT_1438cc980@f4m_1428dd700@@3UMemoryManager@1@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@f4m_1428dd700@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
 "?GetNumPrimitivesAtLodMode@BSLODMultiIndexTriShape@f4m_1428dd640@@QEBAIII@Z": "?GetNumPrimitivesAtLodMode@BSLODMultiIndexTriShape@@QEBAIII@Z",
-"?MemoryManager_Deallocate@f4m_1428dd700@@YAXPEAUMemoryManager@1@PEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
-"?MemoryManager_UpdateInitState@f4m_1428dd700@@YAXPEAUMemoryManager@1@PEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "?NiRTTI_ctor@f4m_142b502d0@@YAXPEAUTypeRegistration@1@PEBDPEAUTypeInfo@1@@Z": "??0NiRTTI@@QEAA@PEBDPEBV0@@Z",
-"?etMemContextS@f4m_1428dd300@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A",
 "?init_ms_RTTI@f4m_142b502d0@@YAXXZ": "`dynamic initializer for 'BSLODMultiIndexTriShape::ms_RTTI''"
 }
 }

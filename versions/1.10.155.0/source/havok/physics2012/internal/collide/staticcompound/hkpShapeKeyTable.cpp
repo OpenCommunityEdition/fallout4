@@ -7,9 +7,13 @@ hkpShapeKeyTable::Block::Block() {
     m_next = 0;
 }
 
-hkpShapeKeyTable::hkpShapeKeyTable() : m_lists(0), m_occupancyBitField(0) {}
+hkpShapeKeyTable::hkpShapeKeyTable() :
+    m_lists(0),
+    m_occupancyBitField(0) {
+}
 
-hkpShapeKeyTable::hkpShapeKeyTable(hkFinishLoadedObjectFlag aFinishLoadedObjectFlag) {}
+hkpShapeKeyTable::hkpShapeKeyTable(hkFinishLoadedObjectFlag flag) {
+}
 
 hkpShapeKeyTable::~hkpShapeKeyTable() {
     clear();

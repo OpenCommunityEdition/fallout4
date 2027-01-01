@@ -66,47 +66,6 @@ bool HUDActorValueMeterBase::ProcessHUDMessage(const HUDDataBase& d)
 }
 }   // namespace f4m_140a0de60
 
-// @f4 0x140a0e410
-// HUDActorValueMeterBase::`scalar deleting destructor'
-namespace f4m_140a0e420 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager DAT_1438cc980;  // the heap manager singleton
-extern int DAT_1438cce00;            // its construction state, 2 once constructed
-
-// src: RTTI (HUDActorValueMeterBase), seen only as the parts its destructor destroys.
-struct HUDActorValueMeterBaseView {
-    char unk000[0x330];
-    char part330[8];  // 330
-    char unk338[0xa8];
-    char part3E0[8];  // 3E0
-    char part3E8[8];  // 3E8
-    char part3F0[8];  // 3F0
-};
-
-void BSFixedString_dtor(void* part);  // destroys a member
-void BSGFxShaderFXTarget_dtor(void* part);  // destroys a member
-void HUDMeterBase_dtor(void* object);  // a base part's destructor
-
-// src: RTTI (slot 0 of HUDActorValueMeterBase's vtable: its scalar deleting destructor, written out). Destroys the member at +0x3f0, the member at +0x3e8, the member at +0x3e0, the member at +0x330, the base part,
-// then returns the memory to the engine heap when bit 0 of flags is set.
-void* HUDActorValueMeterBase_scalar_deleting_destructor(HUDActorValueMeterBaseView* object, unsigned int flags)
-{
-    BSFixedString_dtor(object->part3F0);
-    BSFixedString_dtor(object->part3E8);
-    BSFixedString_dtor(object->part3E0);
-    BSGFxShaderFXTarget_dtor(object->part330);
-    HUDMeterBase_dtor(object);
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        DAT_1438cc980.Deallocate(object, false);
-    }
-    return object;
-}
-}   // namespace f4m_140a0e420
-
 // @f4 0x142a782a0
 // `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615
 namespace f4m_142a782b0 {

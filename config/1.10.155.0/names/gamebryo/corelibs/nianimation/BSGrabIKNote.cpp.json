@@ -1,34 +1,15 @@
 {
 "2": {
-"??0NiObject@f4m_141c485a0@@IEAA@XZ": "??0NiObject@@IEAA@XZ",
 "??0NiString@f4m_141c48850@@QEAA@PEBD@Z": "??0NiString@@QEAA@PEBD@Z",
 "??1NiString@f4m_141c48850@@QEAA@XZ": "??1NiString@@QEAA@XZ",
-"??_7BSGrabIKNote@f4m_141c485a0@@6B@": "??_7BSGrabIKNote@@6B@",
-"?Allocate@MemoryManager@f4m_141c485a0@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
-"?CreateObject@BSGrabIKNote@f4m_141c485a0@@SAPEAVNiObject@2@XZ": "?CreateObject@BSGrabIKNote@@SAPEAVNiObject@@XZ",
-"?DAT_1438cc980@f4m_141c485a0@@3PADA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@f4m_141c485a0@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
 "?ParseTextKey@BSAnimNote@f4m_141c48850@@UEAA_NPEBVNiTextKey@2@@Z": "?ParseTextKey@BSAnimNote@@UEAA_NPEBVNiTextKey@@@Z",
 "?ParseTextKey@BSGrabIKNote@f4m_141c48850@@UEAA_NPEBVNiTextKey@2@@Z": "?ParseTextKey@BSGrabIKNote@@UEAA_NPEBVNiTextKey@@@Z",
-"?ToFloat@NiString@f4m_141c48850@@QEAA_NAEAM@Z": "?ToFloat@NiString@@QEAA_NAEAM@Z",
-"?UpdateInitState@MemoryManager@f4m_141c485a0@@KAXPEADPEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?etMemContextS@f4m_141c485a0@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
+"?ToFloat@NiString@f4m_141c48850@@QEAA_NAEAM@Z": "?ToFloat@NiString@@QEAA_NAEAM@Z"
 },
 "4": {
-"??0BSGrabIKNote@f4m_141c48810@@QEAA@XZ": "??0BSGrabIKNote@@QEAA@XZ",
-"??0NiObject@f4m_141c48660@@IEAA@XZ": "??0NiObject@@IEAA@XZ",
-"??_7BSGrabIKNote@f4m_141c48660@@6B@": "??_7BSGrabIKNote@@6B@",
-"?Allocate@MemoryManager@f4m_141c48660@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
 "?BSAnimNote_ms_RTTI@f4m_142af1d90@@3UTypeInfo@1@A": "?ms_RTTI@BSAnimNote@@2VNiRTTI@@B",
 "?BSGrabIKNote_ms_RTTI@f4m_142af1d90@@3UTypeRegistration@1@A": "?ms_RTTI@BSGrabIKNote@@2VNiRTTI@@B",
-"?CopyMembers@BSAnimNote@f4m_141c48660@@QEAAXPEAV12@AEAVNiCloningProcess@2@@Z": "?CopyMembers@BSAnimNote@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z",
-"?CreateClone@BSGrabIKNote@f4m_141c48660@@UEAAPEAVNiObject@2@AEAVNiCloningProcess@2@@Z": "?CreateClone@BSGrabIKNote@@UEAAPEAVNiObject@@AEAVNiCloningProcess@@@Z",
-"?DAT_142e24588@f4m_141c48810@@3PAEA": "??_7BSGrabIKNote@@6B@",
-"?DAT_1438cc980@f4m_141c48660@@3PADA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@f4m_141c48660@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?NiObject_ctor@f4m_141c48810@@YAXPEAX@Z": "??0NiObject@@IEAA@XZ",
 "?NiRTTI_ctor@f4m_142af1d90@@YAXPEAUTypeRegistration@1@PEBDPEAUTypeInfo@1@@Z": "??0NiRTTI@@QEAA@PEBDPEBV0@@Z",
-"?UpdateInitState@MemoryManager@f4m_141c48660@@KAXPEADPEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "?init_ms_RTTI@f4m_142af1d90@@YAXXZ": "`dynamic initializer for 'BSGrabIKNote::ms_RTTI''"
 }
 }

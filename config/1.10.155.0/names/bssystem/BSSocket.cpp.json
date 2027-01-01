@@ -1,9 +1,7 @@
 {
 "2": {
 "?BSSocketError_FromPlatformCode@f4m_141b671b0@@YAXPEAHH@Z": "?FromPlatformCode@BSSocketError@@SA?AV1@H@Z",
-"?BSSocket_KillSDM@f4m_141b670e0@@YAXXZ": "?KillSDM@BSSocket@@SAXXZ",
 "?BSSocket_Receive@f4m_141b671b0@@YAPEAHPEAUConnection@1@PEAHPEAD_KPEA_J@Z": "?Receive@BSSocket@@UEAA?AVBSSocketError@@PEAE_KAEA_K@Z",
-"?imp_WSACleanup@f4m_141b670e0@@3P6AXXZEA": "__imp_WSACleanup",
 "BSSocketError_FromPlatformCode": "?FromPlatformCode@BSSocketError@@SA?AV1@H@Z",
 "BSSocketError_NONE": "?NONE@BSSocketError@@2V1@B",
 "BSSocket_Send": "?Send@BSSocket@@UEAA?AVBSSocketError@@PEBE_K@Z"

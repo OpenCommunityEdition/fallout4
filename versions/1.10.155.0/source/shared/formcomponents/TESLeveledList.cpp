@@ -7,10 +7,12 @@
 #include "bsmain/xinisetting.h"
 #include "game/savegame/bgschangeflags.h"
 #include "game/savegame/buffers/bgsloadformbuffer.h"
+#include "game/savegame/buffers/bgsloadgamebuffer.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesleveledlist.h"
 #include "shared/misc/xgamesetting.h"
 #include "shared/tesforms/character/bgskeyword.h"
+#include "shared/tesforms/gameplay/bgsdefaultobject.h"
 #include "shared/tesforms/gameplay/tesglobal.h"
 
 #undef BS_FILE
@@ -34,6 +36,9 @@ namespace {
 SettingT<INISettingCollection> bShowLLRandomRolls("bShowLLRandomRolls:Debug", false);
 
 }  // namespace
+
+BGSDefaultObject EpicLootEpicKeyword("EpicLootEpicKeyword", 4,
+    "This keyword is tagged on epic mods so that they only show up on calced Epic Loot with a fEpicLootEpicKeywordChance % chance.");
 
 LEVELED_OBJECT::~LEVELED_OBJECT() {
     AutoMemContext memContext(MC_GAME_FORMS, true, BS_FILE, 59);
@@ -136,6 +141,27 @@ void TESLeveledList::CombineCalcedObjects(BSScrapArray<CALCED_OBJECT> &arCont, c
     for (unsigned int i = 0; i < arInCont.QSize(); ++i)
         AddCalcedObject(arCont, arInCont[i].pObject, arInCont[i].iCount, &arInCont[i].ItemExtra, &arInCont[i].InstanceFilter,
             arInCont[i].pOverrideName);
+}
+
+void TESLeveledList::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
+    if (apLoadGameBuffer->GetChangeFlags().CheckFlags(0x80000000)) {
+        if (ucScriptListCount > 0)
+            RemoveAllScriptAddedLeveledObjects();
+        unsigned char ucarraycount = 0;
+        apLoadGameBuffer->LoadData(&ucarraycount, 1);
+        while (ucarraycount) {
+            --ucarraycount;
+            unsigned short uslevel = 0;
+            unsigned short uscount = 0;
+            unsigned int iformID = 0;
+            apLoadGameBuffer->LoadFormID(iformID);
+            TESForm *pform = TESForm::GetFormByNumericID(iformID);
+            apLoadGameBuffer->LoadData(&uscount, 2);
+            apLoadGameBuffer->LoadData(&uslevel, 2);
+            if (pform)
+                AddScriptAddedLeveledObject(apLoadGameBuffer->GetForm(), uscount, uslevel, pform);
+        }
+    }
 }
 
 void TESLeveledList::Revert(BGSLoadFormBuffer *apLoadGameBuffer) {

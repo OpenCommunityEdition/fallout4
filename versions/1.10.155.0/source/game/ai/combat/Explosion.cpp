@@ -1,4 +1,5 @@
 #include "bscore/bsautolock.h"
+#include "bscore/bscoremath.inl"
 #include "bscore/bsspinlock.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstimer.h"
@@ -10,11 +11,13 @@
 #include "game/ai/actor.h"
 #include "game/ai/aiprocess.h"
 #include "game/ai/combat/explosion.h"
+#include "game/ai/combat/explosion.local.h"
 #include "game/ai/playercharacter.h"
 #include "game/magic/magiccaster.h"
 #include "game/magic/nonactormagiccaster.h"
 #include "game/savegame/buffers/bgsloadformbuffer.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
+#include "gamebryo/corelibs/nimain/nilight.h"
 #include "gamebryo/corelibs/nimain/ninode.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/ai/actorcause.h"
@@ -24,6 +27,7 @@
 #include "shared/magic/magicsystemdefs.h"
 #include "shared/misc/xgamesetting.h"
 #include "shared/tesforms/objects/bgsexplosion.h"
+#include "shared/tesforms/objects/teslight.h"
 #include "shared/tesforms/world/tesobjectcell.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
 #include "shared/tesforms/world/tesworldspace.h"
@@ -120,6 +124,11 @@ void Explosion::PushActor(Actor *apTargetActor, float afExplosionPower) {
                 pAIProcess->KnockExplosion(apTargetActor, GetLocationOnReference(), 0.0f);
         }
     }
+}
+
+void Explosion::UpdateLight() {
+    if (spLight)
+        spLight->SetDimmer(BSMAX(0.0f, (1.0f - fAge * 2.0f / f3dLifetime) * static_cast<BGSExplosion *>(GetObjectReference())->GetLight()->GetFade()));
 }
 
 void Explosion::InitLoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {

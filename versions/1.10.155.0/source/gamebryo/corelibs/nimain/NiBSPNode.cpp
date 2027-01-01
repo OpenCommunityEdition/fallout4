@@ -43,3 +43,14 @@ void NiBSPNode::SaveBinary(NiStream &stream) {
     NiNode::SaveBinary(stream);
     m_kModelPlane.SaveBinary(stream);
 }
+
+bool NiBSPNode::IsEqual(NiObject *pObject) {
+    if (!NiNode::IsEqual(pObject))
+        return false;
+    if (m_kModelPlane.m_kNormal.x != static_cast<NiBSPNode *>(pObject)->m_kModelPlane.m_kNormal.x
+        || m_kModelPlane.m_kNormal.y != static_cast<NiBSPNode *>(pObject)->m_kModelPlane.m_kNormal.y
+        || m_kModelPlane.m_kNormal.z != static_cast<NiBSPNode *>(pObject)->m_kModelPlane.m_kNormal.z
+        || m_kModelPlane.m_fConstant != static_cast<NiBSPNode *>(pObject)->m_kModelPlane.m_fConstant)
+        return false;
+    return true;
+}

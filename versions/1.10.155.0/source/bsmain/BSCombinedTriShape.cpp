@@ -1,18 +1,31 @@
+#include <intrin.h>
 #include "bscore/bsassert.h"
 #include "bscore/bscoremath.h"
 #include "bscore/bsstaticarray.h"
+#include "bscore/bstarray.h"
+#include "bscore/memorycontexttracker.h"
+#include "bscore/memorydefs.h"
 #include "bsgraphics/bsgraphicsrenderer.h"
 #include "bsmain/bscombinedtrishape.h"
 #include "bsmain/bscombinedtrishape.local.h"
+#include "bsmain/bstexturearray.h"
+#include "bsresource/bsresourcestream.h"
 #include "bssystem/bsfixedstring.h"
+#include "gamebryo/corelibs/nimain/bsskininstance.h"
 #include "gamebryo/corelibs/nimain/bstrishape.h"
+#include "gamebryo/corelibs/nimain/nicollisionobject.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
+#include "gamebryo/corelibs/nimain/nirefobject.h"
+#include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
+#include "gamebryo/corelibs/nimain/nitexture.h"
+#include "gamebryo/corelibs/nimain/nitimecontroller.h"
 #include "gamebryo/corelibs/nimain/nitransform.h"
 
-namespace BSGraphics { extern Renderer gRenderer; }
 #undef BS_FILE
 #define BS_FILE "BSCombinedTriShape.cpp"
+namespace BSGraphics { extern BSGraphics::Renderer gRenderer; }
+namespace BSGraphics { extern Renderer gRenderer; }
 
 namespace BSCombinedTriShapeUtil {
 
@@ -34,6 +47,11 @@ BSCombinedTriShape::TextureFileNameArray::TextureFileNameArray(unsigned int auiC
 
 void BSCombinedTriShape::TextureFileNameArray::SetAt(unsigned int aIndex, const BSFixedString &arString) {
     pData[aIndex] = arString;
+}
+
+NiObject *BSCombinedTriShape::CreateObject() {
+    AutoMemContext tempMemContext(MC_GB_SYSTEM, true, BS_FILE, 214);
+    return new BSCombinedTriShape;
 }
 
 namespace CreateNS_BSCombinedTriShape {
@@ -64,6 +82,29 @@ void BSCombinedTriShape::SaveBinary(NiStream &kStream) {
 
 bool BSCombinedTriShape::IsEqual(NiObject *pkObject) {
     return false;
+}
+
+void BSCombinedTriShape::UpdateMaterialData(BSCombinedTriShape::TextureArrayInfo &arInfos) {
+    for (unsigned int uj = 0; uj < 5; ++uj) {
+        if (arInfos.Descs[uj].uiDescCount) {
+            BSTextureArray::StaticTexture *pcurTexture = new BSTextureArray::StaticTexture(arInfos.Descs[uj].uiDescCount,
+                arInfos.Descs[uj].uiMipCount, arInfos.Descs[uj].bIsSrgb);
+            pcurTexture->SetName(BSFixedString("[BSCombinedTriShape]"));
+            if (arInfos.Descs[uj].pLoadDescs && pcurTexture) {
+                pcurTexture->StartLoadSlices(arInfos.Descs[uj].pLoadDescs, arInfos.Descs[uj].uiDescCount);
+                pStaticTextures[uj] = pcurTexture;
+            }
+        }
+        for (unsigned int i = 0; i < uiNumObjects; ++i)
+            pLocalMaterialData->Data[i].TexIndex[uj] = arInfos.Descs[uj].TexIndicesA[i];
+    }
+    BSGraphics::gRenderer.Lock();
+    BSGraphics::gRenderer.WriteToStructuredBuffer(pMaterialData, pLocalMaterialData->Data, uiMaterialSize, uiNumObjects);
+    BSGraphics::gRenderer.Unlock();
+}
+
+void BSCombinedTriShape::SetSubGeomLocalTransform(const NiTransform &arTransformation, unsigned int aOffset) {
+    WorldDatas[aOffset].NiLocalTransform = arTransformation;
 }
 
 void BSCombinedTriShape::UpdateTransformations(const NiTransform &arTransform, const NiTransform &arPreviousTransform, unsigned int aShapeId) {

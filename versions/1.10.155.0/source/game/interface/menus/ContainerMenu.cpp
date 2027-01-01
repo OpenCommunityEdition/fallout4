@@ -34,6 +34,10 @@ const OpenContainerMenuEventData &OpenContainerMenuMessage::GetContainerMenuEven
 
 namespace nsContainerMenu {
 
+BSFixedString strSwitchLeft("Switch Left");
+BSFixedString strSwitchRight("Switch Right");
+BSFixedString strTakeAllTheThings("Take All");
+
 ConfirmTakeAllTheThingsCallback::ConfirmTakeAllTheThingsCallback(ContainerMenuBase *apThisMenu) : pThisMenu(apThisMenu) {}
 
 void ConfirmTakeAllTheThingsCallback::operator()(char acButtonPressed) {

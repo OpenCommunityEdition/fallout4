@@ -15,6 +15,7 @@
 #include "shared/extradata/extradatalist.h"
 #include "shared/extradata/teleportdata.h"
 #include "shared/fileio/tes.h"
+#include "shared/formcomponents/baseformcomponent.h"
 #include "shared/formcomponents/bgsdestructibleobjectform.h"
 #include "shared/formcomponents/bgskeywordform.h"
 #include "shared/formcomponents/bgsmodelmaterialswap.h"
@@ -23,6 +24,7 @@
 #include "shared/formcomponents/tesform.h"
 #include "shared/misc/bgslocalizedstring.h"
 #include "shared/misc/xgamesetting.h"
+#include "shared/tesforms/gameplay/bgsdefaultobject.h"
 #include "shared/tesforms/objects/doorlock.h"
 #include "shared/tesforms/objects/tesobject.h"
 #include "shared/tesforms/objects/tesobjectdoor.h"
@@ -35,12 +37,31 @@ extern SettingT<GameSettingCollection> fAutoDoorDisplayDistance;
 extern SettingT<GameSettingCollection> fAutoDoorActivateDistance;
 namespace DoorLockpick { namespace { BSTEventSource<Event> &QEventSource(); } }
 extern NiPointer<PlayerCharacter> pPlayer;
+namespace { BaseFormComponent *GetComponentsDOOR(TESForm *, unsigned int); }
 
 SettingT<GameSettingCollection> fAutoDoorActivateDistance("fAutoDoorActivateDistance", 350.0f);
 SettingT<GameSettingCollection> fAutoDoorDisplayDistance("fAutoDoorDisplayDistance", 700.0f);
 SettingT<INISettingCollection> fAutoDoorFadeSecs("fAutoDoorFadeSecs:General", 0.5f);
 SettingT<INISettingCollection> fNormalDoorFadeWait("fNormalDoorFadeWait:General", 0.01f);
 SettingT<INISettingCollection> fNormalDoorFadeSecs("fNormalDoorFadeSecs:General", 0.4f);
+
+BGSDefaultObject TransitionCellBoundObject("TransitionCellBoundObject_DO", 27,
+    "The reference to this in a transition cell indicates its bound. This is used to make sure the player is inside it before teleporting.");
+
+BGSDefaultObject TransitionCellEnterEffect("TransitionCellEnterEffect_DO", 93,
+    "This image space effect is played on entering an transition cell.");
+
+BGSDefaultObject TransitionCellExitEffect("TransitionCellExitEffect_DO", 93,
+    "This image space effect is played on exiting an transition cell.");
+
+BGSDefaultObject KeywordNoPackageLockUnlockDO_SC("KeywordNoPackageLockUnlock_DO", 4,
+    "Keyword (goes on the door base object) that indicates that the AI Lock/Unlock procedures should not lock or unlock this door.");
+
+namespace {
+
+RegisterComponentAccessFunction DOORregister(32, GetComponentsDOOR);
+
+}  // namespace
 
 namespace DoorLockpick {
 

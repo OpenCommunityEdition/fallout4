@@ -30,9 +30,3 @@ bool BSResourceStreamParser::Begin() {
     return BSResourceNiBinaryStream::IsValid();
 }
 }   // namespace f4m_142977190
-
-// @f4 0x1429771a0
-// BSResourceStreamParser::GetStream   bsresourcestreamparser.cpp:29
-namespace f4m_1429771b0 {
-void *BSResourceStreamParser_GetStream(void *object) { return static_cast<char *>(object) - 0x30; }
-}   // namespace f4m_1429771b0

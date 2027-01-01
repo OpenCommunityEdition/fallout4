@@ -1691,63 +1691,6 @@ extern "C" bool VisitReturnData_GetNext_3(FUN_14253ec40_Outer* self, uint32_t* o
 }
 }   // namespace f4m_14253ec40
 
-// @f4 0x142b3cb00
-// `dynamic initializer for 'IMovementPlannerAgent::StageString''   movementplannerarbiter.cpp:75
-namespace f4m_142b3cb10 {
-class BSFixedString;
-
-extern BSFixedString IMovementPlannerAgent_StageString;
-extern void BSFixedString_ctor(BSFixedString* value, const char* text);
-extern void destroy_StageString();
-extern int atexit_f(void (*cleanup)());
-
-void init_StageString()
-{
-    BSFixedString_ctor(&IMovementPlannerAgent_StageString, "Planner Stage");
-    atexit_f(destroy_StageString);
-}
-}   // namespace f4m_142b3cb10
-
-// @f4 0x142b3cb30
-// `dynamic initializer for 'IMovementPlannerSetArbitration::TypeString''   movementplannerarbiter.cpp:74
-namespace f4m_142b3cb40 {
-class BSFixedString;
-
-extern BSFixedString IMovementPlannerSetArbitration_TypeString;
-extern BSFixedString* BSFixedString_ctor(BSFixedString* string, const char* text);
-extern int atexit_f(void (*callback)());
-extern void destroy_TypeString();
-
-// src: The initializer's string literal supplies the name.
-void InitializeIMovementPlannerSetArbitrationFixedString()
-{
-    BSFixedString_ctor(&IMovementPlannerSetArbitration_TypeString, "IMovementPlannerSetArbitration");
-    atexit_f(destroy_TypeString);
-}
-}   // namespace f4m_142b3cb40
-
-// @f4 0x142c032c0
-// `dynamic atexit destructor for 'IMovementPlannerAgent::StageString''
-namespace f4m_142c032d0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char IMovementPlannerAgent_StageString;
-void BSFixedString_dtor(void *object);
-
-void destroy_StageString() { BSFixedString_dtor(&IMovementPlannerAgent_StageString); }
-}   // namespace f4m_142c032d0
-
-// @f4 0x142c032d0
-// `dynamic atexit destructor for 'IMovementPlannerSetArbitration::TypeString''
-namespace f4m_142c032e0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char IMovementPlannerSetArbitration_TypeString;
-void BSFixedString_dtor(void *object);
-
-void destroy_TypeString() { BSFixedString_dtor(&IMovementPlannerSetArbitration_TypeString); }
-}   // namespace f4m_142c032e0
-
 // @f4 0x142c032e0
 // `anonymous namespace'::`dynamic atexit destructor for 'autoRegisterMovementPlannerArbiter''
 namespace f4m_142c032f0 {

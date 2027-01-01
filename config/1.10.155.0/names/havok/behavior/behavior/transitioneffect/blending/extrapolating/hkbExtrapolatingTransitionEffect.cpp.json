@@ -3,7 +3,6 @@
 "?getChildren@hkbExtrapolatingTransitionEffect@f4m_141ed5770@@UEAAXHAEAUChildrenInfo@hkbNode@2@@Z": "?getChildren@hkbExtrapolatingTransitionEffect@@UEAAXHAEAUChildrenInfo@hkbNode@@@Z",
 "?getEventMode@hkbTransitionEffect@f4m_141ed5770@@IEAAHXZ": "?getEventMode@hkbTransitionEffect@@IEAAHXZ",
 "?getNodeClone@hkbBehaviorGraph@f4m_141ed6bb0@@QEBAPEAVhkbNode@2@PEAV32@@Z": "?getNodeClone@hkbBehaviorGraph@@QEBAPEAVhkbNode@@PEAV2@@Z",
-"?hkbExtrapolatingTransitionEffect_hasToGeneratorBeenActivatedInThisFrame@f4m_141ed6c60@@YAE_J@Z": "?hasToGeneratorBeenActivatedInThisFrame@hkbExtrapolatingTransitionEffect@@MEBA_NXZ",
 "?isSyncable@hkbExtrapolatingTransitionEffect@f4m_141ed6bb0@@UEAA_NAEAVhkbBehaviorGraph@2@@Z": "?isSyncable@hkbExtrapolatingTransitionEffect@@MEAA_NAEAVhkbBehaviorGraph@@@Z"
 },
 "3": {

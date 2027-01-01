@@ -41,65 +41,6 @@
 #include <cstdint>
 #include <stdlib.h>
 
-// @f4 0x140de16f0
-// BSTStaticFreeList<ActorMovementMessageMap<16>::RawMessageHandlerWrapperType,16>::BSTStaticFreeList<ActorMovementMessageMap<16>::RawMessageHandlerWrapperType,16>   bstfreelist.h:350
-namespace f4m_140de1700 {
-template<int N>class ActorMovementMessageMap {public:struct RawMessageHandlerWrapperType {char Buffer[24];};};
-template<class T>struct BSTFreeListElem {unsigned char RawElem[sizeof(T)];BSTFreeListElem* pNext;BSTFreeListElem():pNext(0){}};
-template<class T>class BSTFreeList {public:
- virtual ~BSTFreeList();unsigned uiLock;BSTFreeListElem<T>* pFree;
- BSTFreeList():uiLock(0),pFree(0){}
- void Lock(){while(_InterlockedCompareExchange(reinterpret_cast<long*>(&uiLock),1,0)!=0){} _mm_mfence();}
- void Unlock(){_mm_mfence();_InterlockedCompareExchange(reinterpret_cast<long*>(&uiLock),0,1);}
-};
-template<class T,int N>class BSTStaticFreeList:public BSTFreeList<T>{public:BSTFreeListElem<T> Elems[N];BSTStaticFreeList();virtual ~BSTStaticFreeList();};
-// src: PC_PDB_2019 0x140de1700
-template<> BSTStaticFreeList<ActorMovementMessageMap<16>::RawMessageHandlerWrapperType,16>::BSTStaticFreeList(){
- pFree=Elems;
- Lock();
- BSTFreeListElem<ActorMovementMessageMap<16>::RawMessageHandlerWrapperType>* entry=Elems;
- for(int i=1;i<16;++i){entry->pNext=entry+1;++entry;}
- entry->pNext=0;
- Unlock();
-}
-}   // namespace f4m_140de1700
-
-// @f4 0x140deba30
-// BSTFreeList<ActorMovementMessageMap<16>::RawMessageHandlerWrapperType>::Init   bstfreelist.h:233
-namespace f4m_140deba40 {
-struct BSTFreeListElem {
-    char rawElem[24];
-    BSTFreeListElem* pNext;
-};
-
-struct BSTFreeList {
-    void* vtable;
-    volatile long uiLock;
-    BSTFreeListElem* pFree;
-};
-
-// BSTFreeList<ActorMovementMessageMap<16>::RawMessageHandlerWrapperType>::Init  // src: PDB 1.10.155
-void BSTFreeList_Init(BSTFreeList* freeList, unsigned int auiNumElem, BSTFreeListElem* apElem)
-{
-    freeList->pFree = apElem;
-    while (_InterlockedCompareExchange(&freeList->uiLock, 1, 0) != 0)
-        ;
-    _mm_mfence();
-    unsigned int count = auiNumElem - 1;
-    if (count != 0) {
-        unsigned __int64 remaining = count;
-        do {
-            apElem->pNext = apElem + 1;
-            ++apElem;
-            --remaining;
-        } while (remaining != 0);
-    }
-    apElem->pNext = nullptr;
-    _mm_mfence();
-    _InterlockedCompareExchange(&freeList->uiLock, 0, 1);
-}
-}   // namespace f4m_140deba40
-
 // @f4 0x142aa4f00
 // `dynamic initializer for 'FXPickBoneBaseName''   actor.cpp:37540
 namespace f4m_142aa4f10 {

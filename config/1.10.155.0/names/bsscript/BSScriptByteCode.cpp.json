@@ -21,10 +21,6 @@
 "??8Argument@ByteCode@BSScript@f4m_142789830@@QEBA_NAEBV0123@@Z": "??8Argument@ByteCode@BSScript@@QEBA_NAEBV012@@Z",
 "__ImageBase": "_sub_140000000"
 },
-"5": {
-"?ByteCode_Argument_NoneArgument@f4m_142c07b60@@3UTypedValue@1@A": "?NoneArgument@Argument@ByteCode@BSScript@@2V123@B",
-"?destroy_NoneArgument@f4m_142c07b60@@YAXXZ": "`dynamic atexit destructor for 'BSScript::ByteCode::Argument::NoneArgument''"
-},
 "6": {
 "??$Write@E@BSStorage@f4m_1427898e0@@QEAA?AW4ErrorCode@BSStorageDefs@1@E@Z": "??$Write@E@BSStorage@@QEAA?AW4ErrorCode@BSStorageDefs@@E@Z",
 "??$Write@H@BSStorage@f4m_1427898e0@@QEAA?AW4ErrorCode@BSStorageDefs@1@H@Z": "??$Write@H@BSStorage@@QEAA?AW4ErrorCode@BSStorageDefs@@H@Z",
@@ -75,7 +71,6 @@
 "?DAT_1458d4178@f4m_142788e00@@3HA": "??_B?1??QEmptyString@BSFixedString@@SAAEBV1@XZ@51",
 "?DAT_1458d4178@f4m_142788ee0@@3HA": "??_B?1??QEmptyString@BSFixedString@@SAAEBV1@XZ@51",
 "?DAT_1458d4178@f4m_1427898e0@@3IA": "??_B?1??QEmptyString@BSFixedString@@SAAEBV1@XZ@51",
-"?DAT_14671eae4@f4m_142b490e0@@3UGlobalState_142b490e0@1@A": "?NoneArgument@Argument@ByteCode@BSScript@@2V123@B+0x4",
 "?GetBitStreamSize@Argument@ByteCode@BSScript@f4m_142789770@@QEBAIII@Z": "?GetBitStreamSize@Argument@ByteCode@BSScript@@QEBAIII@Z",
 "?GetInstructionNumberForOffset@PackedInstructionStream@ByteCode@BSScript@f4m_14278a1b0@@QEBAHI@Z": "?GetInstructionNumberForOffset@PackedInstructionStream@ByteCode@BSScript@@QEBAII@Z",
 "?GetOffsetForInstructionNumber@PackedInstructionStream@ByteCode@BSScript@f4m_14278a0e0@@QEBAII@Z": "?GetOffsetForInstructionNumber@PackedInstructionStream@ByteCode@BSScript@@QEBAII@Z",
@@ -100,9 +95,6 @@
 "?WriteToStorage@Argument@ByteCode@BSScript@f4m_1427898e0@@QEBA_NAEBVWritableStringTable@Internal@34@AEAVBSStorage@4@@Z": "?WriteToStorage@Argument@ByteCode@BSScript@@QEBA_NAEBVWritableStringTable@Internal@3@AEAVBSStorage@@@Z",
 "?atexit_f@f4m_142788e00@@YAPEAXP6AXXZ@Z": "atexit",
 "?atexit_f@f4m_142788ee0@@YAPEAXP6AXXZ@Z": "atexit",
-"?atexit_f@f4m_142b490e0@@YAXPEAX@Z": "atexit",
-"?destroy_NoneArgument@f4m_142b490e0@@3EA": "`dynamic atexit destructor for 'BSScript::ByteCode::Argument::NoneArgument''",
-"?init_NoneArgument@f4m_142b490e0@@YAXXZ": "`dynamic initializer for 'BSScript::ByteCode::Argument::NoneArgument''",
 "BSBitWriter_Write": "?Write@BSBitWriter@@QEAAX_K0@Z",
 "BSFixedString_ctor": "??0BSFixedString@@QEAA@PEBD@Z",
 "BSFixedString_ctor_2": "??0BSFixedString@@QEAA@AEBV0@@Z",

@@ -290,39 +290,6 @@ void* NiStandardAllocator_AllocateExternal(void* apArg1, Object* apArg2, Object2
 }
 }   // namespace f4m_141b40cf0
 
-// @f4 0x141b40d90
-// NiStandardAllocator::DeallocateExternal   nistandardallocator.cpp:283
-namespace f4m_141b40da0 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager DAT_1438cc980;  // the heap manager singleton
-extern int DAT_1438cce00;            // its construction state, 2 once constructed
-
-// src: modding community (MemoryManager::GetSingleton: constructs the heap manager on first use)
-inline MemoryManager& GetNiAllocatorHeap() throw()
-{
-    if (DAT_1438cce00 != 2) {
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-    }
-    return DAT_1438cc980;
-}
-
-class NiStandardAllocator;
-
-// src: RTTI (slot 5 of NiStandardAllocator's vtable); the function's name is not known (NiAllocator::Deallocate in
-// Gamebryo). Frees a block to the engine heap (as aligned for event type 0x10).
-void NiStandardAllocator_DeallocateExternal(NiStandardAllocator* allocator, void* block, uint32_t eventType)
-{
-    if (block) {
-        if (eventType != 0x10) {
-            GetNiAllocatorHeap().Deallocate(block, false);
-        } else {
-            GetNiAllocatorHeap().Deallocate(block, true);
-        }
-    }
-}
-}   // namespace f4m_141b40da0
-
 // @f4 0x141b40e90
 // NiStandardAllocator::Initialize   nistandardallocator.cpp:330
 namespace f4m_141b40ea0 {

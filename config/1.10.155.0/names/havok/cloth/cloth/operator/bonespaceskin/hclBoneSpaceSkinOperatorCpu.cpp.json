@@ -3,9 +3,6 @@
 "??0hclBoneSpaceSkinOperator@f4m_141f80260@@QEAA@H@Z": "??0hclBoneSpaceSkinOperator@@QEAA@W4hclOperatorType@@@Z",
 "??_7hclBoneSpaceSkinOperator@f4m_141f80260@@6B@": "??_7hclBoneSpaceSkinOperator@@6B@",
 "??_7hclOperator@f4m_141f80260@@6B@": "??_7hclOperator@@6B@",
-"?UpdateTransformUsage@hclBoneSpaceSkinOperator@f4m_141f803c0@@UEAAXPEAUhclTransformSetUsage141f803c0@2@@Z": "?getTransformSetUsage@hclBoneSpaceSkinOperator@@UEBAXAEAVhclTransformSetUsageTracker@@@Z",
-"?hclBoneSpaceDeformer_flagTransformsRead@Skinning141f803c0@f4m_141f803c0@@QEAAXPEAUhclTransformSetUsage141f803c0@2@I@Z": "?flagTransformsRead@hclBoneSpaceDeformer@@QEBAXAEAVhclTransformSetUsageTracker@@I@Z",
-"?hclTransformSetUsageTracker_flagTransformRead@f4m_141f803c0@@YAXPEAUhclTransformSetUsage141f803c0@1@III@Z": "?flagTransformRead@hclTransformSetUsageTracker@@QEAAXIIW4Component@hclTransformSetUsage@@@Z",
 "DAT_142e858f8": "??_7hclOperator@@6B@",
 "hkStringPtr_ctor": "??0hkStringPtr@@QEAA@PEBD@Z",
 "hkStringPtr_op_assign": "??4hkStringPtr@@QEAAAEAV0@PEBD@Z"

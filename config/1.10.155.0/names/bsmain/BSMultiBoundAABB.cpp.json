@@ -5,7 +5,6 @@
 "?BSMultiBoundAABB_IntersectPlane@f4m_141cac550@@YA_NPEBUAABBShape@1@AEBUNiPlane@1@@Z": "?IntersectPlane@BSMultiBoundAABB@@UEBA_NAEBVNiPlane@@@Z",
 "?BSMultiBoundOBB_GetVertices@BSMultiBoundShape@f4m_141cabe70@@QEBAXPEAUPoint3@2@@Z": "?GetVertices@BSMultiBoundOBB@@QEBAXPEAVNiPoint3@@@Z",
 "?BSMultiBoundShape_IsEqual@f4m_141cabb20@@YA_NPEAVBSMultiBoundAABB@1@0@Z": "?IsEqual@BSMultiBoundShape@@UEAA_NPEAVNiObject@@@Z",
-"?CompletelyWithinFrustum@BSMultiBoundAABB@f4m_141cac420@@UEBA_NAEBVNiFrustumPlanes@2@@Z": "?CompletelyWithinFrustum@BSMultiBoundAABB@@UEBA_NAEBVNiFrustumPlanes@@@Z",
 "?DAT_142c48d60@f4m_141cac760@@3MB": "__real@3f800000",
 "?DAT_142c4b1f0@f4m_141cac760@@3MB": "__real@bf800000",
 "?IsEqual@f4m_141cabb20@@YA_NPEAVBSMultiBoundAABB@1@0@Z": "?IsEqual@BSMultiBoundAABB@@UEAA_NPEAVNiObject@@@Z",

@@ -3,58 +3,6 @@
 #include <new>
 #include <string.h>
 
-// @f4 0x141c4eb50
-// NiLinFloatKey::CreateFromStream   nilinfloatkey.cpp:128
-namespace f4m_141c4eb60 {
-extern "C" {
-    extern char DAT_1438cc980[];
-    extern unsigned int DAT_1438cce00;
-    void MemoryManager_UpdateInitState(char*, unsigned int*);
-}
-
-class NiStream {};
-
-class NiAnimationKey
-{
-public:
-    float m_fTime;
-    NiAnimationKey() : m_fTime(-1.0f) {}
-    ~NiAnimationKey() throw() {}
-};
-
-class NiFloatKey : public NiAnimationKey
-{
-public:
-    float m_fValue;
-    NiFloatKey() : NiAnimationKey() {}
-protected:
-    void LoadBinary(NiStream& stream);
-};
-
-class NiLinFloatKey : public NiFloatKey
-{
-public:
-    static void* operator new[](size_t uiSize)
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        return ((MemoryManager*)DAT_1438cc980)->Allocate(uiSize, 0, false);
-    }
-
-protected:
-    // src: PC_PDB_2019 0x141c4eb60
-    static NiAnimationKey* CreateFromStream(NiStream& stream, unsigned int uiNumKeys);
-};
-
-NiAnimationKey* NiLinFloatKey::CreateFromStream(NiStream& stream, unsigned int uiNumKeys)
-{
-    NiLinFloatKey* keys = new NiLinFloatKey[uiNumKeys];
-    for (unsigned int i = 0; i < uiNumKeys; ++i)
-        keys[i].LoadBinary(stream);
-    return keys;
-}
-}   // namespace f4m_141c4eb60
-
 // @f4 0x141c4ecd0
 // NiLinFloatKey::CreateArray   nilinfloatkey.cpp:72
 namespace f4m_141c4ece0 {

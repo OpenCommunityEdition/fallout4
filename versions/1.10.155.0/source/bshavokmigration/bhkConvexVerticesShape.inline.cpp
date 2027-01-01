@@ -1,6 +1,8 @@
 // The inline functions and templates of headers that the original's compiler wrote out for bhkConvexVerticesShape.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 #ifdef BETAVERSION
+class __declspec(dllexport) bhkConvexVerticesShape;
+class __declspec(dllexport) hkConvexVerticesShapeCinfo;
 class __declspec(dllexport) hkpConvexVerticesShape;
 #endif
 
@@ -14,7 +16,6 @@ class __declspec(dllexport) hkpConvexVerticesShape;
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/base/types/hktrait.h"
 #include "havok/source/common/base/container/array/hkarray.h"
-#include "havok/source/common/base/math/vector/hkfourtransposedpointsf.h"
 #endif
 
 #ifdef BETAVERSION

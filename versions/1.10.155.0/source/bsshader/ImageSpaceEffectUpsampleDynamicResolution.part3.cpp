@@ -61,21 +61,3 @@ void DestroyImageSpaceEffectUpsampleDynamicResolution(ImageSpaceEffectUpsampleDy
     ImageSpaceEffect_dtor(effect);
 }
 }   // namespace f4m_1428d8de0
-
-// @f4 0x1428d8f90
-// ImageSpaceEffectUpsampleDynamicResolution::UpdateParams   imagespaceeffectupsampledynamicresolution.cpp:48
-namespace f4m_1428d8fa0 {
-// src: PC_PDB_2019 0x1428d8fa0 (declaration types; members are read and written at byte offsets)
-
-extern float DAT_143850cb8;
-extern float DAT_143850cbc;
-extern uint32_t DAT_14384fd50;
-extern uint32_t DAT_14384fd54;
-void ImageSpaceShaderParam_SetPixelConstant(uint8_t*, int32_t, float, float, float, float);
-
-bool ImageSpaceEffectUpsampleDynamicResolution_UpdateParams(uint8_t* self, uint8_t* a1)
-{
-    ImageSpaceShaderParam_SetPixelConstant((uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(self + 0x30)), 0, DAT_143850cb8, DAT_143850cbc, ((float)(int64_t)((uint32_t)(int64_t)((float)(int64_t)DAT_14384fd50 * DAT_143850cb8) - 1) / (float)(int64_t)DAT_14384fd50), ((float)(int64_t)((uint32_t)(int64_t)((float)(int64_t)DAT_14384fd54 * DAT_143850cbc) - 1) / (float)(int64_t)DAT_14384fd54));
-    return true;
-}
-}   // namespace f4m_1428d8fa0

@@ -1,15 +1,9 @@
 {
 "2": {
-"??_R0?AVEnchantmentItem@f4m_140150480@@@8": "??_R0?AVEnchantmentItem@@@8",
 "?DAT_1436cb140@f4m_140150610@@3PAEA": "??_R0?AVTESForm@@@8",
 "?DAT_1436d61f8@f4m_140150610@@3PAEA": "??_R0?AVTESEnchantableForm@@@8",
-"?EnchantmentItem_IsValidEnchantForObject@f4m_140150480@@YA_NPEAVEnchantmentItem@1@PEAVTESForm@@@Z": "?IsValidEnchantForObject@EnchantmentItem@@QEAA_NPEAVTESForm@@@Z",
 "?ExtraDataList_GetBaseCharge@f4m_140150610@@YAGPEAX@Z": "?GetBaseCharge@ExtraDataList@@QEBAGXZ",
 "?TESEnchantableForm_GetFormBaseCharge@f4m_140150610@@YAGPEAX0@Z": "?GetFormBaseCharge@TESEnchantableForm@@SAGPEAVTESForm@@PEBVExtraDataList@@@Z",
-"?TESEnchantableForm_InitComponent@f4m_140150480@@YAXPEAUEnchantmentSlot@1@PEAVTESForm@@@Z": "?InitComponent@TESEnchantableForm@@UEAAXPEAVTESForm@@@Z",
-"?TESForm_AddCompileIndex@f4m_140150480@@YAXPEAIPEAUPluginFile@1@@Z": "?AddCompileIndex@TESForm@@SAXAEAIPEAVTESFile@@@Z",
-"?TESForm_GetFile@f4m_140150480@@YAPEAUPluginFile@1@PEAVTESForm@@H@Z": "?GetFile@TESForm@@QEBAPEAVTESFile@@H@Z",
-"?TESForm_GetFormByNumericID@f4m_140150480@@YAPEAVTESForm@@I@Z": "?GetFormByNumericID@TESForm@@SAPEAV1@I@Z",
 "DAT_1436cb140": "??_R0?AVTESForm@@@8",
 "DAT_1436d61f8": "??_R0?AVTESEnchantableForm@@@8",
 "ExtraDataList_GetEnchantment": "?GetEnchantment@ExtraDataList@@QEBAPEAVEnchantmentItem@@XZ",

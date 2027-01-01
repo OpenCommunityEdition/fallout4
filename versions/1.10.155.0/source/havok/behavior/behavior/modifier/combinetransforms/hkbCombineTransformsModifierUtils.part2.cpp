@@ -103,26 +103,3 @@ void hkbCombineTransformsModifierUtils::modifyInternal(hkbCombineTransformsModif
         multiply(leftTranslation, leftRotation, rightTranslation, rightRotation, mod.m_translationOut, mod.m_rotationOut);
 }
 }   // namespace f4m_141fca1a0
-
-// @f4 0x141fca2a0
-// hkbCombineTransformsModifierUtils::multiply   hkbcombinetransformsmodifierutils.cpp:65
-namespace f4m_141fca2b0 {
-// stand-in: hkbCombineTransformsModifierUtils
-class hkbCombineTransformsModifierUtils {
-public:
-  static void multiply(const hkVector4f &ta, const hkQuaternionf &qa,
-                       const hkVector4f &tb, const hkQuaternionf &qb,
-                       hkVector4f &tOut, hkQuaternionf &qOut);
-};
-
-// src: PC_PDB_2019 0x141fca2b0
-void hkbCombineTransformsModifierUtils::multiply(const hkVector4f &ta, const hkQuaternionf &qa,
-                       const hkVector4f &tb, const hkQuaternionf &qb,
-                       hkVector4f &tOut, hkQuaternionf &qOut)
-{
-  hkVector4f rotated;
-  rotated.setRotatedDir(qa, tb);
-  tOut.setAdd(ta, rotated);
-  qOut.setMul(qa, qb);
-}
-}   // namespace f4m_141fca2b0

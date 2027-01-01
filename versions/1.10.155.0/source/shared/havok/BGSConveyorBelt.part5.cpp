@@ -1785,40 +1785,6 @@ void ConveyorBelt_140059620::BGSConveyorBelt_ConveyorBelt_SetSurfaceVelocity(hkn
 }
 }   // namespace f4m_140059620
 
-// @f4 0x1429a2a80
-// BGSConveyorBelt::`dynamic initializer for 'ConveyorBeltVelocityNodeNameSC''   bgsconveyorbelt.cpp:419
-namespace f4m_1429a2a90 {
-struct BSFixedString;
-extern BSFixedString ConveyorBeltVelocityNodeNameSC_f;
-void BSFixedString_ctor_2(BSFixedString* string, const char* text);
-void BGSConveyorBelt_destroy_ConveyorBeltVelocityNodeNameSC();
-int atexit_f(void (*function)());
-
-// Builds the global "ConveyorBeltVelocityNode" string and schedules its release.  src: STRING "ConveyorBeltVelocityNode"
-int BGSConveyorBelt_init_ConveyorBeltVelocityNodeNameSC()
-{
-    BSFixedString_ctor_2(&ConveyorBeltVelocityNodeNameSC_f, "ConveyorBeltVelocityNode");
-    return atexit_f(BGSConveyorBelt_destroy_ConveyorBeltVelocityNodeNameSC);
-}
-}   // namespace f4m_1429a2a90
-
-// @f4 0x1429a2ab0
-// BGSConveyorBelt::`dynamic initializer for 'ConveyorBeltsNodeNameSC''   bgsconveyorbelt.cpp:418
-namespace f4m_1429a2ac0 {
-struct BSFixedString;
-extern BSFixedString ConveyorBeltsNodeNameSC_f;
-void BSFixedString_ctor_2(BSFixedString* string, const char* text);
-void BGSConveyorBelt_destroy_ConveyorBeltsNodeNameSC();
-int atexit_f(void (*function)());
-
-// Builds the global "ConveyorBeltsNode" string and schedules its release.  src: STRING "ConveyorBeltsNode"
-int BGSConveyorBelt_init_ConveyorBeltsNodeNameSC()
-{
-    BSFixedString_ctor_2(&ConveyorBeltsNodeNameSC_f, "ConveyorBeltsNode");
-    return atexit_f(BGSConveyorBelt_destroy_ConveyorBeltsNodeNameSC);
-}
-}   // namespace f4m_1429a2ac0
-
 // @f4 0x1429a2b10
 // BGSConveyorBelt::`dynamic initializer for 'registerConveyorBelt''   bgsconveyorbelt.cpp:416
 namespace f4m_1429a2b20 {
@@ -1870,17 +1836,6 @@ int InitCreator_1429a2b20() {
     return atexit(BGSConveyorBelt_destroy_registerConveyorBelt);
 }
 }   // namespace f4m_1429a2b20
-
-// @f4 0x142b529a0
-// BGSConveyorBelt::`dynamic atexit destructor for 'ConveyorBeltVelocityNodeNameSC''
-namespace f4m_142b529b0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char ConveyorBeltVelocityNodeNameSC_f;
-void BSFixedString_dtor(void *object);
-
-void BGSConveyorBelt_destroy_ConveyorBeltVelocityNodeNameSC() { BSFixedString_dtor(&ConveyorBeltVelocityNodeNameSC_f); }
-}   // namespace f4m_142b529b0
 
 // @f4 0x142b529c0
 // BGSConveyorBelt::`dynamic atexit destructor for 'registerConveyorBelt''

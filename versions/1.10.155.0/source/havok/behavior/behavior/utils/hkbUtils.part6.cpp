@@ -227,28 +227,6 @@ void hkbUtils::applyIdMap(const hkbSymbolIdMap* idMap, const hkPointerMap<int, b
 }
 }   // namespace f4m_141882fb0
 
-// @f4 0x1418830a0
-// hkbUtils::copyMapToArray   hkbutils.cpp:813
-namespace f4m_1418830b0 {
-class hkbUtils
-{
-public:
-    static void copyMapToArray(const hkPointerMap<int, bool>& symbolsIn, hkArray<hkInt16>& symbolsOut);
-};
-
-// src: PC_PDB_2019 0x1418830b0
-void hkbUtils::copyMapToArray(const hkPointerMap<int, bool>& symbolsIn, hkArray<hkInt16>& symbolsOut)
-{
-    symbolsOut.reserveExactly(symbolsIn.getSize());
-    hkPointerMap<int, bool>::Iterator it = symbolsIn.getIterator();
-    while (symbolsIn.isValid(it))
-    {
-        symbolsOut.pushBack((hkInt16)symbolsIn.getKey(it));
-        it = symbolsIn.getNext(it);
-    }
-}
-}   // namespace f4m_1418830b0
-
 // @f4 0x141883460
 // hkbUtils::collectActiveNodesInternal   hkbutils.cpp:332
 namespace f4m_141883470 {

@@ -100,28 +100,6 @@ hclBoneSpaceMeshMeshDeformPNOperator::hclBoneSpaceMeshMeshDeformPNOperator()
 }
 }   // namespace f4m_141df6040
 
-// @f4 0x142b0b3d0
-// `dynamic initializer for 'hclBoneSpaceMeshMeshDeformPNOperatorClass''   hclbonespacemeshmeshdeformpnoperatorreflection.cpp:62
-namespace f4m_142b0b3e0 {
-// The dynamic initializer of a static object, written out as the function the compiler generates, because the
-// checker binds only placeholders.
-
-extern unsigned char hclBoneSpaceMeshMeshDeformPNOperatorClass_Members[];
-extern unsigned char hclBoneSpaceMeshMeshDeformOperatorClass[];
-extern unsigned char hclBoneSpaceMeshMeshDeformPNOperatorClass_f[];
-
-void hkClass_ctor(void* registry, const char* name, void* typeInfo, int typeSize,
-                   void* primary, int primaryFlags, void* secondary, int secondaryFlags,
-                   void* tertiary, int tertiaryFlags, void* auxiliary, void* context,
-                   int auxiliaryFlags, int contextFlags);
-
-void init_hclBoneSpaceMeshMeshDeformPNOperatorClass()
-{
-    hkClass_ctor(hclBoneSpaceMeshMeshDeformPNOperatorClass_f, "hclBoneSpaceMeshMeshDeformPNOperator", hclBoneSpaceMeshMeshDeformOperatorClass, 0xb8,
-                  0, 0, 0, 0, hclBoneSpaceMeshMeshDeformPNOperatorClass_Members, 2, 0, 0, 0, 1);
-}
-}   // namespace f4m_142b0b3e0
-
 // @f4 0x142b0b440
 // `dynamic initializer for 'hclBoneSpaceMeshMeshDeformPNOperatorTypeInfo''   hclbonespacemeshmeshdeformpnoperatorreflection.cpp:104
 namespace f4m_142b0b450 {

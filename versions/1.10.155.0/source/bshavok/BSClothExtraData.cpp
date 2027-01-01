@@ -4,6 +4,7 @@
 #include "bscore/memorymanager.h"
 #include "bshavok/bsclothextradata.h"
 #include "bshavok/bsclothutils.h"
+#include "bssystem/bsfixedstring.h"
 #include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/niextradata.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
@@ -16,6 +17,8 @@
 #undef BS_FILE
 #define BS_FILE "BSClothExtraData.cpp"
 extern __declspec(thread) MEM_CONTEXT etMemContextS;
+
+const BSFixedString BSClothExtraData::ExtraDataStr("CED");
 
 NiObject *BSClothExtraData::CreateObject() {
     AutoMemContext memContext(MC_HAVOK_SYSTEM, true, BS_FILE, 102);

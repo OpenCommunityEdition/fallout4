@@ -1,6 +1,5 @@
 {
 "2": {
-"??_7hkBaseObject@f4m_14063b690@@6B@": "??_7hkBaseObject@@6B@",
 "?BSPointerHandleManager_HandleManagerLock@f4m_1429d9a70@@3EA": "?HandleManagerLock@?$BSPointerHandleManager@V?$BSUntypedPointerHandle@$0BF@$04@@@@1VBSReadWriteLock@@A",
 "?BSReadWriteLock_ctor@f4m_1429d9a70@@YAPEAXPEAX@Z": "??0BSReadWriteLock@@QEAA@XZ",
 "?DAT_142c4a7d8@f4m_14063b2c0@@3PAEA": "??_7hknpCollisionQueryCollector@@6B@",
@@ -10,12 +9,10 @@
 "?DAT_1438cd038@f4m_1429d9a40@@3PAEA": "?HandleEntries@?$BSPointerHandleManager@V?$BSUntypedPointerHandle@$0BF@$04@@@@1PAVEntry@1@A+0x8",
 "?DestroyNiPtrArray_142b70570@f4m_142b70570@@YAXXZ": "`dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''",
 "?SpecificItemCollector_ctor@f4m_14063b2c0@@YAPEAXPEAUSpecificItemCollector@1@PEAUActor@1@@Z": "??0SpecificItemCollector@@QEAA@PEAVActor@@@Z",
-"?SpecificItemCollector_scalar_deleting_destructor@f4m_14063b690@@YAPEAXPEAVhkBaseObject@1@I@Z": "??_ESpecificItemCollector@@UEAAPEAXI@Z",
 "?addHit@SpecificItemCollector@f4m_14063b3e0@@UEAAXAEBUhknpCollisionResult@2@@Z": "?addHit@SpecificItemCollector@@UEAAXAEBUhknpCollisionResult@@@Z",
 "?addHit@hknpClosestHitCollector@f4m_14063b3e0@@UEAAXAEBUhknpCollisionResult@2@@Z": "?addHit@hknpClosestHitCollector@@UEAAXAEBUhknpCollisionResult@@@Z",
 "?atexit_f@f4m_1429d9a40@@YAHP6AXXZ@Z": "atexit",
 "?destroy_HandleEntries@f4m_1429d9a40@@YAXXZ": "`dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''",
-"?hkMemoryRouter_s_memoryRouter@f4m_14063b690@@3V?$hkThreadLocalData@PEAVhkMemoryRouter@f4m_14063b690@@@1@A": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "?init_HandleEntries@f4m_1429d9a40@@YAHXZ": "`dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''",
 "?init_HandleManagerLock@f4m_1429d9a70@@YAPEAXXZ": "`dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleManagerLock''",
 "Actor_GetCollisionFilter": "?GetCollisionFilter@Actor@@QEBA?AVCFilter@@XZ",

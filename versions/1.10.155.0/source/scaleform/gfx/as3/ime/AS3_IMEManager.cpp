@@ -1,5 +1,17 @@
 #include "scaleform/gfx/as3/ime/as3_imemanager.h"
 #include "scaleform/gfx/as3/ime/as3_imemanager.local.h"
+#include "scaleform/gfx/gfx_asimemanager.h"
+#include "scaleform/gfx/gfx_interactiveobject.h"
+#include "scaleform/gfx/gfx_playerimpl.h"
+#include "scaleform/kernel/sf_refcount.h"
+
+bool Scaleform::GFx::AS3::IMEManager::IsTextFieldFocused() const {
+    if (pMovie) {
+        Scaleform::Ptr<InteractiveObject> pfocusedCh = static_cast<MovieImpl *>(pMovie)->GetFocusedCharacter(0);
+        return IsTextFieldFocused(pfocusedCh);
+    }
+    return false;
+}
 
 namespace Scaleform { namespace GFx { namespace AS3 {
 

@@ -36,7 +36,6 @@
 "?NiEulerRotKeyautoloaderresult@f4m_142af2040@@3IA": "?NiEulerRotKeyautoloaderresult@@3HA",
 "?NiQuaternion_ctor@f4m_141c4dc80@@YAXPEAUNiQuaternion@1@MMMM@Z": "??0NiQuaternion@@QEAA@MMMM@Z",
 "?SaveBinary@NiEulerRotKey@f4m_141c4d950@@SAXAEAVNiStream@2@PEAVNiAnimationKey@2@@Z": "?SaveBinary@NiEulerRotKey@@KAXAEAVNiStream@@PEAVNiAnimationKey@@@Z",
-"?SaveToStream@NiEulerRotKey@f4m_141c4d840@@KAXAEAVNiStream@2@PEAVNiAnimationKey@2@I@Z": "?SaveToStream@NiEulerRotKey@@KAXAEAVNiStream@@PEAVNiAnimationKey@@I@Z",
 "?init_theNiEulerRotKeyautoloader@f4m_142af2040@@YAXXZ": "`dynamic initializer for 'theNiEulerRotKeyautoloader''",
 "DAT_1438cc980": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
 "DAT_1438cce00": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",

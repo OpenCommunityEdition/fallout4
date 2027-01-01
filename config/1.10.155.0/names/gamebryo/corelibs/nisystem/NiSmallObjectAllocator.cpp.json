@@ -9,7 +9,6 @@
 "?NiFixedAllocator_Allocate@f4m_141b41980@@YAX_K0@Z": "?Allocate@NiFixedAllocator@@QEAAPEAXXZ",
 "?NiFixedAllocator_DoDeallocate@Pool_141b41430@f4m_141b41430@@QEAAXPEAD@Z": "?DoDeallocate@NiFixedAllocator@@AEAAXPEAX@Z",
 "?NiSmallObjectAllocator_Allocate@f4m_141b41980@@YAX_K0@Z": "?Allocate@NiSmallObjectAllocator@@QEAAPEAX_K@Z",
-"?VicinityFind@NiFixedAllocator@f4m_141b414e0@@QEAAPEAUChunk@12@PEAX@Z": "?VicinityFind@NiFixedAllocator@@AEAAPEAUChunk@1@PEAX@Z",
 "?VicinityFind@NiFixedAllocator@f4m_141b419a0@@AEAAPEAUChunk@12@PEAX@Z": "?VicinityFind@NiFixedAllocator@@AEAAPEAUChunk@1@PEAX@Z",
 "NiExternalRealloc": "?_NiExternalRealloc@@YAPEAXPEAX_K@Z",
 "NiFixedAllocator_Deallocate": "?Deallocate@NiFixedAllocator@@QEAAXPEAX@Z",

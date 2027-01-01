@@ -13,48 +13,6 @@
 #include <new>
 #include <windows.h>
 
-// @f4 0x14285fa40
-// BSMaterialManager::BSMaterialManager   bsmaterialmanager.cpp:88
-namespace f4m_14285fa50 {
-class BSMaterialManager;
-extern BSMaterialManager* DAT_1459d96a0;
-extern bool DAT_146723a18;
-template<class T> class BSTSingletonSDMOpStaticBuffer {};
-template<class T,class Op> struct BSTSDMTraits {typedef T Singleton;typedef Op Operations;static void Register(T* value){DAT_1459d96a0=value;}};
-template<class Traits> struct BSTSingletonSDMBase:public Traits,public Traits::Operations {BSTSingletonSDMBase(){Traits::Register(static_cast<typename Traits::Singleton*>(this));}};
-template<class T,template<class>class Op> class BSTSingletonSDM:public BSTSingletonSDMBase<BSTSDMTraits<T,Op<T> > > {};
-class MemoryManager;
-extern MemoryManager DAT_1438cc980;
-extern unsigned int DAT_1438cce00;
-class MemoryManager {
-public:
-    void* Allocate(size_t,unsigned int,bool);
-    static MemoryManager& GetInstance(){if(DAT_1438cce00!=2)UpdateInitState(reinterpret_cast<char*>(&DAT_1438cc980),&DAT_1438cce00);return DAT_1438cc980;}
-protected:static void UpdateInitState(char*,unsigned int*);
-};
-template<class T> class BSTAtomicValue {
-public:
-    T Value;
-    BSTAtomicValue(T value){SetValue(value);}
-    typename std::remove_volatile<T>::type SetValue(const T& value){return Value=value;}
-};
-class BSShaderMaterial;
-class BSMaterialManager:public BSTSingletonSDM<BSMaterialManager,BSTSingletonSDMOpStaticBuffer> {
-public:
-    BSShaderMaterial** ppTable;
-    unsigned int TableSize,Active,MaxActive;
-    BSTAtomicValue<unsigned int> UniqueCounter;
-    BSTAtomicValue<volatile unsigned int> Ctrl;
-    BSMaterialManager();
-};
-// src: PC_PDB_2019 0x14285fa50
-BSMaterialManager::BSMaterialManager()
-    :ppTable(static_cast<BSShaderMaterial**>(MemoryManager::GetInstance().Allocate(8192*sizeof(BSShaderMaterial*),0,false))),TableSize(8192),Active(0),MaxActive(5461),UniqueCounter(0),Ctrl(0) {
-    memset(ppTable,0,TableSize*sizeof(*ppTable));
-    DAT_146723a18=true;
-}
-}   // namespace f4m_14285fa50
-
 // @f4 0x14285fad0
 // BSMaterialManager::~BSMaterialManager   bsmaterialmanager.cpp:97
 namespace f4m_14285fae0 {

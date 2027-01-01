@@ -40,6 +40,8 @@ template BSTScatterTableEntry<BSFixedString, unsigned int, ::BSTScatterTableDefa
 template BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage>>::BSTScatterTableHeapAllocator();
 template BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::BSTScatterTableKernel();
 template BSTSingletonImplicit<BSSystemFileStreamer::Streamer>::BSTSingletonImplicit();
+template BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<BSSystemFileStreamer::ControlRequest, 16384, 0>, BSSystemFileStreamer::ControlRequest, 8192, 0>::ObjQueueBase();
+template BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrSingleProdCons<BSSystemFileStreamer::PhysicalRequest, 8>, BSSystemFileStreamer::PhysicalRequest, 4, 0>::ObjQueueBase();
 template BSTLocklessQueue::PtrMultiProdCons<BSSystemFileStreamer::ControlRequest, 16384, 0>::PtrMultiProdCons();
 template BSTLocklessQueue::PtrSingleProdCons<BSSystemFileStreamer::Entry, 8192>::PtrSingleProdCons();
 template BSTLocklessQueue::PtrSingleProdCons<BSSystemFileStreamer::PhysicalRequest, 8>::PtrSingleProdCons();

@@ -6,65 +6,6 @@
 #include <emmintrin.h>
 #include "hknpSolverInfo.h"
 
-// @f4 0x141f95b60
-// hknpVehicleDefaultAnalogDriverInput::calcDriverInput   hknpvehicledefaultanalogdriverinput.cpp:177
-namespace f4m_141f95b70 {
-class hkBool
-{
-public:
-    hkBool() {}
-    hkBool(bool b) : m_bool(b ? 1 : 0) {}
-    char m_bool;
-};
-
-class hknpVehicleInstance;
-class hknpVehicleDriverInputStatus
-{
-public:
-    char pad[0x18];
-    hkBool m_handbrake;     // 0x18
-};
-
-class hknpVehicleDriverInput
-{
-public:
-    struct FilteredDriverInputOutput
-    {
-        float m_acceleratorPedalInput;  // 0x00
-        float m_brakePedalInput;        // 0x04
-        float m_steeringWheelInput;     // 0x08
-        hkBool m_handbrakeOn;           // 0x0c
-        hkBool m_tryingToReverse;       // 0x0d
-    };
-
-    virtual ~hknpVehicleDriverInput();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void calcDriverInput(float deltaTime, const hknpVehicleInstance* vehicle, const hknpVehicleDriverInputStatus* deviceStatus, FilteredDriverInputOutput& filteredInputOut) = 0;
-};
-
-class hknpVehicleDefaultAnalogDriverInput : public hknpVehicleDriverInput
-{
-public:
-    virtual void calcDriverInput(float deltaTime, const hknpVehicleInstance* vehicle, const hknpVehicleDriverInputStatus* deviceStatus, FilteredDriverInputOutput& filteredInputOut);
-    virtual float calcAccelerator(float deltaTime, const hknpVehicleInstance* vehicle, const hknpVehicleDriverInputStatus* deviceStatus, FilteredDriverInputOutput& filteredInputOut);   // 5
-    virtual float calcBrake(float deltaTime, const hknpVehicleInstance* vehicle, const hknpVehicleDriverInputStatus* deviceStatus, FilteredDriverInputOutput& filteredInputOut);   // 6
-    virtual hkBool calcReverse(float deltaTime, const hknpVehicleInstance* vehicle, const hknpVehicleDriverInputStatus* deviceStatus, FilteredDriverInputOutput& filteredInputOut);   // 7
-    virtual float calcSteering(float deltaTime, const hknpVehicleInstance* vehicle, const hknpVehicleDriverInputStatus* deviceStatus, FilteredDriverInputOutput& filteredInputOut);   // 8
-};
-
-// src: PC_PDB_2019 0x141f95b70
-void hknpVehicleDefaultAnalogDriverInput::calcDriverInput(float deltaTime, const hknpVehicleInstance* vehicle, const hknpVehicleDriverInputStatus* deviceStatus, FilteredDriverInputOutput& filteredInputOut)
-{
-    filteredInputOut.m_acceleratorPedalInput = calcAccelerator(deltaTime, vehicle, deviceStatus, filteredInputOut);
-    filteredInputOut.m_brakePedalInput = calcBrake(deltaTime, vehicle, deviceStatus, filteredInputOut);
-    filteredInputOut.m_steeringWheelInput = calcSteering(deltaTime, vehicle, deviceStatus, filteredInputOut);
-    filteredInputOut.m_handbrakeOn = deviceStatus->m_handbrake;
-    filteredInputOut.m_tryingToReverse = calcReverse(deltaTime, vehicle, deviceStatus, filteredInputOut);
-}
-}   // namespace f4m_141f95b70
-
 // @f4 0x141f95cc0
 // hknpVehicleDefaultAnalogDriverInput::calcTryingToReverse   hknpvehicledefaultanalogdriverinput.cpp:117
 #pragma push_macro("g_vectorfConstants")

@@ -1,6 +1,8 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hkpPhantom.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) hkpPhantom;
+class __declspec(dllexport) hkpWorld;
+class __declspec(dllexport) hkpBroadPhase;
 
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
@@ -9,7 +11,6 @@ class __declspec(dllexport) hkpPhantom;
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/types/hktrait.h"
 #include "havok/source/common/base/container/array/hkarray.h"
-#include "havok/source/common/base/types/properties/hksimpleproperty.h"
 
 int (*phkMath_countBitsSet)(unsigned int) = &hkMath::countBitsSet;
 

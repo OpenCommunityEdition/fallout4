@@ -81,38 +81,6 @@ void hknpVehicleDefaultTransmission::calcTransmission(float deltaTime, const hkn
 }
 }   // namespace f4m_141f96aa0
 
-// @f4 0x141f96bc0
-// hknpVehicleDefaultTransmission::calcMainTransmittedTorque   hknpvehicledefaulttransmission.cpp:75
-namespace f4m_141f96bd0 {
-struct FlagHolder_141f96bd0
-{
-    uint8_t unk00[0x13];     
-    uint8_t flag;            
-};
-
-struct ScaleSource_141f96bd0
-{
-    uint8_t unk00[0xf8];     
-    float scale;             
-};
-
-struct ScaledObject_141f96bd0
-{
-    void** vtable;           
-};
-
-float hknpVehicleDefaultTransmission_calcMainTransmittedTorque(ScaledObject_141f96bd0* object, ScaleSource_141f96bd0* source, FlagHolder_141f96bd0* holder)
-{
-    if (holder->flag)
-        return 0.0f;
-
-    float scale = source->scale;
-    typedef float (*GetBaseScaleFn_141f96bd0)(ScaledObject_141f96bd0*);
-    float baseScale = ((GetBaseScaleFn_141f96bd0)object->vtable[0x48 / sizeof(void*)])(object);
-    return baseScale * scale;
-}
-}   // namespace f4m_141f96bd0
-
 // @f4 0x141f96e10
 // hknpVehicleDefaultTransmission::calcIsReversing   hknpvehicledefaulttransmission.cpp:145
 namespace f4m_141f96e20 {

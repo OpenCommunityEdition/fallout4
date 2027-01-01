@@ -1,8 +1,11 @@
 // The inline functions and templates of headers that the original's compiler wrote out for bhkConvexTransformShape.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 #ifdef BETAVERSION
+class __declspec(dllexport) bhkConvexTransformShape;
 class __declspec(dllexport) hkConvexTransformShapeCinfo;
 class __declspec(dllexport) hkpConvexTransformShape;
+class __declspec(dllexport) bhkConvexShape;
+class __declspec(dllexport) bhkShape;
 #endif
 
 #ifdef BETAVERSION

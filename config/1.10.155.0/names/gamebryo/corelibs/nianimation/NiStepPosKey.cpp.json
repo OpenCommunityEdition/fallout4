@@ -2,36 +2,23 @@
 "2": {
 "?AllocFloatElemArray_141c515d0@f4m_141c515d0@@YAPEAUElem_141c515d0@1@I@Z": "?CreateArray@NiStepPosKey@@KAPEAVNiAnimationKey@@I@Z",
 "?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
-"?Allocate@MemoryManager@f4m_141c51450@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
 "?Allocate@MemoryManager@f4m_141c516d0@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
-"?CreateFromStream@NiStepPosKey@f4m_141c51450@@KAPEAVNiAnimationKey@2@AEAVNiStream@2@I@Z": "?CreateFromStream@NiStepPosKey@@KAPEAVNiAnimationKey@@AEAVNiStream@@I@Z",
 "?DAT_1438cc980@f4m_141c516d0@@3PADA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
 "?DAT_1438cce00@f4m_141c516d0@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
 "?Deallocate@MemoryManager@f4m_141c516d0@@QEAAXPEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
 "?GenInterpDefault@NiPosKey@f4m_141c516d0@@KA?AVNiPoint3@2@MPEAV12@W4KeyType@NiAnimationKey@2@IE@Z": "?GenInterpDefault@NiPosKey@@KA?AVNiPoint3@@MPEAV1@W4KeyType@NiAnimationKey@@IE@Z",
 "?Insert@NiStepPosKey@f4m_141c516d0@@KA_NMAEAPEAVNiAnimationKey@2@AEAI@Z": "?Insert@NiStepPosKey@@KA_NMAEAPEAVNiAnimationKey@@AEAI@Z",
-"?LoadBinary@NiPosKey@f4m_141c51450@@IEAAXAEAVNiStream@2@@Z": "?LoadBinary@NiPosKey@@IEAAXAEAVNiStream@@@Z",
 "?OkayToInsert@NiAnimationKey@f4m_141c516d0@@SA_NMPEBV12@IAEAIE@Z": "?OkayToInsert@NiAnimationKey@@SA_NMPEBV1@IAEAIE@Z",
-"?UpdateInitState@MemoryManager@f4m_141c51450@@KAXPEADPEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "?UpdateInitState@MemoryManager@f4m_141c516d0@@KAXPEADPEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "DAT_1438cc980": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
 "DAT_1438cce00": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
 "MemoryManager_UpdateInitState": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z"
 },
-"4": {
-"?InterpolateD1@NiStepPosKey@f4m_141c518f0@@KAXMPEBVNiAnimationKey@2@0PEAX@Z": "?InterpolateD1@NiStepPosKey@@KAXMPEBVNiAnimationKey@@0PEAX@Z"
-},
 "5": {
 "?InterpolateD2@NiStepPosKey@f4m_141c51930@@KAXMPEBVNiAnimationKey@2@0PEAX@Z": "?InterpolateD2@NiStepPosKey@@KAXMPEBVNiAnimationKey@@0PEAX@Z"
 },
 "6": {
-"?DAT_1438cc980@f4m_141c519a0@@3PAEA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@f4m_141c519a0@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?MemoryManager_Deallocate@f4m_141c519a0@@YAXPEAX0H@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
-"?MemoryManager_UpdateInitState@f4m_141c519a0@@YAXPEAX0@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?NiStepPosKey_Copy_2@f4m_141c515b0@@YAXPEAUFourU32@1@PEBU21@@Z": "?Copy@NiStepPosKey@@KAXPEAVNiAnimationKey@@PEBV2@@Z",
 "?NiStepPosKey_RegisterLoader@f4m_142af2190@@YAIXZ": "?RegisterLoader@NiStepPosKey@@SAHXZ",
-"?NiStepPosKey_vector_deleting_destructor@f4m_141c519a0@@YAPEAXPEAXE@Z": "??_ENiStepPosKey@@QEAAPEAXI@Z",
 "?NiStepPosKeyautoloaderresult@f4m_142af2190@@3IA": "?NiStepPosKeyautoloaderresult@@3HA",
 "?init_theNiStepPosKeyautoloader@f4m_142af2190@@YAXXZ": "`dynamic initializer for 'theNiStepPosKeyautoloader''",
 "NiPosKey_SaveBinary": "?SaveBinary@NiPosKey@@KAXAEAVNiStream@@PEAVNiAnimationKey@@@Z",

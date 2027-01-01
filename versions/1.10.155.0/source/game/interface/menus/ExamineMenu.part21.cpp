@@ -2295,20 +2295,6 @@ void ComponentCountVerifyFunc_Visit(RecipeComponents* recipe, void* context, Mov
 }
 }   // namespace f4m_140b31a10
 
-// @f4 0x142a837e0
-// `anonymous namespace'::`dynamic initializer for 'InputRepeatHandler''   examinemenu.cpp:358
-namespace f4m_142a837f0 {
-extern float DAT_14377d76c;
-extern char destroy_InputRepeatHandler[];
-void atexit_f(void*);
-
-void init_InputRepeatHandler()
-{
-	DAT_14377d76c = 0.016666f;
-	atexit_f(destroy_InputRepeatHandler);
-}
-}   // namespace f4m_142a837f0
-
 // @f4 0x142a83d40
 // `dynamic initializer for 'g_ExamineMenuFactory''   examinemenu.cpp:94
 namespace f4m_142a83d50 {
@@ -2328,17 +2314,3 @@ void init_g_ExamineMenuFactory()
     UI_RegisterMenu(p, "ExamineMenu", TMenuFactory_CreateMenu, 0);
 }
 }   // namespace f4m_142a83d50
-
-// @f4 0x142bcc060
-// `anonymous namespace'::`dynamic atexit destructor for 'InputRepeatHandler''
-namespace f4m_142bcc070 {
-// Same code as 0x141b0f540 (matched). Original name unknown.
-
-extern char DAT_142c5fba8;
-extern void* DAT_14377d758;
-
-void destroy_InputRepeatHandler_2()
-{
-    DAT_14377d758 = &DAT_142c5fba8;
-}
-}   // namespace f4m_142bcc070

@@ -3,6 +3,7 @@
 class __declspec(dllexport) hknpMxJacobianSorter;
 class __declspec(dllexport) hkVector4f;
 class __declspec(dllexport) hkMatrix4f;
+struct __declspec(dllexport) hknpContactJacobianCompressedUtil;
 
 #include <xmmintrin.h>
 #include "havok/common/base/container/blockstream/hkblockstream.h"
@@ -14,6 +15,7 @@ class __declspec(dllexport) hkMatrix4f;
 #include "havok/common/base/math/vector/hkhalf8util.h"
 #include "havok/common/base/math/vector/hksimdfloat32.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
+#include "havok/common/base/math/vector/hkvector4fcomparison.h"
 #include "havok/common/base/math/vector/mx/hkmxhalf8.h"
 #include "havok/common/base/math/vector/mx/hkmxhalf8f.inl"
 #include "havok/common/base/math/vector/mx/hkmxrealf.h"
@@ -25,8 +27,11 @@ class __declspec(dllexport) hkMatrix4f;
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/physics/internal/dynamics/solver/contact/mx/hknpmxcontactjacobian.h"
 #include "havok/physics/internal/dynamics/solver/contact/mx/hknpmxcontactsolver.h"
+#include "havok/physics/internal/dynamics/solver/contact/mx/hknpmxcontactsolver.inl"
+#include "havok/physics/internal/dynamics/solver/contact/mx/hknpmxcontactsolversetup.h"
 #include "havok/physics/physics/collide/narrowphase/detector/convexconvex/hknpconvexconvexcollisioncache.h"
 #include "havok/physics/physics/dynamics/solver/hknpconstraintsolver.h"
+#include "havok/physics/physics/dynamics/solver/hknpsolverstepinfo.h"
 #include "havok/physics/physics/dynamics/solver/hknpsolvervelocity.h"
 #include "havok/physics/physics/dynamics/solver/hknpsolvervelocity.inl"
 #include "havok/physics/physics/dynamics/solver/mxjacobiansorter/hknpmxjacobiansorter.h"
@@ -34,10 +39,12 @@ class __declspec(dllexport) hkMatrix4f;
 #include "havok/source/common/base/container/blockstream/hkblockstream.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/physics/internal/dynamics/solver/contact/mx/hknpmxcontactjacobian.h"
-#include "havok/source/physics/physics/collide/filter/hknpcollisionfilter.h"
+#include "havok/source/physics/internal/dynamics/solver/contact/mx/hknpmxcontactjacobian.inl"
 #include "havok/source/physics/physics/collide/narrowphase/detector/convexconvex/hknpconvexconvexcollisioncache.h"
+#include "havok/source/physics/physics/dynamics/simulation/hknpsimulationthreadcontext.h"
 #include "havok/source/physics/physics/dynamics/solver/hknpconstraintsolver.h"
 #include "havok/source/physics/physics/dynamics/solver/hknpsolvervelocity.h"
+#include "havok/source/physics/physics/dynamics/world/grid/hknpgrid.h"
 
 template <class Function, Function pFunction>
 struct Emit {
@@ -84,22 +91,27 @@ template void hkMxVectorf<1>::getVector<0>(hkVector4f &) const;
 template void hkMxVectorf<3>::getVector<0>(hkVector4f &) const;
 template hknpContactSolverTemp * hkAddByteOffset<hknpContactSolverTemp>(hknpContactSolverTemp *, __int64);
 template hkHalf * hkAddByteOffset<hkHalf>(hkHalf *, __int64);
+template void hkMxVectorf<1>::horizontalAdd<3>(hkSimdFloat32 &) const;
 template void hkMxVectorf<1>::horizontalAdd<3>(hkVector4f &) const;
 template void hkMxVectorf<4>::horizontalAdd<3>(hkVector4f &) const;
 template void hkMxVectorf<1>::horizontalAdd<4>(hkVector4f &) const;
 template void hkMxVectorf<3>::horizontalAdd<4>(hkVector4f &) const;
 template hkSimdFloat32 const hkVector4f::horizontalMax<1>() const;
+template hknpCsJacRange const * hknpConstraintSolver::iterateSolveJacobians<hknpCsContactJacRange, void (*)(hknpSimulationThreadContext const &, hknpSolverStepInfo const &, hknpSolverStep const &, hknpCsContactJacRange const *, hknpSolverVelocity *__restrict, hknpSolverVelocity *__restrict, hknpIdxRange const &, hknpIdxRange const &)>(void (*)(hknpSimulationThreadContext const &, hknpSolverStepInfo const &, hknpSolverStep const &, hknpCsContactJacRange const *, hknpSolverVelocity *__restrict, hknpSolverVelocity *__restrict, hknpIdxRange const &, hknpIdxRange const &), hknpSimulationThreadContext const &, hknpSolverStepInfo const &, hknpSolverStep const &, hknpCsJacRange const *, hknpSolverVelocity *__restrict, hknpSolverVelocity *__restrict, hknpIdxRange const &, hknpIdxRange const &);
 template void hkVector4f::load<1>(float const *);
 template struct Emit<void (*)(hkVector4f *, const hkVector4f *), &hkMxVectorf_Implementation::mulMXV_MXV_MXV<1>>;
 template void hkMxVectorf_Implementation::mulSH<2>(hkVector4f *, hkVector4f const &);
 template void hkMxVectorf_Implementation::mulSH<3>(hkVector4f *, hkVector4f const &);
 template struct Emit<void (*)(hkVector4f *, const hkSimdFloat32 *), &hkMxVectorf_Implementation::mulSHR<1>>;
+template void hknpContactJacobianCompressedUtil::pack<2>(hkVector4f const &, hkVector4f const &, hkVector4f *__restrict, int);
 template void hkMxHalf8f_Implementation::packH8H<1>(hkVector4f *, hkVector4f const *__restrict, hkVector4f const *__restrict);
 template struct Emit<void (*)(hkVector4f *, hkVector4f const *__restrict, hkVector4f const *__restrict), &hkMxHalf8f_Implementation::packH8H<0>>;
+template void hknpMxContactJacobianBase<1>::packManifoldAngular<2, 1>(int, int, hkMxVector<1> const &, hkMxVector<1> const &);
 template hknpManifoldCollisionCache * hknpGskCollisionCache::promoteTo<hknpManifoldCollisionCache>(int);
 template struct Emit<void (*)(const hkVector4f *, hkVector4f &), &hkMxVectorf_Implementation::reduceAddH<1>>;
 template struct Emit<void (*)(hkVector4f *), &hkMxHalf8f_Implementation::reducePrecisionH8H<1>>;
 template hknpMxContactJacobianBase<1> * hkBlockStream<unsigned char>::Writer::reserve<hknpMxContactJacobianBase<1>>();
+template void hkMxVectorUtil::rotateInverseDirection<3>(hkMxVectorf<4> const &, hkMxVectorf<3> const &, hkMxVectorf<3> &);
 template void hkMxHalf8<3>::scatter<16>(hkHalf *) const;
 template void hkMxHalf8<1>::scatter<32>(hkHalf *) const;
 template struct Emit<void (*)(hkVector4f *, const hkVector4f *, const hkVector4f *), &hkMxVectorf_Implementation::setAddH<1>>;
@@ -126,27 +138,41 @@ template void hkMxVectorf<3>::setVector<1>(hkVector4f const &);
 template void hkMxVectorf<3>::setVector<2>(hkVector4f const &);
 template void hkMxVectorf<1>::setVector<0>(hkVector4f const &);
 template void hkMxVectorf<3>::setVector<0>(hkVector4f const &);
+template void hknpSolverVelocity::setVelocities<hkMxVector<1>>(hkMxVector<1> const &, hkMxVector<1> const &, hknpSolverVelocity **);
+template void ExportRhs<1>::step<0>() const;
 template void hknpSolverVelocity_Implementation::GetAllAction2<hknpSolverVelocity, hkMxVector<1>>::step<0>();
 template void hknpSolverVelocity_Implementation::SetVelocitiesAction2<hknpSolverVelocity, hkMxVector<1>>::step<0>();
+template void SolverVelocityPointers<1>::step<0>();
+template void hkMxUnroller<1, 1, 1>::step<ExportRhs<1>>(ExportRhs<1> &);
+template void hkMxUnroller<0, 1, 1>::step<ExportRhs<1>>(ExportRhs<1> &);
 template void hkMxUnroller<1, 1, 1>::step<hknpSolverVelocity_Implementation::GetAllAction2<hknpSolverVelocity, hkMxVector<1>>>(hknpSolverVelocity_Implementation::GetAllAction2<hknpSolverVelocity, hkMxVector<1>> &);
 template void hkMxUnroller<0, 1, 1>::step<hknpSolverVelocity_Implementation::GetAllAction2<hknpSolverVelocity, hkMxVector<1>>>(hknpSolverVelocity_Implementation::GetAllAction2<hknpSolverVelocity, hkMxVector<1>> &);
 template void hkMxUnroller<1, 1, 1>::step<hknpSolverVelocity_Implementation::SetVelocitiesAction2<hknpSolverVelocity, hkMxVector<1>>>(hknpSolverVelocity_Implementation::SetVelocitiesAction2<hknpSolverVelocity, hkMxVector<1>> &);
 template void hkMxUnroller<0, 1, 1>::step<hknpSolverVelocity_Implementation::SetVelocitiesAction2<hknpSolverVelocity, hkMxVector<1>>>(hknpSolverVelocity_Implementation::SetVelocitiesAction2<hknpSolverVelocity, hkMxVector<1>> &);
+template void hkMxUnroller<1, 1, 1>::step<SolverVelocityPointers<1>>(SolverVelocityPointers<1> &);
+template void hkMxUnroller<0, 1, 1>::step<SolverVelocityPointers<1>>(SolverVelocityPointers<1> &);
 template void hkVector4f::store<1>(float *) const;
 template void hkVector4f::store<3>(float *) const;
+template void hkMxHalf8f_Implementation::unpackH8H<1>(hkVector4f const *, hkVector4f *__restrict, hkVector4f *__restrict);
 template struct Emit<void (*)(const hkVector4f *, hkVector4f *__restrict, hkVector4f *__restrict), &hkMxHalf8f_Implementation::unpackH8H<0>>;
 template hknpMxContactJacobianBase<1> * hkBlockStream<unsigned char>::Writer::write16<hknpMxContactJacobianBase<1>>(hknpMxContactJacobianBase<1> const *__restrict, int);
 template void hkMxVectorf<1>::zeroComponent<3>();
 template void hkMxVectorf<3>::zeroComponent<3>();
+template hknpSolverVelocity_Implementation::GetAllAction2<hknpSolverVelocity, hkMxVector<1>>::GetAllAction2(hknpSolverVelocity const **, hkMxVector<1> &, hkMxVector<1> &, hkMxVector<1> &);
 template hknpSolverVelocity_Implementation::SetVelocitiesAction2<hknpSolverVelocity, hkMxVector<1>>::SetVelocitiesAction2(hknpSolverVelocity **, hkMxVector<1> const &, hkMxVector<1> const &);
+template SolverVelocityPointers<1>::SolverVelocityPointers();
+template VelocitiesForContactPoints<1, 1>::VelocitiesForContactPoints(hknpMxContactJacobianBase<1> const *__restrict, hknpContactSolverTemp *__restrict);
+template VelocitiesForContactPoints<1, 0>::VelocitiesForContactPoints(hknpMxContactJacobianBase<1> const *__restrict, hknpContactSolverTemp *__restrict);
 template void hkMxVectorf<1>::operator=(hkMxVectorf<1> const &);
 template struct EmitConversion<hkPadSpu<hknpSolverVelocity *>, hknpSolverVelocity *>;
+template struct Emit<void (hknpMxContactSolverSetup::BuildConfig::*)(), &hknpMxContactSolverSetup::BuildConfig::_resetAvgPoint>;
 template hknpContactSolverTemp * hkBlockStream<hknpContactSolverTemp>::Modifier::access();
 template void hkMxVectorf<1>::add(hkMxVectorf<1> const &);
 template void hkMxVectorf<3>::add(hkMxVectorf<3> const &);
 template void hkMxVectorf<1>::addMul(hkMxVectorf<1> const &, hkMxVectorf<1> const &);
 template void hkMxVectorf<4>::addMul(hkMxSinglef<4> const &, hkMxSinglef<4> const &);
 template hknpContactSolverTemp * hkBlockStream<hknpContactSolverTemp>::Modifier::advanceAndAccessNext(int);
+template void hkMxVectorf_Implementation::dotH<1, 3>::apply(hkVector4f const *, hkVector4f const *, hkSimdFloat32 *);
 template struct Emit<void (*)(const hkMxVectorf<1> &, hkVector4f &), &hkMxVectorf_Implementation::hAddH<1, 3>::apply>;
 template struct Emit<void (*)(const hkMxVectorf<1> &, hkVector4f &), &hkMxVectorf_Implementation::hAddH<1, 4>::apply>;
 template void hkMxVectorf_Implementation::hAddH<3, 4>::apply(hkMxVectorf<3> const &, hkVector4f &);
@@ -162,7 +188,13 @@ template void hkMxVectorf_Implementation::setScalarBroadcastH<1, 3>::apply(hkVec
 template void hkMxVectorf_Implementation::zeroCompH<1, 3>::apply(hkVector4f *);
 template void hkMxVectorf_Implementation::zeroCompH<2, 3>::apply(hkVector4f *);
 template void hkMxVectorf_Implementation::zeroCompH<3, 3>::apply(hkVector4f *);
+template void VelocitiesForContactPoints<1, 1>::calcMax(hkVector4f const &, hkSimdFloat32 const &, hkVector4f *);
+template void VelocitiesForContactPoints<1, 0>::calcMax(hkVector4f const &, hkSimdFloat32 const &, hkVector4f *);
+template struct Emit<int (hknpMxJacobianSorter::MxJacobianElement::*)(unsigned int, hknpMxContactJacobianBase<1> **, hknpMxContactJacobianBase<1> **__restrict), &hknpMxJacobianSorter::MxJacobianElement::checkAndReserveEntry>;
+template void VelocitiesForContactPoints<1, 1>::checkOK();
+template void VelocitiesForContactPoints<1, 0>::checkOK();
 template struct Emit<void (hknpMxJacobianSorter::MxJacobianElement::*)(hknpCsContactJacWriter *), &hknpMxJacobianSorter::MxJacobianElement::flush>;
+template int hknpMxContactJacobianBase<1>::getSizeInBytes() const;
 template void hkMxVectorf<1>::moveLoad(hkVector4f const *__restrict);
 template void hkMxVectorf<3>::moveLoad(hkVector4f const *__restrict);
 template void hkMxVectorf<1>::mul(hkMxVectorf<1> const &);
@@ -183,3 +215,9 @@ template void hkMxVectorf<1>::setSub(hkMxVectorf<1> const &, hkMxSinglef<1> cons
 template void hkMxSinglef<3>::setVector(hkVector4f const &);
 template struct Emit<void (hkMxVectorf<3>::*)(hkMatrix4f &) const, &hkMxVectorf<3>::storeTransposed4>;
 template struct Emit<void (hkMxVectorf<4>::*)(hkMatrix4f &) const, &hkMxVectorf<4>::storeTransposed4>;
+template void hknpMxContactJacobianBase<1>::unpackContactPointAngular(int, hkMxVector<1> *__restrict, hkMxVector<1> *__restrict) const;
+template void hknpMxContactJacobianBase<1>::unpackManifoldAngular(int, hkMxVector<4> *__restrict, hkMxVector<4> *__restrict) const;
+template void VelocitiesForContactPoints<1, 1>::zeroIfFalse(hkVector4fComparison const &, hkSimdFloat32 &);
+template void VelocitiesForContactPoints<1, 0>::zeroIfFalse(hkVector4fComparison const &, hkSimdFloat32 &);
+template void VelocitiesForContactPoints<1, 1>::zeroSumImpulses();
+template void VelocitiesForContactPoints<1, 0>::zeroSumImpulses();

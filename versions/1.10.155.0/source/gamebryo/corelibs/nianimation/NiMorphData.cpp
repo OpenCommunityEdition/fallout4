@@ -81,3 +81,20 @@ NiObject *NiMorphData::CreateObject() {
 void NiMorphData::LinkObject(NiStream &stream) {
     NiObject::LinkObject(stream);
 }
+
+bool NiMorphData::IsEqual(NiObject *pObject) {
+    if (!NiObject::IsEqual(pObject))
+        return false;
+    if (m_uiNumTargets != static_cast<NiMorphData *>(pObject)->m_uiNumTargets
+        || m_uiNumVertsPerTarget != static_cast<NiMorphData *>(pObject)->m_uiNumVertsPerTarget
+        || m_bRelativeTargets != static_cast<NiMorphData *>(pObject)->m_bRelativeTargets)
+        return false;
+    unsigned int uiI = m_uiNumTargets;
+    unsigned int uiOtherNumTargets = static_cast<NiMorphData *>(pObject)->m_uiNumTargets;
+    unsigned int uiNumVerts = m_uiNumVertsPerTarget;
+    for (unsigned int i = 0; i < uiI; ++i) {
+        if (!(i < uiI ? &m_aMorphTargets[i] : 0)->IsEqual(i < uiOtherNumTargets ? &static_cast<NiMorphData *>(pObject)->m_aMorphTargets[i] : 0, uiNumVerts))
+            return false;
+    }
+    return true;
+}

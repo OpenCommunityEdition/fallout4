@@ -5,62 +5,6 @@
 #include <cstdint>
 #include <windows.h>
 
-// @f4 0x141eed430
-// hkbManualSelectorGenerator::getMaxNumChildren   hkbmanualselectorgenerator.cpp:177
-namespace f4m_141eed440 {
-// src: PC_PDB_2019 0x141eed440
-// hkbManualSelectorGenerator::getMaxNumChildren
-
-class hkbContainerHeapAllocator
-{
-};
-
-template <class T>
-class hkArrayBase
-{
-protected:
-    T* m_data;                  // 0x00
-    int m_size;                 // 0x08
-    int m_capacityAndFlags;     // 0x0C
-};
-
-template <class T, class A>
-class hkArray : public hkArrayBase<T>
-{
-public:
-    int getSize() const
-    {
-        return m_size;
-    }
-};
-
-class hkbGenerator
-{
-public:
-    virtual ~hkbGenerator();
-
-private:
-    unsigned char m_state[0x80];    // 0x08, the generator's own state
-};
-
-class hkbManualSelectorGenerator : public hkbGenerator
-{
-public:
-    virtual void reservedSlot();
-    virtual int getMaxNumChildren(int flags);
-
-private:
-    hkArray<hkbGenerator*, hkbContainerHeapAllocator> m_generators;    // 0x88
-};
-
-int hkbManualSelectorGenerator::getMaxNumChildren(int flags)
-{
-    if (flags & 1)
-        return 1;
-    return m_generators.getSize();
-}
-}   // namespace f4m_141eed440
-
 // @f4 0x141eed450
 // hkbManualSelectorGenerator::getChildren   hkbmanualselectorgenerator.cpp:189
 namespace f4m_141eed460 {
@@ -132,45 +76,6 @@ void hkbManualSelectorGenerator::getChildren(int flags, ChildrenInfo &childrenIn
   }
 }
 }   // namespace f4m_141eed460
-
-// @f4 0x141eed810
-// hkbManualSelectorGenerator::isValid   hkbmanualselectorgenerator.cpp:244
-namespace f4m_141eed820 {
-// src: PC_PDB_2019 0x141eed820
-class hkbCharacter;
-class hkStringPtr {
-public:
-    hkStringPtr& operator=(const char* s);
-    const char* m_stringAndFlag;
-};
-class hkbGenerator { public: virtual ~hkbGenerator(); char pad[0x80]; };
-class hkbManualSelectorGenerator : public hkbGenerator {
-public:
-    virtual bool isValid(const hkbCharacter* character, hkStringPtr& errorString) const;
-    hkbGenerator** m_generators_data;
-    int m_generators_size;
-    int m_generators_cap;
-    short m_selectedGeneratorIndex;
-};
-bool hkbManualSelectorGenerator::isValid(const hkbCharacter* character, hkStringPtr& errorString) const {
-    int n = m_generators_size;
-    if (n == 0) {
-        errorString = "You must have at least one child generator.";
-        return false;
-    }
-    for (int i = 0; i < n; ++i) {
-        if (m_generators_data[i] == 0) {
-            errorString = "At least one of the child generators is null.";
-            return false;
-        }
-    }
-    if (m_selectedGeneratorIndex < 0 || m_selectedGeneratorIndex >= n) {
-        errorString = "The selected generator is out of range.";
-        return false;
-    }
-    return true;
-}
-}   // namespace f4m_141eed820
 
 // @f4 0x141eed900
 // hkbManualSelectorGenerator::getInternalStateUser   hkbmanualselectorgenerator.cpp:279
@@ -808,39 +713,3 @@ short hkbCustomIdSelector_computeId(hkbCustomIdSelector* object, const hkbContex
     return result;
 }
 }   // namespace f4m_141eee000
-
-// @f4 0x141eee190
-// hkbManualSelectorGenerator::`scalar deleting destructor'
-namespace f4m_141eee1a0 {
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
-extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" void hkbManualSelectorGenerator_dtor(void* self);
-
-struct Allocator {
-    virtual void v0();
-    virtual void v1();
-    virtual void Free(void* p, uint32_t size);
-};
-
-struct TlsBlock {
-    uint8_t unk00[0x58];
-    Allocator* alloc58;
-};
-
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
-};
-
-hkObj* target_141eee1a0(hkObj* self, uint32_t flags) {
-    hkbManualSelectorGenerator_dtor(self);
-    if (flags & 1) {
-        uint16_t sz = self->memSizeAndFlags;
-        uint32_t allocSize = (sz == 0xffff) ? 0xd0 : sz;
-        TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, allocSize);
-    }
-    return self;
-}
-}   // namespace f4m_141eee1a0

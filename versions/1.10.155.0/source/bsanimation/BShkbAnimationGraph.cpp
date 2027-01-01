@@ -1,14 +1,21 @@
 #include <float.h>
 #include <xmmintrin.h>
+#include "bsanimation/bsanimationstream.h"
+#include "bsanimation/bsbehaviorgraphswapsingleton.h"
 #include "bsanimation/bshkbanimationgraph.h"
 #include "bsanimation/bshkbanimationgraph.local.h"
+#include "bsanimation/bshkbutils.h"
 #include "bsanimation/bshknontransformcontroller.h"
 #include "bsanimation/bsiragdolldriver.h"
 #include "bscore/bsassert.h"
+#include "bscore/bsautolock.h"
 #include "bscore/bscoremessage.h"
 #include "bscore/bscoretypes.h"
+#include "bscore/bsspinlock.h"
 #include "bscore/bstarray.h"
 #include "bscore/bsttuple.h"
+#include "bscore/memorycontexttracker.h"
+#include "bscore/memorydefs.h"
 #include "bscore/memorymanager.h"
 #include "bscore/scrapheap.h"
 #include "bshavok/bhkworld.h"
@@ -19,26 +26,38 @@
 #include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/niquaternion.h"
+#include "gamebryo/corelibs/nimain/nirefobject.h"
+#include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/container/string/hkstringbuf.h"
 #include "havok/common/base/math/quaternion/hkquaternionf.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
+#include "havok/common/base/types/hkbasetypes.h"
+#include "havok/source/animation/animation/mapper/hkaskeletonmapper.h"
+#include "havok/source/animation/animation/mapper/hkaskeletonmapperdata.h"
 #include "havok/source/animation/animation/rig/hkaskeleton.h"
+#include "havok/source/animation/animation/rig/hkaskeletonutils.h"
 #include "havok/source/behavior/behavior/behaviorgraph/hkbbehaviorgraph.h"
 #include "havok/source/behavior/behavior/character/hkbcharacter.h"
 #include "havok/source/behavior/behavior/character/hkbcharactersetup.h"
+#include "havok/source/behavior/behavior/context/hkbcontext.h"
 #include "havok/source/behavior/behavior/driver/ragdoll/hkbragdolldriver.h"
 #include "havok/source/behavior/behavior/event/hkbeventpayload.h"
 #include "havok/source/behavior/behavior/generator/hkbgenerator.h"
 #include "havok/source/behavior/behavior/generator/hkbgeneratoroutput.h"
 #include "havok/source/behavior/behavior/node/hkbnode.h"
+#include "havok/source/behavior/physicsbridge/hkbnpphysicsinterface.h"
 #include "havok/source/behavior/physicsbridge/ragdoll/hkbnpragdollinterface.h"
+#include "havok/source/behavior/utilities/physics/interface/hkbphysicsinterface.h"
 #include "havok/source/behavior/utilities/physics/interface/hkbragdollinterface.h"
+#include "havok/source/common/base/container/array/hkarray.h"
+#include "havok/source/common/base/types/hkrefptr.h"
 
+namespace BShkbUtils { bool GetRootIndex(const hkaSkeleton &arSkeleton, short &arsRootIdx); }
+#undef BS_FILE
+#define BS_FILE "BShkbAnimationGraph.cpp"
 namespace { extern SettingT<INISettingCollection> fAnimInterpNearDistS; }
 namespace { void SetNumData(hkbGeneratorOutput &, unsigned int, const hkaSkeleton &); }
 namespace BSRagdollUtils { hkbnpRagdollInterface *GetNPRagdollInterface(hkbRagdollInterface *); }
-#undef BS_FILE
-#define BS_FILE "BShkbAnimationGraph.cpp"
 namespace { bool ReplaceRagdoll(hkbCharacter &, NiAVObject &, const BSTArray<BSFlattenedBoneRef, BSTArrayHeapAllocator> &); }
 
 SettingT<INISettingCollection> bAlwaysSaveAllInfoS("bAlwaysSaveAllInfo:Animation", true);
@@ -59,6 +78,8 @@ const BSFixedString &QStateExitPayload() {
 
 namespace {
 
+BSFixedString StateIDVariableNameSC("iState");
+BSFixedString NoMoreVariablesNameSC("$-NoMoreVariables-$");
 SettingT<INISettingCollection> fBoneLODDistanceScaleS("fBoneLODDistanceScale:Animation", 1.0f);
 SettingT<INISettingCollection> fAnimInterpMinTimeS("fAnimInterpMinTime:Animation", 0.08f);
 SettingT<INISettingCollection> fAnimInterpMaxTimeS("fAnimInterpMaxTime:Animation", 0.2f);
@@ -81,12 +102,70 @@ void hkBSFinishGraphPhysicsUpdateTask::getName(hkStringBuf &arStringBuf, hkStrin
     arStringBuf = "Graph Finish Physics Step";
 }
 
+GraphPhysicsStepListener s_stepListener;
+
+bool FindRootRagdollBoneChain(const hkaSkeletonMapper &arRagdollToAnimMapper, hkArray<short, hkContainerHeapAllocator> &arBoneChainOutA) {
+    short sragdollRootIdx = -1;
+    short srootAnimBone = -1;
+    if (!arRagdollToAnimMapper.m_mapping.m_skeletonA.val() || !arRagdollToAnimMapper.m_mapping.m_skeletonB.val())
+        return false;
+    if (!BShkbUtils::GetRootIndex(*arRagdollToAnimMapper.m_mapping.m_skeletonA.val(), sragdollRootIdx) || sragdollRootIdx == -1)
+        return false;
+    short scurParentIdx = -1;
+    for (int i = 0; i < arRagdollToAnimMapper.m_mapping.m_simpleMappings.getSize() && scurParentIdx == -1; ++i) {
+        if (arRagdollToAnimMapper.m_mapping.m_simpleMappings[i].m_boneA == sragdollRootIdx)
+            scurParentIdx = arRagdollToAnimMapper.m_mapping.m_simpleMappings[i].m_boneB;
+    }
+    srootAnimBone = scurParentIdx;
+    if (srootAnimBone == -1)
+        return false;
+    const hkaSkeleton *pAnim = arRagdollToAnimMapper.m_mapping.m_skeletonB.val();
+    short sRoot = srootAnimBone;
+    for (short sParent = pAnim->m_parentIndices[srootAnimBone]; sParent != -1; sParent = pAnim->m_parentIndices[sParent])
+        sRoot = sParent;
+    if (hkaSkeletonUtils::getBoneChain(*pAnim, sRoot, srootAnimBone, arBoneChainOutA))
+        return true;
+    return false;
+}
+
 }  // namespace
 
 BSIRagdollDriver::~BSIRagdollDriver() {}
 
+const BSFixedString BShkbAnimationGraph::GraphTypeName("BShkbAnimationGraph");
+
+BShkbAnimationGraph::BShkbAnimationGraph(unsigned __int64 auiHolderID, bool abSetupBoneLOD) : pProjectDBData(0),
+    uiHolderID(auiHolderID), pOutput(0), pLastOutput(0), pSwapData(0), fTimestep(0.0f), fCurrentOutputWeight(0.0f),
+    fPreviousOutputWeight(0.0f), pPhysicsWorld(0), usNumBones(0), bDirtyNonTransTargets(false), bIsInLoad(false), bIsInActivate(false),
+    bUpdate(false), bGenerate(false), bUseBoneLOD(abSetupBoneLOD), bControlsGamebryoAnimation(false), bFootIKEnabled(false),
+    bQueuedRelinkGlobalTransitions(false) {
+    for (int i = 0; i < 2; ++i)
+        fInterpolationTimeOffsetA[i] = -FLT_MAX;
+}
+
+void BShkbAnimationGraph::KillNonTransControllers() {
+    for (unsigned int i = 0; i < NonTransControllerA.QSize(); ++i) {
+        BShkNonTransformController *controller = NonTransControllerA[i];
+        delete controller;
+    }
+    NonTransControllerA.Clear(true);
+}
+
 const BSFixedString &BShkbAnimationGraph::GetProjectNameImpl() const {
     return ProjectName;
+}
+
+void BShkbAnimationGraph::UpdateHavokState(float afDeltaTime) {
+    AutoMemContext tempMemContext(MC_HAVOK_BEHAVIOR, true, BS_FILE, 1144);
+    hkbContext context(&CharacterInstance, pPhysicsWorld ? pPhysicsWorld->QPhysicsInterface() : 0, 0);
+    {
+        BSAutoLock<BSSpinLock> autoLock(SwapDataLock);
+        sphkbBehaviorGraph->update(context, afDeltaTime);
+    }
+    if (bQueuedRelinkGlobalTransitions) {
+        BSBehaviorGraphSwapSingleton::QInstance().PerformQueuedGlobalTransitionRelink(*this);
+        bQueuedRelinkGlobalTransitions = false;
+    }
 }
 
 void BShkbAnimationGraph::ResetGeneratingInternals() {
@@ -216,6 +295,11 @@ BSContainer::ForEachResult NonTransControllerSyncFunctor::operator()(BShkNonTran
     if (apController)
         apController->Sync(rOutput);
     return BSContainer::Continue;
+}
+
+void BShkbAnimationGraphLoadScrapper::ScrapLoadDataImpl(IAnimationStreamRead &arReadFrom) const {
+    BShkbAnimationGraph tempAnimGraph(0, false);
+    tempAnimGraph.Load(arReadFrom);
 }
 
 bool BShkbAnimationGraph::IsPhysicsDrivenImpl() const {

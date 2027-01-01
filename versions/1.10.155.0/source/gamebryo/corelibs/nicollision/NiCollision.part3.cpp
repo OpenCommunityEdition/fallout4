@@ -60,33 +60,3 @@ Record* NiCollisionConvert_ConvertToSphereBV_Safe(float value,const int* coordin
     return record;
 }
 }   // namespace f4m_141bf32f0
-
-// @f4 0x142af0730
-// `dynamic initializer for 'NiCollisionConvert::ms_kSphereABV''   nicollision.cpp:41
-namespace f4m_142af0740 {
-extern unsigned char NiPoint3_ZERO[];
-extern unsigned char NiCollisionConvert_ms_kSphereABV[];
-void NiSphereBV_ctor(void*, float, void*);
-void atexit_f(void (*)());
-void destroy_ms_kSphereABV();
-
-void init_ms_kSphereABV()
-{
-    NiSphereBV_ctor(NiCollisionConvert_ms_kSphereABV, 1.0f, NiPoint3_ZERO);
-    atexit_f(destroy_ms_kSphereABV);
-}
-}   // namespace f4m_142af0740
-
-// @f4 0x142bfe1a0
-// `dynamic atexit destructor for 'NiCollisionConvert::ms_kSphereABV''
-namespace f4m_142bfe1b0 {
-// Same code as 0x141b0f540 (matched). Original name unknown.
-
-extern char DAT_142e1bf18;
-extern void* NiCollisionConvert_ms_kSphereABV;
-
-void destroy_ms_kSphereABV()
-{
-    NiCollisionConvert_ms_kSphereABV = &DAT_142e1bf18;
-}
-}   // namespace f4m_142bfe1b0

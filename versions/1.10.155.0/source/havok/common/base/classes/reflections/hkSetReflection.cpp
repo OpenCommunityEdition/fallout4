@@ -1,3 +1,5 @@
+#include "havok/common/base/container/hkcontainerallocators.h"
+#include "havok/common/base/container/pointermap/hkmap.h"
 #include "havok/common/base/container/set/hkset.h"
 #include "havok/common/base/reflection/hkclass.h"
 #include "havok/common/base/reflection/hkclassmember.h"
@@ -8,12 +10,12 @@ extern const hkClass hkSetUint32Class;
 extern const hkClass hkSetUint64Class;
 extern const hkClass hkIntRealPairClass;
 extern const hkClass hkSetIntFloatPairClass;
-extern const hkTypeInfo hkIntRealPairTypeInfo;
 extern const hkClass hkSethkIntRealPairhkContainerHeapAllocatorhkMapOperationshkIntRealPairClass;
-extern const hkTypeInfo hkSetIntFloatPairTypeInfo;
 extern const hkClass hkSetunsignedinthkContainerHeapAllocatorhkMapOperationsunsignedintClass;
-extern const hkTypeInfo hkSetUint32TypeInfo;
 extern const hkClass hkSetunsignedlonglonghkContainerHeapAllocatorhkMapOperationsunsignedlonglongClass;
+extern const hkTypeInfo hkIntRealPairTypeInfo;
+extern const hkTypeInfo hkSetIntFloatPairTypeInfo;
+extern const hkTypeInfo hkSetUint32TypeInfo;
 extern const hkTypeInfo hkSetUint64TypeInfo;
 
 static const hkInternalClassMember hkIntRealPairClass_Members[] = {
@@ -168,3 +170,7 @@ const hkTypeInfo hkSetUint64TypeInfo(
     cleanupLoadedObjecthkSetUint64,
     0,
     sizeof(hkSetUint64));
+
+const hkClass hkSethkIntRealPairhkContainerHeapAllocatorhkMapOperationshkIntRealPairClass("hkSethkIntRealPairhkContainerHeapAllocatorhkMapOperationshkIntRealPair", 0, sizeof(hkSet<hkIntRealPair, hkContainerHeapAllocator, hkMapOperations<hkIntRealPair> >), 0, 0, 0, 0, reinterpret_cast<const hkClassMember *>(hkSet<hkIntRealPair, hkContainerHeapAllocator, hkMapOperations<hkIntRealPair> >::Members), 2, 0, 0, 0, 0);
+const hkClass hkSetunsignedinthkContainerHeapAllocatorhkMapOperationsunsignedintClass("hkSetunsignedinthkContainerHeapAllocatorhkMapOperationsunsignedint", 0, sizeof(hkSet<unsigned int, hkContainerHeapAllocator, hkMapOperations<unsigned int> >), 0, 0, 0, 0, reinterpret_cast<const hkClassMember *>(hkSet<unsigned int, hkContainerHeapAllocator, hkMapOperations<unsigned int> >::Members), 2, 0, 0, 0, 0);
+const hkClass hkSetunsignedlonglonghkContainerHeapAllocatorhkMapOperationsunsignedlonglongClass("hkSetunsignedlonglonghkContainerHeapAllocatorhkMapOperationsunsignedlonglong", 0, 24, 0, 0, 0, 0, reinterpret_cast<const hkClassMember *>(hkSet<unsigned __int64, hkContainerHeapAllocator, hkMapOperations<unsigned __int64> >::Members), 2, 0, 0, 0, 0);

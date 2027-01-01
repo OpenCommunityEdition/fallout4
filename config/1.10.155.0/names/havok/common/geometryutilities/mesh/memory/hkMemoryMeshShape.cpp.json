@@ -1,12 +1,6 @@
 {
 "2": {
-"??1Section@hkMemoryMeshShape@f4m_141f5c0f0@@QEAA@XZ": "??1Section@hkMemoryMeshShape@@QEAA@XZ",
-"??1hkMemoryMeshShape@f4m_141f5c0f0@@UEAA@XZ": "??1hkMemoryMeshShape@@UEAA@XZ",
-"??1hkStringPtr@f4m_141f5c0f0@@QEAA@XZ": "??1hkStringPtr@@QEAA@XZ",
-"??_7hkBaseObject@f4m_141f5c0f0@@6B@": "??_7hkBaseObject@@6B@",
-"??_7hkMemoryMeshShape@f4m_141f5c0f0@@6B@": "??_7hkMemoryMeshShape@@6B@",
 "?calculateNumIndices@hkMeshPrimitiveUtil@f4m_141f5c220@@SAHW4PrimitiveType@hkMeshSection@2@H@Z": "?calculateNumIndices@hkMeshPrimitiveUtil@@SAHW4PrimitiveType@hkMeshSection@@H@Z",
-"?hkContainerHeapAllocator_s_alloc@f4m_141f5c0f0@@3VhkMemoryAllocator@1@A": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
 "?lockSection@hkMemoryMeshShape@f4m_141f5c220@@UEBAXHEAEAUhkMeshSection@2@@Z": "?lockSection@hkMemoryMeshShape@@UEBAXHEAEAUhkMeshSection@@@Z"
 },
 "4": {

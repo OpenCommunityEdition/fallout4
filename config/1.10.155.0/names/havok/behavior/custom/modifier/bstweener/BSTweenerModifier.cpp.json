@@ -4,9 +4,6 @@
 "?hkMonitorStream_m_instance@f4m_141f764b0@@3KA": "?hkMonitorStream__m_instance@@3V?$hkThreadLocalData@PEAVhkMonitorStream@@@@A",
 "?modify@BSTweenerModifier@f4m_141f764b0@@UEAAXAEBVhkbContext@2@AEAVhkbGeneratorOutput@2@@Z": "?modify@BSTweenerModifier@@UEAAXAEBVhkbContext@@AEAVhkbGeneratorOutput@@@Z"
 },
-"3": {
-"?InterpolateRotation@BSTweenerModifier@f4m_141f765f0@@IEAAXAEBVhkQuaternionf@@0MAEAV3@@Z": "?InterpolateRotation@BSTweenerModifier@@IEAAXAEBVhkQuaternionf@@0MAEAV2@@Z"
-},
 "4": {
 "??0BSTweenerModifier@f4m_141f76360@@QEAA@UhkFinishLoadedObjectFlag@1@@Z": "??0BSTweenerModifier@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
 "?BSTweenerModifier_ctor@f4m_141f762e0@@YAPEAXPEAUObject@1@@Z": "??0BSTweenerModifier@@QEAA@XZ",

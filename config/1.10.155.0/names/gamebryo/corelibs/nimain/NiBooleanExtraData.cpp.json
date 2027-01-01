@@ -1,26 +1,5 @@
 {
-"2": {
-"??0Ctor_FUN_141b965e0@f4m_141bd0250@@QEAA@XZ": "??0NiExtraData@@QEAA@XZ",
-"??0NiExtraData@f4m_141bd0440@@QEAA@XZ": "??0NiExtraData@@QEAA@XZ",
-"??_7NiBooleanExtraData@f4m_141bd0250@@6B@": "??_7NiBooleanExtraData@@6B@",
-"??_7NiBooleanExtraData@f4m_141bd0440@@6B@": "??_7NiBooleanExtraData@@6B@",
-"?CreateObject@NiBooleanExtraData@f4m_141bd0440@@SAPEAVNiObject@2@XZ": "?CreateObject@NiBooleanExtraData@@SAPEAVNiObject@@XZ",
-"?DAT_1438cc980@f4m_141bd0250@@3UHeap@1@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cc980@f4m_141bd0440@@3VMemoryManager@1@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@f4m_141bd0250@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?DAT_1438cce00@f4m_141bd0440@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?MemoryManager_Allocate@Heap@f4m_141bd0250@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
-"?MemoryManager_Allocate@MemoryManager@f4m_141bd0440@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
-"?MemoryManager_UpdateInitState@Heap@f4m_141bd0250@@QEAAXPEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?MemoryManager_UpdateInitState@MemoryManager@f4m_141bd0440@@SAXPEAV12@PEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?NiBooleanExtraData_CreateClone@NiBooleanExtraData@f4m_141bd0250@@QEAAPEAU12@AEAUClone@2@@Z": "?CreateClone@NiBooleanExtraData@@UEAAPEAVNiObject@@AEAVNiCloningProcess@@@Z",
-"?NiExtraData_CopyMembers@Ctor_FUN_141b965e0@f4m_141bd0250@@QEAAXPEAU12@PEAUClone@2@@Z": "?CopyMembers@NiExtraData@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z",
-"?etMemContextS@f4m_141bd0250@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A",
-"?etMemContextS@f4m_141bd0440@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
-},
 "3": {
-"?LoadBinary@NiExtraData@f4m_141bd0360@@QEAAXAEAVNiStream@2@@Z": "?LoadBinary@NiExtraData@@UEAAXAEAVNiStream@@@Z",
-"?NiBooleanExtraData_LoadBinary@NiBooleanExtraData@f4m_141bd0360@@QEAAXAEAVNiStream@2@@Z": "?LoadBinary@NiBooleanExtraData@@UEAAXAEAVNiStream@@@Z",
 "?NiBooleanExtraData_ms_RTTI@f4m_142aefe50@@3UTypeRegistration@1@A": "?ms_RTTI@NiBooleanExtraData@@2VNiRTTI@@B",
 "?NiExtraData_ms_RTTI@f4m_142aefe50@@3UTypeInfo@1@A": "?ms_RTTI@NiExtraData@@2VNiRTTI@@B",
 "?NiRTTI_ctor@f4m_142aefe50@@YAXPEAUTypeRegistration@1@PEBDPEAUTypeInfo@1@@Z": "??0NiRTTI@@QEAA@PEBDPEBV0@@Z",

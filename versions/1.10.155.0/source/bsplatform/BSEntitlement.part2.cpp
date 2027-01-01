@@ -3,66 +3,6 @@
 #include <stdint.h>
 #include "BSSpinLock.h"
 
-// @f4 0x142606620
-// BSPlatform::BSEntitlement::BSEntitlement   bsentitlement.cpp:35
-namespace f4m_142606630 {
-class DynamicMemoryManagementPol
-{
-};
-
-template <class T, int N, class Policy>
-class BSStringT
-{
-public:
-    T* pString;
-    uint16_t sLen;
-    uint16_t sMaxLen;
-
-    BSStringT(const T* apString)
-        : pString(0)
-        , sLen(0)
-        , sMaxLen(0)
-    {
-        Set(apString, 0);
-    }
-    ~BSStringT();
-
-    bool Set(const T* apString, unsigned __int64 auiLength);
-};
-
-typedef BSStringT<char, -1, DynamicMemoryManagementPol> BSString;
-
-namespace BSPlatform
-{
-class BSEntitlement
-{
-public:
-    enum Status
-    {
-        kStatus_Unknown = 3
-    };
-
-    int iEntitlementId;
-    int iMappingId;
-    Status eStatus;
-    BSString sName;
-    BSString sDescription;
-
-    BSEntitlement();
-};
-
-// src: PC_PDB_2019 0x142606630
-BSEntitlement::BSEntitlement()
-    : iEntitlementId(0)
-    , iMappingId(0)
-    , eStatus(kStatus_Unknown)
-    , sName("")
-    , sDescription("")
-{
-}
-}
-}   // namespace f4m_142606630
-
 // @f4 0x142606690
 // BSPlatform::BSEntitlement::BSEntitlement   bsentitlement.cpp:48
 namespace f4m_1426066a0 {

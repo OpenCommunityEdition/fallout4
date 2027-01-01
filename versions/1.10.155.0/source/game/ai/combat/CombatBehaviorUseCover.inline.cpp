@@ -15,7 +15,6 @@ class __declspec(dllexport) CombatConnectedCoverLocation;
 class __declspec(dllexport) CombatCoverSearchData;
 class __declspec(dllexport) CombatPath;
 class __declspec(dllexport) CombatBehaviorThread;
-class __declspec(dllexport) CombatState;
 class __declspec(dllexport) CombatSuppressiveFireRequest;
 
 #include "bsanimation/animationspeedinformation.h"
@@ -86,7 +85,6 @@ class __declspec(dllexport) CombatSuppressiveFireRequest;
 #include "game/ai/combat/combatsharedpath.inl"
 #include "game/ai/combat/combatstate.h"
 #include "game/ai/combat/combattacticalutilities.h"
-#include "game/ai/combat/combatthreatmap.h"
 #include "game/ai/combat/combattunnelpath.h"
 #include "game/savegame/buffers/bgsloadformbuffer.h"
 #include "game/savegame/buffers/bgsloadgamebuffer.h"
@@ -696,6 +694,7 @@ template unsigned int CombatStaticBlackboardMemberArray<CombatBehaviorStaticBlac
 template CombatPathingSearchPolicyTunnel<CombatPathingSearchPolicyStandard> & CombatNavmeshSearchT<CombatPathingGoalPolicyFindFlankCover, CombatPathingSearchPolicyTunnel<CombatPathingSearchPolicyStandard>>::QSearchPolicy();
 template CombatPathingSearchPolicyStandard & CombatNavmeshSearchT<CombatPathingGoalPolicyFindFlankCover, CombatPathingSearchPolicyStandard>::QSearchPolicy();
 template CombatPathingSearchPolicyStandard & CombatPathingRequestGeneric<CombatPathingGoalPolicyFindFlankCover, CombatPathingSearchPolicyStandard>::QSearchPolicy();
+template struct Emit<float (CombatState::*)() const, &CombatState::QTargetVisibility>;
 template bool CombatPathRequest<CombatPathingRequestGeneric<CombatPathingGoalPolicyFindFlankCover, CombatPathingSearchPolicyStandard>>::Queue(CombatPath *);
 template bool CombatPathT<CombatSharedPathT<CombatCoveredPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyFindFlankCover, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>::QueueRequest();
 template bool CombatPathT<CombatSharedPathT<CombatPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyFindFlankCover, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>::QueueRequest();

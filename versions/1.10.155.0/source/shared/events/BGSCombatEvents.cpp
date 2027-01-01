@@ -1,11 +1,15 @@
+#include "bscore/bstarray.h"
 #include "bsmain/bshandlerefobject.h"
 #include "bsmain/bspointerhandle.h"
 #include "bsmain/bspointerhandlemanager.h"
 #include "gamebryo/corelibs/nimain/nirefobject.h"
 #include "shared/events/bgscombatevents.h"
+#include "shared/events/bgsstoryeventmember.h"
 #include "shared/misc/handlemanager.h"
 #include "shared/tesforms/world/bgslocation.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
+
+BSTArray<BGSStoryEventMember, BSTArrayHeapAllocator> BGSKillActorEvent::MemberArray;
 
 BGSKillActorEvent::BGSKillActorEvent(TESObjectREFR *apVictim, TESObjectREFR *apKiller, BGSLocation *apLocation,
     unsigned int aiCrimeStatus, int aiRelationshipRank) {
@@ -18,6 +22,8 @@ BGSKillActorEvent::BGSKillActorEvent(TESObjectREFR *apVictim, TESObjectREFR *apK
     iRelationshipRanktoKillerBeforeDeath = aiRelationshipRank;
 }
 
+BSTArray<BGSStoryEventMember, BSTArrayHeapAllocator> BGSAssualtActorEvent::MemberArray;
+
 BGSAssualtActorEvent::BGSAssualtActorEvent(TESObjectREFR *apVictim, TESObjectREFR *apAttacker, BGSLocation *apLocation, bool abCrime) {
     BSPointerHandle<TESObjectREFR> hRef = BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetHandle(apVictim);
     hVictim = hRef;
@@ -26,6 +32,8 @@ BGSAssualtActorEvent::BGSAssualtActorEvent(TESObjectREFR *apVictim, TESObjectREF
     pLocation = apLocation;
     bCrime = abCrime;
 }
+
+BSTArray<BGSStoryEventMember, BSTArrayHeapAllocator> BGSTriggerMineExplosionEvent::MemberArray;
 
 BGSTriggerMineExplosionEvent::BGSTriggerMineExplosionEvent(TESObjectREFR *apActor, TESObjectREFR *apMine) {
     unsigned int handle;

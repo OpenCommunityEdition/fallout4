@@ -6,7 +6,6 @@
 "?RelPath@FilePathUtilities@f4m_141b45af0@@YA_NPEBD0AEAV?$BSStaticStringT@$0BAE@@2@@Z": "?RelPath@FilePathUtilities@@YA_NPEBD0AEAV?$BSStaticStringT@$0BAE@@@@Z"
 },
 "3": {
-"??Y?$BSStringT@D$0BAE@VFixedLengthMemoryManagementPol@f4m_141b456b0@@@f4m_141b456b0@@QEAAAEAV01@PEBD@Z": "??Y?$BSStringT@D$0BAE@VFixedLengthMemoryManagementPol@@@@QEAAAEAV0@PEBD@Z",
 "?Allocate@BSTObjectArenaScrapAlloc@f4m_141b45f30@@QEBAPEAXI@Z": "?Allocate@BSTObjectArenaScrapAlloc@@QEBAPEAXI@Z",
 "?BSStringT_Set@f4m_141b459d0@@YAXPEAXPEBDH@Z": "?Set@?$BSStringT@D$0BAE@VFixedLengthMemoryManagementPol@@@@QEAA_NPEBD_K@Z",
 "?BSTObjectArenaScrapAlloc_Deallocate@BSTObjectArenaScrapAlloc@f4m_141b46560@@QEAAXPEAX@Z": "?Deallocate@BSTObjectArenaScrapAlloc@@QEBAXPEAX@Z",
@@ -14,14 +13,9 @@
 "?DAT_142c4bb83@f4m_141b459d0@@3DA": "??_C@_00CNPNBAHC@?$AA@",
 "?FilePathUtilities_NormPath@f4m_141b459d0@@YA_NPEBDPEAX_N@Z": "?NormPath@FilePathUtilities@@YA_NPEBDAEAV?$BSStaticStringT@$0BAE@@@_N@Z",
 "?FindLastSlash@?A0x@f4m_141b45e10@@YA_KPEBD@Z": "?FindLastSlash@?A0x20ed0450@@YA_KPEBD@Z",
-"?FindLastSlash_f@f4m_141b456b0@@YA_KPEBD@Z": "?FindLastSlash@?A0x20ed0450@@YA_KPEBD@Z",
-"?Join@FilePathUtilities@f4m_141b456b0@@YA_NPEBD0AEAV?$BSStaticStringT@$0BAE@@2@@Z": "?Join@FilePathUtilities@@YA_NPEBD0AEAV?$BSStaticStringT@$0BAE@@@@Z",
 "?MakePathIntoArray@?A0x@f4m_141b45f30@@YA_NPEBDAEAV?$BSTObjectArena@U?$BSTTuple@PEBD_K@f4m_141b45f30@@UBSTObjectArenaScrapAlloc@2@$0CA@@2@@Z": "?MakePathIntoArray@?A0x20ed0450@@YA_NPEBDAEAV?$BSTObjectArena@U?$BSTTuple@PEBD_K@@UBSTObjectArenaScrapAlloc@@$0CA@@@@Z",
 "?Reserve@?$BSTObjectArena@U?$BSTTuple@PEBD_K@f4m_141b45f30@@UBSTObjectArenaScrapAlloc@2@$0CA@@f4m_141b45f30@@AEAAPEAXXZ": "?Reserve@?$BSTObjectArena@U?$BSTTuple@PEBD_K@@UBSTObjectArenaScrapAlloc@@$0CA@@@AEAAPEAXXZ",
-"?Set@?$BSStringT@D$0BAE@VFixedLengthMemoryManagementPol@f4m_141b456b0@@@f4m_141b456b0@@QEAA_NPEBD_K@Z": "?Set@?$BSStringT@D$0BAE@VFixedLengthMemoryManagementPol@@@@QEAA_NPEBD_K@Z",
-"?Set@?$BSStringT@D$0BAE@VFixedLengthMemoryManagementPol@f4m_141b458a0@@@f4m_141b458a0@@QEAA_NPEBD_K@Z": "?Set@?$BSStringT@D$0BAE@VFixedLengthMemoryManagementPol@@@@QEAA_NPEBD_K@Z",
 "?Set@?$BSStringT@D$0BAE@VFixedLengthMemoryManagementPol@f4m_141b45e10@@@f4m_141b45e10@@QEAA_NPEBD_K@Z": "?Set@?$BSStringT@D$0BAE@VFixedLengthMemoryManagementPol@@@@QEAA_NPEBD_K@Z",
-"?SplitExt@FilePathUtilities@f4m_141b458a0@@YA_NPEBDAEAV?$BSStaticStringT@$0BAE@@2@1@Z": "?SplitExt@FilePathUtilities@@YA_NPEBDAEAV?$BSStaticStringT@$0BAE@@@1@Z",
 "BSTObjectArenaScrapAlloc_Allocate": "?Allocate@BSTObjectArenaScrapAlloc@@QEBAPEAXI@Z",
 "BSTObjectArena_Add": "??$Add@PEBD_J@?$BSTObjectArena@U?$BSTTuple@PEBD_K@@UBSTObjectArenaScrapAlloc@@$0CA@@@QEAAIPEBD_J@Z",
 "BSTObjectArena_Reserve": "?Reserve@?$BSTObjectArena@U?$BSTTuple@PEBD_K@@UBSTObjectArenaScrapAlloc@@$0CA@@@AEAAPEAXXZ"

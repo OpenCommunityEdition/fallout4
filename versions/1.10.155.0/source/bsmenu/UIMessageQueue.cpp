@@ -1,7 +1,18 @@
+#include <memory>
+#include "bscore/bsautolock.h"
+#include "bscore/bsspinlock.h"
+#include "bscore/bstarray.h"
+#include "bscore/bstsmallarray.h"
+#include "bscore/memorycontexttracker.h"
+#include "bscore/memorydefs.h"
 #include "bsmenu/bsmenuenums.h"
+#include "bsmenu/uimessage.h"
 #include "bsmenu/uimessagequeue.h"
 #include "bsmenu/uimessagequeue.local.h"
 #include "bssystem/bsfixedstring.h"
+
+#undef BS_FILE
+#define BS_FILE "UIMessageQueue.cpp"
 
 UIMessageQueue::~UIMessageQueue() {}
 
@@ -15,3 +26,9 @@ bool FindUIMessageFunc::QFound() const {
 }
 
 }  // namespace
+
+void UIMessageQueue::AddMessage(const BSFixedString &arMenu, UI_MESSAGE_TYPE aeType) {
+    AutoMemContext tempMemContext(MC_UI_SYSTEM, true, BS_FILE, 107);
+    BSAutoLock<BSSpinLock> uimessagesLock(UIMessagesLock);
+    MessagesA.Add(new UIMessage(arMenu, aeType));
+}

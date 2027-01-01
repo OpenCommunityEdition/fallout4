@@ -2,4 +2,5 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) hkpBoxBoxAgent;
 class __declspec(dllexport) hkpIterativeLinearCastAgent;
+class __declspec(dllexport) hkpBoxBoxManifold;
 

@@ -3,9 +3,7 @@
 "??0ImageSpaceShaderParam@f4m_142873300@@QEAA@XZ": "??0ImageSpaceShaderParam@@QEAA@XZ",
 "??1ImageSpaceEffectScalableAmbientObscurance@f4m_1428719e0@@UEAA@XZ": "??1ImageSpaceEffectScalableAmbientObscurance@@UEAA@XZ",
 "??_7ImageSpaceEffectScalableAmbientObscurance@f4m_1428719e0@@6B@": "??_7ImageSpaceEffectScalableAmbientObscurance@@6B@",
-"?AcquireRenderTargets@ImageSpaceEffect@f4m_1428731b0@@QEAAXXZ": "?AcquireRenderTargets@ImageSpaceEffect@@QEAAXXZ",
 "?ActivateEditorMode@ImageSpaceEffectScalableAmbientObscurance@f4m_142873300@@QEAAXXZ": "?ActivateEditorMode@ImageSpaceEffectScalableAmbientObscurance@@QEAAXXZ",
-"?ApplyEffectTextures@ImageSpaceEffect@f4m_1428731b0@@QEAAXH@Z": "?ApplyEffectTextures@ImageSpaceEffect@@QEAAXH@Z",
 "?BSRandom_Float@f4m_142872da0@@YAMMM@Z": "?Float@BSRandom@@YAMMM@Z",
 "?BSShaderManager_spCamera@f4m_142872da0@@3PEAUSceneCamera@1@EA": "?spCamera@BSShaderManager@@2PEAVNiCamera@@EA",
 "?DAT_14384fd50@f4m_142872da0@@3IA": "?gRenderTargetManager@BSGraphics@@3VRenderTargetManager@1@A+0x20",
@@ -48,8 +46,6 @@
 "?MemoryManager_UpdateInitState@f4m_142871c70@@YAXPEAUMemoryManager@1@PEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "?MemoryManager_UpdateInitState@f4m_142873300@@YAXPEADPEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "?NiTArray_SetSize@f4m_142871c70@@YAXPEAURenderTargets@1@I@Z": "?SetSize@?$NiTArray@PEAVImageSpaceTexture@@V?$NiTMallocInterface@PEAVImageSpaceTexture@@@@@@QEAAXI@Z",
-"?ReleaseRenderTargets@ImageSpaceEffect@f4m_1428731b0@@QEAAXXZ": "?ReleaseRenderTargets@ImageSpaceEffect@@QEAAXXZ",
-"?Render@ImageSpaceEffectScalableAmbientObscurance@f4m_1428731b0@@UEAAXPEAVBSTriShape@2@PEAVImageSpaceEffectParam@2@@Z": "?Render@ImageSpaceEffectScalableAmbientObscurance@@UEAAXPEAVBSTriShape@@PEAVImageSpaceEffectParam@@@Z",
 "?ResizeConstantGroup@ImageSpaceShaderParam@f4m_142873300@@QEAAXHH@Z": "?ResizeConstantGroup@ImageSpaceShaderParam@@QEAAXHH@Z",
 "?UpdateParams@ImageSpaceEffectScalableAmbientObscurance@f4m_142872da0@@UEAA_NPEAVImageSpaceEffectParam@2@@Z": "?UpdateParams@ImageSpaceEffectScalableAmbientObscurance@@UEAA_NPEAVImageSpaceEffectParam@@@Z",
 "?etMemContextS@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A"

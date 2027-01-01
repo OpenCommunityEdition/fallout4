@@ -626,18 +626,6 @@ void MovementTweenerAgentTargetPosAndVel::GetCorrectionLocations(
 }
 }   // namespace f4m_142550440
 
-// @f4 0x142b3f410
-// `anonymous namespace'::`dynamic initializer for 'fMaxTweeningRotSpeedSC''   movementtweeneragenttargetposandvel.cpp:47
-namespace f4m_142b3f420 {
-extern float TWOPI;
-extern float fMaxTweeningRotSpeedSC_f;
-
-void init_fMaxTweeningRotSpeedSC()
-{
-    fMaxTweeningRotSpeedSC_f = TWOPI;
-}
-}   // namespace f4m_142b3f420
-
 // @f4 0x142c03c50
 // `anonymous namespace'::`dynamic atexit destructor for 'autoRegisterMovementTweenerAgentTargetPosAndVel''
 namespace f4m_142c03c60 {

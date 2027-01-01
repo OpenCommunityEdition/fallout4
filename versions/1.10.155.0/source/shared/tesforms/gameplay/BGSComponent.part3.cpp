@@ -490,19 +490,6 @@ void* BGSComponent_scalar_deleting_destructor(void* p, int flags) {
 }
 }   // namespace f4m_1402cdeb0
 
-// @f4 0x1429c0960
-// `anonymous namespace'::`dynamic initializer for 'CMPOregister''   bgscomponent.cpp:42
-namespace f4m_1429c0970 {
-extern unsigned char DAT_1458e2e00[];
-void RegisterComponentAccessFunction_ctor(void*, unsigned char, void (*)());
-void GetComponentsCMPO_f();
-
-void init_CMPOregister()
-{
-    RegisterComponentAccessFunction_ctor(DAT_1458e2e00, 8, GetComponentsCMPO_f);
-}
-}   // namespace f4m_1429c0970
-
 // @f4 0x1429c0a50
 // `anonymous namespace'::`dynamic initializer for 'sComponentFactory''   bgscomponent.cpp:41
 namespace f4m_1429c0a60 {

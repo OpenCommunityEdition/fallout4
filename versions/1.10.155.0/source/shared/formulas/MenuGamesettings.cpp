@@ -458,6 +458,32 @@ SettingT<GameSettingCollection> fVATSTimeMultTargetSelect("fVATSTimeMultTargetSe
 SettingT<GameSettingCollection> fVATSTimeMultEnter("fVATSTimeMultEnter", 1.0f);
 SettingT<GameSettingCollection> fVATSTimeMultExit("fVATSTimeMultExit", 1.0f);
 SettingT<GameSettingCollection> fVATSCriticalChargeLimit("fVATSCriticalChargeLimit", 100.0f);
+
+BGSDefaultObject VATSCriticalButtonImageSpaceModifier("VATSCriticalButtonImageSpaceModifier", 93,
+    "Imagespace modifier applied when critical attack button is pressed.");
+
+BGSDefaultObject VATSApplyCriticalImageSpaceModifier("VATSApplyCriticalImageSpaceModifier", 93,
+    "Imagespace modifier applied when critical attack is used.");
+
+BGSDefaultObject VATSMenuImageSpaceModifier("VATSMenuImageSpaceModifier", 93, "Imagespace modifier applied when in VATS menu.");
+
+BGSDefaultObject VATSLongBurstKeyword("VATSLongBurstKeyword", 4,
+    "Keyword used on weapons that fire extra rounds during a VATS attack action (minigun)");
+
+BGSDefaultObject VATSRestrictedTarget_DO("VATSRestrictedTarget_DO", 4,
+    "Specifies a VATS target that will only display a full body highlight and cannot be attacked.");
+
+BGSDefaultObject VATSWeakSpotPerk("VATSWeakSpotPerk", 95, "Perk that enables VATS to show a target's resistances.");
+BGSDefaultObject VATSMysteriousStranger("VATSMysteriousStranger", 45, "Actor used as the Mysterious Stranger.");
+BGSDefaultObject VATSMysteriousStrangerPerk("VATSMysteriousStrangerPerk", 95, "Perk which allows Mysterious Stranger to appear.");
+
+BGSDefaultObject VATSMysteriousStrangerSoundCategorySnapshot("VATSMysteriousStrangerSoundCategorySnapshot", 152,
+    "Sound category snapshot applied when Mysterious Stranger appears.");
+
+BGSDefaultObject VATSGlassOccludeMaterial("VATSGlassOccludeMaterial", 102,
+    "Glass material which will occlude targets from VATS targeting.");
+
+BGSDefaultObject PlayerCannotEquipKeyword("PlayerCannotEquipKeyword_DO", 4, "Objects with this keyword cannot be equipped by the player.");
 SettingT<GameSettingCollection> sWeaponBreak("sWeaponBreak", "Your weapon has broken.");
 SettingT<GameSettingCollection> sCantRemoveWornItem("sCantRemoveWornItem", "Unable to remove the worn item.");
 SettingT<GameSettingCollection> sDropQuestItemWarning("sDropQuestItemWarning", "You cannot remove Quest Items from your Inventory.");
@@ -530,6 +556,7 @@ SettingT<GameSettingCollection> iTerminalDisplayRate("iTerminalDisplayRate", 60)
 SettingT<GameSettingCollection> sTerminalChooseHolotape("sTerminalChooseHolotape", "Choose Holotape To Load");
 SettingT<GameSettingCollection> sTerminalNoHolotapes("sTerminalNoHolotapes", "You have no holotapes in your inventory.");
 SettingT<GameSettingCollection> sTerminalLoadHolotape("sTerminalLoadHolotape", "Load Holotape");
+BGSDefaultObject AutoLoadHolotape_DO("AutoLoadHolotape_DO", 4, "Keyword used on terminals to autoload a holotape");
 
 SettingT<GameSettingCollection> sAutoSaveDisabledDueToLackOfSpace("sAutoSaveDisabledDueToLackOfSpace",
     "Save location full. Disabling Autosave.");
@@ -760,6 +787,53 @@ SettingT<GameSettingCollection> sWorkshopMenuPromptText("sWorkshopMenuPromptText
 SettingT<GameSettingCollection> sCannotBuildMessage("sCannotBuildMessage", "You lack the requirements to create this item.");
 SettingT<GameSettingCollection> sCannotRepairMessage("sCannotRepairMessage", "You lack the requirements to repair this item.");
 SettingT<GameSettingCollection> sNoNeedToRepairMessage("sNoNeedToRepairMessage", "This item does not need to be repaired.");
+BGSDefaultObject WorkshopPopulation_DO("WorkshopPopulation_DO", 98, "Number of NPCs assigned to a workshop.");
+
+BGSDefaultObject WorkshopPopulationNoBed_DO("WorkshopPopulationNoBed_DO", 98,
+    "The number of NPCs assigned to a workshop that do not require beds.");
+
+BGSDefaultObject WorkshopHappiness_DO("WorkshopHappiness_DO", 98, "Workshop happiness av");
+BGSDefaultObject WorkshopBonusHappiness_DO("WorkshopBonusHappiness_DO", 98, "Workshop bonushappiness av");
+BGSDefaultObject WorkshopRatingHappinessTarget_DO("WorkshopRatingHappinessTarget_DO", 98, "Workshop happiness Target av");
+BGSDefaultObject WorkshopRatingMissingFood_DO("WorkshopRatingMissingFood_DO", 98, "Workshop Missing Food av");
+BGSDefaultObject WorkshopRatingMissingWater_DO("WorkshopRatingMissingWater_DO", 98, "Workshop Missing Water av");
+BGSDefaultObject UnscrappableObject_DO("UnscrappableObject_DO", 4, "Unscrappable object");
+BGSDefaultObject UltraLegendaryObject_DO("UltraLegendaryObject_DO", 4, "Ultra-legendary object");
+
+BGSDefaultObject WorkbenchScrappableKeyword("WorkbenchScrappableKeyword", 4,
+    "Keyword indicating a constructible object represents a workbench scrap list.");
+
+BGSDefaultObject IsCircularTerminal_DO("IsCircularTerminal_DO", 4, "Keyword used to mark a terminal as having a circular monitor.");
+
+BGSDefaultObject HardcoreAllowFastTravelList_DO("HardcoreAllowFastTravelList_DO", 94,
+    "List of map markers that we are allowed to fast-travel to while in Hardcore mode.");
+
+BGSDefaultObject HardcoreAllowFastTravelGlobal_DO("HardcoreAllowFastTravelGlobal_DO", 11,
+    "Global variable that overrides disabled Hardcore fast-travel.");
+
+BGSDefaultObject HardcoreSleepEffectKeyword_DO("HardcoreSleepEffectKeyword_DO", 4, "Keyword that marks a potion that gives sleep effects.");
+
+BGSDefaultObject HardcoreHungerEffectKeyword_DO("HardcoreHungerEffectKeyword_DO", 4,
+    "Keyword that marks a potion that gives hunger effects.");
+
+BGSDefaultObject HardcoreThirstEffectKeyword_DO("HardcoreThirstEffectKeyword_DO", 4,
+    "Keyword that marks a potion that gives thirst effects.");
+
+BGSDefaultObject HardcoreDiseaseEffectKeyword_DO("HardcoreDiseaseEffectKeyword_DO", 4,
+    "Keyword that marks a potion that gives disease effects.");
+
+BGSDefaultObject HardcoreAdrenalineEffectKeyword_DO("HardcoreAdrenalineEffectKeyword_DO", 4,
+    "Keyword that marks a potion that gives adrenaline effects.");
+
+BGSDefaultObject HardcoreIconColorKeywordRed_DO("HardcoreIconColorKeywordRed_DO", 4,
+    "Keyword that marks the active effect icon on the hud should be red.");
+
+BGSDefaultObject HardcoreIconColorKeywordOrange_DO("HardcoreIconColorKeywordOrange_DO", 4,
+    "Keyword that marks the active effect icon on the hud should be orange.");
+
+BGSDefaultObject HardcoreIconColorKeywordYellow_DO("HardcoreIconColorKeywordYellow_DO", 4,
+    "Keyword that marks the active effect icon on the hud should be yellow.");
+
 SettingT<GameSettingCollection> sCannotScrap("sCannotScrap", "This item cannot be scrapped");
 SettingT<GameSettingCollection> sWorkshopThousandsAbbreviation("sWorkshopThousandsAbbreviation", "K");
 SettingT<GameSettingCollection> sWorkshopNotEnoughCopper("sWorkshopNotEnoughCopper", "You lack the required copper to string wire.");
@@ -782,6 +856,8 @@ SettingT<GameSettingCollection> sBuildBaseBot("sBuildBaseBot", "Build base bot?"
 SettingT<GameSettingCollection> sCannotBuildBaseBot("sCannotBuildBaseBot", "You lack the requirements to build the base bot.");
 SettingT<GameSettingCollection> sFavoriteComponents("sFavoriteComponents", "TAG FOR SEARCH");
 SettingT<GameSettingCollection> sRequiredComponents("sRequiredComponents", "Required Components");
+BGSDefaultObject NoDetachKeyword("NoDetachKeyword", 4, "Keyword indicating a Mod cannot be detached");
+BGSDefaultObject ModdableBotKeyword("ModdableBotKeyword", 4, "Keyword indicating a bot can be modded");
 SettingT<GameSettingCollection> sConstructibleMenuDescription("sConstructibleMenuDescription", "Choose an item to create");
 SettingT<GameSettingCollection> sCreate("sCreate", "Create");
 SettingT<GameSettingCollection> sLackRequiredToCreate("sLackRequiredToCreate", "You lack the required components to create this item");
@@ -875,6 +951,34 @@ SettingT<GameSettingCollection> sApprenticeDisplayName("sApprenticeDisplayName",
 SettingT<GameSettingCollection> sJourneymanDisplayName("sJourneymanDisplayName", "Journeyman");
 SettingT<GameSettingCollection> sExpertDisplayName("sExpertDisplayName", "Expert");
 SettingT<GameSettingCollection> sMasterDisplayName("sMasterDisplayName", "Master");
+BGSDefaultObject KeywordStimpakObject("KeywordStimpakObject_DO", 4, "This keyword is used to identify any stimpak-like objects.");
+
+BGSDefaultObject StimpakObject("StimpackObject_DO", 48,
+    "This is the object which is consumed when the player presses the Stimpak button in the menu.");
+
+BGSDefaultObject SuperStimpakObject("SuperStimpackObject_DO", 48,
+    "This is the object which is consumed when the player presses the Super Stimpak button in the menu.");
+
+BGSDefaultObject RadAwayObject("RadAwayObject_DO", 48,
+    "This is the object which is consumed when the player presses the RadAway button in the menu.");
+
+BGSDefaultObject RadXObject("RadXObject_DO", 48,
+    "This is the object which is consumed when the player presses the RadX button in the menu.");
+
+BGSDefaultObject PipboyClean("PipboyCleanObject_DO", 29, "This is the cleaned version of the pipboy.");
+BGSDefaultObject PipboyDusty("PipboyDustyObject_DO", 29, "This is the pipboy object that is in the player's inventory until it's cleaned.");
+
+BGSDefaultObject PlayAnimOnActivateKeyword("PlayAnimOnActivateKeyword_DO", 4,
+    "When an object with this keyword is used by the player he will exit the pipboy and play an animation.");
+
+BGSDefaultObject StealthBoyObject("StealthBoyObject_DO", 48,
+    "This is the object which is consumed when the player presses the StealthBoy button in the menu.");
+
+BGSDefaultObject UnarmedPlayerWeapon_DO("UnarmedPlayerWeapon_DO", 43,
+    "The unarmed weapon used to calculate the player's displayed attack stats when no weapon is equipped.");
+
+BGSDefaultObject ShowWornItemsKeyword_DO("ShowWornItemsKeyword_DO", 4,
+    "This keyword will allow the teammate container menu to show worn items.");
 
 namespace MenuGameSettings {
 
@@ -882,17 +986,134 @@ bool IsStimpak(const TESForm &arForm) {
     return StimpakObject.QForm() && StimpakObject.QForm()->GetFormID() == arForm.GetFormID();
 }
 
+}  // namespace MenuGameSettings
+
+BGSDefaultObject RepairKitObject("RepairKitObject_DO", 48, "This is the object which is consumed when the player uses a repair kit.");
+BGSDefaultObject KeywordRepairKitObject("KeywordRepairKitObject_DO", 4, "This keyword is used to identify any repairkit-like objects.");
+BGSDefaultObject KeywordPlayerCanRepairKit("KeywordPlayerCanRepairKit_DO", 4, "This identifies a robot that can receive a repairkit.");
+
+namespace MenuGameSettings {
+
 bool IsRepairKit(const TESForm &arForm) {
     return RepairKitObject.QForm() && RepairKitObject.QForm()->GetFormID() == arForm.GetFormID();
 }
 
 }  // namespace MenuGameSettings
 
+BGSDefaultObject KeywordBasicPistol_DO("KeywordBasicPistol_DO", 4, "This keyword is used to identify any basic pistol weapons.");
+BGSDefaultObject KeywordLaserType_DO("KeywordLaserType_DO", 4, "This keyword is used to identify any laser-type weapons.");
+BGSDefaultObject KeywordPlasmaType_DO("KeywordPlasmaType_DO", 4, "This keyword is used to identify any plasma-type weapons.");
+BGSDefaultObject KeywordShotgun_DO("KeywordShotgun_DO", 4, "This keyword is used to identify any shotgun weapons.");
+BGSDefaultObject KeywordBasicRifle_DO("KeywordBasicRifle_DO", 4, "This keyword is used to identify any basic rifle weapons.");
+BGSDefaultObject KeywordAssaultRifle_DO("KeywordAssaultRifle_DO", 4, "This keyword is used to identify any assault rifle weapons.");
+BGSDefaultObject KeywordGaussRifle_DO("KeywordGaussRifle_DO", 4, "This keyword is used to identify any gauss rifle weapons.");
+BGSDefaultObject KeywordLaserMusket_DO("KeywordLaserMusket_DO", 4, "This keyword is used to identify any laser musket weapons.");
+BGSDefaultObject Keyword1HMeleeWeap_DO("Keyword1HMeleeWeap_DO", 4, "This keyword is used to identify any one-handed melee weapons.");
+BGSDefaultObject Keyword2HMeleeWeap_DO("Keyword2HMeleeWeap_DO", 4, "This keyword is used to identify any two handed melee weapons.");
+BGSDefaultObject KeywordH2HWeap_DO("KeywordH2HWeap_DO", 4, "This keyword is used to identify any hand-to-hand weapons.");
+
+BGSDefaultObject KeywordMissileLauncher_DO("KeywordMissileLauncher_DO", 4,
+    "This keyword is used to identify the Missile Launcher and variants.");
+
+BGSDefaultObject KeywordFatman_DO("KeywordFatman_DO", 4, "This keyword is used to identify the Fatman and variants.");
+BGSDefaultObject KeywordMinigun_DO("KeywordMinigun_DO", 4, "This keyword is used to identify the Minigun and variants.");
+BGSDefaultObject KeywordGatlingLaser_DO("KeywordGatlingLaser_DO", 4, "This keyword is used to identify the Gatling Laser and variants.");
+BGSDefaultObject KeywordCryolator_DO("KeywordCryolator_DO", 4, "This keyword is used to identify the Cryolator and variants.");
+BGSDefaultObject KeywordFlamer_DO("KeywordFlamer_DO", 4, "This keyword is used to identify the Flamer and variants.");
+BGSDefaultObject KeywordFlareGun_DO("KeywordFlareGun_DO", 4, "This keyword is used to identify the Flare Gun and variants.");
+BGSDefaultObject KeywordGammaGun_DO("KeywordGammaGun_DO", 4, "This keyword is used to identify the Gamma Gun and variants.");
+BGSDefaultObject KeywordJunkJet_DO("KeywordJunkJet_DO", 4, "This keyword is used to identify the Junk Jet and variants.");
+BGSDefaultObject KeywordRailwayRifle_DO("KeywordRailwayRifle_DO", 4, "This keyword is used to identify the Railway Rifle and variants.");
+BGSDefaultObject KeywordSyringer_DO("KeywordSyringer_DO", 4, "This keyword is used to identify the Syringer and variants.");
+BGSDefaultObject KeywordBroadsider_DO("KeywordBroadsider_DO", 4, "This keyword is used to identify the Broadsider and variants.");
+BGSDefaultObject KeywordAlienBlaster_DO("KeywordAlienBlaster_DO", 4, "This keyword is used to identify the Alien Blaster and variants.");
+BGSDefaultObject KeywordRipper_DO("KeywordRipper_DO", 4, "This keyword is used to identify the Ripper and variants.");
+BGSDefaultObject KeywordShishkebab_DO("KeywordShishkebab_DO", 4, "This keyword is used to identify the Shishkebab and variants.");
+BGSDefaultObject KeywordBottlecapMine_DO("KeywordBottlecapMine_DO", 4, "This keyword is used to identify any bottlecap mine weapons.");
+BGSDefaultObject KeywordCryoGrenade_DO("KeywordCryoGrenade_DO", 4, "This keyword is used to identify any cryo grenade weapons.");
+BGSDefaultObject KeywordCryoMine_DO("KeywordCryoMine_DO", 4, "This keyword is used to identify any cryo mine weapons.");
+BGSDefaultObject KeywordPulseGrenade_DO("KeywordPulseGrenade_DO", 4, "This keyword is used to identify any pulse grenade weapons.");
+BGSDefaultObject KeywordPulseMine_DO("KeywordPulseMine_DO", 4, "This keyword is used to identify any pulse mine weapons.");
+BGSDefaultObject KeywordPlasmaGrenade_DO("KeywordPlasmaGrenade_DO", 4, "This keyword is used to identify any plasma grenade weapons.");
+BGSDefaultObject KeywordPlasmaMine_DO("KeywordPlasmaMine_DO", 4, "This keyword is used to identify any plasma mine weapons.");
+
+BGSDefaultObject KeywordMolotovCocktail_DO("KeywordMolotovCocktail_DO", 4,
+    "This keyword is used to identify any molotov cocktail weapons.");
+
+BGSDefaultObject KeywordNukaGrenade_DO("KeywordNukaGrenade_DO", 4, "This keyword is used to identify any nuka grenade weapons.");
+BGSDefaultObject KeywordNukaMine_DO("KeywordNukaMine_DO", 4, "This keyword is used to identify any nuka mine weapons.");
+BGSDefaultObject PerkImmuneFire("PerkImmuneFire_DO", 95, "Perk indicating an actor is immune to fire.");
+BGSDefaultObject PerkImmuneCold("PerkImmuneCold_DO", 95, "Perk indicating an actor is immune to cold.");
+BGSDefaultObject PerkImmuneRadiation("PerkImmuneRadiation_DO", 95, "Perk indicating an actor is immune to radiation.");
+BGSDefaultObject PerkImmunePoison("PerkImmunePoison_DO", 95, "Perk indicating an actor is immune to poison.");
+BGSDefaultObject PerkBulletPenetration("PerkBulletPenetration_DO", 95, "Perk indicating an actor's bullets penetrate geometry.");
+
+BGSDefaultObject WorkshopLocRefType_DO("WorkshopLocRefType_DO", 5,
+    "Keyword used to mark a special ref in a given location as the workshop container for that location.");
+
+BGSDefaultObject MapMarkerRefType_DO("MapMarkerRefType_DO", 5,
+    "Keyword used to mark a special ref in a given location as the map marker for that location.");
+
+BGSDefaultObject MapMarkerRaider_DO("MapMarkerRaider_DO", 4, "This is a map marker for a raider settlement.");
+BGSDefaultObject MapMarkerVassal_DO("MapMarkerVassal_DO", 4, "This is a map marker for a vassal settlement.");
+BGSDefaultObject MapMarkerAlwaysExclude_DO("MapMarkerAlwaysExclude_DO", 4, "This is a map marker that should never be shown.");
+
+BGSDefaultObject NoFirstTimeLootKeyword_DO("NoFirstTimeLootKeyword_DO", 4,
+    "This object will not be removed from a dead actor the first time the player loots the body.");
+
+BGSDefaultObject VaultSuit_DO("VaultSuit_DO", 4, "This piece of armor is a vault suit.");
+BGSDefaultObject HoloTapeFSound_DO("HoloTapeFXSound_DO", 132, "Sound played when holo tape starts playing.");
+
+BGSDefaultObject FastTravelSkipEncumberanceTest_DO("FastTravelSkipEncumberanceTest_DO", 98,
+    "When this actor value is not 0 the over encumbered test will be ignored for fast travel.");
+
 SettingT<GameSettingCollection> sImmortalModeDeath("sImmortalModeDeath", "Player would have died.");
+
+BGSDefaultObject ImmortalModeKillSound_DO("ImmortalModeKillSound_DO", 132,
+    "Sound played when the player would have been killed while in Immortal Mode.");
+
 SettingT<GameSettingCollection> fScopeEnteringFadeInSec("fScopeEnteringFadeInSec", 0.25f);
 SettingT<GameSettingCollection> fScopeEnteringFadeOutSec("fScopeEnteringFadeOutSec", 0.75f);
 SettingT<GameSettingCollection> fScopeExitingFadeInSec("fScopeExitingFadeInSec", 0.25f);
 SettingT<GameSettingCollection> fScopeExitingFadeOutSec("fScopeExitingFadeOutSec", 0.25f);
+BGSDefaultObject IronSightsSoundDefaultIn("IronSightsSoundDefaultIn", 132, "Default sound played when entering iron sights");
+BGSDefaultObject IronSightsSoundDefaultOut("IronSightsSoundDefaultOut", 132, "Default sound played when exiting iron sights");
+BGSDefaultObject IronSightsSoundWeaponAIn("IronSightsSoundWeaponAIn", 132, "Sound played when entering iron sights with Weapon A");
+BGSDefaultObject IronSightsSoundWeaponAOut("IronSightsSoundWeaponAOut", 132, "Sound played when exiting iron sights with Weapon A");
+BGSDefaultObject IronSightsSoundWeaponBIn("IronSightsSoundWeaponBIn", 132, "Sound played when entering iron sights with Weapon B");
+BGSDefaultObject IronSightsSoundWeaponBOut("IronSightsSoundWeaponBOut", 132, "Sound played when exiting iron sights with Weapon B");
+BGSDefaultObject IronSightsSoundWeaponCIn("IronSightsSoundWeaponCIn", 132, "Sound played when entering iron sights with Weapon C");
+BGSDefaultObject IronSightsSoundWeaponCOut("IronSightsSoundWeaponCOut", 132, "Sound played when exiting iron sights with Weapon C");
+BGSDefaultObject IronSightsSoundWeaponDIn("IronSightsSoundWeaponDIn", 132, "Sound played when entering iron sights with Weapon D");
+BGSDefaultObject IronSightsSoundWeaponDOut("IronSightsSoundWeaponDOut", 132, "Sound played when exiting iron sights with Weapon D");
+BGSDefaultObject IronSightsSoundWeaponEIn("IronSightsSoundWeaponEIn", 132, "Sound played when entering iron sights with Weapon E");
+BGSDefaultObject IronSightsSoundWeaponEOut("IronSightsSoundWeaponEOut", 132, "Sound played when exiting iron sights with Weapon E");
+BGSDefaultObject IronSightsSoundWeaponFIn("IronSightsSoundWeaponFIn", 132, "Sound played when entering iron sights with Weapon F");
+BGSDefaultObject IronSightsSoundWeaponFOut("IronSightsSoundWeaponFOut", 132, "Sound played when exiting iron sights with Weapon F");
+
+BGSDefaultObject IronSightsSoundWeaponAKeyword("IronSightsSoundWeaponAKeyword", 4,
+    "Keyword used to identify weapons that play iron sights sounds");
+
+BGSDefaultObject IronSightsSoundWeaponBKeyword("IronSightsSoundWeaponBKeyword", 4,
+    "Keyword used to identify weapons that play iron sights sounds");
+
+BGSDefaultObject IronSightsSoundWeaponCKeyword("IronSightsSoundWeaponCKeyword", 4,
+    "Keyword used to identify weapons that play iron sights sounds");
+
+BGSDefaultObject IronSightsSoundWeaponDKeyword("IronSightsSoundWeaponDKeyword", 4,
+    "Keyword used to identify weapons that play iron sights sounds");
+
+BGSDefaultObject IronSightsSoundWeaponEKeyword("IronSightsSoundWeaponEKeyword", 4,
+    "Keyword used to identify weapons that play iron sights sounds");
+
+BGSDefaultObject IronSightsSoundWeaponFKeyword("IronSightsSoundWeaponFKeyword", 4,
+    "Keyword used to identify weapons that play iron sights sounds");
+
+BGSDefaultObject HardcoreModeSettingsFormList("HardcoreModeSettingsFormList", 94, "Form list for hard core settings");
+
+BGSDefaultObject HC_ActorValueCausesAlchemyItemRepopulateList("HC_ActorValueCausesAlchemyItemRepopulateList", 94,
+    "Form list for actor values that update pipboy alchemy stats display");
+
 SettingT<GameSettingCollection> sModMenuCannotDetach("sModMenuCannotDetach", "Mod cannot be detached.");
 SettingT<GameSettingCollection> sModMenuNone("sModMenuNone", "None");
 SettingT<GameSettingCollection> sModMenuNoArmorToMod("sModMenuNoArmorToMod", "You have no armor to modify.");
@@ -901,10 +1122,84 @@ SettingT<GameSettingCollection> sModMenuNoPowerArmorToMod("sModMenuNoPowerArmorT
 SettingT<GameSettingCollection> sScrapItem("sScrapItem", "Scrap item?");
 SettingT<GameSettingCollection> sExitWorkbenchMenu("sExitWorkbenchMenu", "Exit Workbench?");
 SettingT<GameSettingCollection> sModMenuCannotBuild("sModMenuCannotBuild", "Requirements not met.");
+
+BGSDefaultObject ModMenuSlotKeywordList("ModMenuSlotKeywordList", 94,
+    "This form list should contain keywords for all possible slots, in the order they should appear in the menu.");
+
 SettingT<GameSettingCollection> fWorkbenchExperienceMult("fWorkbenchExperienceMult", 0.5f);
 SettingT<GameSettingCollection> fWorkbenchExperienceBase("fWorkbenchExperienceBase", 0.0f);
 SettingT<GameSettingCollection> fWorkbenchExperienceMax("fWorkbenchExperienceMax", 200.0f);
+
+BGSDefaultObject RobotModMenuBaseBot("RobotModMenuBaseBot", 45,
+    "This is the robot used for the robot mod menu if the player has no follower.");
+
 SettingT<GameSettingCollection> sBaseBot("sBaseBot", "Construct new bot.");
 SettingT<GameSettingCollection> sSelectBotToMod("sSelectBotToMod", "Select Bot:");
 SettingT<GameSettingCollection> sPresenceInMenu("sPresenceInMenu", "In Menu");
 SettingT<GameSettingCollection> sPresencePlayingLevel("sPresencePlayingLevel", "Level: %d");
+
+BGSDefaultObject RobotWorkBench_Codsworth("RobotWorkBench_Codsworth", 45,
+    "A form Robot Workbench utilizes to check for replacing mods upon entering the build a bot menu");
+
+BGSDefaultObject RobotWorkBench_CodsworthOriginalModList("RobotWorkBench_CodsworthOriginalModList", 94,
+    "Mods attached to the original Codsworth reference.");
+
+BGSDefaultObject RobotWorkBench_CodsworthReplacementModList("RobotWorkBench_CodsworthReplacementModList", 94,
+    "DLC01 mods which should replace the mods contained in the CodsworthOriginalModList default object.  Order of mods should match between the two lists.");
+
+BGSDefaultObject RobotWorkBench_Curie("RobotWorkBench_Curie", 45,
+    "A form Robot Workbench utilizes to check for replacing mods upon entering the build a bot menu");
+
+BGSDefaultObject RobotWorkBench_CurieOriginalModList("RobotWorkBench_CurieOriginalModList", 94,
+    "Mods attached to the original Curie reference.");
+
+BGSDefaultObject RobotWorkBench_CurieReplacementModList("RobotWorkBench_CurieReplacementModList", 94,
+    "DLC01 mods which should replace the mods contained in the RobotWorkBench_CurieOriginalModList default object.  Order of mods should match between the two lists.");
+
+BGSDefaultObject RobotWorkBench_RaceChangeList("RobotWorkBench_RaceChangeList", 94,
+    "A list of races which are changed to when a mod is selected from the RobotWorkBench_ModRaceChangeList form list.");
+
+BGSDefaultObject RobotWorkBench_ModRaceChangeList("RobotWorkBench_ModRaceChangeList", 94,
+    "List of lists of mods correspond to races held in RobotWorkBench_RaceChangeList.");
+
+BGSDefaultObject RobotWorkBench_ModExclusionList("RobotWorkBench_ModExclusionList", 94,
+    "A list of mods which when added to a bot cause the removal of the corresponding entry in RobotWorkBench_ModExclusionRemovalList.");
+
+BGSDefaultObject RobotWorkBench_ModExclusionRemovalList("RobotWorkBench_ModExclusionRemovalList", 94,
+    "A list of mods which are removed when the corresponding mod from  RobotWorkBench_ModExclusionList is added to the bot.");
+
+BGSDefaultObject RobotWorkBench_TopSlotList("RobotWorkBench_TopSlotList", 94, "A list of attach points used to fill the top level slots.");
+
+BGSDefaultObject RobotWorkBench_SlotSubLists("RobotWorkBench_SlotSubLists", 94,
+    "A list of form lists used to fill the second level of slots.");
+
+BGSDefaultObject RobotWorkBench_ModIndexPrefixLists("RobotWorkBench_ModIndexPrefixLists", 94,
+    "A list of form lists used to define the prefixes for a mod at a particular index in the mod list menu.");
+
+BGSDefaultObject RobotWorkBench_ModIndexPrefix_ModSlotOnly("RobotWorkBench_ModIndexPrefix_ModSlotOnly", 4,
+    "Keyword that can be added to the entries of RobotWorkBench_ModIndexPrefixLists to indicate the prefix should only be shown for mods without entries selected.");
+
+BGSDefaultObject RobotWorkBench_TorsoKeyword("RobotWorkBench_TorsoKeyword", 4,
+    "Keyword used to build list of torso mods for the Robot Workbench.");
+
+BGSDefaultObject RobotWorkBench_LegsKeyword("RobotWorkBench_LegsKeyword", 4,
+    "Keyword used to build list of leg mods for the Robot Workbench.");
+
+BGSDefaultObject RobotWorkBench_EquipWeapFirstKeywordList("RobotWorkBench_EquipWeapFirstKeywordList", 94,
+    "List of keywords used to equipped weapons first in the Robot Workbench.");
+
+BGSDefaultObject RobotWorkBench_ModIndexAssignmentList("RobotWorkBench_ModIndexAssignmentList", 94,
+    "A list of form lists used to specify mods which can only be placed at certain indices.");
+
+BGSDefaultObject RobotWorkBench_DefaultBotRecipe("RobotWorkBench_DefaultBotRecipe", 143, "Recipe to build the default bot.");
+
+namespace {
+
+BGSDefaultObject AtomicCommand_HolotapeGame_DO("AtomicCommand_HolotapeGame_DO", 50, "Atomic Command Holotape Game");
+BGSDefaultObject ZetaInvaders_HolotapeGame_DO("ZetaInvaders_HolotapeGame_DO", 50, "Zeta Invaders Holotape Game");
+BGSDefaultObject Pipfall_HolotapeGame_DO("Pipfall_HolotapeGame_DO", 50, "Pipfall Holotape Game");
+BGSDefaultObject RedMenace_HolotapeGame_DO("RedMenace_HolotapeGame_DO", 50, "Red Menace Holotape Game");
+BGSDefaultObject Grognak_HolotapeGame_DO("Grognak_HolotapeGame_DO", 50, "Grognak Holotape Game");
+BGSDefaultObject DLC_HolotapeGame1_DO("DLC_HolotapeGame1_DO", 50, "Future Use Holotape Game");
+
+}  // namespace

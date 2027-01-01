@@ -23,25 +23,6 @@ Object* hkStringPtr_ctor_2(Object* apThis, unsigned __int64 auiArg1, unsigned in
 }
 }   // namespace f4m_1414b0120
 
-// @f4 0x1414b0140
-// hkStringPtr::hkStringPtr   hkstringptr.cpp:76
-namespace f4m_1414b0150 {
-// src: reasoned layout: a pointer cleared before assign_f runs
-struct Object_1414b0150 {
-    void* value;  // 00
-};
-
-void assign_f(void* object, void* a, int count);
-
-// src: reasoned; clears the pointer, calls assign_f with the other arguments, returns the object. Name unknown.
-Object_1414b0150* hkStringPtr_ctor_3(Object_1414b0150* object, void* a, int count)
-{
-    object->value = 0;
-    assign_f(object, a, count);
-    return object;
-}
-}   // namespace f4m_1414b0150
-
 // @f4 0x1414b0170
 // hkStringPtr::hkStringPtr   hkstringptr.cpp:82
 namespace f4m_1414b0180 {
@@ -58,31 +39,6 @@ uint64_t* hkStringPtr_ctor_4(uint64_t* counter, void** src)
     return counter;
 }
 }   // namespace f4m_1414b0180
-
-// @f4 0x1414b01b0
-// hkStringPtr::~hkStringPtr   hkstringptr.cpp:91
-namespace f4m_1414b01c0 {
-void assign_f(void* a_object, int a_start, int a_count);
-
-// Calls assign_f on the object with 0 and -1 (from the start, no limit).
-void hkStringPtr_dtor(void* a_object)
-{
-	assign_f(a_object, 0, -1);
-}
-}   // namespace f4m_1414b01c0
-
-// @f4 0x1414b01d0
-// hkStringPtr::operator=   hkstringptr.cpp:96
-namespace f4m_1414b01e0 {
-void assign_f(void* object, void* a, int count);
-
-// src: reasoned; assign_f with count -1 (whole string), returns the object. Name unknown.
-void* hkStringPtr_op_assign(void* object, void* a)
-{
-    assign_f(object, a, -1);
-    return object;
-}
-}   // namespace f4m_1414b01e0
 
 // @f4 0x1414b0200
 // hkStringPtr::operator=   hkstringptr.cpp:102

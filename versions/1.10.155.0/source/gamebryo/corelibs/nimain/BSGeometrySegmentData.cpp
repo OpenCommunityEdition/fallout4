@@ -1,10 +1,13 @@
 #include <string.h>
 #include "bscore/bsthashmap.h"
+#include "bspathfinding/bsnavmeshprimitives.h"
+#include "bssystem/bsfixedstring.h"
 #include "bssystem/bstsmartpointer.h"
 #include "gamebryo/corelibs/nimain/bsgeometrysegmentdata.h"
 #include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
+#include "gamebryo/corelibs/nisystem/nibinarystream.h"
 
 namespace CreateNS_BSGeometrySegmentData {
 
@@ -13,6 +16,9 @@ NiObject *Create() {
 }
 
 }  // namespace CreateNS_BSGeometrySegmentData
+
+const BSFixedString BSGeometrySegmentFlagData::SegmentBoneDefaultC("Generic");
+const BSFixedString BSGeometrySegmentFlagData::SegmentBoneDisabledC("Disabled");
 
 BSGeometrySegmentData::BSGeometrySegmentData(unsigned int auiNumSegments, unsigned int auiTotalPrimitives) : pSegments(0),
                                              pSegmentDrawData(0), uiSegToZeroMap(0) {
@@ -39,6 +45,23 @@ void BSGeometrySegmentData::LinkObject(NiStream &kStream) {
 
 bool BSGeometrySegmentData::RegisterStreamables(NiStream &kStream) {
     return NiObject::RegisterStreamables(kStream);
+}
+
+void BSGeometrySegmentData::SaveBinary(NiStream &kStream) {
+    RemoveEmptySubSegments();
+    NiObject::SaveBinary(kStream);
+    NiStreamSaveBinary(kStream, uiTotalNumPrimitives);
+    NiStreamSaveBinary(kStream, uiNumSegments);
+    NiStreamSaveBinary(kStream, uiTotalNumSegments);
+    for (unsigned int uiarrayIndex = 0; uiarrayIndex < uiTotalNumSegments; ++uiarrayIndex) {
+        Segment *pSegment = &pSegments[uiarrayIndex];
+        kStream.Ostr().Write(pSegment, 4);
+        NiStreamSaveBinary(kStream, pSegment->uiNumPrimitives);
+        NiStreamSaveBinary(kStream, pSegment->uiParentArrayIndex);
+        NiStreamSaveBinary(kStream, pSegment->uiChildCount);
+    }
+    if (spSharedData.GetPtr())
+        spSharedData->SaveBinary(kStream);
 }
 
 bool BSGeometrySegmentData::IsEqual(NiObject *pkObject) {

@@ -15,8 +15,10 @@
 #include "bsdevices/xprefsettings.h"
 #include "bshavok/bhkworld.h"
 #include "bshavok/bhkworldm.h"
+#include "bsmain/bspointerhandle.h"
 #include "bsmain/bswindmodifier.h"
 #include "bsmain/iomanager.h"
+#include "bsmain/iomanagerdef.h"
 #include "bsmain/queuedfiles.h"
 #include "bsmain/setting.h"
 #include "bsmain/xinisetting.h"
@@ -28,6 +30,8 @@
 #include "game/ai/actor.h"
 #include "game/ai/bgsplayerevents.h"
 #include "game/ai/playercharacter.h"
+#include "game/ai/processlists.h"
+#include "game/misc/calendar.h"
 #include "gamebryo/corelibs/nimain/bsgeometry.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/ninode.h"
@@ -66,10 +70,6 @@
 #include "shared/tesforms/world/tesobjectcell.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
 #include "shared/tesforms/world/tesworldspace.h"
-#ifdef BETAVERSION
-#include "bssystemmonitor/bssystemmonitor.h"
-#include "game/misc/robothelper.local.h"
-#endif
 
 namespace LoadingStatusChanged { BSTEventSource<LoadingStatusChanged::Event> &QEventSource(); }
 namespace BSTextureDB { void PurgeUnusedTextures(bool abFullFlush); }
@@ -95,15 +95,40 @@ namespace { extern BSTArray<TESObjectCELL *, BSTArrayHeapAllocator> TransitionCe
 namespace { extern BSTArray<TESObjectCELL *, BSTArrayHeapAllocator> PreloadedExtCellA; }
 extern __declspec(thread) MEM_CONTEXT etMemContextS;
 int BSsprintf(char *, unsigned __int64, const char *, ...);
+extern NiPointer<PlayerCharacter> pPlayer;
 
 #ifdef BETAVERSION
 namespace { extern bool bdisplayCollisionGeometry; }
 namespace TACEvents { BSTEventSource<TACEvent> &QEventSource(); }
 #endif
 
+SettingT<INISettingCollection> bPreemptivelyUnloadCells("bPreemptivelyUnloadCells:General", false);
+SettingT<INISettingCollection> iInteriorBufferSize("uInterior Cell Buffer:General", 3u);
 SettingT<INISettingCollection> iNumHWThreads("iNumHWThreads:General", 4);
+SettingT<INISettingCollection> bMinimizeCachedExteriors("bMinimizeCachedExteriors:General", false);
+SettingT<INISettingCollection> bShowLoadingAreaMessage("bShowLoadingAreaMessage:General", false);
+SettingT<INISettingCollection> sEnvReduceColor("sEnvReduceColor:Weather", "255,255,255,255");
+SettingT<INISettingCollection> sLerpCloseColor("sLerpCloseColor:Weather", "255,255,255,255");
+SettingT<INISettingCollection> sBumpFadeColor("sBumpFadeColor:Weather", "255,255,255,255");
+SettingT<INISettingCollection> fAlphReduce("fAlphaReduce:Weather", 1.0f);
+SettingT<INISettingCollection> fHavokMoveLimitMass("fMoveLimitMass:HAVOK", 95.0f);
+SettingT<INISettingCollection> bAddBipedWhenKeyframed("bAddBipedWhenKeyframed:HAVOK", false);
+SettingT<INISettingCollection> fMaxPickTime("fMaxPickTime:HAVOK", 0.003f);
+SettingT<INISettingCollection> fMaxPickTimeVATS("fMaxPickTimeVATS:HAVOK", 0.03f);
+SettingT<INISettingCollection> fMaxPickTimeDebug("fMaxPickTimeDebug:HAVOK", 0.06f);
+SettingT<INISettingCollection> fMaxPickTimeDebugVATS("fMaxPickTimeDebugVATS:HAVOK", 0.6f);
+SettingT<INISettingCollection> iEntityBatchRemoveRate("iEntityBatchRemoveRate:HAVOK", 100);
+SettingT<GameSettingCollection> fDebrisMinExtent("fDebrisMinExtent", 2.0f);
+SettingT<GameSettingCollection> fDebrisMaxVelocity("fDebrisMaxVelocity", 25.0f);
+SettingT<INISettingCollection> fDistanceMultiplier("fDistanceMultiplier:LOD", 1.0f);
+SettingT<INISettingCollection> fFadeOutThreshold("fFadeOutThreshold:LOD", 0.3f);
+SettingT<INISettingCollection> fFadeInThreshold("fFadeInThreshold:LOD", 0.7f);
+SettingT<INISettingCollection> fFadeInTime("fFadeInTime:LOD", 1.2f);
+SettingT<INISettingCollection> fFadeOutTime("fFadeOutTime:LOD", 2.0f);
 SettingT<INISettingCollection> fFadeToBlackFadeSeconds("fFadeToBlackFadeSeconds:Interface", 1.0f);
 SettingT<INISettingCollection> fMinSecondsForLoadFadeIn("fMinSecondsForLoadFadeIn:Interface", 1.5f);
+SettingT<INISettingCollection> bCheckPurgedTextureList("bCheckPurgedTextureList:General", false);
+SettingT<INISettingCollection> bQueueWarnings("bQueueWarnings:General", false);
 SettingT<INISettingCollection> bUseMultiThreadedTrees("bUseMultiThreadedTrees:BackgroundLoad", true);
 SettingT<INISettingCollection> TES::bSelectivePurgeUnusedOnFastTravel("bSelectivePurgeUnusedOnFastTravel:BackgroundLoad", false);
 SettingT<GameSettingCollection> fCharacterControllerMultipleStepSpeed("fCharacterControllerMultipleStepSpeed", 25.0f);
@@ -221,6 +246,9 @@ void OptimizationData::Reset() {
     iGetLandTexLastX = 0x7FFFFFFF;
     iGetLandTexLastY = 0x7FFFFFFF;
 }
+
+BSTArray<TESObjectCELL *, BSTArrayHeapAllocator> TransitionCellA;
+BSTArray<TESObjectCELL *, BSTArrayHeapAllocator> PreloadedExtCellA;
 
 }  // namespace
 
@@ -627,30 +655,6 @@ BSEventNotifyControl TES::ProcessEvent(const BSResource::Archive2::StreamOpenedE
     return Continue;
 }
 
-namespace {
-
-#ifdef BETAVERSION
-void FrameDataCapture::StartFrameDataCapture() {
-    StartTime = 0;
-    MaxTriCount = 0;
-    MaxDrawCalls = 0;
-    MaxVisibleLights = 0;
-    MaxShadowLights = 0;
-    MaxComputeLights = 0;
-    MaxFadeNodeUpdates = 0;
-    FramesCaptured = 0;
-    FramesCPU = 0;
-    FramesGPU = 0;
-    TotalTime = 0.0f;
-    TotalTimeCPU = 0.0f;
-    TotalTimeGPU = 0.0f;
-    CameraPosition = NiPoint3::ZERO;
-    BSSystemMonitor::RegisterSink(this);
-}
-#endif
-
-}  // namespace
-
 void TES::SetShowLandBorders(bool abShow) {
     bShowLANDborders = abShow;
 }
@@ -660,6 +664,13 @@ void TES::ToggleCollisionGeometry() {
     bool bBdisplayCollisionGeometry = bdisplayCollisionGeometry;
     bdisplayCollisionGeometry = !bBdisplayCollisionGeometry;
     ShowCollisionGeometry(!bBdisplayCollisionGeometry);
+}
+
+void TES::ShowWaterCurrentGeometry(bool abShow) {
+    if (pInteriorCell)
+        pInteriorCell->ShowWaterCurrentGeometry(abShow);
+    else
+        pGridCellA->ShowWaterCurrentGeometry(abShow);
 }
 #endif
 
@@ -806,6 +817,12 @@ void TES::PreloadInterior(TESObjectCELL *apCell) {
     pExteriorCellLoader->QueueCellLoad(apCell, 0, 0, 0, true, IO_TASK_PRIORITY_VERY_LOW, false);
 }
 
+namespace {
+
+BSTArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, BSTArrayHeapAllocator> LoadedQueuedRefArray;
+
+}  // namespace
+
 void TES::InitGridCellArray(bool abInitStatics) {
     if (pGridCellA)
         delete pGridCellA;
@@ -869,6 +886,23 @@ RunCellTestFunctor::RunCellTestFunctor(unsigned __int64 auiCellTestStartTime, un
                                        uiCellTestStartTime(auiCellTestStartTime), uiOptions(auiOptions) {}
 
 }  // namespace
+
+void TES::TestCell(TESObjectCELL *apCELL, unsigned int auiValue, unsigned __int64 aiValue) {
+    if (apCELL) {
+        GetTickCount64();
+        pPlayer->CenterOnCell(0, apCELL);
+        pIOManager->LoadQueuedPriority(IO_TASK_PRIORITY_VERY_LOW);
+        GetTickCount64();
+        GetTickCount64();
+        Calendar::QInstance().Update(120.0f);
+        ProcessLists::QInstance().ChangeProcessLevelTempList();
+        ProcessLists::QInstance().UpdateProcessLists();
+        ProcessLists::QInstance().ChangeProcessLevelTempList();
+        ProcessLists::QInstance().ProcessInitPackageLocationsQueue();
+        ProcessLists::QInstance().ProcessInitAnimPositionQueue();
+        ProcessLists::QInstance().ProcessSyncPositionQueue();
+    }
+}
 
 void TES::UnloadAddonNodes() {
     spPreloadedAddonNodes = 0;

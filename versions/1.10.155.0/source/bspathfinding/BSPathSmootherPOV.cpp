@@ -5,6 +5,7 @@
 #include "bscore/memorymanager.h"
 #include "bscore/scrapheap.h"
 #include "bsmain/xinisetting.h"
+#include "bspathfinding/anglesincos.h"
 #include "bspathfinding/astarnode.h"
 #include "bspathfinding/bsfastnavmeshhandles.h"
 #include "bspathfinding/bspathsmootherpov.h"
@@ -15,6 +16,12 @@ SettingT<INISettingCollection> fPOVSmootherAvoidNodeCost("fPOVSmootherAvoidNodeC
 
 BSPathSmootherPOVSearch::~BSPathSmootherPOVSearch() {
 }
+
+namespace {
+
+unsigned __int64 GetKeyForNode(const BSPathSmootherPOV *apPOV, ANGLE_DIRECTION aeDirection) { return reinterpret_cast<unsigned __int64>(apPOV) + aeDirection; }
+
+}  // namespace
 
 void BSPathSmootherPOVSearch::BuildPOVList() {
     AddStartPOV();
@@ -84,6 +91,19 @@ bool BSPathSmootherPOVSearch::GetNodeConnections(const AStarNode<BSPathSmootherP
     CheckAndAddNodeConnections(AvoidNodeHelpers, apNode, arRetNodes);
     return true;
 }
+
+namespace {
+
+bool ValidateRotation(const AngleSinCosArc &arArcToTangent) {
+    AngleSinCos deltaAngle = arArcToTangent.End;
+    deltaAngle -= arArcToTangent.Start;
+    int iquadrant = deltaAngle.QQuadrant();
+    if (arArcToTangent.Dir == AD_CW)
+        iquadrant -= 2;
+    return static_cast<unsigned int>(iquadrant) <= 1;
+}
+
+}  // namespace
 
 bool BSPathSmootherPOVSearch::IsGoalNode(const AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink> *apNode) {
     return apNode->QNodeData().rPOV.eType == BSPathSmootherPOV::POV_TYPE_GOAL;

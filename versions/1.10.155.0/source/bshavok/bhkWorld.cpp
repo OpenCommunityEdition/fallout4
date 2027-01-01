@@ -1,6 +1,8 @@
 #include <xmmintrin.h>
 #include "bscore/bsautolock.h"
+#include "bscore/bscriticalsection.h"
 #include "bscore/bsreadwritelock.h"
+#include "bscore/bsspinlock.h"
 #include "bscore/bstarray.h"
 #include "bscore/memorymanager.h"
 #include "bshavok/bhknpcollisionobject.h"
@@ -69,6 +71,8 @@ bhkTaskSchedule::~bhkTaskSchedule() {}
 unsigned int bhkTaskSchedule::QTotalRuns() const {
     return TotalRuns;
 }
+
+BSCriticalSection bhkTaskSchedule::TaskArrayLock;
 
 void ProcessTaskScheduleFn(void *apData) {
     static_cast<bhkTaskSchedule *>(apData)->Process();
@@ -209,6 +213,8 @@ void hknpBSWorld::addConstraintBodyMapEntry(hknpWorld *apHknpWorld, const hknpCo
 namespace DeferredPhysicsWorld {
 
 void hknpBSScaleConvexShapeCommand::printCommand(hknpWorld *apHknpWorld, hkOstream &arOstream) const {}
+
+BSSpinLock ThreadRegisterationLock;
 
 }  // namespace DeferredPhysicsWorld
 

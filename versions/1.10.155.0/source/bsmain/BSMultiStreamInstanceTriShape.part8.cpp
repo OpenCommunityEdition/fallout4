@@ -136,17 +136,6 @@ void AddInstances(BSMultiStreamInstanceTriShape* shape, uint32_t count, const vo
 }
 }   // namespace f4m_141cc3430
 
-// @f4 0x141cc3640
-// BSMultiStreamInstanceTriShape::GetIsAddingInstances   bsmultistreaminstancetrishape.cpp:235
-namespace f4m_141cc3650 {
-struct Obj {
-    char m_pad_0x0[0x198];
-    void* m_value;
-};
-
-bool BSMultiStreamInstanceTriShape_GetIsAddingInstances(Obj* self) { return self->m_value != 0; }
-}   // namespace f4m_141cc3650
-
 // @f4 0x141cc43f0
 // BSMultiStreamInstanceTriShape::RemoveGroup   bsmultistreaminstancetrishape.cpp:518
 namespace f4m_141cc4400 {

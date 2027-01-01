@@ -35,6 +35,13 @@ namespace { extern NiPointer<BSFaceGenAnimationData> FaceAnimationDatas[30]; }
 
 namespace {
 
+NiPointer<NiAVObject> HeadTrackTargets[30];
+NiPointer<BSGeometry> EyesTracking[30];
+NiPointer<NiNode> EyeRotationParents[30];
+NiPointer<BSFaceGenAnimationData> FaceAnimationDatas[30];
+NiPointer<NiAVObject> spEyeTrackingDebugSphere[30];
+BSSpinLock EyeTrackingLock;
+
 void UpdateMinTimeOnTargetBeforeSaccade(const Setting &arSetting) {
     float fFloat = arSetting.Float();
     float fFloat2 = fEyeMaxTimeOnTargetBeforeSaccade.Float();

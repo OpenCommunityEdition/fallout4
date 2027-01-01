@@ -25,6 +25,7 @@
 #include "game/ai/combat/combatpath.h"
 #endif
 
+extern SettingT<GameSettingCollection> fCombatCheckRangedTargetInitialUpdateTime;
 extern SettingT<GameSettingCollection> fCombatRangedMovementInitialDelayTime;
 extern BSFixedString CombatMovementResource;
 
@@ -121,6 +122,10 @@ void CombatBehaviorCrouch::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) const {
 
 void CombatBehaviorCrouch::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
     CrouchTimer.LoadGame(apLoadGameBuffer);
+}
+
+void CombatBehaviorCheckRangedTarget::Enter() {
+    UpdateTimer.Reset(fCombatCheckRangedTargetInitialUpdateTime.Float());
 }
 
 void CombatBehaviorCheckRangedTarget::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) const {

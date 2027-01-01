@@ -5,10 +5,17 @@
 #include "havok/source/behavior/behavior/context/hkbcontext.h"
 #include "havok/source/behavior/behavior/event/hkbevent.h"
 #include "havok/source/behavior/behavior/node/hkbnode.h"
+#include "havok/source/behavior/behavior/variables/hkbvariablebindingset.h"
 #include "havok/source/behavior/custom/generator/gamebryosequence/bgsgamebryosequencegenerator.h"
 
 BGSGamebryoSequenceTrigger::BGSGamebryoSequenceTrigger() : m_fTime(0.0f) {
     m_Event.m_id = -1;
+}
+
+BGSGamebryoSequenceTrigger::BGSGamebryoSequenceTrigger(float afTime, int aiEventID) : m_fTime(afTime), m_Event(aiEventID) {
+}
+
+BGSGamebryoSequenceGenerator::~BGSGamebryoSequenceGenerator() {
 }
 
 hkbNode *BGSGamebryoSequenceGenerator::cloneNode(hkbBehaviorGraph &arHkbBehaviorGraph) const {

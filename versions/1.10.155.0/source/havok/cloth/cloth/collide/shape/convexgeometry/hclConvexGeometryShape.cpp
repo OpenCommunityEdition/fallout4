@@ -8,9 +8,17 @@
 
 void _createConvexGeometry(hkgpConvexHull &, const hkStridedVertices &, hkGeometry &, bool);
 
+void hclConvexGeometryShape::createConvexGeometry(const hkStridedVertices &a, hkGeometry &b, bool c) {
+    hkgpConvexHull buf;
+    _createConvexGeometry(buf, a, b, c);
+}
+
 void hclConvexGeometryShape::createConvexGeometry(const hkStridedVertices &arStridedVertices, hkGeometry &arGeometry,
                                                   hkArray<hkVector4f, hkContainerHeapAllocator> &arArray, bool abValue) {
     hkgpConvexHull kHkgpConvexHull;
     _createConvexGeometry(kHkgpConvexHull, arStridedVertices, arGeometry, abValue);
     kHkgpConvexHull.fetchPlanes(arArray);
+}
+
+hclConvexGeometryShape::~hclConvexGeometryShape() {
 }

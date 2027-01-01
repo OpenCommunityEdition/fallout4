@@ -7,13 +7,11 @@ namespace Scaleform { namespace GFx { struct __declspec(dllexport) StreamContext
 #include "scaleform/gfx/gfx_streamcontext.h"
 #include "scaleform/kernel/sf_allocator.h"
 #include "scaleform/kernel/sf_array.h"
-#include "scaleform/kernel/sf_file.h"
 
 template Scaleform::Array<char, 2, Scaleform::ArrayDefaultPolicy>::Array();
 template Scaleform::ArrayBase<Scaleform::ArrayData<char, Scaleform::AllocatorGH<char, 2>, Scaleform::ArrayDefaultPolicy>>::ArrayBase();
 template Scaleform::ArrayData<char, Scaleform::AllocatorGH<char, 2>, Scaleform::ArrayDefaultPolicy>::ArrayData();
 template Scaleform::ArrayDataBase<char, Scaleform::AllocatorGH<char, 2>, Scaleform::ArrayDefaultPolicy>::ArrayDataBase();
-template Scaleform::GFx::LogBase<Scaleform::GFx::Stream>::LogBase();
 template Scaleform::ArrayBase<Scaleform::ArrayData<char, Scaleform::AllocatorGH<char, 2>, Scaleform::ArrayDefaultPolicy>>::~ArrayBase();
 template Scaleform::ArrayData<char, Scaleform::AllocatorGH<char, 2>, Scaleform::ArrayDefaultPolicy>::~ArrayData();
 template Scaleform::ArrayDataBase<char, Scaleform::AllocatorGH<char, 2>, Scaleform::ArrayDefaultPolicy>::~ArrayDataBase();

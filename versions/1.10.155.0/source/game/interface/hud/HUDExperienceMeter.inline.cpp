@@ -98,6 +98,7 @@ template unsigned int BSTArray<BSTEventSink<ExperienceMeterDisplayEvent> *, BSTA
 template void BSTArray<BSTEventSink<BSTValueRequestEvent<ExperienceMeterDisplayEvent>> *, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTArray<BSTEventSink<ExperienceMeterDisplayEvent> *, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTOptional<ExperienceMeterDisplayData>::ClearValue();
+template BSTValueEventSink<ExperienceMeterDisplayEvent>::BSTEventValueData BSTValueEventSink<ExperienceMeterDisplayEvent>::CopyEventData(CopyEventDataAction);
 template void BSTOptional<ExperienceMeterDisplayData>::Create(ExperienceMeterDisplayData const &);
 template void BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<BSTValueRequestEvent<ExperienceMeterDisplayEvent>>>::Destroy(BSTGlobalEvent::EventSource<BSTValueRequestEvent<ExperienceMeterDisplayEvent>> *);
 template void BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<ExperienceMeterDisplayEvent>>::Destroy(BSTGlobalEvent::EventSource<ExperienceMeterDisplayEvent> *);

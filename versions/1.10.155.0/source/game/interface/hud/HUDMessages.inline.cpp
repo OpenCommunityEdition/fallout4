@@ -405,6 +405,8 @@ template void BSTOptional<ShowHUDMessageEvent>::ClearValue();
 template void BSTOptional<BSFixedString>::ClearValue();
 template void BSTValueEventSource<CanDisplayNextHUDMessage>::ClearValue();
 template void BSTValueEventSource<HasHUDMessagesEvent>::ClearValue();
+template BSTValueEventSink<HUDMessageDisplayDataEvent>::BSTEventValueData BSTValueEventSink<HUDMessageDisplayDataEvent>::CopyEventData(CopyEventDataAction);
+template BSTValueEventSink<HUDQuestVaultBoySwfName>::BSTEventValueData BSTValueEventSink<HUDQuestVaultBoySwfName>::CopyEventData(CopyEventDataAction);
 template void BSTOptional<ShowHUDMessageEvent>::Create(ShowHUDMessageEvent const &);
 template void BSTOptional<BSFixedString>::Create(BSFixedString const &);
 template void BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<ClearHUDMessagesEvent>>::Destroy(BSTGlobalEvent::EventSource<ClearHUDMessagesEvent> *);

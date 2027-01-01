@@ -7,6 +7,7 @@ namespace Scaleform { namespace Render { class __declspec(dllexport) MeshProvide
 namespace Scaleform { namespace Render { class __declspec(dllexport) MeshProvider_KeySupport; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) TransformerBase; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) MeshProvider_RCImpl; } }
+namespace Scaleform { namespace Render { struct __declspec(dllexport) MeshGenerator; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) ShapeDataInterface; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) ShapeMeshProvider; } }
 namespace Scaleform { namespace Render { struct __declspec(dllexport) Scale9GridTess; } }
@@ -48,6 +49,7 @@ namespace Scaleform { namespace Render { class __declspec(dllexport) Hairliner; 
 #include "scaleform/render/render_strokeraa.h"
 #include "scaleform/render/render_tessdefs.h"
 #include "scaleform/render/render_tessellator.h"
+#include "scaleform/render/render_tessgen.h"
 #include "scaleform/render/renderer2dimpl.h"
 
 // A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.

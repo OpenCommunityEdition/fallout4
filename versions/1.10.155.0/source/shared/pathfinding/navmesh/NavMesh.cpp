@@ -2,6 +2,7 @@
 #include <math.h>
 #include "bscore/bstarray.h"
 #include "bscore/memorymanager.h"
+#include "bsmain/setting.h"
 #include "bsmain/xinisetting.h"
 #include "bspathfinding/bsfastnavmeshhandles.h"
 #include "bspathfinding/bsnavmesh.h"
@@ -17,8 +18,11 @@
 #include "shared/pathfinding/navmeshinfo/navmeshinfo.h"
 #include "shared/pathfinding/navmeshinfo/navmeshinfomap.h"
 #include "shared/sharedenums.h"
+#include "shared/tesforms/world/tesobjectcell.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
 
+namespace { extern SettingT<INISettingCollection> uNavmeshTriangleCountInteriorWarnThreshold; }
+namespace { extern SettingT<INISettingCollection> uNavmeshTriangleCountWarnThreshold; }
 extern TES *tes;
 
 SettingT<INISettingCollection> bFixPortalEdgeindices("bFixPortalEdgeindices:NavMeshGeneration", false);
@@ -40,6 +44,12 @@ SettingT<INISettingCollection> uNavmeshTriangleCountWarnThreshold("uNavmeshTrian
 
 SettingT<INISettingCollection> uNavmeshTriangleCountInteriorWarnThreshold("uNavmeshTriangleCountInteriorWarnThreshold:NavMeshGeneration",
     5000u);
+
+unsigned int GetTriangleThresholdForCell(TESObjectCELL *apCell) {
+    if (apCell && apCell->GetFullySeen())
+        return uNavmeshTriangleCountInteriorWarnThreshold.UInt();
+    return uNavmeshTriangleCountWarnThreshold.UInt();
+}
 
 }  // namespace
 

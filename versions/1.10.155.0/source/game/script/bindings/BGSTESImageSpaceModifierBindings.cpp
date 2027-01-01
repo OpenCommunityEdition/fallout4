@@ -6,10 +6,6 @@
 
 #undef BS_FILE
 #define BS_FILE "g:\\_f4\\code\\gamesln\\game\\script\\bindings\\BGSTESImageSpaceModifierBindings.cpp"
-namespace GameScript { namespace { void mem_ImageSpaceModifier_Apply(BSScript::IVirtualMachine *, unsigned int, TESImageSpaceModifier *, float); }}
-namespace GameScript { namespace { void mem_ImageSpaceModifier_ApplyCrossFade(BSScript::IVirtualMachine *, unsigned int, TESImageSpaceModifier *, float); }}
-namespace GameScript { namespace { void mem_ImageSpaceModifier_PopTo(BSScript::IVirtualMachine *, unsigned int, TESImageSpaceModifier *, TESImageSpaceModifier *, float); }}
-namespace GameScript { namespace { void mem_ImageSpaceModifier_Remove(BSScript::IVirtualMachine *, unsigned int, TESImageSpaceModifier *); }}
 
 namespace GameScript { namespace {
 

@@ -3709,60 +3709,6 @@ bool BSConnectPoint_ConnectPointName_SuffixEqual(const NamedObject* first, const
 }
 }   // namespace f4m_141d6c480
 
-// @f4 0x142af72f0
-// `dynamic initializer for 'BSConnectPoint::ChildOrigin::TagS''   bsconnectpoint.cpp:1145
-namespace f4m_142af7300 {
-class BSFixedString;
-
-extern BSFixedString BSConnectPoint_ChildOrigin_TagS;
-extern BSFixedString* BSFixedString_ctor(BSFixedString* string, const char* text);
-extern int atexit_f(void (*callback)());
-extern void destroy_TagS();
-
-// src: The initializer's string literal supplies the name.
-void InitializeChildOriginFixedString()
-{
-    BSFixedString_ctor(&BSConnectPoint_ChildOrigin_TagS, "ChildOrigin");
-    atexit_f(destroy_TagS);
-}
-}   // namespace f4m_142af7300
-
-// @f4 0x142af7320
-// `dynamic initializer for 'BSConnectPoint::Children::TagS''   bsconnectpoint.cpp:191
-namespace f4m_142af7330 {
-class BSFixedString;
-
-extern BSFixedString BSConnectPoint_Children_TagS;
-extern BSFixedString* BSFixedString_ctor(BSFixedString* string, const char* text);
-extern int atexit_f(void (*callback)());
-extern void destroy_TagS_2();
-
-// src: The initializer's string literal supplies the name.
-void InitializeCPTFixedString()
-{
-    BSFixedString_ctor(&BSConnectPoint_Children_TagS, "CPT");
-    atexit_f(destroy_TagS_2);
-}
-}   // namespace f4m_142af7330
-
-// @f4 0x142af7350
-// `dynamic initializer for 'BSConnectPoint::Parents::TagS''   bsconnectpoint.cpp:939
-namespace f4m_142af7360 {
-class BSFixedString;
-
-extern BSFixedString BSConnectPoint_Parents_TagS;
-extern BSFixedString* BSFixedString_ctor(BSFixedString* string, const char* text);
-extern int atexit_f(void (*callback)());
-extern void destroy_TagS_3();
-
-// src: The initializer's string literal supplies the name.
-void InitializeCPAFixedString()
-{
-    BSFixedString_ctor(&BSConnectPoint_Parents_TagS, "CPA");
-    atexit_f(destroy_TagS_3);
-}
-}   // namespace f4m_142af7360
-
 // @f4 0x142af7380
 // `dynamic initializer for 'BSConnectPoint::ChildOrigin::ms_RTTI''   bsconnectpoint.cpp:1143
 namespace f4m_142af7390 {
@@ -3810,36 +3756,3 @@ void init_ms_RTTI_3()
     NiRTTI_ctor(&BSConnectPoint_Parents_ms_RTTI, "BSConnectPoint::Parents", &NiExtraData_ms_RTTI);
 }
 }   // namespace f4m_142af73d0
-
-// @f4 0x142bff9a0
-// `dynamic atexit destructor for 'BSConnectPoint::ChildOrigin::TagS''
-namespace f4m_142bff9b0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char BSConnectPoint_ChildOrigin_TagS;
-void BSFixedString_dtor(void *object);
-
-void destroy_TagS() { BSFixedString_dtor(&BSConnectPoint_ChildOrigin_TagS); }
-}   // namespace f4m_142bff9b0
-
-// @f4 0x142bff9b0
-// `dynamic atexit destructor for 'BSConnectPoint::Children::TagS''
-namespace f4m_142bff9c0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char BSConnectPoint_Children_TagS;
-void BSFixedString_dtor(void *object);
-
-void destroy_TagS_2() { BSFixedString_dtor(&BSConnectPoint_Children_TagS); }
-}   // namespace f4m_142bff9c0
-
-// @f4 0x142bff9c0
-// `dynamic atexit destructor for 'BSConnectPoint::Parents::TagS''
-namespace f4m_142bff9d0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char BSConnectPoint_Parents_TagS;
-void BSFixedString_dtor(void *object);
-
-void destroy_TagS_3() { BSFixedString_dtor(&BSConnectPoint_Parents_TagS); }
-}   // namespace f4m_142bff9d0

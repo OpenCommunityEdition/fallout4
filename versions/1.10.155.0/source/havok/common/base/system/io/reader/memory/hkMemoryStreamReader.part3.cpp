@@ -85,32 +85,6 @@ int hkMemoryStreamReader_skip(Buffer* b, int n)
 }
 }   // namespace f4m_141935960
 
-// @f4 0x1419359a0
-// hkMemoryStreamReader::peek   hkmemorystreamreader.cpp:65
-namespace f4m_1419359b0 {
-struct Stream_1419359b0
-{
-    uint64_t unk00;           
-    uint64_t unk08;           
-    const uint8_t* data;      
-    int32_t position;         
-    int32_t size;             
-};
-
-void hkMemUtil_memCpy(void* destination, const void* source, int32_t count);
-
-int32_t hkMemoryStreamReader_peek(Stream_1419359b0* stream, void* destination, int32_t requested)
-{
-    int32_t position = stream->position;
-    int32_t count = requested;
-    int32_t remaining = stream->size - position;
-    if (remaining < count)
-        count = remaining;
-    hkMemUtil_memCpy(destination, stream->data + position, count);
-    return count;
-}
-}   // namespace f4m_1419359b0
-
 // @f4 0x1419359e0
 // hkMemoryStreamReader::seek   hkmemorystreamreader.cpp:72
 namespace f4m_1419359f0 {

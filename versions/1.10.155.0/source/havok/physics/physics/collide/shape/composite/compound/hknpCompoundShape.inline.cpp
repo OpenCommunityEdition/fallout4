@@ -7,6 +7,7 @@ struct __declspec(dllexport) hknpShapeInstance;
 class __declspec(dllexport) hkMatrix4f;
 class __declspec(dllexport) hkSimdFloat32;
 
+#include <new>
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/array/hkfixedinplacearray.h"
@@ -64,6 +65,7 @@ template hkArray<hkFreeListArrayElement<hknpShapeInstance>, hkContainerHeapAlloc
 template hkArrayBase<hkFreeListArrayElement<hknpShapeInstance>>::~hkArrayBase();
 template hkFreeListArray<hknpShapeInstance, hkHandle<short, 32767, hknpShapeInstanceIdDiscriminant>, 8, hknpShapeInstance>::~hkFreeListArray();
 template hkLocalArray<hkMassElement>::~hkLocalArray();
+template hkSignal1<unsigned char>::~hkSignal1();
 template bool hkHandle<short, 32767, hknpShapeInstanceIdDiscriminant>::operator!=(hkHandle<short, 32767, hknpShapeInstanceIdDiscriminant>) const;
 template hkFreeListArrayElement<hknpShapeInstance> & hkArrayBase<hkFreeListArrayElement<hknpShapeInstance>>::operator[](int);
 template void hkFreeListArray<hknpShapeInstance, hkHandle<short, 32767, hknpShapeInstanceIdDiscriminant>, 8, hknpShapeInstance>::_clear(hkTrait::TraitBool<1>);
@@ -83,3 +85,10 @@ template void hkFlags<hknpShapeSignals::MutationFlagsEnum, unsigned char>::orWit
 template hkResult hkArray<hkFreeListArrayElement<hknpShapeInstance>, hkContainerHeapAllocator>::reserveExactly(int);
 template short hkHandle<short, 32767, hknpShapeInstanceIdDiscriminant>::valueUnchecked() const;
 template hkBool hkLocalArray<hkMassElement>::wasReallocated() const;
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p, hknpShape::ConvexRadiusDisplayMode a0) { ::new (p) hknpShape::BuildSurfaceGeometryConfig(a0); }
+void EmitCall2(void *p) { ::new (p) hknpShapeSignals::ShapeDestroyedSignal(); }
+void EmitCall3(void *p) { ::new (p) hknpShapeSignals::ShapeMutatedSignal(); }
+#pragma inline_depth()

@@ -338,36 +338,6 @@ void TESConditionItem_InitItem(BF40Data* data, BF40Loader* loader)
 }
 }   // namespace f4m_14072bf40
 
-// @f4 0x14072c070
-// TESConditionItem::Copy   tesconditionitem.cpp:440
-namespace f4m_14072c080 {
-extern "C" void TESParameters_Copy(const void* source, void* dest);
-
-// A copyable record with a small payload and a sub-object in the middle.
-// src: reasoned name
-struct CopiedRecord
-{
-    uint8_t m_auGap00[8];        // 0x00
-    void* m_pField08;            // 0x08
-    uint32_t m_uiField10;        // 0x10
-    uint32_t m_uiField14;        // 0x14
-    uint8_t m_auField18[0x18];   // 0x18
-    uint8_t m_ucField30;         // 0x30
-    uint8_t m_ucField31;         // 0x31
-};
-
-// src: reasoned name — copies the payload and then the sub-object at 0x18.
-void CopyRecord(CopiedRecord* self, const CopiedRecord* other)
-{
-    self->m_pField08 = other->m_pField08;
-    self->m_uiField10 = other->m_uiField10;
-    self->m_uiField14 = other->m_uiField14;
-    TESParameters_Copy(other->m_auField18, self->m_auField18);
-    self->m_ucField30 = other->m_ucField30;
-    self->m_ucField31 = other->m_ucField31;
-}
-}   // namespace f4m_14072c080
-
 // @f4 0x14072c0c0
 // TESConditionItem::Compare   tesconditionitem.cpp:480
 namespace f4m_14072c0d0 {

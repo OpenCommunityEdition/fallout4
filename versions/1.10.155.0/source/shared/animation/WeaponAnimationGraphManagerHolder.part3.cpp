@@ -166,23 +166,6 @@ int init_HandleEntries() {
 }
 }   // namespace f4m_142a6cac0
 
-// @f4 0x142a6cb10
-// `anonymous namespace'::`dynamic initializer for 'UncullBoneTagC''   weaponanimationgraphmanagerholder.cpp:65
-namespace f4m_142a6cb20 {
-struct BSFixedString;
-extern BSFixedString UncullBoneTagC_f;
-void BSFixedString_ctor(BSFixedString* string, const char* text);
-void destroy_UncullBoneTagC();
-int atexit_f(void (*function)());
-
-// Builds the global "UncullBone" string and schedules its release.  src: STRING "UncullBone"
-int init_UncullBoneTagC()
-{
-    BSFixedString_ctor(&UncullBoneTagC_f, "UncullBone");
-    return atexit_f(destroy_UncullBoneTagC);
-}
-}   // namespace f4m_142a6cb20
-
 // @f4 0x142bc2b20
 // `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''
 namespace f4m_142bc2b30 {
@@ -212,14 +195,3 @@ void DestroyNiPtrArray_142bc2b30() {
     }
 }
 }   // namespace f4m_142bc2b30
-
-// @f4 0x142bc2ba0
-// `anonymous namespace'::`dynamic atexit destructor for 'UncullBoneTagC''
-namespace f4m_142bc2bb0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char UncullBoneTagC_f;
-void BSFixedString_dtor(void *object);
-
-void destroy_UncullBoneTagC() { BSFixedString_dtor(&UncullBoneTagC_f); }
-}   // namespace f4m_142bc2bb0

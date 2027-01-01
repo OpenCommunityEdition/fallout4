@@ -1,8 +1,4 @@
 {
-"2": {
-"?initialize@hkaSplineCompressedAnimation@f4m_141ec8550@@AEAAXAEBVhkaInterleavedUncompressedAnimation@2@AEBUPerTrackCompressionParams@12@AEBUAnimationCompressionParams@12@@Z": "?initialize@hkaSplineCompressedAnimation@@AEAAXAEBVhkaInterleavedUncompressedAnimation@@AEBUPerTrackCompressionParams@1@AEBUAnimationCompressionParams@1@@Z",
-"?initialize@hkaSplineCompressedAnimation@f4m_141ec8550@@AEAAXAEBVhkaInterleavedUncompressedAnimation@2@AEBUTrackCompressionParams@12@AEBUAnimationCompressionParams@12@@Z": "?initialize@hkaSplineCompressedAnimation@@AEAAXAEBVhkaInterleavedUncompressedAnimation@@AEBUTrackCompressionParams@1@AEBUAnimationCompressionParams@1@@Z"
-},
 "3": {
 "?Linspace@hkaSplineCompressedAnimation@f4m_141ec8790@@CAXHAEAV?$hkArray@MUhkContainerHeapAllocator@@@@MM@Z": "?Linspace@hkaSplineCompressedAnimation@@CAXHAEAV?$hkArray@MUhkContainerHeapAllocator@@@@MM@Z",
 "?approximateNURBSCurve@hkaCompression@f4m_141ec8790@@SAXHPEBMPEBVhkVector4f@@HMPEAHPEAM2PEAV3@@Z": "?approximateNURBSCurve@hkaCompression@@SAXHPEBMPEBVhkVector4f@@HMPEAHPEAM2PEAV2@@Z",
@@ -25,28 +21,17 @@
 "4": {
 "?getMean@hkaSplineCompressedAnimation@f4m_141ec9a10@@CA?AVhkVector4f@@AEBV?$hkArray@VhkVector4f@@UhkContainerHeapAllocator@@@@@Z": "?getMean@hkaSplineCompressedAnimation@@CA?AVhkVector4f@@AEBV?$hkArray@VhkVector4f@@UhkContainerHeapAllocator@@@@@Z"
 },
-"5": {
-"?Linspace@hkaSplineCompressedAnimation@f4m_141eca080@@CAXHAEAV?$hkArray@MUhkContainerHeapAllocator@@@@MM@Z": "?Linspace@hkaSplineCompressedAnimation@@CAXHAEAV?$hkArray@MUhkContainerHeapAllocator@@@@MM@Z"
-},
 "6": {
 "??0AnimationCompressionParams@hkaSplineCompressedAnimation@f4m_141ec7bc0@@QEAA@XZ": "??0AnimationCompressionParams@hkaSplineCompressedAnimation@@QEAA@XZ",
 "?deinterleaveTransform@hkaSplineCompressedAnimation@f4m_141ec9600@@CAXPEBVhkQsTransformf@@HHHHAEAV?$hkArray@VhkVector4f@@UhkContainerHeapAllocator@@@@11@Z": "?deinterleaveTransform@hkaSplineCompressedAnimation@@CAXPEBVhkQsTransformf@@HHHHAEAV?$hkArray@VhkVector4f@@UhkContainerHeapAllocator@@@@11@Z",
 "?getMax@hkaSplineCompressedAnimation@f4m_141ec9a80@@CA?AVhkVector4f@2@AEBV?$hkArray@VhkVector4f@f4m_141ec9a80@@UhkContainerHeapAllocator@2@@2@@Z": "?getMin@hkaSplineCompressedAnimation@@CA?AVhkVector4f@@AEBV?$hkArray@VhkVector4f@@UhkContainerHeapAllocator@@@@@Z",
 "?handleEndianScalarControlPoints@hkaSplineCompressedAnimation@f4m_141ec9e00@@CAXEHW4ScalarQuantization@TrackCompressionParams@12@AEAPEAE@Z": "?handleEndianScalarControlPoints@hkaSplineCompressedAnimation@@CAXEHW4ScalarQuantization@TrackCompressionParams@1@AEAPEAE@Z",
-"?hkContainerHeapAllocator_s_alloc@f4m_141eca3e0@@3VObject_141ecc360@1@A": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
 "?hkaSignedQuaternion_handleEndianSignedQuaternion128@f4m_141ec98f0@@YAXPEAX@Z": "?handleEndianSignedQuaternion128@hkaSignedQuaternion@@SAXPEAE@Z",
 "?hkaSignedQuaternion_handleEndianSignedQuaternion16@f4m_141ec98f0@@YAXPEAX@Z": "?handleEndianSignedQuaternion16@hkaSignedQuaternion@@SAXPEAE@Z",
 "?hkaSignedQuaternion_handleEndianSignedQuaternion24@f4m_141ec98f0@@YAXPEAX@Z": "?handleEndianSignedQuaternion24@hkaSignedQuaternion@@SAXPEAE@Z",
 "?hkaSignedQuaternion_handleEndianSignedQuaternion32@f4m_141ec98f0@@YAXPEAX@Z": "?handleEndianSignedQuaternion32@hkaSignedQuaternion@@SAXPEAE@Z",
 "?hkaSignedQuaternion_handleEndianSignedQuaternion40@f4m_141ec98f0@@YAXPEAX@Z": "?handleEndianSignedQuaternion40@hkaSignedQuaternion@@SAXPEAE@Z",
 "?hkaSignedQuaternion_handleEndianSignedQuaternion48@f4m_141ec98f0@@YAXPEAX@Z": "?handleEndianSignedQuaternion48@hkaSignedQuaternion@@SAXPEAE@Z",
-"?hkaSignedQuaternion_packSignedQuaternion128@f4m_141ec9860@@YAXPEAX0@Z": "?packSignedQuaternion128@hkaSignedQuaternion@@SAXPEBVhkQuaternionf@@PEAE@Z",
-"?hkaSignedQuaternion_packSignedQuaternion16@f4m_141ec9860@@YAXPEAX0@Z": "?packSignedQuaternion16@hkaSignedQuaternion@@SAXPEBVhkQuaternionf@@PEAE@Z",
-"?hkaSignedQuaternion_packSignedQuaternion24@f4m_141ec9860@@YAXPEAX0@Z": "?packSignedQuaternion24@hkaSignedQuaternion@@SAXPEBVhkQuaternionf@@PEAE@Z",
-"?hkaSignedQuaternion_packSignedQuaternion32@f4m_141ec9860@@YAXPEAX0@Z": "?packSignedQuaternion32@hkaSignedQuaternion@@SAXPEBVhkQuaternionf@@PEAE@Z",
-"?hkaSignedQuaternion_packSignedQuaternion40@f4m_141ec9860@@YAXPEAX0@Z": "?packSignedQuaternion40@hkaSignedQuaternion@@SAXPEBVhkQuaternionf@@PEAE@Z",
-"?hkaSignedQuaternion_packSignedQuaternion48@f4m_141ec9860@@YAXPEAX0@Z": "?packSignedQuaternion48@hkaSignedQuaternion@@SAXPEBVhkQuaternionf@@PEAE@Z",
-"?hkaSplineCompressedAnimation_PerTrackCompressionParams_dtor@f4m_141eca3e0@@YAXPEAUTripleArray_141eca3e0@1@@Z": "??1PerTrackCompressionParams@hkaSplineCompressedAnimation@@QEAA@XZ",
 "?hkaSplineCompressedAnimation_TrackCompressionParams_ctor@f4m_141ec7b80@@YAPEAUObject@1@PEAU21@@Z": "??0TrackCompressionParams@hkaSplineCompressedAnimation@@QEAA@XZ",
 "?hkaSplineCompressedAnimation_deinterleaveFloat@f4m_141ec96d0@@YAXPEBMHHHHAEAV?$hkArray@VhkVector4f@@UhkContainerHeapAllocator@@@@@Z": "?deinterleaveFloat@hkaSplineCompressedAnimation@@CAXPEBMHHHHAEAV?$hkArray@VhkVector4f@@UhkContainerHeapAllocator@@@@@Z",
 "?hkaSplineCompressedAnimation_getMax@hkaSplineCompressedAnimation@f4m_141ec9ac0@@CA?AVhkVector4f@2@AEBV?$hkArray@VhkVector4f@f4m_141ec9ac0@@UhkContainerHeapAllocator@2@@2@@Z": "?getMax@hkaSplineCompressedAnimation@@CA?AVhkVector4f@@AEBV?$hkArray@VhkVector4f@@UhkContainerHeapAllocator@@@@@Z",
@@ -64,7 +49,6 @@
 "?hkaSplineCompressedAnimation_handleEndianScalar@f4m_141ec9cf0@@YAXEHPEA_K@Z": "?handleEndianScalar@hkaSplineCompressedAnimation@@CAXEW4ScalarQuantization@TrackCompressionParams@1@AEAPEAE@Z",
 "?hkaSplineCompressedAnimation_handleEndianScalarControlPoints@f4m_141ec9cf0@@YAXEHHPEAX@Z": "?handleEndianScalarControlPoints@hkaSplineCompressedAnimation@@CAXEHW4ScalarQuantization@TrackCompressionParams@1@AEAPEAE@Z",
 "?hkaSplineCompressedAnimation_packQuaternion@f4m_141ec8160@@YAXHPEBVhkQuaternionf@@PEAE@Z": "?packQuaternion@hkaSplineCompressedAnimation@@CAXW4RotationQuantization@TrackCompressionParams@1@PEBVhkQuaternionf@@PEAE@Z",
-"?hkaSplineCompressedAnimation_packQuaternion@f4m_141ec9860@@YAXHPEAX0@Z": "?packQuaternion@hkaSplineCompressedAnimation@@CAXW4RotationQuantization@TrackCompressionParams@1@PEBVhkQuaternionf@@PEAE@Z",
 "?hkaSplineCompressedAnimation_reverseEndian@f4m_141ec9db0@@YAXHPEAX@Z": "?reverseEndian@hkaSplineCompressedAnimation@@CAXHAEAPEAE@Z",
 "?hkaSplineCompressedAnimation_write16@f4m_141ec7e90@@YAXGPEAUObject_141ec7e90@1@@Z": "?write16@hkaSplineCompressedAnimation@@CAXGAEAV?$hkArray@EUhkContainerHeapAllocator@@@@@Z",
 "?hkaSplineCompressedAnimation_writeAlignQuaternion@f4m_141ec8160@@YAXHPEAX@Z": "?writeAlignQuaternion@hkaSplineCompressedAnimation@@CAXW4RotationQuantization@TrackCompressionParams@1@AEAV?$hkArray@EUhkContainerHeapAllocator@@@@@Z",
@@ -73,7 +57,6 @@
 "?hkaSplineCompressedAnimation_writeZeros@f4m_141ec8160@@YAXHPEAX@Z": "?writeZeros@hkaSplineCompressedAnimation@@CAXHAEAV?$hkArray@EUhkContainerHeapAllocator@@@@@Z",
 "?isStatic@hkaSplineCompressedAnimation@f4m_141ec9960@@CAEAEBVhkVector4f@2@00M0@Z": "?isStatic@hkaSplineCompressedAnimation@@CAEAEBVhkVector4f@@00M0@Z",
 "?pack16@hkaSplineCompressedAnimation@f4m_141ec83b0@@CAGMMM@Z": "?pack16@hkaSplineCompressedAnimation@@CAGMMM@Z",
-"?pack16@hkaSplineCompressedAnimation@f4m_141ec97e0@@CAGMMM@Z": "?pack16@hkaSplineCompressedAnimation@@CAGMMM@Z",
 "?pack8@hkaSplineCompressedAnimation@f4m_141ec83b0@@CAEMMM@Z": "?pack8@hkaSplineCompressedAnimation@@CAEMMM@Z",
 "?pack8@hkaSplineCompressedAnimation@f4m_141ec9770@@CAEMMM@Z": "?pack8@hkaSplineCompressedAnimation@@CAEMMM@Z",
 "?reverseEndian@hkaSplineCompressedAnimation@f4m_141ec9c40@@CAXHAEAPEAE@Z": "?reverseEndian@hkaSplineCompressedAnimation@@CAXHAEAPEAE@Z",
@@ -88,7 +71,6 @@
 "?writeReal@hkaSplineCompressedAnimation@f4m_141ec83b0@@CAXMAEAV?$hkArray@EUhkContainerHeapAllocator@@@@@Z": "?writeReal@hkaSplineCompressedAnimation@@CAXMAEAV?$hkArray@EUhkContainerHeapAllocator@@@@@Z",
 "?writeRotation@hkaSplineCompressedAnimation@f4m_141ec8160@@AEAAXEW4RotationQuantization@TrackCompressionParams@12@AEBVhkVector4f@@HAEBV?$hkArray@VhkVector4f@@UhkContainerHeapAllocator@@@@@Z": "?writeRotation@hkaSplineCompressedAnimation@@AEAAXEW4RotationQuantization@TrackCompressionParams@1@AEBVhkVector4f@@HAEBV?$hkArray@VhkVector4f@@UhkContainerHeapAllocator@@@@@Z",
 "?writeZeros@hkaSplineCompressedAnimation@f4m_141ec7ed0@@CAXHAEAV?$hkArray@EUhkContainerHeapAllocator@f4m_141ec7ed0@@@2@@Z": "?writeZeros@hkaSplineCompressedAnimation@@CAXHAEAV?$hkArray@EUhkContainerHeapAllocator@@@@@Z",
-"?writeZeros@hkaSplineCompressedAnimation@f4m_141ec7f10@@CAXHAEAV?$hkArray@EUhkContainerHeapAllocator@@@@@Z": "?writeZeros@hkaSplineCompressedAnimation@@CAXHAEAV?$hkArray@EUhkContainerHeapAllocator@@@@@Z",
 "DAT_142e46528": "??_7hkaSplineCompressedAnimation@@6B@",
 "__ImageBase": "_sub_140000000",
 "hkaAnimation_ctor": "??0hkaAnimation@@IEAA@AEBV0@@Z",

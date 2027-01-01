@@ -6,6 +6,7 @@
 #include "game/ai/combat/combatevents.h"
 #include "game/ai/combat/combatobject.h"
 #include "game/ai/combat/combatpositionmap.h"
+#include "game/ai/combat/combatutilities.h"
 #include "game/ai/combat/projectile.h"
 #include "game/savegame/buffers/bgsloadgamebuffer.h"
 #include "game/savegame/buffers/bgssavegamebuffer.h"
@@ -22,6 +23,10 @@ namespace {
 AutoRegisterCombatObject<CombatPositionTracker> registerCombatPositionTracker;
 
 }  // namespace
+
+bool CombatPosition::CheckOverlap(const CombatPosition &arPosition) const {
+    return CombatUtilities::CheckDistance(Location, arPosition.Location) < fRadius + arPosition.fRadius;
+}
 
 void CombatPosition::SaveGame(BGSSaveGameBuffer *apSaveGameBuffer) const {
     apSaveGameBuffer->SaveData(&Location, sizeof(Location), 0);

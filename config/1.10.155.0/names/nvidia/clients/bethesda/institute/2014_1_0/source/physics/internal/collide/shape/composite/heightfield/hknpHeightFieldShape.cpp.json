@@ -4,16 +4,12 @@
 "??0hknpHeightFieldShape@f4m_1414e3b20@@QEAA@AEBVhknpHeightFieldShapeCinfo@1@@Z": "??0hknpHeightFieldShape@@QEAA@AEBVhknpHeightFieldShapeCinfo@@@Z",
 "??_7hknpHeightFieldShape@f4m_1414e3b20@@6B@": "??_7hknpHeightFieldShape@@6B@",
 "?castShapeImpl@hknpHeightFieldShape@f4m_1414e6ac0@@SAXPEAUhknpCollisionQueryContext@2@AEBUhknpShapeCastQuery@2@AEBUhknpShapeQueryInfo@2@PEBVhknpShape@2@AEBUhknpQueryFilterData@2@2_NPEAVhknpCollisionQueryCollector@2@6@Z": "?castShapeImpl@hknpHeightFieldShape@@SAXPEAUhknpCollisionQueryContext@@AEBUhknpShapeCastQuery@@AEBUhknpShapeQueryInfo@@PEBVhknpShape@@AEBUhknpQueryFilterData@@2_NPEAVhknpCollisionQueryCollector@@6@Z",
-"?descendQuadTreeWithRay@hknpHeightFieldShapeUtils@f4m_1414e7880@@YAXPEAUQuadTreeWalkerStackElement@12@PEAHAEBVhkAabb@@AEBVhkVector4f@@3HHHAEBUhkcdRay@2@HAEBVhkSimdFloat32@@AEBVhkVector4fComparison@@666@Z": "hknpHeightFieldShapeUtils::descendQuadTreeWithRay",
-"?evalQuadTriangles@hknpHeightFieldShapeUtils@f4m_1414e83e0@@YA?AVhkVector4f@@AEBV3@0AEBVhkVector4fComparison@@@Z": "hknpHeightFieldShapeUtils::evalQuadTriangles",
 "?getClosestPoint@hkcdGsk@f4m_1414eaaf0@@YA?AW4GetClosestPointStatus@12@PEBVhkcdVertex@2@H0HAEBUGetClosestPointInput@12@PEIAUCache@12@AEAUGetClosestPointOutput@12@@Z": "?getClosestPoint@hkcdGsk@@YA?AW4GetClosestPointStatus@1@PEBVhkcdVertex@@H0HAEBUGetClosestPointInput@1@PEIAUCache@1@AEAUGetClosestPointOutput@1@@Z",
 "?getClosestPointsToTriangleWithScale@hknpConvexShapeUtil@f4m_1414facd0@@SA_NAEBVhkcdVertex@2@AEBUhknpQueryFilterData@2@AEBUhknpShapeQueryInfo@2@PEBV32@12AEBVhkTransformf@@PEIAVhknpCollisionQueryCollector@2@@Z": "?getClosestPointsToTriangleWithScale@hknpConvexShapeUtil@@SA_NAEBVhkcdVertex@@AEBUhknpQueryFilterData@@AEBUhknpShapeQueryInfo@@PEBV2@12AEBVhkTransformf@@PEIAVhknpCollisionQueryCollector@@@Z",
 "?getLeafShapes@hknpHeightFieldShape@f4m_1414e4390@@UEBAHPEBIHPEAUhknpShapeCollector@2@@Z": "?getLeafShapes@hknpHeightFieldShape@@UEBAHPEBIHPEAUhknpShapeCollector@@@Z",
 "?hknpCastShapeFuncs_castShapeConvex@f4m_1414eaaf0@@YAXPEAVhknpCollisionQueryContext@1@AEBUhknpShapeCastQuery@1@AEBUhknpShapeQueryInfo@1@PEBVhknpConvexShape@1@AEBUhknpQueryFilterData@1@2AEBVhkTransformf@@_NPEAVhknpCollisionQueryCollector@1@7@Z": "?castShapeConvex@hknpCastShapeFuncs@?A0x67cee223@@YAXPEAUhknpCollisionQueryContext@@AEBUhknpShapeCastQuery@@AEBUhknpShapeQueryInfo@@PEBVhknpShape@@AEBUhknpQueryFilterData@@2AEBVhkTransformf@@_NPEAVhknpCollisionQueryCollector@@7@Z",
 "?hknpHeightFieldShape_castShape@f4m_1414e6ac0@@YAXPEAUhknpCollisionQueryContext@1@PEBUhknpShapeCastQuery@1@PEBUhknpShapeQueryInfo@1@AEBUhkcdRay@@AEBVhkVector4f@@34PEBVhknpHeightFieldShape@1@PEBUhknpQueryFilterData@1@2AEBVhkTransformf@@7_NPEAVhknpCollisionQueryCollector@1@9@Z": "??$hknpHeightFieldShape_castShape@$0A@@@YAXPEAUhknpCollisionQueryContext@@PEBUhknpShapeCastQuery@@PEBUhknpShapeQueryInfo@@AEBUhkcdRay@@AEBVhkVector4f@@34PEBVhknpHeightFieldShape@@PEBUhknpQueryFilterData@@2AEBVhkTransformf@@7_NPEAVhknpCollisionQueryCollector@@9@Z",
 "?hknpHeightFieldShape_castShape_2@f4m_1414e6ac0@@YAXPEAUhknpCollisionQueryContext@1@PEBUhknpShapeCastQuery@1@PEBUhknpShapeQueryInfo@1@AEBUhkcdRay@@AEBVhkVector4f@@34PEBVhknpHeightFieldShape@1@PEBUhknpQueryFilterData@1@2AEBVhkTransformf@@7_NPEAVhknpCollisionQueryCollector@1@9@Z": "??$hknpHeightFieldShape_castShape@$00@@YAXPEAUhknpCollisionQueryContext@@PEBUhknpShapeCastQuery@@PEBUhknpShapeQueryInfo@@AEBUhkcdRay@@AEBVhkVector4f@@34PEBVhknpHeightFieldShape@@PEBUhknpQueryFilterData@@2AEBVhkTransformf@@7_NPEAVhknpCollisionQueryCollector@@9@Z",
-"?rayTriangleQuadCheckHelper@hknpHeightFieldShapeUtils@f4m_1414e8170@@YAXAEBUhkcdRay@2@AEAVhkAabb@@AEBVhkVector4f@@AEBVhkVector4fComparison@@2V?$hkFlags@W4Enum@hkcdRayQueryFlags@f4m_1414e8170@@I@@AEBVhkSimdFloat32@@PEAV8@6PEAV5@PEAUhkcdRayCastResult@2@78@Z": "hknpHeightFieldShapeUtils::rayTriangleQuadCheckHelper",
-"?safeUsingDynamicTolerance@hkcdRayCastTriangle@f4m_1414e8170@@YA?AUhkcdRayCastResult@2@AEBUhkcdRay@2@AEBVhkVector4f@@11V?$hkFlags@W4Enum@hkcdRayQueryFlags@f4m_1414e8170@@I@@AEAVhkSimdFloat32@@AEAV5@@Z": "?safeUsingDynamicTolerance@hkcdRayCastTriangle@@YA?AUhkcdRayCastResult@@AEBUhkcdRay@@AEBVhkVector4f@@11V?$hkFlags@W4Enum@hkcdRayQueryFlags@@I@@AEAVhkSimdFloat32@@AEAV4@@Z",
 "hkMath_hkSse_floatHalf": "?hkSse_floatHalf@hkMath@@3QBHB",
 "hkMath_hkSse_floatThree": "?hkSse_floatThree@hkMath@@3QBHB"
 },
@@ -22,7 +18,6 @@
 "??$hknpHeightFieldShape_calcClosestDistanceSquaredLowerEstimate@$00@f4m_1414e9330@@YAIPEBVhknpHeightFieldShape@0@AEBVhkTransformf@@AEBVhkAabb@@HAEBVhkVector4f@@3AEBVhkSimdFloat32@@PEAV5@@Z": "hknpHeightFieldShape_calcClosestDistanceSquaredLowerEstimate<1>",
 "??$hknpHeightFieldShape_queryAabb@VhknpCollisionQueryCollector@f4m_1414f46c0@@$0A@@f4m_1414f46c0@@YAXAEBUhknpCollisionQueryContext@0@AEBUhknpAabbQuery@0@AEBUhknpShapeQueryInfo@0@AEBVhkAabb@@PEBVhknpHeightFieldShape@0@2AEBUhknpQueryFilterData@0@PEAVhknpCollisionQueryCollector@0@PEAV4@@Z": "hknpHeightFieldShape_queryAabb<hknpCollisionQueryCollector,0>",
 "?QuadTreeWalker_ctor@f4m_1414e8520@@YAXPEAU?$QuadTreeWalker@$0A@$0A@@1@PEBVhknpHeightFieldShape@1@AEBVhkVector4f@@2@Z": "??0?$QuadTreeWalker@$0A@$0A@@?A0x67cee223@@QEAA@PEIBVhknpHeightFieldShape@@AEBVhkVector4f@@1@Z",
-"?buildSurfaceGeometry@hknpHeightFieldShape@f4m_1414e6250@@UEBA?AUhkResult@@AEBUBuildSurfaceGeometryConfig@hknpShape@2@PEAUhkGeometry@2@@Z": "?buildSurfaceGeometry@hknpHeightFieldShape@@UEBA?AUhkResult@@AEBUBuildSurfaceGeometryConfig@hknpShape@@PEAUhkGeometry@@@Z",
 "?calcAabb@hkAabbUtil@f4m_1414e9330@@YAXAEBVhkTransformf@@AEBVhkAabb@@AEAV4@@Z": "?calcAabb@hkAabbUtil@@YAXAEBVhkTransformf@@AEBVhkAabb@@AEAV3@@Z",
 "?calcAabb@hkAabbUtil@f4m_1414f6100@@YAXAEBVhkTransformf@@AEBVhkAabb@@AEAV4@@Z": "?calcAabb@hkAabbUtil@@YAXAEBVhkTransformf@@AEBVhkAabb@@AEAV3@@Z",
 "?hknpHeightFieldShape_calcClosestDistanceSquaredLowerEstimate_f@f4m_1414e8c50@@YAIPEBVhknpHeightFieldShape@1@AEBVhkTransformf@@AEBVhkAabb@@HAEBVhkVector4f@@3AEBVhkSimdFloat32@@PEAV6@@Z": "hknpHeightFieldShape_calcClosestDistanceSquaredLowerEstimate<0>",
@@ -58,9 +53,6 @@
 "6": {
 "?QuadTreeWalker_getNextLeafExtendedRay@f4m_1414fc900@@YAPEAUQuadTreeWalkerStackElement@hknpHeightFieldShapeUtils@1@PEAV?$QuadTreeWalker@$00$0A@@?A0x@1@AEBUhkcdRay@@AEBVhkVector4f@@AEBVhkSimdFloat32@@2AEBVhkTransformf@@@Z": "?getNextLeafExtendedRay@?$QuadTreeWalker@$00$0A@@?A0x67cee223@@QEAAPEAUQuadTreeWalkerStackElement@hknpHeightFieldShapeUtils@@AEBUhkcdRay@@AEBVhkVector4f@@AEBVhkSimdFloat32@@1AEBVhkTransformf@@@Z",
 "?calcAabb@hkAabbUtil@f4m_1414fc900@@YAXAEBVhkTransformf@@AEBVhkAabb@@AEAV4@@Z": "?calcAabb@hkAabbUtil@@YAXAEBVhkTransformf@@AEBVhkAabb@@AEAV3@@Z",
-"?castRayImpl@hknpHeightFieldShape@f4m_1414e4cf0@@UEBAXPEAUhknpCollisionQueryContext@2@AEBUhknpRayCastQuery@2@AEBUhknpQueryFilterData@2@AEBUhknpShapeQueryInfo@2@PEAVhknpCollisionQueryCollector@2@@Z": "?castRayImpl@hknpHeightFieldShape@@UEBAXPEAUhknpCollisionQueryContext@@AEBUhknpRayCastQuery@@AEBUhknpQueryFilterData@@AEBUhknpShapeQueryInfo@@PEAVhknpCollisionQueryCollector@@@Z",
-"?hknpShapeKeyPath_usedBitsMaskTable@f4m_1414e4cf0@@3QBIB": "?hknpShapeKeyPath_usedBitsMaskTable@@3QBIB",
-"?safeUsingDynamicTolerance@hkcdRayCastTriangle@f4m_1414e4cf0@@YA?AUhkcdRayCastResult@2@AEBUhkcdRay@2@AEBVhkVector4f@@11V?$hkFlags@W4Enum@hkcdRayQueryFlags@f4m_1414e4cf0@@I@@AEAVhkSimdFloat32@@AEAV5@@Z": "?safeUsingDynamicTolerance@hkcdRayCastTriangle@@YA?AUhkcdRayCastResult@@AEBUhkcdRay@@AEBVhkVector4f@@11V?$hkFlags@W4Enum@hkcdRayQueryFlags@@I@@AEAVhkSimdFloat32@@AEAV4@@Z",
 "__ImageBase": "_sub_140000000",
 "hkVector4fComparison_maskToComparison_f": "hkVector4fComparison_maskToComparison"
 },
@@ -70,41 +62,6 @@
 "?checkOverlapWithNmp@hknpQueryAabbNmpUtil@f4m_1414f64b0@@SAIAEBVhkAabb@@0PEAV3@@Z": "?checkOverlapWithNmp@hknpQueryAabbNmpUtil@@SAIAEBVhkAabb@@0PEAV2@@Z",
 "?checkOverlapWithNmp@hknpQueryAabbNmpUtil@f4m_1414fb400@@SAIAEBVhkAabb@@0PEAV3@@Z": "?checkOverlapWithNmp@hknpQueryAabbNmpUtil@@SAIAEBVhkAabb@@0PEAV2@@Z",
 "hkVector4fComparison_maskToComparison_f": "hkVector4fComparison_maskToComparison"
-},
-"8": {
-"??$descendQuadTreeWithExtendedRay@$00@hknpHeightFieldShapeUtils@f4m_1414f5d30@@YAXPEAUQuadTreeWalkerStackElement@01@PEAHAEBVhkAabb@@AEBVhkVector4f@@3HHHAEBUhkcdRay@@3AEBVhkSimdFloat32@@3AEBVhkTransformf@@@Z": "hknpHeightFieldShapeUtils::descendQuadTreeWithExtendedRay<1>",
-"?calcAabb@hkAabbUtil@f4m_1414f5d30@@YAXAEBVhkTransformf@@AEBVhkAabb@@AEAV4@@Z": "?calcAabb@hkAabbUtil@@YAXAEBVhkTransformf@@AEBVhkAabb@@AEAV3@@Z",
-"hkVector4fComparison_maskToComparison_f": "hkVector4fComparison_maskToComparison"
-},
-"9": {
-"?addHit@hknpAabbQueryUtil@f4m_1414f92c0@@SAXPEIBVhknpBody@2@AEBUhknpQueryFilterData@2@0I1PEAVhknpCollisionQueryCollector@2@@Z": "?addHit@hknpAabbQueryUtil@@SAXPEIBVhknpBody@@AEBUhknpQueryFilterData@@0I1PEAVhknpCollisionQueryCollector@@@Z"
-},
-"10": {
-"?evalHeightAndDiffHeight@?$TriangleEvaluator@VhknpHeightFieldShape@f4m_1414fa660@@U?$HeightCacheT@$02@hknpHeightFieldShapeUtils@2@@hknpHeightFieldShapeUtils@f4m_1414fa660@@QEAA?AVhkVector4f@@AEBV4@@Z": "?evalHeightAndDiffHeight@?$TriangleEvaluator@VhknpHeightFieldShape@@U?$HeightCacheT@$02@hknpHeightFieldShapeUtils@@@hknpHeightFieldShapeUtils@@QEAA?AVhkVector4f@@AEBV3@@Z",
-"hkVector4fComparison_maskToComparison_f": "hkVector4fComparison_maskToComparison"
-},
-"11": {
-"??$hknpHeightFieldShape_getClosestPoints@$0A@@@YAXPEAUhknpCollisionQueryContext@@AEBUhknpClosestPointsQuery@@AEBUhknpShapeQueryInfo@@AEBVhkVector4f@@3PEBVhknpHeightFieldShape@@AEBUhknpQueryFilterData@@2AEBVhkTransformf@@_NPEAVhknpCollisionQueryCollector@@@Z": "hknpHeightFieldShape_getClosestPoints<0>",
-"?QuadTreeWalker_ctor@@YAPEAUQuadTreeWalker@@PEAU1@PEIBVhknpHeightFieldShape@@AEBVhkVector4f@@2@Z": "??0?$QuadTreeWalker@$0A@$0A@@?A0x67cee223@@QEAA@PEIBVhknpHeightFieldShape@@AEBVhkVector4f@@1@Z",
-"?g_vectorfConstants_f@@3QBT__m128@@B": "?g_vectorfConstants@@3QBT__m128@@B",
-"__ImageBase": "_sub_140000000",
-"hkVector4fComparison_maskToComparison_f": "hkVector4fComparison_maskToComparison"
-},
-"12": {
-"??$hknpHeightFieldShape_getClosestPoints@$00@@YAXPEAUhknpCollisionQueryContext@@AEBUhknpClosestPointsQuery@@AEBUhknpShapeQueryInfo@@AEBVhkVector4f@@3PEBVhknpHeightFieldShape@@AEBUhknpQueryFilterData@@2AEBVhkTransformf@@_NPEAVhknpCollisionQueryCollector@@@Z": "hknpHeightFieldShape_getClosestPoints<1>",
-"?QuadTreeWalker_ctor@@YAPEAU?$QuadTreeWalker@$00$0A@@?A0x@@PEAU12@PEIBVhknpHeightFieldShape@@AEBVhkVector4f@@2@Z": "??0?$QuadTreeWalker@$00$0A@@?A0x67cee223@@QEAA@PEIBVhknpHeightFieldShape@@AEBVhkVector4f@@1@Z",
-"?g_vectorfConstants_f@@3QBT__m128@@B": "?g_vectorfConstants@@3QBT__m128@@B",
-"__ImageBase": "_sub_140000000",
-"hkVector4fComparison_maskToComparison_f": "hkVector4fComparison_maskToComparison"
-},
-"13": {
-"??$hknpHeightFieldShape_getClosestPointsToHeightfield@$0A@@f4m_1414f0d50@@YAXPEAUhknpCollisionQueryContext@0@AEBUhknpClosestPointsQuery@0@AEBUhknpShapeQueryInfo@0@AEBVhkVector4f@@3PEBVhknpHeightFieldShape@0@AEBUhknpQueryFilterData@0@2AEBVhkTransformf@@_NPEAVhknpCollisionQueryCollector@0@@Z": "hknpHeightFieldShape_getClosestPointsToHeightfield<0>",
-"?QuadTreeWalker_ctor@f4m_1414f0d50@@YAXPEAUQuadTreeWalker@1@PEBVhknpHeightFieldShape@1@AEBVhkVector4f@@2@Z": "??0?$QuadTreeWalker@$0A@$0A@@?A0x67cee223@@QEAA@PEIBVhknpHeightFieldShape@@AEBVhkVector4f@@1@Z",
-"?hknpHeightFieldShape_getClosestPoints@f4m_1414f0d50@@YAXPEAUhknpCollisionQueryContext@1@AEBUhknpClosestPointsQuery@1@AEBUhknpShapeQueryInfo@1@AEBVhkVector4f@@3PEBVhknpHeightFieldShape@1@AEBUhknpQueryFilterData@1@2AEBVhkTransformf@@_NPEAVhknpCollisionQueryCollector@1@@Z": "hknpHeightFieldShape_getClosestPoints<1>",
-"?hknpHeightFieldShape_getClosestPoints_2@f4m_1414f0d50@@YAXPEAUhknpCollisionQueryContext@1@AEBUhknpClosestPointsQuery@1@AEBUhknpShapeQueryInfo@1@AEBVhkVector4f@@3PEBVhknpHeightFieldShape@1@AEBUhknpQueryFilterData@1@2AEBVhkTransformf@@_NPEAVhknpCollisionQueryCollector@1@@Z": "hknpHeightFieldShape_getClosestPoints<0>",
-"?hknpShapeKeyPath_usedBitsMaskTable@f4m_1414f0d50@@3QBIB": "?hknpShapeKeyPath_usedBitsMaskTable@@3QBIB",
-"__ImageBase": "_sub_140000000",
-"hkVector4fComparison_maskToComparison_3": "hkVector4fComparison_maskToComparison"
 },
 "14": {
 "??$descendQuadTreeWithAabb@$0A@@hknpHeightFieldShapeUtils@f4m_1414f51d0@@YAXPEAUQuadTreeWalkerStackElement@01@AEAHAEBVhkAabb@@AEBVhkVector4f@@3HHH2PEAV3@@Z": "hknpHeightFieldShapeUtils::descendQuadTreeWithAabb<0>",
@@ -118,7 +75,6 @@
 "??0?$QuadTreeWalker@$0A@$0A@@?A0x@f4m_1414f3370@@QEAA@PEIBVhknpHeightFieldShape@2@AEBVhkVector4f@@1@Z": "??0?$QuadTreeWalker@$0A@$0A@@?A0x67cee223@@QEAA@PEIBVhknpHeightFieldShape@@AEBVhkVector4f@@1@Z",
 "??0?$QuadTreeWalker@$0A@$0A@@?A0x@f4m_1414f8b20@@QEAA@PEIBVhknpHeightFieldShape@2@AEBVhkVector4f@@1@Z": "??0?$QuadTreeWalker@$0A@$0A@@?A0x67cee223@@QEAA@PEIBVhknpHeightFieldShape@@AEBVhkVector4f@@1@Z",
 "??_7hknpFlippedGetClosestPointsQueryCollector@f4m_1414f69a0@@6B@": "??_7hknpFlippedGetClosestPointsQueryCollector@@6B@",
-"?DAT_142cbf224@f4m_1414f91c0@@3MB": "__real@7f7fffee",
 "?DAT_142dbc410@f4m_1414fb320@@3QBMB": "?two16@?1??convertU32ToF32@hkIntVector@@QEBAXAEAVhkVector4f@@@Z@4QBIB",
 "?DAT_143828470@f4m_1414e41d0@@3T__m128@@A": "?g_vectorfConstants@@3QBT__m128@@B+0x20",
 "?DAT_143828470@f4m_1414fdb00@@3VhkVector4f@@B": "?g_vectorfConstants@@3QBT__m128@@B+0x20",
@@ -130,7 +86,6 @@
 "?QuadTreeWalker_ctor_2@f4m_1414f7840@@YAXPEAXPEBVhknpHeightFieldShape@1@AEBVhkVector4f@@2@Z": "??0?$QuadTreeWalker@$0A@$0A@@?A0x67cee223@@QEAA@PEIBVhknpHeightFieldShape@@AEBVhkVector4f@@1@Z",
 "?QueryStaticCompoundShapeInstances@f4m_1414ea740@@YAXPEAUhknpCollisionQueryContext@1@AEBUQueryTarget@1@AEBUhknpShapeQueryInfo@1@PEBX33AEBVhkTransformf@@_NPEAX@Z": "?compoundVsShape@hknpClosestPointFuncs@?A0x67cee223@@YAXPEAUhknpCollisionQueryContext@@AEBUhknpClosestPointsQuery@@AEBUhknpShapeQueryInfo@@PEBVhknpShape@@AEBUhknpQueryFilterData@@2AEBVhkTransformf@@_NPEAVhknpCollisionQueryCollector@@@Z",
 "?_setVertices@hknpTriangleShape@f4m_1414f9010@@QEAAXAEBVhkVector4f@@00@Z": "?_setVertices@hknpTriangleShape@@QEAAXAEBVhkVector4f@@00@Z",
-"?addHit@hknpAabbQueryUtil@f4m_1414f91c0@@SAXPEIBVhknpBody@2@0IPEAVhknpCollisionQueryCollector@2@@Z": "?addHit@hknpAabbQueryUtil@@SAXPEIBVhknpBody@@0IPEAVhknpCollisionQueryCollector@@@Z",
 "?buildMinMaxTree@hknpHeightFieldShape@f4m_1414e3d50@@QEAAXXZ": "?buildMinMaxTree@hknpHeightFieldShape@@QEAAXXZ",
 "?buildTree@hknpMinMaxQuadTree@f4m_1414f93b0@@QEAAXPEAM0@Z": "?buildTree@hknpMinMaxQuadTree@@QEAAXPEAM0@Z",
 "?calcAabb@hkAabbUtil@f4m_1414e41d0@@YAXAEBVhkTransformf@2@AEBVhkAabb@2@AEBVhkSimdFloat32@2@AEAV42@@Z": "?calcAabb@hkAabbUtil@@YAXAEBVhkTransformf@@AEBVhkAabb@@AEBVhkSimdFloat32@@AEAV3@@Z",
@@ -140,7 +95,6 @@
 "?calcAabb@hkAabbUtil@f4m_1414fbe00@@YAXAEBVhkTransformf@@AEBVhkAabb@@AEAV4@@Z": "?calcAabb@hkAabbUtil@@YAXAEBVhkTransformf@@AEBVhkAabb@@AEAV3@@Z",
 "?calcAabb@hknpHeightFieldShape@f4m_1414e41d0@@UEBAXAEBVhkTransformf@2@AEAVhkAabb@2@@Z": "?calcAabb@hknpHeightFieldShape@@UEBAXAEBVhkTransformf@@AEAVhkAabb@@@Z",
 "?calcClosestDistanceSquaredLowerEstimate@?$QuadTreeWalker@$00$0A@@?A0x@f4m_1414f93f0@@QEAA_NAEBVhkVector4f@@AEBVhkTransformf@@H00AEBVhkSimdFloat32@@PEIAV6@@Z": "?calcClosestDistanceSquaredLowerEstimate@?$QuadTreeWalker@$00$0A@@?A0x67cee223@@QEAA_NAEBVhkVector4f@@AEBVhkTransformf@@H00AEBVhkSimdFloat32@@PEIAV5@@Z",
-"?calcClosestDistanceSquaredLowerEstimate@?$QuadTreeWalker@$0A@$0A@@?A0x@f4m_1414f9ad0@@QEAA_NAEBVhkVector4f@@AEBVhkTransformf@@H00AEBVhkSimdFloat32@@PEAV6@@Z": "?calcClosestDistanceSquaredLowerEstimate@?$QuadTreeWalker@$0A@$0A@@?A0x67cee223@@QEAA_NAEBVhkVector4f@@AEBVhkTransformf@@H00AEBVhkSimdFloat32@@PEIAV5@@Z",
 "?calcClosestDistanceSquaredLowerEstimate@hknpHeightFieldShape@f4m_1414e7410@@QEBAIAEBVhkAabb@@AEBVhkSimdFloat32@@PEIAV4@@Z": "?calcClosestDistanceSquaredLowerEstimate@hknpHeightFieldShape@@QEBAIAEBVhkAabb@@AEBVhkSimdFloat32@@PEIAV3@@Z",
 "?calcClosestDistanceSquaredLowerEstimateWithScale@hknpHeightFieldShape@f4m_1414e7600@@QEBAIAEBVhkTransformf@@0AEBVhkAabb@@AEBVhkSimdFloat32@@PEIAV5@@Z": "?calcClosestDistanceSquaredLowerEstimateWithScale@hknpHeightFieldShape@@QEBAIAEBVhkTransformf@@0AEBVhkAabb@@AEBVhkSimdFloat32@@PEIAV4@@Z",
 "?calcNextMinMax@?$QuadTreeWalker@$00$0A@@?A0x@f4m_1414fa160@@QEAAXHPEIAVhkVector4f@@0@Z": "?calcNextMinMax@?$QuadTreeWalker@$00$0A@@?A0x67cee223@@QEAAXHPEIAVhkVector4f@@0@Z",
@@ -177,12 +131,7 @@
 "?hkcdIntersectRayBundleAabb@f4m_1414fdb00@@YAHAEBUhkcdRay@1@AEBVhkAabb@@111AEBVhkSimdFloat32@@@Z": "?hkcdIntersectRayBundleAabb@@YAHAEBUhkcdRay@@AEBVhkAabb@@111AEBVhkSimdFloat32@@@Z",
 "?hknpAabbQueryUtil_addHit@f4m_1414f9170@@YAXPEAX0HPEAUIntArray_1414f9170@1@@Z": "?addHit@hknpAabbQueryUtil@@SAXPEIBVhknpBody@@0IPEAV?$hkArray@IUhkContainerHeapAllocator@@@@@Z",
 "?hknpAabbQueryUtil_addHit_2@f4m_1414f9270@@YAXPEAX00H0PEAUIntArray_f9270_1414f9270@1@@Z": "?addHit@hknpAabbQueryUtil@@SAXPEIBVhknpBody@@AEBUhknpQueryFilterData@@0I1PEAV?$hkArray@IUhkContainerHeapAllocator@@@@@Z",
-"?hknpClosestPointFuncs_compoundVsCompound@f4m_1414eaa80@@YAXPEAXPEAUDispatchSource@1@0PEAUDispatchField@1@_K33E3@Z": "?compoundVsCompound@hknpClosestPointFuncs@?A0x67cee223@@YAXPEAUhknpCollisionQueryContext@@AEBUhknpClosestPointsQuery@@AEBUhknpShapeQueryInfo@@PEBVhknpShape@@AEBUhknpQueryFilterData@@2AEBVhkTransformf@@_NPEAVhknpCollisionQueryCollector@@@Z",
-"?hknpClosestPointFuncs_compoundVsShape@f4m_1414eaa80@@YAXPEAXPEAUDispatchSource@1@0PEAUDispatchField@1@_K33E3@Z": "?compoundVsShape@hknpClosestPointFuncs@?A0x67cee223@@YAXPEAUhknpCollisionQueryContext@@AEBUhknpClosestPointsQuery@@AEBUhknpShapeQueryInfo@@PEBVhknpShape@@AEBUhknpQueryFilterData@@2AEBVhkTransformf@@_NPEAVhknpCollisionQueryCollector@@@Z",
-"?hknpClosestPointFuncs_externMeshVsShape@f4m_1414ea500@@YAXPEAUWalker_1414ea500@1@PEBUQuery_1414ea500@1@PEBUContext_1414ea500@1@PEBUFilter_1414ea500@1@PEAX44_N4@Z": "?externMeshVsShape@hknpClosestPointFuncs@?A0x67cee223@@YAXPEAUhknpCollisionQueryContext@@AEBUhknpClosestPointsQuery@@AEBUhknpShapeQueryInfo@@PEBVhknpShape@@AEBUhknpQueryFilterData@@2AEBVhkTransformf@@_NPEAVhknpCollisionQueryCollector@@@Z",
-"?hknpClosestPointFuncs_getClosestPointsFlipped@f4m_1414eaa80@@YAXPEAXPEAUDispatchSource@1@0PEAUDispatchField@1@_K33E3@Z": "??$getClosestPointsFlipped@$1?compoundVsShape@hknpClosestPointFuncs@?A0x67cee223@@YAXPEAUhknpCollisionQueryContext@@AEBUhknpClosestPointsQuery@@AEBUhknpShapeQueryInfo@@PEBVhknpShape@@AEBUhknpQueryFilterData@@2AEBVhkTransformf@@_NPEAVhknpCollisionQueryCollector@@@Z@hknpClosestPointFuncs@?A0x67cee223@@YAXPEAUhknpCollisionQueryContext@@AEBUhknpClosestPointsQuery@@AEBUhknpShapeQueryInfo@@PEBVhknpShape@@AEBUhknpQueryFilterData@@2AEBVhkTransformf@@_NPEAVhknpCollisionQueryCollector@@@Z",
 "?hknpClosestPointFuncs_getClosestPointsFlipped@f4m_1414f69a0@@YAXPEAUhknpCollisionQueryContext_1414f69a0@1@AEBUhknpClosestPointsQuery_1414f69a0@1@AEBUhknpShapeQueryInfo_1414f69a0@1@PEBVhknpShape_1414f69a0@1@AEBUhknpQueryFilterData_1414f69a0@1@2AEBVhkTransformf_1414f69a0@1@_NPEAVhknpCollisionQueryCollector@1@@Z": "??$getClosestPointsFlipped@$1?compoundVsShape@hknpClosestPointFuncs@?A0x67cee223@@YAXPEAUhknpCollisionQueryContext@@AEBUhknpClosestPointsQuery@@AEBUhknpShapeQueryInfo@@PEBVhknpShape@@AEBUhknpQueryFilterData@@2AEBVhkTransformf@@_NPEAVhknpCollisionQueryCollector@@@Z@hknpClosestPointFuncs@?A0x67cee223@@YAXPEAUhknpCollisionQueryContext@@AEBUhknpClosestPointsQuery@@AEBUhknpShapeQueryInfo@@PEBVhknpShape@@AEBUhknpQueryFilterData@@2AEBVhkTransformf@@_NPEAVhknpCollisionQueryCollector@@@Z",
-"?hknpCollisionQueryDispatcherBase_getClosestPoints@f4m_1414ea500@@YAXPEAXPEAUWalker_1414ea500@1@PEAUQuery_1414ea500@1@PEAUContext_1414ea500@1@PEBUFilter_1414ea500@1@000_N0@Z": "?getClosestPoints@hknpCollisionQueryDispatcherBase@@QEBAXPEAUhknpCollisionQueryContext@@AEBUhknpClosestPointsQuery@@AEBUhknpShapeQueryInfo@@PEBVhknpShape@@AEBUhknpQueryFilterData@@2AEBVhkTransformf@@_NPEAVhknpCollisionQueryCollector@@@Z",
 "?hknpCollisionQueryDispatcherBase_getClosestPoints@hknpCollisionQueryDispatcher@f4m_1414ea740@@QEAAXPEAUhknpCollisionQueryContext@2@AEBUQueryTarget@2@AEBUhknpShapeQueryInfo@2@PEBX33AEBVhkTransformf@@_NPEAX@Z": "?getClosestPoints@hknpCollisionQueryDispatcherBase@@QEBAXPEAUhknpCollisionQueryContext@@AEBUhknpClosestPointsQuery@@AEBUhknpShapeQueryInfo@@PEBVhknpShape@@AEBUhknpQueryFilterData@@2AEBVhkTransformf@@_NPEAVhknpCollisionQueryCollector@@@Z",
 "?hknpHeightFieldShapeCinfo_ctor@f4m_1414e3ae0@@YAPEAUConfigState_1414e3ae0@1@PEAU21@@Z": "??0hknpHeightFieldShapeCinfo@@QEAA@XZ",
 "?hknpHeightFieldShapeUtils_HeightCacheT_get@f4m_1414fac40@@YA_NPEAUHeightCache@1@HHAEAUVec4@1@AEAGAEAH@Z": "?get@?$HeightCacheT@$02@hknpHeightFieldShapeUtils@@QEBA_NHHPEAVhkVector4f@@PEAGPEAI@Z",
@@ -204,16 +153,12 @@
 "?hknpHeightFieldShape_scalar_deleting_destructor@f4m_1414f8ea0@@YAPEAUObject_1414f8ea0@1@PEAU21@I@Z": "??_EhknpHeightFieldShape@@UEAAPEAXI@Z",
 "?hknpMinMaxQuadTree_dtor@f4m_1414f8ea0@@YAXPEAX@Z": "??1hknpMinMaxQuadTree@@QEAA@XZ",
 "?hknpShapeKeyPath_usedBitsMaskTable@f4m_1414e4210@@3QBIB": "?hknpShapeKeyPath_usedBitsMaskTable@@3QBIB",
-"?hknpShapeKeyPath_usedBitsMaskTable@f4m_1414ea500@@3PAIA": "?hknpShapeKeyPath_usedBitsMaskTable@@3QBIB",
 "?hknpShapeKeyPath_usedBitsMaskTable@f4m_1414ea740@@3QBIB": "?hknpShapeKeyPath_usedBitsMaskTable@@3QBIB",
 "?hknpShapeKeyPath_usedBitsMaskTable@f4m_1414f6b50@@3QBIB": "?hknpShapeKeyPath_usedBitsMaskTable@@3QBIB",
 "?hknpShapeKeyPath_usedBitsMaskTable@f4m_1414f7840@@3QBIB": "?hknpShapeKeyPath_usedBitsMaskTable@@3QBIB",
 "?hknpShape_dtor@f4m_1414f8ea0@@YAXPEAUObject_1414f8ea0@1@@Z": "??1hknpShape@@UEAA@XZ",
 "?hknpSparseCompactMap_dtor@f4m_1414f8ea0@@YAXPEAX@Z": "??1?$hknpSparseCompactMap@G@@QEAA@XZ",
-"?hknpTriangleShape_setVertices@f4m_1414ea500@@YAXPEAUChildShape_1414ea500@1@PEAUChildData_1414ea500@1@11@Z": "?setVertices@hknpTriangleShape@@QEAAXAEBVhkVector4f@@00@Z",
 "?init@hknpMinMaxQuadTree@f4m_1414e3d50@@QEAAXHHAEBVhkSimdFloat32@@0@Z": "?init@hknpMinMaxQuadTree@@QEAAXHHAEBVhkSimdFloat32@@0@Z",
-"?memSet16@hkString@f4m_1414fdcf0@@YAXPEAXPEBXH@Z": "?memSet16@hkString@@YAXPEAXPEBXH@Z",
-"?rayCastFindStartCell@hknpHeightFieldShapeUtils@f4m_1414e7e20@@YAXAEAURayCastStartCell@12@AEBVhkVector4f@@1HHMM@Z": "hknpHeightFieldShapeUtils::rayCastFindStartCell",
 "?setMinMax@hknpMinMaxQuadTree@f4m_1414fdf90@@QEAAXHHAEBVhkSimdFloat32@@0@Z": "?setMinMax@hknpMinMaxQuadTree@@QEAAXHHAEBVhkSimdFloat32@@0@Z",
 "?updateRegion@hknpMinMaxQuadTree@f4m_1414e3d50@@QEAAXHHHHPEAM0@Z": "?updateRegion@hknpMinMaxQuadTree@@QEAAXHHHHPEAM0@Z",
 "?updateRegion@hknpMinMaxQuadTree@f4m_1414f93b0@@QEAAXHHHHPEAM0@Z": "?updateRegion@hknpMinMaxQuadTree@@QEAAXHHHHPEAM0@Z",

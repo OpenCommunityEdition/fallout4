@@ -3,6 +3,7 @@
 class __declspec(dllexport) BSPortalGraphEntry;
 #ifdef BETAVERSION
 class __declspec(dllexport) BSCompoundFrustum;
+class __declspec(dllexport) BSPortal;
 #endif
 
 #include "bscore/bscoretypes.h"
@@ -18,6 +19,9 @@ class __declspec(dllexport) BSCompoundFrustum;
 #include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/ninode.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
+#ifdef BETAVERSION
+#include "bsmain/bsportal.h"
+#endif
 
 template <class Function, Function pFunction>
 struct Emit {

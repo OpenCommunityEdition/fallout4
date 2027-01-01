@@ -77,52 +77,6 @@ void ImageSpaceManager::ShutdownEffects()
 }
 }   // namespace f4m_1427e1280
 
-// @f4 0x1427e1450
-// ImageSpaceManager::PrepareEffectRange   imagespacemanager.cpp:933
-namespace f4m_1427e1460 {
-extern int32_t ImageSpaceManager_iLastEffect;
-extern int32_t ImageSpaceManager_iActiveEffectsCount;
-
-class Entry
-{
-public:
-    virtual bool unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual bool unknown040();
-};
-
-struct Collection
-{
-    uint8_t unknown000[0x18];
-    Entry** entries;
-};
-
-void ImageSpaceManager_PrepareEffectRange(Collection* collection, int32_t first, int32_t last)
-{
-    ImageSpaceManager_iLastEffect = -1;
-    ImageSpaceManager_iActiveEffectsCount = 0;
-    if (first <= last)
-    {
-        int32_t index = first;
-        do
-        {
-            Entry* entry = collection->entries[(uint32_t)index];
-            if (entry != NULL && entry->unknown040())
-            {
-                ++ImageSpaceManager_iActiveEffectsCount;
-                ImageSpaceManager_iLastEffect = index;
-            }
-        } while (++index <= last);
-    }
-}
-}   // namespace f4m_1427e1460
-
 // @f4 0x1427e1500
 // ImageSpaceManager::UpdateLUTData   imagespacemanager.cpp:1314
 namespace f4m_1427e1510 {

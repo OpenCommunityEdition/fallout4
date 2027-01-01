@@ -567,34 +567,6 @@ void BSLightingShaderProperty_SetRefractionPower(ShaderProperty* apProperty, flo
 }
 }   // namespace f4m_1427ca160
 
-// @f4 0x1427ca260
-// BSLightingShaderProperty::SetWetnessControl_EnvMapScale   bslightingshaderproperty.h:469
-namespace f4m_1427ca270 {
-// The value that means "leave the sink alone".  src: reasoned name
-extern "C" float DAT_142c4b1f0;
-
-// The object the new value is written into.  src: reasoned name
-struct FloatSink {
-    char pad00[0xa0];
-    float value;      // +0xa0
-};
-
-// The object that owns a value sink.  src: reasoned name
-struct SinkOwner {
-    char pad00[0x58];
-    FloatSink* sink;  // +0x58
-};
-
-// Stores the value in the sink unless it still holds the ignored value.
-// src: reasoned name
-void BSLightingShaderProperty_SetWetnessControl_EnvMapScale(SinkOwner* self, float value)
-{
-    if (value == DAT_142c4b1f0)
-        return;
-    self->sink->value = value;
-}
-}   // namespace f4m_1427ca270
-
 // @f4 0x1427ca280
 // BSLightingShaderProperty::SetWetnessControl_FresnelPower   bslightingshaderproperty.h:478
 namespace f4m_1427ca290 {
@@ -638,28 +610,6 @@ void BSLightingShaderProperty_SetWetnessControl_Metalness(Outer_1427ca2b0* self,
         self->inner->value = v;
 }
 }   // namespace f4m_1427ca2b0
-
-// @f4 0x1427ca2e0
-// BSLightingShaderProperty::SetWetnessControl_SpecMin   bslightingshaderproperty.h:460
-namespace f4m_1427ca2f0 {
-extern float DAT_142c4b1f0;
-struct Target_1427ca2f0 {
-    char pad00[0x9c];
-    float value;  // 9C
-};
-struct Object_1427ca2f0 {
-    char pad00[0x58];
-    Target_1427ca2f0* target;  // 58
-};
-
-// Stores the value at +0x9c of the target unless it is the sentinel at 0x142c4b1f0.
-void BSLightingShaderProperty_SetWetnessControl_SpecMin(Object_1427ca2f0* object, float value)
-{
-    if (value != DAT_142c4b1f0) {
-        object->target->value = value;
-    }
-}
-}   // namespace f4m_1427ca2f0
 
 // @f4 0x1427ca300
 // BSLightingShaderProperty::SetWetnessControl_SpecPowerScale   bslightingshaderproperty.h:451

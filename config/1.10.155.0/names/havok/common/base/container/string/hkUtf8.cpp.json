@@ -23,7 +23,6 @@
 "?hkUtf8_decodeLead_3@f4m_141896930@@YA_NEPEAI@Z": "hkUtf8::decodeLead<4>",
 "?hkUtf8_decodeLead_4@f4m_141896950@@YA_NEPEAI@Z": "hkUtf8::decodeLead<5>",
 "?hkUtf8_decodeLead_5@f4m_141896970@@YA_NEPEAI@Z": "hkUtf8::decodeLead<6>",
-"?hkUtf8_strLen@f4m_141896380@@YAHPEBD@Z": "?strLen@hkUtf8@@YAHPEBD@Z",
 "?hkUtf8_strLen@f4m_141896670@@YAHPEIBD@Z": "?strLen@hkUtf8@@YAHPEBD@Z",
 "?hkUtf8_utf8FromWide@f4m_1418963b0@@YAHPEAEG@Z": "?utf8FromWide@hkUtf8@@YAHQEAD_W@Z",
 "?utf8FromWide@hkUtf8@f4m_141896410@@YAHPEADHPEB_WH@Z": "?utf8FromWide@hkUtf8@@YAHPEADHPEB_WH@Z",

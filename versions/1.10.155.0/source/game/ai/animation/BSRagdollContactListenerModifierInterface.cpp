@@ -1,3 +1,4 @@
+#include "bscore/bsspinlock.h"
 #include "bshavok/bhknpcollisionobject.h"
 #include "bsmain/bspointerhandle.h"
 #include "bsshader/bsfadenode.h"
@@ -10,6 +11,8 @@
 #include "shared/tesforms/world/tesobjectrefr.h"
 
 namespace {
+
+BSSpinLock QueueLock;
 
 bool ShouldBodiesCollide(const hknpBody &arRagdollBody, const hknpBody &arOtherBody) {
     bhkNPCollisionObject *pragdollColObj = bhkNPCollisionObject::Getbhk(arRagdollBody);

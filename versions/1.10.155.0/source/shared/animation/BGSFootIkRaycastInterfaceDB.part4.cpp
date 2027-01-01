@@ -1996,68 +1996,6 @@ void* init_HandleManagerLock(void) {
 }
 }   // namespace f4m_142a6c350
 
-// @f4 0x142a6c380
-// `anonymous namespace'::`dynamic initializer for 'CachedCharacterMapLockS''   bgsfootikraycastinterfacedb.cpp:46
-namespace f4m_142a6c390 {
-extern uint32_t DAT_145a5880c;
-
-void init_CachedCharacterMapLockS()
-{
-    DAT_145a5880c = 0;
-}
-}   // namespace f4m_142a6c390
-
-// @f4 0x142a6c3e0
-// `anonymous namespace'::`dynamic initializer for 'FootIKEnabledNameSC''   bgsfootikraycastinterfacedb.cpp:42
-namespace f4m_142a6c3f0 {
-struct BSFixedString;
-extern BSFixedString FootIKEnabledNameSC_f;
-void BSFixedString_ctor(BSFixedString* string, const char* text);
-void destroy_FootIKEnabledNameSC();
-int atexit_f(void (*function)());
-
-// Builds the global "FootIKEnable" string and schedules its release.  src: STRING "FootIKEnable"
-int init_FootIKEnabledNameSC()
-{
-    BSFixedString_ctor(&FootIKEnabledNameSC_f, "FootIKEnable");
-    return atexit_f(destroy_FootIKEnabledNameSC);
-}
-}   // namespace f4m_142a6c3f0
-
-// @f4 0x142a6c410
-// `anonymous namespace'::`dynamic initializer for 'IsSyncedNameSC''   bgsfootikraycastinterfacedb.cpp:41
-namespace f4m_142a6c420 {
-struct BSFixedString;
-extern BSFixedString IsSyncedNameSC_f;
-void BSFixedString_ctor(BSFixedString* string, const char* text);
-void destroy_IsSyncedNameSC();
-int atexit_f(void (*function)());
-
-// Builds the global "bIsSynced" string and schedules its release.  src: STRING "bIsSynced"
-int init_IsSyncedNameSC()
-{
-    BSFixedString_ctor(&IsSyncedNameSC_f, "bIsSynced");
-    return atexit_f(destroy_IsSyncedNameSC);
-}
-}   // namespace f4m_142a6c420
-
-// @f4 0x142a6c440
-// `anonymous namespace'::`dynamic initializer for 'LegCastResultsSC''   bgsfootikraycastinterfacedb.cpp:43
-namespace f4m_142a6c450 {
-struct BSFixedString;
-extern BSFixedString LegCastResultsSC_f;
-void BSFixedString_ctor(BSFixedString* string, const char* text);
-void destroy_LegCastResultsSC();
-int atexit_f(void (*function)());
-
-// Builds the global "bLegCastResults" string and schedules its release.  src: STRING "bLegCastResults"
-int init_LegCastResultsSC()
-{
-    BSFixedString_ctor(&LegCastResultsSC_f, "bLegCastResults");
-    return atexit_f(destroy_LegCastResultsSC);
-}
-}   // namespace f4m_142a6c450
-
 // @f4 0x142bc2780
 // `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''
 namespace f4m_142bc2790 {
@@ -2103,36 +2041,3 @@ void destroy_HandleEntries()
     }
 }
 }   // namespace f4m_142bc2790
-
-// @f4 0x142bc2810
-// `anonymous namespace'::`dynamic atexit destructor for 'FootIKEnabledNameSC''
-namespace f4m_142bc2820 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char FootIKEnabledNameSC_f;
-void BSFixedString_dtor(void *object);
-
-void destroy_FootIKEnabledNameSC() { BSFixedString_dtor(&FootIKEnabledNameSC_f); }
-}   // namespace f4m_142bc2820
-
-// @f4 0x142bc2820
-// `anonymous namespace'::`dynamic atexit destructor for 'IsSyncedNameSC''
-namespace f4m_142bc2830 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char IsSyncedNameSC_f;
-void BSFixedString_dtor(void *object);
-
-void destroy_IsSyncedNameSC() { BSFixedString_dtor(&IsSyncedNameSC_f); }
-}   // namespace f4m_142bc2830
-
-// @f4 0x142bc2830
-// `anonymous namespace'::`dynamic atexit destructor for 'LegCastResultsSC''
-namespace f4m_142bc2840 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char LegCastResultsSC_f;
-void BSFixedString_dtor(void *object);
-
-void destroy_LegCastResultsSC() { BSFixedString_dtor(&LegCastResultsSC_f); }
-}   // namespace f4m_142bc2840

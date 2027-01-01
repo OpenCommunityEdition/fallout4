@@ -92,8 +92,6 @@
 "?DAT_146721bac@f4m_142877750@@3MA": "?St@BSShaderManager@@0UState@1@A+0x3c",
 "?DAT_146721bc6@f4m_1428766f0@@3EA": "?St@BSShaderManager@@0UState@1@A+0x56",
 "?DAT_146721bc7@f4m_1428766f0@@3EA": "?St@BSShaderManager@@0UState@1@A+0x57",
-"?FormatTextBuffer@f4m_1428781c0@@YAHPEAD_KPEBDZZ": "?BSsprintf@@YAHPEAD_KPEBDZZ",
-"?GetTechniqueName@BSDFCompositeShader@f4m_1428781c0@@UEAAXIPEADI@Z": "?GetTechniqueName@BSDFCompositeShader@@UEAAXIPEADI@Z",
 "?ImageSpaceEffectScalableAmbientObscuranceCS_IsDownscaled@f4m_1428766f0@@3EA": "?IsDownscaled@ImageSpaceEffectScalableAmbientObscuranceCS@@2_NA",
 "?NVHBAO_QEnabled@f4m_1428766f0@@YA_NXZ": "?QEnabled@NVHBAO@@YA_NXZ",
 "?RestoreTechnique@BSDFCompositeShader@f4m_1428763d0@@QEAAXI@Z": "?RestoreTechnique@BSDFCompositeShader@@UEAAXI@Z"

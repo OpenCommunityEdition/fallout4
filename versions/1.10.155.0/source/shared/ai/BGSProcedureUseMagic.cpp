@@ -1,7 +1,13 @@
 #include "bscore/bstevent.h"
 #include "bsmain/bspointerhandle.h"
+#include "bsmain/bspointerhandlemanager.h"
+#include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/ai/bgsprocedureusemagic.h"
+#include "shared/formcomponents/tesform.h"
+#include "shared/magic/magicitem.h"
 #include "shared/magic/magicsystemdefs.h"
+#include "shared/misc/handlemanager.h"
+#include "shared/tesforms/world/tesobjectrefr.h"
 #include "shared/tesforms/world/tesobjectrefr_events.h"
 
 namespace TESObjectREFR_Events { void UnregisterForSpellCast(BSTEventSink<TESSpellCastEvent> *apSink); }
@@ -24,4 +30,16 @@ BGSProcedureUseMagicExecState::BGSProcedureUseMagicExecState() : eMovementState(
 BGSProcedureUseMagicExecState::~BGSProcedureUseMagicExecState() {
     BGSProcedureUseMagicExecState::RecycleChildren();
     TESObjectREFR_Events::UnregisterForSpellCast(this);
+}
+
+BSEventNotifyControl BGSProcedureUseMagicExecState::ProcessEvent(const TESSpellCastEvent &arEvt, BSTEventSource<TESSpellCastEvent> *) {
+    NiPointer<TESObjectREFR> target;
+    BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hCaster, target);
+    if (target) {
+        if (pMagic && target == arEvt.hCaster && arEvt.uiSpellFormID == pMagic->GetFormID() && eCastingState == WAIT_FOR_CAST_SUCCESS) {
+            --sSpellsToCast;
+            eCastingState = BEGIN_COOLDOWN;
+        }
+    }
+    return Continue;
 }

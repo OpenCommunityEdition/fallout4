@@ -3007,17 +3007,6 @@ void* MainStatusHandler_scalar_deleting_destructor(PolymorphicObject* object, ui
 }
 }   // namespace f4m_140573330
 
-// @f4 0x1429d4060
-// `anonymous namespace'::`dynamic initializer for 'ConditionLock''   bgsperk.cpp:490
-namespace f4m_1429d4070 {
-extern int DAT_1459da654;
-
-void init_ConditionLock()
-{
-    DAT_1459da654 = 0;
-}
-}   // namespace f4m_1429d4070
-
 // @f4 0x1429d4140
 // `anonymous namespace'::`dynamic initializer for 'sPerkFactory''   bgsperk.cpp:53
 namespace f4m_1429d4150 {

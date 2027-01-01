@@ -1,3 +1,4 @@
+#include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/math/qstransform/hkqstransformf.h"
 #include "havok/common/base/object/hkreferencedobject.h"
 #include "havok/common/base/types/hkbasetypes.h"
@@ -7,6 +8,10 @@
 #include "havok/source/behavior/physicsbridge/ragdoll/hkbnpragdollinterface.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/container/bitfield/hkbitfield.h"
+#include "havok/source/common/base/types/hkrefptr.h"
+
+hkbnpRagdollInterface::hkbnpRagdollInterface() : m_addedToWorld('\0') {
+}
 
 bool hkbnpRagdollInterface::isInWorld() const {
     return m_addedToWorld;
@@ -30,6 +35,19 @@ void hkbnpRagdollInterface::getPoseWorldSpace(hkQsTransformf *apQsTransformf) co
 
 void hkbnpRagdollInterface::setPoseWorldSpace(const hkQsTransformf *apQsTransformf) {
     m_ragdoll->setPoseWorldSpace(apQsTransformf);
+}
+
+bool hkbnpRagdollInterface::isAnyRigidBodyDisabled() const {
+    int numWords = m_disabledRigidBodies.getNumWords();
+    unsigned int mask = ~(0xFFFFFFFF << (m_disabledRigidBodies.getSize() - 1 & 0x1F)) << 1 | 1;
+    int i = numWords - 1;
+    while (i >= 0) {
+        if (m_disabledRigidBodies.getWords()[i] & mask)
+            return true;
+        --i;
+        mask = 0xFFFFFFFF;
+    }
+    return false;
 }
 
 bool hkbnpRagdollInterface::isBoneDisabled(int aiValue) const {

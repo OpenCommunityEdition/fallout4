@@ -1,6 +1,10 @@
+#include <string.h>
 #include "bscore/bsassert.h"
 #include "bscore/memorycontexttracker.h"
 #include "bscore/memorydefs.h"
+#include "bscore/newoverloads.h"
+#include "bsmain/bsutilities.h"
+#include "bssystem/bsfixedstring.h"
 #include "game/savegame/bgssaveloadfile.h"
 #include "game/savegame/bgssaveloadgame.h"
 #include "game/savegame/buffers/bgsloadgamebuffer.h"
@@ -28,4 +32,30 @@ void BGSLoadGameBuffer::Load(BGSSaveLoadFile *apFile, unsigned int aiSize) {
     BSASSERT(50, !Buffer.QBufferPtr(), "Buffer should be empty in BGSLoadGameBuffer::Load()");
     Buffer.AllocateBuffer(iBufferSize);
     apFile->Read(Buffer.QBufferPtr(), iBufferSize);
+}
+
+void BGSLoadGameBuffer::LoadDataFromBuffer(void *apData, unsigned int aiSize) {
+    ourMemcpy(apData, &Buffer.QBufferPtr()[iBufferPosition], aiSize);
+    iBufferPosition += aiSize;
+}
+
+void BGSLoadGameBuffer::LoadStringA(BSFixedString &arFixedString) {
+    char buffer[1008];
+    LoadStringA(buffer);
+    arFixedString << buffer;
+}
+
+void BGSLoadGameBuffer::LoadDataEndian(void *apData, unsigned int auiSize, unsigned int auiElementSize) {
+    memcpy(apData, &Buffer.QBufferPtr()[iBufferPosition], auiSize);
+    iBufferPosition += auiSize;
+}
+
+void BGSLoadGameBuffer::LoadDataHalf(float *apData, unsigned int auiSize) {
+    unsigned int count = static_cast<unsigned __int64>(auiSize) / 4;
+    for (unsigned int index = 0; index < count; ++index) {
+        unsigned short hlf;
+        ourMemcpy(&hlf, &Buffer.QBufferPtr()[iBufferPosition], 2);
+        iBufferPosition += 2;
+        *apData++ = BSUtilities::ConvertHalfToFloat(hlf);
+    }
 }

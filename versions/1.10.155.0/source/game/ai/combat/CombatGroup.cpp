@@ -1,5 +1,6 @@
 #include <float.h>
 #include "bscore/bsautolock.h"
+#include "bscore/bscoremath.inl"
 #include "bscore/bsreadwritelock.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstscattertable.h"
@@ -51,12 +52,18 @@ CombatBlackboardKey<BSTSet<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> 
 
 namespace {
 
+const unsigned short usCombatClusterShapeIDConst = static_cast<unsigned short>(CombatObjectBase::GenerateClassType("Combat Cluster Shape"));
 AutoRegisterCombatObject<CombatCluster> registerCombatCluster;
 
 }  // namespace
 
 void CombatGroupDetectionListener::ClearCombatGroup() {
     pCombatGroup = 0;
+}
+
+void CombatActor::MergeData(const CombatActor &arCombatActor) {
+    fWeightedDPS = BSMAX(fWeightedDPS, arCombatActor.fWeightedDPS);
+    fCombatStrength = BSMAX(fCombatStrength, arCombatActor.fCombatStrength);
 }
 
 void CombatActor::LoadGame(BGSLoadGameBuffer *apLoadGameBuffer, CombatGroup *) {
@@ -124,6 +131,11 @@ void CombatSearchLocation::LoadGame(BGSLoadGameBuffer *apLoadGameBuffer) {
 CombatSearchDoor::CombatSearchDoor() : ucFailedAttempts(0), bInvestigated(false), bReserved(false) {
 }
 
+void CombatCluster::Clear() {
+    MemberArray.Clear();
+    fHeading = FLT_MAX;
+}
+
 CombatCluster *CombatCluster::Clone() const {
     CombatCluster *pclone = new CombatCluster;
     MemberArray.CopyTo<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArrayHeapAllocator>(pclone->MemberArray);
@@ -174,6 +186,15 @@ void CombatGroup::CopyTargets(CombatGroup *apGroup) {
 
 bool CombatGroup::IsEmpty() const {
     return MemberArray.QEmpty();
+}
+
+bool CombatGroup::GetTargetLastSeenLocation(unsigned int auiIndex, BGSWorldLocation &arLastSeenLocation, float afMaxTime) const {
+    const CombatTarget *pcombatTarget = GetCombatTarget(auiIndex);
+    if (pcombatTarget && pcombatTarget->QLastSeenTimeStamp().ElapsedTime() < afMaxTime)
+        arLastSeenLocation = pcombatTarget->QLastSeenLocation();
+    else
+        pcombatTarget = nullptr;
+    return pcombatTarget != nullptr;
 }
 
 Actor *CombatGroup::FindMemberNearActor(Actor *apActor, float afRadius) const {

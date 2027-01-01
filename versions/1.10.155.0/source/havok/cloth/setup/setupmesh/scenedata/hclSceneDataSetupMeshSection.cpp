@@ -8,7 +8,8 @@
 #include "havok/source/common/scenedata/mesh/hkxvertexbuffer.h"
 #include "havok/source/common/scenedata/mesh/hkxvertexdescription.h"
 
-hclSceneDataSetupMeshSection::~hclSceneDataSetupMeshSection() {}
+hclSceneDataSetupMeshSection::~hclSceneDataSetupMeshSection() {
+}
 
 const hclSetupMesh *hclSceneDataSetupMeshSection::getMeshInterface() const {
     return m_setupMesh;

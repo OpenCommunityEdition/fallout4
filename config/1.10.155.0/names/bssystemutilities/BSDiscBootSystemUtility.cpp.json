@@ -1,7 +1,6 @@
 {
 "2": {
 "??_7BSDiscBootSystemUtility@f4m_14292d9c0@@6B@": "??_7BSDiscBootSystemUtility@@6B@",
-"?BSDiscBootSystemUtility_Initialize@BSDiscBootSystemUtility@f4m_14292d8e0@@UEAAXPEBDH_N@Z": "?Initialize@BSDiscBootSystemUtility@@UEAAXPEBDI_N@Z",
 "?BSDiscBootSystemUtility_scalar_deleting_destructor@BSDiscBootSystemUtility@f4m_14292d9c0@@QEAAPEAXI@Z": "??_EBSDiscBootSystemUtility@@UEAAPEAXI@Z",
 "?DAT_1438cc980@f4m_14292d9c0@@3UMemoryManager@1@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
 "?DAT_1438cce00@f4m_14292d9c0@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",

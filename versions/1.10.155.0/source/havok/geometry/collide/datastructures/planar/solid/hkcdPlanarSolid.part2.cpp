@@ -532,69 +532,6 @@ hkcdPlanarSolid::hkcdPlanarSolid(const hkcdPlanarSolid& other) :
 }   // namespace f4m_141f2b5c0
 #pragma pop_macro("HK_FORCE_INLINE")
 
-// @f4 0x141f2b760
-// hkcdPlanarSolid::~hkcdPlanarSolid   hkcdplanarsolid.cpp:63
-namespace f4m_141f2b770 {
-// src: PC_PDB_2019 0x141f2b770
-
-class hkBaseObject {
-public:
-    virtual ~hkBaseObject() {}
-};
-
-class hkReferencedObject : public hkBaseObject {
-public:
-    virtual void vfn08();
-    virtual void vfn10();
-    virtual void deleteThis() const;
-
-    union {
-        long m_refCountAndSize;
-        struct {
-            uint16_t m_referenceCount;
-            uint16_t m_memSizeAndFlags;
-        };
-    };
-
-    __forceinline void removeReference() const {
-        if (m_memSizeAndFlags != 0) {
-            long oldVal;
-            long nextVal;
-            do {
-                oldVal = m_refCountAndSize;
-                nextVal = oldVal ^ (((oldVal - 1) ^ oldVal) & 0xFFFF);
-            } while (_InterlockedCompareExchange(const_cast<long*>(&m_refCountAndSize), nextVal, oldVal) != oldVal);
-            if (static_cast<uint16_t>(nextVal) == 0) {
-                deleteThis();
-            }
-        }
-    }
-};
-
-template <class T>
-struct hkRefPtr {
-    T* m_pntr;
-
-    __forceinline ~hkRefPtr() {
-        if (m_pntr) {
-            m_pntr->removeReference();
-        }
-        m_pntr = 0;
-    }
-};
-
-class hkcdPlanarSolid : public hkReferencedObject {
-public:
-    virtual ~hkcdPlanarSolid();
-    hkRefPtr<hkReferencedObject> m_unk10; // +0x10
-    hkRefPtr<hkReferencedObject> m_unk18; // +0x18
-    hkRefPtr<hkReferencedObject> m_unk20; // +0x20
-};
-
-hkcdPlanarSolid::~hkcdPlanarSolid() {
-}
-}   // namespace f4m_141f2b770
-
 // @f4 0x141f2e490
 // hkcdPlanarSolid::optimizeStorage   hkcdplanarsolid.cpp:242
 namespace f4m_141f2e4a0 {

@@ -19,26 +19,30 @@
 
 #undef BS_FILE
 #define BS_FILE "..\\Shared\\TESForms\\World\\TESImageSpaceModifier.cpp"
-namespace  {
-extern BGSDefaultObject ConcussionEffect;
-}
-namespace  {
-extern BGSDefaultObject PowerArmorHudRainEffect;
-}
 namespace { extern BGSDefaultObject ConcussionEffect; }
 namespace { extern BGSDefaultObject PowerArmorHudRainEffect; }
 namespace InterfaceStrings { const BSFixedString &QPowerArmorModMenu(); }
 bool operator==(const char *, const BSFixedString &);
 extern BGSDefaultObject InspectImageSpace_DO;
 extern BGSDefaultObject InspectImageSpacePowerArmor_DO;
+namespace  {
+extern BGSDefaultObject ConcussionEffect;
+}
+namespace  {
+extern BGSDefaultObject PowerArmorHudRainEffect;
+}
 
 SettingT<INISettingCollection> bShouldUseDialogueImageSpace("bShouldUseDialogueImageSpace:Imagespace", true);
 
 namespace {
 
+BGSDefaultObject ConcussionEffect("ImagespaceConcussion_DO", 93, "The concussion effect used for crippled perception condition.");
+
 TESImageSpaceModifier *QConcussionEffect() {
     return ConcussionEffect.QFormT<TESImageSpaceModifier>();
 }
+
+BGSDefaultObject PowerArmorHudRainEffect("IMod_PowerArmorHudRain_DO", 93, "Holds vignette blur data for the power armor HUD when in rain.");
 
 TESImageSpaceModifier *QPowerArmorHudRainEffect() {
     return PowerArmorHudRainEffect.QFormT<TESImageSpaceModifier>();
@@ -64,6 +68,8 @@ TESImageSpaceModifier *TESImageSpaceModifier::GetPowerArmorHudRain() {
     pPowerArmorHudRain = static_cast<TESImageSpaceModifier *>(pForm);
     return static_cast<TESImageSpaceModifier *>(pForm);
 }
+
+TESImageSpaceModifier TESImageSpaceModifier::sDefault;
 
 TESImageSpaceModifier::TESImageSpaceModifier() {
     AutoMemContext tempMemContext(MC_RENDER_IMAGESPACE, true, BS_FILE, 119);
@@ -94,6 +100,11 @@ void TESImageSpaceModifier::MakeDefaultGetHit() {
     InitializeData();
     Data.bAnimatable = true;
 }
+
+BGSDefaultObject InspectImageSpace_DO("InspectImageSpace_DO", 93, "Imagespace to use for the inspect menu.");
+
+BGSDefaultObject InspectImageSpacePowerArmor_DO("InspectImageSpacePowerArmor_DO", 93,
+    "Imagespace to use for the inspect menu in power armor mode.");
 
 TESImageSpaceModifier *TESImageSpaceModifier::GetInspectIMod(const char *apMenuName) {
     return static_cast<TESImageSpaceModifier *>(apMenuName == InterfaceStrings::QPowerArmorModMenu() ?

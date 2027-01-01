@@ -1,4 +1,9 @@
+#include <string.h>
+#include "bscore/bsstring.h"
+#include "bscore/memorycontexttracker.h"
+#include "bscore/memorydefs.h"
 #include "bscore/memorymanager.h"
+#include "bscore/win32/bsstring_win32.h"
 #include "bssystem/bsfixedstring.h"
 #include "gamebryo/corelibs/nianimation/niblendfloatinterpolator.h"
 #include "gamebryo/corelibs/nianimation/niblendinterpolator.h"
@@ -8,6 +13,7 @@
 #include "gamebryo/corelibs/nianimation/niinterpolator.h"
 #include "gamebryo/corelibs/nianimation/nisingleinterpcontroller.h"
 #include "gamebryo/corelibs/nimain/nicloningprocess.h"
+#include "gamebryo/corelibs/nimain/niextradata.h"
 #include "gamebryo/corelibs/nimain/niflags.h"
 #include "gamebryo/corelibs/nimain/nifloatsextradata.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
@@ -15,6 +21,11 @@
 #include "gamebryo/corelibs/nimain/nistream.h"
 #include "gamebryo/corelibs/nimain/nitimecontroller.h"
 #include "gamebryo/corelibs/nisystem/nibinarystream.h"
+#include "gamebryo/corelibs/nisystem/nimemorydefines.h"
+
+#undef BS_FILE
+#define BS_FILE "NiFloatsExtraDataController.cpp"
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 NiFloatsExtraDataController::NiFloatsExtraDataController(const BSFixedString &kFloatsExtraDataName,
     int iFloatsExtraDataIndex) : NiExtraDataController(kFloatsExtraDataName), m_iFloatsExtraDataIndex(iFloatsExtraDataIndex), m_kCtlrID(0) {
@@ -32,6 +43,21 @@ NiInterpolator *NiFloatsExtraDataController::CreatePoseInterpolator(unsigned sho
 NiBlendInterpolator *NiFloatsExtraDataController::CreateBlendInterpolator(unsigned short usIndex, bool bManagerControlled,
     bool bAccumulateAnimations, float fWeightThreshold, unsigned char ucArraySize) const {
     return new NiBlendFloatInterpolator(bManagerControlled, fWeightThreshold, ucArraySize);
+}
+
+const char *NiFloatsExtraDataController::GetCtlrID() {
+    if (m_kCtlrID.QString())
+        return m_kCtlrID.QString();
+    m_kCtlrID = BSFixedString(0);
+    const char *pcExtraDataName = GetExtraDataName().QString();
+    if (pcExtraDataName) {
+        unsigned __int64 uilength = BSstrlen(pcExtraDataName) + 15;
+        char *acString = static_cast<char *>(_NiMalloc(uilength));
+        BSsprintf(acString, uilength, "%s[%d]", pcExtraDataName, m_iFloatsExtraDataIndex);
+        m_kCtlrID = BSFixedString(acString);
+        _NiFree(acString);
+    }
+    return m_kCtlrID.QString();
 }
 
 void NiFloatsExtraDataController::Update(NiUpdateData &UpdateData) {
@@ -55,6 +81,14 @@ bool NiFloatsExtraDataController::InterpolatorIsCorrectType(NiInterpolator *pkIn
     return pkInterpolator->IsFloatValueSupported();
 }
 
+NiObject *NiFloatsExtraDataController::CreateClone(NiCloningProcess &kCloning) {
+    AutoMemContext memContext(MC_GB_ANIMATION, true, __FILE__, __LINE__);
+    NiFloatsExtraDataController *pFloatsExtraDataController = new NiFloatsExtraDataController;
+    NiExtraDataController::CopyMembers(pFloatsExtraDataController, kCloning);
+    pFloatsExtraDataController->m_iFloatsExtraDataIndex = m_iFloatsExtraDataIndex;
+    return pFloatsExtraDataController;
+}
+
 void NiFloatsExtraDataController::CopyMembers(NiFloatsExtraDataController *pkDest, NiCloningProcess &kCloning) {
     NiExtraDataController::CopyMembers(pkDest, kCloning);
     pkDest->m_iFloatsExtraDataIndex = m_iFloatsExtraDataIndex;
@@ -67,6 +101,11 @@ NiObject *Create() {
 }
 
 }  // namespace CreateNS_NiFloatsExtraDataController
+
+NiObject *NiFloatsExtraDataController::CreateObject() {
+    AutoMemContext tempMemContext(MC_GB_ANIMATION, true, BS_FILE, 151);
+    return new NiFloatsExtraDataController;
+}
 
 void NiFloatsExtraDataController::LoadBinary(NiStream &kStream) {
     NiExtraDataController::LoadBinary(kStream);

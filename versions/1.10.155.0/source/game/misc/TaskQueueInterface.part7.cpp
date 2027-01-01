@@ -7788,28 +7788,6 @@ void init_MaxKeyValue_8()
 }
 }   // namespace f4m_142aa3e70
 
-// @f4 0x142aa3e70
-// `anonymous namespace'::`dynamic initializer for 'ActiveQueueLock''   taskqueueinterface.cpp:159
-namespace f4m_142aa3e80 {
-extern int DAT_145ac652c;
-
-void init_ActiveQueueLock()
-{
-    DAT_145ac652c = 0;
-}
-}   // namespace f4m_142aa3e80
-
-// @f4 0x142aa3ec0
-// `anonymous namespace'::`dynamic initializer for 'DeferredCellNodeLock''   taskqueueinterface.cpp:143
-namespace f4m_142aa3ed0 {
-extern int DAT_145ac6524;
-
-void init_DeferredCellNodeLock()
-{
-    DAT_145ac6524 = 0;
-}
-}   // namespace f4m_142aa3ed0
-
 // @f4 0x142aa3ee0
 // `anonymous namespace'::`dynamic initializer for 'ForcedDeferredCellNodes''   taskqueueinterface.cpp:145
 namespace f4m_142aa3ef0 {

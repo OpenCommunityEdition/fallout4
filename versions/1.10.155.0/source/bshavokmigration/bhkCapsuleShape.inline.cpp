@@ -1,6 +1,8 @@
 // The inline functions and templates of headers that the original's compiler wrote out for bhkCapsuleShape.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 #ifdef BETAVERSION
+class __declspec(dllexport) bhkCapsuleShape;
+class __declspec(dllexport) hkCapsuleShapeCinfo;
 class __declspec(dllexport) hkpCapsuleShape;
 class __declspec(dllexport) hkDisplayCapsule;
 #endif

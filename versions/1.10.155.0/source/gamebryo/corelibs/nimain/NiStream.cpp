@@ -4,10 +4,15 @@
 #include "bscore/bscriticalsection.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
+#include "bscore/bstsmallarray.h"
+#include "bscore/win32/bsstring_win32.h"
+#include "bssystem/bsfixedstring.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
+#include "gamebryo/corelibs/nimain/niobjectgroup.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
 #include "gamebryo/corelibs/nimain/nitarray.h"
+#include "gamebryo/corelibs/nimain/nitcollection.h"
 #include "gamebryo/corelibs/nimain/nitexture.h"
 #include "gamebryo/corelibs/nimain/nitlargearray.h"
 #include "gamebryo/corelibs/nimain/nitmapbase.h"
@@ -15,12 +20,15 @@
 #include "gamebryo/corelibs/nimain/nitpointermap.h"
 #include "gamebryo/corelibs/nimain/nitstringmap.h"
 #include "gamebryo/corelibs/nisystem/nibinarystream.h"
+#include "gamebryo/corelibs/nisystem/nifile.h"
 #include "gamebryo/corelibs/nisystem/nimemstream.h"
 #include "gamebryo/corelibs/nisystem/nipath.h"
 #include "gamebryo/corelibs/nisystem/nisearchpath.h"
 
 extern __declspec(thread) BSScrapArray<unsigned int> *pLinkIDAS;
 extern __declspec(thread) BSScrapArray<unsigned int> *pLinkIDBlocksAS;
+
+BSCriticalSection NiStream::ms_kCleanupCriticalSection;
 
 BSStreamHeader::BSStreamHeader() : uiVersion(130) {
     pAuthor[0] = 0;
@@ -45,8 +53,32 @@ bool NiStream::GetSourceIsLittleEndian() {
     return m_bSourceIsLittleEndian;
 }
 
+NiStream::~NiStream() {
+    delete m_pkIstr;
+    delete m_pkOstr;
+    RemoveAllObjects();
+}
+
 void NiStream::SetLastError(unsigned int error) {
     m_uiLastError = error;
+}
+
+void NiStream::InsertObject(NiObject *pkObject) {
+    m_kTopObjects.Add(NiPointer<NiObject>(pkObject));
+}
+
+void NiStream::RemoveObject(NiObject *pkObject) {
+    unsigned int i = m_kTopObjects.GetSize();
+    for (unsigned int uiIndex = 0; uiIndex < i; ++uiIndex) {
+        if (pkObject == m_kTopObjects.GetAt(uiIndex)) {
+            m_kTopObjects.RemoveAt(uiIndex);
+            break;
+        }
+    }
+}
+
+void NiStream::ChangeObject(NiObject *pkNewObject) {
+    m_kObjects.SetAt(m_uiLoad, NiPointer<NiObject>(pkNewObject));
 }
 
 NiObject *NiStream::ResolveLinkID() {
@@ -83,9 +115,29 @@ void NiStream::RTTIError(const char *pcRTTI) {
     strcat_s(m_acLastErrorMessage, 260, ": cannot find create function.");
 }
 
+unsigned int NiStream::GetIDFromGroup(NiObjectGroup *pkGroup) const {
+    for (unsigned int uiGroup = 0; uiGroup < m_kGroups.QSize(); ++uiGroup) {
+        if (pkGroup == m_kGroups[uiGroup])
+            return uiGroup;
+    }
+    return 0;
+}
+
 bool NiStream::Load(char *apcBuffer, unsigned __int64 auiBufferSize) {
     NiMemStream kIstr(apcBuffer, auiBufferSize);
     return Load(&kIstr);
+}
+
+bool NiStream::Load(NiBinaryStream *pkIstr) {
+    bool bresult = false;
+    if (!*pkIstr) {
+        m_pkIstr = 0;
+    } else {
+        m_pkIstr = pkIstr;
+        bresult = LoadStream();
+        m_pkIstr = 0;
+    }
+    return bresult;
 }
 
 int NiStream::RegisterLoader(const char *pcName, NiObject * (*pfnFunc)()) {
@@ -128,9 +180,50 @@ bool NiStream::SaveObjectSizeTable(unsigned __int64 auiStartOffset) {
     return true;
 }
 
+void NiStream::SaveFixedStringTable() {
+    NiStreamSaveBinary(*this, m_kFixedStrings.GetSize());
+    unsigned __int64 stMaxLength = 0;
+    for (unsigned short us = 0; us < m_kFixedStrings.GetSize(); ++us) {
+        unsigned __int64 stLength = m_kFixedStrings.GetBase()[us].QLength();
+        if (stLength > stMaxLength)
+            stMaxLength = stLength;
+    }
+    unsigned int uiMaxLength = stMaxLength;
+    NiStreamSaveBinary(*this, uiMaxLength);
+    for (unsigned short uiValue = 0; uiValue < m_kFixedStrings.GetSize(); ++uiValue) {
+        const BSFixedString &kString = m_kFixedStrings.GetAt(uiValue);
+        unsigned int uiLength = kString.QLength();
+        const char *pcString = kString.QString();
+        NiStreamSaveBinary(*this, uiLength);
+        if (uiLength)
+            NiStreamSaveBinary(*this, pcString, uiLength);
+    }
+}
+
 void NiStream::RegisterObjects() {
     for (unsigned int i = 0; i < m_kTopObjects.GetSize(); ++i)
         m_kTopObjects.GetBase()[i]->RegisterStreamables(*this);
+}
+
+bool NiStream::Save(const char *pcFileName) {
+    BSstrcpy(m_acFileName, 260, pcFileName);
+    NiPath::Standardize(m_acFileName);
+    if (m_acFileName && m_acFileName[0]) {
+        strncpy_s(m_acFilePath, 260, m_acFileName, 259);
+        NiPath::Standardize(m_acFilePath);
+    } else {
+        m_acFilePath[0] = '\0';
+    }
+    NiFile *pkOstr = NiFile::GetFile(m_acFileName, NiFile::WRITE_ONLY, 32768);
+    if (pkOstr) {
+        if (*pkOstr) {
+            bool bResult = Save(pkOstr);
+            delete pkOstr;
+            return bResult;
+        }
+        delete pkOstr;
+    }
+    return false;
 }
 
 bool NiStream::Save(char *&apcBuffer, unsigned __int64 &auiBufferSize) {
@@ -154,6 +247,16 @@ void NiStream::FreeLoadData() {
     m_uiLinkIndex = 0;
     m_uiLinkBlockIndex = 0;
     ms_kCleanupCriticalSection.Unlock();
+}
+
+void NiStream::LoadFixedString(BSFixedString &kString) {
+    unsigned int uiStringID;
+    NiStreamLoadBinary(*this, uiStringID);
+    if (uiStringID == 0xFFFFFFFF) {
+        kString = BSFixedString(0);
+        return;
+    }
+    kString = m_kFixedStrings.GetAt(uiStringID);
 }
 
 unsigned int NiStream::GetVersionFromString(const char *pcVersionString) {

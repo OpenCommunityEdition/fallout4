@@ -1,5 +1,6 @@
 #include "bscore/bsassert.h"
 #include "bscore/bsreadwritelock.h"
+#include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
 #include "bscore/memorycontexttracker.h"
 #include "bsdevices/xprefsettings.h"
@@ -45,6 +46,8 @@ SettingT<INISettingCollection> fLongRangeUICameraFarDistance("fLongRangeUICamera
 namespace Interface3D { namespace {
 
 SettingT<INISettingCollection> fUIMaskRectEdgeSharpness("fUIMaskRectEdgeSharpness:Interface", 800.0f);
+BSReadWriteLock RenderersRWLock;
+BSTArray<Interface3D::Renderer *, BSTArrayHeapAllocator> Renderers;
 
 bool IsModMenuEffect(PostEffect aPE) {
     return aPE >= PE_MOD_MENU && aPE <= PE_MOD_MENU_HIGHLIGHT_ALL_NO_PULSE_OR_SCANLINES;

@@ -115,7 +115,6 @@
 "BSGraphics_Renderer_BuildVSStructuredBufferSRCommandBuffer": "?BuildVSStructuredBufferSRCommandBuffer@Renderer@BSGraphics@@QEAAXIPEAVStructuredBuffer@2@PEAUCommandBufferShaderResource@2@@Z"
 },
 "8": {
-"?BSDFPrePassShader_GetTechniqueName@f4m_142867950@@YAXPEBXIPEADI@Z": "?GetTechniqueName@BSDFPrePassShader@@UEAAXIPEADI@Z",
 "?BSDFPrePassShader_RestoreTechnique@BSDFPrePassShader@f4m_142861f00@@QEAAXI@Z": "?RestoreTechnique@BSDFPrePassShader@@UEAAXI@Z",
 "?BSFixedString_dtor@f4m_142c0a250@@YAXPEAX@Z": "??1BSFixedString@@QEAA@XZ",
 "?BSGraphics_Renderer_VSSetBufferSR@f4m_142867750@@YAXPEAVRenderer@BSGraphics@1@IPEAVIndexBuffer@31@@Z": "?VSSetBufferSR@Renderer@BSGraphics@@QEAAXIPEAVVertexBuffer@2@@Z",

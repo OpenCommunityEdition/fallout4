@@ -5,21 +5,6 @@
 #include <emmintrin.h>
 #include <xmmintrin.h>
 
-// @f4 0x1427dac80
-// ImageSpaceManager::RestoreEOFData   imagespacemanager.cpp:1457
-namespace f4m_1427dac90 {
-extern char DAT_146722150[];
-
-// Copies the shared settings at 0x146722150 into the object, flagging it when the value at +0x10c is positive.
-void ImageSpaceManager_RestoreEOFData(char* object)
-{
-    memcpy_s(object + 0x80, 0xb0, DAT_146722150, 0xb0);
-    if (*reinterpret_cast<float*>(object + 0x10c) > 0.0f) {
-        object[0x1b6] = 1;
-    }
-}
-}   // namespace f4m_1427dac90
-
 // @f4 0x1427daf60
 // ImageSpaceManager::GetDepthOfFieldParamsFromPoint   imagespacemanager.cpp:1525
 namespace f4m_1427daf70 {
@@ -47,41 +32,6 @@ void ImageSpaceManager_GetDepthOfFieldParamsFromPoint(const NiPoint3* aWorldPoin
     aParams->x = sqrt(dy * dy + dx * dx + dz * dz);
 }
 }   // namespace f4m_1427daf70
-
-// @f4 0x1427dafb0
-// ImageSpaceManager::GetDepthOfFieldParamsFromWorldBound   imagespacemanager.cpp:1536
-namespace f4m_1427dafc0 {
-struct Vec3
-{
-    float x, y, z;
-};
-
-struct Camera
-{
-    char pad0[0xa0];
-    Vec3 pos;        // +0xa0
-};
-
-extern "C" Camera *BSShaderManager_spCamera;
-
-// src: reasoned (distance from the camera position, written out)
-float ImageSpaceManager_GetDepthOfFieldParamsFromWorldBound(Vec3 *point, float *out)
-{
-    Vec3 p = *point;
-    Vec3 c = BSShaderManager_spCamera->pos;
-
-    float dy = p.y - c.y;
-    float dx = p.x - c.x;
-    float dz = p.z - c.z;
-
-    float sum = dy * dy;
-    sum += dx * dx;
-    sum += dz * dz;
-
-    *out = sqrtf(sum);
-    return *out;
-}
-}   // namespace f4m_1427dafc0
 
 // @f4 0x1428071f0
 // BSImagespaceShaderVLSSliceCoord::SetupGeometry   bsimagespaceshadervls.h:78

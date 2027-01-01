@@ -4,49 +4,6 @@
 #include <intrin.h>
 #include <new>
 
-// @f4 0x141a9a930
-// hkxMeshSection::getTriangleIndices   hkxmeshsection.cpp:54
-namespace f4m_141a9a940 {
-// src: PC_PDB_2019 (class names from callee symbols)
-class hkxIndexBuffer
-{
-public:
-    int getNumTriangles() const;
-    bool getTriangleIndices(unsigned int triIndex, unsigned int& indexAOut, unsigned int& indexBOut, unsigned int& indexCOut);
-};
-
-class hkxMeshSection
-{
-public:
-    void getTriangleIndices(unsigned int triIndex, unsigned int& indexAOut, unsigned int& indexBOut, unsigned int& indexCOut) const;
-
-    void* vtable;                    // 00 hkReferencedObject
-    uint32_t memSizeAndFlags;        // 08 // src: modding community
-    uint32_t referenceCount;         // 0C // src: modding community
-    void* vertexBuffer;              // 10 // src: modding community
-    hkxIndexBuffer** indexBuffers;   // 18 // src: modding community
-    int numIndexBuffers;             // 20 // src: modding community
-    int indexBuffersCapacityAndFlags; // 24 // src: modding community
-};
-
-// src: PC_PDB_2019 0x141a9a940
-void hkxMeshSection::getTriangleIndices(unsigned int triIndex, unsigned int& indexAOut, unsigned int& indexBOut, unsigned int& indexCOut) const
-{
-    unsigned int curBase = 0;
-    for (int i = 0; i < numIndexBuffers; i++)
-    {
-        hkxIndexBuffer* indexBuffer = indexBuffers[i];
-        unsigned int numTriangles = indexBuffer->getNumTriangles();
-        if (triIndex < curBase + numTriangles)
-        {
-            indexBuffer->getTriangleIndices(triIndex - curBase, indexAOut, indexBOut, indexCOut);
-            return;
-        }
-        curBase += numTriangles;
-    }
-}
-}   // namespace f4m_141a9a940
-
 // @f4 0x141a9a9e0
 // hkxMeshSection::collectVertexPositions   hkxmeshsection.cpp:72
 namespace f4m_141a9a9f0 {

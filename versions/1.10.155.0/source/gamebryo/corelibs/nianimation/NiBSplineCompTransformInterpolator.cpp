@@ -1,10 +1,18 @@
 #include <float.h>
+#include "gamebryo/corelibs/nianimation/nibsplinebasisdata.h"
 #include "gamebryo/corelibs/nianimation/nibsplinecomptransforminterpolator.h"
+#include "gamebryo/corelibs/nianimation/nibsplinedata.h"
 #include "gamebryo/corelibs/nianimation/nibsplinetransforminterpolator.h"
+#include "gamebryo/corelibs/nianimation/niquattransform.h"
 #include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
 #include "gamebryo/corelibs/nisystem/nibinarystream.h"
+
+NiBSplineCompTransformInterpolator::NiBSplineCompTransformInterpolator(NiQuatTransform kPoseValue) : NiBSplineTransformInterpolator(kPoseValue) {
+    for (unsigned int ui = 0; ui < 6; ++ui)
+        m_afCompScalars[ui] = FLT_MAX;
+}
 
 void NiBSplineCompTransformInterpolator::SetOffset(float fOffset, unsigned short usChannel) {
     switch (usChannel) {

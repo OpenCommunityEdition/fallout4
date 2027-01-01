@@ -273,27 +273,6 @@ void JetpackEffect_Finish(JetpackEffectView* effect)
 }
 }   // namespace f4m_140c60fe0
 
-// @f4 0x140c61040
-// JetpackEffect::RegisterHandlers   jetpackeffect.cpp:395
-namespace f4m_140c61050 {
-extern "C" void* MagicTarget_GetTargetAsActor(void* self);
-extern "C" void BSTEventSource_RegisterSink(void* self, void* arg);
-extern "C" void* TESObjectREFR_pPlayerRefr;
-extern "C" void* DAT_1458d0898;
-
-extern "C" void JetpackEffect_RegisterHandlers(void* self)
-{
-    void* p = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x58);
-    if (p != nullptr) {
-        void* r = MagicTarget_GetTargetAsActor(p);
-        if (r != nullptr && r == TESObjectREFR_pPlayerRefr) {
-            void* base = DAT_1458d0898;
-            BSTEventSource_RegisterSink(reinterpret_cast<uint8_t*>(base) + 0x70, reinterpret_cast<uint8_t*>(self) + 0xC8);
-        }
-    }
-}
-}   // namespace f4m_140c61050
-
 // @f4 0x140c61090
 // JetpackEffect::UnregisterHandlers   jetpackeffect.cpp:408
 namespace f4m_140c610a0 {
@@ -368,18 +347,3 @@ void InitIdentityMatrix_142a96550()
     Render_Matrix3x4_Identity[2][2] = 1.0f;
 }
 }   // namespace f4m_142a96550
-
-// @f4 0x142a96610
-// `anonymous namespace'::`dynamic initializer for 'JetpackRegistrar''   jetpackeffect.cpp:57
-namespace f4m_142a96620 {
-extern unsigned char DAT_145a6a460[];
-
-void ActiveEffect_CheckTargetActorsOnly();
-void JetpackEffect_Instantiate();
-void ActiveEffectFactory_AutoAERegistrar_ctor(void*, uint32_t, void (*)(), int, void (*)());
-
-void init_JetpackRegistrar()
-{
-    ActiveEffectFactory_AutoAERegistrar_ctor(DAT_145a6a460, 48, JetpackEffect_Instantiate, 0, ActiveEffect_CheckTargetActorsOnly);
-}
-}   // namespace f4m_142a96620

@@ -160,42 +160,6 @@ void AbstractHeap::GetHeapStats(HeapStats* apStats, bool abFullBlockInfo) {
 }
 }   // namespace f4m_141b1e230
 
-// @f4 0x141b1e400
-// AbstractHeap::InitHeap   abstractheap.cpp:96
-namespace f4m_141b1e410 {
-struct AllocationContext;
-
-struct AllocationDispatch
-{
-    void (*allocationOperations[15])();
-    void* (*reserve)(AllocationContext*, size_t, size_t);
-};
-
-struct AllocationContext
-{
-    AllocationDispatch* dispatch;
-    uint8_t allocatorState[0x40];
-    size_t reserveSize;
-    size_t committedSize;
-    size_t alignment;
-    uint8_t arenaState[0x20];
-    void* reservation;
-    uint8_t trackingState[0x20];
-    uint8_t availableBins[256];
-    uint8_t occupiedBins[256];
-};
-
-void AbstractHeap_InitHeap(AllocationContext* context)
-{
-    context->reservation = context->dispatch->reserve(context, context->reserveSize, context->alignment);
-    if (!context->reservation)
-        exit(0);
-
-    memset(context->availableBins, 0, sizeof(context->availableBins));
-    memset(context->occupiedBins, 0, sizeof(context->occupiedBins));
-}
-}   // namespace f4m_141b1e410
-
 // @f4 0x141b1e460
 // AbstractHeap::DeleteHeap   abstractheap.cpp:111
 namespace f4m_141b1e470 {

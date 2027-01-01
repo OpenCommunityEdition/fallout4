@@ -1,6 +1,12 @@
 // The inline functions and templates of headers that the original's compiler wrote out for TimingOverlay.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 #ifdef BETAVERSION
+namespace BSPerfBudget { class __declspec(dllexport) ThreadInfo; }
+namespace BSPerfBudget { class __declspec(dllexport) CatInfo; }
+namespace BSPerfBudget { class __declspec(dllexport) FrameInfo; }
+#endif
+
+#ifdef BETAVERSION
 #include "bscore/bsstring.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstevent.h"

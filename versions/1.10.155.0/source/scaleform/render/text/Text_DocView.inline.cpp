@@ -3,6 +3,7 @@
 namespace Scaleform { namespace Render { namespace Text { struct __declspec(dllexport) HighlightDesc; } } }
 namespace Scaleform { namespace Render { namespace Text { struct __declspec(dllexport) HighlightInfo; } } }
 namespace Scaleform { namespace Render { namespace Text { class __declspec(dllexport) HighlighterPosIterator; } } }
+namespace Scaleform { namespace Render { namespace Text { struct __declspec(dllexport) TextFilter; } } }
 namespace Scaleform { namespace Render { namespace Text { class __declspec(dllexport) LineBuffer; } } }
 namespace Scaleform { namespace Render { namespace Text { class __declspec(dllexport) Allocator; } } }
 namespace Scaleform { namespace Render { namespace Text { class __declspec(dllexport) DocView; } } }

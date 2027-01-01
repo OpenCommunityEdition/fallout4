@@ -1,4 +1,5 @@
 #include "bscore/bscoretypes.h"
+#include "bscore/bsspinlock.h"
 #include "bscore/bstevent.h"
 #include "bsmain/bspointerhandle.h"
 #include "bsmain/bspointerhandlemanager.h"
@@ -117,6 +118,12 @@ BGSEntryPointPerkEntry::BGSEntryPointPerkEntry() : pFunctionData(0), pConditions
     Data.cFunction = 0;
     Data.cNumConditions = 0;
 }
+
+namespace {
+
+BSSpinLock ConditionLock;
+
+}  // namespace
 
 void BGSPerk::Init() {
     MainStatus::RegisterForStageEvents(&theMainStatusHandler);

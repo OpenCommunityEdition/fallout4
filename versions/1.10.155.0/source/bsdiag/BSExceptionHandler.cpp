@@ -1,11 +1,13 @@
 #include <math.h>
 #include <stdlib.h>
 #include <string.h>
+#include <windows.h>
 #include "bsdiag/bsexceptionhandler.h"
 
 int BSsprintf(char *, unsigned __int64, const char *, ...);
 namespace nsExceptionHandler { extern float PausedOrVanityTimeSeconds; }
 namespace BSDiagUtilities { void ConvertToFormattedTime(char *, float, unsigned int); }
+namespace nsExceptionHandler { extern const char *BS_EXCEPTION_HANDLER_DEFAULT_STRING; }
 
 namespace BSDiagUtilities {
 
@@ -21,6 +23,11 @@ void GetFormattedIdleTime(char *apIdleTime, unsigned int aSize) {
 }
 
 }  // namespace BSDiagUtilities
+
+BSExceptionHandler::BSExceptionHandler() : PostMortemBufferFillCallback(0), bInitialized(false), bExceptionForced(false),
+                                       bShuttingDown(false), bHandlingAssert(false), bCrashReported(false) {
+    strcpy_s(cVersionString, 32, nsExceptionHandler::BS_EXCEPTION_HANDLER_DEFAULT_STRING);
+}
 
 BSExceptionHandler::~BSExceptionHandler() {}
 

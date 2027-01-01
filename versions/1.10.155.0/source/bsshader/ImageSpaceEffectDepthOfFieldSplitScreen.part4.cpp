@@ -753,30 +753,6 @@ void ImageSpaceEffectDepthOfFieldSplitScreen::ReturnTextures()
 }
 }   // namespace f4m_1428d2e00
 
-// @f4 0x1428d2f30
-// ImageSpaceEffectDepthOfFieldSplitScreen::`scalar deleting destructor'
-namespace f4m_1428d2f40 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void ImageSpaceEffectDepthOfFieldSplitScreen_dtor(void*, int);
-
-void* ImageSpaceEffectDepthOfFieldSplitScreen_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    ImageSpaceEffectDepthOfFieldSplitScreen_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_1428d2f40
-
 // @f4 0x1428d2f90
 // ImageSpaceEffectDepthOfFieldSplitScreen::DoStandard   imagespaceeffectdepthoffieldsplitscreen.h:107
 namespace f4m_1428d2fa0 {

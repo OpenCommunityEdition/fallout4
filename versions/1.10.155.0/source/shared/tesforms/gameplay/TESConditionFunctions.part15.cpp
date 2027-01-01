@@ -128,28 +128,6 @@ bool Cmd_HasBeenRead_Eval(ConditionCheckParams& params, void* param1, void* para
 }
 }   // namespace f4m_1404c6f10
 
-// @f4 0x1404c6f90
-// Script::GetWeaponHealthPercConditionFunction   tesconditionfunctions.cpp:6744
-namespace f4m_1404c6fa0 {
-// The debug-output enable flag at .tls offset 0x830.  src: data in the executable
-extern "C" { extern __declspec(thread) uint8_t Script_m_bSystemOutput; }
-
-// The debug log.  src: reasoned name
-extern "C" void* DAT_1458e0ae0;
-
-// The formatted debug print.  src: traced callee
-extern "C" void ConsoleLog_PrintLine(void* log, const char* format, ...);
-
-// Logs the weapon-health percentage when debug output is enabled.  src: reasoned name
-bool Script_GetWeaponHealthPercConditionFunction(void* a1, void* a2, void* a3, float* a4)
-{
-    if (Script_m_bSystemOutput)
-        ConsoleLog_PrintLine(DAT_1458e0ae0, "GetWeaponHealthPerc >> %0.2f", *a4);
-
-    return true;
-}
-}   // namespace f4m_1404c6fa0
-
 // @f4 0x1404c6fe0
 // Script::GetMapMarkerVisibleConditionFunction   tesconditionfunctions.cpp:6713
 namespace f4m_1404c6ff0 {
@@ -4671,35 +4649,6 @@ bool Cmd_GetAttacked_Eval(ConditionCheckParams& params, void* param1, void* para
 }
 }   // namespace f4m_1404ca510
 
-// @f4 0x1404ca590
-// Script::GetIsCreatureConditionFunction   tesconditionfunctions.cpp:2386
-namespace f4m_1404ca5a0 {
-class TESObjectREFR;
-
-// stand-in: what a condition function is evaluated on (the subject reference comes first)
-struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
-};
-
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
-
-extern ConsoleLog* DAT_1458e0ae0;                   // the console log singleton
-extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
-
-// src: string in the executable (console command table: GetIsCreature, condition function)
-bool Cmd_GetIsCreature_Eval(ConditionCheckParams& params, void* param1, void* param2, float& result)
-{
-    result = 0;
-    if (Script_m_bSystemOutput)
-        DAT_1458e0ae0->ConsoleLog_PrintLine("GetIsCreature >> %0.2f", result);
-    return true;
-}
-}   // namespace f4m_1404ca5a0
-
 // @f4 0x1404ca5f0
 // Script::GetShouldAttackConditionFunction   tesconditionfunctions.cpp:2410
 namespace f4m_1404ca600 {
@@ -5338,35 +5287,6 @@ bool Script_GetIsRaceConditionFunction(const ObjectReference* const* subject, co
     return true;
 }
 }   // namespace f4m_1404cab00
-
-// @f4 0x1404cab90
-// Script::GetIsCreatureTypeConditionFunction   tesconditionfunctions.cpp:2730
-namespace f4m_1404caba0 {
-class TESObjectREFR;
-
-// stand-in: what a condition function is evaluated on (the subject reference comes first)
-struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
-};
-
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
-
-extern ConsoleLog* DAT_1458e0ae0;                   // the console log singleton
-extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
-
-// src: string in the executable (console command table: GetIsCreatureType, condition function)
-bool Cmd_GetIsCreatureType_Eval(ConditionCheckParams& params, void* param1, void* param2, float& result)
-{
-    result = 0;
-    if (Script_m_bSystemOutput)
-        DAT_1458e0ae0->ConsoleLog_PrintLine("GetIsCreatureType >> %0.2f", result);
-    return true;
-}
-}   // namespace f4m_1404caba0
 
 // @f4 0x1404cabf0
 // Script::GetIsSexConditionFunction   tesconditionfunctions.cpp:2749
@@ -7477,30 +7397,6 @@ bool Script_IsWaitingConditionFunction(TESForm_1404cc600** subject, void* param2
     return true;
 }
 }   // namespace f4m_1404cc600
-
-// @f4 0x1404cc670
-// Script::IsIdlePlayingConditionFunction   tesconditionfunctions.cpp:4035
-namespace f4m_1404cc680 {
-struct ConditionCheckParams;  // src: PDB 1.10.155
-
-extern const char DAT_142c94508[];             // "Is Idle Playing >> %0.2f"
-extern void* DAT_1458e0ae0;                     // ConsoleLog instance  // src: PDB 1.10.155
-extern __declspec(thread) char Script_m_bSystemOutput;   // per-thread idle-playing flag  // src: PDB 1.10.155
-
-// ConsoleLog::PrintLine  // src: PDB 1.10.155
-extern void ConsoleLog_PrintLine(void* apLog, const char* fmt, ...);
-
-// Script::IsIdlePlayingConditionFunction  // src: PDB 1.10.155
-char Script_IsIdlePlayingConditionFunction(ConditionCheckParams* arData, void* apParam1, void* apParam2, float* afReturnValue)
-{
-    *afReturnValue = 0.0f;
-
-    if (Script_m_bSystemOutput != 0)
-        ConsoleLog_PrintLine(DAT_1458e0ae0, DAT_142c94508, (double)*afReturnValue);
-
-    return 1;
-}
-}   // namespace f4m_1404cc680
 
 // @f4 0x1404cc6d0
 // Script::GetCrimeConditionFunction   tesconditionfunctions.cpp:4060
@@ -11733,93 +11629,6 @@ bool Script_IsPlayersLastRiddenMountConditionFunction(ConditionSubject** a_subje
     return true;
 }
 }   // namespace f4m_1404cf9f0
-
-// @f4 0x1404cfa50
-// Script::IsXboxConditionFunction   tesconditionfunctions.cpp:5785
-namespace f4m_1404cfa60 {
-class TESObjectREFR;
-
-// stand-in: what a condition function is evaluated on (the subject reference comes first)
-struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
-};
-
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
-
-extern ConsoleLog* DAT_1458e0ae0;                   // the console log singleton
-extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
-
-// src: string in the executable (console command table: IsXBox, condition function)
-bool Cmd_IsXBox_Eval(ConditionCheckParams& params, void* param1, void* param2, float& result)
-{
-    result = 0;
-    if (Script_m_bSystemOutput)
-        DAT_1458e0ae0->ConsoleLog_PrintLine("IsXBox >> %1.0f", result);
-    return true;
-}
-}   // namespace f4m_1404cfa60
-
-// @f4 0x1404cfab0
-// Script::IsPS3ConditionFunction   tesconditionfunctions.cpp:5808
-namespace f4m_1404cfac0 {
-class TESObjectREFR;
-
-// stand-in: what a condition function is evaluated on (the subject reference comes first)
-struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
-};
-
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
-
-extern ConsoleLog* DAT_1458e0ae0;                   // the console log singleton
-extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
-
-// src: string in the executable (console command table: IsPS3, condition function)
-bool Cmd_IsPS3_Eval(ConditionCheckParams& params, void* param1, void* param2, float& result)
-{
-    result = 0;
-    if (Script_m_bSystemOutput)
-        DAT_1458e0ae0->ConsoleLog_PrintLine("IsPS3 >> %1.0f", result);
-    return true;
-}
-}   // namespace f4m_1404cfac0
-
-// @f4 0x1404cfb10
-// Script::IsPCConditionFunction   tesconditionfunctions.cpp:5826
-namespace f4m_1404cfb20 {
-class TESObjectREFR;
-
-// stand-in: what a condition function is evaluated on (the subject reference comes first)
-struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
-};
-
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
-
-extern ConsoleLog* DAT_1458e0ae0;                   // the console log singleton
-extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
-
-// src: string in the executable (console command table: IsWindowsPC, condition function)
-bool Cmd_IsWindowsPC_Eval(ConditionCheckParams& params, void* param1, void* param2, float& result)
-{
-    result = 1.0f;
-    if (Script_m_bSystemOutput)
-        DAT_1458e0ae0->ConsoleLog_PrintLine("IsPC >> %1.0f", result);
-    return true;
-}
-}   // namespace f4m_1404cfb20
 
 // @f4 0x1404cfb70
 // Script::IsEssentialConditionFunction   tesconditionfunctions.cpp:5862

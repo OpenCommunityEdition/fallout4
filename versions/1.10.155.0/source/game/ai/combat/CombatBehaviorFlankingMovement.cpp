@@ -1,4 +1,20 @@
+#include "bsanimation/bshkbanimationgraph.h"
+#include "bsmain/bsmultistreaminstancetrishape.h"
+#include "bsmain/queuedfiles.h"
 #include "bsmain/setting.h"
+#include "bspathfinding/bsnavmesh.h"
+#include "bspathfinding/bspathingcell.h"
+#include "bspathfinding/bspathingdoor.h"
+#include "bspathfinding/bspathinglockdata.h"
+#include "bspathfinding/bspathinglosmap.h"
+#include "bspathfinding/bspathingrequest.h"
+#include "bspathfinding/bspathingsolution.h"
+#include "bspathfinding/bspathingspace.h"
+#include "bspathfinding/bspathmanager.local.h"
+#include "bspathfinding/imovementparameters.h"
+#include "bspathfinding/imovementselectidle.h"
+#include "bspathfinding/movementagent.h"
+#include "bspathfinding/movementmessage.h"
 #include "game/ai/aitimer.h"
 #include "game/ai/combat/combataimcontroller.h"
 #include "game/ai/combat/combatbehaviorcontext.h"
@@ -10,6 +26,7 @@
 #include "game/ai/combat/combatcoveredpath.h"
 #include "game/ai/combat/combatobject.h"
 #include "game/ai/combat/combatpath.h"
+#include "game/ai/combat/combatpathbuilder.h"
 #include "game/ai/combat/combatpathingpolicy.h"
 #include "game/ai/combat/combatpathingrequestgeneric.h"
 #include "game/ai/combat/combatsharedpath.h"
@@ -21,13 +38,55 @@
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nirefobject.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "gamebryo/corelibs/nisystem/nibinarystream.h"
 #include "shared/misc/xgamesetting.h"
+#include "shared/pathfinding/navmesh/navmesh.h"
+#include "shared/pathfinding/pathing/pathingrequest.h"
+#include "shared/pathfinding/searches/pathingrequestfly.h"
+#include "shared/pathfinding/searches/pathingrequestflyaction.h"
+#include "shared/pathfinding/searches/pathingrequestflyhover.h"
+#include "shared/pathfinding/searches/pathingrequestflyland.h"
+#include "shared/pathfinding/searches/pathingrequestflyorbit.h"
+#include "shared/tesforms/objects/tesobject.h"
 #ifdef BETAVERSION
 #include "game/ai/combat/combatbehavior.h"
 #include "game/ai/combat/combatdebugtext.h"
 #endif
 
 extern SettingT<GameSettingCollection> fCombatFlankingLocationGridSize;
+PathingRequestFly *GetPtr(const BSTSmartPointer<PathingRequestFly> &aPtr);
+PathingRequestFlyAction *GetPtr(const BSTSmartPointer<PathingRequestFlyAction> &aPtr);
+PathingRequestFlyHover *GetPtr(const BSTSmartPointer<PathingRequestFlyHover> &aPtr);
+PathingRequestFlyLand *GetPtr(const BSTSmartPointer<PathingRequestFlyLand> &aPtr);
+PathingRequestFlyOrbit *GetPtr(const BSTSmartPointer<PathingRequestFlyOrbit> &aPtr);
+CombatNavmeshSearch *GetPtr(const BSTSmartPointer<CombatNavmeshSearch> &aPtr);
+IMovementPlayIdleResult *GetPtr(const BSTSmartPointer<IMovementPlayIdleResult> &aPtr);
+MovementAgent *GetPtr(const BSTSmartPointer<MovementAgent> &aPtr);
+MovementMessage *GetPtr(const BSTSmartPointer<MovementMessage> &aPtr);
+BSResource::ICacheDriveOp *GetPtr(const BSTSmartPointer<BSResource::ICacheDriveOp> &aPtr);
+CombatPathingRequest *GetPtr(const BSTSmartPointer<CombatPathingRequest> &aPtr);
+BSPathingLOSMap *GetPtr(const BSTSmartPointer<BSPathingLOSMap> &aPtr);
+BSPathingSolution *GetPtr(const BSTSmartPointer<BSPathingSolution> &aPtr);
+BSPathingSpace *GetPtr(const BSTSmartPointer<BSPathingSpace> &aPtr);
+const BSPathingDoor *GetPtr(const BSTSmartPointer<BSPathingDoor const > &aPtr);
+BSNavmesh *GetPtr(const BSTSmartPointer<BSNavmesh> &aPtr);
+BSPathingDoor *GetPtr(const BSTSmartPointer<BSPathingDoor> &aPtr);
+PathingRequest *GetPtr(const BSTSmartPointer<PathingRequest> &aPtr);
+BShkbAnimationGraph *GetPtr(const BSTSmartPointer<BShkbAnimationGraph> &aPtr);
+BSPathingCell *GetPtr(const BSTSmartPointer<BSPathingCell> &aPtr);
+BSPathingLockData *GetPtr(const BSTSmartPointer<BSPathingLockData> &aPtr);
+BSPathingRequest *GetPtr(const BSTSmartPointer<BSPathingRequest> &aPtr);
+BSMultiStreamInstanceTriShape *GetPtr(const BSTSmartPointer<BSMultiStreamInstanceTriShape, BSTSmartPointerGamebryoRefCount> &aPtr);
+TBO_InstanceData *GetPtr(const BSTSmartPointer<TBO_InstanceData> &aPtr);
+NavMesh *GetPtr(const BSTSmartPointer<NavMesh> &aPtr);
+QueuedFile *GetPtr(const BSTSmartPointer<QueuedFile, BSTSmartPointerGamebryoRefCount> &aPtr);
+BSResource::SDirectory2::Cursor *GetPtr(const BSTSmartPointer<BSResource::SDirectory2::Cursor, BSResource::SDirectory2::ReaderHandlePolicy> &aPtr);
+IMovementParameters *GetPtr(const BSTSmartPointer<IMovementParameters> &aPtr);
+hkbAnimationBindingWithTriggers *GetPtr(const BSTSmartPointer<hkbAnimationBindingWithTriggers, BSTSmartPointerHavokRefCount> &aPtr);
+hkbBehaviorGraph *GetPtr(const BSTSmartPointer<hkbBehaviorGraph, BSTSmartPointerHavokRefCount> &aPtr);
+BSResource::SDirectory2::Cursor *GetPtr(const BSTSmartPointer<BSResource::SDirectory2::Cursor, BSResource::SDirectory2::WriterHandlePolicy> &aPtr);
+NiBinaryStream *GetPtr(const BSTSmartPointer<NiBinaryStream, BSTSmartPointerAutoPtr> &aPtr);
+PathingTaskData *GetPtr(const BSTSmartPointer<PathingTaskData> &aPtr);
 
 CombatBehaviorTreeFlankingMovement::CombatBehaviorTreeFlankingMovement() : CombatBehaviorTree("FlankingMovement") {
 }
@@ -154,6 +213,11 @@ void CombatFlankingSearchData::LoadGame(BGSLoadGameBuffer *apLoadGameBuffer) {
     apLoadGameBuffer->LoadData(&uiDirection, 4);
 }
 
+CombatPathingGoalPolicyFlank::CombatPathingGoalPolicyFlank(CombatFlankingSearchData *apSearchData, CombatTargetLocationSearch *apTargetLocationSearch) :
+    CombatPathingGoalPolicyFindTargetLocation(apTargetLocationSearch),
+    spSearchData(apSearchData) {
+}
+
 void CombatPathingGoalPolicyFlank::SaveGame(BGSSaveGameBuffer *apSaveGameBuffer) const {
     const_cast<CombatPathingGoalPolicyFlank *>(this)->CombatPathingGoalPolicyFindTargetLocation::SaveGame(apSaveGameBuffer);
     CombatFlankingSearchData *pCombatFlankingSearchData = spSearchData;
@@ -166,6 +230,11 @@ void CombatPathingGoalPolicyFlank::LoadGame(BGSLoadGameBuffer *apLoadGameBuffer)
     CombatObject::Load(apLoadGameBuffer, spSearchData);
 }
 
+CombatPathingSearchPolicyFlank::CombatPathingSearchPolicyFlank(CombatFlankingSearchData *apSearchData, CombatTargetLocationSearch *apTargetLocationSearch) :
+    spSearchData(apSearchData),
+    spTargetLocationSearch(apTargetLocationSearch) {
+}
+
 namespace {
 
 unsigned int GetLocationKey(const NiPoint3 &arLocation, unsigned int auiDirection) {
@@ -173,6 +242,10 @@ unsigned int GetLocationKey(const NiPoint3 &arLocation, unsigned int auiDirectio
 }
 
 }  // namespace
+
+void CombatPathingSearchPolicyFlank::SetupSearchData() {
+    spSearchData->Setup(pSearch->QBuilder().QStartLocation().GetLocation(), pSearch->QRequest()->GetDestination().GetLocation());
+}
 
 void CombatPathingSearchPolicyFlank::SaveGame(BGSSaveGameBuffer *apSaveGameBuffer) const {
     CombatPathingSearchPolicyStandard::SaveGame(apSaveGameBuffer);
@@ -256,6 +329,13 @@ bool CombatPathingGoalPolicyFlankDistant::GetGoalLocation(NiPoint3 &) {
 
 AutoRegisterCombatPathingRequestGeneric<CombatPathingGoalPolicyFlankDistant, CombatPathingSearchPolicyStandard, CombatPathDestinationLocation> autoRegisterCombatPathingGoalPolicyFlankDistant;
 
+void CombatPathingGoalPolicyFlankDistant::Setup(CombatNavmeshSearch *apSearch) {
+    CombatPathingGoalPolicy::Setup(apSearch);
+    StartLocation = apSearch->QRequest()->QStart().QLocation().GetLocation();
+    GoalLocation = apSearch->QRequest()->GetDestination().GetLocation();
+    apSearch->QBuilder().QPath()->SetRequestGoalUnused(true);
+}
+
 void CombatPathingGoalPolicyFlankDistant::SaveGame(BGSSaveGameBuffer *apSaveGameBuffer) const {
     apSaveGameBuffer->SaveData(&StartLocation, sizeof(StartLocation), 0);
     apSaveGameBuffer->SaveData(&GoalLocation, sizeof(GoalLocation), 0);
@@ -288,6 +368,13 @@ void CombatBehaviorFlankDistant::DisplayDebugText(const CombatDebugText &arDebug
 }
 #endif
 
+CombatPathingGoalPolicyDistract::CombatPathingGoalPolicyDistract(CombatFlankingSearchData *apSearchData) : spSearchData(apSearchData) {}
+
+void CombatPathingGoalPolicyDistract::Setup(CombatNavmeshSearch *apSearch) {
+    CombatPathingGoalPolicy::Setup(apSearch);
+    SetupGoal(apSearch->QRequest().GetPtr());
+}
+
 void CombatPathingGoalPolicyDistract::SaveGame(BGSSaveGameBuffer *apSaveGameBuffer) const {
     CombatObjectT<CombatObject, CombatObjectSaveLoadManager, BGSSaveGameBuffer, BGSLoadGameBuffer>::Save(apSaveGameBuffer, spSearchData);
 }
@@ -295,6 +382,8 @@ void CombatPathingGoalPolicyDistract::SaveGame(BGSSaveGameBuffer *apSaveGameBuff
 void CombatPathingGoalPolicyDistract::LoadGame(BGSLoadGameBuffer *apLoadGameBuffer) {
     CombatObject::Load(apLoadGameBuffer, spSearchData);
 }
+
+CombatPathingSearchPolicyDistract::CombatPathingSearchPolicyDistract(CombatFlankingSearchData *apSearchData) : CombatPathingSearchPolicyFlank(apSearchData, nullptr) {}
 
 AutoRegisterCombatPathingRequestGeneric<CombatPathingGoalPolicyDistract, CombatPathingSearchPolicyDistract, CombatPathDestinationActor> autoRegisterCombatPathDistract;
 

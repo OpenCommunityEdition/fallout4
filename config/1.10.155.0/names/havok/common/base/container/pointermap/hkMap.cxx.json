@@ -1,7 +1,5 @@
 {
 "2": {
-"?clear@?$hkMapBase@_K_KU?$hkMapOperations@_K@f4m_1416dc710@@@f4m_1416dc710@@QEAAXXZ": "?clear@?$hkMapBase@_K_KU?$hkMapOperations@_K@@@@QEAAXXZ",
-"?clearAndDeallocate@?$hkMapBase@_K_KU?$hkMapOperations@_K@f4m_1416dc710@@@f4m_1416dc710@@QEAAXAEAVhkMemoryAllocator@2@@Z": "?clearAndDeallocate@?$hkMapBase@_K_KU?$hkMapOperations@_K@@@@QEAAXAEAVhkMemoryAllocator@@@Z",
 "?findKey@?$hkMapBase@_K_KU?$hkMapOperations@_K@f4m_1416dc8b0@@@f4m_1416dc8b0@@QEBAPEAVDummy@2@_K@Z": "?findKey@?$hkMapBase@_K_KU?$hkMapOperations@_K@@@@QEBAPEAVDummy@@_K@Z",
 "?findOrInsertKey@?$hkMapBase@_K_KU?$hkMapOperations@_K@f4m_1416dc7f0@@@f4m_1416dc7f0@@QEAAPEAVDummy@2@AEAVhkMemoryAllocator@2@_K1@Z": "?findOrInsertKey@?$hkMapBase@_K_KU?$hkMapOperations@_K@@@@QEAAPEAVDummy@@AEAVhkMemoryAllocator@@_K1@Z",
 "?get@?$hkMapBase@_K_KU?$hkMapOperations@_K@f4m_1416dc8b0@@@f4m_1416dc8b0@@QEBA?AUhkResult@2@_KPEA_K@Z": "?get@?$hkMapBase@_K_KU?$hkMapOperations@_K@@@@QEBA?AUhkResult@@_KPEA_K@Z",

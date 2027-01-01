@@ -10,6 +10,8 @@
 #include "gamebryo/corelibs/niparticle/nipsysmodifier.h"
 #include "gamebryo/corelibs/nisystem/nibinarystream.h"
 
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
+
 NiPSysBoundUpdateModifier::~NiPSysBoundUpdateModifier() {
     NiBound *member = m_pkSkipBounds;
     MemoryManager::Instance().Deallocate(member);
@@ -24,6 +26,14 @@ void NiPSysBoundUpdateModifier::SetSystemPointer(NiParticleSystem *pkTarget) {
     if (pkTarget)
         pkTarget->SetDynamicBounds(true);
     NiPSysModifier::SetSystemPointer(pkTarget);
+}
+
+NiObject *NiPSysBoundUpdateModifier::CreateClone(NiCloningProcess &kCloning) {
+    AutoMemContext memContext(MC_GB_PARTICLES, true, __FILE__, __LINE__);
+    NiPSysBoundUpdateModifier *pPSysBoundUpdateModifier = new NiPSysBoundUpdateModifier;
+    NiPSysModifier::CopyMembers(pPSysBoundUpdateModifier, kCloning);
+    pPSysBoundUpdateModifier->SetUpdateSkip(m_sUpdateSkip);
+    return pPSysBoundUpdateModifier;
 }
 
 void NiPSysBoundUpdateModifier::CopyMembers(NiPSysBoundUpdateModifier *pkDest, NiCloningProcess &kCloning) {

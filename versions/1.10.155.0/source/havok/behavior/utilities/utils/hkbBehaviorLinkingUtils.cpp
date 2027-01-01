@@ -27,6 +27,20 @@ void hkbBehaviorLinkingUtils::unlinkCharacterAndBehaviors(hkbCharacter &arHkbCha
         unlinkBehavior(*apHkbBehaviorGraph);
 }
 
+void hkbBehaviorLinkingUtils::allocateBehaviorDataAndStringData(hkbBehaviorGraph &graph) {
+    hkbBehaviorGraphData *data = graph.getData();
+    if (!data) {
+        data = new hkbBehaviorGraphData;
+        graph.setData(data);
+        data->removeReference();
+    }
+    if (!data->getStringData()) {
+        hkbBehaviorGraphStringData *stringData = new hkbBehaviorGraphStringData;
+        data->setStringData(stringData);
+        stringData->removeReference();
+    }
+}
+
 void hkbBehaviorLinkingUtils::linkBehaviorAttributes(hkbBehaviorGraph &arHkbBehaviorGraph, hkbSymbolLinker &arHkbSymbolLinker) {
     hkbSymbolIdMap *pLink = arHkbSymbolLinker.link(&arHkbBehaviorGraph.getData()->getStringData()->m_attributeNames[0],
         arHkbBehaviorGraph.getData()->getStringData()->m_attributeNames.getSize());

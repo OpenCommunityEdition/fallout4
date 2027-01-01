@@ -89,6 +89,7 @@ template unsigned int BSTArray<BSTEventSink<CurrentRadsPercentOfLethal> *, BSTAr
 template unsigned int BSTArray<BSTEventSink<BSTValueRequestEvent<CurrentRadsPercentOfLethal>> *, BSTArrayHeapAllocator>::AddUninitialized();
 template void BSTArray<BSTEventSink<CurrentRadsPercentOfLethal> *, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTArray<BSTEventSink<BSTValueRequestEvent<CurrentRadsPercentOfLethal>> *, BSTArrayHeapAllocator>::Clear(bool);
+template BSTValueEventSink<CurrentRadsPercentOfLethal>::BSTEventValueData BSTValueEventSink<CurrentRadsPercentOfLethal>::CopyEventData(CopyEventDataAction);
 template void BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<CurrentRadsPercentOfLethal>>::Destroy(BSTGlobalEvent::EventSource<CurrentRadsPercentOfLethal> *);
 template void BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<BSTValueRequestEvent<CurrentRadsPercentOfLethal>>>::Destroy(BSTGlobalEvent::EventSource<BSTValueRequestEvent<CurrentRadsPercentOfLethal>> *);
 template void BSTArray<BSTEventSink<CurrentRadsPercentOfLethal> *, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);

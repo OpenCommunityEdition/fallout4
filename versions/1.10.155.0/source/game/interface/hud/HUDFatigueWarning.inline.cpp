@@ -85,6 +85,7 @@ template unsigned int BSTArray<BSTEventSink<BSTValueRequestEvent<DisplayFatigueW
 template unsigned int BSTArray<BSTEventSink<DisplayFatigueWarningEvent> *, BSTArrayHeapAllocator>::AddUninitialized();
 template void BSTArray<BSTEventSink<BSTValueRequestEvent<DisplayFatigueWarningEvent>> *, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTArray<BSTEventSink<DisplayFatigueWarningEvent> *, BSTArrayHeapAllocator>::Clear(bool);
+template BSTValueEventSink<DisplayFatigueWarningEvent>::BSTEventValueData BSTValueEventSink<DisplayFatigueWarningEvent>::CopyEventData(CopyEventDataAction);
 template void BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<BSTValueRequestEvent<DisplayFatigueWarningEvent>>>::Destroy(BSTGlobalEvent::EventSource<BSTValueRequestEvent<DisplayFatigueWarningEvent>> *);
 template void BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<DisplayFatigueWarningEvent>>::Destroy(BSTGlobalEvent::EventSource<DisplayFatigueWarningEvent> *);
 template void BSTArray<BSTEventSink<BSTValueRequestEvent<DisplayFatigueWarningEvent>> *, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);

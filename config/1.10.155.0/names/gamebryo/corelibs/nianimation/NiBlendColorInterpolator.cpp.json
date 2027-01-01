@@ -1,11 +1,7 @@
 {
 "2": {
 "?BlendValues@NiBlendColorInterpolator@f4m_141c31f30@@QEAA_NMPEAUNiObjectNET@2@AEAUNiColorA@2@@Z": "?BlendValues@NiBlendColorInterpolator@@IEAA_NMPEAVNiObjectNET@@AEAVNiColorA@@@Z",
-"?LoadBinary@f4m_141c31b00@@YAXPEAUBlendColorInterpolatorView@1@AEAVNiStream@1@@Z": "?LoadBinary@NiBlendColorInterpolator@@UEAAXAEAVNiStream@@@Z",
 "?NiBlendInterpolator_INVALID_TIME@f4m_141c31f30@@3MB": "?INVALID_TIME@NiBlendInterpolator@@2MB",
-"?NiBlendInterpolator_LoadBinary@f4m_141c31b00@@YAXPEAUBlendPoint3InterpolatorView@1@AEAVNiStream@1@@Z": "?LoadBinary@NiBlendInterpolator@@UEAAXAEAVNiStream@@@Z",
-"?NiColorA_LoadBinary@f4m_141c31b00@@YAXPEAUBlendColorValue@1@AEAVNiStream@1@@Z": "?LoadBinary@NiColorA@@QEAAXAEAVNiStream@@@Z",
-"?NiInterpolator_INVALID_COLORA@f4m_141c31b00@@3UBlendColorValue@1@A": "?INVALID_COLORA@NiInterpolator@@2VNiColorA@@B",
 "?NiInterpolator_INVALID_COLORA@f4m_141c31f30@@3UNiColorA@1@B": "?INVALID_COLORA@NiInterpolator@@2VNiColorA@@B"
 },
 "3": {

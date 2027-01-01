@@ -4,7 +4,6 @@
 },
 "3": {
 "?DAT_142dd5f98@f4m_14192d150@@3PAPEAXA": "??_7hkpStiffSpringConstraintData@@6B@",
-"?getRuntimeInfo@hkpStiffSpringConstraintData@f4m_14192d220@@QEBAXUhkBool@2@AEAURuntimeInfo@2@@Z": "?getRuntimeInfo@hkpStiffSpringConstraintData@@UEBAXVhkBool@@AEAURuntimeInfo@hkpConstraintData@@@Z",
 "?hkpStiffSpringConstraintData_Atoms_ctor@f4m_14192d240@@YAPEAUObject@1@PEAU21@@Z": "??0Atoms@hkpStiffSpringConstraintData@@QEAA@XZ",
 "?hkpStiffSpringConstraintData_ctor@hkpStiffSpringConstraintData_14192d150@f4m_14192d150@@QEAAPEAU12@XZ": "??0hkpStiffSpringConstraintData@@QEAA@XZ"
 }

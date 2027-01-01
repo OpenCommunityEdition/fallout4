@@ -11,7 +11,6 @@
 "?_execute_simd_P@hclGatherAllVerticesOperator@f4m_141e25ec0@@IEBAXAEBVhclBuffer@2@0@Z": "?_execute_simd_P@hclGatherAllVerticesOperator@@IEBAXAEBVhclBuffer@@0@Z",
 "?_execute_simd_P@hclGatherAllVerticesOperator@f4m_141e25fd0@@QEBAXAEBVhclBuffer@2@0@Z": "?_execute_simd_P@hclGatherAllVerticesOperator@@IEBAXAEBVhclBuffer@@0@Z",
 "?_execute_simd_PN@hclGatherAllVerticesOperator@f4m_141e25ec0@@IEBAXAEBVhclBuffer@2@0@Z": "?_execute_simd_PN@hclGatherAllVerticesOperator@@IEBAXAEBVhclBuffer@@0@Z",
-"?_execute_simd_PN@hclGatherAllVerticesOperator@f4m_141e26140@@IEBAXAEBVhclBuffer@2@0@Z": "?_execute_simd_PN@hclGatherAllVerticesOperator@@IEBAXAEBVhclBuffer@@0@Z",
 "?executeCpu@hclGatherAllVerticesOperator@f4m_141e25ec0@@QEBAXAEBVhclBuffer@2@0@Z": "?executeCpu@hclGatherAllVerticesOperator@@QEBAXAEBVhclBuffer@@0@Z",
 "?hclGatherAllVerticesOperator_ctor@f4m_141e25d50@@YAPEAXPEAUObject@1@@Z": "??0hclGatherAllVerticesOperator@@QEAA@XZ",
 "?hclOperator_ctor@f4m_141e26760@@YAPEAUObject@1@PEAU21@I@Z": "??0hclOperator@@QEAA@W4hclOperatorType@@@Z",

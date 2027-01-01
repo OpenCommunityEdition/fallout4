@@ -1,11 +1,4 @@
 {
-"2": {
-"??0hknpBreakableConstraintData@f4m_1418de760@@QEAA@PEAVhkpConstraintData@1@@Z": "??0hknpBreakableConstraintData@@QEAA@PEAVhkpConstraintData@@@Z",
-"?deepClone@hknpBreakableConstraintData@f4m_1418de760@@UEBAPEAVhkpWrappedConstraintData@2@XZ": "?deepClone@hknpBreakableConstraintData@@UEBAPEAVhkpWrappedConstraintData@@XZ",
-"?deepClone@hkpConstraintDataUtils@f4m_1418de760@@YAPEAVhkpConstraintData@2@PEBV32@@Z": "?deepClone@hkpConstraintDataUtils@@YAPEAVhkpConstraintData@@PEBV2@@Z",
-"?hknpBreakableConstraintData_getBreakingThreshold@f4m_1418de760@@YAMPEBVhknpBreakableConstraintData@1@@Z": "?getBreakingThreshold@hknpBreakableConstraintData@@QEBAMXZ",
-"?setBreakingThreshold@hknpBreakableConstraintData@f4m_1418de760@@QEAAXM@Z": "?setBreakingThreshold@hknpBreakableConstraintData@@QEAAXM@Z"
-},
 "3": {
 "?isBuildJacobianCallbackRequired@hkpConstraintData@f4m_1418dea20@@UEBA?AUhkBool@2@XZ": "?isBuildJacobianCallbackRequired@hkpConstraintData@@UEBA?AVhkBool@@XZ",
 "DAT_142c4a7c0": "??_7hkBaseObject@@6B@",

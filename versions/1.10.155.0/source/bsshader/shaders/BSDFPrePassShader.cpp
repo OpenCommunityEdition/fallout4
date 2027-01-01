@@ -1,3 +1,5 @@
+#include <string.h>
+#include "bscore/win32/bsstring_win32.h"
 #include "bsgraphics/bsgraphicstypes.h"
 #include "bsmain/setting.h"
 #include "bsmain/xinisetting.h"
@@ -61,6 +63,74 @@ void BSDFPrePassShader::RestoreMaterial(const BSShaderMaterial *apShaderMaterial
 
 unsigned int BSDFPrePassShader::GetBonesVertexConstant() const {
     return 26;
+}
+
+void BSDFPrePassShader::GetTechniqueName(unsigned int auiTechniqueID, char *apBuffer, unsigned int auiBufferSize) {
+    BSstrcpy(apBuffer, auiBufferSize, "PP");
+    if (auiTechniqueID & 1)
+        BSstrcat(apBuffer, auiBufferSize, "Vc");
+    if (auiTechniqueID & 2)
+        BSstrcat(apBuffer, auiBufferSize, "T");
+    if (auiTechniqueID & 4)
+        BSstrcat(apBuffer, auiBufferSize, "Sk");
+    if (auiTechniqueID & 8)
+        BSstrcat(apBuffer, auiBufferSize, "N");
+    if (auiTechniqueID & 0x10)
+        BSstrcat(apBuffer, auiBufferSize, "BT");
+    if (auiTechniqueID & 0x20)
+        BSstrcat(apBuffer, auiBufferSize, "L");
+    if (auiTechniqueID & 0x40)
+        BSstrcat(apBuffer, auiBufferSize, "E");
+    if (auiTechniqueID & 0x80)
+        BSstrcat(apBuffer, auiBufferSize, "G");
+    if (auiTechniqueID & 0x100)
+        BSstrcat(apBuffer, auiBufferSize, "At");
+    if (auiTechniqueID & 0x200)
+        BSstrcat(apBuffer, auiBufferSize, "Lodl");
+    if (auiTechniqueID & 0x400)
+        BSstrcat(apBuffer, auiBufferSize, "Tree");
+    if (auiTechniqueID & 0x800)
+        BSstrcat(apBuffer, auiBufferSize, "Lodi");
+    if (auiTechniqueID & 0x1000)
+        BSstrcat(apBuffer, auiBufferSize, "Clm");
+    if (auiTechniqueID & 0x2000)
+        BSstrcat(apBuffer, auiBufferSize, "Msn");
+    if (auiTechniqueID & 0x4000)
+        BSstrcat(apBuffer, auiBufferSize, "Glow");
+    if (auiTechniqueID & 0x8000)
+        BSstrcat(apBuffer, auiBufferSize, "Blnd");
+    if (auiTechniqueID & 0x10000)
+        BSstrcat(apBuffer, auiBufferSize, "Ms");
+    if (auiTechniqueID & 0x20000)
+        BSstrcat(apBuffer, auiBufferSize, "H");
+    if (auiTechniqueID & 0x40000)
+        BSstrcat(apBuffer, auiBufferSize, "St");
+    if (auiTechniqueID & 0x80000)
+        BSstrcat(apBuffer, auiBufferSize, "Th");
+    if (auiTechniqueID & 0x100000)
+        BSstrcat(apBuffer, auiBufferSize, "Tn");
+    if (auiTechniqueID & 0x200000)
+        BSstrcat(apBuffer, auiBufferSize, "D");
+    if (auiTechniqueID & 0x400000)
+        BSstrcat(apBuffer, auiBufferSize, "Dm");
+    if (auiTechniqueID & 0x800000)
+        BSstrcat(apBuffer, auiBufferSize, "Ps");
+    if (auiTechniqueID & 0x1000000)
+        BSstrcat(apBuffer, auiBufferSize, "Aam");
+    if (auiTechniqueID & 0x2000000)
+        BSstrcat(apBuffer, auiBufferSize, "Llodb");
+    if (auiTechniqueID & 0x4000000)
+        BSstrcat(apBuffer, auiBufferSize, "Gr");
+    if (auiTechniqueID & 0x8000000)
+        BSstrcat(apBuffer, auiBufferSize, "I");
+    if (auiTechniqueID & 0x10000000)
+        BSstrcat(apBuffer, auiBufferSize, "C");
+    if (auiTechniqueID & 0x20000000)
+        BSstrcat(apBuffer, auiBufferSize, "Cv");
+    if (auiTechniqueID & 0x40000000)
+        BSstrcat(apBuffer, auiBufferSize, "Bt");
+    if (auiTechniqueID & 0x80000000)
+        BSstrcat(apBuffer, auiBufferSize, "Face");
 }
 
 void BSDFPrePassShader::KillSDM() {

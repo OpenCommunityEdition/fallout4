@@ -27,9 +27,6 @@
 },
 "4": {
 "?BSTCachedCalculation_op_call_7@CachedVisibility@f4m_140adb5c0@@QEAAAEB_NXZ": "??R?$BSTCachedCalculation@V<lambda_ebed50ea2226a122736c4908991c3de8>@@@@QEAAAEA_NXZ",
-"?BSTValueEventSink_CopyEventData_2@f4m_140adf670@@YAAEAUStateSnapshot@1@PEAUStateObject@1@PEAU21@H@Z": "?CopyEventData@?$BSTValueEventSink@VPlayerAutoAimActorEvent@@@@QEAA?AVBSTEventValueData@1@W4CopyEventDataAction@@@Z",
-"?CopyEventData@?$BSTValueEventSink@VPlayerActivatePickRefEvent@f4m_140adf5d0@@@f4m_140adf5d0@@QEAA?AVBSTEventValueData@12@W4CopyEventDataAction@2@@Z": "?CopyEventData@?$BSTValueEventSink@VPlayerActivatePickRefEvent@@@@QEAA?AVBSTEventValueData@1@W4CopyEventDataAction@@@Z",
-"?CopyEventData@?$BSTValueEventSink@VVATSCommandTargetEvent@f4m_140adf710@@@f4m_140adf710@@QEAA?AVBSTEventValueData@12@W4CopyEventDataAction@2@@Z": "?CopyEventData@?$BSTValueEventSink@VVATSCommandTargetEvent@@@@QEAA?AVBSTEventValueData@1@W4CopyEventDataAction@@@Z",
 "?lambda_bf636fe8_op_call@TargetValueGetter@f4m_140adb5c0@@QEBA?AUTargetValue@2@XZ": "<lambda_bf636fe8b821fab1baf9a941dda72909>::operator()",
 "?lambda_fc4892b8_op_call@UpdateTargetClosure@f4m_140adb5c0@@QEBA_NXZ": "<lambda_fc4892b8dd79df846bd920ec7491852e>::operator()",
 "Actor_IsActorValueDamaged": "?IsActorValueDamaged@Actor@@QEBA_NAEBVActorValueInfo@@@Z",

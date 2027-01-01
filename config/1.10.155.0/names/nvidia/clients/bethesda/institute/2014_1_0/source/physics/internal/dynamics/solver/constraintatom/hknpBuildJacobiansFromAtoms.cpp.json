@@ -39,23 +39,11 @@
 "hkMath_hkSse_piOver2": "?hkSse_piOver2@hkMath@@3QBHB",
 "hkMath_hkSse_signMask": "?hkSse_signMask@hkMath@@3QBHB"
 },
-"3": {
-"??$buildJacobianFromAngMotorAtom@UhkpConstraintQueryIn@f4m_1419dc4a0@@@NpJacobianBuilder@f4m_1419dc4a0@@YAXAEBUhkpAngMotorConstraintAtom@1@AEBUhkpConstraintQueryIn@1@AEBVhkRotationf@@2PEAUhkpConstraintQueryOut@1@@Z": "NpJacobianBuilder::buildJacobianFromAngMotorAtom<hkpConstraintQueryIn>",
-"??$buildJacobianFromLinMotorAtom@VhkpConstraintQueryIn@f4m_1419dc0d0@@@NpJacobianBuilder@f4m_1419dc0d0@@YAXPEBUhkpLinMotorConstraintAtom@1@AEBVhkpConstraintQueryIn@1@AEBVhkTransformf@@2AEAVhkpConstraintQueryOut@1@@Z": "NpJacobianBuilder::buildJacobianFromLinMotorAtom<hkpConstraintQueryIn>",
-"?NpJacobianBuilder_buildSchemaFromBallSocketAtomNewPhysics@f4m_1419d2be0@@YAXAEBUhkpBallSocketConstraintAtom@1@AEBVhkpConstraintQueryIn@1@AEBVhkTransformf@@2AEBVhkVector4f@@3AEBVhkSimdFloat32@@4AEAVhkpConstraintQueryOut@1@@Z": "NpJacobianBuilder::buildSchemaFromBallSocketAtomNewPhysics",
-"?hknpSolverBuildJacobianFromAtomsNotContact@f4m_1419d2be0@@YAXPEBUhkpConstraintAtom@1@HAEBVhkpConstraintQueryIn@1@AEAVhkpConstraintQueryOut@1@@Z": "?hknpSolverBuildJacobianFromAtomsNotContact@@YAXPEBUhkpConstraintAtom@@HAEBVhkpConstraintQueryIn@@AEAVhkpConstraintQueryOut@@@Z",
-"?modulo3Table@f4m_1419d2be0@@3QBEB": "modulo3Table",
-"?modulo3Table@f4m_1419dc4a0@@3QBEB": "modulo3Table",
-"__ImageBase": "_sub_140000000",
-"hkVector4fComparison_maskToComparison_3": "hkVector4fComparison_maskToComparison"
-},
 "4": {
 "??$buildJacobianFromAngFrictionAtom@VhkpConstraintQueryIn@f4m_1419dc290@@@NpJacobianBuilder@f4m_1419dc290@@YAXAEBUhkpAngFrictionConstraintAtom@1@AEBVhkpConstraintQueryIn@1@AEBVhkRotationf@@2PEAVhkpConstraintQueryOut@1@@Z": "NpJacobianBuilder::buildJacobianFromAngFrictionAtom<hkpConstraintQueryIn>",
 "?DAT_142c5442c@f4m_1419da4b0@@3MB": "__real@3dcccccd",
 "?DAT_142deffd4@f4m_1419da4b0@@3MB": "__real@324ccccd",
-"?DAT_142deffd4@f4m_1419dac30@@3MB": "__real@324ccccd",
 "?DAT_143828680@f4m_1419dc290@@3T__m128@@B": "?g_vectorfConstants@@3QBT__m128@@B+0x230",
-"?buildJacobianFromCogWheelAtom@NpJacobianBuilder@f4m_1419dac30@@SAXAEBUhkpCogWheelConstraintAtom@2@AEBVhkpConstraintQueryIn@2@AEBVhkTransformf@@2AEAVhkpConstraintQueryOut@2@@Z": "NpJacobianBuilder::buildJacobianFromCogWheelAtom",
 "?buildJacobianFromRackAndPinionAtom@NpJacobianBuilder@f4m_1419da4b0@@YAXAEBUhkpRackAndPinionConstraintAtom@2@AEBUhkpConstraintQueryIn@2@AEBVhkTransformf@@2AEAUhkpConstraintQueryOut@2@@Z": "NpJacobianBuilder::buildJacobianFromRackAndPinionAtom"
 },
 "5": {
@@ -66,9 +54,6 @@
 "6": {
 "?buildSchemaFromBallSocketAtomNewPhysics@NpJacobianBuilder@f4m_1419d83b0@@YAXAEBUhkpBallSocketConstraintAtom@2@AEBUhkpConstraintQueryIn@2@AEBVhkTransformf@@2AEBVhkVector4f@@3AEBVhkSimdFloat32@@4AEAUhkpConstraintQueryOut@2@@Z": "NpJacobianBuilder::buildSchemaFromBallSocketAtomNewPhysics",
 "hkVector4fComparison_maskToComparison_f": "hkVector4fComparison_maskToComparison"
-},
-"7": {
-"??$buildJacobianFromRagdollMotorAtom@VhkpConstraintQueryIn@f4m_1419dca40@@@NpJacobianBuilder@f4m_1419dca40@@YAXAEBUhkpRagdollMotorConstraintAtom@1@AEBVhkpConstraintQueryIn@1@AEBVhkTransformf@@2AEAVhkpConstraintQueryOut@1@@Z": "NpJacobianBuilder::buildJacobianFromRagdollMotorAtom<hkpConstraintQueryIn>"
 },
 "8": {
 "?a0_f@@3QBHB": "a0",
@@ -126,23 +111,6 @@
 "?modulo3Table@f4m_1419d87e0@@3QBEB": "modulo3Table",
 "?modulo3Table@f4m_1419d8e80@@3QBEB": "modulo3Table",
 "?setArms@hkpStableBallSocketSchema@f4m_1419de9e0@@QEAAXAEBVhkVector4f@@0@Z": "?setArms@hkpStableBallSocketSchema@@QEAAXAEBVhkVector4f@@0@Z",
-"?setArms@hkpStableStiffSpringSchema@f4m_1419deb40@@QEAAXAEBVhkVector4f@@0@Z": "?setArms@hkpStableStiffSpringSchema@@QEAAXAEBVhkVector4f@@0@Z",
-"?setPivots@hkpDeformableAngSchema@f4m_1419dee60@@QEAAXAEBVhkRotationf@@0@Z": "?setPivots@hkpDeformableAngSchema@@QEAAXAEBVhkRotationf@@0@Z"
-},
-"11": {
-"?setPivots@hkpDeformableLinSchema@f4m_1419df1e0@@QEAAXAEBVhkVector4f@@0@Z": "?setPivots@hkpDeformableLinSchema@@QEAAXAEBVhkVector4f@@0@Z",
-"a0_f": "a0",
-"a1_f": "a1",
-"b0_f": "b0",
-"b1_f": "b1",
-"d0_f": "d0",
-"d1_f": "d1",
-"e0_f": "e0",
-"e1_f": "e1",
-"hkMath_hkSse_floatOne": "?hkSse_floatOne@hkMath@@3QBHB",
-"hkMath_hkSse_floatTwo": "?hkSse_floatTwo@hkMath@@3QBHB",
-"hkMath_hkSse_pi": "?hkSse_pi@hkMath@@3QBHB",
-"hkMath_hkSse_piOver2": "?hkSse_piOver2@hkMath@@3QBHB",
-"hkMath_hkSse_signMask": "?hkSse_signMask@hkMath@@3QBHB"
+"?setArms@hkpStableStiffSpringSchema@f4m_1419deb40@@QEAAXAEBVhkVector4f@@0@Z": "?setArms@hkpStableStiffSpringSchema@@QEAAXAEBVhkVector4f@@0@Z"
 }
 }

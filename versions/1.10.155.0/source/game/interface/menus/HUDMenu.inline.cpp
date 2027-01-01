@@ -77,6 +77,7 @@ class __declspec(dllexport) TESWeather;
 #include "shared/tesforms/world/tesweather.h"
 #ifdef BETAVERSION
 #include "bscore/bscoremessage.h"
+#include "game/interface/uimessagedata.h"
 #endif
 
 template unsigned int BSTArray<BSGFxShaderFXTarget *, BSTArrayHeapAllocator>::Add<HUDComponentBase *>(HUDComponentBase *);
@@ -394,6 +395,10 @@ template void BSTArray<BSTEventSink<PowerArmorLightData> *, BSTArrayHeapAllocato
 template void BSTArray<BSTEventSink<RequestHUDModesEvent> *, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTArray<BSTEventSink<BSTValueRequestEvent<PipboyLightEvent>> *, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTArray<std::unique_ptr<HUDComponentBase, std::default_delete<HUDComponentBase>>, BSTSmallArrayHeapAllocator<256>>::Clear(bool);
+template BSTValueEventSink<CurrentRadiationSourceCount>::BSTEventValueData BSTValueEventSink<CurrentRadiationSourceCount>::CopyEventData(CopyEventDataAction);
+template BSTValueEventSink<DirectionalHitIndicatorResultEvent>::BSTEventValueData BSTValueEventSink<DirectionalHitIndicatorResultEvent>::CopyEventData(CopyEventDataAction);
+template BSTValueEventSink<ExplosiveIndicatorResultEvent>::BSTEventValueData BSTValueEventSink<ExplosiveIndicatorResultEvent>::CopyEventData(CopyEventDataAction);
+template BSTValueEventSink<PipboyLightEvent>::BSTEventValueData BSTValueEventSink<PipboyLightEvent>::CopyEventData(CopyEventDataAction);
 template PowerArmorGeometry * BSTSingletonSDMOpStaticBuffer<PowerArmorGeometry>::Create();
 template IMenu * TMenuFactory<HUDMenu, g_pHUDMenuNameA>::CreateMenu(UIMessage const &);
 template IMenu * TMenuFactory<PowerArmorHUDMenu, g_pPowerArmorHUDMenuNameA>::CreateMenu(UIMessage const &);
@@ -531,3 +536,7 @@ template std::default_delete<HUDComponentBase> & std::_Unique_ptr_base<HUDCompon
 template HUDComponentBase * std::pointer_traits<HUDComponentBase *>::pointer_to(HUDComponentBase &);
 template HUDComponentBase * std::unique_ptr<HUDComponentBase, std::default_delete<HUDComponentBase>>::release();
 template void std::unique_ptr<HUDComponentBase, std::default_delete<HUDComponentBase>>::reset(HUDComponentBase *);
+
+#ifdef BETAVERSION
+template HUDDataBase const & mustDerefHelper::mustDerefT<HUDDataBase>(HUDDataBase const *, char const *);
+#endif

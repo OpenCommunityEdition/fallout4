@@ -1,13 +1,33 @@
 #include "scaleform/gfx/gfx_loader.h"
 #include "scaleform/gfx/gfx_textfielddef.h"
 #include "scaleform/gfx/gfx_textfielddef.local.h"
+#include "scaleform/kernel/sf_allocator.h"
 #include "scaleform/kernel/sf_array.h"
+#include "scaleform/kernel/sf_keycodes.h"
 #include "scaleform/kernel/sf_refcount.h"
+#include "scaleform/render/render_color.h"
 #include "scaleform/render/text/text_styledtext.h"
 
 namespace Scaleform { namespace GFx {
 
 TextFieldDef::~TextFieldDef() {}
+
+}}  // namespace Scaleform::GFx
+
+void Scaleform::GFx::TextFieldDef::InitEmptyTextDef() {
+    unsigned short flag = 2048;
+    Scaleform::Render::Color kColor;
+    kColor.Channels.Green = 0;
+    kColor.Channels.Red = 0;
+    kColor.Channels.Blue = 0;
+    Flags |= flag;
+    kColor.Channels.Alpha = 255;
+    ColorV = kColor;
+    TextHeight = 240.0f;
+    Flags |= 0x528;
+}
+
+namespace Scaleform { namespace GFx {
 
 TextKeyMap::TextKeyMap() : State(State::State_TextKeyMap) {}
 
@@ -24,6 +44,20 @@ int KeyCodeComparator::Compare(const TextKeyMap::KeyMapEntry &arKeyMapEntry, uns
 }
 
 }}}  // namespace Scaleform::GFx
+
+const Scaleform::GFx::TextKeyMap::KeyMapEntry *Scaleform::GFx::TextKeyMap::Find(unsigned int keyCode,
+    const Scaleform::KeyModifiers &specKeysState, Scaleform::GFx::TextKeyMap::KeyState state) const {
+    const KeyMapEntry *pentry = FindFirstEntry(keyCode);
+    while (pentry) {
+        if (pentry->mState == state && (specKeysState.States & pentry->SpecKeysPressed) == pentry->SpecKeysPressed)
+            return pentry;
+        __int64 index = pentry - Map.GetDataPtr();
+        if (!(index + 1 < Map.GetSize() && Map.GetDataPtr()[index + 1].KeyCode == pentry->KeyCode))
+            break;
+        pentry = &Map.GetDataPtr()[index + 1];
+    }
+    return 0;
+}
 
 namespace Scaleform { namespace GFx {
 

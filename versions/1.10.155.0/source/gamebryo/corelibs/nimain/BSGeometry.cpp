@@ -3,16 +3,27 @@
 #include "bsmain/bsmergeinstancedtrishape.h"
 #include "gamebryo/corelibs/nimain/bsgeometry.h"
 #include "gamebryo/corelibs/nimain/bsskininstance.h"
+#include "gamebryo/corelibs/nimain/nialphaproperty.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/nibound.h"
+#include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/niflags.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/niobjectnet.h"
+#include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/niproperty.h"
+#include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
+#include "gamebryo/corelibs/nimain/nitransform.h"
 #include "gamebryo/corelibs/nisystem/nibinarystream.h"
 
 BSGeometry::~BSGeometry() {}
+
+void BSGeometry::SetSkinInstance(BSSkin::Instance *apSkinInstance) {
+    spSkinInstance = apSkinInstance;
+    if (spSkinInstance)
+        SetLocalTransform(NiTransform::IDENTITY);
+}
 
 void BSGeometry::SetSelectiveUpdateFlags(bool &bSelectiveUpdate, bool bSelectiveUpdateTransforms, bool &bRigid) {
     NiAVObject::SetSelectiveUpdateFlags(bSelectiveUpdate, bSelectiveUpdateTransforms, bRigid);
@@ -22,6 +33,20 @@ void BSGeometry::SetSelectiveUpdateFlags(bool &bSelectiveUpdate, bool bSelective
         m_uFlags.SetBit(true, 2);
         bRigid = false;
     }
+}
+
+void BSGeometry::CopyMembers(BSGeometry *pkDest, NiCloningProcess &kCloning) {
+    NiAVObject::CopyMembers(pkDest, kCloning);
+    pkDest->uiVertexDesc = uiVertexDesc;
+    if (spProperties[1]) {
+        NiObject *pCreateSharedClone = spProperties[1]->CreateSharedClone(kCloning);
+        pkDest->spProperties[1] = static_cast<NiProperty *>(pCreateSharedClone);
+    }
+    if (spProperties[0])
+        pkDest->AttachProperty(static_cast<NiAlphaProperty *>(spProperties[0]->CreateSharedClone(kCloning)));
+    float fRadius = kModelBound.m_fRadius;
+    pkDest->kModelBound.m_kCenter = kModelBound.m_kCenter;
+    pkDest->kModelBound.m_fRadius = fRadius;
 }
 
 void BSGeometry::PostLinkObject(NiStream &kStream) {
@@ -67,6 +92,12 @@ void BSGeometry::SaveBinary(NiStream &kStream) {
 
 bool BSGeometry::IsEqual(NiObject *pkObject) {
     return false;
+}
+
+void BSGeometry::SetRendererData(void *apRendererData) {
+    pRendererData = apRendererData;
+    if (apRendererData)
+        uiVertexDesc = reinterpret_cast<unsigned __int64>(*static_cast<void **>(apRendererData));
 }
 
 void BSGeometry::SetVertexDesc(unsigned __int64 auiVertexDesc) {

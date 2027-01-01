@@ -61,12 +61,3 @@ uint64_t * hkbStateMachine_StateInfo_ctor(uint64_t *argument1)
   return argument1;
 }
 }   // namespace f4m_141de7520
-
-// @f4 0x142affb30
-// `dynamic initializer for 'hkbStateMachine_TransitionInfoClass_Members''   hkbstatemachinereflection.cpp:217
-namespace f4m_142affb40 {
-extern uint64_t hkbStateMachineTransitionInfoTransitionFlagsEnum;
-extern uint64_t DAT_1438599d8;
-
-void init_hkbStateMachine_TransitionInfoClass_Members() { DAT_1438599d8 = hkbStateMachineTransitionInfoTransitionFlagsEnum; }
-}   // namespace f4m_142affb40

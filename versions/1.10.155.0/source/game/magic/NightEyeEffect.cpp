@@ -6,10 +6,18 @@
 #include "game/magic/magictarget.h"
 #include "game/magic/nighteyeeffect.h"
 #include "game/magic/valuemodifiereffect.h"
+#include "shared/magic/effectarchetype.h"
 #include "shared/magic/effectitem.h"
 #include "shared/magic/magicitem.h"
 
 extern __declspec(thread) MEM_CONTEXT etMemContextS;
+
+namespace {
+
+ActiveEffectFactory::AutoAERegistrar nighteyeRegistrar(EffectArchetypes::NIGHT_EYE, NightEyeEffect::Instantiate, 0,
+    ActiveEffect::CheckTargetActorsOnly);
+
+}  // namespace
 
 NightEyeEffect::NightEyeEffect(Actor *apCaster, MagicItem *apSpell, EffectItem *apEffect) : ValueModifierEffect(apCaster, apSpell,
                                apEffect) {}

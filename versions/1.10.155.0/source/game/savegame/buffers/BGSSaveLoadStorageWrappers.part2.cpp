@@ -273,65 +273,6 @@ BSStorageDefs::ErrorCode SaveStorageWrapper::Write(unsigned __int64 auiNumBytes,
 }
 }   // namespace f4m_140d0a580
 
-// @f4 0x140d0a610
-// LoadStorageWrapper::LoadStorageWrapper   bgssaveloadstoragewrappers.cpp:127
-namespace f4m_140d0a620 {
-struct BGSSaveLoadFile;
-
-extern uint8_t DAT_142d38ed8[];
-
-uint32_t BGSSaveLoadFile_GetFilePosition(BGSSaveLoadFile& file);
-
-struct BSStorage
-{
-    uint8_t* vftable;
-    uint32_t uiState;
-    uint8_t padc[0x4];
-    uint64_t uPosition;
-    uint8_t bOpen;
-};
-
-struct LoadStorageWrapper
-{
-    BSStorage base;
-    BGSSaveLoadFile* rFile;
-    uint32_t uiStartingFilePosition;
-};
-
-LoadStorageWrapper* LoadStorageWrapper_ctor(LoadStorageWrapper* thisObj, BGSSaveLoadFile& arFile)
-{
-    thisObj->base.uiState = 0;
-    (&thisObj->base.uPosition)[0] = 0;
-    thisObj->base.bOpen = (uint8_t)0;
-    uint8_t* vftable = DAT_142d38ed8;
-    thisObj->rFile = &arFile;
-    thisObj->base.vftable = vftable;
-    thisObj->uiStartingFilePosition = BGSSaveLoadFile_GetFilePosition(arFile);
-    return thisObj;
-}
-}   // namespace f4m_140d0a620
-
-// @f4 0x140d0a660
-// LoadStorageWrapper::GetPosition   bgssaveloadstoragewrappers.cpp:144
-namespace f4m_140d0a670 {
-struct Object;
-
-struct Object
-{
-	char pad00[0x20];
-	unsigned __int64 u20;
-	unsigned int u28;
-};
-
-unsigned int BGSSaveLoadFile_GetFilePosition(unsigned __int64);
-
-unsigned int LoadStorageWrapper_GetPosition(Object* apThis)
-{
-	unsigned int r0 = BGSSaveLoadFile_GetFilePosition(apThis->u20);
-	return (unsigned int)r0 - apThis->u28;
-}
-}   // namespace f4m_140d0a670
-
 // @f4 0x140d0a6a0
 // LoadStorageWrapper::Read   bgssaveloadstoragewrappers.cpp:162
 namespace f4m_140d0a6b0 {
@@ -357,30 +298,6 @@ unsigned int LoadStorageWrapper_Write(const LoadStorageWrapper*)
     return 0x2u;
 }
 }   // namespace f4m_140d0a6f0
-
-// @f4 0x140d0a790
-// LoadStorageWrapper::`scalar deleting destructor'
-namespace f4m_140d0a7a0 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void BSStorage_dtor(void*, int);
-
-void* LoadStorageWrapper_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    BSStorage_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_140d0a7a0
 
 // @f4 0x140d0a7f0
 // SaveStorageWrapper::`scalar deleting destructor'

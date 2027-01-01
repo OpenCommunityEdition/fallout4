@@ -133,29 +133,6 @@ bool AnimationClipDataSingleton::AnimationClipData::GetEventTime(const BSFixedSt
 }
 }   // namespace f4m_14160e890
 
-// @f4 0x14160e960
-// AnimationClipDataSingleton::GetClipInformation   animationclipdatasingleton.cpp:295
-namespace f4m_14160e970 {
-extern int DAT_1458d4178;
-extern unsigned char DAT_142c4bb83[];
-extern unsigned char DAT_1458d4170[];
-void* AnimationClipDataSingleton_GetClipInformation(void*, void*, void*, void*, void*);
-void* BSFixedString_ctor(void*, void*, void*, void*);
-void* atexit_f(void (*)());
-void QEmptyString_2_destroy_empty();
-
-void AnimationClipDataSingleton_GetClipInformation_2(void* apArg1, void* apArg2, void* apArg3, void* apArg4)
-{
-    if ((DAT_1458d4178 & 1) == 0)
-    {
-        DAT_1458d4178 = DAT_1458d4178 | 1;
-        BSFixedString_ctor(DAT_1458d4170, DAT_142c4bb83, apArg3, apArg4);
-        atexit_f(QEmptyString_2_destroy_empty);
-    }
-    AnimationClipDataSingleton_GetClipInformation(apArg1, apArg2, apArg3, DAT_1458d4170, apArg4);
-}
-}   // namespace f4m_14160e970
-
 // @f4 0x14160ee00
 // AnimationClipDataSingleton::QueueSubgraphAndOffsetData   animationclipdatasingleton.cpp:349
 namespace f4m_14160ee10 {
@@ -886,68 +863,6 @@ uint64_t BoundAnimationData_ctor(uint64_t arg1, uint64_t arg2, float arg3, uint6
 }
 }   // namespace f4m_141610750
 
-// @f4 0x1416107e0
-// `anonymous namespace'::ReadClipGeneratorDataIntoHash   animationclipdatasingleton.cpp:1052
-namespace f4m_1416107f0 {
-// src: PC_PDB_2019 0x1416107f0 (BSAnimation/AnimationClipDataSingleton.cpp)
-
-class BSFixedString;
-class ClipGeneratorDataHash;
-
-class BSResourceNiBinaryStream
-{
-public:
-    virtual ~BSResourceNiBinaryStream();
-    virtual operator bool() const;
-    unsigned int GetLine(char* apBuffer, unsigned int auiMaxBytes, int aiDelimiter);
-};
-
-namespace BSStringUtilities
-{
-    char* Rstrip(char* apString);
-}
-
-struct ScatterTable_141619780;
-bool ScatterTableContains_141619780(ScatterTable_141619780* apTable, const unsigned __int64& arKey);
-
-struct LoadedGraphDataHash
-{
-    void* pUnused;
-    ScatterTable_141619780* Table() const { return (ScatterTable_141619780*)&table; }
-    char table[1];
-};
-
-void SaveLoadBinaryHelpers_LoadFixedString(BSResourceNiBinaryStream& arStream, BSFixedString& arString);   // SaveLoadBinaryHelpers::LoadString
-void ReadClipGeneratorDataIntoHashBinary_f(unsigned int auiVersion, BSResourceNiBinaryStream& arStream, ClipGeneratorDataHash& arData);   // ReadClipGeneratorDataIntoHashBinary
-void ReadClipGeneratorDataIntoHashPlainText_f(unsigned int auiVersion, BSResourceNiBinaryStream& arStream, ClipGeneratorDataHash& arData);   // ReadClipGeneratorDataIntoHashPlainText
-
-namespace
-{
-bool ReadClipGeneratorDataIntoHash(BSResourceNiBinaryStream& arGeneratorDataFile, BSFixedString& arBehaviorName, ClipGeneratorDataHash& arClipGeneratorData, const LoadedGraphDataHash* apDataToCheck)
-{
-    bool bResult = false;
-    if (arGeneratorDataFile)
-    {
-    char readData[1024];
-    arGeneratorDataFile.GetLine(readData, 1024, '\n');
-    BSStringUtilities::Rstrip(readData);
-    unsigned int uiVersion = atoi(readData + 1);
-    if (uiVersion >= 4)
-        SaveLoadBinaryHelpers_LoadFixedString(arGeneratorDataFile, arBehaviorName);
-        if (!apDataToCheck || !ScatterTableContains_141619780(apDataToCheck->Table(), (const unsigned __int64&)arBehaviorName))
-        {
-            if (uiVersion >= 3)
-                ReadClipGeneratorDataIntoHashBinary_f(uiVersion, arGeneratorDataFile, arClipGeneratorData);
-            else
-                ReadClipGeneratorDataIntoHashPlainText_f(uiVersion, arGeneratorDataFile, arClipGeneratorData);
-            bResult = true;
-        }
-    }
-    return bResult;
-}
-}
-}   // namespace f4m_1416107f0
-
 // @f4 0x1416108c0
 // `anonymous namespace'::ReadBoundAnimationDataIntoArray   animationclipdatasingleton.cpp:1250
 namespace f4m_1416108d0 {
@@ -1648,91 +1563,6 @@ uint32_t lambda_e9eb76da_op_call(void* context, SortOwner* owner)
     return 1;
 }
 }   // namespace f4m_1416127b0
-
-// @f4 0x141612870
-// <lambda_aa190929fd3c3d4cf66e928ba4922402>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_141612880 {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
-// Opaque entry of the global handle store.
-struct HandleEntry;
-
-// The store keeps its entry table 0x200 bytes into the global object.
-extern HandleEntry* DAT_1438ccfd0;
-
-void BSResource_Streamer_RescheduleEntry(void* table, void* entry, uint32_t key);
-
-// Drops the handle held through the pointer to pointer when it is set.
-bool lambda_aa190929_op_call(HandleOwner* owner, void** handle)
-{
-    void* entry = *handle;
-    if (entry)
-    {
-        BSResource_Streamer_RescheduleEntry((char*)DAT_1438ccfd0 + 0x200, entry, owner->key);
-    }
-    return false;
-}
-}   // namespace f4m_141612880
-
-// @f4 0x141612900
-// <lambda_0a80c5f00625e0fdb312cf4938f9bda7>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_141612910 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_0a80c5f0_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_141612910
-
-// @f4 0x141612950
-// <lambda_0a80c5f00625e0fdb312cf4938f9bda7>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_141612960 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1438ccfd0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_0a80c5f0(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1438ccfd0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_141612960
 
 // @f4 0x1416129b0
 // BSTInterpolatorData<NiPoint3>::BSTInterpolatorData<NiPoint3><BSScrapArrayAllocator>   bslinearinterpolator.h:59
@@ -2663,52 +2493,6 @@ bool SubgraphAndOffsetDBData_LoadImpl(uint8_t *self,char *a1, uint8_t *a2)
 }
 }   // namespace f4m_1416194d0
 
-// @f4 0x142adff00
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
-namespace f4m_142adff10 {
-void destroy_MaxKeyValue();
-void atexit_f(void (*cleanup)());
-
-// Registers the static object's teardown with the engine atexit helper.
-void init_MaxKeyValue()
-{
-    atexit_f(destroy_MaxKeyValue);
-}
-}   // namespace f4m_142adff10
-
-// @f4 0x142adff60
-// `anonymous namespace'::`dynamic initializer for 'SingleAnimationFilenameSC''   animationclipdatasingleton.cpp:77
-namespace f4m_142adff70 {
-extern unsigned char SingleAnimationFilenameSC_f[];
-void BSFixedString_ctor(void*, const char*);
-void atexit_f(void (*)());
-void destroy_SingleAnimationFilenameSC();
-
-void init_SingleAnimationFilenameSC()
-{
-    BSFixedString_ctor(SingleAnimationFilenameSC_f, "Meshes/AnimTextData/BehaviorClipInformationAndSubgraphAnimationOffsetsSingleFile.txt");
-    atexit_f(destroy_SingleAnimationFilenameSC);
-}
-}   // namespace f4m_142adff70
-
-// @f4 0x142adff90
-// `anonymous namespace'::`dynamic initializer for 'SubgraphClipDataDBDataNameSC''   animationclipdatasingleton.cpp:80
-namespace f4m_142adffa0 {
-class BSFixedString;
-extern BSFixedString SubgraphClipDataDBDataNameSC_f;
-
-void BSFixedString_ctor(BSFixedString* string, const char* value);
-void destroy_SubgraphClipDataDBDataNameSC();
-int atexit_f(void (*cleanup)());
-
-// src: reasoned from the "SubgraphClipDataDBDataName" string literal.
-void InitializeSubgraphClipDataDBDataNameFixedString()
-{
-    BSFixedString_ctor(&SubgraphClipDataDBDataNameSC_f, "SubgraphClipDataDBDataName");
-    atexit_f(destroy_SubgraphClipDataDBDataNameSC);
-}
-}   // namespace f4m_142adffa0
-
 // @f4 0x142adffc0
 // AnimationSpeedInformationConstants::`dynamic initializer for 'fMaxDirectionAngleDifferenceToDetermineAlignedSC''   animationspeedinformation.h:148
 namespace f4m_142adffd0 {
@@ -2797,38 +2581,6 @@ void init_registerASubgraphAndOffsetDBData(void)
     atexit((void (*)())v1088);
 }
 }   // namespace f4m_142adfff0
-
-// @f4 0x142bfc0a0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::
-namespace f4m_142bfc0b0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue()
-{
-}
-}   // namespace f4m_142bfc0b0
-
-// @f4 0x142bfc0b0
-// `anonymous namespace'::`dynamic atexit destructor for 'SingleAnimationFilenameSC''
-namespace f4m_142bfc0c0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char SingleAnimationFilenameSC_f;
-void BSFixedString_dtor(void *object);
-
-void destroy_SingleAnimationFilenameSC() { BSFixedString_dtor(&SingleAnimationFilenameSC_f); }
-}   // namespace f4m_142bfc0c0
-
-// @f4 0x142bfc0c0
-// `anonymous namespace'::`dynamic atexit destructor for 'SubgraphClipDataDBDataNameSC''
-namespace f4m_142bfc0d0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char SubgraphClipDataDBDataNameSC_f;
-void BSFixedString_dtor(void *object);
-
-void destroy_SubgraphClipDataDBDataNameSC() { BSFixedString_dtor(&SubgraphClipDataDBDataNameSC_f); }
-}   // namespace f4m_142bfc0d0
 
 // @f4 0x142bfc0d0
 // `anonymous namespace'::`dynamic atexit destructor for 'registerASubgraphAndOffsetDBData''

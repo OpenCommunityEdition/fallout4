@@ -6,30 +6,6 @@
 #include "BSTArray.h"
 #include <intrin.h>
 
-// @f4 0x14292a140
-// BSSystemMonitorMessageTargetInfo::BSSystemMonitorMessageTargetInfo   bssystemmonitormessage.cpp:251
-namespace f4m_14292a150 {
-// A small record whose string field is copied in from a caller-supplied source.
-struct NameRecord {
-    int count;        // +0x00
-    int capacity;     // +0x04
-    int flags;        // +0x08
-    char name[0x20];  // +0x0c
-
-    NameRecord* BSSystemMonitorMessageTargetInfo_ctor(const char* source);
-};
-
-NameRecord* NameRecord::BSSystemMonitorMessageTargetInfo_ctor(const char* source) {
-    capacity = 0x2c;
-    flags = 1;
-    count = 1;
-    name[0] = '\0';
-    if (source)
-        strcpy_s(name, sizeof(name), source);
-    return this;
-}
-}   // namespace f4m_14292a150
-
 // @f4 0x14292a220
 // BSSystemMonitorMessageNewSession::DoEndianConvert   bssystemmonitormessage.cpp:278
 namespace f4m_14292a230 {

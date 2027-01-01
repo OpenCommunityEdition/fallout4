@@ -1,49 +1,12 @@
 {
 "2": {
 "??0?$hkcdConvexCellsTree@UCell@hkcdConvexCellsCollection@f4m_141fdb350@@U?$hkHandle@I$0A@UCellIdDiscriminant@hkcdConvexCellsCollection@f4m_141fdb350@@@@V23@@f4m_141fdb350@@QEAA@AEBV01@@Z": "??0?$hkcdConvexCellsTree@UCell@hkcdConvexCellsCollection@@U?$hkHandle@I$0A@UCellIdDiscriminant@hkcdConvexCellsCollection@@@@V2@@@QEAA@AEBV0@@Z",
-"??0hkcdPlanarGeometry@f4m_141fd8e80@@QEAA@PEAVhkcdPlanarGeometryPlanesCollection@1@HPEAVhkcdPlanarEntityDebugger@1@@Z": "??0hkcdPlanarGeometry@@QEAA@PEAVhkcdPlanarGeometryPlanesCollection@@HPEAVhkcdPlanarEntityDebugger@@@Z",
 "??0hkcdPlanarGeometry@f4m_141fdb350@@QEAA@AEBV01@@Z": "??0hkcdPlanarGeometry@@QEAA@AEBV0@@Z",
-"??0hkcdPlanarSolid@f4m_141fd8e80@@QEAA@PEBVhkcdPlanarGeometryPlanesCollection@1@HPEAVhkcdPlanarEntityDebugger@1@@Z": "??0hkcdPlanarSolid@@QEAA@PEBVhkcdPlanarGeometryPlanesCollection@@HPEAVhkcdPlanarEntityDebugger@@@Z",
 "??_7?$hkcdConvexCellsTree@UCell@hkcdConvexCellsCollection@f4m_141fdb350@@U?$hkHandle@I$0A@UCellIdDiscriminant@hkcdConvexCellsCollection@f4m_141fdb350@@@@V23@@f4m_141fdb350@@6B@": "??_7?$hkcdConvexCellsTree@UCell@hkcdConvexCellsCollection@@U?$hkHandle@I$0A@UCellIdDiscriminant@hkcdConvexCellsCollection@@@@V2@@@6B@",
 "??_7hkcdConvexCellsCollection@f4m_141fdb350@@6B@": "??_7hkcdConvexCellsCollection@@6B@",
 "??_7hkcdPlanarEntity@f4m_141fdb350@@6B@": "??_7hkcdPlanarEntity@@6B@",
-"?buildSolidFromSubsetOfCells@hkcdConvexCellsTree3D@f4m_141fd8e80@@QEAAPEAVhkcdPlanarSolid@2@AEBV?$hkArray@U?$hkHandle@I$0A@UCellIdDiscriminant@hkcdConvexCellsCollection@f4m_141fd8e80@@@@UhkContainerHeapAllocator@@@@@Z": "?buildSolidFromSubsetOfCells@hkcdConvexCellsTree3D@@QEAAPEAVhkcdPlanarSolid@@AEBV?$hkArray@U?$hkHandle@I$0A@UCellIdDiscriminant@hkcdConvexCellsCollection@@@@UhkContainerHeapAllocator@@@@@Z",
-"?buildTree@hkcdPlanarSolid@f4m_141fd8e80@@QEAAXAEAVhkcdPlanarGeometry@2@AEAVhkPseudoRandomGenerator@2@AEAV?$hkArray@U?$hkHandle@I$0PPPPPPP@UPlaneIdDiscriminant@hkcdPlanarGeometryPrimitives@@@@UhkContainerHeapAllocator@@@@AEBV?$hkArray@U?$hkHandle@I$0A@UPolygonIdDiscriminant@hkcdPlanarGeometryPolygonCollection@f4m_141fd8e80@@@@UhkContainerHeapAllocator@@@@_NPEAVhkcdPlanarEntityDebugger@2@@Z": "?buildTree@hkcdPlanarSolid@@QEAAXAEAVhkcdPlanarGeometry@@AEAVhkPseudoRandomGenerator@@AEAV?$hkArray@U?$hkHandle@I$0PPPPPPP@UPlaneIdDiscriminant@hkcdPlanarGeometryPrimitives@@@@UhkContainerHeapAllocator@@@@AEBV?$hkArray@U?$hkHandle@I$0A@UPolygonIdDiscriminant@hkcdPlanarGeometryPolygonCollection@@@@UhkContainerHeapAllocator@@@@_NPEAVhkcdPlanarEntityDebugger@@@Z",
 "?clear@?$Collection@$0BM@@hkcdPlanarGeometryPrimitives@f4m_141fdb350@@QEAAXXZ": "?clear@?$Collection@$0BM@@hkcdPlanarGeometryPrimitives@@QEAAXXZ",
-"?copy@?$Collection@$0BM@@hkcdPlanarGeometryPrimitives@f4m_141fdb350@@QEAAXAEBV123@@Z": "?copy@?$Collection@$0BM@@hkcdPlanarGeometryPrimitives@@QEAAXAEBV12@@Z",
-"?extractBoundaryPolygonsFromCellIds@hkcdConvexCellsTree3D@f4m_141fd8e80@@QEAAXAEBV?$hkArray@U?$hkHandle@I$0A@UCellIdDiscriminant@hkcdConvexCellsCollection@f4m_141fd8e80@@@@UhkContainerHeapAllocator@@@@AEAVhkcdPlanarGeometry@2@AEAV?$hkArray@U?$hkHandle@I$0A@UPolygonIdDiscriminant@hkcdPlanarGeometryPolygonCollection@f4m_141fd8e80@@@@UhkContainerHeapAllocator@@@@@Z": "?extractBoundaryPolygonsFromCellIds@hkcdConvexCellsTree3D@@QEAAXAEBV?$hkArray@U?$hkHandle@I$0A@UCellIdDiscriminant@hkcdConvexCellsCollection@@@@UhkContainerHeapAllocator@@@@AEAVhkcdPlanarGeometry@@AEAV?$hkArray@U?$hkHandle@I$0A@UPolygonIdDiscriminant@hkcdPlanarGeometryPolygonCollection@@@@UhkContainerHeapAllocator@@@@@Z",
-"?getAllPolygonsPlanes@hkcdPlanarGeometry@f4m_141fd8e80@@QEBAXAEBV?$hkArray@U?$hkHandle@I$0A@UPolygonIdDiscriminant@hkcdPlanarGeometryPolygonCollection@f4m_141fd8e80@@@@UhkContainerHeapAllocator@@@@AEAV?$hkArray@U?$hkHandle@I$0PPPPPPP@UPlaneIdDiscriminant@hkcdPlanarGeometryPrimitives@@@@UhkContainerHeapAllocator@@@@_N@Z": "?getAllPolygonsPlanes@hkcdPlanarGeometry@@QEBAXAEBV?$hkArray@U?$hkHandle@I$0A@UPolygonIdDiscriminant@hkcdPlanarGeometryPolygonCollection@@@@UhkContainerHeapAllocator@@@@AEAV?$hkArray@U?$hkHandle@I$0PPPPPPP@UPlaneIdDiscriminant@hkcdPlanarGeometryPrimitives@@@@UhkContainerHeapAllocator@@@@_N@Z",
-"?getUniquePolygonIdsFromCellIds@hkcdConvexCellsTree3D@f4m_141fd8e80@@QEAAXAEBV?$hkArray@U?$hkHandle@I$0A@UCellIdDiscriminant@hkcdConvexCellsCollection@f4m_141fd8e80@@@@UhkContainerHeapAllocator@@@@AEAV?$hkArray@U?$hkHandle@I$0A@UPolygonIdDiscriminant@hkcdPlanarGeometryPolygonCollection@f4m_141fd8e80@@@@UhkContainerHeapAllocator@@@@@Z": "?getUniquePolygonIdsFromCellIds@hkcdConvexCellsTree3D@@QEAAXAEBV?$hkArray@U?$hkHandle@I$0A@UCellIdDiscriminant@hkcdConvexCellsCollection@@@@UhkContainerHeapAllocator@@@@AEAV?$hkArray@U?$hkHandle@I$0A@UPolygonIdDiscriminant@hkcdPlanarGeometryPolygonCollection@@@@UhkContainerHeapAllocator@@@@@Z",
-"?hkcdConvexCellsTree3D_collectLeafCells@f4m_141fda150@@YAXPEBVhkcdConvexCellsTree3D@1@AEAV?$hkArray@U?$hkHandle@I$0A@UCellIdDiscriminant@hkcdConvexCellsCollection@f4m_141fda150@@@@UhkContainerHeapAllocator@@@@@Z": "?collectLeafCells@hkcdConvexCellsTree3D@@QEBAXAEAV?$hkArray@U?$hkHandle@I$0A@UCellIdDiscriminant@hkcdConvexCellsCollection@@@@UhkContainerHeapAllocator@@@@@Z",
-"?hkcdConvexCellsTree3D_getUniquePolygonIdsFromCellIds@f4m_141fda150@@YAXPEAVhkcdConvexCellsTree3D@1@AEBV?$hkArray@U?$hkHandle@I$0A@UCellIdDiscriminant@hkcdConvexCellsCollection@f4m_141fda150@@@@UhkContainerHeapAllocator@@@@AEAV?$hkArray@U?$hkHandle@I$0A@UPolygonIdDiscriminant@hkcdPlanarGeometryPolygonCollection@f4m_141fda150@@@@UhkContainerHeapAllocator@@@@@Z": "?getUniquePolygonIdsFromCellIds@hkcdConvexCellsTree3D@@QEAAXAEBV?$hkArray@U?$hkHandle@I$0A@UCellIdDiscriminant@hkcdConvexCellsCollection@@@@UhkContainerHeapAllocator@@@@AEAV?$hkArray@U?$hkHandle@I$0A@UPolygonIdDiscriminant@hkcdPlanarGeometryPolygonCollection@@@@UhkContainerHeapAllocator@@@@@Z",
-"?hkcdPlanarGeometry_check2dIntersection@f4m_141fda150@@YA_NAEBVhkcdPlanarGeometry@1@AEBU?$hkHandle@I$0A@UPolygonIdDiscriminant@hkcdPlanarGeometryPolygonCollection@f4m_141fda150@@@@01@Z": "?check2dIntersection@hkcdPlanarGeometry@@SA_NAEBV1@AEBU?$hkHandle@I$0A@UPolygonIdDiscriminant@hkcdPlanarGeometryPolygonCollection@@@@01@Z",
-"?markBoundaryCells@hkcdConvexCellsTree3D@f4m_141fda150@@QEAAXAEBVhkcdPlanarGeometry@2@AEBV?$hkArray@U?$hkHandle@I$0A@UPolygonIdDiscriminant@hkcdPlanarGeometryPolygonCollection@f4m_141fda150@@@@UhkContainerHeapAllocator@@@@PEAVhkcdPlanarEntityDebugger@2@@Z": "?markBoundaryCells@hkcdConvexCellsTree3D@@IEAAXAEBVhkcdPlanarGeometry@@AEBV?$hkArray@U?$hkHandle@I$0A@UPolygonIdDiscriminant@hkcdPlanarGeometryPolygonCollection@@@@UhkContainerHeapAllocator@@@@PEAVhkcdPlanarEntityDebugger@@@Z"
-},
-"3": {
-"?createSplittingPolygon@hkcdConvexCellsTree3D@f4m_141fdc600@@QEBAXU?$hkHandle@I$0PPPPPPP@UPlaneIdDiscriminant@hkcdPlanarGeometryPrimitives@@@@PEAU3@@Z": "?createSplittingPolygon@hkcdConvexCellsTree3D@@QEBAXU?$hkHandle@I$0PPPPPPP@UPlaneIdDiscriminant@hkcdPlanarGeometryPrimitives@@@@PEAU2@@Z",
-"hkVector4fComparison_maskToComparison_2": "hkVector4fComparison_maskToComparison"
-},
-"11": {
-"hkVector4fComparison_maskToComparison_2": "hkVector4fComparison_maskToComparison"
-},
-"12": {
-"DAT_143828480": "?g_vectorfConstants@@3QBT__m128@@B+0x30",
-"hkArray_swap": "?swap@?$hkArray@VhkVector4f@@UhkContainerHeapAllocator@@@@QEAAXAEAV1@@Z",
-"hkVector4fComparison_maskToComparison_3": "hkVector4fComparison_maskToComparison"
-},
-"13": {
-"?DAT_142eabae0@@3QBDB": "??_C@_0DC@LIJDCAAM@Cell?5id?5?$CFd?5?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9@",
-"?DAT_142eabb20@@3QBDB": "??_C@_0EA@LCBIOMDG@DataStructures?2Planar?2ConvexCell@"
-},
-"14": {
-"?hkcdConvexCellsTreeImpl_vectorLess@hkcdConvexCellsTreeImpl@@YAIAEBVhkIntVector@@0@Z": "?vectorLess@hkcdConvexCellsTreeImpl@@YAIAEBVhkIntVector@@0@Z",
-"hkVector4dComparison_maskToComparison_2": "hkVector4dComparison_maskToComparison",
-"hkVector4fComparison_maskToComparison_3": "hkVector4fComparison_maskToComparison"
-},
-"20": {
-"hkContainerHeapAllocator_s_alloc": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
-"hkVector4Comparison_maskToFirstIndex_f": "?hkVector4Comparison_maskToFirstIndex@@3QBEB",
-"hkVector4fComparison_maskToComparison_2": "hkVector4fComparison_maskToComparison"
+"?copy@?$Collection@$0BM@@hkcdPlanarGeometryPrimitives@f4m_141fdb350@@QEAAXAEBV123@@Z": "?copy@?$Collection@$0BM@@hkcdPlanarGeometryPrimitives@@QEAAXAEBV12@@Z"
 },
 "21": {
 "??0?$hkcdConvexCellsTree@UCell@hkcdConvexCellsCollection@f4m_141fdb4f0@@U?$hkHandle@I$0A@UCellIdDiscriminant@hkcdConvexCellsCollection@f4m_141fdb4f0@@@3@V23@@f4m_141fdb4f0@@QEAA@PEAVhkcdConvexCellsCollection@1@PEAVhkcdPlanarGeometry@1@@Z": "??0?$hkcdConvexCellsTree@UCell@hkcdConvexCellsCollection@@U?$hkHandle@I$0A@UCellIdDiscriminant@hkcdConvexCellsCollection@@@@V2@@@QEAA@PEAVhkcdConvexCellsCollection@@PEAVhkcdPlanarGeometry@@@Z",
@@ -53,9 +16,7 @@
 "?DAT_142ea1750@f4m_141fdb5b0@@3PAEA": "??_7hkcdConvexCellsCollection@@6B@",
 "?DAT_142eaba88@f4m_141fdb5b0@@3PAEA": "??_7?$hkcdConvexCellsTree@UCell@hkcdConvexCellsCollection@@U?$hkHandle@I$0A@UCellIdDiscriminant@hkcdConvexCellsCollection@@@@V2@@@6B@",
 "?DAT_142eabab8@f4m_141fd5650@@3DB": "??_7hkcdConvexCellsTree3D@@6B@",
-"?DAT_142eabab8@f4m_141fd56a0@@3PAEA": "??_7hkcdConvexCellsTree3D@@6B@",
 "?DAT_142eabab8@f4m_141fd5700@@3PAEA": "??_7hkcdConvexCellsTree3D@@6B@",
-"?DAT_142eabab8@f4m_141fd5750@@3PAEA": "??_7hkcdConvexCellsTree3D@@6B@",
 "?_reserveMore@hkArrayUtil@f4m_141fd6d30@@SAXAEAVhkMemoryAllocator@2@PEAXH@Z": "?_reserveMore@hkArrayUtil@@SAXAEAVhkMemoryAllocator@@PEAXH@Z",
 "?allocCell@hkcdConvexCellsCollection@f4m_141fdc4e0@@QEAA?AU?$hkHandle@I$0A@UCellIdDiscriminant@hkcdConvexCellsCollection@f4m_141fdc4e0@@@2@H@Z": "?allocCell@hkcdConvexCellsCollection@@QEAA?AU?$hkHandle@I$0A@UCellIdDiscriminant@hkcdConvexCellsCollection@@@@H@Z",
 "?blockAlloc@?$Collection@$0BM@@hkcdPlanarGeometryPrimitives@f4m_141fdc4e0@@QEAAIAEAI@Z": "?blockAlloc@?$Collection@$0BM@@hkcdPlanarGeometryPrimitives@@QEAAIAEAI@Z",
@@ -67,15 +28,11 @@
 "?hkContainerHeapAllocator_s_alloc@f4m_141fd6d30@@3VhkMemoryAllocator@1@A": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
 "?hkMemoryRouter_s_memoryRouter@f4m_141fdb5b0@@3HA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "?hkcdConvexCellsTree3D_ctor@f4m_141fd5650@@YAPEAUConvexCellsTree3D_141fd5650@1@PEAU21@EE@Z": "??0hkcdConvexCellsTree3D@@QEAA@PEAVhkcdPlanarGeometry@@_N@Z",
-"?hkcdConvexCellsTree3D_ctor_2@f4m_141fd56a0@@YAPEAXPEAUObject@1@PEAX1PEAUObject2@1@@Z": "??0hkcdConvexCellsTree3D@@QEAA@PEAVhkcdConvexCellsCollection@@PEAVhkcdPlanarGeometry@@AEBV0@@Z",
 "?hkcdConvexCellsTree3D_ctor_3@f4m_141fd5700@@YAPEA_KPEA_K_K1E@Z": "??0hkcdConvexCellsTree3D@@QEAA@PEAVhkcdConvexCellsCollection@@PEAVhkcdPlanarGeometry@@_N@Z",
-"?hkcdConvexCellsTree3D_ctor_4@f4m_141fd5750@@YAPEAXPEAUObject@1@PEAUObject2@1@@Z": "??0hkcdConvexCellsTree3D@@QEAA@AEBV0@@Z",
 "?hkcdConvexCellsTreeImpl_vectorLess@f4m_141fdd1c0@@YAIAEBUhkIntVectorData@1@0@Z": "?vectorLess@hkcdConvexCellsTreeImpl@@YAIAEBVhkIntVector@@0@Z",
 "?hkcdConvexCellsTree_ctor@f4m_141fd5650@@YAXPEAUConvexCellsTree3D_141fd5650@1@@Z": "??0?$hkcdConvexCellsTree@UCell@hkcdConvexCellsCollection@@U?$hkHandle@I$0A@UCellIdDiscriminant@hkcdConvexCellsCollection@@@@V2@@@QEAA@PEAVhkcdPlanarGeometry@@@Z",
 "?hkcdConvexCellsTree_ctor@f4m_141fdb5b0@@YAPEAXPEAUObject2@1@PEAUObject@1@@Z": "??0?$hkcdConvexCellsTree@UCell@hkcdConvexCellsCollection@@U?$hkHandle@I$0A@UCellIdDiscriminant@hkcdConvexCellsCollection@@@@V2@@@QEAA@PEAVhkcdPlanarGeometry@@@Z",
-"?hkcdConvexCellsTree_ctor_2@f4m_141fd56a0@@YAXPEAX000@Z": "??0?$hkcdConvexCellsTree@UCell@hkcdConvexCellsCollection@@U?$hkHandle@I$0A@UCellIdDiscriminant@hkcdConvexCellsCollection@@@@V2@@@QEAA@PEAVhkcdConvexCellsCollection@@PEAVhkcdPlanarGeometry@@@Z",
 "?hkcdConvexCellsTree_ctor_2@f4m_141fd5700@@YAXXZ": "??0?$hkcdConvexCellsTree@UCell@hkcdConvexCellsCollection@@U?$hkHandle@I$0A@UCellIdDiscriminant@hkcdConvexCellsCollection@@@@V2@@@QEAA@PEAVhkcdConvexCellsCollection@@PEAVhkcdPlanarGeometry@@@Z",
-"?hkcdConvexCellsTree_ctor_3@f4m_141fd5750@@YAXPEAX0@Z": "??0?$hkcdConvexCellsTree@UCell@hkcdConvexCellsCollection@@U?$hkHandle@I$0A@UCellIdDiscriminant@hkcdConvexCellsCollection@@@@V2@@@QEAA@AEBV0@@Z",
 "?hkcdPlanarGeometryPrimitives_Collection_blockAlloc@f4m_141fd6980@@YAIPEAUPrimitiveCollection@1@AEAI@Z": "?blockAlloc@?$Collection@$0BM@@hkcdPlanarGeometryPrimitives@@QEAAIAEAI@Z",
 "?hkcdPlanarGeometryPrimitives_Collection_clear@f4m_141fdb5b0@@YAPEAXPEAUObject5@1@@Z": "?clear@?$Collection@$0BM@@hkcdPlanarGeometryPrimitives@@QEAAXXZ",
 "?target_141fdbb40@f4m_141fdbb40@@YAPEAUhkObj@1@PEAU21@I@Z": "??_E?$hkcdConvexCellsTree@UCell@hkcdConvexCellsCollection@@U?$hkHandle@I$0A@UCellIdDiscriminant@hkcdConvexCellsCollection@@@@V2@@@UEAAPEAXI@Z",

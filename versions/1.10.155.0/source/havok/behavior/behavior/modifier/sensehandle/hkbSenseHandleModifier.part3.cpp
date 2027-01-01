@@ -136,42 +136,6 @@ bool hkbSenseHandleModifier::isValid(const hkbCharacter* character, hkStringPtr&
 }
 }   // namespace f4m_141ef39a0
 
-// @f4 0x141ef3ec0
-// hkbSenseHandleModifier::computeMinAndMaxDistance   hkbsensehandlemodifier.cpp:300
-namespace f4m_141ef3ed0 {
-class hkbSenseHandleModifier {
-public:
-    struct Range {
-        char m_event[0x10];
-        hkReal m_minDistance;
-        hkReal m_maxDistance;
-        hkBool m_ignoreHandle;
-        char pad[7];
-    };
-    char pad[0xa0];
-    hkArray<Range> m_ranges;
-    char pad1[0xd0 - 0xb0];
-    hkReal m_minDistance;
-    hkReal m_maxDistance;
-    void computeMinAndMaxDistance(hkReal &minDistance, hkReal &maxDistance) const;
-};
-
-// src: PC_PDB_2019 0x141ef3ed0
-void hkbSenseHandleModifier::computeMinAndMaxDistance(hkReal &minDistance, hkReal &maxDistance) const {
-    maxDistance = m_maxDistance;
-    minDistance = m_minDistance;
-    const int numRanges = m_ranges.getSize();
-    for (int i = 0; i < numRanges; i++) {
-        if (m_ranges[i].m_maxDistance > maxDistance) {
-            maxDistance = m_ranges[i].m_maxDistance;
-        }
-        if (m_ranges[i].m_minDistance < minDistance) {
-            minDistance = m_ranges[i].m_minDistance;
-        }
-    }
-}
-}   // namespace f4m_141ef3ed0
-
 // @f4 0x141ef4de0
 // hkbSenseHandleModifier::setOutputProperties   hkbsensehandlemodifier.cpp:647
 namespace f4m_141ef4df0 {

@@ -81,21 +81,3 @@ bool ImageSpaceEffectDepthOfField::IsActive() const {
     return (positive || underwaterPositive) && DAT_1438cb7e8 && !inRange;
 }
 }   // namespace f4m_1428d0e10
-
-// @f4 0x1428d0e80
-// ImageSpaceEffectDepthOfField::DoDepth   imagespaceeffectdepthoffield.cpp:298
-namespace f4m_1428d0e90 {
-// Only the one field this function reads is known.
-struct TimedState {
-    uint8_t unknown_000[0x10c];
-    float remaining;
-};
-
-extern TimedState* ImageSpaceManager_pInstance;
-
-// True while the value at +0x10c of the global state is above zero.
-bool ImageSpaceEffectDepthOfField_DoDepth()
-{
-    return ImageSpaceManager_pInstance->remaining > 0.0f;
-}
-}   // namespace f4m_1428d0e90

@@ -18,10 +18,12 @@ extern const hkClass hkbStateMachineEventPropertyArrayClass;
 extern const hkClass hkbStateMachineStateInfoClass;
 extern const hkClass hkbStateMachineNestedStateMachineDataClass;
 extern const hkClass hkbStateMachineDelayedTransitionInfoClass;
-extern const hkClass hkbRoleAttributeClass;
-extern const hkTypeInfo hkbStateMachineTimeIntervalTypeInfo;
 extern const hkClass hkbTransitionEffectClass;
 extern const hkClass hkbConditionClass;
+extern hkInternalCustomAttributes hkbStateMachineTransitionInfo_eventId_Attributes;
+extern const hkClassEnum *hkbStateMachineTransitionInfoTransitionFlagsEnum;
+extern const hkClass hkbRoleAttributeClass;
+extern const hkTypeInfo hkbStateMachineTimeIntervalTypeInfo;
 extern const hkTypeInfo hkbStateMachineTransitionInfoTypeInfo;
 extern const hkTypeInfo hkbStateMachineTransitionInfoReferenceTypeInfo;
 extern const hkClass hkbNodeInternalStateInfoClass;
@@ -106,70 +108,25 @@ const hkTypeInfo hkbStateMachineTimeIntervalTypeInfo(
     0,
     sizeof(hkbStateMachine::TimeInterval));
 
-static const hkInternalClassEnumItem hkbStateMachineTransitionInfoTransitionFlagsEnumItems[] = {
-    {1, "FLAG_USE_TRIGGER_INTERVAL"},
-    {2, "FLAG_USE_INITIATE_INTERVAL"},
-    {4, "FLAG_UNINTERRUPTIBLE_WHILE_PLAYING"},
-    {8, "FLAG_UNINTERRUPTIBLE_WHILE_DELAYED"},
-    {16, "FLAG_DELAY_STATE_CHANGE"},
-    {32, "FLAG_DISABLED"},
-    {64, "FLAG_DISALLOW_RETURN_TO_PREVIOUS_STATE"},
-    {128, "FLAG_DISALLOW_RANDOM_TRANSITION"},
-    {256, "FLAG_DISABLE_CONDITION"},
-    {512, "FLAG_ALLOW_SELF_TRANSITION_BY_TRANSITION_FROM_ANY_STATE"},
-    {1024, "FLAG_IS_GLOBAL_WILDCARD"},
-    {2048, "FLAG_IS_LOCAL_WILDCARD"},
-    {4096, "FLAG_FROM_NESTED_STATE_ID_IS_VALID"},
-    {8192, "FLAG_TO_NESTED_STATE_ID_IS_VALID"},
-    {16384, "FLAG_ABUT_AT_END_OF_FROM_GENERATOR"},
+const hkInternalClassMember hkbStateMachine_TransitionInfoClass_Members[] = {
+    { "triggerInterval", &hkbStateMachineTimeIntervalClass, 0, hkClassMember::TYPE_STRUCT, hkClassMember::TYPE_VOID, 0,
+        hkClassMember::FLAGS_NONE, 0, 0 },
+    { "initiateInterval", &hkbStateMachineTimeIntervalClass, 0, hkClassMember::TYPE_STRUCT, hkClassMember::TYPE_VOID, 0,
+        hkClassMember::FLAGS_NONE, 16, 0 },
+    { "transition", &hkbTransitionEffectClass, 0, hkClassMember::TYPE_POINTER, hkClassMember::TYPE_STRUCT, 0, hkClassMember::FLAGS_NONE,
+        32, 0 },
+    { "condition", &hkbConditionClass, 0, hkClassMember::TYPE_POINTER, hkClassMember::TYPE_STRUCT, 0, hkClassMember::FLAGS_NONE, 40, 0 },
+    { "eventId", 0, 0, hkClassMember::TYPE_INT32, hkClassMember::TYPE_VOID, 0, hkClassMember::FLAGS_NONE, 48,
+        &hkbStateMachineTransitionInfo_eventId_Attributes },
+    { "toStateId", 0, 0, hkClassMember::TYPE_INT32, hkClassMember::TYPE_VOID, 0, hkClassMember::FLAGS_NONE, 52, 0 },
+    { "fromNestedStateId", 0, 0, hkClassMember::TYPE_INT32, hkClassMember::TYPE_VOID, 0, hkClassMember::FLAGS_NONE, 56, 0 },
+    { "toNestedStateId", 0, 0, hkClassMember::TYPE_INT32, hkClassMember::TYPE_VOID, 0, hkClassMember::FLAGS_NONE, 60, 0 },
+    { "priority", 0, 0, hkClassMember::TYPE_INT16, hkClassMember::TYPE_VOID, 0, hkClassMember::FLAGS_NONE, 64, 0 },
+    { "flags", 0, hkbStateMachineTransitionInfoTransitionFlagsEnum, hkClassMember::TYPE_FLAGS, hkClassMember::TYPE_INT16, 0,
+        hkClassMember::FLAGS_NONE, 66, 0 },
 };
 
-static const hkInternalClassEnumItem hkbStateMachineTransitionInfoInternalFlagBitsEnumItems[] = {
-    {1, "FLAG_INTERNAL_IN_TRIGGER_INTERVAL"},
-    {2, "FLAG_INTERNAL_IN_INITIATE_INTERVAL"},
-};
 
-static const hkInternalClassEnum hkbStateMachineTransitionInfoEnums[] = {
-    {"TransitionFlags", hkbStateMachineTransitionInfoTransitionFlagsEnumItems, 15, 0, 0},
-    {"InternalFlagBits", hkbStateMachineTransitionInfoInternalFlagBitsEnumItems, 2, 0, 0},
-};
-
-const hkClassEnum *hkbStateMachineTransitionInfoTransitionFlagsEnum = reinterpret_cast<const hkClassEnum *>(&hkbStateMachineTransitionInfoEnums[0]);
-const hkClassEnum *hkbStateMachineTransitionInfoInternalFlagBitsEnum = reinterpret_cast<const hkClassEnum *>(&hkbStateMachineTransitionInfoEnums[1]);
-
-static const hkbRoleAttribute hkbStateMachineTransitionInfo_eventId_hkbRoleAttribute = {hkbRoleAttribute::ROLE_EVENT_ID, hkbRoleAttribute::FLAG_NONE};
-static const hkInternalCustomAttributes::Attribute hkbStateMachineTransitionInfo_eventId_AttributesList[] = {
-    {"hkb.RoleAttribute", &hkbStateMachineTransitionInfo_eventId_hkbRoleAttribute, &hkbRoleAttributeClass},
-};
-static const hkInternalCustomAttributes hkbStateMachineTransitionInfo_eventId_Attributes = {hkbStateMachineTransitionInfo_eventId_AttributesList, 1};
-
-static const hkInternalClassMember hkbStateMachine_TransitionInfoClass_Members[] = {
-    {"triggerInterval", &hkbStateMachineTimeIntervalClass, 0, hkClassMember::TYPE_STRUCT, hkClassMember::TYPE_VOID, 0, 0, HK_OFFSET_OF(hkbStateMachine::TransitionInfo, m_triggerInterval), 0},
-    {"initiateInterval", &hkbStateMachineTimeIntervalClass, 0, hkClassMember::TYPE_STRUCT, hkClassMember::TYPE_VOID, 0, 0, HK_OFFSET_OF(hkbStateMachine::TransitionInfo, m_initiateInterval), 0},
-    {"transition", &hkbTransitionEffectClass, 0, hkClassMember::TYPE_POINTER, hkClassMember::TYPE_STRUCT, 0, 0, HK_OFFSET_OF(hkbStateMachine::TransitionInfo, m_transition), 0},
-    {"condition", &hkbConditionClass, 0, hkClassMember::TYPE_POINTER, hkClassMember::TYPE_STRUCT, 0, 0, HK_OFFSET_OF(hkbStateMachine::TransitionInfo, m_condition), 0},
-    {"eventId", 0, 0, hkClassMember::TYPE_INT32, hkClassMember::TYPE_VOID, 0, 0, HK_OFFSET_OF(hkbStateMachine::TransitionInfo, m_eventId), &hkbStateMachineTransitionInfo_eventId_Attributes},
-    {"toStateId", 0, 0, hkClassMember::TYPE_INT32, hkClassMember::TYPE_VOID, 0, 0, HK_OFFSET_OF(hkbStateMachine::TransitionInfo, m_toStateId), 0},
-    {"fromNestedStateId", 0, 0, hkClassMember::TYPE_INT32, hkClassMember::TYPE_VOID, 0, 0, HK_OFFSET_OF(hkbStateMachine::TransitionInfo, m_fromNestedStateId), 0},
-    {"toNestedStateId", 0, 0, hkClassMember::TYPE_INT32, hkClassMember::TYPE_VOID, 0, 0, HK_OFFSET_OF(hkbStateMachine::TransitionInfo, m_toNestedStateId), 0},
-    {"priority", 0, 0, hkClassMember::TYPE_INT16, hkClassMember::TYPE_VOID, 0, 0, HK_OFFSET_OF(hkbStateMachine::TransitionInfo, m_priority), 0},
-    {"flags", 0, 0, hkClassMember::TYPE_FLAGS, hkClassMember::TYPE_INT16, 0, 0, HK_OFFSET_OF(hkbStateMachine::TransitionInfo, m_flags), 0},
-};
-
-const hkClass hkbStateMachineTransitionInfoClass(
-    "hkbStateMachineTransitionInfo",
-    0,
-    sizeof(hkbStateMachine::TransitionInfo),
-    0,
-    0,
-    reinterpret_cast<const hkClassEnum *>(hkbStateMachineTransitionInfoEnums),
-    2,
-    reinterpret_cast<const hkClassMember *>(hkbStateMachine_TransitionInfoClass_Members),
-    10,
-    0,
-    0,
-    0,
-    1);
 
 const hkClass &hkbStateMachine::TransitionInfo::staticClass() {
     return hkbStateMachineTransitionInfoClass;

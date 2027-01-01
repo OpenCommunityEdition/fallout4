@@ -705,15 +705,6 @@ Elem_140f3ed70* BSPathingSolution_GetLastLoadedVirtualNode(Holder_140f3ed70* sel
 }
 }   // namespace f4m_140f3ed70
 
-// @f4 0x140f3ed90
-// BSVirtualPathingNode::GetLocation   bsvirtualpathingnode.h:114
-namespace f4m_140f3eda0 {
-void* BSVirtualPathingNode_GetLocation(void* value)
-{
-    return value;
-}
-}   // namespace f4m_140f3eda0
-
 // @f4 0x142aaf870
 // `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615
 namespace f4m_142aaf880 {

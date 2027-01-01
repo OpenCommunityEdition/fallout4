@@ -1,11 +1,4 @@
 {
-"2": {
-"??1hkMemoryMeshMaterial@f4m_141f59a20@@UEAA@XZ": "??1hkMemoryMeshMaterial@@UEAA@XZ",
-"??1hkStringPtr@f4m_141f59a20@@QEAA@XZ": "??1hkStringPtr@@QEAA@XZ",
-"??_7hkBaseObject@f4m_141f59a20@@6B@": "??_7hkBaseObject@@6B@",
-"??_7hkMemoryMeshMaterial@f4m_141f59a20@@6B@": "??_7hkMemoryMeshMaterial@@6B@",
-"?hkContainerHeapAllocator_s_alloc@f4m_141f59a20@@3VhkMemoryAllocator@1@A": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A"
-},
 "4": {
 "?_insertAt@?$hkArrayBase@V?$hkRefPtr@VhkMeshTexture@f4m_141f59fe0@@@@@@QEAAXAEAVhkMemoryAllocator@@HAEBV?$hkRefPtr@VhkMeshTexture@f4m_141f59fe0@@@@@Z": "?_insertAt@?$hkArrayBase@V?$hkRefPtr@VhkMeshTexture@@@@@@QEAAXAEAVhkMemoryAllocator@@HAEBV?$hkRefPtr@VhkMeshTexture@@@@@Z",
 "?reserveTextureSlot@hkMemoryMeshMaterial@f4m_141f59fe0@@QEAAHPEAVhkMeshTexture@2@@Z": "?reserveTextureSlot@hkMemoryMeshMaterial@@IEAAHPEAVhkMeshTexture@@@Z"

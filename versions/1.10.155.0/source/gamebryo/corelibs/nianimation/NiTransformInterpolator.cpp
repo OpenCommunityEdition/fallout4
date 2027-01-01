@@ -1,5 +1,7 @@
 #include <float.h>
+#include <intrin.h>
 #include "gamebryo/corelibs/nianimation/nianimationkey.h"
+#include "gamebryo/corelibs/nianimation/niinterpolator.h"
 #include "gamebryo/corelibs/nianimation/nikeybasedinterpolator.h"
 #include "gamebryo/corelibs/nianimation/niquattransform.h"
 #include "gamebryo/corelibs/nianimation/nitransformdata.h"
@@ -8,8 +10,19 @@
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/niquaternion.h"
+#include "gamebryo/corelibs/nimain/nirefobject.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
+
+NiTransformInterpolator::NiTransformInterpolator(NiTransformData *pkData) : m_spData(pkData) {
+    m_kTransformValue.m_kTranslate.x = -FLT_MAX;
+    m_kTransformValue.m_kRotate.SetX(-FLT_MAX);
+    m_usLastTransIdx = 0;
+    m_usLastRotIdx = 0;
+    m_usLastScaleIdx = 0;
+    bPose = false;
+    m_kTransformValue.m_fScale = -FLT_MAX;
+}
 
 NiTransformInterpolator::NiTransformInterpolator(NiQuatTransform pkData) : m_kTransformValue(pkData), m_usLastTransIdx(0),
                                                  m_usLastRotIdx(0), m_usLastScaleIdx(0), bPose(false) {}
@@ -45,6 +58,38 @@ NiAnimationKey::KeyContent NiTransformInterpolator::GetKeyContent(unsigned short
 void NiTransformInterpolator::GuaranteeTimeRange(float fStartTime, float fEndTime) {
     if (m_spData)
         m_spData->GuaranteeKeysAtStartAndEnd(fStartTime, fEndTime);
+}
+
+NiInterpolator *NiTransformInterpolator::GetSequenceInterpolator(float aStartTime, float aEndTime) {
+    NiInterpolator *sequenceInterpolator = NiInterpolator::GetSequenceInterpolator(aStartTime, aEndTime);
+    if (sequenceInterpolator && m_spData) {
+        NiPointer<NiTransformData> spnewData;
+        m_spData->GetSequenceData(aStartTime, aEndTime, spnewData);
+        static_cast<NiTransformInterpolator *>(sequenceInterpolator)->SetTransformData(spnewData);
+        static_cast<NiTransformInterpolator *>(sequenceInterpolator)->m_usLastTransIdx = 0;
+        static_cast<NiTransformInterpolator *>(sequenceInterpolator)->m_usLastRotIdx = 0;
+        static_cast<NiTransformInterpolator *>(sequenceInterpolator)->m_usLastScaleIdx = 0;
+    }
+    return sequenceInterpolator;
+}
+
+bool NiTransformInterpolator::GetChannelPosed(unsigned short usChannel) const {
+    switch (usChannel) {
+    case 0:
+        if (m_spData && GetKeyCount(usChannel))
+            return false;
+        return -FLT_MAX != m_kTransformValue.m_kTranslate.x;
+    case 1:
+        if (m_spData && GetKeyCount(usChannel))
+            return false;
+        return -FLT_MAX != m_kTransformValue.m_kRotate.m_fX;
+    case 2:
+        if (m_spData && GetKeyCount(usChannel))
+            return false;
+        return -FLT_MAX != m_kTransformValue.m_fScale;
+    default:
+        return false;
+    }
 }
 
 void NiTransformInterpolator::CopyMembers(NiTransformInterpolator *pkDest, NiCloningProcess &kCloning) {
@@ -92,4 +137,17 @@ void NiTransformInterpolator::SaveBinary(NiStream &kStream) {
     NiKeyBasedInterpolator::SaveBinary(kStream);
     m_kTransformValue.SaveBinary(kStream);
     kStream.SaveLinkID(m_spData);
+}
+
+bool NiTransformInterpolator::IsEqual(NiObject *pkObject) {
+    if (!NiKeyBasedInterpolator::IsEqual(pkObject))
+        return false;
+    if (m_kTransformValue != static_cast<NiTransformInterpolator *>(pkObject)->m_kTransformValue)
+        return false;
+    if ((m_spData && !static_cast<NiTransformInterpolator *>(pkObject)->m_spData) || (!m_spData
+        && static_cast<NiTransformInterpolator *>(pkObject)->m_spData))
+        return false;
+    if (m_spData && !m_spData->IsEqual(static_cast<NiTransformInterpolator *>(pkObject)->m_spData))
+        return false;
+    return true;
 }

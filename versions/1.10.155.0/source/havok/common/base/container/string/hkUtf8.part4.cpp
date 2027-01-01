@@ -4,24 +4,6 @@
 #include <stdio.h>
 #include <windows.h>
 
-// @f4 0x141896370
-// hkUtf8::strLen   hkutf8.cpp:56
-namespace f4m_141896380 {
-int hkUtf8_strLen(const char* str)
-{
-    int count = 0;
-    uint8_t c = (uint8_t)*str;
-    while (c != 0)
-    {
-        if ((c & 0xc0) != 0x80)
-            ++count;
-        ++str;
-        c = (uint8_t)*str;
-    }
-    return count;
-}
-}   // namespace f4m_141896380
-
 // @f4 0x1418963a0
 // hkUtf8::utf8FromWide   hkutf8.cpp:69
 namespace f4m_1418963b0 {

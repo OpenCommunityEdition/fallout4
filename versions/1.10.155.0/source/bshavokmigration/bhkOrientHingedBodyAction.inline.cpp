@@ -2,6 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 #ifdef BETAVERSION
 class __declspec(dllexport) hkOrientHingedBodyActionCinfo;
+class __declspec(dllexport) bhkOrientHingedBodyAction;
 #endif
 
 

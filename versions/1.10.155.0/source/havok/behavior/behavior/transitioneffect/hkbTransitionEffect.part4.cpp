@@ -490,18 +490,6 @@ void hkbTransitionEffect::applySelfTransitionMode(const hkbContext& context, hkb
 }
 }   // namespace f4m_1419bdfa0
 
-// @f4 0x1419be090
-// hkbTransitionEffect::getEventMode   hkbtransitioneffect.cpp:190
-namespace f4m_1419be0a0 {
-int hkbTransitionEffect_getEventMode(int64_t argument1)
-{
-  if (*(char *)(argument1 + 0x89) == '\0') {
-    return (int)*(char *)(argument1 + 0x8a);
-  }
-  return (int)*(char *)(argument1 + 0x89);
-}
-}   // namespace f4m_1419be0a0
-
 // @f4 0x1419be4b0
 // `anonymous namespace'::BindingInfo::prepare   hkbtransitioneffect.cpp:274
 namespace f4m_1419be4c0 {

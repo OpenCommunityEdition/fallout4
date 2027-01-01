@@ -114,29 +114,6 @@ void hkaMirroredSkeleton_dtor(uint64_t *argument1)
 }
 }   // namespace f4m_141986d50
 
-// @f4 0x1419875f0
-// hkaMirroredSkeleton::setBoneInvariant   hkamirroredskeleton.cpp:482
-namespace f4m_141987600 {
-// addr: 0x141987600
-// src: reasoned name
-
-struct hkQuaternionf_141987600
-{
-    __m128 m_quad;
-};
-
-struct hkaMirroredSkeleton_141987600
-{
-    char m_padding[0x38];
-    __m128* m_boneInvariants;
-};
-
-void hkaMirroredSkeleton_setBoneInvariant(hkaMirroredSkeleton_141987600* self, int bone, const hkQuaternionf_141987600* axis)
-{
-    self->m_boneInvariants[bone + 1] = axis->m_quad;
-}
-}   // namespace f4m_141987600
-
 // @f4 0x1419876c0
 // hkaMirroredSkeleton::setAnnotationPair   hkamirroredskeleton.cpp:230
 namespace f4m_1419876d0 {

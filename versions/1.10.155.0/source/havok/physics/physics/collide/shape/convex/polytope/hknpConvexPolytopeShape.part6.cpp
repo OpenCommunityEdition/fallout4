@@ -5,87 +5,6 @@
 #include <xmmintrin.h>
 #include "hkPlanarPrelude.h"
 
-// @f4 0x1416553c0
-// hknpConvexPolytopeShape::hknpConvexPolytopeShape   hknpconvexpolytopeshape.cpp:51
-namespace f4m_1416553d0 {
-class hkFinishLoadedObjectFlag
-{
-public:
-    int m_finishing;
-};
-
-class hknpShape
-{
-public:
-    virtual ~hknpShape();
-    uint16_t m_memSizeAndFlags;     // 0x08
-    int16_t m_referenceCount;       // 0x0a
-    char pad0c[4];
-    uint16_t m_flags;               // 0x10
-    char pad12[0x40 - 0x12];
-};
-
-class hknpConvexShape : public hknpShape
-{
-public:
-    hknpConvexShape(hkFinishLoadedObjectFlag flag) throw();
-    virtual ~hknpConvexShape();
-};
-
-class hknpConvexPolytopeShape : public hknpConvexShape
-{
-public:
-    hknpConvexPolytopeShape(hkFinishLoadedObjectFlag flag) throw();
-    virtual ~hknpConvexPolytopeShape();
-
-    int m_planes;       // 0x40
-    int m_faces;        // 0x44
-    int m_indices;      // 0x48
-};
-
-// src: PC_PDB_2019 0x1416553d0
-hknpConvexPolytopeShape::hknpConvexPolytopeShape(hkFinishLoadedObjectFlag flag) throw()
-    : hknpConvexShape(flag)
-{
-    if (flag.m_finishing)
-        m_flags |= 3;
-}
-}   // namespace f4m_1416553d0
-
-// @f4 0x141655400
-// hknpConvexPolytopeShape::calcSize   hknpconvexpolytopeshape.cpp:62
-namespace f4m_141655410 {
-struct Layout_141655410
-{
-    uint8_t unk00[0x30];
-    uint16_t unk30;   
-    uint16_t unk32;   
-    uint8_t unk34[0xc];
-    uint16_t unk40;   
-    uint16_t unk42;   
-    uint16_t unk44;   
-    uint16_t unk46;   
-    uint16_t unk48;   
-    uint16_t unk4a;   
-};
-
-uint32_t hknpConvexPolytopeShape_calcSize(Layout_141655410* layout)
-{
-    int32_t a = ((int32_t)layout->unk30 + 3) * 16 + layout->unk32;
-    int32_t b = ((int32_t)layout->unk40 + 4) * 16 + layout->unk42;
-    int32_t c = layout->unk46 + ((int32_t)layout->unk44 + 0x11) * 4;
-    int32_t d = (int32_t)layout->unk48 + 0x48 + layout->unk4a;
-
-    int32_t result = 0x50;
-    if (a > b) b = a;
-    if (c > d) d = c;
-    if (b > d) d = b;
-    if (d > result) result = d;
-
-    return (result + 0xf) & 0xfffffff0;
-}
-}   // namespace f4m_141655410
-
 // @f4 0x141655480
 // hknpConvexPolytopeShape::getFaceVertices   hknpconvexpolytopeshape.cpp:683
 namespace f4m_141655490 {
@@ -179,67 +98,6 @@ int hknpConvexPolytopeShape::getFaceVertices(int faceIndex, hkVector4f& plane,
     return count;
 }
 }   // namespace f4m_141655490
-
-// @f4 0x141655c30
-// hknpConvexPolytopeShape::calcMinAngleBetweenFaces   hknpconvexpolytopeshape.cpp:657
-namespace f4m_141655c40 {
-// src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
-
-extern float DAT_142dbf83c;
-
-struct FaceData
-{
-    uint8_t unknown000[0x10];
-};
-
-class PolytopeBase
-{
-public:
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
-    virtual void unknown048();
-    virtual void unknown050();
-    virtual void unknown058();
-    virtual void unknown060();
-    virtual void unknown068(int faceIndex, FaceData* faceData, uint32_t* angle) const;
-};
-
-class hknpConvexPolytopeShape : public PolytopeBase
-{
-public:
-    uint8_t unknown008[0x3c];
-    uint16_t faceCount;
-
-    float hknpConvexPolytopeShape_calcMinAngleBetweenFaces() const;
-};
-
-float hknpConvexPolytopeShape::hknpConvexPolytopeShape_calcMinAngleBetweenFaces() const
-{
-    int minAngle = 0xff;
-    int faceTotal = faceCount;
-    int faceIndex = 0;
-
-    for (; faceIndex < faceTotal; ++faceIndex)
-    {
-        FaceData faceData;
-        uint32_t angle;
-
-        unknown068(faceIndex, &faceData, &angle);
-
-        int angleValue = (int)angle;
-        minAngle = (minAngle < angleValue) ? minAngle : angleValue;
-    }
-
-    return (float)(minAngle + minAngle) * DAT_142dbf83c;
-}
-}   // namespace f4m_141655c40
 
 // @f4 0x141655cc0
 // hknpConvexPolytopeShape::getSignedDistances   hknpconvexpolytopeshape.cpp:89
@@ -362,25 +220,6 @@ void hknpConvexPolytopeShape::getSignedDistances(hknpShape::SdfQuery const & que
 }
 }   // namespace f4m_141655cd0
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-
-// @f4 0x141655e00
-// hknpConvexPolytopeShape::calcConvexPolytopeShapeSize   hknpconvexpolytopeshape.cpp:824
-namespace f4m_141655e10 {
-static inline int align16_141655e10(int value)
-{
-    return (value + 15) & ~15;
-}
-
-int hknpConvexPolytopeShape_calcConvexPolytopeShapeSize(int first, int second, int third, int fourth)
-{
-    return align16_141655e10(
-          align16_141655e10(((second + 3) >> 2) * 64)
-        + align16_141655e10((first >> 2) * 64)
-        + align16_141655e10(second * 4)
-        + align16_141655e10(third)
-        + align16_141655e10(fourth));
-}
-}   // namespace f4m_141655e10
 
 // @f4 0x141656e20
 // `anonymous namespace'::checkForDegenerateTriangles   hknpconvexpolytopeshape.cpp:168

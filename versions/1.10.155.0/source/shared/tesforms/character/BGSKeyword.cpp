@@ -12,6 +12,8 @@ namespace TESFormJSON { void CollectValues(const TESForm *, Json::Value &); }
 namespace TESFormJSON { void CollectMetaData(Json::Value &); }
 #endif
 
+BSTArray<BGSKeyword *, BSTArrayHeapAllocator> BGSKeyword::pTypedKeywordsA[19];
+
 BGSKeyword::~BGSKeyword() {
     BGSKeyword::ClearData();
 }

@@ -4,7 +4,9 @@
 #include "bsresource/bsresourceentry.h"
 #include "bsresource/bsresourceentrydb.h"
 #include "bssystem/bsfixedstring.h"
+#include "gamebryo/corelibs/nimain/niextradata.h"
 #include "gamebryo/corelibs/nimain/ninode.h"
+#include "gamebryo/corelibs/nimain/nirtti.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nitexture.h"
 #include "shared/misc/screensplatter.h"
@@ -16,6 +18,9 @@ extern SettingT<GameSettingCollection> sBloodSplatterColor01OPTFilename;
 extern SettingT<GameSettingCollection> sBloodSplatterFlare01Filename;
 namespace BSTextureDB { BSResource::ErrorCode Request(const char *apNameText, BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>, BSResource::EntryDBTraits<BSTextureDB::DBTraits, BSResource::EntryDB<BSTextureDB::DBTraits> >::CArgs>, BSResource::EntryDB<BSTextureDB::DBTraits> > &aResult, bool abAllowSearch, bool abIsCubeMap, unsigned int auiLoadLevel, unsigned int auiPriority, bool abReplicateCubeMap, bool abIsSRGB, bool aAllowDegrade); }
 
+const NiRTTI BSSplatterExtraData::ms_RTTI("BSSplatterExtraData", &NiExtraData::ms_RTTI);
+BSFixedString BSSplatterExtraData::sTag;
+NiPointer<NiTexture> ScreenSplatter::spTextures[3];
 SettingT<INISettingCollection> bBloodSplatterEnabled("bBloodSplatterEnabled:ScreenSplatter", true);
 
 void BSSplatterExtraData::InitSDM() {

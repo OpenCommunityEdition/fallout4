@@ -1,9 +1,0 @@
-{
-"3": {
-"?DAT_143872240@f4m_1422e7200@@3EA": "?bScaleformLargeCacheModeAllowed@@3V?$SettingT@VINISettingCollection@@@@A+0x8",
-"?DAT_1458d0898@f4m_1422e7200@@3PEAXEA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VUI@@U?$BSTSingletonSDMOpStaticBuffer@VUI@@@@@@@@CAAEAPEAVUI@@XZ@4PEAV3@EA",
-"?RBGenericImpl_RenderBufferManager_EndFrame@f4m_1422e7200@@YAXPEAUSFRenderBufferManager@1@@Z": "?EndFrame@RenderBufferManager@RBGenericImpl@Render@Scaleform@@UEAAXXZ",
-"?SFRenderBufferManager_EndFrame@f4m_1422e7200@@YAXPEAUSFRenderBufferManager@1@@Z": "?EndFrame@SFRenderBufferManager@@EEAAXXZ",
-"?UI_QUseLargeCacheRenderMode@f4m_1422e7200@@YA_NPEBI@Z": "?QUseLargeCacheRenderMode@UI@@QEBA_NXZ"
-}
-}

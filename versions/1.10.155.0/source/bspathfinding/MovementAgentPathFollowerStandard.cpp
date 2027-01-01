@@ -34,10 +34,14 @@
 #include "bssystem/bstsmartpointer.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #ifdef BETAVERSION
+#include "bscore/bsautolock.h"
+#include "bscore/bsreadwritelock.h"
 #include "bspathfinding/imovementdebugrenderinginterface.h"
 #endif
 
 extern SettingT<INISettingCollection> fRotateTowardsPathThreshold;
+extern const float DEG_30;
+extern const float DEG_120;
 
 SettingT<INISettingCollection> fShortPathRadiusMult("fShortPathRadiusMult:Pathfinding", 2.0f);
 SettingT<INISettingCollection> fRotateTowardsPathThreshold("fRotateTowardsPathThreshold:Pathfinding", 5.0f);
@@ -51,6 +55,8 @@ SettingT<INISettingCollection> fAvoidanceDistanceRadiusMultS("fAvoidanceDistance
 SettingT<INISettingCollection> fPathEndIdlePickLocationDistanceMultS("fPathEndIdlePickLocationDistanceMult:Pathfinding", 2.0f);
 SettingT<INISettingCollection> bShouldTurnBackToPathDuringFollowS("bShouldTurnBackToPathDuringFollow:Pathfinding", true);
 SettingT<INISettingCollection> bShouldTryPathEndIdlesS("bShouldTryPathEndIdles:Pathfinding", true);
+const float MaxAllowableStrafingAngleErrorSC = DEG_30;
+const float MaxAngleToConsiderFacingPathWhileMovingSC = DEG_120;
 
 }  // namespace
 
@@ -134,6 +140,9 @@ IMovementQueryPathFollowing::PATH_FOLLOWER_TURN_IN_PLACE_RESULT IMovementQueryPa
 IMovementQueryPathFollowing::INodeVisitor::~INodeVisitor() {}
 
 IMovementSelectIdle::~IMovementSelectIdle() {}
+
+const BSFixedString IMovementSetPathFollowing::TypeString("IMovementSetPathFollowing");
+const BSFixedString IMovementQueryPathFollowing::TypeString("IMovementQueryPathFollowing");
 
 IPathFollowerAction::~IPathFollowerAction() {}
 
@@ -267,6 +276,16 @@ void MovementAgentPathFollowerStandard::Update(const MovementHandlerOutputDataSm
 float MovementAgentPathFollowerStandard::QCurrentPathParameter() const {
     return fLastParameter;
 }
+
+#ifdef BETAVERSION
+void MovementAgentPathFollowerStandard::EnableDebugRendering() {
+    BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> autoLock(Lock);
+    if (spPath && spRequest) {
+        ClearPathDebugGeometry();
+        CreatePathDebugGeometry();
+    }
+}
+#endif
 
 float MovementAgentPathFollowerStandard::ComputePointOnGoalRadiusParameter() const {
     float fpointOnRadiusParameter = 0.0f;

@@ -100,38 +100,6 @@ void hkbCharacter_rebuildLuaScripts(Task_14198cba0* task)
 }
 }   // namespace f4m_14198cba0
 
-// @f4 0x14198cc90
-// hkbCharacter::connectLuaDebugger   hkbcharacterinternal.cpp:160
-namespace f4m_14198cca0 {
-struct Inner_14198cca0
-{
-    uint8_t unk00[0x11c];
-    uint32_t value;
-};
-
-struct Outer_14198cca0
-{
-    uint8_t unk00[0xa0];
-    Inner_14198cca0* inner;
-    uint8_t unkA8[0x18];
-    void* target;
-};
-
-bool hkbLuaBase_initDebugger(void* target, uint32_t value);
-
-bool hkbCharacter_connectLuaDebugger(Outer_14198cca0* obj)
-{
-    void* target = obj->target;
-    if (target)
-    {
-        Inner_14198cca0* inner = obj->inner;
-        uint32_t value = inner ? inner->value : 0xffffffff;
-        return hkbLuaBase_initDebugger(target, value);
-    }
-    return false;
-}
-}   // namespace f4m_14198cca0
-
 // @f4 0x14198cd10
 // hkbCharacter::getFilenameFromFunction   hkbcharacterinternal.cpp:291
 namespace f4m_14198cd20 {

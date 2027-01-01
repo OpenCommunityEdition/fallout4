@@ -8,88 +8,6 @@
 #include <float.h>
 #include "BSTArray.h"
 
-// @f4 0x14282cdc0
-// BSShaderAccumulator::~BSShaderAccumulator   bsshaderaccumulator.cpp:164
-namespace f4m_14282cdd0 {
-extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
-extern char BSGraphics_gRenderer[];                         // BSGraphics::Renderer instance
-
-struct ScopedMemoryContext_14282cdd0
-{
-    explicit ScopedMemoryContext_14282cdd0(uint32_t context) throw() : saved(etMemContextS) { etMemContextS = context; }
-    ~ScopedMemoryContext_14282cdd0() throw() { etMemContextS = saved; }
-
-    uint32_t saved;
-};
-
-inline long AtomicDecrement(volatile long* v) { long count = _InterlockedDecrement(v); return count; }
-
-void BSGraphics_Renderer_DestroyOcclusionQuery(void* renderer, void* query) throw();   // BSGraphics::Renderer::DestroyOcclusionQuery
-
-class NiAlphaAccumulator_FUN_141bcfa00
-{
-public:
-    virtual ~NiAlphaAccumulator_FUN_141bcfa00() throw();
-    char pad08[0x58 - 0x8];
-};
-
-class BSBatchRenderer_FUN_14287e860
-{
-public:
-    virtual ~BSBatchRenderer_FUN_14287e860() throw();
-    char pad08[0x480 - 0x8];
-};
-
-class BSLight
-{
-public:
-    virtual ~BSLight();
-    virtual void DeleteThis() throw();
-    volatile long refCount;           // 0x08
-};
-
-struct SunOcclusionTest
-{
-    void* query;                       // 0x00
-    char pad08[0x18 - 0x8];
-};
-
-struct NiPointer_BSLight
-{
-    BSLight* ptr;
-    NiPointer_BSLight& operator=(int) { BSLight* old = ptr; if (old) { ptr = 0; if (AtomicDecrement(&old->refCount) == 0) old->DeleteThis(); } return *this; }
-    ~NiPointer_BSLight() { BSLight* p = ptr; if (p && AtomicDecrement(&p->refCount) == 0) p->DeleteThis(); }
-};
-
-class BSShaderAccumulator : public NiAlphaAccumulator_FUN_141bcfa00
-{
-public:
-    virtual ~BSShaderAccumulator() throw();
-
-    char pad58[0x68 - 0x58];
-    SunOcclusionTest pSunTests[3];                 // 0x68
-    char padB0[0xc8 - 0xb0];
-    BSBatchRenderer_FUN_14287e860 BatchRenderer;   // 0xc8
-    char pad548[0x568 - 0x548];
-    NiPointer_BSLight spShadowLight;               // 0x568
-};
-
-// src: PC_PDB_2019 0x14282cdd0
-BSShaderAccumulator::~BSShaderAccumulator() throw()
-{
-    ScopedMemoryContext_14282cdd0 context(0x1e);
-    for (int i = 0; i < 3; ++i)
-    {
-        if (pSunTests[i].query)
-        {
-            BSGraphics_Renderer_DestroyOcclusionQuery(BSGraphics_gRenderer, pSunTests[i].query);
-            pSunTests[i].query = 0;
-        }
-    }
-    spShadowLight = 0;
-}
-}   // namespace f4m_14282cdd0
-
 // @f4 0x14282cec0
 // BSShaderAccumulator::RegisterObject   bsshaderaccumulator.cpp:225
 namespace f4m_14282ced0 {
@@ -688,32 +606,6 @@ uint8_t BSShaderAccumulator_RegisterObject_Interface(uint64_t arg1, uint64_t arg
     return 1;
 }
 }   // namespace f4m_14282d670
-
-// @f4 0x14282d6e0
-// BSShaderAccumulator::RegisterObject_ScreenSplatter   bsshaderaccumulator.cpp:358
-namespace f4m_14282d6f0 {
-extern uint32_t DAT_146721bb0;
-void BSBatchRenderer_RegisterPassGeometryGroup(uint64_t, uint64_t, uint32_t, uint64_t);
-
-bool BSShaderAccumulator_RegisterObject_ScreenSplatter(int64_t arg1,uint64_t arg2,int64_t *arg3)
-{
-  int64_t value1;
-  int64_t *value2;
-  
-  value2 = (int64_t *)
-           (*(uint64_t (**)(uint64_t,uint64_t,uint64_t,uint64_t))(*arg3 + 0x158))((uint64_t)(arg3), (uint64_t)(arg2), (uint64_t)(*(uint32_t *)(arg1 + 0x560)), (uint64_t)(arg1))
-  ;
-  if ((value2 != (int64_t *)0x0) && (*value2 != 0)) {
-    *(uint32_t *)(arg3 + 0xc) = DAT_146721bb0;
-    for (value1 = *value2; value1 != 0; value1 = *(int64_t *)(value1 + 0x38)) {
-      if (*(int *)(value1 + 0x48) != -1) {
-        BSBatchRenderer_RegisterPassGeometryGroup((uint64_t)(arg1 + 200), (uint64_t)(value1), (uint32_t)(0xffffffff), (uint64_t)(0));
-      }
-    }
-  }
-  return true;
-}
-}   // namespace f4m_14282d6f0
 
 // @f4 0x14282d760
 // BSShaderAccumulator::RegisterObject_LocalMap   bsshaderaccumulator.cpp:776
@@ -1886,26 +1778,6 @@ void BSShaderAccumulator_FinishAccumulating_VatsMaskDebug(Manager_14282e5f0* man
 }
 }   // namespace f4m_14282e5f0
 
-// @f4 0x14282e6a0
-// BSShaderAccumulator::FinishAccumulating_VatsQuery   bsshaderaccumulator.cpp:1755
-namespace f4m_14282e6b0 {
-struct Object_14282e6b0 {
-    char pad00[0x4a0];
-    void* child;  // 4A0
-};
-void BSShaderAccumulator_RenderGeometryGroup(Object_14282e6b0* object, uint32_t a, uint32_t b);
-void BSBatchRenderer_GeometryGroup_ClearAndFreePasses(void* child, uint32_t code);
-
-// Runs BSShaderAccumulator_RenderGeometryGroup(16, 0), then BSBatchRenderer_GeometryGroup_ClearAndFreePasses(13) on the child at +0x4a0.
-void BSShaderAccumulator_FinishAccumulating_VatsQuery(Object_14282e6b0* object)
-{
-    BSShaderAccumulator_RenderGeometryGroup(object, 0x10, 0);
-    if (object->child) {
-        BSBatchRenderer_GeometryGroup_ClearAndFreePasses(object->child, 0xD);
-    }
-}
-}   // namespace f4m_14282e6b0
-
 // @f4 0x14282e6e0
 // BSShaderAccumulator::FinishAccumulating_OcclusionMap   bsshaderaccumulator.cpp:1672
 namespace f4m_14282e6f0 {
@@ -1983,25 +1855,6 @@ void BSShaderAccumulator_ClearRenderPasses(Owner_14282e7a0* owner)
     owner->unk20 = 0;
 }
 }   // namespace f4m_14282e7a0
-
-// @f4 0x14282e7f0
-// BSShaderAccumulator::GetRefractivePassCount   bsshaderaccumulator.cpp:2374
-namespace f4m_14282e800 {
-struct Inner_14282e800 {
-    char pad00[0x1c];
-    uint32_t value;  // 1C
-};
-struct Object_14282e800 {
-    char pad00[0x448];
-    Inner_14282e800* inner;  // 448
-};
-
-// Returns the value at +0x1c of the object at +0x448.
-uint32_t BSShaderAccumulator_GetRefractivePassCount(Object_14282e800* object)
-{
-    return object->inner->value;
-}
-}   // namespace f4m_14282e800
 
 // @f4 0x14282e810
 // BSShaderAccumulator::RenderNormals   bsshaderaccumulator.cpp:1877
@@ -2147,30 +2000,6 @@ bool BSShaderAccumulator::RenderNormals(NiCamera* ap1stPersonCamera, float af1st
 }
 }   // namespace f4m_14282e820
 
-// @f4 0x14282eac0
-// BSShaderAccumulator::ClearGroupPasses   bsshaderaccumulator.cpp:2382
-namespace f4m_14282ead0 {
-struct Object14282ead0 {
-    char pad000[0x420];
-    void* slots[1];    // 420
-    void BSShaderAccumulator_ClearGroupPasses(int32_t index, bool on);
-};
-
-void BSBatchRenderer_GeometryGroup_ClearAndFreePasses(void* slot, uint32_t id);
-void BSBatchRenderer_GeometryGroup_ClearPasses(void* slot, uint32_t id);
-
-void Object14282ead0::BSShaderAccumulator_ClearGroupPasses(int32_t index, bool on)
-{
-    void* s = slots[index];
-    if (s) {
-        if (on)
-            BSBatchRenderer_GeometryGroup_ClearAndFreePasses(s, 0xd);
-        else
-            BSBatchRenderer_GeometryGroup_ClearPasses(s, 0xd);
-    }
-}
-}   // namespace f4m_14282ead0
-
 // @f4 0x14282eb40
 // BSShaderAccumulator::IsGroupingAlphas   bsshaderaccumulator.cpp:2036
 namespace f4m_14282eb50 {
@@ -2193,71 +2022,6 @@ bool BSShaderAccumulator_IsAlphaGroupZPrePass()
     return BSBatchRenderer_bAlphaGroupZPrePass;
 }
 }   // namespace f4m_14282eb80
-
-// @f4 0x14282ed40
-// BSShaderAccumulator::ResetSunOcclusion   bsshaderaccumulator.cpp:2091
-namespace f4m_14282ed50 {
-// One tracked metric source.  src: reasoned from the field layout and the writer at 0x14282f240.
-struct MetricSlot {
-    void* source;     // +0x00: object the value is sampled from
-    float value;      // +0x08: last sampled value
-    uint32_t count;   // +0x0c: sample count
-    uint32_t retries; // +0x10: number of failed refreshes
-    uint8_t pending;  // +0x14: needs a refresh
-};
-
-// Aggregates the per-source metrics into the object's summary fields.
-struct MetricTracker {
-    uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38, unk40, unk48, unk50;
-    uint32_t minCount;    // +0x58
-    uint8_t dirty;        // +0x5c
-    float maxValue;       // +0x60
-    MetricSlot slots[3];  // +0x68
-};
-
-void BSShaderAccumulator_EvaluateSunOcclusionResults(MetricTracker* self, uint32_t index);
-
-void BSShaderAccumulator_ResetSunOcclusion(MetricTracker* self)
-{
-    uint32_t minCount = 0x7fffffff;
-    float maxValue = 0.0f;
-    bool allClear = true;
-
-    for (int i = 0; i < 3; ++i) {
-        MetricSlot& slot = self->slots[i];
-        if (slot.pending) {
-            BSShaderAccumulator_EvaluateSunOcclusionResults(self, i);
-            if (slot.pending) {
-                ++slot.retries;
-                self->dirty = 1;
-                allClear = false;
-            }
-        }
-        float value = slot.value;
-        if (value > 0.0f || slot.count > 0u) {
-            if (slot.count < minCount) {
-                minCount = slot.count;
-            }
-            if (value > maxValue) {
-                maxValue = value;
-            }
-        }
-    }
-
-    if (allClear) {
-        self->maxValue = maxValue;
-        self->dirty = 0;
-        if (minCount < 10u) {
-            self->maxValue = 1.0f;
-        }
-        self->minCount = minCount;
-        for (int i = 0; i < 3; ++i) {
-            self->slots[i].value = 0.0f;
-            self->slots[i].count = 0;
-        }
-    }
-}
-}   // namespace f4m_14282ed50
 
 // @f4 0x14282eee0
 // BSShaderAccumulator::RenderAllBatches   bsshaderaccumulator.cpp:2194
@@ -2310,58 +2074,6 @@ void BSShaderAccumulator::RenderAllBatches()
     }
 }
 }   // namespace f4m_14282eef0
-
-// @f4 0x14282ef60
-// BSShaderAccumulator::RenderBatches   bsshaderaccumulator.cpp:2202
-namespace f4m_14282ef70 {
-struct PassSlot {
-    uint32_t id;
-    uint32_t unk04;
-};
-
-struct PassData {
-    uint8_t unk00[0x2e0];
-    PassSlot slots[0xe];
-    bool active;
-};
-
-struct PassHolder {
-    PassData* data;
-};
-
-struct Renderer;
-void BSShaderManager_SetCurrentAccumulator(Renderer* renderer);
-void BSBatchRenderer_RenderBatches(PassData* data, uint32_t index, bool flag, int32_t slot);
-void BSBatchRenderer_GeometryGroup_ClearPasses(PassHolder* holder, uint32_t index);
-void BSBatchRenderer_EndPass();
-
-struct Renderer {
-    void BSShaderAccumulator_RenderBatches(uint32_t index, bool flag, int32_t slot);
-
-    uint8_t unk00[0xc8];
-    PassData defaultData;
-    uint8_t unk_pad[0x420 - 0xc8 - sizeof(PassData)];
-    PassHolder* holders[8];
-};
-
-// Runs a render pass on the default or slot data, then flushes.
-void Renderer::BSShaderAccumulator_RenderBatches(uint32_t index, bool flag, int32_t slot) {
-    BSShaderManager_SetCurrentAccumulator(this);
-    PassHolder* holder = 0;
-    PassData* data = &defaultData;
-    if (slot > -1) {
-        holder = holders[slot];
-        data = holder->data;
-    }
-    if (data && data->slots[index].id != 0xffff) {
-        BSBatchRenderer_RenderBatches(data, index, flag, slot);
-    }
-    if (holder && data && data->active) {
-        BSBatchRenderer_GeometryGroup_ClearPasses(holder, index);
-    }
-    BSBatchRenderer_EndPass();
-}
-}   // namespace f4m_14282ef70
 
 // @f4 0x14282f010
 // BSShaderAccumulator::RenderBatchesInOrder   bsshaderaccumulator.cpp:2229
@@ -2417,49 +2129,6 @@ void BSShaderAccumulator::RenderBatchesInOrder(int aiShader, bool abAlphaPass)
 }
 }   // namespace f4m_14282f020
 
-// @f4 0x14282f070
-// BSShaderAccumulator::ClearActivePasses   bsshaderaccumulator.cpp:2003
-namespace f4m_14282f080 {
-struct SlotRange {
-    uint32_t first;
-    uint32_t last;
-};
-
-struct Cache;
-void BSBatchRenderer_ClearPassGroups(Cache* cache);
-
-struct Channel;
-void BSBatchRenderer_GeometryGroup_ClearPasses(Channel* channel, uint32_t flags);
-
-struct ChannelSet {
-    void BSShaderAccumulator_ClearActivePasses(bool force);
-
-    uint8_t unk000[0xc8];
-    uint8_t cache[0x2e0];
-    SlotRange ranges[13];
-    uint64_t unk410;
-    bool dirty;
-    uint8_t unk419[7];
-    Channel* channels[23];
-};
-
-// Resets the slot ranges (when dirty or forced), clears the cache and flushes every channel.
-void ChannelSet::BSShaderAccumulator_ClearActivePasses(bool force) {
-    if (force || dirty) {
-        for (int i = 0; i < 13; ++i) {
-            ranges[i].last = 0xffff;
-            ranges[i].first = 0xffff;
-        }
-    }
-    BSBatchRenderer_ClearPassGroups(reinterpret_cast<Cache*>(cache));
-    for (int i = 0; i < 23; ++i) {
-        if (channels[i]) {
-            BSBatchRenderer_GeometryGroup_ClearPasses(channels[i], 0xd);
-        }
-    }
-}
-}   // namespace f4m_14282f080
-
 // @f4 0x14282f100
 // BSShaderAccumulator::RenderGeometryGroup   bsshaderaccumulator.cpp:2337
 namespace f4m_14282f110 {
@@ -2502,25 +2171,6 @@ void BSShaderAccumulator_RenderGeometryGroup(BSShaderAccumulator* object, unsign
     }
 }
 }   // namespace f4m_14282f110
-
-// @f4 0x14282f1d0
-// BSShaderAccumulator::GetPassesInGroup   bsshaderaccumulator.cpp:2367
-namespace f4m_14282f1e0 {
-struct Entry_14282f1e0 {
-    char pad00[0x1c];
-    int32_t count;  // 1C
-};
-struct Object_14282f1e0 {
-    char pad00[0x420];
-    Entry_14282f1e0* entries[1];  // 420
-};
-
-// True when entry index (+0x420) has a positive count.
-bool BSShaderAccumulator_GetPassesInGroup(Object_14282f1e0* object, int32_t index)
-{
-    return object->entries[index]->count > 0;
-}
-}   // namespace f4m_14282f1e0
 
 // @f4 0x14282f2d0
 // BSShaderAccumulator::RenderAlphaGeometry   bsshaderaccumulator.cpp:1822
@@ -2634,80 +2284,6 @@ void BSShaderAccumulator::RenderAlphaGeometry()
     BSBatchRenderer::EndPass();
 }
 }   // namespace f4m_14282f2e0
-
-// @f4 0x14282f540
-// `anonymous namespace'::GetGeometryHasSegmentData   bsshaderaccumulator.cpp:1017
-namespace f4m_14282f550 {
-class Obj_14282f550
-{
-public:
-    virtual void* v0();
-    virtual void* v1();
-    virtual void* v2();
-    virtual void* v3();
-    virtual void* v4();
-    virtual void* v5();
-    virtual void* v6();
-    virtual void* v7();
-    virtual void* v8();
-    virtual void* v9();
-    virtual void* v10();
-    virtual void* v11();
-    virtual void* v12();
-    virtual void* v13();
-    virtual void* v14();
-    virtual void* v15();
-    virtual void* v16();
-    virtual void* v17();
-    virtual void* v18();
-    virtual void* v19();
-    virtual void* v20();
-    virtual void* v21();
-    virtual void* v22();
-    virtual void* v23();
-    virtual void* v24();
-    virtual void* v25();
-    virtual void* v26();
-    virtual void* v27();
-    virtual void* v28();
-    virtual void* v29();
-    virtual void* v30();
-    virtual void* v31();
-    virtual void* v32();
-    virtual void* v33();
-    virtual void* v34();
-    virtual void* v35();
-    virtual void* v36();
-    virtual void* v37();
-    virtual void* v38();
-    virtual void* v39();
-    virtual void* v40();
-    virtual void* v41();
-    virtual void* v42();
-    virtual void* v43();
-    virtual void* v44();
-    virtual void* v45();
-    virtual void* v46();
-    virtual void* v47();
-    virtual void* v48();
-    virtual void* v49();
-    virtual void* v50();
-    virtual void* v51();
-    virtual void* v52();
-    virtual void* v53();
-    virtual void* v54();
-    virtual void* v55();
-    virtual void* v56();
-    virtual void* v57();
-    virtual void* v58();
-    virtual void* V59();
-};
-
-bool GetGeometryHasSegmentData_f(Obj_14282f550* p)
-{
-    return p ? p->V59() != 0 : false;
-}
-}   // namespace f4m_14282f550
 
 // @f4 0x14282f570
 // RenderDebugGeo_Recursive   bsshaderaccumulator.cpp:1361
@@ -2909,30 +2485,6 @@ void RenderDebugGeo_Recursive(Target_14282f580* object, Accumulator_14282f580* a
     }
 }
 }   // namespace f4m_14282f580
-
-// @f4 0x14282f890
-// BSShaderAccumulator::`scalar deleting destructor'
-namespace f4m_14282f8a0 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void BSShaderAccumulator_dtor(void*, int);
-
-void* BSShaderAccumulator_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    BSShaderAccumulator_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_14282f8a0
 
 // @f4 0x14282f910
 // BSBatchRenderer::ClearAlphaLists   bsbatchrenderer.h:469

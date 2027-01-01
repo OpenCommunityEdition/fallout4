@@ -384,6 +384,10 @@ template void BSTOptional<BSTValueEventSink<PlayerCrosshairModeEvent>::BSTEventV
 template void BSTOptional<BSTValueEventSink<PlayerSetWeaponStateEvent>::BSTEventValueData>::ClearValue();
 template void BSTOptional<CrosshairMode>::ClearValue();
 template void BSTOptional<WEAPON_STATE>::ClearValue();
+template BSTValueEventSink<PlayerAmmoCountEvent>::BSTEventValueData BSTValueEventSink<PlayerAmmoCountEvent>::CopyEventData(CopyEventDataAction);
+template BSTValueEventSink<PlayerCrosshairModeEvent>::BSTEventValueData BSTValueEventSink<PlayerCrosshairModeEvent>::CopyEventData(CopyEventDataAction);
+template BSTValueEventSink<PlayerSetWeaponStateEvent>::BSTEventValueData BSTValueEventSink<PlayerSetWeaponStateEvent>::CopyEventData(CopyEventDataAction);
+template BSTValueEventSink<PlayerWeaponReloadEvent>::BSTEventValueData BSTValueEventSink<PlayerWeaponReloadEvent>::CopyEventData(CopyEventDataAction);
 template void BSStringT<char, 64, ::FixedLengthMemoryManagementPol>::CopyFrom(unsigned __int64, char const *, unsigned __int64);
 template void BSTOptional<unsigned int>::Create(unsigned int &&);
 template void BSTOptional<unsigned int>::Create(unsigned int const &);
@@ -621,6 +625,9 @@ template BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<PlayerWeaponReloadEv
 #ifdef BETAVERSION
 template nsUIDebug::DebugStringMaker<unsigned int> nsUIDebug::ConstructDebugStringMaker<unsigned int>(unsigned int const &);
 template nsUIDebug::DebugStringMaker<PlayerAmmoCounts> nsUIDebug::ConstructDebugStringMaker<PlayerAmmoCounts>(PlayerAmmoCounts const &);
+template nsUIDebug::DebugStringMaker<BSTValueEventSink<PlayerAmmoCountEvent>::BSTEventValueData> nsUIDebug::ConstructDebugStringMaker<BSTValueEventSink<PlayerAmmoCountEvent>::BSTEventValueData>(BSTValueEventSink<PlayerAmmoCountEvent>::BSTEventValueData const &);
+template nsUIDebug::DebugStringMaker<BSTValueEventSink<PlayerCrosshairModeEvent>::BSTEventValueData> nsUIDebug::ConstructDebugStringMaker<BSTValueEventSink<PlayerCrosshairModeEvent>::BSTEventValueData>(BSTValueEventSink<PlayerCrosshairModeEvent>::BSTEventValueData const &);
+template nsUIDebug::DebugStringMaker<BSTValueEventSink<PlayerSetWeaponStateEvent>::BSTEventValueData> nsUIDebug::ConstructDebugStringMaker<BSTValueEventSink<PlayerSetWeaponStateEvent>::BSTEventValueData>(BSTValueEventSink<PlayerSetWeaponStateEvent>::BSTEventValueData const &);
 template nsUIDebug::DebugStringMaker<CrosshairMode> nsUIDebug::ConstructDebugStringMaker<CrosshairMode>(CrosshairMode const &);
 template nsUIDebug::DebugStringMaker<WEAPON_STATE> nsUIDebug::ConstructDebugStringMaker<WEAPON_STATE>(WEAPON_STATE const &);
 #ifndef BETAVERSION
@@ -634,6 +641,9 @@ template BSTArrayIterator<BSTEventSink<nsUIDebug::OverlayEventT<HUDAmmoCountOver
 #endif
 template nsUIDebug::DebugStringMaker<unsigned int>::DebugStringMaker(unsigned int const &);
 template nsUIDebug::DebugStringMaker<PlayerAmmoCounts>::DebugStringMaker(PlayerAmmoCounts const &);
+template nsUIDebug::DebugStringMaker<BSTValueEventSink<PlayerAmmoCountEvent>::BSTEventValueData>::DebugStringMaker(BSTValueEventSink<PlayerAmmoCountEvent>::BSTEventValueData const &);
+template nsUIDebug::DebugStringMaker<BSTValueEventSink<PlayerCrosshairModeEvent>::BSTEventValueData>::DebugStringMaker(BSTValueEventSink<PlayerCrosshairModeEvent>::BSTEventValueData const &);
+template nsUIDebug::DebugStringMaker<BSTValueEventSink<PlayerSetWeaponStateEvent>::BSTEventValueData>::DebugStringMaker(BSTValueEventSink<PlayerSetWeaponStateEvent>::BSTEventValueData const &);
 template nsUIDebug::DebugStringMaker<CrosshairMode>::DebugStringMaker(CrosshairMode const &);
 template nsUIDebug::DebugStringMaker<WEAPON_STATE>::DebugStringMaker(WEAPON_STATE const &);
 #ifndef BETAVERSION
@@ -676,6 +686,9 @@ template void BSTEventSource<nsUIDebug::OverlayEventT<HUDAmmoCountOverlay>>::Not
 #ifndef BETAVERSION
 template void nsUIDebug::UIDebugLoggerT<nsUIDebug::OverlayEventT<HUDAmmoCountOverlay>>::SendDebugLogEvent();
 #endif
+template void nsUIDebug::DebugStringMaker<BSTValueEventSink<PlayerAmmoCountEvent>::BSTEventValueData>::ValueToString(BSTValueEventSink<PlayerAmmoCountEvent>::BSTEventValueData const &);
+template void nsUIDebug::DebugStringMaker<BSTValueEventSink<PlayerCrosshairModeEvent>::BSTEventValueData>::ValueToString(BSTValueEventSink<PlayerCrosshairModeEvent>::BSTEventValueData const &);
+template void nsUIDebug::DebugStringMaker<BSTValueEventSink<PlayerSetWeaponStateEvent>::BSTEventValueData>::ValueToString(BSTValueEventSink<PlayerSetWeaponStateEvent>::BSTEventValueData const &);
 #ifndef BETAVERSION
 template BSTArrayIterator<BSTEventSink<nsUIDebug::OverlayEventT<HUDAmmoCountOverlay>> *> BSTArray<BSTEventSink<nsUIDebug::OverlayEventT<HUDAmmoCountOverlay>> *, BSTArrayHeapAllocator>::begin();
 #endif

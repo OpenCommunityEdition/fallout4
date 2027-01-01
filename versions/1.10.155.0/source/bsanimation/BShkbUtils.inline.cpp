@@ -31,6 +31,7 @@ class __declspec(dllexport) hkbStringEventPayload;
 class __declspec(dllexport) hkbCharacterSetup;
 class __declspec(dllexport) hkbRagdollInterface;
 class __declspec(dllexport) BSFlattenedBoneRef;
+namespace BShkbHkxDB { class __declspec(dllexport) hkxDBData; }
 #endif
 
 #include "bsanimation/bsanimationdbdata.h"
@@ -456,7 +457,6 @@ template int hkArrayBase<hkaAnnotationTrack>::getSize() const;
 template int hkArrayBase<hkbClipTrigger>::getSize() const;
 template struct Emit<hkbStateMachine::TransitionInfo & (hkbStateMachine::StateInfo::*)(int) const, &hkbStateMachine::StateInfo::getTransitionInfo>;
 template struct Emit<hkbStateMachine::TransitionInfoArray * (hkbStateMachine::StateInfo::*)() const, &hkbStateMachine::StateInfo::getTransitions>;
-template struct Emit<hkArray<hkbStateMachine::TransitionInfo, hkContainerHeapAllocator> * (hkbStateMachine::*)() const, &hkbStateMachine::getTransitionsFromAnyState>;
 template hkbStateMachine * hkPointerMap<unsigned short, hkbStateMachine *, hkContainerHeapAllocator>::getWithDefault(unsigned short, hkbStateMachine *) const;
 template short hkPointerMap<int, short, hkContainerHeapAllocator>::getWithDefault(int, short) const;
 template hkBool hkArrayBase<hkbAssetBundleStringData>::isEmpty() const;

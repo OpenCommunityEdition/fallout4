@@ -1,6 +1,8 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hknpConstraintAtomSolver.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 struct __declspec(dllexport) hknpAtomSolverForceClippedCommand;
+class __declspec(dllexport) hknpInternalCommand;
+class __declspec(dllexport) hkpSolverResults;
 class __declspec(dllexport) hkMatrix3f;
 class __declspec(dllexport) hknpConstraintManager;
 namespace hkBlockStreamBase { class __declspec(dllexport) Modifier; }
@@ -15,6 +17,7 @@ class __declspec(dllexport) hkpStableAngularSchema3d;
 class __declspec(dllexport) hknpSolverVelocity;
 class __declspec(dllexport) hkpJacobianShiftSolverResultsPointerSchema;
 class __declspec(dllexport) hkp1Lin2AngJacobian;
+class __declspec(dllexport) hkpJacobianSchema;
 class __declspec(dllexport) hkMatrix4f;
 class __declspec(dllexport) hkQTransformf;
 class __declspec(dllexport) hkSimdFloat32;
@@ -35,6 +38,7 @@ class __declspec(dllexport) hkSimdFloat32;
 #include "havok/common/base/math/vector/hkvector4f.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/base/types/hkhandle.h"
+#include "havok/physics/constraint/export/hkpsolverexport.inl"
 #include "havok/physics/constraintsolver/jacobian/hkpjacobianelement.h"
 #include "havok/physics/constraintsolver/jacobian/hkpjacobianschema.h"
 #include "havok/physics/constraintsolver/jacobian/hkpjacobianshiftsolverresultspointerschema.h"
@@ -115,6 +119,9 @@ template void hkSymmetricMatrix3Impl<float>::addDiag(hkSimdFloat32 const &);
 template void hkSymmetricMatrix3Impl<float>::addDiag(hkVector4f const &);
 template unsigned char hkFlags<hknpConstraint::FlagsEnum, unsigned char>::get() const;
 template struct Emit<hkHandle<unsigned int, 2147483647, hknpConstraintIdDiscriminant> (hknpConstraintManager::*)() const, &hknpConstraintManager::getPeakConstraintId>;
+template struct Emit<void (*)(const hkSimdFloat32 &, const hkSimdFloat32 &, hkpSolverResults *, hkSpuDmaSparseWriter *), &hkSolverExportWriteOneResult>;
+template struct Emit<void (*)(const hkVector4f &, hkpSolverResults *, hkSpuDmaSparseWriter *), &hkSolverExportWriteOneResult>;
+template struct Emit<void (*)(const hkVector4f &, hkpSolverResults *, hkSpuDmaSparseWriter *), &hkSolverExportWriteTwoResults>;
 template void hkSymmetricMatrix3Impl<float>::setAdd(hkSymmetricMatrix3Impl<float> const &, hkSymmetricMatrix3Impl<float> const &);
 template hknpSolverVelocity * hkPadSpu<hknpSolverVelocity *>::val() const;
 template hknpSolverSumVelocity const * hkPadSpu<hknpSolverSumVelocity const *>::val() const;

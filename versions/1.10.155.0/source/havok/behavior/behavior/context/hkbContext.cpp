@@ -7,6 +7,15 @@
 #include "havok/source/behavior/behavior/project/hkbprojectdata.h"
 #include "havok/source/behavior/behavior/world/hkbworld.h"
 #include "havok/source/behavior/utilities/physics/interface/hkbphysicsinterface.h"
+#include "havok/source/common/base/types/hkrefptr.h"
+
+hkbContext::hkbContext(hkbCharacter *character, hkbPhysicsInterface *physicsInterface,
+    hkbAttachmentManager *attachmentManager) : m_character(character), m_rootBehavior(0), m_behavior(0), m_nodeToIndexMap(0),
+    m_eventQueue(0), m_sharedEventQueue(0), m_generatorOutputListener(0), m_syncVariableSetup(0), m_eventTriggeredTransition(false),
+    m_nodeIdToInternalState(0), m_physicsInterface(physicsInterface), m_attachmentManager(attachmentManager) {
+    if (m_attachmentManager)
+        m_attachmentManager->setPhysicsInterface(m_physicsInterface.val());
+}
 
 hkbContext::~hkbContext() {}
 

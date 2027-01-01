@@ -8,7 +8,17 @@
 #include "gamebryo/corelibs/nimain/nistream.h"
 #include "gamebryo/corelibs/nisystem/nibinarystream.h"
 
+#undef BS_FILE
+#define BS_FILE "NiFloatExtraData.cpp"
 extern __declspec(thread) MEM_CONTEXT etMemContextS;
+
+NiObject *NiFloatExtraData::CreateClone(NiCloningProcess &kCloning) {
+    AutoMemContext tempMemContext(MC_GB_EXTRADATA, true, BS_FILE, 25);
+    NiFloatExtraData *pkObject = new NiFloatExtraData;
+    NiExtraData::CopyMembers(pkObject, kCloning);
+    pkObject->m_fValue = m_fValue;
+    return pkObject;
+}
 
 void NiFloatExtraData::CopyMembers(NiFloatExtraData *pDest, NiCloningProcess &kCloning) {
     NiExtraData::CopyMembers(pDest, kCloning);

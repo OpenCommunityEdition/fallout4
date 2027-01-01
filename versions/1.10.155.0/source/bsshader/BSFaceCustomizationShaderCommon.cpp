@@ -32,6 +32,23 @@ const char *GetString(unsigned int auiIndex) {
     return "Add-your-constant-to-BSDFLightShaderPixelConstants::GetString()";
 }
 
+unsigned int GetSize(unsigned int auiIndex, unsigned int auiTechnique) {
+    switch (auiIndex) {
+    case 0:
+        return 1;
+    case 1:
+        return 0;
+    case 2:
+        return 0;
+    case 3:
+        return 0;
+    case 4:
+        return 0;
+    default:
+        return 0;
+    }
+}
+
 }  // namespace BSFaceCustomizationShaderPixelConstants
 
 namespace BSFaceCustomizationShaderMacros {

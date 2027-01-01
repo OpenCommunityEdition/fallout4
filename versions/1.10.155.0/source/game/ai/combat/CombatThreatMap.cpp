@@ -52,6 +52,10 @@ bool CombatThreat::Update() {
     return bremove;
 }
 
+bool CombatThreat::CheckVelocityDirection(const NiPoint3 &arLocation) const {
+    return (arLocation - ThreatLocation) * CachedLinearVelocity >= 0.0f;
+}
+
 bool CombatThreat::CheckValid(TESObjectREFR *apThreat) const {
     if (apThreat) {
         TESObjectCELL *inner = apThreat->GetParentCell();

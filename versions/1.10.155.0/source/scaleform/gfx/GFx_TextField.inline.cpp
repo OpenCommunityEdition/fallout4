@@ -1,6 +1,10 @@
 // The inline functions and templates of headers that the original's compiler wrote out for GFx_TextField.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+namespace Scaleform { namespace Render { class __declspec(dllexport) BlurFilter; } }
+namespace Scaleform { namespace Render { class __declspec(dllexport) BlurFilterImpl; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) Filter; } }
+namespace Scaleform { namespace Render { class __declspec(dllexport) GlowFilter; } }
+namespace Scaleform { namespace Render { class __declspec(dllexport) ShadowFilter; } }
 namespace Scaleform { class __declspec(dllexport) RefCountNTSImplCore; }
 namespace Scaleform { namespace Render { struct __declspec(dllexport) BlurFilterParams; } }
 namespace Scaleform { namespace Render { namespace Text { struct __declspec(dllexport) TextFilter; } } }

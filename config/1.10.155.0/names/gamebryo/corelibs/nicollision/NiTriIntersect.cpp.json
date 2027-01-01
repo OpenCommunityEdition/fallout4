@@ -14,11 +14,7 @@
 "?NiTriIntersect_ms_fEpsilon@f4m_141bf9680@@3MA": "?ms_fEpsilon@NiTriIntersect@@1MA",
 "?NiTriIntersect_ms_fEpsilon@f4m_141bf9a20@@3MA": "?ms_fEpsilon@NiTriIntersect@@1MA",
 "?NiTriIntersect_ms_fEpsilon@f4m_141bfa050@@3MA": "?ms_fEpsilon@NiTriIntersect@@1MA",
-"?TestE0xF0@NiTriIntersect@f4m_141bf5010@@IEAA_NXZ": "?TestE0xF0@NiTriIntersect@@IEAA_NXZ",
-"?TestE0xF1@NiTriIntersect@f4m_141bf5190@@IEAA_NXZ": "?TestE0xF1@NiTriIntersect@@IEAA_NXZ",
 "?TestE0xF2@NiTriIntersect@f4m_141bf5310@@IEAA_NXZ": "?TestE0xF2@NiTriIntersect@@IEAA_NXZ",
-"?TestE1xF0@NiTriIntersect@f4m_141bf53d0@@IEAA_NXZ": "?TestE1xF0@NiTriIntersect@@IEAA_NXZ",
-"?TestE2xF2@NiTriIntersect@f4m_141bf58d0@@IEAA_NXZ": "?TestE2xF2@NiTriIntersect@@IEAA_NXZ",
 "?TestMxF2@NiTriIntersect@f4m_141bf5dd0@@IEAA_NXZ": "?TestMxF2@NiTriIntersect@@IEAA_NXZ",
 "NiTriIntersect_TestE1xF2": "?TestE1xF2@NiTriIntersect@@IEAA_NXZ"
 },
@@ -65,9 +61,6 @@
 "?TestThirdEdgeAgainstFirstEdgeContact@f4m_141bf45c0@@YA_NPEAUTriangleSweep@1@@Z": "?FindE2xF0@NiTriIntersect@@IEAA_NXZ",
 "?TestThirdEdgeAgainstSecondEdgeContact@f4m_141bf45c0@@YA_NPEAUTriangleSweep@1@@Z": "?FindE2xF1@NiTriIntersect@@IEAA_NXZ"
 },
-"4": {
-"?NiTriIntersect_TestE1xF1@NiTriIntersect@f4m_141bf5560@@QEAA_NXZ": "?TestE1xF1@NiTriIntersect@@IEAA_NXZ"
-},
 "5": {
 "?NiTriIntersect_ms_fEpsilon@f4m_141bfa690@@3MB": "?ms_fEpsilon@NiTriIntersect@@1MA",
 "?PFaceQFaceIntersect@NiTriIntersect@f4m_141bfa690@@IEAAXXZ": "?PFaceQFaceIntersect@NiTriIntersect@@IEAAXXZ"
@@ -78,7 +71,6 @@
 "?NiTriIntersect_FindIntervals@f4m_141bf4ac0@@YA_NPEAUTracker_141bf4ac0@1@IPEAUVec3_141bf4ac0@1@111M@Z": "?FindIntervals@NiTriIntersect@@IEAA_NIQEAMQEAH01M@Z",
 "?NiTriIntersect_FindMxF1@f4m_141bf86a0@@YA_NPEAUTriangleSweep@1@@Z": "?FindMxF1@NiTriIntersect@@IEAA_NXZ",
 "?NiTriIntersect_FindN@f4m_141bf6410@@YA_NPEAUTriangleSweep@1@@Z": "?FindN@NiTriIntersect@@IEAA_NXZ",
-"?NiTriIntersect_TestE2xF1@SweepTest@f4m_141bf5830@@QEAA_NXZ": "?TestE2xF1@NiTriIntersect@@IEAA_NXZ",
 "?NiTriIntersect_TestM@f4m_141bf4e00@@YA_NPEAUSweptTriangleEdgeQuery@1@@Z": "?TestM@NiTriIntersect@@IEAA_NXZ",
 "?NiTriIntersect_TestMxF0@f4m_141bf5970@@YA_NPEAUSweptTriangleSideQuery@1@@Z": "?TestMxF0@NiTriIntersect@@IEAA_NXZ",
 "?NiTriIntersect_TestMxF1@f4m_141bf5bc0@@YA_NPEAUSweptTriangleFaceQuery@1@@Z": "?TestMxF1@NiTriIntersect@@IEAA_NXZ",
@@ -91,7 +83,6 @@
 "?TestFirstTriangleNormalCrossEdge0@f4m_141bf8c90@@YA_NPEAUTriangleSweep@1@@Z": "?FindNxE0@NiTriIntersect@@IEAA_NXZ",
 "?TestFirstTriangleNormalCrossEdge1@f4m_141bf9050@@YA_NPEAUTriangleSweep@1@@Z": "?FindNxE1@NiTriIntersect@@IEAA_NXZ",
 "?TestFirstTriangleNormalCrossEdge2@f4m_141bf93e0@@YA_NPEAUTriangleSweep@1@@Z": "?FindNxE2@NiTriIntersect@@IEAA_NXZ",
-"?TestNxE2@NiTriIntersect@f4m_141bf6320@@IEAA_NXZ": "?TestNxE2@NiTriIntersect@@IEAA_NXZ",
 "?TestSecondEdgeAgainstFirstEdgeContact@f4m_141bf7330@@YA_NPEAUTriangleSweep@1@@Z": "?FindE1xF0@NiTriIntersect@@IEAA_NXZ",
 "?TestSecondEdgePairContact@f4m_141bf7650@@YA_NPEAUTriangleSweep@1@@Z": "?FindE1xF1@NiTriIntersect@@IEAA_NXZ",
 "?TestSecondTriangleFaceContact@f4m_141bf67a0@@YA_NPEAUTriangleSweep@1@@Z": "?FindM@NiTriIntersect@@IEAA_NXZ",

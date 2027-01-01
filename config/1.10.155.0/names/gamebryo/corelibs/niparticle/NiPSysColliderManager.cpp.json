@@ -1,13 +1,4 @@
 {
-"2": {
-"?init_ISQRT_ADDITIVE_CONSTANT@f4m_142af30f0@@YAXXZ": "`dynamic initializer for 'ISQRT_ADDITIVE_CONSTANT''",
-"?init_ISQRT_FACTOR@f4m_142af3110@@YAXXZ": "`dynamic initializer for 'ISQRT_FACTOR''",
-"DAT_142c5d278": "__real@bf000000",
-"DAT_142d055b0": "__real@3f758559",
-"DAT_142d055b4": "__real@3f800a31",
-"ISQRT_ADDITIVE_CONSTANT_f": "ISQRT_ADDITIVE_CONSTANT",
-"ISQRT_FACTOR_f": "ISQRT_FACTOR"
-},
 "3": {
 "??0NiPSysModifier_FUN_141c65180@f4m_141c6d0d0@@QEAA@XZ": "??0NiPSysModifier@@IEAA@XZ",
 "??1NiPSysModifier_FUN_141c65180@f4m_141c6d0d0@@UEAA@XZ": "??0NiPSysModifier@@IEAA@XZ",
@@ -36,7 +27,6 @@
 "?NiPSysModifier_ctor_2@f4m_141c6d490@@YAX_K00@Z": "??0NiPSysModifier@@IEAA@AEBVBSFixedString@@I@Z",
 "?NiPSysModifier_ms_RTTI@f4m_142af30d0@@3UTypeInfo@1@A": "?ms_RTTI@NiPSysModifier@@2VNiRTTI@@B",
 "?NiRTTI_ctor@f4m_142af30d0@@YAXPEAUTypeRegistration@1@PEBDPEAUTypeInfo@1@@Z": "??0NiRTTI@@QEAA@PEBDPEBV0@@Z",
-"?Update@NiPSysColliderManager@f4m_141c6d4f0@@UEAA_NMPEAVNiPSysData@2@PEAVNiPoint3@@1PEAVNiColorA@2@@Z": "?Update@NiPSysColliderManager@@UEAA_NMPEAVNiPSysData@@PEAVNiPoint3@@1PEAVNiColorA@@@Z",
 "?etMemContextS@f4m_141c6d3d0@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A",
 "?init_ms_RTTI@f4m_142af30d0@@YAXXZ": "`dynamic initializer for 'NiPSysColliderManager::ms_RTTI''",
 "NiPSysModifier_RegisterStreamables": "?RegisterStreamables@NiPSysModifier@@UEAA_NAEAVNiStream@@@Z"

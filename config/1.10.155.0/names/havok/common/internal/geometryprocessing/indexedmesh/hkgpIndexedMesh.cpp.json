@@ -28,9 +28,6 @@
 "DAT_145b07e90": "?e@?1??null@?$Edge@U0hkgpIndexedMeshDefinitions@@UVertex@1@UTriangle@1@PEAU21@@hkgpTopology@@SAAEBUEdge@hkgpIndexedMeshDefinitions@@XZ@4U45@B",
 "DAT_145b07ea0": "??_B?1??null@?$Edge@U0hkgpIndexedMeshDefinitions@@UVertex@1@UTriangle@1@PEAU21@@hkgpTopology@@SAAEBUEdge@hkgpIndexedMeshDefinitions@@XZ@51"
 },
-"5": {
-"?getReachableRing@hkgpIndexedMesh@f4m_141979890@@QEBAHUhkgpIdxEdge@2@AEAV?$hkArray@PEAUhkgpIdxTriangle@f4m_141979890@@UhkContainerHeapAllocator@@@@@Z": "?getReachableRing@hkgpIndexedMesh@@QEBAHUEdge@hkgpIndexedMeshDefinitions@@AEAV?$hkArray@PEAUTriangle@hkgpIndexedMeshDefinitions@@UhkContainerHeapAllocator@@@@@Z"
-},
 "6": {
 "??$applyFan@URingCollector@hkgpIndexedMeshInternals@f4m_14197abb0@@@?$Edge@U0hkgpIndexedMeshDefinitions@f4m_14197abb0@@UVertex@12@UTriangle@12@PEAU312@@hkgpTopology@f4m_14197abb0@@QEBA_NAEAURingCollector@hkgpIndexedMeshInternals@2@@Z": "??$applyFan@URingCollector@hkgpIndexedMeshInternals@@@?$Edge@U0hkgpIndexedMeshDefinitions@@UVertex@1@UTriangle@1@PEAU21@@hkgpTopology@@QEBA_NAEAURingCollector@hkgpIndexedMeshInternals@@@Z",
 "??$quickSortRecursive@PEAUTriangle@hkgpIndexedMeshDefinitions@f4m_141979670@@VTriangleSortLess@hkgpIndexedMeshInternals@3@@hkAlgorithm@f4m_141979670@@YAXPEAPEAUTriangle@hkgpIndexedMeshDefinitions@1@HHVTriangleSortLess@hkgpIndexedMeshInternals@1@@Z": "??$quickSortRecursive@PEAUTriangle@hkgpIndexedMeshDefinitions@@VTriangleSortLess@hkgpIndexedMeshInternals@@@hkAlgorithm@@YAXPEAPEAUTriangle@hkgpIndexedMeshDefinitions@@HHVTriangleSortLess@hkgpIndexedMeshInternals@@@Z",
@@ -48,7 +45,6 @@
 "?getBothRings@hkgpIndexedMesh@f4m_141979670@@QEBAXUEdge@hkgpIndexedMeshDefinitions@2@AEAV?$hkArray@PEAUTriangle@hkgpIndexedMeshDefinitions@f4m_141979670@@UhkContainerHeapAllocator@@@@@Z": "?getBothRings@hkgpIndexedMesh@@QEBAXUEdge@hkgpIndexedMeshDefinitions@@AEAV?$hkArray@PEAUTriangle@hkgpIndexedMeshDefinitions@@UhkContainerHeapAllocator@@@@@Z",
 "?getReachableRing@hkgpIndexedMesh@f4m_141979670@@QEBAHUEdge@hkgpIndexedMeshDefinitions@2@AEAV?$hkArray@PEAUTriangle@hkgpIndexedMeshDefinitions@f4m_141979670@@UhkContainerHeapAllocator@@@@@Z": "?getReachableRing@hkgpIndexedMesh@@QEBAHUEdge@hkgpIndexedMeshDefinitions@@AEAV?$hkArray@PEAUTriangle@hkgpIndexedMeshDefinitions@@UhkContainerHeapAllocator@@@@@Z",
 "?getSetTriangles@hkgpIndexedMesh@f4m_14197a9d0@@QEBAXHAEAV?$hkArray@PEAUTriangle@hkgpIndexedMeshDefinitions@f4m_14197a9d0@@UhkContainerHeapAllocator@@@@@Z": "?getSetTriangles@hkgpIndexedMesh@@QEBAXHAEAV?$hkArray@PEAUTriangle@hkgpIndexedMeshDefinitions@@UhkContainerHeapAllocator@@@@@Z",
-"?growStrip@hkgpIndexedMesh@f4m_141979bf0@@QEBAXUEdge@hkgpIndexedMeshDefinitions@2@AEAV?$hkArray@UEdge@hkgpIndexedMeshDefinitions@f4m_141979bf0@@UhkContainerHeapAllocator@@@@AEBUStripConfig@12@@Z": "?growStrip@hkgpIndexedMesh@@QEBAXUEdge@hkgpIndexedMeshDefinitions@@AEAV?$hkArray@UEdge@hkgpIndexedMeshDefinitions@@UhkContainerHeapAllocator@@@@AEBUStripConfig@1@@Z",
 "?hkContainerHeapAllocator_s_alloc@f4m_141979a20@@3UAllocator@hkContainerHeapAllocator@@A": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
 "?hkContainerHeapAllocator_s_alloc@f4m_14197aa70@@3IA": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
 "?hkGeometryProcessing_HashTable_setBucketsCount@BucketTable@f4m_14197d4a0@@QEAAXH@Z": "?setBucketsCount@?$HashTable@UEdgeMatch@hkgpIndexedMesh@@UhkContainerHeapAllocator@@@hkGeometryProcessing@@QEAAXH@Z",

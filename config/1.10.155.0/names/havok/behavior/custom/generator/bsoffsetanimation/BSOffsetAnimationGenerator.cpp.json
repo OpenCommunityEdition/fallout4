@@ -33,7 +33,6 @@
 "?GetNumberOfChildren_f@f4m_141f6ff70@@YAHAEAVBSOffsetAnimationGenerator@1@H@Z": "?GetNumberOfChildren@?A0xde14aa76@@YAHAEAVBSOffsetAnimationGenerator@@H@Z",
 "?GetNumberOfChildren_f@f4m_141f70b60@@YAHPEBDE@Z": "?GetNumberOfChildren@?A0xde14aa76@@YAHAEAVBSOffsetAnimationGenerator@@H@Z",
 "?InitializeFieldsD0AndC0AndE1@f4m_141f6fef0@@YAXPEAE@Z": "?deactivate@BSOffsetAnimationGenerator@@UEAAXAEBVhkbContext@@@Z",
-"?SampleOffsetData@BSOffsetAnimationGenerator@f4m_141f70930@@AEAA?AVhkBool@@AEBVhkaAnimationBinding@2@AEBVhkaAnimation@2@M@Z": "?SampleOffsetData@BSOffsetAnimationGenerator@@AEAA?AVhkBool@@AEBVhkaAnimationBinding@@AEBVhkaAnimation@@M@Z",
 "?hkContainerHeapAllocator_s_alloc@f4m_141f70b80@@3UAllocator@1@A": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
 "?hkMemoryRouter_s_memoryRouter@f4m_141f70cb0@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "?hkMonitorStream_m_instance@f4m_141f700f0@@3KA": "?hkMonitorStream__m_instance@@3V?$hkThreadLocalData@PEAVhkMonitorStream@@@@A",

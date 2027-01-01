@@ -2,7 +2,9 @@
 #include <math.h>
 #include <stdlib.h>
 #include <string.h>
+#include "bscore/bsstring.h"
 #include "bscore/memorymanager.h"
+#include "bscore/win32/bsstring_win32.h"
 #include "bsdevices/bsinputdevice.h"
 #include "bssystemutilities/bscachedrivesystemutility.h"
 #include "bssystemutilities/bsdiscbootsystemutility.h"
@@ -20,6 +22,26 @@ BSSystemUtility::BSSystemUtility() : pTitleNetworkId(0), pTitleNetworkSignature(
 }
 
 BSSystemUtility::~BSSystemUtility() {}
+
+void BSSystemUtility::Initialize(const char *apcTitle, const char *apcDefaultTitleID, unsigned int auiDefaultParentalLevel,
+    bool abAllowDiscEjectChange, bool abClearCacheDrive, const void *apTitleNetworkId, const void *apTitleNetworkSignature) {
+    Destroy();
+    if (apcTitle) {
+        unsigned __int64 uilen = BSstrlen(apcTitle);
+        unsigned __int64 maxLength = 127;
+        uilen = uilen > maxLength ? maxLength : uilen;
+        BSstrncpy(cTitle, apcTitle, uilen);
+    }
+    pTitleNetworkId = apTitleNetworkId;
+    pTitleNetworkSignature = apTitleNetworkSignature;
+    BSSysInfoSystemUtility::QInstance().Initialize();
+    BSGameDataSystemUtility::QInstance().Initialize();
+    BSDiscBootSystemUtility::QInstance().Initialize(apcDefaultTitleID, auiDefaultParentalLevel, abAllowDiscEjectChange);
+    BSSaveDataSystemUtility::QInstance().Initialize();
+    BSSystemUtilitiesStrings::QInstance().Initialize();
+    BSCacheDriveSystemUtility::QInstance().Initialize(abClearCacheDrive);
+    DoInitialize(apcTitle, apcDefaultTitleID, auiDefaultParentalLevel, abAllowDiscEjectChange, abClearCacheDrive);
+}
 
 void BSSystemUtility::Destroy() {
     UserEngaged = false;

@@ -177,67 +177,6 @@ void Caller::BGSProcedurePlayIdleExecState_CleanUp(Outer* arg2)
 }
 }   // namespace f4m_140013220
 
-// @f4 0x140013260
-// BGSProcedurePlayIdleExecState::ProcessEvent   bgsprocedureplayidle.cpp:316
-namespace f4m_140013260 {
-// BGSProcedurePlayIdleExecState::ProcessEvent  // src: PDB 1.10.155
-
-struct TESObjectREFR;
-struct TESIdleForm;
-
-struct NiPointerTESObjectREFR {
-    TESObjectREFR* m_pObject;
-};
-
-struct TESPickNewIdleEvent {
-    NiPointerTESObjectREFR spSubject;
-};
-
-struct NiRefObject {
-    virtual void ReleaseRef() {}
-    virtual void DeleteThis() {}
-    volatile long m_uiRefCount;
-};
-
-struct TESObjectREFRRefObject {
-    char pad[0x20];
-    NiRefObject handleRefObject;
-};
-
-struct BGSProcedurePlayIdleExecState {
-    void* m_vtable;
-    unsigned int hActorRefBits;
-    unsigned int m_pad0;
-    TESIdleForm* pCurrentIdle;
-    unsigned int uiIdlesPlayed;
-    unsigned int m_pad1;
-
-    __int64 BGSProcedurePlayIdleExecState_ProcessEvent(const TESPickNewIdleEvent* arEvt, void* formal);
-};
-
-void BSPointerHandleManagerInterface_GetSmartPointer(unsigned int* handle, NiPointerTESObjectREFR* out);
-
-__int64 BGSProcedurePlayIdleExecState::BGSProcedurePlayIdleExecState_ProcessEvent(const TESPickNewIdleEvent* arEvt, void* formal)
-{
-    NiPointerTESObjectREFR spactor;
-    spactor.m_pObject = nullptr;
-    BSPointerHandleManagerInterface_GetSmartPointer(&hActorRefBits, &spactor);
-    TESObjectREFR* actor = spactor.m_pObject;
-    if (actor != nullptr)
-    {
-        if (actor == arEvt->spSubject.m_pObject)
-        {
-            ++uiIdlesPlayed;
-            pCurrentIdle = nullptr;
-        }
-        NiRefObject* refObject = &((TESObjectREFRRefObject*)actor)->handleRefObject;
-        if ((_InterlockedDecrement(&refObject->m_uiRefCount) & 0x3FF) == 0)
-            refObject->DeleteThis();
-    }
-    return 0;
-}
-}   // namespace f4m_140013260
-
 // @f4 0x140013370
 // BGSProcedurePlayIdleExecState::LoadGame   bgsprocedureplayidle.cpp:263
 namespace f4m_140013370 {

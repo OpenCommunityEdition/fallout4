@@ -1,3 +1,6 @@
+#include "bscore/memorycontexttracker.h"
+#include "bscore/memorydefs.h"
+#include "bscore/memorymanager.h"
 #include "gamebryo/corelibs/nianimation/niblendboolinterpolator.h"
 #include "gamebryo/corelibs/nianimation/niblendinterpolator.h"
 #include "gamebryo/corelibs/nianimation/niinterpolator.h"
@@ -7,6 +10,9 @@
 #include "gamebryo/corelibs/nimain/niobjectnet.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
 #include "gamebryo/corelibs/nisystem/nibinarystream.h"
+
+#undef BS_FILE
+#define BS_FILE "NiBlendBoolInterpolator.cpp"
 
 NiBlendBoolInterpolator::NiBlendBoolInterpolator(bool bManagerControlled, float fWeightThreshold,
     unsigned char ucArraySize) : NiBlendInterpolator(bManagerControlled, fWeightThreshold, ucArraySize) {
@@ -39,6 +45,14 @@ bool NiBlendBoolInterpolator::StoreSingleValue(float fTime, NiObjectNET *pkInter
     return false;
 }
 
+NiObject *NiBlendBoolInterpolator::CreateClone(NiCloningProcess &kCloning) {
+    AutoMemContext tempMemContext(MC_GB_ANIMATION, true, BS_FILE, 155);
+    NiBlendBoolInterpolator *pkObject = new NiBlendBoolInterpolator;
+    NiBlendInterpolator::CopyMembers(pkObject, kCloning);
+    pkObject->m_bBoolValue = m_bBoolValue;
+    return pkObject;
+}
+
 void NiBlendBoolInterpolator::CopyMembers(NiBlendBoolInterpolator *pkDest, NiCloningProcess &kCloning) {
     NiBlendInterpolator::CopyMembers(pkDest, kCloning);
     pkDest->m_bBoolValue = m_bBoolValue;
@@ -51,6 +65,11 @@ NiObject *Create() {
 }
 
 }  // namespace CreateNS_NiBlendBoolInterpolator
+
+NiObject *NiBlendBoolInterpolator::CreateObject() {
+    AutoMemContext tempMemContext(MC_GB_ANIMATION, true, BS_FILE, 169);
+    return new NiBlendBoolInterpolator;
+}
 
 void NiBlendBoolInterpolator::LoadBinary(NiStream &kStream) {
     NiBlendInterpolator::LoadBinary(kStream);
@@ -70,4 +89,12 @@ void NiBlendBoolInterpolator::SaveBinary(NiStream &kStream) {
     NiBlendInterpolator::SaveBinary(kStream);
     NiBinaryStream *s = &kStream.Ostr();
     s->Write(&m_bBoolValue, 1);
+}
+
+bool NiBlendBoolInterpolator::IsEqual(NiObject *pkObject) {
+    if (!NiBlendInterpolator::IsEqual(pkObject))
+        return false;
+    if (m_bBoolValue != static_cast<NiBlendBoolInterpolator *>(pkObject)->m_bBoolValue)
+        return false;
+    return true;
 }

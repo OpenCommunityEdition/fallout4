@@ -1,6 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for bhkPackedNiTriStripsShape.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 #ifdef BETAVERSION
+class __declspec(dllexport) bhkPackedNiTriStripsShape;
 class __declspec(dllexport) hkPackedNiTriStripsShapeCinfo;
 class __declspec(dllexport) hkpShapeCollection;
 class __declspec(dllexport) hkPackedNiTriStripsShape;
@@ -8,10 +9,19 @@ class __declspec(dllexport) hkPackedNiTriStripsShape;
 
 #ifdef BETAVERSION
 #include "bshavokmigration/bhkmigrationconvert.h"
+#include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nitarray.h"
 #include "gamebryo/corelibs/nimain/nitcollection.h"
+#include "havok/common/base/math/vector/hkvector4f.h"
 #endif
+
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
 
 // A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
 template <class Class, class Type>
@@ -44,6 +54,7 @@ template unsigned short * NiTMallocInterface<unsigned short>::Allocate(unsigned 
 template void NiTMallocInterface<unsigned short>::Deallocate(unsigned short *);
 template unsigned short * NiTArray<unsigned short, NiTMallocInterface<unsigned short>>::GetBase();
 template unsigned int NiTArray<unsigned short, NiTMallocInterface<unsigned short>>::GetSize() const;
+template struct Emit<hkVector4f & (*)(hkVector4f &, const NiPoint3 &), &NI2HKNSMIGRATION>;
 #ifndef BETAVERSION
 template void NiPointer<hkPackedNiTriStripsData>::Release(hkPackedNiTriStripsData *);
 #endif

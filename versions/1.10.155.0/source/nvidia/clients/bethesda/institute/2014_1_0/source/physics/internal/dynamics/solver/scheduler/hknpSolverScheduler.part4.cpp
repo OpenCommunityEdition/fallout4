@@ -73,100 +73,6 @@ __int64 hknpSolverSchedulerTask_process(__int64 obj)
 }
 }   // namespace f4m_1419e0750
 
-// @f4 0x1419e0890
-// hknpSolverSchedulerTask::getName   hknpsolverscheduler.cpp:511
-namespace f4m_1419e08a0 {
-// src: PC_PDB_2019 0x1419e08a0
-// virtual void hknpSolverSchedulerTask::getName(hkStringBuf& nameOut, hkStringBuf* nodeAttributesOut) const
-// (Havok/Physics/Internal/Dynamics/Solver/Scheduler/hknpSolverScheduler.cpp): names the task for a dependency graph
-// dump as "<code>(<a>,<b>)" from its task data, and gives the graph node's shape attributes.
-
-// src: Havok (hkStringBuf)
-class hkStringBuf
-{
-public:
-    hkStringBuf& operator=(const char* s);
-    void printf(const char* fmt, ...);
-};
-
-// src: Havok (hkTask, reduced)
-class hkTask
-{
-public:
-    virtual ~hkTask();
-
-    char m_unk08[0x10 - 0x08];
-};
-
-struct hknpSolverStepInfo;
-
-// src: PC_PDB_2019 (hknpSolverSchedulerTaskData; field names reasoned from their use in the task name)
-struct hknpSolverSchedulerTaskData
-{
-    unsigned char m_stage;          // 00
-    unsigned char m_stageType;      // 01
-    unsigned char m_unk02;          // 02
-    unsigned char m_firstIndex;     // 03
-    unsigned char m_secondIndex;    // 04
-};
-
-// src: PC_PDB_2019 (hknpSolverSchedulerTask)
-struct hknpSolverSchedulerTask : public hkTask
-{
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void getName(hkStringBuf& nameOut, hkStringBuf* nodeAttributesOut) const;
-
-    hknpSolverStepInfo* m_solverStepInfo;       // 10
-    hknpSolverSchedulerTaskData m_data;         // 18
-};
-
-void hknpSolverSchedulerTask::getName(hkStringBuf& nameOut, hkStringBuf* nodeAttributesOut) const
-{
-    const char* attributes = "shape=box";
-    const char* name;
-    switch (m_data.m_stage) {
-    case 0:
-        switch (m_data.m_stageType) {
-        case 0:
-            name = "JC";
-            attributes = "shape=diamond,style=rounded";
-            break;
-        case 1:
-            name = "MC";
-            attributes = "shape=ellipse";
-            break;
-        case 2:
-            name = "FC";
-            attributes = "shape=ellipse";
-            break;
-        default:
-            name = "?C";
-            break;
-        }
-        break;
-    case 1:
-        name = "IN";
-        break;
-    case 2:
-        name = "GC";
-        break;
-    case 3:
-        name = "AB";
-        break;
-    default:
-        name = "??";
-        break;
-    }
-    nameOut.printf("%s(%d,%d)", name, m_data.m_firstIndex, m_data.m_secondIndex);
-    if (nodeAttributesOut)
-        *nodeAttributesOut = attributes;
-}
-}   // namespace f4m_1419e08a0
-
 // @f4 0x1419e1710
 // hknpSolverScheduler::addNonSolverTasks   hknpsolverscheduler.cpp:479
 namespace f4m_1419e1720 {
@@ -566,42 +472,6 @@ struct hkArray_1419e2300 {
 template struct hkArray_1419e2300<Elem_1419e2300>;
 }   // namespace f4m_1419e2300
 
-// @f4 0x1419e2530
-// hknpSolverSchedulerTask::`scalar deleting destructor'
-namespace f4m_1419e2540 {
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
-extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" void* DAT_142c4a7c0;
-
-struct Allocator {
-    virtual void v0();
-    virtual void v1();
-    virtual void Free(void* p, uint32_t size);
-};
-
-struct TlsBlock {
-    uint8_t unk00[0x58];
-    Allocator* alloc58;
-};
-
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
-};
-
-hkObj* target_1419e2540(hkObj* self, uint32_t flags) {
-    self->vtbl = &DAT_142c4a7c0;
-    if (flags & 1) {
-        uint16_t sz = self->memSizeAndFlags;
-        uint32_t allocSize = (sz == 0xffff) ? 0x30 : sz;
-        TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, allocSize);
-    }
-    return self;
-}
-}   // namespace f4m_1419e2540
-
 // @f4 0x1419e2590
 // hkArrayBase<`anonymous namespace'::CellInfo>::_clearAndDeallocate   hkarray.inl:169
 namespace f4m_1419e25a0 {
@@ -636,48 +506,6 @@ void hkArrayBase_clearAndDeallocate(ValueBuffer_141505ed0* buffer, Allocator_141
     buffer->count = static_cast<int32_t>(0x80000000u);
 }
 }   // namespace f4m_1419e25a0
-
-// @f4 0x1419e25f0
-// hkArrayBase<hknpSolverSchedulerTask>::_expandOne   hkarray.inl:361
-namespace f4m_1419e2600 {
-struct TaskEntry_1419e2600
-{
-    void* vtable;              
-    uint32_t flags;            
-    uint32_t unk0c;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-};
-
-struct TaskEntryArray_1419e2600
-{
-    TaskEntry_1419e2600* data;
-    int32_t size;
-    uint32_t capacityBits;
-};
-
-extern void* hkContainerHeapAllocator_s_alloc;
-extern uint8_t DAT_142deffe8;
-
-void hkArrayUtil_reserveMore(void* lock, void* owner, int size);
-
-TaskEntry_1419e2600* hkArrayBase_expandOne(TaskEntryArray_1419e2600* array, void* lock)
-{
-    if (array->size == (int32_t)(array->capacityBits & 0x3fffffff))
-        hkArrayUtil_reserveMore(lock, array, 0x30);
-
-    TaskEntry_1419e2600* slot = array->data + array->size;
-    if (slot != 0)
-    {
-        slot->vtable = &DAT_142deffe8;
-        slot->flags = 0xffff0001;
-    }
-
-    return array->data + array->size++;
-}
-}   // namespace f4m_1419e2600
 
 // @f4 0x1419e2660
 // hkArrayBase<`anonymous namespace'::CellInfo>::_reserve   hkarray.inl:76
@@ -757,48 +585,6 @@ void hkArray_clearAndDeallocate(CellInfoArray* self) {
     self->m_capacityAndFlags = 0x80000000;
 }
 }   // namespace f4m_1419e26f0
-
-// @f4 0x1419e2740
-// hkArray<hknpSolverSchedulerTask,hkContainerHeapAllocator>::expandOne   hkarray.h:351
-namespace f4m_1419e2750 {
-struct TaskEntry_1419e2750
-{
-    void* vtable;
-    uint32_t unk08;
-    uint32_t unk0c;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-};
-
-struct TaskEntryArray_1419e2750
-{
-    TaskEntry_1419e2750* data;
-    int32_t size;
-    uint32_t capacityBits;
-};
-
-extern void* hkContainerHeapAllocator_s_alloc;
-extern uint8_t DAT_142deffe8;
-
-void hkArrayUtil_reserveMore(void* lock, void* owner, int size);
-
-TaskEntry_1419e2750* hkArray_expandOne(TaskEntryArray_1419e2750* array)
-{
-    if (array->size == (int32_t)(array->capacityBits & 0x3fffffff))
-        hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, array, 0x30);
-
-    TaskEntry_1419e2750* slot = array->data + array->size;
-    if (slot != 0)
-    {
-        slot->unk08 = 0xffff0001;
-        slot->vtable = &DAT_142deffe8;
-    }
-
-    return array->data + array->size++;
-}
-}   // namespace f4m_1419e2750
 
 // @f4 0x1419e2830
 // hkArray<`anonymous namespace'::CellInfo,hkContainerHeapAllocator>::reserve   hkarray.h:346

@@ -59,19 +59,6 @@ OcclusionBox* OcclusionBox::BSOcclusionBox_CreateClone(CloneContext& context) co
 }
 }   // namespace f4m_141cc7af0
 
-// @f4 0x141cc8180
-// BSOcclusionBox::GetVertices   bsocclusionbox.cpp:188
-namespace f4m_141cc8190 {
-extern "C" void BSOcclusionBox_UpdateVertices(void* self);
-extern "C" __declspec(dllimport) int __cdecl memcpy_s(void* dest, size_t destSize, const void* src, size_t count);
-
-extern "C" void BSOcclusionBox_GetVertices(void* self, void* dest)
-{
-    BSOcclusionBox_UpdateVertices(self);
-    memcpy_s(dest, 0x80, reinterpret_cast<uint8_t*>(self) + 0x150, 0x80);
-}
-}   // namespace f4m_141cc8190
-
 // @f4 0x141cc8810
 // BSOcclusionBox::GetFrustumPlanes   bsocclusionbox.cpp:511
 namespace f4m_141cc8820 {

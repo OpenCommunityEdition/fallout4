@@ -3,11 +3,8 @@
 "?setVertices@hknpTriangleShape@f4m_14151e720@@QEAAXAEBVhkVector4f@@00@Z": "?setVertices@hknpTriangleShape@@QEAAXAEBVhkVector4f@@00@Z"
 },
 "3": {
-"??0hknpConvexPolytopeShape@f4m_14151e6e0@@QEAA@VhkFinishLoadedObjectFlag@1@@Z": "??0hknpConvexPolytopeShape@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
 "??0hknpInplaceTriangleShape@f4m_14151ea90@@QEAA@_N@Z": "??0hknpInplaceTriangleShape@@AEAA@_N@Z",
-"??0hknpTriangleShape@f4m_14151e6e0@@QEAA@VhkFinishLoadedObjectFlag@1@@Z": "??0hknpTriangleShape@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
 "??0hknpTriangleShape@f4m_14151eb80@@IEAA@M@Z": "??0hknpTriangleShape@@IEAA@M@Z",
-"??_7hknpTriangleShape@f4m_14151e6e0@@6B@": "??_7hknpTriangleShape@@6B@",
 "??_7hknpTriangleShape@f4m_14151ea90@@6B@": "??_7hknpTriangleShape@@6B@",
 "??_7hknpTriangleShape@f4m_14151eb80@@6B@": "??_7hknpTriangleShape@@6B@",
 "?buildMassProperties@hknpShape@f4m_14151e9c0@@UEBAXAEBUMassConfig@12@AEAUhkDiagonalizedMassProperties@2@@Z": "?buildMassProperties@hknpShape@@UEBAXAEBUMassConfig@1@AEAUhkDiagonalizedMassProperties@@@Z",
@@ -18,7 +15,6 @@
 "?hkSingleton_s_instance@f4m_14151ea40@@3PEAUSource_14151ea40@1@EA": "?s_instance@?$hkSingleton@VhknpGlobals@@@@2PEAVhknpGlobals@@EA",
 "?hknpInplaceTriangleShape_ctor@f4m_14151ea40@@YAPEAUTarget_14151ea40@1@PEAU21@M@Z": "??0hknpInplaceTriangleShape@@QEAA@M@Z",
 "?setVertices@hknpTriangleShape@f4m_14151e860@@QEAAXAEBVhkVector4f@@000@Z": "?setVertices@hknpTriangleShape@@QEAAXAEBVhkVector4f@@000@Z",
-"?target_14151eca0@f4m_14151eca0@@YAPEAUhkObj@1@PEAU21@I@Z": "??_EhknpTriangleShape@@UEAAPEAXI@Z",
 "hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "hkSingleton_s_instance": "?s_instance@?$hkSingleton@VhknpGlobals@@@@2PEAVhknpGlobals@@EA",
 "hknpShape_dtor": "??1hknpShape@@UEAA@XZ"

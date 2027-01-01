@@ -1,3 +1,6 @@
+#include "bscore/memorycontexttracker.h"
+#include "bscore/memorydefs.h"
+#include "bscore/memorymanager.h"
 #include "gamebryo/corelibs/nianimation/niblendfloatinterpolator.h"
 #include "gamebryo/corelibs/nianimation/niblendinterpolator.h"
 #include "gamebryo/corelibs/nianimation/niinterpolator.h"
@@ -7,6 +10,9 @@
 #include "gamebryo/corelibs/nimain/niobjectnet.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
 #include "gamebryo/corelibs/nisystem/nibinarystream.h"
+
+#undef BS_FILE
+#define BS_FILE "NiBlendFloatInterpolator.cpp"
 
 NiBlendFloatInterpolator::NiBlendFloatInterpolator(bool bManagerControlled, float fWeightThreshold,
     unsigned char ucArraySize) : NiBlendInterpolator(bManagerControlled, fWeightThreshold, ucArraySize) {
@@ -50,6 +56,14 @@ bool NiBlendFloatInterpolator::Update(float fTime, NiObjectNET *pkInterpTarget, 
     return bReturnValue;
 }
 
+NiObject *NiBlendFloatInterpolator::CreateClone(NiCloningProcess &kCloning) {
+    AutoMemContext tempMemContext(MC_GB_ANIMATION, true, BS_FILE, 141);
+    NiBlendFloatInterpolator *pkObject = new NiBlendFloatInterpolator;
+    NiBlendInterpolator::CopyMembers(pkObject, kCloning);
+    pkObject->m_fFloatValue = m_fFloatValue;
+    return pkObject;
+}
+
 void NiBlendFloatInterpolator::CopyMembers(NiBlendFloatInterpolator *pkDest, NiCloningProcess &kCloning) {
     NiBlendInterpolator::CopyMembers(pkDest, kCloning);
     pkDest->m_fFloatValue = m_fFloatValue;
@@ -62,6 +76,12 @@ NiObject *Create() {
 }
 
 }  // namespace CreateNS_NiBlendFloatInterpolator
+
+NiObject *NiBlendFloatInterpolator::CreateObject() {
+    AutoMemContext tempMemContext(MC_GB_ANIMATION, true, BS_FILE, 155);
+    NiBlendFloatInterpolator *pkObject = new NiBlendFloatInterpolator;
+    return pkObject;
+}
 
 void NiBlendFloatInterpolator::LoadBinary(NiStream &kStream) {
     NiBlendInterpolator::LoadBinary(kStream);
@@ -79,4 +99,12 @@ bool NiBlendFloatInterpolator::RegisterStreamables(NiStream &kStream) {
 void NiBlendFloatInterpolator::SaveBinary(NiStream &kStream) {
     NiBlendInterpolator::SaveBinary(kStream);
     NiStreamSaveBinary(kStream, m_fFloatValue);
+}
+
+bool NiBlendFloatInterpolator::IsEqual(NiObject *pkObject) {
+    if (!NiBlendInterpolator::IsEqual(pkObject))
+        return false;
+    if (m_fFloatValue != static_cast<NiBlendFloatInterpolator *>(pkObject)->m_fFloatValue)
+        return false;
+    return true;
 }

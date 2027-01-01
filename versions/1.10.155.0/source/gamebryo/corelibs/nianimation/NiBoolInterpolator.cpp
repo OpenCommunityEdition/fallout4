@@ -1,6 +1,7 @@
 #include "gamebryo/corelibs/nianimation/nianimationkey.h"
 #include "gamebryo/corelibs/nianimation/nibooldata.h"
 #include "gamebryo/corelibs/nianimation/niboolinterpolator.h"
+#include "gamebryo/corelibs/nianimation/niboolkey.h"
 #include "gamebryo/corelibs/nianimation/niinterpolator.h"
 #include "gamebryo/corelibs/nianimation/nikeybasedinterpolator.h"
 #include "gamebryo/corelibs/nimain/nicloningprocess.h"
@@ -44,6 +45,35 @@ bool NiBoolInterpolator::GetChannelPosed(unsigned short usChannel) const {
     return true;
 }
 
+void NiBoolInterpolator::Collapse() {
+    if (m_spBoolData) {
+        unsigned int uiNumKeys;
+        NiAnimationKey::KeyType eType;
+        unsigned char ucSize;
+        NiBoolKey *pkKeys = m_spBoolData->GetAnim(uiNumKeys, eType, ucSize);
+        if (!uiNumKeys) {
+            m_spBoolData = 0;
+            m_bBoolValue = INVALID_BOOL;
+        } else {
+            bool bValue = pkKeys->GetKeyAt(0, ucSize)->GetBool();
+            bool bCollapse = false;
+            if (uiNumKeys == 1) {
+                bCollapse = true;
+            } else if (eType == NiAnimationKey::LINKEY || eType == NiAnimationKey::STEPKEY) {
+                bCollapse = true;
+                for (unsigned int ui = 1; bCollapse && ui < uiNumKeys; ++ui) {
+                    if (pkKeys->GetKeyAt(ui, ucSize)->GetBool() != bValue)
+                        bCollapse = false;
+                }
+            }
+            if (bCollapse) {
+                m_spBoolData = 0;
+                m_bBoolValue = bValue;
+            }
+        }
+    }
+}
+
 void NiBoolInterpolator::SetPoseValue(bool bPoseValue) {
     m_spBoolData = 0;
     m_bBoolValue = bPoseValue;
@@ -53,6 +83,17 @@ void NiBoolInterpolator::GuaranteeTimeRange(float fStartTime, float fEndTime) {
     NiBoolData *data = m_spBoolData;
     if (data)
         data->GuaranteeKeysAtStartAndEnd(fStartTime, fEndTime);
+}
+
+NiInterpolator *NiBoolInterpolator::GetSequenceInterpolator(float aStartTime, float aEndTime) {
+    NiInterpolator *interp = NiInterpolator::GetSequenceInterpolator(aStartTime, aEndTime);
+    if (m_spBoolData && interp) {
+        NiPointer<NiBoolData> spnewBoolData;
+        m_spBoolData->GetSequenceData(aStartTime, aEndTime, spnewBoolData);
+        static_cast<NiBoolInterpolator *>(interp)->SetBoolData(spnewBoolData);
+        static_cast<NiBoolInterpolator *>(interp)->m_uiLastIdx = 0;
+    }
+    return interp;
 }
 
 void NiBoolInterpolator::CopyMembers(NiBoolInterpolator *pkDest, NiCloningProcess &kCloning) {
@@ -94,4 +135,17 @@ void NiBoolInterpolator::SaveBinary(NiStream &kStream) {
     NiKeyBasedInterpolator::SaveBinary(kStream);
     NiStreamSaveBinary(kStream, m_bBoolValue);
     kStream.SaveLinkID(m_spBoolData);
+}
+
+bool NiBoolInterpolator::IsEqual(NiObject *pkObject) {
+    if (!NiKeyBasedInterpolator::IsEqual(pkObject))
+        return false;
+    if (m_bBoolValue != static_cast<NiBoolInterpolator *>(pkObject)->m_bBoolValue)
+        return false;
+    if ((m_spBoolData && !static_cast<NiBoolInterpolator *>(pkObject)->m_spBoolData) || (!m_spBoolData
+        && static_cast<NiBoolInterpolator *>(pkObject)->m_spBoolData))
+        return false;
+    if (m_spBoolData && !m_spBoolData->IsEqual(static_cast<NiBoolInterpolator *>(pkObject)->m_spBoolData))
+        return false;
+    return true;
 }

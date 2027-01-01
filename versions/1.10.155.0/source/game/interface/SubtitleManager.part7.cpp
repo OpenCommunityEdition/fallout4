@@ -233,15 +233,3 @@ void InitIdentityMatrix_142acef70()
     Render_Matrix3x4_Identity[2][2] = 1.0f;
 }
 }   // namespace f4m_142acef70
-
-// @f4 0x142acf040
-// nsSubtitleMgr::`dynamic initializer for 'SubtitleLock''   subtitlemanager.cpp:30
-namespace f4m_142acf050 {
-extern unsigned char nsSubtitleMgr_SubtitleLock[];
-void BSReadWriteLock_ctor(void*);
-
-void nsSubtitleMgr_init_SubtitleLock()
-{
-    BSReadWriteLock_ctor(nsSubtitleMgr_SubtitleLock);
-}
-}   // namespace f4m_142acf050

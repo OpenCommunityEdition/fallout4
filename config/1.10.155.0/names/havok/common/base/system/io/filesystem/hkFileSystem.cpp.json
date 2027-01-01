@@ -1,13 +1,11 @@
 {
 "2": {
 "??0Iterator@hkFileSystem@f4m_1416de5a0@@QEAA@PEAV12@PEBD1@Z": "??0Iterator@hkFileSystem@@QEAA@PEAV1@PEBD1@Z",
-"??0hkBufferedStreamReader@f4m_1416de920@@QEAA@PEAVhkStreamReader@1@H@Z": "??0hkBufferedStreamReader@@QEAA@PEAVhkStreamReader@@H@Z",
 "??0hkBufferedStreamWriter@f4m_1416de9c0@@QEAA@PEAVhkStreamWriter@@H@Z": "??0hkBufferedStreamWriter@@QEAA@PEAVhkStreamWriter@@H@Z",
 "??0hkStringPtr@f4m_1416de5a0@@QEAA@AEBV01@@Z": "??0hkStringPtr@@QEAA@AEBV0@@Z",
 "??0hkStringPtr@f4m_1416de5a0@@QEAA@PEBD@Z": "??0hkStringPtr@@QEAA@PEBD@Z",
 "??0hkStringPtr@f4m_1416de5a0@@QEAA@XZ": "??0hkStringPtr@@QEAA@XZ",
 "??1hkStringPtr@f4m_1416de5a0@@QEAA@XZ": "??1hkStringPtr@@QEAA@XZ",
-"?_handleFlags@hkFileSystem@f4m_1416de920@@IEAAPEAVhkStreamReader@2@PEAV32@W4OpenFlags@12@@Z": "?_handleFlags@hkFileSystem@@IEAAPEAVhkStreamReader@@PEAV2@W4OpenFlags@1@@Z",
 "?_handleFlags@hkFileSystem@f4m_1416de9c0@@IEAAPEAVhkStreamWriter@@PEAV3@W4OpenFlags@12@@Z": "?_handleFlags@hkFileSystem@@IEAAPEAVhkStreamWriter@@PEAV2@W4OpenFlags@1@@Z",
 "?_reserveMore@hkArrayUtil@f4m_1416de5a0@@SAXAEAVhkMemoryAllocator@2@PEAXH@Z": "?_reserveMore@hkArrayUtil@@SAXAEAVhkMemoryAllocator@@PEAXH@Z",
 "?hkArrayUtil_reserveMore@f4m_1416de830@@YAXPEAXPEAUObject_1416df030@1@H@Z": "?_reserveMore@hkArrayUtil@@SAXAEAVhkMemoryAllocator@@PEAXH@Z",
@@ -27,7 +25,6 @@
 "?hkFileSystem_Entry_openWriter@f4m_1416de570@@YA_KPEA_K_KI@Z": "?openWriter@Entry@hkFileSystem@@QEBA?AV?$hkRefNew@VhkStreamWriter@@@@W4OpenFlags@2@@Z",
 "?hkString_strRchr@f4m_1416de480@@YAPEBDPEBDH@Z": "?strRchr@hkString@@YAPEBDPEBDH@Z",
 "?init_hkSingletonRegisterhkFileSystem@f4m_142ae0c60@@YAXXZ": "`dynamic initializer for 'hkSingletonRegisterhkFileSystem''",
-"?nameAcceptable@Iterator@hkFileSystem@f4m_1416de7d0@@SA_NPEBD0@Z": "?nameAcceptable@Iterator@hkFileSystem@@SA_NPEBD0@Z",
 "DAT_14382c8b0": "hkSingletonRegisterhkFileSystem+0x10",
 "hkContainerHeapAllocator_s_alloc": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
 "hkSingletonInitList_f": "?hkSingletonInitList@@3PEAUhkSingletonInitNode@@EA",

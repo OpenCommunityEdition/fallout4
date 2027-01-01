@@ -8,6 +8,7 @@
 
 extern const hkClass hkbLayerGeneratorClass;
 extern const hkClass hkbLayerGeneratorLayerInternalStateClass;
+extern const hkClassEnum *hkbLayerGeneratorLayerInternalStateFadingStateEnum;
 extern const hkTypeInfo hkbLayerGeneratorLayerInternalStateTypeInfo;
 extern const hkClass hkbRoleAttributeClass;
 extern const hkClass hkbLayerClass;
@@ -15,42 +16,18 @@ extern const hkClassEnum *hkbLayerGeneratorLayerFlagBitsEnum;
 extern const hkClass hkbGeneratorClass;
 extern const hkTypeInfo hkbLayerGeneratorTypeInfo;
 
-static const hkInternalClassEnumItem hkbLayerGeneratorLayerInternalStateFadingStateEnumItems[] = {
-    {0, "FADING_STATE_NONE"},
-    {1, "FADING_STATE_IN"},
-    {2, "FADING_STATE_OUT"},
+const hkInternalClassMember hkbLayerGenerator_LayerInternalStateClass_Members[] = {
+    { "weight", 0, 0, hkClassMember::TYPE_REAL, hkClassMember::TYPE_VOID, 0, hkClassMember::FLAGS_NONE, 0, 0 },
+    { "timeElapsed", 0, 0, hkClassMember::TYPE_REAL, hkClassMember::TYPE_VOID, 0, hkClassMember::FLAGS_NONE, 4, 0 },
+    { "onFraction", 0, 0, hkClassMember::TYPE_REAL, hkClassMember::TYPE_VOID, 0, hkClassMember::FLAGS_NONE, 8, 0 },
+    { "fadingState", 0, hkbLayerGeneratorLayerInternalStateFadingStateEnum, hkClassMember::TYPE_ENUM, hkClassMember::TYPE_INT8, 0,
+        hkClassMember::FLAGS_NONE, 12, 0 },
+    { "useMotion", 0, 0, hkClassMember::TYPE_BOOL, hkClassMember::TYPE_VOID, 0, hkClassMember::FLAGS_NONE, 13, 0 },
+    { "syncNextFrame", 0, 0, hkClassMember::TYPE_BOOL, hkClassMember::TYPE_VOID, 0, hkClassMember::FLAGS_NONE, 14, 0 },
+    { "isActive", 0, 0, hkClassMember::TYPE_BOOL, hkClassMember::TYPE_VOID, 0, hkClassMember::FLAGS_NONE, 15, 0 },
 };
 
-static const hkInternalClassEnum hkbLayerGeneratorLayerInternalStateEnums[] = {
-    {"FadingState", hkbLayerGeneratorLayerInternalStateFadingStateEnumItems, 3, 0, 0},
-};
 
-const hkClassEnum *hkbLayerGeneratorLayerInternalStateFadingStateEnum = reinterpret_cast<const hkClassEnum *>(&hkbLayerGeneratorLayerInternalStateEnums[0]);
-
-static const hkInternalClassMember hkbLayerGenerator_LayerInternalStateClass_Members[] = {
-    {"weight", 0, 0, hkClassMember::TYPE_REAL, hkClassMember::TYPE_VOID, 0, 0, HK_OFFSET_OF(hkbLayerGenerator::LayerInternalState, m_weight), 0},
-    {"timeElapsed", 0, 0, hkClassMember::TYPE_REAL, hkClassMember::TYPE_VOID, 0, 0, HK_OFFSET_OF(hkbLayerGenerator::LayerInternalState, m_timeElapsed), 0},
-    {"onFraction", 0, 0, hkClassMember::TYPE_REAL, hkClassMember::TYPE_VOID, 0, 0, HK_OFFSET_OF(hkbLayerGenerator::LayerInternalState, m_onFraction), 0},
-    {"fadingState", 0, 0, hkClassMember::TYPE_ENUM, hkClassMember::TYPE_INT8, 0, 0, HK_OFFSET_OF(hkbLayerGenerator::LayerInternalState, m_fadingState), 0},
-    {"useMotion", 0, 0, hkClassMember::TYPE_BOOL, hkClassMember::TYPE_VOID, 0, 0, HK_OFFSET_OF(hkbLayerGenerator::LayerInternalState, m_useMotion), 0},
-    {"syncNextFrame", 0, 0, hkClassMember::TYPE_BOOL, hkClassMember::TYPE_VOID, 0, 0, HK_OFFSET_OF(hkbLayerGenerator::LayerInternalState, m_syncNextFrame), 0},
-    {"isActive", 0, 0, hkClassMember::TYPE_BOOL, hkClassMember::TYPE_VOID, 0, 0, HK_OFFSET_OF(hkbLayerGenerator::LayerInternalState, m_isActive), 0},
-};
-
-const hkClass hkbLayerGeneratorLayerInternalStateClass(
-    "hkbLayerGeneratorLayerInternalState",
-    0,
-    sizeof(hkbLayerGenerator::LayerInternalState),
-    0,
-    0,
-    reinterpret_cast<const hkClassEnum *>(hkbLayerGeneratorLayerInternalStateEnums),
-    1,
-    reinterpret_cast<const hkClassMember *>(hkbLayerGenerator_LayerInternalStateClass_Members),
-    7,
-    0,
-    0,
-    0,
-    0);
 
 const hkClass &hkbLayerGenerator::LayerInternalState::staticClass() {
     return hkbLayerGeneratorLayerInternalStateClass;

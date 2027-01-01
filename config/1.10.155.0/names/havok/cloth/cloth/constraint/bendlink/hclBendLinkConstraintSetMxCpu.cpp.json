@@ -1,8 +1,4 @@
 {
-"2": {
-"??$_solveBatches@V?$hclMxBatchReaderCpu@UBatch@hclBendLinkConstraintSetMx@f4m_141f79da0@@@f4m_141f79da0@@@hclBendLinkConstraintSetMx@f4m_141f79da0@@AEBAXPEAVhkVector4f@@AEBVhkSimdFloat32@@@Z": "??$_solveBatches@U?$hclMxBatchReaderCpu@UBatch@hclBendLinkConstraintSetMx@@@@@hclBendLinkConstraintSetMx@@AEBAXPEAVhkVector4f@@AEBVhkSimdFloat32@@@Z",
-"?hkMonitorStream_m_instance@f4m_141f79da0@@3KA": "?hkMonitorStream__m_instance@@3V?$hkThreadLocalData@PEAVhkMonitorStream@@@@A"
-},
 "4": {
 "??$_solveBatches@U?$hclMxBatchReaderCpu@UBatch@hclBendLinkConstraintSetMx@f4m_141f79ca0@@@f4m_141f79ca0@@@hclBendLinkConstraintSetMx@f4m_141f79ca0@@AEBAXPEAVhkVector4f@@AEBVhkSimdFloat32@@@Z": "??$_solveBatches@U?$hclMxBatchReaderCpu@UBatch@hclBendLinkConstraintSetMx@@@@@hclBendLinkConstraintSetMx@@AEBAXPEAVhkVector4f@@AEBVhkSimdFloat32@@@Z",
 "?_solveSingles@hclBendLinkConstraintSetMx@f4m_141f79ca0@@AEBAXPEAVhkVector4f@@AEBVhkSimdFloat32@@@Z": "?_solveSingles@hclBendLinkConstraintSetMx@@AEBAXPEAVhkVector4f@@AEBVhkSimdFloat32@@@Z",

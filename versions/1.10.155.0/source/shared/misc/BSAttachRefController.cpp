@@ -6,6 +6,7 @@
 #include "shared/misc/bsattachrefcontroller.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
 
+const NiRTTI BSAttachRefController::ms_RTTI("BSAttachRefController", &NiTimeController::ms_RTTI);
 SettingT<INISettingCollection> bUseAttachRefController("bUseAttachRefController:Animation", true);
 
 void BSAttachRefController::SetParent(TESObjectREFR &arParentRef, NiAVObject *apParentNode) {

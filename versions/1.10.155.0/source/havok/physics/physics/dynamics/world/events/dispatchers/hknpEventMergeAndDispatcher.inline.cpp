@@ -2,6 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) hknpEventMergeAndDispatcher;
 
+#include <new>
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
@@ -29,3 +30,8 @@ template void hkArray<hknpEventMergeAndDispatcher::TriggerEventWithCount, hkCont
 template int hkArrayBase<hknpEventMergeAndDispatcher::TriggerEventWithCount>::getCapacity() const;
 template int hkArrayBase<hknpEventMergeAndDispatcher::TriggerEventWithCount>::getSize() const;
 template void hkArray<hknpEventMergeAndDispatcher::TriggerEventWithCount, hkContainerHeapAllocator>::pushBack(hknpEventMergeAndDispatcher::TriggerEventWithCount const &);
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p, const hknpTriggerEvent & a0, int a1) { ::new (p) hknpEventMergeAndDispatcher::TriggerEventWithCount(a0, a1); }
+#pragma inline_depth()

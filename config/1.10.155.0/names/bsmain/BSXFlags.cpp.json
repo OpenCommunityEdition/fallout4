@@ -1,31 +1,8 @@
 {
 "2": {
-"?BSFixedString_ctor@f4m_141cadd80@@YAPEAXPEAX0@Z": "??0BSFixedString@@QEAA@PEBD@Z",
-"?BSFixedString_ctor@f4m_142af4660@@YAPEAVBSFixedString@1@PEAV21@PEBD@Z": "??0BSFixedString@@QEAA@PEBD@Z",
-"?BSFixedString_dtor@f4m_142bfe4e0@@YAXPEAX@Z": "??1BSFixedString@@QEAA@XZ",
-"?BSXFlags_CreateObject@f4m_141cadd80@@YAPEAUObject@1@XZ": "?CreateObject@BSXFlags@@SAPEAVNiObject@@XZ",
-"?BSXFlags_TagS@f4m_141cadd80@@3PAEA": "?TagS@BSXFlags@@1VBSFixedString@@B",
-"?BSXFlags_TagS@f4m_142af4660@@3VBSFixedString@1@A": "?TagS@BSXFlags@@1VBSFixedString@@B",
-"?BSXFlags_TagS@f4m_142bfe4e0@@3DA": "?TagS@BSXFlags@@1VBSFixedString@@B",
 "?BSXFlags_ms_RTTI@f4m_142af4690@@3UTypeRegistration@1@A": "?ms_RTTI@BSXFlags@@2VNiRTTI@@B",
-"?DAT_142c4bb83@f4m_141cadd80@@3PAEA": "??_C@_00CNPNBAHC@?$AA@",
-"?DAT_142e2eb88@f4m_141cadd80@@3PAEA": "??_7BSXFlags@@6B@",
-"?DAT_1438cc980@f4m_141cadd80@@3PAEA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@f4m_141cadd80@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?DAT_1458d4170@f4m_141cadd80@@3PAEA": "?empty@?1??QEmptyString@BSFixedString@@SAAEBV2@XZ@4V2@A",
-"?DAT_1458d4178@f4m_141cadd80@@3HA": "??_B?1??QEmptyString@BSFixedString@@SAAEBV1@XZ@51",
-"?InitializeBSXFixedString@f4m_142af4660@@YAXXZ": "`dynamic initializer for 'BSXFlags::TagS''",
-"?MemoryManager_Allocate@f4m_141cadd80@@YAPEAUObject@1@PEAXHHH@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
-"?MemoryManager_UpdateInitState@f4m_141cadd80@@YAPEAXPEAX0@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?NiExtraData_SetName@f4m_141cadd80@@YAPEAXPEAUObject@1@PEAX@Z": "?SetName@NiExtraData@@QEAAXAEBVBSFixedString@@@Z",
-"?NiExtraData_ctor@f4m_141cadd80@@YAPEAXPEAUObject@1@@Z": "??0NiExtraData@@QEAA@XZ",
 "?NiIntegerExtraData_ms_RTTI@f4m_142af4690@@3UTypeInfo@1@A": "?ms_RTTI@NiIntegerExtraData@@2VNiRTTI@@B",
 "?NiRTTI_ctor@f4m_142af4690@@YAXPEAUTypeRegistration@1@PEBDPEAUTypeInfo@1@@Z": "??0NiRTTI@@QEAA@PEBDPEBV0@@Z",
-"?QEmptyString_2_destroy_empty@f4m_141cadd80@@YAXXZ": "??__Fempty@?1??QEmptyString@BSFixedString@@SAAEBV1@XZ@YAXXZ",
-"?atexit_f@f4m_141cadd80@@YAPEAXP6AXXZ@Z": "atexit",
-"?atexit_f@f4m_142af4660@@YAHP6AXXZ@Z": "atexit",
-"?destroy_TagS@f4m_142af4660@@YAXXZ": "`dynamic atexit destructor for 'BSXFlags::TagS''",
-"?destroy_TagS@f4m_142bfe4e0@@YAXXZ": "`dynamic atexit destructor for 'BSXFlags::TagS''",
 "?init_ms_RTTI@f4m_142af4690@@YAXXZ": "`dynamic initializer for 'BSXFlags::ms_RTTI''"
 }
 }

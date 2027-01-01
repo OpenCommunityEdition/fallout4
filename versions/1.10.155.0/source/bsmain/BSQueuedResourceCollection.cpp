@@ -1,3 +1,5 @@
+#include <string.h>
+#include "bscore/win32/bsstring_win32.h"
 #include "bsmain/bsqueuedresourcecollection.h"
 #include "bsmain/iomanager.h"
 #include "bsmain/iomanagerdef.h"
@@ -12,6 +14,11 @@ BSQueuedResourceCollectionBase::BSQueuedResourceCollectionBase(IO_TASK_PRIORITY 
                                                                QueuedFile(aePriority, apParent, abPausable), uiBusyCount(0),
                                                                ePreviousPriority(IO_TASK_PRIORITY_VERY_LOW), bWarnOnError(true) {
     BeginQueuing();
+}
+
+bool BSQueuedResourceCollectionBase::GetDescription(char *apDescription, unsigned int aiSize) const {
+    BSstrncpy(apDescription, "Queued resource collection", aiSize);
+    return false;
 }
 
 void BSQueuedResourceCollectionBase::Cancel(BS_TASK_STATE aePreviousState, void *apTaskOwner) {

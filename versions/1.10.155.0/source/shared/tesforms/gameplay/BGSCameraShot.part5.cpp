@@ -864,22 +864,6 @@ void init_HandleManagerLock()
 }
 }   // namespace f4m_1429cf6e0
 
-// @f4 0x1429cf720
-// `anonymous namespace'::`dynamic initializer for 'CamShotContext''   bgscamerashot.cpp:160
-namespace f4m_1429cf730 {
-void BGSCameraShotContext_ctor(void* object);
-void atexit_f(void (*callback)());
-void destroy_CamShotContext();
-extern uint64_t DAT_1459d9890;
-
-// Runs the setup routine on the static object, then hands the completion
-// callback to the registrar.
-void init_CamShotContext() {
-    BGSCameraShotContext_ctor(&DAT_1459d9890);
-    atexit_f(destroy_CamShotContext);
-}
-}   // namespace f4m_1429cf730
-
 // @f4 0x1429cfb30
 // `anonymous namespace'::`dynamic initializer for 'sCameraShotFactory''   bgscamerashot.cpp:157
 namespace f4m_1429cfb40 {
@@ -896,14 +880,3 @@ void init_sCameraShotFactory()
 	atexit_f(destroy_sCameraShotFactory);
 }
 }   // namespace f4m_1429cfb40
-
-// @f4 0x142b6b620
-// `anonymous namespace'::`dynamic atexit destructor for 'CamShotContext''
-namespace f4m_142b6b630 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char DAT_1459d9890;
-void BGSCameraShotContext_dtor(void *object);
-
-void destroy_CamShotContext_2() { BGSCameraShotContext_dtor(&DAT_1459d9890); }
-}   // namespace f4m_142b6b630

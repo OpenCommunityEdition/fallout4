@@ -1001,24 +1001,6 @@ void AllocatorArray::BSScrapArray_dtor()
 }
 }   // namespace f4m_140d1c720
 
-// @f4 0x140d1c820
-// BGSImpactManager::SoundHandlePool::~SoundHandlePool
-namespace f4m_140d1c830 {
-struct Arr : BSTArrayHeapAllocator { BSTArrayBase base; };
-void BSTArrayBase_dtor(BSTArrayBase* base);
-void BSTArrayHeapAllocator_dtor(Arr* self);
-// Frees the array's block, zeroes its size, and runs the base destructors.
-void BGSImpactManager_SoundHandlePool_dtor(Arr* self)
-{
-    if (self->data) {
-        self->Deallocate();
-        self->base.size = 0;
-    }
-    BSTArrayBase_dtor(&self->base);
-    BSTArrayHeapAllocator_dtor(self);
-}
-}   // namespace f4m_140d1c830
-
 // @f4 0x140d1c9d0
 // `anonymous namespace'::FindImpactEffectFunctor::operator()   bgsimpactmanager.cpp:692
 namespace f4m_140d1c9e0 {
@@ -1264,53 +1246,6 @@ void init_MaxKeyValue_5()
 }
 }   // namespace f4m_142a9e500
 
-// @f4 0x142a9e500
-// `anonymous namespace'::`dynamic initializer for 'CollisionPool''   bgsimpactmanager.cpp:55
-namespace f4m_142a9e510 {
-extern unsigned char DAT_145a73ac8[];
-void BGSImpactManager_SoundHandlePool_ctor(void*, int);
-void atexit_f(void (*)());
-void destroy_CollisionPool();
-
-void init_CollisionPool()
-{
-    BGSImpactManager_SoundHandlePool_ctor(DAT_145a73ac8, 6);
-    atexit_f(destroy_CollisionPool);
-}
-}   // namespace f4m_142a9e510
-
-// @f4 0x142a9e570
-// `anonymous namespace'::`dynamic initializer for 'DefaultWaterName''   bgsimpactmanager.cpp:58
-namespace f4m_142a9e580 {
-class BSFixedString;
-
-extern BSFixedString DefaultWaterName_f;
-extern void BSFixedString_ctor(BSFixedString* value, const char* text);
-extern void destroy_DefaultWaterName();
-extern int atexit_f(void (*cleanup)());
-
-void init_DefaultWaterName()
-{
-    BSFixedString_ctor(&DefaultWaterName_f, "Water");
-    atexit_f(destroy_DefaultWaterName);
-}
-}   // namespace f4m_142a9e580
-
-// @f4 0x142a9e5b0
-// `anonymous namespace'::`dynamic initializer for 'NPCFootPool''   bgsimpactmanager.cpp:54
-namespace f4m_142a9e5c0 {
-extern unsigned char DAT_145a73ab0[];
-void BGSImpactManager_SoundHandlePool_ctor(void*, int);
-void atexit_f(void (*)());
-void destroy_NPCFootPool();
-
-void init_NPCFootPool()
-{
-    BGSImpactManager_SoundHandlePool_ctor(DAT_145a73ab0, 8);
-    atexit_f(destroy_NPCFootPool);
-}
-}   // namespace f4m_142a9e5c0
-
 // @f4 0x142bd8ec0
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSRes
 namespace f4m_142bd8ed0 {
@@ -1330,70 +1265,3 @@ void destroy_MaxKeyValue_5()
 {
 }
 }   // namespace f4m_142bd8ee0
-
-// @f4 0x142bd8ee0
-// `anonymous namespace'::`dynamic atexit destructor for 'CollisionPool''
-namespace f4m_142bd8ef0 {
-// A global array: the heap block, then the count.  src: modding community (BSTArray layout)
-struct GlobalArray {
-    BSTArrayHeapAllocator heap;
-    BSTArrayBase base;
-};
-
-extern GlobalArray DAT_145a73ac8;
-void BSTArray_DestructItems(GlobalArray* array, uint32_t first, uint32_t count);
-// The array halves' destructors.  src: BSTArray.h note
-void BSTArrayBase_dtor(BSTArrayBase* base);
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// Exit: destroys the elements, frees the block and tears the array down.
-void destroy_CollisionPool()
-{
-    if (DAT_145a73ac8.heap.data) {
-        BSTArray_DestructItems(&DAT_145a73ac8, 0, DAT_145a73ac8.base.size);
-        DAT_145a73ac8.heap.Deallocate();
-        DAT_145a73ac8.base.size = 0;
-    }
-    BSTArrayBase_dtor(&DAT_145a73ac8.base);
-    BSTArrayHeapAllocator_dtor(&DAT_145a73ac8.heap);
-}
-}   // namespace f4m_142bd8ef0
-
-// @f4 0x142bd8f40
-// `anonymous namespace'::`dynamic atexit destructor for 'DefaultWaterName''
-namespace f4m_142bd8f50 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char DefaultWaterName_f;
-void BSFixedString_dtor(void *object);
-
-void destroy_DefaultWaterName() { BSFixedString_dtor(&DefaultWaterName_f); }
-}   // namespace f4m_142bd8f50
-
-// @f4 0x142bd8f50
-// `anonymous namespace'::`dynamic atexit destructor for 'NPCFootPool''
-namespace f4m_142bd8f60 {
-// A global array: the heap block, then the count.  src: modding community (BSTArray layout)
-struct GlobalArray {
-    BSTArrayHeapAllocator heap;
-    BSTArrayBase base;
-};
-
-extern GlobalArray DAT_145a73ab0;
-void BSTArray_DestructItems(GlobalArray* array, uint32_t first, uint32_t count);
-// The array halves' destructors.  src: BSTArray.h note
-void BSTArrayBase_dtor(BSTArrayBase* base);
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// Exit: destroys the elements, frees the block and tears the array down.
-void destroy_NPCFootPool()
-{
-    if (DAT_145a73ab0.heap.data) {
-        BSTArray_DestructItems(&DAT_145a73ab0, 0, DAT_145a73ab0.base.size);
-        DAT_145a73ab0.heap.Deallocate();
-        DAT_145a73ab0.base.size = 0;
-    }
-    BSTArrayBase_dtor(&DAT_145a73ab0.base);
-    BSTArrayHeapAllocator_dtor(&DAT_145a73ab0.heap);
-}
-}   // namespace f4m_142bd8f60

@@ -3,53 +3,6 @@
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
 
-// @f4 0x14289a6e0
-// BSFogProperty::BSFogProperty   bsfogproperty.cpp:35
-namespace f4m_14289a6f0 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-    uint8_t pad8[0x24];
-    float m2c; // +0x2c
-    uint8_t pad30[0x18];
-    float m48; // +0x48
-    int m4c; // +0x4c
-    void* m50; // +0x50
-    void* m58; // +0x58
-    void* m60; // +0x60
-    void* m68; // +0x68
-    void* m70; // +0x70
-    int m78; // +0x78
-    int m7c; // +0x7c
-    int m80; // +0x80
-};
-
-extern unsigned char DAT_14309a8c8[];
-void NiPlane_ctor(void*);
-void NiFogProperty_ctor(void*);
-
-void* BSFogProperty_ctor(Object* apArg1)
-{
-    NiFogProperty_ctor(apArg1);
-    apArg1->m0 = DAT_14309a8c8;
-    apArg1->m50 = 0;
-    NiPlane_ctor(&apArg1->m58);
-    (&apArg1->m68)[0] = 0;
-    apArg1->m70 = 0;
-    apArg1->m78 = 0;
-    float value = apArg1->m2c;
-    apArg1->m58 = 0;
-    apArg1->m60 = 0;
-    apArg1->m4c = 0x48200000;
-    apArg1->m7c = 0x3f800000;
-    apArg1->m48 = (1.0f - (value * 0.83f)) * 1.6384e+05f;
-    apArg1->m80 = 0x3f800000;
-    return apArg1;
-}
-}   // namespace f4m_14289a6f0
-
 // @f4 0x142b4f4f0
 // `dynamic initializer for 'BSFogProperty::ms_RTTI''   bsfogproperty.cpp:25
 namespace f4m_142b4f500 {

@@ -14,6 +14,13 @@ class __declspec(dllexport) hknpPairCollisionFilter;
 #include "havok/source/common/base/types/hkrefptr.h"
 #include "havok/source/physics/physics/collide/filter/hknpcollisionfilter.h"
 
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
+
 // A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
 template <class Class, class Type>
 struct EmitConversion {
@@ -43,7 +50,9 @@ template void * hkMapBase<hknpPairCollisionFilter::Key, unsigned int, hknpPairCo
 template int hkMapBase<hknpPairCollisionFilter::Key, unsigned int, hknpPairCollisionFilter::MapOperations>::getSize() const;
 template unsigned int hkMapBase<hknpPairCollisionFilter::Key, unsigned int, hknpPairCollisionFilter::MapOperations>::getValue(Dummy *) const;
 template hkBool hkMapBase<hknpPairCollisionFilter::Key, unsigned int, hknpPairCollisionFilter::MapOperations>::hasKey(hknpPairCollisionFilter::Key) const;
+template struct Emit<unsigned int (*)(hknpPairCollisionFilter::Key, unsigned int), &hknpPairCollisionFilter::MapOperations::hash>;
 template unsigned int hkMap<hknpPairCollisionFilter::Key, unsigned int, hknpPairCollisionFilter::MapOperations, hkContainerHeapAllocator>::insert(hknpPairCollisionFilter::Key, unsigned int);
+template struct Emit<void (*)(hknpPairCollisionFilter::Key &), &hknpPairCollisionFilter::MapOperations::invalidate>;
 template unsigned int hkMapBase<hknpPairCollisionFilter::Key, unsigned int, hknpPairCollisionFilter::MapOperations>::isPower2(unsigned int);
 template hkBool hkMapBase<hknpPairCollisionFilter::Key, unsigned int, hknpPairCollisionFilter::MapOperations>::isValid(Dummy *) const;
 template void hkMap<hknpPairCollisionFilter::Key, unsigned int, hknpPairCollisionFilter::MapOperations, hkContainerHeapAllocator>::reserve(int);

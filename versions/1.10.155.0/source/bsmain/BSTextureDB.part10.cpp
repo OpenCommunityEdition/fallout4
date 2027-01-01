@@ -15,18 +15,6 @@
 #include "BSTArray.h"
 #include "MemoryManager.h"
 
-// @f4 0x141c95d00
-// BSTextureDB::NameContext::NameContext   bstexturedb.cpp:26
-namespace f4m_141c95d10 {
-void* BSResource_PrepareName(void* apBuffer, int aiSize, const char* apName, const char* apPrefix);
-
-void* BSTextureDB_NameContext_ctor(char* apThis, const char* apName)
-{
-	*reinterpret_cast<void**>(apThis + 0x108) = BSResource_PrepareName(apThis, 0x104, apName, "textures\\");
-	return apThis;
-}
-}   // namespace f4m_141c95d10
-
 // @f4 0x141c95e80
 // BSTextureDB::KillSDM   bstexturedb.cpp:216
 namespace f4m_141c95e90 {
@@ -1211,27 +1199,6 @@ BSTextureDB_QueuedHandles* ConstructBSTextureDB_QueuedHandles(BSTextureDB_Queued
 }
 }   // namespace f4m_141c97a50
 
-// @f4 0x141c98160
-// BSTextureDB::QueuedHandles::GetDescription   bstexturedb.cpp:453
-namespace f4m_141c98170 {
-int FormatTextBuffer(char* buffer, unsigned __int64 bufferSize, const char* format, ...);
-
-// A task queue whose queued count sits at +0xc0.  src: STRING "Queued %u queued Textures."
-struct TextureQueue {
-    char unknown000[0xc0];
-    unsigned int queuedCount;
-
-    bool BSTextureDB_QueuedHandles_GetDescription(char* buffer, unsigned int bufferSize);
-};
-
-// Writes the queue's status line.
-bool TextureQueue::BSTextureDB_QueuedHandles_GetDescription(char* buffer, unsigned int bufferSize)
-{
-    FormatTextBuffer(buffer, bufferSize, "Queued %u queued Textures.", queuedCount);
-    return true;
-}
-}   // namespace f4m_141c98170
-
 // @f4 0x141c98190
 // BSTextureDB::QueuedHandles::DoOnRequeue   bstexturedb.cpp:458
 namespace f4m_141c981a0 {
@@ -2325,62 +2292,6 @@ uint32_t QueuedResourceList_141c99170::DrainPending_141c99170() {
     return pendingCount;
 }
 }   // namespace f4m_141c99170
-
-// @f4 0x141c995d0
-// BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTra   bstlocklessqueue.h:386
-namespace f4m_141c995e0 {
-struct _141c995e0_Entry {
-    int64_t f00;
-    int64_t f08;
-    uint64_t f10[6];
-    _141c995e0_Entry() : f00(-1), f08(-1) {
-        f10[0] = 0;
-        f10[1] = 0;
-        f10[2] = 0;
-        f10[3] = 0;
-        f10[4] = 0;
-        f10[5] = 0;
-    }
-};
-
-struct _141c995e0_Ring {
-    void* buf[2048];
-    volatile long f10000;
-    uint8_t pad0[0x7c];
-    volatile long f10080;
-    uint8_t pad1[0x7c];
-    volatile long f10100;
-    uint8_t pad2[0x7c];
-    volatile long f10180;
-    uint8_t pad3[0x7c];
-
-    _141c995e0_Ring() {
-        memset(buf, 0, sizeof(buf));
-        f10000 = 0;
-        f10100 = 0;
-        f10080 = 0;
-        f10180 = 0;
-    }
-};
-
-extern "C" void BSTLocklessQueue_PtrMultiProdCons_Add(_141c995e0_Ring* r, _141c995e0_Entry* e);
-
-struct LockFreeEntryMap_141c995e0 {
-    _141c995e0_Entry entries[1024];
-    _141c995e0_Ring ring1;
-    _141c995e0_Ring ring2;
-
-    LockFreeEntryMap_141c995e0();
-};
-
-// Initializes the lock-free entry map and enqueues all 1024 free entries.
-// src: reasoned name
-LockFreeEntryMap_141c995e0::LockFreeEntryMap_141c995e0() {
-    for (int i = 0; i < 1024; ++i) {
-        BSTLocklessQueue_PtrMultiProdCons_Add(&ring2, &entries[i]);
-    }
-}
-}   // namespace f4m_141c995e0
 
 // @f4 0x141c99ff0
 // BSTextureDB::`anonymous namespace'::NiTextureDBForwarded::`scalar deleting destructor'

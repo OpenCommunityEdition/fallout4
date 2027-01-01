@@ -5,16 +5,30 @@
 #include "scaleform/gfx/gfx_resource.h"
 #include "scaleform/kernel/sf_memory.h"
 #include "scaleform/kernel/sf_memoryheap.h"
+#include "scaleform/kernel/sf_refcount.h"
+#include "scaleform/kernel/sf_string.h"
 #include "scaleform/render/render_color.h"
 #include "scaleform/render/render_context.h"
+#include "scaleform/render/render_matrix2x4.h"
 #include "scaleform/render/render_treenode.h"
 #include "scaleform/render/render_treetext.h"
+#include "scaleform/render/render_types2d.h"
 #include "scaleform/render/text/text_core.h"
 #include "scaleform/src/gfx/gfx_drawtext.h"
 
 namespace Scaleform { namespace GFx {
 
 DrawTextManagerImpl::DrawTextManagerImpl() : RTFlags(0), RenderContext(Memory::pGlobalHeap) {}
+
+}}  // namespace Scaleform::GFx
+
+Scaleform::GFx::DrawTextManagerImpl::~DrawTextManagerImpl() {
+    DispHandle.Clear();
+    pRootNode.Clear();
+    RenderContext.Shutdown(true);
+}
+
+namespace Scaleform { namespace GFx {
 
 void DrawTextManagerImpl::ShutdownRendering(bool abValue) {
     RenderContext.Shutdown(abValue);
@@ -31,6 +45,41 @@ String DrawTextImpl::GetText() const {
 String DrawTextImpl::GetHtmlText() const {
     return pTextNode->GetHtmlText();
 }
+
+}}  // namespace Scaleform::GFx
+
+void Scaleform::GFx::DrawTextImpl::SetRect(const Scaleform::Render::Rect<float> &apArg2) {
+    Scaleform::Render::Rect<float> kRect;
+    Scaleform::Render::TreeText *pTreeText;
+    pTreeText = pTextNode;
+    kRect.x1 = apArg2.x1 * 20.0f;
+    kRect.y1 = apArg2.y1 * 20.0f;
+    kRect.x2 = apArg2.x2 * 20.0f;
+    kRect.y2 = apArg2.y2 * 20.0f;
+    pTreeText->SetBounds(kRect);
+}
+
+Scaleform::Render::Rect<float> Scaleform::GFx::DrawTextImpl::GetRect() const {
+    Scaleform::Render::Rect<float> *pRect = &(*pTextNode).GetBounds();
+    return Scaleform::Render::Rect<float>(pRect->x1 * 0.05f, pRect->y1 * 0.05f, pRect->x2 * 0.05f, pRect->y2 * 0.05f);
+}
+
+void Scaleform::GFx::DrawTextImpl::SetMatrix(const Scaleform::Render::Matrix2x4<float> &matrix) {
+    Scaleform::Render::Matrix2x4<float> m;
+    m.M[0][0] = matrix.M[0][0];
+    m.M[0][1] = matrix.M[0][1];
+    m.M[0][2] = matrix.M[0][2];
+    m.M[0][3] = matrix.M[0][3];
+    m.M[1][0] = matrix.M[1][0];
+    m.M[1][1] = matrix.M[1][1];
+    m.M[1][2] = matrix.M[1][2];
+    m.M[1][3] = matrix.M[1][3];
+    m.M[0][3] *= 20.0f;
+    m.M[1][3] *= 20.0f;
+    (*pTextNode).SetMatrix(m);
+}
+
+namespace Scaleform { namespace GFx {
 
 void DrawTextImpl::SetColor(Render::Color aColor, unsigned __int64 aiValue, unsigned __int64 aiValue2) {
     pTextNode->SetColor(aColor, aiValue, aiValue2);
@@ -119,6 +168,22 @@ void DrawTextManager::ClearBeginDisplayInvokedFlag() {
 bool DrawTextManager::IsBeginDisplayInvokedFlagSet() const {
     return (pImpl->RTFlags & 1) != 0;
 }
+
+}}  // namespace Scaleform::GFx
+
+Scaleform::GFx::DrawTextManager::TextParams::TextParams() {
+    TextColor = Scaleform::Render::Color(0, 0, 0, 255);
+    HAlignment = DrawText::Align_Left;
+    VAlignment = DrawText::VAlign_Top;
+    FontStyle = DrawText::Normal;
+    FontSize = 12.0f;
+    FontName = "Times New Roman";
+    Underline = false;
+    Multiline = true;
+    WordWrap = true;
+}
+
+namespace Scaleform { namespace GFx {
 
 void DrawTextManager::SetDefaultTextParams(const DrawTextManager::TextParams &arTextParams) {
     DrawTextManagerImpl *pImpl2 = pImpl;

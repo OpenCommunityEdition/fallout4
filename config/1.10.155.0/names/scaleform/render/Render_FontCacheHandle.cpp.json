@@ -1,14 +1,8 @@
 {
 "2": {
 "?CleanUpFont@GlyphCache@Render@Scaleform@f4m_142423890@@QEAAXPEAVFontCacheHandle@234@@Z": "?CleanUpFont@GlyphCache@Render@Scaleform@@QEAAXPEAVFontCacheHandle@23@@Z",
-"?CleanUpFont@GlyphCache@Render@Scaleform@f4m_142423a00@@QEAAXPEAVFontCacheHandle@234@@Z": "?CleanUpFont@GlyphCache@Render@Scaleform@@QEAAXPEAVFontCacheHandle@23@@Z",
 "?DestroyAllFonts@FontCacheHandleManager@Render@Scaleform@f4m_142423890@@QEAAXXZ": "?DestroyAllFonts@FontCacheHandleManager@Render@Scaleform@@QEAAXXZ",
 "?MergeCacheSlots@GlyphCache@Render@Scaleform@f4m_142423890@@QEAAXXZ": "?MergeCacheSlots@GlyphCache@Render@Scaleform@@QEAAXXZ",
-"?MergeCacheSlots@GlyphCache@Render@Scaleform@f4m_142423a00@@QEAAXXZ": "?MergeCacheSlots@GlyphCache@Render@Scaleform@@QEAAXXZ",
-"?ProcessKillList@FontCacheHandleManager@Render@Scaleform@f4m_142423a00@@QEAAXXZ": "?ProcessKillList@FontCacheHandleManager@Render@Scaleform@@QEAAXXZ",
-"?RegisterFont@FontCacheHandleManager@Render@Scaleform@f4m_142423ad0@@QEAAPEAVFontCacheHandle@234@PEAVFont@234@@Z": "?RegisterFont@FontCacheHandleManager@Render@Scaleform@@QEAAPEAVFontCacheHandle@23@PEAVFont@23@@Z",
-"?Scaleform_Memory_pGlobalHeap@Render@Scaleform@f4m_142423a00@@3PEAVMemoryHeap@23@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",
-"?Scaleform_RefCountImpl_AddRef@RefCountImpl@Scaleform@f4m_142423ad0@@QEAAXXZ": "?AddRef@RefCountImpl@Scaleform@@QEAAXXZ",
 "Scaleform_Memory_pGlobalHeap": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",
 "Scaleform_RefCountImpl_Release": "?Release@RefCountImpl@Scaleform@@QEAAXXZ"
 },
@@ -22,7 +16,6 @@
 "?Render_Matrix3x4_Identity@f4m_142b37e50@@3UMatrix3x4@1@A": "?Identity@?$Matrix3x4@M@Render@Scaleform@@2V123@A",
 "?Scaleform_Memory_pGlobalHeap@f4m_142423be0@@3PEAXEA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",
 "?Scaleform_RefCountImpl_Release@f4m_142423be0@@YAXPEAX@Z": "?Release@RefCountImpl@Scaleform@@QEAAXXZ",
-"?Scaleform_RefCountImpl_Release@f4m_142423d50@@YAXPEAX@Z": "?Release@RefCountImpl@Scaleform@@QEAAXXZ",
-"?fontLost@FontCacheHandleManager@Render@Scaleform@f4m_142423cb0@@QEAAXPEAVFontCacheHandleRef@234@@Z": "?fontLost@FontCacheHandleManager@Render@Scaleform@@AEAAXPEAVFontCacheHandleRef@23@@Z"
+"?Scaleform_RefCountImpl_Release@f4m_142423d50@@YAXPEAX@Z": "?Release@RefCountImpl@Scaleform@@QEAAXXZ"
 }
 }

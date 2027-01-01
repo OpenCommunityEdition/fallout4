@@ -1,3 +1,4 @@
+#include "bsmain/bspointerhandle.h"
 #include "game/ai/actor.h"
 #include "game/ai/actorstate.h"
 #include "game/ai/combat/combataiformulas.h"
@@ -87,6 +88,10 @@ void CombatBehaviorTreeFlight::Initialize() {
 }
 
 CombatBehaviorTreeFlight FlightTree;
+
+DiveBombPathController::DiveBombPathController() {}
+
+DiveBombPathController::DiveBombPathController(BSPointerHandle<Actor> ahTarget) : hTarget(ahTarget) {}
 
 namespace {
 

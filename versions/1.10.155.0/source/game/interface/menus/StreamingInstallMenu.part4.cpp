@@ -724,24 +724,6 @@ void InitIdentityMatrix_142a8be40()
 }
 }   // namespace f4m_142a8be40
 
-// @f4 0x142a8bea0
-// `dynamic initializer for 'StreamingInstallMenu::MsgThreadHasFinishedPreLoadingVideo''   streaminginstallmenu.cpp:69
-namespace f4m_142a8beb0 {
-class BSFixedString;
-
-extern BSFixedString StreamingInstallMenu_MsgThreadHasFinishedPreLoadingVideo;
-extern BSFixedString* BSFixedString_ctor(BSFixedString* string, const char* text);
-extern int atexit_f(void (*callback)());
-extern void destroy_MsgThreadHasFinishedPreLoadingVideo();
-
-// src: The initializer's string literal supplies the name.
-void InitializeMsgFinishedPreLoadingVideoFixedString()
-{
-    BSFixedString_ctor(&StreamingInstallMenu_MsgThreadHasFinishedPreLoadingVideo, "MsgFinishedPreLoadingVideo");
-    atexit_f(destroy_MsgThreadHasFinishedPreLoadingVideo);
-}
-}   // namespace f4m_142a8beb0
-
 // @f4 0x142a8bed0
 // `dynamic initializer for 'StreamingInstallMenu::VideoToPlay''   streaminginstallmenu.cpp:65
 namespace f4m_142a8bee0 {
@@ -823,17 +805,6 @@ void DestroyNiPtrArray_142bd0b50() {
     }
 }
 }   // namespace f4m_142bd0b50
-
-// @f4 0x142bd0bc0
-// `dynamic atexit destructor for 'StreamingInstallMenu::MsgThreadHasFinishedPreLoadingVideo''
-namespace f4m_142bd0bd0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char StreamingInstallMenu_MsgThreadHasFinishedPreLoadingVideo;
-void BSFixedString_dtor(void *object);
-
-void destroy_MsgThreadHasFinishedPreLoadingVideo() { BSFixedString_dtor(&StreamingInstallMenu_MsgThreadHasFinishedPreLoadingVideo); }
-}   // namespace f4m_142bd0bd0
 
 // @f4 0x142bd0bd0
 // `dynamic atexit destructor for 'StreamingInstallMenu::VideoToPlay''

@@ -90,63 +90,6 @@ void hknpHybridBroadPhase::update(hknpBody* bodies, hknpBroadPhase::UpdateMode m
 }
 }   // namespace f4m_14178b0a0
 
-// @f4 0x14178b5b0
-// hknpHybridBroadPhase::getExtents   hknphybridbroadphase.cpp:604
-namespace f4m_14178b5c0 {
-// src: PC_PDB_2019 0x14178b5c0
-
-struct hkAabb16 {
-    unsigned short m_min[3];
-    unsigned short m_key;
-    unsigned short m_max[3];
-    unsigned short m_key1;
-};
-
-struct hknpHybridAabbTree {
-    char* m_nodes;
-    char m_pad0[0x20 - 8];
-    int m_rootIdx;
-};
-
-class hknpHybridBroadPhase {
-public:
-    virtual void getExtents(hkAabb16& extents) const;
-
-    char m_pad0[0x8];
-    hknpHybridAabbTree* m_trees[8];
-    char m_pad1[0x60 - 0x50];
-    int m_numLayers;
-};
-
-void hknpHybridBroadPhase::getExtents(hkAabb16& extents) const
-{
-    extents.m_min[0] = extents.m_min[1] = extents.m_min[2] = 0xFFFF;
-    extents.m_key = 0;
-    extents.m_max[0] = extents.m_max[1] = extents.m_max[2] = 0;
-    extents.m_key1 = 0;
-
-    for (unsigned char i = 0; i < m_numLayers; ++i)
-    {
-        hknpHybridAabbTree const* pTree = m_trees[i];
-        int const iNode = pTree->m_rootIdx;
-        if (iNode == 0x7FFFFFFF)
-            continue;
-
-        hkAabb16 const* pNode = (hkAabb16 const*)(pTree->m_nodes + ((size_t)iNode << 5));
-        if (!pNode)
-            continue;
-
-        extents.m_max[0] = (extents.m_max[0] > pNode->m_max[0]) ? extents.m_max[0] : pNode->m_max[0];
-        extents.m_max[1] = (extents.m_max[1] > pNode->m_max[1]) ? extents.m_max[1] : pNode->m_max[1];
-        extents.m_max[2] = (extents.m_max[2] > pNode->m_max[2]) ? extents.m_max[2] : pNode->m_max[2];
-        extents.m_min[0] = (extents.m_min[0] < pNode->m_min[0]) ? extents.m_min[0] : pNode->m_min[0];
-        extents.m_min[1] = (extents.m_min[1] < pNode->m_min[1]) ? extents.m_min[1] : pNode->m_min[1];
-        unsigned short minZ = pNode->m_min[2];
-        extents.m_min[2] = (extents.m_min[2] < minZ) ? extents.m_min[2] : minZ;
-    }
-}
-}   // namespace f4m_14178b5c0
-
 // @f4 0x14178b690
 // hknpHybridBroadPhase::findAllPairs   hknphybridbroadphase.cpp:537
 namespace f4m_14178b6a0 {

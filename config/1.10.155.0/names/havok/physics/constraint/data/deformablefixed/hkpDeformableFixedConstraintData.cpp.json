@@ -10,7 +10,6 @@
 "?DAT_143828660@f4m_14192baa0@@3T__m128@@B": "?g_vectorfConstants@@3QBT__m128@@B+0x210",
 "?hkpDeformableFixedConstraintData_Atoms_ctor@f4m_14192c080@@YAPEAUInitObject_14192c080@1@PEAU21@@Z": "??0Atoms@hkpDeformableFixedConstraintData@@QEAA@XZ",
 "?hkpDeformableFixedConstraintData_getRuntimeInfo@f4m_14192c060@@YAXPEAXEPEAUResult_14192c060@1@@Z": "?getRuntimeInfo@hkpDeformableFixedConstraintData@@UEBAXVhkBool@@AEAURuntimeInfo@hkpConstraintData@@@Z",
-"?hkpDeformableFixedConstraintData_setInBodySpace@f4m_14192bbb0@@YAXPEAUTransform_14192bbb0@1@PEBUMatrix_14192bbb0@1@1@Z": "?setInBodySpace@hkpDeformableFixedConstraintData@@QEAAXAEBVhkTransformf@@0@Z",
 "?setInWorldSpace@hkpDeformableFixedConstraintData@f4m_14192bc10@@QEAAXAEBVhkTransformf@@000@Z": "?setInWorldSpace@hkpDeformableFixedConstraintData@@QEAAXAEBVhkTransformf@@000@Z",
 "DAT_142c4a7c0": "??_7hkBaseObject@@6B@",
 "hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A"

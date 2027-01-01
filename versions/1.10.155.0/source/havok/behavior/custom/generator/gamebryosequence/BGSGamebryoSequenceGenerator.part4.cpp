@@ -7,21 +7,6 @@
 #include "havok_base.h"
 #include <xmmintrin.h>
 
-// @f4 0x14171d6e0
-// BGSGamebryoSequenceTrigger::BGSGamebryoSequenceTrigger   bgsgamebryosequencegenerator.cpp:45
-namespace f4m_14171d6f0 {
-// src: PC_PDB_2019 0x14171d6f0  BGSGamebryoSequenceTrigger::BGSGamebryoSequenceTrigger(float afTime, int aiEventID)
-struct hkbEventBase { int m_iEventId; int m_pad; void* m_pEvent; };
-struct hkbEventProperty : hkbEventBase { hkbEventProperty(int id) { m_iEventId = id; m_pEvent = 0; } };
-struct BGSGamebryoSequenceTrigger {
-    float m_fTime;
-    hkbEventProperty m_Event;
-    BGSGamebryoSequenceTrigger(float afTime, int aiEventID);
-};
-BGSGamebryoSequenceTrigger::BGSGamebryoSequenceTrigger(float afTime, int aiEventID)
-    : m_fTime(afTime), m_Event(aiEventID) {}
-}   // namespace f4m_14171d6f0
-
 // @f4 0x14171d830
 // BGSGamebryoSequenceTrigger::BGSGamebryoSequenceTrigger   bgsgamebryosequencegenerator.cpp:61
 namespace f4m_14171d840 {
@@ -513,29 +498,6 @@ BGSGamebryoSequenceGenerator::BGSGamebryoSequenceGenerator(const BGSGamebryoSequ
     m30 = 0;
 }
 }   // namespace f4m_14171e160
-
-// @f4 0x14171e500
-// BGSGamebryoSequenceGenerator::`scalar deleting destructor'
-namespace f4m_14171e510 {
-void BGSGamebryoSequenceGenerator_dtor(void* object);
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
-extern unsigned long hkMemoryRouter_s_memoryRouter;
-typedef void (*FreePhysicsStorage)(void*, void*, uint32_t);
-
-// src: RTTI BGSGamebryoSequenceGenerator; REASONED destroys the object and conditionally releases its storage.
-void* DeleteBGSGamebryoSequenceGenerator(void* object, uint32_t flags) {
-    BGSGamebryoSequenceGenerator_dtor(object);
-    if (flags & 1) {
-        uint16_t storedSize = *reinterpret_cast<uint16_t*>(static_cast<unsigned char*>(object) + 0xA);
-        const uint32_t size = storedSize == 0xFFFF ? 184 : storedSize;
-        auto context = static_cast<unsigned char*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        void* allocator = *reinterpret_cast<void**>(context + 0x58);
-        auto methods = *static_cast<FreePhysicsStorage**>(allocator);
-        methods[2](allocator, object, size);
-    }
-    return object;
-}
-}   // namespace f4m_14171e510
 
 // @f4 0x14171e910
 // hkbGeneratorOutput::clearPoseData   hkbgeneratoroutput.inl:440

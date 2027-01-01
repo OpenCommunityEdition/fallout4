@@ -1465,48 +1465,6 @@ void BSTScatterTableBase_ForEachImpl(const TargetTable* apTable, const AddToIdMa
 }
 }   // namespace f4m_1416f7400
 
-// @f4 0x1416f7a30
-// BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<hkRefPtr<hkbBehaviorGraph::GlobalTransitionData>,128,0>,hkRefPtr<hkbBehaviorGraph::GlobalTransitionData>,64,0>::ObjQueueBase<BSTLockle   bstlocklessqueue.h:386
-namespace f4m_1416f7a40 {
-struct GlobalTransitionDataQueueItem {
-    void* object;
-
-    GlobalTransitionDataQueueItem() : object(0) {}
-};
-
-struct GlobalTransitionDataPointerQueue {
-    GlobalTransitionDataQueueItem* entries[128];
-    __declspec(align(128)) volatile unsigned int start;
-    __declspec(align(128)) volatile unsigned int fetched;
-    __declspec(align(128)) volatile unsigned int end;
-    __declspec(align(128)) volatile unsigned int allocated;
-
-    GlobalTransitionDataPointerQueue() {
-        memset(entries, 0, sizeof(entries));
-        start = 0;
-        end = 0;
-        fetched = 0;
-        allocated = 0;
-    }
-};
-
-extern void BSTLocklessQueue_PtrMultiProdCons_Add(GlobalTransitionDataPointerQueue* queue, GlobalTransitionDataQueueItem* item);
-
-// src: Reasoned from the GlobalTransitionDataQueuePolicy caller and the BSTLocklessQueue object layout.
-struct GlobalTransitionDataObjectQueue {
-    GlobalTransitionDataQueueItem data[64];
-    GlobalTransitionDataPointerQueue queued;
-    GlobalTransitionDataPointerQueue free;
-
-    GlobalTransitionDataObjectQueue();
-};
-
-GlobalTransitionDataObjectQueue::GlobalTransitionDataObjectQueue() {
-    for (unsigned int i = 0; i != 64; ++i)
-        BSTLocklessQueue_PtrMultiProdCons_Add(&free, &data[i]);
-}
-}   // namespace f4m_1416f7a40
-
 // @f4 0x1416f8040
 // BShkbAnimationGraphSwapData::BShkbAnimationGraphSwapData   bsbehaviorgraphswapsingleton.cpp:202
 namespace f4m_1416f8050 {

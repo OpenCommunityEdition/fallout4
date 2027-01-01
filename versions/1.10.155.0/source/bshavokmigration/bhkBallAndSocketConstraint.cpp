@@ -19,6 +19,15 @@
 
 NiImplementRTTI(bhkBallAndSocketConstraint, bhkConstraint);
 
+void hkBallAndSocketConstraintCinfo::ApplyScale(float afScale, hkpConstraintData *apInfo) {
+    if (apInfo && afScale != 1.0f) {
+        hkpBallAndSocketConstraintData *pdata = static_cast<hkpBallAndSocketConstraintData *>(apInfo);
+        hkSimdFloat32 scale(afScale);
+        pdata->m_atoms.m_pivots.m_translationA.mul4(scale);
+        pdata->m_atoms.m_pivots.m_translationB.mul4(scale);
+    }
+}
+
 void hkBallAndSocketConstraintCinfo::LoadBinary(NiStream &arStream) {
     hkConstraintCinfo::LoadBinary(arStream);
     hkpBallAndSocketConstraintData *pd = static_cast<hkpBallAndSocketConstraintData *>(pData);

@@ -32,11 +32,14 @@ class __declspec(dllexport) hkMatrix3f;
 class __declspec(dllexport) hknpMotion;
 class __declspec(dllexport) hkQuaternionf;
 class __declspec(dllexport) hkVector4f;
+class __declspec(dllexport) hknpMotionUtil;
 struct __declspec(dllexport) hkAabb16;
 class __declspec(dllexport) hknpBodyManager;
 class __declspec(dllexport) hknpBody;
+class __declspec(dllexport) hknpBodyQualityLibrary;
 class __declspec(dllexport) hknpShape;
 class __declspec(dllexport) hkSimdFloat32;
+class __declspec(dllexport) hknpDeactivationManager;
 class __declspec(dllexport) hkIntVector;
 class __declspec(dllexport) hkHalf;
 
@@ -74,6 +77,7 @@ class __declspec(dllexport) hkHalf;
 #include "havok/physics/physics/dynamics/motion/hknpmotion.h"
 #include "havok/physics/physics/dynamics/motion/hknpmotionid.h"
 #include "havok/physics/physics/dynamics/motion/hknpmotionpropertiesid.h"
+#include "havok/physics/physics/dynamics/motion/hknpmotionutil.h"
 #include "havok/physics/physics/dynamics/simulation/deactivation/hknpdeactivationmanager.h"
 #include "havok/physics/physics/dynamics/world/commands/hknpcommands.h"
 #include "havok/physics/physics/dynamics/world/hknpworld.h"
@@ -173,9 +177,12 @@ template void hkSignal3<hknpWorld *, hknpBodyId, bool>::_fire(hknpWorld *, hknpB
 template void hkArrayBase<hkHandle<unsigned short, 65535, hknpIslandIdDiscriminant>>::_pushBack(hkMemoryAllocator &, hkHandle<unsigned short, 65535, hknpIslandIdDiscriminant> const &);
 template hkResult hkArrayBase<hknpBodyIdPair>::_reserve(hkMemoryAllocator &, int);
 template void hkArrayBase<hknpBodyIdPair>::_setSize(hkMemoryAllocator &, int);
+template struct Emit<hknpMotion & (hknpWorld::*)(hknpMotionId), &hknpWorld::accessMotionUnchecked>;
+template struct Emit<void (hknpWorld::*)(const hknpApiCommand &), &hknpWorld::addTrace>;
 template bool hkFlags<hknpBody::SpuFlagsEnum, unsigned char>::allAreSet(unsigned char) const;
 template unsigned int hkFlags<hknpShape::FlagsEnum, unsigned short>::anyIsSet(unsigned short) const;
 template unsigned int hkFlags<hknpBody::SpuFlagsEnum, unsigned char>::anyIsSet(unsigned char) const;
+template struct Emit<unsigned int (hknpWorld::*)() const, &hknpWorld::areConsistencyChecksEnabled>;
 template hknpBody const * hkArrayBase<hknpBody>::begin() const;
 template void hkFlags<hknpBody::SpuFlagsEnum, unsigned char>::clear(unsigned char);
 template void hkFlags<void, int>::clear(int);
@@ -186,13 +193,16 @@ template void hkSignal3<hknpWorld *, hknpBodyId, bool>::fire(hknpWorld *, hknpBo
 template unsigned short hkFlags<hknpBodyManager::ScheduledBodyFlagsEnum, unsigned short>::get() const;
 template unsigned char hkFlags<hknpBody::SpuFlagsEnum, unsigned char>::get() const;
 template int hkFlags<void, int>::get() const;
+template struct Emit<const hknpBodyQualityLibrary * (hknpWorld::*)() const, &hknpWorld::getBodyQualityLibrary>;
 template int hkArrayBase<hkHandle<unsigned short, 65535, hknpIslandIdDiscriminant>>::getCapacity() const;
 template int hkArrayBase<hknpBodyManager::ScheduledBodyChange>::getCapacity() const;
 template int hkArrayBase<hknpBodyIdPair>::getCapacity() const;
 template struct Emit<hkFlags<hknpShape::FlagsEnum, unsigned short> (hknpShape::*)() const, &hknpShape::getFlags>;
+template struct Emit<const hknpBody & (hknpWorld::*)(hknpBodyId) const, &hknpWorld::getSimulatedBody>;
 template int hkArrayBase<hknpBodyManager::ScheduledBodyChange>::getSize() const;
 template int hkArrayBase<hknpBodyIdPair>::getSize() const;
 template struct Emit<void (*)(const hkRotationf &, hkVector4f &), &hkQuaternion_setFromRotationFpu>;
+template struct Emit<unsigned int (hknpWorld::*)() const, &hknpWorld::isDeactivationEnabled>;
 template bool hkHandle<unsigned short, 65535, hknpIslandIdDiscriminant>::isValid() const;
 template void hkFlags<hknpBodyManager::ScheduledBodyFlagsEnum, unsigned short>::orWith(unsigned short);
 template void hkFlags<hknpBody::SpuFlagsEnum, unsigned char>::orWith(unsigned char);
@@ -203,12 +213,6 @@ template void hkArray<hknpBodyIdPair, hkContainerHeapAllocator>::setSize(int);
 template hknpBodyQualityLibrary * hkRefPtr<hknpBodyQualityLibrary>::val() const;
 template unsigned char hkHandle<unsigned char, 255, hknpBodyQualityIdBaseDiscriminant>::value() const;
 template unsigned short hkHandle<unsigned short, 65535, hknpIslandIdDiscriminant>::value() const;
-template struct Emit<hknpMotion & (hknpWorld::*)(hknpMotionId), &hknpWorld::accessMotionUnchecked>;
-template struct Emit<void (hknpWorld::*)(const hknpApiCommand &), &hknpWorld::addTrace>;
-template struct Emit<unsigned int (hknpWorld::*)() const, &hknpWorld::areConsistencyChecksEnabled>;
-template struct Emit<const hknpBodyQualityLibrary * (hknpWorld::*)() const, &hknpWorld::getBodyQualityLibrary>;
-template struct Emit<const hknpBody & (hknpWorld::*)(hknpBodyId) const, &hknpWorld::getSimulatedBody>;
-template struct Emit<unsigned int (hknpWorld::*)() const, &hknpWorld::isDeactivationEnabled>;
 
 // Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
 #pragma inline_depth(0)

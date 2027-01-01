@@ -60,38 +60,6 @@ bool lambda_b27ff77c_op_call(void* context, Entry140c5df00** item)
 }
 }   // namespace f4m_140c5df00
 
-// @f4 0x140c5e870
-// GuideEffect::CheckTarget   guideeffect.cpp:152
-namespace f4m_140c5e880 {
-struct Object;
-
-struct Object
-{
-	unsigned __int64 u0;
-};
-
-extern unsigned __int64 TESObjectREFR_pPlayerRefr;
-unsigned __int64 MagicTarget_GetTargetAsActor(unsigned __int64);
-
-unsigned char GuideEffect_CheckTarget(Object* apThis)
-{
-	unsigned __int64 v0 = apThis->u0;
-	if (v0)
-	{
-	unsigned __int64 r0 = MagicTarget_GetTargetAsActor(v0);
-	unsigned __int64 v1 = r0;
-	if (v1)
-	{
-	if (v1 == TESObjectREFR_pPlayerRefr)
-	{
-	return 1;
-	}
-	}
-	}
-	return 0;
-}
-}   // namespace f4m_140c5e880
-
 // @f4 0x140c5f2f0
 // GuideEffect::LoadGame   guideeffect.cpp:183
 namespace f4m_140c5f300 {
@@ -257,18 +225,3 @@ void GuideEffect::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
     ActiveEffect::LoadGame(apLoadGameBuffer);
 }
 }   // namespace f4m_140c5f300
-
-// @f4 0x142a960a0
-// `anonymous namespace'::`dynamic initializer for 'guideRegistrar''   guideeffect.cpp:345
-namespace f4m_142a960b0 {
-extern unsigned char DAT_145a6a370[];
-
-void GuideEffect_CheckTarget();
-void GuideEffect_Instantiate();
-void ActiveEffectFactory_AutoAERegistrar_ctor(void*, uint32_t, void (*)(), int, void (*)());
-
-void init_guideRegistrar()
-{
-    ActiveEffectFactory_AutoAERegistrar_ctor(DAT_145a6a370, 25, GuideEffect_Instantiate, 0, GuideEffect_CheckTarget);
-}
-}   // namespace f4m_142a960b0

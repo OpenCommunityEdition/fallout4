@@ -13,11 +13,6 @@
 "?computeLocalTimeFromOther@hkbGeneratorSyncInfo@f4m_1418bbe20@@QEAAXAEBV12@@Z": "?computeLocalTimeFromOther@hkbGeneratorSyncInfo@@QEAAXAEBV1@@Z"
 },
 "4": {
-"?computeActiveIntervalFraction@hkbGeneratorSyncInfo@f4m_1418bbc50@@IEBAMMMM@Z": "?computeActiveIntervalFraction@hkbGeneratorSyncInfo@@IEBAMMMM@Z",
-"?computeActiveIntervalFromOther@hkbGeneratorSyncInfo@f4m_1418bbc50@@QEAA_NAEBV12@_N@Z": "?computeActiveIntervalFromOther@hkbGeneratorSyncInfo@@QEAA_NAEBV1@_N@Z",
-"?computeLocalTimeFromOther@hkbGeneratorSyncInfo@f4m_1418bbc50@@QEAAXAEBV12@@Z": "?computeLocalTimeFromOther@hkbGeneratorSyncInfo@@QEAAXAEBV1@@Z",
-"?findNextSyncPoint@hkbGeneratorSyncInfo@f4m_1418bbc50@@IEBAXMPEBHHAEAUSyncPoint@12@@Z": "?findNextSyncPoint@hkbGeneratorSyncInfo@@IEBAXMPEBHHAEAUSyncPoint@1@@Z",
-"?findPreviousSyncPoint@hkbGeneratorSyncInfo@f4m_1418bbc50@@IEBAXMPEBHHAEAUSyncPoint@12@@Z": "?findPreviousSyncPoint@hkbGeneratorSyncInfo@@IEBAXMPEBHHAEAUSyncPoint@1@@Z",
 "?hkString_memCpy@f4m_1418bc580@@YAXPEAX0H@Z": "?memCpy@hkString@@YAXPEAXPEBXH@Z",
 "?hkbGeneratorSyncInfo_ActiveInterval_ctor@f4m_1418bba60@@YAX_K@Z": "??0ActiveInterval@hkbGeneratorSyncInfo@@QEAA@XZ",
 "?hkbGeneratorSyncInfo_ActiveInterval_ctor@f4m_1418bc580@@YAXPEAX0@Z": "??0ActiveInterval@hkbGeneratorSyncInfo@@QEAA@XZ",

@@ -11,7 +11,6 @@
 "?NiFree@f4m_141b97360@@YAXPEAX@Z": "?_NiFree@@YAXPEAX@Z",
 "?NiMalloc@f4m_141b97360@@YAPEAX_K@Z": "?_NiMalloc@@YAPEAX_K@Z",
 "?QString@BSFixedString@f4m_141b97360@@QEBAPEBDXZ": "?QString@BSFixedString@@QEBAPEBDXZ",
-"?RemoveController@NiObjectNET@f4m_141b97c30@@QEAAXPEAVNiTimeController@2@@Z": "?RemoveController@NiObjectNET@@QEAAXPEAVNiTimeController@@@Z",
 "BSReadWriteLock_LockForWrite": "?LockForWrite@BSReadWriteLock@@QEAAXXZ",
 "NiExtraDataContainer_CheckLargeSize": "?CheckLargeSize@NiExtraDataContainer@@AEBAXXZ"
 },

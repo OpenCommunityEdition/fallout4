@@ -12,7 +12,6 @@
 "?AnimationSystemUtils_RetrieveAnimationOffsetSubgraphsWithFiles@f4m_1414aeb40@@YAXPEAX@Z": "?RetrieveAnimationOffsetSubgraphsWithFiles@AnimationSystemUtils@@YAXAEAV?$BSTObjectArena@USubgraphIdentifier@@UBSTObjectArenaHeapAlloc@@$0CA@@@@Z",
 "?AnimationSystemUtils_RetrieveSpeedInfoSubgraphsWithFiles@f4m_1414aeb60@@YAX_K@Z": "?RetrieveSpeedInfoSubgraphsWithFiles@AnimationSystemUtils@@YAXAEAV?$BSTObjectArena@USubgraphIdentifier@@UBSTObjectArenaHeapAlloc@@$0CA@@@@Z",
 "?AnimationSystemUtils_RetrieveStanceInfoSubgraphsWithFiles@f4m_1414aeb80@@YAX_K@Z": "?RetrieveStanceInfoSubgraphsWithFiles@AnimationSystemUtils@@YAXAEAV?$BSTObjectArena@USubgraphIdentifier@@UBSTObjectArenaHeapAlloc@@$0CA@@@@Z",
-"?BSResource_ID_ctor@f4m_142adfbe0@@YAXPEAXPEBD@Z": "??0ID@BSResource@@QEAA@PEIBD@Z",
 "?BSResource_RegisterArchive2RegisteredEvent@f4m_1414aefb0@@YAXPEAX@Z": "?RegisterArchive2RegisteredEvent@BSResource@@YAXPEAV?$BSTEventSink@VRegisteredEvent@Archive2@BSResource@@@@@Z",
 "?BSResource_RegisterArchive2RegisteredEvent@f4m_1414af1e0@@YAXXZ": "?RegisterArchive2RegisteredEvent@BSResource@@YAXPEAV?$BSTEventSink@VRegisteredEvent@Archive2@BSResource@@@@@Z",
 "?BSResource_RegisterArchive2RegisteredEvent@f4m_1414af2a0@@YAPEAXPEAUObject@1@H@Z": "?RegisterArchive2RegisteredEvent@BSResource@@YAXPEAV?$BSTEventSink@VRegisteredEvent@Archive2@BSResource@@@@@Z",
@@ -41,7 +40,6 @@
 "?DAT_145b02980@f4m_1414af1e0@@3_KA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VAnimationFileListener@?A0x920e4fd3@@U?$BSTSingletonSDMOpStaticBuffer@VAnimationFileListener@?A0x920e4fd3@@@@@@@@CAAEAPEAVAnimationFileListener@?A0x920e4fd3@@XZ@4PEAV34@EA",
 "?DAT_145b02980@f4m_1414af2a0@@3PEAXEA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VAnimationFileListener@?A0x920e4fd3@@U?$BSTSingletonSDMOpStaticBuffer@VAnimationFileListener@?A0x920e4fd3@@@@@@@@CAAEAPEAVAnimationFileListener@?A0x920e4fd3@@XZ@4PEAV34@EA",
 "?DAT_145b02990@f4m_1414aeae0@@3USingletonSource@1@A": "?cBuffer@?1??QBuffer@?$BSTSingletonSDMOpStaticBuffer@VAnimationFileListener@?A0x920e4fd3@@@@SAPEAXXZ@4PADA",
-"?DirectoryFileSC_f@f4m_142adfbe0@@3PAEA": "DirectoryFileSC",
 "?FilePathUtilities_SplitExt@f4m_1414af6e0@@YA_NPEBDAEAUBSStaticStringT@1@1@Z": "?SplitExt@FilePathUtilities@@YA_NPEBDAEAV?$BSStaticStringT@$0BAE@@@1@Z",
 "?FilePathUtilities_SplitPath@f4m_1414af6e0@@YA_NPEBDAEAUBSStaticStringT@1@1@Z": "?SplitPath@FilePathUtilities@@YA_NPEBDAEAV?$BSStaticStringT@$0BAE@@@1@Z",
 "?GetMeshesAnimTextDataAnimationOffsetsPath@f4m_1414af6e0@@YAPEBDXZ": "?GetAnimationOffsetDataRelativePath@AnimationClipDataSingletonUtils@@YAPEBDXZ",
@@ -53,7 +51,13 @@
 "?ProcessEvent@AnimationFileListener@f4m_1414af6e0@@QEAA?AW4BSEventNotifyControl@2@AEBURegisteredEvent@Archive2@BSResource@2@PEAV?$BSTEventSource@URegisteredEvent@Archive2@BSResource@f4m_1414af6e0@@@2@@Z": "?ProcessEvent@AnimationFileListener@?A0x920e4fd3@@EEAA?AW4BSEventNotifyControl@@AEBVRegisteredEvent@Archive2@BSResource@@PEAV?$BSTEventSource@VRegisteredEvent@Archive2@BSResource@@@@@Z",
 "?QCurrentString@DataReader@Archive2@BSResource@f4m_1414af6e0@@QEBAPEBDXZ": "?QCurrentString@DataReader@Archive2@BSResource@@QEBAPEBDXZ",
 "?QCurrentStringLength@DataReader@Archive2@BSResource@f4m_1414af6e0@@QEBAIXZ": "?QCurrentStringLength@DataReader@Archive2@BSResource@@QEBAIXZ",
-"?init_DirectoryFileSC@f4m_142adfbe0@@YAXXZ": "`anonymous namespace'::`dynamic initializer for 'DirectoryFileSC''",
+"AnimationFileListener_ctor": "??0AnimationFileListener@?A0x920e4fd3@@QEAA@XZ",
+"BSTObjectArenaHeapAlloc_Deallocate": "?Deallocate@BSTObjectArenaHeapAlloc@@QEBAXPEAX@Z"
+},
+"3": {
+"??8f4m_1414af6e0@@YA_NAEBVBSFixedString@0@PEBD@Z": "??8@YA_NAEBVBSFixedString@@PEBD@Z",
+"?AnimationSystemUtils_GetDirectoryFileID@BGSProcedureRangeExecState@f4m_1414aeba0@@QEBAPEBXXZ": "?GetDirectoryFileID@AnimationSystemUtils@@YAAEBUID@BSResource@@XZ",
+"?DirectoryFileSC_f@f4m_1414aeba0@@3DA": "DirectoryFileSC",
 "AnimationFileListener_ctor": "??0AnimationFileListener@?A0x920e4fd3@@QEAA@XZ",
 "BSTObjectArenaHeapAlloc_Deallocate": "?Deallocate@BSTObjectArenaHeapAlloc@@QEBAXPEAX@Z"
 }

@@ -35,6 +35,8 @@ void BSFaceGenModelExtraData::SetBoneName(unsigned int auiBone, const BSFixedStr
     sBoneNames[auiBone] = arBoneName;
 }
 
+BSFixedString BSFaceGenModelExtraData::sTag;
+
 void BSFaceGenModelExtraData::InitSDM() {
     sTag = BSFixedString("FMD");
 }

@@ -61,7 +61,6 @@
 "?NiAVObject_Cull@f4m_14018ab00@@YAXPEAE0@Z": "?Cull@NiAVObject@@QEAAXAEAVNiCullingProcess@@@Z",
 "?NiNode_DetachChild@f4m_14018a9a0@@YAXPEAX00@Z": "?DetachChild@NiNode@@UEAAXPEAVNiAVObject@@AEAV?$NiPointer@VNiAVObject@@@@@Z",
 "?NiNode_DetachChild@f4m_14018aa50@@YA_KPEAUObject@1@_K1@Z": "?DetachChild@NiNode@@UEAAXPEAVNiAVObject@@AEAV?$NiPointer@VNiAVObject@@@@@Z",
-"?RegisterType_BGSDecalNode@f4m_1429ae0c0@@YAXXZ": "`dynamic initializer for 'BGSDecalNode::ms_RTTI''",
 "?RemoveFromDecalsListsWithFunctor_2@f4m_14018a960@@YAXPEA_K00E@Z": "RemoveFromDecalsListsWithFunctor<`anonymous namespace'::RemoveDecalFunctor const >",
 "?RemoveFromDecalsListsWithFunctor_2@f4m_14018a9a0@@YAXPEAX00H@Z": "RemoveFromDecalsListsWithFunctor<`anonymous namespace'::RemoveDecalFunctor const >",
 "?RemoveFromDecalsListsWithFunctor_2@f4m_14018aa50@@YAXPEAX00I@Z": "RemoveFromDecalsListsWithFunctor<`anonymous namespace'::RemoveDecalFunctor const >",

@@ -537,47 +537,6 @@ bool Cmd_Activate_Execute(const SCRIPT_PARAMETER* paramInfo, const char* scriptD
 }
 }   // namespace f4m_1404f0770
 
-// @f4 0x1404f0900
-// Script::IsActionRefFunction   tesscriptfunctions.cpp:1322
-namespace f4m_1404f0910 {
-struct SCRIPT_PARAMETER;
-class Script;
-class ScriptLocals;
-
-// stand-in: TESObjectREFR (only the action reference is used here)
-class TESObjectREFR {
-public:
-    TESObjectREFR* TESObjectREFR_GetActionRef();     // the reference this one is acting on
-};
-
-bool Script_ParseParameters(const SCRIPT_PARAMETER* paramInfo, const char* scriptData, uint32_t& opcodeOffset,
-    TESObjectREFR* thisObj, TESObjectREFR* containingObj, Script* scriptObj, ScriptLocals* locals, ...);
-
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
-
-extern ConsoleLog* DAT_1458e0ae0;                   // the console log singleton
-extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
-
-// src: string in the executable (console command table: IsActionRef)
-bool Cmd_IsActionRef_Execute(const SCRIPT_PARAMETER* paramInfo, const char* scriptData, TESObjectREFR* thisObj,
-    TESObjectREFR* containingObj, Script* scriptObj, ScriptLocals* locals, float& result, uint32_t& opcodeOffset)
-{
-    result = 0;
-    TESObjectREFR* ref = 0;
-    if (!Script_ParseParameters(paramInfo, scriptData, opcodeOffset, thisObj, containingObj, scriptObj, locals, &ref))
-        return false;
-    if (thisObj && ref && ref == thisObj->TESObjectREFR_GetActionRef())
-        result = 1.0f;
-    if (Script_m_bSystemOutput)
-        DAT_1458e0ae0->ConsoleLog_PrintLine("IsActionRef >> %0.2f", result);
-    return true;
-}
-}   // namespace f4m_1404f0910
-
 // @f4 0x1404f1170
 // Script::ModActorValueFunction   tesscriptfunctions.cpp:1913
 namespace f4m_1404f1180 {
@@ -7201,87 +7160,6 @@ bool Cmd_WakeUpPC_Execute(const SCRIPT_PARAMETER* paramInfo, const char* scriptD
 }
 }   // namespace f4m_1404fe300
 
-// @f4 0x1404fe4d0
-// Script::SelectPlayerSpellFunction   tesscriptfunctions.cpp:9935
-namespace f4m_1404fe4e0 {
-struct SCRIPT_PARAMETER;
-class TESObjectREFR;
-class Script;
-class ScriptLocals;
-class Actor;
-
-// stand-in: TESForm (polymorphic, RTTI name used by dynamic_cast)
-class TESForm {
-public:
-    virtual ~TESForm();
-
-    uint8_t pad08[0x20 - 0x08];
-};
-
-// stand-in: a SpellItem up to its TESFullName component
-class SpellItemBase : public TESForm {
-public:
-    uint8_t pad20[0x68 - 0x20];
-};
-
-// stand-in: TESFullName (only the name getter is used here)
-class TESFullName {
-public:
-    virtual ~TESFullName();
-    virtual void vf08();
-    virtual void vf10();
-    virtual void vf18();
-    virtual void vf20();
-    virtual void vf28();
-    virtual void vf30();
-    virtual void vf38();
-    virtual const char* GetFullName();  // 40
-};
-
-// stand-in: SpellItem
-class SpellItem : public SpellItemBase, public TESFullName {};
-
-// stand-in: ActorEquipManager (only the spell equip is used here)
-class ActorEquipManager {
-public:
-    void ActorEquipManager_EquipSpell(Actor* actor, SpellItem* spell, uint32_t slot);  // equips a spell in a hand
-};
-
-extern ActorEquipManager* DAT_1459d75c8;            // the equip manager singleton
-extern Actor* pPlayer;                        // the player
-
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
-
-extern ConsoleLog* DAT_1458e0ae0;                   // the console log singleton
-extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
-
-bool Script_ParseParameters(const SCRIPT_PARAMETER* paramInfo, const char* scriptData, uint32_t& opcodeOffset,
-    TESObjectREFR* thisObj, TESObjectREFR* containingObj, Script* scriptObj, ScriptLocals* locals, ...);
-
-// src: string in the executable (console command table: SelectPlayerSpell)
-bool Cmd_SelectPlayerSpell_Execute(const SCRIPT_PARAMETER* paramInfo, const char* scriptData, TESObjectREFR* thisObj,
-    TESObjectREFR* containingObj, Script* scriptObj, ScriptLocals* locals, float& result, uint32_t& opcodeOffset)
-{
-    TESForm* form = 0;
-    uint32_t slot = 0;
-    if (!Script_ParseParameters(paramInfo, scriptData, opcodeOffset, thisObj, containingObj, scriptObj, locals, &form, &slot))
-        return false;
-    if (form && slot <= 3) {
-        SpellItem* spell = dynamic_cast<SpellItem*>(form);
-        if (spell)
-            DAT_1459d75c8->ActorEquipManager_EquipSpell(pPlayer, spell, slot);
-        if (Script_m_bSystemOutput)
-            DAT_1458e0ae0->ConsoleLog_PrintLine("Player %s Spell set to %s", slot == 0 ? "Left" : "Right",
-                !spell ? "NONE" : spell->GetFullName());
-    }
-    return true;
-}
-}   // namespace f4m_1404fe4e0
-
 // @f4 0x1404fe5f0
 // Script::EquipSpellFunction   tesscriptfunctions.cpp:9978
 namespace f4m_1404fe600 {
@@ -8063,65 +7941,6 @@ bool Cmd_SetForceSneak_Execute(const SCRIPT_PARAMETER* paramInfo, const char* sc
 }
 }   // namespace f4m_1404ffc10
 
-// @f4 0x140500000
-// Script::GetTargetHeightFunction   tesscriptfunctions.cpp:11101
-namespace f4m_140500010 {
-// src: reasoned
-struct TargetRef {
-    uint64_t unk[14];
-};
-
-// src: reasoned
-extern uint64_t DAT_1458e0ae0;
-
-// src: reasoned
-extern __declspec(thread) uint8_t Script_m_bSystemOutput;
-
-// src: reasoned
-extern "C" bool Script_ParseParameters(const void* paramInfo,
-                               const void* scriptData,
-                               void* opcodeOffsetPtr,
-                               void* thisObj,
-                               void* containingObj,
-                               void* scriptObj,
-                               void* locals,
-                               void** refOut);
-extern "C" void ConditionCheckParams_ctor(TargetRef* target, void* thisObj);
-extern "C" void Script_GetTargetHeightConditionFunction(TargetRef* target, void* refObj, uint32_t unusedFlag, float* result);
-extern "C" void ConsoleLog_PrintLine(uint64_t logChannel, const char* fmt, ...);
-
-// src: reasoned
-bool Script_GetTargetHeightFunction(const void* paramInfo,
-                   const void* scriptData,
-                   void* thisObj,
-                   void* containingObj,
-                   void* scriptObj,
-                   void* locals,
-                   float* result,
-                   void* opcodeOffsetPtr) {
-    void* refOut = 0;
-    if (!Script_ParseParameters(paramInfo,
-                       scriptData,
-                       opcodeOffsetPtr,
-                       thisObj,
-                       containingObj,
-                       scriptObj,
-                       locals,
-                       &refOut)) {
-        return false;
-    }
-
-    TargetRef target;
-    ConditionCheckParams_ctor(&target, thisObj);
-    Script_GetTargetHeightConditionFunction(&target, refOut, 0, result);
-
-    if (Script_m_bSystemOutput) {
-        ConsoleLog_PrintLine(DAT_1458e0ae0, "Target Height >> %0.2f", *result);
-    }
-    return true;
-}
-}   // namespace f4m_140500010
-
 // @f4 0x140500170
 // Script::SetDefaultOpenFunction   tesscriptfunctions.cpp:11148
 namespace f4m_140500180 {
@@ -8554,59 +8373,6 @@ bool Cmd_UnequipItem_Execute(const SCRIPT_PARAMETER* parameters, const char* com
     return true;
 }
 }   // namespace f4m_140500c40
-
-// @f4 0x140500f20
-// Script::SetClassFunction   tesscriptfunctions.cpp:11902
-namespace f4m_140500f30 {
-// The interpreter that fills the output slot.  src: reasoned name
-extern "C" bool Script_ParseParameters(void* a1, const void* a2, void* a3, void* a4,
-                              unsigned long long a5, unsigned long long a6,
-                              unsigned long long a7, void** a8);
-
-// The runtime cast helper.  src: symbol (__RTDynamicCast thunk)
-extern "C" void* RTDynamicCast(void* inptr, int vfDelta, void* srcType, void* tgtType, int isReference);
-
-// The casts' type descriptors.  src: RTTI
-extern "C" char DAT_1436cc750[];   // ??_R0?AVActor@@@8
-extern "C" char DAT_1436cb328[];   // ??_R0?AVTESObjectREFR@@@8
-extern "C" char DAT_1436d54e0[];   // ??_R0?AVTESNPC@@@8
-extern "C" char DAT_1436cecb8[];   // ??_R0?AVTESBoundObject@@@8
-
-// The object a placed reference points at.  src: reasoned name
-
-void TESNPC_SetClass(void* a1, void* a2);
-void Actor_InitValues(void* a1);
-
-// Evaluates the arguments, then applies the result to the reference's base object.
-// src: reasoned name
-bool Script_SetClassFunction(void* a1, const void* a2, TESObjectREFR* a3, unsigned long long a4,
-                   unsigned long long a5, unsigned long long a6, unsigned long long a7,
-                   void* a8)
-{
-    void* out = NULL;
-    if (!Script_ParseParameters(a1, a2, a8, a3, a4, a5, a6, &out))
-        return false;
-
-    if (a3)
-    {
-        void* actor = RTDynamicCast(a3, 0, DAT_1436cb328, DAT_1436cc750, 0);
-        if (actor)
-        {
-            if (out)
-            {
-                void* npc = RTDynamicCast(((TESObjectREFR*)actor)->data.pObjectReference, 0,
-                                          DAT_1436cecb8, DAT_1436d54e0, 0);
-                if (npc)
-                {
-                    TESNPC_SetClass(npc, out);
-                    Actor_InitValues(actor);
-                }
-            }
-        }
-    }
-    return true;
-}
-}   // namespace f4m_140500f30
 
 // @f4 0x140501000
 // Script::SetUnconsciousFunction   tesscriptfunctions.cpp:11936
@@ -11157,53 +10923,6 @@ bool Cmd_RemoveFromFaction_Execute(const SCRIPT_PARAMETER* parameters, const cha
     return true;
 }
 }   // namespace f4m_140505050
-
-// @f4 0x1405050d0
-// Script::SetGlobalTimeMultiplierFunction   tesscriptfunctions.cpp:14108
-namespace f4m_1405050e0 {
-struct SCRIPT_PARAMETER;
-class Script;
-class ScriptLocals;
-class TESObjectREFR;
-
-// stand-in: BSTimer (the game clock)
-class BSTimer {
-public:
-    void BSTimer_SetGlobalTimeMultiplier(float multiplier, bool immediate);  // sets the global time multiplier
-};
-
-extern BSTimer appTimer;           // the game timer
-extern float DAT_145b5b6d0;             // the seconds the last frame took
-void bhkWorld_SetDeltaTime(float frameTime, int32_t arg2, bool arg3);  // passes the frame time on to Havok
-
-bool Script_ParseParameters(const SCRIPT_PARAMETER* paramInfo, const char* scriptData, uint32_t& opcodeOffset,
-    TESObjectREFR* thisObj, TESObjectREFR* containingObj, Script* scriptObj, ScriptLocals* locals, ...);
-
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
-
-extern ConsoleLog* DAT_1458e0ae0;                   // the console log singleton
-extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
-
-// src: string in the executable (console command table: SetGlobalTimeMultiplier)
-bool Cmd_SetGlobalTimeMultiplier_Execute(const SCRIPT_PARAMETER* paramInfo, const char* scriptData, TESObjectREFR* thisObj,
-    TESObjectREFR* containingObj, Script* scriptObj, ScriptLocals* locals, float& result, uint32_t& opcodeOffset)
-{
-    float multiplier = 1.0f;
-    float blendTime = 0;
-    if (!Script_ParseParameters(paramInfo, scriptData, opcodeOffset, thisObj, containingObj, scriptObj, locals, &multiplier,
-            &blendTime))
-        return false;
-    appTimer.BSTimer_SetGlobalTimeMultiplier(multiplier, true);
-    bhkWorld_SetDeltaTime(DAT_145b5b6d0, 0, false);
-    if (Script_m_bSystemOutput)
-        DAT_1458e0ae0->ConsoleLog_PrintLine("Global Time Multiplier >> '%0.2f'", multiplier);
-    return true;
-}
-}   // namespace f4m_1405050e0
 
 // @f4 0x140505330
 // Script::SetActorsAIFunction   tesscriptfunctions.cpp:14212
@@ -18915,24 +18634,6 @@ void init_MaxKeyValue_8()
 }
 }   // namespace f4m_1429d1aa0
 
-// @f4 0x1429d1b60
-// ScriptUtil::`dynamic initializer for 'LastCreatedReferenceArray''   tesscriptfunctions.cpp:357
-namespace f4m_1429d1b70 {
-extern unsigned char ScriptUtil_LastCreatedReferenceArray[];
-extern unsigned char DAT_1459da0d0[];
-void BSTArrayBase_ctor(void*);
-void BSTArrayHeapAllocator_ctor(void*);
-void atexit_f(void (*)());
-void ScriptUtil_destroy_LastCreatedReferenceArray();
-
-void ScriptUtil_init_LastCreatedReferenceArray()
-{
-    BSTArrayHeapAllocator_ctor(ScriptUtil_LastCreatedReferenceArray);
-    BSTArrayBase_ctor(DAT_1459da0d0);
-    atexit_f(ScriptUtil_destroy_LastCreatedReferenceArray);
-}
-}   // namespace f4m_1429d1b70
-
 // @f4 0x1429d1c30
 // ScriptUtil::`dynamic initializer for 'pEnableLayer''   tesscriptfunctions.cpp:362
 namespace f4m_1429d1c40 {
@@ -18975,34 +18676,6 @@ void destroy_MaxKeyValue_8()
 {
 }
 }   // namespace f4m_142b6c770
-
-// @f4 0x142b6c780
-// ScriptUtil::`dynamic atexit destructor for 'LastCreatedReferenceArray''
-namespace f4m_142b6c790 {
-// A global array: the heap block, then the count.  src: modding community (BSTArray layout)
-struct GlobalArray {
-    BSTArrayHeapAllocator heap;
-    BSTArrayBase base;
-};
-
-extern GlobalArray ScriptUtil_LastCreatedReferenceArray;
-void BSTArray_DestructItems_2(GlobalArray* array, uint32_t first, uint32_t count);
-// The array halves' destructors.  src: BSTArray.h note
-void BSTArrayBase_dtor(BSTArrayBase* base);
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// Exit: destroys the elements, frees the block and tears the array down.
-void ScriptUtil_destroy_LastCreatedReferenceArray()
-{
-    if (ScriptUtil_LastCreatedReferenceArray.heap.data) {
-        BSTArray_DestructItems_2(&ScriptUtil_LastCreatedReferenceArray, 0, ScriptUtil_LastCreatedReferenceArray.base.size);
-        ScriptUtil_LastCreatedReferenceArray.heap.Deallocate();
-        ScriptUtil_LastCreatedReferenceArray.base.size = 0;
-    }
-    BSTArrayBase_dtor(&ScriptUtil_LastCreatedReferenceArray.base);
-    BSTArrayHeapAllocator_dtor(&ScriptUtil_LastCreatedReferenceArray.heap);
-}
-}   // namespace f4m_142b6c790
 
 // @f4 0x142b6c7e0
 // ScriptUtil::`dynamic atexit destructor for 'pEnableLayer''

@@ -396,58 +396,6 @@ bool hkbnpRagdollInterface::isRigidBodyDisabled(hknpBodyId bodyId) const
 }
 }   // namespace f4m_141736fa0
 
-// @f4 0x141737060
-// hkbnpRagdollInterface::isAnyRigidBodyDisabled   hkbnpragdollinterface.cpp:572
-namespace f4m_141737070 {
-struct hkBitField
-{
-    unsigned int* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-    int m_numBits;
-};
-
-class hkbRagdollInterface
-{
-public:
-    virtual ~hkbRagdollInterface();
-    unsigned short m_memSizeAndFlags;
-    short m_referenceCount;
-};
-
-class hkbnpRagdollInterface : public hkbRagdollInterface
-{
-public:
-    virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5();
-    virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10();
-    virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
-    virtual void v16(); virtual void v17();
-    virtual bool isAnyRigidBodyDisabled() const;
-
-    void* m_physicsInterface;
-    void* m_ragdoll;
-    char m_scaled[16];
-    char m_handles[16];
-    hkBitField m_disabledRigidBodies;
-};
-
-// src: PC_PDB_2019 0x141737070
-bool hkbnpRagdollInterface::isAnyRigidBodyDisabled() const
-{
-    int numWords = m_disabledRigidBodies.m_size;
-    unsigned int mask = (~(~0u << ((m_disabledRigidBodies.m_numBits - 1) & 31)) << 1) | 1;
-    int i = numWords - 1;
-    while (i >= 0)
-    {
-        if (m_disabledRigidBodies.m_data[i] & mask)
-            return true;
-        --i;
-        mask = ~0u;
-    }
-    return false;
-}
-}   // namespace f4m_141737070
-
 // @f4 0x141737420
 // hkbnpRagdollInterface::setDisabledRigidBodiesSize   hkbnpragdollinterface.cpp:643
 namespace f4m_141737430 {
@@ -763,55 +711,6 @@ void hkbnpRagdollInterface::cacheRigidBodyHandles()
 }
 }   // namespace f4m_141738080
 
-// @f4 0x141738280
-// hkbnpRagdollInterface::hkbnpRagdollInterface   hkbnpragdollinterface.cpp:48
-namespace f4m_141738290 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-    unsigned int m8; // +0x8
-    uint8_t padc[0x4];
-    void* m10; // +0x10
-    void* m18; // +0x18
-    void* m20; // +0x20
-    int m28; // +0x28
-    unsigned int m2c; // +0x2c
-    void* m30; // +0x30
-    int m38; // +0x38
-    unsigned int m3c; // +0x3c
-    void* m40; // +0x40
-    int m48; // +0x48
-    unsigned int m4c; // +0x4c
-    int m50; // +0x50
-    uint8_t pad54[0x4];
-    unsigned char m58; // +0x58
-};
-
-extern unsigned char DAT_142dc2b88[];
-
-Object* hkbnpRagdollInterface_ctor(Object* apArg1)
-{
-    apArg1->m8 = 0xffff0001;
-    apArg1->m0 = DAT_142dc2b88;
-    apArg1->m10 = 0;
-    apArg1->m18 = 0;
-    apArg1->m20 = 0;
-    apArg1->m28 = 0;
-    (&apArg1->m2c)[0] = 0x80000000;
-    apArg1->m30 = 0;
-    apArg1->m38 = 0;
-    (&apArg1->m3c)[0] = 0x80000000;
-    apArg1->m40 = 0;
-    apArg1->m48 = 0;
-    (&apArg1->m4c)[0] = 0x80000000;
-    apArg1->m50 = 0;
-    apArg1->m58 = 0;
-    return apArg1;
-}
-}   // namespace f4m_141738290
-
 // @f4 0x1417382e0
 // hkbnpRagdollInterface::hkbnpRagdollInterface   hkbnpragdollinterface.cpp:64
 namespace f4m_1417382f0 {
@@ -855,42 +754,6 @@ Object* hkbnpRagdollInterface_ctor_2(Object* apArg1)
     return apArg1;
 }
 }   // namespace f4m_1417382f0
-
-// @f4 0x141738c20
-// hkbnpRagdollInterface::`scalar deleting destructor'
-namespace f4m_141738c30 {
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
-extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" void hkbnpRagdollInterface_dtor(void* self);
-
-struct Allocator {
-    virtual void v0();
-    virtual void v1();
-    virtual void Free(void* p, uint32_t size);
-};
-
-struct TlsBlock {
-    uint8_t unk00[0x58];
-    Allocator* alloc58;
-};
-
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
-};
-
-hkObj* target_141738c30(hkObj* self, uint32_t flags) {
-    hkbnpRagdollInterface_dtor(self);
-    if (flags & 1) {
-        uint16_t sz = self->memSizeAndFlags;
-        uint32_t allocSize = (sz == 0xffff) ? 0x60 : sz;
-        TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, allocSize);
-    }
-    return self;
-}
-}   // namespace f4m_141738c30
 
 // @f4 0x141739410
 // hknpRagdoll::getBoneIndexOfBody   hknpragdoll.inl:34

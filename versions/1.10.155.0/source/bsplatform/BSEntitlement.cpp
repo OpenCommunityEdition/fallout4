@@ -1,5 +1,8 @@
 #include "bsplatform/bsentitlement.h"
 
+BSPlatform::BSEntitlement::BSEntitlement() : iEntitlementId(0), iMappingId(0), eStatus(NONE), sName(""), sDescription("") {
+}
+
 namespace BSPlatform {
 
 void BSEntitlement::Clear() {

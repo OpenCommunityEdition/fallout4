@@ -5,15 +5,8 @@
 "?enableLandscapeCollision@hclSimClothData@f4m_141ec2820@@QEAAXAEAULandscapeCollisionData@12@AEBV?$hkArray@GUhkContainerHeapAllocator@@@@@Z": "?enableLandscapeCollision@hclSimClothData@@QEAAXAEAULandscapeCollisionData@1@AEBV?$hkArray@GUhkContainerHeapAllocator@@@@@Z"
 },
 "3": {
-"??0CollidableTransformMap@hclSimClothData@f4m_141ec1880@@QEAA@XZ": "??0CollidableTransformMap@hclSimClothData@@QEAA@XZ",
-"??0LandscapeCollisionData@hclSimClothData@f4m_141ec1880@@QEAA@XZ": "??0LandscapeCollisionData@hclSimClothData@@QEAA@XZ",
-"??0OverridableSimulationInfo@hclSimClothData@f4m_141ec1880@@QEAA@XZ": "??0OverridableSimulationInfo@hclSimClothData@@QEAA@XZ",
-"??0ParticleData@hclSimClothData@f4m_141ec1880@@QEAA@XZ": "??0ParticleData@hclSimClothData@@QEAA@XZ",
-"??0TransferMotionData@hclSimClothData@f4m_141ec1880@@QEAA@XZ": "??0TransferMotionData@hclSimClothData@@QEAA@XZ",
-"??0hclSimClothData@f4m_141ec1880@@QEAA@PEBDH@Z": "??0hclSimClothData@@QEAA@PEBDH@Z",
 "??1StringPtr_FUN_1414b01c0@f4m_141ec1b40@@QEAA@XZ": "??1hkStringPtr@@QEAA@XZ",
 "??1hclSimClothData@f4m_141ec1b40@@UEAA@XZ": "??1hclSimClothData@@UEAA@XZ",
-"??_7hclSimClothData@f4m_141ec1880@@6B@": "??_7hclSimClothData@@6B@",
 "??_7hclSimClothData@f4m_141ec1b40@@6B@": "??_7hclSimClothData@@6B@",
 "??_7hkBaseObject@f4m_141ec1b40@@6B@": "??_7hkBaseObject@@6B@",
 "?hkContainerHeapAllocator_s_alloc@f4m_141ec1b40@@3PADA": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A"
@@ -23,13 +16,11 @@
 "?hkError_messageWarning@f4m_141ec23e0@@YAHHPEBD0H@Z": "?messageWarning@hkError@@SAHHPEBD0H@Z"
 },
 "5": {
-"??0LandscapeCollisionData@hclSimClothData@f4m_141ec26d0@@QEAA@XZ": "??0LandscapeCollisionData@hclSimClothData@@QEAA@XZ",
 "??0hclBuffer@f4m_141ec2a00@@QEAA@XZ": "??0hclBuffer@@QEAA@XZ",
 "?DAT_142e9cf40@f4m_141ec2b20@@3T__m128@@A": "__xmm@00000000c11ccccd0000000000000000",
 "?DAT_143828620@f4m_141ec2a00@@3UhkMatrix4f@1@A": "?g_vectorfConstants@@3QBT__m128@@B+0x1d0",
 "?createPoseBuffer@hclSimClothData@f4m_141ec2a00@@QEBAPEAVhclBuffer@2@I@Z": "?createPoseBuffer@hclSimClothData@@QEBAPEAVhclBuffer@@I@Z",
 "?hclSimClothData_OverridableSimulationInfo_ctor@f4m_141ec2b20@@YAPEAUOverridableSimulationInfo@1@PEAU21@@Z": "??0OverridableSimulationInfo@hclSimClothData@@QEAA@XZ",
-"?hclSimClothData_TransferMotionData_ctor@f4m_141ec2bd0@@YAPEADPEAD@Z": "??0TransferMotionData@hclSimClothData@@QEAA@XZ",
 "?hkMemoryRouter_s_memoryRouter@f4m_141ec2a00@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "hkArrayUtil_reserve": "?_reserve@hkArrayUtil@@SA?AUhkResult@@AEAVhkMemoryAllocator@@PEAXHH@Z",
 "hkArrayUtil_reserveMore": "?_reserveMore@hkArrayUtil@@SAXAEAVhkMemoryAllocator@@PEAXH@Z",

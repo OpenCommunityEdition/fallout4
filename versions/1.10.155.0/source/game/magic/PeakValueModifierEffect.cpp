@@ -15,6 +15,13 @@
 
 extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
+namespace {
+
+ActiveEffectFactory::AutoAERegistrar peakValueRegistrar(EffectArchetypes::PEAK_VALUE_MODIFIER, PeakValueModifierEffect::Instantiate, 0,
+    ValueModifierEffect::CheckTarget);
+
+}  // namespace
+
 PeakValueModifierEffect::PeakValueModifierEffect(Actor *apCaster, MagicItem *apSpell, EffectItem *apEffect) : ValueModifierEffect(apCaster,
                                                  apSpell, apEffect) {}
 

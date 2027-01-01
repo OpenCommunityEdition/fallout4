@@ -1,9 +1,15 @@
 #include <string.h>
 #include "bscore/bsstring.h"
+#include "bsmain/bshandlerefobject.h"
 #include "bsmain/bspointerhandle.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bssystem/bsfixedstring.h"
 #include "game/savegame/buffers/bgsloadformbuffer.h"
+#include "game/savegame/buffers/bgsloadgamebuffer.h"
 #include "game/savegame/buffers/bgssaveformbuffer.h"
+#include "game/savegame/buffers/bgssavegamebuffer.h"
+#include "game/savegame/buffers/bgssaveloadbuffer.h"
+#include "gamebryo/corelibs/nimain/nirefobject.h"
 #include "shared/ai/bgsaiworldlocation.h"
 #include "shared/ai/bgsnamedpackagedata.h"
 #include "shared/ai/bgspackagedata.h"
@@ -14,11 +20,19 @@
 #include "shared/ai/packagetarget.h"
 #include "shared/fileio/tesfile.h"
 #include "shared/formcomponents/tesform.h"
+#include "shared/misc/handlemanager.h"
 #include "shared/sharedenums.h"
 #include "shared/tesforms/character/tesquest.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
 
 extern BSFixedString kPackageDataLocationWrapperTypeName;
+
+const BSFixedString kPackageDataRefTypeName("Ref");
+const BSFixedString kPackageDataFloatTypeName("Float");
+const BSFixedString kPackageDataBoolTypeName("Bool");
+const BSFixedString kPackageDataIntTypeName("Int");
+const BSFixedString kPackageDataLocationTypeName("Location");
+const BSFixedString kPackageDataTargetSelectorTypeName("TargetSelector");
 
 BGSPackageDataValidationContext::BGSPackageDataValidationContext(TESObjectREFR &arUser, const TESQuest *apQuest) : rUser(arUser),
     pQuest(apQuest) {
@@ -52,6 +66,21 @@ void BGSPackageDataRefOLD::InternalLoad(TESFile *apFile) {
         apFile->NextChunk();
         Data.SetViaFormIDAndConvertLater(referenceID);
     }
+}
+
+void BGSPackageDataRefOLD::InitItem(TESForm *apForm) {
+    TESForm *pform = TESForm::GetFormByNumericID(Data);
+    if (pform) {
+        TESObjectREFR *pref = pform->IsReference();
+        if (pref) {
+            if (pref->QRefCount()) {
+                BSPointerHandle<TESObjectREFR> out = BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::CreateHandle(pref);
+                Data = out;
+                return;
+            }
+        }
+    }
+    Data = BSUntypedPointerHandle<>::hNull;
 }
 
 const IAIWorldLocation *BGSPackageDataLocation::AllocateLocation(AIWorldLocationContext &arContext) const {
@@ -141,11 +170,19 @@ void BGSPackageDataFloat::GetDescription(BSStringT<char, -1, DynamicMemoryManage
     arBuf.SPrintF("%f", Data);
 }
 
+void BGSPackageDataFloat::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) const {
+    apSaveGameBuffer->SaveData(&Data, 4, 0);
+}
+
 void BGSPackageDataFloat::InitLoadGame(BGSLoadFormBuffer *) {
 }
 
 void BGSPackageDataInt::GetDescription(BSStringT<char, -1, DynamicMemoryManagementPol> &arBuf, TESForm *) const {
     arBuf.SPrintF("%d", Data);
+}
+
+void BGSPackageDataInt::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) const {
+    apSaveGameBuffer->SaveData(&Data, 4, 0);
 }
 
 void BGSPackageDataInt::InitLoadGame(BGSLoadFormBuffer *) {
@@ -161,6 +198,12 @@ bool BGSPackageDataBool::Validate(BGSPackageDataValidationContext &) const {
 
 const BSFixedString &BGSPackageDataBool::QType() const {
     return kPackageDataBoolTypeName;
+}
+
+void BGSPackageDataBool::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
+    unsigned char v = QData();
+    apLoadGameBuffer->LoadData(&v, 1);
+    SetData(v ? true : false);
 }
 
 void BGSPackageDataBool::InitLoadGame(BGSLoadFormBuffer *) {

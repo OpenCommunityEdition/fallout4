@@ -7,11 +7,13 @@
 #include "game/magic/magictarget.h"
 #include "shared/extradata/extradataobjects.h"
 #include "shared/formcomponents/tesformdef.h"
+#include "shared/magic/effectarchetype.h"
 #include "shared/magic/effectitem.h"
 #include "shared/magic/magicitem.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
 
 extern __declspec(thread) MEM_CONTEXT etMemContextS;
+namespace { bool CheckLockEffectTarget(ActiveEffectFactory::CheckTargetArgs &); }
 
 namespace {
 
@@ -19,6 +21,8 @@ bool CheckLockEffectTarget(ActiveEffectFactory::CheckTargetArgs &arArgs) {
     return arArgs.pTarget->GetTargetStatsObject() && !arArgs.pTarget->MagicTargetIsActor() &&
         (TESObjectREFR::IsReferenceFormType(DOOR_ID) || TESObjectREFR::IsReferenceFormType(CONT_ID));
 }
+
+ActiveEffectFactory::AutoAERegistrar lockRegistrar(EffectArchetypes::LOCK, LockEffect::Instantiate, 0, CheckLockEffectTarget);
 
 }  // namespace
 

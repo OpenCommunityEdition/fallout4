@@ -302,6 +302,7 @@ template nsUIDebug::DebugStringMaker<float> nsUIDebug::ConstructDebugStringMaker
 template nsUIDebug::DebugStringMaker<PlayerRadiationDamageData> nsUIDebug::ConstructDebugStringMaker<PlayerRadiationDamageData>(PlayerRadiationDamageData const &);
 template unsigned int Find<PlayerRadiationDamageData, BSTSmallArrayHeapAllocator<128>, PlayerRadiationDamageData>(BSTArray<PlayerRadiationDamageData, BSTSmallArrayHeapAllocator<128>> const &, PlayerRadiationDamageData const &);
 template void BSTGlobalEvent::Notify<nsUIDebug::OverlayEventT<HUDRadiationOverlay>>(nsUIDebug::OverlayEventT<HUDRadiationOverlay> const &);
+template ActiveEffect & mustDerefHelper::mustDerefT<BSTSmartPointer<ActiveEffect, ::BSTSmartPointerIntrusiveRefCount>>(BSTSmartPointer<ActiveEffect, ::BSTSmartPointerIntrusiveRefCount> const &, char const *);
 template ActiveEffect & mustDerefHelper::mustDerefT<ActiveEffect>(ActiveEffect *, char const *);
 template EffectSetting & mustDerefHelper::mustDerefT<EffectSetting>(EffectSetting *, char const *);
 template BSTArrayConstIterator<BSTEventSink<nsUIDebug::OverlayEventT<HUDRadiationOverlay>> *>::BSTArrayConstIterator(BSTEventSink<nsUIDebug::OverlayEventT<HUDRadiationOverlay>> *const *);

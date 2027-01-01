@@ -2,7 +2,6 @@
 // Once the code there uses them itself, their lines can go.
 namespace Scaleform { namespace GFx { class __declspec(dllexport) ConstShapeWithStyles; } }
 namespace Scaleform { namespace GFx { class __declspec(dllexport) MorphCharacterDef; } }
-namespace Scaleform { namespace GFx { class __declspec(dllexport) Stream; } }
 namespace Scaleform { namespace GFx { class __declspec(dllexport) ShapeDataBase; } }
 
 #include "scaleform/gfx/gfx_morphcharacter.h"
@@ -10,7 +9,6 @@ namespace Scaleform { namespace GFx { class __declspec(dllexport) ShapeDataBase;
 #include "scaleform/gfx/gfx_stream.h"
 #include "scaleform/kernel/sf_allocator.h"
 #include "scaleform/kernel/sf_array.h"
-#include "scaleform/kernel/sf_file.h"
 #include "scaleform/kernel/sf_refcount.h"
 #include "scaleform/render/render_shapedatadefs.h"
 
@@ -44,13 +42,10 @@ template Scaleform::Render::FillStyleType * Scaleform::ArrayBase<Scaleform::Arra
 template Scaleform::Render::StrokeStyleType * Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::StrokeStyleType, Scaleform::AllocatorGH<Scaleform::Render::StrokeStyleType, 2>, Scaleform::ArrayDefaultPolicy>>::GetDataPtr();
 template void Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::FillStyleType, Scaleform::AllocatorGH<Scaleform::Render::FillStyleType, 2>, Scaleform::ArrayDefaultPolicy>>::PushBack(Scaleform::Render::FillStyleType const &);
 template void Scaleform::ArrayData<Scaleform::Render::FillStyleType, Scaleform::AllocatorGH<Scaleform::Render::FillStyleType, 2>, Scaleform::ArrayDefaultPolicy>::PushBack(Scaleform::Render::FillStyleType const &);
+template struct Emit<unsigned int (Scaleform::GFx::Stream::*)(), &Scaleform::GFx::Stream::ReadVariableCount>;
 template void Scaleform::ArrayDataBase<Scaleform::Render::FillStyleType, Scaleform::AllocatorGH<Scaleform::Render::FillStyleType, 2>, Scaleform::ArrayDefaultPolicy>::Reserve(void const *, unsigned __int64);
 template void Scaleform::ArrayDataBase<Scaleform::Render::StrokeStyleType, Scaleform::AllocatorGH<Scaleform::Render::StrokeStyleType, 2>, Scaleform::ArrayDefaultPolicy>::Reserve(void const *, unsigned __int64);
 template void Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::StrokeStyleType, Scaleform::AllocatorGH<Scaleform::Render::StrokeStyleType, 2>, Scaleform::ArrayDefaultPolicy>>::Resize(unsigned __int64);
 template void Scaleform::ArrayData<Scaleform::Render::StrokeStyleType, Scaleform::AllocatorGH<Scaleform::Render::StrokeStyleType, 2>, Scaleform::ArrayDefaultPolicy>::Resize(unsigned __int64);
 template void Scaleform::ArrayDataBase<Scaleform::Render::FillStyleType, Scaleform::AllocatorGH<Scaleform::Render::FillStyleType, 2>, Scaleform::ArrayDefaultPolicy>::ResizeNoConstruct(void const *, unsigned __int64);
 template void Scaleform::ArrayDataBase<Scaleform::Render::StrokeStyleType, Scaleform::AllocatorGH<Scaleform::Render::StrokeStyleType, 2>, Scaleform::ArrayDefaultPolicy>::ResizeNoConstruct(void const *, unsigned __int64);
-
-#ifndef SF_BUILD_SHIPPING
-template struct Emit<unsigned int (Scaleform::GFx::Stream::*)(), &Scaleform::GFx::Stream::ReadVariableCount>;
-#endif

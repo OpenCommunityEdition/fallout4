@@ -28,27 +28,3 @@ void BSCore_InitSDM()
     }
 }
 }   // namespace f4m_141b1afc0
-
-// @f4 0x141b1aff0
-// BSCore::KillSDM   bscore.cpp:31
-namespace f4m_141b1b000 {
-class Heap_1458cec18 {
-public:
-    virtual void Slot00(unsigned int flags);
-};
-
-extern Heap_1458cec18* DAT_1458cec18;
-extern bool bCoreInitialized;
-
-// src: reasoned; destroys the global heap (slot 0 with 0) and clears it, once it was created. Name unknown.
-void BSCore_KillSDM()
-{
-    if (bCoreInitialized) {
-        if (DAT_1458cec18) {
-            DAT_1458cec18->Slot00(0);
-            DAT_1458cec18 = 0;
-        }
-        bCoreInitialized = false;
-    }
-}
-}   // namespace f4m_141b1b000

@@ -3,6 +3,7 @@
 #include "havok/common/base/math/matrix/hktransformf.h"
 #include "havok/common/base/object/hkreferencedobject.h"
 #include "havok/common/base/types/hkbasetypes.h"
+#include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/physics/constraint/atom/hkpconstraintatom.h"
 #include "havok/source/physics/constraint/data/hkpconstraintdata.h"
 #include "havok/source/physics/constraint/data/ragdoll/hkpragdollconstraintdata.h"
@@ -35,6 +36,23 @@ void hkpRagdollConstraintData::getRuntimeInfo(hkBool aBool, hkpConstraintData::R
 
 void hkpRagdollConstraintData::setMaxFrictionTorque(float afValue) {
     m_atoms.m_angFriction.m_maxFrictionTorque = afValue;
+}
+
+hkBool hkpRagdollConstraintData::isValid() const {
+    if (!m_atoms.m_ballSocket.m_solvingMethod.val() && !m_atoms.m_setupStabilization.m_enabled)
+        return hkBool(false);
+    return hkBool(m_atoms.m_transforms.m_transformA.getRotation().isOrthonormal(1e-05f)
+        && m_atoms.m_transforms.m_transformB.getRotation().isOrthonormal(1e-05f) && m_atoms.m_coneLimit.m_minAngle == -100.0f
+        && m_atoms.m_coneLimit.m_maxAngle >= 0.0f && m_atoms.m_coneLimit.m_maxAngle <= 3.1415927f
+        && m_atoms.m_planesLimit.m_minAngle <= m_atoms.m_planesLimit.m_maxAngle
+        && m_atoms.m_twistLimit.m_minAngle <= m_atoms.m_twistLimit.m_maxAngle);
+}
+
+hkpRagdollConstraintData::~hkpRagdollConstraintData() {
+    for (int i = 0; i < 3; ++i) {
+        if (m_atoms.m_ragdollMotors.m_motors[i])
+            m_atoms.m_ragdollMotors.m_motors[i]->removeReference();
+    }
 }
 
 void hkpRagdollConstraintData::setTarget(const hkMatrix3f &arMatrix3f) {

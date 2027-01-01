@@ -19,6 +19,7 @@ class __declspec(dllexport) hkTransformf;
 #include "havok/common/base/math/functions/hkmathfuncs.h"
 #include "havok/common/base/math/vector/hkfourtransposedpointsf.h"
 #include "havok/common/base/math/vector/hkintvector.h"
+#include "havok/common/base/math/vector/hksimdfloat32.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
 #include "havok/common/base/math/vector/hkvector4fcomparison.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
@@ -28,17 +29,20 @@ class __declspec(dllexport) hkTransformf;
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/base/types/hkrefptr.h"
 #include "havok/common/base/types/hktrait.h"
+#include "havok/geometry/internal/algorithms/distance/hkcddistanceaabbaabb.h"
 #include "havok/geometry/internal/algorithms/intersect/hkcdintersectrayaabb.inl"
 #include "havok/physics/internal/collide/broadphase/hybrid/hknphybridaabbtree.h"
 #include "havok/physics/internal/collide/broadphase/hybrid/hknphybridbroadphase.h"
 #include "havok/physics/internal/collide/broadphase/hybrid/hknphybridbroadphasetasks.h"
 #include "havok/physics/internal/collide/broadphase/hybrid/hknphybridbroadphaseutils.local.h"
 #include "havok/physics/physics/collide/broadphase/hknpbroadphase.h"
+#include "havok/physics/physics/collide/query/dispatcher/hknpcollisionquerydispatcher.h"
 #include "havok/physics/physics/collide/shape/hknpshapequeryinterface.h"
 #include "havok/source/common/base/algorithm/sort/hkradixsort.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/container/localarray/hklocalarray.h"
 #include "havok/source/common/base/math/vector/hkfourtransposedpointsf.h"
+#include "havok/source/common/base/types/geometry/aabb/hkaabb.h"
 #include "havok/source/common/base/types/geometry/aabb16/hkaabb16.h"
 #include "havok/source/common/base/types/geometry/intspaceutil/hkintspaceutil.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
@@ -48,7 +52,6 @@ class __declspec(dllexport) hkTransformf;
 #include "havok/source/physics/physics/collide/broadphase/hknpbroadphaseconfig.h"
 #include "havok/source/physics/physics/dynamics/body/hknpbodyid.h"
 #include "havok/common/base/math/matrix/hktransformf.h"
-#include "havok/physics/physics/collide/query/dispatcher/hknpcollisionquerydispatcher.h"
 
 template <class Function, Function pFunction>
 struct Emit {
@@ -298,9 +301,13 @@ template int hkArrayBase<hkRadixSort::SortData32>::getCapacity() const;
 template int hkArrayBase<UpdateWorkStruct>::getCapacity() const;
 template hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::Node * hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::getChild(hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::Node const *, int) const;
 template unsigned int hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::Node::getChildIdx(int) const;
+template int TraverseHelper<unsigned int, unsigned int, hkAabb16>::getLeftStartIdx(int) const;
 template hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::Node * hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::getNode(unsigned int) const;
 template hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::Node const * hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::NodeManager::getNode(unsigned int) const;
+template int TraverseHelper<unsigned int, unsigned int, hkAabb16>::getNumLeft(int) const;
 template int hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::getNumObjPerLeaf() const;
+template int TraverseHelper<unsigned int, unsigned int, hkAabb16>::getNumRight(int) const;
+template int TraverseHelper<unsigned int, unsigned int, hkAabb16>::getRightStartIdx(int) const;
 template hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::Node * hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::getRootNode() const;
 template hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::Node * hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::getRootNodeNonZero() const;
 template int hkArrayBase<hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::Node *>::getSize() const;
@@ -311,6 +318,7 @@ template int hkArrayBase<OptimizeStruct>::getSize() const;
 template int hkArrayBase<hkRadixSort::SortData32>::getSize() const;
 template int hkArrayBase<UpdateWorkStruct>::getSize() const;
 template struct Emit<hkVector4fComparison (*)(const hkcdRay &, const hkFourTransposedPointsf &, const hkFourTransposedPointsf &, const hkVector4f &), &hkcdIntersectRayAabbBundle>;
+template struct Emit<const hkSimdFloat32 (*)(const hkVector4f &, const hkAabb &), &hkcdPointAaabbDistanceSquared>;
 template struct Emit<hkVector4fComparison (*)(const hkVector4f &, const hkFourTransposedPointsf &, const hkFourTransposedPointsf &, const hkVector4f &), &hkcdRayDirectionAabbBundleIntersect>;
 template void hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::LeafData::incrementAge();
 template hkBool hkArrayBase<unsigned int>::isEmpty() const;

@@ -5,26 +5,6 @@
 #include "hkPlanarPrelude.h"
 #include <intrin.h>
 
-// @f4 0x141a60580
-// hkBsdSocket::close   hkbsdsocket.cpp:117
-namespace f4m_141a60590 {
-extern void* imp_closesocket;
-
-struct SocketHolder_141a60590 {
-    uint8_t unk00[0x40];
-    uint64_t socket;   
-};
-
-void hkBsdSocket_close(SocketHolder_141a60590* self)
-{
-    uint64_t s = self->socket;
-    if (s != (uint64_t)-1) {
-        ((void(__stdcall*)(void*))imp_closesocket)((void*)s);
-        self->socket = (uint64_t)-1;
-    }
-}
-}   // namespace f4m_141a60590
-
 // @f4 0x141a605b0
 // hkBsdSocket::read   hkbsdsocket.cpp:205
 namespace f4m_141a605c0 {
@@ -343,41 +323,6 @@ void* hkBsdSocket_asyncSelect(Object* apArg1, Object2* apArg2, void* apArg3, int
 }
 }   // namespace f4m_141a60760
 
-// @f4 0x141a607b0
-// hkBsdSocket::canRead   hkbsdsocket.cpp:420
-namespace f4m_141a607c0 {
-class hkSocket {
-public:
-    virtual ~hkSocket();
-    char m_pad[56];
-};
-
-class hkBsdSocket : public hkSocket {
-public:
-    unsigned __int64 m_socket;
-
-    virtual bool canRead();
-};
-
-// src: PC_PDB_2019 0x141a607c0
-bool hkBsdSocket::canRead()
-{
-    if (m_socket != (unsigned __int64)-1) {
-        fd_set readFds;
-        FD_ZERO(&readFds);
-        FD_SET(m_socket, &readFds);
-
-        timeval t;
-        t.tv_sec = 0;
-        t.tv_usec = 0;
-
-        return select((int)(m_socket + 1), &readFds, NULL, NULL, &t) > 0;
-    }
-
-    return false;
-}
-}   // namespace f4m_141a607c0
-
 // @f4 0x141a60c30
 // hkBsdSocket::getAddress   hkbsdsocket.cpp:408
 namespace f4m_141a60c40 {
@@ -515,22 +460,6 @@ void hkBsdNetworkInit()  // src: PC_PDB_2019 0x141a60e20
     }
 }
 }   // namespace f4m_141a60e20
-
-// @f4 0x141a60eb0
-// hkBsdGetAddressString   hkbsdsocket.cpp:509
-namespace f4m_141a60ec0 {
-extern void* imp_gethostname;
-
-void hkStringBuf_op_assign(void* object, const char* hostname);
-
-void hkBsdGetAddressString_f(void* object)
-{
-    char hostname[0x100];
-    typedef int (*GethostnameFn_141a60ec0)(char*, int);
-    ((GethostnameFn_141a60ec0)imp_gethostname)(hostname, 0x100);
-    hkStringBuf_op_assign(object, hostname);
-}
-}   // namespace f4m_141a60ec0
 
 // @f4 0x141a60ef0
 // hkIsDigit   hkbsdsocket.cpp:250

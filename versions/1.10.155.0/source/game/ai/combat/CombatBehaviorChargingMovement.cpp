@@ -16,6 +16,7 @@
 #include "game/ai/combat/combatcoveredpath.h"
 #include "game/ai/combat/combatobject.h"
 #include "game/ai/combat/combatpath.h"
+#include "game/ai/combat/combatpathbuilder.h"
 #include "game/ai/combat/combatpathingpolicy.h"
 #include "game/ai/combat/combatpathingrequestgeneric.h"
 #include "game/ai/combat/combatsharedpath.h"
@@ -170,6 +171,8 @@ float RandomFlipThrowRechargeTime() {
 }
 
 }  // namespace
+
+CombatProblematicTargets::Target::Target(BSPointerHandle<TESObjectREFR> ahTarget) : hTarget(ahTarget), TimeStamp(fCombatChargingProblematicTargetIgnoreSeconds.Float()) {}
 
 void CombatProblematicTargets::Target::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) const {
     apSaveGameBuffer->SaveFormID(hTarget, 0);
@@ -336,6 +339,11 @@ void CombatChargingSearchData::LoadGame(BGSLoadGameBuffer *apLoadGameBuffer) {
     apLoadGameBuffer->LoadData(&bSidePreference, sizeof(bSidePreference));
 }
 
+CombatPathingGoalPolicyCharge::CombatPathingGoalPolicyCharge(CombatChargingSearchData *apSearchData, CombatTargetLocationSearch *apTargetLocationSearch) :
+    CombatPathingGoalPolicyFindTargetLocation(apTargetLocationSearch),
+    spSearchData(apSearchData) {
+}
+
 void CombatPathingGoalPolicyCharge::SaveGame(BGSSaveGameBuffer *apSaveGameBuffer) const {
     CombatPathingGoalPolicyFindTargetLocation::SaveGame(apSaveGameBuffer);
     CombatObject::Save(apSaveGameBuffer, spSearchData);
@@ -344,6 +352,11 @@ void CombatPathingGoalPolicyCharge::SaveGame(BGSSaveGameBuffer *apSaveGameBuffer
 void CombatPathingGoalPolicyCharge::LoadGame(BGSLoadGameBuffer *apLoadGameBuffer) {
     CombatPathingGoalPolicyFindTargetLocation::LoadGame(apLoadGameBuffer);
     CombatObject::Load(apLoadGameBuffer, spSearchData);
+}
+
+CombatPathingSearchPolicyCharge::CombatPathingSearchPolicyCharge(CombatChargingSearchData *apSearchData, CombatTargetLocationSearch *apTargetLocationSearch) :
+    spTargetLocationSearch(apTargetLocationSearch),
+    spSearchData(apSearchData) {
 }
 
 namespace {
@@ -396,6 +409,11 @@ CombatPathingSearchPolicyWithdraw::CombatPathingSearchPolicyWithdraw(float afDir
     bCanFloat = false;
 }
 
+void CombatPathingSearchPolicyWithdraw::operator=(const CombatPathingSearchPolicyWithdraw &arPolicy) {
+    CombatPathingSearchPolicyStandard::operator=(arPolicy);
+    fGoalDirection = arPolicy.fGoalDirection;
+}
+
 void CombatPathingSearchPolicyWithdraw::SaveGame(BGSSaveGameBuffer *apSaveGameBuffer) const {
     CombatPathingSearchPolicyStandard::SaveGame(apSaveGameBuffer);
     apSaveGameBuffer->SaveData(&fGoalDirection, sizeof(fGoalDirection), 0);
@@ -417,6 +435,13 @@ bool CombatPathingGoalPolicyWithdraw::GetGoalLocation(NiPoint3 &) {
 }
 
 AutoRegisterCombatPathingRequestGeneric<CombatPathingGoalPolicyWithdraw, CombatPathingSearchPolicyWithdraw, CombatPathDestinationLocation> autoRegisterCombatPathingGoalPolicyWithdraw;
+
+void CombatPathingGoalPolicyWithdraw::Setup(CombatNavmeshSearch *apSearch) {
+    CombatPathingGoalPolicy::Setup(apSearch);
+    StartLocation = apSearch->QRequest()->QStart().QLocation().GetLocation();
+    GoalLocation = apSearch->QRequest()->GetDestination().GetLocation();
+    apSearch->QBuilder().QPath()->SetRequestGoalUnused(true);
+}
 
 void CombatPathingGoalPolicyWithdraw::SaveGame(BGSSaveGameBuffer *apSaveGameBuffer) const {
     apSaveGameBuffer->SaveData(&StartLocation, sizeof(StartLocation), 0);

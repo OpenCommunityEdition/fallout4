@@ -1,10 +1,20 @@
+#include <math.h>
 #include "bscore/bscoretypes.h"
 #include "bscore/memorymanager.h"
+#include "bsmain/bspointerhandle.h"
+#include "bsmain/bspointerhandlemanager.h"
+#include "bsmain/bspointerhandlesmartpointer.h"
+#include "bsmain/setting.h"
 #include "game/ai/actor.h"
 #include "game/ai/custompackages/guardpackage.h"
 #include "game/ai/processlists.h"
 #include "game/savegame/bgssaveloadgame.h"
+#include "game/savegame/buffers/bgssaveformbuffer.h"
+#include "game/savegame/buffers/bgssavegamebuffer.h"
+#include "game/savegame/buffers/bgssaveloadbuffer.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
+#include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "havok/common/base/math/vector/hkvector4f.h"
 #include "shared/ai/package.h"
 #include "shared/ai/package.local.h"
 #include "shared/ai/packagedata.h"
@@ -25,6 +35,7 @@
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesformdef.h"
 #include "shared/misc/bgsinventoryitem.h"
+#include "shared/misc/handlemanager.h"
 #include "shared/misc/xgamesetting.h"
 #include "shared/sharedenums.h"
 #include "shared/tesforms/character/tesquest.h"
@@ -33,8 +44,10 @@
 #include "shared/tesforms/objects/tesobjectdef.h"
 #include "shared/tesforms/world/tesobjectcell.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
+#include "shared/tesforms/world/tesworldspace.h"
 
 extern const char *PackageTypeNames[45];
+extern SettingT<GameSettingCollection> fAIDistanceRadiusMinLocation;
 extern BGSSaveLoadGame *pSaveLoadGame;
 
 SettingT<GameSettingCollection> fTargetSearchRadius("fTargetSearchRadius", 20000.0f);
@@ -66,6 +79,19 @@ OBJECT_CATEGORY_TYPE PackageCreator::GetObjectCategory() const {
 const char *PackageCreator::GetObjectName() const {
     return "Package";
 }
+
+namespace {
+
+PackageCreator sPackageFactory;
+
+}  // namespace
+
+SettingT<GameSettingCollection> sCrimeTypeSteal("sCrimeTypeSteal", "Steal");
+SettingT<GameSettingCollection> sCrimeTypePickpocket("sCrimeTypePickpocket", "Pickpocket");
+SettingT<GameSettingCollection> sCrimeTypeTrespass("sCrimeTypeTrespass", "Trespass");
+SettingT<GameSettingCollection> sCrimeTypeAttack("sCrimeTypeAttack", "Attack");
+SettingT<GameSettingCollection> sCrimeTypeMurder("sCrimeTypeMurder", "Murder");
+SettingT<GameSettingCollection> sCrimeTypeEscape("sCrimeTypeEscape", "Escape Jail");
 
 TESPackage::~TESPackage() {
     if (!TESDataHandler::QInstance().GetClearingData()) {
@@ -153,6 +179,15 @@ int TESPackage::GetInitialTargetCount() {
     return 0;
 }
 
+TESUseWeaponPackageData *TESPackage::GetOrCreateUseWeaponPackageData() {
+    TESPackageData *data = pPackData;
+    if (!data) {
+        data = new TESUseWeaponPackageData;
+        pPackData = data;
+    }
+    return static_cast<TESUseWeaponPackageData *>(data);
+}
+
 TESPatrolPackageData *TESPackage::GetOrCreatePatrolPackageData() {
     TESPackageData *data = pPackData;
     if (!data) {
@@ -169,6 +204,26 @@ TESEscortPackageData *TESPackage::GetOrCreateEscortPackageData() {
         pPackData = pPackageData;
     }
     return static_cast<TESEscortPackageData *>(pPackageData);
+}
+
+PackageLocation *TESPackage::GetPackageSearchLocation() {
+    switch (PackData.cPackType) {
+    case '\0':
+    case 12:
+    case 17:
+    case 28:
+        return pPackLoc;
+    case 2:
+    case 3:
+    case 8:
+    case 16: {
+        PackageLocation *psecLoc = GetPackageSecondLocation();
+        if (psecLoc && psecLoc->GetLocType() == PLT_FIRSTLOC)
+            return pPackLoc;
+        return GetPackageSecondLocation();
+    }
+    }
+    return 0;
 }
 
 void TESPackage::SetPackageTarget(PackageTarget *apPackTarg) {
@@ -295,6 +350,44 @@ const TESEscortPackageData *TESPackage::GetEscortPackageData() const {
     return static_cast<const TESEscortPackageData *>(PackData.cPackType == 2 ? pPackData : 0);
 }
 
+bool TESPackage::IsTargetAtLocation(Actor *apActor, int aiExtraRadius) {
+    if (!apActor)
+        return false;
+    BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > sptargref(apActor->GetCurrentTarget());
+    TESObjectREFR *pRef = sptargref;
+    if (!pRef)
+        return false;
+    TESWorldSpace *ptargworld = pRef->GetWorldSpace();
+    TESObjectCELL *plocintcell = pRef->GetParentCell();
+    if (plocintcell && !plocintcell->GetInterior())
+        plocintcell = 0;
+    TESWorldSpace *plocworld = GetLocationWorld(apActor);
+    TESObjectCELL *ptargintcell = GetLocationCell(apActor);
+    if (ptargintcell && !ptargintcell->GetInterior())
+        ptargintcell = 0;
+    if (ptargintcell) {
+        if (ptargintcell != plocintcell)
+            return false;
+    } else if (plocintcell || plocworld != ptargworld)
+        return false;
+    PackageLocation *pLoc = GetPackageLocation();
+    bool btriggered = false;
+    if (pLoc && pLoc->IsRefAtLocationTrigger(apActor, pRef, btriggered))
+        return btriggered;
+    unsigned int iradius = GetLocationRadius(apActor);
+    bool bGoodPt = !iradius && pLoc;
+    if (bGoodPt) {
+        TESObjectREFR *plocRef = GetLocationReference(apActor);
+        if (plocRef)
+            iradius = static_cast<int>(plocRef->GetModelBoundSize());
+    }
+    float fradius = static_cast<int>(iradius) > 0 ? static_cast<int>(iradius) : fAIDistanceRadiusMinLocation.uValue.f;
+    bool bresult = false;
+    if (GetLocationCoord(apActor).CloseEnoughXY(pRef->GetLocationOnReference(), fradius))
+        bresult = true;
+    return bresult;
+}
+
 int TESPackage::GetEscortFollowDistance() {
     if (PackData.cPackType != 2)
         return 256;
@@ -328,6 +421,30 @@ bool TESPackage::IsInterruptPackage() {
         break;
     }
     return bflag;
+}
+
+void TESPackage::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) {
+    if (!TESDataHandler::QInstance().IsFormIDCreated(GetFormID()))
+        return;
+    apSaveGameBuffer->SaveDataEndian(&PackData, 12, 1, 0);
+    char csavedDataFlags = '\0';
+    if (pPackLoc)
+        csavedDataFlags = 1;
+    if (pPackTarg)
+        csavedDataFlags |= 2;
+    if (pPackData)
+        csavedDataFlags |= 4;
+    if (1 > 8)
+        apSaveGameBuffer->SaveDataEndian(&csavedDataFlags, 1, 1, 0);
+    else
+        apSaveGameBuffer->SaveData(&csavedDataFlags, 1, 0);
+    if (pPackLoc)
+        pPackLoc->SaveGame(apSaveGameBuffer);
+    if (pPackTarg)
+        pPackTarg->SaveGame(apSaveGameBuffer);
+    if (pPackData)
+        pPackData->SaveGame(apSaveGameBuffer);
+    apSaveGameBuffer->SaveData(reinterpret_cast<const hkVector4f *>(&ePROCEDURE_TYPE), 4, 0);
 }
 
 bool TestHour(float aftime, int aiduration, float afcurrenttime) {

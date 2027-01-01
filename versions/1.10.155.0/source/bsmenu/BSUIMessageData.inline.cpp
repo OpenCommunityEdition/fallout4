@@ -35,6 +35,7 @@ template BSUIScaleformData * std::pointer_traits<BSUIScaleformData *>::pointer_t
 template BSUIScaleformData * std::unique_ptr<BSUIScaleformData, std::default_delete<BSUIScaleformData>>::release();
 
 #ifdef BETAVERSION
+template BSUIScaleformData & mustDerefHelper::mustDerefT<std::unique_ptr<BSUIScaleformData, std::default_delete<BSUIScaleformData>>>(std::unique_ptr<BSUIScaleformData, std::default_delete<BSUIScaleformData>> const &, char const *);
 template BSUIScaleformData & mustDerefHelper::mustDerefT<BSUIScaleformData>(BSUIScaleformData *, char const *);
 template BSUIScaleformData * std::unique_ptr<BSUIScaleformData, std::default_delete<BSUIScaleformData>>::get() const;
 #endif

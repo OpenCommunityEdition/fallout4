@@ -351,21 +351,6 @@ void* ChainExplosion_scalar_deleting_destructor(void* apArg1, int apArg2)
 }
 }   // namespace f4m_140d21a10
 
-// @f4 0x142a9ed30
-// `anonymous namespace'::`dynamic initializer for 'sDefaultChainExplosionFactory''   chainexplosion.cpp:49
-namespace f4m_142a9ed40 {
-extern unsigned char sDefaultChainExplosionFactory_f[];
-void IExplosionFactory_RegisterFactory(unsigned char, void*);
-void atexit_f(void (*)());
-void destroy_sDefaultChainExplosionFactory();
-
-void init_sDefaultChainExplosionFactory()
-{
-    IExplosionFactory_RegisterFactory(1, sDefaultChainExplosionFactory_f);
-    atexit_f(destroy_sDefaultChainExplosionFactory);
-}
-}   // namespace f4m_142a9ed40
-
 // @f4 0x142bd94d0
 // `anonymous namespace'::`dynamic atexit destructor for 'sDefaultChainExplosionFactory''
 namespace f4m_142bd94e0 {

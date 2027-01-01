@@ -502,55 +502,6 @@ void hkbFootIkModifier::update(const hkbContext& context, float timestep)
 }
 }   // namespace f4m_141ed9080
 
-// @f4 0x141ed9180
-// hkbFootIkModifier::deactivate   hkbfootikmodifier.cpp:171
-namespace f4m_141ed9190 {
-// src: PC_PDB_2019 0x141ed9190
-class hkaFootPlacementIkSolver : public hkReferencedObject
-{
-public:
-    virtual ~hkaFootPlacementIkSolver();
-};
-
-class hkbContext;
-
-class hkbModifier
-{
-public:
-    virtual ~hkbModifier();
-    char pad08[0x50];
-};
-
-class hkbFootIkModifier : public hkbModifier
-{
-public:
-    struct InternalLegData
-    {
-        hkVector4 m_groundPosition;                // +0x00
-        hkaFootPlacementIkSolver* m_footIkSolver;  // +0x10
-    };
-    virtual void deactivate(const hkbContext& context);
-    char pad58[0x70];
-    hkArray<InternalLegData, hkContainerHeapAllocator> m_internalLegData;    // +0xc8
-    float m_prevIsFootIkEnabled;                   // +0xd8
-    hkBool m_isSetUp;                                // +0xdc
-    hkBool m_isGroundPositionValid;                  // +0xdd
-};
-
-void hkbFootIkModifier::deactivate(const hkbContext& context)
-{
-    for (int i = 0; i < m_internalLegData.getSize(); i++)
-    {
-        if (m_internalLegData[i].m_footIkSolver)
-            delete m_internalLegData[i].m_footIkSolver;
-        m_internalLegData[i].m_footIkSolver = 0;
-        m_internalLegData[i].m_groundPosition.setZero();
-    }
-    m_isSetUp = false;
-    m_prevIsFootIkEnabled = 0.0f;
-}
-}   // namespace f4m_141ed9190
-
 // @f4 0x141ed9240
 // hkbFootIkModifier::isValid   hkbfootikmodifier.cpp:189
 #pragma push_macro("g_vectorfConstants")

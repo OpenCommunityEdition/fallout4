@@ -14,13 +14,7 @@
 },
 "3": {
 "?DAT_14309e3a8@f4m_1428d8de0@@3QBQEBXB": "??_7ImageSpaceEffectUpsampleDynamicResolution@@6B@",
-"?DAT_14384fd50@f4m_1428d8fa0@@3IA": "?gRenderTargetManager@BSGraphics@@3VRenderTargetManager@1@A+0x20",
-"?DAT_14384fd54@f4m_1428d8fa0@@3IA": "?gRenderTargetManager@BSGraphics@@3VRenderTargetManager@1@A+0x24",
-"?DAT_143850cb8@f4m_1428d8fa0@@3MA": "?gRenderTargetManager@BSGraphics@@3VRenderTargetManager@1@A+0xf88",
-"?DAT_143850cbc@f4m_1428d8fa0@@3MA": "?gRenderTargetManager@BSGraphics@@3VRenderTargetManager@1@A+0xf8c",
 "?DestroyImageSpaceEffectUpsampleDynamicResolution@f4m_1428d8de0@@YAXPEAUImageSpaceEffectUpsampleDynamicResolution_Object@1@@Z": "??1ImageSpaceEffectUpsampleDynamicResolution@@UEAA@XZ",
-"?ImageSpaceEffectUpsampleDynamicResolution_UpdateParams@f4m_1428d8fa0@@YA_NPEAE0@Z": "?UpdateParams@ImageSpaceEffectUpsampleDynamicResolution@@UEAA_NPEAVImageSpaceEffectParam@@@Z",
-"?ImageSpaceEffect_dtor@f4m_1428d8de0@@YAXPEAX@Z": "??1ImageSpaceEffect@@UEAA@XZ",
-"?ImageSpaceShaderParam_SetPixelConstant@f4m_1428d8fa0@@YAXPEAEHMMMM@Z": "?SetPixelConstant@ImageSpaceShaderParam@@QEAAXHMMMM@Z"
+"?ImageSpaceEffect_dtor@f4m_1428d8de0@@YAXPEAX@Z": "??1ImageSpaceEffect@@UEAA@XZ"
 }
 }

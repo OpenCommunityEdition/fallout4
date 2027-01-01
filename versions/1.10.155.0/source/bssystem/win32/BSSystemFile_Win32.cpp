@@ -62,12 +62,33 @@ BSSystemFile::ErrorCode BSSystemFile::DoWriteAt(const void *apvBuffer, unsigned 
     return eResult;
 }
 
+BSSystemFile::ErrorCode BSSystemFile::DoGetSize(unsigned __int64 &auiSize) const {
+    _LARGE_INTEGER k_LARGE_INTEGER;
+    if (GetFileSizeEx(hFile, &k_LARGE_INTEGER) != 0) {
+        auiSize = k_LARGE_INTEGER.QuadPart;
+        return EC_NONE;
+    }
+    auiSize = 0;
+    return EC_FAILED;
+}
+
 BSSystemFile::ErrorCode BSSystemFile::DoFlush() const {
     return static_cast<BSSystemFile::ErrorCode>(FlushFileBuffers(hFile) ? 0 : 6);
 }
 
 void BSSystemFile::DoClose() {
     CloseHandle(hFile);
+}
+
+BSSystemFile::ErrorCode BSSystemFile::SetTime(const char *apcPath, const _FILETIME *apCreateTime, const _FILETIME *apAccessTime,
+    const _FILETIME *apWriteTime) {
+    BSSystemFile file(apcPath, AM_RDWR, OM_NONE, false, 0, false);
+    unsigned int uiValue = file.uiFlags & 0x3FFFFFFF;
+    if (!uiValue) {
+        if (!SetFileTime(file.hFile, apCreateTime, apAccessTime, apWriteTime))
+            uiValue = BSTranslateFileError(GetLastError());
+    }
+    return static_cast<ErrorCode>(uiValue);
 }
 
 void BSSystemFileAsyncFunctor::ExecuteUserCB(BSSystemFile::ErrorCode aeErrorCode, unsigned __int64 auiTransferred) {

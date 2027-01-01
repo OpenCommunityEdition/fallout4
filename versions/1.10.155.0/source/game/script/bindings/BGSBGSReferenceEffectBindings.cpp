@@ -11,7 +11,6 @@
 #undef BS_FILE
 #define BS_FILE "g:\\_f4\\code\\gamesln\\game\\script\\bindings\\BGSBGSReferenceEffectBindings.cpp"
 namespace GameScript { namespace { void mem_VisualEffect_Play(BSScript::IVirtualMachine *, unsigned int, BGSReferenceEffect *, TESObjectREFR *, float, TESObjectREFR *); }}
-namespace GameScript { namespace { void mem_VisualEffect_Stop(BSScript::IVirtualMachine *, unsigned int, BGSReferenceEffect *, TESObjectREFR *); }}
 
 namespace GameScript { namespace {
 

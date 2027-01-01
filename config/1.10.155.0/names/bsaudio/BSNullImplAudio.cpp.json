@@ -1,12 +1,8 @@
 {
 "2": {
-"?BSFixedString_ctor@f4m_142aebd90@@YAXPEAUFixedString@1@PEBD@Z": "??0BSFixedString@@QEAA@PEBD@Z",
-"?BSFixedString_dtor@f4m_142bfcdf0@@YAXPEAX@Z": "??1BSFixedString@@QEAA@XZ",
-"?NullAudioName_f@f4m_142aebd90@@3UFixedString@1@A": "NullAudioName",
-"?NullAudioName_f@f4m_142bfcdf0@@3DA": "NullAudioName",
-"?atexit_f@f4m_142aebd90@@YAHP6AXXZ@Z": "atexit",
-"?destroy_NullAudioName@f4m_142aebd90@@YAXXZ": "`anonymous namespace'::`dynamic atexit destructor for 'NullAudioName''",
-"?destroy_NullAudioName_2@f4m_142bfcdf0@@YAXXZ": "`anonymous namespace'::`dynamic atexit destructor for 'NullAudioName''",
-"?init_NullAudioName@f4m_142aebd90@@YAXXZ": "`anonymous namespace'::`dynamic initializer for 'NullAudioName''"
+"?BSNullImplAudio_GetNullImplSystemName@BGSProcedureRangeExecState@f4m_141af1150@@QEBAPEBXXZ": "?GetNullImplSystemName@BSNullImplAudio@@SAAEBVBSFixedString@@XZ",
+"?BSNullImplAudio_GetSystemName@BGSProcedureRangeExecState@f4m_141af1140@@QEBAPEBXXZ": "?GetSystemName@BSNullImplAudio@@UEAAAEBVBSFixedString@@XZ",
+"?NullAudioName_f@f4m_141af1140@@3DA": "NullAudioName",
+"?NullAudioName_f@f4m_141af1150@@3DA": "NullAudioName"
 }
 }

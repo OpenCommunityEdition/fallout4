@@ -6,6 +6,7 @@
 #include "havok/common/internal/geometryprocessing/mesh/hkgpmesh.h"
 #include "havok/common/internal/geometryprocessing/mesh/hkgpmesh.local.h"
 #include "havok/source/common/base/container/array/hkarray.h"
+#include "havok/source/common/base/types/geometry/aabb/hkaabb.h"
 #include "havok/source/common/internal/geometryprocessing/convexhull/hkgpconvexhull.h"
 
 TrianglePairCollector::TrianglePairCollector(hkArray<hkgpMesh::TrianglePair, hkContainerHeapAllocator> &arArray) : m_pairs(arArray) {}
@@ -35,6 +36,25 @@ IConvexOverlapImpl::IConvexOverlapImpl() {}
 bool IConvexOverlapImpl::checkOverlap(const hkgpMesh::IConvexOverlap::IConvexShape *apIConvexShape,
                                       const hkgpMesh::IConvexOverlap::IConvexShape *apIConvexShape2, float afValue) const {
     return afValue >= distance(apIConvexShape, apIConvexShape2, true);
+}
+
+hkAabb hkgpMesh::getBoundingBox() const {
+    hkAabb aabb;
+    __m128 first = m_vertices.getFirst()->m_position.m_quad;
+    aabb.m_min.m_quad = first;
+    aabb.m_max.m_quad = first;
+    for (hkgpMeshBase::Vertex *v = m_vertices.getFirst(); v; v = v->next()) {
+        aabb.m_min.setMin(aabb.m_min, v->m_position);
+        aabb.m_max.setMax(aabb.m_max, v->m_position);
+    }
+    return aabb;
+}
+
+int hkgpMesh::fetchPositions(hkArray<hkVector4f, hkContainerHeapAllocator> &positions) const {
+    hkVector4f *dst = positions.expandBy(m_vertices.getSize());
+    for (hkgpMeshBase::Vertex *v = m_vertices.getFirst(); v; v = v->next())
+        *dst++ = v->m_position;
+    return m_vertices.getSize();
 }
 
 int hkgpMesh::countParts() const {
@@ -100,4 +120,29 @@ void hkgpMesh::reportDuplicatedEdge(const hkVector4f &arVector4f, const hkVector
 
 void hkgpMesh::reportInvalidEdgeWinding(const hkVector4f &arVector4f, const hkVector4f &arVector4f2) {
     m_hasErrors = true;
+}
+
+void hkgpMesh::removePartTriangles(int id) {
+    for (hkgpMeshBase::Triangle *t = m_triangles.getFirst(); t;) {
+        hkgpMeshBase::Triangle *next = t->next();
+        if (t->m_partId == id)
+            removeTriangle(t);
+        t = next;
+    }
+    m_hasPerVertexNormals = false;
+}
+
+void hkgpMesh::removePlaneTriangles(int plane) {
+    hkgpMeshBase::Triangle *triangle = m_triangles.getFirst();
+    if (triangle) {
+        while (triangle) {
+            hkgpMeshBase::Triangle *next = triangle->next();
+            if (triangle->m_planeId == plane)
+                removeTriangle(triangle);
+            triangle = next;
+        }
+        m_hasPerVertexNormals = triangle != 0;
+    } else {
+        m_hasPerVertexNormals = false;
+    }
 }

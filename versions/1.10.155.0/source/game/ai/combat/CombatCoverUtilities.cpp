@@ -11,6 +11,7 @@
 #include "bspathfinding/bsnavmeshcoveredge.h"
 #include "bspathfinding/bsnavmeshhandles.h"
 #include "bspathfinding/bsnavmeshinfo.h"
+#include "bspathfinding/bspathinglocation.h"
 #include "bssystem/bstsmartpointer.h"
 #include "game/ai/actor.h"
 #include "game/ai/combat/combataimcontroller.h"
@@ -27,6 +28,7 @@
 #include "game/ai/combat/combatpathingrequest.h"
 #include "game/ai/combat/combatpathingrequestgeneric.h"
 #include "game/ai/combat/combatsharedpath.h"
+#include "game/ai/combat/combatutilities.h"
 #include "game/savegame/buffers/bgsloadgamebuffer.h"
 #include "game/savegame/buffers/bgssavegamebuffer.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
@@ -53,11 +55,16 @@ AutoRegisterCombatObject<CombatCoverSearchDebugData> registerCombatCoverSearchDe
 AutoRegisterCombatObject<CombatEnterCoverPathController> registerCombatEnterCoverPathController;
 AutoRegisterCombatObject<CombatMantlePathController> registerCombatMantlePathController;
 
+AutoRegisterCombatPathingRequestGeneric<CombatPathingGoalPolicyFindCover, CombatPathingSearchPolicyStandard,
+    CombatPathDestinationNone> autoRegisterCombatPathingRequestFindCover;
+
 }  // namespace
 
 CombatCoverData::CombatCoverData(COVER_TYPE aeCoverType, unsigned char aucMinCoverHeight, unsigned char aucMaxCoverHeight,
                                  CombatFlagsT<short> aFlags) : eCoverType(aeCoverType), ucMinCoverHeight(aucMinCoverHeight),
                                  ucMaxCoverHeight(aucMaxCoverHeight), Flags(aFlags) {}
+
+
 
 void CombatCoverData::LoadGame(BGSLoadGameBuffer *apLoadGameBuffer) {
     apLoadGameBuffer->LoadData(reinterpret_cast<int *>(this), 4);
@@ -122,6 +129,13 @@ bool CombatCoverEdge::GetNavMesh(BSTSmartPointer<BSNavmesh> &arspRetNavmesh) con
     return false;
 }
 
+CombatCoverEdgeSegment::CombatCoverEdgeSegment(const CombatCoverData &arCoverData, float afLeftOffset, float afRightOffset, float afLeftLOSOffset, float afRightLOSOffset) : CombatCoverData(arCoverData) {
+    fOffsetArray[0] = afLeftOffset;
+    fOffsetArray[1] = afRightOffset;
+    fLOSOffsetArray[0] = afLeftLOSOffset;
+    fLOSOffsetArray[1] = afRightLOSOffset;
+}
+
 void CombatCoverEdgeSegment::LoadGame(BGSLoadGameBuffer *apLoadGameBuffer) {
     apLoadGameBuffer->LoadData(reinterpret_cast<int *>(this), 4);
     apLoadGameBuffer->LoadData(&ucMinCoverHeight, 1);
@@ -134,6 +148,8 @@ void CombatCoverEdgeSegment::LoadGame(BGSLoadGameBuffer *apLoadGameBuffer) {
 CombatCoverEdgeLocation::CombatCoverEdgeLocation(unsigned int auiCoverEdgeIndex, unsigned int auiCoverEdgeSegmentIndex,
                                                  float afCoverOffset) : usCoverEdgeIndex(auiCoverEdgeIndex),
                                                  usCoverEdgeSegmentIndex(auiCoverEdgeSegmentIndex), fCoverOffset(afCoverOffset) {}
+
+CombatConnectedCoverLocation::CombatConnectedCoverLocation(const CombatCoverEdgeLocation &arCoverEdgeLocation, float afDistance, unsigned int auiDirection) : CombatCoverEdgeLocation(arCoverEdgeLocation), fDistance(afDistance), ucDirection(static_cast<unsigned char>(auiDirection)) {}
 
 CombatCoverSearchData::~CombatCoverSearchData() {
 }
@@ -233,6 +249,12 @@ void CombatCoverSearchResult::LoadGame(BGSLoadGameBuffer *apLoadGameBuffer) {
     CombatObject::Load(apLoadGameBuffer, spCoverSearch);
     CombatObject::Load(apLoadGameBuffer, spCoverLocation);
 }
+
+namespace {
+
+
+
+}  // namespace
 
 float CombatCoverUtilities::CalculateLedgeCoverDistance(const CombatCoverEdge &arCoverEdge, float afCoverOffset,
     const NiPoint3 &arThreatLocation, float afHeight) {
@@ -364,6 +386,8 @@ void CombatPathingGoalPolicyFindCover::LoadGame(BGSLoadGameBuffer *apLoadGameBuf
     CombatObject::Load(apLoadGameBuffer, spCoverSearch);
 }
 
+CombatEnterCoverPathController::CombatEnterCoverPathController() {}
+
 void CombatEnterCoverPathController::SaveGame(BGSSaveGameBuffer *apSaveGameBuffer) const {
     CombatPathController::SaveGame(apSaveGameBuffer);
     CombatObject::Save(apSaveGameBuffer, spCoverLocation);
@@ -393,5 +417,9 @@ void CombatMantlePathController::DisplayDebugText(const CombatDebugText &arDebug
 
 void CombatCoverSearchDebugData::SetPathingDebugData(CombatPathingDebugData *apPathingDebugData) {
     spPathingDebugData = apPathingDebugData;
+}
+
+void CombatCoverSearchDebugData::SetSearchArea(CombatPathingSearchArea *apSearchArea) {
+    spSearchArea = apSearchArea;
 }
 #endif

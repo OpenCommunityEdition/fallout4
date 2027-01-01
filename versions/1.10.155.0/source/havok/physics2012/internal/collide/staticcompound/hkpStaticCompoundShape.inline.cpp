@@ -1,11 +1,12 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hkpStaticCompoundShape.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) hkpRayHitCollector;
+class __declspec(dllexport) hkpClosestRayHitCollector;
 namespace hkcdStaticTree { class __declspec(dllexport) DefaultTreeStorage6; }
 class __declspec(dllexport) hkpConvexTransformShape;
-class __declspec(dllexport) hkpClosestRayHitCollector;
 class __declspec(dllexport) hkpStaticCompoundShape;
 class __declspec(dllexport) hkVector4f;
+class __declspec(dllexport) hkpShapeKeyTable;
 class __declspec(dllexport) hkQsTransformf;
 
 #include <xmmintrin.h>

@@ -8,8 +8,6 @@
 "3": {
 "?DAT_142dcd5e8@f4m_141896c80@@3PAEA": "??_7hkStdioStreamReader@@6B@",
 "?hkStdioStreamReader_ctor@f4m_141896c80@@YAPEAUObject@1@PEAU21@PEAX@Z": "??0hkStdioStreamReader@@QEAA@PEAX@Z",
-"?hkStdioStreamReader_peek@f4m_141896d40@@YAHPEAUStream_141896d40@1@PEAXH@Z": "?peek@hkStdioStreamReader@@UEAAHPEAXH@Z",
-"?hkStdioStreamReader_seek@f4m_141896db0@@YAPEAHPEAUFileHandle_141896db0@1@PEAHHH@Z": "?seek@hkStdioStreamReader@@UEAA?AUhkResult@@HW4SeekWhence@hkSeekableStreamReader@@@Z",
-"?read@hkStdioStreamReader@f4m_141896cf0@@UEAAHPEAXH@Z": "?read@hkStdioStreamReader@@UEAAHPEAXH@Z"
+"?hkStdioStreamReader_peek@f4m_141896d40@@YAHPEAUStream_141896d40@1@PEAXH@Z": "?peek@hkStdioStreamReader@@UEAAHPEAXH@Z"
 }
 }

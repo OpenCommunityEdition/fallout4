@@ -3,6 +3,7 @@
 #include "bscore/bscoretypes.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bssimplelist.h"
+#include "bscore/bsspinlock.h"
 #include "bscore/bstarray.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
@@ -14,6 +15,7 @@
 #include "bsmain/xinisetting.h"
 #include "bsshader/bsshadermanager.h"
 #include "bsshader/shadowscenenode.h"
+#include "bssystem/bsfixedstring.h"
 #include "bssystem/bstsmartpointer.h"
 #include "game/savegame/bgssaveloadgame.h"
 #include "gamebryo/corelibs/nimain/ninode.h"
@@ -26,7 +28,9 @@
 #include "shared/fileio/tesfile.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesformdef.h"
+#include "shared/formcomponents/testexture.h"
 #include "shared/misc/xgamesetting.h"
+#include "shared/tesforms/gameplay/bgsdefaultobject.h"
 #include "shared/tesforms/gameplay/bgsmusictype.h"
 #include "shared/tesforms/world/bgslargerefdata.h"
 #include "shared/tesforms/world/tesclimate.h"
@@ -48,15 +52,18 @@ extern BSSpinLock CellMapLock;
 }
 
 SettingT<INISettingCollection> iPrefetchCellBufferSize("iPrefetchCellBufferSize:General", 65536);
+BGSDefaultObject WorldSpaceDLC03_DO("WorldSpaceDLC03_DO", 74, "World space for Far Harbor");
 
 namespace {
 
+BSSpinLock CellMapLock;
 SettingT<INISettingCollection> bDisableLargeRefs("bDisableLargeRefs:General", true);
 
 }  // namespace
 
 SettingT<INISettingCollection> bExternalLODDataFiles("bExternalLODDataFiles:General", true);
 SettingT<GameSettingCollection> fDragonLandingZoneClearRadius("fDragonLandingZoneClearRadius", 256.0f);
+BSSpinLock TESWorldSpace::PersistentDataLock;
 SettingT<INISettingCollection> bCheckCellOffsetsOnInit("bCheckCellOffsetsOnInit:General", false);
 
 namespace {
@@ -65,6 +72,42 @@ FlightAvoidAreaCheckFunctor::FlightAvoidAreaCheckFunctor(const NiPoint3 &arPos, 
                                                          Radius(aRadius), rMaxHeight(arMaxHeight) {}
 
 }  // namespace
+
+void TESWorldSpace::InitializeData() {
+    pParentWorld = 0;
+    pEncounterZone = 0;
+    pLocation = 0;
+    cFlags = 0;
+    sParentUseFlags = 0;
+    cWorldFlags = 0;
+    if (!IsDefaultForm())
+        cFlags |= 1;
+    pClimate = 0;
+    pWorldWater = 0;
+    pLODWater = 0;
+    fLODWaterHeight = 0.0f;
+    WorldMapOffsetData.fMapScale = 1.0f;
+    WorldMapOffsetData.fMapOffsetX = 0.0f;
+    WorldMapOffsetData.fMapOffsetY = 0.0f;
+    WorldMapOffsetData.fMapOffsetZ = 0.0f;
+    ClearSharableData();
+    pMusicType = 0;
+    pLightingTemplate = 0;
+    fDefaultLandHeight = -2048.0f;
+    fDefaultWaterHeight = 0.0f;
+    spPortalGraph = 0;
+    pMultiboundRefMap = 0;
+    pRefMultiboundMap = 0;
+    CanopyShadowTexture.InitializeDataComponent();
+    WaterEnvMap.InitializeDataComponent();
+    fNorthRotation = 0.0f;
+    LvlDataCellStartX = 0;
+    LvlDataCellStartY = 0;
+    LvlDataCellWidthX = 0;
+    LvlDataCellWidthY = 0;
+    fDistantLODMult = 1.0f;
+    pLvlDataCellA = 0;
+}
 
 BSPortalGraph *TESWorldSpace::GetPortalGraph() {
     return spPortalGraph;
@@ -477,6 +520,13 @@ void TESWorldSpace::AdjustMapMarkerCoord(NiPoint3 &aMapCoord, bool abInverse) {
         aMapCoord.z += WorldMapOffsetData.fMapOffsetZ;
     }
 }
+
+namespace {
+
+BSFixedString pLowMaxHeightPath("Data\\MaxHeights");
+BSFixedString pLowDrawName("LowMaxHeightNode");
+
+}  // namespace
 
 void TESWorldSpace::ReleaseLowResMaxHeightData() {
     delete[] pMaxHeightData;

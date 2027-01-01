@@ -42,6 +42,9 @@ namespace BSAttachTechniques { void KillAll(); }
 
 namespace BGSAttachTechniquesUtil {
 
+BSFixedString attachTag("AttachT");
+BSFixedString AttachPrefix("AtT");
+
 AttachTechniqueKeywordFinder::AttachTechniqueKeywordFinder(const char *apName) {
     SetName(apName);
 }
@@ -170,7 +173,6 @@ BSPSysArrayEmitter *BGSParticleArrayAttach::CollectEmitterPolicy::GetAt(unsigned
 }
 
 void BGSParticleArrayAttach::CollectEmitterPolicy::Process(BSPSysArrayEmitter *apEmitter) {
-    unsigned int iindex = EmittersA.QAllocSize();
     EmittersA.Add(apEmitter);
 }
 
@@ -188,6 +190,8 @@ BGSParticleArrayAttach::AttachNodeVisitor::AttachNodeVisitor(BGSParticleArrayAtt
 
 SettingT<GameSettingCollection> BGSParticleArrayAttach::sParticleArrayAttachExcludeList("sParticleArrayAttachExcludeList",
     "Node1,Node2,Node3");
+
+BSTArray<BSFixedString, BSTArrayHeapAllocator> BGSParticleArrayAttach::ExcludeListA;
 
 void BGSHavokGeometryAttach::Shutdown() {}
 
@@ -250,6 +254,8 @@ bool BGSNamedNodeAttach::DetachPolicy::Process(RefAttachTechniqueInput &arData) 
     }
     return false;
 }
+
+BSFixedString kBGSMultiTechniqueAttachTag("MultiTechnique");
 
 bool BGSMultiTechniqueAttach::IsValidMultiAttach(RefAttachTechniqueInput &arData) {
     NiAVObject *pchild = arData.QAttaching();

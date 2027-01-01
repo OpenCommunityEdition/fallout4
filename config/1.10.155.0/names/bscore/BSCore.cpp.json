@@ -2,13 +2,10 @@
 "2": {
 "?AddUninitialized@BSTArrayBase@@QEAAIAEAUIAllocatorFunctor@1@II@Z": "?AddUninitialized@BSTArrayBase@@QEAAIAEBUIAllocatorFunctor@1@II@Z",
 "?BSCore_InitSDM@f4m_141b1afc0@@YAXXZ": "?InitSDM@BSCore@@YAXXZ",
-"?BSCore_KillSDM@f4m_141b1b000@@YAXXZ": "?KillSDM@BSCore@@YAXXZ",
 "?BSTGlobalEvent_ctor@f4m_141b1afc0@@YAPEAXPEAX@Z": "??0BSTGlobalEvent@@QEAA@XZ",
 "?DAT_1458cec18@f4m_141b1afc0@@3PEAXEA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VBSTGlobalEvent@@U?$BSTSingletonSDMOpStaticBuffer@VBSTGlobalEvent@@@@@@@@CAAEAPEAVBSTGlobalEvent@@XZ@4PEAV3@EA",
-"?DAT_1458cec18@f4m_141b1b000@@3PEAVHeap_1458cec18@1@EA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VBSTGlobalEvent@@U?$BSTSingletonSDMOpStaticBuffer@VBSTGlobalEvent@@@@@@@@CAAEAPEAVBSTGlobalEvent@@XZ@4PEAV3@EA",
 "?DAT_145b5bc60@f4m_141b1afc0@@3PAEA": "?cBuffer@?1??QBuffer@?$BSTSingletonSDMOpStaticBuffer@VBSTGlobalEvent@@@@SAPEAXXZ@4PADA",
 "?bCoreInitialized@f4m_141b1afc0@@3EA": "bCoreInitialized",
-"?bCoreInitialized@f4m_141b1b000@@3_NA": "bCoreInitialized",
 "BSTArrayBase_ctor": "??0BSTArrayBase@@QEAA@XZ",
 "BSTArrayHeapAllocator_ctor": "??0BSTArrayHeapAllocator@@QEAA@XZ",
 "BSTEventSource_Notify": "?Notify@?$BSTEventSource@UKillSDMEvent@BSTGlobalEvent@@@@QEAAXAEBUKillSDMEvent@BSTGlobalEvent@@@Z",

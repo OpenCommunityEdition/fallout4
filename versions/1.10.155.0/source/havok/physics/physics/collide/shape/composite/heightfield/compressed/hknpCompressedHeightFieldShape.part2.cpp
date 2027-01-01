@@ -110,65 +110,6 @@ hknpCompressedHeightFieldShape::hknpCompressedHeightFieldShape(
 }
 }   // namespace f4m_1414fe290
 
-// @f4 0x1414fe5b0
-// hknpCompressedHeightFieldShape::hknpCompressedHeightFieldShape   hknpcompressedheightfieldshape.cpp:65
-namespace f4m_1414fe5c0 {
-struct hknpCollisionDispatchType
-{
-    enum Enum
-    {
-        NONE
-    };
-};
-
-class hknpHeightFieldShapeCinfo
-{
-public:
-    hkEnum<hknpCollisionDispatchType::Enum, hkUint8> m_dispatchType;
-    hkVector4f m_scale;
-    int m_xRes;
-    int m_zRes;
-    int m_minMaxTreeCoarseness;
-    float m_minHeight;
-    float m_maxHeight;
-};
-
-class hknpHeightFieldShape : public hkReferencedObject
-{
-public:
-    hknpHeightFieldShape(const hknpHeightFieldShapeCinfo& cinfo);
-
-    char m_heightFieldShapeData[0xf0 - 0x10];
-};
-
-// src: PC_PDB_2019 0x1414fe5c0
-class hknpCompressedHeightFieldShape : public hknpHeightFieldShape
-{
-public:
-    hknpCompressedHeightFieldShape(const hknpHeightFieldShapeCinfo& cinfo, const hkArray<hkUint16, hkContainerHeapAllocator>& samples,
-                                   float quantizationOffset, float quantizationScale, hkArray<hkUint16, hkContainerHeapAllocator>* shapeTags);
-
-    hkArray<hkUint16, hkContainerHeapAllocator> m_storage;
-    hkArray<hkUint16, hkContainerHeapAllocator> m_shapeTags;
-    hkBool m_triangleFlip;
-    float m_offset;
-    float m_scale;
-};
-
-hknpCompressedHeightFieldShape::hknpCompressedHeightFieldShape(const hknpHeightFieldShapeCinfo& cinfo,
-                                                               const hkArray<hkUint16, hkContainerHeapAllocator>& samples,
-                                                               float quantizationOffset, float quantizationScale,
-                                                               hkArray<hkUint16, hkContainerHeapAllocator>* shapeTags)
-    : hknpHeightFieldShape(cinfo), m_triangleFlip(false)
-{
-    m_storage = samples;
-    m_offset = quantizationOffset;
-    m_scale = quantizationScale;
-    if (shapeTags)
-        m_shapeTags = *shapeTags;
-}
-}   // namespace f4m_1414fe5c0
-
 // @f4 0x1414fe790
 // hknpCompressedHeightFieldShape::hknpCompressedHeightFieldShape   hknpcompressedheightfieldshape.cpp:81
 namespace f4m_1414fe7a0 {

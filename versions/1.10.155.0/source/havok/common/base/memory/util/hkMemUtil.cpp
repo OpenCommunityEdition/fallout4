@@ -11,6 +11,10 @@ void memCpy(void *apBuffer, const void *apBuffer2, int aiValue) {
     memcpy(apBuffer, apBuffer2, aiValue);
 }
 
+void memSet(void *apArg1, int apArg2, int apArg3) {
+    memset(apArg1, apArg2, static_cast<unsigned int>(apArg3));
+}
+
 void memMove(void *apBuffer, const void *apBuffer2, int aiValue) {
     if (apBuffer > apBuffer2)
         memCpyBackwards(apBuffer, apBuffer2, aiValue);

@@ -536,27 +536,6 @@ void init_TypeName_11()
 }
 }   // namespace f4m_142a5e6a0
 
-// @f4 0x142a5e7a0
-// `dynamic initializer for 'kProcedurePursueParamTypes''   bgsprocedurepursue.cpp:57
-namespace f4m_142a5e7b0 {
-extern void* DAT_143740268;
-extern void* DAT_143740280;
-extern void* DAT_143740298;
-extern void* DAT_1437402b0;
-extern void* pTypeCheckTarget_f;
-extern void* pTypeCheckLocation_f;
-extern void* pTypeCheckBool_f;
-
-void* init_kProcedurePursueParamTypes()
-{
-    DAT_143740268 = pTypeCheckTarget_f;
-    DAT_143740280 = pTypeCheckLocation_f;
-    DAT_143740298 = pTypeCheckLocation_f;
-    DAT_1437402b0 = pTypeCheckBool_f;
-    return pTypeCheckBool_f;
-}
-}   // namespace f4m_142a5e7b0
-
 // @f4 0x142a5e7e0
 // `dynamic initializer for 'pTypeCheckBool''   bgsprocedurepursue.cpp:53
 namespace f4m_142a5e7f0 {

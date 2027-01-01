@@ -408,51 +408,6 @@ void hkaNURBS_CurvePoint_2(int degree, int lastControlPoint, const SplineTimeArr
 }
 }   // namespace f4m_141fc1e80
 
-// @f4 0x141fc1fa0
-// hkaNURBS::ChordLengthParameterization   hkanurbs.cpp:651
-namespace f4m_141fc1fb0 {
-class hkaNURBS
-{
-public:
-    class Point
-    {
-    public:
-        Point operator-(const Point& p) const;
-        hkReal mag() const;
-
-    private:
-        hkReal point[4];
-    };
-
-private:
-    static void ChordLengthParameterization(int m, const hkArray<Point>& Q, hkArray<hkReal>& U);
-};
-
-// src: PC_PDB_2019 0x141fc1fb0
-void hkaNURBS::ChordLengthParameterization(int m, const hkArray<Point>& Q, hkArray<hkReal>& U)
-{
-    U.setSize(m + 1);
-    U[0] = 0.0f;
-    if (m >= 1)
-    {
-        const Point* cursor = Q.begin() + 1;
-        uint64_t remaining = static_cast<uint32_t>(m); // Q14: Preserve the zero-extended 64-bit loop counter.
-        int k = 1;
-        do
-        {
-            U[k] = U[k - 1] + (*cursor - cursor[-1]).mag();
-            ++cursor;
-            ++k;
-        } while (--remaining != 0);
-    }
-    for (int k = 1; k < m; ++k)
-    {
-        U[k] /= U[m];
-    }
-    U[m] = 1.0f;
-}
-}   // namespace f4m_141fc1fb0
-
 // @f4 0x141fc3080
 // hkaNURBS::BasisFuns   hkanurbs.cpp:121
 namespace f4m_141fc3090 {
@@ -481,51 +436,6 @@ void hkaNURBS_BasisFuns(int span, float parameter, int degree,
     }
 }
 }   // namespace f4m_141fc3090
-
-// @f4 0x141fc5400
-// hkaNURBS::ComputeBounds   hkanurbs.cpp:1112
-namespace f4m_141fc5410 {
-// Array of floats (data pointer first).
-struct FloatArray
-{
-    float* data;
-    int size;
-    int capacityAndFlags;
-};
-
-struct CostTable;
-
-// Boolean with a constructor, returned through memory.
-struct Flag
-{
-    char value;
-
-    Flag(bool set) : value(set) {}
-};
-
-Flag hkaNURBS_IsUnique(int index, const FloatArray& costs, int limit);
-int hkaNURBS_Multiplicity(int index, int limit, const FloatArray& costs);
-float hkaNURBS_GetRemovalBoundCurve(int start, int count, const FloatArray& costs, CostTable* table, float cost, int index, int next);
-
-// Resets the results in [first, last] to the largest cost, then recomputes each index the cost array marks.
-void hkaNURBS_ComputeBounds(int start, int count, const FloatArray& costs, CostTable* table, FloatArray& results, int first,
-                   int last)
-{
-    int limit = start + count;
-    for (int i = first; i <= last; ++i)
-        results.data[i] = 3.40282e38f;
-    for (int i = first; i <= last; ++i)
-    {
-        if (hkaNURBS_IsUnique(i, costs, limit + 1).value)
-        {
-            float* costData = costs.data;
-            float* resultData = results.data;
-            int next = hkaNURBS_Multiplicity(i, limit + 1, costs);
-            resultData[i] = hkaNURBS_GetRemovalBoundCurve(start, count, costs, table, costData[i], i, next);
-        }
-    }
-}
-}   // namespace f4m_141fc5410
 
 // @f4 0x141fc58b0
 // hkaNURBS::WithinTolerance   hkanurbs.cpp:1660
@@ -672,77 +582,6 @@ hkBool hkaNURBS::WithinTolerance(int n, int p, const hkArray<Point, hkContainerH
 }
 }   // namespace f4m_141fc5af0
 
-// @f4 0x141fc65f0
-// hkaNURBS::Bin   hkanurbs.cpp:469
-namespace f4m_141fc6600 {
-// src: PC_PDB_2019 0x141fc6600
-// Binomial coefficient "i choose j", computed from factorials.
-class hkaNURBS {
-    static int Factorial(int n);
-    static int Bin(int i, int j);
-};
-
-int hkaNURBS::Bin(int i, int j)
-{
-    return Factorial(i) / (Factorial(i - j) * Factorial(j));
-}
-}   // namespace f4m_141fc6600
-
-// @f4 0x141fc6640
-// hkaNURBS::Factorial   hkanurbs.cpp:450
-namespace f4m_141fc6650 {
-uint32_t hkaNURBS_Factorial(int32_t n)
-{
-    uint32_t table[12];
-    table[0] = 1;
-    table[1] = 1;
-    table[2] = 2;
-    table[3] = 6;
-    table[4] = 24;
-    table[5] = 120;
-    table[6] = 720;
-    table[7] = 5040;
-    table[8] = 40320;
-    table[9] = 362880;
-    table[10] = 3628800;
-
-    if (n <= 0)
-        return 1;
-
-    if (n <= 10)
-        return table[n];
-
-    uint32_t result = 3628800;
-    for (int32_t i = 11; i <= n; ++i)
-        result *= i;
-    return result;
-}
-}   // namespace f4m_141fc6650
-
-// @f4 0x141fc6750
-// hkaNURBS::Remove   hkanurbs.cpp:1166
-namespace f4m_141fc6760 {
-class hkaNURBS
-{
-private:
-    static void Remove(int index, hkArray<float, hkContainerHeapAllocator>& knots, int multiplicity);
-};
-
-// src: PC_PDB_2019 0x141fc6760
-void hkaNURBS::Remove(int index, hkArray<float, hkContainerHeapAllocator>& knots, int)
-{
-    knots.removeAtAndCopy(index);
-}
-}   // namespace f4m_141fc6760
-
-// @f4 0x141fc67a0
-// hkaNURBS::RemoveSubtractOne   hkanurbs.cpp:1238
-namespace f4m_141fc67b0 {
-class hkaNURBS {static void RemoveSubtractOne(int,hkArray<int,hkContainerHeapAllocator>&,int);};
-// src: PC_PDB_2019 0x141fc67b0
-void hkaNURBS::RemoveSubtractOne(int i,hkArray<int,hkContainerHeapAllocator>& U,int m){U.removeAtAndCopy(i);for(int j=i;j<m;++j)--U[j];}
-}   // namespace f4m_141fc67b0
-
 // @f4 0x141fc6810
 // hkaNURBS::CurveDerivs   hkanurbs.cpp:290
 namespace f4m_141fc6820 {
@@ -846,33 +685,6 @@ void hkaNURBS::UpdateFit(int m, const hkArray<Point>& Q, int n, int p,
 	}
 }
 }   // namespace f4m_141fc69f0
-
-// @f4 0x141fc6f90
-// hkaNURBS::MaxIndex   hkanurbs.cpp:1288
-namespace f4m_141fc6fa0 {
-struct FloatArrayHolder_141fc6fa0 {
-    float* values;
-};
-
-int32_t hkaNURBS_MaxIndex(FloatArrayHolder_141fc6fa0* holder, int32_t count)
-{
-    if (count <= 0)
-        return -1;
-
-    float* values = holder->values;
-    float best = values[0];
-    int32_t bestIndex = 0;
-
-    for (int32_t i = 1; i < count; ++i) {
-        if (values[i] > best) {
-            best = values[i];
-            bestIndex = i;
-        }
-    }
-
-    return bestIndex;
-}
-}   // namespace f4m_141fc6fa0
 
 // @f4 0x141fc73e0
 // hkaMatrix<float>::hkaMatrix<float>   hkamatrix.h:87

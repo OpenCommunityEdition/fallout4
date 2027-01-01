@@ -1,11 +1,4 @@
 {
-"2": {
-"?BSEffectShaderMaterial_DoIsCopy@f4m_142885060@@YA_NPEBUBSEffectShaderMaterial@1@0@Z": "?DoIsCopy@BSEffectShaderMaterial@@EEBA_NPEBVBSShaderMaterial@@@Z"
-},
-"3": {
-"?BSShaderManager_GetTexture@@YAXPEBD_NAEAV?$NiPointer@VNiTexture@@@@111@Z": "?GetTexture@BSShaderManager@@SAXPEBD_NAEAV?$NiPointer@VNiTexture@@@@111@Z",
-"?DAT_146541fb0@@3PEAVNiTexture@@EA": "?gState@BSGraphics@@3VState@1@A+0xc0"
-},
 "4": {
 "?BSCRC32_CRC@f4m_1428852f0@@YAIPEAUObject@1@I@Z": "??$CRC@UDatabuffer@?1??ComputeCRC32@BSEffectShaderMaterial@@UEBAII_N@Z@@BSCRC32@@YAIAEBUDatabuffer@?1??ComputeCRC32@BSEffectShaderMaterial@@UEBAII_N@Z@I@Z",
 "?BSCRC32_CRC_2@f4m_142885320@@YAIPEBXIPEAX@Z": "??$CRC@UDatabuffer@?1??ComputeCRC32@BSEffectShaderMaterial@@UEBAII_N@Z@U?$BSIntToType@$0DA@@@@BSCRC32@@YAIAEBUDatabuffer@?1??ComputeCRC32@BSEffectShaderMaterial@@UEBAII_N@Z@IU?$BSIntToType@$0DA@@@@Z",
@@ -17,24 +10,14 @@
 "?BSEffectShaderMaterial_CopyMembers@f4m_142884920@@YAXPEAE0@Z": "?CopyMembers@BSEffectShaderMaterial@@UEAAXPEBVBSShaderMaterial@@@Z",
 "?BSEffectShaderMaterial_CreateDefault@f4m_142884fd0@@YAXXZ": "?CreateDefault@BSEffectShaderMaterial@@SAXXZ",
 "?BSEffectShaderMaterial_ctor@f4m_142884fd0@@YAXPEAUDescription_142884fd0@1@@Z": "??0BSEffectShaderMaterial@@QEAA@XZ",
-"?BSEffectShaderMaterial_dtor@f4m_142884770@@YAXPEAUObject@1@@Z": "??1BSEffectShaderMaterial@@UEAA@XZ",
 "?BSEffectShaderMaterial_dtor@f4m_142884fd0@@YAXPEAUDescription_142884fd0@1@@Z": "??1BSEffectShaderMaterial@@UEAA@XZ",
-"?BSEffectShaderMaterial_dtor@f4m_142885350@@YAXPEAXH@Z": "??1BSEffectShaderMaterial@@UEAA@XZ",
 "?BSEffectShaderMaterial_pEffectDefault@f4m_142884fd0@@3PEAXEA": "?pEffectDefault@BSEffectShaderMaterial@@2PEAV1@EA",
-"?BSEffectShaderMaterial_scalar_deleting_destructor@f4m_142885350@@YAPEAXPEAXH@Z": "??_EBSEffectShaderMaterial@@UEAAPEAXI@Z",
 "?BSFixedString_QString@f4m_142884b10@@YAPEBDPEAX@Z": "?QString@BSFixedString@@QEBAPEBDXZ",
-"?BSFixedString_dtor@f4m_142884770@@YAPEAXPEAX@Z": "??1BSFixedString@@QEAA@XZ",
 "?BSFixedString_op_assign@f4m_142884920@@YAPEAEPEAE0@Z": "??4BSFixedString@@QEAAAEAV0@AEBV0@@Z",
 "?BSMaterialManager_RegisterMaterial@f4m_142884fd0@@YAPEAXPEAXPEAUDescription_142884fd0@1@00@Z": "?RegisterMaterial@BSMaterialManager@@QEAAPEAVBSShaderMaterial@@PEAV2@_N1@Z",
 "?BSShaderMaterial_ComputeCRC32@f4m_142884b10@@YAIPEAX@Z": "?ComputeCRC32@BSShaderMaterial@@UEBAII_N@Z",
 "?BSShaderMaterial_CopyMembers@f4m_142884920@@YAXPEAE0@Z": "?CopyMembers@BSShaderMaterial@@UEAAXPEBV1@@Z",
-"?BSShaderMaterial_dtor@f4m_142884770@@YAXPEAX@Z": "??1BSShaderMaterial@@UEAA@XZ",
-"?DAT_143099658@f4m_142884770@@3PAEA": "??_7BSEffectShaderMaterial@@6B@",
-"?DAT_1438cc980@f4m_142885350@@3PAEA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@f4m_142885350@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
 "?DAT_1459d96a0@f4m_142884fd0@@3PEAXEA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VBSMaterialManager@@U?$BSTSingletonSDMOpStaticBuffer@VBSMaterialManager@@@@@@@@CAAEAPEAVBSMaterialManager@@XZ@4PEAV3@EA",
-"?MemoryManager_Deallocate@f4m_142885350@@YAXPEAX0H@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
-"?MemoryManager_UpdateInitState@f4m_142885350@@YAXPEAX0@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "BSEffectShaderMaterial_ctor": "??0BSEffectShaderMaterial@@QEAA@XZ",
 "BSFixedString_ctor": "??0BSFixedString@@QEAA@XZ",
 "BSShaderMaterial_ctor": "??0BSShaderMaterial@@QEAA@XZ",

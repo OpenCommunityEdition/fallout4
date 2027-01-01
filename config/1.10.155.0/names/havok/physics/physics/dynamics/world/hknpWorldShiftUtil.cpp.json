@@ -21,9 +21,5 @@
 "?releaseReadAccess@hknpThreadSafetyCheck@f4m_1417896a0@@QEAAXXZ": "?releaseReadAccess@hknpThreadSafetyCheck@@QEAAXXZ",
 "?set@hkIntSpaceUtil@f4m_1417896a0@@QEAAXAEBVhkAabb@@@Z": "?set@hkIntSpaceUtil@@QEAAXAEBVhkAabb@@@Z",
 "?shiftBroadPhase@hknpWorldShiftUtil@f4m_1417896a0@@SAXPEAVhknpWorld@2@AEBVhkVector4f@@AEAV4@PEAV?$hkArray@UhknpBodyId@f4m_1417896a0@@UhkContainerHeapAllocator@@@@@Z": "?shiftBroadPhase@hknpWorldShiftUtil@@SAXPEAVhknpWorld@@AEBVhkVector4f@@AEAV3@PEAV?$hkArray@UhknpBodyId@@UhkContainerHeapAllocator@@@@@Z"
-},
-"4": {
-"?shiftConstraint_f@f4m_141789ce0@@YAXPEAVhkpConstraintData@1@AEBVhkVector4f@@AEBUhknpBodyId@1@2@Z": "shiftConstraint",
-"__ImageBase": "_sub_140000000"
 }
 }

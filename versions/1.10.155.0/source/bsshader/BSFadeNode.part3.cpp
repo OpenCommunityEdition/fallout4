@@ -651,43 +651,6 @@ void BSFadeNode_UpdateSelectedDownwardPass(BSFadeNode* actor, NiUpdateData* data
 }
 }   // namespace f4m_1427d1970
 
-// @f4 0x1427d1ce0
-// BSFadeNode::SetRange   bsfadenode.cpp:802
-namespace f4m_1427d1cf0 {
-extern int32_t DAT_1438c4ea0;
-extern float DAT_142c49180;
-
-struct Object
-{
-    uint8_t pad0[0x198u];
-    float fNearDistSqr;
-    float fFarDistSqr;
-    void BSFadeNode_SetRange(float afNearDist, float afFarDist);
-};
-
-void Object::BSFadeNode_SetRange(float afNearDist, float afFarDist)
-{
-    float minDist = (float)DAT_1438c4ea0;
-
-    if (afNearDist < minDist)
-    {
-        float farLimit = 2.0f * minDist;
-
-        this->fNearDistSqr = minDist;
-
-        if (afFarDist < farLimit)
-            this->fFarDistSqr = farLimit;
-        else
-            this->fFarDistSqr = afFarDist;
-    }
-    else
-    {
-        this->fNearDistSqr = afNearDist;
-        this->fFarDistSqr = afFarDist;
-    }
-}
-}   // namespace f4m_1427d1cf0
-
 // @f4 0x1427d1d40
 // BSFadeNode::CheckFadeRadius   bsfadenode.cpp:1025
 namespace f4m_1427d1d50 {
@@ -805,38 +768,6 @@ fail:
   return false;
 }
 }   // namespace f4m_1427d1d50
-
-// @f4 0x1427d2460
-// BSFadeNode::SetMeshLODLevel1Fade   bsfadenode.cpp:1240
-namespace f4m_1427d2470 {
-extern float DAT_142c4b1f0;
-extern float DAT_1438c4eb8;
-extern float BSFadeNode_fMeshLODLevel1Fade[];
-
-void BSFadeNode_SetMeshLODLevel1Fade(float value, int index)
-{
-    float* slot = &BSFadeNode_fMeshLODLevel1Fade[index];
-    if (value == DAT_142c4b1f0)
-        value = DAT_1438c4eb8;
-    *slot = value;
-}
-}   // namespace f4m_1427d2470
-
-// @f4 0x1427d2490
-// BSFadeNode::SetMeshLODLevel2Fade   bsfadenode.cpp:1248
-namespace f4m_1427d24a0 {
-extern float DAT_142c4b1f0;
-extern float DAT_1438c4ed0;
-extern float BSFadeNode_fMeshLODLevel2Fade[];
-
-void BSFadeNode_SetMeshLODLevel2Fade(float value, int index)
-{
-    float* slot = &BSFadeNode_fMeshLODLevel2Fade[index];
-    if (value == DAT_142c4b1f0)
-        value = DAT_1438c4ed0;
-    *slot = value;
-}
-}   // namespace f4m_1427d24a0
 
 // @f4 0x1427d2700
 // BSFadeNode::ComputeFadeAmount   bsfadenode.cpp:1295

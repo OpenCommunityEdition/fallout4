@@ -6,40 +6,6 @@
 #include <intrin.h>
 #include "havok_base.h"
 
-// @f4 0x141eee890
-// hkbManualSelectorTransitionEffect::getMaxNumChildren   hkbmanualselectortransitioneffect.cpp:103
-namespace f4m_141eee8a0 {
-// src: PC_PDB_2019 0x141eee8a0
-
-// The selector transition effect is not part of the shared headers, so only what this accessor
-// touches is declared here.
-
-template <typename T>
-class hkArray
-{
-public:
-    T* m_data;               // 0x00
-    int m_size;              // 0x08
-    int m_capacityAndFlags;  // 0x0c
-};
-
-class hkbManualSelectorTransitionEffect
-{
-public:
-    virtual int getMaxNumChildren(int flags);
-
-    unsigned char m_unk000[0xa0];        // 0x08
-    hkArray<void*> m_transitionEffects;  // 0xa8
-};
-
-int hkbManualSelectorTransitionEffect::getMaxNumChildren(int flags)
-{
-    if (flags & 1)
-        return 1;
-    return m_transitionEffects.m_size;
-}
-}   // namespace f4m_141eee8a0
-
 // @f4 0x141eee8b0
 // hkbManualSelectorTransitionEffect::getChildren   hkbmanualselectortransitioneffect.cpp:115
 namespace f4m_141eee8c0 {

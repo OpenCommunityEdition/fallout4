@@ -147,6 +147,15 @@ void HappinessBarData::Reset() {
 
 }  // namespace
 
+namespace nsWorkshopMenu {
+
+BSFixedString strUpdateButtons("Update Buttons");
+BSFixedString strItemScrapped("ItemScrapped");
+BSFixedString strWorkshopMenu3D("WorkshopMenu3D");
+BSFixedString strPlacementStatusChanged("PlacementStatusChanged");
+
+}  // namespace nsWorkshopMenu
+
 nsWorkshopMenu::WorkshopMenuPromptRequest::WorkshopMenuPromptRequest() {
     strPromptInput = UserEvents::QTogglePOV();
     strPromptMessage << sWorkshopMenuPromptText.uValue.str;

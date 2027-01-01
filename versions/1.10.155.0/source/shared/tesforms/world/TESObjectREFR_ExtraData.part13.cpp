@@ -5072,23 +5072,6 @@ void init_MaxKeyValue_6()
 }
 }   // namespace f4m_1429ce420
 
-// @f4 0x1429ce470
-// `anonymous namespace'::`dynamic initializer for 'WaterCurrentGeometryNodeName''   tesobjectrefr_extradata.cpp:4169
-namespace f4m_1429ce480 {
-class BSFixedString;
-
-extern BSFixedString DAT_1459d9608;
-extern void BSFixedString_ctor(BSFixedString* value, const char* text);
-extern void destroy_WaterCurrentGeometryNodeName();
-extern int atexit_f(void (*cleanup)());
-
-void init_WaterCurrentGeometryNodeName()
-{
-    BSFixedString_ctor(&DAT_1459d9608, "WaterCurrentGeometryNode");
-    atexit_f(destroy_WaterCurrentGeometryNodeName);
-}
-}   // namespace f4m_1429ce480
-
 // @f4 0x142b6aab0
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTr
 namespace f4m_142b6aac0 {
@@ -5098,14 +5081,3 @@ void destroy_MaxKeyValue_6()
 {
 }
 }   // namespace f4m_142b6aac0
-
-// @f4 0x142b6aac0
-// `anonymous namespace'::`dynamic atexit destructor for 'WaterCurrentGeometryNodeName''
-namespace f4m_142b6aad0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char DAT_1459d9608;
-void BSFixedString_dtor(void *object);
-
-void destroy_WaterCurrentGeometryNodeName() { BSFixedString_dtor(&DAT_1459d9608); }
-}   // namespace f4m_142b6aad0

@@ -8,20 +8,16 @@
 #include <math.h>
 #include <string.h>
 
-// @f4 0x142aeb240
-// `dynamic initializer for 'hkVertexFormat_ElementClass_Members''   hkmeshvertexbufferreflection.cpp:172
-namespace f4m_142aeb250 {
-extern void* hkVertexFormatComponentTypeEnum;
-extern void* hkVertexFormatComponentUsageEnum;
-extern void* hkVertexFormatHintFlagsEnum;
-extern void* DAT_143841890;
-extern void* DAT_1438418e0;
-extern void* DAT_143841930;
+// @f4 0x142aeb1e0
+// `dynamic initializer for 'hkVertexFormatElementClass''   hkmeshvertexbufferreflection.cpp:193
+namespace f4m_142aeb1f0 {
+extern unsigned char hkVertexFormat_ElementClass_Members_f[];
+extern unsigned char hkVertexFormatElementClass_f[];
 
-void init_hkVertexFormat_ElementClass_Members()
+void hkClass_ctor(void*, const char*, int, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, int);
+
+void init_hkVertexFormatElementClass()
 {
-    DAT_143841890 = hkVertexFormatComponentTypeEnum;
-    DAT_1438418e0 = hkVertexFormatComponentUsageEnum;
-    DAT_143841930 = hkVertexFormatHintFlagsEnum;
+    hkClass_ctor(hkVertexFormatElementClass_f, "hkVertexFormatElement", 0, 8, 0, 0, 0, 0, hkVertexFormat_ElementClass_Members_f, 6, 0, 0, 0, 0);
 }
-}   // namespace f4m_142aeb250
+}   // namespace f4m_142aeb1f0

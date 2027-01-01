@@ -5,24 +5,6 @@
 #include <stdint.h>
 #include <xmmintrin.h>
 
-// @f4 0x141bb7440
-// BSPointerAllocator::Allocate   nitpointerallocator.cpp:46
-namespace f4m_141bb7450 {
-uint64_t BSSmallBlockAllocatorUtil_TLockingUserPool_Allocate(uint64_t, uint64_t, uint64_t, uint64_t);
-
-extern uint64_t DAT_145c0a1a0;
-
-uint64_t BSPointerAllocator_Allocate(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
-{
-    const uint64_t value1 = DAT_145c0a1a0;
-    const uint64_t value2 = BSSmallBlockAllocatorUtil_TLockingUserPool_Allocate(value1, arg2, arg3, arg4);
-    *reinterpret_cast<uint64_t*>(value2) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(value2 + 0x8) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(value2 + 0x10) = static_cast<uint64_t>(0);
-    return value2;
-}
-}   // namespace f4m_141bb7450
-
 // @f4 0x141bb7490
 // BSPointerAllocator::_SDMInit   nitpointerallocator.cpp:64
 namespace f4m_141bb74a0 {
@@ -132,14 +114,3 @@ bool BSSmallBlockAllocatorUtil::ExternalAllocHelper<BSPointerAllocatorPageAlloca
     return false;
 }
 }   // namespace f4m_141bb77c0
-
-// @f4 0x142aef390
-// `dynamic initializer for 'NiTAbstractPoolAllocator<unsigned __int64>::ms_kSpinLock''   nitpointerallocator.cpp:23
-namespace f4m_142aef3a0 {
-extern uint32_t DAT_145c0a1ac;
-
-void init_ms_kSpinLock()
-{
-    DAT_145c0a1ac = 0;
-}
-}   // namespace f4m_142aef3a0

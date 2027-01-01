@@ -3,9 +3,42 @@
 #include "shared/fileio/tesfile.h"
 #include "shared/formcomponents/tesfilecontainer.h"
 
+namespace { extern BSTArray<const TESFileArray *> ArrayA; }
 namespace { extern BSTArray<const TESFileArray *, BSTArrayHeapAllocator> ArrayA; }
 namespace  {
 extern BSTArray<const TESFileArray *> ArrayA;
+}
+
+namespace {
+
+BSTArray<const TESFileArray *, BSTArrayHeapAllocator> ArrayA;
+
+}  // namespace
+
+const TESFileArray *TESFileArray::Add(TESFile *apFile) const {
+    unsigned int I = QNumElements();
+    unsigned int iindex = 0;
+    while (iindex < I && operator[](iindex) != apFile)
+        ++iindex;
+    if (iindex != I)
+        return this;
+    TESFileArray *parray = 0;
+    for (unsigned int i = 0; !parray && i < ArrayA.QSize(); ++i) {
+        const TESFileArray *pl = ArrayA[i];
+        bool b = pl->QNumElements() - 1 == I;
+        unsigned int j = 0;
+        for (; b && j < I; ++j)
+            b = (*pl)[j] == operator[](j);
+        if (b)
+            b = (*pl)[j] == apFile;
+        if (b)
+            parray = const_cast<TESFileArray *>(pl);
+    }
+    if (!parray) {
+        parray = new TESFileArray(*this, apFile);
+        ArrayA.Add(parray);
+    }
+    return parray;
 }
 
 const TESFileArray *TESFileArray::AddNew(TESFile *apFile) {
@@ -16,6 +49,24 @@ const TESFileArray *TESFileArray::GetFileArrayByIndex(unsigned char aucIndex) {
     if (aucIndex < ArrayA.QSize())
         return ArrayA[aucIndex];
     return 0;
+}
+
+unsigned char TESFileArray::GetIndexOf(const TESFileArray *apFileArray) {
+    unsigned int uiindex = ArrayA.QSize();
+    int found = -1;
+    int index = 0;
+    if (uiindex) {
+        const TESFileArray **entries = &ArrayA.GetFirst();
+        do {
+            if (found != -1)
+                break;
+            if (*entries == apFileArray)
+                found = index;
+            ++index;
+            ++entries;
+        } while (index < uiindex);
+    }
+    return found == -1 ? 255 : found;
 }
 
 TESFileArray::TESFileArray(TESFile *const *appFileA, unsigned int auiSize) : BSStaticArray<TESFile *>(auiSize) {

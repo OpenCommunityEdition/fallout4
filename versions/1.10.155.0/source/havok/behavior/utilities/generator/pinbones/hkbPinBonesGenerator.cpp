@@ -6,8 +6,12 @@
 #include "havok/source/behavior/behavior/generator/hkbgenerator.h"
 #include "havok/source/behavior/behavior/node/hkbbindable.h"
 #include "havok/source/behavior/behavior/node/hkbnode.h"
+#include "havok/source/behavior/behavior/variables/hkbvariablebindingset.h"
 
 hkbPinBonesGenerator::hkbPinBonesGenerator() : hkbGenerator(HKB_NODE_TYPE_PIN_BONE_GENERATOR), m_fraction(1.0f) {}
+
+hkbPinBonesGenerator::~hkbPinBonesGenerator() {
+}
 
 void hkbPinBonesGenerator::collectBindables(hkbBindableCollector &arHkbBindableCollector) {
     arHkbBindableCollector.collectBindable(this);

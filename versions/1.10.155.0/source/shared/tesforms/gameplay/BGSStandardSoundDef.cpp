@@ -11,22 +11,9 @@
 #include "shared/tesforms/world/tesobjectrefr.h"
 #ifdef BETAVERSION
 #include "bssystem/bsfixedstring.h"
-#include "sdk/jsoncpp/include/json/json.h"
-#include "shared/formcomponents/tesform.h"
-#include "shared/formcomponents/tesformdef.h"
 #endif
 
 extern NiPointer<PlayerCharacter> pPlayer;
-
-#ifdef BETAVERSION
-extern BSFixedString freqShiftTag;
-extern BSFixedString freqVarTag;
-extern BSFixedString statAttVarTag;
-extern BSFixedString statAttTag;
-extern BSFixedString flagsTag;
-extern BSFixedString outputModelTag;
-namespace BGSJSONUtil { TESForm *FormFromValue(const Json::Value &, ENUM_FORM_ID); }
-#endif
 
 namespace {
 
@@ -125,14 +112,3 @@ BSFixedString outputModelTag("pOutputModel");
 #endif
 
 }  // namespace
-
-#ifdef BETAVERSION
-void BGSStandardSoundDef::SetFromJSON(const Json::Value &arRoot) {
-    Playback.Data.cFrequencyShift = arRoot[freqShiftTag.QString()].asUInt();
-    Playback.Data.cFrequencyVariance = static_cast<unsigned char>(arRoot[freqVarTag.QString()].asUInt());
-    Playback.Data.ucdBStaticAttenuationVariance = static_cast<unsigned char>(arRoot[statAttVarTag.QString()].asUInt());
-    Playback.Data.usmBStaticAttenuation = static_cast<unsigned short>(arRoot[statAttTag.QString()].asUInt());
-    uiFlags = arRoot[flagsTag.QString()].asUInt();
-    pOutputModel = static_cast<BGSSoundOutput *>(BGSJSONUtil::FormFromValue(arRoot[outputModelTag.QString()], NO_FORM));
-}
-#endif

@@ -155,6 +155,22 @@ DAYS_OF_THE_WEEK Calendar::GetDayOfTheWeek() const {
     return static_cast<DAYS_OF_THE_WEEK>(static_cast<unsigned int>(index) % 7);
 }
 
+namespace {
+
+BSFixedString WeekdaySubTag("Weekday");
+BSFixedString DaySubTag("Day");
+BSFixedString MonthSubTag("Month");
+BSFixedString MonthWordSubTag("MonthWord");
+BSFixedString YearSubTag("Year");
+BSFixedString HourSubTag("Hour");
+BSFixedString Hour12SubTag("Hour12");
+BSFixedString MeridiemSubTag("Meridiem");
+BSFixedString MinutesSubTag("Minutes");
+BSFixedString TimeSpanSubTag("TimeSpan");
+BSFixedString TimerSubTag("Timer");
+
+}  // namespace
+
 bool Calendar::CheckTimeSpan(TIMESPAN aeSpan, float afHour) {
     if (aeSpan >= TIMESPAN_SUNRISE) {
         float fend = 0.0f;

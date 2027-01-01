@@ -3,6 +3,7 @@
 class __declspec(dllexport) BSInputEventReceiver;
 struct __declspec(dllexport) IdleInputEvent;
 class __declspec(dllexport) BSIdleInputWatcher;
+class __declspec(dllexport) MoviePlayer;
 class __declspec(dllexport) InputEvent;
 class __declspec(dllexport) MenuOpenCloseEvent;
 class __declspec(dllexport) Movie;

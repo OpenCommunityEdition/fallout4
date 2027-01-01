@@ -1,8 +1,10 @@
 #include "bscore/bsassert.h"
+#include "bsgraphics/bsgraphicsrendertargetmanager.h"
 #include "bsgraphics/bsgraphicstypes.h"
 #include "bsshader/imagespacetexture.h"
 #include "gamebryo/corelibs/nimain/nitexture.h"
 
+namespace BSGraphics { extern BSGraphics::RenderTargetManager gRenderTargetManager; }
 #undef BS_FILE
 #define BS_FILE "ImageSpaceTexture.cpp"
 
@@ -90,4 +92,29 @@ ImageSpaceTexture &ImageSpaceTexture::operator=(ImageSpaceTexture &aTex) {
     iFilterMode = aTex.iFilterMode;
     iClampMode = aTex.iClampMode;
     return *this;
+}
+
+void ImageSpaceTexture::GetDimensions(int &auiWidth_out, int &auiHeight_out) const {
+    if (QIsTexture())
+        return;
+    if (QIsRenderTarget()) {
+        __int64 index = iRenderTarget;
+        auiWidth_out = BSGraphics::gRenderTargetManager.QRenderTargetTextureWidth(index);
+        index = iRenderTarget;
+        auiHeight_out = BSGraphics::gRenderTargetManager.QRenderTargetTextureHeight(index);
+        return;
+    }
+    if (QIsDepthBuffer()) {
+        __int64 iValue = iDepthBuffer;
+        auiWidth_out = BSGraphics::gRenderTargetManager.QDepthStencilTargetWidth(iValue);
+        iValue = iDepthBuffer;
+        auiHeight_out = BSGraphics::gRenderTargetManager.QDepthStencilTargetHeight(iValue);
+        return;
+    }
+    if (QIsStencilBuffer()) {
+        __int64 otherIndex = iStencilBuffer;
+        auiWidth_out = BSGraphics::gRenderTargetManager.QDepthStencilTargetWidth(otherIndex);
+        otherIndex = iStencilBuffer;
+        auiHeight_out = BSGraphics::gRenderTargetManager.QDepthStencilTargetHeight(otherIndex);
+    }
 }

@@ -129,6 +129,7 @@ template void BSTArray<BSTEventSink<HUDSubtitleDisplayEvent> *, BSTArrayHeapAllo
 template void BSTOptional<HUDSubtitleDisplayData>::ClearValue();
 template void BSTValueEventSource<ShowingLongSubtitleEvent>::ClearValue();
 template void BSTValueEventSource<ShowingWideSubtitleEvent>::ClearValue();
+template BSTValueEventSink<HUDSubtitleDisplayEvent>::BSTEventValueData BSTValueEventSink<HUDSubtitleDisplayEvent>::CopyEventData(CopyEventDataAction);
 template void BSTOptional<HUDSubtitleDisplayData>::Create(HUDSubtitleDisplayData const &);
 template void BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDSubtitleDisplayEvent>>>::Destroy(BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDSubtitleDisplayEvent>> *);
 template void BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<HUDSubtitleDisplayEvent>>::Destroy(BSTGlobalEvent::EventSource<HUDSubtitleDisplayEvent> *);

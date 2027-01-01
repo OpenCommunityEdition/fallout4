@@ -14,6 +14,13 @@ class __declspec(dllexport) hkpBvTreeAgent;
 #include "havok/source/common/base/container/localarray/hklocalarray.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
+
 // A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
 template <class Class, class Type>
 struct EmitConversion {
@@ -46,7 +53,19 @@ Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator 
 
 
 
+
+
+
+
 template unsigned int * hkArrayBase<unsigned int>::end();
+
+
+
+
+
+
+
+
 
 
 

@@ -4,7 +4,13 @@
 #include "shared/water/bgsautowater.h"
 #include "shared/water/bgsautowater.local.h"
 
+extern const float fVertSpanC;
+extern const float CELL_WIDTH_FLOAT;
+
 namespace {
+
+const float fVertSpanC = CELL_WIDTH_FLOAT * 0.03125f;
+const float fInclusiveSpanC = fVertSpanC * 1.5f;
 
 SubBound::SubBound() : fXMin(FLT_MAX), fYMin(FLT_MAX), fXMax(1.1754944e-38f), fYMax(FLT_MAX) {}
 

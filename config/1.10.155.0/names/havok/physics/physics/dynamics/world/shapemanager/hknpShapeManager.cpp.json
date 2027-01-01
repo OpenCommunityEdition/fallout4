@@ -23,10 +23,6 @@
 "?updateMotionAndAttachedBodiesAfterModifyingTransform@hknpWorld@f4m_14174ff40@@IEAAXUhknpBodyId@2@PEBVhkQuaternionf@@W4PivotLocation@12@W4Enum@hknpActivationBehavior@2@@Z": "?updateMotionAndAttachedBodiesAfterModifyingTransform@hknpWorld@@IEAAXUhknpBodyId@@PEBVhkQuaternionf@@W4PivotLocation@1@W4Enum@hknpActivationBehavior@@@Z"
 },
 "4": {
-"??0hknpShapeManager@f4m_14174fb10@@QEAA@XZ": "??0hknpShapeManager@@QEAA@XZ",
-"?deinit@MutableShapeInfo@hknpShapeManager@f4m_14174fe10@@QEAAXXZ": "?deinit@MutableShapeInfo@hknpShapeManager@@QEAAXXZ",
-"?deregisterBodyWithMutableShape@hknpShapeManager@f4m_14174fe10@@QEAAXAEAVhknpBody@2@@Z": "?deregisterBodyWithMutableShape@hknpShapeManager@@QEAAXAEAVhknpBody@@@Z",
-"?hkContainerHeapAllocator_s_alloc@f4m_14174fe10@@3UAllocator@hkContainerHeapAllocator@@A": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
 "?hkContainerHeapAllocator_s_alloc@f4m_1417501c0@@3IA": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
 "?hkMemoryRouter_s_memoryRouter@f4m_141750760@@3IA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "?hkMemoryRouter_s_memoryRouter@f4m_141750810@@3HA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",

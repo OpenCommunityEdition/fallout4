@@ -2,14 +2,31 @@
 // Once the code there uses them itself, their lines can go.
 #ifdef BETAVERSION
 class __declspec(dllexport) ahkpWorld;
+class __declspec(dllexport) bhkAction;
+class __declspec(dllexport) bhkMigrationAutoWorldMark;
+class __declspec(dllexport) bhkUnaryAction;
+class __declspec(dllexport) bhkVector4;
+class __declspec(dllexport) hkActionCinfo;
+class __declspec(dllexport) hkMouseSpringActionCinfo;
 class __declspec(dllexport) hkSerializableCinfo;
+class __declspec(dllexport) hkUnaryActionCinfo;
+class __declspec(dllexport) hkpWorldCinfo;
 class __declspec(dllexport) bhkWorldCinfo;
 class __declspec(dllexport) hkFixedBlockStreamAllocator;
 class __declspec(dllexport) hkpCollisionFilter;
 class __declspec(dllexport) bhkMigrationWorld;
-class __declspec(dllexport) hkpWorldCinfo;
 class __declspec(dllexport) bhkRefObject;
+class __declspec(dllexport) bhkWorldObject;
+class __declspec(dllexport) bhkMouseSpringAction;
 class __declspec(dllexport) bhkSerializable;
+class __declspec(dllexport) bhkRigidBody;
+class __declspec(dllexport) bhkNiCollisionObject;
+class __declspec(dllexport) hkpWorld;
+class __declspec(dllexport) hkpConstraintInstance;
+class __declspec(dllexport) hkpEntity;
+class __declspec(dllexport) hkpMotion;
+class __declspec(dllexport) hkpRigidBody;
+class __declspec(dllexport) hkpAction;
 #endif
 
 #ifdef BETAVERSION
@@ -46,36 +63,16 @@ Function Emit<Function, pFunction>::pAddress = pFunction;
 
 #ifdef BETAVERSION
 __m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
-#ifndef BETAVERSION
 template unsigned int BSTArray<NiPointer<bhkAction>, BSTArrayHeapAllocator>::Add<bhkAction *>(bhkAction *);
-#endif
-#ifndef BETAVERSION
 template void BSSwap<hkpEntity *>(hkpEntity *&, hkpEntity *&);
-#endif
-#ifndef BETAVERSION
 template void BSTArray<hkpPhantom *, BSTArrayHeapAllocator>::ConstructItems<hkpPhantom *const &>(unsigned int, unsigned int, hkpPhantom *const &);
-#endif
-#ifndef BETAVERSION
 template void BSTArray<NiPointer<bhkAction>, BSTArrayHeapAllocator>::ConstructItems<bhkAction *>(unsigned int, unsigned int, bhkAction *);
-#endif
-#ifndef BETAVERSION
 template unsigned int Find<bhkIWorldStepListener *, ArrayEqualFunctor<bhkIWorldStepListener *, bhkIWorldStepListener *>, BSTArrayHeapAllocator, bhkIWorldStepListener *>(BSTArray<bhkIWorldStepListener *, BSTArrayHeapAllocator> const &, bhkIWorldStepListener *const &, unsigned int, ArrayEqualFunctor<bhkIWorldStepListener *, bhkIWorldStepListener *> const &);
-#endif
-#ifndef BETAVERSION
 template unsigned int Find<bhkIWorldStepListener *, BSTArrayHeapAllocator, bhkIWorldStepListener *>(BSTArray<bhkIWorldStepListener *, BSTArrayHeapAllocator> const &, bhkIWorldStepListener *const &);
-#endif
-#ifndef BETAVERSION
 template unsigned int Find<hkpPhantom *, ArrayEqualFunctor<hkpPhantom *, hkpPhantom *>, BSTArrayHeapAllocator, hkpPhantom *>(BSTArray<hkpPhantom *, BSTArrayHeapAllocator> const &, hkpPhantom *const &, unsigned int, ArrayEqualFunctor<hkpPhantom *, hkpPhantom *> const &);
-#endif
-#ifndef BETAVERSION
 template unsigned int Find<hkpPhantom *, BSTArrayHeapAllocator, hkpPhantom *>(BSTArray<hkpPhantom *, BSTArrayHeapAllocator> const &, hkpPhantom *const &);
-#endif
-#ifndef BETAVERSION
 template unsigned int Find<NiPointer<bhkAction>, ArrayEqualFunctor<NiPointer<bhkAction>, bhkAction *>, BSTArrayHeapAllocator, bhkAction *>(BSTArray<NiPointer<bhkAction>, BSTArrayHeapAllocator> const &, bhkAction *const &, unsigned int, ArrayEqualFunctor<NiPointer<bhkAction>, bhkAction *> const &);
-#endif
-#ifndef BETAVERSION
 template unsigned int Find<NiPointer<bhkAction>, BSTArrayHeapAllocator, bhkAction *>(BSTArray<NiPointer<bhkAction>, BSTArrayHeapAllocator> const &, bhkAction *const &);
-#endif
 #ifndef BETAVERSION
 template void hkArrayUtil::constructWithCopy<bhkEntityListener *>(bhkEntityListener **, int, bhkEntityListener *const &, hkTrait::TraitBool<1>);
 #endif
@@ -94,24 +91,12 @@ template hkpEntity *&& std::move<hkpEntity *&>(hkpEntity *&);
 template hkpPhantom *&& std::move<hkpPhantom *&>(hkpPhantom *&);
 template BSTArray<bhkIWorldStepListener *, BSTArrayHeapAllocator>::BSTArray();
 template BSTArray<hkpPhantom *, BSTArrayHeapAllocator>::BSTArray(unsigned int);
-#ifndef BETAVERSION
 template BSTArray<NiPointer<bhkAction>, BSTArrayHeapAllocator>::BSTArray();
-#endif
-#ifndef BETAVERSION
 template BSTArrayConstIterator<NiPointer<bhkAction>>::BSTArrayConstIterator(NiPointer<bhkAction> const *);
-#endif
-#ifndef BETAVERSION
 template BSTArrayConstIterator<NiPointer<bhkAction>>::BSTArrayConstIterator(BSTArrayConstIterator<NiPointer<bhkAction>> const &);
-#endif
-#ifndef BETAVERSION
 template BSTArrayIterator<NiPointer<bhkAction>>::BSTArrayIterator(NiPointer<bhkAction> *);
-#endif
-#ifndef BETAVERSION
 template BSTArrayIterator<NiPointer<bhkAction>>::BSTArrayIterator(BSTArrayIterator<NiPointer<bhkAction>> const &);
-#endif
-#ifndef BETAVERSION
 template NiPointer<bhkAction>::NiPointer(bhkAction *);
-#endif
 #ifndef BETAVERSION
 template hkArray<bhkEntityListener *, hkContainerHeapAllocator>::hkArray();
 #endif
@@ -126,18 +111,10 @@ template hkFlags<hkpHavokSnapshot::SnapshotOptionsBits, int>::hkFlags(int);
 #endif
 template BSTArray<bhkIWorldStepListener *, BSTArrayHeapAllocator>::~BSTArray();
 template BSTArray<hkpPhantom *, BSTArrayHeapAllocator>::~BSTArray();
-#ifndef BETAVERSION
 template BSTArray<NiPointer<bhkAction>, BSTArrayHeapAllocator>::~BSTArray();
-#endif
-#ifndef BETAVERSION
 template BSTArrayConstIterator<NiPointer<bhkAction>>::~BSTArrayConstIterator();
-#endif
-#ifndef BETAVERSION
 template BSTArrayIterator<NiPointer<bhkAction>>::~BSTArrayIterator();
-#endif
-#ifndef BETAVERSION
 template NiPointer<bhkAction>::~NiPointer();
-#endif
 #ifndef BETAVERSION
 template hkArray<bhkEntityListener *, hkContainerHeapAllocator>::~hkArray();
 #endif
@@ -150,23 +127,15 @@ template hkLocalArray<hkpEntity *>::~hkLocalArray();
 template hkRefPtr<hkWorldMemoryAvailableWatchDog>::~hkRefPtr();
 template hkRefPtr<hkpCollisionFilter>::~hkRefPtr();
 template hkRefPtr<hkpConvexListFilter>::~hkRefPtr();
-#ifndef BETAVERSION
 template BSTArrayIterator<NiPointer<bhkAction>> const & BSTArrayIterator<NiPointer<bhkAction>>::operator=(BSTArrayIterator<NiPointer<bhkAction>> const &);
-#endif
 template void hkEnum<hkpWorldCinfo::BroadPhaseBorderBehaviour, signed char>::operator=(hkpWorldCinfo::BroadPhaseBorderBehaviour);
 template void hkEnum<hkpWorldCinfo::SimulationType, signed char>::operator=(hkpWorldCinfo::SimulationType);
-#ifndef BETAVERSION
 template bool NiPointer<bhkAction>::operator==(bhkAction *) const;
-#endif
-#ifndef BETAVERSION
 template bool BSTArrayConstIterator<NiPointer<bhkAction>>::operator!=(BSTArrayConstIterator<NiPointer<bhkAction>> const &) const;
-#endif
 template bhkIWorldStepListener *const & BSTArray<bhkIWorldStepListener *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template hkpPhantom *& BSTArray<hkpPhantom *, BSTArrayHeapAllocator>::operator[](unsigned int);
 template hkpPhantom *const & BSTArray<hkpPhantom *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
-#ifndef BETAVERSION
 template NiPointer<bhkAction> const & BSTArray<NiPointer<bhkAction>, BSTArrayHeapAllocator>::operator[](unsigned int) const;
-#endif
 #ifndef BETAVERSION
 template bhkEntityListener *& hkArrayBase<bhkEntityListener *>::operator[](int);
 #endif
@@ -174,15 +143,9 @@ template bhkEntityListener *& hkArrayBase<bhkEntityListener *>::operator[](int);
 template bhkEntityListener *const & hkArrayBase<bhkEntityListener *>::operator[](int) const;
 #endif
 template hkpEntity *& hkArrayBase<hkpEntity *>::operator[](int);
-#ifndef BETAVERSION
 template bhkAction * NiPointer<bhkAction>::operator->() const;
-#endif
-#ifndef BETAVERSION
 template NiPointer<bhkAction> & BSTArrayIterator<NiPointer<bhkAction>>::operator*() const;
-#endif
-#ifndef BETAVERSION
 template BSTArrayIterator<NiPointer<bhkAction>> & BSTArrayIterator<NiPointer<bhkAction>>::operator++();
-#endif
 #ifndef BETAVERSION
 template bool ArrayEqualFunctor<bhkIWorldStepListener *, bhkIWorldStepListener *>::operator()(bhkIWorldStepListener *const &, bhkIWorldStepListener *const &) const;
 #endif
@@ -192,22 +155,16 @@ template bool ArrayEqualFunctor<hkpPhantom *, hkpPhantom *>::operator()(hkpPhant
 #ifndef BETAVERSION
 template bool ArrayEqualFunctor<NiPointer<bhkAction>, bhkAction *>::operator()(NiPointer<bhkAction> const &, bhkAction *const &) const;
 #endif
-#ifndef BETAVERSION
 template bhkAction * NiPointer<bhkAction>::Acquire(bhkAction *);
-#endif
 template unsigned int BSTArray<bhkIWorldStepListener *, BSTArrayHeapAllocator>::Add(bhkIWorldStepListener *&&);
 template unsigned int BSTArray<hkpPhantom *, BSTArrayHeapAllocator>::Add(hkpPhantom *&&);
 template unsigned int BSTArray<hkpPhantom *, BSTArrayHeapAllocator>::Add(hkpPhantom *const &);
 template unsigned int BSTArray<bhkIWorldStepListener *, BSTArrayHeapAllocator>::AddUninitialized();
 template unsigned int BSTArray<hkpPhantom *, BSTArrayHeapAllocator>::AddUninitialized();
-#ifndef BETAVERSION
 template unsigned int BSTArray<NiPointer<bhkAction>, BSTArrayHeapAllocator>::AddUninitialized();
-#endif
 template void BSTArray<bhkIWorldStepListener *, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTArray<hkpPhantom *, BSTArrayHeapAllocator>::Clear(bool);
-#ifndef BETAVERSION
 template void BSTArray<NiPointer<bhkAction>, BSTArrayHeapAllocator>::Clear(bool);
-#endif
 #ifndef BETAVERSION
 template bhkMigrationCollisionFilter * BSTSingletonSDMOpStaticBuffer<bhkMigrationCollisionFilter>::Create();
 #endif
@@ -216,15 +173,11 @@ template void BSTSingletonSDMOpStaticBuffer<bhkMigrationCollisionFilter>::Destro
 #endif
 template void BSTArray<bhkIWorldStepListener *, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 template void BSTArray<hkpPhantom *, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
-#ifndef BETAVERSION
 template void BSTArray<NiPointer<bhkAction>, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
-#endif
 #ifndef BETAVERSION
 template struct Emit<const hkArray<bhkEntityListener *, hkContainerHeapAllocator> & (bhkMigrationWorld::*)(), &bhkMigrationWorld::GetEntityListeners>;
 #endif
-#ifndef BETAVERSION
 template unsigned int BSTArray<NiPointer<bhkAction>, BSTArrayHeapAllocator>::GetIndex(BSTArrayIterator<NiPointer<bhkAction>>);
-#endif
 #ifndef BETAVERSION
 template void BSTSingletonSDM<bhkMigrationCollisionFilter, ::BSTSingletonSDMOpStaticBuffer>::InitSDM();
 #endif
@@ -238,7 +191,9 @@ template void BSTSingletonSDM<bhkMigrationCollisionFilter, ::BSTSingletonSDMOpSt
 #ifndef BETAVERSION
 template void BSTSingletonSDMBase<BSTSDMTraits<bhkMigrationCollisionFilter, BSTSingletonSDMOpStaticBuffer<bhkMigrationCollisionFilter>>>::KillSDM();
 #endif
+#ifndef BETAVERSION
 template void BSTArray<hkpPhantom *, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
+#endif
 #ifndef BETAVERSION
 template void BSTArray<NiPointer<bhkAction>, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 #endif
@@ -248,25 +203,13 @@ template void * BSTSingletonSDMOpStaticBuffer<bhkMigrationCollisionFilter>::QBuf
 #ifndef BETAVERSION
 template bhkMigrationCollisionFilter *& BSTSingletonSDMBase<BSTSDMTraits<bhkMigrationCollisionFilter, BSTSingletonSDMOpStaticBuffer<bhkMigrationCollisionFilter>>>::QInstancePtr();
 #endif
-#ifndef BETAVERSION
 template void NiPointer<bhkAction>::Release(bhkAction *);
-#endif
 template void BSTArray<hkpPhantom *, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
-#ifndef BETAVERSION
 template void BSTArray<NiPointer<bhkAction>, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
-#endif
-#ifndef BETAVERSION
 template BSTArrayIterator<NiPointer<bhkAction>> BSTArray<NiPointer<bhkAction>, BSTArrayHeapAllocator>::RemoveAt(BSTArrayIterator<NiPointer<bhkAction>>);
-#endif
-#ifndef BETAVERSION
 template BSTArrayIterator<NiPointer<bhkAction>> BSTArray<NiPointer<bhkAction>, BSTArrayHeapAllocator>::RemoveFast(BSTArrayIterator<NiPointer<bhkAction>>);
-#endif
-#ifndef BETAVERSION
 template void BSTArray<NiPointer<bhkAction>, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
-#endif
-#ifndef BETAVERSION
 template void NiTFlags<unsigned short, bhkNiCollisionObject>::SetBit(bool, unsigned short);
-#endif
 #ifndef BETAVERSION
 template void hkArrayBase<bhkEntityListener *>::_clearAndDeallocate(hkMemoryAllocator &);
 #endif
@@ -274,9 +217,7 @@ template void hkArrayBase<hkpEntity *>::_clearAndDeallocate(hkMemoryAllocator &)
 #ifndef BETAVERSION
 template void hkArrayBase<bhkEntityListener *>::_pushBack(hkMemoryAllocator &, bhkEntityListener *const &);
 #endif
-#ifndef BETAVERSION
 template BSTArrayIterator<NiPointer<bhkAction>> BSTArray<NiPointer<bhkAction>, BSTArrayHeapAllocator>::begin();
-#endif
 template hkpEntity ** hkArrayBase<hkpEntity *>::begin();
 #ifndef BETAVERSION
 template void hkArrayBase<bhkEntityListener *>::clear();
@@ -286,9 +227,7 @@ template void hkArrayBase<hkpEntity *>::clear();
 template void hkArray<bhkEntityListener *, hkContainerHeapAllocator>::clearAndDeallocate();
 #endif
 template void hkArray<hkpEntity *, hkContainerHeapAllocator>::clearAndDeallocate();
-#ifndef BETAVERSION
 template BSTArrayIterator<NiPointer<bhkAction>> BSTArray<NiPointer<bhkAction>, BSTArrayHeapAllocator>::end();
-#endif
 #ifndef BETAVERSION
 template int hkArrayBase<bhkEntityListener *>::getCapacity() const;
 #endif

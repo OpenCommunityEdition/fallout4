@@ -39,23 +39,6 @@
 "?hkMonitorStream_m_instance@f4m_141dca1a0@@3KA": "?hkMonitorStream__m_instance@@3V?$hkThreadLocalData@PEAVhkMonitorStream@@@@A",
 "hkVector4fComparison_maskToComparison_f": "hkVector4fComparison_maskToComparison"
 },
-"5": {
-"??0bhkPhysicsSystem@f4m_141dca960@@QEAA@AEAVhknpPhysicsSystemData@1@@Z": "??0bhkPhysicsSystem@@QEAA@AEAVhknpPhysicsSystemData@@@Z",
-"??0hknpBodyCinfo@f4m_141dca960@@QEAA@XZ": "??0hknpBodyCinfo@@QEAA@XZ",
-"??0hknpMaterial@f4m_141dca960@@QEAA@XZ": "??0hknpMaterial@@QEAA@XZ",
-"??0hknpMotionCinfo@f4m_141dca960@@QEAA@XZ": "??0hknpMotionCinfo@@QEAA@XZ",
-"??0hknpPhysicsSystemData@f4m_141dca960@@QEAA@XZ": "??0hknpPhysicsSystemData@@QEAA@XZ",
-"?CreateInstance@bhkPhysicsSystem@f4m_141dca960@@QEAA_NAEAVbhkWorld@2@AEBVhkTransformf@@@Z": "?CreateInstance@bhkPhysicsSystem@@QEAA_NAEAVbhkWorld@@AEBVhkTransformf@@@Z",
-"?DAT_143828620@f4m_141dca960@@3VhkTransformf@@B": "?g_vectorfConstants@@3QBT__m128@@B+0x1d0",
-"?DAT_1438cc980@f4m_141dca960@@3PADA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@f4m_141dca960@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?GetShape@bhkCharacterController@f4m_141dca960@@QEBAPEAVhknpShape@2@XZ": "?GetShape@bhkCharacterController@@QEBAPEAVhknpShape@@XZ",
-"?InitPhysicsSystemImpl@bhkCharRigidBodyController@f4m_141dca960@@EEAAXAEBVbhkCharacterControllerCinfo@2@@Z": "?InitPhysicsSystemImpl@bhkCharRigidBodyController@@EEAAXAEBVbhkCharacterControllerCinfo@@@Z",
-"?MemoryManager_Allocate@f4m_141dca960@@YAPEAXPEAVMemoryManager@1@_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
-"?MemoryManager_UpdateInitState@f4m_141dca960@@YAXPEADPEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?hknpMotionProperties_setPreset@f4m_141dca960@@YAXPEAVhknpMotionProperties@1@HMM@Z": "?setPreset@hknpMotionProperties@@QEAAXW4Preset@hknpMotionPropertiesId@@MM@Z",
-"?initializeWithMass@hknpMotionCinfo@f4m_141dca960@@QEAAXPEBUhknpBodyCinfo@2@HM@Z": "?initializeWithMass@hknpMotionCinfo@@QEAAXPEBUhknpBodyCinfo@@HM@Z"
-},
 "6": {
 "?AddUninitialized@BSTArrayBase@@QEAAIAEAUIAllocatorFunctor@1@II@Z": "?AddUninitialized@BSTArrayBase@@QEAAIAEBUIAllocatorFunctor@1@II@Z",
 "?GetCurrentCollisionsImpl@bhkCharRigidBodyController@f4m_141dcb6a0@@EEAA_NAEAV?$BSScrapArray@PEBUhknpBody@f4m_141dcb6a0@@@2@@Z": "?GetCurrentCollisionsImpl@bhkCharRigidBodyController@@EEAA_NAEAV?$BSScrapArray@PEBVhknpBody@@@@@Z",

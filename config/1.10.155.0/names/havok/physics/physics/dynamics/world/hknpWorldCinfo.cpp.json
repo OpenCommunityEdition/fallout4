@@ -10,7 +10,6 @@
 "?hknpWorldCinfo_ctor_3@f4m_1416a3fb0@@YAPEAXPEAX@Z": "??0hknpWorldCinfo@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
 "?hknpWorldCinfo_dtor@Object_hknpWorldCinfo_dtor@f4m_1416a3fc0@@QEAAXXZ": "??1hknpWorldCinfo@@QEAA@XZ",
 "?hknpWorldCinfo_op_assign@f4m_1416a3f50@@YAXPEAUPhysicsConfiguration@1@AEBU21@@Z": "??4hknpWorldCinfo@@QEAAXAEBU0@@Z",
-"?hknpWorldCinfo_setSolverType@f4m_1416a4540@@YAXPEAUQualitySettings_1416a4540@1@H@Z": "?setSolverType@hknpWorldCinfo@@QEAAXW4SolverType@1@@Z",
 "?setBroadPhaseSize@hknpWorldCinfo@f4m_1416a3c70@@QEAAXM@Z": "?setBroadPhaseSize@hknpWorldCinfo@@QEAAXM@Z",
 "?setBroadPhaseSize@hknpWorldCinfo@f4m_1416a44e0@@QEAAXM@Z": "?setBroadPhaseSize@hknpWorldCinfo@@QEAAXM@Z",
 "?setSolverType@hknpWorldCinfo@f4m_1416a3c70@@QEAAXW4SolverType@12@@Z": "?setSolverType@hknpWorldCinfo@@QEAAXW4SolverType@1@@Z",

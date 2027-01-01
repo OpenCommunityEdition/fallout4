@@ -10,33 +10,6 @@
 #include <new>
 #include <stdint.h>
 
-// @f4 0x140050470
-// BGSMod::Template::Item::Data::ClearName   bgsmod_template.cpp:468
-namespace f4m_140050470 {
-struct MemoryManager;
-struct InstanceResourceOwner;
-extern MemoryManager DAT_1438cc980;
-extern uint32_t DAT_1438cce00;
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-template <class T>
-T& ResourceField(InstanceResourceOwner* object, size_t offset)
-{
-    return *reinterpret_cast<T*>(reinterpret_cast<uint8_t*>(object) + offset);
-}
-
-// src: reasoned name; clears the owned resource and its validity flag.
-void ReleasePrimaryInstanceResource(InstanceResourceOwner* object)
-{
-    void* resource = ResourceField<void*>(object, 0x18);
-    ResourceField<uint8_t>(object, 0x28) = 0;
-    if (DAT_1438cce00 != 2)
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-    MemoryManager_Deallocate(&DAT_1438cc980, resource, false);
-    ResourceField<void*>(object, 0x18) = 0;
-}
-}   // namespace f4m_140050470
-
 // @f4 0x140050580
 // BGSMod::Template::Item::Data::Load   bgsmod_template.cpp:499
 namespace f4m_140050580 {
@@ -154,33 +127,6 @@ void BGSMod::Template::Item::Data::Load(BSStreamer::ScrapStreamer& arStream)
     }
 }
 }   // namespace f4m_140050580
-
-// @f4 0x1400509e0
-// BGSMod::Template::Item::ClearName   bgsmod_template.cpp:438
-namespace f4m_1400509e0 {
-struct MemoryManager;
-struct InstanceResourceOwner;
-extern MemoryManager DAT_1438cc980;
-extern uint32_t DAT_1438cce00;
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-template <class T>
-T& ResourceField(InstanceResourceOwner* object, size_t offset)
-{
-    return *reinterpret_cast<T*>(reinterpret_cast<uint8_t*>(object) + offset);
-}
-
-// src: reasoned name; clears the owned resource and its validity flag.
-void ReleaseSecondaryInstanceResource(InstanceResourceOwner* object)
-{
-    void* resource = ResourceField<void*>(object, 0x28);
-    ResourceField<uint8_t>(object, 0x34) = 0;
-    if (DAT_1438cce00 != 2)
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-    MemoryManager_Deallocate(&DAT_1438cc980, resource, false);
-    ResourceField<void*>(object, 0x28) = 0;
-}
-}   // namespace f4m_1400509e0
 
 // @f4 0x140050a40
 // BGSMod::Template::Item::GetCalcLevelMin   bgsmod_template.cpp:238

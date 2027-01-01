@@ -33,6 +33,13 @@ TESFaction::~TESFaction() {
     TESFaction::ClearData();
 }
 
+int TESFaction::GetMaxRank() {
+    int iIndex = -1;
+    for (BSSimpleList<RANK_DATA *> *pList = GetRankDataList(); pList && !pList->IsEmpty(); pList = pList->GetNext())
+        ++iIndex;
+    return iIndex;
+}
+
 RANK_DATA *TESFaction::GetRankData(int aiRank) const {
     int iIndex = 0;
     RANK_DATA *pData = nullptr;

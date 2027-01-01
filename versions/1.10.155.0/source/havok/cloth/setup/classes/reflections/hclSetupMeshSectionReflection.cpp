@@ -3,8 +3,8 @@
 #include "havok/common/base/reflection/hkinternalclassmember.h"
 #include "havok/source/cloth/setup/setupmesh/hclsetupmeshsection.h"
 
-extern const hkClass hclSetupMeshSectionTriangleClass;
 extern hkClass hclSetupMeshSectionClass;
+extern const hkClass hclSetupMeshSectionTriangleClass;
 
 static const hkInternalClassMember hclSetupMeshSection_TriangleClass_Members[] = {
     {"indices", 0, 0, hkClassMember::TYPE_UINT32, hkClassMember::TYPE_VOID, 3, 0, HK_OFFSET_OF(hclSetupMeshSection::Triangle, m_indices), 0},

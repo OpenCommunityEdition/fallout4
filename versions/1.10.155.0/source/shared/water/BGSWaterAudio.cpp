@@ -1,7 +1,11 @@
 #include "bsaudio/bssoundhandle.h"
 #include "bscore/bscoretypes.h"
+#include "bscore/bsspinlock.h"
+#include "bscore/bstsmallarray.h"
 #include "bsmain/setting.h"
 #include "bsmain/xinisetting.h"
+#include "bssystem/bsfixedstring.h"
+#include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "shared/water/bgswateraudio.local.h"
 
 namespace { extern BSSoundHandle hAWSound; }
@@ -16,6 +20,9 @@ SettingT<INISettingCollection> fWaterAudioFadeOutSeconds("fWaterAudioFadeOutSeco
 SettingT<INISettingCollection> uiWaterAudioSamplePointsToUse("uWaterAudioSamplePointsToUse:Audio", 8u);
 SettingT<INISettingCollection> uiWaterAudioAxisSamplePoints("uWaterAudioAxisSamplePoints:Audio", 8u);
 SettingT<INISettingCollection> uiWaterAudioAmbientAttenuation("uWaterAudioAmbientAttenuation:Audio", 2200u);
+BSTSmallArray<NiPoint3, 9> WaterPointsA;
+BSSpinLock AudioRegistrationLock;
+BSFixedString SoundNodeNameC("SoundNode");
 
 SoundIDReleaseFunc::SoundIDReleaseFunc() {}
 

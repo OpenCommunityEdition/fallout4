@@ -10,26 +10,13 @@
 "?DoWrite@BSSystemFile@f4m_141b591b0@@AEBA?AW4ErrorCode@12@PEBX_KAEA_K@Z": "?DoWrite@BSSystemFile@@AEBA?AW4ErrorCode@1@PEBX_KAEA_K@Z"
 },
 "3": {
-"?AcquireInfo@PageInfoTable@BSBTreeFile@f4m_141b59640@@QEAA_NAEAPEAUPageInfo@23@_KAEA_K21@Z": "?AcquireInfo@PageInfoTable@BSBTreeFile@@QEAA_NAEAPEAUPageInfo@2@_KAEA_K21@Z",
 "?BSBTreeFile_PageFile_dtor@f4m_141b59380@@YAXPEAUPageFile@1@@Z": "??1PageFile@BSBTreeFile@@QEAA@XZ",
-"?BSBTreeFile_PageInfoTable_AcquireInfo@PageInfoTable@BSBTreeFile@f4m_141b59810@@QEAA_NAEAPEAUPageInfo@23@_KAEA_K@Z": "?AcquireInfo@PageInfoTable@BSBTreeFile@@QEAA_NAEAPEAUPageInfo@2@_KAEA_K@Z",
-"?BSBTreeFile_PageInfoTable_PopLRU@EntryCache@f4m_141b59c30@@QEAAPEAUCacheEntry@2@XZ": "?PopLRU@PageInfoTable@BSBTreeFile@@AEAAPEAUPageInfo@2@XZ",
-"?BSBTreeFile_PageInfoTable_RemoveFromTable@f4m_141b59d30@@YAXPEAUHashSlotTable@1@PEAUHashKey@1@@Z": "?RemoveFromTable@PageInfoTable@BSBTreeFile@@AEAAXPEBUPageInfo@2@@Z",
 "?BSBTreeFile_PageInfoTable_ctor@f4m_141b595c0@@YAPEA_KPEA_K_KI1I@Z": "??0PageInfoTable@BSBTreeFile@@QEAA@PEAPEAUPageInfo@1@IPEAU21@I@Z",
 "?BSSystemFile_DoSeek@f4m_141b59380@@YA?AW4ErrorCode@1@PEAUPageFile@1@_JHPEA_J@Z": "?DoSeek@BSSystemFile@@AEBA?AW4ErrorCode@1@_JW4SeekMode@1@AEA_K@Z",
 "?BSSystemFile_DoWrite@f4m_141b59380@@YA?AW4ErrorCode@1@PEAUPageFile@1@PEBUParams@1@IPEA_J@Z": "?DoWrite@BSSystemFile@@AEBA?AW4ErrorCode@1@PEBX_KAEA_K@Z",
 "?BSSystemFile_dtor@f4m_141b59380@@YAXPEAUPageFile@1@@Z": "??1BSSystemFile@@QEAA@XZ",
-"?DAT_143846d84@f4m_141b59640@@3DA": "?uiPageCacheTombstone@?A0x97a8d406@@3IA",
-"?DAT_143846d84@f4m_141b59810@@3UPageInfo@BSBTreeFile@1@A": "?uiPageCacheTombstone@?A0x97a8d406@@3IA",
 "?DAT_143846d84@f4m_141b599b0@@3IA": "?uiPageCacheTombstone@?A0x97a8d406@@3IA",
-"?DAT_143846d84@f4m_141b59c30@@3IA": "?uiPageCacheTombstone@?A0x97a8d406@@3IA",
-"?DoSeek@BSSystemFile@f4m_141b594d0@@AEBA?AW4ErrorCode@12@_JW4SeekMode@12@AEA_K@Z": "?DoSeek@BSSystemFile@@AEBA?AW4ErrorCode@1@_JW4SeekMode@1@AEA_K@Z",
-"?DoWrite@BSSystemFile@f4m_141b594d0@@AEBA?AW4ErrorCode@12@PEBX_KAEA_K@Z": "?DoWrite@BSSystemFile@@AEBA?AW4ErrorCode@1@PEBX_KAEA_K@Z",
-"?PopLRU@PageInfoTable@BSBTreeFile@f4m_141b59640@@AEAAPEAUPageInfo@23@XZ": "?PopLRU@PageInfoTable@BSBTreeFile@@AEAAPEAUPageInfo@2@XZ",
-"?PopLRU@PageInfoTable@BSBTreeFile@f4m_141b59810@@AEAAPEAUPageInfo@23@XZ": "?PopLRU@PageInfoTable@BSBTreeFile@@AEAAPEAUPageInfo@2@XZ",
-"?ReleaseInfo@PageInfoTable@BSBTreeFile@f4m_141b59900@@QEAAXAEAPEAUPageInfo@23@@Z": "?ReleaseInfo@PageInfoTable@BSBTreeFile@@QEAAXAEAPEAUPageInfo@2@@Z",
 "?RemoveUnusedDirtyPages@PageInfoTable@BSBTreeFile@f4m_141b599b0@@QEAAXAEAPEBUPageInfo@23@_N@Z": "?RemoveUnusedDirtyPages@PageInfoTable@BSBTreeFile@@QEAAXAEAPEBUPageInfo@2@_N@Z",
-"?Write@PageFile@BSBTreeFile@f4m_141b594d0@@QEAA?AW4ErrorCode@BSSystemFile@3@PEBX_K@Z": "?Write@PageFile@BSBTreeFile@@QEAA?AW4ErrorCode@BSSystemFile@@PEBX_K@Z",
 "DAT_143846d84": "?uiPageCacheTombstone@?A0x97a8d406@@3IA"
 }
 }

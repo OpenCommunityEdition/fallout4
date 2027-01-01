@@ -50,3 +50,13 @@ void DrawingContext::CurveTo(float afValue, float afValue2, float afValue3, floa
 }
 
 }}  // namespace Scaleform::GFx
+
+void Scaleform::GFx::DrawingContext::FinishPath() {
+    if (States & 0x10) {
+        float x = Ex;
+        float fValue = StX;
+        States &= ~0x10;
+        if (x != fValue || Ey != StY)
+            LineTo(StX, StY);
+    }
+}

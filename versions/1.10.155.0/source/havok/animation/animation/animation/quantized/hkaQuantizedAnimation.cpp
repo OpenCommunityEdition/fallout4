@@ -10,6 +10,25 @@ void hkaQuantizedAnimation::sampleIndividualTransformTracks(float afValue, const
 void hkaQuantizedAnimation::sampleIndividualFloatTracks(float afValue, const short *apValue, unsigned int auiValue,
                                                         float *apValue2) const {}
 
+void hkaQuantizedAnimation::sampleStaticScalars(float *dest, int limit, const unsigned short *indices, const float *values, int count) {
+    if (count <= 0)
+        return;
+    unsigned short index = *indices;
+    int valueIndex = 0;
+    int i = 0;
+    int last = count - 1;
+    while (i < last) {
+        if (index >= limit)
+            break;
+        dest[index] = values[valueIndex];
+        ++valueIndex;
+        ++i;
+        index = indices[i];
+    }
+    if (index < limit)
+        dest[index] = values[valueIndex];
+}
+
 void hkaQuantizedAnimation::sampleDynamicScalars(float *apValue, int aiValue, const unsigned short *apValue2, const float *apValue3,
                                                  const float *apValue4, const unsigned short *apValue5, int aiValue2) {
     hkaCompression::sampleDynamicScalarsInternal(apValue, aiValue, apValue2, apValue3, apValue4, apValue5, aiValue2);

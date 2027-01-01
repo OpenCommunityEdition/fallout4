@@ -184,21 +184,6 @@ hclScratchBuffer* hclScratchBuffer_ctor(hclScratchBuffer* self, hclScratchBuffer
 }
 }   // namespace f4m_141fadd10
 
-// @f4 0x141fade50
-// hclScratchBuffer::_getRuntimeBufferSize   hclscratchbuffer.cpp:68
-namespace f4m_141fade60 {
-class hclScratchBuffer;
-
-// src: RTTI (slot 4 of hclScratchBuffer's vtable); the function's name is not known. Returns the buffer's size in bytes:
-// one 0x80-aligned block of 16-byte vertices (count at +0x20 of the definition at +0x110) per stored channel.
-int hclScratchBuffer_getRuntimeBufferSize(hclScratchBuffer* object)
-{
-    const char* definition = *reinterpret_cast<const char* const*>(reinterpret_cast<const char*>(object) + 0x110);
-    uint8_t channels = (definition[0x59] ? 2 : 0) + ((definition[0x58] != 0) + 1);
-    return channels * ((*reinterpret_cast<const int*>(definition + 0x20) * 16 + 0x7F) & ~0x7F);
-}
-}   // namespace f4m_141fade60
-
 // @f4 0x141fade90
 // hclScratchBuffer::_prepareRuntimeBuffers   hclscratchbuffer.cpp:80
 namespace f4m_141fadea0 {

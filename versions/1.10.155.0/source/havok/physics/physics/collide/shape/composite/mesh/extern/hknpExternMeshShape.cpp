@@ -4,6 +4,7 @@
 #include "havok/source/physics/physics/collide/shape/composite/hknpcompositeshape.h"
 #include "havok/source/physics/physics/collide/shape/composite/mesh/extern/hknpexternmeshshape.h"
 #include "havok/source/physics/physics/collide/shape/hknpshape.h"
+#include "havok/source/physics/physics/collide/shape/hknpshapesignals.h"
 
 hknpExternMeshShape::hknpExternMeshShape(const hknpExternMeshShapeGeometry *apHknpExternMeshShapeGeometry, bool abValue, float afValue) {
     hknpExternMeshShapeData *pBuildBoundingVolume = buildBoundingVolume(apHknpExternMeshShapeGeometry, abValue, afValue, 0);
@@ -33,6 +34,19 @@ void hknpExternMeshShape::init(const hknpExternMeshShapeGeometry *apHknpExternMe
         m_numShapeKeyBits = ucNumShapeKeyBits;
     }
     m_flags.orWith(1536);
+}
+
+hknpExternMeshShape::~hknpExternMeshShape() {
+    if (hknpExternMeshShape::getMutationSignals())
+        hknpExternMeshShape::getMutationSignals()->m_shapeDestroyed.fire();
+    if (m_geometry) {
+        m_geometry->removeReference();
+        m_geometry = 0;
+    }
+    if (m_boundingVolumeData) {
+        m_boundingVolumeData->removeReference();
+        m_boundingVolumeData = 0;
+    }
 }
 
 int hknpExternMeshShape::calcSize() const {

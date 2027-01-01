@@ -1,3 +1,4 @@
+#include "havok/common/base/container/string/hkstring.h"
 #include "havok/common/base/reflection/hkclass.h"
 #include "havok/common/base/reflection/hkclassenum.h"
 #include "havok/common/base/reflection/hkclassmember.h"
@@ -19,6 +20,12 @@ const char *hkClass::getName() const {
     return m_name;
 }
 
+bool hkClass::equals(const hkClass *other) const {
+    if (!other)
+        return false;
+    return this == other || !hkString::strCmp(getName(), const_cast<hkClass *>(other)->getName());
+}
+
 const hkClass *hkClass::getParent() const {
     return m_parent;
 }
@@ -35,6 +42,14 @@ int hkClass::getInheritanceDepth() const {
     return uiValue;
 }
 
+int hkClass::getNumInterfaces() const {
+    const hkClass *n = m_parent;
+    int total = m_numImplementedInterfaces;
+    for (; n; n = n->m_parent)
+        total += n->m_numImplementedInterfaces;
+    return total;
+}
+
 const hkClass *hkClass::getInterface(int aiValue) const {
     return 0;
 }
@@ -45,6 +60,26 @@ const hkClass *hkClass::getDeclaredInterface(int aiValue) const {
 
 int hkClass::getNumDeclaredInterfaces() const {
     return m_numImplementedInterfaces;
+}
+
+int hkClass::getNumEnums() const {
+    const hkClass *n = m_parent;
+    int total = m_numDeclaredEnums;
+    for (; n; n = n->m_parent)
+        total += n->m_numDeclaredEnums;
+    return total;
+}
+
+const hkClassEnum &hkClass::getEnum(int enumIndex) const {
+    const hkClass *pClass = this;
+    int iRemaining = enumIndex - getNumEnums();
+    while (pClass) {
+        iRemaining += pClass->m_numDeclaredEnums;
+        if (iRemaining >= 0)
+            return pClass->m_declaredEnums[iRemaining];
+        pClass = pClass->m_parent;
+    }
+    return *m_declaredEnums;
 }
 
 const hkClassEnum *hkClass::getEnumByName(const char *apString) const {
@@ -71,6 +106,26 @@ const hkClassEnum &hkClass::getDeclaredEnum(int aiValue) const {
 
 int hkClass::getNumDeclaredEnums() const {
     return m_numDeclaredEnums;
+}
+
+int hkClass::getNumMembers() const {
+    const hkClass *n = m_parent;
+    int total = m_numDeclaredMembers;
+    for (; n; n = n->m_parent)
+        total += n->m_numDeclaredMembers;
+    return total;
+}
+
+const hkClassMember &hkClass::getMember(int index) const {
+    const hkClass *node = this;
+    int diff = index - const_cast<hkClass *>(this)->getNumMembers();
+    while (node) {
+        diff += node->m_numDeclaredMembers;
+        if (diff >= 0)
+            return node->m_declaredMembers[diff];
+        node = node->m_parent;
+    }
+    return *m_declaredMembers;
 }
 
 hkClassMember &hkClass::getMember(int aiValue) {
@@ -143,6 +198,15 @@ unsigned int hkClass::hasDefault(int aiValue) const {
     const void *pValue;
     const hkClassMember *pClassMember;
     return retrieveMember(aiValue, pValue, pClassMember).m_enum == HK_SUCCESS ? 1 : 0;
+}
+
+unsigned int hkClass::hasDeclaredDefault(int index) const {
+    if (m_defaults) {
+        unsigned int v = static_cast<const unsigned int *>(m_defaults)[index];
+        if (v + -2147483648 & 0x80000000 || v == 4294967294)
+            return 1;
+    }
+    return 0;
 }
 
 const hkVariant *hkClass::getAttribute(const char *apString) const {

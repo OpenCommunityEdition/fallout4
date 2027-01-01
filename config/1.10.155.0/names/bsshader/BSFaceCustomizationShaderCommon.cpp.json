@@ -1,6 +1,5 @@
 {
 "2": {
-"?BSFaceCustomizationShaderPixelConstants_GetSize@f4m_1428df060@@YAHH@Z": "?GetSize@BSFaceCustomizationShaderPixelConstants@@YAIII@Z",
 "?BSFaceCustomizationShaderSamplers_GetString@f4m_1428df080@@YAPEBDI@Z": "?GetString@BSFaceCustomizationShaderSamplers@@YAPEBDI@Z",
 "?BSFaceCustomizationShaderVertexConstants_GetString@f4m_1428defc0@@YAPEBDI@Z": "?GetString@BSFaceCustomizationShaderVertexConstants@@YAPEBDI@Z",
 "?DAT_14309fae0@f4m_1428defc0@@3QBDB": "??_C@_0EL@BEBHNECP@Add?9your?9constant?9to?9BSFaceCusto@",

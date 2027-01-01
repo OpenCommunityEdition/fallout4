@@ -214,24 +214,6 @@ void init_MapLock()
 }
 }   // namespace f4m_142af85f0
 
-// @f4 0x142af85f0
-// `anonymous namespace'::`dynamic initializer for 'HavokStackThreadNameSC''   bshavok.cpp:24
-namespace f4m_142af8600 {
-class BSFixedString;
-
-extern BSFixedString HavokStackThreadNameSC_f;
-extern BSFixedString* BSFixedString_ctor(BSFixedString* string, const char* text);
-extern int atexit_f(void (*callback)());
-extern void destroy_HavokStackThreadNameSC();
-
-// src: The initializer's string literal supplies the name.
-void InitializeBSThreadFixedString()
-{
-    BSFixedString_ctor(&HavokStackThreadNameSC_f, "BSThread");
-    atexit_f(destroy_HavokStackThreadNameSC);
-}
-}   // namespace f4m_142af8600
-
 // @f4 0x142c00420
 // `dynamic atexit destructor for '`anonymous namespace'::HavokThreadMemorySink::HavokThreadMemoryMap''
 namespace f4m_142c00430 {
@@ -256,14 +238,3 @@ void destroy_MapLock()
 {
 }
 }   // namespace f4m_142c00460
-
-// @f4 0x142c00460
-// `anonymous namespace'::`dynamic atexit destructor for 'HavokStackThreadNameSC''
-namespace f4m_142c00470 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char HavokStackThreadNameSC_f;
-void BSFixedString_dtor(void *object);
-
-void destroy_HavokStackThreadNameSC() { BSFixedString_dtor(&HavokStackThreadNameSC_f); }
-}   // namespace f4m_142c00470

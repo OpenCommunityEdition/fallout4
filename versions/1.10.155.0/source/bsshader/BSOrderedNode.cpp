@@ -54,3 +54,10 @@ void BSOrderedNode::SaveBinary(NiStream &kStream) {
     StaticBound.SaveBinary(kStream);
     NiStreamSaveBinary(kStream, bHasStaticBound);
 }
+
+bool BSOrderedNode::IsEqual(NiObject *pkObject) {
+    bool bres = NiNode::IsEqual(pkObject);
+    if (bres)
+        bres = bHasStaticBound != static_cast<BSOrderedNode *>(pkObject)->bHasStaticBound ? false : bHasStaticBound ? StaticBound == static_cast<BSOrderedNode *>(pkObject)->StaticBound : true;
+    return bres;
+}

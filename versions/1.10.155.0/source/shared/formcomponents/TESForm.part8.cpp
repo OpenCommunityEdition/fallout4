@@ -390,56 +390,6 @@ void TESForm::TESForm_RemoveChange(uint32_t changeFlags)
 }
 }   // namespace f4m_1401529b0
 
-// @f4 0x1401529f0
-// TESForm::SaveGame   tesform.cpp:1879
-namespace f4m_140152a00 {
-struct FormSaveBuffer;
-void BGSSaveGameBuffer_ExpandBuffer(FormSaveBuffer* buffer, uint32_t capacity);
-
-struct FormSaveBuffer
-{
-    void* saveContext;
-    char* data;
-    uint32_t capacity;
-    uint32_t cursor;
-    uint16_t recordChangeFlags;
-    uint8_t componentChangeFlags;
-    uint8_t formChangeFlags;
-
-    template<class Value>
-    void Write(Value value)
-    {
-        uint32_t end = cursor + sizeof(Value);
-        if (end > capacity)
-        {
-            BGSSaveGameBuffer_ExpandBuffer(this, end);
-        }
-        *reinterpret_cast<Value*>(data + cursor) = value;
-        cursor = end;
-    }
-};
-
-struct AlchemyItem
-{
-    void* vtable;
-    void* file;
-    uint32_t flags;
-    uint32_t formId;
-    uint16_t loadState;
-
-    void TESForm_SaveGame(FormSaveBuffer* buffer) const;
-};
-
-void AlchemyItem::TESForm_SaveGame(FormSaveBuffer* buffer) const
-{
-    if (buffer->formChangeFlags & 1)
-    {
-        buffer->Write(flags);
-        buffer->Write(loadState);
-    }
-}
-}   // namespace f4m_140152a00
-
 // @f4 0x140152a80
 // TESForm::LoadGame   tesform.cpp:1890
 namespace f4m_140152a90 {
@@ -1678,93 +1628,6 @@ void TESForm::TESForm_RemoveFromDataStructures()
 }
 }   // namespace f4m_140153940
 
-// @f4 0x140153c50
-// TESForm::SetFormRetainsID   tesform.cpp:1424
-namespace f4m_140153c60 {
-struct Form_140153c60
-{
-    virtual void unk00();
-    virtual void unk01();
-    virtual void unk02();
-    virtual void unk03();
-    virtual void unk04();
-    virtual void unk05();
-    virtual void unk06();
-    virtual void unk07();
-    virtual void unk08();
-    virtual void unk09();
-    virtual void unk0A();
-    virtual void unk0B();
-    virtual void unk0C();
-    virtual void Changed(uint32_t flags); // slot 13
-    virtual void unk0E();
-    virtual void unk0F();
-    virtual void unk10();
-    virtual void unk11();
-    virtual void unk12();
-    virtual void unk13();
-    virtual void unk14();
-    virtual void unk15();
-    virtual void unk16();
-    virtual void unk17();
-    virtual void unk18();
-    virtual void unk19();
-    virtual void unk1A();
-    virtual void unk1B();
-    virtual void unk1C();
-    virtual void unk1D();
-    virtual void unk1E();
-    virtual void unk1F();
-    virtual void unk20();
-    virtual void unk21();
-    virtual void unk22();
-    virtual void unk23();
-    virtual void unk24();
-    virtual void unk25();
-    virtual void unk26();
-    virtual void unk27();
-    virtual void unk28();
-    virtual void unk29();
-    virtual void unk2A();
-    virtual void unk2B();
-    virtual void unk2C();
-    virtual void unk2D();
-    virtual void unk2E();
-    virtual void unk2F();
-    virtual void unk30();
-    virtual void unk31();
-    virtual void unk32();
-    virtual void* GetData(); // slot 51
-
-    void TESForm_SetFormRetainsID(bool value);
-
-    uint8_t  pad08[8];
-    uint32_t flags; // 0x10, bit 22
-};
-
-// Sets or clears flag bit 22 and, when it changes and the form has data, reports the change.
-void Form_140153c60::TESForm_SetFormRetainsID(bool value)
-{
-    uint32_t f = flags;
-    if (static_cast<bool>((f >> 22) & 1) != value)
-    {
-        if (value)
-        {
-            f |= 1 << 22;
-        }
-        else
-        {
-            f &= ~(1u << 22);
-        }
-        flags = f;
-        if (GetData())
-        {
-            Changed(1);
-        }
-    }
-}
-}   // namespace f4m_140153c60
-
 // @f4 0x140154170
 // TESForm::SetVATSTargetOverride   tesform.cpp:1409
 namespace f4m_140154180 {
@@ -2426,60 +2289,6 @@ void BGSTypedFormValuePair_Clear(int64_t *argument1)
 }
 }   // namespace f4m_140155450
 
-// @f4 0x140155500
-// BGSTypedFormValuePair::FindIndexForForm   tesform.cpp:6705
-namespace f4m_140155510 {
-class TESForm;
-
-template <class First, class Second>
-struct BSTTuple {
-    First first;
-    Second second;
-};
-
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    T* begin()
-    {
-        if (!size)
-            return 0;
-        return static_cast<T*>(data);
-    }
-
-    T* end()
-    {
-        if (!size)
-            return 0;
-        return static_cast<T*>(data) + size;
-    }
-};
-
-namespace BGSTypedFormValuePair {
-union SharedVal {
-    unsigned int integer;
-    float real;
-};
-
-typedef BSTTuple<TESForm*, SharedVal> Pair;
-typedef BSTArray<Pair> FormValues;
-
-// src: PC_PDB_2019 0x140155510
-unsigned int FindIndexForForm(const TESForm* form, FormValues* values)
-{
-    if (values) {
-        unsigned int index = 0;
-        for (const Pair& pair : *values) {
-            if (pair.first == form)
-                return index;
-            ++index;
-        }
-    }
-    return static_cast<unsigned int>(-1);
-}
-}
-}   // namespace f4m_140155510
-
 // @f4 0x140155570
 // BGSTypedFormValuePair::ModValues   tesform.cpp:6651
 namespace f4m_140155580 {
@@ -2548,102 +2357,6 @@ void BGSTypedFormValuePair_ModValues(ValueTable* values, const ScaledValue* modi
     }
 }
 }   // namespace f4m_140155580
-
-// @f4 0x140155b40
-// BGSTypedFormValuePair::ChangeIntToFloat   tesform.cpp:6857
-namespace f4m_140155b50 {
-class TESForm;
-
-template <class First, class Second>
-struct BSTTuple {
-    First first;
-    Second second;
-};
-
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    T* begin()
-    {
-        T* result = 0;
-        if (size)
-            result = static_cast<T*>(data);
-        return result;
-    }
-
-    T* end()
-    {
-        T* result = 0;
-        if (size)
-            result = static_cast<T*>(data) + size;
-        return result;
-    }
-};
-
-namespace BGSTypedFormValuePair {
-union SharedVal {
-    unsigned int integer;
-    float real;
-};
-
-typedef BSTTuple<TESForm*, SharedVal> Pair;
-typedef BSTArray<Pair> FormValues;
-
-// src: PC_PDB_2019 0x140155b50
-void ChangeIntToFloat(FormValues*& values)
-{
-    if (values) {
-        for (Pair& pair : *values)
-            pair.second.real = static_cast<float>(pair.second.integer);
-    }
-}
-}
-}   // namespace f4m_140155b50
-
-// @f4 0x140155c50
-// `anonymous namespace'::GetFormFactory   tesform.cpp:369
-namespace f4m_140155c60 {
-// src: PC_PDB_2019 0x140155c60
-
-class IFormFactory
-{
-public:
-    virtual ~IFormFactory();
-    virtual unsigned int GetFormType();
-    virtual const char* GetName();
-};
-
-extern bool DAT_1458d36c3;
-extern IFormFactory* DAT_1458d3bf0[0x9F];
-
-namespace
-{
-    IFormFactory* GetFormFactory(const char* apName)
-    {
-        IFormFactory* pFactory = nullptr;
-        if (!DAT_1458d36c3)
-        {
-            memset(DAT_1458d3bf0, 0, sizeof(DAT_1458d3bf0));
-            DAT_1458d36c3 = true;
-        }
-
-        for (uint32_t i = 0; i < 0x9F; i++)
-        {
-            if (DAT_1458d3bf0[i])
-            {
-                const char* pName = DAT_1458d3bf0[i]->GetName();
-                if (pName && _stricmp(apName, pName) == 0)
-                {
-                    pFactory = DAT_1458d3bf0[i];
-                    i = 0x9F;
-                }
-            }
-        }
-
-        return pFactory;
-    }
-}
-}   // namespace f4m_140155c60
 
 // @f4 0x140155d60
 // <lambda_e94a1810119762e466496aedb64a8bdf>::operator()   tesform.cpp:7759
@@ -3266,28 +2979,6 @@ uint32_t ObjectTypeFinder_VisitFactory(uint64_t arg1, uint64_t arg2)
 }
 }   // namespace f4m_140159600
 
-// @f4 0x1429abdf0
-// `dynamic initializer for 'TESForm::AllFormsEditorIDMapLock''   tesform.cpp:482
-namespace f4m_1429abe00 {
-extern uint8_t TESForm_AllFormsEditorIDMapLock;
-void* BSReadWriteLock_ctor(void*);
-
-void* init_AllFormsEditorIDMapLock(void) {
-    return BSReadWriteLock_ctor(&TESForm_AllFormsEditorIDMapLock);
-}
-}   // namespace f4m_1429abe00
-
-// @f4 0x1429abe00
-// `dynamic initializer for 'TESForm::AllFormsMapLock''   tesform.cpp:481
-namespace f4m_1429abe10 {
-extern uint8_t TESForm_AllFormsMapLock;
-void* BSReadWriteLock_ctor(void*);
-
-void* init_AllFormsMapLock(void) {
-    return BSReadWriteLock_ctor(&TESForm_AllFormsMapLock);
-}
-}   // namespace f4m_1429abe10
-
 // @f4 0x1429abe80
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSResource:   bsresourcestreamer.h:162
 namespace f4m_1429abe90 {
@@ -3320,17 +3011,6 @@ void* init_ReservedUnloadedFormSet(void) {
     return atexit_f(&destroy_ReservedUnloadedFormSet);
 }
 }   // namespace f4m_1429abf00
-
-// @f4 0x1429abf00
-// `anonymous namespace'::`dynamic initializer for 'ReservedUnloadedFormSetLock''   tesform.cpp:7724
-namespace f4m_1429abf10 {
-extern uint8_t DAT_1458d4140;
-void* BSReadWriteLock_ctor(void*);
-
-void* init_ReservedUnloadedFormSetLock(void) {
-    return BSReadWriteLock_ctor(&DAT_1458d4140);
-}
-}   // namespace f4m_1429abf10
 
 // @f4 0x142b57c90
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSRes

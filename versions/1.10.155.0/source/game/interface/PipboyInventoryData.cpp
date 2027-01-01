@@ -1,9 +1,12 @@
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstevent.h"
+#include "bscore/bsthashmap.h"
+#include "bscore/bstset.h"
 #include "bscore/bsttuple.h"
 #include "bsmain/bspointerhandle.h"
 #include "bsmain/xinisetting.h"
+#include "bssystem/bsfixedstring.h"
 #include "bssystem/bstsmartpointer.h"
 #include "game/ai/actor.h"
 #include "game/ai/playercharacter.h"
@@ -11,6 +14,7 @@
 #include "game/interface/pipboyinventorydata.h"
 #include "game/interface/pipboyinventorydata.local.h"
 #include "game/interface/pipboyobject.h"
+#include "game/interface/pipboythrottlemanager.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/ai/actorvalue.h"
 #include "shared/extradata/extradatalist.h"
@@ -41,6 +45,57 @@ extern BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hPlayer;
 extern BGSDefaultObject HC_ActorValueCausesAlchemyItemRepopulateList;
 
 SettingT<INISettingCollection> uAmmoWeightPrecision("uAmmoWeightPrecision:Interface", 3u);
+const BSFixedString PipboyInventoryData::TextKeySC("text");
+const BSFixedString PipboyInventoryData::FormIDKeySC("formID");
+const BSFixedString PipboyInventoryData::CountKeySC("count");
+const BSFixedString PipboyInventoryData::EquipStateKeySC("equipState");
+const BSFixedString PipboyInventoryData::FavoriteKeySC("favorite");
+const BSFixedString PipboyInventoryData::TaggedForSearchKeySC("taggedForSearch");
+const BSFixedString PipboyInventoryData::CanFavoriteKeySC("canFavorite");
+const BSFixedString PipboyInventoryData::ComponentFormIDKeySC("componentFormID");
+const BSFixedString PipboyInventoryData::HandleIDKeySC("HandleID");
+const BSFixedString PipboyInventoryData::StackIDKeySC("StackID");
+const BSFixedString PipboyInventoryData::ItemCardInfoKeySC("itemCardInfoList");
+const BSFixedString PipboyInventoryData::DifferenceKeySC("difference");
+const BSFixedString PipboyInventoryData::DiffRatingKeySC("diffRating");
+const BSFixedString PipboyInventoryData::DurationKeySC("duration");
+const BSFixedString PipboyInventoryData::ValueKeySC("value");
+const BSFixedString PipboyInventoryData::PrecisionKeySC("precision");
+const BSFixedString PipboyInventoryData::HPGainKeySC("CurrentHPGain");
+const BSFixedString PipboyInventoryData::DamageTypeKeySC("damageType");
+const BSFixedString PipboyInventoryData::FilterFlagKeySC("filterFlag");
+const BSFixedString PipboyInventoryData::ComponentsKeySC("components");
+const BSFixedString PipboyInventoryData::ComponentOwnersKeySC("componentOwners");
+const BSFixedStringCS PipboyInventoryData::ItemCardWeightKeySC("$wt");
+const BSFixedStringCS PipboyInventoryData::ItemCardValueKeySC("$val");
+const BSFixedStringCS PipboyInventoryData::ItemCardAccuracyKeySC("$acc");
+const BSFixedStringCS PipboyInventoryData::ItemCardRangeKeySC("$rng");
+const BSFixedStringCS PipboyInventoryData::ItemCardAttackSpeedKeySC("$speed");
+const BSFixedStringCS PipboyInventoryData::ItemCardRoFKeySC("$ROF");
+const BSFixedStringCS PipboyInventoryData::ItemCardDamageKeySC("$dmg");
+const BSFixedStringCS PipboyInventoryData::ItemCardRatioFormatSC("%u/%u");
+const BSFixedStringCS PipboyInventoryData::ItemCardHealthKeySC("$health");
+const BSFixedStringCS PipboyInventoryData::ItemCardHPKeySC("$HP");
+const BSFixedStringCS PipboyInventoryData::ItemCardDefenseRatingKeySC("$dr");
+const BSFixedStringCS PipboyInventoryData::ItemCardChargeKeySC("$charge");
+const BSFixedString PipboyInventoryData::PaperdollKeySC("PaperdollSection");
+const BSFixedString PipboyInventoryData::UnderwearTypeKeySC("UnderwearType");
+const BSFixedString PipboyInventoryData::InventoryComponentsKeySC("InvComponents");
+const BSFixedString PipboyInventoryData::HolotapeKeySC("HolotapePlaying");
+const BSFixedString PipboyInventoryData::ValueTypeKeySC("ValueType");
+const BSFixedString PipboyInventoryData::SortedIDSKeySC("sortedIDS");
+const BSFixedString PipboyInventoryData::ShowAsPercentKeySC("showAsPercent");
+const BSFixedString PipboyInventoryData::ScaleWithDurationKeySC("scaleWithDuration");
+const BSFixedString PipboyInventoryData::FavoriteIconTypeKeySC("favIconType");
+const BSFixedString PipboyInventoryData::IsLegendaryKeySC("isLegendary");
+const BSFixedString PipboyInventoryData::IsPowerArmorItemKeySC("isPowerArmorItem");
+const BSFixedString PipboyInventoryData::ShowAsDescriptionKeySC("showAsDescription");
+const BSFixedString PipboyInventoryData::VersionKeySC("version");
+const BSFixedString PipboyInventoryData::StimpakIDKeySC("stimpakObjectID");
+const BSFixedString PipboyInventoryData::RadawayIDKeySC("radawayObjectID");
+const BSFixedString PipboyInventoryData::StimpakIDIsValidKeySC("stimpakObjectIDIsValid");
+const BSFixedString PipboyInventoryData::RadawayIDIsValidKeySC("radawayObjectIDIsValid");
+const BSFixedString PipboyInventoryData::SortModeKeySC("sortMode");
 
 namespace PipboyInventoryUtils {
 
@@ -99,6 +154,14 @@ bool IsVaultSuit(const TESBoundObject *apObj) {
 }
 
 }  // namespace PipboyInventoryUtils
+
+PipboyInventoryData::PipboyInventoryData(PipboyThrottleManager &arThrottleManager, PipboyObject &arInventoryObject) :
+                                         PipboyDataGroup(arThrottleManager, arInventoryObject), rInventoryObject(arInventoryObject) {}
+
+void PipboyInventoryData::DoClearData() {
+    ClearAllItems();
+    rInventoryObject.Clear();
+}
 
 void PipboyInventoryData::PopulateComparisonInfoForItem(ENUM_FORM_ID aItemTypeID, PipboyObject *apItemObj) {
     BSScrapArray<StackEntry *> comparisonItems;

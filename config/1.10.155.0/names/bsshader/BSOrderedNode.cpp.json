@@ -26,8 +26,6 @@
 "??0BSOrderedNode@f4m_1428bea40@@QEAA@GPEBUNiBound@1@@Z": "??0BSOrderedNode@@QEAA@PEAVNiNode@@PEAVNiBound@@@Z",
 "??0NiNode@BSNiNode_ctor@f4m_1428bea40@@IEAA@G_N@Z": "??0BSNiNode@@QEAA@PEAVNiNode@@_N@Z",
 "??_7BSOrderedNode@f4m_1428bea40@@6B@": "??_7BSOrderedNode@@6B@",
-"?IsEqual@BSOrderedNode@f4m_1428be880@@UEAA_NPEAVNiObject@2@@Z": "?IsEqual@BSOrderedNode@@UEAA_NPEAVNiObject@@@Z",
-"?IsEqual@NiNode@f4m_1428be880@@UEAA_NPEAVNiObject@2@@Z": "?IsEqual@NiNode@@UEAA_NPEAVNiObject@@@Z",
 "?NiPoint3_ZERO@f4m_1428bea40@@3UNiPoint3@1@B": "?ZERO@NiPoint3@@2V1@B",
 "?SetFixedBound@NiNode@BSNiNode_ctor@f4m_1428bea40@@KAXAEA_K_N@Z": "??0BSNiNode@@QEAA@PEAVNiNode@@_N@Z"
 },

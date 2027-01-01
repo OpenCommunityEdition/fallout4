@@ -91,6 +91,7 @@ template std::default_delete<HUDFloatingQuestMarkers::QuestMarker> & std::_Uniqu
 
 #ifdef BETAVERSION
 template HUDFloatingQuestMarkers::QuestMarker & BSGFxDisplayObject::AddChild<BSTArray<std::unique_ptr<HUDFloatingQuestMarkers::QuestMarker, std::default_delete<HUDFloatingQuestMarkers::QuestMarker>>, BSTArrayHeapAllocator>, BSGFxDisplayObject::DisplayObjectInit>(BSTArray<std::unique_ptr<HUDFloatingQuestMarkers::QuestMarker, std::default_delete<HUDFloatingQuestMarkers::QuestMarker>>, BSTArrayHeapAllocator> &, BSGFxDisplayObject::DisplayObjectInit const &);
+template HUDFloatingQuestMarkers::QuestMarker & mustDerefHelper::mustDerefT<std::unique_ptr<HUDFloatingQuestMarkers::QuestMarker, std::default_delete<HUDFloatingQuestMarkers::QuestMarker>>>(std::unique_ptr<HUDFloatingQuestMarkers::QuestMarker, std::default_delete<HUDFloatingQuestMarkers::QuestMarker>> const &, char const *);
 template HUDMarkerData & mustDerefHelper::mustDerefT<HUDMarkerData>(HUDMarkerData *, char const *);
 template HUDFloatingQuestMarkers::QuestMarker & mustDerefHelper::mustDerefT<HUDFloatingQuestMarkers::QuestMarker>(HUDFloatingQuestMarkers::QuestMarker *, char const *);
 #endif

@@ -1,9 +1,6 @@
 {
 "2": {
-"?ClosePath@VertexPath@Render@Scaleform@f4m_14242fa50@@UEAAXXZ": "?ClosePath@VertexPath@Render@Scaleform@@UEAAXXZ",
-"?FinalizePath@VertexPath@Render@Scaleform@f4m_14242fb50@@UEAAXII_N0@Z": "?FinalizePath@VertexPath@Render@Scaleform@@UEAAXII_N0@Z",
 "?InitializeFields20And18And10And28And48And40And38And50And58@f4m_14242f9e0@@YAXPEAE@Z": "?Clear@VertexPath@Render@Scaleform@@UEAAXXZ",
-"?allocPage@?$ArrayPaged@UVertexBasic@Render@Scaleform@f4m_14242fa50@@$03$0BA@@Render@Scaleform@f4m_14242fa50@@AEAAX_K@Z": "?allocPage@?$ArrayPaged@UVertexBasic@Render@Scaleform@@$03$0BA@@Render@Scaleform@@AEAAX_K@Z",
 "Render_ArrayPaged_allocPage": "?allocPage@?$ArrayPaged@UVertexBasic@Render@Scaleform@@$03$0BA@@Render@Scaleform@@AEAAX_K@Z",
 "Render_ArrayPaged_allocPage_2": "?allocPage@?$ArrayPaged@UPathBasic@Render@Scaleform@@$01$03@Render@Scaleform@@AEAAX_K@Z",
 "Render_VertexPath_AddVertex": "?AddVertex@VertexPath@Render@Scaleform@@UEAAXMM@Z"

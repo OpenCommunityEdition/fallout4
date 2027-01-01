@@ -21,3 +21,11 @@ void hkbAttachmentFixupSceneModifier::modify(hkbSceneCharacters &arHkbSceneChara
 hkbRagdollSceneModifier::hkbRagdollSceneModifier() : m_physicsInterface(0) {}
 
 hkbCharacterControllerSceneModifier::hkbCharacterControllerSceneModifier() : m_physicsInterface(0), m_stepPhysicsOnlyIfNecessary(false) {}
+
+void hkbSceneModifierUtils::applySceneModifiers(hkbSceneCharacters &sceneCharacters, hkbSceneModifier **sceneModifiers,
+    int numSceneModifiers, float timestep) {
+    for (int i = 0; i < numSceneModifiers; ++i) {
+        if (sceneModifiers[i])
+            sceneModifiers[i]->modify(sceneCharacters, timestep);
+    }
+}

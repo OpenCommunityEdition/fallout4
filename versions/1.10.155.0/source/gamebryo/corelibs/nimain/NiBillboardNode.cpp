@@ -43,3 +43,11 @@ void NiBillboardNode::SaveBinary(NiStream &kStream) {
     NiNode::SaveBinary(kStream);
     NiStreamSaveBinary(kStream, m_uFlags);
 }
+
+bool NiBillboardNode::IsEqual(NiObject *pkObject) {
+    if (!NiNode::IsEqual(pkObject))
+        return false;
+    if ((m_uFlags & 7) != (static_cast<NiBillboardNode *>(pkObject)->m_uFlags & 7))
+        return false;
+    return true;
+}

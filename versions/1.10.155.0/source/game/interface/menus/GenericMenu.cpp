@@ -28,6 +28,10 @@ namespace HUDMode { const HUDModeType &QPipboy(); }
 namespace SendHUDMessage { void PopHudMode(const HUDModeType &); }
 namespace InterfaceStrings { const BSFixedString &QPipboyMenu(); }
 
+BSFixedString GenericMenu::strPath;
+BSFixedString GenericMenu::strAnim;
+BSFixedString GenericMenu::strAnimClose;
+
 GenericMenu::~GenericMenu() {
     if (!bSkipPipboyDefaultClose_S)
         SendHUDMessage::PopHudMode(HUDMode::QPipboy());

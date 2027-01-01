@@ -11,6 +11,7 @@
 #include "game/ai/playercharacter.h"
 #include "game/ai/processlists.h"
 #include "game/ai/viewcaster.h"
+#include "game/debug/overlay/hudmenuoverlay.h"
 #include "game/dialogue/dialogueitem.h"
 #include "game/dialogue/menutopic.h"
 #include "game/interface/hud/hudevents.h"

@@ -6,54 +6,6 @@
 #include <intrin.h>
 #include "BSTArray.h"
 
-// @f4 0x141505490
-// hkBuiltinTypeRegistry::addType   hkbuiltintyperegistry.cpp:30
-namespace f4m_1415054a0 {
-class hkTypeInfo { public: const char* m_typeName; const char* m_scopedName; void* m_finish; void* m_cleanup; const void* m_vtable; unsigned long long m_size; };
-class hkClass {
-public:
-    const char* getName() const;
-    int getNumInterfaces() const;
-};
-
-class hkClassNameRegistry_x {
-public:
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void registerClass(const hkClass* klass, const char* name);
-};
-class hkTypeInfoRegistry_x {
-public:
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void addType(const hkTypeInfo* info);
-};
-class hkVtableClassRegistry_x {
-public:
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void registerVtable(const void* vtable, const hkClass* klass);
-};
-extern hkClassNameRegistry_x* hkSingleton_s_instance;
-extern hkTypeInfoRegistry_x* hkSingleton_s_instance_2;
-extern hkVtableClassRegistry_x* hkSingleton_s_instance_3;
-
-class hkBuiltinTypeRegistry {
-public:
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6();
-    virtual void addType(const hkTypeInfo* info, const hkClass* klass);
-};
-
-// src: PC_PDB_2019 0x1415054a0
-void hkBuiltinTypeRegistry::addType(const hkTypeInfo* info, const hkClass* klass)
-{
-    hkClassNameRegistry_x* names = hkSingleton_s_instance;
-    names->registerClass(klass, klass->getName());
-    hkSingleton_s_instance_2->addType(info);
-    if (klass->getNumInterfaces() > 0)
-        hkSingleton_s_instance_3->registerVtable(info->m_vtable, klass);
-}
-}   // namespace f4m_1415054a0
-
 // @f4 0x141505750
 // hkDefaultClassNameRegistry::hkDefaultClassNameRegistry   hkdefaultclassnameregistry.h:21
 namespace f4m_141505760 {

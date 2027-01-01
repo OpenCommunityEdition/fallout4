@@ -2,8 +2,12 @@
 #include "bsgraphics/bsgraphicsrenderer.h"
 #include "bsgraphics/win32/bsgraphicsrenderer_win32.h"
 #include "bsmain/bsmultistreaminstancetrishape.h"
+#include "bsmain/bssubindextrishape.h"
+#include "bsmain/bstexturestreamer.h"
 #include "bsmain/bstexturestreamer.local.h"
+#include "bsmain/bstexturestreamertypes.h"
 #include "bsshader/bsshaderdata.h"
+#include "bsshader/bsshadermanager.h"
 #include "bsshader/bsshaderresourcemanager.h"
 #include "bsshader/shaders/bseffectshaderproperty.h"
 #include "gamebryo/corelibs/nicollision/nipick.h"
@@ -19,6 +23,10 @@
 #include "gamebryo/corelibs/nimain/nistream.h"
 #include "gamebryo/corelibs/nimain/nitexture.h"
 
+namespace BSGraphics { namespace Utility { BSSubIndexTriShape *CreateSubIndexTriShape(unsigned int auiNumTriangles, unsigned int auiNumSegments, unsigned short *apIndices, unsigned int auiNumVertices, NiPoint3 *apPositions, NiPoint2 *apTexCoords0, NiColorA *apTexCoords1, NiPoint3 *apNormals, NiPoint3 *apBinormals, NiPoint3 *apTangents, NiColorA *apColors, NiColorA *apSkinBoneWeights, unsigned char *apSkinBoneIndices, NiColorA *apLandscapeData1, NiColorA *apLandscapeData2, float *apEyeData); } }
+namespace BSGraphics { namespace Utility { BSDynamicTriShape *CreateDynamicTriShape(unsigned int auiDynamicFlags, unsigned int auiNumTriangles, unsigned short *apIndices, unsigned int auiNumVertices, NiPoint3 *apPositions, NiPoint2 *apTexCoords0, NiColorA *apTexCoords1, NiPoint3 *apNormals, NiPoint3 *apBinormals, NiPoint3 *apTangents, NiColorA *apColors, NiColorA *apSkinBoneWeights, unsigned char *apSkinBoneIndices, NiColorA *apLandscapeData1, NiColorA *apLandscapeData2, float *apEyeData); } }
+namespace BSGraphics { namespace Utility { BSDynamicLines *CreateDynamicLineShape(unsigned int auiDynamicFlags, unsigned int auiNumLines, unsigned short *apIndices, unsigned int auiNumVertices, NiPoint3 *apPositions, NiPoint2 *apTexCoords0, NiColorA *apTexCoords1, NiPoint3 *apNormals, NiPoint3 *apBinormals, NiPoint3 *apTangents, NiColorA *apColors, NiColorA *apSkinBoneWeights, unsigned char *apSkinBoneIndices, NiColorA *apLandscapeData1, NiColorA *apLandscapeData2, float *apEyeData); } }
+namespace BSGraphics { extern BSGraphics::Renderer gRenderer; }
 namespace BSGraphics { namespace Utility { void CreateTangentSpace(unsigned int, unsigned short *, unsigned int, NiPoint3 *, NiPoint2 *, NiPoint3 *, NiPoint3 *, NiPoint3 *); } }
 namespace BSGraphics { extern Renderer gRenderer; }
 namespace BSGraphics { namespace Utility { BSTriShape *CreateTriShape(unsigned int, unsigned short *, unsigned int, NiPoint3 *, NiPoint2 *, NiColorA *, NiPoint3 *, NiPoint3 *, NiPoint3 *, NiColorA *, NiColorA *, unsigned char *, NiColorA *, NiColorA *, float *, bool); } }
@@ -59,6 +67,15 @@ void *BSShaderResourceManager::CreateTriShapeRendererData(void *apVertexBuffer, 
         auiIndexCount);
 }
 
+BSSubIndexTriShape *BSShaderResourceManager::CreateSubIndexTriShape(unsigned int auiNumTriangles, unsigned int auiNumSegments,
+    unsigned short *apIndices, unsigned int auiNumVertices, NiPoint3 *apPositions, NiPoint2 *apTexCoords0, NiColorA *apTexCoords1,
+    NiPoint3 *apNormals, NiPoint3 *apBinormals, NiPoint3 *apTangents, NiColorA *apColors, NiColorA *apSkinBoneWeights,
+    unsigned char *apSkinBoneIndices, NiColorA *apLandscapeData1, NiColorA *apLandscapeData2, float *apEyeData) {
+    return BSGraphics::Utility::CreateSubIndexTriShape(auiNumTriangles, auiNumSegments, apIndices, auiNumVertices, apPositions,
+        apTexCoords0, apTexCoords1, apNormals, apBinormals, apTangents, apColors, apSkinBoneWeights, apSkinBoneIndices,
+        apLandscapeData1, apLandscapeData2, apEyeData);
+}
+
 void BSShaderResourceManager::IncRefTriShape(void *apRendererData) {
     BSGraphics::gRenderer.IncRef(static_cast<BSGraphics::TriShape *>(apRendererData));
 }
@@ -72,6 +89,15 @@ BSDynamicTriShape *BSShaderResourceManager::CreateDynamicTriShape(unsigned int a
                                                                   NiPoint2 *apTexCoords, NiColorA *apColors, unsigned short *apIndices) {
     return BSGraphics::Utility::CreateDynamicTriShape(auiDynamicFlags, auiNumTriangles, apIndices, auiNumVertices, apPositions,
         apTexCoords, 0, 0, 0, 0, apColors, 0, 0, 0, 0, 0);
+}
+
+BSDynamicTriShape *BSShaderResourceManager::CreateDynamicTriShape(unsigned int auiDynamicFlags, unsigned int auiNumTriangles,
+    unsigned short *apIndices, unsigned int auiNumVertices, NiPoint3 *apPositions, NiPoint2 *apTexCoords0, NiColorA *apTexCoords1,
+    NiPoint3 *apNormals, NiPoint3 *apBinormals, NiPoint3 *apTangents, NiColorA *apColors, NiColorA *apSkinBoneWeights,
+    unsigned char *apSkinBoneIndices, NiColorA *apLandscapeData1, NiColorA *apLandscapeData2, float *apEyeData) {
+    return BSGraphics::Utility::CreateDynamicTriShape(auiDynamicFlags, auiNumTriangles, apIndices, auiNumVertices, apPositions,
+        apTexCoords0, apTexCoords1, apNormals, apBinormals, apTangents, apColors, apSkinBoneWeights, apSkinBoneIndices,
+        apLandscapeData1, apLandscapeData2, apEyeData);
 }
 
 void BSShaderResourceManager::IncRefDynamicTriShape(void *apRendererData) {
@@ -113,6 +139,15 @@ BSLines *BSShaderResourceManager::CreateLineShape(unsigned int auiNumLines, unsi
         apBinormals, apTangents, apColors, apSkinBoneWeights, apSkinBoneIndices, apLandscapeData1, apLandscapeData2, apEyeData);
 }
 
+BSDynamicLines *BSShaderResourceManager::CreateDynamicLineShape(unsigned int auiDynamicFlags, unsigned int auiNumLines,
+    unsigned short *apIndices, unsigned int auiNumVertices, NiPoint3 *apPositions, NiPoint2 *apTexCoords0, NiColorA *apTexCoords1,
+    NiPoint3 *apNormals, NiPoint3 *apBinormals, NiPoint3 *apTangents, NiColorA *apColors, NiColorA *apSkinBoneWeights,
+    unsigned char *apSkinBoneIndices, NiColorA *apLandscapeData1, NiColorA *apLandscapeData2, float *apEyeData) {
+    return BSGraphics::Utility::CreateDynamicLineShape(auiDynamicFlags, auiNumLines, apIndices, auiNumVertices, apPositions,
+        apTexCoords0, apTexCoords1, apNormals, apBinormals, apTangents, apColors, apSkinBoneWeights, apSkinBoneIndices,
+        apLandscapeData1, apLandscapeData2, apEyeData);
+}
+
 void *BSShaderResourceManager::CreateDynamicLineShape(NiStream &kStream, unsigned __int64 auiVertexDesc, unsigned int auiVertexCount,
                                                       unsigned int auiIndexCount) {
     return BSGraphics::gRenderer.CreateDynamicLineShape(kStream, auiVertexDesc, auiVertexCount, auiIndexCount);
@@ -141,10 +176,30 @@ void BSShaderResourceManager::DecRefLines(void *apRendererData) {
     BSGraphics::gRenderer.DecRef(static_cast<BSGraphics::LineShape *>(apRendererData));
 }
 
+void BSShaderResourceManager::CreateStreamingTexture(NiTexture *apTexture, const void *apUserDataIn, void *apUserDataOut) {
+    BSGraphics::gRenderer.SetTextureLoadLevel(apTexture->QDesiredDegradeLevel());
+    apTexture->SetRendererTexture(BSGraphics::gRenderer.CreateStreamingTexture(*static_cast<const BSTextureStreamer::NativeDesc<BSGraphics::TextureHeader> *>(apUserDataIn), apTexture->QIsDDX(), apTexture->QIsSRGB(), *static_cast<BSTextureStreamer::ChunkReadDesc *>(apUserDataOut), apTexture->GetFlag(0x40)));
+    BSGraphics::gRenderer.SetTextureLoadLevel(0);
+}
+
 bool BSShaderResourceManager::ReadStreamingTextureData(NiTexture *apTexture, void *apUserDataIn) {
     if (apTexture->QRendererTexture())
         return BSGraphics::gRenderer.ReadStreamingTextureData(apTexture->QRendererTexture(),
             *static_cast<BSTextureStreamer::Stream *>(apUserDataIn));
+    return false;
+}
+
+bool BSShaderResourceManager::CreateStreamingTextureArraySlice(NiTexture *apTexture, const void *apUserDataIn, void *apUserDataOut,
+    unsigned int auiSlice) {
+    BSGraphics::Texture *ptex = apTexture->QRendererTexture();
+    if (ptex) {
+        BSGraphics::gRenderer.SetTextureLoadLevel(apTexture->QDesiredDegradeLevel());
+        bool bresult = BSGraphics::gRenderer.CreateStreamingTextureArraySlice(ptex,
+            *static_cast<const BSTextureStreamer::NativeDesc<BSGraphics::TextureHeader> *>(apUserDataIn),
+            *static_cast<BSTextureStreamer::ChunkReadDesc *>(apUserDataOut), auiSlice);
+        BSGraphics::gRenderer.SetTextureLoadLevel(0);
+        return bresult;
+    }
     return false;
 }
 
@@ -211,4 +266,12 @@ unsigned int BSShaderResourceManager::UpdateIndexBufferForInstancing(BSMultiStre
 bool BSShaderResourceManager::FindIntersectionsTriShapeFastPath(const NiPoint3 &aOrigin, const NiPoint3 &aDir, NiPick &aPick,
                                                                 BSTriShape *apTriShape) {
     return BSGraphics::Utility::FindIntersectionsTriShapeFastPath(aOrigin, aDir, aPick, apTriShape);
+}
+
+float BSShaderResourceManager::GetShaderFrameCount() {
+    return BSShaderManager::QState().fTimerValues[4];
+}
+
+float BSShaderResourceManager::GetShaderTimerDelta() {
+    return BSShaderManager::QState().fTimerValues[1];
 }

@@ -868,51 +868,6 @@ uint32_t Find_f(IdArrayOwner_140d13230* owner, const uint32_t* id)
 }
 }   // namespace f4m_140d13230
 
-// @f4 0x140d13390
-// BSTSmallArray<`anonymous namespace'::ASpaceRefData,8>::~BSTSmallArray<`anonymous namespace'::ASpaceRefData,8>
-namespace f4m_140d133a0 {
-// BSTSmallArray_dtor: the destructor body of a small array: frees its block and zeroes the count if it has one, then destroys the BSTArrayBase part (BSTArrayBase_dtor).
-// src: reasoned (the shape of BSTArray with a small-array allocator; BSTArrayBase from the shared header)
-
-// The allocator: bit 31 of its word says the inline buffer is in use; otherwise +0x08 holds the heap block.
-struct SmallArrayAllocator_140d133a0 {
-    void* Data() { return (flags & 0x80000000) ? static_cast<void*>(&local) : heap; }
-    void  BSTSmallArrayHeapAllocatorCore_Deallocate();  // frees the block
-
-    uint32_t flags;  // 00
-    uint32_t unk04;  // 04
-    union {
-        void*    heap;   // 08
-        uint64_t local;  // 08, the start of the inline buffer
-    };
-    uint64_t buffer10;  // 10
-    uint64_t buffer18;  // 18
-    uint64_t buffer20;  // 20
-    uint64_t buffer28;  // 28
-    uint64_t buffer30;  // 30
-    uint64_t buffer38;  // 38
-    uint64_t buffer40;  // 40
-};
-
-void BSTArrayBase_dtor(BSTArrayBase* a_base);  // BSTArrayBase's destructor
-
-struct SmallArray_140d133a0 {
-    void BSTSmallArray_dtor();
-
-    SmallArrayAllocator_140d133a0 allocator;  // 00
-    BSTArrayBase              base;       // 48
-};
-
-void SmallArray_140d133a0::BSTSmallArray_dtor()
-{
-    if (allocator.Data()) {
-        allocator.BSTSmallArrayHeapAllocatorCore_Deallocate();
-        base.size = 0;
-    }
-    BSTArrayBase_dtor(&base);
-}
-}   // namespace f4m_140d133a0
-
 // @f4 0x142a9e260
 // `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615
 namespace f4m_142a9e270 {
@@ -972,32 +927,6 @@ void init_MaxKeyValue_5()
 }
 }   // namespace f4m_142a9e2f0
 
-// @f4 0x142a9e340
-// `anonymous namespace'::`dynamic initializer for 'SpaceDataLock''   bgsacousticspacelistener.cpp:78
-namespace f4m_142a9e350 {
-extern int DAT_145a73a64;
-
-void init_SpaceDataLock()
-{
-    DAT_145a73a64 = 0;
-}
-}   // namespace f4m_142a9e350
-
-// @f4 0x142a9e350
-// `anonymous namespace'::`dynamic initializer for 'SpaceStack''   bgsacousticspacelistener.cpp:79
-namespace f4m_142a9e360 {
-extern unsigned char DAT_14378a798[];
-void BSTArrayBase_ctor(void*);
-void atexit_f(void (*)());
-void destroy_SpaceStack();
-
-void init_SpaceStack()
-{
-    BSTArrayBase_ctor(DAT_14378a798);
-    atexit_f(destroy_SpaceStack);
-}
-}   // namespace f4m_142a9e360
-
 // @f4 0x142bd8d00
 // `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''
 namespace f4m_142bd8d10 {
@@ -1053,26 +982,3 @@ void destroy_MaxKeyValue_5()
 {
 }
 }   // namespace f4m_142bd8db0
-
-// @f4 0x142bd8db0
-// `anonymous namespace'::`dynamic atexit destructor for 'SpaceStack''
-namespace f4m_142bd8dc0 {
-extern uint32_t DAT_14378a750;
-extern uint64_t DAT_14378a758;
-extern uint32_t DAT_14378a798;
-
-void BSTArray_DestructItems(uint32_t* object, uint32_t mode, uint32_t value);
-void BSTSmallArrayHeapAllocatorCore_Deallocate(uint32_t* object);
-void BSTArrayBase_dtor(uint32_t* state);
-
-void destroy_SpaceStack()
-{
-    if ((DAT_14378a750 & 0x80000000u) != 0 || DAT_14378a758 != 0)
-    {
-        BSTArray_DestructItems(&DAT_14378a750, 0, DAT_14378a798);
-        BSTSmallArrayHeapAllocatorCore_Deallocate(&DAT_14378a750);
-        DAT_14378a798 = 0;
-    }
-    BSTArrayBase_dtor(&DAT_14378a798);
-}
-}   // namespace f4m_142bd8dc0

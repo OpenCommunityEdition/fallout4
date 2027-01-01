@@ -1,5 +1,6 @@
 #include "bscore/bstsingleton.h"
 #include "game/interface/hud/hudmeterbase.h"
+#include "game/interface/hud/hudmodes.h"
 #include "game/interface/hud/hudplayerhealthmeter.h"
 #include "shared/ai/actorvalue.h"
 
@@ -13,6 +14,15 @@ bool ShouldShowHealthBar() {
 }
 
 }  // namespace HUDMenuUtils
+
+HUDPlayerHealthMeter::HUDPlayerHealthMeter(const Scaleform::GFx::Value &arFlashObject, const char *apMemberName)
+    : HUDActorValueMeterBase(ActorValue::QHEALTH(), arFlashObject, apMemberName, nsHUDModes::QHealthMeterModesA()),
+      RadsBar_mc(GetMember("RadsBar_mc")) {
+    SetLabel("$HP", false);
+    eHUDMeterType = HEALTH;
+    RadsBar_mc.SetMemberFloat("Percent", 0.0f);
+    ShaderFXObjectsA.Add(&RadsBar_mc);
+}
 
 void HUDPlayerHealthMeter::UpdateDisplayObject() {
     UpdateRadsBar();

@@ -145,17 +145,6 @@ uint32_t lambda_c9146813_op_call(Target_141dc9850** target, void** value)
 }
 }   // namespace f4m_141dc9850
 
-// @f4 0x142af8c80
-// `anonymous namespace'::`dynamic initializer for 'ColorLock''   bhkvisualdebugger.cpp:84
-namespace f4m_142af8c90 {
-extern int DAT_146565444;
-
-void init_ColorLock()
-{
-    DAT_146565444 = 0;
-}
-}   // namespace f4m_142af8c90
-
 // @f4 0x142af8c90
 // `anonymous namespace'::`dynamic initializer for 'LocalProcessA''   bhkvisualdebugger.cpp:75
 namespace f4m_142af8ca0 {
@@ -168,17 +157,6 @@ void init_LocalProcessA()
     atexit_f(destroy_LocalProcessA);
 }
 }   // namespace f4m_142af8ca0
-
-// @f4 0x142af8ca0
-// `anonymous namespace'::`dynamic initializer for 'WorldLock''   bhkvisualdebugger.cpp:87
-namespace f4m_142af8cb0 {
-extern int DAT_14656544c;
-
-void init_WorldLock()
-{
-    DAT_14656544c = 0;
-}
-}   // namespace f4m_142af8cb0
 
 // @f4 0x142c00750
 // `anonymous namespace'::`dynamic atexit destructor for 'LocalProcessA''

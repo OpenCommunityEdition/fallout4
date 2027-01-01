@@ -8,6 +8,9 @@
 extern const hkClass hkVertexFormatClass;
 extern const hkClass hkVertexFormatElementClass;
 extern const hkClass hkMeshVertexBufferClass;
+extern const hkClassEnum *hkVertexFormatComponentTypeEnum;
+extern const hkClassEnum *hkVertexFormatComponentUsageEnum;
+extern const hkClassEnum *hkVertexFormatHintFlagsEnum;
 extern const hkClass hkReferencedObjectClass;
 extern const hkTypeInfo hkVertexFormatElementTypeInfo;
 extern const hkTypeInfo hkVertexFormatTypeInfo;
@@ -53,29 +56,18 @@ const hkClass &hkMeshVertexBuffer::staticClass() {
     return hkMeshVertexBufferClass;
 }
 
-static const hkInternalClassMember hkVertexFormat_ElementClass_Members[] = {
-    {"dataType", 0, 0, hkClassMember::TYPE_ENUM, hkClassMember::TYPE_UINT8, 0, 0, HK_OFFSET_OF(hkVertexFormat::Element, m_dataType), 0},
-    {"numValues", 0, 0, hkClassMember::TYPE_UINT8, hkClassMember::TYPE_VOID, 0, 0, HK_OFFSET_OF(hkVertexFormat::Element, m_numValues), 0},
-    {"usage", 0, 0, hkClassMember::TYPE_ENUM, hkClassMember::TYPE_UINT8, 0, 0, HK_OFFSET_OF(hkVertexFormat::Element, m_usage), 0},
-    {"subUsage", 0, 0, hkClassMember::TYPE_UINT8, hkClassMember::TYPE_VOID, 0, 0, HK_OFFSET_OF(hkVertexFormat::Element, m_subUsage), 0},
-    {"flags", 0, 0, hkClassMember::TYPE_FLAGS, hkClassMember::TYPE_UINT8, 0, 0, HK_OFFSET_OF(hkVertexFormat::Element, m_flags), 0},
-    {"pad", 0, 0, hkClassMember::TYPE_UINT8, hkClassMember::TYPE_VOID, 3, 0, HK_OFFSET_OF(hkVertexFormat::Element, m_pad), 0},
+const hkInternalClassMember hkVertexFormat_ElementClass_Members[] = {
+    { "dataType", 0, hkVertexFormatComponentTypeEnum, hkClassMember::TYPE_ENUM, hkClassMember::TYPE_UINT8, 0, hkClassMember::FLAGS_NONE, 0,
+        0 },
+    { "numValues", 0, 0, hkClassMember::TYPE_UINT8, hkClassMember::TYPE_VOID, 0, hkClassMember::FLAGS_NONE, 1, 0 },
+    { "usage", 0, hkVertexFormatComponentUsageEnum, hkClassMember::TYPE_ENUM, hkClassMember::TYPE_UINT8, 0, hkClassMember::FLAGS_NONE, 2,
+        0 },
+    { "subUsage", 0, 0, hkClassMember::TYPE_UINT8, hkClassMember::TYPE_VOID, 0, hkClassMember::FLAGS_NONE, 3, 0 },
+    { "flags", 0, hkVertexFormatHintFlagsEnum, hkClassMember::TYPE_FLAGS, hkClassMember::TYPE_UINT8, 0, hkClassMember::FLAGS_NONE, 4, 0 },
+    { "pad", 0, 0, hkClassMember::TYPE_UINT8, hkClassMember::TYPE_VOID, 3, hkClassMember::FLAGS_NONE, 5, 0 },
 };
 
-const hkClass hkVertexFormatElementClass(
-    "hkVertexFormatElement",
-    0,
-    sizeof(hkVertexFormat::Element),
-    0,
-    0,
-    0,
-    0,
-    reinterpret_cast<const hkClassMember *>(hkVertexFormat_ElementClass_Members),
-    6,
-    0,
-    0,
-    0,
-    0);
+
 
 const hkClass &hkVertexFormat::Element::staticClass() {
     return hkVertexFormatElementClass;

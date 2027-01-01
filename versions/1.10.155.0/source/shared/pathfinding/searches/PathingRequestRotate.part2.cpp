@@ -50,19 +50,6 @@ uint8_t* BSTDerivedCreator_Create(uint8_t* self)
 }
 }   // namespace f4m_140798520
 
-// @f4 0x1407985c0
-// BSPathingRequest::SetSkipRepathRestrictions   bspathingrequest.h:319
-namespace f4m_1407985d0 {
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetDwordBitAtD8Mask200(uint32_t* fields, bool enabled) {
-    if (enabled) {
-        fields[54] |= 0x200;
-    } else {
-        fields[54] &= ~0x200;
-    }
-}
-}   // namespace f4m_1407985d0
-
 // @f4 0x142a66540
 // `anonymous namespace'::`dynamic initializer for 'autoRegisterPathingRequestRotate''   pathingrequestrotate.cpp:18
 namespace f4m_142a66550 {

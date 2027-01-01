@@ -1,7 +1,6 @@
 {
 "2": {
 "?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
-"?BSTSmallIndexScatterTableUtil_InitializeToUnoccupied@f4m_141b16980@@YAXPEAII@Z": "?InitializeToUnoccupied@BSTSmallIndexScatterTableUtil@@SAXPEAII@Z",
 "?BSTSmallIndexScatterTableUtil_NewTable@f4m_141b16ab0@@YAPEAII@Z": "?NewTable@BSTSmallIndexScatterTableUtil@@SAPEAII@Z",
 "?BSTSmallIndexScatterTableUtil_uiInvalidTableA@f4m_141b169b0@@3PAIA": "?uiInvalidTableA@BSTSmallIndexScatterTableUtil@@2PAIA",
 "?DAT_1438cc980@f4m_141b169b0@@3PADA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
@@ -12,7 +11,6 @@
 "?MemoryManager_UpdateInitState@f4m_141b16ab0@@YAXPEAVMemoryManager@@PEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "?NewTable@BSTSmallIndexScatterTableUtil@f4m_141b169b0@@SAPEAII@Z": "?NewTable@BSTSmallIndexScatterTableUtil@@SAPEAII@Z",
 "?ResizeTable@BSTSmallIndexScatterTableUtil@f4m_141b169b0@@SAIAEAPEAIII@Z": "?ResizeTable@BSTSmallIndexScatterTableUtil@@SAIAEAPEAIII@Z",
-"?RoundUpToPowerOfTwo@f4m_141b16950@@YAII@Z": "?RoundUp@BSTSmallIndexScatterTableUtil@@SAII@Z",
 "?UpdateInitState@MemoryManager@f4m_141b169b0@@KAXPEADPEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "BSTSmallIndexScatterTableUtil_DeleteTable": "?DeleteTable@BSTSmallIndexScatterTableUtil@@SAXPEAI@Z",
 "BSTSmallIndexScatterTableUtil_uiInvalidTableA": "?uiInvalidTableA@BSTSmallIndexScatterTableUtil@@2PAIA",

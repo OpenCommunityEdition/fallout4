@@ -7,6 +7,7 @@
 #include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/niobjectnet.h"
+#include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
 #include "gamebryo/corelibs/nisystem/nibinarystream.h"
 
@@ -60,4 +61,14 @@ NiObject *BSSkyShaderProperty::CreateClone(NiCloningProcess &arCloneData) {
     BSSkyShaderProperty *pSkyShaderProperty = new BSSkyShaderProperty;
     CopyMembers(pSkyShaderProperty, arCloneData);
     return pSkyShaderProperty;
+}
+
+int BSSkyShaderProperty::ForEachTexture(BSShaderProperty::ForEachVisitor &arVisitor) {
+    int ires;
+    for (int i = 0; i < 3; ++i) {
+        ires = arVisitor(spTexture[i]);
+        if (ires <= 0)
+            break;
+    }
+    return ires;
 }

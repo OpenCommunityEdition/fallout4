@@ -1,15 +1,8 @@
 {
 "2": {
 "?BSThread_CallThreadProc@f4m_141b15bd0@@YAXXZ": "?CallThreadProc@BSThread@@QEAAIXZ",
-"?BSThread_Exit@f4m_141b15b70@@YAXPEAXK@Z": "?Exit@BSThread@@QEAAX_K@Z",
 "?BSThread_SetThreadPriority@f4m_141b15ba0@@YAXPEBUThread_141b15ba0@1@H@Z": "?SetThreadPriority@BSThread@@QEAAXH@Z",
-"?BSThread_scalar_deleting_destructor@f4m_141b15be0@@YAPEAUObject@1@PEAU21@H@Z": "??_EBSThread@@UEAAPEAXI@Z",
-"?DAT_142e0ae68@f4m_141b15be0@@3PAEA": "??_7BSThread@@6B@",
-"?DAT_1438cc980@f4m_141b15be0@@3PAEA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@f4m_141b15be0@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
 "?Initialize@BSThread@f4m_141b15a30@@QEAA_NW4StackSize@12@PEBD@Z": "?Initialize@BSThread@@QEAA_NW4StackSize@1@PEBD@Z",
-"?MemoryManager_Deallocate@f4m_141b15be0@@YAPEAXPEAXPEAUObject@1@H@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
-"?MemoryManager_UpdateInitState@f4m_141b15be0@@YAPEAXPEAX0@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "?cThreadProc_f@f4m_141b15a30@@YAKPEAX@Z": "cThreadProc",
 "?cThreadProc_f@f4m_141b15bd0@@YAXXZ": "cThreadProc",
 "?etMemContextS@f4m_141b15a30@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A",

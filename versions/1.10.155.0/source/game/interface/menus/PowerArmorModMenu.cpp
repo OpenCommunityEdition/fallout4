@@ -31,6 +31,7 @@
 #include "shared/tesforms/objects/tesobjectmisc.h"
 
 namespace InterfaceStrings { const BSFixedString &QPowerArmorModMenu(); }
+namespace { extern const char *pRepairConfirmButtonLabelC; }
 extern BGSDefaultObject ExamineMenuCraftingLoopSound_DO;
 extern SettingT<GameSettingCollection> sCantEquipBrokenItem;
 extern SettingT<GameSettingCollection> sNoNeedToRepairMessage;
@@ -43,7 +44,6 @@ void PlayMenuSound(const BGSSoundDescriptorForm *apSoundForm, bool abOverrideToU
 namespace UIUtils {
 void SetText(Scaleform::GFx::Value &arTextField, const char *apText, bool abHTML, bool abCapitalize);
 }
-namespace { extern const char *pRepairConfirmButtonLabelC; }
 
 namespace {
 

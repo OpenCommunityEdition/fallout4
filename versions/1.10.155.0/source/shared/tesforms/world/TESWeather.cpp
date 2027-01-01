@@ -1,4 +1,5 @@
 #include "bscore/bsassert.h"
+#include "bsshader/imagespacedata.h"
 #include "bssystem/bsbasicstreamer.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/tesforms/world/tesweather.h"
@@ -9,6 +10,8 @@
 
 #undef BS_FILE
 #define BS_FILE "..\\Shared\\TESForms\\World\\TESWeather.cpp"
+
+ImageSpaceBaseData TESWeather::kImageSpaceBaseData;
 
 namespace SkyStaticFunctors {
 

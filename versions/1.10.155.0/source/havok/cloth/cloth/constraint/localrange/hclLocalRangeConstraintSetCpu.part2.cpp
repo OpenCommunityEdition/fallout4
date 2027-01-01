@@ -2,51 +2,6 @@
 #include "hkPlanarPrelude.h"
 #include <intrin.h>
 
-// @f4 0x141f85320
-// hclLocalRangeConstraintSet::hclLocalRangeConstraintSet   hcllocalrangeconstraintsetcpu.cpp:36
-namespace f4m_141f85330 {
-extern void* DAT_142e88af8[]; // ??_7hclLocalRangeConstraintSet@@6B@
-
-void hclConstraintSet_ctor(void* object, int type); // base constructor
-
-#pragma pack(push, 4)
-// src: RTTI (Havok cloth hclLocalRangeConstraintSet)
-struct hclLocalRangeConstraintSet_141f85330
-{
-    hclLocalRangeConstraintSet_141f85330* hclLocalRangeConstraintSet_ctor(); // constructor
-
-    void**   vtable;   // 0x00
-    uint8_t  unk08[0x18];
-    struct Settings
-    {
-        void Init()
-        {
-            flags = 0x80000000;
-            unk00 = NULL;
-            unk08 = 0;
-        }
-
-        void*    unk00; // 0x20
-        uint32_t unk08; // 0x28
-        uint32_t flags; // 0x2c
-        uint8_t  unk10[4];
-        float    scale; // 0x34
-        float    unk18; // 0x38
-    } settings;
-};
-#pragma pack(pop)
-
-hclLocalRangeConstraintSet_141f85330* hclLocalRangeConstraintSet_141f85330::hclLocalRangeConstraintSet_ctor()
-{
-    hclConstraintSet_ctor(this, 5);
-    vtable = DAT_142e88af8;
-    settings.Init();
-    settings.scale = 1.0f;
-    settings.unk18 = 0.0f;
-    return this;
-}
-}   // namespace f4m_141f85330
-
 // @f4 0x141f853f0
 // hclLocalRangeConstraintSet::getBufferUsage   hcllocalrangeconstraintsetcpu.cpp:203
 namespace f4m_141f85400 {

@@ -530,23 +530,3 @@ uint16_t hkbBehaviorGraph_getUniqueIdForTransitionEffect(Stack_14173dfa0* stack)
     return result;
 }
 }   // namespace f4m_14173dfa0
-
-// @f4 0x14173dfe0
-// hkbBehaviorGraph::getDynamicChildNodeId   hkbbehaviorgraph.cpp:3118
-namespace f4m_14173dff0 {
-// src: PDB 1.10.155 (names and layouts of this function and its classes)
-
-class hkbBehaviorGraph;
-
-struct hkbNode
-{
-    uint8_t unknown000[0x40];
-    uint16_t unknown040;
-};
-
-uint16_t hkbBehaviorGraph_getDynamicChildNodeId(const hkbBehaviorGraph* object, const hkbNode* parentNode)
-{
-    uint16_t value = parentNode->unknown040;
-    return 0xfbff - ++value;
-}
-}   // namespace f4m_14173dff0

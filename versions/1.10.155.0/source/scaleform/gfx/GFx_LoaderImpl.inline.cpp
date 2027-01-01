@@ -8,7 +8,6 @@ namespace Scaleform { namespace GFx { struct __declspec(dllexport) SWFProcessInf
 namespace Scaleform { namespace GFx { class __declspec(dllexport) Task; } }
 namespace Scaleform { class __declspec(dllexport) String; }
 namespace Scaleform { class __declspec(dllexport) StringBuffer; }
-namespace Scaleform { namespace GFx { class __declspec(dllexport) Stream; } }
 namespace Scaleform { namespace GFx { struct __declspec(dllexport) MovieInfo; } }
 namespace Scaleform { namespace GFx { class __declspec(dllexport) StateBagImpl; } }
 namespace Scaleform { class __declspec(dllexport) WStringBuffer; }
@@ -19,7 +18,6 @@ namespace Scaleform { namespace GFx { class __declspec(dllexport) LoaderImpl; } 
 namespace Scaleform { namespace GFx { class __declspec(dllexport) MovieBindProcess; } }
 namespace Scaleform { namespace GFx { class __declspec(dllexport) ParseControl; } }
 namespace Scaleform { class __declspec(dllexport) Log; }
-namespace Scaleform { namespace GFx { class __declspec(dllexport) LoadProcess; } }
 namespace Scaleform { namespace GFx { class __declspec(dllexport) StateBag; } }
 namespace Scaleform { namespace GFx { class __declspec(dllexport) ImageResource; } }
 namespace Scaleform { namespace GFx { class __declspec(dllexport) MovieDefImpl; } }
@@ -139,6 +137,7 @@ template Scaleform::GFx::MovieBindProcess * Scaleform::Ptr<Scaleform::GFx::Movie
 template Scaleform::GFx::MovieImageLoadTask * Scaleform::Ptr<Scaleform::GFx::MovieImageLoadTask>::operator->() const;
 template Scaleform::GFx::StateBagImpl::StatePtr const & Scaleform::HashSetBase<Scaleform::GFx::StateBagImpl::StatePtr, Scaleform::GFx::StateBagImpl::StatePtrHashOp, Scaleform::GFx::StateBagImpl::StatePtrHashOp, Scaleform::AllocatorGH<Scaleform::GFx::StateBagImpl::StatePtr, 2>, Scaleform::HashsetCachedEntry<Scaleform::GFx::StateBagImpl::StatePtr, Scaleform::GFx::StateBagImpl::StatePtrHashOp>>::ConstIterator::operator*() const;
 template void Scaleform::HashSetBase<Scaleform::GFx::StateBagImpl::StatePtr, Scaleform::GFx::StateBagImpl::StatePtrHashOp, Scaleform::GFx::StateBagImpl::StatePtrHashOp, Scaleform::AllocatorGH<Scaleform::GFx::StateBagImpl::StatePtr, 2>, Scaleform::HashsetCachedEntry<Scaleform::GFx::StateBagImpl::StatePtr, Scaleform::GFx::StateBagImpl::StatePtrHashOp>>::ConstIterator::operator++();
+template struct Emit<void (Scaleform::GFx::Stream::*)(), &Scaleform::GFx::Stream::Align>;
 template void Scaleform::HashSetBase<Scaleform::GFx::StateBagImpl::StatePtr, Scaleform::GFx::StateBagImpl::StatePtrHashOp, Scaleform::GFx::StateBagImpl::StatePtrHashOp, Scaleform::AllocatorGH<Scaleform::GFx::StateBagImpl::StatePtr, 2>, Scaleform::HashsetCachedEntry<Scaleform::GFx::StateBagImpl::StatePtr, Scaleform::GFx::StateBagImpl::StatePtrHashOp>>::Assign(void *, Scaleform::HashSetBase<Scaleform::GFx::StateBagImpl::StatePtr, Scaleform::GFx::StateBagImpl::StatePtrHashOp, Scaleform::GFx::StateBagImpl::StatePtrHashOp, Scaleform::AllocatorGH<Scaleform::GFx::StateBagImpl::StatePtr, 2>, Scaleform::HashsetCachedEntry<Scaleform::GFx::StateBagImpl::StatePtr, Scaleform::GFx::StateBagImpl::StatePtrHashOp>> const &);
 template Scaleform::HashSetBase<Scaleform::GFx::StateBagImpl::StatePtr, Scaleform::GFx::StateBagImpl::StatePtrHashOp, Scaleform::GFx::StateBagImpl::StatePtrHashOp, Scaleform::AllocatorGH<Scaleform::GFx::StateBagImpl::StatePtr, 2>, Scaleform::HashsetCachedEntry<Scaleform::GFx::StateBagImpl::StatePtr, Scaleform::GFx::StateBagImpl::StatePtrHashOp>>::Iterator Scaleform::HashSetBase<Scaleform::GFx::StateBagImpl::StatePtr, Scaleform::GFx::StateBagImpl::StatePtrHashOp, Scaleform::GFx::StateBagImpl::StatePtrHashOp, Scaleform::AllocatorGH<Scaleform::GFx::StateBagImpl::StatePtr, 2>, Scaleform::HashsetCachedEntry<Scaleform::GFx::StateBagImpl::StatePtr, Scaleform::GFx::StateBagImpl::StatePtrHashOp>>::Begin();
 template Scaleform::HashSetBase<Scaleform::GFx::StateBagImpl::StatePtr, Scaleform::GFx::StateBagImpl::StatePtrHashOp, Scaleform::GFx::StateBagImpl::StatePtrHashOp, Scaleform::AllocatorGH<Scaleform::GFx::StateBagImpl::StatePtr, 2>, Scaleform::HashsetCachedEntry<Scaleform::GFx::StateBagImpl::StatePtr, Scaleform::GFx::StateBagImpl::StatePtrHashOp>>::ConstIterator Scaleform::HashSetBase<Scaleform::GFx::StateBagImpl::StatePtr, Scaleform::GFx::StateBagImpl::StatePtrHashOp, Scaleform::GFx::StateBagImpl::StatePtrHashOp, Scaleform::AllocatorGH<Scaleform::GFx::StateBagImpl::StatePtr, 2>, Scaleform::HashsetCachedEntry<Scaleform::GFx::StateBagImpl::StatePtr, Scaleform::GFx::StateBagImpl::StatePtrHashOp>>::Begin() const;
@@ -153,6 +152,7 @@ template void Scaleform::ConstructorMov<unsigned long>::DestructArray(unsigned l
 template Scaleform::HashsetCachedNodeEntry<Scaleform::StringLH_HashNode<Scaleform::Ptr<Scaleform::GFx::LoaderImpl::HttpFileCache>, Scaleform::String::NoCaseHashFunctor>, Scaleform::StringLH_HashNode<Scaleform::Ptr<Scaleform::GFx::LoaderImpl::HttpFileCache>, Scaleform::String::NoCaseHashFunctor>::NodeHashF> & Scaleform::HashSetBase<Scaleform::StringLH_HashNode<Scaleform::Ptr<Scaleform::GFx::LoaderImpl::HttpFileCache>, Scaleform::String::NoCaseHashFunctor>, Scaleform::StringLH_HashNode<Scaleform::Ptr<Scaleform::GFx::LoaderImpl::HttpFileCache>, Scaleform::String::NoCaseHashFunctor>::NodeHashF, Scaleform::StringLH_HashNode<Scaleform::Ptr<Scaleform::GFx::LoaderImpl::HttpFileCache>, Scaleform::String::NoCaseHashFunctor>::NodeAltHashF, Scaleform::AllocatorLH<Scaleform::Ptr<Scaleform::GFx::LoaderImpl::HttpFileCache>, 2>, Scaleform::HashsetCachedNodeEntry<Scaleform::StringLH_HashNode<Scaleform::Ptr<Scaleform::GFx::LoaderImpl::HttpFileCache>, Scaleform::String::NoCaseHashFunctor>, Scaleform::StringLH_HashNode<Scaleform::Ptr<Scaleform::GFx::LoaderImpl::HttpFileCache>, Scaleform::String::NoCaseHashFunctor>::NodeHashF>>::E(unsigned __int64);
 template Scaleform::HashSetBase<Scaleform::GFx::StateBagImpl::StatePtr, Scaleform::GFx::StateBagImpl::StatePtrHashOp, Scaleform::GFx::StateBagImpl::StatePtrHashOp, Scaleform::AllocatorGH<Scaleform::GFx::StateBagImpl::StatePtr, 2>, Scaleform::HashsetCachedEntry<Scaleform::GFx::StateBagImpl::StatePtr, Scaleform::GFx::StateBagImpl::StatePtrHashOp>>::Iterator Scaleform::HashSetBase<Scaleform::GFx::StateBagImpl::StatePtr, Scaleform::GFx::StateBagImpl::StatePtrHashOp, Scaleform::GFx::StateBagImpl::StatePtrHashOp, Scaleform::AllocatorGH<Scaleform::GFx::StateBagImpl::StatePtr, 2>, Scaleform::HashsetCachedEntry<Scaleform::GFx::StateBagImpl::StatePtr, Scaleform::GFx::StateBagImpl::StatePtrHashOp>>::End();
 template Scaleform::HashSetBase<Scaleform::GFx::StateBagImpl::StatePtr, Scaleform::GFx::StateBagImpl::StatePtrHashOp, Scaleform::GFx::StateBagImpl::StatePtrHashOp, Scaleform::AllocatorGH<Scaleform::GFx::StateBagImpl::StatePtr, 2>, Scaleform::HashsetCachedEntry<Scaleform::GFx::StateBagImpl::StatePtr, Scaleform::GFx::StateBagImpl::StatePtrHashOp>>::ConstIterator Scaleform::HashSetBase<Scaleform::GFx::StateBagImpl::StatePtr, Scaleform::GFx::StateBagImpl::StatePtrHashOp, Scaleform::GFx::StateBagImpl::StatePtrHashOp, Scaleform::AllocatorGH<Scaleform::GFx::StateBagImpl::StatePtr, 2>, Scaleform::HashsetCachedEntry<Scaleform::GFx::StateBagImpl::StatePtr, Scaleform::GFx::StateBagImpl::StatePtrHashOp>>::End() const;
+template struct Emit<bool (Scaleform::GFx::Stream::*)(int), &Scaleform::GFx::Stream::EnsureBufferSize>;
 template void Scaleform::HashsetCachedNodeEntry<Scaleform::StringLH_HashNode<Scaleform::Ptr<Scaleform::GFx::LoaderImpl::HttpFileCache>, Scaleform::String::NoCaseHashFunctor>, Scaleform::StringLH_HashNode<Scaleform::Ptr<Scaleform::GFx::LoaderImpl::HttpFileCache>, Scaleform::String::NoCaseHashFunctor>::NodeHashF>::Free();
 template unsigned __int64 Scaleform::ArrayDataBase<unsigned long, Scaleform::AllocatorGH<unsigned long, 2>, Scaleform::ArrayDefaultPolicy>::GetCapacity() const;
 template unsigned char const * Scaleform::ArrayBase<Scaleform::ArrayData<unsigned char, Scaleform::AllocatorGH_POD<unsigned char, 2>, Scaleform::ArrayDefaultPolicy>>::GetDataPtr() const;
@@ -179,24 +179,22 @@ template bool Scaleform::GFx::LogBase<Scaleform::GFx::Stream>::P_IsVerboseParse(
 template void Scaleform::ArrayBase<Scaleform::ArrayData<unsigned long, Scaleform::AllocatorGH<unsigned long, 2>, Scaleform::ArrayDefaultPolicy>>::PushBack(unsigned long const &);
 template void Scaleform::ArrayData<unsigned long, Scaleform::AllocatorGH<unsigned long, 2>, Scaleform::ArrayDefaultPolicy>::PushBack(unsigned long const &);
 template void Scaleform::List<Scaleform::GFx::LoadProcessNode, Scaleform::GFx::LoadProcessNode>::PushBack(Scaleform::GFx::LoadProcessNode *);
+template struct Emit<unsigned short (Scaleform::GFx::Stream::*)(), &Scaleform::GFx::Stream::ReadU16>;
+template struct Emit<unsigned long (Scaleform::GFx::Stream::*)(), &Scaleform::GFx::Stream::ReadU32>;
 template void Scaleform::List<Scaleform::GFx::LoadProcessNode, Scaleform::GFx::LoadProcessNode>::Remove(Scaleform::GFx::LoadProcessNode *);
 template void Scaleform::ArrayDataBase<unsigned long, Scaleform::AllocatorGH<unsigned long, 2>, Scaleform::ArrayDefaultPolicy>::Reserve(void const *, unsigned __int64);
 template void Scaleform::ArrayBase<Scaleform::ArrayData<unsigned long, Scaleform::AllocatorGH<unsigned long, 2>, Scaleform::ArrayDefaultPolicy>>::Resize(unsigned __int64);
 template void Scaleform::ArrayData<unsigned long, Scaleform::AllocatorGH<unsigned long, 2>, Scaleform::ArrayDefaultPolicy>::Resize(unsigned __int64);
 template void Scaleform::ArrayDataBase<unsigned long, Scaleform::AllocatorGH<unsigned long, 2>, Scaleform::ArrayDefaultPolicy>::ResizeNoConstruct(void const *, unsigned __int64);
 template struct Emit<void (Scaleform::GFx::ResourceLib::BindHandle::*)(Scaleform::GFx::Resource *), &Scaleform::GFx::ResourceLib::BindHandle::ResolveResource>;
+template struct Emit<void (Scaleform::GFx::LoadProcess::*)(Scaleform::GFx::MovieBindProcess *), &Scaleform::GFx::LoadProcess::SetBindProcess>;
 template void Scaleform::HashSetBase<Scaleform::GFx::StateBagImpl::StatePtr, Scaleform::GFx::StateBagImpl::StatePtrHashOp, Scaleform::GFx::StateBagImpl::StatePtrHashOp, Scaleform::AllocatorGH<Scaleform::GFx::StateBagImpl::StatePtr, 2>, Scaleform::HashsetCachedEntry<Scaleform::GFx::StateBagImpl::StatePtr, Scaleform::GFx::StateBagImpl::StatePtrHashOp>>::SetCapacity(void *, unsigned __int64);
+template struct Emit<void (Scaleform::GFx::LoadProcess::*)(Scaleform::GFx::TempBindData *), &Scaleform::GFx::LoadProcess::SetTempBindData>;
+template struct Emit<int (Scaleform::GFx::Stream::*)(), &Scaleform::GFx::Stream::Tell>;
 
 #ifndef SF_BUILD_SHIPPING
 template Scaleform::RefCountBase<Scaleform::Log, 2>::RefCountBase();
 template Scaleform::RefCountBase<Scaleform::Log, 2>::~RefCountBase();
-template struct Emit<void (Scaleform::GFx::Stream::*)(), &Scaleform::GFx::Stream::Align>;
-template struct Emit<bool (Scaleform::GFx::Stream::*)(int), &Scaleform::GFx::Stream::EnsureBufferSize>;
-template struct Emit<unsigned short (Scaleform::GFx::Stream::*)(), &Scaleform::GFx::Stream::ReadU16>;
-template struct Emit<unsigned long (Scaleform::GFx::Stream::*)(), &Scaleform::GFx::Stream::ReadU32>;
-template struct Emit<void (Scaleform::GFx::LoadProcess::*)(Scaleform::GFx::MovieBindProcess *), &Scaleform::GFx::LoadProcess::SetBindProcess>;
-template struct Emit<void (Scaleform::GFx::LoadProcess::*)(Scaleform::GFx::TempBindData *), &Scaleform::GFx::LoadProcess::SetTempBindData>;
-template struct Emit<int (Scaleform::GFx::Stream::*)(), &Scaleform::GFx::Stream::Tell>;
 #endif
 
 // Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.

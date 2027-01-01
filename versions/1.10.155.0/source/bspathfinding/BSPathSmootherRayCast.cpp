@@ -14,10 +14,16 @@
 
 namespace BSPathSmootherRayCast { bool SimpleStraightLineRayCast(const BSFastNavmeshEdgeLocation &arStartLocation, const NiPoint3 &arEndLocation, BSFastNavmeshEdgeLocation &arReturnLocation); }
 namespace { template <class T> bool CheckArcAgainstNavMesh(bool (__cdecl &)(BSFastNavmeshEdgeLocation const &, NiPoint3 const &, BSFastNavmeshEdgeLocation &), const BSFastNavmeshEdgeLocation &, const Sphere &, const AngleSinCosArc &, BSFastNavmeshEdgeLocation &); }
+extern const float DEG_1;
+extern const float TWOPI;
+extern const float fArccastAngleIncC;
 
 IPathSmootherRayCast::~IPathSmootherRayCast() {}
 
 namespace {
+
+const float fArccastAngleIncC = DEG_1 * 15.0f;
+const unsigned int uiArccastAngleCountC = static_cast<unsigned int>(static_cast<__int64>(TWOPI / fArccastAngleIncC));
 
 bool FlaggedPreferredTrianglesArePreferredFunctor::IsPreferred(const BSFastNavmeshTriHandle &arFastNavmeshTriHandle,
                                                                const BSNavmeshTriangle &arNavmeshTriangle) const {

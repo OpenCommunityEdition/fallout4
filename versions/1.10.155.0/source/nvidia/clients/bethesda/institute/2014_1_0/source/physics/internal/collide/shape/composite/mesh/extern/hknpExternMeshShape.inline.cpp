@@ -8,6 +8,7 @@ class __declspec(dllexport) hkHardwareInfo;
 class __declspec(dllexport) hkVector4fComparison;
 class __declspec(dllexport) hkVector4f;
 
+#include <new>
 #include <xmmintrin.h>
 #include "havok/common/base/algorithm/sort/hksort.h"
 #include "havok/common/base/container/array/hkarray.h"
@@ -38,13 +39,13 @@ class __declspec(dllexport) hkVector4f;
 #include "havok/geometry/internal/datastructures/statictree/hkcdstatictree.h"
 #include "havok/geometry/internal/datastructures/statictree/hkcdstatictreestorages.h"
 #include "havok/physics/internal/collide/shape/composite/mesh/extern/hknpexternmeshshapeinternals.h"
+#include "havok/physics/physics/collide/query/dispatcher/hknpcollisionquerydispatcher.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/object/hksingleton.h"
 #include "havok/source/common/base/types/geometry/aabb/hkaabb.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/physics/physics/collide/query/collector/hknpcollisionquerycollector.h"
 #include "havok/source/physics/physics/collide/shape/composite/mesh/extern/hknpexternmeshshape.h"
-#include "havok/physics/physics/collide/query/dispatcher/hknpcollisionquerydispatcher.h"
 
 template <class Function, Function pFunction>
 struct Emit {
@@ -361,6 +362,7 @@ template void hkVector4fComparison::set<7>();
 
 // Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
 #pragma inline_depth(0)
-void EmitCall1(hkcdSimdTree::BuildContext *p) { p->hkcdSimdTree::BuildContext::~BuildContext(); }
-void EmitCall2(hkcdSimdTree::BuildContext *p, bool a0, int a1, int a2) { p->hkcdSimdTree::BuildContext::onBuildHierarchy(a0, a1, a2); }
+void EmitCall1(void *p) { ::new (p) hkcdSimdTree::BuildContext(); }
+void EmitCall2(hkcdSimdTree::BuildContext *p) { p->hkcdSimdTree::BuildContext::~BuildContext(); }
+void EmitCall3(hkcdSimdTree::BuildContext *p, bool a0, int a1, int a2) { p->hkcdSimdTree::BuildContext::onBuildHierarchy(a0, a1, a2); }
 #pragma inline_depth()

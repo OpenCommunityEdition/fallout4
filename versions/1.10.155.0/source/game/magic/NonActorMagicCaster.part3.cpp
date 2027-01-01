@@ -404,51 +404,6 @@ void NonActorMagicCaster::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 }
 }   // namespace f4m_140c77520
 
-// @f4 0x140c776e0
-// NonActorMagicCaster::Manager::Manager   nonactormagiccaster.cpp:73
-namespace f4m_140c776f0 {
-// BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_ctor(void* array);
-// BSTArrayHeapAllocator::BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_ctor(void* allocator);
-
-// An array on the heap.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-struct BSTArray {
-    BSTArray() { BSTArrayHeapAllocator_ctor(&allocator); BSTArrayBase_ctor(&base); }
-
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Makes the one object of a class reachable through a global.  src: modding community (Buffout 4 PDB, name); layout src:
-// reasoned
-template <class T, T** Instance>
-struct BSTSingletonSDM {
-    BSTSingletonSDM() { *Instance = static_cast<T*>(this); }
-};
-
-namespace NonActorMagicCaster {
-
-class Manager;
-// The one Manager.  src: reasoned (.data)
-extern Manager* DAT_145a6ab60;
-
-// Keeps the magic casters of objects that are not actors.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-class Manager : public BSTSingletonSDM<Manager, &DAT_145a6ab60> {
-public:
-    Manager();
-
-    uint64_t unknown00;
-    BSTArray casters;
-};
-
-// src: modding community (Buffout 4 PDB)
-Manager::Manager()
-{
-}
-}
-}   // namespace f4m_140c776f0
-
 // @f4 0x140c77e40
 // <lambda_b587ea4e96c8e809befed83caeb77f6c>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_140c77e50 {
@@ -528,14 +483,3 @@ void VisitArrayElements(FormIDArray* items, void* context)
     }
 }
 }   // namespace f4m_140c78150
-
-// @f4 0x142a97490
-// `anonymous namespace'::`dynamic initializer for 'ListDataLock''   nonactormagiccaster.cpp:66
-namespace f4m_142a974a0 {
-extern int DAT_145a6ab34;
-
-void init_ListDataLock()
-{
-    DAT_145a6ab34 = 0;
-}
-}   // namespace f4m_142a974a0

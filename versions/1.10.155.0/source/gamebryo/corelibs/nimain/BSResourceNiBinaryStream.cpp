@@ -3,6 +3,7 @@
 #include "bsresource/bsresourcestreambase.h"
 #include "bssystem/bstsmartpointer.h"
 #include "gamebryo/corelibs/nimain/bsresourcenibinarystream.h"
+#include "gamebryo/corelibs/nimain/bsresourcenibinarystream.local.h"
 #include "gamebryo/corelibs/nisystem/nibinarystream.h"
 
 BSResourceNiBinaryStream::operator bool() const {
@@ -21,6 +22,21 @@ void BSResourceNiBinaryStream::Seek(__int64 iNumBytes) {
 
 unsigned __int64 BSResourceNiBinaryStream::GetPosition() const {
     return uiStreamPos;
+}
+
+void BSResourceNiBinaryStream::GetBufferInfo(NiBinaryStream::BufferInfo &aInfo) {
+    aInfo.pvBuffer = 0;
+    aInfo.uiTotalSize = spStream.GetPtr() ? spStream->QTotalSize() : 0;
+    if (pBuffer) {
+        eLastError = pBuffer->LockAtRead(aInfo.pvBuffer, aInfo.uiBufferReadSize, uiStreamPos);
+        aInfo.uiBufferAllocSize = aInfo.uiBufferReadSize;
+        pBuffer->Unlock();
+    } else {
+        aInfo.uiBufferAllocSize = 0;
+        aInfo.uiBufferReadSize = 0;
+        aInfo.uiBufferPos = 0;
+    }
+    aInfo.uiStreamPos = static_cast<unsigned int>(uiStreamPos);
 }
 
 unsigned int BSResourceNiBinaryStream::GetLine(char *apDest, unsigned int auiBufferSize, int aiDelim) {

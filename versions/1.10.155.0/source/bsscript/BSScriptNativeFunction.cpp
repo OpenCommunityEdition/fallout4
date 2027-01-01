@@ -1,3 +1,4 @@
+#include "bscore/bsttuple.h"
 #include "bsscript/bsscriptifunction.h"
 #include "bsscript/bsscriptinternalvdesctable.h"
 #include "bsscript/bsscriptnativefunction.h"
@@ -6,6 +7,34 @@
 #include "bssystem/bstsmartpointer.h"
 
 extern BSFixedString sNativeFilenameC;
+extern BSFixedString sNativeParam1NameC;
+extern BSFixedString sNativeParam2NameC;
+extern BSFixedString sNativeParam3NameC;
+extern BSFixedString sNativeParam4NameC;
+extern BSFixedString sNativeParam5NameC;
+extern BSFixedString sNativeParam6NameC;
+extern BSFixedString sNativeParam7NameC;
+extern BSFixedString sNativeParam8NameC;
+extern BSFixedString sNativeParam9NameC;
+extern BSFixedString sNativeParam10NameC;
+extern BSFixedString sNativeParam11NameC;
+
+namespace {
+
+BSFixedString sNativeParam1NameC("param1");
+BSFixedString sNativeParam2NameC("param2");
+BSFixedString sNativeParam3NameC("param3");
+BSFixedString sNativeParam4NameC("param4");
+BSFixedString sNativeParam5NameC("param5");
+BSFixedString sNativeParam6NameC("param6");
+BSFixedString sNativeParam7NameC("param7");
+BSFixedString sNativeParam8NameC("param8");
+BSFixedString sNativeParam9NameC("param9");
+BSFixedString sNativeParam10NameC("param10");
+BSFixedString sNativeParam11NameC("param11");
+BSFixedString sNativeFilenameC("<native>");
+
+}  // namespace
 
 namespace BSScript { namespace NF_util {
 
@@ -71,9 +100,7 @@ const BSFixedString &NativeFunctionBase::GetDocString() const {
 
 void NativeFunctionBase::InsertLocals(StackFrame &arStackFrame) const {}
 
-const BSFixedString &NativeFunctionBase::GetSourceFilename() const {
-    return sNativeFilenameC;
-}
+
 
 bool NativeFunctionBase::TranslateIPToLineNumber(unsigned int auiValue, unsigned int &arValue) const {
     arValue = 0;
@@ -97,6 +124,8 @@ BSScript::NF_util::NativeFunctionBase::NativeFunctionBase(const char *asName, co
 }
 
 namespace BSScript { namespace NF_util {
+
+
 
 NativeFunctionBase::~NativeFunctionBase() {}
 

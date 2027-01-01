@@ -13,7 +13,6 @@ class __declspec(dllexport) BGSAimModel;
 class __declspec(dllexport) EquippedItem;
 class __declspec(dllexport) EquippedWeapon;
 class __declspec(dllexport) BGSExplosion;
-class __declspec(dllexport) CombatState;
 
 #include "bsanimation/animationspeedinformation.h"
 #include "bsanimation/bshkbhkxdb.h"
@@ -35,7 +34,6 @@ class __declspec(dllexport) CombatState;
 #include "game/ai/combat/aimmodel.h"
 #include "game/ai/combat/combatcontroller.h"
 #include "game/ai/combat/combatstate.h"
-#include "game/ai/combat/combatthreatmap.h"
 #include "game/ai/combat/hitdata.h"
 #include "game/ai/playercharacter.h"
 #include "gamebryo/corelibs/nimain/nimath.h"
@@ -77,8 +75,5 @@ template TESObjectWEAP::InstanceData const * BGSObjectInstanceT<TESObjectWEAP>::
 template struct Emit<int (*)(int, int), &NiMax>;
 template struct Emit<float (HitData::*)() const, &HitData::QPercentBlocked>;
 template struct Emit<STAGGER_MAGNITUDE (HitData::*)() const, &HitData::QStagger>;
-template struct Emit<float (HitData::*)() const, &HitData::QTotalDamage>;
-
-#ifdef BETAVERSION
 template struct Emit<bool (CombatState::*)() const, &CombatState::QTargetLost>;
-#endif
+template struct Emit<float (HitData::*)() const, &HitData::QTotalDamage>;

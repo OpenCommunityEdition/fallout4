@@ -1,7 +1,5 @@
 {
 "2": {
-"?BSBoneSwitchGeneratorClass_Members@f4m_142b063c0@@3PAEA": "BSBoneSwitchGeneratorClass_Members",
-"?BSBoneSwitchGeneratorClass_f@f4m_142b063c0@@3PAEA": "?BSBoneSwitchGeneratorClass@@3VhkClass@@B",
 "?BSBoneSwitchGeneratorTypeInfo_f@f4m_142b06430@@3PEBXEB": "?BSBoneSwitchGeneratorTypeInfo@@3VhkTypeInfo@@B",
 "?BSBoneSwitchGenerator_ctor@f4m_141df0aa0@@YAXPEAX@Z": "??0BSBoneSwitchGenerator@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
 "?BSBoneSwitchGenerator_ctor@f4m_141df0ad0@@YAXPEAUResult@1@H@Z": "??0BSBoneSwitchGenerator@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
@@ -18,9 +16,6 @@
 "?finishLoadedObjectBSBoneSwitchGenerator_f@f4m_142b06430@@YAXXZ": "finishLoadedObjectBSBoneSwitchGenerator",
 "?getVtableBSBoneSwitchGenerator_f@f4m_141df0ad0@@YAPEAXXZ": "getVtableBSBoneSwitchGenerator",
 "?getVtableBSBoneSwitchGenerator_f@f4m_142b06430@@YAPEAXXZ": "getVtableBSBoneSwitchGenerator",
-"?hkClass_ctor@f4m_142b063c0@@YAXPEAXPEBD0H0H0H0H00HH@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
-"?hkbGeneratorClass@f4m_142b063c0@@3PAEA": "?hkbGeneratorClass@@3VhkClass@@B",
-"?init_BSBoneSwitchGeneratorClass@f4m_142b063c0@@YAXXZ": "`dynamic initializer for 'BSBoneSwitchGeneratorClass''",
 "?init_BSBoneSwitchGeneratorTypeInfo@f4m_142b06430@@YAXXZ": "`dynamic initializer for 'BSBoneSwitchGeneratorTypeInfo''"
 }
 }

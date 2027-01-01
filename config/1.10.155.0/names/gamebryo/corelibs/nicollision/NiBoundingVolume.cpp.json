@@ -1,9 +1,7 @@
 {
 "2": {
 "?NiBoundingVolume_CreateFromStream@NiStream@f4m_141bf3500@@QEAAPEAVNiObject@2@XZ": "?CreateFromStream@NiBoundingVolume@@SAPEAV1@AEAVNiStream@@@Z",
-"?NiBoundingVolume_FindIntersect@f4m_141bf3690@@YAXMPEAUOperand_141bf3690@1@PEAX0111E11@Z": "?FindIntersect@NiBoundingVolume@@SA_NMAEBV1@AEBVNiPoint3@@01AEAMAEAV2@_N33@Z",
 "?NiBoundingVolume_ms_apfnLoaders@f4m_141bf3500@@3PAP6APEAVNiObject@1@PEAVNiStream@1@@ZA": "?ms_apfnLoaders@NiBoundingVolume@@1PAP6APEAV1@AEAVNiStream@@@ZA",
-"?NiBoundingVolume_ms_pfnFindFuncTable@f4m_141bf3690@@3PEAP6AXMPEAUOperand_141bf3690@1@PEAX0111E11@ZEA": "?ms_pfnFindFuncTable@NiBoundingVolume@@1PEAP6A_NMAEBV1@AEBVNiPoint3@@01AEAMAEAV2@_N33@ZEA",
 "NiBoundingVolume_ConvertToBoxBV": "?ConvertToBoxBV@NiBoundingVolume@@SAPEAV1@GPEBVNiPoint3@@@Z",
 "NiBoundingVolume_ms_pfnConvertToBoxBV": "?ms_pfnConvertToBoxBV@NiBoundingVolume@@1P6APEAV1@GPEBVNiPoint3@@@ZEA"
 }

@@ -244,20 +244,6 @@ void init_hkcdStaticMeshTreeBasePrimitiveClass()
 }
 }   // namespace f4m_142b047c0
 
-// @f4 0x142b04820
-// `dynamic initializer for 'hkcdStaticMeshTreeBasePrimitiveDataRunBaseunsignedshortClass''   internalhkcdstaticmeshtreereflection.cpp:429
-namespace f4m_142b04830 {
-extern unsigned char hkcdStaticMeshTreeBase_PrimitiveDataRunBase_Members[];
-extern unsigned char hkcdStaticMeshTreeBasePrimitiveDataRunBaseunsignedshortClass_f[];
-
-void hkClass_ctor(void*, const char*, int, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, int);
-
-void init_hkcdStaticMeshTreeBasePrimitiveDataRunBaseunsignedshortClass()
-{
-    hkClass_ctor(hkcdStaticMeshTreeBasePrimitiveDataRunBaseunsignedshortClass_f, "hkcdStaticMeshTreeBasePrimitiveDataRunBaseunsignedshort", 0, 4, 0, 0, 0, 0, hkcdStaticMeshTreeBase_PrimitiveDataRunBase_Members, 3, 0, 0, 0, 0);
-}
-}   // namespace f4m_142b04830
-
 // @f4 0x142b04880
 // `dynamic initializer for 'hkcdStaticMeshTreeBaseSectionClass''   internalhkcdstaticmeshtreereflection.cpp:250
 namespace f4m_142b04890 {

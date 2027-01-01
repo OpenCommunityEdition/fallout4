@@ -1,9 +1,11 @@
 // The inline functions and templates of headers that the original's compiler wrote out for bhkSimpleShapePhantom.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 #ifdef BETAVERSION
-class __declspec(dllexport) hkShapePhantomCinfo;
-class __declspec(dllexport) hkpSimpleShapePhantom;
+class __declspec(dllexport) bhkShapePhantom;
 class __declspec(dllexport) bhkSimpleShapePhantom;
+class __declspec(dllexport) hkShapePhantomCinfo;
+class __declspec(dllexport) hkSimpleShapePhantomCinfo;
+class __declspec(dllexport) hkpSimpleShapePhantom;
 #endif
 
 #ifdef BETAVERSION
@@ -13,7 +15,6 @@ class __declspec(dllexport) bhkSimpleShapePhantom;
 #include "gamebryo/corelibs/nisystem/nibinarystream.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
-#include "havok/source/common/base/types/properties/hksimpleproperty.h"
 #endif
 
 // A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.

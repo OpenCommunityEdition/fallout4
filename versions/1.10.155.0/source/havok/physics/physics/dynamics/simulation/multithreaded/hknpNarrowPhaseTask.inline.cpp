@@ -46,6 +46,7 @@ template struct EmitConversion<hkPadSpu<hknpCollisionCacheStream *>, hknpCollisi
 template struct EmitConversion<hkPadSpu<hknpSolverData *>, hknpSolverData *>;
 template hknpSimulationContext * hkPadSpu<hknpSimulationContext *>::operator->() const;
 template hknpSolverData * hkPadSpu<hknpSolverData *>::operator->() const;
+template unsigned int hkAlgorithm::less<hknpNarrowPhaseTask::ExistingPairsSubTask>::operator()(hknpNarrowPhaseTask::ExistingPairsSubTask const &, hknpNarrowPhaseTask::ExistingPairsSubTask const &);
 template hkResult hkArrayBase<hknpNarrowPhaseTask::ExistingPairsSubTask>::_reserve(hkMemoryAllocator &, int);
 template hkResult hkArrayBase<hknpNarrowPhaseTask::ThreadOutput>::_reserve(hkMemoryAllocator &, int);
 template void hkArrayBase<hknpNarrowPhaseTask::ThreadOutput>::_setSize(hkMemoryAllocator &, int);

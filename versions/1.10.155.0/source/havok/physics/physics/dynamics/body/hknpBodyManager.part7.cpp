@@ -1108,31 +1108,6 @@ void hknpBodyManager::clearAllPropertiesFromBody(hknpBodyId bodyId)
 }
 }   // namespace f4m_1416e49a0
 
-// @f4 0x1416e4a50
-// hknpBodyManager::clearAllPropertiesFromAllBodies   hknpbodymanager.cpp:724
-namespace f4m_1416e4a60 {
-struct hknpBodyManager {
-  struct PropertyBuffer {
-    static void destruct(PropertyBuffer* buffer);
-  };
-
-  char pad[72];
-  hkMap<unsigned short, PropertyBuffer*> m_propertyMap;
-
-  void clearAllPropertiesFromAllBodies();
-};
-
-// src: PC_PDB_2019 0x1416e4a60
-void hknpBodyManager::clearAllPropertiesFromAllBodies() {
-  for (hkMap<unsigned short, PropertyBuffer*>::Iterator it =
-           m_propertyMap.getIterator();
-       m_propertyMap.isValid(it); it = m_propertyMap.getNext(it)) {
-    PropertyBuffer::destruct(m_propertyMap.getValue(it));
-  }
-  m_propertyMap.clear();
-}
-}   // namespace f4m_1416e4a60
-
 // @f4 0x1416e4b10
 // hknpBodyManager::getActiveBodies   hknpbodymanager.cpp:392
 namespace f4m_1416e4b20 {
@@ -1234,55 +1209,6 @@ void hknpBodyManager_rebuildActiveBodyArray(SlotTable_1416e4b80* table)
     }
 }
 }   // namespace f4m_1416e4b80
-
-// @f4 0x1416e4bd0
-// hknpBodyManager::rebuildBodyIdToCellIndexMap   hknpbodymanager.cpp:448
-namespace f4m_1416e4be0 {
-struct Slot_1416e4be0
-{
-    char pad00[0x40];
-    uint32_t flags;         // 0x40
-    char pad44[0x24];
-    int index;              // 0x68
-    uint32_t link;             // 0x6c
-    char pad70[0x20];
-};
-
-struct Entry_1416e4be0
-{
-    char pad00[0x3e];
-    uint8_t value;          // 0x3e
-    char pad3f[0x41];
-};
-
-struct Table_1416e4be0
-{
-    char pad00[8];
-    Entry_1416e4be0* entries;   // 0x08
-};
-
-struct Owner_1416e4be0
-{
-    char pad00[8];
-    Table_1416e4be0* table;     // 0x08
-    Slot_1416e4be0* slots;      // 0x10
-    int count;                  // 0x18
-    char pad1c[0x5c];
-    uint8_t* output;            // 0x78
-
-    void hknpBodyManager_rebuildBodyIdToCellIndexMap();
-};
-
-void Owner_1416e4be0::hknpBodyManager_rebuildBodyIdToCellIndexMap()
-{
-    for (int i = 0; i < count; ++i)
-    {
-        Slot_1416e4be0& slot = slots[i];
-        if (slot.link + 1 && (slot.flags & 8))
-            output[i] = table->entries[slot.index].value;
-    }
-}
-}   // namespace f4m_1416e4be0
 
 // @f4 0x1416e4c50
 // hknpBodyManager::updatePreviousAabbsOfActiveBodies   hknpbodymanager.cpp:468

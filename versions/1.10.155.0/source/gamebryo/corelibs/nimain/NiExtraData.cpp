@@ -87,3 +87,11 @@ void NiExtraData::SaveBinary(NiStream &kStream) {
     NiObject::SaveBinary(kStream);
     kStream.SaveFixedString(m_kName);
 }
+
+bool NiExtraData::IsEqual(NiObject *pObject) {
+    if (!NiObject::IsEqual(pObject))
+        return false;
+    if (m_kName != static_cast<NiExtraData *>(pObject)->m_kName)
+        return false;
+    return true;
+}

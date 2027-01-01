@@ -8,46 +8,6 @@
 #include "BSSpinLock.h"
 #include <math.h>
 
-// @f4 0x140292170
-// TESRegionList::TESRegionList   tesregionlist.cpp:43
-namespace f4m_140292180 {
-// src: PC_PDB_2019 0x140292180
-class BSSimpleListBase { public: void* pItem; void* pNext; BSSimpleListBase() : pItem(0), pNext(0) {} };
-
-class Deletable {
-public:
-    virtual void* Destroy(unsigned int flags);
-};
-
-struct RegionSlot { Deletable* a; Deletable* b; };
-extern RegionSlot TESRegionList_pCachedData[8];   // src: reasoned
-extern int TESRegionList_iOwnLists;             // src: reasoned
-
-class TESRegionList : public BSSimpleListBase {
-public:
-    bool bOwnsRegionMemory;
-    TESRegionList(bool abOwnsRegionMemory);
-    virtual ~TESRegionList();
-};
-
-TESRegionList::TESRegionList(bool abOwnsRegionMemory)
-{
-    bOwnsRegionMemory = abOwnsRegionMemory;
-    if (abOwnsRegionMemory) {
-        if (TESRegionList_iOwnLists == 0) {
-            Deletable** s = &TESRegionList_pCachedData[0].b;
-            for (long long n = 8; n != 0; --n, s += 2) {
-                Deletable* p = s[-1];
-                if (p) { s[-1] = 0; p->Destroy(1); }
-                Deletable* q = s[0];
-                if (q) { s[0] = 0; q->Destroy(1); }
-            }
-        }
-        ++TESRegionList_iOwnLists;
-    }
-}
-}   // namespace f4m_140292180
-
 // @f4 0x1402922c0
 // TESRegionList::Add   tesregionlist.cpp:110
 namespace f4m_1402922d0 {

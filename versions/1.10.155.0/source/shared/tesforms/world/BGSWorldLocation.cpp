@@ -8,6 +8,8 @@
 
 extern TES *tes;
 
+BGSWorldLocation BGSWorldLocation::INVALID;
+
 BGSWorldLocation::BGSWorldLocation(const BSPathingLocation &arPathingLocation) : Point(arPathingLocation.GetLocation()) {
     if (&*arPathingLocation.GetCell())
         pSpace = static_cast<PathingCell *>(&*arPathingLocation.GetCell())->GetParentSpace();

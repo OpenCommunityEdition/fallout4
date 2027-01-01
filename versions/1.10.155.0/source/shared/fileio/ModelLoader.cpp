@@ -6,26 +6,20 @@
 #include "bscore/memorycontexttracker.h"
 #include "bscore/memorydefs.h"
 #include "bscore/win32/bsstring_win32.h"
-#include "bsmain/bsmodeldb.h"
-#include "bsmain/bspointerhandle.h"
 #include "bsmain/iomanager.h"
 #include "bsmain/iomanagerdef.h"
 #include "bsmain/queuedfiles.h"
 #include "bsmain/xinisetting.h"
-#include "bsresource/bsresourceentrydb.h"
 #include "bssystem/filefinder.h"
 #include "game/misc/main.h"
 #include "game/misc/memorylevelmanager.h"
 #include "game/misc/taskqueueinterface.h"
-#include "game/savegame/bgssaveloadgame.h"
-#include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/ninode.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nisystem/nibinarystream.h"
 #include "shared/facegen/bsfacegenmanager.h"
 #include "shared/fileio/modelloader.h"
 #include "shared/fileio/modelloader.local.h"
-#include "shared/fileio/tes.h"
 #include "shared/formcomponents/tesmodel.h"
 #include "shared/misc/bgsdynamicpersistencemanager.h"
 #include "shared/tesforms/world/tesobjectcell.h"
@@ -33,13 +27,6 @@
 
 extern IOManager *pIOManager;
 namespace BSModelDB { void OutputCache(NiBinaryStream *apStream, unsigned int auiMinReferences); }
-#undef BS_FILE
-#define BS_FILE "..\\Shared\\FileIO\\ModelLoader.cpp"
-extern __declspec(thread) MEM_CONTEXT etMemContextS;
-namespace BGSCombinedCellGeometryDB { void PurgeCache(bool); }
-extern BGSSaveLoadGame *pSaveLoadGame;
-namespace BSStaticTriShapeDB { void FlushReleases(bool); }
-extern TES *tes;
 
 SettingT<INISettingCollection> fLODBoundRadiusMult("fLODBoundRadiusMult:LOD", 10.0f);
 SettingT<INISettingCollection> fLODFadeOutPercent("fLODFadeOutPercent:LOD", 0.6f);
@@ -47,25 +34,12 @@ SettingT<INISettingCollection> fLODFadeOutPercent("fLODFadeOutPercent:LOD", 0.6f
 void QueuedHead::DoOnTaskFinished() {
 }
 
-AttachDistant3DTask::AttachDistant3DTask(TESObjectREFR *apRef, NiNode *apNode) : IOTask(IO_TASK_PRIORITY_CRITICAL, true), pRef(apRef),
-                                         spNode(apNode) {}
-
 AttachDistant3DTask::~AttachDistant3DTask() {}
 
 void AttachDistant3DTask::Run() {
 }
 
 void AttachDistant3DTask::Finish() {
-}
-
-void AttachDistant3DTask::PostProcess() {
-    if (pRef && !pRef->TESObjectREFR::Get3D()) {
-        pRef->Set3DSimple(spNode, true);
-        tes->AttachModel(pRef, pRef->GetParentCell(), 0, false, 0);
-        pRef->SetHasTemp3D(true);
-    } else {
-        spNode = 0;
-    }
 }
 
 void QueuedModel::DoRequestHandles() {
@@ -87,15 +61,9 @@ void QueuedReference::DoAttach() {
 void QueuedReference::FinishAttach() {
 }
 
-QueuedTree::QueuedTree(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef, IO_TASK_PRIORITY aePriority) :
-                       QueuedReference(ahRef, aePriority) {}
-
 bool QueuedTree::BackgroundClone() {
     return QueuedReference::BackgroundClone();
 }
-
-QueuedActor::QueuedActor(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef, IO_TASK_PRIORITY aePriority) :
-                         QueuedReference(ahRef, aePriority) {}
 
 void QueuedCharacter::FinishAttach() {
     AutoMemContext tempMemContext59(eContext, false, __FILE__, __LINE__);
@@ -184,18 +152,6 @@ BSSimpleList<const char *> *ModelLoader::BuildFileList(const char *apSearchName,
 
 bool ModelLoader::IsFileQueuedForCell(TESObjectCELL *apCell, bool abCriticalOnly) {
     return apCell && (abCriticalOnly ? apCell->GetCriticalQueuedRefCount() > 0 : apCell->GetQueuedRefCount() > 0);
-}
-
-void ModelLoader::ClearUnusedModels(bool abMemoryPass) {
-    AutoMemContext memContext(MC_FILE_MODELDB, true, BS_FILE, 2420);
-    BGSCombinedCellGeometryDB::PurgeCache(abMemoryPass);
-    if (!abMemoryPass && pSaveLoadGame && pSaveLoadGame->GetSaveGameLoading()) {
-        bHasDelayedFree = true;
-    } else {
-        BSResource::EntryDB<BSModelDB::DBTraits>::QInstance().FlushReleases(abMemoryPass);
-        BSStaticTriShapeDB::FlushReleases(abMemoryPass);
-        bHasDelayedFree = false;
-    }
 }
 
 bool ModelLoader::UpdateAttachDistant3DQueue() {

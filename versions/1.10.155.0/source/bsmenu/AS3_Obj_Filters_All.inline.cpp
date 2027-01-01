@@ -1,5 +1,6 @@
 // The inline functions and templates of headers that the original's compiler wrote out for AS3_Obj_Filters_All.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+namespace Scaleform { namespace Render { class __declspec(dllexport) BevelFilter; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) ColorMatrixFilter; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) BlurFilterImpl; } }
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl_filters { class __declspec(dllexport) BevelFilter; } } } } }

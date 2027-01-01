@@ -3,11 +3,6 @@
 "?DAT_142cbf224@f4m_14192d5f0@@3MA": "__real@7f7fffee",
 "?hkpBallAndSocketConstraintData_getRuntimeInfo@f4m_14192d5f0@@YAXPEBUConstraintData@1@_NPEAURuntimeInfo@1@@Z": "?getRuntimeInfo@hkpBallAndSocketConstraintData@@UEBAXVhkBool@@AEAURuntimeInfo@hkpConstraintData@@@Z"
 },
-"3": {
-"??0Atoms@hkpBallAndSocketConstraintData@f4m_14192d360@@QEAA@XZ": "??0Atoms@hkpBallAndSocketConstraintData@@QEAA@XZ",
-"??0hkpBallAndSocketConstraintData@f4m_14192d360@@QEAA@XZ": "??0hkpBallAndSocketConstraintData@@QEAA@XZ",
-"??_7hkpBallAndSocketConstraintData@f4m_14192d360@@6B@": "??_7hkpBallAndSocketConstraintData@@6B@"
-},
 "4": {
 "??0Atoms@hkpBallAndSocketConstraintData@f4m_14192d620@@QEAA@XZ": "??0Atoms@hkpBallAndSocketConstraintData@@QEAA@XZ",
 "??4hkUFloat8@f4m_14192d620@@QEAAAEAV01@AEBM@Z": "??4hkUFloat8@@QEAAAEAV0@AEBM@Z",

@@ -9,6 +9,7 @@
 #include "bscore/bstarrayalg.inl"
 #include "bsgraphics/bsgraphicsrenderer.h"
 #include "bsgraphics/bsgraphicsstate.h"
+#include "bsgraphics/win32/bsgraphicsrenderer_win32.h"
 #include "bsmain/bstexturearray.h"
 #include "bsmain/bstexturearray.local.h"
 #include "bsmain/bstexturedb.h"
@@ -16,8 +17,12 @@
 #include "bsmain/bstexturestreamertypes.h"
 #include "bsresource/bsresource.h"
 #include "bsresource/bsresourceid.h"
+#include "bsresource/bsresourcestream.h"
+#include "bssystem/bstsmartpointer.h"
 #include "gamebryo/corelibs/nimain/bsresourcenibinarystream.h"
+#include "gamebryo/corelibs/nimain/nitexture.h"
 
+namespace BSGraphics { extern BSGraphics::Renderer gRenderer; }
 #undef BS_FILE
 #define BS_FILE "BSTextureArray.cpp"
 namespace BSGraphics {
@@ -232,6 +237,7 @@ void MasterTexture::RecycleVirtual(unsigned int auiIndex) {
     }
 }
 
+#ifndef BETAVERSION
 template <class ActionFunctor>
 unsigned int MasterTexture::AddDataFromTexture(const BSResource::ID &arID, const ActionFunctor &arActionFunctor) {
     const unsigned int uivirtualIndex = GetVirtualIndex(arID, false);
@@ -257,6 +263,7 @@ unsigned int MasterTexture::AddDataFromTexture(const BSResource::ID &arID, const
     }
     return uiresult;
 }
+#endif
 
 void MasterTexture::Initialize() {
     PhysicalEntryA = new PhysicalEntry[uiTotalEntry];
@@ -574,6 +581,32 @@ MasterTexture *MasterTextureDB::GetOrCreate(const Info &arInfo, unsigned int uiS
     return presult;
 }
 
+void MasterTextureDB::RemoveAt(const Info &arInfo, MasterTexture *apTexture) {
+    AutoLockType lock(Lock);
+    if (Tr.CursorGoto(Cursor, arInfo) && Tr.CursorGetAt(Cursor, LocalEntry)) {
+        MasterTexture **ppnext = &LocalEntry.pValue;
+        bool bremoved = false;
+        for (MasterTexture *pcurr = LocalEntry.pValue; pcurr && !bremoved; pcurr = *ppnext) {
+            if (pcurr == apTexture) {
+                *ppnext = pcurr->pNext;
+                bremoved = true;
+            } else {
+                ppnext = &pcurr->pNext;
+            }
+        }
+
+        if (bremoved) {
+            --uiTotalTextures;
+            if (LocalEntry.pValue) {
+                Entry previous;
+                Tr.CursorInsertAt(Cursor, LocalEntry, previous, true);
+            } else {
+                Tr.CursorRemoveAt(Cursor, LocalEntry);
+            }
+        }
+    }
+}
+
 void MasterTextureDB::AddToPendingMappings(MasterTexture *apTexture) {
     AutoLockType lock(Lock);
     PendingMappingsA.Add(apTexture);
@@ -684,6 +717,54 @@ StaticTexture::StaticTexture(unsigned int auiSliceCount, unsigned int auiMipCoun
 
 StaticTexture::~StaticTexture() {}
 
+}  // namespace BSTextureArray
+
+bool BSTextureArray::StaticTexture::LoadSliceFromDesc(BSTextureArray::StaticTexture::LoadDesc &arToLoad) {
+    bool bwasLooseLoaded = false;
+    BSTSmartPointer<BSResource::Stream> spstream;
+    if (!BSResource::GetStream(arToLoad.ID, spstream)) {
+        BSResourceNiBinaryStream stream(spstream, true, false);
+        if (!stream.QLastError()) {
+            if (!QRendererTexture()) {
+                BSGraphics::gRenderer.SetTextureLoadLevel(0);
+                BSGraphics::Texture *pfirstTex = BSGraphics::gRenderer.CreateTextureFromStream(&stream, true, m_bIsSRGB, true);
+                if (pfirstTex) {
+                    BSGraphics::Texture *parrayTex = uiMipCount != 0xFFFFFFFF ? BSGraphics::gRenderer.CreateTextureArrayEmpty(pfirstTex,
+                        uiSliceCount, uiMipCount) : BSGraphics::gRenderer.CreateTextureArrayEmpty(pfirstTex, uiSliceCount);
+                    if (parrayTex) {
+                        SetRendererTexture(parrayTex);
+                        BSGraphics::gRenderer.AddTextureToArray(pfirstTex, parrayTex, arToLoad.uiIndex);
+                        BSGraphics::gRenderer.DecRef(pfirstTex);
+                        arToLoad.bSuccess = bwasLooseLoaded = true;
+                    }
+                }
+            } else if (BSGraphics::gRenderer.ReadTextureDataToAraySlice(&stream, QRendererTexture(), arToLoad.uiIndex, 0))
+                arToLoad.bSuccess = bwasLooseLoaded = true;
+        }
+    }
+    if (!arToLoad.bSuccess) {
+        BSTextureStreamer::NativeDesc<BSGraphics::TextureHeader> desc;
+        if (BSTextureStreamer::GetDesc(arToLoad.ID, desc)) {
+            BSGraphics::Renderer::SetSRGB(desc.Info, m_bIsSRGB);
+            if (!QRendererTexture()) {
+                BSGraphics::Texture *array = uiMipCount != 0xFFFFFFFF ? BSGraphics::gRenderer.CreateTextureArrayEmpty(desc.Info,
+                    uiSliceCount, uiMipCount) : BSGraphics::gRenderer.CreateTextureArrayEmpty(desc.Info, uiSliceCount);
+                if (array)
+                    SetRendererTexture(array);
+            }
+            if (QRendererTexture() && desc.Info.uiHeight == QRendererTexture()->Header.uiHeight
+                && desc.Info.uiWidth == QRendererTexture()->Header.uiWidth && desc.Info.uiFormat == QRendererTexture()->Header.uiFormat
+                && desc.Info.uiFlags == QRendererTexture()->Header.uiFlags
+                && desc.Info.uiMipCount >= QRendererTexture()->Header.uiMipCount && BSTextureStreamer::RequestLoadForArraySlice(this,
+                desc, arToLoad.uiIndex, arToLoad.uiPriority, &uiStreamLoadedCount))
+                arToLoad.bSuccess = true;
+        }
+    }
+    return bwasLooseLoaded;
+}
+
+namespace BSTextureArray {
+
 bool StaticTexture::PollLoadSlices() const {
     return uiStreamLoadedCount + uiFailureCount + uiLooseLoadedCount == uiLoadCount;
 }
@@ -752,6 +833,7 @@ unsigned int StaticTextureIndexed::StartLoadSlices(LoadDesc *apToLoadA, unsigned
     return auiLoadCount - uiFailureCount;
 }
 
+#ifndef BETAVERSION
 void StaticTextureIndexed::CopyFrom(StaticTextureIndexed *apToCopyFrom, bool shareMemory) {
 #ifdef BETAVERSION
     if (!apToCopyFrom || !apToCopyFrom->QRendererTexture())
@@ -793,6 +875,7 @@ void StaticTextureIndexed::CopyFrom(StaticTextureIndexed *apToCopyFrom, bool sha
         }
     }
 }
+#endif
 
 unsigned int StaticTextureIndexed::FindSlice(const BSResource::ID &arID) const {
     unsigned int uiresult = 0xFFFFFFFF;

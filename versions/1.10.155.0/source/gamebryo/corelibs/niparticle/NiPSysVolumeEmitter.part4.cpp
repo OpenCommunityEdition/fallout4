@@ -78,49 +78,6 @@ void NiPSysVolumeEmitter_ProcessClone(Owner_141c7f730* self, NiCloningProcess* c
 }
 }   // namespace f4m_141c7f730
 
-// @f4 0x141c7f830
-// NiPSysVolumeEmitter::NiPSysVolumeEmitter   nipsysvolumeemitter.cpp:33
-namespace f4m_141c7f840 {
-class NiColorA
-{
-public:
-    float r, g, b, a;
-};
-
-class NiAVObject_141c7f840;
-
-// src: RTTI
-class NiPSysEmitter
-{
-public:
-    virtual void Unk00();
-    char pad[0x68];
-
-protected:
-    NiPSysEmitter(const char* name, uint32_t id, float f1, float f2, float f3, float f4, float f5, float f6,
-                  NiColorA color, float g1, float g2, float g3, float g4);
-};
-
-// src: RTTI
-class NiPSysVolumeEmitter : public NiPSysEmitter
-{
-public:
-    NiPSysVolumeEmitter(const char* name, NiAVObject_141c7f840* emitterObject, float f1, float f2, float f3,
-                        float f4, float f5, float f6, NiColorA color, float g1, float g2, float g3, float g4);
-    virtual void Unk08();
-
-    NiAVObject_141c7f840* emitterObject;    // 0x70
-};
-
-NiPSysVolumeEmitter::NiPSysVolumeEmitter(const char* name, NiAVObject_141c7f840* object, float f1, float f2,
-                                         float f3, float f4, float f5, float f6, NiColorA color, float g1,
-                                         float g2, float g3, float g4)
-    : NiPSysEmitter(name, 1000, f1, f2, f3, f4, f5, f6, color, g1, g2, g3, g4)
-{
-    emitterObject = object;
-}
-}   // namespace f4m_141c7f840
-
 // @f4 0x142af3ff0
 // `dynamic initializer for 'NiPSysVolumeEmitter::ms_RTTI''   nipsysvolumeemitter.cpp:21
 namespace f4m_142af4000 {

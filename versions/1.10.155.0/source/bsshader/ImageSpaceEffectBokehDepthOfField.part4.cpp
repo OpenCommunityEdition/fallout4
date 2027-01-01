@@ -265,15 +265,3 @@ void ImageSpaceEffectBokehDepthOfField_Setup(ImageEffect* effect, ImageManager* 
     }
 }
 }   // namespace f4m_142874e90
-
-// @f4 0x142875320
-// ImageSpaceEffectBokehDepthOfField::IsActive   imagespaceeffectbokehdepthoffield.cpp:341
-namespace f4m_142875330 {
-void DOFIsActive();
-
-void ImageSpaceEffectBokehDepthOfField_IsActive(void)
-{
-    DOFIsActive();
-    return;
-}
-}   // namespace f4m_142875330

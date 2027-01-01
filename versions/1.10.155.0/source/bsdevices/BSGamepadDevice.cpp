@@ -1,9 +1,14 @@
 #include "bscore/bsassert.h"
+#include "bscore/bscoremath.h"
 #include "bsdevices/bsgamepaddevice.h"
 #include "bsdevices/bsinputdefines.h"
+#include "bsdevices/bsinputdevice.h"
 #include "bsmain/setting.h"
 #include "bsmain/xinisetting.h"
+#include "gamebryo/corelibs/nisystem/nimemstream.h"
 
+static const char GamepadString[295];
+extern SettingT<INISettingCollection> uRepeatsUntilShort;
 extern SettingT<INISettingCollection> fThumbstickRepeatLong;
 extern SettingT<INISettingCollection> fThumbstickRepeatShort;
 #undef BS_FILE
@@ -24,6 +29,39 @@ float BSGamepadDevice::FLerp(float x1, float x2, float y1, float y2, float value
     return (value - y1) / (y2 - y1) * (x2 - x1) + x1;
 }
 
+float BSGamepadDevice::FLerp01(float y1, float y2, float value) {
+    float ratio = (value - y1) / (y2 - y1);
+    if (ratio > 0.0f) {
+        if (ratio >= 1.0f)
+            return 1.0f;
+    } else {
+        ratio = 0.0f;
+    }
+    return ratio;
+}
+
+BSGamepadDevice::BSGamepadDevice() : iForceGamepadID(-1), bConnected(false), bListeningForInput(false) {
+    eDeviceType = ID_GAMEPAD;
+    _DeviceID = -1;
+    NiMemStream stream(GamepadString, 295);
+    LoadButtonInfoFromStream(stream);
+}
+
+void BSGamepadDevice::NormalizeThumbstickValue(int aiXHardware, int aiYHardware, float &arfXOut, float &arfYOut) const {
+    float axis = aiXHardware * (1.0f / 32767.0f);
+    if (axis > 1.0f) {
+        axis = 1.0f;
+    } else if (axis < -1.0f)
+        axis = -1.0f;
+    arfXOut = axis;
+    axis = aiYHardware * (1.0f / 32767.0f);
+    if (axis > 1.0f) {
+        axis = 1.0f;
+    } else if (axis < -1.0f)
+        axis = -1.0f;
+    arfYOut = axis;
+}
+
 float BSGamepadDevice::NormalizeTriggerValue(int aiValue, float afDeadZoneThreshold) const {
     if (static_cast<float>(aiValue) >= afDeadZoneThreshold * 255.0f && afDeadZoneThreshold * 255.0f != 255.0f)
         return (static_cast<float>(aiValue) - afDeadZoneThreshold * 255.0f) / (255.0f - afDeadZoneThreshold * 255.0f);
@@ -37,6 +75,13 @@ void BSGamepadDevice::SetDirectionRepeatRates(float afRepeatShort, float afRepea
         RTDirectionHandler.SetRepeatRates(afRepeatShort, afRepeatLong);
 }
 
+void BSGamepadDevice::RestoreDirectionRepeatRates(bool abLeft) {
+    ThumbstickDirectionHandler *pThumbstickDirectionHandler = &LTDirectionHandler;
+    if (!abLeft)
+        pThumbstickDirectionHandler = &RTDirectionHandler;
+    pThumbstickDirectionHandler->SetRepeatRates(fThumbstickRepeatShort.uValue.f, fThumbstickRepeatLong.uValue.f);
+}
+
 ThumbstickDirectionHandler::ThumbstickDirectionHandler() : fRepeatTimer(fThumbstickRepeatLong.Float()),
                                                        fLongRepeatRate(fThumbstickRepeatLong.Float()) {
     float fFloat = fThumbstickRepeatShort.Float();
@@ -46,6 +91,23 @@ ThumbstickDirectionHandler::ThumbstickDirectionHandler() : fRepeatTimer(fThumbst
     bRepeat = true;
     bDebounce = false;
     fShortRepeatRate = fFloat;
+}
+
+bool ThumbstickDirectionHandler::ShouldSendRepeatEvent(float afHeldDownSecs) {
+    float frepeatRatio = fRepeatTimer;
+    if (afHeldDownSecs > frepeatRatio) {
+        float factor;
+        if (static_cast<unsigned int>(uRepeatsUntilShort.uValue.i) > 0) {
+            ++uiNumRepeats;
+            float ratio = static_cast<float>(uiNumRepeats) / static_cast<unsigned int>(uRepeatsUntilShort.uValue.i);
+            factor = BSMIN(ratio, 1.0f);
+        } else {
+            factor = 1.0f;
+        }
+        fRepeatTimer = (fShortRepeatRate - fLongRepeatRate) * factor + fLongRepeatRate + frepeatRatio;
+        return true;
+    }
+    return false;
 }
 
 void ThumbstickDirectionHandler::ResetRepeat() {

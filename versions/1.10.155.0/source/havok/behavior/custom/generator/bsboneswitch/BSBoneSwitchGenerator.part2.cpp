@@ -1,51 +1,6 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 
-// @f4 0x141f5e6f0
-// BSBoneSwitchGenerator::~BSBoneSwitchGenerator   bsboneswitchgenerator.cpp:67
-namespace f4m_141f5e700 {
-class hkbGenerator : public hkReferencedObject
-{
-public:
-    virtual ~hkbGenerator();
-
-    char m_generatorState[0x80];
-};
-
-class BSBoneSwitchGeneratorBoneData : public hkReferencedObject
-{
-public:
-    char m_boneDataState[0x20];
-    hkbGenerator* m_pGenerator;
-};
-
-class BSBoneSwitchGenerator : public hkbGenerator
-{
-public:
-    virtual ~BSBoneSwitchGenerator();
-
-    hkbGenerator* m_pDefaultGenerator;
-    hkArray<BSBoneSwitchGeneratorBoneData*, hkContainerHeapAllocator> m_ChildrenA;
-};
-
-// src: PC_PDB_2019 0x141f5e700
-BSBoneSwitchGenerator::~BSBoneSwitchGenerator()
-{
-    if (getAllocatedSize() != 0)
-    {
-        for (int i = 0; i < m_ChildrenA.getSize(); ++i)
-        {
-            if (m_ChildrenA[i])
-            {
-                if (m_ChildrenA[i]->m_pGenerator)
-                    m_ChildrenA[i]->m_pGenerator->removeReference();
-                m_ChildrenA[i]->removeReference();
-            }
-        }
-    }
-}
-}   // namespace f4m_141f5e700
-
 // @f4 0x141f5ea70
 // BSBoneSwitchGenerator::isValid   bsboneswitchgenerator.cpp:147
 namespace f4m_141f5ea80 {

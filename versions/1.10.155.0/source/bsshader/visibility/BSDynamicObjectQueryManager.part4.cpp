@@ -377,79 +377,6 @@ void BSDynamicObjectQueryManager_JobFunc(void* apArg1)
 }
 }   // namespace f4m_14286ebc0
 
-// @f4 0x14286ebf0
-// BSDynamicObjectQueryManager::SubmitJobs   bsdynamicobjectquerymanager.cpp:380
-namespace f4m_14286ec00 {
-// Queues the job routine once for each of the three work slots on the job list, then starts the list.
-
-struct WorkSlot
-{
-	uint64_t unk00;  // 00
-	uint64_t unk08;  // 08
-	uint64_t unk10;  // 10
-	uint64_t unk18;  // 18
-	uint64_t unk20;  // 20
-	uint64_t unk28;  // 28
-	uint64_t unk30;  // 30
-	uint64_t unk38;  // 38
-	uint64_t unk40;  // 40
-	uint64_t unk48;  // 48
-	uint64_t unk50;  // 50
-	uint64_t unk58;  // 58
-	uint64_t unk60;  // 60
-	uint64_t unk68;  // 68
-	uint64_t unk70;  // 70
-	uint64_t unk78;  // 78
-	uint64_t unk80;  // 80
-	uint64_t unk88;  // 88
-	uint64_t unk90;  // 90
-	uint64_t unk98;  // 98
-};
-
-struct JobList
-{
-	void BSJobs_JobList_AddJob(void (*a_job)(void*), void* a_data, uint32_t a_flags);
-	void BSJobs_JobList_Submit(void* a_unk1, void* a_unk2);
-};
-
-void BSDynamicObjectQueryManager_JobFunc(void* a_data);
-
-extern JobList* BSDynamicObjectQueryManager_pJobList;
-extern WorkSlot BSDynamicObjectQueryManager_JobDataA[3];
-
-void BSDynamicObjectQueryManager_SubmitJobs()
-{
-	WorkSlot* slot = BSDynamicObjectQueryManager_JobDataA;
-	for (int64_t i = 3; i != 0; --i) {
-		BSDynamicObjectQueryManager_pJobList->BSJobs_JobList_AddJob(BSDynamicObjectQueryManager_JobFunc, slot, 0);
-		++slot;
-	}
-	BSDynamicObjectQueryManager_pJobList->BSJobs_JobList_Submit(0, 0);
-}
-}   // namespace f4m_14286ec00
-
-// @f4 0x14286ec60
-// BSDynamicObjectQueryManager::WaitForJobs   bsdynamicobjectquerymanager.cpp:393
-namespace f4m_14286ec70 {
-extern "C" void* BSGraphics_gRenderer;
-extern "C" void* BSDynamicObjectQueryManager_FinishedEvent;
-extern "C" void* BSDynamicObjectQueryManager_pJobList;
-extern "C" bool BSGraphics_Renderer_TryUnlockForDebugGeometry(void* self);
-extern "C" void BSGraphics_Renderer_LockForDebugGeometry(void* self);
-extern "C" void BSJobs_JobList_Wait(void* self);
-extern "C" __declspec(dllimport) uint32_t __stdcall WaitForSingleObjectEx(void* handle, uint32_t milliseconds, int alertable);
-
-extern "C" void BSDynamicObjectQueryManager_WaitForJobs()
-{
-    bool locked = BSGraphics_Renderer_TryUnlockForDebugGeometry(&BSGraphics_gRenderer);
-    WaitForSingleObjectEx(BSDynamicObjectQueryManager_FinishedEvent, 0xFFFFFFFFU, 0);
-    BSJobs_JobList_Wait(BSDynamicObjectQueryManager_pJobList);
-    if (locked) {
-        BSGraphics_Renderer_LockForDebugGeometry(&BSGraphics_gRenderer);
-    }
-}
-}   // namespace f4m_14286ec70
-
 // @f4 0x14286ecc0
 // BSDynamicObjectQueryManager::ProcessDeferredAddFadeNodeToLightTasks   bsdynamicobjectquerymanager.cpp:409
 namespace f4m_14286ecd0 {
@@ -928,92 +855,6 @@ void BSDynamicObjectQueryManager_ApplyQueryOutput(Unknown14286f0c0List* list, Un
     }
 }
 }   // namespace f4m_14286f0c0
-
-// @f4 0x14286f2b0
-// BSDynamicObjectQueryManager::Reset   bsdynamicobjectquerymanager.cpp:501
-namespace f4m_14286f2c0 {
-class ScrapHeap;
-
-// src: reasoned layout from the allocator and element count.
-struct QueryScratchArray
-{
-    BSScrapArrayAllocator allocator;
-    BSTArrayBase elements;
-};
-
-namespace BSDynamicObjectQueryManager
-{
-class DeferredTasks
-{
-public:
-    void Reset();
-
-private:
-    // The members of the deferred task state are not accessed by the manager's reset.
-    uint64_t unknown00;
-    uint64_t unknown08;
-    uint64_t unknown10;
-    uint64_t unknown18;
-    uint64_t unknown20;
-    uint64_t unknown28;
-    uint64_t unknown30;
-    uint64_t unknown38;
-    uint64_t unknown40;
-    uint64_t unknown48;
-    uint64_t unknown50;
-    uint64_t unknown58;
-    uint64_t unknown60;
-    uint64_t unknown68;
-};
-
-// src: PC_PDB_2019 JobData, with array fields inferred from the reset.
-struct JobArray
-{
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase elements;
-
-    void Clear()
-    {
-        if (allocator.data)
-            elements.size = 0;
-    }
-};
-
-class JobData
-{
-public:
-    void Reset()
-    {
-        deferredTasks.Reset();
-        for (size_t index = 0; index < 2; ++index)
-            arrays[index].Clear();
-    }
-
-    DeferredTasks deferredTasks;
-    JobArray arrays[2];
-};
-
-void Reset();
-}
-
-extern QueryScratchArray BSDynamicObjectQueryManager_QueriesA;
-extern BSDynamicObjectQueryManager::JobData BSDynamicObjectQueryManager_Data;
-extern BSDynamicObjectQueryManager::JobData BSDynamicObjectQueryManager_JobDataA[3];
-
-// src: PC_PDB_2019 0x14286f2c0
-void BSDynamicObjectQueryManager::Reset()
-{
-    if (BSDynamicObjectQueryManager_QueriesA.allocator.data) {
-        BSDynamicObjectQueryManager_QueriesA.allocator.Deallocate();
-        BSDynamicObjectQueryManager_QueriesA.elements.size = 0;
-    }
-
-    BSDynamicObjectQueryManager_Data.Reset();
-
-    for (size_t index = 0; index < 3; ++index)
-        BSDynamicObjectQueryManager_JobDataA[index].Reset();
-}
-}   // namespace f4m_14286f2c0
 
 // @f4 0x14286f360
 // BSTObjectArena<BSDynamicObjectQueryManager::RemoveFencedLightsTask,BSTObjectArenaHeapAlloc,512>::Add<BSFadeNode *>   bstobjectarena.h:195
@@ -1736,38 +1577,6 @@ JobData* JobData::BSDynamicObjectQueryManager_JobData_ctor()
 }
 }   // namespace f4m_14286fcb0
 
-// @f4 0x14286fda0
-// BSScrapArray<BSDynamicObjectQueryManager::QueryData>::~BSScrapArray<BSDynamicObjectQueryManager::QueryData>
-namespace f4m_14286fdb0 {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
-struct AllocatorArray {
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t unknown014;
-    ArrayCount count;
-
-    void BSScrapArray_dtor();
-};
-
-void BSScrapArrayAllocator_Deallocate(AllocatorArray* array);
-void BSTArrayBase_dtor(ArrayCount* count);
-
-// Frees the array's block, empties it and destroys the count.
-void AllocatorArray::BSScrapArray_dtor()
-{
-    if (data) {
-        BSScrapArrayAllocator_Deallocate(this);
-        count.size = 0;
-    }
-    BSTArrayBase_dtor(&count);
-}
-}   // namespace f4m_14286fdb0
-
 // @f4 0x142870080
 // BSDynamicObjectQueryManager::DeferredTasks::~DeferredTasks
 namespace f4m_142870090 {
@@ -2062,43 +1871,6 @@ void BSDynamicObjectQueryManager::DeferredTasks::Kill() {
 }
 }   // namespace f4m_142870730
 
-// @f4 0x1428708e0
-// BSDynamicObjectQueryManager::JobData::Kill   bsdynamicobjectquerymanager.cpp:130
-namespace f4m_1428708f0 {
-// A heap-backed array of the owner's records.  src: reasoned name
-struct HeapArray {
-    BSTArrayHeapAllocator allocator;   // +0x00
-    BSTArrayBase base;                 // +0x10
-};
-
-// The object that owns two record arrays.  src: reasoned name
-struct CleanupObject {
-    char pad00[0x70];
-    HeapArray primary;    // +0x70
-    HeapArray secondary;  // +0x88
-};
-
-extern "C" void BSDynamicObjectQueryManager_DeferredTasks_Kill(void* self);
-
-// Frees the owner's record arrays.  src: reasoned name
-void BSDynamicObjectQueryManager_JobData_Kill(CleanupObject* self)
-{
-    HeapArray* primary = &self->primary;
-    BSDynamicObjectQueryManager_DeferredTasks_Kill(self);
-
-    if (primary->allocator.data != NULL) {
-        primary->allocator.Deallocate();
-        primary->base.size = 0;
-    }
-
-    HeapArray* secondary = &self->secondary;
-    if (secondary->allocator.data != NULL) {
-        secondary->allocator.Deallocate();
-        secondary->base.size = 0;
-    }
-}
-}   // namespace f4m_1428708f0
-
 // @f4 0x142870be0
 // BSDynamicObjectQueryManager::DeferredTasks::Reset   bsdynamicobjectquerymanager.cpp:97
 namespace f4m_142870bf0 {
@@ -2172,34 +1944,6 @@ void BSDynamicObjectQueryManager::DeferredTasks::Reset()
     RemoveFencedLightsTaskArena.Reset();
 }
 }   // namespace f4m_142870bf0
-
-// @f4 0x142870d50
-// BSDynamicObjectQueryManager::JobData::Reset   bsdynamicobjectquerymanager.cpp:140
-namespace f4m_142870d60 {
-struct Object_142870d60 {
-    char pad00[0x70];
-    void* first;          // 70
-    char pad78[8];
-    uint32_t firstCount;  // 80
-    char pad84[4];
-    void* second;         // 88
-    char pad90[8];
-    uint32_t secondCount; // 98
-};
-void BSDynamicObjectQueryManager_DeferredTasks_Reset(Object_142870d60* object);
-
-// Runs BSDynamicObjectQueryManager_DeferredTasks_Reset, then zeroes the counts of the arrays that exist.
-void BSDynamicObjectQueryManager_JobData_Reset(Object_142870d60* object)
-{
-    BSDynamicObjectQueryManager_DeferredTasks_Reset(object);
-    if (object->first) {
-        object->firstCount = 0;
-    }
-    if (object->second) {
-        object->secondCount = 0;
-    }
-}
-}   // namespace f4m_142870d60
 
 // @f4 0x142b4d240
 // BSDynamicObjectQueryManager::`dynamic initializer for 'Data''   bsdynamicobjectquerymanager.cpp:204
@@ -2327,41 +2071,6 @@ int BSDynamicObjectQueryManager_init_JobDataA()
 }
 }   // namespace f4m_142b4d2d0
 
-// @f4 0x142b4d370
-// BSDynamicObjectQueryManager::`dynamic initializer for 'JobListNameC''   bsdynamicobjectquerymanager.cpp:22
-namespace f4m_142b4d380 {
-class BSFixedString;
-
-extern BSFixedString JobListNameC_f;
-extern BSFixedString* BSFixedString_ctor(BSFixedString* string, const char* text);
-extern int atexit_f(void (*callback)());
-extern void BSDynamicObjectQueryManager_destroy_JobListNameC();
-
-// src: The initializer's string literal supplies the name.
-void InitializeBSDynamicObjectQueryManagerFixedString()
-{
-    BSFixedString_ctor(&JobListNameC_f, "BSDynamicObjectQueryManager");
-    atexit_f(BSDynamicObjectQueryManager_destroy_JobListNameC);
-}
-}   // namespace f4m_142b4d380
-
-// @f4 0x142b4d3a0
-// BSDynamicObjectQueryManager::`dynamic initializer for 'QueriesA''   bsdynamicobjectquerymanager.cpp:201
-namespace f4m_142b4d3b0 {
-struct GlobalObject;
-extern GlobalObject DAT_146732728;
-void BSTArrayBase_ctor(GlobalObject* object);
-void BSDynamicObjectQueryManager_destroy_QueriesA();
-int atexit_f(void (*function)());
-
-// Constructs a global object and schedules its destruction.
-int BSDynamicObjectQueryManager_init_QueriesA()
-{
-    BSTArrayBase_ctor(&DAT_146732728);
-    return atexit_f(BSDynamicObjectQueryManager_destroy_QueriesA);
-}
-}   // namespace f4m_142b4d3b0
-
 // @f4 0x142c0a450
 // BSDynamicObjectQueryManager::`dynamic atexit destructor for 'Data''
 namespace f4m_142c0a460 {
@@ -2461,36 +2170,3 @@ void BSDynamicObjectQueryManager_destroy_JobDataA()
     } while (--remaining >= 0);
 }
 }   // namespace f4m_142c0a480
-
-// @f4 0x142c0a530
-// BSDynamicObjectQueryManager::`dynamic atexit destructor for 'JobListNameC''
-namespace f4m_142c0a540 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char JobListNameC_f;
-void BSFixedString_dtor(void *object);
-
-void BSDynamicObjectQueryManager_destroy_JobListNameC() { BSFixedString_dtor(&JobListNameC_f); }
-}   // namespace f4m_142c0a540
-
-// @f4 0x142c0a540
-// BSDynamicObjectQueryManager::`dynamic atexit destructor for 'QueriesA''
-namespace f4m_142c0a550 {
-extern int DAT_146732728;
-extern unsigned char BSDynamicObjectQueryManager_QueriesA[];
-extern void* DAT_146732718;
-void BSTArrayBase_dtor(void*);
-void BSScrapArrayAllocator_Deallocate(void*);
-void BSTArray_DestructItems_2(void*, int, int);
-
-void BSDynamicObjectQueryManager_destroy_QueriesA()
-{
-    if (DAT_146732718 != 0)
-    {
-        BSTArray_DestructItems_2(BSDynamicObjectQueryManager_QueriesA, 0, DAT_146732728);
-        BSScrapArrayAllocator_Deallocate(BSDynamicObjectQueryManager_QueriesA);
-        DAT_146732728 = 0;
-    }
-    BSTArrayBase_dtor(&DAT_146732728);
-}
-}   // namespace f4m_142c0a550

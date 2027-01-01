@@ -684,54 +684,6 @@ BSContainer::ForEachResult LoadRefColDataFunctor::operator()(TESBoundObject* apO
 }
 }   // namespace f4m_1402fe8f0
 
-// @f4 0x1402fea40
-// <lambda_fc72efbd854bd25c192f1686e44bde2e>::operator()   bgsstaticcollection.cpp:358
-namespace f4m_1402fea50 {
-// A reference-counted object: the count at +0x08, the release slot at +0x08.
-// src: reasoned name
-class RefObject {
-public:
-    virtual void slot0();      // +0x00
-    virtual void DeleteThis(); // +0x08
-    long m_iRefCount;          // +0x08
-};
-
-// A raw pointer slot.  src: reasoned name
-struct NiPointer {
-    RefObject* m_pObject;   // +0x00
-};
-
-// The lookup source: the table at +0x00 and two bytes at +0x08/+0x09.
-// src: reasoned name
-struct LookupSource {
-    void* m_pTable0;    // +0x00
-    uint8_t m_uc8;      // +0x08
-    uint8_t m_uc9;      // +0x09
-};
-
-// Looks the object up.  src: traced callee
-extern "C" RefObject* BGSStaticCollection_Build3D(void* pTable, uint8_t uc9, uint8_t uc8);
-
-// Stores the looked-up object into the slot, keeping the reference counts.
-// src: reasoned name
-void lambda_fc72efbd_op_call(LookupSource* self, NiPointer* pOut)
-{
-    RefObject* pNew = BGSStaticCollection_Build3D(self->m_pTable0, self->m_uc9, self->m_uc8);
-
-    RefObject* pOld = pOut->m_pObject;
-    if (pOld != pNew)
-    {
-        if (pNew != NULL)
-            _InterlockedIncrement(&pNew->m_iRefCount);
-        pOut->m_pObject = pNew;
-
-        if (pOld != NULL &&
-            _InterlockedDecrement(&pOld->m_iRefCount) == 0)
-            pOld->DeleteThis();
-    }
-}
-}   // namespace f4m_1402fea50
-
 // @f4 0x1402feac0
 // <lambda_6d69de543a893de83d0db4a3da61300d>::operator()   bgsstaticcollection.cpp:501
 namespace f4m_1402fead0 {

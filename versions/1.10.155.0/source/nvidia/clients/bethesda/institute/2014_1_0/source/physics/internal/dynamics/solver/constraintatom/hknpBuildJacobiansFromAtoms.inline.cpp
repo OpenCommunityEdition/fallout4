@@ -18,6 +18,7 @@ class __declspec(dllexport) hknpDeformableLinSchema;
 class __declspec(dllexport) hknpStableAngularSchema3d;
 class __declspec(dllexport) hknpStableBallSocketSchema;
 class __declspec(dllexport) hknpStableStiffSpringSchema;
+class __declspec(dllexport) hkpJacobianShiftSolverResultsPointerSchema;
 struct __declspec(dllexport) hknpBridgeConstraintAtom;
 struct __declspec(dllexport) hkp2dAngConstraintAtom;
 struct __declspec(dllexport) hkp3dAngConstraintAtom;
@@ -64,6 +65,7 @@ class __declspec(dllexport) hkSimdFloat32;
 #include "havok/physics/constraintsolver/jacobian/hkpjacobian1dfrictionschema.h"
 #include "havok/physics/constraintsolver/jacobian/hkpjacobian1dpulleyschema.h"
 #include "havok/physics/constraintsolver/jacobian/hkpjacobianelement.h"
+#include "havok/physics/constraintsolver/jacobian/hkpjacobianshiftsolverresultspointerschema.h"
 #include "havok/physics/constraintsolver/jacobian/hkpstableschemas.h"
 #include "havok/physics/physics/dynamics/constraint/bridge/hknpbridgeconstraintatom.h"
 #include "havok/source/common/base/math/symmetricmatrix/hksymmetricmatrix3.h"

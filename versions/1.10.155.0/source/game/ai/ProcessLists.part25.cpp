@@ -11557,29 +11557,6 @@ void ProcessListJobs_init_ActorProcessDataA()
 }
 }   // namespace f4m_142aad220
 
-// @f4 0x142aad270
-// ActorRelativeToPlayer::`dynamic initializer for 'ActorsA''   processlists.cpp:517
-namespace f4m_142aad280 {
-struct FUN_142aad280_Entry
-{
-    uint32_t value;
-    uint32_t unk04;
-};
-
-extern FUN_142aad280_Entry ActorRelativeToPlayer_ActorsA[128];
-
-// Static initialiser: clears the 128 entries.
-void ActorRelativeToPlayer_init_ActorsA()
-{
-    FUN_142aad280_Entry* entry = ActorRelativeToPlayer_ActorsA;
-    for (int32_t i = 0x7f; i >= 0; --i)
-    {
-        entry->value = 0;
-        ++entry;
-    }
-}
-}   // namespace f4m_142aad280
-
 // @f4 0x142aad2f0
 // ProcessListJobs::`dynamic initializer for 'MFJobDataA''   processlists.cpp:1480
 namespace f4m_142aad300 {
@@ -11642,17 +11619,6 @@ void init_PackageLocationsAwaitingPathsA()
 }
 }   // namespace f4m_142aad370
 
-// @f4 0x142aad390
-// `anonymous namespace'::`dynamic initializer for 'ProcessArraysLock''   processlists.cpp:453
-namespace f4m_142aad3a0 {
-extern int DAT_145ac8ed4;
-
-void init_ProcessArraysLock()
-{
-    DAT_145ac8ed4 = 0;
-}
-}   // namespace f4m_142aad3a0
-
 // @f4 0x142aad3a0
 // ProcessListJobs::`dynamic initializer for 'RagdollVelUpdateDataA''   processlists.cpp:1481
 namespace f4m_142aad3b0 {
@@ -11691,17 +11657,6 @@ void ProcessListJobs_init_RagdollVelUpdateDataA()
     atexit_f(ProcessListJobs_destroy_RagdollVelUpdateDataA);
 }
 }   // namespace f4m_142aad3b0
-
-// @f4 0x142aad400
-// `anonymous namespace'::`dynamic initializer for 'TempChangeListLock''   processlists.cpp:450
-namespace f4m_142aad410 {
-extern int DAT_145ac8ecc;
-
-void init_TempChangeListLock()
-{
-    DAT_145ac8ecc = 0;
-}
-}   // namespace f4m_142aad410
 
 // @f4 0x142aadb10
 // `dynamic initializer for 'processListMovementInterfaceSingleton''   processlists.cpp:6134

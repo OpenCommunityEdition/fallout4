@@ -80,24 +80,6 @@ ScaleExtraData* BSNonUniformScaleExtraData_CreateObject()
 }
 }   // namespace f4m_141cff710
 
-// @f4 0x142af59f0
-// `dynamic initializer for 'BSNonUniformScaleExtraData::TagS''   bsnonuniformscaleextradata.cpp:27
-namespace f4m_142af5a00 {
-class BSFixedString;
-
-extern BSFixedString BSNonUniformScaleExtraData_TagS;
-extern BSFixedString* BSFixedString_ctor(BSFixedString* string, const char* text);
-extern int atexit_f(void (*callback)());
-extern void destroy_TagS();
-
-// src: The initializer's string literal supplies the name.
-void InitializeBSNUScaleFixedString()
-{
-    BSFixedString_ctor(&BSNonUniformScaleExtraData_TagS, "BSNUScale");
-    atexit_f(destroy_TagS);
-}
-}   // namespace f4m_142af5a00
-
 // @f4 0x142af5a20
 // `dynamic initializer for 'BSNonUniformScaleExtraData::ms_RTTI''   bsnonuniformscaleextradata.cpp:24
 namespace f4m_142af5a30 {
@@ -113,14 +95,3 @@ void init_ms_RTTI()
     NiRTTI_ctor(&BSNonUniformScaleExtraData_ms_RTTI, "BSNonUniformScaleExtraData", &NiExtraData_ms_RTTI);
 }
 }   // namespace f4m_142af5a30
-
-// @f4 0x142bfec40
-// `dynamic atexit destructor for 'BSNonUniformScaleExtraData::TagS''
-namespace f4m_142bfec50 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char BSNonUniformScaleExtraData_TagS;
-void BSFixedString_dtor(void *object);
-
-void destroy_TagS() { BSFixedString_dtor(&BSNonUniformScaleExtraData_TagS); }
-}   // namespace f4m_142bfec50

@@ -143,38 +143,6 @@ void Loader_1401e6990::ScreenSplatterTextureManager_Update()
 }
 }   // namespace f4m_1401e6990
 
-// @f4 0x1429b3870
-// `dynamic initializer for 'BSSplatterExtraData::ms_RTTI''   screensplatter.cpp:35
-namespace f4m_1429b3880 {
-extern "C" {
-void NiRTTI_ctor(void* a, const char* name, void* c);
-extern uint8_t BSSplatterExtraData_ms_RTTI;
-extern uint8_t NiExtraData_ms_RTTI;
-}
-
-// src: string BSSplatterExtraData; registers this Gamebryo type.
-void RegisterType_BSSplatterExtraData()
-{
-    NiRTTI_ctor(&BSSplatterExtraData_ms_RTTI, "BSSplatterExtraData", &NiExtraData_ms_RTTI);
-}
-}   // namespace f4m_1429b3880
-
-// @f4 0x1429b3890
-// `dynamic initializer for 'BSSplatterExtraData::sTag''   screensplatter.cpp:36
-namespace f4m_1429b38a0 {
-void BSFixedString_ctor(void* object);
-void atexit_f(void (*callback)());
-void destroy_sTag();
-extern uint64_t BSSplatterExtraData_sTag;
-
-// Runs the setup routine on the static object, then hands the completion
-// callback to the registrar.
-void init_sTag() {
-    BSFixedString_ctor(&BSSplatterExtraData_sTag);
-    atexit_f(destroy_sTag);
-}
-}   // namespace f4m_1429b38a0
-
 // @f4 0x1429b38c0
 // `dynamic initializer for 'ScreenSplatter::spRoot''   screensplatter.cpp:62
 namespace f4m_1429b38d0 {
@@ -185,35 +153,6 @@ void* init_spRoot(void) {
     return atexit_f(&destroy_spRoot);
 }
 }   // namespace f4m_1429b38d0
-
-// @f4 0x1429b38d0
-// `dynamic initializer for 'ScreenSplatter::spTextures''   screensplatter.cpp:38
-namespace f4m_1429b38e0 {
-extern void* ScreenSplatter_spTextures;
-extern void* DAT_1458def78;
-extern void* DAT_1458def80;
-void atexit_f(void (*)());
-void destroy_spTextures();
-
-void init_spTextures()
-{
-    ScreenSplatter_spTextures = 0;
-    DAT_1458def78 = 0;
-    DAT_1458def80 = 0;
-    atexit_f(destroy_spTextures);
-}
-}   // namespace f4m_1429b38e0
-
-// @f4 0x142b5b290
-// `dynamic atexit destructor for 'BSSplatterExtraData::sTag''
-namespace f4m_142b5b2a0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char BSSplatterExtraData_sTag;
-void BSFixedString_dtor(void *object);
-
-void destroy_sTag_2() { BSFixedString_dtor(&BSSplatterExtraData_sTag); }
-}   // namespace f4m_142b5b2a0
 
 // @f4 0x142b5b2c0
 // `dynamic atexit destructor for 'ScreenSplatter::spRoot''
@@ -233,52 +172,3 @@ void destroy_spRoot_2()
         object->DeleteThis();
 }
 }   // namespace f4m_142b5b2d0
-
-// @f4 0x142b5b2e0
-// `dynamic atexit destructor for 'ScreenSplatter::spTextures''
-namespace f4m_142b5b2f0 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
-
-template <class T>
-class NiPointer
-{
-public:
-	void Release()
-	{
-		if (m_object) {
-			m_object->DecRefCount();
-		}
-	}
-
-	T* m_object;
-};
-
-// A static array of 3 reference-counted pointers; destroy_spTextures is its atexit destructor.
-extern NiPointer<NiRefObject> ScreenSplatter_spTextures[3];
-
-void destroy_spTextures()
-{
-	NiPointer<NiRefObject>* element = ScreenSplatter_spTextures + 3;
-	for (int count = 2; count >= 0; --count) {
-		--element;
-		element->Release();
-	}
-}
-}   // namespace f4m_142b5b2f0

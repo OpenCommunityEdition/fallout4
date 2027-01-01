@@ -1,4 +1,5 @@
 #include <windows.h>
+#include "bscore/bssemaphore.h"
 #include "bscore/memorymanager.h"
 #include "bssystem/bstaskletgroupdata.h"
 #include "bssystem/bstaskletmanager.h"
@@ -6,6 +7,18 @@
 #include "bssystem/win32/bswin32taskletmanager.h"
 
 BSWin32TaskletManager::~BSWin32TaskletManager() {}
+
+void BSWin32TaskletManager::ShutdownAllTasks() {
+    bTerminated = true;
+    if (bSignaled) {
+        for (unsigned int i = 0; i < uiNumThreadsCreated; ++i)
+            StartSemaphore.Signal(1);
+        WaitForMultipleObjects(uiNumThreadsCreated, hThreadHandles, 1, 0xFFFFFFFF);
+    }
+    for (unsigned int j = 0; j < uiNumThreadsCreated; ++j)
+        CloseHandle(hThreadHandles[j]);
+    CloseHandle(hInitThreadHandle);
+}
 
 bool BSWin32TaskletManager::CreateTaskGroupData(BSTaskletGroupData *&apResult) {
     BSWin32TaskletGroupData *pWin32TaskletGroupData = new BSWin32TaskletGroupData;
@@ -15,6 +28,13 @@ bool BSWin32TaskletManager::CreateTaskGroupData(BSTaskletGroupData *&apResult) {
 
 void BSWin32TaskletManager::DestroyTaskGroupData(BSTaskletGroupData *apData) {
     delete apData;
+}
+
+unsigned int BSWin32TaskletManager::ThreadProc(BSWin32TaskletManager *apThis) {
+    apThis->OnStartup();
+    apThis->ProcessQueue();
+    apThis->OnExit();
+    ExitThread(0);
 }
 
 void BSWin32TaskletManager::ResumeTaskletThreads() {

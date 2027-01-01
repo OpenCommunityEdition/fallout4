@@ -1,11 +1,8 @@
 {
 "2": {
-"?Accept@BSListenSocket@f4m_141b678d0@@QEBA?AVBSSocketError@2@AEA_K@Z": "?Accept@BSListenSocket@@QEBA?AVBSSocketError@@AEA_K@Z",
 "?BSListenSocket_Bind@ListenSocket141b67b30@f4m_141b67b30@@QEAAXXZ": "?Bind@BSListenSocket@@IEBAXXZ",
 "?BSListenSocket_Bind@f4m_141b679a0@@YAXPEAUObject@1@@Z": "?Bind@BSListenSocket@@IEBAXXZ",
 "?BSListenSocket_Initialize@f4m_141b679a0@@YAXPEAUObject@1@@Z": "?Initialize@BSListenSocket@@IEAAXXZ",
-"?BSSocketError_NONE@f4m_141b678d0@@3VBSSocketError@1@A": "?NONE@BSSocketError@@2V1@B",
-"?FromPlatformCode@BSSocketError@f4m_141b678d0@@SA?AV12@H@Z": "?FromPlatformCode@BSSocketError@@SA?AV1@H@Z",
 "BSListenSocket_SetOptions": "?SetOptions@BSListenSocket@@IEBAXXZ"
 }
 }

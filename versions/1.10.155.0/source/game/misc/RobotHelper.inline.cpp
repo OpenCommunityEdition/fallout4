@@ -2,6 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 #ifdef BETAVERSION
 namespace RobotMemoryPath { class __declspec(dllexport) WaitForMainMenu; }
+namespace BSPerfBudget { class __declspec(dllexport) FrameCaptured; }
 namespace TACEvents { class __declspec(dllexport) TACEvent; }
 #endif
 

@@ -4,16 +4,23 @@
 #include "bssystem/bsfixedstring.h"
 #include "gamebryo/corelibs/nianimation/niinterpolator.h"
 #include "gamebryo/corelibs/nianimation/nilookatinterpolator.h"
+#include "gamebryo/corelibs/nianimation/niquattransform.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/niavobjectpalette.h"
 #include "gamebryo/corelibs/nimain/nicloningprocess.h"
+#include "gamebryo/corelibs/nimain/niflags.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
+#include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
 #include "gamebryo/corelibs/nisystem/nibinarystream.h"
 
 #undef BS_FILE
 #define BS_FILE "NiLookAtInterpolator.cpp"
 extern __declspec(thread) MEM_CONTEXT etMemContextS;
+
+NiLookAtInterpolator::~NiLookAtInterpolator() {
+    m_kLookAtName = BSFixedString::QEmptyString();
+}
 
 bool NiLookAtInterpolator::IsTransformValueSupported() const {
     return true;
@@ -31,6 +38,17 @@ void NiLookAtInterpolator::GuaranteeTimeRange(float fStartTime, float fEndTime) 
         if (m_aspInterpolators[i])
             m_aspInterpolators[i]->GuaranteeTimeRange(fStartTime, fEndTime);
     }
+}
+
+NiInterpolator *NiLookAtInterpolator::GetSequenceInterpolator(float aStartTime, float aEndTime) {
+    NiInterpolator *ptmp = NiInterpolator::GetSequenceInterpolator(aStartTime, aEndTime);
+    if (ptmp) {
+        for (int i = 0; i < 3; ++i) {
+            if (m_aspInterpolators[i])
+                static_cast<NiLookAtInterpolator *>(ptmp)->m_aspInterpolators[i] = m_aspInterpolators[i]->GetSequenceInterpolator(aStartTime, aEndTime);
+        }
+    }
+    return ptmp;
 }
 
 void NiLookAtInterpolator::SetLookAtName(const BSFixedString &kName) {
@@ -108,4 +126,26 @@ void NiLookAtInterpolator::SaveBinary(NiStream &kStream) {
     m_kTransformValue.SaveBinary(kStream);
     for (unsigned int i = 0; i < 3; ++i)
         kStream.SaveLinkID(m_aspInterpolators[i]);
+}
+
+bool NiLookAtInterpolator::IsEqual(NiObject *pkObject) {
+    if (!NiInterpolator::IsEqual(pkObject))
+        return false;
+    if (m_uFlags != static_cast<NiLookAtInterpolator *>(pkObject)->m_uFlags)
+        return false;
+    if ((m_pkLookAt && !static_cast<NiLookAtInterpolator *>(pkObject)->m_pkLookAt) || (!m_pkLookAt
+        && static_cast<NiLookAtInterpolator *>(pkObject)->m_pkLookAt))
+        return false;
+    if (m_pkLookAt && static_cast<NiLookAtInterpolator *>(pkObject)->m_pkLookAt
+        && !m_pkLookAt->IsEqual(static_cast<NiLookAtInterpolator *>(pkObject)->m_pkLookAt))
+        return false;
+    if (m_kTransformValue != static_cast<NiLookAtInterpolator *>(pkObject)->m_kTransformValue)
+        return false;
+    for (unsigned int ui = 0; ui < 3; ++ui) {
+        NiInterpolator *pkDestInterp = m_aspInterpolators[ui];
+        NiInterpolator *pkInterp = static_cast<NiLookAtInterpolator *>(pkObject)->m_aspInterpolators[ui];
+        if ((pkDestInterp && (!pkInterp || !pkDestInterp->IsEqual(pkInterp))) || (!pkDestInterp && pkInterp))
+            return false;
+    }
+    return true;
 }

@@ -484,32 +484,6 @@ void* init_MaxKeyValue_4(void) {
 }
 }   // namespace f4m_142a67e70
 
-// @f4 0x142a67e80
-// `anonymous namespace'::`dynamic initializer for 'fInclusiveSpanC''   bgsautowater.cpp:40
-namespace f4m_142a67e90 {
-extern float fVertSpanC_f;
-extern float fInclusiveSpanC_f;
-
-// Derives one global setting from another at startup.
-void init_fInclusiveSpanC()
-{
-    fInclusiveSpanC_f = fVertSpanC_f * 1.5f;
-}
-}   // namespace f4m_142a67e90
-
-// @f4 0x142a67ea0
-// `anonymous namespace'::`dynamic initializer for 'fVertSpanC''   bgsautowater.cpp:37
-namespace f4m_142a67eb0 {
-extern float CELL_WIDTH_FLOAT;
-extern float DAT_142d02434;
-extern float fVertSpanC_f;
-
-void init_fVertSpanC()
-{
-	fVertSpanC_f = DAT_142d02434 * CELL_WIDTH_FLOAT;
-}
-}   // namespace f4m_142a67eb0
-
 // @f4 0x142bbf2c0
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSRes
 namespace f4m_142bbf2d0 {

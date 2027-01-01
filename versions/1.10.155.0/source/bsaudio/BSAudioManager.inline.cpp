@@ -882,6 +882,7 @@ template struct Emit<unsigned int (*)(unsigned int *, unsigned int), &BSAtomicAd
 template void BSTArray<BSAudioDebugDataEntry, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTObjectArena<BSGameSound *, BSTObjectArenaScrapAlloc, 32>::ClearFront(bool);
 template void BSTArray<BSAudioDebugDataEntry, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
+template struct Emit<void (BSGameSound::*)(const BSFixedString &), &BSGameSound::SetDebugID>;
 #endif
 
 // Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.

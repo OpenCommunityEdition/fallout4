@@ -3,10 +3,5 @@
 "??0hkDisplayPlane@f4m_141aaa700@@QEAA@AEBVhkVector4f@@000@Z": "??0hkDisplayPlane@@QEAA@AEBVhkVector4f@@000@Z",
 "??_7hkDisplayGeometry@f4m_141aaa700@@6B@": "??_7hkDisplayGeometry@@6B@",
 "??_7hkDisplayPlane@f4m_141aaa700@@6B@": "??_7hkDisplayPlane@@6B@"
-},
-"3": {
-"??_7hkGeometry@f4m_141aaa830@@6B@": "??_7hkGeometry@@6B@",
-"?createPlaneGeometry@hkGeometryUtils@f4m_141aaa830@@SAXAEBVhkVector4f@@000AEAUhkGeometry@2@@Z": "?createPlaneGeometry@hkGeometryUtils@@SAXAEBVhkVector4f@@000AEAUhkGeometry@@@Z",
-"?getWireframeGeometry@hkDisplayPlane@f4m_141aaa830@@UEAAXAEAV?$hkArrayBase@VhkVector4f@@@@AEAVhkMemoryAllocator@@@Z": "?getWireframeGeometry@hkDisplayPlane@@UEAAXAEAV?$hkArrayBase@VhkVector4f@@@@AEAVhkMemoryAllocator@@@Z"
 }
 }

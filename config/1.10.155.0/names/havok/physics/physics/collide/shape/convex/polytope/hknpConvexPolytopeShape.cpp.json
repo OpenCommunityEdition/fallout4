@@ -51,10 +51,6 @@
 "?linearLimit_f@@3T__m128@@B": "linearLimit"
 },
 "6": {
-"??0hknpConvexPolytopeShape@f4m_1416553d0@@QEAA@VhkFinishLoadedObjectFlag@1@@Z": "??0hknpConvexPolytopeShape@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
-"??0hknpConvexShape@f4m_1416553d0@@QEAA@VhkFinishLoadedObjectFlag@1@@Z": "??0hknpConvexShape@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
-"??_7hknpConvexPolytopeShape@f4m_1416553d0@@6B@": "??_7hknpConvexPolytopeShape@@6B@",
-"?DAT_142dbf83c@f4m_141655c40@@3MA": "__real@3bc9d9b5",
 "?DAT_143828660@f4m_1416580c0@@3UData16_1416580c0@1@A": "?g_vectorfConstants@@3QBT__m128@@B+0x210",
 "?_hkcdPointConvex@hkcdDistancePointConvex@f4m_141655cd0@@CA_NAEBVhkVector4f@@PEIBV3@HAEBVhkSimdFloat32@@HAEAV3@3AEAV4@AEAH@Z": "?_hkcdPointConvex@hkcdDistancePointConvex@@CA_NAEBVhkVector4f@@PEIBV2@HAEBVhkSimdFloat32@@HAEAV2@3AEAV3@AEAH@Z",
 "?checkForDegenerateTriangles@?A0x@f4m_141656e30@@YA_NPEBVhkgpConvexHull@2@@Z": "`anonymous namespace'::checkForDegenerateTriangles",
@@ -70,10 +66,7 @@
 "?hkcdDistancePointConvex_hkcdPointConvex@f4m_1416580c0@@YAXPEAX00PEBUData16_1416580c0@1@H000PEAU21@@Z": "?_hkcdPointConvex@hkcdDistancePointConvex@@CA_NAEBVhkVector4f@@PEIBV2@HAEBVhkSimdFloat32@@HAEAV2@3AEAV3@AEAH@Z",
 "?hkcdDistancePointConvex_hkcdPointConvexApprox@f4m_1416580c0@@YAXPEAX00000@Z": "?hkcdPointConvexApprox@hkcdDistancePointConvex@@SA_NAEBVhkVector4f@@PEIBV2@HAEAV2@2AEAVhkSimdFloat32@@@Z",
 "?hknpConvexPolytopeShape_allocateConvexPolytopeShape@f4m_141657a30@@YAX_K000PEAI@Z": "?allocateConvexPolytopeShape@hknpConvexPolytopeShape@@KAPEAXHHHHAEAH@Z",
-"?hknpConvexPolytopeShape_calcConvexPolytopeShapeSize@f4m_141655e10@@YAHHHHH@Z": "?calcConvexPolytopeShapeSize@hknpConvexPolytopeShape@@SAHHHHH@Z",
 "?hknpConvexPolytopeShape_calcConvexPolytopeShapeSize@f4m_141657a30@@YA_KXZ": "?calcConvexPolytopeShapeSize@hknpConvexPolytopeShape@@SAHHHHH@Z",
-"?hknpConvexPolytopeShape_calcMinAngleBetweenFaces@hknpConvexPolytopeShape@f4m_141655c40@@QEBAMXZ": "?calcMinAngleBetweenFaces@hknpConvexPolytopeShape@@UEBAMXZ",
-"?hknpConvexPolytopeShape_calcSize@f4m_141655410@@YAIPEAULayout_141655410@1@@Z": "?calcSize@hknpConvexPolytopeShape@@UEBAHXZ",
 "?isDegenerate@hkcdTriangleUtil@f4m_141656e30@@YAIAEBVhkVector4f@2@00AEBVhkSimdFloat32@2@@Z": "?isDegenerate@hkcdTriangleUtil@@YAIAEBVhkVector4f@@00AEBVhkSimdFloat32@@@Z",
 "?s_indexMask@f4m_141655490@@3QBEB": "s_indexMask",
 "hkContainerHeapAllocator_s_alloc": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A"

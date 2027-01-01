@@ -12,12 +12,13 @@ class __declspec(dllexport) hkpConvexListShape;
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/base/types/hktrait.h"
 #include "havok/source/common/base/container/array/hkarray.h"
-#include "havok/source/common/base/math/vector/hkfourtransposedpointsf.h"
 
 __m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
 __m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
 
 template int hkVector4f::getIndexOfMinComponent<3>() const;
+
+
 
 
 

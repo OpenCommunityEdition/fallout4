@@ -511,15 +511,3 @@ BSEventNotifyControl AnimationFileListener::ProcessEvent(const BSResource::Archi
     return BSEventNotifyControl_kContinue;
 }
 }   // namespace f4m_1414af6e0
-
-// @f4 0x142adfbd0
-// `anonymous namespace'::`dynamic initializer for 'DirectoryFileSC''   bsanimationsystemutils.cpp:133
-namespace f4m_142adfbe0 {
-extern unsigned char DirectoryFileSC_f[];
-void BSResource_ID_ctor(void*, const char*);
-
-void init_DirectoryFileSC()
-{
-    BSResource_ID_ctor(DirectoryFileSC_f, "DirList.txt");
-}
-}   // namespace f4m_142adfbe0

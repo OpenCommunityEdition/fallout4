@@ -1,3 +1,5 @@
+#include "bscore/bscoremath.h"
+#include "bscore/bsspinlock.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bstevent.h"
@@ -35,6 +37,8 @@ namespace { void ResetAllToggles(); }
 namespace BSTextureStreamer { bool SubmitBatch(TextureModifyBatch &); }
 namespace BSTextureStreamer { bool TryAddToBatch(TextureModifyBatch &, NiTexture *, volatile unsigned int *, unsigned int &, unsigned int); }
 extern NiPointer<PlayerCharacter> pPlayer;
+unsigned int GetDesiredDegradeLevel(const NiPoint3 &arLocation, float afAdditionalRadius);
+namespace { extern float fLevelDistancesDegrade[]; }
 
 #ifdef BETAVERSION
 int BSsprintf(char *, unsigned __int64, const char *, ...);
@@ -50,6 +54,7 @@ SettingT<INISettingCollection> iTextureUpgradeDistance0("iTextureUpgradeDistance
 SettingT<INISettingCollection> iTextureUpgradeDistance1("iTextureUpgradeDistance1:General", 1200);
 SettingT<INISettingCollection> fTextureUpgradeDisabledMinSpeed("fTextureUpgradeDisabledMinSpeed:General", 600.0f);
 SettingT<INISettingCollection> bDegradeDetachedTextures("bDegradeDetachedTextures:General", true);
+BSTArray<unsigned int, BSTArrayHeapAllocator> DetachedCellIDA[2];
 
 }  // namespace
 
@@ -60,6 +65,12 @@ BSEventNotifyControl CellDetachWatcher::ProcessEvent(const CellAttachDetachEvent
     }
     return Continue;
 }
+
+namespace {
+
+BSSpinLock TextureUpdateInProgress;
+
+}  // namespace
 
 TextureUpdateStage::TextureUpdateStage(const char *apName) {}
 
@@ -80,6 +91,22 @@ const NiPoint3 &TextureUpdateStage::QWorldCenter() {
 }
 
 #ifdef BETAVERSION
+unsigned int TextureUpdateStage::QIterTotal() const {
+    return uiIterTotal;
+}
+
+unsigned int TextureUpdateStage::QProcessedCount() const {
+    return uiProcessedCount;
+}
+
+unsigned int TextureUpdateStage::QFrameCount() const {
+    return uiFrameCount;
+}
+
+const char *TextureUpdateStage::QStageName() const {
+    return pStageName;
+}
+
 void TextureUpdateStage::GetDescription(char *apBuffer, unsigned int auiBufferSize) const {
     BSsprintf(apBuffer, auiBufferSize, "%s-F:%03u, C:%04u, P:%04u", pStageName, uiFrameCount, uiIterTotal, uiProcessedCount);
 }
@@ -143,6 +170,12 @@ void TextureUpdateStage::ResetBatch() {
     bBatchSubmitted = false;
 }
 
+#ifdef BETAVERSION
+void TextureUpdateStage::AddObjects(unsigned int auiObjects) {
+    uiObjectTotalS += auiObjects;
+}
+#endif
+
 void TextureUpdateStage::AddFrame() {
     ++uiFrameS;
 }
@@ -157,7 +190,28 @@ void TextureUpdateStage::FinishStage() {
 }
 #endif
 
+unsigned int GetDesiredDegradeLevel(const NiPoint3 &arLocation, float afAdditionalRadius) {
+    unsigned int uiret = 0;
+    if (pPlayer && pPlayer->QShouldUseHighSpeedLoading()) {
+        uiret = 2;
+    } else {
+        NiPoint3 vector;
+        vector = arLocation - TextureUpdateStage::QWorldCenter();
+        const float fdistance = vector.Length() - afAdditionalRadius;
+        for (; uiret < 2; ++uiret) {
+            if (fdistance <= fLevelDistancesDegrade[uiret])
+                break;
+        }
+    }
+    return uiret;
+}
+
 SettingT<INISettingCollection> TextureUpdateStage::bUseTextureUpgrade("bUseTextureUpgrade:LOD", true);
+BSTextureStreamer::TextureModifyBatch TextureUpdateStage::TextureBatch;
+
+ProcessObjects::ProcessObjects(const char *apName, bool abDegradeAll)
+    : TextureUpdateStage(apName), pPlayer3d(nullptr), pPlayer3d1stPerson(nullptr), uiWantState(0), bDegradeAll(abDegradeAll), bForceUpgrade(false),
+      bNoUpgrade(false), bCalculateWantState(true), AdditionalDegrade(0) {}
 
 ProcessObjects::~ProcessObjects() {}
 
@@ -180,11 +234,25 @@ void ProcessObjects::ResetFrame() {
     pPlayer3d1stPerson = pPlayer->Get3D(true);
 }
 
+void ProcessObjects::FinishStage() {
+#ifdef BETAVERSION
+    AddObjects(uiIterTotal);
+#endif
+    TextureUpdateStage::FinishStage();
+    NextStage();
+}
+
+ProcessObjectsDetached::ProcessObjectsDetached() : ProcessObjects("Detached", true) {}
+
+ProcessObjects1::ProcessObjects1() : ProcessObjects("Objects1", false) {}
+
 ProcessObjects1::~ProcessObjects1() {}
 
 BSVisit::BSVisitControl ProcessObjects1::Run() {
     return UpdateRec(Main::ObjectLODNode());
 }
+
+ProcessObjects2::ProcessObjects2() : ProcessObjects("Objects2", false) {}
 
 ProcessObjects2::~ProcessObjects2() {}
 
@@ -198,6 +266,8 @@ BSVisit::BSVisitControl ProcessObjects2::Run() {
     return BSVisit::Continue;
 }
 
+ProcessObjects3::ProcessObjects3() : ProcessObjects("Objects3", false) {}
+
 ProcessObjects3::~ProcessObjects3() {}
 
 BSVisit::BSVisitControl ProcessObjects3::Run() {
@@ -210,9 +280,19 @@ BSVisit::BSVisitControl ProcessObjects3::Run() {
     return BSVisit::Continue;
 }
 
+ProcessObjects4::ProcessObjects4() : ProcessObjects("Objects4", false) {}
+
 ProcessObjects4::~ProcessObjects4() {}
 
+ProcessObjectsLOD::ProcessObjectsLOD() : ProcessObjects("LOD", false) {
+    bCalculateWantState = false;
+}
+
 ProcessObjectsLOD::~ProcessObjectsLOD() {}
+
+ProcessObjectsGrass::ProcessObjectsGrass() : ProcessObjects("Grass", false) {
+    bCalculateWantState = false;
+}
 
 ProcessObjectsGrass::~ProcessObjectsGrass() {}
 
@@ -226,6 +306,10 @@ BSVisit::BSVisitControl ProcessObjectsGrass::Run() {
     }
     return BSVisit::Continue;
 }
+
+ProcessObjectsDecals::ProcessObjectsDecals() : ProcessObjects("Decal", false) {}
+
+TextureUpdateStart::TextureUpdateStart() : TextureUpdateStage("Start") {}
 
 bool TextureUpdateStart::Update() {
     bool bResult = true;
@@ -244,6 +328,8 @@ bool TextureUpdateStart::Update() {
     return bResult;
 }
 
+TextureUpdateDone::TextureUpdateDone() : TextureUpdateStage("Done") {}
+
 bool TextureUpdateDone::Update() {
     bBatchSubmitted |= BSTextureStreamer::SubmitBatch(*pCurTextureBatch);
     if (bBatchSubmitted) {
@@ -259,8 +345,7 @@ bool TextureUpdateDone::Update() {
 
 void TextureUpdateStage::NextStage() {
     ++uiUpdateStageS;
-    if (uiFuncCountS != 0 && uiUpdateStageS >= uiFuncCountS)
-        uiUpdateStageS %= uiFuncCountS;
+    BSWrap(uiUpdateStageS, 0, uiFuncCountS);
 }
 
 void TextureUpdateStage::Reset() {

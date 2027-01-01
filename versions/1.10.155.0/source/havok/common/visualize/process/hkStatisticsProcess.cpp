@@ -5,3 +5,5 @@
 void hkStatisticsProcess::registerProcess() {
     m_tag = hkSingleton<hkProcessFactory>::s_instance->registerProcess("Statistics", create);
 }
+
+hkStatisticsProcess::~hkStatisticsProcess() {}

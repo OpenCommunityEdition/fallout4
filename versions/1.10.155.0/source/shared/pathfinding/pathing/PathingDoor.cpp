@@ -2,11 +2,14 @@
 #include "bsmain/xinisetting.h"
 #include "bspathfinding/bspathinglocation.h"
 #include "bspathfinding/bspathingnumericidvisitor.h"
+#include "shared/formcomponents/tesformdef.h"
 #include "shared/pathfinding/pathing/pathingdoor.h"
+#include "shared/tesforms/gameplay/bgsdefaultobject.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
 
 namespace {
 
+BGSDefaultObject ExpensivePathingDoorDO_SC("ExpensivePathingDoor_DO", KYWD_ID, "Keyword that marks a door as expensive to path through");
 SettingT<INISettingCollection> fExpensiveDoorCost("fExpensiveDoorCost:Pathfinding", 30000.0f);
 
 }  // namespace

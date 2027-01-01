@@ -297,6 +297,13 @@ void DimTypeToWidget(IBSTextWidget &arWidget, const unsigned int auiTypeFlags) {
         arWidget.SetText("2D", false);
 }
 
+void CharStarToWidget(IBSTextWidget &arWidget, const char *apText) {
+    if (!apText)
+        arWidget.SetText("", false);
+    else
+        arWidget.SetText(apText, false);
+}
+
 void ByteSizeToKbWidget(IBSTextWidget &arWidget, const unsigned int auiSize) {
     char buf[40];
     BSsprintf(buf, sizeof(buf), "%ukb", auiSize / 1024);

@@ -11,6 +11,7 @@
 #include "havok/common/base/object/hkbaseobject.h"
 #include "havok/common/base/object/hkreferencedobject.h"
 #include "havok/physics/constraint/data/wrapper/hkpwrappedconstraintdata.h"
+#include "havok/physics2012/dynamics/constraint/malleable/hkpmalleableconstraintdata.h"
 #include "havok/source/physics/constraint/data/hkpconstraintdata.h"
 #include "havok/source/physics2012/dynamics/constraint/malleable/hkpmalleableconstraintdata.h"
 
@@ -26,6 +27,12 @@ void ahkpMalleableConstraintData::SetChild(hkpConstraintData *apData) {
     if (m_constraintData)
         m_constraintData->removeReference();
     m_constraintData = apData;
+}
+
+void hkMalleableConstraintCinfo::SetStrength(float afStrength) {
+    hkpMalleableConstraintData *pdata = static_cast<hkpMalleableConstraintData *>(pData);
+    if (pdata)
+        pdata->setStrength(afStrength);
 }
 
 float hkMalleableConstraintCinfo::GetStrength() {

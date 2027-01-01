@@ -64,36 +64,6 @@ void hkVtableClassRegistry_registerList(Context_1417fb200* context, Item_1417fb2
 }
 }   // namespace f4m_1417fb200
 
-// @f4 0x1417fb250
-// hkVtableClassRegistry::merge   hkvtableclassregistry.cpp:55
-namespace f4m_1417fb260 {
-class hkVtableClassRegistry : public hkReferencedObject, public hkSingleton<hkVtableClassRegistry>
-{
-public:
-    virtual void registerVtable(const void* vtable, const hkClass* klass);
-    virtual const hkClass* getClassFromVtable(const void* vtable);
-    virtual const hkClass* getClassFromVirtualInstance(const void* obj) const;
-    virtual void getClasses(hkArray<const hkClass*>& classes) const;
-
-    void merge(const hkVtableClassRegistry& mergeFrom);
-
-protected:
-    hkPointerMap<const void*, const hkClass*> m_map;
-};
-
-// Merges all entries from mergeFrom, overwriting local entries.
-// src: PC_PDB_2019 0x1417fb260
-void hkVtableClassRegistry::merge(const hkVtableClassRegistry& mergeFrom)
-{
-    hkPointerMap<const void*, const hkClass*>::Iterator iter = mergeFrom.m_map.getIterator();
-    while (mergeFrom.m_map.isValid(iter))
-    {
-        m_map.insert(mergeFrom.m_map.getKey(iter), mergeFrom.m_map.getValue(iter));
-        iter = mergeFrom.m_map.getNext(iter);
-    }
-}
-}   // namespace f4m_1417fb260
-
 // @f4 0x1417fb320
 // hkVtableClassRegistrycreate   hkvtableclassregistry.cpp:68
 namespace f4m_1417fb330 {

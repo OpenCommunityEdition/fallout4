@@ -45,25 +45,6 @@ void Saver_141c4d130::NiBoolKey_SaveBinary(Data_141c4d130* data)
 }
 }   // namespace f4m_141c4d130
 
-// @f4 0x141c4d170
-// NiBoolKey::Equal   niboolkey.cpp:133
-namespace f4m_141c4d180 {
-// A value carrying a float key and a trailing one-byte flag.
-struct FloatKeyedValue {
-    float key;
-    uint8_t flag;
-};
-
-bool NiAnimationKey_Equal(const FloatKeyedValue* lhs, const FloatKeyedValue* rhs);
-
-// Equal when the float keys match and the trailing flags match.
-bool NiBoolKey_Equal(const FloatKeyedValue* lhs, const FloatKeyedValue* rhs) {
-    if (!NiAnimationKey_Equal(lhs, rhs))
-        return false;
-    return lhs->flag == rhs->flag;
-}
-}   // namespace f4m_141c4d180
-
 // @f4 0x141c4d3a0
 // NiBoolKey::GenInterpDefault   niboolkey.cpp:106
 namespace f4m_141c4d3b0 {

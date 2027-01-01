@@ -16,7 +16,6 @@
 "5": {
 "?DAT_143828650@f4m_142013260@@3T__m128@@B": "?g_vectorfConstants@@3QBT__m128@@B+0x200",
 "?computeLinearDirection@hkaParameterizeAnimationUtil@f4m_142013490@@SAXPEBVhkaAnimatedReferenceFrame@2@AEBVhkVector4f@@1AEAM@Z": "?computeLinearDirection@hkaParameterizeAnimationUtil@@SAXPEBVhkaAnimatedReferenceFrame@@AEBVhkVector4f@@1AEAM@Z",
-"?computeLinearSpeed@hkaParameterizeAnimationUtil@f4m_142013390@@SAXPEBVhkaAnimatedReferenceFrame@2@AEAM@Z": "?computeLinearSpeed@hkaParameterizeAnimationUtil@@SAXPEBVhkaAnimatedReferenceFrame@@AEAM@Z",
 "?computeTurnSpeed@hkaParameterizeAnimationUtil@f4m_142013cf0@@SAXMMMAEAM0@Z": "?computeTurnSpeed@hkaParameterizeAnimationUtil@@SAXMMMAEAM0@Z",
 "?project@hkaParameterizeAnimationUtil@f4m_142013260@@SAXAEBUMotionExtractionOptions@hkaDefaultAnimatedReferenceFrame@2@AEBVhkQsTransformf@@AEAV5@@Z": "?project@hkaParameterizeAnimationUtil@@SAXAEBUMotionExtractionOptions@hkaDefaultAnimatedReferenceFrame@@AEBVhkQsTransformf@@AEAV4@@Z",
 "?sampleReferenceFrame_1420130d0@f4m_1420130d0@@YA?AVhkQsTransformf@@MPEBV2@HM@Z": "?sampleReferenceFrame@hkaParameterizeAnimationUtil@@SA?AVhkQsTransformf@@MPEBV2@HM@Z"

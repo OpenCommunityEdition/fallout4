@@ -383,57 +383,6 @@ void TESDataHandler::ForEachFormOfType(ENUM_FORM_ID aeType, Functor& arFunc)
 template void TESDataHandler::ForEachFormOfType(ENUM_FORM_ID, UnderwaterCategoryManipulator&);
 }   // namespace f4m_1407d4ab0
 
-// @f4 0x1407d53e0
-// BSTSmallArray<NiPoint3,9>::~BSTSmallArray<NiPoint3,9>
-namespace f4m_1407d53f0 {
-// BSTSmallArray_dtor: the destructor body of a small array: frees its block and zeroes the count if it has one, then destroys the BSTArrayBase part (BSTArrayBase_dtor).
-// src: reasoned (the shape of BSTArray with a small-array allocator; BSTArrayBase from the shared header)
-
-// The allocator: bit 31 of its word says the inline buffer is in use; otherwise +0x08 holds the heap block.
-struct SmallArrayAllocator_1407d53f0 {
-    void* Data() { return (flags & 0x80000000) ? static_cast<void*>(&local) : heap; }
-    void  BSTSmallArrayHeapAllocatorCore_Deallocate();  // frees the block
-
-    uint32_t flags;  // 00
-    uint32_t unk04;  // 04
-    union {
-        void*    heap;   // 08
-        uint64_t local;  // 08, the start of the inline buffer
-    };
-    uint64_t buffer10;  // 10
-    uint64_t buffer18;  // 18
-    uint64_t buffer20;  // 20
-    uint64_t buffer28;  // 28
-    uint64_t buffer30;  // 30
-    uint64_t buffer38;  // 38
-    uint64_t buffer40;  // 40
-    uint64_t buffer48;  // 48
-    uint64_t buffer50;  // 50
-    uint64_t buffer58;  // 58
-    uint64_t buffer60;  // 60
-    uint64_t buffer68;  // 68
-    uint64_t buffer70;  // 70
-};
-
-void BSTArrayBase_dtor(BSTArrayBase* a_base);  // BSTArrayBase's destructor
-
-struct SmallArray_1407d53f0 {
-    void BSTSmallArray_dtor();
-
-    SmallArrayAllocator_1407d53f0 allocator;  // 00
-    BSTArrayBase              base;       // 78
-};
-
-void SmallArray_1407d53f0::BSTSmallArray_dtor()
-{
-    if (allocator.Data()) {
-        allocator.BSTSmallArrayHeapAllocatorCore_Deallocate();
-        base.size = 0;
-    }
-    BSTArrayBase_dtor(&base);
-}
-}   // namespace f4m_1407d53f0
-
 // @f4 0x1407d54d0
 // `anonymous namespace'::SoundIDReleaseFunc::operator()   bgswateraudio.cpp:81
 namespace f4m_1407d54e0 {
@@ -619,17 +568,6 @@ void* init_MaxKeyValue_4(void) {
 }
 }   // namespace f4m_142a67f00
 
-// @f4 0x142a67f00
-// `anonymous namespace'::`dynamic initializer for 'AudioRegistrationLock''   bgswateraudio.cpp:70
-namespace f4m_142a67f10 {
-extern uint32_t DAT_145a57a14;
-
-void init_AudioRegistrationLock()
-{
-    DAT_145a57a14 = 0;
-}
-}   // namespace f4m_142a67f10
-
 // @f4 0x142a67f20
 // `anonymous namespace'::`dynamic initializer for 'LastPosition''   bgswateraudio.cpp:59
 namespace f4m_142a67f30 {
@@ -659,40 +597,6 @@ void* init_PlacedWaterEmittersA(void) {
 }
 }   // namespace f4m_142a67f70
 
-// @f4 0x142a67f70
-// `anonymous namespace'::`dynamic initializer for 'SoundNodeNameC''   bgswateraudio.cpp:73
-namespace f4m_142a67f80 {
-struct BSFixedString;
-extern BSFixedString SoundNodeNameC_f;
-void BSFixedString_ctor(BSFixedString* string, const char* text);
-void destroy_SoundNodeNameC();
-int atexit_f(void (*function)());
-
-// Builds the global "SoundNode" string and schedules its release.  src: STRING "SoundNode"
-int init_SoundNodeNameC()
-{
-    BSFixedString_ctor(&SoundNodeNameC_f, "SoundNode");
-    return atexit_f(destroy_SoundNodeNameC);
-}
-}   // namespace f4m_142a67f80
-
-// @f4 0x142a67fa0
-// `anonymous namespace'::`dynamic initializer for 'WaterPointsA''   bgswateraudio.cpp:62
-namespace f4m_142a67fb0 {
-struct GlobalObject;
-extern GlobalObject DAT_14374a058;
-void BSTArrayBase_ctor(GlobalObject* object);
-void destroy_WaterPointsA();
-int atexit_f(void (*function)());
-
-// Constructs a global object and schedules its destruction.
-int init_WaterPointsA()
-{
-    BSTArrayBase_ctor(&DAT_14374a058);
-    return atexit_f(destroy_WaterPointsA);
-}
-}   // namespace f4m_142a67fb0
-
 // @f4 0x142bbf300
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSRes
 namespace f4m_142bbf310 {
@@ -713,37 +617,3 @@ void BSTScatterTableBase_dtor(void *object);
 
 void destroy_PlacedWaterEmittersA_2() { BSTScatterTableBase_dtor(&DAT_14374a068); }
 }   // namespace f4m_142bbf320
-
-// @f4 0x142bbf320
-// `anonymous namespace'::`dynamic atexit destructor for 'SoundNodeNameC''
-namespace f4m_142bbf330 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char SoundNodeNameC_f;
-void BSFixedString_dtor(void *object);
-
-void destroy_SoundNodeNameC() { BSFixedString_dtor(&SoundNodeNameC_f); }
-}   // namespace f4m_142bbf330
-
-// @f4 0x142bbf330
-// `anonymous namespace'::`dynamic atexit destructor for 'WaterPointsA''
-namespace f4m_142bbf340 {
-extern uint32_t DAT_143749fe0;
-extern uint64_t DAT_143749fe8;
-extern uint32_t DAT_14374a058;
-
-void BSTArray_DestructItems(uint32_t* object, uint32_t mode, uint32_t value);
-void BSTSmallArrayHeapAllocatorCore_Deallocate(uint32_t* object);
-void BSTArrayBase_dtor(uint32_t* state);
-
-void destroy_WaterPointsA()
-{
-    if ((DAT_143749fe0 & 0x80000000u) != 0 || DAT_143749fe8 != 0)
-    {
-        BSTArray_DestructItems(&DAT_143749fe0, 0, DAT_14374a058);
-        BSTSmallArrayHeapAllocatorCore_Deallocate(&DAT_143749fe0);
-        DAT_14374a058 = 0;
-    }
-    BSTArrayBase_dtor(&DAT_14374a058);
-}
-}   // namespace f4m_142bbf340

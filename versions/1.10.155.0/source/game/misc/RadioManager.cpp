@@ -121,6 +121,7 @@ SettingT<INISettingCollection> fRadioStaleLocInterval("fRadioStaleLocInterval:Ge
 SettingT<INISettingCollection> fRadioMinSignalLevel("fRadioMinSignalLevel:General", 0.05f);
 SettingT<INISettingCollection> uMaxRadioPathSearchesPerFrame("uMaxRadioPathSearchesPerFrame:General", 1u);
 SettingT<INISettingCollection> fRadioPathSearchFailTimeMult("fRadioPathSearchFailTimeMult:General", 4.0f);
+BSReadWriteLock RadioStateLock;
 
 bool IsPlayingOrPaused(const BSSoundHandle &arHandle) {
     return arHandle.IsPlaying() || arHandle.IsPaused();

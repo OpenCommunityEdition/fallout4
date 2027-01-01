@@ -5,54 +5,6 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 
-// @f4 0x141c258d0
-// NiFloatExtraDataController::CreateObject   nifloatextradatacontroller.cpp:122
-namespace f4m_141c258e0 {
-extern "C" uint8_t DAT_1438cc980;
-extern "C" uint32_t DAT_1438cce00;
-extern "C" void* DAT_142e1e598[];
-extern "C" void MemoryManager_UpdateInitState(void* mgr, uint32_t* state);
-extern "C" void* MemoryManager_Allocate(void* mgr, size_t size, uint32_t align, bool zero);
-extern "C" void NiExtraDataController_ctor(void* obj);
-extern "C" __declspec(thread) uint32_t etMemContextS;
-
-struct AutoTag_141c258e0 {
-    uint32_t prev;
-    AutoTag_141c258e0(uint32_t v) {
-        prev = etMemContextS;
-        etMemContextS = v;
-    }
-    ~AutoTag_141c258e0() {
-        etMemContextS = prev;
-    }
-};
-
-struct CreatedObj_141c258e0 {
-    void* vtbl;
-};
-
-static inline void* GetMemMgr_141c258e0() {
-    if (DAT_1438cce00 != 2) {
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-    }
-    return &DAT_1438cc980;
-}
-
-// Allocates and initializes a NiFloatExtraDataController instance under TLS tag 0x74.
-// src: reasoned name
-void* Create_NiFloatExtraDataController_141c258e0()
-{
-    AutoTag_141c258e0 guard(0x74);
-    CreatedObj_141c258e0* obj = (CreatedObj_141c258e0*)MemoryManager_Allocate(GetMemMgr_141c258e0(), 0x60, 0, false);
-    if (obj) {
-        NiExtraDataController_ctor(obj);
-        obj->vtbl = DAT_142e1e598;
-        return obj;
-    }
-    return 0;
-}
-}   // namespace f4m_141c258e0
-
 // @f4 0x141c259b0
 // NiFloatExtraDataController::Update   nifloatextradatacontroller.cpp:72
 namespace f4m_141c259c0 {

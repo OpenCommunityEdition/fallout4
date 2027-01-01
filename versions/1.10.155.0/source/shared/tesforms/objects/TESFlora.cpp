@@ -2,6 +2,7 @@
 #include "game/ai/aiprocess.h"
 #include "game/ai/playercharacter.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "shared/formcomponents/baseformcomponent.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesproduceform.h"
 #include "shared/pathfinding/navmesh/navmesh.h"
@@ -13,6 +14,13 @@
 #include "shared/tesforms/world/tesobjectrefr.h"
 
 extern NiPointer<PlayerCharacter> pPlayer;
+namespace { BaseFormComponent *GetComponentsFLOR(TESForm *, unsigned int); }
+
+namespace {
+
+RegisterComponentAccessFunction FLORregister(41, GetComponentsFLOR);
+
+}  // namespace
 
 TESFlora::TESFlora() {
     SetFormType(FLOR_ID);

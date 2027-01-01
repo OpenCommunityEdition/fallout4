@@ -1,9 +1,12 @@
 #include "bsmain/bssegmentdatastorage.h"
 #include "bsmain/bssubindextrishape.h"
+#include "bssystem/bsfixedstring.h"
 #include "gamebryo/corelibs/nimain/bsgeometrysegmentdata.h"
 #include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/niextradata.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
+
+const BSFixedString BSSegmentDataStorage::TagS("SEGDATA");
 
 void BSSegmentDataStorage::ApplyTo(BSSubIndexTriShape *apTarget) const {
     apTarget->SetSegmentData(spSegmentData);

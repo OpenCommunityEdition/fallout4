@@ -5,9 +5,6 @@
 "?hkDisplaySphere_buildIcosahedron@f4m_141928280@@YAXAEAUhkGeometry@1@AEBVhkSimdFloat32@@@Z": "?buildIcosahedron@hkDisplaySphere@@SAXAEAUhkGeometry@@AEBVhkSimdFloat32@@@Z",
 "?subdivideRecursive@f4m_141928280@@YAXAEAUhkGeometry@1@HMH@Z": "_subdivideRecursive"
 },
-"3": {
-"?buildIcosahedron@hkDisplaySphere@f4m_1419284e0@@SAXAEAUhkGeometry@2@AEBVhkSimdFloat32@@@Z": "?buildIcosahedron@hkDisplaySphere@@SAXAEAUhkGeometry@@AEBVhkSimdFloat32@@@Z"
-},
 "4": {
 "??_7hkGeometry@f4m_1419281a0@@6B@": "??_7hkGeometry@@6B@",
 "?_subdivideRecursive@f4m_1419289b0@@YAXPEAUhkGeometry@1@HMH@Z": "_subdivideRecursive",

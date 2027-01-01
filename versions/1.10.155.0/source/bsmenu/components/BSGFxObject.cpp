@@ -1,4 +1,5 @@
 #include "bsmenu/components/bsgfxobject.h"
+#include "bssystem/bsfixedstring.h"
 #include "scaleform/gfx/gfx_player.h"
 #include "scaleform/gfx/gfx_playerimpl.h"
 #include "scaleform/kernel/sf_memory.h"
@@ -9,8 +10,72 @@ BSGFxObject::BSGFxObjectInit::BSGFxObjectInit(const char *apActionScriptClass, S
 
 BSGFxObject::BSGFxObject() {}
 
+namespace {
+
+Scaleform::GFx::Value ConstructActionScriptObject(Scaleform::GFx::Movie &arParentMovie, const BSGFxObject::BSGFxObjectInit &arObjectInit) {
+    Scaleform::GFx::Value kValue;
+    arParentMovie.CreateObject(&kValue, arObjectInit.ActionScriptClass.QString(), arObjectInit.pConstructorParamsA,
+        arObjectInit.ConstructorParamsCount);
+    return kValue;
+}
+
+}  // namespace
+
+Scaleform::GFx::Value BSGFxObject::GetMember(const char *apMemberName) const {
+    Scaleform::GFx::Value gfxMember;
+    GetMember(apMemberName, &gfxMember);
+    return gfxMember;
+}
+
 Scaleform::GFx::Value BSGFxObject::GetMemberObjectByPath(const char *apMemberName) const {
     return AcquireFlashObjectByMemberName(*this, apMemberName);
+}
+
+const char *BSGFxObject::GetMemberString(const char *apMemberName) const {
+    Scaleform::GFx::Value kValue;
+    GetMember(apMemberName, &kValue);
+    return kValue.GetString();
+}
+
+bool BSGFxObject::GetMemberBool(const char *apMemberName) const { return GetMember(apMemberName).GetBool(); }
+
+int BSGFxObject::GetMemberInt(const char *apMemberName) const {
+    Scaleform::GFx::Value gfxMember = GetMember(apMemberName);
+    if (gfxMember.IsUInt())
+        return gfxMember.GetUInt();
+    else if (gfxMember.IsNumber())
+        return static_cast<int>(gfxMember.GetNumber());
+    return gfxMember.GetInt();
+}
+
+unsigned int BSGFxObject::GetMemberUInt(const char *apMemberName) const {
+    Scaleform::GFx::Value gfxMember = GetMember(apMemberName);
+    if (gfxMember.IsInt())
+        return gfxMember.GetInt();
+    else if (gfxMember.IsNumber())
+        return static_cast<unsigned int>(gfxMember.GetNumber());
+    return gfxMember.GetUInt();
+}
+
+float BSGFxObject::GetMemberFloat(const char *apMemberName) const {
+    Scaleform::GFx::Value gfxMember;
+    GetMember(apMemberName, &gfxMember);
+    float fValue;
+    if (gfxMember.IsInt()) {
+        fValue = gfxMember.GetInt();
+    } else if (gfxMember.IsUInt())
+        fValue = static_cast<unsigned int>(gfxMember.GetInt());
+    else
+        fValue = gfxMember.GetNumber();
+    return fValue;
+}
+
+void BSGFxObject::SetMemberBool(const char *apMemberName, bool aValue) {
+    SetMember(apMemberName, Scaleform::GFx::Value(aValue));
+}
+
+void BSGFxObject::SetMemberFloat(const char *apMemberName, float aValue) {
+    SetMember(apMemberName, Scaleform::GFx::Value(static_cast<double>(aValue)));
 }
 
 Scaleform::GFx::Movie &BSGFxObject::GetParentMovie() {

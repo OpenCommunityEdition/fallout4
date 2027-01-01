@@ -16,9 +16,15 @@
 #define BS_FILE "BSScriptInternalScriptFunction.cpp"
 extern BSFixedString sUnknownC;
 
+namespace {
+
+BSFixedString sUnknownC("<unknown>");
+
+}  // namespace
+
 namespace BSScript { namespace Internal {
 
-ScriptFunction::CreationParameters::CreationParameters() : bStatic(false), sSourceFilename(sUnknownC) {}
+
 
 const BSFixedString &ScriptFunction::GetName() const {
     return sName;

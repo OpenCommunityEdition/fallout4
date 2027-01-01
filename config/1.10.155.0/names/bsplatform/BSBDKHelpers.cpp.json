@@ -1,7 +1,5 @@
 {
 "2": {
-"?BSPlatform_ConvertBdk@f4m_14259bdb0@@YAEH@Z": "?ConvertBdk@BSPlatform@@YA?AW4Environment@Gateway@bnet@@W4EnvironmentType@1@@Z",
-"?BSPlatform_GetBDKSortType@f4m_14259beb0@@YAHH@Z": "?GetBDKSortType@BSPlatform@@YA?AW4Sort@UgcType@bnet@@W4SearchOrder@BSSearchParams@1@@Z",
 "?BSPlatform_GetBNetResult@f4m_14259c010@@YAI_K@Z": "?GetBNetResult@BSPlatform@@YA?AW4BNetResult@1@W4BNetError@bnet@@@Z",
 "?BSPlatform_GetBNetResultString@f4m_14259f5a0@@YAPEBDI@Z": "?GetBNetResultString@BSPlatform@@YAPEBDW4BNetResult@1@@Z",
 "?BSPlatform_GetBNetResultUserMessage@f4m_1425a2290@@YAPEBDI@Z": "?GetBNetResultUserMessage@BSPlatform@@YAPEBDW4BNetResult@1@@Z",
@@ -36,7 +34,6 @@
 "?MapExternalStatus@f4m_14259f560@@YAIPEBX@Z": "?GetCurrentPlatform@BSPlatform@@YA?AW4BNetPlatform@1@XZ",
 "?ReverseThreeWayIndex@f4m_14259be10@@YAHH@Z": "?GetBDKPlatform@BSPlatform@@YA?AW4Platform@bnet@@W4BNetPlatform@1@@Z",
 "?SwapOneAndTwo@f4m_14259bff0@@YAHH@Z": "?GetBNetPlatform@BSPlatform@@YA?AW4BNetPlatform@1@W4Platform@bnet@@@Z",
-"?ToBNetUgcFlagReason@f4m_14259be40@@YAHH@Z": "?GetBDKAbuseType@BSPlatform@@YA?AW4AbuseType@UgcType@bnet@@W42BSUserContent@1@@Z",
 "?arrayBNetResultMapping@f4m_14259c010@@3PAUResultMapping@1@A": "arrayBNetResultMapping",
 "?arrayBNetResultMapping_2@f4m_14259f5a0@@3PAUResultName@1@A": "arrayBNetResultMapping",
 "?arrayBNetResultMapping_3@f4m_1425a2290@@3PAUResultName@1@A": "arrayBNetResultMapping",

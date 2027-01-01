@@ -111,44 +111,6 @@ void hknpVehicleLinearCastWheelCollide::init(const hknpVehicleInstance* vehicle)
 }   // namespace f4m_141f9be40
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141f9bf30
-// hknpVehicleLinearCastWheelCollide::createWheelShape   hknpvehiclelinearcastwheelcollide.cpp:103
-namespace f4m_141f9bf40 {
-class hkVector4f {
-public:
-    void set(float x, float y, float z, float w) { m_quad = _mm_setr_ps(x, y, z, w); }
-
-    __m128 m_quad;
-};
-
-class hknpConvexShape;
-
-hknpConvexShape* createCylinderShape(float halfWidth, float radius, int numVertices, const hkVector4f& axis);
-
-class hknpVehicleLinearCastWheelCollide {
-public:
-    hknpConvexShape* createWheelShape(float width, float radius);
-};
-
-// src: PC_PDB_2019 0x141f9bf40 (the cylinder helper lives in an anonymous namespace and keeps its placeholder)
-hknpConvexShape* hknpVehicleLinearCastWheelCollide::createWheelShape(float width, float radius) {
-    hkVector4f up;
-    up.set(0.0f, 0.0f, 1.0f, 0.0f);
-    return createCylinderShape(width * 0.5f, radius, 32, up);
-}
-}   // namespace f4m_141f9bf40
-
-// @f4 0x141f9bf70
-// hknpVehicleLinearCastWheelCollide::setWheelShapes   hknpvehiclelinearcastwheelcollide.cpp:49
-namespace f4m_141f9bf80 {
-class hknpShape:public hkReferencedObject {};
-class hknpVehicleData {public:unsigned __int64 field00,field08,field10,field18;hkUint8 m_numWheels;};
-class hknpVehicleInstance {public:unsigned __int64 field00,field08,field10,field18,field20;hknpVehicleData* m_data;};
-class hknpVehicleLinearCastWheelCollide {public:struct WheelState {unsigned __int64 field00,field08,field10,field18;hknpShape* m_shape;unsigned __int64 field28; unsigned __int64 field30; unsigned __int64 field38; unsigned __int64 field40; unsigned __int64 field48; unsigned __int64 field50; unsigned __int64 field58; unsigned __int64 field60; unsigned __int64 field68; unsigned __int64 field70; unsigned __int64 field78;};unsigned __int64 field00,field08,field10;hkArray<WheelState,hkContainerHeapAllocator> m_wheelStates;void setWheelShapes(hknpVehicleInstance const*,hkArray<hknpShape*,hkContainerHeapAllocator> const&);};
-// src: PC_PDB_2019 0x141f9bf80
-void hknpVehicleLinearCastWheelCollide::setWheelShapes(hknpVehicleInstance const* vehicle,hkArray<hknpShape*,hkContainerHeapAllocator> const& shapes){int numWheels=vehicle->m_data->m_numWheels;m_wheelStates.setSize(numWheels);for(hkUint8 i=0;i<numWheels;++i){m_wheelStates[i].m_shape=shapes[i];shapes[i]->addReference();}}
-}   // namespace f4m_141f9bf80
-
 // @f4 0x141f9c0f0
 // hknpVehicleLinearCastWheelCollide::centerWheelContactPoint   hknpvehiclelinearcastwheelcollide.cpp:365
 namespace f4m_141f9c100 {

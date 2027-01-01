@@ -59,21 +59,6 @@ hclObjectSpaceSkinPNTBOperator::hclObjectSpaceSkinPNTBOperator()
 }
 }   // namespace f4m_141dfee40
 
-// @f4 0x142b0d3f0
-// `dynamic initializer for 'hclObjectSpaceSkinPNTBOperatorClass''   hclobjectspaceskinpntboperatorreflection.cpp:62
-namespace f4m_142b0d400 {
-extern unsigned char hclObjectSpaceSkinPNTBOperatorClass_Members[];
-extern unsigned char hclObjectSpaceSkinOperatorClass[];
-extern unsigned char hclObjectSpaceSkinPNTBOperatorClass_f[];
-
-void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, uint32_t);
-
-void init_hclObjectSpaceSkinPNTBOperatorClass()
-{
-    hkClass_ctor(hclObjectSpaceSkinPNTBOperatorClass_f, "hclObjectSpaceSkinPNTBOperator", hclObjectSpaceSkinOperatorClass, 192, 0, 0, 0, 0, hclObjectSpaceSkinPNTBOperatorClass_Members, 2, 0, 0, 0, 1);
-}
-}   // namespace f4m_142b0d400
-
 // @f4 0x142b0d460
 // `dynamic initializer for 'hclObjectSpaceSkinPNTBOperatorTypeInfo''   hclobjectspaceskinpntboperatorreflection.cpp:104
 namespace f4m_142b0d470 {

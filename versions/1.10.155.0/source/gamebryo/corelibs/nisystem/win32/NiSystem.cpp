@@ -1,4 +1,20 @@
 #include <string.h>
+#include <windows.h>
+
+extern bool bFirst;
+extern _LARGE_INTEGER freq;
+extern _LARGE_INTEGER initial;
+
+float NiGetCurrentTimeInSec() {
+    if (bFirst) {
+        QueryPerformanceFrequency(&freq);
+        QueryPerformanceCounter(&initial);
+        bFirst = false;
+    }
+    _LARGE_INTEGER k_LARGE_INTEGER;
+    QueryPerformanceCounter(&k_LARGE_INTEGER);
+    return static_cast<float>(static_cast<double>(k_LARGE_INTEGER.QuadPart - initial.QuadPart) / static_cast<double>(freq.QuadPart));
+}
 
 void NiStandardizeFilePath(char *pcTempPath) {
     if (pcTempPath) {

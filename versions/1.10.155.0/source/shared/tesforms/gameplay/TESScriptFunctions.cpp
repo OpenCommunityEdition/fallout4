@@ -9,6 +9,7 @@
 #include "bscore/bsscraparray.h"
 #include "bscore/bsstring.h"
 #include "bscore/bstarray.h"
+#include "bscore/bstimer.h"
 #include "bscore/bstscrapfunction.h"
 #include "bscore/bstsingleton.h"
 #include "bscore/memorycontexttracker.h"
@@ -29,6 +30,7 @@
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstsmartpointer.h"
 #include "game/ai/actor.h"
+#include "game/ai/actorequipmanager.h"
 #include "game/ai/aiprocess.h"
 #include "game/ai/combat/combatcontroller.h"
 #include "game/ai/playercharacter.h"
@@ -73,6 +75,7 @@
 #include "shared/formcomponents/tesfullname.h"
 #include "shared/formcomponents/tesleveledlist.h"
 #include "shared/magic/magicitem.h"
+#include "shared/magic/magicsystemdefs.h"
 #include "shared/magic/spellitem.h"
 #include "shared/misc/bgsinventoryitem.h"
 #include "shared/misc/bgsinventorylist.h"
@@ -89,6 +92,7 @@
 #include "shared/tesforms/character/bgsquestinstancetext.h"
 #include "shared/tesforms/character/bgsquestobjective.h"
 #include "shared/tesforms/character/tesactorbase.h"
+#include "shared/tesforms/character/tesclass.h"
 #include "shared/tesforms/character/tesfaction.h"
 #include "shared/tesforms/character/tesidleform.h"
 #include "shared/tesforms/character/tesnpc.h"
@@ -134,6 +138,13 @@ extern TESGlobal *pPlayCredits;
 extern TES *tes;
 extern SettingT<INISettingCollection> bAllowScriptedAutosave;
 extern SettingT<INISettingCollection> bAllowScriptedForceSave;
+extern BSTimer appTimer;
+
+namespace ScriptUtil {
+
+BSTArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, BSTArrayHeapAllocator> LastCreatedReferenceArray;
+
+}  // namespace ScriptUtil
 
 bool Script::UnimplementedFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
                                    TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
@@ -291,6 +302,20 @@ bool Script::HasActorRefOwnerFunction(const SCRIPT_PARAMETER *apParameters, cons
     afReturnValue = 0.0f;
     if (apRefObject->QExtra().HasOwnerRef())
         afReturnValue = 1.0f;
+    return true;
+}
+
+bool Script::IsActionRefFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                 TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                 unsigned int &auiOffset) {
+    afReturnValue = 0.0f;
+    void *pValue = 0;
+    if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pValue))
+        return false;
+    if (apRefObject && pValue && pValue == apRefObject->GetActionRef())
+        afReturnValue = 1.0f;
+    if (m_bSystemOutput)
+        ConsoleLog::QInstance().PrintLine("IsActionRef >> %0.2f", afReturnValue);
     return true;
 }
 
@@ -2407,6 +2432,24 @@ bool Script::SetCombatStyleFunction(const SCRIPT_PARAMETER *apParameters, const 
     return true;
 }
 
+bool Script::SelectPlayerSpellFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                       TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                       unsigned int &auiOffset) {
+    void *pValue = 0;
+    int iValue = 0;
+    if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pValue, &iValue))
+        return false;
+    if (pValue && iValue >= 0 && iValue <= 3) {
+        SpellItem *pSpellItem = dynamic_cast<SpellItem *>(static_cast<TESForm *>(pValue));
+        if (pSpellItem)
+            ActorEquipManager::QInstance().EquipSpell(pPlayer, pSpellItem, static_cast<MagicSystem::CastingSource>(iValue));
+        if (m_bSystemOutput)
+            ConsoleLog::QInstance().PrintLine("Player %s Spell set to %s", iValue == 0 ? "Left" : "Right",
+                !pSpellItem ? "NONE" : pSpellItem->GetFullName());
+    }
+    return true;
+}
+
 bool Script::IsDualCastingFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
                                    TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &arReturnValue,
                                    unsigned int &arOffset) {
@@ -2701,6 +2744,19 @@ bool Script::GetVATSTargetHeightFunction(const SCRIPT_PARAMETER *apParameters, c
     return GetVATSTargetHeightConditionFunction(kConditionCheckParams, 0, 0, afReturnValue);
 }
 
+bool Script::GetTargetHeightFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                                     TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                                     unsigned int &auiOffset) {
+    void *pValue = 0;
+    if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pValue))
+        return false;
+    ConditionCheckParams kConditionCheckParams(apRefObject);
+    GetTargetHeightConditionFunction(kConditionCheckParams, pValue, 0, afReturnValue);
+    if (m_bSystemOutput)
+        ConsoleLog::QInstance().PrintLine("Target Height >> %0.2f", afReturnValue);
+    return true;
+}
+
 bool Script::GetDefaultOpenFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
                                     TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
                                     unsigned int &auiOffset) {
@@ -2893,6 +2949,25 @@ bool Script::UnEquipItemSlotFunction(const SCRIPT_PARAMETER *apParameters, const
         return false;
     if (apRefObject)
         apRefObject->UnequipArmorFromSlot(static_cast<BIPED_OBJECT>(iValue), false);
+    return true;
+}
+
+bool Script::SetClassFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
+                              TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue,
+                              unsigned int &auiOffset) {
+    void *pValue = 0;
+    if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pValue))
+        return false;
+    if (apRefObject) {
+        Actor *pActor = dynamic_cast<Actor *>(apRefObject);
+        if (pActor && pValue) {
+            TESNPC *pObjectReference = dynamic_cast<TESNPC *>(pActor->GetObjectReference());
+            if (pObjectReference) {
+                pObjectReference->SetClass(static_cast<TESClass *>(pValue));
+                pActor->InitValues();
+            }
+        }
+    }
     return true;
 }
 
@@ -3537,6 +3612,20 @@ bool Script::AddNoteFunction(const SCRIPT_PARAMETER *apParameters, const char *a
         return false;
     if (pValue)
         pPlayer->AddNote(static_cast<TESForm *>(pValue));
+    return true;
+}
+
+bool Script::SetGlobalTimeMultiplierFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams,
+                                             TESObjectREFR *apRefObject, TESObjectREFR *apContainer, Script *apScript,
+                                             ScriptLocals *apScriptLocals, float &afReturnValue, unsigned int &auiOffset) {
+    float fValue = 1.0f;
+    float fValue2 = 0.0f;
+    if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &fValue, &fValue2))
+        return false;
+    appTimer.SetGlobalTimeMultiplier(fValue, true);
+    bhkWorld::SetDeltaTime(appTimer.QDeltaSeconds(), false, false);
+    if (m_bSystemOutput)
+        ConsoleLog::QInstance().PrintLine("Global Time Multiplier >> '%0.2f'", fValue);
     return true;
 }
 
@@ -4293,7 +4382,6 @@ bool Script::SetCritStageFunction(const SCRIPT_PARAMETER *apParameters, const ch
 
 bool Script::SinFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
     TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue, unsigned int &auiOffset) {
-    static const float RAD_TO_DEG = 57.295776f;
     float farg = 0.0f;
     int barc = 0;
     if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &farg, &barc))
@@ -4313,7 +4401,6 @@ bool Script::SinFunction(const SCRIPT_PARAMETER *apParameters, const char *apCom
 
 bool Script::CosFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
     TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue, unsigned int &auiOffset) {
-    static const float RAD_TO_DEG = 57.295776f;
     float farg = 0.0f;
     int barc = 0;
     if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &farg, &barc))
@@ -4333,7 +4420,6 @@ bool Script::CosFunction(const SCRIPT_PARAMETER *apParameters, const char *apCom
 
 bool Script::TanFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject,
     TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue, unsigned int &auiOffset) {
-    static const float RAD_TO_DEG = 57.295776f;
     int barc = 0;
     float farg = 0.0f;
     if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &farg, &barc))

@@ -1,6 +1,13 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BSPerfBudgetManager.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 #ifdef BETAVERSION
+namespace BSPerfBudget { class __declspec(dllexport) CatInfo; }
+namespace BSPerfBudget { class __declspec(dllexport) FrameCaptured; }
+namespace BSPerfBudget { class __declspec(dllexport) FrameInfo; }
+namespace BSPerfBudget { class __declspec(dllexport) ThreadInfo; }
+#endif
+
+#ifdef BETAVERSION
 #include "bscore/bscoremath.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
@@ -35,6 +42,9 @@ template void BSTHashMapBase<BSTHashMapTraits<void const *, BSPerfBudget::Catego
 #endif
 #ifndef BETAVERSION
 template void BSTScatterTableBase<BSTScatterTableTraits<void const *, BSPerfBudget::Category *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<void const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<void const *, BSPerfBudget::Category *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ForEachImpl<BSPerfBudget::DataCollection::SubCatFunctor>(BSPerfBudget::DataCollection::SubCatFunctor &) const;
+#endif
+#ifndef BETAVERSION
+template void BSPerfBudget::Category::ForEachSubCategory<BSPerfBudget::DataCollection::SubCatFunctor>(BSPerfBudget::DataCollection::SubCatFunctor) const;
 #endif
 #ifndef BETAVERSION
 template bool BSTScatterTableKernel<BSTScatterTableTraits<void const *, BSPerfBudget::Category *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<void const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<void const *, BSPerfBudget::Category *, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAt<BSPerfBudget::Category *>(BSTScatterTableEntry<void const *, BSPerfBudget::Category *, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, void const *const &, BSPerfBudget::Category *&) const;
@@ -211,6 +221,8 @@ template void BSTScatterTableEntry<void const *, BSPerfBudget::Category *, ::BST
 template void BSTEventSource<BSPerfBudget::FrameCaptured>::UnregisterSink(BSTEventSink<BSPerfBudget::FrameCaptured> *);
 template BSTArrayIterator<BSTEventSink<BSPerfBudget::FrameCaptured> *> BSTArray<BSTEventSink<BSPerfBudget::FrameCaptured> *, BSTArrayHeapAllocator>::begin();
 template BSTArrayIterator<BSPerfBudget::Manager *> BSTArray<BSPerfBudget::Manager *, BSTArrayHeapAllocator>::begin();
+template BSTScatterTableBase<BSTScatterTableTraits<void const *, BSPerfBudget::Category *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<void const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<void const *, BSPerfBudget::Category *, ::BSTScatterTableDefaultKVStorage>>, 8>>::Iterator BSTHashMapBase<BSTHashMapTraits<void const *, BSPerfBudget::Category *, BSTDefaultScatterTable<void const *, BSPerfBudget::Category *>>>::begin();
 template BSTArrayIterator<BSTEventSink<BSPerfBudget::FrameCaptured> *> BSTArray<BSTEventSink<BSPerfBudget::FrameCaptured> *, BSTArrayHeapAllocator>::end();
 template BSTArrayIterator<BSPerfBudget::Manager *> BSTArray<BSPerfBudget::Manager *, BSTArrayHeapAllocator>::end();
+template BSTScatterTableBase<BSTScatterTableTraits<void const *, BSPerfBudget::Category *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<void const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<void const *, BSPerfBudget::Category *, ::BSTScatterTableDefaultKVStorage>>, 8>>::Iterator BSTHashMapBase<BSTHashMapTraits<void const *, BSPerfBudget::Category *, BSTDefaultScatterTable<void const *, BSPerfBudget::Category *>>>::end();
 #endif

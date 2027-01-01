@@ -72,6 +72,13 @@
 #include "shared/tesforms/objects/tesobjectmisc.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
 
+namespace UIUtils { void PlayMenuSound(const char *); }
+namespace nsUIUtils { extern TESBoundObject *pModdedObject; }
+namespace nsUIUtils { extern const TBO_InstanceData *pModdedInstanceData; }
+extern NiPointer<PlayerCharacter> pPlayer;
+namespace { extern const char *pBuildConfirmButtonLabelC; }
+int BSsprintf(char *, unsigned __int64, const char *, ...);
+namespace InterfaceStrings { const BSFixedString &QExamineMenu(); }
 #undef BS_FILE
 #define BS_FILE "Interface\\Menus\\ExamineMenu.cpp"
 
@@ -112,13 +119,6 @@ namespace Workshop {
 void SendItemScrappedEvent();
 }
 namespace nsWorkbenchUtils { void GiveSpareChangeToPlayer(BSTArray<BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal> > *apRequiredItems, BSScrapArray<BSTTuple<TESBoundObject *, unsigned int> > &aUseItems, TESObjectREFR &arRefToReceiveComponents, bool aRepairing); }
-namespace UIUtils { void PlayMenuSound(const char *); }
-namespace nsUIUtils { extern TESBoundObject *pModdedObject; }
-namespace nsUIUtils { extern const TBO_InstanceData *pModdedInstanceData; }
-extern NiPointer<PlayerCharacter> pPlayer;
-namespace { extern const char *pBuildConfirmButtonLabelC; }
-int BSsprintf(char *, unsigned __int64, const char *, ...);
-namespace InterfaceStrings { const BSFixedString &QExamineMenu(); }
 
 SettingT<INISettingCollection> bShowAllModRanks("bShowAllModRanks:Interface", false);
 SettingT<INISettingCollection> fInspectModeTriggerRepeatRate("fInspectModeTriggerRepeatRate:Interface", 0.016666f);
@@ -161,6 +161,8 @@ bool InspectModeRepeatHandler::QProcessInputEvent() const {
 const BSFixedString *InspectModeRepeatHandler::QLastButtonPressed() const {
     return pLastEvent;
 }
+
+InspectModeRepeatHandler InputRepeatHandler;
 
 ScrapItemCallback::ScrapItemCallback(ExamineMenu *apThisMenu, unsigned int aIndex) : ICallback(apThisMenu), ItemIndex(aIndex) {}
 

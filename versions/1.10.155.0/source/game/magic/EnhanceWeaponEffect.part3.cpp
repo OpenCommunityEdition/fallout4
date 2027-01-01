@@ -1175,19 +1175,3 @@ void EnhanceWeaponEffect::Revert(BGSLoadFormBuffer* apLoadGameBuffer)
         process->AIProcess_UnregisterActorInventoryEventSink(this);
 }
 }   // namespace f4m_140d23ee0
-
-// @f4 0x142a9ee90
-// `anonymous namespace'::`dynamic initializer for 'enhanceWeaponRegistrar''   enhanceweaponeffect.cpp:369
-namespace f4m_142a9eea0 {
-extern unsigned char DAT_145a73ca4[];
-
-void ActiveEffectFactory_AutoAERegistrar_ctor(void*, uint32_t, void (*)(), void (*)(), void (*)());
-void CheckEnhanceWeaponTarget_f();
-void EnhanceWeaponEffect_CheckCast();
-void EnhanceWeaponEffect_Instantiate();
-
-void init_enhanceWeaponRegistrar()
-{
-    ActiveEffectFactory_AutoAERegistrar_ctor(DAT_145a73ca4, 39, EnhanceWeaponEffect_Instantiate, EnhanceWeaponEffect_CheckCast, CheckEnhanceWeaponTarget_f);
-}
-}   // namespace f4m_142a9eea0

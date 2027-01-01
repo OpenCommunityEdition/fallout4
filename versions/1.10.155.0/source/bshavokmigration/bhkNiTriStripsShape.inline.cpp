@@ -1,6 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for bhkNiTriStripsShape.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 #ifdef BETAVERSION
+class __declspec(dllexport) bhkNiTriStripsShape;
 class __declspec(dllexport) hkNiTriStripsShape;
 class __declspec(dllexport) hkNiTriStripsShapeCinfo;
 class __declspec(dllexport) NiTriStripsData;

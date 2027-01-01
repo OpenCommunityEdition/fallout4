@@ -1,6 +1,8 @@
 #include <intrin.h>
+#include <string.h>
 #include "gamebryo/corelibs/nianimation/nicontrollermanager.h"
 #include "gamebryo/corelibs/nimain/nicloningprocess.h"
+#include "gamebryo/corelibs/nimain/nimainsdm.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/niobject.local.h"
 #include "gamebryo/corelibs/nimain/niobjectgroup.h"
@@ -12,6 +14,9 @@
 #ifdef BETAVERSION
 #include "gamebryo/corelibs/nimain/nitarray.h"
 #endif
+
+NiMainSDM NiMainSDMObject;
+const NiRTTI NiObject::ms_RTTI("NiObject", 0);
 
 NiObject::NiObject() {
 }
@@ -33,6 +38,13 @@ void NiObject::SetGroup(NiObjectGroup *) {
 
 NiControllerManager *NiObject::IsNiControllerManager() {
     return 0;
+}
+
+NiObject *NiObject::Clone() {
+    NiCloningProcess kCloning;
+    NiObject *pClone = CreateClone(kCloning);
+    ProcessClone(kCloning);
+    return pClone;
 }
 
 NiObject *NiObject::Clone(NiCloningProcess &kCloning) {
@@ -83,4 +95,13 @@ bool NiObject::StreamCanSkip() {
 
 const NiRTTI *NiObject::GetStreamableRTTI() const {
     return const_cast<NiObject *>(this)->GetRTTI();
+}
+
+bool NiObject::IsEqual(NiObject *pObject) {
+    if (!pObject)
+        return false;
+    const char *otherName = pObject->GetRTTI()->GetName();
+    if (strcmp(GetRTTI()->GetName(), otherName))
+        return false;
+    return true;
 }

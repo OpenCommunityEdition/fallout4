@@ -16,6 +16,7 @@
 #include "havok/source/physics/physics/collide/shape/hknpshape.h"
 #include "havok/source/physics/physics/collide/shape/hknpshapecollector.h"
 #include "havok/source/physics/physics/collide/shape/hknpshapekeymask.h"
+#include "havok/source/physics/physics/collide/shape/hknpshapesignals.h"
 #include "havok/source/physics/physics/dynamics/solver/hknpsolverinfo.h"
 #include "havok/source/physics/physics/hknptypes.h"
 
@@ -122,4 +123,8 @@ void hknpDecoratorShape::buildMassProperties(const hknpShape::MassConfig &arMass
 hkResult hknpDecoratorShape::buildSurfaceGeometry(const hknpShape::BuildSurfaceGeometryConfig &arBuildSurfaceGeometryConfig,
                                                   hkGeometry *apGeometry) const {
     return m_coreShape->buildSurfaceGeometry(arBuildSurfaceGeometryConfig, apGeometry);
+}
+
+hknpShapeSignals *hknpDecoratorShape::getMutationSignals() {
+    return const_cast<hknpShape *>(m_coreShape)->getMutationSignals();
 }

@@ -561,30 +561,6 @@ BGSKeyword* ConcreteFormFactory<BGSKeyword, 4>::DoCreate()  // src: RTTI
 }
 }   // namespace f4m_140569ed0
 
-// @f4 0x1429d3c10
-// `dynamic initializer for 'BGSKeyword::pTypedKeywordsA''   bgskeyword.cpp:28
-namespace f4m_1429d3c20 {
-extern unsigned char BGSKeyword_pTypedKeywordsA[];
-void BSTArrayBase_ctor(void*);
-void BSTArrayHeapAllocator_ctor(void*);
-void atexit_f(void (*)());
-void destroy_pTypedKeywordsA();
-
-void init_pTypedKeywordsA()
-{
-    void* cur = BGSKeyword_pTypedKeywordsA;
-    int cur2 = 0x12;
-    do
-    {
-        BSTArrayHeapAllocator_ctor(cur);
-        BSTArrayBase_ctor((uint8_t*)cur + 0x10);
-        cur = (uint8_t*)cur + 0x18;
-        cur2 = cur2 - 1;
-    } while ((cur2) >= 0);
-    atexit_f(destroy_pTypedKeywordsA);
-}
-}   // namespace f4m_1429d3c20
-
 // @f4 0x1429d3c70
 // `anonymous namespace'::`dynamic initializer for 'sKeywordFactory''   bgskeyword.cpp:20
 namespace f4m_1429d3c80 {
@@ -601,41 +577,6 @@ void init_sKeywordFactory()
 	atexit_f(destroy_sKeywordFactory);
 }
 }   // namespace f4m_1429d3c80
-
-// @f4 0x142b6d390
-// `dynamic atexit destructor for 'BGSKeyword::pTypedKeywordsA''
-namespace f4m_142b6d3a0 {
-extern "C" void BSTArray_DestructItems(void* self, uint32_t a, uint32_t b);
-extern "C" void BSTArrayBase_dtor(void* self);
-extern "C" void BSTArrayHeapAllocator_dtor(void* self);
-extern "C" void BSTArrayHeapAllocator_Deallocate(BSTArrayHeapAllocator* self);
-extern "C" uint8_t BGSLocAlias_Type;
-
-struct Entry_142b6d3a0 {
-    void* data;
-    uint32_t unk08;
-    uint32_t unk0c;
-    uint32_t unk10;
-    uint32_t unk14;
-};
-
-extern "C" void destroy_pTypedKeywordsA()
-{
-    Entry_142b6d3a0* entry = reinterpret_cast<Entry_142b6d3a0*>(&BGSLocAlias_Type);
-    int32_t count = 0x12;
-    do {
-        entry = reinterpret_cast<Entry_142b6d3a0*>(reinterpret_cast<uint8_t*>(entry) - 0x18);
-        if (entry->data != nullptr) {
-            BSTArray_DestructItems(entry, 0, entry->unk10);
-            BSTArrayHeapAllocator_Deallocate(reinterpret_cast<BSTArrayHeapAllocator*>(entry));
-            entry->unk10 = 0;
-        }
-        BSTArrayBase_dtor(&entry->unk10);
-        BSTArrayHeapAllocator_dtor(entry);
-        --count;
-    } while (count >= 0);
-}
-}   // namespace f4m_142b6d3a0
 
 // @f4 0x142b6d400
 // `anonymous namespace'::`dynamic atexit destructor for 'KeywordToRuleMap''

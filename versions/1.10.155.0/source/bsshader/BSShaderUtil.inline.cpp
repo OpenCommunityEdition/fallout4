@@ -17,6 +17,7 @@ class __declspec(dllexport) NiAccumulator;
 class __declspec(dllexport) BSLightingShaderProperty;
 class __declspec(dllexport) NiAVObject;
 #ifdef BETAVERSION
+class __declspec(dllexport) BSShaderMaterial;
 class __declspec(dllexport) BSLight;
 class __declspec(dllexport) BSLightingShaderMaterialEnvmap;
 class __declspec(dllexport) BSFadeNode;
@@ -62,6 +63,7 @@ class __declspec(dllexport) BSShaderProperty;
 #include "bsmain/bscullingprocess.h"
 #include "bsshader/bslight.h"
 #include "bsshader/bsmultiindextrishape.h"
+#include "bsshader/bsshadermaterial.h"
 #include "bsshader/bsshaderproperty.h"
 #include "bsshader/bsshadertextureset.h"
 #include "bssystem/bsfixedstring.h"

@@ -553,21 +553,6 @@ void init_HandleManagerLock()
 }
 }   // namespace f4m_142ad9900
 
-// @f4 0x142ad9a60
-// GameScript::`anonymous namespace'::`dynamic initializer for 'sScrollCastFunctorFactory''   bgsscrollitembindings.cpp:66
-namespace f4m_142ad9a70 {
-extern unsigned char sScrollCastFunctorFactory_f[];
-void GameScript_DelayFunctorFactory_RegisterFactory(int, void*);
-void atexit_f(void (*)());
-void GameScript_destroy_sScrollCastFunctorFactory();
-
-void GameScript_init_sScrollCastFunctorFactory()
-{
-    GameScript_DelayFunctorFactory_RegisterFactory(0x16, sScrollCastFunctorFactory_f);
-    atexit_f(GameScript_destroy_sScrollCastFunctorFactory);
-}
-}   // namespace f4m_142ad9a70
-
 // @f4 0x142bf9a30
 // `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''
 namespace f4m_142bf9a40 {
@@ -597,27 +582,3 @@ void DestroyNiPtrArray_142bf9a40() {
     }
 }
 }   // namespace f4m_142bf9a40
-
-// @f4 0x142bf9ae0
-// GameScript::`anonymous namespace'::`dynamic atexit destructor for 'sScrollCastFunctorFactory''
-namespace f4m_142bf9af0 {
-// GameScript::ConcreteDelayFunctorFactory<ScrollCastFunctor, 22>
-struct ScrollCastFunctorFactory
-{
-    const void* vtable;
-};
-
-extern const void* const DAT_142da3158[];  // ConcreteDelayFunctorFactory<ScrollCastFunctor, 22> vftable
-extern ScrollCastFunctorFactory sScrollCastFunctorFactory_f;
-
-void GameScript_DelayFunctorFactory_UnregisterFactory(uint32_t functorType);       // DelayFunctorFactory registry: unregister type
-void GameScript_DelayFunctorFactory_dtor(ScrollCastFunctorFactory* factory);  // DelayFunctorFactory base destructor
-
-// src: RTTI ConcreteDelayFunctorFactory<ScrollCastFunctor,22> (exit-time destructor of the global factory instance)
-void ScrollCastFunctorFactory_DestroyGlobal()
-{
-    sScrollCastFunctorFactory_f.vtable = DAT_142da3158;
-    GameScript_DelayFunctorFactory_UnregisterFactory(0x16);
-    GameScript_DelayFunctorFactory_dtor(&sScrollCastFunctorFactory_f);
-}
-}   // namespace f4m_142bf9af0

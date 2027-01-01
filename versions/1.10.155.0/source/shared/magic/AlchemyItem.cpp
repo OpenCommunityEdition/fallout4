@@ -13,11 +13,19 @@
 #include "shared/magic/alchemyitem.h"
 #include "shared/magic/magicitem.h"
 
+BaseFormComponent *GetComponentsALCH(TESForm *, unsigned int);
+
 BaseFormComponent *GetComponentsALCH(TESForm *apForm, unsigned int auiType) {
     if (auiType == 0x53554343 && apForm)
         return &apForm[12];
     return 0;
 }
+
+namespace {
+
+RegisterComponentAccessFunction ALCHregister(48, GetComponentsALCH);
+
+}  // namespace
 
 AlchemyItem::~AlchemyItem() {
     RemoveAllEffects();

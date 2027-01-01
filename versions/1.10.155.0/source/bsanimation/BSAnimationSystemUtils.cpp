@@ -26,12 +26,12 @@ void AnimationFileListener::RetrieveStanceInfoSubgraphsWithFiles(BSTObjectArena<
     StanceSubgraphsWithFileA.CopyTo(arStanceSubgraphsWithFileA);
 }
 
+BSResource::ID DirectoryFileSC("DirList.txt");
+
 }  // namespace
 
 namespace AnimationSystemUtils {
 
-const BSResource::ID &GetDirectoryFileID() {
-    return DirectoryFileSC;
-}
+
 
 }  // namespace AnimationSystemUtils

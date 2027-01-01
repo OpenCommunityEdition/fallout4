@@ -432,19 +432,6 @@ void hkbRagdollUtils::setPoseAndVelocitiesModelSpace(hkbPhysicsInterface* physic
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
 
-// @f4 0x1418a8350
-// hkbRagdollUtils::getApproxCurrentPoseWorldSpace   hkbragdollutils.cpp:267
-namespace f4m_1418a8360 {
-// src: PC_PDB_2019 0x1418a8360
-void* FUN_GetBones(void*); void hkbRagdollUtils_getApproxCurrentPoseWorldSpaceInternal(void*,void*,int,void*,float);
-void FUN(void* physics, void* ragdoll, void* out, int outSize, float t);
-void FUN(void* physics, void* ragdoll, void* out, int outSize, float t)
-{
-    void** vt=*(void***)ragdoll; void* sk=((void*(*)(void*))vt[10])(ragdoll); short n=*(short*)((char*)sk+0x30);
-    for(int i=0;i<n;i++){ hkbRagdollUtils_getApproxCurrentPoseWorldSpaceInternal(physics,ragdoll,i,(char*)out+i*0x30,t); }
-}
-}   // namespace f4m_1418a8360
-
 // @f4 0x1418a83e0
 // hkbRagdollUtils::driveControllerToPose   hkbragdollutils.cpp:356
 namespace f4m_1418a83f0 {

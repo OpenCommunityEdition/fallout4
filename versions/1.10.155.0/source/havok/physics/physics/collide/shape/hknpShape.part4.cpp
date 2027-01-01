@@ -70,116 +70,6 @@ hknpShape::~hknpShape() {
 }
 }   // namespace f4m_1414d8570
 
-// @f4 0x1414d85e0
-// hknpShape::getType   hknpshape.cpp:31
-namespace f4m_1414d85f0 {
-// src: PC_PDB_2019 0x1414d85f0
-
-extern "C" void __debugbreak(void);
-
-struct hknpShapeType {
-    enum Enum {
-        HKNP_SHAPE_TYPE_NONE = 0,
-        HKNP_SHAPE_TYPE_INVALID = 0x15
-    };
-};
-
-class hkOstream {
-public:
-    virtual ~hkOstream() throw();
-    hkOstream& operator<<(char const* str) throw();
-    char pad[0x18];
-};
-
-class hkErrStream : public hkOstream {
-public:
-    hkErrStream(void* buf, int bufSize) throw();
-    virtual ~hkErrStream() throw();
-};
-
-class hkError {
-public:
-    static int messageError(int id, char const* desc, char const* file, int line) throw();
-};
-
-class hknpShape {
-public:
-    virtual hknpShapeType::Enum getType() const throw();
-};
-
-hknpShapeType::Enum hknpShape::getType() const throw() {
-    char assertBuf[512];
-    hkErrStream ostr(assertBuf, sizeof(assertBuf));
-    ostr << "Not implemented";
-    if (hkError::messageError(0x4cc169fa, assertBuf, "Collide\\Shape\\hknpShape.cpp", 32)) {
-        __debugbreak();
-    }
-    return (hknpShapeType::Enum)0x15;
-}
-}   // namespace f4m_1414d85f0
-
-// @f4 0x1414d8650
-// hknpShape::calcSize   hknpshape.cpp:42
-namespace f4m_1414d8660 {
-struct hkErrStream
-{
-    uint8_t data[0x20];
-};
-
-struct hkOstream
-{
-    uint8_t data[8];
-};
-
-struct hkError
-{
-};
-
-struct hkReferencedObject_4d8660
-{
-    uint8_t data[16];
-};
-
-class hknpShape
-{
-public:
-    virtual int calcSize() const;
-
-private:
-    hkReferencedObject_4d8660 base;
-    uint16_t m_flags;
-    uint8_t m_numShapeKeyBits;
-    uint8_t m_dispatchType;
-    float m_convexRadius;
-    uint64_t m_userData;
-    void* m_properties;
-};
-
-extern const char DAT_142dbc088[];
-extern const char DAT_142dbc098[];
-
-void hkErrStream_ctor(hkErrStream* stream, void* buffer, int size);
-hkOstream& hkOstream_op_shift_left(hkErrStream* stream, const char* text);
-int hkError_messageError(int id, const char* message, const char* file, int line);
-void hkErrStream_dtor(hkErrStream* stream);
-
-// src: PC_PDB_2019 0x1414d8660
-int hknpShape::calcSize() const
-{
-    hkErrStream assertBuf;
-    char ostr[0x200];
-
-    hkErrStream_ctor(&assertBuf, ostr, 0x200);
-    hkOstream_op_shift_left(&assertBuf, DAT_142dbc088);
-
-    if (hkError_messageError(0x2667021d, ostr, DAT_142dbc098, 0x2b))
-        __debugbreak();
-
-    hkErrStream_dtor(&assertBuf);
-    return 0;
-}
-}   // namespace f4m_1414d8660
-
 // @f4 0x1414d86c0
 // hknpShape::calcAabb   hknpshape.cpp:37
 namespace f4m_1414d86d0 {
@@ -208,32 +98,6 @@ void hknpShape_calcAabb()
     hkErrStream_dtor((StringBuffer_1414d8980*)&builder);
 }
 }   // namespace f4m_1414d86d0
-
-// @f4 0x1414d8740
-// hknpShape::getNumberOfSupportVertices   hknpshape.cpp:48
-namespace f4m_1414d8750 {
-struct StringBuffer_1414d8980;
-
-extern const char DAT_142dbc088[];
-extern const char DAT_142dbc098[];
-void hkErrStream_ctor(StringBuffer_1414d8980*,void*,uint32_t);
-void hkOstream_op_shift_left(StringBuffer_1414d8980*,const char*);
-int hkError_messageError(uint32_t id, void* out, const char* file, int line);
-void hkErrStream_dtor(StringBuffer_1414d8980*);
-
-int hknpShape_getNumberOfSupportVertices()
-{
-    uint8_t buffer[0x20];
-    uint8_t message[0x200];
-
-    hkErrStream_ctor((StringBuffer_1414d8980*)buffer, message, 0x200);
-    hkOstream_op_shift_left((StringBuffer_1414d8980*)buffer, DAT_142dbc088);
-    if (hkError_messageError(0x2c82390a, message, DAT_142dbc098, 0x31) != 0)
-        __debugbreak();
-    hkErrStream_dtor((StringBuffer_1414d8980*)buffer);
-    return 0;
-}
-}   // namespace f4m_1414d8750
 
 // @f4 0x1414d87b0
 // hknpShape::getSupportVertices   hknpshape.cpp:54
@@ -399,35 +263,6 @@ int hknpShape_getFaceVertices()
 }
 }   // namespace f4m_1414d89f0
 
-// @f4 0x1414d8ac0
-// hknpShape::calcMinAngleBetweenFaces   hknpshape.cpp:95
-namespace f4m_1414d8ad0 {
-struct StringBuffer_1414d8980;
-
-extern const char DAT_142dbc088[];
-extern const char DAT_142dbc098[];
-void hkErrStream_ctor(StringBuffer_1414d8980*,void*,uint32_t);
-void hkOstream_op_shift_left(StringBuffer_1414d8980*,const char*);
-int hkError_messageError(uint32_t id, void* buffer, const char* file, int line);
-void hkErrStream_dtor(StringBuffer_1414d8980*);
-
-float hknpShape_calcMinAngleBetweenFaces()
-{
-    char message[0x20];
-    char buffer[0x200];
-
-    hkErrStream_ctor((StringBuffer_1414d8980*)message, buffer, 0x200);
-    hkOstream_op_shift_left((StringBuffer_1414d8980*)message, DAT_142dbc088);
-
-    if (hkError_messageError(0x5d043200, buffer, DAT_142dbc098, 0x60) != 0)
-        __debugbreak();
-
-    hkErrStream_dtor((StringBuffer_1414d8980*)message);
-
-    return 0.0f;
-}
-}   // namespace f4m_1414d8ad0
-
 // @f4 0x1414d8b30
 // hknpShape::getSignedDistances   hknpshape.cpp:101
 namespace f4m_1414d8b40 {
@@ -457,50 +292,6 @@ void hknpShape_getSignedDistances()
     hkErrStream_dtor((StringBuffer_1414d8980*)&frame);
 }
 }   // namespace f4m_1414d8b40
-
-// @f4 0x1414d9370
-// hknpShape::createShapeKeyMask   hknpshape.cpp:202
-namespace f4m_1414d9380 {
-extern const char DAT_142dbc088[];
-extern const char DAT_142dbc098[];
-
-struct hkErrStream
-{
-    char data[0x20];
-};
-
-struct hknpShapeKeyMask
-{
-    char data[8];
-};
-
-struct hknpShape
-{
-    char data[48];
-    virtual hknpShapeKeyMask* createShapeKeyMask() const;
-};
-
-void hkErrStream_ctor(hkErrStream* stream, void* buffer, int size);
-hkErrStream* hkOstream_op_shift_left(hkErrStream* stream, const char* text);
-int hkError_messageError(int id, const char* message, const char* file, int line);
-void hkErrStream_dtor(hkErrStream* stream);
-
-// src: PC_PDB_2019 0x1414d9380
-hknpShapeKeyMask* hknpShape::createShapeKeyMask() const
-{
-    hkErrStream assertBuf;
-    char ostr[0x200];
-
-    hkErrStream_ctor(&assertBuf, ostr, 0x200);
-    hkOstream_op_shift_left(&assertBuf, DAT_142dbc088);
-
-    if (hkError_messageError(0xc26a7711, ostr, DAT_142dbc098, 0xcb))
-        __debugbreak();
-
-    hkErrStream_dtor(&assertBuf);
-    return nullptr;
-}
-}   // namespace f4m_1414d9380
 
 // @f4 0x1414d94c0
 // hknpShape::castRayImpl   hknpshape.cpp:157

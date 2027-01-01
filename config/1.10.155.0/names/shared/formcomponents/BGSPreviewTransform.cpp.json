@@ -1,21 +1,13 @@
 {
 "2": {
-"?BGSDefaultObject_ctor@f4m_1429a2a00@@YAXPEAXPEBDE1@Z": "??0BGSDefaultObject@@QEAA@PEBDE0@Z",
-"?BGSDefaultObject_dtor@f4m_142b52960@@YAXPEAX@Z": "??1BGSDefaultObject@@UEAA@XZ",
 "?BGSPreviewTransform_InitComponent@f4m_140054a60@@YAX_K0@Z": "?InitComponent@BGSPreviewTransform@@UEAAXPEAVTESForm@@@Z",
 "?BGSPreviewTransform_Load@f4m_140054a20@@YAXPEADPEAX@Z": "?Load@BGSPreviewTransform@@QEAAXPEAVTESFile@@@Z",
 "?DAT_1436cb140@f4m_140054a60@@3PAEA": "??_R0?AVTESForm@@@8",
 "?DAT_1436ce3d8@f4m_140054a60@@3PAEA": "??_R0?AVBGSTransform@@@8",
-"?DefaultPreviewTransform_f@f4m_1429a2a00@@3PAEA": "?DefaultPreviewTransform@@3VBGSDefaultObject@@A",
-"?DefaultPreviewTransform_f@f4m_142b52960@@3DA": "?DefaultPreviewTransform@@3VBGSDefaultObject@@A",
 "?RTDynamicCast@f4m_140054a60@@YA_K_KI00I@Z": "__RTDynamicCast",
 "?TESForm_AddCompileIndex@f4m_140054a60@@YA_K_K0@Z": "?AddCompileIndex@TESForm@@SAXAEAIPEAVTESFile@@@Z",
 "?TESForm_GetFile@f4m_140054a60@@YA_K_KI@Z": "?GetFile@TESForm@@QEBAPEAVTESFile@@H@Z",
 "?TESForm_GetFormByNumericID@f4m_140054a60@@YA_KI@Z": "?GetFormByNumericID@TESForm@@SAPEAV1@I@Z",
-"?atexit_f@f4m_1429a2a00@@YAXP6AXXZ@Z": "atexit",
-"?destroy_DefaultPreviewTransform@f4m_1429a2a00@@YAXXZ": "`dynamic atexit destructor for 'DefaultPreviewTransform''",
-"?destroy_DefaultPreviewTransform@f4m_142b52960@@YAXXZ": "`dynamic atexit destructor for 'DefaultPreviewTransform''",
-"?init_DefaultPreviewTransform@f4m_1429a2a00@@YAXXZ": "`dynamic initializer for 'DefaultPreviewTransform''",
 "DAT_1458cf0b0": "?DefaultPreviewTransform@@3VBGSDefaultObject@@A+0x20",
 "TESFile_GetChunkData": "?GetChunkData@TESFile@@QEAA_NPEAXI@Z"
 }

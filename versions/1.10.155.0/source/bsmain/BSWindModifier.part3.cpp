@@ -6,45 +6,6 @@
 #include <math.h>
 #include "NiPoint3.h"
 
-// @f4 0x141cbba40
-// BSWindModifier::CreateObject   bswindmodifier.cpp:116
-namespace f4m_141cbba50 {
-struct Result1;
-
-struct Result1
-{
-	void** pVtable;
-	char pad08[0x10];
-	unsigned int u18;
-	char pad1c[0x14];
-	unsigned int u30;
-};
-
-extern unsigned int DAT_1438cce00;
-extern MemoryManager DAT_1438cc980;
-extern void* DAT_142e2f118[];
-void MemoryManager_UpdateInitState(void*, void*);
-void NiPSysModifier_ctor(Result1*);
-
-Result1* BSWindModifier_CreateObject()
-{
-	if (DAT_1438cce00 != 2)
-	{
-	MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-	}
-	Result1* r1 = static_cast<Result1*>(DAT_1438cc980.Allocate(0x38, 0, false));
-	if (r1)
-	{
-	NiPSysModifier_ctor(r1);
-	r1->u30 = 0x3f800000;
-	r1->pVtable = DAT_142e2f118;
-	r1->u18 = 0xfa0;
-	return r1;
-	}
-	return r1;
-}
-}   // namespace f4m_141cbba50
-
 // @f4 0x141cbbb00
 // BSWindModifier::SetWind   bswindmodifier.cpp:190
 namespace f4m_141cbbb10 {

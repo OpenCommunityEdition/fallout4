@@ -111,6 +111,8 @@ void BGSTerrainChunk::Show() {
 
 namespace BGSBtrDB {
 
+BSResource::ID BtrID(".btr");
+
 DBTraits::ArgsType::ArgsType() : pNode(0), iCellX(0), iCellY(0) {}
 
 void DBTraits::ArgsType::WaitForTextures() const {

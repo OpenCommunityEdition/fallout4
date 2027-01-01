@@ -171,6 +171,7 @@ template void BSTArray<BSTEventSink<HUDRolloverStateEvent> *, BSTArrayHeapAlloca
 template void BSTArray<BSTEventSink<MultiActivateUseRolloverEvent> *, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTOptional<ShowRolloverParameters>::ClearValue();
 template void BSTOptional<MultiActivateRolloverMode>::ClearValue();
+template BSTValueEventSink<HUDRolloverStateEvent>::BSTEventValueData BSTValueEventSink<HUDRolloverStateEvent>::CopyEventData(CopyEventDataAction);
 template void BSTOptional<ShowRolloverParameters>::Create(ShowRolloverParameters const &);
 template void BSTOptional<MultiActivateRolloverMode>::Create(MultiActivateRolloverMode const &);
 template void BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDRolloverStateEvent>>>::Destroy(BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDRolloverStateEvent>> *);

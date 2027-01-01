@@ -103,63 +103,6 @@ void BSDynamicLines::LoadBinary(NiStream& kStream)
 }
 }   // namespace f4m_1429769f0
 
-// @f4 0x142976e60
-// BSDynamicLines::UpdateDynamicPositions   bsdynamiclines.cpp:102
-namespace f4m_142976e70 {
-namespace DirectX
-{
-    namespace PackedVector
-    {
-        typedef uint16_t HALF;
-
-        HALF* XMConvertFloatToHalfStream(HALF* pOutputStream, size_t OutputStride, const float* pInputStream,
-                                         size_t InputStride, size_t FloatCount);
-    }
-}
-
-// src: PC_PDB_2019 (NiBound)
-class NiBound
-{
-public:
-    void ComputeFromData(int aiQuantity, const NiPoint3* apData);
-
-    NiPoint3 kCenter;   // +00
-    float fRadius;      // +0C
-};
-
-// src: PC_PDB_2019 (BSDynamicLines, fields of BSGeometry / BSTriShape it uses)
-class BSDynamicLines
-{
-public:
-    void UpdateDynamicPositions(NiPoint3* apPositions, bool abComputeBound);
-
-    unsigned int GetDynamicVertexSize() const { return (unsigned int)(vertexDesc >> 2) & 0x3c; }
-
-    char unk000[0x120];
-    NiBound kModelBound;            // +120
-    char unk130[0x20];
-    uint64_t vertexDesc;            // +150
-    char unk158[0xa];
-    uint16_t usVertexCount;         // +162
-    char unk164[0x1c];
-    void* pDynamicData;             // +180
-};
-
-// src: PC_PDB_2019 0x142976e70
-void BSDynamicLines::UpdateDynamicPositions(NiPoint3* apPositions, bool abComputeBound)
-{
-    using namespace DirectX::PackedVector;
-
-    HALF* pData = (HALF*)pDynamicData;
-    unsigned int uiStride = GetDynamicVertexSize();
-    XMConvertFloatToHalfStream(pData, uiStride, &apPositions->x, sizeof(NiPoint3), usVertexCount);
-    XMConvertFloatToHalfStream(pData + 1, uiStride, &apPositions->y, sizeof(NiPoint3), usVertexCount);
-    XMConvertFloatToHalfStream(pData + 2, uiStride, &apPositions->z, sizeof(NiPoint3), usVertexCount);
-    if (abComputeBound)
-        kModelBound.ComputeFromData(usVertexCount, apPositions);
-}
-}   // namespace f4m_142976e70
-
 // @f4 0x142976f40
 // BSDynamicLines::UpdateDynamicColors   bsdynamiclines.cpp:118
 namespace f4m_142976f50 {

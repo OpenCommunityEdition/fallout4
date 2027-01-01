@@ -3,39 +3,6 @@
 #include <stdint.h>
 #include "BSTArray.h"
 
-// @f4 0x140646ea0
-// Moon::UpdatePhase   moon.cpp:453
-namespace f4m_140646eb0 {
-extern "C" uint32_t Calendar_GetDaysPassed(void* self);
-extern "C" void* DAT_1458d0ac0;
-extern "C" uint32_t Moon_eCurrentPhase;
-
-struct Cls_140646eb0 {
-    uint8_t unk00[0x40];
-    uint8_t* ptr40;
-};
-
-extern "C" bool Moon_UpdatePhase(Cls_140646eb0* self)
-{
-    uint8_t* rax = self->ptr40;
-    if (rax != nullptr) {
-        uint8_t cl = rax[0x85];
-        if ((cl & 0x3f) != 0) {
-            uint32_t ebx = cl & 0x3f;
-            uint32_t v = Calendar_GetDaysPassed(DAT_1458d0ac0);
-            uint32_t q = v / (ebx * 8);
-            uint32_t r = v % (ebx * 8);
-            uint32_t res = r / ebx;
-            if (res != Moon_eCurrentPhase) {
-                Moon_eCurrentPhase = res;
-                return true;
-            }
-        }
-    }
-    return false;
-}
-}   // namespace f4m_140646eb0
-
 // @f4 0x140646f10
 // Moon::Moon   moon.cpp:59
 namespace f4m_140646f20 {

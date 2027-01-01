@@ -26,33 +26,6 @@ float CalcTimeDeltaAdjustedGain(float aGain, float aTimeStep)
 }
 }   // namespace f4m_142008b00
 
-// @f4 0x142008c30
-// BSCustomUtils::ComputeYawOffsetBetweenVectors   bscustomutils.cpp:64
-namespace f4m_142008c40 {
-// src: PC_PDB_2019 0x142008c40
-class hkVector4f
-{
-public:
-    float operator()(int i) const { return m_quad.m128_f32[i]; }
-    __m128 m_quad;
-};
-
-namespace BSCustomUtils
-{
-float ComputeYawOffsetBetweenVectors(const hkVector4f& arVectorFrom, const hkVector4f& arVectorTo);
-}
-
-float BSCustomUtils::ComputeYawOffsetBetweenVectors(const hkVector4f& arVectorFrom, const hkVector4f& arVectorTo)
-{
-    float fOffset = atan2f(arVectorTo(0), arVectorTo(1)) - atan2f(arVectorFrom(0), arVectorFrom(1));
-    if (fOffset < -3.14159274f)
-        fOffset += 6.28318548f;
-    if (fOffset > 3.14159274f)
-        fOffset += -6.28318548f;
-    return fOffset;
-}
-}   // namespace f4m_142008c40
-
 // @f4 0x142008ca0
 // BSCustomUtils::ComputePitchOffsetBetweenVectors   bscustomutils.cpp:82
 namespace f4m_142008cb0 {

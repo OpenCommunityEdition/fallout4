@@ -1,6 +1,7 @@
 #include <math.h>
 #include <stdlib.h>
 #include <string.h>
+#include <windows.h>
 #include "bscore/bsspinlock.h"
 #include "bscore/win32/bsmemoryutility_win32.inl"
 #include "bsmain/bstexturearray.h"
@@ -115,6 +116,19 @@ const BSFixedString &BSFaceGenAnimationData::Tag() {
 }
 
 BSFaceGenAnimationData::~BSFaceGenAnimationData() {}
+
+void BSFaceGenAnimationData::CopyDataForCharGen(BSFaceGenAnimationData *apOldData) {
+    if (apOldData) {
+        EmotionalIdleHandle = apOldData->EmotionalIdleHandle;
+        sExpression = apOldData->sExpression;
+        eBlinkState = apOldData->eBlinkState;
+        fBlinkTime = apOldData->fBlinkTime;
+        fLidsFollowingEyes = apOldData->fLidsFollowingEyes;
+        memcpy_s(CurrentSpeechMorphData, 216, apOldData->CurrentSpeechMorphData, 216);
+        memcpy_s(CurrentMorphData, 216, apOldData->CurrentMorphData, 216);
+        memcpy_s(CurrentEmotionalStateData, 216, apOldData->CurrentEmotionalStateData, 216);
+    }
+}
 
 namespace {
 

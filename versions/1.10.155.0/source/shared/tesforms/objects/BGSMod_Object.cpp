@@ -4,12 +4,15 @@
 #include "bshavok/bsconnectpoint.h"
 #include "bsmain/bsnodevisitation.h"
 #include "bsmain/setting.h"
+#include "bssystem/bsfixedstring.h"
 #include "game/misc/taskqueueinterface.h"
 #include "shared/extradata/bgsobjectinstanceextra.h"
 #include "shared/extradata/extradatalist.h"
 #include "shared/fileio/tesdatahandler.h"
+#include "shared/formcomponents/baseformcomponent.h"
 #include "shared/formcomponents/bgskeywordform.h"
 #include "shared/formcomponents/bgsmod_template.h"
+#include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesleveledlist.h"
 #include "shared/misc/xgamesetting.h"
 #include "shared/tesforms/character/bgskeyword.h"
@@ -23,7 +26,6 @@
 #include "sdk/jsoncpp/include/json/json.h"
 #include "shared/formcomponents/bgsmodelmaterialswap.h"
 #include "shared/formcomponents/tesdescription.h"
-#include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesfullname.h"
 #include "shared/tesforms/objects/bgsmod_object.local.h"
 #endif
@@ -31,6 +33,7 @@
 namespace TESModelDB { bool ExistsIn(const char *); }
 namespace { extern SettingT<GameSettingCollection> *strRankSuffixA[11]; }
 namespace { extern SettingT<GameSettingCollection> sRankSuffixXX; }
+namespace BGSMod { namespace Attachment { BaseFormComponent *GetComponentsOMOD(TESForm *, unsigned int); } }
 extern BGSDefaultObject ModCreationSkillKeywordList;
 extern BGSDefaultObject ModCreationSkillGlobalList;
 namespace BGSMod {
@@ -46,7 +49,16 @@ namespace BGSMod_ObjectJSON { void CollectValues(const BGSMod::Attachment::Mod *
 namespace BGSMod_ObjectJSON { void BGSMod_Object_MetaData(Json::Value &); }
 #endif
 
+BGSDefaultObject InspectMenu_NullMod("InspectMenu_NullMod_DO", 4,
+    "Indicates that a mod is standard with a weapon and should not be listed in a list of mods in the inspect menu.");
+
 namespace {
+
+BGSDefaultObject ModCreationSkillKeywordList("ModCreationSkillKeywordList_DO", 94,
+    "This form list should contain the same number of items as ModCreationSkillGlobalList_DO. If a mod/object has the keyword in the list, the matching global in the other list is added to the created mod rank.");
+
+BGSDefaultObject ModCreationSkillGlobalList("ModCreationSkillGlobalList_DO", 94,
+    "This form list should contain the same number of items as ModCreationSkillKeywordList_DO. If a mod/object has the keyword in the other list, the matching global in this list is added to the created mod rank.");
 
 SettingT<GameSettingCollection> iLootJoyLevelsPerTier("iLootJoyLevelsPerTier", 5);
 SettingT<GameSettingCollection> iLootJoyLvlsPerTierScaledOffset("iLootJoyLvlsPerTierScaledOffset", 0);
@@ -71,6 +83,18 @@ SettingT<GameSettingCollection> sRankSuffixXX("sRankSuffixXX", "X+");
 namespace BGSMod { namespace Attachment {
 
 SettingT<GameSettingCollection> iDefaultObjectModKeywordChance("iDefaultObjectModKeywordChance", 50);
+BSFixedString FirstPersonSuffix("_1st");
+BSFixedString HighResLODSuffix("_1");
+
+}}  // namespace BGSMod::Attachment
+
+namespace BGSMod { namespace Attachment { namespace {
+
+RegisterComponentAccessFunction OMODregister(144, GetComponentsOMOD);
+
+}}}  // namespace BGSMod::Attachment
+
+namespace BGSMod { namespace Attachment {
 
 void Mod::Reset() {
     bOptional = false;

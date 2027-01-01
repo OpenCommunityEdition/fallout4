@@ -1,8 +1,13 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hkpSimpleConstraintContactMgr.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) hkpDynamicsCpIdMgr;
 class __declspec(dllexport) hkpSimpleConstraintContactMgr;
 class __declspec(dllexport) hkpDynamicsContactMgr;
 class __declspec(dllexport) hkpSimpleContactConstraintData;
+class __declspec(dllexport) hkpConstraintInstance;
+class __declspec(dllexport) hkpEntity;
+class __declspec(dllexport) hkpSimpleContactConstraintAtom;
+class __declspec(dllexport) hkpProcessCollisionData;
 
 #include <xmmintrin.h>
 #include "havok/common/base/container/array/hkarray.h"
@@ -20,6 +25,7 @@ unsigned short (*phkMath_min2_unsigned_short_unsigned_short)(unsigned short, uns
 
 
 template hkContactPoint const * hkAddByteOffsetConst<hkContactPoint>(hkContactPoint const *, __int64);
+
 
 
 template hkPadSpu<bool>::hkPadSpu(bool);

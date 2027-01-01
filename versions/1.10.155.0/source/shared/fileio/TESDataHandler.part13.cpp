@@ -8087,58 +8087,6 @@ void init_spInitJL()
 }
 }   // namespace f4m_1429a9980
 
-// @f4 0x1429a9980
-// `dynamic initializer for 'ChemlabMenuCraftingLoopSound_DO''   tesdatahandler.cpp:299
-namespace f4m_1429a9990 {
-// The dynamic initializer of a static object, written out as the function the compiler generates, because the
-// checker binds only placeholders.
-
-void BGSDefaultObject_ctor(void* object, const char* name, uint8_t flag, const char* description);
-int atexit_f(void* destructor);
-
-extern unsigned char ChemlabMenuCraftingLoopSound_DO_f[];
-extern unsigned char destroy_ChemlabMenuCraftingLoopSound_DO[];
-
-void init_ChemlabMenuCraftingLoopSound_DO()
-{
-    BGSDefaultObject_ctor(ChemlabMenuCraftingLoopSound_DO_f, "CraftingLoopSound_Chemlab_DO", 0x84, "Loop played while cooking a recipe.");
-    atexit_f(destroy_ChemlabMenuCraftingLoopSound_DO);
-}
-}   // namespace f4m_1429a9990
-
-// @f4 0x1429a99c0
-// `dynamic initializer for 'CookingMenuCraftingLoopSound_DO''   tesdatahandler.cpp:298
-namespace f4m_1429a99d0 {
-// The dynamic initializer of a static object, written out as the function the compiler generates, because the
-// checker binds only placeholders.
-
-extern unsigned char CookingMenuCraftingLoopSound_DO_f[];
-void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
-void atexit_f(void (*)());
-void destroy_CookingMenuCraftingLoopSound_DO();
-
-void init_CookingMenuCraftingLoopSound_DO()
-{
-    BGSDefaultObject_ctor(CookingMenuCraftingLoopSound_DO_f, "CraftingLoopSound_Cooking_DO", 0x84, "Loop played while cooking a recipe.");
-    atexit_f(destroy_CookingMenuCraftingLoopSound_DO);
-}
-}   // namespace f4m_1429a99d0
-
-// @f4 0x1429a9a50
-// `dynamic initializer for 'ExamineMenuCraftingLoopSound_DO''   tesdatahandler.cpp:300
-namespace f4m_1429a9a60 {
-extern unsigned char ExamineMenuCraftingLoopSound_DO_f[];
-void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
-void atexit_f(void (*)());
-void destroy_ExamineMenuCraftingLoopSound_DO();
-
-void init_ExamineMenuCraftingLoopSound_DO()
-{
-    BGSDefaultObject_ctor(ExamineMenuCraftingLoopSound_DO_f, "CraftingLoopSound_Examine_DO", 0x84, "Loop played while crafting a mod via the examine menu.");
-    atexit_f(destroy_ExamineMenuCraftingLoopSound_DO);
-}
-}   // namespace f4m_1429a9a60
-
 // @f4 0x1429a9aa0
 // `anonymous namespace'::`dynamic initializer for 'RegisteredPluginArchiveLock''   tesdatahandler.cpp:674
 namespace f4m_1429a9ab0 {
@@ -8235,26 +8183,6 @@ void init_StartsEnabledQuestsMap()
 }
 }   // namespace f4m_1429a9ae0
 
-// @f4 0x1429a9b70
-// `dynamic initializer for 'VendorKeywordLinkedRefFormList''   tesdatahandler.cpp:303
-namespace f4m_1429a9b80 {
-// The dynamic initializer of a static object, written out as the function the compiler generates, because the
-// checker binds only placeholders.
-
-void BGSDefaultObject_ctor(void* object, const char* name, uint8_t flag, void* data);
-int atexit_f(void* destructor);
-
-extern unsigned char VendorKeywordLinkedRefFormList_f[];
-extern unsigned char DAT_142c56e28[];
-extern unsigned char destroy_VendorKeywordLinkedRefFormList[];
-
-void init_VendorKeywordLinkedRefFormList()
-{
-    BGSDefaultObject_ctor(VendorKeywordLinkedRefFormList_f, "VendorKeywordLinkedRefFormList", 0x5e, DAT_142c56e28);
-    atexit_f(destroy_VendorKeywordLinkedRefFormList);
-}
-}   // namespace f4m_1429a9b80
-
 // @f4 0x142b568d0
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSCombinedCellGeometryDB::ModelDB::DBTraits::StorageType,BSResource::EntryDBTraits<BGSCombinedCell
 namespace f4m_142b568e0 {
@@ -8333,39 +8261,6 @@ void destroy_spInitJL()
 }
 }   // namespace f4m_142b56940
 
-// @f4 0x142b56990
-// `dynamic atexit destructor for 'ChemlabMenuCraftingLoopSound_DO''
-namespace f4m_142b569a0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char ChemlabMenuCraftingLoopSound_DO_f;
-void BGSDefaultObject_dtor(void *object);
-
-void destroy_ChemlabMenuCraftingLoopSound_DO_2() { BGSDefaultObject_dtor(&ChemlabMenuCraftingLoopSound_DO_f); }
-}   // namespace f4m_142b569a0
-
-// @f4 0x142b569a0
-// `dynamic atexit destructor for 'CookingMenuCraftingLoopSound_DO''
-namespace f4m_142b569b0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char CookingMenuCraftingLoopSound_DO_f;
-void BGSDefaultObject_dtor(void *object);
-
-void destroy_CookingMenuCraftingLoopSound_DO() { BGSDefaultObject_dtor(&CookingMenuCraftingLoopSound_DO_f); }
-}   // namespace f4m_142b569b0
-
-// @f4 0x142b569b0
-// `dynamic atexit destructor for 'ExamineMenuCraftingLoopSound_DO''
-namespace f4m_142b569c0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char ExamineMenuCraftingLoopSound_DO_f;
-void BGSDefaultObject_dtor(void *object);
-
-void destroy_ExamineMenuCraftingLoopSound_DO() { BGSDefaultObject_dtor(&ExamineMenuCraftingLoopSound_DO_f); }
-}   // namespace f4m_142b569c0
-
 // @f4 0x142b569c0
 // `anonymous namespace'::`dynamic atexit destructor for 'RegisteredPluginArchiveLock''
 namespace f4m_142b569d0 {
@@ -8415,14 +8310,3 @@ void BSTScatterTableBase_dtor(void *object);
 
 void destroy_StartsEnabledQuestsMap_2() { BSTScatterTableBase_dtor(&DAT_1436d5390); }
 }   // namespace f4m_142b56a20
-
-// @f4 0x142b56a20
-// `dynamic atexit destructor for 'VendorKeywordLinkedRefFormList''
-namespace f4m_142b56a30 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char VendorKeywordLinkedRefFormList_f;
-void BGSDefaultObject_dtor(void *object);
-
-void destroy_VendorKeywordLinkedRefFormList_2() { BGSDefaultObject_dtor(&VendorKeywordLinkedRefFormList_f); }
-}   // namespace f4m_142b56a30

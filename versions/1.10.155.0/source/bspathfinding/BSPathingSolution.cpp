@@ -27,6 +27,16 @@ float BSPathingSolution::ComputeVirtualPathLength() const {
     return 0.0f;
 }
 
+float BSPathingSolution::ComputeSplineLength(int aiNodeIndex) const {
+    if (aiNodeIndex >= static_cast<int>(CurrentPathingNodes.QSize()) - 1)
+        return 0.0f;
+    return (GetNode(aiNodeIndex)->GetLocation().GetLocation() - GetNode(aiNodeIndex + 1)->GetLocation().GetLocation()).Length();
+}
+
+SqrLengthFromVerticalSegmentFunctor::SqrLengthFromVerticalSegmentFunctor(const NiPoint3 &arCenter, float fHalfHeight) :
+    Top(arCenter.x, arCenter.y, arCenter.z + fHalfHeight), Bottom(arCenter.x, arCenter.y, arCenter.z - fHalfHeight) {
+}
+
 void BSPathingSolution::PrintDebugText(IDebugText *apDebugText) {}
 
 void BSPathingSolution::SetLoadedVirtualNodeIndices(int aiFirst, int aiLast) {
@@ -37,6 +47,16 @@ void BSPathingSolution::SetLoadedVirtualNodeIndices(int aiFirst, int aiLast) {
 namespace {
 
 FindMinimumTurnRadiusFunctor::FindMinimumTurnRadiusFunctor() : fOutRadius(FLT_MAX) {}
+
+void FindMinimumTurnRadiusFunctor::operator()(float, const NiPoint3 &arTangentOnPath, const NiPoint3 &arAccelerationOnPath) {
+    const float fspeed = sqrtf(arTangentOnPath.x * arTangentOnPath.x + arTangentOnPath.y * arTangentOnPath.y);
+    float fradius = FLT_MAX;
+    const float fturn = fabsf(arTangentOnPath.y * arAccelerationOnPath.x - arTangentOnPath.x * arAccelerationOnPath.y);
+    if (fturn > 0.1f)
+        fradius = fspeed * fspeed * fspeed / fturn;
+    if (fradius < fOutRadius)
+        fOutRadius = fradius;
+}
 
 }  // namespace
 

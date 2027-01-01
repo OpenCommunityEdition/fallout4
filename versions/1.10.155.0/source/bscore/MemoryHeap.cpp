@@ -1,5 +1,9 @@
+#include <windows.h>
 #include "bscore/abstractheap.h"
+#include "bscore/bsautolock.h"
+#include "bscore/bscriticalsection.h"
 #include "bscore/heapblocks.h"
+#include "bscore/imemoryheap.h"
 #include "bscore/memoryheap.h"
 #include "bscore/memoryreportingstructs.h"
 #ifdef BETAVERSION
@@ -20,6 +24,23 @@ MemoryHeap::~MemoryHeap() {
     bDeletingHeap = true;
 }
 
+void *MemoryHeap::DoHeapAllocation(unsigned __int64 aiSize, unsigned __int64 aiInitialSize) {
+    void *paddr = VirtualAlloc(0, aiSize, 8192, 4);
+    if (paddr && aiInitialSize) {
+        GetName();
+        if (!VirtualAlloc(paddr, aiInitialSize, 4096, 4)) {
+            VirtualFree(paddr, 0, 32768);
+            return 0;
+        }
+        return paddr;
+    }
+    return paddr;
+}
+
+void MemoryHeap::DoHeapFree(void *apPtr) {
+    VirtualFree(apPtr, 0, 32768);
+}
+
 void *MemoryHeap::Allocate(unsigned __int64 auiSize, unsigned int auiAlignment) {
     return BaseAllocate(auiSize, auiAlignment, true);
 }
@@ -27,6 +48,10 @@ void *MemoryHeap::Allocate(unsigned __int64 auiSize, unsigned int auiAlignment) 
 void MemoryHeap::Deallocate(void *apBuffer, unsigned int auiValue) {
     if (apBuffer)
         BaseFree(apBuffer);
+}
+
+unsigned __int64 MemoryHeap::TotalSize(const void *apPointer) const {
+    return static_cast<const HeapBlock *>(apPointer)[-1].GetTotalSize();
 }
 
 int MemoryHeap::GetCalculatedMemoryUsed() {
@@ -59,6 +84,14 @@ int MemoryHeap::OutputBlockInfo(IMemoryManagerFile *apFile, bool abOutputWalk) {
 #endif
 
 UnitTestMemoryHeap::~UnitTestMemoryHeap() {}
+
+void UnitTestMemoryHeap::DeallocateWithoutDefragment(void *apPointer) {
+    if (apPointer) {
+        BSAutoLock<BSCriticalSection> lock(CriticalSectionO);
+        iBlockMemAllocated += 0xffffffffffffffe0 - (static_cast<HeapBlock *>(apPointer)[-1].GetSize() + 15 & 0xFFFFFFFFFFFFFFF0);
+        AddBlockToFreeList(HeapBlock::MemToBlock(apPointer));
+    }
+}
 
 const unsigned int UnitTestMemoryHeap::QLargeBlockSize() {
     return 528;

@@ -7,11 +7,15 @@ class __declspec(dllexport) hkQsTransformf;
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/math/functions/hkmathfuncs.h"
 #include "havok/common/base/math/qstransform/hkqstransformf.h"
+#include "havok/common/base/math/vector/hkvector4f.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 
 __m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
+
+
+
 
 template hkArray<unsigned char, hkContainerHeapAllocator>::hkArray(hkFinishLoadedObjectFlag);
 

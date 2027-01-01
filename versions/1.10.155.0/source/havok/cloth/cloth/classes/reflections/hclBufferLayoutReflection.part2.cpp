@@ -3,26 +3,30 @@
 #include <cstdint>
 #include <stdint.h>
 
-// @f4 0x142b11ac0
-// `dynamic initializer for 'hclBufferLayout_BufferElementClass_Members''   hclbufferlayoutreflection.cpp:71
-namespace f4m_142b11ad0 {
-extern uint64_t hclRuntimeConversionInfoVectorConversionEnum;
-extern uint64_t DAT_143861e20;
+// @f4 0x142b11980
+// `dynamic initializer for 'hclBufferLayoutBufferElementClass''   hclbufferlayoutreflection.cpp:90
+namespace f4m_142b11990 {
+extern unsigned char hclBufferLayout_BufferElementClass_Members_f[];
+extern unsigned char hclBufferLayoutBufferElementClass_f[];
 
-void init_hclBufferLayout_BufferElementClass_Members()
+void hkClass_ctor(void*, const char*, int, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, int);
+
+void init_hclBufferLayoutBufferElementClass()
 {
-    DAT_143861e20 = hclRuntimeConversionInfoVectorConversionEnum;
+    hkClass_ctor(hclBufferLayoutBufferElementClass_f, "hclBufferLayoutBufferElement", 0, 4, 0, 0, 0, 0, hclBufferLayout_BufferElementClass_Members_f, 4, 0, 0, 0, 0);
 }
-}   // namespace f4m_142b11ad0
+}   // namespace f4m_142b11990
 
-// @f4 0x142b11ad0
-// `dynamic initializer for 'hclBufferLayout_SlotClass_Members''   hclbufferlayoutreflection.cpp:125
-namespace f4m_142b11ae0 {
-extern uint64_t hclBufferLayoutSlotFlagsEnum;
-extern uint64_t DAT_143861ef0;
+// @f4 0x142b11a60
+// `dynamic initializer for 'hclBufferLayoutSlotClass''   hclbufferlayoutreflection.cpp:142
+namespace f4m_142b11a70 {
+extern unsigned char hclBufferLayout_SlotClass_Members_f[];
+extern unsigned char hclBufferLayoutSlotClass_f[];
 
-void init_hclBufferLayout_SlotClass_Members()
+void hkClass_ctor(void*, const char*, int, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, int);
+
+void init_hclBufferLayoutSlotClass()
 {
-    DAT_143861ef0 = hclBufferLayoutSlotFlagsEnum;
+    hkClass_ctor(hclBufferLayoutSlotClass_f, "hclBufferLayoutSlot", 0, 2, 0, 0, 0, 0, hclBufferLayout_SlotClass_Members_f, 2, 0, 0, 0, 0);
 }
-}   // namespace f4m_142b11ae0
+}   // namespace f4m_142b11a70

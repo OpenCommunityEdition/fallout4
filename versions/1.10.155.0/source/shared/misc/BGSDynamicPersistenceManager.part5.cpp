@@ -801,35 +801,6 @@ void* init_MaxKeyValue_6(void) {
 }
 }   // namespace f4m_1429ae170
 
-// @f4 0x1429ae1c0
-// `anonymous namespace'::`dynamic initializer for 'PromoteLock''   bgsdynamicpersistencemanager.cpp:35
-namespace f4m_1429ae1d0 {
-extern uint32_t DAT_1458d46d4;
-
-void init_PromoteLock()
-{
-    DAT_1458d46d4 = 0;
-}
-}   // namespace f4m_1429ae1d0
-
-// @f4 0x1429ae1d0
-// `anonymous namespace'::`dynamic initializer for 'QueuedActorDemoteA''   bgsdynamicpersistencemanager.cpp:349
-namespace f4m_1429ae1e0 {
-extern unsigned char DAT_1458d46d8[];
-extern unsigned char DAT_1458d46e8[];
-void BSTArrayBase_ctor(void*);
-void BSTArrayHeapAllocator_ctor(void*);
-void atexit_f(void (*)());
-void destroy_QueuedActorDemoteA();
-
-void init_QueuedActorDemoteA()
-{
-    BSTArrayHeapAllocator_ctor(DAT_1458d46d8);
-    BSTArrayBase_ctor(DAT_1458d46e8);
-    atexit_f(destroy_QueuedActorDemoteA);
-}
-}   // namespace f4m_1429ae1e0
-
 // @f4 0x142b58e80
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSRes
 namespace f4m_142b58e90 {
@@ -849,26 +820,3 @@ void destroy_MaxKeyValue_12()
 {
 }
 }   // namespace f4m_142b58ea0
-
-// @f4 0x142b58ea0
-// `anonymous namespace'::`dynamic atexit destructor for 'QueuedActorDemoteA''
-namespace f4m_142b58eb0 {
-extern int DAT_1458d46e8;
-extern void* DAT_1458d46d8;
-void BSTArray_DestructItems(void*, int, int);
-void BSTArrayBase_dtor(void*);
-void BSTArrayHeapAllocator_Deallocate(void*);
-void BSTArrayHeapAllocator_dtor(void*);
-
-void destroy_QueuedActorDemoteA()
-{
-    if (DAT_1458d46d8 != 0)
-    {
-        BSTArray_DestructItems(&DAT_1458d46d8, 0, DAT_1458d46e8);
-        BSTArrayHeapAllocator_Deallocate(&DAT_1458d46d8);
-        DAT_1458d46e8 = 0;
-    }
-    BSTArrayBase_dtor(&DAT_1458d46e8);
-    BSTArrayHeapAllocator_dtor(&DAT_1458d46d8);
-}
-}   // namespace f4m_142b58eb0

@@ -2,6 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 #ifdef BETAVERSION
 namespace hkSerializeUtil { struct __declspec(dllexport) ErrorDetails; }
+class __declspec(dllexport) hkpMoppCode;
 #endif
 
 #ifdef BETAVERSION

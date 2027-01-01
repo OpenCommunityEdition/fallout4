@@ -1,3 +1,10 @@
+#include <ctype.h>
+#include <float.h>
+#include <math.h>
+#include <stdlib.h>
+#include <string.h>
+#include <time.h>
+#include <windows.h>
 #include "bscore/bscoretypes.h"
 #include "bscore/bsstring.h"
 #include "bscore/bstarrayalg.inl"
@@ -257,6 +264,15 @@ void TextureInfo::Update(bool abFillList) {
         for (NiTexture *ptex = NiTexture::GetListHead(); ptex; ptex = ptex->GetListNext())
             ProcessTexture(ptex);
     }
+}
+
+void AddString(char **appDest, TEXTURE_COLS aeCol, const char *apString) {
+    unsigned __int64 uiStrlen = strlen(apString);
+    strcat_s(appDest[aeCol], static_cast<int>(static_cast<unsigned int>(uiStrlen) + 1), apString);
+    appDest[aeCol] += static_cast<int>(static_cast<unsigned int>(uiStrlen));
+    *appDest[aeCol] = 10;
+    ++appDest[aeCol];
+    *appDest[aeCol] = 0;
 }
 
 SettingT<DPageSettingCollection> TexturesOverlay::iStartPosX("iX:TEXTURES", 30);

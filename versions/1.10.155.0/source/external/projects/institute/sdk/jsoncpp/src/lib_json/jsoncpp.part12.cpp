@@ -131,28 +131,6 @@ bool Json_Value_isMember(const char* arg1, const StringObj* s)
 }
 }   // namespace f4m_141498270
 
-// @f4 0x1414982c0
-// Json::Value::isMember   jsoncpp.cpp:3543
-namespace f4m_1414982d0 {
-// src: PDB 1.10.155  Json::Value::isMember
-
-namespace Json {
-
-class Value {
-public:
-    const Value* find(const char* begin, const char* end) const;
-    bool isMember(const char* key) const;
-};
-
-bool Value::isMember(const char* key) const {
-    size_t keyLen = strlen(key);
-    const Value* found = find(key, key + keyLen);
-    return found != 0;
-}
-
-} // namespace Json
-}   // namespace f4m_1414982d0
-
 // @f4 0x1414982f0
 // Json::BuiltStyledStreamWriter::isMultineArray   jsoncpp.cpp:4904
 namespace f4m_141498300 {
@@ -400,55 +378,6 @@ bool Json_Value_isUInt64(const JsonNumber* value)
     }
 }
 }   // namespace f4m_1414987e0
-
-// @f4 0x141498850
-// Json::Value::isUInt   jsoncpp.cpp:3623
-namespace f4m_141498860 {
-// src: PC_PDB_2019 0x141498860
-// src: jsoncpp 1.6.2 src/lib_json/json_value.cpp (Value::isUInt)
-
-namespace Json {
-enum ValueType { nullValue = 0, intValue, uintValue, realValue, stringValue, booleanValue, arrayValue, objectValue };
-typedef long long Int64;
-typedef unsigned long long UInt64;
-class Value {
-public:
-  bool isInt() const;
-  bool isInt64() const;
-  bool isUInt() const;
-private:
-  union ValueHolder {
-    Int64 int_;
-    UInt64 uint_;
-    double real_;
-    bool bool_;
-    char* string_;
-    void* map_;
-  } value_;
-  ValueType type_ : 8;
-  unsigned int allocated_ : 1;
-  void* comments_;
-};
-static bool IsIntegral(double d) {
-  double integral_part;
-  return modf(d, &integral_part) == 0.0;
-}
-bool Value::isUInt() const {
-  switch (type_) {
-  case intValue:
-    return value_.int_ >= 0 && UInt64(value_.int_) <= UInt64(0xffffffffU);
-  case uintValue:
-    return value_.uint_ <= 0xffffffffU;
-  case realValue:
-    return value_.real_ >= 0 && value_.real_ <= 0xffffffffU &&
-           IsIntegral(value_.real_);
-  default:
-    break;
-  }
-  return false;
-}
-}
-}   // namespace f4m_141498860
 
 // @f4 0x141498a30
 // std::_Tree<std::_Tmap_traits<Json::Value::CZString,Json::Value,std::less<Json::Value::CZString>,std::allocator<std::pair<Json::Value::CZString const ,Json::Value> >,0> >::lower_bound   xtree:1571

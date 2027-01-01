@@ -6,16 +6,20 @@
 #include "game/magic/dispeleffect.h"
 #include "game/magic/dispeleffect.local.h"
 #include "game/magic/magictarget.h"
+#include "shared/magic/effectarchetype.h"
 #include "shared/magic/effectitem.h"
 #include "shared/magic/magicitem.h"
 
 extern __declspec(thread) MEM_CONTEXT etMemContextS;
+namespace { bool CheckDispelEffectTarget(ActiveEffectFactory::CheckTargetArgs &); }
 
 namespace {
 
 bool CheckDispelEffectTarget(ActiveEffectFactory::CheckTargetArgs &arArgs) {
     return dynamic_cast<Actor *>(arArgs.pTarget) != 0;
 }
+
+ActiveEffectFactory::AutoAERegistrar dispelRegistrar(EffectArchetypes::DISPEL, DispelEffect::Instantiate, 0, CheckDispelEffectTarget);
 
 }  // namespace
 

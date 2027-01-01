@@ -7,6 +7,15 @@
 #include "havok/source/behavior/behavior/modifier/hkbmodifier.h"
 #include "havok/source/behavior/behavior/modifier/wrapper/hkbmodifierwrapper.h"
 #include "havok/source/behavior/behavior/node/hkbnode.h"
+#include "havok/source/behavior/behavior/variables/hkbvariablebindingset.h"
+
+hkbDelayedModifier::hkbDelayedModifier() : hkbModifierWrapper(HKB_NODE_TYPE_DELAYED_MODIFIER), m_delaySeconds(0.0f),
+    m_durationSeconds(0.0f), m_secondsElapsed(0.0f), m_isActive('\0') {
+}
+
+hkbDelayedModifier::hkbDelayedModifier(const hkbDelayedModifier &apArg2) : hkbModifierWrapper(apArg2),
+    m_delaySeconds(apArg2.m_delaySeconds), m_durationSeconds(apArg2.m_durationSeconds), m_secondsElapsed(0.0f), m_isActive('\0') {
+}
 
 void hkbDelayedModifier::activate(const hkbContext &arHkbContext) {
     m_secondsElapsed = 0.0f;

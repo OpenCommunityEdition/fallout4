@@ -1965,35 +1965,6 @@ void* init_MaxKeyValue_5(void) {
 }
 }   // namespace f4m_1429d9e00
 
-// @f4 0x1429d9e00
-// ActiveTriggers::`dynamic initializer for 'ActiveTriggersA''   testraplistener.cpp:264
-namespace f4m_1429d9e10 {
-extern unsigned char ActiveTriggers_ActiveTriggersA[];
-extern unsigned char DAT_1459db870[];
-void BSTArrayBase_ctor(void*);
-void BSTArrayHeapAllocator_ctor(void*);
-void atexit_f(void (*)());
-void ActiveTriggers_destroy_ActiveTriggersA();
-
-void ActiveTriggers_init_ActiveTriggersA()
-{
-    BSTArrayHeapAllocator_ctor(ActiveTriggers_ActiveTriggersA);
-    BSTArrayBase_ctor(DAT_1459db870);
-    atexit_f(ActiveTriggers_destroy_ActiveTriggersA);
-}
-}   // namespace f4m_1429d9e10
-
-// @f4 0x1429d9e90
-// ActiveTriggers::`dynamic initializer for 'TriggerDataLock''   testraplistener.cpp:267
-namespace f4m_1429d9ea0 {
-extern int DAT_1459db87c;
-
-void ActiveTriggers_init_TriggerDataLock()
-{
-    DAT_1459db87c = 0;
-}
-}   // namespace f4m_1429d9ea0
-
 // @f4 0x142b70680
 // `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''
 namespace f4m_142b70690 {
@@ -2048,14 +2019,3 @@ void destroy_MaxKeyValue_10()
 {
 }
 }   // namespace f4m_142b70730
-
-// @f4 0x142b70730
-// ActiveTriggers::`dynamic atexit destructor for 'ActiveTriggersA''
-namespace f4m_142b70740 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char ActiveTriggers_ActiveTriggersA;
-void BSTArray_dtor_2(void *object);
-
-void ActiveTriggers_destroy_ActiveTriggersA() { BSTArray_dtor_2(&ActiveTriggers_ActiveTriggersA); }
-}   // namespace f4m_142b70740

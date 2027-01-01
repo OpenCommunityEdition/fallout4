@@ -1,3 +1,5 @@
+#include <string.h>
+#include "bscore/win32/bsstring_win32.h"
 #include "bssystemmonitor/bssystemmonitormessage.h"
 
 namespace {
@@ -15,6 +17,13 @@ BSSystemMonitorStackTrace::BSSystemMonitorStackTrace() : uiNumFrames(0) {}
 void BSSystemMonitorStackTrace::ExecuteTrace() {}
 
 void BSSystemMonitorStackTrace::ExecuteTrace(unsigned __int64 auiThreadID) {}
+
+BSSystemMonitorMessageTargetInfo::BSSystemMonitorMessageTargetInfo(const char *apcVersionString) : BSSystemMonitorMessage(44,
+    TYPE_TARGET_INFO) {
+    cVersionString[0] = '\0';
+    if (apcVersionString)
+        BSstrcpy(cVersionString, 32, apcVersionString);
+}
 
 BSSystemMonitorMessageNewSession::BSSystemMonitorMessageNewSession() : BSSystemMonitorMessage(12,
                                                                    BSSystemMonitorMessage::TYPE_SESSION_NEW) {}

@@ -3,38 +3,6 @@
 #include <xmmintrin.h>
 #include <emmintrin.h>
 
-// @f4 0x1418711a0
-// hkQsTransformf::setFromTransformNoScale   hkqstransformf.cpp:113
-namespace f4m_1418711b0 {
-extern __m128 DAT_143828480;
-
-void hkQuaternionf_set(void* target);
-
-struct Owner_1418711b0 {
-    __m128 unk00;                 
-    uint64_t unk10;               
-    uint64_t unk18;               
-    __m128 unk20;                 
-};
-
-struct Source_1418711b0 {
-    uint64_t unk00;               
-    uint64_t unk08;               
-    uint64_t unk10;               
-    uint64_t unk18;               
-    uint64_t unk20;               
-    uint64_t unk28;               
-    __m128 unk30;                 
-};
-
-void hkQsTransformf_setFromTransformNoScale(Owner_1418711b0* self, const Source_1418711b0* source)
-{
-    hkQuaternionf_set(&self->unk10);
-    self->unk00 = source->unk30;
-    self->unk20 = DAT_143828480;
-}
-}   // namespace f4m_1418711b0
-
 // @f4 0x141871220
 // hkQsTransformf::setFromTransform   hkqstransformf.cpp:125
 namespace f4m_141871230 {

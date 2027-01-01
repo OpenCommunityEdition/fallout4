@@ -619,36 +619,6 @@ void TESObjectCELL::UpdateManagedNodes(float afTime) {
 }
 }   // namespace f4m_1403ae880
 
-// @f4 0x1403af430
-// TESObjectCELL::SetFormEditorID   tesobjectcell.cpp:9383
-namespace f4m_1403af440 {
-extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
-
-struct ScopedMemoryContext_1403af440
-{
-    explicit ScopedMemoryContext_1403af440(uint32_t context) throw() : saved(etMemContextS) { etMemContextS = context; }
-    ~ScopedMemoryContext_1403af440() throw() { etMemContextS = saved; }
-
-    uint32_t saved;
-};
-
-struct Target_1403af440;
-void ExtraDataList_SetEditorID(Target_1403af440* target, const char* name);
-
-struct Cell_1403af440 {
-    char pad[0x48];
-    Target_1403af440* target;
-};
-
-bool TESObjectCELL_SetFormEditorID(Cell_1403af440* self, const char* name)
-{
-    ScopedMemoryContext_1403af440 context(0x62);
-    if (strlen(name))
-        ExtraDataList_SetEditorID(self->target, name);
-    return true;
-}
-}   // namespace f4m_1403af440
-
 // @f4 0x1403aff20
 // TESObjectCELL::CreateCellData   tesobjectcell.cpp:2791
 namespace f4m_1403aff30 {

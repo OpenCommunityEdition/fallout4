@@ -102,3 +102,7 @@ template BSTArrayIterator<BSTEventSink<OpenContainerMenuEventData> *> BSTArray<B
 template BSTArrayIterator<InventoryUserUIInterfaceEntry> BSTArray<InventoryUserUIInterfaceEntry, BSScrapArrayAllocator>::begin();
 template BSTArrayIterator<BSTEventSink<OpenContainerMenuEventData> *> BSTArray<BSTEventSink<OpenContainerMenuEventData> *, BSTArrayHeapAllocator>::end();
 template BSTArrayIterator<InventoryUserUIInterfaceEntry> BSTArray<InventoryUserUIInterfaceEntry, BSScrapArrayAllocator>::end();
+
+#ifdef BETAVERSION
+template OpenContainerMenuMessage const & mustDerefHelper::mustDerefT<OpenContainerMenuMessage>(OpenContainerMenuMessage const *, char const *);
+#endif

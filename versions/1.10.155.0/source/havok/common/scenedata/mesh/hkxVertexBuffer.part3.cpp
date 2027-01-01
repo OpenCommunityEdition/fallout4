@@ -105,64 +105,6 @@ void* hkxVertexBuffer::getVertexDataPtr(hkxVertexDescription::ElementDecl const&
 }
 }   // namespace f4m_141ab4f70
 
-// @f4 0x141ab4fd0
-// hkxVertexBuffer::copy   hkxvertexbuffer.cpp:194
-namespace f4m_141ab4fe0 {
-class hkxVertexBuffer;
-class hkxVertexDescription;
-class hkxVertexBuffer {
-public:
-    void setNumVertices(int, hkxVertexDescription const &);
-    void copy(hkxVertexBuffer const & other, bool resize);
-    void copyVertex(hkxVertexBuffer const &, int, int);
-};
-
-void hkString_memCpy(uint8_t *, uint8_t *, int);
-
-bool hkxVertexDescription_op_equals(uint8_t *, uint8_t *);
-
-// src: PC_PDB_2019 0x141ab4fe0
-void hkxVertexBuffer::copy(hkxVertexBuffer const & other, bool resize)
-{
-    uint8_t *self = (uint8_t *)this;
-    uint8_t * a1 = (uint8_t *)&other;
-    bool v1;
-    uint32_t v2;
-
-    v1 = hkxVertexDescription_op_equals((uint8_t *)(self + 0x78),(uint8_t *)(a1 + 0x78)) ;
-    if (resize) {
-        ((hkxVertexBuffer *)(self))->setNumVertices(*(int *)(a1 + 0x60), *(hkxVertexDescription const *)((uint8_t *)(self + 0x78)));
-    }
-    if (v1) {
-        v2 = *(uint32_t *)(self + 0x60);
-        if (*(uint32_t *)(a1 + 0x60) < *(uint32_t *)(self + 0x60)) {
-            v2 = *(uint32_t *)(a1 + 0x60);
-        }
-        if (*(int *)(self + 0x74) != 0) {
-            hkString_memCpy(*(uint8_t **)(self + 0x50),*(uint8_t **)(a1 + 0x50), *(int *)(self + 0x74) * v2);
-        }
-        if (*(int *)(self + 0x70) != 0) {
-            hkString_memCpy(*(uint8_t **)(self + 0x40),*(uint8_t **)(a1 + 0x40), *(int *)(self + 0x70) * v2);
-        }
-        if (*(int *)(self + 0x6c) != 0) {
-            hkString_memCpy(*(uint8_t **)(self + 0x30),*(uint8_t **)(a1 + 0x30), *(int *)(self + 0x6c) * v2);
-        }
-        if (*(int *)(self + 0x68) != 0) {
-            hkString_memCpy(*(uint8_t **)(self + 0x20),*(uint8_t **)(a1 + 0x20), *(int *)(self + 0x68) * v2);
-        }
-        if (*(int *)(self + 100) != 0) {
-            hkString_memCpy(*(uint8_t **)(self + 0x10),*(uint8_t **)(a1 + 0x10), *(int *)(self + 100) * v2);
-        }
-    }
-    else {
-        for (v2 = 0; v2 < *(uint32_t *)(a1 + 0x60); v2 = v2 + 1) {
-            ((hkxVertexBuffer *)(self))->copyVertex(*(hkxVertexBuffer const *)(a1), v2, v2);
-        }
-    }
-    return;
-}
-}   // namespace f4m_141ab4fe0
-
 // @f4 0x141ab5100
 // hkxVertexBuffer::copyVertex   hkxvertexbuffer.cpp:232
 namespace f4m_141ab5110 {
@@ -431,33 +373,3 @@ void hkxVertexBuffer_VertexData_setSize(VertexData* self, int n)
     setSizeRaw(&self->m_vectorData, (self->m_vectorStride * n) >> 2, 4);
 }
 }   // namespace f4m_141ab53d0
-
-// @f4 0x141ab5540
-// hkxVertexBuffer::VertexData::expandBy   hkxvertexbuffer.cpp:38
-namespace f4m_141ab5550 {
-// src: PC_PDB_2019 0x141ab5550
-struct VertexData_141ab5550
-{
-    hkArray<float> m_vectorData;            // 0x00
-    hkArray<float> m_floatData;             // 0x10
-    hkArray<unsigned int> m_uint32Data;     // 0x20
-    hkArray<unsigned short> m_uint16Data;   // 0x30
-    hkArray<unsigned char> m_uint8Data;     // 0x40
-    unsigned int m_numVerts;                // 0x50
-    unsigned int m_vectorStride;            // 0x54
-    unsigned int m_floatStride;             // 0x58
-    unsigned int m_uint32Stride;            // 0x5c
-    unsigned int m_uint16Stride;            // 0x60
-    unsigned int m_uint8Stride;             // 0x64
-};
-
-void hkxVertexBuffer_VertexData_expandBy(VertexData_141ab5550* self, int n)
-{
-    self->m_numVerts += n;
-    self->m_uint8Data.expandBy(self->m_uint8Stride * n);
-    self->m_uint16Data.expandBy(self->m_uint16Stride * n / 2);
-    self->m_uint32Data.expandBy(self->m_uint32Stride * n / 4);
-    self->m_floatData.expandBy(self->m_floatStride * n / 4);
-    self->m_vectorData.expandBy(self->m_vectorStride * n / 4);
-}
-}   // namespace f4m_141ab5550

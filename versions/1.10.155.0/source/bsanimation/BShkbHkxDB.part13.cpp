@@ -2,61 +2,6 @@
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
 
-// @f4 0x142bfbee0
-// `anonymous namespace'::`dynamic atexit destructor for 'HktExtensionSC''
-namespace f4m_142bfbef0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char HktExtensionSC_f;
-void BSFixedString_dtor(void *object);
-
-void destroy_HktExtensionSC() { BSFixedString_dtor(&HktExtensionSC_f); }
-}   // namespace f4m_142bfbef0
-
-// @f4 0x142bfbef0
-// `anonymous namespace'::`dynamic atexit destructor for 'HkxExtensionSC''
-namespace f4m_142bfbf00 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char HkxExtensionSC_f;
-void BSFixedString_dtor(void *object);
-
-void destroy_HkxExtensionSC() { BSFixedString_dtor(&HkxExtensionSC_f); }
-}   // namespace f4m_142bfbf00
-
-// @f4 0x142bfbf00
-// `anonymous namespace'::`dynamic atexit destructor for 'ProjecthkxDBDataName''
-namespace f4m_142bfbf10 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char ProjecthkxDBDataName_f;
-void BSFixedString_dtor(void *object);
-
-void destroy_ProjecthkxDBDataName() { BSFixedString_dtor(&ProjecthkxDBDataName_f); }
-}   // namespace f4m_142bfbf10
-
-// @f4 0x142bfbf10
-// `anonymous namespace'::`dynamic atexit destructor for 'TxtExtensionSC''
-namespace f4m_142bfbf20 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char TxtExtensionSC_f;
-void BSFixedString_dtor(void *object);
-
-void destroy_TxtExtensionSC() { BSFixedString_dtor(&TxtExtensionSC_f); }
-}   // namespace f4m_142bfbf20
-
-// @f4 0x142bfbf20
-// `anonymous namespace'::`dynamic atexit destructor for 'hkxDBDataName''
-namespace f4m_142bfbf30 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char hkxDBDataName_f;
-void BSFixedString_dtor(void *object);
-
-void destroy_hkxDBDataName() { BSFixedString_dtor(&hkxDBDataName_f); }
-}   // namespace f4m_142bfbf30
-
 // @f4 0x142bfbf40
 // `anonymous namespace'::`dynamic atexit destructor for 'registerProjectDBData''
 namespace f4m_142bfbf50 {

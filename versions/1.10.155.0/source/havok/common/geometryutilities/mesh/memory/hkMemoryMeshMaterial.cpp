@@ -14,6 +14,8 @@ extern hkClass hkMemoryMeshVertexBufferClass;
 hkMemoryMeshMaterial::hkMemoryMeshMaterial(hkFinishLoadedObjectFlag aFinishLoadedObjectFlag) : hkMeshMaterial(aFinishLoadedObjectFlag),
                                            m_materialName(aFinishLoadedObjectFlag), m_textures(aFinishLoadedObjectFlag) {}
 
+hkMemoryMeshMaterial::~hkMemoryMeshMaterial() {}
+
 hkResult hkMemoryMeshMaterial::createCompatibleVertexFormat(const hkVertexFormat &arVertexFormat, hkVertexFormat &arVertexFormat2) {
     arVertexFormat2 = arVertexFormat;
     return hkResult(HK_SUCCESS);

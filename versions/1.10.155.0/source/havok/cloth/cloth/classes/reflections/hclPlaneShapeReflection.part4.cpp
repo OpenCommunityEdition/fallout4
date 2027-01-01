@@ -49,64 +49,6 @@ void* hclPlaneShape_ctor(void* p) {
 }
 }   // namespace f4m_141dff440
 
-// @f4 0x141dff450
-// hclPlaneShape::~hclPlaneShape
-namespace f4m_141dff460 {
-extern void* DAT_142c4a7c0[];
-
-void hclPlaneShape_dtor(void** apObject)
-{
-	*apObject = DAT_142c4a7c0;
-}
-}   // namespace f4m_141dff460
-
-// @f4 0x141dff4c0
-// hclPlaneShape::`scalar deleting destructor'
-namespace f4m_141dff4d0 {
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-};
-
-struct PhysicsObject : hkBaseObject
-{
-    uint16_t referenceCount;
-    uint16_t allocationSize;
-    uint32_t unknown0c;
-    std::aligned_storage<0x20, 8>::type objectData;
-};
-
-struct PhysicsAllocator
-{
-    virtual void Unknown0();
-    virtual void Unknown1();
-    virtual void Free(void* object, uint32_t size);
-};
-
-struct MemoryRouter
-{
-    std::aligned_storage<0x58, 8>::type routerData;
-    PhysicsAllocator* heap;
-};
-
-extern uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" __declspec(dllimport) void* TlsGetValue(uint32_t index);
-
-PhysicsObject* hclPlaneShape_scalar_deleting_destructor(PhysicsObject* object, uint32_t flags)
-{
-    object->hkBaseObject::~hkBaseObject();
-    if (flags & 1)
-    {
-        const uint16_t storedSize = object->allocationSize;
-        const uint32_t size = storedSize == 0xffff ? sizeof(PhysicsObject) : storedSize;
-        MemoryRouter* router = static_cast<MemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        router->heap->Free(object, size);
-    }
-    return object;
-}
-}   // namespace f4m_141dff4d0
-
 // @f4 0x141dffa80
 // hclPlaneShape::getClosestPointVirtual   hclplaneshape.h:45
 namespace f4m_141dffa90 {

@@ -7,20 +7,12 @@
 "?IAnimationGraphManagerHolder_Retarget3D@IAnimationGraphManagerHolder@f4m_1400371f0@@QEAAX_N@Z": "?Retarget3D@IAnimationGraphManagerHolder@@QEAA_N_N@Z"
 },
 "3": {
-"?BGSRetargetOnDeleteExtraData_RetargetExtraName@f4m_1429a22e0@@3PAEA": "?RetargetExtraName@BGSRetargetOnDeleteExtraData@@2VBSFixedString@@B",
-"?BGSRetargetOnDeleteExtraData_RetargetExtraName@f4m_142b52590@@3DA": "?RetargetExtraName@BGSRetargetOnDeleteExtraData@@2VBSFixedString@@B",
-"?BSFixedString_ctor@f4m_1429a22e0@@YAXPEAXPEBD@Z": "??0BSFixedString@@QEAA@PEBD@Z",
-"?BSFixedString_dtor@f4m_142b52590@@YAXPEAX@Z": "??1BSFixedString@@QEAA@XZ",
 "?BSPointerHandleManager_HandleEntries@f4m_142b52510@@3PAVHandleEntry@1@A": "?HandleEntries@?$BSPointerHandleManager@V?$BSUntypedPointerHandle@$0BF@$04@@@@1PAVEntry@1@A",
 "?DAT_1438cd038@f4m_1429a2290@@3PAEA": "?HandleEntries@?$BSPointerHandleManager@V?$BSUntypedPointerHandle@$0BF@$04@@@@1PAVEntry@1@A+0x8",
 "?atexit_f@f4m_1429a2290@@YAHP6AXXZ@Z": "atexit",
-"?atexit_f@f4m_1429a22e0@@YAHPEAX@Z": "atexit",
 "?destroy_HandleEntries@f4m_1429a2290@@YAXXZ": "`dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''",
 "?destroy_HandleEntries@f4m_142b52510@@YAXXZ": "`dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''",
-"?destroy_RetargetExtraName@f4m_1429a22e0@@3PAEA": "`dynamic atexit destructor for 'BGSRetargetOnDeleteExtraData::RetargetExtraName''",
-"?destroy_RetargetExtraName_2@f4m_142b52590@@YAXXZ": "`dynamic atexit destructor for 'BGSRetargetOnDeleteExtraData::RetargetExtraName''",
 "?init_HandleEntries@f4m_1429a2290@@YAHXZ": "`dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''",
-"?init_RetargetExtraName@f4m_1429a22e0@@YAXXZ": "`dynamic initializer for 'BGSRetargetOnDeleteExtraData::RetargetExtraName''",
 "NiExtraData_KeepForExporterOnly": "?KeepForExporterOnly@NiExtraData@@UEBA_NXZ",
 "NiExtraData_ctor": "??0NiExtraData@@QEAA@XZ"
 }

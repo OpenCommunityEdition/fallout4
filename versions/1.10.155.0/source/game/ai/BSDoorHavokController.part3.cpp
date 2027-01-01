@@ -427,22 +427,6 @@ void BSDoorHavokController::ReleaseDoor(TESObjectREFR*apSetting){if(apSetting){B
 }}
 }   // namespace f4m_140e90e20
 
-// @f4 0x142aa93f0
-// `dynamic initializer for 'BSDoorHavokController::ListCritSection''   bsdoorhavokcontroller.cpp:33
-namespace f4m_142aa9400 {
-extern unsigned char BSDoorHavokController_ListCritSection[];
-extern unsigned char destroy_ListCritSection[];
-extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(void*);
-
-void atexit_f(void (*)());
-
-void init_ListCritSection()
-{
-    InitializeCriticalSection(&BSDoorHavokController_ListCritSection);
-    atexit_f((void (*)())&destroy_ListCritSection);
-}
-}   // namespace f4m_142aa9400
-
 // @f4 0x142aa9440
 // `dynamic initializer for 'BSDoorHavokController::ms_RTTI''   bsdoorhavokcontroller.cpp:36
 namespace f4m_142aa9450 {
@@ -458,19 +442,6 @@ void RegisterType_BSDoorHavokController()
     NiRTTI_ctor(&BSDoorHavokController_ms_RTTI, "BSDoorHavokController", &NiTimeController_ms_RTTI);
 }
 }   // namespace f4m_142aa9450
-
-// @f4 0x142bdff80
-// `dynamic atexit destructor for 'BSDoorHavokController::ListCritSection''
-namespace f4m_142bdff90 {
-struct _RTL_CRITICAL_SECTION;
-extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(_RTL_CRITICAL_SECTION*);
-extern _RTL_CRITICAL_SECTION BSDoorHavokController_ListCritSection;
-
-void destroy_ListCritSection_2()
-{
-    DeleteCriticalSection(&BSDoorHavokController_ListCritSection);
-}
-}   // namespace f4m_142bdff90
 
 // @f4 0x142bdffb0
 // `anonymous namespace'::`dynamic atexit destructor for 'DoorsToReenable''

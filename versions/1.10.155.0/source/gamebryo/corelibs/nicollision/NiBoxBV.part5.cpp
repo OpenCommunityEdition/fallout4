@@ -195,80 +195,6 @@ void NiBoxBV_UpdateWorldData(NiBoxBV& world, const NiBoxBV& model, const NiTrans
 }
 }   // namespace f4m_141be2770
 
-// @f4 0x141be29c0
-// NiBoxBV::Copy   niboxbv.cpp:42
-namespace f4m_141be29d0 {
-struct NiBoundingVolume
-{
-    void *vtable;
-};
-
-struct NiBox
-{
-    NiPoint3 center;
-    NiPoint3 axes[3];
-    float extents[3];
-};
-
-struct __declspec(align(8)) NiBoxBV : NiBoundingVolume
-{
-    NiBox box;
-
-    // src: PDB 1.10.155
-    void Copy(const NiBoundingVolume *other);
-};
-
-void NiBoxBV::Copy(const NiBoundingVolume *other)
-{
-    box = static_cast<const NiBoxBV *>(other)->box;
-}
-}   // namespace f4m_141be29d0
-
-// @f4 0x141be2a90
-// NiBoxBV::operator==   niboxbv.cpp:48
-namespace f4m_141be2aa0 {
-// Two bounding volumes are the same when the other is also a box volume and its box equals this one's.
-// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
-
-// Private stand-ins until include/ has the types; the volume types and fields as the NIF format names them
-// (NifTools nif.xml: BoundVolumeType, BoundingVolume), virtual slots no allowed source names by their offset.
-class BoxBV
-{
-public:
-    bool NiBox_op_equals(const BoxBV& other) const;   // compares the two boxes
-};
-
-// src: RTTI (NiBoundingVolume)
-class NiBoundingVolume
-{
-public:
-    enum
-    {
-        kBoxBV = 1,
-        kCapsuleBV = 2
-    };
-
-    virtual ~NiBoundingVolume();
-    virtual void unknownVirtual008();
-    virtual void unknownVirtual010();
-    virtual int unknownVirtual018() const;   // the volume's type
-};
-
-// src: RTTI (NiBoxBV)
-class NiBoxBV : public NiBoundingVolume
-{
-public:
-    bool NiBoxBV_op_equals(const NiBoundingVolume& volume) const;
-
-    BoxBV box;
-};
-
-bool NiBoxBV::NiBoxBV_op_equals(const NiBoundingVolume& volume) const
-{
-    return volume.unknownVirtual018() == kBoxBV && static_cast<const NiBoxBV&>(volume).box.NiBox_op_equals(box);
-}
-}   // namespace f4m_141be2aa0
-
 // @f4 0x141bebf80
 // NiBoxBV::RefinePoint   niboxbv.cpp:1389
 namespace f4m_141bebf90 {
@@ -496,18 +422,6 @@ NiBoxBV::NiBoxBV(const NiBoxBV& arOther)
     m_kData = arOther.m_kData;
 }
 }   // namespace f4m_141bec4e0
-
-// @f4 0x141bec600
-// NiBoxCapsuleIntersector::~NiBoxCapsuleIntersector
-namespace f4m_141bec610 {
-void NiIntersector_dtor();
-
-void NiBoxCapsuleIntersector_dtor(void)
-{
-    NiIntersector_dtor();
-    return;
-}
-}   // namespace f4m_141bec610
 
 // @f4 0x141bec610
 // NiBoxSphereIntersector::~NiBoxSphereIntersector

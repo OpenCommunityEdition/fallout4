@@ -1,6 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BSDFCompositeShader.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 #ifdef BETAVERSION
+class __declspec(dllexport) BSShader;
 class __declspec(dllexport) ShadowSceneNode;
 #endif
 
@@ -9,7 +10,7 @@ class __declspec(dllexport) ShadowSceneNode;
 #include "bsresource/bsresourceentrydb.h"
 #include "bsresource/bsresourcestreamer.h"
 #ifdef BETAVERSION
-#include "bsgraphics/win32/bsgraphicsrenderer_win32.h"
+#include "bsshader/bsshader.h"
 #include "bsshader/shadowscenenode.h"
 #endif
 

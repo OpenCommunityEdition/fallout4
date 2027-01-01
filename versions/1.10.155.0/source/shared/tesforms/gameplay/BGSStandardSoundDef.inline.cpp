@@ -1,6 +1,5 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BGSStandardSoundDef.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
-class __declspec(dllexport) BSISoundOutputModel;
 class __declspec(dllexport) BGSSoundOutput;
 class __declspec(dllexport) BGSStandardSoundDef;
 class __declspec(dllexport) BGSSoundDescriptor;
@@ -51,10 +50,7 @@ template unsigned int BSTArray<BSResource::ID, BSTArrayHeapAllocator>::Add(BSRes
 template unsigned int BSTArray<BSAudioMonitor::Request, BSTSmallArrayHeapAllocator<24>>::Add(BSAudioMonitor::Request &&);
 template BGSSoundDescriptor * BSTDerivedCreator<BGSStandardSoundDef, BGSSoundDescriptor>::Create() const;
 template void BSTDerivedCreator<BGSStandardSoundDef, BGSSoundDescriptor>::Destroy(BGSSoundDescriptor const *) const;
-
-#ifdef BETAVERSION
 template struct Emit<bool (BSISoundOutputModel::*)(float) const, &BSISoundOutputModel::GetAudibility>;
-#endif
 
 // Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
 #pragma inline_depth(0)

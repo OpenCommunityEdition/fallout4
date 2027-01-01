@@ -1,18 +1,22 @@
+#include "bscore/memorycontexttracker.h"
+#include "bscore/memorydefs.h"
 #include "bscore/memorymanager.h"
 #include "bssystem/bsbasicstreamer.h"
+#include "bssystem/bstsmartpointer.h"
+#include "shared/extradata/extradatalist.h"
 #include "shared/formcomponents/bgsmod_template.h"
+#include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesleveledlist.h"
 #include "shared/tesforms/character/bgskeyword.h"
+#include "shared/tesforms/objects/tesobject.h"
+#include "shared/tesforms/world/tesobjectrefr.h"
 #ifdef BETAVERSION
 #include "bscore/bsreadwritelock.h"
 #include "bsmain/setting.h"
 #include "bsmain/xinisetting.h"
 #include "shared/extradata/bgsobjectinstanceextra.h"
-#include "shared/extradata/extradatalist.h"
 #include "shared/formcomponents/bgsmod_template.local.h"
-#include "shared/formcomponents/tesform.h"
 #include "shared/tesforms/objects/bgsmod_object.h"
-#include "shared/tesforms/objects/tesobject.h"
 
 namespace BGSMod { namespace Template { namespace Utility { void OutputModInfo(const TESBoundObject &, const BGSObjectInstanceExtra &, OutputModsFunctor &, unsigned int); } } }
 extern SettingT<INISettingCollection> bLogModTemplateInstantiation;
@@ -80,6 +84,13 @@ bool Item::PassesFilter(const INSTANCE_FILTER &arFilter) const {
 
 }}  // namespace BGSMod::Template
 
+void BGSMod::Template::Item::ClearName() {
+    BGSKeyword **resource = pNameKeywordA;
+    cKeywords = 0;
+    delete resource;
+    pNameKeywordA = 0;
+}
+
 void BGSMod::Template::Item::SetName(BGSMod::Template::Item::Data &arData) {
     BGSKeyword **pData = pNameKeywordA;
     cKeywords = 0;
@@ -94,6 +105,13 @@ void BGSMod::Template::Item::SetName(BGSMod::Template::Item::Data &arData) {
     }
 }
 
+void BGSMod::Template::Item::Data::ClearName() {
+    BGSKeyword **resource = pNameKeywordA;
+    cKeywords = 0;
+    delete resource;
+    pNameKeywordA = 0;
+}
+
 void BGSMod::Template::Item::Data::CloneNameKeywords() {
     if (cKeywords) {
         BGSKeyword **pkws = pNameKeywordA;
@@ -101,6 +119,23 @@ void BGSMod::Template::Item::Data::CloneNameKeywords() {
         for (unsigned int i = 0; i < cKeywords; ++i)
             pNameKeywordA[i] = pkws[i];
     }
+}
+
+bool BGSMod::Template::Items::CreateInstanceDataForReference(TESObjectREFR *apRef, const INSTANCE_FILTER *apInstanceFilter,
+    bool abUseDefault) {
+    bool bcalced = false;
+    {
+        AutoMemContext tempMemContext(MC_GAME_MISC, false, __FILE__, __LINE__);
+        if (apRef) {
+            TESBoundObject *pObject = apRef->GetObjectReference();
+            if (pObject) {
+                bcalced = CreateInstanceDataForObjectAndExtra(*pObject, apRef->QExtra(), apInstanceFilter, abUseDefault);
+                if (bcalced)
+                    apRef->AddChange(-2147483648);
+            }
+        }
+    }
+    return bcalced;
 }
 
 namespace BGSMod { namespace Template { namespace Utility {

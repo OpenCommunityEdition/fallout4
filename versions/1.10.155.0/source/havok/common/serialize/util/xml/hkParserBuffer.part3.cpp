@@ -265,35 +265,6 @@ int hkParserBuffer::read(int size)
 }
 }   // namespace f4m_141941c00
 
-// @f4 0x141941cc0
-// hkParserBuffer::lexemeCommit   hkparserbuffer.cpp:75
-namespace f4m_141941cd0 {
-struct BufferState_141941cd0 {
-    uint8_t unk00[0x14];      
-    int32_t offset;            
-    uint8_t* end;              
-    uint8_t* base;             
-    uint8_t unk28[0x10];      
-    uint32_t lineCount;        
-    uint32_t linePos;          
-};
-
-void hkParserBuffer_lexemeCommit(BufferState_141941cd0* state)
-{
-    uint8_t* end = state->end;
-    for (uint8_t* current = state->base + state->offset; current < end; ++current)
-    {
-        uint8_t c = *current;
-        if (c == '\r' || c == '\n')
-        {
-            ++state->lineCount;
-            state->linePos = 0;
-        }
-    }
-    state->offset = static_cast<int32_t>(state->end - state->base);
-}
-}   // namespace f4m_141941cd0
-
 // @f4 0x141941d00
 // hkParserBuffer::bufferCommit   hkparserbuffer.cpp:108
 namespace f4m_141941d10 {
@@ -318,42 +289,6 @@ void hkParserBuffer_bufferCommit(int64_t argument1)
   return;
 }
 }   // namespace f4m_141941d10
-
-// @f4 0x141941db0
-// hkParserBuffer::`scalar deleting destructor'
-namespace f4m_141941dc0 {
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
-extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" void hkParserBuffer_dtor(void* self);
-
-struct Allocator {
-    virtual void v0();
-    virtual void v1();
-    virtual void Free(void* p, uint32_t size);
-};
-
-struct TlsBlock {
-    uint8_t unk00[0x58];
-    Allocator* alloc58;
-};
-
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
-};
-
-hkObj* target_141941dc0(hkObj* self, uint32_t flags) {
-    hkParserBuffer_dtor(self);
-    if (flags & 1) {
-        uint16_t sz = self->memSizeAndFlags;
-        uint32_t allocSize = (sz == 0xffff) ? 0x40 : sz;
-        TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, allocSize);
-    }
-    return self;
-}
-}   // namespace f4m_141941dc0
 
 // @f4 0x141941ed0
 // hkParserBuffer::requirePostSize   hkparserbuffer.inl:23

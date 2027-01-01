@@ -1,13 +1,9 @@
 {
 "2": {
 "??1hkStringPtr@f4m_1418784c0@@QEAA@XZ": "??1hkStringPtr@@QEAA@XZ",
-"??1hkbAnimationBindingSet@f4m_141878640@@UEAA@XZ": "??1hkbAnimationBindingSet@@UEAA@XZ",
 "??1hkbAnimationBindingWithTriggers@f4m_1418784c0@@UEAA@XZ": "??1hkbAnimationBindingWithTriggers@@UEAA@XZ",
 "??_7hkBaseObject@f4m_1418784c0@@6B@": "??_7hkBaseObject@@6B@",
-"??_7hkBaseObject@f4m_141878640@@6B@": "??_7hkBaseObject@@6B@",
-"??_7hkbAnimationBindingSet@f4m_141878640@@6B@": "??_7hkbAnimationBindingSet@@6B@",
 "??_7hkbAnimationBindingWithTriggers@f4m_1418784c0@@6B@": "??_7hkbAnimationBindingWithTriggers@@6B@",
-"?clear@hkbAnimationBindingSet@f4m_141878640@@QEAAXXZ": "?clear@hkbAnimationBindingSet@@QEAAXXZ",
 "hkContainerHeapAllocator_s_alloc": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A"
 },
 "3": {

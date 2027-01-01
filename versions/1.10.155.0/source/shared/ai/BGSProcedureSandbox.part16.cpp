@@ -10,32 +10,6 @@
 #include <string.h>
 #include "BSSpinLock.h"
 
-// @f4 0x1406f33e0
-// SandboxFurnitureInfo::SaveGame   bgsproceduresandbox.cpp:352
-namespace f4m_1406f33f0 {
-extern "C" void BGSSaveGameBuffer_ExpandBuffer(void* self, uint32_t newCapacity);
-
-struct Buffer_1402abb20 {
-    uint64_t unk00;
-    uint8_t* data;
-    uint32_t capacity;
-    uint32_t size;
-};
-
-extern "C" void SandboxFurnitureInfo_SaveGame(uint32_t* value, Buffer_1402abb20* buffer)
-{
-    uint32_t newSize = buffer->size + 4;
-    uint32_t val = *value;
-    if (newSize > buffer->capacity) {
-        BGSSaveGameBuffer_ExpandBuffer(buffer, newSize);
-    }
-    uint32_t size = buffer->size;
-    uint8_t* data = buffer->data;
-    *reinterpret_cast<uint32_t*>(data + size) = val;
-    buffer->size = newSize;
-}
-}   // namespace f4m_1406f33f0
-
 // @f4 0x1406f40a0
 // BGSProcedureSandbox::InitSDM   bgsproceduresandbox.cpp:266
 namespace f4m_1406f40b0 {
@@ -759,82 +733,6 @@ bool BGSProcedureSandboxExecState::IsActivityActive() const {
     return true;
 }
 }   // namespace f4m_1406f6500
-
-// @f4 0x1406f65a0
-// BGSProcedureSandboxExecState::SetUpNextActivity   bgsproceduresandbox.cpp:593
-namespace f4m_1406f65b0 {
-class Calendar {
-public:
-    unsigned GetMidnightsPassed() const;
-};
-
-extern Calendar* DAT_1458d0ac0;
-extern "C" float Calendar_GetHour(const Calendar* calendar);
-
-class AiFormulas {
-public:
-    static void ComputeRandomSandboxActivityStartAndDuration(int activity, float& start, float& duration);
-};
-
-class BGSProcedureSandboxExecState {
-protected:
-    bool IsActivityFinished(bool* endedToday);
-    void SetUpNextActivity();
-
-private:
-    char previousState[0xc4];
-    unsigned activityDay;
-    float activityStart;
-    float activityDuration;
-    char activityData[8];
-    int activity;
-};
-
-// src: PC_PDB_2019 0x1406f65b0
-void BGSProcedureSandboxExecState::SetUpNextActivity() {
-    bool endedToday = false;
-    if (!IsActivityFinished(&endedToday))
-        return;
-    const unsigned today = DAT_1458d0ac0->GetMidnightsPassed();
-    const float hour = Calendar_GetHour(DAT_1458d0ac0);
-    const bool avoidRepeat = endedToday;
-    float start = FLT_MAX;
-    float duration = FLT_MAX;
-    float bestDelay = FLT_MAX;
-    float bestStart = FLT_MAX;
-    float bestDuration = FLT_MAX;
-    unsigned bestDay = 0;
-    int bestActivity = -2;
-    bool found = false;
-
-    for (int candidate = 0; candidate < 4; ++candidate) {
-        AiFormulas::ComputeRandomSandboxActivityStartAndDuration(candidate, start, duration);
-        const bool passed = hour >= start + duration;
-        if (avoidRepeat && !passed && candidate == activity)
-            continue;
-
-        const float delay = (passed ? start + 24.0f : start) - hour;
-        const bool startsNow = !(delay > 0.0f);
-        if (startsNow || !(delay >= bestDelay)) {
-            bestDelay = delay;
-            bestActivity = candidate;
-            bestStart = start;
-            bestDay = passed ? today + 1 : today;
-            bestDuration = duration;
-            found = true;
-            if (startsNow)
-                break;
-        }
-    }
-
-    if (found) {
-        activityStart = bestStart;
-        activityDuration = bestDuration;
-        activity = bestActivity;
-        activityDay = bestDay;
-    }
-}
-}   // namespace f4m_1406f65b0
 
 // @f4 0x1406f8ac0
 // BGSProcedureSandboxExecState::SaveGame   bgsproceduresandbox.cpp:1853

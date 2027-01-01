@@ -44,6 +44,12 @@ void NiBoolKey::SetDefault(bool bDefault) {
     ms_bDefault = bDefault;
 }
 
+bool NiBoolKey::Equal(const NiAnimationKey &key0, const NiAnimationKey &key1) {
+    if (!NiAnimationKey::Equal(key0, key1))
+        return false;
+    return static_cast<const NiBoolKey &>(key0).m_bBool == static_cast<const NiBoolKey &>(key1).m_bBool;
+}
+
 NiAnimationKey *NiBoolKey::CreateFromStream(NiStream &, unsigned int) {
     return 0;
 }

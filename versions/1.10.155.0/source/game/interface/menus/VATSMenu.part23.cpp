@@ -7793,24 +7793,6 @@ void init_MaxKeyValue_8()
 }
 }   // namespace f4m_142a8c6b0
 
-// @f4 0x142a8c710
-// VATSMenuPrivate::`dynamic initializer for 'PotentialTargets''   vatsmenu.cpp:329
-namespace f4m_142a8c720 {
-extern unsigned char VATSMenuPrivate_PotentialTargets[];
-extern unsigned char DAT_145a68fb8[];
-void BSTArrayBase_ctor(void*);
-void BSTArrayHeapAllocator_ctor(void*);
-void atexit_f(void (*)());
-void VATSMenuPrivate_destroy_PotentialTargets();
-
-void VATSMenuPrivate_init_PotentialTargets()
-{
-    BSTArrayHeapAllocator_ctor(VATSMenuPrivate_PotentialTargets);
-    BSTArrayBase_ctor(DAT_145a68fb8);
-    atexit_f(VATSMenuPrivate_destroy_PotentialTargets);
-}
-}   // namespace f4m_142a8c720
-
 // @f4 0x142a8c740
 // VATSMenuPrivate::`dynamic initializer for 'VATSMenuFactory''   vatsmenu.cpp:236
 namespace f4m_142a8c750 {
@@ -7938,84 +7920,6 @@ void BSFixedString_dtor(void *object);
 
 void QPick_2_destroy_PickStr() { BSFixedString_dtor(&DAT_145a69040); }
 }   // namespace f4m_142bd1310
-
-// @f4 0x142bd1310
-// VATSMenuPrivate::`dynamic atexit destructor for 'PotentialTargets''
-namespace f4m_142bd1320 {
-struct Object;
-struct Object2;
-struct Object3;
-
-struct Object
-{
-    uint8_t pad0[0x10];
-    unsigned char m10; // +0x10
-};
-
-struct Object2
-{
-    Object3* m0; // +0x0
-};
-
-struct Object3
-{
-    int m0; // +0x0
-};
-
-
-extern Object* VATSMenuPrivate_PotentialTargets;
-extern int DAT_1438cce00;
-extern int DAT_145a68fb8;
-extern unsigned char DAT_1438cc980[];
-void* VatsEffectTarget_dtor(void*);
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
-void* BSTArrayBase_dtor(void*);
-void* BSTArrayHeapAllocator_Deallocate(void*);
-void BSTArrayHeapAllocator_dtor(void*);
-
-void VATSMenuPrivate_destroy_PotentialTargets()
-{
-    Object2* value11 = (Object2*)VATSMenuPrivate_PotentialTargets;
-    if (VATSMenuPrivate_PotentialTargets != 0)
-    {
-        Object2* value9 = (Object2*)VATSMenuPrivate_PotentialTargets;
-        if (DAT_145a68fb8 != 0)
-        {
-            int value = DAT_145a68fb8;
-            Object2* cur = (Object2*)&VATSMenuPrivate_PotentialTargets->m10;
-            unsigned __int64 cur2 = (unsigned int)value;
-            void* value8;
-            do
-            {
-                value8 = cur->m0;
-                if (cur->m0 != 0)
-                {
-                    void* value4 = cur->m0;
-                    if (_InterlockedDecrement((long*)&cur->m0->m0) == 0)
-                    {
-                        VatsEffectTarget_dtor(value4);
-                        if (DAT_1438cce00 != 2)
-                        {
-                            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-                        }
-                        MemoryManager_Deallocate(DAT_1438cc980, value4, 0);
-                    }
-                    value8 = value4;
-                }
-                cur = (Object2*)((uint8_t*)cur + 0x20);
-                cur2 = cur2 - 1;
-            } while ((cur2) != 0);
-            value9 = cur;
-        }
-        BSTArrayHeapAllocator_Deallocate(&VATSMenuPrivate_PotentialTargets);
-        DAT_145a68fb8 = 0;
-        value11 = value9;
-    }
-    BSTArrayBase_dtor(&DAT_145a68fb8);
-    BSTArrayHeapAllocator_dtor(&VATSMenuPrivate_PotentialTargets);
-}
-}   // namespace f4m_142bd1320
 
 // @f4 0x142bd13d0
 // `UserEvents::QPrevPart'::`2'::`dynamic atexit destructor for 'PrevPartStr''

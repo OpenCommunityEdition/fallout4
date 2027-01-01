@@ -1,28 +1,20 @@
 {
 "2": {
-"??0hkBsdSocket@f4m_141a60a10@@QEAA@_K@Z": "??0hkBsdSocket@@QEAA@_K@Z",
 "?createSocket@hkBsdSocket@f4m_141a60830@@IEAA?AUhkResult@@XZ": "?createSocket@hkBsdSocket@@IEAA?AUhkResult@@XZ",
-"?listenSocket@hkBsdSocket@f4m_141a60830@@QEAA?AUhkResult@@H@Z": "?listen@hkBsdSocket@@UEAA?AUhkResult@@H@Z",
-"?pollForNewClient@hkBsdSocket@f4m_141a60a10@@QEAAPEAV12@XZ": "?pollForNewClient@hkBsdSocket@@UEAAPEAVhkSocket@@XZ"
+"?listenSocket@hkBsdSocket@f4m_141a60830@@QEAA?AUhkResult@@H@Z": "?listen@hkBsdSocket@@UEAA?AUhkResult@@H@Z"
 },
 "3": {
 "?IsWindows7SP1OrGreater_f@f4m_141a60fc0@@YA_NXZ": "?IsWindows7SP1OrGreater@?A0xfcd8f94a@@YA_NXZ",
 "?IsWindowsVersionOrGreater@?A0x@f4m_141a61070@@YA_NGGG@Z": "?IsWindowsVersionOrGreater@?A0xfcd8f94a@@YA_NGGG@Z",
-"?canRead@hkBsdSocket@f4m_141a607c0@@UEAA_NXZ": "?canRead@hkBsdSocket@@UEAA_NXZ",
 "?createSocket@hkBsdSocket@f4m_141a60cf0@@IEAA?AUhkResult@@XZ": "?createSocket@hkBsdSocket@@IEAA?AUhkResult@@XZ",
-"?hkBsdGetAddressString_f@f4m_141a60ec0@@YAXPEAX@Z": "?hkBsdGetAddressString@@YAXAEAVhkStringBuf@@@Z",
 "?hkBsdNetworkInit@f4m_141a60e20@@YAXXZ": "?hkBsdNetworkInit@@YAXXZ",
 "?hkBsdSocket_asyncSelect@f4m_141a60760@@YAPEAXPEAUObject@1@PEAUObject2@1@PEAXHH@Z": "?asyncSelect@hkBsdSocket@@UEAA?AUhkResult@@PEAXIW4SOCKET_EVENTS@hkSocket@@@Z",
-"?hkBsdSocket_close@f4m_141a60590@@YAXPEAUSocketHolder_141a60590@1@@Z": "?close@hkBsdSocket@@UEAAXXZ",
 "?hkBsdSocket_connect@f4m_141a60660@@YAPEAXPEAUObject6@1@PEAUObject3@1@PEAUObject@1@H@Z": "?connect@hkBsdSocket@@UEAA?AUhkResult@@PEBDH@Z",
 "?hkBsdSocket_getAddress@f4m_141a60c40@@YAXPEAUSocketInfo_141a60c40@1@PEAXPEAI@Z": "?getAddress@hkBsdSocket@@UEBAXAEAVhkStringBuf@@AEAH@Z",
 "?hkIsDigit_f@f4m_141a60660@@YAPEAUObject2@1@PEAXH@Z": "hkIsDigit",
 "?hkIsDigit_f@f4m_141a60f00@@YAPEAUCharClass_141a60f00@1@PEAU21@I@Z": "hkIsDigit",
 "?hkSocket_s_platformGetAddressString@f4m_141a60c40@@3PEAXEA": "?s_platformGetAddressString@hkSocket@@2P6AXAEAVhkStringBuf@@@ZEA",
-"?hkStringBuf_op_assign@f4m_141a60ec0@@YAXPEAXPEBD@Z": "??4hkStringBuf@@QEAAAEAV0@PEBD@Z",
 "?hkString_memCpy@f4m_141a60660@@YAXPEAX0H@Z": "?memCpy@hkString@@YAXPEAXPEBXH@Z",
-"?imp_closesocket@f4m_141a60590@@3PEAXEA": "__imp_closesocket",
-"?imp_gethostname@f4m_141a60ec0@@3PEAXEA": "__imp_gethostname",
 "?imp_getsockname@f4m_141a60c40@@3PEAXEA": "__imp_getsockname",
 "?imp_ntohs@f4m_141a60c40@@3PEAXEA": "__imp_ntohs",
 "?read@hkBsdSocket@f4m_141a605c0@@UEAAHPEAXH@Z": "?read@hkBsdSocket@@UEAAHPEAXH@Z",

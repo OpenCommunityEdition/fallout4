@@ -18,7 +18,6 @@
 "?compareClassAllocs@f4m_141abbe50@@YAHPEBURecord_141abbe50@1@0@Z": "_compareClassAllocs",
 "?destroy_s_malloc@f4m_142aeaed0@@YAXXZ": "`dynamic atexit destructor for 's_malloc''",
 "?destroy_s_malloc@f4m_142bfcb30@@YAXXZ": "`dynamic atexit destructor for 's_malloc''",
-"?findAllocationForClassAllocation@hkTrackerSnapshot@f4m_141abbb80@@QEAAPEBUAllocation@hkMemorySnapshot@2@AEBUClassAlloc@hkDefaultMemoryTracker@2@@Z": "?findAllocationForClassAllocation@hkTrackerSnapshot@@QEAAPEBUAllocation@hkMemorySnapshot@@AEBUClassAlloc@hkDefaultMemoryTracker@@@Z",
 "?hkMemoryAllocator_dtor@f4m_142bfcb30@@YAXPEAX@Z": "??1hkMemoryAllocator@@UEAA@XZ",
 "?hkMemorySnapshot_dtor@f4m_141abbdc0@@YAXPEAX@Z": "??1hkMemorySnapshot@@QEAA@XZ",
 "?hkTrackerSnapshot_dtor@f4m_141abbdc0@@YAXPEAUDualBuffer_141abbdc0@1@@Z": "??1hkTrackerSnapshot@@QEAA@XZ",

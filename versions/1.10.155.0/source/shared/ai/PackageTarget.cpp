@@ -1,7 +1,13 @@
+#include "bsmain/bshandlerefobject.h"
 #include "bsmain/bspointerhandle.h"
+#include "bsmain/bspointerhandlemanager.h"
+#include "game/savegame/buffers/bgsloadformbuffer.h"
+#include "game/savegame/buffers/bgsloadgamebuffer.h"
+#include "gamebryo/corelibs/nimain/nirefobject.h"
 #include "shared/ai/packagedefs.h"
 #include "shared/ai/packagetarget.h"
 #include "shared/formcomponents/tesform.h"
+#include "shared/misc/handlemanager.h"
 #include "shared/sharedenums.h"
 #include "shared/tesforms/character/bgskeyword.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
@@ -66,6 +72,12 @@ BGSKeyword *PackageTarget::GetTargKeyword() const {
     return 0;
 }
 
+void PackageTarget::SetTargReference(TESObjectREFR *apRef) {
+    BSPointerHandle<TESObjectREFR> hRef = BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetHandle(apRef);
+    if (!eTargType)
+        iRefHandle = hRef;
+}
+
 void PackageTarget::SetTargReference(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > apRef) {
     if (eTargType == 0)
         iRefHandle = apRef;
@@ -110,4 +122,31 @@ void PackageTarget::SetTargLinkedRefKeyword(BGSKeyword *apKeyword) {
 void PackageTarget::SetTargKeyword(BGSKeyword *apKeyword) {
     if (eTargType == 7)
         pObject = apKeyword;
+}
+
+void PackageTarget::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
+    apLoadGameBuffer->LoadData(reinterpret_cast<bool *>(this), 1);
+    apLoadGameBuffer->LoadData(&iValue, 4);
+    switch (eTargType) {
+    case 0: {
+        BSPointerHandle<TESObjectREFR> href;
+        apLoadGameBuffer->LoadFormID(href);
+        iRefHandle = href;
+        break;
+    }
+    case 1:
+    case 3:
+    case 7: {
+        unsigned int iformID = 0;
+        apLoadGameBuffer->LoadFormID(iformID);
+        pObject = TESForm::GetFormByNumericID(iformID);
+        break;
+    }
+    case 2:
+    case 4:
+    case 5:
+    case 8:
+        apLoadGameBuffer->LoadData(&iRefHandle, 4);
+        break;
+    }
 }

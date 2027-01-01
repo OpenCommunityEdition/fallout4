@@ -1,5 +1,9 @@
+#include <intrin.h>
+#include <stdlib.h>
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/memory/allocator/malloc/hkmallocallocator.h"
+
+
 
 void hkMallocAllocator::getMemoryStatistics(hkMemoryAllocator::MemoryStatistics &arMemoryStatistics) const {
     arMemoryStatistics.m_allocated = m_currentUsed;

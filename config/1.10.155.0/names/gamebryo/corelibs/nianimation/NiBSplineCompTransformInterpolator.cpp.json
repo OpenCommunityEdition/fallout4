@@ -31,18 +31,9 @@
 "?etMemContextS@f4m_141c37cb0@@3W4MEM_CONTEXT@1@A": "?etMemContextS@@3W4MEM_CONTEXT@@A"
 },
 "4": {
-"??0NiBSplineCompTransformInterpolator@f4m_141c38080@@QEAA@VNiQuatTransform@1@@Z": "??0NiBSplineCompTransformInterpolator@@QEAA@VNiQuatTransform@@@Z",
-"??0NiBSplineTransformInterpolator@f4m_141c38080@@QEAA@VNiQuatTransform@1@@Z": "??0NiBSplineTransformInterpolator@@QEAA@VNiQuatTransform@@@Z",
-"??_7NiBSplineCompTransformInterpolator@f4m_141c38080@@6B@": "??_7NiBSplineCompTransformInterpolator@@6B@",
 "?DAT_142e21318@f4m_141c38030@@3PAPEAXA": "??_7NiBSplineCompTransformInterpolator@@6B@",
-"?DAT_1438cc980@f4m_141c38490@@3PAEA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@f4m_141c38490@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?MemoryManager_Deallocate@f4m_141c38490@@YAXPEAX0H@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
-"?MemoryManager_UpdateInitState@f4m_141c38490@@YAXPEAX0@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "?NiBSplineCompTransformInterpolator_ctor@f4m_141c38030@@YAPEAUObject@1@PEAU21@_K11I1@Z": "??0NiBSplineCompTransformInterpolator@@QEAA@PEAVNiBSplineData@@IIIPEAVNiBSplineBasisData@@@Z",
 "?NiBSplineCompTransformInterpolator_ms_RTTI@f4m_142af1690@@3UTypeRegistration@1@A": "?ms_RTTI@NiBSplineCompTransformInterpolator@@2VNiRTTI@@B",
-"?NiBSplineCompTransformInterpolator_scalar_deleting_destructor@f4m_141c38490@@YAPEAXPEAXH@Z": "??_ENiBSplineCompTransformInterpolator@@UEAAPEAXI@Z",
-"?NiBSplineInterpolator_dtor@f4m_141c38490@@YAXPEAXH@Z": "??1NiBSplineInterpolator@@UEAA@XZ",
 "?NiBSplineTransformInterpolator_ctor@f4m_141c38030@@YAXPEAUObject@1@_K11I1@Z": "??0NiBSplineTransformInterpolator@@QEAA@PEAVNiBSplineData@@IIIPEAVNiBSplineBasisData@@@Z",
 "?NiBSplineTransformInterpolator_ms_RTTI@f4m_142af1690@@3UTypeInfo@1@A": "?ms_RTTI@NiBSplineTransformInterpolator@@2VNiRTTI@@B",
 "?NiRTTI_ctor@f4m_142af1690@@YAXPEAUTypeRegistration@1@PEBDPEAUTypeInfo@1@@Z": "??0NiRTTI@@QEAA@PEBDPEBV0@@Z",

@@ -20,10 +20,12 @@ class __declspec(dllexport) hkp1Lin2AngJacobian;
 #include "havok/physics/constraintsolver/constraint/chain/hkppoweredchainsolverutil.h"
 #include "havok/physics/constraintsolver/jacobian/hkpjacobianelement.h"
 #include "havok/physics/constraintsolver/jacobian/hkpjacobianschema.h"
+#include "havok/physics/constraintsolver/solve/fpu/hkpfpusolverinternal.h"
 #include "havok/physics/constraintsolver/solve/hkpsolverinfo.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/container/localarray/hklocalarray.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
+#include "havok/source/physics/constraintsolver/solve/hkpsolverelemtemp.h"
 #include "havok/source/physics/constraintsolver/solve/hkpsolverinfo.h"
 
 template <class Function, Function pFunction>
@@ -46,11 +48,17 @@ __m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadRecipr
 float (*phkMath_sqrt)(const float) = &hkMath::sqrt;
 void (*phkMath_prefetch128)(const void *) = &hkMath::prefetch128;
 __m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
+template void hkSolver::applyAngularImpulse<hkpVelocityAccumulator>(hkSimdFloat32 const &, hkp2AngJacobian const &, hkpVelocityAccumulator *__restrict, hkpVelocityAccumulator *__restrict, hkpSolverElemTemp *__restrict);
+template void hkSolver::applyImpulse2Lin2Ang<hkpVelocityAccumulator>(hkSimdFloat32 const &, hkp2Lin2AngJacobian const &, hkpVelocityAccumulator *__restrict, hkpVelocityAccumulator *__restrict, hkpSolverElemTemp *__restrict);
+template void hkSolver::applyLinearImpulse<hkpVelocityAccumulator>(hkVector4f const &, hkVector4f const &, hkVector4f const &, hkpVelocityAccumulator *__restrict, hkpVelocityAccumulator *__restrict);
+template void hkSolver::applyLocalAngularImpulse<hkpVelocityAccumulator>(hkVector4f const &, hkVector4f const &, hkpVelocityAccumulator *__restrict, hkpVelocityAccumulator *__restrict);
 template hkSimdFloat32 hkp1Lin2AngJacobian::computeDiag<hkpVelocityAccumulator *__restrict>(hkVector4f const &, hkVector4f const &, hkVector4f const &, hkpVelocityAccumulator *const __restrict &, hkpVelocityAccumulator *const __restrict &);
 template void hkArrayUtil::construct<hkpConstraintChainMatrixTriple>(hkpConstraintChainMatrixTriple *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::construct<hkp1Lin2AngJacobian>(hkp1Lin2AngJacobian *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::destruct<hkpConstraintChainMatrixTriple>(hkpConstraintChainMatrixTriple *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::destruct<hkp1Lin2AngJacobian>(hkp1Lin2AngJacobian *, int, hkTrait::TraitBool<0>);
+template hkSimdFloat32 hkSolver::getAngularDv0<hkpVelocityAccumulator, hkpSolverInfo>(hkp2AngJacobian const &, hkpVelocityAccumulator const *__restrict, hkpVelocityAccumulator const *__restrict, hkpSolverInfo const &);
+template hkSimdFloat32 hkSolver::getDv2Lin2Ang<hkpVelocityAccumulator, hkpSolverInfo>(hkp2Lin2AngJacobian const &, hkpVelocityAccumulator const *__restrict, hkpVelocityAccumulator const *__restrict, hkpSolverInfo const &);
 template hkpConstraintChainMatrix6Triple * hkAddByteOffset<hkpConstraintChainMatrix6Triple>(hkpConstraintChainMatrix6Triple *, __int64);
 template hkpConstraintChainMatrixTriple * hkAddByteOffset<hkpConstraintChainMatrixTriple>(hkpConstraintChainMatrixTriple *, __int64);
 template hkp1Lin2AngJacobian * hkAddByteOffset<hkp1Lin2AngJacobian>(hkp1Lin2AngJacobian *, __int64);
@@ -61,6 +69,7 @@ template hkpConstraintChainMatrixTriple * hkAllocateStack<hkpConstraintChainMatr
 template hkp1Lin2AngJacobian * hkAllocateStack<hkp1Lin2AngJacobian>(int, char const *);
 template void hkDeallocateStack<hkpConstraintChainMatrixTriple>(hkpConstraintChainMatrixTriple *, int);
 template void hkDeallocateStack<hkp1Lin2AngJacobian>(hkp1Lin2AngJacobian *, int);
+template hkpVelocityAccumulator * hkSelect<hkpVelocityAccumulator>(int, hkpVelocityAccumulator *, hkpVelocityAccumulator *);
 template struct Emit<void (hkVector4f::*)(const hkVector4f &), &hkVector4f::setNeg<2>>;
 template hkArray<hkpConstraintChainMatrixTriple, hkContainerHeapAllocator>::hkArray();
 template hkArray<hkp1Lin2AngJacobian, hkContainerHeapAllocator>::hkArray();

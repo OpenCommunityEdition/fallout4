@@ -1,4 +1,5 @@
 #include <string.h>
+#include "bscore/bsreadwritelock.h"
 #include "bscore/bsstring.h"
 #include "bsmain/bspointerhandle.h"
 #include "bsmain/setting.h"
@@ -26,6 +27,9 @@ extern SettingT<INISettingCollection> fAutoCloseDelay;
 
 SettingT<INISettingCollection> bAnimateDoorPhysics("bAnimateDoorPhysics:General", false);
 SettingT<INISettingCollection> fAutoCloseDelay("fAutoCloseDelay:General", 0.5f);
+const BSFixedString BGSOpenCloseForm::OpenStringSC("Open");
+const BSFixedString BGSOpenCloseForm::CloseStringSC("Close");
+BSFixedString OpenCloseStringSC("OpenClose");
 
 bool BGSOpenCloseForm::IsOpenCloseEvent(const BSFixedString &arEvent, bool &arbOpen) {
     bool recognized = false;
@@ -61,7 +65,12 @@ bool BSAutoCloseController::TargetIsRequiredType() const {
     return false;
 }
 
+BSReadWriteLock QueuedStateLock;
+
 }  // namespace
+
+BSFixedString sStartOpenEvent("TurnOff");
+BSFixedString sStartCloseEvent("TurnOn");
 
 void BGSOpenCloseForm::HandleAnimEnd(TESObjectREFR *apAnimRef, NiControllerSequence *apEndSeq) {
     if (!apAnimRef || !apEndSeq)

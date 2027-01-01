@@ -38,7 +38,6 @@
 "?BGSProcedureGuardArea_ProcessHigh@f4m_1406e23c0@@YAXPEAPEAXPEAPEAUNode@1@@Z": "?ProcessHigh@BGSProcedureGuardArea@@IEBAXAEAVBGSProcessContext@@@Z",
 "?BGSProcedureGuardExecState_CheckGuardWarnTargets@f4m_1406e1e30@@YA_NPEAUNode@1@PEAUSource@1@PEAX@Z": "?CheckGuardWarnTargets@BGSProcedureGuardExecState@@QEBA_NAEAVBGSProcessContext@@AEAVBGSListForm@@@Z",
 "?BGSProcedureGuardExecState_CheckGuardWarnTargets@f4m_1406e2220@@YA_NPEAUNode@1@PEAUSource@1@PEAX@Z": "?CheckGuardWarnTargets@BGSProcedureGuardExecState@@QEBA_NAEAVBGSProcessContext@@AEAVBGSListForm@@@Z",
-"?BGSProcedureGuardExecState_InitLoadGame@f4m_1406e2ba0@@YAXPEAUObject@1@_K@Z": "?InitLoadGame@BGSProcedureGuardExecState@@UEAAXPEAVBGSLoadFormBuffer@@@Z",
 "?BGSProcedureGuardExecState_ProcessHigh@f4m_1406e1fd0@@YAXPEAX0@Z": "?ProcessHigh@BGSProcedureGuardExecState@@QEBAXAEAVBGSProcessContext@@@Z",
 "?BGSProcedureGuardExecState_ProcessHigh@f4m_1406e23c0@@YAXPEAX0@Z": "?ProcessHigh@BGSProcedureGuardExecState@@QEBAXAEAVBGSProcessContext@@@Z",
 "?BGSProcedureGuardExecState_RecycleChildren@WatchPair@f4m_1406e2790@@QEAAXXZ": "?RecycleChildren@BGSProcedureGuardExecState@@UEAAXXZ",

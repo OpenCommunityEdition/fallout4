@@ -6,9 +6,9 @@ struct __declspec(dllexport) hkpAngLimitConstraintAtom;
 struct __declspec(dllexport) hkpAngMotorConstraintAtom;
 struct __declspec(dllexport) hkpBallSocketConstraintAtom;
 struct __declspec(dllexport) hkpConstraintAtom;
+class __declspec(dllexport) hkpConstraintData;
 struct __declspec(dllexport) hkpSetLocalTransformsConstraintAtom;
 struct __declspec(dllexport) hkpSetupStabilizationAtom;
-class __declspec(dllexport) hkpConstraintData;
 class __declspec(dllexport) hkpLimitedHingeConstraintData;
 
 #include <xmmintrin.h>

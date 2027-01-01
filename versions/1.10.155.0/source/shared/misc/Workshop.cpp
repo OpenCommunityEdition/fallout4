@@ -6,6 +6,7 @@
 #include "bscore/bscoretypes.h"
 #include "bscore/bsreadwritelock.h"
 #include "bscore/bsscraparray.h"
+#include "bscore/bsspinlock.h"
 #include "bscore/bsstring.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
@@ -50,6 +51,7 @@
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nitransform.h"
 #include "havok/common/base/math/matrix/hktransformf.h"
+#include "havok/source/common/base/types/geometry/aabb/hkaabb.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/types/hkhandle.h"
 #include "havok/source/physics/physics/collide/query/collector/hknpallhitscollector.h"
@@ -317,6 +319,17 @@ SettingT<INISettingCollection> fCreatedScrapplePhysicsRadius("fCreatedScrapplePh
 SettingT<INISettingCollection> uWorkshopLogicGateLoopFailsafe("uWorkshopLogicGateLoopFailsafe:Workshop", 100u);
 SettingT<INISettingCollection> uWorkshopSnapTargetOnlyThreshold("uWorkshopSnapTargetOnlyThreshold:Workshop", 75u);
 
+BGSDefaultObject WorkshopArmorRackKeyword_DO("WorkshopArmorRackKeyword_DO", 4,
+    "Workshop actors with this keyword are Armor Racks/Mannequins.");
+
+BGSDefaultObject WorkshopAcousticSpaceKeyword_DO("WorkshopAcousticSpaceKeyword_DO", 4, "Keyword applied to AcousticSpace linked refs.");
+
+BGSDefaultObject WorkshopAcousticSpaceAV_DO("WorkshopAcousticSpaceAV_DO", 98,
+    "Actor Value used to indicate a workshop piece should create an Acoustic Space ref when placed.");
+
+BGSDefaultObject WorkshopAcousticSpace_DO("WorkshopAcousticSpace_DO", 19,
+    "Acoustic Space to place when workshop pieces indicate they should create one.");
+
 namespace Workshop {
 
 SettingT<GameSettingCollection> fWorkshopRepairComponentMult("fWorkshopRepairComponentMult", 0.1f);
@@ -329,6 +342,9 @@ bool IsDeadActor(const TESObjectREFR *apItem) {
     return result;
 }
 
+BSTArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, BSTArrayHeapAllocator> UpdatePositionItemsA;
+BSTArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, BSTArrayHeapAllocator> UpdatePositionAndMakeStaticItemsA;
+
 void GetEmbeddedNavmesh(TESObjectREFR *apRef, BSTSmartPointer<NavMesh, BSTSmartPointerIntrusiveRefCount> &arspOUTEmbeddedNavmesh) {
     if (apRef && apRef->GetObjectReference()) {
         BGSNavmeshableObject *pAsNavmeshableObject = BGSNavmeshableObject::GetAsNavmeshableObject(apRef->GetObjectReference());
@@ -338,6 +354,9 @@ void GetEmbeddedNavmesh(TESObjectREFR *apRef, BSTSmartPointer<NavMesh, BSTSmartP
 }
 
 }  // namespace Workshop
+
+BGSDefaultObject WorkshopStackedItemParentObject("WorkshopStackedItemParentObject", 4,
+    "Items that are stacked on other items are linked with this keyword.");
 
 namespace {
 
@@ -378,6 +397,9 @@ bool IsValidSnapPoint(const BSTSmartPointer<BSConnectPoint::Parent> &arspItemCon
            arspItemConnectPoint->QName() != FixedStrings::strAttachLight &&
            arspItemConnectPoint->QParent() == parentNameStr;
 }
+
+BGSDefaultObject WorkshopAlwaysShowIcon("WorkshopAlwaysShowIcon", 4,
+    "Icon should be shown even if it doesn't pass conditions, goes on Recipe/Constructable object");
 
 SettingT<INISettingCollection> bWorkshopForceGreenDefaultShader("bWorkshopForceGreenDefaultShader:Workshop", false);
 SettingT<INISettingCollection> bWorkshopShaderOutlineByDefault("bWorkshopShaderOutlineByDefault:Workshop", true);
@@ -714,7 +736,27 @@ void DisconnectSpline(TESObjectREFR &arSpline) {
 
 }  // namespace SplineUtils
 
+BGSDefaultObject CanBePowered("CanBePowered", 4, "Keyword to signify an object should receive power on/off events.");
+BGSDefaultObject CanBePoweredAV("CanBePoweredAV", 98, "Actor Value to signify an object should receive power on/off events if nonzero.");
+BGSDefaultObject WorkshopIconWire("WorkshopIconWire", 4, "Keyword for wire art object");
+
+BGSDefaultObject WorkshopNewDLC05List("WorkshopNewDLC05_DO", 94,
+    "Workshop category keywords that we want to indicate are new in DLC05, even if they originate in Fallout4.esm");
+
 namespace PowerUtils {
+
+BGSDefaultObject PowerConnectionKeyword("PowerConnection", 4, "Keyword to signify a wire from the workshop can be connect to the item.");
+BGSDefaultObject GeneratesPower("GeneratesPower", 4, "Keyword to signify this object generates power.");
+BGSDefaultObject RadiatesPower("RadiatesPower", 4, "Keyword to signify this object radiates power to objects in the vicinity.");
+BGSDefaultObject PowerSparks("PowerSparks", 38, "Sparks which fire from the wire spline when running cable.");
+BGSDefaultObject PowerLineCableStartSound("PowerLineCableStartSound", 132, "Default sound played when a power line is started");
+BGSDefaultObject PowerLineCableStopSound("PowerLineCableStopSound", 132, "Default sound played when a power line is connected");
+
+BGSDefaultObject WorkshopStartPoweredOnObject("WorkshopStartPoweredOnObject", 4,
+    "Items with this keyword on them will start in a Powered On state when placed.");
+
+BGSDefaultObject WorkshopStartPoweredOffObject("WorkshopStartPoweredOffObject", 4,
+    "Items with this keyword on them will start in a Powered Off state when placed.");
 
 void SetInitialState(TESObjectREFR &arRefr, bool aPowered) {
     if (aPowered)
@@ -1303,8 +1345,48 @@ void UnlinkFromTerminal(TESObjectREFR &arTerminalLink) {
 
 }  // namespace TerminalUtils
 
+BGSDefaultObject WorkshopScrappableKeyword("WorkshopScrappableKeyword", 4,
+    "Keyword indicating a constructible object represents a scrap list.");
+
+BGSDefaultObject WorkshopNoRepairKeyword_DO("WorkshopNoRepairKeyword_DO", 4, "Keyword indicating that this reference cannot be repaired.");
+BGSDefaultObject WorkshopNoScrapKeyword_DO("WorkshopNoScrapKeyword_DO", 4, "Keyword indicating that this reference cannot be scrapped.");
+
+BGSDefaultObject WorkshopOverrideXYBoundAV("WorkshopOverrideXYBoundAV", 98,
+    "Actor Value used to override BOTH the XY bound of an item being snapped, for use in the intersection test.");
+
+BGSDefaultObject WorkshopOverrideXBoundMinAV("WorkshopOverrideXBoundMinAV", 98,
+    "Actor Value used to override ONLY the minimum X bound of an item being snapped, for use in the intersection test.");
+
+BGSDefaultObject WorkshopOverrideXBoundMaxAV("WorkshopOverrideXBoundMaxAV", 98,
+    "Actor Value used to override ONLY the maximum X bound of an item being snapped, for use in the intersection test.");
+
+BGSDefaultObject WorkshopOverrideYBoundMinAV("WorkshopOverrideYBoundMinAV", 98,
+    "Actor Value used to override ONLY the minimum Y bound of an item being snapped, for use in the intersection test.");
+
+BGSDefaultObject WorkshopOverrideYBoundMaxAV("WorkshopOverrideYBoundMaxAV", 98,
+    "Actor Value used to override ONLY the maximum Y bound of an item being snapped, for use in the intersection test.");
+
+BGSDefaultObject WorkshopOverrideZBoundMinAV("WorkshopOverrideZBoundMinAV", 98,
+    "Actor Value used to override ONLY the minimum Z bound of an item being snapped, for use in the intersection test.");
+
+BGSDefaultObject WorkshopOverrideZBoundMaxAV("WorkshopOverrideZBoundMaxAV", 98,
+    "Actor Value used to override ONLY the maximum Z bound of an item being snapped, for use in the intersection test.");
+
+BGSDefaultObject WorkshopIgnoreNonRefOccupiedSnapPoint("WorkshopIgnoreNonRefOccupiedSnapPoint", 98,
+    "If nonzero, when we check the reference for occupied snap points ignore non-reference collisions.");
+
+BGSDefaultObject MustSnapObject("WorkshopItemMustSnap_DO", 4,
+    "Workshop items with this keyword cannot be placed in the world unless they are validly snapped.");
+
+BGSDefaultObject WorkshopStacksWhenSnappedAV("WorkshopStacksWhenSnappedAV", 98,
+    "If nonzero, a workshop item with this actor value stacks onto the reference it snaps to.");
+
+BGSDefaultObject MustSnapAVObject("WorkshopItemMustSnapAV_DO", 98,
+    "Workshop items with this actor value nonzero cannot be placed in the world unless they are validly snapped.");
+
 namespace Workshop {
 
+hkAabb EditItemAABB;
 SettingT<INISettingCollection> fWorkshopItemConnectPointQueryRadius("fWorkshopItemConnectPointQueryRadius:Workshop", 48.0f);
 SettingT<INISettingCollection> fWorkshopSnapIntersectTolerance("fWorkshopSnapIntersectTolerance:Workshop", 15.0f);
 SettingT<INISettingCollection> fWorkshopSnapIntersectOffset("fWorkshopSnapIntersectOffset:Workshop", 32.0f);
@@ -1338,6 +1420,7 @@ PlacementItemData::PlacementItemData(TESObjectREFR &arPlacementItem) {
     Set(arPlacementItem);
 }
 
+Workshop::PlacementItemData CurrentPlacementItemData;
 SettingT<INISettingCollection> fItemRotationSpeed("fItemRotationSpeed:Workshop", 5.0f);
 SettingT<INISettingCollection> fItemHoldDistantSpeed("fItemHoldDistantSpeed:Workshop", 10.0f);
 SettingT<INISettingCollection> fSnapVerticalUnits("fSnapVerticalUnits:Workshop", 32.0f);
@@ -1348,17 +1431,63 @@ SettingT<INISettingCollection> fDropModeCastDist("fDropModeCastDist:Workshop", 1
 SettingT<INISettingCollection> bUseAutoDrop("bUseAutoDrop:Workshop", true);
 SettingT<INISettingCollection> fItemPlacementRadius("fItemPlacementRadius:Workshop", 5000.0f);
 SettingT<INISettingCollection> bInfiniteItems("bInfiniteItems:Workshop", false);
+BGSDefaultObject WorkshopKeyword("Workshop", 4, "Keyword to signify workshop activator.");
+BGSDefaultObject WorkshopItemKeyword("WorkshopItem", 4, "Keyword to signify a placed workshop item.");
+
+BGSDefaultObject WorkshopItemDeleteOnlyList("WorkshopItemDeleteOnlyList", 94,
+    "FormList of items whose refs can only be deleted in workshop edit mode.");
+
+BGSDefaultObject WorkshopLocationLinkKeyword("WorkshopLocationLink", 4, "Keyword to link a location with a workshop.");
+BGSDefaultObject WorkshopContainerLinkKeyword("WorkshopContainerLink", 4, "Keyword to link a workshop to its container of components.");
 SettingT<GameSettingCollection> fWorkshopRestrictedBuildMaxFloraRadius("fWorkshopRestrictedBuildMaxFloraRadius", 50.0f);
 SettingT<GameSettingCollection> fWorkshopRestrictedBuildMaxTurretRadius("fWorkshopRestrictedBuildMaxTurretRadius", 70.0f);
 SettingT<GameSettingCollection> fWorkshopRestrictedBuildMaxKeywordRadius("fWorkshopRestrictedBuildMaxKeywordRadius", 50.0f);
 SettingT<GameSettingCollection> fWorkshopRestrictedBuildSpacing("fWorkshopRestrictedBuildSpacing", 32.0f);
+
+BGSDefaultObject WorkshopUseMinimumBuildRadiusKW("WorkshopUseMinimumBuildRadiusKW", 4,
+    "Items having this keyword cannot be built within a minimum distance other radius-restricted items.");
+
+BGSDefaultObject WorkshopResourceObjectAV("WorkshopResourceObjectAV", 98,
+    "Actor Value used to indicate an item is a Workshop Resource Object.");
+
+BGSDefaultObject WorkshopPlacementWaterOnlyAV("WorkshopPlacementWaterOnlyAV", 98,
+    "Actor Value to indicate a workshop item can only be placed in water.");
+
+BGSDefaultObject WorkshopPlacementWaterAllowedAV("WorkshopPlacementWaterAllowedAV", 98,
+    "Actor Value to indicate a workshop item may be placed in water. Absence of this or WorkshopPlacementWaterOnly means it may not be placed in water.");
+
+BGSDefaultObject WorkshopPlacementWaterOnlyTerrainAV("WorkshopPlacementTerrainOnlyAV", 98,
+    "Actor Value to indicate a workshop item can only be placed on terrain.");
+
+BGSDefaultObject MaterialTypeTerrain("MaterialTypeTerrain", 94, "List of material types to indicate terrain.");
+
+BGSDefaultObject WorkshopPenetrationMaterialTypes("WorkshopPenetrationMaterialTypes", 94,
+    "List of material types that workshop items with a Sink Depth can sink into.");
+
+BGSDefaultObject WorkshopWallMaterialTypes("WorkshopWallMaterialTypes", 94,
+    "FormList of materials that are associated with walls, posts, or other vertical elements.");
+
+BGSDefaultObject WorkshopLocationShareResourcesKeyword("WorkshopLocationShareResourcesKeyword", 4,
+    "Keyword to link a location to another one so that their workshop containers share resources.");
+
+BGSDefaultObject WorkshopLinkedPrimitiveKeyword("WorkshopLinkedPrimitiveKeyword", 4,
+    "Link one or more Primitive references to a workshop reference using this keyword to define the extents of the workshop.");
+
+BGSDefaultObject WorkshopRatingFood("WorkshopRatingFoodKey", 4, "Keyword to link workshop food rating with a location.");
 SettingT<GameSettingCollection> sWorkshopRatingFood("sWorkshopRatingFood", "Food");
+BGSDefaultObject WorkshopRatingHappiness("WorkshopRatingHappinessKey", 4, "Keyword to link workshop happiness rating with a location.");
 SettingT<GameSettingCollection> sWorkshopRatingHappiness("sWorkshopRatingHappiness", "Happiness");
+BGSDefaultObject WorkshopRatingPopulation("WorkshopRatingPopulationKey", 4, "Keyword to link workshop population rating with a location.");
 SettingT<GameSettingCollection> sWorkshopRatingPopulation("sWorkshopRatingPopulation", "Population");
+BGSDefaultObject WorkshopRatingSafety("WorkshopRatingSafetyKey", 4, "Keyword to link workshop safety rating with a location.");
 SettingT<GameSettingCollection> sWorkshopRatingSafety("sWorkshopRatingSafety", "Safety");
+BGSDefaultObject WorkshopRatingWater("WorkshopRatingWaterKey", 4, "Keyword to link workshop water rating with a location.");
 SettingT<GameSettingCollection> sWorkshopRatingWater("sWorkshopRatingWater", "Water");
+BGSDefaultObject WorkshopRatingPower("WorkshopRatingPowerKey", 4, "Keyword to link workshop power rating with a location.");
 SettingT<GameSettingCollection> sWorkshopRatingPower("sWorkshopRatingPower", "Power");
+BGSDefaultObject WorkshopRatingBeds("WorkshopRatingBedsKey", 4, "Keyword to link workshop beds rating with a location.");
 SettingT<GameSettingCollection> sWorkshopRatingBeds("sWorkshopRatingBeds", "Beds");
+BGSDefaultObject ObjectTypeWaterKeyword_DO("ObjectTypeWaterKeyword_DO", 4, "Keyword used to designate an object type of Water.");
 
 SettingT<GameSettingCollection> sWorkshopContainerContentsTransferred("sWorkshopContainerContentsTransferred",
     "Contents transferred to the Workbench.");
@@ -1367,6 +1496,46 @@ SettingT<GameSettingCollection> sWorkshopItemStored("sWorkshopItemStored", "Item
 SettingT<GameSettingCollection> sWorkshopWallItemsStored("sWorkshopWallItemsStored", "Clamped items were stored in the Workbench.");
 SettingT<GameSettingCollection> sWorkshopItemsUsed("sWorkshopItemsUsed", "Workshop Items Used:");
 SettingT<GameSettingCollection> sWorkshopRedundantWiresRemoved("sWorkshopRedundantWiresRemoved", "Redundant wires removed.");
+BGSDefaultObject WorkshopItemPlaceFailSound("WorkshopItemPlaceFailSound", 132, "Default sound played when an item can not be placed.");
+BGSDefaultObject ConnectPointArt("WorkshopConnectPointArt", 129, "Art used to display Connect Points in Workshop.");
+BGSDefaultObject WorkshopSplineObject("WorkshopSplineObject", 53, "The Bendable Spline used as wire for Workshop.");
+
+BGSDefaultObject WorkshopMissingFoodAVObject("WorkshopMissingFoodAVObject", 98,
+    "Actor Value used to indicate a Workshop has missing food resources.");
+
+BGSDefaultObject WorkshopMissingWaterAVObject("WorkshopMissingWaterAVObject", 98,
+    "Actor Value used to indicate a Workshop has missing water resources.");
+
+BGSDefaultObject WorkshopMissingSafetyAVObject("WorkshopMissingSafetyAVObject", 98,
+    "Actor Value used to indicate a Workshop has missing safety resources.");
+
+BGSDefaultObject WorkshopHideHappinessBarAVObject("WorkshopHideHappinessBarAVObject", 98,
+    "Actor Value used on Workshop references to hide the Happiness bar if nonzero.");
+
+BGSDefaultObject WorkshopResourceProvisionerAVObject("WorkshopResourceProvisionerAVObject", 98,
+    "Actor Value used for a provisioner in Workshop.");
+
+BGSDefaultObject WorkshopResourceScavengerAVObject("WorkshopResourceScavengerAVObject", 98,
+    "Actor Value used for a scavenger in Workshop.");
+
+BGSDefaultObject WorkshopResourceVendorGeneralAVObject("WorkshopResourceVendorGeneralAVObject", 98,
+    "Actor Value used for a general vendor in Workshop.");
+
+BGSDefaultObject WorkshopResourceVendorClinicAVObject("WorkshopResourceVendorClinicAVObject", 98,
+    "Actor Value used for a clinic vendor in Workshop.");
+
+BGSDefaultObject WorkshopResourceVendorClothingAVObject("WorkshopResourceVendorClothingAVObject", 98,
+    "Actor Value used for a clothing vendor in Workshop.");
+
+BGSDefaultObject WorkshopResourceVendorArmorAVObject("WorkshopResourceVendorArmorAVObject", 98,
+    "Actor Value used for an armor vendor in Workshop.");
+
+BGSDefaultObject WorkshopResourceVendorWeaponsAVObject("WorkshopResourceVendorWeaponsAVObject", 98,
+    "Actor Value used for a weapons vendor in Workshop.");
+
+BGSDefaultObject WorkshopResourceVendorBarAVObject("WorkshopResourceVendorBarAVObject", 98,
+    "Actor Value used for a bar vendor in Workshop.");
+
 SettingT<INISettingCollection> uWorkshopBudgetTriangleCount("uWorkshopBudgetTriangleCount:Workshop", 10000000u);
 SettingT<INISettingCollection> uWorkshopBudgetDrawCount("uWorkshopBudgetDrawCount:Workshop", 10000u);
 
@@ -1374,6 +1543,8 @@ SettingT<INISettingCollection> uWorkshopBudgetDrawCount("uWorkshopBudgetDrawCoun
 
 namespace Workshop { namespace Budget {
 
+unsigned int MaxDraws = uWorkshopBudgetDrawCount.UInt();
+unsigned int MaxTriangles = uWorkshopBudgetTriangleCount.UInt();
 SettingT<INISettingCollection> fEffectShaderDrawCountPerGeometry("fEffectShaderDrawCountPerGeometry:Workshop", 0.75f);
 
 void Initialize(TESObjectREFR &arWorkshop) {
@@ -1529,6 +1700,9 @@ BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetWorkshopPickRe
     return hPlacementItem;
 }
 
+BGSDefaultObject WorkshopAllowFreeBuild_DO("WorkshopAllowFreeBuild_DO", 4,
+    "Keyword to indicate that the Workshop where this keyword is found allows for free building.");
+
 bool FreeBuild() {
     BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > spworkshop(hCurrentWorkshop);
     return WorkshopAllowFreeBuild_DO.QForm() && spworkshop
@@ -1564,6 +1738,8 @@ BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > QSharedWorkshopCo
     return hSharedWorkshopContainer;
 }
 
+BSReadWriteLock RecalculateResourcesALock;
+BSTArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, BSTArrayHeapAllocator> RecalculateResourcesA;
 SettingT<INISettingCollection> fRecalculateResourcesMaxTime("fRecalculateResourcesMaxTime:Workshop", 0.5f);
 
 void QueueResourceRecalculation(TESObjectREFR &arWorkshop) {
@@ -1573,6 +1749,11 @@ void QueueResourceRecalculation(TESObjectREFR &arWorkshop) {
     AddUnique<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<>>, BSTArrayHeapAllocator>(RecalculateResourcesA,
         arWorkshop.GetHandle());
 }
+
+BSSpinLock UnsupportedItemsALock;
+BSTArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, BSTArrayHeapAllocator> DropUnsupportedItemsA;
+BSTArray<Workshop::MovingStackedItem, BSTArrayHeapAllocator> MovingStackedItemsA;
+BSTArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, BSTArrayHeapAllocator> MovingStackedWiresA;
 
 bool IsMovingStackedItemVisitor::operator()(const MovingStackedItem &arEditItem,
                                           BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef) const {
@@ -1587,6 +1768,9 @@ bool IsMovingItem(TESObjectREFR &arItem) {
     return bEnabled && IsWorkshopItem(arItem) && hPlacementItem != BSUntypedPointerHandle<21, 5>::hNull &&
         (arItem.GetHandle() == hPlacementItem || IsMovingStackedItem(arItem));
 }
+
+BGSDefaultObject WorkshopBlockInteractionKeyword("WorkshopBlockInteractionKeyword", 4,
+    "Keyword to indicate that player interaction with the item in Workshop is blocked.");
 
 bool IsInteractionBlocked(const TESObjectREFR &arRefr) {
     return WorkshopBlockInteractionKeyword.QForm() &&
@@ -1663,6 +1847,9 @@ void RunBedChecks(TESObjectREFR *apWorkshop) {
     }
 }
 
+BGSDefaultObject WorkshopMenuRootFormList("WorkshopMenuRootFormList_DO", 94,
+    "Formatted form list of keywords and other lists used to build the workshop menu keyword hierarchy.");
+
 }  // namespace Workshop
 
 void Workshop::WorkshopMenuNode::Clear() {
@@ -1715,6 +1902,9 @@ bool WorkshopMenuNode::CheckForValidChildren(BGSListForm *apList) {
     });
     return bretVal;
 }
+
+Workshop::WorkshopMenuNode RootNode;
+Workshop::WorkshopMenuNode WireNode;
 
 }  // namespace Workshop
 
@@ -2117,6 +2307,8 @@ MainStatusHandler::~MainStatusHandler() {
     MainStatus::UnregisterForStageEvents(this);
 }
 
+Workshop::MainStatusHandler StatusHandler;
+
 AssignmentCategory GetAssignmentCategoryForActor(TESObjectREFR &arActor) {
     AssignmentCategory category = UNASSIGNED;
     const ActorValueInfo *pprovisionerAV = WorkshopResourceProvisionerAVObject.QFormT<ActorValueInfo>();
@@ -2154,6 +2346,9 @@ AssignmentCategory GetAssignmentCategoryForActor(TESObjectREFR &arActor) {
 }
 
 SettingT<GameSettingCollection> fPlayerOutsideBuildAreaTimerDuration("fPlayerOutsideBuildAreaTimerDuration", 5.0f);
+
+BGSDefaultObject WorkshopLinkedBuildAreaEdgeKeyword("WorkshopLinkedBuildAreaEdgeKeyword", 4,
+    "Buildable area edge references are linked to a workshop using this keyword.");
 
 WorkshopReferenceEventSink::WorkshopReferenceEventSink() {}
 
@@ -2213,6 +2408,8 @@ BSEventNotifyControl Workshop::WorkshopReferenceEventSink::ProcessEvent(const TE
 }
 
 namespace Workshop { namespace {
+
+BSTArray<NiPointer<bhkNPCollisionObject>, BSTArrayHeapAllocator> CreatedPhysicsA;
 
 void RemovePhysicsForScrappableWorkshopReferences() {
     CreatedPhysicsA.ForEach([](const NiPointer<bhkNPCollisionObject> &aspCol) -> BSContainer::ForEachResult {
@@ -2436,6 +2633,8 @@ const char *GetRecipeDisplayName(const BGSConstructibleObject &arRecipe) {
         return TESFullName::GetFullName(arRecipe.QCreatedItem());
     return sWireDisplayName.String();
 }
+
+BSTArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, BSTArrayHeapAllocator> AllWorkshopsA;
 
 const BSTArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, BSTArrayHeapAllocator> &QAllWorkshopsArray() {
     return AllWorkshopsA;
@@ -2674,6 +2873,9 @@ BSPointerHandle<TESObjectREFR> GetMapMarkerFromWorkshop(const TESObjectREFR &arR
 }
 
 }  // namespace Workshop
+
+BGSDefaultObject WorkshopEditorPowerGridKeywordObject("WorkshopEditorPowerGridLink", 4,
+    "Keyword used to link Workshop Power Connectors together in the editor.");
 
 namespace {
 

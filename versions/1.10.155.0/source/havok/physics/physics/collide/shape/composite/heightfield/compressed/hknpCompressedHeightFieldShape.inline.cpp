@@ -18,6 +18,7 @@ class __declspec(dllexport) hknpCompressedHeightFieldShape;
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/physics/physics/collide/shape/composite/heightfield/compressed/hknpcompressedheightfieldshape.h"
 #include "havok/source/physics/physics/collide/shape/composite/heightfield/hknpminmaxquadtree.h"
+#include "havok/source/physics/physics/collide/shape/composite/hknpsparsecompactmap.h"
 
 int (*phkMath_clamp_int_int_int)(int, int, int) = &hkMath::clamp<int, int, int>;
 template unsigned short * hkMemoryAllocator::_bufAlloc<unsigned short>(int &);
@@ -27,6 +28,7 @@ template hkArray<unsigned short, hkContainerHeapAllocator>::hkArray(hkFinishLoad
 template hkArray<hknpMinMaxQuadTree::MinMaxLevel, hkContainerHeapAllocator>::hkArray(hkFinishLoadedObjectFlag);
 template hkArrayBase<unsigned short>::hkArrayBase(hkFinishLoadedObjectFlag);
 template hkArrayBase<hknpMinMaxQuadTree::MinMaxLevel>::hkArrayBase(hkFinishLoadedObjectFlag);
+template hknpSparseCompactMap<unsigned short>::hknpSparseCompactMap(hkFinishLoadedObjectFlag);
 template hkArray<unsigned short, hkContainerHeapAllocator> & hkArray<unsigned short, hkContainerHeapAllocator>::operator=(hkArray<unsigned short, hkContainerHeapAllocator> const &);
 template unsigned short & hkArrayBase<unsigned short>::operator[](int);
 template float const & hkArrayBase<float>::operator[](int) const;

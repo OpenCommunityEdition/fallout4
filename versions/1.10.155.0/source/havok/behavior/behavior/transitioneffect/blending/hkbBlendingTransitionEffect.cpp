@@ -1,4 +1,5 @@
 #include "havok/behavior/behavior/transitioneffect/blending/hkbblendingtransitioneffect.h"
+#include "havok/common/base/types/hkbasetypes.h"
 #include "havok/source/behavior/behavior/behaviorgraph/hkbbehaviorgraph.h"
 #include "havok/source/behavior/behavior/context/hkbcontext.h"
 #include "havok/source/behavior/behavior/node/hkbnode.h"
@@ -26,6 +27,11 @@ float hkbBlendingTransitionEffect::getTransitionDuration() const {
 
 void hkbBlendingTransitionEffect::update(const hkbContext &arHkbContext, float afValue) {
     update(arHkbContext, afValue, this);
+}
+
+bool hkbBlendingTransitionEffect::isDone() {
+    return 0.0f < m_timeInTransition && (m_fromGenerator == m_toGenerator || 0.0f >= m_timeRemaining) && (m_alignmentFinished
+        || m_alignmentBone == -1);
 }
 
 hkbNode *hkbBlendingTransitionEffect::cloneNode(hkbBehaviorGraph &arHkbBehaviorGraph) const {

@@ -1,9 +1,11 @@
 #include "bscore/bstarray.h"
 #include "bsdevices/xprefsettings.h"
 #include "bsmain/bscullingprocess.h"
+#include "bsmain/bsgeometrylistcullingprocess.h"
 #include "bsmain/xinisetting.h"
 #include "bsshader/bsshadowdirectionallight.h"
 #include "bsshader/bsshadowlight.h"
+#include "gamebryo/corelibs/nimain/nicamera.h"
 
 namespace CullingJob { bool QBatchEnabled(); }
 namespace CullingJob { void WaitBatch(); }
@@ -13,6 +15,16 @@ SettingT<INIPrefSettingCollection> fDirShadowDistance("fDirShadowDistance:Displa
 SettingT<INISettingCollection> fSunUpdateThreshold("fSunUpdateThreshold:Display", 0.5f);
 SettingT<INISettingCollection> fSunShadowUpdateTime("fSunShadowUpdateTime:Display", 1.0f);
 SettingT<INIPrefSettingCollection> fShadowBiasScale("fShadowBiasScale:Display", 1.0f);
+
+BSShadowDirectionalLight::~BSShadowDirectionalLight() {
+    pFullFrustumCullProc->SetPortalGraphEntry(0);
+    delete pFullFrustumCullProc;
+    spFullFrustumCamera = 0;
+    for (unsigned int i = 0; i < uiShadowMapCount; ++i) {
+        delete lShadowMapData[i].pCullingProcess;
+        lShadowMapData[i].pCullingProcess = 0;
+    }
+}
 
 void BSShadowDirectionalLight::Accumulate(BSCullingGroup *apCullingGroup) {}
 

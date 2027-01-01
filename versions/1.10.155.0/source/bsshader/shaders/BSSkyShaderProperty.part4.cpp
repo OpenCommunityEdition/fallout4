@@ -295,33 +295,6 @@ void BSSkyShaderProperty_dtor(Object* apArg1)
 }
 }   // namespace f4m_14287c330
 
-// @f4 0x14287c610
-// BSSkyShaderProperty::ForEachTexture   bsskyshaderproperty.cpp:258
-namespace f4m_14287c620 {
-struct SkyTexture;
-class SkyTextureVisitor {
-public:
-    virtual void Slot0();
-    virtual int Visit(SkyTexture* texture);
-};
-
-struct SkyShaderProperty {
-    char base[0x80];
-    SkyTexture* textures[3];
-};
-
-int BSSkyShaderProperty_ForEachTexture(SkyShaderProperty* property, SkyTextureVisitor* visitor)
-{
-    int status;
-    for (int i = 0; i < 3; ++i) {
-        status = visitor->Visit(property->textures[i]);
-        if (status <= 0)
-            break;
-    }
-    return status;
-}
-}   // namespace f4m_14287c620
-
 // @f4 0x14287c680
 // BSSkyShaderProperty::`scalar deleting destructor'
 namespace f4m_14287c690 {

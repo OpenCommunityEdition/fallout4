@@ -1,4 +1,7 @@
+#include "scaleform/gfx/gfx_displayobject.h"
+#include "scaleform/gfx/gfx_interactiveobject.h"
 #include "scaleform/gfx/gfx_textfield.h"
+#include "scaleform/gfx/gfx_types.h"
 #include "scaleform/gfx/text/text_editorkit.h"
 #include "scaleform/kernel/sf_autoptr.h"
 #include "scaleform/kernel/sf_memory.h"
@@ -154,6 +157,18 @@ void TextField::SetRotation(double adValue) {
     DisplayObjectBase::SetRotation(adValue);
 }
 
+}}  // namespace Scaleform::GFx
+
+void Scaleform::GFx::TextField::SetBackground(bool enabled) {
+    Scaleform::Render::Color color((*pDocument).GetBackgroundColor());
+    color.Channels.Alpha = enabled ? 255 : 0;
+    (*pDocument).SetBackgroundColor(color.Raw);
+    static_cast<Scaleform::Render::TreeText *>(GetRenderNode())->NotifyLayoutChanged();
+    static_cast<Scaleform::Render::TreeText *>(GetRenderNode())->NotifyLayoutChanged();
+}
+
+namespace Scaleform { namespace GFx {
+
 void TextField::SetBackgroundColor(const Render::Color &arColor) {
     pDocument->SetBackgroundColor(arColor.Raw);
     static_cast<Render::TreeText *>(GetRenderNode())->NotifyLayoutChanged();
@@ -180,3 +195,9 @@ void TextField::ClearRestrict() {
 }
 
 }}  // namespace Scaleform::GFx
+
+bool Scaleform::GFx::TextField::IsFocusEnabled(Scaleform::GFx::FocusMovedType fmt) const {
+    if (HasAvmObject())
+        return GetAvmTextField()->IsFocusEnabled(fmt);
+    return false;
+}

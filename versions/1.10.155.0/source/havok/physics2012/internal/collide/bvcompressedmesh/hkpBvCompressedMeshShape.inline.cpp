@@ -5,6 +5,7 @@ class __declspec(dllexport) hkpCylinderShape;
 class __declspec(dllexport) hkpTriangleShape;
 class __declspec(dllexport) hkpConvexShape;
 class __declspec(dllexport) hkpSphereRepShape;
+class __declspec(dllexport) hkpCdBody;
 class __declspec(dllexport) hkSimdFloat32;
 class __declspec(dllexport) hkFourTransposedPointsf;
 struct __declspec(dllexport) hkcdRay;
@@ -152,6 +153,9 @@ template unsigned char * hkAddByteOffset<unsigned char>(unsigned char *, __int64
 
 
 
+
+
+
 template void hkSimdFloat32::setReciprocal<(hkMathAccuracyMode)1, (hkMathDivByZeroMode)4>(hkSimdFloat32 const &);
 
 
@@ -160,6 +164,7 @@ template void hkSimdFloat32::setReciprocal<(hkMathAccuracyMode)1, (hkMathDivByZe
 
 
 template hkPadSpu<unsigned int *>::hkPadSpu();
+
 
 
 
@@ -177,6 +182,10 @@ template hkArray<unsigned int, hkContainerHeapAllocator> * hkPadSpu<hkArray<unsi
 
 
 
+
 template int hkThreadLocalData<int>::getData() const;
+
+
 template hkBool hkArrayBase<hkStringPtr>::isEmpty() const;
+
 template void hkArrayBase<hkFourTransposedPointsf>::setDataAutoFree(hkFourTransposedPointsf *, int, int);

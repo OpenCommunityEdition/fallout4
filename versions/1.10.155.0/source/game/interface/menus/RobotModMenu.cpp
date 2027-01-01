@@ -514,6 +514,8 @@ void RobotModMenu::UpdateItemList(int) {
     ItemList.Invoke("RefreshList", nullptr);
 }
 
+BGSDefaultObject RobotRenamed_AV("RobotRenamed_AV", 98, "Actor value to indicate a renamed robot.");
+
 void RobotModMenu::UpdateItemCard(bool abValue) {}
 
 void RobotModMenu::onUpdateItemCard() {

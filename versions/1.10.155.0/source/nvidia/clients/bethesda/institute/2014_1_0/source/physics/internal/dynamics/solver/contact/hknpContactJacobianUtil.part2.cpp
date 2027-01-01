@@ -212,26 +212,6 @@ int hknpContactJacobianUtil_getManifoldType(int apArg1, Object* apArg2)
 }
 }   // namespace f4m_141894650
 
-// @f4 0x141894660
-// hknpContactJacobianUtil::getTotalSize   hknpcontactjacobianutil.cpp:347
-namespace f4m_141894670 {
-struct hknpStreamContactJacobian;
-struct hknpContactJacobian;
-
-struct hknpStreamContactJacobianUtil
-{
-	static int getTotalSize(const hknpStreamContactJacobian* jac);
-};
-
-// src: PC_PDB_2019 0x141894670
-int hknpContactJacobianUtil_getTotalSize(int solverType, const hknpContactJacobian* jac)
-{
-	if (solverType == 1)
-		return 0x150;
-	return hknpStreamContactJacobianUtil::getTotalSize((const hknpStreamContactJacobian*)jac);
-}
-}   // namespace f4m_141894670
-
 // @f4 0x141894680
 // hknpContactJacobianUtil::disableContacts   hknpcontactjacobianutil.cpp:260
 namespace f4m_141894690 {

@@ -2,19 +2,6 @@
 #include <math.h>
 #include "BSTArray.h"
 
-// @f4 0x14286ab90
-// `anonymous namespace'::Gauss1D   imagespaceeffectambientocclusion.cpp:39
-namespace f4m_14286aba0 {
-// src: PC_PDB_2019 0x14286aba0
-namespace {
-double Gauss1D(double aX, double aSigma)
-{
-    return exp(-(aX * aX) / (aSigma * 2.0 * aSigma)) / sqrt(aSigma * 6.2831853f * aSigma);
-}
-}
-double Gauss1D_f(double aX, double aSigma) { return Gauss1D(aX, aSigma); }
-}   // namespace f4m_14286aba0
-
 // @f4 0x14286abf0
 // `anonymous namespace'::ComputeKernel   imagespaceeffectambientocclusion.cpp:46
 namespace f4m_14286ac00 {

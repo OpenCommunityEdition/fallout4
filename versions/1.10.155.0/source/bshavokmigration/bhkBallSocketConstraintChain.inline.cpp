@@ -1,10 +1,10 @@
 // The inline functions and templates of headers that the original's compiler wrote out for bhkBallSocketConstraintChain.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 #ifdef BETAVERSION
-class __declspec(dllexport) hkpBallSocketChainData;
-class __declspec(dllexport) hkConstraintChainCinfo;
 class __declspec(dllexport) bhkBallSocketConstraintChain;
 class __declspec(dllexport) bhkConstraintChain;
+class __declspec(dllexport) hkpBallSocketChainData;
+class __declspec(dllexport) hkConstraintChainCinfo;
 #endif
 
 #ifdef BETAVERSION

@@ -4,7 +4,6 @@ class __declspec(dllexport) NiFogProperty;
 class __declspec(dllexport) BSFogProperty;
 class __declspec(dllexport) BSDistantTreeShader;
 
-#include "bsgraphics/win32/bsgraphicsrenderer_win32.h"
 #include "bsmain/bsqueuedresourcecollection.h"
 #include "bsmain/bstexturedb.h"
 #include "bsresource/bsresourceentrydb.h"

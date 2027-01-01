@@ -119,66 +119,6 @@ uint64_t Scaleform::Timer::GetRawFrequency()
 }
 }   // namespace f4m_1421228e0
 
-// @f4 0x142122920
-// Scaleform::Timer::GetRawTicks   sf_timer.cpp:166
-namespace f4m_142122930 {
-struct CounterTarget_142122930
-{
-    virtual void unk00() = 0;
-    virtual void unk08() = 0;
-    virtual uint64_t unk10(uint64_t counter) = 0;
-};
-
-extern CounterTarget_142122930* TimerOverrideInstance;
-
-uint64_t Scaleform_Timer_GetRawTicks()
-{
-    LARGE_INTEGER counter;
-    QueryPerformanceCounter(&counter);
-
-    CounterTarget_142122930* target = TimerOverrideInstance;
-    if (target != 0)
-        return target->unk10(counter.QuadPart);
-
-    return counter.QuadPart;
-}
-}   // namespace f4m_142122930
-
-// @f4 0x142122960
-// Scaleform::Timer::GetTicks   sf_timer.cpp:71
-namespace f4m_142122970 {
-extern "C" __declspec(dllimport) unsigned __int64 __stdcall GetTickCount64(void);
-
-namespace Scaleform
-{
-
-class Timer
-{
-public:
-    static unsigned __int64 GetTicks();
-};
-
-// src: PC_PDB_2019 0x142122970
-unsigned __int64 Timer::GetTicks()
-{
-    return GetTickCount64() * 1000;
-}
-
-}
-}   // namespace f4m_142122970
-
-// @f4 0x142122980
-// Scaleform::Timer::GetTicksMs   sf_timer.cpp:76
-namespace f4m_142122990 {
-extern void (*imp_GetTickCount64)(void);
-
-void Scaleform_Timer_GetTicksMs(void)
-{
-    imp_GetTickCount64();
-    return;
-}
-}   // namespace f4m_142122990
-
 // @f4 0x1421229b0
 // Scaleform::Timer::TicksToSeconds   sf_timer.h:83
 namespace f4m_1421229c0 {

@@ -4,28 +4,6 @@
 #include "BSTArray.h"
 #include <intrin.h>
 
-// @f4 0x14174ca30
-// hkMemoryAllocator::blockAllocBatch   hkmemoryallocator.cpp:42
-namespace f4m_14174ca40 {
-// src: PC_PDB_2019 0x14174ca40
-// Allocates numPtrs blocks of blockSize bytes and stores them in ptrsOut.
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockAllocBatch(void** ptrsOut, int numPtrs, int blockSize);
-};
-
-void hkMemoryAllocator::blockAllocBatch(void** ptrsOut, int numPtrs, int blockSize)
-{
-    for (int i = 0; i < numPtrs; ++i)
-    {
-        ptrsOut[i] = blockAlloc(blockSize);
-    }
-}
-}   // namespace f4m_14174ca40
-
 // @f4 0x14174caa0
 // hkMemoryAllocator::blockFreeBatch   hkmemoryallocator.cpp:49
 namespace f4m_14174cab0 {

@@ -1,15 +1,19 @@
 #include <string.h>
 #include "bscore/bsassert.h"
 #include "bscore/bscoretypes.h"
+#include "bscore/bsreadwritelock.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bsstring.h"
 #include "bscore/bstarray.h"
+#include "bscore/bsthashmap.h"
 #include "bscore/bstscrapset.h"
 #include "bscore/bstsingleton.h"
+#include "bscore/memorycontexttracker.h"
 #include "bscore/memorymanager.h"
 #include "bscore/win32/bsstring_win32.h"
 #include "bshavok/bsconnectpoint.h"
 #include "bsmain/bsnodevisitation.h"
+#include "bsmain/bsutilities.h"
 #include "bsmain/setting.h"
 #include "bsmain/xinisetting.h"
 #include "bssystem/bsfixedstring.h"
@@ -18,6 +22,8 @@
 #include "game/ai/actor.h"
 #include "game/ai/aiprocess.h"
 #include "game/ai/playercharacter.h"
+#include "game/ai/processlists.h"
+#include "gamebryo/corelibs/nimain/bsflattenedbonetree.h"
 #include "gamebryo/corelibs/nimain/bsgeometry.h"
 #include "gamebryo/corelibs/nimain/bsgeometrysegmentdata.h"
 #include "gamebryo/corelibs/nimain/bstrishape.h"
@@ -25,6 +31,7 @@
 #include "gamebryo/corelibs/nimain/nicolor.h"
 #include "gamebryo/corelibs/nimain/ninode.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
+#include "gamebryo/corelibs/nimain/nipoint2.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nisystem/nifile.h"
@@ -51,6 +58,7 @@
 #include "shared/magic/enchantmentitem.h"
 #include "shared/misc/bipedanim.h"
 #include "shared/misc/bstransformextra.h"
+#include "shared/misc/globalfunc.h"
 #include "shared/misc/xgamesetting.h"
 #include "shared/sharedenums.h"
 #include "shared/tesforms/character/bgsassociationtype.h"
@@ -61,24 +69,27 @@
 #include "shared/tesforms/character/bgsheadpart.h"
 #include "shared/tesforms/character/bgskeyword.h"
 #include "shared/tesforms/character/bgsrelationship.h"
+#include "shared/tesforms/character/bgsscene.h"
+#include "shared/tesforms/character/creaturesounds.h"
 #include "shared/tesforms/character/tesactorbase.h"
 #include "shared/tesforms/character/tesclass.h"
 #include "shared/tesforms/character/tesnpc.h"
 #include "shared/tesforms/character/tesnpc.local.h"
 #include "shared/tesforms/character/tesnpcdef.h"
 #include "shared/tesforms/character/tesrace.h"
+#include "shared/tesforms/gameplay/bgscolorform.h"
 #include "shared/tesforms/gameplay/bgsdefaultobject.h"
 #include "shared/tesforms/gameplay/bgsdefaultobjectmanager.h"
 #include "shared/tesforms/gameplay/bgslistform.h"
 #include "shared/tesforms/gameplay/bgsmaterialswap.h"
 #include "shared/tesforms/gameplay/bgstextureset.h"
+#include "shared/tesforms/objects/bgsformstreamer.h"
 #include "shared/tesforms/objects/bgsmod_property.h"
 #include "shared/tesforms/objects/bgsoutfit.h"
 #include "shared/tesforms/objects/tescombatstyle.h"
 #include "shared/tesforms/objects/tesobject.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
 #ifdef BETAVERSION
-#include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
 #endif
 
@@ -122,10 +133,28 @@ namespace BSGraphics {
 namespace Utility {
 bool CreateCustomizationRemapData(BSTriShape *apDestTriShape, BSTriShape *apSrcTriShape, unsigned char *apDataOut);
 }}
+namespace  {
+extern BSTHashMap<unsigned int, BGSLocalizedString> AltActivateTextMap;
+}
+namespace  {
+extern BSTHashMap<const TESNPC *, float> FacialBoneMorphIntensityMap;
+}
+namespace NPCAutoCalc {
+static __declspec(thread) ThreadLocalStorage *pstorage;
+}
+extern SettingT<INISettingCollection> sLanguage;
+extern SettingT<GameSettingCollection> sAttack;
+extern SettingT<GameSettingCollection> sEmpty;
+extern SettingT<GameSettingCollection> sPickpocket;
+extern SettingT<GameSettingCollection> sRide;
+extern SettingT<GameSettingCollection> sSearch;
+extern SettingT<GameSettingCollection> sSteal;
+extern SettingT<GameSettingCollection> sTalk;
 namespace { extern BGSDefaultObject FemaleKeyword; }
 extern NiPoint3 kDefaultMorphWeight;
 extern FORM_ENUM_STRING formEnumString[159];
 extern NiPointer<PlayerCharacter> pPlayer;
+namespace { BaseFormComponent *GetComponentsNPC(TESForm *, unsigned int); }
 
 #ifdef BETAVERSION
 namespace BodyMorphingServer { TESNPC *GetEditNPC(); }
@@ -177,6 +206,13 @@ bool GetfColorRemappingIndex(const TESNPC::InstanceData &arData, BGSMod::Filter:
     return true;
 }
 
+namespace {
+
+BGSDefaultObject FemaleKeyword("FemaleKeyword_DO", 4,
+    "This keyword gets used by TESNPC's HasKeyword to say the npc should load female anims.");
+
+}  // namespace
+
 namespace NPCUtils {
 
 const BGSKeyword *GetFemaleKeyword() {
@@ -186,6 +222,21 @@ const BGSKeyword *GetFemaleKeyword() {
 }
 
 }  // namespace NPCUtils
+
+BGSDefaultObject PlayerSpouseMale("PlayerSpouseMale_DO", 45, "The player male spouse NPC.");
+BGSDefaultObject PlayerSpouseFemale("PlayerSpouseFemale_DO", 45, "The player female spouse NPC.");
+
+BGSDefaultObject PlayerChildKeyword("PlayerChildKeyword_DO", 4,
+    "Actors with this keyword use the player features combined with their opposite spouse NPC.");
+
+BGSDefaultObject RemoveBeforeFastTravel_DO("RemoveBeforeFastTravel_DO", 4,
+    "Objects with this keyword will be removed from the player before fast travel");
+
+BGSDefaultObject NoWorkbenchRename_DO("NoWorkbenchRename_DO", 4,
+    "Keyword to designate a robot that cannot be renamed at a workbench, e.g. Codsworth.");
+
+BGSDefaultObject ScaleCustomCharController_DO("ScaleCustomCharController_DO", 4,
+    "Actors with this keyword will scale their custom character controller shape.");
 
 SettingT<GameSettingCollection> iNoseMorphCount("iNoseMorphCount", 10);
 SettingT<GameSettingCollection> iBrowMorphCount("iBrowMorphCount", 10);
@@ -225,6 +276,14 @@ void HideShowHair(NiAVObject *apObj, unsigned int auiObjectNumber, bool abHide) 
 
 }  // namespace HeadPart
 
+namespace {
+
+BSReadWriteLock UniqueActorLock;
+RegisterComponentAccessFunction NPCregister(45, GetComponentsNPC);
+
+}  // namespace
+
+BGSDefaultObject DefaultRace("DefaultRace_DO", 17, "Default race for newly-created NPCs.");
 SettingT<INISettingCollection> bDisableGearedUp("bDisableGearedUp:General", true);
 SettingT<GameSettingCollection> TESNPC::fNPCGeneticVariation("fNPCGeneticVariation", 0.5f);
 SettingT<GameSettingCollection> fAttributeClassPrimaryBonus("fAttributeClassPrimaryBonus", 5.0f);
@@ -253,8 +312,7 @@ bool TESNPC::HeadRelatedData::operator==(const TESNPC::HeadRelatedData &arOther)
 }
 
 bool TESNPC::IsHeadRelatedDataRequired() const {
-    return pHeadRelatedData != 0 && (pHeadRelatedData->pHairColor != 0 || pHeadRelatedData->pFacialHairColor != 0 ||
-        pHeadRelatedData->pFaceDetails != 0);
+    return pHeadRelatedData && (pHeadRelatedData->pHairColor || pHeadRelatedData->pFacialHairColor || pHeadRelatedData->pFaceDetails);
 }
 
 void TESNPC::SetFaceDetails(BGSTextureSet *apFaceDetails) {
@@ -284,9 +342,9 @@ void TESNPC::CopyHeadPartsFrom(BGSHeadPart *const *apHeadParts, unsigned int aui
 void TESNPC::CopyHeadPartsFrom(BGSHeadPart *const *apFromHeadPartsA, unsigned int auiFromNumHeadParts, BGSHeadPart **&apToHeadPartsA,
                                unsigned int &auiToNumHeadParts) {
     if (auiFromNumHeadParts) {
-        unsigned int uinumHeadParts = auiToNumHeadParts;
+        unsigned int uistartAt = auiToNumHeadParts;
         if (apToHeadPartsA) {
-            BGSHeadPart **pnewHeadPartsA = new BGSHeadPart *[uinumHeadParts + auiFromNumHeadParts];
+            BGSHeadPart **pnewHeadPartsA = new BGSHeadPart *[uistartAt + auiFromNumHeadParts];
             for (unsigned int i = 0; i < auiToNumHeadParts; ++i)
                 pnewHeadPartsA[i] = apToHeadPartsA[i];
             delete[] apToHeadPartsA;
@@ -295,8 +353,8 @@ void TESNPC::CopyHeadPartsFrom(BGSHeadPart *const *apFromHeadPartsA, unsigned in
             apToHeadPartsA = new BGSHeadPart *[auiFromNumHeadParts];
         }
         for (unsigned int i = 0; i < auiFromNumHeadParts; ++i)
-            apToHeadPartsA[uinumHeadParts + i] = apFromHeadPartsA[i];
-        auiToNumHeadParts = static_cast<unsigned char>(uinumHeadParts + auiFromNumHeadParts);
+            (&apToHeadPartsA[uistartAt])[i] = apFromHeadPartsA[i];
+        auiToNumHeadParts = static_cast<unsigned char>(auiFromNumHeadParts + uistartAt);
     }
 }
 
@@ -323,6 +381,37 @@ void TESNPC::ClearHeadParts(BGSHeadPart **&apHeadPartsA, unsigned int &auiNumHea
         apHeadPartsA = nullptr;
         auiNumHeadParts = 0;
     }
+}
+
+void TESNPC::ClearData() {
+    if (pHeadRelatedData) {
+        delete pHeadRelatedData;
+        pHeadRelatedData = nullptr;
+    }
+    ClearHeadParts();
+    uiNumHeadParts = 0;
+
+    if ((actorData.iActorBaseFlags & 0x100) ? true : false) {
+        delete pCreatureSounds;
+        pCreatureSounds = nullptr;
+    }
+    AltActivateTextMap.Remove(GetFormID());
+
+    if (pRelationshipA) {
+        delete pRelationshipA;
+        pRelationshipA = nullptr;
+    }
+
+    delete pTintingData;
+    pTintingData = nullptr;
+    delete pMorphSliderValues;
+    pMorphSliderValues = nullptr;
+    delete pMorphRegionSliderValuesA;
+    pMorphRegionSliderValuesA = nullptr;
+    delete pFacialBoneRegionSliderValues;
+    pFacialBoneRegionSliderValues = nullptr;
+    ResetMorphSliderValues();
+    FacialBoneMorphIntensityMap.Remove(this);
 }
 
 const char *TESNPC::GetShortName() const {
@@ -392,6 +481,63 @@ AddNpcsToListFunctor::AddNpcsToListFunctor(bool abCheckFlag, SEX aeSex, BSScrapA
     : pRace(apRace), eSex(aeSex), bCheckFlag(abCheckFlag), rOutA(arOutA) {}
 
 }  // namespace
+
+void TESNPC::CopyHeadData(const TESNPC *apNPC, bool abSetFaceNPC) {
+    ClearHeadParts();
+
+    if (apNPC->IsHeadRelatedDataRequired()) {
+        if (!pHeadRelatedData)
+            pHeadRelatedData = new HeadRelatedData;
+        *pHeadRelatedData = *apNPC->pHeadRelatedData;
+    } else if (pHeadRelatedData) {
+        delete pHeadRelatedData;
+        pHeadRelatedData = nullptr;
+    }
+
+    uiBodyTintColorR = apNPC->uiBodyTintColorR;
+    uiBodyTintColorG = apNPC->uiBodyTintColorG;
+    uiBodyTintColorB = apNPC->uiBodyTintColorB;
+    uiBodyTintColorA = apNPC->uiBodyTintColorA;
+
+    uiNumHeadParts = apNPC->uiNumHeadParts;
+    if (uiNumHeadParts) {
+        pHeadPartsA = new BGSHeadPart *[uiNumHeadParts];
+        for (unsigned int i = 0; i < uiNumHeadParts; ++i)
+            pHeadPartsA[i] = apNPC->pHeadPartsA[i];
+    }
+
+    if (apNPC->pMorphSliderValues) {
+        if (!pMorphSliderValues)
+            pMorphSliderValues = new BSTHashMap<unsigned int, float>;
+        apNPC->pMorphSliderValues->CopyTo(*pMorphSliderValues);
+    } else if (pMorphSliderValues) {
+        delete pMorphSliderValues;
+        pMorphSliderValues = nullptr;
+    }
+
+    if (apNPC->pTintingData) {
+        if (!pTintingData)
+            pTintingData = new BGSCharacterTint::Entries(0);
+        pTintingData->CopyFrom(*apNPC->pTintingData);
+    } else {
+        delete pTintingData;
+        pTintingData = nullptr;
+    }
+
+    if (apNPC->pFacialBoneRegionSliderValues) {
+        if (!pFacialBoneRegionSliderValues)
+            pFacialBoneRegionSliderValues = new BSTHashMap<unsigned int, BGSCharacterMorph::Transform>;
+        else
+            pFacialBoneRegionSliderValues->Clear();
+        apNPC->pFacialBoneRegionSliderValues->CopyTo(*pFacialBoneRegionSliderValues);
+    } else {
+        delete pFacialBoneRegionSliderValues;
+        pFacialBoneRegionSliderValues = nullptr;
+    }
+
+    if (abSetFaceNPC && (!pPlayer || this != pPlayer->GetObjectReference()))
+        SetFaceNPC(const_cast<TESNPC *>(apNPC));
+}
 
 float TESNPC::GetSexFaceOffset() {
     if (GetSex() == SEX_MALE)
@@ -465,6 +611,26 @@ ThreadLocalStorage::ThreadLocalStorage() : pNext(0) {
     Pool.staminaPair.iWeight = 0;
     Pool.staminaPair.pPrev = 0;
     Pool.staminaPair.pNext = 0;
+}
+
+AVWeightPairPool *GetAVWeightPairPool() {
+    AVWeightPairPool *presult = nullptr;
+    if (!pstorage) {
+        AutoMemContext tempMemContext(MC_GAME_ACTOR, true, "..\\Shared\\TESForms\\Character\\TESNPC.cpp", 2478);
+        pstorage = new ThreadLocalStorage;
+        // Into the list of all threads.
+        ThreadLocalStorage *pold = pThreadLocalStorage;
+        ThreadLocalStorage *pwitness = pold;
+        do {
+            pold = pwitness;
+            pstorage->pNext = pold;
+            pwitness = static_cast<ThreadLocalStorage *>(
+                _InterlockedCompareExchangePointer(reinterpret_cast<void *volatile *>(&pThreadLocalStorage), pstorage, pold));
+        } while (pwitness != pold);
+    }
+    if (pstorage)
+        presult = &pstorage->Pool;
+    return presult;
 }
 
 void ClearThreadLocalStorage() {
@@ -584,6 +750,154 @@ COMMAND_REFUSAL_TYPE TESNPC::CalculateDoFavor(Actor *apActor, bool, TESObjectREF
         }
     }
     return COMMAND_REFUSAL_NONE;
+}
+
+bool TESNPC::GetActivateText(TESObjectREFR *apItemActivated, BSString &arstrResultString) {
+    bool bretVal = false;
+    if (apItemActivated) {
+        Actor *pactor = apItemActivated->IsActor();
+        if (pactor) {
+            BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Actor, HandleManager> > spcommander(pactor->GetCommandingActor());
+            if (spcommander && !pactor->IsMount()) {
+                if (FixedStrings::strEnglish == sLanguage.String())
+                    arstrResultString.SPrintF("%s's %s", pactor->GetDisplayFullName(), spcommander->GetDisplayFullName());
+                else
+                    arstrResultString.SPrintF("%s - %s", spcommander->GetDisplayFullName(), pactor->GetDisplayFullName());
+                bretVal = true;
+            }
+        }
+
+        NiPointer<TESObjectREFR> spdroppedWeapon;
+        NiPointer<TESObjectREFR> spdroppedShieldTorchStaff;
+        if (pactor) {
+            pactor->QExtra().GetDroppedWeapon(spdroppedWeapon, nullptr);
+            pactor->QExtra().GetDroppedShieldTorchStaff(spdroppedShieldTorchStaff);
+        }
+        bool breallyDead = !pactor || pactor->IsDead(true);
+        bool bempty = breallyDead && apItemActivated->GetInventoryCount(false, false) == 0 && !spdroppedWeapon && !spdroppedShieldTorchStaff;
+        bool bfavorAttack = pPlayer->GetActorDoingPlayerCommand() && pPlayer->GetActorDoingPlayerCommand() != pactor && pactor &&
+                            !pactor->IsDead(false) && !pPlayer->ObjectCloseEnoughToPickUp(pactor);
+
+        if (!bretVal) {
+            bretVal = true;
+            if (pactor && pactor->GetCurrentScene() && pactor->GetCurrentScene()->QPlayerDialogueScene()) {
+                bretVal = false;
+            } else if (bfavorAttack) {
+                arstrResultString.SPrintF("%s\n%s", apItemActivated->GetDisplayFullName(), sAttack.String());
+            } else if (bempty) {
+                arstrResultString.SPrintF("%s\n%s\n%s", apItemActivated->GetDisplayFullName(), sSearch.String(), sEmpty.String());
+            } else if (breallyDead) {
+                arstrResultString.SPrintF("%s\n%s", apItemActivated->GetDisplayFullName(), sSearch.String());
+            } else if (pactor && pactor->IsMount() && pPlayer->SeatAvailableOnMount(pactor)) {
+                arstrResultString.SPrintF("%s\n%s", apItemActivated->GetDisplayFullName(),
+                                          pactor->IsCrimeToActivate() ? sSteal.String() : sRide.String());
+            } else if (pactor && !pactor->IsMount() && pPlayer->IsSneaking() && !pactor->IsPlayerTeammate() &&
+                       pactor->GetAllowPickpocket()) {
+                arstrResultString.SPrintF("%s\n%s", apItemActivated->GetDisplayFullName(), sPickpocket.String());
+            } else if (pactor && !pactor->IsMount() && (!pPlayer->IsSneaking() || pactor->IsPlayerTeammate()) && pactor->CanTalk() &&
+                       (!pactor->IsEssentialDown() || pactor->CanEssentialDownSpeak())) {
+                BGSLocalizedString altText;
+                arstrResultString.SPrintF("%s\n%s", apItemActivated->GetDisplayFullName(),
+                                          GetActivateOverrideText(altText) ? altText.QString() : sTalk.String());
+            } else {
+                bretVal = false;
+            }
+        }
+    }
+    return bretVal;
+}
+
+void TESNPC::LoadSharedPlayerData(const BSStreamer::BGSFormStreamer &arStreamer) {
+    bool bfemale;
+    arStreamer.ReadData(bfemale);
+    SetFlagBit(0x1, bfemale, true);
+    AddChange(0x1000000);
+
+    bool bloadheadData;
+    arStreamer.ReadData(bloadheadData);
+    if (bloadheadData) {
+        if (!pHeadRelatedData)
+            pHeadRelatedData = new HeadRelatedData;
+        arStreamer.ReadForm(&pHeadRelatedData->pHairColor);
+        unsigned int uibodyTint = 0;
+        arStreamer.ReadData(uibodyTint);
+        uiBodyTintColorR = static_cast<unsigned char>(uibodyTint);
+        uiBodyTintColorG = static_cast<unsigned char>(uibodyTint >> 8);
+        uiBodyTintColorB = static_cast<unsigned char>(uibodyTint >> 16);
+        uiBodyTintColorA = static_cast<unsigned char>(uibodyTint >> 24);
+        arStreamer.ReadForm(&pHeadRelatedData->pFaceDetails);
+    }
+
+    ClearHeadParts();
+    arStreamer.ReadData(uiNumHeadParts);
+    pHeadPartsA = new BGSHeadPart *[uiNumHeadParts];
+    for (unsigned int i = 0; i < uiNumHeadParts; ++i)
+        arStreamer.ReadForm(&pHeadPartsA[i]);
+
+    bool bloadSliders;
+    arStreamer.ReadData(bloadSliders);
+    if (bloadSliders) {
+        if (pMorphSliderValues)
+            pMorphSliderValues->Clear();
+        else
+            pMorphSliderValues = new BSTHashMap<unsigned int, float>;
+        unsigned int uisliderCount = 0;
+        arStreamer.ReadData(uisliderCount);
+        for (unsigned int i = 0; i < uisliderCount; ++i) {
+            unsigned int uiid = 0;
+            float fvalue = 0.0f;
+            arStreamer.ReadData(uiid);
+            arStreamer.ReadData(fvalue);
+            pMorphSliderValues->SetAt(uiid, fvalue);
+        }
+    }
+
+    unsigned int uifacialBoneRegionDataCount = 0;
+    arStreamer.ReadData(uifacialBoneRegionDataCount);
+    if (uifacialBoneRegionDataCount) {
+        if (!pFacialBoneRegionSliderValues)
+            pFacialBoneRegionSliderValues = new BSTHashMap<unsigned int, BGSCharacterMorph::Transform>;
+        else
+            pFacialBoneRegionSliderValues->Clear();
+        for (unsigned int i = 0; i < uifacialBoneRegionDataCount; ++i) {
+            unsigned int uiid = 0;
+            arStreamer.ReadData(uiid);
+            BGSCharacterMorph::Transform ktransform;
+            ktransform.LoadFrom(arStreamer.QSimpleStreamer());
+            pFacialBoneRegionSliderValues->SetAt(uiid, ktransform);
+        }
+    } else {
+        delete pFacialBoneRegionSliderValues;
+        pFacialBoneRegionSliderValues = nullptr;
+    }
+
+    unsigned int numEntries = 0;
+    arStreamer.ReadData(numEntries);
+    if (numEntries) {
+        BGSCharacterTint::Template::Groups *ptemplate = GetFormRace()->GetTintingTemplate(GetSex());
+        if (!pTintingData)
+            pTintingData = new BGSCharacterTint::Entries(0);
+        pTintingData->LoadFromBuffer(ptemplate, arStreamer.QSimpleStreamer(), numEntries);
+    }
+    AddChange(0x800);
+
+    unsigned int uinumScales = 0;
+    arStreamer.ReadData(uinumScales);
+    if (uinumScales) {
+        if (!pMorphRegionSliderValuesA)
+            pMorphRegionSliderValuesA = new BSTArray<float>;
+        else
+            pMorphRegionSliderValuesA->Clear(true);
+        for (unsigned int i = 0; i < uinumScales; ++i) {
+            float fvalue = 0.0f;
+            arStreamer.ReadData(fvalue);
+            pMorphRegionSliderValuesA->Add(fvalue);
+        }
+    } else {
+        delete pMorphRegionSliderValuesA;
+        pMorphRegionSliderValuesA = nullptr;
+    }
+    arStreamer.ReadData(MorphWeight);
 }
 
 namespace {
@@ -730,20 +1044,29 @@ void TESNPC::IntegrityCheckForPackFormLists(BGSListForm *&arpFormList, const cha
 
 namespace {
 
+BSFixedString PronounSubTag("Pronoun");
 SettingT<GameSettingCollection> sPronounMale("sPronounMale", "he");
 SettingT<GameSettingCollection> sPronounFemale("sPronounFemale", "she");
+BSFixedString PronounObjSubTag("PronounObj");
 SettingT<GameSettingCollection> sPronounObjMale("sPronounObjMale", "him");
 SettingT<GameSettingCollection> sPronounObjFemale("sPronounObjFemale", "her");
+BSFixedString PronounPosSubTag("PronounPos");
 SettingT<GameSettingCollection> sPronounPosMale("sPronounPosMale", "his");
 SettingT<GameSettingCollection> sPronounPosFemale("sPronounPosFemale", "hers");
+BSFixedString PronounPosObjSubTag("PronounPosObj");
 SettingT<GameSettingCollection> sPronounPosObjMale("sPronounPosObjMale", "his");
 SettingT<GameSettingCollection> sPronounPosObjFemale("sPronounPosObjFemale", "her");
+BSFixedString PronounRefSubTag("PronounRef");
 SettingT<GameSettingCollection> sPronounRefMale("sPronounRefMale", "himself");
 SettingT<GameSettingCollection> sPronounRefFemale("sPronounRefFemale", "herself");
+BSFixedString PronounIntSubTag("PronounInt");
 SettingT<GameSettingCollection> sPronounIntMale("sPronounIntMale", "himself");
 SettingT<GameSettingCollection> sPronounIntFemale("sPronounIntFemale", "herself");
+BSFixedString GenderSubTag("Gender");
 SettingT<GameSettingCollection> sGenderMale("sGenderMale", "male");
 SettingT<GameSettingCollection> sGenderFemale("sGenderFemale", "female");
+BSFixedString RaceSubTag("Race");
+BSFixedString ShortNameSubTag("ShortName");
 
 }  // namespace
 
@@ -934,7 +1257,100 @@ void TESNPC::InitNaked(const BSTSmartPointer<BipedAnim> &aspBipedAnim) {
         aspBipedAnim->InitNaked(GetFormRace(), GetSkin(), GetFlagBit(1) ? SEX_FEMALE : SEX_MALE);
 }
 
+void TESNPC::FillBoneScaleMap(NiAVObject *apRoot, BSTHashMap<BSFixedString, NiPoint3> *&arpMap, const NiPoint3 *apWeight) const {
+    if (arpMap)
+        arpMap->Clear();
+
+    NiPoint3 scales(NiPoint3::UNIT_ALL);
+    TESRace *prace = GetFormRace();
+    const NiPoint3 *pweight = apWeight ? apWeight : &MorphWeight;
+
+    // The weight is a place in a triangle with sides of one: thin, muscular and large at the corners.
+    const float ftriHeight = sqrt(3.0f) * 0.5f;
+    NiPoint2 p0(0.5f, 0.0f);
+    NiPoint2 p1(0.0f, ftriHeight);
+    NiPoint2 p2(1.0f, ftriHeight);
+    NiPoint2 tri = p1 * pweight->x + p0 * pweight->y + p2 * pweight->z;
+    NiPoint2 center = (p0 + p1 + p2) / 3.0f;
+    NiPoint2 fromCenter = tri - center;
+    float delta = (ftriHeight - sqrtf(fromCenter.y * fromCenter.y + fromCenter.x * fromCenter.x)) / ftriHeight;
+
+    auto fnGetBoneScales = [&](const BSFixedString &arBoneName, const BGSCharacterMorph::BoneBaseScales &arBoneBaseScales) {
+        NiPoint3 average = (arBoneBaseScales.ScalesA[0] + arBoneBaseScales.ScalesA[1] + arBoneBaseScales.ScalesA[2]) / 3.0f;
+        NiPoint3 offset = average - NiPoint3::UNIT_ALL;
+        NiPoint3 blend = arBoneBaseScales.ScalesA[0] * pweight->x + arBoneBaseScales.ScalesA[1] * pweight->y +
+                         arBoneBaseScales.ScalesA[2] * pweight->z;
+        NiPoint3 blendOffset = offset * delta;
+        scales = blend - blendOffset;
+
+        BGSCharacterMorph::BONE_MODIFIER_MIN_MAX *pmodifiers = prace->GetBodyMorphBoneModifiers(GetSex(), arBoneName);
+        if (pmodifiers) {
+            float sliderValue = GetBodyMorphRegionValue(arBoneName);
+            float interpY = fabs(sliderValue) * (sliderValue < 0.0f ? pmodifiers->fMinY : pmodifiers->fMaxY);
+            float interpZ = fabs(sliderValue) * (sliderValue < 0.0f ? pmodifiers->fMinZ : pmodifiers->fMaxZ);
+            scales.y += interpY;
+            scales.z += interpZ;
+        }
+    };
+
+    if (prace) {
+        BSTHashMap<BSFixedString, BGSCharacterMorph::BoneBaseScales *> *pboneBaseScales = prace->GetBoneBaseScales(GetSex());
+        if (pboneBaseScales) {
+            BSFlattenedBoneTree *pflattenedNode = BSUtilities::GetFlattenedBoneTree(apRoot);
+            if (pflattenedNode && pflattenedNode->QFlattenedBoneCount()) {
+                for (unsigned int n = 0; n < pflattenedNode->QFlattenedBoneCount(); ++n) {
+                    const BSFixedString &boneName = pflattenedNode->GetBoneName(n);
+                    const char *pname = boneName.QString();
+                    if (pname) {
+                        size_t len = BSstrlen(pname);
+                        if (len > 5 && BSstricmp(pname + len - 5, "_skin") == 0) {
+                            BSFlattenedBoneRef foundBone;
+                            if (BSFlattenedBoneTree::GetBoneByName(pflattenedNode, boneName, foundBone)) {
+                                BGSCharacterMorph::BoneBaseScales *pscales;
+                                if (pboneBaseScales->GetAt(boneName, pscales)) {
+                                    fnGetBoneScales(boneName, *pscales);
+                                    BSFixedString cname(pname);
+                                    if (scales != NiPoint3::UNIT_ALL) {
+                                        if (!arpMap)
+                                            arpMap = new BSTHashMap<BSFixedString, NiPoint3>;
+                                        arpMap->SetAt(cname, scales);
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            } else {
+                auto scaleBones = [&](NiAVObject *apObj) -> BSVisit::BSVisitControl {
+                    if (apObj) {
+                        const char *pname = apObj->GetName().QString();
+                        if (pname) {
+                            size_t len = BSstrlen(pname);
+                            if (len > 5 && BSstricmp(pname + len - 5, "_skin") == 0) {
+                                BSFixedString cname(pname);
+                                BGSCharacterMorph::BoneBaseScales *pscales;
+                                if (pboneBaseScales->GetAt(cname, pscales)) {
+                                    fnGetBoneScales(cname, *pscales);
+                                    if (scales != NiPoint3::UNIT_ALL) {
+                                        if (!arpMap)
+                                            arpMap = new BSTHashMap<BSFixedString, NiPoint3>;
+                                        arpMap->SetAt(cname, scales);
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    return BSVisit::Continue;
+                };
+                BSVisit::TraverseScenegraphNodes(apRoot, scaleBones);
+            }
+        }
+    }
+}
+
 namespace {
+
+BSFixedString cneckBoneName("Neck");
 
 bool GetIsFaceBone(const NiAVObject *apObj) {
     const char *pname = apObj ? apObj->GetName().QString() : nullptr;

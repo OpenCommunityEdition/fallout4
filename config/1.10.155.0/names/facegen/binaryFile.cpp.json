@@ -13,8 +13,6 @@
 "?openForAppend@FutBinaryFileC@f4m_14292e880@@UEAA_NAEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z": "?openForAppend@FutBinaryFileC@@UEAA_NAEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z"
 },
 "5": {
-"??0FutBinaryFileC@f4m_14292de40@@QEAA@AEBV?$basic_string@DU?$char_traits@D@std@f4m_14292de40@@V?$allocator@D@23@@std@1@@Z": "??0FutBinaryFileC@@QEAA@AEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z",
-"??_7FutBinaryFileC@f4m_14292de40@@6B@": "??_7FutBinaryFileC@@6B@",
 "?DAT_142c4bb83@f4m_14292ec30@@3PADA": "??_C@_00CNPNBAHC@?$AA@",
 "?DAT_142c67040@f4m_142c0be80@@3DA": "??_7error_category@std@@6B@",
 "?DAT_142c67040@f4m_142c0be90@@3DA": "??_7error_category@std@@6B@",
@@ -23,7 +21,6 @@
 "?FutBinaryFileC_close@f4m_14292ec30@@YAXPEAUObject_14292ec30@1@@Z": "?close@FutBinaryFileC@@UEAAXXZ",
 "?FutBinaryFileC_seek@FutBinaryFileC@f4m_14292ebb0@@UEAA_NJ@Z": "?seek@FutBinaryFileC@@UEAA_NJ@Z",
 "?Write@FutBinaryFileC@f4m_14292ea50@@UEAA_NPEBXII@Z": "?writeHeader@FutBinaryFileC@@UEAA_NPEBXII@Z",
-"?assign@?$basic_string@DU?$char_traits@D@std@f4m_14292de40@@V?$allocator@D@23@@std@f4m_14292de40@@QEAAAEAV123@AEBV123@_K1@Z": "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QEAAAEAV12@AEBV12@_K1@Z",
 "?atexit_f@f4m_142b50b30@@YAXP6AXXZ@Z": "atexit",
 "?atexit_f@f4m_142b50b40@@YAXP6AXXZ@Z": "atexit",
 "?atexit_f@f4m_142b50b50@@YAXP6AXXZ@Z": "atexit",

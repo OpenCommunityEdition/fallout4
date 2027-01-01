@@ -12,7 +12,11 @@
 #include "shared/magic/magicsystemdefs.h"
 #include "shared/magic/spellitem.h"
 #include "shared/tesforms/character/bgsequipslot.h"
+#include "shared/tesforms/gameplay/bgsdefaultobject.h"
 #include "shared/tesforms/objects/tesobject.h"
+
+BGSDefaultObject SpellEquipSlot("Spell Equip Slot", 124, "Default Equip Slot for spells");
+BGSDefaultObject NukaColaSpell_DO("NukaColaSpell_DO", 25, "Dummy spell indicating the effect of a nuka cola");
 
 SpellItem::~SpellItem() {
     RemoveAllEffects();

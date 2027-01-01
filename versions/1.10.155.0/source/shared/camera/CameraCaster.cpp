@@ -3,6 +3,8 @@
 #include "shared/camera/cameracaster.h"
 #include "shared/camera/cameracaster.local.h"
 
+extern const float DEG_1;
+
 SettingT<INISettingCollection> fCameraCasterFadeSittingRadius("fCameraCasterFadeSittingRadius:HAVOK", 45.0f);
 SettingT<INISettingCollection> fActorFadeOutLimit_G("fActorFadeOutLimit:Camera", 30.0f);
 SettingT<INISettingCollection> fActorFadeOutBoundMax("fActorFadeOutBoundMax:Camera", 100.0f);
@@ -30,6 +32,11 @@ float CameraCollisionRigImpl::CalculateSampleYawOffset(unsigned int auiColumn) {
 float CameraCollisionRigImpl::CalculateSamplePitchOffset(unsigned int auiRow) {
     return static_cast<float>(auiRow) * fRowSpreadRad + fStartRowOffsetRad;
 }
+
+const float CameraCollisionRigImpl::fRowSpreadRad = DEG_1 * 15.0f;
+const float CameraCollisionRigImpl::fColSpreadRad = DEG_1 * 24.0f;
+const float CameraCollisionRigImpl::fStartRowOffsetRad = CameraCollisionRigImpl::fRowSpreadRad * 3.0f * -0.5f;
+const float CameraCollisionRigImpl::fStartColOffsetRad = CameraCollisionRigImpl::fColSpreadRad * 4.0f * -0.5f;
 
 CameraCollisionRig::CameraCollisionRig() {
     pImpl = 0;

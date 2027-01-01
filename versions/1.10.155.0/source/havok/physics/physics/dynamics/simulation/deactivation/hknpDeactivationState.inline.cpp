@@ -1,5 +1,6 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hknpDeactivationState.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+struct __declspec(dllexport) hknpDeactivationState;
 class __declspec(dllexport) hkIntVector;
 class __declspec(dllexport) hknpDeactivationStateUtil;
 
@@ -11,6 +12,7 @@ class __declspec(dllexport) hknpDeactivationStateUtil;
 #include "havok/common/base/math/vector/hkvector4f.h"
 #include "havok/physics/physics/dynamics/simulation/deactivation/hknpdeactivationstate.h"
 #include "havok/physics/physics/dynamics/simulation/deactivation/util/hknpdeactivationstateutil.h"
+#include "havok/source/physics/physics/dynamics/simulation/deactivation/hknpdeactivationstate.h"
 
 __m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
 __m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;

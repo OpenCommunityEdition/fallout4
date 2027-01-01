@@ -3,8 +3,11 @@
 #include "bspathfinding/pathfollowerstatefollowtoparameter.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 
+extern const float DEG_15;
+
 namespace {
 
+const float MaxAngleDifferenceBetweenMomentumAndPathTangentToTweenOutSC = DEG_15;
 SettingT<INISettingCollection> fDistFromPathForFollowingRadiusMultSC("fDistFromPathForFollowingRadiusMult:Pathfinding", 4.0f);
 SettingT<INISettingCollection> bPathFollowerTweenBackToPathCenter("bPathFollowerTweenBackToPathCenter:Pathfinding", true);
 

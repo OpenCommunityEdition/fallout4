@@ -64,43 +64,6 @@ hclWorld::hclWorld(hclWorld::Options const& options)
 }
 }   // namespace f4m_141dced70
 
-// @f4 0x141dcee10
-// hclWorld::~hclWorld   hclworld.cpp:72
-namespace f4m_141dcee20 {
-struct _RTL_CRITICAL_SECTION;
-extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(_RTL_CRITICAL_SECTION *);
-class hkCriticalSection {
-    __int64 m_section[5];
-public:
-    ~hkCriticalSection() { DeleteCriticalSection(reinterpret_cast<_RTL_CRITICAL_SECTION *>(m_section)); }
-};
-class hclClothInstance : public hkReferencedObject {};
-class hclCollidable : public hkReferencedObject {};
-class hclAction : public hkReferencedObject {};
-class hclWorldListener;
-class hclWorld : public hkReferencedObject {
-    hkArray<hclClothInstance *> m_clothInstances;
-    hkArray<const hclCollidable *> m_worldCollidables;
-    hkArray<const hclAction *> m_actions;
-    hkArray<hclWorldListener *> m_worldListeners;
-    hkArray<void *> m_buffers;
-    hkArray<bool> m_bufferInUse;
-    hkCriticalSection m_buffersCriticalSection;
-    hkBool m_useLockedCache, m_onTheFlyNotifications;
-public:
-    virtual ~hclWorld();
-};
-// src: PC_PDB_2019 0x141dcee20
-hclWorld::~hclWorld() {
-    for (int i = 0; i < m_clothInstances.getSize(); ++i)
-        m_clothInstances[i]->removeReference();
-    for (int i = 0; i < m_worldCollidables.getSize(); ++i)
-        m_worldCollidables[i]->removeReference();
-    for (int i = 0; i < m_actions.getSize(); ++i)
-        m_actions[i]->removeReference();
-}
-}   // namespace f4m_141dcee20
-
 // @f4 0x141dd0560
 // hclWorld::_operatorSequenceInitStep   hclworld.cpp:400
 namespace f4m_141dd0570 {

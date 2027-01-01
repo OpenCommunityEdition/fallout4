@@ -146,26 +146,6 @@ void BSScaleformFileOpener_KillSDM()
 }
 }   // namespace f4m_142114ba0
 
-// @f4 0x142114c30
-// BSScaleformFileOpener::ExistsIn   bsscaleformfileopener.cpp:199
-namespace f4m_142114c40 {
-extern uint64_t DAT_146577f78;
-extern void BSResource_IEntryDB_ExistsIn(uint64_t, uint64_t);
-extern uint64_t BSResource_ID_ctor(uint64_t, uint64_t);
-
-void BSScaleformFileOpener_ExistsIn(uint64_t argument1)
-{
-  uint64_t value1;
-  uint64_t value2;
-  uint8_t buffer18 [16];
-
-  value1 = DAT_146577f78;
-  value2 = BSResource_ID_ctor((uint64_t)(buffer18), (uint64_t)(argument1));
-  BSResource_IEntryDB_ExistsIn((uint64_t)(value1), (uint64_t)(value2));
-  return;
-}
-}   // namespace f4m_142114c40
-
 // @f4 0x142114cb0
 // BSResource::REntryCache<BSResource::EntryCacheTraits<ScaleformFile::FileData *,BSResource::EntryDBTraits<ScaleformFile::DBTraits,BSResource::EntryDB<ScaleformFile::DBTraits> >::CArgs,BSResource::DAP,6   bsresourceentrycache.h:415
 namespace f4m_142114cc0 {
@@ -707,110 +687,6 @@ CacheWrapper::TEntry* CacheWrapper::AcquireImpl(
 } // namespace anon_142115050
 }   // namespace f4m_142115050
 
-// @f4 0x142115f10
-// BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<ScaleformFile::FileData *,BSResource::EntryDBTraits<ScaleformFile   bstlocklessqueue.h:386
-namespace f4m_142115f20 {
-namespace ScaleformFile {
-struct FileData;
-struct DBTraits;
-}  // namespace ScaleformFile
-namespace BSResource {
-template <class Traits>
-class EntryDB;
-template <class Traits, class DB>
-struct EntryDBTraits {
-    struct CArgs;
-};
-template <class Data, class Args>
-class Entry;
-template <class E, class DB>
-class RHandleType;
-template <class Handle, uint32_t N>
-struct StreamerTraits {
-    struct StreamRequest {
-        StreamRequest() {
-            KeyHigh = ~0ULL;
-            KeyLow = ~0ULL;
-            pLeft = 0;
-            pRight = 0;
-            ppRoot = 0;
-            ParentAndBlack = 0;
-            ppTableSlot = 0;
-            pEntry = 0;
-        }
-        uint64_t KeyHigh;
-        uint64_t KeyLow;
-        StreamRequest* pLeft;
-        StreamRequest* pRight;
-        StreamRequest** ppRoot;
-        uint64_t ParentAndBlack;
-        StreamRequest** ppTableSlot;
-        void* pEntry;
-    };
-};
-}  // namespace BSResource
-namespace BSTLocklessQueue {
-
-template <class T, uint32_t CAPACITY, uint32_t UNKNOWN>
-class PtrMultiProdCons {
-public:
-    PtrMultiProdCons() {
-        memset(QueueA, 0, sizeof(QueueA));
-        uiQueueStart = 0;
-        uiQueueEnd = 0;
-        uiQueueFetched = 0;
-        uiQueueAlloced = 0;
-    }
-    void Add(T* apObj);
-
-    T* QueueA[CAPACITY];
-    __declspec(align(128)) volatile uint32_t uiQueueStart;
-    __declspec(align(128)) volatile uint32_t uiQueueFetched;
-    __declspec(align(128)) volatile uint32_t uiQueueEnd;
-    __declspec(align(128)) volatile uint32_t uiQueueAlloced;
-};
-
-template <class T, uint32_t CAPACITY>
-class PtrSingleProdCons {
-public:
-    PtrSingleProdCons() {
-        memset(QueueA, 0, sizeof(QueueA));
-        uiQueueStart = 0;
-        uiQueueEnd = 0;
-    }
-    void Add(T* apObj);
-
-    T* QueueA[CAPACITY];
-    __declspec(align(128)) volatile uint32_t uiQueueStart;
-    __declspec(align(128)) volatile uint32_t uiQueueEnd;
-};
-
-template <class QueueContainer, class T, uint32_t COUNT, uint32_t UNKNOWN>
-class ObjQueueBase {
-private:
-    ObjQueueBase();
-
-public:
-    T ObjectA[COUNT];
-    QueueContainer Queued;
-    QueueContainer Free;
-};
-
-// src: PC_PDB_2019 0x142115f20
-template <>
-ObjQueueBase<
-    PtrMultiProdCons<BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<ScaleformFile::FileData*, BSResource::EntryDBTraits<ScaleformFile::DBTraits, BSResource::EntryDB<ScaleformFile::DBTraits> >::CArgs>, BSResource::EntryDB<ScaleformFile::DBTraits> >, 2>::StreamRequest, 4, 0>,
-    BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<ScaleformFile::FileData*, BSResource::EntryDBTraits<ScaleformFile::DBTraits, BSResource::EntryDB<ScaleformFile::DBTraits> >::CArgs>, BSResource::EntryDB<ScaleformFile::DBTraits> >, 2>::StreamRequest,
-    2,
-    0>::ObjQueueBase() {
-    for (uint32_t i = 0; i < 2; ++i) {
-        Free.Add(&ObjectA[i]);
-    }
-}
-
-}  // namespace BSTLocklessQueue
-}   // namespace f4m_142115f20
-
 // @f4 0x142116350
 // BSResource::EntryDBTraits<ScaleformFile::DBTraits,BSResource::EntryDB<ScaleformFile::DBTraits> >::CArgs::CArgs   bsresourceentrydb.h:432
 namespace f4m_142116360 {
@@ -885,24 +761,6 @@ MemoryFile* ScaleformFile_MemoryFile_ctor(MemoryFile* self, Handle* arHandle)
     return self;
 }
 }   // namespace f4m_1421164e0
-
-// @f4 0x142116ab0
-// ScaleformFile::FileData::operator new   bsscaleformfileopener.cpp:47
-namespace f4m_142116ac0 {
-extern uint8_t DAT_1438cc980[];
-extern uint32_t DAT_1438cce00;
-extern void MemoryManager_Allocate(uint64_t, uint64_t, uint64_t, uint64_t);
-extern void MemoryManager_UpdateInitState(uint64_t, uint64_t);
-
-void ScaleformFile_FileData_op_new(int64_t argument1,uint32_t argument2)
-{
-  if (DAT_1438cce00 != 2) {
-    MemoryManager_UpdateInitState((uint64_t)(DAT_1438cc980), (uint64_t)(&DAT_1438cce00));
-  }
-  MemoryManager_Allocate((uint64_t)(DAT_1438cc980), (uint64_t)(argument1 + (uint64_t)argument2), (uint64_t)(0), (uint64_t)(0));
-  return;
-}
-}   // namespace f4m_142116ac0
 
 // @f4 0x142116e40
 // BSScaleformFileOpener::`scalar deleting destructor'
@@ -1807,32 +1665,6 @@ CacheEntry** EntryCache::BSResource_REntryCache_Search(const ID& arID, const Cac
 
 }
 }   // namespace f4m_14211a1e0
-
-// @f4 0x142b15b50
-// ScaleformFile::`dynamic initializer for 'GFXExt''   bsscaleformfileopener.cpp:135
-namespace f4m_142b15b60 {
-extern unsigned char GFXExt_f[];
-void BSResource_ID_ctor(void*, const char*);
-
-void ScaleformFile_init_GFXExt()
-{
-    BSResource_ID_ctor(GFXExt_f, ".gfx");
-}
-}   // namespace f4m_142b15b60
-
-// @f4 0x142b15b70
-// ScaleformFile::`dynamic initializer for 'SWFExt''   bsscaleformfileopener.cpp:134
-namespace f4m_142b15b80 {
-struct FixedString;
-extern FixedString SWFExt_f;
-
-FixedString* BSResource_ID_ctor(FixedString* string, const char* text);
-
-void ScaleformFile_init_SWFExt()
-{
-    BSResource_ID_ctor(&SWFExt_f, ".swf");
-}
-}   // namespace f4m_142b15b80
 
 // @f4 0x142c01560
 // `ScaleformFile::FileData::QEmptyFileData'::`2'::`dynamic atexit destructor for 'instance''

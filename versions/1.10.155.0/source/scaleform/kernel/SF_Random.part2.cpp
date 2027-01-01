@@ -162,25 +162,3 @@ void CMWCRandom::Seed(uint32_t seed)
     index = 7;
 }
 }   // namespace f4m_142355930
-
-// @f4 0x142b31700
-// Scaleform::Alg::`dynamic initializer for 'Generator_1''   sf_random.cpp:22
-namespace f4m_142b31710 {
-// src: reasoned name (complement-multiply-with-carry generator, lag 8: Marsaglia's start carry 362436)
-class CMWCRandom {
-public:
-    uint32_t state[8];
-    uint32_t carry;
-    uint32_t index;
-};
-
-uint32_t Scaleform_Timer_GetTicksMs();
-void Random_Generator_SeedRandom(CMWCRandom* random, uint32_t seed);
-extern CMWCRandom Generator_1_f;
-
-// seeds the shared generator from the system tick count at startup
-void Scaleform_Alg_init_Generator_1()
-{
-    Random_Generator_SeedRandom(&Generator_1_f, Scaleform_Timer_GetTicksMs());
-}
-}   // namespace f4m_142b31710

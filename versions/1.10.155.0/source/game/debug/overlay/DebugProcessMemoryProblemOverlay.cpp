@@ -19,6 +19,8 @@
 
 namespace {
 
+static AutoRegisterCreator<DebugProcessMemoryProblemOverlay, BSTCreateFactoryManager<BSFixedString, BSGUIOverlay, 64> > registerDebugPMPOverlay(BSFixedString("PMP"));
+
 SettingT<DPageSettingCollection> iStartPosX("iStartPosX:MEMORY", 100);
 
 SettingT<DPageSettingCollection> iStartPosY("iStartPosY:MEMORY", 100);
@@ -26,6 +28,20 @@ SettingT<DPageSettingCollection> iStartPosY("iStartPosY:MEMORY", 100);
 SettingT<DPageSettingCollection> bVisible("bVisible:MEMORY", false);
 
 }  // namespace
+
+DebugProcessMemoryProblemOverlay::DebugProcessMemoryProblemOverlay()
+    : BSGUIOverlay(BSFixedString("PMP")), pText(nullptr), uiPMPEventColor(0x0000FF00), uiredValue(0x00030000), uigreenValue(0x00000300), fElapsedTime(0.0f),
+      bFinished(true), bBeginHide(false) {
+    MemoryManager::Instance().RegisterSink(this);
+
+    BSGUIOverlay::Info overlayInfo(BSTPoint2<unsigned int>(iStartPosX.Int(), iStartPosY.Int()), BSTPoint2<unsigned int>(0, 0));
+    SetInfo(overlayInfo);
+
+    BSGUIWidget::Info widgetInfo(BSTPoint2<unsigned int>(50, 0), BSTPoint2<unsigned int>(100, 100));
+    pText = static_cast<IBSTextWidget *>(AddWidget(InterfaceStrings::QTextWidget(), widgetInfo));
+    pText->SetText("Never Run", false);
+    pText->SetColor(uiPMPEventColor);
+}
 
 void DebugProcessMemoryProblemOverlay::Update() {
     SetStatus();

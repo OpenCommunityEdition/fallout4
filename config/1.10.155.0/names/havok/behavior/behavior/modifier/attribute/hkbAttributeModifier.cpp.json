@@ -17,9 +17,7 @@
 "??0hkbNode@f4m_141ecbef0@@QEAA@VhkFinishLoadedObjectFlag@1@@Z": "??0hkbNode@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
 "??_7hkbAttributeModifier@f4m_141ecbef0@@6B@": "??_7hkbAttributeModifier@@6B@",
 "?hkContainerHeapAllocator_s_alloc@f4m_141ecc030@@3UhkContainerHeapAllocator@1@A": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
-"?hkStringPtr_op_assign@f4m_141ecbe80@@YAXPEAXPEBD@Z": "??4hkStringPtr@@QEAAAEAV0@PEBD@Z",
 "?hkbAttributeModifier_dtor@f4m_141ecc030@@YAXPEAUObject_141ecc030@1@@Z": "??1hkbAttributeModifier@@UEAA@XZ",
-"?hkbAttributeModifier_isValid@f4m_141ecbe80@@YA_NPEAUIndexList_141ecbe80@1@PEAX1@Z": "?isValid@hkbAttributeModifier@@UEBA_NPEBVhkbCharacter@@AEAVhkStringPtr@@@Z",
 "?hkbNode_dtor@f4m_141ecc030@@YAXPEAUObject_141ecc030@1@@Z": "??1hkbNode@@UEAA@XZ"
 }
 }

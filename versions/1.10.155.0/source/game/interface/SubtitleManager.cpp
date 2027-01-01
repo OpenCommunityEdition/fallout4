@@ -1,3 +1,4 @@
+#include "bscore/bsreadwritelock.h"
 #include "bsdevices/xprefsettings.h"
 #include "bsmain/setting.h"
 #include "bsmain/xinisetting.h"
@@ -9,6 +10,12 @@ extern SettingT<INIPrefSettingCollection> bDialogueSubtitles_G;
 SettingT<INIPrefSettingCollection> bGeneralSubtitles_G("bGeneralSubtitles:Interface", false);
 SettingT<INIPrefSettingCollection> bDialogueSubtitles_G("bDialogueSubtitles:Interface", false);
 SettingT<INISettingCollection> fMaxSubtitleDistance_G("fMaxSubtitleDistance:Interface", 1500.0f);
+
+namespace nsSubtitleMgr {
+
+BSReadWriteLock SubtitleLock;
+
+}  // namespace nsSubtitleMgr
 
 bool SubtitleManager::GetGeneralSubtitlesEnabled() const {
     return bGeneralSubtitles_G.Bool();

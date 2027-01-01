@@ -1,13 +1,10 @@
 {
 "2": {
 "??0hknpCompressedHeightFieldShape@f4m_1414fe290@@QEAA@AEBVhknpHeightFieldShapeCinfo@1@PEBVhknpHeightFieldShape@1@@Z": "??0hknpCompressedHeightFieldShape@@QEAA@AEBVhknpHeightFieldShapeCinfo@@PEBVhknpHeightFieldShape@@@Z",
-"??0hknpCompressedHeightFieldShape@f4m_1414fe5c0@@QEAA@AEBVhknpHeightFieldShapeCinfo@1@AEBV?$hkArray@GUhkContainerHeapAllocator@@@@MMPEAV3@@Z": "??0hknpCompressedHeightFieldShape@@QEAA@AEBVhknpHeightFieldShapeCinfo@@AEBV?$hkArray@GUhkContainerHeapAllocator@@@@MMPEAV2@@Z",
 "??0hknpCompressedHeightFieldShape@f4m_1414fe7a0@@QEAA@AEBVhknpHeightFieldShapeCinfo@1@AEBV?$hkArray@MUhkContainerHeapAllocator@@@@PEAV?$hkArray@GUhkContainerHeapAllocator@@@@@Z": "??0hknpCompressedHeightFieldShape@@QEAA@AEBVhknpHeightFieldShapeCinfo@@AEBV?$hkArray@MUhkContainerHeapAllocator@@@@PEAV?$hkArray@GUhkContainerHeapAllocator@@@@@Z",
 "??0hknpHeightFieldShape@f4m_1414fe290@@QEAA@AEBVhknpHeightFieldShapeCinfo@1@@Z": "??0hknpHeightFieldShape@@QEAA@AEBVhknpHeightFieldShapeCinfo@@@Z",
-"??0hknpHeightFieldShape@f4m_1414fe5c0@@QEAA@AEBVhknpHeightFieldShapeCinfo@1@@Z": "??0hknpHeightFieldShape@@QEAA@AEBVhknpHeightFieldShapeCinfo@@@Z",
 "??0hknpHeightFieldShape@f4m_1414fe7a0@@QEAA@AEBVhknpHeightFieldShapeCinfo@1@@Z": "??0hknpHeightFieldShape@@QEAA@AEBVhknpHeightFieldShapeCinfo@@@Z",
 "??_7hknpCompressedHeightFieldShape@f4m_1414fe290@@6B@": "??_7hknpCompressedHeightFieldShape@@6B@",
-"??_7hknpCompressedHeightFieldShape@f4m_1414fe5c0@@6B@": "??_7hknpCompressedHeightFieldShape@@6B@",
 "??_7hknpCompressedHeightFieldShape@f4m_1414fe7a0@@6B@": "??_7hknpCompressedHeightFieldShape@@6B@"
 },
 "3": {
@@ -25,7 +22,6 @@
 "?getQuadInfoAt@hknpCompressedHeightFieldShape@f4m_1414ff0a0@@QEBAXHHPEAVhkVector4f@@PEAGPEAI@Z": "?getQuadInfoAt@hknpCompressedHeightFieldShape@@UEBAXHHPEAVhkVector4f@@PEAGPEAI@Z",
 "?hknpCompressedHeightFieldShape_getHeightAt@f4m_1414feae0@@YAMPEBUHeightFieldShapeView@1@HH@Z": "hknpCompressedHeightFieldShape_getHeightAt",
 "?hknpCompressedHeightFieldShape_getShapeTagAt@f4m_1414feb50@@YAGPEBUhknpCompressedHeightFieldShape@1@HH@Z": "hknpCompressedHeightFieldShape_getShapeTagAt",
-"?target_1414feec0@f4m_1414feec0@@YAPEAUhkObj@1@PEAU21@I@Z": "??_EhknpCompressedHeightFieldShape@@UEAAPEAXI@Z",
 "hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "hknpCompressedHeightFieldShape_dtor": "??1hknpCompressedHeightFieldShape@@UEAA@XZ"
 }

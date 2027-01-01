@@ -400,19 +400,6 @@ void* GetComponentsTREE_f(Object_140347810* object, uint32_t type)
 }
 }   // namespace f4m_140347810
 
-// @f4 0x1429c6520
-// `anonymous namespace'::`dynamic initializer for 'TREEregister''   tesobjecttree.cpp:49
-namespace f4m_1429c6530 {
-extern unsigned char DAT_1458e3d60[];
-void RegisterComponentAccessFunction_ctor(void*, unsigned char, void (*)());
-void GetComponentsTREE_f();
-
-void init_TREEregister()
-{
-    RegisterComponentAccessFunction_ctor(DAT_1458e3d60, 0x28, GetComponentsTREE_f);
-}
-}   // namespace f4m_1429c6530
-
 // @f4 0x1429c6540
 // `anonymous namespace'::`dynamic initializer for 'sTreeFactory''   tesobjecttree.cpp:28
 namespace f4m_1429c6550 {

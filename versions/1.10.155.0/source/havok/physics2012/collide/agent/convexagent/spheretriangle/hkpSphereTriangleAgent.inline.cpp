@@ -4,3 +4,10 @@ class __declspec(dllexport) hkpSphereTriangleAgent;
 
 #include "havok/physics2012/collide/agent/collidable/hkpcdpoint.h"
 
+
+
+
+
+
+
+

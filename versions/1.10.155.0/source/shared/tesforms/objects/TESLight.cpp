@@ -15,6 +15,7 @@
 #include "gamebryo/corelibs/nimain/nitarray.h"
 #include "gamebryo/corelibs/nimain/nitcollection.h"
 #include "shared/extradata/extradataobjects.h"
+#include "shared/formcomponents/baseformcomponent.h"
 #include "shared/formcomponents/bgsdestructibleobjectform.h"
 #include "shared/formcomponents/bgskeywordform.h"
 #include "shared/formcomponents/bgsmessageicon.h"
@@ -36,6 +37,7 @@ extern BGSDefaultObject LightEquipSlot;
 #undef BS_FILE
 #define BS_FILE "..\\Shared\\TESForms\\Objects\\TESLight.cpp"
 extern __declspec(thread) MEM_CONTEXT etMemContextS;
+BaseFormComponent *GetComponentsTESObjectLIGH(TESForm *, unsigned int);
 
 namespace ATTENUATION_SETTINGS {
 
@@ -49,6 +51,15 @@ SettingT<INISettingCollection> fLinearRadiusMult("fLinearRadiusMult:bLightAttenu
 SettingT<INISettingCollection> fQuadraticRadiusMult("fQuadraticRadiusMult:bLightAttenuation", 1.0f);
 
 }  // namespace ATTENUATION_SETTINGS
+
+BGSDefaultObject LightBoxLink_DO("LightBoxLink_DO", 4, "Keyword for linking a light to a light box");
+BGSDefaultObject LightEquipSlot("Light Equip Slot", 124, "Default Equip Slot for lights");
+
+namespace {
+
+RegisterComponentAccessFunction TESObjectLIGHregister(34, GetComponentsTESObjectLIGH);
+
+}  // namespace
 
 TESObjectLIGH::~TESObjectLIGH() {
 }

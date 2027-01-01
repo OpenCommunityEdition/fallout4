@@ -1,3 +1,4 @@
+#include "bscore/bscoremath.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstpoint2.h"
@@ -13,8 +14,6 @@
 #include "game/debug/overlay/idebugoverlay.h"
 #include "gamebryo/corelibs/nimain/nimath.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
-
-static float RAD_TO_DEG = 57.295776f;
 
 namespace DebugViewers {
 

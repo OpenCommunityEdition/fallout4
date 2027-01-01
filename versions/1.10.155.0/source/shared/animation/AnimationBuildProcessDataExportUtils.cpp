@@ -429,16 +429,7 @@ BSContainer::ForEachResult CheckAnimationTime::SubgraphClipDataOperator(const BS
     return bFoundNewerFile ? BSContainer::Stop : BSContainer::Continue;
 }
 
-bool ShouldExportBoundAnimationInfo(const SubgraphIdentifier &arGraphIdentifier,
-    const BSTObjectArena<CollectedAnimation, BSTObjectArenaScrapAlloc, 32> &arAnimationInIdleA,
-    const BSTScrapHashMap<BSFixedString, AnimationSystemFileTimeInfo> &arLooseFileToTimeLookup) {
-    bool breturnVal = true;
-    _FILETIME storedDataModifiedTime;
-    if (!bForceAllAnimationTextExportsS.Bool() &&
-        AnimationClipDataSingleton::QInstance().GetSubgraphDataModifiedTime(arGraphIdentifier, storedDataModifiedTime))
-        breturnVal = ShouldExportAnimationRelatedInfo(arGraphIdentifier, arAnimationInIdleA, arLooseFileToTimeLookup, storedDataModifiedTime);
-    return breturnVal;
-}
+
 
 bool ShouldExportSyncAnimationInfo(const char *apBehaviorFilename, const SubgraphIdentifier &arGraphIdentifier,
     const BSTScrapHashMap<BSFixedString, AnimationSystemFileTimeInfo> &arLooseFileToTimeLookup) {
@@ -514,15 +505,7 @@ MatchEventToClipGeneratorsFunctor::MatchEventToClipGeneratorsFunctor(const char 
     BSTObjectArena<AnimationClipDataSingleton::ClipGeneratorOutputData, BSTObjectArenaScrapAlloc, 32> *apOutputClipGeneratorInfoA)
     : EventData(apEventName), rEventNamesA(arEventNamesA), pOutputClipGeneratorInfoA(apOutputClipGeneratorInfoA) {}
 
-bool MatchEventToClipGeneratorsFunctor::operator()(const hkbContext &arContext, float, hkbClipGenerator &arClipGenerator,
-    BShkbUtils::RecursionParameters &arRecursionParams) {
-    if (arRecursionParams.usUserData == 0 && ShouldIncludeBasedOnGeneratorName(arClipGenerator.m_name)) {
-        EventData.ClipGeneratorNameA.Add(arClipGenerator.m_name.cString());
-        if (pOutputClipGeneratorInfoA)
-            AddClipGeneratorDataToArena(arContext, rEventNamesA, arClipGenerator, arClipGenerator.m_userData == 8, *pOutputClipGeneratorInfoA);
-    }
-    return true;
-}
+
 
 bool MatchEventToClipGeneratorsFunctor::operator()(const hkbContext &arContext, hkbStateMachine &arStateMachine, BShkbUtils::RecursionParameters &,
     BSScrapArray<BShkbUtils::StateRecursionData> &) {
@@ -580,12 +563,7 @@ FindEventClipGeneratorsFunctor::FindEventClipGeneratorsFunctor(const BSScrapArra
 
 FindEventClipGeneratorsFunctor::~FindEventClipGeneratorsFunctor() {}
 
-bool FindEventClipGeneratorsFunctor::operator()(const hkbContext &arContextC, float, hkbClipGenerator &arClipGeneratorC,
-    BShkbUtils::RecursionParameters &) {
-    if (!GraphDrivenC)
-        AddClipGeneratorDataToArena(arContextC, rEventNamesA, arClipGeneratorC, arClipGeneratorC.m_userData == 8, rOutputClipGeneratorInfoA);
-    return true;
-}
+
 
 template <class T>
 BSFile &OutputNumber(BSFile &arFile, T aNum, const char *apFormat) {
@@ -597,17 +575,7 @@ BSFile &OutputNumber(BSFile &arFile, T aNum, const char *apFormat) {
     return arFile;
 }
 
-void WriteBehaviorEventDataHelper(const char *apBehaviorFilepath, const char *apOutputFilepath, const BSFixedString &arWrappedBehavior,
-    const BSTArray<ImportantEventData> &arFoundClipData) {
-    BSStaticStringT<260> outputFile;
-    BSStaticStringT<260> rootBehaviorName(apBehaviorFilepath);
-    rootBehaviorName.MakeLower();
-    unsigned int uicrc = 0;
-    BSCRC32::GenerateCRC(uicrc, rootBehaviorName.QString(), rootBehaviorName.QLength(), BSCRC32::FORCE_CASE_NONE);
-    outputFile.SPrintF("%u.txt", uicrc);
-    WriteBehaviorEventData(apOutputFilepath, AnimationEventLookupSingleton::GetDataRelativePathForFiles(), outputFile, apBehaviorFilepath,
-        arWrappedBehavior, arFoundClipData);
-}
+
 
 template <class T>
 void WriteIndividualClipGeneratorInformation(BSFile &arOutputFile, const BSFixedString &arClipGeneratorName, const T &arClipGeneratorInfo) {
@@ -660,14 +628,7 @@ bool ShouldAddAnimationPathFromIdle(const char *apAnimationFilename, bool aOnlyA
     return !aOnlyAllowReplacementSymbolIdles || strchr(apAnimationFilename, DynamicIdleDataSingleton::QReplaceSymbol());
 }
 
-void CollectLipAnimationsSubgraph(const SubgraphIdentifier &arIdentifierC,
-    const BSScrapArray<BSTTuple<BSFixedString, SubgraphIdentifier> > &arLipAnimationA,
-    BSTObjectArena<CollectedAnimation, BSTObjectArenaScrapAlloc, 32> &arAnimationNameA) {
-    for (const BSTTuple<BSFixedString, SubgraphIdentifier> &lipAnimation : arLipAnimationA) {
-        if (arIdentifierC == lipAnimation.Second)
-            AddUniqueBindingInfo(arAnimationNameA, lipAnimation.First, false);
-    }
-}
+
 
 float CalculateDistanceBetweenPointAndLine(const hkVector4f &arvPoint, const BSTTuple<const hkVector4f, const hkVector4f> &arvLine, float afPercent) {
     hkVector4f linePoint;
@@ -710,16 +671,7 @@ void FindTranslationIndexes(const hkaAnimation &arAnimation, const float afTimeP
     arConstantVelocityTranslationA.Add(arAnimation.getNumOriginalFrames() - 1);
 }
 
-void CalculateAnimationBindingMovement(AnimationBindingMovementInfo &arInfo) {
-    const hkaAnimation *panimation = arInfo.rBinding.m_animation;
-    if (panimation && panimation->getNumOriginalFrames() > 1) {
-        const float ftimePerFrame = panimation->m_duration / (panimation->getNumOriginalFrames() - 1);
-        if (panimation->hasExtractedMotion()) {
-            FindTranslationIndexes(*panimation, ftimePerFrame, arInfo.IndexToTranslationA);
-            FindRotationIndexes(*panimation, ftimePerFrame, arInfo.IndexToRotationA);
-        }
-    }
-}
+
 
 CollectAnimationsBindingsForSubgraph::~CollectAnimationsBindingsForSubgraph() {}
 
@@ -922,25 +874,7 @@ AttackEventData::AttackEventData(unsigned int auiAttackType, unsigned int auiEqu
 
 StanceEventData::StanceEventData(ACTOR_STANCE aeStance, const GraphID &arEnterEvent) : eStance(aeStance), EnterEvent(arEnterEvent) {}
 
-bool SendEvent(hkbContext &arContext, const GraphID &arEvent) {
-    bool bresult = false;
-    if (arEvent.QValid() && CheckEvent(arContext, arEvent)) {
-        if (uiDebugOutputLevel >= 3) {
-            BSCoreMessage::DebugString("Sending event '%s':", arEvent.Name.QString());
-            DebugActiveNodes(arContext, nullptr, nullptr, true);
-            if (uiDebugOutputLevel >= 4)
-                DebugVariables(arContext);
-        }
-        arContext.m_eventTriggeredTransition = false;
-        arContext.getCharacter()->getBehavior()->handleEvent(arContext, hkbEvent(arEvent.iID, nullptr, nullptr));
-        bresult = arContext.m_eventTriggeredTransition;
-        if (!bresult)
-            BSWARNING(WARN_ANIMATION, "Event '%s' failed during stance data generation for graph: %s", arEvent.Name.QString(),
-                arContext.getCharacter()->getBehavior()->m_name.cString());
-    } else if (arEvent.QEmpty())
-        bresult = true;
-    return bresult;
-}
+
 
 void UpdateGraphStep(hkbContext &arContext, hkbBehaviorGraph &arGraph, float afTime) {
     arGraph.update(arContext, afTime);

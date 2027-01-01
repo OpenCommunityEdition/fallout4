@@ -5,6 +5,7 @@ class __declspec(dllexport) BSSpinLock;
 class __declspec(dllexport) BSPathingRequest;
 class __declspec(dllexport) BSTSmallArrayHeapAllocatorCore;
 class __declspec(dllexport) BSPathingLocation;
+class __declspec(dllexport) BSPathManager;
 class __declspec(dllexport) BSPathingStart;
 
 #include <new>

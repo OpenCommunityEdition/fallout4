@@ -31,19 +31,3 @@ void hknpBSMaterialProperties_postFinish(int64_t argument1)
   return;
 }
 }   // namespace f4m_141e12540
-
-// @f4 0x142b13a30
-// `dynamic initializer for 'hknpBSMaterialPropertiesClass''   hknpbsmaterialreflection.cpp:134
-namespace f4m_142b13a40 {
-extern unsigned char hknpBSMaterialProperties_Attributes[];
-extern unsigned char hknpBSMaterialPropertiesClass_Members[];
-extern unsigned char hkReferencedObjectClass_f[];
-extern unsigned char hknpBSMaterialPropertiesClass_f[];
-
-void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, void*, int, int);
-
-void init_hknpBSMaterialPropertiesClass()
-{
-    hkClass_ctor(hknpBSMaterialPropertiesClass_f, "hknpBSMaterialProperties", hkReferencedObjectClass_f, 32, 0, 0, 0, 0, hknpBSMaterialPropertiesClass_Members, 1, 0, hknpBSMaterialProperties_Attributes, 0, 0);
-}
-}   // namespace f4m_142b13a40

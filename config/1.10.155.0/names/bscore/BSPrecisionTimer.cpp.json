@@ -1,10 +1,6 @@
 {
 "2": {
-"?BSPrecisionTimer_GetTimer@f4m_141b158f0@@YA_JXZ": "?GetTimer@BSPrecisionTimer@@SA_JXZ",
-"?BSPrecisionTimer_Initialize@f4m_141b158a0@@YAXXZ": "?Initialize@BSPrecisionTimer@@SAXXZ",
-"?BSPrecisionTimer_fFrequencyMS@f4m_141b158a0@@3MA": "?fFrequencyMS@BSPrecisionTimer@@1MA",
 "?BSPrecisionTimer_fFrequencyMS@f4m_142aecdc0@@3MA": "?fFrequencyMS@BSPrecisionTimer@@1MA",
-"?BSPrecisionTimer_fFrequencyMSRecip@f4m_141b158a0@@3MA": "?fFrequencyMSRecip@BSPrecisionTimer@@1MA",
 "?BSPrecisionTimer_fFrequencyMSRecip@f4m_142aecdc0@@3MA": "?fFrequencyMSRecip@BSPrecisionTimer@@1MA",
 "?DAT_142c48d60@f4m_142aecdc0@@3MA": "__real@3f800000",
 "?DAT_142c4b194@f4m_142aecdc0@@3MA": "__real@3a83126f",

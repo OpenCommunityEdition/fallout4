@@ -5684,23 +5684,6 @@ void* init_PlayerDialogueFOVOverrideMap(void) {
 }
 }   // namespace f4m_1429d4c90
 
-// @f4 0x1429d4c90
-// `dynamic initializer for '`anonymous namespace'::SceneResultsCallBack::sCallbackTypeC''   bgsscene.cpp:145
-namespace f4m_1429d4ca0 {
-class BSFixedString;
-
-extern BSFixedString DAT_1459da8e0;
-extern void BSFixedString_ctor(BSFixedString* value, const char* text);
-extern void destroy_sCallbackTypeC();
-extern int atexit_f(void (*cleanup)());
-
-void init_sCallbackTypeC()
-{
-    BSFixedString_ctor(&DAT_1459da8e0, "SceneResults");
-    atexit_f(destroy_sCallbackTypeC);
-}
-}   // namespace f4m_1429d4ca0
-
 // @f4 0x1429d4db0
 // `anonymous namespace'::`dynamic initializer for 'sSceneFactory''   bgsscene.cpp:86
 namespace f4m_1429d4dc0 {
@@ -5816,17 +5799,6 @@ void BSTScatterTableBase_dtor(void *object);
 
 void destroy_PlayerDialogueFOVOverrideMap_2() { BSTScatterTableBase_dtor(&DAT_1437146c0); }
 }   // namespace f4m_142b6ddc0
-
-// @f4 0x142b6ddc0
-// `dynamic atexit destructor for '`anonymous namespace'::SceneResultsCallBack::sCallbackTypeC''
-namespace f4m_142b6ddd0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char DAT_1459da8e0;
-void BSFixedString_dtor(void *object);
-
-void destroy_sCallbackTypeC() { BSFixedString_dtor(&DAT_1459da8e0); }
-}   // namespace f4m_142b6ddd0
 
 // @f4 0x142b6de00
 // `anonymous namespace'::`dynamic atexit destructor for 'sSceneResultsCallbackFactory''

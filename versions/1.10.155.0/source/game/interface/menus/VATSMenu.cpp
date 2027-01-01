@@ -48,6 +48,9 @@
 #include "shared/tesforms/gameplay/bgsdefaultobject.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
 #include "shared/tesforms/world/tesobjectrefr_events.h"
+#ifdef BETAVERSION
+#include "bsmenu/idebugtext.h"
+#endif
 
 extern SettingT<INISettingCollection> fVatsEffectBurstFadeRate;
 extern SettingT<INISettingCollection> fVatsEffectBurstIntensity;
@@ -98,6 +101,8 @@ bool ShouldRestrictTargeting(const NiPointer<TESObjectREFR> &aspTarget) {
 
 PotentialVATSTarget::PotentialVATSTarget(BSPointerHandle<TESObjectREFR> ahTarget, float afDistance) :
     hTarget(ahTarget), fDistance(afDistance), bVisible(false) {}
+
+BSTArray<VATSMenuPrivate::PotentialVATSTarget, BSTArrayHeapAllocator> PotentialTargets;
 
 bool CanShowMenu() {
     return pPlayer && !pPlayer->GetCharacterState() && !pPlayer->IsOnMount() && !pPlayer->GetSwimming()
@@ -401,3 +406,9 @@ void VATSMenu::HandleEvent(const ThumbstickEvent *apEvent) {
 void VATSMenu::PreDisplay() {
     pVatsMenuObj->PreDisplay();
 }
+
+#ifdef BETAVERSION
+void VATSMenu::DisplayDebugText(IDebugText &arDebugText) {
+    pVatsMenuObj->DisplayDebugText(arDebugText);
+}
+#endif

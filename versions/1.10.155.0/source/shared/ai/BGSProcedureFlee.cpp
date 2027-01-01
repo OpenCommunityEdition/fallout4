@@ -1,3 +1,4 @@
+#include "bscore/bstarray.h"
 #include "bsmain/bshandlerefobject.h"
 #include "bsmain/bspointerhandle.h"
 #include "bsmain/bspointerhandlemanager.h"
@@ -12,6 +13,10 @@ unsigned int BGSProcedureFlee::GetNumParamsExpected() const {
     return 11;
 }
 
+void BGSProcedureFleeExecState::SetTeleportDoor(TESObjectREFR *apdoor) {
+    hTeleportDoor = BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetHandle(apdoor);
+}
+
 void BGSProcedureFleeExecState::SetRefFleeTo(TESObjectREFR *apRef) {
     BGSProcedureFleeExecState *pProcedureFleeExecState = this;
     if (apRef && !apRef->QRefCount()) {
@@ -21,6 +26,18 @@ void BGSProcedureFleeExecState::SetRefFleeTo(TESObjectREFR *apRef) {
             HandleManager>::CreateHandle(apRef);
         pProcedureFleeExecState->hRefFleeTo = kPointerHandle;
     }
+}
+
+void BGSProcedureFleeExecState::AddAvoidedRef(BSPointerHandle<TESObjectREFR> ahRef) {
+    BSTArray<BSPointerHandle<TESObjectREFR>> *pArr = &AvoidRefsA;
+    unsigned int found = 0xFFFFFFFF;
+    unsigned int size = pArr->QSize();
+    for (unsigned int i = 0; i < size && found == 0xFFFFFFFF; ++i) {
+        if ((*pArr)[i] == ahRef)
+            found = i;
+    }
+    if (found == 0xFFFFFFFF)
+        (*pArr).Add(ahRef);
 }
 
 void BGSProcedureFleeExecState::InitLoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {

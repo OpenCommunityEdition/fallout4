@@ -6,14 +6,12 @@
 "?_lexComment@hkXmlLexAnalyzer@f4m_1419eba60@@IEAA?AW4Token@12@XZ": "?_lexComment@hkXmlLexAnalyzer@@IEAA?AW4Token@1@XZ",
 "?_lexComment@hkXmlLexAnalyzer@f4m_1419ebe30@@IEAA?AW4Token@12@XZ": "?_lexComment@hkXmlLexAnalyzer@@IEAA?AW4Token@1@XZ",
 "?_lexIdentifier@hkXmlLexAnalyzer@f4m_1419ebb10@@IEAA?AW4Token@12@XZ": "?_lexIdentifier@hkXmlLexAnalyzer@@IEAA?AW4Token@1@XZ",
-"?_lexIdentifier@hkXmlLexAnalyzer@f4m_1419ec050@@IEAA?AW4Token@12@XZ": "?_lexIdentifier@hkXmlLexAnalyzer@@IEAA?AW4Token@1@XZ",
 "?_lexQuotedString@hkXmlLexAnalyzer@f4m_1419ebb10@@IEAA?AW4Token@12@XZ": "?_lexQuotedString@hkXmlLexAnalyzer@@IEAA?AW4Token@1@XZ",
 "?_lexQuotedString@hkXmlLexAnalyzer@f4m_1419ebf90@@IEAA?AW4Token@12@XZ": "?_lexQuotedString@hkXmlLexAnalyzer@@IEAA?AW4Token@1@XZ",
 "?_lexText@hkXmlLexAnalyzer@f4m_1419ebd80@@IEAA?AW4Token@12@XZ": "?_lexText@hkXmlLexAnalyzer@@IEAA?AW4Token@1@XZ",
 "?_lexText@hkXmlLexAnalyzer@f4m_1419ebe30@@IEAA?AW4Token@12@XZ": "?_lexText@hkXmlLexAnalyzer@@IEAA?AW4Token@1@XZ",
 "?_lexWhiteSpace@hkXmlLexAnalyzer@f4m_1419ebb10@@IEAA?AW4Token@12@XZ": "?_lexWhiteSpace@hkXmlLexAnalyzer@@IEAA?AW4Token@1@XZ",
 "?_lexWhiteSpace@hkXmlLexAnalyzer@f4m_1419ebe30@@IEAA?AW4Token@12@XZ": "?_lexWhiteSpace@hkXmlLexAnalyzer@@IEAA?AW4Token@1@XZ",
-"?_lexWhiteSpace@hkXmlLexAnalyzer@f4m_1419ec0e0@@IEAA?AW4Token@12@XZ": "?_lexWhiteSpace@hkXmlLexAnalyzer@@IEAA?AW4Token@1@XZ",
 "?_matchInBrackets@hkXmlLexAnalyzer@f4m_1419ebb10@@IEAA?AW4Token@12@XZ": "?_matchInBrackets@hkXmlLexAnalyzer@@IEAA?AW4Token@1@XZ",
 "?_matchOutsideBrackets@hkXmlLexAnalyzer@f4m_1419ebe30@@IEAA?AW4Token@12@XZ": "?_matchOutsideBrackets@hkXmlLexAnalyzer@@IEAA?AW4Token@1@XZ",
 "?lexemeCommit@hkParserBuffer@f4m_1419ebb10@@QEAAXXZ": "?lexemeCommit@hkParserBuffer@@QEAAXXZ",
@@ -23,8 +21,6 @@
 "?read@hkParserBuffer@f4m_1419ebd80@@QEAAHH@Z": "?read@hkParserBuffer@@QEAAHH@Z",
 "?read@hkParserBuffer@f4m_1419ebe30@@QEAAHH@Z": "?read@hkParserBuffer@@QEAAHH@Z",
 "?read@hkParserBuffer@f4m_1419ebf90@@QEAAHH@Z": "?read@hkParserBuffer@@QEAAHH@Z",
-"?read@hkParserBuffer@f4m_1419ec050@@QEAAHH@Z": "?read@hkParserBuffer@@QEAAHH@Z",
-"?read@hkParserBuffer@f4m_1419ec0e0@@QEAAHH@Z": "?read@hkParserBuffer@@QEAAHH@Z",
 "__ImageBase": "_sub_140000000"
 }
 }

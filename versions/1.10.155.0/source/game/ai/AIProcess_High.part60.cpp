@@ -16653,15 +16653,6 @@ uint64_t AIProcess_PendingActorHeadData_ctor(uint64_t arg1, uint64_t arg2, uint6
 }
 }   // namespace f4m_140e69a10
 
-// @f4 0x140e69a60
-// `anonymous namespace'::PendingTrack::PendingTrack
-namespace f4m_140e69a70 {
-void* PendingTrack_ctor(void* value)
-{
-    return value;
-}
-}   // namespace f4m_140e69a70
-
 // @f4 0x140e69a90
 // `anonymous namespace'::RandomDialogueFunctor::RandomDialogueFunctor   aiprocess_high.cpp:466
 namespace f4m_140e69aa0 {
@@ -17444,66 +17435,6 @@ void init_AttractionKeywordDelayMap()
 }
 }   // namespace f4m_142aa81a0
 
-// @f4 0x142aa81f0
-// `anonymous namespace'::`dynamic initializer for 'PendingLock''   aiprocess_high.cpp:8660
-namespace f4m_142aa8200 {
-extern int DAT_145ac751c;
-
-void init_PendingLock()
-{
-    DAT_145ac751c = 0;
-}
-}   // namespace f4m_142aa8200
-
-// @f4 0x142aa8200
-// `anonymous namespace'::`dynamic initializer for 'PendingTrackStaticDataA''   aiprocess_high.cpp:8670
-namespace f4m_142aa8210 {
-struct Entry_142aa8210 {
-    char data[0x20];
-};
-extern Entry_142aa8210 DAT_145ac7520[32];
-void PendingTrack_ctor(Entry_142aa8210* entry);
-
-// Constructs each of the 32 entries of the table at 0x145ac7520.
-void init_PendingTrackStaticDataA()
-{
-    Entry_142aa8210* entry = DAT_145ac7520;
-    int count = 31;
-    do {
-        PendingTrack_ctor(entry);
-        ++entry;
-    } while (--count >= 0);
-}
-}   // namespace f4m_142aa8210
-
-// @f4 0x142aa8240
-// `anonymous namespace'::`dynamic initializer for 'PlayerEyeSwapUV''   aiprocess_high.cpp:391
-namespace f4m_142aa8250 {
-extern void* DAT_145ac7500;
-extern void* NiPoint2_ZERO;
-
-void* init_PlayerEyeSwapUV()
-{
-    DAT_145ac7500 = NiPoint2_ZERO;
-    return NiPoint2_ZERO;
-}
-}   // namespace f4m_142aa8250
-
-// @f4 0x142aa8250
-// `anonymous namespace'::`dynamic initializer for 'PlayerPerspectiveHandler''   aiprocess_high.cpp:1436
-namespace f4m_142aa8260 {
-extern unsigned char DAT_143794e20[];
-void FirstThirdPersonSwitch_RegisterForEvent(void*);
-void atexit_f(void (*)());
-void destroy_PlayerPerspectiveHandler();
-
-void init_PlayerPerspectiveHandler()
-{
-    FirstThirdPersonSwitch_RegisterForEvent(DAT_143794e20);
-    atexit_f(destroy_PlayerPerspectiveHandler);
-}
-}   // namespace f4m_142aa8260
-
 // @f4 0x142aa82d0
 // `anonymous namespace'::`dynamic initializer for 'eventProcessor''   aiprocess_high.cpp:1517
 namespace f4m_142aa82e0 {
@@ -17713,20 +17644,6 @@ void BSTScatterTableBase_dtor(void *object);
 
 void destroy_AttractionKeywordDelayMap_2() { BSTScatterTableBase_dtor(&DAT_143794df8); }
 }   // namespace f4m_142bdf600
-
-// @f4 0x142bdf600
-// `anonymous namespace'::`dynamic atexit destructor for 'PlayerPerspectiveHandler''
-namespace f4m_142bdf610 {
-// Same code as 0x141b0f540 (matched). Original name unknown.
-
-extern char DAT_142d42418;
-extern void* DAT_143794e20;
-
-void destroy_PlayerPerspectiveHandler()
-{
-    DAT_143794e20 = &DAT_142d42418;
-}
-}   // namespace f4m_142bdf610
 
 // @f4 0x142bdf650
 // `anonymous namespace'::`dynamic atexit destructor for 'eventProcessor''

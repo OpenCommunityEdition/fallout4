@@ -9,6 +9,7 @@ class __declspec(dllexport) BSEffectShaderMaterial;
 class __declspec(dllexport) BSEyeCenterExtraData;
 class __declspec(dllexport) BSEffectShaderProperty;
 class __declspec(dllexport) BSMultiIndexTriShape;
+class __declspec(dllexport) BSShaderMaterial;
 namespace BSGraphics { class __declspec(dllexport) Renderer; }
 
 #include "bscore/bscoremath.h"
@@ -19,6 +20,7 @@ namespace BSGraphics { class __declspec(dllexport) Renderer; }
 #include "bsresource/bsresourcestreamer.h"
 #include "bsshader/bseyecenterextradata.h"
 #include "bsshader/bsmultiindextrishape.h"
+#include "bsshader/bsshadermaterial.h"
 #include "bsshader/shaders/bseffectshaderdata.h"
 #include "bsshader/shaders/bseffectshadermaterial.h"
 #include "bsshader/shaders/bseffectshaderproperty.h"

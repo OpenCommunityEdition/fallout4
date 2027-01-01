@@ -1,18 +1,14 @@
 {
 "2": {
-"?BSPointerAllocator_Allocate@f4m_141bb7450@@YA_K_K000@Z": "?Allocate@BSPointerAllocator@@QEAAPEAXXZ",
 "?BSPointerAllocator_SDMInit@f4m_141bb74a0@@YAPEAXXZ": "?_SDMInit@BSPointerAllocator@@SAXXZ",
 "?BSPointerAllocator_SDMShutdown@f4m_141bb7510@@YA_K_K000@Z": "?_SDMShutdown@BSPointerAllocator@@SAXXZ",
-"?BSSmallBlockAllocatorUtil_TLockingUserPool_Allocate@f4m_141bb7450@@YA_K_K000@Z": "?Allocate@?$TLockingUserPool@$0BI@UBSPointerAllocatorPageAllocator@?A0xd3f40217@@VBSNonReentrantSpinLock@@@BSSmallBlockAllocatorUtil@@QEAAPEAXXZ",
 "?BSSmallBlockAllocatorUtil_UserPoolBase_ctor@f4m_141bb74a0@@YAXPEAX0HH@Z": "??0UserPoolBase@BSSmallBlockAllocatorUtil@@IEAA@PEAVBSSmallBlockAllocator@@_KI@Z",
 "?DAT_142e170c0@f4m_141bb74a0@@3PAEA": "??_7?$TLockingUserPool@$0BI@UBSPointerAllocatorPageAllocator@?A0xd3f40217@@VBSNonReentrantSpinLock@@@BSSmallBlockAllocatorUtil@@6B@",
 "?DAT_1438cc980@f4m_141bb74a0@@3PAEA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
 "?DAT_1438ccdb0@f4m_141bb74a0@@3PEAXEA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA+0x430",
 "?DAT_1438cce00@f4m_141bb74a0@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?DAT_145c0a1a0@f4m_141bb7450@@3_KA": "?pAlloc@?A0xd3f40217@@3PEAV?$TLockingUserPool@$0BI@UBSPointerAllocatorPageAllocator@?A0xd3f40217@@VBSNonReentrantSpinLock@@@BSSmallBlockAllocatorUtil@@EA",
 "?DAT_145c0a1a0@f4m_141bb74a0@@3PEAXEA": "?pAlloc@?A0xd3f40217@@3PEAV?$TLockingUserPool@$0BI@UBSPointerAllocatorPageAllocator@?A0xd3f40217@@VBSNonReentrantSpinLock@@@BSSmallBlockAllocatorUtil@@EA",
 "?DAT_145c0a1a0@f4m_141bb7510@@3_KA": "?pAlloc@?A0xd3f40217@@3PEAV?$TLockingUserPool@$0BI@UBSPointerAllocatorPageAllocator@?A0xd3f40217@@VBSNonReentrantSpinLock@@@BSSmallBlockAllocatorUtil@@EA",
-"?DAT_145c0a1ac@f4m_142aef3a0@@3IA": "?ms_kSpinLock@?$NiTAbstractPoolAllocator@_K@@1VBSSpinLock@@A+0x4",
 "?DAT_145c0a1e8@f4m_141bb74a0@@3HA": "allocInstance+0x38",
 "?DeallocateToPage@Pool@BSSmallBlockAllocatorUtil@f4m_141bb77c0@@QEAA_NPEAUBlockPage@23@PEAX@Z": "?DeallocateToPage@Pool@BSSmallBlockAllocatorUtil@@QEAA_NPEAUBlockPage@2@PEAX@Z",
 "?ExternalDealloc@?$ExternalAllocHelper@VBSPointerAllocatorPageAllocator@?A0x@f4m_141bb77c0@@@BSSmallBlockAllocatorUtil@f4m_141bb77c0@@QEAA_NPEAXAEAUPool@23@@Z": "?ExternalDealloc@?$ExternalAllocHelper@UBSPointerAllocatorPageAllocator@?A0xd3f40217@@@BSSmallBlockAllocatorUtil@@QEAA_NPEAXAEAUPool@2@@Z",
@@ -21,7 +17,6 @@
 "?QBlockStartAddressExternal@BlockPage@BSSmallBlockAllocatorUtil@f4m_141bb77c0@@QEAAPEADXZ": "?QBlockStartAddressExternal@BlockPage@BSSmallBlockAllocatorUtil@@QEAAPEADXZ",
 "?RemovePage@Pool@BSSmallBlockAllocatorUtil@f4m_141bb77c0@@QEAAXPEAUBlockPage@23@@Z": "?RemovePage@Pool@BSSmallBlockAllocatorUtil@@QEAAXPEAUBlockPage@2@@Z",
 "?allocInstance@f4m_141bb74a0@@3PEAXEA": "allocInstance",
-"?init_ms_kSpinLock@f4m_142aef3a0@@YAXXZ": "`dynamic initializer for 'NiTAbstractPoolAllocator<unsigned __int64>::ms_kSpinLock''",
 "BSSmallBlockAllocatorUtil_ExternalAllocHelper_ExternalAlloc": "?ExternalAlloc@?$ExternalAllocHelper@UBSPointerAllocatorPageAllocator@?A0xd3f40217@@@BSSmallBlockAllocatorUtil@@QEAAPEAXAEAUPool@2@@Z",
 "BSSmallBlockAllocatorUtil_UserPoolBase_BaseAllocate": "?BaseAllocate@UserPoolBase@BSSmallBlockAllocatorUtil@@IEAAPEAXXZ"
 }

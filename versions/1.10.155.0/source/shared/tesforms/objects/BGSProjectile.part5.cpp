@@ -1383,21 +1383,6 @@ void BGSProjectile_QueueModelsImpl(Node_1402fb240* object, void* argument, uint3
 }
 }   // namespace f4m_1402fb240
 
-// @f4 0x1429c2310
-// `dynamic initializer for 'DefaultRicochetSound_DO''   bgsprojectile.cpp:712
-namespace f4m_1429c2320 {
-extern unsigned char DefaultRicochetSound_DO_f[];
-void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
-void atexit_f(void (*)());
-void destroy_DefaultRicochetSound_DO();
-
-void init_DefaultRicochetSound_DO()
-{
-    BGSDefaultObject_ctor(DefaultRicochetSound_DO_f, "DefaultRicochetSound_DO", 0x84, "Default sound played when a projectile ricochets.");
-    atexit_f(destroy_DefaultRicochetSound_DO);
-}
-}   // namespace f4m_1429c2320
-
 // @f4 0x1429c2610
 // `anonymous namespace'::`dynamic initializer for 'sProjectileFactory''   bgsprojectile.cpp:63
 namespace f4m_1429c2620 {
@@ -1450,14 +1435,3 @@ void destroy_HandleEntries()
     }
 }
 }   // namespace f4m_142b63400
-
-// @f4 0x142b63480
-// `dynamic atexit destructor for 'DefaultRicochetSound_DO''
-namespace f4m_142b63490 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char DefaultRicochetSound_DO_f;
-void BGSDefaultObject_dtor(void *object);
-
-void destroy_DefaultRicochetSound_DO() { BGSDefaultObject_dtor(&DefaultRicochetSound_DO_f); }
-}   // namespace f4m_142b63490

@@ -1,7 +1,15 @@
+#include "bscore/memorycontexttracker.h"
+#include "bscore/memorydefs.h"
+#include "bsshader/bsfadenode.h"
 #include "bsshader/bsmeshlodtrishape.h"
+#include "bsshader/bsshaderproperty.h"
+#include "gamebryo/corelibs/nimain/bsgeometry.h"
 #include "gamebryo/corelibs/nimain/bstrishape.h"
+#include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/nicloningprocess.h"
+#include "gamebryo/corelibs/nimain/nicullingprocess.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
+#include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
 #include "gamebryo/corelibs/nisystem/nibinarystream.h"
 #ifdef BETAVERSION
@@ -79,6 +87,26 @@ void BSMeshLODTriShape::DebugTintGeometry(unsigned int aLODLevel) {
 }
 #endif
 
+void BSMeshLODTriShape::OnVisible(NiCullingProcess &kCuller) {
+    AutoMemContext tempMemContext(MC_GB_MESH, false, __FILE__, __LINE__);
+    const BSFadeNode *pfadenode = static_cast<BSShaderProperty *>(spProperties[1].getPtr())->QFadeNode();
+    unsigned int lod = pfadenode->QCurrentMeshLODLevel();
+    bool bmeshlodtorender = pfadenode->IsMeshLODFading();
+    bool a = GetNumPrimitivesAtLodMode(lod) != 0;
+    if (bmeshlodtorender)
+        bmeshlodtorender = GetNumPrimitivesAtLodMode(lod | 0x80) != 0;
+    bool bResult = a || bmeshlodtorender;
+    if (bResult)
+        BSGeometry::OnVisible(kCuller);
+}
+
 unsigned int BSMeshLODTriShape::GetRenderableTris(unsigned int auiLODMode) {
     return GetNumPrimitivesAtLodMode(auiLODMode);
+}
+
+bool BSMeshLODTriShape::GetRenderable(unsigned int auiLODMode, unsigned int auiFadeLOD, bool abMeshLODFade) {
+    bool bmeshlodtorender = GetNumPrimitivesAtLodMode(auiLODMode) ? true : false;
+    if (abMeshLODFade)
+        abMeshLODFade = GetNumPrimitivesAtLodMode(auiFadeLOD) ? true : false;
+    return bmeshlodtorender || abMeshLODFade;
 }

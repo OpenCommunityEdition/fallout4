@@ -46,7 +46,18 @@ void NiColor::SaveBinary(NiStream &stream, NiColor *pkValues, unsigned int uiNum
     out->Write(pkValues, uiNumValues * 12);
 }
 
+void NiColorA::SaveBinary(NiStream &stream) {
+    stream.Ostr().Write(this, 4);
+    NiStreamSaveBinary(stream, g);
+    NiStreamSaveBinary(stream, b);
+    NiStreamSaveBinary(stream, a);
+}
+
 void NiColorA::LoadBinary(NiStream &stream, NiColorA *pkValues, unsigned int uiNumValues) {
     NiBinaryStream *child = &stream.Istr();
     child->Read(pkValues, static_cast<unsigned __int64>(uiNumValues * 4) * 4);
+}
+
+void NiColorA::SaveBinary(NiStream &stream, NiColorA *pkValues, unsigned int uiNumValues) {
+    stream.Ostr().Write(pkValues, uiNumValues << 4);
 }

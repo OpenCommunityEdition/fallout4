@@ -9,7 +9,6 @@ namespace Scaleform { namespace GFx { namespace AS3 { class __declspec(dllexport
 namespace Scaleform { namespace GFx { namespace AS3 { class __declspec(dllexport) ShapeObject; } } }
 namespace Scaleform { class __declspec(dllexport) StringDH; }
 namespace Scaleform { namespace GFx { class __declspec(dllexport) AS3Support; } }
-namespace Scaleform { namespace GFx { class __declspec(dllexport) LoadProcess; } }
 
 #include <new>
 #include "scaleform/gfx/as3/as3_abcdatabuffer.h"
@@ -27,7 +26,6 @@ namespace Scaleform { namespace GFx { class __declspec(dllexport) LoadProcess; }
 #include "scaleform/gfx/gfx_loadprocess.h"
 #include "scaleform/gfx/gfx_player.h"
 #include "scaleform/kernel/sf_allocator.h"
-#include "scaleform/kernel/sf_file.h"
 #include "scaleform/kernel/sf_hash.h"
 #include "scaleform/kernel/sf_memoryheap.h"
 #include "scaleform/kernel/sf_refcount.h"
@@ -73,12 +71,12 @@ template Scaleform::Ptr<Scaleform::GFx::ASStringManager> const & Scaleform::Ptr<
 template Scaleform::Ptr<Scaleform::GFx::AS3::AbcDataBuffer> const & Scaleform::Ptr<Scaleform::GFx::AS3::AbcDataBuffer>::operator=(Scaleform::Ptr<Scaleform::GFx::AS3::AbcDataBuffer> const &);
 template struct EmitConversion<Scaleform::Ptr<Scaleform::GFx::AS3::AbcDataBuffer>, Scaleform::GFx::AS3::AbcDataBuffer *>;
 template Scaleform::GFx::AS3::AbcDataBuffer * Scaleform::Ptr<Scaleform::GFx::AS3::AbcDataBuffer>::operator->() const;
+template struct Emit<unsigned int (Scaleform::GFx::LoadProcess::*)() const, &Scaleform::GFx::LoadProcess::GetASInitActionTagsNum>;
+template struct Emit<void (Scaleform::GFx::LoadProcess::*)(), &Scaleform::GFx::LoadProcess::IncASInitActionTagsNum>;
 
 #ifndef SF_BUILD_SHIPPING
 template Scaleform::Ptr<Scaleform::GFx::ASIMEManager>::~Ptr();
 template Scaleform::GFx::ASIMEManager * Scaleform::Ptr<Scaleform::GFx::ASIMEManager>::operator->() const;
-template struct Emit<unsigned int (Scaleform::GFx::LoadProcess::*)() const, &Scaleform::GFx::LoadProcess::GetASInitActionTagsNum>;
-template struct Emit<void (Scaleform::GFx::LoadProcess::*)(), &Scaleform::GFx::LoadProcess::IncASInitActionTagsNum>;
 #endif
 
 // Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.

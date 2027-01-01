@@ -1,4 +1,5 @@
 #include <math.h>
+#include "bscore/bsreadwritelock.h"
 #include "bscore/bstevent.h"
 #include "bscore/bstimer.h"
 #include "bsdevices/bsinputdevicemanager.h"
@@ -72,6 +73,13 @@ SettingT<INISettingCollection> fDualCastChordTime("fDualCastChordTime:Controls",
 SettingT<INISettingCollection> fTriggerLatchEngagePercent("fTriggerLatchEngagePercent:Controls", 0.33f);
 SettingT<INISettingCollection> fTriggerLatchReleasePercent("fTriggerLatchReleasePercent:Controls", 0.15f);
 SettingT<INISettingCollection> fAttackQueueThresholdSec("fAttackQueueThresholdSec:Controls", 0.1667f);
+
+namespace nsPlayerControls {
+
+BSReadWriteLock HandlerArrayLock;
+BSReadWriteLock HeldStateHandlerArrayLock;
+
+}  // namespace nsPlayerControls
 
 namespace SpellAttack { namespace {
 

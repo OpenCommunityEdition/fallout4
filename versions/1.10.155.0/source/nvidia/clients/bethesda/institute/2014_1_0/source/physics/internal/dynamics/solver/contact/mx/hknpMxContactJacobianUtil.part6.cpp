@@ -22,23 +22,6 @@ void hkHalf8Util_unpackInterleaved(const hkIntVector_141997c40& v, hkVector4f_14
 }
 }   // namespace f4m_141997c40
 
-// @f4 0x141997ca0
-// hknpMxContactJacobianUtil::disableContacts   hknpmxcontactjacobianutil.cpp:19
-namespace f4m_141997cb0 {
-void hknpMxContactJacobianUtil_disableContacts(int64_t argument1,int argument2)
-{
-  int64_t value1;
-
-  value1 = (int64_t)argument2;
-  *(uint32_t *)(argument1 + 0x70 + value1 * 4) = 0;
-  *(uint32_t *)(argument1 + 0x90 + value1 * 4) = 0;
-  *(uint32_t *)(argument1 + 0xb0 + value1 * 4) = 0;
-  *(uint32_t *)(argument1 + 0xd0 + value1 * 4) = 0;
-  *(uint32_t *)(value1 * 0x70 + 0xfc + argument1) = 0;
-  return;
-}
-}   // namespace f4m_141997cb0
-
 // @f4 0x141997d00
 // hknpMxContactJacobianUtil::scaleEffectiveMass   hknpmxcontactjacobianutil.cpp:29
 namespace f4m_141997d10 {

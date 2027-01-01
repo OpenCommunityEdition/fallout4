@@ -247,33 +247,6 @@ void RegisterPackageDataTopicFactory() // src: RTTI
 }
 }   // namespace f4m_1406b25b0
 
-// @f4 0x142a56db0
-// `dynamic initializer for 'BGSPackageDataTopic::Type''   bgspackagedatatopic.cpp:28
-namespace f4m_142a56dc0 {
-void BSFixedString_ctor_2(void* object);
-void atexit_f(void (*callback)());
-void destroy_Type();
-extern uint64_t BGSPackageDataTopic_Type;
-
-// Runs the setup routine on the static object, then hands the completion
-// callback to the registrar.
-void init_Type() {
-    BSFixedString_ctor_2(&BGSPackageDataTopic_Type);
-    atexit_f(destroy_Type);
-}
-}   // namespace f4m_142a56dc0
-
-// @f4 0x142bb87c0
-// `dynamic atexit destructor for 'BGSPackageDataTopic::Type''
-namespace f4m_142bb87d0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char BGSPackageDataTopic_Type;
-void BSFixedString_dtor(void *object);
-
-void destroy_Type_2() { BSFixedString_dtor(&BGSPackageDataTopic_Type); }
-}   // namespace f4m_142bb87d0
-
 // @f4 0x142bb87d0
 // `BGSPackageDataTopic::InitSDM'::`2'::`dynamic atexit destructor for 'autoRegBGSPackageDataTopic''
 namespace f4m_142bb87e0 {

@@ -1,5 +1,9 @@
 // The inline functions and templates of headers that the original's compiler wrote out for AnimationSpeedInformationSingleton.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+#ifdef BETAVERSION
+class __declspec(dllexport) AnimationSpeedInformation;
+#endif
+
 #include "bsanimation/animationspeedinformation.h"
 #include "bsanimation/animationspeedinformationsingleton.local.h"
 #include "bsanimation/bsanimationdbdata.h"

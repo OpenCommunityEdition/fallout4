@@ -1,4 +1,5 @@
 #include <string.h>
+#include "bscore/bsassert.h"
 #include "bscore/bsstring.h"
 #include "bscore/bstevent.h"
 #include "bscore/bstsingleton.h"
@@ -14,18 +15,26 @@
 #include "shared/tesforms/gameplay/bgsdefaultobjectmanager.h"
 #include "shared/tesforms/objects/tesobjectbook.h"
 #include "shared/tesforms/objects/tesobjectbook.local.h"
+#include "shared/tesforms/objects/tesobjectstat.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
 
 namespace BooksRead { namespace { BSTEventSource<Event> &QEventSource(); } }
 extern SettingT<GameSettingCollection> sTake;
 extern SettingT<GameSettingCollection> sSteal;
 extern SettingT<GameSettingCollection> sRead;
+BaseFormComponent *GetComponentsBOOK(TESForm *, unsigned int);
 
 BaseFormComponent *GetComponentsBOOK(TESForm *apForm, unsigned int auiType) {
     if (auiType == 0x4D494546 && apForm)
         return &apForm[11];
     return 0;
 }
+
+namespace {
+
+RegisterComponentAccessFunction BOOKregister(30, GetComponentsBOOK);
+
+}  // namespace
 
 namespace BooksRead {
 
@@ -39,6 +48,8 @@ void UnregisterSink(BSTEventSink<Event> *apSink) {
 
 }  // namespace BooksRead
 
+TESObjectBOOK::~TESObjectBOOK() {}
+
 void TESObjectBOOK::InitializeData() {
     ourMemset(&Data, 0, 24);
     pInventoryModel = 0;
@@ -47,6 +58,28 @@ void TESObjectBOOK::InitializeData() {
 
 void TESObjectBOOK::ClearData() {
     TESForm::ClearData();
+}
+
+void TESObjectBOOK::InitItemImpl() {
+    if (!GetInitialized()) {
+        unsigned int uitempint;
+        if (!InitItemT(pInventoryModel, uitempint, this))
+            BSWARNING(WARN_MASTERFILE, "Unable to find inventory object (%08X) for book '%s' (%08X).", uitempint, GetFormEditorID(),
+                      GetFormID());
+
+        if (GetTeachesSpell()) {
+            if (!InitItemT(Data.uTeaches.pSpell, uitempint, this))
+                BSWARNING(WARN_MASTERFILE, "Unable to find spell (%08X) for book '%s' (%08X).", uitempint, GetFormEditorID(), GetFormID());
+        } else if (GetAdvancesActorValue()) {
+            if (!InitItemT(Data.uTeaches.pActorValueToAdvance, uitempint, this))
+                BSWARNING(WARN_MASTERFILE, "Unable to find actor value (%08X) for book '%s' (%08X).", uitempint, GetFormEditorID(),
+                          GetFormID());
+        } else if (GetAddsPerk()) {
+            if (!InitItemT(Data.uTeaches.pPerk, uitempint, this))
+                BSWARNING(WARN_MASTERFILE, "Unable to find perk (%08X) for book '%s' (%08X).", uitempint, GetFormEditorID(), GetFormID());
+        }
+        SetInitialized(true);
+    }
 }
 
 bool OLD_DATA::IsFlagSet(OBJ_BOOK::Flag aeFlag) const {

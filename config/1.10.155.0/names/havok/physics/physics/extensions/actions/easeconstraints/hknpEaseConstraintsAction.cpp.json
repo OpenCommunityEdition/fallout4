@@ -23,13 +23,6 @@
 "?releaseReadAccess@hknpThreadSafetyCheck@f4m_141884a70@@QEAAXXZ": "?releaseReadAccess@hknpThreadSafetyCheck@@QEAAXXZ",
 "?releaseReadAccess@hknpThreadSafetyCheck@f4m_141884bc0@@QEAAXXZ": "?releaseReadAccess@hknpThreadSafetyCheck@@QEAAXXZ"
 },
-"4": {
-"?_partiallyRestoreConstraint@hknpEaseConstraintsAction@f4m_141884780@@KAHAEBVhknpConstraint@2@PEAMM@Z": "?_partiallyRestoreConstraint@hknpEaseConstraintsAction@@KAHAEBVhknpConstraint@@PEAMM@Z",
-"?acquireReadAccess@hknpThreadSafetyCheck@f4m_141884780@@QEAAXXZ": "?acquireReadAccess@hknpThreadSafetyCheck@@QEAAXXZ",
-"?applyAction@hknpEaseConstraintsAction@f4m_141884780@@UEAA?AW4Result@hknpAction@2@PEAVhknpWorld@2@M@Z": "?applyAction@hknpEaseConstraintsAction@@UEAA?AW4Result@hknpAction@@PEAVhknpWorld@@M@Z",
-"?releaseReadAccess@hknpThreadSafetyCheck@f4m_141884780@@QEAAXXZ": "?releaseReadAccess@hknpThreadSafetyCheck@@QEAAXXZ",
-"?restoreConstraints@hknpEaseConstraintsAction@f4m_141884780@@QEAAXAEBVhknpWorld@2@M@Z": "?restoreConstraints@hknpEaseConstraintsAction@@QEAAXAEBVhknpWorld@@M@Z"
-},
 "5": {
 "?_saveLimits@hknpEaseConstraintsAction@f4m_141884950@@SAXAEAU?$hkArray@MUhkContainerHeapAllocator@f4m_141884950@@@2@AEBUhknpConstraint@2@@Z": "?_saveLimits@hknpEaseConstraintsAction@@KAXAEAV?$hkArray@MUhkContainerHeapAllocator@@@@AEBVhknpConstraint@@@Z",
 "?getBodies@hknpArrayAction@f4m_141885260@@UEBAXAEAPEBUhknpBodyId@2@AEAH@Z": "?getBodies@hknpArrayAction@@UEBAXAEAPEBUhknpBodyId@@AEAH@Z",

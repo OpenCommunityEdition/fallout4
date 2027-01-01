@@ -4068,36 +4068,6 @@ void InitIdentityMatrix_142a82000()
 }
 }   // namespace f4m_142a82000
 
-// @f4 0x142a82040
-// Interface3D::`anonymous namespace'::`dynamic initializer for 'Renderers''   interface3drenderer.cpp:91
-namespace f4m_142a82050 {
-extern unsigned char DAT_145a66b58[];
-extern unsigned char DAT_145a66b68[];
-void BSTArrayBase_ctor(void*);
-void BSTArrayHeapAllocator_ctor(void*);
-void atexit_f(void (*)());
-void Interface3D_destroy_Renderers();
-
-void Interface3D_init_Renderers()
-{
-    BSTArrayHeapAllocator_ctor(DAT_145a66b58);
-    BSTArrayBase_ctor(DAT_145a66b68);
-    atexit_f(Interface3D_destroy_Renderers);
-}
-}   // namespace f4m_142a82050
-
-// @f4 0x142a82070
-// Interface3D::`anonymous namespace'::`dynamic initializer for 'RenderersRWLock''   interface3drenderer.cpp:89
-namespace f4m_142a82080 {
-extern unsigned char DAT_145a66b50[];
-void BSReadWriteLock_ctor(void*);
-
-void Interface3D_init_RenderersRWLock()
-{
-    BSReadWriteLock_ctor(DAT_145a66b50);
-}
-}   // namespace f4m_142a82080
-
 // @f4 0x142a822b0
 // Interface3D::`anonymous namespace'::`dynamic initializer for 'spOffscreenMenuDebugModeGeom''   interface3drenderer.cpp:85
 namespace f4m_142a822c0 {
@@ -4109,38 +4079,6 @@ void Interface3D_init_spOffscreenMenuDebugModeGeom()
     atexit_f(Interface3D_destroy_spOffscreenMenuDebugModeGeom);
 }
 }   // namespace f4m_142a822c0
-
-// @f4 0x142bcb540
-// Interface3D::`anonymous namespace'::`dynamic atexit destructor for 'Renderers''
-namespace f4m_142bcb550 {
-struct ArrayEntry;
-
-struct ArrayStorage
-{
-    ArrayEntry* entries;
-    uint32_t capacity;
-    uint32_t allocatorState;
-};
-
-extern ArrayStorage DAT_145a66b58;
-extern uint32_t DAT_145a66b68;
-
-void BSTArray_DestructItems(ArrayStorage* storage, uint32_t first, uint32_t count);
-void BSTArrayHeapAllocator_Deallocate(ArrayStorage* storage);
-void BSTArrayBase_dtor(uint32_t* count);
-void BSTArrayHeapAllocator_dtor(ArrayStorage* storage);
-
-void Interface3D_destroy_Renderers()
-{
-    if (DAT_145a66b58.entries) {
-        BSTArray_DestructItems(&DAT_145a66b58, 0, DAT_145a66b68);
-        BSTArrayHeapAllocator_Deallocate(&DAT_145a66b58);
-        DAT_145a66b68 = 0;
-    }
-    BSTArrayBase_dtor(&DAT_145a66b68);
-    BSTArrayHeapAllocator_dtor(&DAT_145a66b58);
-}
-}   // namespace f4m_142bcb550
 
 // @f4 0x142bcb6e0
 // Interface3D::`anonymous namespace'::`dynamic atexit destructor for 'spOffscreenMenuDebugModeGeom''

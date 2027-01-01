@@ -1,3 +1,4 @@
+#include "bscore/bsspinlock.h"
 #include "bscore/bstarray.h"
 #include "bscore/memorymanager.h"
 #include "bsdevices/xprefsettings.h"
@@ -17,12 +18,17 @@
 #include "shared/tesforms/world/tesobjectcell.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
 #include "shared/tesforms/world/tesworldspace.h"
+#ifdef BETAVERSION
+#include "bsmain/bscullingprocess.h"
+#endif
 
 extern TES *tes;
 
 SettingT<INISettingCollection> bUseNewTerrainSystem("bUseNewTerrainSystem:TerrainManager", true);
 SettingT<INIPrefSettingCollection> bShowLODInEditor("bShowLODInEditor:TerrainManager", false);
 SettingT<INISettingCollection> bDisplayCloudLOD("bDisplayCloudLOD:TerrainManager", true);
+NiPointer<NiNode> BGSTerrainManager::spLODLandRootPerLevel[4];
+NiPointer<NiNode> BGSTerrainManager::spLODObjectRootPerLevel[4];
 SettingT<INISettingCollection> fCameraAboveMaxHeightThreshold("fCameraAboveMaxHeightThreshold:TerrainManager", 2048.0f);
 
 NiNode *BGSTerrainManager::GetLODLandRootForLevel(unsigned int auiLevel) {
@@ -54,6 +60,8 @@ NiNode *BGSTerrainManager::GetLODObjectRootForLevel(unsigned int auiLevel) {
         return 0;
     }
 }
+
+BSSpinLock cameraTerrainLock;
 
 NiTexture *BGSTerrainManager::GetDiffuseTextureForPoint(const NiPoint3 &aPoint) {
     BGSTerrainNode *node = pRootNode;
@@ -93,6 +101,13 @@ bool BGSTerrainManager::GetCurrentWorldHasLOD() {
     TESWorldSpace *pWorldSpace = tes->GetWorldSpace();
     return pWorldSpace && pWorldSpace->GetTerrainManager(false) && pWorldSpace->GetTerrainManager(false)->bHasLOD;
 }
+
+#ifdef BETAVERSION
+void BGSTerrainManager::AddMultiBoundDebugLines(BSCullingProcess *apCullingProcess) {
+    if (pRootNode)
+        pRootNode->AddMultiBoundDebugLines(apCullingProcess);
+}
+#endif
 
 BGSDistantTreeBlock *BGSTerrainManager::GetTreeBlockForPoint(const NiPoint3 &aPoint) {
     BGSTerrainNode *pTerrainNode = pRootNode;

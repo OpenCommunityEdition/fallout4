@@ -13,10 +13,8 @@
 },
 "4": {
 "??$max2@VhkUFloat8@@V1@@hkMath@@YA?AVhkUFloat8@@V1@0@Z": "hkMath::max2<hkUFloat8,hkUFloat8>",
-"?hkStringPtr_ctor@f4m_1414b0950@@YAXPEAX@Z": "??0hkStringPtr@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
 "?hkUFloat8_getEncodedFloat@f4m_1414b11d0@@YAGE@Z": "?getEncodedFloat@hkUFloat8@@KAGE@Z",
 "?hkUFloat8_op_convert@Src_1414b11d0@f4m_1414b11d0@@QEAAMXZ": "??BhkUFloat8@@QEBAMXZ",
-"?hknpMaterial_ctor@f4m_1414b0950@@YAPEAXPEAX@Z": "??0hknpMaterial@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
 "hkStringPtr_ctor_2": "??0hkStringPtr@@QEAA@XZ",
 "hkStringPtr_op_assign": "??4hkStringPtr@@QEAAAEAV0@AEBV0@@Z",
 "hkString_memCpy": "?memCpy@hkString@@YAXPEAXPEBXH@Z",

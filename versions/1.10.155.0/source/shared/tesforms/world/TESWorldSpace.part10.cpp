@@ -21,100 +21,6 @@
 #include <windows.h>
 #include <xmmintrin.h>
 
-// @f4 0x1404907f0
-// TESWorldSpace::InitializeData   tesworldspace.cpp:243
-namespace f4m_140490800 {
-// addr: 0x140490800
-
-// src: PC_PDB_2019 0x140490800 (stand-in layouts; offsets from PDB)
-struct PortalGraphStub_140490800 { virtual void Slot0(); virtual void DeleteThis(); long refCount; void DecRefCount() { uint32_t n = _InterlockedDecrement(&refCount); if (n == 0) DeleteThis(); } }; // src: reasoned
-class FormBase_140490800 { public: virtual void Slot0(); char pad[0x18]; };
-class TESForm : public FormBase_140490800 { public: bool IsDefaultForm() const; };
-class TESTextureStub_140490800 { public: virtual void Slot0(); virtual void Slot1(); virtual void Clear(); char pad[8]; }; // src: reasoned
-
-struct PortalPtr_140490800 {
-    static void Reset(PortalGraphStub_140490800*& p) {
-        PortalGraphStub_140490800* g = p;
-        if (g) {
-            p = 0;
-            g->DecRefCount();
-        }
-    }
-};
-#pragma pack(push,4)
-class TESWorldSpace : public TESForm {
-public:
-    char pad20[0x60];            // 0x20..0x80
-    void* pClimate;              // 0x80
-    unsigned char cFlags;        // 0x88
-    unsigned short sParentUseFlags; // 0x8a
-    unsigned char cWorldFlags;   // 0x8c
-    char pad8d[0x160 - 0x8d];
-    PortalGraphStub_140490800* spPortalGraph; // 0x160
-    void* pMultiboundRefMap;     // 0x168
-    void* pRefMultiboundMap;     // 0x170
-    char pad178[0x188 - 0x178];
-    void* pParentWorld;          // 0x188
-    void* pLightingTemplate;     // 0x190
-    void* pWorldWater;           // 0x198
-    void* pLODWater;             // 0x1a0
-    float fLODWaterHeight;       // 0x1a8
-    char pad1ac[0x1bc - 0x1ac];
-    unsigned long long WorldMapOffset; // 0x1bc
-    unsigned long long WorldMapOffset2; // 0x1c4
-    char pad1cc[4];
-    void* pMusicType;            // 0x1d0
-    char pad1d8[0x218 - 0x1d8];
-    float fDefaultLandHeight;    // 0x218
-    float fDefaultWaterHeight;   // 0x21c
-    float fDistantLODMult;       // 0x220
-    char pad224[4];
-    void* pEncounterZone;        // 0x228
-    void* pLocation;             // 0x230
-    TESTextureStub_140490800 CanopyShadowTexture; // 0x238
-    TESTextureStub_140490800 WaterEnvMap;  // 0x248
-    char pad258[0x2b8 - 0x258];
-    unsigned long long fNorthRotation; // 0x2b8 (float + level data bytes)
-    void* pLvlDataCellA;         // 0x2c0
-
-    void ClearSharableData();
-    void TESWorldSpace_InitializeData();
-    
-};
-#pragma pack(pop)
-
-void TESWorldSpace::TESWorldSpace_InitializeData()
-{
-    pParentWorld = 0;
-    pEncounterZone = 0;
-    pLocation = 0;
-    cFlags = 0;
-    sParentUseFlags = 0;
-    cWorldFlags = 0;
-    if (!IsDefaultForm())
-        cFlags |= 1;
-    pClimate = 0;
-    pWorldWater = 0;
-    pLODWater = 0;
-    fLODWaterHeight = 0;
-    WorldMapOffset = 0x3f800000;
-    WorldMapOffset2 = 0;
-    ClearSharableData();
-    pMusicType = 0;
-    pLightingTemplate = 0;
-    fDefaultLandHeight = -2048.0f;
-    fDefaultWaterHeight = 0;
-    PortalPtr_140490800::Reset(spPortalGraph);
-    pMultiboundRefMap = 0;
-    pRefMultiboundMap = 0;
-    CanopyShadowTexture.Clear();
-    WaterEnvMap.Clear();
-    fNorthRotation = 0;
-    fDistantLODMult = 1.0f;
-    pLvlDataCellA = 0;
-}
-}   // namespace f4m_140490800
-
 // @f4 0x140490900
 // TESWorldSpace::ClearData   tesworldspace.cpp:318
 namespace f4m_140490910 {
@@ -4946,75 +4852,6 @@ bool ElementArray_14049e6d0::BSTArray_SetSize(uint32_t newSize)
 }
 }   // namespace f4m_14049e6d0
 
-// @f4 0x1429ceac0
-// `dynamic initializer for 'TESWorldSpace::PersistentDataLock''   tesworldspace.cpp:115
-namespace f4m_1429cead0 {
-extern int DAT_1459d97e4;
-
-void init_PersistentDataLock()
-{
-    DAT_1459d97e4 = 0;
-}
-}   // namespace f4m_1429cead0
-
-// @f4 0x1429cead0
-// `anonymous namespace'::`dynamic initializer for 'CellMapLock''   tesworldspace.cpp:101
-namespace f4m_1429ceae0 {
-extern int DAT_1459d97dc;
-
-void init_CellMapLock()
-{
-    DAT_1459d97dc = 0;
-}
-}   // namespace f4m_1429ceae0
-
-// @f4 0x1429ceb30
-// `dynamic initializer for 'WorldSpaceDLC03_DO''   tesworldspace.cpp:96
-namespace f4m_1429ceb40 {
-extern unsigned char WorldSpaceDLC03_DO_f[];
-void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
-void atexit_f(void (*)());
-void destroy_WorldSpaceDLC03_DO();
-
-void init_WorldSpaceDLC03_DO()
-{
-    BGSDefaultObject_ctor(WorldSpaceDLC03_DO_f, "WorldSpaceDLC03_DO", 0x4a, "World space for Far Harbor");
-    atexit_f(destroy_WorldSpaceDLC03_DO);
-}
-}   // namespace f4m_1429ceb40
-
-// @f4 0x1429cede0
-// `anonymous namespace'::`dynamic initializer for 'pLowDrawName''   tesworldspace.cpp:4328
-namespace f4m_1429cedf0 {
-class BSFixedString;
-
-extern BSFixedString pLowDrawName_f;
-extern void BSFixedString_ctor(BSFixedString* value, const char* text);
-extern void destroy_pLowDrawName();
-extern int atexit_f(void (*cleanup)());
-
-void init_pLowDrawName()
-{
-    BSFixedString_ctor(&pLowDrawName_f, "LowMaxHeightNode");
-    atexit_f(destroy_pLowDrawName);
-}
-}   // namespace f4m_1429cedf0
-
-// @f4 0x1429cee10
-// `anonymous namespace'::`dynamic initializer for 'pLowMaxHeightPath''   tesworldspace.cpp:4327
-namespace f4m_1429cee20 {
-extern unsigned char pLowMaxHeightPath_f[];
-void BSFixedString_ctor(void*, const char*);
-void atexit_f(void (*)());
-void destroy_pLowMaxHeightPath();
-
-void init_pLowMaxHeightPath()
-{
-    BSFixedString_ctor(pLowMaxHeightPath_f, "Data\\MaxHeights");
-    atexit_f(destroy_pLowMaxHeightPath);
-}
-}   // namespace f4m_1429cee20
-
 // @f4 0x1429cee40
 // `anonymous namespace'::`dynamic initializer for 'sWorldSpaceFactory''   tesworldspace.cpp:100
 namespace f4m_1429cee50 {
@@ -5030,17 +4867,6 @@ void init_sWorldSpaceFactory()
 }
 }   // namespace f4m_1429cee50
 
-// @f4 0x142b6ae70
-// `dynamic atexit destructor for 'WorldSpaceDLC03_DO''
-namespace f4m_142b6ae80 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char WorldSpaceDLC03_DO_f;
-void BGSDefaultObject_dtor(void *object);
-
-void destroy_WorldSpaceDLC03_DO() { BGSDefaultObject_dtor(&WorldSpaceDLC03_DO_f); }
-}   // namespace f4m_142b6ae80
-
 // @f4 0x142b6afc0
 // `TESWorldSpace::GetMapNameForLocation'::`2'::`dynamic atexit destructor for 'lastMapName''
 namespace f4m_142b6afd0 {
@@ -5051,25 +4877,3 @@ void BSFixedStringCS_dtor(void *object);
 
 void GetMapNameForLocation_2_destroy_lastMapName() { BSFixedStringCS_dtor(&lastMapName_f); }
 }   // namespace f4m_142b6afd0
-
-// @f4 0x142b6afd0
-// `anonymous namespace'::`dynamic atexit destructor for 'pLowDrawName''
-namespace f4m_142b6afe0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char pLowDrawName_f;
-void BSFixedString_dtor(void *object);
-
-void destroy_pLowDrawName() { BSFixedString_dtor(&pLowDrawName_f); }
-}   // namespace f4m_142b6afe0
-
-// @f4 0x142b6afe0
-// `anonymous namespace'::`dynamic atexit destructor for 'pLowMaxHeightPath''
-namespace f4m_142b6aff0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char pLowMaxHeightPath_f;
-void BSFixedString_dtor(void *object);
-
-void destroy_pLowMaxHeightPath() { BSFixedString_dtor(&pLowMaxHeightPath_f); }
-}   // namespace f4m_142b6aff0

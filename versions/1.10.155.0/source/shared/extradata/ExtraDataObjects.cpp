@@ -1172,6 +1172,8 @@ void ExtraAliasInstanceArray::FinishLoadGame(TESObjectREFR *apRef) {
     }
 }
 
+BSSpinLock ExtraPromotedRef::Lock;
+
 ExtraPromotedRef::ExtraPromotedRef() : BSExtraData(140) {}
 
 bool ExtraPromotedRef::IsOwner(TESForm *apOwner) const {
@@ -1184,6 +1186,8 @@ bool ExtraPromotedRef::IsOwner(TESForm *apOwner) const {
     }
     return index != -1;
 }
+
+BSSpinLock ExtraLargeRefOwnerCells::Lock;
 
 ExtraAnimationSequencer::~ExtraAnimationSequencer() {
     BGSAnimationSequencer *pSequencer2 = pSequencer;
@@ -1644,6 +1648,12 @@ void ExtraActorValueStorage::Revert() {
 
 SettingT<GameSettingCollection> fDestructionMassHealthMult("fDestructionMassHealthMult", 4.0f);
 
+namespace ExtraObjectBreakableNS {
+
+BSFixedString DestructionNodeNameSC("DestructionNode");
+
+}  // namespace ExtraObjectBreakableNS
+
 bool ExtraObjectBreakable::ContainsBreakableData(NiAVObject &ar3d) {
     return ar3d.GetObjectByName(DestructionNodeNameSC) != 0;
 }
@@ -1656,6 +1666,7 @@ namespace BreakableFXManager {
 
 SettingT<INISettingCollection> fBreakableFXExpireTimeSec("fBreakableFXExpireTimeSec:Breakables", 2.5f);
 SettingT<INISettingCollection> fBreakableFXStopTimeSec("fBreakableFXStopTimeSec:Breakables", 1.0f);
+BSTArray<BreakableFXManager::ActiveFX, BSTArrayHeapAllocator> ActiveBreakableFXA;
 
 }  // namespace BreakableFXManager
 

@@ -1,10 +1,13 @@
 #include "havok/behavior/physicsbridge/charactercontroller/hkbnpcharactercontroller.h"
 #include "havok/behavior/physicsbridge/charactercontroller/rigidbody/hkbnpcharacterrigidbodycontroller.h"
+#include "havok/common/base/math/matrix/hktransformf.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
 #include "havok/source/behavior/behavior/context/hkbcontext.h"
 #include "havok/source/behavior/behavior/generator/hkbgeneratoroutput.h"
 #include "havok/source/behavior/behavior/hkbbase.h"
 #include "havok/source/common/base/types/hkhandle.h"
+#include "havok/source/common/base/types/hkrefptr.h"
+#include "havok/source/physics/physics/dynamics/body/hknpbody.h"
 #include "havok/source/physics/physics/dynamics/body/hknpbodyid.h"
 #include "havok/source/physics/physics/dynamics/world/hknpworld.h"
 #include "havok/source/physics/physics/extensions/charactercontrol/rigidbody/hknpcharacterrigidbody.h"
@@ -18,6 +21,11 @@ void hkbnpCharacterRigidBodyController::applyVelocityModifiers(const hkbContext 
 
 bool hkbnpCharacterRigidBodyController::isIntegratedWithPhysics() const {
     return true;
+}
+
+void hkbnpCharacterRigidBodyController::getPosition(hkVector4f &positionOut) const {
+    const hknpBody &body = m_characterRigidBody->m_world->getBody(m_characterRigidBody->m_bodyId);
+    positionOut = body.getTransform().getColumn<3>();
 }
 
 void hkbnpCharacterRigidBodyController::setPosition(const hkVector4f &arVector4f) {

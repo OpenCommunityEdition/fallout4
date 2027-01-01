@@ -87,21 +87,6 @@ void init_MaxKeyValue_4()
 }
 }   // namespace f4m_142a97670
 
-// @f4 0x142a97740
-// `anonymous namespace'::`dynamic initializer for 'openRegistrar''   openeffect.cpp:44
-namespace f4m_142a97750 {
-extern unsigned char DAT_145a6ab90[];
-
-void ActiveEffectFactory_AutoAERegistrar_ctor(void*, uint32_t, void (*)(), int, void (*)());
-void OpenEffect_Instantiate();
-void CheckOpenEffectTarget_f();
-
-void init_openRegistrar()
-{
-    ActiveEffectFactory_AutoAERegistrar_ctor(DAT_145a6ab90, 16, OpenEffect_Instantiate, 0, CheckOpenEffectTarget_f);
-}
-}   // namespace f4m_142a97750
-
 // @f4 0x142bd5af0
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTr
 namespace f4m_142bd5b00 {

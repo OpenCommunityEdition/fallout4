@@ -119,6 +119,7 @@ template bool Scaleform::ConstructorMov<Scaleform::GFx::StaticTextRecord *>::IsM
 template bool Scaleform::ConstructorMov<Scaleform::GFx::StaticTextSnapshotData::CharRef>::IsMovable();
 template bool Scaleform::ConstructorMov<Scaleform::GFx::StaticTextRecord::GlyphEntry>::IsMovable();
 template struct Emit<bool (Scaleform::GFx::StaticTextCharacter::HighlightDesc::*)() const, &Scaleform::GFx::StaticTextCharacter::HighlightDesc::IsValid>;
+template struct Emit<void (Scaleform::GFx::Stream::*)(const Scaleform::Render::Matrix2x4<float> &), &Scaleform::GFx::Stream::LogParseClass>;
 template void Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::GFx::StaticTextRecord *, Scaleform::AllocatorLH<Scaleform::GFx::StaticTextRecord *, 258>, Scaleform::ArrayDefaultPolicy>>::PushBack(Scaleform::GFx::StaticTextRecord *const &);
 template void Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::GFx::StaticTextSnapshotData::CharRef, Scaleform::AllocatorLH<Scaleform::GFx::StaticTextSnapshotData::CharRef, 2>, Scaleform::ArrayDefaultPolicy>>::PushBack(Scaleform::GFx::StaticTextSnapshotData::CharRef const &);
 template void Scaleform::ArrayData<Scaleform::GFx::StaticTextRecord *, Scaleform::AllocatorLH<Scaleform::GFx::StaticTextRecord *, 258>, Scaleform::ArrayDefaultPolicy>::PushBack(Scaleform::GFx::StaticTextRecord *const &);
@@ -136,7 +137,6 @@ template void Scaleform::ArrayDataBase<Scaleform::GFx::StaticTextRecord::GlyphEn
 template struct Emit<void (Scaleform::GFx::StaticTextCharacter::HighlightDesc::*)(const Scaleform::Render::Color &), &Scaleform::GFx::StaticTextCharacter::HighlightDesc::SetSelectColor>;
 template struct Emit<void (Scaleform::GFx::StaticTextCharacter::HighlightDesc::*)(), &Scaleform::GFx::StaticTextCharacter::HighlightDesc::Validate>;
 template float Scaleform::Render::Matrix2x4<float>::_atan2(float, float);
-template struct Emit<void (Scaleform::GFx::Stream::*)(const Scaleform::Render::Matrix2x4<float> &), &Scaleform::GFx::Stream::LogParseClass>;
 
 // Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
 #pragma inline_depth(0)

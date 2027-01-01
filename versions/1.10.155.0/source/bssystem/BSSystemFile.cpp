@@ -1,4 +1,14 @@
+#include <windows.h>
+#include "bscore/bscriticalsection.h"
 #include "bssystem/bssystemfile.h"
+
+static BSCriticalSection ErrorCallbackLock;
+
+namespace {
+
+BSCriticalSection ErrorCallbackLock;
+
+}  // namespace
 
 BSSystemFileAsyncFunctor::~BSSystemFileAsyncFunctor() {}
 
@@ -27,7 +37,15 @@ void BSSystemFile::SetErrorCallback(bool (*apErrorCallback)(const char *, BSSyst
     spErrorCallback = apErrorCallback;
 }
 
+
+
 void BSSystemFile::Invalidate() {
     uiFlags = 1;
     InvalidateFile();
 }
+
+#ifdef BETAVERSION
+const char *BSSystemFile::GetFileName() const {
+    return cFileNameA;
+}
+#endif

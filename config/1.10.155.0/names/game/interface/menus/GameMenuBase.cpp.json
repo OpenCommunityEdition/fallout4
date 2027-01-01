@@ -50,5 +50,32 @@
 "IMenu_UpdateFlag": "?UpdateFlag@IMenu@@QEAAXI_N@Z",
 "Scaleform_Memory_pGlobalHeap": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",
 "SendHUDMessage_PushHudMode": "?PushHudMode@SendHUDMessage@@YAXAEBVHUDModeType@@@Z"
+},
+"2": {
+"?AddUninitialized@BSTArrayBase@@QEAAIAEAUIAllocatorFunctor@1@II@Z": "?AddUninitialized@BSTArrayBase@@QEAAIAEBUIAllocatorFunctor@1@II@Z",
+"?BSReadWriteLock_LockForRead@ItemLock@f4m_140b32900@@QEAAXXZ": "?LockForRead@BSReadWriteLock@@QEAAXXZ",
+"?BSReadWriteLock_UnlockRead@ItemLock@f4m_140b32900@@QEAAXXZ": "?UnlockRead@BSReadWriteLock@@QEAAXXZ",
+"?GameMenuBase_TransferCachedShaderFXQuadsForRenderer@BarterMenu@f4m_140b32900@@QEAAXXZ": "?TransferCachedShaderFXQuadsForRenderer@GameMenuBase@@MEAAXAEBVBSFixedString@@@Z",
+"?IMenu_OnAddedToMenuStack@f4m_140b32b80@@YAXPEAVGameMenuBase@1@@Z": "?OnAddedToMenuStack@IMenu@@UEAAXXZ",
+"?IMenu_OnRemovedFromMenuStack@f4m_140b32bc0@@YAXPEAVGameMenuBase@1@@Z": "?OnRemovedFromMenuStack@IMenu@@UEAAXXZ",
+"?Interface3D_Renderer_GetByName@ContainerSource@f4m_140b32900@@QEAAPEAUContainer@2@XZ": "?GetByName@Renderer@Interface3D@@SAPEAV12@AEBVBSFixedString@@@Z",
+"?Interface3D_Renderer_GetByName@f4m_140b32970@@YAPEAVRenderer@Interface3D@1@PEBVBSFixedString@@@Z": "?GetByName@Renderer@Interface3D@@SAPEAV12@AEBVBSFixedString@@@Z",
+"?Interface3D_Renderer_SetViewport@f4m_140b32970@@YAXPEAVRenderer@Interface3D@1@PEAVMovie@1@AEBU?$NiRect@M@1@@Z": "?SetViewport@Renderer@Interface3D@@QEAAXAEAVMovie@GFx@Scaleform@@AEBV?$NiRect@M@@@Z",
+"?Interface3D_Renderer_TransferCachedShaderFXQuadsForRenderer@Container@f4m_140b32900@@QEAAXPEAUItemList@2@PEAUItemFilter@2@@Z": "?TransferCachedShaderFXQuadsForRenderer@Renderer@Interface3D@@QEAAXAEBV?$BSTArray@UUIShaderFXInfo@@VAllocator@?$BSTAlignedHeapArrayAllocator@$0BA@@@@@0@Z",
+"?OnAddedToMenuStack@GameMenuBase@f4m_140b32b80@@QEAAXXZ": "?OnAddedToMenuStack@GameMenuBase@@EEAAXXZ",
+"?OnRemovedFromMenuStack@GameMenuBase@f4m_140b32bc0@@QEAAXXZ": "?OnRemovedFromMenuStack@GameMenuBase@@EEAAXXZ",
+"?SendHUDMessage_PopHudMode@f4m_140b32bc0@@YAXPEAVBSFixedString@@@Z": "?PopHudMode@SendHUDMessage@@YAXAEBVHUDModeType@@@Z",
+"?SendHUDMessage_PushHudMode@f4m_140b32b80@@YAXPEAVBSFixedString@@@Z": "?PushHudMode@SendHUDMessage@@YAXAEBVHUDModeType@@@Z",
+"?SetViewportRect@GameMenuBase@f4m_140b32970@@QEAAXAEBU?$NiRect@M@2@@Z": "?SetViewportRect@GameMenuBase@@MEAAXAEBV?$NiRect@M@@@Z",
+"BSFixedString_ctor": "??0BSFixedString@@QEAA@AEBV0@@Z",
+"BSFixedString_op_assign": "??4BSFixedString@@QEAAAEAV0@AEBV0@@Z",
+"ButtonHintBar_SetIsTopButtonBar": "?SetIsTopButtonBar@ButtonHintBar@@QEAAX_N@Z",
+"GameMenuBase_SetIsTopButtonBar": "?SetIsTopButtonBar@GameMenuBase@@EEAAX_N@Z",
+"GameMenuBase_SetMenuHUDMode": "?SetMenuHUDMode@GameMenuBase@@IEAAXAEBVHUDModeType@@@Z",
+"GameMenuBase_dtor": "??1GameMenuBase@@MEAA@XZ",
+"IMenu_IsMenuDisplayEnabled": "?IsMenuDisplayEnabled@IMenu@@QEBA_NXZ",
+"IMenu_UpdateFlag": "?UpdateFlag@IMenu@@QEAAXI_N@Z",
+"Scaleform_Memory_pGlobalHeap": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",
+"SendHUDMessage_PushHudMode": "?PushHudMode@SendHUDMessage@@YAXAEBVHUDModeType@@@Z"
 }
 }

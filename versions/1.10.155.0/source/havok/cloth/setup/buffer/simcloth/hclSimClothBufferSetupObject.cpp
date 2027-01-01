@@ -4,7 +4,8 @@
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/source/cloth/setup/setupmesh/hclsetupmesh.h"
 
-hclSimClothBufferSetupObject::~hclSimClothBufferSetupObject() {}
+hclSimClothBufferSetupObject::~hclSimClothBufferSetupObject() {
+}
 
 const hclSetupMesh *hclSimClothBufferSetupObject::getSetupMesh() const {
     return m_simClothSetupObject->getSetupMesh();

@@ -96,28 +96,6 @@ extern "C" void BSInputDeviceManager_dtor(Cls_141b2bdb0* self)
 }
 }   // namespace f4m_141b2bdb0
 
-// @f4 0x141b2c050
-// BSInputDeviceManager::ProcessGamepadEnabledChange   bsinputdevicemanager.cpp:180
-namespace f4m_141b2c060 {
-extern unsigned char DAT_143846340;
-
-// src: reasoned layout: a pending byte at +0x33 and its flag at +0x34
-struct Object_141b2c060 {
-    char unk00[0x33];
-    unsigned char value;  // 33
-    bool pending;         // 34
-};
-
-// src: reasoned; publishes the pending byte to the global once. Name unknown.
-void BSInputDeviceManager_ProcessGamepadEnabledChange(Object_141b2c060* object)
-{
-    if (object->pending) {
-        DAT_143846340 = object->value;
-        object->pending = false;
-    }
-}
-}   // namespace f4m_141b2c060
-
 // @f4 0x141b2c070
 // BSInputDeviceManager::SetInputDeviceLightState   bsinputdevicemanager.cpp:194
 namespace f4m_141b2c080 {

@@ -5,7 +5,6 @@
 },
 "3": {
 "?capsuleCapsuleManifold@hkLineSegmentUtil@f4m_141890ac0@@SAHPEBVhkVector4f@@M0MPEAVhkContactPoint@2@@Z": "?capsuleCapsuleManifold@hkLineSegmentUtil@@SAHPEBVhkVector4f@@M0MPEAVhkContactPoint@@@Z",
-"?closestPointInfLineInfLine@hkLineSegmentUtil@f4m_141891320@@SA?AUhkResult@@AEBVhkVector4f@@000AEAUClosestPointInfLineInfLineResult@12@@Z": "?closestPointInfLineInfLine@hkLineSegmentUtil@@SA?AUhkResult@@AEBVhkVector4f@@000AEAUClosestPointInfLineInfLineResult@1@@Z",
-"?intersectionInfLinePlane@hkLineSegmentUtil@f4m_141891520@@SA?AUhkResult@@AEBVhkVector4f@@00AEAUIntersectionInfLinePlaneResult@12@@Z": "?intersectionInfLinePlane@hkLineSegmentUtil@@SA?AUhkResult@@AEBVhkVector4f@@00AEAUIntersectionInfLinePlaneResult@1@@Z"
+"?closestPointInfLineInfLine@hkLineSegmentUtil@f4m_141891320@@SA?AUhkResult@@AEBVhkVector4f@@000AEAUClosestPointInfLineInfLineResult@12@@Z": "?closestPointInfLineInfLine@hkLineSegmentUtil@@SA?AUhkResult@@AEBVhkVector4f@@000AEAUClosestPointInfLineInfLineResult@1@@Z"
 }
 }

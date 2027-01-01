@@ -4,6 +4,7 @@
 #include "game/ai/playercharacter.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/extradata/extradataobjects.h"
+#include "shared/formcomponents/baseformcomponent.h"
 #include "shared/formcomponents/bgsdestructibleobjectform.h"
 #include "shared/formcomponents/bgsforcedlocreftype.h"
 #include "shared/formcomponents/bgskeywordform.h"
@@ -15,9 +16,22 @@
 #include "shared/formcomponents/tesweightform.h"
 #include "shared/misc/bgslocalizedstring.h"
 #include "shared/sharedenums.h"
+#include "shared/tesforms/gameplay/bgsdefaultobject.h"
 #include "shared/tesforms/objects/tesobject.h"
 #include "shared/tesforms/objects/tesobjectcont.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
+
+namespace { BaseFormComponent *GetComponentsCONT(TESForm *, unsigned int); }
+
+BGSDefaultObject LootableChestKeyword_DO("LootableChestKeyword_DO", 4,
+    "Keyword indicating that a container is a lootable chest and should be tracked as such.");
+
+namespace {
+
+RegisterComponentAccessFunction CONTregister(31, GetComponentsCONT);
+BGSDefaultObject DefaultTakeAllSound("DefaultTakeAllSound", 132, "Sound to play for TakeAll on a container if one is not hand tagged.");
+
+}  // namespace
 
 TESObjectCONT::TESObjectCONT() {
     SetFormType(CONT_ID);

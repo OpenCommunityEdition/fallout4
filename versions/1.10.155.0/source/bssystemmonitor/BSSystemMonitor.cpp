@@ -24,7 +24,14 @@ SettingT<INISettingCollection> uiWaitAtStart("uiWaitAtStart:Debug", 0u);
 
 namespace {
 
+BSFixedString SocketThreadNameC("BSSysMonSocket");
+BSFixedString MemOpsThreadNameC("BSSysMonMemOps");
+BSFixedString DefaultVersionStringC("NA");
+
 Timer::Timer() : fDuration(0.0f), fDurationPrev(0.0f) {}
+
+Timer TimerAS[3];
+BSTEventSource<BSSysMonFrameCaptured> FrameCapturedEventSource;
 
 SendModelInfoFunctor::SendModelInfoFunctor(BSSystemMonitor &arMonitor, BSSystemMonitorMessageModelInfoSendPacket &arPacketMessage) :
                                            Monitor(arMonitor), PacketMessage(arPacketMessage) {}
@@ -52,12 +59,7 @@ void BSSystemMonitor::SetScreenshotCallback(void (*apScreenshotCallback)()) {
     pScreenshotCallback = apScreenshotCallback;
 }
 
-void BSSystemMonitor::CreateThreads() {
-    ThreadSocket.Initialize(BSThread::SS_64K, SocketThreadNameC.QString());
-    ThreadSocket.SetThreadPriority(-1);
-    ThreadMemOps.Initialize(BSThread::SS_64K, MemOpsThreadNameC.QString());
-    ThreadMemOps.SetThreadPriority(-1);
-}
+
 
 void BSSystemMonitor::TerminateThreads() {
     ClientMemOpMessageEvent.Signal();
@@ -69,9 +71,7 @@ void BSSystemMonitor::SetVersionString(const char *apVersionStringC) {
     VersionString = BSFixedString(apVersionStringC);
 }
 
-float BSSystemMonitor::QTimerDuration(BSSystemMonitor::TIMER aeTimerC) {
-    return TimerAS[aeTimerC].fDurationPrev;
-}
+
 
 void BSSystemMonitor::RegisterSink(BSTEventSink<BSSysMonFrameCaptured> *apSink) {
     FrameCapturedEventSource.RegisterSink(apSink);

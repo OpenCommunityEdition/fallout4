@@ -1,6 +1,5 @@
 // The inline functions and templates of headers that the original's compiler wrote out for Sun.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
-class __declspec(dllexport) Sky;
 class __declspec(dllexport) BSShaderAccumulator;
 class __declspec(dllexport) NiDirectionalLight;
 
@@ -15,7 +14,6 @@ class __declspec(dllexport) NiDirectionalLight;
 #include "bsresource/bsresourcestreamer.h"
 #include "bsshader/bsshaderaccumulator.h"
 #include "bsshader/visibility/bsvisdb.h"
-#include "game/magic/referenceeffect.h"
 #include "gamebryo/corelibs/nimain/nicolor.h"
 #include "gamebryo/corelibs/nimain/nidirectionallight.h"
 #include "gamebryo/corelibs/nimain/nigeometrydata.h"
@@ -24,9 +22,7 @@ class __declspec(dllexport) NiDirectionalLight;
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
 #include "shared/sky/sky.h"
-#ifdef BETAVERSION
 #include "shared/tesforms/world/bgslightingtemplate.h"
-#endif
 
 template <class Function, Function pFunction>
 struct Emit {
@@ -44,14 +40,11 @@ template NiGeometryData::TPtrAllocation<NiPoint2>::TPtrAllocation();
 template NiGeometryData::TPtrAllocation<NiPoint3>::TPtrAllocation();
 template NiPointer<NiDirectionalLight> & NiPointer<NiDirectionalLight>::operator=(NiDirectionalLight *);
 template NiDirectionalLight * NiPointer<NiDirectionalLight>::operator->() const;
-template struct Emit<void (*)(unsigned int, unsigned int &, unsigned int &, unsigned int &, unsigned int &), &GetRGBA>;
-
-#ifdef BETAVERSION
 template struct Emit<const NiColor & (Sky::*)() const, &Sky::GetCloudLODAmbientColor>;
 template struct Emit<const NiColor & (Sky::*)() const, &Sky::GetCloudLODColor>;
 template struct Emit<const NiColor & (Sky::*)() const, &Sky::GetEffectLightColor>;
+template struct Emit<void (*)(unsigned int, unsigned int &, unsigned int &, unsigned int &, unsigned int &), &GetRGBA>;
 template struct Emit<const NiColor & (Sky::*)() const, &Sky::GetSunColor>;
 template struct Emit<const NiColor & (Sky::*)() const, &Sky::GetSunLightSpecularColor>;
 template struct Emit<const NiColor & (Sky::*)() const, &Sky::GetSunglareColor>;
 template struct Emit<BGSLightingTemplate * (Sky::*)() const, &Sky::QExtLightingTemplate>;
-#endif

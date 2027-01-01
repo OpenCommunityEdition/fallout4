@@ -1062,31 +1062,6 @@ uint32_t GetKeyForNavMeshInfo_f(uint64_t arg1)
 }
 }   // namespace f4m_140753ba0
 
-// @f4 0x1407540a0
-// BSNavmeshInfo::QCell   bsnavmeshinfo.h:284
-namespace f4m_1407540b0 {
-// An object whose word at 0x50 is handed out by address.
-struct Word50Holder
-{
-    uint64_t unk00; // 000
-    uint64_t unk08; // 008
-    uint64_t unk10; // 010
-    uint64_t unk18; // 018
-    uint64_t unk20; // 020
-    uint64_t unk28; // 028
-    uint64_t unk30; // 030
-    uint64_t unk38; // 038
-    uint64_t unk40; // 040
-    uint64_t unk48; // 048
-    uint64_t unk50; // 050
-};
-
-uint64_t* BSNavmeshInfo_QCell(Word50Holder* object)
-{
-    return &object->unk50;
-}
-}   // namespace f4m_1407540b0
-
 // @f4 0x1407540b0
 // NavMeshInfo::QCell   navmeshinfo.h:112
 namespace f4m_1407540c0 {

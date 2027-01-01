@@ -7,8 +7,8 @@
 #include "havok/common/base/math/functions/hkmathfuncs.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/physics/internal/collide/shape/composite/mesh/compressed/hknpcompressedmeshshapeinternals.h"
-#include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/physics/physics/collide/query/dispatcher/hknpcollisionquerydispatcher.h"
+#include "havok/source/common/base/container/array/hkarray.h"
 
 __m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
 __m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;

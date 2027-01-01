@@ -7,7 +7,8 @@
 #include "havok/source/common/scenedata/mesh/hkxmeshsection.h"
 #include "havok/source/common/scenedata/mesh/hkxvertexbuffer.h"
 
-hclSceneDataBuffer::~hclSceneDataBuffer() {}
+hclSceneDataBuffer::~hclSceneDataBuffer() {
+}
 
 hclBufferDefinition *hclSceneDataBuffer::createBufferDefinition(const hkxNode *apHkxNode, unsigned int auiValue) {
     hclBufferDefinition *pHclBufferDefinition = new hclBufferDefinition;

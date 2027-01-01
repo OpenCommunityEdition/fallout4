@@ -2,47 +2,6 @@
 #include <intrin.h>
 #include "MemoryManager.h"
 
-// @f4 0x141b2f000
-// BSPCKeyboardDevice::Poll   bspckeyboarddevice.cpp:28
-namespace f4m_141b2f010 {
-// src: PC_PDB_2019 0x141b2f010
-class BSInputDevice {
-public:
-    virtual void Update();
-
-protected:
-    void CreateButtonEvent(int aiButton, float afValue, bool abNewState, bool abOldState);
-};
-
-class BSKeyboardDevice : public BSInputDevice {
-};
-
-class BSPCKeyboardDevice : public BSKeyboardDevice {
-public:
-    virtual void Poll(float afPollDelta);
-
-private:
-    unsigned char reserved[0x68];
-    bool pPrevKeyboardStateA[256];
-    bool pCurrKeyboardStateA[256];
-};
-
-void BSPCKeyboardDevice::Poll(float afPollDelta) {
-    for (uint32_t i = 0; i < 256; ++i) {
-        if (i == 9 && (pCurrKeyboardStateA[0xA4] || pCurrKeyboardStateA[0xA5] ||
-                       pCurrKeyboardStateA[0xA0] || pCurrKeyboardStateA[0xA1]))
-            continue;
-
-        const bool prev = pPrevKeyboardStateA[i];
-        if (prev || pCurrKeyboardStateA[i] != prev)
-            CreateButtonEvent(static_cast<int>(i), afPollDelta, prev, pCurrKeyboardStateA[i]);
-    }
-
-    bool* dst = pPrevKeyboardStateA; const bool* src = pCurrKeyboardStateA;
-    memcpy(dst, src, 256);
-}
-}   // namespace f4m_141b2f010
-
 // @f4 0x141b2f170
 // BSPCKeyboardDevice::ProcessWinPCRawInput   bspckeyboarddevice.cpp:43
 namespace f4m_141b2f180 {

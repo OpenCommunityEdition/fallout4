@@ -17,6 +17,8 @@
 #include "gamebryo/corelibs/nimain/nistream.h"
 #include "gamebryo/corelibs/nimain/nitimecontroller.h"
 
+#undef BS_FILE
+#define BS_FILE "NiLightRadiusController.cpp"
 extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 NiObject *NiLightRadiusController::CreateClone(NiCloningProcess &kCloning) {
@@ -33,6 +35,11 @@ NiObject *Create() {
 }
 
 }  // namespace CreateNS_NiLightRadiusController
+
+NiObject *NiLightRadiusController::CreateObject() {
+    AutoMemContext tempMemContext(MC_GB_ANIMATION, true, BS_FILE, 15);
+    return new NiLightRadiusController;
+}
 
 NiLightRadiusController::NiLightRadiusController() {
 }

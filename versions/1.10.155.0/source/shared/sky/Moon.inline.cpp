@@ -2,7 +2,6 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) NiBillboardNode;
 class __declspec(dllexport) NiColor;
-class __declspec(dllexport) Sky;
 class __declspec(dllexport) NiAVObject;
 class __declspec(dllexport) TESClimate;
 class __declspec(dllexport) Stars;
@@ -20,7 +19,6 @@ class __declspec(dllexport) BSSkyShaderProperty;
 #include "bsresource/bsresourcestreamer.h"
 #include "bsshader/bsshaderaccumulator.h"
 #include "bsshader/shaders/bsskyshaderproperty.h"
-#include "game/magic/referenceeffect.h"
 #include "gamebryo/corelibs/nimain/bstrishape.h"
 #include "gamebryo/corelibs/nimain/nialphaproperty.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
@@ -65,11 +63,8 @@ template struct EmitConversion<NiPointer<NiBillboardNode>, NiBillboardNode *>;
 template struct EmitConversion<NiGeometryData::TPtrAccessor<NiColorA>, NiColorA *>;
 template NiBillboardNode * NiPointer<NiBillboardNode>::operator->() const;
 template NiBillboardNode * NiPointer<NiBillboardNode>::Acquire(NiBillboardNode *);
-template void NiPointer<NiBillboardNode>::Release(NiBillboardNode *);
-template void NiTFlags<unsigned short, NiBillboardNode>::SetField(unsigned short, unsigned short, unsigned short);
-
-#ifdef BETAVERSION
 template struct Emit<float (Sky::*)() const, &Sky::GetCurrentGameHour>;
 template struct Emit<const NiColor & (Sky::*)() const, &Sky::GetMoonglareColor>;
 template struct Emit<Stars * (Sky::*)() const, &Sky::GetStars>;
-#endif
+template void NiPointer<NiBillboardNode>::Release(NiBillboardNode *);
+template void NiTFlags<unsigned short, NiBillboardNode>::SetField(unsigned short, unsigned short, unsigned short);

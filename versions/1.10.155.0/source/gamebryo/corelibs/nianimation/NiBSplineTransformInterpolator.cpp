@@ -1,5 +1,8 @@
 #include "bscore/memorycontexttracker.h"
 #include "bscore/memorydefs.h"
+#include "bscore/memorymanager.h"
+#include "gamebryo/corelibs/nianimation/nibsplinebasisdata.h"
+#include "gamebryo/corelibs/nianimation/nibsplinedata.h"
 #include "gamebryo/corelibs/nianimation/nibsplineinterpolator.h"
 #include "gamebryo/corelibs/nianimation/nibsplinetransforminterpolator.h"
 #include "gamebryo/corelibs/nianimation/niquattransform.h"
@@ -11,6 +14,13 @@
 #include "gamebryo/corelibs/nimain/nistream.h"
 #include "gamebryo/corelibs/nisystem/nibinarystream.h"
 
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
+
+NiBSplineTransformInterpolator::NiBSplineTransformInterpolator(NiBSplineData *pkData, unsigned int kTransCPHandle,
+    unsigned int kRotCPHandle, unsigned int kScaleCPHandle, NiBSplineBasisData *pkBasisData) : NiBSplineInterpolator(pkData,
+    pkBasisData), m_kTransCPHandle(kTransCPHandle), m_kRotCPHandle(kRotCPHandle), m_kScaleCPHandle(kScaleCPHandle) {
+}
+
 NiBSplineTransformInterpolator::NiBSplineTransformInterpolator(NiQuatTransform kPoseValue) : NiBSplineInterpolator(0, 0),
     m_kTransformValue(kPoseValue), m_kTransCPHandle(65535), m_kRotCPHandle(65535), m_kScaleCPHandle(65535) {
 }
@@ -21,6 +31,25 @@ bool NiBSplineTransformInterpolator::IsTransformValueSupported() const {
 
 unsigned short NiBSplineTransformInterpolator::GetChannelCount() const {
     return 3;
+}
+
+bool NiBSplineTransformInterpolator::GetChannelPosed(unsigned short usChannel) const {
+    switch (usChannel) {
+    case 0:
+        if (GetControlPointCount(usChannel) > 0)
+            return false;
+        return m_kTransformValue.IsTranslateValid();
+    case 1:
+        if (GetControlPointCount(usChannel) > 0)
+            return false;
+        return m_kTransformValue.IsRotateValid();
+    case 2:
+        if (GetControlPointCount(usChannel) > 0)
+            return false;
+        return m_kTransformValue.IsScaleValid();
+    default:
+        return false;
+    }
 }
 
 unsigned int NiBSplineTransformInterpolator::GetDimension(unsigned short usChannel) const {
@@ -87,6 +116,17 @@ void NiBSplineTransformInterpolator::SetControlHandle(unsigned int kControlHandl
         m_kScaleCPHandle = kControlHandle;
         break;
     }
+}
+
+NiObject *NiBSplineTransformInterpolator::CreateClone(NiCloningProcess &kCloning) {
+    AutoMemContext memContext(MC_GB_ANIMATION, true, __FILE__, __LINE__);
+    NiBSplineTransformInterpolator *pBSplineTransformInterpolator = new NiBSplineTransformInterpolator(0, 0xFFFF, 0xFFFF, 0xFFFF, 0);
+    NiBSplineInterpolator::CopyMembers(pBSplineTransformInterpolator, kCloning);
+    pBSplineTransformInterpolator->m_kTransformValue = m_kTransformValue;
+    pBSplineTransformInterpolator->m_kTransCPHandle = m_kTransCPHandle;
+    pBSplineTransformInterpolator->m_kRotCPHandle = m_kRotCPHandle;
+    pBSplineTransformInterpolator->m_kScaleCPHandle = m_kScaleCPHandle;
+    return pBSplineTransformInterpolator;
 }
 
 void NiBSplineTransformInterpolator::CopyMembers(NiBSplineTransformInterpolator *pkDest, NiCloningProcess &kCloning) {

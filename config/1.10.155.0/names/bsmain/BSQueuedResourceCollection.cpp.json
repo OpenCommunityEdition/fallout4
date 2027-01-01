@@ -1,17 +1,14 @@
 {
 "2": {
 "?BSQueuedResourceCollectionBase_DoOnChildrenFinished@f4m_141ca8a00@@YAX_K@Z": "?DoOnChildrenFinished@BSQueuedResourceCollectionBase@@MEAAXXZ",
-"?BSQueuedResourceCollectionBase_GetDescription@f4m_141ca8970@@YA_NPEAXPEADI@Z": "?GetDescription@BSQueuedResourceCollectionBase@@UEBA_NPEADI@Z",
 "?BSQueuedResourceCollectionBase_RunRequeueOrPoll@LODController@f4m_141ca8bb0@@QEAA_NXZ": "?RunRequeueOrPoll@BSQueuedResourceCollectionBase@@IEAA_NXZ",
 "?CheckFinished@QueuedFile@f4m_141ca8a50@@QEAAXXZ": "?CheckFinished@QueuedFile@@QEAAXXZ",
-"?DAT_142e2e6b0@f4m_141ca8970@@3QBDB": "??_C@_0BL@BDFMJELF@Queued?5resource?5collection?$AA@",
 "?DoOnNotify@BSQueuedResourceCollectionBase@f4m_141ca8a50@@MEAA_NXZ": "?DoOnNotify@BSQueuedResourceCollectionBase@@MEAA_NXZ",
 "?GetThreadID@IOManager@f4m_141ca8a50@@QEBAIXZ": "?GetThreadID@IOManager@@QEBAIXZ",
 "?IOManager_GetThreadID@f4m_141ca8cd0@@YAKPEAURenderer_141ca8cd0@1@@Z": "?GetThreadID@IOManager@@QEBAIXZ",
 "?IOManager_RemoveTask@f4m_141ca8a00@@YA_K_K0I@Z": "?RemoveTask@IOManager@@QEAA_NPEAVIOTask@@@Z",
 "?QQueueing@QueuedFile@f4m_141ca8a50@@QEBA_NXZ": "?QQueueing@QueuedFile@@QEBA_NXZ",
 "?RemoveTask@IOManager@f4m_141ca8a50@@QEAA_NPEAVIOTask@2@@Z": "?RemoveTask@IOManager@@QEAA_NPEAVIOTask@@@Z",
-"?imp_strncpy_s@f4m_141ca8970@@3P6AHPEAD_KPEBD1@ZEA": "__imp_strncpy_s",
 "?lambda_4ac561ea_op_call@Owner_141ca8cd0@f4m_141ca8cd0@@QEBA_NXZ": "<lambda_4ac561ea438f97e7fbbd30c85fd94134>::operator()",
 "?pIOManager@f4m_141ca8a00@@3_KA": "?pIOManager@@3PEAVIOManager@@EA",
 "?pIOManager@f4m_141ca8a50@@3PEAVIOManager@1@EA": "?pIOManager@@3PEAVIOManager@@EA",

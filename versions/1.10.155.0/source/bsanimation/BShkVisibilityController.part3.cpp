@@ -8,20 +8,6 @@
 #include "hkPlanarPrelude.h"
 #include "BSTArray.h"
 
-// @f4 0x14171c4c0
-// BShkVisibilityController::QAVObjectTarget   bshkvisibilitycontroller.cpp:42
-namespace f4m_14171c4d0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    void* unk10;
-};
-
-void* BShkVisibilityController_QAVObjectTarget(UnkObject* self) {
-    return self->unk10;
-}
-}   // namespace f4m_14171c4d0
-
 // @f4 0x142ae1280
 // `dynamic initializer for 'registerVisController''   bshkvisibilitycontroller.cpp:48
 namespace f4m_142ae1290 {

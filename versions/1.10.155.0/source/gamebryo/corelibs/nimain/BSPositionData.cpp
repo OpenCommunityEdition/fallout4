@@ -1,9 +1,12 @@
+#include "bssystem/bsfixedstring.h"
 #include "gamebryo/corelibs/nimain/bspositiondata.h"
 #include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/niextradata.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
 #include "gamebryo/corelibs/nisystem/nibinarystream.h"
+
+const BSFixedString BSPositionData::TagS("BSPosData");
 
 NiObject *BSPositionData::CreateClone(NiCloningProcess &) {
     return this;

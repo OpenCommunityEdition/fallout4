@@ -248,55 +248,6 @@ uint32_t* hkFileSystem_listDirectory(void* source, uint32_t* result, void* extra
 }
 }   // namespace f4m_1416de830
 
-// @f4 0x1416de910
-// hkFileSystem::_handleFlags   hkfilesystem.cpp:140
-namespace f4m_1416de920 {
-// src: PC_PDB_2019 (hkStreamReader)
-class hkStreamReader : public hkReferencedObject
-{
-};
-
-// src: PC_PDB_2019 (hkBufferedStreamReader)
-class hkBufferedStreamReader : public hkStreamReader
-{
-public:
-    hkBufferedStreamReader(hkStreamReader* s, int bufSize);
-
-    hkStreamReader* m_stream;   // 10
-    char* m_buf;                // 18
-    int m_current;              // 20
-    int m_size;                 // 24
-    int m_capacity;             // 28
-    int m_markPos;              // 2c
-    int m_markLimit;            // 30
-};
-
-// src: PC_PDB_2019 (hkFileSystem)
-class hkFileSystem : public hkReferencedObject
-{
-public:
-    enum OpenFlags
-    {
-        OPEN_BUFFERED = 1
-    };
-
-protected:
-    hkStreamReader* _handleFlags(hkStreamReader* sr, OpenFlags flags);
-};
-
-// src: PC_PDB_2019 0x1416de920
-hkStreamReader* hkFileSystem::_handleFlags(hkStreamReader* sr, OpenFlags flags)
-{
-    if (sr && (flags & OPEN_BUFFERED))
-    {
-        hkStreamReader* buffered = new hkBufferedStreamReader(sr, 0x4000);
-        sr->removeReference();
-        sr = buffered;
-    }
-    return sr;
-}
-}   // namespace f4m_1416de920
-
 // @f4 0x1416de9b0
 // hkFileSystem::_handleFlags   hkfilesystem.cpp:155
 namespace f4m_1416de9c0 {

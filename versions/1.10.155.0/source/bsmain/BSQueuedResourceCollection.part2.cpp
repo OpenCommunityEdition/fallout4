@@ -7,21 +7,6 @@
 #include <DirectXMath.h>
 #include <emmintrin.h>
 
-// @f4 0x141ca8960
-// BSQueuedResourceCollectionBase::GetDescription   bsqueuedresourcecollection.cpp:31
-namespace f4m_141ca8970 {
-extern int (__cdecl* imp_strncpy_s)(char* destination, unsigned long long size, const char* source, unsigned long long count);  // the strncpy_s import slot
-
-extern const char DAT_142e2e6b0[];  // "Queued resource collection"
-
-// src: string in the image (the fixed name "Queued resource collection"); copies it into the buffer and returns false. Name unknown.
-bool BSQueuedResourceCollectionBase_GetDescription(void* object, char* buffer, unsigned int size)
-{
-    imp_strncpy_s(buffer, (unsigned long long)size + 1, DAT_142e2e6b0, size);
-    return false;
-}
-}   // namespace f4m_141ca8970
-
 // @f4 0x141ca89f0
 // BSQueuedResourceCollectionBase::DoOnChildrenFinished   bsqueuedresourcecollection.cpp:124
 namespace f4m_141ca8a00 {

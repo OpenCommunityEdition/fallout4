@@ -1213,88 +1213,6 @@ void BSPortalGraph::RemoveAllAlwaysRenderChildren()
 }
 }   // namespace f4m_141cbcc80
 
-// @f4 0x141cbcd50
-// BSPortalGraph::GetAlwaysRenderObjectByName   bsportalgraph.cpp:363
-namespace f4m_141cbcd60 {
-// src: PC_PDB_2019 0x141cbcd60
-
-class NiAVObject;
-class NiNode;
-class BSOcclusionShape;
-class BSPortal;
-class BSMultiBoundRoom;
-
-template <class T>
-class NiPointer
-{
-public:
-    operator T*() const { return m_pObject; }
-    T* m_pObject;
-};
-
-template <class T>
-class NiTPointerList
-{
-public:
-    void* m_pkFirst;
-    void* m_pkLast;
-    uint32_t m_uiSize;
-};
-
-template <class T>
-class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
-{
-public:
-    T& operator[](uint32_t index) { return static_cast<T*>(data)[index]; }
-    const T& operator[](uint32_t index) const { return static_cast<const T*>(data)[index]; }
-    T* GetData() const { return static_cast<T*>(data); }
-};
-
-class NiRefObject
-{
-public:
-    void* m_pkMeta;
-    uint32_t m_uiRefCount;
-    uint32_t m_uiFlags;
-};
-
-class BSPortalGraph : public NiRefObject
-{
-public:
-    NiAVObject* GetAlwaysRenderObjectByName(BSFixedString const& aName);
-
-    NiTPointerList<BSOcclusionShape*> lOccluderList;
-    NiTPointerList<BSPortal*> lPortalList;
-    BSTArray<NiPointer<BSMultiBoundRoom> > lMultiBoundRoomList;
-    BSTArray<NiPointer<NiAVObject> > m_kAlwaysRenderChildren;
-    NiPointer<NiNode> spPortalNodeRoot;
-    BSTArray<NiPointer<NiAVObject> > kAttachAlwaysRenderQueue;
-    BSTArray<NiPointer<NiAVObject> > kDetachAlwaysRenderQueue;
-    BSTArray<NiPointer<NiNode> > kUnboundNodes;
-    uint32_t uiWorldID;
-};
-
-class BSUtilities
-{
-public:
-    static NiAVObject* GetObjectByName(NiAVObject* apObject, BSFixedString const& arName, bool abFirst, bool abRecurse);
-};
-
-NiAVObject* BSPortalGraph::GetAlwaysRenderObjectByName(BSFixedString const& aName)
-{
-    NiAVObject* pObject = 0;
-    uint32_t i = 0;
-    while (i < m_kAlwaysRenderChildren.size) {
-        pObject = BSUtilities::GetObjectByName(m_kAlwaysRenderChildren[i], aName, true, true);
-        i++;
-        if (!pObject)
-            continue;
-        return pObject;
-    }
-    return pObject;
-}
-}   // namespace f4m_141cbcd60
-
 // @f4 0x141cbcdb0
 // BSPortalGraph::AttachQAlwaysRenderChild   bsportalgraph.cpp:377
 namespace f4m_141cbcdc0 {
@@ -1712,42 +1630,6 @@ void BSTScatterTableBase_KillTable_2(Owner* self, void*, bool clearEntries)
     self->size0C = self->count;
 }
 }   // namespace f4m_141cbdaf0
-
-// @f4 0x141cbe260
-// BSPortalGraph::`scalar deleting destructor'
-namespace f4m_141cbe270 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void BSPortalGraph_dtor(void*, int);
-
-void* BSPortalGraph_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    BSPortalGraph_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_141cbe270
-
-// @f4 0x142af47c0
-// `anonymous namespace'::`dynamic initializer for 'VisMapLock''   bsportalgraph.cpp:89
-namespace f4m_142af47d0 {
-extern unsigned char DAT_146098c08[];
-void BSReadWriteLock_ctor(void*);
-
-void init_VisMapLock()
-{
-    BSReadWriteLock_ctor(DAT_146098c08);
-}
-}   // namespace f4m_142af47d0
 
 // @f4 0x142af47d0
 // `anonymous namespace'::`dynamic initializer for 'kAlwaysQueueCrit''   bsportalgraph.cpp:33

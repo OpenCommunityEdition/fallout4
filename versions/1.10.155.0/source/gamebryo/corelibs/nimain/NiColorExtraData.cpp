@@ -1,10 +1,15 @@
 #include <string.h>
+#include "bscore/memorycontexttracker.h"
+#include "bscore/memorydefs.h"
 #include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/nicolor.h"
 #include "gamebryo/corelibs/nimain/nicolorextradata.h"
 #include "gamebryo/corelibs/nimain/niextradata.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
+
+#undef BS_FILE
+#define BS_FILE "NiColorExtraData.cpp"
 
 NiColorExtraData::NiColorExtraData(NiColorA kColorA) {
     memset(&m_kColorA, 0, 16);
@@ -36,6 +41,11 @@ NiObject *Create() {
 }
 
 }  // namespace CreateNS_NiColorExtraData
+
+NiObject *NiColorExtraData::CreateObject() {
+    AutoMemContext tempMemContext(MC_GB_EXTRADATA, true, BS_FILE, 64);
+    return new NiColorExtraData;
+}
 
 void NiColorExtraData::LoadBinary(NiStream &kStream) {
     NiExtraData::LoadBinary(kStream);

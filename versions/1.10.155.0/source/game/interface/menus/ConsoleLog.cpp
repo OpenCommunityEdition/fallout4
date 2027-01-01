@@ -65,6 +65,8 @@ void ConsoleLog::Print(const char *apFormat, char *aArgList) {
     }
 }
 
+BSSpinLock AddStringLock;
+
 void ConsoleLog::AddString(const char *apString) {
     BSAutoLock<BSSpinLock> lock(AddStringLock);
     AutoMemContext tempMemContext(MC_UI_SYSTEM, true, BS_FILE, 144);

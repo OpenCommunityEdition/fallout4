@@ -25,12 +25,12 @@ namespace nsHUDActiveEffects { extern SettingT<INIPrefSettingCollection> uHUDAct
 extern BGSDefaultObject HardcoreIconColorKeywordOrange_DO;
 extern BGSDefaultObject HardcoreIconColorKeywordRed_DO;
 extern BGSDefaultObject HardcoreIconColorKeywordYellow_DO;
-namespace nsPipboyStatsData { bool ShouldDisplayEffect(const BSTSmartPointer<ActiveEffect> &arspEffect, float afDuration); }
-const unsigned int PlayerActiveEffectIcons::NumBytesInArray = EIC_COUNT * sizeof(BitFieldType);
 namespace nsPipboyStatsData { bool ShouldStoreEffectData(const BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount> &, PipboyInventoryData::ITEM_ICON_ID); }
 namespace PlayerActiveEffectChanged { void UnregisterSink(BSTEventSink<Event> *); }
 namespace nsPipboyStatsData { PipboyInventoryData::ITEM_ICON_ID GetEffectIconID(const BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount> &); }
 namespace nsHUDActiveEffects { EffectIconColor CalculateIconColor(const BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount> &); }
+namespace nsPipboyStatsData { bool ShouldDisplayEffect(const BSTSmartPointer<ActiveEffect> &arspEffect, float afDuration); }
+const unsigned int PlayerActiveEffectIcons::NumBytesInArray = EIC_COUNT * sizeof(BitFieldType);
 
 namespace nsHUDActiveEffects {
 

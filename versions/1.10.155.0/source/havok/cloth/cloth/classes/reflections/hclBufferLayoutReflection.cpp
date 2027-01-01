@@ -8,32 +8,22 @@
 extern const hkClass hclBufferLayoutClass;
 extern const hkClass hclBufferLayoutBufferElementClass;
 extern const hkClass hclBufferLayoutSlotClass;
+extern const hkClassEnum *hclRuntimeConversionInfoVectorConversionEnum;
+extern const hkClassEnum *hclBufferLayoutSlotFlagsEnum;
 extern const hkTypeInfo hclBufferLayoutBufferElementTypeInfo;
 extern const hkTypeInfo hclBufferLayoutSlotTypeInfo;
 extern const hkClassEnum *hclBufferLayoutTriangleFormatEnum;
 extern const hkTypeInfo hclBufferLayoutTypeInfo;
 
-static const hkInternalClassMember hclBufferLayout_BufferElementClass_Members[] = {
-    {"vectorConversion", 0, 0, hkClassMember::TYPE_ENUM, hkClassMember::TYPE_UINT8, 0, 0, HK_OFFSET_OF(hclBufferLayout::BufferElement, m_vectorConversion), 0},
-    {"vectorSize", 0, 0, hkClassMember::TYPE_UINT8, hkClassMember::TYPE_VOID, 0, 0, HK_OFFSET_OF(hclBufferLayout::BufferElement, m_vectorSize), 0},
-    {"slotId", 0, 0, hkClassMember::TYPE_UINT8, hkClassMember::TYPE_VOID, 0, 0, HK_OFFSET_OF(hclBufferLayout::BufferElement, m_slotId), 0},
-    {"slotStart", 0, 0, hkClassMember::TYPE_UINT8, hkClassMember::TYPE_VOID, 0, 0, HK_OFFSET_OF(hclBufferLayout::BufferElement, m_slotStart), 0},
+const hkInternalClassMember hclBufferLayout_BufferElementClass_Members[] = {
+    { "vectorConversion", 0, hclRuntimeConversionInfoVectorConversionEnum, hkClassMember::TYPE_ENUM, hkClassMember::TYPE_UINT8, 0,
+        hkClassMember::FLAGS_NONE, 0, 0 },
+    { "vectorSize", 0, 0, hkClassMember::TYPE_UINT8, hkClassMember::TYPE_VOID, 0, hkClassMember::FLAGS_NONE, 1, 0 },
+    { "slotId", 0, 0, hkClassMember::TYPE_UINT8, hkClassMember::TYPE_VOID, 0, hkClassMember::FLAGS_NONE, 2, 0 },
+    { "slotStart", 0, 0, hkClassMember::TYPE_UINT8, hkClassMember::TYPE_VOID, 0, hkClassMember::FLAGS_NONE, 3, 0 },
 };
 
-const hkClass hclBufferLayoutBufferElementClass(
-    "hclBufferLayoutBufferElement",
-    0,
-    sizeof(hclBufferLayout::BufferElement),
-    0,
-    0,
-    0,
-    0,
-    reinterpret_cast<const hkClassMember *>(hclBufferLayout_BufferElementClass_Members),
-    4,
-    0,
-    0,
-    0,
-    0);
+
 
 const hkClass &hclBufferLayout::BufferElement::staticClass() {
     return hclBufferLayoutBufferElementClass;
@@ -57,25 +47,12 @@ const hkTypeInfo hclBufferLayoutBufferElementTypeInfo(
     0,
     sizeof(hclBufferLayout::BufferElement));
 
-static const hkInternalClassMember hclBufferLayout_SlotClass_Members[] = {
-    {"flags", 0, 0, hkClassMember::TYPE_ENUM, hkClassMember::TYPE_UINT8, 0, 0, HK_OFFSET_OF(hclBufferLayout::Slot, m_flags), 0},
-    {"stride", 0, 0, hkClassMember::TYPE_UINT8, hkClassMember::TYPE_VOID, 0, 0, HK_OFFSET_OF(hclBufferLayout::Slot, m_stride), 0},
+const hkInternalClassMember hclBufferLayout_SlotClass_Members[] = {
+    { "flags", 0, hclBufferLayoutSlotFlagsEnum, hkClassMember::TYPE_ENUM, hkClassMember::TYPE_UINT8, 0, hkClassMember::FLAGS_NONE, 0, 0 },
+    { "stride", 0, 0, hkClassMember::TYPE_UINT8, hkClassMember::TYPE_VOID, 0, hkClassMember::FLAGS_NONE, 1, 0 },
 };
 
-const hkClass hclBufferLayoutSlotClass(
-    "hclBufferLayoutSlot",
-    0,
-    sizeof(hclBufferLayout::Slot),
-    0,
-    0,
-    0,
-    0,
-    reinterpret_cast<const hkClassMember *>(hclBufferLayout_SlotClass_Members),
-    2,
-    0,
-    0,
-    0,
-    0);
+
 
 const hkClass &hclBufferLayout::Slot::staticClass() {
     return hclBufferLayoutSlotClass;

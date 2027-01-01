@@ -1,3 +1,4 @@
+#include "havok/common/base/container/string/hkstring.h"
 #include "havok/common/base/object/hkreferencedobject.h"
 #include "havok/common/base/reflection/hkclass.h"
 #include "havok/common/base/reflection/hkclassmember.h"
@@ -101,6 +102,16 @@ int hkDataArrayNative::getSize() const {
     return m_arraySize;
 }
 
+int hkDataArrayNative::getUnderlyingIntegerSize() const {
+    return static_cast<unsigned int>(m_nativeType - 9) > 1 ? 4 : 8;
+}
+
+const hkDataClassImpl *hkDataArrayNative::getClass() const {
+    if (m_class)
+        return m_world->findClass(const_cast<hkClass *>(m_class)->getName());
+    return 0;
+}
+
 void hkDataArrayNative::setAll(const hkBool *apBool, int aiValue) {
     if (m_nativeType == hkClassMember::TYPE_BOOL) {
         setSize(aiValue);
@@ -119,6 +130,18 @@ void hkDataArrayNative::setAll(const signed char *apValue, int aiValue) {
     if (m_nativeType == hkClassMember::TYPE_INT8) {
         setSize(aiValue);
         hkString::memCpy(m_address, apValue, hkClassMember::getClassMemberTypeProperties(hkClassMember::TYPE_INT8).m_size * aiValue);
+    }
+}
+
+void hkDataArrayNative::setAll(const unsigned char *v, int n) {
+    hkClassMember::Type type = hkClassMember::TYPE_UINT8;
+    if (m_nativeType == hkClassMember::TYPE_BOOL) {
+        type = hkClassMember::TYPE_BOOL;
+    } else if (m_nativeType == hkClassMember::TYPE_CHAR)
+        type = hkClassMember::TYPE_CHAR;
+    if (type == m_nativeType) {
+        setSize(n);
+        hkString::memCpy(m_address, v, hkClassMember::getClassMemberTypeProperties(type).m_size * n);
     }
 }
 
@@ -183,6 +206,21 @@ void hkDataArrayNative::setArray(int aiValue, hkDataArrayImpl *apDataArrayImpl) 
 hkDataObjectNative::hkDataObjectNative(const hkVariant &arVariant, hkDataWorldNative *apDataWorldNative, hkBool aBool) :
                                        m_object(*const_cast<hkVariant *>(&arVariant)), m_world(apDataWorldNative), m_hasOwnedRef(aBool) {}
 
+hkDataObject_Handle hkDataObjectNative::getHandle() const {
+    hkDataObject_Handle kDataObject_Handle;
+    void *pData = m_object.getAddress();
+    const hkClass *sourcePtr = &m_object.getClass();
+    kDataObject_Handle.p0 = pData;
+    kDataObject_Handle.p1 = const_cast<hkClass *>(const_cast<hkClass *>(sourcePtr)->hasVtable() ? 0 : sourcePtr);
+    return kDataObject_Handle;
+}
+
+const hkDataClassImpl *hkDataObjectNative::getClass() const {
+    if (&m_object.getClass())
+        return m_world->findClass(const_cast<hkClass *>(&m_object.getClass())->getName());
+    return 0;
+}
+
 unsigned int hkDataObjectNative::isSet(const _hkDataObject_MemberHandle *ap_hkDataObject_MemberHandle) {
     hkClassMemberAccessor kClassMemberAccessor(m_object.getAddress(),
         reinterpret_cast<const hkClassMember *>(ap_hkDataObject_MemberHandle));
@@ -191,6 +229,10 @@ unsigned int hkDataObjectNative::isSet(const _hkDataObject_MemberHandle *ap_hkDa
 
 int hkDataObjectNative::getMemberIterator() const {
     return 0;
+}
+
+unsigned int hkDataObjectNative::isValid(int it) const {
+    return it < const_cast<hkClass *>(&m_object.getClass())->getNumMembers();
 }
 
 int hkDataObjectNative::getNextMember(int aiValue) const {

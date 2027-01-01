@@ -8,62 +8,33 @@
 extern const hkClass hkaSplineCompressedAnimationClass;
 extern const hkClass hkaSplineCompressedAnimationTrackCompressionParamsClass;
 extern const hkClass hkaSplineCompressedAnimationAnimationCompressionParamsClass;
+extern const hkClassEnum *hkaSplineCompressedAnimationTrackCompressionParamsRotationQuantizationEnum;
+extern const hkClassEnum *hkaSplineCompressedAnimationTrackCompressionParamsScalarQuantizationEnum;
 extern const hkTypeInfo hkaSplineCompressedAnimationTrackCompressionParamsTypeInfo;
 extern const hkTypeInfo hkaSplineCompressedAnimationAnimationCompressionParamsTypeInfo;
 extern const hkClass hkaAnimationClass;
 extern const hkTypeInfo hkaSplineCompressedAnimationTypeInfo;
 
-static const hkInternalClassEnumItem hkaSplineCompressedAnimationTrackCompressionParamsRotationQuantizationEnumItems[] = {
-    {0, "POLAR32"},
-    {1, "THREECOMP40"},
-    {2, "THREECOMP48"},
-    {3, "THREECOMP24"},
-    {4, "STRAIGHT16"},
-    {5, "UNCOMPRESSED"},
+const hkInternalClassMember hkaSplineCompressedAnimation_TrackCompressionParamsClass_Members[] = {
+    { "rotationTolerance", 0, 0, hkClassMember::TYPE_REAL, hkClassMember::TYPE_VOID, 0, hkClassMember::FLAGS_NONE, 0, 0 },
+    { "translationTolerance", 0, 0, hkClassMember::TYPE_REAL, hkClassMember::TYPE_VOID, 0, hkClassMember::FLAGS_NONE, 4, 0 },
+    { "scaleTolerance", 0, 0, hkClassMember::TYPE_REAL, hkClassMember::TYPE_VOID, 0, hkClassMember::FLAGS_NONE, 8, 0 },
+    { "floatingTolerance", 0, 0, hkClassMember::TYPE_REAL, hkClassMember::TYPE_VOID, 0, hkClassMember::FLAGS_NONE, 12, 0 },
+    { "rotationDegree", 0, 0, hkClassMember::TYPE_UINT16, hkClassMember::TYPE_VOID, 0, hkClassMember::FLAGS_NONE, 16, 0 },
+    { "translationDegree", 0, 0, hkClassMember::TYPE_UINT16, hkClassMember::TYPE_VOID, 0, hkClassMember::FLAGS_NONE, 18, 0 },
+    { "scaleDegree", 0, 0, hkClassMember::TYPE_UINT16, hkClassMember::TYPE_VOID, 0, hkClassMember::FLAGS_NONE, 20, 0 },
+    { "floatingDegree", 0, 0, hkClassMember::TYPE_UINT16, hkClassMember::TYPE_VOID, 0, hkClassMember::FLAGS_NONE, 22, 0 },
+    { "rotationQuantizationType", 0, hkaSplineCompressedAnimationTrackCompressionParamsRotationQuantizationEnum, hkClassMember::TYPE_ENUM,
+        hkClassMember::TYPE_UINT8, 0, hkClassMember::FLAGS_NONE, 24, 0 },
+    { "translationQuantizationType", 0, hkaSplineCompressedAnimationTrackCompressionParamsScalarQuantizationEnum, hkClassMember::TYPE_ENUM,
+        hkClassMember::TYPE_UINT8, 0, hkClassMember::FLAGS_NONE, 25, 0 },
+    { "scaleQuantizationType", 0, hkaSplineCompressedAnimationTrackCompressionParamsScalarQuantizationEnum, hkClassMember::TYPE_ENUM,
+        hkClassMember::TYPE_UINT8, 0, hkClassMember::FLAGS_NONE, 26, 0 },
+    { "floatQuantizationType", 0, hkaSplineCompressedAnimationTrackCompressionParamsScalarQuantizationEnum, hkClassMember::TYPE_ENUM,
+        hkClassMember::TYPE_UINT8, 0, hkClassMember::FLAGS_NONE, 27, 0 },
 };
 
-static const hkInternalClassEnumItem hkaSplineCompressedAnimationTrackCompressionParamsScalarQuantizationEnumItems[] = {
-    {0, "BITS8"},
-    {1, "BITS16"},
-};
 
-static const hkInternalClassEnum hkaSplineCompressedAnimationTrackCompressionParamsEnums[] = {
-    {"RotationQuantization", hkaSplineCompressedAnimationTrackCompressionParamsRotationQuantizationEnumItems, 6, 0, 0},
-    {"ScalarQuantization", hkaSplineCompressedAnimationTrackCompressionParamsScalarQuantizationEnumItems, 2, 0, 0},
-};
-
-const hkClassEnum *hkaSplineCompressedAnimationTrackCompressionParamsRotationQuantizationEnum = reinterpret_cast<const hkClassEnum *>(&hkaSplineCompressedAnimationTrackCompressionParamsEnums[0]);
-const hkClassEnum *hkaSplineCompressedAnimationTrackCompressionParamsScalarQuantizationEnum = reinterpret_cast<const hkClassEnum *>(&hkaSplineCompressedAnimationTrackCompressionParamsEnums[1]);
-
-static const hkInternalClassMember hkaSplineCompressedAnimation_TrackCompressionParamsClass_Members[] = {
-    {"rotationTolerance", 0, 0, hkClassMember::TYPE_REAL, hkClassMember::TYPE_VOID, 0, 0, HK_OFFSET_OF(hkaSplineCompressedAnimation::TrackCompressionParams, m_rotationTolerance), 0},
-    {"translationTolerance", 0, 0, hkClassMember::TYPE_REAL, hkClassMember::TYPE_VOID, 0, 0, HK_OFFSET_OF(hkaSplineCompressedAnimation::TrackCompressionParams, m_translationTolerance), 0},
-    {"scaleTolerance", 0, 0, hkClassMember::TYPE_REAL, hkClassMember::TYPE_VOID, 0, 0, HK_OFFSET_OF(hkaSplineCompressedAnimation::TrackCompressionParams, m_scaleTolerance), 0},
-    {"floatingTolerance", 0, 0, hkClassMember::TYPE_REAL, hkClassMember::TYPE_VOID, 0, 0, HK_OFFSET_OF(hkaSplineCompressedAnimation::TrackCompressionParams, m_floatingTolerance), 0},
-    {"rotationDegree", 0, 0, hkClassMember::TYPE_UINT16, hkClassMember::TYPE_VOID, 0, 0, HK_OFFSET_OF(hkaSplineCompressedAnimation::TrackCompressionParams, m_rotationDegree), 0},
-    {"translationDegree", 0, 0, hkClassMember::TYPE_UINT16, hkClassMember::TYPE_VOID, 0, 0, HK_OFFSET_OF(hkaSplineCompressedAnimation::TrackCompressionParams, m_translationDegree), 0},
-    {"scaleDegree", 0, 0, hkClassMember::TYPE_UINT16, hkClassMember::TYPE_VOID, 0, 0, HK_OFFSET_OF(hkaSplineCompressedAnimation::TrackCompressionParams, m_scaleDegree), 0},
-    {"floatingDegree", 0, 0, hkClassMember::TYPE_UINT16, hkClassMember::TYPE_VOID, 0, 0, HK_OFFSET_OF(hkaSplineCompressedAnimation::TrackCompressionParams, m_floatingDegree), 0},
-    {"rotationQuantizationType", 0, 0, hkClassMember::TYPE_ENUM, hkClassMember::TYPE_UINT8, 0, 0, HK_OFFSET_OF(hkaSplineCompressedAnimation::TrackCompressionParams, m_rotationQuantizationType), 0},
-    {"translationQuantizationType", 0, 0, hkClassMember::TYPE_ENUM, hkClassMember::TYPE_UINT8, 0, 0, HK_OFFSET_OF(hkaSplineCompressedAnimation::TrackCompressionParams, m_translationQuantizationType), 0},
-    {"scaleQuantizationType", 0, 0, hkClassMember::TYPE_ENUM, hkClassMember::TYPE_UINT8, 0, 0, HK_OFFSET_OF(hkaSplineCompressedAnimation::TrackCompressionParams, m_scaleQuantizationType), 0},
-    {"floatQuantizationType", 0, 0, hkClassMember::TYPE_ENUM, hkClassMember::TYPE_UINT8, 0, 0, HK_OFFSET_OF(hkaSplineCompressedAnimation::TrackCompressionParams, m_floatQuantizationType), 0},
-};
-
-const hkClass hkaSplineCompressedAnimationTrackCompressionParamsClass(
-    "hkaSplineCompressedAnimationTrackCompressionParams",
-    0,
-    sizeof(hkaSplineCompressedAnimation::TrackCompressionParams),
-    0,
-    0,
-    reinterpret_cast<const hkClassEnum *>(hkaSplineCompressedAnimationTrackCompressionParamsEnums),
-    2,
-    reinterpret_cast<const hkClassMember *>(hkaSplineCompressedAnimation_TrackCompressionParamsClass_Members),
-    12,
-    0,
-    0,
-    0,
-    0);
 
 const hkClass &hkaSplineCompressedAnimation::TrackCompressionParams::staticClass() {
     return hkaSplineCompressedAnimationTrackCompressionParamsClass;

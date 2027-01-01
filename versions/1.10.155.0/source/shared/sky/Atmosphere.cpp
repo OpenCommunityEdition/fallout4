@@ -11,6 +11,13 @@ Atmosphere::Atmosphere() {
     bUpdateFogDistance = true;
 }
 
+Atmosphere::~Atmosphere() {
+    spFog = 0;
+    spAtmosphere = 0;
+    spSkyQuad = 0;
+    spSkyQuadNode = 0;
+}
+
 BSFogProperty *Atmosphere::GetFog() const {
     return spFog;
 }

@@ -183,16 +183,3 @@ bool hkbExtrapolatingTransitionEffect::isSyncable(hkbBehaviorGraph& behaviorGrap
     return m_toGeneratorDuration != 0.0f && HasSyncSpeed(m_toGenerator, behaviorGraph);
 }
 }   // namespace f4m_141ed6bb0
-
-// @f4 0x141ed6c50
-// hkbExtrapolatingTransitionEffect::hasToGeneratorBeenActivatedInThisFrame   hkbextrapolatingtransitioneffect.cpp:303
-namespace f4m_141ed6c60 {
-uint8_t hkbExtrapolatingTransitionEffect_hasToGeneratorBeenActivatedInThisFrame(int64_t argument1)
-{
-  if (((*(float *)(argument1 + 0x134) == 0.0) || (*(int *)(argument1 + 0x288) == 0)) &&
-     (*(char *)(argument1 + 0x2a4) == '\0')) {
-    return 1;
-  }
-  return 0;
-}
-}   // namespace f4m_141ed6c60

@@ -193,20 +193,6 @@ Value& Value::operator[](unsigned int index) {
 }
 }   // namespace f4m_14148b470
 
-// @f4 0x14148b6c0
-// Json::Value::operator[]   jsoncpp.cpp:3429
-namespace f4m_14148b6d0 {
-extern "C" unsigned long long strlen(const char* text);
-
-void* Json_Value_resolveReference(void* object, const char* begin, const char* end);
-
-// src: reasoned; passes a C string to Json_Value_resolveReference as a begin/end range (inlined strlen). Name unknown.
-void* Json_Value_op_at(void* object, const char* text)
-{
-    return Json_Value_resolveReference(object, text, text + strlen(text));
-}
-}   // namespace f4m_14148b6d0
-
 // @f4 0x14148b6e0
 // Json::Value::operator[]   jsoncpp.cpp:3423
 namespace f4m_14148b6f0 {

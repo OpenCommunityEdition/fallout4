@@ -889,19 +889,6 @@ uint64_t* BGSSoundOutput_SpeakerArrays_QArrayForChannel(uint64_t* base, uint32_t
 }
 }   // namespace f4m_1404c1730
 
-// @f4 0x1429d0870
-// `anonymous namespace'::`dynamic initializer for 'fAbsoluteMaxDistC''   bgssoundoutput.cpp:41
-namespace f4m_1429d0880 {
-extern float CELL_WIDTH_FLOAT;
-extern float DAT_142c52e94;
-extern float fAbsoluteMaxDistC_f;
-
-void init_fAbsoluteMaxDistC()
-{
-	fAbsoluteMaxDistC_f = DAT_142c52e94 * CELL_WIDTH_FLOAT;
-}
-}   // namespace f4m_1429d0880
-
 // @f4 0x1429d0890
 // `anonymous namespace'::`dynamic initializer for 'sSoundOutputFactory''   bgssoundoutput.cpp:37
 namespace f4m_1429d08a0 {

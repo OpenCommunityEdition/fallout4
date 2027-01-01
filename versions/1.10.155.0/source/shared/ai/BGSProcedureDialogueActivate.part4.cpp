@@ -780,17 +780,6 @@ void DestroyNamedEntry_1406caf60() {
 }
 }   // namespace f4m_1406caf60
 
-// @f4 0x142a58bc0
-// `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleManagerLock''   bspointerhandlemanager.h:614
-namespace f4m_142a58bd0 {
-extern uint8_t BSPointerHandleManager_HandleManagerLock;
-void* BSReadWriteLock_ctor(void*);
-
-void* init_HandleManagerLock(void) {
-    return BSReadWriteLock_ctor(&BSPointerHandleManager_HandleManagerLock);
-}
-}   // namespace f4m_142a58bd0
-
 // @f4 0x142a58c30
 // `dynamic initializer for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureDialogueParamTypes>::ProcedureTypeName''   bgsprocedure.h:361
 namespace f4m_142a58c40 {
@@ -806,22 +795,6 @@ void init_ProcedureTypeName_2() {
     atexit_f(destroy_ProcedureTypeName_2);
 }
 }   // namespace f4m_142a58c40
-
-// @f4 0x142a58c70
-// `dynamic initializer for 'BGSTypedItem<BGSAIWorldLocationRefRadius,BGSAIWorldLocation>::TypeName''   bgstypeditem.h:57
-namespace f4m_142a58c80 {
-void BSFixedString_ctor_2(void* object);
-void atexit_f(void (*callback)());
-void destroy_TypeName();
-extern uint64_t BGSTypedItem_TypeName_2;
-
-// Runs the setup routine on the static object, then hands the completion
-// callback to the registrar.
-void init_TypeName() {
-    BSFixedString_ctor_2(&BGSTypedItem_TypeName_2);
-    atexit_f(destroy_TypeName);
-}
-}   // namespace f4m_142a58c80
 
 // @f4 0x142a58cb0
 // `dynamic initializer for 'BGSTypedItem<BGSProcedureDialogueExecState,IProcedureTreeExecState>::TypeName''   bgstypeditem.h:57
@@ -1065,17 +1038,6 @@ void BSFixedString_dtor(void *object);
 
 void destroy_ProcedureTypeName_5() { BSFixedString_dtor(&BGSProcedureTyped_ProcedureTypeName_2); }
 }   // namespace f4m_142bb9770
-
-// @f4 0x142bb9780
-// `dynamic atexit destructor for 'BGSTypedItem<BGSAIWorldLocationRefRadius,BGSAIWorldLocation>::TypeName''
-namespace f4m_142bb9790 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char BGSTypedItem_TypeName_2;
-void BSFixedString_dtor(void *object);
-
-void destroy_TypeName_14() { BSFixedString_dtor(&BGSTypedItem_TypeName_2); }
-}   // namespace f4m_142bb9790
 
 // @f4 0x142bb97a0
 // `dynamic atexit destructor for 'BGSTypedItem<BGSProcedureDialogueExecState,IProcedureTreeExecState>::TypeName''

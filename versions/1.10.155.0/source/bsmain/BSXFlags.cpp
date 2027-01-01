@@ -1,9 +1,14 @@
+#include "bscore/memorymanager.h"
 #include "bsmain/bsxflags.h"
+#include "bssystem/bsfixedstring.h"
 #include "gamebryo/corelibs/nimain/nicloningprocess.h"
+#include "gamebryo/corelibs/nimain/niextradata.h"
 #include "gamebryo/corelibs/nimain/niintegerextradata.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/niobjectnet.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
+
+const BSFixedString BSXFlags::TagS("BSX");
 
 BSXFlags::BSXFlags() {
     SetName(TagS);
@@ -42,6 +47,12 @@ void BSXFlags::SaveBinary(NiStream &arStream) {
 
 bool BSXFlags::IsEqual(NiObject *apObject) {
     return NiIntegerExtraData::IsEqual(apObject);
+}
+
+NiObject *BSXFlags::CreateObject() {
+    BSXFlags *pf = new BSXFlags;
+    pf->SetName(BSFixedString::QEmptyString());
+    return pf;
 }
 
 namespace CreateNS_BSXFlags {

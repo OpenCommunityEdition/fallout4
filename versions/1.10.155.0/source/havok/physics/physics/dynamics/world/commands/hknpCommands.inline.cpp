@@ -38,11 +38,11 @@ struct __declspec(dllexport) hknpSetBodyQualityCommand;
 struct __declspec(dllexport) hknpSetBodyShapeCommand;
 struct __declspec(dllexport) hknpSetBodyTransformCommand;
 struct __declspec(dllexport) hknpSetBodyVelocityCommand;
+struct __declspec(dllexport) hknpSetMaterialFrictionCommand;
+struct __declspec(dllexport) hknpSetMaterialRestitutionCommand;
 struct __declspec(dllexport) hknpSetPointVelocityCommand;
 struct __declspec(dllexport) hknpSetWorldGravityCommand;
 struct __declspec(dllexport) hknpUpdateBodyCollisionCachesCommand;
-struct __declspec(dllexport) hknpSetMaterialFrictionCommand;
-struct __declspec(dllexport) hknpSetMaterialRestitutionCommand;
 struct __declspec(dllexport) hknpUpdateBodyFlagsCommand;
 
 #include "havok/common/base/types/hkbasetypes.h"

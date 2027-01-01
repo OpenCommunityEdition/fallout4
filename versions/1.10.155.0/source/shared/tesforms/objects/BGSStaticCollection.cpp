@@ -2,6 +2,8 @@
 #include "bsmain/xinisetting.h"
 #include "bsresource/bsresourceentry.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourceid.h"
+#include "bsshader/bsfadenode.h"
 #include "gamebryo/corelibs/nimain/ninode.h"
 #include "gamebryo/corelibs/nimain/nirtti.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
@@ -30,8 +32,22 @@ void BGSStaticCollection::RootFacade::SetRootHandle(BSResource::RHandleType<BSRe
     RootHandle = amHandle;
 }
 
+bool BGSStaticCollection::GetOrCreateBaseModel(BSResource::EntryDB<BSModelDB::DBTraits>::HandleType &aHandle, bool abMergeShapes,
+                                               bool abLOD) const {
+    typedef BSResource::EntryDB<BSModelDB::DBTraits> ModelDB;
+    BSResource::ID id;
+    GenerateNIFID(id, abMergeShapes);
+    return ModelDB::QInstance().RequestUserCreate(id, aHandle) != BSResource::EC_NONE &&
+           ModelDB::QInstance().DemandUserCreate(aHandle,
+                                                 [this, abMergeShapes, abLOD](NiPointer<NiNode> &arDest) { arDest = Build3D(abLOD, abMergeShapes); });
+}
+
 namespace {
 
 QueuedBGSStaticCollection::~QueuedBGSStaticCollection() {}
+
+void QueuedBGSStaticCollection::SetCollectionHandle(BSResource::EntryDB<BSModelDB::DBTraits>::HandleType &&arHandle) {
+    hCollectionHandle = std::move(arHandle);
+}
 
 }  // namespace

@@ -1,7 +1,10 @@
 // The inline functions and templates of headers that the original's compiler wrote out for bhkMigrationUtilFunctions.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 #ifdef BETAVERSION
+class __declspec(dllexport) bhkShapeCollection;
+class __declspec(dllexport) bhkRigidBody;
 class __declspec(dllexport) NiAVObject;
+class __declspec(dllexport) hkpCdBody;
 #endif
 
 #ifdef BETAVERSION

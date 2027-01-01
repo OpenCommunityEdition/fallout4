@@ -43,6 +43,14 @@ void NiLinColorKey::RegisterSupportedFunctions(NiAnimationKey::KeyContent eConte
     NiAnimationKey::ms_inserts[eType + eContent * 3 * 2] = Insert;
 }
 
+void NiLinColorKey::Copy(NiAnimationKey *pkNewKey, const NiAnimationKey *pkOrigKey) {
+    pkNewKey->SetTime(pkOrigKey->GetTime());
+    pkNewKey[1].SetTime(pkOrigKey[1].GetTime());
+    pkNewKey[2].SetTime(pkOrigKey[2].GetTime());
+    pkNewKey[3].SetTime(pkOrigKey[3].GetTime());
+    pkNewKey[4].SetTime(pkOrigKey[4].GetTime());
+}
+
 NiAnimationKey *NiLinColorKey::CreateArray(unsigned int uiNumKeys) {
     return new NiLinColorKey[uiNumKeys];
 }

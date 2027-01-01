@@ -7,13 +7,6 @@
 "?hkContainerHeapAllocator_s_alloc@f4m_14175ebb0@@3UAllocator@hkContainerHeapAllocator@@A": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
 "?hkMemoryRouter_s_memoryRouter@f4m_14175ebb0@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A"
 },
-"3": {
-"?hkMemoryRouter_alignedAlloc@@YAPEAXAEAVhkMemoryAllocator@@HH@Z": "?alignedAlloc@hkMemoryRouter@@SAPEAXAEAVhkMemoryAllocator@@HH@Z",
-"?hkMemoryRouter_alignedFree@@YAXAEAVhkMemoryAllocator@@PEAX@Z": "?alignedFree@hkMemoryRouter@@SAXAEAVhkMemoryAllocator@@PEAX@Z",
-"?hkSignal2_fire@@YAXPEAXPEAVhknpWorld@@PEAVhknpMotionManager@@@Z": "?fire@?$hkSignal2@PEAVhknpWorld@@PEAVhknpMotionManager@@@@QEAAXPEAVhknpWorld@@PEAVhknpMotionManager@@@Z",
-"?hkString_memCpy@@YAXPEAXPEBXH@Z": "?memCpy@hkString@@YAXPEAXPEBXH@Z",
-"?hkString_memMove@@YAXPEAXPEBXH@Z": "?memMove@hkString@@YAXPEAXPEBXH@Z"
-},
 "4": {
 "?getMotionCinfo@hknpMotionManager@f4m_14175f640@@QEBAXUhknpMotionId@2@AEAUhknpMotionCinfo@2@@Z": "?getMotionCinfo@hknpMotionManager@@QEBAXUhknpMotionId@@AEAUhknpMotionCinfo@@@Z"
 },
@@ -21,18 +14,14 @@
 "??$quickSortRecursive@UhknpMotionId@f4m_14175f500@@V?$less@UhknpMotionId@f4m_14175f500@@@hkAlgorithm@2@@hkAlgorithm@f4m_14175f500@@YAXPEAUhknpMotionId@1@HHV?$less@UhknpMotionId@f4m_14175f500@@@01@@Z": "??$quickSortRecursive@UhknpMotionId@@V?$less@UhknpMotionId@@@hkAlgorithm@@@hkAlgorithm@@YAXPEAUhknpMotionId@@HHV?$less@UhknpMotionId@@@0@@Z",
 "?addActiveMotion@hknpMotionManager@f4m_14175fd10@@QEAAXAEAUhknpMotion@2@UhknpMotionId@2@@Z": "?addActiveMotion@hknpMotionManager@@QEAAXAEAVhknpMotion@@UhknpMotionId@@@Z",
 "?buildSolverIdToMotionIdMap@hknpMotionManager@f4m_14175f840@@QEAAXAEAV?$hknpGrid@UhknpIdxRange@f4m_14175f840@@@2@AEAV?$hkArray@UhknpMotionId@f4m_14175f840@@UhkContainerHeapAllocator@@@@@Z": "?buildSolverIdToMotionIdMap@hknpMotionManager@@QEAAXAEAV?$hknpGrid@UhknpIdxRange@@@@AEAV?$hkArray@UhknpMotionId@@UhkContainerHeapAllocator@@@@@Z",
-"?calcNumActiveMotions@hknpMotionManager@f4m_14175f750@@QEBAHXZ": "?calcNumActiveMotions@hknpMotionManager@@QEBAHXZ",
 "?calcNumActiveMotions@hknpMotionManager@f4m_14175f840@@QEBAHXZ": "?calcNumActiveMotions@hknpMotionManager@@QEBAHXZ",
 "?deleteMarkedMotions@hknpMotionManager@f4m_14175f480@@QEAAHXZ": "?deleteMarkedMotions@hknpMotionManager@@QEAAHXZ",
-"?getCellIdxImpl@hknpDynamicSpaceSplitter@f4m_14175f280@@QEBAXAEBVhkVector4f@@PEAH@Z": "?getCellIdxImpl@hknpDynamicSpaceSplitter@@QEBAXAEBVhkVector4f@@PEAH@Z",
-"?getCellIdxImpl@hknpGridSpaceSplitter@f4m_14175f280@@QEBAXAEBVhkVector4f@@PEAH@Z": "?getCellIdxImpl@hknpGridSpaceSplitter@@QEBAXAEBVhkVector4f@@PEAH@Z",
 "?hkArrayBase_setSize@hkArrayBase_1417607b0@f4m_1417607b0@@QEAAXAEAUhkMemoryAllocator_1417607b0@2@H@Z": "?_setSize@?$hkArrayBase@UCellData@hknpMotionManager@@@@QEAAXAEAVhkMemoryAllocator@@H@Z",
 "?hkArrayUtil_construct@f4m_14175fe20@@YAXPEA_KH@Z": "??$construct@UCellData@hknpMotionManager@@@hkArrayUtil@@SAXPEAUCellData@hknpMotionManager@@HU?$TraitBool@$0A@@hkTrait@@@Z",
 "?hkContainerHeapAllocator_s_alloc@f4m_14175f840@@3UAllocator@hkContainerHeapAllocator@@A": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
 "?hkContainerHeapAllocator_s_alloc@f4m_14175fd10@@3PAEA": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
 "?hknpMotionManager_ctor@f4m_14175eb70@@YAPEAUBounds_14175eb70@1@PEAU21@@Z": "??0hknpMotionManager@@QEAA@XZ",
 "?initialize@hknpMotionManager@f4m_14175ece0@@QEAAXPEAVhknpMotion@2@HPEAVhknpBodyManager@2@AEAVhknpSpaceSplitter@2@@Z": "?initialize@hknpMotionManager@@QEAAXPEAVhknpMotion@@HPEAVhknpBodyManager@@AEAVhknpSpaceSplitter@@@Z",
-"?initializeMotion@hknpMotionManager@f4m_14175f280@@QEBAXPEIAVhknpMotion@2@AEBUhknpMotionCinfo@2@AEBVhknpSpaceSplitter@2@@Z": "?initializeMotion@hknpMotionManager@@QEBAXPEIAVhknpMotion@@AEBUhknpMotionCinfo@@AEBVhknpSpaceSplitter@@@Z",
 "?markMotionForDeletion@hknpMotionManager@f4m_14175f400@@QEAAXUhknpMotionId@2@@Z": "?markMotionForDeletion@hknpMotionManager@@QEAAXUhknpMotionId@@@Z",
 "?rebuildFreeList@hknpMotionManager@f4m_14175f500@@QEAAXXZ": "?rebuildFreeList@hknpMotionManager@@QEAAXXZ",
 "?relocateMotionBuffer@hknpMotionManager@f4m_14175ece0@@QEAA?AVhkBool@@PEAVhknpMotion@2@I@Z": "?relocateMotionBuffer@hknpMotionManager@@QEAA?AVhkBool@@PEAVhknpMotion@@I@Z",

@@ -22,20 +22,6 @@
 "?SendUIMessage@BSUIMessageData@f4m_14204f590@@SAXAEBVBSFixedString@2@W4UI_MESSAGE_TYPE@2@I@Z": "?SendUIMessage@BSUIMessageData@@SAXAEBVBSFixedString@@W4UI_MESSAGE_TYPE@@I@Z",
 "?etMemContextS@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
 },
-"4": {
-"??$AddMessage@VBSUIMessageData@f4m_14204fa20@@@UIMessageQueue@f4m_14204fa20@@QEAAXAEBVBSFixedString@1@W4UI_MESSAGE_TYPE@1@AEAV?$unique_ptr@VBSUIMessageData@f4m_14204fa20@@U?$default_delete@VBSUIMessageData@f4m_14204fa20@@@std@@@std@@@Z": "??$AddMessage@VBSUIMessageData@@@UIMessageQueue@@QEAAXAEBVBSFixedString@@W4UI_MESSAGE_TYPE@@AEAV?$unique_ptr@VBSUIMessageData@@U?$default_delete@VBSUIMessageData@@@std@@@std@@@Z",
-"??0BSFixedString@f4m_14204fa20@@QEAA@XZ": "??0BSFixedString@@QEAA@XZ",
-"??0UIMessage@f4m_14204fa20@@IEAA@XZ": "??0UIMessage@@IEAA@XZ",
-"??4BSFixedString@f4m_14204fa20@@QEAAAEAV01@AEBV01@@Z": "??4BSFixedString@@QEAAAEAV0@AEBV0@@Z",
-"??_7BSUIMessageData@f4m_14204fa20@@6B@": "??_7BSUIMessageData@@6B@",
-"?Allocate@MemoryManager@f4m_14204fa20@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
-"?DAT_1438cc980@f4m_14204fa20@@3PADA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@f4m_14204fa20@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?DAT_1458d0ac8@f4m_14204fa20@@3PEAVUIMessageQueue@1@EA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VUIMessageQueue@@U?$BSTSingletonSDMOpStaticBuffer@VUIMessageQueue@@@@@@@@CAAEAPEAVUIMessageQueue@@XZ@4PEAV3@EA",
-"?SendUIStringFloatMessage@BSUIMessageData@f4m_14204fa20@@SAXAEBVBSFixedString@2@W4UI_MESSAGE_TYPE@2@0M@Z": "?SendUIStringFloatMessage@BSUIMessageData@@SAXAEBVBSFixedString@@W4UI_MESSAGE_TYPE@@0M@Z",
-"?UpdateInitState@MemoryManager@f4m_14204fa20@@KAXPEADPEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?etMemContextS@f4m_14204fa20@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
-},
 "5": {
 "??$AddMessage@VBSUIMessageData@f4m_14204f7c0@@@UIMessageQueue@f4m_14204f7c0@@QEAAXAEBVBSFixedString@1@W4UI_MESSAGE_TYPE@1@AEAV?$unique_ptr@VBSUIMessageData@f4m_14204f7c0@@U?$default_delete@VBSUIMessageData@f4m_14204f7c0@@@std@@@std@@@Z": "??$AddMessage@VBSUIMessageData@@@UIMessageQueue@@QEAAXAEBVBSFixedString@@W4UI_MESSAGE_TYPE@@AEAV?$unique_ptr@VBSUIMessageData@@U?$default_delete@VBSUIMessageData@@@std@@@std@@@Z",
 "??0BSFixedString@f4m_14204f7c0@@QEAA@XZ": "??0BSFixedString@@QEAA@XZ",

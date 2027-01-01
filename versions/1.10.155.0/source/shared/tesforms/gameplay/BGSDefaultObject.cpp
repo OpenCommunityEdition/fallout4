@@ -39,6 +39,8 @@ OBJECT_CATEGORY_TYPE DefaultObjectFormFactory::GetObjectCategory() const {
     return CATEGORY_MISC;
 }
 
+DefaultObjectFormFactory DOFactory;
+
 }  // namespace
 
 void BGSDefaultObject::ClearDataComponent() {

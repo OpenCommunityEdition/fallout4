@@ -7,8 +7,8 @@ struct __declspec(dllexport) hkpLinLimitConstraintAtom;
 struct __declspec(dllexport) hkpLinMotorConstraintAtom;
 class __declspec(dllexport) hkpPrismaticConstraintData;
 struct __declspec(dllexport) hkpConstraintAtom;
-struct __declspec(dllexport) hkpSetLocalTransformsConstraintAtom;
 class __declspec(dllexport) hkpConstraintData;
+struct __declspec(dllexport) hkpSetLocalTransformsConstraintAtom;
 
 #include <xmmintrin.h>
 #include "havok/common/base/math/functions/hkmathfuncs.h"

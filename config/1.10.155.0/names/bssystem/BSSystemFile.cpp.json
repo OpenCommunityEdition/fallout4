@@ -1,18 +1,7 @@
 {
 "3": {
-"??_7BSSystemFileAsyncFunctor@f4m_141b472f0@@6B@": "??_7BSSystemFileAsyncFunctor@@6B@",
-"?DAT_1438cc980@f4m_141b472f0@@3VMemoryManager@@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@f4m_141b472f0@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
 "?Deallocate@MemoryManager@@QEAAXPEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
 "?Dispatch@f4m_141b46fc0@@YA_NPEAXII@Z": "?InvokeErrorCallback@BSSystemFile@@SA_NPEBDW4FileOperation@1@H@Z",
-"?ErrorCallbackLock_f@f4m_142aee050@@3PAEA": "ErrorCallbackLock",
-"?ErrorCallbackLock_f@f4m_142bfdd50@@3U_RTL_CRITICAL_SECTION@1@A": "ErrorCallbackLock",
-"?MemoryManager_UpdateInitState@f4m_141b472f0@@YAXPEAVMemoryManager@@PEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?ScalarDeletingDestructor@f4m_141b472f0@@YAPEAXPEAVBSSystemFileAsyncFunctor@1@I@Z": "??_EBSSystemFileAsyncFunctor@@UEAAPEAXI@Z",
-"?atexit_f@f4m_142aee050@@YAXP6AXXZ@Z": "atexit",
-"?destroy_ErrorCallbackLock@f4m_142aee050@@3PAEA": "`anonymous namespace'::`dynamic atexit destructor for 'ErrorCallbackLock''",
-"?destroy_ErrorCallbackLock_2@f4m_142bfdd50@@YAXXZ": "`anonymous namespace'::`dynamic atexit destructor for 'ErrorCallbackLock''",
-"?init_ErrorCallbackLock@f4m_142aee050@@YAXXZ": "`anonymous namespace'::`dynamic initializer for 'ErrorCallbackLock''",
 "BSSystemFile_DoSeek": "?DoSeek@BSSystemFile@@AEBA?AW4ErrorCode@1@_JW4SeekMode@1@AEA_K@Z",
 "BSSystemFile_DoSetEndOfFile": "?DoSetEndOfFile@BSSystemFile@@AEBA?AW4ErrorCode@1@XZ",
 "BSSystemFile_spErrorCallback": "?spErrorCallback@BSSystemFile@@0P6A_NPEBDW4FileOperation@1@H@ZEA",

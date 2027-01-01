@@ -7,33 +7,6 @@
 #include <new>
 #include "MemoryManager.h"
 
-// @f4 0x141b16940
-// BSTSmallIndexScatterTableUtil::RoundUp   bstsmallindexscattertable.cpp:79
-namespace f4m_141b16950 {
-// Rounds value up to the next power of two (a power of two is returned unchanged).  src: reasoned name
-unsigned int RoundUpToPowerOfTwo(unsigned int value)
-{
-    --value;
-    value |= value >> 1;
-    value |= value >> 2;
-    value |= value >> 4;
-    value |= value >> 8;
-    value |= value >> 16;
-    return value + 1;
-}
-}   // namespace f4m_141b16950
-
-// @f4 0x141b16970
-// BSTSmallIndexScatterTableUtil::InitializeToUnoccupied   bstsmallindexscattertable.cpp:25
-namespace f4m_141b16980 {
-// Reasoned: fills a run of 32-bit values with -1.
-void BSTSmallIndexScatterTableUtil_InitializeToUnoccupied(uint32_t* values, uint32_t count)
-{
-    for (uint32_t i = 0; i < count; ++i)
-        values[i] = 0xFFFFFFFF;
-}
-}   // namespace f4m_141b16980
-
 // @f4 0x141b169a0
 // BSTSmallIndexScatterTableUtil::ResizeTable   bstsmallindexscattertable.cpp:51
 namespace f4m_141b169b0 {
@@ -122,24 +95,3 @@ uint32_t* BSTSmallIndexScatterTableUtil_NewTable(uint32_t count)
     return data;
 }
 }   // namespace f4m_141b16ab0
-
-// @f4 0x141b16b10
-// BSTSmallIndexScatterTableUtil::DeleteTable   bstsmallindexscattertable.cpp:44
-namespace f4m_141b16b20 {
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint32_t DAT_1438cce00;
-extern "C" void* DAT_1438cc980;
-extern "C" char BSTSmallIndexScatterTableUtil_uiInvalidTableA;
-
-extern "C" void BSTSmallIndexScatterTableUtil_DeleteTable(void* self)
-{
-    if (self == &BSTSmallIndexScatterTableUtil_uiInvalidTableA) {
-        return;
-    }
-    if (DAT_1438cce00 != 2U) {
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-    }
-    MemoryManager_Deallocate(&DAT_1438cc980, self, false);
-}
-}   // namespace f4m_141b16b20

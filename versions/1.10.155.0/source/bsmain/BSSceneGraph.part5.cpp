@@ -224,40 +224,6 @@ void BSSceneGraph::SetCameraScene()
 }
 }   // namespace f4m_141cde720
 
-// @f4 0x141cde7a0
-// BSSceneGraph::GetFarDistance   bsscenegraph.cpp:137
-namespace f4m_141cde7b0 {
-extern float DAT_142d3ddc4;
-extern float DAT_14384e918;
-extern float DAT_14384e900;
-extern float DAT_14384e930;
-
-struct Object_141cde7b0
-{
-    char pad00[0x158];
-    uint8_t flag;                
-};
-
-float BSSceneGraph_GetFarDistance(Object_141cde7b0* object)
-{
-    if (object->flag != 0)
-        return DAT_142d3ddc4;
-
-    return (DAT_14384e918 - DAT_14384e900) * DAT_14384e930 + DAT_14384e900;
-}
-}   // namespace f4m_141cde7b0
-
-// @f4 0x141cde7e0
-// BSSceneGraph::GetNearDistance   bsscenegraph.cpp:156
-namespace f4m_141cde7f0 {
-extern float DAT_14384e948;
-
-float BSSceneGraph_GetNearDistance()
-{
-    return DAT_14384e948;
-}
-}   // namespace f4m_141cde7f0
-
 // @f4 0x141cde9a0
 // BSSceneGraph::`scalar deleting destructor'
 namespace f4m_141cde9b0 {

@@ -1,5 +1,6 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hkpSaveContactPointsUtil.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) hkpSerializedTrack1nInfo;
 class __declspec(dllexport) hkpSerializedAgentNnEntry;
 class __declspec(dllexport) hkpSerializedSubTrack1nInfo;
 
@@ -78,3 +79,8 @@ template int hkArrayBase<hkpSerializedSubTrack1nInfo *>::getSize() const;
 
 template void hkArray<hkpSerializedSubTrack1nInfo *, hkContainerHeapAllocator>::pushBack(hkpSerializedSubTrack1nInfo *const &);
 template void hkArray<hkContactPoint, hkContainerHeapAllocator>::setSize(int);
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(hkpSaveContactPointsUtil::EntitySelector *p) { p->hkpSaveContactPointsUtil::EntitySelector::~EntitySelector(); }
+#pragma inline_depth()

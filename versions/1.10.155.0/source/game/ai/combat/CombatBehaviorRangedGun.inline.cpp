@@ -9,7 +9,6 @@ class __declspec(dllexport) AITimer;
 class __declspec(dllexport) CombatAimController;
 class __declspec(dllexport) CombatBehaviorAccessors;
 class __declspec(dllexport) CombatAnimatedPath;
-class __declspec(dllexport) CombatState;
 class __declspec(dllexport) ActorState;
 class __declspec(dllexport) CombatAnimationEvent;
 class __declspec(dllexport) Actor;
@@ -65,7 +64,6 @@ class __declspec(dllexport) CombatController;
 #include "game/ai/combat/combatpathingrequest.h"
 #include "game/ai/combat/combatptr.h"
 #include "game/ai/combat/combatstate.h"
-#include "game/ai/combat/combatthreatmap.h"
 #include "game/savegame/buffers/bgsloadformbuffer.h"
 #include "game/savegame/buffers/bgsloadgamebuffer.h"
 #include "game/savegame/buffers/bgssaveformbuffer.h"
@@ -320,6 +318,7 @@ template BSFixedString const & CombatBehaviorTreeNodeObjectBase<CombatBehaviorGu
 template CombatBehaviorContextGun * CombatBehaviorContext<CombatBehaviorContextGun>::GetContext();
 template CombatBehaviorContextGun * CombatBehaviorContextChild<CombatBehaviorContextGun, CombatBehaviorAction>::GetContext() const;
 template BSTTuple<unsigned int, CombatBehaviorThread *> const & BSTArray<BSTTuple<unsigned int, CombatBehaviorThread *>, BSTArrayHeapAllocator>::GetLast() const;
+template struct Emit<AITimeStamp (CombatState::*)(), &CombatState::GetLastAttackTimeStamp>;
 template unsigned int CombatBehaviorStaticBlackboardBase<CombatBehaviorContextGun, CombatBehaviorContextBase>::GetMemberSize();
 template unsigned int CombatBehaviorContext<CombatBehaviorContextGun>::GetObjectExtraSize();
 template BSFixedString const & CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<CombatBehaviorFunc1<bool (*)(float), CombatBehaviorExpression<CombatBehaviorFunc1<float (*)(Actor *), CombatBehaviorTree::CombatBehaviorAttacker>>>>>::GetType() const;
@@ -346,7 +345,11 @@ template CombatStaticBlackboardMemberArray<CombatBehaviorStaticBlackboardBase<Co
 template CombatStaticBlackboardMemberBase const * CombatStaticBlackboardMemberArray<CombatBehaviorStaticBlackboardBase<CombatBehaviorContextGun, CombatBehaviorContextBase>>::QMember(unsigned int) const;
 template unsigned int CombatStaticBlackboardMemberArray<CombatBehaviorStaticBlackboardBase<CombatBehaviorContextGun, CombatBehaviorContextBase>>::QMemberCount() const;
 template unsigned int CombatStaticBlackboardMemberArray<CombatBehaviorStaticBlackboardBase<CombatBehaviorContextGun, CombatBehaviorContextBase>>::QMemberSize() const;
+template struct Emit<bool (CombatState::*)() const, &CombatState::QTarget360LOS>;
+template struct Emit<bool (CombatState::*)() const, &CombatState::QTargetConfirmed>;
 template struct Emit<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > (CombatController::*)() const, &CombatController::QTargetHandle>;
+template struct Emit<bool (CombatState::*)() const, &CombatState::QTargetLOS>;
+template struct Emit<AITimeStamp (CombatState::*)() const, &CombatState::QTargetLastObstructedTimeStamp>;
 template struct Emit<const BGSObjectInstanceT<TESObjectWEAP> & (CombatBehaviorContextGun::*)() const, &CombatBehaviorContextGun::QWeapon>;
 template void NiPointer<CombatBehaviorResource>::Release(CombatBehaviorResource *);
 template void CombatBehaviorChildSelector<IndexChildSelector>::SaveGame(BGSSaveFormBuffer *) const;
@@ -394,9 +397,4 @@ template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorGunReload>::Display
 template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorGunSuppressiveBurstFire>::DisplayDebugText(CombatBehaviorThread const *, CombatDebugText const &) const;
 template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorGunSuppressiveFire>::DisplayDebugText(CombatBehaviorThread const *, CombatDebugText const &) const;
 template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorGunSuppressiveFireCharge>::DisplayDebugText(CombatBehaviorThread const *, CombatDebugText const &) const;
-template struct Emit<AITimeStamp (CombatState::*)(), &CombatState::GetLastAttackTimeStamp>;
-template struct Emit<bool (CombatState::*)() const, &CombatState::QTarget360LOS>;
-template struct Emit<bool (CombatState::*)() const, &CombatState::QTargetConfirmed>;
-template struct Emit<bool (CombatState::*)() const, &CombatState::QTargetLOS>;
-template struct Emit<AITimeStamp (CombatState::*)() const, &CombatState::QTargetLastObstructedTimeStamp>;
 #endif

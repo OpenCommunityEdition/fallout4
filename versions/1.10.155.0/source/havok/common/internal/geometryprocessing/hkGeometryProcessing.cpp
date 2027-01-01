@@ -1,11 +1,15 @@
+#include <xmmintrin.h>
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
+#include "havok/common/base/math/matrix/hktransformf.h"
+#include "havok/common/base/math/vector/hksimdfloat32.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
 #include "havok/common/base/types/geometry/hkgeometry.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/internal/geometryprocessing/hkgeometryprocessing.h"
 #include "havok/common/internal/geometryprocessing/hkgeometryprocessing.local.h"
 #include "havok/common/internal/geometryprocessing/indexedmesh/hkgpindexedmesh.h"
+#include "havok/common/internal/geometryprocessing/mesh/hkgpmesh.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 
 hkGeometryProcessingInternals::HashedEdgeValue::HashedEdgeValue() : m_a(-1), m_b(-1), m_c(-1) {}
@@ -40,6 +44,13 @@ bool hkGeometryProcessing::generateRandomDistribution(const hkGeometry &arGeomet
 }
 
 void hkGeometryProcessing::wrapOctahedronCoordinates(hkVector4f &arVector4f) {}
+
+void hkGeometryProcessing::weldVertices(hkGeometry &target) {
+    hkgpMesh context;
+    context.appendFromGeometry(target, *reinterpret_cast<const hkTransformf *>(&g_vectorfConstants[29]), -1, false, false);
+    target.clear();
+    context.appendToGeometry(target, false);
+}
 
 hkBool hkGeometryProcessing::isGeometryClosed(const hkGeometry &arGeometry) {
     hkgpIndexedMesh kHkgpIndexedMesh;

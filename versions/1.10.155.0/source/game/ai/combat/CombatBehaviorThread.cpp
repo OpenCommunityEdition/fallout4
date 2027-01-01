@@ -90,6 +90,11 @@ void CombatBehaviorThread::PushStackFrame() {
     StackFrameArray.Add(pCurrentNode, Stack.QSize());
 }
 
+void CombatBehaviorThread::PopStackFrame() {
+    StackFrameArray.RemoveLast();
+    uiStackPosition = !StackFrameArray.QEmpty() ? StackFrameArray.GetLast().Second : 0;
+}
+
 void CombatBehaviorThread::Save(BGSSaveFormBuffer *apSaveGameBuffer, CombatBehaviorThread *apThread) {
     unsigned int uiStartVariableSizedValue = apSaveGameBuffer->StartVariableSizedValue();
     unsigned int uiDataSize = apSaveGameBuffer->GetDataSize();

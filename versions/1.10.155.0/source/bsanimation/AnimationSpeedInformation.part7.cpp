@@ -321,30 +321,6 @@ bool AnimationSpeedInformation_GetContourForStateMachine(Container_1416ebd40* co
 }
 }   // namespace f4m_1416ebd40
 
-// @f4 0x1416ebdd0
-// SaveLoadBinaryHelpers::LoadFixedString   animationspeedinformation.cpp:441
-namespace f4m_1416ebde0 {
-void LoadStringHelper_f();
-
-void SaveLoadBinaryHelpers_LoadFixedString(void)
-{
-    LoadStringHelper_f();
-    return;
-}
-}   // namespace f4m_1416ebde0
-
-// @f4 0x1416ebde0
-// SaveLoadBinaryHelpers::LoadStringA   animationspeedinformation.cpp:448
-namespace f4m_1416ebdf0 {
-void LoadStringHelper_2();
-
-void SaveLoadBinaryHelpers_LoadStringA(void)
-{
-    LoadStringHelper_2();
-    return;
-}
-}   // namespace f4m_1416ebdf0
-
 // @f4 0x1416ecad0
 // BSTObjectArena<AnimationSpeedInformationTypes::AnimationStateAdjustment,BSTObjectArenaScrapAlloc,16>::ForEach<<lambda_a63e848dcaa8a94aa4b04579832c7671> >   bstobjectarena.h:401
 namespace f4m_1416ecae0 {
@@ -603,15 +579,3 @@ void AllocatorArray::BSScrapArray_dtor()
     BSTArrayBase_dtor(&count);
 }
 }   // namespace f4m_1416ed7e0
-
-// @f4 0x142ae0d70
-// `anonymous namespace'::`dynamic initializer for 'fMaxDirectionAngleDifferenceToConsiderForSpeedSC''   animationspeedinformation.cpp:18
-namespace f4m_142ae0d80 {
-extern float DEG_90_f;
-extern float fMaxDirectionAngleDifferenceToConsiderForSpeedSC_f;
-
-void init_fMaxDirectionAngleDifferenceToConsiderForSpeedSC()
-{
-    fMaxDirectionAngleDifferenceToConsiderForSpeedSC_f = DEG_90_f;
-}
-}   // namespace f4m_142ae0d80

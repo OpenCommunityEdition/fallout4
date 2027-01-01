@@ -133,6 +133,11 @@ void CombatBehaviorContextGun::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
     GunStateUpdateTimer.LoadGame(apLoadGameBuffer);
 }
 
+void CombatBehaviorGunBurstFire::Exit() {
+    if (FireTimer.IsSet())
+        GetContext()->StopFiring();
+}
+
 void CombatBehaviorGunBurstFire::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) const {
     UpdateTimer.SaveGame(apSaveGameBuffer);
     FireTimer.SaveGame(apSaveGameBuffer);
@@ -143,6 +148,10 @@ void CombatBehaviorGunBurstFire::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
     UpdateTimer.LoadGame(apLoadGameBuffer);
     FireTimer.LoadGame(apLoadGameBuffer);
     CooldownTimer.LoadGame(apLoadGameBuffer);
+}
+
+void CombatBehaviorGunFire::Exit() {
+    GetContext()->StopFiring();
 }
 
 void CombatBehaviorGunFire::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) const {

@@ -9,105 +9,6 @@
 #include "NiPointer.h"
 #include "BSTArray.h"
 
-// @f4 0x14059edb0
-// BGSScenePhase::Load   bgsscenephase.cpp:119
-namespace f4m_14059edc0 {
-// Reads one scene phase from a plugin file: its start and completion conditions, flags and quest stages, until
-// the phase's end marker.
-
-// src: PC_PDB_2019 (enum name)
-enum CHUNK_ID {
-    kConditionChunk = 0x41445443,   // CTDA
-    kFlagsChunk = 0x4D414E46,       // FNAM
-    kPhaseEndChunk = 0x4D414E48,    // HNAM
-    kQuestStagesChunk = 0x53514353, // SCQS
-    kNextChunk = 0x5458454E         // NEXT
-};
-
-// A plugin file being loaded.  src: PC_PDB_2019 (class name)
-class TESFile {
-public:
-    // src: PC_PDB_2019 0x1401316e0
-    CHUNK_ID GetTESChunk();
-    // src: PC_PDB_2019 0x140131730
-    bool NextChunk();
-    // src: PC_PDB_2019 0x1401317f0
-    bool GetChunkData(void* data, uint32_t size);
-};
-
-// src: PC_PDB_2019 (class name)
-class TESCondition {
-public:
-    // src: PC_PDB_2019 0x14072aa30
-    void Load(TESFile* apFile);
-
-    void* head;  // 00  src: reasoned name
-};
-
-// src: PC_PDB_2019 (struct name)
-struct SCENE_QUESTSTAGEDATA {
-    // src: PC_PDB_2019 0x14058a540
-    SCENE_QUESTSTAGEDATA();
-
-    uint16_t startStage;     // 00  src: reasoned name
-    uint16_t completeStage;  // 02  src: reasoned name
-};
-
-// src: PC_PDB_2019 (class name)
-class BGSScenePhase {
-public:
-    // src: PC_PDB_2019 0x14059edc0
-    bool Load(TESFile* apFile);
-    // src: PC_PDB_2019 0x14059f280
-    void SetQuestStages(uint16_t aStartStage, uint16_t aCompleteStage);
-
-    TESCondition startConditions;     // 00  src: reasoned name
-    TESCondition completeConditions;  // 08  src: reasoned name
-    uint16_t flags;                   // 10  src: reasoned name
-};
-
-// src: PC_PDB_2019 0x14059edc0
-bool BGSScenePhase::Load(TESFile* apFile)
-{
-    uint32_t conditionSet = 0;
-    bool result = true;
-    bool done = false;
-    while (!done && result) {
-        apFile->NextChunk();
-        switch (apFile->GetTESChunk()) {
-        case kPhaseEndChunk:
-            done = true;
-            break;
-        case 0:
-            result = false;
-            break;
-        case kConditionChunk:
-            if (conditionSet) {
-                completeConditions.Load(apFile);
-            } else {
-                startConditions.Load(apFile);
-            }
-            break;
-        case kFlagsChunk:
-            apFile->GetChunkData(&flags, 2);
-            break;
-        case kQuestStagesChunk: {
-            SCENE_QUESTSTAGEDATA data;
-            apFile->GetChunkData(&data, 4);
-            SetQuestStages(data.startStage, data.completeStage);
-            break;
-        }
-        case kNextChunk:
-            if (!conditionSet) {
-                conditionSet = 1;
-            }
-            break;
-        }
-    }
-    return result;
-}
-}   // namespace f4m_14059edc0
-
 // @f4 0x14059eeb0
 // BGSScenePhase::InitItem   bgsscenephase.cpp:195
 namespace f4m_14059eec0 {
@@ -272,56 +173,6 @@ void BGSScenePhase::Copy(BGSScenePhase* apCopy)
     SetQuestStages(stages.stage, stages.idx);
 }
 }   // namespace f4m_14059ef90
-
-// @f4 0x14059f1c0
-// BGSScenePhase::GetQuestStages   bgsscenephase.cpp:232
-namespace f4m_14059f1d0 {
-// Hash map at 0x143714c10: capacity +0x04, end sentinel +0x10, entry array +0x20.
-extern unsigned char g_143714c14[]; // unsigned int capacity (power of two)
-extern unsigned char g_143714c20[]; // Entry* end-of-chain sentinel
-extern unsigned char g_143714c30[]; // Entry* bucket array
-void SCENE_QUESTSTAGEDATA_ctor(int* outDefault);
-void BSCRC32_GenerateCRC(int* outHash, __int64 key, int seed);
-
-struct Entry {
-    __int64 key;        // +0x00
-    unsigned int value; // +0x08
-    int pad;            // +0x0C
-    Entry* next;        // +0x10
-};
-struct It { Entry* e; Entry* end; };
-
-inline It Find(__int64 key, unsigned int hash)
-{
-    It r; r.e = 0; r.end = 0;
-    Entry* entries = *(Entry**)g_143714c30;
-    if (!entries) return r;
-    Entry* e = &entries[(*(unsigned int*)g_143714c14 - 1) & hash];
-    if (!e || !e->next) return r;
-    Entry* sentinel = *(Entry**)g_143714c20;
-    do {
-        if (e->key == key) { r.e = e; return r; }
-        e = e->next;
-    } while (e && e != sentinel);
-    return r;
-}
-
-int BGSScenePhase_GetQuestStages(__int64 form, unsigned short* outLow, unsigned short* outHigh)
-{
-    __int64 key = form; // Q14: copying the parameter frees its home slot for the locals below
-    int hash;
-    int defaultValue;
-    SCENE_QUESTSTAGEDATA_ctor(&defaultValue);
-    BSCRC32_GenerateCRC(&hash, key, 0);
-
-    It it = Find(key, hash);
-    unsigned int value = it.e ? it.e->value : defaultValue;
-
-    *outLow = (unsigned short)value;
-    *outHigh = (unsigned short)(value >> 16);
-    return value >> 16;
-}
-}   // namespace f4m_14059f1d0
 
 // @f4 0x14059f270
 // BGSScenePhase::SetQuestStages   bgsscenephase.cpp:248
@@ -950,23 +801,6 @@ bool Object_1405a0ad0::ScenePhaseResultsCallBack_Save(Storage_1405a0ad0* a_stora
 }
 }   // namespace f4m_1405a0ad0
 
-// @f4 0x1429d5490
-// `dynamic initializer for '`anonymous namespace'::ScenePhaseResultsCallBack::sCallbackTypeC''   bgsscenephase.cpp:85
-namespace f4m_1429d54a0 {
-class BSFixedString;
-
-extern BSFixedString DAT_1459daae0;
-extern void BSFixedString_ctor(BSFixedString* value, const char* text);
-extern void destroy_sCallbackTypeC();
-extern int atexit_f(void (*cleanup)());
-
-void init_sCallbackTypeC()
-{
-    BSFixedString_ctor(&DAT_1459daae0, "ScenePhaseResults");
-    atexit_f(destroy_sCallbackTypeC);
-}
-}   // namespace f4m_1429d54a0
-
 // @f4 0x1429d54c0
 // ScenePhaseInternal::`dynamic initializer for 'AllQuestStageDataMap''   bgsscenephase.cpp:92
 namespace f4m_1429d54d0 {
@@ -1003,17 +837,6 @@ void init_sScenPhaseResultsCallbackFactory()
     atexit_f(destroy_sScenPhaseResultsCallbackFactory);
 }
 }   // namespace f4m_1429d55b0
-
-// @f4 0x142b6e0a0
-// `dynamic atexit destructor for '`anonymous namespace'::ScenePhaseResultsCallBack::sCallbackTypeC''
-namespace f4m_142b6e0b0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char DAT_1459daae0;
-void BSFixedString_dtor(void *object);
-
-void destroy_sCallbackTypeC() { BSFixedString_dtor(&DAT_1459daae0); }
-}   // namespace f4m_142b6e0b0
 
 // @f4 0x142b6e0b0
 // ScenePhaseInternal::`dynamic atexit destructor for 'AllQuestStageDataMap''

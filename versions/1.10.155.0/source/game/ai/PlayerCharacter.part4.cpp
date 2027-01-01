@@ -208,53 +208,6 @@ float PlayerCharacter::GetDialogueViewingOffsetAngle()
 }
 }   // namespace f4m_140ea28c0
 
-// @f4 0x140ea6ae0
-// PlayerCharacter::GetHeading   playercharacter.cpp:7863
-namespace f4m_140ea6af0 {
-extern "C" float Actor_GetHeading(void* self);
-extern "C" float fmodf_f(float x, float y);
-extern "C" float DEG_360;
-
-struct Obj_140ea6af0 {
-    uint8_t unk00[0xBC0];
-    float unkBC0;
-};
-
-extern "C" float PlayerCharacter_GetHeading(Obj_140ea6af0* self)
-{
-    float v = Actor_GetHeading(self);
-    v += self->unkBC0;
-    float r = fmodf_f(v, DEG_360);
-    if (r < 0.0f) {
-        r += DEG_360;
-    }
-    return r;
-}
-}   // namespace f4m_140ea6af0
-
-// @f4 0x140eb0250
-// PlayerCharacter::ModGrabUserRotation   playercharacter.cpp:10074
-namespace f4m_140eb0260 {
-extern "C" float fmodf_f(float x, float y);
-extern "C" float DEG_360;
-
-struct Cls_140eb0260 {
-    uint8_t unk00[0xb50];
-    float f0b50[1];
-};
-
-extern "C" void PlayerCharacter_ModGrabUserRotation(Cls_140eb0260* self, uint8_t index, float delta)
-{
-    float period = DEG_360;
-    float v = delta + self->f0b50[index];
-    float r = fmodf_f(v, period);
-    if (r < 0.0f) {
-        r = r + DEG_360;
-    }
-    self->f0b50[index] = r;
-}
-}   // namespace f4m_140eb0260
-
 // @f4 0x140eb1e30
 // PlayerCharacter::IsStandingOnFurniture   playercharacter.cpp:10969
 namespace f4m_140eb1e40 {

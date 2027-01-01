@@ -413,34 +413,6 @@ void TESQuest_ForEachRefInCollection_2(Object* apThis, unsigned __int64 auiArg1,
 }
 }   // namespace f4m_1402ac750
 
-// @f4 0x1429bfa30
-// `dynamic initializer for 'BGSRefAlias::CollType''   bgsrefcollectionalias.cpp:20
-namespace f4m_1429bfa40 {
-class BSFixedString;
-
-extern BSFixedString BGSRefAlias_CollType;
-extern void BSFixedString_ctor(BSFixedString* value, const char* text);
-extern void destroy_CollType();
-extern int atexit_f(void (*cleanup)());
-
-void init_CollType()
-{
-    BSFixedString_ctor(&BGSRefAlias_CollType, "RefColl");
-    atexit_f(destroy_CollType);
-}
-}   // namespace f4m_1429bfa40
-
-// @f4 0x142b61ea0
-// `dynamic atexit destructor for 'BGSRefAlias::CollType''
-namespace f4m_142b61eb0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char BGSRefAlias_CollType;
-void BSFixedString_dtor(void *object);
-
-void destroy_CollType() { BSFixedString_dtor(&BGSRefAlias_CollType); }
-}   // namespace f4m_142b61eb0
-
 // @f4 0x142b61eb0
 // `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''
 namespace f4m_142b61ec0 {

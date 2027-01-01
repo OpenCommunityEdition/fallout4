@@ -2385,29 +2385,6 @@ __int64 init_SecondaryRingBuffer()
 }
 }   // namespace f4m_142aee1e0
 
-// @f4 0x142aee320
-// BSJobs::`dynamic initializer for 'DefaultThreadPropertiesA''   bsjobs.cpp:109
-namespace f4m_142aee330 {
-extern int BSJobs_DefaultThreadStackSize;
-extern int BSJobs_DefaultThreadPropertiesA;
-extern int DAT_143846b8c;
-extern int DAT_143846b98;
-extern int DAT_143846ba4;
-extern int DAT_143846bb0;
-extern int DAT_143846bbc;
-
-int BSJobs_init_DefaultThreadPropertiesA()
-{
-    BSJobs_DefaultThreadPropertiesA = BSJobs_DefaultThreadStackSize;
-    DAT_143846b8c = BSJobs_DefaultThreadStackSize;
-    DAT_143846b98 = BSJobs_DefaultThreadStackSize;
-    DAT_143846ba4 = BSJobs_DefaultThreadStackSize;
-    DAT_143846bb0 = BSJobs_DefaultThreadStackSize;
-    DAT_143846bbc = BSJobs_DefaultThreadStackSize;
-    return BSJobs_DefaultThreadStackSize;
-}
-}   // namespace f4m_142aee330
-
 // @f4 0x142bfdd70
 // `dynamic atexit destructor for 'BSJobs::JobListLocal::JobListA''
 namespace f4m_142bfdd80 {

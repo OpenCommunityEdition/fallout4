@@ -1365,27 +1365,3 @@ void ImageSpaceEffectOption::Render(BSTriShape* apGeometry, ImageSpaceEffectPara
     ReturnTextures();
 }
 }   // namespace f4m_1428cf3b0
-
-// @f4 0x1428cfd30
-// ImageSpaceEffect::`scalar deleting destructor'
-namespace f4m_1428cfd40 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void ImageSpaceEffect_dtor(void*, int);
-
-void* ImageSpaceEffect_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    ImageSpaceEffect_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_1428cfd40

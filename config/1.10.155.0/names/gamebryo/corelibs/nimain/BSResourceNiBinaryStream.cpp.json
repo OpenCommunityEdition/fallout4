@@ -19,12 +19,10 @@
 "3": {
 "?BSResourceNiBinaryStream_BufferType_scalar_deleting_destructor@Buffer_141b93f80@f4m_141b93f80@@QEAAPEAXI@Z": "??_GBufferType@BSResourceNiBinaryStream@@QEAAPEAXI@Z",
 "?BSResourceNiBinaryStream_DoRead@BSResourceNiBinaryStream_141b93d00@f4m_141b93d00@@UEAAXPEAX_K@Z": "?DoRead@BSResourceNiBinaryStream@@EEAA_KPEAX_K@Z",
-"?BSResourceNiBinaryStream_GetBufferInfo@BSResourceNiBinaryStream_141b93ba0@f4m_141b93ba0@@UEAAXAEAUBufferInfo_141b93ba0@2@@Z": "?GetBufferInfo@BSResourceNiBinaryStream@@UEAAXAEAUBufferInfo@NiBinaryStream@@@Z",
 "?BSResourceNiBinaryStream_ctor@BSResourceNiBinaryStream@f4m_141b93740@@QEAAPEAV12@PEBD_NPEAVLocation@BSResource@2@1@Z": "??0BSResourceNiBinaryStream@@QEAA@PEBD_NPEAVLocation@BSResource@@1@Z",
 "?BSResourceNiBinaryStream_dtor@f4m_141b93f20@@YAXPEAVBSResourceNiBinaryStream@1@@Z": "??1BSResourceNiBinaryStream@@UEAA@XZ",
 "?BSResource_GetOrCreateStream@f4m_141b93740@@YAIPEBDAEAUStreamPointer@1@_NPEAVLocation@BSResource@1@@Z": "?GetOrCreateStream@BSResource@@YA?AW4ErrorCode@1@PEBDAEAV?$BSTSmartPointer@VStream@BSResource@@UBSTSmartPointerIntrusiveRefCount@@@@_NPEAVLocation@1@@Z",
 "?BSResource_StreamBuffer_Flush@Obj_141b940d0@f4m_141b940d0@@QEAAHXZ": "?Flush@?$StreamBuffer@USBTraits@BSResourceNiBinaryStreamPrivate@@@BSResource@@QEAA?AW4ErrorCode@2@XZ",
-"?BSResource_StreamBuffer_LockAtRead@StreamBuffer_141b93ba0@f4m_141b93ba0@@QEAAIAEAPEAXAEA_K_K@Z": "?LockAtRead@?$StreamBuffer@USBTraits@BSResourceNiBinaryStreamPrivate@@@BSResource@@QEAA?AW4ErrorCode@2@AEAPEAXAEA_K_K@Z",
 "?BSResource_StreamBuffer_ReadAt@f4m_141b93d00@@YAIPEAX0_K1PEA_K@Z": "?ReadAt@?$StreamBuffer@USBTraits@BSResourceNiBinaryStreamPrivate@@@BSResource@@QEAA?AW4ErrorCode@2@PEAX_K1AEA_K@Z",
 "?BSResource_StreamBuffer_dtor@Buffer_141b93e70@f4m_141b93e70@@QEAAXXZ": "??1?$StreamBuffer@USBTraits@BSResourceNiBinaryStreamPrivate@@@BSResource@@QEAA@XZ",
 "?DAT_142e14278@f4m_141b93740@@3PAPEBXA": "??_7BSResourceNiBinaryStream@@6B@",

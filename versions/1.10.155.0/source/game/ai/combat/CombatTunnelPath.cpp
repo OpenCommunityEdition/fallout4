@@ -21,5 +21,7 @@ AutoRegisterCombatObject<CombatTunnelPathController> registerCombatTunnelPathCon
 
 }  // namespace
 
+CombatTunnelPathController::CombatTunnelPathController() : Flags(0) {}
+
 CombatTunnelPathController::CombatTunnelPathController(Actor *apActor) : hActor(apActor->GetActorHandle()), Flags(0) {
 }

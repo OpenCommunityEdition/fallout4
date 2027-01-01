@@ -2,6 +2,7 @@
 #include "bsdevices/xprefsettings.h"
 #include "bssystem/bsfixedstring.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
+#include "shared/formcomponents/baseformcomponent.h"
 #include "shared/formcomponents/bgsmodelmaterialswap.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesproduceform.h"
@@ -11,6 +12,14 @@
 #include "shared/tesforms/objects/tesobjecttree.h"
 #include "shared/tesforms/objects/tesobjecttree_defs.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
+
+namespace { BaseFormComponent *GetComponentsTREE(TESForm *, unsigned int); }
+
+namespace {
+
+RegisterComponentAccessFunction TREEregister(40, GetComponentsTREE);
+
+}  // namespace
 
 TESObjectTREE::TESObjectTREE() : pBaseData(0) {
     SetFormType(TREE_ID);

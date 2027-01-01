@@ -1,8 +1,11 @@
+#include "bscore/bscriticalsection.h"
 #include "bscore/win32/bsstring_win32.h"
 #include "bssystem/bsfixedstring.h"
 #include "shared/distantterrain/bgsterrainutils.h"
 
 namespace { extern BSFixedString ToggleRefExtraName; }
+
+BSCriticalSection BGSTerrainUtils::LandMutex;
 
 BGSTerrainSettings::BGSTerrainSettings() : bHasLOD(false), sMinX(0), sMinY(0), uiDimension(0), uiMinLevelWithData(0),
                                        uiMaxLevelWithData(0) {}
@@ -131,6 +134,12 @@ unsigned int BGSTerrainUtils::QObjectDetailLevelForDimension(const unsigned int 
     }
     return 0;
 }
+
+namespace {
+
+BSFixedString ToggleRefExtraName("ToggleRefID");
+
+}  // namespace
 
 BSFixedString &BGSTerrainUtils::QToggleRefExtraName() {
     return ToggleRefExtraName;

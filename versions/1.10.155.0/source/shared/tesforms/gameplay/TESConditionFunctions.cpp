@@ -102,6 +102,27 @@ bool Script::GetSpecificVMScriptVariableConditionFunction(ConditionCheckParams &
     return true;
 }
 
+bool Script::GetIsCreatureConditionFunction(ConditionCheckParams &arData, void *apParam1, void *apParam2, float &afReturnValue) {
+    afReturnValue = 0.0f;
+    if (m_bSystemOutput)
+        ConsoleLog::QInstance().PrintLine("GetIsCreature >> %0.2f", 0.0);
+    return true;
+}
+
+bool Script::GetIsCreatureTypeConditionFunction(ConditionCheckParams &arData, void *apParam1, void *apParam2, float &afReturnValue) {
+    afReturnValue = 0.0f;
+    if (m_bSystemOutput)
+        ConsoleLog::QInstance().PrintLine("GetIsCreatureType >> %0.2f", 0.0);
+    return true;
+}
+
+bool Script::IsIdlePlayingConditionFunction(ConditionCheckParams &arData, void *apParam1, void *apParam2, float &afReturnValue) {
+    afReturnValue = 0.0f;
+    if (m_bSystemOutput)
+        ConsoleLog::QInstance().PrintLine("Is Idle Playing >> %0.2f", 0.0);
+    return true;
+}
+
 bool Script::GetPersuasionNumberConditionFunction(ConditionCheckParams &arData, void *apParam1, void *apParam2, float &afReturnValue) {
     afReturnValue = 0.0f;
     return true;
@@ -124,6 +145,27 @@ bool Script::IsActorUsingATorchConditionFunction(ConditionCheckParams &arData, v
 
 bool Script::IsHorseStolenConditionFunction(ConditionCheckParams &arData, void *apParam1, void *apParam2, float &afReturnValue) {
     afReturnValue = 0.0f;
+    return true;
+}
+
+bool Script::IsXboxConditionFunction(ConditionCheckParams &arData, void *apParam1, void *apParam2, float &afReturnValue) {
+    afReturnValue = 0.0f;
+    if (m_bSystemOutput)
+        ConsoleLog::QInstance().PrintLine("IsXBox >> %1.0f", 0.0);
+    return true;
+}
+
+bool Script::IsPS3ConditionFunction(ConditionCheckParams &arData, void *apParam1, void *apParam2, float &afReturnValue) {
+    afReturnValue = 0.0f;
+    if (m_bSystemOutput)
+        ConsoleLog::QInstance().PrintLine("IsPS3 >> %1.0f", 0.0);
+    return true;
+}
+
+bool Script::IsPCConditionFunction(ConditionCheckParams &arData, void *apParam1, void *apParam2, float &afReturnValue) {
+    afReturnValue = 1.0f;
+    if (m_bSystemOutput)
+        ConsoleLog::QInstance().PrintLine("IsPC >> %1.0f", 1.0);
     return true;
 }
 
@@ -150,6 +192,12 @@ bool Script::GetIsAlignmentConditionFunction(ConditionCheckParams &arData, void 
 
 bool Script::GetConcussedConditionFunction(ConditionCheckParams &arData, void *apParam1, void *apParam2, float &afReturnValue) {
     afReturnValue = 0.0f;
+    return true;
+}
+
+bool Script::GetWeaponHealthPercConditionFunction(ConditionCheckParams &arData, void *apParam1, void *apParam2, float &afReturnValue) {
+    if (m_bSystemOutput)
+        ConsoleLog::QInstance().PrintLine("GetWeaponHealthPerc >> %0.2f", afReturnValue);
     return true;
 }
 

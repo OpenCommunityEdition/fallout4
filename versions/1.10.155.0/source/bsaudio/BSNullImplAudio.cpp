@@ -14,13 +14,15 @@
 #define BS_FILE "BSNullImplAudio.cpp"
 extern BSFixedString NullAudioName;
 
-const BSFixedString &BSNullImplAudio::GetNullImplSystemName() {
-    return NullAudioName;
-}
+namespace {
 
-const BSFixedString &BSNullImplAudio::GetSystemName() {
-    return NullAudioName;
-}
+BSFixedString NullAudioName("NullAudio");
+
+}  // namespace
+
+
+
+
 
 bool BSNullImplAudio::Init() {
     AutoMemContext memContext(MC_AUDIO_SYSTEM, true, BS_FILE, 45);

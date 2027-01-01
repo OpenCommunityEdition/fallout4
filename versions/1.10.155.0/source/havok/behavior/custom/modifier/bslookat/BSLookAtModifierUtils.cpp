@@ -10,6 +10,7 @@
 #include "havok/source/behavior/custom/modifier/bslookat/bslookatmodifierbonedata.h"
 #include "havok/source/common/base/object/hksingleton.h"
 
+namespace { float GetFwdPlaneAngleToTarget(const hkVector4f &, const hkVector4f &, const hkVector4f &, const hkVector4f &); }
 namespace { float GetVerticalPlaneAngleToTarget(const hkVector4f &, const hkVector4f &); }
 namespace { void GetBoneLimitsFwd(const BSLookAtModifier &, const hkaPose &, int, const BSLookAtModifierBoneData &, float &, float &); }
 namespace { void GetBoneLimitsVert(const BSLookAtModifier &, const hkaPose &, int, const BSLookAtModifierBoneData &, float &, float &); }
@@ -27,6 +28,23 @@ void GetBoneLimits(const BSLookAtModifier &arLookAtModifier, const hkaPose &arHk
 }
 
 }  // namespace
+
+void BSLookAtModifierUtils::GetBoneAngleOffsetFwd(const BSLookAtModifierBoneData &arBoneC, const hkQsTransformf &arBoneMSC,
+    const BSLookAtModifierBoneData &arParentBoneC, const hkQsTransformf &arParentBoneMSC, float &arAngleOffsetFwd) {
+    hkVector4f upAxisMS;
+    hkVector4f fwdAxisMS;
+    hkVector4f parentUpAxisMS;
+    hkVector4f parentSideAxisMS;
+    hkVector4f parentFwdAxisMS;
+    arParentBoneC.GetFwdAxisMS(arParentBoneMSC, parentFwdAxisMS);
+    arParentBoneC.GetUpAxisMS(arParentBoneMSC, parentUpAxisMS);
+    arParentBoneC.GetSideAxisMS(arParentBoneMSC, parentSideAxisMS);
+    arBoneC.GetFwdAxisMS(arBoneMSC, fwdAxisMS);
+    arBoneC.GetUpAxisMS(arBoneMSC, upAxisMS);
+    arAngleOffsetFwd = GetFwdPlaneAngleToTarget(parentFwdAxisMS, parentUpAxisMS, parentSideAxisMS, fwdAxisMS);
+    if (upAxisMS.m_quad.m128_f32[2] < 0.0f)
+        arAngleOffsetFwd = -arAngleOffsetFwd;
+}
 
 void BSLookAtModifierUtils::GetBoneAngleOffsetVert(const BSLookAtModifierBoneData &arLookAtModifierBoneData,
                                                    const hkQsTransformf &arQsTransformf,

@@ -100,6 +100,8 @@ extern SettingT<INISettingCollection> fMountDismountTimeoutG;
 namespace MiddleHighUtil { void ClearPerks(MiddleHighProcessData &); }
 namespace MiddleHighUtil { void AddActorWeaponsToTargetKeywords(const Actor &, BSScrapArray<const IKeywordFormBase *> &); }
 namespace { bool SetWeaponBonesCulledHelper(const Actor &, bool); }
+extern int WeaponCullBooleanNumBits;
+extern int WeaponCullCounterNumBits;
 
 SettingT<INISettingCollection> fAimUpDegrees("fAimUpDegrees:Combat", 90.0f);
 SettingT<INISettingCollection> fAimDownDegrees("fAimDownDegrees:Combat", 90.0f);
@@ -114,6 +116,14 @@ SettingT<INISettingCollection> fApproximateDistanceToWalkSpeedFromStanding("fApp
 SettingT<INISettingCollection> fFurnitureAnimationStartTimeout("fFurnitureAnimationStartTimeout:Animation", 10.0f);
 SettingT<INISettingCollection> fFurnitureAnimationTimeout("fFurnitureAnimationTimeout:Animation", 24.0f);
 SettingT<INIPrefSettingCollection> bAllowShadowcasterNPCLights("bAllowShadowcasterNPCLights:Display", false);
+int WeaponCullBooleanNumBits = 8 - WeaponCullCounterNumBits;
+int WeaponCullBooleanMask = (1 << WeaponCullBooleanNumBits) - 1;
+
+namespace {
+
+BSSpinLock CommandedActorDataSpinLock;
+
+}  // namespace
 
 CommandedActorData::CommandedActorData(const CommandedActorData &arCopy) {
     hCommandedActor = 0;
@@ -913,6 +923,12 @@ const NiPoint3 &AIProcess::GetActorMountEntryPosition() const {
     return NiPoint3::ZERO;
 }
 
+namespace {
+
+BSSpinLock MountNodeCreateLock;
+
+}  // namespace
+
 void AIProcess::SetHorseMountEntryPosition(const NiPoint3 &arPoint) {
     MiddleHighProcessData *pMiddleHigh2 = pMiddleHigh;
     if (pMiddleHigh2)
@@ -1536,6 +1552,8 @@ BSTArray<BSClothExtraData *, BSTArrayHeapAllocator> *EditorDeadClothCacheExtraDa
 const BSFixedString &EditorDeadClothCacheExtraData::QExtraDataStr() {
     return ExtraDataStr;
 }
+
+const BSFixedString EditorDeadClothCacheExtraData::ExtraDataStr("CCED");
 
 }  // namespace
 

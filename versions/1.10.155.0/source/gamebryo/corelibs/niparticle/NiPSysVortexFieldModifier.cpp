@@ -1,3 +1,5 @@
+#include "bscore/memorycontexttracker.h"
+#include "bscore/memorydefs.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
@@ -5,6 +7,9 @@
 #include "gamebryo/corelibs/nimain/nistream.h"
 #include "gamebryo/corelibs/niparticle/nipsysfieldmodifier.h"
 #include "gamebryo/corelibs/niparticle/nipsysvortexfieldmodifier.h"
+
+#undef BS_FILE
+#define BS_FILE "NiPSysVortexFieldModifier.cpp"
 
 NiPSysVortexFieldModifier::NiPSysVortexFieldModifier(const char *pcName, NiAVObject *pkFieldObj, float fMagnitude, float fAttenuation,
                                                      bool bUseMaxDistance, float fMaxDistance, NiPoint3 kDirection) :
@@ -26,6 +31,11 @@ NiObject *Create() {
 }
 
 }  // namespace CreateNS_NiPSysVortexFieldModifier
+
+NiObject *NiPSysVortexFieldModifier::CreateObject() {
+    AutoMemContext tempMemContext(MC_GB_PARTICLES, true, BS_FILE, 238);
+    return new NiPSysVortexFieldModifier;
+}
 
 void NiPSysVortexFieldModifier::LoadBinary(NiStream &kStream) {
     NiPSysFieldModifier::LoadBinary(kStream);

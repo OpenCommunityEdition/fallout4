@@ -16,7 +16,6 @@ class __declspec(dllexport) TESObjectLIGH;
 class __declspec(dllexport) NiNode;
 class __declspec(dllexport) TESForm;
 class __declspec(dllexport) TESWorldSpace;
-class __declspec(dllexport) Sky;
 class __declspec(dllexport) BSShaderManager;
 class __declspec(dllexport) NiCamera;
 class __declspec(dllexport) TESObjectLAND;
@@ -55,6 +54,7 @@ class __declspec(dllexport) NiAVObject;
 class __declspec(dllexport) NiPoint3;
 struct __declspec(dllexport) hknpRayCastQueryResult;
 #ifdef BETAVERSION
+class __declspec(dllexport) BSAutoPerf;
 class __declspec(dllexport) BSTempNode;
 class __declspec(dllexport) BSTempNodeManager;
 class __declspec(dllexport) NiFrustumPlanes;
@@ -148,7 +148,6 @@ class __declspec(dllexport) CombatController;
 #include "game/interface/menus/messageboxmenu.h"
 #include "game/interface/pipboydatamanager.h"
 #include "game/interface/subtitlemanager.h"
-#include "game/magic/referenceeffect.h"
 #include "game/misc/calendar.h"
 #include "game/misc/memorylevelmanager.h"
 #include "game/savegame/bgssaveloadgame.h"
@@ -203,6 +202,7 @@ class __declspec(dllexport) CombatController;
 #include "shared/tesforms/objects/teslight.h"
 #include "shared/tesforms/objects/tesobject.h"
 #include "shared/tesforms/world/bgscombinedcellgeometrydb.h"
+#include "shared/tesforms/world/bgslightingtemplate.h"
 #include "shared/tesforms/world/bgslocation.h"
 #include "shared/tesforms/world/imagespacemodifierinstance.h"
 #include "shared/tesforms/world/tesland.h"
@@ -233,7 +233,6 @@ class __declspec(dllexport) CombatController;
 #include "gamebryo/corelibs/nimain/nilight.h"
 #include "shared/regions/tesregion.h"
 #include "shared/speedtree/bstreemanager.h"
-#include "shared/tesforms/world/bgslightingtemplate.h"
 #endif
 
 template <class Function, Function pFunction>
@@ -574,16 +573,21 @@ template void * NiTListBase<NiTPointerAllocator<unsigned __int64>, BSOcclusionSh
 template void * NiTListBase<NiTPointerAllocator<unsigned __int64>, BSPortal *>::GetHeadPos() const;
 template void * NiTListBase<NiTPointerAllocator<unsigned __int64>, NiPointer<BSMultiBound>>::GetHeadPos() const;
 template unsigned int BSTArray<BSTTuple<TESActorBase *, unsigned short>, BSTArrayHeapAllocator>::GetIndex(BSTArrayIterator<BSTTuple<TESActorBase *, unsigned short>>);
+template struct Emit<Sky::SKY_MODE (Sky::*)() const, &Sky::GetMode>;
 template BSOcclusionShape *const & NiTPointerListBase<NiTPointerAllocator<unsigned __int64>, BSOcclusionShape *>::GetNext(void *&) const;
 template BSPortal *const & NiTPointerListBase<NiTPointerAllocator<unsigned __int64>, BSPortal *>::GetNext(void *&) const;
 template NiPointer<BSMultiBound> const & NiTPointerListBase<NiTPointerAllocator<unsigned __int64>, NiPointer<BSMultiBound>>::GetNext(void *&) const;
 template struct Emit<const NiTPointerList<BSOcclusionShape *> & (BSMultiBoundRoom::*)(), &BSMultiBoundRoom::GetOccluders>;
 template struct Emit<bool (BGSSaveLoadGame::*)() const, &BGSSaveLoadGame::GetPositioningPlayerCharacter>;
 template struct Emit<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits> >::CArgs> * (*)(const BSResource::RHandleType<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits> >::CArgs>, BSResource::EntryDB<BSMaterialDB::DBTraits> > &), &BSResource::GetPtr>;
+template struct Emit<NiNode * (Sky::*)() const, &Sky::GetRoot>;
 template unsigned int NiTArray<BGSAddonNode *, NiTMallocInterface<BGSAddonNode *>>::GetSize() const;
 template BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSMaterialDB::DBTraits>>, 8192>::StreamRequest * BSTIntrusiveRBTree<BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSMaterialDB::DBTraits>>, 8192>::StreamRequest, BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSMaterialDB::DBTraits>>, 8192>::StreamRequestKey, BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSMaterialDB::DBTraits>>, 8192>::RBTNodeAccess>::GetSuccessor(BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSMaterialDB::DBTraits>>, 8192>::StreamRequest *);
+template struct Emit<Sun * (Sky::*)() const, &Sky::GetSun>;
 template struct Emit<const NiPointer<NiDirectionalLight> & (Sun::*)() const, &Sun::GetSunLight>;
 template struct Emit<bool (BGSSaveLoadGame::*)() const, &BGSSaveLoadGame::GetThreadAllowChanges>;
+template struct Emit<float (Sky::*)() const, &Sky::GetWindAngle>;
+template struct Emit<float (Sky::*)() const, &Sky::GetWindSpeed>;
 template void SettingT<INIPrefSettingCollection>::InitCollection();
 template void BSTSingletonSDM<BGSAutoWater, ::BSTSingletonSDMOpStaticBuffer>::InitSDM();
 template void BSTSingletonSDM<ModelLoader, ::BSTSingletonSDMOpStaticBuffer>::InitSDM();
@@ -737,6 +741,8 @@ template void BSResource::Streamer<BSResource::RHandleType<BSResource::Entry<BSS
 template void BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSMaterialDB::DBTraits>>, 8192>::RBTNodeAccess::SetBlack(BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSMaterialDB::DBTraits>>, 8192>::StreamRequest *, bool);
 template struct Emit<void (TESDataHandler::*)(bool), &TESDataHandler::SetClearingData>;
 template struct Emit<void (BGSSaveLoadGame::*)(bool), &BGSSaveLoadGame::SetDeferInitForms>;
+template struct Emit<void (Sky::*)(BGSLightingTemplate *), &Sky::SetExtLightingTemplate>;
+template struct Emit<void (Sky::*)(bool), &Sky::SetHideSky>;
 template void BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSMaterialDB::DBTraits>>, 8192>::RBTNodeAccess::SetLeftChild(BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSMaterialDB::DBTraits>>, 8192>::StreamRequest *, BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSMaterialDB::DBTraits>>, 8192>::StreamRequest *);
 template struct Emit<bool (BGSSaveLoadGame::*)(bool), &BGSSaveLoadGame::SetLoadingSaveData>;
 template struct Emit<void (TES::ParticleObjectCache::*)(TES::ParticleObjectCache *), &TES::ParticleObjectCache::SetNext>;
@@ -873,15 +879,10 @@ template TESObjectCELL *const & NiTArray<TESObjectCELL *, NiTMallocInterface<TES
 template bool BSTScatterTableBase<BSTScatterTableTraits<unsigned int, BSFixedString, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<unsigned int, BSFixedString, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAtImpl(unsigned int const &, BSFixedString &) const;
 template void BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAtImpl(BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator const &, BSFixedString &, unsigned int &) const;
 template bool BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAtImpl(BSFixedString const &, unsigned int &) const;
-template struct Emit<Sky::SKY_MODE (Sky::*)() const, &Sky::GetMode>;
 template BSTScatterTableEntry<unsigned int, BSFixedString, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, BSFixedString, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<unsigned int, BSFixedString, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetNewEntry(BSTScatterTableEntry<unsigned int, BSFixedString, ::BSTScatterTableDefaultKVStorage> *);
 template BSTScatterTableEntry<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetNewEntry(BSTScatterTableEntry<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage> *);
 template BSTScatterTableEntry<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetOccupied(BSTScatterTableEntry<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage> const *);
-template struct Emit<NiNode * (Sky::*)() const, &Sky::GetRoot>;
 template unsigned int NiTArray<TESObjectCELL *, NiTMallocInterface<TESObjectCELL *>>::GetSize() const;
-template struct Emit<Sun * (Sky::*)() const, &Sky::GetSun>;
-template struct Emit<float (Sky::*)() const, &Sky::GetWindAngle>;
-template struct Emit<float (Sky::*)() const, &Sky::GetWindSpeed>;
 template BSTScatterTableEntry<unsigned int, BSFixedString, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, BSFixedString, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<unsigned int, BSFixedString, ::BSTScatterTableDefaultKVStorage>>, 8>>::HashToEntry(BSTScatterTableEntry<unsigned int, BSFixedString, ::BSTScatterTableDefaultKVStorage> *, unsigned int);
 template BSTScatterTableEntry<unsigned int, BSFixedString, ::BSTScatterTableDefaultKVStorage> const * BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, BSFixedString, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<unsigned int, BSFixedString, ::BSTScatterTableDefaultKVStorage>>, 8>>::HashToEntry(BSTScatterTableEntry<unsigned int, BSFixedString, ::BSTScatterTableDefaultKVStorage> const *, unsigned int) const;
 template BSTScatterTableEntry<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::HashToEntry(BSTScatterTableEntry<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage> *, unsigned int);
@@ -918,8 +919,6 @@ template bool BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, BSFixedS
 template bool BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetAt(BSTScatterTableEntry<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage> *, unsigned int, BSTScatterTableEntry<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage> *);
 template bool BSTScatterTableBase<BSTScatterTableTraits<unsigned int, BSFixedString, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<unsigned int, BSFixedString, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetAtImpl(unsigned int const &, BSFixedString const &);
 template bool BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetAtImpl(BSFixedString const &, unsigned int const &);
-template struct Emit<void (Sky::*)(BGSLightingTemplate *), &Sky::SetExtLightingTemplate>;
-template struct Emit<void (Sky::*)(bool), &Sky::SetHideSky>;
 template void BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, BSFixedString, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<unsigned int, BSFixedString, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetTableCounters(unsigned int);
 template void BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetTableCounters(unsigned int);
 template void BSTScatterTableDefaultKVStorage<unsigned int, BSFixedString>::SetValue(BSFixedString const &);

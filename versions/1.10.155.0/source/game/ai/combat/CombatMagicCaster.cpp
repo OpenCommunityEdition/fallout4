@@ -28,20 +28,20 @@
 #include "shared/magic/magicsystemdefs.h"
 #include "shared/misc/xgamesetting.h"
 
-extern SettingT<GameSettingCollection> fCombatMagicBuffDuration;
 extern SettingT<GameSettingCollection> fCombatMagicDefaultLongDuration;
 extern SettingT<GameSettingCollection> fCombatMagicDefaultShortDuration;
 extern CombatBlackboardKey<AITimer> MagicRestoreRestrictionTimerKey;
-extern SettingT<GameSettingCollection> fCombatMagicTacticalDuration;
 extern CombatBlackboardKey<AITimer> MagicSummonRestrictionTimerKey;
 extern CombatBlackboardKey<AITimer> MagicStaggerRestrictionTimerKey;
 extern SettingT<GameSettingCollection> fCombatMagicCloakDistanceMax;
 extern SettingT<GameSettingCollection> fMagicUnitsPerFoot;
 extern CombatBlackboardKey<AITimer> MagicReanimateRestrictionTimerKey;
-extern SettingT<GameSettingCollection> fCombatParalyzeTacticalDuration;
 extern CombatBlackboardKey<AITimer> MagicParalyzeRestrictionTimerKey;
 extern SettingT<GameSettingCollection> fCombatMagicParalyzeRestrictTime;
 float GetEffectScoreStandard(const CombatMagicItemData *apMagicItem, EffectItem *apEffect, CombatMagicEffectData *__formal, float afMagnitude);
+extern SettingT<GameSettingCollection> fCombatMagicBuffDuration;
+extern SettingT<GameSettingCollection> fCombatMagicTacticalDuration;
+extern SettingT<GameSettingCollection> fCombatParalyzeTacticalDuration;
 
 namespace {
 
@@ -89,87 +89,65 @@ CombatInventoryItem::CATEGORY CombatMagicCasterOffensive::GetCategory() const {
     return CombatInventoryItem::OFFENSIVE;
 }
 
-CombatInventoryItem::CATEGORY CombatMagicCasterWard::GetCategory() const {
-    return static_cast<CombatInventoryItem::CATEGORY>((fCombatMagicBuffDuration.uValue.f > spMagicItem->QDuration()) + 2);
+CombatInventoryItem::CATEGORY CombatMagicCasterWard::GetCategory(const CombatInventoryItemMagic *apMagicItem) {
+    return apMagicItem->QDuration() < fCombatMagicBuffDuration.Float() ? CombatInventoryItem::DEFENSIVE : CombatInventoryItem::BUFF;
 }
 
 CombatInventoryItem::CATEGORY CombatMagicCasterRestore::GetCategory() const {
     return CombatInventoryItem::RESTORE;
 }
 
-CombatInventoryItem::CATEGORY CombatMagicCasterSummon::GetCategory() const {
-    CombatInventoryItemMagic *pNestedObject = spMagicItem;
-    if (fCombatMagicTacticalDuration.uValue.f > pNestedObject->QDuration())
-        return CombatInventoryItem::SUPPORT;
-    return CombatInventoryItem::TACTICAL;
+CombatInventoryItem::CATEGORY CombatMagicCasterSummon::GetCategory(const CombatInventoryItemMagic *apMagicItem) {
+    return apMagicItem->QDuration() < fCombatMagicTacticalDuration.Float() ? CombatInventoryItem::SUPPORT : CombatInventoryItem::TACTICAL;
 }
 
-CombatInventoryItem::CATEGORY CombatMagicCasterStagger::GetCategory() const {
-    CombatInventoryItemMagic *pNestedObject = spMagicItem;
-    if (fCombatMagicTacticalDuration.uValue.f > pNestedObject->QDuration())
-        return CombatInventoryItem::SUPPORT;
-    return CombatInventoryItem::TACTICAL;
+CombatInventoryItem::CATEGORY CombatMagicCasterStagger::GetCategory(const CombatInventoryItemMagic *apMagicItem) {
+    return apMagicItem->QDuration() < fCombatMagicTacticalDuration.Float() ? CombatInventoryItem::SUPPORT : CombatInventoryItem::TACTICAL;
 }
 
 CombatInventoryItem::CATEGORY CombatMagicCasterDisarm::GetCategory() const {
     return CombatInventoryItem::TACTICAL;
 }
 
-CombatInventoryItem::CATEGORY CombatMagicCasterCloak::GetCategory() const {
-    CombatInventoryItemMagic *pNestedObject = spMagicItem;
-    if (fCombatMagicTacticalDuration.uValue.f > pNestedObject->QDuration())
-        return CombatInventoryItem::SUPPORT;
-    return CombatInventoryItem::TACTICAL;
+CombatInventoryItem::CATEGORY CombatMagicCasterCloak::GetCategory(const CombatInventoryItemMagic *apMagicItem) {
+    return apMagicItem->QDuration() < fCombatMagicTacticalDuration.Float() ? CombatInventoryItem::SUPPORT : CombatInventoryItem::TACTICAL;
 }
 
 CombatInventoryItem::CATEGORY CombatMagicCasterLight::GetCategory() const {
     return CombatInventoryItem::TACTICAL;
 }
 
-CombatInventoryItem::CATEGORY CombatMagicCasterInvisibility::GetCategory() const {
-    CombatInventoryItemMagic *pNestedObject = spMagicItem;
-    if (fCombatMagicTacticalDuration.uValue.f > pNestedObject->QDuration())
-        return CombatInventoryItem::SUPPORT;
-    return CombatInventoryItem::TACTICAL;
+CombatInventoryItem::CATEGORY CombatMagicCasterInvisibility::GetCategory(const CombatInventoryItemMagic *apMagicItem) {
+    return apMagicItem->QDuration() < fCombatMagicTacticalDuration.Float() ? CombatInventoryItem::SUPPORT : CombatInventoryItem::TACTICAL;
 }
 
-CombatInventoryItem::CATEGORY CombatMagicCasterChameleon::GetCategory() const {
-    CombatInventoryItemMagic *pNestedObject = spMagicItem;
-    if (fCombatMagicTacticalDuration.uValue.f > pNestedObject->QDuration())
-        return CombatInventoryItem::SUPPORT;
-    return CombatInventoryItem::TACTICAL;
+CombatInventoryItem::CATEGORY CombatMagicCasterChameleon::GetCategory(const CombatInventoryItemMagic *apMagicItem) {
+    return apMagicItem->QDuration() < fCombatMagicTacticalDuration.Float() ? CombatInventoryItem::SUPPORT : CombatInventoryItem::TACTICAL;
 }
 
-CombatInventoryItem::CATEGORY CombatMagicCasterBoundItem::GetCategory() const {
-    CombatInventoryItemMagic *pNestedObject = spMagicItem;
-    if (fCombatMagicTacticalDuration.uValue.f > pNestedObject->QDuration())
-        return CombatInventoryItem::SUPPORT;
-    return CombatInventoryItem::TACTICAL;
+CombatInventoryItem::CATEGORY CombatMagicCasterBoundItem::GetCategory(const CombatInventoryItemMagic *apMagicItem) {
+    return apMagicItem->QDuration() < fCombatMagicTacticalDuration.Float() ? CombatInventoryItem::SUPPORT : CombatInventoryItem::TACTICAL;
 }
 
-CombatInventoryItem::CATEGORY CombatMagicCasterArmor::GetCategory() const {
-    CombatInventoryItemMagic *pNestedObject = spMagicItem;
-    if (fCombatMagicTacticalDuration.uValue.f > pNestedObject->QDuration())
-        return CombatInventoryItem::SUPPORT;
-    return CombatInventoryItem::TACTICAL;
+CombatInventoryItem::CATEGORY CombatMagicCasterArmor::GetCategory(const CombatInventoryItemMagic *apMagicItem) {
+    return apMagicItem->QDuration() < fCombatMagicTacticalDuration.Float() ? CombatInventoryItem::SUPPORT : CombatInventoryItem::TACTICAL;
 }
 
-CombatInventoryItem::CATEGORY CombatMagicCasterReanimate::GetCategory() const {
-    return static_cast<CombatInventoryItem::CATEGORY>((spMagicItem->QEffect()->QEffectSetting()->QEffectArchetype() == EffectArchetypes::PERMANENT_REANIMATE ? FLT_MAX : spMagicItem->QDuration()) >= fCombatMagicTacticalDuration.uValue.f ? 4 : 5);
+CombatInventoryItem::CATEGORY CombatMagicCasterTargetEffect::GetCategory(const CombatInventoryItemMagic *apMagicItem) {
+    return apMagicItem->QDuration() < fCombatMagicTacticalDuration.Float() && apMagicItem->QDuration() != 0.0f ? CombatInventoryItem::SUPPORT : CombatInventoryItem::TACTICAL;
 }
 
-CombatInventoryItem::CATEGORY CombatMagicCasterParalyze::GetCategory() const {
-    CombatInventoryItemMagic *pNestedObject = spMagicItem;
-    if (fCombatParalyzeTacticalDuration.uValue.f > pNestedObject->QDuration())
-        return CombatInventoryItem::SUPPORT;
-    return CombatInventoryItem::TACTICAL;
+CombatInventoryItem::CATEGORY CombatMagicCasterReanimate::GetCategory(const CombatInventoryItemMagic *apMagicItem) {
+    float fduration = apMagicItem->QEffect()->QEffectSetting()->QEffectArchetype() == EffectArchetypes::PERMANENT_REANIMATE ? FLT_MAX : apMagicItem->QDuration();
+    return fduration >= fCombatMagicTacticalDuration.Float() ? CombatInventoryItem::TACTICAL : CombatInventoryItem::SUPPORT;
 }
 
-CombatInventoryItem::CATEGORY CombatMagicCasterScript::GetCategory() const {
-    CombatInventoryItem::CATEGORY eValue = CombatInventoryItem::OFFENSIVE;
-    if (fCombatMagicTacticalDuration.uValue.f <= spMagicItem->QDuration())
-        eValue = CombatInventoryItem::TACTICAL;
-    return eValue;
+CombatInventoryItem::CATEGORY CombatMagicCasterParalyze::GetCategory(const CombatInventoryItemMagic *apMagicItem) {
+    return apMagicItem->QDuration() < fCombatParalyzeTacticalDuration.Float() ? CombatInventoryItem::SUPPORT : CombatInventoryItem::TACTICAL;
+}
+
+CombatInventoryItem::CATEGORY CombatMagicCasterScript::GetCategory(const CombatInventoryItemMagic *apMagicItem) {
+    return apMagicItem->QDuration() >= fCombatMagicTacticalDuration.Float() ? CombatInventoryItem::TACTICAL : CombatInventoryItem::OFFENSIVE;
 }
 
 float GetEffectMagnitudeStandard(const CombatMagicItemData *, EffectItem *apEffect, CombatMagicEffectData *) {
@@ -281,9 +259,7 @@ bool CombatMagicCasterOffensive::CheckStopCast(const CombatController *apCombatC
     return CastTimer.Check();
 }
 
-CombatInventoryItem::CATEGORY CombatMagicCasterWard::GetCategory(const CombatInventoryItemMagic *apMagicItem) {
-    return fCombatMagicBuffDuration.Float() > apMagicItem->QDuration() ? CombatInventoryItem::DEFENSIVE : CombatInventoryItem::BUFF;
-}
+
 
 bool CombatMagicCasterWard::CheckStartCast(const CombatController *apCombatController) {
     if (!CheckCost(apCombatController) || CheckAlreadyCast(apCombatController) || !CheckTargetValid(apCombatController))
@@ -327,9 +303,7 @@ void CombatMagicCasterRestore::Unequip(const CombatController *apCombatControlle
 
 CombatBlackboardKey<AITimer> MagicSummonRestrictionTimerKey("MagicSummonRestrictionTimer");
 
-CombatInventoryItem::CATEGORY CombatMagicCasterSummon::GetCategory(const CombatInventoryItemMagic *apMagicItem) {
-    return fCombatMagicTacticalDuration.Float() > apMagicItem->QDuration() ? CombatInventoryItem::SUPPORT : CombatInventoryItem::TACTICAL;
-}
+
 
 void CombatMagicCasterSummon::NotifyStopCast(const CombatController *apCombatController) {
     CombatBlackboard *pCombatBlackboard = apCombatController->QCombatBlackboard();
@@ -339,9 +313,7 @@ void CombatMagicCasterSummon::NotifyStopCast(const CombatController *apCombatCon
 
 CombatBlackboardKey<AITimer> MagicStaggerRestrictionTimerKey("MagicStaggerRestrictionTimer");
 
-CombatInventoryItem::CATEGORY CombatMagicCasterStagger::GetCategory(const CombatInventoryItemMagic *apMagicItem) {
-    return fCombatMagicTacticalDuration.Float() > apMagicItem->QDuration() ? CombatInventoryItem::SUPPORT : CombatInventoryItem::TACTICAL;
-}
+
 
 bool CombatMagicCasterStagger::CheckShouldEquip(const CombatController *apCombatController, const CombatInventoryItemMagic *) {
     if (!const_cast<CombatController *>(apCombatController)->IsFleeing()) {
@@ -354,9 +326,7 @@ bool CombatMagicCasterStagger::CheckShouldEquip(const CombatController *apCombat
 
 CombatBlackboardKey<AITimer> MagicDisarmRestrictionTimerKey("MagicDisarmRestrictionTimer");
 
-CombatInventoryItem::CATEGORY CombatMagicCasterCloak::GetCategory(const CombatInventoryItemMagic *apMagicItem) {
-    return fCombatMagicTacticalDuration.Float() > apMagicItem->QDuration() ? CombatInventoryItem::SUPPORT : CombatInventoryItem::TACTICAL;
-}
+
 
 bool CombatMagicCasterCloak::CheckStopCast(const CombatController *apCombatController) {
     float fcloakRange = fMagicUnitsPerFoot.Float();
@@ -383,9 +353,7 @@ bool CombatMagicCasterLight::CheckStopCast(const CombatController *apCombatContr
     return !const_cast<CombatController *>(apCombatController)->IsSearching();
 }
 
-CombatInventoryItem::CATEGORY CombatMagicCasterInvisibility::GetCategory(const CombatInventoryItemMagic *apMagicItem) {
-    return fCombatMagicTacticalDuration.Float() > apMagicItem->QDuration() ? CombatInventoryItem::SUPPORT : CombatInventoryItem::TACTICAL;
-}
+
 
 bool CombatMagicCasterInvisibility::CheckStartCast(const CombatController *apCombatController) {
     bool bresult = false;
@@ -396,9 +364,7 @@ bool CombatMagicCasterInvisibility::CheckStartCast(const CombatController *apCom
     return bresult;
 }
 
-CombatInventoryItem::CATEGORY CombatMagicCasterChameleon::GetCategory(const CombatInventoryItemMagic *apMagicItem) {
-    return fCombatMagicTacticalDuration.Float() > apMagicItem->QDuration() ? CombatInventoryItem::SUPPORT : CombatInventoryItem::TACTICAL;
-}
+
 
 bool CombatMagicCasterChameleon::CheckStartCast(const CombatController *apCombatController) {
     bool bresult = false;
@@ -409,13 +375,9 @@ bool CombatMagicCasterChameleon::CheckStartCast(const CombatController *apCombat
     return bresult;
 }
 
-CombatInventoryItem::CATEGORY CombatMagicCasterBoundItem::GetCategory(const CombatInventoryItemMagic *apMagicItem) {
-    return fCombatMagicTacticalDuration.Float() > apMagicItem->QDuration() ? CombatInventoryItem::SUPPORT : CombatInventoryItem::TACTICAL;
-}
 
-CombatInventoryItem::CATEGORY CombatMagicCasterArmor::GetCategory(const CombatInventoryItemMagic *apMagicItem) {
-    return fCombatMagicTacticalDuration.Float() > apMagicItem->QDuration() ? CombatInventoryItem::SUPPORT : CombatInventoryItem::TACTICAL;
-}
+
+
 
 bool CombatMagicCasterArmor::CheckStartCast(const CombatController *apCombatController) {
     bool bresult = false;
@@ -426,11 +388,7 @@ bool CombatMagicCasterArmor::CheckStartCast(const CombatController *apCombatCont
     return bresult;
 }
 
-CombatInventoryItem::CATEGORY CombatMagicCasterTargetEffect::GetCategory(const CombatInventoryItemMagic *apMagicItem) {
-    if (apMagicItem->QDuration() < fCombatMagicTacticalDuration.Float() && apMagicItem->QDuration() != 0.0f)
-        return CombatInventoryItem::SUPPORT;
-    return CombatInventoryItem::TACTICAL;
-}
+
 
 bool CombatMagicCasterTargetEffect::CheckStartCast(const CombatController *apCombatController) {
     bool bresult = false;
@@ -443,6 +401,12 @@ bool CombatMagicCasterTargetEffect::CheckStartCast(const CombatController *apCom
 
 CombatBlackboardKey<AITimer> MagicReanimateRestrictionTimerKey("MagicReanimateRestrictionTimer");
 
+CombatMagicCasterReanimate::CombatMagicCasterReanimate() {}
+
+CombatInventoryItem::CATEGORY CombatMagicCasterReanimate::GetCategory() const {
+    return GetCategory(spMagicItem);
+}
+
 void CombatMagicCasterReanimate::NotifyStopCast(const CombatController *apCombatController) {
     CombatBlackboard *pCombatBlackboard = apCombatController->QCombatBlackboard();
     AITimer kLocal(30.0f);
@@ -451,10 +415,7 @@ void CombatMagicCasterReanimate::NotifyStopCast(const CombatController *apCombat
 
 CombatBlackboardKey<AITimer> MagicParalyzeRestrictionTimerKey("MagicParalyzeRestrictionTimer");
 
-CombatInventoryItem::CATEGORY CombatMagicCasterParalyze::GetCategory(const CombatInventoryItemMagic *apMagicItem) {
-    return fCombatParalyzeTacticalDuration.Float() > apMagicItem->QDuration() ? CombatInventoryItem::SUPPORT :
-        CombatInventoryItem::TACTICAL;
-}
+
 
 bool CombatMagicCasterParalyze::CheckStartCast(const CombatController *apCombatController) {
     bool bresult = false;
@@ -472,10 +433,7 @@ void CombatMagicCasterParalyze::NotifyStopCast(const CombatController *apCombatC
 
 CombatBlackboardKey<AITimer> MagicScriptRestrictionTimerKey("MagicScriptRestrictionTimer");
 
-CombatInventoryItem::CATEGORY CombatMagicCasterScript::GetCategory(const CombatInventoryItemMagic *apMagicItem) {
-    return fCombatMagicTacticalDuration.Float() <= apMagicItem->QDuration() ? CombatInventoryItem::TACTICAL :
-        CombatInventoryItem::OFFENSIVE;
-}
+
 
 bool CombatMagicCasterScript::CheckStartCast(const CombatController *apCombatController) {
     bool bresult = false;

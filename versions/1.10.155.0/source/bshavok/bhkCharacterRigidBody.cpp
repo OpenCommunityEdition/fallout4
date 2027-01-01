@@ -15,6 +15,8 @@ namespace { extern BSSpinLock CloneCrit; }
 
 namespace {
 
+BSSpinLock CloneCrit;
+
 void CloneCritUnlock() {
     CloneCrit.Unlock();
 }

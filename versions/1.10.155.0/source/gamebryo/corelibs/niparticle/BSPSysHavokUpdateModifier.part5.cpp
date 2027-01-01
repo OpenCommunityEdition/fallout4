@@ -8,67 +8,6 @@
 #include "BSTArray.h"
 #include "Setting.h"
 
-// @f4 0x141c60750
-// BSPSysHavokUpdateModifier::IsEqual   bspsyshavokupdatemodifier.cpp:217
-namespace f4m_141c60760 {
-// Reference-counted root of the scene-graph objects; only its vtable and the reference count are needed here.
-// Base of every particle modifier: name, order, flags and the object it acts on.
-class NiPSysModifier : public NiObject
-{
-public:
-    virtual bool IsEqual(NiObject* apObject);
-
-    const char* m_pcName;        // 0x10
-    uint32_t m_uiOrder;          // 0x18
-    uint32_t m_uiFlags;          // 0x1C
-    NiObject* m_pkTarget;        // 0x20
-    void* m_pkUnk28;             // 0x28
-    void* m_pkUnk30;             // 0x30
-    void* m_pkUnk38;             // 0x38
-    void* m_pkUnk40;             // 0x40
-};
-
-// A modifier that keeps a set of meshes in step with the particle system.
-class NiPSysMeshUpdateModifier : public NiPSysModifier
-{
-public:
-    virtual bool IsEqual(NiObject* apObject);
-};
-
-// A modifier that rotates particles over their lifetime.
-class NiPSysRotationModifier : public NiPSysModifier
-{
-public:
-    virtual bool IsEqual(NiObject* apObject);
-};
-
-// The Havok update modifier: it hands collisions to a handler and can borrow the rotation settings of another
-// modifier.
-class BSPSysHavokUpdateModifier : public NiPSysMeshUpdateModifier
-{
-public:
-    virtual bool IsEqual(NiObject* apObject);
-
-    NiObject* pCollisionObjectHandler;              // 0x48
-    NiPSysRotationModifier* spRotationModifier;     // 0x50
-};
-
-// Equal when the mesh-update part is equal and both modifiers reference the same rotation modifier, or reference
-// none at all, or their rotation modifiers are equal themselves.
-// src: PC_PDB_2019 0x141c60760
-bool BSPSysHavokUpdateModifier::IsEqual(NiObject* apObject)
-{
-    BSPSysHavokUpdateModifier* pkObject = (BSPSysHavokUpdateModifier*)apObject;
-
-    bool bEqual = NiPSysMeshUpdateModifier::IsEqual(apObject);
-    if (bEqual)
-        bEqual &= ((!spRotationModifier && !pkObject->spRotationModifier) ||
-                   (spRotationModifier && pkObject->spRotationModifier &&
-                    spRotationModifier->IsEqual(pkObject->spRotationModifier)));
-    return bEqual;
-}
-}   // namespace f4m_141c60760
-
 // @f4 0x141c60900
 // BSPSysHavokUpdateModifier::~BSPSysHavokUpdateModifier   bspsyshavokupdatemodifier.cpp:28
 namespace f4m_141c60910 {
@@ -519,24 +458,6 @@ void* BSPSysHavokUpdateModifier::BSPSysHavokUpdateModifier_scalar_deleting_destr
 }
 }   // namespace f4m_141c60f70
 
-// @f4 0x142af25b0
-// `dynamic initializer for 'BSPSysHavokUpdateModifier::HavokUpdateModTagS''   bspsyshavokupdatemodifier.cpp:18
-namespace f4m_142af25c0 {
-class BSFixedString;
-
-extern BSFixedString BSPSysHavokUpdateModifier_HavokUpdateModTagS;
-extern BSFixedString* BSFixedString_ctor(BSFixedString* string, const char* text);
-extern int atexit_f(void (*callback)());
-extern void destroy_HavokUpdateModTagS();
-
-// src: The initializer's string literal supplies the name.
-void InitializeBSPSysHavokUpdateModifierFixedString()
-{
-    BSFixedString_ctor(&BSPSysHavokUpdateModifier_HavokUpdateModTagS, "BSPSysHavokUpdateModifier");
-    atexit_f(destroy_HavokUpdateModTagS);
-}
-}   // namespace f4m_142af25c0
-
 // @f4 0x142af25e0
 // `dynamic initializer for 'BSPSysHavokUpdateModifier::ms_RTTI''   bspsyshavokupdatemodifier.cpp:16
 namespace f4m_142af25f0 {
@@ -552,14 +473,3 @@ void init_ms_RTTI()
     NiRTTI_ctor(&BSPSysHavokUpdateModifier_ms_RTTI, "BSPSysHavokUpdateModifier", &NiPSysMeshUpdateModifier_ms_RTTI);
 }
 }   // namespace f4m_142af25f0
-
-// @f4 0x142bfe270
-// `dynamic atexit destructor for 'BSPSysHavokUpdateModifier::HavokUpdateModTagS''
-namespace f4m_142bfe280 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char BSPSysHavokUpdateModifier_HavokUpdateModTagS;
-void BSFixedString_dtor(void *object);
-
-void destroy_HavokUpdateModTagS() { BSFixedString_dtor(&BSPSysHavokUpdateModifier_HavokUpdateModTagS); }
-}   // namespace f4m_142bfe280

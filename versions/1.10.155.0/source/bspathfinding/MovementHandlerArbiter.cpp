@@ -32,6 +32,8 @@ IPipelineStageInterface *MovementHandlerAgent::GetPipelineStageInterface(const B
     return 0;
 }
 
+const BSFixedString IMovementHandlerAgent::StageString("Handler Stage");
+
 MovementHandlerArbiter::MovementHandlerArbiter() : MyID(0), pRegisterInterface(0) {
     spDebugGeometry = 0;
     pInDataTracker = &BSTSingletonImplicit<MovementAgentNullTracker<IMovementHandlerAgent,
@@ -88,6 +90,11 @@ bool FindAgentByType(IMovementHandlerAgent *apAgent, const BSFixedString &arType
 }
 
 }  // namespace
+
+void MovementHandlerArbiter::UpdateSmallDelta(MovementUpdateDataSmallDelta &arUpdateData) {
+    UpdateSmallDelta(*const_cast<MovementHandlerUpdateDataSmallDelta *>(&arUpdateData.QHandlerUpdateData()),
+        *const_cast<MovementHandlerOutputDataSmallDelta *>(&arUpdateData.QHandlerOutputData()));
+}
 
 void MovementHandlerArbiter::UpdateLargeDelta(MovementUpdateDataLargeDelta &arUpdateData) {
     UpdateLargeDelta(arUpdateData.QHandlerUpdateData(), arUpdateData.QHandlerOutputData());

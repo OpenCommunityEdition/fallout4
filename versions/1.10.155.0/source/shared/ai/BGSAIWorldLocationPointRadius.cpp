@@ -4,9 +4,11 @@
 #include "bscore/memorydefs.h"
 #include "bsmain/setting.h"
 #include "game/savegame/buffers/bgsloadformbuffer.h"
+#include "game/savegame/buffers/bgsloadgamebuffer.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "shared/ai/bgsaiworldlocationpointradius.h"
 #include "shared/ai/iaiworldlocation.h"
+#include "shared/formcomponents/tesform.h"
 #include "shared/misc/xgamesetting.h"
 #include "shared/tesforms/world/tesobjectcell.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
@@ -81,6 +83,16 @@ bool BGSAIWorldLocationPointRadius::GetPreferSoftPathing() const {
 
 void BGSAIWorldLocationPointRadius::SetRadius(float afRadius) {
     fRadius = afRadius;
+}
+
+void BGSAIWorldLocationPointRadius::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
+    apLoadGameBuffer->LoadData(&Point, 12);
+    apLoadGameBuffer->LoadFormID(pParentCell);
+    apLoadGameBuffer->LoadFormID(pWorldSpace);
+    apLoadGameBuffer->LoadData(&fRadius, 4);
+    apLoadGameBuffer->LoadData(&fOrientation, 4);
+    apLoadGameBuffer->LoadData(&bShouldOrient, 1);
+    apLoadGameBuffer->LoadData(&bPreferSoftPathing, 1);
 }
 
 void BGSAIWorldLocationPointRadius::InitLoadGame(BGSLoadFormBuffer *) {

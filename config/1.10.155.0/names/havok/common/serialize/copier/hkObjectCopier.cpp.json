@@ -20,37 +20,6 @@
 "hkClassMember_getStructClass": "?getStructClass@hkClassMember@@QEBAAEBVhkClass@@XZ",
 "hkOArchive_write32u": "?write32u@hkOArchive@@QEAAXI@Z"
 },
-"3": {
-"?applyDefaultsFor@@YA?AUhkResult@@AEBVhkClass@@AEBVhkClassMember@@HPEAVhkStreamWriter@@@Z": "applyDefaultsFor",
-"?objectCopier_calcCArraySize@@YAHPEBVhkClassMember@@@Z": "objectCopier_calcCArraySize"
-},
-"4": {
-"?applyDefaultsFor@@YA?AUhkResult@@AEBVhkClass@@AEBVhkClassMember@@HPEAVhkStreamWriter@@@Z": "applyDefaultsFor",
-"?hkClassMember_getEnumClass@@YAAEBVhkClassEnum@@PEBVhkClassMember@@@Z": "?getEnumClass@hkClassMember@@QEBAAEBVhkClassEnum@@XZ",
-"?hkClassMember_getEnumValue@@YAHPEBVhkClassMember@@PEBX@Z": "?getEnumValue@hkClassMember@@QEBAHPEBX@Z",
-"?hkError_messageWarning@@YAHHPEBD0H@Z": "?messageWarning@hkError@@SAHHPEBD0H@Z",
-"?hkOArchive_write16@@YAXPEAVhkOArchive@@F@Z": "?write16@hkOArchive@@QEAAXF@Z",
-"?hkOArchive_write16u@@YAXPEAVhkOArchive@@G@Z": "?write16u@hkOArchive@@QEAAXG@Z",
-"?hkOArchive_write32@@YAXPEAVhkOArchive@@H@Z": "?write32@hkOArchive@@QEAAXH@Z",
-"?min2_f@@YAHHH@Z": "??$min2@H@?A0x0616baaa@@YAHHH@Z",
-"?objectCopierPadUp@@YAXPEAVhkStreamWriter@@H@Z": "objectCopierPadUp",
-"?objectCopier_calcCArraySize@@YAHPEBVhkClassMember@@@Z": "objectCopier_calcCArraySize",
-"?write8u@hkOArchive@@QEAAXE@Z": "?write8@hkOArchive@@QEAAXC@Z",
-"?writePodArray@@YAXAEAVhkOArchive@@W4Type@hkClassMember@@HHPEBX@Z": "writePodArray",
-"?writeUlongArray_f@@YAXAEAVhkOArchive@@HHPEBX@Z": "writeUlongArray",
-"?writeZeros_f@@YAHAEAVhkOArchive@@HAEAV?$hkLocalArray@D@@@Z": "writeZeros",
-"__ImageBase": "_sub_140000000"
-},
-"5": {
-"?hkClassClass_f@@3VhkClass@@B": "?hkClassClass@@3VhkClass@@B",
-"?min2_f@@YAHHH@Z": "??$min2@H@?A0x0616baaa@@YAHHH@Z",
-"?objectCopierPadUp@@YAXPEAVhkStreamWriter@@H@Z": "objectCopierPadUp",
-"?objectCopier_calcCArraySize@@YAHPEBVhkClassMember@@@Z": "objectCopier_calcCArraySize",
-"?saveCstring_f@@YA?AUhkResult@@PEBDHHAEAVhkOArchive@@AEAVhkRelocationInfo@@@Z": "saveCstring",
-"?writePodArray@@YAXAEAVhkOArchive@@W4Type@hkClassMember@@HHPEBX@Z": "writePodArray",
-"?writeUlongArray_f@@YAXAEAVhkOArchive@@HHPEBX@Z": "writeUlongArray",
-"__ImageBase": "_sub_140000000"
-},
 "6": {
 "?_reserveMore@hkArrayUtil@f4m_1419cb460@@SAXAEAVhkMemoryAllocator@2@PEAXH@Z": "?_reserveMore@hkArrayUtil@@SAXAEAVhkMemoryAllocator@@PEAXH@Z",
 "?getCstyleArraySize@hkClassMember@f4m_1419cb090@@QEBAHXZ": "?getCstyleArraySize@hkClassMember@@QEBAHXZ",

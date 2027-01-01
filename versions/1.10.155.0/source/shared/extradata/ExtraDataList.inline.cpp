@@ -128,7 +128,6 @@ class __declspec(dllexport) Main;
 class __declspec(dllexport) ExtraEditorID;
 class __declspec(dllexport) ActorCause;
 class __declspec(dllexport) NiNode;
-class __declspec(dllexport) TESActorBaseData;
 class __declspec(dllexport) Crime;
 class __declspec(dllexport) TESForm;
 class __declspec(dllexport) PackageSchedule;
@@ -897,6 +896,7 @@ template void BSTArray<ExtraAttachedArrows3D::DataItem, BSTArrayHeapAllocator>::
 template void BSTArray<bool, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 template BSTObjectArena<NiAVObject *, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<NiAVObject *, BSTObjectArenaScrapAlloc, 32>::End() const;
 template BGSRefAliasInstanceData const & BSTArray<BGSRefAliasInstanceData, BSTArrayHeapAllocator>::GetAt(unsigned int) const;
+template struct Emit<int (TESActorBaseData::*)(), &TESActorBaseData::GetChangeFlags>;
 template struct Emit<bool (TESObjectWEAP::InstanceData::*)(unsigned int) const, &TESObjectWEAP::InstanceData::GetFlags>;
 template unsigned int BSTArray<ExtraPowerLinks::Element, BSTArrayHeapAllocator>::GetIndex(BSTArrayIterator<ExtraPowerLinks::Element>);
 template unsigned int BSTArray<FACTION_RANK, BSTArrayHeapAllocator>::GetIndex(BSTArrayIterator<FACTION_RANK>);
@@ -1107,7 +1107,6 @@ template struct Emit<void * (*)(void *, const void *, unsigned __int64), &ourMem
 template bool BSTArray<ExtraFollower::FollowerInfo, BSTArrayHeapAllocator>::AppendTo<ExtraFollower::FollowerInfo, BSTArrayHeapAllocator>(BSTArray<ExtraFollower::FollowerInfo, BSTArrayHeapAllocator> &) const;
 template bool BSTObjectArena<NiAVObject *, BSTObjectArenaScrapAlloc, 32>::CopyTo<BSTArrayHeapAllocator>(BSTArray<NiAVObject *, BSTArrayHeapAllocator> &) const;
 template BSContainer::ForEachResult BSTArray<ExtraLinkedRefChildren::LinkedRefChild, BSTSmallArrayHeapAllocator<16>>::ForEach<ForEachLinkedRefChildFunctor>(ForEachLinkedRefChildFunctor &);
-template struct Emit<int (TESActorBaseData::*)(), &TESActorBaseData::GetChangeFlags>;
 template unsigned int BSTSmallArrayHeapAllocator<112>::QAllocSize() const;
 #endif
 

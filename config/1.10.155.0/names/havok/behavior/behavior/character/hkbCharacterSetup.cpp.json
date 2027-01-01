@@ -1,17 +1,9 @@
 {
 "2": {
-"??0hkCriticalSection@f4m_141878e90@@QEAA@H@Z": "??0hkCriticalSection@@QEAA@H@Z",
 "??0hkaMirroredSkeleton@f4m_141879390@@QEAA@PEBVhkaSkeleton@1@@Z": "??0hkaMirroredSkeleton@@QEAA@PEBVhkaSkeleton@@@Z",
-"??0hkbCharacterSetup@f4m_141878e90@@QEAA@XZ": "??0hkbCharacterSetup@@QEAA@XZ",
-"??1hkbCharacterSetup@f4m_141878f30@@UEAA@XZ": "??1hkbCharacterSetup@@UEAA@XZ",
-"??_7hkBaseObject@f4m_141878f30@@6B@": "??_7hkBaseObject@@6B@",
-"??_7hkbCharacterSetup@f4m_141878e90@@6B@": "??_7hkbCharacterSetup@@6B@",
-"??_7hkbCharacterSetup@f4m_141878f30@@6B@": "??_7hkbCharacterSetup@@6B@",
 "?DAT_142c5442c@f4m_141879390@@3MA": "__real@3dcccccd",
 "?getMirroredSkeleton@hkbCharacterSetup@f4m_141879390@@QEBAPEBVhkaMirroredSkeleton@2@XZ": "?getMirroredSkeleton@hkbCharacterSetup@@QEBAPEBVhkaMirroredSkeleton@@XZ",
 "?hkMemoryRouter_s_memoryRouter@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"?hkMemoryRouter_s_memoryRouter@f4m_141878e90@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"?imp_TlsGetValue@f4m_141878e90@@3P6APEAXK@ZEA": "__imp_TlsGetValue",
 "?setAllBoneInvariantsFromReferencePose@hkaMirroredSkeleton@f4m_141879390@@QEAAXAEBVhkQuaternionf@@M@Z": "?setAllBoneInvariantsFromReferencePose@hkaMirroredSkeleton@@QEAAXAEBVhkQuaternionf@@M@Z",
 "?setBonePairMap@hkaMirroredSkeleton@f4m_141879390@@QEAAXPEBFH@Z": "?setBonePairMap@hkaMirroredSkeleton@@QEAAXPEBFH@Z",
 "?setPartitionPairMap@hkaMirroredSkeleton@f4m_141879390@@QEAAXPEBFH@Z": "?setPartitionPairMap@hkaMirroredSkeleton@@QEAAXPEBFH@Z",
@@ -23,7 +15,6 @@
 "??_7hkbCharacterSetup@f4m_141879670@@6B@": "??_7hkbCharacterSetup@@6B@",
 "?hkString_strCmp@f4m_141879540@@YA_K_K0@Z": "?strCmp@hkString@@YAHPEBD0@Z",
 "?hkbCharacterSetup_getRetargetingSkeletonMapper@f4m_141879540@@YA_J_J_K@Z": "?getRetargetingSkeletonMapper@hkbCharacterSetup@@QEBAPEBVhkaSkeletonMapper@@PEBD@Z",
-"?target_141879c70@f4m_141879c70@@YAPEAUhkObj@1@PEAU21@I@Z": "??_EhkbCharacterSetup@@UEAAPEAXI@Z",
 "hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "hkbCharacterSetup_dtor": "??1hkbCharacterSetup@@UEAA@XZ"
 }

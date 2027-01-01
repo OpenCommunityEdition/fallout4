@@ -5,8 +5,11 @@
 #include "bspathfinding/movementtweeneragenttargetposandvel.h"
 #include "bssystem/bsfixedstring.h"
 
+extern const float TWOPI;
+
 namespace {
 
+const float fMaxTweeningRotSpeedSC = TWOPI;
 SettingT<INISettingCollection> bContinueTweeningAfterTweenerEndS("bContinueTweeingAfterTweenerEnd:Pathfinding", true);
 
 }  // namespace

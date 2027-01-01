@@ -51,6 +51,15 @@ void HUDCompassMarkerBase::SetCompassMarkerColor() {
     SetToHUDColor(bShowHUDWarningColor);
 }
 
+HUDCompassDirectionMarker::HUDCompassDirectionMarker(BSGFxDisplayObject &arParentObject, float afDirection, const char *apLocalizationString)
+    : HUDCompassMarkerBase(arParentObject, DisplayObjectInit("DirectionMarkerWidget")), Direction_tf(GetMember("Direction_tf")), fHeading(afDirection) {
+    Direction_tf.SetMemberString("autoSize", "center");
+    Direction_tf.SetText(apLocalizationString);
+}
+
+HUDCompassMarker::HUDCompassMarker(BSGFxDisplayObject &arParentObject, const BSGFxDisplayObject::DisplayObjectInit &arObjectInit)
+    : HUDCompassMarkerBase(arParentObject, arObjectInit), MarkerDistanceSqr(0.0f), eMapMarkerType(MARKER_COUNT_TOTAL) {}
+
 void HUDCompassMarker::SetCompassMarkerDataInvalid() {
     CompassMarkerData.eMarkerIconType = MIT_MARKER_INVALID;
 }

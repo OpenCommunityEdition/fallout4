@@ -743,24 +743,6 @@ bool AnimationStanceDataSingletonDBData::LoadImpl(const char* apAssetName, BSTSm
 }
 }   // namespace f4m_1416ad2e0
 
-// @f4 0x142ae0a60
-// `anonymous namespace'::`dynamic initializer for 'AnimationStanceDBDataNameSC''   animationstancedatasingleton.cpp:25
-namespace f4m_142ae0a70 {
-class BSFixedString;
-extern BSFixedString AnimationStanceDBDataNameSC_f;
-
-void BSFixedString_ctor_2(BSFixedString* string, const char* value);
-void destroy_AnimationStanceDBDataNameSC();
-int atexit_f(void (*cleanup)());
-
-// src: reasoned from the "AnimationStanceDBData" string literal.
-void InitializeAnimationStanceDBDataFixedString()
-{
-    BSFixedString_ctor_2(&AnimationStanceDBDataNameSC_f, "AnimationStanceDBData");
-    atexit_f(destroy_AnimationStanceDBDataNameSC);
-}
-}   // namespace f4m_142ae0a70
-
 // @f4 0x142ae0ae0
 // AnimationSpeedInformationConstants::`dynamic initializer for 'fMaxDirectionAngleDifferenceToDetermineAlignedSC''   animationspeedinformation.h:148
 namespace f4m_142ae0af0 {
@@ -849,17 +831,6 @@ void init_registerAnimationStanceDataSingletonDBData(void)
     atexit((void (*)())v1088);
 }
 }   // namespace f4m_142ae0b10
-
-// @f4 0x142bfc670
-// `anonymous namespace'::`dynamic atexit destructor for 'AnimationStanceDBDataNameSC''
-namespace f4m_142bfc680 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char AnimationStanceDBDataNameSC_f;
-void BSFixedString_dtor(void *object);
-
-void destroy_AnimationStanceDBDataNameSC() { BSFixedString_dtor(&AnimationStanceDBDataNameSC_f); }
-}   // namespace f4m_142bfc680
 
 // @f4 0x142bfc690
 // `anonymous namespace'::`dynamic atexit destructor for 'registerAnimationStanceDataSingletonDBData''

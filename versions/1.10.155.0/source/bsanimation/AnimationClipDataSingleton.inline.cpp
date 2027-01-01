@@ -31,6 +31,7 @@ class __declspec(dllexport) BoundAnimationData;
 #include "gamebryo/corelibs/nisystem/nibinaryloadsave.h"
 #include "gamebryo/corelibs/nisystem/nibinarystream.h"
 #ifdef BETAVERSION
+#include <new>
 #include "bsanimation/animationspeedinformation.h"
 #include "bsanimation/bshkbhkxdb.h"
 #include "bscore/bscoremath.h"
@@ -524,6 +525,8 @@ template bool BSTObjectArena<SubgraphIdentifier, BSTObjectArenaHeapAlloc, 32>::I
 template SubgraphIdentifier & BSTObjectArena<SubgraphIdentifier, BSTObjectArenaHeapAlloc, 32>::Iterator::operator*();
 template BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, ClipGeneratorData const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, ClipGeneratorData const *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator const & BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, ClipGeneratorData const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, ClipGeneratorData const *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::operator++();
 template BSTObjectArena<SubgraphIdentifier, BSTObjectArenaHeapAlloc, 32>::Iterator & BSTObjectArena<SubgraphIdentifier, BSTObjectArenaHeapAlloc, 32>::Iterator::operator++();
+template struct Emit<BSContainer::ForEachResult (AnimationClipDataSingleton::IClipGeneratorForEachFunctor::*)(const BSFixedString &, const ClipGeneratorData &) const, &AnimationClipDataSingleton::IClipGeneratorForEachFunctor::operator()>;
+template struct Emit<BSContainer::ForEachResult (AnimationClipDataSingleton::ISubgraphClipDataForEachFunctor::*)(const BSFixedString &, const BSFixedString &) const, &AnimationClipDataSingleton::ISubgraphClipDataForEachFunctor::operator()>;
 template BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, ClipGeneratorData const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, ClipGeneratorData const *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator BSTHashMapBase<BSTHashMapTraits<BSFixedString, ClipGeneratorData const *, BSTDefaultScatterTable<BSFixedString, ClipGeneratorData const *>>>::Begin() const;
 template BSTObjectArena<SubgraphIdentifier, BSTObjectArenaHeapAlloc, 32>::Iterator BSTObjectArena<SubgraphIdentifier, BSTObjectArenaHeapAlloc, 32>::Begin() const;
 template BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, ClipGeneratorData const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, ClipGeneratorData const *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, ClipGeneratorData const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, ClipGeneratorData const *, ::BSTScatterTableDefaultKVStorage>>, 8>>::BeginImpl() const;
@@ -544,3 +547,10 @@ template BSTObjectArena<SubgraphIdentifier, BSTObjectArenaHeapAlloc, 32>::Iterat
 template BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, ClipGeneratorData const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, ClipGeneratorData const *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator BSTHashMapBase<BSTHashMapTraits<BSFixedString, ClipGeneratorData const *, BSTDefaultScatterTable<BSFixedString, ClipGeneratorData const *>>>::end() const;
 template BSTObjectArena<SubgraphIdentifier, BSTObjectArenaHeapAlloc, 32>::Iterator BSTObjectArena<SubgraphIdentifier, BSTObjectArenaHeapAlloc, 32>::end() const;
 #endif
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+#ifdef BETAVERSION
+void EmitCall1(void *p, const ClipGeneratorData & a0, const BoundAnimationData & a1) { ::new (p) AnimationClipDataSingleton::AnimationClipData(a0, a1); }
+#endif
+#pragma inline_depth()

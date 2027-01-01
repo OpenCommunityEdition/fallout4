@@ -1,14 +1,21 @@
 #include "bscore/bsstring.h"
+#include "bscore/bstsingleton.h"
 #include "bsmain/bspointerhandle.h"
+#include "bssystem/bsfixedstring.h"
+#include "bssystem/bstcreatefactory.h"
+#include "bssystem/bstfactory.h"
 #include "game/savegame/buffers/bgsloadformbuffer.h"
 #include "game/savegame/buffers/bgssaveformbuffer.h"
 #include "shared/ai/bgsnamedpackagedata.h"
 #include "shared/ai/bgspackagedataref.h"
 #include "shared/ai/iaitarget.h"
+#include "shared/ai/ipackagedata.h"
 #include "shared/ai/packagetarget.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/sharedenums.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
+
+const BSFixedString kPackageDataRef2TypeName("SingleRef");
 
 BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > BGSPackageDataRef::GetRefOrContainer(AITargetContext &arContext) const {
     return Pointer->GetRef(arContext);
@@ -53,4 +60,13 @@ void BGSPackageDataRef::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
 
 void BGSPackageDataRef::InitLoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
     Pointer->LoadGame(apLoadGameBuffer);
+}
+
+void UnitTestBGSPackageDataRef() {
+    BGSPackageDataList PackageDataList;
+    const IBSTCreator<IPackageData> *pret = BSTSingletonImplicit<BSTFactoryManager<BSFixedString, IBSTCreator<IPackageData>, 256,
+        BSTSingletonImplicit> >::QInstance().GetFactory(kPackageDataRef2TypeName);
+    BGSPackageDataRef *plocData = static_cast<BGSPackageDataRef *>(pret ? const_cast<IBSTCreator<IPackageData> *>(pret)->Create() : 0);
+    PackageDataList.Add(plocData, 255);
+    PackageDataList.DeleteData();
 }

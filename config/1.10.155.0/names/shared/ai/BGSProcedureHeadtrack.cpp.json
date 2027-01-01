@@ -29,7 +29,6 @@
 "??_7?$AutoRegisterFactory@U?$BSTDerivedCreator@VBGSProcedureHeadtrack@f4m_14000f870@@VIProcedure@2@@f4m_14000f870@@V?$BSTCreateFactoryManager@VBSFixedString@f4m_14000f870@@VIProcedure@2@$0BAA@@2@@f4m_14000f870@@6B@": "??_7?$AutoRegisterFactory@U?$BSTDerivedCreator@VBGSProcedureHeadtrack@@VIProcedure@@@@V?$BSTCreateFactoryManager@VBSFixedString@@VIProcedure@@$0BAA@@@@@6B@",
 "?AddUninitialized@BSTArrayBase@@QEAAIAEAUIAllocatorFunctor@1@II@Z": "?AddUninitialized@BSTArrayBase@@QEAAIAEBUIAllocatorFunctor@1@II@Z",
 "?BGSProcedureHeadtrackExecState_CleanUp@f4m_14000f9f0@@YAXHPEAPEAUT_f9f0@1@@Z": "?CleanUp@BGSProcedureHeadtrackExecState@@UEAAXAEAVBGSProcedureCleanUpContext@@@Z",
-"?BGSProcedureHeadtrackExecState_SaveGame@f4m_14000fa30@@YAXPEAUSrc_fa30@1@PEAUArr_fa30@1@@Z": "?SaveGame@BGSProcedureHeadtrackExecState@@UEAAXPEAVBGSSaveFormBuffer@@PEAVCustomActorPackageData@@@Z",
 "?BGSTypedItem_TypeName_10@f4m_1429a0390@@3_KA": "?TypeName@?$BGSTypedItem@VBGSProcedureTreeStacked@@VBGSProcedureTreeBranch@@@@1VBSFixedString@@A",
 "?BGSTypedItem_TypeName_10@f4m_142b519b0@@3DA": "?TypeName@?$BGSTypedItem@VBGSProcedureTreeStacked@@VBGSProcedureTreeBranch@@@@1VBSFixedString@@A",
 "?BGSTypedItem_TypeName_11@f4m_1429a03b0@@3_KA": "?TypeName@?$BGSTypedItem@VBGSProcedureTreeStackedExecState@@VBGSProcedureTreeOneChildExecState@@@@1VBSFixedString@@A",

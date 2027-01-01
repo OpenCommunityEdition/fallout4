@@ -75,47 +75,6 @@ void hkxMaterial::addProperty(int key, int value)
 }
 }   // namespace f4m_141ab5f80
 
-// @f4 0x141ab6010
-// hkxMaterial::getProperty   hkxmaterial.cpp:50
-namespace f4m_141ab6020 {
-// src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
-
-struct hkxMaterialProperty
-{
-    int32_t unknown000;
-    int32_t unknown004;
-};
-
-class hkxMaterial
-{
-public:
-    unsigned int hkxMaterial_getProperty(int propertyName) const;
-
-    uint8_t unknown000[0xc8];
-    hkxMaterialProperty* properties;
-    int32_t propertyCount;
-};
-
-unsigned int hkxMaterial::hkxMaterial_getProperty(int propertyName) const
-{
-    int32_t last = propertyCount - 1;
-    int64_t index = last;
-    if (last < 0)
-        return -1;
-
-    hkxMaterialProperty* property = properties + index;
-    do
-    {
-        if (property->unknown000 == propertyName)
-            return property->unknown004;
-        --property;
-        --index;
-    } while (index >= 0);
-
-    return -1;
-}
-}   // namespace f4m_141ab6020
-
 // @f4 0x141ab6050
 // hkxMaterial::hasProperty   hkxmaterial.cpp:67
 namespace f4m_141ab6060 {

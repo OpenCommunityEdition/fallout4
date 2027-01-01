@@ -8,72 +8,6 @@
 #include <xmmintrin.h>
 #include "BSTArray.h"
 
-// @f4 0x142832b10
-// BSBloodSplatterShader::BSBloodSplatterShader   bsbloodsplattershader.cpp:50
-namespace f4m_142832b20 {
-// src: PC_PDB_2019 0x142832b20 (declaration types; members are read and written at byte offsets)
-// BSBloodSplatterShader::BSBloodSplatterShader(void) (symbols file); callees BSShader::BSShader(char const *),
-// BSShaderManager::GetTexture; the strings "BloodSplatter" and "Textures\Blood\FXBloodFlare.dds" in the executable
-
-class NiTexture;
-
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-};
-
-// src: RTTI
-class BSReloadShaderI
-{
-public:
-    virtual void ReloadShaders(void* a_stream) = 0;
-};
-
-// src: RTTI
-class BSShader : public NiRefObject, public BSReloadShaderI
-{
-public:
-    BSShader(const char* a_name);
-    virtual ~BSShader();
-
-    int32_t m_type;               // 18
-};
-
-class BSShaderManager
-{
-public:
-    static void GetTexture(const char* a_path, bool a_demand, NiPointer<NiTexture>& a_texture, bool a_flag1, bool a_flag2, bool a_flag3) throw();
-};
-
-// src: RTTI
-class BSBloodSplatterShader : public BSShader
-{
-public:
-    BSBloodSplatterShader();
-    virtual ~BSBloodSplatterShader();
-};
-
-extern BSBloodSplatterShader* BSBloodSplatterShader_pInstance;      // the shader instance
-extern NiPointer<NiTexture> BSBloodSplatterShader_spDefaultFlareTexture;        // the blood flare texture
-extern float BSBloodSplatterShader_LightLoc;
-extern float DAT_1467230c4;
-extern float DAT_1467230c8;
-extern float DAT_1467230cc;
-
-BSBloodSplatterShader::BSBloodSplatterShader() : BSShader("BloodSplatter")
-{
-    m_type = 9;
-    BSBloodSplatterShader_LightLoc = 0.9f;
-    DAT_1467230c4 = 0.9f;
-    DAT_1467230c8 = 0.0f;
-    DAT_1467230cc = 0.1f;
-    BSShaderManager::GetTexture("Textures\\Blood\\FXBloodFlare.dds", true, BSBloodSplatterShader_spDefaultFlareTexture, false, false, false);
-    BSBloodSplatterShader_pInstance = this;
-}
-}   // namespace f4m_142832b20
-
 // @f4 0x142832bb0
 // BSBloodSplatterShader::~BSBloodSplatterShader   bsbloodsplattershader.cpp:65
 namespace f4m_142832bc0 {
@@ -282,27 +216,6 @@ bool BSBloodSplatterShader::SetupTechnique(unsigned int auiCurrentPass) {
   return ok;
 }
 }   // namespace f4m_142832cb0
-
-// @f4 0x142833440
-// BSBloodSplatterShader::GetTechniqueName   bsbloodsplattershader.cpp:220
-namespace f4m_142833450 {
-int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
-
-// src: RTTI (class name)
-class BSBloodSplatterShader
-{
-public:
-    void BSBloodSplatterShader_GetTechniqueName(uint32_t technique, char* buffer, uint32_t bufferSize);
-};
-
-// Virtual slot 9: writes the technique's name ("BloodSplatter", plus "Flare" for technique 1).
-void BSBloodSplatterShader::BSBloodSplatterShader_GetTechniqueName(uint32_t technique, char* buffer, uint32_t bufferSize)
-{
-    FormatTextBuffer(buffer, bufferSize, "BloodSplatter");
-    if (technique == 1)
-        strcat_s(buffer, bufferSize, "Flare");
-}
-}   // namespace f4m_142833450
 
 // @f4 0x142833890
 // BSBloodSplatterShader::`scalar deleting destructor'

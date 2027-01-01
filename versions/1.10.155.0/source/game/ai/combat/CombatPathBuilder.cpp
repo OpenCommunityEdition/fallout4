@@ -15,6 +15,7 @@
 #include "bspathfinding/bspathingsolution.h"
 #include "bssystem/bstsmartpointer.h"
 #include "game/ai/combat/combatpathbuilder.h"
+#include "game/ai/combat/combatpathbuilder.local.h"
 #include "game/ai/combat/combatpathingrequest.h"
 #include "game/ai/combat/combatutilities.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
@@ -41,6 +42,10 @@ void CreatePreviousPath(const BSTSmartPointer<BSPathingSolution, BSTSmartPointer
 }  // namespace
 
 CombatPathBuilder::~CombatPathBuilder() {
+}
+
+bool CombatPathBuilder::CheckValid() const {
+    return spRequest && spSolution && !StartLocation.QUnused();
 }
 
 bool CombatPathBuilder::BuildPath() {

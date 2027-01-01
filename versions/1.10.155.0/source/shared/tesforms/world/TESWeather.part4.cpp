@@ -1175,21 +1175,6 @@ void* TESWeather_scalar_deleting_destructor(void* object, uint32_t flags)
 }
 }   // namespace f4m_14048ee20
 
-// @f4 0x1429ce950
-// `dynamic initializer for 'TESWeather::kImageSpaceBaseData''   tesweather.cpp:63
-namespace f4m_1429ce960 {
-// The dynamic initializer of a static object, written out as the function the compiler generates, because the
-// checker binds only placeholders.
-
-extern unsigned char TESWeather_kImageSpaceBaseData[];
-void ImageSpaceBaseData_ctor(void*);
-
-void init_kImageSpaceBaseData()
-{
-    ImageSpaceBaseData_ctor(TESWeather_kImageSpaceBaseData);
-}
-}   // namespace f4m_1429ce960
-
 // @f4 0x1429ce960
 // `dynamic initializer for 'TESWeather::kImageSpaceLUTData''   tesweather.cpp:64
 namespace f4m_1429ce970 {

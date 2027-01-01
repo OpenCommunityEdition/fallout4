@@ -5,11 +5,6 @@
 "3": {
 "?addPoint@hkpLinearParametricCurve@f4m_141f74f50@@QEAAXAEBVhkVector4f@@@Z": "?addPoint@hkpLinearParametricCurve@@QEAAXAEBVhkVector4f@@@Z"
 },
-"4": {
-"??0hkpLinearParametricCurve@f4m_141f75200@@QEAA@XZ": "??0hkpLinearParametricCurve@@QEAA@XZ",
-"?addPoint@hkpLinearParametricCurve@f4m_141f75200@@QEAAXAEBVhkVector4f@@@Z": "?addPoint@hkpLinearParametricCurve@@QEAAXAEBVhkVector4f@@@Z",
-"?clone@hkpLinearParametricCurve@f4m_141f75200@@UEAAPEAVhkpParametricCurve@2@XZ": "?clone@hkpLinearParametricCurve@@UEAAPEAVhkpParametricCurve@@XZ"
-},
 "5": {
 "?transformPoints@hkpLinearParametricCurve@f4m_141f751a0@@UEAAXAEBVhkTransformf@2@@Z": "?transformPoints@hkpLinearParametricCurve@@UEAAXAEBVhkTransformf@@@Z"
 },

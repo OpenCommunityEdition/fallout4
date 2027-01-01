@@ -92,6 +92,8 @@ bool ConsoleMacro::QDefault() const {
     return bDefault;
 }
 
+BSTArray<ConsoleMacro, BSTArrayHeapAllocator> ConsoleMacroArray;
+
 ConsoleHotkey::ConsoleHotkey() : eDevice(ID_NONE), uiKey(0xFFFFFFFF), uiFlags(0) {}
 
 const char *ConsoleHotkey::QHotkey() const {
@@ -121,6 +123,8 @@ bool ConsoleHotkey::QValid() const {
 bool ConsoleHotkey::QDefault() const {
     return bDefault;
 }
+
+BSTArray<ConsoleHotkey, BSTArrayHeapAllocator> ConsoleHotkeyArray;
 
 ConsoleHotkeyManager::ConsoleHotkeyManager() {}
 
@@ -160,6 +164,9 @@ ConsoleCommand::ConsoleCommand() {
     Command.SetParentQuest(Console::pScopeQuest);
     ForEachCommand.SetParentQuest(Console::pScopeQuest);
 }
+
+BSTArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, BSTArrayHeapAllocator> Console::ConsolePickRefs;
+BSTArray<ConsoleCommand, BSTArrayHeapAllocator> Console::QueuedCommandArray;
 
 void Console::ProcessHotkeyManagerInput() {
     BSInputEventQueue::QInstance().StartInputProcessing(ConsoleHotkeyManager::QInstance());

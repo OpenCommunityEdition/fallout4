@@ -527,52 +527,6 @@ void hkcdPlanarCsgOperand::buildDanglingGeometry(bool split, bool negPart, hkcdP
 }
 }   // namespace f4m_141efd960
 
-// @f4 0x141efdbe0
-// hkcdPlanarCsgOperand::buildFinalGeometry   hkcdplanarcsgoperand.cpp:691
-namespace f4m_141efdbf0 {
-class hkcdPlanarGeometryPlanesCollection;
-class hkcdPlanarEntityDebugger;
-class hkcdPlanarGeometryPolygonCollection {
-public:
-  struct PolygonIdDiscriminant;
-  typedef hkHandle<unsigned, 0, PolygonIdDiscriminant> PolygonId;
-};
-typedef hkArray<hkcdPlanarGeometryPolygonCollection::PolygonId> PolygonIds;
-class hkcdPlanarGeometry : public hkReferencedObject {
-public:
-  char m_geometryStorage[32];
-  hkcdPlanarGeometry(hkcdPlanarGeometryPlanesCollection *, int,
-                     hkcdPlanarEntityDebugger *);
-  void getAllPolygons(PolygonIds &) const;
-  void appendGeometryPolygons(const hkcdPlanarGeometry &, const PolygonIds &,
-                              bool, PolygonIds &, int);
-};
-class hkcdPlanarCsgOperand : public hkReferencedObject {
-public:
-  hkRefPtr<hkcdPlanarGeometry> m_geometry, m_extraGeometry;
-  const hkcdPlanarGeometryPlanesCollection *getPlanesCollection() const;
-};
-void hkcdPlanarCsgOperand_buildFinalGeometry(const hkcdPlanarCsgOperand *operand,
-                   hkRefPtr<hkcdPlanarGeometry> &result) {
-  if (!operand->m_extraGeometry) {
-    result = operand->m_geometry;
-    return;
-  }
-  result.setAndDontIncrementRefCount(
-      new hkcdPlanarGeometry(const_cast<hkcdPlanarGeometryPlanesCollection *>(
-                                 operand->getPlanesCollection()),
-                             0, 0));
-  PolygonIds polygons, added;
-  operand->m_geometry->getAllPolygons(polygons);
-  result->appendGeometryPolygons(*operand->m_geometry, polygons, false, added,
-                                 0);
-  polygons.setSize(0);
-  operand->m_extraGeometry->getAllPolygons(polygons);
-  result->appendGeometryPolygons(*operand->m_extraGeometry, polygons, false,
-                                 added, 0);
-}
-}   // namespace f4m_141efdbf0
-
 // @f4 0x141efdf90
 // hkcdPlanarCsgOperand::removeUnusedPlanes   hkcdplanarcsgoperand.cpp:948
 namespace f4m_141efdfa0 {

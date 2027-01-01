@@ -15,11 +15,6 @@
 "?setToStartOfStream@Writer@hkBlockStreamBase@f4m_141787460@@QEAAXPEAVhkThreadLocalBlockStreamAllocator@3@PEAVStream@23@@Z": "?setToStartOfStream@Writer@hkBlockStreamBase@@QEAAXPEAVhkThreadLocalBlockStreamAllocator@@PEAVStream@2@@Z",
 "DAT_143828610": "?g_vectorfConstants@@3QBT__m128@@B+0x1c0"
 },
-"4": {
-"?buildSdfJacobians@@YAXAEBVhknpSimulationThreadContext@@AEBVhknpModifierSharedData@@PEIAUhknpCdBody@@2PEAVReader@?$hkBlockStream@USdfContactPoint@@@@PEAVhknpCollisionCacheConsumer@@PEIAVhknpCollisionCacheWriter@@PEAUhknpCsContactJacInjector@@@Z": "buildSdfJacobians",
-"?g_vectorfConstants_f@@3QBT__m128@@B": "?g_vectorfConstants@@3QBT__m128@@B",
-"?hknpShapeKeyPath_usedBitsMaskTable@@3IB": "?hknpShapeKeyPath_usedBitsMaskTable@@3QBIB"
-},
 "5": {
 "?DAT_143828470@f4m_141788d70@@3VhkVector4f@@B": "?g_vectorfConstants@@3QBT__m128@@B+0x20",
 "?fireManifoldDestroyed@hknpManifoldCollisionCache@f4m_141788aa0@@QEAAXAEBVhknpSimulationThreadContext@2@AEBVhknpModifierSharedData@2@AEBUhknpCdBodyBase@2@2W4Enum@hknpCollisionCacheDestructReason@2@@Z": "?fireManifoldDestroyed@hknpManifoldCollisionCache@@QEAAXAEBVhknpSimulationThreadContext@@AEBVhknpModifierSharedData@@AEBUhknpCdBodyBase@@2W4Enum@hknpCollisionCacheDestructReason@@@Z",

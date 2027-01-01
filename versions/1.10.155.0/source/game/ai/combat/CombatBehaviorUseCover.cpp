@@ -71,6 +71,8 @@ CombatBehaviorTreeUseCover UseCoverTree;
 CombatBehaviorMoveInCover::CombatBehaviorMoveInCover() : CombatBehaviorTree("MoveInCover") {
 }
 
+CombatBehaviorMoveInCover MoveInCoverTree;
+
 float CombatBehaviorContextCover::CalcChangeStanceChance() const {
     float fchance = 0.0f;
     if (spCoverLocation && ucAttackFromCoverFailedCount <= 0) {
@@ -95,6 +97,10 @@ float CombatBehaviorContextCover::CalcChangeCoverChance() const {
 
 bool CombatBehaviorContextCover::CheckAtCoverLocation() const {
     return spCoverLocation != 0;
+}
+
+bool CombatBehaviorContextCover::IsSuppressing() const {
+    return spSuppressiveFireBehavior && spSuppressiveFireBehavior->QValid();
 }
 
 #ifdef BETAVERSION
@@ -152,6 +158,8 @@ void CombatBehaviorFindCover::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
     apLoadGameBuffer->LoadData(&fSearchRadius, sizeof(fSearchRadius));
 }
 
+CombatPathingGoalPolicyFindFlankCover::CombatPathingGoalPolicyFindFlankCover(CombatCoverSearch *apCoverSearch, float afThreatHeading) : CombatPathingGoalPolicyFindCover(apCoverSearch), fThreatHeading(afThreatHeading) {}
+
 CombatPathingGoalPolicy::RESULT CombatPathingGoalPolicyFindFlankCover::IsGoal(const CombatNavmeshSearchNode &arNode) const {
     if (arNode.QGoalIndex() != 1) {
         if (!const_cast<CombatPathingGoalPolicyFindFlankCover *>(this)->CheckAngle(arNode.Location))
@@ -194,6 +202,8 @@ void CombatBehaviorCoverPairedRush::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer
     CheckPathTimer.LoadGame(apLoadGameBuffer);
 }
 
+CombatChangePositionPathController::CombatChangePositionPathController(unsigned int auiDirection) : uiDirection(auiDirection) {}
+
 void CombatChangePositionPathController::LoadGame(BGSLoadGameBuffer *apLoadGameBuffer) {
     CombatPathController::LoadGame(apLoadGameBuffer);
     apLoadGameBuffer->LoadData(&uiDirection, 4);
@@ -231,6 +241,10 @@ void CombatBehaviorChangeCoverPosition::DisplayDebugText(const CombatDebugText &
     spPath->DisplayDebugText(arDebugText);
 }
 #endif
+
+void CombatBehaviorAttackFromCover::Exit() {
+    GetContext()->SetAttackFromCoverResult(AttackTimer.IsSet());
+}
 
 void CombatBehaviorAttackFromCover::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) const {
     WaitTimer.SaveGame(apSaveGameBuffer);

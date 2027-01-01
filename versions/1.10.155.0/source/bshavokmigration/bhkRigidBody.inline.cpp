@@ -1,6 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for bhkRigidBody.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 #ifdef BETAVERSION
+class __declspec(dllexport) bhkWorldObject;
 class __declspec(dllexport) bhkRigidBodyCinfo;
 class __declspec(dllexport) bhkRigidBody20101Cinfo;
 class __declspec(dllexport) bhkRigidBody20102Cinfo;
@@ -9,9 +10,17 @@ class __declspec(dllexport) bhkRigidBody610Cinfo;
 class __declspec(dllexport) bhkRigidBody650Cinfo;
 class __declspec(dllexport) bhkRigidBody660Cinfo;
 class __declspec(dllexport) CMigrationFilter;
+class __declspec(dllexport) bhkRigidBody;
+class __declspec(dllexport) bhkEntity;
 class __declspec(dllexport) NiStream;
 class __declspec(dllexport) bhkMigrationWorld;
+class __declspec(dllexport) bhkBlendCollisionObject;
 class __declspec(dllexport) hkVector4f;
+class __declspec(dllexport) hkpEntity;
+class __declspec(dllexport) hkpCollidable;
+class __declspec(dllexport) hkpMotion;
+class __declspec(dllexport) hkpRigidBody;
+class __declspec(dllexport) hkpWorld;
 class __declspec(dllexport) hkSweptTransformf;
 #endif
 
@@ -21,6 +30,8 @@ class __declspec(dllexport) hkSweptTransformf;
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
 #include "bshavokmigration/bhkmigrationconvert.h"
+#include "gamebryo/corelibs/nimain/nipoint3.h"
+#include "gamebryo/corelibs/nimain/niquaternion.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
 #include "gamebryo/corelibs/nisystem/nibinaryloadsave.h"
@@ -34,9 +45,15 @@ class __declspec(dllexport) hkSweptTransformf;
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/math/swepttransform/hkswepttransformf.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
-#include "havok/source/common/base/types/properties/hksimpleproperty.h"
 #include "havok/source/physics2012/dynamics/world/hkpworld.h"
 #endif
+
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
 
 // A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
 template <class Class, class Type>
@@ -362,9 +379,15 @@ template void BSTArray<NiPointer<bhkRefObject>, BSTArrayHeapAllocator>::Destruct
 #ifndef BETAVERSION
 template unsigned int BSTArray<NiPointer<bhkRefObject>, BSTArrayHeapAllocator>::GetIndex(BSTArrayIterator<NiPointer<bhkRefObject>>);
 #endif
+template struct Emit<NiPoint3 & (*)(NiPoint3 &, const hkVector4f &), &HK2NIMIGRATION>;
+template struct Emit<NiQuaternion & (*)(NiQuaternion &, const hkQuaternionf &), &HK2NIMIGRATION>;
+template struct Emit<float (*)(float), &HK2NIMIGRATION>;
 #ifndef BETAVERSION
 template void BSTArray<NiPointer<bhkRefObject>, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 #endif
+template struct Emit<hkQuaternionf & (*)(hkQuaternionf &, const NiQuaternion &), &NI2HKMIGRATION>;
+template struct Emit<hkVector4f & (*)(hkVector4f &, const NiPoint3 &), &NI2HKMIGRATION>;
+template struct Emit<float (*)(float), &NI2HKMIGRATION>;
 #ifndef BETAVERSION
 template void NiPointer<bhkRefObject>::Release(bhkRefObject *);
 #endif

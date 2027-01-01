@@ -17,8 +17,6 @@ namespace GameScript { void LogFormError(const TESForm *, const char *, BSScript
 extern TES *tes;
 #undef BS_FILE
 #define BS_FILE "g:\\_f4\\code\\gamesln\\game\\script\\bindings\\BGSTESNPCBindings.cpp"
-namespace GameScript { namespace { int mem_ActorBase_GetDeadCount(BSScript::IVirtualMachine *, unsigned int, TESNPC *); }}
-namespace GameScript { namespace { Actor *mem_ActorBase_GetUniqueActor(BSScript::IVirtualMachine *, unsigned int, TESNPC *); }}
 
 namespace GameScript { namespace {
 

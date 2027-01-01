@@ -24,8 +24,6 @@
 "?BSSmallBlockAllocatorUtil_Pool_AddPage@f4m_141b1bd00@@YAXPEAUPool_141b1bd00@1@PEAUChunk_141b1bd00@1@PEAE@Z": "?AddPage@Pool@BSSmallBlockAllocatorUtil@@AEAAXPEAUBlockPage@2@PEAD@Z",
 "?BSSmallBlockAllocatorUtil_Pool_AddPage@f4m_141b1c710@@YAXPEAX00@Z": "?AddPage@Pool@BSSmallBlockAllocatorUtil@@AEAAXPEAUBlockPage@2@PEAD@Z",
 "?BSSmallBlockAllocatorUtil_Pool_AddPageExternal@f4m_141b1b9b0@@YAXPEAUPool_141b1b9b0@1@PEAUPage_141b1b9b0@1@@Z": "?AddPageExternal@Pool@BSSmallBlockAllocatorUtil@@QEAAXPEAUBlockPage@2@@Z",
-"?BSSmallBlockAllocatorUtil_Pool_AllocateFromPage@PoolBlockList@f4m_141b1bb40@@QEAAPEAXPEAUPoolBlock@2@@Z": "?AllocateFromPage@Pool@BSSmallBlockAllocatorUtil@@QEAAPEAXPEAUBlockPage@2@@Z",
-"?BSSmallBlockAllocatorUtil_Pool_DeallocateToPage@Pool_141b1bc20@f4m_141b1bc20@@QEAA_NPEAUPoolBlock_141b1bc20@2@PEAPEAX@Z": "?DeallocateToPage@Pool@BSSmallBlockAllocatorUtil@@QEAA_NPEAUBlockPage@2@PEAX@Z",
 "?BSSmallBlockAllocatorUtil_UserPoolBase_BaseAllocate@f4m_141b1be80@@YAPEAXPEAUObject_141b1be80@1@@Z": "?BaseAllocate@UserPoolBase@BSSmallBlockAllocatorUtil@@IEAAPEAXXZ",
 "?BSSmallBlockAllocatorUtil_UserPoolBase_BaseDeallocate@f4m_141b1bea0@@YAPEAXPEAUObject_141b1bea0@1@PEAX@Z": "?BaseDeallocate@UserPoolBase@BSSmallBlockAllocatorUtil@@IEAAXPEAX@Z",
 "?BSSmallBlockAllocator_AllocBlockPage@f4m_141b1c710@@YAPEAXPEAXPEAPEAD_N@Z": "?AllocBlockPage@BSSmallBlockAllocator@@AEAAPEAUBlockPage@BSSmallBlockAllocatorUtil@@AEAPEAD_N@Z",

@@ -3,7 +3,6 @@
 namespace hkBlockStreamBase { class __declspec(dllexport) Writer; }
 class __declspec(dllexport) hkUnionFind;
 class __declspec(dllexport) hknpDeactivatedIsland;
-class __declspec(dllexport) hknpWorld;
 class __declspec(dllexport) hknpMotionManager;
 struct __declspec(dllexport) hknpGskCollisionCache;
 struct __declspec(dllexport) hknpSetShapeKeyACollisionCache;
@@ -36,18 +35,15 @@ class __declspec(dllexport) hknpSingleCellSpaceSplitter;
 #include "havok/physics/physics/collide/narrowphase/detector/convexconvex/hknpconvexconvexcollisioncache.h"
 #include "havok/physics/physics/collide/narrowphase/detector/hknpcollisioncache.h"
 #include "havok/physics/physics/collide/narrowphase/detector/hknpcollisioncacheutils.h"
-#include "havok/physics/physics/dynamics/body/hknpbodyqualitylibrary.h"
 #include "havok/physics/physics/dynamics/motion/hknpmotionmanager.h"
 #include "havok/physics/physics/dynamics/simulation/deactivation/hknpcollisionpair.h"
 #include "havok/physics/physics/dynamics/simulation/deactivation/hknpdeactivationmanager.h"
 #include "havok/physics/physics/dynamics/simulation/deactivation/hknpdeactivationmanager.local.h"
 #include "havok/physics/physics/dynamics/simulation/deactivation/hknpdeactivationstate.h"
 #include "havok/physics/physics/dynamics/simulation/spacesplitter/hknpspacesplitter.h"
-#include "havok/physics/physics/dynamics/world/commands/hknpinternalcommands.h"
 #include "havok/physics/physics/dynamics/world/hknpworld.h"
 #include "havok/physics/physics/dynamics/world/modifiermanager/hknpmodifiermanager.h"
 #include "havok/source/common/base/container/array/hkarray.h"
-#include "havok/source/common/base/container/blockstream/allocator/hkblockstreamallocator.h"
 #include "havok/source/common/base/container/blockstream/hkblockstream.h"
 #include "havok/source/common/base/container/blockstream/hkblockstreambaseiterators.h"
 #include "havok/source/common/base/container/blockstream/hkblockstreambaserange.h"
@@ -57,19 +53,15 @@ class __declspec(dllexport) hknpSingleCellSpaceSplitter;
 #include "havok/source/common/base/types/hkhandle.h"
 #include "havok/source/physics/physics/collide/narrowphase/detector/convexconvex/hknpconvexconvexcollisioncache.h"
 #include "havok/source/physics/physics/collide/narrowphase/detector/hknpcollisioncache.h"
-#include "havok/source/physics/physics/collide/shape/tagcodec/hknpshapetagcodec.h"
 #include "havok/source/physics/physics/dynamics/body/hknpbodyid.h"
 #include "havok/source/physics/physics/dynamics/body/hknpbodyquality.h"
 #include "havok/source/physics/physics/dynamics/material/hknpmaterial.h"
-#include "havok/source/physics/physics/dynamics/material/hknpmateriallibrary.h"
 #include "havok/source/physics/physics/dynamics/motion/hknpmotion.h"
 #include "havok/source/physics/physics/dynamics/motion/hknpmotionid.h"
 #include "havok/source/physics/physics/dynamics/motion/hknpmotionmanager.h"
-#include "havok/source/physics/physics/dynamics/motion/hknpmotionpropertieslibrary.h"
 #include "havok/source/physics/physics/dynamics/simulation/deactivation/hknpdeactivationmanager.h"
 #include "havok/source/physics/physics/dynamics/simulation/deactivation/hknpdeactivationstate.h"
 #include "havok/source/physics/physics/dynamics/solver/hknpsolverinfo.h"
-#include "havok/source/physics/physics/dynamics/solver/hknpsolvervelocity.h"
 #include "havok/source/physics/physics/dynamics/world/events/hknpeventdispatcher.h"
 #include "havok/source/physics/physics/dynamics/world/events/hknpeventtype.h"
 #include "havok/source/physics/physics/dynamics/world/grid/hknpgrid.h"
@@ -178,6 +170,7 @@ template void hkArrayBase<hknpDeactivatedIsland *>::_pushBack(hkMemoryAllocator 
 template void hkArrayBase<hknpCollisionCacheRange>::_pushBack(hkMemoryAllocator &, hknpCollisionCacheRange const &);
 template hknpCollisionCache const * hkBlockStream<hknpCollisionCache>::Reader::access();
 template hknpCollisionPair const * hkBlockStream<hknpCollisionPair>::Reader::access();
+template struct Emit<hknpMotion & (hknpWorld::*)(hknpMotionId), &hknpWorld::accessMotion>;
 template hknpCollisionCache const * hkBlockStream<hknpCollisionCache>::Reader::advanceAndAccessNext(int);
 template hknpCollisionPair const * hkBlockStream<hknpCollisionPair>::Reader::advanceAndAccessNext(int);
 template void hkArray<hknpBodyIdPair, hkContainerHeapAllocator>::append(hknpBodyIdPair const *, int);

@@ -21,9 +21,12 @@
 #include "shared/ai/bgsattackdata.h"
 #include "shared/formcomponents/baseformcomponent.h"
 #include "shared/formcomponents/tesform.h"
+#include "shared/formcomponents/tesformdef.h"
 #include "shared/formulas/combatformulas.h"
 #include "shared/misc/xgamesetting.h"
 #include "shared/tesforms/objects/bgsexplosion.h"
+#include "shared/tesforms/objects/bgsobjectinstance.h"
+#include "shared/tesforms/objects/tesobjectweap.h"
 #include "shared/tesforms/world/bgsworldlocation.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
 
@@ -345,6 +348,15 @@ NiPoint3 &CombatUtilities::CalculateHeadingVector(float afAimHeadingAngle, float
     BSUtilities::RotateVector(arHeadingVector, -afAimHeadingAngle, 2);
     ActorUtils::ApplyActorRotation(arActorRotation, arHeadingVector);
     return arHeadingVector;
+}
+
+bool CombatUtilities::IsPrimaryItem(const BGSObjectInstance &arItem) {
+    if (arItem.QObject()->GetFormType() == WEAP_ID) {
+        const TESObjectWEAP *pweapon = static_cast<const TESObjectWEAP *>(arItem.QObject());
+        if (pweapon->IsThrownWeapon() || pweapon->QSecondaryWeapon(static_cast<const TESObjectWEAP::InstanceData *>(arItem.QInstanceData())))
+            return false;
+    }
+    return true;
 }
 
 float CombatUtilities::CalculateMovementAngle(const NiPoint3 &arLocation, const NiPoint3 &arDestination,

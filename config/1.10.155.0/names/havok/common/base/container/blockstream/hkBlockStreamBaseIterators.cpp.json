@@ -1,7 +1,5 @@
 {
 "2": {
-"?allocateAndAccessNewBlock@Writer@hkBlockStreamBase@f4m_14175e690@@IEAAPEAXXZ": "?allocateAndAccessNewBlock@Writer@hkBlockStreamBase@@IEAAPEAXXZ",
-"?batchReserveAndAdvance@Writer@hkBlockStreamBase@f4m_14175e690@@QEAAXHH@Z": "?batchReserveAndAdvance@Writer@hkBlockStreamBase@@QEAAXHH@Z",
 "?consumeCurrentBlock@RandomAccessConsumer@hkBlockStreamBase@f4m_14175e950@@IEAAXXZ": "?consumeCurrentBlock@RandomAccessConsumer@hkBlockStreamBase@@IEAAXXZ",
 "?freeBlockWithIndex@Stream@hkBlockStreamBase@f4m_14175e950@@IEAAXPEIAVhkThreadLocalBlockStreamAllocator@3@PEIAUBlock@23@H@Z": "?freeBlockWithIndex@Stream@hkBlockStreamBase@@IEAAXPEIAVhkThreadLocalBlockStreamAllocator@@PEIAUBlock@2@H@Z",
 "?hkBlockStreamBase_Block_setBytesUsed@Block@hkBlockStreamBase@f4m_14175ea80@@QEAAXG@Z": "?setBytesUsed@Block@hkBlockStreamBase@@QEAAXG@Z",

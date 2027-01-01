@@ -130,55 +130,6 @@ void HelpMessageManager::AddHelpMessage(const BGSMessage *apMessage,
 }
 }   // namespace f4m_141276800
 
-// @f4 0x141276f30
-// HelpMessageManager::LoadGame   helpmessagemanager.cpp:334
-namespace f4m_141276f40 {
-struct Item_141276f40 {
-    char unk00[0x40];                    
-};
-
-struct ItemArray_141276f40 {
-    Item_141276f40* data;                
-};
-
-struct Source_141276f40 {
-    virtual void unk00();
-    virtual uint8_t unk08();
-};
-
-struct Task_141276f40 {
-    char unk00[0x20];                    
-    ItemArray_141276f40 items;           
-    char unk28[0x10];                    
-    uint32_t unk38;                      
-    uint32_t unk3c;                      
-    BSSpinLock lock;                     
-    uint8_t flag48;                      
-};
-
-uint32_t BGSLoadGameBuffer_LoadVariableSizedValue(Source_141276f40* source);
-void BSTArray_SetSize(ItemArray_141276f40* items, uint32_t count);
-void HelpMessageManager_Data_LoadGame(Item_141276f40* item, Source_141276f40* source);
-void BGSLoadGameBuffer_LoadDataEndian(Source_141276f40* source, uint32_t* value, uint32_t arg3, uint32_t arg4);
-
-void HelpMessageManager_LoadGame(Task_141276f40* self, Source_141276f40* source)
-{
-    BSAutoLock<BSSpinLock> guard(self->lock);
-
-    uint32_t count = BGSLoadGameBuffer_LoadVariableSizedValue(source);
-    BSTArray_SetSize(&self->items, count);
-
-    for (uint32_t i = 0; i < count; ++i)
-        HelpMessageManager_Data_LoadGame(&self->items.data[i], source);
-
-    BGSLoadGameBuffer_LoadDataEndian(source, &self->unk38, 4, 4);
-    if (source->unk08() >= 5)
-        BGSLoadGameBuffer_LoadDataEndian(source, &self->unk3c, 4, 4);
-
-    self->flag48 = 1;
-}
-}   // namespace f4m_141276f40
-
 // @f4 0x141277040
 // HelpMessageManager::Revert   helpmessagemanager.cpp:364
 namespace f4m_141277050 {

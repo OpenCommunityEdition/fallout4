@@ -54,42 +54,6 @@ hkBool hkDefaultMemoryTracker::ClassAlloc::operator==(const ClassAlloc& rhs) con
 }
 }   // namespace f4m_141ac3630
 
-// @f4 0x141ac37b0
-// hkDefaultMemoryTracker::clearTypeDefinitions   hkdefaultmemorytracker.cpp:283
-namespace f4m_141ac37c0 {
-struct hkStringMapOperations {};
-
-extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*);
-extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);
-void hkCachedHashMap_ctor(void* map, hkStringMapOperations operations);
-void hkCachedHashMap_dtor(void* map);
-void hkCachedHashMap_swap(void* first, void* second);
-
-// src: PC_PDB_2019 0x141ac37c0
-class hkDefaultMemoryTracker
-{
-public:
-    virtual void clearTypeDefinitions();
-
-private:
-    uint8_t trackerState[0xa8];
-    uint8_t typeDefinitions[0x20];
-    uint8_t criticalSection[0x28];
-};
-
-void hkDefaultMemoryTracker::clearTypeDefinitions()
-{
-    EnterCriticalSection(criticalSection);
-    {
-        uint8_t emptyMap[32];
-        hkCachedHashMap_ctor(emptyMap, hkStringMapOperations());
-        hkCachedHashMap_swap(typeDefinitions, emptyMap);
-        hkCachedHashMap_dtor(emptyMap);
-    }
-    LeaveCriticalSection(criticalSection);
-}
-}   // namespace f4m_141ac37c0
-
 // @f4 0x141ac3820
 // hkDefaultMemoryTracker::findTypeDefinition   hkdefaultmemorytracker.cpp:289
 namespace f4m_141ac3830 {
@@ -108,107 +72,6 @@ uint64_t hkDefaultMemoryTracker_findTypeDefinition(int64_t argument1,uint64_t ar
 }
 }   // namespace f4m_141ac3830
 
-// @f4 0x141ac3880
-// hkDefaultMemoryTracker::getTypeDefinitions   hkdefaultmemorytracker.cpp:295
-namespace f4m_141ac3890 {
-// src: PC_PDB_2019 0x141ac3890
-// hkDefaultMemoryTracker::getTypeDefinitions (Havok/Common/Base/Memory/Tracker/Default/hkDefaultMemoryTracker.cpp):
-// copies every registered type definition into the caller's array (when given) and returns how many there are.
-
-// src: Havok (hkBool)
-class hkBool
-{
-public:
-    hkBool() {}
-    hkBool(bool b) { m_bool = char(b); }
-    operator bool() const { return m_bool != 0; }
-
-    char m_bool;
-};
-
-// src: Havok (opaque iterator type of the hash maps)
-class Dummy;
-
-struct hkStringMapOperations;
-struct hkDefaultMemoryTrackerAllocator;
-
-// src: Havok (hkCachedHashMap)
-template <class Operations, class Allocator>
-class hkCachedHashMap
-{
-public:
-    typedef Dummy* Iterator;
-
-    Iterator getIterator() const;
-    Iterator getNext(Iterator it) const;
-    hkBool isValid(Iterator it) const;
-    int getSize() const { return m_numElems; }
-
-    void* m_elem;        // 00
-    int m_numElems;      // 08
-    int m_hashMod;       // 0c
-};
-
-typedef hkCachedHashMap<hkStringMapOperations, hkDefaultMemoryTrackerAllocator> hkCachedStringHashMap;
-
-// hkCachedHashMap<hkStringMapOperations,hkDefaultMemoryTrackerAllocator>::getValue (not bound yet)
-unsigned __int64 hkCachedHashMap_getValue(const hkCachedStringHashMap* map, hkCachedStringHashMap::Iterator it);
-
-// src: Havok (hkStringMap)
-template <class V, class Allocator>
-class hkStringMap
-{
-public:
-    typedef typename hkCachedHashMap<hkStringMapOperations, Allocator>::Iterator Iterator;
-
-    Iterator getIterator() const { return m_map.getIterator(); }
-    Iterator getNext(Iterator it) const { return m_map.getNext(it); }
-    hkBool isValid(Iterator it) const { return m_map.isValid(it); }
-    V getValue(Iterator it) const { return (V)hkCachedHashMap_getValue(&m_map, it); }
-    int getSize() const { return m_map.getSize(); }
-
-    hkCachedHashMap<hkStringMapOperations, Allocator> m_map;
-};
-
-// src: Havok (hkMemoryTracker)
-class hkMemoryTracker
-{
-public:
-    // src: PC_PDB_2019
-    struct TypeDefinition
-    {
-        const char* m_typeName;      // 00
-        const char* m_library;       // 08
-        unsigned short m_size;       // 10
-        unsigned char m_alignment;   // 12
-        unsigned char m_type;        // 13
-    };
-};
-
-// src: PC_PDB_2019 (reduced to the fields used here)
-class hkDefaultMemoryTracker : public hkMemoryTracker
-{
-public:
-    virtual unsigned __int64 getTypeDefinitions(const TypeDefinition** typeDefinitions);
-
-    char m_trackerData[0xb0 - 0x08];                                                    // 08 maps and free list
-    hkStringMap<const TypeDefinition*, hkDefaultMemoryTrackerAllocator> m_nameTypeMap;  // b0
-};
-
-unsigned __int64 hkDefaultMemoryTracker::getTypeDefinitions(const TypeDefinition** typeDefinitions)
-{
-    if (typeDefinitions)
-    {
-        hkStringMap<const TypeDefinition*, hkDefaultMemoryTrackerAllocator>::Iterator iter = m_nameTypeMap.getIterator();
-        for (; m_nameTypeMap.isValid(iter); iter = m_nameTypeMap.getNext(iter))
-        {
-            *typeDefinitions++ = m_nameTypeMap.getValue(iter);
-        }
-    }
-    return m_nameTypeMap.getSize();
-}
-}   // namespace f4m_141ac3890
-
 // @f4 0x141ac3950
 // hkDefaultMemoryTracker::findClassAlloc   hkdefaultmemorytracker.cpp:215
 namespace f4m_141ac3960 {
@@ -226,28 +89,6 @@ uint64_t hkDefaultMemoryTracker_findClassAlloc(int64_t argument1,uint64_t argume
   return value1;
 }
 }   // namespace f4m_141ac3960
-
-// @f4 0x141ac3a00
-// hkDefaultMemoryTracker::clearTrackingHistory   hkdefaultmemorytracker.cpp:209
-namespace f4m_141ac3a10 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x10];
-    unsigned char m10; // +0x10
-    uint8_t pad11[0xf];
-    unsigned char m20; // +0x20
-};
-
-void hkMapBase_clear(void*);
-
-void hkDefaultMemoryTracker_clearTrackingHistory(Object* apArg1)
-{
-    hkMapBase_clear(&apArg1->m10);
-    hkMapBase_clear(&apArg1->m20);
-}
-}   // namespace f4m_141ac3a10
 
 // @f4 0x141ac3b10
 // hkDefaultMemoryTracker::_addClassAlloc   hkdefaultmemorytracker.cpp:102
@@ -1592,17 +1433,3 @@ void hkCachedHashMap_swap(MapPair* self, MapPair* other)
     other->hashMod = static_cast<int>(savedMod);
 }
 }   // namespace f4m_141ac4c10
-
-// @f4 0x142aeb270
-// `dynamic initializer for 'hkDefaultMemoryTrackerClass''   hkdefaultmemorytracker.cpp:16
-namespace f4m_142aeb280 {
-extern unsigned char hkReferencedObjectClass_f[];
-extern unsigned char hkDefaultMemoryTrackerClass_f[];
-
-void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, int64_t, int, int64_t, int64_t, int, int);
-
-void init_hkDefaultMemoryTrackerClass()
-{
-    hkClass_ctor(hkDefaultMemoryTrackerClass_f, "hkDefaultMemoryTracker", hkReferencedObjectClass_f, 248, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
-}
-}   // namespace f4m_142aeb280

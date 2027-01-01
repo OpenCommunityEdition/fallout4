@@ -97,24 +97,6 @@ void TutorialMenu::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer)
 }
 }   // namespace f4m_1412b5650
 
-// @f4 0x142acf3c0
-// `dynamic initializer for 'TutorialMenu::TutorialsShownA''   tutorialmenu.cpp:30
-namespace f4m_142acf3d0 {
-extern unsigned char TutorialMenu_TutorialsShownA[];
-extern unsigned char DAT_145adc508[];
-void BSTArrayBase_ctor(void*);
-void BSTArrayHeapAllocator_ctor(void*);
-void atexit_f(void (*)());
-void destroy_TutorialsShownA();
-
-void init_TutorialsShownA()
-{
-    BSTArrayHeapAllocator_ctor(TutorialMenu_TutorialsShownA);
-    BSTArrayBase_ctor(DAT_145adc508);
-    atexit_f(destroy_TutorialsShownA);
-}
-}   // namespace f4m_142acf3d0
-
 // @f4 0x142acf460
 // `dynamic initializer for 'g_TutorialMenuFactory''   tutorialmenu.cpp:26
 namespace f4m_142acf470 {
@@ -164,33 +146,3 @@ void DestroyNiPtrArray_142bf56a0() {
     }
 }
 }   // namespace f4m_142bf56a0
-
-// @f4 0x142bf5710
-// `dynamic atexit destructor for 'TutorialMenu::TutorialsShownA''
-namespace f4m_142bf5720 {
-struct ArrayStorage
-{
-    void* entries;
-    uint32_t capacity;
-};
-
-extern ArrayStorage TutorialMenu_TutorialsShownA;
-extern uint32_t DAT_145adc508;
-
-void BSTArray_DestructItems(ArrayStorage* storage, uint32_t first, uint32_t count);
-void BSTArrayHeapAllocator_Deallocate(ArrayStorage* storage);
-void BSTArrayBase_dtor(uint32_t* count);
-void BSTArrayHeapAllocator_dtor(ArrayStorage* storage);
-
-void destroy_TutorialsShownA()
-{
-    if (TutorialMenu_TutorialsShownA.entries)
-    {
-        BSTArray_DestructItems(&TutorialMenu_TutorialsShownA, 0, DAT_145adc508);
-        BSTArrayHeapAllocator_Deallocate(&TutorialMenu_TutorialsShownA);
-        DAT_145adc508 = 0;
-    }
-    BSTArrayBase_dtor(&DAT_145adc508);
-    return BSTArrayHeapAllocator_dtor(&TutorialMenu_TutorialsShownA);
-}
-}   // namespace f4m_142bf5720

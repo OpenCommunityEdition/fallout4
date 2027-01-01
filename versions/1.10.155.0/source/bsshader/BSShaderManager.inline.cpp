@@ -10,7 +10,6 @@ class __declspec(dllexport) BSLightingShaderProperty;
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
 #include "bsdevices/xprefsettings.h"
-#include "bsgraphics/win32/bsgraphicsrenderer_win32.h"
 #include "bsmain/bsnodevisitation.h"
 #include "bsmain/bsqueuedresourcecollection.h"
 #include "bsmain/bstexturedb.h"

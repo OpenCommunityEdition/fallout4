@@ -24,13 +24,8 @@
 "?cleanupLoadedObjecthclObjectSpaceMeshMeshDeformPOperator_f@f4m_142b0d0e0@@YAXXZ": "cleanupLoadedObjecthclObjectSpaceMeshMeshDeformPOperator",
 "?finishLoadedObjecthclObjectSpaceMeshMeshDeformPOperator@f4m_142b0d0e0@@YAXXZ": "finishLoadedObjecthclObjectSpaceMeshMeshDeformPOperator",
 "?getVtablehclObjectSpaceMeshMeshDeformPOperator@f4m_142b0d0e0@@YAPEAXXZ": "getVtablehclObjectSpaceMeshMeshDeformPOperator",
-"?hclObjectSpaceMeshMeshDeformOperatorClass@f4m_142b0d070@@3PAEA": "?hclObjectSpaceMeshMeshDeformOperatorClass@@3VhkClass@@B",
-"?hclObjectSpaceMeshMeshDeformPOperatorClass_Members@f4m_142b0d070@@3QBDB": "hclObjectSpaceMeshMeshDeformPOperatorClass_Members",
-"?hclObjectSpaceMeshMeshDeformPOperatorClass_f@f4m_142b0d070@@3PAEA": "?hclObjectSpaceMeshMeshDeformPOperatorClass@@3VhkClass@@B",
 "?hclObjectSpaceMeshMeshDeformPOperatorTypeInfo_f@f4m_142b0d0e0@@3PEBXEB": "?hclObjectSpaceMeshMeshDeformPOperatorTypeInfo@@3VhkTypeInfo@@B",
-"?hkClass_ctor@f4m_142b0d070@@YAXPEAXPEBD0I_JH2H1I22HI@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
 "?hkStringPtr_ctor@NameString_141dfe590@f4m_141dfe590@@QEAAXXZ": "??0hkStringPtr@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
-"?init_hclObjectSpaceMeshMeshDeformPOperatorClass@f4m_142b0d070@@YAXXZ": "`dynamic initializer for 'hclObjectSpaceMeshMeshDeformPOperatorClass''",
 "?init_hclObjectSpaceMeshMeshDeformPOperatorTypeInfo@f4m_142b0d0e0@@YAXXZ": "`dynamic initializer for 'hclObjectSpaceMeshMeshDeformPOperatorTypeInfo''",
 "hkContainerHeapAllocator_s_alloc": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A"
 }

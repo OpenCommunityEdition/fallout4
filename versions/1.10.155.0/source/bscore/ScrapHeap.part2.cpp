@@ -68,23 +68,6 @@ ScrapHeap::ScrapHeap(size_t maxSize, size_t minCommitSize)
 }
 }   // namespace f4m_141b13df0
 
-// @f4 0x141b13f20
-// ScrapHeap::~ScrapHeap   scrapheap.cpp:216
-namespace f4m_141b13f30 {
-extern "C" void* DAT_142e0ae28;
-extern "C" void* imp_VirtualFree;
-extern "C" void IMemoryStore_dtor(void* self);
-
-extern "C" void ScrapHeap_dtor(void* self)
-{
-    uint8_t* p = reinterpret_cast<uint8_t*>(self);
-    *reinterpret_cast<void**>(p) = &DAT_142e0ae28;
-    void* block = *reinterpret_cast<void**>(p + 0x48);
-    reinterpret_cast<void(__stdcall*)(void*, uint32_t, uint32_t)>(imp_VirtualFree)(block, 0, 0x8000);
-    IMemoryStore_dtor(self);
-}
-}   // namespace f4m_141b13f30
-
 // @f4 0x141b13f60
 // ScrapHeap::Allocate   scrapheap.cpp:406
 namespace f4m_141b13f70 {
@@ -521,82 +504,6 @@ char* ScrapHeap_GetSuccessor(Pool_141b14840* pool, char* block) {
     return block + 0x10 + (*(uint64_t*)block & 0x3fffffffffffffffULL);
 }
 }   // namespace f4m_141b14840
-
-// @f4 0x141b14860
-// ScrapHeap::InsertFreeBlock   scrapheap.cpp:242
-namespace f4m_141b14870 {
-struct FreeBlock
-{
-    uint64_t sizeAndFlags;  // 00
-    uint64_t unk08;         // 08
-    FreeBlock* prev;        // 10
-    FreeBlock* next;        // 18
-
-    void InsertBefore(FreeBlock* pos)
-    {
-        next = pos;
-        prev = pos->prev;
-        pos->prev->next = this;
-        pos->prev = this;
-    }
-};
-
-struct FreeBlockTree
-{
-    uint64_t unk00;  // 00
-};
-
-void BSTIntrusiveRBTree_Insert(FreeBlockTree* tree, FreeBlock* block, FreeBlock** found);
-
-struct BlockHeap
-{
-    uint64_t unk00;           // 00
-    FreeBlock* smallBins[6];  // 08
-    FreeBlockTree largeTree;  // 38
-    uint64_t unk40;           // 40
-    uint64_t unk48;           // 48
-    uint64_t unk50;           // 50
-    uint64_t unk58;           // 58
-    uint64_t unk60;           // 60
-    uint64_t unk68;           // 68
-    uint64_t unk70;           // 70
-    uint32_t unk78;           // 78
-    uint32_t freeCount;       // 7C
-    uint32_t smallFreeCount;  // 80
-
-    void ScrapHeap_InsertFreeBlock(FreeBlock* block);
-};
-
-void BlockHeap::ScrapHeap_InsertFreeBlock(FreeBlock* block)
-{
-    uint32_t bin = (uint32_t)((block->sizeAndFlags + 7) >> 3) - 1;
-    if (bin < 6) {
-        FreeBlock** head = &smallBins[bin];
-        if (*head) {
-            block->next = *head;
-            block->prev = (*head)->prev;
-            (*head)->prev->next = block;
-            (*head)->prev = block;
-        } else {
-            block->next = block;
-            block->prev = block;
-        }
-        *head = block;
-        ++smallFreeCount;
-    } else {
-        FreeBlock* found = 0;
-        BSTIntrusiveRBTree_Insert(&largeTree, block, &found);
-        if (found == block) {
-            block->next = block;
-            block->prev = block;
-            block->sizeAndFlags |= 0x4000000000000000ull;
-        } else {
-            block->InsertBefore(found);
-        }
-    }
-    ++freeCount;
-}
-}   // namespace f4m_141b14870
 
 // @f4 0x141b14960
 // ScrapHeap::RemoveFreeBlock   scrapheap.cpp:289
@@ -1282,59 +1189,6 @@ void BSTIntrusiveRBTree_Rotate(TreeNode** root, TreeNode* x)
     SetParent(y, parent);
 }
 }   // namespace f4m_141b151e0
-
-// @f4 0x141b15250
-// ScrapHeap::`scalar deleting destructor'
-namespace f4m_141b15260 {
-extern "C" __declspec(dllimport) int VirtualFree(void* address, size_t size, uint32_t type);
-
-extern char DAT_1438cc980;
-extern int DAT_1438cce00;
-
-void MemoryManager_UpdateInitState(void* manager, int* state);
-void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
-
-class HeapBase_FUN_141b1dfe0
-{
-public:
-    virtual ~HeapBase_FUN_141b1dfe0() throw();
-
-    char pad[0x40];
-};
-
-class Region_141b15260
-{
-public:
-    ~Region_141b15260() throw() { VirtualFree(block, 0, 0x8000); }
-
-    void* block;
-};
-
-class ScrapHeap : public HeapBase_FUN_141b1dfe0
-{
-public:
-    virtual ~ScrapHeap() throw() {}
-
-    static void operator delete(void* memory)
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(&DAT_1438cc980, memory, false);
-    }
-
-    void* ScrapHeap_scalar_deleting_destructor(uint32_t flags);
-
-    Region_141b15260 region;
-};
-
-void* ScrapHeap::ScrapHeap_scalar_deleting_destructor(uint32_t flags)
-{
-    this->ScrapHeap::~ScrapHeap();
-    if (flags & 1)
-        operator delete(this);
-    return this;
-}
-}   // namespace f4m_141b15260
 
 // @f4 0x141b15360
 // BSTIntrusiveRBTree<ScrapHeap::FreeTreeNode,unsigned __int64,`anonymous namespace'::FreeTreeNodeAccess>::Insert   bstintrusiverbtree.h:94

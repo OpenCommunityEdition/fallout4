@@ -1,17 +1,27 @@
+#include <intrin.h>
+#include <string.h>
 #include "bscore/bscoremath.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstsmallarray.h"
 #include "bscore/memorydefs.h"
+#include "bscore/win32/bsstring_win32.h"
 #include "bsmain/iomanager.h"
 #include "bsmain/iomanagerdef.h"
 #include "bsmain/queuedfiles.h"
 #include "bsmain/queuedfiles.local.h"
+#include "bssystem/bsfixedstring.h"
+#include "gamebryo/corelibs/nimain/nismartpointer.h"
 
 extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 QueuedChildren::QueuedChildren() : iNumChildrenFinished(0) {}
 
 QueuedChildren::~QueuedChildren() {}
+
+void QueuedChildren::Add(NiPointer<QueuedFile> pthing) {
+    if (pthing)
+        pChildrenA.Add(pthing);
+}
 
 unsigned int QueuedChildren::QSize() const {
     return pChildrenA.QSize();
@@ -78,4 +88,15 @@ QueuedNamedFile::~QueuedNamedFile() {}
 void QueuedNamedFile::SetFileName(const char *apFileName) {
     if (apFileName)
         FileName << apFileName;
+}
+
+bool QueuedNamedFile::GetDescription(char *apDescription, unsigned int aiSize) const {
+    bool bresult = true;
+    const char *pname = FileName.QString();
+    if (!pname) {
+        pname = "Unnamed QueuedNamedFile";
+        bresult = false;
+    }
+    BSstrncpy(apDescription, pname, aiSize);
+    return bresult;
 }

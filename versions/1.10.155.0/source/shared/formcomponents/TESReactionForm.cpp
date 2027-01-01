@@ -1,5 +1,10 @@
 #include "bscore/bssimplelist.h"
 #include "bscore/memorycontexttracker.h"
+#include "game/savegame/bgschangeflags.h"
+#include "game/savegame/bgssaveloadstructs.h"
+#include "game/savegame/buffers/bgssaveformbuffer.h"
+#include "game/savegame/buffers/bgssavegamebuffer.h"
+#include "game/savegame/buffers/bgssaveloadbuffer.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesreactionform.h"
 #include "shared/sharedenums.h"
@@ -101,5 +106,22 @@ void TESReactionForm::SetFightReaction(TESForm *apForm, int aiFightReaction) {
             preaction->iFightReaction = aiFightReaction;
             m_reactionList.AddTail(preaction);
         }
+    }
+}
+
+void TESReactionForm::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) {
+    if (apSaveGameBuffer->GetChangeFlags().CheckFlags(4)) {
+        unsigned int isaveGameBufferPos = 0;
+        unsigned int isaveGameCount = apSaveGameBuffer->StartVariableSizedValue();
+        for (BSSimpleList<GROUP_REACTION *> *plist = &m_reactionList; plist; plist = plist->GetNext()) {
+            GROUP_REACTION *preaction = plist->GetItem();
+            if (preaction) {
+                apSaveGameBuffer->SaveFormID(preaction->pForm, 0);
+                apSaveGameBuffer->SaveData(&preaction->iReaction, 4, 0);
+                apSaveGameBuffer->SaveData(&preaction->iFightReaction, 4, 0);
+                ++isaveGameBufferPos;
+            }
+        }
+        apSaveGameBuffer->SaveVariableSizedValue(isaveGameBufferPos, isaveGameCount);
     }
 }

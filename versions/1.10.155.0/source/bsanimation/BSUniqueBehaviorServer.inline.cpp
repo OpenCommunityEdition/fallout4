@@ -90,6 +90,7 @@ template BSTSmartPointer<hkbBehaviorGraph, ::BSTSmartPointerHavokRefCount>::BSTS
 template BSTSmartPointer<hkbBehaviorGraph, ::BSTSmartPointerHavokRefCount>::BSTSmartPointer();
 template CleanupQueue<BehaviorGraphQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>::CleanupQueue();
 template BSTLocklessQueue::ObjMultiProdCons<BSTSmartPointer<hkbBehaviorGraph, ::BSTSmartPointerHavokRefCount>, 64, 0>::ObjMultiProdCons();
+template BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<BSTSmartPointer<hkbBehaviorGraph, ::BSTSmartPointerHavokRefCount>, 128, 0>, BSTSmartPointer<hkbBehaviorGraph, ::BSTSmartPointerHavokRefCount>, 64, 0>::ObjQueueBase();
 template BSTLocklessQueue::PtrMultiProdCons<BSTSmartPointer<hkbBehaviorGraph, ::BSTSmartPointerHavokRefCount>, 128, 0>::PtrMultiProdCons();
 template QueueWithOverflow<BSTSmartPointer<hkbBehaviorGraph, ::BSTSmartPointerHavokRefCount>, 64>::QueueWithOverflow();
 template hkRefPtr<hkbBehaviorGraph>::hkRefPtr(hkRefPtr<hkbBehaviorGraph> const &);

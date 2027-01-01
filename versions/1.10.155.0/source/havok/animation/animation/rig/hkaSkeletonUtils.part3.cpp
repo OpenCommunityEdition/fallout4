@@ -353,36 +353,3 @@ hkResult hkaSkeletonUtils::bindByName(const hkaSkeleton& skeleton, const hkaAnim
     return HK_SUCCESS;
 }
 }   // namespace f4m_141887460
-
-// @f4 0x1418877a0
-// hkaSkeletonUtils::calcAabb   hkaskeletonutils.cpp:629
-#pragma push_macro("g_vectorfConstants")
-namespace f4m_1418877b0 {
-#define g_vectorfConstants g_vectorfConstants_f
-
-extern const hkQuadFloat32 g_vectorfConstants_f[HK_QUADREAL_END];
-
-class hkaSkeletonUtils
-{
-public:
-    static void __cdecl calcAabb(unsigned int numBones, const hkQsTransformf* poseLocal, const hkInt16* parentIndices, const hkQsTransformf& worldFromModel, hkAabb& aabbOut);
-    static void __cdecl transformLocalPoseToWorldPose(int numBones, const hkInt16* parentIndices, const hkQsTransformf& worldFromModel, const hkQsTransformf* __restrict poseLocal, hkQsTransformf* __restrict poseWorld);
-};
-
-// src: PC_PDB_2019 0x1418877b0
-void __cdecl hkaSkeletonUtils::calcAabb(unsigned int numBones, const hkQsTransformf* poseLocal, const hkInt16* parentIndices, const hkQsTransformf& worldFromModel, hkAabb& aabbOut)
-{
-    aabbOut.setEmpty();
-
-    hkArray<hkQsTransformf> poseWorld;
-    poseWorld.setSize(numBones);
-
-    hkaSkeletonUtils::transformLocalPoseToWorldPose(numBones, parentIndices, worldFromModel, poseLocal, poseWorld.begin());
-
-    for (unsigned int i = 0; i < numBones; ++i)
-    {
-        aabbOut.includePoint(poseWorld[i].m_translation);
-    }
-}
-}   // namespace f4m_1418877b0
-#pragma pop_macro("g_vectorfConstants")

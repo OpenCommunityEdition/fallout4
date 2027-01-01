@@ -73,57 +73,6 @@ void init_spPickRef()
 }
 }   // namespace f4m_142a83f80
 
-// @f4 0x142a83f80
-// `dynamic initializer for 'GenericMenu::strAnim''   genericmenu.cpp:43
-namespace f4m_142a83f90 {
-struct GlobalObject;
-extern GlobalObject GenericMenu_strAnim;
-void BSFixedString_ctor_2(GlobalObject* object);
-void destroy_strAnim();
-int atexit_f(void (*function)());
-
-// Constructs a global object and schedules its destruction.
-int init_strAnim()
-{
-    BSFixedString_ctor_2(&GenericMenu_strAnim);
-    return atexit_f(destroy_strAnim);
-}
-}   // namespace f4m_142a83f90
-
-// @f4 0x142a83fa0
-// `dynamic initializer for 'GenericMenu::strAnimClose''   genericmenu.cpp:44
-namespace f4m_142a83fb0 {
-struct GlobalObject;
-extern GlobalObject GenericMenu_strAnimClose;
-void BSFixedString_ctor_2(GlobalObject* object);
-void destroy_strAnimClose();
-int atexit_f(void (*function)());
-
-// Constructs a global object and schedules its destruction.
-int init_strAnimClose()
-{
-    BSFixedString_ctor_2(&GenericMenu_strAnimClose);
-    return atexit_f(destroy_strAnimClose);
-}
-}   // namespace f4m_142a83fb0
-
-// @f4 0x142a83fc0
-// `dynamic initializer for 'GenericMenu::strPath''   genericmenu.cpp:42
-namespace f4m_142a83fd0 {
-struct GlobalObject;
-extern GlobalObject GenericMenu_strPath;
-void BSFixedString_ctor_2(GlobalObject* object);
-void destroy_strPath();
-int atexit_f(void (*function)());
-
-// Constructs a global object and schedules its destruction.
-int init_strPath()
-{
-    BSFixedString_ctor_2(&GenericMenu_strPath);
-    return atexit_f(destroy_strPath);
-}
-}   // namespace f4m_142a83fd0
-
 // @f4 0x142a840b0
 // `dynamic initializer for 'g_GenericMenuFactory''   genericmenu.cpp:37
 namespace f4m_142a840c0 {
@@ -187,36 +136,3 @@ void destroy_spPickRef()
     GenericMenu_spPickRef.~NiPointer<ReferenceObject>();
 }
 }   // namespace f4m_142bcc430
-
-// @f4 0x142bcc450
-// `dynamic atexit destructor for 'GenericMenu::strAnim''
-namespace f4m_142bcc460 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char GenericMenu_strAnim;
-void BSFixedString_dtor(void *object);
-
-void destroy_strAnim() { BSFixedString_dtor(&GenericMenu_strAnim); }
-}   // namespace f4m_142bcc460
-
-// @f4 0x142bcc460
-// `dynamic atexit destructor for 'GenericMenu::strAnimClose''
-namespace f4m_142bcc470 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char GenericMenu_strAnimClose;
-void BSFixedString_dtor(void *object);
-
-void destroy_strAnimClose() { BSFixedString_dtor(&GenericMenu_strAnimClose); }
-}   // namespace f4m_142bcc470
-
-// @f4 0x142bcc470
-// `dynamic atexit destructor for 'GenericMenu::strPath''
-namespace f4m_142bcc480 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char GenericMenu_strPath;
-void BSFixedString_dtor(void *object);
-
-void destroy_strPath() { BSFixedString_dtor(&GenericMenu_strPath); }
-}   // namespace f4m_142bcc480

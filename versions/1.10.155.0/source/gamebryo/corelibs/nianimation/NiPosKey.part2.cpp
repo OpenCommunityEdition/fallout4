@@ -3,36 +3,6 @@
 #include "NiPoint3.h"
 #include <math.h>
 
-// @f4 0x141c2e670
-// NiPosKey::Equal   niposkey.cpp:135
-namespace f4m_141c2e680 {
-class NiAnimationKey
-{
-protected:
-    static bool Equal(const NiAnimationKey& key0, const NiAnimationKey& key1);
-
-    float m_fTime;
-};
-
-class NiPosKey : public NiAnimationKey
-{
-protected:
-    static bool Equal(const NiAnimationKey& key0, const NiAnimationKey& key1);
-
-    NiPoint3 m_Pos;
-};
-
-// src: PC_PDB_2019 0x141c2e680
-bool NiPosKey::Equal(const NiAnimationKey& key0, const NiAnimationKey& key1)
-{
-    if (!NiAnimationKey::Equal(key0, key1))
-        return false;
-    const NiPosKey& a = (const NiPosKey&)key0;
-    const NiPosKey& b = (const NiPosKey&)key1;
-    return a.m_Pos.x == b.m_Pos.x && a.m_Pos.y == b.m_Pos.y && a.m_Pos.z == b.m_Pos.z;
-}
-}   // namespace f4m_141c2e680
-
 // @f4 0x141c2e6e0
 // NiPosKey::GenInterp   niposkey.cpp:44
 namespace f4m_141c2e6f0 {

@@ -102,6 +102,9 @@ template BSTScatterTableDefaultKVStorage<unsigned __int64, ID3D11InputLayout *>:
 template BSTScatterTableEntry<unsigned __int64, ID3D11InputLayout *, ::BSTScatterTableDefaultKVStorage>::BSTScatterTableEntry(BSTScatterTableEntry<unsigned __int64, ID3D11InputLayout *, ::BSTScatterTableDefaultKVStorage> *, unsigned __int64 const &, ID3D11InputLayout *const &);
 template BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, ID3D11InputLayout *, ::BSTScatterTableDefaultKVStorage>>::BSTScatterTableHeapAllocator();
 template BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64, ID3D11InputLayout *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, ID3D11InputLayout *, ::BSTScatterTableDefaultKVStorage>>, 8>>::BSTScatterTableKernel();
+template BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<unsigned int, 4, 0>, unsigned int, 2, 0>::ObjQueueBase();
+template BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<unsigned int, 256, 0>, unsigned int, 128, 0>::ObjQueueBase();
+template BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<unsigned int, 32, 0>, unsigned int, 16, 0>::ObjQueueBase();
 template BSTLocklessQueue::PtrMultiProdCons<unsigned int, 4, 0>::PtrMultiProdCons();
 template BSTLocklessQueue::PtrMultiProdCons<unsigned int, 256, 0>::PtrMultiProdCons();
 template BSTLocklessQueue::PtrMultiProdCons<unsigned int, 32, 0>::PtrMultiProdCons();

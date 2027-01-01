@@ -805,27 +805,3 @@ void hkbDockingSceneModifier::modify(hkbSceneCharacters& sceneCharacters, float 
     mStream.timerCommand("Et");
 }
 }   // namespace f4m_1419b86a0
-
-// @f4 0x1419b8760
-// hkbSceneModifierUtils::applySceneModifiers   hkbscenemodifierutils.cpp:238
-namespace f4m_1419b8770 {
-struct hkbSceneCharacters;
-class hkbSceneModifier {
-public:
-    virtual ~hkbSceneModifier();
-    virtual void v08(); virtual void v10(); virtual void v18();
-    virtual void modify(hkbSceneCharacters& sceneCharacters, float timestep);
-};
-class hkbSceneModifierUtils {
-public:
-    static void applySceneModifiers(hkbSceneCharacters& sceneCharacters, hkbSceneModifier** sceneModifiers, int numSceneModifiers, float timestep);
-};
-
-// src: PC_PDB_2019 0x1419b8770
-void hkbSceneModifierUtils::applySceneModifiers(hkbSceneCharacters& sceneCharacters, hkbSceneModifier** sceneModifiers, int numSceneModifiers, float timestep) {
-    for (int i = 0; i < numSceneModifiers; i++) {
-        if (sceneModifiers[i])
-            sceneModifiers[i]->modify(sceneCharacters, timestep);
-    }
-}
-}   // namespace f4m_1419b8770

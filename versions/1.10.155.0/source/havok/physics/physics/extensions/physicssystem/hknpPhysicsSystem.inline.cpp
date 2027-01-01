@@ -5,7 +5,6 @@ class __declspec(dllexport) hknpMotionProperties;
 struct __declspec(dllexport) hknpMotionPropertiesId;
 class __declspec(dllexport) hknpPhysicsSystem;
 struct __declspec(dllexport) hknpMaterialId;
-class __declspec(dllexport) hknpWorld;
 
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
@@ -22,24 +21,19 @@ class __declspec(dllexport) hknpWorld;
 #include "havok/common/base/types/hkrefptr.h"
 #include "havok/common/base/types/hktrait.h"
 #include "havok/physics/physics/collide/filter/group/hknpgroupcollisionfilter.h"
-#include "havok/physics/physics/dynamics/body/hknpbodyqualitylibrary.h"
 #include "havok/physics/physics/dynamics/constraint/hknpconstraintcinfo.h"
 #include "havok/physics/physics/dynamics/material/hknpmaterialid.h"
 #include "havok/physics/physics/dynamics/motion/hknpmotionproperties.h"
 #include "havok/physics/physics/dynamics/motion/hknpmotionpropertiesid.h"
-#include "havok/physics/physics/dynamics/world/commands/hknpinternalcommands.h"
 #include "havok/physics/physics/dynamics/world/hknpworld.h"
 #include "havok/physics/physics/extensions/physicssystem/hknpphysicssystem.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/container/bitfield/hkbitfield.h"
-#include "havok/source/common/base/container/blockstream/allocator/hkblockstreamallocator.h"
-#include "havok/source/common/base/container/commandstream/hkcommandstream.h"
 #include "havok/source/common/base/container/localarray/hklocalarray.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/types/hkhandle.h"
 #include "havok/source/common/base/types/hkrefptr.h"
 #include "havok/source/physics/constraint/data/hkpconstraintdata.h"
-#include "havok/source/physics/physics/collide/shape/tagcodec/hknpshapetagcodec.h"
 #include "havok/source/physics/physics/dynamics/body/hknpbody.h"
 #include "havok/source/physics/physics/dynamics/body/hknpbodyid.h"
 #include "havok/source/physics/physics/dynamics/constraint/hknpconstraint.h"
@@ -47,14 +41,10 @@ class __declspec(dllexport) hknpWorld;
 #include "havok/source/physics/physics/dynamics/constraint/hknpconstraintid.h"
 #include "havok/source/physics/physics/dynamics/material/hknpmaterial.h"
 #include "havok/source/physics/physics/dynamics/material/hknpmaterialid.h"
-#include "havok/source/physics/physics/dynamics/material/hknpmateriallibrary.h"
 #include "havok/source/physics/physics/dynamics/motion/hknpmotioncinfo.h"
 #include "havok/source/physics/physics/dynamics/motion/hknpmotionid.h"
 #include "havok/source/physics/physics/dynamics/motion/hknpmotionproperties.h"
 #include "havok/source/physics/physics/dynamics/motion/hknpmotionpropertiesid.h"
-#include "havok/source/physics/physics/dynamics/motion/hknpmotionpropertieslibrary.h"
-#include "havok/source/physics/physics/dynamics/solver/hknpsolvervelocity.h"
-#include "havok/source/physics/physics/dynamics/world/events/hknpeventdispatcher.h"
 #include "havok/source/physics/physics/dynamics/world/hknpworld.h"
 #include "havok/source/physics/physics/extensions/physicssystem/hknpphysicssystem.h"
 
@@ -191,9 +181,11 @@ template void hkArrayBase<hknpMotionCinfo>::copy(hknpMotionCinfo *, hknpMotionCi
 template void hkArrayBase<hknpMaterial>::copy(hknpMaterial *, hknpMaterial const *, int);
 template hkArrayBase<hknpMotionCinfo> & hkArrayBase<hknpMotionCinfo>::copyFromArray(hkMemoryAllocator &, hkArrayBase<hknpMotionCinfo> const &, hkTrait::TraitBool<0>);
 template hkArrayBase<hknpMaterial> & hkArrayBase<hknpMaterial>::copyFromArray(hkMemoryAllocator &, hkArrayBase<hknpMaterial> const &, hkTrait::TraitBool<0>);
+template struct Emit<void (hknpWorld::*)(hknpBodyId, hknpBodyCinfo &) const, &hknpWorld::getBodyCinfo>;
 template int hkArrayBase<hknpMaterialId>::getCapacity() const;
 template int hkArrayBase<hknpMotionId>::getCapacity() const;
 template int hkArrayBase<hknpMotionPropertiesId>::getCapacity() const;
+template struct Emit<const hknpConstraint & (hknpWorld::*)(hkHandle<unsigned int, 2147483647, hknpConstraintIdDiscriminant>) const, &hknpWorld::getConstraint>;
 template int hknpGroupCollisionFilterBase<hknpGroupCollisionFilterTypes::Config<5, 5, 5, 16>>::getLayerFromFilterInfo(unsigned int);
 template int hkArrayBase<hkHandle<unsigned int, 2147483647, hknpConstraintIdDiscriminant>>::getSize() const;
 template int hkArrayBase<hknpBodyCinfo>::getSize() const;
@@ -222,5 +214,3 @@ template void hkArray<hknpMotionId, hkContainerTempAllocator>::setSize(int);
 template hkpConstraintData * hkRefPtr<hkpConstraintData>::val() const;
 template hkBool hkLocalArray<int>::wasReallocated() const;
 template hkBool hkLocalArray<hkHandle<unsigned int, 2147483647, hknpConstraintIdDiscriminant>>::wasReallocated() const;
-
-template struct Emit<void (hknpWorld::*)(hknpBodyId, hknpBodyCinfo &) const, &hknpWorld::getBodyCinfo>;

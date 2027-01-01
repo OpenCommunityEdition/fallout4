@@ -132,6 +132,7 @@ template unsigned int BSTArray<std::unique_ptr<ButtonHintDataWithClone, std::def
 template void BSTFunction<ButtonHintDataWithClone>::CallFlashFunction(Scaleform::GFx::FunctionHandler::Params const &);
 template void BSTArray<BSTEventSink<ButtonBarMenuUpdateEvent> *, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTArray<std::unique_ptr<ButtonHintDataWithClone, std::default_delete<ButtonHintDataWithClone>>, BSTArrayHeapAllocator>::Clear(bool);
+template BSTValueEventSink<SaveLoadMessageStringEvent>::BSTEventValueData BSTValueEventSink<SaveLoadMessageStringEvent>::CopyEventData(CopyEventDataAction);
 template IMenu * TMenuFactory<ButtonBarMenu, g_pButtonBarMenuNameA>::CreateMenu(UIMessage const &);
 template void BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<ButtonBarMenuUpdateEvent>>::Destroy(BSTGlobalEvent::EventSource<ButtonBarMenuUpdateEvent> *);
 template void BSTArray<BSTEventSink<ButtonBarMenuUpdateEvent> *, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
@@ -173,6 +174,10 @@ template ButtonHintDataVector * std::unique_ptr<ButtonHintDataVector, std::defau
 template void std::unique_ptr<ButtonHintDataVector, std::default_delete<ButtonHintDataVector>>::reset(ButtonHintDataVector *);
 
 #ifdef BETAVERSION
+template ButtonHintBar & mustDerefHelper::mustDerefT<std::unique_ptr<ButtonHintBar, std::default_delete<ButtonHintBar>>>(std::unique_ptr<ButtonHintBar, std::default_delete<ButtonHintBar>> const &, char const *);
+template ButtonHintDataVector & mustDerefHelper::mustDerefT<std::unique_ptr<ButtonHintDataVector, std::default_delete<ButtonHintDataVector>>>(std::unique_ptr<ButtonHintDataVector, std::default_delete<ButtonHintDataVector>> const &, char const *);
+template ButtonHintDataWithClone & mustDerefHelper::mustDerefT<std::unique_ptr<ButtonHintDataWithClone, std::default_delete<ButtonHintDataWithClone>>>(std::unique_ptr<ButtonHintDataWithClone, std::default_delete<ButtonHintDataWithClone>> const &, char const *);
+template ButtonHintBar const & mustDerefHelper::mustDerefT<ButtonHintBar>(ButtonHintBar const *, char const *);
 template ButtonHintDataVector & mustDerefHelper::mustDerefT<ButtonHintDataVector>(ButtonHintDataVector *, char const *);
 template ButtonHintDataWithClone & mustDerefHelper::mustDerefT<ButtonHintDataWithClone>(ButtonHintDataWithClone *, char const *);
 template Scaleform::GFx::Movie & mustDerefHelper::mustDerefT<Scaleform::GFx::Movie>(Scaleform::GFx::Movie *, char const *);

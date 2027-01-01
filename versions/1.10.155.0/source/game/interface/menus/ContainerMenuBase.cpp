@@ -81,6 +81,12 @@ bool ContainerMenuBase::ItemSorter::GetIsSortFieldValidForFilter(SORT_ON_FIELD a
     return (aFilter & validFilters) > 0;
 }
 
+namespace nsContainerMenuBase {
+
+BSFixedString strContainer3D("Container3D");
+
+}  // namespace nsContainerMenuBase
+
 void ContainerMenuBase::AdvanceMovie(float afTimeDelta, unsigned __int64 auiTime) {
     IMenu::AdvanceMovie(afTimeDelta, auiTime);
     float fFloat = fPipboyItemRotateSpeed.Float();

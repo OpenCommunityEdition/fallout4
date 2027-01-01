@@ -50,37 +50,6 @@ Object2* hknpDecoratorShape_ctor(Object2* apArg1, Object* apArg2)
 }
 }   // namespace f4m_1418976d0
 
-// @f4 0x141897750
-// hknpDecoratorShape::getMutationSignals   hknpdecoratorshape.cpp:170
-namespace f4m_141897760 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    uint8_t pad0[0x30];
-    Object2* m30; // +0x30
-};
-
-struct Object2
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-};
-
-
-void hknpDecoratorShape_getMutationSignals(Object* apArg1)
-{
-    apArg1->m30->vf7();
-}
-}   // namespace f4m_141897760
-
 // @f4 0x141897830
 // hknpDecoratorShape::getFaceVertices   hknpdecoratorshape.cpp:88
 namespace f4m_141897840 {

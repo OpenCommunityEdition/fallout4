@@ -6,6 +6,13 @@
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/thread/criticalsection/hkcriticalsection.h"
 
+hkProcessFactory::hkProcessFactory() : m_freeTag(0), m_criticalSection(new hkCriticalSection(2000)) {
+}
+
+hkProcessFactory::~hkProcessFactory() {
+    delete m_criticalSection;
+}
+
 hkProcess *hkProcessFactory::createProcess(int aiValue, hkArray<hkProcessContext *, hkContainerHeapAllocator> &arArray) {
     hkCriticalSection *pCriticalSection = m_criticalSection;
     EnterCriticalSection(reinterpret_cast<_RTL_CRITICAL_SECTION *>(pCriticalSection));

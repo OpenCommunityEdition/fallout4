@@ -19,7 +19,6 @@ namespace Scaleform { namespace GFx { class __declspec(dllexport) Sprite; } }
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl_display { class __declspec(dllexport) Sprite; } } } } }
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl_geom { class __declspec(dllexport) Rectangle; } } } } }
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl_display { class __declspec(dllexport) InteractiveObject; } } } } }
-namespace Scaleform { namespace Render { class __declspec(dllexport) DrawableImageContext; } }
 namespace Scaleform { namespace GFx { class __declspec(dllexport) MovieDataDef; } }
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl_display { class __declspec(dllexport) Stage; } } } } }
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl_accessibility { class __declspec(dllexport) AccessibilityProperties; } } } } }
@@ -127,10 +126,8 @@ namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { name
 #include "scaleform/render/render_matrix2x4.h"
 #include "scaleform/render/render_point3.h"
 #include "scaleform/render/render_sync.h"
-#include "scaleform/render/render_types2d.h"
-#ifndef SF_BUILD_SHIPPING
 #include "scaleform/render/render_threadcommandqueue.h"
-#endif
+#include "scaleform/render/render_types2d.h"
 
 template <class Function, Function pFunction>
 struct Emit {
@@ -1435,6 +1432,7 @@ template Scaleform::GFx::AS3::Instances::fl_geom::Transform * Scaleform::GFx::AS
 template Scaleform::GFx::AS3::Instances::fl_geom::Vector3D * Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_geom::Vector3D>::GetPtr() const;
 template Scaleform::GFx::AS3::Instances::fl_vec::Vector_double * Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_vec::Vector_double>::GetPtr() const;
 template Scaleform::GFx::AS3::Instances::fl_vec::Vector_uint * Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_vec::Vector_uint>::GetPtr() const;
+template struct Emit<Scaleform::Render::ThreadCommandQueue * (Scaleform::Render::DrawableImageContext::*)() const, &Scaleform::Render::DrawableImageContext::GetQueue>;
 template Scaleform::GFx::AS3::Instances::fl_display::BitmapData ** Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_display::BitmapData>::GetRawPtr() const;
 template Scaleform::GFx::AS3::Instances::fl_display::DisplayObject ** Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_display::DisplayObject>::GetRawPtr() const;
 template Scaleform::GFx::AS3::Instances::fl_display::Graphics ** Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_display::Graphics>::GetRawPtr() const;
@@ -1571,10 +1569,6 @@ template double & Scaleform::Render::Matrix2x4<double>::Tx();
 template double & Scaleform::Render::Matrix2x4<double>::Ty();
 template long Scaleform::Render::Rect<long>::Width() const;
 template struct Emit<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_display::BitmapData> (Scaleform::GFx::AS3::Instances::fl_display::BitmapData::*)(), &Scaleform::GFx::AS3::Instances::fl_display::BitmapData::clone>;
-
-#ifndef SF_BUILD_SHIPPING
-template struct Emit<Scaleform::Render::ThreadCommandQueue * (Scaleform::Render::DrawableImageContext::*)() const, &Scaleform::Render::DrawableImageContext::GetQueue>;
-#endif
 
 // Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
 #pragma inline_depth(0)

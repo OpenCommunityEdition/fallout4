@@ -1,18 +1,4 @@
 {
-"2": {
-"??0BSGFxShaderFXTarget@f4m_140a23290@@QEAA@AEBVValue@GFx@Scaleform@1@@Z": "??0BSGFxShaderFXTarget@@QEAA@AEBVValue@GFx@Scaleform@@@Z",
-"??0HUDCriticalMeter@f4m_140a23290@@QEAA@AEBVValue@GFx@Scaleform@1@PEBD@Z": "??0HUDCriticalMeter@@QEAA@AEBVValue@GFx@Scaleform@@PEBD@Z",
-"??0HUDMeter@f4m_140a23290@@QEAA@AEBVValue@GFx@Scaleform@1@PEBDAEBUHUDModeInitParams@1@@Z": "??0HUDMeter@@QEAA@AEBVValue@GFx@Scaleform@@PEBDAEBUHUDModeInitParams@@@Z",
-"??_7HUDCriticalMeter@f4m_140a23290@@6B?$BSTEventSink@UApplyColorUpdateEvent@f4m_140a23290@@@1@@": "??_7HUDCriticalMeter@@6B?$BSTEventSink@UApplyColorUpdateEvent@@@@@",
-"??_7HUDCriticalMeter@f4m_140a23290@@6BBSGFxDisplayObject@1@@": "??_7HUDCriticalMeter@@6BBSGFxDisplayObject@@@",
-"?AddUninitialized@BSTArrayBase@@QEAAIAEAUIAllocatorFunctor@1@II@Z": "?AddUninitialized@BSTArrayBase@@QEAAIAEBUIAllocatorFunctor@1@II@Z",
-"?DAT_143806888@f4m_140a23290@@3IA": "?iHUDElementDisplayTimeShort@@3V?$SettingT@VGameSettingCollection@@@@A+0x8",
-"?GetChildElement@f4m_140a23290@@YAPEAVGFxValue@1@PEAV21@AEAV21@PEBD@Z": "?GetMember@BSGFxObject@@QEBA?AVValue@GFx@Scaleform@@PEBD@Z",
-"?ObjectRelease@ObjectInterface@Value@GFx@Scaleform@f4m_140a23290@@QEAAXPEAV2345@PEAX@Z": "?ObjectRelease@ObjectInterface@Value@GFx@Scaleform@@QEAAXPEAV234@PEAX@Z",
-"?SetLabel@HUDMeterBase@f4m_140a23290@@IEAAXPEBD_N@Z": "?SetLabel@HUDMeterBase@@IEAAXPEBD_N@Z",
-"?nsHUDModes_QCritMeterModesA@f4m_140a23290@@YAAEBUHUDModeInitParams@1@XZ": "?QCritMeterModesA@nsHUDModes@@YAAEBUHUDModeInitParams@@XZ",
-"?pPlayer@f4m_140a23290@@3PEAUCritMeterSource@1@EA": "?pPlayer@@3V?$NiPointer@VPlayerCharacter@@@@A"
-},
 "3": {
 "?Invoke@BSGFxObject@f4m_140a233f0@@QEAA_NPEBDPEAVValue@GFx@Scaleform@2@PEBV3452@I@Z": "?Invoke@BSGFxObject@@QEAA_NPEBDPEAVValue@GFx@Scaleform@@PEBV234@I@Z",
 "?ObjectRelease@ObjectInterface@Value@GFx@Scaleform@f4m_140a233f0@@QEAAXPEAV2345@PEAX@Z": "?ObjectRelease@ObjectInterface@Value@GFx@Scaleform@@QEAAXPEAV234@PEAX@Z",
@@ -24,16 +10,7 @@
 "4": {
 "??_EHUDCriticalMeter@f4m_140a23824@@UEAAPEAXI@Z": "??_EHUDCriticalMeter@@UEAAPEAXI@Z",
 "??_EHUDCriticalMeter@f4m_140a23824@@WFA@EAAPEAXI@Z": "??_EHUDCriticalMeter@@WFA@EAAPEAXI@Z",
-"?BSGFxShaderFXTarget_dtor@EmbeddedPart330@f4m_140a23800@@QEAAXXZ": "??1BSGFxShaderFXTarget@@UEAA@XZ",
-"?BSGFxShaderFXTarget_dtor@f4m_140a23830@@YAXPEAX@Z": "??1BSGFxShaderFXTarget@@UEAA@XZ",
-"?DAT_1438cc980@f4m_140a23830@@3VMemoryManager@@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@f4m_140a23830@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
 "?Deallocate@MemoryManager@@QEAAXPEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
-"?HUDCriticalMeter_dtor@PartOwner330@f4m_140a23800@@QEAAXXZ": "??1HUDCriticalMeter@@UEAA@XZ",
-"?HUDCriticalMeter_scalar_deleting_destructor@f4m_140a23830@@YAPEAXPEAUHUDCriticalMeterView@1@I@Z": "??_EHUDCriticalMeter@@UEAAPEAXI@Z",
-"?HUDMeterBase_dtor@PartOwner330@f4m_140a23800@@QEAAXXZ": "??1HUDMeterBase@@UEAA@XZ",
-"?HUDMeterBase_dtor@f4m_140a23830@@YAXPEAX@Z": "??1HUDMeterBase@@UEAA@XZ",
-"?MemoryManager_UpdateInitState@f4m_140a23830@@YAXPEAVMemoryManager@@PEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "DAT_1458cd038": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VPathing@@U?$BSTSingletonSDMOpStaticBuffer@VPathing@@@@@@@@CAAEAPEAVPathing@@XZ@4PEAV3@EA"
 }
 }

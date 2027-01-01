@@ -393,62 +393,6 @@ void BSWaterShader::BSWaterShader_RestoreGeometry(WaterPassData* pass)
 }
 }   // namespace f4m_14288e5e0
 
-// @f4 0x14288e6e0
-// BSWaterShader::GetTechniqueName   bswatershader.cpp:853
-namespace f4m_14288e6f0 {
-// src: PC_PDB_2019 0x14288e6f0
-
-class BSWaterShader {
-public:
-    virtual void GetTechniqueName(unsigned int auiTechniqueID, char* apBuffer, unsigned int auiBufferSize);
-};
-
-int FormatTextBuffer(char* apBuffer, size_t auiBufferSize, const char* apFormat, ...);
-
-void BSWaterShader::GetTechniqueName(unsigned int auiTechniqueID, char* apBuffer, unsigned int auiBufferSize)
-{
-    FormatTextBuffer(apBuffer, auiBufferSize, "BSWater");
-
-    if (auiTechniqueID & 0x1)
-        strcat_s(apBuffer, auiBufferSize, "Vc");
-    if (auiTechniqueID & 0x2)
-        strcat_s(apBuffer, auiBufferSize, "NTex");
-    if (auiTechniqueID & 0x80)
-        strcat_s(apBuffer, auiBufferSize, "Va");
-    if (auiTechniqueID & 0x20)
-        strcat_s(apBuffer, auiBufferSize, "Int");
-    if (auiTechniqueID & 0x40)
-        strcat_s(apBuffer, auiBufferSize, "Disp");
-    if (auiTechniqueID & 0x4) {
-        if (auiTechniqueID & 0x100)
-            strcat_s(apBuffer, auiBufferSize, "Cube");
-        else
-            strcat_s(apBuffer, auiBufferSize, "Refl");
-        if (auiTechniqueID & 0x200)
-            strcat_s(apBuffer, auiBufferSize, "SSLR");
-    }
-    if (auiTechniqueID & 0x8)
-        strcat_s(apBuffer, auiBufferSize, "Refr");
-    if (auiTechniqueID & 0x10)
-        strcat_s(apBuffer, auiBufferSize, "Dpth");
-    if (auiTechniqueID & 0x1000)
-        strcat_s(apBuffer, auiBufferSize, "Underwater");
-
-    unsigned int uiSpecular = (auiTechniqueID >> 13) & 0xF;
-    unsigned int uiSpec = uiSpecular < 8 ? uiSpecular : 0;
-    if (uiSpec) {
-        strcat_s(apBuffer, auiBufferSize, "Specular");
-    } else {
-        switch (uiSpecular) {
-        case 8: strcat_s(apBuffer, auiBufferSize, "LOD"); break;
-        case 9: strcat_s(apBuffer, auiBufferSize, "Stencil"); break;
-        case 10: strcat_s(apBuffer, auiBufferSize, "StencilDisp"); break;
-        case 11: strcat_s(apBuffer, auiBufferSize, "Simple"); break;
-        }
-    }
-}
-}   // namespace f4m_14288e6f0
-
 // @f4 0x14288e890
 // BSWaterShader::GeometrySetupConstantWorldViewProj   bswatershader.cpp:940
 namespace f4m_14288e8a0 {

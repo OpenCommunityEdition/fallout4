@@ -31,3 +31,19 @@ class __declspec(dllexport) hkpShapeCollectionAgent;
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

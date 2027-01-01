@@ -13,86 +13,6 @@
 #include <windows.h>
 #include "hkPlanarPrelude.h"
 
-// @f4 0x141607a40
-// BSAnimationGraphManager::BSAnimationGraphManager   bsanimationgraphmanager.cpp:60
-namespace f4m_141607a50 {
-struct Pair
-{
-    union
-    {
-        struct
-        {
-            volatile uint32_t a;
-            volatile uint32_t b;
-        };
-        volatile uint64_t both;
-    };
-};
-
-struct Object
-{
-    void* m0;
-    volatile int m8;
-    uint8_t padc[0x4];
-    unsigned char m10;
-    uint8_t pad11[0xf];
-    unsigned char m20;
-    uint8_t pad21[0x7];
-    unsigned char m28;
-    uint8_t pad29[0xf];
-    unsigned char m38;
-    uint8_t pad39[0x7];
-    unsigned int m40;
-    uint8_t pad44[0xc];
-    unsigned char m50;
-    uint8_t pad51[0x7];
-    unsigned char m58;
-    uint8_t pad59[0xf];
-    unsigned char m68;
-    uint8_t pad69[0x7];
-    unsigned char m70;
-    uint8_t pad71[0xf];
-    unsigned char m80;
-    uint8_t pad81[0x7];
-    unsigned char m88;
-    uint8_t pad89[0x3f];
-    Pair mc8;
-    Pair md0;
-    void* md8;
-};
-
-extern unsigned char DAT_142dbe950[];
-void BSAnimationGraphVariableCache_ctor(void*, void*, int);
-void BSTArrayBase_ctor(void*);
-void BSTArrayHeapAllocator_ctor(void*);
-
-void* BSAnimationGraphManager_ctor(Object* apArg1)
-{
-    int zero = 0;
-    apArg1->m8 = zero;
-    apArg1->m0 = (void*)DAT_142dbe950;
-    BSTArrayHeapAllocator_ctor((uint8_t*)apArg1 + 0x10);
-    BSTArrayBase_ctor((uint8_t*)apArg1 + 0x20);
-    BSTArrayHeapAllocator_ctor((uint8_t*)apArg1 + 0x28);
-    BSTArrayBase_ctor((uint8_t*)apArg1 + 0x38);
-    apArg1->m40 = 0x80000000;
-    BSTArrayBase_ctor((uint8_t*)apArg1 + 0x50);
-    BSTArrayHeapAllocator_ctor((uint8_t*)apArg1 + 0x58);
-    BSTArrayBase_ctor((uint8_t*)apArg1 + 0x68);
-    BSTArrayHeapAllocator_ctor((uint8_t*)apArg1 + 0x70);
-    BSTArrayBase_ctor((uint8_t*)apArg1 + 0x80);
-    BSAnimationGraphVariableCache_ctor((uint8_t*)apArg1 + 0x88, (uint8_t*)apArg1 + 0xc8, zero);
-    apArg1->mc8.a = zero;
-    apArg1->mc8.b = zero;
-    (void)apArg1->mc8.both;
-    apArg1->md0.a = zero;
-    apArg1->md0.b = zero;
-    (void)apArg1->md0.both;
-    apArg1->md8 = 0;
-    return apArg1;
-}
-}   // namespace f4m_141607a50
-
 // @f4 0x141607b20
 // BSAnimationGraphManager::BSAnimationGraphManager   bsanimationgraphmanager.cpp:67
 namespace f4m_141607b30 {
@@ -848,36 +768,6 @@ void BSAnimationGraphManager::UpdateChannels()
 }
 }   // namespace f4m_141609550
 
-// @f4 0x141609680
-// `anonymous namespace'::ChannelFindFunctor   bsanimationgraphmanager.cpp:249
-namespace f4m_141609690 {
-// A reference-counted object whose first eight bytes after the count are an
-// identity value.  src: reasoned name
-struct RefObject
-{
-    virtual void DeleteThis(uint32_t uiFlags);  // slot 0
-    volatile long m_iRefCount;                  // +0x08
-    uint32_t m_uiPad0c;
-    uint64_t m_uiIdentity;                      // +0x10
-};
-
-// Compares the held object's identity with the given value and drops the
-// temporary reference.  src: reasoned name
-bool ChannelFindFunctor_f(RefObject** ppObject, const uint64_t* puiIdentity)
-{
-    RefObject* pObject = *ppObject;
-    bool bMatch = pObject != 0 && pObject->m_uiIdentity == *puiIdentity;
-
-    if (pObject != 0)
-    {
-        if (_InterlockedDecrement(&pObject->m_iRefCount) == 0)
-            pObject->DeleteThis(1);
-    }
-
-    return bMatch;
-}
-}   // namespace f4m_141609690
-
 // @f4 0x1416096d0
 // `anonymous namespace'::ScrapLoadDataForType   bsanimationgraphmanager.cpp:402
 namespace f4m_1416096e0 {
@@ -1407,27 +1297,3 @@ void BSScrapArray_dtor(void* self)
     BSTArrayBase_dtor(base + 0x18);
 }
 }   // namespace f4m_14160c050
-
-// @f4 0x14160c6c0
-// BSAnimationGraphManager::`scalar deleting destructor'
-namespace f4m_14160c6d0 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void BSAnimationGraphManager_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
-void* BSAnimationGraphManager_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    BSAnimationGraphManager_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_14160c6d0

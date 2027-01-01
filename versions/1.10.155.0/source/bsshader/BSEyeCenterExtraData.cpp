@@ -1,4 +1,5 @@
 #include "bsshader/bseyecenterextradata.h"
+#include "bssystem/bsfixedstring.h"
 #include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/nifloatsextradata.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
@@ -39,3 +40,5 @@ void BSEyeCenterExtraData::SaveBinary(NiStream &kStream) {
 bool BSEyeCenterExtraData::IsEqual(NiObject *pkObject) {
     return NiFloatsExtraData::IsEqual(pkObject);
 }
+
+BSFixedString BSEyeCenterExtraData::Key("ECED");

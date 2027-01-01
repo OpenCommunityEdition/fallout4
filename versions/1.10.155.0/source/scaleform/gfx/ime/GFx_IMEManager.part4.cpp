@@ -115,48 +115,6 @@ void IMEManagerBase::GFx_IMEManagerBase_dtor()
 }
 }   // namespace f4m_1422e2880
 
-// @f4 0x1422e2f80
-// Scaleform::GFx::IMEManagerBase::ClearActiveMovie   gfx_imemanager.cpp:239
-namespace f4m_1422e2f90 {
-struct ResourceHolder1422e2f90_1422e2f90
-{
-    void** vtable;              
-    uint64_t unk08;
-    uint64_t unk10;
-    void* callbackObject;       
-    void* pendingList;          
-    uint64_t unk28;
-    void* allocatedObject;      
-};
-
-void Scaleform_HashSetBase_RemoveAlt(void* owner, void* list);
-void Scaleform_RefCountNTSImpl_Release(void* object);
-
-void GFx_IMEManagerBase_ClearActiveMovie(ResourceHolder1422e2f90_1422e2f90* holder)
-{
-    if (holder->pendingList != 0)
-    {
-        Scaleform_HashSetBase_RemoveAlt((uint8_t*)holder + 0x50, &holder->pendingList);
-
-        void* callback = holder->callbackObject;
-        if (callback != 0)
-        {
-            void** vtable = *(void***)callback;
-            ((void (*)(void*))vtable[1])(callback);
-        }
-
-        void* allocated = holder->allocatedObject;
-        if (allocated != 0)
-            Scaleform_RefCountNTSImpl_Release(allocated);
-
-        holder->allocatedObject = 0;
-        holder->pendingList = 0;
-        void** vtable = holder->vtable;
-        ((void (*)(ResourceHolder1422e2f90_1422e2f90*))vtable[0x17])(holder);
-    }
-}
-}   // namespace f4m_1422e2f90
-
 // @f4 0x1422e3090
 // Scaleform::GFx::IMEManagerBase::FinalizeComposition   gfx_imemanager.cpp:64
 namespace f4m_1422e30a0 {

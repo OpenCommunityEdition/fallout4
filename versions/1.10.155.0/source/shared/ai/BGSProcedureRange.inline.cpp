@@ -63,6 +63,7 @@ class __declspec(dllexport) BGSProcessContext;
 class __declspec(dllexport) BGSProcessParams;
 class __declspec(dllexport) BSPathingActorAttributes;
 class __declspec(dllexport) BGSSaveGameBuffer;
+class __declspec(dllexport) bhkPickData;
 class __declspec(dllexport) hkVector4fComparison;
 class __declspec(dllexport) hkMemoryRouter;
 class __declspec(dllexport) hkReferencedObject;

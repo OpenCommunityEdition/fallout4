@@ -1,49 +1,6 @@
 {
-"2": {
-"?HandleExpansion@BSByteBuffer@f4m_141b0a650@@AEAAX_K@Z": "?HandleExpansion@BSByteBuffer@@AEAAX_K@Z",
-"?Write@BSByteBuffer@f4m_141b0a650@@QEAA_NV?$function@$$A6AXPEAE_KAEA_K@Z@std@@_K@Z": "?Write@BSByteBuffer@@QEAA_NV?$function@$$A6AXPEAE_KAEA_K@Z@std@@_K@Z"
-},
 "3": {
 "?ExpandBy@BSByteBuffer@f4m_141b0a7d0@@AEAAX_K@Z": "?ExpandBy@BSByteBuffer@@AEAAX_K@Z",
 "?HandleExpansion@BSByteBuffer@f4m_141b0a7d0@@AEAAX_K@Z": "?HandleExpansion@BSByteBuffer@@AEAAX_K@Z"
-},
-"4": {
-"??1BSByteBuffer@f4m_141b0a5e0@@QEAA@XZ": "??1BSByteBuffer@@UEAA@XZ",
-"?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
-"?BSByteBuffer_CopyDataTo@f4m_141b0a7a0@@YAI_K00@Z": "?CopyDataTo@BSByteBuffer@@QEBAXPEAE_K@Z",
-"?BSByteBuffer_DEFAULT_NAME@f4m_142aec7d0@@3VBSFixedString@1@A": "?DEFAULT_NAME@BSByteBuffer@@0VBSFixedString@@B",
-"?BSByteBuffer_DEFAULT_NAME@f4m_142bfd150@@3DA": "?DEFAULT_NAME@BSByteBuffer@@0VBSFixedString@@B",
-"?BSByteBuffer_ExpandBy@f4m_141b0a880@@YAXPEAUObject@1@_K@Z": "?ExpandBy@BSByteBuffer@@AEAAX_K@Z",
-"?BSByteBuffer_HandleExpansion@f4m_141b0a730@@YA_K_K0@Z": "?HandleExpansion@BSByteBuffer@@AEAAX_K@Z",
-"?BSByteBuffer_Write@f4m_141b0a730@@YAI_K00@Z": "?Write@BSByteBuffer@@QEAAXPEBX_K@Z",
-"?BSByteBuffer_scalar_deleting_destructor@f4m_141b0aa30@@YAPEAUObject@1@PEAU21@H@Z": "??_EBSByteBuffer@@UEAAPEAXI@Z",
-"?BSCoreMessage_Warning@f4m_141b0a880@@YAXPEAX_K@Z": "?Warning@BSCoreMessage@@YAXPEBDZZ",
-"?BSFixedString_QString@f4m_141b0a880@@YA_KPEAX@Z": "?QString@BSFixedString@@QEBAPEBDXZ",
-"?BSFixedString_ctor_2@f4m_142aec7d0@@YAXPEAVBSFixedString@1@PEBD@Z": "??0BSFixedString@@QEAA@PEBD@Z",
-"?BSFixedString_dtor@f4m_141b0aa30@@YAPEAXPEAX@Z": "??1BSFixedString@@QEAA@XZ",
-"?BSFixedString_dtor@f4m_142bfd150@@YAXPEAX@Z": "??1BSFixedString@@QEAA@XZ",
-"?DAT_142e0a570@f4m_141b0aa30@@3PAEA": "??_7BSByteBuffer@@6B@",
-"?DAT_142e0a580@f4m_141b0a880@@3PADA": "??_C@_0GA@CFHBLHEK@ByteBuffer?5?8?$CFs?8?5was?5expanded?0?5co@",
-"?DAT_1438cc980@f4m_141b0a880@@3VMemoryManager@@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cc980@f4m_141b0aa30@@3PAEA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@f4m_141b0a880@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?DAT_1438cce00@f4m_141b0aa30@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?Deallocate@MemoryManager@@QEAAXPEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
-"?MemoryManager_Deallocate@f4m_141b0aa30@@YAPEAXPEAX0H@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
-"?MemoryManager_UpdateInitState@f4m_141b0a880@@YAXPEAX0@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?MemoryManager_UpdateInitState@f4m_141b0aa30@@YAPEAXPEAX0@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?atexit_f@f4m_142aec7d0@@YAHP6AXXZ@Z": "atexit",
-"?destroy_DEFAULT_NAME@f4m_142aec7d0@@YAXXZ": "`dynamic atexit destructor for 'BSByteBuffer::DEFAULT_NAME''",
-"?destroy_DEFAULT_NAME@f4m_142bfd150@@YAXXZ": "`dynamic atexit destructor for 'BSByteBuffer::DEFAULT_NAME''",
-"?init_DEFAULT_NAME@f4m_142aec7d0@@YAXXZ": "`dynamic initializer for 'BSByteBuffer::DEFAULT_NAME''",
-"BSByteBuffer_ctor": "??0BSByteBuffer@@QEAA@_KMAEBVBSFixedString@@@Z",
-"BSFixedString_ctor": "??0BSFixedString@@QEAA@AEBV0@@Z",
-"BSFixedString_dtor": "??1BSFixedString@@QEAA@XZ",
-"DAT_142e0a570": "??_7BSByteBuffer@@6B@",
-"DAT_1438cc980": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"DAT_1438cce00": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"MemoryManager_Allocate": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
-"MemoryManager_Deallocate": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
-"MemoryManager_UpdateInitState": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z"
 }
 }

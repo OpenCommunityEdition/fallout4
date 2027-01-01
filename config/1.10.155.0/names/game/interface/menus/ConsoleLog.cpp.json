@@ -5,13 +5,11 @@
 "?ConsoleLog_Print@f4m_141262e90@@YAXPEAXPEBDPEAD@Z": "?Print@ConsoleLog@@QEAAXPEBDPEAD@Z",
 "?ConsoleLog_PrintLine@f4m_141262e90@@YAXPEAXPEBDZZ": "?PrintLine@ConsoleLog@@QEAAXPEBDZZ",
 "?DAT_1438cd038@f4m_142ac7690@@3PAEA": "?HandleEntries@?$BSPointerHandleManager@V?$BSUntypedPointerHandle@$0BF@$04@@@@1PAVEntry@1@A+0x8",
-"?DAT_145adb544@f4m_142ac7740@@3HA": "?AddStringLock@@3VBSSpinLock@@A+0x4",
 "?DestroyNiPtrArray_142bf0e90@f4m_142bf0e90@@YAXXZ": "`dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''",
 "?InitIdentityMatrix_142ac76d0@f4m_142ac76d0@@YAXXZ": "`dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity''",
 "?Render_Matrix3x4_Identity@f4m_142ac76d0@@3PAY03MA": "?Identity@?$Matrix3x4@M@Render@Scaleform@@2V123@A",
 "?atexit_f@f4m_142ac7690@@YAHP6AXXZ@Z": "atexit",
 "?destroy_HandleEntries@f4m_142ac7690@@YAXXZ": "`dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''",
-"?init_AddStringLock@f4m_142ac7740@@YAXXZ": "`dynamic initializer for 'AddStringLock''",
 "?init_HandleEntries@f4m_142ac7690@@YAHXZ": "`dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''",
 "?init_HandleManagerLock@f4m_142ac76c0@@YAXXZ": "`dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleManagerLock''",
 "DAT_1458cd038": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VPathing@@U?$BSTSingletonSDMOpStaticBuffer@VPathing@@@@@@@@CAAEAPEAVPathing@@XZ@4PEAV3@EA"

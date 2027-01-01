@@ -159,23 +159,6 @@ void init_InterfaceImpl_3()
 }
 }   // namespace f4m_142b246f0
 
-// @f4 0x142b24720
-// `dynamic initializer for 'Scaleform::Render::MaskNodeState::InterfaceImpl''   render_states.cpp:84
-namespace f4m_142b24730 {
-extern unsigned char DAT_142eeaf68[];
-extern void* Render_MaskNodeState_InterfaceImpl;
-void StateData_Interface_ctor(void*, int);
-void atexit_f(void (*)());
-void destroy_InterfaceImpl_4();
-
-void init_InterfaceImpl_4()
-{
-    StateData_Interface_ctor(&Render_MaskNodeState_InterfaceImpl, 4);
-    Render_MaskNodeState_InterfaceImpl = DAT_142eeaf68;
-    atexit_f(destroy_InterfaceImpl_4);
-}
-}   // namespace f4m_142b24730
-
 // @f4 0x142b24760
 // `dynamic initializer for 'Scaleform::Render::OrigNodeBoundsState::InterfaceImpl''   render_states.cpp:105
 namespace f4m_142b24770 {
@@ -192,23 +175,6 @@ void init_InterfaceImpl_5()
     atexit_f(destroy_InterfaceImpl_5);
 }
 }   // namespace f4m_142b24770
-
-// @f4 0x142b247a0
-// `dynamic initializer for 'Scaleform::Render::OrigScale9ParentState::InterfaceImpl''   render_states.cpp:81
-namespace f4m_142b247b0 {
-extern unsigned char DAT_142eeaf80[];
-extern void* Render_OrigScale9ParentState_InterfaceImpl;
-void StateData_Interface_ctor(void*, int);
-void atexit_f(void (*)());
-void destroy_InterfaceImpl_6();
-
-void init_InterfaceImpl_6()
-{
-    StateData_Interface_ctor(&Render_OrigScale9ParentState_InterfaceImpl, 8);
-    Render_OrigScale9ParentState_InterfaceImpl = DAT_142eeaf80;
-    atexit_f(destroy_InterfaceImpl_6);
-}
-}   // namespace f4m_142b247b0
 
 // @f4 0x142b247e0
 // `dynamic initializer for 'Scaleform::Render::ProjectionMatrix3DState::InterfaceImpl''   render_states.cpp:64
@@ -337,20 +303,6 @@ void destroy_InterfaceImpl_3()
 }
 }   // namespace f4m_142c01870
 
-// @f4 0x142c01870
-// `dynamic atexit destructor for 'Scaleform::Render::MaskNodeState::InterfaceImpl''
-namespace f4m_142c01880 {
-// Same code as 0x141b0f540 (matched). Original name unknown.
-
-extern char DAT_142ec9510;
-extern void* Render_MaskNodeState_InterfaceImpl;
-
-void destroy_InterfaceImpl_4()
-{
-    Render_MaskNodeState_InterfaceImpl = &DAT_142ec9510;
-}
-}   // namespace f4m_142c01880
-
 // @f4 0x142c01880
 // `dynamic atexit destructor for 'Scaleform::Render::OrigNodeBoundsState::InterfaceImpl''
 namespace f4m_142c01890 {
@@ -364,20 +316,6 @@ void destroy_InterfaceImpl_5()
     Render_OrigNodeBoundsState_InterfaceImpl = &DAT_142ec9510;
 }
 }   // namespace f4m_142c01890
-
-// @f4 0x142c01890
-// `dynamic atexit destructor for 'Scaleform::Render::OrigScale9ParentState::InterfaceImpl''
-namespace f4m_142c018a0 {
-// Same code as 0x141b0f540 (matched). Original name unknown.
-
-extern char DAT_142ec9510;
-extern void* Render_OrigScale9ParentState_InterfaceImpl;
-
-void destroy_InterfaceImpl_6()
-{
-    Render_OrigScale9ParentState_InterfaceImpl = &DAT_142ec9510;
-}
-}   // namespace f4m_142c018a0
 
 // @f4 0x142c018a0
 // `dynamic atexit destructor for 'Scaleform::Render::ProjectionMatrix3DState::InterfaceImpl''

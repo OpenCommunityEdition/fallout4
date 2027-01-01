@@ -9,7 +9,6 @@
 "?BSFixedString_dtor@BSFixedString@f4m_14072d830@@QEAAXXZ": "??1BSFixedString@@QEAA@XZ",
 "?BSFixedString_dtor@f4m_14072deb0@@YAXPEAUConditionString@1@@Z": "??1BSFixedString@@QEAA@XZ",
 "?BSFixedString_op_assign@f4m_14072deb0@@YAXPEAUConditionString@1@PEBU21@@Z": "??4BSFixedString@@QEAAAEAV0@$$QEAV0@@Z",
-"?Compare@TESParameters@f4m_14072da30@@SA_NAEBUFUNCTION_DATA@2@0@Z": "?Compare@TESParameters@@SA_NAEBUFUNCTION_DATA@@0@Z",
 "?Copy@TESParameters@f4m_14072d830@@SAXAEBUFUNCTION_DATA@2@AEAU32@@Z": "?Copy@TESParameters@@SAXAEBUFUNCTION_DATA@@AEAU2@@Z",
 "?DAT_1436f6df2@f4m_14072db20@@3PAEA": "?scriptFunctions@@3PAUSCRIPT_FUNCTION@@A+0x22",
 "?DAT_1436f6df2@f4m_14072de60@@3PAUFunctionInfo_14072de60@1@A": "?scriptFunctions@@3PAUSCRIPT_FUNCTION@@A+0x22",

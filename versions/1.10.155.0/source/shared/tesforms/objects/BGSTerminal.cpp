@@ -26,6 +26,7 @@ void SendUIRefHandleMessage(const BSFixedString &, UI_MESSAGE_TYPE, BSPointerHan
 void SendUITESFormMessage(const BSFixedString &, UI_MESSAGE_TYPE, TESForm *);
 #undef BS_FILE
 #define BS_FILE "..\\Shared\\TESForms\\Objects\\BGSTerminal.cpp"
+namespace { BaseFormComponent *GetComponentsTERM(TESForm *, unsigned int); }
 
 SettingT<GameSettingCollection> fHackLevelMult("fHackLevelMult", 0.25f);
 SettingT<GameSettingCollection> sTerminalHeader("sTerminalHeader", "Welcome to ROBCO Industries");
@@ -40,11 +41,17 @@ BaseFormComponent *GetComponentsTERM(TESForm *apForm, unsigned int auiType) {
     return 0;
 }
 
+RegisterComponentAccessFunction TERMregister(55, GetComponentsTERM);
+
 }  // namespace
 
 BGSTerminal::BGSTerminal() {
     SetFormType(TERM_ID);
     TESFurniture::InitializeData();
+}
+
+BGSTerminal::~BGSTerminal() {
+    BGSTerminal::ClearData();
 }
 
 void BGSTerminal::InitializeData() {

@@ -30,19 +30,6 @@ int BSSysInfoSystemUtility_GetLanguage(const char* name)
 }
 }   // namespace f4m_14292cfc0
 
-// @f4 0x14292d020
-// BSSysInfoSystemUtility::GetEFIGSLanguage   bssysinfosystemutility.cpp:81
-namespace f4m_14292d030 {
-// Values up to 5 stay; 8 stays; everything else becomes 1.
-int32_t BSSysInfoSystemUtility_GetEFIGSLanguage(int32_t value)
-{
-    if (value > 5 && value != 8) {
-        value = 1;
-    }
-    return value;
-}
-}   // namespace f4m_14292d030
-
 // @f4 0x14292d060
 // BSSysInfoSystemUtility::`scalar deleting destructor'
 namespace f4m_14292d070 {

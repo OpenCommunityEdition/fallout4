@@ -1,8 +1,10 @@
+#include "bscore/memorymanager.h"
 #include "bsmain/bsmultibound.h"
 #include "bsmain/bsmultiboundshape.h"
 #include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
+#include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
 #ifdef BETAVERSION
 #include "gamebryo/corelibs/nimain/nitarray.h"
@@ -16,6 +18,13 @@ BSMultiBound::BSMultiBound() {
 
 BSMultiBound::~BSMultiBound() {
     spShape = 0;
+}
+
+NiObject *BSMultiBound::CreateClone(NiCloningProcess &arCloneData) {
+    BSMultiBound *pobj = new BSMultiBound;
+    NiObject::CopyMembers(pobj, arCloneData);
+    pobj->SetShape(static_cast<BSMultiBoundShape *>(spShape->CreateClone(arCloneData)));
+    return pobj;
 }
 
 void BSMultiBound::CopyMembers(BSMultiBound *pDest, NiCloningProcess &arCloneData) {
@@ -51,6 +60,10 @@ bool BSMultiBound::IsEqual(NiObject *apObject) {
     NiObject::IsEqual(apObject);
     return spShape == static_cast<BSMultiBound *>(apObject)->spShape &&
         uiBoundFrameCount == static_cast<BSMultiBound *>(apObject)->uiBoundFrameCount;
+}
+
+NiObject *BSMultiBound::CreateObject() {
+    return new BSMultiBound;
 }
 
 namespace CreateNS_BSMultiBound {

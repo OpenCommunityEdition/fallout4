@@ -516,17 +516,6 @@ void* init_MaxKeyValue_4(void) {
 }
 }   // namespace f4m_1429b2160
 
-// @f4 0x1429b2160
-// `anonymous namespace'::`dynamic initializer for 'AttachDetachQueueLock''   gridcell.cpp:48
-namespace f4m_1429b2170 {
-extern int DAT_1458d5564;
-
-void init_AttachDetachQueueLock()
-{
-    DAT_1458d5564 = 0;
-}
-}   // namespace f4m_1429b2170
-
 // @f4 0x142b5a910
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSRes
 namespace f4m_142b5a920 {

@@ -1,11 +1,8 @@
 {
 "3": {
-"?NiInterpolator_GetSequenceInterpolator@NiInterpolator@f4m_141c2be80@@UEAAPEAV12@MM@Z": "?GetSequenceInterpolator@NiInterpolator@@UEAAPEAV1@MM@Z",
 "?NiInterpolator_ms_RTTI@f4m_142af10e0@@3UTypeRegistration@1@A": "?ms_RTTI@NiInterpolator@@2VNiRTTI@@B",
-"?NiObject_Clone@NiObject@f4m_141c2be80@@QEAAPEAV12@XZ": "?Clone@NiObject@@QEAAPEAV1@XZ",
 "?NiObject_ms_RTTI@f4m_142af10e0@@3UTypeInfo@1@A": "?ms_RTTI@NiObject@@2VNiRTTI@@B",
 "?NiRTTI_ctor@f4m_142af10e0@@YAXPEAUTypeRegistration@1@PEBDPEAUTypeInfo@1@@Z": "??0NiRTTI@@QEAA@PEBDPEBV0@@Z",
-"?init_INVALID_QUATERNION@f4m_142af10b0@@YAXXZ": "`dynamic initializer for 'NiInterpolator::INVALID_QUATERNION''",
 "?init_ms_RTTI@f4m_142af10e0@@YAXXZ": "`dynamic initializer for 'NiInterpolator::ms_RTTI''",
 "DAT_142c4b1f4": "__real@ff7fffff",
 "DAT_142c4cc38": "??_7NiRefObject@@6B@",

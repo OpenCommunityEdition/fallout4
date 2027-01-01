@@ -1,6 +1,59 @@
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/source/common/base/memory/allocator/freelist/hkfreelist.h"
 
+hkFreeList::Block *_sortByAllocationAddress(hkFreeList::Block *headPtr) {
+    if (!headPtr)
+        return 0;
+    hkFreeList::Block preHead;
+    int insize = 1;
+    hkFreeList::Block *pBlock = headPtr;
+    for (;;) {
+        int nmerges = 0;
+        preHead.m_next = 0;
+        hkFreeList::Block *tail = &preHead;
+        while (pBlock) {
+            ++nmerges;
+            hkFreeList::Block *pOtherBlock = pBlock;
+            int psize;
+            for (psize = 0; psize < insize && pOtherBlock; ++psize)
+                pOtherBlock = pOtherBlock->m_next;
+            int qsize = insize;
+            while (psize > 0 && qsize > 0 && pOtherBlock) {
+                hkFreeList::Block *e;
+                if (pBlock->m_elementsAlloc <= pOtherBlock->m_elementsAlloc) {
+                    e = pBlock;
+                    pBlock = pBlock->m_next;
+                    --psize;
+                } else {
+                    e = pOtherBlock;
+                    pOtherBlock = pOtherBlock->m_next;
+                    --qsize;
+                }
+                tail->m_next = e;
+                tail = e;
+            }
+            while (psize > 0) {
+                tail->m_next = pBlock;
+                tail = pBlock;
+                pBlock = pBlock->m_next;
+                --psize;
+            }
+            while (qsize > 0 && pOtherBlock) {
+                tail->m_next = pOtherBlock;
+                tail = pOtherBlock;
+                pOtherBlock = pOtherBlock->m_next;
+                --qsize;
+            }
+            pBlock = pOtherBlock;
+        }
+        tail->m_next = 0;
+        if (nmerges <= 1)
+            return preHead.m_next;
+        insize *= 2;
+        pBlock = preHead.m_next;
+    }
+}
+
 hkFreeList::hkFreeList(unsigned __int64 aiValue, unsigned __int64 aiValue2, unsigned __int64 aiValue3,
                        hkMemoryAllocator *apMemoryAllocator, hkMemoryAllocator *apMemoryAllocator2) {
     _init(aiValue, aiValue2, aiValue3, apMemoryAllocator, apMemoryAllocator2);
@@ -35,6 +88,24 @@ int hkFreeList::calcNumBlocks(const hkFreeList::Block *apBlock) {
     return uiValue;
 }
 
+int hkFreeList::_freeBlocks(hkFreeList::Block *cur) {
+    int num = 0;
+    while (cur) {
+        m_totalNumElements -= cur->m_numElements;
+        m_numFreeElements -= cur->m_numElements;
+        ++num;
+        Block *next = cur->m_next;
+        if (m_blockAllocator) {
+            m_elementAllocator->bufFree(cur->m_elementsAlloc, m_blockSize);
+            m_blockAllocator->blockFree(cur, 32);
+        } else {
+            m_elementAllocator->bufFree(cur, m_blockSize);
+        }
+        cur = next;
+    }
+    return num;
+}
+
 void hkFreeList::freeAllMemory() {
     _freeBlocks(m_activeBlocks);
     m_activeBlocks = 0;
@@ -57,6 +128,20 @@ unsigned __int64 hkFreeList::_calcTotalNumElements(hkFreeList::Block *apBlock) {
         pBlock = pBlock->m_next;
     }
     return uiValue;
+}
+
+unsigned __int64 hkFreeList::_calculateBlockAllocatedSize(hkFreeList::Block *cur) const {
+    unsigned __int64 total = 0;
+    if (m_blockAllocator) {
+        for (; cur; cur = cur->m_next) {
+            total += m_blockAllocator->getAllocatedSize(cur, 32);
+            total += m_elementAllocator->getAllocatedSize(cur->m_elementsAlloc, m_blockSize);
+        }
+    } else {
+        for (; cur; cur = cur->m_next)
+            total += m_elementAllocator->getAllocatedSize(cur, m_blockSize);
+    }
+    return total;
 }
 
 unsigned __int64 hkFreeList::_calcTotalNumElements() const {

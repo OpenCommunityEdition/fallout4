@@ -2,23 +2,6 @@
 #include <stdint.h>
 #include <windows.h>
 
-// @f4 0x142adf740
-// `anonymous namespace'::`dynamic initializer for 'HktExtensionSC''   bshkbhkxdb.cpp:41
-namespace f4m_142adf750 {
-class BSFixedString;
-
-extern BSFixedString HktExtensionSC_f;
-extern void BSFixedString_ctor(BSFixedString* value, const char* text);
-extern void destroy_HktExtensionSC();
-extern int atexit_f(void (*cleanup)());
-
-void init_HktExtensionSC()
-{
-    BSFixedString_ctor(&HktExtensionSC_f, ".hkt");
-    atexit_f(destroy_HktExtensionSC);
-}
-}   // namespace f4m_142adf750
-
 // @f4 0x142adf770
 // BShkbHkxDB::`dynamic initializer for 'HktID''   bshkbhkxdb.cpp:194
 namespace f4m_142adf780 {
@@ -33,23 +16,6 @@ void BShkbHkxDB_init_HktID()
     BSResource_ID_ctor(HktID_f, BSFixedString_QString(HktExtensionSC_f));
 }
 }   // namespace f4m_142adf780
-
-// @f4 0x142adf7a0
-// `anonymous namespace'::`dynamic initializer for 'HkxExtensionSC''   bshkbhkxdb.cpp:40
-namespace f4m_142adf7b0 {
-class BSFixedString;
-
-extern BSFixedString HkxExtensionSC_f;
-extern void BSFixedString_ctor(BSFixedString* value, const char* text);
-extern void destroy_HkxExtensionSC();
-extern int atexit_f(void (*cleanup)());
-
-void init_HkxExtensionSC()
-{
-    BSFixedString_ctor(&HkxExtensionSC_f, ".hkx");
-    atexit_f(destroy_HkxExtensionSC);
-}
-}   // namespace f4m_142adf7b0
 
 // @f4 0x142adf7d0
 // BShkbHkxDB::`dynamic initializer for 'HkxID''   bshkbhkxdb.cpp:191
@@ -66,41 +32,6 @@ void BShkbHkxDB_init_HkxID()
 }
 }   // namespace f4m_142adf7e0
 
-// @f4 0x142adf800
-// `anonymous namespace'::`dynamic initializer for 'ProjecthkxDBDataName''   bshkbhkxdb.cpp:44
-namespace f4m_142adf810 {
-class BSFixedString;
-extern BSFixedString ProjecthkxDBDataName_f;
-
-void BSFixedString_ctor(BSFixedString* string, const char* value);
-void destroy_ProjecthkxDBDataName();
-int atexit_f(void (*cleanup)());
-
-// src: reasoned from the "ProjecthkxDBData" string literal.
-void InitializeProjecthkxDBDataFixedString()
-{
-    BSFixedString_ctor(&ProjecthkxDBDataName_f, "ProjecthkxDBData");
-    atexit_f(destroy_ProjecthkxDBDataName);
-}
-}   // namespace f4m_142adf810
-
-// @f4 0x142adf830
-// `anonymous namespace'::`dynamic initializer for 'TxtExtensionSC''   bshkbhkxdb.cpp:42
-namespace f4m_142adf840 {
-class BSFixedString;
-
-extern BSFixedString TxtExtensionSC_f;
-extern void BSFixedString_ctor(BSFixedString* value, const char* text);
-extern void destroy_TxtExtensionSC();
-extern int atexit_f(void (*cleanup)());
-
-void init_TxtExtensionSC()
-{
-    BSFixedString_ctor(&TxtExtensionSC_f, ".txt");
-    atexit_f(destroy_TxtExtensionSC);
-}
-}   // namespace f4m_142adf840
-
 // @f4 0x142adf860
 // BShkbHkxDB::`dynamic initializer for 'TxtID''   bshkbhkxdb.cpp:192
 namespace f4m_142adf870 {
@@ -115,24 +46,6 @@ void BShkbHkxDB_init_TxtID()
     BSResource_ID_ctor(TxtID_f, BSFixedString_QString(TxtExtensionSC_f));
 }
 }   // namespace f4m_142adf870
-
-// @f4 0x142adf8b0
-// `anonymous namespace'::`dynamic initializer for 'hkxDBDataName''   bshkbhkxdb.cpp:43
-namespace f4m_142adf8c0 {
-class BSFixedString;
-extern BSFixedString hkxDBDataName_f;
-
-void BSFixedString_ctor(BSFixedString* string, const char* value);
-void destroy_hkxDBDataName();
-int atexit_f(void (*cleanup)());
-
-// src: reasoned from the "hkxDBData" string literal.
-void InitializeHkxDBDataFixedString()
-{
-    BSFixedString_ctor(&hkxDBDataName_f, "hkxDBData");
-    atexit_f(destroy_hkxDBDataName);
-}
-}   // namespace f4m_142adf8c0
 
 // @f4 0x142adf8e0
 // `anonymous namespace'::`dynamic initializer for 'registerProjectDBData''   bshkbhkxdb.cpp:47

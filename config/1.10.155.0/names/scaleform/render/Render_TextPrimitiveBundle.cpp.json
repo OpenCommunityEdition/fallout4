@@ -20,10 +20,6 @@
 "MatrixPoolImpl_HMatrix_NullHandle": "?NullHandle@HMatrix@MatrixPoolImpl@Render@Scaleform@@0UEntryHandle@234@A",
 "Render_TextMeshProvider_GetMaskClearBounds": "?GetMaskClearBounds@TextMeshProvider@Render@Scaleform@@QEBA?AVHMatrix@MatrixPoolImpl@23@XZ"
 },
-"3": {
-"?MatrixPoolImpl_HMatrix_NullHandle@MatrixPoolImpl@Render@Scaleform@@3UEntryHandle@123@A": "?NullHandle@HMatrix@MatrixPoolImpl@Render@Scaleform@@0UEntryHandle@234@A",
-"?Scaleform_Memory_pGlobalHeap@@3PEAVMemoryHeap@Scaleform@@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA"
-},
 "4": {
 "?AddEntry@TextLayerPrimitive@Render@Scaleform@f4m_142477ec0@@QEAA_NPEAVBundleEntry@234@PEAVMesh@234@AEBVHMatrix@MatrixPoolImpl@234@@Z": "?AddEntry@TextLayerPrimitive@Render@Scaleform@@QEAA_NPEAVBundleEntry@23@PEAVMesh@23@AEBVHMatrix@MatrixPoolImpl@23@@Z",
 "?AddToInUseList@TextMeshProvider@Render@Scaleform@f4m_142478df0@@QEAAXXZ": "?AddToInUseList@TextMeshProvider@Render@Scaleform@@QEAAXXZ",

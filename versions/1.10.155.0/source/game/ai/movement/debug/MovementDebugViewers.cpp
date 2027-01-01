@@ -1,4 +1,5 @@
 #include "bscore/bsassert.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstpoint2.h"
 #include "bscore/bsttuple.h"
@@ -60,7 +61,6 @@ namespace MovementUtils { float ComputeHeadingFromVector(const NiPoint3 &aVector
 namespace MovementUtils { float ComputePitchFromVector(const NiPoint3 &aVector); }
 #undef BS_FILE
 #define BS_FILE "AI\\Movement\\Debug\\MovementDebugViewers.cpp"
-static float RAD_TO_DEG = 57.295776f;
 static const char *MovementHandlerAgentStandardStateStrings[9] = {"Smoothing",
                                                                   "Smoothing Turn in Place",
                                                                   "Playing Anim",
@@ -134,6 +134,61 @@ DebugVariableViewerNPCControllerState::DebugVariableViewerNPCControllerState(IDe
 void DebugVariableViewerNPCControllerState::PrintText(char *apBuffer, unsigned int aiMaxSize, const BSTSmartPointer<MovementControllerNPC> &aspController) {
     BSsprintf(apBuffer, aiMaxSize, "%s (%s)", GetCurrentControllerStateString(aspController->QCurrentControllerState()),
               aspController->GetGraphDriven() ? "Graph" : "Game");
+}
+
+const char *DebugVariableViewerNPCControllerState::GetCurrentControllerStateString(MovementControllerNPC::MOVEMENT_TYPE aeType) const {
+    const char *pret = "<Unknown State>";
+    switch (aeType) {
+    case MovementControllerNPC::MT_ANIMATION:
+        pret = "Animation Driven";
+        break;
+    case MovementControllerNPC::MT_CONTROLS:
+        pret = "Controls Driven";
+        break;
+    case MovementControllerNPC::MT_CONTROLS_WITH_TWEENER:
+        pret = "Controls Driven with Tweener";
+        break;
+    case MovementControllerNPC::MT_AI_LAND:
+        pret = "Motion Driven - Land movement";
+        break;
+    case MovementControllerNPC::MT_AI_FLIGHT:
+        pret = "Motion Driven - Flight movement";
+        break;
+    case MovementControllerNPC::MT_AI_LAND_ROT_PLUS_ANIMATION:
+        pret = "Animation Driven + AI Rotation";
+        break;
+    case MovementControllerNPC::MT_CONTROLS_ROT_PLUS_ANIMATION:
+        pret = "Animation Driven + Controls Rotation";
+        break;
+    case MovementControllerNPC::MT_NODE_FOLLOWING:
+        pret = "Node Following";
+        break;
+    case MovementControllerNPC::MT_DIRECT_CONTROL:
+        pret = "Direct Control";
+        break;
+    case MovementControllerNPC::MT_PLANNER_CONTROL:
+        pret = "Planner Direct Control";
+        break;
+    case MovementControllerNPC::MT_DIRECT_CONTROL_ROT_PLUS_ANIMATION:
+        pret = "Animation Driven + Direct Control Rotation";
+        break;
+    case MovementControllerNPC::MT_AI_LAND_LOW:
+        pret = "Motion Driven - Land Low movement";
+        break;
+    case MovementControllerNPC::MT_AI_FLIGHT_LOW:
+        pret = "Motion Driven - Flight Low movement";
+        break;
+    case MovementControllerNPC::MT_AI_STATIC_PATH:
+        pret = "Static Path";
+        break;
+    case MovementControllerNPC::MT_UNUSED_1:
+        pret = "Was Keep Offset (since removed)";
+        break;
+    case MovementControllerNPC::MT_UNUSED_2:
+        pret = "Was Horse Controls Driven (since removed)";
+        break;
+    }
+    return pret;
 }
 
 DebugVariableViewerPathManagerState::DebugVariableViewerPathManagerState(IDebugOverlay &arOverlay, const BSFixedString &arName)
@@ -425,6 +480,33 @@ DebugVariableViewerMovementNodeQueue::DebugVariableViewerMovementNodeQueue(IDebu
     }
 }
 
+// The first nodes of the queue, and how many there are.
+bool DebugVariableViewerMovementNodeQueue::Update(const MovementPlannerPredictedNodes &arValue) {
+    if (rOverlay.IsExpanded()) {
+        for (unsigned int i = 0; i < 4; ++i)
+            pNodes[i]->SetVisible(false);
+
+        char buffer[260];
+        BSsprintf(buffer, sizeof(buffer), "%s: Displaying %u of %u", VariableName.QString(), BSMIN(arValue.spNodesA.QSize(), 4u), arValue.spNodesA.QSize());
+
+        for (unsigned int i = 0; i < BSMIN(arValue.spNodesA.QSize(), 4u); ++i) {
+            BSTSmartPointer<MovementNode> spnode(arValue.spNodesA[i]);
+            if (spnode->QNodeType() == MovementNodeGoal::QClassNodeType()) {
+                const MovementNodeGoal &rgoal = static_cast<const MovementNodeGoal &>(*spnode.GetPtr());
+                BSsprintf(buffer, sizeof(buffer), "Goal: pathing dist: %.2f (%s)", rgoal.fPathingDistanceToStoppingPoint, rgoal.bSoftGoalRadius ? "Soft" : "Hard");
+            } else if (spnode->QNodeType() == MovementNodeAvoidance::QClassNodeType()) {
+                const MovementNodeAvoidance &ravoid = static_cast<const MovementNodeAvoidance &>(*spnode.GetPtr());
+                BSsprintf(buffer, sizeof(buffer), "Avoid: loc: (%.2f, %.2f, %.2f), radius: %.2f", ravoid.Location.x, ravoid.Location.y, ravoid.Location.z, ravoid.fRadius);
+            } else {
+                BSsprintf(buffer, sizeof(buffer), "<Unknown Node Type>");
+            }
+            pNodes[i]->SetText(buffer, false);
+            pNodes[i]->SetVisible(true);
+        }
+    }
+    return true;
+}
+
 DebugVariableViewerMovementNodeQueue::~DebugVariableViewerMovementNodeQueue() {
     rOverlay.RemoveWidget(pName);
     for (unsigned int i = 0; i < 4; ++i)
@@ -472,6 +554,131 @@ DebugVariableViewerPathingRequest::DebugVariableViewerPathingRequest(IDebugOverl
     CurrentPosition.y += dimensions.y;
 }
 
+bool DebugVariableViewerPathingRequest::Update(const BSTSmartPointer<BSPathingRequest> &arValue) {
+    if (rOverlay.IsExpanded()) {
+        char buffer[260];
+        if (arValue) {
+            BSsprintf(buffer, sizeof(buffer), "%s:", VariableName.QString());
+            pName->SetText(buffer, false);
+
+            char locText[260];
+            locText[0] = '\0';
+            arValue->GetOrigin().PrintDebugText(locText, sizeof(locText));
+            BSsprintf(buffer, sizeof(buffer), "Start: %s", locText);
+            pStart->SetText(buffer, false);
+            pStart->SetVisible(true);
+
+            locText[0] = '\0';
+            arValue->GetDestination().PrintDebugText(locText, sizeof(locText));
+            BSsprintf(buffer, sizeof(buffer), "Goal: %s", locText);
+            pGoal->SetText(buffer, false);
+            pGoal->SetVisible(true);
+
+            pAllowIncomplete->SetText(arValue->GetAllowIncompletePath() ? "Allow Incomplete: Yes" : "Allow Incomplete: No", false);
+            pAllowIncomplete->SetVisible(true);
+
+            switch (arValue->QGoal().QRadiusType()) {
+            case BSPathingGoal::GOAL_RADIUS_HARD:
+                BSsprintf(buffer, sizeof(buffer), "Goal Radius: %10.2f (hard)", arValue->QGoal().QGoalRadius());
+                break;
+            case BSPathingGoal::GOAL_RADIUS_SOFT:
+                BSsprintf(buffer, sizeof(buffer), "Goal Radius: %10.2f (soft)", arValue->QGoal().QGoalRadius());
+                break;
+            case BSPathingGoal::GOAL_RADIUS_NONE:
+                BSsprintf(buffer, sizeof(buffer), "Goal Radius: <No Radius>");
+                break;
+            default:
+                BSsprintf(buffer, sizeof(buffer), "Goal Radius: <Unknown Radius Type>");
+                break;
+            }
+            pRadius->SetText(buffer, false);
+            pRadius->SetVisible(true);
+
+            switch (arValue->QGoal().QTargetType()) {
+            case BSPathingGoal::FACE_TARGET_NONE:
+                BSsprintf(buffer, sizeof(buffer), "Goal Orient: <No face target>");
+                break;
+            case BSPathingGoal::FACE_TARGET_ANGLE:
+                BSsprintf(buffer, sizeof(buffer), "Goal Orient: ANGLE: %.2f (+-%.2f)", arValue->QGoal().GetGoalAngleToFace(FLT_MAX) * RAD_TO_DEG,
+                          arValue->QGoal().fTargetAngleTolerance * RAD_TO_DEG);
+                break;
+            case BSPathingGoal::FACE_TARGET_POINT:
+                BSsprintf(buffer, sizeof(buffer), "Goal Orient: POINT: (%.2f, %.2f, %.2f) (+-%.2f)", arValue->QGoal().TargetPoint.x,
+                          arValue->QGoal().TargetPoint.y, arValue->QGoal().TargetPoint.z, arValue->QGoal().fTargetAngleTolerance * RAD_TO_DEG);
+                break;
+            case BSPathingGoal::FACE_TARGET_POINT_HEADING:
+                BSsprintf(buffer, sizeof(buffer), "Goal Orient: POINT (heading only): (%.2f, %.2f, %.2f) (+-%.2f)", arValue->QGoal().TargetPoint.x,
+                          arValue->QGoal().TargetPoint.y, arValue->QGoal().TargetPoint.z, arValue->QGoal().fTargetAngleTolerance * RAD_TO_DEG);
+                break;
+            default:
+                BSsprintf(buffer, sizeof(buffer), "<Unknown face target type>");
+                break;
+            }
+            pFaceTarget->SetText(buffer, false);
+            pFaceTarget->SetVisible(true);
+
+            BSsprintf(buffer, sizeof(buffer), "Actor Radius: %.2f", arValue->GetActorRadius());
+            pActorRadius->SetText(buffer, false);
+            pActorRadius->SetVisible(true);
+
+            if (0.0f == arValue->GetActorHeight())
+                pActorHeight->SetColor(0xFFFF0000);
+            else
+                pActorHeight->SetColor(0xFFFFFFFF);
+            BSsprintf(buffer, sizeof(buffer), "Actor Height: %.2f", arValue->GetActorHeight());
+            pActorHeight->SetText(buffer, false);
+            pActorHeight->SetVisible(true);
+
+            if (arValue->QDefaultParameters()) {
+                BSsprintf(buffer, sizeof(buffer), "Max Speed (norm): %.2f", arValue->QDefaultParameters()->GetMaxSpeed());
+                pSpeed->SetText(buffer, false);
+                BSsprintf(buffer, sizeof(buffer), "Acceleration (norm): %.2f", arValue->QDefaultParameters()->GetAcceleration());
+                pAcc->SetText(buffer, false);
+                BSsprintf(buffer, sizeof(buffer), "Deceleration (norm): %.2f", arValue->QDefaultParameters()->GetDeceleration());
+                pDec->SetText(buffer, false);
+                NiPoint3 maxRotationSpeedMult;
+                arValue->QDefaultParameters()->GetRotationSpeedMult(maxRotationSpeedMult);
+                BSsprintf(buffer, sizeof(buffer), "Max Turn Speed Multiplier: %.2f", maxRotationSpeedMult.z);
+                pTurnSpeed->SetText(buffer, false);
+                BSsprintf(buffer, sizeof(buffer), "Turn Acceleration (norm): %.2f", arValue->QDefaultParameters()->GetAngleAcceleration());
+                pAngleAcc->SetText(buffer, false);
+            } else {
+                pSpeed->SetText("<No Movement Parameters>", false);
+                pAcc->SetText("", false);
+                pDec->SetText("", false);
+                pTurnSpeed->SetText("", false);
+                pAngleAcc->SetText("", false);
+            }
+            BSsprintf(buffer, sizeof(buffer), "Normalized Speed at Goal: %.2f", arValue->QNormalizedSpeedAtGoal());
+            pSpeedAtGoal->SetText(buffer, false);
+
+            pSpeed->SetVisible(true);
+            pAcc->SetVisible(true);
+            pDec->SetVisible(true);
+            pTurnSpeed->SetVisible(true);
+            pSpeedAtGoal->SetVisible(true);
+            pAngleAcc->SetVisible(true);
+        } else {
+            BSsprintf(buffer, sizeof(buffer), "%s: <No Current Request>", VariableName.QString());
+            pName->SetText(buffer, false);
+            pStart->SetVisible(false);
+            pGoal->SetVisible(false);
+            pAllowIncomplete->SetVisible(false);
+            pRadius->SetVisible(false);
+            pFaceTarget->SetVisible(false);
+            pActorRadius->SetVisible(false);
+            pActorHeight->SetVisible(false);
+            pSpeed->SetVisible(false);
+            pAcc->SetVisible(false);
+            pDec->SetVisible(false);
+            pTurnSpeed->SetVisible(false);
+            pAngleAcc->SetVisible(false);
+            pSpeedAtGoal->SetVisible(false);
+        }
+    }
+    return true;
+}
+
 DebugVariableViewerPathingRequest::~DebugVariableViewerPathingRequest() {
     rOverlay.RemoveWidget(pName);
     rOverlay.RemoveWidget(pStart);
@@ -495,6 +702,30 @@ DebugVariableViewerPathingRequestData::DebugVariableViewerPathingRequestData(IDe
     arOverlay.GetDefaultWidgetDimensions(dimensions);
     pRequestStatus = static_cast<IBSTextWidget *>(arOverlay.AddWidget(InterfaceStrings::QTextWidget(), CurrentPosition, dimensions));
     CurrentPosition.y += dimensions.y;
+}
+
+bool DebugVariableViewerPathingRequestData::Update(const PathingRequestData &arValue) {
+    if (rOverlay.IsExpanded()) {
+        unsigned int itextColor = 0xFF808080;
+        const char *pStateText = "Path Building Status: N/A";
+        switch (arValue.eState) {
+        case PathingRequestData::BUILDING:
+            pStateText = "Path Building Status: Building";
+            itextColor = 0xFFFFFF00;
+            break;
+        case PathingRequestData::SUCCESS:
+            itextColor = 0xFF00FF00;
+            pStateText = "Path Building Status: Successful";
+            break;
+        case PathingRequestData::FAILED:
+            itextColor = 0xFFFF0000;
+            pStateText = "Path Building Status: Failed";
+            break;
+        }
+        pRequestStatus->SetColor(itextColor);
+        pRequestStatus->SetText(pStateText, false);
+    }
+    return DebugVariableViewerPathingRequest::Update(arValue.spRequest);
 }
 
 DebugVariableViewerPathingRequestData::~DebugVariableViewerPathingRequestData() {
@@ -704,6 +935,69 @@ void PathFollowerViewer::OnButtonBarClick(unsigned int) {
     }
 }
 
+bool PathFollowerViewer::Update(const BSTTuple<BSTSmartPointer<MovementAgent>, MovementPathManagerAgentReturnData::AGENT_RESULT> &arData) {
+    bool bres = DebugVariableViewerFormattedString<BSTTuple<BSTSmartPointer<MovementAgent>, MovementPathManagerAgentReturnData::AGENT_RESULT>>::Update(arData);
+    if (spCollection) {
+        const MovementAgentPathFollowerStandard *ppathFollower = static_cast<const MovementAgentPathFollowerStandard *>(arData.First.GetPtr());
+        spCollection->UpdateVariable(AgentStateStringC, GetCurrentStateString(ppathFollower->QCurrentState()));
+    }
+    return bres;
+}
+
+void PathFollowerViewer::PrintText(char *apBuffer, unsigned int aiMaxSize, const BSTTuple<BSTSmartPointer<MovementAgent>, MovementPathManagerAgentReturnData::AGENT_RESULT> &arData) {
+    const MovementAgentPathFollowerStandard *ppathFollower = static_cast<const MovementAgentPathFollowerStandard *>(arData.First.GetPtr());
+    char resultString[260];
+    resultHelper.Update(resultString, sizeof(resultString), arData.Second);
+    BSsprintf(apBuffer, aiMaxSize, "%s (State: %s)", resultString, GetCurrentStateString(ppathFollower->QCurrentState()));
+}
+
+const char *PathFollowerViewer::GetCurrentStateString(MovementAgentPathFollowerStandard::PATH_FOLLOWER_STATE aeState) const {
+    const char *pret = "<Unknown State>";
+    switch (aeState) {
+    case MovementAgentPathFollowerStandard::IDLE:
+        pret = "Idle";
+        break;
+    case MovementAgentPathFollowerStandard::PATH_START:
+        pret = "Start Of Path";
+        break;
+    case MovementAgentPathFollowerStandard::PLAYING_START_IDLE:
+        pret = "Playing Start Idle";
+        break;
+    case MovementAgentPathFollowerStandard::ROTATE_BEFORE_MOVING:
+        pret = "Rotate Before Moving";
+        break;
+    case MovementAgentPathFollowerStandard::FOLLOWING_PATH_FIRST_HALF:
+        pret = "Following Path (1st half)";
+        break;
+    case MovementAgentPathFollowerStandard::FOLLOWING_PATH_SECOND_HALF:
+        pret = "Following Path (2nd half)";
+        break;
+    case MovementAgentPathFollowerStandard::UNUSED_WAS_PICK_END_IDLE:
+        pret = "[unused] Pick End Idle";
+        break;
+    case MovementAgentPathFollowerStandard::PLAYING_END_IDLE:
+        pret = "Playing End Idle";
+        break;
+    case MovementAgentPathFollowerStandard::ROTATE_AFTER_MOVING:
+        pret = "Rotate After Moving";
+        break;
+    case MovementAgentPathFollowerStandard::WAITING_FOR_FULL_STOP:
+        pret = "Waiting for Full Stop";
+        break;
+    case MovementAgentPathFollowerStandard::PATH_INTERRUPTED:
+        pret = "Path Interrupted";
+        break;
+    case MovementAgentPathFollowerStandard::LOADED_PATH_COMPLETE:
+    case MovementAgentPathFollowerStandard::PATH_COMPLETE:
+        pret = "Path Complete";
+        break;
+    case MovementAgentPathFollowerStandard::WAITING_FOR_PATH_UPDATE:
+        pret = "Waiting for Path Update";
+        break;
+    }
+    return pret;
+}
+
 PathFollowerFlightViewer::PathFollowerFlightViewer(IDebugOverlay &arOverlay, const BSFixedString &arName)
     : DebugVariableViewerExpandable<BSTTuple<BSTSmartPointer<MovementAgent>, MovementPathManagerAgentReturnData::AGENT_RESULT>>(arOverlay, arName) {
 }
@@ -730,6 +1024,13 @@ bool PathFollowerFlightViewer::Update(const BSTTuple<BSTSmartPointer<MovementAge
         spCollection->UpdateVariable(AgentStateStringC, GetCurrentStateString(ppathFollower->QCurrentState()));
     }
     return bres;
+}
+
+void PathFollowerFlightViewer::PrintText(char *apBuffer, unsigned int aiMaxSize, const BSTTuple<BSTSmartPointer<MovementAgent>, MovementPathManagerAgentReturnData::AGENT_RESULT> &arData) {
+    const MovementAgentPathFollowerFlight *ppathFollower = static_cast<const MovementAgentPathFollowerFlight *>(arData.First.GetPtr());
+    char resultString[260];
+    resultHelper.Update(resultString, sizeof(resultString), arData.Second);
+    BSsprintf(apBuffer, aiMaxSize, "%s (State: %s)", resultString, GetCurrentStateString(ppathFollower->QCurrentState()));
 }
 
 const char *PathFollowerFlightViewer::GetCurrentStateString(MovementAgentPathFollowerFlight::PATH_FOLLOWER_STATE aeState) const {
@@ -784,6 +1085,14 @@ bool ErrorTrackerViewer::Update(const BSTTuple<BSTSmartPointer<MovementAgent>, M
         spCollection->UpdateVariable(XYErrorString, pstaticAvoider->QErrorTracker().QErrorXY());
     }
     return bres;
+}
+
+void ErrorTrackerViewer::PrintText(char *apBuffer, unsigned int aiMaxSize, const BSTTuple<BSTSmartPointer<MovementAgent>, MovementPathManagerAgentReturnData::AGENT_RESULT> &arData) {
+    const MovementPathManagerAgentStaticAvoider *pstaticAvoider = static_cast<const MovementPathManagerAgentStaticAvoider *>(arData.First.GetPtr());
+    char resultString[260];
+    resultHelper.Update(resultString, sizeof(resultString), arData.Second);
+    BSsprintf(apBuffer, aiMaxSize, "%s (Error: %.1f%%)", resultString,
+              pstaticAvoider->QErrorTracker().QErrorXY() / pstaticAvoider->QErrorTracker().QPredictedDisplacement() * 100.0f);
 }
 
 const BSFixedString ErrorTrackerViewer::ActualDisplacementString("Actual Displacement");
@@ -893,6 +1202,38 @@ const BSFixedString DebugVariableViewerTweenerAgent::TranslationSpeedString("Tra
 
 const BSFixedString DebugVariableViewerTweenerAgent::RotationSpeedString("Rotation Speed");
 
+DebugVariableViewerMaxSpeeds::DebugVariableViewerMaxSpeeds(IDebugOverlay &arOverlay, const BSFixedString &arName)
+    : DebugVariableViewerTyped<Movement::MaxSpeeds>(arOverlay, arName) {
+    BSTPoint2<unsigned int> position = BSTPoint2<unsigned int>::ZERO;
+    BSTPoint2<unsigned int> dimensions;
+    arOverlay.GetDefaultWidgetDimensions(dimensions);
+    pName = static_cast<IBSTextWidget *>(arOverlay.AddWidget(InterfaceStrings::QTextWidget(), position, dimensions));
+
+    char buffer[260];
+    BSsprintf(buffer, sizeof(buffer), "%s:", VariableName.QString());
+    pName->SetText(buffer, false);
+
+    // A table with the names in the first row and the first column.
+    position.x += 5;
+    position.y += dimensions.y;
+    dimensions.x /= 5;
+    for (unsigned int i = 0; i < 5; ++i) {
+        for (unsigned int j = 0; j < 8; ++j) {
+            BSTPoint2<unsigned int> pos;
+            pos.x = position.x + i * dimensions.x;
+            pos.y = position.y + j * dimensions.y;
+            unsigned int iindex = j * 5 + i;
+            pTextBoxes[iindex] = static_cast<IBSTextWidget *>(arOverlay.AddWidget(InterfaceStrings::QTextWidget(), pos, dimensions));
+            if (i == 0 && j == 0)
+                continue;
+            if (i == 0)
+                pTextBoxes[iindex]->SetText(Movement::pMovementSpeedDirectionNames[j - 1], false);
+            if (j == 0)
+                pTextBoxes[iindex]->SetText(Movement::pMovementSpeedTypeNames[i - 1], false);
+        }
+    }
+}
+
 // Rotations are in degrees.
 bool DebugVariableViewerMaxSpeeds::Update(const Movement::MaxSpeeds &arData) {
     char buffer[260];
@@ -982,6 +1323,46 @@ DebugVariableViewerPathingSolution::DebugVariableViewerPathingSolution(IDebugOve
         position.y += dimensions.y;
         pLines[i] = static_cast<IBSTextWidget *>(arOverlay.AddWidget(InterfaceStrings::QTextWidget(), position, dimensions));
     }
+}
+
+bool DebugVariableViewerPathingSolution::Update(const BSTSmartPointer<BSPathingSolution> &arData) {
+    unsigned int i = 0;
+    if (arData) {
+        for (; i < BSMIN(arData->GetVirtualNodeCount(), iMaxMessageLines); ++i) {
+            const BSVirtualPathingNode *pnode = arData->GetVirtualNode(i);
+            const BSTSmartPointer<BSPathingCell> &spcell = pnode->GetLocation().GetCell();
+            char buffer1[260];
+            buffer1[0] = '\0';
+            if (spcell)
+                spcell->PrintCellName(buffer1, sizeof(buffer1));
+
+            char buffer2[260];
+            buffer2[0] = '\0';
+            if (pnode->GetActionAtNode() && pnode->GetActionAtNode()->GetType() == MovementMessageActivateDoor::GetClassType()) {
+                MovementMessageActivateDoor *pactivateDoor = static_cast<MovementMessageActivateDoor *>(GetPtr(pnode->GetActionAtNode()));
+                if (pactivateDoor->QDoor())
+                    pactivateDoor->QDoor()->PrintDebugText(buffer2, sizeof(buffer2));
+            }
+
+            char buffer3[260];
+            buffer3[0] = '\0';
+            pnode->GetLocation().PrintDebugText(buffer3, sizeof(buffer3));
+
+            char line[260];
+            if (buffer2[0] == '\0') {
+                BSsprintf(line, sizeof(line), "%s, %s", buffer1, buffer3);
+                pLines[i]->SetColor(0xFFFFFFFF);
+            } else {
+                BSsprintf(line, sizeof(line), "%s, %s, %s", buffer1, buffer2, buffer3);
+                pLines[i]->SetColor(0xFFFFFF00);
+            }
+            pLines[i]->SetText(line, false);
+        }
+    }
+
+    for (; i < iMaxMessageLines; ++i)
+        pLines[i]->SetText("", false);
+    return true;
 }
 
 DebugVariableViewerPathingSolution::~DebugVariableViewerPathingSolution() {

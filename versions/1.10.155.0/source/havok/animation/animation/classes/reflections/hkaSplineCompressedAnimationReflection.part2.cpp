@@ -46,23 +46,3 @@ uint64_t hkaSplineCompressedAnimation_ctor(uint64_t arg1, uint64_t arg2)
     return arg1;
 }
 }   // namespace f4m_141ddf440
-
-// @f4 0x142af9510
-// `dynamic initializer for 'hkaSplineCompressedAnimation_TrackCompressionParamsClass_Members''   hkasplinecompressedanimationreflection.cpp:78
-namespace f4m_142af9520 {
-extern void* hkaSplineCompressedAnimationTrackCompressionParamsRotationQuantizationEnum;
-extern void* hkaSplineCompressedAnimationTrackCompressionParamsScalarQuantizationEnum;
-extern void* DAT_143855ce0;
-extern void* DAT_143855d08;
-extern void* DAT_143855d30;
-extern void* DAT_143855d58;
-
-void* init_hkaSplineCompressedAnimation_TrackCompressionParamsClass_Members()
-{
-    DAT_143855ce0 = hkaSplineCompressedAnimationTrackCompressionParamsRotationQuantizationEnum;
-    DAT_143855d08 = hkaSplineCompressedAnimationTrackCompressionParamsScalarQuantizationEnum;
-    DAT_143855d30 = hkaSplineCompressedAnimationTrackCompressionParamsScalarQuantizationEnum;
-    DAT_143855d58 = hkaSplineCompressedAnimationTrackCompressionParamsScalarQuantizationEnum;
-    return hkaSplineCompressedAnimationTrackCompressionParamsScalarQuantizationEnum;
-}
-}   // namespace f4m_142af9520

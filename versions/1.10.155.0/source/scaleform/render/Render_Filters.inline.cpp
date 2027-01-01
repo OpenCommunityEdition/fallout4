@@ -1,5 +1,10 @@
 // The inline functions and templates of headers that the original's compiler wrote out for Render_Filters.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+namespace Scaleform { namespace Render { class __declspec(dllexport) BevelFilter; } }
+namespace Scaleform { namespace Render { class __declspec(dllexport) BlurFilter; } }
+namespace Scaleform { namespace Render { class __declspec(dllexport) BlurFilterImpl; } }
+namespace Scaleform { namespace Render { class __declspec(dllexport) GlowFilter; } }
+namespace Scaleform { namespace Render { class __declspec(dllexport) ShadowFilter; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) CacheAsBitmapFilter; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) ColorMatrixFilter; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) DisplacementMapFilter; } }

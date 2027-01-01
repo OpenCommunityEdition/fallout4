@@ -845,19 +845,3 @@ void* BGSDecalNode_scalar_deleting_destructor(void* apArg1, int apArg2)
     return apArg1;
 }
 }   // namespace f4m_14018b2a0
-
-// @f4 0x1429ae0b0
-// `dynamic initializer for 'BGSDecalNode::ms_RTTI''   bgsdecalnode.cpp:31
-namespace f4m_1429ae0c0 {
-extern "C" {
-void NiRTTI_ctor(void* a, const char* name, void* c);
-extern uint8_t BGSDecalNode_ms_RTTI;
-extern uint8_t NiNode_ms_RTTI;
-}
-
-// src: string BGSDecalNode; registers this Gamebryo type.
-void RegisterType_BGSDecalNode()
-{
-    NiRTTI_ctor(&BGSDecalNode_ms_RTTI, "BGSDecalNode", &NiNode_ms_RTTI);
-}
-}   // namespace f4m_1429ae0c0

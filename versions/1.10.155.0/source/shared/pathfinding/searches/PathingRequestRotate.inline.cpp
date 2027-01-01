@@ -1,6 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for PathingRequestRotate.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) BSPathingActorAttributes;
+class __declspec(dllexport) BSPathingRequest;
 
 #include "bspathfinding/bspathingactorattributes.h"
 #include "bspathfinding/bspathingrequest.h"

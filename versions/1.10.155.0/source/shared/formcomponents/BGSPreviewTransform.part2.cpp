@@ -52,29 +52,3 @@ void BGSPreviewTransform_InitComponent(uint64_t arg1, uint64_t arg2)
     }
 }
 }   // namespace f4m_140054a60
-
-// @f4 0x1429a29f0
-// `dynamic initializer for 'DefaultPreviewTransform''   bgspreviewtransform.cpp:28
-namespace f4m_1429a2a00 {
-extern unsigned char DefaultPreviewTransform_f[];
-void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
-void atexit_f(void (*)());
-void destroy_DefaultPreviewTransform();
-
-void init_DefaultPreviewTransform()
-{
-    BGSDefaultObject_ctor(DefaultPreviewTransform_f, "DefaultPreviewTransform_DO", 7, "This transform is the one used for preview on all forms which do not have a hand tagged transform.");
-    atexit_f(destroy_DefaultPreviewTransform);
-}
-}   // namespace f4m_1429a2a00
-
-// @f4 0x142b52950
-// `dynamic atexit destructor for 'DefaultPreviewTransform''
-namespace f4m_142b52960 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char DefaultPreviewTransform_f;
-void BGSDefaultObject_dtor(void *object);
-
-void destroy_DefaultPreviewTransform() { BGSDefaultObject_dtor(&DefaultPreviewTransform_f); }
-}   // namespace f4m_142b52960

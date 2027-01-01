@@ -1,22 +1,4 @@
 {
-"2": {
-"??0FilterSet@Render@Scaleform@f4m_14231f190@@QEAA@PEAVFilter@123@@Z": "??0FilterSet@Render@Scaleform@@QEAA@PEAVFilter@12@@Z",
-"?AddRef@RefCountVImpl@Scaleform@f4m_14231f190@@QEAAXXZ": "?AddRef@RefCountImpl@Scaleform@@QEAAXXZ",
-"?LogParse@?$LogBase@VStream@GFx@Scaleform@f4m_14231f190@@@GFx@Scaleform@f4m_14231f190@@QEBAXPEBDZZ": "?LogParse@?$LogBase@VStream@GFx@Scaleform@@@GFx@Scaleform@@QEBAXPEBDZZ",
-"?PopulateBuffer1@Stream@GFx@Scaleform@f4m_14231f190@@AEAA_NXZ": "?PopulateBuffer1@Stream@GFx@Scaleform@@AEAA_NXZ",
-"?PopulateBuffer@Stream@GFx@Scaleform@f4m_14231f190@@AEAA_NH@Z": "?PopulateBuffer@Stream@GFx@Scaleform@@AEAA_NH@Z",
-"?Read@ButtonRecord@GFx@Scaleform@f4m_14231f190@@QEAA_NPEAVLoadProcess@234@W4TagType@234@@Z": "?Read@ButtonRecord@GFx@Scaleform@@QEAA_NPEAVLoadProcess@23@W4TagType@23@@Z",
-"?ReadCxformRgba@Stream@GFx@Scaleform@f4m_14231f190@@QEAAXPEAVCxform@Render@34@@Z": "?ReadCxformRgba@Stream@GFx@Scaleform@@QEAAXPEAVCxform@Render@3@@Z",
-"?ReadMatrix@Stream@GFx@Scaleform@f4m_14231f190@@QEAAXPEAV?$Matrix2x4@M@Render@34@@Z": "?ReadMatrix@Stream@GFx@Scaleform@@QEAAXPEAV?$Matrix2x4@M@Render@3@@Z",
-"?Release@RefCountVImpl@Scaleform@f4m_14231f190@@QEAAXXZ": "?Release@RefCountImpl@Scaleform@@QEAAXXZ",
-"?Scaleform_GFx_LoadFilters@GFx@Scaleform@f4m_14231f190@@YAIPEAVStream@123@PEAVFilterSet@Render@23@@Z": "??$LoadFilters@VStream@GFx@Scaleform@@@GFx@Scaleform@@YAIPEAVStream@01@PEAVFilterSet@Render@1@@Z"
-},
-"3": {
-"?AddRef@RefCountVImpl@Scaleform@@QEAAXXZ": "?AddRef@RefCountImpl@Scaleform@@QEAAXXZ",
-"?Release@RefCountVImpl@Scaleform@@QEAAXXZ": "?Release@RefCountImpl@Scaleform@@QEAAXXZ",
-"?Scaleform_ArrayDataBase_ResizeNoConstruct@?$ArrayLH@VButtonRecord@GFx@Scaleform@@@GFx@Scaleform@@QEAAXPEBX_K@Z": "?ResizeNoConstruct@?$ArrayDataBase@VButtonRecord@GFx@Scaleform@@U?$AllocatorLH@VButtonRecord@GFx@Scaleform@@$0BAC@@3@UArrayDefaultPolicy@3@@Scaleform@@QEAAXPEBX_K@Z",
-"?Scaleform_GFx_SkipButtonSoundDef@GFx@Scaleform@@YAXPEAVLoadProcess@12@@Z": "Scaleform::GFx::SkipButtonSoundDef"
-},
 "4": {
 "?AddObject@GFxObjectOwner14231e740@f4m_14231e740@@QEAAXPEAUGFxRefCounted14231e740@2@@Z": "?AddButtonAction@ButtonDef@GFx@Scaleform@@QEAAXPEAVButtonActionBase@23@@Z",
 "?DAT_142eafc20@f4m_14231e5d0@@3PEAXEA": "??_7Resource@GFx@Scaleform@@6B@",

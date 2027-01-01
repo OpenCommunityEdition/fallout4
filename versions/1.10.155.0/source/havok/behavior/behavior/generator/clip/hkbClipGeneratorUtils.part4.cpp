@@ -201,44 +201,6 @@ void hkbClipGeneratorUtils::convertTrackPoseToBonePose(int numTracks, hkQsTransf
 }
 }   // namespace f4m_1419ac9f0
 
-// @f4 0x1419acde0
-// hkbClipGeneratorUtils::generateWeightedFloatSlots   hkbclipgeneratorutils.cpp:181
-namespace f4m_1419acdf0 {
-// src: PC_PDB_2019 0x1419acdf0
-extern "C" unsigned char hkContainerHeapAllocator_s_alloc[];
-
-class hkContainerHeapAllocator {};
-
-template <typename T, typename Alloc = hkContainerHeapAllocator>
-class hkArray {
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-class hkaAnimationBinding {
-public:
-    unsigned char m_f00[0x30];
-    hkArray<short> m_floatTrackToFloatSlotIndices;
-};
-
-class hkbClipGeneratorUtils {
-public:
-    static void generateWeightedFloatSlots(int numFloatSlots, float* floatSlotValues, int numCharacterFloatSlots, const hkaAnimationBinding& binding, float weight, float* characterFloatSlotValues);
-};
-
-void hkbClipGeneratorUtils::generateWeightedFloatSlots(int numFloatSlots, float* floatSlotValues, int numCharacterFloatSlots, const hkaAnimationBinding& binding, float weight, float* characterFloatSlotValues) {
-    bool useIdentity = (binding.m_floatTrackToFloatSlotIndices.m_size == 0);
-    for (int i = 0; i < numFloatSlots; ++i) {
-        int slotIdx = useIdentity ? i : binding.m_floatTrackToFloatSlotIndices.m_data[i];
-        if (slotIdx < numCharacterFloatSlots) {
-            characterFloatSlotValues[slotIdx] = weight * floatSlotValues[i];
-        }
-    }
-}
-}   // namespace f4m_1419acdf0
-
 // @f4 0x1419ad190
 // hkbClipGeneratorUtils::initializeFloatSlots   hkbclipgeneratorutils.cpp:229
 namespace f4m_1419ad1a0 {

@@ -18,7 +18,6 @@
 "?BSInstanceGroupPass_dtor@f4m_1428a2020@@YAXPEAUPayloadOwner@1@@Z": "??1BSInstanceGroupPass@@QEAA@XZ",
 "?BSInstanceGroup_Add@f4m_1428a1b20@@YA_J_J0@Z": "?Add@BSInstanceGroup@@QEAAXPEAVBSGeometry@@@Z",
 "?BSInstanceGroup_GetRenderPasses@f4m_1428a1dc0@@YAPEAUPassList@1@PEAUInstanceGroup@1@IPEAX@Z": "?GetRenderPasses@BSInstanceGroup@@QEAAPEAVRenderPassArray@BSShaderProperty@@IPEAVBSShaderAccumulator@@@Z",
-"?BSInstanceGroup_RemoveAll@f4m_1428a1d50@@YAXPEAVBSInstanceGroup@1@@Z": "?RemoveAll@BSInstanceGroup@@QEAAXXZ",
 "?BSInstanceGroup_dtor@f4m_1428a23a0@@YAXPEAXH@Z": "??1BSInstanceGroup@@UEAA@XZ",
 "?BSInstanceGroup_ms_RTTI@f4m_142b4f640@@3UTypeRegistration@1@A": "?ms_RTTI@BSInstanceGroup@@2VNiRTTI@@B",
 "?BSInstanceGroup_scalar_deleting_destructor@f4m_1428a23a0@@YAPEAXPEAXH@Z": "??_EBSInstanceGroup@@UEAAPEAXI@Z",

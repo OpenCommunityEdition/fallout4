@@ -28,7 +28,7 @@
 #include "bscore/memorycontexttracker.h"
 #include "bscore/memorydefs.h"
 #include "bscore/memorymanager.h"
-#include "bscore/win32/bscoremath_win32.inl"
+#include "bshavok/bhkautoworldmark.h"
 #include "bshavok/bhkcharactercontroller.h"
 #include "bshavok/bhkcollisionfilter.h"
 #include "bshavok/bhknpcollisionobject.h"
@@ -79,12 +79,14 @@
 #include "bspathfinding/movementtweenerdata.h"
 #include "bsresource/bsresourceentry.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsshader/bsshaderproperty.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstsmartpointer.h"
 #include "game/ai/actor.h"
 #include "game/ai/actor.local.h"
 #include "game/ai/actordef.h"
 #include "game/ai/actorequipmanager.h"
+#include "game/ai/actormediator.h"
 #include "game/ai/actorpackage.h"
 #include "game/ai/actorstate.h"
 #include "game/ai/aiprocess.h"
@@ -100,6 +102,7 @@
 #include "game/ai/combat/hitdata.h"
 #include "game/ai/combat/muzzleflash.h"
 #include "game/ai/custompackages/alarmpackage.h"
+#include "game/ai/custompackages/dialoguepackage.h"
 #include "game/ai/detection/actorknowledge.h"
 #include "game/ai/detection/detectiondefs.h"
 #include "game/ai/detection/detectionlistener.h"
@@ -113,6 +116,7 @@
 #include "game/ai/procedure.h"
 #include "game/ai/processlists.h"
 #include "game/ai/refrinteraction.h"
+#include "game/ai/tesactiondata.h"
 #include "game/debug/debugtextpages/idebugtextpage.h"
 #include "game/gameenums.h"
 #include "game/magic/magiccaster.h"
@@ -125,6 +129,7 @@
 #include "game/savegame/bgssaveloadgame.h"
 #include "game/savegame/buffers/bgsloadformbuffer.h"
 #include "game/savegame/buffers/bgssaveformbuffer.h"
+#include "gamebryo/corelibs/nimain/bsgeometry.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/nimath.h"
 #include "gamebryo/corelibs/nimain/nimatrix3.h"
@@ -153,6 +158,7 @@
 #include "shared/extradata/teleportdata.h"
 #include "shared/fileio/modelloader.h"
 #include "shared/fileio/tes.h"
+#include "shared/fileio/tesdatahandler.h"
 #include "shared/formcomponents/bgspickupputdownsounds.h"
 #include "shared/formcomponents/ikeywordformbase.h"
 #include "shared/formcomponents/tesactorbasedata.h"
@@ -165,6 +171,7 @@
 #include "shared/magic/alchemyitem.h"
 #include "shared/magic/magicitem.h"
 #include "shared/magic/magicsystemdefs.h"
+#include "shared/misc/bgsactiondata.h"
 #include "shared/misc/bgsanimationsequencer.h"
 #include "shared/misc/bgsinteractionutils.h"
 #include "shared/misc/bgsinventoryitem.h"
@@ -190,6 +197,7 @@
 #include "shared/pathfinding/searches/pathingrequestsafestraightline.h"
 #include "shared/sharedenums.h"
 #include "shared/tempeffects/bstempeffect.h"
+#include "shared/tesforms/character/bgsaction.h"
 #include "shared/tesforms/character/bgsbodypart.h"
 #include "shared/tesforms/character/bgsbodypartdata.h"
 #include "shared/tesforms/character/bgsbodypartdefs.h"
@@ -241,10 +249,6 @@ extern SettingT<GameSettingCollection> fMountedMaxLookingDown;
 extern SettingT<GameSettingCollection> fSittingMaxLookingDown;
 extern SettingT<INISettingCollection> fPlayerMaxLookDown;
 extern SettingT<INISettingCollection> fPlayerMaxLookUp;
-extern BGSDefaultObject KeywordActorTypeDogDO_SC;
-extern SettingT<GameSettingCollection> fAIMaxHeadTrackDistance;
-extern SettingT<GameSettingCollection> fAIMaxHeadTrackDistanceFar;
-extern SettingT<GameSettingCollection> fAIMaxLargeCreatureHeadTrackDistance;
 namespace DeferredDeleter { void Add(const BSTSmartPointer<BipedAnim> &aspBiped); }
 extern SettingT<GameSettingCollection> fSneakLightExteriorMult;
 extern SettingT<GameSettingCollection> fSneakLightMult;
@@ -261,9 +265,12 @@ namespace PowerArmor { bool IsLimbCoveredByPowerArmor(const Actor &arActor, cons
 namespace InteractionUtils { bool GetInteractionDataForIdle(const TESObjectREFR &arActorC, const TESIdleForm &arIdleForm, const BSFixedString &arDynamicAnimationName, BSScrapArray<InteractionUtils::InteractionData> &arIdleDataA); }
 namespace ActorUtils { bool FixupCollisionForLandedFlyingActor(Actor &arActor); }
 extern MEM_CONTEXT etMemContextS;
+extern SettingT<GameSettingCollection> fAIMaxLargeCreatureHeadTrackDistance;
 extern SettingT<GameSettingCollection> fAIMaxHeadTrackDistanceFromPC;
 namespace CachedUtils { float GetCachedEyeLevel(const Actor &arOwner); }
-extern const float fDirectionToAngleSC[4];
+namespace CachedUtils { void SetCachedWidth(const Actor &arOwner, float afWidth); }
+namespace CachedUtils { void SetCachedLength(const Actor &arOwner, float afLength); }
+namespace CachedUtils { void SetCachedForwardLength(const Actor &arOwner, float afLength); }
 namespace AttachReference { extern BSTEventSource<AttachReference::Event> BGSAttachReferenceEventSource; }
 namespace ActorSounds { void PlayWeaponIdleSound(const Actor &arActor, BGSEquipIndex aEquipIndex, const BGSSoundDescriptorForm &arIdleDesc); }
 namespace RadioManager { void UnregisterRadioReceiver(TESObjectREFR &hrefToKill); }
@@ -272,6 +279,8 @@ namespace BGSAudio { const BGSAudioEffectChain *QPowerArmorHelmetEffectFP(); }
 namespace BGSAudio { const BGSAudioEffectChain *QPowerArmorHelmetEffect(); }
 extern SettingT<GameSettingCollection> fWaterKnockdownVelocity;
 static const NiPoint3 DefaultMaxRotationSpeedMultS = NiPoint3(1.0f, 1.0f, 1.0f);
+#undef BS_FILE
+#define BS_FILE "AI\\Actor.cpp"
 extern SettingT<INISettingCollection> bDisableAllGore;
 namespace MovementUtils { bool CanStrafe(const Movement::MaxSpeeds &arCurrentMaxSpeeds); }
 namespace InteractionUtils { const BGSKeyword *GetPassengerMountKeyword(); }
@@ -279,9 +288,14 @@ unsigned int SetFlag(unsigned int aFlag, unsigned int aSet, bool abTF);
 namespace GamePlayFormulas { float SwimBreathTime(TESObjectREFR &arRef); }
 typedef BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > TESObjectREFRPtr;
 namespace GamePlayFormulas { float GetDifficultyMultiplier(DifficultyLevel aeDifficulty, const ActorValueInfo &arInfo, bool abToPC); }
+extern unsigned int uiNumLegsToConsiderFullyCrippledSC;
+Actor *GetControllingActor(Actor *apActor);
 extern SettingT<GameSettingCollection> fActorLookingHeightMult;
 namespace GamePlayFormulas { float GetActorFlyWalkSpeed(ActorValueOwner *apActor, float afEquippedWeight, bool abSneaking); }
+namespace GamePlayFormulas { float GetActorFlyRunSpeed(ActorValueOwner *apActor, float afEquippedWeight, bool abSneaking, bool abSprinting); }
 extern SettingT<INISettingCollection> bUseVelocityObstaclesSC;
+extern SettingT<GameSettingCollection> fPlayerFlyingMountMaxPitch;
+extern SettingT<GameSettingCollection> fPlayerFlyingMountMaxRoll;
 extern const float fSmallAngleSpeedS;
 namespace BGSAnimationSystemUtils { const char *GetProjectForActor(const Actor &arActorC); }
 namespace DeferredDeleter { void Add(const BSPointerHandle<TESObjectREFR> &spref); }
@@ -298,7 +312,17 @@ extern BGSSaveLoadGame *pSaveLoadGame;
 extern const char *PackageTypeNames[45];
 BGSObjectInstanceT<TESObjectWEAP> GetUnarmedWeapon(TESForm *apActorForm);
 bool BSCloseTo(float aA, float aB, float aEpsilon);
+extern SettingT<GameSettingCollection> fFlyingActorDefaultTurningSpeed;
+extern SettingT<GameSettingCollection> fActorDefaultTurningSpeed;
+extern BGSDefaultObject KeywordActorTypeDogDO_SC;
+extern SettingT<GameSettingCollection> fAIMaxHeadTrackDistanceFar;
+extern SettingT<GameSettingCollection> fAIMaxHeadTrackDistance;
 extern PROCEDURE *Procedure_Action[];
+namespace AIProcessUtils { bool UnLockDoorsatLocation(TESObjectREFR *apRef, __int64 aiFilterData); }
+namespace ActorUtils { NiAVObject *GetBodyPart3D(const Actor &arActor, const BGSBodyPartDefs::LIMB_ENUM &arePart, bool abCheckFirst, bool abTarget); }
+namespace ActorUtils { NiAVObject *GetBodyPart3D(const Actor &arActor, NiAVObject &ar3D, const BGSBodyPartDefs::LIMB_ENUM &arePart, bool abTarget); }
+namespace ActorUtils { NiAVObject *GetBodyPart3D(const BGSBodyPartData *apPartData, NiAVObject &arRoot, const BGSBodyPartDefs::LIMB_ENUM &arePart, bool abTarget); }
+namespace ActorUtils { NiAVObject *GetBodyPart3D(const TESObject &arObject, NiAVObject &arRoot, const BGSBodyPartDefs::LIMB_ENUM &arePart, bool abTarget); }
 extern SettingT<INISettingCollection> bUseScreenSpaceControlsSC;
 namespace FactionUtil { void IntegrateFactionArrays(BSTSmallArray<TESFaction *, 128> &arOutArray, const BSTArray<FACTION_RANK> &arFactions1, const BSTArray<FACTION_RANK> &arFactions2); }
 namespace FactionUtil { void CopyFactionArray(BSTSmallArray<TESFaction *, 128> &arDest, const BSTArray<FACTION_RANK, BSTArrayHeapAllocator> &arFactionsA); }
@@ -307,11 +331,8 @@ extern SettingT<GameSettingCollection> fAIHorseSearchDistance;
 extern SettingT<GameSettingCollection> fActorAlertSoundTimer;
 extern SettingT<GameSettingCollection> fSubtitleSpeechDelay;
 extern BSPointerHandle<Actor> hPlayer;
+extern TESFaction *pFaction;
 namespace bhkUtilFunctions { bhkNPCollisionObject *FindFirstCollisionObject(NiAVObject *apObject); }
-namespace ActorUtils { NiAVObject *GetBodyPart3D(const Actor &arActor, const BGSBodyPartDefs::LIMB_ENUM &arePart, bool abCheckFirst, bool abTarget); }
-namespace ActorUtils { NiAVObject *GetBodyPart3D(const Actor &arActor, NiAVObject &ar3D, const BGSBodyPartDefs::LIMB_ENUM &arePart, bool abTarget); }
-namespace ActorUtils { NiAVObject *GetBodyPart3D(const BGSBodyPartData *apPartData, NiAVObject &arRoot, const BGSBodyPartDefs::LIMB_ENUM &arePart, bool abTarget); }
-namespace ActorUtils { NiAVObject *GetBodyPart3D(const TESObject &arObject, NiAVObject &arRoot, const BGSBodyPartDefs::LIMB_ENUM &arePart, bool abTarget); }
 extern SettingT<INISettingCollection> bBackgroundLoadLipFiles;
 extern SettingT<GameSettingCollection> fAIForceGreetingTimer;
 extern SettingT<GameSettingCollection> fAIGreetingTimer;
@@ -1028,7 +1049,8 @@ bool Actor::DoesFly() const {
 }
 
 bool Actor::FightsInWater() const {
-    return pRace->FightsInWater();
+    bool bresult = GetRace()->FightsInWater();
+    return bresult;
 }
 
 bool Actor::GoesOverWater() const {
@@ -1577,6 +1599,13 @@ TESClass *Actor::GetClass() {
     return GetNPC()->GetClass();
 }
 
+bool Actor::IsMobile() const {
+    if (!GetBit(BOOL_PARALYZED) && !IsDead(false) && !IsImmobile() && !IsKnockedOut() && (!IsKnockedDown() || GetRace()->QCanMoveWhenKnockedDown()) && !IsRestrained() &&
+        !IsUnconscious() && (GetSitSleepState() == SIT_SLEEP_NORMAL || (IsOnMount() && !IsOnFlyingMount())))
+        return true;
+    return false;
+}
+
 bool Actor::CanMove() const {
     bool bresult = true;
     if (!IsMobile())
@@ -1584,6 +1613,17 @@ bool Actor::CanMove() const {
     else if (!QIsPlayer() && IsOnMovingObject(true))
         bresult = false;
     return bresult;
+}
+
+void Actor::CanSpeak() {
+    bool bvalue = true;
+    if (GetBit(BOOL_PARALYZED) || IsDead(false))
+        bvalue = false;
+    if (IsKnockedOut())
+        bvalue = false;
+    if (IsUnconscious())
+        bvalue = false;
+    SetCanSpeak(bvalue);
 }
 
 bool Actor::IsDead(bool abNotEssential) const {
@@ -1608,14 +1648,19 @@ bool Actor::IsKnockedDown() const {
     return GetKnockState() == KNOCK_STATE_DOWN;
 }
 
+bool Actor::CanKnockDown(bool abAllowDeadActors) {
+    return (abAllowDeadActors || !IsDead(false) || QInteractingState() == IS_INTERACTING) && !IsImmobile() && !IsRestrained() && !GetRace()->QNoKnockedDowns() &&
+           GetMobilityCrippled() != uiNumLegsToConsiderFullyCrippledSC;
+}
+
 bool Actor::IsAnimationDriven() const {
-    bool bgraphVariableValue = false;
     bool bresult = false;
-    if (GetGraphVariable(1, bresult) && bresult) {
-        bgraphVariableValue = true;
-    } else if (GetGraphVariable(0, bresult) && bresult)
-        bgraphVariableValue = true;
-    return bgraphVariableValue;
+    bool bgraphVariableValue = false;
+    if (GetGraphVariable(1, bgraphVariableValue) && bgraphVariableValue)
+        bresult = true;
+    else if (GetGraphVariable(0, bgraphVariableValue) && bgraphVariableValue)
+        bresult = true;
+    return bresult;
 }
 
 bool Actor::IsMovementAnimationDriven() const {
@@ -1646,6 +1691,17 @@ void Actor::ResetConditionPreventsRun() {
         pCurrentProcess->SetCachedValueDirty(CachedValues::CVF_CONDITION_PREVENTS_RUN);
 }
 
+bool Actor::IsJumping() {
+    bool bretVal = false;
+    NiPointer<Actor> spactor;
+    if (GetControllingActor(spactor)) {
+        bhkCharacterController *pcon = spactor->GetCharController();
+        bretVal = pcon && (pcon->GetState() == hknpCharacterState::HK_CHARACTER_IN_AIR || pcon->GetState() == hknpCharacterState::HK_CHARACTER_JUMPING ||
+                           (pcon->GetState() == hknpCharacterState::HK_CHARACTER_USER_STATE_1 && !DoesFloat()));
+    }
+    return bretVal;
+}
+
 void Actor::StopSneaking() {
     if (GetSneaking())
         PerformAction(DO_ACTION_SNEAK, nullptr);
@@ -1668,6 +1724,14 @@ bool Actor::IsFightingOrAlarmed() const {
     return bretval;
 }
 
+bool Actor::IsAllowedToFall() {
+    bool bretval = false;
+    TESPackage *ppack = GetCurrentEditorPackage();
+    if (ppack && ppack->GetAllowFalls())
+        bretval = true;
+    return bretval;
+}
+
 void Actor::ClearMoveModeAll() {
     StopMoving(1.0f);
 }
@@ -1687,7 +1751,6 @@ float Actor::GetRunSpeed() const {
 }
 
 void Actor::SetAllowWarpOnFailureInDialogue(bool aValue) {
-    BSASSERT(5108, spMovementController, "The actor has no movement controller");
     IMovementSetWarp *pfailSafeWarp = spMovementController->GetInterface<IMovementSetWarp>();
     if (pfailSafeWarp)
         pfailSafeWarp->AllowPlayerDialogueWarping(aValue);
@@ -1706,46 +1769,27 @@ void Actor::PrecalculateCachedValues() {
 }
 
 float Actor::CalculateCachedWidth() const {
-    NiPoint3 boundMax = const_cast<Actor *>(this)->GetBoundMax();
-    NiPoint3 boundMin = const_cast<Actor *>(this)->GetBoundMin();
-    float fwidth = -boundMin.x;
-    float fresult = BSMAX(boundMax.x, fwidth);
-    fresult *= 2.0f;
-    float fValue = 32.0f;
-    if (fresult > 0.0f) {
-        fValue = const_cast<Actor *>(this)->GetScale() * fresult;
-        if (fValue <= 32.0f)
-            fValue = 32.0f;
-        AIProcess *pprocess = GetCurrentAIProcess();
-        CachedValues *pcachedValues = pprocess ? pprocess->QCachedValues() : 0;
-        if (pcachedValues) {
-            pcachedValues->fCachedWidth = fValue;
-            pcachedValues->SetUpToDate(CachedValues::CVF_WIDTH);
-        }
+    float fwidth = 32.0f;
+    NiPoint3 boundMax = GetBoundMax();
+    NiPoint3 boundMin = GetBoundMin();
+    float fboundWidth = BSMAX(boundMax.x, -boundMin.x) * 2.0f;
+    if (fboundWidth > 0.0f) {
+        fwidth = BSMAX(GetScale() * fboundWidth, 32.0f);
+        CachedUtils::SetCachedWidth(*this, fwidth);
     }
-    return fValue;
+    return fwidth;
 }
 
 float Actor::CalculateCachedLength() const {
+    float flength = 32.0f;
     NiPoint3 boundMax = GetBoundMax();
     NiPoint3 boundMin = GetBoundMin();
-    float flength = -boundMin.y;
-    float fresult = BSMAX(boundMax.y, flength);
-    fresult *= 2.0f;
-    float fValue = 32.0f;
-    if (fresult > 0.0f) {
-        fValue = GetScale() * fresult;
-        if (fValue <= 32.0f)
-            fValue = 32.0f;
-        AIProcess *pprocess;
-        pprocess = GetCurrentAIProcess();
-        CachedValues *pcachedValues = pprocess ? pprocess->QCachedValues() : 0;
-        if (pcachedValues) {
-            pcachedValues->fCachedLength = fValue;
-            pcachedValues->SetUpToDate(CachedValues::CVF_LENGTH);
-        }
+    float fboundLength = BSMAX(boundMax.y, -boundMin.y) * 2.0f;
+    if (fboundLength > 0.0f) {
+        flength = BSMAX(GetScale() * fboundLength, 32.0f);
+        CachedUtils::SetCachedLength(*this, flength);
     }
-    return fValue;
+    return flength;
 }
 
 float Actor::CalculateCachedForwardLength() const {
@@ -1767,9 +1811,19 @@ float Actor::CalculateCachedForwardLength() const {
     return fresult;
 }
 
+float Actor::GetSneakHeight(bool abEyeLevel) const {
+    return abEyeLevel ? GetStanceEyeLevel(ActorStance(STANCE_SNEAKING, STANCE_MODIFIER_NONE, false)) : GetStanceHeight(ActorStance(STANCE_SNEAKING, STANCE_MODIFIER_NONE, false));
+}
+
 float Actor::GetStanceHeight(const ActorStance &arStance) const {
     float fheight = pCurrentProcess ? pCurrentProcess->GetStanceHeight(arStance) : 0.0f;
     return fheight != 0.0f ? fheight : GetHeight();
+}
+
+float Actor::GetStanceEyeLevel(const ActorStance &arStance) const {
+    float feyeLevel = CachedUtils::GetCachedEyeLevel(*this);
+    float feyeOffset = GetHeight() - feyeLevel;
+    return GetStanceHeight(arStance) - feyeOffset;
 }
 
 float Actor::GetStanceLookingHeight(const ActorStance &arStance) const {
@@ -1785,18 +1839,16 @@ bool Actor::IsPointSubmergedMoreThan(const NiPoint3 &aPoint, TESObjectCELL *apCe
     return IsPointDeepUnderWater(aPoint, apCell, nullptr) >= afHeight;
 }
 
-float Actor::IsPointDeepUnderWater(const NiPoint3 &arPoint, TESObjectCELL *apCell,
-    BSPointerHandle<TESObjectREFR> *aphOutWaterHandle) const {
+float Actor::IsPointDeepUnderWater(const NiPoint3 &arPoint, TESObjectCELL *apCell, BSPointerHandle<TESObjectREFR> *aphOutWaterHandle) const {
     float fwaterHeight = 0.0f;
     if (apCell)
         apCell->GetWaterHeight(arPoint, fwaterHeight, aphOutWaterHandle);
     else
         fwaterHeight = GetRelevantWaterHeight();
     if (fwaterHeight > arPoint.z) {
-        float factorHeight = const_cast<Actor *>(this)->GetHeight();
-        if (factorHeight == 0.0f)
-            return 0.0f;
-        return (fwaterHeight - arPoint.z) / factorHeight;
+        float fheight = GetHeight();
+        if (fheight != 0.0f)
+            return (fwaterHeight - arPoint.z) / fheight;
     }
     return 0.0f;
 }
@@ -1819,6 +1871,13 @@ float Actor::GetFlyWalkSpeed() const {
     return fspeed * GetScale();
 }
 
+float Actor::GetFlyRunSpeed() const {
+    Actor *pthis = const_cast<Actor *>(this);
+    float fequippedWeight = pthis->GetEquippedWeight();
+    float fspeed = GamePlayFormulas::GetActorFlyRunSpeed(pthis, fequippedWeight, false, GetSprinting());
+    return fspeed * GetScale();
+}
+
 const NiPoint3 Actor::GetCurrentPackageCoordinate() {
     if (pCurrentProcess)
         return pCurrentProcess->GetCurrentPackageLocation(this);
@@ -1832,6 +1891,15 @@ PackageLocation *Actor::GetCurrentPackageLocation() {
             return ppack->GetPackageLocation();
     }
     return nullptr;
+}
+
+bool Actor::GetWantKnockedDownMovementDelta() {
+    bool bsupportedDeathAnim = false;
+    if (pCurrentProcess && (ShouldBeRagdolled() || GetReanimating() || (!DoesFloat() && GetKnockState() == KNOCK_STATE_GET_UP))) {
+        if (!GetFlag(BOOL_SHOULD_ANIMGRAPH_UPDATE) || !GetGraphVariable(33, bsupportedDeathAnim) || !bsupportedDeathAnim)
+            return true;
+    }
+    return false;
 }
 
 void Actor::ProcessMovementControllerMessages() {
@@ -1880,6 +1948,28 @@ bool Actor::UpdateFeedbackGraphSpeedAndDirection(const ActorMotionFeedbackOutput
         pCurrentProcess->SetDirection(arData.fDirection);
     }
     return bret;
+}
+
+void Actor::CheckForCellChange() {
+    TESObjectCELL *pcurrentcell = GetParentCell();
+    NiPoint3 point = GetLocationOnReference();
+    if (pcurrentcell && !pcurrentcell->GetInterior()) {
+        if (pcurrentcell->IsSkyCell())
+            HandleSkyCellLoadedAreaChange();
+        else if (!pcurrentcell->IsPointInCellExterior(point))
+            TaskQueueInterface::GetInstance()->QueueMoveRefToNewSpace(this, nullptr, pcurrentcell->GetWorldSpace());
+    }
+}
+
+void Actor::HandleSkyCellLoadedAreaChange() {
+    NiPoint3 point = GetLocationOnReference();
+    if (tes->IsCoordInLoadedArea(point)) {
+        if (!GetLoadedDataFlag(0x1) && Get3D())
+            TaskQueueInterface::GetInstance()->QueueHavokInit(this);
+    } else if (GetLoadedDataFlag(0x1)) {
+        if (!DoesFly() || !Get3D())
+            TaskQueueInterface::GetInstance()->QueueHavokDetach(this);
+    }
 }
 
 void Actor::ClearAttackStates() {
@@ -2039,8 +2129,36 @@ float Actor::DoGetPathingRadius() const {
     return GetPathingRadius();
 }
 
+void Actor::DoGetFaceTargetSource(NiPoint3 &arLocation, NiPoint3 &arOrientation) const {
+    const AIProcess *pprocessC = pCurrentProcess;
+    const NiAVObject *pfaceTargetSourceNodeC = pprocessC ? pprocessC->GetFaceTargetSourceNode() : nullptr;
+    if (pfaceTargetSourceNodeC) {
+        arLocation = pfaceTargetSourceNodeC->GetWorldTranslate();
+        if (GetFlying())
+            pfaceTargetSourceNodeC->GetWorldRotate().ToEulerAnglesZXY(arOrientation.z, arOrientation.x, arOrientation.y);
+        else
+            arOrientation = GetAngleOnReference();
+    } else {
+        GetLookingLocation(arLocation);
+        arOrientation = GetAngleOnReference();
+    }
+}
+
 bool Actor::DoGetFaceTargetAllowRoll() const {
     return GetFlying();
+}
+
+void Actor::DoGetMaxAngles(NiPoint3 &arMaxAngles) const {
+    const TESRace *praceC = GetRace();
+    arMaxAngles = NiPoint3(DEG_90, DEG_90, DEG_360);
+    if (praceC) {
+        arMaxAngles.x = DEG_TO_RAD * praceC->QMaxPitch();
+        arMaxAngles.y = DEG_TO_RAD * praceC->QMaxRoll();
+    }
+    if (GetFlying() && IsBeingRiddenBy(pPlayer)) {
+        arMaxAngles.x = fPlayerFlyingMountMaxPitch.Float() * DEG_TO_RAD;
+        arMaxAngles.y = fPlayerFlyingMountMaxRoll.Float() * DEG_TO_RAD;
+    }
 }
 
 bool Actor::DoIsHovering() const {
@@ -2105,6 +2223,16 @@ bool Actor::PopulateGraphProjectsToLoad(const NiAVObject *, BSScrapArray<BSStati
 
 bool Actor::GetBehaviorRootNameOverrides(BSScrapArray<BSFixedString> &arBehaviorRootA) const {
     return pCurrentProcess && pCurrentProcess->GetSubGraphIdleManagerRoots(false, arBehaviorRootA);
+}
+
+bool Actor::GetBehaviorRootNameReplacement(BSFixedString &arRootNameReplacement) const {
+    bool bresult = false;
+    const ExtraPowerArmor *pextraArmor = static_cast<const ExtraPowerArmor *>(QExtra().GetExtraData(EXTRA_POWER_ARMOR));
+    if (pextraArmor && pextraArmor->pArmorRace) {
+        TESNPC::GetRootBehaviorGraphName(*pextraArmor->pArmorRace, GetAnimationSex(), arRootNameReplacement, false);
+        bresult = true;
+    }
+    return bresult;
 }
 
 bool Actor::GetBehaviorRootData(bool abOnlyCollectActiveRoots, BSScrapArray<BGSBehaviorRootData> &arBehaviorRootA) const {
@@ -2354,6 +2482,13 @@ void UnequipObjectFunctor::operator()(const BGSObjectInstance &arObject, const B
     ActorEquipManager::QInstance().UnequipObject(pActor, arObject, 1, apEquipSlot, UINT_MAX, false, false, true, false, nullptr);
 }
 
+void Actor::UnequipAll() {
+    if (pInventoryList) {
+        UnequipObjectFunctor unequipVisitor(this);
+        pInventoryList->UnequipAll(unequipVisitor);
+    }
+}
+
 float Actor::GetDesirability(TBO_InstanceData *, const TESForm *apArmor) const {
     if (apArmor && apArmor->IsBoundObject()) {
         const BGSInventoryItem *parmorItem = GetInventoryItem(static_cast<const TESBoundObject *>(apArmor));
@@ -2418,6 +2553,13 @@ PACKAGE_OBJECT_TYPE HasObjectsFunctor::QMatchID() const {
     return eMatchID;
 }
 
+bool Actor::HasObjects(TESBoundObject *apObj, PACKAGE_OBJECT_TYPE aeFormID, int ainumber, unsigned int aId, PACKAGE_OBJECT_TYPE &aeMatchId) const {
+    HasObjectsFunctor func(apObj, aeFormID, ainumber, pCurrentProcess, aeMatchId);
+    ForEachInventoryItem(func, true);
+    aeMatchId = func.QMatchID();
+    return func.QHasObjects();
+}
+
 void Actor::RemovePickedUpObjectFromWorld(TESObjectREFR *apPickedUpRef, bool abDelete) {
     if (abDelete) {
         apPickedUpRef->DetachHavok(nullptr);
@@ -2447,6 +2589,12 @@ bool Actor::ShouldSteal(TESObjectREFR *apRef, TESBoundObject *apObj) {
 
 bool Actor::ShouldExamine(TESObjectREFR *apRef) {
     return false;
+}
+
+void Actor::FinalizeInitPackageLocationsFromPathing(const NiPoint3 &arLoc, float aHeading, TESObjectCELL *apIntCell, TESWorldSpace *apWorld) {
+    QExtra().AddBadPositionExtra();
+    WarpActorAndFollowers(arLoc, aHeading, 0.0f, apIntCell, apWorld, true, false, false);
+    UpdatePackageStartLocation();
 }
 
 void Actor::InitPackageLocations(bool abUseInitialPackage) {
@@ -2504,9 +2652,7 @@ void Actor::ClearMovementBlockedPackage() {
 
 bool Actor::CanTalk() {
     ExtraCanTalkToPlayer *pextra = QExtra().GetTalkToPlayer();
-    if (pextra)
-        return pextra->QTalkToPlayer();
-    return pRace->QAllowPCDialogue();
+    return pextra ? pextra->QTalkToPlayer() : pRace->QAllowPCDialogue();
 }
 
 bool Actor::GetKillQueued() const {
@@ -2529,6 +2675,18 @@ bool Actor::GetRagdollInstant() const {
 void Actor::SetRagdollInstant(bool abValue) {
     if (pCurrentProcess)
         pCurrentProcess->SetRagdollInstant(abValue);
+}
+
+float Actor::GetTurningSpeed() const {
+    float fspeed;
+    Movement::MaxSpeeds maxSpeeds;
+    if (GetCurrentMaxSpeeds(maxSpeeds))
+        fspeed = BSMAX(maxSpeeds.Speeds[6][1], maxSpeeds.Speeds[6][2]);
+    else if (GetFlying())
+        fspeed = fFlyingActorDefaultTurningSpeed.Float();
+    else
+        fspeed = fActorDefaultTurningSpeed.Float();
+    return fspeed;
 }
 
 float Actor::GetSpeedBaseFromMoveMode(bool abForceFast, bool abForceSlow) const {
@@ -2637,13 +2795,9 @@ void Actor::TurnOffHeadtracking() {
 
 float Actor::GetMaxHeadTrackDistance() const {
     const BGSKeyword *pkeywordDog = static_cast<const BGSKeyword *>(KeywordActorTypeDogDO_SC.QForm());
-    if (pkeywordDog) {
-        if (HasKeyword(pkeywordDog, GetInstanceData()))
-            return fAIMaxHeadTrackDistanceFar.uValue.f;
-    }
-    if (pRace->QRaceSize() == RACE_SIZE_EXTRA_LARGE)
-        return fAIMaxLargeCreatureHeadTrackDistance.uValue.f;
-    return fAIMaxHeadTrackDistance.uValue.f;
+    if (pkeywordDog && HasKeyword(pkeywordDog, GetInstanceData()))
+        return fAIMaxHeadTrackDistanceFar.Float();
+    return GetRace()->QRaceSize() == RACE_SIZE_EXTRA_LARGE ? fAIMaxLargeCreatureHeadTrackDistance.Float() : fAIMaxHeadTrackDistance.Float();
 }
 
 float Actor::GetMaxHeadTrackDistanceFromPC() const {
@@ -2792,12 +2946,34 @@ bool Actor::GetHeadingFixed() const {
     return (GetBit(BOOL_HEADING_FIXED) || IsKnockedOut()) && !IsMovementAnimationDriven();
 }
 
+void Actor::UnlockLockDoorsProcedure() {
+    if (pCurrentProcess && !IsDead(false) && !pSaveLoadGame->GetSaveGameLoading()) {
+        TESPackage *ppack = pCurrentProcess->GetCurrentPackage();
+        if (ppack && GetParentCell() && !ppack->IsInterruptPackage() && ppack->GetUnlockDoorsAtStart())
+            TESDataHandler::QInstance().EnumReferencesCloseToPoint(GetParentCell(), GetLocationOnReference(), 5000.0f, GetLocationOnReference(), 5000.0f,
+                                                                   AIProcessUtils::UnLockDoorsatLocation, reinterpret_cast<__int64>(this));
+    }
+}
+
 void Actor::EvaluatePackageAfter3DLoaded(bool abResetAI) {
     SetFlag2(BOOL_EVP_BUFFERED_UNTIL_3D_LOADED, true);
     SetEVPBuffered(true);
     SetResetAI(abResetAI);
     if (pCurrentProcess)
         pCurrentProcess->SetLastTimeProcessed(Calendar::QInstance().GetHour() - 1.0f, false);
+}
+
+bool Actor::IsEating() {
+    bool bflag = false;
+    if (pCurrentProcess) {
+        bflag = pCurrentProcess->GetEating();
+        if (!bflag) {
+            TESPackage *ppack = pCurrentProcess->GetCurrentPackage();
+            if (ppack && ppack->GetPackType() == PTYPE_EAT && Procedure_Action[ppack->GetProcedureType()][pCurrentProcess->GetProcedureIndexRunning()] == PROCEDURE_EAT)
+                bflag = true;
+        }
+    }
+    return bflag;
 }
 
 bool Actor::IsSurfacing() {
@@ -2812,6 +2988,29 @@ bool Actor::IsSurfacing() {
 
 void Actor::TriggerPain(bool abVoice, bool abBlur) {
     TaskQueueInterface::GetInstance()->QueueActorTriggerPain(this, abVoice, abBlur);
+}
+
+void Actor::InitiateDoNothingPackage() {
+    AutoMemContext tempMemContext(MC_AI_HIGH, true, BS_FILE, 18000);
+    if (pCurrentProcess && GetProcessLevel() < PROCESS_TYPE_MIDDLE_LOW) {
+        TESPackage *ppack = TESPackage::CreatePackage(PTYPE_DO_NOTHING);
+        ppack->SetMustComplete(true);
+        ppack->CalculateProcedureType(nullptr);
+        PutCreatedPackage(ppack, false, true, false);
+    }
+}
+
+void Actor::SetHasBeenEaten(bool abFlag) {
+    if (IsDead(false)) {
+        ExtraDismemberedLimbs *pextra;
+        if (!QExtra().HasDismembermentExtra()) {
+            pextra = QExtra().AddDismembermentExtra();
+            AddChange(0x20000);
+        } else {
+            pextra = QExtra().GetDismembermentExtra();
+        }
+        pextra->SetEaten(abFlag);
+    }
 }
 
 bool Actor::GetHasBeenEaten() {
@@ -2833,6 +3032,22 @@ NiPoint3 Actor::GetStartingLocation() {
 
 void Actor::SetActorStartingPosition() {
     SetEditorLocation();
+}
+
+bool Actor::IsCloseToGround(float afHeight) {
+    bool bres = true;
+    bhkCharacterController *pcon = GetCharController();
+    if (pcon) {
+        NiAVObject *pbip = ActorUtils::GetBodyPart3D(*this, static_cast<BGSBodyPartDefs::LIMB_ENUM>(19), false, false);
+        if (pbip) {
+            NiPoint3 charPos;
+            float fheight = pbip->GetWorldTranslate().z;
+            pcon->GetPosition(charPos);
+            fheight -= charPos.z;
+            bres = fheight <= afHeight;
+        }
+    }
+    return bres;
 }
 
 void Actor::WaitforPlayerAtJailMarker(TESObjectREFR *apPrisonMarker, bool abSetWaiting) {
@@ -2956,20 +3171,29 @@ void Actor::SetReanimated(bool abFlag) {
         SetLifeState(ACTOR_LIFE_STATE_ALIVE);
 }
 
-void Actor::WarpActorAndFollowers(TESObjectREFR *apMarker, bool abUseFollowerSpacing, bool abMoveFollowersEvenIfVisible,
-    bool abUpdateData) {
-    TESObjectCELL *pObjectCELL = apMarker->GetParentCell();
-    TESWorldSpace *r = apMarker->GetWorldSpace();
-    TESWorldSpace *pWorldSpace = r;
-    WarpActorAndFollowers(apMarker->GetLocationOnReference(), apMarker->GetAngleOnReference().z, 0.0f, pObjectCELL, pWorldSpace,
-        abUseFollowerSpacing, abMoveFollowersEvenIfVisible, abUpdateData);
+void Actor::SetGhost(bool abflag) {
+    bool bghost = GetActorBase()->GetIsGhost();
+    if (bghost == abflag)
+        QExtra().RemoveExtra(EXTRA_GHOST);
+    else
+        QExtra().SetGhost(abflag);
+    if (pCurrentProcess)
+        pCurrentProcess->SetCachedValueFlag(static_cast<CachedValues::Flags>(0x100000), abflag);
+    AddChange(0x80000000);
 }
 
-void Actor::WarpActorAndFollowers(const NiPoint3 &aLocation, float afAngle, float afPitch, TESObjectCELL *apCell,
-    TESWorldSpace *apWorldspace, bool abUseFollowerSpacing, bool abMoveFollowersEvenIfVisible, bool abUpdateData) {
+void Actor::WarpActorAndFollowers(TESObjectREFR *apMarker, bool abUseFollowerSpacing, bool abMoveFollowersEvenIfVisible, bool abUpdateData) {
+    WarpActorAndFollowers(apMarker->GetLocationOnReference(), apMarker->GetAngleOnReference().z, 0.0f, apMarker->GetParentCell(), apMarker->GetWorldSpace(),
+                          abUseFollowerSpacing, abMoveFollowersEvenIfVisible, abUpdateData);
+}
+
+void Actor::WarpActorAndFollowers(const NiPoint3 &aLocation, float afAngle, float afPitch, TESObjectCELL *apCell, TESWorldSpace *apWorldspace, bool abUseFollowerSpacing,
+                                  bool abMoveFollowersEvenIfVisible, bool abUpdateData) {
     if (apCell || apWorldspace) {
         WarpTo(aLocation, afAngle, afPitch, apCell, apWorldspace, abUpdateData, false, false);
         WarpFollowers(aLocation, afAngle, afPitch, apCell, apWorldspace, abUseFollowerSpacing, abMoveFollowersEvenIfVisible);
+    } else {
+        BSWARNING(WARN_AI, "WarpActorAndFollowers() - Invalid target (nullptr cell and nullptr worldspace)");
     }
 }
 
@@ -3000,12 +3224,13 @@ const NiPoint3 &Actor::GetLocationOnActor() const {
 }
 
 void Actor::OffsetLocationByWaterLevel(NiPoint3 &arLocation) const {
-    arLocation = data.Location;
-    if (GetParentCell() && GetParentCell()->HasWater()) {
+    arLocation = GetLocationOnReference();
+    TESObjectCELL *pcell = GetParentCell();
+    if (pcell && pcell->HasWater()) {
         float fwaterHeight = GetRelevantWaterHeight() - 5.0f;
-        float fheightDelta = GetHeight() * 0.75f + arLocation.z;
-        if (!(fheightDelta >= fwaterHeight))
-            arLocation.z = fheightDelta;
+        float fswimHeight = GetHeight() * 0.75f + arLocation.z;
+        if (fswimHeight < fwaterHeight)
+            arLocation.z = fswimHeight;
         else
             arLocation.z = fwaterHeight;
     }
@@ -3019,6 +3244,14 @@ NiMatrix3 &Actor::GetActorOrientation(NiMatrix3 &arOrientation) const {
 NiMatrix3 &Actor::GetActorOrientation(const NiPoint3 &arRotation, NiMatrix3 &arOrientation) {
     arOrientation.FromEulerAnglesZXY(arRotation.z, arRotation.x, arRotation.y);
     return arOrientation;
+}
+
+bool Actor::PathFindImmediate() {
+    bool bflag = false;
+    TESObjectREFRPtr sptarg(pCurrentProcess->GetTarget());
+    if (pCombatController && sptarg && (sptarg->GetWorldSpace() != GetWorldSpace() || sptarg->GetParentCell() != GetParentCell()))
+        bflag = true;
+    return bflag;
 }
 
 bool Actor::QDoubleGravity() {
@@ -3039,6 +3272,11 @@ Actor *Actor::SetUpTalkingActivatorActor(Actor *apTarget, Actor *&) {
 
 BSTSmallArray<IDLE_REPLAY_DELAY, 1> *Actor::GetReplayDelayArray() {
     return pCurrentProcess ? pCurrentProcess->GetReplayDelayArray() : nullptr;
+}
+
+void Actor::CreateActorMover() {
+    delete pActorMover;
+    pActorMover = new ActorMover(this);
 }
 
 void Actor::DestroyActorMover() {
@@ -3083,33 +3321,37 @@ bool Actor::SetPathfindingGoal(BSPathingLocation &aGoalLocation, float afTargetR
     return bSetGoal;
 }
 
-bool Actor::SetPathfindingGoal(const NiPoint3 &aGoalLocation, TESObjectCELL *apCell, TESWorldSpace *apWorldSpace, float afTargetRadius,
-    BSPathingAvoidNodeArray *apAvoidNodes) {
-    AutoMemContext tempMemContext(MC_NM_PATH, false, __FILE__, __LINE__);
+bool Actor::SetPathfindingGoal(const NiPoint3 &aGoalLocation, TESObjectCELL *apCell, TESWorldSpace *apWorldSpace, float afTargetRadius, BSPathingAvoidNodeArray *apAvoidNodes) {
+    AutoMemContext tempMemContext(MC_NM_PATH, true, BS_FILE, 21113);
+    BSASSERT(21114, apCell || apWorldSpace, "Actor::SetPathfindingGoal() - nullptr Cell and Worldspace, check calling function");
     return GetCurrentActorMover()->SetGoal(aGoalLocation, apCell, apWorldSpace, afTargetRadius, apAvoidNodes);
 }
 
 bool Actor::SetPathfindingGoal(TESObjectREFR *apReference, float afTargetRadius, BSPathingAvoidNodeArray *apAvoidNodes) {
-    AutoMemContext tempMemContext(MC_NM_PATH, false, __FILE__, __LINE__);
+    AutoMemContext tempMemContext(MC_NM_PATH, true, BS_FILE, 21126);
     return GetCurrentActorMover()->SetGoal(apReference, afTargetRadius, apAvoidNodes);
 }
 
-bool Actor::SetPathfindingGoalAndAngle(const NiPoint3 &aGoalLocation, TESObjectCELL *apCell, TESWorldSpace *apWorldSpace,
-    float afAngleToFace, float afTargetRadius, float afAngleTolerance, BSPathingAvoidNodeArray *apAvoidNodes) {
-    AutoMemContext tempMemContext(MC_NM_PATH, false, __FILE__, __LINE__);
-    return GetCurrentActorMover()->SetGoalAndAngle(aGoalLocation, apCell, apWorldSpace, afAngleToFace, afTargetRadius, afAngleTolerance,
-        apAvoidNodes);
+bool Actor::SetPathfindingGoalAndAngle(const NiPoint3 &aGoalLocation, TESObjectCELL *apCell, TESWorldSpace *apWorldSpace, float afAngleToFace, float afTargetRadius,
+                                       float afAngleTolerance, BSPathingAvoidNodeArray *apAvoidNodes) {
+    AutoMemContext tempMemContext(MC_NM_PATH, true, BS_FILE, 21141);
+    return GetCurrentActorMover()->SetGoalAndAngle(aGoalLocation, apCell, apWorldSpace, afAngleToFace, afTargetRadius, afAngleTolerance, apAvoidNodes);
 }
 
-bool Actor::SetPathfindingGoalAndAngle(TESObjectREFR *apReference, float afTargetRadius, float afAngleTolerance,
-    BSPathingAvoidNodeArray *apAvoidNodes) {
-    AutoMemContext tempMemContext(MC_NM_PATH, false, __FILE__, __LINE__);
+bool Actor::SetPathfindingGoalAndAngle(TESObjectREFR *apReference, float afTargetRadius, float afAngleTolerance, BSPathingAvoidNodeArray *apAvoidNodes) {
+    AutoMemContext tempMemContext(MC_NM_PATH, true, BS_FILE, 21153);
     return GetCurrentActorMover()->SetGoalAndAngle(apReference, afTargetRadius, afAngleTolerance, apAvoidNodes);
 }
 
 bool Actor::ComputeDistanceFromPathAndGoal(const BSPathingLocation &arLocation, DistanceFromPointToPathInfo &arRetDistanceInfo) const {
     AutoMemContext tempMemContext(MC_NM_PATH, true, BS_FILE, 21165);
     return GetCurrentActorMover()->ComputeDistanceFromPathAndGoal(arLocation, arRetDistanceInfo);
+}
+
+bool Actor::ComputeDistanceFromPathAndGoal(const NiPoint3 &arLocation, TESObjectCELL *apCell, TESWorldSpace *apWorldSpace, DistanceFromPointToPathInfo &arRetDistanceInfo) const {
+    AutoMemContext tempMemContext(MC_NM_PATH, true, BS_FILE, 21179);
+    BSPathingLocation loc = BSTSingletonSDM<Pathing, BSTSingletonSDMOpStaticBuffer>::QInstance().MakePathingLocation(arLocation, apCell, apWorldSpace);
+    return ComputeDistanceFromPathAndGoal(loc, arRetDistanceInfo);
 }
 
 bool Actor::GetCurrentPathingRequest(BSTSmartPointer<BSPathingRequest> &aspRetPathingRequest) const {
@@ -3188,6 +3430,11 @@ void Actor::ForceRepath() {
         if (psetGoal)
             psetGoal->ForceRepath();
     }
+}
+
+bool Actor::RotateActor(float afTargetAngle, float afAngleTolerance) {
+    AutoMemContext tempMemContext(MC_NM_PATH, true, BS_FILE, 21468);
+    return CanMove() && IsInFlyRotateState() ? GetCurrentActorMover()->RequestRotateActor(afTargetAngle, afAngleTolerance) : true;
 }
 
 bool Actor::DidPathingFail() const {
@@ -3345,17 +3592,17 @@ bool Actor::RemoveDismemberedLimb(BGSBodyPartDefs::LIMB_ENUM aeLimb, bool abReta
 }
 
 bool Actor::RestoreDismemberedLimb(BGSBodyPartDefs::LIMB_ENUM aeLimb) {
+    bool bresult = false;
     SetLimbRemoved(aeLimb, false);
-    bool bResult = false;
     NiNode *plimbRoot = pCurrentProcess->GetDamageNode(aeLimb);
     if (plimbRoot) {
         plimbRoot->SetAppCulled(false);
-        bhkWorld *phw = pParentCell->GetbhkWorld();
+        bhkWorld *phw = GetParentCell()->GetbhkWorld();
         if (phw)
-            phw->AddObjects(plimbRoot, true, false, 0, true, 0);
-        bResult = true;
+            phw->AddObjects(plimbRoot, true, false, 0, true, nullptr);
+        bresult = true;
     }
-    return bResult;
+    return bresult;
 }
 
 void Actor::IntegrateFactionArrays(BSTSmallArray<TESFaction *, 128> &arOutArray) const {
@@ -3365,6 +3612,14 @@ void Actor::IntegrateFactionArrays(BSTSmallArray<TESFaction *, 128> &arOutArray)
         FactionUtil::IntegrateFactionArrays(arOutArray, rmyfactionsA, pmyFactionChanges->QFactionChanges());
     else
         FactionUtil::CopyFactionArray(arOutArray, rmyfactionsA);
+}
+
+int Actor::GetFactionRank(const TESFaction *apFaction, bool abPC) const {
+    int irank = -1;
+    ExtraFactionChanges *pmyFactionChanges = QExtra().GetFactionChangesExtra();
+    if (!pmyFactionChanges || !pmyFactionChanges->GetFactionRank(apFaction, irank))
+        irank = GetActorBase()->GetFactionRank(apFaction, abPC);
+    return irank;
 }
 
 bool Actor::HasFactionThatCaresAboutCrime(TESFaction *apFaction) {
@@ -3415,6 +3670,13 @@ FIGHT_REACTION Actor::GetFactionFightReaction(Actor *apActor) {
 
 ClearActorCachedFightReactionFunctor::ClearActorCachedFightReactionFunctor(Actor *apActor) : pActor(apActor) {}
 
+bool ClearActorCachedFightReactionFunctor::operator()(BSPointerHandle<Actor> ahActor) const {
+    ActorPtr spactor(ahActor);
+    if (spactor)
+        spactor->ClearCachedFactionFightReaction(pActor);
+    return true;
+}
+
 BSContainer::ForEachResult ClearKnowledgeCachedFightReactionFunctor::operator()(unsigned int, const NiPointer<ActorKnowledge> &arspKnowledge) const {
     arspKnowledge->ClearFightReaction();
     return BSContainer::Continue;
@@ -3459,20 +3721,34 @@ Actor *Actor::FindHorsetoRide(bool abSteal) {
 }
 
 void Actor::AddFaction(TESFaction *apFaction, int aiRank) {
-    TESNPC *pnpc = static_cast<TESNPC *>(data.pObjectReference);
+    TESNPC *pnpc = GetNPC();
     if (pnpc->QUnique() && !pnpc->GetUsesLeveledTemplate(-1)) {
         pnpc->SetFactionRank(apFaction, aiRank);
     } else {
-        AddChange(-2147483648);
-        ExtraFactionChanges *pextra = spExtraList->GetFactionChangesExtra();
+        AddChange(0x80000000);
+        ExtraFactionChanges *pextra = QExtra().GetFactionChangesExtra();
         if (!pextra) {
-            spExtraList->AddFactionChangesExtra();
-            pextra = spExtraList->GetFactionChangesExtra();
+            QExtra().AddFactionChangesExtra();
+            pextra = QExtra().GetFactionChangesExtra();
         }
         if (pextra)
             pextra->AddToFaction(apFaction, aiRank);
     }
     UpdateCachedFactionData();
+}
+
+bool Actor::IsInFaction(const TESFaction *apFaction) const {
+    ExtraFactionChanges *pextra = QExtra().GetFactionChangesExtra();
+    bool binfaction = GetActorBase()->IsInFaction(apFaction);
+    if (pextra) {
+        if (pextra->GetIsExpelled(apFaction))
+            binfaction = false;
+        else if (!binfaction && pextra->GetIsInFaction(apFaction))
+            binfaction = true;
+    }
+    if (GetCrimeTrackingFaction() == apFaction)
+        binfaction = true;
+    return binfaction;
 }
 
 void Actor::RemoveFaction(TESFaction *apFaction) {
@@ -3508,6 +3784,27 @@ ProcessDamageImpactsVisitor::ProcessDamageImpactsVisitor(Actor *apActor) : pActo
 
 bool Actor::CanRotate() {
     return IsMobile() && IsInFlyRotateState() && (GetProcessLevel() != PROCESS_TYPE_HIGH || !pCurrentProcess->GetPathLookAtTarget());
+}
+
+bool Actor::RequestRotate(NiPoint3 aTargetPoint, float afAngleTolerance) {
+    bool brotateNeeded = true;
+    if (CanRotate())
+        brotateNeeded = GetCurrentActorMover()->RequestRotateActor(aTargetPoint, afAngleTolerance);
+    return brotateNeeded;
+}
+
+bool Actor::RequestRotate(NiPoint3 aTargetPoint, BSTSmartPointer<BSPathingRequest> &arRequest, float afAngleTolerance) {
+    bool brotateNeeded = true;
+    if (CanRotate())
+        brotateNeeded = GetCurrentActorMover()->RequestRotateActor(aTargetPoint, arRequest, afAngleTolerance);
+    return brotateNeeded;
+}
+
+bool Actor::RequestRotate(float afTargetAngle, BSTSmartPointer<BSPathingRequest> &arRequest, float afAngleTolerance) {
+    bool brotateNeeded = true;
+    if (CanRotate())
+        brotateNeeded = GetCurrentActorMover()->RequestRotateActor(afTargetAngle, arRequest, afAngleTolerance);
+    return brotateNeeded;
 }
 
 bool Actor::SetPathfindingFlee(const BSTSmartPointer<PathingRequestFlee> &aspRequest) {
@@ -3616,6 +3913,23 @@ float Actor::GetFadePercent() {
     return GetProcessLevel() == PROCESS_TYPE_HIGH ? pCurrentProcess->GetFadeAlpha() : 1.0f;
 }
 
+void Actor::FadeSkins(NiAVObject *apObj, float afAlpha) {
+    BSGeometry *pgeom = apObj->IsGeometry();
+    if (pgeom && !pgeom->IsLinesGeom()) {
+        BSShaderProperty *pnlp = pgeom->QShaderProperty();
+        if (pnlp)
+            pnlp->SetMaterialAlpha(afAlpha);
+    }
+    NiNode *pnode = apObj->IsNode();
+    if (pnode) {
+        for (unsigned int ui = 0; ui < pnode->GetArrayCount(); ++ui) {
+            NiAVObject *pchild = pnode->GetAt(ui);
+            if (pchild)
+                FadeSkins(pchild, afAlpha);
+        }
+    }
+}
+
 bool Actor::IsInvulnerable() const {
     return GetActorBase()->GetInvulnerable() || GetGhost() || IsChild();
 }
@@ -3679,6 +3993,21 @@ ACTOR_CONFIDENCE Actor::GetActorConfidence() {
 
 FindNPCActorInFactionFunctor::FindNPCActorInFactionFunctor(TESFaction *apFaction) : pNPC(0), pActor(0), pFaction(apFaction) {}
 
+BSContainer::ForEachResult FindNPCActorInFactionFunctor::operator()(TESForm *apForm) {
+    TESNPC *pnpc = apForm->GetFormType() == NPC__ID ? static_cast<TESNPC *>(apForm) : nullptr;
+    if (pnpc && pnpc->QUnique()) {
+        if (!pNPC && pnpc->IsInFaction(pFaction))
+            pNPC = pnpc;
+        pActor = TESNPC::GetUniqueActor(pnpc);
+        if (pActor && pActor->IsInFaction(pFaction)) {
+            pNPC = pnpc;
+            return BSContainer::Stop;
+        }
+        pActor = nullptr;
+    }
+    return BSContainer::Continue;
+}
+
 bool Actor::IsProcessingTresPassAlarm() {
     AIProcess *pproc = pCurrentProcess;
     if (pproc) {
@@ -3706,8 +4035,44 @@ void Actor::UpdateCombatData() {
     }
 }
 
+bool Actor::HasKeywordHelper(const BGSKeyword *apKeyword, const TBO_InstanceData *apData) const {
+    const TBO_InstanceData *pdata = apData;
+    if (!pdata)
+        pdata = GetInstanceData();
+    bool bretval = TESObjectREFR::HasKeywordHelper(apKeyword, pdata);
+    if (apKeyword && !bretval && pRace) {
+        if (pRace->HasKeyword(apKeyword, pdata))
+            bretval = true;
+    }
+    return bretval;
+}
+
 bhkCharacterController *Actor::GetCharController() const {
     return pCurrentProcess ? pCurrentProcess->GetCharController() : nullptr;
+}
+
+void Actor::EnableCollision() const {
+    bhkCharacterController *pcon = GetCharController();
+    if (pcon) {
+        pcon->SetNoSim(false);
+        if (GetSitSleepState() == SIT_SLEEP_NORMAL) {
+            CFilter filter = pcon->GetCollisionFilterInfo();
+            filter.SetCCTriggerOnly(false);
+            TaskQueueInterface::GetInstance()->QueueHavokCollisionFilterChange(pcon, filter);
+        }
+    }
+}
+
+void Actor::DisableCollision() const {
+    bhkCharacterController *pcon = GetCharController();
+    if (pcon) {
+        pcon->SetNoSim(true);
+        if (GetSitSleepState() == SIT_SLEEP_NORMAL) {
+            CFilter filter = pcon->GetCollisionFilterInfo();
+            filter.SetCCTriggerOnly(true);
+            TaskQueueInterface::GetInstance()->QueueHavokCollisionFilterChange(pcon, filter);
+        }
+    }
 }
 
 void Actor::StartFloating() const {
@@ -3801,19 +4166,11 @@ bool Actor::DetachCharController() {
 }
 
 void Actor::GetLinearVelocity(NiPoint3 &arVelocity) const {
-    AIProcess *obj = pCurrentProcess;
-    if (obj) {
-        bhkCharacterController *pcon = obj->GetCharController();
-        if (pcon) {
-            if (pcon->GetWorld()) {
-                if (!const_cast<Actor *>(this)->IsDead(true)) {
-                    arVelocity = pcon->CachedLinearVelocity;
-                    return;
-                }
-            }
-        }
-    }
-    const_cast<Actor *>(this)->TESObjectREFR::GetLinearVelocity(arVelocity);
+    bhkCharacterController *pcon = GetCharController();
+    if (pcon && pcon->GetWorld() && !IsDead(true))
+        arVelocity = pcon->QCachedLinearVelocity();
+    else
+        TESObjectREFR::GetLinearVelocity(arVelocity);
 }
 
 bool Actor::IsInPlayerFollowerWarpRestrictedArea() const {
@@ -4375,7 +4732,6 @@ BSContainer::ForEachResult Actor::OnUpdateRequestImmediate(const MovementMessage
 }
 
 BSContainer::ForEachResult Actor::OnPathFailed(const MovementMessagePathFailed &arPathFailedMessage) {
-    BSASSERT(32698, spMovementController, "");
     IMovementSetWarp *pfailSafeWarp = spMovementController->GetInterface<IMovementSetWarp>();
     if (pfailSafeWarp)
         pfailSafeWarp->OnPathFailed(arPathFailedMessage.QRequest(), arPathFailedMessage.QPath());

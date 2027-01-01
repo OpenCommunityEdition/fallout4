@@ -1,14 +1,9 @@
 {
 "2": {
-"??0bhkCollisionQueryRequest@f4m_142569b40@@QEAA@AEBUhknpShapeCastQuery@1@AEBVhkRotationf@@E@Z": "??0bhkCollisionQueryRequest@@QEAA@AEBUhknpShapeCastQuery@@AEBVhkRotationf@@E@Z",
 "?DAT_143036960@f4m_1425693f0@@3PAPEAXA": "??_7PathFollowerStateShortcut@@6B@",
 "?IPathFollowerState_dtor@Object@f4m_1425693f0@@QEAAXXZ": "??1IPathFollowerState@@UEAA@XZ",
 "?PathFollowerStateShortcut_dtor@Object@f4m_1425693f0@@QEAAXXZ": "??1PathFollowerStateShortcut@@UEAA@XZ",
-"?RequestQuery@bhkCollisionQuery@f4m_142569b40@@YA?AUbhkCollisionQueryResultHandle@2@AEBVbhkCollisionQueryRequest@2@@Z": "?RequestQuery@bhkCollisionQuery@@YA?AUbhkCollisionQueryResultHandle@@AEBVbhkCollisionQueryRequest@@@Z",
-"?SubmitTrace@PathFollowerStateShortcut@f4m_142569b40@@AEAAXAEBVNiPoint3@@0MI@Z": "?SubmitTrace@PathFollowerStateShortcut@@AEAAXAEBVNiPoint3@@0MI@Z",
-"?createSphereShape@hknpSphereShape@f4m_142569b40@@SAPEAV12@AEBVhkVector4f@@M@Z": "?createSphereShape@hknpSphereShape@@SAPEAV1@AEBVhkVector4f@@M@Z",
-"?etMemContextS@f4m_1425693f0@@3HA": "?etMemContextS@@3W4MEM_CONTEXT@@A",
-"?fBS2HkScaleSC_f@f4m_142569b40@@3MB": "fBS2HkScaleSC"
+"?etMemContextS@f4m_1425693f0@@3HA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
 },
 "3": {
 "?DAT_142c48d60@f4m_142569550@@3MB": "__real@3f800000",

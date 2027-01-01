@@ -244,12 +244,3 @@ void hkndPlanarSimplificationImpl::Simplifier::extractBoundaryPlanes(PlaneId sup
     }
 }
 }   // namespace f4m_141fefeb0
-
-// @f4 0x141ff0e00
-// hkndPlanarSimplificationImpl::EdgePolyPair::edgeLess   hkcdplanargeometrysimplifier.cpp:81
-namespace f4m_141ff0e10 {
-bool hkndPlanarSimplificationImpl_EdgePolyPair_edgeLess(const unsigned* left, const unsigned* right)
-{
-    return (*left & ~(1u << 28)) < (*right & ~(1u << 28));
-}
-}   // namespace f4m_141ff0e10

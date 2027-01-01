@@ -1,12 +1,14 @@
 #include "bscore/bsautolock.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstevent.h"
+#include "bscore/bstglobalevent.h"
 #include "bscore/bstimer.h"
 #include "bscore/bstoptional.h"
 #include "bsdevices/bsinputevent.h"
 #include "bsmain/xinisetting.h"
 #include "bssystem/bsfixedstring.h"
 #include "game/ai/playercharacter.h"
+#include "game/debug/overlay/hudmenuoverlay.h"
 #include "game/interface/countdowntimer.h"
 #include "game/interface/helpmessagemanager.h"
 #include "game/interface/hud/hudevents.h"
@@ -42,6 +44,20 @@ SettingT<INISettingCollection> uXPCooldownTimer("uXPCooldownTimer:Interface", 25
 SettingT<INISettingCollection> uXPSoundCooldownTimer("uXPSoundCooldownTimer:Interface", 1000u);
 SettingT<INISettingCollection> bCanPlayAnotherSoundIfAlreadyDisplaying("bCanPlayAnotherSoundIfAlreadyDisplaying:Interface", false);
 SettingT<INISettingCollection> uDelayBeforePlayingXPSoundMS("uDelayBeforePlayingXPSoundMS:Interface", 317u);
+
+HUDNotificationsModel::HUDNotificationsModel()
+    : QuestUpdateModes(nsHUDModes::QQuestUpdateModesA()), ExperienceMeterModes(nsHUDModes::QExperienceMeterModesA()),
+      TutorialTextModes(nsHUDModes::QTutorialTextModesA()), MessagesModes(nsHUDModes::QMessagesModesA()) {
+    BSTGlobalEvent::RegisterSink<HUDExperienceUpdateEvent>(this);
+    BSTGlobalEvent::RegisterSink<HUDNotificationEvent>(this);
+    BSTGlobalEvent::RegisterSink<HUDModeEvent>(this);
+}
+
+HUDNotificationsModel::~HUDNotificationsModel() {
+    BSTGlobalEvent::UnregisterSink<HUDModeEvent>(this);
+    BSTGlobalEvent::UnregisterSink<HUDNotificationEvent>(this);
+    BSTGlobalEvent::UnregisterSink<HUDExperienceUpdateEvent>(this);
+}
 
 BSEventNotifyControl HUDNotificationsModel::ProcessEvent(const HUDModeEvent &arHUDModeEvent, BSTEventSource<HUDModeEvent> *apTEventSource) {
     ExperienceMeterModes.OnHUDModesChanged(*arHUDModeEvent.pCurrentHUDModes);

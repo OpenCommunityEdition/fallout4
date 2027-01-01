@@ -1,3 +1,4 @@
+#include <string.h>
 #include "bscore/memorymanager.h"
 #include "gamebryo/corelibs/nianimation/nianimationkey.h"
 #include "gamebryo/corelibs/nianimation/nifloatkey.h"
@@ -49,11 +50,53 @@ bool NiStepFloatKey::Equal(const NiAnimationKey &key0, const NiAnimationKey &key
     return NiFloatKey::Equal(key0, key1);
 }
 
+void NiStepFloatKey::Interpolate(float fTime, const NiAnimationKey *pkKey0, const NiAnimationKey *pkKey1, void *pvResult) {
+    if (fTime < 1.0f)
+        static_cast<NiStepFloatKey *>(pvResult)->SetTime(pkKey0[1].GetTime());
+    else
+        static_cast<NiStepFloatKey *>(pvResult)->SetTime(pkKey1[1].GetTime());
+}
+
+void NiStepFloatKey::Copy(NiAnimationKey *pkNewKey, const NiAnimationKey *pkOrigKey) {
+    pkNewKey->SetTime(pkOrigKey->GetTime());
+    pkNewKey[1].SetTime(pkOrigKey[1].GetTime());
+}
+
 void NiStepFloatKey::DeleteArray(NiAnimationKey *pkKeyArray) {
     if (pkKeyArray) {
         NiAnimationKey *rbx = &pkKeyArray[-1];
         MemoryManager::Instance().Deallocate(rbx);
     }
+}
+
+bool NiStepFloatKey::Insert(float fTime, NiAnimationKey *&pkKeys, unsigned int &uiNumKeys) {
+    unsigned int uiInsertAt = 0;
+    NiAnimationKey *pkOldKeys = pkKeys;
+    if (OkayToInsert(fTime, pkOldKeys, uiNumKeys, uiInsertAt, 8)) {
+        NiStepFloatKey *pkNewKeys = new NiStepFloatKey[uiNumKeys + 1];
+        unsigned int uiDestSize = static_cast<unsigned __int64>(uiNumKeys + 1) * 8;
+        BSmemcpy(pkNewKeys, uiDestSize, pkOldKeys, static_cast<unsigned __int64>(uiInsertAt) * 8);
+        if (uiNumKeys > uiInsertAt) {
+            unsigned int uiSize = static_cast<unsigned __int64>(uiNumKeys - uiInsertAt) * 8;
+            BSmemcpy(&pkNewKeys[uiInsertAt + 1], uiSize, &static_cast<NiStepFloatKey *>(pkOldKeys)[uiInsertAt], uiSize);
+        }
+        float f = GenInterpDefault(fTime, static_cast<NiFloatKey *>(pkOldKeys), STEPKEY, uiNumKeys, 8);
+        NiStepFloatKey *pkStepFloatKeys = &pkNewKeys[uiInsertAt];
+        pkStepFloatKeys->m_fTime = fTime;
+        pkStepFloatKeys->m_fValue = f;
+        uiNumKeys++;
+        delete[] pkOldKeys;
+        pkKeys = pkNewKeys;
+        return true;
+    }
+    return false;
+}
+
+NiAnimationKey *NiStepFloatKey::CreateFromStream(NiStream &stream, unsigned int uiNumKeys) {
+    NiStepFloatKey *pkStepFloatKeys = new NiStepFloatKey[uiNumKeys];
+    for (unsigned int ui = 0; ui < uiNumKeys; ++ui)
+        pkStepFloatKeys[ui].LoadBinary(stream);
+    return pkStepFloatKeys;
 }
 
 void NiStepFloatKey::LoadBinary(NiStream &stream) {

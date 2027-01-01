@@ -1,12 +1,8 @@
 {
 "2": {
 "??1MsgFormat@Scaleform@f4m_1421b6130@@QEAA@XZ": "??1MsgFormat@Scaleform@@UEAA@XZ",
-"??_7ResourceFormatter@Scaleform@f4m_1421b6a50@@6B@": "??_7ResourceFormatter@Scaleform@@6B@",
-"?BindNonPos@MsgFormat@Scaleform@f4m_1421b6a50@@AEAAXXZ": "?BindNonPos@MsgFormat@Scaleform@@AEAAXXZ",
 "?DAT_142eaf310@f4m_1421b6130@@3QBQEBXB": "??_7InitStruct@String@Scaleform@@6B@",
 "?DAT_142ec42b0@f4m_1421b6130@@3QBQEBXB": "??_7MsgFormat@Scaleform@@6B@",
-"?MakeString@MsgFormat@Scaleform@f4m_1421b6a50@@AEAAXXZ": "?MakeString@MsgFormat@Scaleform@@AEAAXXZ",
-"?NextFormatter@MsgFormat@Scaleform@f4m_1421b6a50@@AEAA_NXZ": "?NextFormatter@MsgFormat@Scaleform@@AEAA_NXZ",
 "?Scaleform_Memory_pGlobalHeap@f4m_1421b6130@@3PEAVMemoryHeap@Scaleform@1@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA"
 },
 "3": {
@@ -16,23 +12,6 @@
 "?SPrintF@Scaleform@f4m_1421ba250@@YA_KAEBUSink@MsgFormat@12@PEBDZZ": "?SPrintF@Scaleform@@YA_KAEBVSink@MsgFormat@1@PEBDZZ",
 "Scaleform_MsgFormat_FormatF": "?FormatF@MsgFormat@Scaleform@@QEAAXAEBVStringDataPtr@2@PEAD@Z",
 "Scaleform_MsgFormat_dtor": "??1MsgFormat@Scaleform@@UEAA@XZ"
-},
-"4": {
-"??$add@UNodeRef@?$HashNode@HVStringDataPtr@Scaleform@f4m_1421b9a30@@V?$FixedSizeHash@H@23@@Scaleform@f4m_1421b9a30@@@?$HashSetBase@U?$HashNode@HVStringDataPtr@Scaleform@f4m_1421b9a30@@V?$FixedSizeHash@H@23@@Scaleform@f4m_1421b9a30@@UNodeHashF@123@UNodeAltHashF@123@U?$AllocatorGH@H$01@23@V?$HashsetCachedNodeEntry@U?$HashNode@HVStringDataPtr@Scaleform@f4m_1421b9a30@@V?$FixedSizeHash@H@23@@Scaleform@f4m_1421b9a30@@UNodeHashF@123@@23@@Scaleform@f4m_1421b9a30@@AEAAXPEAXAEBUNodeRef@?$HashNode@HVStringDataPtr@Scaleform@f4m_1421b9a30@@V?$FixedSizeHash@H@23@@12@_K@Z": "??$add@UNodeRef@?$HashNode@HVStringDataPtr@Scaleform@@V?$FixedSizeHash@H@2@@Scaleform@@@?$HashSetBase@U?$HashNode@HVStringDataPtr@Scaleform@@V?$FixedSizeHash@H@2@@Scaleform@@UNodeHashF@12@UNodeAltHashF@12@U?$AllocatorGH@H$01@2@V?$HashsetCachedNodeEntry@U?$HashNode@HVStringDataPtr@Scaleform@@V?$FixedSizeHash@H@2@@Scaleform@@UNodeHashF@12@@2@@Scaleform@@AEAAXPEAXAEBUNodeRef@?$HashNode@HVStringDataPtr@Scaleform@@V?$FixedSizeHash@H@2@@1@_K@Z",
-"?GetNextToken@StringDataPtr@Scaleform@f4m_1421b9a30@@QEBA?AV123@D@Z": "?GetNextToken@StringDataPtr@Scaleform@@QEBA?AV12@D@Z",
-"?Parse@SwitchFormatter@Scaleform@f4m_1421b9a30@@UEAAXAEBVStringDataPtr@23@@Z": "?Parse@SwitchFormatter@Scaleform@@UEAAXAEBVStringDataPtr@2@@Z"
-},
-"5": {
-"?Scaleform_Memory_pGlobalHeap@@3PEAVMemoryHeap@Scaleform@@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",
-"__ImageBase": "_sub_140000000"
-},
-"6": {
-"?Scaleform_Memory_pGlobalHeap@@3PEAVMemoryHeap@Scaleform@@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",
-"__ImageBase": "_sub_140000000"
-},
-"7": {
-"?Scaleform_Memory_pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",
-"__ImageBase": "_sub_140000000"
 },
 "8": {
 "??0DoubleFormatter@Scaleform@f4m_1421b53b0@@QEAA@AEAVMsgFormat@12@N@Z": "??0DoubleFormatter@Scaleform@@QEAA@AEAVMsgFormat@1@N@Z",
@@ -46,14 +25,11 @@
 "??0ValueType@ResourceFormatter@Scaleform@f4m_1421b5e70@@QEAA@H@Z": "??0ValueType@ResourceFormatter@Scaleform@@QEAA@H@Z",
 "??0ValueType@ResourceFormatter@Scaleform@f4m_1421b5e90@@QEAA@HAEBVResouceProvider@23@@Z": "??0ValueType@ResourceFormatter@Scaleform@@QEAA@HAEBVResouceProvider@2@@Z",
 "?AddFormatterRecord@MsgFormat@Scaleform@f4m_1421b65e0@@QEAAXPEAVFormatter@23@_N@Z": "?AddFormatterRecord@MsgFormat@Scaleform@@AEAAXPEAVFormatter@2@_N@Z",
-"?AddStringRecord@MsgFormat@Scaleform@f4m_1421b66c0@@AEAAXAEBVStringDataPtr@23@@Z": "?AddStringRecord@MsgFormat@Scaleform@@AEAAXAEBVStringDataPtr@2@@Z",
 "?AddStringRecord@MsgFormat@Scaleform@f4m_1421b9580@@AEAAXAEBVStringDataPtr@23@@Z": "?AddStringRecord@MsgFormat@Scaleform@@AEAAXAEBVStringDataPtr@2@@Z",
 "?AppendSignCharLeft@LongFormatter@Scaleform@f4m_1421b6e50@@AEAAX_N@Z": "?AppendSignCharLeft@LongFormatter@Scaleform@@AEAAX_N@Z",
 "?AppendString@StringBuffer@Scaleform@f4m_1421b8990@@QEAAXPEBD_J@Z": "?AppendString@StringBuffer@Scaleform@@QEAAXPEBD_J@Z",
 "?AssignString@String@Scaleform@f4m_1421b8990@@QEAAXAEBUInitStruct@123@_K@Z": "?AssignString@String@Scaleform@@QEAAXAEBUInitStruct@12@_K@Z",
-"?Bind@MsgFormat@Scaleform@f4m_1421b69a0@@QEAAXPEAVFormatter@23@_N@Z": "?Bind@MsgFormat@Scaleform@@AEAAXPEAVFormatter@2@_N@Z",
 "?Convert@LongFormatter@Scaleform@f4m_1421b6e50@@UEAAXXZ": "?Convert@LongFormatter@Scaleform@@UEAAXXZ",
-"?Convert@ResourceFormatter@Scaleform@f4m_1421b70d0@@UEAAXXZ": "?Convert@ResourceFormatter@Scaleform@@UEAAXXZ",
 "?DAT_142eaf310@f4m_1421b54e0@@3PAEA": "??_7InitStruct@String@Scaleform@@6B@",
 "?DAT_142eaf310@f4m_1421b63f0@@3PAEA": "??_7InitStruct@String@Scaleform@@6B@",
 "?DAT_142eaf310@f4m_1421b6490@@3PAEA": "??_7InitStruct@String@Scaleform@@6B@",
@@ -110,31 +86,21 @@
 "?DAT_142ec4340@f4m_1421ba550@@3PADA": "??_C@_0BB@JGGOGLEG@0123456789ABCDEF?$AA@",
 "?DAT_142ec4358@f4m_1421ba550@@3PADA": "??_C@_0BB@JCEFLFJE@0123456789abcdef?$AA@",
 "?DecodeNextChar_Advance0@UTF8Util@Scaleform@f4m_1421b8900@@YAKPEAPEBD@Z": "?DecodeNextChar_Advance0@UTF8Util@Scaleform@@YAKPEAPEBD@Z",
-"?Evaluate@MsgFormat@Scaleform@f4m_1421b7220@@QEAAX_K@Z": "?Evaluate@MsgFormat@Scaleform@@AEAAX_K@Z",
 "?Evaluate@MsgFormat@Scaleform@f4m_1421b8990@@AEAAX_K@Z": "?Evaluate@MsgFormat@Scaleform@@AEAAX_K@Z",
-"?GetNextToken@StringDataPtr@Scaleform@f4m_1421b8c30@@QEBA?AV123@D@Z": "?GetNextToken@StringDataPtr@Scaleform@@QEBA?AV12@D@Z",
 "?GetNextToken@StringDataPtr@Scaleform@f4m_1421b9890@@QEBA?AV123@D@Z": "?GetNextToken@StringDataPtr@Scaleform@@QEBA?AV12@D@Z",
-"?GetNextToken@StringDataPtr@Scaleform@f4m_1421b9970@@QEBA?AV123@D@Z": "?GetNextToken@StringDataPtr@Scaleform@@QEBA?AV12@D@Z",
 "?GetNextToken@StringDataPtr@Scaleform@f4m_1421b9c50@@QEBA?AV123@D@Z": "?GetNextToken@StringDataPtr@Scaleform@@QEBA?AV12@D@Z",
 "?InitString@MsgFormat@Scaleform@f4m_1421b87f0@@UEBAXPEAD_K@Z": "?InitString@MsgFormat@Scaleform@@EEBAXPEAD_K@Z",
-"?IsSpace@Scaleform@f4m_1421b7220@@YA_NVStringDataPtr@12@@Z": "?IsSpace@Scaleform@@YA_NVStringDataPtr@1@@Z",
 "?IsSpace@Scaleform@f4m_1421b8900@@YA_NVStringDataPtr@12@@Z": "?IsSpace@Scaleform@@YA_NVStringDataPtr@1@@Z",
 "?MakeString@MsgFormat@Scaleform@f4m_1421b8990@@AEAAXXZ": "?MakeString@MsgFormat@Scaleform@@AEAAXXZ",
 "?NextFormatter@MsgFormat@Scaleform@f4m_1421b8b90@@QEAA_NXZ": "?NextFormatter@MsgFormat@Scaleform@@AEAA_NXZ",
-"?Parse@BoolFormatter@Scaleform@f4m_1421b8c30@@UEAAXAEBVStringDataPtr@23@@Z": "?Parse@BoolFormatter@Scaleform@@UEAAXAEBVStringDataPtr@2@@Z",
 "?Parse@MsgFormat@Scaleform@f4m_1421b9580@@QEAAXPEBD@Z": "?Parse@MsgFormat@Scaleform@@QEAAXPEBD@Z",
 "?Parse@ResourceFormatter@Scaleform@f4m_1421b9890@@UEAAXAEBVStringDataPtr@23@@Z": "?Parse@ResourceFormatter@Scaleform@@UEAAXAEBVStringDataPtr@2@@Z",
-"?Parse@StrFormatter@Scaleform@f4m_1421b9970@@UEAAXAEBVStringDataPtr@23@@Z": "?Parse@StrFormatter@Scaleform@@UEAAXAEBVStringDataPtr@2@@Z",
 "?ReadInteger@Scaleform@f4m_1421b9c50@@YAHAEAVStringDataPtr@12@HD@Z": "?ReadInteger@Scaleform@@YAHAEAVStringDataPtr@1@HD@Z",
 "?ReadInteger@Scaleform@f4m_1421b9d00@@YAHAEAVStringDataPtr@12@HD@Z": "?ReadInteger@Scaleform@@YAHAEAVStringDataPtr@1@HD@Z",
 "?ReadPrintFormat@NumericBase@Scaleform@f4m_1421b9d00@@IEAAXVStringDataPtr@23@@Z": "?ReadPrintFormat@NumericBase@Scaleform@@IEAAXVStringDataPtr@2@@Z",
 "?ReadWidth@NumericBase@Scaleform@f4m_1421b9d00@@IEAAXVStringDataPtr@23@@Z": "?ReadWidth@NumericBase@Scaleform@@IEAAXVStringDataPtr@2@@Z",
-"?ReplaceFormatter@MsgFormat@Scaleform@f4m_1421b8c30@@QEAA_NPEAVFormatter@23@0_N@Z": "?ReplaceFormatter@MsgFormat@Scaleform@@QEAA_NPEAVFormatter@2@0_N@Z",
 "?ReplaceFormatter@MsgFormat@Scaleform@f4m_1421b9890@@QEAA_NPEAVFormatter@23@0_N@Z": "?ReplaceFormatter@MsgFormat@Scaleform@@QEAA_NPEAVFormatter@2@0_N@Z",
-"?ReplaceFormatter@MsgFormat@Scaleform@f4m_1421b9970@@QEAA_NPEAVFormatter@23@0_N@Z": "?ReplaceFormatter@MsgFormat@Scaleform@@QEAA_NPEAVFormatter@2@0_N@Z",
-"?ReplaceFormatter@MsgFormat@Scaleform@f4m_1421ba090@@QEAA_NPEAVFormatter@23@0_N@Z": "?ReplaceFormatter@MsgFormat@Scaleform@@QEAA_NPEAVFormatter@2@0_N@Z",
 "?Reserve@?$ArrayDataBase@Vfmt_record@MsgFormat@Scaleform@f4m_1421b65e0@@U?$AllocatorGH_POD@Vfmt_record@MsgFormat@Scaleform@f4m_1421b65e0@@$01@34@UArrayDefaultPolicy@34@@Scaleform@f4m_1421b65e0@@QEAAXPEBX_K@Z": "?Reserve@?$ArrayDataBase@Vfmt_record@MsgFormat@Scaleform@@U?$AllocatorGH_POD@Vfmt_record@MsgFormat@Scaleform@@$01@3@UArrayDefaultPolicy@3@@Scaleform@@QEAAXPEBX_K@Z",
-"?Reserve@?$ArrayDataBase@Vfmt_record@MsgFormat@Scaleform@f4m_1421b66c0@@U?$AllocatorGH_POD@Vfmt_record@MsgFormat@Scaleform@f4m_1421b66c0@@$01@34@UArrayDefaultPolicy@34@@Scaleform@f4m_1421b66c0@@QEAAXPEBX_K@Z": "?Reserve@?$ArrayDataBase@Vfmt_record@MsgFormat@Scaleform@@U?$AllocatorGH_POD@Vfmt_record@MsgFormat@Scaleform@@$01@3@UArrayDefaultPolicy@3@@Scaleform@@QEAAXPEBX_K@Z",
 "?Reserve@?$ArrayDataBase@Vfmt_record@MsgFormat@Scaleform@f4m_1421b9580@@U?$AllocatorGH_POD@Vfmt_record@MsgFormat@Scaleform@f4m_1421b9580@@$01@34@UArrayDefaultPolicy@34@@Scaleform@f4m_1421b9580@@QEAAXPEBX_K@Z": "?Reserve@?$ArrayDataBase@Vfmt_record@MsgFormat@Scaleform@@U?$AllocatorGH_POD@Vfmt_record@MsgFormat@Scaleform@@$01@3@UArrayDefaultPolicy@3@@Scaleform@@QEAAXPEBX_K@Z",
 "?Reserve@StringBuffer@Scaleform@f4m_1421b8990@@QEAAX_K@Z": "?Reserve@StringBuffer@Scaleform@@QEAAX_K@Z",
 "?Scaleform_AppendCharLeft@f4m_1421b67b0@@YAPEADPEAD0I@Z": "Scaleform::AppendCharLeft",
@@ -182,7 +148,6 @@
 "?Scaleform_UnicodeSpaceBits@Scaleform@f4m_1421b8900@@3QBGB": "?UnicodeSpaceBits@Scaleform@@3QBGB",
 "?String_InitStruct_ctor@f4m_1421b54e0@@YAPEAUObject@1@PEAU21@@Z": "??0InitStruct@String@Scaleform@@QEAA@XZ",
 "?ULong2String@NumericBase@Scaleform@f4m_1421b6e50@@IEAAXPEADK_NI@Z": "?ULong2String@NumericBase@Scaleform@@IEAAXPEADK_NI@Z",
-"?ULong2String@NumericBase@Scaleform@f4m_1421ba4a0@@IEAAXPEADK_NI@Z": "?ULong2String@NumericBase@Scaleform@@IEAAXPEADK_NI@Z",
 "?ULongLong2String@NumericBase@Scaleform@f4m_1421b6e50@@IEAAXPEAD_K_NI@Z": "?ULongLong2String@NumericBase@Scaleform@@IEAAXPEAD_K_NI@Z",
 "?atoi_f@f4m_1421b9c50@@YAHPEBD@Z": "atoi",
 "?isdigit_f@f4m_1421b9c50@@YAHH@Z": "isdigit",

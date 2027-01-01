@@ -2,6 +2,7 @@
 #include "bscore/memorycontexttracker.h"
 #include "bscore/memorydefs.h"
 #include "bsdevices/xprefsettings.h"
+#include "bsmain/bscompoundfrustum.h"
 #include "bsmain/bscullingprocess.h"
 #include "bsmain/bsportalgraph.h"
 #include "bsshader/bsfadenode.h"
@@ -53,6 +54,15 @@ void AddToLight(BSTArray<NiPointer<NiAVObject>, BSTArrayHeapAllocator> *apTArray
 
 }  // namespace
 
+bool ShadowSceneNode::UpdateQueuedObjectLighting(BSFadeNode *apFadeNode, const ShadowSceneNode *apSceneNode, bool, const BSMultiBoundRoom *apRoom, const BSPortalSharedNode *apPortal,
+                                                 bool abLockLightAdd) {
+    return abLockLightAdd ? UpdateQueuedObjectLightingT<true>(apFadeNode, apSceneNode, apRoom, apPortal) : UpdateQueuedObjectLightingT<false>(apFadeNode, apSceneNode, apRoom, apPortal);
+}
+
+bool ShadowSceneNode::UpdateQueuedObjectLightingList(BSFadeNode *apFadeNode, const ShadowSceneNode *, LightListEntry *apLightList, bool, bool abLockLightAdd) {
+    return abLockLightAdd ? UpdateQueuedObjectLightingListT<true>(apFadeNode, apLightList) : UpdateQueuedObjectLightingListT<false>(apFadeNode, apLightList);
+}
+
 BSLight *ShadowSceneNode::GetLight(unsigned int apLight) const {
     return lLightList[apLight];
 }
@@ -75,3 +85,9 @@ void ShadowSceneNode::EnableTestLight(unsigned int auiIndex, NiCamera *apCamera,
 void ShadowSceneNode::ClearVisibilityData() {
     pBSPortalGraph = 0;
 }
+
+namespace {
+
+BSCompoundFrustum kTempFrustum;
+
+}  // namespace

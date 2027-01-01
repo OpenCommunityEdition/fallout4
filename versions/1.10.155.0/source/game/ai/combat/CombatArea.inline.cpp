@@ -180,6 +180,7 @@ template void BSTDerivedCreator<CombatAreaStandard, CombatObjectBase>::Destroy(C
 template void CombatBlackboardMember<CombatBlackboardMemberBase, BSTSet<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, ::BSTScatterTableDefaultHashPolicy>>::DestroyObject(void *) const;
 template void BSTArray<BSTTuple<CombatAreaHoldPosition::HOLD_AREA, CombatAreaHoldPosition::Area>, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 template BSTTuple<CombatAreaHoldPosition::HOLD_AREA, CombatAreaHoldPosition::Area> & BSTArray<BSTTuple<CombatAreaHoldPosition::HOLD_AREA, CombatAreaHoldPosition::Area>, BSTArrayHeapAllocator>::GetLast();
+template struct Emit<AITimeStamp (CombatState::*)(), &CombatState::GetLastAttackedTimeStamp>;
 template unsigned int CombatBlackboardMember<CombatBlackboardMemberBase, BSTSet<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, ::BSTScatterTableDefaultHashPolicy>>::GetObjectSize() const;
 template void CombatBlackboardMember<CombatBlackboardMemberBase, BSTSet<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, ::BSTScatterTableDefaultHashPolicy>>::LoadObject(BGSLoadGameBuffer *, void *) const;
 template void CombatBlackboardMember<CombatBlackboardMemberBase, BSTSet<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, ::BSTScatterTableDefaultHashPolicy>>::MergeObjects(void *, void const *) const;
@@ -188,7 +189,6 @@ template unsigned int CombatEventT<CombatActorKilledEvent>::QEventID();
 template unsigned int CombatEventT<CombatGroupMergedEvent>::QEventID();
 template unsigned int CombatEventT<CombatHoldPositionAreaInvalidatedEvent>::QEventID();
 template void CombatBlackboardMember<CombatBlackboardMemberBase, BSTSet<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, ::BSTScatterTableDefaultHashPolicy>>::SaveObject(BGSSaveGameBuffer *, void *) const;
-template struct Emit<AITimeStamp (CombatState::*)(), &CombatState::GetLastAttackedTimeStamp>;
 
 #ifdef BETAVERSION
 template void CombatBlackboardUtilities::DisplayDebugText<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>>(CombatDebugText const &, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> const &);

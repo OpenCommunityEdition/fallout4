@@ -1,10 +1,21 @@
+#include "bscore/bscoremessage.h"
 #include "bsmenu/components/bsgfxshaderfxtarget.h"
 #include "game/interface/hud/hudactorvaluemeterbase.h"
+#include "game/interface/hud/hudmodes.h"
 #include "scaleform/gfx/gfx_player.h"
 #include "shared/ai/actorvalue.h"
 
 namespace HUDMenuUtils { float CalculatePercentRelativeToAdjustedMaximumValue(const ActorValueInfo &); }
 namespace UIUtils { void PlayMenuSound(const char *); }
+
+HUDActorValueMeterBase::HUDActorValueMeterBase(const ActorValueInfo &arInfo, const Scaleform::GFx::Value &arFlashObject,
+                                               const char *apMemberName, const HUDModeInitParams &arInitParams)
+    : HUDMeter(arFlashObject, apMemberName, arInitParams), MeterBarInternal_mc(BarMC.GetMember("MeterBarInternal_mc")), pActorValue(&arInfo),
+      MeterBarFlashing(false) {
+    AddFunction(mustDeref(this), &HUDActorValueMeterBase::onBarFlashedDark, BSFixedStringCS("onBarFlashedDark"), MeterBarInternal_mc);
+    AddFunction(mustDeref(this), &HUDActorValueMeterBase::onBarFlashedBright, BSFixedStringCS("onBarFlashedBright"), MeterBarInternal_mc);
+    AddFunction(mustDeref(this), &HUDActorValueMeterBase::onBarFlashingDone, BSFixedStringCS("onBarFlashingDone"), MeterBarInternal_mc);
+}
 
 float HUDActorValueMeterBase::CalculatePercent() {
     return HUDMenuUtils::CalculatePercentRelativeToAdjustedMaximumValue(*GetValueInfo());

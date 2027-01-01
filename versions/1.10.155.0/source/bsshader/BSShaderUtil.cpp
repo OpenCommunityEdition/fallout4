@@ -1,22 +1,37 @@
 #include <directxmath.h>
+#include "bscore/memorymanager.h"
 #include "bsgraphics/bsgraphicsstate.h"
 #include "bsmain/bscullingprocess.h"
 #include "bsmain/bsgeometrylistcullingprocess.h"
 #include "bsmain/bsmultibound.h"
+#include "bsmain/bsmultiboundshape.h"
 #include "bsmain/xinisetting.h"
 #include "bsshader/bsshaderaccumulator.h"
 #include "bsshader/bsshadermanager.h"
 #include "bsshader/bsshaderproperty.h"
 #include "bsshader/bsshaderutil.h"
 #include "bsshader/bsshaderutil.local.h"
+#include "bsshader/shaders/bseffectshaderproperty.h"
+#include "bsshader/shaders/bsgrassshaderproperty.h"
+#include "bsshader/shaders/bslightingshaderproperty.h"
+#include "bssystem/bsfixedstring.h"
 #include "gamebryo/corelibs/nimain/bsgeometry.h"
+#include "gamebryo/corelibs/nimain/bstrishape.h"
 #include "gamebryo/corelibs/nimain/nialphaproperty.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/nicamera.h"
 #include "gamebryo/corelibs/nimain/nicolor.h"
 #include "gamebryo/corelibs/nimain/nicullingprocess.h"
 #include "gamebryo/corelibs/nimain/niflags.h"
+#include "gamebryo/corelibs/nimain/ninode.h"
+#include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
+#include "gamebryo/corelibs/nimain/niproperty.h"
+#include "gamebryo/corelibs/nimain/nirtti.h"
+#include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "gamebryo/corelibs/nimain/nitarray.h"
+#include "gamebryo/corelibs/nimain/nitcollection.h"
+#include "gamebryo/corelibs/nimain/nitimecontroller.h"
 #include "gamebryo/corelibs/nimain/nitransform.h"
 #include "gamebryo/gamebryoenums.h"
 
@@ -36,6 +51,25 @@ void BSShaderUtil::RecursiveSetPropertyWireframe(NiAVObject *apObject, bool abWi
 bool BSShaderUtil::GetMultiBoundVisibleAgainstActiveOccluders(const NiPoint3 &akViewPoint, NiCullingProcess &akCuller,
                                                               BSMultiBound *apMultiBound) {
     return GetMultiBoundVisibleAgainstActiveOccluders(akViewPoint, akCuller, apMultiBound->QShape());
+}
+
+NiColorA BSShaderUtil::GetMultiBoundDebugColor(NiCullingProcess &akCuller, BSMultiBound *apMultiBound) {
+    bool bfrust = apMultiBound->QShape()->WithinFrustum(akCuller.GetFrustumPlanes());
+    BSMultiBoundShape *pShape = apMultiBound->QShape();
+    if (!pShape->QCullResult()) {
+        bool boccvis = GetMultiBoundVisibleAgainstActiveOccluders(akCuller.GetCamera()->GetWorldLocation(), akCuller, pShape);
+        if (bfrust) {
+            if (boccvis) {
+                apMultiBound->QShape()->SetCullResult(BSMultiBoundShape::BS_CULL_VISIBLE);
+                return BSMultiBoundShape::DebugVisColors[1];
+            }
+            apMultiBound->QShape()->SetCullResult(BSMultiBoundShape::BS_CULL_OCCLUDED);
+            return BSMultiBoundShape::DebugVisColors[3];
+        }
+        apMultiBound->QShape()->SetCullResult(BSMultiBoundShape::BS_CULL_CULLED);
+        return BSMultiBoundShape::DebugVisColors[2];
+    }
+    return BSMultiBoundShape::DebugVisColors[pShape->QCullResult()];
 }
 
 void BSShaderUtil::CullCollectedObjects(BSGeometryListCullingProcess &aListCuller, BSCullingProcess &aCuller) {
@@ -127,12 +161,33 @@ DoSetProjectedUVColor::DoSetProjectedUVColor(const NiColorA &arColor) : rColor(a
 
 DoSetProjectedUVData::DoSetProjectedUVData(const NiColorA &arParams, const NiColorA &arColor) : rParams(arParams), rColor(arColor) {}
 
+namespace {
+
+BSVisit::BSVisitControl SetModelSpaceProjectionFlag(NiAVObject *apAVObject) {
+    if ((static_cast<BSGeometry *>(apAVObject)->QProperty(1)
+        && static_cast<BSGeometry *>(apAVObject)->QProperty(1)->IsExactKindOf(&BSLightingShaderProperty::ms_RTTI))
+        || (static_cast<BSGeometry *>(apAVObject)->QProperty(1)
+        && static_cast<BSGeometry *>(apAVObject)->QProperty(1)->IsExactKindOf(&BSGrassShaderProperty::ms_RTTI))) {
+        if (static_cast<BSGeometry *>(apAVObject)->QProperty(1))
+            static_cast<BSGeometry *>(apAVObject)->QShaderProperty()->SetFlag(0x17, true);
+    }
+    return BSVisit::Continue;
+}
+
+}  // namespace
+
 void BSShaderUtil::GetD3DFromNi(DirectX::XMFLOAT4X4 &kD3D, const NiTransform &kNi) {
     GetD3DFromNi(kD3D, kNi.m_Rotate, kNi.m_Translate, kNi.m_fScale);
 }
 
 void BSShaderUtil::GetD3DTransposeFromNi(DirectX::XMFLOAT4X4 &kD3D, const NiTransform &kNi) {
     GetD3DTransposeFromNi(kD3D, kNi.m_Rotate, kNi.m_Translate, kNi.m_fScale);
+}
+
+bool CanObjectMerge(const BSTriShape *apTrishape) {
+    if (!apTrishape)
+        return false;
+    return static_cast<BSShaderProperty *>(apTrishape->QProperty(1))->QShader() == 8;
 }
 
 #ifdef BETAVERSION
@@ -148,3 +203,25 @@ void GetVertexDeclText(unsigned __int64 auiVertDecl, char *apOutDesc, unsigned i
 #endif
 
 }  // namespace BSGraphics
+
+namespace {
+
+BSFixedString UndoTintExtraTag("UTNT");
+
+}  // namespace
+
+void BSShaderUtil::AddNoLightingPropertyRecurse(NiAVObject *apObject) {
+    BSGeometry *pgeom = apObject->IsGeometry();
+    if (pgeom && !pgeom->QProperty(1)) {
+        BSEffectShaderProperty *pshaderProperty = new BSEffectShaderProperty;
+        pgeom->AttachProperty(pshaderProperty);
+    }
+    NiNode *pnode = apObject->IsNode();
+    if (pnode) {
+        for (unsigned int i = 0; i < pnode->GetArrayCount(); ++i) {
+            NiAVObject *pchild = pnode->GetAt(i);
+            if (pchild)
+                AddNoLightingPropertyRecurse(pchild);
+        }
+    }
+}

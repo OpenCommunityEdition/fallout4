@@ -1124,21 +1124,6 @@ BSTDerivedCreator_PathingDoor *BSTDerivedCreator_scalar_deleting_destructor(BSTD
 }
 }   // namespace f4m_1407793f0
 
-// @f4 0x142a65630
-// `anonymous namespace'::`dynamic initializer for 'ExpensivePathingDoorDO_SC''   pathingdoor.cpp:39
-namespace f4m_142a65640 {
-extern unsigned char DAT_145a06740[];
-void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
-void atexit_f(void (*)());
-void destroy_ExpensivePathingDoorDO_SC();
-
-void init_ExpensivePathingDoorDO_SC()
-{
-    BGSDefaultObject_ctor(DAT_145a06740, "ExpensivePathingDoor_DO", 4, "Keyword that marks a door as expensive to path through");
-    atexit_f(destroy_ExpensivePathingDoorDO_SC);
-}
-}   // namespace f4m_142a65640
-
 // @f4 0x142a656e0
 // `dynamic initializer for 'registerPathingDoor''   pathingdoor.cpp:33
 namespace f4m_142a656f0 {
@@ -1237,17 +1222,6 @@ void destroy_HandleEntries()
     }
 }
 }   // namespace f4m_142bbe070
-
-// @f4 0x142bbe0f0
-// `anonymous namespace'::`dynamic atexit destructor for 'ExpensivePathingDoorDO_SC''
-namespace f4m_142bbe100 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char DAT_145a06740;
-void BGSDefaultObject_dtor(void *object);
-
-void destroy_ExpensivePathingDoorDO_SC() { BGSDefaultObject_dtor(&DAT_145a06740); }
-}   // namespace f4m_142bbe100
 
 // @f4 0x142bbe150
 // `dynamic atexit destructor for 'registerPathingDoor''

@@ -88,6 +88,8 @@ void CombatUnreachableTarget::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) cons
     fTimeStamp.SaveGame(apSaveGameBuffer);
 }
 
+UnreachableLocation::UnreachableLocation() : Location(NiPoint3::ZERO, nullptr), fTimeStamp(0.0f) {}
+
 UnreachableLocation::UnreachableLocation(const BGSWorldLocation &aLocation, float afTimeStamp) : Location(aLocation),
                                          fTimeStamp(afTimeStamp) {}
 

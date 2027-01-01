@@ -21,29 +21,10 @@
 "3": {
 "?calcTimeDeltaAdjustedGain@hkbUtils@f4m_1418831c0@@SAMMMM@Z": "?calcTimeDeltaAdjustedGain@hkbUtils@@SAMMMM@Z"
 },
-"4": {
-"?DAT_142c49dd8@@3MA": "__real@40490fdb",
-"?coeff0_f@@3T__m128@@B": "coeff0",
-"?coeff1_f@@3T__m128@@B": "coeff1",
-"?coeff2_f@@3T__m128@@B": "coeff2",
-"?coeff3_f@@3T__m128@@B": "coeff3",
-"?coeff4_f@@3T__m128@@B": "coeff4",
-"?hkMath_hkSse_floatHalf@hkMath@@3QBHB": "?hkSse_floatHalf@hkMath@@3QBHB",
-"?hkMath_hkSse_floatOne@hkMath@@3QBHB": "?hkSse_floatOne@hkMath@@3QBHB",
-"?hkMath_hkSse_floatThree@hkMath@@3QBHB": "?hkSse_floatThree@hkMath@@3QBHB",
-"?hkMath_hkSse_piOver2@hkMath@@3QBHB": "?hkSse_piOver2@hkMath@@3QBHB",
-"?hkMath_hkSse_signMask@hkMath@@3QBHB": "?hkSse_signMask@hkMath@@3QBHB",
-"?linearLimit_f@@3T__m128@@B": "linearLimit"
-},
-"5": {
-"?hkClassMember_getStructClass@@YAPEBVhkClass@@PEBVhkClassMember@@@Z": "?getStructClass@hkClassMember@@QEBAAEBVhkClass@@XZ",
-"?hkSingleton_s_instance@@3PEAVhkBuiltinTypeRegistry@@EA": "?s_instance@?$hkSingleton@VhkBuiltinTypeRegistry@@@@2PEAVhkBuiltinTypeRegistry@@EA"
-},
 "6": {
 "?applyIdMap@hkbUtils@f4m_141882fb0@@SAXPEBVhkbSymbolIdMap@2@AEBV?$hkPointerMap@H_NUhkContainerHeapAllocator@@@@AEAV4@_N@Z": "?applyIdMap@hkbUtils@@SAXPEBVhkbSymbolIdMap@@AEBV?$hkPointerMap@H_NUhkContainerHeapAllocator@@@@AEAV3@_N@Z",
 "?collectActiveNodes@hkbUtils@f4m_141882210@@SAXAEBVhkbContext@2@AEAV?$hkArray@PEAUhkbNodeInfo@f4m_141882210@@UhkContainerHeapAllocator@2@@2@@Z": "?collectActiveNodes@hkbUtils@@SAXAEBVhkbContext@@AEAV?$hkArray@PEAUhkbNodeInfo@@UhkContainerHeapAllocator@@@@@Z",
 "?collectActiveNodesInternal@hkbUtils@f4m_141882210@@CAXAEBVhkbContext@2@PEAVhkbNode@2@AEAV?$hkArray@PEAUhkbNodeInfo@f4m_141882210@@UhkContainerHeapAllocator@2@@2@@Z": "?collectActiveNodesInternal@hkbUtils@@CAXAEBVhkbContext@@PEAVhkbNode@@AEAV?$hkArray@PEAUhkbNodeInfo@@UhkContainerHeapAllocator@@@@@Z",
-"?copyMapToArray@hkbUtils@f4m_1418830b0@@SAXAEBV?$hkPointerMap@H_NUhkContainerHeapAllocator@@@@AEAV?$hkArray@FUhkContainerHeapAllocator@@@@@Z": "?copyMapToArray@hkbUtils@@SAXAEBV?$hkPointerMap@H_NUhkContainerHeapAllocator@@@@AEAV?$hkArray@FUhkContainerHeapAllocator@@@@@Z",
 "?getNodeClone@hkbBehaviorGraph@f4m_141882210@@QEBAPEAVhkbNode@2@PEAV32@@Z": "?getNodeClone@hkbBehaviorGraph@@QEBAPEAVhkbNode@@PEAV2@@Z",
 "?hkArrayUtil_reserveMore@f4m_141883470@@YAXPEAXPEAUObject@1@H@Z": "?_reserveMore@hkArrayUtil@@SAXAEAVhkMemoryAllocator@@PEAXH@Z",
 "?hkContainerHeapAllocator_s_alloc@f4m_1418821c0@@3PAEA": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",

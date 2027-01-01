@@ -58,55 +58,6 @@ void TESObjectSTATData::LoadFrom(const BSStreamer::ScrapStreamer& arStreamer)
 }
 }   // namespace f4m_140346230
 
-// @f4 0x140346410
-// TESObjectSTAT::~TESObjectSTAT   tesobjectstat.cpp:75
-namespace f4m_140346420 {
-extern "C" void* DAT_142c7e688;
-extern "C" void* DAT_142c7e9c8;
-extern "C" void* DAT_142c7ea28;
-extern "C" void* DAT_142c7ea68;
-extern "C" void* DAT_142c4bf38;
-extern "C" void BGSPropertySheet_dtor(void* self);
-extern "C" void BGSModelMaterialSwap_dtor(void* self);
-extern "C" void TESBoundObject_dtor(void* self);
-
-struct RefCounted_140346420 {
-    uint8_t unk00[0x30];
-    volatile long refCount;
-};
-
-struct Cls_140346420 {
-    void* vtbl00;
-    uint8_t unk08[0x60];
-    void* vtbl68;
-    uint8_t unk70[0x38];
-    void* vtbl_a8;
-    uint8_t unk_b0[8];
-    void* vtbl_b8;
-    uint8_t unk_c0[8];
-    void* unk_c8;
-};
-
-extern "C" void TESObjectSTAT_dtor(Cls_140346420* self)
-{
-    self->vtbl00 = &DAT_142c7e688;
-    self->vtbl68 = &DAT_142c7e9c8;
-    self->vtbl_a8 = &DAT_142c7ea28;
-    self->vtbl_b8 = &DAT_142c7ea68;
-    RefCounted_140346420* rc = static_cast<RefCounted_140346420*>(self->unk_c8);
-    if (rc != nullptr) {
-        if (_InterlockedDecrement(&rc->refCount) == 0) {
-            void** vtbl = *reinterpret_cast<void***>(rc);
-            reinterpret_cast<void(*)(void*, int)>(vtbl[0])(rc, 1);
-        }
-    }
-    self->vtbl_b8 = &DAT_142c4bf38;
-    BGSPropertySheet_dtor(&self->vtbl_a8);
-    BGSModelMaterialSwap_dtor(&self->vtbl68);
-    TESBoundObject_dtor(self);
-}
-}   // namespace f4m_140346420
-
 // @f4 0x1403464b0
 // TESObjectSTAT::Load   tesobjectstat.cpp:83
 namespace f4m_1403464c0 {
@@ -555,19 +506,6 @@ BaseFormComponent* __fastcall GetComponentsTESObjectSTAT_f(TESForm* apForm, unsi
     return nullptr;
 }
 }   // namespace f4m_140346970
-
-// @f4 0x1429c64a0
-// `anonymous namespace'::`dynamic initializer for 'STATregister''   tesobjectstat.cpp:59
-namespace f4m_1429c64b0 {
-extern unsigned char DAT_1458e3d50[];
-void RegisterComponentAccessFunction_ctor(void*, unsigned char, void (*)());
-void GetComponentsTESObjectSTAT_f();
-
-void init_STATregister()
-{
-    RegisterComponentAccessFunction_ctor(DAT_1458e3d50, 0x24, GetComponentsTESObjectSTAT_f);
-}
-}   // namespace f4m_1429c64b0
 
 // @f4 0x1429c64c0
 // `anonymous namespace'::`dynamic initializer for 'sStaticFactory''   tesobjectstat.cpp:56

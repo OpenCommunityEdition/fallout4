@@ -3,10 +3,19 @@
 #include "havok/physics2012/dynamics/world/util/hkpworldmemoryutil.h"
 #include "havok/source/physics2012/dynamics/world/hkpworld.h"
 
-hkpSimulation::~hkpSimulation() {}
+hkpSimulation::~hkpSimulation() {
+}
 
 void hkpSimulation::setFrameTimeMarker(float afValue) {
     m_simulateUntilTime = afValue + m_currentTime;
+}
+
+bool hkpSimulation::isSimulationAtMarker() {
+    return m_currentTime == m_simulateUntilTime;
+}
+
+bool hkpSimulation::isSimulationAtPsi() const {
+    return m_currentPsiTime == m_currentTime;
 }
 
 void hkpSimulation::checkDeltaTimeIsOk(float afValue) {}

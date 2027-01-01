@@ -105,24 +105,6 @@ BSEyeCenterExtraData* BSEyeCenterExtraData_Construct(BSEyeCenterExtraData* data,
 }
 }   // namespace f4m_1428a2a20
 
-// @f4 0x142b4f650
-// `dynamic initializer for 'BSEyeCenterExtraData::Key''   bseyecenterextradata.cpp:76
-namespace f4m_142b4f660 {
-class BSFixedString;
-
-extern BSFixedString BSEyeCenterExtraData_Key;
-extern BSFixedString* BSFixedString_ctor(BSFixedString* string, const char* text);
-extern int atexit_f(void (*callback)());
-extern void destroy_Key();
-
-// src: The initializer's string literal supplies the name.
-void InitializeECEDFixedString()
-{
-    BSFixedString_ctor(&BSEyeCenterExtraData_Key, "ECED");
-    atexit_f(destroy_Key);
-}
-}   // namespace f4m_142b4f660
-
 // @f4 0x142b4f680
 // `dynamic initializer for 'BSEyeCenterExtraData::ms_RTTI''   bseyecenterextradata.cpp:20
 namespace f4m_142b4f690 {
@@ -138,14 +120,3 @@ void init_ms_RTTI()
     NiRTTI_ctor(&BSEyeCenterExtraData_ms_RTTI, "BSEyeCenterExtraData", &NiFloatsExtraData_ms_RTTI);
 }
 }   // namespace f4m_142b4f690
-
-// @f4 0x142c0b6c0
-// `dynamic atexit destructor for 'BSEyeCenterExtraData::Key''
-namespace f4m_142c0b6d0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char BSEyeCenterExtraData_Key;
-void BSFixedString_dtor(void *object);
-
-void destroy_Key() { BSFixedString_dtor(&BSEyeCenterExtraData_Key); }
-}   // namespace f4m_142c0b6d0

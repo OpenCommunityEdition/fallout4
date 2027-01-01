@@ -43,6 +43,14 @@ void NiBezPosKey::RegisterSupportedFunctions(NiAnimationKey::KeyContent eContent
     NiAnimationKey::ms_inserts[eType + eContent * 3 * 2] = Insert;
 }
 
+bool NiBezPosKey::Equal(const NiAnimationKey &key0, const NiAnimationKey &key1) {
+    bool bResult = NiPosKey::Equal(key0, key1);
+    if (!bResult)
+        return bResult;
+    return static_cast<const NiBezPosKey &>(key0).m_InTan == static_cast<const NiBezPosKey &>(key1).m_InTan
+        && static_cast<const NiBezPosKey &>(key0).m_OutTan == static_cast<const NiBezPosKey &>(key1).m_OutTan;
+}
+
 void NiBezPosKey::Copy(NiAnimationKey *pkNewKey, const NiAnimationKey *pkOrigKey) {
     *static_cast<NiBezPosKey *>(pkNewKey) = *static_cast<const NiBezPosKey *>(pkOrigKey);
 }

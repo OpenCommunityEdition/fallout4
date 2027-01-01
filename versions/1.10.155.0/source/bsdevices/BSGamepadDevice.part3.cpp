@@ -91,44 +91,6 @@ void ThumbstickDirectionHandler::HandleThumbstickEvent(float afPollDelta, float 
 }
 }   // namespace f4m_141b2e020
 
-// @f4 0x141b2e150
-// ThumbstickDirectionHandler::ShouldSendRepeatEvent   bsgamepaddevice.cpp:245
-namespace f4m_141b2e160 {
-extern uint32_t DAT_143846600;
-extern float DAT_142c48d60;
-
-struct Target
-{
-    float value;
-    float minValue;
-    float maxValue;
-    uint8_t unknown00c[0x4];
-    uint32_t count;
-};
-
-bool ThumbstickDirectionHandler_ShouldSendRepeatEvent(Target* object, float threshold)
-{
-    float current = object->value;
-    if (threshold > current)
-    {
-        float factor;
-        if (DAT_143846600 > 0)
-        {
-            ++object->count;
-            float ratio = (float)object->count / (float)DAT_143846600;
-            factor = ratio < DAT_142c48d60 ? ratio : DAT_142c48d60;
-        }
-        else
-        {
-            factor = DAT_142c48d60;
-        }
-        object->value = (object->maxValue - object->minValue) * factor + object->minValue + current;
-        return true;
-    }
-    return false;
-}
-}   // namespace f4m_141b2e160
-
 // @f4 0x141b2e3f0
 // BSGamepadDevice::ProcessThumbstickValue   bsgamepaddevice.cpp:103
 namespace f4m_141b2e400 {

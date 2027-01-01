@@ -9,7 +9,6 @@
 "bhkCharacterController_SetShapeType": "?SetShapeType@bhkCharacterController@@QEAAXW4SHAPE_TYPES@@@Z"
 },
 "3": {
-"?AdjustMovingBumpedObjectImpl@bhkBipedOrientationController@f4m_141dd5e60@@EEAAXAEAVbhkCharacterController@2@AEBVhkVector4f@@MAEAV4@@Z": "?AdjustMovingBumpedObjectImpl@bhkBipedOrientationController@@EEAAXAEAVbhkCharacterController@@AEBVhkVector4f@@MAEAV3@@Z",
 "DAT_142e42ae8": "??_7bhkICharOrientationController@@6B@",
 "DAT_142e45458": "??_7bhkBipedOrientationController@@6B@",
 "DAT_1465434b0": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VbhkBipedOrientationController@@U?$BSTSingletonSDMOpStaticBuffer@VbhkBipedOrientationController@@@@@@@@CAAEAPEAVbhkBipedOrientationController@@XZ@4PEAV3@EA",

@@ -6,12 +6,10 @@
 "3": {
 "?DAT_142ea79a0@f4m_141f7eab0@@3T__m128@@B": "hkVector4fComparison_maskToComparison+0x80",
 "?DAT_143828470@f4m_141f7eab0@@3T__m128@@A": "?g_vectorfConstants@@3QBT__m128@@B+0x20",
-"?flagTransformRead@hclTransformSetUsageTracker@f4m_141f7e9f0@@QEAAXIIW4Component@hclTransformSetUsage@2@@Z": "?flagTransformRead@hclTransformSetUsageTracker@@QEAAXIIW4Component@hclTransformSetUsage@@@Z",
 "?hclBonePlanesConstraintSet_apply@f4m_141f7ea60@@YAXPEAX000M_N@Z": "?apply@hclBonePlanesConstraintSet@@UEBAXPEAVhclSimClothInstance@@PEBVhclClothInstance@@HM_N@Z",
 "?hclBonePlanesConstraintSet_applyBonePlanes@f4m_141f7ea60@@YAXPEAX000M@Z": "??$applyBonePlanes@VPreserveVelocityFunctor@hclConstraintSet@@@hclBonePlanesConstraintSet@@QEBAXPEAVhclSimClothInstance@@PEBVhclClothInstance@@HM@Z",
 "?hclBonePlanesConstraintSet_applyBonePlanes_2@PlaneConstraintSet@f4m_141f7eab0@@QEAAXPEAUParticleState@2@PEAUSimulationInput@2@PEAXM@Z": "??$applyBonePlanes@VEmptyFunctor@hclConstraintSet@@@hclBonePlanesConstraintSet@@QEBAXPEAVhclSimClothInstance@@PEBVhclClothInstance@@HM@Z",
 "?hclBonePlanesConstraintSet_applyBonePlanes_2@f4m_141f7ea60@@YAXPEAX000M@Z": "??$applyBonePlanes@VEmptyFunctor@hclConstraintSet@@@hclBonePlanesConstraintSet@@QEBAXPEAVhclSimClothInstance@@PEBVhclClothInstance@@HM@Z",
-"?hclBonePlanesConstraintSet_getTransformSetUsage@Obj_141f7e9f0@f4m_141f7e9f0@@QEAAXPEAVhclTransformSetUsageTracker@2@@Z": "?getTransformSetUsage@hclBonePlanesConstraintSet@@UEBAXAEAVhclTransformSetUsageTracker@@@Z",
 "hclConstraintSet_ctor": "??0hclConstraintSet@@QEAA@W4hclConstraintSetType@@@Z"
 }
 }

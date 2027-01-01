@@ -161,57 +161,6 @@ void BGSProcedureEatExecState_Process(void *object, void *input) {
 }
 }   // namespace f4m_1406cbfb0
 
-// @f4 0x1406cc000
-// BGSProcedureEatExecState::SaveGame   bgsprocedureeat.cpp:377
-namespace f4m_1406cc010 {
-extern "C" void BGSSaveGameBuffer_SaveFormID(void* self, void* data, uint32_t a);
-extern "C" void BGSSaveGameBuffer_ExpandBuffer(void* self, uint32_t count);
-
-struct Cls_1406cc010 {
-    uint8_t unk00[8];
-    void* unk08;
-    uint32_t unk10;
-    uint8_t unk14;
-    uint8_t unk15;
-};
-
-struct Buf_1406cc010 {
-    uint8_t unk00[8];
-    uint8_t* data;
-    uint32_t capacity;
-    uint32_t unk14;
-};
-
-extern "C" void BGSProcedureEatExecState_SaveGame(Cls_1406cc010* self, Buf_1406cc010* buf)
-{
-    BGSSaveGameBuffer_SaveFormID(buf, self->unk08, 0);
-
-    uint32_t edi = buf->unk14 + 4;
-    uint32_t ebp = self->unk10;
-    if (edi > buf->capacity) {
-        BGSSaveGameBuffer_ExpandBuffer(buf, edi);
-    }
-    *reinterpret_cast<uint32_t*>(buf->data + buf->unk14) = ebp;
-    buf->unk14 = edi;
-
-    uint8_t b1 = self->unk14;
-    ++edi;
-    if (edi > buf->capacity) {
-        BGSSaveGameBuffer_ExpandBuffer(buf, edi);
-    }
-    buf->data[buf->unk14] = b1;
-    buf->unk14 = edi;
-
-    uint8_t b2 = self->unk15;
-    ++edi;
-    if (edi > buf->capacity) {
-        BGSSaveGameBuffer_ExpandBuffer(buf, edi);
-    }
-    buf->data[buf->unk14] = b2;
-    buf->unk14 = edi;
-}
-}   // namespace f4m_1406cc010
-
 // @f4 0x1406cc0b0
 // BGSProcedureEatExecState::LoadGame   bgsprocedureeat.cpp:387
 namespace f4m_1406cc0c0 {

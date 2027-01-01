@@ -20,7 +20,6 @@
 "?BSShaderProperty_dtor@f4m_14287c330@@YAXPEAUObject@1@@Z": "??1BSShaderProperty@@UEAA@XZ",
 "?BSShaderProperty_ms_RTTI@f4m_142b4df00@@3UTypeInfo@1@A": "?ms_RTTI@BSShaderProperty@@2VNiRTTI@@B",
 "?BSSkyShaderProperty_CopyMembers@f4m_14287bf40@@YAH_J0@Z": "?CopyMembers@BSSkyShaderProperty@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z",
-"?BSSkyShaderProperty_ForEachTexture@f4m_14287c620@@YAHPEAUSkyShaderProperty@1@PEAVSkyTextureVisitor@1@@Z": "?ForEachTexture@BSSkyShaderProperty@@UEAAHAEAVForEachVisitor@BSShaderProperty@@@Z",
 "?BSSkyShaderProperty_dtor@f4m_14287c330@@YAXPEAUObject@1@@Z": "??1BSSkyShaderProperty@@UEAA@XZ",
 "?BSSkyShaderProperty_dtor@f4m_14287c690@@YAXPEAXH@Z": "??1BSSkyShaderProperty@@UEAA@XZ",
 "?BSSkyShaderProperty_ms_RTTI@f4m_142b4df00@@3UTypeRegistration@1@A": "?ms_RTTI@BSSkyShaderProperty@@2VNiRTTI@@B",

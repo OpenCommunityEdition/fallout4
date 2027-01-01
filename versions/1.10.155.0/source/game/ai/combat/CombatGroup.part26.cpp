@@ -10363,15 +10363,3 @@ bool CombatStrengthActorData::UpdateCombatStrength(const BSScrapArray<CombatStre
     return (pCombatActor->m_flags & 1) != 0;
 }
 }   // namespace f4m_14103d050
-
-// @f4 0x142ab8f80
-// `anonymous namespace'::`dynamic initializer for 'usCombatClusterShapeIDConst''   combatgroup.cpp:201
-namespace f4m_142ab8f90 {
-extern unsigned short usCombatClusterShapeIDConst_f;
-unsigned short CombatObjectBase_GenerateClassType(const char*);
-
-void init_usCombatClusterShapeIDConst()
-{
-    usCombatClusterShapeIDConst_f = CombatObjectBase_GenerateClassType("Combat Cluster Shape");
-}
-}   // namespace f4m_142ab8f90

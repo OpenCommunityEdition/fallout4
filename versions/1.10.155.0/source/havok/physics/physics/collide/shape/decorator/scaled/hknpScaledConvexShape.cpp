@@ -1,9 +1,12 @@
+#include "havok/common/base/math/vector/hkvector4f.h"
+#include "havok/common/base/object/hkreferencedobject.h"
 #include "havok/common/base/types/geometry/hkgeometry.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/physics/physics/collide/shape/decorator/scaled/hknpscaledconvexshape.local.h"
 #include "havok/source/physics/physics/collide/query/collector/hknpcollisionquerycollector.h"
 #include "havok/source/physics/physics/collide/query/hknpcollisionquery.h"
 #include "havok/source/physics/physics/collide/query/hknpcollisionresult.h"
+#include "havok/source/physics/physics/collide/shape/convex/hknpconvexshape.h"
 #include "havok/source/physics/physics/collide/shape/decorator/hknpdecoratorshape.h"
 #include "havok/source/physics/physics/collide/shape/decorator/scaled/hknpscaledconvexshape.h"
 #include "havok/source/physics/physics/collide/shape/hknpshape.h"
@@ -65,6 +68,14 @@ hkResult hknpScaledConvexShapeBase::buildSurfaceGeometry(const hknpShape::BuildS
                                                          hkGeometry *apGeometry) const {
     return hknpShapeUtil::createConvexHullGeometry(*this, arBuildSurfaceGeometryConfig.m_radiusMode, apGeometry, 0xFFFF);
 }
+
+hknpScaledConvexShape::hknpScaledConvexShape(const hknpConvexShape *childShape, const hkVector4f &scale,
+    hknpShape::ScaleMode mode) : hknpScaledConvexShapeBase(childShape, scale, mode) {
+    const_cast<hknpShape *>(m_coreShape)->addReference();
+}
+
+hknpScaledConvexShape::hknpScaledConvexShape(hkFinishLoadedObjectFlag aFinishLoadedObjectFlag) :
+                                             hknpScaledConvexShapeBase(aFinishLoadedObjectFlag) {}
 
 hknpShapeSignals *hknpScaledConvexShape::getMutationSignals() {
     return &m_mutationSignals;

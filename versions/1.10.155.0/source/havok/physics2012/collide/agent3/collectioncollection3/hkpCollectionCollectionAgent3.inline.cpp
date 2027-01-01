@@ -24,6 +24,7 @@ template hk1AxisSweep::AabbInt * hkAllocateStack<hk1AxisSweep::AabbInt>(int, cha
 
 template void hkDeallocateStack<hk1AxisSweep::AabbInt>(hk1AxisSweep::AabbInt *, int);
 
+
 template void hkAlgorithm::quickSort<hk1AxisSweep::AabbInt>(hk1AxisSweep::AabbInt *, int);
 template void hkAlgorithm::quickSort<hk1AxisSweep::AabbInt, hkAlgorithm::less<hk1AxisSweep::AabbInt>>(hk1AxisSweep::AabbInt *, int, hkAlgorithm::less<hk1AxisSweep::AabbInt>);
 

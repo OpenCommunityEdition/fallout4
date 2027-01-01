@@ -39,6 +39,7 @@ class __declspec(dllexport) hkIntVector;
 #include "havok/geometry/internal/datastructures/dynamictree/hkcddynamictreestorages.h"
 #include "havok/physics/internal/collide/shape/composite/compound/dynamic/hknpdynamiccompoundshape.local.h"
 #include "havok/physics/internal/collide/shape/composite/compound/hknpcompoundshapeinternals.h"
+#include "havok/physics/physics/collide/query/dispatcher/hknpcollisionquerydispatcher.h"
 #include "havok/physics/physics/collide/shape/composite/compound/hknpcompoundshape.h"
 #include "havok/physics/physics/collide/shape/composite/compound/hknpshapeinstance.h"
 #include "havok/physics/physics/collide/shape/hknpshapeutil.h"
@@ -59,7 +60,6 @@ class __declspec(dllexport) hkIntVector;
 #include "havok/source/physics/physics/collide/shape/hknpshapetype.h"
 #include "havok/source/physics/physics/collide/shape/hknpshapeutil.h"
 #include "havok/source/physics/physics/hknptypes.h"
-#include "havok/physics/physics/collide/query/dispatcher/hknpcollisionquerydispatcher.h"
 
 // A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
 template <class Class, class Type>

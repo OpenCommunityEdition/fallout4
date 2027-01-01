@@ -16,21 +16,6 @@
 "?setup@hkbFootIkModifier@f4m_141eda1d0@@AEAAXAEBVhkbContext@2@AEBVhkaSkeleton@2@@Z": "?setup@hkbFootIkModifier@@AEAAXAEBVhkbContext@@AEBVhkaSkeleton@@@Z",
 "hkContainerHeapAllocator_s_alloc": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A"
 },
-"3": {
-"?hkVector4f_setRotatedDir@@YAXPEAVhkVector4f@@AEBVhkQuaternionf@@AEBV1@@Z": "?setRotatedDir@hkVector4f@@QEAAXAEBVhkQuaternionf@@AEBV1@@Z",
-"?hkVector4f_setRotatedInverseDir@@YAXPEAVhkVector4f@@AEBVhkQuaternionf@@AEBV1@@Z": "?setRotatedInverseDir@hkVector4f@@QEAAXAEBVhkQuaternionf@@AEBV1@@Z",
-"?hkVector4f_setTransformedPos@@YAXPEAVhkVector4f@@AEBVhkQsTransformf@@AEBV1@@Z": "?setTransformedPos@hkVector4f@@QEAAXAEBVhkQsTransformf@@AEBV1@@Z",
-"?hkaFootPlacementIkSolver_doFootPlacement@@YAXPEAVhkaFootPlacementIkSolver@@PEBXPEAXPEAVhkaPose@@@Z": "?doFootPlacement@hkaFootPlacementIkSolver@@QEAAXAEBUInput@1@AEAUOutput@1@AEAVhkaPose@@@Z",
-"?hkaPose_accessBoneLocalSpace@@YAAEAVhkQsTransformf@@PEAVhkaPose@@H@Z": "?accessBoneLocalSpace@hkaPose@@QEAAAEAVhkQsTransformf@@H@Z",
-"?hkaPose_accessUnsyncedPoseLocalSpace@@YAAEAV?$hkArray@VhkQsTransformf@@UhkContainerHeapAllocator@@@@PEAVhkaPose@@@Z": "?accessUnsyncedPoseLocalSpace@hkaPose@@QEAAAEAV?$hkArray@VhkQsTransformf@@UhkContainerHeapAllocator@@@@XZ",
-"?hkaPose_calculateBoneModelSpace@@YAAEBVhkQsTransformf@@PEBVhkaPose@@H@Z": "?calculateBoneModelSpace@hkaPose@@AEBAAEBVhkQsTransformf@@H@Z",
-"?hkaPose_getSyncedPoseLocalSpace@@YAAEBV?$hkArray@VhkQsTransformf@@UhkContainerHeapAllocator@@@@PEBVhkaPose@@@Z": "?getSyncedPoseLocalSpace@hkaPose@@QEBAAEBV?$hkArray@VhkQsTransformf@@UhkContainerHeapAllocator@@@@XZ",
-"?hkbContext_getWorldUpWS@@YAAEBVhkVector4f@@PEBVhkbContext@@@Z": "?getWorldUpWS@hkbContext@@QEBAAEBVhkVector4f@@XZ",
-"?hkbFootIkModifier_adjustHipOrientation@@YAXPEAVhkbFootIkModifier@@AEBVhkbContext@@AEAVhkbGeneratorOutput@@AEAVhkaPose@@AEBVhkVector4f@@M@Z": "?adjustHipOrientation@hkbFootIkModifier@@AEAAXAEBVhkbContext@@AEAVhkbGeneratorOutput@@AEAVhkaPose@@AEBVhkVector4f@@M@Z",
-"?hkbFootIkModifier_alignWorldFromModelUpWithGroundNormal@@YAXPEAVhkbFootIkModifier@@AEBVhkbContext@@AEBVhkVector4f@@AEAVhkbGeneratorOutput@@M@Z": "?alignWorldFromModelUpWithGroundNormal@hkbFootIkModifier@@AEAAXAEBVhkbContext@@AEBVhkVector4f@@AEAVhkbGeneratorOutput@@M@Z",
-"?hkbFootIkModifier_setup@@YAXPEAVhkbFootIkModifier@@PEBVhkbContext@@PEBVhkaSkeleton@@@Z": "?setup@hkbFootIkModifier@@AEAAXAEBVhkbContext@@AEBVhkaSkeleton@@@Z",
-"?hkbLodUtils_initPoseFromPartialPoseLocal@@YAXPEAVhkbGeneratorOutput@@PEBVhkaSkeleton@@PEBXPEAVhkQsTransformf@@H@Z": "?initPoseFromPartialPoseLocal@hkbLodUtils@@SAXAEBVhkbGeneratorOutput@@PEBVhkaSkeleton@@AEBVhkbGeneratorPartitionInfo@@PEAVhkQsTransformf@@H@Z"
-},
 "4": {
 "?computePlaneNormal@hkbFootIkModifier@f4m_141edbe40@@AEAA_NQEBVhkVector4f@@HAEBV3@AEAV3@@Z": "?computePlaneNormal@hkbFootIkModifier@@AEAA_NQEBVhkVector4f@@HAEBV2@AEAV2@@Z"
 },
@@ -61,7 +46,6 @@
 "?alignWorldFromModelUpWithGroundNormal@hkbFootIkModifier@f4m_141edac00@@QEAAXAEBVhkbContext@2@AEBVhkVector4f@@AEAVhkbGeneratorOutput@2@M@Z": "?alignWorldFromModelUpWithGroundNormal@hkbFootIkModifier@@AEAAXAEBVhkbContext@@AEBVhkVector4f@@AEAVhkbGeneratorOutput@@M@Z",
 "?computeGroundNormal@hkbFootIkModifier@f4m_141edac00@@AEAAXAEBVhkbContext@2@AEBVhkQsTransformf@@AEBVhkVector4f@@AEAV5@@Z": "?computeGroundNormal@hkbFootIkModifier@@AEAAXAEBVhkbContext@@AEBVhkQsTransformf@@AEBVhkVector4f@@AEAV4@@Z",
 "?cos_141ed8840@hkMath@f4m_141ed8840@@YAMM@Z": "hkMath::cos",
-"?deactivate@hkbFootIkModifier@f4m_141ed9190@@UEAAXAEBVhkbContext@2@@Z": "?deactivate@hkbFootIkModifier@@UEAAXAEBVhkbContext@@@Z",
 "?findBindingByMemberPath@hkbVariableBindingSet@f4m_141ed9250@@QEBAPEBUBinding@12@PEBD@Z": "?findBindingByMemberPath@hkbVariableBindingSet@@QEBAPEBUBinding@1@PEBD@Z",
 "?getNodeTemplate@hkbBehaviorGraph@f4m_141ed9080@@QEBAPEAVhkbNode@2@PEBV32@@Z": "?getNodeTemplate@hkbBehaviorGraph@@QEBAPEAVhkbNode@@PEBV2@@Z",
 "?hkArrayBase_copy@f4m_141edd590@@YAXPEAULeg@hkbFootIkModifier@1@PEBU231@H@Z": "?copy@?$hkArrayBase@ULeg@hkbFootIkModifier@@@@SAXPEAULeg@hkbFootIkModifier@@PEBU23@H@Z",

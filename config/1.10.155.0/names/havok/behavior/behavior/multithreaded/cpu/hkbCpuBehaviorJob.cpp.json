@@ -2,12 +2,6 @@
 "2": {
 "?computeChildren@hkbCpuBehaviorJob@f4m_141fafb60@@CAXAEAVhkbGenerateNodesJob@2@AEAVGenerateWorkingData@hkbBehaviorGraph@2@PEAUhkbNodePartitionInfoInternal@2@PEAFHH@Z": "?computeChildren@hkbCpuBehaviorJob@@CAXAEAVhkbGenerateNodesJob@@AEAVGenerateWorkingData@hkbBehaviorGraph@@PEAUhkbNodePartitionInfoInternal@@PEAFHH@Z"
 },
-"3": {
-"?hkbBehaviorGraph_getNumAttributes@@YAHPEBVhkbBehaviorGraph@@@Z": "?getNumAttributes@hkbBehaviorGraph@@QEBAHXZ"
-},
-"4": {
-"hkbFootIkDriver_getInternalLegData": "?getInternalLegData@hkbFootIkDriver@@QEBAAEBV?$hkArray@UInternalLegData@hkbFootIkDriver@@UhkContainerHeapAllocator@@@@XZ"
-},
 "5": {
 "?DAT_142dba830@@3QBDB": "??_C@_02KCAKIFL@lt?$AA@",
 "?hkMonitorStream_m_instance@@3KA": "?hkMonitorStream__m_instance@@3V?$hkThreadLocalData@PEAVhkMonitorStream@@@@A"

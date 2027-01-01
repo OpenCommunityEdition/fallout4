@@ -615,6 +615,7 @@ template bool Scaleform::ConstructorMov<Scaleform::Ptr<Scaleform::GFx::ASInterva
 template bool Scaleform::Render::Rect<float>::IsNormal() const;
 template bool Scaleform::List<Scaleform::GFx::DrawingContext, Scaleform::GFx::DrawingContext>::IsNull(Scaleform::GFx::DrawingContext const *) const;
 template bool Scaleform::Render::Rect<float>::IsNull() const;
+template struct Emit<bool (Scaleform::Render::DrawableImageContext::*)() const, &Scaleform::Render::DrawableImageContext::IsShutdownComplete>;
 template bool Scaleform::GFx::LogBase<Scaleform::GFx::StateBagImpl>::IsVerboseActionErrors() const;
 template float Scaleform::Render::Point3<float>::Magnitude() const;
 template void Scaleform::Render::Point3<float>::Normalize();
@@ -684,7 +685,6 @@ template void Scaleform::Render::Matrix3x4<float>::ViewLH(Scaleform::Render::Poi
 template void Scaleform::Render::Matrix3x4<float>::ViewRH(Scaleform::Render::Point3<float> const &, Scaleform::Render::Point3<float> const &, Scaleform::Render::Point3<float> const &);
 template void Scaleform::HashSetBase<Scaleform::GFx::StateBagImpl::StatePtr, Scaleform::GFx::StateBagImpl::StatePtrHashOp, Scaleform::GFx::StateBagImpl::StatePtrHashOp, Scaleform::AllocatorGH<Scaleform::GFx::StateBagImpl::StatePtr, 2>, Scaleform::HashsetCachedEntry<Scaleform::GFx::StateBagImpl::StatePtr, Scaleform::GFx::StateBagImpl::StatePtrHashOp>>::setRawCapacity(void *, unsigned __int64);
 template void Scaleform::HashSetBase<Scaleform::Ptr<Scaleform::Render::Font>, Scaleform::FixedSizeHash<Scaleform::Ptr<Scaleform::Render::Font>>, Scaleform::FixedSizeHash<Scaleform::Ptr<Scaleform::Render::Font>>, Scaleform::AllocatorGH<Scaleform::Ptr<Scaleform::Render::Font>, 2>, Scaleform::HashsetCachedEntry<Scaleform::Ptr<Scaleform::Render::Font>, Scaleform::FixedSizeHash<Scaleform::Ptr<Scaleform::Render::Font>>>>::setRawCapacity(void *, unsigned __int64);
-template struct Emit<bool (Scaleform::Render::DrawableImageContext::*)() const, &Scaleform::Render::DrawableImageContext::IsShutdownComplete>;
 
 // Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
 #pragma inline_depth(0)

@@ -3242,27 +3242,6 @@ void* init_MaxKeyValue_6(void) {
 }
 }   // namespace f4m_142a6c610
 
-// @f4 0x142a6c650
-// `dynamic initializer for 'DeferredSceneRemovalA''   bgssynchronizedanimationmanager.cpp:573
-namespace f4m_142a6c660 {
-// dynamic initializer for 'DeferredSceneRemovalA'  // src: PDB 1.10.155
-
-extern unsigned char DeferredSceneRemovalA_f[];
-extern unsigned char DAT_145a588c8[];
-
-void BSTArrayBase_ctor(__int64);    // BSTArrayBase::BSTArrayBase
-void BSTArrayHeapAllocator_ctor(__int64);    // BSTArrayHeapAllocator::BSTArrayHeapAllocator
-__int64 atexit_f(__int64); // register an atexit callback
-void destroy_DeferredSceneRemovalA();           // dynamic atexit destructor for 'DeferredSceneRemovalA'
-
-__int64 init_DeferredSceneRemovalA()
-{
-    BSTArrayHeapAllocator_ctor((__int64)DeferredSceneRemovalA_f);
-    BSTArrayBase_ctor((__int64)DAT_145a588c8);
-    return atexit_f((__int64)destroy_DeferredSceneRemovalA);
-}
-}   // namespace f4m_142a6c660
-
 // @f4 0x142a6c690
 // `dynamic initializer for 'SyncAnimData''   bgssynchronizedanimationmanager.cpp:272
 namespace f4m_142a6c6a0 {
@@ -3304,45 +3283,6 @@ void destroy_MaxKeyValue_12()
 {
 }
 }   // namespace f4m_142bc2910
-
-// @f4 0x142bc2910
-// `dynamic atexit destructor for 'DeferredSceneRemovalA''
-namespace f4m_142bc2920 {
-extern "C" {
-extern BSTArrayHeapAllocator DeferredSceneRemovalA_f;
-extern uint32_t DAT_145a588c8;
-void BSTArrayBase_dtor(void* ptr);
-void BSTArrayHeapAllocator_dtor(void* ptr);
-}
-
-// A reference-counted element held by the global array. The virtual release
-// routine is the first entry of its vtable; the count sits just after it.
-struct RefCounted {
-    virtual void Release(uint32_t arg) = 0;
-    volatile long refCount;
-};
-
-void destroy_DeferredSceneRemovalA() {
-    if (DeferredSceneRemovalA_f.data) {
-        uint32_t count = DAT_145a588c8;
-        if (count) {
-            RefCounted** elements = static_cast<RefCounted**>(DeferredSceneRemovalA_f.data);
-            for (uint32_t i = 0; i < count; ++i) {
-                RefCounted* element = elements[i];
-                if (element) {
-                    if (_InterlockedDecrement(&element->refCount) == 0) {
-                        element->Release(1);
-                    }
-                }
-            }
-        }
-        DeferredSceneRemovalA_f.Deallocate();
-        DAT_145a588c8 = 0;
-    }
-    BSTArrayBase_dtor(&DAT_145a588c8);
-    BSTArrayHeapAllocator_dtor(&DeferredSceneRemovalA_f);
-}
-}   // namespace f4m_142bc2920
 
 // @f4 0x142bc2990
 // `dynamic atexit destructor for 'SyncAnimData''

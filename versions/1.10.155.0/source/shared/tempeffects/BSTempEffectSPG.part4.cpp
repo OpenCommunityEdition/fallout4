@@ -155,60 +155,6 @@ void BSTempEffectSPG_FadeOutSPG(unsigned __int64 auiArg0, float afArg1)
 }
 }   // namespace f4m_140737620
 
-// @f4 0x1407376c0
-// BSTempEffectSPG::SaveGame   bstempeffectspg.cpp:195
-namespace f4m_1407376d0 {
-extern "C" void BSTempEffect_SaveGame(void* self);
-extern "C" void BGSSaveGameBuffer_SaveFormID(void* self, void* data, uint32_t count);
-extern "C" void BGSSaveGameBuffer_ExpandBuffer(void* self, uint32_t count);
-
-struct Src_1407376d0 {
-    uint8_t unk00[0x30];
-    void* unk30;
-    uint8_t unk38[8];
-    float f40;
-    float f44;
-    uint8_t b48;
-};
-
-struct Dst_1407376d0 {
-    uint8_t unk00[8];
-    uint8_t* data;
-    uint32_t capacity;
-    uint32_t size;
-};
-
-extern "C" void BSTempEffectSPG_SaveGame(Src_1407376d0* self, Dst_1407376d0* dst)
-{
-    BSTempEffect_SaveGame(self);
-    BGSSaveGameBuffer_SaveFormID(dst, self->unk30, 0);
-
-    uint32_t idx = dst->size + 4;
-    float f0 = self->f40;
-    if (idx > dst->capacity) {
-        BGSSaveGameBuffer_ExpandBuffer(dst, idx);
-    }
-    *reinterpret_cast<float*>(dst->data + dst->size) = f0;
-    dst->size = idx;
-
-    idx += 4;
-    float f1 = self->f44;
-    if (idx > dst->capacity) {
-        BGSSaveGameBuffer_ExpandBuffer(dst, idx);
-    }
-    *reinterpret_cast<float*>(dst->data + dst->size) = f1;
-    dst->size = idx;
-
-    uint8_t b = self->b48;
-    idx += 1;
-    if (idx > dst->capacity) {
-        BGSSaveGameBuffer_ExpandBuffer(dst, idx);
-    }
-    *(dst->data + dst->size) = b;
-    dst->size = idx;
-}
-}   // namespace f4m_1407376d0
-
 // @f4 0x140737780
 // BSTempEffectSPG::LoadGame   bstempeffectspg.cpp:207
 namespace f4m_140737790 {
@@ -647,48 +593,6 @@ void BSTempEffectSPG::KeepVisible()
 }
 }   // namespace f4m_1407379b0
 
-// @f4 0x1407385f0
-// ConcreteTempEffectFactory<BSTempEffectSPG,6>::Create   bstempeffect.h:104
-namespace f4m_140738600 {
-struct Result1;
-
-struct Result1
-{
-	void** pVtable;
-	char pad08[0x28];
-	unsigned __int64 u30;
-	unsigned __int64 u38;
-	unsigned __int64 u40;
-	unsigned char u48;
-};
-
-extern unsigned int DAT_1438cce00;
-extern MemoryManager DAT_1438cc980;
-extern void* DAT_142cfdc18[];
-void MemoryManager_UpdateInitState(void*, void*);
-void BSTempEffect_ctor(Result1*, unsigned int, float);
-
-Result1* ConcreteTempEffectFactory_Create()
-{
-	if (DAT_1438cce00 != 2)
-	{
-	MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-	}
-	Result1* r1 = static_cast<Result1*>(DAT_1438cc980.Allocate(0x50, 0, false));
-	if (r1)
-	{
-	BSTempEffect_ctor(r1, 0, 0.0f);
-	r1->pVtable = DAT_142cfdc18;
-	r1->u30 = 0;
-	r1->u38 = 0;
-	r1->u40 = 0;
-	r1->u48 = 0;
-	return r1;
-	}
-	return r1;
-}
-}   // namespace f4m_140738600
-
 // @f4 0x142a64100
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
 namespace f4m_142a64110 {
@@ -728,37 +632,6 @@ void init_MaxKeyValue_5()
 }
 }   // namespace f4m_142a64130
 
-// @f4 0x142a64130
-// `dynamic initializer for 'BSTempEffectSPG::ms_RTTI''   bstempeffectspg.cpp:43
-namespace f4m_142a64140 {
-struct TypeRegistration;
-struct TypeInfo;
-extern TypeRegistration BSTempEffectSPG_ms_RTTI;
-extern TypeInfo BSTempEffect_ms_RTTI;
-void NiRTTI_ctor(TypeRegistration* registration, const char* name, TypeInfo* info);
-
-// Registers the BSTempEffectSPG type by name.  src: STRING "BSTempEffectSPG"
-void init_ms_RTTI()
-{
-    NiRTTI_ctor(&BSTempEffectSPG_ms_RTTI, "BSTempEffectSPG", &BSTempEffect_ms_RTTI);
-}
-}   // namespace f4m_142a64140
-
-// @f4 0x142a64220
-// `anonymous namespace'::`dynamic initializer for 'sSPGTempEffectFactory''   bstempeffectspg.cpp:48
-namespace f4m_142a64230 {
-extern unsigned char DAT_143743c08[];
-void ITempEffectFactory_RegisterFactory(unsigned char, void*);
-void atexit_f(void (*)());
-void destroy_sSPGTempEffectFactory();
-
-void init_sSPGTempEffectFactory()
-{
-    ITempEffectFactory_RegisterFactory(6, DAT_143743c08);
-    atexit_f(destroy_sSPGTempEffectFactory);
-}
-}   // namespace f4m_142a64230
-
 // @f4 0x142bbd4e0
 // `dynamic atexit destructor for 'BSTempEffectSPG::AllEffectsMap''
 namespace f4m_142bbd4f0 {
@@ -789,20 +662,3 @@ void destroy_MaxKeyValue_5()
 {
 }
 }   // namespace f4m_142bbd5a0
-
-// @f4 0x142bbd5a0
-// `anonymous namespace'::`dynamic atexit destructor for 'sSPGTempEffectFactory''
-namespace f4m_142bbd5b0 {
-extern unsigned char DAT_142c5afb8[];
-extern unsigned char DAT_142cfde00[];
-extern void* DAT_143743c08;
-void ITempEffectFactory_UnregisterFactory(unsigned char);
-
-void* destroy_sSPGTempEffectFactory()
-{
-    DAT_143743c08 = DAT_142cfde00;
-    ITempEffectFactory_UnregisterFactory(6);
-    DAT_143743c08 = DAT_142c5afb8;
-    return DAT_142c5afb8;
-}
-}   // namespace f4m_142bbd5b0

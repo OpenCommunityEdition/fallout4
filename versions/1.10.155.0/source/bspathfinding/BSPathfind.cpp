@@ -74,6 +74,13 @@ FindClosestOpenEdgeFunctor::FindClosestOpenEdgeFunctor(const NiPoint3 &arCenter,
 
 FindClosestOpenEdgeFunctor::~FindClosestOpenEdgeFunctor() {}
 
+bool FindClosestOpenEdgeFunctor::GetClosestEdge(BSNavmeshEdgeLocation &arOutEdgeLocation) const {
+    bool bret = fClosestEdgeDistSqr < fRadius * fRadius;
+    if (bret)
+        arOutEdgeLocation = ClosestEdgeLocation;
+    return bret;
+}
+
 SortIntersectingEdgesFunctor::~SortIntersectingEdgesFunctor() {}
 
 }  // namespace

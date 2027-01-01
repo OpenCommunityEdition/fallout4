@@ -8,6 +8,7 @@ namespace BShkbUtils { class __declspec(dllexport) GraphInspectionFunctor; }
 class __declspec(dllexport) IAnimationEventDataForEachFunctor;
 namespace BSResource { struct __declspec(dllexport) ID; }
 class __declspec(dllexport) IRaceSubGraphDataFunctor;
+namespace BSResource { struct __declspec(dllexport) Info; }
 namespace BSResource { class __declspec(dllexport) Location; }
 namespace BSResource { class __declspec(dllexport) LooseFileLocation; }
 class __declspec(dllexport) NiPoint2;
@@ -62,6 +63,7 @@ class __declspec(dllexport) BoundAnimationData;
 class __declspec(dllexport) BSFixedString;
 struct __declspec(dllexport) CONDITION_ITEM_DATA;
 class __declspec(dllexport) BGSAction;
+class __declspec(dllexport) SpeedSampledAnimationSpeedContour;
 class __declspec(dllexport) BGSBodyPart;
 class __declspec(dllexport) ActionOutput;
 class __declspec(dllexport) NiMatrix3;
@@ -91,6 +93,7 @@ class __declspec(dllexport) hkMemoryRouter;
 #include <xmmintrin.h>
 #include "bsanimation/animationclipdatasingleton.h"
 #include "bsanimation/animationspeedinformation.h"
+#include "bsanimation/animationspeedinformationconcreteclasses.h"
 #include "bsanimation/animationstancedata.h"
 #include "bsanimation/bsanimationdbdata.h"
 #include "bsanimation/bsanimationgraphdata.h"
@@ -162,6 +165,7 @@ class __declspec(dllexport) hkMemoryRouter;
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nipoint4.h"
 #include "gamebryo/corelibs/nimain/niquaternion.h"
+#include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nitcollection.h"
 #include "gamebryo/corelibs/nimain/nitlargearray.h"
 #include "gamebryo/corelibs/nisystem/nibinaryloadsave.h"
@@ -1443,6 +1447,7 @@ template struct Emit<int (*)(float), &FloatToIntCeil>;
 template struct Emit<float (*)(float), &FloatTrim>;
 template void BSResource::EntryDBBase<BSResource::EntryDBTraits<BShkbHkxDB::DBTraits, BSResource::EntryDB<BShkbHkxDB::DBTraits>>>::FlushReleaseQueue();
 template void BSResource::EntryDB<BShkbHkxDB::DBTraits>::FlushReleases(bool);
+template void BSResource::EntryDBBase<BSResource::EntryDBTraits<BShkbHkxDB::DBTraits, BSResource::EntryDB<BShkbHkxDB::DBTraits>>>::ForceLoadEntry(BSResource::Entry<BSAnimationDBData *, BSResource::EntryDBTraits<BShkbHkxDB::DBTraits, BSResource::EntryDB<BShkbHkxDB::DBTraits>>::CArgs> *, BSResource::IEntryDB &);
 template bool BSTHashMapBase<BSTHashMapTraits<BSFixedString, short, BSTDefaultScrapScatterTable<BSFixedString, short>>>::GetAt(BSFixedString const &, short &) const;
 template bool BSTHashMapBase<BSTHashMapTraits<BSFixedString, unsigned short, BSTDefaultScrapScatterTable<BSFixedString, unsigned short>>>::GetAt(BSFixedString const &, unsigned short &) const;
 template bool BSTHashMapBase<BSTHashMapTraits<BSFixedString, int, BSTDefaultScatterTable<BSFixedString, int>>>::GetAt(BSFixedString const &, int &) const;
@@ -1500,6 +1505,7 @@ template unsigned short * BSTInterpolatorData<NiQuaternion>::GetTimeDataRW() con
 template struct Emit<BGSVoiceType * (TESActorBaseData::*)() const, &TESActorBaseData::GetVoiceType>;
 template struct Emit<NiMatrix3 & (*)(NiMatrix3 &, const hkRotationf &), &HK2NI>;
 template struct Emit<NiQuaternion & (*)(NiQuaternion &, const hkQuaternionf &), &HK2NI>;
+template struct Emit<NiPoint3 & (*)(NiPoint3 &, const hkVector4f &), &HK2NINS>;
 template unsigned int BSTScatterTableDefaultHashPolicy<SubgraphIdentifier>::Hash(SubgraphIdentifier const &) const;
 template unsigned int BSTScatterTableDefaultHashPolicy<unsigned __int64>::Hash(unsigned __int64 const &) const;
 template BSTScatterTableEntry<BSFixedString, short, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, short, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, short, ::BSTScatterTableDefaultKVStorage>>, 8>>::HashToEntry(BSTScatterTableEntry<BSFixedString, short, ::BSTScatterTableDefaultKVStorage> *, unsigned int);
@@ -1700,6 +1706,7 @@ template struct Emit<unsigned int (AnimationClipDataSingleton::ClipGeneratorOutp
 template char * BSTInterpolatorData<NiPoint3>::QPtr() const;
 template char * BSTInterpolatorData<NiQuaternion>::QPtr() const;
 template struct Emit<void * (MemoryManager::AutoScrapBuffer::*)() const, &MemoryManager::AutoScrapBuffer::QPtr>;
+template struct Emit<const NiPointer<TESObjectREFR> & (ActionInput::*)() const, &ActionInput::QRef>;
 template BSTBTreePolicy<BSFixedString, BSFixedString, BSTScrapSet<BSFixedString>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node * BSTBTreePolicy<BSFixedString, BSFixedString, BSTScrapSet<BSFixedString>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node::QRightEntryNode(unsigned int) const;
 template unsigned int BSTHashMapBase<BSTHashMapTraits<BSFixedString, BSTTuple<float, bool>, BSTDefaultScrapScatterTable<BSFixedString, BSTTuple<float, bool>>>>::QSize() const;
 template unsigned int BSTHashMapBase<BSTHashMapTraits<BSFixedString, BSTTuple<hkRefPtr<hkbAnimationBindingWithTriggers>, BSFixedString>, BSTDefaultScrapScatterTable<BSFixedString, BSTTuple<hkRefPtr<hkbAnimationBindingWithTriggers>, BSFixedString>>>>::QSize() const;
@@ -1904,6 +1911,7 @@ template BSTArrayIterator<BSTSmartPointer<AnimationSpeedContour, ::BSTSmartPoint
 template BSTArrayConstIterator<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *, BSResource::EntryDBTraits<BShkbHkxDB::DBTraits, BSResource::EntryDB<BShkbHkxDB::DBTraits>>::CArgs>, BSResource::EntryDB<BShkbHkxDB::DBTraits>>> BSTArray<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *, BSResource::EntryDBTraits<BShkbHkxDB::DBTraits, BSResource::EntryDB<BShkbHkxDB::DBTraits>>::CArgs>, BSResource::EntryDB<BShkbHkxDB::DBTraits>>, BSTArrayHeapAllocator>::begin() const;
 template BSTArrayConstIterator<BSFixedString> BSTArray<BSFixedString, BSTSmallArrayHeapAllocator<8>>::begin() const;
 template BSTArrayConstIterator<BSFixedString> BSTArray<BSFixedString, BSTArrayHeapAllocator>::begin() const;
+template BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, BSFixedString, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BSFixedString, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator BSTHashMapBase<BSTHashMapTraits<BSFixedString, BSFixedString, BSTDefaultScatterTable<BSFixedString, BSFixedString>>>::begin() const;
 template BSTObjectArena<BSTTuple<BSFixedString, BSFixedString>, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<BSTTuple<BSFixedString, BSFixedString>, BSTObjectArenaScrapAlloc, 32>::begin() const;
 template BSTObjectArena<BSTTuple<BSFixedString, AnimationClipDataSingleton::AnimationClipData>, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<BSTTuple<BSFixedString, AnimationClipDataSingleton::AnimationClipData>, BSTObjectArenaScrapAlloc, 32>::begin() const;
 template BSTObjectArena<AnimationSpeedInformationTypes::AnimationStateAdjustment, BSTObjectArenaScrapAlloc, 16>::Iterator BSTObjectArena<AnimationSpeedInformationTypes::AnimationStateAdjustment, BSTObjectArenaScrapAlloc, 16>::begin() const;
@@ -1933,6 +1941,7 @@ template BSTArrayIterator<BSTSmartPointer<AnimationSpeedContour, ::BSTSmartPoint
 template BSTArrayConstIterator<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *, BSResource::EntryDBTraits<BShkbHkxDB::DBTraits, BSResource::EntryDB<BShkbHkxDB::DBTraits>>::CArgs>, BSResource::EntryDB<BShkbHkxDB::DBTraits>>> BSTArray<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *, BSResource::EntryDBTraits<BShkbHkxDB::DBTraits, BSResource::EntryDB<BShkbHkxDB::DBTraits>>::CArgs>, BSResource::EntryDB<BShkbHkxDB::DBTraits>>, BSTArrayHeapAllocator>::end() const;
 template BSTArrayConstIterator<BSFixedString> BSTArray<BSFixedString, BSTSmallArrayHeapAllocator<8>>::end() const;
 template BSTArrayConstIterator<BSFixedString> BSTArray<BSFixedString, BSTArrayHeapAllocator>::end() const;
+template BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, BSFixedString, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BSFixedString, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator BSTHashMapBase<BSTHashMapTraits<BSFixedString, BSFixedString, BSTDefaultScatterTable<BSFixedString, BSFixedString>>>::end() const;
 template BSTObjectArena<BSTTuple<BSFixedString, BSFixedString>, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<BSTTuple<BSFixedString, BSFixedString>, BSTObjectArenaScrapAlloc, 32>::end() const;
 template BSTObjectArena<BSTTuple<BSFixedString, AnimationClipDataSingleton::AnimationClipData>, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<BSTTuple<BSFixedString, AnimationClipDataSingleton::AnimationClipData>, BSTObjectArenaScrapAlloc, 32>::end() const;
 template BSTObjectArena<AnimationSpeedInformationTypes::AnimationStateAdjustment, BSTObjectArenaScrapAlloc, 16>::Iterator BSTObjectArena<AnimationSpeedInformationTypes::AnimationStateAdjustment, BSTObjectArenaScrapAlloc, 16>::end() const;

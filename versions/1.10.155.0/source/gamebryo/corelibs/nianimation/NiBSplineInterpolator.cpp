@@ -93,6 +93,25 @@ void NiBSplineInterpolator::SaveBinary(NiStream &kStream) {
     kStream.SaveLinkID(m_spBasisData);
 }
 
+bool NiBSplineInterpolator::IsEqual(NiObject *pkOther) {
+    if (!NiInterpolator::IsEqual(pkOther))
+        return false;
+    if (m_fStartTime == static_cast<NiBSplineInterpolator *>(pkOther)->m_fStartTime
+        && m_fEndTime == static_cast<NiBSplineInterpolator *>(pkOther)->m_fEndTime)
+        return true;
+    if ((m_spData && !static_cast<NiBSplineInterpolator *>(pkOther)->m_spData) || (!m_spData
+        && static_cast<NiBSplineInterpolator *>(pkOther)->m_spData))
+        return false;
+    if (m_spData && !m_spData->IsEqual(static_cast<NiBSplineInterpolator *>(pkOther)->m_spData))
+        return false;
+    if ((m_spBasisData && !static_cast<NiBSplineInterpolator *>(pkOther)->m_spBasisData) || (!m_spBasisData
+        && static_cast<NiBSplineInterpolator *>(pkOther)->m_spBasisData))
+        return false;
+    if (m_spBasisData && !m_spBasisData->IsEqual(static_cast<NiBSplineInterpolator *>(pkOther)->m_spBasisData))
+        return false;
+    return false;
+}
+
 void NiBSplineInterpolator::GetActiveTimeRangeImpl(float &arBegin, float &arEnd) const {
     arBegin = m_fStartTime;
     arEnd = m_fEndTime;

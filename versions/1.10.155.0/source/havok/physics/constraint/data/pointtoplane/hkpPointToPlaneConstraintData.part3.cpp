@@ -63,42 +63,6 @@ void* hkpPointToPlaneConstraintData_isValid(Object* apArg1, Object2* apArg2)
 }
 }   // namespace f4m_141930c20
 
-// @f4 0x141930ca0
-// hkpPointToPlaneConstraintData::getRuntimeInfo   hkppointtoplaneconstraintdata.cpp:67
-namespace f4m_141930cb0 {
-struct hkBool
-{
-    char m_bool;
-};
-
-struct RuntimeInfo
-{
-    int m_sizeOfExternalRuntime;
-    int m_numSolverResults;
-};
-
-class hkpPointToPlaneConstraintData
-{
-public:
-    void getRuntimeInfo(hkBool wantRuntime, RuntimeInfo& infoOut) const;
-};
-
-// src: PC_PDB_2019 0x141930cb0
-void hkpPointToPlaneConstraintData::getRuntimeInfo(hkBool wantRuntime, RuntimeInfo& infoOut) const
-{
-    if (wantRuntime.m_bool)
-    {
-        infoOut.m_numSolverResults = 1;
-        infoOut.m_sizeOfExternalRuntime = 8;
-    }
-    else
-    {
-        infoOut.m_sizeOfExternalRuntime = 0;
-        infoOut.m_numSolverResults = 0;
-    }
-}
-}   // namespace f4m_141930cb0
-
 // @f4 0x141930cc0
 // hkpPointToPlaneConstraintData::Atoms::Atoms   hkppointtoplaneconstraintdata.h:41
 namespace f4m_141930cd0 {

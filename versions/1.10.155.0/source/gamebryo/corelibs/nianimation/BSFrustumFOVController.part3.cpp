@@ -6,54 +6,6 @@
 #include "MemoryManager.h"
 #include "NiObject.h"
 
-// @f4 0x141c4a840
-// BSFrustumFOVController::CreateObject   bsfrustumfovcontroller.cpp:82
-namespace f4m_141c4a850 {
-extern "C" uint8_t DAT_1438cc980;
-extern "C" uint32_t DAT_1438cce00;
-extern "C" void* DAT_142e24cf8[];
-extern "C" void MemoryManager_UpdateInitState(void* mgr, uint32_t* state);
-extern "C" void* MemoryManager_Allocate(void* mgr, size_t size, uint32_t align, bool zero);
-extern "C" void NiFloatInterpController_ctor(void* obj);
-extern "C" __declspec(thread) uint32_t etMemContextS;
-
-struct AutoTag_141c4a850 {
-    uint32_t prev;
-    AutoTag_141c4a850(uint32_t v) {
-        prev = etMemContextS;
-        etMemContextS = v;
-    }
-    ~AutoTag_141c4a850() {
-        etMemContextS = prev;
-    }
-};
-
-struct CreatedObj_141c4a850 {
-    void* vtbl;
-};
-
-static inline void* GetMemMgr_141c4a850() {
-    if (DAT_1438cce00 != 2) {
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-    }
-    return &DAT_1438cc980;
-}
-
-// Allocates and initializes a BSFrustumFOVController instance under TLS tag 0x74.
-// src: reasoned name
-void* Create_BSFrustumFOVController_141c4a850()
-{
-    AutoTag_141c4a850 guard(0x74);
-    CreatedObj_141c4a850* obj = (CreatedObj_141c4a850*)MemoryManager_Allocate(GetMemMgr_141c4a850(), 0x50, 0, false);
-    if (obj) {
-        NiFloatInterpController_ctor(obj);
-        obj->vtbl = DAT_142e24cf8;
-        return obj;
-    }
-    return 0;
-}
-}   // namespace f4m_141c4a850
-
 // @f4 0x141c4a920
 // BSFrustumFOVController::Update   bsfrustumfovcontroller.cpp:39
 namespace f4m_141c4a930 {

@@ -5,6 +5,9 @@ hkMemoryMeshShape::hkMemoryMeshShape(hkFinishLoadedObjectFlag aFinishLoadedObjec
                                      m_sections(aFinishLoadedObjectFlag), m_indices16(aFinishLoadedObjectFlag),
                                      m_indices32(aFinishLoadedObjectFlag), m_name(aFinishLoadedObjectFlag) {}
 
+hkMemoryMeshShape::~hkMemoryMeshShape() {
+}
+
 int hkMemoryMeshShape::getNumSections() const {
     return m_sections.getSize();
 }

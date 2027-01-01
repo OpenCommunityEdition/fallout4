@@ -32,8 +32,6 @@
 "?DAT_143098d08@f4m_142874cf0@@3PAEA": "??_7ImageSpaceEffectBokehDepthOfField@@6B@",
 "?DAT_1438cc980@f4m_142874e90@@3UMemoryManager@1@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
 "?DAT_1438cce00@f4m_142874e90@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?DOFIsActive@f4m_142875330@@YAXXZ": "DOFIsActive",
-"?ImageSpaceEffectBokehDepthOfField_IsActive@f4m_142875330@@YAXXZ": "?IsActive@ImageSpaceEffectBokehDepthOfField@@UEBA_NXZ",
 "?ImageSpaceEffectBokehDepthOfField_Setup@f4m_142874e90@@YAXPEAUImageEffect@1@PEAUImageManager@1@@Z": "?Setup@ImageSpaceEffectBokehDepthOfField@@UEAAXPEAVImageSpaceManager@@PEAVImageSpaceEffectParam@@@Z",
 "?ImageSpaceEffect_SetEffect@f4m_142874e90@@YAXPEAUImageEffect@1@IAEAUImageEffectBase@1@PEAUShaderPass@1@I@Z": "?SetEffect@ImageSpaceEffect@@QEAAXHPEAV1@PEAVImageSpaceEffectParam@@H@Z",
 "?ImageSpaceEffect_SetEffectCount@f4m_142874e90@@YAXPEAUImageEffect@1@I@Z": "?SetEffectCount@ImageSpaceEffect@@QEAAXH@Z",

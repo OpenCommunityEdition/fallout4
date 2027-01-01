@@ -1,8 +1,15 @@
+#include "bscore/bsspinlock.h"
 #include "bssystem/bsfixedstring.h"
 #include "shared/formcomponents/baseformcomponent.h"
 #include "shared/formcomponents/bgssoundtagcomponent.h"
 #include "shared/tesforms/gameplay/bgssounddescriptorform.h"
 #include "shared/tesforms/gameplay/bgssoundtagset.h"
+
+namespace {
+
+BSSpinLock ComponentMapLock;
+
+}  // namespace
 
 BGSSoundTagComponent::BGSSoundTagComponent() {}
 

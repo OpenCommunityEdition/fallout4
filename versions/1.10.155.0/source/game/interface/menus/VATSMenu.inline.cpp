@@ -498,6 +498,9 @@ template void std::unique_ptr<VATSMenuPrivate::VatsMenuObj, std::default_delete<
 
 #ifdef BETAVERSION
 template unsigned int BSTArray<VATSMenuPrivate::ActionInfo, BSTSmallArrayHeapAllocator<168>>::Add<ActionPoints::Action, float, NiPointer<TESObjectREFR>>(ActionPoints::Action, float, NiPointer<TESObjectREFR>);
+template VATSMenuPrivate::VatsMenuObj::FXPartInfo & mustDerefHelper::mustDerefT<std::unique_ptr<VATSMenuPrivate::VatsMenuObj::FXPartInfo, std::default_delete<VATSMenuPrivate::VatsMenuObj::FXPartInfo>>>(std::unique_ptr<VATSMenuPrivate::VatsMenuObj::FXPartInfo, std::default_delete<VATSMenuPrivate::VatsMenuObj::FXPartInfo>> const &, char const *);
+template HUDActionPointData & mustDerefHelper::mustDerefT<std::unique_ptr<HUDActionPointData, std::default_delete<HUDActionPointData>>>(std::unique_ptr<HUDActionPointData, std::default_delete<HUDActionPointData>> const &, char const *);
+template VATSMenuPrivate::VatsMenuObj & mustDerefHelper::mustDerefT<std::unique_ptr<VATSMenuPrivate::VatsMenuObj, std::default_delete<VATSMenuPrivate::VatsMenuObj>>>(std::unique_ptr<VATSMenuPrivate::VatsMenuObj, std::default_delete<VATSMenuPrivate::VatsMenuObj>> const &, char const *);
 template VATSMenuPrivate::VatsMenuObj::FXPartInfo & mustDerefHelper::mustDerefT<VATSMenuPrivate::VatsMenuObj::FXPartInfo>(VATSMenuPrivate::VatsMenuObj::FXPartInfo *, char const *);
 template HUDActionPointData & mustDerefHelper::mustDerefT<HUDActionPointData>(HUDActionPointData *, char const *);
 template VATSMenuPrivate::VatsMenuObj & mustDerefHelper::mustDerefT<VATSMenuPrivate::VatsMenuObj>(VATSMenuPrivate::VatsMenuObj *, char const *);

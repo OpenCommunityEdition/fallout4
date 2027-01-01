@@ -1,9 +1,0 @@
-{
-"2": {
-"?AcquireBuffers@BSDecalStructuredBufferManager@f4m_1428dd770@@QEAAXAEBUDecalBuffersDesc@12@PEAPEAVStructuredBuffer@BSGraphics@2@1@Z": "?AcquireBuffers@BSDecalStructuredBufferManager@@QEAAXAEBUDecalBuffersDesc@1@PEAPEAVStructuredBuffer@BSGraphics@@1@Z",
-"?BSGraphics_gRenderer@f4m_1428dd770@@3VRenderer@BSGraphics@1@A": "?gRenderer@BSGraphics@@3VRenderer@1@A",
-"?CheckBuffers@BSDecalStructuredBufferManager@f4m_1428dd770@@AEAAXI@Z": "?CheckBuffers@BSDecalStructuredBufferManager@@AEAAXI@Z",
-"?CreateStructuredBuffer@Renderer@BSGraphics@f4m_1428dd770@@QEAAPEAVStructuredBuffer@23@II_N0PEBX00@Z": "?CreateStructuredBuffer@Renderer@BSGraphics@@QEAAPEAVStructuredBuffer@2@II_N0PEBX00@Z",
-"?UpdateStructuredBuffer@Renderer@BSGraphics@f4m_1428dd770@@QEAAXPEAVStructuredBuffer@23@PEBXII@Z": "?UpdateStructuredBuffer@Renderer@BSGraphics@@QEAAXPEAVStructuredBuffer@2@PEBXII@Z"
-}
-}

@@ -3,6 +3,7 @@
 struct __declspec(dllexport) hknpIdxRange;
 class __declspec(dllexport) hknpSolverStepInfo;
 class __declspec(dllexport) hknpSolverTask;
+class __declspec(dllexport) hknpMotionPropertiesLibrary;
 class __declspec(dllexport) hknpConstraintManager;
 struct __declspec(dllexport) hknpSpaceSplitterData;
 
@@ -32,6 +33,7 @@ struct __declspec(dllexport) hknpSpaceSplitterData;
 #include "havok/source/physics/physics/dynamics/constraint/hknpconstraint.h"
 #include "havok/source/physics/physics/dynamics/constraint/hknpconstraintmanager.h"
 #include "havok/source/physics/physics/dynamics/motion/hknpmotionid.h"
+#include "havok/source/physics/physics/dynamics/motion/hknpmotionpropertieslibrary.h"
 #include "havok/source/physics/physics/dynamics/simulation/deactivation/hknpdeactivationmanager.h"
 #include "havok/source/physics/physics/dynamics/simulation/deactivation/hknpdeactivationstate.h"
 #include "havok/source/physics/physics/dynamics/solver/hknpconstraintsolver.h"

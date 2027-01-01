@@ -8,7 +8,6 @@
 "?parseTypeExpression@hkTypeManager@f4m_1419387c0@@QEAAPEAUType@12@PEBD@Z": "?parseTypeExpression@hkTypeManager@@QEAAPEAUType@1@PEBD@Z"
 },
 "3": {
-"?getCinfo@hkDataClass@f4m_1419385d0@@QEBAXAEAUCinfo@12@@Z": "?getCinfo@hkDataClass@@QEBAXAEAUCinfo@1@@Z",
 "?hkDataObject_destroyMember@f4m_141938530@@YAXPEAUObject@1@@Z": "?destroyMember@hkDataObject@@QEAAXPEBD@Z"
 }
 }

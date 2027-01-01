@@ -26,6 +26,18 @@ void NiPSysFieldModifier::CopyMembers(NiPSysFieldModifier *pkDest, NiCloningProc
     pkDest->m_fMaxDistanceSqr = fValue;
 }
 
+void NiPSysFieldModifier::LoadBinary(NiStream &kStream) {
+    NiPSysModifier::LoadBinary(kStream);
+    kStream.ReadLinkID();
+    NiStreamLoadBinary(kStream, m_fMagnitude);
+    NiStreamLoadBinary(kStream, m_fAttenuation);
+    char iValue;
+    NiStreamLoadBinary(kStream, iValue);
+    m_bUseMaxDistance = iValue != 0;
+    NiStreamLoadBinary(kStream, m_fMaxDistance);
+    m_fMaxDistanceSqr = m_fMaxDistance * m_fMaxDistance;
+}
+
 void NiPSysFieldModifier::LinkObject(NiStream &kStream) {
     NiPSysModifier::LinkObject(kStream);
     m_pkFieldObj = static_cast<NiAVObject *>(kStream.GetObjectFromLinkID());

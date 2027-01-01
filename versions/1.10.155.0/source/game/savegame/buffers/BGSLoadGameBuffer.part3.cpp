@@ -115,25 +115,6 @@ bool Reader_FUN_140d06bc0::BGSLoadGameBuffer_LoadFormID(uint32_t* out)
 }
 }   // namespace f4m_140d06bc0
 
-// @f4 0x140d06d30
-// BGSLoadGameBuffer::LoadStringA   bgsloadgamebuffer.cpp:135
-namespace f4m_140d06d40 {
-class BSFixedString
-{
-public:
-    BSFixedString& operator=(const char* source);
-};
-
-extern "C" void BGSLoadGameBuffer_LoadStringA(void* object, char* buffer);
-
-void BGSLoadGameBuffer_LoadStringA_2(void* object, BSFixedString* result)
-{
-    char buffer[0x3f0];
-    BGSLoadGameBuffer_LoadStringA(object, buffer);
-    *result = buffer;
-}
-}   // namespace f4m_140d06d40
-
 // @f4 0x140d06d70
 // BGSLoadGameBuffer::LoadStringA   bgsloadgamebuffer.cpp:144
 namespace f4m_140d06d80 {
@@ -211,34 +192,6 @@ unsigned int BGSLoadGameBuffer::LoadVariableSizedValue()
 }
 }   // namespace f4m_140d06dc0
 
-// @f4 0x140d06e10
-// BGSLoadGameBuffer::LoadDataEndian   bgsloadgamebuffer.cpp:179
-namespace f4m_140d06e20 {
-// Copies the next bytes of the save data into the caller's storage and moves the read position past them; the
-// element size is not used here.
-// Written after the matched Skyrim SE source of the same function (skyrim_decomp, CC0).
-
-
-// Private stand-in until include/ has the type (the buffer LoadGame receives, CommonLibF4 TESForms.h); the field
-// names are our own words.
-class BGSLoadFormBuffer
-{
-public:
-    void BGSLoadGameBuffer_LoadDataEndian(void* data, uint32_t size, uint32_t elementSize);
-
-    uint8_t unknown000[0x8];
-    const uint8_t* buffer;   // 08
-    uint8_t unknown010[0x14];
-    uint32_t position;       // 24
-};
-
-void BGSLoadFormBuffer::BGSLoadGameBuffer_LoadDataEndian(void* data, uint32_t size, uint32_t elementSize)
-{
-    memcpy(data, buffer + position, size);
-    position += size;
-}
-}   // namespace f4m_140d06e20
-
 // @f4 0x140d06e50
 // BGSLoadGameBuffer::LoadData   bgsloadgamebuffer.cpp:154
 namespace f4m_140d06e60 {
@@ -306,54 +259,6 @@ void BGSLoadGameBuffer_LoadData(Buffer* self, NiPoint3A* apData, unsigned int au
 }
 }   // namespace f4m_140d06ee0
 
-// @f4 0x140d06f10
-// BGSLoadGameBuffer::LoadDataHalf   bgsloadgamebuffer.cpp:249
-namespace f4m_140d06f20 {
-namespace BSUtilities
-{
-float BSUtilities_ConvertHalfToFloat(unsigned short half); // ConvertHalfToFloat
-}
-
-class ScrapHeap;
-
-class BGSSaveLoadScrapBuffer
-{
-public:
-    unsigned char* pBuffer;
-    ScrapHeap* pScrapHeap;
-    unsigned int uiAllocationSize;
-};
-
-class BGSLoadGameBuffer
-{
-public:
-    virtual ~BGSLoadGameBuffer();
-    void LoadDataHalf(float* apData, unsigned int auiSize);
-
-private:
-    void LoadData(void* apData, unsigned int auiSize)
-    {
-        memcpy(apData, Buffer.pBuffer + iBufferPosition, auiSize);
-        iBufferPosition += auiSize;
-    }
-
-    BGSSaveLoadScrapBuffer Buffer;
-    unsigned int iBufferSize;
-    unsigned int iBufferPosition;
-};
-
-// src: PC_PDB_2019 0x140d06f20
-void BGSLoadGameBuffer::LoadDataHalf(float* apData, unsigned int auiSize)
-{
-    const unsigned int count = auiSize / sizeof(float);
-    for (unsigned int index = 0; index < count; ++index) {
-        unsigned short half;
-        LoadData(&half, sizeof(half));
-        *apData++ = BSUtilities::BSUtilities_ConvertHalfToFloat(half);
-    }
-}
-}   // namespace f4m_140d06f20
-
 // @f4 0x140d06f70
 // BGSLoadGameBuffer::LoadDataHalf   bgsloadgamebuffer.cpp:266
 namespace f4m_140d06f80 {
@@ -413,26 +318,6 @@ void BGSLoadGameBuffer::LoadDataHalf(NiMatrix3* apData, unsigned int)
     NiQuaternion_ToRotation(&quat, apData);
 }
 }   // namespace f4m_140d06f80
-
-// @f4 0x140d06ff0
-// BGSLoadGameBuffer::LoadDataFromBuffer   bgsloadgamebuffer.cpp:80
-namespace f4m_140d07000 {
-// An output stream over a fixed buffer.  src: reasoned name
-struct ByteStream {
-    uint8_t m_pad00[8];         // 0x00
-    uint8_t* m_pBase;           // 0x08
-    uint8_t m_pad10[0x14];      // 0x10
-    uint32_t m_uOffset;         // 0x24
-};
-
-// Copies the buffer contents to the destination and advances the cursor.
-// src: reasoned name
-void BGSLoadGameBuffer_LoadDataFromBuffer(ByteStream* self, void* destination, uint32_t size)
-{
-    memcpy(destination, self->m_pBase + self->m_uOffset, size);
-    self->m_uOffset += size;
-}
-}   // namespace f4m_140d07000
 
 // @f4 0x140d07040
 // BGSLoadGameBuffer::`scalar deleting destructor'

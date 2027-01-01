@@ -1955,31 +1955,3 @@ void* bhkThreadMemorySource_scalar_deleting_destructor(void* apThis)
 	return apThis;
 }
 }   // namespace f4m_141e248c0
-
-// @f4 0x142b14dc0
-// `anonymous namespace'::`dynamic initializer for 'AllocNameC''   bhkthreadmemorysource.cpp:56
-namespace f4m_142b14dd0 {
-class BSFixedString;
-
-extern BSFixedString AllocNameC_f;
-extern void BSFixedString_ctor(BSFixedString* value, const char* text);
-extern void destroy_AllocNameC();
-extern int atexit_f(void (*cleanup)());
-
-void init_AllocNameC()
-{
-    BSFixedString_ctor(&AllocNameC_f, "bhkThreadMemorySource");
-    atexit_f(destroy_AllocNameC);
-}
-}   // namespace f4m_142b14dd0
-
-// @f4 0x142c00a90
-// `anonymous namespace'::`dynamic atexit destructor for 'AllocNameC''
-namespace f4m_142c00aa0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char AllocNameC_f;
-void BSFixedString_dtor(void *object);
-
-void destroy_AllocNameC() { BSFixedString_dtor(&AllocNameC_f); }
-}   // namespace f4m_142c00aa0

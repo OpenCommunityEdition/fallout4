@@ -1,9 +1,4 @@
 {
-"2": {
-"??1hkStringPtr@f4m_141f553f0@@QEAA@XZ": "??1hkStringPtr@@QEAA@XZ",
-"??1hkVariableTweakingHelper@f4m_141f553f0@@QEAA@XZ": "??1hkVariableTweakingHelper@@QEAA@XZ",
-"hkContainerHeapAllocator_s_alloc": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A"
-},
 "8": {
 "??0hkVariableTweakingHelper@f4m_141f54ed0@@QEAA@PEAVhkbBehaviorGraph@1@@Z": "??0hkVariableTweakingHelper@@QEAA@PEAVhkbBehaviorGraph@@@Z",
 "?hkString_strCmp@f4m_141f55940@@YA_K_K0@Z": "?strCmp@hkString@@YAHPEBD0@Z",

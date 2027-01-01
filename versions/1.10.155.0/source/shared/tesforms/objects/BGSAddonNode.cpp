@@ -2,6 +2,7 @@
 #include "bsaudio/bssoundhandle.h"
 #include "bscore/bsassert.h"
 #include "bscore/bsautolock.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bsnonreentrantspinlock.h"
 #include "bscore/bsspinlock.h"
 #include "bscore/bsthashmap.h"
@@ -32,6 +33,9 @@ extern BSSpinLock AddonLoopLock;
 }
 namespace  {
 extern BSTHashMap<BGSAddonNodeSoundHandleExtra *, BSTSmartPointer<AddonLoopingSoundEntry> > AddonLoopingSoundMap;
+}
+namespace  {
+void PlayAddonLoopingSound(BSSoundHandle &arOutHandle, const BGSSoundDescriptorForm &arSound, float aCurrDist, NiAVObject &arRoot);
 }
 
 BGSAddonNode::~BGSAddonNode() {
@@ -94,10 +98,29 @@ AddonLoopingSoundEntry::AddonLoopingSoundEntry(BGSAddonNodeSoundHandleExtra &arO
                                                const BGSSoundDescriptorForm *apSound, float aMaxDistSq, bool aActive) : spRoot(&arRoot),
                                                pOwningExtra(&arOwningExtra), pSound(apSound), MaxDistSq(aMaxDistSq), Active(aActive) {}
 
+BSSpinLock AddonLoopLock;
+
 void PlayAddonLoopingSound(BSSoundHandle &arOutHandle, const BGSSoundDescriptorForm &arSound, float aCurrDist, NiAVObject &arRoot) {
     BSAudioManager::QInstance().GetSoundHandle(arOutHandle, arSound, aCurrDist, 16, 0);
     arOutHandle.SetObjectToFollow(&arRoot);
     arOutHandle.Play();
+}
+
+void InitAddonLoopingSound(BGSAddonNodeSoundHandleExtra &arNodeExtra, NiAVObject &arRoot, const BGSSoundDescriptorForm &arSound) {
+    const float maxDist = arSound.GetMaxAudibleDistance() * 1.1f;
+    const float maxDistSq = maxDist * maxDist;
+    BSAutoLock<BSSpinLock> lock(AddonLoopLock);
+    if (!AddonLoopingSoundMap.QContainsKey(&arNodeExtra) && maxDist > 0.0f) {
+        const float refDistSq = BSAudioManager::QInstance().GetListenerDistanceSq(arRoot.GetWorldTranslate());
+        const bool inRange = refDistSq <= maxDistSq;
+        if (arSound.GetIsLoop()) {
+            BSTSmartPointer<AddonLoopingSoundEntry> newEntry(
+                new AddonLoopingSoundEntry(arNodeExtra, arRoot, &arSound, maxDistSq, inRange));
+            AddonLoopingSoundMap.SetAt(&arNodeExtra, newEntry);
+        }
+        if (inRange)
+            PlayAddonLoopingSound(arNodeExtra.SoundHandle, arSound, BSSqrt(refDistSq), arRoot);
+    }
 }
 
 }  // namespace

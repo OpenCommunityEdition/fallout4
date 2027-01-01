@@ -203,28 +203,6 @@ void hkcdPlanarGeometryBooleanUtil::compute(const hkcdPlanarCsgOperand* operandA
 }
 }   // namespace f4m_141fe9960
 
-// @f4 0x141fed4d0
-// hkcdBspBooleanImpl::hkcdBspBooleanImpl   hkcdplanargeometrybooleanutil.cpp:110
-namespace f4m_141fed4e0 {
-struct hkcdPlanarCsgOperand : hkReferencedObject {};
-struct hkcdConvexCellsTree3D;
-struct hkcdConvexCellsTree2D;
-struct hkcdBspBooleanImpl {
-    hkRefPtr<const hkcdPlanarCsgOperand> m_operandToMerge;
-    hkcdConvexCellsTree3D* m_regions;
-    hkcdConvexCellsTree2D* m_regions2d;
-    bool m_swapInputTrees;
-    hkRefPtr<hkcdPlanarCsgOperand> m_result[2];
-    hkcdBspBooleanImpl();
-};
-// src: PC_PDB_2019 0x141fed4e0
-hkcdBspBooleanImpl::hkcdBspBooleanImpl() : m_operandToMerge(0), m_regions(0), m_regions2d(0)
-{
-    m_result[0] = 0;
-    m_result[1] = 0;
-}
-}   // namespace f4m_141fed4e0
-
 // @f4 0x141fed680
 // hkcdBspBooleanImpl::~hkcdBspBooleanImpl
 namespace f4m_141fed690 {

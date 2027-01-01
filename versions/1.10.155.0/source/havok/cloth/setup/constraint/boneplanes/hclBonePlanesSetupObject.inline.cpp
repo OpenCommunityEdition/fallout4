@@ -1,6 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hclBonePlanesSetupObject.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) hclBonePlanesConstraintSet;
+class __declspec(dllexport) hclVertexSelectionInput;
 class __declspec(dllexport) hkVector4f;
 
 #include <xmmintrin.h>

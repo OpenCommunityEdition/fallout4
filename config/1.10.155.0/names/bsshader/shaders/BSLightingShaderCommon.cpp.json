@@ -1,8 +1,5 @@
 {
 "3": {
-"?BSLightingShaderMacros_Get@f4m_1428bd7f0@@YAPEAUShaderMacro@1@IPEAU21@@Z": "?Get@BSLightingShaderMacros@@YAPEAUShaderMacro@BSGraphics@@IPEAU23@@Z",
-"?BSLightingShaderMacros_GetBaseIDName@f4m_1428bdaf0@@YAPEADIPEADI@Z": "?GetBaseIDName@BSLightingShaderMacros@@YAPEADIPEADI@Z",
-"?BSLightingShaderVertexConstants_GetPerGeometryRegisterCount@f4m_1428bd530@@YAHI@Z": "?GetPerGeometryRegisterCount@BSLightingShaderVertexConstants@@YAII@Z",
 "?DAT_143095968@f4m_1428bd5a0@@3QBDB": "??_C@_0BC@PBHHLLMA@DirLightDirection?$AA@",
 "?DAT_143095980@f4m_1428bd5a0@@3QBDB": "??_C@_0O@FIBBHBEK@DirLightColor?$AA@",
 "?DAT_143095990@f4m_1428bd5a0@@3QBDB": "??_C@_0N@HFEJFJCA@AmbientColor?$AA@",
@@ -33,7 +30,6 @@
 "?DAT_14309c088@f4m_1428bd5a0@@3QBDB": "??_C@_0P@PCJMIOKD@WorldRainLevel?$AA@",
 "?DAT_14309c098@f4m_1428bd5a0@@3QBDB": "??_C@_0O@BKOAOAIA@SplitDistance?$AA@",
 "?DAT_14309c0b0@f4m_1428bd5a0@@3QBDB": "??_C@_0EB@BOBOJKMF@Add?9your?9constant?9to?9BSLightingS@",
-"?GetSize@BSLightingShaderPixelConstants@f4m_1428bd730@@YAIII@Z": "?GetSize@BSLightingShaderPixelConstants@@YAIII@Z",
 "?GetString@BSLightingShaderPixelConstants@f4m_1428bd5a0@@YAPEBDI@Z": "?GetString@BSLightingShaderPixelConstants@@YAPEBDI@Z",
 "BSLightingShaderVertexConstants_GetString": "?GetString@BSLightingShaderVertexConstants@@YAPEBDI@Z",
 "DAT_14309be70": "??_C@_0EC@BBPKAFON@Add?9your?9constant?9to?9BSLightingS@",

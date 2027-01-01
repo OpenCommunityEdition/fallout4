@@ -1,5 +1,8 @@
 #include "havok/animation/animation/animation/predictivecompressed/hkapredictivecompressedanimation.h"
+#include "havok/common/base/container/hkcontainerallocators.h"
+#include "havok/common/base/container/string/hkstringptr.h"
 #include "havok/common/base/math/qstransform/hkqstransformf.h"
+#include "havok/source/animation/animation/rig/hkabone.h"
 #include "havok/source/animation/animation/rig/hkaskeleton.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 
@@ -12,8 +15,28 @@ hkaPredictiveCompressedAnimation::TrackCompressionParams::TrackCompressionParams
                                                                                  m_dynamicScaleTolerance(0.0001f),
                                                                                  m_dynamicFloatTolerance(0.0001f) {}
 
+hkaPredictiveCompressedAnimation::CompressionParams::CompressionParams() {
+    m_parameterPalette.pushBack(TrackCompressionParams());
+}
+
 int hkaPredictiveCompressedAnimation::getNumDataChunks(unsigned int auiValue, float afValue) const {
     return 4;
+}
+
+int hkaPredictiveCompressedAnimation::getMaxSizeOfCombinedDataChunks() const {
+    unsigned __int64 uiSize = static_cast<unsigned __int64>(m_maxCompressedBytesPerFrame + 31) & 0xFFFFFFFFFFFFFFF0;
+    uiSize += static_cast<unsigned __int64>(m_floatData.getSize()) * 4 + 15 & 0xFFFFFFFFFFFFFFF0;
+    uiSize += static_cast<unsigned __int64>(m_intData.getSize()) * 2 + 15 & 0xFFFFFFFFFFFFFFF0;
+    return uiSize + 192;
+}
+
+int hkaPredictiveCompressedAnimation::getMaxDecompressionTempBytes() const {
+    int boneCount = m_skeleton->m_bones.getSize() + 3 & -4;
+    int floatSlotCount = m_skeleton->m_floatSlots.getSize() + 3 & -4;
+    int scales = boneCount + (boneCount + 8) * 2;
+    int transforms = floatSlotCount + scales * 4;
+    int iValue = (floatSlotCount + 15 & -16) + transforms * 4 + (boneCount + 15 & -16);
+    return iValue + static_cast<unsigned __int64>(2 * boneCount) * 48;
 }
 
 void hkaPredictiveCompressedAnimation::sampleIndividualFloatTracks(float afValue, const short *apValue, unsigned int auiValue,

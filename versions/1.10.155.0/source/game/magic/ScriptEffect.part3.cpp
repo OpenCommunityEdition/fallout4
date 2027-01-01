@@ -4,44 +4,6 @@
 #include "MemoryManager.h"
 #include "BSSpinLock.h"
 
-// @f4 0x140c7edb0
-// ScriptEffect::Finish   scripteffect.cpp:89
-namespace f4m_140c7edc0 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager DAT_1438cc980;  // the heap manager singleton
-extern int DAT_1438cce00;            // its construction state, 2 once constructed
-
-void Script_RunScriptEffectFinish(char*, char*, char*);
-void ScriptLocals_dtor(char*);
-
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void ScriptEffect_Finish(char* arg0)
-{
-    char* value1 = *reinterpret_cast<char**>((arg0 + 0x98));
-    if (value1 != 0) {
-        char* value2 = *reinterpret_cast<char**>((arg0 + 0x58));
-        if (value2 != 0) {
-            char* value3 = *reinterpret_cast<char**>(value2);
-            char* value4 = *reinterpret_cast<char**>((arg0 + 0xA0));
-            char* result5 = (*reinterpret_cast<char* (***)(char*)>(value2))[2](value2);
-            char* value6 = *reinterpret_cast<char**>((arg0 + 0x98));
-            Script_RunScriptEffectFinish(value6, result5, value4);
-        }
-    }
-    char* value8 = *reinterpret_cast<char**>((arg0 + 0xA0));
-    if (value8 != 0) {
-        ScriptLocals_dtor(value8);
-        int value10 = DAT_1438cce00;
-        if (value10 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        DAT_1438cc980.Deallocate(value8, false);
-        *reinterpret_cast<char**>((arg0 + 0xA0)) = 0;
-    }
-}
-}   // namespace f4m_140c7edc0
-
 // @f4 0x140c7eeb0
 // ScriptEffect::SaveGame   scripteffect.cpp:116
 namespace f4m_140c7eec0 {
@@ -337,32 +299,3 @@ void* DeleteScriptedRefEffect(void* object, uint32_t flags) {
     return object;
 }
 }   // namespace f4m_140c7f900
-
-// @f4 0x142a981f0
-// `anonymous namespace'::`dynamic initializer for 'scriptRegistrar''   scripteffect.cpp:237
-namespace f4m_142a98200 {
-extern unsigned char DAT_145a6ad41[];
-
-void ActiveEffectFactory_AutoAERegistrar_ctor(void*, uint32_t, void (*)(), int, int64_t);
-void ScriptEffect_Instantiate();
-
-void init_scriptRegistrar()
-{
-    ActiveEffectFactory_AutoAERegistrar_ctor(DAT_145a6ad41, 1, ScriptEffect_Instantiate, 0, 0);
-}
-}   // namespace f4m_142a98200
-
-// @f4 0x142a98220
-// `anonymous namespace'::`dynamic initializer for 'spawnScriptedRegistar''   scripteffect.cpp:236
-namespace f4m_142a98230 {
-extern unsigned char DAT_145a6ad40[];
-
-void ActiveEffectFactory_AutoAERegistrar_ctor(void*, uint32_t, void (*)(), int, void (*)());
-void ScriptedRefEffect_CheckTarget();
-void ScriptedRefEffect_Instantiate();
-
-void init_spawnScriptedRegistar()
-{
-    ActiveEffectFactory_AutoAERegistrar_ctor(DAT_145a6ad40, 43, ScriptedRefEffect_Instantiate, 0, ScriptedRefEffect_CheckTarget);
-}
-}   // namespace f4m_142a98230

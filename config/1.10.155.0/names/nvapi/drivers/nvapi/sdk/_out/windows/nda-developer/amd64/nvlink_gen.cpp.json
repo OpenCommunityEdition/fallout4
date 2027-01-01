@@ -3016,10 +3016,7 @@
 },
 "3": {
 "?DeInitCriticalSection@f4m_142938090@@YAXUTag@1@@Z": "?DeInitCriticalSection@@YAXXZ",
-"?InitCriticalSection@f4m_142938060@@YAXXZ": "?InitCriticalSection@@YAXXZ",
-"?criticalSectionInitialized@f4m_142938060@@3EA": "criticalSectionInitialized",
 "?criticalSectionInitialized@f4m_142938090@@3PAEA": "criticalSectionInitialized",
-"?g_Lock@f4m_142938060@@3EA": "?g_Lock@@3U_RTL_CRITICAL_SECTION@@A",
 "?g_Lock@f4m_142938090@@3PAEA": "?g_Lock@@3U_RTL_CRITICAL_SECTION@@A"
 }
 }

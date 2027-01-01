@@ -1,5 +1,7 @@
 #include "havok/behavior/utilities/utils/hkbprojectassetmanager.h"
 #include "havok/behavior/utilities/utils/hkbscriptassetloader.h"
+#include "havok/common/base/container/hkcontainerallocators.h"
+#include "havok/common/base/container/stringmap/hkstringmap.h"
 #include "havok/common/base/object/hkreferencedobject.h"
 #include "havok/source/behavior/behavior/behaviorgraph/hkbbehaviorgraph.h"
 #include "havok/source/behavior/behavior/character/hkbcharactersetup.h"
@@ -8,8 +10,14 @@
 #include "havok/source/behavior/utilities/physics/interface/hkbragdollinterface.h"
 #include "havok/source/behavior/utilities/utils/hkbassetloader.h"
 #include "havok/source/behavior/utilities/utils/hkbbehaviorlinkingutils.h"
+#include "havok/source/common/base/container/stringmap/hkcachedhashmap.h"
+#include "havok/source/common/base/container/stringmap/hkstringmap.h"
 
 hkbProjectAssetManager::CharacterInfo::CharacterInfo() : m_projectName(0) {}
+
+hkbProjectAssetManager::~hkbProjectAssetManager() {
+    clearAssets();
+}
 
 void hkbProjectAssetManager::linkBehavior(const char *apString, hkbWorld *apHkbWorld) {
     hkbBehaviorGraph *pFindBehavior = findBehavior(apString);
@@ -31,6 +39,10 @@ void hkbProjectAssetManager::linkAll(hkbWorld *apHkbWorld) {
 void hkbProjectAssetManager::unlinkBehavior(hkbBehaviorGraph *apHkbBehaviorGraph) {
     if (apHkbBehaviorGraph && apHkbBehaviorGraph->isLinked())
         hkbBehaviorLinkingUtils::unlinkBehavior(*apHkbBehaviorGraph);
+}
+
+hkbBehaviorGraph *hkbProjectAssetManager::findBehavior(const char *apArg2) const {
+    return m_behaviorGraphs.getWithDefault(apArg2, 0);
 }
 
 hkbAssetLoader *hkbProjectAssetManager::accessAssetLoader() const {

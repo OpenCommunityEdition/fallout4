@@ -260,36 +260,6 @@ void hkSolverAllocator::bufFree(void *data, int size) {
 }
 }   // namespace f4m_141e20980
 
-// @f4 0x141e20bb0
-// hkSolverAllocator::canAllocSingleBlock   hksolverallocator.cpp:245
-namespace f4m_141e20bc0 {
-// Base of the Havok memory allocator hierarchy.
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-};
-
-// Solver-side allocator: a fixed buffer carved into blocks.
-class hkSolverAllocator : public hkMemoryAllocator
-{
-public:
-    bool canAllocSingleBlock(int numBytes);
-
-private:
-    char* m_bufferStart;          // +8
-    char* m_bufferEnd;            // +16
-    char* m_currentEnd;           // +24
-    int m_numAllocatedBlocks;     // +32
-};
-
-// src: PC_PDB_2019 0x141e20bc0
-bool hkSolverAllocator::canAllocSingleBlock(int numBytes)
-{
-    return numBytes <= (int)(m_bufferEnd - m_bufferStart);
-}
-}   // namespace f4m_141e20bc0
-
 // @f4 0x141e20bd0
 // hkSolverAllocator::getMemoryStatistics   hksolverallocator.cpp:250
 namespace f4m_141e20be0 {
@@ -321,4 +291,3 @@ void hkSolverAllocator_resetPeakMemoryStatistics(BufferState_141e20c20* state)
     state->length = state->end - state->begin;
 }
 }   // namespace f4m_141e20c20
-

@@ -111,34 +111,6 @@ void RegisterProcedureSayFactory() // src: RTTI
 }
 }   // namespace f4m_1406fe100
 
-// @f4 0x1406fe250
-// BGSProcedureSayExecState::SaveGame   bgsproceduresay.cpp:193
-namespace f4m_1406fe260 {
-struct BoolSource {
-    void* unk00;
-    uint8_t value;
-};
-
-struct ByteBufferWriter {
-    void* vtable;
-    char* data;
-    uint32_t size;
-    uint32_t position;
-};
-
-void BGSSaveGameBuffer_ExpandBuffer(ByteBufferWriter* buffer, uint32_t newSize);
-
-void BGSProcedureSayExecState_SaveGame(BoolSource* source, ByteBufferWriter* buffer)
-{
-    uint32_t newPosition = buffer->position + 1;
-    uint8_t value = source->value;
-    if (newPosition > buffer->size)
-        BGSSaveGameBuffer_ExpandBuffer(buffer, newPosition);
-    buffer->data[buffer->position] = value;
-    buffer->position = newPosition;
-}
-}   // namespace f4m_1406fe260
-
 // @f4 0x1406fe330
 // UnitTestBGSProcedureSay   bgsproceduresay.cpp:228
 namespace f4m_1406fe340 {

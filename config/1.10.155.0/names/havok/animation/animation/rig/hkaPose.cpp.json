@@ -1,12 +1,7 @@
 {
 "2": {
 "?DAT_143828570@f4m_1418bca10@@3T__m128@@B": "?g_vectorfConstants@@3QBT__m128@@B+0x120",
-"?accessBoneLocalSpace@hkaPose@f4m_1418bce80@@QEAAAEAVhkQsTransformf@@H@Z": "?accessBoneLocalSpace@hkaPose@@QEAAAEAVhkQsTransformf@@H@Z",
-"?accessBoneModelSpace@hkaPose@f4m_1418bd380@@QEAAAEAVhkQsTransformf@@HW4PropagateOrNot@12@@Z": "?accessBoneModelSpace@hkaPose@@QEAAAEAVhkQsTransformf@@HW4PropagateOrNot@1@@Z",
 "?calculateBoneModelSpace@hkaPose@f4m_1418bca10@@AEBAAEBVhkQsTransformf@@H@Z": "?calculateBoneModelSpace@hkaPose@@AEBAAEBVhkQsTransformf@@H@Z",
-"?calculateBoneModelSpace@hkaPose@f4m_1418bce80@@AEBAAEBVhkQsTransformf@@H@Z": "?calculateBoneModelSpace@hkaPose@@AEBAAEBVhkQsTransformf@@H@Z",
-"?calculateBoneModelSpace@hkaPose@f4m_1418bd380@@AEBAAEBVhkQsTransformf@@H@Z": "?calculateBoneModelSpace@hkaPose@@AEBAAEBVhkQsTransformf@@H@Z",
-"?calculateBoneModelSpace@hkaPose@f4m_1418bdd50@@AEBAAEBVhkQsTransformf@@H@Z": "?calculateBoneModelSpace@hkaPose@@AEBAAEBVhkQsTransformf@@H@Z",
 "?hkMath_hkSse_floatTwo@f4m_1418bca10@@3T__m128@@B": "?hkSse_floatTwo@hkMath@@3QBHB",
 "?syncLocalSpace@hkaPose@f4m_1418bca10@@QEBAXXZ": "?syncLocalSpace@hkaPose@@QEBAXXZ",
 "?syncModelSpace@hkaPose@f4m_1418bccc0@@QEBAXXZ": "?syncModelSpace@hkaPose@@QEBAXXZ"
@@ -16,19 +11,14 @@
 "?DAT_143828660@f4m_1418bdb20@@3T__m128@@A": "?g_vectorfConstants@@3QBT__m128@@B+0x210",
 "?accessUnsyncedPoseModelSpace@hkaPose@f4m_1418bd7f0@@QEAAAEAV?$hkArray@VhkQsTransformf@f4m_1418bd7f0@@UhkContainerHeapAllocator@2@@2@XZ": "?accessUnsyncedPoseModelSpace@hkaPose@@QEAAAEAV?$hkArray@VhkQsTransformf@@UhkContainerHeapAllocator@@@@XZ",
 "?checkPoseTransformsValidity@hkaPose@f4m_1418be050@@QEBA?AVhkBool@2@XZ": "?checkPoseTransformsValidity@hkaPose@@QEBA?AVhkBool@@XZ",
-"?enforceSkeletonConstraintsLocalSpace@hkaPose@f4m_1418bd8d0@@QEAAXXZ": "?enforceSkeletonConstraintsLocalSpace@hkaPose@@QEAAXXZ",
 "?enforceSkeletonConstraintsModelSpace@hkaPose@f4m_1418bd9a0@@QEAAXXZ": "?enforceSkeletonConstraintsModelSpace@hkaPose@@QEAAXXZ",
 "?getModelSpaceAabb@hkaPose@f4m_1418bdb20@@QEBAXAEAVhkAabb@2@@Z": "?getModelSpaceAabb@hkaPose@@QEBAXAEAVhkAabb@@@Z",
-"?hkContainerHeapAllocator_s_alloc@f4m_1418bdbc0@@3PADA": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
 "?hkaPose_accessUnsyncedPoseLocalSpace@f4m_1418bd7b0@@YAPEAUOwner_1418bd7b0@1@PEAU21@@Z": "?accessUnsyncedPoseLocalSpace@hkaPose@@QEAAAEAV?$hkArray@VhkQsTransformf@@UhkContainerHeapAllocator@@@@XZ",
 "?hkaPose_checkPoseValidity@f4m_1418bdfa0@@YAPEAUResult_1418bdfa0@1@PEAUFlags_1418bdfa0@1@PEAU21@@Z": "?checkPoseValidity@hkaPose@@QEBA?AVhkBool@@XZ",
 "?isOk@hkQsTransformf@f4m_1418be050@@QEBA_NM@Z": "?isOk@hkQsTransformf@@QEBA_NM@Z",
 "?setPoseLocalSpace@hkaPose@f4m_1418bc930@@QEAAXAEBV?$hkArrayBase@VhkQsTransformf@@@@@Z": "?setPoseLocalSpace@hkaPose@@QEAAXAEBV?$hkArrayBase@VhkQsTransformf@@@@@Z",
-"?setPoseLocalSpace@hkaPose@f4m_1418bdbc0@@QEAAXAEBV?$hkArrayBase@VhkQsTransformf@@@@@Z": "?setPoseLocalSpace@hkaPose@@QEAAXAEBV?$hkArrayBase@VhkQsTransformf@@@@@Z",
 "?setPoseModelSpace@hkaPose@f4m_1418bc9a0@@QEAAXAEBV?$hkArrayBase@VhkQsTransformf@@@@@Z": "?setPoseModelSpace@hkaPose@@QEAAXAEBV?$hkArrayBase@VhkQsTransformf@@@@@Z",
-"?setPoseModelSpace@hkaPose@f4m_1418bdbc0@@QEAAXAEBV?$hkArrayBase@VhkQsTransformf@@@@@Z": "?setPoseModelSpace@hkaPose@@QEAAXAEBV?$hkArrayBase@VhkQsTransformf@@@@@Z",
 "?setToReferencePose@hkaPose@f4m_1418bd830@@QEAAXXZ": "?setToReferencePose@hkaPose@@QEAAXXZ",
-"?syncLocalSpace@hkaPose@f4m_1418bd8d0@@QEBAXXZ": "?syncLocalSpace@hkaPose@@QEBAXXZ",
 "?syncModelSpace@hkaPose@f4m_1418bd9a0@@QEBAXXZ": "?syncModelSpace@hkaPose@@QEBAXXZ",
 "?syncModelSpace@hkaPose@f4m_1418bdb20@@QEBAXXZ": "?syncModelSpace@hkaPose@@QEBAXXZ",
 "hkaPose_init": "?init@hkaPose@@AEAAXW4PoseSpace@1@PEBVhkaSkeleton@@AEBV?$hkArrayBase@VhkQsTransformf@@@@@Z"

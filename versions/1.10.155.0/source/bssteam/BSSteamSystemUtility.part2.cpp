@@ -100,51 +100,6 @@ BSSteamSystemUtility::BSSteamSystemUtility()
 }
 }   // namespace f4m_1414816b0
 
-// @f4 0x1414817a0
-// BSSteamSystemUtility::OnOverlayActivated   bssteamsystemutility.cpp:127
-namespace f4m_1414817b0 {
-struct GameOverlayActivated_t
-{
-    unsigned char m_bActive;   // not zero while the overlay is open
-};
-
-class BSSystemUtility
-{
-public:
-    enum EVENT_NOTIFICATION
-    {
-        EVENT_OVERLAY_OPENED = 5,
-        EVENT_OVERLAY_CLOSED = 6
-    };
-    typedef void (*EventNotificationCallback)(EVENT_NOTIFICATION aeEvent);
-
-    virtual ~BSSystemUtility();
-    void NotifyEvent(EVENT_NOTIFICATION aeEvent) { if (pEventCallback) pEventCallback(aeEvent); }
-
-    uint64_t unk08, unk10, unk18, unk20, unk28, unk30, unk38, unk40;
-    uint64_t unk48, unk50, unk58, unk60, unk68, unk70, unk78, unk80;
-    uint64_t unk88, unk90;
-    EventNotificationCallback pEventCallback;   // 0x98: told about system events
-};
-
-class BSSteamSystemUtility : public BSSystemUtility
-{
-public:
-    void OnGameOverlayActivated(GameOverlayActivated_t* apParam);
-};
-
-// src: reasoned name (the handler the constructor registers for the Steam callback GameOverlayActivated_t)
-void BSSteamSystemUtility::OnGameOverlayActivated(GameOverlayActivated_t* apParam)
-{
-    EVENT_NOTIFICATION event;
-    if (apParam->m_bActive)
-        event = EVENT_OVERLAY_OPENED;
-    else
-        event = EVENT_OVERLAY_CLOSED;
-    NotifyEvent(event);
-}
-}   // namespace f4m_1414817b0
-
 // @f4 0x1414817e0
 // BSSteamSystemUtility::OnUserAuthenticated   bssteamsystemutility.cpp:143
 namespace f4m_1414817f0 {
@@ -500,36 +455,6 @@ bool BSSteamSystemUtility_DoGetAdditionalContentIsAvailable(BSSteamSystemUtility
     return available;
 }
 }   // namespace f4m_141481c10
-
-// @f4 0x141481ca0
-// BSSteamSystemUtility::DoGetAdditionalContentIsDownloaded   bssteamsystemutility.cpp:241
-namespace f4m_141481cb0 {
-struct _iobuf;
-extern "C" __declspec(dllimport) _iobuf* __cdecl fopen(const char* name, const char* mode);
-extern "C" __declspec(dllimport) int __cdecl fclose(_iobuf* file);
-
-int32_t BSsprintf(char* buffer, uint32_t size, const char* format, ...);  // formats into the buffer
-const char* BSGameDataSystemUtility_GetDLCMasterFile(uint32_t index);                                    // the content file's name
-
-class BSSteamSystemUtility;
-
-// src: RTTI (slot 16 of BSSteamSystemUtility's vtable); the function's name is not known. Says whether the content
-// file for the index is present (index 0, the base game, always is) by opening Data\<name>.
-bool BSSteamSystemUtility_DoGetAdditionalContentIsDownloaded(BSSteamSystemUtility* utility, uint32_t index)
-{
-    bool result = index == 0;
-    if (index != 0) {
-        char path[0x104];
-        BSsprintf(path, sizeof(path), "Data\\%s", BSGameDataSystemUtility_GetDLCMasterFile(index - 1));
-        _iobuf* file = fopen(path, "r");
-        result = file != 0;
-        if (file) {
-            fclose(file);
-        }
-    }
-    return result;
-}
-}   // namespace f4m_141481cb0
 
 // @f4 0x141481e10
 // BSSteamSystemUtility::`scalar deleting destructor'

@@ -41,6 +41,7 @@ class __declspec(dllexport) HUDMenuOverlayBase;
 #include "bsmenu/bsguiwidget.h"
 #include "bsmenu/components/bsgfxfunctionhandler.h"
 #include "bsmenu/components/bsgfxobject.h"
+#include "bsmenu/uimessage.h"
 #include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
 #include "bsresource/bsresourcestreamer.h"
@@ -208,7 +209,10 @@ template HUDOverlayTextWidget *&& std::move<HUDOverlayTextWidget *&>(HUDOverlayT
 template BSStaticStringT<384> && std::move<BSStaticStringT<384> &>(BSStaticStringT<384> &);
 template char const *&& std::move<char const *>(char const *&&);
 template BSStaticStringT<384> && std::move<BSStaticStringT<384>>(BSStaticStringT<384> &&);
+template BSTArray<HUDModeType, BSTArrayHeapAllocator> const & mustDerefHelper::mustDerefT<BSTArray<HUDModeType, BSTArrayHeapAllocator>>(BSTArray<HUDModeType, BSTArrayHeapAllocator> const *, char const *);
 template BSTArray<UserEvents::INPUT_CONTEXT_ID, BSTArrayHeapAllocator> & mustDerefHelper::mustDerefT<BSTArray<UserEvents::INPUT_CONTEXT_ID, BSTArrayHeapAllocator>>(BSTArray<UserEvents::INPUT_CONTEXT_ID, BSTArrayHeapAllocator> *, char const *);
+template BSTObjectArena<BSStaticStringT<384>, BSTObjectArenaHeapAlloc, 64> const & mustDerefHelper::mustDerefT<BSTObjectArena<BSStaticStringT<384>, BSTObjectArenaHeapAlloc, 64>>(BSTObjectArena<BSStaticStringT<384>, BSTObjectArenaHeapAlloc, 64> const *, char const *);
+template BSTSmallArray<std::unique_ptr<UIMessage, std::default_delete<UIMessage>>, 64> const & mustDerefHelper::mustDerefT<BSTSmallArray<std::unique_ptr<UIMessage, std::default_delete<UIMessage>>, 64>>(BSTSmallArray<std::unique_ptr<UIMessage, std::default_delete<UIMessage>>, 64> const *, char const *);
 template AutoRegisterCreator<DisableInputLayerOverlay, BSTCreateFactoryManager<BSFixedString, BSGUIOverlay, 64>>::AutoRegisterCreator(BSFixedString const &);
 template AutoRegisterCreator<HUDActiveEffectsOverlay, BSTCreateFactoryManager<BSFixedString, BSGUIOverlay, 64>>::AutoRegisterCreator(BSFixedString const &);
 template AutoRegisterCreator<HUDAmmoCountOverlay, BSTCreateFactoryManager<BSFixedString, BSGUIOverlay, 64>>::AutoRegisterCreator(BSFixedString const &);
@@ -237,6 +241,7 @@ template AutoRegisterFactory<BSTDerivedCreator<HUDRadiationOverlay, BSGUIOverlay
 template AutoRegisterFactory<BSTDerivedCreator<HUDRolloverOverlay, BSGUIOverlay>, BSTCreateFactoryManager<BSFixedString, BSGUIOverlay, 64>>::AutoRegisterFactory(BSFixedString const &);
 template AutoRegisterFactory<BSTDerivedCreator<InputContextStackOverlay, BSGUIOverlay>, BSTCreateFactoryManager<BSFixedString, BSGUIOverlay, 64>>::AutoRegisterFactory(BSFixedString const &);
 template AutoRegisterFactory<BSTDerivedCreator<UIMessageQueueOverlay, BSGUIOverlay>, BSTCreateFactoryManager<BSFixedString, BSGUIOverlay, 64>>::AutoRegisterFactory(BSFixedString const &);
+template BSStaticStringT<384>::BSStaticStringT(BSStaticStringT<384> &&);
 template BSStaticStringT<384>::BSStaticStringT(char const *);
 template BSStaticStringT<384>::BSStaticStringT();
 template BSStaticStringT<64>::BSStaticStringT(BSStaticStringT<64> const &);
@@ -606,6 +611,7 @@ template unsigned int BSTArray<BSTEventSink<nsUIDebug::DebugShowRolloverEvent> *
 template unsigned int BSTArray<BSTEventSink<HUDModeEvent> *, BSTArrayHeapAllocator>::Add(BSTEventSink<HUDModeEvent> *const &);
 template unsigned int BSTArray<BSTEventSink<nsUIDebug::UIMessageQueueEvent> *, BSTArrayHeapAllocator>::Add(BSTEventSink<nsUIDebug::UIMessageQueueEvent> *const &);
 template unsigned int BSTArray<HUDOverlayTextWidget *, BSTArrayHeapAllocator>::Add(HUDOverlayTextWidget *&&);
+template unsigned int BSTObjectArena<BSStaticStringT<384>, BSTObjectArenaHeapAlloc, 64>::Add(BSStaticStringT<384> &&);
 template unsigned int BSTArray<unsigned int, BSTSmallArrayHeapAllocator<960>>::AddUninitialized();
 template unsigned int BSTArray<BSTEventSink<nsUIDebug::OverlayEventT<DisableInputLayerOverlay>> *, BSTArrayHeapAllocator>::AddUninitialized();
 template unsigned int BSTArray<BSTEventSink<nsUIDebug::OverlayEventT<HUDActiveEffectsOverlay>> *, BSTArrayHeapAllocator>::AddUninitialized();

@@ -6,8 +6,12 @@
 #include "bscore/bstsmallarray.h"
 #include "bscore/bsttuple.h"
 #include "bspathfinding/imovementinterface.h"
+#include "bspathfinding/imovementmessageinterface.h"
+#include "bspathfinding/imovementmotiondrivencontrol.h"
 #include "bspathfinding/imovementqueryanimdeltas.h"
 #include "bspathfinding/imovementquerydesireddeltas.h"
+#include "bspathfinding/imovementselectidle.h"
+#include "bspathfinding/imovementsettweener.h"
 #include "bspathfinding/imovementstate.h"
 #include "bspathfinding/ipipelinestageinterface.h"
 #include "bspathfinding/movementagent.h"
@@ -23,6 +27,19 @@
 IMovementInterface::~IMovementInterface() {}
 
 IPipelineStageInterface::~IPipelineStageInterface() {}
+
+IMovementControllerDataTracker::~IMovementControllerDataTracker() {
+}
+
+MovementControllerNullDataTracker::~MovementControllerNullDataTracker() {
+}
+
+const BSFixedString IMovementSelectIdle::TypeString("IMovementSelectIdle");
+const BSFixedString IMovementSetTweener::TypeString("IMovementSetTweener");
+const BSFixedString IMovementMessageInterface::TypeString("IMovementMessageInterface");
+const BSFixedString IMovementQueryAnimDeltas::TypeString("IMovementQueryAnimDeltasInterface");
+const BSFixedString IMovementQueryDesiredDeltas::TypeString("IMovementQueryDesiredDeltasInterface");
+const BSFixedString IMovementMotionDrivenControl::TypeString("IMovementMotionDrivenControl");
 
 IMovementQueryAnimDeltas::~IMovementQueryAnimDeltas() {}
 

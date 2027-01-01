@@ -1,9 +1,13 @@
 #include "bscore/bsassert.h"
+#include "bscore/bsscraparray.h"
+#include "bscore/bstarray.h"
 #include "bscore/memorycontexttracker.h"
+#include "game/ai/actor.h"
 #include "shared/fileio/tesfile.h"
 #include "shared/formcomponents/bgsidlecollection.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/tesforms/character/tesidleform.h"
+#include "shared/tesforms/world/tesobjectrefr.h"
 
 namespace LoadBGSIdleCollectionHelper {
 void LoadIdleArray(TESFile *apFile, unsigned char acIdleCount, TESIdleForm **&arpIdleArray);
@@ -193,4 +197,40 @@ void BGSIdleCollection::SwapIdles(unsigned int aiIndex1, unsigned int aiIndex2) 
             pIdleArray[aiIndex2] = pIdleForm;
         }
     }
+}
+
+bool BGSIdleCollection::HasIdleForActor(Actor *apActor, TESObjectREFR *apTargetRef) {
+    bool bFound = !cIdleCount;
+    if (apActor) {
+        for (int i = 0; i < cIdleCount && !bFound; ++i) {
+            TESIdleForm *pidle = pIdleArray[i];
+            if (pidle && apActor->CanUseIdle(pidle)) {
+                if (pidle->CheckConditions(apActor, apTargetRef, true))
+                    bFound = true;
+            }
+        }
+    }
+    return bFound;
+}
+
+unsigned int BGSIdleCollection::GetIdlesForActor(Actor *apActor, TESObjectREFR *apTargetRef, BSScrapArray<TESIdleForm *> *apOutIdleArray) {
+    unsigned int iidlecount = 0;
+    while (apActor) {
+        for (int i = 0; i < cIdleCount; ++i) {
+            TESIdleForm *pidle = pIdleArray[i];
+            if (!pidle)
+                continue;
+            if (!apActor->CanUseIdle(pidle))
+                continue;
+            if (!pidle->CheckConditions(apActor, apTargetRef, true))
+                continue;
+            if (apOutIdleArray) {
+                unsigned int iindex = apOutIdleArray->QAllocSize();
+                (*apOutIdleArray).Add(pidle);
+            }
+            ++iidlecount;
+        }
+        break;
+    }
+    return iidlecount;
 }

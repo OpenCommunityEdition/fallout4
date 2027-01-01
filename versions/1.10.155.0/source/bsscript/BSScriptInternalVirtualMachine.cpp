@@ -39,6 +39,8 @@ extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 namespace BSScript { namespace Internal { namespace {
 
+BSFixedString sOnInitEventNameC("OnInit");
+
 FreezeStacksFunctor::FreezeStacksFunctor() {}
 
 BSContainer::ForEachResult FreezeStacksFunctor::operator()(unsigned int auiValue,

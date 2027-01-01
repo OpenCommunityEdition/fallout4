@@ -1,12 +1,15 @@
+#include <string.h>
 #include <xmmintrin.h>
 #include "bscore/bstarray.h"
 #include "bscore/memorymanager.h"
 #include "bscore/newoverloads.h"
 #include "bshavok/bsclothutils.h"
 #include "bshavok/bsclothutils.local.h"
+#include "bsmain/bsnodevisitation.h"
 #include "bsmain/setting.h"
 #include "bsmain/xinisetting.h"
 #include "bssystem/bsfixedstring.h"
+#include "gamebryo/corelibs/nimain/bsgeometry.h"
 #include "gamebryo/corelibs/nimain/bstrishape.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/niextradata.h"
@@ -28,6 +31,38 @@ extern BSFixedString CachedNameExtraDataNameSC;
 #ifdef BETAVERSION
 namespace BSClothSetupUtils { extern hclClothData::Platform eTargetPlatform; }
 #endif
+
+namespace {
+
+BSFixedString CachedNameExtraDataNameSC("CachedGeomName");
+
+NiAVObject *FindTriShapeOwnerByName(const char *apName, NiAVObject *ap3d) {
+    NiAVObject *pshapeOwner = nullptr;
+    if (apName) {
+        BSVisit::TraverseScenegraphGeometries(ap3d, [&apName, &pshapeOwner](BSGeometry *apGeom) -> BSVisit::BSVisitControl {
+            if (apGeom->IsTriShape() && !apGeom->GetName().QEmpty()) {
+                BSFixedString geometryName(apGeom->GetName());
+
+                // the name that the shape had before it was renamed
+                NiStringExtraData *pcachedNameExtraData = static_cast<NiStringExtraData *>(apGeom->GetExtraData(CachedNameExtraDataNameSC));
+                if (pcachedNameExtraData)
+                    geometryName = pcachedNameExtraData->GetValue();
+
+                unsigned __int64 uinameLen = strlen(apName);
+                if (strncmp(apName, geometryName, uinameLen) == 0) {
+                    if (uinameLen == strlen(geometryName))
+                        pshapeOwner = apGeom;
+                    else
+                        pshapeOwner = apGeom->GetParent();
+                }
+            }
+            return pshapeOwner ? BSVisit::Stop : BSVisit::Continue;
+        });
+    }
+    return pshapeOwner;
+}
+
+}  // namespace
 
 namespace BSClothSetupUtils {
 
@@ -98,11 +133,7 @@ bool BSTransformSet::QClothSupportsLOD() const {
     return SimulateStateIndex != -1 && AnimateStateIndex != -1 && bAnimClothLOD.Bool();
 }
 
-void CacheCurrentAVObjectName(NiAVObject &arObj) {
-    NiStringExtraData *pStringExtraData = new NiStringExtraData(arObj.GetName());
-    pStringExtraData->SetName(CachedNameExtraDataNameSC);
-    arObj.AddExtraData(pStringExtraData);
-}
+
 
 hclBuffer *BSInstantiationUtil::getUserDisplayBuffer(const hclBufferDefinition *apBufferDefinition) {
     return instantiateBSTriShapeBuffer(apBufferDefinition);

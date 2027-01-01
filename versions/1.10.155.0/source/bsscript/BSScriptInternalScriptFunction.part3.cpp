@@ -424,31 +424,3 @@ ScriptFunction* ScriptFunction::Internal_ScriptFunction_scalar_deleting_destruct
     return this;
 }
 }   // namespace f4m_1427acea0
-
-// @f4 0x142b498d0
-// `anonymous namespace'::`dynamic initializer for 'sUnknownC''   bsscriptinternalscriptfunction.cpp:18
-namespace f4m_142b498e0 {
-class BSFixedString;
-
-extern BSFixedString sUnknownC_f;
-extern void BSFixedString_ctor(BSFixedString* value, const char* text);
-extern void destroy_sUnknownC();
-extern int atexit_f(void (*cleanup)());
-
-void init_sUnknownC()
-{
-    BSFixedString_ctor(&sUnknownC_f, "<unknown>");
-    atexit_f(destroy_sUnknownC);
-}
-}   // namespace f4m_142b498e0
-
-// @f4 0x142c07e20
-// `anonymous namespace'::`dynamic atexit destructor for 'sUnknownC''
-namespace f4m_142c07e30 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char sUnknownC_f;
-void BSFixedString_dtor(void *object);
-
-void destroy_sUnknownC() { BSFixedString_dtor(&sUnknownC_f); }
-}   // namespace f4m_142c07e30

@@ -129,38 +129,6 @@ hknpCapsuleShape* hknpCapsuleShape::createCapsuleShape(const hkVector4f& a, cons
 }
 }   // namespace f4m_1416583f0
 
-// @f4 0x141658500
-// hknpCapsuleShape::hknpCapsuleShape   hknpcapsuleshape.cpp:39
-namespace f4m_141658510 {
-struct hkFinishLoadedObjectFlag
-{
-    int m_finished;
-};
-
-struct hknpCapsuleShape
-{
-    void* m0;
-    uint64_t m8;
-    uint16_t m_typeAndFlags;
-
-    hknpCapsuleShape* hknpCapsuleShape_ctor(hkFinishLoadedObjectFlag flag);
-};
-
-extern "C" void hknpConvexPolytopeShape_ctor(void*, hkFinishLoadedObjectFlag);
-extern "C" uint8_t DAT_142c631e8;
-
-hknpCapsuleShape* hknpCapsuleShape::hknpCapsuleShape_ctor(hkFinishLoadedObjectFlag flag)
-{
-    hknpConvexPolytopeShape_ctor(this, flag);
-    ((void**)this)[0] = &DAT_142c631e8;
-    if (flag.m_finished)
-    {
-        m_typeAndFlags |= (uint16_t)0x1c3;
-    }
-    return this;
-}
-}   // namespace f4m_141658510
-
 // @f4 0x141658570
 // hknpCapsuleShape::getSupportVertices   hknpcapsuleshape.cpp:71
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")

@@ -1,7 +1,11 @@
+#include <string.h>
+#include "bscore/bstalignedheaparrayallocator.h"
 #include "bscore/bstarray.h"
+#include "bscore/memorymanager.h"
 #include "bsdevices/xprefsettings.h"
 #include "bsgraphics/bsgraphicsrenderer.h"
 #include "bsgraphics/bsgraphicsrendertargetmanager.h"
+#include "bsgraphics/bsgraphicsstate.h"
 #include "bsgraphics/bsgraphicstypes.h"
 #include "bsmain/bscullingprocess.h"
 #include "bsmain/bsgeometrylistcullingprocess.h"
@@ -9,30 +13,64 @@
 #include "bsmain/setting.h"
 #include "bsmain/xinisetting.h"
 #include "bsshader/bsbatchrenderer.h"
+#include "bsshader/bsdecalstructuredbuffermanager.h"
 #include "bsshader/bsdistantobjectinstancerenderer.h"
 #include "bsshader/bslight.h"
 #include "bsshader/bsrenderpass.h"
 #include "bsshader/bsshaderaccumulator.h"
 #include "bsshader/bsshadermanager.h"
 #include "bsshader/bsshaderutil.h"
+#include "bsshader/bsshadowdirectionallight.h"
+#include "bsshader/bsshadowlight.h"
+#include "bsshader/nvgodrays.h"
 #include "bsshader/shaders/bsdflightshader.h"
 #include "bsshader/shadowscenenode.h"
+#include "bsshader/visibility/bsprecomputedvisibility.h"
 #include "bssystem/bsthreadstages.h"
 #include "gamebryo/corelibs/nimain/bstrishape.h"
+#include "gamebryo/corelibs/nimain/niaccumulator.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/nicamera.h"
+#include "gamebryo/corelibs/nimain/nidirectionallight.h"
+#include "gamebryo/corelibs/nimain/nifrustum.h"
+#include "gamebryo/corelibs/nimain/nilight.h"
 #include "gamebryo/corelibs/nimain/ninode.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "gamebryo/corelibs/nimain/nitransform.h"
 #include "sdk/nvidia/include/gfsdk_ssao.h"
 
-namespace DrawWorld { extern void (*OcclusionMapRenderFn)(); }
+namespace BSGraphics { extern BSGraphics::RenderTargetManager gRenderTargetManager; }
+namespace DrawWorld { extern NiCamera *pCamera; }
+namespace DrawWorld { extern NiPointer<BSShaderAccumulator> spDraw1stPersonAccum; }
 namespace DrawWorld { extern NiPointer<BSShaderAccumulator> spDrawWorldAccum; }
+namespace DrawWorld { extern NiPointer<NiCamera> sp1stPersonCamera; }
+namespace DrawWorld { extern float f1stPersonFar; }
+namespace DrawWorld { extern float f1stPersonNear; }
+namespace DrawWorld { extern float fFullFar; }
+namespace DrawWorld { extern float fFullNear; }
+namespace BSPreCulledObjects { BSTArray<unsigned int> &QPreCulledIDs(); }
+namespace BSPreCulledObjects { BSTArray<unsigned int> &QPreCulledRainIDs(); }
+namespace BSPreCulledObjects { BSTArray<unsigned int> &QPreCulledShadowIDs(); }
+namespace BSPreCulledObjects { BSTObjectArena<BSPreCulledObjects::ObjectRecord, BSTObjectArenaScrapAlloc, 512> *QPreCulledObjects(); }
+namespace BSPreCulledObjects { BSTObjectArena<BSPreCulledObjects::ObjectRecord, BSTObjectArenaScrapAlloc, 512> *QPreCulledRainObjects(); }
+namespace BSPreCulledObjects { BSTObjectArena<BSPreCulledObjects::ObjectRecord, BSTObjectArenaScrapAlloc, 512> *QPreCulledShadowObjects(); }
+namespace BSPreCulledObjects { bool QEnabled(); }
+namespace DrawWorld { extern NiCamera *pVisCamera; }
+namespace DrawWorld { extern NiPoint3 kRainDirection; }
+namespace DrawWorld { extern ShadowSceneNode *pShadowSceneNode; }
+namespace DrawWorld { extern bool bRainOcclusion; }
+namespace DrawWorld { extern bool bShadows; }
+namespace DrawWorld { extern float fRainDistance; }
+namespace CullingJob { bool QBatchEnabled(); }
+namespace DrawWorld { extern BSCullingGroup kCullingGroup; }
+namespace DrawWorld { extern BSTriShape *pSunQueryGeom; }
+namespace DrawWorld { extern NVGodrays::MediumSettings kGodrayMediumSettings; }
+namespace DrawWorld { extern NVGodrays::PostprocessSettings kGodrayPostSettings; }
+namespace DrawWorld { extern void (*OcclusionMapRenderFn)(); }
 namespace DrawWorld { void DeferredLightsImpl(); }
 namespace NVHBAO { extern GFSDK_SSAO_Context_D3D11 *pAOContext; }
 namespace NVHBAO { extern SettingT<INIPrefSettingCollection> bEnable; }
-namespace CullingJob { bool QBatchEnabled(); }
-namespace DrawWorld { extern bool bShadows; }
 namespace DrawWorld { extern bool bClearMotionBlurTexture; }
 namespace DrawWorld { extern unsigned int CompositeThreadStage; }
 namespace DrawWorld { extern unsigned int uiScenegraphThreadStage; }
@@ -40,7 +78,6 @@ namespace DrawWorld { extern bool b1stPersonEnable; }
 namespace DrawWorld { extern unsigned int ui1stPersonThreadStage; }
 namespace DrawWorld { void Imagespace(); }
 namespace DrawWorld { void End(); }
-namespace DrawWorld { extern NiPointer<BSShaderAccumulator> spDraw1stPersonAccum; }
 namespace DrawWorld { extern NiPoint3 k1stPersonCameraLocation; }
 namespace DrawWorld { extern float fAdjustedWorldFOV; }
 namespace DrawWorld { extern float fAdjusted1stPersonFOV; }
@@ -59,20 +96,14 @@ namespace DrawWorld { extern void (*LandscapeCullFunc)(); }
 namespace DrawWorld { extern void (*Interface3DRenderFn)(unsigned int); }
 namespace DrawWorld { extern void (*Interface3DPostAARenderFn)(unsigned int); }
 namespace DrawWorld { extern void (*CompanionLocalMapRenderFn)(); }
-namespace DrawWorld { extern bool bRainOcclusion; }
-namespace DrawWorld { extern NiPoint3 kRainDirection; }
-namespace DrawWorld { extern float fRainDistance; }
 namespace DrawWorld { extern bool bTiledLighting; }
 namespace DrawWorld { extern bool AnyActorsVisible; }
 namespace DrawWorld { extern NiPointer<BSShaderAccumulator> spScreenSplatterAccum; }
-namespace DrawWorld { extern NiCamera *pCamera; }
 namespace BSGraphics { extern RenderTargetManager gRenderTargetManager; }
 namespace BSGraphics { extern Renderer gRenderer; }
 namespace DrawWorld { extern BSGeometryListCullingProcess *pDrawWorldGeomListCullProc0; }
-namespace DrawWorld { extern NiPointer<NiCamera> sp1stPersonCamera; }
 namespace DrawWorld { extern BSMultiBoundNode *pSkyRoot; }
 namespace DrawWorld { extern NiNode *pWeatherRoot; }
-namespace DrawWorld { extern BSTriShape *pSunQueryGeom; }
 namespace DrawWorld { extern NiNode *pPathingDebugRoot; }
 namespace DrawWorld { extern NiNode *pPathingDebugZBiasRoot; }
 namespace DrawWorld { extern NiAVObject *p1stPerson; }
@@ -110,6 +141,17 @@ SettingT<INISettingCollection> bUseAutoDynamicResolution("bUseAutoDynamicResolut
 
 namespace DrawWorld {
 
+BSDecalStructuredBufferManager decalBufferManager;
+BSCullingGroup kCullingGroup;
+BSCullingGroup kNonShadowCullingGroup;
+BSCullingGroup k1stPersonCullingGroup;
+BSCullingGroup kUmbraCullingGroup;
+BSTArray<BSCullingGroup, BSTAlignedHeapArrayAllocator<16>::Allocator> kRoomAndPortalGroups;
+BSTArray<NiPointer<NiAVObject>, BSTArrayHeapAllocator> kAccumOneA;
+BSTArray<NiPointer<NiAVObject>, BSTArrayHeapAllocator> kAccumTwoA;
+BSTArray<NiPointer<NiAVObject>, BSTArrayHeapAllocator> kAccumNonShadowA;
+BSTArray<NiPointer<NiAVObject>, BSTArrayHeapAllocator> Additional1stPersonGeom;
+
 void InitShadowSceneNode(ShadowSceneNode *apNode) {
     spDrawWorldAccum->SetShadowSceneNode(apNode);
     spDraw1stPersonAccum->SetShadowSceneNode(apNode);
@@ -129,8 +171,63 @@ void UpdateOcclusionMap() {
 
 void SetDebugDisplayNode(const NiPointer<NiNode> &aspDebugDisplayNode) {}
 
+void DoUmbraQuery() {
+    if (BSPreCulledObjects::QEnabled()) {
+        float fshadowmax = pVisCamera->GetViewFrustum().m_fFar;
+        float visibilityDistance = BSShadowLight::fDirShadowDistance;
+        if (fshadowmax >= visibilityDistance)
+            fshadowmax = visibilityDistance;
+        float farPlane = 10000.0f;
+        if (fshadowmax <= farPlane)
+            farPlane = fshadowmax;
+        NiDirectionalLight *pdirlight = static_cast<NiDirectionalLight *>(pShadowSceneNode->GetShadowSunLight()->GetLight());
+        BSPrecomputedVisibility::MultiCellVisibilityData::QInstance().DoQuery(pVisCamera,
+            BSPreCulledObjects::QPreCulledIDs(), BSPreCulledObjects::QPreCulledObjects(), bShadows,
+            pdirlight->GetWorldDirection(), farPlane, BSPreCulledObjects::QPreCulledShadowIDs(),
+            BSPreCulledObjects::QPreCulledShadowObjects(), bRainOcclusion, kRainDirection,
+            fRainDistance, BSPreCulledObjects::QPreCulledRainIDs(), BSPreCulledObjects::QPreCulledRainObjects());
+    } else {
+        return;
+    }
+}
+
 bool DoSunShadowLightAccumulate() {
     return CullingJob::QBatchEnabled() && bShadows;
+}
+
+void AccumulateSunShadowLightImpl() {
+    bool doAccumulate = CullingJob::QBatchEnabled() && bShadows;
+    if (doAccumulate)
+        BSShaderManager::QState().pShadowSceneNode[0]->GetShadowSunLight()->AccumulateFromLists(kCullingGroup);
+}
+
+void AccumulateSunShadowLight() {
+    if (CullingJob::QBatchEnabled()) {
+        if (bShadows) {
+            unsigned __int64 uiValue = BSShaderManager::QState().pShadowSceneNode[0]->GetShadowSunLight()->UpdateCameras(pVisCamera);
+            if (CullingJob::QBatchEnabled()) {
+                if (!bShadows)
+                    return;
+                BSShaderManager::QState().pShadowSceneNode[0]->GetShadowSunLight()->AccumulateFromLists(kCullingGroup);
+            } else {
+                return;
+            }
+        } else {
+            if (!CullingJob::QBatchEnabled())
+                return;
+            if (!bShadows)
+                return;
+            BSShaderManager::QState().pShadowSceneNode[0]->GetShadowSunLight()->AccumulateFromLists(kCullingGroup);
+            return;
+        }
+    } else {
+        if (!CullingJob::QBatchEnabled())
+            return;
+        if (!bShadows)
+            return;
+        BSShaderManager::QState().pShadowSceneNode[0]->GetShadowSunLight()->AccumulateFromLists(kCullingGroup);
+        return;
+    }
 }
 
 void DeferredPrePassMain() {
@@ -176,6 +273,59 @@ void DrawPointLightNoStencil(BSLight *apLight, BSDFLightShader *apShader, BSRend
 
 void DeferredLights() {
     DeferredLightsImpl();
+}
+
+void ForwardAlphaImpl() {
+    BSShaderManager::spCamera = pCamera;
+    BSGraphics::gRenderTargetManager.SetCurrentRenderTarget(0, 1, BSGraphics::SRTM_NO_CLEAR);
+    BSGraphics::gRenderTargetManager.SetCurrentRenderTarget(1, -1, BSGraphics::SRTM_NO_CLEAR);
+    BSGraphics::gRenderTargetManager.SetCurrentRenderTarget(2, -1, BSGraphics::SRTM_NO_CLEAR);
+    BSGraphics::gRenderTargetManager.SetCurrentRenderTarget(3, -1, BSGraphics::SRTM_NO_CLEAR);
+    BSGraphics::gRenderTargetManager.SetCurrentRenderTarget(4, -1, BSGraphics::SRTM_NO_CLEAR);
+    BSGraphics::gRenderTargetManager.SetCurrentRenderTarget(5, -1, BSGraphics::SRTM_NO_CLEAR);
+    BSGraphics::gRenderTargetManager.SetCurrentDepthStencilTarget(1, BSGraphics::SRTM_NO_CLEAR, 0, false);
+    spDrawWorldAccum->SortAlphaPasses();
+    spDraw1stPersonAccum->SetCamera(sp1stPersonCamera);
+    if (BSShaderManager::QState().uiCameraInWaterState == 3) {
+        spDrawWorldAccum->RenderAlphaGeometry();
+        BSGraphics::gState.SetCameraData(sp1stPersonCamera, true, f1stPersonNear, f1stPersonFar);
+        BSShaderManager::QState().ForwardLightOffset = pCamera->GetParent()->GetTranslate();
+        spDraw1stPersonAccum->RenderAlphaGeometry();
+        BSShaderManager::QState().ForwardLightOffset = NiPoint3::ZERO;
+        BSGraphics::gState.SetCameraData(pCamera, true, fFullNear, fFullFar);
+    }
+    spDrawWorldAccum->RenderGeometryGroup(8, false);
+    BSShaderAccumulator::FinishAccumulating_Standard_PostResolveDepth(spDrawWorldAccum);
+    if (BSShaderManager::QState().uiCameraInWaterState != 3) {
+        BSGraphics::gState.SetCameraData(sp1stPersonCamera, true, f1stPersonNear, f1stPersonFar);
+        BSShaderManager::QState().ForwardLightOffset = pCamera->GetParent()->GetTranslate();
+        spDraw1stPersonAccum->RenderAlphaGeometry();
+        BSShaderManager::QState().ForwardLightOffset = NiPoint3::ZERO;
+        BSGraphics::gState.SetCameraData(pCamera, true, fFullNear, fFullFar);
+    }
+}
+
+void Refraction() {
+    if (spDrawWorldAccum->GetRefractivePassCount()) {
+        spDrawWorldAccum->RenderNormals(sp1stPersonCamera, f1stPersonNear, f1stPersonFar,
+            fFullNear, fFullFar);
+    } else {
+        spDrawWorldAccum->ClearGroupPasses(6, false);
+        spDrawWorldAccum->ClearGroupPasses(5, false);
+    }
+    if (spDraw1stPersonAccum->GetRefractivePassCount()) {
+        spDraw1stPersonAccum->RenderNormals(sp1stPersonCamera, f1stPersonNear,
+            f1stPersonFar, f1stPersonNear, f1stPersonFar);
+    } else {
+        spDraw1stPersonAccum->ClearGroupPasses(6, false);
+        spDraw1stPersonAccum->ClearGroupPasses(5, false);
+    }
+    if (pSunQueryGeom) {
+        pSunQueryGeom->SetAppCulled(false);
+        spDrawWorldAccum->DoSunOcclusionQueury(pSunQueryGeom, 1, pCamera);
+        pSunQueryGeom->SetAppCulled(true);
+        return;
+    }
 }
 
 void NotifyDoneRendering() {
@@ -393,6 +543,11 @@ void SetRainDirection(const NiPoint3 &aRainDirection) {
 
 void SetRainDistance(const float &afRainDistance) {
     fRainDistance = afRainDistance;
+}
+
+void SetGodraySettings(NVGodrays::MediumSettings *apMedium, NVGodrays::PostprocessSettings *apPost) {
+    BSmemcpy(&kGodrayMediumSettings, 44, apMedium, 44);
+    BSmemcpy(&kGodrayPostSettings, 4, apPost, 4);
 }
 
 void SetDoTiledLighting(bool abTiledLighting) {

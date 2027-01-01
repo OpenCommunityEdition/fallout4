@@ -39,18 +39,3 @@ bool StaggerEffect_CheckTarget(Holder_140c84270 *h)
     return b && !b->table->fn(b, 0) && (b->flags & 0x1e0000) != 0x20000;
 }
 }   // namespace f4m_140c84270
-
-// @f4 0x142a98a00
-// `anonymous namespace'::`dynamic initializer for 'staggerRegistrar''   staggereffect.cpp:34
-namespace f4m_142a98a10 {
-extern unsigned char DAT_145a6ae90[];
-
-void ActiveEffectFactory_AutoAERegistrar_ctor(void*, uint32_t, void (*)(), int, void (*)());
-void StaggerEffect_Instantiate();
-void StaggerEffect_CheckTarget();
-
-void init_staggerRegistrar()
-{
-    ActiveEffectFactory_AutoAERegistrar_ctor(DAT_145a6ae90, 33, StaggerEffect_Instantiate, 0, StaggerEffect_CheckTarget);
-}
-}   // namespace f4m_142a98a10

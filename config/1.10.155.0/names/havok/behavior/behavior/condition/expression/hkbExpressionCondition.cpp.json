@@ -1,8 +1,4 @@
 {
-"3": {
-"?evaluateExpression@hkbCompiledExpressionSet@f4m_1419b0620@@QEBA_NAEBVhkbContext@2@HAEAM@Z": "?evaluateExpression@hkbCompiledExpressionSet@@QEBA_NAEBVhkbContext@@HAEAM@Z",
-"?hkbExpressionCondition_isTrue@f4m_1419b0620@@YA_NAEBUhkbExpressionCondition@1@AEBVhkbContext@1@@Z": "?isTrue@hkbExpressionCondition@@UEBA_NAEBVhkbContext@@@Z"
-},
 "4": {
 "??0?$hkCachedHashMap@UhkStringMapOperations@f4m_1419b0690@@UhkContainerHeapAllocator@@@f4m_1419b0690@@QEAA@UhkStringMapOperations@1@@Z": "??0?$hkCachedHashMap@UhkStringMapOperations@@UhkContainerHeapAllocator@@@@QEAA@UhkStringMapOperations@@@Z",
 "??0hkbCompiledExpressionSet@f4m_1419b0690@@QEAA@XZ": "??0hkbCompiledExpressionSet@@QEAA@XZ",

@@ -4,6 +4,8 @@
 #include "havok/source/animation/animation/animation/hkaanimation.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 
+hkaSplineCompressedAnimation::~hkaSplineCompressedAnimation() {}
+
 hkBool hkaSplineCompressedAnimation::TrackCompressionParams::validQuantization(hkaSplineCompressedAnimation::TrackCompressionParams::RotationQuantization aeRotationQuantization) {
     return hkBool(aeRotationQuantization >= POLAR32 && aeRotationQuantization <= UNCOMPRESSED);
 }
@@ -32,6 +34,17 @@ int hkaSplineCompressedAnimation::getSizeInBytes() const {
 
 int hkaSplineCompressedAnimation::getNumDataChunks(unsigned int auiValue, float afValue) const {
     return 3;
+}
+
+int hkaSplineCompressedAnimation::getMaxSizeOfCombinedDataChunks() const {
+    int iMaxSize = 0;
+    int iEndOffset = m_data.getSize();
+    for (int i = m_blockOffsets.getSize() - 1; i >= 0; --i) {
+        iEndOffset -= m_blockOffsets[i];
+        iMaxSize = iMaxSize > iEndOffset ? iMaxSize : iEndOffset;
+        iEndOffset = m_blockOffsets[i];
+    }
+    return (static_cast<unsigned __int64>(iMaxSize + 15) & 0xFFFFFFFFFFFFFFF0) + 192;
 }
 
 void hkaSplineCompressedAnimation::sampleTracks(float afValue, hkQsTransformf *apQsTransformf, float *apValue) const {

@@ -169,6 +169,9 @@ class __declspec(dllexport) NiColor;
 class __declspec(dllexport) BSShadowFrustumLight;
 namespace BSGraphics { struct __declspec(dllexport) ShaderMacro; }
 class __declspec(dllexport) NiPoint4;
+#ifdef BETAVERSION
+class __declspec(dllexport) BSShader;
+#endif
 
 #include "bscore/bstarray.h"
 #include "bsgraphics/bsgraphicsrenderer.h"
@@ -237,6 +240,9 @@ class __declspec(dllexport) NiPoint4;
 #include "gamebryo/corelibs/nimain/nirect.h"
 #include "gamebryo/corelibs/nimain/nitarray.h"
 #include "gamebryo/corelibs/nimain/nitcollection.h"
+#ifdef BETAVERSION
+#include "bsshader/bsshader.h"
+#endif
 
 template void BSTArray<char const *, BSTArrayHeapAllocator>::ConstructItems<char const *const &>(unsigned int, unsigned int, char const *const &);
 template bool BSGraphics::Renderer::IsShaderConstantUsed<BSGraphics::PixelShader>(BSGraphics::PixelShader *, unsigned int);

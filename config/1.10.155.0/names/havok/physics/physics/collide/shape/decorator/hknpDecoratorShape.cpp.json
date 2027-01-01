@@ -3,7 +3,6 @@
 "?DAT_142dcd738@f4m_1418976d0@@3PAEA": "??_7hknpDecoratorShape@@6B@",
 "?hknpDecoratorShape_ctor@f4m_1418976d0@@YAPEAUObject2@1@PEAU21@PEAUObject@1@@Z": "??0hknpDecoratorShape@@QEAA@PEBVhknpShape@@@Z",
 "?hknpDecoratorShape_getFaceVertices@f4m_141897840@@YAXPEAUObject@1@@Z": "?getFaceVertices@hknpDecoratorShape@@UEBAHHAEAVhkVector4f@@QEAVhkcdVertex@@@Z",
-"?hknpDecoratorShape_getMutationSignals@f4m_141897760@@YAXPEAUObject@1@@Z": "?getMutationSignals@hknpDecoratorShape@@UEAAPEAVhknpShapeSignals@@XZ",
 "hknpDecoratorShape_getShapeKeys": "?getShapeKeys@hknpDecoratorShape@@UEBAHPEAIHIAEBUGetShapeKeysConfig@hknpShape@@@Z"
 }
 }

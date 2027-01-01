@@ -412,58 +412,6 @@ int MainStatusHandler_ProcessEvent(void* object, const uint32_t& value)
 }
 }   // namespace f4m_140c40480
 
-// @f4 0x142a92e00
-// `dynamic initializer for 'PipboySpecialData::SpecialDescriptionKeySC''   pipboyspecialdata.cpp:89
-namespace f4m_142a92e10 {
-class BSFixedString;
-
-extern BSFixedString PipboySpecialData_SpecialDescriptionKeySC;
-extern void BSFixedString_ctor(BSFixedString* value, const char* text);
-extern void destroy_SpecialDescriptionKeySC();
-extern int atexit_f(void (*cleanup)());
-
-void init_SpecialDescriptionKeySC()
-{
-    BSFixedString_ctor(&PipboySpecialData_SpecialDescriptionKeySC, "Description");
-    atexit_f(destroy_SpecialDescriptionKeySC);
-}
-}   // namespace f4m_142a92e10
-
-// @f4 0x142a92e30
-// `dynamic initializer for 'PipboySpecialData::SpecialModifierKeySC''   pipboyspecialdata.cpp:88
-namespace f4m_142a92e40 {
-class BSFixedString;
-
-extern BSFixedString PipboySpecialData_SpecialModifierKeySC;
-extern BSFixedString* BSFixedString_ctor(BSFixedString* string, const char* text);
-extern int atexit_f(void (*callback)());
-extern void destroy_SpecialModifierKeySC();
-
-// src: The initializer's string literal supplies the name.
-void InitializeModifierFixedString()
-{
-    BSFixedString_ctor(&PipboySpecialData_SpecialModifierKeySC, "Modifier");
-    atexit_f(destroy_SpecialModifierKeySC);
-}
-}   // namespace f4m_142a92e40
-
-// @f4 0x142a92e60
-// `dynamic initializer for 'PipboySpecialData::SpecialNameKeySC''   pipboyspecialdata.cpp:86
-namespace f4m_142a92e70 {
-class BSFixedString;
-
-extern BSFixedString PipboySpecialData_SpecialNameKeySC;
-extern void BSFixedString_ctor(BSFixedString* value, const char* text);
-extern void destroy_SpecialNameKeySC();
-extern int atexit_f(void (*cleanup)());
-
-void init_SpecialNameKeySC()
-{
-    BSFixedString_ctor(&PipboySpecialData_SpecialNameKeySC, "Name");
-    atexit_f(destroy_SpecialNameKeySC);
-}
-}   // namespace f4m_142a92e70
-
 // @f4 0x142a92e90
 // `dynamic initializer for 'PipboySpecialData::SpecialStatTypesSC''   pipboyspecialdata.cpp:34
 namespace f4m_142a92ea0 {
@@ -495,23 +443,6 @@ void init_SpecialStatTypesSC()
 }
 }   // namespace f4m_142a92ea0
 
-// @f4 0x142a92f20
-// `dynamic initializer for 'PipboySpecialData::SpecialValueKeySC''   pipboyspecialdata.cpp:87
-namespace f4m_142a92f30 {
-class BSFixedString;
-
-extern BSFixedString PipboySpecialData_SpecialValueKeySC;
-extern void BSFixedString_ctor(BSFixedString* value, const char* text);
-extern void destroy_SpecialValueKeySC();
-extern int atexit_f(void (*cleanup)());
-
-void init_SpecialValueKeySC()
-{
-    BSFixedString_ctor(&PipboySpecialData_SpecialValueKeySC, "Value");
-    atexit_f(destroy_SpecialValueKeySC);
-}
-}   // namespace f4m_142a92f30
-
 // @f4 0x142a92fa0
 // `anonymous namespace'::`dynamic initializer for 'StatusHandler''   pipboyspecialdata.cpp:83
 namespace f4m_142a92fb0 {
@@ -526,50 +457,6 @@ void init_StatusHandler()
     atexit_f(destroy_StatusHandler);
 }
 }   // namespace f4m_142a92fb0
-
-// @f4 0x142bd4120
-// `dynamic atexit destructor for 'PipboySpecialData::SpecialDescriptionKeySC''
-namespace f4m_142bd4130 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char PipboySpecialData_SpecialDescriptionKeySC;
-void BSFixedString_dtor(void *object);
-
-void destroy_SpecialDescriptionKeySC() { BSFixedString_dtor(&PipboySpecialData_SpecialDescriptionKeySC); }
-}   // namespace f4m_142bd4130
-
-// @f4 0x142bd4130
-// `dynamic atexit destructor for 'PipboySpecialData::SpecialModifierKeySC''
-namespace f4m_142bd4140 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char PipboySpecialData_SpecialModifierKeySC;
-void BSFixedString_dtor(void *object);
-
-void destroy_SpecialModifierKeySC() { BSFixedString_dtor(&PipboySpecialData_SpecialModifierKeySC); }
-}   // namespace f4m_142bd4140
-
-// @f4 0x142bd4140
-// `dynamic atexit destructor for 'PipboySpecialData::SpecialNameKeySC''
-namespace f4m_142bd4150 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char PipboySpecialData_SpecialNameKeySC;
-void BSFixedString_dtor(void *object);
-
-void destroy_SpecialNameKeySC() { BSFixedString_dtor(&PipboySpecialData_SpecialNameKeySC); }
-}   // namespace f4m_142bd4150
-
-// @f4 0x142bd4150
-// `dynamic atexit destructor for 'PipboySpecialData::SpecialValueKeySC''
-namespace f4m_142bd4160 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char PipboySpecialData_SpecialValueKeySC;
-void BSFixedString_dtor(void *object);
-
-void destroy_SpecialValueKeySC() { BSFixedString_dtor(&PipboySpecialData_SpecialValueKeySC); }
-}   // namespace f4m_142bd4160
 
 // @f4 0x142bd4160
 // `anonymous namespace'::`dynamic atexit destructor for 'StatusHandler''

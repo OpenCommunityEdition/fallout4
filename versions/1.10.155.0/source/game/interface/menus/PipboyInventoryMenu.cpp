@@ -22,6 +22,53 @@ namespace { extern int StoredSelections[7]; }
 namespace InterfaceStrings { const BSFixedString &QInventoryMenu(); }
 extern NiPointer<PlayerCharacter> pPlayer;
 
+const BSFixedStringCS PipboyInventoryMenu::ScaleformInventoryRootObjectNameSC("InvItems");
+const BSFixedStringCS PipboyInventoryMenu::ScaleformInvFilterNameSC("InvFilter");
+const BSFixedStringCS PipboyInventoryMenu::ScaleformInvSelectedItemSC("InvSelectedItems");
+const BSFixedStringCS PipboyInventoryMenu::ScaleformSortModeSC("SortMode");
+const BSFixedStringCS PipboyInventoryMenu::ScaleformTextKeySC("text");
+const BSFixedStringCS PipboyInventoryMenu::ScaleformFormIDKeySC("formID");
+const BSFixedStringCS PipboyInventoryMenu::ScaleformNodeIDKeySC("nodeID");
+const BSFixedStringCS PipboyInventoryMenu::ScaleformCountKeySC("count");
+const BSFixedStringCS PipboyInventoryMenu::ScaleformEquipStateKeySC("equipState");
+const BSFixedStringCS PipboyInventoryMenu::ScaleformFavoriteKeySC("favorite");
+const BSFixedStringCS PipboyInventoryMenu::ScaleformTaggedForSearchKeySC("taggedForSearch");
+const BSFixedStringCS PipboyInventoryMenu::ScaleformDifferenceKeySC("difference");
+const BSFixedStringCS PipboyInventoryMenu::ScaleformDiffRatingKeySC("diffRating");
+const BSFixedStringCS PipboyInventoryMenu::ScaleformDurationKeySC("duration");
+const BSFixedStringCS PipboyInventoryMenu::ScaleformValueKeySC("value");
+const BSFixedStringCS PipboyInventoryMenu::ScaleformPrecisionKeySC("precision");
+const BSFixedStringCS PipboyInventoryMenu::ScaleformDamageTypeKeySC("damageType");
+const BSFixedStringCS PipboyInventoryMenu::ScaleformFilterFlagKeySC("filterFlag");
+const BSFixedStringCS PipboyInventoryMenu::ScaleformComponentsKeySC("components");
+const BSFixedStringCS PipboyInventoryMenu::ScaleformItemCardWeightKeySC("$wt");
+const BSFixedStringCS PipboyInventoryMenu::ScaleformItemCardValueKeySC("$val");
+const BSFixedStringCS PipboyInventoryMenu::ScaleformItemCardAccuracyKeySC("$acc");
+const BSFixedStringCS PipboyInventoryMenu::ScaleformItemCardRangeKeySC("$rng");
+const BSFixedStringCS PipboyInventoryMenu::ScaleformItemCardRoFKeySC("$ROF");
+const BSFixedStringCS PipboyInventoryMenu::ScaleformItemCardDamageKeySC("$dmg");
+const BSFixedStringCS PipboyInventoryMenu::ScaleformItemCardRatioFormatSC("%u/%u");
+const BSFixedStringCS PipboyInventoryMenu::ScaleformItemCardHealthKeySC("$health");
+const BSFixedStringCS PipboyInventoryMenu::ScaleformItemCardHPKeySC("$HP");
+const BSFixedStringCS PipboyInventoryMenu::ScaleformItemCardDefenseRatingKeySC("$dr");
+const BSFixedStringCS PipboyInventoryMenu::ScaleformItemCardChargeKeySC("$charge");
+const BSFixedStringCS PipboyInventoryMenu::ScaleformPaperdollKeySC("PaperdollSection");
+const BSFixedStringCS PipboyInventoryMenu::ScaleformUnderwearKeySC("UnderwearType");
+const BSFixedStringCS PipboyInventoryMenu::ScaleformInvComponentKeySC("InvComponents");
+const BSFixedStringCS PipboyInventoryMenu::ScaleformComponentOwnersKeySC("componentOwners");
+const BSFixedStringCS PipboyInventoryMenu::ScaleformComponentFormIDKeySC("formID");
+const BSFixedStringCS PipboyInventoryMenu::ScaleformHolotapeKeySC("HolotapePlaying");
+const BSFixedStringCS PipboyInventoryMenu::ScaleformHPGainKeySC("SelectedItemHPGain");
+const BSFixedStringCS PipboyInventoryMenu::ScaleformShowAsPercentKeySC("showAsPercent");
+const BSFixedStringCS PipboyInventoryMenu::ScaleformScaleWithDurationKeySC("scaleWithDuration");
+const BSFixedStringCS PipboyInventoryMenu::ScaleformFavoriteItemsKeySC("FavoritesList");
+const BSFixedStringCS PipboyInventoryMenu::ScaleformFavIconTypeKeySC("FavIconType");
+const BSFixedStringCS PipboyInventoryMenu::ScaleformCanFavoriteKeySC("canFavorite");
+const BSFixedStringCS PipboyInventoryMenu::ScaleformIsLegendaryKeySC("isLegendary");
+const BSFixedStringCS PipboyInventoryMenu::ScaleformShowAsDescriptionKeySC("showAsDescription");
+const BSFixedStringCS PipboyInventoryMenu::ScaleformAmmoTextKeySC("ammoText");
+const BSFixedStringCS PipboyInventoryMenu::ScaleformAmmoCountKeySC("ammoCount");
+
 PipboyInventoryMenu::PipboyInventoryMenu(Scaleform::GFx::Value &arDataObj, Scaleform::GFx::Value &arMenuObj) : PipboySubMenu(arDataObj,
                                          arMenuObj) {}
 

@@ -1,6 +1,7 @@
 #include "bscore/bsautolock.h"
 #include "bscore/bsspinlock.h"
 #include "bscore/bstevent.h"
+#include "bscore/bstglobalevent.h"
 #include "bscore/bstimer.h"
 #include "bsdevices/bsinputevent.h"
 #include "bsmain/bspointerhandle.h"
@@ -39,6 +40,15 @@ SettingT<INISettingCollection> uSaveLoadMessageMinDuration("uSaveLoadMessageMinD
 SettingT<INISettingCollection> iSurvivalBumpDownMessageDelayCount("iSurvivalBumpDownMessageDelayCount:Interface", 5);
 SettingT<INISettingCollection> bShowPowerArmorCompassMarker("bShowPowerArmorCompassMarker:Interface", false);
 
+GameUIModel::GameUIModel() : SurvivalBumpDownMessageDelayCount(0) {
+    BSTGlobalEvent::RegisterSink<SaveLoadMessageTypeEvent>(this);
+    BSTGlobalEvent::RegisterSink<DoBeforeNewOrLoadCompletedEvent>(this);
+    BSTGlobalEvent::RegisterSink<RevertPlayerCharacterEvent>(this);
+    BSTGlobalEvent::RegisterSink<ColorUpdateEvent>(this);
+    BSTGlobalEvent::RegisterSink<QueueSurvivalBumpDownMessage>(this);
+    SetGameColors();
+}
+
 void GameUIModel::OnIdle_PollControls() {
     if (Main::QGameDataLoaded() && appMain->GetOnIdle() && &HUDDataModel::QInstance())
         BSInputEventQueue::QInstance().StartInputProcessing(HUDDataModel::QInstance());
@@ -69,6 +79,8 @@ void GameUIModel::SetGameColors() const {
     ImageSpaceEffectVatsTarget::SetVatsEffectColor(nextGameColors.GameplayHUDColor);
     BSGFxShaderFXTarget::SetGameColors(nextGameColors);
 }
+
+HUDDataModel::HUDDataModel() {}
 
 HUDDataModel::~HUDDataModel() {
 }

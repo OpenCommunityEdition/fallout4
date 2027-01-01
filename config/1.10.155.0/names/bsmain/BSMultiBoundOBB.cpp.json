@@ -15,7 +15,6 @@
 "4": {
 "?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
 "?BSMultiBoundAABB_CopyMembers@f4m_141caca50@@YAXPEBUWeightedShape@1@PEAU21@@Z": "?CopyMembers@BSMultiBoundAABB@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z",
-"?BSMultiBoundAABB_IsEqual@BSMultiBoundAABB@f4m_141cacba0@@QEAA_NPEAVNiObject@2@@Z": "?IsEqual@BSMultiBoundAABB@@UEAA_NPEAVNiObject@@@Z",
 "?BSMultiBoundAABB_RegisterStreamables@f4m_141cacb40@@YAEXZ": "?RegisterStreamables@BSMultiBoundAABB@@UEAA_NAEAVNiStream@@@Z",
 "?BSMultiBoundAABB_ctor@f4m_141cac9c0@@YAXPEAUResult1@1@@Z": "??0BSMultiBoundAABB@@QEAA@XZ",
 "?BSMultiBoundAABB_ctor@f4m_141cacbe0@@YAXPEAUOrientedMultiBound@1@@Z": "??0BSMultiBoundAABB@@QEAA@XZ",
@@ -38,18 +37,12 @@
 "?DAT_1438cce00@f4m_141cacbe0@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
 "?DAT_1438cce00@f4m_141cadbd0@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
 "?GetOrientedBoxCorners@f4m_141cacc90@@YAXAEBUBSMultiBoundOBB@1@PEAUBoxCorner@1@@Z": "?GetVertices@BSMultiBoundOBB@@QEBAXPEAVNiPoint3@@@Z",
-"?GetOrientedBoxCorners@f4m_141cad5c0@@YAXAEBUBSMultiBoundOBB@1@PEAUBoxCorner@1@@Z": "?GetVertices@BSMultiBoundOBB@@QEBAXPEAVNiPoint3@@@Z",
-"?GetVertices@BSMultiBoundOBB@f4m_141cad790@@QEBAXPEAVNiPoint3@2@@Z": "?GetVertices@BSMultiBoundOBB@@QEBAXPEAVNiPoint3@@@Z",
-"?IntersectPlane@BSMultiBoundOBB@f4m_141cad790@@UEBA_NAEBVNiPlane@2@@Z": "?IntersectPlane@BSMultiBoundOBB@@UEBA_NAEBVNiPlane@@@Z",
-"?IsEqual@BSMultiBoundOBB@f4m_141cacba0@@QEAA_NPEAVNiObject@2@@Z": "?IsEqual@BSMultiBoundOBB@@UEAA_NPEAVNiObject@@@Z",
 "?MemoryManager_Allocate@f4m_141cacbe0@@YAPEAXPEAUMemoryManager@1@_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
 "?MemoryManager_UpdateInitState@f4m_141cac9c0@@YAXPEAX0@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "?MemoryManager_UpdateInitState@f4m_141cacbe0@@YAXPEAUMemoryManager@1@PEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "?MemoryManager_UpdateInitState@f4m_141cadbd0@@YAXPEAX0@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "?MoveToWorld@BSMultiBoundOBB@f4m_141cada30@@UEAA_NAEBVNiTransform@@@Z": "?MoveToWorld@BSMultiBoundOBB@@UEAA_NAEBVNiTransform@@@Z",
-"?NiMatrix3_op_equals@NiMatrix3@f4m_141cacba0@@QEBA_NAEBV12@@Z": "??8NiMatrix3@@QEBA_NAEBV0@@Z",
 "?NiRTTI_ctor@f4m_142af4640@@YAXPEAUTypeRegistration@1@PEBDPEAUTypeInfo@1@@Z": "??0NiRTTI@@QEAA@PEBDPEBV0@@Z",
-"?WithinFrustum@BSMultiBoundOBB@f4m_141cad5c0@@UEBA_NAEBVNiFrustumPlanes@2@@Z": "?WithinFrustum@BSMultiBoundOBB@@UEBA_NAEBVNiFrustumPlanes@@@Z",
 "?init_ms_RTTI@f4m_142af4640@@YAXXZ": "`dynamic initializer for 'BSMultiBoundOBB::ms_RTTI''"
 }
 }

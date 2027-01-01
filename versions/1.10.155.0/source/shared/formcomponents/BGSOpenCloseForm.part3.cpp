@@ -1954,40 +1954,6 @@ done:
 }
 }   // namespace f4m_1401458a0
 
-// @f4 0x1429aae20
-// `dynamic initializer for 'BGSOpenCloseForm::CloseStringSC''   bgsopencloseform.cpp:49
-namespace f4m_1429aae30 {
-struct BSFixedString;
-extern BSFixedString BGSOpenCloseForm_CloseStringSC;
-void BSFixedString_ctor(BSFixedString* string, const char* text);
-void destroy_CloseStringSC();
-int atexit_f(void (*function)());
-
-// Builds the global "Close" string and schedules its release.  src: STRING "Close"
-int init_CloseStringSC()
-{
-    BSFixedString_ctor(&BGSOpenCloseForm_CloseStringSC, "Close");
-    return atexit_f(destroy_CloseStringSC);
-}
-}   // namespace f4m_1429aae30
-
-// @f4 0x1429aaee0
-// `dynamic initializer for 'BGSOpenCloseForm::OpenStringSC''   bgsopencloseform.cpp:48
-namespace f4m_1429aaef0 {
-struct BSFixedString;
-extern BSFixedString BGSOpenCloseForm_OpenStringSC;
-void BSFixedString_ctor(BSFixedString* string, const char* text);
-void destroy_OpenStringSC();
-int atexit_f(void (*function)());
-
-// Builds the global "Open" string and schedules its release.  src: STRING "Open"
-int init_OpenStringSC()
-{
-    BSFixedString_ctor(&BGSOpenCloseForm_OpenStringSC, "Open");
-    return atexit_f(destroy_OpenStringSC);
-}
-}   // namespace f4m_1429aaef0
-
 // @f4 0x1429aaf10
 // `dynamic initializer for '`anonymous namespace'::BSAutoCloseController::ms_RTTI''   bgsopencloseform.cpp:318
 namespace f4m_1429aaf20 {
@@ -2004,23 +1970,6 @@ void RegisterType_BSAutoCloseController()
 }
 }   // namespace f4m_1429aaf20
 
-// @f4 0x1429aaf80
-// `dynamic initializer for 'OpenCloseStringSC''   bgsopencloseform.cpp:50
-namespace f4m_1429aaf90 {
-struct BSFixedString;
-extern BSFixedString OpenCloseStringSC_f;
-void BSFixedString_ctor(BSFixedString* string, const char* text);
-void destroy_OpenCloseStringSC();
-int atexit_f(void (*function)());
-
-// Builds the global "OpenClose" string and schedules its release.  src: STRING "OpenClose"
-int init_OpenCloseStringSC()
-{
-    BSFixedString_ctor(&OpenCloseStringSC_f, "OpenClose");
-    return atexit_f(destroy_OpenCloseStringSC);
-}
-}   // namespace f4m_1429aaf90
-
 // @f4 0x1429aafb0
 // `anonymous namespace'::`dynamic initializer for 'QueuedStateChanges''   bgsopencloseform.cpp:322
 namespace f4m_1429aafc0 {
@@ -2031,17 +1980,6 @@ void* init_QueuedStateChanges(void) {
     return atexit_f(&destroy_QueuedStateChanges);
 }
 }   // namespace f4m_1429aafc0
-
-// @f4 0x1429aafc0
-// `anonymous namespace'::`dynamic initializer for 'QueuedStateLock''   bgsopencloseform.cpp:321
-namespace f4m_1429aafd0 {
-extern uint8_t DAT_1458d3538;
-void* BSReadWriteLock_ctor(void*);
-
-void* init_QueuedStateLock(void) {
-    return BSReadWriteLock_ctor(&DAT_1458d3538);
-}
-}   // namespace f4m_1429aafd0
 
 // @f4 0x1429ab120
 // `dynamic initializer for 'sCloseEvent''   bgsopencloseform.cpp:144
@@ -2077,51 +2015,6 @@ int init_sOpenEvent()
 }
 }   // namespace f4m_1429ab160
 
-// @f4 0x1429ab180
-// `dynamic initializer for 'sStartCloseEvent''   bgsopencloseform.cpp:441
-namespace f4m_1429ab190 {
-struct BSFixedString;
-extern BSFixedString sStartCloseEvent_f;
-void BSFixedString_ctor(BSFixedString* string, const char* text);
-void destroy_sStartCloseEvent();
-int atexit_f(void (*function)());
-
-// Builds the global "TurnOn" string and schedules its release.  src: STRING "TurnOn"
-int init_sStartCloseEvent()
-{
-    BSFixedString_ctor(&sStartCloseEvent_f, "TurnOn");
-    return atexit_f(destroy_sStartCloseEvent);
-}
-}   // namespace f4m_1429ab190
-
-// @f4 0x1429ab1b0
-// `dynamic initializer for 'sStartOpenEvent''   bgsopencloseform.cpp:440
-namespace f4m_1429ab1c0 {
-struct BSFixedString;
-extern BSFixedString sStartOpenEvent_f;
-void BSFixedString_ctor(BSFixedString* string, const char* text);
-void destroy_sStartOpenEvent();
-int atexit_f(void (*function)());
-
-// Builds the global "TurnOff" string and schedules its release.  src: STRING "TurnOff"
-int init_sStartOpenEvent()
-{
-    BSFixedString_ctor(&sStartOpenEvent_f, "TurnOff");
-    return atexit_f(destroy_sStartOpenEvent);
-}
-}   // namespace f4m_1429ab1c0
-
-// @f4 0x142b573c0
-// `dynamic atexit destructor for 'BGSOpenCloseForm::CloseStringSC''
-namespace f4m_142b573d0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char BGSOpenCloseForm_CloseStringSC;
-void BSFixedString_dtor(void *object);
-
-void destroy_CloseStringSC() { BSFixedString_dtor(&BGSOpenCloseForm_CloseStringSC); }
-}   // namespace f4m_142b573d0
-
 // @f4 0x142b573d0
 // `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''
 namespace f4m_142b573e0 {
@@ -2156,28 +2049,6 @@ void ReleaseObjectHandleTable_142b573e0()
 }
 }   // namespace f4m_142b573e0
 
-// @f4 0x142b57480
-// `dynamic atexit destructor for 'BGSOpenCloseForm::OpenStringSC''
-namespace f4m_142b57490 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char BGSOpenCloseForm_OpenStringSC;
-void BSFixedString_dtor(void *object);
-
-void destroy_OpenStringSC() { BSFixedString_dtor(&BGSOpenCloseForm_OpenStringSC); }
-}   // namespace f4m_142b57490
-
-// @f4 0x142b57490
-// `dynamic atexit destructor for 'OpenCloseStringSC''
-namespace f4m_142b574a0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char OpenCloseStringSC_f;
-void BSFixedString_dtor(void *object);
-
-void destroy_OpenCloseStringSC() { BSFixedString_dtor(&OpenCloseStringSC_f); }
-}   // namespace f4m_142b574a0
-
 // @f4 0x142b574a0
 // `anonymous namespace'::`dynamic atexit destructor for 'QueuedStateChanges''
 namespace f4m_142b574b0 {
@@ -2188,25 +2059,3 @@ void BSTScatterTableBase_dtor(void *object);
 
 void destroy_QueuedStateChanges_2() { BSTScatterTableBase_dtor(&DAT_1436d5fd8); }
 }   // namespace f4m_142b574b0
-
-// @f4 0x142b57550
-// `dynamic atexit destructor for 'sStartCloseEvent''
-namespace f4m_142b57560 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char sStartCloseEvent_f;
-void BSFixedString_dtor(void *object);
-
-void destroy_sStartCloseEvent() { BSFixedString_dtor(&sStartCloseEvent_f); }
-}   // namespace f4m_142b57560
-
-// @f4 0x142b57560
-// `dynamic atexit destructor for 'sStartOpenEvent''
-namespace f4m_142b57570 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char sStartOpenEvent_f;
-void BSFixedString_dtor(void *object);
-
-void destroy_sStartOpenEvent() { BSFixedString_dtor(&sStartOpenEvent_f); }
-}   // namespace f4m_142b57570

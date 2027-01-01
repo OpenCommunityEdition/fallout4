@@ -1,19 +1,17 @@
 #include <math.h>
 #include <stdlib.h>
 #include <string.h>
+#include "bscore/bscoremath.h"
 #include "bscore/memorycontexttracker.h"
 #include "bsscript/bsscriptivirtualmachine.h"
 #include "bsscript/bsscriptnativefunctionbinding.h"
 
-extern const float RAD_TO_DEG;
 #undef BS_FILE
 #define BS_FILE "g:\\_f4\\code\\gamesln\\game\\script\\bindings\\BGSMathBindings.cpp"
 namespace GameScript { namespace { float st_Math_acos(BSScript::IVirtualMachine *, unsigned int, void *, float); }}
 namespace GameScript { namespace { float st_Math_asin(BSScript::IVirtualMachine *, unsigned int, void *, float); }}
-namespace GameScript { namespace { int st_Math_Ceiling(BSScript::IVirtualMachine *, unsigned int, void *, float); }}
 namespace GameScript { namespace { float st_Math_cos(BSScript::IVirtualMachine *, unsigned int, void *, float); }}
 namespace GameScript { namespace { float st_Math_DegreesToRadians(BSScript::IVirtualMachine *, unsigned int, void *, float); }}
-namespace GameScript { namespace { int st_Math_Floor(BSScript::IVirtualMachine *, unsigned int, void *, float); }}
 namespace GameScript { namespace { float st_Math_pow(BSScript::IVirtualMachine *, unsigned int, void *, float, float); }}
 namespace GameScript { namespace { float st_Math_sin(BSScript::IVirtualMachine *, unsigned int, void *, float); }}
 namespace GameScript { namespace { float st_Math_tan(BSScript::IVirtualMachine *, unsigned int, void *, float); }}

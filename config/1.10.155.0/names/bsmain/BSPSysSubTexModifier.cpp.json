@@ -1,26 +1,10 @@
 {
 "2": {
 "?BSPSysSubTexModifier_Update@f4m_141cfdfa0@@YAE_J00@Z": "?Update@BSPSysSubTexModifier@@UEAA_NMPEAVNiPSysData@@PEAVNiPoint3@@1PEAVNiColorA@@@Z",
-"?BSRandom_Float@f4m_141cfdfa0@@YAMMM@Z": "?Float@BSRandom@@YAMMM@Z",
-"?IsEqual@f4m_141cfddb0@@YA_NPEAVBSPSysSubTexModifier@1@0@Z": "?IsEqual@BSPSysSubTexModifier@@UEAA_NPEAVNiObject@@@Z",
-"?NiPSysModifier_IsEqual@f4m_141cfddb0@@YA_NPEAVBSPSysSubTexModifier@1@0@Z": "?IsEqual@NiPSysModifier@@UEAA_NPEAVNiObject@@@Z"
-},
-"3": {
-"??0NiPSysModifier@f4m_141cfda20@@IEAA@XZ": "??0NiPSysModifier@@IEAA@XZ",
-"??_7BSPSysSubTexModifier@f4m_141cfda20@@6B@": "??_7BSPSysSubTexModifier@@6B@",
-"?Allocate@MemoryManager@f4m_141cfda20@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
-"?CopyMembers@NiPSysModifier@f4m_141cfda20@@QEAAXPEAV12@AEAVNiCloningProcess@2@@Z": "?CopyMembers@NiPSysModifier@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z",
-"?CreateClone@BSPSysSubTexModifier@f4m_141cfda20@@UEAAPEAVNiObject@2@AEAVNiCloningProcess@2@@Z": "?CreateClone@BSPSysSubTexModifier@@UEAAPEAVNiObject@@AEAVNiCloningProcess@@@Z",
-"?DAT_1438cc980@f4m_141cfda20@@3PADA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@f4m_141cfda20@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?UpdateInitState@MemoryManager@f4m_141cfda20@@KAXPEADPEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?etMemContextS@f4m_141cfda20@@3W4MEM_CONTEXT@1@A": "?etMemContextS@@3W4MEM_CONTEXT@@A"
+"?BSRandom_Float@f4m_141cfdfa0@@YAMMM@Z": "?Float@BSRandom@@YAMMM@Z"
 },
 "4": {
-"?BSPSysSubTexModifier_SaveBinary@f4m_141cfdca0@@YAX_J0@Z": "?SaveBinary@BSPSysSubTexModifier@@UEAAXAEAVNiStream@@@Z",
 "?BSPSysSubTexModifier_ms_RTTI@f4m_142af59a0@@3UTypeRegistration@1@A": "?ms_RTTI@BSPSysSubTexModifier@@2VNiRTTI@@B",
-"?Create_BSPSysSubTexModifier_141cfde40@f4m_141cfde40@@YAPEAXXZ": "?CreateObject@BSPSysSubTexModifier@@SAPEAVNiObject@@XZ",
-"?NiPSysModifier_SaveBinary@f4m_141cfdca0@@YAXXZ": "?SaveBinary@NiPSysModifier@@UEAAXAEAVNiStream@@@Z",
 "?NiPSysModifier_ms_RTTI@f4m_142af59a0@@3UTypeInfo@1@A": "?ms_RTTI@NiPSysModifier@@2VNiRTTI@@B",
 "?NiRTTI_ctor@f4m_142af59a0@@YAXPEAUTypeRegistration@1@PEBDPEAUTypeInfo@1@@Z": "??0NiRTTI@@QEAA@PEBDPEBV0@@Z",
 "?init_ms_RTTI@f4m_142af59a0@@YAXXZ": "`dynamic initializer for 'BSPSysSubTexModifier::ms_RTTI''",

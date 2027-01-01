@@ -1,8 +1,10 @@
+#include "havok/physics2012/dynamics/constraint/chain/ballsocket/hkpballsocketchaindata.h"
 #include "havok/source/physics/constraintsolver/constraint/hkpconstraintqueryin.h"
 #include "havok/source/physics/constraintsolver/constraint/hkpconstraintqueryout.h"
 #include "havok/source/physics2012/dynamics/constraint/chain/ballsocket/hkpballsocketchaindata.h"
 
-hkpBallSocketChainData::~hkpBallSocketChainData() {}
+hkpBallSocketChainData::~hkpBallSocketChainData() {
+}
 
 int hkpBallSocketChainData::getType() const {
     return 101;

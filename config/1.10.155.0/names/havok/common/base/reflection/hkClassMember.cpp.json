@@ -1,13 +1,4 @@
 {
-"2": {
-"?ClassMemberProperties@@3QBUTypeProperties@hkClassMember@@B": "ClassMemberProperties",
-"?getSimpleTypeName@@YAXW4Type@hkClassMember@@HAEAVhkStringBuf@@@Z": "getSimpleTypeName"
-},
-"3": {
-"?ClassMemberProperties@@3QBUTypeProperties@hkClassMember@@B": "ClassMemberProperties",
-"?hkClassMember_getStructClass@@YAAEBVhkClass@@PEBVhkClassMember@@@Z": "?getStructClass@hkClassMember@@QEBAAEBVhkClass@@XZ",
-"__ImageBase": "_sub_140000000"
-},
 "5": {
 "?ClassMemberProperties@@3QBUTypeProperties@hkClassMember@@B": "ClassMemberProperties",
 "?hkString_strChr@@YAPEBDPEBDH@Z": "?strChr@hkString@@YAPEBDPEBDH@Z",
@@ -19,7 +10,6 @@
 "7": {
 "?ClassMemberProperties@f4m_1417c51d0@@3PEAXEA": "ClassMemberProperties",
 "?getSimpleTypeName_f@f4m_1417c51d0@@YAXHHPEAX@Z": "getSimpleTypeName",
-"?hkClassMember_getArrayType@f4m_1417c4720@@YAEPEBURecord_1417c4720@1@@Z": "?getArrayType@hkClassMember@@QEBA?AW4Type@1@XZ",
 "?hkClassMember_getEnumValue@f4m_1417c4d00@@YAXPEAUFlagPair_1417c4d00@1@PEAX@Z": "?getEnumValue@hkClassMember@@QEBAHPEBX@Z",
 "?hkClassMember_setEnumValue@f4m_1417c4d20@@YAX_J_KH@Z": "?setEnumValue@hkClassMember@@QEBAXPEAXH@Z",
 "?hkStringBuf_op_assign@f4m_1417c51d0@@YAXPEAX0@Z": "??4hkStringBuf@@QEAAAEAV0@PEBD@Z",

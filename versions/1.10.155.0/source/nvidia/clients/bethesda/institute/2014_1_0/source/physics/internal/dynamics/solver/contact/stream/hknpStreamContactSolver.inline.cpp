@@ -9,19 +9,22 @@ class __declspec(dllexport) hknpCsContactJacRange;
 class __declspec(dllexport) hknpCsJacAndTempsRange;
 class __declspec(dllexport) hknpCsJacRange;
 class __declspec(dllexport) hkSimdFloat32;
+namespace StreamContactSolver { struct __declspec(dllexport) WriterHelperContig; }
 namespace hkBlockStreamBase { struct __declspec(dllexport) Block; }
 class __declspec(dllexport) hknpSimulationThreadContext;
 class __declspec(dllexport) hkp2AngJacobian;
 class __declspec(dllexport) hknpSolverVelocity;
 namespace hkBlockStreamBase { class __declspec(dllexport) Writer; }
+class __declspec(dllexport) hknpModifierManager;
+struct __declspec(dllexport) hkcdManifold4;
 struct __declspec(dllexport) hknpContactPointSolverProperties;
 struct __declspec(dllexport) hknpManifoldCollisionCache;
 class __declspec(dllexport) hkp1Lin2AngJacobian;
 class __declspec(dllexport) hknpSpaceSplitter;
 struct __declspec(dllexport) hknpSolverInfo;
 struct __declspec(dllexport) hknpSolverStep;
-class __declspec(dllexport) hknpModifierManager;
 class __declspec(dllexport) hkHalf;
+namespace StreamContactSolver { struct __declspec(dllexport) ConvergeState; }
 class __declspec(dllexport) hkVector4f;
 
 #include <new>
@@ -46,6 +49,7 @@ class __declspec(dllexport) hkVector4f;
 #include "havok/physics/internal/dynamics/solver/contact/stream/hknpstreamcontactsolver.h"
 #include "havok/physics/internal/dynamics/solver/contact/stream/hknpstreamcontactsolver.local.h"
 #include "havok/physics/internal/dynamics/solver/contact/stream/hknpstreamcontactsolverhelper.h"
+#include "havok/physics/internal/dynamics/solver/contact/stream/hknpstreamcontactsolvertypes.h"
 #include "havok/physics/physics/collide/narrowphase/detector/convexconvex/hknpconvexconvexcollisioncache.h"
 #include "havok/physics/physics/dynamics/material/hknpmaterial.h"
 #include "havok/physics/physics/dynamics/simulation/hknpsimulationthreadcontext.h"
@@ -64,12 +68,15 @@ class __declspec(dllexport) hkVector4f;
 #include "havok/source/common/base/container/blockstream/hkblockstreambaserange.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/types/hkhandle.h"
+#include "havok/source/geometry/internal/types/hkcdmanifold4.h"
 #include "havok/source/physics/internal/dynamics/solver/contact/stream/hknpstreamcontactsolvertypes.h"
 #include "havok/source/physics/physics/collide/filter/hknpcollisionfilter.h"
+#include "havok/source/physics/physics/collide/hknpcollisionflags.h"
 #include "havok/source/physics/physics/collide/narrowphase/detector/convexconvex/hknpconvexconvexcollisioncache.h"
 #include "havok/source/physics/physics/collide/narrowphase/hknpmanifold.h"
 #include "havok/source/physics/physics/dynamics/body/hknpbodyquality.h"
 #include "havok/source/physics/physics/dynamics/material/hknpmaterial.h"
+#include "havok/source/physics/physics/dynamics/motion/hknpmotion.h"
 #include "havok/source/physics/physics/dynamics/simulation/hknpsimulationthreadcontext.h"
 #include "havok/source/physics/physics/dynamics/solver/event/hknpsolverevents.h"
 #include "havok/source/physics/physics/dynamics/solver/hknpconstraintsolver.h"
@@ -105,14 +112,36 @@ template StreamContactSolver::Jac3dFriction const * hkBlockStream<unsigned char>
 template StreamContactSolver::JacAngular const * hkBlockStream<unsigned char>::Reader::access<StreamContactSolver::JacAngular>();
 template hknpStreamContactJacobian const * hkBlockStream<unsigned char>::Reader::access<hknpStreamContactJacobian>();
 template void hknpGrid<hknpCsContactJacRange>::addRange<hknpCsContactJacWriter, hknpCsContactJacRange>(hknpCsContactJacWriter &, int, hknpCsContactJacRange const &);
+template void StreamContactSolver::WriterHelper<1>::advance<StreamContactSolver::Jac3dFriction>(int);
+template void StreamContactSolver::WriterHelper<1>::advance<StreamContactSolver::Jac3dFriction>();
+template void StreamContactSolver::WriterHelper<3>::advance<StreamContactSolver::Jac3dFriction>(int);
+template void StreamContactSolver::WriterHelper<3>::advance<StreamContactSolver::Jac3dFriction>();
+template void StreamContactSolver::WriterHelperContig::advance<StreamContactSolver::Jac3dFriction>(void *&, int);
+template void StreamContactSolver::WriterHelper<1>::advance<StreamContactSolver::JacAngular>(int);
+template void StreamContactSolver::WriterHelper<1>::advance<StreamContactSolver::JacAngular>();
+template void StreamContactSolver::WriterHelper<3>::advance<StreamContactSolver::JacAngular>(int);
+template void StreamContactSolver::WriterHelper<3>::advance<StreamContactSolver::JacAngular>();
+template void StreamContactSolver::WriterHelperContig::advance<StreamContactSolver::JacAngular>(void *&, int);
+template void StreamContactSolver::WriterHelper<1>::advance<hknpStreamContactJacobian>(int);
+template void StreamContactSolver::WriterHelper<1>::advance<hknpStreamContactJacobian>();
+template void StreamContactSolver::WriterHelper<3>::advance<hknpStreamContactJacobian>(int);
+template void StreamContactSolver::WriterHelper<3>::advance<hknpStreamContactJacobian>();
+template void StreamContactSolver::WriterHelperContig::advance<hknpStreamContactJacobian>(void *&, int);
 template StreamContactSolver::Jac3dFriction const * hkBlockStream<unsigned char>::Reader::advanceAndAccessNext<StreamContactSolver::Jac3dFriction>();
 template StreamContactSolver::JacAngular const * hkBlockStream<unsigned char>::Reader::advanceAndAccessNext<StreamContactSolver::JacAngular>();
 template hknpStreamContactSolverTypes::JacModHdr const * hkBlockStream<unsigned char>::Reader::advanceAndAccessNext<hknpStreamContactSolverTypes::JacModHdr>(int);
 template hknpStreamContactJacobian const * hkBlockStream<unsigned char>::Reader::advanceAndAccessNext<hknpStreamContactJacobian>(int);
 template hknpStreamContactJacobian const * hkBlockStream<unsigned char>::Reader::advanceAndAccessNext<hknpStreamContactJacobian>();
+template void StreamContactSolver::WriterHelper<1>::advanceBatch<StreamContactSolver::JacAngular>(int, StreamContactSolver::JacAngular *);
+template void StreamContactSolver::WriterHelper<3>::advanceBatch<StreamContactSolver::JacAngular>(int, StreamContactSolver::JacAngular *);
+template void StreamContactSolver::WriterHelperContig::advanceBatch<StreamContactSolver::JacAngular>(void *&, int);
 template void hkBlockStreamBase::LinkedRange::appendPersistentRange<hknpCsContactJacRange>(hknpCsContactJacRange *);
 template hkSimdFloat32 hkVector4UtilImpl<float>::dot2X<4>(hkVector4f const &, hkVector4f const &, hkVector4f const &, hkVector4f const &);
 template hkSimdFloat32 hkVector4UtilImpl<float>::dot3X<4>(hkVector4f const &, hkVector4f const &, hkVector4f const &, hkVector4f const &, hkVector4f const &, hkVector4f const &);
+template hkSimdFloat32 StreamContactSolver::el<1>(hkVector4f const &);
+template hkSimdFloat32 StreamContactSolver::el<2>(hkVector4f const &);
+template hkSimdFloat32 StreamContactSolver::el<3>(hkVector4f const &);
+template hkSimdFloat32 StreamContactSolver::el<0>(hkVector4f const &);
 template hkSimdFloat32 const hkSimdFloat32::getConstant<25>();
 template hkSimdFloat32 const hkSimdFloat32::getConstant<28>();
 template hkSimdFloat32 const hkSimdFloat32::getConstant<11>();
@@ -124,7 +153,28 @@ template void hkVector4f::load<1, (hkMathIoMode)1>(float const *);
 template void hkVector4f::load<2, (hkMathIoMode)1>(float const *);
 template void hkVector4f::load<4, (hkMathIoMode)2>(float const *);
 template void hkVector4f::load<4>(hkHalf const *);
+template StreamContactSolver::Jac3dFriction * StreamContactSolver::WriterHelper<1>::reserve<StreamContactSolver::Jac3dFriction>(int);
+template StreamContactSolver::Jac3dFriction * StreamContactSolver::WriterHelper<1>::reserve<StreamContactSolver::Jac3dFriction>();
+template StreamContactSolver::Jac3dFriction * StreamContactSolver::WriterHelper<3>::reserve<StreamContactSolver::Jac3dFriction>(int);
+template StreamContactSolver::Jac3dFriction * StreamContactSolver::WriterHelper<3>::reserve<StreamContactSolver::Jac3dFriction>();
+template StreamContactSolver::Jac3dFriction * StreamContactSolver::WriterHelperContig::reserve<StreamContactSolver::Jac3dFriction>(void *, int);
+template StreamContactSolver::JacAngular * StreamContactSolver::WriterHelper<1>::reserve<StreamContactSolver::JacAngular>(int);
+template StreamContactSolver::JacAngular * StreamContactSolver::WriterHelper<1>::reserve<StreamContactSolver::JacAngular>();
+template StreamContactSolver::JacAngular * StreamContactSolver::WriterHelper<3>::reserve<StreamContactSolver::JacAngular>(int);
+template StreamContactSolver::JacAngular * StreamContactSolver::WriterHelper<3>::reserve<StreamContactSolver::JacAngular>();
+template StreamContactSolver::JacAngular * StreamContactSolver::WriterHelperContig::reserve<StreamContactSolver::JacAngular>(void *, int);
+template hknpStreamContactSolverTypes::JacModHdr * StreamContactSolver::WriterHelper<1>::reserve<hknpStreamContactSolverTypes::JacModHdr>(int);
+template hknpStreamContactSolverTypes::JacModHdr * StreamContactSolver::WriterHelper<3>::reserve<hknpStreamContactSolverTypes::JacModHdr>(int);
+template hknpStreamContactSolverTypes::JacModHdr * StreamContactSolver::WriterHelperContig::reserve<hknpStreamContactSolverTypes::JacModHdr>(void *, int);
+template hknpStreamContactJacobian * StreamContactSolver::WriterHelper<1>::reserve<hknpStreamContactJacobian>(int);
+template hknpStreamContactJacobian * StreamContactSolver::WriterHelper<1>::reserve<hknpStreamContactJacobian>();
+template hknpStreamContactJacobian * StreamContactSolver::WriterHelper<3>::reserve<hknpStreamContactJacobian>(int);
+template hknpStreamContactJacobian * StreamContactSolver::WriterHelper<3>::reserve<hknpStreamContactJacobian>();
+template hknpStreamContactJacobian * StreamContactSolver::WriterHelperContig::reserve<hknpStreamContactJacobian>(void *, int);
 template hknpCsContactJacRange * hkBlockStream<unsigned char>::Writer::reserve<hknpCsContactJacRange>();
+template StreamContactSolver::JacAngular * StreamContactSolver::WriterHelper<1>::reserveBatch<StreamContactSolver::JacAngular>(int, StreamContactSolver::JacAngular *);
+template StreamContactSolver::JacAngular * StreamContactSolver::WriterHelper<3>::reserveBatch<StreamContactSolver::JacAngular>(int, StreamContactSolver::JacAngular *);
+template StreamContactSolver::JacAngular * StreamContactSolver::WriterHelperContig::reserveBatch<StreamContactSolver::JacAngular>(void *);
 template void hkVector4f::setBroadcast<3>(hkVector4f const &);
 template void hkSimdFloat32::setDiv<(hkMathAccuracyMode)2, (hkMathDivByZeroMode)4>(hkSimdFloat32 const &, hkSimdFloat32 const &);
 template void hkVector4f::setPermutation<(hkVectorPermutation::Permutation)4608>(hkVector4f const &);
@@ -147,10 +197,15 @@ template hknpModifierManager * hkPadSpu<hknpModifierManager *>::operator->() con
 template unsigned char * hkBlockStream<unsigned char>::Modifier::access();
 template struct Emit<void (hknpCsContactJacWriter::SolveStateInfo::*)(int, int), &hknpCsContactJacWriter::SolveStateInfo::add>;
 template unsigned char const * hkBlockStream<unsigned char>::Reader::advanceAndAccessNext(int);
+template struct Emit<void (StreamContactSolver::WriterHelper<1>::*)(), &StreamContactSolver::WriterHelper<1>::end>;
+template struct Emit<void (StreamContactSolver::WriterHelper<3>::*)(), &StreamContactSolver::WriterHelper<3>::end>;
 template unsigned short hkFlags<hknpBodyQuality::FlagsEnum, unsigned short>::get() const;
 template int hkBlockStream<unsigned char>::Writer::getBlockBytesLeft() const;
 template int hkArrayBase<hkBlockStreamBase::Range const *>::getSize() const;
 template int hkArrayBase<hknpCsContactJacRange const *>::getSize() const;
+template struct Emit<void (hknpStreamContactSolverTypes::BuildConfig::*)(const hknpManifold &, float, float, const hkHalf &, const unsigned char &, const hkHalf &, const hkHalf &, const hkHalf &, hknpCollisionFlags, unsigned short, const hknpModifierManager *), &hknpStreamContactSolverTypes::BuildConfig::initConfig>;
+template struct Emit<void (hknpStreamContactSolverTypes::ConstraintState::*)(const hknpMotion *, const hknpMotion *), &hknpStreamContactSolverTypes::ConstraintState::initMass>;
+template struct Emit<void (hknpStreamContactSolverTypes::ConstraintState::*)(hkVector4f &, float *, float *, float *), &hknpStreamContactSolverTypes::ConstraintState::initState>;
 template unsigned char * hkBlockStream<unsigned char>::Writer::reserve(int);
 template struct Emit<void (hknpCsContactJacWriter::SolveStateInfo::*)(), &hknpCsContactJacWriter::SolveStateInfo::reset>;
 template unsigned char hkEnum<hknpManifoldBase::ManifoldType, unsigned char>::val() const;
@@ -161,5 +216,8 @@ template void hkVector4f::store<4>(float *) const;
 
 // Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
 #pragma inline_depth(0)
-void EmitCall1(void *p) { ::new (p) hknpCsContactJacWriter::SolveStateInfo(); }
+void EmitCall1(void *p) { ::new (p) hknpStreamContactSolverTypes::BuildConfig(); }
+void EmitCall2(void *p) { ::new (p) hknpStreamContactSolverTypes::BuildState(); }
+void EmitCall3(void *p) { ::new (p) hknpStreamContactSolverTypes::ConstraintState(); }
+void EmitCall4(void *p) { ::new (p) hknpCsContactJacWriter::SolveStateInfo(); }
 #pragma inline_depth()

@@ -1,10 +1,14 @@
 #include "bsmain/bsinvmarker.h"
+#include "bssystem/bsfixedstring.h"
 #include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/niextradata.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
+#include "gamebryo/corelibs/nisystem/nibinarystream.h"
 
 extern const float NI_TWO_PI;
+
+const BSFixedString BSInvMarker::TagS("INV");
 
 BSInvMarker::BSInvMarker() {
     SetName(TagS);
@@ -14,6 +18,12 @@ BSInvMarker::~BSInvMarker() {}
 
 NiObject *BSInvMarker::CreateClone(NiCloningProcess &arCloningProcess) {
     return this;
+}
+
+void BSInvMarker::CopyMembers(BSInvMarker *pDest, NiCloningProcess &arCloneData) {
+    NiExtraData::CopyMembers(pDest, arCloneData);
+    InvMarkerData data = Mark;
+    pDest->Mark = data;
 }
 
 void BSInvMarker::LinkObject(NiStream &arStream) {
@@ -122,4 +132,22 @@ void InvMarkerData::SetZRot(float afRot) {
 
 void InvMarkerData::SetScale(float afScale) {
     fScale = afScale;
+}
+
+void InvMarkerData::LoadBinary(NiStream &arStream) {
+    NiBinaryStream *s = &arStream.Istr();
+    NiStreamLoadBinary(arStream, usXRot);
+    s = &arStream.Istr();
+    NiStreamLoadBinary(arStream, usYRot);
+    s = &arStream.Istr();
+    NiStreamLoadBinary(arStream, usZRot);
+    s = &arStream.Istr();
+    s->Read(this, 4);
+}
+
+void InvMarkerData::SaveBinary(NiStream &arStream) {
+    NiStreamSaveBinary(arStream, usXRot);
+    NiStreamSaveBinary(arStream, usYRot);
+    NiStreamSaveBinary(arStream, usZRot);
+    arStream.Ostr().Write(this, 4);
 }

@@ -13,48 +13,6 @@
 #include <wchar.h>
 #include <math.h>
 
-// @f4 0x142972310
-// NiString::NiString   nistring.cpp:307
-namespace f4m_142972320 {
-struct Holder_142972320 {
-    char* text;
-};
-char* NiString_Allocate(void* source);
-
-// Takes an empty text buffer from NiString_Allocate, storing its length in the header 8 bytes before it.
-Holder_142972320* NiString_ctor(Holder_142972320* holder, void* source)
-{
-    holder->text = NiString_Allocate(source);
-    *holder->text = 0;
-    char* text = holder->text;
-    if (text) {
-        *reinterpret_cast<size_t*>(text - 8) = strlen(text);
-    }
-    return holder;
-}
-}   // namespace f4m_142972320
-
-// @f4 0x142972350
-// NiString::NiString   nistring.cpp:315
-namespace f4m_142972360 {
-struct Holder_142972360 {
-    char* text;
-};
-char* NiString_Allocate(void* source);
-
-// Takes an empty text buffer of the size (none when negative) from NiString_Allocate, storing its length before it.
-Holder_142972360* NiString_ctor_2(Holder_142972360* holder, int size)
-{
-    holder->text = NiString_Allocate(reinterpret_cast<void*>(static_cast<intptr_t>(size < 0 ? 0 : size)));
-    *holder->text = 0;
-    char* text = holder->text;
-    if (text) {
-        *reinterpret_cast<size_t*>(text - 8) = strlen(text);
-    }
-    return holder;
-}
-}   // namespace f4m_142972360
-
 // @f4 0x1429723a0
 // NiString::NiString   nistring.cpp:298
 namespace f4m_1429723b0 {
@@ -100,58 +58,6 @@ OwnedText* OwnedText::NiString_ctor_3(char character)
 }
 }   // namespace f4m_1429723b0
 
-// @f4 0x142972420
-// NiString::NiString   nistring.cpp:326
-namespace f4m_142972430 {
-struct Holder_142972430 {
-    char* text;
-};
-char* NiString_AllocateAndCopy(void* source);
-
-// Takes the text from NiString_AllocateAndCopy, storing its length in the header 8 bytes before it.
-Holder_142972430* NiString_ctor_4(Holder_142972430* holder, void* source)
-{
-    char* text = NiString_AllocateAndCopy(source);
-    holder->text = text;
-    if (text) {
-        *reinterpret_cast<size_t*>(text - 8) = strlen(text);
-    }
-    return holder;
-}
-}   // namespace f4m_142972430
-
-// @f4 0x142972480
-// NiString::NiString   nistring.cpp:332
-namespace f4m_142972490 {
-extern void* BSFixedString_QString(void*);
-extern char* NiString_AllocateAndCopy(void*);
-
-struct StrHead142972490 {
-    uint64_t len;
-};
-
-// Stand-in for the string owner (Q5 flagged until include/ has the class).
-class Owner142972490 {
-public:
-    char* f00;            // +0x00
-
-    Owner142972490* NiString_ctor_5(void* a2);
-};
-
-Owner142972490* Owner142972490::NiString_ctor_5(void* a2)
-{
-    f00 = NiString_AllocateAndCopy(BSFixedString_QString(a2));
-    if (f00) {
-        size_t n = (size_t)-1;
-        do {
-            n++;
-        } while (f00[n] != 0);
-        ((StrHead142972490*)f00)[-1].len = n;
-    }
-    return this;
-}
-}   // namespace f4m_142972490
-
 // @f4 0x1429724d0
 // NiString::~NiString   nistring.cpp:344
 namespace f4m_1429724e0 {
@@ -176,20 +82,6 @@ void NiString_dtor(Holder_1429724e0* holder)
     }
 }
 }   // namespace f4m_1429724e0
-
-// @f4 0x142972520
-// NiString::Length   nistring.cpp:350
-namespace f4m_142972530 {
-// Returns the count stored 8 bytes before the data, or 0 for no data.
-uint32_t NiString_Length(char** holder)
-{
-    char* data = *holder;
-    if (!data) {
-        return 0;
-    }
-    return *reinterpret_cast<uint32_t*>(data - 8);
-}
-}   // namespace f4m_142972530
 
 // @f4 0x142972540
 // NiString::IsEmpty   nistring.cpp:356
@@ -358,39 +250,6 @@ void NiString::SetAt(unsigned int ui, char c)
     }
 }
 }   // namespace f4m_1429725f0
-
-// @f4 0x142972760
-// NiString::EqualsNoCase   nistring.cpp:426
-namespace f4m_142972770 {
-class NiString {
-public:
-    char* handle;
-    unsigned int Length() const
-    {
-        size_t length = 0;
-        if (handle)
-            length = reinterpret_cast<const size_t*>(handle)[-1];
-        return static_cast<unsigned int>(length);
-    }
-    int CompareNoCase(const char* text) const
-    {
-        if (!handle)
-            return -*text;
-        return _stricmp(handle, text);
-    }
-    bool EqualsNoCase(const char* text) const;
-};
-
-// src: PC_PDB_2019 0x142972770
-bool NiString::EqualsNoCase(const char* text) const
-{
-    if (!text)
-        return !handle;
-    if (strlen(text) != Length())
-        return false;
-    return CompareNoCase(text) == 0;
-}
-}   // namespace f4m_142972770
 
 // @f4 0x1429728e0
 // NiString::GetSubstring   nistring.cpp:481
@@ -2438,30 +2297,6 @@ int64_t * op_plus_4(int64_t *argument1,uint64_t argument2,uint64_t *argument3)
 }
 }   // namespace f4m_142974ea0
 
-// @f4 0x142974ef0
-// NiString::MakeExternalCopy   nistring.cpp:1363
-namespace f4m_142974f00 {
-extern "C" void* NiMalloc_f(size_t);
-class NiString
-{
-public:
-    char* MakeExternalCopy();
-private:
-    char* m_kHandle;
-};
-// src: PC_PDB_2019 0x142974f00
-char* NiString::MakeExternalCopy()
-{
-    char* handle = m_kHandle;
-    size_t length = handle == 0 ? 0 : *(size_t*)(handle - 8);
-    unsigned int size = (unsigned int)length + 1;
-    char* copy = (char*)NiMalloc_f(size);
-    char** slot = &m_kHandle;
-    strcpy_s(copy, size, *slot);
-    return copy;
-}
-}   // namespace f4m_142974f00
-
 // @f4 0x142974f50
 // NiString::Allocate   nistring.cpp:27
 namespace f4m_142974f60 {
@@ -2497,28 +2332,6 @@ char* NiString_Allocate(uint64_t stStrLength)
     return p + 0x18;
 }
 }   // namespace f4m_142974f60
-
-// @f4 0x142974fe0
-// NiString::AllocateAndCopy   nistring.cpp:44
-namespace f4m_142974ff0 {
-void* NiString_Allocate(size_t size);
-
-void* NiString_AllocateAndCopy(const char* str)
-{
-    if (str == 0)
-        return 0;
-
-    size_t len = strlen(str);
-
-    char* buffer = (char*)NiString_Allocate(len);
-    if (buffer == 0)
-        return 0;
-
-    memcpy_s(buffer, len + 1, str, len + 1);
-    *(size_t*)(buffer - 8) = len;
-    return buffer;
-}
-}   // namespace f4m_142974ff0
 
 // @f4 0x142975060
 // NiString::AllocateAndCopyHandle   nistring.cpp:62

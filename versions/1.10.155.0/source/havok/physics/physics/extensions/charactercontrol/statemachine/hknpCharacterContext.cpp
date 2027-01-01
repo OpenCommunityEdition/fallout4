@@ -5,6 +5,15 @@
 #include "havok/source/physics/physics/extensions/charactercontrol/statemachine/hknpcharacterstate.h"
 #include "havok/source/physics/physics/extensions/charactercontrol/statemachine/hknpcharacterstatemanager.h"
 
+hknpCharacterContext::hknpCharacterContext(const hknpCharacterStateManager *Manager,
+    hknpCharacterState::hknpCharacterStateType initialState) : m_characterType(HK_CHARACTER_PROXY), m_stateManager(Manager),
+    m_currentState(initialState), m_previousState(initialState), m_filterEnable(true), m_maxLinearAcceleration(625.0f),
+    m_maxLinearSpeed(20.0f), m_gain(1.0f) {
+    m_previousSurfaceVelocity.setZero();
+    m_numUpdatesInCurrentState = 0;
+    const_cast<hknpCharacterStateManager *>(m_stateManager)->addReference();
+}
+
 hknpCharacterContext::~hknpCharacterContext() {
     m_stateManager->removeReference();
 }

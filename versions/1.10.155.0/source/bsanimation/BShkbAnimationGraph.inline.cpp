@@ -91,6 +91,7 @@ class __declspec(dllexport) hkbPhysicsUtils;
 #include "bshavok/bhkconvert.h"
 #include "bshavok/bhkiworldsteplistener.h"
 #include "bshavok/bhknpcollisionobject.h"
+#include "bshavok/bhkphysicssystem.h"
 #include "bshavok/bhkworld.h"
 #include "bshavok/hknpsafeeaseconstraintsaction.h"
 #include "bsmain/bsnodevisitation.h"
@@ -1150,6 +1151,7 @@ template BSTScatterTableEntry<BSFixedString, BShkbUtils::SavedTweenerModifierDat
 template BSTScatterTableEntry<BSFixedString, bool, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, bool, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, bool, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetNewEntry(BSTScatterTableEntry<BSFixedString, bool, ::BSTScatterTableDefaultKVStorage> *);
 template BSTScatterTableEntry<BSFixedString, int, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, int, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetOccupied(BSTScatterTableEntry<BSFixedString, int, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<BSFixedString, int, ::BSTScatterTableDefaultKVStorage> const *);
 template struct Emit<hkbBehaviorGraph * (*)(const BSTSmartPointer<hkbBehaviorGraph, BSTSmartPointerHavokRefCount> &), &GetPtr>;
+template struct Emit<bool (bhkPhysicsSystem::*)() const, &bhkPhysicsSystem::HasInstance>;
 template BSTScatterTableEntry<short, short, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<short, short, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<short>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<short, short, ::BSTScatterTableDefaultKVStorage>>, 8>>::HashToEntry(BSTScatterTableEntry<short, short, ::BSTScatterTableDefaultKVStorage> *, unsigned int);
 template BSTScatterTableEntry<short, short, ::BSTScatterTableDefaultKVStorage> const * BSTScatterTableKernel<BSTScatterTableTraits<short, short, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<short>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<short, short, ::BSTScatterTableDefaultKVStorage>>, 8>>::HashToEntry(BSTScatterTableEntry<short, short, ::BSTScatterTableDefaultKVStorage> const *, unsigned int) const;
 template BSTScatterTableEntry<BSFixedString, short, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, short, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, short, ::BSTScatterTableDefaultKVStorage>>, 8>>::HashToEntry(BSTScatterTableEntry<BSFixedString, short, ::BSTScatterTableDefaultKVStorage> *, unsigned int);
@@ -1589,7 +1591,6 @@ template hkaSkeletonMapperData::ChainMapping * hkArrayBase<hkaSkeletonMapperData
 template hkaSkeletonMapperData::SimpleMapping * hkArrayBase<hkaSkeletonMapperData::SimpleMapping>::end();
 template hkaSkeletonMapperData::SimpleMapping const * hkArrayBase<hkaSkeletonMapperData::SimpleMapping>::end() const;
 template void hkQueue<hkbEvent>::enqueue(hkbEvent const &);
-template struct Emit<hkArray<hkbNodeInfo *, hkContainerHeapAllocator> & (hkbBehaviorGraph::*)(), &hkbBehaviorGraph::getActiveNodes>;
 template int hkArrayBase<float>::getCapacity() const;
 template int hkArrayBase<hkbAnimationBindingWithTriggers *>::getCapacity() const;
 template int hkArrayBase<hkaSkeleton::LocalFrameOnBone>::getCapacity() const;

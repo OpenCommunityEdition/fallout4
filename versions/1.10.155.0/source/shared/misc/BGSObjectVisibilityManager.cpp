@@ -6,6 +6,10 @@
 #include "shared/misc/bgsobjectvisibilitymanager.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
 
+BGSObjectVisibilityManager::~BGSObjectVisibilityManager() {
+    BGSObjectVisibilityManager::ClearData();
+}
+
 unsigned int BGSObjectVisibilityManager::CalculateVisibilityCount(const NiPoint3 &arStart, const NiPoint3 &arEnd, unsigned int auiMaxCount) {
     unsigned int uiresult = 0;
 

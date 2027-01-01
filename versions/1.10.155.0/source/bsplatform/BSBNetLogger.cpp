@@ -92,6 +92,7 @@ void BSBNetLogger::SubmitResponseForLogging(unsigned __int64 aOperationId, bnet:
     }
 }
 
+#ifndef BETAVERSION
 void BSBNetLogger::SubmitResponseForLogging(unsigned __int64 aOperationId, bnet::BNetError aeErrorCode,
                                             const bnet::AccountAuthenticationStatus &arAuthenticationStatus) {
     if (QIsLoggingEnabled()) {
@@ -129,6 +130,7 @@ void BSBNetLogger::SubmitResponseForLogging(unsigned __int64 aOperationId, bnet:
         }
     }
 }
+#endif
 
 void BSBNetLogger::SubmitResponseForLogging(unsigned __int64 aOperationId, bnet::BNetError aeErrorCode,
                                             const bnet::HttpResponseInfo &arHttpResponseInfo) {
@@ -245,6 +247,7 @@ void LogErrorToBNet(const BSErrorLogInfo &aErrorInfo, const char *apLocalOnlyMes
     }
 }
 
+#ifndef BETAVERSION
 void LogEventToBNet(const BSEventLogInfo &aEventInfo, const char *apLocalOnlyMessage) {
     if (!BSBethesdaPlatform::QInstance().IsInitialized())
         LogLocalOnlyMessage("LogEventToBNet: BNet not initialized");
@@ -279,6 +282,7 @@ void LogEventToBNet(const BSEventLogInfo &aEventInfo, const char *apLocalOnlyMes
 #endif
     }
 }
+#endif
 
 void LogLocalOnlyMessage(const char *apFormat, ...) {
     if (BSBNetLogger::QIsLoggingEnabled() || !BSBethesdaPlatform::QInstance().IsInitialized()) {

@@ -39,6 +39,7 @@
 
 extern IOManager *pIOManager;
 namespace BSResource { bool EnableSignalOnPrefetch(bool); }
+int BSsprintf(char *, unsigned __int64, const char *, ...);
 namespace BSMaterialDB {
 extern const BSResource::ID MaterialIDBGSM;
 }
@@ -61,7 +62,6 @@ bool CDXInfoKey::operator<=(const CDXInfoKey &aRhs) const {
     return !(*this > aRhs);
 }
 }
-int BSsprintf(char *, unsigned __int64, const char *, ...);
 
 namespace BGSCombinedCellGeometryDB {
 

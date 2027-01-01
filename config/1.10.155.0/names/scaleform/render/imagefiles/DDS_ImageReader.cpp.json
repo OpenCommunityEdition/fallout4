@@ -2,21 +2,8 @@
 "2": {
 "??0FileHeaderReaderImpl@Render@Scaleform@f4m_142420c90@@QEAA@PEAVFile@23@PEAE_K1E@Z": "??0FileHeaderReaderImpl@Render@Scaleform@@QEAA@PEAVFile@2@PEAE_K1E@Z",
 "?MatchFormat@FileReader@DDS@Render@Scaleform@f4m_142420c90@@UEBA_NPEAVFile@45@PEAE_K@Z": "?MatchFormat@FileReader@DDS@Render@Scaleform@@UEBA_NPEAVFile@4@PEAE_K@Z",
-"?ReadHeader@DDSFileImageSource@DDS@Render@Scaleform@f4m_142420e80@@QEAA_NXZ": "?ReadHeader@DDSFileImageSource@DDS@Render@Scaleform@@QEAA_NXZ",
 "DDS_DDSDescr_CalcShifts": "?CalcShifts@DDSDescr@DDS@Render@Scaleform@@QEAAXXZ",
 "Render_DDS_Image_ParseDDSHeader": "Scaleform::Render::DDS::Image_ParseDDSHeader"
-},
-"3": {
-"??0ImageScanlineBufferImpl@Render@Scaleform@f4m_142420890@@QEAA@W4ImageFormat@123@I0PEAE_K@Z": "??0ImageScanlineBufferImpl@Render@Scaleform@@QEAA@W4ImageFormat@12@I0PEAE_K@Z",
-"??1ImageScanlineBufferImpl@Render@Scaleform@f4m_142420890@@QEAA@XZ": "??1ImageScanlineBufferImpl@Render@Scaleform@@QEAA@XZ",
-"?ConvertReadBuffer@ImageScanlineBufferImpl@Render@Scaleform@f4m_142420890@@QEAAXPEAEPEAVPalette@234@P6AX0PEBE_K1PEAX@Z4@Z": "?ConvertReadBuffer@ImageScanlineBufferImpl@Render@Scaleform@@QEAAXPEAEPEAVPalette@23@P6AX0PEBE_K1PEAX@Z4@Z",
-"?Decode@DDSFileImageSource@DDS@Render@Scaleform@f4m_142420890@@UEBA_NPEAVImageData@345@P6AXPEAEPEBE_KPEAVPalette@345@PEAX@Z5@Z": "?Decode@DDSFileImageSource@DDS@Render@Scaleform@@UEBA_NPEAVImageData@34@P6AXPEAEPEBE_KPEAVPalette@34@PEAX@Z5@Z",
-"?GetFormatPlaneCount@ImageData@Render@Scaleform@f4m_142420890@@SAIW4ImageFormat@234@@Z": "?GetFormatPlaneCount@ImageData@Render@Scaleform@@SAIW4ImageFormat@23@@Z",
-"?GetFormatScanlineCount@ImageData@Render@Scaleform@f4m_142420890@@SA_KW4ImageFormat@234@KI@Z": "?GetFormatScanlineCount@ImageData@Render@Scaleform@@SA_KW4ImageFormat@23@KI@Z",
-"?GetMipLevel@ImagePlane@Render@Scaleform@f4m_142420890@@QEBAXW4ImageFormat@234@IPEAU1234@I@Z": "?GetMipLevel@ImagePlane@Render@Scaleform@@QEBAXW4ImageFormat@23@IPEAU123@I@Z",
-"?GetPlane@ImageData@Render@Scaleform@f4m_142420890@@QEBAXIPEAUImagePlane@234@@Z": "?GetPlane@ImageData@Render@Scaleform@@QEBAXIPEAUImagePlane@23@@Z",
-"?Render_DDS_ProcessUDDSData@DDS@Render@Scaleform@f4m_142420890@@YA_NPEAE_KW4ImageFormat@234@AEBUDDSDescr@1234@@Z": "Scaleform::Render::DDS::ProcessUDDSData",
-"?seekFileToDecodeStart@FileImageSource@Render@Scaleform@f4m_142420890@@IEBA_NXZ": "?seekFileToDecodeStart@FileImageSource@Render@Scaleform@@IEBA_NXZ"
 },
 "4": {
 "?DAT_142f1a740@f4m_142c01ba0@@3DA": "??_7ImageFileHandler@Render@Scaleform@@6B@",

@@ -58,6 +58,7 @@ class __declspec(dllexport) BSPathingGoal;
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
 #include "shared/misc/lipsynchanimdb.h"
+#include "shared/pathfinding/navmesh/navmesh.h"
 #include "shared/pathfinding/navmesh/navmesharray.h"
 #include "shared/pathfinding/pathing/pathfind.h"
 #include "shared/pathfinding/pathing/pathfind.local.h"
@@ -72,9 +73,6 @@ class __declspec(dllexport) BSPathingGoal;
 #include "shared/pathfinding/searches/pathingrequestsafestraightline.h"
 #include "shared/tesforms/world/bgsworldlocation.h"
 #include "shared/tesforms/world/tesobjectcell.h"
-#ifdef BETAVERSION
-#include "shared/pathfinding/navmesh/navmesh.h"
-#endif
 
 // A constructor that is a template, used for an object of the same type, cannot be named in an explicit instantiation.
 template <class Object>
@@ -86,6 +84,7 @@ template BSTSmartPointer<PathingRequest, ::BSTSmartPointerIntrusiveRefCount>::BS
 template BSTSmartPointer<PathingRequestClosePoint, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(BSPathfindingTemporary<PathingRequestClosePoint> *);
 template BSTSmartPointer<PathingRequestSafeStraightLine, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(BSPathfindingTemporary<PathingRequestSafeStraightLine> *);
 template BSTSmartPointer<BSPathingCell, BSTSmartPointerIntrusiveRefCount> EmitCopy<BSTSmartPointer<BSPathingCell, BSTSmartPointerIntrusiveRefCount>>(const BSTSmartPointer<BSPathingCell, BSTSmartPointerIntrusiveRefCount> &);
+template BSTSmartPointer<BSNavmesh, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(BSTSmartPointer<NavMesh, ::BSTSmartPointerIntrusiveRefCount> const &);
 template BSTSmartPointer<PathingCell, BSTSmartPointerIntrusiveRefCount> EmitCopy<BSTSmartPointer<PathingCell, BSTSmartPointerIntrusiveRefCount>>(const BSTSmartPointer<PathingCell, BSTSmartPointerIntrusiveRefCount> &);
 template BSTSmartPointer<BSPathingRequest, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(BSTSmartPointer<PathingRequest, ::BSTSmartPointerIntrusiveRefCount> &&);
 template BSTSmartPointer<BSPathingCell, ::BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<BSPathingCell, ::BSTSmartPointerIntrusiveRefCount>::operator=<PathingCell>(BSTSmartPointer<PathingCell, ::BSTSmartPointerIntrusiveRefCount> const &);
@@ -93,6 +92,9 @@ template bool BSTSmartPointer<BSNavmesh, ::BSTSmartPointerIntrusiveRefCount>::op
 template unsigned int BSTArray<BSPathingAvoidNode, BSTArrayHeapAllocator>::Add<NiPoint3 const &, float, float>(NiPoint3 const &, float, float);
 template unsigned int BSTArray<BSNavmeshInfo const *, BSScrapArrayAllocator>::Add<BSNavmeshInfo *>(BSNavmeshInfo *);
 template unsigned int BSTArray<BSNavmeshInfo const *, BSTArrayHeapAllocator>::Add<BSNavmeshInfo *>(BSNavmeshInfo *);
+template unsigned int BSTArray<BSTSmartPointer<BSNavmesh, ::BSTSmartPointerIntrusiveRefCount>, BSScrapArrayAllocator>::Add<BSTSmartPointer<NavMesh, ::BSTSmartPointerIntrusiveRefCount>>(BSTSmartPointer<NavMesh, ::BSTSmartPointerIntrusiveRefCount>);
+template unsigned int BSTArray<BSTSmartPointer<BSNavmesh, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::Add<BSTSmartPointer<NavMesh, ::BSTSmartPointerIntrusiveRefCount>>(BSTSmartPointer<NavMesh, ::BSTSmartPointerIntrusiveRefCount>);
+template unsigned int BSTObjectArena<BSTSmartPointer<BSNavmesh, ::BSTSmartPointerIntrusiveRefCount>, BSTObjectArenaScrapAlloc, 32>::Add<BSTSmartPointer<NavMesh, ::BSTSmartPointerIntrusiveRefCount>>(BSTSmartPointer<NavMesh, ::BSTSmartPointerIntrusiveRefCount>);
 template unsigned int BSTArray<BSTTuple<unsigned __int64, BSTSmartPointer<PathingCell, ::BSTSmartPointerIntrusiveRefCount>>, BSTArrayHeapAllocator>::Add<unsigned __int64, BSTSmartPointer<PathingCell, ::BSTSmartPointerIntrusiveRefCount>>(unsigned __int64, BSTSmartPointer<PathingCell, ::BSTSmartPointerIntrusiveRefCount>);
 template unsigned int BSCRC32::CRC<PathingCellInfo>(PathingCellInfo const &, unsigned int);
 template unsigned int BSCRC32::CRC<PathingCellInfo>(PathingCellInfo const &, unsigned int, BSIntToType<8>);
@@ -106,6 +108,8 @@ template void BSTArray<BSPathingAvoidNode, BSTArrayHeapAllocator>::ConstructItem
 template void BSTArray<PathingCoverLocation, BSScrapArrayAllocator>::ConstructItems<PathingCoverLocation const &>(unsigned int, unsigned int, PathingCoverLocation const &);
 template void BSTArray<BSNavmeshInfo const *, BSScrapArrayAllocator>::ConstructItems<BSNavmeshInfo *>(unsigned int, unsigned int, BSNavmeshInfo *);
 template void BSTArray<BSNavmeshInfo const *, BSTArrayHeapAllocator>::ConstructItems<BSNavmeshInfo *>(unsigned int, unsigned int, BSNavmeshInfo *);
+template void BSTArray<BSTSmartPointer<BSNavmesh, ::BSTSmartPointerIntrusiveRefCount>, BSScrapArrayAllocator>::ConstructItems<BSTSmartPointer<NavMesh, ::BSTSmartPointerIntrusiveRefCount>>(unsigned int, unsigned int, BSTSmartPointer<NavMesh, ::BSTSmartPointerIntrusiveRefCount>);
+template void BSTArray<BSTSmartPointer<BSNavmesh, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::ConstructItems<BSTSmartPointer<NavMesh, ::BSTSmartPointerIntrusiveRefCount>>(unsigned int, unsigned int, BSTSmartPointer<NavMesh, ::BSTSmartPointerIntrusiveRefCount>);
 template void BSTArray<BSTTuple<unsigned __int64, BSTSmartPointer<PathingCell, ::BSTSmartPointerIntrusiveRefCount>>, BSTArrayHeapAllocator>::ConstructItems<unsigned __int64, BSTSmartPointer<PathingCell, ::BSTSmartPointerIntrusiveRefCount>>(unsigned int, unsigned int, unsigned __int64, BSTSmartPointer<PathingCell, ::BSTSmartPointerIntrusiveRefCount>);
 template unsigned int Find<BSNavmeshInfo const *, ArrayEqualFunctor<BSNavmeshInfo const *, BSNavmeshInfo const *>, BSTArrayHeapAllocator, BSNavmeshInfo const *>(BSTArray<BSNavmeshInfo const *, BSTArrayHeapAllocator> const &, BSNavmeshInfo const *const &, unsigned int, ArrayEqualFunctor<BSNavmeshInfo const *, BSNavmeshInfo const *> const &);
 template unsigned int Find<BSNavmeshInfo const *, BSTArrayHeapAllocator, BSNavmeshInfo const *>(BSTArray<BSNavmeshInfo const *, BSTArrayHeapAllocator> const &, BSNavmeshInfo const *const &);

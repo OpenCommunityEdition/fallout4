@@ -1,10 +1,13 @@
 #include "bscore/bsstring.h"
+#include "bssystem/bsfixedstring.h"
 #include "shared/ai/bgspackagedatatopic.h"
 #include "shared/ai/ipackagedata.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/tesforms/character/bgstopicsubtypeunion.h"
 #include "shared/tesforms/character/testopicinfo.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
+
+BSFixedString BGSPackageDataTopic::Type;
 
 void BGSPackageDataTopic::Copy(const IPackageData *apSource) {
     const BGSPackageDataTopic *pPackageDataTopic = dynamic_cast<const BGSPackageDataTopic *>(apSource);

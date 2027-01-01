@@ -6,12 +6,10 @@
 "?BSReadWriteLock_LockForWrite@f4m_141b10c50@@YAXPEAUArg1@1@@Z": "?LockForWrite@BSReadWriteLock@@QEAAXXZ",
 "?BSReadWriteLock_StartWriteLock@f4m_141b10ab0@@YAXPEAUBSReadWriteLock@1@@Z": "?StartWriteLock@BSReadWriteLock@@QEAAXXZ",
 "?BSReadWriteLock_TryLockForRead@f4m_141b10b30@@YA_NPEAUBSSpinLock@@@Z": "?TryLockForRead@BSReadWriteLock@@QEAA_NXZ",
-"?BSReadWriteLock_UnlockRead@f4m_141b10bf0@@YAXPEAUFUN_141b10bf0_Object@1@@Z": "?UnlockRead@BSReadWriteLock@@QEAAXXZ",
 "?LockForRead@BSReadWriteLock@f4m_141b10930@@QEAAXXZ": "?LockForRead@BSReadWriteLock@@QEAAXXZ",
 "?LockForReadAndWrite@BSReadWriteLock@f4m_141b10a40@@QEAAXXZ": "?LockForReadAndWrite@BSReadWriteLock@@QEAAXXZ",
 "?LockForWrite@BSReadWriteLock@f4m_141b109b0@@QEAAXXZ": "?LockForWrite@BSReadWriteLock@@QEAAXXZ",
 "?TryLockWrite@BSReadWriteLock@f4m_141b10ba0@@QEAA_NXZ": "?TryLockForWrite@BSReadWriteLock@@QEAA_NXZ",
-"?UnlockWrite@BSReadWriteLock@f4m_141b10c00@@QEAAXXZ": "?UnlockWrite@BSReadWriteLock@@QEAAXXZ",
 "imp_GetCurrentThreadId": "__imp_GetCurrentThreadId",
 "imp_Sleep": "__imp_Sleep"
 }

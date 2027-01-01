@@ -3,6 +3,7 @@
 #ifdef BETAVERSION
 class __declspec(dllexport) WidgetTabGroup;
 class __declspec(dllexport) ProcessLists;
+namespace BShkbHkxDB { class __declspec(dllexport) hkxDBData; }
 class __declspec(dllexport) BSGUIWidget;
 #endif
 

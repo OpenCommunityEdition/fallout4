@@ -1,17 +1,9 @@
 {
 "2": {
-"?ActiveEffectFactory_AutoAERegistrar_ctor@f4m_142a95500@@YAXPEAXIP6AXXZH1@Z": "??0AutoAERegistrar@ActiveEffectFactory@@QEAA@W4ArchetypeID@EffectArchetypes@@P6APEAVActiveEffect@@PEAVActor@@PEAVMagicItem@@PEAVEffectItem@@@ZP6A_NPEAVMagicCaster@@23AEAI@ZP6A_NAEAUCheckTargetArgs@1@@Z@Z",
 "?Deallocate@MemoryManager@@QEAAXPEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
 "?DetectLifeEffect_CheckCustomSkillUseConditions@f4m_140c5a950@@YA_N_K000@Z": "?CheckCustomSkillUseConditions@DetectLifeEffect@@MEBA_NXZ",
-"?DetectLifeEffect_CheckTarget@f4m_140c5a970@@YAEPEAUObject@1@@Z": "?CheckTarget@DetectLifeEffect@@SA_NAEAUCheckTargetArgs@ActiveEffectFactory@@@Z",
-"?DetectLifeEffect_CheckTarget@f4m_142a95500@@YAXXZ": "?CheckTarget@DetectLifeEffect@@SA_NAEAUCheckTargetArgs@ActiveEffectFactory@@@Z",
-"?DetectLifeEffect_Instantiate@f4m_142a95500@@YAXXZ": "?Instantiate@DetectLifeEffect@@SAPEAVActiveEffect@@PEAVActor@@PEAVMagicItem@@PEAVEffectItem@@@Z",
-"?DetectLifeEffect_Registrar@f4m_142a95500@@3PAEA": "?Registrar@DetectLifeEffect@@1VAutoAERegistrar@ActiveEffectFactory@@A",
 "?MagicTarget_GetTargetAsActor@f4m_140c5a950@@YA_K_K000@Z": "?GetTargetAsActor@MagicTarget@@QEAAPEAVActor@@XZ",
-"?MagicTarget_GetTargetAsActor@f4m_140c5a970@@YA_K_K@Z": "?GetTargetAsActor@MagicTarget@@QEAAPEAVActor@@XZ",
 "?TESObjectREFR_pPlayerRefr@f4m_140c5a950@@3_KA": "?pPlayerRefr@TESObjectREFR@@0PEAV1@EA",
-"?TESObjectREFR_pPlayerRefr@f4m_140c5a970@@3_KA": "?pPlayerRefr@TESObjectREFR@@0PEAV1@EA",
-"?init_Registrar@f4m_142a95500@@YAXXZ": "`dynamic initializer for 'DetectLifeEffect::Registrar''",
 "ActiveEffect_ctor": "??0ActiveEffect@@QEAA@PEAVActor@@PEAVMagicItem@@PEAVEffectItem@@@Z",
 "DAT_142d2e7d8": "??_7DetectLifeEffect@@6B@",
 "DAT_1438cc980": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",

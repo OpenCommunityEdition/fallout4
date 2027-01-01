@@ -2,10 +2,8 @@
 "3": {
 "??_R0?AVTESPackageData@f4m_140723980@@@8": "??_R0?AVTESPackageData@@@8",
 "??_R0?AVTESPatrolPackageData@f4m_140723980@@@8": "??_R0?AVTESPatrolPackageData@@@8",
-"?BGSSaveGameBuffer_ExpandBuffer@f4m_1407239f0@@YAXPEAUByteBuffer@1@I@Z": "?ExpandBuffer@BGSSaveGameBuffer@@IEAAXI@Z",
 "?Compare@TESPatrolPackageData@f4m_140723980@@UEAA_NPEAVTESPackageData@2@@Z": "?Compare@TESPatrolPackageData@@UEAA_NPEAVTESPackageData@@@Z",
 "?DAT_142cfc340@f4m_1407238f0@@3PAEA": "??_7TESPatrolPackageData@@6B@",
-"?TESPatrolPackageData_SaveGame@f4m_1407239f0@@YAXPEBUBytePair@1@PEAUByteBuffer@1@@Z": "?SaveGame@TESPatrolPackageData@@UEAAXPEAVBGSSaveFormBuffer@@@Z",
 "?TESPatrolPackageData_ctor@f4m_1407238f0@@YA_K_K0@Z": "??0TESPatrolPackageData@@QEAA@UPACK_PATROL_DATA@@@Z",
 "BGSLoadGameBuffer_LoadDataEndian": "?LoadDataEndian@BGSLoadGameBuffer@@QEAAXPEAXII@Z",
 "TESPatrolPackageData_LoadGame": "?LoadGame@TESPatrolPackageData@@UEAAXPEAVBGSLoadFormBuffer@@@Z"

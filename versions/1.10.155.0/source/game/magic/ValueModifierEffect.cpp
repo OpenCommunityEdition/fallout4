@@ -1,10 +1,20 @@
 #include <math.h>
+#include "bscore/bstsingleton.h"
 #include "game/ai/actor.h"
 #include "game/magic/activeeffect.h"
 #include "game/magic/magictarget.h"
 #include "game/magic/valuemodifiereffect.h"
 #include "shared/ai/actorvalue.h"
+#include "shared/ai/actorvalueowner.h"
+#include "shared/magic/effectarchetype.h"
 #include "shared/magic/effectsetting.h"
+
+namespace {
+
+ActiveEffectFactory::AutoAERegistrar valueModifierRegistrar(EffectArchetypes::VALUE_MODIFIER, ValueModifierEffect::Instantiate, 0,
+    ValueModifierEffect::CheckTarget);
+
+}  // namespace
 
 void ValueModifierEffect::OnAdd(MagicTarget *apOriginalTarget) {
     const ActorValueInfo *pWhichActorValue2 = pWhichActorValue;
@@ -17,9 +27,36 @@ void ValueModifierEffect::OnAdd(MagicTarget *apOriginalTarget) {
     ActiveEffect::OnAdd(apOriginalTarget);
 }
 
+void ValueModifierEffect::ModifyOnStart() {
+    float magnitude = GetMagnitude();
+    if (!IsFlagSet(0x80) && QTarget()) {
+        Actor *actor = QTarget()->GetTargetAsActor();
+        if (actor && !(pWhichActorValue->QType() & 0xFFFFFFFD) && pWhichActorValue != &ActorValue::QHEALTH()) {
+            if (magnitude <= 0.0f) {
+                float fValue = actor->GetActorValue(*pWhichActorValue) + magnitude;
+                if (fValue < 0.0f)
+                    magnitude -= fValue;
+            }
+        }
+    }
+    SetMagnitude(magnitude);
+    ModifyActorValue(QTarget() ? QTarget()->GetTargetAsActor() : 0, GetMagnitude(), 0);
+    if (QTarget())
+        QTarget()->AdjustResistedEffects(*pWhichActorValue);
+}
+
 void ValueModifierEffect::Start() {
     if (ShouldModifyOnStart())
         ModifyOnStart();
+}
+
+void ValueModifierEffect::ModifyOnUpdate(float afSecondsElapsed) {
+    Actor *rsi;
+    if (QTarget())
+        rsi = QTarget()->GetTargetAsActor();
+    else
+        rsi = 0;
+    ModifyActorValue(rsi, GetMagnitude() * afSecondsElapsed, 0);
 }
 
 void ValueModifierEffect::Update(float afSecondsElapsed) {

@@ -1,9 +1,12 @@
 #include "bsmain/bsbehaviorgraphextradata.h"
+#include "bssystem/bsfixedstring.h"
 #include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/niextradata.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
 #include "gamebryo/corelibs/nisystem/nibinarystream.h"
+
+const BSFixedString BSBehaviorGraphExtraData::TagS("BGED");
 
 BSBehaviorGraphExtraData::~BSBehaviorGraphExtraData() {}
 

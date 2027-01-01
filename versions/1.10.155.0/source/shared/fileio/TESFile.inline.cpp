@@ -1,5 +1,6 @@
 // The inline functions and templates of headers that the original's compiler wrote out for TESFile.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+namespace BSResource { struct __declspec(dllexport) Info; }
 class __declspec(dllexport) TESFile;
 class __declspec(dllexport) BSFile;
 class __declspec(dllexport) TESForm;

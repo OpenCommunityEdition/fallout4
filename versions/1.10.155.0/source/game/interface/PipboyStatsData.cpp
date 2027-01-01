@@ -1,13 +1,16 @@
 #include "bscore/bstevent.h"
 #include "bscore/bstglobalevent.h"
+#include "bscore/bsthashmap.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstsmartpointer.h"
 #include "game/ai/playercharacter.h"
 #include "game/interface/hud/hudevents.h"
+#include "game/interface/pipboydatagroup.h"
 #include "game/interface/pipboyinventorydata.h"
 #include "game/interface/pipboyobject.h"
 #include "game/interface/pipboyprimitivevalue.h"
 #include "game/interface/pipboystatsdata.h"
+#include "game/interface/pipboythrottlemanager.h"
 #include "game/magic/activeeffect.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/ai/actorvalue.h"
@@ -20,6 +23,28 @@
 namespace ActorItemEquipped { void UnregisterSink(BSTEventSink<ActorItemEquipped::Event> *apSink); }
 namespace BGSInventoryItemEvent { void UnregisterSink(BSTEventSink<BGSInventoryItemEvent::Event> *apSink); }
 namespace PlayerActiveEffectChanged { void UnregisterSink(BSTEventSink<PlayerActiveEffectChanged::Event> *apSink); }
+
+const BSFixedString PipboyStatsData::HeadConditionKeySC("HeadCondition");
+const BSFixedString PipboyStatsData::TorsoConditionKeySC("TorsoCondition");
+const BSFixedString PipboyStatsData::LArmConditionKeySC("LArmCondition");
+const BSFixedString PipboyStatsData::RArmConditionKeySC("RArmCondition");
+const BSFixedString PipboyStatsData::LLegConditionKeySC("LLegCondition");
+const BSFixedString PipboyStatsData::RLegConditionKeySC("RLegCondition");
+const BSFixedString PipboyStatsData::BodyFlagKeySC("BodyFlags");
+const BSFixedString PipboyStatsData::HeadFlagKeySC("HeadFlags");
+const BSFixedString PipboyStatsData::StimpakCountKeySC("StimpakCount");
+const BSFixedString PipboyStatsData::RadawayCountKeySC("RadawayCount");
+const BSFixedString PipboyStatsData::DefaultConditionKeySC("");
+const BSFixedString PipboyStatsData::ActiveEffectsKeySC("ActiveEffects");
+const BSFixedString PipboyStatsData::ActiveEffectSourceNameKeySC("Source");
+const BSFixedString PipboyStatsData::ActiveEffectTypeKeySC("Type");
+const BSFixedString PipboyStatsData::ActiveEffectsArrayKeySC("Effects");
+const BSFixedString PipboyStatsData::ActiveEffectEntryNameKeySC("Name");
+const BSFixedString PipboyStatsData::ActiveEffectEntryValueKeySC("Value");
+const BSFixedString PipboyStatsData::ActiveEffectEntryDurationKeySC("Duration");
+const BSFixedString PipboyStatsData::ActiveEffectEntryActiveKeySC("IsActive");
+const BSFixedString PipboyStatsData::ActiveEffectEntryCustomDescKeySC("CustomDesc");
+const BSFixedString PipboyStatsData::ActiveEffectEntryShowPercentKeySC("ShowAsPercent");
 
 namespace nsPipboyStatsData {
 
@@ -34,6 +59,10 @@ PipboyInventoryData::ITEM_ICON_ID GetEffectIconID(const BSTSmartPointer<ActiveEf
 }
 
 }  // namespace nsPipboyStatsData
+
+PipboyStatsData::PipboyStatsData(PipboyThrottleManager &arThrottleManager, PipboyObject &arStatsObject) :
+                                 PipboyDataGroup(arThrottleManager, arStatsObject), rPlayerStatsObject(arStatsObject),
+                                 pActiveEffectsArray(0) {}
 
 void PipboyStatsData::DoClearSink() {
     BSTEventSink<ConditionBoyEvent> *sinkB = this ? this : 0;

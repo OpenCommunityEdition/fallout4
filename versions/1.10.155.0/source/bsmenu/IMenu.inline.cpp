@@ -10,6 +10,11 @@ class __declspec(dllexport) IDEvent;
 #include "scaleform/render/render_context.h"
 #ifdef BETAVERSION
 #include "bscore/bscoremessage.h"
+#include "scaleform/gfx/gfx_playerimpl.h"
 #endif
 
 template Scaleform::Ptr<Scaleform::Render::ContextImpl::RTHandle::HandleData>::Ptr(Scaleform::Ptr<Scaleform::Render::ContextImpl::RTHandle::HandleData> const &);
+
+#ifdef BETAVERSION
+template Scaleform::GFx::MovieImpl const & mustDerefHelper::mustDerefT<Scaleform::GFx::MovieImpl>(Scaleform::GFx::MovieImpl const *, char const *);
+#endif

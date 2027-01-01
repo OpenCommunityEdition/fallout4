@@ -1057,83 +1057,6 @@ void hkMeshVertexBufferUtil::copy(
 }
 }   // namespace f4m_1420019d0
 
-// @f4 0x142001a40
-// hkMeshVertexBufferUtil::copy   hkmeshvertexbufferutil.cpp:764
-namespace f4m_142001a50 {
-extern uint8_t hkVertexFormat_s_dataTypeToSize[];
-
-struct FormatDesc_142001a50 {
-    void* data;          
-    uint32_t unk08;      
-    uint8_t format;      
-    uint8_t count;       
-};
-
-struct DestDesc_142001a50 {
-    void* data;          
-    uint32_t size;       
-};
-
-void hkMeshVertexBufferUtil_stridedCopy(void* src, uint32_t srcSize, void* dst, uint32_t dstSize, uint32_t elemSize, uint32_t count);
-
-void hkMeshVertexBufferUtil_copy(FormatDesc_142001a50* src, DestDesc_142001a50* dst, uint32_t count)
-{
-    uint32_t elemSize;
-    if (src->format == 8) {
-        elemSize = 4;
-    } else {
-        elemSize = hkVertexFormat_s_dataTypeToSize[src->format] * src->count;
-    }
-
-    uint32_t alignedSize = (elemSize + 3) & 0xfffffffc;
-
-    hkMeshVertexBufferUtil_stridedCopy(src->data, src->unk08, dst->data, dst->size, alignedSize, count);
-}
-}   // namespace f4m_142001a50
-
-// @f4 0x142001aa0
-// hkMeshVertexBufferUtil::convert   hkmeshvertexbufferutil.cpp:774
-namespace f4m_142001ab0 {
-// src: PC_PDB_2019 0x142001ab0
-
-struct hkMeshVertexBuffer {
-    struct LockedVertices {
-        struct Buffer {
-            char pad[0x18];
-        };
-        Buffer m_buffers[32];
-        int m_numBuffers;
-        int m_numVertices;
-        bool m_isInterleaved;
-        char pad[7];
-    };
-};
-
-class hkMeshVertexBufferUtil {
-public:
-    static void convert(const hkMeshVertexBuffer::LockedVertices::Buffer& srcBuffer, const hkMeshVertexBuffer::LockedVertices::Buffer& dstBuffer, int numVertices);
-    static void convert(const hkMeshVertexBuffer::LockedVertices& srcVertices, const hkMeshVertexBuffer::LockedVertices& dstVertices);
-};
-
-void hkMeshVertexBufferUtil::convert(const hkMeshVertexBuffer::LockedVertices& srcVertices, const hkMeshVertexBuffer::LockedVertices& dstVertices)
-{
-    const int numVertices = srcVertices.m_numVertices;
-    const int numBuffers = srcVertices.m_numBuffers;
-
-    if (dstVertices.m_numVertices != numVertices && numBuffers == dstVertices.m_numBuffers)
-    {
-        return;
-    }
-
-    const hkMeshVertexBuffer::LockedVertices::Buffer* src = srcVertices.m_buffers;
-    const hkMeshVertexBuffer::LockedVertices::Buffer* dst = dstVertices.m_buffers;
-    for (int i = 0; i < numBuffers; ++i)
-    {
-        convert(src[i], dst[i], numVertices);
-    }
-}
-}   // namespace f4m_142001ab0
-
 // @f4 0x142001b20
 // hkMeshVertexBufferUtil::convert   hkmeshvertexbufferutil.cpp:1873
 namespace f4m_142001b30 {
@@ -1621,39 +1544,6 @@ hkBool32 hkMeshVertexBufferUtil::isBufferDataEqual(const Buffer* buffersA, const
     return true;
 }
 }   // namespace f4m_142003020
-
-// @f4 0x142003280
-// hkMeshVertexBufferUtil::bufferHasWeights   hkmeshvertexbufferutil.cpp:2622
-namespace f4m_142003290 {
-struct Object_142003290 {
-    virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual void unk30(void* state);
-};
-
-struct State_142003290 {
-    uint8_t data[0x110];
-};
-
-void hkVertexFormat_ctor(State_142003290* state);
-int hkVertexFormat_findElementIndex(State_142003290* state, int index, int unused);
-
-bool hkMeshVertexBufferUtil_bufferHasWeights(Object_142003290* object)
-{
-    State_142003290 state;
-    hkVertexFormat_ctor(&state);
-    object->unk30(&state);
-    int a = hkVertexFormat_findElementIndex(&state, 7, 0);
-    int b = hkVertexFormat_findElementIndex(&state, 6, 0);
-    if (b < 0)
-        b = hkVertexFormat_findElementIndex(&state, 8, 0);
-    return a >= 0 && b >= 0;
-}
-}   // namespace f4m_142003290
 
 // @f4 0x142003310
 // hkMeshVertexBufferUtil::mergeVertexFormat   hkmeshvertexbufferutil.cpp:2649

@@ -8,50 +8,6 @@
 #include <new>
 #include <math.h>
 
-// @f4 0x1407af5f0
-// BGSBttDB::DBTraits::Create   bgsdistanttreeblock.cpp:701
-namespace f4m_1407af600 {
-extern __declspec(thread) uint32_t etMemContextS;
-
-struct Args {
-    void* p;
-    uint32_t v;
-};
-
-void BSResourceNiBinaryStream_ctor(void* stream, void* a, bool b, bool c);
-void BSResourceNiBinaryStream_dtor(void* stream);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, bool aligned);
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* BGSDistantTreeBlock_ctor(void* block, void* a, uint32_t b);
-void BGSDistantTreeBlock_Read(void* block, void* stream);
-void BGSDistantTreeBlock_OnLoadFinished(void* block);
-
-extern int DAT_1438cce00;
-extern char DAT_1438cc980;
-
-struct ContextGuard {
-    uint32_t saved;
-    ContextGuard(uint32_t value) throw() : saved(etMemContextS) { etMemContextS = value; }
-    ~ContextGuard() throw() { etMemContextS = saved; }
-};
-
-void BGSBttDB_DBTraits_Create(void* a, void* b, Args* args, void** out)
-{
-    char stream[48];
-    ContextGuard guard(0x53);
-    BSResourceNiBinaryStream_ctor(stream, a, (0x9c0) != 0, 0);
-    if (DAT_1438cce00 != 2)
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-    void* block = MemoryManager_Allocate(&DAT_1438cc980, 0x88, 0, false);
-    if (block)
-        block = BGSDistantTreeBlock_ctor(block, args->p, args->v);
-    *out = block;
-    BGSDistantTreeBlock_Read(block, stream);
-    BGSDistantTreeBlock_OnLoadFinished(*out);
-    BSResourceNiBinaryStream_dtor(stream);
-}
-}   // namespace f4m_1407af600
-
 // @f4 0x1407afe70
 // BGSDistantTreeBlock::ClearTrees   bgsdistanttreeblock.cpp:298
 namespace f4m_1407afe80 {

@@ -65,42 +65,6 @@ BGSObjectVisibilityManager* BGSObjectVisibilityManager_ctor(BGSObjectVisibilityM
 }
 }   // namespace f4m_1401b8850
 
-// @f4 0x1401b88b0
-// BGSObjectVisibilityManager::~BGSObjectVisibilityManager   bgsobjectvisibilitymanager.cpp:32
-namespace f4m_1401b88c0 {
-struct Member28
-{
-	char data[0x30];
-};
-
-struct Member58
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	void** pVtable;
-	char pad08[0x20];
-	Member28 k28;
-	Member58 k58;
-};
-extern void* DAT_142c5d028[];
-void BGSObjectVisibilityManager_ClearData(Object* apThis);
-void BSTScatterTableBase_dtor(void* apThis);
-void BSTScatterTableBase_dtor_2(void* apThis);
-void TESForm_dtor(Object* apThis);
-
-void BGSObjectVisibilityManager_dtor(Object* apThis)
-{
-	apThis->pVtable = DAT_142c5d028;
-	BGSObjectVisibilityManager_ClearData(apThis);
-	BSTScatterTableBase_dtor(&apThis->k58);
-	BSTScatterTableBase_dtor_2(&apThis->k28);
-	TESForm_dtor(apThis);
-}
-}   // namespace f4m_1401b88c0
-
 // @f4 0x1401b88f0
 // BGSObjectVisibilityManager::Load   bgsobjectvisibilitymanager.cpp:40
 namespace f4m_1401b8900 {
@@ -593,39 +557,6 @@ int32_t lambda_731d8674(uint32_t formID)
 }
 }   // namespace f4m_1401b9260
 
-// @f4 0x1401b95c0
-// BSStreamer::BaseT<BSStreamer::ScrapAllocator>::operator>><NiPoint3>   bsbasicstreamer.h:157
-namespace f4m_1401b95d0 {
-struct Stream_1401b95d0
-{
-    char pad00[0x10];
-    const uint8_t* cursor;              // 0x10
-
-    Stream_1401b95d0* BSStreamer_BaseT_op_shift_right(uint8_t* dst);
-};
-
-Stream_1401b95d0* Stream_1401b95d0::BSStreamer_BaseT_op_shift_right(uint8_t* dst)
-{
-    for (int i = 0; i < 2; ++i)
-    {
-        dst[0] = *cursor;
-        ++cursor;
-        dst[1] = *cursor;
-        ++cursor;
-        dst[2] = *cursor;
-        ++cursor;
-        dst[3] = *cursor;
-        ++cursor;
-        dst[4] = *cursor;
-        ++cursor;
-        dst[5] = *cursor;
-        ++cursor;
-        dst += 6;
-    }
-    return this;
-}
-}   // namespace f4m_1401b95d0
-
 // @f4 0x1401b9800
 // BSTScatterTableBase<BSTScatterTableTraits<unsigned int,BGSObjectVisibilityManager::ObjectVisibilityData,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<unsigned int>,BSTScatterTableHe   bstscattertable.h:1505
 namespace f4m_1401b9810 {
@@ -813,53 +744,6 @@ bool TESFile::GetChunkDataStructStream<BGSObjectVisibilityManager::ObjectVisibil
     return bResult;
 }
 }   // namespace f4m_1401b9970
-
-// @f4 0x1401baba0
-// BGSObjectVisibilityManager::`scalar deleting destructor'
-namespace f4m_1401babb0 {
-extern MemoryManager DAT_1438cc980;
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
-
-struct Member28
-{
-	char data[0x30];
-};
-
-struct Member58
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	void** pVtable;
-	char pad08[0x20];
-	Member28 k28;
-	Member58 k58;
-};
-extern void* DAT_142c5d028[];
-void BGSObjectVisibilityManager_ClearData(Object* apThis);
-void BSTScatterTableBase_dtor(void* apThis);
-void BSTScatterTableBase_dtor_2(void* apThis);
-void TESForm_dtor(Object* apThis);
-
-Object* BGSObjectVisibilityManager_scalar_deleting_destructor(Object* apThis, unsigned int auiFlags)
-{
-	apThis->pVtable = DAT_142c5d028;
-	BGSObjectVisibilityManager_ClearData(apThis);
-	BSTScatterTableBase_dtor(&apThis->k58);
-	BSTScatterTableBase_dtor_2(&apThis->k28);
-	TESForm_dtor(apThis);
-	if (auiFlags & 1)
-	{
-		if (DAT_1438cce00 != 2)
-			MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-		DAT_1438cc980.Deallocate(apThis, false);
-	}
-	return apThis;
-}
-}   // namespace f4m_1401babb0
 
 // @f4 0x1401bb0a0
 // BSTScatterTableKernel<BSTScatterTableTraits<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,BSTTuple<CombatMathUtilities::Box,float>,BSTScatterTableDefaultKVStorage,BSTScatterTableDefault   bstscattertable.h:236

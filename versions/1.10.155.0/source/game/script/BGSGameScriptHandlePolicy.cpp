@@ -40,13 +40,13 @@
 #include "shared/tesforms/objects/tesobject.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
 
-#undef BS_FILE
-#define BS_FILE "Script\\BGSGameScriptHandlePolicy.cpp"
-namespace GameScript { namespace { BSTArray<BSTSmartPointer<BSInputEnableLayer> > kPersistedInputLayers; } }
 namespace GameScript { namespace { bool PersistObject(unsigned __int64); } }
 namespace GameScript { namespace { bool ReleaseObject(unsigned __int64); } }
 namespace GameScript { bool WriteFormIDToSave(BSStorage &, unsigned int); }
 namespace GameScript { bool ReadFormIDFromSaveNoRemap(const BSStorage &, unsigned int &); }
+#undef BS_FILE
+#define BS_FILE "Script\\BGSGameScriptHandlePolicy.cpp"
+namespace GameScript { namespace { BSTArray<BSTSmartPointer<BSInputEnableLayer> > kPersistedInputLayers; } }
 
 namespace GameScript { namespace {
 

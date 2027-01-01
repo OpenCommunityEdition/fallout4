@@ -7,6 +7,11 @@
 #include "shared/ai/package.h"
 #include "shared/ai/packagedatacustom.h"
 #include "shared/formcomponents/tesform.h"
+#ifdef BETAVERSION
+#include "bsmenu/idebugtext.h"
+#include "bssystem/bstsmartpointer.h"
+#include "game/ai/actor.h"
+#endif
 
 void SaveGameWarning(const char *apMessage, ...);
 
@@ -29,6 +34,14 @@ IProcedureTreeExecState *CustomActorPackageData::GetProcedureExecState() {
 void CustomActorPackageData::SetProcedureExecState(IProcedureTreeExecState &apProcedureExecState) {
     pProcedureExecState = &apProcedureExecState;
 }
+
+#ifdef BETAVERSION
+void CustomActorPackageData::RenderDebugInfo(IDebugText *apDebugText, Actor *apActor, TESForm *apParentForm,
+                                             const BSTSmartPointer<BGSPackageDataNameMap,
+                                             BSTSmartPointerIntrusiveRefCount> &arspNameMap) const {
+    PackageData.RenderDebugInfo(apDebugText, apActor, apParentForm, arspNameMap);
+}
+#endif
 
 void CustomActorPackageData::InitLoadGame(ActorPackageLoadFormBuffer *apCustomLoadGameBuffer) {
     TESPackage *ppack = apCustomLoadGameBuffer->pPackage;

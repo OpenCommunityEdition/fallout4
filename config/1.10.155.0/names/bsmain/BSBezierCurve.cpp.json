@@ -1,7 +1,6 @@
 {
 "2": {
 "?AddSamplePoint@BSBezierCurve@f4m_141cf7ed0@@QEAAXAEBUNiPoint3@2@@Z": "?AddSamplePoint@BSBezierCurve@@QEAAXAEBVNiPoint3@@@Z",
-"?BSBezierCurve_GetBernsteinValue@f4m_141cf8220@@YAMPEAXIIM@Z": "?GetBernsteinValue@BSBezierCurve@@IEBAMIIM@Z",
 "?BSBezierCurve_GetBernsteinValue@f4m_141cf8440@@YAMPEBUCurvePoints@1@IIM@Z": "?GetBernsteinValue@BSBezierCurve@@IEBAMIIM@Z",
 "?BSBezierCurve_GetBernsteinValue@f4m_141cf86e0@@YAMPEBUCurvePoints@1@IIM@Z": "?GetBernsteinValue@BSBezierCurve@@IEBAMIIM@Z",
 "?BSTArrayHeapAllocator_Allocate@f4m_141cf8440@@YA_NPEAVBSTArrayHeapAllocator@@II@Z": "?Allocate@BSTArrayHeapAllocator@@QEAA_NII@Z",
@@ -49,13 +48,7 @@
 "??$CopyTo@VNiPoint3@@VBSTArrayHeapAllocator@@@?$BSTArray@VNiPoint3@@VBSScrapArrayAllocator@@@f4m_141cf82f0@@QEBA_NAEAV?$BSTArray@VNiPoint3@@VBSTArrayHeapAllocator@@@1@@Z": "??$CopyTo@VNiPoint3@@VBSTArrayHeapAllocator@@@?$BSTArray@VNiPoint3@@VBSScrapArrayAllocator@@@@QEBA_NAEAV?$BSTArray@VNiPoint3@@VBSTArrayHeapAllocator@@@@@Z",
 "?Add@?$BSTArray@VNiPoint3@@VBSTArrayHeapAllocator@@@f4m_141cf82f0@@QEAAIAEBVNiPoint3@@@Z": "?Add@?$BSTArray@VNiPoint3@@VBSTArrayHeapAllocator@@@@QEAAIAEBVNiPoint3@@@Z",
 "?AddUninitialized@BSTArrayBase@@QEAAIAEAUIAllocatorFunctor@1@II@Z": "?AddUninitialized@BSTArrayBase@@QEAAIAEBUIAllocatorFunctor@1@II@Z",
-"?BSBezierCurve_GenerateCurve@f4m_141cf7ab0@@YAXPEAUObject@1@_KI@Z": "?GenerateCurve@BSBezierCurve@@QEAAXAEBV?$BSTArray@VNiPoint3@@VBSTArrayHeapAllocator@@@@I@Z",
-"?BSBezierCurve_GenerateCurve_2@f4m_141cf7ae0@@YAXPEAUObject@1@_KI@Z": "?GenerateCurve@BSBezierCurve@@QEAAXAEBV?$BSScrapArray@VNiPoint3@@@@I@Z",
 "?BSBezierCurve_GetTangentAtDistance@f4m_141cf7e00@@YAXPEAUObject_141cf7e00@1@MPEAUDelta_141cf7e00@1@@Z": "?GetTangentAtDistance@BSBezierCurve@@QEBAXMAEAVNiPoint3@@@Z",
-"?BSBezierCurve_QApproximateLength@f4m_141cf7ea0@@YAMPEAUBSBezierCurve@1@@Z": "?QApproximateLength@BSBezierCurve@@QEBAMXZ",
-"?Clear@ArrayPair_141cf7b10@f4m_141cf7b10@@QEAAXXZ": "?Clear@BSBezierCurve@@QEAAXXZ",
-"?GenerateCurveHelper@f4m_141cf7ab0@@YAX_KIPEAUObject@1@PEAX1@Z": "??$GenerateCurveHelper@VBSTArrayHeapAllocator@@@?A0x039c341d@@YAXAEBV?$BSTArray@VNiPoint3@@VBSTArrayHeapAllocator@@@@IAEAVBSBezierCurve@@AEAV?$BSTArray@VSample@BSBezierCurve@@VBSTArrayHeapAllocator@@@@AEAV1@@Z",
-"?GenerateCurveHelper_2@f4m_141cf7ae0@@YAX_KIPEAUObject@1@PEAX1@Z": "??$GenerateCurveHelper@VBSScrapArrayAllocator@@@?A0x039c341d@@YAXAEBV?$BSTArray@VNiPoint3@@VBSScrapArrayAllocator@@@@IAEAVBSBezierCurve@@AEAV?$BSTArray@VSample@BSBezierCurve@@VBSTArrayHeapAllocator@@@@AEAV?$BSTArray@VNiPoint3@@VBSTArrayHeapAllocator@@@@@Z",
 "?SetSize@?$BSTArray@VNiPoint3@@VBSTArrayHeapAllocator@@@f4m_141cf82f0@@QEAA_NI@Z": "?SetSize@?$BSTArray@VNiPoint3@@VBSTArrayHeapAllocator@@@@QEAA_NI@Z",
 "BSTArrayBase_ctor": "??0BSTArrayBase@@QEAA@XZ",
 "BSTArrayHeapAllocator_ctor": "??0BSTArrayHeapAllocator@@QEAA@XZ"

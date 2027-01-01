@@ -11,6 +11,7 @@
 #include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bspointerhandlesmartpointer.h"
 #include "bsmain/bsutilities.h"
+#include "bssystem/bsfixedstring.h"
 #include "bssystem/bstsmartpointer.h"
 #include "game/ai/actor.h"
 #include "game/dialogue/dialogueitem.h"
@@ -679,5 +680,11 @@ void TESObjectREFR::SetLeveledCreature(TESActorBase *apOriginalBase, TESActorBas
         spExtraList->SetLeveledCreature(apOriginalBase, appTemplateA);
     }
 }
+
+namespace {
+
+BSFixedString WaterCurrentGeometryNodeName("WaterCurrentGeometryNode");
+
+}  // namespace
 
 void TESObjectREFR::ShowWaterCurrentGeometry(bool abShow) const {}

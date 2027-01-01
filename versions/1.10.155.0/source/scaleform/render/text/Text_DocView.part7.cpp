@@ -307,33 +307,6 @@ void* Text_ParagraphFormatter_ctor(Object* apArg1, Object2* apArg2, void* apArg3
 }
 }   // namespace f4m_1422826b0
 
-// @f4 0x142282820
-// Scaleform::Render::Text::TextFilter::TextFilter   text_filterdesc.h:49
-namespace f4m_142282830 {
-// src: PC_PDB_2019 0x142282830 (declaration types; members are read and written at byte offsets)
-
-extern uint8_t DAT_142ee00a8[];
-void Text_TextFilter_SetDefaultShadow(uint8_t*);
-
-uint64_t Text_TextFilter_ctor(uint8_t* a0)
-{
-    *(uint32_t*)(a0 + 0x8) = 1;
-    ((uint64_t*)(a0))[0] = (uint64_t)DAT_142ee00a8;
-    *(uint32_t*)(a0 + 0x20) = 1;
-    *(uint32_t*)(a0 + 0x24) = 0x42c80000;
-    ((uint64_t*)(a0 + 0x28))[0] = (uint64_t)0x42c80000;
-    *(uint32_t*)(a0 + 0x1c) = 0;
-    *(uint32_t*)(a0 + 0x30) = 0;
-    ((uint32_t*)(a0 + 0x34))[0] = 0x3f800000;
-    *(uint32_t*)(a0 + 0x39) = 0xff0000;
-    *(uint8_t*)(a0 + 0x38) = (uint8_t)0x0;
-    *(uint16_t*)(a0 + 0x3d) = (uint16_t)0x0;
-    *(uint8_t*)(a0 + 0x3f) = (uint8_t)0x0;
-    Text_TextFilter_SetDefaultShadow(a0);
-    return (uint64_t)a0;
-}
-}   // namespace f4m_142282830
-
 // @f4 0x142282a60
 // Scaleform::Render::Text::DocView::~DocView   text_docview.cpp:66
 namespace f4m_142282a70 {

@@ -14,6 +14,8 @@ const unsigned int BSContextOverlay::uiMaxTextWidgetColumns = 4;
 const unsigned int BSContextOverlay::uiTextWidgetsPerColumn = 30;
 const unsigned int BSContextOverlay::uiWidgetCountC = 120;
 
+static AutoRegisterCreator<BSContextOverlay, BSTCreateFactoryManager<BSFixedString, BSGUIOverlay, 64> > registerContextOverlay(BSFixedString("BSContextOverlay"));
+
 void BSContextOverlay::CategoryButtonCallback(const IBSButtonBar::PressResult &arResult) {
     BSContextOverlay *poverlay = static_cast<BSContextOverlay *>(arResult.pOverlay);
     if (poverlay->uiTextWidgetColumnCount < uiMaxTextWidgetColumns) {

@@ -1,6 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BSPathBuilder.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) BSPathingRequest;
+class __declspec(dllexport) BSVirtualPathingNode;
 class __declspec(dllexport) BSPathingSolution;
 class __declspec(dllexport) BSPathingNode;
 
@@ -23,6 +24,7 @@ class __declspec(dllexport) BSPathingNode;
 #include "bspathfinding/bspathingrequest.h"
 #include "bspathfinding/bspathingsolution.h"
 #include "bspathfinding/bspathingstart.h"
+#include "bspathfinding/bsvirtualpathingnode.h"
 #include "bspathfinding/movementdefines.h"
 #include "bspathfinding/movementmessage.h"
 #include "bssystem/bstsmartpointer.h"

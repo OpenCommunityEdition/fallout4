@@ -1,6 +1,8 @@
+#include "havok/common/base/container/string/hkstringbuf.h"
 #include "havok/common/base/container/string/hkstringptr.h"
 #include "havok/common/base/math/qstransform/hkqstransformf.h"
 #include "havok/common/base/math/quaternion/hkquaternionf.h"
+#include "havok/common/base/math/vector/hkvector4f.h"
 #include "havok/source/animation/animation/animation/hkaanimation.h"
 #include "havok/source/animation/animation/animation/mirrored/hkamirroredskeleton.h"
 #include "havok/source/animation/animation/rig/hkapose.h"
@@ -72,9 +74,39 @@ void hkaMirroredSkeleton::computePartitionPairingFromNames(const hkArrayBase<hkS
     computePartitionPairingFromNames(arArrayBase, arArrayBase2, m_skeleton, m_partitionPairMap);
 }
 
+void hkaMirroredSkeleton::computePartitionPairingFromNames(const hkArrayBase<hkStringPtr> &ltag, const hkArrayBase<hkStringPtr> &rtag,
+    const hkaSkeleton *skeleton, short *partitionPairMap) {
+    int numPartitions = skeleton->m_partitions.getSize();
+    for (short i = 0; i < numPartitions; ++i) {
+        short unique = i;
+        for (int j = 0; j < ltag.getSize(); ++j) {
+            hkStringBuf name(skeleton->m_partitions[i].m_name.cString());
+            char aBuffer[2] = {-1, '\0'};
+            name.replace(ltag[j].cString(), aBuffer, hkStringBuf::REPLACE_ALL);
+            name.replace(rtag[j].cString(), ltag[j].cString(), hkStringBuf::REPLACE_ALL);
+            name.replace(aBuffer, rtag[j].cString(), hkStringBuf::REPLACE_ALL);
+            for (char k = '\0'; k < numPartitions; ++k) {
+                if (k == i)
+                    continue;
+                if (!name.compareTo(skeleton->m_partitions[k].m_name.cString())) {
+                    unique = k;
+                    break;
+                }
+            }
+            if (unique != i)
+                break;
+        }
+        partitionPairMap[i] = unique;
+    }
+}
+
 void hkaMirroredSkeleton::setAllBoneInvariantsFromSymmetricPose(const hkQuaternionf &arQuaternionf, float afValue,
                                                                 const hkaPose &arHkaPose) {
     setAllBoneInvariantsFromSymmetricPose(arQuaternionf, afValue, &arHkaPose.getSyncedPoseModelSpace()[0]);
+}
+
+void hkaMirroredSkeleton::setBoneInvariant(int bone, const hkQuaternionf &axis) {
+    m_boneInvariants[bone + 1].m_vec.m_quad = axis.m_vec.m_quad;
 }
 
 const hkQuaternionf &hkaMirroredSkeleton::getBoneInvariant(int aiValue) const {

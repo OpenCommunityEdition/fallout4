@@ -14,6 +14,7 @@
 
 #undef BS_FILE
 #define BS_FILE "..\\Shared\\TESForms\\Character\\BGSQuestInstanceText.cpp"
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 BGSQuestInstanceText::BGSQuestInstanceText() : uiID(0), usJournalStage(0), ucJournalStageItem(0) {}
 
@@ -23,6 +24,16 @@ BGSQuestInstanceText::~BGSQuestInstanceText() {}
 
 QuestInstanceDataCollectFunc::QuestInstanceDataCollectFunc(const TESQuest *apQuest, unsigned int auiID) : pQuest(apQuest),
                                                            uiInstanceID(auiID), pData(0) {}
+
+BSContainer::ForEachResult QuestInstanceDataCollectFunc::operator()(const BGSBaseAlias *apAlias) {
+    if (apAlias && apAlias->QStoreName()) {
+        AutoMemContext memContext(MC_GAME_QUESTS, true, __FILE__, __LINE__);
+        if (!pData)
+            pData = new BGSQuestInstanceText(uiInstanceID);
+        pData->AddAlias(apAlias, pQuest);
+    }
+    return BSContainer::Continue;
+}
 
 BSContainer::ForEachResult QuestInstanceDataCollectFunc::operator()(const TESGlobal *apAlias) {
     if (apAlias) {
@@ -127,6 +138,16 @@ bool BGSQuestInstanceText::UpdateValueForGlobal(const TESGlobal *apGlobal) {
     }
     return found;
 }
+
+namespace {
+
+BSFixedString AliasTag("Alias");
+BSFixedString GlobalTag("Global");
+BSFixedString RelationshipTag("Relationship");
+BSFixedString PlayerLabel("Player");
+BSFixedString CurrentNameSubTag("CurrentName");
+
+}  // namespace
 
 void BGSQuestInstanceText::SetJournalText(unsigned short ausStage, unsigned char aucStageItem) {
     usJournalStage = ausStage;

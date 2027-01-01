@@ -1036,33 +1036,6 @@ int BSVisit_TraverseScenegraphGeometries_2(Object_14055e1c0* object, void* visit
 }
 }   // namespace f4m_14055e1c0
 
-// @f4 0x14055e2c0
-// BGSBodyPartDefs::HitReactionData::HitReactionData
-namespace f4m_14055e2d0 {
-// The BSFixedString default constructor.  src: traced callee
-extern "C" void BSFixedString_ctor(void* pString);
-
-// The object holding five strings.  src: reasoned name
-struct StringOwner {
-    uint64_t m_string00;   // +0x00
-    uint64_t m_string08;   // +0x08
-    uint64_t m_string10;   // +0x10
-    uint64_t m_string18;   // +0x18
-    uint64_t m_string20;   // +0x20
-};
-
-// Constructs the five strings.  src: reasoned name
-StringOwner* BGSBodyPartDefs_HitReactionData_ctor(StringOwner* self)
-{
-    BSFixedString_ctor(&self->m_string00);
-    BSFixedString_ctor(&self->m_string08);
-    BSFixedString_ctor(&self->m_string10);
-    BSFixedString_ctor(&self->m_string18);
-    BSFixedString_ctor(&self->m_string20);
-    return self;
-}
-}   // namespace f4m_14055e2d0
-
 // @f4 0x14055e3b0
 // BSScrapList<ModelReferenceEffect *>::~BSScrapList<ModelReferenceEffect *>
 namespace f4m_14055e3c0 {

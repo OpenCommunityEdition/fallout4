@@ -69,24 +69,6 @@ BehaviorGraphExtraData* BSBehaviorGraphExtraData_CreateObject()
 }
 }   // namespace f4m_141ccb680
 
-// @f4 0x142af4c00
-// `dynamic initializer for 'BSBehaviorGraphExtraData::TagS''   bsbehaviorgraphextradata.cpp:27
-namespace f4m_142af4c10 {
-class BSFixedString;
-
-extern BSFixedString BSBehaviorGraphExtraData_TagS;
-extern BSFixedString* BSFixedString_ctor_2(BSFixedString* string, const char* text);
-extern int atexit_f(void (*callback)());
-extern void destroy_TagS();
-
-// src: The initializer's string literal supplies the name.
-void InitializeBGEDFixedString()
-{
-    BSFixedString_ctor_2(&BSBehaviorGraphExtraData_TagS, "BGED");
-    atexit_f(destroy_TagS);
-}
-}   // namespace f4m_142af4c10
-
 // @f4 0x142af4c30
 // `dynamic initializer for 'BSBehaviorGraphExtraData::ms_RTTI''   bsbehaviorgraphextradata.cpp:24
 namespace f4m_142af4c40 {
@@ -102,14 +84,3 @@ void init_ms_RTTI()
     NiRTTI_ctor(&BSBehaviorGraphExtraData_ms_RTTI, "BSBehaviorGraphExtraData", &NiExtraData_ms_RTTI);
 }
 }   // namespace f4m_142af4c40
-
-// @f4 0x142bfe690
-// `dynamic atexit destructor for 'BSBehaviorGraphExtraData::TagS''
-namespace f4m_142bfe6a0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char BSBehaviorGraphExtraData_TagS;
-void BSFixedString_dtor(void *object);
-
-void destroy_TagS() { BSFixedString_dtor(&BSBehaviorGraphExtraData_TagS); }
-}   // namespace f4m_142bfe6a0

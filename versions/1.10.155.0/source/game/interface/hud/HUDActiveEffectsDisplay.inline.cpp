@@ -133,6 +133,7 @@ template void BSTArray<BSTEventSink<BSTValueRequestEvent<PlayerActiveEffectIcons
 template void BSTArray<ActiveEffectIcon, BSScrapArrayAllocator>::Clear(bool);
 template void BSTArray<std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget>>, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTOptional<PlayerActiveEffectIcons>::ClearValue();
+template BSTValueEventSink<PlayerActiveEffectIconsEvent>::BSTEventValueData BSTValueEventSink<PlayerActiveEffectIconsEvent>::CopyEventData(CopyEventDataAction);
 template void BSTOptional<PlayerActiveEffectIcons>::Create(PlayerActiveEffectIcons const &);
 template void BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<PlayerActiveEffectIconsEvent>>::Destroy(BSTGlobalEvent::EventSource<PlayerActiveEffectIconsEvent> *);
 template void BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerActiveEffectIconsEvent>>>::Destroy(BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerActiveEffectIconsEvent>> *);

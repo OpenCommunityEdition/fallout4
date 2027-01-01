@@ -99,24 +99,6 @@ void hkStackTracer_CallTree_quit(Object2_1418e4500* buffer)
 }
 }   // namespace f4m_1418e4500
 
-// @f4 0x1418e4560
-// hkStackTracer::CallTree::insertCallStack   hkstacktracer.cpp:182
-namespace f4m_1418e4570 {
-int hkStackTracer_getStackTrace(void* buffer, char* data, int size, int flags);
-int hkStackTracer_CallTree_insertCallStack(void* destination, const char* source, int maxLength);
-
-int hkStackTracer_CallTree_insertCallStack_2(void* destination, void* source)
-{
-    char data[0x400];
-
-    int length = hkStackTracer_getStackTrace(source, data, 0x80, 0);
-    if (length > 0) {
-        return hkStackTracer_CallTree_insertCallStack(destination, data + 8, length - 1);
-    }
-    return -1;
-}
-}   // namespace f4m_1418e4570
-
 // @f4 0x1418e45c0
 // hkStackTracer::CallTree::insertCallStack   hkstacktracer.cpp:29
 namespace f4m_1418e45d0 {
@@ -199,49 +181,6 @@ int hkStackTracer::CallTree::insertCallStack(const hkUlong* addrs, int numAddrs)
     return parent;
 }
 }   // namespace f4m_1418e45d0
-
-// @f4 0x1418e46d0
-// hkStackTracer::CallTree::getCallStack   hkstacktracer.cpp:132
-namespace f4m_1418e46e0 {
-namespace hkStackTracer
-{
-
-// src: PC_PDB_2019 (hkStackTracer::CallTree)
-class CallTree
-{
-public:
-    struct Node
-    {
-        unsigned __int64 m_value;
-        int m_parent;
-        int m_firstChild;
-        int m_next;
-        int m_usageCount;
-    };
-
-    int getCallStack(int id, unsigned __int64* addrs, int maxAddrs) const;
-
-    hkArrayBase<Node> m_nodes;
-    hkMemoryAllocator* m_allocator;
-    int m_rootNode;
-    int m_firstFreeNode;
-};
-
-// src: PC_PDB_2019 0x1418e46e0
-int CallTree::getCallStack(int id, unsigned __int64* addrs, int maxAddrs) const
-{
-    int i = 0;
-    int cur = id;
-    for (; i < maxAddrs && cur > 0; ++i)
-    {
-        addrs[i] = m_nodes[cur].m_value;
-        cur = m_nodes[cur].m_parent;
-    }
-    return i;
-}
-
-}
-}   // namespace f4m_1418e46e0
 
 // @f4 0x1418e4760
 // hkStackTracer::CallTree::getTraces   hkstacktracer.cpp:66
@@ -354,100 +293,6 @@ void hkStackTracer::CallTree::hkStackTracer_CallTree_dumpTrace(int id, hkOstream
     }
 }
 }   // namespace f4m_1418e4880
-
-// @f4 0x1418e4990
-// hkStackTracer::CallTree::getFreeNode   hkstacktracer.cpp:232
-namespace f4m_1418e49a0 {
-typedef uint64_t hkUlong;
-
-class hkMemoryAllocator;
-
-class hkArrayUtil
-{
-public:
-    static void _reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
-};
-
-template<typename T>
-class hkArrayBase
-{
-public:
-    enum
-    {
-        CAPACITY_MASK = 0x3FFFFFFF
-    };
-
-    int getSize() const { return m_size; }
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-    T& operator[](int i) { return m_data[i]; }
-
-    // (Havok declares this HK_FORCE_INLINE.)
-    __forceinline T& _expandOne(hkMemoryAllocator& alloc)
-    {
-        if (m_size == getCapacity())
-            hkArrayUtil::_reserveMore(alloc, this, sizeof(T));
-        return m_data[m_size++];
-    }
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-class hkStackTracer
-{
-public:
-    class CallTree
-    {
-    public:
-        struct Node
-        {
-            hkUlong m_value;
-            int m_parent;
-            int m_firstChild;
-            int m_next;
-            int m_usageCount;
-        };
-
-    protected:
-        int getFreeNode();
-
-    public:
-        hkArrayBase<Node> m_nodes;
-        hkMemoryAllocator* m_allocator;
-        int m_rootNode;
-        int m_firstFreeNode;
-    };
-};
-
-// Takes a node from the free list (or appends one) and resets it.
-// src: PC_PDB_2019 0x1418e49a0
-int hkStackTracer::CallTree::getFreeNode()
-{
-    if (m_firstFreeNode != -1)
-    {
-        const int id = m_firstFreeNode;
-        m_firstFreeNode = m_nodes[id].m_next;
-        m_nodes[id].m_value = 0;
-        m_nodes[id].m_parent = -1;
-        m_nodes[id].m_firstChild = -1;
-        m_nodes[id].m_next = -1;
-        m_nodes[id].m_usageCount = 0;
-        return id;
-    }
-    else
-    {
-        const int id = m_nodes.getSize();
-        m_nodes._expandOne(*m_allocator);
-        m_nodes[id].m_value = 0;
-        m_nodes[id].m_parent = -1;
-        m_nodes[id].m_firstChild = -1;
-        m_nodes[id].m_next = -1;
-        m_nodes[id].m_usageCount = 0;
-        return id;
-    }
-}
-}   // namespace f4m_1418e49a0
 
 // @f4 0x1418e4a70
 // hkStackTracer::CallTree::removeNodeIfUnused   hkstacktracer.cpp:202

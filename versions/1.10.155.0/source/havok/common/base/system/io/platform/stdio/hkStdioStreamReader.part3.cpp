@@ -30,33 +30,6 @@ Object* hkStdioStreamReader_ctor(Object* apArg1, void* apArg2)
 }
 }   // namespace f4m_141896c80
 
-// @f4 0x141896ce0
-// hkStdioStreamReader::read   hkstdiostreamreader.cpp:45
-namespace f4m_141896cf0 {
-// hkStdioStreamReader (Havok): stream reader over a stdio file handle.
-class hkStdioStreamReader
-{
-public:
-    virtual int read(void* buf, int nbytes);
-
-    int unk08;
-    int unk0c;
-    void* m_handle;
-    char m_isOk;
-};
-
-// src: PC_PDB_2019 0x141896cf0
-int hkStdioStreamReader::read(void* buf, int nbytes)
-{
-    int nread = (int)fread(buf, 1, nbytes, (FILE*)m_handle);
-    if (nread <= 0)
-    {
-        m_isOk = false;
-    }
-    return nread;
-}
-}   // namespace f4m_141896cf0
-
 // @f4 0x141896d30
 // hkStdioStreamReader::peek   hkstdiostreamreader.cpp:61
 namespace f4m_141896d40 {
@@ -76,27 +49,3 @@ int hkStdioStreamReader_peek(Stream_141896d40* stream, void* buffer, int count)
     return read;
 }
 }   // namespace f4m_141896d40
-
-// @f4 0x141896da0
-// hkStdioStreamReader::seek   hkstdiostreamreader.cpp:74
-namespace f4m_141896db0 {
-struct FileHandle_141896db0
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    void* stream;                     
-    uint8_t succeeded;                
-};
-
-int* hkStdioStreamReader_seek(FileHandle_141896db0* handle, int* result, int offset, int origin)
-{
-    if (fseek((FILE*)handle->stream, offset, origin) == 0) {
-        handle->succeeded = 1;
-        *result = 0;
-    } else {
-        *result = 1;
-        handle->succeeded = 0;
-    }
-    return result;
-}
-}   // namespace f4m_141896db0

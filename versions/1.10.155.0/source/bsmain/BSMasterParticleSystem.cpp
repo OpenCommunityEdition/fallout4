@@ -1,6 +1,9 @@
 #include "bscore/bstarray.h"
+#include "bscore/memorycontexttracker.h"
+#include "bscore/memorymanager.h"
 #include "bsmain/bsmasterparticlesystem.h"
 #include "bsmain/bsmasterparticlesystem.local.h"
+#include "bsmain/bspsysmultitargetemitterctlr.h"
 #include "bsshader/bsshadermanager.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/nicamera.h"
@@ -10,8 +13,11 @@
 #include "gamebryo/corelibs/nimain/niobjectnet.h"
 #include "gamebryo/corelibs/nimain/niparticles.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
+#include "gamebryo/corelibs/nimain/nirtti.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
+#include "gamebryo/corelibs/nimain/nitimecontroller.h"
 #include "gamebryo/corelibs/nimain/nitransform.h"
+#include "gamebryo/corelibs/niparticle/niparticlesystem.h"
 #include "gamebryo/corelibs/nisystem/nibinarystream.h"
 #include "gamebryo/gamebryoenums.h"
 
@@ -37,6 +43,30 @@ BSVisit::BSVisitControl FindNiParticlesFunctor::operator()(NiAVObject *apObject)
 SortFunctor::SortFunctor() : kCameraLoc(BSShaderManager::spMainCamera->GetWorldTransform().m_Translate) {}
 
 }  // namespace
+
+void BSMasterParticleSystem::ClearAllParticles() {
+    unsigned int uicount = ChildParticles.QSize();
+    for (unsigned int uindex = 0; uindex < uicount; ++uindex) {
+        NiParticleSystem *pparticleSystem = static_cast<NiParticleSystem *>(ChildParticles[uindex]);
+        if (pparticleSystem)
+            pparticleSystem->ResetParticleSystem();
+    }
+}
+
+bool BSMasterParticleSystem::IsMasterParticleSystem(NiParticles *apSystem) {
+    for (NiTimeController *pcurTimeCtlr = apSystem->GetControllers(); pcurTimeCtlr; pcurTimeCtlr = pcurTimeCtlr->GetNext()) {
+        if (IsExactKindOf(&BSPSysMultiTargetEmitterCtlr::ms_RTTI, pcurTimeCtlr))
+            return true;
+    }
+    return false;
+}
+
+NiObject *BSMasterParticleSystem::CreateClone(NiCloningProcess &kCloning) {
+    AutoMemContext memContext(MC_GB_SYSTEM, true, BS_FILE, 434);
+    BSMasterParticleSystem *pkObject = new BSMasterParticleSystem;
+    CopyMembers(pkObject, kCloning);
+    return pkObject;
+}
 
 void BSMasterParticleSystem::CopyMembers(BSMasterParticleSystem *apDest, NiCloningProcess &arCloneData) {
     NiNode::CopyMembers(apDest, arCloneData);

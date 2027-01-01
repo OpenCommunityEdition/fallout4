@@ -6,10 +6,21 @@
 #include "bsdevices/bsmousedevice.h"
 #include "bsdevices/bsvirtualkeyboarddevice.h"
 #include "bsdevices/xprefsettings.h"
+#include "bsmain/setting.h"
 #include "bsmain/xinisetting.h"
 #include "bssystem/bsfixedstring.h"
 
+extern SettingT<INIPrefSettingCollection> bGamepadEnable_G;
 namespace Rumble { void Update(float); }
+extern SettingT<INISettingCollection> iGamepadLight_PowerArmorLightR;
+extern SettingT<INISettingCollection> iGamepadLight_PowerArmorLightG;
+extern SettingT<INISettingCollection> iGamepadLight_PowerArmorLightB;
+extern SettingT<INISettingCollection> iGamepadLight_PowerArmorR;
+extern SettingT<INISettingCollection> iGamepadLight_PowerArmorG;
+extern SettingT<INISettingCollection> iGamepadLight_PowerArmorB;
+extern SettingT<INISettingCollection> iGamepadLight_PipboyLightR;
+extern SettingT<INISettingCollection> iGamepadLight_PipboyLightG;
+extern SettingT<INISettingCollection> iGamepadLight_PipboyLightB;
 
 SettingT<INIPrefSettingCollection> bGamepadEnable_G("bGamepadEnable:General", true);
 SettingT<INISettingCollection> bUseDebugGamepad("bUseDebugGamepad:General", false);
@@ -93,5 +104,32 @@ void BSInputDeviceManager::ClearInputState() {
     for (unsigned int i = 0; i < 5; ++i) {
         if (pDevicesA[i])
             pDevicesA[i]->ClearInputState();
+    }
+}
+
+void BSInputDeviceManager::ProcessGamepadEnabledChange() {
+    if (bValueQueued) {
+        bGamepadEnable_G.uValue.b = bQueuedGamepadEnableValue;
+        bValueQueued = false;
+    }
+}
+
+void BSInputDeviceManager::ResolveInputDeviceLightStateColor(INPUT_DEVICE_LIGHT_STATE aeLightState, unsigned int (&aiColorA)[3]) {
+    switch (aeLightState) {
+    case DEVICE_LIGHT_STATE_POWER_ARMOR_LIGHT:
+        aiColorA[0] = iGamepadLight_PowerArmorLightR.UInt();
+        aiColorA[1] = iGamepadLight_PowerArmorLightG.UInt();
+        aiColorA[2] = iGamepadLight_PowerArmorLightB.UInt();
+        break;
+    case DEVICE_LIGHT_STATE_POWER_ARMOR:
+        aiColorA[0] = iGamepadLight_PowerArmorR.UInt();
+        aiColorA[1] = iGamepadLight_PowerArmorG.UInt();
+        aiColorA[2] = iGamepadLight_PowerArmorB.UInt();
+        break;
+    case DEVICE_LIGHT_STATE_PIPBOY_LIGHT:
+        aiColorA[0] = iGamepadLight_PipboyLightR.UInt();
+        aiColorA[1] = iGamepadLight_PipboyLightG.UInt();
+        aiColorA[2] = iGamepadLight_PipboyLightB.UInt();
+        break;
     }
 }

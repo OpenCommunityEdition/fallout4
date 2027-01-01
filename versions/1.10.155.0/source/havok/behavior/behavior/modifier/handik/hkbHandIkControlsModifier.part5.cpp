@@ -4,47 +4,6 @@
 #include "havok_base.h"
 #include <xmmintrin.h>
 
-// @f4 0x141edf840
-// hkbHandIkControlsModifier::deactivate   hkbhandikcontrolsmodifier.cpp:33
-namespace f4m_141edf850 {
-// src: PC_PDB_2019 0x141edf850
-struct hkReferencedObject {
-    virtual ~hkReferencedObject();
-    virtual void getClass();
-    virtual void getStatistics();
-    virtual void deleteThis();
-    union { volatile long references; struct { unsigned short count, allocatedSize; }; };
-    void removeReference() {
-        if (!allocatedSize) return;
-        long before,after;
-        do {
-            before=references;
-            union PackedCount { long word; struct { unsigned count : 16; unsigned allocation : 16; }; } next;
-            next.word = before;
-            --next.count;
-            after = next.word;
-        } while (_InterlockedCompareExchange(&references,after,before)!=before);
-        if (!static_cast<unsigned short>(after)) deleteThis();
-    }
-};
-class hkbContext;
-class hkbHandIkControlsModifier {
-    struct Hand { char controls[48]; hkReferencedObject* target; char handState[56]; };
-    char modifierState[0x50];
-    Hand* hands; int count;
-public:
-    virtual void deactivate(const hkbContext&);
-};
-void hkbHandIkControlsModifier::deactivate(const hkbContext&) {
-    for (int i=0; i<count; ++i) {
-        if (hands[i].target) {
-            hands[i].target->removeReference();
-            hands[i].target=0;
-        }
-    }
-}
-}   // namespace f4m_141edf850
-
 // @f4 0x141edfa90
 // hkbHandIkControlsModifier::hkbHandIkControlsModifier   hkbhandikcontrolsmodifier.cpp:25
 namespace f4m_141edfaa0 {

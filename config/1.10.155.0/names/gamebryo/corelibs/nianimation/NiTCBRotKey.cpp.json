@@ -18,16 +18,6 @@
 "DAT_1438cc980": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
 "DAT_1438cce00": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA"
 },
-"3": {
-"?Equal@NiRotKey@f4m_141c54860@@KA_NAEBVNiAnimationKey@2@0@Z": "?Equal@NiRotKey@@KA_NAEBVNiAnimationKey@@0@Z",
-"?Equal@NiTCBRotKey@f4m_141c54860@@KA_NAEBVNiAnimationKey@2@0@Z": "?Equal@NiTCBRotKey@@KA_NAEBVNiAnimationKey@@0@Z",
-"?NiQuaternion_op_equals@f4m_141c54860@@YA_NAEBVNiQuaternion@1@0@Z": "??8NiQuaternion@@QEBA_NAEBV0@@Z",
-"DAT_142c5d278": "__real@bf000000",
-"DAT_142d055b0": "__real@3f758559",
-"DAT_142d055b4": "__real@3f800a31",
-"ISQRT_ADDITIVE_CONSTANT_f": "ISQRT_ADDITIVE_CONSTANT",
-"ISQRT_FACTOR_f": "ISQRT_FACTOR"
-},
 "4": {
 "??0NiQuaternion@f4m_141c549c0@@QEAA@MMMM@Z": "??0NiQuaternion@@QEAA@MMMM@Z",
 "??GNiQuaternion@f4m_141c549c0@@QEBA?AV01@AEBV01@@Z": "??GNiQuaternion@@QEBA?AV0@AEBV0@@Z",

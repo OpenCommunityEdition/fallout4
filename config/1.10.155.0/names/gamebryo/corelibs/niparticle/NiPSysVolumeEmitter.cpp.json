@@ -7,9 +7,6 @@
 "?DirectX_g_XMOne@f4m_141c7f960@@3T__m128@@B": "?g_XMOne@DirectX@@3UXMVECTORF32@1@B"
 },
 "4": {
-"??0NiPSysEmitter@f4m_141c7f840@@IEAA@PEBDIMMMMMMVNiColorA@1@MMMM@Z": "??0NiPSysEmitter@@IEAA@PEBDIMMMMMMVNiColorA@@MMMM@Z",
-"??0NiPSysVolumeEmitter@f4m_141c7f840@@QEAA@PEBDPEAVNiAVObject_141c7f840@1@MMMMMMVNiColorA@1@MMMM@Z": "??0NiPSysVolumeEmitter@@IEAA@PEBDPEAVNiAVObject@@MMMMMMVNiColorA@@MMMM@Z",
-"??_7NiPSysVolumeEmitter@f4m_141c7f840@@6B@": "??_7NiPSysVolumeEmitter@@6B@",
 "?BSCRC32_GenerateCRC@f4m_141c7f730@@YAXPEAI_KI@Z": "?GenerateCRC@BSCRC32@@YAXAEAI_KI@Z",
 "?NiPSysEmitter_ms_RTTI@f4m_142af4000@@3UTypeInfo@1@A": "?ms_RTTI@NiPSysEmitter@@2VNiRTTI@@B",
 "?NiPSysModifier_ProcessClone@f4m_141c7f730@@YAXPEAVNiObject@@PEAX@Z": "?ProcessClone@NiPSysModifier@@UEAAXAEAVNiCloningProcess@@@Z",

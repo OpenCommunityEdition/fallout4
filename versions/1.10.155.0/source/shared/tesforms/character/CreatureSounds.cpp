@@ -3,6 +3,12 @@
 
 extern BSFixedString awakeTagC;
 
+namespace {
+
+BSFixedString awakeTagC("enum_awake");
+
+}  // namespace
+
 const BGSSoundDescriptorForm *CreatureSounds::PickCreatureSound(const BSFixedString &arTag, const BGSKeyword *apFilterKeyword) const {
     const BGSSoundDescriptorForm *presult = nullptr;
     const BGSSoundDescriptorForm *pbackupResult = nullptr;
@@ -22,6 +28,4 @@ const BGSSoundDescriptorForm *CreatureSounds::PickCreatureSound(const BSFixedStr
     return presult ? presult : pbackupResult;
 }
 
-const BSFixedString &CreatureSounds::QAwakeTag() {
-    return awakeTagC;
-}
+

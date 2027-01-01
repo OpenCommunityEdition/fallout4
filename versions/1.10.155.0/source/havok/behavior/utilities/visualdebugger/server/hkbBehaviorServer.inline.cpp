@@ -8,6 +8,7 @@ class __declspec(dllexport) hkbCharacterAddedInfo;
 class __declspec(dllexport) hkbCharacterInfo;
 class __declspec(dllexport) hkbCharacterSelectedInfo;
 class __declspec(dllexport) hkbCharacterSteppedInfo;
+class __declspec(dllexport) hkbEventRaisedInfo;
 class __declspec(dllexport) hkbLinkedSymbolInfo;
 class __declspec(dllexport) hkbSimulationStateInfo;
 class __declspec(dllexport) hkbAuxiliaryNodeInfo;

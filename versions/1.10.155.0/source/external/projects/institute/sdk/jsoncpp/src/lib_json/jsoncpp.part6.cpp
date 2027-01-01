@@ -157,51 +157,6 @@ void FUN_14148c6c4(void* p)
 }
 }   // namespace f4m_14148c6d4
 
-// @f4 0x14148c6d0
-// Json::Value::CommentInfo::`vector deleting destructor'
-namespace f4m_14148c6e0 {
-// src: reasoned name from the owned buffer released during destruction
-struct AlignedBuffer {
-    void* data;
-};
-
-// src: reasoned name from the element count before an array allocation
-struct ArrayAllocationHeader {
-    size_t elementCount;
-};
-
-void FreeDefaultAlignedAllocation(void* allocation);
-void op_delete_array(void* allocation);
-void Value_CommentInfo_dtor(AlignedBuffer* buffer);
-void eh_vector_destructor_iterator(AlignedBuffer* buffers, size_t stride, unsigned int count,
-                  void (*destroy)(AlignedBuffer*));
-
-// src: reasoned name from the scalar and array deletion flags
-void* DeleteAlignedBuffer(AlignedBuffer* buffer, unsigned int flags)
-{
-    const unsigned int freeStorage = 1;
-    const unsigned int destroyArray = 2;
-
-    if (flags & destroyArray) {
-        ArrayAllocationHeader* header = reinterpret_cast<ArrayAllocationHeader*>(buffer) - 1;
-        eh_vector_destructor_iterator(buffer, sizeof(*buffer), static_cast<unsigned int>(header->elementCount),
-                      Value_CommentInfo_dtor);
-        if (flags & freeStorage) {
-            op_delete_array(header);
-        }
-        return header;
-    }
-
-    if (buffer->data) {
-        free(buffer->data);
-    }
-    if (flags & freeStorage) {
-        FreeDefaultAlignedAllocation(buffer);
-    }
-    return buffer;
-}
-}   // namespace f4m_14148c6e0
-
 // @f4 0x14148c7e0
 // std::map<Json::Value::CZString,Json::Value,std::less<Json::Value::CZString>,std::allocator<std::pair<Json::Value::CZString const ,Json::Value> > >::`scalar deleting destructor'
 namespace f4m_14148c7f0 {

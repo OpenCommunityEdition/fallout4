@@ -4,6 +4,7 @@
 #include "bsshader/bsshaderutil.h"
 #include "game/misc/scenegraph.h"
 #include "gamebryo/corelibs/nimain/nicamera.h"
+#include "gamebryo/corelibs/nimain/nirtti.h"
 #include "shared/distantterrain/bgsterrainmanager.h"
 #include "shared/fileio/tes.h"
 #include "shared/sky/sky.h"
@@ -11,6 +12,8 @@
 #include "shared/tesforms/world/tesworldspace.h"
 
 extern SettingT<INISettingCollection> fDefaultFOV;
+
+const NiRTTI SceneGraph::ms_RTTI("SceneGraph", &BSSceneGraph::ms_RTTI);
 
 SceneGraph::SceneGraph(const char *apSceneGraphName, bool abMenuSceneGraph, NiCamera *apCamera) : BSSceneGraph(apSceneGraphName,
                        abMenuSceneGraph, apCamera), fCustomNearDistance(0.0f), fCustomFarDistance(0.0f), bCustomNearDistanceActive(false),

@@ -8,6 +8,8 @@ class __declspec(dllexport) hclTransformSet;
 class __declspec(dllexport) NiMatrix3;
 class __declspec(dllexport) hkMatrix4f;
 #ifdef BETAVERSION
+class __declspec(dllexport) hclUserSetupRuntimeDisplayData;
+class __declspec(dllexport) hclUserSetupRuntimeSkeletonData;
 class __declspec(dllexport) hclSceneDataSetupMesh;
 class __declspec(dllexport) hclSetupMesh;
 class __declspec(dllexport) hclSkeletonTransformSetSetupObject;
@@ -366,4 +368,7 @@ template hclNamedSetupMesh * hkRefPtr<hclNamedSetupMesh>::val() const;
 // Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
 #pragma inline_depth(0)
 void EmitCall1(void *p) { ::new (p) hclTransformSetUsage::TransformTracker(); }
+#ifdef BETAVERSION
+void EmitCall2(hclSetupMeshSection::Triangle *p) { p->hclSetupMeshSection::Triangle::~Triangle(); }
+#endif
 #pragma inline_depth()

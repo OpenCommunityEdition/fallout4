@@ -1,12 +1,19 @@
+#include <windows.h>
 #include "bscore/memoryheap.h"
+#include "scaleform/gfx/gfx_characterdef.h"
 #include "scaleform/gfx/gfx_imagecreator.h"
 #include "scaleform/gfx/gfx_loader.h"
 #include "scaleform/gfx/gfx_loaderimpl.h"
 #include "scaleform/gfx/gfx_moviedef.h"
 #include "scaleform/gfx/gfx_moviedef.local.h"
 #include "scaleform/gfx/gfx_resource.h"
+#include "scaleform/gfx/gfx_resourcehandle.h"
+#include "scaleform/kernel/sf_allocator.h"
 #include "scaleform/kernel/sf_array.h"
+#include "scaleform/kernel/sf_atomic.h"
 #include "scaleform/kernel/sf_autoptr.h"
+#include "scaleform/kernel/sf_memory.h"
+#include "scaleform/kernel/sf_memoryheap.h"
 #include "scaleform/kernel/sf_refcount.h"
 #include "scaleform/render/render_font.h"
 
@@ -19,10 +26,35 @@ DataAllocator::DataAllocator(MemoryHeap *apMemoryHeap) {
     BytesLeft = 0;
 }
 
+}}  // namespace Scaleform::GFx
+
+Scaleform::GFx::DataAllocator::~DataAllocator() {
+    while (pAllocations) {
+        Block *pNext = pAllocations->pNext;
+        Memory::pGlobalHeap->Free(pAllocations);
+        pAllocations = pNext;
+    }
+}
+
+namespace Scaleform { namespace GFx {
+
 void MovieDataDef::LoadTaskData::OnMovieDataDefRelease() {
     if (LoadState <= MovieDataDef::LS_LoadingFrames)
         LoadingCanceled = true;
 }
+
+}}  // namespace Scaleform::GFx
+
+void Scaleform::GFx::MovieDataDef::LoadTaskData::InitEmptyMovieDef() {
+    PlaylistLock.DoLock();
+    Playlist.Resize(Header.FrameCount);
+    InitActionList.Resize(Header.FrameCount);
+    InitActionsCnt = 0;
+    PlaylistLock.Unlock();
+    UpdateLoadState(Header.FrameCount, LS_LoadFinished);
+}
+
+namespace Scaleform { namespace GFx {
 
 void MovieDataDef::LoadTaskData::BeginSWFLoading(const MovieHeaderData &arMovieHeaderData) {
     Header = arMovieHeaderData;
@@ -87,6 +119,14 @@ ResourceKey::KeyType GFxMovieDataDefFileKeyInterface::GetKeyType(void *apBuffer)
     return ResourceKey::Key_File;
 }
 
+}}  // namespace Scaleform::GFx
+
+const char *Scaleform::GFx::GFxMovieDataDefFileKeyInterface::GetFileURL(void *hdata) const {
+    return reinterpret_cast<const char *>((static_cast<unsigned __int64 *>(hdata)[2] & 0xFFFFFFFFFFFFFFFC) + 12);
+}
+
+namespace Scaleform { namespace GFx {
+
 MovieDefImpl::~MovieDefImpl() {
     pBindData->OnMovieDefRelease();
 }
@@ -96,12 +136,34 @@ void MovieDefImpl::BindTaskData::UpdateBindingFrame(unsigned int auiValue, unsig
     BindingFrame = auiValue;
 }
 
+}}  // namespace Scaleform::GFx
+
+bool Scaleform::GFx::MovieDefImpl::BindTaskData::SetResourceBindData(Scaleform::GFx::ResourceId rid,
+    Scaleform::GFx::ResourceBindData &bindData, const char *) {
+    ResourceHandle rh;
+    if ((*GetDataDef()->pData).GetResourceHandle(&rh, rid)) {
+        ResourceBinding.SetBindData(rh.GetBindIndex(), bindData);
+        return true;
+    }
+    return false;
+}
+
+namespace Scaleform { namespace GFx {
+
 bool MovieDefBindStates::operator==(MovieDefBindStates &arMovieDefBindStates) const {
     return pFileOpener == arMovieDefBindStates.pFileOpener && pURLBulider == arMovieDefBindStates.pURLBulider &&
         pImageCreator == arMovieDefBindStates.pImageCreator && pImportVisitor == arMovieDefBindStates.pImportVisitor &&
         pFontPackParams == arMovieDefBindStates.pFontPackParams && pFontCompactorParams == arMovieDefBindStates.pFontCompactorParams &&
         pImagePackParams == arMovieDefBindStates.pImagePackParams;
 }
+
+}}  // namespace Scaleform::GFx
+
+Scaleform::GFx::GFxMovieDefImplKey::GFxMovieDefImplKey(Scaleform::GFx::MovieDataDef *pdataDef,
+    Scaleform::GFx::MovieDefBindStates *pbindStates) : pDataDef(pdataDef), pBindStates(pbindStates) {
+}
+
+namespace Scaleform { namespace GFx {
 
 bool GFxMovieDefImplKey::operator==(GFxMovieDefImplKey &arGFxMovieDefImplKey) const {
     return pDataDef == arGFxMovieDefImplKey.pDataDef && pBindStates->pFileOpener == arGFxMovieDefImplKey.pBindStates->pFileOpener &&

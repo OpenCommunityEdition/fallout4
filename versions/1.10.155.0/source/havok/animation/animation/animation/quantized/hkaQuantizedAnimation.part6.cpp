@@ -278,34 +278,6 @@ int hkaQuantizedAnimation::getMaxDecompressionTempBytes() const
 }
 }   // namespace f4m_141fad010
 
-// @f4 0x141fad830
-// hkaQuantizedAnimation::sampleStaticScalars   hkaquantizedanimation.cpp:40
-namespace f4m_141fad840 {
-void hkaQuantizedAnimation_sampleStaticScalars(uint32_t* dest, int limit, const uint16_t* indices, const uint32_t* values, int count)
-{
-    if (count <= 0)
-        return;
-
-    uint16_t index = indices[0];
-    int valueIndex = 0;
-    int i = 0;
-    int last = count - 1;
-
-    while (i < last)
-    {
-        if ((int)index >= limit)
-            break;
-        dest[index] = values[valueIndex];
-        ++valueIndex;
-        ++i;
-        index = indices[i];
-    }
-
-    if ((int)index < limit)
-        dest[index] = values[valueIndex];
-}
-}   // namespace f4m_141fad840
-
 // @f4 0x141fad8c0
 // hkaQuantizedAnimation::sampleRotations   hkaquantizedanimation.cpp:77
 namespace f4m_141fad8d0 {

@@ -1,13 +1,4 @@
 {
-"2": {
-"?Create@RawImage@Render@Scaleform@f4m_1422fca40@@SAPEAV1234@W4ImageFormat@234@IAEBV?$Size@K@234@IPEAVMemoryHeap@34@PEAVImageUpdateSync@234@@Z": "?Create@RawImage@Render@Scaleform@@SAPEAV123@W4ImageFormat@23@IAEBV?$Size@K@23@IPEAVMemoryHeap@3@PEAVImageUpdateSync@23@@Z",
-"?GetImageData@RawImage@Render@Scaleform@f4m_1422fca40@@QEAA_NPEAVImageData@234@@Z": "?GetImageData@RawImage@Render@Scaleform@@QEAA_NPEAVImageData@23@@Z",
-"?Render_ImageBase_CopyScanlineDefault@ImageBase@Render@Scaleform@f4m_1422fca40@@SAXPEAEPEBE_KPEAVPalette@234@PEAX@Z": "?CopyScanlineDefault@ImageBase@Render@Scaleform@@SAXPEAEPEBE_KPEAVPalette@23@PEAX@Z",
-"?Scaleform_Memory_pGlobalHeap@f4m_1422fca40@@3PEAVIMemoryHeap@1@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",
-"?freePlanes@ImageData@Render@Scaleform@f4m_1422fca40@@AEAAXXZ": "?freePlanes@ImageData@Render@Scaleform@@AEAAXXZ",
-"?hasData@RawImage@Render@Scaleform@f4m_1422fca40@@QEBA_NXZ": "?hasData@RawImage@Render@Scaleform@@QEBA_NXZ",
-"?writeImage@ImageFileWriter@Render@Scaleform@f4m_1422fca40@@KA_NPEAVFile@34@PEBV1234@PEAVImage@234@PEBUImageWriteArgs@234@@Z": "?writeImage@ImageFileWriter@Render@Scaleform@@KA_NPEAVFile@3@PEBV123@PEAVImage@23@PEBUImageWriteArgs@23@@Z"
-},
 "3": {
 "??0ImageFileHandlerRegistry@Render@Scaleform@f4m_1422fc2b0@@QEAA@IZZ": "??0ImageFileHandlerRegistry@Render@Scaleform@@QEAA@IZZ",
 "?AddHandler@ImageFileHandlerRegistry@Render@Scaleform@f4m_1422fc4b0@@QEAAXPEAVImageFileHandler@234@@Z": "?AddHandler@ImageFileHandlerRegistry@Render@Scaleform@@QEAAXPEAVImageFileHandler@23@@Z",

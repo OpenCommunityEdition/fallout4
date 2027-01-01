@@ -5,43 +5,6 @@
 #include <xmmintrin.h>
 #include "hkPlanarPrelude.h"
 
-// @f4 0x141f7b180
-// hclBendStiffnessConstraintSet::hclBendStiffnessConstraintSet   hclbendstiffnessconstraintset.cpp:35
-namespace f4m_141f7b190 {
-void hclConstraintSet_ctor(void* object, int flags);
-
-extern const char DAT_142e84f08;
-
-struct ConstraintSetTail_141f7b190 {
-    uint8_t enabled;
-};
-
-struct ConstraintSetObject_141f7b190 {
-    const void* vtable;
-    uint8_t unk08[0x18];
-    uint64_t* slot20;
-    uint32_t words[2];
-    ConstraintSetTail_141f7b190 tail;
-};
-
-static inline void ClearWord_141f7b190(uint32_t* word, uint32_t value)
-{
-    *word = value;
-}
-
-ConstraintSetObject_141f7b190* hclBendStiffnessConstraintSet_ctor(ConstraintSetObject_141f7b190* object)
-{
-    hclConstraintSet_ctor(object, 4);
-    const void** vtableSlot = &object->vtable;
-    *vtableSlot = (const void*)&DAT_142e84f08;
-    ClearWord_141f7b190(&object->words[1], 0x80000000u);
-    object->slot20 = 0;
-    ClearWord_141f7b190(&object->words[0], 0);
-    object->tail.enabled = 0;
-    return object;
-}
-}   // namespace f4m_141f7b190
-
 // @f4 0x141f7b1e0
 // hclBendStiffnessConstraintSet::apply   hclbendstiffnessconstraintset.cpp:185
 namespace f4m_141f7b1f0 {

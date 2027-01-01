@@ -526,37 +526,6 @@ void BeginFrame()
 }
 }   // namespace f4m_142809910
 
-// @f4 0x142809a90
-// BSPreCulledObjects::AddPreCulledID   bspreculledobjects.cpp:298
-namespace f4m_142809aa0 {
-extern void* DAT_142c4a948;
-extern uint8_t DAT_1438c7890;
-extern uint32_t* BSPreCulledObjects_PreCulledIDA;
-extern uint32_t DAT_1467222b0;
-extern uint8_t DAT_1467222b8;
-extern uint32_t __fastcall BSTArrayBase_AddUninitialized(void* pBase, void* pFunctor, uint32_t capacity, uint32_t elemSize);
-
-struct Functor_142809aa0 {
-    void* m_o0;
-    void* m_o8;
-};
-
-void __fastcall BSPreCulledObjects_AddPreCulledID(uint32_t val) {
-    if (DAT_1438c7890 != 0) {
-        Functor_142809aa0 functor;
-        functor.m_o0 = &DAT_142c4a948;
-        functor.m_o8 = &BSPreCulledObjects_PreCulledIDA;
-        uint32_t idx = BSTArrayBase_AddUninitialized(&DAT_1467222b8, &functor, DAT_1467222b0, 4);
-        if (idx != 0xFFFFFFFF) {
-            uint32_t* pDst = BSPreCulledObjects_PreCulledIDA + idx;
-            if (pDst) {
-                *pDst = val;
-            }
-        }
-    }
-}
-}   // namespace f4m_142809aa0
-
 // @f4 0x142809b00
 // BSPreCulledObjects::ClearPreCulledData   bspreculledobjects.cpp:281
 namespace f4m_142809b10 {
@@ -2077,28 +2046,6 @@ void BSTObjectArena<BSPreCulledObjects_ObjectRecordItem, BSTObjectArenaScrapAllo
     --size;
 }
 }   // namespace f4m_14280cb00
-
-// @f4 0x142b4b2b0
-// BSPreCulledObjects::`dynamic initializer for 'CallbackMapsLock''   bspreculledobjects.cpp:58
-namespace f4m_142b4b2c0 {
-extern int DAT_1467222f4;
-
-void BSPreCulledObjects_init_CallbackMapsLock()
-{
-    DAT_1467222f4 = 0;
-}
-}   // namespace f4m_142b4b2c0
-
-// @f4 0x142b4b2c0
-// BSPreCulledObjects::`dynamic initializer for 'IDMapLock''   bspreculledobjects.cpp:33
-namespace f4m_142b4b2d0 {
-extern int DAT_1467222a4;
-
-void BSPreCulledObjects_init_IDMapLock()
-{
-    DAT_1467222a4 = 0;
-}
-}   // namespace f4m_142b4b2d0
 
 // @f4 0x142b4b2d0
 // BSPreCulledObjects::`dynamic initializer for 'IDto3Dmap''   bspreculledobjects.cpp:31

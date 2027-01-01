@@ -61,53 +61,6 @@ void hkDisplaySerializeIStream::readTransform(hkTransformf& t)
 }
 }   // namespace f4m_141a94ea0
 
-// @f4 0x141a94f80
-// hkDisplaySerializeIStream::readGeometry   hkdisplayserializeistream.cpp:77
-namespace f4m_141a94f90 {
-struct hkGeometry : public hkReferencedObject {
-    struct Triangle {
-        int m_a;
-        int m_b;
-        int m_c;
-        int m_material;
-    };
-
-    hkArray<hkVector4f> m_vertices;  // 10
-    hkArray<Triangle> m_triangles;   // 20
-};
-
-class hkIArchive {
-public:
-    void readArrayGeneric(void* buf, int elemSize, int arraySize);
-
-    hkInt32 read32()
-    {
-        hkInt32 i;
-        readArrayGeneric(&i, 4, 1);
-        return i;
-    }
-
-    char pad00[0x20];
-};
-
-class hkDisplaySerializeIStream : public hkIArchive {
-public:
-    void readGeometry(hkGeometry& g);
-    void readTriangle(hkGeometry::Triangle& t);
-    void readVectorArray(hkArray<hkVector4f>& v);
-};
-
-// src: PC_PDB_2019 0x141a94f90
-void hkDisplaySerializeIStream::readGeometry(hkGeometry& g)
-{
-    readVectorArray(g.m_vertices);
-    int numTriangles = read32();
-    for (int i = 0; i < numTriangles; i++) {
-        readTriangle(*g.m_triangles.expandBy(1));
-    }
-}
-}   // namespace f4m_141a94f90
-
 // @f4 0x141a95050
 // hkDisplaySerializeIStream::readVectorArray   hkdisplayserializeistream.cpp:66
 namespace f4m_141a95060 {
@@ -224,19 +177,6 @@ void hkDisplaySerializeIStream::readVectorArray(hkArray<hkVector4f, hkContainerH
     }
 }
 }   // namespace f4m_141a95060
-
-// @f4 0x141a959e0
-// hkDisplaySerializeIStream::readHash   hkdisplayserializeistream.cpp:309
-namespace f4m_141a959f0 {
-void hkIArchive_readArrayGeneric(void* self, void** out, int count, int flags);
-
-void hkDisplaySerializeIStream_readHash(void* self, void* dest)
-{
-    void* result;
-    hkIArchive_readArrayGeneric(self, &result, 8, 1);
-    *(void**)dest = result;
-}
-}   // namespace f4m_141a959f0
 
 // @f4 0x141a95a50
 // hkResource::getContents<hkMemoryMeshBody>   hkresource.inl:16

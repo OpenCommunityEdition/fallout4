@@ -755,35 +755,6 @@ ActionArray::ActionArray(XMVECTOR* apBuffer, unsigned auiEffectiveSize, unsigned
 }
 }   // namespace f4m_141ca97f0
 
-// @f4 0x141ca99f0
-// BSCurrent::ActionArray::~ActionArray   bscurrent.cpp:246
-namespace f4m_141ca9a00 {
-struct MemoryManager;
-extern MemoryManager DAT_1438cc980;
-extern int32_t DAT_1438cce00;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* allocation, bool aligned);
-
-struct AlignedBuffer
-{
-    void* allocation;
-
-    void BSCurrent_ActionArray_dtor();
-};
-
-void AlignedBuffer::BSCurrent_ActionArray_dtor()
-{
-    void* buffer = allocation;
-    if (buffer)
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(&DAT_1438cc980, buffer, true);
-    }
-}
-}   // namespace f4m_141ca9a00
-
 // @f4 0x141ca9a80
 // BSCurrent::ActionArray::Add   bscurrent.cpp:272
 namespace f4m_141ca9a90 {
@@ -1024,73 +995,6 @@ unsigned int BSCurrent::ActionArray::GetIndex(BSCurrent::Action* apAction) const
     return uiResult;
 }
 }   // namespace f4m_141ca9d00
-
-// @f4 0x141ca9d70
-// BSCurrent::ActionArray::GetFirstActionOfType   bscurrent.cpp:440
-namespace f4m_141ca9d80 {
-// Size of each BSCurrent::Action::TYPE in __m128 units (initialized data: { 3, 3, 4, 4 }).
-extern unsigned int BSCurrent_Action_Size[4];
-
-namespace BSCurrent {
-
-class Velocities {
-public:
-    __m128 vUnknown00;
-    __m128 vUnknown10;
-};
-
-class Action : public Velocities {
-public:
-    enum TYPE {
-    };
-
-    TYPE GetType() const {
-        float fW = ParamA.m128_f32[3];
-        return *reinterpret_cast<const TYPE*>(&fW);
-    }
-
-    unsigned int GetSize() const {
-        union {
-            float f;
-            TYPE e;
-        } kW;
-        kW.f = ParamA.m128_f32[3];
-        return BSCurrent_Action_Size[kW.e];
-    }
-
-    __m128 ParamA;
-};
-
-class ActionArray {
-public:
-    Action* GetFirstActionOfType(Action::TYPE aeType, Action* apStartAt) const;
-
-    Action* GetNext(Action* apAction) const {
-        __m128* pNext = reinterpret_cast<__m128*>(apAction) + apAction->GetSize();
-        return pNext < pBuffer + uiEffectiveSize ? reinterpret_cast<Action*>(pNext) : nullptr;
-    }
-
-    __m128* pBuffer;
-    unsigned int uiBufferSize;
-    unsigned int uiEffectiveSize;
-    unsigned int uiCount;
-};
-
-// src: PC_PDB_2019 0x141ca9d80
-Action* ActionArray::GetFirstActionOfType(Action::TYPE aeType, Action* apStartAt) const {
-    Action* pFound = nullptr;
-    Action* pAction = uiEffectiveSize ? (apStartAt ? apStartAt : reinterpret_cast<Action*>(pBuffer)) : nullptr;
-    while (!pFound && pAction) {
-        if (pAction->GetType() == aeType) {
-            pFound = pAction;
-        }
-        pAction = GetNext(pAction);
-    }
-    return pFound;
-}
-
-} // namespace BSCurrent
-}   // namespace f4m_141ca9d80
 
 // @f4 0x141ca9e00
 // BSCurrent::ActionArray::Remove   bscurrent.cpp:460

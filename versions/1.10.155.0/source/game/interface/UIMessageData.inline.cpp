@@ -145,6 +145,11 @@ template RefHandleUIData * std::unique_ptr<RefHandleUIData, std::default_delete<
 template TESFormUIData * std::unique_ptr<TESFormUIData, std::default_delete<TESFormUIData>>::release();
 
 #ifdef BETAVERSION
+template FaderData & mustDerefHelper::mustDerefT<std::unique_ptr<FaderData, std::default_delete<FaderData>>>(std::unique_ptr<FaderData, std::default_delete<FaderData>> const &, char const *);
+template DialogueMenuUtils::DialogueMessageData & mustDerefHelper::mustDerefT<std::unique_ptr<DialogueMenuUtils::DialogueMessageData, std::default_delete<DialogueMenuUtils::DialogueMessageData>>>(std::unique_ptr<DialogueMenuUtils::DialogueMessageData, std::default_delete<DialogueMenuUtils::DialogueMessageData>> const &, char const *);
+template LoadingMenuData & mustDerefHelper::mustDerefT<std::unique_ptr<LoadingMenuData, std::default_delete<LoadingMenuData>>>(std::unique_ptr<LoadingMenuData, std::default_delete<LoadingMenuData>> const &, char const *);
+template RefHandleUIData & mustDerefHelper::mustDerefT<std::unique_ptr<RefHandleUIData, std::default_delete<RefHandleUIData>>>(std::unique_ptr<RefHandleUIData, std::default_delete<RefHandleUIData>> const &, char const *);
+template TESFormUIData & mustDerefHelper::mustDerefT<std::unique_ptr<TESFormUIData, std::default_delete<TESFormUIData>>>(std::unique_ptr<TESFormUIData, std::default_delete<TESFormUIData>> const &, char const *);
 template DialogueMenuUtils::DialogueMessageData & mustDerefHelper::mustDerefT<DialogueMenuUtils::DialogueMessageData>(DialogueMenuUtils::DialogueMessageData *, char const *);
 template LoadingMenuData & mustDerefHelper::mustDerefT<LoadingMenuData>(LoadingMenuData *, char const *);
 template RefHandleUIData & mustDerefHelper::mustDerefT<RefHandleUIData>(RefHandleUIData *, char const *);

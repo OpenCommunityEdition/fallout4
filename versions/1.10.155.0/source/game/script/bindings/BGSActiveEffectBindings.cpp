@@ -9,7 +9,6 @@
 #undef BS_FILE
 #define BS_FILE "g:\\_f4\\code\\gamesln\\game\\script\\bindings\\BGSActiveEffectBindings.cpp"
 namespace GameScript { namespace { Actor *mem_ActiveMagicEffect_GetCasterActor(BSScript::IVirtualMachine *, unsigned int, ActiveEffect *); }}
-namespace GameScript { namespace { Actor *mem_ActiveMagicEffect_GetTargetActor(BSScript::IVirtualMachine *, unsigned int, ActiveEffect *); }}
 namespace GameScript { namespace { void mem_ActiveMagicEffect_StartObjectProfiling(BSScript::IVirtualMachine *, unsigned int, ActiveEffect *); }}
 namespace GameScript { namespace { void mem_ActiveMagicEffect_StopObjectProfiling(BSScript::IVirtualMachine *, unsigned int, ActiveEffect *); }}
 

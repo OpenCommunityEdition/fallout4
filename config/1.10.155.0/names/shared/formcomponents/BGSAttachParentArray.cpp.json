@@ -1,8 +1,5 @@
 {
 "2": {
-"??0AutoScrapBuffer@MemoryManager@f4m_140047620@@QEAA@_K0@Z": "??0AutoScrapBuffer@MemoryManager@@QEAA@_K0@Z",
-"??1AutoScrapBuffer@MemoryManager@f4m_140047620@@QEAA@XZ": "??1AutoScrapBuffer@MemoryManager@@QEAA@XZ",
-"?AddCompileIndex@TESForm@f4m_140047620@@SAXAEAIPEAVTESFile@2@@Z": "?AddCompileIndex@TESForm@@SAXAEAIPEAVTESFile@@@Z",
 "?BSCRC32_GenerateCRC@f4m_140046f80@@YAXAEAI_KI@Z": "?GenerateCRC@BSCRC32@@YAXAEAI_KI@Z",
 "?BSTArrayBase_ctor@f4m_140046f80@@YAXPEAUBSTArrayBase@@@Z": "??0BSTArrayBase@@QEAA@XZ",
 "?BSTArrayHeapAllocator_ctor@f4m_140046f80@@YAXPEAVBSTArrayHeapAllocator@@@Z": "??0BSTArrayHeapAllocator@@QEAA@XZ",
@@ -15,17 +12,10 @@
 "?DAT_1436cdf18@f4m_140046f80@@3UParentTable@1@A": "?AttachParentGroupArrayMap@?A0x453c331e@@3V?$BSTHashMap@PEBVBGSAttachParentArray@@PEAV?$BSTArray@U?$BSTTuple@PEAVBGSKeyword@@I@@VBSTArrayHeapAllocator@@@@UBSTDefaultScatterTable@@@@A+0x8",
 "?DAT_1438cc980@f4m_140046f80@@3VMemoryManager@1@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
 "?DAT_1438cce00@f4m_140046f80@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?GetChunkData@TESFile@f4m_140047620@@QEAA_NPEAXI@Z": "?GetChunkData@TESFile@@QEAA_NPEAXI@Z",
-"?GetFile@TESForm@f4m_140047620@@QEAAPEAVTESFile@2@H@Z": "?GetFile@TESForm@@QEBAPEAVTESFile@@H@Z",
-"?GetFormByNumericID@TESForm@f4m_140047620@@SAPEAV12@I@Z": "?GetFormByNumericID@TESForm@@SAPEAV1@I@Z",
-"?GetTESChunk@TESFile@f4m_140047620@@QEAA?AW4CHUNK_ID@2@XZ": "?GetTESChunk@TESFile@@QEAA?AW4CHUNK_ID@@XZ",
-"?Load@BGSAttachParentArray@f4m_140047620@@QEAAXPEAVTESFile@2@PEAVTESForm@2@@Z": "?Load@BGSAttachParentArray@@QEAAXPEAVTESFile@@PEAVTESForm@@@Z",
-"?LoadData@?$BGSTypedKeywordValueArray@$01@f4m_140047620@@QEAAXPEAVTESFile@2@PEAVTESForm@2@@Z": "?LoadData@?$BGSTypedKeywordValueArray@$01@@QEAAXPEAVTESFile@@PEAVTESForm@@@Z",
 "?MemoryManager_Allocate@f4m_140046f80@@YAPEAXPEAVMemoryManager@1@_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
 "?MemoryManager_Deallocate@f4m_140046f80@@YAXPEAVMemoryManager@1@PEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
 "?MemoryManager_UpdateInitState@f4m_140046f80@@YAXPEADPEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "?SetParentGroupNumber@BGSAttachParentArray@f4m_140046f80@@QEAAXPEAVBGSKeyword@2@I@Z": "?SetParentGroupNumber@BGSAttachParentArray@@QEAAXPEAVBGSKeyword@@I@Z",
-"?SetParentGroupNumber@BGSAttachParentArray@f4m_140047620@@QEAAXPEAVBGSKeyword@2@I@Z": "?SetParentGroupNumber@BGSAttachParentArray@@QEAAXPEAVBGSKeyword@@I@Z",
 "DAT_1438cc980": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
 "DAT_1438cce00": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA"
 },

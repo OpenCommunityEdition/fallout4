@@ -5,20 +5,6 @@
 "?createSkeletonFromPhysicsSystem@hknpRagdollUtils@f4m_1419c2eb0@@YAPEAVhkaSkeleton@2@PEBVhknpPhysicsSystemData@2@@Z": "?createSkeletonFromPhysicsSystem@hknpRagdollUtils@@YAPEAVhkaSkeleton@@PEBVhknpPhysicsSystemData@@@Z",
 "?hkError_messageWarning@f4m_1419c3930@@YAHHPEBD0H@Z": "?messageWarning@hkError@@SAHHPEBD0H@Z"
 },
-"3": {
-"??0hknpBodyCinfo@f4m_1419c2220@@QEAA@AEBU01@@Z": "??0hknpBodyCinfo@@QEAA@AEBU0@@Z",
-"??4hknpBodyCinfo@f4m_1419c2220@@QEAAAEAU01@AEBU01@@Z": "??4hknpBodyCinfo@@QEAAAEAU0@AEBU0@@Z",
-"??4hknpConstraintCinfo@f4m_1419c2220@@QEAAAEAV01@AEBV01@@Z": "??4hknpConstraintCinfo@@QEAAAEAV0@AEBV0@@Z",
-"?DAT_142db94f8@f4m_1419c2220@@3QBDB": "??_C@_01BJJEKLCA@?$CC?$AA@",
-"?DAT_142de9d90@f4m_1419c2220@@3QBDB": "??_C@_0EF@PJNALCHJ@Cyclic?5constraint?5graph?5detected@",
-"?DAT_142de9dd8@f4m_1419c2220@@3QBDB": "??_C@_0CC@PLGFOBLH@RagdollUtils?2hknpRagdollUtils?4cp@",
-"?DAT_142de9e00@f4m_1419c2220@@3QBDB": "??_C@_0CO@OCCHGCMA@A?5body?5has?5been?5dropped?5from?5Phy@",
-"?DAT_142de9e30@f4m_1419c2220@@3QBDB": "??_C@_0DA@ENCEFCCO@?5bodies?5have?5been?5dropped?5from?5P@",
-"?collapse@hknpPhysicsSystemData@f4m_1419c2220@@QEAAXXZ": "?collapse@hknpPhysicsSystemData@@QEAAXXZ",
-"?hkError_messageWarning@f4m_1419c2220@@YAHHPEBD0H@Z": "?messageWarning@hkError@@SAHHPEBD0H@Z",
-"?hkQueue_ctor@f4m_1419c2220@@YAXPEAX@Z": "??0?$hkQueue@PEBUConstraintTreeNode@?A0x18985531@hknpRagdollUtils@@@@QEAA@XZ",
-"?reorderPhysicsSystem@hknpRagdollUtils@f4m_1419c2220@@YA?AVhkBool@@PEAVhknpPhysicsSystemData@2@_N@Z": "?reorderPhysicsSystem@hknpRagdollUtils@@YA?AVhkBool@@PEAVhknpPhysicsSystemData@@_N@Z"
-},
 "4": {
 "?hknpRagdollUtils_optimizeInertiaOfConstraintTreeRecursive@f4m_1419c3ef0@@YA?AVhkSimdFloat32@@PEAVhknpPhysicsSystemData@1@PEAUConstraintTreeNode@?A0x@hknpRagdollUtils@1@AEBV2@@Z": "?optimizeInertiaOfConstraintTreeRecursive@?A0x18985531@hknpRagdollUtils@@YA?AVhkSimdFloat32@@PEAVhknpPhysicsSystemData@@PEAUConstraintTreeNode@12@AEBV3@@Z"
 },

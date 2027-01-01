@@ -110,34 +110,6 @@ namespace
 }
 }   // namespace f4m_142007c40
 
-// @f4 0x142007f40
-// `anonymous namespace'::UnwrapForNoYawLimit   bsdirectatmodifierutils.cpp:179
-namespace f4m_142007f50 {
-class hkBool {
-public:
-    char m_bool;
-};
-
-class BSDirectAtModifier {
-public:
-    char pad00[0xc4];
-    float m_headingOffset;
-};
-
-namespace BSCustomUtils {
-    void Wrap(float& value, float minVal, float maxVal);
-}
-
-namespace {
-// src: PC_PDB_2019 0x142007f50
-void UnwrapForNoYawLimit(BSDirectAtModifier& arMod, hkBool aWasWrapped) {
-    if (aWasWrapped.m_bool) {
-        BSCustomUtils::Wrap(arMod.m_headingOffset, -3.1415927f, 3.1415927f);
-    }
-}
-}
-}   // namespace f4m_142007f50
-
 // @f4 0x142007f70
 // `anonymous namespace'::ApplySourceWSCounterAct   bsdirectatmodifierutils.cpp:196
 namespace f4m_142007f80 {
@@ -313,42 +285,6 @@ int ApplyHeuristics_f(__int64 a0, unsigned char a1, float a2, float a3)
     return (int)((int)(t1006));
 }
 }   // namespace f4m_142008190
-
-// @f4 0x142008990
-// `anonymous namespace'::SetOutputVariables   bsdirectatmodifierutils.cpp:367
-namespace f4m_1420089a0 {
-extern float DAT_142c49190;
-
-float BSCustomUtils_ComputeYawOffsetBetweenVectors(void* a, void* b);
-float BSCustomUtils_ComputePitchOffsetBetweenVectors(void* a, void* b);
-
-struct State_1420089a0
-{
-    uint8_t unk00[0x5e];
-    uint8_t flag;              
-    uint8_t unk5f[0xb4 - 0x5f];
-    float x;                   
-    float y;                   
-    uint8_t unkbc[0xc4 - 0xbc];
-    float srcX;                
-    float srcY;                
-};
-
-void SetOutputVariables_f(void* a, void* b, State_1420089a0* state)
-{
-    state->x = state->srcX;
-    state->y = state->srcY;
-
-    if (state->flag)
-    {
-        float dx = BSCustomUtils_ComputeYawOffsetBetweenVectors(b, a);
-        dx = -dx;
-        float dy = BSCustomUtils_ComputePitchOffsetBetweenVectors(b, a);
-        state->x = state->x - dx;
-        state->y = state->y - dy;
-    }
-}
-}   // namespace f4m_1420089a0
 
 // @f4 0x142b14e70
 // `anonymous namespace'::`dynamic initializer for 'CharacterFwd''   bsdirectatmodifierutils.cpp:26

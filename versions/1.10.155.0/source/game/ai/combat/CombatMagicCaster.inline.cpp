@@ -25,7 +25,6 @@ class __declspec(dllexport) CombatMagicEffectDataManager;
 class __declspec(dllexport) CombatMagicCasterReanimate;
 class __declspec(dllexport) CombatAimController;
 class __declspec(dllexport) CombatMagicItemData;
-class __declspec(dllexport) CombatState;
 
 #include "bsanimation/animationspeedinformation.h"
 #include "bsanimation/bshkbhkxdb.h"
@@ -1596,6 +1595,7 @@ template CombatMagicEffectDataManager *& BSTSingletonSDMBase<BSTSDMTraits<Combat
 template unsigned __int64 const & BSTScatterTableDefaultKVStorage<unsigned __int64, CombatMagicEffectData *>::QKey() const;
 template unsigned __int64 const & BSTScatterTableEntry<unsigned __int64, CombatMagicEffectData *, ::BSTScatterTableDefaultKVStorage>::QKey() const;
 template struct Emit<const NiPointer<Actor> & (CombatMagicItemData::*)() const, &CombatMagicItemData::QTarget>;
+template struct Emit<bool (CombatState::*)() const, &CombatState::QTargetDetected>;
 template BSTScatterTableEntry<unsigned __int64, CombatMagicEffectData *, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64, CombatMagicEffectData *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, CombatMagicEffectData *, ::BSTScatterTableDefaultKVStorage>>, 8>>::QTerminatorAddr();
 template struct Emit<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > (CombatThreat::*)() const, &CombatThreat::QThreatRef>;
 template CombatMagicEffectData *const & BSTScatterTableDefaultKVStorage<unsigned __int64, CombatMagicEffectData *>::QValue() const;
@@ -1676,5 +1676,4 @@ template bool BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64, Comb
 template bool BSTHashMapBase<BSTHashMapTraits<unsigned __int64, CombatMagicEffectData *, BSTDefaultScatterTable<unsigned __int64, CombatMagicEffectData *>>>::QContainsKey(unsigned __int64 const &) const;
 template bool BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64, CombatMagicEffectData *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, CombatMagicEffectData *, ::BSTScatterTableDefaultKVStorage>>, 8>>::QContainsKey(BSTScatterTableEntry<unsigned __int64, CombatMagicEffectData *, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, unsigned __int64 const &) const;
 template bool BSTScatterTableBase<BSTScatterTableTraits<unsigned __int64, CombatMagicEffectData *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, CombatMagicEffectData *, ::BSTScatterTableDefaultKVStorage>>, 8>>::QContainsKeyImpl(unsigned __int64 const &) const;
-template struct Emit<bool (CombatState::*)() const, &CombatState::QTargetDetected>;
 #endif

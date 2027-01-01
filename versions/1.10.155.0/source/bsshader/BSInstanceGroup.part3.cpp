@@ -414,56 +414,6 @@ extern "C" void BSInstanceGroup_Remove(Cls_1428a1ca0* self, void* item)
 }
 }   // namespace f4m_1428a1ca0
 
-// @f4 0x1428a1d40
-// BSInstanceGroup::RemoveAll   bsinstancegroup.cpp:265
-namespace f4m_1428a1d50 {
-extern "C" void BSTArrayHeapAllocator_Deallocate(void* block);
-
-struct BSInstanceGeomArray
-{
-    void** data;
-    uint8_t pad08[8];
-    uint32_t count;
-};
-
-class BSGeometry
-{
-public:
-    uint8_t pad00[0x108];
-    uint64_t flags;
-};
-
-class BSInstanceGroup
-{
-public:
-    uint8_t pad00[0x160];
-    BSInstanceGeomArray kGeomArray;
-};
-
-// src: PC_PDB_2019 0x1428a1d50
-void BSInstanceGroup_RemoveAll(BSInstanceGroup* self)
-{
-    uint32_t index = 0;
-    if (index < self->kGeomArray.count)
-    {
-        const uint64_t mask = 0xfffffff7ffffffffULL;
-        do
-        {
-            BSGeometry* geom = (BSGeometry*)self->kGeomArray.data[index];
-            if (geom)
-                geom->flags &= mask;
-            ++index;
-        } while (index < self->kGeomArray.count);
-    }
-    BSInstanceGeomArray* array = &self->kGeomArray;
-    if (array->data)
-    {
-        BSTArrayHeapAllocator_Deallocate(array);
-        array->count = 0;
-    }
-}
-}   // namespace f4m_1428a1d50
-
 // @f4 0x1428a1db0
 // BSInstanceGroup::GetRenderPasses   bsinstancegroup.cpp:278
 namespace f4m_1428a1dc0 {

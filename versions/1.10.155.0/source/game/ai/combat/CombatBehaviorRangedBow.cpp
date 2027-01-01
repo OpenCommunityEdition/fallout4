@@ -58,6 +58,10 @@ void CombatBehaviorContextBow::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
     CombatObject::Load(apLoadGameBuffer, spAimController);
 }
 
+void CombatBehaviorBowAttack::Exit() {
+    GetContext()->LowerBow();
+}
+
 void CombatBehaviorBowAttack::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) const {
     HoldBowTimer.SaveGame(apSaveGameBuffer);
     BowDrawnTimeStamp.SaveGame(apSaveGameBuffer);

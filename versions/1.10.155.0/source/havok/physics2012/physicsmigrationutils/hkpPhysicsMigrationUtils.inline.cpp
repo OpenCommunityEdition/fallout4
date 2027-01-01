@@ -5,8 +5,11 @@ class __declspec(dllexport) hknpBreakableConstraintData;
 class __declspec(dllexport) hknpMalleableConstraintData;
 class __declspec(dllexport) hknpPhysicsSceneData;
 class __declspec(dllexport) hknpStaticCompoundShape;
-class __declspec(dllexport) hkpBoxShape;
+class __declspec(dllexport) hkpCollidable;
 class __declspec(dllexport) hkpConvexTranslateShape;
+class __declspec(dllexport) hkpRigidBody;
+class __declspec(dllexport) hkpConstraintInstance;
+class __declspec(dllexport) hkpBoxShape;
 
 #include <xmmintrin.h>
 #include "havok/common/base/container/array/hkarray.h"
@@ -14,6 +17,7 @@ class __declspec(dllexport) hkpConvexTranslateShape;
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/container/pointermap/hkpointermap.h"
 #include "havok/common/base/math/functions/hkmathfuncs.h"
+#include "havok/common/base/math/qstransform/hkqstransformf.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/object/hkreferencedobject.h"
 #include "havok/common/base/types/hkbasetypes.h"
@@ -40,7 +44,6 @@ class __declspec(dllexport) hkpConvexTranslateShape;
 #include "havok/source/common/base/types/geometry/localframe/hklocalframe.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/types/hkrefptr.h"
-#include "havok/source/common/base/types/properties/hksimpleproperty.h"
 #include "havok/source/common/serialize/util/hkrootlevelcontainer.h"
 #include "havok/source/physics/physics/collide/shape/composite/compound/hknpshapeinstance.h"
 #include "havok/source/physics/physics/collide/shape/composite/compound/static/hknpstaticcompoundshape.h"
@@ -97,7 +100,7 @@ template hkResourceContainer *& hkArrayBase<hkResourceContainer *>::operator[](i
 template hkResourceHandle *& hkArrayBase<hkResourceHandle *>::operator[](int);
 template hkpConstraintInstance *const & hkArrayBase<hkpConstraintInstance *>::operator[](int) const;
 
-
+template hkpRigidBody *const & hkArrayBase<hkpRigidBody *>::operator[](int) const;
 
 template hknpShapeInstance & hkArrayBase<hknpShapeInstance>::operator[](int);
 template hkRootLevelContainer::NamedVariant & hkArrayBase<hkRootLevelContainer::NamedVariant>::operator[](int);
@@ -123,20 +126,26 @@ template int hkArrayBase<hkResourceContainer *>::getCapacity() const;
 template int hkArrayBase<hkResourceHandle *>::getCapacity() const;
 template int hkArrayBase<hkRefPtr<hknpPhysicsSystemData>>::getCapacity() const;
 template int hkArrayBase<hkRootLevelContainer::NamedVariant>::getCapacity() const;
+
+
 template struct Emit<const char * (hkRootLevelContainer::NamedVariant::*)() const, &hkRootLevelContainer::NamedVariant::getName>;
 template struct Emit<void * (hkRootLevelContainer::NamedVariant::*)() const, &hkRootLevelContainer::NamedVariant::getObject>;
+
+
+
 template int hkArrayBase<char>::getSize() const;
 template int hkArrayBase<hkResourceContainer *>::getSize() const;
 template int hkArrayBase<hkResourceHandle *>::getSize() const;
 template int hkArrayBase<hkpConstraintInstance *>::getSize() const;
 
-
+template int hkArrayBase<hkpRigidBody *>::getSize() const;
 
 template int hkArrayBase<hkRootLevelContainer::NamedVariant>::getSize() const;
 
+template hknpShape * hkPointerMap<hkpShape const *, hknpShape *, hkContainerHeapAllocator>::getWithDefault(hkpShape const *, hknpShape *) const;
 template hkBool hkPointerMap<hkpShape const *, hknpShape *, hkContainerHeapAllocator>::hasKey(hkpShape const *) const;
-
-
+template int hkArrayBase<hkpRigidBody *>::indexOf(hkpRigidBody *const &, int, int) const;
+template unsigned int hkPointerMap<hkpShape const *, hknpShape *, hkContainerHeapAllocator>::insert(hkpShape const *, hknpShape *);
 template void hkArray<hkResourceHandle *, hkContainerHeapAllocator>::pushBack(hkResourceHandle *const &);
 template void hkArray<hknpShapeInstance, hkContainerTempAllocator>::pushBack(hknpShapeInstance const &);
 template hkResult hkPointerMap<hkpShape const *, hknpShape *, hkContainerHeapAllocator>::remove(hkpShape const *);

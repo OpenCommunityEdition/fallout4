@@ -12,9 +12,42 @@
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
+#include "gamebryo/corelibs/nisystem/nibinarystream.h"
 
 #undef BS_FILE
 #define BS_FILE "NiCollisionData.cpp"
+
+NiCollisionData::NiCollisionData(NiAVObject *pkSceneObject) : NiCollisionObject(pkSceneObject), m_pkWorldVertex(0), m_pkWorldNormal(0),
+    m_bWorldVerticesNeedUpdate(false), m_bWorldNormalsNeedUpdate(false) {
+    m_kLocalVelocity = NiPoint3::ZERO;
+    m_kWorldVelocity = NiPoint3::ZERO;
+    m_pkModelABV = 0;
+    m_pkWorldABV = 0;
+    m_pkOBBRoot = 0;
+    m_usNumVertices = 0;
+    m_usNumTriangles = 0;
+    m_pfnCollideCallback = 0;
+    m_pvCollideCallbackData = 0;
+    m_bAuxCallbacks = false;
+    m_ePropagationMode = PROPAGATE_ALWAYS;
+    m_eCollisionMode = NOTEST;
+}
+
+NiCollisionData::NiCollisionData() : NiCollisionObject(0), m_pkWorldVertex(0), m_pkWorldNormal(0), m_bWorldVerticesNeedUpdate(false),
+    m_bWorldNormalsNeedUpdate(false) {
+    m_kLocalVelocity = NiPoint3::ZERO;
+    m_kWorldVelocity = NiPoint3::ZERO;
+    m_pkModelABV = 0;
+    m_pkWorldABV = 0;
+    m_pkOBBRoot = 0;
+    m_usNumVertices = 0;
+    m_usNumTriangles = 0;
+    m_pfnCollideCallback = 0;
+    m_pvCollideCallbackData = 0;
+    m_bAuxCallbacks = false;
+    m_ePropagationMode = PROPAGATE_ALWAYS;
+    m_eCollisionMode = NOTEST;
+}
 
 void NiCollisionData::SetSceneGraphObject(NiAVObject *pkSceneObject) {
     NiCollisionObject::SetSceneGraphObject(pkSceneObject);
@@ -32,12 +65,6 @@ NiNode *NiCollisionData::FindAncestorWithCollisionData(NiAVObject *pkObj) {
 }
 
 void NiCollisionData::CreateOBB(int) {
-}
-
-void NiCollisionData::DestroyOBB() {
-    if (m_pkOBBRoot)
-        delete m_pkOBBRoot;
-    m_pkOBBRoot = 0;
 }
 
 void NiCollisionData::SetModelSpaceABV(NiBoundingVolume *pkBV) {
@@ -108,6 +135,17 @@ bool NiCollisionData::GetWorldTriangle(unsigned short, NiPoint3 *&, NiPoint3 *&,
     return false;
 }
 
+NiObject *NiCollisionData::CreateClone(NiCloningProcess &kCloning) {
+    AutoMemContext tempMemContext(MC_GB_SYSTEM, true, BS_FILE, 711);
+    NiCollisionData *pkObject = new NiCollisionData;
+    NiCollisionObject::CopyMembers(pkObject, kCloning);
+    pkObject->m_ePropagationMode = m_ePropagationMode;
+    pkObject->m_eCollisionMode = m_eCollisionMode;
+    if (m_pkModelABV)
+        pkObject->SetModelSpaceABV(m_pkModelABV->Clone());
+    return pkObject;
+}
+
 void NiCollisionData::CopyMembers(NiCollisionData *pkDest, NiCloningProcess &kCloning) {
     NiCollisionObject::CopyMembers(pkDest, kCloning);
     pkDest->m_ePropagationMode = m_ePropagationMode;
@@ -134,6 +172,21 @@ NiObject *Create() {
 NiObject *NiCollisionData::CreateObject() {
     AutoMemContext tempMemContext7(MC_GB_SYSTEM, false, __FILE__, __LINE__);
     return new NiCollisionData;
+}
+
+void NiCollisionData::LoadBinary(NiStream &kStream) {
+    NiCollisionObject::LoadBinary(kStream);
+    NiBinaryStream *input = &kStream.Istr();
+    NiStreamLoadEnum(kStream, m_ePropagationMode);
+    NiBinaryStream *pBinaryStream = &kStream.Istr();
+    NiStreamLoadEnum(kStream, m_eCollisionMode);
+    bool hasBound;
+    NiBinaryStream *otherInput = &kStream.Istr();
+    NiStreamLoadBinary(kStream, hasBound);
+    if (hasBound) {
+        m_pkModelABV = NiBoundingVolume::CreateFromStream(kStream);
+        m_pkWorldABV = m_pkModelABV->Create();
+    }
 }
 
 void NiCollisionData::LinkObject(NiStream &kStream) {

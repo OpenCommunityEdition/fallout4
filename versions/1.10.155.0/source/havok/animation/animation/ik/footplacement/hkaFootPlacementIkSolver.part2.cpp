@@ -3,45 +3,6 @@
 #include "hkPlanarPrelude.h"
 #include <math.h>
 
-// @f4 0x14171ec50
-// hkaFootPlacementIkSolver::hkaFootPlacementIkSolver   hkafootplacementiksolver.cpp:64
-#pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-namespace f4m_14171ec60 {
-#define HK_DISABLE_MATH_CONSTRUCTORS
-class hkaSkeleton;
-class hkaFootPlacementIkSolver : public hkReferencedObject {
-public:
-    struct Setup {
-        const hkaSkeleton* m_skeleton;
-        short m_hipIndex, m_kneeIndex, m_ankleIndex;
-        hkVector4f m_kneeAxisLS, m_footEndLS, m_worldUpDirectionWS, m_modelUpDirectionMS;
-        float m_originalGroundHeightMS, m_footPlantedAnkleHeightMS, m_footRaisedAnkleHeightMS;
-        float m_maxAnkleHeightMS, m_minAnkleHeightMS, m_cosineMaxKneeAngle, m_cosineMinKneeAngle;
-        float m_raycastDistanceUp, m_raycastDistanceDown;
-        bool m_useFootLocking;
-    };
-    Setup m_setup;
-    float m_currentWeight, m_previousGroundHeightWS;
-    hkVector4f m_previousGroundNormalWS;
-    float m_previousVerticalDisplacement;
-    hkBool m_isFootLocked;
-    hkVector4f m_lockedFootPositionInWS;
-    float m_footLockUnlockFactor;
-    hkBool m_firstTime;
-    hkVector4f m_footUnlockingOffset;
-    hkaFootPlacementIkSolver(const Setup& setup);
-    virtual ~hkaFootPlacementIkSolver();
-};
-// src: PC_PDB_2019 0x14171ec60
-hkaFootPlacementIkSolver::hkaFootPlacementIkSolver(const Setup& setup)
-    : m_setup(setup), m_currentWeight(0), m_previousGroundHeightWS(0),
-      m_previousGroundNormalWS(setup.m_worldUpDirectionWS), m_previousVerticalDisplacement(0), m_isFootLocked(false),
-      m_lockedFootPositionInWS(hkVector4f::getZero()), m_footLockUnlockFactor(0), m_firstTime(true),
-      m_footUnlockingOffset(hkVector4f::getZero())
-{}
-}   // namespace f4m_14171ec60
-#pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-
 // @f4 0x14171f9e0
 // hkaFootPlacementIkSolver::castFoot   hkafootplacementiksolver.cpp:515
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")

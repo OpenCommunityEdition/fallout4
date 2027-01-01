@@ -1,16 +1,15 @@
 #include <string.h>
-#include "bscore/bscoretypes.h"
 #include "bscore/bsscraparray.h"
-#include "bscore/bstarray.h"
 #include "bscore/win32/bsmemoryutility_win32.inl"
+#include "game/ai/actor.h"
 #include "shared/extradata/extradataobjects.h"
 #include "shared/extradata/teleportdata.h"
-#include "shared/formcomponents/tesform.h"
 #include "shared/misc/bgsinventoryitem.h"
+#include "shared/misc/bgsinventorylist.h"
+#include "shared/tesforms/gameplay/bgsdefaultobjectmanager.h"
 #include "shared/tesforms/objects/doorlock.h"
 #include "shared/tesforms/objects/doorlock.local.h"
 #include "shared/tesforms/objects/teskey.h"
-#include "shared/tesforms/objects/tesobject.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
 
 DoorLock::DoorLock() {
@@ -23,6 +22,16 @@ DoorLock::DoorLock() {
     pOwnershipForm = 0;
     pOwnershipGlobal = 0;
     iOwnershipRank = -1;
+}
+
+DoorLock &DoorLock::operator=(const DoorLock &aDoorLock) {
+    pDoorCell = aDoorLock.pDoorCell;
+    pTeleportDoorCell = aDoorLock.pTeleportDoorCell;
+    pOwnershipForm = aDoorLock.pOwnershipForm;
+    iOwnershipRank = aDoorLock.iOwnershipRank;
+    pOwnershipGlobal = aDoorLock.pOwnershipGlobal;
+    LockData = aDoorLock.LockData;
+    return *this;
 }
 
 void DoorLock::SetFromDoorRef(TESObjectREFR *apDoorRef) {
@@ -49,8 +58,32 @@ bool DoorLock::IsLocked() const {
     return (LockData.cFlags & 1) != 0;
 }
 
-ActorLockData::ActorLockData() : pActorBase(0), pKey1(0), pKey2(0), pOtherKeysA(0), cOtherKeyCount(0), bHasLockPick(false),
-                             bIsAlarmed(false), bIsGuard(false) {}
+ActorLockData::ActorLockData(Actor *apActor)
+    : pActorBase(apActor->GetActorBase()),
+      pKey1(nullptr),
+      pKey2(nullptr),
+      pOtherKeysA(nullptr),
+      cOtherKeyCount(0),
+      bHasLockPick(false),
+      bIsAlarmed(apActor->IsAlarmed()),
+      bIsGuard(apActor->IsActoraGuard()) {
+    GatherKeysFunctor gatherKeys;
+    apActor->ForEachInventoryItem(gatherKeys);
+    const BSScrapArray<TESKey *> &keysA = gatherKeys.QKeyData();
+    switch (keysA.QSize()) {
+    case 0:
+        break;
+    default:
+        cOtherKeyCount = static_cast<unsigned char>(keysA.QSize() - 2);
+        pOtherKeysA = new TESKey *[cOtherKeyCount];
+        memcpy_s(pOtherKeysA, cOtherKeyCount * sizeof(TESKey *), &keysA[2], cOtherKeyCount * sizeof(TESKey *));
+    case 2:
+        pKey2 = keysA[1];
+    case 1:
+        pKey1 = keysA[0];
+        break;
+    }
+}
 
 ActorLockData::ActorLockData(const ActorLockData &aData) : pActorBase(aData.pActorBase), pKey1(aData.pKey1), pKey2(aData.pKey2),
     cOtherKeyCount(aData.cOtherKeyCount) {
@@ -65,12 +98,31 @@ ActorLockData::ActorLockData(const ActorLockData &aData) : pActorBase(aData.pAct
     bIsGuard = aData.bIsGuard;
 }
 
+bool ActorLockData::HasKey(TESKey *apKey) const {
+    bool bretval = apKey == pKey1 || apKey == pKey2;
+    if (!bretval && pOtherKeysA) {
+        for (unsigned int i = 0; i < cOtherKeyCount; ++i) {
+            if (pOtherKeysA[i] == apKey) {
+                bretval = true;
+                i = cOtherKeyCount;
+            }
+        }
+    }
+    return bretval;
+}
+
+GatherKeysFunctor::GatherKeysFunctor()
+    : AllKeysA(2), bHasLockpick(false) {
+    pLockpick = BGSDefaultObjectManager::GetDefaultObject(DO_LOCKPICK);
+}
+
 BSContainer::ForEachResult GatherKeysFunctor::operator()(const BGSInventoryItem &arItem) {
-    if (arItem.QObject()) {
-        if (arItem.QObject() == pLockpick)
+    TESBoundObject *pobject = arItem.QObject();
+    if (pobject) {
+        if (pobject == pLockpick)
             bHasLockpick = true;
-        else if (arItem.QObject()->GetFormTypeAsChar() == 47)
-            AllKeysA.Add(static_cast<TESKey *>(arItem.QObject()));
+        else if (pobject->GetFormType() == KEYM_ID)
+            AllKeysA.Add(static_cast<TESKey *>(pobject));
     }
     return BSContainer::Continue;
 }

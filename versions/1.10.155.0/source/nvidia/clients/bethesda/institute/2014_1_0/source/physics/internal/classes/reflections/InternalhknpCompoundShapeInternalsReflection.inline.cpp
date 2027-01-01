@@ -27,13 +27,13 @@ class __declspec(dllexport) hkBaseObject;
 #include "havok/geometry/internal/datastructures/statictree/hkcdstatictreecodecs.h"
 #include "havok/geometry/internal/datastructures/statictree/hkcdstatictreestorages.h"
 #include "havok/physics/internal/collide/shape/composite/compound/hknpcompoundshapeinternals.h"
+#include "havok/physics/physics/collide/query/dispatcher/hknpcollisionquerydispatcher.h"
 #include "havok/physics/physics/collide/shape/composite/compound/hknpcompoundshape.h"
 #include "havok/physics/physics/collide/shape/hknpshapekeymask.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/physics/physics/collide/shape/composite/compound/hknpcompoundshape.h"
 #include "havok/source/physics/physics/collide/shape/hknpshapekeymask.h"
 #include "havok/common/base/object/hkbaseobject.h"
-#include "havok/physics/physics/collide/query/dispatcher/hknpcollisionquerydispatcher.h"
 
 __m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
 __m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;

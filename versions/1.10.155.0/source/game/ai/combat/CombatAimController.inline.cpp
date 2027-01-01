@@ -11,7 +11,6 @@ class __declspec(dllexport) CombatTrackTargetAimController;
 class __declspec(dllexport) CombatTargetPtr;
 class __declspec(dllexport) BGSLoadGameBuffer;
 class __declspec(dllexport) CombatInventory;
-class __declspec(dllexport) CombatState;
 class __declspec(dllexport) BGSSaveGameBuffer;
 #ifdef BETAVERSION
 class __declspec(dllexport) AITimeStamp;
@@ -43,8 +42,8 @@ class __declspec(dllexport) AITimer;
 #include "game/ai/combat/combatmathutilities.h"
 #include "game/ai/combat/combatobject.h"
 #include "game/ai/combat/combatstate.h"
-#include "game/ai/combat/combatthreatmap.h"
 #include "game/ai/combat/combatutilities.h"
+#include "game/gameenums.h"
 #include "game/savegame/buffers/bgsloadgamebuffer.h"
 #include "game/savegame/buffers/bgssavegamebuffer.h"
 #include "gamebryo/corelibs/nimain/nipoint2.h"
@@ -182,6 +181,11 @@ template void BSTDerivedCreator<CombatTrackTargetAimController, CombatObjectBase
 template void BSTArray<CombatProjectileDebugData::ProjectileData *, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 template void BSTArray<BSTTuple<NiPoint3, NiPoint3>, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 template struct Emit<CombatHandlePtrProxy<Actor> (CombatAimController::*)() const, &CombatAimController::GetAttacker>;
+template struct Emit<bool (CombatState::*)() const, &CombatState::QTargetInvestigated>;
+template struct Emit<ACTOR_LOS_LOCATION (CombatState::*)() const, &CombatState::QTargetLOSLocation>;
+template struct Emit<const NiPoint3 & (CombatState::*)() const, &CombatState::QTargetLastSeenLocation>;
+template struct Emit<const NiPoint3 & (CombatState::*)() const, &CombatState::QTargetLastVisibleLocation>;
+template struct Emit<bool (CombatState::*)() const, &CombatState::QTargetSuspected>;
 template bool BSTArray<CombatProjectileDebugData::ProjectileData *, BSTArrayHeapAllocator>::SetSize(unsigned int);
 template bool BSTArray<BSTTuple<NiPoint3, NiPoint3>, BSTArrayHeapAllocator>::SetSize(unsigned int);
 template BSTArrayIterator<CombatProjectileDebugData::ProjectileData *> BSTArray<CombatProjectileDebugData::ProjectileData *, BSTArrayHeapAllocator>::begin();
@@ -234,10 +238,6 @@ template BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 
 template void BSTScatterTableKernel<BSTScatterTableTraits<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatProjectileDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatProjectileDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::InitializeTable(BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatProjectileDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage> *);
 template void BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatProjectileDebugData>>, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 template struct Emit<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > (CombatProjectileDebugData::*)() const, &CombatProjectileDebugData::QTarget>;
-template struct Emit<bool (CombatState::*)() const, &CombatState::QTargetInvestigated>;
-template struct Emit<const NiPoint3 & (CombatState::*)() const, &CombatState::QTargetLastSeenLocation>;
-template struct Emit<const NiPoint3 & (CombatState::*)() const, &CombatState::QTargetLastVisibleLocation>;
-template struct Emit<bool (CombatState::*)() const, &CombatState::QTargetSuspected>;
 template void BSTScatterTableBase<BSTScatterTableTraits<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatProjectileDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatProjectileDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::Rehash();
 template void BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatProjectileDebugData>>, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 template bool BSTHashMapBase<BSTHashMapTraits<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatProjectileDebugData>>, BSTArrayHeapAllocator> *, BSTDefaultScatterTable<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatProjectileDebugData>>, BSTArrayHeapAllocator> *>>>::SetAt(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> const &, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatProjectileDebugData>>, BSTArrayHeapAllocator> *const &);

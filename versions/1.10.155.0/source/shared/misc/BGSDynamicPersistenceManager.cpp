@@ -13,6 +13,12 @@
 extern IOManager *pIOManager;
 namespace { extern BSSpinLock PromoteLock; }
 
+namespace {
+
+BSSpinLock PromoteLock;
+
+}  // namespace
+
 QueuedPromoteReferencesTask::~QueuedPromoteReferencesTask() {}
 
 void QueuedPromoteReferencesTask::AddReference(const UnloadedRefData &arUnloadedRefData) {
@@ -29,6 +35,8 @@ namespace {
 
 QueuedDemote::QueuedDemote(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ahActor, TESForm *apOwner) : hActor(ahActor),
                            pOwner(apOwner) {}
+
+BSTArray<QueuedDemote, BSTArrayHeapAllocator> QueuedActorDemoteA;
 
 }  // namespace
 

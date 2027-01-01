@@ -47,6 +47,14 @@ void NiLinRotKey::FillDerivedVals(NiAnimationKey *pkKeys, unsigned int uiNumKeys
     NiRotKey::FillDerivedVals(pkKeys, uiNumKeys, ucSize);
 }
 
+void NiLinRotKey::Copy(NiAnimationKey *pkNewKey, const NiAnimationKey *pkOrigKey) {
+    pkNewKey->SetTime(pkOrigKey->GetTime());
+    pkNewKey[1].SetTime(pkOrigKey[1].GetTime());
+    pkNewKey[2].SetTime(pkOrigKey[2].GetTime());
+    pkNewKey[3].SetTime(pkOrigKey[3].GetTime());
+    pkNewKey[4].SetTime(pkOrigKey[4].GetTime());
+}
+
 void NiLinRotKey::DeleteArray(NiAnimationKey *pkKeyArray) {
     if (pkKeyArray) {
         NiAnimationKey *rbx = &pkKeyArray[-1];
@@ -57,6 +65,13 @@ void NiLinRotKey::DeleteArray(NiAnimationKey *pkKeyArray) {
 void NiLinRotKey::Interpolate(float fTime, const NiAnimationKey *pKey0, const NiAnimationKey *pKey1, void *pResult) {
     static_cast<NiQuaternion *>(pResult)->Slerp(fTime, static_cast<const NiLinRotKey *>(pKey0)->GetQuaternion(),
         static_cast<const NiLinRotKey *>(pKey1)->GetQuaternion());
+}
+
+NiAnimationKey *NiLinRotKey::CreateFromStream(NiStream &stream, unsigned int uiNumKeys) {
+    NiLinRotKey *pkLinRotKeys = new NiLinRotKey[uiNumKeys];
+    for (unsigned int ui = 0; ui < uiNumKeys; ++ui)
+        pkLinRotKeys[ui].LoadBinary(stream);
+    return pkLinRotKeys;
 }
 
 void NiLinRotKey::LoadBinary(NiStream &stream) {

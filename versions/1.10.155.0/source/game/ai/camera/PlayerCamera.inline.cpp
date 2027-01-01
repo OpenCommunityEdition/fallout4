@@ -12,7 +12,6 @@ class __declspec(dllexport) DialogueCameraState;
 class __declspec(dllexport) PlayerCharacter;
 class __declspec(dllexport) PlayerCamera;
 class __declspec(dllexport) TweenMenuCameraState;
-class __declspec(dllexport) hknpWorld;
 
 #include "bsanimation/animationspeedinformation.h"
 #include "bsanimation/bshkbhkxdb.h"
@@ -46,26 +45,16 @@ class __declspec(dllexport) hknpWorld;
 #include "game/ai/camera/thirdpersonstate.h"
 #include "game/ai/camera/tweenmenucamerastate.h"
 #include "game/ai/playercharacter.h"
-#include "havok/physics/physics/dynamics/body/hknpbodyqualitylibrary.h"
-#include "havok/physics/physics/dynamics/world/commands/hknpinternalcommands.h"
-#include "havok/source/common/base/container/blockstream/allocator/hkblockstreamallocator.h"
+#include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/types/hkrefptr.h"
 #include "havok/source/physics/physics/collide/shape/hknpshape.h"
-#include "havok/source/physics/physics/collide/shape/tagcodec/hknpshapetagcodec.h"
-#include "havok/source/physics/physics/dynamics/material/hknpmateriallibrary.h"
-#include "havok/source/physics/physics/dynamics/motion/hknpmotionpropertieslibrary.h"
-#include "havok/source/physics/physics/dynamics/solver/hknpsolvervelocity.h"
-#include "havok/source/physics/physics/dynamics/world/events/hknpeventdispatcher.h"
+#include "havok/source/physics/physics/dynamics/body/hknpbody.h"
+#include "havok/source/physics/physics/dynamics/body/hknpbodyid.h"
+#include "havok/source/physics/physics/dynamics/motion/hknpmotioncinfo.h"
 #include "havok/source/physics/physics/dynamics/world/hknpworld.h"
 #include "shared/camera/tescamerastate.h"
 #include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
 #include "shared/misc/lipsynchanimdb.h"
-#ifdef BETAVERSION
-#include "havok/source/common/base/types/hkbasetypes.h"
-#include "havok/source/physics/physics/dynamics/body/hknpbody.h"
-#include "havok/source/physics/physics/dynamics/body/hknpbodyid.h"
-#include "havok/source/physics/physics/dynamics/motion/hknpmotioncinfo.h"
-#endif
 
 template <class Function, Function pFunction>
 struct Emit {
@@ -123,8 +112,5 @@ template void BSTArray<BSTSmartPointer<TESCameraState, ::BSTSmartPointerIntrusiv
 template void BSTArray<BSTSmartPointer<TESCameraState, ::BSTSmartPointerIntrusiveRefCount>, BSTSmallArrayHeapAllocator<104>>::Remove(unsigned int, unsigned int);
 template void BSTArray<BSTSmartPointer<TESCameraState, ::BSTSmartPointerIntrusiveRefCount>, BSTSmallArrayHeapAllocator<104>>::RemoveLast();
 template BSTArrayIterator<BSTSmartPointer<TESCameraState, ::BSTSmartPointerIntrusiveRefCount>> BSTArray<BSTSmartPointer<TESCameraState, ::BSTSmartPointerIntrusiveRefCount>, BSTSmallArrayHeapAllocator<104>>::begin();
-template BSTArrayIterator<BSTSmartPointer<TESCameraState, ::BSTSmartPointerIntrusiveRefCount>> BSTArray<BSTSmartPointer<TESCameraState, ::BSTSmartPointerIntrusiveRefCount>, BSTSmallArrayHeapAllocator<104>>::end();
-
-#ifdef BETAVERSION
 template struct Emit<hknpBodyId (hknpWorld::*)(const hknpBodyCinfo &, const hknpMotionCinfo &, hknpWorld::AdditionMode, hkFlags<hknpWorld::AdditionFlagsEnum, unsigned char>), &hknpWorld::createDynamicBody>;
-#endif
+template BSTArrayIterator<BSTSmartPointer<TESCameraState, ::BSTSmartPointerIntrusiveRefCount>> BSTArray<BSTSmartPointer<TESCameraState, ::BSTSmartPointerIntrusiveRefCount>, BSTSmallArrayHeapAllocator<104>>::end();

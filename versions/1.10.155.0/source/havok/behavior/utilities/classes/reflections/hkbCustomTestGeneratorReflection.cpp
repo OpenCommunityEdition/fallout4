@@ -3,6 +3,7 @@
 #include "havok/common/base/reflection/hkclass.h"
 #include "havok/common/base/reflection/hkclassenum.h"
 #include "havok/common/base/reflection/hkclassmember.h"
+#include "havok/common/base/reflection/hkcustomattributes.h"
 #include "havok/common/base/reflection/hkinternalclassmember.h"
 #include "havok/common/base/reflection/hktypeinfo.h"
 #include "havok/source/behavior/behavior/attributes/hkbattributes.h"
@@ -15,11 +16,12 @@ extern const hkClass hkbCustomTestGeneratorNestedTypesClass;
 extern const hkClass hkbCustomTestGeneratorBoneTypesClass;
 extern const hkClass hkbCustomTestGeneratorAnnotatedTypesClass;
 extern const hkClass hkbCustomTestGeneratorClass;
+extern hkUiAttribute hkbCustomTestGenerator_hkUi;
+extern const hkClass hkUiAttributeClass;
 extern const hkTypeInfo hkbCustomTestGeneratorTypeInfo;
 extern const hkClass hkbRoleAttributeClass;
 extern const hkClass hkDescriptionAttributeClass;
 extern const hkTypeInfo hkbCustomTestGeneratorAnnotatedTypesTypeInfo;
-extern const hkClass hkUiAttributeClass;
 extern const hkClass hkbBoneWeightArrayClass;
 extern const hkClass hkbBoneIndexArrayClass;
 extern const hkTypeInfo hkbCustomTestGeneratorBoneTypesTypeInfo;
@@ -37,6 +39,16 @@ extern const hkTypeInfo hkbCustomTestGeneratorNestedTypesBaseTypeInfo;
 extern const hkClass hkRangeInt32AttributeClass;
 extern const hkClass hkRangeRealAttributeClass;
 extern const hkTypeInfo hkbCustomTestGeneratorSimpleTypesTypeInfo;
+
+const hkInternalCustomAttributes::Attribute hkbCustomTestGenerator_AttributesList[] = {
+    { "hk.Ui", &hkbCustomTestGenerator_hkUi, &hkUiAttributeClass },
+};
+
+const hkInternalCustomAttributes hkbCustomTestGenerator_Attributes = { hkbCustomTestGenerator_AttributesList, 1 };
+
+const hkClass hkbCustomTestGeneratorClass("hkbCustomTestGenerator", &hkbCustomTestGeneratorAnnotatedTypesClass,
+    sizeof(hkbCustomTestGenerator), 0, 0, 0, 0, reinterpret_cast<const hkClassMember *>(hkbCustomTestGenerator::Members), 2, 0,
+    reinterpret_cast<const hkCustomAttributes *>(&hkbCustomTestGenerator_Attributes), 0, 4);
 
 const hkClass &hkbCustomTestGenerator::staticClass() {
     return hkbCustomTestGeneratorClass;

@@ -28,32 +28,6 @@ void SaveGameWarning(const char* format, ...)
 }
 }   // namespace f4m_140cd9da0
 
-// @f4 0x140cd9e50
-// SaveGameSizeToFile   bgssaveloaddefines.cpp:102
-namespace f4m_140cd9e60 {
-struct ByteWriter;
-void BGSSaveLoadFile_Write(ByteWriter* writer, const void* data, uint32_t size);
-
-// Writes value as 1, 2 or 4 bytes for size codes 0, 1 and 2.
-void SaveGameSizeToFile_f(ByteWriter* writer, uint32_t value, uint32_t sizeCode) {
-    switch (sizeCode) {
-    case 0: {
-        uint8_t byteValue = static_cast<uint8_t>(value);
-        BGSSaveLoadFile_Write(writer, &byteValue, 1);
-        break;
-    }
-    case 1: {
-        uint16_t wordValue = static_cast<uint16_t>(value);
-        BGSSaveLoadFile_Write(writer, &wordValue, 2);
-        break;
-    }
-    case 2:
-        BGSSaveLoadFile_Write(writer, &value, 4);
-        break;
-    }
-}
-}   // namespace f4m_140cd9e60
-
 // @f4 0x140cd9ec0
 // SaveGameSizeToBuffer   bgssaveloaddefines.cpp:133
 namespace f4m_140cd9ed0 {
@@ -74,35 +48,6 @@ void SaveGameSizeToBuffer_f(void* destination, uint32_t value, int32_t sizeCode)
     }
 }
 }   // namespace f4m_140cd9ed0
-
-// @f4 0x140cd9ee0
-// LoadGameSizeFromFile   bgssaveloaddefines.cpp:164
-namespace f4m_140cd9ef0 {
-extern "C" void BGSSaveLoadFile_Read(void* self, void* out, uint32_t size);
-
-extern "C" uint32_t LoadGameSizeFromFile_f(void* self, uint32_t* out, uint32_t type)
-{
-    switch (type) {
-    case 0: {
-        uint8_t buf = 0;
-        BGSSaveLoadFile_Read(self, &buf, 1);
-        *out = buf;
-        return 1;
-    }
-    case 1: {
-        uint16_t buf = 0;
-        BGSSaveLoadFile_Read(self, &buf, 2);
-        *out = buf;
-        return 2;
-    }
-    case 2:
-        BGSSaveLoadFile_Read(self, out, 4);
-        return 4;
-    default:
-        return 0;
-    }
-}
-}   // namespace f4m_140cd9ef0
 
 // @f4 0x140cd9f70
 // LoadGameSizeFromBuffer   bgssaveloaddefines.cpp:200
@@ -214,21 +159,6 @@ unsigned int LoadVariableSizedValueFromBuffer(char* apBuffer, unsigned int& ariV
     return bytesRead;
 }
 }   // namespace f4m_140cda040
-
-// @f4 0x140cda080
-// SaveGameStringToFile   bgssaveloaddefines.cpp:353
-namespace f4m_140cda090 {
-extern void BGSSaveLoadFile_Write(void* obj, const void* data, uint32_t len);
-
-// src: reasoned from disassembly
-void SaveGameStringToFile_f(void* obj, const char* str) {
-    uint16_t len = (uint16_t)(str ? strlen(str) : 0);
-    BGSSaveLoadFile_Write(obj, &len, 2);
-    if (str) {
-        BGSSaveLoadFile_Write(obj, str, len);
-    }
-}
-}   // namespace f4m_140cda090
 
 // @f4 0x140cda0f0
 // LoadGameStringFromFile   bgssaveloaddefines.cpp:367

@@ -3,7 +3,8 @@
 #include "havok/source/cloth/setup/execution/hclclothsetupexecution.h"
 #include "havok/source/cloth/setup/setupmesh/hclsetupmesh.h"
 
-hclScratchBufferSetupObject::~hclScratchBufferSetupObject() {}
+hclScratchBufferSetupObject::~hclScratchBufferSetupObject() {
+}
 
 const hclSetupMesh *hclScratchBufferSetupObject::getSetupMesh() const {
     return m_setupMesh;

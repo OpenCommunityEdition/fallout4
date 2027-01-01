@@ -1,15 +1,4 @@
 {
-"2": {
-"??$CubicToQuadratic@VQuadCurvePath@Math2D@Render@Scaleform@f4m_142395c80@@@Math2D@Render@Scaleform@f4m_142395c80@@YAXMMMMMMMMAEAVQuadCurvePath@0123@@Z": "??$CubicToQuadratic@VQuadCurvePath@Math2D@Render@Scaleform@@@Math2D@Render@Scaleform@@YAXMMMMMMMMAEAVQuadCurvePath@012@@Z",
-"??$SubdivideCubic@UCubicCurveCoord@Math2D@Render@Scaleform@f4m_142395c80@@@Math2D@Render@Scaleform@f4m_142395c80@@YAXAEBUCubicCurveCoord@0123@MPEAU40123@1@Z": "??$SubdivideCubic@UCubicCurveCoord@Math2D@Render@Scaleform@@@Math2D@Render@Scaleform@@YAXAEBUCubicCurveCoord@012@MPEAU3012@1@Z",
-"??$SubdivideCubicToQuads@VQuadCurvePath@Math2D@Render@Scaleform@f4m_142395c80@@@Math2D@Render@Scaleform@f4m_142395c80@@YAXMMMMMMMMAEAVQuadCurvePath@0123@@Z": "??$SubdivideCubicToQuads@VQuadCurvePath@Math2D@Render@Scaleform@@@Math2D@Render@Scaleform@@YAXMMMMMMMMAEAVQuadCurvePath@012@@Z"
-},
-"3": {
-"??$CubicToQuadratic@VQuadCurvePath@Math2D@Render@Scaleform@f4m_1423969e0@@@Math2D@Render@Scaleform@f4m_1423969e0@@YAXMMMMMMMMAEAVQuadCurvePath@0123@@Z": "??$CubicToQuadratic@VQuadCurvePath@Math2D@Render@Scaleform@@@Math2D@Render@Scaleform@@YAXMMMMMMMMAEAVQuadCurvePath@012@@Z",
-"?CheckCubicIntersection@Math2D@Render@Scaleform@f4m_1423969e0@@YAHHMMMMMMMMMM@Z": "?CheckCubicIntersection@Math2D@Render@Scaleform@@YAHHMMMMMMMMMM@Z",
-"?CheckQuadIntersection@Math2D@Render@Scaleform@f4m_1423969e0@@YA_NMMMMMMMM@Z": "?CheckQuadIntersection@Math2D@Render@Scaleform@@YA_NMMMMMMMM@Z",
-"?Scaleform_Memory_pGlobalHeap@Memory@Scaleform@f4m_1423969e0@@2PEAVMemoryHeap@23@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA"
-},
 "4": {
 "?Render_Math2D_LinePointDistanceAbs@f4m_142397920@@YAMMMMMMM@Z": "?LinePointDistanceAbs@Math2D@Render@Scaleform@@YAMMMMMMM@Z",
 "Render_Math2D_LinePointDistance": "?LinePointDistance@Math2D@Render@Scaleform@@YAMMMMMMM@Z"
@@ -19,14 +8,10 @@
 "??$SubdivideCubicToQuads@VQuadCurvePath@Math2D@Render@Scaleform@f4m_142396260@@@Math2D@Render@Scaleform@f4m_142396260@@YAXMMMMMMMMAEAVQuadCurvePath@0123@@Z": "??$SubdivideCubicToQuads@VQuadCurvePath@Math2D@Render@Scaleform@@@Math2D@Render@Scaleform@@YAXMMMMMMMMAEAVQuadCurvePath@012@@Z",
 "??$SubdivideQuadCurve@UQuadCoordType@Math2D@Render@Scaleform@f4m_142396730@@@Math2D@Render@Scaleform@f4m_142396730@@YAXMMMMMMMPEAUQuadCoordType@0123@0@Z": "??$SubdivideQuadCurve@UQuadCoordType@Math2D@Render@Scaleform@@@Math2D@Render@Scaleform@@YAXMMMMMMMPEAUQuadCoordType@012@0@Z",
 "?CheckMonoQuadIntersection@Math2D@Render@Scaleform@f4m_142396bf0@@YA_NMMMMMMMM@Z": "?CheckMonoQuadIntersection@Math2D@Render@Scaleform@@YA_NMMMMMMMM@Z",
-"?CheckMonoQuadIntersection@Math2D@Render@Scaleform@f4m_142396e60@@YA_NMMMMMMMM@Z": "?CheckMonoQuadIntersection@Math2D@Render@Scaleform@@YA_NMMMMMMMM@Z",
-"?CheckQuadIntersection@Math2D@Render@Scaleform@f4m_142396e60@@YA_NMMMMMMMM@Z": "?CheckQuadIntersection@Math2D@Render@Scaleform@@YA_NMMMMMMMM@Z",
 "?CheckQuadIntersection@Math2D@Render@Scaleform@f4m_1423970d0@@YA_NMMMMMMMM@Z": "?CheckQuadIntersection@Math2D@Render@Scaleform@@YA_NMMMMMMMM@Z",
 "?CheckQuadraticIntersection@Math2D@Render@Scaleform@f4m_1423970d0@@YAHHMMMMMMMM@Z": "?CheckQuadraticIntersection@Math2D@Render@Scaleform@@YAHHMMMMMMMM@Z",
 "?HitTestGeneralStroke@Render@Scaleform@f4m_142397250@@YA_NAEBVVertexPath@123@MM@Z": "?HitTestGeneralStroke@Render@Scaleform@@YA_NAEBVVertexPath@12@MM@Z",
-"?HitTestRoundStroke@Render@Scaleform@f4m_142397690@@YA_NAEBVVertexPath@123@MMM@Z": "?HitTestRoundStroke@Render@Scaleform@@YA_NAEBVVertexPath@12@MMM@Z",
 "?LinePointDistance@Math2D@Render@Scaleform@f4m_142396260@@YAMMMMMMM@Z": "?LinePointDistance@Math2D@Render@Scaleform@@YAMMMMMMM@Z",
-"?LinePointDistance@Math2D@Render@Scaleform@f4m_142397690@@YAMMMMMMM@Z": "?LinePointDistance@Math2D@Render@Scaleform@@YAMMMMMMM@Z",
 "?Math2D_QuadCurvePath_dtor@f4m_142396920@@YAXPEAUObject@1@@Z": "??1QuadCurvePath@Math2D@Render@Scaleform@@QEAA@XZ",
 "?PushBack@?$ArrayStaticBuffPOD@UQuadCoord@Math2D@Render@Scaleform@f4m_142396260@@$0CA@$01@Scaleform@f4m_142396260@@QEAAXAEBUQuadCoord@Math2D@Render@23@@Z": "?PushBack@?$ArrayStaticBuffPOD@UQuadCoord@Math2D@Render@Scaleform@@$0CA@$01@Scaleform@@QEAAXAEBUQuadCoord@Math2D@Render@2@@Z",
 "?PushBack@ArrayStaticBuffPOD_142397950@f4m_142397950@@QEAAXAEBUElem_142397950@2@@Z": "?PushBack@?$ArrayStaticBuffPOD@UQuadCoord@Math2D@Render@Scaleform@@$0CA@$01@Scaleform@@QEAAXAEBUQuadCoord@Math2D@Render@2@@Z",

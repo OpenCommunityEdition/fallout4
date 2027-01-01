@@ -1,9 +1,4 @@
 {
-"2": {
-"??0BSCompanionSocket_141b0cf80@f4m_141b0cf80@@QEAA@_K@Z": "??0BSCompanionSocket@@QEAA@_K@Z",
-"?BSSocket_ctor@f4m_141b0cf80@@YAXPEAX@Z": "??0BSSocket@@IEAA@XZ",
-"?DAT_142e0a8c0@f4m_141b0cf80@@3DA": "??_7BSCompanionSocket@@6B@"
-},
 "3": {
 "?AddUninitialized@BSTArrayBase@@QEAAIAEAUIAllocatorFunctor@1@II@Z": "?AddUninitialized@BSTArrayBase@@QEAAIAEBUIAllocatorFunctor@1@II@Z",
 "?BSCompanionSocket_IsDisconnectionError@f4m_141b0d080@@YA_NI_N@Z": "?IsDisconnectionError@BSCompanionSocket@@SA_NVBSSocketError@@_N@Z",
@@ -16,8 +11,6 @@
 "?BSSocketError_TIMEDOUT@f4m_141b0d080@@3IA": "?TIMEDOUT@BSSocketError@@2V1@B",
 "?BSSocket_Receive@CompanionSocketView@f4m_141b0d110@@QEAA?AUCompanionSocketResult@2@PEAX0PEA_K@Z": "?Receive@BSSocket@@UEAA?AVBSSocketError@@PEAE_KAEA_K@Z",
 "?BSTEventSource_Notify@f4m_141b0d110@@YAXPEAXAEBUCompanionConnectionEvent@1@@Z": "?Notify@?$BSTEventSource@UEvent@OnCompanionDisconnected@@@@QEAAXAEBUEvent@OnCompanionDisconnected@@@Z",
-"?Send@BSCompanionSocket@f4m_141b0d0b0@@UEAA?AVBSSocketError@2@PEBE_K@Z": "?Send@BSCompanionSocket@@UEAA?AVBSSocketError@@PEBE_K@Z",
-"?Send@BSSocket@f4m_141b0d0b0@@UEAA?AVBSSocketError@2@PEBE_K@Z": "?Send@BSSocket@@UEAA?AVBSSocketError@@PEBE_K@Z",
 "BSSocketError_CONNRESET": "?CONNRESET@BSSocketError@@2V1@B",
 "BSSocketError_NOTCONN": "?NOTCONN@BSSocketError@@2V1@B",
 "BSSocketError_TIMEDOUT": "?TIMEDOUT@BSSocketError@@2V1@B",

@@ -5,6 +5,7 @@ class __declspec(dllexport) hkpStorageExtendedMeshShape;
 class __declspec(dllexport) hkpStorageMeshShape;
 class __declspec(dllexport) hkpStorageSampledHeightFieldShape;
 class __declspec(dllexport) hkpTriSampledHeightFieldCollection;
+class __declspec(dllexport) hkpWorld;
 
 #include <new>
 #include "havok/common/base/container/array/hkarray.h"

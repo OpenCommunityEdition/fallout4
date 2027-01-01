@@ -6,6 +6,9 @@ namespace Scaleform { namespace Render {
 
 void StateData::InitDefaultStates_ForceLink() {}
 
+Scaleform::Render::OrigScale9ParentState::Interface Scaleform::Render::OrigScale9ParentState::InterfaceImpl;
+Scaleform::Render::MaskNodeState::Interface Scaleform::Render::MaskNodeState::InterfaceImpl;
+
 const FilterSet *FilterState::GetFilters() const {
     return static_cast<const FilterSet *>(pData);
 }

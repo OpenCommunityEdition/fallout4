@@ -5,24 +5,6 @@
 #include <stdint.h>
 #include <windows.h>
 
-// @f4 0x1416a4b80
-// hknpModifierManager::ModifierEntries::ModifierEntries   hknpmodifiermanager.cpp:19
-namespace f4m_1416a4b90 {
-// src: REASONED initializes the selected object fields to their observed default values.
-uint8_t* InitializeFields0And8And18And28And38And48And58And68And78(uint8_t* fields) {
-    *reinterpret_cast<uint64_t*>(fields + 0) = 0;
-    *reinterpret_cast<uint32_t*>(fields + 8) = 0;
-    *reinterpret_cast<uint32_t*>(fields + 24) = 0;
-    *reinterpret_cast<uint32_t*>(fields + 40) = 0;
-    *reinterpret_cast<uint32_t*>(fields + 56) = 0;
-    *reinterpret_cast<uint32_t*>(fields + 72) = 0;
-    *reinterpret_cast<uint32_t*>(fields + 88) = 0;
-    *reinterpret_cast<uint32_t*>(fields + 104) = 0;
-    *reinterpret_cast<uint32_t*>(fields + 120) = 0;
-    return fields;
-}
-}   // namespace f4m_1416a4b90
-
 // @f4 0x1416a4bb0
 // hknpModifierManager::hknpModifierManager   hknpmodifiermanager.cpp:27
 namespace f4m_1416a4bc0 {

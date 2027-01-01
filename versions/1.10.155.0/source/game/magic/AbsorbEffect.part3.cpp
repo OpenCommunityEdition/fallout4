@@ -101,30 +101,3 @@ bool lambda_5bf39951_op_call(void* context, ManagedObject* const& object)
     return true;
 }
 }   // namespace f4m_140c4cdf0
-
-// @f4 0x142a93fc0
-// `anonymous namespace'::`dynamic initializer for 'absorbRegistrar''   absorbeffect.cpp:39
-namespace f4m_142a93fd0 {
-// Registrar instance for the ABSORB active effect. // src: PDB 1.10.155
-extern unsigned char DAT_145a69e40[];
-
-// AbsorbEffect::Instantiate // src: PDB 1.10.155
-extern void AbsorbEffect_Instantiate();
-
-// ValueModifierEffect::CheckTarget // src: PDB 1.10.155
-extern void ValueModifierEffect_CheckTarget();
-
-typedef void (*EffectCallback)();
-
-// ActiveEffectFactory::AutoAERegistrar::AutoAERegistrar // src: PDB 1.10.155
-extern void* ActiveEffectFactory_AutoAERegistrar_ctor(void* registrar, int effectId,
-                           EffectCallback instantiate, void* unused,
-                           EffectCallback checkTarget);
-
-// Dynamic initializer for the ABSORB effect registrar. // src: PDB 1.10.155
-void* init_absorbRegistrar()
-{
-    return ActiveEffectFactory_AutoAERegistrar_ctor(&DAT_145a69e40, 4, AbsorbEffect_Instantiate, nullptr,
-                         ValueModifierEffect_CheckTarget);
-}
-}   // namespace f4m_142a93fd0

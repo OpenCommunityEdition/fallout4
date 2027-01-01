@@ -1,3 +1,4 @@
+#include <intrin.h>
 #include "gamebryo/corelibs/nianimation/nibsplinebasisdata.h"
 #include "gamebryo/corelibs/nianimation/nibsplinedata.h"
 #include "gamebryo/corelibs/nianimation/nibsplinefloatinterpolator.h"
@@ -6,6 +7,7 @@
 #include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/niobjectnet.h"
+#include "gamebryo/corelibs/nimain/nirefobject.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
 #include "gamebryo/corelibs/nisystem/nibinarystream.h"
@@ -41,10 +43,26 @@ bool NiBSplineFloatInterpolator::Update(float fTime, NiObjectNET *, float &fValu
     return true;
 }
 
+bool NiBSplineFloatInterpolator::GetChannelPosed(unsigned short usChannel) const {
+    unsigned short expectedIndex = 0;
+    if (expectedIndex == usChannel)
+        return const_cast<NiBSplineFloatInterpolator *>(this)->GetControlPointCount(expectedIndex) == expectedIndex;
+    return false;
+}
+
 unsigned int NiBSplineFloatInterpolator::GetDimension(unsigned short usChannel) const {
     unsigned short a = 0;
     unsigned short b = 0;
     return a == b && b == usChannel;
+}
+
+void NiBSplineFloatInterpolator::SetPoseValue(float fPoseValue) {
+    m_fFloatValue = fPoseValue;
+    NiBSplineData *ptmp = m_spData;
+    if (ptmp) {
+        m_kFloatCPHandle = 65535;
+        m_spData = 0;
+    }
 }
 
 unsigned int NiBSplineFloatInterpolator::GetControlHandle(unsigned short usChannel) const {

@@ -278,25 +278,6 @@ char const* hkMemoryResourceHandle_getName(hkMemoryResourceHandle const* object,
 }
 }   // namespace f4m_141ef7da0
 
-// @f4 0x141ef7dc0
-// hkMemoryResourceHandle::getObject   hkresourcehandle.cpp:53
-namespace f4m_141ef7dd0 {
-// hkMemoryResourceHandle_getObject: returns the 64-bit value stored at offset 0x10 of its object.
-struct FUN_14231e9c0_Object
-{
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0C;
-    uint64_t unk10;
-};
-
-uint64_t hkMemoryResourceHandle_getObject(FUN_14231e9c0_Object *object)
-{
-    return object->unk10;
-}
-}   // namespace f4m_141ef7dd0
-
 // @f4 0x141ef7df0
 // hkMemoryResourceHandle::addExternalLink   hkresourcehandle.cpp:71
 namespace f4m_141ef7e00 {
@@ -453,60 +434,6 @@ void hkMemoryResourceContainer::hkMemoryResourceContainer_destroyContainer(hkRes
     }
 }
 }   // namespace f4m_141ef8b90
-
-// @f4 0x141ef9000
-// hkMemoryResourceContainer::findContainerByName   hkresourcehandle.cpp:374
-namespace f4m_141ef9010 {
-// src: PC_PDB_2019 0x141ef9010
-namespace hkString { int strCmp(const char* string1, const char* string2); }
-
-class hkStringPtr
-{
-public:
-    const char* m_stringAndFlag;
-    const char* cString() const { return (const char*)((unsigned __int64)m_stringAndFlag & ~(unsigned __int64)1); }
-};
-
-template <class T> class hkRefPtr
-{
-public:
-    T* m_pntr;
-    T* val() const { return m_pntr; }
-    bool operator!=(const void* p) const { return m_pntr != p; }
-};
-
-class hkResourceContainer
-{
-public:
-    virtual ~hkResourceContainer();
-    unsigned int m_memSizeAndRefCount;
-};
-
-class hkMemoryResourceContainer : public hkResourceContainer
-{
-public:
-    virtual hkResourceContainer* findContainerByName(const char* containerName, const hkResourceContainer* prevContainer) const;
-    hkStringPtr m_name;                          // +0x10
-    char pad18[0x18];
-    hkRefPtr<hkMemoryResourceContainer>* m_childrenData;  // +0x30
-    int m_childrenSize;                          // +0x38
-};
-
-hkResourceContainer* hkMemoryResourceContainer::findContainerByName(const char* containerName, const hkResourceContainer* prevContainer) const
-{
-    int i = 0;
-    while (prevContainer && i < m_childrenSize && m_childrenData[i++] != prevContainer)
-    {
-    }
-    for (; i < m_childrenSize; i++)
-    {
-        hkMemoryResourceContainer* container = m_childrenData[i].val();
-        if (!containerName || hkString::strCmp(containerName, container->m_name.cString()) == 0)
-            return container;
-    }
-    return 0;
-}
-}   // namespace f4m_141ef9010
 
 // @f4 0x141ef9220
 // hkContainerResourceMap::findObjectByName   hkresourcehandle.cpp:445

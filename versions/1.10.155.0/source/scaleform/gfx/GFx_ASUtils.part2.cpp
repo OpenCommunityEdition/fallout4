@@ -188,49 +188,6 @@ void EscapeWithMask(const char* psrc, unsigned __int64 length, String& escapedSt
 } } } }
 }   // namespace f4m_1421ae200
 
-// @f4 0x1421ae260
-// Scaleform::GFx::ASUtils::EscapeWithMask   gfx_asutils.cpp:61
-namespace f4m_1421ae270 {
-namespace Scaleform {
-struct String {
-    void* pData;
-    void AppendString(const char* pstr, int64_t len);
-};
-
-namespace GFx {
-namespace ASUtils {
-
-// src: PC_PDB_2019 0x1421ae270
-void EscapeWithMask(const char* psrc, uint64_t length, String* pescapedStr, const uint32_t* escapeMask)
-{
-    char buf[256];
-    char* pbuf = buf;
-    for (uint32_t i = 0; i < length; i++) {
-        int c = (uint8_t)psrc[i];
-        if (pbuf + 4 >= buf + sizeof(buf) - 1) {
-            *pbuf = 0;
-            pescapedStr->AppendString(buf, -1);
-            pbuf = buf;
-        }
-        if (c < 128 && (escapeMask[c / 32] & (1u << (c % 32)))) {
-            *pbuf++ = (char)c;
-        } else {
-            int hi = c / 16;
-            int lo = c % 16;
-            *pbuf++ = '%';
-            *pbuf++ = (char)(hi + (hi <= 9 ? '0' : 'A' - 10));
-            *pbuf++ = (char)(lo + (lo <= 9 ? '0' : 'A' - 10));
-        }
-    }
-    *pbuf = 0;
-    pescapedStr->AppendString(buf, -1);
-}
-
-}
-}
-}
-}   // namespace f4m_1421ae270
-
 // @f4 0x1421af3d0
 // Scaleform::GFx::ASUtils::AS3::Unescape   gfx_asutils.cpp:422
 namespace f4m_1421af3e0 {

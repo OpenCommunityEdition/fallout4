@@ -387,6 +387,8 @@ template std::basic_string<char, std::char_traits<char>, std::allocator<char>>::
 template std::deque<Json::Value *, std::allocator<Json::Value *>>::deque();
 template std::deque<Json::OurReader::ErrorInfo, std::allocator<Json::OurReader::ErrorInfo>>::deque();
 template std::deque<Json::Reader::ErrorInfo, std::allocator<Json::Reader::ErrorInfo>>::deque();
+template std::map<Json::Value::CZString, Json::Value, std::less<Json::Value::CZString>, std::allocator<std::pair<Json::Value::CZString const, Json::Value>>>::map(std::map<Json::Value::CZString, Json::Value, std::less<Json::Value::CZString>, std::allocator<std::pair<Json::Value::CZString const, Json::Value>>> const &);
+template std::map<Json::Value::CZString, Json::Value, std::less<Json::Value::CZString>, std::allocator<std::pair<Json::Value::CZString const, Json::Value>>>::map();
 template std::pair<Json::Value::CZString const, Json::Value>::pair(std::pair<Json::Value::CZString const, Json::Value> const &);
 template std::set<std::basic_string<char, std::char_traits<char>, std::allocator<char>>, std::less<std::basic_string<char, std::char_traits<char>, std::allocator<char>>>, std::allocator<std::basic_string<char, std::char_traits<char>, std::allocator<char>>>>::set();
 template std::stack<Json::Value *, std::deque<Json::Value *, std::allocator<Json::Value *>>>::stack();

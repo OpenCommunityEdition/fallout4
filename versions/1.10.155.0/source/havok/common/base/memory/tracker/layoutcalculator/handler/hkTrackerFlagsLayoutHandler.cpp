@@ -8,3 +8,8 @@ void hkTrackerFlagsLayoutHandler::getReferences(hkTrackerLayoutBlock *apTrackerL
                                                 const hkTrackerTypeTreeNode *apTrackerTypeTreeNode,
                                                 hkTrackerLayoutCalculator *apTrackerLayoutCalculator,
                                                 hkArray<const hkTrackerLayoutBlock *, hkContainerTempAllocator> &arArray) {}
+
+unsigned __int64 hkTrackerFlagsLayoutHandler::getSize(const hkTrackerTypeTreeNode *node, hkTrackerLayoutCalculator *calc) {
+    const hkTrackerTypeTreeNode *pType = node->m_contains->m_next;
+    return calc->calcTypeSize(pType);
+}

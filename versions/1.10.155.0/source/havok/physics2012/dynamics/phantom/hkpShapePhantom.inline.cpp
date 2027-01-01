@@ -3,5 +3,4 @@
 class __declspec(dllexport) hkpShapePhantom;
 
 #include "havok/physics2012/dynamics/phantom/hkpshapephantom.h"
-#include "havok/source/common/base/types/properties/hksimpleproperty.h"
 

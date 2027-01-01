@@ -1,3 +1,4 @@
+#include "bscore/memorymanager.h"
 #include "bsmain/bsmaterialobject.h"
 #include "bsshader/bsfadenode.h"
 #include "bsshader/bsmultiindextrishape.h"
@@ -27,6 +28,13 @@ void HashToVector(unsigned int auiHash, NiPoint3 &arVector, float &afThreshold) 
     arVector.z = static_cast<float>((auiHash >> 12) & 0x3F) * 0.015873017f * 2.0f - 1.0f;
     arVector.Unitize();
 }
+
+}  // namespace BSMultiIndexTriShapeUtils
+
+BSMultiIndexTriShapeUtils::DoProcessMultiIndexProjection::DoProcessMultiIndexProjection(const NiPoint3 &avWorldDirection, const NiTransform &akReferenceWorldTransform, NiAVObject *apRoot)
+    : vWorldDirection(avWorldDirection), kReferenceWorldTransform(akReferenceWorldTransform), pRoot(apRoot) {}
+
+namespace BSMultiIndexTriShapeUtils {
 
 DoSetShaderProperty::DoSetShaderProperty(BSMultiIndexTriShape *apMITriShape, BSFadeNode *apFadeNode) : pMITriShape(apMITriShape),
                                          pFadeNode(apFadeNode) {}

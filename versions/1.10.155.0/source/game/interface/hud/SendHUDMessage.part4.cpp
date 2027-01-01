@@ -797,14 +797,3 @@ void InitIdentityMatrix_142a81e40()
     Render_Matrix3x4_Identity[2][2] = 1.0f;
 }
 }   // namespace f4m_142a81e40
-
-// @f4 0x142a81f80
-// HUDMenuUtils::`dynamic initializer for 'slHUDCameraLock''   sendhudmessage.cpp:62
-namespace f4m_142a81f90 {
-extern uint32_t DAT_145a66b0c;
-
-void HUDMenuUtils_init_slHUDCameraLock()
-{
-    DAT_145a66b0c = 0;
-}
-}   // namespace f4m_142a81f90

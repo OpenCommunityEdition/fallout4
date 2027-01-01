@@ -7,8 +7,6 @@
 
 #undef BS_FILE
 #define BS_FILE "g:\\_f4\\code\\gamesln\\game\\script\\bindings\\BGSTESWeatherBindings.cpp"
-namespace GameScript { namespace { int mem_Weather_GetClassification(BSScript::IVirtualMachine *, unsigned int, TESWeather *); }}
-namespace GameScript { namespace { void mem_Weather_SetActive(BSScript::IVirtualMachine *, unsigned int, TESWeather *, bool, bool); }}
 
 namespace GameScript { namespace {
 

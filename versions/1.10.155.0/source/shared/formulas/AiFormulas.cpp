@@ -11,6 +11,7 @@
 #include "shared/formulas/aiformulas.local.h"
 #include "shared/misc/xgamesetting.h"
 #include "shared/sharedenums.h"
+#include "shared/tesforms/gameplay/bgsdefaultobject.h"
 
 extern SettingT<GameSettingCollection> fFollowSlowdownZoneWidth;
 extern SettingT<GameSettingCollection> fFollowStopZoneMinMult;
@@ -605,6 +606,18 @@ SettingT<GameSettingCollection> fAIRangeMinOffScreenRangingSpeed("fAIRangeMinOff
 SettingT<GameSettingCollection> fAIRangeLineFormationSpacing("fAIRangeLineFormationSpacing", 50.0f);
 SettingT<GameSettingCollection> fAIRangeWaypointVelocityFactor("fAIRangeWaypointVelocityFactor", 2.0f);
 SettingT<GameSettingCollection> fActorLookingHeightMult("fActorLookingHeightMult", 0.75f);
+
+BGSDefaultObject CommandModeTravelPackageDO_SC("CommandModeTravelPackage_DO", 82,
+    "Package used when the player gives a companion the command to travel to somewhere.");
+
+BGSDefaultObject CommandModeActivatePackageDO_SC("CommandModeActivatePackage_DO", 82,
+    "Package used when the player gives a companion the command to activate something.");
+
+BGSDefaultObject LeaveWorkstationPackageDO_SC("LeaveWorkstationPackage_DO", 82,
+    "Package used when the player activates a crafting station or terminal that is in use.");
+
+BGSDefaultObject LinkedRefBroadcastSpeaker_DO("LinkedRefBroadcastSpeakerKeyword", 4,
+    "Keyword used to have a linked ref say the same line of as its linked Ref");
 
 PerActivitySettings::PerActivitySettings(SettingT<GameSettingCollection> &apStartMin, SettingT<GameSettingCollection> &apStartMax,
                                          SettingT<GameSettingCollection> &apDurMin, SettingT<GameSettingCollection> &apDurMax) :

@@ -327,45 +327,6 @@ unsigned int BSIOStreamTraits::Write(const void* apSource, unsigned int auiBytes
 }
 }   // namespace f4m_141cc5a80
 
-// @f4 0x141cc5ad0
-// BSIOStreamTraits::Seek   bsiostream.cpp:56
-namespace f4m_141cc5ae0 {
-// The interface the stored object exposes; the tenth slot is queried.
-struct Object
-{
-    virtual void slot0();                                  // 0x00
-    virtual void slot1();                                  // 0x08
-    virtual void slot2();                                  // 0x10
-    virtual void slot3();                                  // 0x18
-    virtual void slot4();                                  // 0x20
-    virtual void slot5();                                  // 0x28
-    virtual void slot6();                                  // 0x30
-    virtual void slot7();                                  // 0x38
-    virtual void slot8();                                  // 0x40
-    virtual int32_t slot9(int64_t index, int32_t mode, int64_t* out);   // 0x48
-};
-
-// The lookup state.
-struct Self
-{
-    Object* object;           // 0x00
-    uint8_t found;            // 0x08
-};
-
-// Asks the stored object to resolve the index and records whether it did.
-extern "C" int32_t BSIOStreamTraits_Seek(Self* self, int32_t index, int32_t mode)
-{
-    int64_t out = 0;
-    if (self->object != 0 && self->object->slot9(index, mode, &out))
-    {
-        self->found = 1;
-        return (int32_t)out;
-    }
-    self->found = 0;
-    return (int32_t)out;
-}
-}   // namespace f4m_141cc5ae0
-
 // @f4 0x141cc60b0
 // BSOStream::~BSOStream   bsiostream.cpp:89
 namespace f4m_141cc60c0 {
@@ -448,30 +409,6 @@ BSOStream::~BSOStream() throw()
     }
 }
 }   // namespace f4m_141cc60c0
-
-// @f4 0x141cc6520
-// BSIStream::`scalar deleting destructor'
-namespace f4m_141cc6530 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void BSIStream_dtor(void*, int);
-
-void* BSIStream_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    BSIStream_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_141cc6530
 
 // @f4 0x141cc6580
 // BSOStream::`scalar deleting destructor'

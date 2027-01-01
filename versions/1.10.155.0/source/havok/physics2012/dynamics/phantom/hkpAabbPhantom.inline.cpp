@@ -11,7 +11,6 @@
 #include "havok/physics2012/collide/agent/query/hkplinearcastcollisioninput.h"
 #include "havok/physics2012/dynamics/phantom/hkpaabbphantom.h"
 #include "havok/source/common/base/container/array/hkarray.h"
-#include "havok/source/common/base/types/properties/hksimpleproperty.h"
 
 __m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
 template hkpPhantomListener ** hkMemoryAllocator::_bufAlloc<hkpPhantomListener *>(int &);

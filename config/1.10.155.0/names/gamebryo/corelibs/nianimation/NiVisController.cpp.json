@@ -1,6 +1,5 @@
 {
 "3": {
-"?Create_NiVisController_141c25e70@f4m_141c25e70@@YAPEAXXZ": "?CreateObject@NiVisController@@SAPEAVNiObject@@XZ",
 "?Deallocate@MemoryManager@@QEAAXPEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
 "?NiBoolInterpController_ms_RTTI@f4m_142af0c50@@3UTypeInfo@1@A": "?ms_RTTI@NiBoolInterpController@@2VNiRTTI@@B",
 "?NiInterpController_INVALID_TIME@f4m_141c25f50@@3MA": "?INVALID_TIME@NiInterpController@@2MB",

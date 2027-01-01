@@ -86,34 +86,3 @@ float NiTimeController::ComputeScaledTime(float time) {
   return value;
 }
 }   // namespace f4m_141ba6d40
-
-// @f4 0x142aeed50
-// `dynamic initializer for 'ISQRT_ADDITIVE_CONSTANT''   niquaternion.inl:220
-namespace f4m_142aeed60 {
-extern float DAT_142d055b0;
-extern float DAT_142d055b4;
-extern float ISQRT_ADDITIVE_CONSTANT_f;
-
-// Stores the factor globals' ratio, scaled by the square root of the first.
-void init_ISQRT_ADDITIVE_CONSTANT()
-{
-    float divisor = DAT_142d055b0;
-    float factor = DAT_142d055b4;
-    ISQRT_ADDITIVE_CONSTANT_f = factor / sqrtf(divisor);
-}
-}   // namespace f4m_142aeed60
-
-// @f4 0x142aeed70
-// `dynamic initializer for 'ISQRT_FACTOR''   niquaternion.inl:222
-namespace f4m_142aeed80 {
-extern const float DAT_142d055b0;
-extern const float DAT_142c5d278;
-extern const float DAT_142d055b4;
-extern float       ISQRT_FACTOR_f;
-
-// Static initialiser: scale / (base * sqrt(base)) * factor.
-void init_ISQRT_FACTOR()
-{
-    ISQRT_FACTOR_f = DAT_142c5d278 / (sqrtf(DAT_142d055b0) * DAT_142d055b0) * DAT_142d055b4;
-}
-}   // namespace f4m_142aeed80

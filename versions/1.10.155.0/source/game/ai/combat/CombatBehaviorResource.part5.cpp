@@ -463,63 +463,6 @@ uint32_t CombatBehaviorResource::ChangePriority(const CombatBehaviorThread& arTh
 }
 }   // namespace f4m_1410c5da0
 
-// @f4 0x1410c5e70
-// CombatBehaviorResource::ClearOwner   combatbehaviorresource.cpp:169
-namespace f4m_1410c5e80 {
-struct Entry_FUN_1410c5e80 { void* first; void* second; };
-
-void CombatBehaviorThread_Unsuspend(void* n);
-bool CombatBehaviorThread_CheckRelated(void* n, void* x);
-void CombatBehaviorThread_Abort(void* n);
-void CombatBehaviorThread_Resume(void* x);
-
-template <class T>
-struct Arr_FUN_1410c5e80
-{
-    T* data;
-    uint32_t cap;
-    uint32_t pad2;
-    uint32_t size;
-    uint32_t pad3;
-    bool empty() const { return size == 0; }
-    T& back() { return data[size - 1]; }
-};
-
-struct Owner_FUN_1410c5e80
-{
-    char pad0[0x20];
-    void* current;                                  // 0x20
-    Arr_FUN_1410c5e80<void*> stack;                 // 0x28 (data,cap,size at 0x38)
-    Arr_FUN_1410c5e80<Entry_FUN_1410c5e80> entries; // 0x40
-
-    void CombatBehaviorResource_ClearOwner(void* item);
-};
-
-void Owner_FUN_1410c5e80::CombatBehaviorResource_ClearOwner(void* item)
-{
-    if (item == current)
-    {
-        current = 0;
-        if (!entries.empty())
-        {
-            void* x = entries.back().second;
-            if (!stack.empty())
-            {
-                current = stack.back();
-                CombatBehaviorThread_Unsuspend(current);
-                if (!CombatBehaviorThread_CheckRelated(current, x))
-                    CombatBehaviorThread_Abort(current);
-                --stack.size;
-            }
-            else
-            {
-                CombatBehaviorThread_Resume(x);
-            }
-        }
-    }
-}
-}   // namespace f4m_1410c5e80
-
 // @f4 0x1410c5f00
 // CombatBehaviorResource::SaveGame   combatbehaviorresource.cpp:198
 namespace f4m_1410c5f10 {

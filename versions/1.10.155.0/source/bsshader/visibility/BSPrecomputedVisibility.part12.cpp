@@ -63,58 +63,6 @@ void BSPrecomputedVisibility_KillSDM()
 }
 }   // namespace f4m_1427acf60
 
-// @f4 0x1427acfd0
-// BSPrecomputedVisibility::CellVisibilityData::~CellVisibilityData   bsprecomputedvisibility.cpp:713
-namespace f4m_1427acfe0 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager DAT_1438cc980;  // the heap manager singleton
-extern int DAT_1438cce00;            // its construction state, 2 once constructed
-
-struct Object_1427acfe0 {
-    char pad00[8];
-    void* block;  // 08
-};
-
-// Frees the block at +8 on the engine heap and clears it.
-void BSPrecomputedVisibility_CellVisibilityData_dtor(Object_1427acfe0* object)
-{
-    if (object->block) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        DAT_1438cc980.Deallocate(object->block, true);
-        object->block = 0;
-    }
-}
-}   // namespace f4m_1427acfe0
-
-// @f4 0x1427ad030
-// BSPrecomputedVisibility::CellVisibilityData::ClearData   bsprecomputedvisibility.cpp:719
-namespace f4m_1427ad040 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager DAT_1438cc980;  // the heap manager singleton
-extern int DAT_1438cce00;            // its construction state, 2 once constructed
-
-struct Object_1427ad040 {
-    char pad00[8];
-    void* block;  // 08
-};
-
-// Frees the block at +8 on the engine heap and clears it.
-void BSPrecomputedVisibility_CellVisibilityData_ClearData(Object_1427ad040* object)
-{
-    if (object->block) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        DAT_1438cc980.Deallocate(object->block, true);
-        object->block = 0;
-    }
-}
-}   // namespace f4m_1427ad040
-
 // @f4 0x1427ad090
 // BSPrecomputedVisibility::CellVisibilityData::SetUmbraTome   bsprecomputedvisibility.cpp:732
 namespace f4m_1427ad0a0 {
@@ -803,58 +751,6 @@ unsigned char BSPrecomputedVisibility_MultiCellVisibilityData_IsCellVisibilityAc
 	return 0;
 }
 }   // namespace f4m_1427afbe0
-
-// @f4 0x1427afc10
-// BSPrecomputedVisibility::MultiCellVisibilityData::ExecuteDynamicObjectQuery   bsprecomputedvisibility.cpp:1362
-namespace f4m_1427afc20 {
-void BSPrecomputedVisibility_ExecuteDynamicObjectQueryImpl(void* object, void* context, void* source, uint8_t firstFlag, uint8_t secondFlag, uint64_t value, uint64_t count);
-
-void BSPrecomputedVisibility_MultiCellVisibilityData_ExecuteDynamicObjectQuery(void* userData, void* object, void* context, void* source, uint8_t firstFlag, uint8_t secondFlag, uint64_t value, uint64_t count)
-{
-    BSPrecomputedVisibility_ExecuteDynamicObjectQueryImpl(object, context, source, firstFlag, secondFlag, value, count);
-}
-}   // namespace f4m_1427afc20
-
-// @f4 0x1427afc60
-// BSPrecomputedVisibility::MultiCellVisibilityData::ExecuteDynamicObjectQuery   bsprecomputedvisibility.cpp:1378
-namespace f4m_1427afc70 {
-void BSPrecomputedVisibility_ExecuteDynamicObjectQueryImpl_2(void* object, void* context, void* source, uint8_t firstFlag, uint8_t secondFlag, uint64_t value, uint64_t count);
-
-void BSPrecomputedVisibility_MultiCellVisibilityData_ExecuteDynamicObjectQuery_2(void* userData, void* object, void* context, void* source, uint8_t firstFlag, uint8_t secondFlag, uint64_t value, uint64_t count)
-{
-    BSPrecomputedVisibility_ExecuteDynamicObjectQueryImpl_2(object, context, source, firstFlag, secondFlag, value, count);
-}
-}   // namespace f4m_1427afc70
-
-// @f4 0x1427afcb0
-// BSPrecomputedVisibility::MultiCellVisibilityData::ExecuteDynamicObjectQuery   bsprecomputedvisibility.cpp:1394
-namespace f4m_1427afcc0 {
-void BSPrecomputedVisibility_ExecuteDynamicObjectQueryImpl_3(void* object, void* context, void* source, uint8_t firstFlag, uint8_t secondFlag, uint64_t value, uint64_t count);
-
-void BSPrecomputedVisibility_MultiCellVisibilityData_ExecuteDynamicObjectQuery_3(void* userData, void* object, void* context, void* source, uint8_t firstFlag, uint8_t secondFlag, uint64_t value, uint64_t count)
-{
-    BSPrecomputedVisibility_ExecuteDynamicObjectQueryImpl_3(object, context, source, firstFlag, secondFlag, value, count);
-}
-}   // namespace f4m_1427afcc0
-
-// @f4 0x1427afd00
-// BSPrecomputedVisibility::MultiCellVisibilityData::ExecuteDynamicObjectQuery   bsprecomputedvisibility.cpp:1410
-namespace f4m_1427afd10 {
-struct NiAVObject;
-struct VisibilityQuery;
-struct VisibilityContext;
-struct VisibilityBounds;
-struct VisibilityResult;
-
-bool BSPrecomputedVisibility_ExecuteDynamicObjectQueryImpl_4(NiAVObject* object, VisibilityQuery* query, VisibilityContext* context,
-                   bool updateFlags, bool updateChildren, const VisibilityBounds* bounds, VisibilityResult* result);
-
-bool BSPrecomputedVisibility_MultiCellVisibilityData_ExecuteDynamicObjectQuery_4(void*, NiAVObject* object, VisibilityQuery* query, VisibilityContext* context,
-                   bool updateFlags, bool updateChildren, const VisibilityBounds* bounds, VisibilityResult* result)
-{
-    return BSPrecomputedVisibility_ExecuteDynamicObjectQueryImpl_4(object, query, context, updateFlags, updateChildren, bounds, result);
-}
-}   // namespace f4m_1427afd10
 
 // @f4 0x1427afd50
 // BSPrecomputedVisibility::MultiCellVisibilityData::DoDynamicObjectQuery_OcclusionBuffer   bsprecomputedvisibility.cpp:1423
@@ -3195,37 +3091,6 @@ void BSPrecomputedVisibility_BackgroundQuery_dtor(Object* apThis)
 }
 }   // namespace f4m_1427b3f20
 
-// @f4 0x1427b3fa0
-// BSPrecomputedVisibility::BackgroundShadowQuery::~BackgroundShadowQuery   bsprecomputedvisibility.cpp:914
-namespace f4m_1427b3fb0 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager DAT_1438cc980;  // the heap manager singleton
-extern int DAT_1438cce00;            // its construction state, 2 once constructed
-
-struct Object_1427b3a30 {
-    char pad00[0x19000];
-    void* pointer;   // 19000
-    char member[0x20];  // 19008
-    void* other;     // 19028
-    uint32_t count;  // 19030
-    int32_t index;   // 19034
-};
-void Umbra_Query_dtor(Object_1427b3a30* object);
-
-// Frees the block at +0x19028 on the engine heap, then destroys the rest (Umbra_Query_dtor).
-void BSPrecomputedVisibility_BackgroundShadowQuery_dtor(Object_1427b3a30* object)
-{
-    if (object->other) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        DAT_1438cc980.Deallocate(object->other, true);
-    }
-    Umbra_Query_dtor(object);
-}
-}   // namespace f4m_1427b3fb0
-
 // @f4 0x1427b4000
 // BitBuffer::~BitBuffer   bsprecomputedvisibility.h:76
 namespace f4m_1427b4010 {
@@ -3706,39 +3571,6 @@ extern "C" void BSPrecomputedVisibility_BackgroundQuery_PopulateObjects(Cls_1427
     }
 }
 }   // namespace f4m_1427b5940
-
-// @f4 0x1427b5a80
-// BSPrecomputedVisibility::BackgroundQuery::Query   bsprecomputedvisibility.cpp:1013
-namespace f4m_1427b5a90 {
-extern void* BSPrecomputedVisibility_DoorStateData_pDoors;
-extern uint8_t BSPrecomputedVisibility_bUseCameraBufferZone;
-extern uint8_t BSPrecomputedVisibility_bUseCameraZShift;
-extern float BSPrecomputedVisibility_fUncertaintyDistance;
-extern float DAT_1438c41b8;
-extern float BSPrecomputedVisibility_fAccurateOcclusionThreshold;
-
-void Umbra_Query_setGateStates(void* self, void* arg);
-void Umbra_Visibility_ctor(void* state);
-void Umbra_Visibility_setOutputBuffer(void* state, void* value);
-void Umbra_Visibility_setOutputObjectMask(void* state, void* value);
-int Umbra_Query_queryPortalVisibility(void* self, int mode, void* state, void* block, float a, float b, void* c, uint32_t d, int e, int f);
-
-int BSPrecomputedVisibility_BackgroundQuery_Query(uint8_t* self)
-{
-    uint8_t state[0x80];
-    if (BSPrecomputedVisibility_DoorStateData_pDoors) {
-        Umbra_Query_setGateStates(self, BSPrecomputedVisibility_DoorStateData_pDoors);
-    }
-    Umbra_Visibility_ctor(state);
-    Umbra_Visibility_setOutputBuffer(state, *(void**)(self + 0x19208));
-    Umbra_Visibility_setOutputObjectMask(state, *(void**)(self + 0x19200));
-    int mode = BSPrecomputedVisibility_bUseCameraBufferZone ? 2 : 0;
-    float a = BSPrecomputedVisibility_bUseCameraZShift ? DAT_1438c41b8 : BSPrecomputedVisibility_fUncertaintyDistance;
-    int result = Umbra_Query_queryPortalVisibility(self, mode, state, self + 0x19000, a, BSPrecomputedVisibility_fAccurateOcclusionThreshold, 0, *(uint32_t*)(self + 0x19214), 4, 0);
-    *(int*)(self + 0x19210) = result;
-    return result;
-}
-}   // namespace f4m_1427b5a90
 
 // @f4 0x1427b5d10
 // BSTArray<BSPrecomputedVisibility::CellVisibilityDataRecord,BSTArrayHeapAllocator>::Remove   bstarray.inl:1040

@@ -290,16 +290,3 @@ void GenerateIdleSelectionString(const DesiredState& arToState, char* apBuffer, 
 }
 }
 }   // namespace f4m_1424f38b0
-
-// @f4 0x142b39a70
-// `anonymous namespace'::`dynamic initializer for 'fMaxForwardAngleSC''   movementlargedelta.cpp:57
-namespace f4m_142b39a80 {
-extern float DEG_TO_RAD;
-extern float DAT_142c494e8;
-extern float fMaxForwardAngleSC_f;
-
-void init_fMaxForwardAngleSC()
-{
-	fMaxForwardAngleSC_f = DAT_142c494e8 * DEG_TO_RAD;
-}
-}   // namespace f4m_142b39a80

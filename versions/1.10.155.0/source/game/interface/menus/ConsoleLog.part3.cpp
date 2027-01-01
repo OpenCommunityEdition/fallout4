@@ -72,17 +72,6 @@ void InitIdentityMatrix_142ac76d0()
 }
 }   // namespace f4m_142ac76d0
 
-// @f4 0x142ac7730
-// `dynamic initializer for 'AddStringLock''   consolelog.cpp:137
-namespace f4m_142ac7740 {
-extern int DAT_145adb544;
-
-void init_AddStringLock()
-{
-    DAT_145adb544 = 0;
-}
-}   // namespace f4m_142ac7740
-
 // @f4 0x142bf0e80
 // `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''
 namespace f4m_142bf0e90 {

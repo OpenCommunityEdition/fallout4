@@ -197,17 +197,6 @@ int ContextHistRingIndex::QSize() const {
     return iRingSize;
 }
 
-ContextHistRingIndex &ContextHistRingIndex::operator-=(int aiValue) {
-    iValue -= aiValue;
-    if (iRingSize > 0) {
-        if (iValue < 0)
-            iValue = iRingSize - (-1 - iValue) % iRingSize - 1;
-        else if (iValue >= iRingSize)
-            iValue %= iRingSize;
-    }
-    return *this;
-}
-
 int BudgetTab::QMaxFrames() const {
     return iContextHistRingIndex.QSize();
 }

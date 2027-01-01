@@ -1,4 +1,7 @@
+#include "bscore/bsspinlock.h"
+#include "bscore/bstbinaryheap.h"
 #include "bscore/bstevent.h"
+#include "bscore/bstpriorityqueue.h"
 #include "bsmusic/bsimusictrack.h"
 #include "bsmusic/bsimusictype.h"
 #include "bsmusic/bsmusicevent.h"
@@ -64,6 +67,11 @@ void NoMusic::DoPause() {
 void NoMusic::DoFinish(bool abValue) {
     eTypeStatus = BSIMusicTrack::MS_FINISHED;
 }
+
+NoMusic NoMusicType;
+BSSpinLock MusicLock;
+BSTPriorityQueue<BSIMusicType *, TrackPriorityCompareFunctor, BSTDefaultBinaryHeap> MusicQueue;
+BSTEventSource<BSMusicEvent> MESource;
 
 }  // namespace
 

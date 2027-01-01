@@ -1,9 +1,12 @@
+#include "bscore/memorycontexttracker.h"
 #include "bscore/win32/bsstring_win32.h"
 #include "bsmain/bshandlerefobject.h"
 #include "bsmain/bspointerhandle.h"
 #include "bsmain/bspointerhandlemanager.h"
+#include "bsscript/bsscriptarraywrapper.h"
 #include "bsscript/bsscripterrorlogger.h"
 #include "bsscript/bsscriptivirtualmachine.h"
+#include "bsscript/bsscriptnativefunctionbinding.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstsmartpointer.h"
 #include "game/ai/actor.h"
@@ -25,20 +28,30 @@
 #include "shared/extradata/extradatalist.h"
 #include "shared/formcomponents/baseformcomponent.h"
 #include "shared/formcomponents/tesform.h"
+#include "shared/magic/effectsetting.h"
 #include "shared/magic/magicsystemdefs.h"
 #include "shared/magic/spellitem.h"
 #include "shared/misc/enums.h"
 #include "shared/misc/handlemanager.h"
 #include "shared/tesforms/character/bgsaction.h"
+#include "shared/tesforms/character/bgsassociationtype.h"
 #include "shared/tesforms/character/bgsbodypartdefs.h"
+#include "shared/tesforms/character/bgsheadpart.h"
 #include "shared/tesforms/character/bgskeyword.h"
+#include "shared/tesforms/character/bgsperk.h"
 #include "shared/tesforms/character/bgsrelationship.h"
 #include "shared/tesforms/character/bgsvoicetype.h"
 #include "shared/tesforms/character/tesactorbase.h"
 #include "shared/tesforms/character/tesfaction.h"
 #include "shared/tesforms/character/tesidleform.h"
 #include "shared/tesforms/character/tesnpc.h"
+#include "shared/tesforms/character/tesrace.h"
+#include "shared/tesforms/gameplay/bgstextureset.h"
+#include "shared/tesforms/objects/bgsoutfit.h"
+#include "shared/tesforms/objects/tescombatstyle.h"
 #include "shared/tesforms/objects/tesobject.h"
+#include "shared/tesforms/objects/tesobjectarmo.h"
+#include "shared/tesforms/objects/tesobjectweap.h"
 #include "shared/tesforms/world/tesobjectcell.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
 #include "shared/tesforms/world/tesworldspace.h"
@@ -57,6 +70,74 @@ namespace GameScript { namespace { void KillHelper(Actor *, Actor *, bool, BSScr
 namespace GameScript { namespace { bool PlayIdle(Actor *, TESIdleForm *, TESObjectREFR *, BSScript::IVirtualMachine *, unsigned int); } }
 namespace GameScript { namespace { bool PlayIdleAction(Actor *, BGSAction *, TESObjectREFR *, BSScript::IVirtualMachine *, unsigned int); } }
 extern NiPointer<PlayerCharacter> pPlayer;
+#undef BS_FILE
+#define BS_FILE "g:\\_f4\\code\\gamesln\\game\\script\\bindings\\BGSActorBindings.cpp"
+namespace GameScript { namespace { void mem_Actor_AddPerk(BSScript::IVirtualMachine *, unsigned int, Actor *, BGSPerk *, bool); }}
+namespace GameScript { namespace { bool mem_Actor_AddSpell(BSScript::IVirtualMachine *, unsigned int, Actor *, SpellItem *, bool); }}
+namespace GameScript { namespace { void mem_Actor_AttachAshPile(BSScript::IVirtualMachine *, unsigned int, Actor *, TESForm *); }}
+namespace GameScript { namespace { void mem_Actor_ChangeHeadPart(BSScript::IVirtualMachine *, unsigned int, Actor *, BGSHeadPart *, bool, bool); }}
+namespace GameScript { namespace { void mem_Actor_ClearLookAt(BSScript::IVirtualMachine *, unsigned int, Actor *); }}
+namespace GameScript { namespace { void mem_Actor_Dismember(BSScript::IVirtualMachine *, unsigned int, Actor *, const BSFixedString &, bool, bool, bool); }}
+namespace GameScript { namespace { bool mem_Actor_DispelSpell(BSScript::IVirtualMachine *, unsigned int, Actor *, SpellItem *); }}
+namespace GameScript { namespace { void mem_Actor_EquipItem(BSScript::IVirtualMachine *, unsigned int, Actor *, TESForm *, bool, bool); }}
+namespace GameScript { namespace { void mem_Actor_EvaluatePackage(BSScript::IVirtualMachine *, unsigned int, Actor *, bool); }}
+namespace GameScript { namespace { BSScript::ArrayWrapper<Actor *> mem_Actor_GetAllCombatTargets(BSScript::IVirtualMachine *, unsigned int, Actor *); }}
+namespace GameScript { namespace { Actor *mem_Actor_GetCombatTarget(BSScript::IVirtualMachine *, unsigned int, Actor *); }}
+namespace GameScript { namespace { Actor *mem_Actor_GetDialogueTarget(BSScript::IVirtualMachine *, unsigned int, Actor *); }}
+namespace GameScript { namespace { SpellItem *mem_Actor_GetEquippedSpell(BSScript::IVirtualMachine *, unsigned int, Actor *, unsigned int); }}
+namespace GameScript { namespace { TESObjectWEAP *mem_Actor_GetEquippedWeapon(BSScript::IVirtualMachine *, unsigned int, Actor *, unsigned int); }}
+namespace GameScript { namespace { int mem_Actor_GetEquippedItemType(BSScript::IVirtualMachine *, unsigned int, Actor *, unsigned int); }}
+namespace GameScript { namespace { int mem_Actor_GetFactionRank(BSScript::IVirtualMachine *, unsigned int, Actor *, TESFaction *); }}
+namespace GameScript { namespace { unsigned int mem_Actor_GetFactionReaction(BSScript::IVirtualMachine *, unsigned int, Actor *, Actor *); }}
+namespace GameScript { namespace { Actor *mem_Actor_GetKiller(BSScript::IVirtualMachine *, unsigned int, Actor *); }}
+namespace GameScript { namespace { TESObjectREFR *mem_Actor_GetForcedLandingMarker(BSScript::IVirtualMachine *, unsigned int, Actor *); }}
+namespace GameScript { namespace { int mem_Actor_GetRelationshipRank(BSScript::IVirtualMachine *, unsigned int, Actor *, Actor *); }}
+namespace GameScript { namespace { bool mem_Actor_HasAssociation(BSScript::IVirtualMachine *, unsigned int, Actor *, BGSAssociationType *, Actor *); }}
+namespace GameScript { namespace { bool mem_Actor_HasFamilyRelationship(BSScript::IVirtualMachine *, unsigned int, Actor *, Actor *); }}
+namespace GameScript { namespace { bool mem_Actor_HasMagicEffect(BSScript::IVirtualMachine *, unsigned int, Actor *, EffectSetting *); }}
+namespace GameScript { namespace { bool mem_Actor_HasMagicEffectWithKeyword(BSScript::IVirtualMachine *, unsigned int, Actor *, BGSKeyword *); }}
+namespace GameScript { namespace { bool mem_Actor_HasParentRelationship(BSScript::IVirtualMachine *, unsigned int, Actor *, Actor *); }}
+namespace GameScript { namespace { bool mem_Actor_HasPerk(BSScript::IVirtualMachine *, unsigned int, Actor *, BGSPerk *); }}
+namespace GameScript { namespace { bool mem_Actor_IsAlarmed(BSScript::IVirtualMachine *, unsigned int, Actor *); }}
+namespace GameScript { namespace { bool mem_Actor_IsBleedingOut(BSScript::IVirtualMachine *, unsigned int, Actor *); }}
+namespace GameScript { namespace { bool mem_Actor_IsEquipped(BSScript::IVirtualMachine *, unsigned int, Actor *, TESForm *); }}
+namespace GameScript { namespace { bool mem_Actor_IsPlayersLastRiddenHorse(BSScript::IVirtualMachine *, unsigned int, Actor *); }}
+namespace GameScript { namespace { void mem_Actor_MarkItemAsFavorite(BSScript::IVirtualMachine *, unsigned int, Actor *, TESForm *, int); }}
+namespace GameScript { namespace { bool latentMem_Actor_MoveToPackageLocation(BSScript::IVirtualMachine *, unsigned int, Actor *); }}
+namespace GameScript { namespace { void mem_Actor_OpenInventory(BSScript::IVirtualMachine *, unsigned int, Actor *, bool); }}
+namespace GameScript { namespace { bool latentMem_Actor_PathToReference(BSScript::IVirtualMachine *, unsigned int, Actor *, TESObjectREFR *, float); }}
+namespace GameScript { namespace { void mem_Actor_PlaySubGraphAnimation(BSScript::IVirtualMachine *, unsigned int, Actor *, const BSFixedString &); }}
+namespace GameScript { namespace { void mem_Actor_RemoveFromAllFactions(BSScript::IVirtualMachine *, unsigned int, Actor *); }}
+namespace GameScript { namespace { void mem_Actor_RemovePerk(BSScript::IVirtualMachine *, unsigned int, Actor *, BGSPerk *); }}
+namespace GameScript { namespace { bool mem_Actor_RemoveSpell(BSScript::IVirtualMachine *, unsigned int, Actor *, SpellItem *); }}
+namespace GameScript { namespace { bool latentMem_Actor_Resurrect(BSScript::IVirtualMachine *, unsigned int, Actor *); }}
+namespace GameScript { namespace { void mem_Actor_SendTrespassAlarm(BSScript::IVirtualMachine *, unsigned int, Actor *, Actor *); }}
+namespace GameScript { namespace { void mem_Actor_SetAlpha(BSScript::IVirtualMachine *, unsigned int, Actor *, float, bool); }}
+namespace GameScript { namespace { void mem_Actor_SetCommandState(BSScript::IVirtualMachine *, unsigned int, Actor *, bool); }}
+namespace GameScript { namespace { void mem_Actor_SetCriticalStage(BSScript::IVirtualMachine *, unsigned int, Actor *, unsigned int); }}
+namespace GameScript { namespace { void mem_Actor_SetEyeTexture(BSScript::IVirtualMachine *, unsigned int, Actor *, BGSTextureSet *); }}
+namespace GameScript { namespace { void mem_Actor_SetFactionRank(BSScript::IVirtualMachine *, unsigned int, Actor *, TESFaction *, int); }}
+namespace GameScript { namespace { void mem_Actor_SetHeadTracking(BSScript::IVirtualMachine *, unsigned int, Actor *, bool); }}
+namespace GameScript { namespace { void mem_Actor_SetLookAt(BSScript::IVirtualMachine *, unsigned int, Actor *, TESObjectREFR *, bool); }}
+namespace GameScript { namespace { void mem_Actor_SetOutfit(BSScript::IVirtualMachine *, unsigned int, Actor *, BGSOutfit *, bool); }}
+namespace GameScript { namespace { void mem_Actor_SetRace(BSScript::IVirtualMachine *, unsigned int, Actor *, TESRace *); }}
+namespace GameScript { namespace { void mem_Actor_SetRelationshipRank(BSScript::IVirtualMachine *, unsigned int, Actor *, Actor *, int); }}
+namespace GameScript { namespace { bool mem_Actor_SetRestrained(BSScript::IVirtualMachine *, unsigned int, Actor *, bool); }}
+namespace GameScript { namespace { void mem_Actor_SetSubGraphFloatVariable(BSScript::IVirtualMachine *, unsigned int, Actor *, const BSFixedString &, float); }}
+namespace GameScript { namespace { bool mem_Actor_SetUnconscious(BSScript::IVirtualMachine *, unsigned int, Actor *, bool); }}
+namespace GameScript { namespace { void mem_Actor_StartCannibal(BSScript::IVirtualMachine *, unsigned int, Actor *, Actor *); }}
+namespace GameScript { namespace { void mem_Actor_StartCombat(BSScript::IVirtualMachine *, unsigned int, Actor *, Actor *, bool); }}
+namespace GameScript { namespace { void mem_Actor_StartFrenzyAttack(BSScript::IVirtualMachine *, unsigned int, Actor *, float, float); }}
+namespace GameScript { namespace { void mem_Actor_StartVampireFeed(BSScript::IVirtualMachine *, unsigned int, Actor *, Actor *); }}
+namespace GameScript { namespace { void mem_Actor_SwitchToPowerArmor(BSScript::IVirtualMachine *, unsigned int, Actor *, TESObjectREFR *); }}
+namespace GameScript { namespace { void mem_Actor_UnequipItem(BSScript::IVirtualMachine *, unsigned int, Actor *, TESForm *, bool, bool); }}
+namespace GameScript { namespace { void mem_Actor_UnequipItemSlot(BSScript::IVirtualMachine *, unsigned int, Actor *, unsigned int); }}
+namespace GameScript { namespace { void mem_Actor_UnequipSpell(BSScript::IVirtualMachine *, unsigned int, Actor *, SpellItem *, unsigned int); }}
+namespace GameScript { namespace { void mem_Actor_UnlockOwnedDoorsInCell(BSScript::IVirtualMachine *, unsigned int, Actor *); }}
+namespace GameScript { namespace { bool mem_Actor_WouldBeStealing(BSScript::IVirtualMachine *, unsigned int, Actor *, TESObjectREFR *); }}
+namespace GameScript { namespace { unsigned int mem_Actor_WouldRefuseCommand(BSScript::IVirtualMachine *, unsigned int, Actor *, TESObjectREFR *); }}
+namespace GameScript { namespace { void mem_Actor_StartSneaking(BSScript::IVirtualMachine *, unsigned int, Actor *); }}
+namespace GameScript { namespace { void mem_Actor_DogPlaceInMouth(BSScript::IVirtualMachine *, unsigned int, Actor *, TESForm *); }}
 
 namespace GameScript { namespace {
 
@@ -84,6 +165,8 @@ DelayFunctor::FunctorType AttachAshPileFunctor::GetType() const {
     return DelayFunctor::FUNCTOR_ATTACH_ASH_PILE;
 }
 
+GameScript::ConcreteDelayFunctorFactory<AttachAshPileFunctor, 13> sAttachAshPileFunctorFactory;
+
 bool ResurrectFunctor::IsLatent() const {
     return true;
 }
@@ -91,6 +174,8 @@ bool ResurrectFunctor::IsLatent() const {
 DelayFunctor::FunctorType ResurrectFunctor::GetType() const {
     return DelayFunctor::FUNCTOR_RESURRECT;
 }
+
+GameScript::ConcreteDelayFunctorFactory<ResurrectFunctor, 20> sResurrectFunctorFactory;
 
 bool mem_Actor_HasSpell(BSScript::IVirtualMachine *apVM, unsigned int auiStackID, Actor *apSelf, TESForm *arg1) {
     bool bResult = false;
@@ -322,6 +407,8 @@ DelayFunctor::FunctorType MoveToPackLocFunctor::GetType() const {
     return DelayFunctor::FUNCTOR_MOVE_TO_PACK_LOC;
 }
 
+GameScript::ConcreteDelayFunctorFactory<MoveToPackLocFunctor, 10> sMoveToPackLocFunctorFactory;
+
 bool mem_Actor_PlayIdle(BSScript::IVirtualMachine *apVM, unsigned int auiStackID, Actor *apSelf, TESIdleForm *arg1) {
     return PlayIdle(apSelf, arg1, 0, apVM, auiStackID);
 }
@@ -501,6 +588,190 @@ namespace GameScript {
 
 void BindActorTypeToScript(const BSTSmartPointer<BSScript::IVirtualMachine> &apVM) {
     apVM->RegisterObjectType(Actor::uiTypeID, "Actor");
+}
+
+void BindActorToScript(const BSTSmartPointer<BSScript::IVirtualMachine> &apVM) {
+    AutoMemContext tempMemContext(MC_VM_GAME, true, BS_FILE, 3250);
+
+    BIND_MEM(2, Actor, Actor, AddPerk, void, BGSPerk *, bool);
+    BIND_MEM(2, Actor, Actor, AddSpell, bool, SpellItem *, bool);
+    BIND_INLINE_MEM_1(Actor, Actor, AllowBleedoutDialogue, void, bool, apSelf->SetEssentialDownSpeak(arg1));
+    BIND_MEM(1, Actor, Actor, AllowPCDialogue, void, bool);
+    BIND_MEM(1, Actor, Actor, AttachAshPile, void, TESForm *);
+    BIND_MEM(0, Actor, Actor, AttemptAnimationSetSwitch, void);
+    BIND_INLINE_MEM_0(Actor, Actor, CanFlyHere, bool, return apSelf->CanFlyHere());
+    BIND_MEM(1, Actor, Actor, ChangeAnimArchetype, bool, BGSKeyword *);
+    BIND_MEM(1, Actor, Actor, ChangeAnimFlavor, bool, BGSKeyword *);
+    BIND_MEM(3, Actor, Actor, ChangeHeadPart, void, BGSHeadPart *, bool, bool);
+    BIND_MEM(0, Actor, Actor, ClearArrested, void);
+    BIND_MEM(0, Actor, Actor, ClearExpressionOverride, void);
+    BIND_MEM(0, Actor, Actor, ClearExtraArrows, void);
+    BIND_MEM(0, Actor, Actor, ClearLookAt, void);
+    BIND_MEM(4, Actor, Actor, Dismember, void, const BSFixedString &, bool, bool, bool);
+    BIND_INLINE_MEM_0(Actor, Actor, Dismount, bool, return apSelf->InitiateDismountPackage());
+    BIND_INLINE_MEM_0(Actor, Actor, DispelAllSpells, void, apSelf->DispelAllSpells(false));
+    BIND_MEM(1, Actor, Actor, DispelSpell, bool, SpellItem *);
+    BIND_INLINE_MEM_2(Actor, Actor, DoCombatSpellApply, void, SpellItem &, TESObjectREFR *, apSelf->DoCombatSpellApply(arg1, arg2));
+    BIND_INLINE_MEM_2(Actor, Actor, EnableAI, void, bool, bool, apSelf->SetProcessMe(arg1, arg2));
+    BIND_MEM(0, Actor, Actor, EndDeferredKill, void);
+    BIND_MEM(3, Actor, Actor, EquipItem, void, TESForm *, bool, bool);
+    BIND_MEM(2, Actor, Actor, EquipSpell, void, SpellItem *, unsigned int);
+    BIND_MEM(1, Actor, Actor, EvaluatePackage, void, bool);
+    BIND_MEM(0, Actor, Actor, GetAllCombatTargets, BSScript::ArrayWrapper<Actor *>);
+    BIND_INLINE_MEM_0(Actor, Actor, GetBribeAmount, unsigned int, return apSelf->CalculateBribeAmount());
+    BIND_INLINE_MEM_0(Actor, Actor, GetCrimeFaction, TESFaction *, return apSelf->GetCrimeTrackingFaction());
+    BIND_MEM(0, Actor, Actor, GetCombatState, unsigned int);
+    BIND_MEM(0, Actor, Actor, GetCombatTarget, Actor *);
+    BIND_MEM(0, Actor, Actor, GetCurrentPackage, TESPackage *);
+    BIND_MEM(0, Actor, Actor, GetDialogueTarget, Actor *);
+    BIND_MEM(1, Actor, Actor, GetEquippedSpell, SpellItem *, unsigned int);
+    BIND_MEM(1, Actor, Actor, GetEquippedWeapon, TESObjectWEAP *, unsigned int);
+    BIND_INLINE_MEM_0(Actor, Actor, GetEquippedShield, TESObjectARMO *, return apSelf->GetCurrentShield());
+    BIND_MEM(1, Actor, Actor, GetEquippedItemType, int, unsigned int);
+    BIND_MEM(1, Actor, Actor, GetFactionRank, int, TESFaction *);
+    BIND_MEM(1, Actor, Actor, GetFactionReaction, unsigned int, Actor *);
+    BIND_INLINE_MEM_0(Actor, Actor, GetFlyingState, unsigned int, return apSelf->GetFlyState());
+    BIND_INLINE_MEM_0(Actor, Actor, GetGoldAmount, int, return apSelf->GetGoldAmount());
+    BIND_MEM(0, Actor, Actor, GetHighestRelationshipRank, int);
+    BIND_MEM(0, Actor, Actor, GetKiller, Actor *);
+    BIND_MEM(0, Actor, Actor, GetForcedLandingMarker, TESObjectREFR *);
+    BIND_INLINE_MEM_0(Actor, Actor, GetLevel, unsigned int, return apSelf->GetLevel());
+    BIND_MEM(0, Actor, Actor, GetLeveledActorBase, TESNPC *);
+    BIND_INLINE_MEM_0(Actor, Actor, GetLightLevel, float, return apSelf->CalculateNormalizedLightLevel());
+    BIND_MEM(0, Actor, Actor, GetLowestRelationshipRank, int);
+    BIND_INLINE_MEM_0(Actor, Actor, GetNoBleedoutRecovery, bool, return apSelf->QNoBleedoutRecovery());
+    BIND_MEM(0, Actor, Actor, GetPlayerControls, bool);
+    BIND_INLINE_MEM_0(Actor, Actor, GetRace, TESRace *, return apSelf->GetRace());
+    BIND_MEM(1, Actor, Actor, GetRelationshipRank, int, Actor *);
+    BIND_MEM(0, Actor, Actor, GetSitState, unsigned int);
+    BIND_MEM(0, Actor, Actor, GetSleepState, unsigned int);
+    BIND_MEM(2, Actor, Actor, HasAssociation, bool, BGSAssociationType *, Actor *);
+    BIND_MEM(1, Actor, Actor, HasDetectionLOS, bool, TESObjectREFR *);
+    BIND_MEM(1, Actor, Actor, HasFamilyRelationship, bool, Actor *);
+    BIND_MEM(1, Actor, Actor, HasMagicEffect, bool, EffectSetting *);
+    BIND_MEM(1, Actor, Actor, HasMagicEffectWithKeyword, bool, BGSKeyword *);
+    BIND_MEM(1, Actor, Actor, HasParentRelationship, bool, Actor *);
+    BIND_MEM(1, Actor, Actor, HasPerk, bool, BGSPerk *);
+    BIND_MEM(1, Actor, Actor, HasSpell, bool, TESForm *);
+    BIND_INLINE_MEM_0(Actor, Actor, IsAIEnabled, bool, return apSelf->GetProcessMe());
+    BIND_MEM(0, Actor, Actor, IsAlarmed, bool);
+    BIND_INLINE_MEM_0(Actor, Actor, IsAlerted, bool, return apSelf->GetAlert());
+    BIND_MEM(0, Actor, Actor, IsAllowedToFly, bool);
+    BIND_MEM(0, Actor, Actor, IsArrested, bool);
+    BIND_INLINE_MEM_0(Actor, Actor, IsArrestingTarget, bool, return apSelf->IsArrestingActor());
+    BIND_INLINE_MEM_0(Actor, Actor, IsBeingRidden, bool, return apSelf->IsBeingRidden());
+    BIND_INLINE_MEM_1(Actor, Actor, IsBeingRiddenBy, bool, Actor *, return apSelf->IsBeingRiddenBy(arg1));
+    BIND_MEM(0, Actor, Actor, IsBleedingOut, bool);
+    BIND_INLINE_MEM_0(Actor, Actor, IsBribed, bool, return apSelf->GetBribedbyPlayer());
+    BIND_INLINE_MEM_0(Actor, Actor, IsChild, bool, return apSelf->IsChild());
+    BIND_INLINE_MEM_0(Actor, Actor, IsCommandedActor, bool, return apSelf->IsCommandedActor());
+    BIND_MEM(0, Actor, Actor, IsDead, bool);
+    BIND_MEM(1, Actor, Actor, IsDetectedBy, bool, Actor *);
+    BIND_MEM(1, Actor, Actor, IsDismembered, bool, const BSFixedString &);
+    BIND_INLINE_MEM_0(Actor, Actor, IsDoingFavor, bool, return apSelf->GetCommandState());
+    BIND_MEM(1, Actor, Actor, IsEquipped, bool, TESForm *);
+    BIND_INLINE_MEM_0(Actor, Actor, IsEssential, bool, return apSelf->QEssential());
+    BIND_INLINE_MEM_0(Actor, Actor, IsFlying, bool, return apSelf->GetFlying());
+    BIND_INLINE_MEM_0(Actor, Actor, IsGhost, bool, return apSelf->GetGhost());
+    BIND_INLINE_MEM_0(Actor, Actor, IsGuard, bool, return apSelf->IsActoraGuard());
+    BIND_INLINE_MEM_1(Actor, Actor, IsHostileToActor, bool, Actor *, return apSelf->GetHostileToActor(arg1));
+    BIND_INLINE_MEM_0(Actor, Actor, IsInCombat, bool, return apSelf->IsInCombat());
+    BIND_INLINE_MEM_1(Actor, Actor, IsInFaction, bool, TESFaction *, return apSelf->IsInFaction(arg1));
+    BIND_INLINE_MEM_0(Actor, Actor, IsInIronSights, bool, return apSelf->GetInIronSights());
+    BIND_INLINE_MEM_0(Actor, Actor, IsInKillMove, bool, return apSelf->InKillMove());
+    BIND_INLINE_MEM_0(Actor, Actor, IsInScene, bool, return apSelf->GetHasSceneExtra());
+    BIND_INLINE_MEM_0(Actor, Actor, IsIntimidated, bool, return apSelf->GetIntimidatedbyPlayer());
+    BIND_INLINE_MEM_0(Actor, Actor, IsOnMount, bool, return apSelf->IsOnMount());
+    BIND_INLINE_MEM_0(Actor, Actor, IsOverEncumbered, bool, return apSelf->IsOverEncumbered());
+    BIND_MEM(0, Actor, Actor, IsPlayersLastRiddenHorse, bool);
+    BIND_INLINE_MEM_0(Actor, Actor, IsPlayerTeammate, bool, return apSelf->IsPlayerTeammate());
+    BIND_INLINE_MEM_0(Actor, Actor, IsRunning, bool, return apSelf->IsRunning());
+    BIND_INLINE_MEM_1(Actor, Actor, IsSeatOccupied, bool, BGSKeyword *, return apSelf->IsSeatOccupied(arg1));
+    BIND_INLINE_MEM_0(Actor, Actor, IsSneaking, bool, return apSelf->IsSneaking());
+    BIND_INLINE_MEM_0(Actor, Actor, IsSprinting, bool, return apSelf->GetSprinting());
+    BIND_INLINE_MEM_0(Actor, Actor, IsTalking, bool, return apSelf->IsTalking());
+    BIND_INLINE_MEM_0(Actor, Actor, IsTrespassing, bool, return apSelf->IsTrespassing());
+    BIND_INLINE_MEM_0(Actor, Actor, IsUnconscious, bool, return apSelf->IsUnconscious());
+    BIND_INLINE_MEM_0(Actor, Actor, IsWeaponDrawn, bool, return apSelf->GetWeaponMagicDrawn());
+    BIND_MEM(1, Actor, Actor, KillSilent, void, Actor *);
+    BIND_MEM(1, Actor, Actor, Kill, void, Actor *);
+    BIND_MEM(2, Actor, Actor, MarkItemAsFavorite, void, TESForm *, int);
+    BIND_MEM(2, Actor, Actor, ModFactionRank, void, TESFaction *, int);
+    BIND_LATENT_MEM(0, Actor, Actor, MoveToPackageLocation, void);
+    BIND_MEM(1, Actor, Actor, OpenInventory, void, bool);
+    BIND_LATENT_MEM(2, Actor, Actor, PathToReference, bool, TESObjectREFR *, float);
+    BIND_MEM(1, Actor, Actor, PlayIdle, bool, TESIdleForm *);
+    BIND_MEM(2, Actor, Actor, PlayIdleAction, bool, BGSAction *, TESObjectREFR *);
+    BIND_MEM(2, Actor, Actor, PlayIdleWithTarget, bool, TESIdleForm *, TESObjectREFR *);
+    BIND_MEM(1, Actor, Actor, PlaySubGraphAnimation, void, const BSFixedString &);
+    BIND_INLINE_MEM_1(Actor, Actor, RemoveFromFaction, void, TESFaction *, apSelf->RemoveFaction(arg1));
+    BIND_MEM(0, Actor, Actor, RemoveFromAllFactions, void);
+    BIND_MEM(1, Actor, Actor, RemovePerk, void, BGSPerk *);
+    BIND_MEM(1, Actor, Actor, RemoveSpell, bool, SpellItem *);
+    BIND_INLINE_MEM_0(Actor, Actor, ResetHealthAndLimbs, void, apSelf->RestoreFullHealthAndConditions());
+    BIND_LATENT_MEM(0, Actor, Actor, Resurrect, void);
+    BIND_MEM(0, Actor, Actor, SendAssaultAlarm, void);
+    BIND_MEM(1, Actor, Actor, SendTrespassAlarm, void, Actor *);
+    BIND_INLINE_MEM_1(Actor, Actor, SetAlert, void, bool, apSelf->SetAlert(arg1));
+    BIND_MEM(3, Actor, Actor, SetAllowFlying, void, bool, bool, bool);
+    BIND_MEM(2, Actor, Actor, SetAlpha, void, float, bool);
+    BIND_INLINE_MEM_1(Actor, Actor, SetAttackActorOnSight, void, bool, apSelf->SetAttackOnSight(arg1));
+    BIND_MEM(1, Actor, Actor, SetAvoidPlayer, void, bool);
+    BIND_INLINE_MEM_1(Actor, Actor, SetBribed, void, bool, apSelf->SetBribedbyPlayer(arg1));
+    BIND_MEM(1, Actor, Actor, SetCommandState, void, bool);
+    BIND_INLINE_MEM_1(Actor, Actor, SetCanDoCommand, void, bool, apSelf->SetCanDoFavor(arg1));
+    BIND_INLINE_MEM_1(Actor, Actor, SetCombatStyle, void, TESCombatStyle *, apSelf->SetCombatStyle(arg1));
+    BIND_INLINE_MEM_1(Actor, Actor, SetCrimeFaction, void, TESFaction *, apSelf->SetCrimeTrackingFaction(arg1));
+    BIND_MEM(1, Actor, Actor, SetCriticalStage, void, unsigned int);
+    BIND_INLINE_MEM_2(Actor, Actor, SetDoingFavor, void, bool, bool, apSelf->SetCommandState(arg1, arg2));
+    BIND_MEM(1, Actor, Actor, ChangeAnimFaceArchetype, void, BGSKeyword *);
+    BIND_MEM(1, Actor, Actor, SetEssential, void, bool);
+    BIND_MEM(1, Actor, Actor, SetEyeTexture, void, BGSTextureSet *);
+    BIND_MEM(2, Actor, Actor, SetFactionRank, void, TESFaction *, int);
+    BIND_INLINE_MEM_1(Actor, Actor, SetGhost, void, bool, apSelf->SetGhost(arg1));
+    BIND_INLINE_MEM_1(Actor, Actor, SetHasChargenSkeleton, void, bool, apSelf->SetHasChargenSkeleton(arg1, true));
+    BIND_MEM(1, Actor, Actor, SetHeadTracking, void, bool);
+    BIND_MEM(1, Actor, Actor, SetForcedLandingMarker, void, TESObjectREFR *);
+    BIND_INLINE_MEM_1(Actor, Actor, SetIntimidated, void, bool, apSelf->SetIntimidatedbyPlayer(arg1));
+    BIND_MEM(2, Actor, Actor, SetLookAt, void, TESObjectREFR *, bool);
+    BIND_INLINE_MEM_1(Actor, Actor, SetNoBleedoutRecovery, void, bool, apSelf->SetNoBleedoutRecovery(arg1));
+    BIND_INLINE_MEM_1(Actor, Actor, SetNotShowOnStealthMeter, void, bool, apSelf->SetNotShowOnStealthMeter(arg1));
+    BIND_MEM(2, Actor, Actor, SetOutfit, void, BGSOutfit *, bool);
+    BIND_MEM(1, Actor, Actor, SetOverrideVoiceType, void, BGSVoiceType *);
+    BIND_MEM(1, Actor, Actor, SetPlayerControls, void, bool);
+    BIND_MEM(0, Actor, Actor, SetPlayerResistingArrest, void);
+    BIND_INLINE_MEM_3(Actor, Actor, SetPlayerTeammate, void, bool, bool, bool, apSelf->SetPlayerTeammate(arg1, arg2, arg3));
+    BIND_MEM(1, Actor, Actor, SetProtected, void, bool);
+    BIND_MEM(1, Actor, Actor, SetRace, void, TESRace *);
+    BIND_MEM(2, Actor, Actor, SetRelationshipRank, void, Actor *, int);
+    BIND_MEM(1, Actor, Actor, SetRestrained, bool, bool);
+    BIND_MEM(2, Actor, Actor, SetSubGraphFloatVariable, void, const BSFixedString &, float);
+    BIND_MEM(1, Actor, Actor, SetUnconscious, bool, bool);
+    BIND_MEM(1, Actor, Actor, SetVehicle, void, Actor *);
+    BIND_MEM(0, Actor, Actor, ShowBarterMenu, void);
+    BIND_MEM(1, Actor, Actor, SnapIntoInteraction, bool, TESObjectREFR *);
+    BIND_MEM(1, Actor, Actor, StartCannibal, void, Actor *);
+    BIND_MEM(2, Actor, Actor, StartCombat, void, Actor *, bool);
+    BIND_MEM(0, Actor, Actor, StartDeferredKill, void);
+    BIND_MEM(2, Actor, Actor, StartFrenzyAttack, void, float, float);
+    BIND_MEM(1, Actor, Actor, StartVampireFeed, void, Actor *);
+    BIND_MEM(0, Actor, Actor, StopCombat, void);
+    BIND_MEM(0, Actor, Actor, StopCombatAlarm, void);
+    BIND_MEM(1, Actor, Actor, SwitchToPowerArmor, void, TESObjectREFR *);
+    BIND_MEM(1, Actor, Actor, TrapSoul, bool, Actor *);
+    BIND_MEM(0, Actor, Actor, UnequipAll, void);
+    BIND_MEM(3, Actor, Actor, UnequipItem, void, TESForm *, bool, bool);
+    BIND_MEM(1, Actor, Actor, UnequipItemSlot, void, unsigned int);
+    BIND_MEM(2, Actor, Actor, UnequipSpell, void, SpellItem *, unsigned int);
+    BIND_MEM(0, Actor, Actor, UnlockOwnedDoorsInCell, void);
+    BIND_INLINE_MEM_0(Actor, Actor, WillIntimidateSucceed, bool, return apSelf->CalculateIntimidateSuccess());
+    BIND_MEM(1, Actor, Actor, WornHasKeyword, bool, BGSKeyword *);
+    BIND_MEM(1, Actor, Actor, WouldBeStealing, bool, TESObjectREFR *);
+    BIND_MEM(1, Actor, Actor, WouldRefuseCommand, unsigned int, TESObjectREFR *);
+    BIND_MEM(0, Actor, Actor, StartSneaking, void);
+    BIND_MEM(0, Actor, Actor, DrawWeapon, void);
+    BIND_MEM(1, Actor, Actor, DogPlaceInMouth, void, TESForm *);
+    BIND_INLINE_MEM_0(Actor, Actor, DogDropItems, void, apSelf->DropDogItems());
 }
 
 }  // namespace GameScript

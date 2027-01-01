@@ -2,10 +2,12 @@
 #include "gamebryo/corelibs/nianimation/nianimationkey.h"
 #include "gamebryo/corelibs/nianimation/nifloatdata.h"
 #include "gamebryo/corelibs/nianimation/nifloatinterpolator.h"
+#include "gamebryo/corelibs/nianimation/nifloatkey.h"
 #include "gamebryo/corelibs/nianimation/niinterpolator.h"
 #include "gamebryo/corelibs/nianimation/nikeybasedinterpolator.h"
 #include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
+#include "gamebryo/corelibs/nimain/niobjectnet.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
 #include "gamebryo/corelibs/nisystem/nibinarystream.h"
@@ -54,6 +56,37 @@ void NiFloatInterpolator::GuaranteeTimeRange(float fStartTime, float fEndTime) {
         m_spFloatData->GuaranteeKeysAtStartAndEnd(fStartTime, fEndTime);
 }
 
+NiInterpolator *NiFloatInterpolator::GetSequenceInterpolator(float aStartTime, float aEndTime) {
+    NiInterpolator *interp = NiInterpolator::GetSequenceInterpolator(aStartTime, aEndTime);
+    if (m_spFloatData && interp) {
+        NiPointer<NiFloatData> spnewFloatData;
+        m_spFloatData->GetSequenceData(aStartTime, aEndTime, spnewFloatData);
+        static_cast<NiFloatInterpolator *>(interp)->SetFloatData(spnewFloatData);
+        static_cast<NiFloatInterpolator *>(interp)->m_uiLastIdx = 0;
+    }
+    return interp;
+}
+
+bool NiFloatInterpolator::Update(float fTime, NiObjectNET *pkInterpTarget, float &fValue) {
+    if (!TimeHasChanged(fTime)) {
+        fValue = m_fFloatValue;
+        if (m_fFloatValue == INVALID_FLOAT)
+            return false;
+        return true;
+    }
+    unsigned int uiNumKeys;
+    NiAnimationKey::KeyType eType;
+    unsigned char ucSize;
+    NiFloatKey *pkKeys = GetKeys(uiNumKeys, eType, ucSize);
+    if (uiNumKeys > 0)
+        m_fFloatValue = NiFloatKey::GenInterp(fTime, pkKeys, eType, uiNumKeys, m_uiLastIdx, ucSize);
+    if (m_fFloatValue == INVALID_FLOAT)
+        return false;
+    fValue = m_fFloatValue;
+    m_fLastTime = fTime;
+    return true;
+}
+
 void NiFloatInterpolator::CopyMembers(NiFloatInterpolator *pkDest, NiCloningProcess &kCloning) {
     NiKeyBasedInterpolator::CopyMembers(pkDest, kCloning);
     pkDest->m_fFloatValue = m_fFloatValue;
@@ -93,4 +126,17 @@ void NiFloatInterpolator::SaveBinary(NiStream &kStream) {
     NiBinaryStream *output = &kStream.Ostr();
     output->Write(&m_fFloatValue, 4);
     kStream.SaveLinkID(m_spFloatData);
+}
+
+bool NiFloatInterpolator::IsEqual(NiObject *pkObject) {
+    if (!NiKeyBasedInterpolator::IsEqual(pkObject))
+        return false;
+    if (m_fFloatValue != static_cast<NiFloatInterpolator *>(pkObject)->m_fFloatValue)
+        return false;
+    if ((m_spFloatData && !static_cast<NiFloatInterpolator *>(pkObject)->m_spFloatData) || (!m_spFloatData
+        && static_cast<NiFloatInterpolator *>(pkObject)->m_spFloatData))
+        return false;
+    if (m_spFloatData && !m_spFloatData->IsEqual(static_cast<NiFloatInterpolator *>(pkObject)->m_spFloatData))
+        return false;
+    return true;
 }

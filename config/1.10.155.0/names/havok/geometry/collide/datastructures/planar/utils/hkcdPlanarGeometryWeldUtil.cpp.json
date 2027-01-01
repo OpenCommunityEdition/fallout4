@@ -1,28 +1,9 @@
 {
-"2": {
-"??$explicitStackQuickSort@VhkIntVector@@P6AHAEBV1@0@Z@hkAlgorithm@f4m_141ffcd70@@YAXPEAVhkIntVector@@HP6AHAEBV2@1@Z@Z": "??$explicitStackQuickSort@VhkIntVector@@P6AHAEBV1@0@Z@hkAlgorithm@@YAXPEAVhkIntVector@@HP6AHAEBV1@1@Z@Z",
-"?DAT_142eac2c0@f4m_141ffcd70@@3T__m128@@B": "hkVector4fComparison_maskToComparison+0x70",
-"?approximateNormal@hkcdPlaneWeldUtilImpl@f4m_141ffcd70@@YAXAEBUPlane@hkcdPlanarGeometryPrimitives@@AEAVhkIntVector@@@Z": "hkcdPlaneWeldUtilImpl::approximateNormal",
-"?hkcdPlaneWeldUtilImpl_vectorLess@hkcdPlaneWeldUtilImpl@f4m_141ffcd70@@YAHAEBVhkIntVector@@0@Z": "?vectorLess@hkcdPlaneWeldUtilImpl@@YAHAEBVhkIntVector@@0@Z",
-"?weldPlanes@hkcdPlanarGeometryWeldUtil@f4m_141ffcd70@@SAXAEBV?$hkArray@UPlane@hkcdPlanarGeometryPrimitives@@UhkContainerHeapAllocator@@@@AEAV3@AEAV?$hkArray@HUhkContainerHeapAllocator@@@@@Z": "?weldPlanes@hkcdPlanarGeometryWeldUtil@@SAXAEBV?$hkArray@UPlane@hkcdPlanarGeometryPrimitives@@UhkContainerHeapAllocator@@@@AEAV2@AEAV?$hkArray@HUhkContainerHeapAllocator@@@@@Z"
-},
-"3": {
-"??$explicitStackQuickSort@VhkIntVector@@P6AHAEBV1@0@Z@hkAlgorithm@f4m_141ffd2e0@@YAXPEAVhkIntVector@@HP6AHAEBV2@1@Z@Z": "??$explicitStackQuickSort@VhkIntVector@@P6AHAEBV1@0@Z@hkAlgorithm@@YAXPEAVhkIntVector@@HP6AHAEBV1@1@Z@Z",
-"?approximateNormal@hkcdPlaneWeldUtilImpl@f4m_141ffd2e0@@YAXAEBUPlane@hkcdPlanarGeometryPrimitives@@AEAVhkIntVector@@@Z": "hkcdPlaneWeldUtilImpl::approximateNormal",
-"?computeMappingBetweenPlaneSets@hkcdPlanarGeometryWeldUtil@f4m_141ffd2e0@@SAXAEBV?$hkArray@UPlane@hkcdPlanarGeometryPrimitives@@UhkContainerHeapAllocator@@@@0AEAV?$hkArray@HUhkContainerHeapAllocator@@@@H@Z": "?computeMappingBetweenPlaneSets@hkcdPlanarGeometryWeldUtil@@SAXAEBV?$hkArray@UPlane@hkcdPlanarGeometryPrimitives@@UhkContainerHeapAllocator@@@@0AEAV?$hkArray@HUhkContainerHeapAllocator@@@@H@Z",
-"?hkcdPlanarGeometryPredicates_coplanar@f4m_141ffd2e0@@YA?AW4Coplanarity@hkcdPlanarGeometryPredicates@@AEBUPlane@hkcdPlanarGeometryPrimitives@@0@Z": "?coplanar@hkcdPlanarGeometryPredicates@@SA?AW4Coplanarity@1@AEBUPlane@hkcdPlanarGeometryPrimitives@@0@Z",
-"?hkcdPlaneWeldUtilImpl_vectorLess@f4m_141ffd2e0@@YAHAEBVhkIntVector@@0@Z": "?vectorLess@hkcdPlaneWeldUtilImpl@@YAHAEBVhkIntVector@@0@Z",
-"hkVector4fComparison_maskToComparison_f": "hkVector4fComparison_maskToComparison"
-},
 "4": {
 "?collide@hk1AxisSweep@f4m_141ffd750@@SAXPEBUAabbInt@12@HAEAV?$hkArray@UhkKeyPair@f4m_141ffd750@@UhkContainerHeapAllocator@@@@@Z": "?collide@hk1AxisSweep@@SAXPEBUAabbInt@1@HAEAV?$hkArray@UhkKeyPair@@UhkContainerHeapAllocator@@@@@Z",
 "?getPotentiallyCollidingPoints@hkcdPlanarGeometryWeldUtil@f4m_141ffd750@@SAXAEAV?$hkArray@VhkIntVector@@UhkContainerHeapAllocator@@@@IAEAV?$hkArray@UhkKeyPair@f4m_141ffd750@@UhkContainerHeapAllocator@@@@@Z": "?getPotentiallyCollidingPoints@hkcdPlanarGeometryWeldUtil@@SAXAEAV?$hkArray@VhkIntVector@@UhkContainerHeapAllocator@@@@IAEAV?$hkArray@UhkKeyPair@@UhkContainerHeapAllocator@@@@@Z",
 "?set@AabbInt@hk1AxisSweep@f4m_141ffd750@@QEAAXAEBVhkAabb@@H@Z": "?set@AabbInt@hk1AxisSweep@@QEAAXAEBVhkAabb@@H@Z",
 "?sortAabbs@hk1AxisSweep@f4m_141ffd750@@SAXPEAUAabbInt@12@H@Z": "?sortAabbs@hk1AxisSweep@@SAXPEAUAabbInt@1@H@Z"
-},
-"5": {
-"?approximateNormal@hkcdPlaneWeldUtilImpl@f4m_141ffd910@@YAXAEBUPlane@hkcdPlanarGeometryPrimitives@@AEAVhkIntVector@@@Z": "hkcdPlaneWeldUtilImpl::approximateNormal",
-"hkVector4fComparison_maskToComparison_f": "hkVector4fComparison_maskToComparison"
 },
 "6": {
 "??$_explicitStackQuickSort@VhkIntVector@@P6AHAEBV1@0@Z@hkAlgorithm@f4m_141ffdd00@@YAXPEAVhkIntVector@@HP6AHAEBV2@1@Z@Z": "??$_explicitStackQuickSort@VhkIntVector@@P6AHAEBV1@0@Z@hkAlgorithm@@YAXPEAVhkIntVector@@HP6AHAEBV1@1@Z@Z",

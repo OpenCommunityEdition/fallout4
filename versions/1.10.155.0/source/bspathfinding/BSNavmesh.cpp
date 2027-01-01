@@ -30,8 +30,14 @@
 #undef BS_FILE
 #define BS_FILE "BSNavmesh.cpp"
 extern __declspec(thread) MEM_CONTEXT etMemContextS;
+const float MAX_DISTANCE = 150.0f;
 
 namespace {
+
+const unsigned int GetPortalEdgeHashID(const unsigned short aTriIndex, const int aEdgeIndex) {
+    BSASSERT(62, aEdgeIndex >= 0 && aEdgeIndex < 3, "aEdgeIndex>=0 && aEdgeIndex<3");
+    return (aTriIndex << 2) | (aEdgeIndex % 3);
+}
 
 void UnpackPortalEdgeHashID(unsigned int aHashID, unsigned short &arOUTTriIndex, int &arOUTEdgeIndex) {
     arOUTTriIndex = aHashID >> 2;
@@ -187,6 +193,27 @@ bool BSNavmesh::FindClosestTriangleForLocation(const NiPoint3 &arLocation, unsig
         arRetTriIndex, arbRetOnTriangle, apfClosestZ);
 }
 
+int NavMeshTriangleEdgeSortFunction(const void *apEdge1, const void *apEdge2) {
+    const float fLeft = static_cast<const float *>(apEdge1)[2];
+    const float fRight = static_cast<const float *>(apEdge2)[2];
+    if (fLeft > fRight)
+        return 1;
+    else if (fLeft < fRight)
+        return -1;
+    return 0;
+}
+
+unsigned short BSNavmesh::FindPointForLocation(NiPoint3 aTarget) {
+    for (unsigned int i = 0; i < Vertices.QSize(); ++i) {
+        NiPoint3 center0 = GetVertex(i)->Location;
+        center0.z = 0.0f;
+        aTarget.z = 0.0f;
+        if ((center0 - aTarget).Length() < MAX_DISTANCE)
+            return i;
+    }
+    return 0xFFFF;
+}
+
 bool BSNavmesh::IsPointInsideNavmesh(const NiPoint3 &arPoint) {
     unsigned short local;
     unsigned short id = FindTriangleForLocation(arPoint, BSPathing::QInstance().QDefaultTriangleFilter(),
@@ -219,6 +246,10 @@ void BSNavmesh::FindInterectingEdge2(BSNavMeshInternal::FIEResult &arResult, uns
             arResult.iEdge = j;
         }
     }
+}
+
+void BSNavmesh::GetOverlappedTriangleList(const NiPointer<BSNavmeshObstacleData> &apObstacle, const NiPoint3 &afFudge, BSScrapArray<unsigned short> &arRetTriangles) {
+    GetOverlappedTriangleList_Priv(apObstacle, afFudge, arRetTriangles);
 }
 
 bool BSNavmesh::RemoveObstacle(const NiPointer<BSNavmeshObstacleData> &apObstacle, bool abUpdateState) {

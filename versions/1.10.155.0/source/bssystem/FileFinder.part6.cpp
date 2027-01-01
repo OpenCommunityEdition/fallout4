@@ -9,69 +9,6 @@
 #include <stdlib.h>
 #include <io.h>
 
-// @f4 0x141b4ec80
-// FileFinder::FileFinder   filefinder.cpp:54
-namespace f4m_141b4ec90 {
-// The singleton being built: two base subobjects.  src: reasoned name
-struct SingletonObject {
-    uint8_t m_pad00[0x10];      // 0x00
-    uint8_t m_kSecond[0x08];    // 0x10
-};
-
-// The thread-local allocation tag the singleton construction switches.
-// src: reasoned name (.tls 0x9c0)
-extern "C" __declspec(thread) int32_t etMemContextS;
-
-// The singleton and the flag published with it.  src: reasoned name
-extern "C" void* FileFinder_pFinder;
-extern "C" bool FileFinder_bUseDDXTextures;
-
-// Initialises the two base subobjects.  src: traced callee
-extern "C" void BSTArrayHeapAllocator_ctor(void* object);
-extern "C" void BSTArrayBase_ctor(void* object);
-
-// Registers a teardown function.  src: traced callee
-extern "C" void NiFile_SetFileCreateFunc(void* function);
-extern "C" void NiFile_SetFileAccessFunc(void* function);
-
-// The registered teardown functions.  src: traced callee
-extern "C" char FileFinder_GetFile[];
-extern "C" char FileFinder_AccessFile[];
-
-// Builds the singleton, registers its teardown and publishes the flag.
-// src: reasoned name
-void* FileFinder_ctor(void* self, void* unused1, void* unused2, bool flag)
-{
-    SingletonObject* object = (SingletonObject*)self;
-    BSTArrayHeapAllocator_ctor(object);
-    BSTArrayBase_ctor(object->m_kSecond);
-
-    int32_t savedTag = etMemContextS;
-    etMemContextS = 9;
-
-    if (FileFinder_pFinder == NULL)
-        FileFinder_pFinder = self;
-
-    NiFile_SetFileCreateFunc(FileFinder_GetFile);
-    NiFile_SetFileAccessFunc(FileFinder_AccessFile);
-    FileFinder_bUseDDXTextures = flag;
-
-    etMemContextS = savedTag;
-    return self;
-}
-}   // namespace f4m_141b4ec90
-
-// @f4 0x141b4eef0
-// FileFinder::GetFile   filefinder.cpp:153
-namespace f4m_141b4ef00 {
-void FileFinder_GetFile_2(void*, void*, void*, int);
-
-void FileFinder_GetFile_3(void* apArg1, void* apArg2, void* apArg3)
-{
-    FileFinder_GetFile_2(apArg1, apArg2, apArg3, 0xffff);
-}
-}   // namespace f4m_141b4ef00
-
 // @f4 0x141b4f230
 // FileFinder::BuildFileList   filefinder.cpp:595
 namespace f4m_141b4f240 {

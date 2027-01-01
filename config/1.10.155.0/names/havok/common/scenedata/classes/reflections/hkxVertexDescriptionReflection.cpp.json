@@ -1,10 +1,9 @@
 {
 "2": {
-"?DAT_143840c78@f4m_142aea660@@3_KA": "hkxVertexDescription_ElementDeclClass_Members+0x38",
-"?DAT_143840ca0@f4m_142aea660@@3_KA": "hkxVertexDescription_ElementDeclClass_Members+0x60",
-"?hkxVertexDescriptionDataTypeEnum@f4m_142aea660@@3_KA": "?hkxVertexDescriptionDataTypeEnum@@3PEBVhkClassEnum@@EB",
-"?hkxVertexDescriptionDataUsageEnum@f4m_142aea660@@3_KA": "?hkxVertexDescriptionDataUsageEnum@@3PEBVhkClassEnum@@EB",
-"?init_hkxVertexDescription_ElementDeclClass_Members@f4m_142aea660@@YAXXZ": "`dynamic initializer for 'hkxVertexDescription_ElementDeclClass_Members''",
+"?hkClass_ctor@f4m_142aea5f0@@YAXPEAXPEBDHI_JH2H0I22HI@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
+"?hkxVertexDescriptionElementDeclClass_f@f4m_142aea5f0@@3PAEA": "?hkxVertexDescriptionElementDeclClass@@3VhkClass@@B",
+"?hkxVertexDescription_ElementDeclClass_Members_f@f4m_142aea5f0@@3PAEA": "hkxVertexDescription_ElementDeclClass_Members",
+"?init_hkxVertexDescriptionElementDeclClass@f4m_142aea5f0@@YAXXZ": "`dynamic initializer for 'hkxVertexDescriptionElementDeclClass''",
 "hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "hkxVertexDescription_dtor": "??1hkxVertexDescription@@QEAA@XZ"
 }

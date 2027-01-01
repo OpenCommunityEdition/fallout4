@@ -6,6 +6,11 @@
 #include "havok/source/physics/constraint/data/pointtopath/hkpparametriccurve.h"
 #include "havok/source/physics/constraint/data/pointtopath/hkppointtopathconstraintdata.h"
 
+hkpPointToPathConstraintData::~hkpPointToPathConstraintData() {
+    if (m_path)
+        m_path->removeReference();
+}
+
 void hkpPointToPathConstraintData::setPath(hkpParametricCurve *apParametricCurve) {
     if (apParametricCurve)
         apParametricCurve->addReference();

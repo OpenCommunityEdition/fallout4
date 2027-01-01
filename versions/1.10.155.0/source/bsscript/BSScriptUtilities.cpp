@@ -132,6 +132,16 @@ const BSFixedString &NativeFunctionStub::GetDocString() const {
 
 void NativeFunctionStub::InsertLocals(StackFrame &arStackFrame) const {}
 
+}}  // namespace BSScript::Internal
+
+namespace BSScript { namespace Internal { namespace {
+
+BSFixedString sNativeFileNameC("native");
+
+}}}  // namespace BSScript::Internal
+
+namespace BSScript { namespace Internal {
+
 const BSFixedString &NativeFunctionStub::GetSourceFilename() const {
     return sNativeFileNameC;
 }
@@ -150,6 +160,23 @@ void NativeFunctionStub::SetCallableFromTasklets(bool abTaskletCallable) {
 }
 
 }}  // namespace BSScript::Internal
+
+namespace BSScript { namespace {
+
+BSFixedString sBadTypeC("<bad type>");
+BSFixedString sNoneTypeC("None");
+BSFixedString sStringTypeC("String");
+BSFixedString sStringArrayTypeC("String[]");
+BSFixedString sIntTypeC("Int");
+BSFixedString sIntArrayTypeC("Int[]");
+BSFixedString sFloatTypeC("Float");
+BSFixedString sFloatArrayTypeC("Float[]");
+BSFixedString sBoolTypeC("Bool");
+BSFixedString sBoolArrayTypeC("Bool[]");
+BSFixedString sVarTypeC("Var");
+BSFixedString sVarArrayTypeC("Var[]");
+
+}}  // namespace BSScript
 
 namespace BSScript {
 

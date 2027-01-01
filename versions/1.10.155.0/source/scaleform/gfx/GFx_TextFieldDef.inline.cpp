@@ -2,7 +2,6 @@
 // Once the code there uses them itself, their lines can go.
 namespace Scaleform { namespace GFx { class __declspec(dllexport) Clipboard; } }
 namespace Scaleform { namespace GFx { struct __declspec(dllexport) TextFieldDef; } }
-namespace Scaleform { namespace GFx { class __declspec(dllexport) Stream; } }
 namespace Scaleform { namespace GFx { class __declspec(dllexport) StaticTextDef; } }
 
 #include <new>
@@ -14,7 +13,6 @@ namespace Scaleform { namespace GFx { class __declspec(dllexport) StaticTextDef;
 #include "scaleform/kernel/sf_alg.h"
 #include "scaleform/kernel/sf_allocator.h"
 #include "scaleform/kernel/sf_array.h"
-#include "scaleform/kernel/sf_file.h"
 #include "scaleform/kernel/sf_refcount.h"
 #include "scaleform/render/text/text_core.h"
 
@@ -50,14 +48,11 @@ template unsigned __int64 Scaleform::ArrayDataBase<Scaleform::GFx::TextKeyMap::K
 template unsigned __int64 Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::GFx::TextKeyMap::KeyMapEntry, Scaleform::AllocatorGH<Scaleform::GFx::TextKeyMap::KeyMapEntry, 2>, Scaleform::ArrayDefaultPolicy>>::GetSize() const;
 template void Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::GFx::TextKeyMap::KeyMapEntry, Scaleform::AllocatorGH<Scaleform::GFx::TextKeyMap::KeyMapEntry, 2>, Scaleform::ArrayDefaultPolicy>>::InsertAt(unsigned __int64, Scaleform::GFx::TextKeyMap::KeyMapEntry const &);
 template bool Scaleform::ConstructorMov<Scaleform::GFx::TextKeyMap::KeyMapEntry>::IsMovable();
+template struct Emit<short (Scaleform::GFx::Stream::*)(), &Scaleform::GFx::Stream::ReadS16>;
 template void Scaleform::ArrayDataBase<Scaleform::GFx::TextKeyMap::KeyMapEntry, Scaleform::AllocatorGH<Scaleform::GFx::TextKeyMap::KeyMapEntry, 2>, Scaleform::ArrayDefaultPolicy>::Reserve(void const *, unsigned __int64);
 template void Scaleform::ArrayData<Scaleform::GFx::TextKeyMap::KeyMapEntry, Scaleform::AllocatorGH<Scaleform::GFx::TextKeyMap::KeyMapEntry, 2>, Scaleform::ArrayDefaultPolicy>::Resize(unsigned __int64);
 template void Scaleform::ArrayDataBase<Scaleform::GFx::TextKeyMap::KeyMapEntry, Scaleform::AllocatorGH<Scaleform::GFx::TextKeyMap::KeyMapEntry, 2>, Scaleform::ArrayDefaultPolicy>::ResizeNoConstruct(void const *, unsigned __int64);
 template void Scaleform::GFx::ResourcePtr<Scaleform::GFx::FontResource>::SetFromHandle(Scaleform::GFx::ResourceHandle const &);
-
-#ifndef SF_BUILD_SHIPPING
-template struct Emit<short (Scaleform::GFx::Stream::*)(), &Scaleform::GFx::Stream::ReadS16>;
-#endif
 
 // Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
 #pragma inline_depth(0)

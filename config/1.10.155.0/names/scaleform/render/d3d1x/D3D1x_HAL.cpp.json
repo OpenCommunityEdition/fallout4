@@ -123,15 +123,7 @@
 },
 "9": {
 "?D3D1x_RenderSync_SetFence@f4m_1421506b0@@YAPEAXPEAUObject@1@@Z": "?SetFence@RenderSync@D3D1x@Render@Scaleform@@MEAA_KXZ",
-"?DrawableFinish@?$StaticShaderManager@UShaderDesc@D3D1x@Render@Scaleform@f4m_142150160@@UVertexShaderDesc@2345@UUniform@2345@VShaderInterface@2345@VTexture@2345@@Render@Scaleform@f4m_142150160@@QEAA_NIPEAPEAVTexture@234@PEBV?$Matrix2x4@M@234@V?$Size@H@234@AEBV6234@PEAVShaderInterface@D3D1x@234@I@Z": "?DrawableFinish@?$StaticShaderManager@UShaderDesc@D3D1x@Render@Scaleform@@UVertexShaderDesc@234@UUniform@234@VShaderInterface@234@VTexture@234@@Render@Scaleform@@QEAA_NIPEAPEAVTexture@23@PEBV?$Matrix2x4@M@23@V?$Size@H@23@AEBV523@PEAVShaderInterface@D3D1x@23@I@Z",
-"?DrawableFinish@?$StaticShaderManager@UShaderDesc@D3D1x@Render@Scaleform@f4m_142150330@@UVertexShaderDesc@2345@UUniform@2345@VShaderInterface@2345@VTexture@2345@@Render@Scaleform@f4m_142150330@@QEAA_NIPEAPEAVTexture@234@PEBV?$Matrix2x4@M@234@V?$Size@H@234@AEBV6234@PEAVShaderInterface@D3D1x@234@I@Z": "?DrawableFinish@?$StaticShaderManager@UShaderDesc@D3D1x@Render@Scaleform@@UVertexShaderDesc@234@UUniform@234@VShaderInterface@234@VTexture@234@@Render@Scaleform@@QEAA_NIPEAPEAVTexture@23@PEBV?$Matrix2x4@M@23@V?$Size@H@23@AEBV523@PEAVShaderInterface@D3D1x@23@I@Z",
 "?Scaleform_RefCountImpl_AddRef@f4m_1421506b0@@YAXPEAX@Z": "?AddRef@RefCountImpl@Scaleform@@QEAAXXZ",
-"?SetCxform@?$ShaderInterfaceBase@UUniform@D3D1x@Render@Scaleform@f4m_142150160@@UShaderPair@2345@@Render@Scaleform@f4m_142150160@@QEAAXAEBUShaderPair@D3D1x@234@AEBVCxform@234@II@Z": "?SetCxform@?$ShaderInterfaceBase@UUniform@D3D1x@Render@Scaleform@@UShaderPair@234@@Render@Scaleform@@QEAAXAEBUShaderPair@D3D1x@23@AEBVCxform@23@II@Z",
-"?SetDrawableCxform@?$StaticShaderManager@UShaderDesc@D3D1x@Render@Scaleform@f4m_142150160@@UVertexShaderDesc@2345@UUniform@2345@VShaderInterface@2345@VTexture@2345@@Render@Scaleform@f4m_142150160@@QEAA_NPEAPEAVTexture@234@PEBV?$Matrix2x4@M@234@AEBV?$Size@H@234@PEBVCxform@234@PEBUVertexFormat@234@PEAVShaderInterface@D3D1x@234@I@Z": "?SetDrawableCxform@?$StaticShaderManager@UShaderDesc@D3D1x@Render@Scaleform@@UVertexShaderDesc@234@UUniform@234@VShaderInterface@234@VTexture@234@@Render@Scaleform@@QEAA_NPEAPEAVTexture@23@PEBV?$Matrix2x4@M@23@V?$Size@H@23@PEBVCxform@23@PEBUVertexFormat@23@PEAVShaderInterface@D3D1x@23@I@Z",
-"?SetDrawableMergeFill@?$StaticShaderManager@UShaderDesc@D3D1x@Render@Scaleform@f4m_142150330@@UVertexShaderDesc@2345@UUniform@2345@VShaderInterface@2345@VTexture@2345@@Render@Scaleform@f4m_142150330@@QEAA_NPEAPEAVTexture@234@PEBV?$Matrix2x4@M@234@AEBV?$Size@H@234@PEBV?$Matrix4x4@M@234@PEBUVertexFormat@234@PEAVShaderInterface@D3D1x@234@I@Z": "?SetDrawableMergeFill@?$StaticShaderManager@UShaderDesc@D3D1x@Render@Scaleform@@UVertexShaderDesc@234@UUniform@234@VShaderInterface@234@VTexture@234@@Render@Scaleform@@QEAA_NPEAPEAVTexture@23@PEBV?$Matrix2x4@M@23@V?$Size@H@23@PEBV?$Matrix4x4@M@23@PEBUVertexFormat@23@PEAVShaderInterface@D3D1x@23@I@Z",
-"?SetStaticShader@ShaderInterface@D3D1x@Render@Scaleform@f4m_142150160@@QEAA_NW4ShaderType@ShaderDesc@2345@PEBUVertexFormat@345@@Z": "?SetStaticShader@ShaderInterface@D3D1x@Render@Scaleform@@QEAA_NW4ShaderType@ShaderDesc@234@PEBUVertexFormat@34@@Z",
-"?SetStaticShader@ShaderInterface@D3D1x@Render@Scaleform@f4m_142150330@@QEAA_NW4ShaderType@ShaderDesc@2345@PEBUVertexFormat@345@@Z": "?SetStaticShader@ShaderInterface@D3D1x@Render@Scaleform@@QEAA_NW4ShaderType@ShaderDesc@234@PEBUVertexFormat@34@@Z",
-"?SetUniform@?$ShaderInterfaceBase@UUniform@D3D1x@Render@Scaleform@f4m_142150330@@UShaderPair@2345@@Render@Scaleform@f4m_142150330@@QEAAXAEBUShaderPair@D3D1x@234@IPEBMIII@Z": "?SetUniform@?$ShaderInterfaceBase@UUniform@D3D1x@Render@Scaleform@@UShaderPair@234@@Render@Scaleform@@QEAAXAEBUShaderPair@D3D1x@23@IPEBMIII@Z",
 "D3D1x_ShaderInterface_SetStaticShader": "?SetStaticShader@ShaderInterface@D3D1x@Render@Scaleform@@QEAA_NW4ShaderType@ShaderDesc@234@PEBUVertexFormat@34@@Z",
 "Render_StaticShaderManager_DrawableFinish": "?DrawableFinish@?$StaticShaderManager@UShaderDesc@D3D1x@Render@Scaleform@@UVertexShaderDesc@234@UUniform@234@VShaderInterface@234@VTexture@234@@Render@Scaleform@@QEAA_NIPEAPEAVTexture@23@PEBV?$Matrix2x4@M@23@V?$Size@H@23@AEBV523@PEAVShaderInterface@D3D1x@23@I@Z",
 "Render_StaticShaderManager_SetDrawableCopyPixelsFill": "?SetDrawableCopyPixelsFill@?$StaticShaderManager@UShaderDesc@D3D1x@Render@Scaleform@@UVertexShaderDesc@234@UUniform@234@VShaderInterface@234@VTexture@234@@Render@Scaleform@@QEAA_NPEAPEAVTexture@23@PEBV?$Matrix2x4@M@23@V?$Size@H@23@AEBV523@_N4PEBUVertexFormat@23@PEAVShaderInterface@D3D1x@23@I@Z"
@@ -158,27 +150,13 @@
 "vector_constructor_iterator": "??_H@YAXPEAX_KHP6APEAX0@Z@Z"
 },
 "15": {
-"??9Cxform@Render@Scaleform@f4m_1421513e0@@QEBA_NAEBV0123@@Z": "??9Cxform@Render@Scaleform@@QEBA_NAEBV012@@Z",
-"?Append@?$Matrix2x4@M@Render@Scaleform@f4m_1421513e0@@QEAAAEAV1234@AEBV1234@@Z": "?Append@?$Matrix2x4@M@Render@Scaleform@@QEAAAEAV123@AEBV123@@Z",
 "?D3D1x_HAL_SetRenderTarget@f4m_142151cf0@@YA_NPEAUHAL_142151cf0@1@PEAURenderTarget_142151cf0@1@_N@Z": "?SetRenderTarget@HAL@D3D1x@Render@Scaleform@@UEAA_NPEAVRenderTarget@34@_N@Z",
 "?HAL_RenderTargetEntry_ctor@f4m_142151cf0@@YAXPEAURenderTargetEntry_142151cf0@1@PEBU21@@Z": "??0RenderTargetEntry@HAL@Render@Scaleform@@QEAA@AEBU0123@@Z",
 "?HAL_RenderTargetEntry_op_assign@f4m_142151cf0@@YAXPEAURenderTargetEntry_142151cf0@1@PEBU21@@Z": "??4RenderTargetEntry@HAL@Render@Scaleform@@QEAAAEAU0123@AEBU0123@@Z",
-"?MatrixPoolImpl_HMatrixConstants_MatrixElementSizeTable@MatrixPoolImpl@Render@Scaleform@f4m_1421513e0@@3QBUElementsInfo@HMatrixConstants@1234@B": "?MatrixElementSizeTable@HMatrixConstants@MatrixPoolImpl@Render@Scaleform@@2PAUElementsInfo@1234@A",
-"?Render_Cxform_Identity@Render@Scaleform@f4m_1421513e0@@3VCxform@123@B": "?Identity@Cxform@Render@Scaleform@@2V123@A",
-"?Render_Matrix2x4_Identity@Render@Scaleform@f4m_1421513e0@@3V?$Matrix2x4@M@123@B": "?Identity@?$Matrix2x4@M@Render@Scaleform@@2V123@A",
 "?Render_MatrixState_ctor@f4m_142151cf0@@YAXPEAUMatrixState_142151cf0@1@@Z": "??0MatrixState@Render@Scaleform@@QEAA@XZ",
-"?Render_PrimitiveFillData_RequiresBlend@Render@Scaleform@f4m_1421513e0@@YA_NPEBUPrimitiveFillData@123@@Z": "?RequiresBlend@PrimitiveFillData@Render@Scaleform@@QEBA_NXZ",
-"?Render_PrimitiveFill_IsSolid@Render@Scaleform@f4m_1421513e0@@YA_NI@Z": "?IsSolid@PrimitiveFill@Render@Scaleform@@SA_NW4PrimitiveFillType@23@@Z",
 "?Scaleform_ArrayDataBase_ResizeNoConstruct@f4m_142151cf0@@YAXPEAURenderTargetArray_142151cf0@1@PEBX_K@Z": "?ResizeNoConstruct@?$ArrayDataBase@URenderTargetEntry@HAL@Render@Scaleform@@U?$AllocatorLH@URenderTargetEntry@HAL@Render@Scaleform@@$01@4@U?$ArrayConstPolicy@$0A@$07$00@4@@Scaleform@@QEAAXPEBX_K@Z",
 "?Scaleform_RefCountImplCore_dtor@f4m_142151cf0@@YAXPEAUMatrixState_142151cf0@1@@Z": "??1RefCountImplCore@Scaleform@@UEAA@XZ",
-"?Scaleform_RefCountImpl_Release@f4m_142151cf0@@YAXPEAURefCountVImpl_142151cf0@1@@Z": "?Release@RefCountImpl@Scaleform@@QEAAXXZ",
-"?SetMatrix@?$ShaderInterfaceBase@UUniform@D3D1x@Render@Scaleform@f4m_1421513e0@@UShaderPair@2345@@Render@Scaleform@f4m_1421513e0@@QEAAXAEBUShaderPair@D3D1x@234@IAEBV?$Matrix2x4@M@234@AEBVHMatrix@MatrixPoolImpl@234@PEBVMatrixState@234@II@Z": "?SetMatrix@?$ShaderInterfaceBase@UUniform@D3D1x@Render@Scaleform@@UShaderPair@234@@Render@Scaleform@@QEAAXAEBUShaderPair@D3D1x@23@IAEBV?$Matrix2x4@M@23@AEBVHMatrix@MatrixPoolImpl@23@PEBVMatrixState@23@II@Z",
-"?SetPrimitiveFill@?$StaticShaderManager@UShaderDesc@D3D1x@Render@Scaleform@f4m_1421513e0@@UVertexShaderDesc@2345@UUniform@2345@VShaderInterface@2345@VTexture@2345@@Render@Scaleform@f4m_1421513e0@@QEAAAEBUShaderPair@D3D1x@234@PEAVPrimitiveFill@234@AEAIIPEBUVertexFormat@234@IPEBVMatrixState@234@PEBUMeshEntry@Primitive@234@PEAVShaderInterface@6234@@Z": "?SetPrimitiveFill@?$StaticShaderManager@UShaderDesc@D3D1x@Render@Scaleform@@UVertexShaderDesc@234@UUniform@234@VShaderInterface@234@VTexture@234@@Render@Scaleform@@QEAAAEBUShaderPair@D3D1x@23@PEAVPrimitiveFill@23@AEAIIPEBUVertexFormat@23@IPEBVMatrixState@23@PEBUMeshEntry@Primitive@23@PEAVShaderInterface@523@@Z",
-"?SetStaticShader@ShaderInterface@D3D1x@Render@Scaleform@f4m_1421513e0@@QEAA_NW4ShaderType@ShaderDesc@2345@PEBUVertexFormat@345@@Z": "?SetStaticShader@ShaderInterface@D3D1x@Render@Scaleform@@QEAA_NW4ShaderType@ShaderDesc@234@PEBUVertexFormat@34@@Z",
-"?SetTexture@ShaderInterface@D3D1x@Render@Scaleform@f4m_1421513e0@@QEAAXUShaderPair@2345@IPEAVTexture@345@UImageFillMode@345@I@Z": "?SetTexture@ShaderInterface@D3D1x@Render@Scaleform@@QEAAXUShaderPair@234@IPEAVTexture@34@UImageFillMode@34@I@Z",
-"?SetUniform@?$ShaderInterfaceBase@UUniform@D3D1x@Render@Scaleform@f4m_1421513e0@@UShaderPair@2345@@Render@Scaleform@f4m_1421513e0@@QEAAXAEBUShaderPair@D3D1x@234@IPEBMIII@Z": "?SetUniform@?$ShaderInterfaceBase@UUniform@D3D1x@Render@Scaleform@@UShaderPair@234@@Render@Scaleform@@QEAAXAEBUShaderPair@D3D1x@23@IPEBMIII@Z",
-"?SetUserUniforms@?$ShaderInterfaceBase@UUniform@D3D1x@Render@Scaleform@f4m_1421513e0@@UShaderPair@2345@@Render@Scaleform@f4m_1421513e0@@QEAAXAEBUShaderPair@D3D1x@234@AEBVHMatrix@MatrixPoolImpl@234@H@Z": "?SetUserUniforms@?$ShaderInterfaceBase@UUniform@D3D1x@Render@Scaleform@@UShaderPair@234@@Render@Scaleform@@QEAAXAEBUShaderPair@D3D1x@23@AEBVHMatrix@MatrixPoolImpl@23@H@Z",
-"?StaticShaderForFill@?$StaticShaderManager@UShaderDesc@D3D1x@Render@Scaleform@f4m_1421513e0@@UVertexShaderDesc@2345@UUniform@2345@VShaderInterface@2345@VTexture@2345@@Render@Scaleform@f4m_1421513e0@@QEAA?AW4ShaderType@ShaderDesc@D3D1x@234@PEAVPrimitiveFill@234@AEAII@Z": "?StaticShaderForFill@?$StaticShaderManager@UShaderDesc@D3D1x@Render@Scaleform@@UVertexShaderDesc@234@UUniform@234@VShaderInterface@234@VTexture@234@@Render@Scaleform@@QEAA?AW4ShaderType@ShaderDesc@D3D1x@23@PEAVPrimitiveFill@23@AEAII@Z"
+"?Scaleform_RefCountImpl_Release@f4m_142151cf0@@YAXPEAURefCountVImpl_142151cf0@1@@Z": "?Release@RefCountImpl@Scaleform@@QEAAXXZ"
 },
 "16": {
 "??0BlurFilterState@Render@Scaleform@f4m_142153cf0@@QEAA@H@Z": "??0BlurFilterState@Render@Scaleform@@QEAA@H@Z",
@@ -223,64 +201,31 @@
 },
 "20": {
 "??0String@Scaleform@f4m_14214e410@@QEAA@PEBD@Z": "??0String@Scaleform@@QEAA@PEBD@Z",
-"??0String@Scaleform@f4m_1421544c0@@QEAA@AEBV012@@Z": "??0String@Scaleform@@QEAA@AEBV01@@Z",
-"??0String@Scaleform@f4m_1421544c0@@QEAA@PEBD@Z": "??0String@Scaleform@@QEAA@PEBD@Z",
 "?ConstructArray@?$ConstructorMov@URenderTargetEntry@HAL@Render@Scaleform@f4m_14214e410@@@Scaleform@f4m_14214e410@@SAXPEAX_K@Z": "?ConstructArray@?$ConstructorMov@URenderTargetEntry@HAL@Render@Scaleform@@@Scaleform@@SAXPEAX_K@Z",
-"?D3D1x_ShaderInterface_Finish@ShaderInterface@D3D1x@Render@Scaleform@f4m_1421544c0@@QEAAXI@Z": "?Finish@ShaderInterface@D3D1x@Render@Scaleform@@QEAAXI@Z",
-"?D3D1x_ShaderInterface_SetStaticShader@ShaderInterface@D3D1x@Render@Scaleform@f4m_1421544c0@@QEAA_NIPEBUVertexFormat@2345@@Z": "?SetStaticShader@ShaderInterface@D3D1x@Render@Scaleform@@QEAA_NW4ShaderType@ShaderDesc@234@PEBUVertexFormat@34@@Z",
-"?DAT_146577eb0_heap@Scaleform@f4m_1421544c0@@3PEAVIMemoryHeap@12@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",
 "?PopRenderTarget@HAL@D3D1x@Render@Scaleform@f4m_14214e410@@UEAAXI@Z": "?PopRenderTarget@HAL@D3D1x@Render@Scaleform@@UEAAXI@Z",
-"?Render_ShaderInterfaceBase_SetUniform@ShaderInterface@D3D1x@Render@Scaleform@f4m_1421544c0@@QEAAXAEBUShaderPair@2345@IPEBMIII@Z": "?SetUniform@?$ShaderInterfaceBase@UUniform@D3D1x@Render@Scaleform@@UShaderPair@234@@Render@Scaleform@@QEAAXAEBUShaderPair@D3D1x@23@IPEBMIII@Z",
 "?ResizeNoConstruct@?$ArrayDataBase@URenderTargetEntry@HAL@Render@Scaleform@f4m_14214e410@@U?$AllocatorLH@URenderTargetEntry@HAL@Render@Scaleform@f4m_14214e410@@$01@45@U?$ArrayConstPolicy@$0A@$07$00@45@@Scaleform@f4m_14214e410@@QEAAXPEBX_K@Z": "?ResizeNoConstruct@?$ArrayDataBase@URenderTargetEntry@HAL@Render@Scaleform@@U?$AllocatorLH@URenderTargetEntry@HAL@Render@Scaleform@@$01@4@U?$ArrayConstPolicy@$0A@$07$00@4@@Scaleform@@QEAAXPEBX_K@Z",
 "?Scaleform_Memory_pGlobalHeap@f4m_14214e410@@3PEAVMemoryHeap@Scaleform@1@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",
-"?SetSamplerState@TextureManager@D3D1x@Render@Scaleform@f4m_14214e410@@QEAAXIIPEAPEAUID3D11ShaderResourceView@5@PEAUID3D11SamplerState@5@@Z": "?SetSamplerState@TextureManager@D3D1x@Render@Scaleform@@QEAAXIIPEAPEAUID3D11ShaderResourceView@@PEAUID3D11SamplerState@@@Z",
-"?drawMaskClearRectangles@ShaderHAL@D3D1x@Render@Scaleform@f4m_1421544c0@@QEAAXPEBUMatrix2F@345@_K@Z": "?drawMaskClearRectangles@?$ShaderHAL@VShaderManager@D3D1x@Render@Scaleform@@VShaderInterface@234@@Render@Scaleform@@MEAAXPEBV?$Matrix2x4@M@23@_K@Z"
+"?SetSamplerState@TextureManager@D3D1x@Render@Scaleform@f4m_14214e410@@QEAAXIIPEAPEAUID3D11ShaderResourceView@5@PEAUID3D11SamplerState@5@@Z": "?SetSamplerState@TextureManager@D3D1x@Render@Scaleform@@QEAAXIIPEAPEAUID3D11ShaderResourceView@@PEAUID3D11SamplerState@@@Z"
 },
 "21": {
 "??DRender@Scaleform@f4m_142149550@@YA?BV?$Matrix2x4@M@012@AEBV3012@0@Z": "??DRender@Scaleform@@YA?BV?$Matrix2x4@M@01@AEBV201@0@Z",
-"?BlendFactors@Render@Scaleform@f4m_142152f90@@3QBIB": "BlendFactors",
-"?BlendOps@Render@Scaleform@f4m_142152f90@@3QBIB": "BlendOps",
-"?Render_HAL_BlendModeTable@Render@Scaleform@f4m_142152f90@@3QBUBlendModeDescriptor@123@B": "?BlendModeTable@HAL@Render@Scaleform@@2PAUBlendModeDescriptor@123@A",
-"?createBlendStates@HAL@D3D1x@Render@Scaleform@f4m_142152f90@@QEAA_NXZ": "?createBlendStates@HAL@D3D1x@Render@Scaleform@@QEAA_NXZ",
 "__ImageBase": "_sub_140000000"
 },
 "22": {
 "??0String@Scaleform@f4m_14214b960@@QEAA@AEBV012@@Z": "??0String@Scaleform@@QEAA@AEBV01@@Z",
 "??0String@Scaleform@f4m_14214b960@@QEAA@PEBD@Z": "??0String@Scaleform@@QEAA@PEBD@Z",
 "?DrawableCopyback@?$ShaderHAL@VShaderManager@D3D1x@Render@Scaleform@f4m_14214b960@@VShaderInterface@2345@@Render@Scaleform@f4m_14214b960@@UEAAXPEAVTexture@234@AEBV?$Matrix2x4@M@234@1I@Z": "?DrawableCopyback@?$ShaderHAL@VShaderManager@D3D1x@Render@Scaleform@@VShaderInterface@234@@Render@Scaleform@@UEAAXPEAVTexture@23@AEBV?$Matrix2x4@M@23@1I@Z",
-"?DrawableFinish@?$StaticShaderManager@UShaderDesc@D3D1x@Render@Scaleform@f4m_14214bce0@@UVertexShaderDesc@2345@UUniform@2345@VShaderInterface@2345@VTexture@2345@@Render@Scaleform@f4m_14214bce0@@QEAA_NIPEAPEAVTexture@234@PEBV?$Matrix2x4@M@234@V?$Size@H@234@AEBV6234@PEAVShaderInterface@D3D1x@234@I@Z": "?DrawableFinish@?$StaticShaderManager@UShaderDesc@D3D1x@Render@Scaleform@@UVertexShaderDesc@234@UUniform@234@VShaderInterface@234@VTexture@234@@Render@Scaleform@@QEAA_NIPEAPEAVTexture@23@PEBV?$Matrix2x4@M@23@V?$Size@H@23@AEBV523@PEAVShaderInterface@D3D1x@23@I@Z",
 "?Finish@ShaderInterface@D3D1x@Render@Scaleform@f4m_14214b960@@QEAAXI@Z": "?Finish@ShaderInterface@D3D1x@Render@Scaleform@@QEAAXI@Z",
-"?Finish@ShaderInterface@D3D1x@Render@Scaleform@f4m_14214bce0@@QEAAXI@Z": "?Finish@ShaderInterface@D3D1x@Render@Scaleform@@QEAAXI@Z",
 "?Scaleform_Memory_pGlobalHeap@Scaleform@f4m_14214b960@@3PEAVMemoryHeap@12@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",
 "?SetStaticShader@ShaderInterface@D3D1x@Render@Scaleform@f4m_14214b960@@QEAA_NW4ShaderType@ShaderDesc@2345@PEBUVertexFormat@345@@Z": "?SetStaticShader@ShaderInterface@D3D1x@Render@Scaleform@@QEAA_NW4ShaderType@ShaderDesc@234@PEBUVertexFormat@34@@Z",
 "?SetTexture@ShaderInterface@D3D1x@Render@Scaleform@f4m_14214b960@@QEAAXUShaderPair@2345@IPEAVTexture@345@UImageFillMode@345@I@Z": "?SetTexture@ShaderInterface@D3D1x@Render@Scaleform@@QEAAXUShaderPair@234@IPEAVTexture@34@UImageFillMode@34@I@Z",
-"?SetTexture@ShaderInterface@D3D1x@Render@Scaleform@f4m_14214bce0@@QEAAXUShaderPair@2345@IPEAVTexture@345@UImageFillMode@345@I@Z": "?SetTexture@ShaderInterface@D3D1x@Render@Scaleform@@QEAAXUShaderPair@234@IPEAVTexture@34@UImageFillMode@34@I@Z",
-"?SetUniform@?$ShaderInterfaceBase@UUniform@D3D1x@Render@Scaleform@f4m_14214b960@@UShaderPair@2345@@Render@Scaleform@f4m_14214b960@@QEAAXAEBUShaderPair@D3D1x@234@IPEBMIII@Z": "?SetUniform@?$ShaderInterfaceBase@UUniform@D3D1x@Render@Scaleform@@UShaderPair@234@@Render@Scaleform@@QEAAXAEBUShaderPair@D3D1x@23@IPEBMIII@Z",
-"?SetUniform@?$ShaderInterfaceBase@UUniform@D3D1x@Render@Scaleform@f4m_14214bce0@@UShaderPair@2345@@Render@Scaleform@f4m_14214bce0@@QEAAXAEBUShaderPair@D3D1x@234@IPEBMIII@Z": "?SetUniform@?$ShaderInterfaceBase@UUniform@D3D1x@Render@Scaleform@@UShaderPair@234@@Render@Scaleform@@QEAAXAEBUShaderPair@D3D1x@23@IPEBMIII@Z"
+"?SetUniform@?$ShaderInterfaceBase@UUniform@D3D1x@Render@Scaleform@f4m_14214b960@@UShaderPair@2345@@Render@Scaleform@f4m_14214b960@@QEAAXAEBUShaderPair@D3D1x@234@IPEBMIII@Z": "?SetUniform@?$ShaderInterfaceBase@UUniform@D3D1x@Render@Scaleform@@UShaderPair@234@@Render@Scaleform@@QEAAXAEBUShaderPair@D3D1x@23@IPEBMIII@Z"
 },
 "23": {
 "?createConstantBuffers@HAL@D3D1x@Render@Scaleform@f4m_142153120@@QEAA_NXZ": "?createConstantBuffers@HAL@D3D1x@Render@Scaleform@@QEAA_NXZ"
 },
 "24": {
 "?DAT_143872b8c@@3EA": "?DepthStencilModeTable@HAL@Render@Scaleform@@1PAUHALDepthStencilDescriptor@123@A+0xc"
-},
-"25": {
-"??0String@Scaleform@f4m_14214c0f0@@QEAA@AEBV012@@Z": "??0String@Scaleform@@QEAA@AEBV01@@Z",
-"??0String@Scaleform@f4m_14214c0f0@@QEAA@PEBD@Z": "??0String@Scaleform@@QEAA@PEBD@Z",
-"?DrawablePaletteMap@?$ShaderHAL@VShaderManager@D3D1x@Render@Scaleform@f4m_14214c0f0@@VShaderInterface@2345@@Render@Scaleform@f4m_14214c0f0@@UEAAXPEAPEAVTexture@234@PEBV?$Matrix2x4@M@234@AEBV6234@IPEBK@Z": "?DrawablePaletteMap@?$ShaderHAL@VShaderManager@D3D1x@Render@Scaleform@@VShaderInterface@234@@Render@Scaleform@@UEAAXPEAPEAVTexture@23@PEBV?$Matrix2x4@M@23@AEBV523@IPEBK@Z",
-"?Release@RefCountVImpl@Scaleform@f4m_14214c0f0@@QEAAXXZ": "?Release@RefCountImpl@Scaleform@@QEAAXXZ",
-"?Scaleform_Memory_pGlobalHeap@Scaleform@f4m_14214c0f0@@3PEAVMemoryHeap@12@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",
-"?SetDrawablePaletteMap@?$StaticShaderManager@UShaderDesc@D3D1x@Render@Scaleform@f4m_14214c0f0@@UVertexShaderDesc@2345@UUniform@2345@VShaderInterface@2345@VTexture@2345@@Render@Scaleform@f4m_14214c0f0@@QEAA_NPEAPEAVTexture@234@PEBV?$Matrix2x4@M@234@V?$Size@H@234@AEBV6234@PEAV5234@PEBUVertexFormat@234@PEAVShaderInterface@D3D1x@234@I@Z": "?SetDrawablePaletteMap@?$StaticShaderManager@UShaderDesc@D3D1x@Render@Scaleform@@UVertexShaderDesc@234@UUniform@234@VShaderInterface@234@VTexture@234@@Render@Scaleform@@QEAA_NPEAPEAVTexture@23@PEBV?$Matrix2x4@M@23@V?$Size@H@23@AEBV523@PEAV423@PEBUVertexFormat@23@PEAVShaderInterface@D3D1x@23@I@Z",
-"?applyBlendMode@HAL@Render@Scaleform@f4m_14214c0f0@@QEAAXW4BlendMode@234@_N1@Z": "?applyBlendMode@HAL@Render@Scaleform@@QEAAXW4BlendMode@23@_N1@Z",
-"?freePlanes@ImageData@Render@Scaleform@f4m_14214c0f0@@AEAAXXZ": "?freePlanes@ImageData@Render@Scaleform@@AEAAXXZ"
-},
-"26": {
-"?IsIndexAtMostTwo@@YA_NI@Z": "?IsSolid@PrimitiveFill@Render@Scaleform@@SA_NW4PrimitiveFillType@23@@Z",
-"?MatrixPoolImpl_HMatrixConstants_MatrixElementSizeTable@Render@Scaleform@@3QBEB": "?MatrixElementSizeTable@HMatrixConstants@MatrixPoolImpl@Render@Scaleform@@2PAUElementsInfo@1234@A",
-"?Render_Cxform_Identity@Render@Scaleform@@3VCxform@12@B": "?Identity@Cxform@Render@Scaleform@@2V123@A",
-"?Render_HAL_checkState_EmitWarnings@HAL@Render@Scaleform@@IEAAXIPEBD@Z": "?checkState_EmitWarnings@HAL@Render@Scaleform@@IEAAXIPEBD@Z",
-"?RequiresBlend@PrimitiveFillData_14214f210@@QEBA_NXZ": "?RequiresBlend@PrimitiveFillData@Render@Scaleform@@QEBA_NXZ",
-"?Scaleform_Memory_pGlobalHeap@Scaleform@@3PEAVMemoryHeap@1@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA"
 },
 "27": {
 "?Render_Matrix3x4_Identity@f4m_142b160b0@@3UNiMatrix3@1@A": "?Identity@?$Matrix3x4@M@Render@Scaleform@@2V123@A",
@@ -292,65 +237,6 @@
 "?CreateRenderTarget@HAL@D3D1x@Render@Scaleform@f4m_14214a190@@UEAAPEAVRenderTarget@345@PEAUID3D11View@5@0@Z": "?CreateRenderTarget@HAL@D3D1x@Render@Scaleform@@UEAAPEAVRenderTarget@34@PEAUID3D11View@@0@Z",
 "?UpdateData@RenderTargetData@D3D1x@Render@Scaleform@f4m_14214a190@@SAXPEAVRenderBuffer@345@PEAUID3D11View@5@PEAVDepthStencilBuffer@345@1@Z": "?UpdateData@RenderTargetData@D3D1x@Render@Scaleform@@SAXPEAVRenderBuffer@34@PEAUID3D11View@@PEAVDepthStencilBuffer@34@1@Z",
 "Scaleform_Memory_pGlobalHeap": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA"
-},
-"29": {
-"??DRender@Scaleform@f4m_14214dcb0@@YA?BV?$Matrix2x4@M@012@AEBV3012@0@Z": "??DRender@Scaleform@@YA?BV?$Matrix2x4@M@01@AEBV201@0@Z",
-"?AddRef@RefCountImpl@Scaleform@f4m_14214dcb0@@QEAAXXZ": "?AddRef@RefCountImpl@Scaleform@@QEAAXXZ",
-"?DAT_14657d42b@Render@Scaleform@f4m_14214dcb0@@3_NA": "?warned@?BG@??PopBlendMode@?$ShaderHAL@VShaderManager@D3D1x@Render@Scaleform@@VShaderInterface@234@@Render@Scaleform@@UEAAXXZ@4_NA",
-"?IsTargetAllocationNeededForBlendMode@BlendState@Render@Scaleform@f4m_14214dcb0@@SA_NW4BlendMode@234@@Z": "?IsTargetAllocationNeededForBlendMode@BlendState@Render@Scaleform@@SA_NW4BlendMode@23@@Z",
-"?MatrixPoolImpl_HMatrixConstants_MatrixElementSizeTable@MatrixPoolImpl@Render@Scaleform@f4m_14214dcb0@@3QBUElementsInfo@HMatrixConstants@1234@B": "?MatrixElementSizeTable@HMatrixConstants@MatrixPoolImpl@Render@Scaleform@@2PAUElementsInfo@1234@A",
-"?PopBlendMode@?$ShaderHAL@VShaderManager@D3D1x@Render@Scaleform@f4m_14214dcb0@@VShaderInterface@2345@@Render@Scaleform@f4m_14214dcb0@@UEAAXXZ": "?PopBlendMode@?$ShaderHAL@VShaderManager@D3D1x@Render@Scaleform@@VShaderInterface@234@@Render@Scaleform@@UEAAXXZ",
-"?Release@RefCountImpl@Scaleform@f4m_14214dcb0@@QEAAXXZ": "?Release@RefCountImpl@Scaleform@@QEAAXXZ",
-"?Render_CacheablePrimitive_GetCacheResults@Render@Scaleform@f4m_14214dcb0@@YAXPEAVCacheablePrimitive@123@PEAPEAVRenderTarget@123@I@Z": "?GetCacheResults@CacheablePrimitive@Render@Scaleform@@QEAAXPEAPEAVRenderTarget@23@I@Z",
-"?Render_HAL_checkState_EmitWarnings@Render@Scaleform@f4m_14214dcb0@@YAXPEAVHAL@123@IPEBD@Z": "?checkState_EmitWarnings@HAL@Render@Scaleform@@IEAAXIPEBD@Z",
-"?ResizeNoConstruct@?$ArrayDataBase@UBlendStackEntry@HAL@Render@Scaleform@f4m_14214dcb0@@U?$AllocatorLH@UBlendStackEntry@HAL@Render@Scaleform@f4m_14214dcb0@@$01@45@U?$ArrayConstPolicy@$0A@$07$00@45@@Scaleform@f4m_14214dcb0@@QEAAXPEBX_K@Z": "?ResizeNoConstruct@?$ArrayDataBase@UBlendStackEntry@HAL@Render@Scaleform@@U?$AllocatorLH@UBlendStackEntry@HAL@Render@Scaleform@@$01@4@U?$ArrayConstPolicy@$0A@$07$00@4@@Scaleform@@QEAAXPEBX_K@Z",
-"?SetCacheResults@CacheablePrimitive@Render@Scaleform@f4m_14214dcb0@@QEAAXW4CacheState@1234@PEAPEAVRenderTarget@234@I@Z": "?SetCacheResults@CacheablePrimitive@Render@Scaleform@@QEAAXW4CacheState@123@PEAPEAVRenderTarget@23@I@Z",
-"?applyBlendMode@HAL@Render@Scaleform@f4m_14214dcb0@@QEAAXW4BlendMode@234@_N1@Z": "?applyBlendMode@HAL@Render@Scaleform@@QEAAXW4BlendMode@23@_N1@Z",
-"?getLastBlendModeOrDefault@HAL@Render@Scaleform@f4m_14214dcb0@@IEBA?AW4BlendMode@234@XZ": "?getLastBlendModeOrDefault@HAL@Render@Scaleform@@IEBA?AW4BlendMode@23@XZ"
-},
-"30": {
-"?AddRef@RefCountImpl@Scaleform@f4m_14214e8b0@@QEAAXXZ": "?AddRef@RefCountImpl@Scaleform@@QEAAXXZ",
-"?DAT_142ebc390@Render@Scaleform@f4m_14214e8b0@@3QBDB": "??_C@_0IL@COMMOKMI@Scaleform?3?3Render?3?3ShaderHAL?$DMcla@",
-"?DAT_14657d42a@Render@Scaleform@f4m_14214e8b0@@3_NA": "?warned@?BK@??PushBlendMode@?$ShaderHAL@VShaderManager@D3D1x@Render@Scaleform@@VShaderInterface@234@@Render@Scaleform@@UEAAXPEAVBlendPrimitive@34@@Z@4_NA",
-"?IsTargetAllocationNeededForBlendMode@BlendState@Render@Scaleform@f4m_14214e8b0@@SA_NW4BlendMode@234@@Z": "?IsTargetAllocationNeededForBlendMode@BlendState@Render@Scaleform@@SA_NW4BlendMode@23@@Z",
-"?LogTextureUse@BGSTextureUseDebug@Render@Scaleform@f4m_14214e8b0@@YAXPEBDAEBV?$Size@K@234@@Z": "?LogTextureUse@BGSTextureUseDebug@Render@Scaleform@@YAXPEBDAEBV?$Size@K@23@@Z",
-"?MatrixPoolImpl_HMatrixConstants_MatrixElementSizeTable@MatrixPoolImpl@Render@Scaleform@f4m_14214e8b0@@3QBUElementsInfo@1234@B": "?MatrixElementSizeTable@HMatrixConstants@MatrixPoolImpl@Render@Scaleform@@2PAUElementsInfo@1234@A",
-"?PushBlendMode@?$ShaderHAL@VShaderManager@D3D1x@Render@Scaleform@f4m_14214e8b0@@VShaderInterface@2345@@Render@Scaleform@f4m_14214e8b0@@UEAAXPEAVBlendPrimitive@234@@Z": "?PushBlendMode@?$ShaderHAL@VShaderManager@D3D1x@Render@Scaleform@@VShaderInterface@234@@Render@Scaleform@@UEAAXPEAVBlendPrimitive@23@@Z",
-"?Release@RefCountImpl@Scaleform@f4m_14214e8b0@@QEAAXXZ": "?Release@RefCountImpl@Scaleform@@QEAAXXZ",
-"?Render_HAL_checkState_EmitWarnings@HAL@Render@Scaleform@f4m_14214e8b0@@QEAAXIPEBD@Z": "?checkState_EmitWarnings@HAL@Render@Scaleform@@IEAAXIPEBD@Z",
-"?ResizeNoConstruct@?$ArrayDataBase@UBlendStackEntry@HAL@Render@Scaleform@f4m_14214e8b0@@U?$AllocatorLH@UBlendStackEntry@HAL@Render@Scaleform@f4m_14214e8b0@@$01@45@U?$ArrayConstPolicy@$0A@$07$00@45@@Scaleform@f4m_14214e8b0@@QEAAXPEBX_K@Z": "?ResizeNoConstruct@?$ArrayDataBase@UBlendStackEntry@HAL@Render@Scaleform@@U?$AllocatorLH@UBlendStackEntry@HAL@Render@Scaleform@@$01@4@U?$ArrayConstPolicy@$0A@$07$00@4@@Scaleform@@QEAAXPEBX_K@Z",
-"?applyBlendMode@HAL@Render@Scaleform@f4m_14214e8b0@@QEAAXW4BlendMode@234@_N1@Z": "?applyBlendMode@HAL@Render@Scaleform@@QEAAXW4BlendMode@23@_N1@Z"
-},
-"31": {
-"??0MatrixState@Render@Scaleform@f4m_14214ecd0@@QEAA@XZ": "??0MatrixState@Render@Scaleform@@QEAA@XZ",
-"??0RenderTargetEntry@HAL@Render@Scaleform@f4m_14214ecd0@@QEAA@AEBU01234@@Z": "??0RenderTargetEntry@HAL@Render@Scaleform@@QEAA@AEBU0123@@Z",
-"??0String@Scaleform@f4m_14214ecd0@@QEAA@PEBD@Z": "??0String@Scaleform@@QEAA@PEBD@Z",
-"??1RefCountImplCore@Scaleform@f4m_14214ecd0@@UEAA@XZ": "??1RefCountImplCore@Scaleform@@UEAA@XZ",
-"?CopyFrom@MatrixState@Render@Scaleform@f4m_14214ecd0@@UEAAXPEAV1234@@Z": "?CopyFrom@MatrixState@Render@Scaleform@@UEAAXPEAV123@@Z",
-"?GetRGBAFloat@Color@Render@Scaleform@f4m_14214ecd0@@QEBAXPEAM000@Z": "?GetRGBAFloat@Color@Render@Scaleform@@QEBAXPEAM000@Z",
-"?PushRenderTarget@HAL@D3D1x@Render@Scaleform@f4m_14214ecd0@@UEAAXAEBU?$Rect@M@345@PEAVRenderTarget@345@IVColor@345@@Z": "?PushRenderTarget@HAL@D3D1x@Render@Scaleform@@UEAAXAEBV?$Rect@M@34@PEAVRenderTarget@34@IVColor@34@@Z",
-"?Release@RefCountVImpl@Scaleform@f4m_14214ecd0@@QEAAXXZ": "?Release@RefCountImpl@Scaleform@@QEAAXXZ",
-"?Render_Matrix2x4_Identity@f4m_14214ecd0@@3UMatrix2F@Render@Scaleform@1@B": "?Identity@?$Matrix2x4@M@Render@Scaleform@@2V123@A",
-"?ResizeNoConstruct@?$ArrayDataBase@URenderTargetEntry@HAL@Render@Scaleform@f4m_14214ecd0@@U?$AllocatorLH@URenderTargetEntry@HAL@Render@Scaleform@f4m_14214ecd0@@$01@45@U?$ArrayConstPolicy@$0A@$07$00@45@@Scaleform@f4m_14214ecd0@@QEAAXPEBX_K@Z": "?ResizeNoConstruct@?$ArrayDataBase@URenderTargetEntry@HAL@Render@Scaleform@@U?$AllocatorLH@URenderTargetEntry@HAL@Render@Scaleform@@$01@4@U?$ArrayConstPolicy@$0A@$07$00@4@@Scaleform@@QEAAXPEBX_K@Z",
-"?SetSamplerState@TextureManager@D3D1x@Render@Scaleform@f4m_14214ecd0@@QEAAXIIPEAPEAUID3D11ShaderResourceView@5@PEAUID3D11SamplerState@5@@Z": "?SetSamplerState@TextureManager@D3D1x@Render@Scaleform@@QEAAXIIPEAPEAUID3D11ShaderResourceView@@PEAUID3D11SamplerState@@@Z"
-},
-"33": {
-"??0BlurFilterState@Render@Scaleform@f4m_142154970@@QEAA@H@Z": "??0BlurFilterState@Render@Scaleform@@QEAA@H@Z",
-"??DRender@Scaleform@f4m_142154970@@YA?BV?$Matrix2x4@M@012@AEBV3012@0@Z": "??DRender@Scaleform@@YA?BV?$Matrix2x4@M@01@AEBV201@0@Z",
-"?LogTextureUse@BGSTextureUseDebug@Render@Scaleform@f4m_142154970@@YAXPEBDAEBV?$Size@K@234@@Z": "?LogTextureUse@BGSTextureUseDebug@Render@Scaleform@@YAXPEBDAEBV?$Size@K@23@@Z",
-"?MatrixPoolImpl_HMatrixConstants_MatrixElementSizeTable@f4m_142154970@@3QBUElementsInfoT@Render@Scaleform@1@B": "?MatrixElementSizeTable@HMatrixConstants@MatrixPoolImpl@Render@Scaleform@@2PAUElementsInfo@1234@A",
-"?Render_Cxform_Identity@f4m_142154970@@3VCxform@Render@Scaleform@1@A": "?Identity@Cxform@Render@Scaleform@@2V123@A",
-"?Render_FilterSet_GetFilter@FilterSet@Render@Scaleform@f4m_142154970@@QEBAPEBVFilter@234@_K@Z": "?GetFilter@FilterSet@Render@Scaleform@@QEBAPEBVFilter@23@_K@Z",
-"?Render_FilterSet_GetFilterCount@FilterSet@Render@Scaleform@f4m_142154970@@QEBAIXZ": "?GetFilterCount@FilterSet@Render@Scaleform@@QEBAIXZ",
-"?Render_StaticShaderManager_GetFilterPasses@ShaderManager@D3D1x@Render@Scaleform@f4m_142154970@@QEBAIPEBVFilter@345@IPEAI@Z": "?GetFilterPasses@?$StaticShaderManager@UShaderDesc@D3D1x@Render@Scaleform@@UVertexShaderDesc@234@UUniform@234@VShaderInterface@234@VTexture@234@@Render@Scaleform@@QEBAIPEBVFilter@23@IPEAI@Z",
-"?SetCacheResults@CacheablePrimitive@Render@Scaleform@f4m_142154970@@QEAAXW4CacheState@1234@PEAPEAVRenderTarget@234@I@Z": "?SetCacheResults@CacheablePrimitive@Render@Scaleform@@QEAAXW4CacheState@123@PEAPEAVRenderTarget@23@I@Z",
-"?applyBlendMode@HAL@Render@Scaleform@f4m_142154970@@QEAAXW4BlendMode@234@_N1@Z": "?applyBlendMode@HAL@Render@Scaleform@@QEAAXW4BlendMode@23@_N1@Z",
-"?drawUncachedFilter@?$ShaderHAL@VShaderManager@D3D1x@Render@Scaleform@f4m_142154970@@VShaderInterface@2345@@Render@Scaleform@f4m_142154970@@UEAAXAEBUFilterStackEntry@HAL@234@@Z": "?drawUncachedFilter@?$ShaderHAL@VShaderManager@D3D1x@Render@Scaleform@@VShaderInterface@234@@Render@Scaleform@@UEAAXAEBUFilterStackEntry@HAL@23@@Z",
-"?getLastBlendModeOrDefault@HAL@Render@Scaleform@f4m_142154970@@IEBA?AW4BlendMode@234@XZ": "?getLastBlendModeOrDefault@HAL@Render@Scaleform@@IEBA?AW4BlendMode@23@XZ"
-},
-"34": {
-"?CreateTempRenderTarget@HAL@D3D1x@Render@Scaleform@f4m_14214a4d0@@UEAAPEAVRenderTarget@345@AEBV?$Size@K@345@_N@Z": "?CreateTempRenderTarget@HAL@D3D1x@Render@Scaleform@@UEAAPEAVRenderTarget@34@AEBV?$Size@K@34@_N@Z",
-"?UpdateData@RenderTargetData@D3D1x@Render@Scaleform@f4m_14214a4d0@@SAXPEAVRenderBuffer@345@PEAUID3D11View@@PEAVDepthStencilBuffer@345@1@Z": "?UpdateData@RenderTargetData@D3D1x@Render@Scaleform@@SAXPEAVRenderBuffer@34@PEAUID3D11View@@PEAVDepthStencilBuffer@34@1@Z"
 },
 "36": {
 "?ComparisonFunctions@f4m_1421534f0@@3QBW4D3D11_COMPARISON_FUNC@1@B": "ComparisonFunctions",

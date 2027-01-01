@@ -38,35 +38,6 @@ namespace BSWaterShaderVertexConstants
 }
 }   // namespace f4m_1428dfbb0
 
-// @f4 0x1428dfc30
-// BSWaterShaderVertexConstants::GetPerGeometryRegisterCount   bswatershadercommon.cpp:42
-namespace f4m_1428dfc40 {
-int BSWaterShaderVertexConstants_GetPerGeometryRegisterCount(unsigned int code)
-{
-    switch (code)
-    {
-    case 0:
-        return 4;
-    case 1:
-        return 3;
-    case 2:
-        return 1;
-    case 3:
-        return 1;
-    case 4:
-        return 1;
-    case 5:
-        return 1;
-    case 6:
-        return 1;
-    case 7:
-        return 1;
-    default:
-        return 0;
-    }
-}
-}   // namespace f4m_1428dfc40
-
 // @f4 0x1428dfc90
 // BSWaterShaderPixelConstants::GetString   bswatershadercommon.cpp:62
 namespace f4m_1428dfca0 {
@@ -159,46 +130,6 @@ uint8_t * BSWaterShaderPixelConstants_GetString(uint32_t argument1)
   }
 }
 }   // namespace f4m_1428dfca0
-
-// @f4 0x1428dfe00
-// BSWaterShaderPixelConstants::GetSize   bswatershadercommon.cpp:103
-namespace f4m_1428dfe10 {
-// BSWaterShaderPixelConstants_GetSize (src: reasoned from jump-table dispatch in the executable).
-// Returns a small category code for an unsigned selector.
-int BSWaterShaderPixelConstants_GetSize(unsigned int x)
-{
-    switch (x)
-    {
-    case 0:  return 4;
-    case 1:  return 1;
-    case 2:  return 1;
-    case 3:  return 1;
-    case 4:  return 1;
-    case 5:  return 1;
-    case 6:  return 1;
-    case 7:  return 1;
-    case 8:  return 1;
-    case 9:  return 1;
-    case 10: return 1;
-    case 11: return 1;
-    case 12: return 1;
-    case 13: return 1;
-    case 14: return 1;
-    case 15: return 1;
-    case 16: return 8;
-    case 17: return 8;
-    case 18: return 1;
-    case 19: return 1;
-    case 20: return 1;
-    case 21: return 1;
-    case 22: return 1;
-    case 23: return 1;
-    case 24: return 1;
-    case 25: return 1;
-    default: return 0;
-    }
-}
-}   // namespace f4m_1428dfe10
 
 // @f4 0x1428dfea0
 // BSWaterShaderSamplers::GetString   bswatershadercommon.cpp:144

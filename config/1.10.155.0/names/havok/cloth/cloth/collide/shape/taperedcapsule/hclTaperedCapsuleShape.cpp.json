@@ -4,9 +4,6 @@
 "??_7hclTaperedCapsuleShape@f4m_141f8e070@@6B@": "??_7hclTaperedCapsuleShape@@6B@",
 "?hkError_messageWarning@f4m_141f8e070@@YAHHPEBD0H@Z": "?messageWarning@hkError@@SAHHPEBD0H@Z"
 },
-"3": {
-"?getClosestPoint@hclTaperedCapsuleShape@f4m_141f8e360@@QEBAXAEBVhkVector4f@@AEBVhkSimdFloat32@@GAEAV3@2AEAV4@@Z": "?getClosestPoint@hclTaperedCapsuleShape@@QEBAXAEBVhkVector4f@@AEBVhkSimdFloat32@@GAEAV2@2AEAV3@@Z"
-},
 "4": {
 "?getClosestPoint4@hclTaperedCapsuleShape@f4m_141f8e660@@QEBAXQEBVhkVector4f@@AEBV3@QEBGQEAV3@3AEAV3@@Z": "?getClosestPoint4@hclTaperedCapsuleShape@@QEBAXQEBVhkVector4f@@AEBV2@QEBGQEAV2@3AEAV2@@Z",
 "?hclShape_s_kEpsilon@f4m_141f8e660@@3VhkVector4f@@B": "?s_kEpsilon@hclShape@@2T__m128@@A",

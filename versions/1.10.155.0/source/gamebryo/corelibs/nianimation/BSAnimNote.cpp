@@ -107,6 +107,15 @@ void BSAnimNotes::LinkObject(NiStream &arStream) {
     }
 }
 
+bool BSAnimNotes::RegisterStreamables(NiStream &arStream) {
+    bool bret = true;
+    if (!NiObject::RegisterStreamables(arStream))
+        bret = false;
+    for (int i = 0; i < usNumNotes && bret; ++i)
+        bret = NoteA[i]->RegisterStreamables(arStream);
+    return bret;
+}
+
 void BSAnimNotes::SaveBinary(NiStream &arStream) {
     NiObject::SaveBinary(arStream);
     NiStreamSaveBinary(arStream, usNumNotes);

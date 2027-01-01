@@ -1,10 +1,8 @@
 {
 "2": {
-"?BSDistantTreeShaderMacros_Get@f4m_1428dfb40@@YAPEAUShaderMacro@1@IPEAU21@@Z": "?Get@BSDistantTreeShaderMacros@@YAPEAUShaderMacro@BSGraphics@@IPEAU23@@Z",
 "?BSDistantTreeShaderPixelConstants_GetSize@f4m_1428dfb00@@YAII@Z": "?GetSize@BSDistantTreeShaderPixelConstants@@YAIII@Z",
 "?BSDistantTreeShaderPixelConstants_GetString@f4m_1428dfad0@@YAPEBDI@Z": "?GetString@BSDistantTreeShaderPixelConstants@@YAPEBDI@Z",
 "?BSDistantTreeShaderTechniques_GetString@f4m_1428df9d0@@YAPEBDI@Z": "?GetString@BSDistantTreeShaderTechniques@@YAPEBDI@Z",
-"?BSDistantTreeShaderVertexConstants_GetSize@f4m_1428dfa80@@YAHI@Z": "?GetSize@BSDistantTreeShaderVertexConstants@@YAII@Z",
 "?BSDistantTreeShaderVertexConstants_GetString@f4m_1428dfa00@@YAPEBDI@Z": "?GetString@BSDistantTreeShaderVertexConstants@@YAPEBDI@Z",
 "?DAT_1430a0180@f4m_1428df9d0@@3QBDB": "??_C@_0EA@KMMGMIIA@Add?9your?9constant?9to?9BSDistantTr@",
 "?DAT_1430a01d0@f4m_1428dfa00@@3QBDB": "??_C@_0EF@KNILEDAK@Add?9your?9constant?9to?9BSDistantTr@",

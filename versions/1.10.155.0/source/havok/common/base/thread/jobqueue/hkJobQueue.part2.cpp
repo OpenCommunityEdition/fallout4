@@ -148,46 +148,6 @@ void hkJobQueue::addJobBatch(const hkJobArray& jobs, JobPriority priority) throw
 }
 }   // namespace f4m_1418ef330
 
-// @f4 0x1418ef920
-// hkJobQueue::setWaitPolicy   hkjobqueue.cpp:895
-namespace f4m_1418ef930 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    uint8_t pad0[0x28];
-    Object2* m28; // +0x28
-};
-
-struct Object2
-{
-    uint8_t pad0[0x24];
-    int m24; // +0x24
-};
-
-void* hkJobQueue_releaseWaitingThreads(void*, void*, void*) throw();
-void* hkJobQueue_lockQueue(void*, void*);
-void hkJobQueue_unlockQueue(void*, void*);
-
-void hkJobQueue_setWaitPolicy(Object* __restrict apArg1, int apArg2)
-{
-    void* __restrict result;
-    {
-        unsigned char tmp[544];
-        result = hkJobQueue_lockQueue(apArg1, tmp);
-    }
-    void* __restrict value2;
-    value2 = apArg1->m28;
-    apArg1->m28->m24 = apArg2;
-    if (0 == apArg2)
-    {
-        hkJobQueue_releaseWaitingThreads(apArg1, result, value2);
-    }
-    hkJobQueue_unlockQueue(apArg1, result);
-}
-}   // namespace f4m_1418ef930
-
 // @f4 0x1418efc50
 // hkJobQueue::processAllJobs   hkjobqueue.cpp:502
 namespace f4m_1418efc60 {
@@ -273,29 +233,6 @@ hkJobQueue::JobStatus hkJobQueue::processAllJobs(bool addTimers) {
 }
 }   // namespace f4m_1418efc60
 
-// @f4 0x1418efe70
-// hkJobQueue::registerJobHandler   hkjobqueue.cpp:1416
-namespace f4m_1418efe80 {
-struct Data_1418efe80
-{
-    uint64_t unk00;   
-    uint64_t unk08;   
-    uint64_t unk10;   
-    uint64_t unk18;   
-};
-
-struct Table_1418efe80
-{
-    uint8_t unk00[0x148];        
-    Data_1418efe80 rows[1];      
-};
-
-void hkJobQueue_registerJobHandler(Table_1418efe80* table, int index, Data_1418efe80* source)
-{
-    table->rows[index] = *source;
-}
-}   // namespace f4m_1418efe80
-
 // @f4 0x1418efeb0
 // hkJobQueue::addJob   hkjobqueue.cpp:852
 namespace f4m_1418efec0 {
@@ -321,25 +258,6 @@ void hkJobQueue_addJob_2(void* target, SourceData_1418efec0* source, uint32_t va
     hkJobQueue_addJob(target, &buffer, value);
 }
 }   // namespace f4m_1418efec0
-
-// @f4 0x1418eff00
-// hkJobQueue::addJob   hkjobqueue.cpp:839
-namespace f4m_1418eff10 {
-void* hkJobQueue_addJobQueueLocked(void*, void*, void*, unsigned int);
-void* hkJobQueue_lockQueue(void*, void*, int);
-void hkJobQueue_unlockQueue(void*, void*);
-
-void hkJobQueue_addJob(void* apArg1, void* apArg2, int apArg3)
-{
-    void* __restrict result;
-    {
-        unsigned char tmp[544];
-        result = hkJobQueue_lockQueue(apArg1, tmp, apArg3);
-        hkJobQueue_addJobQueueLocked(apArg1, result, apArg2, apArg3);
-    }
-    hkJobQueue_unlockQueue(apArg1, result);
-}
-}   // namespace f4m_1418eff10
 
 // @f4 0x1418eff70
 // hkJobQueue::addJobQueueLocked   hkjobqueue.cpp:821

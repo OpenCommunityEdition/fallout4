@@ -7,6 +7,10 @@
 #include "havok/source/cloth/setup/transformset/named/hclnamedtransformsetsetupobject.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 
+hclNamedTransformSetSetupObject::hclNamedTransformSetSetupObject() : m_name(0), m_skelName(0) {
+    m_transformSet = 0;
+}
+
 hclNamedTransformSetSetupObject::~hclNamedTransformSetSetupObject() {
     if (m_transformSet)
         m_transformSet->removeReference();

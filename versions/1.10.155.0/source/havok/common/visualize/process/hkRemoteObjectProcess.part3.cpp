@@ -53,41 +53,6 @@ hkRemoteObjectProcess* hkRemoteObjectProcess::hkRemoteObjectProcess_ctor()
 }
 }   // namespace f4m_141a8f010
 
-// @f4 0x141a8f180
-// hkRemoteObjectProcess::sendObject   hkremoteobjectprocess.cpp:53
-namespace f4m_141a8f190 {
-// src: PC_PDB_2019 0x141a8f190
-class hkDisplaySerializeOStream;
-class hkReferencedObject;
-class hkStructureLayout {
-public:
-  struct LayoutRules { int a; };
-  hkStructureLayout(const LayoutRules& r);
-  int m_rules;
-};
-class hkPlatformObjectWriter { public: class Cache; };
-class hkObjectCopier { public: enum ObjectCopierFlagBits { FLAG_NONE = 0 }; };
-template<typename T, typename S> class hkFlags { public: S m_storage; hkFlags(S s) : m_storage(s) {} };
-class hkObjectSerialize {
-public:
-  static void writeObject(hkDisplaySerializeOStream* s, hkReferencedObject* o, bool a, bool b,
-    hkStructureLayout layout, hkPlatformObjectWriter::Cache* c, hkFlags<hkObjectCopier::ObjectCopierFlagBits, unsigned int> f);
-};
-extern const hkStructureLayout::LayoutRules hkStructureLayout_MsvcWin32LayoutRules;
-class hkRemoteObjectProcess {
-public:
-  enum SendObjectType { SEND_OBJECT_NEW };
-  static void sendObject(hkDisplaySerializeOStream* stream, hkReferencedObject* object, SendObjectType objType);
-};
-void hkRemoteObjectProcess::sendObject(hkDisplaySerializeOStream* stream, hkReferencedObject* object, SendObjectType objType)
-{
-  if (stream && object) {
-    hkObjectSerialize::writeObject(stream, object, true, objType == 0, hkStructureLayout(hkStructureLayout_MsvcWin32LayoutRules), 0,
-      hkFlags<hkObjectCopier::ObjectCopierFlagBits, unsigned int>(2));
-  }
-}
-}   // namespace f4m_141a8f190
-
 // @f4 0x141a8f3f0
 // hkRemoteObjectProcess::create   hkremoteobjectprocess.cpp:105
 namespace f4m_141a8f400 {

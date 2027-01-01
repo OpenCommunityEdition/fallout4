@@ -2,7 +2,8 @@
 #include "havok/source/cloth/setup/setupmesh/hclsetupmesh.h"
 #include "havok/source/cloth/setup/setupmesh/hclsetupmeshsection.h"
 
-hclSetupMeshSection::~hclSetupMeshSection() {}
+hclSetupMeshSection::~hclSetupMeshSection() {
+}
 
 const char *hclSetupMeshSection::getSectionName() const {
     return getMeshInterface()->getMeshName();

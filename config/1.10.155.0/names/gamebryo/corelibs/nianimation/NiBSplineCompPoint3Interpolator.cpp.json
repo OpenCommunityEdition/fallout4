@@ -1,9 +1,7 @@
 {
 "2": {
-"?NiBSplineCompPoint3Interpolator_IsEqual@NiBSplineCompPoint3Interpolator@f4m_141c378a0@@QEAA_NPEAVNiObject@@@Z": "?IsEqual@NiBSplineCompPoint3Interpolator@@UEAA_NPEAVNiObject@@@Z",
 "?NiBSplineCompPoint3Interpolator_Update@SplineEvaluationState@f4m_141c37a40@@QEAA_NMIPEAUVec3@2@@Z": "?Update@NiBSplineCompPoint3Interpolator@@UEAA_NMPEAVNiObjectNET@@AEAVNiPoint3@@@Z",
-"?NiBSplineData_GetCompactedValueDegree3@SplinePath@f4m_141c37a40@@QEAAXMPEAMIPEAXIMM@Z": "?GetCompactedValueDegree3@NiBSplineData@@QEBAXMPEAMIPEAVNiBSplineBasisData@@IMM@Z",
-"?NiBSplinePoint3Interpolator_IsEqual@NiBSplinePoint3Interpolator@f4m_141c378a0@@QEAA_NPEAVNiObject@@@Z": "?IsEqual@NiBSplinePoint3Interpolator@@UEAA_NPEAVNiObject@@@Z"
+"?NiBSplineData_GetCompactedValueDegree3@SplinePath@f4m_141c37a40@@QEAAXMPEAMIPEAXIMM@Z": "?GetCompactedValueDegree3@NiBSplineData@@QEBAXMPEAMIPEAVNiBSplineBasisData@@IMM@Z"
 },
 "3": {
 "??0NiBSplinePoint3Interpolator@f4m_141c376a0@@QEAA@PEAVNiBSplineData@1@IPEAVNiBSplineBasisData@1@@Z": "??0NiBSplinePoint3Interpolator@@QEAA@PEAVNiBSplineData@@IPEAVNiBSplineBasisData@@@Z",

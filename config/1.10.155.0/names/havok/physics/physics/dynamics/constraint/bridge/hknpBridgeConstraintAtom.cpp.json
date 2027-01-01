@@ -6,17 +6,9 @@
 "?init@hknpBridgeConstraintAtom@f4m_141f93440@@QEAAXPEAVhkpConstraintData@2@_N@Z": "?init@hknpBridgeConstraintAtom@@QEAAXPEAVhkpConstraintData@@_N@Z"
 },
 "3": {
-"??0hknpMalleableConstraintData@f4m_141f93680@@QEAA@PEAVhkpConstraintData@1@_N@Z": "??0hknpMalleableConstraintData@@QEAA@PEAVhkpConstraintData@@_N@Z",
-"?buildJacobian@hknpMalleableConstraintData@f4m_141f935d0@@UEAAXAEBVhkpConstraintQueryIn@2@AEAVhkpConstraintQueryOut@2@@Z": "?buildJacobian@hknpMalleableConstraintData@@UEAAXAEBVhkpConstraintQueryIn@@AEAVhkpConstraintQueryOut@@@Z",
-"?deepClone@hknpMalleableConstraintData@f4m_141f93680@@UEBAPEAVhkpWrappedConstraintData@2@XZ": "?deepClone@hknpMalleableConstraintData@@UEBAPEAVhkpWrappedConstraintData@@XZ",
-"?deepClone@hkpConstraintDataUtils@f4m_141f93680@@YAPEAVhkpConstraintData@2@PEBV32@@Z": "?deepClone@hkpConstraintDataUtils@@YAPEAVhkpConstraintData@@PEBV2@@Z",
-"?getStrength@hknpMalleableConstraintData@f4m_141f93680@@QEBAMXZ": "?getStrength@hknpMalleableConstraintData@@QEBAMXZ",
-"?hkMemoryRouter_s_memoryRouter@f4m_141f93680@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "?hknpBridgeConstraintAtom_ctor@f4m_141f93370@@YAPEAUObject@1@PEAU21@@Z": "??0hknpBridgeConstraintAtom@@QEAA@XZ",
 "?hknpBridgeConstraintAtom_init@f4m_141f93390@@YAXPEAUHolder_141f93390@1@PEAUTarget_141f93390@1@E@Z": "?init@hknpBridgeConstraintAtom@@QEAAXPEAVhkpConstraintData@@_N@Z",
 "?hknpMalleableConstraintData_getConstraintInfo@f4m_141f93540@@YAPEAXPEAUObject@1@PEAUObject3@1@@Z": "?getConstraintInfo@hknpMalleableConstraintData@@UEBAXAEAUConstraintInfo@hkpConstraintData@@@Z",
-"?hknpMalleableConstraintData_setStrength@f4m_141f93680@@YAXPEAVhknpMalleableConstraintData@1@M@Z": "?setStrength@hknpMalleableConstraintData@@QEAAXM@Z",
-"?hknpSolverBuildJacobianFromAtomsNotContact@f4m_141f935d0@@YAXPEBUhkpConstraintAtom@1@HAEBVhkpConstraintQueryIn@1@AEAVhkpConstraintQueryOut@1@@Z": "?hknpSolverBuildJacobianFromAtomsNotContact@@YAXPEBUhkpConstraintAtom@@HAEBVhkpConstraintQueryIn@@AEAVhkpConstraintQueryOut@@@Z",
 "hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "hknpMalleableConstraintData_dtor": "??1hknpMalleableConstraintData@@UEAA@XZ"
 }

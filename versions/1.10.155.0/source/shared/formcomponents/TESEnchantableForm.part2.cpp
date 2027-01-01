@@ -5,55 +5,6 @@
 #include <new>
 #include <intrin.h>
 
-// @f4 0x140150470
-// TESEnchantableForm::InitComponent   tesenchantableform.cpp:126
-namespace f4m_140150480 {
-class EnchantmentItem : public TESForm
-{
-};
-struct FormOperations
-{
-    void* baseOperations[57];
-    void (*ResolveMissingEnchantment)(TESForm* form);
-};
-struct PluginFile;
-struct EnchantmentSlot
-{
-    void* vtable;
-    union
-    {
-        uintptr_t serializedFormId;
-        EnchantmentItem* enchantment;
-    };
-};
-
-PluginFile* TESForm_GetFile(TESForm* form, int32_t index);
-void TESForm_AddCompileIndex(uint32_t* formId, PluginFile* file);
-TESForm* TESForm_GetFormByNumericID(uint32_t formId);
-bool EnchantmentItem_IsValidEnchantForObject(EnchantmentItem* enchantment, TESForm* form);
-
-void TESEnchantableForm_InitComponent(EnchantmentSlot* slot, TESForm* form)
-{
-    if (slot->serializedFormId)
-    {
-        uint32_t formId = static_cast<uint32_t>(slot->serializedFormId);
-        if (form)
-        {
-            PluginFile* file = TESForm_GetFile(form, -1);
-            TESForm_AddCompileIndex(&formId, file);
-        }
-        slot->enchantment = dynamic_cast<EnchantmentItem*>(TESForm_GetFormByNumericID(formId));
-        if (!slot->enchantment && form)
-        {
-            const FormOperations* operations = *reinterpret_cast<const FormOperations* const*>(form);
-            operations->ResolveMissingEnchantment(form);
-        }
-        if (slot->enchantment && form && !EnchantmentItem_IsValidEnchantForObject(slot->enchantment, form))
-            slot->enchantment = 0;
-    }
-}
-}   // namespace f4m_140150480
-
 // @f4 0x140150590
 // TESEnchantableForm::GetFormEnchanting   tesenchantableform.cpp:173
 namespace f4m_1401505a0 {

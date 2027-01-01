@@ -9,8 +9,6 @@
 "3": {
 "?DAT_14386c760@f4m_142325c00@@3T__m128i@@B": "?v@?1???$Constant@$0A@$0A@$0A@$0PPPPPPPP@@InstructionSet@SSE@SIMD@Scaleform@@SA?AT__m128@@XZ@4T__m128i@@A",
 "?DAT_143871870@Scaleform@f4m_142325b30@@3T__m128i@@A": "?v@?1???$Constant@$0A@$0A@$0PPPPPPPP@$0PPPPPPPP@@InstructionSet@SSE@SIMD@Scaleform@@SA?AT__m128@@XZ@4T__m128i@@A",
-"?DAT_146591a60@f4m_1423256c0@@3T__m128@@B": "?v@?1???$Constant@$0A@$0A@$0A@$0A@@InstructionSet@SSE@SIMD@Scaleform@@SA?AT__m128@@XZ@4T__m128i@@A",
-"?EncloseTransformHomogeneous@?$Matrix4x4@M@Render@Scaleform@f4m_1423256c0@@QEBAXPEAV?$Rect@M@234@AEBV5234@@Z": "?EncloseTransformHomogeneous@?$Matrix4x4@M@Render@Scaleform@@QEBAXPEAV?$Rect@M@23@AEBV423@@Z",
 "?MultiplyMatrix@?$Matrix4x4@M@Render@Scaleform@f4m_1423259f0@@QEAAXAEBV1234@0@Z": "?MultiplyMatrix@?$Matrix4x4@M@Render@Scaleform@@QEAAXAEBV123@0@Z",
 "?MultiplyMatrix@?$Matrix4x4@M@Render@Scaleform@f4m_142325b30@@QEAAXAEBV1234@AEBV?$Matrix2x4@M@234@@Z": "?MultiplyMatrix@?$Matrix4x4@M@Render@Scaleform@@QEAAXAEBV123@AEBV?$Matrix2x4@M@23@@Z",
 "?MultiplyMatrix@?$Matrix4x4@M@Render@Scaleform@f4m_142325c00@@QEAAXAEBV1234@AEBV?$Matrix3x4@M@234@@Z": "?MultiplyMatrix@?$Matrix4x4@M@Render@Scaleform@@QEAAXAEBV123@AEBV?$Matrix3x4@M@23@@Z",

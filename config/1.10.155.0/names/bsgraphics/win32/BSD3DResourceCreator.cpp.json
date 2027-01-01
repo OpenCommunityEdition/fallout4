@@ -1,10 +1,4 @@
 {
-"13": {
-"??0?$ObjQueueBase@V?$PtrMultiProdCons@URequest@BSD3DResourceCreator@f4m_141d4ca40@@$0CAAA@$00@BSTLocklessQueue@f4m_141d4ca40@@URequest@BSD3DResourceCreator@3@$0BAAA@$00@BSTLocklessQueue@f4m_141d4ca40@@AEAA@XZ": "??0?$ObjQueueBase@V?$PtrMultiProdCons@URequest@BSD3DResourceCreator@@$0CAAA@$00@BSTLocklessQueue@@URequest@BSD3DResourceCreator@@$0BAAA@$00@BSTLocklessQueue@@AEAA@XZ",
-"??0?$ObjQueueBase@V?$PtrMultiProdCons@UResourceToEscalatePriority@BSD3DResourceCreator@f4m_141d4cbe0@@$0EA@$00@BSTLocklessQueue@f4m_141d4cbe0@@UResourceToEscalatePriority@BSD3DResourceCreator@3@$0CA@$00@BSTLocklessQueue@f4m_141d4cbe0@@AEAA@XZ": "??0?$ObjQueueBase@V?$PtrMultiProdCons@UResourceToEscalatePriority@BSD3DResourceCreator@@$0EA@$00@BSTLocklessQueue@@UResourceToEscalatePriority@BSD3DResourceCreator@@$0CA@$00@BSTLocklessQueue@@AEAA@XZ",
-"?Add@?$PtrMultiProdCons@URequest@BSD3DResourceCreator@f4m_141d4ca40@@$0CAAA@$00@BSTLocklessQueue@f4m_141d4ca40@@QEAAXPEAURequest@BSD3DResourceCreator@3@@Z": "?Add@?$PtrMultiProdCons@URequest@BSD3DResourceCreator@@$0CAAA@$00@BSTLocklessQueue@@QEAAXPEAURequest@BSD3DResourceCreator@@@Z",
-"?Add@?$PtrMultiProdCons@UResourceToEscalatePriority@BSD3DResourceCreator@f4m_141d4cbe0@@$0EA@$00@BSTLocklessQueue@f4m_141d4cbe0@@QEAAXPEAUResourceToEscalatePriority@BSD3DResourceCreator@3@@Z": "?Add@?$PtrMultiProdCons@UResourceToEscalatePriority@BSD3DResourceCreator@@$0EA@$00@BSTLocklessQueue@@QEAAXPEAUResourceToEscalatePriority@BSD3DResourceCreator@@@Z"
-},
 "14": {
 "?BSD3DResourceCreator_ProcessDeferredTextureCopies@f4m_141d4b580@@YAXPEAUCreator@1@PEAUContext@1@@Z": "?ProcessDeferredTextureCopies@BSD3DResourceCreator@@AEAAXPEAUID3D11DeviceContext@@@Z",
 "?BSTLocklessQueue_PtrMultiProdCons_Add@f4m_141d4b580@@YAXPEAUJobQueue@1@PEAURequest@1@@Z": "?Add@?$PtrMultiProdCons@URequest@BSD3DResourceCreator@@$0CAAA@$00@BSTLocklessQueue@@QEAAXPEAURequest@BSD3DResourceCreator@@@Z",

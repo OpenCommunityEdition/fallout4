@@ -1,22 +1,14 @@
 {
-"2": {
-"?Scaleform_Memory_pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA"
-},
 "3": {
 "??0HighlighterRangeIterator@Text@Render@Scaleform@f4m_1423e7750@@QEAA@PEBVHighlighter@1234@_KI@Z": "??0HighlighterRangeIterator@Text@Render@Scaleform@@QEAA@PEBVHighlighter@123@_KI@Z",
 "?CreateNewHighlighter@Highlighter@Text@Render@Scaleform@f4m_1423e7970@@QEAAPEAUHighlightDesc@2345@PEAU62345@@Z": "?CreateNewHighlighter@Highlighter@Text@Render@Scaleform@@QEAAPEAUHighlightDesc@234@PEAU5234@@Z",
-"?FreeHighlighter@Highlighter@Text@Render@Scaleform@f4m_1423e7e20@@QEAA_NI@Z": "?FreeHighlighter@Highlighter@Text@Render@Scaleform@@QEAA_NI@Z",
-"?GetHighlighter@Highlighter@Text@Render@Scaleform@f4m_1423e7f00@@QEBA?AUHighlightDesc@2345@I@Z": "?GetHighlighter@Highlighter@Text@Render@Scaleform@@QEBA?AUHighlightDesc@234@I@Z",
 "?GetRangeIterator@Highlighter@Text@Render@Scaleform@f4m_1423e80e0@@QEBA?AVHighlighterRangeIterator@2345@_KI@Z": "?GetRangeIterator@Highlighter@Text@Render@Scaleform@@QEBA?AVHighlighterRangeIterator@234@_KI@Z",
 "?HasUnderlineHighlight@Highlighter@Text@Render@Scaleform@f4m_1423e81c0@@QEBA_NXZ": "?HasUnderlineHighlight@Highlighter@Text@Render@Scaleform@@QEBA_NXZ",
-"?InitCurDesc@HighlighterPosIterator@Text@Render@Scaleform@f4m_1423e8220@@AEAAXXZ": "?InitCurDesc@HighlighterPosIterator@Text@Render@Scaleform@@AEAAXXZ",
 "?InitCurDesc@HighlighterRangeIterator@Text@Render@Scaleform@f4m_1423e7750@@AEAAXXZ": "?InitCurDesc@HighlighterRangeIterator@Text@Render@Scaleform@@AEAAXXZ",
 "?InitCurDesc@HighlighterRangeIterator@Text@Render@Scaleform@f4m_1423e80e0@@AEAAXXZ": "?InitCurDesc@HighlighterRangeIterator@Text@Render@Scaleform@@AEAAXXZ",
-"?InitCurDesc@HighlighterRangeIterator@Text@Render@Scaleform@f4m_1423e8320@@QEAAXXZ": "?InitCurDesc@HighlighterRangeIterator@Text@Render@Scaleform@@AEAAXXZ",
 "?IsEqualWithFlags@HighlightInfo@Text@Render@Scaleform@f4m_1423e8650@@QEAA_NAEBU12345@I@Z": "?IsEqualWithFlags@HighlightInfo@Text@Render@Scaleform@@QEAA_NAEBU1234@I@Z",
 "?Prepend@HighlightInfo@Text@Render@Scaleform@f4m_1423e87f0@@QEAAXAEBU12345@@Z": "?Prepend@HighlightInfo@Text@Render@Scaleform@@QEAAXAEBU1234@@Z",
 "?Reserve@?$ArrayDataBase@UHighlightDesc@Text@Render@Scaleform@f4m_1423e8c70@@U?$AllocatorLH@UHighlightDesc@Text@Render@Scaleform@f4m_1423e8c70@@$01@45@UArrayDefaultPolicy@45@@Scaleform@f4m_1423e8c70@@QEAAXPEBX_K@Z": "?Reserve@?$ArrayDataBase@UHighlightDesc@Text@Render@Scaleform@@U?$AllocatorLH@UHighlightDesc@Text@Render@Scaleform@@$01@4@UArrayDefaultPolicy@4@@Scaleform@@QEAAXPEBX_K@Z",
-"?Resize@?$ArrayData@UHighlightDesc@Text@Render@Scaleform@f4m_1423e7e20@@U?$AllocatorLH@UHighlightDesc@Text@Render@Scaleform@f4m_1423e7e20@@$01@45@UArrayDefaultPolicy@45@@Scaleform@f4m_1423e7e20@@QEAAX_K@Z": "?Resize@?$ArrayData@UHighlightDesc@Text@Render@Scaleform@@U?$AllocatorLH@UHighlightDesc@Text@Render@Scaleform@@$01@4@UArrayDefaultPolicy@4@@Scaleform@@QEAAX_K@Z",
 "?Resize@?$ArrayData@UHighlightDesc@Text@Render@Scaleform@f4m_1423e8c70@@U?$AllocatorLH@UHighlightDesc@Text@Render@Scaleform@f4m_1423e8c70@@$01@45@UArrayDefaultPolicy@45@@Scaleform@f4m_1423e8c70@@QEAAX_K@Z": "?Resize@?$ArrayData@UHighlightDesc@Text@Render@Scaleform@@U?$AllocatorLH@UHighlightDesc@Text@Render@Scaleform@@$01@4@UArrayDefaultPolicy@4@@Scaleform@@QEAAX_K@Z",
 "?Scaleform_ArrayBase_InsertAt@HighlightArray@Text@Render@Scaleform@f4m_1423e7d10@@QEAAX_KAEBUHighlightDesc@2345@@Z": "?InsertAt@?$ArrayBase@U?$ArrayData@UHighlightDesc@Text@Render@Scaleform@@U?$AllocatorLH@UHighlightDesc@Text@Render@Scaleform@@$01@4@UArrayDefaultPolicy@4@@Scaleform@@@Scaleform@@QEAAX_KAEBUHighlightDesc@Text@Render@2@@Z",
 "?Scaleform_ArrayBase_InsertAt@f4m_1423e7c50@@YAXPEAUContainer_1423e7c50@1@_JPEAUObject_1423e7c50@1@@Z": "?InsertAt@?$ArrayBase@U?$ArrayData@UHighlightDesc@Text@Render@Scaleform@@U?$AllocatorLH@UHighlightDesc@Text@Render@Scaleform@@$01@4@UArrayDefaultPolicy@4@@Scaleform@@@Scaleform@@QEAAX_KAEBUHighlightDesc@Text@Render@2@@Z",
@@ -32,7 +24,6 @@
 "?Text_Highlighter_IsAnyCharSelected@f4m_1423e85e0@@YA_NPEAUObject@1@_K1@Z": "?IsAnyCharSelected@Highlighter@Text@Render@Scaleform@@QEAA_N_K0@Z",
 "?Text_Highlighter_SetSelectColor@RecordList@f4m_1423e8e30@@QEAAXAEBI@Z": "?SetSelectColor@Highlighter@Text@Render@Scaleform@@QEAAXAEBVColor@34@@Z",
 "?Text_IdComparator_Less@FUN_1423e87e0_Object@f4m_1423e87e0@@QEBAHH@Z": "?Less@IdComparator@Text@Render@Scaleform@@SAHAEBUHighlightDesc@234@I@Z",
-"?UpdateGlyphIndices@Highlighter@Text@Render@Scaleform@f4m_1423e8e80@@QEAAXPEBVCompositionStringBase@2345@@Z": "?UpdateGlyphIndices@Highlighter@Text@Render@Scaleform@@QEAAXPEBVCompositionStringBase@234@@Z",
 "?init@Reader@f4m_1423e7700@@QEAAPEAU12@PEAX0_K@Z": "??0HighlighterPosIterator@Text@Render@Scaleform@@QEAA@PEBVHighlighter@123@_K1@Z",
 "Scaleform_Alg_LowerBoundSliced": "??$LowerBoundSliced@V?$ArrayLH@UHighlightDesc@Text@Render@Scaleform@@$01UArrayDefaultPolicy@4@@Scaleform@@IP6AHAEBUHighlightDesc@Text@Render@2@I@Z@Alg@Scaleform@@YA_KAEBV?$ArrayLH@UHighlightDesc@Text@Render@Scaleform@@$01UArrayDefaultPolicy@4@@1@_K1AEBIP6AHAEBUHighlightDesc@Text@Render@1@I@Z@Z",
 "Scaleform_ArrayBase_InsertAt": "?InsertAt@?$ArrayBase@U?$ArrayData@UHighlightDesc@Text@Render@Scaleform@@U?$AllocatorLH@UHighlightDesc@Text@Render@Scaleform@@$01@4@UArrayDefaultPolicy@4@@Scaleform@@@Scaleform@@QEAAX_KAEBUHighlightDesc@Text@Render@2@@Z",

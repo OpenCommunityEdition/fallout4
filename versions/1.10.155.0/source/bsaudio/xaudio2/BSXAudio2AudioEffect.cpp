@@ -96,13 +96,19 @@ void BSDelayEffect_XAPO::ResetState() {
     ChannelCount = 0;
 }
 
+BSCXAPOCache<BSOverdrive_XAPO, 16> BSOverdrive_XAPOCache;
+
 BSCXAPOWrapper *GetBSOverdrive_XAPOInstance() {
     return reinterpret_cast<BSCXAPOWrapper *>(BSOverdrive_XAPOCache.QFreeObject());
 }
 
+BSCXAPOCache<BSStateVariableFilter_XAPO, 16> BSStateVariableFilter_XAPOCache;
+
 BSCXAPOWrapper *GetBSStateVariableFilter_XAPOInstance() {
     return reinterpret_cast<BSCXAPOWrapper *>(BSStateVariableFilter_XAPOCache.QFreeObject());
 }
+
+BSCXAPOCache<BSDelayEffect_XAPO, 8> BSDelayEffect_XAPOCache;
 
 BSCXAPOWrapper *GetBSDelayEffect_XAPOInstance() {
     return reinterpret_cast<BSCXAPOWrapper *>(BSDelayEffect_XAPOCache.QFreeObject());

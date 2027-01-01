@@ -215,31 +215,3 @@ extern "C" void hkMonitorStream_quit()
     TlsSetValue(hkMonitorStream_m_instance, nullptr);
 }
 }   // namespace f4m_1416992d0
-
-// @f4 0x142ae0950
-// `dynamic initializer for 'hkMonitorStream__m_instance''   hkmonitorstream.cpp:15
-namespace f4m_142ae0960 {
-extern uint32_t hkMonitorStream_m_instance;
-extern uint32_t destroy_hkMonitorStream_m_instance;
-
-void atexit_f(uint32_t* key);
-
-void init_hkMonitorStream_m_instance()
-{
-    uint32_t key = TlsAlloc();
-    hkMonitorStream_m_instance = key;
-    atexit_f(&destroy_hkMonitorStream_m_instance);
-}
-}   // namespace f4m_142ae0960
-
-// @f4 0x142bfc490
-// `dynamic atexit destructor for 'hkMonitorStream__m_instance''
-namespace f4m_142bfc4a0 {
-class hkMonitorStream;
-extern hkThreadLocalData<hkMonitorStream*> hkMonitorStream__m_instance;
-
-void destroy_hkMonitorStream_m_instance_2()
-{
-    hkMonitorStream__m_instance.~hkThreadLocalData();
-}
-}   // namespace f4m_142bfc4a0

@@ -5,55 +5,6 @@
 #include <intrin.h>
 #include <xmmintrin.h>
 
-// @f4 0x140c8c5b0
-// TESAudio::UpdateTimeSensitiveAudio   tesaudio.cpp:1091
-namespace f4m_140c8c5c0 {
-extern bool DAT_145a6b062;
-extern unsigned __int64 DAT_1458e2a30;
-extern const float BSTimer_fGlobalTimeMultiplier;
-extern const float DAT_142c48f30;
-extern float flastTargetMultS;
-extern float flastPlayerMultS;
-
-float VATS_GetUpdateMult(void* vats, const void* reference);
-float VATS_GetPlayerUpdateMult(void* vats);
-void* BGSAudio_QMasterSoundCategory();
-void BSSoundCategoryHandle_ctor(void* handle, void* category);
-void BSSoundCategoryHandle_SetFrequency(void* handle, float frequency);
-void PlayerOPMMgr_SetSoundFrequencyMult(float frequency);
-
-namespace TESAudio
-{
-// src: PC_PDB_2019 0x140c8c5c0
-void UpdateTimeSensitiveAudio()
-{
-    if (!DAT_145a6b062)
-        return;
-
-    float targetTimeScale = BSTimer_fGlobalTimeMultiplier;
-    float targetMult = VATS_GetUpdateMult((void*)DAT_1458e2a30, nullptr) * targetTimeScale;
-    float playerTimeScale = BSTimer_fGlobalTimeMultiplier;
-    float playerMult = VATS_GetPlayerUpdateMult((void*)DAT_1458e2a30) * playerTimeScale;
-    void* masterCategory = BGSAudio_QMasterSoundCategory();
-
-    if (fabsf(targetMult - flastTargetMultS) > 0.001f)
-    {
-        void* hmasterCat;
-        void* category = masterCategory ? (char*)masterCategory + 0x30 : nullptr;
-        BSSoundCategoryHandle_ctor(&hmasterCat, category);
-        BSSoundCategoryHandle_SetFrequency(&hmasterCat, targetMult);
-        flastTargetMultS = targetMult;
-    }
-
-    if (fabsf(playerMult - flastPlayerMultS) > 0.001f)
-    {
-        PlayerOPMMgr_SetSoundFrequencyMult(playerMult);
-        flastPlayerMultS = playerMult;
-    }
-}
-}
-}   // namespace f4m_140c8c5c0
-
 // @f4 0x140c8da10
 // TESAudio::PlayWeaponFireSounds   tesaudio.cpp:1573
 namespace f4m_140c8da20 {

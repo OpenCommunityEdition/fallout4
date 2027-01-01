@@ -1,9 +1,25 @@
 #include <float.h>
 #include "bsmain/bspointerhandle.h"
+#include "bsmain/bspointerhandlemanager.h"
+#include "bsmain/bspointerhandlesmartpointer.h"
+#include "game/ai/actor.h"
 #include "game/ai/processlists.h"
 #include "game/magic/referenceeffect.h"
 #include "game/magic/referenceeffectcontrollers.h"
+#include "gamebryo/corelibs/nimain/nirtti.h"
+#include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "shared/formcomponents/tesform.h"
+#include "shared/misc/handlemanager.h"
 #include "shared/tempeffects/bstempeffect.h"
+#include "shared/tesforms/world/tesobjectrefr.h"
+
+const NiRTTI ReferenceEffect::ms_RTTI("ReferenceEffect", &BSTempEffect::ms_RTTI);
+
+namespace {
+
+ConcreteTempEffectFactory<ReferenceEffect, 8> sDefaultMagicEffectFactory;
+
+}  // namespace
 
 void ReferenceEffect::ClearController() {
     if (pController) {
@@ -43,6 +59,12 @@ bool ReferenceEffect::CheckAge() const {
 
 void ReferenceEffect::ClearTarget() {
     hTarget = BSUntypedPointerHandle<21, 5>::hNull;
+}
+
+Actor *ReferenceEffect::GetTargetActor() {
+    BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > sptarget(hTarget);
+    TESObjectREFR *target = sptarget;
+    return static_cast<Actor *>(target ? target->GetFormTypeAsChar() == ACHR_ID ? target : 0 : 0);
 }
 
 bool ReferenceEffect::GetAttached() const {

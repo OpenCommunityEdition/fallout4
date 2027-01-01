@@ -37,6 +37,14 @@ void CombatEquippedItem::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
     fEquippedTimeStamp.LoadGame(apLoadGameBuffer);
 }
 
+void CombatInventory::Clear() {
+    DesiredEquipment.Clear();
+    CurrentEquipment.Clear();
+    EquippedItemArray.Clear(true);
+    for (unsigned int i = 0; i < CombatInventoryItem::CATEGORY_COUNT; i++)
+        InventoryArray[i].Clear(true);
+}
+
 bool FindEquippedItemFunctor::operator()(const CombatEquippedItem &arEquippedItem, const CombatInventoryItem *apItem) const {
     return arEquippedItem.QItem() == apItem;
 }
@@ -77,6 +85,10 @@ int CompareSortedItems(const BSTTuple<float, CombatInventoryItem *> &arItem1, co
 
 float CombatSortedInventoryItemArray::CalcSortKey(float afScore, unsigned int auiIndex) const {
     return afScore - static_cast<float>(auiIndex) * 0.0001f;
+}
+
+bool CombatInventory::CheckItemRestricted(const CombatInventoryItem *apItem) const {
+    return (uiItemRestrictions & (1 << apItem->QType())) > 0;
 }
 
 CalculateDesiredEquipmentScoreFunctor::CalculateDesiredEquipmentScoreFunctor(CombatInventory *apInventory) : pInventory(apInventory) {}

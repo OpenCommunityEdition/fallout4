@@ -2,6 +2,7 @@
 #include "scaleform/kernel/sf_memoryheap.h"
 #include "scaleform/kernel/sf_range.h"
 #include "scaleform/kernel/sf_refcount.h"
+#include "scaleform/kernel/sf_string.h"
 #include "scaleform/render/text/text_core.h"
 #include "scaleform/render/text/text_styledtext.h"
 
@@ -119,6 +120,11 @@ void StyledText::SetText(const char *apString, unsigned __int64 aiValue) {
 void StyledText::SetText(const wchar_t *apValue, unsigned __int64 aiValue) {
     Clear();
     AppendString(apValue, aiValue, NLP_ReplaceCRLF, pDefaultTextFormat, pDefaultParagraphFormat);
+}
+
+String StyledText::GetHtml() const {
+    StringBuffer kStringBuffer(Memory::pGlobalHeap);
+    return String(GetHtml(&kStringBuffer));
 }
 
 wchar_t *StyledText::CreatePosition(unsigned __int64 aiValue, unsigned __int64 aiValue2) {

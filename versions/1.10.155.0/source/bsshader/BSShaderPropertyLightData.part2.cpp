@@ -4,65 +4,6 @@
 #include <new>
 #include <stdint.h>
 
-// @f4 0x1428b9740
-// BSShaderPropertyLightData::IsAttachedToLight   bsshaderpropertylightdata.cpp:32
-namespace f4m_1428b9750 {
-struct PointerList_1428b9750 {
-    uint64_t unk00;      
-    uint64_t unk08;      
-    void** items;        
-    uint32_t unk18;      
-    uint32_t unk1c;      
-    uint32_t size;       
-};
-
-bool BSShaderPropertyLightData_IsAttachedToLight(PointerList_1428b9750* list, void* value, int unused, int* outIndex)
-{
-    uint32_t count = list->size;
-    uint32_t index = ~0u;
-    for (uint32_t i = 0; i < count && index == ~0u; ++i) {
-        if (list->items[i] == value)
-            index = i;
-    }
-    *outIndex = index;
-    return index != ~0u;
-}
-}   // namespace f4m_1428b9750
-
-// @f4 0x1428b97a0
-// BSShaderPropertyLightData::AreLightsSorted   bsshaderpropertylightdata.cpp:42
-namespace f4m_1428b97b0 {
-class Track;
-float BSLight_GetLuminanceToBound(Track* track, void* time);
-
-extern float DAT_14309ba20;
-
-struct TrackSet {
-    uint32_t count;
-    uint32_t unk04;
-    uint64_t unk08;
-    Track** tracks;
-    uint64_t unk18;
-    uint32_t limit;
-};
-
-// True when the last two present tracks decrease at time (or when fewer than two are present).
-bool BSShaderPropertyLightData_AreLightsSorted(TrackSet* set, void* time) {
-    uint32_t count = set->limit < set->count ? set->limit : set->count;
-    float previous = DAT_14309ba20;
-    bool decreasing = true;
-    for (uint32_t i = 0; i < count; ++i) {
-        Track* track = set->tracks[i];
-        if (track) {
-            float value = BSLight_GetLuminanceToBound(track, time);
-            decreasing = previous > value;
-            previous = value;
-        }
-    }
-    return decreasing;
-}
-}   // namespace f4m_1428b97b0
-
 // @f4 0x1428b9830
 // BSShaderPropertyLightData::RemoveFromLights   bsshaderpropertylightdata.cpp:68
 namespace f4m_1428b9840 {
@@ -108,29 +49,6 @@ void BSShaderPropertyLightData_RemoveFromLights(Target* self, void* arg)
         self->arr.base.size = 0;
 }
 }   // namespace f4m_1428b9840
-
-// @f4 0x1428b98d0
-// BSShaderPropertyLightData::GetTotaledLuminanceAtPoint   bsshaderpropertylightdata.cpp:84
-namespace f4m_1428b98e0 {
-extern "C" float BSLight_GetLuminanceAtPoint(void* a, void* b, void* c);
-
-struct Cls_1428b98e0 {
-    uint8_t unk00[0x10];
-    void** data;
-    uint8_t unk18[8];
-    uint32_t count;
-};
-
-extern "C" float BSShaderPropertyLightData_GetTotaledLuminanceAtPoint(Cls_1428b98e0* self, void* b, void* c, uint32_t start)
-{
-    float sum = 0.0f;
-    for (uint32_t i = start; i < self->count; ++i) {
-        void** data = self->data;
-        sum += BSLight_GetLuminanceAtPoint(data[i], b, c);
-    }
-    return sum;
-}
-}   // namespace f4m_1428b98e0
 
 // @f4 0x1428b9950
 // BSShaderPropertyLightData::AttachLight   bsshaderpropertylightdata.cpp:99

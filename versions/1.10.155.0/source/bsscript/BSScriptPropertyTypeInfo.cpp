@@ -10,6 +10,13 @@ extern BSFixedString sNativeC;
 #undef BS_FILE
 #define BS_FILE "BSScriptPropertyTypeInfo.cpp"
 
+namespace BSScript { namespace {
+
+BSFixedString sNativeC("native");
+BSFixedString sDefaultAutoSetParamNameC("value");
+
+}}  // namespace BSScript
+
 namespace BSScript { namespace Internal {
 
 const BSFixedString &AutoPropGetFunction::GetName() const {

@@ -187,8 +187,6 @@
 "?limit_f@f4m_141aaf230@@3QB_JB": "limit",
 "?linearLimit_f@f4m_141aaf230@@3QB_JB": "linearLimit",
 "?morebits_f@f4m_141aaf230@@3QB_JB": "morebits",
-"?setAxisAngle@hkQuaterniond@f4m_141aacfd0@@QEAAXAEBVhkVector4d@2@AEBVhkSimdDouble64@2@@Z": "?setAxisAngle@hkQuaterniond@@QEAAXAEBVhkVector4d@@AEBVhkSimdDouble64@@@Z",
-"?setAxisAngle@hkQuaterniond@f4m_141aacfd0@@QEAAXAEBVhkVector4d@2@N@Z": "?setAxisAngle@hkQuaterniond@@QEAAXAEBVhkVector4d@@N@Z",
 "?setFromEulerAngles@hkQuaterniond@f4m_141aad310@@QEAAXAEBVhkSimdDouble64@2@00@Z": "?setFromEulerAngles@hkQuaterniond@@QEAAXAEBVhkSimdDouble64@@00@Z",
 "?setFromEulerAngles@hkQuaterniond@f4m_141aad310@@QEAAXNNN@Z": "?setFromEulerAngles@hkQuaterniond@@QEAAXNNN@Z",
 "?setQuaternionAxisAngle@f4m_141aad000@@YAXAEAVhkQuaterniond@@AEBVhkVector4d@@AEBVhkSimdDouble64@@@Z": "?setAxisAngle@hkQuaterniond@@QEAAXAEBVhkVector4d@@AEBVhkSimdDouble64@@@Z",

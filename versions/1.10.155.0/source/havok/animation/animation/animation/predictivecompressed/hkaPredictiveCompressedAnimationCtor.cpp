@@ -4,8 +4,10 @@
 #include "havok/source/animation/animation/animation/hkaanimation.h"
 #include "havok/source/animation/animation/animation/hkaanimationbinding.h"
 #include "havok/source/animation/animation/animation/interleaved/hkainterleaveduncompressedanimation.h"
+#include "havok/source/animation/animation/motion/hkaanimatedreferenceframe.h"
 #include "havok/source/animation/animation/rig/hkaskeleton.h"
 #include "havok/source/common/base/container/array/hkarray.h"
+#include "havok/source/common/base/types/hkrefptr.h"
 
 namespace hkaPredictiveCompressedAnimationUtil {
 
@@ -38,6 +40,12 @@ bool Remapper::isBoneChannel(int aiValue) {
 }
 
 }  // namespace hkaPredictiveCompressedAnimationUtil
+
+hkaPredictiveCompressedAnimation::hkaPredictiveCompressedAnimation(const hkaAnimationBinding &apArg2,
+    const hkaSkeleton &apArg3) : hkaAnimation(*apArg2.m_animation.val()) {
+    CompressionParams kCompressionParams;
+    build(apArg2, apArg3, kCompressionParams);
+}
 
 hkaPredictiveCompressedAnimation::hkaPredictiveCompressedAnimation(const hkaAnimationBinding &arHkaAnimationBinding,
                                                                    const hkaSkeleton &arHkaSkeleton,

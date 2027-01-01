@@ -1,8 +1,4 @@
 {
-"2": {
-"??0AllocLite@HeapPT@Scaleform@f4m_14241d5c0@@QEAA@_K@Z": "??0AllocLite@HeapPT@Scaleform@@QEAA@_K@Z",
-"??0Granulator@HeapPT@Scaleform@f4m_14241d5c0@@QEAA@PEAVSysAllocPaged@23@_K11@Z": "??0Granulator@HeapPT@Scaleform@@QEAA@PEAVSysAllocPaged@2@_K11@Z"
-},
 "3": {
 "?Extend@AllocLite@HeapPT@Scaleform@f4m_14241dac0@@QEAAXPEAUTreeSeg@234@_K@Z": "?Extend@AllocLite@HeapPT@Scaleform@@QEAAXPEAUTreeSeg@23@_K@Z",
 "?FindLeEq@?$RadixTree@UTreeSeg@HeapPT@Scaleform@f4m_14241dac0@@USegTreeAccessor@Granulator@234@@Scaleform@f4m_14241dac0@@QEBAPEBUTreeSeg@HeapPT@23@_K@Z": "?FindLeEq@?$RadixTree@UTreeSeg@HeapPT@Scaleform@@USegTreeAccessor@Granulator@23@@Scaleform@@QEBAPEBUTreeSeg@HeapPT@2@_K@Z",

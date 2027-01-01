@@ -1,3 +1,5 @@
+#include <string.h>
+#include "bscore/win32/bsstring_win32.h"
 #include "bsmain/xinisetting.h"
 #include "bsshader/bsshadermaterial.h"
 #include "bsshader/shaders/bsdfcompositeshader.h"
@@ -30,6 +32,28 @@ void BSDFCompositeShader::RestoreMaterial(const BSShaderMaterial *apShaderMateri
 
 unsigned int BSDFCompositeShader::GetBonesVertexConstant() const {
     return 3;
+}
+
+void BSDFCompositeShader::GetTechniqueName(unsigned int auiTechniqueID, char *apBuffer, unsigned int auiBufferSize) {
+    BSsprintf(apBuffer, auiBufferSize, "BSDFComposite");
+    if (auiTechniqueID & 1)
+        BSstrcat(apBuffer, auiBufferSize, "Tx");
+    if (auiTechniqueID & 8)
+        BSstrcat(apBuffer, auiBufferSize, "Base");
+    if (auiTechniqueID & 0x10)
+        BSstrcat(apBuffer, auiBufferSize, "Geom");
+    if (auiTechniqueID & 0x20)
+        BSstrcat(apBuffer, auiBufferSize, "Envmap");
+    if (auiTechniqueID & 0x800)
+        BSstrcat(apBuffer, auiBufferSize, "Sslr");
+    if (auiTechniqueID & 0x1000)
+        BSstrcat(apBuffer, auiBufferSize, "Decal");
+    if (auiTechniqueID & 0x10000)
+        BSstrcat(apBuffer, auiBufferSize, "Tilelight");
+    if (auiTechniqueID & 0x20000)
+        BSstrcat(apBuffer, auiBufferSize, "Wetness");
+    if (auiTechniqueID & 0x200)
+        BSstrcat(apBuffer, auiBufferSize, "ApplyAO");
 }
 
 unsigned int BSDFCompositeShader::GetTechniqueCount() {

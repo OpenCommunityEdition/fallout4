@@ -75,62 +75,6 @@ uint64_t NiFile_GetFileSize(uint64_t arg1)
 }
 }   // namespace f4m_141b3ea00
 
-// @f4 0x141b3ea20
-// NiFile::DoRead   nifile_win32.cpp:211
-namespace f4m_141b3ea30 {
-class NiFile;
-void NiFile_Flush(NiFile* file);
-uint64_t NiFile_DiskRead(NiFile* file, void* buffer, uint64_t size);
-
-class NiFile
-{
-public:
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual uint64_t NiFile_DoRead(void* dst, uint64_t size);
-
-    char pad08[0x10 - 0x08];
-    uint64_t bufferSize;        // 0x10
-    uint64_t bytesInBuffer;     // 0x18
-    uint64_t position;          // 0x20
-    char pad28[0x30 - 0x28];
-    char* buffer;               // 0x30
-    char pad38[0x4c - 0x38];
-    bool isOpen;                // 0x4c
-};
-
-uint64_t NiFile::NiFile_DoRead(void* dst, uint64_t size)
-{
-    if (isOpen) {
-        char* out = (char*)dst;
-        uint64_t available = bytesInBuffer - position;
-        uint64_t copied = 0;
-        if (size > available) {
-            if (available != 0) {
-                memcpy_s(out, available, buffer + position, available);
-                out += available;
-                size -= available;
-                copied = available;
-            }
-            NiFile_Flush(this);
-            if (size > bufferSize)
-                return NiFile_DiskRead(this, out, size) + copied;
-            uint64_t got = NiFile_DiskRead(this, buffer, bufferSize);
-            bytesInBuffer = got;
-            if (got < size)
-                size = got;
-        }
-        memcpy_s(out, size, buffer + position, size);
-        position += size;
-        return copied + size;
-    }
-    return 0;
-}
-}   // namespace f4m_141b3ea30
-
 // @f4 0x141b3eb10
 // NiFile::DoWrite   nifile_win32.cpp:257
 namespace f4m_141b3eb20 {

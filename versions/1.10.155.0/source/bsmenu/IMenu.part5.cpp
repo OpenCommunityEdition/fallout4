@@ -61,54 +61,6 @@ void IMenu_dtor(uint8_t* a0)
 }
 }   // namespace f4m_14210ed80
 
-// @f4 0x14210ee40
-// IMenu::ProcessMessage   imenu.cpp:205
-namespace f4m_14210ee50 {
-struct ContainerMovie_14210ee50;
-struct ContainerMessageData_14210ee50;
-
-struct ContainerMessage_14210ee50 {
-    virtual void Slot0();
-    virtual void Slot1();
-    virtual ContainerMessageData_14210ee50* GetData();
-
-    char unknown[8];
-    uint32_t type;
-};
-
-struct ContainerMenuBase {
-    char unknown[0x40];
-    ContainerMovie_14210ee50* movie;
-
-    int IMenu_ProcessMessage(ContainerMessage_14210ee50* message);
-};
-
-void IMenu_RefreshPlatform(ContainerMenuBase* menu, ContainerMessage_14210ee50* message);
-int IMenu_ProcessScaleformEvent(ContainerMenuBase* menu, ContainerMovie_14210ee50* movie,
-                   ContainerMessageData_14210ee50* data);
-
-int ContainerMenuBase::IMenu_ProcessMessage(ContainerMessage_14210ee50* message)
-{
-    switch (message->type) {
-    case 1:
-    case 3:
-        return 0;
-    case 5: {
-        ContainerMovie_14210ee50* view = movie;
-        ContainerMessageData_14210ee50* data = message->GetData();
-        return IMenu_ProcessScaleformEvent(this, view, data);
-    }
-    case 7:
-        return 2;
-    case 11:
-        IMenu_RefreshPlatform(this, message);
-        return 2;
-    default:
-        return 2;
-    }
-}
-}   // namespace f4m_14210ee50
-
 // @f4 0x14210eec0
 // IMenu::AdvanceMovie   imenu.cpp:431
 namespace f4m_14210eed0 {
@@ -357,97 +309,6 @@ void IMenu_ReleaseMenuCodeObject(Holder_14210f260* self)
 }
 }   // namespace f4m_14210f260
 
-// @f4 0x14210f300
-// IMenu::PassesRenderConditionText   imenu.cpp:150
-namespace f4m_14210f310 {
-class BSFixedString {
-public:
-    unsigned int QLength() const;
-    const void* pData;
-};
-
-class UI {
-public:
-    bool GetMenuOpen(const BSFixedString& aMenuName);
-    char pad00[0x24a];
-    bool bFlag24a;
-};
-
-namespace InterfaceStrings {
-const BSFixedString& QPauseMenu();
-}
-
-extern UI* DAT_1458d0898;
-extern bool UI_UseFreezeFrameDuringGamePause(const UI* self);
-
-enum MENU_RENDER_CONTEXT {
-    kMenuDelete,
-    kPreDisplay,
-    kRenderScreenspace,
-    kRenderCopyQuads,
-    kRenderImagespace,
-    kEnsureDisplayMenuCalled,
-    kPostDisplay
-};
-
-class IMenu {
-public:
-    virtual bool PassesRenderConditionText(MENU_RENDER_CONTEXT aeReason, const BSFixedString& arCustomRendererName) const;
-
-    char pad08[0x48 - 8];
-    BSFixedString CustomRendererName;
-    char pad50[0x58 - 0x50];
-    unsigned int uiMenuFlags;
-    unsigned int AdvanceWithoutRenderCount;
-    bool bPassesTopMenuTest;
-    bool bMenuCanBeVisible;
-    bool bHasQuadsForCumstomRenderer;
-    bool bHasDoneFirstAdvanceMovie;
-};
-
-// src: PC_PDB_2019 0x14210f310
-bool IMenu::PassesRenderConditionText(MENU_RENDER_CONTEXT aeReason, const BSFixedString& arCustomRendererName) const {
-    bool bResult = false;
-    switch (aeReason) {
-    case kMenuDelete:
-    case kPreDisplay:
-    case kPostDisplay:
-        bResult = true;
-        break;
-    case kRenderScreenspace:
-        if (bHasDoneFirstAdvanceMovie && !((uiMenuFlags & 0x8000) > 0)) {
-            bResult = true;
-            if (UI_UseFreezeFrameDuringGamePause(DAT_1458d0898)) {
-                UI* pUI = DAT_1458d0898;
-                if (pUI->GetMenuOpen(InterfaceStrings::QPauseMenu()) && (uiMenuFlags & 0x2000000) > 0 && !DAT_1458d0898->bFlag24a)
-                    bResult = false;
-            }
-        } else {
-            bResult = false;
-        }
-        break;
-    case kRenderCopyQuads:
-        if (bPassesTopMenuTest && bMenuCanBeVisible && bHasDoneFirstAdvanceMovie && bHasQuadsForCumstomRenderer &&
-            (uiMenuFlags & 0x8000) > 0 && arCustomRendererName.QLength() && arCustomRendererName.pData == CustomRendererName.pData)
-            bResult = true;
-        else
-            bResult = false;
-        break;
-    case kRenderImagespace:
-        if (bHasDoneFirstAdvanceMovie && (uiMenuFlags & 0x8000) > 0 && arCustomRendererName.QLength() &&
-            arCustomRendererName.pData == CustomRendererName.pData)
-            bResult = true;
-        else
-            bResult = false;
-        break;
-    case kEnsureDisplayMenuCalled:
-        bResult = AdvanceWithoutRenderCount > 0;
-        break;
-    }
-    return bResult;
-}
-}   // namespace f4m_14210f310
-
 // @f4 0x14210f440
 // IMenu::DisplayMenu   imenu.cpp:189
 namespace f4m_14210f450 {
@@ -492,54 +353,6 @@ extern "C" void IMenu_DisplayMenu(void* self, bool enable)
     }
 }
 }   // namespace f4m_14210f450
-
-// @f4 0x14210f540
-// IMenu::OnMenuStackChanged   imenu.cpp:91
-namespace f4m_14210f550 {
-// A pooled string (one pointer); equal strings share one entry.  src: Fallout 3 twin (BSFixedString)
-class BSFixedString {
-public:
-    bool operator==(const BSFixedString& other) const { return data == other.data; }
-
-    void* data;
-};
-
-const BSFixedString& InterfaceStrings_QPauseMenu();
-
-// The base of the game's menus: flags at 0x58 (0x200000: shown only on top), the top-menu test result at 0x60; slot 10
-// reacts to a display state change.  src: modding community (CommonLibF4 IMenu)
-class GameMenuBase {
-public:
-    virtual ~GameMenuBase();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void OnMenuDisplayStateChanged();
-
-    void OnMenuStackChanged(const BSFixedString& menuName, bool onStack);
-
-    char unk08[0x50];
-    uint32_t menuFlags;
-    uint32_t unk5C;
-    bool passesTopMenuTest;
-};
-
-// Re-evaluates whether the menu passes the top-menu test after the menu stack changed, and reacts if that changed.  src: modding community (F4SE 0.6.23)
-void GameMenuBase::OnMenuStackChanged(const BSFixedString& menuName, bool onStack)
-{
-    bool passes = onStack || (menuName == InterfaceStrings_QPauseMenu() && (menuFlags & 0x200000) > 0);
-    if (passesTopMenuTest != passes) {
-        passesTopMenuTest = passes;
-        OnMenuDisplayStateChanged();
-    }
-}
-}   // namespace f4m_14210f550
 
 // @f4 0x14210f5e0
 // IMenu::ReleaseMenu   imenu.cpp:73

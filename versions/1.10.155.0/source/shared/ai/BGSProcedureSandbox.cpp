@@ -1,15 +1,27 @@
+#include <float.h>
 #include "bsmain/bspointerhandle.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/xinisetting.h"
 #include "bspathfinding/bspathinglocation.h"
 #include "bspathfinding/bspathingrequest.h"
 #include "bssystem/bstsmartpointer.h"
 #include "game/ai/actor.h"
+#include "game/ai/actorstate.h"
+#include "game/ai/aiprocess.h"
+#include "game/ai/aitimer.h"
 #include "game/misc/calendar.h"
 #include "game/savegame/buffers/bgsloadformbuffer.h"
+#include "game/savegame/buffers/bgssaveformbuffer.h"
+#include "game/savegame/buffers/bgssavegamebuffer.h"
+#include "game/savegame/buffers/bgssaveloadbuffer.h"
+#include "gamebryo/corelibs/nimain/nipoint3.h"
+#include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/ai/bgsproceduresandbox.h"
 #include "shared/ai/bgsproceduresandbox.local.h"
 #include "shared/ai/iaiworldlocation.h"
 #include "shared/ai/packagetarget.h"
+#include "shared/formulas/aiformulas.h"
+#include "shared/misc/handlemanager.h"
 #include "shared/tesforms/character/tesquest.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
 #ifdef BETAVERSION
@@ -54,6 +66,10 @@ void SandBoxTarget::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
 }
 
 SandboxFurnitureInfo::SandboxFurnitureInfo() : uiCurrentPathToEntryIndex(0), uiCurrentPathToMarkerID(0xFFFFFFFF), bHasWalkingEnter(false) {}
+
+void SandboxFurnitureInfo::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) const {
+    apSaveGameBuffer->SaveData(&uiCurrentPathToEntryIndex, 4, 0);
+}
 
 void SandboxFurnitureInfo::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
     apLoadGameBuffer->LoadDataEndian(this, 4, 4);
@@ -108,6 +124,50 @@ bool BGSProcedureSandboxExecState::IsValidProcedure(BGSSandbox::PROCEDURE aeIdea
     return eProcedure == aeIdeal || (eProcedure == BGSSandbox::PROCEDURE_EAT && aeIdeal == BGSSandbox::PROCEDURE_EAT_SITTING);
 }
 
+void BGSProcedureSandboxExecState::SetUpNextActivity() {
+    bool bjustEndedToday = false;
+    if (!IsActivityFinished(&bjustEndedToday))
+        return;
+    unsigned int ibestDay = Calendar::QInstance().GetMidnightsPassed();
+    float fbestDuration = Calendar::QInstance().GetHour();
+    bool bresultFound = bjustEndedToday;
+    float fbestStart = FLT_MAX;
+    float fbestHoursFromNow = FLT_MAX;
+    float fthisHour = FLT_MAX;
+    float fduration = FLT_MAX;
+    float fstart = FLT_MAX;
+    unsigned int ithisDay = 0;
+    BGSSandbox::ACTIVITY bestActivity = static_cast<BGSSandbox::ACTIVITY>(-2);
+    bool bwouldStartTomorrow = false;
+    for (int ibestActivity = 0; ibestActivity < 4; ++ibestActivity) {
+        AiFormulas::ComputeRandomSandboxActivityStartAndDuration(ibestActivity, fbestStart, fbestHoursFromNow);
+        bool bshouldOccurNow = fbestDuration >= fbestStart + fbestHoursFromNow;
+        if (bresultFound && !bshouldOccurNow && ibestActivity == eActivity)
+            continue;
+        float fadjustedStart = (bshouldOccurNow ? fbestStart + 24.0f : fbestStart) - fbestDuration;
+        bool startsNow = fadjustedStart <= 0.0f;
+        if (startsNow || fadjustedStart < fthisHour) {
+            fthisHour = fadjustedStart;
+            bestActivity = static_cast<BGSSandbox::ACTIVITY>(ibestActivity);
+            fduration = fbestStart;
+            if (bshouldOccurNow)
+                ithisDay = ibestDay + 1;
+            else
+                ithisDay = ibestDay;
+            fstart = fbestHoursFromNow;
+            bwouldStartTomorrow = true;
+            if (startsNow)
+                break;
+        }
+    }
+    if (bwouldStartTomorrow) {
+        fActivityStartHour = fduration;
+        fActivityDuration = fstart;
+        eActivity = bestActivity;
+        iActivityStartDay = ithisDay;
+    }
+}
+
 BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > BGSProcedureSandboxExecState::GetCurrentTargetObject() {
     return BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >(hCurrentTargetObject);
 }
@@ -139,4 +199,29 @@ const IAIWorldLocation *SandBoxRefEvalFilter::GetLocation() const {
 
 const PackageTarget *SandBoxRefEvalFilter::GetAllowedTargets() const {
     return pAllowedTargets;
+}
+
+bool BGSProcedureSandboxExecState::UpdateIsActorAtLocation(Actor &arActor) {
+    AIProcess *pproc = arActor.GetCurrentAIProcess();
+    NiPointer<TESObjectREFR> spfurn;
+    if ((arActor.IsTryingToEnterFurniture() || arActor.IsInSittingSleepingState(false)) && pproc)
+        BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(pproc->GetCurrentFurniture(), spfurn);
+    bool bresult = const_cast<IAIWorldLocation *>(pLocation)->IsRefAt(&arActor);
+    bool bfurnitureWithinSandbox = spfurn && const_cast<IAIWorldLocation *>(pLocation)->IsRefAt(spfurn);
+    bool bAtLocation = bresult || bfurnitureWithinSandbox;
+    if (bAtLocation && const_cast<IAIWorldLocation *>(pLocation)->IsSpherical() && !arActor.GetFlying() && !arActor.IsFloating()) {
+        const NiPoint3 &rLocation = const_cast<IAIWorldLocation *>(pLocation)->GetLocationCoord();
+        float frefHeight = arActor.GetLocationOnReference().z - rLocation.z;
+        if (frefHeight > HeightUp || !(frefHeight >= HeightDown)) {
+            bAtLocation = false;
+            if (spfurn && bfurnitureWithinSandbox) {
+                frefHeight = spfurn->GetLocationOnReference().z - rLocation.z;
+                if (!(frefHeight > HeightUp) && frefHeight >= HeightDown)
+                    bAtLocation = true;
+            }
+        }
+    }
+    if (!bAtLocation)
+        AtLocationLongEnough.SetRemainingTime(1.0f);
+    return bAtLocation;
 }

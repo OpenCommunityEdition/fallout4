@@ -6,6 +6,10 @@
 extern SettingT<GameSettingCollection> *pActionPointsMap[12];
 extern SettingT<GameSettingCollection> fActionPointsRestoreRate;
 
+#ifdef BETAVERSION
+extern const char *pActionPointsString[12];
+#endif
+
 SettingT<GameSettingCollection> fActionPointsAttackUnarmed("fActionPointsAttackUnarmed", 1.0f);
 SettingT<GameSettingCollection> fActionPointsAttackOneHandMelee("fActionPointsAttackOneHandMelee", 1.0f);
 SettingT<GameSettingCollection> fActionPointsAttackTwoHandMelee("fActionPointsAttackTwoHandMelee", 1.0f);
@@ -56,6 +60,12 @@ SettingT<GameSettingCollection> fActionPointsRestoreRate("fActionPointsRestoreRa
 float ActionPoints::GetActionPointsRestoreRate() {
     return fActionPointsRestoreRate.Float();
 }
+
+#ifdef BETAVERSION
+const char *ActionPoints::GetActionPointsString(ActionPoints::Action aeAction) {
+    return pActionPointsString[aeAction];
+}
+#endif
 
 bool ActionPoints::IsAttackAction(ActionPoints::Action aeAction) {
     return static_cast<unsigned int>(aeAction) <= 4;

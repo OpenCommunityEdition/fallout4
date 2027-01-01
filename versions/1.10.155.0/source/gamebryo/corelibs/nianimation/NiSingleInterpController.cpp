@@ -81,6 +81,17 @@ void NiSingleInterpController::SaveBinary(NiStream &kStream) {
     kStream.SaveLinkID(m_spInterpolator);
 }
 
+bool NiSingleInterpController::IsEqual(NiObject *pkObject) {
+    if (!NiInterpController::IsEqual(pkObject))
+        return false;
+    if ((m_spInterpolator && !static_cast<NiSingleInterpController *>(pkObject)->m_spInterpolator) || (!m_spInterpolator
+        && static_cast<NiSingleInterpController *>(pkObject)->m_spInterpolator))
+        return false;
+    if (m_spInterpolator && !m_spInterpolator->IsEqual(static_cast<NiSingleInterpController *>(pkObject)->m_spInterpolator))
+        return false;
+    return true;
+}
+
 unsigned short NiSingleInterpController::GetInterpolatorIndexFx(const BSFixedString &arName) const {
     if (operator==(m_pkTarget->GetName(), arName))
         return 0;

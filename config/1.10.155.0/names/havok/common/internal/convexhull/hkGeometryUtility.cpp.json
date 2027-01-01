@@ -1,10 +1,4 @@
 {
-"2": {
-"??1SimplexBoundingSphere@MinBoundingSphereFinder@?A0x@f4m_14169ecd0@@QEAA@XZ": "??1SimplexBoundingSphere@MinBoundingSphereFinder@?A0x89c9ea6c@@QEAA@XZ",
-"?Find@MinBoundingSphereFinder@?A0x@f4m_14169ecd0@@QEAA?AVhkSphere@3@XZ": "?Find@MinBoundingSphereFinder@?A0x89c9ea6c@@QEAA?AVhkSphere@@XZ",
-"?createMinBoundingSphere@hkGeometryUtility@f4m_14169ecd0@@SA?AVhkSphere@2@AEBUhkStridedVertices@2@@Z": "?createMinBoundingSphere@hkGeometryUtility@@SA?AVhkSphere@@AEBUhkStridedVertices@@@Z",
-"?epsilon_f@f4m_14169ecd0@@3VhkSimdFloat32@@B": "epsilon"
-},
 "3": {
 "?createMinBoundingSphere@hkGeometryUtility@f4m_14169fd10@@SA?AVhkSphere@2@AEBUhkStridedVertices@2@@Z": "?createMinBoundingSphere@hkGeometryUtility@@SA?AVhkSphere@@AEBUhkStridedVertices@@@Z",
 "?getIsBoxGeometry@f4m_14169fd10@@YA_NAEBV?$hkArray@VhkVector4f@@UhkContainerHeapAllocator@@@@AEAVhkVector4f@@AEAVhkTransformf@@M@Z": "getIsBoxGeometry",
@@ -18,18 +12,6 @@
 "?getVolumeFromAxes@f4m_1416a0d20@@YA?AVhkSimdFloat32@@PEBMHHPEBVhkVector4f@@@Z": "getVolumeFromAxes",
 "?lineMinimize@f4m_1416a0d20@@YA?AVhkVector4f@@PEBMHHPEBV2@AEBV2@1H@Z": "lineMinimize",
 "?takeStepAxes_f@f4m_1416a0d20@@YAXPEBVhkVector4f@@0AEBV2@PEAV2@@Z": "takeStepAxes"
-},
-"5": {
-"??_7hkGeometry@f4m_14169e780@@6B@": "??_7hkGeometry@@6B@",
-"?DAT_142c4b198@f4m_14169e780@@3MB": "__real@3c23d70a",
-"?DAT_142dc03a0@f4m_14169e780@@3VhkVector4f@@B": "__xmm@7eccccbf7eccccbf7eccccbf7eccccbf",
-"?calcObb@hkGeometryUtility@f4m_14169e780@@SAXAEBUhkStridedVertices@2@AEAVhkVector4f@@AEAVhkTransformf@@W4hkGeomObbMode@2@@Z": "?calcObb@hkGeometryUtility@@SAXAEBUhkStridedVertices@@AEAVhkVector4f@@AEAVhkTransformf@@W4hkGeomObbMode@@@Z",
-"?createConvexGeometry@hkGeometryUtility@f4m_14169e780@@SAXAEBUhkStridedVertices@2@AEAUhkGeometry@2@@Z": "?createConvexGeometry@hkGeometryUtility@@SAXAEBUhkStridedVertices@@AEAUhkGeometry@@@Z",
-"?doSteepestDescent@f4m_14169e780@@YA?AVhkSimdFloat32@@PEBXHHAEBVhkMatrix3f@@AEAV3@H@Z": "doSteepestDescent",
-"?getAxesFromCovariance@hkGeometryUtility@f4m_14169e780@@SA?AVhkBool@@AEAVhkMatrix3f@@AEAVhkVector4f@@11@Z": "?getAxesFromCovariance@hkGeometryUtility@@SA?AVhkBool@@AEAVhkMatrix3f@@AEAVhkVector4f@@11@Z",
-"?getIsBoxGeometry@f4m_14169e780@@YA_NAEBV?$hkArray@VhkVector4f@@UhkContainerHeapAllocator@@@@AEAVhkVector4f@@AEAVhkTransformf@@M@Z": "getIsBoxGeometry",
-"?getMeanAndCovariance@f4m_14169e780@@YAXPEBDHHAEAVhkMatrix3f@@AEAVhkVector4f@@_N@Z": "getMeanAndCovariance",
-"?makeOBBUsingAxes@f4m_14169e780@@YAXPEBDHHPEAVhkVector4f@@PEBVhkMatrix3f@@1@Z": "makeOBBUsingAxes"
 },
 "6": {
 "?makeEigenvectors@f4m_14169f710@@YA?AVhkBool@@AEAVhkMatrix3f@@H@Z": "makeEigenvectors"

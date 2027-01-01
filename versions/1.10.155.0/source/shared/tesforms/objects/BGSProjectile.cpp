@@ -14,8 +14,8 @@
 #include "bssystem/bsfixedstring.h"
 #endif
 
-extern SettingT<GameSettingCollection> fDefaultRelaunchInterval;
 extern BGSDefaultObject DefaultRicochetSound_DO;
+extern SettingT<GameSettingCollection> fDefaultRelaunchInterval;
 
 namespace {
 
@@ -172,6 +172,8 @@ void BGSProjectile::SetFlag(BGSProjectile::BGSProjectileFlags aeFlag, bool abVal
     else
         Data.iFlags &= ~aeFlag;
 }
+
+BGSDefaultObject DefaultRicochetSound_DO("DefaultRicochetSound_DO", 132, "Default sound played when a projectile ricochets.");
 
 BGSSoundDescriptorForm *BGSProjectile::GetRicochetSound() const {
     return static_cast<BGSSoundDescriptorForm *>(DefaultRicochetSound_DO.QForm());

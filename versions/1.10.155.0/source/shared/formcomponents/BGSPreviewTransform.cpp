@@ -7,6 +7,9 @@
 
 extern BGSDefaultObject DefaultPreviewTransform;
 
+BGSDefaultObject DefaultPreviewTransform("DefaultPreviewTransform_DO", 7,
+    "This transform is the one used for preview on all forms which do not have a hand tagged transform.");
+
 BGSPreviewTransform::BGSPreviewTransform() : pTransform(0) {}
 
 void BGSPreviewTransform::InitializeDataComponent() {

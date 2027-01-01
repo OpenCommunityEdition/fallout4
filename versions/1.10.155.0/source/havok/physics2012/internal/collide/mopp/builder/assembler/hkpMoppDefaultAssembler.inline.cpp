@@ -3,6 +3,7 @@
 class __declspec(dllexport) hkpMoppAssembler;
 class __declspec(dllexport) hkpMoppCodeGenerator;
 class __declspec(dllexport) hkpMoppDefaultAssembler;
+class __declspec(dllexport) hkpMoppAssemblerNodeInfo;
 
 #include <xmmintrin.h>
 #include "havok/common/base/container/array/hkarray.h"

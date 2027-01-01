@@ -7,6 +7,14 @@
 #include "havok/source/cloth/setup/setupmesh/scenedata/hclscenedatasetupmesh.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 
+hclExtendedUserSetupMesh::Options::Options() {
+    m_userSetupMesh = 0;
+    m_sceneDataSetupMesh = 0;
+    m_maxDistanceForMatch = 0.01f;
+    m_useUserSkinData = false;
+    m_useUserNormalIds = false;
+}
+
 const char *hclExtendedUserSetupMesh::getMeshName() const {
     return m_userSetupMesh->getMeshName();
 }

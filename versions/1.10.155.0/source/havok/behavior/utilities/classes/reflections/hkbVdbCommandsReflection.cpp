@@ -31,10 +31,10 @@ extern const hkClass hkbLinkedSymbolInfoClass;
 extern const hkClass hkbAuxiliaryNodeInfoClass;
 extern const hkClass hkbBehaviorGraphInternalStateInfoClass;
 extern const hkClass hkbCharacterSelectedInfoClass;
+extern const hkClassEnum *hkbToolNodeTypeNodeTypeEnum;
 extern const hkClass hkReferencedObjectClass;
 extern const hkTypeInfo hkbAiControlCancelPathCommandTypeInfo;
 extern const hkTypeInfo hkbAiControlPathToCommandTypeInfo;
-extern const hkClassEnum *hkbToolNodeTypeNodeTypeEnum;
 extern const hkTypeInfo hkbAuxiliaryNodeInfoTypeInfo;
 extern const hkTypeInfo hkbBehaviorEventsInfoTypeInfo;
 extern const hkClass hkbBehaviorGraphInternalStateClass;
@@ -336,27 +336,15 @@ const hkTypeInfo hkbBehaviorGraphInternalStateInfoTypeInfo(
     getVtablehkbBehaviorGraphInternalStateInfo(),
     sizeof(hkbBehaviorGraphInternalStateInfo));
 
-static const hkInternalClassMember hkbBehaviorInfo_IdToNamePairClass_Members[] = {
-    {"behaviorName", 0, 0, hkClassMember::TYPE_STRINGPTR, hkClassMember::TYPE_VOID, 0, 0, HK_OFFSET_OF(hkbBehaviorInfo::IdToNamePair, m_behaviorName), 0},
-    {"nodeName", 0, 0, hkClassMember::TYPE_STRINGPTR, hkClassMember::TYPE_VOID, 0, 0, HK_OFFSET_OF(hkbBehaviorInfo::IdToNamePair, m_nodeName), 0},
-    {"toolType", 0, 0, hkClassMember::TYPE_ENUM, hkClassMember::TYPE_UINT16, 0, 0, HK_OFFSET_OF(hkbBehaviorInfo::IdToNamePair, m_toolType), 0},
-    {"id", 0, 0, hkClassMember::TYPE_UINT16, hkClassMember::TYPE_VOID, 0, 0, HK_OFFSET_OF(hkbBehaviorInfo::IdToNamePair, m_id), 0},
+const hkInternalClassMember hkbBehaviorInfo_IdToNamePairClass_Members[] = {
+    { "behaviorName", 0, 0, hkClassMember::TYPE_STRINGPTR, hkClassMember::TYPE_VOID, 0, hkClassMember::FLAGS_NONE, 0, 0 },
+    { "nodeName", 0, 0, hkClassMember::TYPE_STRINGPTR, hkClassMember::TYPE_VOID, 0, hkClassMember::FLAGS_NONE, 8, 0 },
+    { "toolType", 0, hkbToolNodeTypeNodeTypeEnum, hkClassMember::TYPE_ENUM, hkClassMember::TYPE_UINT16, 0, hkClassMember::FLAGS_NONE, 16,
+        0 },
+    { "id", 0, 0, hkClassMember::TYPE_UINT16, hkClassMember::TYPE_VOID, 0, hkClassMember::FLAGS_NONE, 18, 0 },
 };
 
-const hkClass hkbBehaviorInfoIdToNamePairClass(
-    "hkbBehaviorInfoIdToNamePair",
-    0,
-    sizeof(hkbBehaviorInfo::IdToNamePair),
-    0,
-    0,
-    0,
-    0,
-    reinterpret_cast<const hkClassMember *>(hkbBehaviorInfo_IdToNamePairClass_Members),
-    4,
-    0,
-    0,
-    0,
-    1);
+
 
 const hkClass &hkbBehaviorInfo::IdToNamePair::staticClass() {
     return hkbBehaviorInfoIdToNamePairClass;

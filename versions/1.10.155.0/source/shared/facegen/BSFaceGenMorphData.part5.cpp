@@ -751,18 +751,6 @@ void init_ms_RTTI()
 }
 }   // namespace f4m_142a540b0
 
-// @f4 0x142a540c0
-// `dynamic initializer for 'BSFaceGenMorphData::ms_RTTI''   bsfacegenmorphdata.cpp:39
-namespace f4m_142a540d0 {
-extern unsigned char BSFaceGenMorphData_ms_RTTI[];
-void NiRTTI_ctor(void*, const char*, int);
-
-void init_ms_RTTI_2()
-{
-    NiRTTI_ctor(BSFaceGenMorphData_ms_RTTI, "BSFaceGenMorphData", 0);
-}
-}   // namespace f4m_142a540d0
-
 // @f4 0x142a540e0
 // `dynamic initializer for 'BSFaceGenMorphDataHair::ms_RTTI''   bsfacegenmorphdata.cpp:41
 namespace f4m_142a540f0 {
@@ -792,22 +780,6 @@ void init_ms_RTTI_3()
 }
 }   // namespace f4m_142a54110
 
-// @f4 0x142a54120
-// `dynamic initializer for 'BSFaceGenBaseMorphExtraData::sTag''   bsfacegenmorphdata.cpp:47
-namespace f4m_142a54130 {
-void BSFixedString_ctor_3(void* object);
-void atexit_f(void (*callback)());
-void destroy_sTag();
-extern uint64_t BSFaceGenBaseMorphExtraData_sTag;
-
-// Runs the setup routine on the static object, then hands the completion
-// callback to the registrar.
-void init_sTag() {
-    BSFixedString_ctor_3(&BSFaceGenBaseMorphExtraData_sTag);
-    atexit_f(destroy_sTag);
-}
-}   // namespace f4m_142a54130
-
 // @f4 0x142bb7480
 // `dynamic atexit destructor for 'BSFaceGenMorphData::Morphs''
 namespace f4m_142bb7490 {
@@ -828,14 +800,3 @@ void destroy_Morphs()
     } while (--count >= 0);
 }
 }   // namespace f4m_142bb7490
-
-// @f4 0x142bb74c0
-// `dynamic atexit destructor for 'BSFaceGenBaseMorphExtraData::sTag''
-namespace f4m_142bb74d0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char BSFaceGenBaseMorphExtraData_sTag;
-void BSFixedString_dtor(void *object);
-
-void destroy_sTag_2() { BSFixedString_dtor(&BSFaceGenBaseMorphExtraData_sTag); }
-}   // namespace f4m_142bb74d0

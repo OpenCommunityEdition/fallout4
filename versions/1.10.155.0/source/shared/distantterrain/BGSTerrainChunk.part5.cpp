@@ -2823,62 +2823,6 @@ void* Owner::BSResource_StreamRequestGetStreamKey()
 }
 }   // namespace f4m_1407bc0c0
 
-// @f4 0x1407bc380
-// BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainChunk *,BSResource::EntryDBTraits<BGSBtrDB::DBTraits,BS   bstlocklessqueue.h:386
-namespace f4m_1407bc390 {
-struct _1407bc390_Entry {
-    int64_t f00;
-    int64_t f08;
-    uint64_t f10[6];
-    _1407bc390_Entry() : f00(-1), f08(-1) {
-        f10[0] = 0;
-        f10[1] = 0;
-        f10[2] = 0;
-        f10[3] = 0;
-        f10[4] = 0;
-        f10[5] = 0;
-    }
-};
-
-struct _1407bc390_Ring {
-    void* buf[1024];
-    volatile long f10000;
-    uint8_t pad0[0x7c];
-    volatile long f10080;
-    uint8_t pad1[0x7c];
-    volatile long f10100;
-    uint8_t pad2[0x7c];
-    volatile long f10180;
-    uint8_t pad3[0x7c];
-
-    _1407bc390_Ring() {
-        memset(buf, 0, sizeof(buf));
-        f10000 = 0;
-        f10100 = 0;
-        f10080 = 0;
-        f10180 = 0;
-    }
-};
-
-extern "C" void BSTLocklessQueue_PtrMultiProdCons_Add(_1407bc390_Ring* r, _1407bc390_Entry* e);
-
-struct LockFreeEntryMap_1407bc390 {
-    _1407bc390_Entry entries[512];
-    _1407bc390_Ring ring1;
-    _1407bc390_Ring ring2;
-
-    LockFreeEntryMap_1407bc390();
-};
-
-// Initializes the lock-free entry map and enqueues all 512 free entries.
-// src: reasoned name
-LockFreeEntryMap_1407bc390::LockFreeEntryMap_1407bc390() {
-    for (int i = 0; i < 512; ++i) {
-        BSTLocklessQueue_PtrMultiProdCons_Add(&ring2, &entries[i]);
-    }
-}
-}   // namespace f4m_1407bc390
-
 // @f4 0x1407bc620
 // BSResource::Streamer<BSResource::RHandleType<BSResource::Entry<BGSTerrainChunk *,BSResource::EntryDBTraits<BGSBtrDB::DBTraits,BSResource::EntryDB<BGSBtrDB::DBTraits> >::CArgs>,BSResource::EntryDB<BGSB   bsresourcestreamer.h:441
 namespace f4m_1407bc630 {
@@ -4117,18 +4061,6 @@ HashKey_1407c08d0** BSResource_REntryCache_Search(HashTable* table, const HashKe
     return result;
 }
 }   // namespace f4m_1407c08d0
-
-// @f4 0x142a672f0
-// BGSBtrDB::`dynamic initializer for 'BtrID''   bgsterrainchunk.cpp:552
-namespace f4m_142a67300 {
-extern unsigned char BtrID_f[];
-void BSResource_ID_ctor(void*, const char*);
-
-void BGSBtrDB_init_BtrID()
-{
-    BSResource_ID_ctor(BtrID_f, ".btr");
-}
-}   // namespace f4m_142a67300
 
 // @f4 0x142a67310
 // `anonymous namespace'::`dynamic initializer for 'DetailNormalTextureHandle''   bgsterrainchunk.cpp:43

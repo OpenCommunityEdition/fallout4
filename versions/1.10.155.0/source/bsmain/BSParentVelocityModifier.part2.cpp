@@ -3,41 +3,6 @@
 #include "NiRefObject.h"
 #include "NiPoint3.h"
 
-// @f4 0x141cfc020
-// BSParentVelocityModifier::IsEqual   bsparentvelocitymodifier.cpp:232
-namespace f4m_141cfc030 {
-// src: PC_PDB_2019 0x141cfc030
-// Parent-velocity particle modifier equality: the base modifier comparison
-// must pass, then the damping values must be equal.
-
-
-class NiPSysModifier : public NiObject
-{
-public:
-    virtual bool IsEqual(NiObject* pkObject);
-    char pad10[0x20];            // 0x10 .. 0x30
-};
-
-class BSParentVelocityModifier : public NiPSysModifier
-{
-public:
-    virtual bool IsEqual(NiObject* pkObject);
-    float fLastTimeDelta;        // 0x30
-    float fTimeLast;             // 0x34
-    float fDamping;              // 0x38
-    NiPoint3 pntLast;            // 0x3c
-    NiPoint3 velLast;            // 0x48
-};
-
-bool BSParentVelocityModifier::IsEqual(NiObject* pkObject)
-{
-    bool bResult = NiPSysModifier::IsEqual(pkObject);
-    if (bResult)
-        bResult = static_cast<BSParentVelocityModifier*>(pkObject)->fDamping == fDamping;
-    return bResult;
-}
-}   // namespace f4m_141cfc030
-
 // @f4 0x141cfc200
 // BSParentVelocityModifier::Update   bsparentvelocitymodifier.cpp:78
 namespace f4m_141cfc210 {

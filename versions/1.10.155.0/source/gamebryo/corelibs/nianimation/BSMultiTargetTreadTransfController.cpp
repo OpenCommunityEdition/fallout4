@@ -1,12 +1,17 @@
 #include "bscore/bsassert.h"
+#include "bscore/memorycontexttracker.h"
+#include "bscore/memorydefs.h"
+#include "bscore/memorymanager.h"
 #include "bssystem/bsfixedstring.h"
 #include "gamebryo/corelibs/nianimation/bsblendtreadtransfinterpolator.h"
 #include "gamebryo/corelibs/nianimation/bsmultitargettreadtransfcontroller.h"
+#include "gamebryo/corelibs/nianimation/bstreadtransfinterpolator.h"
 #include "gamebryo/corelibs/nianimation/niblendinterpolator.h"
 #include "gamebryo/corelibs/nianimation/niinterpcontroller.h"
 #include "gamebryo/corelibs/nianimation/niinterpolator.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/nicloningprocess.h"
+#include "gamebryo/corelibs/nimain/niflags.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/niobjectnet.h"
 #include "gamebryo/corelibs/nimain/nirtti.h"
@@ -30,6 +35,11 @@ BSMultiTargetTreadTransfController::BSMultiTargetTreadTransfController(unsigned 
     pLinksA = 0;
     usNumLinks = 0;
     AllocateStorage(ausCount, ausLinkCount);
+}
+
+NiObject *BSMultiTargetTreadTransfController::CreateObject() {
+    AutoMemContext tempMemContext(MC_GB_ANIMATION, true, BS_FILE, 66);
+    return new BSMultiTargetTreadTransfController;
 }
 
 namespace CreateNS_BSMultiTargetTreadTransfController {
@@ -58,6 +68,13 @@ void BSMultiTargetTreadTransfController::SaveBinary(NiStream &arStream) {
 
 bool BSMultiTargetTreadTransfController::IsEqual(NiObject *apObject) {
     return NiInterpController::IsEqual(apObject);
+}
+
+NiObject *BSMultiTargetTreadTransfController::CreateClone(NiCloningProcess &kCloning) {
+    AutoMemContext tempMemContext(MC_GB_ANIMATION, true, BS_FILE, 124);
+    BSMultiTargetTreadTransfController *pkObject = new BSMultiTargetTreadTransfController;
+    CopyMembers(pkObject, kCloning);
+    return pkObject;
 }
 
 void BSMultiTargetTreadTransfController::CopyMembers(BSMultiTargetTreadTransfController *pkDest, NiCloningProcess &kCloning) {
@@ -144,12 +161,42 @@ NiAVObject *BSMultiTargetTreadTransfController::GetInterpolatorTarget(unsigned s
     return pLinksA[ausIndex]->pTarget;
 }
 
+void BSMultiTargetTreadTransfController::SetInterpolatorTarget(unsigned short ausIndex, NiAVObject *apTarget,
+    unsigned short ausBlendIdx, BSTreadTransfInterpolator::LinkInfo *apLink) {
+    pLinksA[ausIndex]->pTarget = apTarget;
+    pLinksA[ausIndex]->pLink = apLink;
+    pLinksA[ausIndex]->usBlendIdx = ausBlendIdx;
+    if (apTarget)
+        apTarget->SetFlags(apTarget->QFlags() | 0x80);
+}
+
+void BSMultiTargetTreadTransfController::SetInterpolatorTarget(unsigned short ausIndex, NiAVObject *apTarget) {
+    pLinksA[ausIndex]->pTarget = apTarget;
+    if (!apTarget)
+        return;
+    apTarget->SetFlags(apTarget->QFlags() | 0x80);
+}
+
 unsigned short BSMultiTargetTreadTransfController::GetInterpolatorTargetIndex(NiAVObject *apTarget) {
     for (unsigned short us = 0; us < usNumLinks; ++us) {
         BSMultiTargetTreadTransfController::LinkAVObj **arr = pLinksA;
         BSMultiTargetTreadTransfController::LinkAVObj *e = arr[us];
         if (e->pTarget == apTarget)
             return us;
+    }
+    return INVALID_INDEX;
+}
+
+unsigned short BSMultiTargetTreadTransfController::AddInterpolatorTarget(NiAVObject *apTarget, unsigned short ausBlendIdx,
+    BSTreadTransfInterpolator::LinkInfo *apLink) {
+    for (unsigned short usIndex = 0; usIndex < usNumLinks; ++usIndex) {
+        if (!pLinksA[usIndex]->pTarget) {
+            pLinksA[usIndex]->pLink = apLink;
+            pLinksA[usIndex]->usBlendIdx = ausBlendIdx;
+            pLinksA[usIndex]->pTarget = apTarget;
+            apTarget->SetFlags(apTarget->QFlags() | 0x80);
+            return usIndex;
+        }
     }
     return INVALID_INDEX;
 }

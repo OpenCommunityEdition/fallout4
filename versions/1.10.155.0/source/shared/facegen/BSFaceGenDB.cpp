@@ -16,6 +16,13 @@ const BSFixedString &BaseData::QName() const {
 
 }  // namespace BSFaceGenDB
 
+namespace BSFaceGenDB { namespace {
+
+BSResource::ID TriID(".tri");
+BSResource::ID FgID(".fg");
+
+}}  // namespace BSFaceGenDB
+
 namespace BSFaceGenDB { namespace TRI {
 
 void QueuedHandles::OnErrorImpl(const BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<TriData, BSTSmartPointerIntrusiveRefCount>,

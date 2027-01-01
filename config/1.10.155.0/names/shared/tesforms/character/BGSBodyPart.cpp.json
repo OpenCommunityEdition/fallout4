@@ -1,10 +1,6 @@
 {
 "2": {
-"??0BGSBodyPart@f4m_14055c0d0@@QEAA@XZ": "??0BGSBodyPart@@QEAA@XZ",
-"??0BGSLocalizedString@f4m_14055c0d0@@QEAA@XZ": "??0BGSLocalizedString@@QEAA@XZ",
-"??0BSFixedString@f4m_14055c0d0@@QEAA@XZ": "??0BSFixedString@@QEAA@XZ",
 "??0BSFixedString@f4m_14055c2d0@@QEAA@PEBD@Z": "??0BSFixedString@@QEAA@PEBD@Z",
-"??0TESModel@f4m_14055c0d0@@QEAA@XZ": "??0TESModel@@QEAA@XZ",
 "??1BSFixedString@f4m_14055c2d0@@QEAA@XZ": "??1BSFixedString@@QEAA@XZ",
 "?BGSBodyPart_Load@BodyPart@f4m_14055c2d0@@QEAA_NPEAUTESFile@2@@Z": "?Load@BGSBodyPart@@QEAA_NPEAVTESFile@@@Z",
 "?BGSLocalizedString_LoadChunk@f4m_14055c2d0@@YAXPEAXPEAUTESFile@1@@Z": "?LoadChunk@BGSLocalizedString@@QEAAXAEAVTESFile@@@Z",
@@ -15,7 +11,6 @@
 "?FixedStrings_strHitReactionYChainTwist@f4m_14055c2d0@@3VBSFixedString@1@A": "?strHitReactionYChainTwist@FixedStrings@@3VBSFixedString@@B",
 "?FixedStrings_strHitReactionZChainTwist@f4m_14055c2d0@@3VBSFixedString@1@A": "?strHitReactionZChainTwist@FixedStrings@@3VBSFixedString@@B",
 "?FormatTextBuffer@f4m_14055c2d0@@YAHPEAD_KPEBDZZ": "?BSsprintf@@YAHPEAD_KPEBDZZ",
-"?Initialize@PART_DATA@f4m_14055c0d0@@QEAAXXZ": "?Initialize@PART_DATA@@QEAAXXZ",
 "?MemoryManager_AutoScrapBuffer_ctor@f4m_14055c2d0@@YAXPEAUScrapBuffer@1@_K1@Z": "??0AutoScrapBuffer@MemoryManager@@QEAA@_K0@Z",
 "?MemoryManager_AutoScrapBuffer_dtor@f4m_14055c2d0@@YAXPEAUScrapBuffer@1@@Z": "??1AutoScrapBuffer@MemoryManager@@QEAA@XZ",
 "?NiPoint3_ZERO@f4m_14055c2d0@@3UPoint3@1@A": "?ZERO@NiPoint3@@2V1@B",
@@ -46,7 +41,6 @@
 "??_R0?AVBGSTextureSet@f4m_14055cae0@@@8": "??_R0?AVBGSTextureSet@@@8",
 "?ActorValue_RemapActorValueIndex@f4m_14055e6f0@@YAPEAUDecalForm@1@E@Z": "?RemapActorValueIndex@ActorValue@@SAPEBVActorValueInfo@@H@Z",
 "?AddRequest@TESQueuedHandles@TESModelDB@f4m_14055d2f0@@QEAAXPEAVTESModel@3@AEBUArgsType@DBTraits@BSModelDB@3@@Z": "?AddRequest@TESQueuedHandles@TESModelDB@@QEAAXPEAVTESModel@@AEBUArgsType@DBTraits@BSModelDB@@@Z",
-"?BGSBodyPartDefs_HitReactionData_ctor@f4m_14055e2d0@@YAPEAUStringOwner@1@PEAU21@@Z": "??0HitReactionData@BGSBodyPartDefs@@QEAA@XZ",
 "?BGSBodyPart_HideLimb@f4m_14055d060@@YAXEPEAX@Z": "?HideLimb@BGSBodyPart@@SAXEPEAVNiAVObject@@@Z",
 "?BGSBodyPart_HideOnCrippleGeometry@f4m_14055d0a0@@YAXIPEAX@Z": "?HideOnCrippleGeometry@BGSBodyPart@@SAXIPEAVNiAVObject@@@Z",
 "?BGSBodyPart_HideShowMeatcap@f4m_14055d120@@YAXPEAUTarget_14055d120@1@IIE_K@Z": "?HideShowMeatcap@BGSBodyPart@@SAXPEAVNiAVObject@@II_N1@Z",

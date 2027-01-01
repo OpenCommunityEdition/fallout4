@@ -14,21 +14,6 @@
 "?GetTargetImpl@BShkbAnimationGraph@f4m_140f9d3a0@@AEBAPEAVNiAVObject@2@XZ": "?GetTargetImpl@BShkbAnimationGraph@@AEBAPEAVNiAVObject@@XZ",
 "?RevertRagdollState_f@f4m_140f9d3a0@@YAXAEAUContactListenerData@?A0x@1@PEAVNiAVObject@1@@Z": "?RevertRagdollState@?A0x2e0db649@@YAXAEAUContactListenerData@1@PEAVNiAVObject@@@Z"
 },
-"4": {
-"?BSCRC32_GenerateCRC@@YAXAEAIII@Z": "?GenerateCRC@BSCRC32@@YAXAEAIII@Z",
-"?BSRagdollUtils_GetNPRagdollInterface@@YAPEAVhkbnpRagdollInterface@@PEAVhkbRagdollInterface@@@Z": "?GetNPRagdollInterface@BSRagdollUtils@@YAPEAVhkbnpRagdollInterface@@PEAVhkbRagdollInterface@@@Z",
-"?BSTArray_Add@@YAIPEAUListenerArray@@@Z": "?Add@?$BSTArray@UContactListenerData@?A0x2e0db649@@V?$BSTSmallArrayHeapAllocator@$0GOA@@@@@QEAAIXZ",
-"?BSTArray_ConditionalRemove@@YAXPEAUListenerArray@@AEAUDetachVisitor@@I@Z": "??$ConditionalRemove@V<lambda_ef047d217904173c4d6b9bc3181264e2>@@@?$BSTArray@UContactListenerData@?A0x2e0db649@@V?$BSTSmallArrayHeapAllocator@$0GOA@@@@@QEAAXAEBV<lambda_ef047d217904173c4d6b9bc3181264e2>@@_N@Z",
-"?BSVisit_TraverseScenegraphNPCollision@@YAXPEAVNiAVObject@@AEBUAttachVisitor@@@Z": "??$TraverseScenegraphNPCollision@V<lambda_79390127b24c634fe23b93caa876fbb3>@@@BSVisit@@YA?AW4BSVisitControl@0@PEAVNiAVObject@@AEBV<lambda_79390127b24c634fe23b93caa876fbb3>@@@Z",
-"?BShkbAnimationGraphHelpers_GetGraphFromContext@@YAPEAVBShkbAnimationGraph@@AEBVhkbContext@@@Z": "?GetGraphFromContext@BShkbAnimationGraphHelpers@@YAPEAVBShkbAnimationGraph@@AEBVhkbContext@@@Z",
-"?BShkbAnimationGraph_GetTargetImpl@@YAPEAVNiAVObject@@PEBVBShkbAnimationGraph@@@Z": "?GetTargetImpl@BShkbAnimationGraph@@AEBAPEAVNiAVObject@@XZ",
-"?DAT_1437b1e70@@3UListenerArray@@A": "?ContactListenerDataA@?A0x2e0db649@@3V?$BSTSmallArray@UContactListenerData@?A0x2e0db649@@$0BE@@@A",
-"?DAT_145ad6af0@@3UBSSpinLock@@A": "?QueueLock@?A0x2e0db649@@3VBSSpinLock@@A",
-"?SubscribeToBodyContact@@YA_NUhknpBodyId@@PEAVhknpBSWorld@@@Z": "?SubscribeToBodyContact@?A0x2e0db649@@YA_NUhknpBodyId@@PEAVhknpBSWorld@@@Z",
-"?hkBitFieldBase_trySetSize@BitField@@QEAA?AUhkResult@@HHH@Z": "?trySetSize@?$hkBitFieldBase@U?$hkBitFieldStorage@V?$hkArray@IUhkContainerHeapAllocator@@@@@@@@QEAA?AUhkResult@@HHH@Z",
-"?hkbnpRagdollInterface_getRagdollData@@YAPEAVhknpRagdollData@@PEBVhkbnpRagdollInterface@@@Z": "?getRagdollData@hkbnpRagdollInterface@@QEBAPEAVhknpRagdollData@@XZ",
-"?hkbnpRagdollSkeletonRemapDataClass_sInstance@@3VhkClass@@A": "?sInstance@hkbnpRagdollSkeletonRemapDataClass@@2V1@A"
-},
 "5": {
 "??$InsertEntry@U?$PreviousValueInvokedDetect@UNoOpFunctor@?$BSTBTreePolicy@PEAVbhkPhysicsSystem@f4m_140f9d9d0@@PEAV12@UEntry@?$BSTScrapSet@PEAVbhkPhysicsSystem@f4m_140f9d9d0@@@2@UBSTObjectArenaScrapAlloc@2@$0IA@$0A@@f4m_140f9d9d0@@@?$BSTBTreePolicy@PEAVbhkPhysicsSystem@f4m_140f9d9d0@@PEAV12@UEntry@?$BSTScrapSet@PEAVbhkPhysicsSystem@f4m_140f9d9d0@@@2@UBSTObjectArenaScrapAlloc@2@$0IA@$0A@@f4m_140f9d9d0@@@?$BSTBTreePolicy@PEAVbhkPhysicsSystem@f4m_140f9d9d0@@PEAV12@UEntry@?$BSTScrapSet@PEAVbhkPhysicsSystem@f4m_140f9d9d0@@@2@UBSTObjectArenaScrapAlloc@2@$0IA@$0A@@f4m_140f9d9d0@@AEAA_NPEAUNode@01@AEAIAEAUEntryAccum@01@AEBQEAVbhkPhysicsSystem@1@3AEAU?$PreviousValueInvokedDetect@UNoOpFunctor@?$BSTBTreePolicy@PEAVbhkPhysicsSystem@f4m_140f9d9d0@@PEAV12@UEntry@?$BSTScrapSet@PEAVbhkPhysicsSystem@f4m_140f9d9d0@@@2@UBSTObjectArenaScrapAlloc@2@$0IA@$0A@@f4m_140f9d9d0@@@01@_N@Z": "??$InsertEntry@U?$PreviousValueInvokedDetect@UNoOpFunctor@?$BSTBTreePolicy@PEAVbhkPhysicsSystem@@PEAV1@UEntry@?$BSTScrapSet@PEAVbhkPhysicsSystem@@@@UBSTObjectArenaScrapAlloc@@$0IA@$0A@@@@?$BSTBTreePolicy@PEAVbhkPhysicsSystem@@PEAV1@UEntry@?$BSTScrapSet@PEAVbhkPhysicsSystem@@@@UBSTObjectArenaScrapAlloc@@$0IA@$0A@@@@?$BSTBTreePolicy@PEAVbhkPhysicsSystem@@PEAV1@UEntry@?$BSTScrapSet@PEAVbhkPhysicsSystem@@@@UBSTObjectArenaScrapAlloc@@$0IA@$0A@@@AEAA_NPEAUNode@0@AEAIAEAUEntryAccum@0@AEBQEAVbhkPhysicsSystem@@3AEAU?$PreviousValueInvokedDetect@UNoOpFunctor@?$BSTBTreePolicy@PEAVbhkPhysicsSystem@@PEAV1@UEntry@?$BSTScrapSet@PEAVbhkPhysicsSystem@@@@UBSTObjectArenaScrapAlloc@@$0IA@$0A@@@@0@_N@Z",
 "??$subscribe@P6AXAEBUhknpEventHandlerInput@f4m_140f9c720@@AEBUhknpEvent@2@@Z@?$hkSignal2@AEBUhknpEventHandlerInput@f4m_140f9c720@@AEBUhknpEvent@2@@f4m_140f9c720@@QEAAPEAUSlot@01@P6AXAEBUhknpEventHandlerInput@1@AEBUhknpEvent@1@@ZPEBD@Z": "??$subscribe@P6AXAEBUhknpEventHandlerInput@@AEBUhknpEvent@@@Z@?$hkSignal2@AEBUhknpEventHandlerInput@@AEBUhknpEvent@@@@QEAAPEAUSlot@0@P6AXAEBUhknpEventHandlerInput@@AEBUhknpEvent@@@ZPEBD@Z",
@@ -72,7 +57,6 @@
 "?DAT_1459d6e08@f4m_140f9bc80@@3PEAVBSRagdollContactListenerModifierInterface@1@EA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VBSRagdollContactListenerModifierInterface@@U?$BSTSingletonSDMOpStaticBuffer@VBSRagdollContactListenerModifierInterface@@@@@@@@CAAEAPEAVBSRagdollContactListenerModifierInterface@@XZ@4PEAV3@EA",
 "?DAT_1459d6e08@f4m_140f9bd00@@3PEAVBSRagdollContactListenerModifierInterface@1@EA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VBSRagdollContactListenerModifierInterface@@U?$BSTSingletonSDMOpStaticBuffer@VBSRagdollContactListenerModifierInterface@@@@@@@@CAAEAPEAVBSRagdollContactListenerModifierInterface@@XZ@4PEAV3@EA",
 "?DAT_145ad6af0@f4m_140f9bdc0@@3UBSSpinLock@@A": "?QueueLock@?A0x2e0db649@@3VBSSpinLock@@A",
-"?DAT_145ad6af4@f4m_142ab4230@@3IA": "?QueueLock@?A0x2e0db649@@3VBSSpinLock@@A+0x4",
 "?Deallocate@BSTSmallArrayHeapAllocatorCore@f4m_140f9bd00@@QEAAXXZ": "?Deallocate@BSTSmallArrayHeapAllocatorCore@@QEAAXXZ",
 "?Deallocate@MemoryManager@@QEAAXPEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
 "?GenerateCRC@BSCRC32@f4m_140f9c940@@YAXAEAIII@Z": "?GenerateCRC@BSCRC32@@YAXAEAIII@Z",
@@ -114,7 +98,6 @@
 "?hkContainerHeapAllocator_s_alloc@f4m_140fa0f10@@3VhkMemoryAllocator@1@A": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
 "?hkbnpRagdollSkeletonRemapDataClass_sInstance@f4m_140f9c940@@3VhkClass@1@B": "?sInstance@hkbnpRagdollSkeletonRemapDataClass@@2V1@A",
 "?init_ContactListenerDataA@f4m_142ab4200@@YAHXZ": "`anonymous namespace'::`dynamic initializer for 'ContactListenerDataA''",
-"?init_QueueLock@f4m_142ab4230@@YAXXZ": "`anonymous namespace'::`dynamic initializer for 'QueueLock''",
 "?lambda_0290a2ce_op_call@f4m_140f9c6e0@@YA_N_K0@Z": "<lambda_0290a2ceee75dec5baaa9e9fad7fd72e>::operator()",
 "?lambda_500810f2_op_call@f4m_140f9cbd0@@YAHPEAUObject3@1@PEAUObject@1@@Z": "<lambda_500810f20672d25f77020b33a916f83c>::operator()",
 "?lambda_500810f2_op_call@f4m_140f9e2b0@@YAHPEAUContext@1@PEAUNode@1@@Z": "<lambda_500810f20672d25f77020b33a916f83c>::operator()",

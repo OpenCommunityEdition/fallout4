@@ -1,6 +1,5 @@
 {
 "2": {
-"?BSResourceStreamParser_GetStream@f4m_1429771b0@@YAPEAXPEAX@Z": "?GetStream@BSResourceStreamParser@@UEBAPEAVNiBinaryStream@@XZ",
 "?Begin@BSResourceStreamParser@f4m_142977190@@UEAA_NXZ": "?Begin@BSResourceStreamParser@@UEAA_NXZ",
 "?IsValid@BSResourceNiBinaryStream@f4m_142977190@@QEAA_NXZ": "??BBSResourceNiBinaryStream@@UEBA_NXZ"
 }

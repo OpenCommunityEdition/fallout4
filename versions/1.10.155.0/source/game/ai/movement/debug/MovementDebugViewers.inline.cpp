@@ -19,6 +19,7 @@ class __declspec(dllexport) MovementHandlerAgentStandard;
 #include "bscore/bstarray.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
+#include "bscore/bstsingleton.h"
 #include "bscore/bsttuple.h"
 #include "bspathfinding/bspathingrequest.h"
 #include "bspathfinding/bspathingsolution.h"
@@ -34,6 +35,7 @@ class __declspec(dllexport) MovementHandlerAgentStandard;
 #include "bspathfinding/movementpathmanageragentstaticavoider.h"
 #include "bspathfinding/movementpathmanagerarbiter.h"
 #include "bssystem/bsfixedstring.h"
+#include "bssystem/bstfactory.h"
 #include "bssystem/bstsmartpointer.h"
 #include "game/ai/combat/combatmathutilities.h"
 #include "game/ai/combat/combatpathingrequest.h"
@@ -90,6 +92,120 @@ template bool BSTScatterTableBase<BSTScatterTableTraits<IBSButtonBar *, DebugVar
 #endif
 #ifndef BETAVERSION
 template bool BSTScatterTableBase<BSTScatterTableTraits<IBSButtonBar *, DebugVariableViewerExpandable<BSTTuple<BSTSmartPointer<MovementAgent, ::BSTSmartPointerIntrusiveRefCount>, MovementPathManagerAgentReturnData::AGENT_RESULT>> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<IBSButtonBar *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<IBSButtonBar *, DebugVariableViewerExpandable<BSTTuple<BSTSmartPointer<MovementAgent, ::BSTSmartPointerIntrusiveRefCount>, MovementPathManagerAgentReturnData::AGENT_RESULT>> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetAtImpl<BSTScatterTableKernel<BSTScatterTableTraits<IBSButtonBar *, DebugVariableViewerExpandable<BSTTuple<BSTSmartPointer<MovementAgent, ::BSTSmartPointerIntrusiveRefCount>, MovementPathManagerAgentReturnData::AGENT_RESULT>> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<IBSButtonBar *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<IBSButtonBar *, DebugVariableViewerExpandable<BSTTuple<BSTSmartPointer<MovementAgent, ::BSTSmartPointerIntrusiveRefCount>, MovementPathManagerAgentReturnData::AGENT_RESULT>> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor>(IBSButtonBar *const &, DebugVariableViewerExpandable<BSTTuple<BSTSmartPointer<MovementAgent, ::BSTSmartPointerIntrusiveRefCount>, MovementPathManagerAgentReturnData::AGENT_RESULT>> *const &, BSTScatterTableKernel<BSTScatterTableTraits<IBSButtonBar *, DebugVariableViewerExpandable<BSTTuple<BSTSmartPointer<MovementAgent, ::BSTSmartPointerIntrusiveRefCount>, MovementPathManagerAgentReturnData::AGENT_RESULT>> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<IBSButtonBar *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<IBSButtonBar *, DebugVariableViewerExpandable<BSTTuple<BSTSmartPointer<MovementAgent, ::BSTSmartPointerIntrusiveRefCount>, MovementPathManagerAgentReturnData::AGENT_RESULT>> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor &);
+#endif
+#ifndef BETAVERSION
+template AutoRegisterFactory<DebugVariableViewerTypedFactory<BSTTuple<IMovementHandlerAgent const *, BSTTuple<SmallDeltaHandlerUpdateData, SmallDeltaHandlerOutputData>>, DebugVariableViewerHandlerAgent>, BSTFactoryManager<BSFixedString, DebugVariableViewerFactory, 64, ::BSTSingletonImplicit>>::AutoRegisterFactory(BSFixedString const &);
+#endif
+#ifndef BETAVERSION
+template AutoRegisterFactory<DebugVariableViewerTypedFactory<BSTTuple<IMovementHandlerAgent const *, BSTTuple<SmallDeltaHandlerUpdateData, SmallDeltaHandlerOutputData>>, DebugVariableViewerPlayerControlsHandlerAgent>, BSTFactoryManager<BSFixedString, DebugVariableViewerFactory, 64, ::BSTSingletonImplicit>>::AutoRegisterFactory(BSFixedString const &);
+#endif
+#ifndef BETAVERSION
+template AutoRegisterFactory<DebugVariableViewerTypedFactory<BSTTuple<IMovementHandlerAgent const *, BSTTuple<SmallDeltaHandlerUpdateData, SmallDeltaHandlerOutputData>>, SprintActionAgentViewer>, BSTFactoryManager<BSFixedString, DebugVariableViewerFactory, 64, ::BSTSingletonImplicit>>::AutoRegisterFactory(BSFixedString const &);
+#endif
+#ifndef BETAVERSION
+template AutoRegisterFactory<DebugVariableViewerTypedFactory<BSTTuple<BSTSmartPointer<MovementAgent, ::BSTSmartPointerIntrusiveRefCount>, SmallDeltaPlannerOutputData>, DebugVariableViewerPlannerAgent>, BSTFactoryManager<BSFixedString, DebugVariableViewerFactory, 64, ::BSTSingletonImplicit>>::AutoRegisterFactory(BSFixedString const &);
+#endif
+#ifndef BETAVERSION
+template AutoRegisterFactory<DebugVariableViewerTypedFactory<BSTTuple<BSTSmartPointer<MovementAgent, ::BSTSmartPointerIntrusiveRefCount>, SmallDeltaTweenerAgentOutputData>, DebugVariableViewerTweenerAgent>, BSTFactoryManager<BSFixedString, DebugVariableViewerFactory, 64, ::BSTSingletonImplicit>>::AutoRegisterFactory(BSFixedString const &);
+#endif
+#ifndef BETAVERSION
+template AutoRegisterFactory<DebugVariableViewerTypedFactory<BSTTuple<BSTSmartPointer<MovementAgent, ::BSTSmartPointerIntrusiveRefCount>, MovementPathManagerAgentReturnData::AGENT_RESULT>, ActorAvoiderViewer>, BSTFactoryManager<BSFixedString, DebugVariableViewerFactory, 64, ::BSTSingletonImplicit>>::AutoRegisterFactory(BSFixedString const &);
+#endif
+#ifndef BETAVERSION
+template AutoRegisterFactory<DebugVariableViewerTypedFactory<BSTTuple<BSTSmartPointer<MovementAgent, ::BSTSmartPointerIntrusiveRefCount>, MovementPathManagerAgentReturnData::AGENT_RESULT>, DebugVariableViewerPathManagerAgent>, BSTFactoryManager<BSFixedString, DebugVariableViewerFactory, 64, ::BSTSingletonImplicit>>::AutoRegisterFactory(BSFixedString const &);
+#endif
+#ifndef BETAVERSION
+template AutoRegisterFactory<DebugVariableViewerTypedFactory<BSTTuple<BSTSmartPointer<MovementAgent, ::BSTSmartPointerIntrusiveRefCount>, MovementPathManagerAgentReturnData::AGENT_RESULT>, ErrorTrackerViewer>, BSTFactoryManager<BSFixedString, DebugVariableViewerFactory, 64, ::BSTSingletonImplicit>>::AutoRegisterFactory(BSFixedString const &);
+#endif
+#ifndef BETAVERSION
+template AutoRegisterFactory<DebugVariableViewerTypedFactory<BSTTuple<BSTSmartPointer<MovementAgent, ::BSTSmartPointerIntrusiveRefCount>, MovementPathManagerAgentReturnData::AGENT_RESULT>, PathFollowerFlightViewer>, BSTFactoryManager<BSFixedString, DebugVariableViewerFactory, 64, ::BSTSingletonImplicit>>::AutoRegisterFactory(BSFixedString const &);
+#endif
+#ifndef BETAVERSION
+template AutoRegisterFactory<DebugVariableViewerTypedFactory<BSTTuple<BSTSmartPointer<MovementAgent, ::BSTSmartPointerIntrusiveRefCount>, MovementPathManagerAgentReturnData::AGENT_RESULT>, PathFollowerViewer>, BSTFactoryManager<BSFixedString, DebugVariableViewerFactory, 64, ::BSTSingletonImplicit>>::AutoRegisterFactory(BSFixedString const &);
+#endif
+#ifndef BETAVERSION
+template AutoRegisterFactory<DebugVariableViewerTypedFactory<Movement::MaxSpeeds, DebugVariableViewerMaxSpeeds>, BSTFactoryManager<BSFixedString, DebugVariableViewerFactory, 64, ::BSTSingletonImplicit>>::AutoRegisterFactory(BSFixedString const &);
+#endif
+#ifndef BETAVERSION
+template AutoRegisterFactory<DebugVariableViewerTypedFactory<MovementPlannerPredictedNodes, DebugVariableViewerMovementNodeQueue>, BSTFactoryManager<BSFixedString, DebugVariableViewerFactory, 64, ::BSTSingletonImplicit>>::AutoRegisterFactory(BSFixedString const &);
+#endif
+#ifndef BETAVERSION
+template AutoRegisterFactory<DebugVariableViewerTypedFactory<PathingRequestData, DebugVariableViewerPathingRequestData>, BSTFactoryManager<BSFixedString, DebugVariableViewerFactory, 64, ::BSTSingletonImplicit>>::AutoRegisterFactory(BSFixedString const &);
+#endif
+#ifndef BETAVERSION
+template AutoRegisterFactory<DebugVariableViewerTypedFactory<BSScrapArray<BSTTuple<unsigned int, BSFixedString>>, DebugVariableViewerPathBuilderInfos>, BSTFactoryManager<BSFixedString, DebugVariableViewerFactory, 64, ::BSTSingletonImplicit>>::AutoRegisterFactory(BSFixedString const &);
+#endif
+#ifndef BETAVERSION
+template AutoRegisterFactory<DebugVariableViewerTypedFactory<BSScrapArray<PathingRequestData>, DebugVariableViewerPathingRequestArray>, BSTFactoryManager<BSFixedString, DebugVariableViewerFactory, 64, ::BSTSingletonImplicit>>::AutoRegisterFactory(BSFixedString const &);
+#endif
+#ifndef BETAVERSION
+template AutoRegisterFactory<DebugVariableViewerTypedFactory<BSTSmartPointer<BSPathingRequest, ::BSTSmartPointerIntrusiveRefCount>, DebugVariableViewerPathingRequest>, BSTFactoryManager<BSFixedString, DebugVariableViewerFactory, 64, ::BSTSingletonImplicit>>::AutoRegisterFactory(BSFixedString const &);
+#endif
+#ifndef BETAVERSION
+template AutoRegisterFactory<DebugVariableViewerTypedFactory<BSTSmartPointer<BSPathingSolution, ::BSTSmartPointerIntrusiveRefCount>, DebugVariableViewerPathingSolution>, BSTFactoryManager<BSFixedString, DebugVariableViewerFactory, 64, ::BSTSingletonImplicit>>::AutoRegisterFactory(BSFixedString const &);
+#endif
+#ifndef BETAVERSION
+template AutoRegisterFactory<DebugVariableViewerTypedFactory<BSTSmartPointer<MovementControllerNPC, ::BSTSmartPointerIntrusiveRefCount>, DebugVariableViewerNPCControllerState>, BSTFactoryManager<BSFixedString, DebugVariableViewerFactory, 64, ::BSTSingletonImplicit>>::AutoRegisterFactory(BSFixedString const &);
+#endif
+#ifndef BETAVERSION
+template AutoRegisterFactory<DebugVariableViewerTypedFactory<BSTSmartPointer<MovementPathManagerArbiter, ::BSTSmartPointerIntrusiveRefCount>, DebugVariableViewerPathManagerState>, BSTFactoryManager<BSFixedString, DebugVariableViewerFactory, 64, ::BSTSingletonImplicit>>::AutoRegisterFactory(BSFixedString const &);
+#endif
+#ifndef BETAVERSION
+template AutoRegisterViewer<BSTTuple<IMovementHandlerAgent const *, BSTTuple<SmallDeltaHandlerUpdateData, SmallDeltaHandlerOutputData>>, DebugVariableViewerHandlerAgent>::AutoRegisterViewer(BSFixedString const &);
+#endif
+#ifndef BETAVERSION
+template AutoRegisterViewer<BSTTuple<IMovementHandlerAgent const *, BSTTuple<SmallDeltaHandlerUpdateData, SmallDeltaHandlerOutputData>>, DebugVariableViewerPlayerControlsHandlerAgent>::AutoRegisterViewer(BSFixedString const &);
+#endif
+#ifndef BETAVERSION
+template AutoRegisterViewer<BSTTuple<IMovementHandlerAgent const *, BSTTuple<SmallDeltaHandlerUpdateData, SmallDeltaHandlerOutputData>>, SprintActionAgentViewer>::AutoRegisterViewer(BSFixedString const &);
+#endif
+#ifndef BETAVERSION
+template AutoRegisterViewer<BSTTuple<BSTSmartPointer<MovementAgent, ::BSTSmartPointerIntrusiveRefCount>, SmallDeltaPlannerOutputData>, DebugVariableViewerPlannerAgent>::AutoRegisterViewer(BSFixedString const &);
+#endif
+#ifndef BETAVERSION
+template AutoRegisterViewer<BSTTuple<BSTSmartPointer<MovementAgent, ::BSTSmartPointerIntrusiveRefCount>, SmallDeltaTweenerAgentOutputData>, DebugVariableViewerTweenerAgent>::AutoRegisterViewer(BSFixedString const &);
+#endif
+#ifndef BETAVERSION
+template AutoRegisterViewer<BSTTuple<BSTSmartPointer<MovementAgent, ::BSTSmartPointerIntrusiveRefCount>, MovementPathManagerAgentReturnData::AGENT_RESULT>, ActorAvoiderViewer>::AutoRegisterViewer(BSFixedString const &);
+#endif
+#ifndef BETAVERSION
+template AutoRegisterViewer<BSTTuple<BSTSmartPointer<MovementAgent, ::BSTSmartPointerIntrusiveRefCount>, MovementPathManagerAgentReturnData::AGENT_RESULT>, DebugVariableViewerPathManagerAgent>::AutoRegisterViewer(BSFixedString const &);
+#endif
+#ifndef BETAVERSION
+template AutoRegisterViewer<BSTTuple<BSTSmartPointer<MovementAgent, ::BSTSmartPointerIntrusiveRefCount>, MovementPathManagerAgentReturnData::AGENT_RESULT>, ErrorTrackerViewer>::AutoRegisterViewer(BSFixedString const &);
+#endif
+#ifndef BETAVERSION
+template AutoRegisterViewer<BSTTuple<BSTSmartPointer<MovementAgent, ::BSTSmartPointerIntrusiveRefCount>, MovementPathManagerAgentReturnData::AGENT_RESULT>, PathFollowerFlightViewer>::AutoRegisterViewer(BSFixedString const &);
+#endif
+#ifndef BETAVERSION
+template AutoRegisterViewer<BSTTuple<BSTSmartPointer<MovementAgent, ::BSTSmartPointerIntrusiveRefCount>, MovementPathManagerAgentReturnData::AGENT_RESULT>, PathFollowerViewer>::AutoRegisterViewer(BSFixedString const &);
+#endif
+#ifndef BETAVERSION
+template AutoRegisterViewer<Movement::MaxSpeeds, DebugVariableViewerMaxSpeeds>::AutoRegisterViewer(BSFixedString const &);
+#endif
+#ifndef BETAVERSION
+template AutoRegisterViewer<MovementPlannerPredictedNodes, DebugVariableViewerMovementNodeQueue>::AutoRegisterViewer(BSFixedString const &);
+#endif
+#ifndef BETAVERSION
+template AutoRegisterViewer<PathingRequestData, DebugVariableViewerPathingRequestData>::AutoRegisterViewer(BSFixedString const &);
+#endif
+#ifndef BETAVERSION
+template AutoRegisterViewer<BSScrapArray<BSTTuple<unsigned int, BSFixedString>>, DebugVariableViewerPathBuilderInfos>::AutoRegisterViewer(BSFixedString const &);
+#endif
+#ifndef BETAVERSION
+template AutoRegisterViewer<BSScrapArray<PathingRequestData>, DebugVariableViewerPathingRequestArray>::AutoRegisterViewer(BSFixedString const &);
+#endif
+#ifndef BETAVERSION
+template AutoRegisterViewer<BSTSmartPointer<BSPathingRequest, ::BSTSmartPointerIntrusiveRefCount>, DebugVariableViewerPathingRequest>::AutoRegisterViewer(BSFixedString const &);
+#endif
+#ifndef BETAVERSION
+template AutoRegisterViewer<BSTSmartPointer<BSPathingSolution, ::BSTSmartPointerIntrusiveRefCount>, DebugVariableViewerPathingSolution>::AutoRegisterViewer(BSFixedString const &);
+#endif
+#ifndef BETAVERSION
+template AutoRegisterViewer<BSTSmartPointer<MovementControllerNPC, ::BSTSmartPointerIntrusiveRefCount>, DebugVariableViewerNPCControllerState>::AutoRegisterViewer(BSFixedString const &);
+#endif
+#ifndef BETAVERSION
+template AutoRegisterViewer<BSTSmartPointer<MovementPathManagerArbiter, ::BSTSmartPointerIntrusiveRefCount>, DebugVariableViewerPathManagerState>::AutoRegisterViewer(BSFixedString const &);
 #endif
 #ifndef BETAVERSION
 template BSTDefaultScatterTable<IBSButtonBar *, DebugVariableViewerExpandable<BSTTuple<IMovementHandlerAgent const *, BSTTuple<SmallDeltaHandlerUpdateData, SmallDeltaHandlerOutputData>>> *>::BSTDefaultScatterTable();
@@ -174,6 +290,15 @@ template BSTScatterTableKernel<BSTScatterTableTraits<IBSButtonBar *, DebugVariab
 #endif
 template BSTSmartPointer<MovementNode, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(BSTSmartPointer<MovementNode, ::BSTSmartPointerIntrusiveRefCount> const &);
 #ifndef BETAVERSION
+template DebugVariableViewerExpandable<BSTTuple<IMovementHandlerAgent const *, BSTTuple<SmallDeltaHandlerUpdateData, SmallDeltaHandlerOutputData>>>::DebugVariableViewerExpandable(IDebugOverlay &, BSFixedString const &);
+#endif
+#ifndef BETAVERSION
+template DebugVariableViewerExpandable<BSTTuple<BSTSmartPointer<MovementAgent, ::BSTSmartPointerIntrusiveRefCount>, SmallDeltaTweenerAgentOutputData>>::DebugVariableViewerExpandable(IDebugOverlay &, BSFixedString const &);
+#endif
+#ifndef BETAVERSION
+template DebugVariableViewerExpandable<BSTTuple<BSTSmartPointer<MovementAgent, ::BSTSmartPointerIntrusiveRefCount>, MovementPathManagerAgentReturnData::AGENT_RESULT>>::DebugVariableViewerExpandable(IDebugOverlay &, BSFixedString const &);
+#endif
+#ifndef BETAVERSION
 template DebugVariableViewerFormattedString<BSTTuple<IMovementHandlerAgent const *, BSTTuple<SmallDeltaHandlerUpdateData, SmallDeltaHandlerOutputData>>>::DebugVariableViewerFormattedString(IDebugOverlay &, BSFixedString const &);
 #endif
 #ifndef BETAVERSION
@@ -225,29 +350,118 @@ template DebugVariableViewerTyped<BSTSmartPointer<MovementControllerNPC, ::BSTSm
 template DebugVariableViewerTyped<BSTSmartPointer<MovementPathManagerArbiter, ::BSTSmartPointerIntrusiveRefCount>>::DebugVariableViewerTyped(IDebugOverlay &, BSFixedString const &);
 #endif
 #ifndef BETAVERSION
+template DebugVariableViewerTypedFactory<BSTTuple<IMovementHandlerAgent const *, BSTTuple<SmallDeltaHandlerUpdateData, SmallDeltaHandlerOutputData>>, DebugVariableViewerHandlerAgent>::DebugVariableViewerTypedFactory();
+#endif
+#ifndef BETAVERSION
+template DebugVariableViewerTypedFactory<BSTTuple<IMovementHandlerAgent const *, BSTTuple<SmallDeltaHandlerUpdateData, SmallDeltaHandlerOutputData>>, DebugVariableViewerPlayerControlsHandlerAgent>::DebugVariableViewerTypedFactory();
+#endif
+#ifndef BETAVERSION
+template DebugVariableViewerTypedFactory<BSTTuple<IMovementHandlerAgent const *, BSTTuple<SmallDeltaHandlerUpdateData, SmallDeltaHandlerOutputData>>, SprintActionAgentViewer>::DebugVariableViewerTypedFactory();
+#endif
+#ifndef BETAVERSION
+template DebugVariableViewerTypedFactory<BSTTuple<BSTSmartPointer<MovementAgent, ::BSTSmartPointerIntrusiveRefCount>, SmallDeltaPlannerOutputData>, DebugVariableViewerPlannerAgent>::DebugVariableViewerTypedFactory();
+#endif
+#ifndef BETAVERSION
+template DebugVariableViewerTypedFactory<BSTTuple<BSTSmartPointer<MovementAgent, ::BSTSmartPointerIntrusiveRefCount>, SmallDeltaTweenerAgentOutputData>, DebugVariableViewerTweenerAgent>::DebugVariableViewerTypedFactory();
+#endif
+#ifndef BETAVERSION
+template DebugVariableViewerTypedFactory<BSTTuple<BSTSmartPointer<MovementAgent, ::BSTSmartPointerIntrusiveRefCount>, MovementPathManagerAgentReturnData::AGENT_RESULT>, ActorAvoiderViewer>::DebugVariableViewerTypedFactory();
+#endif
+#ifndef BETAVERSION
+template DebugVariableViewerTypedFactory<BSTTuple<BSTSmartPointer<MovementAgent, ::BSTSmartPointerIntrusiveRefCount>, MovementPathManagerAgentReturnData::AGENT_RESULT>, DebugVariableViewerPathManagerAgent>::DebugVariableViewerTypedFactory();
+#endif
+#ifndef BETAVERSION
+template DebugVariableViewerTypedFactory<BSTTuple<BSTSmartPointer<MovementAgent, ::BSTSmartPointerIntrusiveRefCount>, MovementPathManagerAgentReturnData::AGENT_RESULT>, ErrorTrackerViewer>::DebugVariableViewerTypedFactory();
+#endif
+#ifndef BETAVERSION
+template DebugVariableViewerTypedFactory<BSTTuple<BSTSmartPointer<MovementAgent, ::BSTSmartPointerIntrusiveRefCount>, MovementPathManagerAgentReturnData::AGENT_RESULT>, PathFollowerFlightViewer>::DebugVariableViewerTypedFactory();
+#endif
+#ifndef BETAVERSION
+template DebugVariableViewerTypedFactory<BSTTuple<BSTSmartPointer<MovementAgent, ::BSTSmartPointerIntrusiveRefCount>, MovementPathManagerAgentReturnData::AGENT_RESULT>, PathFollowerViewer>::DebugVariableViewerTypedFactory();
+#endif
+#ifndef BETAVERSION
+template DebugVariableViewerTypedFactory<Movement::MaxSpeeds, DebugVariableViewerMaxSpeeds>::DebugVariableViewerTypedFactory();
+#endif
+#ifndef BETAVERSION
+template DebugVariableViewerTypedFactory<MovementPlannerPredictedNodes, DebugVariableViewerMovementNodeQueue>::DebugVariableViewerTypedFactory();
+#endif
+#ifndef BETAVERSION
+template DebugVariableViewerTypedFactory<PathingRequestData, DebugVariableViewerPathingRequestData>::DebugVariableViewerTypedFactory();
+#endif
+#ifndef BETAVERSION
+template DebugVariableViewerTypedFactory<BSScrapArray<BSTTuple<unsigned int, BSFixedString>>, DebugVariableViewerPathBuilderInfos>::DebugVariableViewerTypedFactory();
+#endif
+#ifndef BETAVERSION
+template DebugVariableViewerTypedFactory<BSScrapArray<PathingRequestData>, DebugVariableViewerPathingRequestArray>::DebugVariableViewerTypedFactory();
+#endif
+#ifndef BETAVERSION
+template DebugVariableViewerTypedFactory<BSTSmartPointer<BSPathingRequest, ::BSTSmartPointerIntrusiveRefCount>, DebugVariableViewerPathingRequest>::DebugVariableViewerTypedFactory();
+#endif
+#ifndef BETAVERSION
+template DebugVariableViewerTypedFactory<BSTSmartPointer<BSPathingSolution, ::BSTSmartPointerIntrusiveRefCount>, DebugVariableViewerPathingSolution>::DebugVariableViewerTypedFactory();
+#endif
+#ifndef BETAVERSION
+template DebugVariableViewerTypedFactory<BSTSmartPointer<MovementControllerNPC, ::BSTSmartPointerIntrusiveRefCount>, DebugVariableViewerNPCControllerState>::DebugVariableViewerTypedFactory();
+#endif
+#ifndef BETAVERSION
+template DebugVariableViewerTypedFactory<BSTSmartPointer<MovementPathManagerArbiter, ::BSTSmartPointerIntrusiveRefCount>, DebugVariableViewerPathManagerState>::DebugVariableViewerTypedFactory();
+#endif
+#ifndef BETAVERSION
+template AutoRegisterFactory<DebugVariableViewerTypedFactory<BSTTuple<IMovementHandlerAgent const *, BSTTuple<SmallDeltaHandlerUpdateData, SmallDeltaHandlerOutputData>>, DebugVariableViewerHandlerAgent>, BSTFactoryManager<BSFixedString, DebugVariableViewerFactory, 64, ::BSTSingletonImplicit>>::~AutoRegisterFactory();
+#endif
+#ifndef BETAVERSION
+template AutoRegisterFactory<DebugVariableViewerTypedFactory<BSTTuple<IMovementHandlerAgent const *, BSTTuple<SmallDeltaHandlerUpdateData, SmallDeltaHandlerOutputData>>, DebugVariableViewerPlayerControlsHandlerAgent>, BSTFactoryManager<BSFixedString, DebugVariableViewerFactory, 64, ::BSTSingletonImplicit>>::~AutoRegisterFactory();
+#endif
+#ifndef BETAVERSION
+template AutoRegisterFactory<DebugVariableViewerTypedFactory<BSTTuple<IMovementHandlerAgent const *, BSTTuple<SmallDeltaHandlerUpdateData, SmallDeltaHandlerOutputData>>, SprintActionAgentViewer>, BSTFactoryManager<BSFixedString, DebugVariableViewerFactory, 64, ::BSTSingletonImplicit>>::~AutoRegisterFactory();
+#endif
+#ifndef BETAVERSION
+template AutoRegisterFactory<DebugVariableViewerTypedFactory<BSTTuple<BSTSmartPointer<MovementAgent, ::BSTSmartPointerIntrusiveRefCount>, SmallDeltaPlannerOutputData>, DebugVariableViewerPlannerAgent>, BSTFactoryManager<BSFixedString, DebugVariableViewerFactory, 64, ::BSTSingletonImplicit>>::~AutoRegisterFactory();
+#endif
+#ifndef BETAVERSION
+template AutoRegisterFactory<DebugVariableViewerTypedFactory<BSTTuple<BSTSmartPointer<MovementAgent, ::BSTSmartPointerIntrusiveRefCount>, SmallDeltaTweenerAgentOutputData>, DebugVariableViewerTweenerAgent>, BSTFactoryManager<BSFixedString, DebugVariableViewerFactory, 64, ::BSTSingletonImplicit>>::~AutoRegisterFactory();
+#endif
+template AutoRegisterFactory<DebugVariableViewerTypedFactory<BSTTuple<BSTSmartPointer<MovementAgent, ::BSTSmartPointerIntrusiveRefCount>, MovementPathManagerAgentReturnData::AGENT_RESULT>, ActorAvoiderViewer>, BSTFactoryManager<BSFixedString, DebugVariableViewerFactory, 64, ::BSTSingletonImplicit>>::~AutoRegisterFactory();
+template AutoRegisterFactory<DebugVariableViewerTypedFactory<BSTTuple<BSTSmartPointer<MovementAgent, ::BSTSmartPointerIntrusiveRefCount>, MovementPathManagerAgentReturnData::AGENT_RESULT>, DebugVariableViewerPathManagerAgent>, BSTFactoryManager<BSFixedString, DebugVariableViewerFactory, 64, ::BSTSingletonImplicit>>::~AutoRegisterFactory();
+template AutoRegisterFactory<DebugVariableViewerTypedFactory<BSTTuple<BSTSmartPointer<MovementAgent, ::BSTSmartPointerIntrusiveRefCount>, MovementPathManagerAgentReturnData::AGENT_RESULT>, ErrorTrackerViewer>, BSTFactoryManager<BSFixedString, DebugVariableViewerFactory, 64, ::BSTSingletonImplicit>>::~AutoRegisterFactory();
+template AutoRegisterFactory<DebugVariableViewerTypedFactory<BSTTuple<BSTSmartPointer<MovementAgent, ::BSTSmartPointerIntrusiveRefCount>, MovementPathManagerAgentReturnData::AGENT_RESULT>, PathFollowerFlightViewer>, BSTFactoryManager<BSFixedString, DebugVariableViewerFactory, 64, ::BSTSingletonImplicit>>::~AutoRegisterFactory();
+template AutoRegisterFactory<DebugVariableViewerTypedFactory<BSTTuple<BSTSmartPointer<MovementAgent, ::BSTSmartPointerIntrusiveRefCount>, MovementPathManagerAgentReturnData::AGENT_RESULT>, PathFollowerViewer>, BSTFactoryManager<BSFixedString, DebugVariableViewerFactory, 64, ::BSTSingletonImplicit>>::~AutoRegisterFactory();
+template AutoRegisterFactory<DebugVariableViewerTypedFactory<Movement::MaxSpeeds, DebugVariableViewerMaxSpeeds>, BSTFactoryManager<BSFixedString, DebugVariableViewerFactory, 64, ::BSTSingletonImplicit>>::~AutoRegisterFactory();
+template AutoRegisterFactory<DebugVariableViewerTypedFactory<MovementPlannerPredictedNodes, DebugVariableViewerMovementNodeQueue>, BSTFactoryManager<BSFixedString, DebugVariableViewerFactory, 64, ::BSTSingletonImplicit>>::~AutoRegisterFactory();
+template AutoRegisterFactory<DebugVariableViewerTypedFactory<PathingRequestData, DebugVariableViewerPathingRequestData>, BSTFactoryManager<BSFixedString, DebugVariableViewerFactory, 64, ::BSTSingletonImplicit>>::~AutoRegisterFactory();
+template AutoRegisterFactory<DebugVariableViewerTypedFactory<BSScrapArray<BSTTuple<unsigned int, BSFixedString>>, DebugVariableViewerPathBuilderInfos>, BSTFactoryManager<BSFixedString, DebugVariableViewerFactory, 64, ::BSTSingletonImplicit>>::~AutoRegisterFactory();
+template AutoRegisterFactory<DebugVariableViewerTypedFactory<BSScrapArray<PathingRequestData>, DebugVariableViewerPathingRequestArray>, BSTFactoryManager<BSFixedString, DebugVariableViewerFactory, 64, ::BSTSingletonImplicit>>::~AutoRegisterFactory();
+template AutoRegisterFactory<DebugVariableViewerTypedFactory<BSTSmartPointer<BSPathingRequest, ::BSTSmartPointerIntrusiveRefCount>, DebugVariableViewerPathingRequest>, BSTFactoryManager<BSFixedString, DebugVariableViewerFactory, 64, ::BSTSingletonImplicit>>::~AutoRegisterFactory();
+template AutoRegisterFactory<DebugVariableViewerTypedFactory<BSTSmartPointer<BSPathingSolution, ::BSTSmartPointerIntrusiveRefCount>, DebugVariableViewerPathingSolution>, BSTFactoryManager<BSFixedString, DebugVariableViewerFactory, 64, ::BSTSingletonImplicit>>::~AutoRegisterFactory();
+template AutoRegisterFactory<DebugVariableViewerTypedFactory<BSTSmartPointer<MovementControllerNPC, ::BSTSmartPointerIntrusiveRefCount>, DebugVariableViewerNPCControllerState>, BSTFactoryManager<BSFixedString, DebugVariableViewerFactory, 64, ::BSTSingletonImplicit>>::~AutoRegisterFactory();
+template AutoRegisterFactory<DebugVariableViewerTypedFactory<BSTSmartPointer<MovementPathManagerArbiter, ::BSTSmartPointerIntrusiveRefCount>, DebugVariableViewerPathManagerState>, BSTFactoryManager<BSFixedString, DebugVariableViewerFactory, 64, ::BSTSingletonImplicit>>::~AutoRegisterFactory();
+template AutoRegisterViewer<BSTTuple<IMovementHandlerAgent const *, BSTTuple<SmallDeltaHandlerUpdateData, SmallDeltaHandlerOutputData>>, DebugVariableViewerHandlerAgent>::~AutoRegisterViewer();
+template AutoRegisterViewer<BSTTuple<IMovementHandlerAgent const *, BSTTuple<SmallDeltaHandlerUpdateData, SmallDeltaHandlerOutputData>>, DebugVariableViewerPlayerControlsHandlerAgent>::~AutoRegisterViewer();
+template AutoRegisterViewer<BSTTuple<IMovementHandlerAgent const *, BSTTuple<SmallDeltaHandlerUpdateData, SmallDeltaHandlerOutputData>>, SprintActionAgentViewer>::~AutoRegisterViewer();
+template AutoRegisterViewer<BSTTuple<BSTSmartPointer<MovementAgent, ::BSTSmartPointerIntrusiveRefCount>, SmallDeltaPlannerOutputData>, DebugVariableViewerPlannerAgent>::~AutoRegisterViewer();
+template AutoRegisterViewer<BSTTuple<BSTSmartPointer<MovementAgent, ::BSTSmartPointerIntrusiveRefCount>, SmallDeltaTweenerAgentOutputData>, DebugVariableViewerTweenerAgent>::~AutoRegisterViewer();
+template AutoRegisterViewer<BSTTuple<BSTSmartPointer<MovementAgent, ::BSTSmartPointerIntrusiveRefCount>, MovementPathManagerAgentReturnData::AGENT_RESULT>, ActorAvoiderViewer>::~AutoRegisterViewer();
+template AutoRegisterViewer<BSTTuple<BSTSmartPointer<MovementAgent, ::BSTSmartPointerIntrusiveRefCount>, MovementPathManagerAgentReturnData::AGENT_RESULT>, DebugVariableViewerPathManagerAgent>::~AutoRegisterViewer();
+template AutoRegisterViewer<BSTTuple<BSTSmartPointer<MovementAgent, ::BSTSmartPointerIntrusiveRefCount>, MovementPathManagerAgentReturnData::AGENT_RESULT>, ErrorTrackerViewer>::~AutoRegisterViewer();
+template AutoRegisterViewer<BSTTuple<BSTSmartPointer<MovementAgent, ::BSTSmartPointerIntrusiveRefCount>, MovementPathManagerAgentReturnData::AGENT_RESULT>, PathFollowerFlightViewer>::~AutoRegisterViewer();
+template AutoRegisterViewer<BSTTuple<BSTSmartPointer<MovementAgent, ::BSTSmartPointerIntrusiveRefCount>, MovementPathManagerAgentReturnData::AGENT_RESULT>, PathFollowerViewer>::~AutoRegisterViewer();
+template AutoRegisterViewer<Movement::MaxSpeeds, DebugVariableViewerMaxSpeeds>::~AutoRegisterViewer();
+template AutoRegisterViewer<MovementPlannerPredictedNodes, DebugVariableViewerMovementNodeQueue>::~AutoRegisterViewer();
+template AutoRegisterViewer<PathingRequestData, DebugVariableViewerPathingRequestData>::~AutoRegisterViewer();
+template AutoRegisterViewer<BSScrapArray<BSTTuple<unsigned int, BSFixedString>>, DebugVariableViewerPathBuilderInfos>::~AutoRegisterViewer();
+template AutoRegisterViewer<BSScrapArray<PathingRequestData>, DebugVariableViewerPathingRequestArray>::~AutoRegisterViewer();
+template AutoRegisterViewer<BSTSmartPointer<BSPathingRequest, ::BSTSmartPointerIntrusiveRefCount>, DebugVariableViewerPathingRequest>::~AutoRegisterViewer();
+template AutoRegisterViewer<BSTSmartPointer<BSPathingSolution, ::BSTSmartPointerIntrusiveRefCount>, DebugVariableViewerPathingSolution>::~AutoRegisterViewer();
+template AutoRegisterViewer<BSTSmartPointer<MovementControllerNPC, ::BSTSmartPointerIntrusiveRefCount>, DebugVariableViewerNPCControllerState>::~AutoRegisterViewer();
+template AutoRegisterViewer<BSTSmartPointer<MovementPathManagerArbiter, ::BSTSmartPointerIntrusiveRefCount>, DebugVariableViewerPathManagerState>::~AutoRegisterViewer();
 template BSTDefaultScatterTable<IBSButtonBar *, DebugVariableViewerExpandable<BSTTuple<IMovementHandlerAgent const *, BSTTuple<SmallDeltaHandlerUpdateData, SmallDeltaHandlerOutputData>>> *>::~BSTDefaultScatterTable();
-#endif
-#ifndef BETAVERSION
 template BSTDefaultScatterTable<IBSButtonBar *, DebugVariableViewerExpandable<BSTTuple<BSTSmartPointer<MovementAgent, ::BSTSmartPointerIntrusiveRefCount>, SmallDeltaTweenerAgentOutputData>> *>::~BSTDefaultScatterTable();
-#endif
-#ifndef BETAVERSION
 template BSTDefaultScatterTable<IBSButtonBar *, DebugVariableViewerExpandable<BSTTuple<BSTSmartPointer<MovementAgent, ::BSTSmartPointerIntrusiveRefCount>, MovementPathManagerAgentReturnData::AGENT_RESULT>> *>::~BSTDefaultScatterTable();
-#endif
-#ifndef BETAVERSION
 template BSTHashMap<IBSButtonBar *, DebugVariableViewerExpandable<BSTTuple<IMovementHandlerAgent const *, BSTTuple<SmallDeltaHandlerUpdateData, SmallDeltaHandlerOutputData>>> *, ::BSTDefaultScatterTable>::~BSTHashMap();
-#endif
-#ifndef BETAVERSION
 template BSTHashMap<IBSButtonBar *, DebugVariableViewerExpandable<BSTTuple<BSTSmartPointer<MovementAgent, ::BSTSmartPointerIntrusiveRefCount>, SmallDeltaTweenerAgentOutputData>> *, ::BSTDefaultScatterTable>::~BSTHashMap();
-#endif
-#ifndef BETAVERSION
 template BSTHashMap<IBSButtonBar *, DebugVariableViewerExpandable<BSTTuple<BSTSmartPointer<MovementAgent, ::BSTSmartPointerIntrusiveRefCount>, MovementPathManagerAgentReturnData::AGENT_RESULT>> *, ::BSTDefaultScatterTable>::~BSTHashMap();
-#endif
-#ifndef BETAVERSION
 template BSTHashMapBase<BSTHashMapTraits<IBSButtonBar *, DebugVariableViewerExpandable<BSTTuple<IMovementHandlerAgent const *, BSTTuple<SmallDeltaHandlerUpdateData, SmallDeltaHandlerOutputData>>> *, BSTDefaultScatterTable<IBSButtonBar *, DebugVariableViewerExpandable<BSTTuple<IMovementHandlerAgent const *, BSTTuple<SmallDeltaHandlerUpdateData, SmallDeltaHandlerOutputData>>> *>>>::~BSTHashMapBase();
-#endif
-#ifndef BETAVERSION
 template BSTHashMapBase<BSTHashMapTraits<IBSButtonBar *, DebugVariableViewerExpandable<BSTTuple<BSTSmartPointer<MovementAgent, ::BSTSmartPointerIntrusiveRefCount>, SmallDeltaTweenerAgentOutputData>> *, BSTDefaultScatterTable<IBSButtonBar *, DebugVariableViewerExpandable<BSTTuple<BSTSmartPointer<MovementAgent, ::BSTSmartPointerIntrusiveRefCount>, SmallDeltaTweenerAgentOutputData>> *>>>::~BSTHashMapBase();
-#endif
 template BSTHashMapBase<BSTHashMapTraits<IBSButtonBar *, DebugVariableViewerExpandable<BSTTuple<BSTSmartPointer<MovementAgent, ::BSTSmartPointerIntrusiveRefCount>, MovementPathManagerAgentReturnData::AGENT_RESULT>> *, BSTDefaultScatterTable<IBSButtonBar *, DebugVariableViewerExpandable<BSTTuple<BSTSmartPointer<MovementAgent, ::BSTSmartPointerIntrusiveRefCount>, MovementPathManagerAgentReturnData::AGENT_RESULT>> *>>>::~BSTHashMapBase();
 template BSTScatterTable<IBSButtonBar *, DebugVariableViewerExpandable<BSTTuple<IMovementHandlerAgent const *, BSTTuple<SmallDeltaHandlerUpdateData, SmallDeltaHandlerOutputData>>> *, ::BSTScatterTableDefaultKVStorage, ::BSTScatterTableDefaultHashPolicy, ::BSTScatterTableHeapAllocator, 8>::~BSTScatterTable();
 template BSTScatterTable<IBSButtonBar *, DebugVariableViewerExpandable<BSTTuple<BSTSmartPointer<MovementAgent, ::BSTSmartPointerIntrusiveRefCount>, SmallDeltaTweenerAgentOutputData>> *, ::BSTScatterTableDefaultKVStorage, ::BSTScatterTableDefaultHashPolicy, ::BSTScatterTableHeapAllocator, 8>::~BSTScatterTable();
@@ -265,6 +479,9 @@ template BSTScatterTableKernel<BSTScatterTableTraits<IBSButtonBar *, DebugVariab
 template BSTScatterTableKernel<BSTScatterTableTraits<IBSButtonBar *, DebugVariableViewerExpandable<BSTTuple<BSTSmartPointer<MovementAgent, ::BSTSmartPointerIntrusiveRefCount>, SmallDeltaTweenerAgentOutputData>> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<IBSButtonBar *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<IBSButtonBar *, DebugVariableViewerExpandable<BSTTuple<BSTSmartPointer<MovementAgent, ::BSTSmartPointerIntrusiveRefCount>, SmallDeltaTweenerAgentOutputData>> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::~BSTScatterTableKernel();
 template BSTScatterTableKernel<BSTScatterTableTraits<IBSButtonBar *, DebugVariableViewerExpandable<BSTTuple<BSTSmartPointer<MovementAgent, ::BSTSmartPointerIntrusiveRefCount>, MovementPathManagerAgentReturnData::AGENT_RESULT>> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<IBSButtonBar *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<IBSButtonBar *, DebugVariableViewerExpandable<BSTTuple<BSTSmartPointer<MovementAgent, ::BSTSmartPointerIntrusiveRefCount>, MovementPathManagerAgentReturnData::AGENT_RESULT>> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::~BSTScatterTableKernel();
 template BSTSmartPointer<MovementNode, ::BSTSmartPointerIntrusiveRefCount>::~BSTSmartPointer();
+template DebugVariableViewerExpandable<BSTTuple<IMovementHandlerAgent const *, BSTTuple<SmallDeltaHandlerUpdateData, SmallDeltaHandlerOutputData>>>::~DebugVariableViewerExpandable();
+template DebugVariableViewerExpandable<BSTTuple<BSTSmartPointer<MovementAgent, ::BSTSmartPointerIntrusiveRefCount>, SmallDeltaTweenerAgentOutputData>>::~DebugVariableViewerExpandable();
+template DebugVariableViewerExpandable<BSTTuple<BSTSmartPointer<MovementAgent, ::BSTSmartPointerIntrusiveRefCount>, MovementPathManagerAgentReturnData::AGENT_RESULT>>::~DebugVariableViewerExpandable();
 template DebugVariableViewerFormattedString<BSTTuple<IMovementHandlerAgent const *, BSTTuple<SmallDeltaHandlerUpdateData, SmallDeltaHandlerOutputData>>>::~DebugVariableViewerFormattedString();
 template DebugVariableViewerFormattedString<BSTTuple<BSTSmartPointer<MovementAgent, ::BSTSmartPointerIntrusiveRefCount>, SmallDeltaTweenerAgentOutputData>>::~DebugVariableViewerFormattedString();
 template DebugVariableViewerFormattedString<BSTTuple<BSTSmartPointer<MovementAgent, ::BSTSmartPointerIntrusiveRefCount>, MovementPathManagerAgentReturnData::AGENT_RESULT>>::~DebugVariableViewerFormattedString();
@@ -282,6 +499,25 @@ template DebugVariableViewerTyped<BSTSmartPointer<BSPathingRequest, ::BSTSmartPo
 template DebugVariableViewerTyped<BSTSmartPointer<BSPathingSolution, ::BSTSmartPointerIntrusiveRefCount>>::~DebugVariableViewerTyped();
 template DebugVariableViewerTyped<BSTSmartPointer<MovementControllerNPC, ::BSTSmartPointerIntrusiveRefCount>>::~DebugVariableViewerTyped();
 template DebugVariableViewerTyped<BSTSmartPointer<MovementPathManagerArbiter, ::BSTSmartPointerIntrusiveRefCount>>::~DebugVariableViewerTyped();
+template DebugVariableViewerTypedFactory<BSTTuple<IMovementHandlerAgent const *, BSTTuple<SmallDeltaHandlerUpdateData, SmallDeltaHandlerOutputData>>, DebugVariableViewerHandlerAgent>::~DebugVariableViewerTypedFactory();
+template DebugVariableViewerTypedFactory<BSTTuple<IMovementHandlerAgent const *, BSTTuple<SmallDeltaHandlerUpdateData, SmallDeltaHandlerOutputData>>, DebugVariableViewerPlayerControlsHandlerAgent>::~DebugVariableViewerTypedFactory();
+template DebugVariableViewerTypedFactory<BSTTuple<IMovementHandlerAgent const *, BSTTuple<SmallDeltaHandlerUpdateData, SmallDeltaHandlerOutputData>>, SprintActionAgentViewer>::~DebugVariableViewerTypedFactory();
+template DebugVariableViewerTypedFactory<BSTTuple<BSTSmartPointer<MovementAgent, ::BSTSmartPointerIntrusiveRefCount>, SmallDeltaPlannerOutputData>, DebugVariableViewerPlannerAgent>::~DebugVariableViewerTypedFactory();
+template DebugVariableViewerTypedFactory<BSTTuple<BSTSmartPointer<MovementAgent, ::BSTSmartPointerIntrusiveRefCount>, SmallDeltaTweenerAgentOutputData>, DebugVariableViewerTweenerAgent>::~DebugVariableViewerTypedFactory();
+template DebugVariableViewerTypedFactory<BSTTuple<BSTSmartPointer<MovementAgent, ::BSTSmartPointerIntrusiveRefCount>, MovementPathManagerAgentReturnData::AGENT_RESULT>, ActorAvoiderViewer>::~DebugVariableViewerTypedFactory();
+template DebugVariableViewerTypedFactory<BSTTuple<BSTSmartPointer<MovementAgent, ::BSTSmartPointerIntrusiveRefCount>, MovementPathManagerAgentReturnData::AGENT_RESULT>, DebugVariableViewerPathManagerAgent>::~DebugVariableViewerTypedFactory();
+template DebugVariableViewerTypedFactory<BSTTuple<BSTSmartPointer<MovementAgent, ::BSTSmartPointerIntrusiveRefCount>, MovementPathManagerAgentReturnData::AGENT_RESULT>, ErrorTrackerViewer>::~DebugVariableViewerTypedFactory();
+template DebugVariableViewerTypedFactory<BSTTuple<BSTSmartPointer<MovementAgent, ::BSTSmartPointerIntrusiveRefCount>, MovementPathManagerAgentReturnData::AGENT_RESULT>, PathFollowerFlightViewer>::~DebugVariableViewerTypedFactory();
+template DebugVariableViewerTypedFactory<BSTTuple<BSTSmartPointer<MovementAgent, ::BSTSmartPointerIntrusiveRefCount>, MovementPathManagerAgentReturnData::AGENT_RESULT>, PathFollowerViewer>::~DebugVariableViewerTypedFactory();
+template DebugVariableViewerTypedFactory<Movement::MaxSpeeds, DebugVariableViewerMaxSpeeds>::~DebugVariableViewerTypedFactory();
+template DebugVariableViewerTypedFactory<MovementPlannerPredictedNodes, DebugVariableViewerMovementNodeQueue>::~DebugVariableViewerTypedFactory();
+template DebugVariableViewerTypedFactory<PathingRequestData, DebugVariableViewerPathingRequestData>::~DebugVariableViewerTypedFactory();
+template DebugVariableViewerTypedFactory<BSScrapArray<BSTTuple<unsigned int, BSFixedString>>, DebugVariableViewerPathBuilderInfos>::~DebugVariableViewerTypedFactory();
+template DebugVariableViewerTypedFactory<BSScrapArray<PathingRequestData>, DebugVariableViewerPathingRequestArray>::~DebugVariableViewerTypedFactory();
+template DebugVariableViewerTypedFactory<BSTSmartPointer<BSPathingRequest, ::BSTSmartPointerIntrusiveRefCount>, DebugVariableViewerPathingRequest>::~DebugVariableViewerTypedFactory();
+template DebugVariableViewerTypedFactory<BSTSmartPointer<BSPathingSolution, ::BSTSmartPointerIntrusiveRefCount>, DebugVariableViewerPathingSolution>::~DebugVariableViewerTypedFactory();
+template DebugVariableViewerTypedFactory<BSTSmartPointer<MovementControllerNPC, ::BSTSmartPointerIntrusiveRefCount>, DebugVariableViewerNPCControllerState>::~DebugVariableViewerTypedFactory();
+template DebugVariableViewerTypedFactory<BSTSmartPointer<MovementPathManagerArbiter, ::BSTSmartPointerIntrusiveRefCount>, DebugVariableViewerPathManagerState>::~DebugVariableViewerTypedFactory();
 template void BSTScatterTableKernel<BSTScatterTableTraits<IBSButtonBar *, DebugVariableViewerExpandable<BSTTuple<IMovementHandlerAgent const *, BSTTuple<SmallDeltaHandlerUpdateData, SmallDeltaHandlerOutputData>>> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<IBSButtonBar *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<IBSButtonBar *, DebugVariableViewerExpandable<BSTTuple<IMovementHandlerAgent const *, BSTTuple<SmallDeltaHandlerUpdateData, SmallDeltaHandlerOutputData>>> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor::operator=(DebugVariableViewerExpandable<BSTTuple<IMovementHandlerAgent const *, BSTTuple<SmallDeltaHandlerUpdateData, SmallDeltaHandlerOutputData>>> *const &);
 template void BSTScatterTableKernel<BSTScatterTableTraits<IBSButtonBar *, DebugVariableViewerExpandable<BSTTuple<BSTSmartPointer<MovementAgent, ::BSTSmartPointerIntrusiveRefCount>, SmallDeltaTweenerAgentOutputData>> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<IBSButtonBar *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<IBSButtonBar *, DebugVariableViewerExpandable<BSTTuple<BSTSmartPointer<MovementAgent, ::BSTSmartPointerIntrusiveRefCount>, SmallDeltaTweenerAgentOutputData>> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor::operator=(DebugVariableViewerExpandable<BSTTuple<BSTSmartPointer<MovementAgent, ::BSTSmartPointerIntrusiveRefCount>, SmallDeltaTweenerAgentOutputData>> *const &);
 template void BSTScatterTableKernel<BSTScatterTableTraits<IBSButtonBar *, DebugVariableViewerExpandable<BSTTuple<BSTSmartPointer<MovementAgent, ::BSTSmartPointerIntrusiveRefCount>, MovementPathManagerAgentReturnData::AGENT_RESULT>> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<IBSButtonBar *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<IBSButtonBar *, DebugVariableViewerExpandable<BSTTuple<BSTSmartPointer<MovementAgent, ::BSTSmartPointerIntrusiveRefCount>, MovementPathManagerAgentReturnData::AGENT_RESULT>> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor::operator=(DebugVariableViewerExpandable<BSTTuple<BSTSmartPointer<MovementAgent, ::BSTSmartPointerIntrusiveRefCount>, MovementPathManagerAgentReturnData::AGENT_RESULT>> *const &);
@@ -299,6 +535,17 @@ template BSTScatterTableEntry<IBSButtonBar *, DebugVariableViewerExpandable<BSTT
 template void BSTScatterTableKernel<BSTScatterTableTraits<IBSButtonBar *, DebugVariableViewerExpandable<BSTTuple<IMovementHandlerAgent const *, BSTTuple<SmallDeltaHandlerUpdateData, SmallDeltaHandlerOutputData>>> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<IBSButtonBar *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<IBSButtonBar *, DebugVariableViewerExpandable<BSTTuple<IMovementHandlerAgent const *, BSTTuple<SmallDeltaHandlerUpdateData, SmallDeltaHandlerOutputData>>> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstructEntry(BSTScatterTableEntry<IBSButtonBar *, DebugVariableViewerExpandable<BSTTuple<IMovementHandlerAgent const *, BSTTuple<SmallDeltaHandlerUpdateData, SmallDeltaHandlerOutputData>>> *, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<IBSButtonBar *, DebugVariableViewerExpandable<BSTTuple<IMovementHandlerAgent const *, BSTTuple<SmallDeltaHandlerUpdateData, SmallDeltaHandlerOutputData>>> *, ::BSTScatterTableDefaultKVStorage> *, IBSButtonBar *const &, DebugVariableViewerExpandable<BSTTuple<IMovementHandlerAgent const *, BSTTuple<SmallDeltaHandlerUpdateData, SmallDeltaHandlerOutputData>>> *const &);
 template void BSTScatterTableKernel<BSTScatterTableTraits<IBSButtonBar *, DebugVariableViewerExpandable<BSTTuple<BSTSmartPointer<MovementAgent, ::BSTSmartPointerIntrusiveRefCount>, SmallDeltaTweenerAgentOutputData>> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<IBSButtonBar *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<IBSButtonBar *, DebugVariableViewerExpandable<BSTTuple<BSTSmartPointer<MovementAgent, ::BSTSmartPointerIntrusiveRefCount>, SmallDeltaTweenerAgentOutputData>> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstructEntry(BSTScatterTableEntry<IBSButtonBar *, DebugVariableViewerExpandable<BSTTuple<BSTSmartPointer<MovementAgent, ::BSTSmartPointerIntrusiveRefCount>, SmallDeltaTweenerAgentOutputData>> *, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<IBSButtonBar *, DebugVariableViewerExpandable<BSTTuple<BSTSmartPointer<MovementAgent, ::BSTSmartPointerIntrusiveRefCount>, SmallDeltaTweenerAgentOutputData>> *, ::BSTScatterTableDefaultKVStorage> *, IBSButtonBar *const &, DebugVariableViewerExpandable<BSTTuple<BSTSmartPointer<MovementAgent, ::BSTSmartPointerIntrusiveRefCount>, SmallDeltaTweenerAgentOutputData>> *const &);
 template void BSTScatterTableKernel<BSTScatterTableTraits<IBSButtonBar *, DebugVariableViewerExpandable<BSTTuple<BSTSmartPointer<MovementAgent, ::BSTSmartPointerIntrusiveRefCount>, MovementPathManagerAgentReturnData::AGENT_RESULT>> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<IBSButtonBar *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<IBSButtonBar *, DebugVariableViewerExpandable<BSTTuple<BSTSmartPointer<MovementAgent, ::BSTSmartPointerIntrusiveRefCount>, MovementPathManagerAgentReturnData::AGENT_RESULT>> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstructEntry(BSTScatterTableEntry<IBSButtonBar *, DebugVariableViewerExpandable<BSTTuple<BSTSmartPointer<MovementAgent, ::BSTSmartPointerIntrusiveRefCount>, MovementPathManagerAgentReturnData::AGENT_RESULT>> *, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<IBSButtonBar *, DebugVariableViewerExpandable<BSTTuple<BSTSmartPointer<MovementAgent, ::BSTSmartPointerIntrusiveRefCount>, MovementPathManagerAgentReturnData::AGENT_RESULT>> *, ::BSTScatterTableDefaultKVStorage> *, IBSButtonBar *const &, DebugVariableViewerExpandable<BSTTuple<BSTSmartPointer<MovementAgent, ::BSTSmartPointerIntrusiveRefCount>, MovementPathManagerAgentReturnData::AGENT_RESULT>> *const &);
+template DebugVariableViewer * DebugVariableViewerTypedFactory<BSTTuple<IMovementHandlerAgent const *, BSTTuple<SmallDeltaHandlerUpdateData, SmallDeltaHandlerOutputData>>, DebugVariableViewerHandlerAgent>::Create(IDebugOverlay &, BSFixedString const &) const;
+template DebugVariableViewer * DebugVariableViewerTypedFactory<BSTTuple<BSTSmartPointer<MovementAgent, ::BSTSmartPointerIntrusiveRefCount>, SmallDeltaPlannerOutputData>, DebugVariableViewerPlannerAgent>::Create(IDebugOverlay &, BSFixedString const &) const;
+template DebugVariableViewer * DebugVariableViewerTypedFactory<BSTTuple<BSTSmartPointer<MovementAgent, ::BSTSmartPointerIntrusiveRefCount>, SmallDeltaTweenerAgentOutputData>, DebugVariableViewerTweenerAgent>::Create(IDebugOverlay &, BSFixedString const &) const;
+template DebugVariableViewer * DebugVariableViewerTypedFactory<BSTTuple<BSTSmartPointer<MovementAgent, ::BSTSmartPointerIntrusiveRefCount>, MovementPathManagerAgentReturnData::AGENT_RESULT>, DebugVariableViewerPathManagerAgent>::Create(IDebugOverlay &, BSFixedString const &) const;
+template DebugVariableViewer * DebugVariableViewerTypedFactory<Movement::MaxSpeeds, DebugVariableViewerMaxSpeeds>::Create(IDebugOverlay &, BSFixedString const &) const;
+template DebugVariableViewer * DebugVariableViewerTypedFactory<MovementPlannerPredictedNodes, DebugVariableViewerMovementNodeQueue>::Create(IDebugOverlay &, BSFixedString const &) const;
+template DebugVariableViewer * DebugVariableViewerTypedFactory<PathingRequestData, DebugVariableViewerPathingRequestData>::Create(IDebugOverlay &, BSFixedString const &) const;
+template DebugVariableViewer * DebugVariableViewerTypedFactory<BSScrapArray<BSTTuple<unsigned int, BSFixedString>>, DebugVariableViewerPathBuilderInfos>::Create(IDebugOverlay &, BSFixedString const &) const;
+template DebugVariableViewer * DebugVariableViewerTypedFactory<BSScrapArray<PathingRequestData>, DebugVariableViewerPathingRequestArray>::Create(IDebugOverlay &, BSFixedString const &) const;
+template DebugVariableViewer * DebugVariableViewerTypedFactory<BSTSmartPointer<BSPathingRequest, ::BSTSmartPointerIntrusiveRefCount>, DebugVariableViewerPathingRequest>::Create(IDebugOverlay &, BSFixedString const &) const;
+template DebugVariableViewer * DebugVariableViewerTypedFactory<BSTSmartPointer<BSPathingSolution, ::BSTSmartPointerIntrusiveRefCount>, DebugVariableViewerPathingSolution>::Create(IDebugOverlay &, BSFixedString const &) const;
 template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<IBSButtonBar *, DebugVariableViewerExpandable<BSTTuple<IMovementHandlerAgent const *, BSTTuple<SmallDeltaHandlerUpdateData, SmallDeltaHandlerOutputData>>> *, ::BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<IBSButtonBar *, DebugVariableViewerExpandable<BSTTuple<IMovementHandlerAgent const *, BSTTuple<SmallDeltaHandlerUpdateData, SmallDeltaHandlerOutputData>>> *, ::BSTScatterTableDefaultKVStorage> *) const;
 template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<IBSButtonBar *, DebugVariableViewerExpandable<BSTTuple<BSTSmartPointer<MovementAgent, ::BSTSmartPointerIntrusiveRefCount>, SmallDeltaTweenerAgentOutputData>> *, ::BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<IBSButtonBar *, DebugVariableViewerExpandable<BSTTuple<BSTSmartPointer<MovementAgent, ::BSTSmartPointerIntrusiveRefCount>, SmallDeltaTweenerAgentOutputData>> *, ::BSTScatterTableDefaultKVStorage> *) const;
 template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<IBSButtonBar *, DebugVariableViewerExpandable<BSTTuple<BSTSmartPointer<MovementAgent, ::BSTSmartPointerIntrusiveRefCount>, MovementPathManagerAgentReturnData::AGENT_RESULT>> *, ::BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<IBSButtonBar *, DebugVariableViewerExpandable<BSTTuple<BSTSmartPointer<MovementAgent, ::BSTSmartPointerIntrusiveRefCount>, MovementPathManagerAgentReturnData::AGENT_RESULT>> *, ::BSTScatterTableDefaultKVStorage> *) const;
@@ -398,4 +645,22 @@ template bool DebugVariableViewerFormattedString<BSTTuple<BSTSmartPointer<Moveme
 template bool DebugVariableViewerFormattedString<BSTTuple<BSTSmartPointer<MovementAgent, ::BSTSmartPointerIntrusiveRefCount>, MovementPathManagerAgentReturnData::AGENT_RESULT>>::Update(BSTTuple<BSTSmartPointer<MovementAgent, ::BSTSmartPointerIntrusiveRefCount>, MovementPathManagerAgentReturnData::AGENT_RESULT> const &);
 template bool DebugVariableViewerFormattedString<BSTSmartPointer<MovementControllerNPC, ::BSTSmartPointerIntrusiveRefCount>>::Update(BSTSmartPointer<MovementControllerNPC, ::BSTSmartPointerIntrusiveRefCount> const &);
 template bool DebugVariableViewerFormattedString<BSTSmartPointer<MovementPathManagerArbiter, ::BSTSmartPointerIntrusiveRefCount>>::Update(BSTSmartPointer<MovementPathManagerArbiter, ::BSTSmartPointerIntrusiveRefCount> const &);
+template bool DebugVariableViewerTypedFactory<BSTTuple<IMovementHandlerAgent const *, BSTTuple<SmallDeltaHandlerUpdateData, SmallDeltaHandlerOutputData>>, DebugVariableViewerHandlerAgent>::UpdateVariable(DebugVariableViewer &, void const *, unsigned int) const;
+template bool DebugVariableViewerTypedFactory<BSTTuple<IMovementHandlerAgent const *, BSTTuple<SmallDeltaHandlerUpdateData, SmallDeltaHandlerOutputData>>, DebugVariableViewerPlayerControlsHandlerAgent>::UpdateVariable(DebugVariableViewer &, void const *, unsigned int) const;
+template bool DebugVariableViewerTypedFactory<BSTTuple<IMovementHandlerAgent const *, BSTTuple<SmallDeltaHandlerUpdateData, SmallDeltaHandlerOutputData>>, SprintActionAgentViewer>::UpdateVariable(DebugVariableViewer &, void const *, unsigned int) const;
+template bool DebugVariableViewerTypedFactory<BSTTuple<BSTSmartPointer<MovementAgent, ::BSTSmartPointerIntrusiveRefCount>, SmallDeltaPlannerOutputData>, DebugVariableViewerPlannerAgent>::UpdateVariable(DebugVariableViewer &, void const *, unsigned int) const;
+template bool DebugVariableViewerTypedFactory<BSTTuple<BSTSmartPointer<MovementAgent, ::BSTSmartPointerIntrusiveRefCount>, SmallDeltaTweenerAgentOutputData>, DebugVariableViewerTweenerAgent>::UpdateVariable(DebugVariableViewer &, void const *, unsigned int) const;
+template bool DebugVariableViewerTypedFactory<BSTTuple<BSTSmartPointer<MovementAgent, ::BSTSmartPointerIntrusiveRefCount>, MovementPathManagerAgentReturnData::AGENT_RESULT>, ActorAvoiderViewer>::UpdateVariable(DebugVariableViewer &, void const *, unsigned int) const;
+template bool DebugVariableViewerTypedFactory<BSTTuple<BSTSmartPointer<MovementAgent, ::BSTSmartPointerIntrusiveRefCount>, MovementPathManagerAgentReturnData::AGENT_RESULT>, DebugVariableViewerPathManagerAgent>::UpdateVariable(DebugVariableViewer &, void const *, unsigned int) const;
+template bool DebugVariableViewerTypedFactory<BSTTuple<BSTSmartPointer<MovementAgent, ::BSTSmartPointerIntrusiveRefCount>, MovementPathManagerAgentReturnData::AGENT_RESULT>, ErrorTrackerViewer>::UpdateVariable(DebugVariableViewer &, void const *, unsigned int) const;
+template bool DebugVariableViewerTypedFactory<BSTTuple<BSTSmartPointer<MovementAgent, ::BSTSmartPointerIntrusiveRefCount>, MovementPathManagerAgentReturnData::AGENT_RESULT>, PathFollowerFlightViewer>::UpdateVariable(DebugVariableViewer &, void const *, unsigned int) const;
+template bool DebugVariableViewerTypedFactory<BSTTuple<BSTSmartPointer<MovementAgent, ::BSTSmartPointerIntrusiveRefCount>, MovementPathManagerAgentReturnData::AGENT_RESULT>, PathFollowerViewer>::UpdateVariable(DebugVariableViewer &, void const *, unsigned int) const;
+template bool DebugVariableViewerTypedFactory<Movement::MaxSpeeds, DebugVariableViewerMaxSpeeds>::UpdateVariable(DebugVariableViewer &, void const *, unsigned int) const;
+template bool DebugVariableViewerTypedFactory<MovementPlannerPredictedNodes, DebugVariableViewerMovementNodeQueue>::UpdateVariable(DebugVariableViewer &, void const *, unsigned int) const;
+template bool DebugVariableViewerTypedFactory<BSScrapArray<BSTTuple<unsigned int, BSFixedString>>, DebugVariableViewerPathBuilderInfos>::UpdateVariable(DebugVariableViewer &, void const *, unsigned int) const;
+template bool DebugVariableViewerTypedFactory<BSScrapArray<PathingRequestData>, DebugVariableViewerPathingRequestArray>::UpdateVariable(DebugVariableViewer &, void const *, unsigned int) const;
+template bool DebugVariableViewerTypedFactory<BSTSmartPointer<BSPathingRequest, ::BSTSmartPointerIntrusiveRefCount>, DebugVariableViewerPathingRequest>::UpdateVariable(DebugVariableViewer &, void const *, unsigned int) const;
+template bool DebugVariableViewerTypedFactory<BSTSmartPointer<BSPathingSolution, ::BSTSmartPointerIntrusiveRefCount>, DebugVariableViewerPathingSolution>::UpdateVariable(DebugVariableViewer &, void const *, unsigned int) const;
+template bool DebugVariableViewerTypedFactory<BSTSmartPointer<MovementControllerNPC, ::BSTSmartPointerIntrusiveRefCount>, DebugVariableViewerNPCControllerState>::UpdateVariable(DebugVariableViewer &, void const *, unsigned int) const;
+template bool DebugVariableViewerTypedFactory<BSTSmartPointer<MovementPathManagerArbiter, ::BSTSmartPointerIntrusiveRefCount>, DebugVariableViewerPathManagerState>::UpdateVariable(DebugVariableViewer &, void const *, unsigned int) const;
 #endif

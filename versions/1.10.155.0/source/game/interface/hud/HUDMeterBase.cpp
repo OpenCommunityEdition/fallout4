@@ -1,3 +1,5 @@
+#include "bscore/bsassert.h"
+#include "bscore/bscoremessage.h"
 #include "bsmain/setting.h"
 #include "bsmenu/components/bsgfxdisplayobject.h"
 #include "bsmenu/components/bsgfxshaderfxtarget.h"
@@ -8,6 +10,22 @@
 #include "shared/misc/xgamesetting.h"
 
 extern SettingT<GameSettingCollection> iHUDElementDisplayTime;
+#undef BS_FILE
+#define BS_FILE "Interface\\HUD\\HUDMeterBase.cpp"
+
+HUDMeterBase::HUDMeterBase(const Scaleform::GFx::Value &arFlashObject, const char *apMemberPath, const HUDModeInitParams &arHUDModeParams)
+    : HUDComponentBase(arFlashObject, apMemberPath, arHUDModeParams), DisplayText(GetMember("DisplayText_tf")), BarMC(GetMember("MeterBar_mc")),
+      BracketMC(GetMember("Bracket_mc")), OptionalBarMC(AcquireOptionalMember<BSGFxShaderFXTarget>("Optional_mc")) {
+    BSASSERT(36, BarMC.HasMember("Percent"), "BarMC.HasMember(\"Percent\")");
+
+    ShaderFXObjectsA.Add(&DisplayText);
+    ShaderFXObjectsA.Add(&BarMC);
+    ShaderFXObjectsA.Add(&BracketMC);
+    if (OptionalBarMC) {
+        BSASSERT(43, mustDeref(OptionalBarMC).HasMember("Percent"), "mustDeref(OptionalBarMC).HasMember(\"Percent\")");
+        ShaderFXObjectsA.Add(OptionalBarMC.get());
+    }
+}
 
 void HUDMeterBase::SetMeterPercent(float afPercent) {
     BarMC.SetMemberFloat("Percent", afPercent * 0.01f);

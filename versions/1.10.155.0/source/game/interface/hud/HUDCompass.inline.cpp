@@ -289,7 +289,10 @@ template std::default_delete<HUDCompassDirectionMarker> & std::_Unique_ptr_base<
 template std::default_delete<HUDCompassMarker> & std::_Unique_ptr_base<HUDCompassMarker, std::default_delete<HUDCompassMarker>, 1>::get_deleter();
 
 #ifdef BETAVERSION
+template HUDCompassDirectionMarker & mustDerefHelper::mustDerefT<std::unique_ptr<HUDCompassDirectionMarker, std::default_delete<HUDCompassDirectionMarker>>>(std::unique_ptr<HUDCompassDirectionMarker, std::default_delete<HUDCompassDirectionMarker>> const &, char const *);
+template HUDCompassMarker & mustDerefHelper::mustDerefT<std::unique_ptr<HUDCompassMarker, std::default_delete<HUDCompassMarker>>>(std::unique_ptr<HUDCompassMarker, std::default_delete<HUDCompassMarker>> const &, char const *);
 template HUDCompassDirectionMarker & mustDerefHelper::mustDerefT<HUDCompassDirectionMarker>(HUDCompassDirectionMarker *, char const *);
 template HUDCompassMarker & mustDerefHelper::mustDerefT<HUDCompassMarker>(HUDCompassMarker *, char const *);
+template HUDMarkerData const & mustDerefHelper::mustDerefT<HUDMarkerData>(HUDMarkerData const *, char const *);
 template void BSTObjectArena<HUDMarkerData, BSTObjectArenaScrapAlloc, 48>::ClearFront(bool);
 #endif

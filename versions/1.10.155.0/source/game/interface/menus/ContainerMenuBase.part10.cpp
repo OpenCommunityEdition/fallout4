@@ -1919,24 +1919,6 @@ void* UserEvents_QRightStick()
 }
 }   // namespace f4m_140b10620
 
-// @f4 0x142a832c0
-// nsContainerMenuBase::`dynamic initializer for 'strContainer3D''   containermenubase.cpp:512
-namespace f4m_142a832d0 {
-class BSFixedString;
-
-extern BSFixedString strContainer3D_f;
-extern BSFixedString* BSFixedString_ctor(BSFixedString* string, const char* text);
-extern int atexit_f(void (*callback)());
-extern void nsContainerMenuBase_destroy_strContainer3D();
-
-// src: The initializer's string literal supplies the name.
-void InitializeContainer3DFixedString()
-{
-    BSFixedString_ctor(&strContainer3D_f, "Container3D");
-    atexit_f(nsContainerMenuBase_destroy_strContainer3D);
-}
-}   // namespace f4m_142a832d0
-
 // @f4 0x142bcbb70
 // `UserEvents::QRightStick'::`2'::`dynamic atexit destructor for 'RightStickStr''
 namespace f4m_142bcbb80 {
@@ -1947,14 +1929,3 @@ void BSFixedString_dtor(void *object);
 
 void QRightStick_2_destroy_RightStickStr() { BSFixedString_dtor(&DAT_145a67120); }
 }   // namespace f4m_142bcbb80
-
-// @f4 0x142bcbe40
-// nsContainerMenuBase::`dynamic atexit destructor for 'strContainer3D''
-namespace f4m_142bcbe50 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char strContainer3D_f;
-void BSFixedString_dtor(void *object);
-
-void nsContainerMenuBase_destroy_strContainer3D() { BSFixedString_dtor(&strContainer3D_f); }
-}   // namespace f4m_142bcbe50

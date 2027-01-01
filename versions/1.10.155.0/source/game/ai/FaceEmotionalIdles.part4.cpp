@@ -1264,14 +1264,3 @@ void* FixedString::BSFixedString_vector_deleting_destructor(uint32_t flags)
     return this;
 }
 }   // namespace f4m_1409c2d90
-
-// @f4 0x142a73bc0
-// `anonymous namespace'::`dynamic initializer for 'ProtectInternalDataLock''   faceemotionalidles.cpp:487
-namespace f4m_142a73bd0 {
-extern int DAT_145a5e37c;
-
-void init_ProtectInternalDataLock()
-{
-    DAT_145a5e37c = 0;
-}
-}   // namespace f4m_142a73bd0

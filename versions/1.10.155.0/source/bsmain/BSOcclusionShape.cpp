@@ -4,6 +4,8 @@
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 
+NiFrustumPlanes BSOcclusionShape::kAdjustedViewPlanes;
+
 NiObject *BSOcclusionShape::CreateClone(NiCloningProcess &arCloningProcess) {
     return 0;
 }

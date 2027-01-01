@@ -9,6 +9,13 @@
 extern const float fAbsoluteMaxDistC;
 #undef BS_FILE
 #define BS_FILE "..\\Shared\\TESForms\\Gameplay\\BGSSoundOutput.cpp"
+extern const float CELL_WIDTH_FLOAT;
+
+namespace {
+
+const float fAbsoluteMaxDistC = CELL_WIDTH_FLOAT * 10.0f;
+
+}  // namespace
 
 BGSSoundOutput::DynamicAttenuationCharacteristics::DynamicAttenuationCharacteristics() {
     Data.fFadeOutStart = 700.0f;
@@ -64,11 +71,7 @@ void SetupFadeOutOnly(BGSSoundOutput::DynamicAttenuationCharacteristics::DataTyp
 
 }  // namespace
 
-float BGSSoundOutput::DynamicAttenuationCharacteristics::GetMaxDistance() const {
-    if (Data.ucFadeOutCurveA[3] == 0)
-        return Data.fFadeOutEnd;
-    return fAbsoluteMaxDistC;
-}
+
 
 bool BGSSoundOutput::DoGetUsesHRTF() const {
     return eMode == USES_HRTF;

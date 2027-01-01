@@ -4,33 +4,6 @@
 #include <stdint.h>
 #include <new>
 
-// @f4 0x141c50180
-// NiStepBoolKey::Copy   nistepboolkey.cpp:51
-namespace f4m_141c50190 {
-struct Record_141c50190 { unsigned id; unsigned char flag; };
-
-void NiStepBoolKey_Copy(Record_141c50190* dest, const Record_141c50190* source)
-{
-    dest->id = source->id;
-    dest->flag = source->flag;
-}
-}   // namespace f4m_141c50190
-
-// @f4 0x141c50440
-// NiStepBoolKey::Interpolate   nistepboolkey.cpp:40
-namespace f4m_141c50450 {
-struct Entry_141c50450 { unsigned unknown; unsigned char value; };
-extern const float DAT_142c48d60;
-
-void NiStepBoolKey_Interpolate_2(float weight, const Entry_141c50450* left, const Entry_141c50450* right, unsigned char* result)
-{
-    if (!(weight >= DAT_142c48d60))
-        *result = left->value;
-    else
-        *result = right->value;
-}
-}   // namespace f4m_141c50450
-
 // @f4 0x141c504b0
 // NiStepBoolKey::`vector deleting destructor'
 namespace f4m_141c504c0 {

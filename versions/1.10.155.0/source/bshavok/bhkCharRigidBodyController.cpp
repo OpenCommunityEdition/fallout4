@@ -13,6 +13,8 @@
 #include "havok/common/base/math/quaternion/hkquaternionf.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
 #include "havok/common/base/object/hkreferencedobject.h"
+#include "havok/physics/physics/collide/query/hknpcollisionresult.h"
+#include "havok/physics/physics/extensions/charactercontrol/rigidbody/hknpcharacterrigidbody.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/types/hkhandle.h"
 #include "havok/source/common/base/types/hkrefptr.h"
@@ -109,6 +111,21 @@ void bhkCharRigidBodyController::SyncCharRB() {
     hknpBodyId kLocal = GetBodyId();
     CharRigidBody.Gethk()->setBodyId(kLocal);
 }
+
+namespace {
+
+void RBContactPointToCollisionResult(const hknpCharacterRigidBody::ContactPointInfo &arContactPoint, const hknpBodyId aCharBodyId, hknpCollisionResult &arCollisionResult) {
+    arCollisionResult.m_position = arContactPoint.m_contactPoint.getPosition();
+    arCollisionResult.m_normal = arContactPoint.m_contactPoint.getNormal();
+    arCollisionResult.m_fraction = arContactPoint.m_contactPoint.getDistance();
+    arCollisionResult.m_queryBodyInfo.m_bodyId = aCharBodyId;
+    arCollisionResult.m_queryBodyInfo.m_shapeKey = arContactPoint.m_characterShapeKey;
+    arCollisionResult.m_hitBodyInfo.m_bodyId = arContactPoint.m_otherBodyId;
+    arCollisionResult.m_hitBodyInfo.m_shapeKey = arContactPoint.m_otherBodyShapeKey;
+    arCollisionResult.m_queryType = hknpCollisionQueryType::GET_CLOSEST_POINTS;
+}
+
+}  // namespace
 
 void bhkCharRigidBodyController::ClearPreviousStepCachedDataImpl() {}
 

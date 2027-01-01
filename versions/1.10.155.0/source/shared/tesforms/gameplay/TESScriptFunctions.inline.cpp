@@ -11,7 +11,6 @@ class __declspec(dllexport) TESQuestStage;
 class __declspec(dllexport) ActorState;
 class __declspec(dllexport) TESImageSpaceModifier;
 class __declspec(dllexport) BGSMessage;
-class __declspec(dllexport) TESActorBaseData;
 class __declspec(dllexport) Actor;
 class __declspec(dllexport) PlayerCharacter;
 class __declspec(dllexport) bhkCharacterController;
@@ -35,6 +34,7 @@ class __declspec(dllexport) hknpMotion;
 class __declspec(dllexport) hkHalf;
 class __declspec(dllexport) hkbBehaviorGraphData;
 #ifdef BETAVERSION
+class __declspec(dllexport) TESQuestStageItem;
 class __declspec(dllexport) BSPathingRequest;
 class __declspec(dllexport) BSPathingGoal;
 class __declspec(dllexport) BSAwardsSystemUtility;
@@ -275,6 +275,7 @@ template void BSTArray<BGSHeadPart *, BSScrapArrayAllocator>::DestructItems(unsi
 template void BSTArray<TESNPC *, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
 template void BSTArray<BSNavmeshInfo const *, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
 template void BSTArray<BSTSmartPointer<BSPathingDoor, ::BSTSmartPointerIntrusiveRefCount>, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
+template struct Emit<bool (TESActorBaseData::*)() const, &TESActorBaseData::GetNoRumors>;
 template bool BSTArray<TESForm *, BSTArrayHeapAllocator>::InitialReserve(unsigned int);
 template struct Emit<const BSTArray<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >, BSTArrayHeapAllocator> * (ProcessLists::*)() const, &ProcessLists::QAllProcessArrays>;
 template bool BSTSingletonSDMBase<BSTSDMTraits<UI, BSTSingletonSDMOpStaticBuffer<UI>>>::QInitialized();
@@ -290,7 +291,9 @@ template TESAudio::ScriptedMusicState *& BSTSingletonSDMBase<BSTSDMTraits<TESAud
 template struct Emit<BSTArray<BGSInstancedQuestObjective, BSTArrayHeapAllocator> & (PlayerCharacter::*)(), &PlayerCharacter::QObjectiveList>;
 template void BSTSmartPointerIntrusiveRefCount<BSPathingDoor>::Release(BSPathingDoor *);
 template struct Emit<void (HitData::*)(BGSBodyPartDefs::LIMB_ENUM), &HitData::SetDamageLimb>;
+template struct Emit<void (TESActorBaseData::*)(bool), &TESActorBaseData::SetEssential>;
 template struct Emit<void (HitData::*)(HitData::Flag, bool), &HitData::SetFlag>;
+template struct Emit<void (TESActorBaseData::*)(bool), &TESActorBaseData::SetMatchesPCLevel>;
 template bool std::_Func_class<void, BSFixedString &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::_Local() const;
 template void std::_Func_class<void, BSFixedString &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::_Set(std::_Func_base<void, BSFixedString &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil> *);
 template void std::_Func_class<void, BSFixedString &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::_Tidy();
@@ -326,10 +329,7 @@ template PathingRequest * BSTSmartPointerIntrusiveRefCount<PathingRequest>::Acqu
 #ifndef BETAVERSION
 template PathingDebugGeometryData * NiPointer<PathingDebugGeometryData>::Acquire(PathingDebugGeometryData *);
 #endif
-template struct Emit<bool (TESActorBaseData::*)() const, &TESActorBaseData::GetNoRumors>;
 #ifndef BETAVERSION
 template void NiPointer<PathingDebugGeometryData>::Release(PathingDebugGeometryData *);
 #endif
-template struct Emit<void (TESActorBaseData::*)(bool), &TESActorBaseData::SetEssential>;
-template struct Emit<void (TESActorBaseData::*)(bool), &TESActorBaseData::SetMatchesPCLevel>;
 #endif

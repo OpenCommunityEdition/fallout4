@@ -300,16 +300,3 @@ void IntSeenData::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
     }
 }
 }   // namespace f4m_140d57280
-
-// @f4 0x142aa3b10
-// `dynamic initializer for 'SeenData::fPosSize''   seendata.cpp:33
-namespace f4m_142aa3b20 {
-extern float CELL_WIDTH_FLOAT;
-extern float DAT_142c6a45c;
-extern float SeenData_fPosSize;
-
-void init_fPosSize()
-{
-	SeenData_fPosSize = DAT_142c6a45c * CELL_WIDTH_FLOAT;
-}
-}   // namespace f4m_142aa3b20

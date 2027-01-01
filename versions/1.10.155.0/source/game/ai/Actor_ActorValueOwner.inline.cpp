@@ -6,7 +6,6 @@ class __declspec(dllexport) ActorValue;
 class __declspec(dllexport) PlayerCamera;
 class __declspec(dllexport) TESRace;
 class __declspec(dllexport) ActorValueInfo;
-class __declspec(dllexport) CombatState;
 class __declspec(dllexport) ActorState;
 
 #include "bsanimation/animationspeedinformation.h"
@@ -33,7 +32,6 @@ class __declspec(dllexport) ActorState;
 #include "game/ai/aiprocess.h"
 #include "game/ai/camera/playercamera.h"
 #include "game/ai/combat/combatstate.h"
-#include "game/ai/combat/combatthreatmap.h"
 #include "game/ai/processlists.h"
 #include "game/magic/magictarget.h"
 #include "shared/ai/actorvalue.h"
@@ -78,10 +76,7 @@ template void BSTArray<BSTEventSink<DragonSoulGained::Event> *, BSTArrayHeapAllo
 template void BSTEventSource<DragonSoulGained::Event>::Notify(DragonSoulGained::Event const &);
 template void BSTEventSource<DragonSoulGained::Event>::RegisterSink(BSTEventSink<DragonSoulGained::Event> *);
 template void BSTArray<BSTEventSink<DragonSoulGained::Event> *, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
+template struct Emit<void (CombatState::*)(unsigned char), &CombatState::SetConfidence>;
 template void BSTEventSource<DragonSoulGained::Event>::UnregisterSink(BSTEventSink<DragonSoulGained::Event> *);
 template BSTArrayIterator<BSTEventSink<DragonSoulGained::Event> *> BSTArray<BSTEventSink<DragonSoulGained::Event> *, BSTArrayHeapAllocator>::begin();
 template BSTArrayIterator<BSTEventSink<DragonSoulGained::Event> *> BSTArray<BSTEventSink<DragonSoulGained::Event> *, BSTArrayHeapAllocator>::end();
-
-#ifdef BETAVERSION
-template struct Emit<void (CombatState::*)(unsigned char), &CombatState::SetConfidence>;
-#endif

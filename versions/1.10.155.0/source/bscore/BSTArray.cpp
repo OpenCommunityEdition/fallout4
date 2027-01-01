@@ -1,9 +1,11 @@
+#include <windows.h>
 #include "bscore/bsassert.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstalignedheaparrayallocator.h"
 #include "bscore/bstalignedscraparrayallocator.h"
 #include "bscore/bstarray.h"
 #include "bscore/memorymanager.h"
+#include "bscore/newoverloads.h"
 #include "bscore/scrapheap.h"
 
 #undef BS_FILE
@@ -12,6 +14,34 @@
 BSTArrayHeapAllocator::BSTArrayHeapAllocator() : pBuffer(0), iAllocSize(0) {}
 
 BSTArrayHeapAllocator::~BSTArrayHeapAllocator() {}
+
+bool BSTArrayHeapAllocator::Allocate(unsigned int aiMinNewSize, unsigned int aiElemSize) {
+    unsigned int inewSize = 4;
+    if (aiMinNewSize > inewSize)
+        inewSize = aiMinNewSize;
+    void *ptr = ourMalloc(inewSize * aiElemSize);
+    pBuffer = ptr;
+    if (ptr)
+        iAllocSize = inewSize;
+    return ptr != 0;
+}
+
+void BSTArrayHeapAllocator::Deallocate() {
+    void *data = pBuffer;
+    ourFree(data);
+    pBuffer = 0;
+    iAllocSize = 0;
+}
+
+namespace BSTArrayInternal {
+
+void SwapElements(void *apBuffer1, void *apBuffer2, void *apBufferTemp, unsigned int aiElemSize) {
+    memmove_s(apBufferTemp, aiElemSize, apBuffer1, aiElemSize);
+    memmove_s(apBuffer1, aiElemSize, apBuffer2, aiElemSize);
+    memmove_s(apBuffer2, aiElemSize, apBufferTemp, aiElemSize);
+}
+
+}  // namespace BSTArrayInternal
 
 bool BSScrapArrayAllocator::Allocate(unsigned int auiMinNewSize, unsigned int auiElemSize) {
     BSASSERT(173, !pScrapHeap, "Should only be here when allocating for the first time");
@@ -39,6 +69,29 @@ void BSScrapArrayAllocator::Deallocate() {
 BSTAlignedHeapArrayAllocatorBase::BSTAlignedHeapArrayAllocatorBase() : pBuffer(0), iAllocSize(0) {}
 
 BSTAlignedHeapArrayAllocatorBase::~BSTAlignedHeapArrayAllocatorBase() {}
+
+bool BSTAlignedHeapArrayAllocatorBase::Allocate(unsigned char aucAlignment, unsigned int aiMinNewSize, unsigned int aiElemSize) {
+    unsigned int inewSize = 4;
+    if (aiMinNewSize > 4)
+        inewSize = aiMinNewSize;
+    void *pData = ourMemalign(aucAlignment, inewSize * aiElemSize);
+    pBuffer = pData;
+    if (pData)
+        iAllocSize = inewSize;
+    return pData != 0;
+}
+
+void BSTAlignedHeapArrayAllocatorBase::Deallocate() {
+    void *pData = pBuffer;
+    if (pData) {
+        MemoryManager::Instance().DeallocateAligned(pData);
+        pBuffer = 0;
+        iAllocSize = 0;
+        return;
+    }
+    pBuffer = 0;
+    iAllocSize = 0;
+}
 
 BSTAlignedScrapArrayAllocatorBase::BSTAlignedScrapArrayAllocatorBase() {
     pScrapHeap = MemoryManager::Instance().GetThreadScrapHeap();
@@ -95,4 +148,23 @@ unsigned int BSTArrayBase::AddUninitialized(const BSTArrayBase::IAllocatorFuncto
         return iSize - 1;
     }
     return 0xFFFFFFFF;
+}
+
+bool BSTArrayBase::SetAllocSize(const BSTArrayBase::IAllocatorFunctor &arFunctor, unsigned int auiAllocSize,
+    unsigned int auiNewAllocSize, unsigned int auiElemSize) {
+    bool bres = true;
+    unsigned int uiSize = iSize;
+    if (auiNewAllocSize < uiSize)
+        auiNewAllocSize = uiSize;
+    if (auiNewAllocSize != auiAllocSize) {
+        if (!auiNewAllocSize) {
+            arFunctor.Deallocate();
+        } else if (auiNewAllocSize > auiAllocSize) {
+            if (!auiAllocSize)
+                bres = arFunctor.Allocate(auiNewAllocSize, auiElemSize);
+            else
+                bres = arFunctor.Reallocate(auiNewAllocSize, uiSize, 0, 0, auiElemSize);
+        }
+    }
+    return bres;
 }

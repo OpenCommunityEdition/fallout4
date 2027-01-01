@@ -13,10 +13,14 @@
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nirefobject.h"
+#include "gamebryo/corelibs/nimain/nirtti.h"
 #include "shared/facegen/bsfacegenmorphdata.h"
 #include "shared/facegen/bsfacegenmorphdata.local.h"
 
 namespace BSGraphics { namespace Utility { void ConvertHALFToNiPoint3Stream(const unsigned short *apSrc, NiPoint3 *apDest, unsigned int auiCount, unsigned int auiStride); } }
+
+const NiRTTI BSFaceGenMorphData::ms_RTTI("BSFaceGenMorphData", 0);
+BSFixedString BSFaceGenBaseMorphExtraData::sTag;
 
 BSFaceGenMorphData::~BSFaceGenMorphData() {}
 

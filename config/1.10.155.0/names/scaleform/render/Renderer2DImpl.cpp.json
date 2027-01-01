@@ -36,10 +36,6 @@
 "?Scaleform_Memory_pGlobalHeap@f4m_142323600@@3PEAVMemoryHeap@Scaleform@1@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",
 "?updateFills@ComplexMesh@Render@Scaleform@f4m_142324bd0@@AEAA_NXZ": "?updateFills@ComplexMesh@Render@Scaleform@@AEAA_NXZ"
 },
-"3": {
-"?Render_Viewport_GetClippedRect@Viewport@Render@Scaleform@@QEBA_NPEAV?$Rect@H@23@_N@Z": "??$GetClippedRect@H@Viewport@Render@Scaleform@@QEBA_NPEAV?$Rect@H@12@_N@Z",
-"?Scaleform_Memory_pGlobalHeap@@3PEAVIMemoryHeap@@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA"
-},
 "4": {
 "??$GetClippedRect@H@Viewport@Render@Scaleform@f4m_142323070@@QEBA_NPEAV?$Rect@H@123@_N@Z": "??$GetClippedRect@H@Viewport@Render@Scaleform@@QEBA_NPEAV?$Rect@H@12@_N@Z",
 "??$GetClippedRect@H@Viewport@Render@Scaleform@f4m_142324f90@@QEBA_NPEAV?$Rect@H@123@_N@Z": "??$GetClippedRect@H@Viewport@Render@Scaleform@@QEBA_NPEAV?$Rect@H@12@_N@Z",

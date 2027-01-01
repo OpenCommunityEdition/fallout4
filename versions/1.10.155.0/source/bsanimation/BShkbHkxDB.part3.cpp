@@ -8,46 +8,6 @@
 #include "havok_base.h"
 #include "MemoryManager.h"
 
-// @f4 0x1414ab0e0
-// BShkbHkxDB::ProjectDBData::`scalar deleting destructor'
-namespace f4m_1414ab0f0 {
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
-
-extern unsigned long hkMemoryRouter_s_memoryRouter;
-
-class hkMemoryAllocator {
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* BlockAlloc(int numBytes);
-    virtual void BlockFree(void* p, int numBytes);
-};
-
-struct hkMemoryRouter {
-    uint8_t unk00[0x58];
-    hkMemoryAllocator* heap;
-};
-
-struct ProjectDBData {
-    const void* const* vtable;
-    uint16_t unk08;
-    uint16_t memSize;
-
-    void BShkbHkxDB_ProjectDBData_dtor();
-    ProjectDBData* BShkbHkxDB_ProjectDBData_scalar_deleting_destructor(uint32_t flags);
-};
-
-// Destroys the object and, when asked, returns its block to the thread's Havok heap.
-ProjectDBData* ProjectDBData::BShkbHkxDB_ProjectDBData_scalar_deleting_destructor(uint32_t flags) {
-    BShkbHkxDB_ProjectDBData_dtor();
-    if (flags & 1) {
-        int size = memSize == 0xffff ? 0x198 : memSize;
-        hkMemoryRouter* router = static_cast<hkMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        router->heap->BlockFree(this, size);
-    }
-    return this;
-}
-}   // namespace f4m_1414ab0f0
-
 // @f4 0x1414ab1f0
 // BShkbHkxDB::StreamAdaptor::`scalar deleting destructor'
 namespace f4m_1414ab200 {

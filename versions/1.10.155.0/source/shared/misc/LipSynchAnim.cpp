@@ -5,6 +5,7 @@
 #include "bsmain/bsiostream.h"
 #include "bsmain/bstiostream.h"
 #include "bsmain/xinisetting.h"
+#include "bsresource/bsresourceid.h"
 #include "sdk/facefx/fxsdk/inc/fxphonemeenum.h"
 #include "shared/facegen/bsfacegendef.h"
 #include "shared/misc/bgsgrassmanager.local.h"
@@ -16,6 +17,9 @@
 namespace LIP_SYNC { extern const char *pFaceGenModifierText[2][17]; }
 namespace LipSynchAnimDB { extern LipAudioInterface AudioInterface; }
 namespace LIP_SYNC { extern const char *pFXPhonemeNames[2][43]; }
+namespace { extern const char *LipFileExt; }
+namespace { extern const char *LipVoiceFileExt; }
+namespace { extern const char *WavFileExt; }
 
 namespace LIP_SYNC {
 
@@ -43,7 +47,16 @@ namespace LipSynchAnimDB { namespace {
 
 NameContext::~NameContext() {}
 
+BSResource::ID LipID(LipFileExt);
+BSResource::ID WavID(WavFileExt);
+
 }}  // namespace LipSynchAnimDB
+
+namespace LipSynchAnimDB {
+
+const BSResource::ID LipVoiceID(LipVoiceFileExt);
+
+}  // namespace LipSynchAnimDB
 
 LipSynchAnim::~LipSynchAnim() {
     delete[] (ppPhonemes ? *ppPhonemes : 0);

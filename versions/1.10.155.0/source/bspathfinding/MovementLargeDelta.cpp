@@ -1,6 +1,14 @@
 #include "bscore/bscoretypes.h"
 #include "bspathfinding/movementlargedelta.h"
 
+extern const float DEG_TO_RAD;
+
+namespace {
+
+const float fMaxForwardAngleSC = DEG_TO_RAD * 15.0f;
+
+}  // namespace
+
 namespace MovementLargeDelta {
 
 void DesiredState::Clear() {

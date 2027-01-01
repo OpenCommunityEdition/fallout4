@@ -10,7 +10,6 @@
 },
 "3": {
 "?assignRange@?$hkBitFieldBase@U?$hkBitFieldStorage@V?$hkLocalArray@I@f4m_141873190@@@f4m_141873190@@@f4m_141873190@@QEAAXHHH@Z": "?assignRange@?$hkBitFieldBase@U?$hkBitFieldStorage@V?$hkLocalArray@I@@@@@@QEAAXHHH@Z",
-"?getBoneIndexFromTrackIdx@hkbGeneratorPartitionInfo@f4m_141872a00@@QEBAFAEBVhkaSkeleton@2@F@Z": "?getBoneIndexFromTrackIdx@hkbGeneratorPartitionInfo@@QEBAFAEBVhkaSkeleton@@F@Z",
 "?getPartitionPair@hkaMirroredSkeleton@f4m_141872770@@QEBAFF@Z": "?getPartitionPair@hkaMirroredSkeleton@@QEBAFF@Z",
 "?hkBitFieldBase_countOnes@f4m_1418728c0@@YA_K_KI@Z": "?countOnes@?$hkBitFieldBase@U?$hkBitFieldStorage@V?$hkArray@IUhkContainerHeapAllocator@@@@@@@@SAHPEBIH@Z",
 "?hkbGeneratorPartitionInfo_setNumLodBones@f4m_1418728c0@@YAX_J_KF@Z": "?setNumLodBones@hkbGeneratorPartitionInfo@@QEAAXAEBVhkaSkeleton@@F@Z",
@@ -19,9 +18,6 @@
 "?initWithAllPartitions@hkbGeneratorPartitionInfo@f4m_141872680@@QEAAXAEBVhkaSkeleton@2@@Z": "?initWithAllPartitions@hkbGeneratorPartitionInfo@@QEAAXAEBVhkaSkeleton@@@Z",
 "?initWithPartitionIndices@hkbGeneratorPartitionInfo@f4m_141872530@@QEAAXAEBVhkaSkeleton@2@PEBFH@Z": "?initWithPartitionIndices@hkbGeneratorPartitionInfo@@QEAAXAEBVhkaSkeleton@@PEBFH@Z",
 "?initWithPartitionIndices@hkbGeneratorPartitionInfo@f4m_141872770@@QEAAXAEBVhkaSkeleton@2@PEBFH@Z": "?initWithPartitionIndices@hkbGeneratorPartitionInfo@@QEAAXAEBVhkaSkeleton@@PEBFH@Z",
-"?mirror@hkbGeneratorPartitionInfo@f4m_141872770@@QEAAXAEBVhkaSkeleton@2@AEBVhkaMirroredSkeleton@2@@Z": "?mirror@hkbGeneratorPartitionInfo@@QEAAXAEBVhkaSkeleton@@AEBVhkaMirroredSkeleton@@@Z",
-"?truncateBoneMaskToNumBones@hkbGeneratorPartitionInfo@f4m_141872ae0@@AEAAXH@Z": "?truncateBoneMaskToNumBones@hkbGeneratorPartitionInfo@@AEAAXH@Z",
-"?truncateMasksToLOD@hkbGeneratorPartitionInfo@f4m_141872ae0@@QEAAXAEBVhkaSkeleton@2@@Z": "?truncateMasksToLOD@hkbGeneratorPartitionInfo@@AEAAXAEBVhkaSkeleton@@@Z",
-"?truncatePartitionMaskToNumBones@hkbGeneratorPartitionInfo@f4m_141872ae0@@AEAAXAEBVhkaSkeleton@2@H@Z": "?truncatePartitionMaskToNumBones@hkbGeneratorPartitionInfo@@AEAAXAEBVhkaSkeleton@@H@Z"
+"?mirror@hkbGeneratorPartitionInfo@f4m_141872770@@QEAAXAEBVhkaSkeleton@2@AEBVhkaMirroredSkeleton@2@@Z": "?mirror@hkbGeneratorPartitionInfo@@QEAAXAEBVhkaSkeleton@@AEBVhkaMirroredSkeleton@@@Z"
 }
 }

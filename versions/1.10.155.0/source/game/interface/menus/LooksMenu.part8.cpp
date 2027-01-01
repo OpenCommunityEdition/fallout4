@@ -1249,73 +1249,6 @@ void init_MaxKeyValue_6()
 }
 }   // namespace f4m_142a84c30
 
-// @f4 0x142a84c30
-// `anonymous namespace'::`dynamic initializer for 'BodyCameraRotationSC''   looksmenu.cpp:315
-namespace f4m_142a84c40 {
-class BSFixedString;
-
-extern BSFixedString BodyCameraRotationSC_f;
-extern BSFixedString* BSFixedString_ctor(BSFixedString* string, const char* text);
-extern int atexit_f(void (*callback)());
-extern void destroy_BodyCameraRotationSC();
-
-// src: The initializer's string literal supplies the name.
-void InitializeFBodyCameraRotationFixedString()
-{
-    BSFixedString_ctor(&BodyCameraRotationSC_f, "fBodyCameraRotation");
-    atexit_f(destroy_BodyCameraRotationSC);
-}
-}   // namespace f4m_142a84c40
-
-// @f4 0x142a84cc0
-// `anonymous namespace'::`dynamic initializer for 'DoNotInterruptSC''   looksmenu.cpp:314
-namespace f4m_142a84cd0 {
-class BSFixedString;
-
-extern BSFixedString DAT_145a674e0;
-extern BSFixedString* BSFixedString_ctor(BSFixedString* string, const char* text);
-extern int atexit_f(void (*callback)());
-extern void destroy_DoNotInterruptSC();
-
-// src: The initializer's string literal supplies the name.
-void InitializeBDoNotInterruptFixedString()
-{
-    BSFixedString_ctor(&DAT_145a674e0, "bDoNotInterrupt");
-    atexit_f(destroy_DoNotInterruptSC);
-}
-}   // namespace f4m_142a84cd0
-
-// @f4 0x142a84d00
-// LooksMenuUtils::`dynamic initializer for 'FaceRegionPickMask''   looksmenu.cpp:132
-namespace f4m_142a84d10 {
-// One array: its heap block and its count.
-struct HeapArray
-{
-    BSTArrayHeapAllocator block;  // 0x00
-    BSTArrayBase count;           // 0x10
-};
-
-extern HeapArray LooksMenuUtils_FaceRegionPickMask[2];
-
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-void BSTArrayBase_ctor(BSTArrayBase* array);
-int atexit_f(void (*function)());
-void LooksMenuUtils_destroy_FaceRegionPickMask();
-
-// Builds the pair of static arrays and registers their destruction at exit.
-void LooksMenuUtils_init_FaceRegionPickMask()
-{
-    HeapArray* array = LooksMenuUtils_FaceRegionPickMask;
-    for (int i = 1; i >= 0; --i)
-    {
-        BSTArrayHeapAllocator_ctor(&array->block);
-        BSTArrayBase_ctor(&array->count);
-        ++array;
-    }
-    atexit_f(LooksMenuUtils_destroy_FaceRegionPickMask);
-}
-}   // namespace f4m_142a84d10
-
 // @f4 0x142a855d0
 // `dynamic initializer for 'g_LooksMenuFactory''   looksmenu.cpp:73
 namespace f4m_142a855e0 {
@@ -1335,24 +1268,6 @@ void init_g_LooksMenuFactory()
     UI_RegisterMenu(p, "LooksMenu", TMenuFactory_CreateMenu, 0);
 }
 }   // namespace f4m_142a855e0
-
-// @f4 0x142a857c0
-// `anonymous namespace'::`dynamic initializer for 'strLookAtGainC''   looksmenu.cpp:319
-namespace f4m_142a857d0 {
-class BSFixedString;
-
-extern BSFixedString strLookAtGainC_f;
-extern BSFixedString* BSFixedString_ctor(BSFixedString* string, const char* text);
-extern int atexit_f(void (*callback)());
-extern void destroy_strLookAtGainC();
-
-// src: The initializer's string literal supplies the name.
-void InitializeLookAtHeadOnGainFixedString()
-{
-    BSFixedString_ctor(&strLookAtGainC_f, "LookAtHead_OnGain");
-    atexit_f(destroy_strLookAtGainC);
-}
-}   // namespace f4m_142a857d0
 
 // @f4 0x142bcc9f0
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSRes
@@ -1374,17 +1289,6 @@ void destroy_MaxKeyValue_6()
 }
 }   // namespace f4m_142bcca10
 
-// @f4 0x142bcca20
-// `anonymous namespace'::`dynamic atexit destructor for 'DoNotInterruptSC''
-namespace f4m_142bcca30 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char DAT_145a674e0;
-void BSFixedString_dtor(void *object);
-
-void destroy_DoNotInterruptSC() { BSFixedString_dtor(&DAT_145a674e0); }
-}   // namespace f4m_142bcca30
-
 // @f4 0x142bcca30
 // `UserEvents::QDown'::`2'::`dynamic atexit destructor for 'DownStr''
 namespace f4m_142bcca40 {
@@ -1395,42 +1299,6 @@ void BSFixedString_dtor(void *object);
 
 void QDown_2_destroy_DownStr() { BSFixedString_dtor(&DAT_145a67520); }
 }   // namespace f4m_142bcca40
-
-// @f4 0x142bcca40
-// LooksMenuUtils::`dynamic atexit destructor for 'FaceRegionPickMask''
-namespace f4m_142bcca50 {
-struct ArrayObject_142bcca50
-{
-    BSTArrayHeapAllocator allocator;    
-    BSTArrayBase base;                  
-    uint32_t unk14;                     
-};
-
-extern ArrayObject_142bcca50 DAT_145a674e0;
-
-void BSTArray_DestructItems(ArrayObject_142bcca50* object, uint32_t flags, uint32_t count);
-void BSTArrayBase_dtor(BSTArrayBase* base);
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-void LooksMenuUtils_destroy_FaceRegionPickMask()
-{
-    ArrayObject_142bcca50* object = &DAT_145a674e0;
-    int i = 1;
-    do
-    {
-        --object;
-        if (object->allocator.data != 0)
-        {
-            BSTArray_DestructItems(object, 0, object->base.size);
-            object->allocator.Deallocate();
-            object->base.size = 0;
-        }
-        BSTArrayBase_dtor(&object->base);
-        BSTArrayHeapAllocator_dtor(&object->allocator);
-        --i;
-    } while (i >= 0);
-}
-}   // namespace f4m_142bcca50
 
 // @f4 0x142bccab0
 // `UserEvents::QKeyDown'::`2'::`dynamic atexit destructor for 'KeyDownStr''
@@ -1508,14 +1376,3 @@ void BSFixedString_dtor(void *object);
 
 void QUp_2_destroy_UpStr() { BSFixedString_dtor(&DAT_145a67550); }
 }   // namespace f4m_142bccb20
-
-// @f4 0x142bcd070
-// `anonymous namespace'::`dynamic atexit destructor for 'strLookAtGainC''
-namespace f4m_142bcd080 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char strLookAtGainC_f;
-void BSFixedString_dtor(void *object);
-
-void destroy_strLookAtGainC() { BSFixedString_dtor(&strLookAtGainC_f); }
-}   // namespace f4m_142bcd080

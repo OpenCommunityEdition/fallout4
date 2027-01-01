@@ -186,41 +186,6 @@ const char* BGSChangeFlags_GetFlagName(int flag, int formType, bool shortName) {
 }
 }   // namespace f4m_140cd6a60
 
-// @f4 0x140cd7690
-// BGSChangeFlags::IsForcedChange   bgschangeflags.cpp:332
-namespace f4m_140cd76a0 {
-// Decides whether a value belongs to the accepted value set of a few record
-// kinds (0x40-0x49 and 0x50), with a narrower set for kind 0x41.
-// src: reasoned name from the accepted value sets
-
-bool BGSChangeFlags_IsForcedChange(int value, int kind)
-{
-    if (kind >= 0x40)
-    {
-        if (kind > 0x49)
-        {
-            if (kind == 0x50 && value == 0x40000000)
-                return true;
-            return false;
-        }
-
-        if (value == 0)
-            return true;
-        if (value == 0x10000000)
-            return true;
-        if (value == 0x02000000)
-            return true;
-        if (value == 0x08000000)
-            return true;
-        if (kind == 0x41 && value == 0x00040000)
-            return true;
-        return false;
-    }
-
-    return false;
-}
-}   // namespace f4m_140cd76a0
-
 // @f4 0x140cd76e0
 // BGSChangeFlags::ReduceToForcedChanges   bgschangeflags.cpp:377
 namespace f4m_140cd76f0 {

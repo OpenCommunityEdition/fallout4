@@ -14,6 +14,8 @@ extern SettingT<GameSettingCollection> fMagicChainExplosionEffectivenessDelta;
 
 namespace {
 
+ConcreteExplosionFactory<ChainExplosion, 1> sDefaultChainExplosionFactory;
+
 void ReduceEffectiveness(ChainExplosion &arExplosion) {
     arExplosion.SetEffectiveness(arExplosion.QEffectiveness() - fMagicChainExplosionEffectivenessDelta.Float());
 }

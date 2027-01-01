@@ -1,8 +1,6 @@
 {
 "2": {
-"?DAT_143828620@f4m_1419308b0@@3VhkMatrix3f@@B": "?g_vectorfConstants@@3QBT__m128@@B+0x1d0",
 "?setInBodySpace@hkpPointToPlaneConstraintData@f4m_141930a80@@QEAAXAEBVhkVector4f@@00@Z": "?setInBodySpace@hkpPointToPlaneConstraintData@@QEAAXAEBVhkVector4f@@00@Z",
-"?setInWorldSpace@hkpPointToPlaneConstraintData@f4m_1419308b0@@QEAAXAEBVhkTransformf@@0AEBVhkVector4f@@1@Z": "?setInWorldSpace@hkpPointToPlaneConstraintData@@QEAAXAEBVhkTransformf@@0AEBVhkVector4f@@1@Z",
 "DAT_143828620": "?g_vectorfConstants@@3QBT__m128@@B+0x1d0",
 "DAT_143828630": "?g_vectorfConstants@@3QBT__m128@@B+0x1e0",
 "DAT_143828640": "?g_vectorfConstants@@3QBT__m128@@B+0x1f0",
@@ -14,7 +12,6 @@
 "?DAT_143828620@f4m_141930810@@3PAMA": "?g_vectorfConstants@@3QBT__m128@@B+0x1d0",
 "?DAT_143828630@f4m_141930810@@3PAMA": "?g_vectorfConstants@@3QBT__m128@@B+0x1e0",
 "?DAT_143828640@f4m_141930810@@3PAMA": "?g_vectorfConstants@@3QBT__m128@@B+0x1f0",
-"?getRuntimeInfo@hkpPointToPlaneConstraintData@f4m_141930cb0@@QEBAXUhkBool@2@AEAURuntimeInfo@2@@Z": "?getRuntimeInfo@hkpPointToPlaneConstraintData@@UEBAXVhkBool@@AEAURuntimeInfo@hkpConstraintData@@@Z",
 "?hkRotationf_isOrthonormal@f4m_141930c20@@YAEPEAXM@Z": "?isOrthonormal@hkRotationf@@QEBA_NM@Z",
 "?hkpPointToPlaneConstraintData_Atoms_ctor@f4m_141930cd0@@YAPEAUObject@1@PEAU21@@Z": "??0Atoms@hkpPointToPlaneConstraintData@@QEAA@XZ",
 "?hkpPointToPlaneConstraintData_ctor@f4m_141930810@@YAPEAXPEAX@Z": "??0hkpPointToPlaneConstraintData@@QEAA@XZ",

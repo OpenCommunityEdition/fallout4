@@ -15,41 +15,6 @@
 #include <emmintrin.h>
 #include "BSTArray.h"
 
-// @f4 0x1428e08b0
-// BSShaderResourceManager::CreateSubIndexTriShape   bsshaderresourcemanager.cpp:66
-namespace f4m_1428e08c0 {
-void BSGraphics_Utility_CreateSubIndexTriShape(int a, int b, void* c, int d, void* e, void* f, void* g, void* h, void* i, void* j, void* k,
-                   void* l, void* m, void* n, void* o, void* p);
-
-// src: reasoned name (forwards every argument but the first to the worker)
-void BSShaderResourceManager_CreateSubIndexTriShape(void* owner, int a, int b, void* c, int d, void* e, void* f, void* g, void* h, void* i, void* j,
-                   void* k, void* l, void* m, void* n, void* o, void* p)
-{
-    BSGraphics_Utility_CreateSubIndexTriShape(a, b, c, d, e, f, g, h, i, j, k, l, m, n, o, p);
-}
-}   // namespace f4m_1428e08c0
-
-// @f4 0x1428e0a50
-// BSShaderResourceManager::CreateDynamicTriShape   bsshaderresourcemanager.cpp:91
-namespace f4m_1428e0a60 {
-// The worker that performs the operation with the forwarded arguments.
-void BSGraphics_Utility_CreateDynamicTriShape(uint32_t a1, uint32_t a2, void* a3, uint32_t a4,
-                   uint64_t a5, uint64_t a6, uint64_t a7, uint64_t a8,
-                   uint64_t a9, uint64_t a10, uint64_t a11, uint64_t a12,
-                   uint64_t a13, uint64_t a14, uint64_t a15, uint64_t a16);
-
-// Forwards the operation's arguments to the worker.
-void BSShaderResourceManager_CreateDynamicTriShape_2(uint32_t a1, uint32_t a2, uint32_t a3, void* a4,
-                   uint32_t a5,
-                   uint64_t a6, uint64_t a7, uint64_t a8, uint64_t a9,
-                   uint64_t a10, uint64_t a11, uint64_t a12, uint64_t a13,
-                   uint64_t a14, uint64_t a15, uint64_t a16, uint64_t a17)
-{
-    BSGraphics_Utility_CreateDynamicTriShape(a2, a3, a4, a5,
-                  a6, a7, a8, a9, a10, a11, a12, a13, a14, a15, a16, a17);
-}
-}   // namespace f4m_1428e0a60
-
 // @f4 0x1428e0b60
 // BSShaderResourceManager::ConvertBSTriShapeToBSDynamicTriShape   bsshaderresourcemanager.cpp:115
 namespace f4m_1428e0b70 {
@@ -123,27 +88,6 @@ void BSShaderResourceManager_ConvertBSTriShapeToBSDynamicTriShape(Visitor_1428e0
 }
 }   // namespace f4m_1428e0b70
 
-// @f4 0x1428e0d60
-// BSShaderResourceManager::CreateDynamicLineShape   bsshaderresourcemanager.cpp:172
-namespace f4m_1428e0d70 {
-// The worker that performs the operation with the forwarded arguments.
-void BSGraphics_Utility_CreateDynamicLineShape(uint32_t a1, uint32_t a2, void* a3, uint32_t a4,
-                   uint64_t a5, uint64_t a6, uint64_t a7, uint64_t a8,
-                   uint64_t a9, uint64_t a10, uint64_t a11, uint64_t a12,
-                   uint64_t a13, uint64_t a14, uint64_t a15, uint64_t a16);
-
-// Forwards the operation's arguments to the worker.
-void BSShaderResourceManager_CreateDynamicLineShape(uint32_t a1, uint32_t a2, uint32_t a3, void* a4,
-                   uint32_t a5,
-                   uint64_t a6, uint64_t a7, uint64_t a8, uint64_t a9,
-                   uint64_t a10, uint64_t a11, uint64_t a12, uint64_t a13,
-                   uint64_t a14, uint64_t a15, uint64_t a16, uint64_t a17)
-{
-    BSGraphics_Utility_CreateDynamicLineShape(a2, a3, a4, a5,
-                  a6, a7, a8, a9, a10, a11, a12, a13, a14, a15, a16, a17);
-}
-}   // namespace f4m_1428e0d70
-
 // @f4 0x1428e0f60
 // BSShaderResourceManager::LoadTexture   bsshaderresourcemanager.cpp:214
 namespace f4m_1428e0f70 {
@@ -214,76 +158,6 @@ void BSShaderResourceManager::BSShaderResourceManager_LoadTexture(Request_1428e0
     }
 }
 }   // namespace f4m_1428e0f70
-
-// @f4 0x1428e1030
-// BSShaderResourceManager::CreateStreamingTexture   bsshaderresourcemanager.cpp:228
-namespace f4m_1428e1040 {
-class BSShaderResourceManager;
-
-extern char BSGraphics_gRenderer;  // the renderer the data is registered with
-
-// src: reasoned layout from this function: a BSGeometry (its flags at +0x18, renderer data at +0x38, the bytes at +0x40/+0x42)
-struct ShaderResourceCreateGeometry {
-    uint8_t unk00[0x18];
-    uint32_t flags;          // 18
-    uint8_t unk1C[0x38 - 0x1c];
-    void* rendererData;      // 38
-    uint8_t unk40;           // 40
-    uint8_t unk41;
-    uint8_t option0 : 1;     // 42 bit 0
-    uint8_t option1 : 1;     // 42 bit 1
-    uint8_t unk42 : 6;
-
-    bool HasFlag40() const
-    {
-        return ((flags >> 6) & 1) != 0;
-    }
-};
-
-void BSGraphics_Renderer_SetTextureLoadLevel(void* renderer, uint8_t state);  // switches the renderer's resource state
-void* BSGraphics_Renderer_CreateStreamingTexture(void* renderer, void* vertices, bool option0, bool option1, void* indices, bool flag40);  // creates the renderer data
-
-// src: RTTI (slot 27 of BSShaderResourceManager's vtable); the function's name is not known. Creates the geometry's
-// renderer data from the two buffers it is given, under the geometry's resource state.
-void BSShaderResourceManager_CreateStreamingTexture(BSShaderResourceManager* manager, ShaderResourceCreateGeometry* geometry, void* vertices, void* indices)
-{
-    BSGraphics_Renderer_SetTextureLoadLevel(&BSGraphics_gRenderer, geometry->unk40);
-    geometry->rendererData = BSGraphics_Renderer_CreateStreamingTexture(&BSGraphics_gRenderer, vertices, geometry->option0, geometry->option1, indices, geometry->HasFlag40());
-    BSGraphics_Renderer_SetTextureLoadLevel(&BSGraphics_gRenderer, 0);
-}
-}   // namespace f4m_1428e1040
-
-// @f4 0x1428e10e0
-// BSShaderResourceManager::CreateStreamingTextureArraySlice   bsshaderresourcemanager.cpp:269
-namespace f4m_1428e10f0 {
-class BSShaderResourceManager;
-class BSRenderState;
-
-// src: reasoned layout from this function: the geometry (its render data at +0x38, a mode byte at +0x40)
-struct ShaderResourceGeometryView {
-    uint8_t unk00[0x38];
-    void* renderData;   // 38
-    uint8_t mode;       // 40
-};
-
-extern BSRenderState BSGraphics_gRenderer;   // the shared render state
-void BSGraphics_Renderer_SetTextureLoadLevel(BSRenderState* state, uint8_t mode);                                                   // sets the state's mode
-bool BSGraphics_Renderer_CreateStreamingTextureArraySlice(BSRenderState* state, void* renderData, void* a, void* b, uint32_t c);              // the work under that mode
-
-// src: RTTI (slot 29 of BSShaderResourceManager's vtable); the function's name is not known. With render data, runs
-// the work under the geometry's mode on the shared render state, then resets the mode; false without render data.
-bool BSShaderResourceManager_CreateStreamingTextureArraySlice(BSShaderResourceManager* manager, ShaderResourceGeometryView* geometry, void* a, void* b, uint32_t c)
-{
-    void* renderData = geometry->renderData;
-    if (renderData) {
-        BSGraphics_Renderer_SetTextureLoadLevel(&BSGraphics_gRenderer, geometry->mode);
-        bool result = BSGraphics_Renderer_CreateStreamingTextureArraySlice(&BSGraphics_gRenderer, renderData, a, b, c);
-        BSGraphics_Renderer_SetTextureLoadLevel(&BSGraphics_gRenderer, 0);
-        return result;
-    }
-    return false;
-}
-}   // namespace f4m_1428e10f0
 
 // @f4 0x1428e1190
 // BSShaderResourceManager::FinishStreamingTexture   bsshaderresourcemanager.cpp:297
@@ -849,28 +723,6 @@ BSMeshLODTriShape* BSShaderResourceManager::CreateMeshLODTriShape(
     return shape;
 }
 }   // namespace f4m_1428e1740
-
-// @f4 0x1428e18c0
-// BSShaderResourceManager::GetShaderFrameCount   bsshaderresourcemanager.cpp:501
-namespace f4m_1428e18d0 {
-extern float DAT_146721ba8;
-
-float BSShaderResourceManager_GetShaderFrameCount()
-{
-    return DAT_146721ba8;
-}
-}   // namespace f4m_1428e18d0
-
-// @f4 0x1428e18d0
-// BSShaderResourceManager::GetShaderTimerDelta   bsshaderresourcemanager.cpp:507
-namespace f4m_1428e18e0 {
-extern float DAT_146721b9c;
-
-float BSShaderResourceManager_GetShaderTimerDelta()
-{
-    return DAT_146721b9c;
-}
-}   // namespace f4m_1428e18e0
 
 // @f4 0x1428e18e0
 // BSShaderResourceManager::GetFadeNodeSettings   bsshaderresourcemanager.cpp:513

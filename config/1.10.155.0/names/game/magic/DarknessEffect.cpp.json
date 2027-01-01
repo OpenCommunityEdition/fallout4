@@ -8,16 +8,11 @@
 "?ValueModifierEffect_Start@f4m_140c5a150@@YAXPEAUDarknessEffectView@1@@Z": "?Start@ValueModifierEffect@@MEAAXXZ"
 },
 "3": {
-"?ActiveEffectFactory_AutoAERegistrar_ctor@f4m_142a95380@@YAXPEAXIP6AXXZH1@Z": "??0AutoAERegistrar@ActiveEffectFactory@@QEAA@W4ArchetypeID@EffectArchetypes@@P6APEAVActiveEffect@@PEAVActor@@PEAVMagicItem@@PEAVEffectItem@@@ZP6A_NPEAVMagicCaster@@23AEAI@ZP6A_NAEAUCheckTargetArgs@1@@Z@Z",
-"?ActiveEffect_CheckTargetActorsOnly@f4m_142a95380@@YAXXZ": "?CheckTargetActorsOnly@ActiveEffect@@SA_NAEAUCheckTargetArgs@ActiveEffectFactory@@@Z",
 "?BSShaderManager_RecursiveSetForcedDarkness@f4m_140c5a200@@YAXPEAUMovieTarget@1@M@Z": "?RecursiveSetForcedDarkness@BSShaderManager@@SAXPEAVNiAVObject@@M@Z",
-"?DAT_145a6a140@f4m_142a95380@@3PAEA": "?darknessRegistrar@?A0x6c343cfc@@3VAutoAERegistrar@ActiveEffectFactory@@A",
 "?DarknessEffect_Finish@f4m_140c5a200@@YAXPEAUMenu@1@@Z": "?Finish@DarknessEffect@@MEAAXXZ",
-"?DarknessEffect_Instantiate@f4m_142a95380@@YAXXZ": "?Instantiate@DarknessEffect@@SAPEAVActiveEffect@@PEAVActor@@PEAVMagicItem@@PEAVEffectItem@@@Z",
 "?Deallocate@MemoryManager@@QEAAXPEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
 "?MagicTarget_GetTargetAsActor@f4m_140c5a200@@YAPEAUMovie@1@PEAUMenuSource@1@@Z": "?GetTargetAsActor@MagicTarget@@QEAAPEAVActor@@XZ",
 "?ValueModifierEffect_Finish@f4m_140c5a200@@YAXPEAUMenu@1@@Z": "?Finish@ValueModifierEffect@@MEAAXXZ",
-"?init_darknessRegistrar@f4m_142a95380@@YAXXZ": "`anonymous namespace'::`dynamic initializer for 'darknessRegistrar''",
 "DAT_142d2e598": "??_7DarknessEffect@@6B@",
 "DAT_1438cc980": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
 "DAT_1438cce00": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",

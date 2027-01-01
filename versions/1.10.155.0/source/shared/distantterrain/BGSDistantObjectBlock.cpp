@@ -67,6 +67,8 @@ void BGSDistantObjectBlock::OnLoadFinished() {
 
 namespace BGSBtoDB {
 
+BSResource::ID BtoID(".bto");
+
 DBTraits::ArgsType::ArgsType() : pNode(0), iCellX(0), iCellY(0) {}
 
 }  // namespace BGSBtoDB

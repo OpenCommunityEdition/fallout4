@@ -69,6 +69,7 @@ template BSTSingletonSDMBase<BSTSDMTraits<BSTextureStreamer::Manager, BSTSinglet
 template BSTSingletonSDMOpStaticBuffer<BSTextureStreamer::Manager>::BSTSingletonSDMOpStaticBuffer();
 template BSTSmallIndexScatterTable<BSTSmallIndexScatterTableTraits<BSResource::ID *, BSTextureIndex::Index<BSTextureStreamer::Pager, BSGraphics::TextureHeader>::NameIDAccess>>::BSTSmallIndexScatterTable();
 template BSTextureIndex::Index<BSTextureStreamer::Pager, BSGraphics::TextureHeader>::Index(BSTextureStreamer::Pager *);
+template BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<BSTextureStreamer::TextureEscalateRequest, 64, 0>, BSTextureStreamer::TextureEscalateRequest, 32, 0>::ObjQueueBase();
 template BSTLocklessQueue::PtrMultiProdCons<BSTextureStreamer::TextureEscalateRequest, 64, 0>::PtrMultiProdCons();
 template BSTLocklessQueue::PtrMultiProdCons<BSTextureStreamer::TextureRequest, 4096, 0>::PtrMultiProdCons();
 template std::_Unique_ptr_base<BSTextureStreamer::StreamDetailI, std::default_delete<BSTextureStreamer::StreamDetailI>, 1>::_Unique_ptr_base(BSTextureStreamer::StreamDetailI *);

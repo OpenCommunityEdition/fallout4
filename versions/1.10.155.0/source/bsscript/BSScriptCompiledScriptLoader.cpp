@@ -4,6 +4,15 @@
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstsmartpointer.h"
 
+namespace BSScript { namespace {
+
+BSFixedString sEmptyStatePrintableNameC("<empty state>");
+BSFixedString sUnknownFilenameC("<unknown file>");
+BSFixedString sUnknownUsernameC("<unknown user>");
+BSFixedString sUnknownComputerNameC("<unknown computer>");
+
+}}  // namespace BSScript
+
 namespace BSScript {
 
 CompiledScriptLoader::CompiledScriptLoader(ErrorLogger &arErrorHandler, bool abLoadDebugInfo, bool abLoadDocStrings) :

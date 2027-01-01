@@ -536,48 +536,6 @@ ConstructedObject* hkcdVertexGeometry_VPolygonCollection_ctor(ConstructedObject*
 }
 }   // namespace f4m_141fe6650
 
-// @f4 0x141fe6a40
-// hkcdVertexGeometry::VPolygonCollection::~VPolygonCollection
-namespace f4m_141fe6a50 {
-// addr: 0x1415d86a0
-// src: reasoned from RTTI (hkBaseObject-derived array holder destructor)
-
-class Allocator1415d86a0 {
-public:
-    virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20(void* block, uint32_t bytes);
-};
-
-extern Allocator1415d86a0 hkContainerHeapAllocator_s_alloc;
-extern const void* const DAT_142c4a7c0[];
-
-struct IntBuffer1415d86a0 {
-    const void* const* vtable;
-    uint64_t unk08;
-    void* data;
-    uint32_t unk18;
-    int32_t count;
-};
-
-void hkcdVertexGeometry_VPolygonCollection_dtor(IntBuffer1415d86a0* buffer)
-{
-    int32_t count = buffer->count;
-    buffer->unk18 = 0;
-    if (count >= 0)
-    {
-        uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 4;
-        Allocator1415d86a0* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->unk20(buffer->data, bytes);
-    }
-    buffer->data = 0;
-    buffer->count = static_cast<int32_t>(0x80000000u);
-    buffer->vtable = DAT_142c4a7c0;
-}
-}   // namespace f4m_141fe6a50
-
 // @f4 0x141fe6b30
 // hkcdVertexGeometry::VPolygonCollection::operator delete   hkcdvertexgeometry.h:191
 namespace f4m_141fe6b40 {
@@ -651,39 +609,3 @@ void *hkcdVertexGeometry_VPolygonCollection_scalar_deleting_destructor(hkDerived
     return self;
 }
 }   // namespace f4m_141fe71c0
-
-// @f4 0x141fe72f0
-// hkcdVertexGeometry::`scalar deleting destructor'
-namespace f4m_141fe7300 {
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
-extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" void hkcdVertexGeometry_dtor(void* self);
-
-struct Allocator {
-    virtual void v0();
-    virtual void v1();
-    virtual void Free(void* p, uint32_t size);
-};
-
-struct TlsBlock {
-    uint8_t unk00[0x58];
-    Allocator* alloc58;
-};
-
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
-};
-
-hkObj* target_141fe7300(hkObj* self, uint32_t flags) {
-    hkcdVertexGeometry_dtor(self);
-    if (flags & 1) {
-        uint16_t sz = self->memSizeAndFlags;
-        uint32_t allocSize = (sz == 0xffff) ? 0xde0 : sz;
-        TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, allocSize);
-    }
-    return self;
-}
-}   // namespace f4m_141fe7300

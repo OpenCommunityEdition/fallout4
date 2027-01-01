@@ -11,6 +11,8 @@
 
 NiImplementRTTI(bhkPoseArray, NiObject);
 
+bhkPoseArray::bhkPose::~bhkPose() {}
+
 bhkPoseArray::bhkPoseArray(unsigned int auiNumBones, BSFixedString *apBoneNameA, unsigned int auiNumPose,
                            bhkPoseArray::bhkPose **apPoseA) : uiNumBones(auiNumBones), BoneNameA(apBoneNameA), uiNumPose(auiNumPose),
                            PoseA(apPoseA) {}

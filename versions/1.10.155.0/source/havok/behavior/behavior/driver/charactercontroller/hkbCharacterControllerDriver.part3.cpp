@@ -5,45 +5,6 @@
 #include <xmmintrin.h>
 #include <intrin.h>
 
-// @f4 0x14198bf60
-// hkbCharacterControllerDriver::hkbCharacterControllerDriver   hkbcharactercontrollerdriver.cpp:32
-namespace f4m_14198bf70 {
-class hkBaseObject {
-public:
-    virtual ~hkBaseObject();
-};
-class hkReferencedObject : public hkBaseObject {
-public:
-    hkReferencedObject() : m_memSizeAndRefCount(0xffff0001) {}
-    uint32_t m_memSizeAndRefCount;
-};
-class hkbCharacterController;
-template <class T> struct hkRefPtr { T* ptr; hkRefPtr() : ptr(0) {} };
-class hkVector4f { public: __m128 m_quad; hkVector4f() {} hkVector4f(const hkVector4f& other) : m_quad(other.m_quad) {} };
-extern hkVector4f DAT_143828470;
-class hkbCharacterControllerDriver : public hkReferencedObject {
-public:
-    hkbCharacterControllerDriver();
-    virtual ~hkbCharacterControllerDriver();
-    hkRefPtr<hkbCharacterController> m_controller;
-    hkVector4f m_expectedPosition;
-    hkVector4f m_horizontalDisplacement;
-    float m_verticalDisplacement;
-    bool m_isSupported;
-    hkVector4f m_supportingNormal;
-    hkVector4f m_storedPosition;
-    hkVector4f m_storedLinearVelocity;
-    bool m_isEnabled;
-};
-
-// src: PC_PDB_2019 0x14198bf70
-hkbCharacterControllerDriver::hkbCharacterControllerDriver()
-    : m_expectedPosition(DAT_143828470), m_horizontalDisplacement(DAT_143828470),
-      m_verticalDisplacement(0.0f), m_isSupported(true), m_supportingNormal(DAT_143828470),
-      m_storedPosition(DAT_143828470), m_storedLinearVelocity(DAT_143828470), m_isEnabled(true)
-{}
-}   // namespace f4m_14198bf70
-
 // @f4 0x14198c2c0
 // hkbCharacterControllerDriver::postPhysics   hkbcharactercontrollerdriver.cpp:147
 namespace f4m_14198c2d0 {

@@ -6,11 +6,6 @@
 "__ImageBase": "_sub_140000000",
 "hkVector4fComparison_maskToComparison_f": "hkVector4fComparison_maskToComparison"
 },
-"3": {
-"?unpackSignedQuaternion24@hkaSignedQuaternion@f4m_141fbf580@@SAXPEBEPEAVhkQuaternionf@@@Z": "?unpackSignedQuaternion24@hkaSignedQuaternion@@SAXPEBEPEAVhkQuaternionf@@@Z",
-"?unpackSignedQuaternion48@hkaSignedQuaternion@f4m_141fbfc40@@SAXPEBEPEAVhkQuaternionf@@@Z": "?unpackSignedQuaternion48@hkaSignedQuaternion@@SAXPEBEPEAVhkQuaternionf@@@Z",
-"hkVector4fComparison_maskToComparison_f": "hkVector4fComparison_maskToComparison"
-},
 "4": {
 "?DAT_142c67d70@f4m_141fbec60@@3VhkVector4f@@B": "?two31@?1??setConvertF32toS32@hkIntVector@@QEAAXAEBVhkVector4f@@@Z@4QBIB",
 "?DAT_142eab328@f4m_141fbec60@@3MB": "__real@42b230df",

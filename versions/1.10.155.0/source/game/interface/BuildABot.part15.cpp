@@ -4252,26 +4252,6 @@ void* UserEvents_QRotateRight()
 }
 }   // namespace f4m_1409f5d40
 
-// @f4 0x142a75820
-// BuildABot::`dynamic initializer for 'AnimLoadFormBuffer''   buildabot.cpp:565
-namespace f4m_142a75830 {
-extern unsigned char DAT_142c56c68[];
-extern unsigned char DAT_145a5f9a8[];
-extern void* BuildABot_AnimLoadFormBuffer;
-void BGSLoadFormData_ctor(void*);
-void BGSLoadGameBuffer_ctor(void*);
-void atexit_f(void (*)());
-void BuildABot_destroy_AnimLoadFormBuffer();
-
-void BuildABot_init_AnimLoadFormBuffer()
-{
-    BGSLoadGameBuffer_ctor(&BuildABot_AnimLoadFormBuffer);
-    BGSLoadFormData_ctor(DAT_145a5f9a8);
-    BuildABot_AnimLoadFormBuffer = DAT_142c56c68;
-    atexit_f(BuildABot_destroy_AnimLoadFormBuffer);
-}
-}   // namespace f4m_142a75830
-
 // @f4 0x142a75860
 // BuildABot::`dynamic initializer for 'AssignedModToIndexMap''   buildabot.cpp:522
 namespace f4m_142a75870 {
@@ -4283,60 +4263,6 @@ void BuildABot_init_AssignedModToIndexMap()
     atexit_f(&BuildABot_destroy_AssignedModToIndexMap);
 }
 }   // namespace f4m_142a75870
-
-// @f4 0x142a75870
-// BuildABot::`dynamic initializer for 'CodsworthReplacementA''   buildabot.cpp:525
-namespace f4m_142a75880 {
-extern unsigned char BuildABot_CodsworthReplacementA[];
-extern unsigned char DAT_145a5f920[];
-void BSTArrayBase_ctor(void*);
-void BSTArrayHeapAllocator_ctor(void*);
-void atexit_f(void (*)());
-void BuildABot_destroy_CodsworthReplacementA();
-
-void BuildABot_init_CodsworthReplacementA()
-{
-    BSTArrayHeapAllocator_ctor(BuildABot_CodsworthReplacementA);
-    BSTArrayBase_ctor(DAT_145a5f920);
-    atexit_f(BuildABot_destroy_CodsworthReplacementA);
-}
-}   // namespace f4m_142a75880
-
-// @f4 0x142a758a0
-// BuildABot::`dynamic initializer for 'CurieReplacementA''   buildabot.cpp:526
-namespace f4m_142a758b0 {
-extern unsigned char BuildABot_CurieReplacementA[];
-extern unsigned char DAT_145a5f938[];
-void BSTArrayBase_ctor(void*);
-void BSTArrayHeapAllocator_ctor(void*);
-void atexit_f(void (*)());
-void BuildABot_destroy_CurieReplacementA();
-
-void BuildABot_init_CurieReplacementA()
-{
-    BSTArrayHeapAllocator_ctor(BuildABot_CurieReplacementA);
-    BSTArrayBase_ctor(DAT_145a5f938);
-    atexit_f(BuildABot_destroy_CurieReplacementA);
-}
-}   // namespace f4m_142a758b0
-
-// @f4 0x142a75910
-// BuildABot::`dynamic initializer for 'DirectionalExclusionA''   buildabot.cpp:533
-namespace f4m_142a75920 {
-extern unsigned char BuildABot_DirectionalExclusionA[];
-extern unsigned char DAT_145a5f968[];
-void BSTArrayBase_ctor(void*);
-void BSTArrayHeapAllocator_ctor(void*);
-void atexit_f(void (*)());
-void BuildABot_destroy_DirectionalExclusionA();
-
-void BuildABot_init_DirectionalExclusionA()
-{
-    BSTArrayHeapAllocator_ctor(BuildABot_DirectionalExclusionA);
-    BSTArrayBase_ctor(DAT_145a5f968);
-    atexit_f(BuildABot_destroy_DirectionalExclusionA);
-}
-}   // namespace f4m_142a75920
 
 // @f4 0x142a75950
 // BuildABot::`dynamic initializer for 'EquipWeapFirstKeywords''   buildabot.cpp:543
@@ -4393,24 +4319,6 @@ void BuildABot_init_ModAndIdxRemovedFromCurrentNodeA()
     atexit_f(BuildABot_destroy_ModAndIdxRemovedFromCurrentNodeA);
 }
 }   // namespace f4m_142a75980
-
-// @f4 0x142a759d0
-// BuildABot::`dynamic initializer for 'ModExclusionA''   buildabot.cpp:529
-namespace f4m_142a759e0 {
-extern unsigned char BuildABot_ModExclusionA[];
-extern unsigned char DAT_145a5f950[];
-void BSTArrayBase_ctor(void*);
-void BSTArrayHeapAllocator_ctor(void*);
-void atexit_f(void (*)());
-void BuildABot_destroy_ModExclusionA();
-
-void BuildABot_init_ModExclusionA()
-{
-    BSTArrayHeapAllocator_ctor(BuildABot_ModExclusionA);
-    BSTArrayBase_ctor(DAT_145a5f950);
-    atexit_f(BuildABot_destroy_ModExclusionA);
-}
-}   // namespace f4m_142a759e0
 
 // @f4 0x142a75a00
 // BuildABot::`dynamic initializer for 'ModFormToRaceFormMap''   buildabot.cpp:519
@@ -4498,17 +4406,6 @@ void BuildABot_init_spOriginalInstanceData()
 }
 }   // namespace f4m_142a75b80
 
-// @f4 0x142bc6e60
-// BuildABot::`dynamic atexit destructor for 'AnimLoadFormBuffer''
-namespace f4m_142bc6e70 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char BuildABot_AnimLoadFormBuffer;
-void BGSLoadGameBuffer_dtor(void *object);
-
-void BuildABot_destroy_AnimLoadFormBuffer() { BGSLoadGameBuffer_dtor(&BuildABot_AnimLoadFormBuffer); }
-}   // namespace f4m_142bc6e70
-
 // @f4 0x142bc6e70
 // BuildABot::`dynamic atexit destructor for 'AssignedModToIndexMap''
 namespace f4m_142bc6e80 {
@@ -4519,85 +4416,6 @@ void BSTScatterTableBase_dtor(void *object);
 
 void BuildABot_destroy_AssignedModToIndexMap_2() { BSTScatterTableBase_dtor(&DAT_143759a68); }
 }   // namespace f4m_142bc6e80
-
-// @f4 0x142bc6e80
-// BuildABot::`dynamic atexit destructor for 'CodsworthReplacementA''
-namespace f4m_142bc6e90 {
-extern BSTArrayHeapAllocator BuildABot_CodsworthReplacementA;
-extern BSTArrayBase DAT_145a5f920;
-
-void BSTArray_DestructItems_2(BSTArrayHeapAllocator* allocator, uint32_t firstIndex, uint32_t count);
-void BSTArrayBase_dtor(BSTArrayBase* array);
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// Clears the global heap-backed array, then rebuilds its bookkeeping and releases the allocator.
-void BuildABot_destroy_CodsworthReplacementA()
-{
-    if (BuildABot_CodsworthReplacementA.data) {
-        BSTArray_DestructItems_2(&BuildABot_CodsworthReplacementA, 0, DAT_145a5f920.size);
-        BuildABot_CodsworthReplacementA.Deallocate();
-        DAT_145a5f920.size = 0;
-    }
-    BSTArrayBase_dtor(&DAT_145a5f920);
-    BSTArrayHeapAllocator_dtor(&BuildABot_CodsworthReplacementA);
-}
-}   // namespace f4m_142bc6e90
-
-// @f4 0x142bc6ee0
-// BuildABot::`dynamic atexit destructor for 'CurieReplacementA''
-namespace f4m_142bc6ef0 {
-// A global array: the heap block, then the count.  src: modding community (BSTArray layout)
-struct GlobalArray {
-    BSTArrayHeapAllocator heap;
-    BSTArrayBase base;
-};
-
-extern GlobalArray BuildABot_CurieReplacementA;
-void BSTArray_DestructItems_2(GlobalArray* array, uint32_t first, uint32_t count);
-// The array halves' destructors.  src: BSTArray.h note
-void BSTArrayBase_dtor(BSTArrayBase* base);
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// Exit: destroys the elements, frees the block and tears the array down.
-void BuildABot_destroy_CurieReplacementA()
-{
-    if (BuildABot_CurieReplacementA.heap.data) {
-        BSTArray_DestructItems_2(&BuildABot_CurieReplacementA, 0, BuildABot_CurieReplacementA.base.size);
-        BuildABot_CurieReplacementA.heap.Deallocate();
-        BuildABot_CurieReplacementA.base.size = 0;
-    }
-    BSTArrayBase_dtor(&BuildABot_CurieReplacementA.base);
-    BSTArrayHeapAllocator_dtor(&BuildABot_CurieReplacementA.heap);
-}
-}   // namespace f4m_142bc6ef0
-
-// @f4 0x142bc6f40
-// BuildABot::`dynamic atexit destructor for 'DirectionalExclusionA''
-namespace f4m_142bc6f50 {
-// A global array: the heap block, then the count.  src: modding community (BSTArray layout)
-struct GlobalArray {
-    BSTArrayHeapAllocator heap;
-    BSTArrayBase base;
-};
-
-extern GlobalArray BuildABot_DirectionalExclusionA;
-void BSTArray_DestructItems_2(GlobalArray* array, uint32_t first, uint32_t count);
-// The array halves' destructors.  src: BSTArray.h note
-void BSTArrayBase_dtor(BSTArrayBase* base);
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// Exit: destroys the elements, frees the block and tears the array down.
-void BuildABot_destroy_DirectionalExclusionA()
-{
-    if (BuildABot_DirectionalExclusionA.heap.data) {
-        BSTArray_DestructItems_2(&BuildABot_DirectionalExclusionA, 0, BuildABot_DirectionalExclusionA.base.size);
-        BuildABot_DirectionalExclusionA.heap.Deallocate();
-        BuildABot_DirectionalExclusionA.base.size = 0;
-    }
-    BSTArrayBase_dtor(&BuildABot_DirectionalExclusionA.base);
-    BSTArrayHeapAllocator_dtor(&BuildABot_DirectionalExclusionA.heap);
-}
-}   // namespace f4m_142bc6f50
 
 // @f4 0x142bc6fa0
 // BuildABot::`dynamic atexit destructor for 'EquipWeapFirstKeywords''
@@ -4670,34 +4488,6 @@ void BuildABot_destroy_ModAndIdxRemovedFromCurrentNodeA()
     BSTArrayHeapAllocator_dtor(&BuildABot_ModAndIdxRemovedFromCurrentNodeA.heap);
 }
 }   // namespace f4m_142bc6ff0
-
-// @f4 0x142bc7040
-// BuildABot::`dynamic atexit destructor for 'ModExclusionA''
-namespace f4m_142bc7050 {
-// A global array: the heap block, then the count.  src: modding community (BSTArray layout)
-struct GlobalArray {
-    BSTArrayHeapAllocator heap;
-    BSTArrayBase base;
-};
-
-extern GlobalArray BuildABot_ModExclusionA;
-void BSTArray_DestructItems_2(GlobalArray* array, uint32_t first, uint32_t count);
-// The array halves' destructors.  src: BSTArray.h note
-void BSTArrayBase_dtor(BSTArrayBase* base);
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// Exit: destroys the elements, frees the block and tears the array down.
-void BuildABot_destroy_ModExclusionA()
-{
-    if (BuildABot_ModExclusionA.heap.data) {
-        BSTArray_DestructItems_2(&BuildABot_ModExclusionA, 0, BuildABot_ModExclusionA.base.size);
-        BuildABot_ModExclusionA.heap.Deallocate();
-        BuildABot_ModExclusionA.base.size = 0;
-    }
-    BSTArrayBase_dtor(&BuildABot_ModExclusionA.base);
-    BSTArrayHeapAllocator_dtor(&BuildABot_ModExclusionA.heap);
-}
-}   // namespace f4m_142bc7050
 
 // @f4 0x142bc70a0
 // BuildABot::`dynamic atexit destructor for 'ModFormToRaceFormMap''

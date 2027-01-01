@@ -22,6 +22,24 @@ void CombatBehaviorResource::SetOwner(CombatBehaviorThread *apThread) {
         pOwner = apThread;
 }
 
+void CombatBehaviorResource::ClearOwner(CombatBehaviorThread *apThread) {
+    if (apThread == pOwner) {
+        pOwner = nullptr;
+        if (!ThreadArray.QEmpty()) {
+            CombatBehaviorThread *pthread = ThreadArray.GetLast().Second;
+            if (!InterruptedThreadStack.QEmpty()) {
+                pOwner = InterruptedThreadStack.GetLast();
+                pOwner->Unsuspend();
+                if (!pOwner->CheckRelated(pthread))
+                    pOwner->Abort();
+                InterruptedThreadStack.RemoveLast();
+            } else {
+                pthread->Resume();
+            }
+        }
+    }
+}
+
 CombatBehaviorAcquireResource::~CombatBehaviorAcquireResource() {
     CombatBehaviorThread *handle = pChildThread;
     delete handle;

@@ -1,11 +1,4 @@
 {
-"2": {
-"?AllocNameC@f4m_141e230e0@@3VBSFixedString@@A": "AllocNameC",
-"?ExtendUsedSpace@bhkThreadMemorySource@f4m_141e230e0@@AEAAPEAVHeapBlock@2@_K@Z": "?ExtendUsedSpace@bhkThreadMemorySource@@AEAAPEAVHeapBlock@@_K@Z",
-"?Init@HeapBlock@f4m_141e230e0@@QEAAX_K@Z": "?Init@HeapBlock@@QEAAX_K@Z",
-"?RemoveFreeBlock@bhkThreadMemorySource@f4m_141e230e0@@AEAAXPEAVHeapBlock@2@_K@Z": "?RemoveFreeBlock@bhkThreadMemorySource@@AEAAXPEAVHeapBlock@@_K@Z",
-"?TryCommitPages@bhkThreadMemorySource@f4m_141e230e0@@AEAA_NPEAVHeapBlock@2@@Z": "?TryCommitPages@bhkThreadMemorySource@@AEAA_NPEAVHeapBlock@@@Z"
-},
 "3": {
 "?Allocate@MemoryManager@f4m_141e22090@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
 "?BaseBlockAllocate@bhkThreadMemorySource@f4m_141e22090@@AEAAPEAX_KAEAH@Z": "?BaseBlockAllocate@bhkThreadMemorySource@@AEAAPEAX_KAEAH@Z",
@@ -21,29 +14,12 @@
 "?UpdateInitState@MemoryManager@f4m_141e22090@@KAXPEADPEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "?blockAllocBatch@bhkThreadMemorySource@f4m_141e22090@@UEAAXPEAPEAXHH@Z": "?blockAllocBatch@bhkThreadMemorySource@@UEAAXPEAPEAXHH@Z"
 },
-"4": {
-"??0bhkThreadMemorySource@f4m_141e21b10@@QEAA@H@Z": "??0bhkThreadMemorySource@@QEAA@H@Z",
-"??_7bhkThreadMemorySource@f4m_141e21b10@@6BIMemoryHeap@1@@": "??_7bhkThreadMemorySource@@6BIMemoryHeap@@@",
-"??_7bhkThreadMemorySource@f4m_141e21b10@@6BhkMemoryAllocator@@@": "??_7bhkThreadMemorySource@@6BhkMemoryAllocator@@@",
-"?AllocNameC@f4m_141e21b10@@3VBSFixedString@@A": "AllocNameC",
-"?ConstructTables@bhkThreadMemorySource@f4m_141e21b10@@AEAAXXZ": "?ConstructTables@bhkThreadMemorySource@@AEAAXXZ",
-"?DAT_1438cc980@f4m_141e21b10@@3PADA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@f4m_141e21b10@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?IMemoryStore_ctor@f4m_141e21b10@@YAXPEAUIMemoryStore@1@@Z": "??0IMemoryStore@@QEAA@XZ",
-"?MemoryManager_SetExternalHavokAllocator@f4m_141e21b10@@YAXPEAVMemoryManager@1@PEAUIMemoryHeap@1@@Z": "?SetExternalHavokAllocator@MemoryManager@@QEAAXPEAVIMemoryHeap@@@Z",
-"?MemoryManager_UpdateInitState@f4m_141e21b10@@YAXPEADPEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z"
-},
 "5": {
 "?BaseBlockAllocate@bhkThreadMemorySource@f4m_141e21e10@@AEAAPEAX_KAEAH@Z": "?BaseBlockAllocate@bhkThreadMemorySource@@AEAAPEAX_KAEAH@Z",
 "?MemoryManager_EnableFailedAlloc@f4m_141e21e10@@YA_N_N@Z": "?EnableFailedAlloc@MemoryManager@@SA_N_N@Z",
 "?MemoryManager_ProcessMemoryProblem@f4m_141e21e10@@YAIPEAVMemoryManager@@PEAVIMemoryHeap@1@HPEA_N_K@Z": "?ProcessMemoryProblem@MemoryManager@@QEAAIPEAVIMemoryHeap@@HPEA_N_K@Z",
 "?MemoryManager_Size@f4m_141e21e10@@YA_KPEBVMemoryManager@@PEBX@Z": "?Size@MemoryManager@@QEBA_KPEBX@Z",
 "?bufAlloc@bhkThreadMemorySource@f4m_141e21e10@@UEAAPEAXAEAH@Z": "?bufAlloc@bhkThreadMemorySource@@UEAAPEAXAEAH@Z"
-},
-"6": {
-"?BaseNonRowBlockFree@bhkThreadMemorySource@f4m_141e22330@@AEAAXPEAX@Z": "?BaseNonRowBlockFree@bhkThreadMemorySource@@AEAAXPEAX@Z",
-"?BaseRowBlockFree@bhkThreadMemorySource@f4m_141e22330@@AEAAXAEAURow@12@PEAX@Z": "?BaseRowBlockFree@bhkThreadMemorySource@@AEAAXAEAURow@1@PEAX@Z",
-"?blockFreeBatch@bhkThreadMemorySource@f4m_141e22330@@UEAAXPEAPEAXHH@Z": "?blockFreeBatch@bhkThreadMemorySource@@UEAAXPEAPEAXHH@Z"
 },
 "7": {
 "?AddFreeBlock@bhkThreadMemorySource@f4m_141e22f10@@AEAAXPEAVHeapBlock@2@_K@Z": "?AddFreeBlock@bhkThreadMemorySource@@AEAAXPEAVHeapBlock@@_K@Z",
@@ -52,12 +28,8 @@
 "?AllocNameC_f@f4m_141e22f10@@3VBSFixedString@@A": "AllocNameC",
 "?AllocNameC_f@f4m_141e24150@@3VBSFixedString@@A": "AllocNameC",
 "?AllocNameC_f@f4m_141e24230@@3ULockStats@1@A": "AllocNameC",
-"?AllocNameC_f@f4m_142b14dd0@@3VBSFixedString@1@A": "AllocNameC",
-"?AllocNameC_f@f4m_142c00aa0@@3DA": "AllocNameC",
 "?Allocate@bhkThreadMemorySource@f4m_141e22640@@UEAAPEAX_KI@Z": "?Allocate@bhkThreadMemorySource@@UEAAPEAX_KI@Z",
 "?BSFixedString_QString@f4m_141e24230@@YAXPEAULockStats@1@@Z": "?QString@BSFixedString@@QEBAPEBDXZ",
-"?BSFixedString_ctor@f4m_142b14dd0@@YAXPEAVBSFixedString@1@PEBD@Z": "??0BSFixedString@@QEAA@PEBD@Z",
-"?BSFixedString_dtor@f4m_142c00aa0@@YAXPEAX@Z": "??1BSFixedString@@QEAA@XZ",
 "?BaseFree@bhkThreadMemorySource@f4m_141e239a0@@AEAAXPEAX_K@Z": "?BaseFree@bhkThreadMemorySource@@AEAAXPEAX_K@Z",
 "?BaseNonRowBlockFree@bhkThreadMemorySource@f4m_141e239a0@@AEAAXPEAX@Z": "?BaseNonRowBlockFree@bhkThreadMemorySource@@AEAAXPEAX@Z",
 "?BaseRowBlockAllocate@bhkThreadMemorySource@f4m_141e23330@@AEAAPEAXAEAURow@12@AEAH_N@Z": "?BaseRowBlockAllocate@bhkThreadMemorySource@@AEAAPEAXAEAURow@1@AEAH_N@Z",
@@ -85,7 +57,6 @@
 "?TryCommitPages@bhkThreadMemorySource@f4m_141e22f10@@AEAA_NPEAVHeapBlock@2@@Z": "?TryCommitPages@bhkThreadMemorySource@@AEAA_NPEAVHeapBlock@@@Z",
 "?TryCommitPages@bhkThreadMemorySource@f4m_141e24150@@QEAA_NPEAVHeapBlock@2@@Z": "?TryCommitPages@bhkThreadMemorySource@@AEAA_NPEAVHeapBlock@@@Z",
 "?TryUseBlockForAllocation@bhkThreadMemorySource@f4m_141e22f10@@AEAA_NPEAVHeapBlock@2@_KH@Z": "?TryUseBlockForAllocation@bhkThreadMemorySource@@AEAA_NPEAVHeapBlock@@_KH@Z",
-"?atexit_f@f4m_142b14dd0@@YAHP6AXXZ@Z": "atexit",
 "?bhkThreadMemorySource_AddFreeBlock@f4m_141e23b80@@YAXPEAUBlockHeap@1@PEAUHeapBlock@1@_K@Z": "?AddFreeBlock@bhkThreadMemorySource@@AEAAXPEAVHeapBlock@@_K@Z",
 "?bhkThreadMemorySource_AllocBlockPage@PageAllocator@f4m_141e24230@@QEAAPEAUPageDescriptor@2@PEAPEAX_N@Z": "?AllocBlockPage@bhkThreadMemorySource@@AEAAPEAUBlockPage@1@AEAPEAD_N@Z",
 "?bhkThreadMemorySource_AttemptMergeAndDecommit@Manager_141e224c0@f4m_141e224c0@@QEAAXXZ": "?AttemptMergeAndDecommit@bhkThreadMemorySource@@QEAAXXZ",
@@ -108,9 +79,6 @@
 "?bhkThreadMemorySource_TryUseBlockForAllocation@f4m_141e23540@@YA_NPEAUSource_141e23540@1@PEAUBlock_141e23540@1@_KH@Z": "?TryUseBlockForAllocation@bhkThreadMemorySource@@AEAA_NPEAVHeapBlock@@_KH@Z",
 "?bhkThreadMemorySource_dtor@f4m_141e248c0@@YAXPEAX@Z": "??1bhkThreadMemorySource@@UEAA@XZ",
 "?bhkThreadMemorySource_scalar_deleting_destructor@f4m_141e248c0@@YAPEAXPEAX@Z": "??_EbhkThreadMemorySource@@UEAAPEAXI@Z",
-"?destroy_AllocNameC@f4m_142b14dd0@@YAXXZ": "`anonymous namespace'::`dynamic atexit destructor for 'AllocNameC''",
-"?destroy_AllocNameC@f4m_142c00aa0@@YAXXZ": "`anonymous namespace'::`dynamic atexit destructor for 'AllocNameC''",
-"?init_AllocNameC@f4m_142b14dd0@@YAXXZ": "`anonymous namespace'::`dynamic initializer for 'AllocNameC''",
 "?pname_2@f4m_141e225c0@@3_KA": "pname",
 "?pname_3@f4m_141e227a0@@3PEBDEB": "pname",
 "DAT_142e9b628": "??_7bhkThreadMemorySource@@6BhkMemoryAllocator@@@",

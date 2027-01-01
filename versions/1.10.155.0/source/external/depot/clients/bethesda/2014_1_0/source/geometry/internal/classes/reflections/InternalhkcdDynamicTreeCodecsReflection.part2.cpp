@@ -243,31 +243,3 @@ void init_hkcdDynamicTreeCodecRawUlongClass()
     hkClass_ctor(hkcdDynamicTreeCodecRawUlongClass_f, "hkcdDynamicTreeCodecRawUlong", hkcdDynamicTreeCodecRawunsignedlongClass_f, 64, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 }   // namespace f4m_142ae96b0
-
-// @f4 0x142ae9700
-// `dynamic initializer for 'hkcdDynamicTreeCodecRawunsignedintClass''   internalhkcddynamictreecodecsreflection.cpp:380
-namespace f4m_142ae9710 {
-extern unsigned char hkcdDynamicTree_CodecRaw_Members[];
-extern unsigned char hkcdDynamicTreeCodecRawunsignedintClass_f[];
-
-void hkClass_ctor(void*, const char*, int, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, int);
-
-void init_hkcdDynamicTreeCodecRawunsignedintClass()
-{
-    hkClass_ctor(hkcdDynamicTreeCodecRawunsignedintClass_f, "hkcdDynamicTreeCodecRawunsignedint", 0, 48, 0, 0, 0, 0, hkcdDynamicTree_CodecRaw_Members, 3, 0, 0, 0, 0);
-}
-}   // namespace f4m_142ae9710
-
-// @f4 0x142ae9760
-// `dynamic initializer for 'hkcdDynamicTreeCodecRawunsignedlongClass''   internalhkcddynamictreecodecsreflection.cpp:434
-namespace f4m_142ae9770 {
-extern unsigned char hkcdDynamicTree_CodecRaw_Members_2[];
-extern unsigned char hkcdDynamicTreeCodecRawunsignedlongClass_f[];
-
-void hkClass_ctor(void*, const char*, int, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, int);
-
-void init_hkcdDynamicTreeCodecRawunsignedlongClass()
-{
-    hkClass_ctor(hkcdDynamicTreeCodecRawunsignedlongClass_f, "hkcdDynamicTreeCodecRawunsignedlong", 0, 64, 0, 0, 0, 0, hkcdDynamicTree_CodecRaw_Members_2, 3, 0, 0, 0, 0);
-}
-}   // namespace f4m_142ae9770

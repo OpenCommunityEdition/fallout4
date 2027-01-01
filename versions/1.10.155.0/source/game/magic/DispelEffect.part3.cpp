@@ -120,18 +120,3 @@ int Ctx::DispelAppropriateEffectsVisitor_op_call(Holder* holder)
     return 1;
 }
 }   // namespace f4m_140c5c810
-
-// @f4 0x142a95ab0
-// `anonymous namespace'::`dynamic initializer for 'dispelRegistrar''   dispeleffect.cpp:42
-namespace f4m_142a95ac0 {
-extern unsigned char DAT_145a6a280[];
-
-void DispelEffect_Instantiate();
-void CheckDispelEffectTarget_f();
-void ActiveEffectFactory_AutoAERegistrar_ctor(void*, uint32_t, void (*)(), int, void (*)());
-
-void init_dispelRegistrar()
-{
-    ActiveEffectFactory_AutoAERegistrar_ctor(DAT_145a6a280, 2, DispelEffect_Instantiate, 0, CheckDispelEffectTarget_f);
-}
-}   // namespace f4m_142a95ac0

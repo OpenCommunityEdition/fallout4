@@ -5,16 +5,29 @@
 #include "gamebryo/corelibs/nimain/bsflattenedbonetree.h"
 #include "gamebryo/corelibs/nimain/bsflattenedbonetree.local.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
+#include "gamebryo/corelibs/nimain/nicollisionobject.h"
 #include "gamebryo/corelibs/nimain/ninode.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/niobjectnet.h"
 #include "gamebryo/corelibs/nimain/nirefobject.h"
 #include "gamebryo/corelibs/nimain/nirtti.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "gamebryo/corelibs/nimain/nitarray.h"
+#include "gamebryo/corelibs/nimain/nitcollection.h"
+#include "gamebryo/corelibs/nimain/nitimecontroller.h"
 
 SettingT<INISettingCollection> bUseFlattenedBoneTree("bUseFlattenedBoneTree:Debug", true);
 
 BSFlattenedBoneTree::FlattenedBone::~FlattenedBone() {
+}
+
+void BSFlattenedBoneTree::FlattenedBone::Clear() {
+    spGBNode = 0;
+    Name = BSFixedString::QEmptyString();
+    uiChildCount = 0;
+    bDeferredAttach = false;
+    iParent = -1;
+    iFirstChild = -1;
 }
 
 namespace {
@@ -32,6 +45,10 @@ bool IsCollapsibleNodeType(const NiAVObject *apObj) {
     if (const_cast<NiAVObject *>(apObj)->IsExactKindOf(&NiNode::ms_RTTI))
         return true;
     return false;
+}
+
+bool CanBeCollapsed(const NiNode &arNode) {
+    return !arNode.GetControllers() && !arNode.GetCollisionObject() && !arNode.GetExtraDataSize();
 }
 
 }  // namespace
@@ -89,6 +106,36 @@ NiNode *BSFlattenedBoneTree::GetBoneNode(int aiBone) const {
     if (bone->spGBNode)
         presult = bone->spGBNode;
     return presult;
+}
+
+NiAVObject *BSFlattenedBoneTree::GetObjectByName(const BSFixedString &arName) {
+    bool bdefer = true;
+    NiNode *presult = 0;
+    int iboneIndex = GetBoneIndex(arName);
+    if (iboneIndex >= 0)
+        presult = GetOrCreateBoneNode(iboneIndex, bdefer);
+    NiAVObject *pboneObj = presult;
+    if (!presult)
+        pboneObj = NiNode::GetObjectByName(arName);
+    return pboneObj;
+}
+
+BSFlattenedBoneTree *BSFlattenedBoneTree::Find(NiAVObject *apRoot, int aDepth) {
+    NiAVObject *pAVObject = 0;
+    if (apRoot) {
+        if (apRoot->IsFinalKindOf(&ms_RTTI)) {
+            pAVObject = apRoot;
+        } else if (aDepth > 0) {
+            NiNode *pnode = apRoot->IsNode();
+            if (pnode) {
+                for (unsigned int i = 0; !pAVObject && i < pnode->GetArrayCount(); ++i) {
+                    NiAVObject *child = pnode->GetAt(i);
+                    pAVObject = Find(child, aDepth - 1);
+                }
+            }
+        }
+    }
+    return static_cast<BSFlattenedBoneTree *>(pAVObject);
 }
 
 bool BSFlattenedBoneTree::RemoveAVObjectFromScenegraph(NiNode *apRoot, NiAVObject *apObject) {

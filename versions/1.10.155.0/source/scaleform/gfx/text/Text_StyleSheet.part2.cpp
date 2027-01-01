@@ -201,71 +201,6 @@ void TargetHashSet::RemoveAlt<Scaleform::GFx::Text::StyleKey >(const Scaleform::
 }
 }   // namespace f4m_1424538a0
 
-// @f4 0x142454980
-// Scaleform::GFx::Text::StyleManager::ClearStyle   text_stylesheet.cpp:1514
-namespace f4m_142454990 {
-namespace Scaleform
-{
-class MemoryHeap
-{
-public:
-    virtual void Slot00(); virtual void Slot01(); virtual void Slot02(); virtual void Slot03();
-    virtual void Slot04(); virtual void Slot05(); virtual void Slot06(); virtual void Slot07();
-    virtual void Slot08(); virtual void Slot09(); virtual void Slot0a(); virtual void Slot0b();
-    virtual void Free(void* p);   // 0x60
-};
-
-extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
-
-class String
-{
-public:
-    struct DataDesc
-    {
-        uint64_t Size;
-        volatile long RefCount;
-    };
-
-    String(const char* pdata, uint64_t len);
-    ~String()
-    {
-        DataDesc* d = (DataDesc*)(HeapTypeBits & ~(uintptr_t)3);
-        long old = _InterlockedExchangeAdd(&d->RefCount, -1);
-        if (old - 1 == 0)
-            Scaleform_Memory_pGlobalHeap->Free(d);
-    }
-
-    uintptr_t HeapTypeBits;
-};
-
-namespace Render { namespace Text {
-class StyleManagerBase
-{
-public:
-    enum KeyType { Key_CodeKey };
-};
-} }
-
-namespace GFx { namespace Text {
-
-class StyleManager : public Render::Text::StyleManagerBase
-{
-public:
-    void ClearStyle(KeyType type, const String& name);
-    void ClearStyle(KeyType type, const char* name, uint64_t len);
-};
-
-// src: PC_PDB_2019 0x142454990
-void StyleManager::ClearStyle(KeyType type, const char* name, uint64_t len)
-{
-    String str(name, len == (uint64_t)-1 ? strlen(name) : len);
-    ClearStyle(type, str);
-}
-
-} }
-}
-}   // namespace f4m_142454990
-
 // @f4 0x142455710
 // Scaleform::GFx::Text::TextStyleParserHandler<wchar_t>::HandleFontFamily   text_stylesheet.cpp:895
 namespace f4m_142455720 {
@@ -426,4 +361,3 @@ namespace Scaleform
     }
 }
 }   // namespace f4m_142455720
-

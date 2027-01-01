@@ -256,62 +256,6 @@ float MovementTweenerAgentFixedDelta_GetTweenerTimeRemaining(MovementTweenerAgen
 }
 }   // namespace f4m_1424f8a80
 
-// @f4 0x142b3a2d0
-// `dynamic initializer for 'IMovementQueryTweenerState::TypeString''   movementtweeneragentfixeddelta.cpp:48
-namespace f4m_142b3a2e0 {
-class BSFixedString;
-
-extern BSFixedString IMovementQueryTweenerState_TypeString;
-extern void BSFixedString_ctor(BSFixedString* value, const char* text);
-extern void destroy_TypeString();
-extern int atexit_f(void (*cleanup)());
-
-void init_TypeString()
-{
-    BSFixedString_ctor(&IMovementQueryTweenerState_TypeString, "Fixed Delta Query Tweener State");
-    atexit_f(destroy_TypeString);
-}
-}   // namespace f4m_142b3a2e0
-
-// @f4 0x142b3a300
-// `dynamic initializer for 'IMovementSetCorrectionData::TypeString''   movementtweeneragentfixeddelta.cpp:47
-namespace f4m_142b3a310 {
-class BSFixedString;
-
-extern BSFixedString IMovementSetCorrectionData_TypeString;
-extern void BSFixedString_ctor(BSFixedString* value, const char* text);
-extern void destroy_TypeString_2();
-extern int atexit_f(void (*cleanup)());
-
-void init_TypeString_2()
-{
-    BSFixedString_ctor(&IMovementSetCorrectionData_TypeString, "Fixed Delta Set Correction Data");
-    atexit_f(destroy_TypeString_2);
-}
-}   // namespace f4m_142b3a310
-
-// @f4 0x142c02630
-// `dynamic atexit destructor for 'IMovementQueryTweenerState::TypeString''
-namespace f4m_142c02640 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char IMovementQueryTweenerState_TypeString;
-void BSFixedString_dtor(void *object);
-
-void destroy_TypeString() { BSFixedString_dtor(&IMovementQueryTweenerState_TypeString); }
-}   // namespace f4m_142c02640
-
-// @f4 0x142c02640
-// `dynamic atexit destructor for 'IMovementSetCorrectionData::TypeString''
-namespace f4m_142c02650 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char IMovementSetCorrectionData_TypeString;
-void BSFixedString_dtor(void *object);
-
-void destroy_TypeString_2() { BSFixedString_dtor(&IMovementSetCorrectionData_TypeString); }
-}   // namespace f4m_142c02650
-
 // @f4 0x142c02650
 // `anonymous namespace'::`dynamic atexit destructor for 'autoRegisterMovementTweenerAgentFixedDelta''
 namespace f4m_142c02660 {

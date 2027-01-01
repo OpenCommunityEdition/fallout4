@@ -7,24 +7,6 @@
 #include "NiPoint3.h"
 #include "Setting.h"
 
-// @f4 0x141cc6680
-// BSFurnitureMarkerUtils::GetFurnitureAnimationFilterTypeFromString   bsfurnituremarker.cpp:42
-namespace f4m_141cc6690 {
-extern uint64_t BSFurnitureMarkerUtils_FurnitureAnimationFilterNames[5];
-
-uint32_t BSFurnitureMarkerUtils_GetFurnitureAnimationFilterTypeFromString(const uint64_t* key)
-{
-    uint32_t i;
-    for (i = 0; i < 5; ++i)
-        if (BSFurnitureMarkerUtils_FurnitureAnimationFilterNames[i] == *key)
-            break;
-    uint32_t result = 0;
-    if (i < 5)
-        result = 1u << i;
-    return result;
-}
-}   // namespace f4m_141cc6690
-
 // @f4 0x141cc67c0
 // BSFurnitureMarker::SaveBinary   bsfurnituremarker.cpp:302
 namespace f4m_141cc67d0 {
@@ -312,24 +294,6 @@ ListOwner* BSFurnitureMarkerNode_FindBSFurnitureMarkerNode(NiObjectNET* object)
 }
 }   // namespace f4m_141cc6d00
 
-// @f4 0x142af4a00
-// `dynamic initializer for 'BSFurnitureMarkerNode::TagS''   bsfurnituremarker.cpp:72
-namespace f4m_142af4a10 {
-class BSFixedString;
-
-extern BSFixedString BSFurnitureMarkerNode_TagS;
-extern BSFixedString* BSFixedString_ctor(BSFixedString* string, const char* text);
-extern int atexit_f(void (*callback)());
-extern void destroy_TagS();
-
-// src: The initializer's string literal supplies the name.
-void InitializeFRNFixedString()
-{
-    BSFixedString_ctor(&BSFurnitureMarkerNode_TagS, "FRN");
-    atexit_f(destroy_TagS);
-}
-}   // namespace f4m_142af4a10
-
 // @f4 0x142af4a30
 // `dynamic initializer for 'BSFurnitureMarkerNode::ms_RTTI''   bsfurnituremarker.cpp:70
 namespace f4m_142af4a40 {
@@ -345,57 +309,3 @@ void init_ms_RTTI()
     NiRTTI_ctor(&BSFurnitureMarkerNode_ms_RTTI, "BSFurnitureMarkerNode", &NiExtraData_ms_RTTI);
 }
 }   // namespace f4m_142af4a40
-
-// @f4 0x142af4a50
-// BSFurnitureMarkerUtils::`dynamic initializer for 'FurnitureAnimationFilterNames''   bsfurnituremarker.cpp:28
-namespace f4m_142af4a60 {
-extern "C" void BSFixedString_ctor_2(void* self);
-extern "C" void BSFurnitureMarkerUtils_destroy_FurnitureAnimationFilterNames();
-extern "C" void atexit_f(void* fn);
-extern "C" uint8_t BSFurnitureMarkerUtils_FurnitureAnimationFilterNames[];
-
-extern "C" void BSFurnitureMarkerUtils_init_FurnitureAnimationFilterNames()
-{
-    uint8_t* p = BSFurnitureMarkerUtils_FurnitureAnimationFilterNames;
-    int32_t count = 4;
-    do {
-        BSFixedString_ctor_2(p);
-        p += 8;
-        --count;
-    } while (count >= 0);
-    atexit_f(reinterpret_cast<void*>(&BSFurnitureMarkerUtils_destroy_FurnitureAnimationFilterNames));
-}
-}   // namespace f4m_142af4a60
-
-// @f4 0x142bfe5c0
-// `dynamic atexit destructor for 'BSFurnitureMarkerNode::TagS''
-namespace f4m_142bfe5d0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char BSFurnitureMarkerNode_TagS;
-void BSFixedString_dtor(void *object);
-
-void destroy_TagS() { BSFixedString_dtor(&BSFurnitureMarkerNode_TagS); }
-}   // namespace f4m_142bfe5d0
-
-// @f4 0x142bfe5d0
-// BSFurnitureMarkerUtils::`dynamic atexit destructor for 'FurnitureAnimationFilterNames''
-namespace f4m_142bfe5e0 {
-// src: reasoned name. An engine string handle (8 bytes).
-struct StringHandle_142bfe5e0 {
-    void* data;
-};
-extern StringHandle_142bfe5e0 BSFurnitureMarkerUtils_FurnitureAnimationFilterNames[5];
-void BSFixedString_dtor(StringHandle_142bfe5e0* string);  // releases a string
-
-// Destroys the 5 strings of the global array at 0x146098d50 at exit, last first.
-void BSFurnitureMarkerUtils_destroy_FurnitureAnimationFilterNames()
-{
-    StringHandle_142bfe5e0* string = BSFurnitureMarkerUtils_FurnitureAnimationFilterNames + 5;
-    int count = 4;
-    do {
-        --string;
-        BSFixedString_dtor(string);
-    } while (--count >= 0);
-}
-}   // namespace f4m_142bfe5e0

@@ -1,7 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BGSTerrainNode.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
-class __declspec(dllexport) BGSDistantObjectBlock;
 class __declspec(dllexport) BGSTerrainManager;
+class __declspec(dllexport) BGSDistantObjectBlock;
 class __declspec(dllexport) BGSDistantTreeBlock;
 class __declspec(dllexport) BGSTerrainNode;
 class __declspec(dllexport) TESWorldSpace;

@@ -819,33 +819,6 @@ void hkClassInit_hkcdStaticTreeDynamicStorage32()
 }
 }   // namespace f4m_142ae8c90
 
-// @f4 0x142ae8ce0
-// `dynamic initializer for 'hkcdStaticTreeDynamicStorage4Class''   internalhkcdstatictreestoragesreflection.cpp:120
-namespace f4m_142ae8cf0 {
-class hkClass;
-class hkClassEnum;
-class hkClassMember;
-class hkCustomAttributes;
-
-extern hkClass hkcdStaticTreeDynamicStorage4Class_f;
-extern const hkClass hkcdStaticTreeDynamicStoragehkcdStaticTreeCodec3Axis4Class_f;
-
-// Constructs an hkClass in place (Havok reflection: name, parent, size, interfaces, enums, members, defaults,
-// attributes, flags, version).
-void hkClass_ctor(hkClass* cls, const char* className, const hkClass* parentClass, int objectSizeInBytes,
-                   const hkClass* const* implementedInterfaces, int numImplementedInterfaces,
-                   const hkClassEnum* declaredEnums, int numDeclaredEnums,
-                   const hkClassMember* declaredMembers, int numDeclaredMembers,
-                   const void* defaults, const hkCustomAttributes* attributes, uint32_t flags, uint32_t version);
-
-// src: string in the exe ("hkcdStaticTreeDynamicStorage4"); named like the bound hkClassInit_ siblings
-void hkClassInit_hkcdStaticTreeDynamicStorage4()
-{
-    hkClass_ctor(&hkcdStaticTreeDynamicStorage4Class_f, "hkcdStaticTreeDynamicStorage4", &hkcdStaticTreeDynamicStoragehkcdStaticTreeCodec3Axis4Class_f, 0x10, 0, 0,
-                  0, 0, 0, 0, 0, 0, 0, 0);
-}
-}   // namespace f4m_142ae8cf0
-
 // @f4 0x142ae8d40
 // `dynamic initializer for 'hkcdStaticTreeDynamicStorage5Class''   internalhkcdstatictreestoragesreflection.cpp:170
 namespace f4m_142ae8d50 {
@@ -899,70 +872,3 @@ void hkClassInit_hkcdStaticTreeDynamicStorage6()
                   0, 0, 0, 0, 0, 0, 0, 0);
 }
 }   // namespace f4m_142ae8db0
-
-// @f4 0x142ae8e00
-// `dynamic initializer for 'hkcdStaticTreeDynamicStoragehkcdStaticTreeCodec3Axis4Class''   internalhkcdstatictreestoragesreflection.cpp:275
-namespace f4m_142ae8e10 {
-extern unsigned char hkcdStaticTreeDynamicStoragehkcdStaticTreeCodec3Axis4_typenameClass_Members[];
-extern unsigned char hkcdStaticTreeDynamicStoragehkcdStaticTreeCodec3Axis4Class_f[];
-
-void hkClass_ctor(void*, const char*, int, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, int);
-
-void init_hkcdStaticTreeDynamicStoragehkcdStaticTreeCodec3Axis4Class()
-{
-    hkClass_ctor(hkcdStaticTreeDynamicStoragehkcdStaticTreeCodec3Axis4Class_f, "hkcdStaticTreeDynamicStoragehkcdStaticTreeCodec3Axis4", 0, 16, 0, 0, 0, 0, hkcdStaticTreeDynamicStoragehkcdStaticTreeCodec3Axis4_typenameClass_Members, 1, 0, 0, 0, 0);
-}
-}   // namespace f4m_142ae8e10
-
-// @f4 0x142ae8e60
-// `dynamic initializer for 'hkcdStaticTreeDynamicStoragehkcdStaticTreeCodec3Axis5Class''   internalhkcdstatictreestoragesreflection.cpp:326
-namespace f4m_142ae8e70 {
-extern unsigned char hkcdStaticTreeDynamicStoragehkcdStaticTreeCodec3Axis5_typenameClass_Members[];
-extern unsigned char hkcdStaticTreeDynamicStoragehkcdStaticTreeCodec3Axis5Class_f[];
-
-void hkClass_ctor(void*, const char*, int, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, int);
-
-void init_hkcdStaticTreeDynamicStoragehkcdStaticTreeCodec3Axis5Class()
-{
-    hkClass_ctor(hkcdStaticTreeDynamicStoragehkcdStaticTreeCodec3Axis5Class_f, "hkcdStaticTreeDynamicStoragehkcdStaticTreeCodec3Axis5", 0, 16, 0, 0, 0, 0, hkcdStaticTreeDynamicStoragehkcdStaticTreeCodec3Axis5_typenameClass_Members, 1, 0, 0, 0, 0);
-}
-}   // namespace f4m_142ae8e70
-
-// @f4 0x142ae8ec0
-// `dynamic initializer for 'hkcdStaticTreeDynamicStoragehkcdStaticTreeCodec3Axis6Class''   internalhkcdstatictreestoragesreflection.cpp:377
-namespace f4m_142ae8ed0 {
-// init_hkcdStaticTreeDynamicStoragehkcdStaticTreeCodec3Axis6Class: static initialiser for the reflection class record of DAT_142e01920.
-
-struct hkClassRecord
-{
-    unsigned char pad00[0x50];
-};
-
-extern unsigned char hkcdStaticTreeDynamicStoragehkcdStaticTreeCodec3Axis6_typenameClass_Members[];
-extern const char DAT_142e01920[];
-extern hkClassRecord hkcdStaticTreeDynamicStoragehkcdStaticTreeCodec3Axis6Class_f;
-
-void hkClass_ctor(hkClassRecord* a_class, const char* a_name, const hkClassRecord* a_parent, int a_objectSize,
-                   const void* a_interfaces, int a_numInterfaces, const void* a_enums, int a_numEnums,
-                   const void* a_members, int a_numMembers, const void* a_defaults, const void* a_attributes,
-                   uint32_t a_flags, int a_version);
-
-void init_hkcdStaticTreeDynamicStoragehkcdStaticTreeCodec3Axis6Class()
-{
-    hkClass_ctor(&hkcdStaticTreeDynamicStoragehkcdStaticTreeCodec3Axis6Class_f, DAT_142e01920, 0, 0x10, 0, 0, 0, 0, hkcdStaticTreeDynamicStoragehkcdStaticTreeCodec3Axis6_typenameClass_Members, 1, 0, 0, 0, 0);
-}
-}   // namespace f4m_142ae8ed0
-
-// @f4 0x142ae8f20
-// `dynamic initializer for 'hkcdStaticTreeDynamicStoragehkcdStaticTreeCodecRawClass''   internalhkcdstatictreestoragesreflection.cpp:428
-namespace f4m_142ae8f30 {
-extern unsigned char hkcdStaticTreeDynamicStoragehkcdStaticTreeCodecRaw_typenameClass_Members[];
-extern unsigned char hkcdStaticTreeDynamicStoragehkcdStaticTreeCodecRawClass_f[];
-
-void hkClass_ctor(void*, const char*, int, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, int);
-
-void init_hkcdStaticTreeDynamicStoragehkcdStaticTreeCodecRawClass()
-{
-    hkClass_ctor(hkcdStaticTreeDynamicStoragehkcdStaticTreeCodecRawClass_f, "hkcdStaticTreeDynamicStoragehkcdStaticTreeCodecRaw", 0, 16, 0, 0, 0, 0, hkcdStaticTreeDynamicStoragehkcdStaticTreeCodecRaw_typenameClass_Members, 1, 0, 0, 0, 0);
-}
-}   // namespace f4m_142ae8f30

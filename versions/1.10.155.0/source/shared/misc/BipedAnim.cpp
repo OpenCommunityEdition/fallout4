@@ -1,4 +1,5 @@
 #include "bsanimation/bsanimationupdatedata.h"
+#include "bscore/bsspinlock.h"
 #include "bscore/bstarray.h"
 #include "bsmain/bsmodeldb.h"
 #include "bsmain/bsnodevisitation.h"
@@ -28,6 +29,7 @@
 #include "shared/extradata/bgsobjectinstanceextra.h"
 #include "shared/extradata/extradatalist.h"
 #include "shared/formcomponents/tesform.h"
+#include "shared/formcomponents/tesformdef.h"
 #include "shared/formcomponents/tesmodel.h"
 #include "shared/misc/bgsdecalmanager.h"
 #include "shared/misc/bipedanim.h"
@@ -37,6 +39,7 @@
 #include "shared/tempeffects/bstempeffect.h"
 #include "shared/tesforms/character/bgsbodypartdefs.h"
 #include "shared/tesforms/character/bgsequipindex.h"
+#include "shared/tesforms/gameplay/bgsdefaultobject.h"
 #include "shared/tesforms/objects/bgsobjectinstance.h"
 #include "shared/tesforms/objects/teslight.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
@@ -49,6 +52,7 @@ namespace { void StripFaceBonesNamesFromSkins(NiNode &arNode); }
 SettingT<GameSettingCollection> fBodyMorphWeaponAdjustMult("fBodyMorphWeaponAdjustMult", 0.5f);
 SettingT<GameSettingCollection> sHandToHandIcon("sHandToHandIcon", "Icons\\Weapons\\HandToHand.dds");
 SettingT<INISettingCollection> bLoadHelmetsInBackground("bLoadHelmetsInBackground:BackgroundLoad", true);
+BSSpinLock sPartsCriticalSection;
 
 namespace {
 
@@ -125,6 +129,8 @@ BSVisit::BSVisitControl RemoveDecalsFunctor::operator()(BSGeometry *apGeometry) 
 
 }  // namespace
 
+BGSDefaultObject AmmoWornKeyword("AmmoWornKeyword_DO", KYWD_ID, "This ammo is worn on the actors body.");
+
 void BipedAnim::RemoveBipedAmmo() {
     if (!bSkipRemovePart)
         RemovePart(&object[40], true);
@@ -140,6 +146,9 @@ const BSExtraData *FindEquippedExtraDataFunctor::QExtraData() const {
 unsigned int FindEquippedExtraDataFunctor::QStackIndex() const {
     return uiStackIndex;
 }
+
+BGSDefaultObject SkipSegmentChecksKeyword("SkipSegmentChecksKeyword_DO", KYWD_ID,
+                                          "This keyword is added to a race to suppress the missing segment data warnings.");
 
 void BipedAnim::HideShowBufferedSkin(NiAVObject *apObj, BIPED_OBJECT aeBipedObject, bool abFirstPerson) {
     if (!apObj)

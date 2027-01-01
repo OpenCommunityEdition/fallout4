@@ -59,21 +59,6 @@ hclBoneSpaceMeshMeshDeformPOperator::hclBoneSpaceMeshMeshDeformPOperator()
 }
 }   // namespace f4m_141df74b0
 
-// @f4 0x142b0b640
-// `dynamic initializer for 'hclBoneSpaceMeshMeshDeformPOperatorClass''   hclbonespacemeshmeshdeformpoperatorreflection.cpp:62
-namespace f4m_142b0b650 {
-extern const char hclBoneSpaceMeshMeshDeformPOperatorClass_Members[];
-extern unsigned char hclBoneSpaceMeshMeshDeformOperatorClass[];
-extern unsigned char hclBoneSpaceMeshMeshDeformPOperatorClass_f[];
-
-void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, const char*, uint32_t, int64_t, int64_t, int, uint32_t);
-
-void init_hclBoneSpaceMeshMeshDeformPOperatorClass()
-{
-    hkClass_ctor(hclBoneSpaceMeshMeshDeformPOperatorClass_f, "hclBoneSpaceMeshMeshDeformPOperator", hclBoneSpaceMeshMeshDeformOperatorClass, 184, 0, 0, 0, 0, hclBoneSpaceMeshMeshDeformPOperatorClass_Members, 2, 0, 0, 0, 1);
-}
-}   // namespace f4m_142b0b650
-
 // @f4 0x142b0b6b0
 // `dynamic initializer for 'hclBoneSpaceMeshMeshDeformPOperatorTypeInfo''   hclbonespacemeshmeshdeformpoperatorreflection.cpp:104
 namespace f4m_142b0b6c0 {

@@ -9,6 +9,7 @@
 #include "gamebryo/corelibs/nimain/nirtti.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
+#include "gamebryo/corelibs/nisystem/nibinarystream.h"
 
 #undef BS_FILE
 #define BS_FILE "bhkRagdollTemplate.cpp"
@@ -58,6 +59,21 @@ NiObject *bhkRagdollTemplate::CreateClone(NiCloningProcess &arCloningProcess) {
 
 void bhkRagdollTemplate::CopyMembers(bhkRagdollTemplate *pDest, NiCloningProcess &arCloneData) {
     NiExtraData::CopyMembers(pDest, arCloneData);
+}
+
+void bhkRagdollTemplate::LoadBinary(NiStream &arStream) {
+    NiExtraData::LoadBinary(arStream);
+    int iValue = 0;
+    NiStreamLoadBinary(arStream, iValue);
+    RagdollTemplateA.SetSize(iValue);
+    bool bResult = iValue < 0 || iValue > 0;
+    if (bResult) {
+        unsigned int uiValue = 0;
+        do {
+            arStream.ReadLinkID();
+            ++uiValue;
+        } while (uiValue < iValue);
+    }
 }
 
 namespace CreateNS_bhkRagdollTemplate {

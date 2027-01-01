@@ -1,17 +1,9 @@
 {
 "2": {
 "?DAT_145c0ad30@f4m_141c2d860@@3PAP6AXMPEBUColorKey@1@0AEAUKeyColor@1@@ZA": "?ms_interps@NiAnimationKey@@1PAP6AXMPEBV1@0PEAX@ZA+0x90",
-"?Equal@NiAnimationKey@f4m_141c2d7e0@@KA_NAEBV12@0@Z": "?Equal@NiAnimationKey@@KA_NAEBV1@0@Z",
-"?Equal@NiColorKey@f4m_141c2d7e0@@KA_NAEBVNiAnimationKey@2@0@Z": "?Equal@NiColorKey@@KA_NAEBVNiAnimationKey@@0@Z",
-"?GenInterp@NiColorKey@f4m_141c2da80@@SA?AVNiColorA@2@MPEAV12@W4KeyType@NiAnimationKey@2@IAEAIE@Z": "?GenInterp@NiColorKey@@SA?AVNiColorA@@MPEAV1@W4KeyType@NiAnimationKey@@IAEAIE@Z",
-"?GenInterpDefault@NiColorKey@f4m_141c2da80@@KA?AVNiColorA@2@MPEAV12@W4KeyType@NiAnimationKey@2@IE@Z": "?GenInterpDefault@NiColorKey@@KA?AVNiColorA@@MPEAV1@W4KeyType@NiAnimationKey@@IE@Z",
-"?NiColorKey_GenInterp@f4m_141c2d860@@YA?AUKeyColor@1@MPEBUColorKey@1@HIAEAIE@Z": "?GenInterp@NiColorKey@@SA?AVNiColorA@@MPEAV1@W4KeyType@NiAnimationKey@@IAEAIE@Z",
-"?NiColorKey_ms_kDefault@f4m_141c2da80@@3VNiColorA@1@A": "?ms_kDefault@NiColorKey@@1VNiColorA@@A"
+"?NiColorKey_GenInterp@f4m_141c2d860@@YA?AUKeyColor@1@MPEBUColorKey@1@HIAEAIE@Z": "?GenInterp@NiColorKey@@SA?AVNiColorA@@MPEAV1@W4KeyType@NiAnimationKey@@IAEAIE@Z"
 },
 "3": {
-"?DAT_143848cb4@f4m_142af1230@@3HA": "?BLACK@NiColorA@@2V1@B+0x4",
-"?DAT_143848cb8@f4m_142af1230@@3HA": "?BLACK@NiColorA@@2V1@B+0x8",
-"?DAT_143848cbc@f4m_142af1230@@3HA": "?BLACK@NiColorA@@2V1@B+0xc",
 "?DAT_145c0aaf0@f4m_141c2d620@@3_KA": "?ms_loaders@NiAnimationKey@@1PAP6APEAV1@AEAVNiStream@@I@ZA+0x90",
 "?DAT_145c0ac10@f4m_141c2d620@@3_KA": "?ms_curves@NiAnimationKey@@1PAP6AMPEAV1@I@ZA+0x90",
 "?DAT_145c0ad30@f4m_141c2d620@@3_KA": "?ms_interps@NiAnimationKey@@1PAP6AXMPEBV1@0PEAX@ZA+0x90",
@@ -25,10 +17,6 @@
 "?DAT_145c0b630@f4m_141c2d620@@3_KA": "?ms_saves@NiAnimationKey@@1PAP6AXAEAVNiStream@@PEAV1@I@ZA+0x90",
 "?DAT_145c0b750@f4m_141c2d620@@3_KA": "?ms_fillderived@NiAnimationKey@@1PAP6AXPEAV1@IE@ZA+0x90",
 "?DAT_145c0b7f2@f4m_141c2d620@@3EA": "?ms_keysizes@NiAnimationKey@@1PAEA+0x12",
-"?DAT_145c0b844@f4m_142af1230@@3HA": "?ms_kDefault@NiColorKey@@1VNiColorA@@A+0x4",
-"?DAT_145c0b848@f4m_142af1230@@3HA": "?ms_kDefault@NiColorKey@@1VNiColorA@@A+0x8",
-"?DAT_145c0b84c@f4m_142af1230@@3HA": "?ms_kDefault@NiColorKey@@1VNiColorA@@A+0xc",
-"?NiColorA_BLACK@f4m_142af1230@@3HA": "?BLACK@NiColorA@@2V1@B",
 "?NiColorKey_Copy@f4m_141c2d620@@3PAEA": "?Copy@NiColorKey@@KAXPEAVNiAnimationKey@@PEBV2@@Z",
 "?NiColorKey_CreateArray@f4m_141c2d620@@3PAEA": "?CreateArray@NiColorKey@@KAPEAVNiAnimationKey@@I@Z",
 "?NiColorKey_CreateFromStream@f4m_141c2d620@@3PAEA": "?CreateFromStream@NiColorKey@@KAPEAVNiAnimationKey@@AEAVNiStream@@I@Z",
@@ -38,10 +26,8 @@
 "?NiColorKey_RegisterLoader@f4m_141c2d620@@YAIXZ": "?RegisterLoader@NiColorKey@@SAHXZ",
 "?NiColorKey_RegisterLoader@f4m_142af1270@@YAIXZ": "?RegisterLoader@NiColorKey@@SAHXZ",
 "?NiColorKey_SaveToStream@f4m_141c2d620@@3PAEA": "?SaveToStream@NiColorKey@@KAXAEAVNiStream@@PEAVNiAnimationKey@@I@Z",
-"?NiColorKey_ms_kDefault@f4m_142af1230@@3HA": "?ms_kDefault@NiColorKey@@1VNiColorA@@A",
 "?NiColorKeyautoloaderresult@f4m_142af1270@@3IA": "?NiColorKeyautoloaderresult@@3HA",
 "?bRegistered@f4m_141c2d620@@3EA": "bRegistered",
-"?init_ms_kDefault@f4m_142af1230@@YAHXZ": "`dynamic initializer for 'NiColorKey::ms_kDefault''",
 "?init_theNiColorKeyautoloader@f4m_142af1270@@YAXXZ": "`dynamic initializer for 'theNiColorKeyautoloader''",
 "__ImageBase": "_sub_140000000"
 }

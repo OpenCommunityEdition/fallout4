@@ -5,15 +5,9 @@
 "3": {
 "?BGSLoadFormData_SkipData@FUN_140d06410_Object@f4m_140d06410@@QEBAXPEAXH@Z": "?SkipData@BGSLoadFormData@@QEAAXPEAVBGSSaveLoadFile@@I@Z",
 "?BGSSaveLoadFile_SeekCurrent@f4m_140d06410@@YAXPEAXH@Z": "?SeekCurrent@BGSSaveLoadFile@@QEAAXH@Z",
-"?GetActor@BGSLoadFormData@f4m_140d064c0@@QEAAPEAVActor@2@XZ": "?GetActor@BGSLoadFormData@@QEAAPEAVActor@@XZ",
-"?GetForm@BGSLoadFormData@f4m_140d06430@@QEAAPEAVTESForm@2@XZ": "?GetForm@BGSLoadFormData@@QEAAPEAVTESForm@@XZ",
-"?GetFormByNumericID@TESForm@f4m_140d06430@@SAPEAV12@I@Z": "?GetFormByNumericID@TESForm@@SAPEAV1@I@Z",
-"?GetFormByNumericID@TESForm@f4m_140d06470@@SAPEAV12@I@Z": "?GetFormByNumericID@TESForm@@SAPEAV1@I@Z",
 "?GetNumericID@BGSNumericIDIndex@f4m_140d06370@@QEAAIXZ": "?GetNumericID@BGSNumericIDIndex@@QEAAIXZ",
-"?GetReference@BGSLoadFormData@f4m_140d06470@@QEAAPEAVTESObjectREFR@2@XZ": "?GetReference@BGSLoadFormData@@QEAAPEAVTESObjectREFR@@XZ",
 "?LoadGameSizeFromFile@f4m_140d06370@@YAIPEAVBGSSaveLoadFile@1@AEAIW4SIZE_TYPE@1@@Z": "?LoadGameSizeFromFile@@YAIPEAVBGSSaveLoadFile@@AEAIW4SIZE_TYPE@@@Z",
 "?LoadHeader@BGSLoadFormData@f4m_140d06370@@QEAAXPEAVBGSSaveLoadFile@2@@Z": "?LoadHeader@BGSLoadFormData@@QEAAXPEAVBGSSaveLoadFile@@@Z",
-"?Read@BGSSaveLoadFile@f4m_140d06370@@QEAA_KPEAX_K@Z": "?Read@BGSSaveLoadFile@@QEAA_KPEAX_K@Z",
-"?TESForm_GetFormByNumericID@f4m_140d064c0@@YAPEAVTESForm@1@I@Z": "?GetFormByNumericID@TESForm@@SAPEAV1@I@Z"
+"?Read@BGSSaveLoadFile@f4m_140d06370@@QEAA_KPEAX_K@Z": "?Read@BGSSaveLoadFile@@QEAA_KPEAX_K@Z"
 }
 }

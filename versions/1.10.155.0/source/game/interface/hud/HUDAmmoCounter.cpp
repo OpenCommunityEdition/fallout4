@@ -2,6 +2,7 @@
 #include "bscore/bsstring.h"
 #include "bscore/bstglobalevent.h"
 #include "bsmain/xinisetting.h"
+#include "game/debug/overlay/hudmenuoverlay.h"
 #include "game/interface/hud/hudammocounter.h"
 #include "game/interface/hud/hudevents.h"
 #include "game/interface/hud/hudmodes.h"

@@ -31,6 +31,8 @@ void QueuedSubBehaviorHandles::DoClearHandles() {}
 
 }  // namespace
 
+BSSubBehaviorGraphSingletonData::~BSSubBehaviorGraphSingletonData() {}
+
 void BSSubBehaviorGraphSingletonData::CancelSingletonDataTask() {
     pIOManager->CancelTask(this, 0);
 }
@@ -51,6 +53,11 @@ const char *BSSubBehaviorGraphSingletonDataQueuePolicy::QName() {
 }  // namespace
 
 void BSSubBehaviorGraphSingletonDataAddToDeferredDeleterTask::Finish() {}
+
+BSSubBehaviorGraphSingleton::BSSubBehaviorGraphSingleton() : SubBehaviorIDSetA(127) {
+    for (unsigned char uc = 1; uc < 128; ++uc)
+        SubBehaviorIDSetA.Add(uc);
+}
 
 BSSubBehaviorGraphSingleton::~BSSubBehaviorGraphSingleton() {}
 

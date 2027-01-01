@@ -4,15 +4,14 @@
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/source/cloth/cloth/buffer/usage/hclbufferusage.h"
 #include "havok/source/cloth/cloth/cloth/hclclothinstance.h"
-#include "havok/source/cloth/cloth/operator/hcloperator.h"
-#include "havok/source/cloth/cloth/operator/hcloperatortype.h"
-#include "havok/source/common/base/container/array/hkarray.h"
 
-hclObjectSpaceSkinPNTOperator::hclObjectSpaceSkinPNTOperator() : hclObjectSpaceSkinOperator(HCL_OPERATOR_OBJECTSPACE_SKIN_PNT) {
+hclObjectSpaceSkinPNTOperator::hclObjectSpaceSkinPNTOperator() :
+    hclObjectSpaceSkinOperator(HCL_OPERATOR_OBJECTSPACE_SKIN_PNT) {
     m_name = "Object-Space Skin Operator (PNT)";
 }
 
-hclObjectSpaceSkinPNTOperator::~hclObjectSpaceSkinPNTOperator() {}
+hclObjectSpaceSkinPNTOperator::~hclObjectSpaceSkinPNTOperator() {
+}
 
 unsigned int hclObjectSpaceSkinPNTOperator::spuElfsSupported() const {
     return 1;

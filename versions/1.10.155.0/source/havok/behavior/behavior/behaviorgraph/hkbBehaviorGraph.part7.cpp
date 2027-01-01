@@ -95,27 +95,3 @@ void hkbBehaviorGraph::handleEvents(const hkbContext &context, hkbEventQueue &ev
   hkMonitorStream::getInstance().timer(DAT_142c630d0);
 }
 }   // namespace f4m_14173ca50
-
-// @f4 0x14173cf50
-// hkbBehaviorGraph::getMirroredExternalEventId   hkbbehaviorgraph.cpp:1666
-namespace f4m_14173cf60 {
-// hkbBehaviorGraph stand-in: only the three offsets used by this getter are
-// named; everything before the mirrored-id array is opaque padding.
-struct hkbBehaviorGraph {
-    unsigned char pad00[0xa8];    // +0x00 .. +0xa7
-    int* m_mirroredExternalIdMap; // +0xa8
-    int m_mirroredExternalIdCount; // +0xb0
-    unsigned char padB4[0x1c];    // +0xb4 .. +0xcf
-    hkbBehaviorGraph* m_template; // +0xd0
-};
-
-// src: PC_PDB_2019 0x14173cf60
-int hkbBehaviorGraph_getMirroredExternalEventId(const hkbBehaviorGraph* self, int externalEventId)
-{
-    const hkbBehaviorGraph* graph = self->m_template != 0 ? self->m_template : self;
-    if (graph->m_mirroredExternalIdCount != 0) {
-        return graph->m_mirroredExternalIdMap[externalEventId];
-    }
-    return externalEventId;
-}
-}   // namespace f4m_14173cf60

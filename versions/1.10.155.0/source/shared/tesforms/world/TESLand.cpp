@@ -466,6 +466,12 @@ bool TESObjectLAND::GetLandColor(const COORD_DATA &cdata, NiColorA &color) {
     return true;
 }
 
+namespace {
+
+BSSpinLock LoadedLandDataCacheLock;
+
+}  // namespace
+
 TESObjectLAND::LoadedLandData *TESObjectLAND::LoadedLandData::Request() {
     LoadedLandData *preturn = 0;
     {

@@ -1,8 +1,0 @@
-{
-"2": {
-"?BSGFxEventBuffer_GetCharEvent@Owner_14211ce20@f4m_14211ce20@@QEAAPEAUEntry_14211ce20@2@IE@Z": "?GetCharEvent@BSGFxEventBuffer@@QEAAPEAVCharEvent@GFx@Scaleform@@KE@Z",
-"?BSGFxEventBuffer_GetGamePadAnalogEvent@Owner_14211cf20@f4m_14211cf20@@QEAAPEAUEntry_14211cf20@2@HMM@Z": "?GetGamePadAnalogEvent@BSGFxEventBuffer@@QEAAPEAVGamePadAnalogEvent@GFx@Scaleform@@W4PadKeyCode@4@MM@Z",
-"?BSGFxEventBuffer_GetKeyEvent@EntryTable_14211cda0@f4m_14211cda0@@QEAAPEAUEntry_14211cda0@2@IIEIE@Z": "?GetKeyEvent@BSGFxEventBuffer@@QEAAPEAVKeyEvent@GFx@Scaleform@@W4EventType@Event@34@W4Code@Key@4@EKE@Z",
-"?BSGFxEventBuffer_GetMouseEvent@Owner_14211ce70@f4m_14211ce70@@QEAAPEAUEntry_14211ce70@2@HIHHMI@Z": "?GetMouseEvent@BSGFxEventBuffer@@QEAAPEAVMouseEvent@GFx@Scaleform@@W4EventType@Event@34@IHHMI@Z"
-}
-}

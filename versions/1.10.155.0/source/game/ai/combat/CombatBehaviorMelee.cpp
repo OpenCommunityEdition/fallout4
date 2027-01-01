@@ -41,6 +41,10 @@ void CombatAttackData::SetAnimationData(float afAttackTime, float afAttackDistan
     AttackTranslation = arAttackTranslation;
 }
 
+void CombatAttackData::Executed() {
+    RecoveryTimer.Reset(pAttackData->QRecoveryTime());
+}
+
 bool CombatAttackData::IsDirectionalAttack() const {
     return 0.0f != pAttackData->QAttackAngle();
 }

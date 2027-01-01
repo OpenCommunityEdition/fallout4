@@ -594,22 +594,6 @@ void init_MaxKeyValue_5()
 }
 }   // namespace f4m_142a63db0
 
-// @f4 0x142a63db0
-// `dynamic initializer for 'BSTempEffectDebris::ms_RTTI''   bstempeffectdebris.cpp:60
-namespace f4m_142a63dc0 {
-struct TypeRegistration;
-struct TypeInfo;
-extern TypeRegistration BSTempEffectDebris_ms_RTTI;
-extern TypeInfo BSTempEffect_ms_RTTI;
-void NiRTTI_ctor(TypeRegistration* registration, const char* name, TypeInfo* info);
-
-// Registers the BSTempEffectDebris type by name.  src: STRING "BSTempEffectDebris"
-void init_ms_RTTI()
-{
-    NiRTTI_ctor(&BSTempEffectDebris_ms_RTTI, "BSTempEffectDebris", &BSTempEffect_ms_RTTI);
-}
-}   // namespace f4m_142a63dc0
-
 // @f4 0x142bbd2b0
 // `dynamic atexit destructor for 'BSTempEffectDebris::DebrisLimitList''
 namespace f4m_142bbd2c0 {

@@ -1,7 +1,10 @@
+#include <intrin.h>
 #include "bscore/bsnonreentrantspinlock.h"
 #include "bscore/bssmallblockallocator.h"
 #include "bscore/memorycontexttracker.h"
 #include "bscore/memorydefs.h"
+#include "bscore/memorymanager.h"
+#include "bsgraphics/bsgraphicsrenderer.h"
 #include "bsgraphics/bsgraphicsresourcecache.h"
 #include "bsmain/xinisetting.h"
 #include "bsshader/bslight.h"
@@ -11,13 +14,26 @@
 #include "bsshader/debrisinstancegroup.h"
 #include "gamebryo/corelibs/nimain/bsgeometry.h"
 #include "gamebryo/corelibs/nimain/nialphaproperty.h"
+#include "gamebryo/corelibs/nimain/nirefobject.h"
+#include "gamebryo/corelibs/nimain/nismartpointer.h"
 
+namespace { BSLight **AllocateLightArray(unsigned int aCount); }
+namespace { extern BSSmallBlockAllocatorUtil::TLockingUserPool<32, BSGraphics::ResourceCacheAllocator, BSNonReentrantSpinLock> *pLightArrayCacheAlloc; }
+namespace BSGraphics { extern BSGraphics::Renderer gRenderer; }
 namespace { extern BSSmallBlockAllocatorUtil::TLockingUserPool<88, BSGraphics::ResourceCacheAllocator, BSNonReentrantSpinLock> *pRenderPassCacheAlloc; }
 extern MEM_CONTEXT etMemContextS;
 
 namespace {
 
 SettingT<INISettingCollection> iRenderPassCacheSize("iRenderPassCacheSize:Display", 5120);
+
+void DeallocateLightArray(BSLight **appLights, unsigned int aCount) {
+    if (aCount <= 4) {
+        pLightArrayCacheAlloc->Deallocate(appLights);
+        return;
+    }
+    delete[] appLights;
+}
 
 }  // namespace
 
@@ -78,8 +94,63 @@ void BSRenderPass::Set(BSShader *apShader, BSShaderProperty *apShaderProperty, B
     bFirstPerson = false;
 }
 
+void BSRenderPass::SetLights(unsigned char aucNumLights, BSLight **appSceneLights) {
+    BSLight **sceneLights = ppSceneLights;
+    bool bResult = sceneLights && aucNumLights > ucNumLights;
+    if (bResult) {
+        if (ucNumLights <= 4)
+            pLightArrayCacheAlloc->Deallocate(sceneLights);
+        else
+            delete[] sceneLights;
+        ppSceneLights = 0;
+    }
+    if (!ppSceneLights && aucNumLights)
+        ppSceneLights = AllocateLightArray(aucNumLights);
+    ucNumLights = aucNumLights;
+    for (unsigned char i = 0; i < aucNumLights; ++i)
+        ppSceneLights[i] = appSceneLights[i];
+}
+
+BSRenderPass::~BSRenderPass() {
+    BSLight **pData;
+    char *pcString;
+    BSLight **t = ppSceneLights;
+    uiPassEnum = 0;
+    if (t) {
+        if (ucNumLights <= 4)
+            pLightArrayCacheAlloc->Deallocate(t);
+        else
+            delete[] t;
+        pData = t;
+    } else {
+        pData = 0;
+    }
+    char *otherT = pCommandBuffer;
+    ppSceneLights = 0;
+    ucExtraParam = 0;
+    if (otherT) {
+        BSGraphics::gRenderer.CleanupCommandBuffer(otherT);
+        char *newT = pCommandBuffer;
+        delete[] newT;
+        pcString = newT;
+    } else {
+        pcString = reinterpret_cast<char *>(pData);
+    }
+    pCommandBuffer = 0;
+}
+
 void BSRenderPass::SetNext(BSRenderPass *apPass) {
     if (apPass)
         apPass->pNext = pNext;
     pNext = apPass;
+}
+
+void BSRenderPass::EnableBatchAllocMode(bool abEnable) {
+    if (abEnable) {
+        pRenderPassCacheAlloc->EnableBatchMode();
+        pLightArrayCacheAlloc->EnableBatchMode();
+    } else {
+        pLightArrayCacheAlloc->DisableBatchMode();
+        pRenderPassCacheAlloc->DisableBatchMode();
+    }
 }

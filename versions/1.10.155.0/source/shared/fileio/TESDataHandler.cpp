@@ -14,6 +14,7 @@
 #include "bscore/win32/bsstring_win32.h"
 #include "bsmain/bspointerhandle.h"
 #include "bsmain/bspointerhandlemanager.h"
+#include "bsmain/setting.h"
 #include "bsmain/xinisetting.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bsjobs.h"
@@ -33,6 +34,8 @@
 #include "shared/misc/handlemanager.h"
 #include "shared/misc/xgamesetting.h"
 #include "shared/pathfinding/navmeshinfo/navmeshinfomap.h"
+#include "shared/sharedenums.h"
+#include "shared/tesforms/gameplay/bgsdefaultobject.h"
 #include "shared/tesforms/objects/bgsaddonnode.h"
 #include "shared/tesforms/world/tesobjectcell.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
@@ -55,9 +58,21 @@ SettingT<INISettingCollection> sResourcePrefixList("sResourcePrefixList:Archive"
     "TEXTURES\\, MESHES\\, FACEGEN\\, INTERFACE\\ , MUSIC\\, SOUND\\, SCRIPTS\\, MAXHEIGHTS\\, VIS\\, GRASS\\, STRINGS\\, MATERIALS\\, LODSETTINGS\\, MISC\\, SHADERSFX\\, PROGRAMS\\");
 
 SettingT<INISettingCollection> sDLCDefaultVoiceSuffix("sDLCDefaultVoiceSuffix:Archive", "en");
+BGSDefaultObject CookingMenuCraftingLoopSound_DO("CraftingLoopSound_Cooking_DO", SNDR_ID, "Loop played while cooking a recipe.");
+BGSDefaultObject ChemlabMenuCraftingLoopSound_DO("CraftingLoopSound_Chemlab_DO", SNDR_ID, "Loop played while cooking a recipe.");
+
+BGSDefaultObject ExamineMenuCraftingLoopSound_DO("CraftingLoopSound_Examine_DO", SNDR_ID,
+                                                 "Loop played while crafting a mod via the examine menu.");
+
+BGSDefaultObject VendorKeywordLinkedRefFormList("VendorKeywordLinkedRefFormList", FLST_ID,
+                                                "Formlist of keywords used to find a ref's vendor chests.");
+
 SettingT<INISettingCollection> bDisableDuplicateReferenceCheck_G("bDisableDuplicateReferenceCheck:General", true);
 SettingT<INISettingCollection> sLocalMasterPath("sLocalMasterPath:General", "Data\\");
 SettingT<INISettingCollection> sLocalSavePath("sLocalSavePath:General", "Saves\\");
+SettingT<INISettingCollection> bLoadTheMap("bCreate Maps Enable:General", false);
+SettingT<INISettingCollection> sMasterMismatch("sMasterMismatchWarning:GeneralWarnings", "One of the files that \"%s\" is dependent on has changed since the last save.");
+SettingT<INISettingCollection> sGMMismatch("sGeneralMasterMismatchWarning:GeneralWarnings", "One or more plugins could not find the correct versions of the master files they depend on. Errors may occur during load or game play. Check the \"Warnings.txt\" file for more information.\r\n");
 SettingT<INISettingCollection> bFileSkipModelChecks("bFileSkipModelChecks:TestAllCells", false);
 SettingT<INISettingCollection> bFileCheckModelCollision("bFileCheckModelCollision:TestAllCells", false);
 SettingT<INISettingCollection> bFileGoneMessage("bFileGoneMessage:TestAllCells", true);
@@ -368,6 +383,21 @@ BSContainer::ForEachResult ObstacleRemover::operator()(TESObjectCELL &arCell) co
 }
 
 }  // namespace
+
+#ifdef BETAVERSION
+void TESDataHandler::SetDeferredHotLoadPluginName(const char *apPluginName) {
+    strcpy_s(cDeferredHotLoadPluginName, 260, apPluginName);
+}
+
+void TESDataHandler::UpdateDeferredHotLoading() {
+    if (cDeferredHotLoadPluginName[0] != 0) {
+        HotLoadPlugin(cDeferredHotLoadPluginName);
+        cDeferredHotLoadPluginName[0] = 0;
+    }
+}
+#endif
+
+SettingT<INISettingCollection> bKeepPlugin("bKeepPluginWhenMerging:General", false);
 
 TESForm *TESDataHandler::CreateFormOfType(ENUM_FORM_ID aType) {
     AutoMemContext tempMemContext82(MC_GAME_FORMS, false, __FILE__, __LINE__);

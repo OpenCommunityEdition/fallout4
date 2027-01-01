@@ -8,15 +8,7 @@
 "ISQRT_ADDITIVE_CONSTANT_f": "ISQRT_ADDITIVE_CONSTANT",
 "ISQRT_FACTOR_f": "ISQRT_FACTOR"
 },
-"3": {
-"??0BSFixedString@f4m_141c76ee0@@QEAA@PEBD@Z": "??0BSFixedString@@QEAA@PEBD@Z",
-"??1BSFixedString@f4m_141c76ee0@@QEAA@XZ": "??1BSFixedString@@QEAA@XZ",
-"?DAT_142e2bee8@f4m_141c76ee0@@3PAPEAXA": "??_7NiPSysPositionModifier@@6B@",
-"?NiPSysModifier_ctor@f4m_141c76ee0@@YAXPEAUObject@1@AEBVBSFixedString@1@I@Z": "??0NiPSysModifier@@IEAA@AEBVBSFixedString@@I@Z",
-"?NiPSysPositionModifier_ctor@f4m_141c76ee0@@YAPEAUObject@1@PEAU21@PEBD@Z": "??0NiPSysPositionModifier@@QEAA@PEBD@Z"
-},
 "4": {
-"?Create_NiPSysPositionModifier_141c76e30@f4m_141c76e30@@YAPEAXXZ": "?CreateObject@NiPSysPositionModifier@@SAPEAVNiObject@@XZ",
 "?NiPSysModifier_ms_RTTI@f4m_142af3b00@@3UTypeInfo@1@A": "?ms_RTTI@NiPSysModifier@@2VNiRTTI@@B",
 "?NiPSysPositionModifier_Update@f4m_141c76f30@@YA_NPEAXMPEAUMotionSource@1@PEAUVector3@1@@Z": "?Update@NiPSysPositionModifier@@UEAA_NMPEAVNiPSysData@@PEAVNiPoint3@@1PEAVNiColorA@@@Z",
 "?NiPSysPositionModifier_ms_RTTI@f4m_142af3b00@@3UTypeRegistration@1@A": "?ms_RTTI@NiPSysPositionModifier@@2VNiRTTI@@B",

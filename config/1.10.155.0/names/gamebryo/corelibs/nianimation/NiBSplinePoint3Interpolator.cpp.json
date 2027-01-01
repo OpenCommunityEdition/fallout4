@@ -1,8 +1,6 @@
 {
 "2": {
 "?NiBSplineData_GetValueDegree3@Spline@f4m_141c38fa0@@QEAAXMPEAUPoint@2@HPEAXI@Z": "?GetValueDegree3@NiBSplineData@@QEBAXMPEAMIPEAVNiBSplineBasisData@@I@Z",
-"?NiBSplineInterpolator_IsEqual@NiBSplineInterpolator@f4m_141c38dd0@@QEAA_NPEAVNiObject@@@Z": "?IsEqual@NiBSplineInterpolator@@UEAA_NPEAVNiObject@@@Z",
-"?NiBSplinePoint3Interpolator_IsEqual@NiBSplinePoint3Interpolator@f4m_141c38dd0@@QEAA_NPEAVNiObject@@@Z": "?IsEqual@NiBSplinePoint3Interpolator@@UEAA_NPEAVNiObject@@@Z",
 "?NiBSplinePoint3Interpolator_Update@Interpolator@f4m_141c38fa0@@QEAA_NMPEAXPEAUPoint@2@@Z": "?Update@NiBSplinePoint3Interpolator@@UEAA_NMPEAVNiObjectNET@@AEAVNiPoint3@@@Z"
 },
 "3": {
@@ -24,10 +22,8 @@
 "?DAT_1438cc980@f4m_141c38e40@@3PADA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
 "?DAT_1438cce00@f4m_141c38e40@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
 "?NiBSplineInterpolator_ms_RTTI@f4m_142af1720@@3UTypeInfo@1@A": "?ms_RTTI@NiBSplineInterpolator@@2VNiRTTI@@B",
-"?NiBSplinePoint3Interpolator_GetChannelPosed@f4m_141c39130@@YA_NPEAUObject@1@G@Z": "?GetChannelPosed@NiBSplinePoint3Interpolator@@UEBA_NG@Z",
 "?NiBSplinePoint3Interpolator_GetDegree@f4m_141c39110@@YAIPEAXG@Z": "?GetDegree@NiBSplinePoint3Interpolator@@UEBAIG@Z",
 "?NiBSplinePoint3Interpolator_GetDimension@f4m_141c390f0@@YAIPEAXG@Z": "?GetDimension@NiBSplinePoint3Interpolator@@UEBAIG@Z",
-"?NiBSplinePoint3Interpolator_SetPoseValue@Holder_141c39090@f4m_141c39090@@QEAAXPEBUVec3_141c39090@2@@Z": "?SetPoseValue@NiBSplinePoint3Interpolator@@QEAAXAEAVNiPoint3@@@Z",
 "?NiBSplinePoint3Interpolator_ms_RTTI@f4m_142af1720@@3UTypeRegistration@1@A": "?ms_RTTI@NiBSplinePoint3Interpolator@@2VNiRTTI@@B",
 "?NiRTTI_ctor@f4m_142af1720@@YAXPEAUTypeRegistration@1@PEBDPEAUTypeInfo@1@@Z": "??0NiRTTI@@QEAA@PEBDPEBV0@@Z",
 "?UpdateInitState@MemoryManager@f4m_141c38e40@@KAXPEADPEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",

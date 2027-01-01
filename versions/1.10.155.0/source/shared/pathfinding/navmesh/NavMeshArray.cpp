@@ -7,6 +7,8 @@
 #include "shared/pathfinding/navmesh/navmesh.h"
 #include "shared/pathfinding/navmesh/navmesharray.h"
 
+BSReadWriteLock NavMeshArray::ArrayAccessLock;
+
 void NavMeshArray::RemoveNavMeshByIndex(unsigned int aiNavMeshIndex) {
     ArrayAccessLock.LockForWrite();
     RemoveNavMeshByIndexInternal(aiNavMeshIndex);

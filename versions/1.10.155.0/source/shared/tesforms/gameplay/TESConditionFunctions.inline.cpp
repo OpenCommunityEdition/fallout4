@@ -25,6 +25,7 @@ class __declspec(dllexport) BGSNote;
 class __declspec(dllexport) ProcessLists;
 class __declspec(dllexport) bhkCharacterController;
 class __declspec(dllexport) TESFaction;
+class __declspec(dllexport) TESWaterSystem;
 class __declspec(dllexport) ActorPackage;
 class __declspec(dllexport) PlayerCamera;
 class __declspec(dllexport) TrespassPackage;
@@ -44,15 +45,10 @@ class __declspec(dllexport) BGSVisitProceduresCheckGuardWarnTarget;
 class __declspec(dllexport) DetectionLevels;
 class __declspec(dllexport) DetectionState;
 class __declspec(dllexport) TESCustomPackageData;
-class __declspec(dllexport) TESActorBaseData;
 class __declspec(dllexport) ActorValue;
-#ifdef BETAVERSION
-class __declspec(dllexport) TESWaterSystem;
-#endif
 
 #include <functional>
 #include <xtr1common>
-#include "bsmain/setting.h"
 #include "bsanimation/animationspeedinformation.h"
 #include "bsanimation/bshkbhkxdb.h"
 #include "bsanimation/bssubgraphdatatypes.h"
@@ -67,6 +63,7 @@ class __declspec(dllexport) TESWaterSystem;
 #include "bscore/bstscrapstlallocator.h"
 #include "bscore/bstsingleton.h"
 #include "bscore/bstsmallarray.h"
+#include "bsdevices/xprefsettings.h"
 #include "bshavok/bhkcharactercontroller.h"
 #include "bshavok/bhkconvert.h"
 #include "bsmain/bsattachtechniques.h"
@@ -150,10 +147,9 @@ class __declspec(dllexport) TESWaterSystem;
 #include "shared/tesforms/world/bgslocation.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
 #include "shared/tesforms/world/tesweather.h"
-#ifdef BETAVERSION
-#include "bsdevices/xprefsettings.h"
-#include "shared/misc/bgsinventoryitem.h"
 #include "shared/water/teswater.h"
+#ifdef BETAVERSION
+#include "shared/misc/bgsinventoryitem.h"
 #endif
 
 template <class Function, Function pFunction>
@@ -216,7 +212,10 @@ template BSScript::ObjectTypeInfo * BSTSmartPointerIntrusiveRefCount<BSScript::O
 template void BSTArray<EquippedItem, BSScrapArrayAllocator>::Clear(bool);
 template void BSTArray<EquippedItem, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
 template CombatTarget const & BSTArray<CombatTarget, BSTArrayHeapAllocator>::GetAt(unsigned int) const;
+template struct Emit<TESWeather * (Sky::*)() const, &Sky::GetCurrentWeather>;
+template struct Emit<float (Sky::*)() const, &Sky::GetCurrentWeatherPct>;
 template struct Emit<SCRIPT_HEADER * (Script::*)(), &Script::GetHeader>;
+template struct Emit<TESWeather * (Sky::*)() const, &Sky::GetLastWeather>;
 template TESCameraState * BSTSmartPointer<TESCameraState, ::BSTSmartPointerIntrusiveRefCount>::GetPtr() const;
 template struct Emit<float (Script::*)(), &Script::GetQuestScriptGetSecondsBuffer>;
 template bool BSSimpleList<Crime *>::IsEmpty() const;
@@ -232,17 +231,14 @@ template CombatManager & BSTSingletonSDMBase<BSTSDMTraits<CombatManager, BSTSing
 template PipboyManager & BSTSingletonSDMBase<BSTSDMTraits<PipboyManager, BSTSingletonSDMOpStaticBuffer<PipboyManager>>>::QInstance();
 template CombatManager *& BSTSingletonSDMBase<BSTSDMTraits<CombatManager, BSTSingletonSDMOpStaticBuffer<CombatManager>>>::QInstancePtr();
 template PipboyManager *& BSTSingletonSDMBase<BSTSDMTraits<PipboyManager, BSTSingletonSDMOpStaticBuffer<PipboyManager>>>::QInstancePtr();
+template struct Emit<bool (TESActorBaseData::*)() const, &TESActorBaseData::QUnique>;
 template void BSTSmartPointerIntrusiveRefCount<BSScript::Object>::Release(BSScript::Object *);
 template void BSTSmartPointerIntrusiveRefCount<BSScript::ObjectTypeInfo>::Release(BSScript::ObjectTypeInfo *);
 template bool std::_Func_class<BSContainer::ForEachResult, BSScript::Object *, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::_Local() const;
 template void std::_Func_class<BSContainer::ForEachResult, BSScript::Object *, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::_Set(std::_Func_base<BSContainer::ForEachResult, BSScript::Object *, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil> *);
 template void std::_Func_class<BSContainer::ForEachResult, BSScript::Object *, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::_Tidy();
 template struct Emit<float (*)(float), &acos>;
-template struct Emit<TESWeather * (Sky::*)() const, &Sky::GetCurrentWeather>;
-template struct Emit<float (Sky::*)() const, &Sky::GetCurrentWeatherPct>;
-template struct Emit<TESWeather * (Sky::*)() const, &Sky::GetLastWeather>;
 
 #ifdef BETAVERSION
 template BSContainer::ForEachResult BSTArray<BGSInventoryItem, BSTArrayHeapAllocator>::ForEach<GetItemCountFunctor>(GetItemCountFunctor &) const;
-template struct Emit<bool (TESActorBaseData::*)() const, &TESActorBaseData::QUnique>;
 #endif

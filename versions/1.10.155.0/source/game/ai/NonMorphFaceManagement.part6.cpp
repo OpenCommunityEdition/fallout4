@@ -653,17 +653,6 @@ void init_MaxKeyValue_2()
 }
 }   // namespace f4m_142a73d90
 
-// @f4 0x142a73da0
-// `anonymous namespace'::`dynamic initializer for 'ProtectInternalDataLock''   nonmorphfacemanagement.cpp:45
-namespace f4m_142a73db0 {
-extern int DAT_145a5f43c;
-
-void init_ProtectInternalDataLock()
-{
-    DAT_145a5f43c = 0;
-}
-}   // namespace f4m_142a73db0
-
 // @f4 0x142bc6250
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimD
 namespace f4m_142bc6260 {

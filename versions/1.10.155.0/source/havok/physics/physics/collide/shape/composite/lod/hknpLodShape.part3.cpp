@@ -53,37 +53,6 @@ hknpLodShape::hknpLodShape(hkFinishLoadedObjectFlag flag)
 }
 }   // namespace f4m_141f92b10
 
-// @f4 0x141f92b40
-// hknpLodShape::~hknpLodShape   hknplodshape.cpp:60
-namespace f4m_141f92b50 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-    uint8_t pad8[0x28];
-    unsigned char m30; // +0x30
-    uint8_t pad31[0x2f];
-    int m60; // +0x60
-    uint8_t pad64[0x44];
-    unsigned char ma8; // +0xa8
-};
-
-extern unsigned char DAT_142ea97e8[];
-void hknpSparseCompactMap_dtor(void*);
-void hkReferencedObject_removeReferences(void*, int, int);
-void hknpShape_dtor(void*);
-
-void hknpLodShape_dtor(Object* apArg1)
-{
-    int value = apArg1->m60;
-    apArg1->m0 = DAT_142ea97e8;
-    hkReferencedObject_removeReferences(&apArg1->ma8, value, 8);
-    hknpSparseCompactMap_dtor(&apArg1->m30);
-    hknpShape_dtor(apArg1);
-}
-}   // namespace f4m_141f92b50
-
 // @f4 0x141f92bd0
 // hknpLodShape::selectLevelOfDetail   hknplodshape.cpp:139
 namespace f4m_141f92be0 {
@@ -742,39 +711,3 @@ void hknpLodShape::castRayImpl(hknpCollisionQueryContext* queryContext, const hk
     m_shapes[lod]->castRayImpl(queryContext, query, targetShapeFilterData, targetLodShapeInfo, collector);
 }
 }   // namespace f4m_141f93090
-
-// @f4 0x141f93290
-// hknpLodShape::`scalar deleting destructor'
-namespace f4m_141f932a0 {
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
-extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" void hknpLodShape_dtor(void* self);
-
-struct Allocator {
-    virtual void v0();
-    virtual void v1();
-    virtual void Free(void* p, uint32_t size);
-};
-
-struct TlsBlock {
-    uint8_t unk00[0x58];
-    Allocator* alloc58;
-};
-
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
-};
-
-hkObj* target_141f932a0(hkObj* self, uint32_t flags) {
-    hknpLodShape_dtor(self);
-    if (flags & 1) {
-        uint16_t sz = self->memSizeAndFlags;
-        uint32_t allocSize = (sz == 0xffff) ? 0x140 : sz;
-        TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, allocSize);
-    }
-    return self;
-}
-}   // namespace f4m_141f932a0

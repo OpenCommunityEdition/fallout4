@@ -3,35 +3,6 @@
 #include "hkPlanarPrelude.h"
 #include <emmintrin.h>
 
-// @f4 0x141f82910
-// hclConvexGeometryShape::~hclConvexGeometryShape   hclconvexgeometryshape.cpp:488
-namespace f4m_141f82920 {
-struct ArrayAllocator;
-struct AllocatorVtable {void* slots[4];void (*FreeArray)(ArrayAllocator*,void*,unsigned);};
-struct ArrayAllocator {AllocatorVtable* vtable;void FreeArray(void* data,unsigned size){vtable->FreeArray(this,data,size);}};
-extern ArrayAllocator hkContainerHeapAllocator_s_alloc;
-struct ArrayStorage {void* data;int count;unsigned capacity;void release(unsigned elementSize){unsigned cap=capacity;count=0;if((cap&0x80000000u)==0)hkContainerHeapAllocator_s_alloc.FreeArray(data,(cap&0x3fffffffu)*elementSize);data=0;capacity=0x80000000u;}};
-extern void* DAT_142e87e38[];extern void* DAT_142c4a7c0[];
-struct ArrayOwner{void* vtable;unsigned long long unk08,unk10;ArrayStorage first,second,third;void hclConvexGeometryShape_dtor();};
-void ArrayOwner::hclConvexGeometryShape_dtor(){vtable=DAT_142e87e38;third.release(64);second.release(1);first.release(2);vtable=DAT_142c4a7c0;}
-}   // namespace f4m_141f82920
-
-// @f4 0x141f829f0
-// hclConvexGeometryShape::createConvexGeometry   hclconvexgeometryshape.cpp:446
-namespace f4m_141f82a00 {
-extern "C" void hkgpConvexHull_ctor(void* self);
-extern "C" void createConvexGeometry_f(void* self, void* a, void* b, uint8_t c);
-extern "C" void hkgpConvexHull_dtor(void* self);
-
-extern "C" void hclConvexGeometryShape_createConvexGeometry(void* a, void* b, uint8_t c)
-{
-    uint8_t buf[0x30];
-    hkgpConvexHull_ctor(buf);
-    createConvexGeometry_f(buf, a, b, c);
-    hkgpConvexHull_dtor(buf);
-}
-}   // namespace f4m_141f82a00
-
 // @f4 0x141f82d40
 // hclConvexGeometryShape::createTransformedShape   hclconvexgeometryshape.cpp:491
 namespace f4m_141f82d50 {

@@ -13,36 +13,6 @@
 #include <cstring>
 #include "BSTEventSource.h"
 
-// @f4 0x141c9cb50
-// BSMaterialDB::DBTraits::Destroy   bsmaterialdb.cpp:99
-namespace f4m_141c9cb60 {
-extern "C" {
-extern uint32_t DAT_1438cce00;
-extern uint8_t DAT_1438cc980[];
-void BSShaderData_dtor(void* ptr);
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
-static inline void HeapFree(void* ptr) {
-    if (DAT_1438cce00 != 2) {
-        MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-    }
-    MemoryManager_Deallocate(DAT_1438cc980, ptr, 0);
-}
-
-void BSMaterialDB_DBTraits_Destroy(void** self) {
-    uint8_t* ptr = static_cast<uint8_t*>(self[0]);
-    if (ptr != nullptr) {
-        BSShaderData_dtor(ptr);
-        HeapFree(ptr);
-        self[0] = nullptr;
-        return;
-    }
-    self[0] = nullptr;
-}
-}   // namespace f4m_141c9cb60
-
 // @f4 0x141c9cc90
 // BSMaterialDB::KillSDM   bsmaterialdb.cpp:127
 namespace f4m_141c9cca0 {
@@ -699,18 +669,6 @@ bool BSMaterialDB_QueuedHandles_TryCompleteTask(Object_141c9d7d0* self)
 }
 }   // namespace f4m_141c9d7d0
 
-// @f4 0x141c9d7f0
-// BSMaterialDB::NameContext::NameContext   bsmaterialdb.cpp:37
-namespace f4m_141c9d800 {
-void* BSResource_PrepareName(void* apBuffer, int aiSize, const char* apName, const char* apPrefix);
-
-void* BSMaterialDB_NameContext_ctor(char* apThis, const char* apName)
-{
-	*reinterpret_cast<void**>(apThis + 0x108) = BSResource_PrepareName(apThis, 0x104, apName, "materials\\");
-	return apThis;
-}
-}   // namespace f4m_141c9d800
-
 // @f4 0x141c9da40
 // BSResource::REntryCache<BSResource::EntryCacheTraits<BSShaderData *,BSResource::EntryDBTraits<BSMaterialDB::DBTraits,BSResource::EntryDB<BSMaterialDB::DBTraits> >::CArgs,BSResource::DAP,64> >::Acquire   bsresourceentrycache.h:415
 namespace f4m_141c9da50 {
@@ -1272,86 +1230,6 @@ uint32_t QueuedResourceList_141c9e3a0::DrainPending_141c9e3a0() {
     return pendingCount;
 }
 }   // namespace f4m_141c9e3a0
-
-// @f4 0x141c9e870
-// BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *,BSResource::EntryDBTraits<BSMaterialDB::DBTraits,B   bstlocklessqueue.h:386
-namespace f4m_141c9e880 {
-struct _141c9e880_Entry {
-    int64_t f00;
-    int64_t f08;
-    uint64_t f10[6];
-    _141c9e880_Entry() : f00(-1), f08(-1) {
-        f10[0] = 0;
-        f10[1] = 0;
-        f10[2] = 0;
-        f10[3] = 0;
-        f10[4] = 0;
-        f10[5] = 0;
-    }
-};
-
-struct _141c9e880_Ring {
-    void* buf[16384];
-    volatile long f10000;
-    uint8_t pad0[0x7c];
-    volatile long f10080;
-    uint8_t pad1[0x7c];
-    volatile long f10100;
-    uint8_t pad2[0x7c];
-    volatile long f10180;
-    uint8_t pad3[0x7c];
-
-    _141c9e880_Ring() {
-        memset(buf, 0, sizeof(buf));
-        f10000 = 0;
-        f10100 = 0;
-        f10080 = 0;
-        f10180 = 0;
-    }
-};
-
-extern "C" void BSTLocklessQueue_PtrMultiProdCons_Add(_141c9e880_Ring* r, _141c9e880_Entry* e);
-
-struct LockFreeEntryMap_141c9e880 {
-    _141c9e880_Entry entries[8192];
-    _141c9e880_Ring ring1;
-    _141c9e880_Ring ring2;
-
-    LockFreeEntryMap_141c9e880();
-};
-
-// Initializes the lock-free entry map and enqueues all 8192 free entries.
-// src: reasoned name
-LockFreeEntryMap_141c9e880::LockFreeEntryMap_141c9e880() {
-    for (int i = 0; i < 8192; ++i) {
-        BSTLocklessQueue_PtrMultiProdCons_Add(&ring2, &entries[i]);
-    }
-}
-}   // namespace f4m_141c9e880
-
-// @f4 0x141c9f3e0
-// BSShaderData::`scalar deleting destructor'
-namespace f4m_141c9f3f0 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void BSShaderData_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
-void* BSShaderData_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    BSShaderData_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_141c9f3f0
 
 // @f4 0x141c9f660
 // BSResource::REntryCache<BSResource::EntryCacheTraits<BSShaderData *,BSResource::EntryDBTraits<BSMaterialDB::DBTraits,BSResource::EntryDB<BSMaterialDB::DBTraits> >::CArgs,BSResource::DAP,64> >::Acquire   bsresourceentrycache.h:254
@@ -2131,27 +2009,3 @@ HashKey_141ca1fd0** BSResource_REntryCache_Search(HashTable* table, const HashKe
     return result;
 }
 }   // namespace f4m_141ca1fd0
-
-// @f4 0x142af4390
-// BSMaterialDB::`dynamic initializer for 'MaterialIDBGEM''   bsmaterialdb.cpp:111
-namespace f4m_142af43a0 {
-extern unsigned char BSMaterialDB_MaterialIDBGEM[];
-void BSResource_ID_ctor(void*, const char*);
-
-void BSMaterialDB_init_MaterialIDBGEM()
-{
-    BSResource_ID_ctor(BSMaterialDB_MaterialIDBGEM, ".bgem");
-}
-}   // namespace f4m_142af43a0
-
-// @f4 0x142af43b0
-// BSMaterialDB::`dynamic initializer for 'MaterialIDBGSM''   bsmaterialdb.cpp:110
-namespace f4m_142af43c0 {
-extern unsigned char BSMaterialDB_MaterialIDBGSM[];
-void BSResource_ID_ctor(void*, const char*);
-
-void BSMaterialDB_init_MaterialIDBGSM()
-{
-    BSResource_ID_ctor(BSMaterialDB_MaterialIDBGSM, ".bgsm");
-}
-}   // namespace f4m_142af43c0

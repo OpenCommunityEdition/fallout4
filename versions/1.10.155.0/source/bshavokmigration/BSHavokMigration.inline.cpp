@@ -9,14 +9,25 @@ class __declspec(dllexport) hknpRagdollData;
 class __declspec(dllexport) hkpPositionConstraintMotor;
 class __declspec(dllexport) hknpBSMaterial;
 class __declspec(dllexport) hknpDefaultCompressedMeshShapeCinfo;
+class __declspec(dllexport) bhkRigidBody;
+class __declspec(dllexport) bhkRigidBodyT;
 class __declspec(dllexport) NiGeometryData;
 class __declspec(dllexport) NiTriBasedGeomData;
+class __declspec(dllexport) bhkNiCollisionObject;
+class __declspec(dllexport) bhkShape;
 class __declspec(dllexport) bhkConstraint;
+class __declspec(dllexport) bhkWorldObject;
 class __declspec(dllexport) bhkRefObject;
 class __declspec(dllexport) hkpSingleShapeContainer;
+class __declspec(dllexport) hkpConvexTransformShape;
 class __declspec(dllexport) hkpTransformShape;
+class __declspec(dllexport) hkpCollidable;
+class __declspec(dllexport) hkpTypedBroadPhaseHandle;
+class __declspec(dllexport) hkNiTriStripsShape;
 struct __declspec(dllexport) hkSimplePropertyValue;
+class __declspec(dllexport) hkpShape;
 class __declspec(dllexport) hkpListShape;
+class __declspec(dllexport) hkpEntity;
 struct __declspec(dllexport) hknpShapeInstance;
 class __declspec(dllexport) hkTransformf;
 #endif
@@ -82,17 +93,11 @@ template <class Class, class Type>
 Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
 
 #ifdef BETAVERSION
-// template unsigned int BSTArray<NiPointer<bhkWorldObject>, BSScrapArrayAllocator>::Add<bhkWorldObject *>(bhkWorldObject *);
+template unsigned int BSTArray<NiPointer<bhkWorldObject>, BSScrapArrayAllocator>::Add<bhkWorldObject *>(bhkWorldObject *);
 template unsigned int BSCRC32::CRC<bhkConstraint *>(bhkConstraint *const &, unsigned int);
-#ifndef BETAVERSION
 template unsigned int BSCRC32::CRC<bhkConstraint *>(bhkConstraint *const &, unsigned int, BSIntToType<8>);
-#endif
-#ifndef BETAVERSION
 template unsigned int BSCRC32::CRC<hkpShape const *>(hkpShape const *const &, unsigned int);
-#endif
-#ifndef BETAVERSION
 template unsigned int BSCRC32::CRC<hkpShape const *>(hkpShape const *const &, unsigned int, BSIntToType<8>);
-#endif
 #ifndef BETAVERSION
 template void BSTBTreePolicy<hkpWorldObject *, hkpWorldObject *, BSTScrapSet<hkpWorldObject *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::ClearEachImpl<BSTBTreePolicy<hkpWorldObject *, hkpWorldObject *, BSTScrapSet<hkpWorldObject *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor>(BSTBTreePolicy<hkpWorldObject *, hkpWorldObject *, BSTScrapSet<hkpWorldObject *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor &, bool);
 #endif
@@ -138,7 +143,9 @@ template bool BSTScatterTableBase<BSTScatterTableTraits<bhkConstraint *, hknpCon
 #ifndef BETAVERSION
 template bool BSTScatterTableBase<BSTScatterTableTraits<hkpShape const *, hknpShape *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<hkpShape const *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<hkpShape const *, hknpShape *, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetAtImpl<BSTScatterTableKernel<BSTScatterTableTraits<hkpShape const *, hknpShape *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<hkpShape const *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<hkpShape const *, hknpShape *, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor>(hkpShape const *const &, hknpShape *const &, BSTScatterTableKernel<BSTScatterTableTraits<hkpShape const *, hknpShape *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<hkpShape const *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<hkpShape const *, hknpShape *, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor &);
 #endif
+#ifndef BETAVERSION
 template void hkArrayUtil::construct<hkGeometry>(hkGeometry *, int, hkTrait::TraitBool<0>);
+#endif
 #ifndef BETAVERSION
 template void hkArrayUtil::constructWithCopy<hkpWorldObject *>(hkpWorldObject **, int, hkpWorldObject *const &, hkTrait::TraitBool<1>);
 #endif
@@ -154,51 +161,31 @@ template void hkArrayUtil::destruct<hkGeometry>(hkGeometry *, int, hkTrait::Trai
 #ifndef BETAVERSION
 template hkpWorldObject ** hkAllocateStack<hkpWorldObject *>(int, char const *);
 #endif
-#ifndef BETAVERSION
 template hkGeometry * hkAllocateStack<hkGeometry>(int, char const *);
-#endif
-#ifndef BETAVERSION
 template hknpBSMaterial * hkAllocateStack<hknpBSMaterial>(int, char const *);
-#endif
 #ifndef BETAVERSION
 template void hkDeallocateStack<hkpWorldObject *>(hkpWorldObject **, int);
 #endif
 template void hkDeallocateStack<hkGeometry>(hkGeometry *, int);
 template void hkDeallocateStack<hknpBSMaterial>(hknpBSMaterial *, int);
-#ifndef BETAVERSION
 template BSScrapArray<NiPointer<bhkWorldObject>>::BSScrapArray(unsigned int);
-#endif
-#ifndef BETAVERSION
 template BSTArray<NiPointer<bhkWorldObject>, BSScrapArrayAllocator>::BSTArray(unsigned int);
-#endif
-#ifndef BETAVERSION
 template BSTArrayConstIterator<NiPointer<bhkWorldObject>>::BSTArrayConstIterator(NiPointer<bhkWorldObject> const *);
-#endif
-#ifndef BETAVERSION
 template BSTArrayIterator<NiPointer<bhkWorldObject>>::BSTArrayIterator(NiPointer<bhkWorldObject> *);
-#endif
 #ifndef BETAVERSION
 template BSTBTree<hkpWorldObject *, hkpWorldObject *, BSTScrapSet<hkpWorldObject *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::BSTBTree(unsigned int);
 #endif
 template BSTDefaultScrapScatterTable<bhkConstraint *, hknpConstraintCinfo *>::BSTDefaultScrapScatterTable();
-#ifndef BETAVERSION
 template BSTDefaultScrapScatterTable<hkpShape const *, hknpShape *>::BSTDefaultScrapScatterTable();
-#endif
 template BSTHashMapBase<BSTHashMapTraits<bhkConstraint *, hknpConstraintCinfo *, BSTDefaultScrapScatterTable<bhkConstraint *, hknpConstraintCinfo *>>>::BSTHashMapBase();
 #ifndef BETAVERSION
 template BSTHashMapBase<BSTHashMapTraits<hkpWorldObject *, hkpWorldObject *, BSTBTreePolicy<hkpWorldObject *, hkpWorldObject *, BSTScrapSet<hkpWorldObject *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>>>::BSTHashMapBase(unsigned int);
 #endif
-#ifndef BETAVERSION
 template BSTHashMapBase<BSTHashMapTraits<hkpShape const *, hknpShape *, BSTDefaultScrapScatterTable<hkpShape const *, hknpShape *>>>::BSTHashMapBase();
-#endif
 template BSTScatterTableBase<BSTScatterTableTraits<bhkConstraint *, hknpConstraintCinfo *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<bhkConstraint *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<bhkConstraint *, hknpConstraintCinfo *, ::BSTScatterTableDefaultKVStorage>>, 8>>::BSTScatterTableBase();
-#ifndef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<hkpShape const *, hknpShape *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<hkpShape const *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<hkpShape const *, hknpShape *, ::BSTScatterTableDefaultKVStorage>>, 8>>::BSTScatterTableBase();
-#endif
 template BSTScatterTableDefaultHashPolicy<bhkConstraint *>::BSTScatterTableDefaultHashPolicy();
-#ifndef BETAVERSION
 template BSTScatterTableDefaultHashPolicy<hkpShape const *>::BSTScatterTableDefaultHashPolicy();
-#endif
 #ifndef BETAVERSION
 template BSTScatterTableDefaultKVStorage<bhkConstraint *, hknpConstraintCinfo *>::BSTScatterTableDefaultKVStorage(bhkConstraint *const &, hknpConstraintCinfo *const &);
 #endif
@@ -212,23 +199,15 @@ template BSTScatterTableEntry<bhkConstraint *, hknpConstraintCinfo *, ::BSTScatt
 template BSTScatterTableEntry<hkpShape const *, hknpShape *, ::BSTScatterTableDefaultKVStorage>::BSTScatterTableEntry(BSTScatterTableEntry<hkpShape const *, hknpShape *, ::BSTScatterTableDefaultKVStorage> *, hkpShape const *const &, hknpShape *const &);
 #endif
 template BSTScatterTableKernel<BSTScatterTableTraits<bhkConstraint *, hknpConstraintCinfo *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<bhkConstraint *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<bhkConstraint *, hknpConstraintCinfo *, ::BSTScatterTableDefaultKVStorage>>, 8>>::BSTScatterTableKernel();
-#ifndef BETAVERSION
 template BSTScatterTableKernel<BSTScatterTableTraits<hkpShape const *, hknpShape *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<hkpShape const *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<hkpShape const *, hknpShape *, ::BSTScatterTableDefaultKVStorage>>, 8>>::BSTScatterTableKernel();
-#endif
 template BSTScatterTableScrapAllocator<BSTScatterTableEntry<bhkConstraint *, hknpConstraintCinfo *, ::BSTScatterTableDefaultKVStorage>>::BSTScatterTableScrapAllocator();
-#ifndef BETAVERSION
 template BSTScatterTableScrapAllocator<BSTScatterTableEntry<hkpShape const *, hknpShape *, ::BSTScatterTableDefaultKVStorage>>::BSTScatterTableScrapAllocator();
-#endif
 template BSTScrapHashMap<bhkConstraint *, hknpConstraintCinfo *>::BSTScrapHashMap();
-#ifndef BETAVERSION
 template BSTScrapHashMap<hkpShape const *, hknpShape *>::BSTScrapHashMap();
-#endif
 #ifndef BETAVERSION
 template BSTScrapSet<hkpWorldObject *>::BSTScrapSet(unsigned int);
 #endif
-#ifndef BETAVERSION
 template NiPointer<bhkWorldObject>::NiPointer(bhkWorldObject *);
-#endif
 #ifndef BETAVERSION
 template BSTBTreePolicy<hkpWorldObject *, hkpWorldObject *, BSTScrapSet<hkpWorldObject *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::PreviousValueInvokedDetect<BSTBTreePolicy<hkpWorldObject *, hkpWorldObject *, BSTScrapSet<hkpWorldObject *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor>::PreviousValueInvokedDetect(BSTBTreePolicy<hkpWorldObject *, hkpWorldObject *, BSTScrapSet<hkpWorldObject *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor &);
 #endif
@@ -265,15 +244,9 @@ template BSTScrapSet<hkpWorldObject *>::Entry::Entry();
 #ifndef BETAVERSION
 template BSTBTreePolicy<hkpWorldObject *, hkpWorldObject *, BSTScrapSet<hkpWorldObject *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::EntryAccum::EntryAccum();
 #endif
-#ifndef BETAVERSION
 template BSTArray<NiPointer<bhkWorldObject>, BSScrapArrayAllocator>::~BSTArray();
-#endif
-#ifndef BETAVERSION
 template BSTArrayConstIterator<NiPointer<bhkWorldObject>>::~BSTArrayConstIterator();
-#endif
-#ifndef BETAVERSION
 template BSTArrayIterator<NiPointer<bhkWorldObject>>::~BSTArrayIterator();
-#endif
 #ifndef BETAVERSION
 template BSTBTree<hkpWorldObject *, hkpWorldObject *, BSTScrapSet<hkpWorldObject *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::~BSTBTree();
 #endif
@@ -281,11 +254,11 @@ template BSTBTree<hkpWorldObject *, hkpWorldObject *, BSTScrapSet<hkpWorldObject
 template BSTBTreePolicy<hkpWorldObject *, hkpWorldObject *, BSTScrapSet<hkpWorldObject *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::~BSTBTreePolicy();
 #endif
 template BSTDefaultScrapScatterTable<bhkConstraint *, hknpConstraintCinfo *>::~BSTDefaultScrapScatterTable();
-#ifndef BETAVERSION
 template BSTDefaultScrapScatterTable<hkpShape const *, hknpShape *>::~BSTDefaultScrapScatterTable();
-#endif
 template BSTHashMapBase<BSTHashMapTraits<bhkConstraint *, hknpConstraintCinfo *, BSTDefaultScrapScatterTable<bhkConstraint *, hknpConstraintCinfo *>>>::~BSTHashMapBase();
+#ifndef BETAVERSION
 template BSTHashMapBase<BSTHashMapTraits<hkpWorldObject *, hkpWorldObject *, BSTBTreePolicy<hkpWorldObject *, hkpWorldObject *, BSTScrapSet<hkpWorldObject *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>>>::~BSTHashMapBase();
+#endif
 template BSTHashMapBase<BSTHashMapTraits<hkpShape const *, hknpShape *, BSTDefaultScrapScatterTable<hkpShape const *, hknpShape *>>>::~BSTHashMapBase();
 template BSTScatterTableBase<BSTScatterTableTraits<bhkConstraint *, hknpConstraintCinfo *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<bhkConstraint *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<bhkConstraint *, hknpConstraintCinfo *, ::BSTScatterTableDefaultKVStorage>>, 8>>::~BSTScatterTableBase();
 template BSTScatterTableBase<BSTScatterTableTraits<hkpShape const *, hknpShape *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<hkpShape const *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<hkpShape const *, hknpShape *, ::BSTScatterTableDefaultKVStorage>>, 8>>::~BSTScatterTableBase();
@@ -299,41 +272,75 @@ template BSTScatterTableScrapAllocator<BSTScatterTableEntry<bhkConstraint *, hkn
 template BSTScatterTableScrapAllocator<BSTScatterTableEntry<hkpShape const *, hknpShape *, ::BSTScatterTableDefaultKVStorage>>::~BSTScatterTableScrapAllocator();
 template BSTScrapHashMap<bhkConstraint *, hknpConstraintCinfo *>::~BSTScrapHashMap();
 template BSTScrapHashMap<hkpShape const *, hknpShape *>::~BSTScrapHashMap();
+#ifndef BETAVERSION
 template BSTScrapSet<hkpWorldObject *>::~BSTScrapSet();
+#endif
 template NiPointer<bhkWorldObject>::~NiPointer();
+#ifndef BETAVERSION
 template hkArray<hkpRigidBody *, hkContainerHeapAllocator>::~hkArray();
+#endif
+#ifndef BETAVERSION
 template hkArray<hkpWorldObject *, hkContainerHeapAllocator>::~hkArray();
+#endif
 template hkArray<hkGeometry, hkContainerHeapAllocator>::~hkArray();
+#ifndef BETAVERSION
 template hkArrayBase<hkpRigidBody *>::~hkArrayBase();
+#endif
+#ifndef BETAVERSION
 template hkArrayBase<hkpWorldObject *>::~hkArrayBase();
+#endif
 template hkArrayBase<hkGeometry>::~hkArrayBase();
+#ifndef BETAVERSION
 template hkLocalArray<hkpWorldObject *>::~hkLocalArray();
+#endif
 template hkLocalArray<hkGeometry>::~hkLocalArray();
 template hkLocalArray<hknpBSMaterial>::~hkLocalArray();
 template hkRefPtr<hkpPositionConstraintMotor>::~hkRefPtr();
 template BSTScatterTableBase<BSTScatterTableTraits<bhkConstraint *, hknpConstraintCinfo *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<bhkConstraint *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<bhkConstraint *, hknpConstraintCinfo *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::~ConstIterator();
+#ifndef BETAVERSION
 template BSTScrapSet<hkpWorldObject *>::Entry::~Entry();
+#endif
+#ifndef BETAVERSION
 template BSTBTreePolicy<hkpWorldObject *, hkpWorldObject *, BSTScrapSet<hkpWorldObject *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::EntryAccum::~EntryAccum();
+#endif
+#ifndef BETAVERSION
 template BSTBTreePolicy<hkpWorldObject *, hkpWorldObject *, BSTScrapSet<hkpWorldObject *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::PreviousValueInvokedDetect<BSTBTreePolicy<hkpWorldObject *, hkpWorldObject *, BSTScrapSet<hkpWorldObject *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor> const & BSTBTreePolicy<hkpWorldObject *, hkpWorldObject *, BSTScrapSet<hkpWorldObject *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::PreviousValueInvokedDetect<BSTBTreePolicy<hkpWorldObject *, hkpWorldObject *, BSTScrapSet<hkpWorldObject *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor>::operator=(hkpWorldObject *const &);
+#endif
+#ifndef BETAVERSION
 template BSTScrapSet<hkpWorldObject *>::Entry const & BSTScrapSet<hkpWorldObject *>::Entry::operator=(BSTScrapSet<hkpWorldObject *>::Entry const &);
+#endif
+#ifndef BETAVERSION
 template BSTBTreePolicy<hkpWorldObject *, hkpWorldObject *, BSTScrapSet<hkpWorldObject *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::EntryAccum const & BSTBTreePolicy<hkpWorldObject *, hkpWorldObject *, BSTScrapSet<hkpWorldObject *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::EntryAccum::operator=(BSTBTreePolicy<hkpWorldObject *, hkpWorldObject *, BSTScrapSet<hkpWorldObject *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::EntryAccum const &);
+#endif
+#ifndef BETAVERSION
 template void BSTBTreePolicy<hkpWorldObject *, hkpWorldObject *, BSTScrapSet<hkpWorldObject *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor::operator=(hkpWorldObject *const &);
+#endif
 template void BSTScatterTableKernel<BSTScatterTableTraits<bhkConstraint *, hknpConstraintCinfo *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<bhkConstraint *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<bhkConstraint *, hknpConstraintCinfo *, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor::operator=(hknpConstraintCinfo *const &);
 template void BSTScatterTableKernel<BSTScatterTableTraits<hkpShape const *, hknpShape *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<hkpShape const *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<hkpShape const *, hknpShape *, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor::operator=(hknpShape *const &);
+#ifndef BETAVERSION
 template hkBool hkEnum<hkpMotion::MotionType, unsigned char>::operator==(hkpMotion::MotionType) const;
+#endif
 template bool BSTArrayConstIterator<NiPointer<bhkWorldObject>>::operator!=(BSTArrayConstIterator<NiPointer<bhkWorldObject>> const &) const;
 template bool NiPointer<bhkWorldObject>::operator!=(bhkWorldObject *) const;
 template bool BSTScatterTableBase<BSTScatterTableTraits<bhkConstraint *, hknpConstraintCinfo *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<bhkConstraint *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<bhkConstraint *, hknpConstraintCinfo *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::operator!=(BSTScatterTableBase<BSTScatterTableTraits<bhkConstraint *, hknpConstraintCinfo *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<bhkConstraint *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<bhkConstraint *, hknpConstraintCinfo *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator const &) const;
 template NiPointer<bhkRefObject> const & BSTArray<NiPointer<bhkRefObject>, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+#ifndef BETAVERSION
 template hkpWorldObject *& hkArrayBase<hkpWorldObject *>::operator[](int);
+#endif
+#ifndef BETAVERSION
 template hkpCompressedMeshShape::BigTriangle const & hkArrayBase<hkpCompressedMeshShape::BigTriangle>::operator[](int) const;
+#endif
 template hkGeometry & hkArrayBase<hkGeometry>::operator[](int);
+#ifndef BETAVERSION
 template hkpCompressedMeshShape::Chunk const & hkArrayBase<hkpCompressedMeshShape::Chunk>::operator[](int) const;
+#endif
 template hknpBSMaterial & hkArrayBase<hknpBSMaterial>::operator[](int);
 template struct EmitConversion<NiPointer<bhkRefObject>, bhkRefObject *>;
 template struct EmitConversion<NiPointer<bhkWorldObject>, bhkWorldObject *>;
 template struct EmitConversion<NiGeometryData::TConstPtrAccessor<NiPoint3>, NiPoint3 const *>;
+#ifndef BETAVERSION
 template struct EmitConversion<hkEnum<hkpMotion::MotionType, unsigned char>, hkpMotion::MotionType>;
+#endif
 template struct EmitConversion<hkRefPtr<hkpPositionConstraintMotor>, hkpPositionConstraintMotor *>;
 template NiTriStripsData * NiPointer<NiTriStripsData>::operator->() const;
 template bhkWorldObject * NiPointer<bhkWorldObject>::operator->() const;
@@ -342,26 +349,43 @@ template NiPointer<bhkWorldObject> & BSTArrayIterator<NiPointer<bhkWorldObject>>
 template bhkPhysicsSystem & NiPointer<bhkPhysicsSystem>::operator*() const;
 template BSTArrayIterator<NiPointer<bhkWorldObject>> & BSTArrayIterator<NiPointer<bhkWorldObject>>::operator++();
 template BSTScatterTableBase<BSTScatterTableTraits<bhkConstraint *, hknpConstraintCinfo *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<bhkConstraint *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<bhkConstraint *, hknpConstraintCinfo *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator const & BSTScatterTableBase<BSTScatterTableTraits<bhkConstraint *, hknpConstraintCinfo *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<bhkConstraint *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<bhkConstraint *, hknpConstraintCinfo *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::operator++();
+#ifndef BETAVERSION
 template BSContainer::ForEachResult BSTBTreePolicy<hkpWorldObject *, hkpWorldObject *, BSTScrapSet<hkpWorldObject *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor::operator()(hkpWorldObject *const &, hkpWorldObject *const &);
+#endif
+#ifndef BETAVERSION
 template void BSTBTreePolicy<hkpWorldObject *, hkpWorldObject *, BSTScrapSet<hkpWorldObject *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor::operator()(hkpWorldObject *const &);
+#endif
 template bhkWorldObject * NiPointer<bhkWorldObject>::Acquire(bhkWorldObject *);
+#ifndef BETAVERSION
 template bool BSTScrapSet<hkpWorldObject *>::AddElement(hkpWorldObject *const &);
+#endif
 template unsigned int BSTArray<NiPointer<bhkWorldObject>, BSScrapArrayAllocator>::AddUninitialized();
+#ifndef BETAVERSION
 template void BSTBTreePolicy<hkpWorldObject *, hkpWorldObject *, BSTScrapSet<hkpWorldObject *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::EntryAccum::AdoptNodeEntry(BSTBTreePolicy<hkpWorldObject *, hkpWorldObject *, BSTScrapSet<hkpWorldObject *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node *, unsigned int);
+#endif
 template BSTScatterTableEntry<bhkConstraint *, hknpConstraintCinfo *, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableScrapAllocator<BSTScatterTableEntry<bhkConstraint *, hknpConstraintCinfo *, ::BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 template BSTScatterTableEntry<hkpShape const *, hknpShape *, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableScrapAllocator<BSTScatterTableEntry<hkpShape const *, hknpShape *, ::BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 template BSTScatterTableBase<BSTScatterTableTraits<bhkConstraint *, hknpConstraintCinfo *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<bhkConstraint *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<bhkConstraint *, hknpConstraintCinfo *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator BSTScatterTableBase<BSTScatterTableTraits<bhkConstraint *, hknpConstraintCinfo *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<bhkConstraint *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<bhkConstraint *, hknpConstraintCinfo *, ::BSTScatterTableDefaultKVStorage>>, 8>>::BeginImpl() const;
 template void BSTArray<NiPointer<bhkWorldObject>, BSScrapArrayAllocator>::Clear(bool);
+#ifndef BETAVERSION
 template void BSTBTreePolicy<hkpWorldObject *, hkpWorldObject *, BSTScrapSet<hkpWorldObject *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::ClearImpl(bool);
+#endif
+#ifndef BETAVERSION
 template void BSTScatterTableKernel<BSTScatterTableTraits<bhkConstraint *, hknpConstraintCinfo *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<bhkConstraint *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<bhkConstraint *, hknpConstraintCinfo *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstructEntry(BSTScatterTableEntry<bhkConstraint *, hknpConstraintCinfo *, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<bhkConstraint *, hknpConstraintCinfo *, ::BSTScatterTableDefaultKVStorage> *, bhkConstraint *const &, hknpConstraintCinfo *const &);
+#endif
+#ifndef BETAVERSION
 template void BSTScatterTableKernel<BSTScatterTableTraits<hkpShape const *, hknpShape *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<hkpShape const *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<hkpShape const *, hknpShape *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstructEntry(BSTScatterTableEntry<hkpShape const *, hknpShape *, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<hkpShape const *, hknpShape *, ::BSTScatterTableDefaultKVStorage> *, hkpShape const *const &, hknpShape *const &);
+#endif
 template void BSTScatterTableScrapAllocator<BSTScatterTableEntry<bhkConstraint *, hknpConstraintCinfo *, ::BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<bhkConstraint *, hknpConstraintCinfo *, ::BSTScatterTableDefaultKVStorage> *) const;
 template void BSTScatterTableScrapAllocator<BSTScatterTableEntry<hkpShape const *, hknpShape *, ::BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<hkpShape const *, hknpShape *, ::BSTScatterTableDefaultKVStorage> *) const;
+#ifndef BETAVERSION
 template void BSTBTreePolicy<hkpWorldObject *, hkpWorldObject *, BSTScrapSet<hkpWorldObject *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::DeleteNode(BSTBTreePolicy<hkpWorldObject *, hkpWorldObject *, BSTScrapSet<hkpWorldObject *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node *, bool);
+#endif
 template void BSTScatterTableKernel<BSTScatterTableTraits<bhkConstraint *, hknpConstraintCinfo *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<bhkConstraint *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<bhkConstraint *, hknpConstraintCinfo *, ::BSTScatterTableDefaultKVStorage>>, 8>>::DestructEntry(BSTScatterTableEntry<bhkConstraint *, hknpConstraintCinfo *, ::BSTScatterTableDefaultKVStorage> *);
 template void BSTScatterTableKernel<BSTScatterTableTraits<hkpShape const *, hknpShape *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<hkpShape const *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<hkpShape const *, hknpShape *, ::BSTScatterTableDefaultKVStorage>>, 8>>::DestructEntry(BSTScatterTableEntry<hkpShape const *, hknpShape *, ::BSTScatterTableDefaultKVStorage> *);
 template void BSTArray<NiPointer<bhkWorldObject>, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
 template BSTScatterTableBase<BSTScatterTableTraits<bhkConstraint *, hknpConstraintCinfo *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<bhkConstraint *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<bhkConstraint *, hknpConstraintCinfo *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator BSTScatterTableBase<BSTScatterTableTraits<bhkConstraint *, hknpConstraintCinfo *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<bhkConstraint *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<bhkConstraint *, hknpConstraintCinfo *, ::BSTScatterTableDefaultKVStorage>>, 8>>::EndImpl() const;
+template struct Emit<const BSTArray<NiPointer<bhkRefObject>, BSTArrayHeapAllocator> & (bhkRigidBody::*)() const, &bhkRigidBody::GetActConArray>;
 template bool BSTHashMapBase<BSTHashMapTraits<hkpShape const *, hknpShape *, BSTDefaultScrapScatterTable<hkpShape const *, hknpShape *>>>::GetAt(hkpShape const *const &, hknpShape *&) const;
 template BSTScatterTableEntry<hkpShape const *, hknpShape *, ::BSTScatterTableDefaultKVStorage> const * BSTScatterTableKernel<BSTScatterTableTraits<hkpShape const *, hknpShape *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<hkpShape const *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<hkpShape const *, hknpShape *, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAt(BSTScatterTableEntry<hkpShape const *, hknpShape *, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, hkpShape const *const &) const;
 template hkNiTriStripsData const & NiTLargeArray<hkNiTriStripsData, NiTMallocInterface<hkNiTriStripsData>>::GetAt(unsigned int) const;

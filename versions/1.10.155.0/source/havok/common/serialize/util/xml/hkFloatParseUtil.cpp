@@ -3,6 +3,22 @@
 
 extern const char *const s_textLut[6];
 
+bool hkFloatParseUtil::equals(float a, float b) {
+    Type typeA = getFloatType(a);
+    Type typeB = getFloatType(b);
+    if (typeA != typeB)
+        return false;
+    return typeA != TYPE_FINITE || a == b;
+}
+
+bool hkFloatParseUtil::equals(double a, double b) {
+    Type typeA = getFloatType(a);
+    Type typeB = getFloatType(b);
+    if (typeA != typeB)
+        return false;
+    return typeA != TYPE_FINITE || a == b;
+}
+
 void hkFloatParseUtil::calcFloatText(float afValue, hkStringBuf &arStringBuf) {
     hkFloatParseUtil::Type eFloatType = getFloatType(afValue);
     if (eFloatType == TYPE_FINITE)

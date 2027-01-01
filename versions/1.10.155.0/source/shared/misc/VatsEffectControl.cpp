@@ -1,6 +1,7 @@
 #include "bscore/bsassert.h"
 #include "bscore/bscoretypes.h"
 #include "bscore/bsscraparray.h"
+#include "bscore/bsspinlock.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bstsmallarray.h"
@@ -11,12 +12,15 @@
 #include "bsmain/setting.h"
 #include "bsmain/xinisetting.h"
 #include "bsshader/imagespaceeffectvatstarget.h"
+#include "bssystem/bsfixedstring.h"
+#include "bssystem/bstsmartpointer.h"
 #include "gamebryo/corelibs/nimain/bsgeometry.h"
 #include "gamebryo/corelibs/nimain/bsgeometrysegmentdata.h"
 #include "gamebryo/corelibs/nimain/bstrishape.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/nicamera.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "shared/misc/globalfunc.h"
 #include "shared/misc/oldscreeneffectcontrol.h"
 #include "shared/misc/vatseffectcontrol.h"
 
@@ -40,6 +44,16 @@ namespace { extern NiPointer<NiCamera> spCustomCamera; }
 namespace { unsigned int GetMaxSegmentCount(NiAVObject *apObject); }
 namespace { unsigned int GetMaxSegmentCount(VatsEffectTarget &arTarget); }
 
+BSTArray<BSTSmartPointer<VatsEffectTarget, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator> VatsEffectControl::Targets;
+
+BSTArray<BSTSmartPointer<VatsEffectTarget, BSTSmartPointerIntrusiveRefCount>,
+    BSTArrayHeapAllocator> VatsEffectControl::OcclusionQueryTargets;
+
+BSTArray<BSTSmartPointer<VatsEffectTarget, BSTSmartPointerIntrusiveRefCount>,
+    BSTArrayHeapAllocator> VatsEffectControl::RenderedOcclusionTargets;
+
+BSTArray<NiPointer<NiAVObject>, BSTArrayHeapAllocator> VatsEffectControl::EffectOccluders;
+OldScreenEffectControl VatsEffectControl::ScreenEffects;
 SettingT<INISettingCollection> fVatsEffectBurstIntensity("fVatsEffectBurstIntensity:VATS", 1.5f);
 SettingT<INISettingCollection> fVatsEffectBurstFadeRate("fVatsEffectBurstFadeRate:VATS", 5.0f);
 SettingT<INISettingCollection> fVatsEffectPulseIntensity("fVatsEffectPulseIntensity:VATS", 0.5f);
@@ -53,8 +67,11 @@ SettingT<INISettingCollection> fVatsEffectFlickerDurationMax("fVatsEffectFlicker
 SettingT<INISettingCollection> fVatsEffectVerticalScanRate("fVatsEffectVerticalScanRate:VATS", 0.5f);
 SettingT<INISettingCollection> fVatsEffectVerticalScanDelayMin("fVatsEffectVerticalScanDelayMin:VATS", 1.0f);
 SettingT<INISettingCollection> fVatsEffectVerticalScanDelayMax("fVatsEffectVerticalScanDelayMax:VATS", 5.0f);
+BSFixedString strLimbNodeName("Severed Limbs");
 
 namespace {
+
+BSSpinLock TargetArrayLock;
 
 unsigned int GetMaxSegmentCount(NiAVObject *apObject) {
     unsigned int uimaxSegmentCount = 0;

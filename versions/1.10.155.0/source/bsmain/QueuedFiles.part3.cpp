@@ -490,30 +490,6 @@ void QueuedFile_NotifyChildFinished(Object_141ca8160* object)
 }
 }   // namespace f4m_141ca8160
 
-// @f4 0x141ca8210
-// QueuedNamedFile::GetDescription   queuedfiles.cpp:355
-namespace f4m_141ca8220 {
-// QueuedNamedFile, virtual function slot 1.  src: RTTI
-class QueuedNamedFile {
-public:
-    bool GetName(char* aDest, uint32_t aBufferSize);
-};
-
-extern "C" const char* BSFixedString_QString(void* aObj);
-
-bool QueuedNamedFile::GetName(char* aDest, uint32_t aBufferSize)
-{
-    bool named = true;
-    const char* name = BSFixedString_QString((char*)this + 0x60);
-    if (!name) {
-        name = "Unnamed QueuedNamedFile";
-        named = false;
-    }
-    strncpy_s(aDest, (size_t)aBufferSize + 1, name, aBufferSize);
-    return named;
-}
-}   // namespace f4m_141ca8220
-
 // @f4 0x141ca8400
 // QueuedChildren::`scalar deleting destructor'
 namespace f4m_141ca8410 {
@@ -537,28 +513,3 @@ void* QueuedChildren_scalar_deleting_destructor(void* apArg1, int apArg2)
     return apArg1;
 }
 }   // namespace f4m_141ca8410
-
-// @f4 0x141ca85c0
-// QueuedChildren::Add   queuedfiles.cpp:39
-namespace f4m_141ca85d0 {
-extern "C" void BSTArray_Add(void* self);
-
-struct RefCounted_141ca85d0 {
-    virtual void Release(uint32_t flags);
-    uint8_t unk08[0x28];
-    volatile long refCount;
-};
-
-extern "C" void QueuedChildren_Add(void* self, RefCounted_141ca85d0** slot)
-{
-    if (*slot != nullptr) {
-        BSTArray_Add(reinterpret_cast<uint8_t*>(self) + 8);
-    }
-    RefCounted_141ca85d0* obj = *slot;
-    if (obj != nullptr) {
-        if (_InterlockedDecrement(&obj->refCount) == 0) {
-            obj->Release(1);
-        }
-    }
-}
-}   // namespace f4m_141ca85d0

@@ -1,31 +1,15 @@
 {
 "3": {
 "?BSFixedStringCS_QString@f4m_1409f8da0@@YA_K_K@Z": "?QString@BSFixedStringCS@@QEBAPEBDXZ",
-"?BSFixedStringCS_ctor@f4m_142a76120@@YAXPEAVBSFixedString@1@PEBD@Z": "??0BSFixedStringCS@@QEAA@PEBD@Z",
-"?BSFixedStringCS_ctor@f4m_142a76150@@YAXPEAVBSFixedString@1@PEBD@Z": "??0BSFixedStringCS@@QEAA@PEBD@Z",
-"?BSFixedStringCS_dtor@f4m_142bc73a0@@YAXPEAX@Z": "??1BSFixedStringCS@@QEAA@XZ",
-"?BSFixedStringCS_dtor@f4m_142bc73b0@@YAXPEAX@Z": "??1BSFixedStringCS@@QEAA@XZ",
 "?DAT_142c4bb83@f4m_1409f8da0@@3PAEA": "??_C@_00CNPNBAHC@?$AA@",
 "?Deallocate@MemoryManager@@QEAAXPEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
 "?FastTravelCommandResult_FailureMessageKeySC@f4m_1409f8da0@@3PAEA": "?FailureMessageKeySC@FastTravelCommandResult@@0VBSFixedStringCS@@B",
-"?FastTravelCommandResult_FailureMessageKeySC@f4m_142a76120@@3VBSFixedString@1@A": "?FailureMessageKeySC@FastTravelCommandResult@@0VBSFixedStringCS@@B",
-"?FastTravelCommandResult_FailureMessageKeySC@f4m_142bc73a0@@3DA": "?FailureMessageKeySC@FastTravelCommandResult@@0VBSFixedStringCS@@B",
 "?FastTravelCommandResult_FastTravelAllowedKeySC@f4m_1409f8da0@@3PAEA": "?FastTravelAllowedKeySC@FastTravelCommandResult@@0VBSFixedStringCS@@B",
-"?FastTravelCommandResult_FastTravelAllowedKeySC@f4m_142a76150@@3VBSFixedString@1@A": "?FastTravelAllowedKeySC@FastTravelCommandResult@@0VBSFixedStringCS@@B",
-"?FastTravelCommandResult_FastTravelAllowedKeySC@f4m_142bc73b0@@3DA": "?FastTravelAllowedKeySC@FastTravelCommandResult@@0VBSFixedStringCS@@B",
 "?FastTravelCommandResult_Serialize@f4m_1409f8da0@@YAX_J_K@Z": "?Serialize@FastTravelCommandResult@@UEBAXAEAVValue@Json@@@Z",
 "?Json_Value_ctor@f4m_1409f8da0@@YA_K_KE@Z": "??0Value@Json@@QEAA@_N@Z",
 "?Json_Value_ctor_2@f4m_1409f8da0@@YA_K_K0@Z": "??0Value@Json@@QEAA@PEBD@Z",
 "?Json_Value_op_assign@f4m_1409f8da0@@YAX_K0@Z": "??4Value@Json@@QEAAAEAV01@V01@@Z",
 "?Json_Value_op_at@f4m_1409f8da0@@YA_K_K0@Z": "??AValue@Json@@QEAAAEAV01@PEBD@Z",
-"?PipboyCommandResult_Serialize@f4m_1409f8da0@@YAXXZ": "?Serialize@PipboyCommandResult@@UEBAXAEAVValue@Json@@@Z",
-"?atexit_f@f4m_142a76120@@YAHP6AXXZ@Z": "atexit",
-"?atexit_f@f4m_142a76150@@YAHP6AXXZ@Z": "atexit",
-"?destroy_FailureMessageKeySC@f4m_142a76120@@YAXXZ": "`dynamic atexit destructor for 'FastTravelCommandResult::FailureMessageKeySC''",
-"?destroy_FailureMessageKeySC@f4m_142bc73a0@@YAXXZ": "`dynamic atexit destructor for 'FastTravelCommandResult::FailureMessageKeySC''",
-"?destroy_FastTravelAllowedKeySC@f4m_142a76150@@YAXXZ": "`dynamic atexit destructor for 'FastTravelCommandResult::FastTravelAllowedKeySC''",
-"?destroy_FastTravelAllowedKeySC@f4m_142bc73b0@@YAXXZ": "`dynamic atexit destructor for 'FastTravelCommandResult::FastTravelAllowedKeySC''",
-"?init_FailureMessageKeySC@f4m_142a76120@@YAXXZ": "`dynamic initializer for 'FastTravelCommandResult::FailureMessageKeySC''",
-"?init_FastTravelAllowedKeySC@f4m_142a76150@@YAXXZ": "`dynamic initializer for 'FastTravelCommandResult::FastTravelAllowedKeySC''"
+"?PipboyCommandResult_Serialize@f4m_1409f8da0@@YAXXZ": "?Serialize@PipboyCommandResult@@UEBAXAEAVValue@Json@@@Z"
 }
 }

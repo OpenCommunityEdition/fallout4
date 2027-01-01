@@ -1,11 +1,4 @@
 {
-"2": {
-"??1?$hkMapBase@_K_KU?$hkMapOperations@_K@f4m_1419437b0@@@f4m_1419437b0@@QEAA@XZ": "??1?$hkMapBase@_K_KU?$hkMapOperations@_K@@@@QEAA@XZ",
-"?clearAndDeallocate@?$hkMapBase@_K_KU?$hkMapOperations@_K@f4m_1419437b0@@@f4m_1419437b0@@QEAAXAEAVhkMemoryAllocator@2@@Z": "?clearAndDeallocate@?$hkMapBase@_K_KU?$hkMapOperations@_K@@@@QEAAXAEAVhkMemoryAllocator@@@Z",
-"?hkContainerHeapAllocator_s_alloc@f4m_1419437b0@@3VhkMemoryAllocator@1@A": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
-"?updateMetadataInplace@hkClass@f4m_1419437b0@@SAXPEAPEAV12@H@Z": "?updateMetadataInplace@hkClass@@SAXPEAPEAV1@H@Z",
-"?updateMetadataInplace@hkClass@f4m_1419437b0@@SAXPEAV12@AEAV?$hkPointerMap@PEBVhkClass@f4m_1419437b0@@HUhkContainerHeapAllocator@2@@2@H@Z": "?updateMetadataInplace@hkClass@@SAXPEAV1@AEAV?$hkPointerMap@PEBVhkClass@@HUhkContainerHeapAllocator@@@@H@Z"
-},
 "3": {
 "?hkClassMemberClass_f@f4m_141943b30@@3PAEA": "?hkClassMemberClass@@3VhkClass@@B",
 "?hkClassMember_getClass@f4m_1419438b0@@YA_K_K@Z": "?getClass@hkClassMember@@QEBAPEBVhkClass@@XZ",

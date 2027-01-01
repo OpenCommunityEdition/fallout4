@@ -15,13 +15,6 @@
 "?calcScalingParameters@hknpShapeUtil@f4m_1416df360@@SAXW4Enum@hknpShapeType@2@PEIBVhkcdVertex@2@HW4ScaleMode@hknpShape@2@PEIAVhkVector4f@@PEIAM3@Z": "?calcScalingParameters@hknpShapeUtil@@SAXW4Enum@hknpShapeType@@PEIBVhkcdVertex@@HW4ScaleMode@hknpShape@@PEIAVhkVector4f@@PEIAM3@Z",
 "?fire@?$hkSignal1@E@f4m_1416df360@@QEAAXE@Z": "?fire@?$hkSignal1@E@@QEAAXE@Z"
 },
-"4": {
-"?castRayImpl@hknpScaledConvexShapeBase@f4m_1416e0120@@UEBAXPEAUhknpCollisionQueryContext@2@AEBUhknpRayCastQuery@2@AEBUhknpQueryFilterData@2@AEBUhknpShapeQueryInfo@2@PEAVhknpCollisionQueryCollector@2@@Z": "?castRayImpl@hknpScaledConvexShapeBase@@UEBAXPEAUhknpCollisionQueryContext@@AEBUhknpRayCastQuery@@AEBUhknpQueryFilterData@@AEBUhknpShapeQueryInfo@@PEAVhknpCollisionQueryCollector@@@Z",
-"?hkMonitorStream__m_instance@@3V?$hkThreadLocalData@PEAVhkMonitorStream@f4m_1416e0120@@@@A": "?hkMonitorStream__m_instance@@3V?$hkThreadLocalData@PEAVhkMonitorStream@@@@A",
-"?rayCast@hkcdGsk@f4m_1416e0120@@YA_NPEBVhkcdVertex@2@HAEBURayCastInput@12@AEAURayCastOutput@12@@Z": "?rayCast@hkcdGsk@@YA_NPEBVhkcdVertex@@HAEBURayCastInput@1@AEAURayCastOutput@1@@Z",
-"?safeUsingDynamicTolerance@hkcdRayCastTriangle@f4m_1416e0120@@YA?AUhkcdRayCastResult@2@AEBUhkcdRay@2@AEBVhkVector4f@@11V?$hkFlags@W4Enum@hkcdRayQueryFlags@f4m_1416e0120@@I@@AEAVhkSimdFloat32@@AEAV5@@Z": "?safeUsingDynamicTolerance@hkcdRayCastTriangle@@YA?AUhkcdRayCastResult@@AEBUhkcdRay@@AEBVhkVector4f@@11V?$hkFlags@W4Enum@hkcdRayQueryFlags@@I@@AEAVhkSimdFloat32@@AEAV4@@Z",
-"hkVector4fComparison_maskToComparison_3": "hkVector4fComparison_maskToComparison"
-},
 "5": {
 "??1hknpScaledConvexShape@f4m_1416e2b20@@UEAA@XZ": "??1hknpScaledConvexShape@@UEAA@XZ",
 "??1hknpShape_FUN_1414d8570@f4m_1416e2b20@@UEAA@XZ": "??1hknpShape@@UEAA@XZ",
@@ -30,11 +23,7 @@
 "?fire@hkSignal0@f4m_1416e2b20@@QEAAXXZ": "?fire@hkSignal0@@QEAAXXZ"
 },
 "6": {
-"??0hknpScaledConvexShape@f4m_1416e2a70@@QEAA@PEBVhknpConvexShape@1@AEBVhkVector4f@1@W4ScaleMode@hknpShape@1@@Z": "??0hknpScaledConvexShape@@QEAA@PEBVhknpConvexShape@@AEBVhkVector4f@@W4ScaleMode@hknpShape@@@Z",
-"??0hknpScaledConvexShapeBase@f4m_1416e2a70@@QEAA@PEBVhknpConvexShape@1@AEBVhkVector4f@1@W4ScaleMode@hknpShape@1@@Z": "??0hknpScaledConvexShapeBase@@QEAA@PEBVhknpConvexShape@@AEBVhkVector4f@@W4ScaleMode@hknpShape@@@Z",
-"??_7hknpScaledConvexShape@f4m_1416e2a70@@6B@": "??_7hknpScaledConvexShape@@6B@",
 "?DAT_142c4a7c0@f4m_1416e3120@@3PAEA": "??_7hkBaseObject@@6B@",
-"?DAT_142dc1208@f4m_1416e2ad0@@3PAEA": "??_7hknpScaledConvexShape@@6B@",
 "?DAT_143828620@f4m_1416e24e0@@3VhkTransformf@@A": "?g_vectorfConstants@@3QBT__m128@@B+0x1d0",
 "?_boundMinAngle@?A0x@f4m_1416e2c90@@YAMAEBVhkVector4f@@M@Z": "`anonymous namespace'::_boundMinAngle",
 "?buildAabbMassProperties@hknpShapeUtil@f4m_1416e28a0@@SA?AUhkResult@@AEBUMassConfig@hknpShape@2@AEBVhkAabb@@AEAUhkDiagonalizedMassProperties@2@@Z": "?buildAabbMassProperties@hknpShapeUtil@@SA?AUhkResult@@AEBUMassConfig@hknpShape@@AEBVhkAabb@@AEAUhkDiagonalizedMassProperties@@@Z",
@@ -51,12 +40,10 @@
 "?hkMemoryRouter_s_memoryRouter@f4m_1416e3120@@3IA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "?hkSignal1_fire@f4m_1416e35a0@@YAXPEAUBody@1@E@Z": "?fire@?$hkSignal1@E@@QEAAXE@Z",
 "?hkcdPointSegmentDistanceSquared_f@f4m_1416e2ba0@@YA?AVhkSimdFloat32@@AEBVhkVector4f@@00PEAV3@@Z": "hkcdPointSegmentDistanceSquared",
-"?hknpScaledConvexShapeBase_ctor@f4m_1416e2ad0@@YAXPEAX@Z": "??0hknpScaledConvexShapeBase@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
 "?hknpScaledConvexShapeBase_queryAabbImpl@f4m_1416e26a0@@YAXPEAVhknpShape@1@PEAUhknpCollisionQueryContext@1@AEBUhknpAabbQuery@1@AEBUhknpShapeQueryInfo@1@AEBUhknpQueryFilterData@1@3PEAVhknpCollisionQueryCollector@1@PEAVhkAabb@@@Z": "?queryAabbImpl@hknpScaledConvexShapeBase@@UEBAXPEAUhknpCollisionQueryContext@@AEBUhknpAabbQuery@@AEBUhknpShapeQueryInfo@@AEBUhknpQueryFilterData@@2PEAVhknpCollisionQueryCollector@@PEAVhkAabb@@@Z",
 "?hknpScaledConvexShapeBase_setScale@ScaledShape@f4m_1416e35a0@@QEAAXAEBT__m128@@I@Z": "?setScale@hknpScaledConvexShapeBase@@QEAAXAEBVhkVector4f@@W4ScaleMode@hknpShape@@@Z",
 "?hknpScaledConvexShapeScaleAndTransformCollector_op_delete@f4m_1416e2ff0@@YAX_J@Z": "??3hknpScaledConvexShapeScaleAndTransformCollector@?A0xb79ee19d@@SAXPEAX_K@Z",
 "?hknpScaledConvexShapeScaleAndTransformCollector_scalar_deleting_destructor@f4m_1416e3120@@YAPEA_KPEA_K_K@Z": "??_EhknpScaledConvexShapeScaleAndTransformCollector@?A0xb79ee19d@@UEAAPEAXI@Z",
-"?hknpScaledConvexShape_ctor@f4m_1416e2ad0@@YAPEAXPEAUObject@1@@Z": "??0hknpScaledConvexShape@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
 "?hknpShapeUtil_calcScalingParameters@f4m_1416e35a0@@YAXHPEBXIIPEAT__m128@@PEAMPEAX@Z": "?calcScalingParameters@hknpShapeUtil@@SAXW4Enum@hknpShapeType@@PEIBVhkcdVertex@@HW4ScaleMode@hknpShape@@PEIAVhkVector4f@@PEIAM3@Z",
 "?init@hknpScaledConvexShapeBase@f4m_1416e3400@@IEAAXPEBUhknpConvexShape@2@AEBVhkVector4f@@W4ScaleMode@hknpShape@2@@Z": "?init@hknpScaledConvexShapeBase@@IEAAXPEBVhknpConvexShape@@AEBVhkVector4f@@W4ScaleMode@hknpShape@@@Z",
 "?queryAabbImpl@hknpScaledConvexShapeBase@f4m_1416e24e0@@UEBAXPEAUhknpCollisionQueryContext_1416e24e0@2@AEBUhknpAabbQuery_1416e24e0@2@AEBUhknpShapeQueryInfo_1416e24e0@2@AEBUhknpQueryFilterData_1416e24e0@2@2PEAV?$hkArray@IUhkContainerHeapAllocator@@@@PEAVhkAabb@@@Z": "?queryAabbImpl@hknpScaledConvexShapeBase@@UEBAXPEAUhknpCollisionQueryContext@@AEBUhknpAabbQuery@@AEBUhknpShapeQueryInfo@@AEBUhknpQueryFilterData@@2PEAV?$hkArray@IUhkContainerHeapAllocator@@@@PEAVhkAabb@@@Z",

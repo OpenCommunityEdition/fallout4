@@ -1,3 +1,4 @@
+#include "bscore/bsspinlock.h"
 #include "bscore/memorycontexttracker.h"
 #include "bscore/memorydefs.h"
 #include "bsmain/setting.h"
@@ -34,6 +35,12 @@ extern SettingT<GameSettingCollection> iMapMarkerFadeStartDistance;
 extern SettingT<GameSettingCollection> iMapMarkerFullAlphaDistance;
 extern NiPointer<PlayerCharacter> pPlayer;
 namespace nsHUDModes { const HUDModeType &GetCharGenHUDMode(unsigned int); }
+
+namespace HUDMenuUtils {
+
+BSSpinLock slHUDCameraLock;
+
+}  // namespace HUDMenuUtils
 
 namespace SendHUDMessage {
 

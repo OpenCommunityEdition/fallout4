@@ -197,18 +197,3 @@ void DisarmEffect_Update(Object* apArg1, float apArg2)
     }
 }
 }   // namespace f4m_140c5b120
-
-// @f4 0x142a95710
-// `anonymous namespace'::`dynamic initializer for 'disarmRegistrar''   disarmeffect.cpp:104
-namespace f4m_142a95720 {
-extern unsigned char DAT_145a6a1e0[];
-
-void DisarmEffect_CheckTarget();
-void DisarmEffect_Instantiate();
-void ActiveEffectFactory_AutoAERegistrar_ctor(void*, uint32_t, void (*)(), int, void (*)());
-
-void init_disarmRegistrar()
-{
-    ActiveEffectFactory_AutoAERegistrar_ctor(DAT_145a6a1e0, 9, DisarmEffect_Instantiate, 0, DisarmEffect_CheckTarget);
-}
-}   // namespace f4m_142a95720

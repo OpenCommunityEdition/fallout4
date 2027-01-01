@@ -19,82 +19,6 @@ extern "C" uint64_t MemoryHeap_Size(void* unk_rcx, uint64_t* unk_rdx_minus_0x20)
 }
 }   // namespace f4m_141b1a2e0
 
-// @f4 0x141b1a2f0
-// MemoryHeap::TotalSize   memoryheap.cpp:203
-namespace f4m_141b1a300 {
-// The bookkeeping header the heap keeps immediately in front of every block it hands out.
-// src: RTTI (IMemoryHeap/MemoryHeap); the 0x20-byte layout and the size word are read from the machine code.
-struct MemoryHeapBlockHeader {
-    uint64_t sizeAndFlags;  // low 61 bits hold the requested size, the top three bits are flags
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-};
-
-// MemoryHeap, virtual function slot 11: the total size of a heap block, header included.
-// src: RTTI (MemoryHeap vtable, slot 11)
-class MemoryHeap {
-public:
-    uint64_t GetSize(const void* block);
-};
-
-uint64_t MemoryHeap::GetSize(const void* block)
-{
-    const MemoryHeapBlockHeader* header =
-        reinterpret_cast<const MemoryHeapBlockHeader*>(block) - 1;
-    uint64_t size = header->sizeAndFlags & 0x1fffffffffffffffULL;
-    return ((size + 0xf) & ~0xfULL) + 0x20;
-}
-}   // namespace f4m_141b1a300
-
-// @f4 0x141b1a350
-// MemoryHeap::DoHeapAllocation   memoryheap.cpp:86
-namespace f4m_141b1a360 {
-extern "C" __declspec(dllimport) void* __stdcall VirtualAlloc(void* lpAddress, size_t dwSize, uint32_t flAllocationType, uint32_t flProtect);
-extern "C" __declspec(dllimport) int __stdcall VirtualFree(void* lpAddress, size_t dwSize, uint32_t dwFreeType);
-
-struct Allocator
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void Hook();
-};
-
-void* MemoryHeap_DoHeapAllocation(Allocator* alloc, size_t reserveSize, size_t size)
-{
-    void* base = VirtualAlloc(nullptr, reserveSize, 0x2000, 4);
-    if (base && size)
-    {
-        alloc->Hook();
-        void* result = VirtualAlloc(base, size, 0x1000, 4);
-        if (!result)
-        {
-            VirtualFree(base, 0, 0x8000);
-            return nullptr;
-        }
-        return base;
-    }
-    return base;
-}
-}   // namespace f4m_141b1a360
-
-// @f4 0x141b1a3f0
-// MemoryHeap::DoHeapFree   memoryheap.cpp:109
-namespace f4m_141b1a400 {
-extern "C" __declspec(dllimport) int __stdcall VirtualFree(void* address, unsigned long long size, unsigned long freeType);
-
-// src: Windows import (VirtualFree with MEM_RELEASE); releases the whole reservation. Name unknown.
-int MemoryHeap_DoHeapFree(void* unused, void* address)
-{
-    return VirtualFree(address, 0, 0x8000);
-}
-}   // namespace f4m_141b1a400
-
 // @f4 0x141b1a410
 // MemoryHeap::CreateMorePages   memoryheap.cpp:122
 namespace f4m_141b1a420 {
@@ -319,54 +243,6 @@ bool UnitTestMemoryHeap::TestMergeFreeBlocks(void* apFirstBlock, void* apSecondB
     return bResult;
 }
 }   // namespace f4m_141b1a630
-
-// @f4 0x141b1a700
-// UnitTestMemoryHeap::DeallocateWithoutDefragment   memoryheap.cpp:364
-namespace f4m_141b1a710 {
-// UnitTestMemoryHeap::DeallocateWithoutDefragment  // src: PDB 1.10.155
-
-extern "C" __declspec(dllimport) void EnterCriticalSection(void* cs);
-extern "C" __declspec(dllimport) void LeaveCriticalSection(void* cs);
-
-struct HeapBlock {
-    uint64_t uiMemSize;      // 0x00
-    HeapBlock* pPrevious;    // 0x08
-    uint64_t FreeOrUsed;     // 0x10
-    HeapBlock* pNextFree;    // 0x18
-};
-
-struct UnitTestMemoryHeap;
-extern "C" void AbstractHeap_AddBlockToFreeList(UnitTestMemoryHeap* self, HeapBlock* block);
-
-struct BSCriticalSection {
-    char CriticalSection[0x28];
-};
-
-struct CriticalSectionGuard {
-    void* section;
-    CriticalSectionGuard(void* s) : section(s) { EnterCriticalSection(section); }
-    ~CriticalSectionGuard() { if (section != nullptr) LeaveCriticalSection(section); }
-};
-
-struct UnitTestMemoryHeap {
-    void* vftable;                        // 0x00
-    BSCriticalSection CriticalSectionO;   // 0x08
-    char pad30[0x48];                     // 0x30
-    uint64_t iBlockMemAllocated;          // 0x78
-
-    void DeallocateWithoutDefragment(HeapBlock* apPointer);
-};
-
-void UnitTestMemoryHeap::DeallocateWithoutDefragment(HeapBlock* apPointer)
-{
-    if (apPointer != nullptr)
-    {
-        CriticalSectionGuard guard(&this->CriticalSectionO);
-        iBlockMemAllocated += -32 - (((apPointer[-1].uiMemSize & 0x1fffffffffffffffULL) + 15) & ~15ULL);
-        AbstractHeap_AddBlockToFreeList(this, apPointer - 1);
-    }
-}
-}   // namespace f4m_141b1a710
 
 // @f4 0x141b1a880
 // UnitTestMemoryHeap::`scalar deleting destructor'

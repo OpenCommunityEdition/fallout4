@@ -120,6 +120,7 @@ template BSTSmartPointer<BSScript::IStackCallbackFunctor, ::BSTSmartPointerIntru
 template BSTSmartPointer<BSScript::IStackCallbackFunctor, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(LatentCallback *);
 template BSTSmartPointer<BSScript::IStore, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(GameScript::Store *);
 template unsigned int BSTObjectArena<BSTSmartPointer<BSScript::Object, ::BSTSmartPointerIntrusiveRefCount>, BSTObjectArenaScrapAlloc, 32>::Add<BSScript::Object *>(BSScript::Object *);
+template bool BSTFreeList<BSTSmartPointer<GameScript::DelayFunctor, ::BSTSmartPointerIntrusiveRefCount>>::Allocate<BSTSmartPointer<GameScript::DelayFunctor, ::BSTSmartPointerIntrusiveRefCount>>(BSTFreeListElem<BSTSmartPointer<GameScript::DelayFunctor, ::BSTSmartPointerIntrusiveRefCount>> *&, BSTSmartPointer<GameScript::DelayFunctor, ::BSTSmartPointerIntrusiveRefCount>);
 template void BSSwap<BSTScatterTableEntry<BSFixedString, BSFixedString, ::BSTSetKeyValuePolicy> *>(BSTScatterTableEntry<BSFixedString, BSFixedString, ::BSTSetKeyValuePolicy> *&, BSTScatterTableEntry<BSFixedString, BSFixedString, ::BSTSetKeyValuePolicy> *&);
 template void BSSwap<BSTCommonLLMessageQueue<BSTSmartPointer<GameScript::DelayFunctor, ::BSTSmartPointerIntrusiveRefCount>> *>(BSTCommonLLMessageQueue<BSTSmartPointer<GameScript::DelayFunctor, ::BSTSmartPointerIntrusiveRefCount>> *&, BSTCommonLLMessageQueue<BSTSmartPointer<GameScript::DelayFunctor, ::BSTSmartPointerIntrusiveRefCount>> *&);
 template void BSTHashMapBase<BSTHashMapTraits<BSFixedString, BSScript::ErrorLogger *, BSTDefaultScatterTable<BSFixedString, BSScript::ErrorLogger *>>>::ClearEach<UserLogDeleteFunctor>(UserLogDeleteFunctor &, bool);
@@ -585,6 +586,7 @@ template void * BSTSingletonSDMOpStaticBuffer<GameScript::TeleportEventHandler>:
 template void * BSTSingletonSDMOpStaticBuffer<GameScript::TimerEventHandler>::QBuffer();
 template void * BSTSingletonSDMOpStaticBuffer<GameScript::TrackedStatsEventHandler>::QBuffer();
 template void * BSTSingletonSDMOpStaticBuffer<GameScript::WaitEventHandler>::QBuffer();
+template unsigned int ForEachCounter<BSTSmartPointer<GameScript::DelayFunctor, ::BSTSmartPointerIntrusiveRefCount>>::QCount() const;
 template bool BSTObjectArena<BSTSmartPointer<BSScript::Object, ::BSTSmartPointerIntrusiveRefCount>, BSTObjectArenaScrapAlloc, 32>::QEmpty() const;
 template bool BSTObjectArena<BSScript::Internal::ReadableStringTable::StringTableScrapPage, BSTObjectArenaScrapAlloc, 1>::QEmpty() const;
 template GameScript::BasicEventHandler & BSTSingletonSDM<GameScript::BasicEventHandler, ::BSTSingletonSDMOpStaticBuffer>::QInstance();

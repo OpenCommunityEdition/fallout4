@@ -173,26 +173,11 @@
 "?getMeshShape@NVFlex@f4m_14027c150@@YAXAEBVhknpShape@2@PEAUFlexTriangleMesh@2@AEBVhkTransformf@@M_NAEAUCollisionObjectInfo@12@AEAV?$BSTArray@TFlexCollisionGeometry@f4m_14027c150@@VPinnedArrayAllocator@NVFlex@2@@@AEAV?$BSTArray@VNiPoint4@@VPinnedArrayAllocator@NVFlex@f4m_14027c150@@@@66AEAV?$BSTArray@UQuaternion@NVFlex@f4m_14027c150@@VPinnedArrayAllocator@23@@@67AEAV?$BSTArray@HVPinnedArrayAllocator@NVFlex@f4m_14027c150@@@@8@Z": "?getMeshShape@NVFlex@@YAXAEBVhknpShape@@PEAUFlexTriangleMesh@@AEBVhkTransformf@@M_NAEAUCollisionObjectInfo@1@AEAV?$BSTArray@TFlexCollisionGeometry@@VPinnedArrayAllocator@NVFlex@@@@AEAV?$BSTArray@VNiPoint4@@VPinnedArrayAllocator@NVFlex@@@@66AEAV?$BSTArray@UQuaternion@NVFlex@@VPinnedArrayAllocator@2@@@67AEAV?$BSTArray@HVPinnedArrayAllocator@NVFlex@@@@8@Z",
 "hkVector4fComparison_maskToComparison_f": "hkVector4fComparison_maskToComparison"
 },
-"14": {
-"?_setVertices@hknpTriangleShape@f4m_14027fe80@@QEAAXAEBVhkVector4f@@000@Z": "?_setVertices@hknpTriangleShape@@QEAAXAEBVhkVector4f@@000@Z"
-},
 "15": {
 "?DAT_142c68040@@3T__m128@@B": "hkVector4fComparison_maskToComparison+0x10",
 "?DAT_142c68050@@3T__m128@@B": "hkVector4fComparison_maskToComparison+0x20",
 "?DAT_142c68070@@3T__m128@@B": "hkVector4fComparison_maskToComparison+0x40",
 "?GetHavokWorld@TESObjectCELL@@QEAAPEAVbhkWorld@@XZ": "?GetbhkWorld@TESObjectCELL@@QEBAPEAVbhkWorld@@XZ"
-},
-"18": {
-"?AddUninitialized@BSTArrayBase@@QEAAIAEAUIAllocatorFunctor@1@II@Z": "?AddUninitialized@BSTArrayBase@@QEAAIAEBUIAllocatorFunctor@1@II@Z",
-"?DAT_142c48d60@@3MB": "__real@3f800000",
-"?DAT_142c68f10@@3NB": "__real@3eb0c6f7a0b5ed8d",
-"?DAT_142c68f30@@3VhkVector4f@@B": "__xmm@0000000000000000000000003f800000",
-"?DAT_142c68f70@@3VhkVector4f@@B": "__xmm@3f0000003f0000003f0000003f000000",
-"?DAT_143828620@@3VhkVector4f@@B": "?g_vectorfConstants@@3QBT__m128@@B+0x1d0",
-"?DAT_143828630@@3VhkVector4f@@B": "?g_vectorfConstants@@3QBT__m128@@B+0x1e0",
-"?DAT_143828640@@3VhkVector4f@@B": "?g_vectorfConstants@@3QBT__m128@@B+0x1f0",
-"?fHk2BSScaleSC@@3MA": "fHk2BSScaleSC",
-"hkVector4fComparison_maskToComparison_f": "hkVector4fComparison_maskToComparison"
 },
 "19": {
 "?AddUninitialized@BSTArrayBase@@QEAAIAEAUIAllocatorFunctor@1@II@Z": "?AddUninitialized@BSTArrayBase@@QEAAIAEBUIAllocatorFunctor@1@II@Z",

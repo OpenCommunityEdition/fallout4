@@ -18,6 +18,11 @@ StickyRandomProperties::StickyRandomProperties(float afStickTimeMin, float afSti
                                                fStickTimeMin(afStickTimeMin), fStickTimeMax(afStickTimeMax),
                                                fStretchLenMin(afStretchLenMin), fStretchLenMax(afStretchLenMax) {}
 
+bool StickyRandomProperties::operator==(const StickyRandomProperties &arRHS) const {
+    return fStickTimeMin == arRHS.fStickTimeMin && fStickTimeMax == arRHS.fStickTimeMax && fStretchLenMin == arRHS.fStretchLenMin &&
+        fStretchLenMax == arRHS.fStretchLenMax;
+}
+
 bhkStickyContactAction::~bhkStickyContactAction() {
     Kill();
     --iCount;

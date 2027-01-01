@@ -575,30 +575,6 @@ bool ImageSpaceEffectScalableAmbientObscuranceCS::UpdateParams(
 }
 }   // namespace f4m_14286c140
 
-// @f4 0x14286c530
-// ImageSpaceEffectScalableAmbientObscuranceCS::ToggleSAO   imagespaceeffectscalableambientobscurancecs.cpp:75
-namespace f4m_14286c540 {
-struct Object_14286c540 {
-    char pad00[8];
-    bool visible;     // 08
-    char pad09[0x117];
-    bool forced;      // 120
-    bool toggled;     // 121
-};
-
-// Flips the toggle and updates visibility (visible when forced or toggled).
-void ImageSpaceEffectScalableAmbientObscuranceCS_ToggleSAO(Object_14286c540* object)
-{
-    bool toggled = !object->toggled;
-    object->toggled = toggled;
-    if (object->forced || toggled) {
-        object->visible = true;
-    } else {
-        object->visible = toggled;
-    }
-}
-}   // namespace f4m_14286c540
-
 // @f4 0x14286c560
 // ImageSpaceEffectScalableAmbientObscuranceCS::UpdateComputeShaderParam   imagespaceeffectscalableambientobscurancecs.cpp:831
 namespace f4m_14286c570 {

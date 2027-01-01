@@ -9,7 +9,8 @@
 
 hclConstraintSet::hclConstraintSet(hclConstraintSetType aeHclConstraintSetType) : m_name("Unnamed"), m_type(aeHclConstraintSetType) {}
 
-hclConstraintSet::~hclConstraintSet() {}
+hclConstraintSet::~hclConstraintSet() {
+}
 
 hkReferencedObject *hclConstraintSet::createInstanceData(const hclSimClothInstance *apHclSimClothInstance) const {
     return 0;

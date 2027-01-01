@@ -84,36 +84,3 @@ void hkbBehaviorJobQueueUtils::registerWithJobQueue(hkJobQueue* jobQueue)
     jobQueue->registerJobHandler(HK_JOB_TYPE_BEHAVIOR, jobHandlerFuncs);
 }
 }   // namespace f4m_141e1a810
-
-// @f4 0x141e1a890
-// hkbBehaviorJobQueueUtils::popBehaviorJob   hkbbehaviorjobqueueutils.cpp:21
-namespace f4m_141e1a8a0 {
-struct hkJobQueue
-{
-    struct DynamicData;
-    struct JobQueueEntry;
-    enum JobPopFuncResult
-    {
-        JOB_QUEUE_RESULT_OK = 0
-    };
-};
-
-struct hkJobQueue::JobQueueEntry
-{
-    char data[0x100];
-};
-
-struct hkJobQueue::DynamicData;
-
-struct hkbBehaviorJobQueueUtils
-{
-    static hkJobQueue::JobPopFuncResult popBehaviorJob(hkJobQueue& queue, hkJobQueue::DynamicData* data, hkJobQueue::JobQueueEntry& jobIn, hkJobQueue::JobQueueEntry& jobOut);
-};
-
-// src: PC_PDB_2019 0x141e1a8a0
-hkJobQueue::JobPopFuncResult hkbBehaviorJobQueueUtils::popBehaviorJob(hkJobQueue& queue, hkJobQueue::DynamicData* data, hkJobQueue::JobQueueEntry& jobIn, hkJobQueue::JobQueueEntry& jobOut)
-{
-    memcpy(&jobOut, &jobIn, sizeof(hkJobQueue::JobQueueEntry));
-    return hkJobQueue::JOB_QUEUE_RESULT_OK;
-}
-}   // namespace f4m_141e1a8a0

@@ -151,36 +151,3 @@ void hkMemoryRouter::easyFree(hkMemoryAllocator& b, void* p) {
     f(&b, q, (int)(n + 0x10));
 }
 }   // namespace f4m_1414aea50
-
-// @f4 0x142adfae0
-// `dynamic initializer for 'hkMemoryRouter::s_memoryRouter''   hkmemoryrouter.cpp:25
-namespace f4m_142adfaf0 {
-extern uint32_t hkMemoryRouter_s_memoryRouter;
-extern uint32_t destroy_s_memoryRouter;
-
-void atexit_f(uint32_t* key);
-
-void init_s_memoryRouter()
-{
-    uint32_t key = TlsAlloc();
-    hkMemoryRouter_s_memoryRouter = key;
-    atexit_f(&destroy_s_memoryRouter);
-}
-}   // namespace f4m_142adfaf0
-
-// @f4 0x142bfbfa0
-// `dynamic atexit destructor for 'hkMemoryRouter::s_memoryRouter''
-namespace f4m_142bfbfb0 {
-struct RouterCleanup : hkMemoryRouter
-{
-    static void ReleaseSlot()
-    {
-        s_memoryRouter.~hkThreadLocalData();
-    }
-};
-
-void destroy_s_memoryRouter_2()
-{
-    RouterCleanup::ReleaseSlot();
-}
-}   // namespace f4m_142bfbfb0

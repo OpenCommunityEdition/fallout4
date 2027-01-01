@@ -7,52 +7,6 @@
 #include <stdint.h>
 #include <stddef.h>
 
-// @f4 0x140c4d230
-// AccumulatingValueModifierEffect::SaveGame   accumulatingvaluemodifiereffect.cpp:72
-namespace f4m_140c4d240 {
-// src: reasoned layout from these functions: the save buffer (data at +8, capacity at +0x10, size at +0x14)
-struct AccumulatingEffectSaveBuffer {
-    void* vtable;
-    char* data;         // 08
-    uint32_t capacity;  // 10
-    uint32_t size;      // 14
-};
-
-void BGSSaveGameBuffer_ExpandBuffer(AccumulatingEffectSaveBuffer* buffer, uint32_t size);  // grows the buffer to at least the size
-
-// src: reasoned name: appends one value to the buffer, growing it first when needed
-template <class T>
-inline void AccumulatingEffectWrite(AccumulatingEffectSaveBuffer* buffer, T value)
-{
-    uint32_t size = buffer->size + sizeof(T);
-    if (size > buffer->capacity) {
-        BGSSaveGameBuffer_ExpandBuffer(buffer, size);
-    }
-    *reinterpret_cast<T*>(buffer->data + buffer->size) = value;
-    buffer->size = size;
-}
-
-// src: RTTI (.?AVAccumulatingValueModifierEffect@@, a ValueModifierEffect); fields from this function
-struct AccumulatingEffectSaveView {
-    uint8_t unk00[0xa8];
-    float unkA8;  // A8
-    float unkAC;  // AC
-    float unkB0;  // B0
-};
-
-void ActiveEffect_SaveGame(AccumulatingEffectSaveView* effect, AccumulatingEffectSaveBuffer* buffer);  // ActiveEffect's save
-
-// src: RTTI (slot 11 of AccumulatingValueModifierEffect's vtable); the function's name is not known. Saves the base
-// effect, then its three accumulator values.
-void AccumulatingValueModifierEffect_SaveGame(AccumulatingEffectSaveView* effect, AccumulatingEffectSaveBuffer* buffer)
-{
-    ActiveEffect_SaveGame(effect, buffer);
-    AccumulatingEffectWrite(buffer, effect->unkA8);
-    AccumulatingEffectWrite(buffer, effect->unkAC);
-    AccumulatingEffectWrite(buffer, effect->unkB0);
-}
-}   // namespace f4m_140c4d240
-
 // @f4 0x140c4d380
 // AccumulatingValueModifierEffect::Start   accumulatingvaluemodifiereffect.cpp:136
 namespace f4m_140c4d390 {
@@ -714,18 +668,3 @@ void* ScalarDeletingDestructor(AccumulatingValueModifierEffect* object, unsigned
     return object;
 }
 }   // namespace f4m_140c4e040
-
-// @f4 0x142a94190
-// `anonymous namespace'::`dynamic initializer for 'accumulatorRegistrar''   accumulatingvaluemodifiereffect.cpp:36
-namespace f4m_142a941a0 {
-extern unsigned char DAT_145a69e90[];
-
-void AccumulatingValueModifierEffect_Instantiate();
-void ActiveEffectFactory_AutoAERegistrar_ctor(void*, uint32_t, void (*)(), int, void (*)());
-void ValueModifierEffect_CheckTarget();
-
-void init_accumulatorRegistrar()
-{
-    ActiveEffectFactory_AutoAERegistrar_ctor(DAT_145a69e90, 32, AccumulatingValueModifierEffect_Instantiate, 0, ValueModifierEffect_CheckTarget);
-}
-}   // namespace f4m_142a941a0

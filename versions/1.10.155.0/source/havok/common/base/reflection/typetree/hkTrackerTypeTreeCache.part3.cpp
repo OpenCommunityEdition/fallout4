@@ -235,25 +235,6 @@ const hkTrackerTypeTreeNode* hkTrackerTypeTreeCache::hkTrackerTypeTreeCache_newN
 }
 }   // namespace f4m_141abc7a0
 
-// @f4 0x141abc890
-// hkTrackerTypeTreeCache::getNamedNode   hktrackertypetreecache.cpp:108
-namespace f4m_141abc8a0 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x140];
-    unsigned char m140; // +0x140
-};
-
-void hkCachedHashMap_getWithDefault(void*, void*, int);
-
-void hkTrackerTypeTreeCache_getNamedNode(Object* apArg1, void* apArg2)
-{
-    hkCachedHashMap_getWithDefault(&apArg1->m140, apArg2, 0);
-}
-}   // namespace f4m_141abc8a0
-
 // @f4 0x141abc8b0
 // hkTrackerTypeTreeCache::newText   hktrackertypetreecache.cpp:113
 namespace f4m_141abc8c0 {
@@ -417,36 +398,6 @@ const char* hkTrackerTypeTreeCache::newText(const char* text)
 	return m_textMap.insert(text, 1);
 }
 }   // namespace f4m_141abc8c0
-
-// @f4 0x141abc9a0
-// hkTrackerTypeTreeCache::clear   hktrackertypetreecache.cpp:127
-namespace f4m_141abc9b0 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0xb8];
-    unsigned char mb8; // +0xb8
-    uint8_t padb9[0x6f];
-    unsigned char m128; // +0x128
-    uint8_t pad129[0x17];
-    unsigned char m140; // +0x140
-    uint8_t pad141[0x17];
-    unsigned char m158; // +0x158
-};
-
-void hkCachedHashMap_clear(void*);
-void hkStorageStringMap_clear(void*);
-void hkFreeList_freeAllMemory(void*);
-
-void hkTrackerTypeTreeCache_clear(Object* apArg1)
-{
-    hkFreeList_freeAllMemory(&apArg1->mb8);
-    hkStorageStringMap_clear(&apArg1->m128);
-    hkCachedHashMap_clear(&apArg1->m158);
-    hkCachedHashMap_clear(&apArg1->m140);
-}
-}   // namespace f4m_141abc9b0
 
 // @f4 0x141abc9f0
 // hkTrackerTypeTreeCache::hkTrackerTypeTreeCache   hktrackertypetreecache.cpp:14

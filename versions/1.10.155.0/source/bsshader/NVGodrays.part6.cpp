@@ -238,15 +238,3 @@ void NVGodrays::EndAccumulation()
 	GFSDK_GodraysLib_EndAccumulation(NVGodrays_godrays_ctx, BSGraphics_pContext);
 }
 }   // namespace f4m_14287a450
-
-// @f4 0x142b4ddc0
-// NVGodrays::`dynamic initializer for 'absorption_color''   nvgodrays.cpp:176
-namespace f4m_142b4ddd0 {
-extern unsigned char NVGodrays_absorption_color[];
-void BSTPoint3_ctor(void*);
-
-void NVGodrays_init_absorption_color()
-{
-    BSTPoint3_ctor(NVGodrays_absorption_color);
-}
-}   // namespace f4m_142b4ddd0

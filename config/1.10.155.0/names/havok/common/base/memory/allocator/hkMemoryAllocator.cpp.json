@@ -1,6 +1,5 @@
 {
 "3": {
-"?blockAllocBatch@hkMemoryAllocator@f4m_14174ca40@@UEAAXPEAPEAXHH@Z": "?blockAllocBatch@hkMemoryAllocator@@UEAAXPEAPEAXHH@Z",
 "?hkMemoryAllocator_blockFreeBatch@f4m_14174cab0@@YAXPEAUReceiver_14174cab0@1@PEAPEAXIH@Z": "?blockFreeBatch@hkMemoryAllocator@@UEAAXPEAPEAXHH@Z"
 }
 }

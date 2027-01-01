@@ -111,49 +111,6 @@ bool JoinAnimationPaths(
 } // namespace BSSubBehaviorUtils
 }   // namespace f4m_1414afc10
 
-// @f4 0x1414afe20
-// BSSubBehaviorUtils::CreateID   bssubbehaviorutils.cpp:52
-namespace f4m_1414afe30 {
-struct ScrapBuffer {
-    __forceinline ScrapBuffer() {
-        BSTObjectArenaScrapAllocBase_ctor();
-    }
-
-    void BSTObjectArenaScrapAllocBase_ctor();
-
-    void* data;
-};
-
-struct QueryContext {
-    __forceinline QueryContext() : head(0), tail(&head), unk38(0), unk40(_mm_setzero_si128()), unk50(0), unk58(0) {}
-    __forceinline ~QueryContext() {
-        BSTObjectArena_dtor();
-    }
-
-    void BSTObjectArena_dtor();
-
-    ScrapBuffer buffer;
-    void* head;
-    void** tail;
-    uint64_t unk38;
-    __m128i unk40;
-    uint64_t unk50;
-    uint32_t unk58;
-};
-
-struct QuerySource {
-    bool BSSubBehaviorUtils_CreateID(QueryContext* context, void* filter);
-    bool BSSubBehaviorUtils_CreateID_2(void* filter);
-};
-
-// Runs the query with a fresh context.
-bool QuerySource::BSSubBehaviorUtils_CreateID_2(void* filter) {
-    QueryContext context;
-    bool result = BSSubBehaviorUtils_CreateID(&context, filter);
-    return result;
-}
-}   // namespace f4m_1414afe30
-
 // @f4 0x1414afea0
 // BSSubBehaviorUtils::CreateID   bssubbehaviorutils.cpp:63
 namespace f4m_1414afeb0 {

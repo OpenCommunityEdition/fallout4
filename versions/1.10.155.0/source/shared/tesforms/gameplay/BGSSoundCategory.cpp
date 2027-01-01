@@ -18,6 +18,8 @@ BSFixedString muteSubTag("muteSub");
 
 namespace BGSSoundCategoryUtils {
 
+BSTEventSource<BGSSoundCategoryUtils::MenuCategoryVolumeChangedEvent> MenuVolChangedSrc;
+
 void AddRemoveVolumeChangedSink(BSTEventSink<MenuCategoryVolumeChangedEvent> *apSink, bool aAdd) {
     if (aAdd)
         MenuVolChangedSrc.RegisterSink(apSink);

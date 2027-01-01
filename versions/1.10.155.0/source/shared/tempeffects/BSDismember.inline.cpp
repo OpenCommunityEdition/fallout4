@@ -3,6 +3,7 @@
 class __declspec(dllexport) BSShaderMaterialExtraData;
 class __declspec(dllexport) hkQuaternionf;
 class __declspec(dllexport) BSDismembermentExtraData;
+struct __declspec(dllexport) hknpCollisionFlags;
 class __declspec(dllexport) VATSCommand;
 class __declspec(dllexport) BSDismembermentLimbExtraData;
 class __declspec(dllexport) Actor;
@@ -79,6 +80,7 @@ class __declspec(dllexport) BSPrecisionTimer;
 #include "havok/common/base/math/quaternion/hkquaternionf.h"
 #include "havok/common/base/math/vector/hksimdfloat32.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
+#include "havok/source/physics/physics/collide/hknpcollisionflags.h"
 #include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
 #include "shared/havok/havokstream.h"
 #include "shared/misc/handletypes.h"

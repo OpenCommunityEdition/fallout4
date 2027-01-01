@@ -1,6 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hknpPrepare2ndRoundNarrowPhaseTask.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) hknpPrepare2ndRoundNarrowPhaseTask;
+class __declspec(dllexport) hknpDeactivationManager;
 
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
@@ -14,6 +15,7 @@ class __declspec(dllexport) hknpPrepare2ndRoundNarrowPhaseTask;
 #include "havok/physics/physics/dynamics/simulation/multithreaded/hknpprepare2ndroundnarrowphasetask.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/physics/internal/dynamics/solver/constraintatom/hknpconstraintatomsolversetup.h"
+#include "havok/source/physics/physics/dynamics/simulation/deactivation/hknpdeactivationmanager.h"
 #include "havok/source/physics/physics/hknptypes.h"
 
 template <class Function, Function pFunction>
@@ -30,3 +32,4 @@ template hknpNarrowPhaseTask::NewPairSubTask * hkArrayBase<hknpNarrowPhaseTask::
 template hkResult hkArray<hknpNarrowPhaseTask::NewPairSubTask, hkContainerHeapAllocator>::reserve(int);
 template hkResult hkArray<hknpCollisionCacheRange, hkContainerHeapAllocator>::reserve(int);
 template struct Emit<int (hknpConstraintAtomSolverSetup::ConstraintStates::*)() const, &hknpConstraintAtomSolverSetup::ConstraintStates::getFirstReactivatedIndex>;
+template struct Emit<int (hknpConstraintAtomSolverSetup::ConstraintStates::*)() const, &hknpConstraintAtomSolverSetup::ConstraintStates::getLastReactivatedIndex>;

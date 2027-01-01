@@ -14,11 +14,6 @@
 "?insert@hkbAttachmentManager@f4m_1418c6a30@@AEAAXPEAUhkbAttachmentInstance@2@@Z": "?insert@hkbAttachmentManager@@AEAAXPEAUhkbAttachmentInstance@@@Z",
 "?insert@hkbAttachmentManager@f4m_1418c6ff0@@QEAAXPEAUhkbAttachmentInstance@2@@Z": "?insert@hkbAttachmentManager@@AEAAXPEAUhkbAttachmentInstance@@@Z"
 },
-"3": {
-"?getExtrapolatedWorldFromHandle@hkbHandle@f4m_1418c7260@@QEBAXPEAVhkbPhysicsInterface@2@AEAVhkTransformf@@M@Z": "?getExtrapolatedWorldFromHandle@hkbHandle@@QEBAXPEAVhkbPhysicsInterface@@AEAVhkTransformf@@M@Z",
-"?getWorldFromHandleTransform@hkbHandle@f4m_1418c7260@@QEBAXPEAVhkbPhysicsInterface@2@AEAVhkTransformf@@PEBV?$hkPointerMap@PEAVhkbCharacter@f4m_1418c7260@@PEAVhkbGeneratorOutput@2@UhkContainerHeapAllocator@@@@@Z": "?getWorldFromHandleTransform@hkbHandle@@QEBAXPEAVhkbPhysicsInterface@@AEAVhkTransformf@@PEBV?$hkPointerMap@PEAVhkbCharacter@@PEAVhkbGeneratorOutput@@UhkContainerHeapAllocator@@@@@Z",
-"?updateSetWorldFromModel@hkbAttachmentManager@f4m_1418c7260@@AEAAXMPEAUhkbAttachmentInstance@2@AEAUhkbSceneCharacters@2@_N@Z": "?updateSetWorldFromModel@hkbAttachmentManager@@AEAAXMPEAUhkbAttachmentInstance@@AEAUhkbSceneCharacters@@_N@Z"
-},
 "4": {
 "??0hkCriticalSection@f4m_1418c6890@@QEAA@H@Z": "??0hkCriticalSection@@QEAA@H@Z",
 "??0hkbAttachmentManager@f4m_1418c6890@@QEAA@PEAVhkbPhysicsInterface@1@@Z": "??0hkbAttachmentManager@@QEAA@PEAVhkbPhysicsInterface@@@Z",

@@ -1,5 +1,8 @@
 #include "game/savegame/buffers/bgsloadformbuffer.h"
 #include "game/savegame/buffers/bgsloadgamebuffer.h"
+#include "game/savegame/buffers/bgssaveformbuffer.h"
+#include "game/savegame/buffers/bgssavegamebuffer.h"
+#include "game/savegame/buffers/bgssaveloadbuffer.h"
 #include "shared/ai/packagedata.h"
 #include "shared/ai/packagedatapatrol.h"
 #include "shared/ai/packageeventaction.h"
@@ -26,6 +29,11 @@ void TESPatrolPackageData::Copy(TESPackageData *apCopy, TESForm *) {
 }
 
 void TESPatrolPackageData::InitItem(TESForm *) {
+}
+
+void TESPatrolPackageData::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) {
+    apSaveGameBuffer->SaveData(&bRepeatable, 1, 0);
+    apSaveGameBuffer->SaveData(&bStartAtNearestPoint, 1, 0);
 }
 
 void TESPatrolPackageData::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {

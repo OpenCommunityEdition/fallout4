@@ -1,10 +1,6 @@
 {
 "2": {
 "?_buildCompositeMatricesCpu@hclObjectSpaceDeformer@f4m_141fb2c50@@SAXAEBVhkMatrix4f@@PEIBV3@1IPEIAV3@@Z": "?_buildCompositeMatricesCpu@hclObjectSpaceDeformer@@SAXAEBVhkMatrix4f@@PEIBV2@1IPEIAV2@@Z",
-"?_buildCompositeMatricesSubsetCpu@hclObjectSpaceDeformer@f4m_141fb4ca0@@SAXAEBVhkMatrix4f@@PEIBV3@PEIBG1IPEIAV3@@Z": "?_buildCompositeMatricesSubsetCpu@hclObjectSpaceDeformer@@SAXAEBVhkMatrix4f@@PEIBV2@PEIBG1IPEIAV2@@Z",
-"?flagTransformRead@hclTransformSetUsageTracker@f4m_141fb2ac0@@QEAAXIIW4Component@hclTransformSetUsage@2@@Z": "?flagTransformRead@hclTransformSetUsageTracker@@QEAAXIIW4Component@hclTransformSetUsage@@@Z",
-"?flagTransformsRead@hclObjectSpaceDeformer@f4m_141fb2ac0@@QEBAXAEAVhclTransformSetUsageTracker@2@I@Z": "?flagTransformsRead@hclObjectSpaceDeformer@@QEBAXAEAVhclTransformSetUsageTracker@@I@Z",
-"?flagVertexWritten@hclBufferUsageTracker@f4m_141fb2930@@QEAAXIIW4Component@hclBufferUsage@2@@Z": "?flagVertexWritten@hclBufferUsageTracker@@QEAAXIIW4Component@hclBufferUsage@@@Z",
-"?flagVerticesWritten@hclObjectSpaceDeformer@f4m_141fb2930@@QEBAXAEAVhclBufferUsageTracker@2@IW4Component@hclBufferUsage@2@@Z": "?flagVerticesWritten@hclObjectSpaceDeformer@@QEBAXAEAVhclBufferUsageTracker@@IW4Component@hclBufferUsage@@@Z"
+"?_buildCompositeMatricesSubsetCpu@hclObjectSpaceDeformer@f4m_141fb4ca0@@SAXAEBVhkMatrix4f@@PEIBV3@PEIBG1IPEIAV3@@Z": "?_buildCompositeMatricesSubsetCpu@hclObjectSpaceDeformer@@SAXAEBVhkMatrix4f@@PEIBV2@PEIBG1IPEIAV2@@Z"
 }
 }

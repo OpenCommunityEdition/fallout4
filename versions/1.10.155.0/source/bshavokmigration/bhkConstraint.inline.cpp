@@ -1,11 +1,12 @@
 // The inline functions and templates of headers that the original's compiler wrote out for bhkConstraint.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 #ifdef BETAVERSION
+class __declspec(dllexport) hkpConstraintListener;
 class __declspec(dllexport) hkpConstraintInstance;
 class __declspec(dllexport) hkpSpringDamperConstraintMotor;
 class __declspec(dllexport) hkpVelocityConstraintMotor;
-class __declspec(dllexport) hkpConstraintListener;
 class __declspec(dllexport) bhkConstraint;
+class __declspec(dllexport) bhkEntity;
 class __declspec(dllexport) hkConstraintCinfo;
 #endif
 

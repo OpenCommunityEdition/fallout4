@@ -14,6 +14,13 @@ namespace InterfaceStrings { const BSFixedString &QConsole(); }
 
 SettingT<INISettingCollection> bShowHUDMessages("bShowHUDMessages:Interface", true);
 
+HUDMessagesModel::HUDMessagesModel() : MessagesHUDModes(nsHUDModes::QMessagesModesA()) {
+    BSTGlobalEvent::RegisterSink<HUDInventoryChangeMessageEvent>(this);
+    BSTGlobalEvent::RegisterSink<ShowHUDMessageEvent>(this);
+    BSTGlobalEvent::RegisterSink<ClearHUDMessagesEvent>(this);
+    BSTGlobalEvent::RegisterSink<HUDModeEvent>(this);
+}
+
 HUDMessagesModel::~HUDMessagesModel() {
     BSTGlobalEvent::EventSource<HUDModeEvent> *source = &BSTGlobalEvent::EventSource<HUDModeEvent>::QInstance();
     if (source)

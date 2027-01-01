@@ -325,48 +325,6 @@ void TextKeyMap::AddKeyEntry(const KeyMapEntry& keyMapEntry) {
 } // namespace Scaleform
 }   // namespace f4m_1422f77d0
 
-// @f4 0x1422f7910
-// Scaleform::GFx::TextKeyMap::Find   gfx_textfielddef.cpp:237
-namespace f4m_1422f7920 {
-namespace Scaleform {
-class KeyModifiers { public: uint8_t States; };
-namespace GFx {
-class TextKeyMap {
-public:
-    enum KeyState { State_Down, State_Up };
-    struct KeyMapEntry {
-        unsigned Action;            // 00
-        unsigned KeyCode;           // 04
-        unsigned SpecKeysPressed;   // 08
-        KeyState State;             // 0c
-    };
-    const KeyMapEntry* FindFirstEntry(unsigned keyCode) const;
-    const KeyMapEntry* Find(unsigned keyCode, const KeyModifiers& specKeysState, KeyState state) const;
-    uint64_t unk00, unk08, unk10;
-    KeyMapEntry* MapData;   // 18
-    size_t MapSize;         // 20
-};
-}}
-
-using namespace Scaleform;
-using namespace Scaleform::GFx;
-
-// src: PC_PDB_2019 0x1422f7920
-const TextKeyMap::KeyMapEntry* TextKeyMap::Find(unsigned keyCode, const KeyModifiers& specKeysState, KeyState state) const {
-    const KeyMapEntry* pentry = FindFirstEntry(keyCode);
-    while (pentry) {
-        if (pentry->State == state && (specKeysState.States & pentry->SpecKeysPressed) == pentry->SpecKeysPressed)
-            return pentry;
-        size_t index = pentry - MapData;
-        if (index + 1 < MapSize && MapData[index + 1].KeyCode == pentry->KeyCode)
-            pentry = &MapData[index + 1];
-        else
-            break;
-    }
-    return 0;
-}
-}   // namespace f4m_1422f7920
-
 // @f4 0x1422f7990
 // Scaleform::GFx::TextKeyMap::FindFirstEntry   gfx_textfielddef.cpp:219
 namespace f4m_1422f79a0 {
@@ -436,41 +394,6 @@ const TextKeyMap::KeyMapEntry* TextKeyMap::FindFirstEntry(unsigned int keyCode) 
 
 } }
 }   // namespace f4m_1422f79a0
-
-// @f4 0x1422f7e60
-// Scaleform::GFx::TextFieldDef::InitEmptyTextDef   gfx_textfielddef.cpp:148
-namespace f4m_1422f7e70 {
-struct Color_1422f7e70
-{
-    uint8_t unk00;
-    uint8_t unk01;
-    uint8_t unk02;
-    uint8_t unk03;
-};
-
-struct Target_1422f7e70
-{
-    uint8_t unk00[0x50];
-    float unk50;
-    Color_1422f7e70 color;
-    uint8_t unk58[0x28];
-    uint16_t flags;
-};
-
-void GFx_TextFieldDef_InitEmptyTextDef(Target_1422f7e70* target)
-{
-    uint16_t flag = 0x800;
-    Color_1422f7e70 value;
-    value.unk01 = 0;
-    value.unk02 = 0;
-    value.unk00 = 0;
-    target->flags |= flag;
-    value.unk03 = 0xff;
-    (&target->color)[0] = value;
-    target->unk50 = 240.0f;
-    target->flags |= 0x528;
-}
-}   // namespace f4m_1422f7e70
 
 // @f4 0x1422f99a0
 // Scaleform::GFx::Clipboard::SetPlainText   gfx_textfielddef.cpp:352

@@ -11,6 +11,7 @@
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nitransform.h"
 #include "shared/fileio/tesfile.h"
+#include "shared/formcomponents/baseformcomponent.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesformdef.h"
 #include "shared/formcomponents/tesfullname.h"
@@ -18,6 +19,7 @@
 #include "shared/misc/xgamesetting.h"
 #include "shared/pathfinding/navmesh/navmesh.h"
 #include "shared/sharedenums.h"
+#include "shared/tesforms/gameplay/bgsdefaultobject.h"
 #include "shared/tesforms/gameplay/bgssounddescriptorform.h"
 #include "shared/tesforms/objects/bgsnavmeshableobject.h"
 #include "shared/tesforms/objects/tesobjectacti.h"
@@ -26,8 +28,15 @@
 
 namespace BGSAudio { void PlayOneShot(const BGSSoundDescriptorForm *apSound, unsigned int aiOtherFlags, const NiPoint3 *apPosition, NiAVObject *apToFollow); }
 extern SettingT<GameSettingCollection> sWaterName;
+BaseFormComponent *GetComponentsTESObjectACTI(TESForm *, unsigned int);
 
 SettingT<GameSettingCollection> sWaterName("sWaterName", "Water");
+
+namespace {
+
+RegisterComponentAccessFunction TESObjectACTIregister(27, GetComponentsTESObjectACTI);
+
+}  // namespace
 
 TESObjectACTI::TESObjectACTI() {
     SetFormType(ACTI_ID);
@@ -64,6 +73,8 @@ void TESObjectACTI::SetDangerous(bool abVal) {
 void TESObjectACTI::SetIgnoreInteraction(bool abVal) {
     SetFormFlags(0x100000, abVal);
 }
+
+BGSDefaultObject kActivatorIsSwitch("ActivatorIsSwitch", 4, "Keyword to signify whether an Activator is a switch.");
 
 namespace {
 

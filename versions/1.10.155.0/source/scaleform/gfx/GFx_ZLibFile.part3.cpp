@@ -268,44 +268,6 @@ extern "C" Cls_1423ffe10* GFx_ZLibFileImpl_scalar_deleting_destructor(Cls_1423ff
 }
 }   // namespace f4m_1423ffe10
 
-// @f4 0x1423ffe40
-// Scaleform::GFx::ZLibFile::BytesAvailable   gfx_zlibfile.cpp:492
-namespace f4m_1423ffe50 {
-struct Cls_1423ffe50;
-
-struct Vtbl_1423ffe50 {
-    uint8_t unk00[0x70];
-    int32_t (__fastcall* fn70)(Cls_1423ffe50*, int32_t, int32_t);
-};
-
-struct Cls_1423ffe50 {
-    Vtbl_1423ffe50* vtable;
-    uint8_t unk08[8];
-    void* ptr10;
-};
-
-struct Sub_1423ffe50 {
-    uint8_t unk00[0x6c];
-    int32_t field6c;
-    int32_t field70;
-};
-
-extern "C" int32_t GFx_ZLibFile_BytesAvailable(Cls_1423ffe50* self)
-{
-    Sub_1423ffe50* sub = static_cast<Sub_1423ffe50*>(self->ptr10);
-    if (sub == nullptr) {
-        return 0;
-    }
-    if (sub->field6c != 0) {
-        return 0;
-    }
-    int32_t saved = sub->field70;
-    int32_t a = self->vtable->fn70(self, 0, 2);
-    int32_t b = self->vtable->fn70(self, saved, 0);
-    return a - saved;
-}
-}   // namespace f4m_1423ffe50
-
 // @f4 0x1423ffeb0
 // Scaleform::GFx::ZLibFile::Close   gfx_zlibfile.cpp:571
 namespace f4m_1423ffec0 {
@@ -355,44 +317,6 @@ extern "C" bool GFx_ZLibFile_Close(Cls_1423ffec0* self)
     return esi == 0;
 }
 }   // namespace f4m_1423ffec0
-
-// @f4 0x1423fffb0
-// Scaleform::GFx::ZLibFile::GetLength   gfx_zlibfile.cpp:445
-namespace f4m_1423fffc0 {
-struct Cls_1423fffc0;
-
-struct Vtbl_1423fffc0 {
-    uint8_t unk00[0x70];
-    int (__fastcall* fn70)(Cls_1423fffc0*, int, int);
-};
-
-struct Cls_1423fffc0 {
-    Vtbl_1423fffc0* vtable;
-    uint8_t unk08[8];
-    void* ptr10;
-};
-
-struct Sub_1423fffc0 {
-    uint8_t unk00[0x6c];
-    int f6c;
-    int f70;
-};
-
-extern "C" int GFx_ZLibFile_GetLength(Cls_1423fffc0* self)
-{
-    Sub_1423fffc0* sub = static_cast<Sub_1423fffc0*>(self->ptr10);
-    if (sub == nullptr) {
-        return 0;
-    }
-    if (sub->f6c != 0) {
-        return 0;
-    }
-    int saved = sub->f70;
-    int result = self->vtable->fn70(self, 0, 2);
-    self->vtable->fn70(self, saved, 0);
-    return result;
-}
-}   // namespace f4m_1423fffc0
 
 // @f4 0x142400010
 // Scaleform::GFx::ZLibFileImpl::Inflate   gfx_zlibfile.cpp:147

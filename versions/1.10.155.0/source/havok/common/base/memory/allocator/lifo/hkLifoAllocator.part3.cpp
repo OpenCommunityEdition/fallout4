@@ -161,36 +161,6 @@ void hkLifoAllocator::quit(hkMemoryAllocator* const allocators[3]) {
 }
 }   // namespace f4m_141506c30
 
-// @f4 0x141506d30
-// hkLifoAllocator::blockAlloc   hklifoallocator.cpp:94
-namespace f4m_141506d40 {
-class hkLifoAllocator
-{
-public:
-    virtual void* blockAlloc(int numBytesIn);
-
-protected:
-    void* allocateFromNewSlab(int numBytes);
-
-    void* m_impl;
-    const int m_slabSize;
-    void* m_cur;
-    void* m_end;
-};
-
-// src: PC_PDB_2019 0x141506d40
-void* hkLifoAllocator::blockAlloc(int numBytesIn)
-{
-    char* cur = (char*)m_cur;
-    int aligned = (numBytesIn + 15) & ~15;
-    char* newCur = cur + aligned;
-    if (aligned > m_slabSize || newCur > (char*)m_end)
-        return allocateFromNewSlab(aligned);
-    m_cur = newCur;
-    return cur;
-}
-}   // namespace f4m_141506d40
-
 // @f4 0x141506d70
 // hkLifoAllocator::blockFree   hklifoallocator.cpp:99
 namespace f4m_141506d80 {

@@ -2,7 +2,8 @@
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/source/cloth/setup/setupmesh/hclsetupmesh.h"
 
-hclDisplayBufferSetupObject::~hclDisplayBufferSetupObject() {}
+hclDisplayBufferSetupObject::~hclDisplayBufferSetupObject() {
+}
 
 const hclSetupMesh *hclDisplayBufferSetupObject::getSetupMesh() const {
     return m_setupMesh;

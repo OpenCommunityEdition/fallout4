@@ -59,29 +59,6 @@ void BSBezierCurve::AddSamplePoint(const NiPoint3& arPoint)
 }
 }   // namespace f4m_141cf7ed0
 
-// @f4 0x141cf8210
-// BSBezierCurve::GetBernsteinValue   bsbeziercurve.cpp:59
-namespace f4m_141cf8220 {
-extern "C" {
-extern const float BSBezierCurve_stFactorialTableS[];
-float powf_f(float, float);
-}
-
-// BSBezierCurve::GetBernsteinValue  // src: PDB 1.10.155
-float BSBezierCurve_GetBernsteinValue(void* aSelf, unsigned int auiN, unsigned int auiI, float afTime)
-{
-    float v4 = 1.0f;
-    float v8;
-    if (afTime == 0.0f && (float)auiI == 0.0f)
-        v8 = 1.0f;
-    else
-        v8 = powf_f(afTime, (float)auiI);
-    if (auiN != auiI || afTime != 1.0f)
-        v4 = powf_f(1.0f - afTime, (float)(auiN - auiI));
-    return BSBezierCurve_stFactorialTableS[auiN] / (BSBezierCurve_stFactorialTableS[auiN - auiI] * BSBezierCurve_stFactorialTableS[auiI]) * v8 * v4;
-}
-}   // namespace f4m_141cf8220
-
 // @f4 0x141cf8430
 // `anonymous namespace'::GenerateCurveHelper<BSScrapArrayAllocator>   bsbeziercurve.cpp:107
 namespace f4m_141cf8440 {

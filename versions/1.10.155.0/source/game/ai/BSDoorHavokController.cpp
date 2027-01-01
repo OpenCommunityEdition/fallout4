@@ -1,7 +1,10 @@
+#include "bscore/bscriticalsection.h"
 #include "game/ai/bsdoorhavokcontroller.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/niobjectnet.h"
 #include "gamebryo/corelibs/nimain/nitimecontroller.h"
+
+BSCriticalSection BSDoorHavokController::ListCritSection;
 
 BSDoorHavokController::BSDoorHavokController() : bFirst(false) {
 }

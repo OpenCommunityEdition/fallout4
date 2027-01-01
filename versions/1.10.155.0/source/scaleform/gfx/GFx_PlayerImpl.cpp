@@ -2,17 +2,24 @@
 #include "scaleform/gfx/gfx_asmovierootbase.h"
 #include "scaleform/gfx/gfx_displayobjcontainer.h"
 #include "scaleform/gfx/gfx_displayobject.h"
+#include "scaleform/gfx/gfx_event.h"
+#include "scaleform/gfx/gfx_input.h"
 #include "scaleform/gfx/gfx_interactiveobject.h"
 #include "scaleform/gfx/gfx_loader.h"
 #include "scaleform/gfx/gfx_moviedef.h"
 #include "scaleform/gfx/gfx_player.h"
 #include "scaleform/gfx/gfx_playerimpl.h"
 #include "scaleform/gfx/gfx_types.h"
+#include "scaleform/kernel/sf_allocator.h"
 #include "scaleform/kernel/sf_ampinterface.h"
 #include "scaleform/kernel/sf_array.h"
+#include "scaleform/kernel/sf_file.h"
 #include "scaleform/kernel/sf_refcount.h"
 #include "scaleform/kernel/sf_string.h"
+#include "scaleform/render/render_context.h"
+#include "scaleform/render/render_matrix2x4.h"
 #include "scaleform/render/render_treenode.h"
+#include "scaleform/render/render_types2d.h"
 #include "scaleform/render/render_viewport.h"
 
 namespace Scaleform { namespace GFx {
@@ -105,6 +112,24 @@ bool MovieImpl::IsValid() {
     return true;
 }
 
+}}  // namespace Scaleform::GFx
+
+void Scaleform::GFx::MovieImpl::ClearPlayList() {
+    InteractiveObject *node = pPlayListHead;
+    while (node) {
+        InteractiveObject *next = node->pPlayNext;
+        node->pPlayPrevOpt = 0;
+        node->pPlayNextOpt = 0;
+        node->pPlayPrev = 0;
+        node->pPlayNext = 0;
+        node = next;
+    }
+    pPlayListOptHead = 0;
+    pPlayListHead = 0;
+}
+
+namespace Scaleform { namespace GFx {
+
 bool MovieImpl::GetMainMoviePath(String *apString) const {
     if (!pMainMovie) {
         apString->Clear();
@@ -122,6 +147,20 @@ void MovieImpl::RestoreViewport() {
     ResetViewportMatrix();
     pRenderRoot->SetMatrix(ViewportMatrix);
 }
+
+}}  // namespace Scaleform::GFx
+
+void Scaleform::GFx::MovieImpl::UpdateViewAndPerspective() {
+    if (VisibleFrameRect.x2 == VisibleFrameRect.x1 && VisibleFrameRect.y2 == VisibleFrameRect.y1)
+        return;
+    for (unsigned int i = 0; i < MovieLevels.GetSize(); ++i) {
+        InteractiveObject *child = MovieLevels.GetDataPtr()[i].pSprite;
+        if (child)
+            child->UpdateViewAndPerspective();
+    }
+}
+
+namespace Scaleform { namespace GFx {
 
 void MovieImpl::GetViewMatrix3D(Render::Matrix3x4<float> *apMatrix3x4) {
     DisplayObjContainer *pRootMovie = pASMovieRoot->GetRootMovie(0);
@@ -163,6 +202,22 @@ void MovieImpl::GetViewport(Viewport *apViewport) const {
     apViewport->AspectRatio = mViewport.AspectRatio;
 }
 
+}}  // namespace Scaleform::GFx
+
+void Scaleform::GFx::MovieImpl::SetDragState(const Scaleform::GFx::MovieImpl::DragState &st) {
+    CurrentDragStates[st.MouseIndex] = st;
+}
+
+void Scaleform::GFx::MovieImpl::GetDragState(unsigned int mouseIndex, Scaleform::GFx::MovieImpl::DragState *st) {
+    *st = CurrentDragStates[mouseIndex];
+}
+
+void Scaleform::GFx::MovieImpl::SetDragStateTopmostEntity(unsigned int index, Scaleform::GFx::InteractiveObject *object) {
+    CurrentDragStates[index].pTopmostEntity = object;
+}
+
+namespace Scaleform { namespace GFx {
+
 void MovieImpl::StopDragCharacter(const InteractiveObject *apInteractiveObject) {
     if (CurrentDragStates[0].pCharacter == apInteractiveObject) {
         CurrentDragStates[0].MouseIndex = 0xFFFFFFFF;
@@ -176,6 +231,35 @@ void MovieImpl::StopAllDrags() {
     CurrentDragStates[0].pCharacter = 0;
     CurrentDragStates[0].pTopmostEntity = 0;
 }
+
+}}  // namespace Scaleform::GFx
+
+bool Scaleform::GFx::MovieImpl::IsDragging(unsigned int index) const {
+    return CurrentDragStates[index].pCharacter != 0;
+}
+
+bool Scaleform::GFx::MovieImpl::IsDraggingMouseIndex(unsigned int index) const {
+    return CurrentDragStates[index].MouseIndex == index;
+}
+
+void Scaleform::GFx::MovieImpl::NotifyMouseState(float a_x, float a_y, unsigned int a_buttons, unsigned int a_mouseIndex) {
+    Scaleform::Render::Point<float> point;
+    ViewportMatrix.TransformByInverse(&point, Scaleform::Render::Point<float>(a_x, a_y));
+    if (a_mouseIndex >= MouseCursorCount)
+        return;
+    InputEventsQueue.AddMouseMove(a_mouseIndex, point);
+    unsigned int prevButtons = mMouseState[a_mouseIndex].GetButtonsState();
+    unsigned int mask = 1;
+    for (unsigned int i = 0; i < 16; ++i, mask <<= 1) {
+        unsigned int curButton = a_buttons & mask;
+        if (curButton && !(prevButtons & mask)) {
+            InputEventsQueue.AddMouseButtonEvent(a_mouseIndex, point, curButton, 0);
+        } else if (prevButtons & mask && !curButton)
+            InputEventsQueue.AddMouseButtonEvent(a_mouseIndex, point, mask & prevButtons, 128);
+    }
+}
+
+namespace Scaleform { namespace GFx {
 
 void MovieImpl::ClearIntervalTimer(int aiValue) {
     unsigned __int64 uiSize = IntervalTimers.GetSize();
@@ -207,6 +291,18 @@ unsigned int MovieImpl::GetCurrentFrame() const {
     return 0;
 }
 
+}}  // namespace Scaleform::GFx
+
+void Scaleform::GFx::MovieImpl::ResetMouseState() {
+    mMouseState[0].ResetState();
+}
+
+void Scaleform::GFx::MovieImpl::ResetKeyboardState() {
+    KeyboardStates[0].ResetState();
+}
+
+namespace Scaleform { namespace GFx {
+
 void MovieImpl::GotoFrame(unsigned int auiValue) {
     if (pMainMovie)
         pMainMovie->GotoFrame(auiValue);
@@ -216,6 +312,16 @@ void MovieImpl::SetPlayState(PlayState aePlayState) {
     if (pMainMovie)
         pMainMovie->SetPlayState(aePlayState);
 }
+
+}}  // namespace Scaleform::GFx
+
+Scaleform::GFx::PlayState Scaleform::GFx::MovieImpl::GetPlayState() const {
+    if (!pMainMovie)
+        return State_Stopped;
+    return pMainMovie->GetPlayState();
+}
+
+namespace Scaleform { namespace GFx {
 
 void MovieImpl::SetVisible(bool abValue) {
     if (pMainMovie)
@@ -238,9 +344,36 @@ unsigned int MovieImpl::GetControllerFocusGroup(unsigned int auiValue) const {
     return FocusGroupIndexes[auiValue];
 }
 
+}}  // namespace Scaleform::GFx
+
+unsigned long Scaleform::GFx::MovieImpl::GetControllerMaskByFocusGroup(unsigned int focusGroupIndex) {
+    unsigned long mask = 0;
+    unsigned long bit = 1;
+    for (unsigned int i = 0; i < 16; ++i) {
+        if (FocusGroupIndexes[i] == focusGroupIndex)
+            mask |= bit;
+        bit <<= 1;
+    }
+    return mask;
+}
+
+namespace Scaleform { namespace GFx {
+
 void MovieImpl::ResetInputFocus(unsigned int auiValue) {
     SetFocusTo(0, auiValue, GFx_FocusMovedByAS);
 }
+
+}}  // namespace Scaleform::GFx
+
+bool Scaleform::GFx::MovieImpl::GetDirtyFlag(bool doReset) {
+    bool dirtyBit = (Flags & 0x400) != 0;
+    bool dirty = dirtyBit || RenderContext.HasChanges();
+    if (doReset)
+        Flags &= ~0x400;
+    return dirty;
+}
+
+namespace Scaleform { namespace GFx {
 
 Render::Text::Allocator *MovieImpl::GetTextAllocator() {
     return pASMovieRoot->GetTextAllocator();
@@ -262,6 +395,20 @@ void MovieImpl::SuspendGC(bool abValue) {
 void MovieImpl::ScheduleGC(unsigned int auiValue) {
     pASMovieRoot->ScheduleGC(auiValue);
 }
+
+}}  // namespace Scaleform::GFx
+
+bool Scaleform::GFx::MovieImpl::ReadBinaryData(Scaleform::ArrayPOD<unsigned char, 2, Scaleform::ArrayDefaultPolicy> *target,
+    Scaleform::File *source, int *result) {
+    int initial = source->GetLength();
+    *result = initial;
+    if (!initial)
+        return false;
+    target->Resize(initial);
+    return source->Read(target->GetDataPtr(), *result) == *result;
+}
+
+namespace Scaleform { namespace GFx {
 
 void MovieImpl::ProcessUnloadQueue() {
     if (pUnloadListHead) {

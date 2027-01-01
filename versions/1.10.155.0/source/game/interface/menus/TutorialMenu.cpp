@@ -10,6 +10,7 @@
 #include "shared/tesforms/gameplay/bgsdefaultobjectmanager.h"
 
 SettingT<INISettingCollection> bShowTutorials("bShowTutorials:Interface", true);
+BSTArray<DEFAULT_OBJECT, BSTArrayHeapAllocator> TutorialMenu::TutorialsShownA;
 
 TutorialMenu::TutorialMenu(const UIMessage &) {
     SetFlag(0x400439);

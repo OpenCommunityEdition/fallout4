@@ -46,15 +46,13 @@ class __declspec(dllexport) hkVector4f;
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
 #include "havok/source/common/base/types/hkrefptr.h"
+#include "havok/source/physics/physics/collide/query/dispatcher/hknpcollisionquerydispatcher.h"
 #include "havok/source/physics/physics/collide/query/hknpcollisionquery.h"
 #include "havok/source/physics/physics/collide/query/hknpcollisionresult.h"
 #include "havok/source/physics/physics/collide/shape/convex/sphere/hknpsphereshape.h"
 #include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
 #include "shared/misc/lipsynchanimdb.h"
 #include "shared/tesforms/objects/tesfurniture.h"
-#ifdef BETAVERSION
-#include "havok/source/physics/physics/collide/query/dispatcher/hknpcollisionquerydispatcher.h"
-#endif
 
 __m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
 __m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;

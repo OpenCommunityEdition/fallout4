@@ -31,6 +31,9 @@ SettingT<INISettingCollection> fCollisionSoundHeavyThreshold("fCollisionSoundHea
 namespace {
 
 SettingT<INISettingCollection> bFootstepSoundsEnabled("bFootstepSoundsEnabled:Audio", true);
+BGSImpactManager::SoundHandlePool NPCFootPool(8);
+BGSImpactManager::SoundHandlePool CollisionPool(6);
+BSFixedString DefaultWaterName("Water");
 
 unsigned int DetermineMovementMode(const Actor &arActor) {
     unsigned int uireturnValue = 0;

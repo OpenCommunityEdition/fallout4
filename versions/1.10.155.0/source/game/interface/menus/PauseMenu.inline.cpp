@@ -95,6 +95,7 @@ template BSUIMessageData * std::pointer_traits<BSUIMessageData *>::pointer_to(BS
 template BSUIMessageData * std::unique_ptr<BSUIMessageData, std::default_delete<BSUIMessageData>>::release();
 
 #ifdef BETAVERSION
+template BSUIMessageData & mustDerefHelper::mustDerefT<std::unique_ptr<BSUIMessageData, std::default_delete<BSUIMessageData>>>(std::unique_ptr<BSUIMessageData, std::default_delete<BSUIMessageData>> const &, char const *);
 template BSUIMessageData & mustDerefHelper::mustDerefT<BSUIMessageData>(BSUIMessageData *, char const *);
 template BSUIMessageData * std::unique_ptr<BSUIMessageData, std::default_delete<BSUIMessageData>>::get() const;
 #endif

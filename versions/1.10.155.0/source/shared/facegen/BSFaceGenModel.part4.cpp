@@ -526,22 +526,6 @@ void* init_ms_RTTI()
 }
 }   // namespace f4m_142a53a90
 
-// @f4 0x142a53aa0
-// `dynamic initializer for 'BSFaceGenModelExtraData::sTag''   bsfacegenmodel.cpp:302
-namespace f4m_142a53ab0 {
-void BSFixedString_ctor_2(void* object);
-void atexit_f(void (*callback)());
-void destroy_sTag();
-extern uint64_t BSFaceGenModelExtraData_sTag;
-
-// Runs the setup routine on the static object, then hands the completion
-// callback to the registrar.
-void init_sTag() {
-    BSFixedString_ctor_2(&BSFaceGenModelExtraData_sTag);
-    atexit_f(destroy_sTag);
-}
-}   // namespace f4m_142a53ab0
-
 // @f4 0x142bb7410
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTr
 namespace f4m_142bb7420 {
@@ -551,14 +535,3 @@ void destroy_MaxKeyValue_6()
 {
 }
 }   // namespace f4m_142bb7420
-
-// @f4 0x142bb7420
-// `dynamic atexit destructor for 'BSFaceGenModelExtraData::sTag''
-namespace f4m_142bb7430 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char BSFaceGenModelExtraData_sTag;
-void BSFixedString_dtor(void *object);
-
-void destroy_sTag_2() { BSFixedString_dtor(&BSFaceGenModelExtraData_sTag); }
-}   // namespace f4m_142bb7430

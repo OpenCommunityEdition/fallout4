@@ -18,6 +18,7 @@ class __declspec(dllexport) BGSDecalEmitter;
 class __declspec(dllexport) BSTempEffectParticle;
 class __declspec(dllexport) BSMultiBoundOBB;
 class __declspec(dllexport) BGSDecalNode;
+namespace BSDeferredDecal { class __declspec(dllexport) BSDFDecal; }
 class __declspec(dllexport) BSTempEffectGeometryDecal;
 namespace BSResource { struct __declspec(dllexport) FileID; }
 class __declspec(dllexport) BSShaderProperty;
@@ -152,6 +153,7 @@ template NiPointer<BSTempEffectParticle>::NiPointer();
 template NiPointer<BSTriShape>::NiPointer(NiPointer<BSTriShape> const &);
 template NiPointer<BSTriShape>::NiPointer();
 template BSTLocklessQueue::ObjMultiProdCons<BGSDecalManager::PendingSkinnedDecal, 128, 0>::ObjMultiProdCons();
+template BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<BGSDecalManager::PendingSkinnedDecal, 256, 0>, BGSDecalManager::PendingSkinnedDecal, 128, 0>::ObjQueueBase();
 template BSTLocklessQueue::PtrMultiProdCons<BGSDecalManager::PendingSkinnedDecal, 256, 0>::PtrMultiProdCons();
 template BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>, BSResource::EntryDBTraits<BSTextureDB::DBTraits, BSResource::EntryDB<BSTextureDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSTextureDB::DBTraits>>::RHandleType();
 template SettingT<INIPrefSettingCollection>::SettingT(char const *, int);

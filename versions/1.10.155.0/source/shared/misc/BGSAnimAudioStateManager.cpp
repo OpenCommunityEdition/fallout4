@@ -34,6 +34,13 @@ AnimSoundEntry::AnimSoundEntry(const BGSSoundDescriptorForm *apSound, float aMax
                                bool aIsLoop) : NodeName(arNodeName), pSound(apSound), MaxDistSq(aMaxDistSq), Active(aActive),
                                IsLoop(aIsLoop) {}
 
+BSSpinLock AnimSoundLock;
+BSFixedString PlayTagC("SoundPlay");
+BSFixedString PlayAtTagC("SoundPlayAt");
+BSFixedString StopTagC("SoundStop");
+BSFixedString ReleaseTagC("SoundRelease");
+BSFixedString ReleaseAllTagC("SoundAnimationEnd");
+
 void UpdateAnimSounds() {
     AnimSoundMap.ConditionalRemove([](BSPointerHandle<TESObjectREFR> ahRef, const BSTSmartPointer<RefAnimSounds> &arspSounds,
                                       bool &arRemoveRef) -> BSContainer::ForEachResult {
@@ -96,24 +103,14 @@ void StartSavedSound(TESObjectREFR &arSourceRef, const BSFixedString &arSoundKey
         PlayAnimSound(arSourceRef, arSoundKey, arNodeName, *ptoFollow, *psound, arSourceRef.QIsPlayer());
 }
 
-const BSFixedString &QPlayTag() {
-    return PlayTagC;
-}
 
-const BSFixedString &QPlayAtTag() {
-    return PlayAtTagC;
-}
 
-const BSFixedString &QStopTag() {
-    return StopTagC;
-}
 
-const BSFixedString &QReleaseTag() {
-    return ReleaseTagC;
-}
 
-const BSFixedString &QReleaseAllTag() {
-    return ReleaseAllTagC;
-}
+
+
+
+
+
 
 }  // namespace BGSAnimSoundStateManager

@@ -63,6 +63,7 @@ class __declspec(dllexport) HavokError;
 #include "bspathfinding/movementdefines.h"
 #include "game/ai/bgsplayerevents.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
+#include "havok/source/physics/physics/collide/shape/hknpshapekeyiterator.h"
 #endif
 
 template void TESDataHandler::ForEachFormOfType<HavokSystem::ApplyEditorDataFunctor>(ENUM_FORM_ID, HavokSystem::ApplyEditorDataFunctor &);
@@ -143,5 +144,7 @@ template void BSTEventSource<PositionPlayerEvent>::RegisterSink(BSTEventSink<Pos
 template void BSTArray<BSTEventSink<PositionPlayerEvent> *, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 template void hkArrayBase<hkVector4f>::_pushBack(hkMemoryAllocator &, hkVector4f const &);
 template hkError & hkSingleton<hkError>::getInstance();
+template unsigned int const & hknpShapeKeyIterator<64>::getShapeKey() const;
+template bool hknpShapeKeyIterator<64>::isValid() const;
 template void hkArray<hkVector4f, hkContainerHeapAllocator>::pushBack(hkVector4f const &);
 #endif

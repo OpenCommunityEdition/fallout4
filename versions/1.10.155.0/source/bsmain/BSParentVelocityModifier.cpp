@@ -61,3 +61,10 @@ void BSParentVelocityModifier::SaveBinary(NiStream &arStream) {
     NiPSysModifier::SaveBinary(arStream);
     NiStreamSaveBinary(arStream, fDamping);
 }
+
+bool BSParentVelocityModifier::IsEqual(NiObject *apObject) {
+    bool bres = NiPSysModifier::IsEqual(apObject);
+    if (bres)
+        bres = static_cast<BSParentVelocityModifier *>(apObject)->fDamping == fDamping;
+    return bres;
+}

@@ -75,30 +75,6 @@ hkbGetUpModifier::hkbGetUpModifier(const hkbGetUpModifier& mod)
 }
 }   // namespace f4m_141ede260
 
-// @f4 0x141ede2e0
-// hkbGetUpModifier::update   hkbgetupmodifier.cpp:205
-namespace f4m_141ede2f0 {
-// src: PC_PDB_2019 0x141ede2f0
-
-class hkbContext;
-
-class hkbGetUpModifier
-{
-public:
-    virtual void update(const hkbContext& context, float deltaTime);
-
-    unsigned char m_reserved00[0x78];
-    float         m_startTime;     // +0x80
-    float         m_elapsedTime;   // +0x84
-};
-
-void hkbGetUpModifier::update(const hkbContext& context, float deltaTime)
-{
-    m_startTime += deltaTime;
-    m_elapsedTime += deltaTime;
-}
-}   // namespace f4m_141ede2f0
-
 // @f4 0x141eded40
 // hkbGetUpModifier::hkbGetUpModifier   hkbgetupmodifier.cpp:57
 namespace f4m_141eded50 {

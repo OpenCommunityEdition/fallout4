@@ -1,8 +1,10 @@
 {
-"3": {
-"?DAT_143840488@f4m_142ae9ef0@@3_KA": "hkxMaterial_TextureStageClass_Members+0x38",
-"?hkxMaterialTextureTypeEnum@f4m_142ae9ef0@@3_KA": "?hkxMaterialTextureTypeEnum@@3PEBVhkClassEnum@@EB",
-"?init_hkxMaterial_TextureStageClass_Members@f4m_142ae9ef0@@YAXXZ": "`dynamic initializer for 'hkxMaterial_TextureStageClass_Members''",
+"2": {
+"?hkClass_ctor@f4m_142ae9e20@@YAXPEAUhkClass@1@PEBDPEBU21@HPEAPEBU21@HPEBUhkClassEnum@1@HPEBUhkClassMember@1@HPEBXPEBUhkCustomAttributes@1@II@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
+"?hkxMaterialTextureStageClass_f@f4m_142ae9e20@@3UhkClass@1@A": "?hkxMaterialTextureStageClass@@3VhkClass@@B",
+"?hkxMaterialTextureStage_Default@f4m_142ae9e20@@3QBEB": "hkxMaterialTextureStage_Default",
+"?hkxMaterial_TextureStageClass_Members_f@f4m_142ae9e20@@3UhkClassMember@1@A": "hkxMaterial_TextureStageClass_Members",
+"?init_hkxMaterialTextureStageClass@f4m_142ae9e20@@YAXXZ": "`dynamic initializer for 'hkxMaterialTextureStageClass''",
 "DAT_142e04888": "??_7hkxMaterial@@6B@",
 "hkContainerHeapAllocator_s_alloc": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
 "hkStringPtr_ctor": "??0hkStringPtr@@QEAA@VhkFinishLoadedObjectFlag@@@Z"

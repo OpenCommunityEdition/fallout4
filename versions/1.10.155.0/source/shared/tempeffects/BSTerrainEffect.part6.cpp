@@ -1299,21 +1299,6 @@ Object* PhysicsWorldHandler_scalar_deleting_destructor(Object* apThis, unsigned 
 }
 }   // namespace f4m_14073d070
 
-// @f4 0x142a645e0
-// `anonymous namespace'::`dynamic initializer for 'sBSTerrainEffectFactory''   bsterraineffect.cpp:36
-namespace f4m_142a645f0 {
-extern unsigned char sBSTerrainEffectFactory_f[];
-void ITempEffectFactory_RegisterFactory(int, void*);
-void atexit_f(void (*)());
-void destroy_sBSTerrainEffectFactory();
-
-void init_sBSTerrainEffectFactory()
-{
-    ITempEffectFactory_RegisterFactory(0, sBSTerrainEffectFactory_f);
-    atexit_f(destroy_sBSTerrainEffectFactory);
-}
-}   // namespace f4m_142a645f0
-
 // @f4 0x142bbd6e0
 // `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''
 namespace f4m_142bbd6f0 {
@@ -1352,20 +1337,3 @@ void destroy_HandleEntries() {
     } while (--index >= 0);
 }
 }   // namespace f4m_142bbd6f0
-
-// @f4 0x142bbd790
-// `anonymous namespace'::`dynamic atexit destructor for 'sBSTerrainEffectFactory''
-namespace f4m_142bbd7a0 {
-extern unsigned char DAT_142c5afb8[];
-extern unsigned char DAT_142cfe3c0[];
-extern void* sBSTerrainEffectFactory_f;
-void ITempEffectFactory_UnregisterFactory(int);
-
-void* destroy_sBSTerrainEffectFactory()
-{
-    sBSTerrainEffectFactory_f = DAT_142cfe3c0;
-    ITempEffectFactory_UnregisterFactory(0);
-    sBSTerrainEffectFactory_f = DAT_142c5afb8;
-    return DAT_142c5afb8;
-}
-}   // namespace f4m_142bbd7a0

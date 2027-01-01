@@ -1,4 +1,7 @@
+#include <intrin.h>
+#include "bsmain/bshandlerefobject.h"
 #include "bsmain/bspointerhandle.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bssystem/bsfixedstring.h"
 #include "game/ai/actor.h"
 #include "game/ai/playercharacter.h"
@@ -10,12 +13,19 @@
 #include "game/savegame/buffers/bgssavegamebuffer.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/ninode.h"
+#include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
+#include "gamebryo/corelibs/nimain/nirefobject.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "gamebryo/corelibs/nimain/nitarray.h"
+#include "gamebryo/corelibs/nimain/nitcollection.h"
 #include "gamebryo/corelibs/nimain/nitransform.h"
+#include "shared/magic/effectsetting.h"
+#include "shared/misc/handlemanager.h"
 #include "shared/sky/sky.h"
 #include "shared/tesforms/objects/bgsartobject.h"
 #include "shared/tesforms/objects/teseffectshader.h"
+#include "shared/tesforms/world/bgsreferenceeffect.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
 
 extern NiPointer<PlayerCharacter> pPlayer;
@@ -136,6 +146,12 @@ void ReferenceEffectController::GetTypeName(BSFixedString &arOut) {
 }
 #endif
 
+void OwnedCameraEffectController::LoadGame(BGSLoadGameBuffer *apLoadGameBuffer) {
+    apLoadGameBuffer->LoadData(&bInheritRotation, 1);
+    OwnedController::LoadGame(apLoadGameBuffer);
+    SetAttachRootOverride(Main::WeatherRootNode());
+}
+
 bool OwnedCameraEffectController::EffectAttachesToCamera() const {
     return true;
 }
@@ -165,6 +181,10 @@ NiAVObject *OwnedController::GetAttachRoot() const {
     return spAttachRootOverride;
 }
 
+void OwnedController::SetTargetReference(TESObjectREFR *apTarget) {
+    hTarget = BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetHandle(apTarget);
+}
+
 BGSArtObject *OwnedController::GetHitEffectArt() const {
     return pArt;
 }
@@ -190,12 +210,32 @@ void OwnedController::GetTypeName(BSFixedString &arOut) {
 
 ActiveEffectReferenceEffectController::~ActiveEffectReferenceEffectController() {}
 
+void ActiveEffectReferenceEffectController::SetTarget(TESObjectREFR *apTarget) {
+    ActiveEffectReferenceEffectController *pActiveEffectReferenceEffectController = this;
+    if (apTarget && !apTarget->QRefCount()) {
+        pActiveEffectReferenceEffectController->hTarget = BSUntypedPointerHandle<>::hNull;
+    } else {
+        BSPointerHandle<TESObjectREFR> hRef = BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::CreateHandle(apTarget);
+        pActiveEffectReferenceEffectController->hTarget = hRef;
+    }
+}
+
 void ActiveEffectReferenceEffectController::HandleEvent(const BSFixedString &arEvent) {
     pEffect->HandleEvent(arEvent);
 }
 
 float ActiveEffectReferenceEffectController::GetElapsedTime() const {
     return pEffect->QElapsedTime();
+}
+
+float ActiveEffectReferenceEffectController::GetScale() const {
+    ActiveEffect *pActiveEffect = pEffect;
+    if (pActiveEffect->IsFlagSet(0x1000)) {
+        if (!pActiveEffect->QEffectSetting()->IsHitEffectArtScaleOverridden())
+            return pEffect->QEffectSetting()->QDualCastScale();
+        return 1.0f;
+    }
+    return 1.0f;
 }
 
 void ActiveEffectReferenceEffectController::SwitchAttachedRoot(NiNode *apFromNode, NiNode *apToNode) {
@@ -206,8 +246,41 @@ const NiPoint3 &ActiveEffectReferenceEffectController::GetSourcePosition() const
     return pEffect->QSourceNode()->GetWorldTransform().m_Translate;
 }
 
+bool ActiveEffectReferenceEffectController::GetNoInitialFlare() const {
+    return pEffect->IsFlagSet(0x10);
+}
+
 void ActiveEffectReferenceEffectController::RemoveHitEffect(ReferenceEffect *apHitEffect) {
     pEffect->RemoveHitEffect(apHitEffect);
+}
+
+BGSArtObject *ActiveEffectReferenceEffectController::GetHitEffectArt() const {
+    ActiveEffect *owner = pEffect;
+    if (!owner->IsFlagSet(4))
+        return owner->QEffectSetting()->GetHitEffectArt(owner->IsFlagSet(0x1000));
+    return 0;
+}
+
+TESEffectShader *ActiveEffectReferenceEffectController::GetHitEffectShader() const {
+    ActiveEffect *owner = pEffect;
+    if (!owner->IsFlagSet(2))
+        return owner->QEffectSetting()->GetEffectShader(owner->IsFlagSet(0x1000));
+    return 0;
+}
+
+bool ActiveEffectReferenceEffectController::EffectShouldFaceTarget() const {
+    if (pEffect) {
+        EffectSetting *entry = pEffect->QEffectSetting();
+        if (entry) {
+            entry = pEffect->QEffectSetting();
+            if (entry->QHitVisuals()) {
+                entry = pEffect->QEffectSetting();
+                if (entry->QHitVisuals()->IsFlagSet(BGSReferenceEffect::RFCT_FACE_TARGET))
+                    return true;
+            }
+        }
+    }
+    return false;
 }
 
 const NiPoint3 &ActiveEffectReferenceEffectController::GetWindPoint() const {
@@ -240,6 +313,18 @@ bool WeaponEnchantmentController::GetDoParticles() const {
 }
 
 bool WeaponEnchantmentController::GetAllowTargetRoot() const {
+    return false;
+}
+
+bool WeaponEnchantmentController::IsReadyForAttach() const {
+    NiAVObject *pAVObject = pAttachRoot;
+    if (pAVObject) {
+        NiNode *pNode = pAVObject->IsNode();
+        if (pNode) {
+            if (pNode->GetChildCount())
+                return true;
+        }
+    }
     return false;
 }
 

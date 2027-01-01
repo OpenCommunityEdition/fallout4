@@ -4,6 +4,7 @@
 #include <d3d11shader.h>
 #include <stdlib.h>
 #include "bscore/bsassert.h"
+#include "bscore/bscriticalsection.h"
 #include "bscore/bseventflags.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bsstring.h"
@@ -43,6 +44,10 @@
 #include "sdk/nvidia/include/gfsdk_ssao.h"
 #include "sdk/nvidia/include/nvapi.h"
 
+#undef BS_FILE
+#define BS_FILE "Win32\\BSGraphicsRenderer.cpp"
+namespace { extern BSTLocklessQueue::PtrMultiProdCons<ID3D11Query, 256, 0> EventQueryPool; }
+namespace BSGraphics { extern __declspec(thread) Context *pCurContext; }
 namespace BSCoreMessage { void DebugString(const char *apFormat, ...); }
 extern SettingT<INISettingCollection> fHairPrimSpecScale;
 extern SettingT<INISettingCollection> fHairPrimSpecPow;
@@ -177,10 +182,6 @@ BSTLocklessQueue::PtrMultiProdCons<ID3D11Query, 256, 0> EventQueryPool;
 namespace BSGraphics {
 BSCriticalSection InputLayoutLock;
 }
-#undef BS_FILE
-#define BS_FILE "Win32\\BSGraphicsRenderer.cpp"
-namespace { extern BSTLocklessQueue::PtrMultiProdCons<ID3D11Query, 256, 0> EventQueryPool; }
-namespace BSGraphics { extern __declspec(thread) Context *pCurContext; }
 
 #ifdef BETAVERSION
 namespace BSGraphics { void ReadBackBuffer(ID3D11Buffer *, void *, unsigned int); }
@@ -225,6 +226,10 @@ ForEachResult HashMapDeleter<unsigned __int64, ID3D11InputLayout *>::operator()(
 
 namespace {
 
+
+
+
+
 template <int Size>
 unsigned int AcquireTarget(BSTAtomicValue<unsigned int> &arCount, BSTLocklessQueue::ObjMultiProdCons<unsigned int, Size, 0> &arFreeTarget) {
     unsigned int target;
@@ -243,12 +248,15 @@ void ReleaseTarget(unsigned int aTarget, BSTLocklessQueue::ObjMultiProdCons<unsi
     arFreeTarget.AllocAndProduce(aTarget);
 }
 
+
+
 }  // namespace
 
 namespace BSGraphics {
 
 SettingT<INISettingCollection> bShaderCache("bShaderCache:Display", false);
 SettingT<INISettingCollection> strShaderIDPath("strShaderIDNetworkPath:Display", "\\\\bgs\\F4\\xfer");
+
 
 BSTHashMap<unsigned __int64, ID3D11InputLayout *, BSTDefaultScatterTable> &GetInputLayoutMap() {
     return pCurContext->InputLayoutMap;
@@ -1199,6 +1207,7 @@ void Renderer::Lock() {
 #endif
 }
 
+#ifndef BETAVERSION
 void Renderer::Unlock() {
 #ifdef BETAVERSION
     if (Data.RendererLock.QLockCount() == 1)
@@ -1206,6 +1215,7 @@ void Renderer::Unlock() {
 #endif
     Data.RendererLock.Unlock();
 }
+#endif
 
 bool Renderer::TryLock() {
     return Data.RendererLock.TryLock();
@@ -2047,6 +2057,7 @@ void Renderer::DrawLineShape(LineShape *apLineShape, unsigned int auiNumLines) {
     pContext->DrawIndexed(auiNumLines * 2, 0, 0);
 }
 
+#ifndef BETAVERSION
 void Renderer::DrawDynamicLineShape(DynamicLineShape *apLineShape, unsigned int auiStartIndex, unsigned int auiNumLines) {
     BSASSERT(4266, apLineShape->uiDynamicBufferOffset != 0xFFFFFFFF,
              "Trying to render a dynamic LineShape with invalid dynamic data. (Dynamic data must be updated each frame before rendering.)");
@@ -2077,6 +2088,7 @@ void Renderer::DrawDynamicLineShape(DynamicLineShape *apLineShape, unsigned int 
     AddRenderStats(pCurContext->RenderStatsA, auiNumLines);
 #endif
 }
+#endif
 
 void Renderer::DrawDynamicLineShape(LineShape *apLineShape, unsigned int auiOffset, unsigned int auiStartIndex, unsigned int auiNumLines) {
     BSASSERT(0x10D5, false, "Unimplemented because unused.");

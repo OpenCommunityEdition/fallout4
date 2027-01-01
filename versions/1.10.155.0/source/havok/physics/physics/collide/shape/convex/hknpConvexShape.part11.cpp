@@ -400,41 +400,6 @@ hknpConvexShape* hknpConvexShape_createFromHalfExtents(const hkVector4f& halfExt
 }
 }   // namespace f4m_14164de00
 
-// @f4 0x14164e750
-// hknpConvexShape::hknpConvexShape   hknpconvexshape.cpp:38
-namespace f4m_14164e760 {
-class hkFinishLoadedObjectFlag
-{
-public:
-    int m_finishing;
-};
-
-class hknpShape
-{
-public:
-    hknpShape(hkFinishLoadedObjectFlag flag);
-    virtual ~hknpShape();
-
-    unsigned char m_padding08_10[0x08];
-    unsigned short m_flags;
-    unsigned char m_padding12_30[0x30 - 0x12];
-};
-
-class hknpConvexShape : public hknpShape
-{
-public:
-    hknpConvexShape(hkFinishLoadedObjectFlag flag);
-};
-
-// src: PC_PDB_2019 0x14164e760
-hknpConvexShape::hknpConvexShape(hkFinishLoadedObjectFlag flag)
-    : hknpShape(flag)
-{
-    if (flag.m_finishing)
-        m_flags |= 1;
-}
-}   // namespace f4m_14164e760
-
 // @f4 0x14164e790
 // hknpConvexShape::getSupportingVertexRef   hknpconvexshape.cpp:578
 namespace f4m_14164e7a0 {
@@ -597,56 +562,6 @@ void hknpConvexShape::calcAabb(const hkTransformf& transform, hkAabb& aabb) cons
 }
 }   // namespace f4m_14164e960
 #pragma pop_macro("g_vectorfConstants")
-
-// @f4 0x14164eb00
-// hknpConvexShape::calcSize   hknpconvexshape.cpp:73
-namespace f4m_14164eb10 {
-// Havok convex-shape types. The shared headers do not declare them.
-// src: PC_PDB_2019 0x14164eb10
-
-class hkcdVertex
-{
-public:
-    float m_position[4]; // 0x00
-};
-
-template <typename T>
-class hkRelArray
-{
-public:
-    unsigned short getSize() const { return m_size; }
-
-    unsigned short m_size;  // 0x00
-    unsigned short m_flags; // 0x02
-    int m_pad;              // 0x04
-    T* m_data;              // 0x08
-};
-
-class hknpShape
-{
-public:
-    virtual ~hknpShape();
-
-private:
-    void* m_shapeData[5]; // 0x08
-};
-
-class hknpConvexShape : public hknpShape
-{
-public:
-    virtual int calcSize() const;
-
-private:
-    hkRelArray<hkcdVertex> m_vertices; // 0x30
-};
-
-int hknpConvexShape::calcSize() const
-{
-    int size = (m_vertices.getSize() >> 2) * 64;
-    size = (size + 0xf) & 0xfffffff0;
-    return (size + (int)sizeof(hknpConvexShape)) & 0xfffffff0;
-}
-}   // namespace f4m_14164eb10
 
 // @f4 0x14164eb30
 // hknpConvexShape::getSupportVertices   hknpconvexshape.cpp:571

@@ -12,6 +12,8 @@
 #include "gamebryo/corelibs/nimain/nirefobject.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
 
+const NiQuaternion NiInterpolator::INVALID_QUATERNION(-FLT_MAX, -FLT_MAX, -FLT_MAX, -FLT_MAX);
+
 NiInterpolator::NiInterpolator() : m_fLastTime(-FLT_MAX) {
 }
 
@@ -86,6 +88,12 @@ bool NiInterpolator::ResolveDependencies(NiAVObjectPalette *pkPalette) {
 
 bool NiInterpolator::SetUpDependencies() {
     return true;
+}
+
+NiInterpolator *NiInterpolator::GetSequenceInterpolator(float aStartTime, float aEndTime) {
+    NiInterpolator *pretVal = static_cast<NiInterpolator *>(Clone());
+    pretVal->SetUpDependencies();
+    return pretVal;
 }
 
 bool NiInterpolator::AlwaysUpdate() const {

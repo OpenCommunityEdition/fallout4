@@ -3,60 +3,6 @@
 #include <intrin.h>
 #include "BSTArray.h"
 
-// @f4 0x14289c7d0
-// BSDFCompositeShaderEnvmapAccumulator::Kill   bsdfcompositeshaderenvmapaccumulator.cpp:70
-namespace f4m_14289c7e0 {
-extern unsigned __int64 BSDFCompositeShaderEnvmapAccumulator_pTextureArray;
-extern unsigned __int64 BSDFCompositeShaderEnvmapAccumulator_sliceInfo;
-extern unsigned int DAT_1438cce00;
-extern MemoryManager DAT_1438cc980;
-extern unsigned __int64 BSDFCompositeShaderEnvmapAccumulator_claimedSliceInfo;
-extern unsigned __int64 BSDFCompositeShaderEnvmapAccumulator_textureIdxToAdd;
-extern char BSGraphics_gRenderer[];
-void BSGraphics_Renderer_DecRef(void*, unsigned __int64);
-void MemoryManager_UpdateInitState(void*, void*);
-
-void BSDFCompositeShaderEnvmapAccumulator_Kill()
-{
-	unsigned __int64 v0 = BSDFCompositeShaderEnvmapAccumulator_pTextureArray;
-	if (v0)
-	{
-	BSGraphics_Renderer_DecRef(BSGraphics_gRenderer, v0);
-	BSDFCompositeShaderEnvmapAccumulator_pTextureArray = 0;
-	}
-	unsigned __int64 v1 = BSDFCompositeShaderEnvmapAccumulator_sliceInfo;
-	if (v1)
-	{
-	if (DAT_1438cce00 != 2)
-	{
-	MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-	}
-	DAT_1438cc980.Deallocate((void*)v1, false);
-	BSDFCompositeShaderEnvmapAccumulator_sliceInfo = 0;
-	}
-	unsigned __int64 v2 = BSDFCompositeShaderEnvmapAccumulator_claimedSliceInfo;
-	if (v2)
-	{
-	if (DAT_1438cce00 != 2)
-	{
-	MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-	}
-	DAT_1438cc980.Deallocate((void*)v2, false);
-	BSDFCompositeShaderEnvmapAccumulator_claimedSliceInfo = 0;
-	}
-	unsigned __int64 v3 = BSDFCompositeShaderEnvmapAccumulator_textureIdxToAdd;
-	if (v3)
-	{
-	if (DAT_1438cce00 != 2)
-	{
-	MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-	}
-	DAT_1438cc980.Deallocate((void*)v3, false);
-	BSDFCompositeShaderEnvmapAccumulator_textureIdxToAdd = 0;
-	}
-}
-}   // namespace f4m_14289c7e0
-
 // @f4 0x14289c8d0
 // BSDFCompositeShaderEnvmapAccumulator::FindIndexForTexture   bsdfcompositeshaderenvmapaccumulator.cpp:100
 namespace f4m_14289c8e0 {

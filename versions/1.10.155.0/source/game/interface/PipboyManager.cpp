@@ -121,6 +121,20 @@ SettingT<INISettingCollection> fPipboyMouseAdjust("fPipboyMouseAdjust:Pipboy", 0
 
 namespace {
 
+BSFixedString standardScreenGeomName("Screen:0");
+BSFixedString stealthScreenGeomName("ScreenStealthBoy:0");
+BSFixedString screenDustGeomName("ScreenDust:0");
+BSFixedString strPipboyArm("PipboyArm");
+BSFixedString strPipboyInputMagnitude("fPipboyInputMagnitude");
+BSFixedString strPipboyInputX("fPipboyInputX");
+BSFixedString strPipboyInputY("fPipboyInputY");
+BSFixedString strPipboyInputXScaled("fPipboyInputXScaled");
+BSFixedString strPipboyInputYScaled("fPipboyInputYScaled");
+BSFixedString strZeroToOneAngle("fZeroToOneAngle");
+BSFixedString strPipboyIMod("PipboyMenuImod");
+BSFixedString strForceClose("ForceClose");
+BSFixedString strPowerArmorClose("PowerArmorClose");
+
 PipboyListeningFunctor::PipboyListeningFunctor(BSTEventSink<BSAnimationGraphEvent> &arPipboySink, bool abListen) :
                                                rPipboySink(arPipboySink), bListen(abListen), bThird(true) {}
 

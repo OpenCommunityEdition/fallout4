@@ -3,12 +3,14 @@
 #include <string.h>
 #include "bscore/bsassert.h"
 #include "bscore/bscoretypes.h"
+#include "bscore/bsreadwritelock.h"
 #include "bscore/bsstring.h"
 #include "bscore/bstarray.h"
 #include "bscore/bsttuple.h"
 #include "bscore/memorycontexttracker.h"
 #include "bscore/memorydefs.h"
 #include "bscore/memorymanager.h"
+#include "bscore/newoverloads.h"
 #include "bscore/scrapheap.h"
 #include "bscore/win32/bsstring_win32.h"
 #include "bsmain/iomanager.h"
@@ -16,9 +18,13 @@
 #include "bsmain/xinisetting.h"
 #include "bssystem/bsfixedstring.h"
 #include "game/ai/actor.h"
+#include "game/savegame/bgschangeflags.h"
 #include "game/savegame/bgssaveloadgame.h"
+#include "game/savegame/bgssaveloadstructs.h"
 #include "game/savegame/buffers/bgsloadformbuffer.h"
 #include "game/savegame/buffers/bgssaveformbuffer.h"
+#include "game/savegame/buffers/bgssavegamebuffer.h"
+#include "game/savegame/buffers/bgssaveloadbuffer.h"
 #include "shared/fileio/tesdatahandler.h"
 #include "shared/fileio/tesfile.h"
 #include "shared/formcomponents/baseformcomponent.h"
@@ -40,8 +46,8 @@
 #include "sdk/jsoncpp/include/json/json.h"
 #endif
 
-namespace { extern bool bFormFactoriesInitialized; }
 namespace { extern IFormFactory *pFormFactoriesA[159]; }
+namespace { extern bool bFormFactoriesInitialized; }
 #undef BS_FILE
 #define BS_FILE "..\\Shared\\FormComponents\\TESForm.cpp"
 extern BaseFormComponent *(*pComponentAccessFuncA[159])(TESForm *, unsigned int);
@@ -52,6 +58,7 @@ extern IOManager *pIOManager;
 #ifdef BETAVERSION
 namespace TESFormJSON { namespace { extern const char *SOUND_LEVEL_JSON_NAME; } }
 namespace TESFormJSON { namespace { extern const char *STAGGER_VALUE_JSON_NAME; } }
+namespace { extern const TESForm *pWarningScopeForm; }
 #endif
 
 RegisterComponentAccessFunction::RegisterComponentAccessFunction(unsigned char aeFormType,
@@ -79,6 +86,24 @@ BSContainer::ForEachResult ObjectFactoryVisitor::VisitFactory(const IFormFactory
 }
 
 ObjectTypeFinder::ObjectTypeFinder(OBJECT_TYPE aeType) : eType(aeType), pFactory(0) {}
+
+IFormFactory *GetFormFactory(const char *apName) {
+    IFormFactory *presult = 0;
+    if (!bFormFactoriesInitialized) {
+        BSmemset(pFormFactoriesA, 0, 1272);
+        bFormFactoriesInitialized = true;
+    }
+    for (unsigned int i = 0; i < 159; ++i) {
+        if (pFormFactoriesA[i]) {
+            const char *pformName = pFormFactoriesA[i]->GetFormName();
+            if (pformName && !BSstricmp(apName, pformName)) {
+                presult = pFormFactoriesA[i];
+                i = 159;
+            }
+        }
+    }
+    return presult;
+}
 
 }  // namespace
 
@@ -142,6 +167,9 @@ OBJECT_CATEGORY_TYPE IFormFactory::GetObjectCategory() const {
 const BGSMod::Property::BridgeI *IFormFactory::GetPropertyBridge() const {
     return 0;
 }
+
+BSReadWriteLock TESForm::AllFormsMapLock;
+BSReadWriteLock TESForm::AllFormsEditorIDMapLock;
 
 TESForm::~TESForm() {
     AutoMemContext tempMemContext41(MC_GAME_FORMS, false, __FILE__, __LINE__);
@@ -257,6 +285,19 @@ void TESForm::SetDestructible(bool abVal) {
         iFormFlags |= 0x1000000;
     else
         iFormFlags &= 0xFEFFFFFF;
+}
+
+void TESForm::SetFormRetainsID(bool aVal) {
+    unsigned int f = iFormFlags;
+    if ((f & 0x400000 ? true : false) != aVal) {
+        if (aVal)
+            f |= 0x400000;
+        else
+            f &= ~0x400000;
+        iFormFlags = f;
+        if (IsReference())
+            AddChange(1);
+    }
 }
 
 void TESForm::SetHasResults(bool abHasResults) {
@@ -494,6 +535,13 @@ bool TESForm::CheckSaveGame(BGSSaveFormBuffer *a0) const {
     return true;
 }
 
+void TESForm::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) {
+    if (apSaveGameBuffer->GetChangeFlags().CheckFlags(1)) {
+        apSaveGameBuffer->SaveData(&iFormFlags, 4, 0);
+        apSaveGameBuffer->SaveData(&sInGameFormFlags, 2, 0);
+    }
+}
+
 void TESForm::InitLoadGame(BGSLoadFormBuffer *a0) {}
 
 void TESForm::FinishLoadGame(BGSLoadFormBuffer *a0) {}
@@ -540,6 +588,16 @@ TESFile *TESForm::GetOwnerMaster() const {
 void TESForm::LoadForm(TESFile *apFile) {
     apFile->LoadForm(this);
 }
+
+#ifdef BETAVERSION
+const TESForm *TESForm::QWarningScopeForm() {
+    return pWarningScopeForm;
+}
+
+void TESForm::SetWarningScopeForm(const TESForm *apForm) {
+    pWarningScopeForm = apForm;
+}
+#endif
 
 void TESForm::Copy(TESForm *apCopy) {}
 
@@ -600,6 +658,48 @@ void TESForm::AddCompileIndex(unsigned int &aiID, TESFile *apFile) {
             TESFile *pIndexFile = apFile->GetIndexFile((aiID >> 24) + 1);
             (!pIndexFile ? apFile : pIndexFile)->AdjustFormIDFileIndex(aiID);
         }
+    }
+}
+
+void TESForm::LoadData(TESFile *apFile, void *apData, unsigned short asSize) {
+    unsigned short svalue = apFile->GetChunkSize();
+    unsigned int sOffset = asSize;
+    MemoryManager::AutoScrapBuffer buff(static_cast<unsigned __int64>(svalue), 8);
+    char *pData = static_cast<char *>(buff.QPtr());
+    unsigned int ivalue = svalue;
+    apFile->GetChunkData(pData, svalue);
+    if (apData) {
+        if (svalue < asSize)
+            asSize = svalue;
+        ourMemcpy(apData, pData, asSize);
+    }
+    TESValueForm *pValue = dynamic_cast<TESValueForm *>(this);
+    TESHealthForm *pHealth = dynamic_cast<TESHealthForm *>(this);
+    TESWeightForm *pWeight = dynamic_cast<TESWeightForm *>(this);
+    TESAttackDamageForm *pAttack = dynamic_cast<TESAttackDamageForm *>(this);
+    if (pValue && sOffset < ivalue) {
+        int iVal;
+        ourMemcpy(&iVal, &pData[sOffset], 4);
+        sOffset += 4;
+        pValue->SetFormValue(iVal);
+    }
+    if (sOffset < ivalue && pHealth) {
+        unsigned int uiHealth;
+        ourMemcpy(&uiHealth, &pData[sOffset], 4);
+        sOffset += 4;
+        pHealth->SetFormHealth(uiHealth);
+    }
+    if (pWeight && sOffset < ivalue) {
+        float fWeight;
+        unsigned int uiSize = 4;
+        ourMemcpy(&fWeight, &pData[sOffset], uiSize);
+        sOffset += uiSize;
+        pWeight->SetFormWeight(fWeight);
+    }
+    if (pAttack && sOffset < ivalue) {
+        unsigned short sDmg;
+        ourMemcpy(&sDmg, &pData[sOffset], 2);
+        pAttack->SetAttackDamage(sDmg);
     }
 }
 
@@ -685,10 +785,45 @@ float TESForm::GetDesirability(TBO_InstanceData *a0, const TESForm *a1) const {
 
 namespace BGSTypedFormValuePair {
 
+void SetFormValueFloat(BSTArray<BSTTuple<TESForm *, SharedVal>> *&arpPairs, const TESForm *apForm, float afValue) {
+    BSTTuple<TESForm *, SharedVal> *ppair = 0;
+    if (arpPairs) {
+        for (BSTTuple<TESForm *, SharedVal> &rPair : *arpPairs) {
+            if (rPair.First == apForm) {
+                ppair = &rPair;
+                break;
+            }
+        }
+    }
+    BSTTuple<TESForm *, SharedVal> *ploc = ppair;
+    if (ploc) {
+        ploc->Second.f = afValue;
+    } else {
+        if (!arpPairs)
+            arpPairs = new BSTArray<BSTTuple<TESForm *, SharedVal>>;
+        BSTTuple<TESForm *, SharedVal> pair;
+        pair.First = const_cast<TESForm *>(apForm);
+        pair.Second.f = afValue;
+        arpPairs->Add(pair);
+    }
+}
+
 unsigned int CountPairs(BSTArray<BSTTuple<TESForm *, SharedVal>, BSTArrayHeapAllocator> *apPairs) {
     if (apPairs)
         return apPairs->QSize();
     return 0;
+}
+
+unsigned int FindIndexForForm(const TESForm *apForm, BSTArray<BSTTuple<TESForm *, SharedVal>> *apPairs) {
+    if (apPairs) {
+        unsigned int uicount = 0;
+        for (BSTTuple<TESForm *, SharedVal> &rTTuple : *apPairs) {
+            if (rTTuple.First == apForm)
+                return uicount;
+            ++uicount;
+        }
+    }
+    return 0xFFFFFFFF;
 }
 
 const BSTTuple<TESForm *, SharedVal> *GetPairAtIndex(BSTArray<BSTTuple<TESForm *, SharedVal>, BSTArrayHeapAllocator> *apPairs,
@@ -696,6 +831,13 @@ const BSTTuple<TESForm *, SharedVal> *GetPairAtIndex(BSTArray<BSTTuple<TESForm *
     if (apPairs && auiIndex < apPairs->QSize())
         return &(*apPairs)[auiIndex];
     return 0;
+}
+
+void ChangeIntToFloat(BSTArray<BSTTuple<TESForm *, SharedVal>> *&arpPairs) {
+    if (arpPairs) {
+        for (BSTTuple<TESForm *, SharedVal> &rTTuple : *arpPairs)
+            rTTuple.Second.f = rTTuple.Second.i;
+    }
 }
 
 }  // namespace BGSTypedFormValuePair
@@ -711,6 +853,12 @@ const Actor *GetAsActor(const TESForm *apForm) {
         return static_cast<const Actor *>(apForm);
     return 0;
 }
+
+namespace {
+
+BSReadWriteLock ReservedUnloadedFormSetLock;
+
+}  // namespace
 
 namespace TESFormUtils {
 

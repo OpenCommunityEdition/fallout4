@@ -2,17 +2,16 @@
 #include <emmintrin.h>
 #include <stdint.h>
 
-// @f4 0x142aea650
-// `dynamic initializer for 'hkxVertexDescription_ElementDeclClass_Members''   hkxvertexdescriptionreflection.cpp:79
-namespace f4m_142aea660 {
-extern uint64_t hkxVertexDescriptionDataTypeEnum;
-extern uint64_t DAT_143840c78;
-extern uint64_t hkxVertexDescriptionDataUsageEnum;
-extern uint64_t DAT_143840ca0;
+// @f4 0x142aea5e0
+// `dynamic initializer for 'hkxVertexDescriptionElementDeclClass''   hkxvertexdescriptionreflection.cpp:99
+namespace f4m_142aea5f0 {
+extern unsigned char hkxVertexDescription_ElementDeclClass_Members_f[];
+extern unsigned char hkxVertexDescriptionElementDeclClass_f[];
 
-// src: REASONED; Copies two static values in order.
-void init_hkxVertexDescription_ElementDeclClass_Members() {
-    DAT_143840c78 = hkxVertexDescriptionDataTypeEnum;
-    DAT_143840ca0 = hkxVertexDescriptionDataUsageEnum;
+void hkClass_ctor(void*, const char*, int, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, uint32_t);
+
+void init_hkxVertexDescriptionElementDeclClass()
+{
+    hkClass_ctor(hkxVertexDescriptionElementDeclClass_f, "hkxVertexDescriptionElementDecl", 0, 24, 0, 0, 0, 0, hkxVertexDescription_ElementDeclClass_Members_f, 6, 0, 0, 0, 4);
 }
-}   // namespace f4m_142aea660
+}   // namespace f4m_142aea5f0

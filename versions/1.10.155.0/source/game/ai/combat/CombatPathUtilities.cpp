@@ -126,6 +126,8 @@ void CombatApproachTargetPathController::LoadGame(BGSLoadGameBuffer *apLoadGameB
     UpdateTimer.LoadGame(apLoadGameBuffer);
 }
 
+CombatFollowTargetPathController::CombatFollowTargetPathController() : Flags(0) {}
+
 void CombatFollowTargetPathController::Shutdown(CombatPath *apPath) {
     apPath->ResetSpeed();
 }

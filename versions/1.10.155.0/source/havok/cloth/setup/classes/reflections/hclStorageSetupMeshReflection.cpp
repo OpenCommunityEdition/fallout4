@@ -220,16 +220,4 @@ static void cleanupLoadedObjecthclStorageSetupMesh(void *p) {
     static_cast<hclStorageSetupMesh *>(p)->~hclStorageSetupMesh();
 }
 
-static void finishLoadedObjecthclStorageSetupMesh(void *p, int finishing) {
-    hkFinishLoadedObjectFlag f;
-    f.m_finishing = finishing;
-    new (p) hclStorageSetupMesh(f);
-}
 
-const hkTypeInfo hclStorageSetupMeshTypeInfo(
-    "hclStorageSetupMesh",
-    "!hclStorageSetupMesh",
-    finishLoadedObjecthclStorageSetupMesh,
-    cleanupLoadedObjecthclStorageSetupMesh,
-    getVtablehclStorageSetupMesh(),
-    sizeof(hclStorageSetupMesh));

@@ -117,42 +117,6 @@ hkpStiffSpringConstraintData_14192d150* hkpStiffSpringConstraintData_14192d150::
 }
 }   // namespace f4m_14192d150
 
-// @f4 0x14192d210
-// hkpStiffSpringConstraintData::getRuntimeInfo   hkpstiffspringconstraintdata.cpp:29
-namespace f4m_14192d220 {
-struct hkBool
-{
-    char m_bool;
-};
-
-struct RuntimeInfo
-{
-    int m_sizeOfExternalRuntime;
-    int m_numSolverResults;
-};
-
-class hkpStiffSpringConstraintData
-{
-public:
-    void getRuntimeInfo(hkBool wantRuntime, RuntimeInfo& infoOut) const;
-};
-
-// src: PC_PDB_2019 0x14192d220
-void hkpStiffSpringConstraintData::getRuntimeInfo(hkBool wantRuntime, RuntimeInfo& infoOut) const
-{
-    if (wantRuntime.m_bool)
-    {
-        infoOut.m_numSolverResults = 1;
-        infoOut.m_sizeOfExternalRuntime = 8;
-    }
-    else
-    {
-        infoOut.m_sizeOfExternalRuntime = 0;
-        infoOut.m_numSolverResults = 0;
-    }
-}
-}   // namespace f4m_14192d220
-
 // @f4 0x14192d230
 // hkpStiffSpringConstraintData::Atoms::Atoms   hkpstiffspringconstraintdata.h:43
 namespace f4m_14192d240 {

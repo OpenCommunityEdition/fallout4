@@ -4,154 +4,6 @@
 #include <stdint.h>
 #include "BSFixedString.h"
 
-// @f4 0x1414a61c0
-// BShkbHkxDB::ProjectDBData::ProjectDBData   bshkbhkxdb.cpp:282
-namespace f4m_1414a61d0 {
-// src: PC_PDB_2019 0x1414a61d0
-// BShkbHkxDB::ProjectDBData::ProjectDBData()
-
-extern void* DAT_142db98a8[]; // ProjectDBData vtable (hkLoader)
-extern void* DAT_142db9918[]; // ProjectDBData vtable (BSAnimationDBData)
-extern char DAT_143827bd0;    // empty-table sentinel, unsigned short keys
-extern char DAT_143827bd4;    // empty-table sentinel, BSFixedString keys
-extern char DAT_1436f1284;    // empty-table sentinel, BSFixedString set
-
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator); // BSTArrayHeapAllocator::BSTArrayHeapAllocator
-void BSTArrayBase_ctor(BSTArrayBase* base);               // BSTArrayBase::BSTArrayBase
-
-struct HeapArray
-{
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-
-    void Construct()
-    {
-        BSTArrayHeapAllocator_ctor(&allocator);
-        BSTArrayBase_ctor(&base);
-    }
-};
-
-struct BSTScatterTable
-{
-    uint64_t pad00;
-    uint32_t pad08;
-    uint32_t capacity;   // +0x0c
-    uint32_t free;       // +0x10
-    uint32_t lastFree;   // +0x14
-    const void* sentinel; // +0x18
-    uint64_t allocatorPad;
-    void* entries;       // +0x28
-
-    void Construct(const void* emptySentinel)
-    {
-        capacity = 0;
-        free = 0;
-        lastFree = 0;
-        sentinel = emptySentinel;
-        entries = 0;
-    }
-};
-
-// BSTSmallArray<LoadedBehavior, 1>: inline storage flag in the top bit of the capacity.
-struct LoadedBehaviorSmallArray
-{
-    uint32_t capacityAndLocalFlag; // +0x00
-    void* storage;                 // +0x08
-    BSTArrayBase base;             // +0x10
-
-    void Construct()
-    {
-        capacityAndLocalFlag = 0x80000000;
-        BSTArrayBase_ctor(&base);
-    }
-};
-
-// hkArray: the top bit of the capacity marks storage the array does not own.
-struct hkArray
-{
-    void* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
-
-    void Construct()
-    {
-        m_data = 0;
-        m_size = 0;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
-
-// A Havok reference-counted pointer; starts out empty.
-struct hkRefPtr
-{
-    void* m_pntr;
-
-    void Construct() { m_pntr = 0; }
-};
-
-struct SubgraphIdentifier
-{
-    uint64_t identifier;
-
-    void SubgraphIdentifier_ctor(); // SubgraphIdentifier::SubgraphIdentifier
-};
-
-struct ProjectDBData
-{
-    void** hkLoaderVtable;            // +0x00
-    int32_t memSizeAndRefCount;       // +0x08
-    hkArray loadedData;               // +0x10
-    void** animationDBDataVtable;     // +0x20
-    void* animationDBDataEntry;       // +0x28
-    BSTScatterTable StateMachineTemplateMap; // +0x30
-    HeapArray HandleA;                 // +0x60
-    BSTScatterTable mNameToVariableID; // +0x78
-    BSTScatterTable mNameToEventID;   // +0xa8
-    HeapArray EventNamesA;             // +0xd8
-    HeapArray PossibleStatesA;         // +0xf0
-    BSTScatterTable SyncAnimEvents;   // +0x108
-    SubgraphIdentifier Identifier;    // +0x138
-    hkRefPtr spAnimationBindingSet;   // +0x140
-    hkRefPtr spCharacterPropertyIdMap; // +0x148
-    void* phkbProjectData;            // +0x150
-    uint32_t uiLoadedState;           // +0x158
-    hkRefPtr spLockedSetup;           // +0x160
-    hkRefPtr spUnlockedSetup;         // +0x168
-    hkRefPtr spGlobalTransitionData;  // +0x170
-    LoadedBehaviorSmallArray UniqueBehaviorA; // +0x178
-    bool bHasUserControlledClipGenerators; // +0x190
-
-    ProjectDBData* BShkbHkxDB_ProjectDBData_ctor();
-};
-
-ProjectDBData* ProjectDBData::BShkbHkxDB_ProjectDBData_ctor()
-{
-    memSizeAndRefCount = 0xffff0001;
-    loadedData.Construct();
-    animationDBDataEntry = 0;
-    hkLoaderVtable = DAT_142db98a8;
-    animationDBDataVtable = DAT_142db9918;
-    StateMachineTemplateMap.Construct(&DAT_143827bd0);
-    HandleA.Construct();
-    mNameToVariableID.Construct(&DAT_143827bd4);
-    mNameToEventID.Construct(&DAT_143827bd4);
-    EventNamesA.Construct();
-    PossibleStatesA.Construct();
-    SyncAnimEvents.Construct(&DAT_1436f1284);
-    Identifier.SubgraphIdentifier_ctor();
-    spAnimationBindingSet.Construct();
-    spCharacterPropertyIdMap.Construct();
-    phkbProjectData = 0;
-    uiLoadedState = 0;
-    spLockedSetup.Construct();
-    spUnlockedSetup.Construct();
-    spGlobalTransitionData.Construct();
-    UniqueBehaviorA.Construct();
-    bHasUserControlledClipGenerators = false;
-    return this;
-}
-}   // namespace f4m_1414a61d0
-
 // @f4 0x1414a6680
 // BShkbHkxDB::ProjectDBData::BeginPopulateHandles   bshkbhkxdb.cpp:298
 namespace f4m_1414a6690 {
@@ -234,21 +86,6 @@ bool ProjectDBData::BeginPopulateHandles(HandleArrayT*& arpHandleA)
 }
 }   // namespace f4m_1414a6690
 
-// @f4 0x1414a6720
-// BShkbHkxDB::ProjectDBData::EndPopulateHandles   bshkbhkxdb.cpp:318
-namespace f4m_1414a6730 {
-uint32_t BShkbHkxDB_ProjectDBData_EndPopulateHandles(uint64_t arg1)
-{
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 + 0x158);
-    if (value1 != 1) {
-        return value1;
-    }
-    _mm_mfence();
-    *reinterpret_cast<uint32_t*>(arg1 + 0x158) = 2;
-    return value1;
-}
-}   // namespace f4m_1414a6730
-
 // @f4 0x1414a6740
 // BShkbHkxDB::ProjectDBData::BeginInit   bshkbhkxdb.cpp:335
 namespace f4m_1414a6750 {
@@ -327,21 +164,6 @@ bool ProjectDBData::BeginInit(InitData& arInitData)
 }
 }   // namespace f4m_1414a6750
 
-// @f4 0x1414a68b0
-// BShkbHkxDB::ProjectDBData::EndInit   bshkbhkxdb.cpp:383
-namespace f4m_1414a68c0 {
-uint32_t BShkbHkxDB_ProjectDBData_EndInit(uint64_t arg1)
-{
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 + 0x158);
-    if (value1 != 3) {
-        return value1;
-    }
-    _mm_mfence();
-    *reinterpret_cast<uint32_t*>(arg1 + 0x158) = 4;
-    return value1;
-}
-}   // namespace f4m_1414a68c0
-
 // @f4 0x1414a68e0
 // BShkbHkxDB::ProjectDBData::LoadImpl   bshkbhkxdb.cpp:408
 namespace f4m_1414a68f0 {
@@ -418,28 +240,6 @@ bool BShkbHkxDB_ProjectDBData_LoadImpl(Resolver* self)
     return ok;
 }
 }   // namespace f4m_1414a68f0
-
-// @f4 0x1414a69a0
-// BShkbHkxDB::NameContext::NameContext   bshkbhkxdb.cpp:130
-namespace f4m_1414a69b0 {
-struct Object;
-
-struct Object
-{
-	char pad00[0x108];
-	unsigned __int64 u108;
-};
-
-extern unsigned __int64 DAT_143827b70;
-unsigned __int64 BSResource_PrepareName(Object*, unsigned int, unsigned __int64, unsigned __int64);
-
-Object* BShkbHkxDB_NameContext_ctor(Object* apThis, unsigned __int64 auiArg1)
-{
-	unsigned __int64 r0 = BSResource_PrepareName(apThis, 0x104, auiArg1, DAT_143827b70);
-	apThis->u108 = r0;
-	return apThis;
-}
-}   // namespace f4m_1414a69b0
 
 // @f4 0x1414a69e0
 // BShkbHkxDB::InitSDM   bshkbhkxdb.cpp:476

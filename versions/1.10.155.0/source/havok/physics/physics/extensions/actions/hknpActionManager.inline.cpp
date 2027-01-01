@@ -1,8 +1,8 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hknpActionManager.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) hknpActionManager;
-class __declspec(dllexport) hknpWorld;
 
+#include <new>
 #include "havok/common/base/algorithm/sort/hksort.h"
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
@@ -15,25 +15,16 @@ class __declspec(dllexport) hknpWorld;
 #include "havok/common/base/types/hkrefptr.h"
 #include "havok/common/base/types/hksignalslots.h"
 #include "havok/common/base/types/hktrait.h"
-#include "havok/physics/physics/dynamics/body/hknpbodyqualitylibrary.h"
-#include "havok/physics/physics/dynamics/world/commands/hknpinternalcommands.h"
 #include "havok/physics/physics/dynamics/world/hknpworld.h"
 #include "havok/physics/physics/extensions/actions/hknpactionmanager.h"
 #include "havok/physics/physics/extensions/actions/hknpactionmanager.local.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/container/bitfield/hkbitfield.h"
-#include "havok/source/common/base/container/blockstream/allocator/hkblockstreamallocator.h"
-#include "havok/source/common/base/container/commandstream/hkcommandstream.h"
 #include "havok/source/common/base/types/hkptrandint.h"
 #include "havok/source/common/base/types/hkrefptr.h"
 #include "havok/source/common/base/types/hksignalslots.h"
 #include "havok/source/common/base/types/hksignalslots.hxx"
-#include "havok/source/physics/physics/collide/shape/tagcodec/hknpshapetagcodec.h"
 #include "havok/source/physics/physics/dynamics/body/hknpbodyid.h"
-#include "havok/source/physics/physics/dynamics/material/hknpmateriallibrary.h"
-#include "havok/source/physics/physics/dynamics/motion/hknpmotionpropertieslibrary.h"
-#include "havok/source/physics/physics/dynamics/solver/hknpsolvervelocity.h"
-#include "havok/source/physics/physics/dynamics/world/events/hknpeventdispatcher.h"
 #include "havok/source/physics/physics/dynamics/world/hknpstepinput.h"
 #include "havok/source/physics/physics/dynamics/world/hknpworld.h"
 #include "havok/source/physics/physics/extensions/actions/hknpaction.h"
@@ -74,6 +65,7 @@ template hkSignal1<hknpAction *>::hkSignal1(char const *);
 template hkArray<hkRefPtr<hknpAction>, hkContainerHeapAllocator>::~hkArray();
 template hkArrayBase<hkRefPtr<hknpAction>>::~hkArrayBase();
 template hkRefPtr<hknpAction>::~hkRefPtr();
+template hkSignal1<hknpAction *>::~hkSignal1();
 template hkSignal1<hknpWorld *>::Slot::~Slot();
 template hkSignal2<hknpWorld *, hknpStepInput const &>::Slot::~Slot();
 template hkSignal2<hknpWorld *, hkVector4f const &>::Slot::~Slot();
@@ -92,6 +84,7 @@ template void hkArrayBase<hkRefPtr<hknpAction>>::clear();
 template void hkBitFieldBase<hkBitFieldStorage<hkArray<unsigned int, hkContainerHeapAllocator>>>::clear(int);
 template void hkArray<hkRefPtr<hknpAction>, hkContainerHeapAllocator>::clearAndDeallocate();
 template void hkSignal1<hknpAction *>::fire(hknpAction *);
+template struct Emit<unsigned int (hknpWorld::*)() const, &hknpWorld::getBodyCapacity>;
 template int hkArrayBase<hkRefPtr<hknpAction>>::getCapacity() const;
 template int hkArrayBase<hkRefPtr<hknpAction>>::getSize() const;
 template int hkArrayBase<hkRefPtr<hknpAction>>::indexOf(hkRefPtr<hknpAction> const &, int, int) const;
@@ -100,4 +93,8 @@ template void hkArrayBase<hkRefPtr<hknpAction>>::removeAt(int);
 template void hkArrayBase<hkRefPtr<hknpAction>>::removeAtAndCopy(int);
 template hknpAction * hkRefPtr<hknpAction>::val() const;
 
-template struct Emit<unsigned int (hknpWorld::*)() const, &hknpWorld::getBodyCapacity>;
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p) { ::new (p) hknpActionManager::ActionAddedSignal(); }
+void EmitCall2(void *p) { ::new (p) hknpActionManager::ActionRemovedSignal(); }
+#pragma inline_depth()

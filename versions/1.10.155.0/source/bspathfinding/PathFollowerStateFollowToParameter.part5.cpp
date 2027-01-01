@@ -555,15 +555,3 @@ PathFollowerStateFollowPathToParameter::PathFollowerStateFollowPathToParameter_s
     return this;
 }
 }   // namespace f4m_142568f80
-
-// @f4 0x142b40780
-// `anonymous namespace'::`dynamic initializer for 'MaxAngleDifferenceBetweenMomentumAndPathTangentToTweenOutSC''   pathfollowerstatefollowtoparameter.cpp:35
-namespace f4m_142b40790 {
-extern float DEG_15_f;
-extern float MaxAngleDifferenceBetweenMomentumAndPathTangentToTweenOutSC_f;
-
-void init_MaxAngleDifferenceBetweenMomentumAndPathTangentToTweenOutSC()
-{
-    MaxAngleDifferenceBetweenMomentumAndPathTangentToTweenOutSC_f = DEG_15_f;
-}
-}   // namespace f4m_142b40790

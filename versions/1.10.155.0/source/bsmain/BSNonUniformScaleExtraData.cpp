@@ -1,9 +1,13 @@
 #include "bsmain/bsnonuniformscaleextradata.h"
+#include "bssystem/bsfixedstring.h"
 #include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/niextradata.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
+#include "gamebryo/corelibs/nimain/nirtti.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
+
+const BSFixedString BSNonUniformScaleExtraData::TagS("BSNUScale");
 
 NiObject *BSNonUniformScaleExtraData::CreateClone(NiCloningProcess &arCloningProcess) {
     return this;
@@ -30,6 +34,14 @@ bool BSNonUniformScaleExtraData::RegisterStreamables(NiStream &arStream) {
 void BSNonUniformScaleExtraData::SaveBinary(NiStream &arStream) {
     NiExtraData::SaveBinary(arStream);
     Scale.SaveBinary(arStream);
+}
+
+bool BSNonUniformScaleExtraData::IsEqual(NiObject *apObject) {
+    bool bres = NiExtraData::IsEqual(apObject);
+    NiObject *scaleData = 0;
+    if (apObject && apObject->IsExactKindOf(&ms_RTTI))
+        scaleData = apObject;
+    return bres && scaleData && static_cast<BSNonUniformScaleExtraData *>(scaleData)->Scale == Scale;
 }
 
 namespace CreateNS_BSNonUniformScaleExtraData {

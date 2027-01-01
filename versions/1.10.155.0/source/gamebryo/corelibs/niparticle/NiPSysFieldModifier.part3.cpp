@@ -3,67 +3,6 @@
 #include <intrin.h>
 #include <stdint.h>
 
-// @f4 0x141c80330
-// NiPSysFieldModifier::LoadBinary   nipsysfieldmodifier.cpp:87
-namespace f4m_141c80340 {
-// NiPSysFieldModifier::LoadBinary (vtable slot 27): loads the base modifier
-// data, the field object link, magnitude, attenuation and max distance, and
-// keeps the squared max distance.
-
-struct NiBinaryStream
-{
-	virtual void v00();
-	virtual void v01();
-	virtual void v02();
-	virtual void v03();
-	virtual void v04();
-	virtual size_t DoRead(void* buffer, size_t bytes);
-	size_t absolutePos;
-};
-
-struct NiStream
-{
-	char pad000[0x200];
-	uint32_t fileVersion;  // +0x200
-	char pad204[0x398 - 0x204];
-	NiBinaryStream* istr;  // +0x398
-};
-
-inline void StreamRead(NiStream* stream, void* value, size_t bytes)
-{
-	NiBinaryStream* s = stream->istr;
-	s->absolutePos += s->DoRead(value, bytes);
-}
-
-void NiStream_ReadLinkID(NiStream* stream);
-void NiPoint3_LoadBinary(NiPoint3* point, NiStream* stream);
-struct NiPSysFieldModifier
-{
-	char pad00[0x38];
-	float magnitude;        // +0x38
-	float attenuation;      // +0x3C
-	bool useMaxDistance;    // +0x40
-	char pad41[3];
-	float maxDistance;      // +0x44
-	float maxDistanceSqr;   // +0x48
-};
-
-void NiPSysModifier_LoadBinary(NiPSysFieldModifier* self, NiStream* stream);
-
-void NiPSysFieldModifier_LoadBinary(NiPSysFieldModifier* self, NiStream* stream)
-{
-	NiPSysModifier_LoadBinary(self, stream);
-	NiStream_ReadLinkID(stream);
-	StreamRead(stream, &self->magnitude, 4);
-	StreamRead(stream, &self->attenuation, 4);
-	char value;
-	StreamRead(stream, &value, 1);
-	self->useMaxDistance = value != 0;
-	StreamRead(stream, &self->maxDistance, 4);
-	self->maxDistanceSqr = self->maxDistance * self->maxDistance;
-}
-}   // namespace f4m_141c80340
-
 // @f4 0x141c805b0
 // NiPSysFieldModifier::NiPSysFieldModifier   nipsysfieldmodifier.cpp:30
 namespace f4m_141c805c0 {

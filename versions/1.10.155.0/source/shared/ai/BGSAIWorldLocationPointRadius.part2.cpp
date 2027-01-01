@@ -281,65 +281,6 @@ void BGSAIWorldLocationPointRadius_SaveGame(BGSAIWorldLocationPointRadius* locat
 }
 }   // namespace f4m_140008180
 
-// @f4 0x1400082d0
-// BGSAIWorldLocationPointRadius::LoadGame   bgsaiworldlocationpointradius.cpp:264
-namespace f4m_1400082d0 {
-class TESObjectCELL : public TESForm
-{
-public:
-    virtual ~TESObjectCELL();
-};
-
-class TESWorldSpace : public TESForm
-{
-public:
-    virtual ~TESWorldSpace();
-};
-
-struct Reader;
-
-void BGSLoadGameBuffer_LoadDataEndian(Reader* reader, void* destination, uint32_t size, uint32_t align);
-void BGSLoadGameBuffer_LoadFormID(Reader* reader, uint32_t* value);
-TESForm* TESForm_GetFormByNumericID(uint32_t formID);
-
-// Reads a form ID from the reader and resolves it.
-inline TESForm* ReadForm(Reader* reader)
-{
-    uint32_t formID = 0;
-    BGSLoadGameBuffer_LoadFormID(reader, &formID);
-    return TESForm_GetFormByNumericID(formID);
-}
-
-// What the loader fills in for a cell reference.
-struct CellLoadData
-{
-    uint64_t        unk00;
-    uint32_t        unk08;
-    uint32_t        unk0c;
-    uint32_t        unk10;
-    uint32_t        unk14;
-    TESObjectCELL*  cell;        // 18
-    TESWorldSpace*  worldSpace;  // 20
-    uint32_t        unk28;
-    uint32_t        unk2c;
-    uint8_t         unk30;
-    uint8_t         unk31;
-};
-
-void BGSAIWorldLocationPointRadius_LoadGame(CellLoadData* data, Reader* reader)
-{
-    BGSLoadGameBuffer_LoadDataEndian(reader, &data->unk08, 12, 4);
-
-    data->cell = dynamic_cast<TESObjectCELL*>(ReadForm(reader));
-    data->worldSpace = dynamic_cast<TESWorldSpace*>(ReadForm(reader));
-
-    BGSLoadGameBuffer_LoadDataEndian(reader, &data->unk28, 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(reader, &data->unk2c, 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(reader, &data->unk30, 1, 1);
-    return BGSLoadGameBuffer_LoadDataEndian(reader, &data->unk31, 1, 1);
-}
-}   // namespace f4m_1400082d0
-
 // @f4 0x14299fe80
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSResource:   bsresourcestreamer.h:162
 namespace f4m_14299fe90 {

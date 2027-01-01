@@ -177,24 +177,6 @@ void BSTextureStreamer_InitSDM()
 }
 }   // namespace f4m_141caedf0
 
-// @f4 0x141caee10
-// BSTextureStreamer::KillSDM   bstexturestreamer.cpp:2543
-namespace f4m_141caee20 {
-class SharedObjectForShutdown {
-public:
-    virtual void Destroy(bool releaseStorage);
-};
-extern SharedObjectForShutdown* DAT_145fff158;
-
-// src: REASONED; Runs the virtual destructor and clears the static pointer.
-void BSTextureStreamer_KillSDM() {
-    if (DAT_145fff158) {
-        DAT_145fff158->Destroy(false);
-        DAT_145fff158 = nullptr;
-    }
-}
-}   // namespace f4m_141caee20
-
 // @f4 0x141caef70
 // BSTextureStreamer::BeginBatch   bstexturestreamer.cpp:2605
 namespace f4m_141caef80 {
@@ -244,60 +226,6 @@ extern "C" bool BSTextureStreamer_SubmitBatch(Cls_141caefe0* self)
     return true;
 }
 }   // namespace f4m_141caefe0
-
-// @f4 0x141caf170
-// BSTextureStreamer::BeginMipIteration   bstexturestreamer.cpp:3255
-namespace f4m_141caf180 {
-// One 0x18-byte entry of the animation table.  src: reasoned name
-struct Entry {
-    char pad00[0x10];
-    uint16_t field10;   // +0x10
-    uint16_t field12;   // +0x12
-    char pad14[4];
-};
-
-// The animation state.  src: reasoned name
-struct State {
-    char pad00[8];
-    Entry* entries;     // +0x08
-    char pad10[8];
-    void* field18;      // +0x18
-    void* field20;      // +0x20
-    char pad28[0x1c];
-    uint32_t field44;   // +0x44
-    uint32_t field48;   // +0x48
-    uint32_t field4c;   // +0x4c
-    uint32_t field50;   // +0x50
-};
-
-extern "C" bool BSTextureStreamer_PreloadState_BeginMipIteration(void* owner, State* self);
-extern "C" bool BSTextureStreamer_ReadState_BeginMipIteration(void* owner, State* self);
-
-// Reports the current frame's two 16-bit values and the frame advance result.
-// src: reasoned name
-bool BSTextureStreamer_BeginMipIteration(State* self, uint32_t* frame, uint32_t* value)
-{
-    Entry* entries = self->entries;
-    bool advanced = false;
-
-    uint32_t index = self->field4c;
-    uint16_t current = entries[index].field10;
-    self->field44 = 0;
-    self->field48 = current;
-
-    uint32_t nextIndex = self->field50;
-    *value = entries[nextIndex].field12;
-
-    if (self->field18 != NULL)
-        advanced = BSTextureStreamer_PreloadState_BeginMipIteration(self->field18, self);
-    else if (self->field20 != NULL)
-        advanced = BSTextureStreamer_ReadState_BeginMipIteration(self->field20, self);
-
-    *frame = self->field48;
-
-    return advanced;
-}
-}   // namespace f4m_141caf180
 
 // @f4 0x141caf2b0
 // BSTextureStreamer::PreloadState::ReadMipsToTexture   bstexturestreamer.cpp:2666
@@ -2953,51 +2881,6 @@ void* BSTLocklessQueue_ObjMultiProdCons_ctor_2(void* apThis)
 }
 }   // namespace f4m_141cb20b0
 
-// @f4 0x141cb20c0
-// BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<BSTextureStreamer::TextureEscalateRequest,64,0>,BSTextureStreamer::TextureEscalateRequest,32,0>::ObjQueueBase<BSTLocklessQueue::PtrMul   bstlocklessqueue.h:386
-namespace f4m_141cb20d0 {
-namespace TextureStreaming {
-
-struct TextureEntry {
-    void* texture;
-    TextureEntry() : texture(0) {}
-};
-
-struct PointerQueue {
-    TextureEntry* entries[64];
-    __declspec(align(128)) volatile unsigned start;
-    __declspec(align(128)) volatile unsigned fetched;
-    __declspec(align(128)) volatile unsigned end;
-    __declspec(align(128)) volatile unsigned allocated;
-
-    PointerQueue() {
-        memset(entries, 0, sizeof(entries));
-        start = 0;
-        end = 0;
-        fetched = 0;
-        allocated = 0;
-    }
-};
-
-extern void BSTLocklessQueue_PtrMultiProdCons_Add_2(PointerQueue*, TextureEntry*);
-
-struct TextureEntryQueue {
-    TextureEntry storage[32];
-    PointerQueue queued;
-    PointerQueue free;
-
-    TextureEntryQueue();
-};
-
-// src: INFERRED fixed storage and paired producer-consumer queues
-TextureEntryQueue::TextureEntryQueue() {
-    for (unsigned i = 0; i < 32; ++i)
-        BSTLocklessQueue_PtrMultiProdCons_Add_2(&free, &storage[i]);
-}
-
-}
-}   // namespace f4m_141cb20d0
-
 // @f4 0x141cb22d0
 // BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<BSTextureStreamer::TextureRequest,4096,0>,BSTextureStreamer::TextureRequest,2048,0>::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<B   bstlocklessqueue.h:386
 namespace f4m_141cb22e0 {
@@ -3402,84 +3285,6 @@ extern "C" void BSTLocklessQueue_ObjQueueBase_dtor_2(void* self)
 }
 }   // namespace f4m_141cb3010
 
-// @f4 0x141cb3590
-// BSTextureStreamer::TextureEscalateRequest::~TextureEscalateRequest
-namespace f4m_141cb35a0 {
-struct EntryNode_141cb35a0 {
-    uint64_t fields[4];
-};
-
-extern "C" bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(EntryNode_141cb35a0* apEntry);
-extern "C" void BSResource_EntryQueue_Push(void* apQueue, EntryNode_141cb35a0* apEntry);
-
-struct QueueSlot_141cb35a0 {
-    EntryNode_141cb35a0* pHead;
-    EntryNode_141cb35a0** ppTail;
-    uint64_t uiLock;
-
-    void Push(EntryNode_141cb35a0* apEntry) {
-        BSResource_EntryQueue_Push(this, apEntry);
-    }
-};
-
-struct BucketQueue_141cb35a0 {
-    QueueSlot_141cb35a0 Buckets[64];
-    volatile uint32_t uiStep;
-
-    __forceinline void Push(EntryNode_141cb35a0* apEntry) {
-        uint32_t s = uiStep + (64U - 1U);
-        Buckets[s & (64U - 1U)].Push(apEntry);
-    }
-};
-
-struct EntryDBMgr_141cb35a0 {
-    uint64_t aHeader[17632];
-    BucketQueue_141cb35a0 ReleaseQueue;
-};
-
-extern "C" EntryDBMgr_141cb35a0* DAT_1458d0800;
-
-struct RHandle_141cb35a0 {
-    EntryNode_141cb35a0* pEntry;
-    ~RHandle_141cb35a0();
-};
-
-// src: PC_PDB_2019 0x141cb35a0
-RHandle_141cb35a0::~RHandle_141cb35a0() {
-    EntryNode_141cb35a0* entry = pEntry;
-    if (entry) {
-        EntryDBMgr_141cb35a0* db = DAT_1458d0800;
-        if (BSResource_EntryDBBaseUtil_ReleaseEntryAction(entry)) {
-            db->ReleaseQueue.Push(entry);
-        }
-    }
-}
-}   // namespace f4m_141cb35a0
-
-// @f4 0x141cb35f0
-// BSTextureStreamer::TextureModifyBatchNoLimit::~TextureModifyBatchNoLimit
-namespace f4m_141cb3600 {
-struct Member18
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	void** pVtable;
-	char pad08[0x10];
-	Member18 k18;
-};
-void BSTObjectArena_dtor(void* apThis);
-extern void* DAT_142e2ef68[];
-
-void BSTextureStreamer_TextureModifyBatchNoLimit_dtor(Object* apThis)
-{
-	BSTObjectArena_dtor(&apThis->k18);
-	apThis->pVtable = DAT_142e2ef68;
-}
-}   // namespace f4m_141cb3600
-
 // @f4 0x141cb3760
 // BSTextureStreamer::NativeDesc<BSGraphics::TextureHeader>::operator=   bstexturestreamertypes.h:139
 namespace f4m_141cb3770 {
@@ -3674,68 +3479,6 @@ void* BSTextureStreamer_Manager_scalar_deleting_destructor(void* apArg1, int apA
     return apArg1;
 }
 }   // namespace f4m_141cb3c30
-
-// @f4 0x141cb3d20
-// BSTextureStreamer::TextureModifyBatchNoLimit::`scalar deleting destructor'
-namespace f4m_141cb3d30 {
-extern MemoryManager DAT_1438cc980;
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
-
-struct Member18
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	void** pVtable;
-	char pad08[0x10];
-	Member18 k18;
-};
-void BSTObjectArena_dtor(void* apThis);
-extern void* DAT_142e2ef68[];
-
-Object* BSTextureStreamer_TextureModifyBatchNoLimit_scalar_deleting_destructor(Object* apThis, unsigned int auiFlags)
-{
-	BSTObjectArena_dtor(&apThis->k18);
-	apThis->pVtable = DAT_142e2ef68;
-	if (auiFlags & 1)
-	{
-		if (DAT_1438cce00 != 2)
-			MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-		DAT_1438cc980.Deallocate(apThis, false);
-	}
-	return apThis;
-}
-}   // namespace f4m_141cb3d30
-
-// @f4 0x141cb3df0
-// BSTextureStreamer::zlibStreamDetail::`scalar deleting destructor'
-namespace f4m_141cb3e00 {
-extern "C" {
-extern uint32_t DAT_1438cce00;
-extern uint8_t DAT_1438cc980[];
-extern uint8_t DAT_142e2ef88[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
-static inline void HeapFree(void* ptr) {
-    if (DAT_1438cce00 != 2) {
-        MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-    }
-    MemoryManager_Deallocate(DAT_1438cc980, ptr, 0);
-}
-
-void* BSTextureStreamer_zlibStreamDetail_scalar_deleting_destructor(void** self, uint32_t flags) {
-    *self = DAT_142e2ef88;
-    if (flags & 1) {
-        HeapFree(self);
-    }
-    return self;
-}
-}   // namespace f4m_141cb3e00
 
 // @f4 0x141cb4370
 // BSTextureStreamer::LocalHeap::Allocate   bstexturestreamer.cpp:875
@@ -7346,49 +7089,6 @@ bool BSTextureStreamer_zlibStreamDetail_Reset(char* self)
 }
 }   // namespace f4m_141cb9d00
 
-// @f4 0x141cb9d20
-// BSTextureStreamer::Manager::Schedule   bstexturestreamer.cpp:1133
-namespace f4m_141cb9d30 {
-struct ComparableEntry_141cb9d30
-{
-    unsigned char unk00[0xec];   
-    uint32_t key0;               
-    uint32_t key1;               
-    unsigned char unk_f4[0x10];  
-    int32_t key2;                
-};
-
-struct ActiveEntryHolder_141cb9d30
-{
-    unsigned char unk00[0x98d90];          
-    uint64_t unk98d90;                     
-    ComparableEntry_141cb9d30* current;    
-};
-
-void BSTIntrusiveRBTree_Insert_2(void* slot, void* value, uint64_t* key);
-
-void BSTextureStreamer_Manager_Schedule(ActiveEntryHolder_141cb9d30* holder, ComparableEntry_141cb9d30* entry)
-{
-    ComparableEntry_141cb9d30* current = holder->current;
-
-    if (current != 0)
-    {
-        uint64_t currentKey = ((uint64_t)((int64_t)current->key2 << 0x1c) | current->key0) << 0x20 | current->key1;
-        uint64_t entryKey   = ((uint64_t)((int64_t)entry->key2 << 0x1c) | entry->key0) << 0x20 | entry->key1;
-
-        if (entryKey < currentKey)
-            holder->current = entry;
-    }
-    else
-    {
-        holder->current = entry;
-    }
-
-    uint64_t key;
-    BSTIntrusiveRBTree_Insert_2(&holder->unk98d90, entry, &key);
-}
-}   // namespace f4m_141cb9d30
-
 // @f4 0x141cb9da0
 // BSTextureStreamer::Manager::ScheduleList   bstexturestreamer.cpp:1202
 namespace f4m_141cb9db0 {
@@ -7443,28 +7143,6 @@ void BSTextureStreamer_Manager_ScheduleList(int64_t argument1,int64_t *argument2
 }
 }   // namespace f4m_141cb9db0
 
-// @f4 0x141cba170
-// BSTIntrusiveRBTree<BSTextureStreamer::TextureRequest,unsigned __int64,BSTextureStreamer::TextureRequestAccess>::LeftRight::SetOtherSide   bstintrusiverbtree.h:30
-namespace f4m_141cba180 {
-struct Obj {
-    char m_pad_0x0[0xa0];
-    void* m_value;
-};
-
-void BSTIntrusiveRBTree_LeftRight_SetOtherSide_2(Obj* self, void* v) { self->m_value = v; }
-}   // namespace f4m_141cba180
-
-// @f4 0x141cba190
-// BSTIntrusiveRBTree<BSTextureStreamer::TextureRequest,unsigned __int64,BSTextureStreamer::TextureRequestAccess>::RightLeft::SetOtherSide   bstintrusiverbtree.h:38
-namespace f4m_141cba1a0 {
-struct Obj {
-    char m_pad_0x0[0x98];
-    void* m_value;
-};
-
-void BSTIntrusiveRBTree_RightLeft_SetOtherSide_2(Obj* self, void* v) { self->m_value = v; }
-}   // namespace f4m_141cba1a0
-
 // @f4 0x141cba1d0
 // BSTextureStreamer::TextureRequestAccess::SetParent   bstexturestreamer.cpp:1039
 namespace f4m_141cba1e0 {
@@ -7484,28 +7162,6 @@ void BSTextureStreamer_TextureRequestAccess_SetParent(Object* apThis, unsigned _
 	apThis->u90 = apThis->u90 | auiArg1;
 }
 }   // namespace f4m_141cba1e0
-
-// @f4 0x141cba270
-// BSTIntrusiveRBTree<BSTextureStreamer::TextureRequest,unsigned __int64,BSTextureStreamer::TextureRequestAccess>::LeftRight::SetThisSide   bstintrusiverbtree.h:29
-namespace f4m_141cba280 {
-struct Obj {
-    char m_pad_0x0[0x98];
-    void* m_value;
-};
-
-void BSTIntrusiveRBTree_LeftRight_SetThisSide_2(Obj* self, void* v) { self->m_value = v; }
-}   // namespace f4m_141cba280
-
-// @f4 0x141cba290
-// BSTIntrusiveRBTree<BSTextureStreamer::TextureRequest,unsigned __int64,BSTextureStreamer::TextureRequestAccess>::RightLeft::SetThisSide   bstintrusiverbtree.h:37
-namespace f4m_141cba2a0 {
-struct Obj {
-    char m_pad_0x0[0xa0];
-    void* m_value;
-};
-
-void BSTIntrusiveRBTree_RightLeft_SetThisSide_2(Obj* self, void* v) { self->m_value = v; }
-}   // namespace f4m_141cba2a0
 
 // @f4 0x141cba3b0
 // BSTextureStreamer::Manager::StartStreamingChunks   bstexturestreamer.cpp:1367
@@ -8369,58 +8025,3 @@ BSResource::ErrorCode BSTextureStreamer::Manager::WaitForStreamedHandle(const Te
     return missing ? BSResource::kNotExist : BSResource::kNone;
 }
 }   // namespace f4m_141cbb510
-
-// @f4 0x142af46e0
-// BSTextureStreamer::`dynamic initializer for 'DDSEXT''   bstexturestreamer.cpp:1078
-namespace f4m_142af46f0 {
-extern unsigned char DDSEXT_f[];
-void BSResource_ID_ctor(void*, const char*);
-
-void BSTextureStreamer_init_DDSEXT()
-{
-    BSResource_ID_ctor(DDSEXT_f, ".dds");
-}
-}   // namespace f4m_142af46f0
-
-// @f4 0x142af4700
-// BSTextureStreamer::`dynamic initializer for 'DDXEXT''   bstexturestreamer.cpp:1079
-namespace f4m_142af4710 {
-struct ResourceId
-{
-    uint32_t fileHash;
-    uint32_t extension;
-    uint32_t directoryHash;
-};
-
-extern ResourceId DDXEXT_f;
-ResourceId* BSResource_ID_ctor(ResourceId* id, const char* path);
-
-ResourceId* BSTextureStreamer_init_DDXEXT()
-{
-    return BSResource_ID_ctor(&DDXEXT_f, ".ddx");
-}
-}   // namespace f4m_142af4710
-
-// @f4 0x142af4720
-// BSTextureStreamer::`dynamic initializer for 'GNFEXT''   bstexturestreamer.cpp:1080
-namespace f4m_142af4730 {
-extern unsigned char GNFEXT_f[];
-void BSResource_ID_ctor(void*, const char*);
-
-void BSTextureStreamer_init_GNFEXT()
-{
-    BSResource_ID_ctor(GNFEXT_f, ".gnf");
-}
-}   // namespace f4m_142af4730
-
-// @f4 0x142af4740
-// BSTextureStreamer::`dynamic initializer for 'TDXEXT''   bstexturestreamer.cpp:1077
-namespace f4m_142af4750 {
-extern unsigned char TDXEXT_f[];
-void BSResource_ID_ctor(void*, const char*);
-
-void BSTextureStreamer_init_TDXEXT()
-{
-    BSResource_ID_ctor(TDXEXT_f, ".tdx");
-}
-}   // namespace f4m_142af4750

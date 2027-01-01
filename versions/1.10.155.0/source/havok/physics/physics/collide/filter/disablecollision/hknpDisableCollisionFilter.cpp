@@ -6,6 +6,8 @@
 #include "havok/source/physics/physics/dynamics/world/hknpworld.h"
 #include "havok/source/physics/physics/hknptypes.h"
 
+hknpDisableCollisionFilter hknpDisableCollisionFilter::g_instance;
+
 hknpDisableCollisionFilter *hknpDisableCollisionFilter::getInstancePtr() {
     return &g_instance;
 }

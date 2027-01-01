@@ -9,6 +9,7 @@
 #include "bscore/bscoremath.h"
 #include "bscore/bsrandom.h"
 #include "bscore/bsreadwritelock.h"
+#include "bscore/bsspinlock.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstimer.h"
 #include "bscore/bstobjectarena.h"
@@ -154,6 +155,7 @@ SettingT<INISettingCollection> iFlightLandingSearchMaxAttempts("iFlightLandingSe
 namespace {
 
 SettingT<INISettingCollection> fSpecialIdlePickTime("fSpecialIdlePickTime:Animation", 250.0f);
+NiPoint2 PlayerEyeSwapUV = NiPoint2::ZERO;
 
 void ResetSpecialIdleTimer() {
     fSpecialIdleTime = fSpecialIdlePickTime.Float();
@@ -276,6 +278,8 @@ void ClearHeadTrackTarget(HighProcessData &arData, MiddleHighProcessData &arMHDa
     arData.HeadTrackingTargetFlags[aeType] = false;
     OnNewHeadTrackTarget(arData, arMHData, apForActor, apFaceAnimData);
 }
+
+HandlePlayerPerspectiveSwitchForEyeTracking PlayerPerspectiveHandler;
 
 }  // namespace
 
@@ -435,6 +439,10 @@ bool AIProcess::IsDoingSayTo() const {
 void AIProcess::SetDoingSayTo(bool abFlag) {
     if (pHigh)
         pHigh->bIsDoingSayTo = abFlag;
+}
+
+BSPointerHandle<Actor> AIProcess::GetDialogTarget() const {
+    return pHigh ? pHigh->hDialogTarget : BSUntypedPointerHandle<>::hNull;
 }
 
 void AIProcess::ClearDialogTarget() {
@@ -1219,6 +1227,10 @@ bool AIProcess::QFaceGenLoadPending() const {
     return pHigh ? pHigh->bFaceGenLoadPending : false;
 }
 
+BSPointerHandle<TESObjectREFR> AIProcess::GetLastGreeted() const {
+    return pHigh ? pHigh->hGreetActor : BSUntypedPointerHandle<>::hNull;
+}
+
 void AIProcess::SetLastGreeted(BSPointerHandle<TESObjectREFR> ahRef) {
     if (pHigh)
         pHigh->hGreetActor = ahRef;
@@ -1603,6 +1615,13 @@ void AIProcess::ForceFadeToNormal(Actor *apActor) {
         apActor->UpdateAlpha();
     }
 }
+
+namespace {
+
+BSSpinLock PendingLock;
+PendingTrack PendingTrackStaticDataA[32];
+
+}  // namespace
 
 void AIProcess::ResetEyeTracking(Actor *apForActor) {
     if (pHigh) {

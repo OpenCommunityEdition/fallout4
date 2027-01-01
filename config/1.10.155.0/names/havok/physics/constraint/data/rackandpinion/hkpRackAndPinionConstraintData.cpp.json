@@ -1,7 +1,6 @@
 {
 "2": {
-"?setInBodySpace@hkpRackAndPinionConstraintData@f4m_141f76d40@@QEAAXAEBVhkVector4f@@000MW4Type@12@@Z": "?setInBodySpace@hkpRackAndPinionConstraintData@@QEAAXAEBVhkVector4f@@000MW4Type@1@@Z",
-"?setInWorldSpace@hkpRackAndPinionConstraintData@f4m_141f769d0@@QEAAXAEBVhkTransformf@@0AEBVhkVector4f@@11MW4Type@12@@Z": "?setInWorldSpace@hkpRackAndPinionConstraintData@@QEAAXAEBVhkTransformf@@0AEBVhkVector4f@@11MW4Type@1@@Z"
+"?setInBodySpace@hkpRackAndPinionConstraintData@f4m_141f76d40@@QEAAXAEBVhkVector4f@@000MW4Type@12@@Z": "?setInBodySpace@hkpRackAndPinionConstraintData@@QEAAXAEBVhkVector4f@@000MW4Type@1@@Z"
 },
 "3": {
 "?hkpRackAndPinionConstraintData_Atoms_ctor@f4m_141f77060@@YAPEAURecord@1@PEAU21@@Z": "??0Atoms@hkpRackAndPinionConstraintData@@QEAA@XZ",

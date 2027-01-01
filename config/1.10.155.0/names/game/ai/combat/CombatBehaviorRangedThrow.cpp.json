@@ -71,9 +71,6 @@
 "3": {
 "?CombatBehaviorContextThrow_CheckShouldThrow@CombatBehaviorContextThrow140899cc0@f4m_140899cc0@@QEAA_NXZ": "?CheckShouldThrow@CombatBehaviorContextThrow@@QEBA_NXZ",
 "?CombatBehaviorController_pCurrentThread@f4m_140899cc0@@3PEAUCombatBehaviorTls140899cc0@1@EA": "?pCurrentThread@CombatBehaviorController@@1PEAVCombatBehaviorThread@@EA",
-"?CombatBehaviorController_pCurrentThread@f4m_14089bc20@@3IA": "?pCurrentThread@CombatBehaviorController@@1PEAVCombatBehaviorThread@@EA",
-"?CombatBehaviorTreeNodeObjectBase_Exit@f4m_14089bc20@@YAXPEAXPEAUCombatBehaviorThread@1@@Z": "?Exit@?$CombatBehaviorTreeNodeObjectBase@VCombatBehaviorThrow@@@@UEBAXPEAVCombatBehaviorThread@@@Z",
-"?CombatProjectileAimController_StopFiring@f4m_14089bc20@@YAXPEAUCombatProjectileAimController@1@@Z": "?StopFiring@CombatProjectileAimController@@QEAAXXZ",
 "?CombatState_GetUnreachableTargetDistance@CombatState140899cc0@f4m_140899cc0@@QEBAMPEAVActor@2@@Z": "?GetUnreachableTargetDistance@CombatState@@QEBAMPEAVActor@@@Z",
 "?CombatStaticBlackboard_LoadGame@Context140886780@f4m_14089c150@@QEAAXPEAX@Z": "?LoadGame@?$CombatStaticBlackboard@V?$CombatBehaviorStaticBlackboardBase@VCombatBehaviorContextThrow@@VCombatBehaviorContextBase@@@@@@QEAAXPEAVBGSLoadGameBuffer@@@Z",
 "AITimeStamp_SaveGame": "?SaveGame@AITimeStamp@@QEBAXPEAVBGSSaveGameBuffer@@@Z",

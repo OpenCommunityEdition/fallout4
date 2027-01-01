@@ -279,8 +279,6 @@
 "?BSTArrayHeapAllocator_dtor@f4m_1411eac40@@YAXPEAVBSTArrayHeapAllocator@@@Z": "??1BSTArrayHeapAllocator@@IEAA@XZ",
 "?BSTArray_Add@f4m_1411e44a0@@YAXPEAXPEAUValue48_1411e44a0@1@PEBVNiPoint3@@@Z": "??$Add@VBSPathingLocation@@VNiPoint3@@@?$BSTArray@VBSPathingNode@@VBSTArrayHeapAllocator@@@@QEAAIVBSPathingLocation@@VNiPoint3@@@Z",
 "?BSTArray_CopyTo_3@f4m_1411e34f0@@YA_NPEBVBSTArrayHeapAllocator@@PEAX@Z": "??$CopyTo@VBSPathingNode@@VBSTArrayHeapAllocator@@@?$BSTArray@VBSPathingNode@@VBSTArrayHeapAllocator@@@@QEBA_NAEAV0@@Z",
-"?BSVirtualPathingNode_GetActionAtNode@f4m_1411ebad0@@YAPEAXPEAUUnkObject@1@@Z": "?GetActionAtNode@BSVirtualPathingNode@@QEBAAEBV?$BSTSmartPointer@VMovementMessage@@UBSTSmartPointerIntrusiveRefCount@@@@XZ",
-"?BSVirtualPathingNode_GetLocation@f4m_1411ebb80@@YAPEAXPEAX@Z": "?GetLocation@BSVirtualPathingNode@@QEAAAEAVBSPathingLocation@@XZ",
 "?BuildDetailedPath@CombatPathBuilderStandard@f4m_1411e5dd0@@IEAAXXZ": "?BuildDetailedPath@CombatPathBuilderStandard@@IEAAXXZ",
 "?BuildPath@BSPathingSearchRayCast@f4m_1411e34f0@@QEAA?AW4RAYCASTPATH_RESULT@2@AEAUBSRayCastPathRequest@2@AEAUBSRayCastPath@2@@Z": "?BuildPath@BSPathingSearchRayCast@@QEAA?AW4RAYCASTPATH_RESULT@@AEAUBSRayCastPathRequest@@AEAUBSRayCastPath@@@Z",
 "?BuildPath@CombatRayCastPath@f4m_1411e2d20@@QEAA_NAEBVBSPathingLocation@2@PEBX@Z": "?BuildPath@CombatRayCastPath@@QEAA_NAEBVBSPathingLocation@@AEBV?$BSScrapArray@UBSNavmeshEdgeLocation@@@@@Z",

@@ -214,6 +214,7 @@ template BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<ShowingWideSubtitleE
 template std::default_delete<BSGFxShaderFXTarget> & std::_Unique_ptr_base<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget>, 1>::get_deleter();
 
 #ifdef BETAVERSION
+template BSGFxShaderFXTarget & mustDerefHelper::mustDerefT<std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget>>>(std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget>> const &, char const *);
 template BSGFxShaderFXTarget & mustDerefHelper::mustDerefT<BSGFxShaderFXTarget>(BSGFxShaderFXTarget *, char const *);
 template BSGFxShaderFXTarget * std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget>>::get() const;
 #endif

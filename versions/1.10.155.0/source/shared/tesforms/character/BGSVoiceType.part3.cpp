@@ -167,36 +167,6 @@ TESForm* ConcreteFormFactory<Form, FormID>::Create()
 template TESForm* ConcreteFormFactory<BGSVoiceType, 101>::Create();
 }   // namespace f4m_1405a1770
 
-// @f4 0x1429d5660
-// `dynamic initializer for 'DefaultFemaleVoice''   bgsvoicetype.cpp:32
-namespace f4m_1429d5670 {
-extern unsigned char DefaultFemaleVoice_f[];
-void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
-void atexit_f(void (*)());
-void destroy_DefaultFemaleVoice();
-
-void init_DefaultFemaleVoice()
-{
-    BGSDefaultObject_ctor(DefaultFemaleVoice_f, "DefaultFemaleVoice_DO", 0x65, "Default female voice type.");
-    atexit_f(destroy_DefaultFemaleVoice);
-}
-}   // namespace f4m_1429d5670
-
-// @f4 0x1429d56a0
-// `dynamic initializer for 'DefaultMaleVoice''   bgsvoicetype.cpp:33
-namespace f4m_1429d56b0 {
-extern unsigned char DefaultMaleVoice_f[];
-void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
-void atexit_f(void (*)());
-void destroy_DefaultMaleVoice();
-
-void init_DefaultMaleVoice()
-{
-    BGSDefaultObject_ctor(DefaultMaleVoice_f, "DefaultMaleVoice_DO", 0x65, "Default male voice type.");
-    atexit_f(destroy_DefaultMaleVoice);
-}
-}   // namespace f4m_1429d56b0
-
 // @f4 0x1429d56e0
 // `anonymous namespace'::`dynamic initializer for 'sVoiceTypeFactory''   bgsvoicetype.cpp:28
 namespace f4m_1429d56f0 {
@@ -213,25 +183,3 @@ void init_sVoiceTypeFactory()
 	atexit_f(destroy_sVoiceTypeFactory);
 }
 }   // namespace f4m_1429d56f0
-
-// @f4 0x142b6e0f0
-// `dynamic atexit destructor for 'DefaultFemaleVoice''
-namespace f4m_142b6e100 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char DefaultFemaleVoice_f;
-void BGSDefaultObject_dtor(void *object);
-
-void destroy_DefaultFemaleVoice() { BGSDefaultObject_dtor(&DefaultFemaleVoice_f); }
-}   // namespace f4m_142b6e100
-
-// @f4 0x142b6e100
-// `dynamic atexit destructor for 'DefaultMaleVoice''
-namespace f4m_142b6e110 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char DefaultMaleVoice_f;
-void BGSDefaultObject_dtor(void *object);
-
-void destroy_DefaultMaleVoice() { BGSDefaultObject_dtor(&DefaultMaleVoice_f); }
-}   // namespace f4m_142b6e110

@@ -18,10 +18,6 @@
 "?etMemContextS@f4m_141c370d0@@3HA": "?etMemContextS@@3W4MEM_CONTEXT@@A",
 "?etMemContextS@f4m_141c37330@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
 },
-"3": {
-"?NiBSplineCompFloatInterpolator_IsEqual@NiBSplineCompFloatInterpolator@f4m_141c372d0@@QEAA_NPEAVNiObject@@@Z": "?IsEqual@NiBSplineCompFloatInterpolator@@UEAA_NPEAVNiObject@@@Z",
-"?NiBSplineFloatInterpolator_IsEqual@NiBSplineFloatInterpolator@f4m_141c372d0@@QEAA_NPEAVNiObject@@@Z": "?IsEqual@NiBSplineFloatInterpolator@@UEAA_NPEAVNiObject@@@Z"
-},
 "4": {
 "?DAT_142e20e88@f4m_141c373f0@@3PAPEAXA": "??_7NiBSplineCompFloatInterpolator@@6B@",
 "?DAT_142e20e88@f4m_141c37430@@3PAPEAXA": "??_7NiBSplineCompFloatInterpolator@@6B@",

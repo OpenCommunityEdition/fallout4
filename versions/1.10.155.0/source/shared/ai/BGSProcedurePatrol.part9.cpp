@@ -1735,64 +1735,6 @@ int BuildPathingLocationArrayFromRefs_op_call(BuildPathingLocationArrayFromRefs*
 }
 }   // namespace f4m_1406f18c0
 
-// @f4 0x1406f1ad0
-// BGSTypedItem<BGSProcedurePatrolExecState,IProcedureTreeExecState>::`scalar deleting destructor'
-namespace f4m_1406f1ae0 {
-// Heap singleton and its initialisation state.
-extern uint32_t DAT_1438cce00;
-extern uint8_t DAT_1438cc980;
-extern char DAT_142c49808;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
-
-// Stores the base class vtable, then frees the object when the low flag bit is set.
-void* BGSTypedItem_scalar_deleting_destructor(PolymorphicObject* object, uint32_t flags)
-{
-    object->vtable = &DAT_142c49808;
-
-    if ((flags & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-
-        MemoryManager_Deallocate(&DAT_1438cc980, object, 0);
-    }
-
-    return object;
-}
-}   // namespace f4m_1406f1ae0
-
-// @f4 0x1406f1bd0
-// BGSProcedurePatrolExecState::`scalar deleting destructor'
-namespace f4m_1406f1be0 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void BGSProcedurePatrolExecState_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
-void* BGSProcedurePatrolExecState_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    BGSProcedurePatrolExecState_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_1406f1be0
-
 // @f4 0x1406f20d0
 // BGSProcedureTyped<BGSProcedureBase,&kProcedureUseIdleMarkerParamTypes>::QTypeS   bgsprocedure.h:314
 namespace f4m_1406f20e0 {

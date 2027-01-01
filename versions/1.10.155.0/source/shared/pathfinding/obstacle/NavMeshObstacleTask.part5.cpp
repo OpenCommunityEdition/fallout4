@@ -4,60 +4,6 @@
 #include "BSSpinLock.h"
 #include <cstdint>
 
-// @f4 0x1407666a0
-// ObstacleTaskData::~ObstacleTaskData   navmeshobstacletask.cpp:92
-namespace f4m_1407666b0 {
-struct RefCounted_1407666b0
-{
-    virtual void unk00(int flags) = 0;
-    long refCount;
-};
-
-struct Child_1407666b0
-{
-    uint64_t unk00;
-    uint64_t unk08;
-};
-
-struct Object2_1407666b0;
-
-extern uint8_t DAT_142cff338[];
-
-void BSTArray_dtor(Child_1407666b0* child);
-void BSTaskJobber_Task_dtor(Object2_1407666b0* obj);
-
-static inline void ReleaseRef_1407666b0(RefCounted_1407666b0* obj)
-{
-    if (obj != 0 && _InterlockedDecrement(&obj->refCount) == 0)
-        obj->unk00(1);
-}
-
-struct Object2_1407666b0
-{
-    void* vtable;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    RefCounted_1407666b0* unk20;
-    RefCounted_1407666b0* unk28;
-    Child_1407666b0 unk30;
-
-    __forceinline ~Object2_1407666b0()
-    {
-        vtable = DAT_142cff338;
-        BSTArray_dtor(&unk30);
-        ReleaseRef_1407666b0(unk28);
-        ReleaseRef_1407666b0(unk20);
-        BSTaskJobber_Task_dtor(this);
-    }
-};
-
-void ObstacleTaskData_dtor(Object2_1407666b0* obj)
-{
-    obj->~Object2_1407666b0();
-}
-}   // namespace f4m_1407666b0
-
 // @f4 0x140766c90
 // ObstacleTaskData::SortOperations   navmeshobstacletask.cpp:365
 namespace f4m_140766ca0 {
@@ -332,30 +278,6 @@ ObstacleTaskNavMeshOperation::ObstacleTaskNavMeshOperation(
 	}
 }
 }   // namespace f4m_140767850
-
-// @f4 0x140767a30
-// ObstacleTaskData::`scalar deleting destructor'
-namespace f4m_140767a40 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void ObstacleTaskData_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
-void* ObstacleTaskData_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    ObstacleTaskData_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_140767a40
 
 // @f4 0x142a65190
 // `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615

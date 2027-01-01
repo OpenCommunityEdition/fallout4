@@ -16,6 +16,8 @@ extern TES *tes;
 
 namespace {
 
+ConcreteTempEffectFactory<BSTerrainEffect, 0> sBSTerrainEffectFactory;
+
 void PhysicsWorldHandler::RemoveFromWorld(NiAVObject &arObject) {
     if (spWorld)
         bhkWorld::RemoveObjects(&arObject, true, false);

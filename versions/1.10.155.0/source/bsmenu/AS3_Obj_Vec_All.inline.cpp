@@ -644,6 +644,11 @@ template bool Scaleform::ConstructorMov<Scaleform::GFx::AS3::Value const *>::IsM
 template bool Scaleform::ConstructorMov<Scaleform::Pair<double, unsigned long>>::IsMovable();
 template bool Scaleform::ConstructorMov<Scaleform::Pair<Scaleform::GFx::ASString, unsigned long>>::IsMovable();
 template bool Scaleform::ConstructorMov<Scaleform::Ptr<Scaleform::GFx::ASStringNode>>::IsMovable();
+template void Scaleform::GFx::AS3::VectorBase<long>::LastIndexOf(long &, long const &, long);
+template void Scaleform::GFx::AS3::VectorBase<unsigned long>::LastIndexOf(long &, unsigned long const &, long);
+template void Scaleform::GFx::AS3::VectorBase<double>::LastIndexOf(long &, double const &, long);
+template void Scaleform::GFx::AS3::VectorBase<Scaleform::Ptr<Scaleform::GFx::ASStringNode>>::LastIndexOf(long &, Scaleform::Ptr<Scaleform::GFx::ASStringNode> const &, long);
+template struct Emit<void (Scaleform::GFx::AS3::VectorBase<Scaleform::GFx::AS3::Value>::*)(long &, const Scaleform::GFx::AS3::Value &, long), &Scaleform::GFx::AS3::VectorBase<Scaleform::GFx::AS3::Value>::LastIndexOf>;
 template Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_vec::Vector_String> & Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_vec::Vector_String>::Pick(Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_vec::Vector_String>);
 template Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_vec::Vector_double> & Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_vec::Vector_double>::Pick(Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_vec::Vector_double>);
 template Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_vec::Vector_int> & Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_vec::Vector_int>::Pick(Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_vec::Vector_int>);

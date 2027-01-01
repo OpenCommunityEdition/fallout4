@@ -2,11 +2,16 @@
 #include "bshavok/bhkcharactercontroller.h"
 #include "bshavok/bhkquadorientationcontroller.h"
 #include "bsmain/xinisetting.h"
+#include "bssystem/bsfixedstring.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
 
 namespace {
 
 SettingT<INISettingCollection> bUseCastFromOffset("bUseCastFromOffset:Havok", true);
+BSFixedString StabilityFrontC("P-CCStabilityFront");
+BSFixedString StabilityBackC("P-CCStabilityBack");
+BSFixedString StabilityLeftC("P-CCStabilityLeft");
+BSFixedString StabilityRightC("P-CCStabilityRight");
 
 }  // namespace
 

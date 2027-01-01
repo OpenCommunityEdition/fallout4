@@ -2,8 +2,11 @@
 #include "bscore/memorycontexttracker.h"
 #include "bscore/memorydefs.h"
 #include "bsgraphics/bsgraphicsrenderer.h"
+#include "bsgraphics/bsgraphicsrendertargetmanager.h"
 #include "bsmenu/bsscaleformrenderer.h"
 #include "bsmenu/win32/bsscaleformrenderer_win32.local.h"
+#include "scaleform/kernel/sf_refcount.h"
+#include "scaleform/render/d3d1x/d3d1x_hal.h"
 #include "scaleform/render/d3d1x/d3d1x_texture.h"
 #include "scaleform/render/render_context.h"
 #include "scaleform/render/render_hal.h"
@@ -12,6 +15,8 @@
 #include "scaleform/render/render_treenode.h"
 #include "scaleform/render/renderer2d.h"
 
+namespace BSGraphics { extern BSGraphics::RenderTargetManager gRenderTargetManager; }
+namespace BSGraphics { extern BSGraphics::Renderer gRenderer; }
 #undef BS_FILE
 #define BS_FILE "Win32\\BSScaleformRenderer_Win32.cpp"
 namespace BSGraphics { void CheckCurrentThread(); }
@@ -75,6 +80,21 @@ bool BSScaleformRenderer::DisplayMovie(Scaleform::Render::ContextImpl::DisplayHa
 
 void BSScaleformRenderer::NewDevice() {
     Initialize();
+}
+
+void BSScaleformRenderer::SetCurrentRenderTarget() {
+    BSGraphics::CheckCurrentThread();
+    if (bInitialized) {
+        int irt = BSGraphics::gRenderTargetManager.QCurrentPlatformRenderTarget();
+        if (!pRenderTargets[irt]) {
+            Scaleform::Render::D3D1x::HAL *phal = static_cast<Scaleform::Render::D3D1x::HAL *>((*spRenderer).GetHAL());
+            int ids = BSGraphics::gRenderTargetManager.QCurrentPlatformDepthStencilTarget();
+            ID3D11View *prtv = BSGraphics::gRenderer.GetScaleformSurfaceType(irt);
+            ID3D11View *pdsv = BSGraphics::gRenderer.GetScaleformDepthSurfaceType(ids);
+            pRenderTargets[irt] = phal->CreateRenderTarget(prtv, pdsv);
+        }
+        (*spRenderer).GetHAL()->SetRenderTarget(pRenderTargets[irt], false);
+    }
 }
 
 void BSScaleformRenderer::SetContext() {}

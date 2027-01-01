@@ -160,24 +160,6 @@ void BSPSysRecycleBoundModifier::ProcessClone(NiCloningProcess& process) {
 }
 }   // namespace f4m_141c7f450
 
-// @f4 0x142af3f50
-// `dynamic initializer for 'BSPSysRecycleBoundModifier::ModifierTagS''   bspsysrecycleboundmodifier.cpp:16
-namespace f4m_142af3f60 {
-class BSFixedString;
-
-extern BSFixedString BSPSysRecycleBoundModifier_ModifierTagS;
-extern BSFixedString* BSFixedString_ctor(BSFixedString* string, const char* text);
-extern int atexit_f(void (*callback)());
-extern void destroy_ModifierTagS();
-
-// src: The initializer's string literal supplies the name.
-void InitializeBSPSysRecycleBoundModifierFixedString()
-{
-    BSFixedString_ctor(&BSPSysRecycleBoundModifier_ModifierTagS, "BSPSysRecycleBoundModifier");
-    atexit_f(destroy_ModifierTagS);
-}
-}   // namespace f4m_142af3f60
-
 // @f4 0x142af3f80
 // `dynamic initializer for 'BSPSysRecycleBoundModifier::ms_RTTI''   bspsysrecycleboundmodifier.cpp:18
 namespace f4m_142af3f90 {
@@ -193,14 +175,3 @@ void init_ms_RTTI()
     NiRTTI_ctor(&BSPSysRecycleBoundModifier_ms_RTTI, "BSPSysRecycleBoundModifier", &NiPSysModifier_ms_RTTI);
 }
 }   // namespace f4m_142af3f90
-
-// @f4 0x142bfe2b0
-// `dynamic atexit destructor for 'BSPSysRecycleBoundModifier::ModifierTagS''
-namespace f4m_142bfe2c0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char BSPSysRecycleBoundModifier_ModifierTagS;
-void BSFixedString_dtor(void *object);
-
-void destroy_ModifierTagS() { BSFixedString_dtor(&BSPSysRecycleBoundModifier_ModifierTagS); }
-}   // namespace f4m_142bfe2c0

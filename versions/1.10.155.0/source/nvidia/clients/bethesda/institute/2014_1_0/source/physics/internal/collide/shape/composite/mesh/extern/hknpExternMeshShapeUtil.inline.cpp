@@ -1,6 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hknpExternMeshShapeUtil.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) hknpExternMeshShape;
+struct __declspec(dllexport) hknpExternMeshShapeData;
 
 #include <xmmintrin.h>
 #include "havok/common/base/math/functions/hkmathfuncs.h"
@@ -10,10 +11,10 @@ class __declspec(dllexport) hknpExternMeshShape;
 #include "havok/geometry/internal/datastructures/statictree/hkcdstatictree.h"
 #include "havok/geometry/internal/datastructures/statictree/hkcdstatictreestorages.h"
 #include "havok/physics/internal/collide/shape/composite/mesh/extern/hknpexternmeshshapeinternals.h"
+#include "havok/physics/physics/collide/query/dispatcher/hknpcollisionquerydispatcher.h"
 #include "havok/physics/physics/collide/shape/composite/mesh/extern/hknpexternmeshshape.h"
 #include "havok/source/common/base/types/geometry/aabb/hkaabb.h"
 #include "havok/source/physics/physics/collide/shape/composite/mesh/extern/hknpexternmeshshape.h"
-#include "havok/physics/physics/collide/query/dispatcher/hknpcollisionquerydispatcher.h"
 
 template <class Function, Function pFunction>
 struct Emit {

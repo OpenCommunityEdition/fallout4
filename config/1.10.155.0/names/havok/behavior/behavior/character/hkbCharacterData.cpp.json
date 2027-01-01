@@ -1,12 +1,5 @@
 {
 "2": {
-"??0hkStringPtr@f4m_14198d380@@QEAA@XZ": "??0hkStringPtr@@QEAA@XZ",
-"??0hkbCharacterData@f4m_14198d380@@QEAA@XZ": "??0hkbCharacterData@@QEAA@XZ",
-"??1hkStringPtr@f4m_14198d490@@QEAA@XZ": "??1hkStringPtr@@QEAA@XZ",
-"??1hkbCharacterData@f4m_14198d490@@UEAA@XZ": "??1hkbCharacterData@@UEAA@XZ",
-"??_7hkBaseObject@f4m_14198d490@@6B@": "??_7hkBaseObject@@6B@",
-"??_7hkbCharacterData@f4m_14198d380@@6B@": "??_7hkbCharacterData@@6B@",
-"??_7hkbCharacterData@f4m_14198d490@@6B@": "??_7hkbCharacterData@@6B@",
 "??_7hkbVariableValueSet@f4m_14198d910@@6B@": "??_7hkbVariableValueSet@@6B@",
 "?addCharacterPropertyObject@hkbCharacterData@f4m_14198d910@@QEAAHPEBDPEAVhkReferencedObject@@@Z": "?addCharacterPropertyObject@hkbCharacterData@@QEAAHPEBDPEAVhkReferencedObject@@@Z",
 "?addObject@hkbVariableValueSet@f4m_14198d910@@QEAAHPEAVhkReferencedObject@@@Z": "?addObject@hkbVariableValueSet@@QEAAHPEAVhkReferencedObject@@@Z",
@@ -17,8 +10,6 @@
 "??0hkbCharacterData@f4m_14198dbc0@@QEAA@UhkFinishLoadedObjectFlag@1@@Z": "??0hkbCharacterData@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
 "??_7hkbCharacterData@f4m_14198dbc0@@6B@": "??_7hkbCharacterData@@6B@",
 "?hkStringPtr_ctor@f4m_14198dbc0@@YAXPEAUhkStringPtr@1@UhkFinishLoadedObjectFlag@1@@Z": "??0hkStringPtr@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
-"?hkbCharacterData_getNumBoneAttachments@f4m_14198db90@@YAHPEAUOuter_14198db90@1@@Z": "?getNumBoneAttachments@hkbCharacterData@@QEBAHXZ",
-"?target_14198e3f0@f4m_14198e3f0@@YAPEAUhkObj@1@PEAU21@I@Z": "??_EhkbCharacterData@@UEAAPEAXI@Z",
 "hkContainerHeapAllocator_s_alloc": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
 "hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "hkbCharacterData_dtor": "??1hkbCharacterData@@UEAA@XZ"

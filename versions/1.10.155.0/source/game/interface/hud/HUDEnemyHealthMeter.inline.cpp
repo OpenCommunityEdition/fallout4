@@ -90,6 +90,7 @@ template unsigned int BSTArray<BSTEventSink<HUDEnemyHealthDisplayEvent> *, BSTAr
 template void BSTArray<BSTEventSink<BSTValueRequestEvent<HUDEnemyHealthDisplayEvent>> *, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTArray<BSTEventSink<HUDEnemyHealthDisplayEvent> *, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTOptional<HUDEnemyHealthDisplayData>::ClearValue();
+template BSTValueEventSink<HUDEnemyHealthDisplayEvent>::BSTEventValueData BSTValueEventSink<HUDEnemyHealthDisplayEvent>::CopyEventData(CopyEventDataAction);
 template void BSTOptional<HUDEnemyHealthDisplayData>::Create(HUDEnemyHealthDisplayData const &);
 template void BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDEnemyHealthDisplayEvent>>>::Destroy(BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDEnemyHealthDisplayEvent>> *);
 template void BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<HUDEnemyHealthDisplayEvent>>::Destroy(BSTGlobalEvent::EventSource<HUDEnemyHealthDisplayEvent> *);

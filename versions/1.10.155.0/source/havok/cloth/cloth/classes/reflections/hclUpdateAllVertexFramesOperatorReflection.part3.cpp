@@ -59,26 +59,6 @@ hclUpdateAllVertexFramesOperator::hclUpdateAllVertexFramesOperator()
 }
 }   // namespace f4m_141e04160
 
-// @f4 0x142b0fbd0
-// `dynamic initializer for 'hclUpdateAllVertexFramesOperatorClass''   hclupdateallvertexframesoperatorreflection.cpp:67
-namespace f4m_142b0fbe0 {
-extern const char DAT_142ddf4c8[];  // "hclUpdateAllVertexFramesOperator"
-extern const unsigned char hclUpdateAllVertexFramesOperatorClass_Members[];
-extern unsigned char hclOperatorClass[];
-extern unsigned char hclUpdateAllVertexFramesOperatorClass_f[];
-
-extern "C" void hkClass_ctor(void*, const char*, void*, int,
-    void*, int, void*, int, const void*, int, void*, void*, int, int);  // hkClass::hkClass
-
-// src: PDB 1.10.155 - dynamic initializer for hclUpdateAllVertexFramesOperatorClass
-void init_hclUpdateAllVertexFramesOperatorClass()
-{
-    hkClass_ctor(hclUpdateAllVertexFramesOperatorClass_f, DAT_142ddf4c8, hclOperatorClass, 0x90,
-        nullptr, 0, nullptr, 0, hclUpdateAllVertexFramesOperatorClass_Members, 0xb,
-        nullptr, nullptr, 0, 3);
-}
-}   // namespace f4m_142b0fbe0
-
 // @f4 0x142b0fc40
 // `dynamic initializer for 'hclUpdateAllVertexFramesOperatorTypeInfo''   hclupdateallvertexframesoperatorreflection.cpp:109
 namespace f4m_142b0fc50 {

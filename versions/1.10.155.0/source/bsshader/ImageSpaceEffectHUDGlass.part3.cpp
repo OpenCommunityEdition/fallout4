@@ -308,38 +308,6 @@ ImageSpaceShaderParam* ImageSpaceEffectHUDGlass::SetupHelper(
 }
 }   // namespace f4m_1428d68c0
 
-// @f4 0x1428d6a20
-// ImageSpaceEffectHUDGlass::Setup   imagespaceeffecthudglass.cpp:142
-namespace f4m_1428d6a30 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x40];
-    unsigned char m40; // +0x40
-};
-
-extern unsigned char fDownSample1024[];
-void* NiTArray_SetSize(void*, int);
-void ImageSpaceShaderParam_SetPixelConstant(void*, int, void*, int);
-void* ImageSpaceEffect_SetEffectCount(void*, int);
-void* ImageSpaceEffectHUDGlass_SetupHelper(void*, void*, int, int, int, int, int);
-
-void ImageSpaceEffectHUDGlass_Setup(Object* apArg1, void* apArg2)
-{
-    ImageSpaceEffect_SetEffectCount(apArg1, 8);
-    NiTArray_SetSize(&apArg1->m40, 4);
-    ImageSpaceEffectHUDGlass_SetupHelper(apArg1, apArg2, 0, 0x9d, 0, 1, -1);
-    void* result4 = ImageSpaceEffectHUDGlass_SetupHelper(apArg1, apArg2, 0 + 1, 0 + 0x66, 2, 0, -1);
-    ImageSpaceEffectHUDGlass_SetupHelper(apArg1, apArg2, 0 + 2, 0x9e, 3, 2, -1);
-    ImageSpaceEffectHUDGlass_SetupHelper(apArg1, apArg2, 0 + 3, 0x9f, 2, 3, -1);
-    ImageSpaceEffectHUDGlass_SetupHelper(apArg1, apArg2, 0 + 4, 0x9c, 1, 0, 2);
-    ImageSpaceEffectHUDGlass_SetupHelper(apArg1, apArg2, 0 + 5, 0 + 0x48, 0, 1, -1);
-    ImageSpaceEffectHUDGlass_SetupHelper(apArg1, apArg2, 0 + 7, 0xce, 0, -1, -1);
-    ImageSpaceShaderParam_SetPixelConstant(result4, 0 + 2, fDownSample1024, 0 + 0x40);
-}
-}   // namespace f4m_1428d6a30
-
 // @f4 0x1428d6bb0
 // ImageSpaceEffectHUDGlass::Render   imagespaceeffecthudglass.cpp:274
 namespace f4m_1428d6bc0 {
@@ -548,65 +516,6 @@ void ImageSpaceEffectHUDGlass::Render(BSDynamicTriShape* apGeometry, ImageSpaceE
     }
 }
 }   // namespace f4m_1428d6bc0
-
-// @f4 0x1428d6e50
-// ImageSpaceEffectHUDGlass::UpdateParams   imagespaceeffecthudglass.cpp:329
-namespace f4m_1428d6e60 {
-// src: PC_PDB_2019 (class name)
-class ImageSpaceTexture {
-public:
-    void GetDimensions(int& aiWidth, int& aiHeight) const;
-};
-
-// src: PC_PDB_2019 (class name)
-class ImageSpaceShaderParam {
-public:
-    void SetPixelConstant(int aiIndex, float afX, float afY, float afZ, float afW);
-};
-
-// src: PC_PDB_2019 (class name)
-class ImageSpaceEffectParam;
-
-extern float DAT_143850cb8;   // dynamic resolution width scale
-extern float DAT_143850cbc;   // dynamic resolution height scale
-
-// src: PC_PDB_2019 (class name)
-class ImageSpaceEffectHUDGlass {
-public:
-    virtual bool UpdateParams(ImageSpaceEffectParam* apParam);
-
-    uint8_t unk08[0x30 - 0x08];
-    ImageSpaceShaderParam** pShaderParams;   // BSTArray data
-    uint8_t unk38[0x48 - 0x38];
-    ImageSpaceTexture** pTextures;           // BSTArray data
-};
-
-extern float DAT_1467334a0;   // fSrcWidth
-extern float DAT_1467334a4;   // fSrcHeight
-
-// src: PC_PDB_2019 0x1428d6e60
-bool ImageSpaceEffectHUDGlass::UpdateParams(ImageSpaceEffectParam* apParam)
-{
-    const float fOne = 1.0f;
-    const float fZero = 0.0f;
-    int iwidth;
-    int iheight;
-    pTextures[1]->GetDimensions(iwidth, iheight);
-    DAT_1467334a0 = fOne / static_cast<float>(iwidth);
-    DAT_1467334a4 = fOne / static_cast<float>(iheight);
-    ImageSpaceShaderParam* param = pShaderParams[1];
-    param->SetPixelConstant(1, DAT_1467334a0, DAT_1467334a4, fZero, fZero);
-    param->SetPixelConstant(0, DAT_143850cb8, DAT_143850cbc, 2.0f / (static_cast<float>(iwidth) * DAT_143850cb8),
-                            2.0f / (static_cast<float>(iheight) * DAT_143850cbc));
-
-    pTextures[2]->GetDimensions(iwidth, iheight);
-    const float fWidth = static_cast<float>(iwidth);
-    const float fHeight = static_cast<float>(iheight);
-    pShaderParams[3]->SetPixelConstant(0, fOne / fWidth, fOne / fHeight, fZero, fZero);
-    pShaderParams[2]->SetPixelConstant(0, fOne / fWidth, fOne / fHeight, fZero, fZero);
-    return false;
-}
-}   // namespace f4m_1428d6e60
 
 // @f4 0x1428d6fe0
 // ImageSpaceEffectHUDGlass::UpdateGeometry   imagespaceeffecthudglass.cpp:158

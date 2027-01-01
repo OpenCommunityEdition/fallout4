@@ -307,31 +307,3 @@ uint32_t KeywordEntryArray::BSTArray_ForEach(LoadContext** context) {
     return 1;
 }
 }   // namespace f4m_1405a1f40
-
-// @f4 0x1429d5720
-// `anonymous namespace'::`dynamic initializer for 'awakeTagC''   creaturesounds.cpp:22
-namespace f4m_1429d5730 {
-class BSFixedString;
-
-extern BSFixedString awakeTagC_f;
-extern void BSFixedString_ctor(BSFixedString* value, const char* text);
-extern void destroy_awakeTagC();
-extern int atexit_f(void (*cleanup)());
-
-void init_awakeTagC()
-{
-    BSFixedString_ctor(&awakeTagC_f, "enum_awake");
-    atexit_f(destroy_awakeTagC);
-}
-}   // namespace f4m_1429d5730
-
-// @f4 0x142b6e150
-// `anonymous namespace'::`dynamic atexit destructor for 'awakeTagC''
-namespace f4m_142b6e160 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char awakeTagC_f;
-void BSFixedString_dtor(void *object);
-
-void destroy_awakeTagC() { BSFixedString_dtor(&awakeTagC_f); }
-}   // namespace f4m_142b6e160

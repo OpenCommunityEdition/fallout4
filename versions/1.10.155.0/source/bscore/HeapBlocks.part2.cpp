@@ -248,50 +248,6 @@ void HeapBlockFreeHead_TreeRemove(FreeListBlock *entry) {
 }
 }   // namespace f4m_141b1f780
 
-// @f4 0x141b1f9e0
-// HeapBlockFreeHead::TreeSearch   heapblocks.cpp:830
-namespace f4m_141b1f9f0 {
-// A node of the free-block tree.  src: reasoned name
-class HeapBlockFreeHead {
-public:
-    // Finds the smallest block whose key is at least `key`.  src: PC_PDB_2019 0x141b1f9f0
-    static HeapBlockFreeHead* TreeSearch(HeapBlockFreeHead* node, uint64_t key);
-
-    uint64_t m_uField0;            // +0x00
-    uint8_t m_pad008[0x20];
-    HeapBlockFreeHead* m_pLeft;    // +0x28
-    HeapBlockFreeHead* m_pRight;   // +0x30
-};
-
-// Best-fit lookup: the smallest key at or above `key`.
-HeapBlockFreeHead* HeapBlockFreeHead::TreeSearch(HeapBlockFreeHead* node, uint64_t key)
-{
-    HeapBlockFreeHead* found = 0;
-    uint64_t best = (uint64_t)-1;
-
-    while (node)
-    {
-        if (best == key)
-            break;
-
-        uint64_t k = node->m_uField0 & 0x1fffffffffffffffULL;
-
-        if (key <= k && k < best)
-        {
-            found = node;
-            best = k;
-        }
-
-        if (key < k)
-            node = node->m_pLeft;
-        else if (key > k)
-            node = node->m_pRight;
-    }
-
-    return found;
-}
-}   // namespace f4m_141b1f9f0
-
 // @f4 0x141b1fa40
 // HeapBlockFreeHead::GetPredecessor   heapblocks.cpp:861
 namespace f4m_141b1fa50 {

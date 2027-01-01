@@ -2944,17 +2944,6 @@ void init_MaxKeyValue_8()
 }
 }   // namespace f4m_142aa7500
 
-// @f4 0x142aa7550
-// `anonymous namespace'::`dynamic initializer for 'EquipLock''   actorequipmanager.cpp:55
-namespace f4m_142aa7560 {
-extern int DAT_145ac72cc;
-
-void init_EquipLock()
-{
-    DAT_145ac72cc = 0;
-}
-}   // namespace f4m_142aa7560
-
 // @f4 0x142bdf0c0
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSRes
 namespace f4m_142bdf0d0 {

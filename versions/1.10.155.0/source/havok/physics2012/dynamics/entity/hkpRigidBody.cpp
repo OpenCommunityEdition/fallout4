@@ -13,9 +13,12 @@
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/types/physics/motionstate/hkmotionstate.h"
 
-hkpRigidBody::hkpRigidBody(hkFinishLoadedObjectFlag aFinishLoadedObjectFlag) : hkpEntity(aFinishLoadedObjectFlag) {}
+hkpRigidBody::hkpRigidBody(hkFinishLoadedObjectFlag flag) :
+    hkpEntity(flag) {
+}
 
-hkpRigidBody::~hkpRigidBody() {}
+hkpRigidBody::~hkpRigidBody() {
+}
 
 hkMotionState *hkpRigidBody::getMotionState() {
     return &m_motion.m_motionState;

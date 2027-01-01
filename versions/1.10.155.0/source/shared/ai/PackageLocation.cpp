@@ -140,3 +140,20 @@ bool PackageLocation::IsLocationGeneric() {
     }
     return bflag;
 }
+
+TESObjectCELL *PackageLocation::GetAsInteriorCell(Actor &arActor) const {
+    TESForm *pForm = 0;
+    switch (eLocType) {
+    case 1:
+        if (pObject) {
+            if (static_cast<TESObjectCELL *>(pObject)->GetInterior())
+                pForm = pObject;
+            else
+                pForm = 0;
+        }
+        break;
+    case '\r':
+        return arActor.GetEditorLocationInteriorCell();
+    }
+    return static_cast<TESObjectCELL *>(pForm);
+}

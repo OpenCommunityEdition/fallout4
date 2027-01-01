@@ -49,36 +49,6 @@ hkUnionFind::hkUnionFind(hkFixedArray<int>& parents, int numnode)
 }
 }   // namespace f4m_1418e3870
 
-// @f4 0x1418e3890
-// hkUnionFind::clear   hkunionfind.cpp:63
-namespace f4m_1418e38a0 {
-struct ItemList_1418e38a0
-{
-    int* items;                              
-};
-
-struct IndexSet_1418e38a0
-{
-    ItemList_1418e38a0* list;                
-    int count;                               
-    int flag;                                
-    int lastValue;                           
-};
-
-void hkUnionFind_clear(IndexSet_1418e38a0* set)
-{
-    int index = 0;
-    if (set->count > 0) {
-        do {
-            set->list->items[index] = -1;
-            ++index;
-        } while (index < set->count);
-    }
-    set->flag = 1;
-    set->lastValue = -1;
-}
-}   // namespace f4m_1418e38a0
-
 // @f4 0x1418e38e0
 // hkUnionFind::addEdge   hkunionfind.cpp:158
 namespace f4m_1418e38f0 {
@@ -178,45 +148,6 @@ hkResult hkUnionFind::assignGroups( hkArray<int>& elementsPerGroup )
 	return HK_SUCCESS;
 }
 }   // namespace f4m_1418e39e0
-
-// @f4 0x1418e3e00
-// hkUnionFind::moveBiggestGroupToIndexZero   hkunionfind.cpp:241
-namespace f4m_1418e3e10 {
-struct BucketSorter {
-    hkArray<int>* m_keys;
-    int m_numKeys;
-
-    int moveLargestToFront(hkArray<int>& counts);
-};
-
-int BucketSorter::moveLargestToFront(hkArray<int>& counts) {
-    int numBuckets = counts.getSize();
-    int maxVal = counts[0];
-    int maxIdx = 0;
-    for (int i = 1; i < numBuckets; ++i) {
-        if (counts[i] > maxVal) {
-            maxVal = counts[i];
-            maxIdx = i;
-        }
-    }
-    if (maxIdx == 0) {
-        return 0;
-    }
-    hkArray<int, hkContainerTempAllocator> remap(numBuckets);
-    for (int i = 0; i < numBuckets; ++i) {
-        remap[i] = i;
-    }
-    remap[0] = maxIdx;
-    remap[maxIdx] = 0;
-    int tmp = counts[maxIdx];
-    counts[maxIdx] = counts[0];
-    counts[0] = tmp;
-    for (int i = 0; i < m_numKeys; ++i) {
-        (*m_keys)[i] = remap[(*m_keys)[i]];
-    }
-    return maxIdx;
-}
-}   // namespace f4m_1418e3e10
 
 // @f4 0x1418e3fc0
 // hkUnionFind::findRootOfNode   hkunionfind.cpp:102

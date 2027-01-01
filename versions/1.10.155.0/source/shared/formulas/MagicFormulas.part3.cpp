@@ -132,21 +132,6 @@ void* init_MaxKeyValue_4(void) {
 }
 }   // namespace f4m_142a37c90
 
-// @f4 0x142a37ce0
-// `dynamic initializer for 'VANSpellObject''   magicformulas.cpp:248
-namespace f4m_142a37cf0 {
-extern unsigned char VANSpellObject_f[];
-void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
-void atexit_f(void (*)());
-void destroy_VANSpellObject();
-
-void init_VANSpellObject()
-{
-    BGSDefaultObject_ctor(VANSpellObject_f, "VANSpellObject", 0x19, "Spell used for the VANS perk effect. Should be Concentration on Self.");
-    atexit_f(destroy_VANSpellObject);
-}
-}   // namespace f4m_142a37cf0
-
 // @f4 0x142ba6770
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTr
 namespace f4m_142ba6780 {
@@ -156,14 +141,3 @@ void destroy_MaxKeyValue_8()
 {
 }
 }   // namespace f4m_142ba6780
-
-// @f4 0x142ba6780
-// `dynamic atexit destructor for 'VANSpellObject''
-namespace f4m_142ba6790 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char VANSpellObject_f;
-void BGSDefaultObject_dtor(void *object);
-
-void destroy_VANSpellObject() { BGSDefaultObject_dtor(&VANSpellObject_f); }
-}   // namespace f4m_142ba6790

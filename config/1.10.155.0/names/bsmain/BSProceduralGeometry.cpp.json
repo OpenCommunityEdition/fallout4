@@ -1,12 +1,9 @@
 {
 "2": {
 "?BSProceduralGeometry_BendableSpline_CreateInstance_2@f4m_141cd9200@@YAXPEAXAEBUGenerationParams@1@0_N2@Z": "?CreateInstance@BendableSpline@BSProceduralGeometry@@YAXPEAVNiNode@@AEBUGenerationParams@12@PEAVBSTextureSet@@_N3@Z",
-"?BSProceduralGeometry_Lightning_op_equals@Params_141cdae20@f4m_141cdae20@@QEBA_NAEBU12@@Z": "??8Lightning@BSProceduralGeometry@@YA_NAEBUProcessParams@01@0@Z",
 "?DAT_142c49db8@f4m_141cd9200@@3PAEA": "??_7?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@@6B@",
 "?DAT_14384e8b0@f4m_141cda910@@3MB": "?fBendableSplineSagPct@@3V?$SettingT@VINISettingCollection@@@@A+0x8",
-"?FloatTwoPi@BSRandom@f4m_141cdc830@@YAMXZ": "?FloatTwoPi@BSRandom@@YAMXZ",
 "?GetMidpoint@BendableSpline@BSProceduralGeometry@f4m_141cda910@@YAXAEBUGenerationParams@123@AEAVNiPoint3@@@Z": "?GetMidpoint@BendableSpline@BSProceduralGeometry@@YAXAEBUGenerationParams@12@AEAVNiPoint3@@@Z",
-"?OffsetHelper@Lightning@BSProceduralGeometry@f4m_141cdc830@@YAXPEAVNiPoint2@3@GGM@Z": "?OffsetHelper@Lightning@BSProceduralGeometry@@YAXPEAVNiPoint2@@GGM@Z",
 "?etMemContextS@f4m_141cd9200@@3HA": "?etMemContextS@@3W4MEM_CONTEXT@@A",
 "BSBezierCurve_GenerateCurve": "?GenerateCurve@BSBezierCurve@@QEAAXAEBV?$BSScrapArray@VNiPoint3@@@@I@Z",
 "BSBezierCurve_ctor": "??0BSBezierCurve@@QEAA@XZ",
@@ -62,10 +59,6 @@
 "?UpdateDynamicPositions@BSDynamicTriShape@f4m_141cd94a0@@QEAAXPEAVNiPoint3@@_N@Z": "?UpdateDynamicPositions@BSDynamicTriShape@@QEAAXPEAVNiPoint3@@_N@Z",
 "?etMemContextS@f4m_141cd94a0@@3HA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
 },
-"6": {
-"?GetRandomBranchPos@Lightning@BSProceduralGeometry@f4m_141cdc9d0@@YAXAEBUBranchInfo@Instance@123@PEBVNiPoint3@@AEAV6@@Z": "?GetRandomBranchPos@Lightning@BSProceduralGeometry@@YAXAEBUBranchInfo@Instance@12@PEBVNiPoint3@@AEAV5@@Z",
-"?UnsignedInt@BSRandom@f4m_141cdc9d0@@YAIII@Z": "?UnsignedInt@BSRandom@@YAIII@Z"
-},
 "7": {
 "?NiPoint2_ZERO@@3VNiPoint2@@B": "?ZERO@NiPoint2@@2V1@B"
 },
@@ -92,10 +85,6 @@
 "?DAT_1438cce00@f4m_141cd8fc0@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
 "?DAT_145c08da4@f4m_141cd8fc0@@3MA": "?ZERO@NiPoint3@@2V1@B+0x4",
 "?DAT_145c08da8@f4m_141cd8fc0@@3MA": "?ZERO@NiPoint3@@2V1@B+0x8",
-"?Lightning_GenerationParams_LoadBinary@f4m_141cdab20@@YA_K_K0@Z": "?LoadBinary@GenerationParams@Lightning@BSProceduralGeometry@@QEAAXAEAVNiStream@@@Z",
-"?Lightning_GenerationParams_SaveBinary@f4m_141cdaa90@@YA_K_K0@Z": "?SaveBinary@GenerationParams@Lightning@BSProceduralGeometry@@QEAAXAEAVNiStream@@@Z",
-"?Lightning_ProcessParams_LoadBinary@f4m_141cdad00@@YA_K_K0@Z": "?LoadBinary@ProcessParams@Lightning@BSProceduralGeometry@@QEAAXAEAVNiStream@@@Z",
-"?Lightning_ProcessParams_SaveBinary@f4m_141cdabe0@@YA_K_K0@Z": "?SaveBinary@ProcessParams@Lightning@BSProceduralGeometry@@QEAAXAEAVNiStream@@@Z",
 "?MemoryManager_CompactCompactingStore@f4m_141cdae80@@YAXPEAVMemoryManager@@@Z": "?CompactCompactingStore@MemoryManager@@QEAAXXZ",
 "?MemoryManager_Deallocate@f4m_141cd8fc0@@YAXPEAX0H@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
 "?MemoryManager_UpdateInitState@f4m_141cd8fc0@@YAXPEAX0@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",

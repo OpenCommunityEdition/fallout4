@@ -5,6 +5,7 @@
 #include "game/magic/magictarget.h"
 #include "game/magic/scripteffect.h"
 #include "game/magic/scripteffect.local.h"
+#include "shared/magic/effectarchetype.h"
 #include "shared/magic/effectitem.h"
 #include "shared/magic/magicitem.h"
 #include "shared/tesforms/gameplay/tesscript.h"
@@ -34,6 +35,24 @@ void ScriptEffect::Start() {
     }
 }
 
+void ScriptEffect::Finish() {
+    Script *pScript = this->pScript;
+    if (pScript) {
+        MagicTarget *pMagicTarget = QTarget();
+        if (pMagicTarget) {
+            ScriptLocals *pScriptLocals = pEffectLocals;
+            TESObjectREFR *result = pMagicTarget->GetTargetStatsObject();
+            Script *pOtherScript = this->pScript;
+            pOtherScript->RunScriptEffectFinish(result, pScriptLocals);
+        }
+    }
+    ScriptLocals *pOtherScriptLocals = pEffectLocals;
+    if (pOtherScriptLocals) {
+        delete pOtherScriptLocals;
+        pEffectLocals = 0;
+    }
+}
+
 void ScriptEffect::Update(float afSecondsElapsed) {
     if (pScript && QTarget())
         pScript->RunScriptEffectUpdate(QTarget()->GetTargetStatsObject(), pEffectLocals, afSecondsElapsed);
@@ -45,3 +64,12 @@ FindExplosionFunctor::FindExplosionFunctor(BGSExplosion *apExplosionBase, TESObj
 Explosion *FindExplosionFunctor::QFoundExplosion() const {
     return spFoundExplosion;
 }
+
+namespace {
+
+ActiveEffectFactory::AutoAERegistrar spawnScriptedRegistar(EffectArchetypes::SPAWN_SCRIPTED_REF, ScriptedRefEffect::Instantiate, 0,
+    ScriptedRefEffect::CheckTarget);
+
+ActiveEffectFactory::AutoAERegistrar scriptRegistrar(EffectArchetypes::SCRIPT, ScriptEffect::Instantiate, 0, 0);
+
+}  // namespace

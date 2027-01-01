@@ -6,7 +6,6 @@ namespace BGSWaterCollisionManager { class __declspec(dllexport) BGSWaterUpdateI
 namespace BSCurrent { class __declspec(dllexport) Point; }
 class __declspec(dllexport) TESWaterForm;
 class __declspec(dllexport) bhkCharacterController;
-class __declspec(dllexport) hknpWorld;
 class __declspec(dllexport) hkVector4f;
 
 #include <xmmintrin.h>
@@ -36,10 +35,7 @@ class __declspec(dllexport) hkVector4f;
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
 #include "havok/common/base/types/hkbasetypes.h"
-#include "havok/physics/physics/dynamics/body/hknpbodyqualitylibrary.h"
-#include "havok/physics/physics/dynamics/world/commands/hknpinternalcommands.h"
 #include "havok/source/common/base/container/array/hkarray.h"
-#include "havok/source/common/base/container/blockstream/allocator/hkblockstreamallocator.h"
 #include "havok/source/common/base/container/freelistarray/hkfreelistarray.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/types/hkhandle.h"
@@ -47,14 +43,11 @@ class __declspec(dllexport) hkVector4f;
 #include "havok/source/common/base/types/hkrefptr.h"
 #include "havok/source/common/base/types/hksignalslots.h"
 #include "havok/source/common/base/types/hksignalslots.hxx"
-#include "havok/source/physics/physics/collide/shape/tagcodec/hknpshapetagcodec.h"
 #include "havok/source/physics/physics/dynamics/body/hknpbodyid.h"
 #include "havok/source/physics/physics/dynamics/material/hknpmaterial.h"
-#include "havok/source/physics/physics/dynamics/material/hknpmateriallibrary.h"
 #include "havok/source/physics/physics/dynamics/motion/hknpmotionproperties.h"
 #include "havok/source/physics/physics/dynamics/motion/hknpmotionpropertiesid.h"
 #include "havok/source/physics/physics/dynamics/motion/hknpmotionpropertieslibrary.h"
-#include "havok/source/physics/physics/dynamics/solver/hknpsolvervelocity.h"
 #include "havok/source/physics/physics/dynamics/world/events/hknpeventdispatcher.h"
 #include "havok/source/physics/physics/dynamics/world/events/hknpevents.h"
 #include "havok/source/physics/physics/dynamics/world/hknpworld.h"
@@ -141,16 +134,13 @@ template bool BSTScatterTableBase<BSTScatterTableTraits<hknpBodyId, hknpBodyId, 
 template struct Emit<void (TESObjectREFR::*)(), &TESObjectREFR::ResetRelevantWaterData>;
 template struct Emit<void (TESObjectREFR::*)(float, bool), &TESObjectREFR::SetRelevantWaterHeight>;
 template struct Emit<void (TESObjectREFR::*)(TESWaterForm *), &TESObjectREFR::SetRelevantWaterType>;
+template struct Emit<hknpMotionPropertiesLibrary * (hknpWorld::*)(), &hknpWorld::accessMotionPropertiesLibrary>;
 template BSTArrayIterator<BGSWaterCollisionManager::RefInWater *> BSTArray<BGSWaterCollisionManager::RefInWater *, BSTArrayHeapAllocator>::begin();
 template void hkSignal2<hknpEventHandlerInput const &, hknpEvent const &>::MemberSlot<BGSWaterCollisionManager::AutoWater, void (BGSWaterCollisionManager::BGSWaterUpdateI::*)(hknpEventHandlerInput const &, hknpEvent const &)>::call(hknpEventHandlerInput const &, hknpEvent const &);
 template void hkSignal2<hknpEventHandlerInput const &, hknpEvent const &>::MemberSlot<BGSWaterCollisionManager::bhkPlaceableWater, void (BGSWaterCollisionManager::BGSWaterUpdateI::*)(hknpEventHandlerInput const &, hknpEvent const &)>::call(hknpEventHandlerInput const &, hknpEvent const &);
 template void hkSignal2<hknpEventHandlerInput const &, hknpEvent const &>::MemberSlot<BGSWaterCollisionManager::bhkWaterfall, void (BGSWaterCollisionManager::BGSWaterUpdateI::*)(hknpEventHandlerInput const &, hknpEvent const &)>::call(hknpEventHandlerInput const &, hknpEvent const &);
 template BSTArrayIterator<BGSWaterCollisionManager::RefInWater *> BSTArray<BGSWaterCollisionManager::RefInWater *, BSTArrayHeapAllocator>::end();
-template hknpMotionPropertiesLibrary * hkRefPtr<hknpMotionPropertiesLibrary>::val() const;
-template unsigned short hkHandle<unsigned short, 65535, hknpMotionPropertiesIdBaseDiscriminant>::value() const;
-
-#ifdef BETAVERSION
-template struct Emit<hknpMotionPropertiesLibrary * (hknpWorld::*)(), &hknpWorld::accessMotionPropertiesLibrary>;
 template struct Emit<const hkVector4f & (hknpWorld::*)() const, &hknpWorld::getGravity>;
 template struct Emit<const hknpMotionPropertiesLibrary * (hknpWorld::*)() const, &hknpWorld::getMotionPropertiesLibrary>;
-#endif
+template hknpMotionPropertiesLibrary * hkRefPtr<hknpMotionPropertiesLibrary>::val() const;
+template unsigned short hkHandle<unsigned short, 65535, hknpMotionPropertiesIdBaseDiscriminant>::value() const;

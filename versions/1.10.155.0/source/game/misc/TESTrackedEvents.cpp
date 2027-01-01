@@ -173,6 +173,8 @@ namespace { extern MiscStatIncrementer<InvestmentMade::Event> InvestmentMadeHand
 namespace TESTrackedEvents { extern const BSFixedString strInvestmentsMade; }
 namespace { extern MiscStatIncrementer<RicochetHit::Event> RicochetHandler; }
 namespace TESTrackedEvents { extern const BSFixedString strRicochets; }
+#undef BS_FILE
+#define BS_FILE "Misc\\TESTrackedEvents.cpp"
 namespace ActorItemEquipped { void RegisterSink(BSTEventSink<ActorItemEquipped::Event> *); void UnregisterSink(BSTEventSink<ActorItemEquipped::Event> *); }
 namespace ActorKill { void RegisterSink(BSTEventSink<ActorKill::Event> *); void UnregisterSink(BSTEventSink<ActorKill::Event> *); }
 namespace AssaultCrime { void RegisterSink(BSTEventSink<AssaultCrime::Event> *); void UnregisterSink(BSTEventSink<AssaultCrime::Event> *); }
@@ -634,7 +636,7 @@ MiscStatIncrementer<RicochetHit::Event> RicochetHandler(TESTrackedEvents::strRic
 namespace TESTrackedEvents {
 
 void InitSDM() {
-    AutoMemContext memContext(MC_GAME_MISC, true, __FILE__, __LINE__);
+    AutoMemContext memContext(MC_GAME_MISC, true, BS_FILE, 829);
     InstallStats();
 
     TravelMarkerStateChange::RegisterSink(&LocationDiscoveryHandler);

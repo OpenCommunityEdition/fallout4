@@ -390,30 +390,6 @@ void TESCustomPackageData::InitItem(TESForm* apOwner)
 }
 }   // namespace f4m_1407203c0
 
-// @f4 0x140720510
-// TESCustomPackageData::GetProcedureTree   packagedatacustom.cpp:686
-namespace f4m_140720520 {
-struct LinkedNode_140720520
-{
-    char reserved00[0x20];
-    void* value;
-    char reserved28[8];
-    void* link;
-};
-
-LinkedNode_140720520* TESPackage_GetCustomPackageData(void* link);
-void* TESCustomPackageData_GetProcedureTree(LinkedNode_140720520* node);
-
-// src: reasoned name (follows the link at +0x30 through its resolver to the last node, returns that node's value at +0x20)
-void* LinkedNode_GetFinalValue_140720520(LinkedNode_140720520* node)
-{
-    void* value = node->value;
-    if (node->link)
-        return TESCustomPackageData_GetProcedureTree(TESPackage_GetCustomPackageData(node->link));
-    return value;
-}
-}   // namespace f4m_140720520
-
 // @f4 0x140720630
 // TESCustomPackageData::BuildKeepAnEyeOnProcedureTree   packagedatacustom.cpp:720
 namespace f4m_140720640 {

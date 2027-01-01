@@ -64,6 +64,9 @@ template bool BSTScatterTableBase<BSTScatterTableTraits<IBSButtonBar *, DebugVar
 template bool BSTScatterTableBase<BSTScatterTableTraits<IBSButtonBar *, DebugVariableViewerExpandable<NiPoint3> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<IBSButtonBar *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<IBSButtonBar *, DebugVariableViewerExpandable<NiPoint3> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetAtImpl<BSTScatterTableKernel<BSTScatterTableTraits<IBSButtonBar *, DebugVariableViewerExpandable<NiPoint3> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<IBSButtonBar *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<IBSButtonBar *, DebugVariableViewerExpandable<NiPoint3> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor>(IBSButtonBar *const &, DebugVariableViewerExpandable<NiPoint3> *const &, BSTScatterTableKernel<BSTScatterTableTraits<IBSButtonBar *, DebugVariableViewerExpandable<NiPoint3> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<IBSButtonBar *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<IBSButtonBar *, DebugVariableViewerExpandable<NiPoint3> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor &);
 #endif
 template bool BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, DebugVariableViewerFactory const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTStaticHashMapBase<BSFixedString, DebugVariableViewerFactory const *, 64, ::BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<BSFixedString, DebugVariableViewerFactory const *, ::BSTScatterTableDefaultKVStorage>>, 64>>::SetAtImpl<BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, DebugVariableViewerFactory const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTStaticHashMapBase<BSFixedString, DebugVariableViewerFactory const *, 64, ::BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<BSFixedString, DebugVariableViewerFactory const *, ::BSTScatterTableDefaultKVStorage>>, 64>>::NoOpPreviousValueFunctor>(BSFixedString const &, DebugVariableViewerFactory const *const &, BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, DebugVariableViewerFactory const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTStaticHashMapBase<BSFixedString, DebugVariableViewerFactory const *, 64, ::BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<BSFixedString, DebugVariableViewerFactory const *, ::BSTScatterTableDefaultKVStorage>>, 64>>::NoOpPreviousValueFunctor &);
+#ifndef BETAVERSION
+template bool IDebugVariableCollection::UpdateVariable<float>(BSFixedString const &, float const &);
+#endif
 template BSTTuple<float, unsigned int> && std::move<BSTTuple<float, unsigned int> &>(BSTTuple<float, unsigned int> &);
 #ifndef BETAVERSION
 template AutoRegisterFactory<DebugVariableViewerTypedFactory<float, FloatAngleGraphViewer>, BSTFactoryManager<BSFixedString, DebugVariableViewerFactory, 64, ::BSTSingletonImplicit>>::AutoRegisterFactory(BSFixedString const &);
@@ -214,6 +217,8 @@ template BSTTuple<float, unsigned int>::BSTTuple(BSTTuple<float, unsigned int> &
 template BSTTuple<float, unsigned int>::BSTTuple(float const &, unsigned int const &);
 template DebugVariableViewerExpandAsGraph<float>::DebugVariableViewerExpandAsGraph(IDebugOverlay &, BSFixedString const &, BSFixedString const &);
 template DebugVariableViewerExpandAsGraph<NiPoint3>::DebugVariableViewerExpandAsGraph(IDebugOverlay &, BSFixedString const &, BSFixedString const &);
+template DebugVariableViewerExpandable<float>::DebugVariableViewerExpandable(IDebugOverlay &, BSFixedString const &);
+template DebugVariableViewerExpandable<NiPoint3>::DebugVariableViewerExpandable(IDebugOverlay &, BSFixedString const &);
 template DebugVariableViewerFormattedString<float>::DebugVariableViewerFormattedString(IDebugOverlay &, BSFixedString const &);
 template DebugVariableViewerFormattedString<NiPoint3>::DebugVariableViewerFormattedString(IDebugOverlay &, BSFixedString const &);
 template DebugVariableViewerTyped<float>::DebugVariableViewerTyped(IDebugOverlay &, BSFixedString const &);
@@ -282,6 +287,8 @@ template BSTScatterTableKernel<BSTScatterTableTraits<IBSButtonBar *, DebugVariab
 template BSTSmartPointer<IDebugVariableCollection, ::BSTSmartPointerIntrusiveRefCount>::~BSTSmartPointer();
 template DebugVariableViewerExpandAsGraph<float>::~DebugVariableViewerExpandAsGraph();
 template DebugVariableViewerExpandAsGraph<NiPoint3>::~DebugVariableViewerExpandAsGraph();
+template DebugVariableViewerExpandable<float>::~DebugVariableViewerExpandable();
+template DebugVariableViewerExpandable<NiPoint3>::~DebugVariableViewerExpandable();
 template DebugVariableViewerFormattedString<float>::~DebugVariableViewerFormattedString();
 template DebugVariableViewerFormattedString<NiPoint3>::~DebugVariableViewerFormattedString();
 template DebugVariableViewerTyped<float>::~DebugVariableViewerTyped();
@@ -411,4 +418,18 @@ template void BSTScatterTableEntry<IBSButtonBar *, DebugVariableViewerExpandable
 template void BSTScatterTableEntry<BSFixedString, DebugVariableViewerFactory const *, ::BSTScatterTableDefaultKVStorage>::SetValue(DebugVariableViewerFactory const *const &);
 template bool DebugVariableViewerFormattedString<float>::Update(float const &);
 template bool DebugVariableViewerFormattedString<NiPoint3>::Update(NiPoint3 const &);
+template bool DebugVariableViewerTypedFactory<float, FloatAngleGraphViewer>::UpdateVariable(DebugVariableViewer &, void const *, unsigned int) const;
+template bool DebugVariableViewerTypedFactory<float, FloatAngleSpeedGraphViewer>::UpdateVariable(DebugVariableViewer &, void const *, unsigned int) const;
+template bool DebugVariableViewerTypedFactory<float, FloatAngleSpeedViewer>::UpdateVariable(DebugVariableViewer &, void const *, unsigned int) const;
+template bool DebugVariableViewerTypedFactory<float, FloatAngleViewer>::UpdateVariable(DebugVariableViewer &, void const *, unsigned int) const;
+template bool DebugVariableViewerTypedFactory<float, FloatDistanceGraphViewer>::UpdateVariable(DebugVariableViewer &, void const *, unsigned int) const;
+template bool DebugVariableViewerTypedFactory<float, FloatDistanceViewer>::UpdateVariable(DebugVariableViewer &, void const *, unsigned int) const;
+template bool DebugVariableViewerTypedFactory<float, FloatSpeedGraphViewer>::UpdateVariable(DebugVariableViewer &, void const *, unsigned int) const;
+template bool DebugVariableViewerTypedFactory<float, FloatSpeedViewer>::UpdateVariable(DebugVariableViewer &, void const *, unsigned int) const;
+template bool DebugVariableViewerTypedFactory<char const *, DebugVariableViewerText>::UpdateVariable(DebugVariableViewer &, void const *, unsigned int) const;
+template bool DebugVariableViewerTypedFactory<BSTArray<BSTTuple<float, unsigned int>, BSTArrayHeapAllocator>, FloatAngleStaticGraphViewer>::UpdateVariable(DebugVariableViewer &, void const *, unsigned int) const;
+template bool DebugVariableViewerTypedFactory<BSTArray<BSTTuple<float, unsigned int>, BSTArrayHeapAllocator>, FloatSpeedStaticGraphViewer>::UpdateVariable(DebugVariableViewer &, void const *, unsigned int) const;
+template bool DebugVariableViewerTypedFactory<NiPoint3, NiPoint3EulerSpeedViewer>::UpdateVariable(DebugVariableViewer &, void const *, unsigned int) const;
+template bool DebugVariableViewerTypedFactory<NiPoint3, NiPoint3EulerViewer>::UpdateVariable(DebugVariableViewer &, void const *, unsigned int) const;
+template bool DebugVariableViewerTypedFactory<NiPoint3, NiPoint3SpeedViewer>::UpdateVariable(DebugVariableViewer &, void const *, unsigned int) const;
 #endif

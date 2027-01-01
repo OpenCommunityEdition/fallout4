@@ -172,6 +172,9 @@ template void BSTArray<BSTEventSink<ObjectivesInWayOfXP> *, BSTArrayHeapAllocato
 template void BSTArray<std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget>>, BSTSmallArrayHeapAllocator<64>>::Clear(bool);
 template void BSTValueEventSource<CanDisplayNextHUDObjective>::ClearValue();
 template void BSTValueEventSource<ObjectivesInWayOfXP>::ClearValue();
+template BSTValueEventSink<HUDNotificationDisplayEvent>::BSTEventValueData BSTValueEventSink<HUDNotificationDisplayEvent>::CopyEventData(CopyEventDataAction);
+template BSTValueEventSink<HUDObjectiveDisplayEvent>::BSTEventValueData BSTValueEventSink<HUDObjectiveDisplayEvent>::CopyEventData(CopyEventDataAction);
+template BSTValueEventSink<ShowingExperienceEvent>::BSTEventValueData BSTValueEventSink<ShowingExperienceEvent>::CopyEventData(CopyEventDataAction);
 template void BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<BSTValueRequestEvent<ObjectivesInWayOfXP>>>::Destroy(BSTGlobalEvent::EventSource<BSTValueRequestEvent<ObjectivesInWayOfXP>> *);
 template void BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<ObjectivesInWayOfXP>>::Destroy(BSTGlobalEvent::EventSource<ObjectivesInWayOfXP> *);
 template void BSTArray<BSTEventSink<BSTValueRequestEvent<ObjectivesInWayOfXP>> *, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);

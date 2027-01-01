@@ -44,7 +44,9 @@ class __declspec(dllexport) hkAabb;
 #include "shared/tesforms/gameplay/bgscamerashot.h"
 #include "shared/tesforms/objects/tesobjectdef.h"
 #ifdef BETAVERSION
+#include "bsmain/bspointerhandle.h"
 #include "shared/tesforms/gameplay/bgscamerashot.local.h"
+#include "shared/tesforms/world/tesobjectrefr.h"
 #endif
 
 template <class Function, Function pFunction>

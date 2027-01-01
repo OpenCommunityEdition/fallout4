@@ -2,7 +2,6 @@
 "3": {
 "?BSFrustumFOVController_GetTargetFloatValue@f4m_141c4aac0@@YAXPEAUBSFrustumFOVController@1@PEAM@Z": "?GetTargetFloatValue@BSFrustumFOVController@@MEAAXAEAM@Z",
 "?BSFrustumFOVController_ms_RTTI@f4m_142af1eb0@@3UTypeRegistration@1@A": "?ms_RTTI@BSFrustumFOVController@@2VNiRTTI@@B",
-"?Create_BSFrustumFOVController_141c4a850@f4m_141c4a850@@YAPEAXXZ": "?CreateObject@BSFrustumFOVController@@SAPEAVNiObject@@XZ",
 "?Deallocate@MemoryManager@@QEAAXPEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
 "?NiCamera_SetViewFrustum@f4m_141c4a930@@YAXPEAVNiCamera@1@AEBVNiFrustum@1@@Z": "?SetViewFrustum@NiCamera@@QEAAXAEBVNiFrustum@@@Z",
 "?NiFloatInterpController_ms_RTTI@f4m_142af1eb0@@3UTypeInfo@1@A": "?ms_RTTI@NiFloatInterpController@@2VNiRTTI@@B",

@@ -1,7 +1,6 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BGSTESNPCBindings.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) TESNPC;
-class __declspec(dllexport) TESActorBaseData;
 
 #include "bsanimation/bshkbhkxdb.h"
 #include "bsanimation/bssubgraphdatatypes.h"
@@ -29,7 +28,6 @@ class __declspec(dllexport) TESActorBaseData;
 #include "game/script/bgsgamescriptutils.h"
 #include "shared/formcomponents/tesactorbasedata.h"
 #include "shared/tesforms/character/tesclass.h"
-#include "shared/tesforms/character/tesfaction.h"
 #include "shared/tesforms/character/tesnpc.h"
 #include "shared/tesforms/character/tesrace.h"
 #include "shared/tesforms/gameplay/bgslistform.h"
@@ -102,10 +100,7 @@ template bool BSScript::NativeFunction2<TESNPC, void, BGSOutfit *, bool>::Marsha
 template BSScript::TypeInfo BSScript::TypeTraits<TESClass *>::QTypeInfo(BSScript::IVirtualMachine &);
 template BSScript::TypeInfo BSScript::TypeTraits<BGSListForm const *>::QTypeInfo(BSScript::IVirtualMachine &);
 template BSScript::TypeInfo BSScript::TypeTraits<TESClass const *>::QTypeInfo(BSScript::IVirtualMachine &);
-template bool BSScript::TypeTraits<TESNPC *>::TypeMatches(BSScript::Variable const &, BSScript::IVirtualMachine &);
-template TESNPC * BSScript::SelfTraits<TESNPC>::TypeToPointer(TESNPC *&);
-
-#ifdef BETAVERSION
 template struct Emit<void (TESActorBaseData::*)(bool), &TESActorBaseData::SetInvulnerable>;
 template struct Emit<void (TESActorBaseData::*)(bool), &TESActorBaseData::SetProtected>;
-#endif
+template bool BSScript::TypeTraits<TESNPC *>::TypeMatches(BSScript::Variable const &, BSScript::IVirtualMachine &);
+template TESNPC * BSScript::SelfTraits<TESNPC>::TypeToPointer(TESNPC *&);

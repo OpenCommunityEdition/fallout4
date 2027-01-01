@@ -1,7 +1,5 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BSXAudio2GameSound.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
-class __declspec(dllexport) BSISoundOutputModel;
-class __declspec(dllexport) BSGameSound;
 class __declspec(dllexport) BSXAudio2DataSrc;
 namespace RiffFile { struct __declspec(dllexport) RiffMetaData; }
 class __declspec(dllexport) BSXAudio2StreamState;
@@ -103,16 +101,25 @@ template BSTScatterTableEntry<unsigned int, float, ::BSTScatterTableDefaultKVSto
 template bool BSTScatterTableBase<BSTScatterTableTraits<unsigned int, float, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<unsigned int, float, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAtImpl(unsigned int const &, float &) const;
 template BSTScatterTableEntry<unsigned int, float, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, float, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<unsigned int, float, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetNewEntry(BSTScatterTableEntry<unsigned int, float, ::BSTScatterTableDefaultKVStorage> *);
 template BSAudioDataSrcBase * BSTSmartPointer<BSAudioDataSrcBase, ::BSTSmartPointerIntrusiveRefCount>::GetPtr() const;
+template struct Emit<float (BSISoundOutputModel::*)() const, &BSISoundOutputModel::GetReverbSendLevel>;
+template struct Emit<bool (BSISoundOutputModel::*)(unsigned int) const, &BSISoundOutputModel::GetSupportsMonitor>;
+template struct Emit<bool (BSISoundOutputModel::*)() const, &BSISoundOutputModel::GetUseDoppler>;
 template BSTScatterTableEntry<unsigned int, float, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, float, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<unsigned int, float, ::BSTScatterTableDefaultKVStorage>>, 8>>::HashToEntry(BSTScatterTableEntry<unsigned int, float, ::BSTScatterTableDefaultKVStorage> *, unsigned int);
 template BSTScatterTableEntry<unsigned int, float, ::BSTScatterTableDefaultKVStorage> const * BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, float, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<unsigned int, float, ::BSTScatterTableDefaultKVStorage>>, 8>>::HashToEntry(BSTScatterTableEntry<unsigned int, float, ::BSTScatterTableDefaultKVStorage> const *, unsigned int) const;
 template unsigned int BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, float, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<unsigned int, float, ::BSTScatterTableDefaultKVStorage>>, 8>>::HashToIndex(unsigned int) const;
 template void BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, float, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<unsigned int, float, ::BSTScatterTableDefaultKVStorage>>, 8>>::InitializeTable(BSTScatterTableEntry<unsigned int, float, ::BSTScatterTableDefaultKVStorage> *);
+template struct Emit<bool (BSGameSound::*)() const, &BSGameSound::IsEnvelopeLoop>;
+template struct Emit<bool (BSGameSound::*)() const, &BSGameSound::IsInDecay>;
+template struct Emit<bool (BSGameSound::*)() const, &BSGameSound::IsMusic>;
 template void BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, float, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<unsigned int, float, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpFunctor(unsigned int const &, float const &);
 template char const * BSTObjectArena<BSCXAPOWrapper *, BSTObjectArenaScrapAlloc, 32>::PageEnd(BSTObjectArena<BSCXAPOWrapper *, BSTObjectArenaScrapAlloc, 32>::Page const *);
 template BSCXAPOWrapper *const * BSTObjectArena<BSCXAPOWrapper *, BSTObjectArenaScrapAlloc, 32>::PageEndT(BSTObjectArena<BSCXAPOWrapper *, BSTObjectArenaScrapAlloc, 32>::Page const *);
 template struct Emit<bool (BSXAudio2DataSrc::StreamPacket::*)(unsigned int) const, &BSXAudio2DataSrc::StreamPacket::QContainsByte>;
+template struct Emit<const char * (BSGameSound::*)() const, &BSGameSound::QDebugIDCString>;
 template bool BSTObjectArena<BSCXAPOWrapper *, BSTObjectArenaScrapAlloc, 32>::QEmpty() const;
 template struct Emit<bool (BSXAudio2DataSrc::StreamPacket::*)() const, &BSXAudio2DataSrc::StreamPacket::QLastPacket>;
+template struct Emit<unsigned __int64 (BSGameSound::*)() const, &BSGameSound::QLastPositionSetTime>;
+template struct Emit<bool (BSGameSound::*)() const, &BSGameSound::QProtectedOutput>;
 template unsigned int BSTObjectArena<BSCXAPOWrapper *, BSTObjectArenaScrapAlloc, 32>::QSize() const;
 template BSTScatterTableEntry<unsigned int, float, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, float, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<unsigned int, float, ::BSTScatterTableDefaultKVStorage>>, 8>>::QTerminatorAddr();
 template bool BSAudioDataSrc<BSXAudio2DataSrc>::QueuedSyncOpen(BSResource::ID const &);
@@ -121,9 +128,15 @@ template void BSTSmartPointerIntrusiveRefCount<BSXAudio2StreamState>::Release(BS
 template void BSTObjectArena<BSCXAPOWrapper *, BSTObjectArenaScrapAlloc, 32>::RemoveHeadPage(bool);
 template void * BSTObjectArena<BSCXAPOWrapper *, BSTObjectArenaScrapAlloc, 32>::Reserve();
 template unsigned int BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, float, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<unsigned int, float, ::BSTScatterTableDefaultKVStorage>>, 8>>::RoundUp(unsigned int);
+template struct Emit<void (BSGameSound::*)(bool), &BSGameSound::SetAsyncOpening>;
 template bool BSTHashMapBase<BSTHashMapTraits<unsigned int, float, BSTDefaultScrapScatterTable<unsigned int, float>>>::SetAt(unsigned int const &, float const &);
 template bool BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, float, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<unsigned int, float, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetAt(BSTScatterTableEntry<unsigned int, float, ::BSTScatterTableDefaultKVStorage> *, unsigned int, BSTScatterTableEntry<unsigned int, float, ::BSTScatterTableDefaultKVStorage> *);
 template bool BSTScatterTableBase<BSTScatterTableTraits<unsigned int, float, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<unsigned int, float, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetAtImpl(unsigned int const &, float const &);
+template struct Emit<void (BSGameSound::*)(float), &BSGameSound::SetDistanceToListener>;
+template struct Emit<void (BSGameSound::*)(bool), &BSGameSound::SetIsInDecay>;
+template struct Emit<void (BSGameSound::*)(unsigned __int64), &BSGameSound::SetLastPositionSetTime>;
+template struct Emit<void (BSGameSound::*)(bool), &BSGameSound::SetPositionSet>;
+template struct Emit<void (BSGameSound::*)(bool), &BSGameSound::SetStreamInUse>;
 template void BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, float, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<unsigned int, float, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetTableCounters(unsigned int);
 template bool BSAudioDataSrc<BSXAudio2DataSrc>::StartAsyncOpen(BSResource::ID const &);
 template bool BSAudioDataSrc<BSXAudio2DataSrc>::TestAsyncOpenReady();
@@ -138,18 +151,4 @@ template BSTObjectArena<BSISoundOutputModel::BSAttenuationCurvePoint, BSTObjectA
 
 #ifdef BETAVERSION
 template void BSTObjectArena<BSCXAPOWrapper *, BSTObjectArenaScrapAlloc, 32>::ClearFront(bool);
-template struct Emit<float (BSISoundOutputModel::*)() const, &BSISoundOutputModel::GetReverbSendLevel>;
-template struct Emit<bool (BSISoundOutputModel::*)(unsigned int) const, &BSISoundOutputModel::GetSupportsMonitor>;
-template struct Emit<bool (BSISoundOutputModel::*)() const, &BSISoundOutputModel::GetUseDoppler>;
-template struct Emit<bool (BSGameSound::*)() const, &BSGameSound::IsEnvelopeLoop>;
-template struct Emit<bool (BSGameSound::*)() const, &BSGameSound::IsInDecay>;
-template struct Emit<bool (BSGameSound::*)() const, &BSGameSound::IsMusic>;
-template struct Emit<unsigned __int64 (BSGameSound::*)() const, &BSGameSound::QLastPositionSetTime>;
-template struct Emit<bool (BSGameSound::*)() const, &BSGameSound::QProtectedOutput>;
-template struct Emit<void (BSGameSound::*)(bool), &BSGameSound::SetAsyncOpening>;
-template struct Emit<void (BSGameSound::*)(float), &BSGameSound::SetDistanceToListener>;
-template struct Emit<void (BSGameSound::*)(bool), &BSGameSound::SetIsInDecay>;
-template struct Emit<void (BSGameSound::*)(unsigned __int64), &BSGameSound::SetLastPositionSetTime>;
-template struct Emit<void (BSGameSound::*)(bool), &BSGameSound::SetPositionSet>;
-template struct Emit<void (BSGameSound::*)(bool), &BSGameSound::SetStreamInUse>;
 #endif

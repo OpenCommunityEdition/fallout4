@@ -1,5 +1,6 @@
 #include "bscore/bstevent.h"
 #include "bscore/bsthashmap.h"
+#include "bssystem/bsfixedstring.h"
 #include "game/interface/pipboyarray.h"
 #include "game/interface/pipboydatagroup.h"
 #include "game/interface/pipboyquestdata.h"
@@ -12,6 +13,21 @@
 
 namespace PlayerCharacterQuestEvent { void UnregisterSink(BSTEventSink<Event> *); }
 namespace TESQuestEvent { void UnregisterSink(BSTEventSink<Event> *); }
+
+const BSFixedString PipboyQuestData::TextKeySC("text");
+const BSFixedString PipboyQuestData::SWFFileKeySC("SWFFile");
+const BSFixedString PipboyQuestData::FormIDKeySC("formID");
+const BSFixedString PipboyQuestData::InstanceKeySC("instance");
+const BSFixedString PipboyQuestData::ActiveKeySC("active");
+const BSFixedString PipboyQuestData::EnableKeySC("enabled");
+const BSFixedString PipboyQuestData::CompleteKeySC("completed");
+const BSFixedString PipboyQuestData::TypeKeySC("type");
+const BSFixedString PipboyQuestData::ObjectiveArrayKeySC("objectives");
+const BSFixedString PipboyQuestData::TargetIDKeySC("questTargetID");
+const BSFixedString PipboyQuestData::SortValKeySC("sortval");
+const BSFixedString PipboyQuestData::DescriptionKeySC("desc");
+const BSFixedString PipboyQuestData::FailedKeySC("failed");
+const BSFixedString PipboyQuestData::ObjectiveOrKeySC("or");
 
 namespace nsQuestMenuUtils {
 

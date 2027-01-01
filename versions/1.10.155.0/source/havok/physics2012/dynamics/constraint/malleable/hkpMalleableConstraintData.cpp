@@ -1,10 +1,10 @@
+#include "havok/physics2012/dynamics/constraint/malleable/hkpmalleableconstraintdata.h"
 #include "havok/source/physics2012/dynamics/constraint/malleable/hkpmalleableconstraintdata.h"
 
-hkpMalleableConstraintData::~hkpMalleableConstraintData() {}
-
-void hkpMalleableConstraintData::setStrength(float afValue) {
-    m_strength = afValue;
+hkpMalleableConstraintData::~hkpMalleableConstraintData() {
 }
+
+
 
 float hkpMalleableConstraintData::getStrength() const {
     return m_strength;

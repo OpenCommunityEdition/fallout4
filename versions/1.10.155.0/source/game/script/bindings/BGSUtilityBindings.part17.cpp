@@ -7,30 +7,6 @@
 #include <cstdint>
 #include "hkPlanarPrelude.h"
 
-// @f4 0x141454100
-// `GameScript::BindUtilityToScript'::`4'::st_Utility_RandomInt::Utility_RandomInt   bgsutilitybindings.cpp:879
-namespace f4m_141454110 {
-namespace BSScript { class IVirtualMachine; }
-namespace BSRandom { int Int(int aiMin, int aiMax); }
-
-namespace GameScript {
-
-// src: STRING "RandomInt" (native function of the script class Utility)
-int st_Utility_RandomInt(BSScript::IVirtualMachine*, unsigned int, void*, int aiMin, int aiMax)
-{
-    int low = aiMin;
-    int high = aiMax;
-    if (aiMin > aiMax)
-    {
-        low = aiMax;
-        high = aiMin;
-    }
-    return BSRandom::Int(low, high + 1);
-}
-
-}
-}   // namespace f4m_141454110
-
 // @f4 0x141456400
 // BSScript::NativeFunction2<BSScript::StaticFunctionTag,int,int,int>::MarshallAndDispatch   bsscriptnativefunctionimpl.inl:149
 namespace f4m_141456410 {

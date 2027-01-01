@@ -42,6 +42,8 @@ BSEventNotifyControl MainStatusHandler::ProcessEvent(const MainStatus::StageEven
     return Continue;
 }
 
+EffectArchetypes::MainStatusHandler StatusHandler;
+
 void GetEffectSettingFlags(ArchetypeID aeID, unsigned int &aruiOverride, unsigned int &aruiDisable) {
     aruiOverride = Archetypes[aeID].uiOverrideEffectSettingFlags;
     aruiDisable = Archetypes[aeID].uiDisableEffectSettingFlags;

@@ -38,3 +38,16 @@ float hknpVehicleDefaultAnalogDriverInput::calcBrakeInput(float afValue, const h
         return 0.0f;
     return fValue;
 }
+
+void hknpVehicleDefaultAnalogDriverInput::calcDriverInput(float deltaTime, const hknpVehicleInstance *vehicle,
+    const hknpVehicleDriverInputStatus *deviceStatus, hknpVehicleDriverInput::FilteredDriverInputOutput &filteredInputOut) {
+    filteredInputOut.m_acceleratorPedalInput = calcAcceleratorInput(deltaTime, vehicle,
+        static_cast<const hknpVehicleDriverInputAnalogStatus *>(deviceStatus), filteredInputOut);
+    filteredInputOut.m_brakePedalInput = calcBrakeInput(deltaTime, vehicle,
+        static_cast<const hknpVehicleDriverInputAnalogStatus *>(deviceStatus), filteredInputOut);
+    filteredInputOut.m_steeringWheelInput = calcSteeringInput(deltaTime, vehicle,
+        static_cast<const hknpVehicleDriverInputAnalogStatus *>(deviceStatus), filteredInputOut);
+    filteredInputOut.m_handbrakeOn = static_cast<const hknpVehicleDriverInputAnalogStatus *>(deviceStatus)->m_handbrakeButtonPressed;
+    filteredInputOut.m_tryingToReverse = calcTryingToReverse(deltaTime, vehicle,
+        static_cast<const hknpVehicleDriverInputAnalogStatus *>(deviceStatus), filteredInputOut);
+}

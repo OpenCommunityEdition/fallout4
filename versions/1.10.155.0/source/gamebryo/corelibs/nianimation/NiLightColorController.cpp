@@ -1,4 +1,7 @@
 #include <intrin.h>
+#include "bscore/memorycontexttracker.h"
+#include "bscore/memorydefs.h"
+#include "bscore/memorymanager.h"
 #include "gamebryo/corelibs/nianimation/niinterpolator.h"
 #include "gamebryo/corelibs/nianimation/nilightcolorcontroller.h"
 #include "gamebryo/corelibs/nianimation/nipoint3interpcontroller.h"
@@ -14,6 +17,9 @@
 #include "gamebryo/corelibs/nimain/nistream.h"
 #include "gamebryo/corelibs/nimain/nitimecontroller.h"
 #include "gamebryo/corelibs/nisystem/nibinarystream.h"
+
+#undef BS_FILE
+#define BS_FILE "NiLightColorController.cpp"
 
 NiLightColorController::NiLightColorController() {}
 
@@ -40,6 +46,14 @@ const char *NiLightColorController::GetCtlrID() {
     return "Diffuse";
 }
 
+NiObject *NiLightColorController::CreateClone(NiCloningProcess &kCloning) {
+    AutoMemContext tempMemContext(MC_GB_ANIMATION, true, BS_FILE, 132);
+    NiLightColorController *pkObject = new NiLightColorController;
+    NiPoint3InterpController::CopyMembers(pkObject, kCloning);
+    pkObject->m_uFlags = m_uFlags;
+    return pkObject;
+}
+
 void NiLightColorController::CopyMembers(NiLightColorController *pkDest, NiCloningProcess &kCloning) {
     NiPoint3InterpController::CopyMembers(pkDest, kCloning);
     pkDest->m_uFlags = m_uFlags;
@@ -52,6 +66,11 @@ NiObject *Create() {
 }
 
 }  // namespace CreateNS_NiLightColorController
+
+NiObject *NiLightColorController::CreateObject() {
+    AutoMemContext tempMemContext(MC_GB_ANIMATION, true, BS_FILE, 145);
+    return new NiLightColorController;
+}
 
 void NiLightColorController::LoadBinary(NiStream &kStream) {
     NiPoint3InterpController::LoadBinary(kStream);

@@ -1,3 +1,4 @@
+#include "bscore/bstarray.h"
 #include "bsmain/bspointerhandle.h"
 #include "game/ai/actor.h"
 #include "game/ai/aitimer.h"
@@ -16,4 +17,16 @@ bool BGSSceneFillerData::MatchFunctor::operator()(const BGSSceneFillerData &arDa
 }
 
 void BGSSceneFillerSingleton::RegisterSceneFiller(Actor &arActor) {
+}
+
+void BGSSceneFillerSingleton::LoadGame(BGSLoadGameBuffer *apLoadGameBuffer) {
+    unsigned int saveGameArrayCount = apLoadGameBuffer->LoadVariableSizedValue();
+    SceneFillers.SetSize(saveGameArrayCount);
+    for (unsigned int arrayLoop = 0; arrayLoop < saveGameArrayCount; ++arrayLoop)
+        SceneFillers[arrayLoop].LoadGame(apLoadGameBuffer);
+    SceneFillers.Clear(true);
+}
+
+void BGSSceneFillerSingleton::Revert(BGSLoadGameBuffer *) {
+    SceneFillers.Clear(true);
 }

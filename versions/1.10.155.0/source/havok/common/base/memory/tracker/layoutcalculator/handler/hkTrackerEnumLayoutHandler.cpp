@@ -8,3 +8,9 @@ void hkTrackerEnumLayoutHandler::getReferences(hkTrackerLayoutBlock *apTrackerLa
                                                const hkTrackerTypeTreeNode *apTrackerTypeTreeNode,
                                                hkTrackerLayoutCalculator *apTrackerLayoutCalculator,
                                                hkArray<const hkTrackerLayoutBlock *, hkContainerTempAllocator> &arArray) {}
+
+unsigned __int64 hkTrackerEnumLayoutHandler::getSize(const hkTrackerTypeTreeNode *curType, hkTrackerLayoutCalculator *layoutCalc) {
+    const hkTrackerTypeTreeNode *containedType = curType->m_contains;
+    const hkTrackerTypeTreeNode *nextType = containedType->m_next;
+    return layoutCalc->calcTypeSize(nextType);
+}

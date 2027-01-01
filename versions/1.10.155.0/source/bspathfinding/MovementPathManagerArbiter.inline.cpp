@@ -4,6 +4,7 @@ class __declspec(dllexport) IMovementPathManagerDataTracker;
 class __declspec(dllexport) IMovementQueryPathingState;
 class __declspec(dllexport) IMovementSetGoal;
 class __declspec(dllexport) MovementPathManagerNullTracker;
+class __declspec(dllexport) MovementMessageNewPath;
 class __declspec(dllexport) MovementMessageUpdateRequestImmediate;
 class __declspec(dllexport) IMovementPlannerSetArbitration;
 class __declspec(dllexport) IMovementSetPathFollowing;

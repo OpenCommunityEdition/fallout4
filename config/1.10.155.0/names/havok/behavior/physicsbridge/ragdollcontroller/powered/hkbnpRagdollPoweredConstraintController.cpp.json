@@ -1,13 +1,4 @@
 {
-"2": {
-"?acquireReadAccess@hknpThreadSafetyCheck@f4m_1419c0c20@@QEAAXXZ": "?acquireReadAccess@hknpThreadSafetyCheck@@QEAAXXZ",
-"?hkpRagdollConstraintData_getConeMotor@f4m_1419c0c20@@YAPEAVhkpConstraintMotor@1@PEBVhkpRagdollConstraintData@1@@Z": "?getConeMotor@hkpRagdollConstraintData@@QEBAPEAVhkpConstraintMotor@@XZ",
-"?hkpRagdollConstraintData_getPlaneMotor@f4m_1419c0c20@@YAPEAVhkpConstraintMotor@1@PEBVhkpRagdollConstraintData@1@@Z": "?getPlaneMotor@hkpRagdollConstraintData@@QEBAPEAVhkpConstraintMotor@@XZ",
-"?hkpRagdollConstraintData_getTwistMotor@f4m_1419c0c20@@YAPEAVhkpConstraintMotor@1@PEBVhkpRagdollConstraintData@1@@Z": "?getTwistMotor@hkpRagdollConstraintData@@QEBAPEAVhkpConstraintMotor@@XZ",
-"?releaseReadAccess@hknpThreadSafetyCheck@f4m_1419c0c20@@QEAAXXZ": "?releaseReadAccess@hknpThreadSafetyCheck@@QEAAXXZ",
-"?setMotor@hkbnpRagdollPoweredConstraintController@f4m_1419c0c20@@IEBAXPEAVhkpConstraintMotor@2@AEBUhkbPoweredRagdollControlData@2@M@Z": "?setMotor@hkbnpRagdollPoweredConstraintController@@IEBAXPEAVhkpConstraintMotor@@AEBUhkbPoweredRagdollControlData@@M@Z",
-"?updateJointMotors@hkbnpRagdollPoweredConstraintController@f4m_1419c0c20@@IEAAXPEBUhkbPoweredRagdollControlData@2@PEBHPEBM@Z": "?updateJointMotors@hkbnpRagdollPoweredConstraintController@@IEAAXPEBUhkbPoweredRagdollControlData@@PEBHPEBM@Z"
-},
 "3": {
 "?DAT_142de9d00@f4m_1419c0a90@@3PEAXEA": "??_7hkbnpRagdollPoweredConstraintController@@6B@",
 "?driveToPose@hkbnpRagdollPoweredConstraintController@f4m_1419c0b50@@UEAAXAEBUhkbRagdollControllerData@2@M@Z": "?driveToPose@hkbnpRagdollPoweredConstraintController@@UEAAXAEBUhkbRagdollControllerData@@M@Z",

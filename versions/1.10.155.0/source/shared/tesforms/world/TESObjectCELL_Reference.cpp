@@ -62,6 +62,8 @@ BSContainer::ForEachResult ApplyAllDecalsRefFunctor::operator()(TESObjectREFR *a
     return BSContainer::Continue;
 }
 
+BSFixedString NodeChildLockTag("NCL");
+
 BSChildLockExtra::BSChildLockExtra() {
     SetName(NodeChildLockTag);
 }
@@ -81,6 +83,8 @@ BSChildLockExtra::AutoLock::~AutoLock() {
     if (pLock)
         pLock->Lock.Unlock();
 }
+
+BSSpinLock ChildLockLock;
 
 void LockChildAccess(NiNode &arNode) {
     BSAutoLock<BSSpinLock> lock(ChildLockLock);
@@ -289,6 +293,8 @@ TESObjectREFR *TESObjectCELL::GetFirstRefr(char *apObjectID, bool abSkipDeleted)
 }
 
 namespace {
+
+BSSpinLock AddRefLock;
 
 FindUserControlledClipGenerator::FindUserControlledClipGenerator() : bHasUserControlledGenerator(false) {}
 

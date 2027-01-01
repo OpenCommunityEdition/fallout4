@@ -51,6 +51,15 @@ void TESConditionItem::SetComparisonCondition(ENUM_COMPARISON_CONDITION aiCond) 
     Data.SetFlags(Data.iFlags & 0x1F | shifted);
 }
 
+void TESConditionItem::Copy(const TESConditionItem *apCopy, TESForm *apOwner) {
+    Data.pGlobal = apCopy->Data.pGlobal;
+    Data.hRunOnRef = apCopy->Data.hRunOnRef;
+    Data.uiDataID = apCopy->Data.uiDataID;
+    TESParameters::Copy(apCopy->Data.FunctionData, Data.FunctionData);
+    Data.SetFlags(apCopy->Data.iFlags);
+    Data.SetObject(apCopy->Data.QObject());
+}
+
 bool TESConditionItem::IsTrue(TESObjectREFR *apActionRef, TESObjectREFR *apTargetRef) const {
     ConditionCheckParams paramdata(apActionRef, apTargetRef, 0);
     return const_cast<TESConditionItem *>(this)->IsTrue(paramdata);

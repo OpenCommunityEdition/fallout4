@@ -1,11 +1,20 @@
 #include "bscore/memorymanager.h"
 #include "bsmain/bspointerhandle.h"
+#include "bssystem/bsfixedstring.h"
 #include "game/savegame/buffers/bgsloadformbuffer.h"
+#include "game/savegame/buffers/bgssaveformbuffer.h"
+#include "game/savegame/buffers/bgssavegamebuffer.h"
+#include "game/savegame/buffers/bgssaveloadbuffer.h"
 #include "shared/ai/bgsnamedpackagedata.h"
 #include "shared/ai/ipackagedata.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/sharedenums.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
+#ifdef BETAVERSION
+#include "bsmenu/idebugtext.h"
+#include "bssystem/bstsmartpointer.h"
+#include "game/ai/actor.h"
+#endif
 
 BGSPackageDataList::BGSPackageDataList() {
     pDataA = 0;
@@ -93,4 +102,59 @@ void BGSPackageDataList::DeleteData() {
     ucNextUID = 0;
 }
 
+void BGSPackageDataList::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer, const BGSPackageDataList *apBaselineData) {
+    unsigned int ialteredData = 0;
+    unsigned int icountPosition = apSaveGameBuffer->StartVariableSizedValue();
+    for (unsigned int i = 0; i < uiDataSize; ++i) {
+        IPackageData *pdata = pDataA[i];
+        unsigned char uID = pUIDsA[i];
+        const BSFixedString &typeID = pdata->QType();
+        IPackageData *presult = 0;
+        for (unsigned int newSize = 0; newSize < apBaselineData->uiDataSize; ++newSize) {
+            if (apBaselineData->pUIDsA[newSize] == uID) {
+                presult = apBaselineData->pDataA[newSize];
+                newSize = apBaselineData->uiDataSize;
+            }
+        }
+        IPackageData *pBaseline = presult;
+        if (pBaseline->QType() != typeID || pdata->Compare(pBaseline)) {
+            ++ialteredData;
+            if (1 > 8)
+                apSaveGameBuffer->SaveDataEndian(&uID, 1, 1, 0);
+            else
+                apSaveGameBuffer->SaveData(&uID, 1, 0);
+            apSaveGameBuffer->SaveString(typeID.QString(), 0);
+            pdata->SaveGame(apSaveGameBuffer);
+        }
+    }
+    apSaveGameBuffer->SaveVariableSizedValue(ialteredData, icountPosition);
+}
+
+void BGSPackageDataList::SaveGameAllData(BGSSaveFormBuffer *apSaveGameBuffer) {
+    unsigned int icountPosition = apSaveGameBuffer->StartVariableSizedValue();
+    for (unsigned int i = 0; i < uiDataSize; ++i) {
+        IPackageData *pdata = pDataA[i];
+        unsigned char uID = pUIDsA[i];
+        const BSFixedString &typeID = pdata->QType();
+        if (1 == 1)
+            apSaveGameBuffer->SaveData(&uID, 1, 0);
+        else
+            apSaveGameBuffer->SaveDataEndian(&uID, 1, 1, 0);
+        apSaveGameBuffer->SaveString(typeID.QString(), 0);
+        pdata->SaveGame(apSaveGameBuffer);
+    }
+    apSaveGameBuffer->SaveVariableSizedValue(uiDataSize, icountPosition);
+}
+
 void BGSPackageDataList::InitLoadGame(BGSLoadFormBuffer *apLoadFormBuffer) {}
+
+#ifdef BETAVERSION
+void BGSPackageDataList::RenderDebugInfo(IDebugText *apDebugText, Actor *apActor, TESForm *apParentForm,
+                                         const BSTSmartPointer<BGSPackageDataNameMap,
+                                         BSTSmartPointerIntrusiveRefCount> &arspNameMap) const {
+    for (unsigned int i = 0; i < uiDataSize; ++i) {
+        if (pDataA[i] && pUIDsA[i] != 255)
+            pDataA[i]->RenderDebugInfo(apDebugText, apActor, apParentForm, arspNameMap ? arspNameMap->GetName(pUIDsA[i]) : "<unknown>");
+    }
+}
+#endif

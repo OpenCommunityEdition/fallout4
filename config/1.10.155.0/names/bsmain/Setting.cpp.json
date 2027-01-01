@@ -1,7 +1,4 @@
 {
-"2": {
-"__ImageBase": "_sub_140000000"
-},
 "3": {
 "?BSCRC32_GenerateCRC@f4m_141c91bd0@@YAXPEIAI_KI@Z": "?GenerateCRC@BSCRC32@@YAXAEAI_KI@Z",
 "?BSCRC32_GenerateCRC@f4m_141c91d60@@YAXPEAI_KI@Z": "?GenerateCRC@BSCRC32@@YAXAEAI_KI@Z",
@@ -37,7 +34,6 @@
 "?SettingHandlerMap_SettingUpdated@f4m_141c91f50@@YAXAEBVSetting@@@Z": "?SettingUpdated@SettingHandlerMap@@YAXAEBVSetting@@@Z",
 "?SettingHandlerMap_UninstallSettingHandler@f4m_141c91d60@@YAXPEIAVSetting@@P6AXAEBV2@@Z@Z": "?UninstallSettingHandler@SettingHandlerMap@@YAXPEAVSetting@@P6AXAEBV2@@Z@Z",
 "?SettingUpdated@SettingHandlerMap@f4m_141c91e10@@YAXAEBVSetting@@@Z": "?SettingUpdated@SettingHandlerMap@@YAXAEBVSetting@@@Z",
-"?Setting_DataSize@TypedValue@f4m_141c920e0@@QEBAIXZ": "?DataSize@Setting@@QEAAIXZ",
 "?Setting_op_assign@f4m_141c91f50@@YAAEAVSetting@@PEAV2@PEBD@Z": "??4Setting@@QEAAAEAV0@PEBD@Z",
 "?atexit_f@f4m_141c92260@@YAHP6AXXZ@Z": "atexit",
 "?mHandlers_f@f4m_141c92260@@3UResourceCache@1@A": "mHandlers",

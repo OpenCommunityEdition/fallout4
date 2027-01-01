@@ -69,18 +69,6 @@ void ElementArray::BGSSaveLoadHistory_dtor()
 }
 }   // namespace f4m_140ce9be0
 
-// @f4 0x140ce9c20
-// BGSSaveLoadHistory::Clear   bgssaveloadhistory.cpp:31
-namespace f4m_140ce9c30 {
-void ClearArrayOfArrays_f();
-
-void BGSSaveLoadHistory_Clear(void)
-{
-    ClearArrayOfArrays_f();
-    return;
-}
-}   // namespace f4m_140ce9c30
-
 // @f4 0x140ce9c30
 // BGSSaveLoadHistory::AddNote   bgssaveloadhistory.cpp:38
 namespace f4m_140ce9c40 {
@@ -95,67 +83,6 @@ void BGSSaveLoadHistory_AddNote(void* target, const char* format, ...)
     va_end(args);
 }
 }   // namespace f4m_140ce9c40
-
-// @f4 0x140ce9c60
-// BGSSaveLoadHistory::AddNoteVarArgs   bgssaveloadhistory.cpp:49
-namespace f4m_140ce9c70 {
-// Formats a note and appends a heap copy of it to the save/load history.
-
-// The engine heap.  src: PC_PDB_2019 (class name)
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton();
-
-    // src: PC_PDB_2019 0x141b0efd0
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-
-protected:
-    // src: PC_PDB_2019 0x141b0f450
-    static void UpdateInitState(char* manager, uint32_t* state);
-};
-
-extern MemoryManager DAT_1438cc980;
-extern uint32_t DAT_1438cce00;
-
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-    if (DAT_1438cce00 != 2) {
-        UpdateInitState(reinterpret_cast<char*>(&DAT_1438cc980), &DAT_1438cce00);
-    }
-    return DAT_1438cc980;
-}
-
-// Whether notes are recorded.
-extern bool DAT_143789ab0;
-
-// src: PC_PDB_2019 (class name)
-class BGSSaveLoadHistory {
-public:
-    void AddNoteVarArgs(const char* format, char* args);
-
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase notes;
-};
-
-// src: PC_PDB_2019 0x140ce9c70
-void BGSSaveLoadHistory::AddNoteVarArgs(const char* format, char* args)
-{
-    if (!DAT_143789ab0) {
-        return;
-    }
-    char buffer[1024];
-    int length = vsprintf(buffer, format, args);
-    if (length > 0) {
-        char* note = static_cast<char*>(MemoryManager::GetSingleton().Allocate(length + 1, 0, false));
-        strcpy_s(note, length + 1, buffer);
-        BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-        uint32_t index = notes.AddUninitialized(functor, allocator.capacity, sizeof(char*));
-        if (index != 0xFFFFFFFF) {
-            new (static_cast<char**>(allocator.data) + index) char*(note);
-        }
-    }
-}
-}   // namespace f4m_140ce9c70
 
 // @f4 0x140ce9e00
 // BGSSaveLoadHistory::Load   bgssaveloadhistory.cpp:86
@@ -220,70 +147,6 @@ void BGSSaveLoadHistory::Load(BGSSaveLoadFile * apFile)
     return;
 }
 }   // namespace f4m_140ce9e10
-
-// @f4 0x140ce9f40
-// BGSSaveLoadHistory::Rewind   bgssaveloadhistory.cpp:107
-namespace f4m_140ce9f50 {
-// src: PC_PDB_2019 0x140ce9f50 (BGSSaveLoadHistory::Rewind, Game/SaveGame/BGSSaveLoadHistory.cpp)
-// Frees the notes from index aiCount on and drops them from the array.
-
-extern char DAT_1438cc980[];          // the memory manager's storage (cbuffer)
-extern unsigned int DAT_1438cce00;    // its initialisation fence (uiinitFence)
-
-// src: PC_PDB_2019 (MemoryManager)
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (DAT_1438cce00 != 2)
-            UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        return *(MemoryManager*)DAT_1438cc980;
-    }
-
-    void Deallocate(void* apMemory, bool abAligned);
-
-protected:
-    static void UpdateInitState(char* apBuffer, unsigned int* apFence);
-};
-
-// src: PC_PDB_2019 (BSTArray<T, BSTArrayHeapAllocator>)
-template <class T>
-class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
-{
-public:
-    T& operator[](uint32_t index) { return static_cast<T*>(data)[index]; }
-
-    void RemoveFast(uint32_t index, uint32_t count = 1)
-    {
-        uint32_t tail = size - index - count;
-        uint32_t moveCount = tail < count ? tail : count;
-        MoveItems(data, index, size - moveCount, moveCount, sizeof(T));
-        size -= count;
-    }
-};
-
-// src: PC_PDB_2019 (BGSSaveLoadHistory)
-class BGSSaveLoadHistory
-{
-public:
-    void Rewind(unsigned int aiCount);
-
-    BSTArray<char*> Notes;   // 00
-};
-
-void BGSSaveLoadHistory::Rewind(unsigned int aiCount)
-{
-    if (aiCount < Notes.size) {
-        uint32_t uiSize = Notes.size;
-        for (uint32_t i = aiCount; i < uiSize; ++i) {
-            char* pNote = Notes[i];
-            MemoryManager::GetSingleton().Deallocate(pNote, false);
-        }
-        Notes.RemoveFast(aiCount, uiSize - aiCount);
-    }
-}
-}   // namespace f4m_140ce9f50
 
 // @f4 0x140cea020
 // BGSSaveLoadHistory::AddHistory   bgssaveloadhistory.cpp:122

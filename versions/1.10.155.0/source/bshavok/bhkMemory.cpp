@@ -1,4 +1,5 @@
 #include <windows.h>
+#include "bscore/bsspinlock.h"
 #include "bscore/memorymanager.h"
 #include "bscore/scrapheap.h"
 #include "bshavok/bhkmemory.h"
@@ -13,7 +14,11 @@
 
 namespace { extern unsigned int uibhkSystemMainThreadInitCalled; }
 
+BSSpinLock bhkThreadMemoryRouter::LockS;
+
 namespace {
+
+BSFixedString AllocNameC("bhkMemorySystem");
 
 bhkLifoAllocator::bhkLifoAllocator() {}
 

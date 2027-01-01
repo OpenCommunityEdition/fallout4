@@ -199,6 +199,7 @@ template BSTScatterTable<unsigned short, BGSCharacterTint::BlendOp, ::BSTScatter
 template BSTScatterTableBase<BSTScatterTableTraits<unsigned short, BGSCharacterTint::BlendOp, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned short>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned short, BGSCharacterTint::BlendOp, ::BSTScatterTableDefaultKVStorage>>, 8>>::BSTScatterTableBase();
 template BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned short, BGSCharacterTint::BlendOp, ::BSTScatterTableDefaultKVStorage>>::BSTScatterTableHeapAllocator();
 template BSTScatterTableKernel<BSTScatterTableTraits<unsigned short, BGSCharacterTint::BlendOp, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned short>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned short, BGSCharacterTint::BlendOp, ::BSTScatterTableDefaultKVStorage>>, 8>>::BSTScatterTableKernel();
+template BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<BSFaceGenManager::PendingCustomizationData, 256, 0>, BSFaceGenManager::PendingCustomizationData, 128, 0>::ObjQueueBase();
 template BSTDefaultScatterTable<unsigned short, BGSCharacterTint::BlendOp>::~BSTDefaultScatterTable();
 template BSTHashMap<unsigned short, BGSCharacterTint::BlendOp, ::BSTDefaultScatterTable>::~BSTHashMap();
 template BSTHashMapBase<BSTHashMapTraits<unsigned short, BGSCharacterTint::BlendOp, BSTDefaultScatterTable<unsigned short, BGSCharacterTint::BlendOp>>>::~BSTHashMapBase();

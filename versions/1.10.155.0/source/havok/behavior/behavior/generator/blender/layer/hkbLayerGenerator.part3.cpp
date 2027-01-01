@@ -1,59 +1,6 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 
-// @f4 0x141eea3c0
-// hkbLayerGenerator::activate   hkblayergenerator.cpp:90
-namespace f4m_141eea3d0 {
-class hkbContext;
-class hkbLayer {
-public:
-    char generatorState[0x38];
-    float m_weight;
-    void* m_boneWeights;
-    float m_fadeInDuration, m_fadeOutDuration;
-    int m_onEventId, m_offEventId;
-    hkBool m_onByDefault,m_useMotion;
-    float initialWeight() const { if (m_onByDefault) return m_weight; return 0.0f; }
-};
-class hkbLayerGenerator  {
-public:
-    struct LayerInternalState {
-        float m_weight, m_timeElapsed, m_onFraction;
-        signed char m_fadingState;
-        hkBool m_useMotion, m_syncNextFrame, m_isActive;
-    };
-    char generatorState[128];
-    hkArray<hkbLayer*> m_layers;
-    short m_indexOfSyncMasterChild;
-    unsigned short m_flags;
-    int m_numActiveLayers;
-    hkArray<LayerInternalState> m_layerInternalStates;
-    virtual void activate(const hkbContext& context);
-};
-
-extern void hkString_memSet(void*, int, int);
-
-// src: PC_PDB_2019 0x141eea3d0
-void hkbLayerGenerator::activate(const hkbContext& context)
-{
-    const int numLayers = m_layers.getSize();
-    m_layerInternalStates.reserveExactly(numLayers);
-    m_layerInternalStates.setSize(numLayers);
-    hkString_memSet(m_layerInternalStates.begin(), 0, numLayers * sizeof(LayerInternalState));
-    m_numActiveLayers = 0;
-    for (int i = 0; i < numLayers; ++i) {
-        m_layerInternalStates[i].m_weight = m_layers[i]->initialWeight();
-        m_layerInternalStates[i].m_onFraction = m_layers[i]->m_onByDefault ? 1.0f : 0.0f;
-        m_layerInternalStates[i].m_useMotion = m_layers[i]->m_useMotion;
-        if (m_layerInternalStates[i].m_weight > 0.0f || i == m_indexOfSyncMasterChild) {
-            ++m_numActiveLayers;
-            m_layerInternalStates[i].m_syncNextFrame = true;
-            m_layerInternalStates[i].m_isActive = true;
-        }
-    }
-}
-}   // namespace f4m_141eea3d0
-
 // @f4 0x141eea7b0
 // hkbLayerGenerator::update   hkblayergenerator.cpp:115
 namespace f4m_141eea7c0 {
@@ -170,79 +117,6 @@ void hkbLayerGenerator::update(const hkbContext& context,float timestep)
     static_cast<Monitor*>(TlsGetValue(hkMonitorStream_m_instance))->timer(DAT_142c630d0);
 }
 }   // namespace f4m_141eea7c0
-
-// @f4 0x141eeadc0
-// hkbLayerGenerator::isValid   hkblayergenerator.cpp:379
-namespace f4m_141eeadd0 {
-class hkbCharacter;
-
-class hkbLayer {
-public:
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    void* m_generator;
-    float m_weight;
-};
-
-class hkbGenerator {
-public:
-    virtual ~hkbGenerator();
-    virtual bool isValid(hkbCharacter const* character, hkStringPtr& errorString) const;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
-    uint64_t unk78;
-    uint64_t unk80;
-};
-
-class hkbLayerGenerator : public hkbGenerator {
-public:
-    virtual bool isValid(hkbCharacter const* character, hkStringPtr& errorString) const;
-    hkArray<hkbLayer*> m_layers;
-};
-
-extern const char DAT_142e9f988[];
-
-// src: PC_PDB_2019 0x141eeadd0
-bool hkbLayerGenerator::isValid(hkbCharacter const* character, hkStringPtr& errorString) const {
-    (void)character;
-    if (m_layers.getSize() == 0) {
-        errorString = "A layer generator must have at least one layer.";
-        return false;
-    }
-
-    bool atLeastOnePositiveWeight = false;
-    for (int i = 0; i < m_layers.getSize(); ++i) {
-        hkbLayer* layer = m_layers[i];
-        if (!layer || !layer->m_generator) {
-            errorString = "One of the layer generator is unspecified";
-            return false;
-        }
-        atLeastOnePositiveWeight |= (layer->m_weight > 0.0f);
-    }
-
-    if (!atLeastOnePositiveWeight) {
-        errorString = DAT_142e9f988;
-    }
-
-    return true;
-}
-}   // namespace f4m_141eeadd0
 
 // @f4 0x141eebc00
 // hkbLayerGenerator::setBoneWeight   hkblayergenerator.cpp:577

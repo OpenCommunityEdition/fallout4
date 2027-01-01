@@ -1,4 +1,5 @@
 #include "havok/common/base/reflection/hkclass.h"
+#include "havok/common/base/reflection/hkclassenum.h"
 #include "havok/common/base/reflection/hkclassmember.h"
 #include "havok/common/base/reflection/hkinternalclassmember.h"
 #include "havok/common/base/reflection/hktypeinfo.h"
@@ -6,31 +7,20 @@
 
 extern const hkClass hkxVertexAnimationClass;
 extern const hkClass hkxVertexAnimationUsageMapClass;
+extern const hkClassEnum *hkxVertexDescriptionDataUsageEnum;
 extern const hkTypeInfo hkxVertexAnimationUsageMapTypeInfo;
 extern const hkClass hkxVertexBufferClass;
 extern const hkClass hkReferencedObjectClass;
 extern const hkTypeInfo hkxVertexAnimationTypeInfo;
 
-static const hkInternalClassMember hkxVertexAnimation_UsageMapClass_Members[] = {
-    {"use", 0, 0, hkClassMember::TYPE_ENUM, hkClassMember::TYPE_UINT16, 0, 0, HK_OFFSET_OF(hkxVertexAnimation::UsageMap, m_use), 0},
-    {"useIndexOrig", 0, 0, hkClassMember::TYPE_UINT8, hkClassMember::TYPE_VOID, 0, 0, HK_OFFSET_OF(hkxVertexAnimation::UsageMap, m_useIndexOrig), 0},
-    {"useIndexLocal", 0, 0, hkClassMember::TYPE_UINT8, hkClassMember::TYPE_VOID, 0, 0, HK_OFFSET_OF(hkxVertexAnimation::UsageMap, m_useIndexLocal), 0},
+const hkInternalClassMember hkxVertexAnimation_UsageMapClass_Members[] = {
+    { "use", 0, hkxVertexDescriptionDataUsageEnum, hkClassMember::TYPE_ENUM, hkClassMember::TYPE_UINT16, 0, hkClassMember::FLAGS_NONE, 0,
+        0 },
+    { "useIndexOrig", 0, 0, hkClassMember::TYPE_UINT8, hkClassMember::TYPE_VOID, 0, hkClassMember::FLAGS_NONE, 2, 0 },
+    { "useIndexLocal", 0, 0, hkClassMember::TYPE_UINT8, hkClassMember::TYPE_VOID, 0, hkClassMember::FLAGS_NONE, 3, 0 },
 };
 
-const hkClass hkxVertexAnimationUsageMapClass(
-    "hkxVertexAnimationUsageMap",
-    0,
-    sizeof(hkxVertexAnimation::UsageMap),
-    0,
-    0,
-    0,
-    0,
-    reinterpret_cast<const hkClassMember *>(hkxVertexAnimation_UsageMapClass_Members),
-    3,
-    0,
-    0,
-    0,
-    0);
+
 
 const hkClass &hkxVertexAnimation::UsageMap::staticClass() {
     return hkxVertexAnimationUsageMapClass;

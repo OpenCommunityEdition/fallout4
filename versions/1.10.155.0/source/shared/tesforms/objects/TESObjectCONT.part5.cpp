@@ -797,49 +797,6 @@ void* init_MaxKeyValue_6(void) {
 }
 }   // namespace f4m_1429c5b10
 
-// @f4 0x1429c5b10
-// `anonymous namespace'::`dynamic initializer for 'CONTregister''   tesobjectcont.cpp:90
-namespace f4m_1429c5b20 {
-extern unsigned char DAT_1458e3a14[];
-void RegisterComponentAccessFunction_ctor(void*, unsigned char, void (*)());
-void GetComponentsCONT_f();
-
-void init_CONTregister()
-{
-    RegisterComponentAccessFunction_ctor(DAT_1458e3a14, 0x1f, GetComponentsCONT_f);
-}
-}   // namespace f4m_1429c5b20
-
-// @f4 0x1429c5b70
-// `anonymous namespace'::`dynamic initializer for 'DefaultTakeAllSound''   tesobjectcont.cpp:92
-namespace f4m_1429c5b80 {
-extern unsigned char DAT_1458e3a50[];
-void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
-void atexit_f(void (*)());
-void destroy_DefaultTakeAllSound();
-
-void init_DefaultTakeAllSound()
-{
-    BGSDefaultObject_ctor(DAT_1458e3a50, "DefaultTakeAllSound", 0x84, "Sound to play for TakeAll on a container if one is not hand tagged.");
-    atexit_f(destroy_DefaultTakeAllSound);
-}
-}   // namespace f4m_1429c5b80
-
-// @f4 0x1429c5bc0
-// `dynamic initializer for 'LootableChestKeyword_DO''   tesobjectcont.cpp:63
-namespace f4m_1429c5bd0 {
-extern unsigned char LootableChestKeyword_DO_f[];
-void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
-void atexit_f(void (*)());
-void destroy_LootableChestKeyword_DO();
-
-void init_LootableChestKeyword_DO()
-{
-    BGSDefaultObject_ctor(LootableChestKeyword_DO_f, "LootableChestKeyword_DO", 4, "Keyword indicating that a container is a lootable chest and should be tracked as such.");
-    atexit_f(destroy_LootableChestKeyword_DO);
-}
-}   // namespace f4m_1429c5bd0
-
 // @f4 0x1429c5ca0
 // `anonymous namespace'::`dynamic initializer for 'sContainerFactory''   tesobjectcont.cpp:67
 namespace f4m_1429c5cb0 {
@@ -866,25 +823,3 @@ void destroy_MaxKeyValue_12()
 {
 }
 }   // namespace f4m_142b650f0
-
-// @f4 0x142b650f0
-// `anonymous namespace'::`dynamic atexit destructor for 'DefaultTakeAllSound''
-namespace f4m_142b65100 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char DAT_1458e3a50;
-void BGSDefaultObject_dtor(void *object);
-
-void destroy_DefaultTakeAllSound() { BGSDefaultObject_dtor(&DAT_1458e3a50); }
-}   // namespace f4m_142b65100
-
-// @f4 0x142b65100
-// `dynamic atexit destructor for 'LootableChestKeyword_DO''
-namespace f4m_142b65110 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char LootableChestKeyword_DO_f;
-void BGSDefaultObject_dtor(void *object);
-
-void destroy_LootableChestKeyword_DO() { BGSDefaultObject_dtor(&LootableChestKeyword_DO_f); }
-}   // namespace f4m_142b65110

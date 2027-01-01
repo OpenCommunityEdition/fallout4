@@ -1,9 +1,17 @@
+#include <ctype.h>
+#include <float.h>
+#include <math.h>
+#include <stdlib.h>
+#include <string.h>
+#include <time.h>
 #include "bscore/bscoretypes.h"
+#include "bscore/bstarray.h"
 #include "shared/ai/actorvalue.h"
 #include "shared/fileio/tesdatahandler.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/misc/bgslocalizedstring.h"
 
+static bool bActorValuesRegistered = false;
 namespace { const ActorValueInfo *FromCacheIndex(ActorValue::Flags aeFlag, unsigned int auiIndex); }
 
 namespace {
@@ -67,9 +75,35 @@ unsigned int GetActorValueFormID(int aeActorValue) {
 
 }  // namespace
 
+void ActorValue::FreeActorValues() {
+    kHardcodedActorValuesA.Clear(true);
+    iFullCacheIndexCounter = 0;
+    iPermanentCacheIndexCounter = 0;
+    bActorValuesRegistered = false;
+}
+
+void ActorValue::InitializeActorValues() {
+    unsigned int uisize = TESDataHandler::QInstance().GetSizeOfFormList(98);
+    for (unsigned int uiindex = 0; uiindex < uisize; ++uiindex) {
+        TESForm *pform = TESDataHandler::QInstance().GetFormOfTypeAtIndex(98, uiindex);
+        if (pform && !static_cast<ActorValueInfo *>(pform)->IsFlagSet(DEPRECATED))
+            pform->InitItem();
+    }
+}
+
 void ActorValueInfo::ClearData() {
 }
 
+ActorValueInfo::ActorValueInfo() : iOldActorValue(-1), uFlags(0), eAVType(ActorValue::VARIABLE), uiNumDependentActorValues(0),
+    uiEnumCount(0), iFullCacheIndex(-1), iPermanentCacheIndex(-1), fDefaultValue(0.0f), uiSortIndex(99) {
+    SetFormType(AVIF_ID);
+    for (int i = 0; i < 15; ++i)
+        pDependentActorValues[i] = 0;
+    for (int j = 0; j < 10; ++j)
+        sEnumNames[j] = 0;
+}
+
+#ifndef BETAVERSION
 ActorValueInfo::ActorValueInfo(int aiOldActorValue, const char *apEditorID, ActorValue::AVType aeAVType, unsigned int auFlags) {
     iOldActorValue = aiOldActorValue;
     uFlags = auFlags | 0x80000000;
@@ -89,6 +123,9 @@ ActorValueInfo::ActorValueInfo(int aiOldActorValue, const char *apEditorID, Acto
     for (unsigned int i = 0; i < 10; ++i)
         sEnumNames[i] = 0;
 }
+#endif
+
+ActorValueInfo::~ActorValueInfo() {}
 
 void ActorValueInfo::AddEnumeration(const char *acName) {
     if (uiEnumCount + 1 < 10) {
@@ -99,6 +136,12 @@ void ActorValueInfo::AddEnumeration(const char *acName) {
 
 const char *ActorValueInfo::GetDefaultPath() const {
     return "Textures\\";
+}
+
+const char *ActorValueInfo::GetActorValueName() const {
+    if (GetFullName() && strlen(GetFullName()) != 0)
+        return GetFullName();
+    return GetFormEditorID();
 }
 
 const char *ActorValueInfo::QAbbreviation() const {

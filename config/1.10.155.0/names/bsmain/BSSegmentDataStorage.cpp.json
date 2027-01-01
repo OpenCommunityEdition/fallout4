@@ -1,16 +1,8 @@
 {
 "2": {
-"?BSFixedString_ctor@f4m_142af57f0@@YAPEAVBSFixedString@1@PEAV21@PEBD@Z": "??0BSFixedString@@QEAA@PEBD@Z",
-"?BSFixedString_dtor@f4m_142bfec20@@YAXPEAX@Z": "??1BSFixedString@@QEAA@XZ",
-"?BSSegmentDataStorage_TagS@f4m_142af57f0@@3VBSFixedString@1@A": "?TagS@BSSegmentDataStorage@@0VBSFixedString@@B",
-"?BSSegmentDataStorage_TagS@f4m_142bfec20@@3DA": "?TagS@BSSegmentDataStorage@@0VBSFixedString@@B",
 "?BSSegmentDataStorage_ms_RTTI@f4m_142af5820@@3UTypeRegistration@1@A": "?ms_RTTI@BSSegmentDataStorage@@2VNiRTTI@@B",
-"?InitializeSEGDATAFixedString@f4m_142af57f0@@YAXXZ": "`dynamic initializer for 'BSSegmentDataStorage::TagS''",
 "?NiExtraData_ms_RTTI@f4m_142af5820@@3UTypeInfo@1@A": "?ms_RTTI@NiExtraData@@2VNiRTTI@@B",
 "?NiRTTI_ctor@f4m_142af5820@@YAXPEAUTypeRegistration@1@PEBDPEAUTypeInfo@1@@Z": "??0NiRTTI@@QEAA@PEBDPEBV0@@Z",
-"?atexit_f@f4m_142af57f0@@YAHP6AXXZ@Z": "atexit",
-"?destroy_TagS@f4m_142af57f0@@YAXXZ": "`dynamic atexit destructor for 'BSSegmentDataStorage::TagS''",
-"?destroy_TagS@f4m_142bfec20@@YAXXZ": "`dynamic atexit destructor for 'BSSegmentDataStorage::TagS''",
 "?init_ms_RTTI@f4m_142af5820@@YAXXZ": "`dynamic initializer for 'BSSegmentDataStorage::ms_RTTI''",
 "BSSegmentDataStorage_Restore": "?Restore@BSSegmentDataStorage@@SAXPEAVBSSubIndexTriShape@@@Z",
 "BSSegmentDataStorage_TagS": "?TagS@BSSegmentDataStorage@@0VBSFixedString@@B",

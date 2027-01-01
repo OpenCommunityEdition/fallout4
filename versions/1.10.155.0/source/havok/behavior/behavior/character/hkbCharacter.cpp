@@ -1,4 +1,6 @@
+#include "havok/behavior/behavior/world/hkbworldlistener.h"
 #include "havok/common/base/object/hkreferencedobject.h"
+#include "havok/source/behavior/behavior/behaviorgraph/hkbbehaviorgraph.h"
 #include "havok/source/behavior/behavior/character/hkbanimationbindingset.h"
 #include "havok/source/behavior/behavior/character/hkbcharacter.h"
 #include "havok/source/behavior/behavior/character/hkbcharacterdata.h"
@@ -15,6 +17,8 @@
 #include "havok/source/behavior/utilities/physics/hkbphysicsbasetypes.h"
 #include "havok/source/behavior/utilities/physics/interface/hkbragdollinterface.h"
 #include "havok/source/behavior/utilities/physics/interface/hkbspatialqueryinterface.h"
+#include "havok/source/common/base/container/array/hkarray.h"
+#include "havok/source/common/base/types/hkrefptr.h"
 
 void hkbCharacter::setWorld(hkbWorld *apHkbWorld) {
     m_world = apHkbWorld;
@@ -90,6 +94,16 @@ void hkbCharacter::optimizeCapabilities() {
     clearUnsupportedBits(m_effectiveCapabilities, true);
     if (iEffectiveCapabilities != m_effectiveCapabilities)
         refreshOutput();
+}
+
+void hkbCharacter::setBehavior(hkbBehaviorGraph *newBehavior) {
+    hkRefPtr<hkbBehaviorGraph> oldBehavior = m_behaviorGraph;
+    m_behaviorGraph = newBehavior;
+    if (m_world) {
+        for (int i = 0; i < m_world->getListeners().getSize(); ++i)
+            m_world->getListeners()[i]->characterBehaviorChangedCallback(this, oldBehavior.val());
+    }
+    refreshOutput();
 }
 
 void hkbCharacter::setRagdollInterface(hkbRagdollInterface *apHkbRagdollInterface) {

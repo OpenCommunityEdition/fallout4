@@ -1,3 +1,6 @@
+#include "bscore/memorycontexttracker.h"
+#include "bscore/memorydefs.h"
+#include "bssystem/bsfixedstring.h"
 #include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
@@ -6,6 +9,11 @@
 #include "gamebryo/corelibs/niparticle/nipsysmeshupdatemodifier.h"
 #include "gamebryo/corelibs/niparticle/nipsysmodifier.h"
 #include "gamebryo/corelibs/niparticle/nipsysrotationmodifier.h"
+
+#undef BS_FILE
+#define BS_FILE "BSPSysHavokUpdateModifier.cpp"
+
+BSFixedString BSPSysHavokUpdateModifier::HavokUpdateModTagS("BSPSysHavokUpdateModifier");
 
 BSPSysHavokUpdateModifier::BSPSysHavokUpdateModifier() : NiPSysMeshUpdateModifier(HavokUpdateModTagS.QString()),
                                                      pCollisionObjectHandler(0) {}
@@ -37,6 +45,11 @@ void BSPSysHavokUpdateModifier::ProcessClone(NiCloningProcess &arCloning) {
         spRotationModifier->ProcessClone(arCloning);
 }
 
+NiObject *BSPSysHavokUpdateModifier::CreateObject() {
+    AutoMemContext tempMemContext(MC_GB_PARTICLES, true, BS_FILE, 171);
+    return new BSPSysHavokUpdateModifier;
+}
+
 namespace CreateNS_BSPSysHavokUpdateModifier {
 
 NiObject *Create() {
@@ -66,6 +79,15 @@ bool BSPSysHavokUpdateModifier::RegisterStreamables(NiStream &arStream) {
 void BSPSysHavokUpdateModifier::SaveBinary(NiStream &arStream) {
     NiPSysMeshUpdateModifier::SaveBinary(arStream);
     arStream.SaveLinkID(spRotationModifier);
+}
+
+bool BSPSysHavokUpdateModifier::IsEqual(NiObject *apObject) {
+    bool bequal = NiPSysMeshUpdateModifier::IsEqual(apObject);
+    if (bequal)
+        bequal &= (!spRotationModifier && !static_cast<BSPSysHavokUpdateModifier *>(apObject)->spRotationModifier)
+            || (spRotationModifier && static_cast<BSPSysHavokUpdateModifier *>(apObject)->spRotationModifier
+            && spRotationModifier->IsEqual(static_cast<BSPSysHavokUpdateModifier *>(apObject)->spRotationModifier));
+    return bequal;
 }
 
 void BSPSysHavokUpdateModifier::PostLinkObject(NiStream &arStream) {

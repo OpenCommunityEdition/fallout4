@@ -234,42 +234,6 @@ void Owner141f8f4a0::Reset()
 }
 }   // namespace f4m_141f8f4a0
 
-// @f4 0x141f8f520
-// hclTransitionConstraintInstanceData::forceAnimate   hcltransitionconstraintsetcpu.cpp:62
-namespace f4m_141f8f530 {
-extern hkContainerHeapAllocator::Allocator hkContainerHeapAllocator_s_alloc; // hkContainerHeapAllocator::s_alloc
-
-class hclTransitionConstraintSet;
-
-class hclTransitionConstraintInstanceData : public hkReferencedObject
-{
-public:
-    enum State
-    {
-        ACTIVE_START,
-        ACTIVE_ANIMATE,
-        ACTIVE_FADE_IN,
-        ACTIVE_FADE_OUT
-    };
-
-    void forceAnimate();
-
-    hkArray<hkReal> m_maxDistance;
-    State m_state;
-    hkReal m_time;
-    const hclTransitionConstraintSet* m_owner;
-};
-
-// src: PC_PDB_2019 0x141f8f530
-void hclTransitionConstraintInstanceData::forceAnimate()
-{
-    const int numParticles = m_maxDistance.getSize();
-    m_state = ACTIVE_ANIMATE;
-    m_time = 0.0f;
-    m_maxDistance._setSize(hkContainerHeapAllocator_s_alloc, numParticles, 3.40282e+38f);
-}
-}   // namespace f4m_141f8f530
-
 // @f4 0x141f8f7a0
 // hclTransitionConstraintSet::apply   hcltransitionconstraintsetcpu.cpp:121
 namespace f4m_141f8f7b0 {

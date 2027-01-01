@@ -101,6 +101,7 @@ template unsigned int BSTArray<BSTEventSink<HUDRolloverIsCrime> *, BSTArrayHeapA
 template unsigned int BSTArray<BSTEventSink<BSTValueRequestEvent<HUDRolloverIsCrime>> *, BSTArrayHeapAllocator>::AddUninitialized();
 template void BSTArray<BSTEventSink<HUDRolloverIsCrime> *, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTArray<BSTEventSink<BSTValueRequestEvent<HUDRolloverIsCrime>> *, BSTArrayHeapAllocator>::Clear(bool);
+template BSTValueEventSink<HUDRolloverIsCrime>::BSTEventValueData BSTValueEventSink<HUDRolloverIsCrime>::CopyEventData(CopyEventDataAction);
 template BSTValueEventSink<PlayerCrosshairModeEvent>::BSTEventValueData BSTValueEventSink<PlayerCrosshairModeEvent>::CopyEventData() const;
 template void BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<HUDRolloverIsCrime>>::Destroy(BSTGlobalEvent::EventSource<HUDRolloverIsCrime> *);
 template void BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDRolloverIsCrime>>>::Destroy(BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDRolloverIsCrime>> *);

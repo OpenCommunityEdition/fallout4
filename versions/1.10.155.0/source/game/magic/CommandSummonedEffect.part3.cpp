@@ -61,18 +61,3 @@ void Object::CommandSummonedEffect_Start()
     }
 }
 }   // namespace f4m_140c58b00
-
-// @f4 0x142a94d70
-// `anonymous namespace'::`dynamic initializer for 'commandSummonedRegistrar''   commandsummonedeffect.cpp:61
-namespace f4m_142a94d80 {
-extern unsigned char DAT_145a6a050[];
-
-void CommandSummonedEffect_Instantiate();
-void CheckCommandSummonedTarget();
-void ActiveEffectFactory_AutoAERegistrar_ctor(void*, uint32_t, void (*)(), int, void (*)());
-
-void init_commandSummonedRegistrar()
-{
-    ActiveEffectFactory_AutoAERegistrar_ctor(DAT_145a6a050, 10, CommandSummonedEffect_Instantiate, 0, CheckCommandSummonedTarget);
-}
-}   // namespace f4m_142a94d80

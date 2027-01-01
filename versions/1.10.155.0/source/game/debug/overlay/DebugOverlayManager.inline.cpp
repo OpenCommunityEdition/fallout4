@@ -36,7 +36,10 @@ template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
 #ifdef BETAVERSION
-// template BSTSmartPointer<IDebugVariableCollection, ::BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<IDebugVariableCollection, ::BSTSmartPointerIntrusiveRefCount>::operator=<DebugOverlayVariableCollection>(BSTSmartPointer<DebugOverlayVariableCollection, ::BSTSmartPointerIntrusiveRefCount> const &);
+// template BSTSmartPointer<BSGUIOverlay, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(BSTSmartPointer<DebugOverlayVariableCollection, ::BSTSmartPointerIntrusiveRefCount> const &);
+#ifndef BETAVERSION
+template BSTSmartPointer<IDebugVariableCollection, ::BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<IDebugVariableCollection, ::BSTSmartPointerIntrusiveRefCount>::operator=<DebugOverlayVariableCollection>(BSTSmartPointer<DebugOverlayVariableCollection, ::BSTSmartPointerIntrusiveRefCount> const &);
+#endif
 #ifndef BETAVERSION
 template bool BSTSmartPointer<DebugOverlayVariableCollection, ::BSTSmartPointerIntrusiveRefCount>::operator==<DebugOverlayVariableCollection, ::BSTSmartPointerIntrusiveRefCount>(BSTSmartPointer<DebugOverlayVariableCollection, ::BSTSmartPointerIntrusiveRefCount> const &) const;
 #endif
@@ -58,6 +61,9 @@ template bool BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, BSTTupl
 #endif
 #ifndef BETAVERSION
 template void BSTArray<DebugOverlayVariableCollection::LineInfo *, BSTArrayHeapAllocator>::ConstructItems<DebugOverlayVariableCollection::LineInfo *const &>(unsigned int, unsigned int, DebugOverlayVariableCollection::LineInfo *const &);
+#endif
+#ifndef BETAVERSION
+template void BSTArray<BSTSmartPointer<DebugOverlayVariableCollection, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::ConstructItems<BSTSmartPointer<DebugOverlayVariableCollection, ::BSTSmartPointerIntrusiveRefCount> const &>(unsigned int, unsigned int, BSTSmartPointer<DebugOverlayVariableCollection, ::BSTSmartPointerIntrusiveRefCount> const &);
 #endif
 #ifndef BETAVERSION
 template unsigned int Find<BSGUIWidget *, ArrayEqualFunctor<BSGUIWidget *, BSGUIWidget *>, BSTArrayHeapAllocator, BSGUIWidget *>(BSTArray<BSGUIWidget *, BSTArrayHeapAllocator> const &, BSGUIWidget *const &, unsigned int, ArrayEqualFunctor<BSGUIWidget *, BSGUIWidget *> const &);
@@ -159,6 +165,12 @@ template BSTSingletonSDMBase<BSTSDMTraits<DebugOverlayManager, BSTSingletonSDMOp
 template BSTSingletonSDMOpStaticBuffer<DebugOverlayManager>::BSTSingletonSDMOpStaticBuffer();
 #endif
 #ifndef BETAVERSION
+template BSTSmartPointer<DebugOverlayVariableCollection, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(BSTSmartPointer<DebugOverlayVariableCollection, ::BSTSmartPointerIntrusiveRefCount> const &);
+#endif
+#ifndef BETAVERSION
+template BSTSmartPointer<DebugOverlayVariableCollection, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(DebugOverlayVariableCollection *);
+#endif
+#ifndef BETAVERSION
 template BSTStaticHashMap<BSFixedString, DebugVariableViewerFactory const *, 64, ::BSTScatterTableDefaultHashPolicy>::BSTStaticHashMap();
 #endif
 template BSTTuple<DebugVariableViewer *, BSFixedString>::BSTTuple(DebugVariableViewer *const &, BSFixedString const &);
@@ -202,9 +214,7 @@ template BSTScatterTable<BSFixedString, DebugVariableViewerFactory const *, ::BS
 #endif
 template BSTScatterTable<BSFixedString, BSTTuple<DebugVariableViewer *, BSFixedString>, ::BSTScatterTableDefaultKVStorage, ::BSTScatterTableDefaultHashPolicy, ::BSTScatterTableHeapAllocator, 8>::~BSTScatterTable();
 template BSTScatterTableBase<BSTScatterTableTraits<BSGUIWidget *, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSGUIWidget *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSGUIWidget *, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::~BSTScatterTableBase();
-#ifndef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, DebugVariableViewerFactory const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTStaticHashMapBase<BSFixedString, DebugVariableViewerFactory const *, 64, ::BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<BSFixedString, DebugVariableViewerFactory const *, ::BSTScatterTableDefaultKVStorage>>, 64>>::~BSTScatterTableBase();
-#endif
 template BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, BSTTuple<DebugVariableViewer *, BSFixedString>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BSTTuple<DebugVariableViewer *, BSFixedString>, ::BSTScatterTableDefaultKVStorage>>, 8>>::~BSTScatterTableBase();
 template BSTScatterTableDefaultHashPolicy<BSGUIWidget *>::~BSTScatterTableDefaultHashPolicy();
 template BSTScatterTableDefaultKVStorage<BSFixedString, DebugVariableViewerFactory const *>::~BSTScatterTableDefaultKVStorage();
@@ -222,6 +232,7 @@ template BSTSingletonImplicit<BSTFactoryManager<BSFixedString, DebugVariableView
 template BSTSingletonSDM<DebugOverlayManager, ::BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM();
 template BSTSingletonSDMBase<BSTSDMTraits<DebugOverlayManager, BSTSingletonSDMOpStaticBuffer<DebugOverlayManager>>>::~BSTSingletonSDMBase();
 template BSTSingletonSDMOpStaticBuffer<DebugOverlayManager>::~BSTSingletonSDMOpStaticBuffer();
+template BSTSmartPointer<DebugOverlayVariableCollection, ::BSTSmartPointerIntrusiveRefCount>::~BSTSmartPointer();
 template BSTStaticHashMap<BSFixedString, DebugVariableViewerFactory const *, 64, ::BSTScatterTableDefaultHashPolicy>::~BSTStaticHashMap();
 template BSTTuple<DebugVariableViewer *, BSFixedString>::~BSTTuple();
 template BSTStaticHashMapBase<BSFixedString, DebugVariableViewerFactory const *, 64, ::BSTScatterTableDefaultHashPolicy>::ScatterTableType<BSFixedString, DebugVariableViewerFactory const *>::~ScatterTableType();
@@ -247,8 +258,10 @@ template bool ArrayEqualFunctor<BSGUIWidget *, BSGUIWidget *>::operator()(BSGUIW
 template bool ArrayEqualFunctor<BSTSmartPointer<DebugOverlayVariableCollection, ::BSTSmartPointerIntrusiveRefCount>, BSTSmartPointer<DebugOverlayVariableCollection, ::BSTSmartPointerIntrusiveRefCount>>::operator()(BSTSmartPointer<DebugOverlayVariableCollection, ::BSTSmartPointerIntrusiveRefCount> const &, BSTSmartPointer<DebugOverlayVariableCollection, ::BSTSmartPointerIntrusiveRefCount> const &) const;
 template bool BSTScatterTableKernel<BSTScatterTableTraits<BSGUIWidget *, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSGUIWidget *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSGUIWidget *, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchFunctor::operator()(BSGUIWidget *const &, unsigned int const &) const;
 template bool BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, BSTTuple<DebugVariableViewer *, BSFixedString>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BSTTuple<DebugVariableViewer *, BSFixedString>, ::BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchFunctor::operator()(BSFixedString const &, BSTTuple<DebugVariableViewer *, BSFixedString> const &) const;
+template DebugOverlayVariableCollection * BSTSmartPointerIntrusiveRefCount<DebugOverlayVariableCollection>::Acquire(DebugOverlayVariableCollection *);
 template unsigned int BSTArray<DebugOverlayVariableCollection::LineInfo *, BSTArrayHeapAllocator>::Add(DebugOverlayVariableCollection::LineInfo *const &);
 template unsigned int BSTArray<IBSButtonBar::ButtonDefinition, BSTArrayHeapAllocator>::Add(IBSButtonBar::ButtonDefinition &&);
+template unsigned int BSTArray<BSTSmartPointer<DebugOverlayVariableCollection, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::Add(BSTSmartPointer<DebugOverlayVariableCollection, ::BSTSmartPointerIntrusiveRefCount> const &);
 template unsigned int BSTArray<DebugOverlayVariableCollection::LineInfo *, BSTArrayHeapAllocator>::AddUninitialized();
 template unsigned int BSTArray<BSTSmartPointer<DebugOverlayVariableCollection, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::AddUninitialized();
 template BSTScatterTableEntry<BSGUIWidget *, unsigned int, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSGUIWidget *, unsigned int, ::BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
@@ -256,6 +269,7 @@ template BSTScatterTableEntry<BSFixedString, BSTTuple<DebugVariableViewer *, BSF
 template BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, BSTTuple<DebugVariableViewer *, BSFixedString>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BSTTuple<DebugVariableViewer *, BSFixedString>, ::BSTScatterTableDefaultKVStorage>>, 8>>::Iterator BSTHashMapBase<BSTHashMapTraits<BSFixedString, BSTTuple<DebugVariableViewer *, BSFixedString>, BSTDefaultScatterTable<BSFixedString, BSTTuple<DebugVariableViewer *, BSFixedString>>>>::Begin();
 template BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, BSTTuple<DebugVariableViewer *, BSFixedString>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BSTTuple<DebugVariableViewer *, BSFixedString>, ::BSTScatterTableDefaultKVStorage>>, 8>>::Iterator BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, BSTTuple<DebugVariableViewer *, BSFixedString>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BSTTuple<DebugVariableViewer *, BSFixedString>, ::BSTScatterTableDefaultKVStorage>>, 8>>::BeginImpl();
 template void BSTArray<DebugOverlayVariableCollection::LineInfo *, BSTArrayHeapAllocator>::Clear(bool);
+template void BSTArray<BSTSmartPointer<DebugOverlayVariableCollection, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTHashMapBase<BSTHashMapTraits<BSFixedString, BSTTuple<DebugVariableViewer *, BSFixedString>, BSTDefaultScatterTable<BSFixedString, BSTTuple<DebugVariableViewer *, BSFixedString>>>>::Clear(bool);
 template void BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, BSTTuple<DebugVariableViewer *, BSFixedString>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BSTTuple<DebugVariableViewer *, BSFixedString>, ::BSTScatterTableDefaultKVStorage>>, 8>>::ClearImpl(bool);
 template void BSTScatterTableKernel<BSTScatterTableTraits<BSGUIWidget *, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSGUIWidget *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSGUIWidget *, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstructEntry(BSTScatterTableEntry<BSGUIWidget *, unsigned int, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<BSGUIWidget *, unsigned int, ::BSTScatterTableDefaultKVStorage> *, BSGUIWidget *const &, unsigned int const &);
@@ -267,6 +281,7 @@ template void BSTScatterTableKernel<BSTScatterTableTraits<BSGUIWidget *, unsigne
 template void BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, DebugVariableViewerFactory const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTStaticHashMapBase<BSFixedString, DebugVariableViewerFactory const *, 64, ::BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<BSFixedString, DebugVariableViewerFactory const *, ::BSTScatterTableDefaultKVStorage>>, 64>>::DestructEntry(BSTScatterTableEntry<BSFixedString, DebugVariableViewerFactory const *, ::BSTScatterTableDefaultKVStorage> *);
 template void BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, BSTTuple<DebugVariableViewer *, BSFixedString>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BSTTuple<DebugVariableViewer *, BSFixedString>, ::BSTScatterTableDefaultKVStorage>>, 8>>::DestructEntry(BSTScatterTableEntry<BSFixedString, BSTTuple<DebugVariableViewer *, BSFixedString>, ::BSTScatterTableDefaultKVStorage> *);
 template void BSTArray<DebugOverlayVariableCollection::LineInfo *, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
+template void BSTArray<BSTSmartPointer<DebugOverlayVariableCollection, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 template BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, BSTTuple<DebugVariableViewer *, BSFixedString>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BSTTuple<DebugVariableViewer *, BSFixedString>, ::BSTScatterTableDefaultKVStorage>>, 8>>::Iterator BSTHashMapBase<BSTHashMapTraits<BSFixedString, BSTTuple<DebugVariableViewer *, BSFixedString>, BSTDefaultScatterTable<BSFixedString, BSTTuple<DebugVariableViewer *, BSFixedString>>>>::End();
 template BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, BSTTuple<DebugVariableViewer *, BSFixedString>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BSTTuple<DebugVariableViewer *, BSFixedString>, ::BSTScatterTableDefaultKVStorage>>, 8>>::Iterator BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, BSTTuple<DebugVariableViewer *, BSFixedString>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BSTTuple<DebugVariableViewer *, BSFixedString>, ::BSTScatterTableDefaultKVStorage>>, 8>>::EndImpl();
 template bool BSTHashMapBase<BSTHashMapTraits<BSGUIWidget *, unsigned int, BSTDefaultScatterTable<BSGUIWidget *, unsigned int>>>::GetAt(BSGUIWidget *const &, unsigned int &) const;
@@ -326,9 +341,11 @@ template BSTTuple<DebugVariableViewer *, BSFixedString> const & BSTScatterTableE
 template IDebugVariableCollectionManager *& BSTSingletonExplicit<IDebugVariableCollectionManager>::QinstancePtr();
 template void BSTScatterTableBase<BSTScatterTableTraits<BSGUIWidget *, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSGUIWidget *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSGUIWidget *, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::Rehash();
 template void BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, BSTTuple<DebugVariableViewer *, BSFixedString>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BSTTuple<DebugVariableViewer *, BSFixedString>, ::BSTScatterTableDefaultKVStorage>>, 8>>::Rehash();
+template void BSTSmartPointerIntrusiveRefCount<DebugOverlayVariableCollection>::Release(DebugOverlayVariableCollection *);
 template void BSTSmartPointerIntrusiveRefCount<IDebugVariableCollection>::Release(IDebugVariableCollection *);
 template void BSTArray<DebugOverlayVariableCollection::LineInfo *, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 template void BSTArray<BSGUIWidget *, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
+template void BSTArray<BSTSmartPointer<DebugOverlayVariableCollection, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 template bool BSTHashMapBase<BSTHashMapTraits<BSGUIWidget *, unsigned int, BSTDefaultScatterTable<BSGUIWidget *, unsigned int>>>::Remove(BSGUIWidget *const &);
 template bool BSTHashMapBase<BSTHashMapTraits<BSFixedString, BSTTuple<DebugVariableViewer *, BSFixedString>, BSTDefaultScatterTable<BSFixedString, BSTTuple<DebugVariableViewer *, BSFixedString>>>>::Remove(BSFixedString const &);
 template bool BSTScatterTableKernel<BSTScatterTableTraits<BSGUIWidget *, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSGUIWidget *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSGUIWidget *, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::Remove(BSTScatterTableEntry<BSGUIWidget *, unsigned int, ::BSTScatterTableDefaultKVStorage> *, unsigned int, BSGUIWidget *const &);

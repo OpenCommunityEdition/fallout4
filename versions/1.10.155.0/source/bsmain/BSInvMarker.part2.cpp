@@ -6,133 +6,6 @@
 #include <intrin.h>
 #include "BSTArray.h"
 
-// @f4 0x141cfc750
-// InvMarkerData::LoadBinary   bsinvmarker.cpp:241
-namespace f4m_141cfc760 {
-class Stream_141cfc760
-{
-public:
-    virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
-    virtual uint64_t Write(const void* data, uint32_t size);
-
-    uint64_t position;      // 0x08
-};
-
-struct Context_141cfc760
-{
-    char pad[0x398];
-    Stream_141cfc760* stream;   // 0x398
-};
-
-struct Record_141cfc760
-{
-    uint32_t a;     // 0x00
-    uint16_t b;     // 0x04
-    uint16_t c;     // 0x06
-    uint16_t d;     // 0x08
-};
-
-void InvMarkerData_LoadBinary(Record_141cfc760* record, Context_141cfc760* context)
-{
-    Stream_141cfc760* s = context->stream;
-    s->position += s->Write(&record->b, 2);
-    s = context->stream;
-    s->position += s->Write(&record->c, 2);
-    s = context->stream;
-    s->position += s->Write(&record->d, 2);
-    s = context->stream;
-    s->position += s->Write(&record->a, 4);
-}
-}   // namespace f4m_141cfc760
-
-// @f4 0x141cfc800
-// InvMarkerData::SaveBinary   bsinvmarker.cpp:254
-namespace f4m_141cfc810 {
-// Binary input stream; Read returns the number of bytes read.
-class InputStream_141cfc810
-{
-public:
-    virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual size_t Read(void* buffer, size_t size);   // 0x30
-
-    uint64_t position;                                // 0x08
-};
-
-struct LoadStream_141cfc810
-{
-    char pad000[0x3A0];
-    InputStream_141cfc810* input;                     // 0x3A0
-
-    template <class T>
-    void LoadBinary(T& value)
-    {
-        InputStream_141cfc810* stream = input;
-        stream->position += stream->Read(&value, sizeof(T));
-    }
-};
-
-struct Record_141cfc810
-{
-    uint32_t value;      // 0x00
-    uint16_t first;      // 0x04
-    uint16_t second;     // 0x06
-    uint16_t third;      // 0x08
-};
-
-// Loads the record's fields from the stream (the three shorts first, then the value).
-void InvMarkerData_SaveBinary(Record_141cfc810* record, LoadStream_141cfc810* stream)
-{
-    stream->LoadBinary(record->first);
-    stream->LoadBinary(record->second);
-    stream->LoadBinary(record->third);
-    stream->LoadBinary(record->value);
-}
-}   // namespace f4m_141cfc810
-
-// @f4 0x141cfc8c0
-// BSInvMarker::CopyMembers   bsinvmarker.cpp:61
-namespace f4m_141cfc8d0 {
-struct InvMarkerData
-{
-    float yaw; // +0x0
-    uint16_t pitch; // +0x4
-    uint16_t roll; // +0x6
-    uint16_t zoom; // +0x8
-
-    InvMarkerData(const InvMarkerData& other)
-        : yaw(other.yaw), pitch(other.pitch), roll(other.roll), zoom(other.zoom)
-    {
-    }
-
-    InvMarkerData& operator=(const InvMarkerData& other)
-    {
-        yaw = other.yaw;
-        pitch = other.pitch;
-        roll = other.roll;
-        zoom = other.zoom;
-        return *this;
-    }
-};
-
-void NiExtraData_CopyMembers(void) throw();
-
-void BSInvMarker_CopyMembers(int64_t a1, int64_t a2)
-{
-    NiExtraData_CopyMembers();
-    InvMarkerData data = *(InvMarkerData*)((uint8_t*)a1 + 0x18);
-    *(InvMarkerData*)((uint8_t*)a2 + 0x18) = data;
-}
-}   // namespace f4m_141cfc8d0
-
 // @f4 0x141cfc910
 // BSInvMarker::LoadBinary   bsinvmarker.cpp:75
 namespace f4m_141cfc920 {
@@ -263,24 +136,6 @@ Marker_141cfca80* BSInvMarker_CreateObject()
 }
 }   // namespace f4m_141cfca80
 
-// @f4 0x142af58b0
-// `dynamic initializer for 'BSInvMarker::TagS''   bsinvmarker.cpp:28
-namespace f4m_142af58c0 {
-class BSFixedString;
-
-extern BSFixedString BSInvMarker_TagS;
-extern BSFixedString* BSFixedString_ctor(BSFixedString* string, const char* text);
-extern int atexit_f(void (*callback)());
-extern void destroy_TagS();
-
-// src: The initializer's string literal supplies the name.
-void InitializeINVFixedString()
-{
-    BSFixedString_ctor(&BSInvMarker_TagS, "INV");
-    atexit_f(destroy_TagS);
-}
-}   // namespace f4m_142af58c0
-
 // @f4 0x142af58e0
 // `dynamic initializer for 'BSInvMarker::ms_RTTI''   bsinvmarker.cpp:25
 namespace f4m_142af58f0 {
@@ -296,14 +151,3 @@ void init_ms_RTTI()
     NiRTTI_ctor(&BSInvMarker_ms_RTTI, "BSInvMarker", &NiExtraData_ms_RTTI);
 }
 }   // namespace f4m_142af58f0
-
-// @f4 0x142bfec20
-// `dynamic atexit destructor for 'BSInvMarker::TagS''
-namespace f4m_142bfec30 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char BSInvMarker_TagS;
-void BSFixedString_dtor(void *object);
-
-void destroy_TagS() { BSFixedString_dtor(&BSInvMarker_TagS); }
-}   // namespace f4m_142bfec30

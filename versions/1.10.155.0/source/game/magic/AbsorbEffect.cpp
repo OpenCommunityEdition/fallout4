@@ -4,11 +4,20 @@
 #include "game/ai/actor.h"
 #include "game/magic/absorbeffect.h"
 #include "game/magic/activeeffect.h"
+#include "game/magic/magictarget.h"
 #include "game/magic/valuemodifiereffect.h"
+#include "shared/magic/effectarchetype.h"
 #include "shared/magic/effectitem.h"
 #include "shared/magic/magicitem.h"
 
 extern __declspec(thread) MEM_CONTEXT etMemContextS;
+
+namespace {
+
+ActiveEffectFactory::AutoAERegistrar absorbRegistrar(EffectArchetypes::ABSORB, AbsorbEffect::Instantiate, 0,
+    ValueModifierEffect::CheckTarget);
+
+}  // namespace
 
 AbsorbEffect::AbsorbEffect(Actor *apCaster, MagicItem *apSpell, EffectItem *apEffect) : ValueModifierEffect(apCaster, apSpell, apEffect) {}
 

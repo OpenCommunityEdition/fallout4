@@ -2,18 +2,34 @@
 #include "bscore/memorydefs.h"
 #include "bscore/memorymanager.h"
 #include "gamebryo/corelibs/nianimation/niinterpolator.h"
+#include "gamebryo/corelibs/nianimation/niquattransform.h"
 #include "gamebryo/corelibs/nianimation/nisingleinterpcontroller.h"
 #include "gamebryo/corelibs/nianimation/nitransformcontroller.h"
+#include "gamebryo/corelibs/nianimation/nitransformdata.h"
+#include "gamebryo/corelibs/nianimation/nitransforminterpolator.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/niobjectnet.h"
+#include "gamebryo/corelibs/nimain/nipoint3.h"
+#include "gamebryo/corelibs/nimain/niquaternion.h"
 #include "gamebryo/corelibs/nimain/nirtti.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
+#include "gamebryo/corelibs/nimain/nitimecontroller.h"
 
+#undef BS_FILE
+#define BS_FILE "NiTransformController.cpp"
 extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 NiTransformController::NiTransformController() {
+}
+
+NiInterpolator *NiTransformController::CreatePoseInterpolator(unsigned short usIndex) {
+    NiAVObject *pkTarget = static_cast<NiAVObject *>(m_pkTarget);
+    NiQuaternion kRotate;
+    kRotate.FromRotation(pkTarget->GetRotate());
+    NiQuatTransform kTransform(pkTarget->GetTranslate(), kRotate, pkTarget->GetScale());
+    return new NiTransformInterpolator(kTransform);
 }
 
 bool NiTransformController::InterpTargetIsCorrectType(NiObjectNET *pkTarget) const {
@@ -52,6 +68,11 @@ NiObject *Create() {
 }
 
 }  // namespace CreateNS_NiTransformController
+
+NiObject *NiTransformController::CreateObject() {
+    AutoMemContext tempMemContext(MC_GB_ANIMATION, true, BS_FILE, 151);
+    return new NiTransformController;
+}
 
 void NiTransformController::LoadBinary(NiStream &kStream) {
     NiSingleInterpController::LoadBinary(kStream);

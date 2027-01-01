@@ -421,25 +421,6 @@ const hkbCharacterSetup* hkbProjectAssetManager::findCharacterSetup(const char* 
 }
 }   // namespace f4m_141991d30
 
-// @f4 0x141991d50
-// hkbProjectAssetManager::findBehavior   hkbprojectassetmanager.cpp:1062
-namespace f4m_141991d60 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x28];
-    unsigned char m28; // +0x28
-};
-
-void hkCachedHashMap_getWithDefault(void*, void*, int);
-
-void hkbProjectAssetManager_findBehavior(Object* apArg1, void* apArg2)
-{
-    hkCachedHashMap_getWithDefault(&apArg1->m28, apArg2, 0);
-}
-}   // namespace f4m_141991d60
-
 // @f4 0x141991d70
 // hkbProjectAssetManager::getDependentResources   hkbprojectassetmanager.cpp:1087
 namespace f4m_141991d80 {
@@ -1724,39 +1705,3 @@ void* target_141993c40(void* self, uint32_t flags) {
     return self;
 }
 }   // namespace f4m_141993c40
-
-// @f4 0x141993c80
-// hkbProjectAssetManager::`scalar deleting destructor'
-namespace f4m_141993c90 {
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
-extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" void hkbProjectAssetManager_dtor(void* self);
-
-struct Allocator {
-    virtual void v0();
-    virtual void v1();
-    virtual void Free(void* p, uint32_t size);
-};
-
-struct TlsBlock {
-    uint8_t unk00[0x58];
-    Allocator* alloc58;
-};
-
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
-};
-
-hkObj* target_141993c90(hkObj* self, uint32_t flags) {
-    hkbProjectAssetManager_dtor(self);
-    if (flags & 1) {
-        uint16_t sz = self->memSizeAndFlags;
-        uint32_t allocSize = (sz == 0xffff) ? 0xb0 : sz;
-        TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, allocSize);
-    }
-    return self;
-}
-}   // namespace f4m_141993c90

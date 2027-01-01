@@ -1,11 +1,7 @@
 {
 "2": {
-"?BSFogProperty_ctor@f4m_14289a6f0@@YAPEAXPEAUObject@1@@Z": "??0BSFogProperty@@QEAA@XZ",
 "?BSFogProperty_ms_RTTI@f4m_142b4f500@@3UTypeRegistration@1@A": "?ms_RTTI@BSFogProperty@@2VNiRTTI@@B",
-"?DAT_14309a8c8@f4m_14289a6f0@@3PAEA": "??_7BSFogProperty@@6B@",
-"?NiFogProperty_ctor@f4m_14289a6f0@@YAXPEAX@Z": "??0NiFogProperty@@QEAA@XZ",
 "?NiFogProperty_ms_RTTI@f4m_142b4f500@@3UTypeInfo@1@A": "?ms_RTTI@NiFogProperty@@2VNiRTTI@@B",
-"?NiPlane_ctor@f4m_14289a6f0@@YAXPEAX@Z": "??0NiPlane@@QEAA@XZ",
 "?NiRTTI_ctor@f4m_142b4f500@@YAXPEAUTypeRegistration@1@PEBDPEAUTypeInfo@1@@Z": "??0NiRTTI@@QEAA@PEBDPEBV0@@Z",
 "?init_ms_RTTI@f4m_142b4f500@@YAXXZ": "`dynamic initializer for 'BSFogProperty::ms_RTTI''"
 }

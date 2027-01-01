@@ -89,34 +89,3 @@ void* BGSDefaultObject_scalar_deleting_destructor(void* object, uint32_t flags)
     return object;
 }
 }   // namespace f4m_1402d2290
-
-// @f4 0x1429c0c70
-// `anonymous namespace'::`dynamic initializer for 'DOFactory''   bgsdefaultobject.cpp:42
-namespace f4m_1429c0c80 {
-extern unsigned char DAT_1436e0d18[];
-void IFormFactory_RegisterFormFactory(unsigned char, void*);
-void atexit_f(void (*)());
-void destroy_DOFactory();
-
-void init_DOFactory()
-{
-    IFormFactory_RegisterFormFactory(0x6f, DAT_1436e0d18);
-    atexit_f(destroy_DOFactory);
-}
-}   // namespace f4m_1429c0c80
-
-// @f4 0x142b62570
-// `anonymous namespace'::`dynamic atexit destructor for 'DOFactory''
-namespace f4m_142b62580 {
-extern unsigned char DAT_142c6d038[];
-extern void* DAT_1436e0d18;
-void IFormFactory_dtor(void*);
-void IFormFactory_UnregisterFormFactory(unsigned char);
-
-void destroy_DOFactory()
-{
-    DAT_1436e0d18 = DAT_142c6d038;
-    IFormFactory_UnregisterFormFactory(0x6f);
-    IFormFactory_dtor(&DAT_1436e0d18);
-}
-}   // namespace f4m_142b62580

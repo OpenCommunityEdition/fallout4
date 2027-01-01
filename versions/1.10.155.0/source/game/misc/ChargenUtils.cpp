@@ -27,6 +27,7 @@
 
 namespace BSRandom { float FloatNeg1To1(); }
 namespace { bool CopyNPCFaceDataToActor(Actor &, const TESNPC *); }
+namespace BSRandom { unsigned int UnsignedInt(unsigned int, unsigned int); }
 
 SettingT<INISettingCollection> uiMaxNumberFaceGenDetailsTextures("uiMaxNumberFaceGenDetailsTextures:FaceGen", 128u);
 
@@ -160,6 +161,29 @@ BGSHeadPart::HeadPartType BGSChargenUtils::GetHeadPartTypeFromFacialRegion(unsig
     if (pFacialBoneRegion)
         return pFacialBoneRegion->QAssociatedHeadPartType();
     return BGSHeadPart::HeadPartCount;
+}
+
+void BGSChargenUtils::RandomizeHead() {
+    unsigned int uiValue = HairColorsA.QSize() != 0 ? BSRandom::UnsignedInt(0, HairColorsA.QSize()) : -1;
+    if (uiValue < HairColorsA.QSize() && HairColorsA[uiValue]) {
+        pTargetNPC->SetHairColor(HairColorsA[uiValue]);
+        pTargetNPC->AddChange(2048);
+        bNeedsFullUpdate = true;
+    }
+    unsigned int uiValue2 = pComplexionsA->QSize() != 0 ? BSRandom::UnsignedInt(0, pComplexionsA->QSize()) : -1;
+    if (uiValue2 < pComplexionsA->QSize()) {
+        if ((*pComplexionsA)[uiValue2]) {
+            pTargetNPC->SetFaceDetails((*pComplexionsA)[uiValue2]);
+            bool bAddChange = pTargetNPC->AddChange(2048);
+            bNeedsFaceUpdate = true;
+        }
+    }
+    for (unsigned int i = 0; i < 10; ++i) {
+        if (BGSHeadPart::GetMustHeadPartBeUnique(static_cast<BGSHeadPart::HeadPartType>(i)))
+            SetHeadPart(static_cast<BGSHeadPart::HeadPartType>(i),
+                HeadPartsA[i].QSize() != 0 ? BSRandom::UnsignedInt(0, HeadPartsA[i].QSize()) : -1);
+    }
+    pTargetNPC->AddChange(2048);
 }
 
 float BGSChargenUtils::GetBodyMorphRegionValue(unsigned int auiIndex) const {

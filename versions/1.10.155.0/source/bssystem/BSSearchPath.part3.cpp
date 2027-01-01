@@ -28,14 +28,3 @@ bool BSSearchPath_GetNextSearchPath(Lookup_141b67250* lookup, char* destination)
     return true;
 }
 }   // namespace f4m_141b67250
-
-// @f4 0x141b67280
-// BSSearchPath::Access   bssearchpath.cpp:64
-namespace f4m_141b67290 {
-class BSSearchPath;
-
-bool BSSearchPath_Access(const BSSearchPath*)
-{
-    return true;
-}
-}   // namespace f4m_141b67290

@@ -3,6 +3,16 @@
 #include "havok/common/geometryutilities/mesh/memory/hkmemorymeshvertexbuffer.h"
 #include "havok/common/geometryutilities/mesh/utils/vertexbufferutil/hkmeshvertexbufferutil.h"
 
+hkMemoryMeshVertexBuffer::hkMemoryMeshVertexBuffer(const hkVertexFormat &format, int numVertices) : m_locked(false) {
+    setVertexFormat(format);
+    setNumVerticesAndZero(numVertices);
+    m_isBigEndian = false;
+}
+
+hkMemoryMeshVertexBuffer::hkMemoryMeshVertexBuffer() : m_locked(false), m_numVertices(0), m_isBigEndian(false), m_isSharable(true) {
+    m_vertexStride = 0;
+}
+
 hkMemoryMeshVertexBuffer::~hkMemoryMeshVertexBuffer() {}
 
 hkMeshVertexBuffer::LockResult hkMemoryMeshVertexBuffer::lock(const hkMeshVertexBuffer::LockInput &arLockInput,

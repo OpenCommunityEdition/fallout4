@@ -2,6 +2,7 @@
 #include "bscore/memorydefs.h"
 #include "bscore/memorymanager.h"
 #include "gamebryo/corelibs/nianimation/niboolinterpcontroller.h"
+#include "gamebryo/corelibs/nianimation/niinterpolator.h"
 #include "gamebryo/corelibs/nianimation/niviscontroller.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/nicloningprocess.h"
@@ -9,7 +10,10 @@
 #include "gamebryo/corelibs/nimain/niobjectnet.h"
 #include "gamebryo/corelibs/nimain/nirtti.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
+#include "gamebryo/corelibs/nimain/nitimecontroller.h"
 
+#undef BS_FILE
+#define BS_FILE "NiVisController.cpp"
 extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 NiVisController::NiVisController() {
@@ -47,6 +51,11 @@ NiObject *Create() {
 }
 
 }  // namespace CreateNS_NiVisController
+
+NiObject *NiVisController::CreateObject() {
+    AutoMemContext tempMemContext(MC_GB_ANIMATION, true, BS_FILE, 82);
+    return new NiVisController;
+}
 
 void NiVisController::LoadBinary(NiStream &kStream) {
     NiBoolInterpController::LoadBinary(kStream);

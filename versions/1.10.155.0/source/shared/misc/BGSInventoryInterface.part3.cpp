@@ -894,22 +894,6 @@ void* init_HandleManagerLock(void) {
 }
 }   // namespace f4m_1429aee80
 
-// @f4 0x1429aeec0
-// AgentLock::`dynamic initializer for 'cs''   bgsinventoryinterface.cpp:31
-namespace f4m_1429aeed0 {
-extern unsigned char AgentLock_cs[];
-extern unsigned char AgentLock_destroy_cs[];
-extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(void*);
-
-void atexit_f(void (*)());
-
-void AgentLock_init_cs()
-{
-    InitializeCriticalSection(&AgentLock_cs);
-    atexit_f((void (*)())&AgentLock_destroy_cs);
-}
-}   // namespace f4m_1429aeed0
-
 // @f4 0x142b59510
 // `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''
 namespace f4m_142b59520 {
@@ -943,16 +927,3 @@ void ReleaseObjectHandleTable_142b59520()
     } while (--remaining >= 0);
 }
 }   // namespace f4m_142b59520
-
-// @f4 0x142b595a0
-// AgentLock::`dynamic atexit destructor for 'cs''
-namespace f4m_142b595b0 {
-struct _RTL_CRITICAL_SECTION;
-extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(_RTL_CRITICAL_SECTION*);
-extern _RTL_CRITICAL_SECTION AgentLock_cs;
-
-void AgentLock_destroy_cs_2()
-{
-    DeleteCriticalSection(&AgentLock_cs);
-}
-}   // namespace f4m_142b595b0

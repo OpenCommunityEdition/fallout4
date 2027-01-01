@@ -14,7 +14,6 @@
 "?hkMatrix3f_add@@YAXPEAVhkMatrix3f@@AEBV1@@Z": "?add@hkMatrix3f@@QEAAXAEBV1@@Z"
 },
 "6": {
-"?DAT_143828480@f4m_1418711b0@@3T__m128@@A": "?g_vectorfConstants@@3QBT__m128@@B+0x30",
 "?DAT_143828480@f4m_141871240@@3T__m128@@B": "?g_vectorfConstants@@3QBT__m128@@B+0x30",
 "?fastRenormalizeBatch@hkQsTransformf@f4m_141871570@@SAXPEAV12@MI@Z": "?fastRenormalizeBatch@hkQsTransformf@@SAXPEAV1@MI@Z",
 "?fastRenormalizeQuaternionBatch@hkQsTransformf@f4m_141871570@@SAXPEAV12@I@Z": "?fastRenormalizeQuaternionBatch@hkQsTransformf@@SAXPEAV1@I@Z",
@@ -26,9 +25,7 @@
 "?hkQsTransformf_set4x4ColumnMajor@f4m_141871340@@YA_NPEAUDataBlock_141871340@1@PEAX@Z": "?set4x4ColumnMajor@hkQsTransformf@@QEAA_NPEBM@Z",
 "?hkQsTransformf_set@f4m_1418713a0@@YA_NPEAUDataBlock_1418713a0@1@PEAX@Z": "?set@hkQsTransformf@@QEAA_NAEBVhkMatrix4f@@@Z",
 "?hkQsTransformf_setFromTransform@f4m_141871230@@YAXXZ": "?setFromTransform@hkQsTransformf@@QEAAXAEBVhkTransformf@@@Z",
-"?hkQsTransformf_setFromTransformNoScale@f4m_1418711b0@@YAXPEAUOwner_1418711b0@1@PEBUSource_1418711b0@1@@Z": "?setFromTransformNoScale@hkQsTransformf@@QEAAXAEBVhkTransformf@@@Z",
 "?hkQsTransformf_setFromTransform_2@f4m_141871240@@YAXPEAXPEBM@Z": "?setFromTransform@hkQsTransformf@@QEAAXAEBVhkQTransformf@@@Z",
-"?hkQuaternionf_set@f4m_1418711b0@@YAXPEAX@Z": "?set@hkQuaternionf@@QEAAXAEBVhkRotationf@@@Z",
 "?isApproximatelyEqual@hkQsTransformf@f4m_141871470@@QEBA_NAEBV12@M@Z": "?isApproximatelyEqual@hkQsTransformf@@QEBA_NAEBV1@M@Z",
 "?isOk@hkQsTransformf@f4m_141871400@@QEBA_NM@Z": "?isOk@hkQsTransformf@@QEBA_NM@Z",
 "?isOk@hkQuaternionf@f4m_141871400@@QEBAIM@Z": "?isOk@hkQuaternionf@@QEBAIM@Z",

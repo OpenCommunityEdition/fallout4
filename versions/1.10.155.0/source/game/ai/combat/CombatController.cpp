@@ -1,4 +1,5 @@
 #include "bscore/bstarray.h"
+#include "bscore/bstarrayalg.h"
 #include "bsmain/bspointerhandle.h"
 #include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/xinisetting.h"
@@ -127,6 +128,12 @@ void CombatController::UpdateCombatArea() {
             area->Update();
     }
     UpdateActiveCombatArea();
+}
+
+void CombatController::RemoveDebugCombatArea() {
+    RemoveCombatArea(Find(CombatAreaArray, 0, 0, [](const NiPointer<CombatArea> &arspCombatArea, unsigned int) {
+        return !arspCombatArea->QOwner() && arspCombatArea->QPriority() == 5;
+    }));
 }
 
 bool CombatController::CheckMovement(const NiPoint3 &arLocation, float afRadius) const {

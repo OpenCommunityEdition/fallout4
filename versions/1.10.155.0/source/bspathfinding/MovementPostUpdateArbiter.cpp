@@ -7,7 +7,11 @@
 
 IMovementQueryDeltas::~IMovementQueryDeltas() {}
 
+const BSFixedString IMovementQueryDeltas::TypeString("IMovementQueryDeltas");
+
 IMovementDeltaStore::~IMovementDeltaStore() {}
+
+const BSFixedString IMovementDeltaStore::TypeString("IMovementDeltaStore");
 
 MovementPostUpdateArbiter::MovementPostUpdateArbiter() : LastDeltaRequested(NiPoint3::ZERO), bLastDeltaRequestedStored(false),
                                                      pRegisterInterface(0) {}

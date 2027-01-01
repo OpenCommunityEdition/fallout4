@@ -92,72 +92,6 @@ BSAssignVariablesModifier::BSAssignVariablesModifier(hkFinishLoadedObjectFlag aF
 }
 }   // namespace f4m_141f5cf00
 
-// @f4 0x141f5cf80
-// BSAssignVariablesModifier::activate   bsassignvariablesmodifier.cpp:148
-namespace f4m_141f5cf90 {
-void BSAssignVariablesModifier_activate(int64_t argument1)
-
-
-
-{
-
-  if (*(char *)(argument1 + 0x50) != '\0') {
-
-    *(uint32_t *)(argument1 + 0x58) = *(uint32_t *)(argument1 + 0x5c);
-
-    *(uint32_t *)(argument1 + 0x60) = *(uint32_t *)(argument1 + 100);
-
-    *(uint32_t *)(argument1 + 0x68) = *(uint32_t *)(argument1 + 0x6c);
-
-    *(uint32_t *)(argument1 + 0x70) = *(uint32_t *)(argument1 + 0x74);
-
-    *(uint32_t *)(argument1 + 0x78) = *(uint32_t *)(argument1 + 0x7c);
-
-    *(uint32_t *)(argument1 + 0x80) = *(uint32_t *)(argument1 + 0x84);
-
-    *(uint32_t *)(argument1 + 0x88) = *(uint32_t *)(argument1 + 0x8c);
-
-    *(uint32_t *)(argument1 + 0x90) = *(uint32_t *)(argument1 + 0x94);
-
-    *(uint32_t *)(argument1 + 0x98) = *(uint32_t *)(argument1 + 0x9c);
-
-    *(uint32_t *)(argument1 + 0xa0) = *(uint32_t *)(argument1 + 0xa4);
-
-    *(uint32_t *)(argument1 + 0xa8) = *(uint32_t *)(argument1 + 0xac);
-
-    *(uint32_t *)(argument1 + 0xb0) = *(uint32_t *)(argument1 + 0xb4);
-
-    *(uint32_t *)(argument1 + 0xb8) = *(uint32_t *)(argument1 + 0xbc);
-
-    *(uint32_t *)(argument1 + 0xc0) = *(uint32_t *)(argument1 + 0xc4);
-
-    *(uint32_t *)(argument1 + 200) = *(uint32_t *)(argument1 + 0xcc);
-
-    *(uint32_t *)(argument1 + 0xd0) = *(uint32_t *)(argument1 + 0xd4);
-
-    *(uint32_t *)(argument1 + 0xd8) = *(uint32_t *)(argument1 + 0xdc);
-
-    *(uint32_t *)(argument1 + 0xe0) = *(uint32_t *)(argument1 + 0xe4);
-
-    *(uint32_t *)(argument1 + 0xe8) = *(uint32_t *)(argument1 + 0xec);
-
-    *(uint32_t *)(argument1 + 0xf0) = *(uint32_t *)(argument1 + 0xf4);
-
-    *(uint32_t *)(argument1 + 0xf8) = *(uint32_t *)(argument1 + 0xfc);
-
-    *(uint32_t *)(argument1 + 0x100) = *(uint32_t *)(argument1 + 0x104);
-
-    *(uint32_t *)(argument1 + 0x108) = *(uint32_t *)(argument1 + 0x10c);
-
-    *(uint32_t *)(argument1 + 0x110) = *(uint32_t *)(argument1 + 0x114);
-
-  }
-
-  return;
-
-}
-}   // namespace f4m_141f5cf90
-
 // @f4 0x141f5d0a0
 // BSAssignVariablesModifier::BSAssignVariablesModifier   bsassignvariablesmodifier.cpp:136
 namespace f4m_141f5d0b0 {
@@ -223,4 +157,3 @@ uint64_t * BSAssignVariablesModifier_ctor_2(uint64_t *argument1,int64_t argument
   return argument1;
 }
 }   // namespace f4m_141f5d0b0
-

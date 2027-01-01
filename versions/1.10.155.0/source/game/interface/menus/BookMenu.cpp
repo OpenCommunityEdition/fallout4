@@ -33,6 +33,12 @@ SettingT<INISettingCollection> fBookMenuLightDimmerVal("fBookMenuLightDimmerVal:
 
 namespace {
 
+BSFixedString strOpen("Open");
+BSFixedString strClose("Close");
+BSFixedString strNext("PageForward");
+BSFixedString strPrevious("PageBack");
+BSFixedString strPageFlipping("bPageFlipping");
+
 LocationRotationInterpolator::LocationRotationInterpolator() {}
 
 void LocationRotationInterpolator::GetRotation(NiQuaternion &arRotation) {
@@ -42,6 +48,8 @@ void LocationRotationInterpolator::GetRotation(NiQuaternion &arRotation) {
 bool LocationRotationInterpolator::GetFinished() {
     return bFinished;
 }
+
+LocationRotationInterpolator BookMovement;
 
 }  // namespace
 

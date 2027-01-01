@@ -1311,62 +1311,6 @@ CacheWrapper::TEntry* CacheWrapper::AcquireImpl(
 } // namespace anon_1407b1b50
 }   // namespace f4m_1407b1b50
 
-// @f4 0x1407b3310
-// BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSDistantTreeBlock *,BSResource::EntryDBTraits<BGSBttDB::DBTrait   bstlocklessqueue.h:386
-namespace f4m_1407b3320 {
-struct _1407b3320_Entry {
-    int64_t f00;
-    int64_t f08;
-    uint64_t f10[6];
-    _1407b3320_Entry() : f00(-1), f08(-1) {
-        f10[0] = 0;
-        f10[1] = 0;
-        f10[2] = 0;
-        f10[3] = 0;
-        f10[4] = 0;
-        f10[5] = 0;
-    }
-};
-
-struct _1407b3320_Ring {
-    void* buf[2048];
-    volatile long f10000;
-    uint8_t pad0[0x7c];
-    volatile long f10080;
-    uint8_t pad1[0x7c];
-    volatile long f10100;
-    uint8_t pad2[0x7c];
-    volatile long f10180;
-    uint8_t pad3[0x7c];
-
-    _1407b3320_Ring() {
-        memset(buf, 0, sizeof(buf));
-        f10000 = 0;
-        f10100 = 0;
-        f10080 = 0;
-        f10180 = 0;
-    }
-};
-
-extern "C" void BSTLocklessQueue_PtrMultiProdCons_Add(_1407b3320_Ring* r, _1407b3320_Entry* e);
-
-struct LockFreeEntryMap_1407b3320 {
-    _1407b3320_Entry entries[1024];
-    _1407b3320_Ring ring1;
-    _1407b3320_Ring ring2;
-
-    LockFreeEntryMap_1407b3320();
-};
-
-// Initializes the lock-free entry map and enqueues all 1024 free entries.
-// src: reasoned name
-LockFreeEntryMap_1407b3320::LockFreeEntryMap_1407b3320() {
-    for (int i = 0; i < 1024; ++i) {
-        BSTLocklessQueue_PtrMultiProdCons_Add(&ring2, &entries[i]);
-    }
-}
-}   // namespace f4m_1407b3320
-
 // @f4 0x1407b35a0
 // BSResource::Streamer<BSResource::RHandleType<BSResource::Entry<BGSDistantTreeBlock *,BSResource::EntryDBTraits<BGSBttDB::DBTraits,BSResource::EntryDB<BGSBttDB::DBTraits> >::CArgs>,BSResource::EntryDB<   bsresourcestreamer.h:441
 namespace f4m_1407b35b0 {
@@ -2472,24 +2416,6 @@ HashKey_1407b7e80** BSResource_REntryCache_Search(HashTable* table, const HashKe
 }
 }   // namespace f4m_1407b7e80
 
-// @f4 0x142a67190
-// `dynamic initializer for 'BGSDistantTreeBlock::TreeTypes''   bgsdistanttreeblock.cpp:41
-namespace f4m_142a671a0 {
-extern unsigned char BGSDistantTreeBlock_TreeTypes[];
-extern unsigned char DAT_145a1cc00[];
-void BSTArrayBase_ctor(void*);
-void BSTArrayHeapAllocator_ctor(void*);
-void atexit_f(void (*)());
-void destroy_TreeTypes();
-
-void init_TreeTypes()
-{
-    BSTArrayHeapAllocator_ctor(BGSDistantTreeBlock_TreeTypes);
-    BSTArrayBase_ctor(DAT_145a1cc00);
-    atexit_f(destroy_TreeTypes);
-}
-}   // namespace f4m_142a671a0
-
 // @f4 0x142a671c0
 // `dynamic initializer for 'BGSDistantTreeBlock::spAtlasTexture''   bgsdistanttreeblock.cpp:37
 namespace f4m_142a671d0 {
@@ -2515,86 +2441,6 @@ void init_spSharedAlpha()
     atexit_f(destroy_spSharedAlpha);
 }
 }   // namespace f4m_142a671e0
-
-// @f4 0x142a671e0
-// BGSBttDB::`anonymous namespace'::`dynamic initializer for 'BttID''   bgsdistanttreeblock.cpp:669
-namespace f4m_142a671f0 {
-extern unsigned char DAT_145a1cc08[];
-void BSResource_ID_ctor(void*, const char*);
-
-void BGSBttDB_init_BttID()
-{
-    BSResource_ID_ctor(DAT_145a1cc08, ".btt");
-}
-}   // namespace f4m_142a671f0
-
-// @f4 0x142bbe8f0
-// `dynamic atexit destructor for 'BGSDistantTreeBlock::TreeTypes''
-namespace f4m_142bbe900 {
-struct Object;
-struct Object2;
-struct Object3;
-
-struct Object
-{
-    uint8_t pad0[0x20];
-    unsigned char m20; // +0x20
-};
-
-struct Object2
-{
-    Object3* m0; // +0x0
-};
-
-struct Object3
-{
-    virtual void vf0();
-    virtual void vf1();
-    int m8; // +0x8
-};
-
-
-extern Object* BGSDistantTreeBlock_TreeTypes;
-extern int DAT_145a1cc00;
-void BSTArrayBase_dtor(void*);
-void BSTArrayHeapAllocator_Deallocate(void*);
-void BSTArrayHeapAllocator_dtor(void*);
-
-void destroy_TreeTypes()
-{
-    Object2* value6 = (Object2*)BGSDistantTreeBlock_TreeTypes;
-    if (BGSDistantTreeBlock_TreeTypes != 0)
-    {
-        Object2* value5 = (Object2*)BGSDistantTreeBlock_TreeTypes;
-        if (DAT_145a1cc00 != 0)
-        {
-            int value = DAT_145a1cc00;
-            Object2* cur = (Object2*)&BGSDistantTreeBlock_TreeTypes->m20;
-            unsigned __int64 cur2 = (unsigned int)value;
-            do
-            {
-                if (cur->m0 != 0)
-                {
-                    Object3* value4 = cur->m0;
-                    long count0 = _InterlockedDecrement((long*)&cur->m0->m8);
-                    if (count0 == 0)
-                    {
-                        value4->vf1();
-                    }
-                }
-                cur = (Object2*)((uint8_t*)cur + 0x28);
-                cur2 = cur2 - 1;
-            } while ((cur2) != 0);
-            value5 = cur;
-        }
-        BSTArrayHeapAllocator_Deallocate(&BGSDistantTreeBlock_TreeTypes);
-        DAT_145a1cc00 = 0;
-        value6 = value5;
-    }
-    BSTArrayBase_dtor(&DAT_145a1cc00);
-    BSTArrayHeapAllocator_dtor(&BGSDistantTreeBlock_TreeTypes);
-}
-}   // namespace f4m_142bbe900
 
 // @f4 0x142bbe970
 // `dynamic atexit destructor for 'BGSDistantTreeBlock::spAtlasTexture''

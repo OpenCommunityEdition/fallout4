@@ -873,31 +873,3 @@ namespace
     }
 }
 }   // namespace f4m_14252dd20
-
-// @f4 0x142b3bba0
-// `anonymous namespace'::`dynamic initializer for 'fArccastAngleIncC''   bspathsmootherraycast.cpp:31
-namespace f4m_142b3bbb0 {
-extern float DEG_1_f;
-extern float DAT_142c494e8;
-extern float fArccastAngleIncC_f;
-
-void init_fArccastAngleIncC()
-{
-	fArccastAngleIncC_f = DAT_142c494e8 * DEG_1_f;
-}
-}   // namespace f4m_142b3bbb0
-
-// @f4 0x142b3bbc0
-// `anonymous namespace'::`dynamic initializer for 'uiArccastAngleCountC''   bspathsmootherraycast.cpp:34
-namespace f4m_142b3bbd0 {
-extern float TWOPI;
-extern float fArccastAngleIncC_f;
-extern unsigned int uiArccastAngleCountC_f;
-
-void init_uiArccastAngleCountC()
-{
-	unsigned __int64 v0 = (__int64)(TWOPI / fArccastAngleIncC_f);
-	float v1 = TWOPI / fArccastAngleIncC_f;
-	uiArccastAngleCountC_f = (unsigned int)(v0);
-}
-}   // namespace f4m_142b3bbd0

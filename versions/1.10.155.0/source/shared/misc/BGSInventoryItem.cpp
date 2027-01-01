@@ -6,6 +6,7 @@
 #include "bscore/bsreadwritelock.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstevent.h"
+#include "bscore/memorymanager.h"
 #include "bsmain/setting.h"
 #include "bssystem/bstsmartpointer.h"
 #include "game/savegame/buffers/bgsloadformbuffer.h"
@@ -36,6 +37,8 @@ namespace BGSInventoryItemEvent { namespace { BSTEventSource<Event> &QEventSourc
 #undef BS_FILE
 #define BS_FILE "..\\Shared\\misc\\BGSInventoryItem.cpp"
 extern SettingT<GameSettingCollection> sMissingName;
+
+BSCriticalSection BGSInventoryItem::InventoryCS;
 
 BGSInventoryItem::BGSInventoryItem(TESBoundObject *apObject, const BGSInventoryItem::Stack &arStack) : pObject(apObject) {
     arStack.MakeDeepCopy(spStackData);
@@ -174,6 +177,19 @@ const char *BGSInventoryItem::GetDisplayFullName(const ExtraDataList &auiStackID
     if (pValue && *pValue != 0)
         return pValue;
     return sMissingName.String();
+}
+
+void BGSInventoryItem::Stack::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
+    if (!spExtra)
+        spExtra = new ExtraDataList;
+    spExtra->LoadGame(apLoadGameBuffer);
+    apLoadGameBuffer->LoadDataEndian(&uiCount, 4, 4);
+    apLoadGameBuffer->LoadDataEndian(&usFlags, 2, 2);
+    ExtraOutfitItem *pOutfitItem = spExtra->GetOutfitItem();
+    if (pOutfitItem && !TESForm::GetFormByNumericID(pOutfitItem->iID)) {
+        spExtra->RemoveExtra(pOutfitItem, true);
+        --uiCount;
+    }
 }
 
 void BGSInventoryItem::FinishLoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {

@@ -628,74 +628,6 @@ uint64_t init_g_LockpickingMenuFactory()
 }
 }   // namespace f4m_142acd980
 
-// @f4 0x142acd9b0
-// `anonymous namespace'::`dynamic initializer for 'strDebugMode''   lockpickingmenu.cpp:130
-namespace f4m_142acd9c0 {
-class BSFixedString;
-
-extern BSFixedString strDebugMode_f;
-extern void BSFixedString_ctor(BSFixedString* value, const char* text);
-extern void destroy_strDebugMode();
-extern int atexit_f(void (*cleanup)());
-
-void init_strDebugMode()
-{
-    BSFixedString_ctor(&strDebugMode_f, "DebugMode");
-    atexit_f(destroy_strDebugMode);
-}
-}   // namespace f4m_142acd9c0
-
-// @f4 0x142acd9e0
-// `anonymous namespace'::`dynamic initializer for 'strForceLock''   lockpickingmenu.cpp:129
-namespace f4m_142acd9f0 {
-class BSFixedString;
-
-extern BSFixedString strForceLock_f;
-extern void BSFixedString_ctor(BSFixedString* value, const char* text);
-extern void destroy_strForceLock();
-extern int atexit_f(void (*cleanup)());
-
-void init_strForceLock()
-{
-    BSFixedString_ctor(&strForceLock_f, "ForceLock");
-    atexit_f(destroy_strForceLock);
-}
-}   // namespace f4m_142acd9f0
-
-// @f4 0x142acda10
-// `anonymous namespace'::`dynamic initializer for 'strRotateLock''   lockpickingmenu.cpp:128
-namespace f4m_142acda20 {
-class BSFixedString;
-
-extern BSFixedString strRotateLock_f;
-extern void BSFixedString_ctor(BSFixedString* value, const char* text);
-extern void destroy_strRotateLock();
-extern int atexit_f(void (*cleanup)());
-
-void init_strRotateLock()
-{
-    BSFixedString_ctor(&strRotateLock_f, "RotateLock");
-    atexit_f(destroy_strRotateLock);
-}
-}   // namespace f4m_142acda20
-
-// @f4 0x142acda40
-// `anonymous namespace'::`dynamic initializer for 'strRotatePick''   lockpickingmenu.cpp:127
-namespace f4m_142acda50 {
-class BSFixedString;
-
-extern BSFixedString strRotatePick_f;
-extern void BSFixedString_ctor(BSFixedString* value, const char* text);
-extern void destroy_strRotatePick();
-extern int atexit_f(void (*cleanup)());
-
-void init_strRotatePick()
-{
-    BSFixedString_ctor(&strRotatePick_f, "RotatePick");
-    atexit_f(destroy_strRotatePick);
-}
-}   // namespace f4m_142acda50
-
 // @f4 0x142bf4120
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSRes
 namespace f4m_142bf4130 {
@@ -750,25 +682,3 @@ void QEventSource_2_destroy_evtSource() {
     DestroyArray(&DAT_145adbf38);
 }
 }   // namespace f4m_142bf4150
-
-// @f4 0x142bf4770
-// `anonymous namespace'::`dynamic atexit destructor for 'strDebugMode''
-namespace f4m_142bf4780 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char strDebugMode_f;
-void BSFixedString_dtor(void *object);
-
-void destroy_strDebugMode() { BSFixedString_dtor(&strDebugMode_f); }
-}   // namespace f4m_142bf4780
-
-// @f4 0x142bf4780
-// `anonymous namespace'::`dynamic atexit destructor for 'strForceLock''
-namespace f4m_142bf4790 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char strForceLock_f;
-void BSFixedString_dtor(void *object);
-
-void destroy_strForceLock() { BSFixedString_dtor(&strForceLock_f); }
-}   // namespace f4m_142bf4790

@@ -15,12 +15,48 @@ namespace BSJobs { extern BSJobs::ThreadProperties DefaultThreadPropertiesA[32];
 extern bool bPrioritize;
 #undef BS_FILE
 #define BS_FILE "BSJobs.cpp"
+namespace BSJobs { extern BSThread::StackSize DefaultThreadStackSize; }
 
 #ifdef BETAVERSION
 extern bool bRecordLongJobTrace;
 #endif
 
 namespace BSJobs {
+
+ThreadProperties DefaultThreadPropertiesA[] = {
+    { DefaultThreadStackSize, 0, 0 },
+    { DefaultThreadStackSize, 0, 0 },
+    { DefaultThreadStackSize, 0, 0 },
+    { DefaultThreadStackSize, 0, 0 },
+    { DefaultThreadStackSize, 0, 0 },
+    { DefaultThreadStackSize, 0, 0 },
+    { BSThread::SS_32K, 0, 0 },
+    { BSThread::SS_32K, 0, 0 },
+    { BSThread::SS_32K, 0, 0 },
+    { BSThread::SS_32K, 0, 0 },
+    { BSThread::SS_32K, 0, 0 },
+    { BSThread::SS_32K, 0, 0 },
+    { BSThread::SS_32K, 0, 0 },
+    { BSThread::SS_32K, 0, 0 },
+    { BSThread::SS_32K, 0, 0 },
+    { BSThread::SS_32K, 0, 0 },
+    { BSThread::SS_32K, 0, 0 },
+    { BSThread::SS_32K, 0, 0 },
+    { BSThread::SS_32K, 0, 0 },
+    { BSThread::SS_32K, 0, 0 },
+    { BSThread::SS_32K, 0, 0 },
+    { BSThread::SS_32K, 0, 0 },
+    { BSThread::SS_32K, 0, 0 },
+    { BSThread::SS_32K, 0, 0 },
+    { BSThread::SS_32K, 0, 0 },
+    { BSThread::SS_32K, 0, 0 },
+    { BSThread::SS_32K, 0, 0 },
+    { BSThread::SS_32K, 0, 0 },
+    { BSThread::SS_32K, 0, 0 },
+    { BSThread::SS_32K, 0, 0 },
+    { BSThread::SS_32K, 0, 0 },
+    { BSThread::SS_32K, 0, 0 },
+};
 
 unsigned int CountSetBits(unsigned __int64 bitMask) {
     unsigned int bitSetCount = 0;
@@ -73,6 +109,44 @@ unsigned int JobListLocal::QNumJobLists() {
     return JobListA.QSize();
 }
 
+#ifdef BETAVERSION
+unsigned int JobListLocal::GetNumExecutedJobs() const {
+    return ThreadStats.uiNumExecutedJobs;
+}
+
+unsigned int JobListLocal::GetNumSyncs() const {
+    return ThreadStats.uiNumExecutedSyncs;
+}
+
+unsigned __int64 JobListLocal::GetSubmitTimeMicroSec() const {
+    return ThreadStats.ulSubmitTime;
+}
+
+unsigned __int64 JobListLocal::GetStartTimeMicroSec() const {
+    return ThreadStats.ulStartTime;
+}
+
+unsigned __int64 JobListLocal::GetFinishTimeMicroSec() const {
+    return ThreadStats.ulEndTime;
+}
+
+unsigned __int64 JobListLocal::GetWaitTimeMicroSec() const {
+    return ThreadStats.ulWaitTime;
+}
+
+unsigned __int64 JobListLocal::GetUnitProcessingTimeMicroSec(int aiUnit) const {
+    if (aiUnit >= 0 && static_cast<unsigned int>(aiUnit) < 32)
+        return ThreadStats.ulThreadExecTimeA[aiUnit];
+    return 0;
+}
+
+unsigned __int64 JobListLocal::GetUnitWastedTimeMicroSec(int aiUnit) const {
+    if (aiUnit >= 0 && static_cast<unsigned int>(aiUnit) < 32)
+        return ThreadStats.ulThreadTotalTimeA[aiUnit] - ThreadStats.ulThreadExecTimeA[aiUnit];
+    return 0;
+}
+#endif
+
 int JobListLocal::RunJobs(unsigned int auiThreadNum, ThreadJobListState &arState, bool abSingleJob) {
     return RunJobsInternal(auiThreadNum, arState, abSingleJob);
 }
@@ -87,6 +161,15 @@ void JobListLocal::SetStatic(bool abTF) {
 bool JobListLocal::QStatic() const {
     return ((Flags >> 4) & 1) != 0;
 }
+
+#ifdef BETAVERSION
+void JobListLocal::SetCheckSyncs(bool abTF) {
+    if (abTF)
+        Flags |= 0x20;
+    else
+        Flags &= ~0x20;
+}
+#endif
 
 bool JobListLocal::QDone() const {
     return ((Flags >> 1) & 1) != 0;
@@ -380,6 +463,13 @@ void BSJobs::JobList::Submit(BSJobs::JobList *apWaitForJobList, bool abSingleThr
 }
 
 namespace BSJobs {
+
+#ifdef BETAVERSION
+unsigned __int64 JobList::GetTotalWastedTimeMicroSec() const {
+    BSASSERT(2104, pJob != 0, "Null pJob");
+    return pJob->GetTotalWastedTimeMicroSec();
+}
+#endif
 
 void ShutdownSystem() {
     JobThread::ShutDown();

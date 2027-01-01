@@ -4,7 +4,6 @@
 "?DAT_142c68178@f4m_1419296e0@@3PAEA": "??_7hkGeometry@@6B@",
 "?DAT_142dd50d8@f4m_141929670@@3PAPEAXA": "??_7hkDisplayGeometry@@6B@",
 "?DAT_142dd52c8@f4m_141929670@@3PAPEAXA": "??_7hkDisplayAABB@@6B@",
-"?getWireframeGeometry@hkDisplayAABB@f4m_141929fc0@@UEAAXAEAV?$hkArrayBase@VhkVector4f@@@@AEAVhkMemoryAllocator@@@Z": "?getWireframeGeometry@hkDisplayAABB@@UEAAXAEAV?$hkArrayBase@VhkVector4f@@@@AEAVhkMemoryAllocator@@@Z",
 "?hkContainerHeapAllocator_s_alloc@f4m_1419296e0@@3PAEA": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
 "?hkDisplayAABB_buildGeometry@hkDisplayAABB@f4m_1419296e0@@QEAAXXZ": "?buildGeometry@hkDisplayAABB@@UEAAXXZ",
 "?hkMemoryRouter_s_memoryRouter@f4m_1419296e0@@3HA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",

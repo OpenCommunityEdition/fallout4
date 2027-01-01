@@ -13,6 +13,12 @@
 #define BS_FILE "Interface\\PipboyLogData.cpp"
 namespace TESObjectREFR_Events { void UnregisterForTrackedStatsEvent(BSTEventSink<TESTrackedStatsEvent> *); }
 
+const BSFixedString PipboyLogData::StatTypeNameKeySC("text");
+const BSFixedString PipboyLogData::StatArrayKeySC("statArray");
+const BSFixedString PipboyLogData::StatNameKeySC("text");
+const BSFixedString PipboyLogData::StatShowIfZeroKeySC("showIfZero");
+const BSFixedString PipboyLogData::StatValueKeySC("value");
+
 namespace HeroStats {
 
 void UpdateHeroStat(const BSFixedString &arId, int aiValue) {}

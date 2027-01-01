@@ -1,9 +1,16 @@
+#include "bscore/memorycontexttracker.h"
+#include "bscore/memorydefs.h"
+#include "bscore/memorymanager.h"
 #include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/niextradata.h"
 #include "gamebryo/corelibs/nimain/nifloatsextradata.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
+#include "gamebryo/corelibs/nisystem/nibinarystream.h"
 #include "gamebryo/corelibs/nisystem/nimemorydefines.h"
+
+#undef BS_FILE
+#define BS_FILE "NiFloatsExtraData.cpp"
 
 NiFloatsExtraData::NiFloatsExtraData(unsigned int uiSize, const float *pfValue) : m_pfValue(0) {
     SetArray(uiSize, pfValue);
@@ -36,6 +43,13 @@ float NiFloatsExtraData::GetValue(unsigned int uiIndex) const {
     return 0.0f;
 }
 
+NiObject *NiFloatsExtraData::CreateClone(NiCloningProcess &kCloning) {
+    AutoMemContext tempMemContext(MC_GB_EXTRADATA, true, BS_FILE, 87);
+    NiFloatsExtraData *pkObject = new NiFloatsExtraData;
+    CopyMembers(pkObject, kCloning);
+    return pkObject;
+}
+
 void NiFloatsExtraData::CopyMembers(NiFloatsExtraData *pDest, NiCloningProcess &kCloning) {
     NiExtraData::CopyMembers(pDest, kCloning);
     if (m_pfValue && m_uiSize) {
@@ -56,6 +70,22 @@ NiObject *Create() {
 }
 
 }  // namespace CreateNS_NiFloatsExtraData
+
+NiObject *NiFloatsExtraData::CreateObject() {
+    AutoMemContext tempMemContext(MC_GB_EXTRADATA, true, BS_FILE, 118);
+    return new NiFloatsExtraData;
+}
+
+void NiFloatsExtraData::LoadBinary(NiStream &kStream) {
+    NiExtraData::LoadBinary(kStream);
+    NiStreamLoadBinary(kStream, m_uiSize);
+    if (m_uiSize) {
+        m_pfValue = static_cast<float *>(_NiMalloc(static_cast<unsigned __int64>(m_uiSize) * 4));
+        NiStreamLoadBinary(kStream, m_pfValue, static_cast<unsigned __int64>(m_uiSize));
+    } else {
+        m_pfValue = 0;
+    }
+}
 
 void NiFloatsExtraData::LinkObject(NiStream &kStream) {
     NiExtraData::LinkObject(kStream);

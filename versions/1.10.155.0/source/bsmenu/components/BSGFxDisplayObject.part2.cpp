@@ -1,60 +1,6 @@
 #include "f4_common.h"
 #include <math.h>
 
-// @f4 0x14210dda0
-// BSGFxDisplayObjectScopedUpdate::SetX   bsgfxdisplayobject.cpp:252
-namespace f4m_14210ddb0 {
-extern float DAT_142c4caf0[4];
-
-struct Target
-{
-    uint8_t unknown000[0x10];
-    double value010;
-    uint8_t unknown018[0xd8];
-    double value0f0;
-    uint8_t unknown0f8[0xcc];
-    uint16_t flags1c4;
-};
-
-void BSGFxDisplayObjectScopedUpdate_SetX(Target* object, float input)
-{
-    float stored = (float)object->value010;
-    float difference = input - stored;
-    float magnitude = fabsf(difference);
-    if (magnitude > DAT_142c4caf0[0]) {
-        object->flags1c4 |= 1;
-        object->value0f0 = (double)input;
-    }
-}
-}   // namespace f4m_14210ddb0
-
-// @f4 0x14210dde0
-// BSGFxDisplayObjectScopedUpdate::SetY   bsgfxdisplayobject.cpp:266
-namespace f4m_14210ddf0 {
-struct Object
-{
-    uint8_t unknown000[0x18];
-    double unknown018;
-    uint8_t unknown020[0xd8];
-    double unknown0f8;
-    uint8_t unknown100[0xc4];
-    uint16_t unknown1c4;
-};
-
-extern float DAT_142c48f30[4];
-extern float DAT_142c4caf0[4];
-
-void BSGFxDisplayObjectScopedUpdate_SetY(Object* object, float value)
-{
-    float difference = value - (float)object->unknown018;
-    if (fabsf(difference) > DAT_142c4caf0[0])
-    {
-        object->unknown1c4 |= 2;
-        object->unknown0f8 = value;
-    }
-}
-}   // namespace f4m_14210ddf0
-
 // @f4 0x14210de60
 // BSGFxDisplayObjectScopedUpdate::SetXScale   bsgfxdisplayobject.cpp:294
 namespace f4m_14210de70 {

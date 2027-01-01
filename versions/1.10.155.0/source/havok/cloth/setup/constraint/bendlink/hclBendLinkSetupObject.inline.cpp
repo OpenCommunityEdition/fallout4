@@ -1,5 +1,6 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hclBendLinkSetupObject.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) hclConstraintSetSetupObject;
 class __declspec(dllexport) hclBendLinkConstraintSet;
 class __declspec(dllexport) hclBendLinkConstraintSetMx;
 class __declspec(dllexport) hclStandardLinkConstraintSet;

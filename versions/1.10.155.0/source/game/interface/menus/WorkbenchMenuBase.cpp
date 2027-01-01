@@ -34,6 +34,12 @@ SettingT<INISettingCollection> fExamineAnimTime("fExamineAnimTime:Interface", 12
 SettingT<INISettingCollection> fWorkbenchItemScreenScale("fWorkbenchItemScreenScale:Interface", 1.5f);
 SettingT<INISettingCollection> uModConsumptionSoundTime("uModConsumptionSoundTime:Interface", 250u);
 
+namespace {
+
+BSFixedString strWorkbenchItem3D("WorkbenchItem3D");
+
+}  // namespace
+
 void WorkbenchMenuBase::PreDisplay() {
     BSASSERT(175, IsMenuDisplayEnabled(), "IsMenuDisplayEnabled()");
     _3DModelManager.Display();
@@ -51,16 +57,7 @@ void WorkbenchMenuBase::MapCodeObjectFunctions() {
     MapCodeMethodToASFunction("OnAlternateButton", 8);
 }
 
-void WorkbenchMenuBase::OnMenuStackChanged(const BSFixedString &arTopMenuName, bool abPassesTopMenuTest) {
-    IMenu::OnMenuStackChanged(arTopMenuName, abPassesTopMenuTest);
-    Interface3D::Renderer *pByName = Interface3D::Renderer::GetByName(strWorkbenchItem3D);
-    if (pByName) {
-        if (IsMenuDisplayEnabled())
-            pByName->Enable(false);
-        else
-            pByName->Disable();
-    }
-}
+
 
 namespace {
 

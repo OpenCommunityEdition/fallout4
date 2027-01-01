@@ -3194,7 +3194,7 @@
         }
     },
     "BSMenu": {
-        "cflags": "original_game",
+        "cflags": "original_game_2",
         "part_cflags": "game",
         "progress_category": "BSMenu",
         "objects": {

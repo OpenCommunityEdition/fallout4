@@ -100,61 +100,6 @@ void* hkbnpCharacterProxyController_ctor(Object* apArg1, void* apArg2, Object2* 
 }
 }   // namespace f4m_1419bf8c0
 
-// @f4 0x1419bfcc0
-// hkbnpCharacterProxyController::getPosition   hkbnpcharacterproxycontroller.cpp:85
-namespace f4m_1419bfcd0 {
-struct Holder_1419bfcd0
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint8_t* unk50;      
-};
-
-struct Inner_1419bfcd0
-{
-    uint8_t unk00[0x70]; 
-    __m128 value;        
-};
-
-void hkbnpCharacterProxyController_getPosition(Holder_1419bfcd0* holder, __m128* out)
-{
-    Inner_1419bfcd0* inner = (Inner_1419bfcd0*)holder->unk50;
-    *out = inner->value;
-}
-}   // namespace f4m_1419bfcd0
-
-// @f4 0x1419bfd00
-// hkbnpCharacterProxyController::getLinearVelocity   hkbnpcharacterproxycontroller.cpp:96
-namespace f4m_1419bfd10 {
-struct Holder_1419bfd10
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint8_t* ptr;      
-};
-
-void hkbnpCharacterProxyController_getLinearVelocity(Holder_1419bfd10* holder, __m128* out)
-{
-    *out = *(__m128*)(holder->ptr + 0xa0);
-}
-}   // namespace f4m_1419bfd10
-
 // @f4 0x1419bfd20
 // hkbnpCharacterProxyController::checkSupport   hkbnpcharacterproxycontroller.cpp:102
 namespace f4m_1419bfd30 {
@@ -284,38 +229,6 @@ bool hkbnpCharacterProxyController_checkSupport(Context_1419bfd30* context, void
     return supported;
 }
 }   // namespace f4m_1419bfd30
-
-// @f4 0x1419bfe70
-// hkbnpCharacterProxyController::getBodyId   hkbnpcharacterproxycontroller.cpp:117
-namespace f4m_1419bfe80 {
-struct Object;
-struct Object2;
-struct Object3;
-
-struct Object
-{
-    uint8_t pad0[0x50];
-    Object2* m50; // +0x50
-};
-
-struct Object2
-{
-    uint8_t pad0[0x30];
-    int m30; // +0x30
-};
-
-struct Object3
-{
-    int m0; // +0x0
-};
-
-
-void* hkbnpCharacterProxyController_getBodyId(Object* apArg1, Object3* apArg2)
-{
-    apArg2->m0 = apArg1->m50->m30;
-    return apArg2;
-}
-}   // namespace f4m_1419bfe80
 
 // @f4 0x1419bfe90
 // hkStepInfo::hkStepInfo   hkstepinfo.h:18

@@ -208,32 +208,6 @@ int16_t hkaPartitionedAnimationUtility::getNumberOfBonesInPartitions() const
 }
 }   // namespace f4m_141989550
 
-// @f4 0x141989570
-// hkaPartitionedAnimationUtility::getNumMappedPartitionBones   hkapartitionedanimationutility.cpp:152
-namespace f4m_141989580 {
-struct Partition_141989580 {
-    char unk00[0xa];
-    short m_numBones;  // 0a
-    char unk0c[4];
-};
-
-struct Skeleton_141989580 {
-    char unk00[0x78];
-    Partition_141989580* m_partitions;  // 78 (an hkArray)
-};
-
-// src: PC_PDB_2019 0x141989580 (hkaPartitionedAnimationUtility::getNumMappedPartitionBones)
-// The total bone count of the skeleton B partitions that the given skeleton A partitions map to.
-short hkaPartitionedAnimationUtility_getNumMappedPartitionBones(const short* aToBPartitionMap, const short* partitionIndicesSkeletonA, int numPartitionIndicesSkeletonA, const Skeleton_141989580* skelB)
-{
-    short numBones = 0;
-    for (int i = 0; i < numPartitionIndicesSkeletonA; i++) {
-        numBones += skelB->m_partitions[aToBPartitionMap[partitionIndicesSkeletonA[i]]].m_numBones;
-    }
-    return numBones;
-}
-}   // namespace f4m_141989580
-
 // @f4 0x1419895d0
 // hkaPartitionedAnimationUtility::getMappedPartitionIndices   hkapartitionedanimationutility.cpp:168
 namespace f4m_1419895e0 {
@@ -687,46 +661,6 @@ void hkaPartitionedAnimationUtility::mapPartitionPoseToFullPoseWithWeights(const
     }
 }
 }   // namespace f4m_141989af0
-
-// @f4 0x141989bd0
-// hkaPartitionedAnimationUtility::hasValidPartitions   hkapartitionedanimationutility.cpp:291
-namespace f4m_141989be0 {
-struct ShortArrayOwner_141989be0
-{
-    char unk00[0x40];
-    int16_t* items;      
-    int32_t count;       
-};
-
-struct LimitOwner_141989be0
-{
-    char unk00[0x80];
-    int limit;           
-};
-
-bool hkaPartitionedAnimationUtility_hasValidPartitions(ShortArrayOwner_141989be0* owner, LimitOwner_141989be0* limitOwner)
-{
-    int64_t count = owner->count;
-    int limit = limitOwner->limit;
-    int64_t index = 0;
-
-    if (count <= 0)
-        return true;
-
-    int16_t* item = owner->items;
-    do {
-        int16_t value = *item;
-        if (value < 0)
-            return false;
-        if ((int)value >= limit)
-            return false;
-        ++index;
-        ++item;
-    } while (index < count);
-
-    return true;
-}
-}   // namespace f4m_141989be0
 
 // @f4 0x14198a340
 // hkaSkeleton::getPartitionIndexFromName   hkaskeleton.inl:85

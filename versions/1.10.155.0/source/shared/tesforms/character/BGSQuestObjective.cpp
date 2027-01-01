@@ -4,6 +4,7 @@
 #include "bscore/memorymanager.h"
 #include "shared/ai/tescondition.h"
 #include "shared/fileio/tesfile.h"
+#include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesformdef.h"
 #include "shared/misc/bgslocalizedstring.h"
 #include "shared/misc/xgamesetting.h"
@@ -53,6 +54,15 @@ void BGSQuestObjective::InitializeData() {
 
 void BGSQuestObjective::ClearData() {
     ClearTargetList();
+}
+
+void BGSQuestObjective::InitItem(TESQuest *apUser) {
+    if (!bInitialized) {
+        pOwnerQuest = apUser;
+        for (unsigned int i = 0; i < uiNumTargets; ++i)
+            pTargetsA[i]->InitItem(apUser);
+        bInitialized = true;
+    }
 }
 
 void BGSQuestObjective::Load(TESFile *apFile) {

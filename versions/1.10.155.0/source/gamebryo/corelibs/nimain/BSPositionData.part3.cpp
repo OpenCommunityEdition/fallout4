@@ -458,24 +458,6 @@ void BSPositionData::LoadData(NiStream& arStream, unsigned int auiSize)
 }
 }   // namespace f4m_141baaa40
 
-// @f4 0x142aeeef0
-// `dynamic initializer for 'BSPositionData::TagS''   bspositiondata.cpp:25
-namespace f4m_142aeef00 {
-class BSFixedString;
-
-extern BSFixedString BSPositionData_TagS;
-extern BSFixedString* BSFixedString_ctor(BSFixedString* string, const char* text);
-extern int atexit_f(void (*callback)());
-extern void destroy_TagS();
-
-// src: The initializer's string literal supplies the name.
-void InitializeBSPosDataFixedString()
-{
-    BSFixedString_ctor(&BSPositionData_TagS, "BSPosData");
-    atexit_f(destroy_TagS);
-}
-}   // namespace f4m_142aeef00
-
 // @f4 0x142aeef20
 // `dynamic initializer for 'BSPositionData::ms_RTTI''   bspositiondata.cpp:23
 namespace f4m_142aeef30 {
@@ -491,14 +473,3 @@ void init_ms_RTTI()
     NiRTTI_ctor(&BSPositionData_ms_RTTI, "BSPositionData", &NiExtraData_ms_RTTI);
 }
 }   // namespace f4m_142aeef30
-
-// @f4 0x142bfe040
-// `dynamic atexit destructor for 'BSPositionData::TagS''
-namespace f4m_142bfe050 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char BSPositionData_TagS;
-void BSFixedString_dtor(void *object);
-
-void destroy_TagS() { BSFixedString_dtor(&BSPositionData_TagS); }
-}   // namespace f4m_142bfe050

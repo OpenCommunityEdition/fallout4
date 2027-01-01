@@ -50,21 +50,6 @@ void* getVtablehkcdPlanarGeometryPrimitivesCollection28_f()
 }
 }   // namespace f4m_141de9980
 
-// @f4 0x142b01940
-// `dynamic initializer for 'hkcdPlanarGeometryPrimitivesCollection28Class''   hkcdplanargeometryprimitivescollectionreflection.cpp:65
-namespace f4m_142b01950 {
-extern unsigned char hkcdPlanarGeometryPrimitives_Collection_Members[];
-extern unsigned char hkReferencedObjectClass_f[];
-extern unsigned char hkcdPlanarGeometryPrimitivesCollection28Class_f[];
-
-void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, int);
-
-void init_hkcdPlanarGeometryPrimitivesCollection28Class()
-{
-    hkClass_ctor(hkcdPlanarGeometryPrimitivesCollection28Class_f, "hkcdPlanarGeometryPrimitivesCollection28", hkReferencedObjectClass_f, 3472, 0, 0, 0, 0, hkcdPlanarGeometryPrimitives_Collection_Members, 4, 0, 0, 0, 0);
-}
-}   // namespace f4m_142b01950
-
 // @f4 0x142b019b0
 // `dynamic initializer for 'hkcdPlanarGeometryPrimitivesCollection28TypeInfo''   hkcdplanargeometryprimitivescollectionreflection.cpp:103
 namespace f4m_142b019c0 {

@@ -7,9 +7,6 @@
 "?hkaDefaultAnimatedReferenceFrame_project@f4m_141f9e5d0@@YAXAEBUMotionExtractionOptions@hkaDefaultAnimatedReferenceFrame@1@AEBVhkQsTransformf@@AEBVhkVector4f@@AEAV5@@Z": "?project@hkaDefaultAnimatedReferenceFrame@@SAXAEBUMotionExtractionOptions@1@AEBVhkQsTransformf@@AEBVhkVector4f@@AEAV4@@Z",
 "?sampleReferenceFrame@f4m_141f9e5d0@@YA?AVhkQsTransformf@@MPEBV2@HM@Z": "?sampleReferenceFrame@@YA?AVhkQsTransformf@@MPEBV1@HM@Z"
 },
-"3": {
-"?getDeltaReferenceFrame@hkaDefaultAnimatedReferenceFrame@f4m_141f9eb50@@UEBAXMMHAEAVhkQsTransformf@@MM@Z": "?getDeltaReferenceFrame@hkaDefaultAnimatedReferenceFrame@@UEBAXMMHAEAVhkQsTransformf@@MM@Z"
-},
 "4": {
 "?project@hkaDefaultAnimatedReferenceFrame@f4m_141f9f2c0@@SAXAEBUMotionExtractionOptions@12@AEBVhkQsTransformf@@AEBVhkVector4f@@AEAV5@@Z": "?project@hkaDefaultAnimatedReferenceFrame@@SAXAEBUMotionExtractionOptions@1@AEBVhkQsTransformf@@AEBVhkVector4f@@AEAV4@@Z"
 },

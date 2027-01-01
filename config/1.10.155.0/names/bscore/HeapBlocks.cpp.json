@@ -17,7 +17,6 @@
 "?RebalanceAfterRemove_f@f4m_141b1f780@@YA_NPEAPEAUFreeTreeNode@1@AEAPEAU21@1@Z": "??$RebalanceAfterRemove@ULeftRight@?A0x526e74bc@@@?A0x526e74bc@@YA_NAEAPEAVHeapBlockFreeHead@@00@Z",
 "?ReplaceTreeNode_f@f4m_141b1f780@@YAXPEAPEAUFreeTreeNode@1@PEAU21@1@Z": "?ReplaceTreeNode@?A0x526e74bc@@YAXAEAPEAVHeapBlockFreeHead@@PEAV2@PEAVHeapBlock@@@Z",
 "?ReplaceTreeNode_f@f4m_141b1fa70@@YAXPEAUTree_141b1fa70@1@PEAUNode_141b1fa70@1@1@Z": "?ReplaceTreeNode@?A0x526e74bc@@YAXAEAPEAVHeapBlockFreeHead@@PEAV2@PEAVHeapBlock@@@Z",
-"?TreeInsert@HeapBlockFreeHead@f4m_141b1f650@@SAXAEAPEAV12@PEAVHeapBlock@2@@Z": "?TreeInsert@HeapBlockFreeHead@@SAXAEAPEAV1@PEAVHeapBlock@@@Z",
-"?TreeSearch@HeapBlockFreeHead@f4m_141b1f9f0@@SAPEAV12@PEAV12@_K@Z": "?TreeSearch@HeapBlockFreeHead@@SAPEAV1@PEAV1@_K@Z"
+"?TreeInsert@HeapBlockFreeHead@f4m_141b1f650@@SAXAEAPEAV12@PEAVHeapBlock@2@@Z": "?TreeInsert@HeapBlockFreeHead@@SAXAEAPEAV1@PEAVHeapBlock@@@Z"
 }
 }

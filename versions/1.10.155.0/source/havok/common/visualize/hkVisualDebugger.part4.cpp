@@ -114,36 +114,6 @@ LAB_1419c56ce:
 }
 }   // namespace f4m_1419c5450
 
-// @f4 0x1419c56f0
-// hkVisualDebugger::endCapture   hkvisualdebugger.cpp:227
-namespace f4m_1419c5700 {
-struct Slot_1419c5700 {
-    void* unk00;
-    void* unk08;
-};
-
-struct Container_1419c5700 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    Slot_1419c5700* slots;
-    uint32_t count;
-};
-
-void hkVisualDebugger_deleteClient(Container_1419c5700* container, int index);
-
-void hkVisualDebugger_endCapture(Container_1419c5700* container)
-{
-    int index = static_cast<int>(container->count) - 1;
-    for (; index >= 0; --index)
-    {
-        if (container->slots[index].unk00 == 0)
-            hkVisualDebugger_deleteClient(container, index);
-    }
-}
-}   // namespace f4m_1419c5700
-
 // @f4 0x1419c5750
 // hkVisualDebugger::shutdown   hkvisualdebugger.cpp:76
 namespace f4m_1419c5760 {
@@ -228,60 +198,6 @@ void hkVisualDebugger::shutdown()
     hkSingleton_s_instance->vf11();
 }
 }   // namespace f4m_1419c5760
-
-// @f4 0x1419c5870
-// hkVisualDebugger::clearDefaultAndRequiredProcesses   hkvisualdebugger.cpp:382
-namespace f4m_1419c5880 {
-class hkStringPtr {
-public:
-    ~hkStringPtr();
-    const char* m_stringAndFlag;
-};
-
-template <typename T>
-class hkArray {
-public:
-    static void destruct(T* p, int n) {
-        for (int i = n - 1; i >= 0; --i)
-            p[i].~T();
-    }
-    void clear() {
-        destruct(m_data, m_size);
-        m_size = 0;
-    }
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-class hkVisualDebugger {
-public:
-    void clearDefaultAndRequiredProcesses();
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
-    hkArray<hkStringPtr> m_defaultProcesses;    // 78
-    hkArray<hkStringPtr> m_requiredProcesses;   // 88
-};
-
-// src: PC_PDB_2019 0x1419c5880
-void hkVisualDebugger::clearDefaultAndRequiredProcesses() {
-    m_defaultProcesses.clear();
-    m_requiredProcesses.clear();
-}
-}   // namespace f4m_1419c5880
 
 // @f4 0x1419c5900
 // hkVisualDebugger::addDefaultProcess   hkvisualdebugger.cpp:388

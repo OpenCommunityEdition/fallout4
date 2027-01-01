@@ -22,9 +22,6 @@
 "?Update@SkyObject@f4m_140644bd0@@UEAAXPEAVSky@2@M@Z": "?Update@SkyObject@@UEAAXPEAVSky@@M@Z"
 },
 "4": {
-"?Atmosphere_dtor@f4m_140644920@@YAXPEAUAtmosphere@1@@Z": "??1Atmosphere@@UEAA@XZ",
-"?DAT_142cbf5b8@f4m_140644920@@3PAEA": "??_7Atmosphere@@6B@",
-"?SkyObject_dtor@f4m_140644920@@YAXPEAX@Z": "??1SkyObject@@UEAA@XZ",
 "?atexit_f@f4m_1429da0e0@@YAPEAXPEAX@Z": "atexit",
 "?atexit_f@f4m_1429da0f0@@YAPEAXPEAX@Z": "atexit",
 "?destroy_MaxKeyValue_10@f4m_142b70880@@YAXXZ": "`dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTraits> >::CArgs>,BSResource::EntryDB<BSModelDB::DBTraits> >,4096>::MaxKeyValue''",

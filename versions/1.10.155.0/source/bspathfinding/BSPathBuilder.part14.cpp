@@ -2408,34 +2408,6 @@ uint32_t EntryCollection::BSPathingSolution_GetVirtualPathingNodeIndex(const Col
 }
 }   // namespace f4m_142529a60
 
-// @f4 0x142529aa0
-// BSVirtualPathingNode::HasActualLocation   bsvirtualpathingnode.h:142
-namespace f4m_142529ab0 {
-struct Object_142529ab0
-{
-    uint32_t BSVirtualPathingNode_HasActualLocation() const;
-
-    uint8_t unk00[0x2B];
-    uint8_t unkBits : 1; // 0x2B
-    uint8_t flag : 1;    // bit 1
-};
-
-// Returns flag bit 1.
-uint32_t Object_142529ab0::BSVirtualPathingNode_HasActualLocation() const
-{
-    return flag;
-}
-}   // namespace f4m_142529ab0
-
-// @f4 0x142529ab0
-// BSVirtualPathingNode::HasNavMesh   bsvirtualpathingnode.h:135
-namespace f4m_142529ac0 {
-// src: REASONED returns the field with the observed unsigned shift or mask applied.
-uint32_t MaskByteAt2BBy1(const uint8_t* fields) {
-    return static_cast<uint32_t>(fields[43]) & 0x1;
-}
-}   // namespace f4m_142529ac0
-
 // @f4 0x142529ac0
 // BSNavmeshInfo::HasPrefferedConnections   bsnavmeshinfo.h:157
 namespace f4m_142529ad0 {

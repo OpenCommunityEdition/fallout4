@@ -14,7 +14,6 @@ class __declspec(dllexport) ShadowSceneNode;
 class __declspec(dllexport) BSPortalGraphEntry;
 class __declspec(dllexport) TESObjectCELL;
 class __declspec(dllexport) BSWaterShaderProperty;
-class __declspec(dllexport) Sky;
 class __declspec(dllexport) TESWaterNormals;
 class __declspec(dllexport) NiCamera;
 class __declspec(dllexport) TESWaterSystem;
@@ -64,7 +63,6 @@ class __declspec(dllexport) BSSpinLock;
 #include "bsshader/visibility/bsvisdb.h"
 #include "bssystem/bstsmartpointer.h"
 #include "game/ai/actor.h"
-#include "game/magic/referenceeffect.h"
 #include "game/misc/main.h"
 #include "gamebryo/corelibs/nianimation/nianimation.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
@@ -84,7 +82,12 @@ class __declspec(dllexport) BSSpinLock;
 #include "gamebryo/corelibs/nimain/nitpointerlistbase.h"
 #include "gamebryo/corelibs/nimain/nitpointermap.h"
 #include "gamebryo/gamebryoenums.h"
+#include "havok/common/base/math/matrix/hktransformf.h"
+#include "havok/source/physics/physics/collide/query/collector/hknpcollisionquerycollector.h"
 #include "havok/source/physics/physics/collide/query/dispatcher/hknpcollisionquerydispatcher.h"
+#include "havok/source/physics/physics/collide/query/hknpcollisionquery.h"
+#include "havok/source/physics/physics/collide/shape/hknpshape.h"
+#include "havok/source/physics/physics/hknptypes.h"
 #include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
 #include "shared/sky/sky.h"
 #include "shared/tesforms/world/tesobjectcell.h"
@@ -116,6 +119,10 @@ Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator 
 __m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
 __m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
 __m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
+template struct Emit<void (*)(hknpCollisionQueryContext *, const hknpClosestPointsQuery &, const hknpShapeQueryInfo &, const hknpShape *, const hknpQueryFilterData &, const hknpShapeQueryInfo &, const hkTransformf &, bool, hknpCollisionQueryCollector *), &notImplementedClosestPoints>;
+template struct Emit<void (*)(hknpCollisionQueryContext *, const hknpClosestPointsQuery &, const hknpShapeQueryInfo &, const hknpShape *, const hknpQueryFilterData &, const hknpShapeQueryInfo &, const hkTransformf &, bool, hknpCollisionQueryCollector *), &nopClosestPoints>;
+template struct Emit<void (*)(hknpCollisionQueryContext *, const hknpShapeCastQuery &, const hknpShapeQueryInfo &, const hknpShape *, const hknpQueryFilterData &, const hknpShapeQueryInfo &, const hkTransformf &, bool, hknpCollisionQueryCollector *, hknpCollisionQueryCollector *), &notImplementedShapeCast>;
+template struct Emit<void (*)(hknpCollisionQueryContext *, const hknpShapeCastQuery &, const hknpShapeQueryInfo &, const hknpShape *, const hknpQueryFilterData &, const hknpShapeQueryInfo &, const hkTransformf &, bool, hknpCollisionQueryCollector *, hknpCollisionQueryCollector *), &nopShapeCast>;
 template unsigned int BSTArray<NiPointer<TESWaterObject>, BSTArrayHeapAllocator>::Add<TESWaterObject *>(TESWaterObject *);
 template void BSTArray<NiPointer<BSMultiBoundAABB>, BSTArrayHeapAllocator>::ConstructItems<NiPointer<BSMultiBoundAABB> const &>(unsigned int, unsigned int, NiPointer<BSMultiBoundAABB> const &);
 template void BSTArray<NiPointer<TESWaterDisplacement>, BSTArrayHeapAllocator>::ConstructItems<NiPointer<TESWaterDisplacement> const &>(unsigned int, unsigned int, NiPointer<TESWaterDisplacement> const &);
@@ -236,6 +243,7 @@ template NiPointer<TESWaterReflections> const & BSTArray<NiPointer<TESWaterRefle
 template bool NiTMapBase<NiTPointerAllocator<unsigned __int64>, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, WadingWaterData *>::GetAt(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, WadingWaterData *&) const;
 template void * NiTMapBase<NiTPointerAllocator<unsigned __int64>, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, WadingWaterData *>::GetFirstPos() const;
 template void NiTMapBase<NiTPointerAllocator<unsigned __int64>, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, WadingWaterData *>::GetNext(void *&, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> &, WadingWaterData *&) const;
+template struct Emit<const NiColor & (Sky::*)() const, &Sky::GetWaterMultiplierColor>;
 template void BSTSingletonSDM<BGSWaterAudio, ::BSTSingletonSDMOpStaticBuffer>::InitSDM();
 template void BSTSingletonSDMBase<BSTSDMTraits<BGSWaterAudio, BSTSingletonSDMOpStaticBuffer<BGSWaterAudio>>>::InitSDM();
 template bool NiTMapBase<NiTPointerAllocator<unsigned __int64>, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, WadingWaterData *>::IsKeysEqual(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>) const;
@@ -281,5 +289,4 @@ template bool BSTArray<NiPointer<BSMultiBoundAABB>, BSTArrayHeapAllocator>::Appe
 template BSGeometry * NiAssertCastHelper<BSGeometry, NiAVObject>(NiAVObject *);
 template NiGeometry * NiAssertCastHelper<NiGeometry, NiAVObject>(NiAVObject *);
 template NiPointer<TESWaterObject> const & BSTArray<NiPointer<TESWaterObject>, BSTArrayHeapAllocator>::operator[](unsigned int) const;
-template struct Emit<const NiColor & (Sky::*)() const, &Sky::GetWaterMultiplierColor>;
 #endif

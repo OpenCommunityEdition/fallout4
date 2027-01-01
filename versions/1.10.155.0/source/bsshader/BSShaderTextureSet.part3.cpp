@@ -279,66 +279,6 @@ void BSShaderTextureSet::GetTexture(BSShaderProperty::TextureTypeEnum aiType, Ni
 }
 }   // namespace f4m_1427bd2f0
 
-// @f4 0x1427bd3b0
-// BSShaderTextureSet::SetTextureFilename   bsshadertextureset.cpp:240
-namespace f4m_1427bd3c0 {
-struct FixedTexturePath
-{
-    const char* text;
-};
-
-struct ShaderTextureSet
-{
-    void* dispatch;
-    uint64_t referenceState;
-    FixedTexturePath paths[8];
-
-    void BSShaderTextureSet_SetTextureFilename(int32_t slot, const char* path);
-};
-
-extern FixedTexturePath DAT_1458d4170;
-extern uint32_t DAT_1458d4178;
-
-void BSFixedString_ctor(FixedTexturePath* path, const char* text);
-void BSFixedString_op_shift_left(FixedTexturePath* path, const char* text);
-void BSFixedString_op_assign(FixedTexturePath* path, const FixedTexturePath* source);
-void QEmptyString_2_destroy_empty();
-void atexit_f(void (*cleanup)());
-
-void ShaderTextureSet::BSShaderTextureSet_SetTextureFilename(int32_t slot, const char* path)
-{
-    if (path && *path)
-        return BSFixedString_op_shift_left(&paths[slot], path);
-
-    if (!(DAT_1458d4178 & 1))
-    {
-        DAT_1458d4178 |= 1;
-        BSFixedString_ctor(&DAT_1458d4170, "");
-        atexit_f(QEmptyString_2_destroy_empty);
-    }
-    return BSFixedString_op_assign(&paths[slot], &DAT_1458d4170);
-}
-}   // namespace f4m_1427bd3c0
-
-// @f4 0x1427bd440
-// BSShaderTextureSet::CopyTextureFileNames   bsshadertextureset.cpp:253
-namespace f4m_1427bd450 {
-// Refcounted slot assignment: *dst = *src (src: callee at 0x141b41ed0).
-void BSFixedString_op_assign(void** dst, void** src);
-
-struct TargetData {
-    uint64_t m_header[2];
-    void* m_slots[10];
-};
-
-void BSShaderTextureSet_CopyTextureFileNames(TargetData* self, TargetData* other)
-{
-    for (int i = 0; i < 10; ++i) {
-        BSFixedString_op_assign(&self->m_slots[i], &other->m_slots[i]);
-    }
-}
-}   // namespace f4m_1427bd450
-
 // @f4 0x142b49ba0
 // `dynamic initializer for 'BSShaderTextureSet::ms_RTTI''   bsshadertextureset.cpp:141
 namespace f4m_142b49bb0 {

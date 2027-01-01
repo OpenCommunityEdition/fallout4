@@ -73,3 +73,35 @@ void TESGrass::InitializeData() {
     Data.cFlags = 0;
     Data.fWavePeriod = 10.0f;
 }
+
+void TESGrass::GetTextForWaterState(TESGrass::GRASS_WATER_STATE aState, BSString &aOutString) {
+    switch (aState) {
+    case GWS_ABOVE_ONLY_ATLEAST:
+        aOutString = "Above - At Least";
+        break;
+    case GWS_ABOVE_ONLY_ATMOST:
+        aOutString = "Above - At Most";
+        break;
+    case GWS_BELOW_ONLY_ATLEAST:
+        aOutString = "Below - At Least";
+        break;
+    case GWS_BELOW_ONLY_ATMOST:
+        aOutString = "Below - At Most";
+        break;
+    case GWS_BOTH_ATLEAST:
+        aOutString = "Either - At Least";
+        break;
+    case GWS_BOTH_ATMOST:
+        aOutString = "Either - At Most";
+        break;
+    case GWS_BOTH_ATMOST_ABOVE:
+        aOutString = "Either - At Most Above";
+        break;
+    case GWS_BOTH_ATMOST_BELOW:
+        aOutString = "Either - At Most Below";
+        break;
+    default:
+        aOutString = "";
+        break;
+    }
+}

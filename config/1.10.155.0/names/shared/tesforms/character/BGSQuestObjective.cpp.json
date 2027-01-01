@@ -70,25 +70,5 @@
 "MemoryManager_Deallocate": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
 "MemoryManager_UpdateInitState": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "atexit_f": "atexit"
-},
-"2": {
-"?AddUninitialized@BSTArrayBase@@QEAAIAEAUIAllocatorFunctor@1@II@Z": "?AddUninitialized@BSTArrayBase@@QEAAIAEBUIAllocatorFunctor@1@II@Z",
-"?BGSQuestObjective_InitItem@f4m_140577410@@YAXPEAUObject@1@PEAX@Z": "?InitItem@BGSQuestObjective@@QEAAXPEAVTESQuest@@@Z",
-"?Deallocate@MemoryManager@@QEAAXPEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
-"?TESQuestTarget_InitItem@f4m_140577410@@YAXPEAX0@Z": "?InitItem@TESQuestTarget@@QEAAXPEAVTESForm@@@Z",
-"BGSLocalizedString_SetString": "?SetString@BGSLocalizedString@@QEAAXPEBD@Z",
-"BGSLocalizedString_ctor": "??0BGSLocalizedString@@QEAA@XZ",
-"BGSQuestObjective_VisitTargets_2": "??$VisitTargets@U?$TargetListUpdater@PEAVTESQuestTarget@@VBSScrapArrayAllocator@@@?A0xd9616b7d@@@BGSQuestObjective@@QEAAXAEAU?$TargetListUpdater@PEAVTESQuestTarget@@VBSScrapArrayAllocator@@@?A0xd9616b7d@@@Z",
-"BSTArrayBase_MoveItems": "?MoveItems@BSTArrayBase@@QEAAXPEAXIIII@Z",
-"BSTArrayBase_dtor": "??1BSTArrayBase@@IEAA@XZ",
-"BSTArrayHeapAllocator_dtor": "??1BSTArrayHeapAllocator@@IEAA@XZ",
-"ConditionCheckParams_InitFromForm": "?InitFromForm@ConditionCheckParams@@QEAAXPEBVTESForm@@@Z",
-"ConditionCheckParams_ctor": "??0ConditionCheckParams@@QEAA@XZ",
-"DAT_142c4bb83": "??_C@_00CNPNBAHC@?$AA@",
-"DAT_1438cc980": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"DAT_1438cce00": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"MemoryManager_Deallocate": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
-"MemoryManager_UpdateInitState": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"atexit_f": "atexit"
 }
 }

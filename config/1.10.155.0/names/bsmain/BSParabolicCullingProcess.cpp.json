@@ -1,23 +1,12 @@
 {
-"2": {
-"?BSParabolicCullingProcess_TestBaseVisibility@BSParabolicCullingProcess@f4m_1429777b0@@QEAA_NAEBUNiBound@2@@Z": "?TestBaseVisibility@BSParabolicCullingProcess@@UEBA_NAEBVNiBound@@@Z"
-},
-"3": {
-"?TestParabolicCulling@BSParabolicCullingProcess@f4m_142977950@@IEAAIAEBVNiBound@2@@Z": "?TestParabolicCulling@BSParabolicCullingProcess@@IEAAIAEBVNiBound@@@Z"
-},
 "4": {
 "??0BSParabolicCullingProcess@f4m_1429771c0@@QEAA@XZ": "??0BSParabolicCullingProcess@@QEAA@PEAVNiVisibleArray@@@Z",
 "??0CullingBounds_FUN_141baac60@f4m_1429771c0@@QEAA@XZ": "??0NiPlane@@QEAA@XZ",
 "??0CullingProcessBase_FUN_141ccde90@f4m_1429771c0@@QEAA@XZ": "??0BSCullingProcess@@QEAA@PEAVNiVisibleArray@@@Z",
 "??0NiPlane@f4m_1429775c0@@QEAA@AEBVNiPoint3@1@0@Z": "??0NiPlane@@QEAA@AEBVNiPoint3@@0@Z",
 "??_7BSParabolicCullingProcess@f4m_1429771c0@@6B@": "??_7BSParabolicCullingProcess@@6B@",
-"?BSCompoundFrustum_GetActivePlaneState@f4m_1429772b0@@YAXPEAUBSCompoundFrustum@1@PEIAHI@Z": "?GetActivePlaneState@BSCompoundFrustum@@QEAAXPEIAHI@Z",
-"?BSCompoundFrustum_Process@f4m_1429772b0@@YA_NPEAUBSCompoundFrustum@1@PEAVNiAVObject@1@@Z": "?Process@BSCompoundFrustum@@QEAA_NPEAVNiAVObject@@@Z",
-"?BSCompoundFrustum_SetActivePlaneState@f4m_1429772b0@@YAXPEAUBSCompoundFrustum@1@PEAHI@Z": "?SetActivePlaneState@BSCompoundFrustum@@QEAAXPEAHI@Z",
 "?BSCullingProcess_ms_RTTI@f4m_142b51550@@3UTypeInfo@1@A": "?ms_RTTI@BSCullingProcess@@2VNiRTTI@@B",
-"?BSParabolicCullingProcess_DoParabolicCulling@f4m_1429772b0@@YAXPEAVBSParabolicCullingProcess@1@PEAVNiAVObject@1@@Z": "?DoParabolicCulling@BSParabolicCullingProcess@@QEAAXPEAVNiAVObject@@@Z",
 "?BSParabolicCullingProcess_GetRTTI@f4m_142977ae0@@YAPEADXZ": "?GetRTTI@BSParabolicCullingProcess@@UEBAPEBVNiRTTI@@XZ",
-"?BSParabolicCullingProcess_TestParabolicCulling@f4m_1429772b0@@YAIPEAVBSParabolicCullingProcess@1@AEBUNiBound@1@@Z": "?TestParabolicCulling@BSParabolicCullingProcess@@IEAAIAEBVNiBound@@@Z",
 "?BSParabolicCullingProcess_ms_RTTI@f4m_142977ae0@@3DA": "?ms_RTTI@BSParabolicCullingProcess@@2VNiRTTI@@B",
 "?BSParabolicCullingProcess_ms_RTTI@f4m_142b51550@@3UTypeRegistration@1@A": "?ms_RTTI@BSParabolicCullingProcess@@2VNiRTTI@@B",
 "?DAT_145c08da4@f4m_1429771c0@@3MA": "?ZERO@NiPoint3@@2V1@B+0x4",
@@ -25,7 +14,6 @@
 "?Deallocate@MemoryManager@@QEAAXPEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
 "?NiPoint3_ZERO@f4m_1429771c0@@3MA": "?ZERO@NiPoint3@@2V1@B",
 "?NiRTTI_ctor@f4m_142b51550@@YAXPEAUTypeRegistration@1@PEBDPEAUTypeInfo@1@@Z": "??0NiRTTI@@QEAA@PEBDPEBV0@@Z",
-"?Process@BSParabolicCullingProcess@f4m_1429772b0@@UEAAXPEAVNiAVObject@2@@Z": "?Process@BSParabolicCullingProcess@@UEAAXPEAVNiAVObject@@@Z",
 "?Process@BSParabolicCullingProcess@f4m_142977870@@QEAAXPEBUCullInput@2@@Z": "?TestBaseVisibility@BSParabolicCullingProcess@@UEAA_NAEAVBSOcclusionPlane@@@Z",
 "?SetCamera@BSParabolicCullingProcess@f4m_1429775c0@@QEAAXPEAVNiCamera@2@M_N@Z": "?SetCamera@BSParabolicCullingProcess@@QEAAXPEAVNiCamera@@M_N@Z",
 "?init_ms_RTTI@f4m_142b51550@@YAXXZ": "`dynamic initializer for 'BSParabolicCullingProcess::ms_RTTI''",

@@ -10,6 +10,8 @@
 #include "havok/common/base/math/vector/hkvector4f.h"
 #include "havok/common/base/object/hkbaseobject.h"
 #include "havok/common/base/object/hkreferencedobject.h"
+#include "havok/physics/constraint/data/ragdolllimits/hkpragdolllimitsdata.h"
+#include "havok/physics2012/dynamics/entity/hkprigidbody.h"
 #include "havok/source/physics/constraint/data/hkpconstraintdata.h"
 #include "havok/source/physics/constraint/data/ragdolllimits/hkpragdolllimitsdata.h"
 
@@ -18,10 +20,46 @@
 
 NiImplementRTTI(bhkRagdollLimitsConstraint, bhkConstraint);
 
+void hkRagdollLimitsConstraintCinfo::SetInWorldSpace(hkpRigidBody *apBodyA, hkpRigidBody *apBodyB, const hkVector4f &arTwistAxisW, const hkVector4f &arPlaneAxisW) {
+    hkpRagdollLimitsData *pdata = static_cast<hkpRagdollLimitsData *>(pData);
+    if (pdata)
+        pdata->setInWorldSpace(apBodyA->getTransform(), apBodyB->getTransform(), arTwistAxisW, arPlaneAxisW);
+}
+
 void hkRagdollLimitsConstraintCinfo::SetInBodySpace(hkVector4f &arPlaneInA, hkVector4f &arPlaneInB, hkVector4f &arTwistInA,
                                                     hkVector4f &arTwistInB) {
     if (pData)
         static_cast<hkpRagdollLimitsData *>(pData)->setInBodySpace(arPlaneInA, arPlaneInB, arTwistInA, arTwistInB);
+}
+
+void hkRagdollLimitsConstraintCinfo::SetConeMinAngle(float afVal) {
+    hkpRagdollLimitsData *pdata = static_cast<hkpRagdollLimitsData *>(pData);
+    if (pdata)
+        pdata->setConeAngularLimit(afVal);
+}
+
+void hkRagdollLimitsConstraintCinfo::SetPlaneMinAngle(float afVal) {
+    hkpRagdollLimitsData *pdata = static_cast<hkpRagdollLimitsData *>(pData);
+    if (pdata)
+        pdata->setPlaneMinAngularLimit(afVal);
+}
+
+void hkRagdollLimitsConstraintCinfo::SetPlaneMaxAngle(float afVal) {
+    hkpRagdollLimitsData *pdata = static_cast<hkpRagdollLimitsData *>(pData);
+    if (pdata)
+        pdata->setPlaneMaxAngularLimit(afVal);
+}
+
+void hkRagdollLimitsConstraintCinfo::SetTwistMinAngle(float afVal) {
+    hkpRagdollLimitsData *pdata = static_cast<hkpRagdollLimitsData *>(pData);
+    if (pdata)
+        pdata->setTwistMinAngularLimit(afVal);
+}
+
+void hkRagdollLimitsConstraintCinfo::SetTwistMaxAngle(float afVal) {
+    hkpRagdollLimitsData *pdata = static_cast<hkpRagdollLimitsData *>(pData);
+    if (pdata)
+        pdata->setTwistMaxAngularLimit(afVal);
 }
 
 unsigned int hkRagdollLimitsConstraintCinfo::CreateData() {

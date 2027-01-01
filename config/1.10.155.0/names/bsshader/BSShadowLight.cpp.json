@@ -1,16 +1,12 @@
 {
 "2": {
-"??0NiPlane@f4m_1428c9e90@@QEAA@XZ": "??0NiPlane@@QEAA@XZ",
 "??1?$BSTObjectArena@USubGroup@CullingJob@f4m_1428c9580@@UCullerArenaAlloc@BSCullingGroup@3@$0BA@@f4m_1428c9580@@QEAA@XZ": "??1?$BSTObjectArena@USubGroup@CullingJob@@UCullerArenaAlloc@BSCullingGroup@@$0BA@@@QEAA@XZ",
 "??1?$BSTObjectArena@VBSCuller@f4m_1428c9580@@UCullerArenaAlloc@BSCullingGroup@2@$00@f4m_1428c9580@@QEAA@XZ": "??1?$BSTObjectArena@VBSCuller@@UCullerArenaAlloc@BSCullingGroup@@$00@@QEAA@XZ",
 "?AccumulatePasses@BSCullingGroup@f4m_1428c9580@@QEBAXPEAVBSShaderAccumulator@2@@Z": "?AccumulatePasses@BSCullingGroup@@QEBAXPEAVBSShaderAccumulator@@@Z",
 "?AccumulateShadowMap@BSShadowLight@f4m_1428c9580@@QEAAXAEAUShadowMapData@12@PEAVBSCullingGroup@2@@Z": "?AccumulateShadowMap@BSShadowLight@@QEAAXAEAUShadowMapData@1@PEAVBSCullingGroup@@@Z",
 "?Add@BSCullingGroup@f4m_1428c9580@@QEAAXPEAVNiAVObject@2@AEBVNiBound@2@I@Z": "?Add@BSCullingGroup@@QEAAXPEAVNiAVObject@@AEBVNiBound@@I@Z",
-"?BSGraphics_RenderTargetManager_QShadowMapArrayDepthStencil@f4m_1428c9e90@@YAIPEAX@Z": "?QShadowMapArrayDepthStencil@RenderTargetManager@BSGraphics@@QEAAIXZ",
-"?BSGraphics_gRenderTargetManager@f4m_1428c9e90@@3VRenderTargetManager@BSGraphics@1@A": "?gRenderTargetManager@BSGraphics@@3VRenderTargetManager@1@A",
 "?Cleanup@BSCullingGroup@f4m_1428c9580@@QEAAX_N0@Z": "?Cleanup@BSCullingGroup@@QEAAX_N0@Z",
 "?ClearDebugStats@BSShaderAccumulator@f4m_1428c9580@@QEAAXXZ": "?ClearDebugStats@BSShaderAccumulator@@QEAAXXZ",
-"?ConstructDefaultItems@?$BSTArray@UShadowMapData@BSShadowLight@f4m_1428c9e90@@VBSTArrayHeapAllocator@@@f4m_1428c9e90@@AEAAXII@Z": "?ConstructDefaultItems@?$BSTArray@UShadowMapData@BSShadowLight@@VBSTArrayHeapAllocator@@@@AEAAXII@Z",
 "?Process@BSCullingGroup@f4m_1428c9580@@QEAAX_N@Z": "?Process@BSCullingGroup@@QEAAX_N@Z",
 "?SetAccumulator@BSCullingProcess@f4m_1428c9580@@QEAAXPEAVNiAccumulator@2@@Z": "?SetAccumulator@BSCullingProcess@@QEAAXPEAVNiAccumulator@@@Z",
 "?SetCamera@BSCullingGroup@f4m_1428c9580@@QEAAXPEBVNiCamera@2@@Z": "?SetCamera@BSCullingGroup@@QEAAXPEBVNiCamera@@@Z",
@@ -19,16 +15,8 @@
 "?StartAdding@BSCullingGroup@f4m_1428c9580@@QEAAXPEBVNiCamera@2@@Z": "?StartAdding@BSCullingGroup@@QEAAXPEBVNiCamera@@@Z"
 },
 "3": {
-"??0BSShadowLight@f4m_1428c9200@@QEAA@XZ": "??0BSShadowLight@@QEAA@XZ",
-"??0BSShadowLightBase_FUN_14285a930@f4m_1428c9200@@QEAA@XZ": "??0BSLight@@QEAA@XZ",
-"??0BSTArrayBase_BSTArrayBase_ctor@f4m_1428c9200@@QEAA@XZ": "??0BSTArrayBase@@QEAA@XZ",
-"??0BSTArrayHeapAllocator_BSTArrayHeapAllocator_ctor@f4m_1428c9200@@QEAA@XZ": "??0BSTArrayHeapAllocator@@QEAA@XZ",
-"??0NiPlane@f4m_1428c9390@@QEAA@XZ": "??0NiPlane@@QEAA@XZ",
-"??0ShadowMapData@BSShadowLight@f4m_1428c9390@@QEAA@XZ": "??0ShadowMapData@BSShadowLight@@QEAA@XZ",
 "??1BSShadowLight@f4m_1428c92e0@@UEAA@XZ": "??1BSShadowLight@@UEAA@XZ",
-"??_7BSShadowLight@f4m_1428c9200@@6B@": "??_7BSShadowLight@@6B@",
 "??_7BSShadowLight@f4m_1428c92e0@@6B@": "??_7BSShadowLight@@6B@",
-"?BSGraphics_gRenderTargetManager@f4m_1428c9390@@3VRenderTargetManager@BSGraphics@1@A": "?gRenderTargetManager@BSGraphics@@3VRenderTargetManager@1@A",
 "?BSGraphics_gRenderTargetManager@f4m_1428c9800@@3VRenderTargetManager@BSGraphics@1@A": "?gRenderTargetManager@BSGraphics@@3VRenderTargetManager@1@A",
 "?BSGraphics_gRenderer@f4m_1428c9800@@3VRenderer@BSGraphics@1@A": "?gRenderer@BSGraphics@@3VRenderer@1@A",
 "?BSGraphics_gState@f4m_1428c9800@@3VState@BSGraphics@1@A": "?gState@BSGraphics@@3VState@1@A",
@@ -39,13 +27,11 @@
 "?BSTArrayHeapAllocator_dtor@f4m_1428c92e0@@YAXPEAVBSTArrayHeapAllocator@@@Z": "??1BSTArrayHeapAllocator@@IEAA@XZ",
 "?BSTArray_dtor@f4m_1428c92e0@@YAXPEAUShadowData@1@@Z": "??1?$BSTArray@UShadowMapData@BSShadowLight@@VBSTArrayHeapAllocator@@@@QEAA@XZ",
 "?ComputeProjection@BSLight@f4m_1428c9800@@QEBAXAEAUXMFLOAT4X4A@DirectX@2@PEBVNiCamera@2@AEBVNiFrustum@2@_N@Z": "?ComputeProjection@BSLight@@QEBAXAEAUXMFLOAT4X4A@DirectX@@PEBVNiCamera@@AEBVNiFrustum@@_N@Z",
-"?DAT_1438cb488@f4m_1428c9200@@3MA": "?fShadowBiasScale@@3V?$SettingT@VINIPrefSettingCollection@@@@A+0x8",
 "?DAT_1438cc980@f4m_1428c9d00@@3PAEA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
 "?DAT_1438cce00@f4m_1428c9d00@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
 "?Flush@Renderer@BSGraphics@f4m_1428c9800@@QEAAXXZ": "?Flush@Renderer@BSGraphics@@QEAAXXZ",
 "?MemoryManager_Deallocate@f4m_1428c9d00@@YAXPEAX0E@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
 "?MemoryManager_UpdateInitState@f4m_1428c9d00@@YAXPEAX0@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?QShadowMapArrayDepthStencil@RenderTargetManager@BSGraphics@f4m_1428c9390@@QEAAIXZ": "?QShadowMapArrayDepthStencil@RenderTargetManager@BSGraphics@@QEAAIXZ",
 "?RenderScene@BSShaderUtil@f4m_1428c9800@@SAXPEAVNiCamera@2@PEAVBSShaderAccumulator@2@_N@Z": "?RenderScene@BSShaderUtil@@SAXPEAVNiCamera@@PEAVBSShaderAccumulator@@_N@Z",
 "?RenderShadowMap@BSShadowLight@f4m_1428c9800@@QEAAXAEAUShadowMapData@12@@Z": "?RenderShadowMap@BSShadowLight@@QEAAXAEAUShadowMapData@1@@Z",
 "?RestorePreviousClearColor@Renderer@BSGraphics@f4m_1428c9800@@QEAAXXZ": "?RestorePreviousClearColor@Renderer@BSGraphics@@QEAAXXZ",
@@ -56,8 +42,6 @@
 "?SetCurrentRenderTarget@RenderTargetManager@BSGraphics@f4m_1428c9800@@QEAAXHHW4SetRenderTargetMode@23@@Z": "?SetCurrentRenderTarget@RenderTargetManager@BSGraphics@@QEAAXHHW4SetRenderTargetMode@2@@Z",
 "?SetCurrentViewportForceToRenderTargetDimensions@RenderTargetManager@BSGraphics@f4m_1428c9800@@QEAAXXZ": "?SetCurrentViewportForceToRenderTargetDimensions@RenderTargetManager@BSGraphics@@QEAAXXZ",
 "?SetShadowLight@BSShaderAccumulator@f4m_1428c9800@@QEAAXPEAVBSLight@2@@Z": "?SetShadowLight@BSShaderAccumulator@@QEAAXPEAVBSLight@@@Z",
-"?SetShadowMapCount@BSShadowLight@f4m_1428c9460@@UEAAXI@Z": "?SetShadowMapCount@BSShadowLight@@UEAAXI@Z",
-"?SetSize@?$BSTArray@UShadowMapData@BSShadowLight@f4m_1428c9460@@VBSTArrayHeapAllocator@@@f4m_1428c9460@@QEAA_NI@Z": "?SetSize@?$BSTArray@UShadowMapData@BSShadowLight@@VBSTArrayHeapAllocator@@@@QEAA_NI@Z",
 "BSShadowLight_GetProjection": "?GetProjection@BSShadowLight@@UEBAXIAEAUXMFLOAT4X4A@DirectX@@@Z"
 }
 }

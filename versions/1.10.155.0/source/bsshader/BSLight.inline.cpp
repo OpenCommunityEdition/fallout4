@@ -7,7 +7,6 @@ class __declspec(dllexport) NiLight;
 
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
-#include "bsgraphics/win32/bsgraphicsrenderer_win32.h"
 #include "bsmain/bsmultiboundnode.h"
 #include "bsmain/bsmultiboundroom.h"
 #include "bsmain/bsportal.h"

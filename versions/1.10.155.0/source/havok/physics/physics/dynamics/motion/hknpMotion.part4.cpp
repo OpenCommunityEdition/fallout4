@@ -414,64 +414,6 @@ void hknpMotion::setPointVelocity(const hkVector4f& velocity, const hkVector4f& 
 }
 }   // namespace f4m_14174ef80
 
-// @f4 0x14174f170
-// hknpMotion::setAngularVelocity   hknpmotion.cpp:152
-#pragma push_macro("g_vectorfConstants")
-namespace f4m_14174f180 {
-#define g_vectorfConstants g_vectorfConstants_f
-
-struct hknpBodyId {
-    unsigned int m_value;
-};
-
-struct hknpManifoldCollisionCache;
-
-struct hkPackedUnitVector3 {
-    unsigned short m_values[3];
-};
-
-
-
-
-
-
-
-struct hknpMotionPropertiesId {
-    unsigned short m_value;
-};
-
-struct hknpSolverIdDiscriminant {};
-
-
-
-class hknpMotion { public:
-    void setAngularVelocity(hkVector4f const&);
-    hknpMotion& operator=(hknpMotion const& other) { hkString::memCpy16NonEmpty(this,&other,sizeof(hknpMotion)/16); return *this; }
-    hkVector4f m_centerOfMassAndMassFactor;
-    hkQuaternionf m_orientation;
-    hkHalf m_inverseInertia[4];
-    hknpBodyId m_firstAttachedBodyId;
-    hkHandle<unsigned int, 2147483647u, hknpSolverIdDiscriminant> m_solverId;
-    hkHalf m_linearVelocityCage[3];
-    hkHalf m_integrationFactor;
-    hknpMotionPropertiesId m_motionPropertiesId;
-    hkHalf m_maxLinearAccelerationDistancePerStep;
-    hkHalf m_maxRotationToPreventTunneling;
-    unsigned char m_cellIndex;
-    unsigned char m_spaceSplitterWeight;
-    hkVector4f m_linearVelocity;
-    hkVector4f m_angularVelocity;
-    hkVector4f m_previousStepLinearVelocity;
-    hkVector4f m_previousStepAngularVelocity;
-};
-
-// src: PC_PDB_2019 0x14174f180
-void hknpMotion::setAngularVelocity(hkVector4f const& angVelocity){
- m_angularVelocity._setRotatedInverseDir(m_orientation,angVelocity);
-}
-}   // namespace f4m_14174f180
-#pragma pop_macro("g_vectorfConstants")
-
 // @f4 0x14174f200
 // hknpMotion::setVelocities   hknpmotion.cpp:67
 #pragma push_macro("g_vectorfConstants")
@@ -532,50 +474,6 @@ void hknpMotion::setVelocities(hkVector4f const& linearVelocity,hkVector4f const
  m_linearVelocity.setAdd(correction,linearVelocity);
 }
 }   // namespace f4m_14174f210
-#pragma pop_macro("g_vectorfConstants")
-
-// @f4 0x14174f2b0
-// hknpMotion::setPreviousStepVelocities   hknpmotion.cpp:77
-#pragma push_macro("g_vectorfConstants")
-namespace f4m_14174f2c0 {
-// The 0.5 constant the quaternion rotate uses lives at DAT_143828570 in the game;
-// g_vectorfConstants[HK_QUADREAL_INV_2] = base + 0x120 lands exactly on it.
-#define g_vectorfConstants g_143828450
-
-// src: PC_PDB_2019 0x14174f2c0
-// hknpMotion::setPreviousStepVelocities
-
-class hknpMotion
-{
-public:
-    hkVector4f m_centerOfMassAndMassFactor;   // 0x00
-    hkQuaternionf m_orientation;              // 0x10
-    char m_pad[0x40];                         // 0x20..0x5f
-    hkVector4f m_previousStepLinearVelocity;  // 0x60
-    hkVector4f m_previousStepAngularVelocity; // 0x70
-    void setPreviousStepVelocities(const hkVector4f& linearVelocity,
-                                   const hkVector4f& angularVelocity,
-                                   const hkVector4f& centerOfLinearVelocityInWorld);
-};
-
-void hknpMotion::setPreviousStepVelocities(const hkVector4f& linearVelocity,
-                                           const hkVector4f& angularVelocity,
-                                           const hkVector4f& centerOfLinearVelocityInWorld)
-{
-    // previous-step angular velocity = inverse-rotate angularVelocity by orientation
-    hkVector4f ang;
-    ang._setRotatedInverseDir(m_orientation, angularVelocity);
-    m_previousStepAngularVelocity = ang;
-
-    // previous-step linear velocity = (center - centerOfMass) x angularVelocity + linearVelocity
-    hkVector4f diff;
-    diff.setSub(centerOfLinearVelocityInWorld, m_centerOfMassAndMassFactor);
-    hkVector4f lin;
-    lin.setCross(diff, angularVelocity);
-    lin.add(linearVelocity);
-    m_previousStepLinearVelocity = lin;
-}
-}   // namespace f4m_14174f2c0
 #pragma pop_macro("g_vectorfConstants")
 
 // @f4 0x14174f360

@@ -1,9 +1,4 @@
 {
-"2": {
-"??_7hkGeometry@f4m_141aab360@@6B@": "??_7hkGeometry@@6B@",
-"?buildGeometry@hkDisplayBox@f4m_141aab360@@UEAAXXZ": "?buildGeometry@hkDisplayBox@@UEAAXXZ",
-"?getWireframeGeometry@hkDisplayBox@f4m_141aaba40@@UEAAXAEAV?$hkArrayBase@VhkVector4f@@@@AEAVhkMemoryAllocator@@@Z": "?getWireframeGeometry@hkDisplayBox@@UEAAXAEAV?$hkArrayBase@VhkVector4f@@@@AEAVhkMemoryAllocator@@@Z"
-},
 "3": {
 "??0hkDisplayBox@f4m_141aab2c0@@QEAA@XZ": "??0hkDisplayBox@@QEAA@XZ",
 "?DAT_142dd50d8@f4m_141aab250@@3PEAXEA": "??_7hkDisplayGeometry@@6B@",

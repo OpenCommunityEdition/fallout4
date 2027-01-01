@@ -7,6 +7,11 @@
 
 SettingT<GameSettingCollection> uDirectionalHitIndicatorLifespan("uDirectionalHitIndicatorLifespan", 1000u);
 
+HUDDirectionalHitIndicatorDataModel::HUDDirectionalHitIndicatorDataModel() : ValidHUDModes(nsHUDModes::QDirectionalHitIndicatorsModesA()) {
+    BSTGlobalEvent::RegisterSink<HUDModeEvent>(this);
+    TESObjectREFR_Events::RegisterForHit(this);
+}
+
 HUDDirectionalHitIndicatorDataModel::~HUDDirectionalHitIndicatorDataModel() {
     if (&BSTGlobalEvent::EventSource<HUDModeEvent>::QInstance())
         BSTGlobalEvent::EventSource<HUDModeEvent>::QInstance().UnregisterSink(this);

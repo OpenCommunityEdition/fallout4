@@ -10,3 +10,6 @@ hkaMeshBinding::hkaMeshBinding(hkFinishLoadedObjectFlag aFinishLoadedObjectFlag)
                                m_mesh(aFinishLoadedObjectFlag), m_originalSkeletonName(aFinishLoadedObjectFlag),
                                m_name(aFinishLoadedObjectFlag), m_skeleton(aFinishLoadedObjectFlag), m_mappings(aFinishLoadedObjectFlag),
                                m_boneFromSkinMeshTransforms(aFinishLoadedObjectFlag) {}
+
+hkaMeshBinding::~hkaMeshBinding() {
+}

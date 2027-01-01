@@ -4,9 +4,6 @@
 "??0hkStringPtr@f4m_141f89690@@QEAA@PEBD@Z": "??0hkStringPtr@@QEAA@PEBD@Z",
 "??4hkStringPtr@f4m_141f89690@@QEAAAEAV01@PEBD@Z": "??4hkStringPtr@@QEAAAEAV0@PEBD@Z",
 "??_7hclObjectSpaceSkinOperator@f4m_141f89690@@6B@": "??_7hclObjectSpaceSkinOperator@@6B@",
-"??_7hclOperator@f4m_141f89690@@6B@": "??_7hclOperator@@6B@",
-"?RegisterUsage@hclObjectSpaceSkinOperator@f4m_141f89830@@UEBAXPEAUhclOperatorDependencies@2@@Z": "?getTransformSetUsage@hclObjectSpaceSkinOperator@@UEBAXAEAVhclTransformSetUsageTracker@@@Z",
-"?hclObjectSpaceDeformer_flagTransformsRead@f4m_141f89830@@YAXPEAXPEAUhclOperatorDependencies@1@I@Z": "?flagTransformsRead@hclObjectSpaceDeformer@@QEBAXAEAVhclTransformSetUsageTracker@@I@Z",
-"?hclTransformSetUsageTracker_flagTransformRead@f4m_141f89830@@YAXPEAUhclOperatorDependencies@1@IGI@Z": "?flagTransformRead@hclTransformSetUsageTracker@@QEAAXIIW4Component@hclTransformSetUsage@@@Z"
+"??_7hclOperator@f4m_141f89690@@6B@": "??_7hclOperator@@6B@"
 }
 }

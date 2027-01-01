@@ -1,8 +1,6 @@
 {
 "2": {
 "?BSPCKeyboardDevice_ProcessWinPCRawInput@f4m_141b2f180@@YAXPEAUKeyboardState_141b2f180@1@PEBURawKeyboardInput_141b2f180@1@@Z": "?ProcessWinPCRawInput@BSPCKeyboardDevice@@QEAAXPEBUtagRAWINPUT@@@Z",
-"?CreateButtonEvent@BSInputDevice@f4m_141b2f010@@IEAAXHM_N0@Z": "?CreateButtonEvent@BSInputDevice@@IEAAXHM_N0@Z",
-"?Poll@BSPCKeyboardDevice@f4m_141b2f010@@UEAAXM@Z": "?Poll@BSPCKeyboardDevice@@UEAAXM@Z",
 "?imp_MapVirtualKeyA@f4m_141b2f180@@3P6AIII@ZEA": "__imp_MapVirtualKeyA",
 "__ImageBase": "_sub_140000000"
 }

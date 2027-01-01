@@ -103,39 +103,6 @@ NiObject* NiBSplineFloatInterpolator::CreateObject()
 }
 }   // namespace f4m_141c387e0
 
-// @f4 0x141c389d0
-// NiBSplineFloatInterpolator::SetPoseValue   nibsplinefloatinterpolator.cpp:105
-namespace f4m_141c389e0 {
-class Data_141c389e0 {
-public:
-    virtual void Slot00();
-    virtual void DeleteThis();
-    volatile long refCount;  // 08
-};
-
-struct Interpolator_141c389e0 {
-    char unk00[0x20];
-    Data_141c389e0* data;   // 20
-    char unk28[8];
-    float value;            // 30
-    unsigned int cache;     // 34
-};
-
-// src: modding community (NiFloatInterpolator::SetPoseValue shape): stores the pose value and drops the key data. Name unknown.
-void NiBSplineFloatInterpolator_SetPoseValue(Interpolator_141c389e0* interpolator, float value)
-{
-    interpolator->value = value;
-    Data_141c389e0* data = interpolator->data;
-    if (data) {
-        interpolator->cache = 0xffff;
-        interpolator->data = 0;
-        if (_InterlockedDecrement(&data->refCount) == 0) {
-            data->DeleteThis();
-        }
-    }
-}
-}   // namespace f4m_141c389e0
-
 // @f4 0x141c38a40
 // NiBSplineFloatInterpolator::GetDegree   nibsplinefloatinterpolator.cpp:97
 namespace f4m_141c38a50 {
@@ -150,84 +117,6 @@ uint32_t NiBSplineFloatInterpolator_GetDegree(void* self, uint16_t channel)
     return 0;
 }
 }   // namespace f4m_141c38a50
-
-// @f4 0x141c38a60
-// NiBSplineFloatInterpolator::GetChannelPosed   nibsplinefloatinterpolator.cpp:75
-namespace f4m_141c38a70 {
-struct Object
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
-    virtual void unknown048();
-    virtual void unknown050();
-    virtual void unknown058();
-    virtual void unknown060();
-    virtual void unknown068();
-    virtual void unknown070();
-    virtual void unknown078();
-    virtual void unknown080();
-    virtual void unknown088();
-    virtual void unknown090();
-    virtual void unknown098();
-    virtual void unknown0a0();
-    virtual void unknown0a8();
-    virtual void unknown0b0();
-    virtual void unknown0b8();
-    virtual void unknown0c0();
-    virtual void unknown0c8();
-    virtual void unknown0d0();
-    virtual void unknown0d8();
-    virtual void unknown0e0();
-    virtual void unknown0e8();
-    virtual void unknown0f0();
-    virtual void unknown0f8();
-    virtual void unknown100();
-    virtual void unknown108();
-    virtual void unknown110();
-    virtual void unknown118();
-    virtual void unknown120();
-    virtual void unknown128();
-    virtual void unknown130();
-    virtual void unknown138();
-    virtual void unknown140();
-    virtual void unknown148();
-    virtual void unknown150();
-    virtual void unknown158();
-    virtual void unknown160();
-    virtual void unknown168();
-    virtual void unknown170();
-    virtual void unknown178();
-    virtual void unknown180();
-    virtual void unknown188();
-    virtual void unknown190();
-    virtual void unknown198();
-    virtual void unknown1a0();
-    virtual void unknown1a8();
-    virtual void unknown1b0();
-    virtual void unknown1b8();
-    virtual void unknown1c0();
-    virtual void unknown1c8();
-    virtual void unknown1d0();
-    virtual void unknown1d8();
-    virtual void unknown1e0();
-    virtual int unknown1e8(uint32_t value);
-};
-
-bool NiBSplineFloatInterpolator_GetChannelPosed(Object* object, uint16_t index)
-{
-    uint16_t expectedIndex = 0;
-    if (expectedIndex == index)
-        return object->unknown1e8(expectedIndex) == expectedIndex;
-    return false;
-}
-}   // namespace f4m_141c38a70
 
 // @f4 0x142af16f0
 // `dynamic initializer for 'NiBSplineFloatInterpolator::ms_RTTI''   nibsplinefloatinterpolator.cpp:20

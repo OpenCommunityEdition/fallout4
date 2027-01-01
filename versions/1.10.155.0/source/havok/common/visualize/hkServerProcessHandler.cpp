@@ -1,15 +1,50 @@
+#include "havok/common/base/system/io/writer/hkstreamwriter.h"
 #include "havok/common/base/types/hkbasetypes.h"
+#include "havok/common/visualize/hkdebugdisplayhandler.h"
 #include "havok/common/visualize/hkprocess.h"
+#include "havok/common/visualize/hkprocessfactory.h"
 #include "havok/common/visualize/hkserverprocesshandler.h"
+#include "havok/common/visualize/serialize/hkdisplayserializeistream.h"
 #include "havok/common/visualize/serialize/hkdisplayserializeostream.h"
 #include "havok/source/common/base/container/array/hkarray.h"
+#include "havok/source/common/base/object/hksingleton.h"
+#include "havok/source/common/base/system/io/reader/hkstreamreader.h"
 
 extern unsigned char _cmds[2];
 namespace hkString { int strLen(const char *); }
 
+hkServerProcessHandler::~hkServerProcessHandler() {
+    for (int i = m_processList.getSize() - 1; i >= 0; --i) {
+        hkProcess *pProcess = m_processList[i];
+        m_processList.removeAt(i);
+        delete pProcess;
+    }
+    delete m_inStream;
+    delete m_outStream;
+    delete m_displayHandler;
+}
+
 void hkServerProcessHandler::getConsumableCommands(unsigned char *&arValue, int &arValue2) {
     arValue = &_cmds[0];
     arValue2 = 2;
+}
+
+hkResult hkServerProcessHandler::createProcess(int aiValue) {
+    if (findProcessByTag(aiValue) >= 0)
+        return hkResult(HK_SUCCESS);
+    hkProcess *pCreateProcess = hkSingleton<hkProcessFactory>::s_instance->createProcess(aiValue, m_contexts);
+    if (pCreateProcess) {
+        pCreateProcess->m_inStream = m_inStream;
+        pCreateProcess->m_outStream = m_outStream;
+        pCreateProcess->m_processHandler = this;
+        pCreateProcess->m_displayHandler = m_displayHandler;
+        m_processList.pushBack(pCreateProcess);
+        m_commandRouter.registerProcess(pCreateProcess);
+        pCreateProcess->init();
+        selectProcess(aiValue);
+        return hkResult(HK_SUCCESS);
+    }
+    return hkResult(HK_FAILURE);
 }
 
 hkProcess *hkServerProcessHandler::getProcessByName(const char *apString) {

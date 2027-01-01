@@ -12,6 +12,7 @@
 #include "bspathfinding/movementcorrection.h"
 #include "bspathfinding/movementtweeneragentoutputdata.h"
 #include "bspathfinding/movementtweenerarbiter.h"
+#include "bspathfinding/movementtweenerdata.h"
 #include "bspathfinding/movementupdatedata.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstsmartpointer.h"
@@ -31,6 +32,9 @@ IPipelineStageInterface *MovementTweenerAgent::GetPipelineStageInterface(const B
 const BSFixedString &MovementTweenerAgent::GetTweenerAgentType() const {
     return GetAgentType();
 }
+
+const BSFixedString IMovementQueryTweener::TypeString("IMovementQueryTweener");
+const BSFixedString IMovementTweenerAgent::StageString("Tweener Stage");
 
 namespace {
 
@@ -76,6 +80,10 @@ void MovementTweenerArbiter::Init(BSPathingStreamRead &arPathingStreamRead) {
 void MovementTweenerArbiter::ResetAccumulatedData() {
     State.AccumTranslation = NiPoint3::ZERO;
     State.AccumRotation = NiPoint3::ZERO;
+}
+
+void MovementTweenerArbiter::UpdateSmallDelta(MovementUpdateDataSmallDelta &arUpdateData) {
+    Update(arUpdateData.QHandlerOutputData(), *const_cast<MovementTweenerOutputData *>(&arUpdateData.QTweenerOutputData()));
 }
 
 void MovementTweenerArbiter::UpdateLargeDelta(MovementUpdateDataLargeDelta &arMovementUpdateDataLargeDelta) {}

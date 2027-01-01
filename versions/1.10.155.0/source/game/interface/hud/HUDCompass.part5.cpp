@@ -654,19 +654,6 @@ void BSTObjectArena<HUDMarkerData, BSTObjectArenaScrapAlloc, 48>::ClearFront(boo
 }
 }   // namespace f4m_140a1fc20
 
-// @f4 0x142a787d0
-// `dynamic initializer for 'HUDCompassBase::CompassViewAngle_SC''   hudcompass.cpp:32
-namespace f4m_142a787e0 {
-extern float DEG_1_f;
-extern float DAT_142c66c1c;
-extern float HUDCompassBase_CompassViewAngle_SC;
-
-void init_CompassViewAngle_SC()
-{
-	HUDCompassBase_CompassViewAngle_SC = DAT_142c66c1c * DEG_1_f;
-}
-}   // namespace f4m_142a787e0
-
 // @f4 0x142a78830
 // `dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity''   bstsingleton.h:138
 namespace f4m_142a78840 {

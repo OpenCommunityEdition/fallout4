@@ -1073,36 +1073,6 @@ bool lambda_f4465f32_op_call(void* context, ManagedObject* const& object)
 }
 }   // namespace f4m_14007e0f0
 
-// @f4 0x1429a5c90
-// `dynamic initializer for 'NukaColaSpell_DO''   spellitem.cpp:45
-namespace f4m_1429a5ca0 {
-extern unsigned char NukaColaSpell_DO_f[];
-void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
-void atexit_f(void (*)());
-void destroy_NukaColaSpell_DO();
-
-void init_NukaColaSpell_DO()
-{
-    BGSDefaultObject_ctor(NukaColaSpell_DO_f, "NukaColaSpell_DO", 0x19, "Dummy spell indicating the effect of a nuka cola");
-    atexit_f(destroy_NukaColaSpell_DO);
-}
-}   // namespace f4m_1429a5ca0
-
-// @f4 0x1429a5cd0
-// `dynamic initializer for 'SpellEquipSlot''   spellitem.cpp:42
-namespace f4m_1429a5ce0 {
-extern unsigned char SpellEquipSlot_f[];
-void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
-void atexit_f(void (*)());
-void destroy_SpellEquipSlot();
-
-void init_SpellEquipSlot()
-{
-    BGSDefaultObject_ctor(SpellEquipSlot_f, "Spell Equip Slot", 0x7c, "Default Equip Slot for spells");
-    atexit_f(destroy_SpellEquipSlot);
-}
-}   // namespace f4m_1429a5ce0
-
 // @f4 0x1429a5d90
 // `anonymous namespace'::`dynamic initializer for 'sSpellItemFactory''   spellitem.cpp:49
 namespace f4m_1429a5da0 {
@@ -1119,25 +1089,3 @@ void init_sSpellItemFactory()
 	atexit_f(destroy_sSpellItemFactory);
 }
 }   // namespace f4m_1429a5da0
-
-// @f4 0x142b542b0
-// `dynamic atexit destructor for 'NukaColaSpell_DO''
-namespace f4m_142b542c0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char NukaColaSpell_DO_f;
-void BGSDefaultObject_dtor(void *object);
-
-void destroy_NukaColaSpell_DO() { BGSDefaultObject_dtor(&NukaColaSpell_DO_f); }
-}   // namespace f4m_142b542c0
-
-// @f4 0x142b542c0
-// `dynamic atexit destructor for 'SpellEquipSlot''
-namespace f4m_142b542d0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char SpellEquipSlot_f;
-void BGSDefaultObject_dtor(void *object);
-
-void destroy_SpellEquipSlot() { BGSDefaultObject_dtor(&SpellEquipSlot_f); }
-}   // namespace f4m_142b542d0

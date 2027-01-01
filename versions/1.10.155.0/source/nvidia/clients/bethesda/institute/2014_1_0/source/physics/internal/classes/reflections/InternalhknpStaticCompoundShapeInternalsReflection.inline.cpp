@@ -7,9 +7,9 @@ class __declspec(dllexport) hknpStaticCompoundShape;
 #include <xmmintrin.h>
 #include "havok/common/base/math/functions/hkmathfuncs.h"
 #include "havok/physics/internal/collide/shape/composite/compound/static/hknpstaticcompoundshapeinternals.h"
+#include "havok/physics/physics/collide/query/dispatcher/hknpcollisionquerydispatcher.h"
 #include "havok/physics/physics/collide/shape/composite/compound/static/hknpstaticcompoundshape.h"
 #include "havok/source/physics/physics/collide/shape/composite/compound/static/hknpstaticcompoundshape.h"
-#include "havok/physics/physics/collide/query/dispatcher/hknpcollisionquerydispatcher.h"
 
 __m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
 __m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;

@@ -1,51 +1,6 @@
 #include "f4_common.h"
 #include "NiRefObject.h"
 
-// @f4 0x142834540
-// NVFlex::DebrisInstanceNode::DebrisInstanceNode   debrisinstancenode.cpp:59
-namespace f4m_142834550 {
-struct Object;
-
-class BSFixedString
-{
-public:
-	BSFixedString(const char*);
-	~BSFixedString();
-
-	void* data;
-};
-
-struct Object
-{
-	void** pVtable;
-	char pad08[0x140];
-	unsigned __int64 u148;
-	char pad150[0x70];
-	unsigned __int64 u1c0;
-	unsigned __int64 u1c8;
-	unsigned __int64 u1d0;
-	unsigned __int64 u1d8;
-};
-
-extern char DAT_142c677cc[];
-extern void* DAT_1430970e8[];
-void BSNiNode_ctor(Object*, unsigned __int64, unsigned char);
-void NiObjectNET_SetName(Object*, const BSFixedString&);
-
-Object* NVFlex_DebrisInstanceNode_ctor(Object* apThis, unsigned __int64 auiArg1)
-{
-	BSNiNode_ctor(apThis, auiArg1, 1);
-	apThis->pVtable = DAT_1430970e8;
-	apThis->u1c0 = 0;
-	apThis->u1c8 = 0;
-	apThis->u1d0 = 0;
-	apThis->u1d8 = 0;
-	apThis->u148 = 0;
-	NiObjectNET_SetName(apThis, BSFixedString((const char*)DAT_142c677cc));
-	return apThis;
-}
-}   // namespace f4m_142834550
-
 // @f4 0x142834600
 // NVFlex::DebrisInstanceNode::Interpose   debrisinstancenode.cpp:74
 namespace f4m_142834610 {

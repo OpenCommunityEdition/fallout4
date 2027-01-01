@@ -10,6 +10,7 @@
 #include "bsmain/xinisetting.h"
 #include "bsresource/bsresourceentry.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bssystem/bsfixedstring.h"
 #include "bssystem/bstsmartpointer.h"
 #include "game/ai/playercharacter.h"
 #include "game/interface/backgroundscreenmodel.h"
@@ -59,6 +60,7 @@ extern Main *appMain;
 extern NiPointer<PlayerCharacter> pPlayer;
 extern TES *tes;
 
+BSFixedString LoadingMenuZoomTargetName("LoadingMenuZoomTarget");
 SettingT<INISettingCollection> bUseAllNonDefaultLoadScreensFirst("bUseAllNonDefaultLoadScreensFirst:Interface", false);
 SettingT<INISettingCollection> sForcedLoadScreenEditorID("sForcedLoadScreenEditorID:Interface", "");
 SettingT<INISettingCollection> fLoadingModel_KeyToPanSpeed("fLoadingModel_MouseToRotateSpeed:Interface", 0.005f);
@@ -108,6 +110,16 @@ SettingT<INISettingCollection> fLoadingMenuSceneLight3DimmerValue("fLoadingMenuS
 SettingT<INISettingCollection> fLoadingMenuSceneLight3SpotFOV("fLoadingMenuSceneLight3SpotFOV:Interface", 10.0f);
 SettingT<INISettingCollection> bDefRenderLoadingMenu("bDefRenderLoadingMenu:Interface", true);
 SettingT<INISettingCollection> sLoadScreenLUT("sLoadScreenLUT:Display", "Textures\\Effects\\LUTs\\LoadingMenuColorLUT.dds");
+
+namespace nsLoadingMenu {
+
+BSFixedStringCS strForwardPCKey;
+BSFixedStringCS strBackPCKey;
+BSFixedStringCS strStrafeLeftPCKey;
+BSFixedStringCS strStrafeRightPCKey;
+BSFixedStringCS strVATSPCKey;
+
+}  // namespace nsLoadingMenu
 
 void LoadingMenu::MapCodeObjectFunctions() {
     MapCodeMethodToASFunction("requestLoadingText", 0);

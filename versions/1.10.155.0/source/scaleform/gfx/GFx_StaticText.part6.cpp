@@ -644,53 +644,6 @@ uint8_t* GFx_StaticTextCharacter_CreateTextHighlighter(StaticTextCharacter1422ff
 }
 }   // namespace f4m_1422ff400
 
-// @f4 0x1422ff8d0
-// Scaleform::GFx::StaticTextSnapshotData::GetCharCount   gfx_statictext.cpp:582
-namespace f4m_1422ff8e0 {
-struct Elem {
-    uint64_t key;
-    uint64_t value;
-};
-
-struct Vec {
-    Elem* data;
-    uint64_t size;
-};
-
-uint64_t GFx_StaticTextSnapshotData_GetCharCount(Vec* v)
-{
-    uint64_t total = 0;
-    for (uint64_t i = 0; i < v->size; i++)
-    {
-        total += v->data[i].value;
-    }
-    return total;
-}
-}   // namespace f4m_1422ff8e0
-
-// @f4 0x1422ff970
-// Scaleform::GFx::StaticTextRecord::GetCumulativeAdvance   gfx_statictext.cpp:68
-namespace f4m_1422ff980 {
-struct FUN_1422ff980_Struct {
-    uint64_t unk00;
-    uint64_t unk08;
-};
-
-extern "C" float GFx_StaticTextRecord_GetCumulativeAdvance(FUN_1422ff980_Struct* self)
-{
-    uint64_t count = self->unk08;
-    float sum = 0.0f;
-    if (count != 0) {
-        uint8_t* ptr = reinterpret_cast<uint8_t*>(self->unk00);
-        do {
-            sum += *reinterpret_cast<float*>(ptr + 4);
-            ptr += 8;
-        } while (--count != 0);
-    }
-    return sum;
-}
-}   // namespace f4m_1422ff980
-
 // @f4 0x1422ffa40
 // Scaleform::GFx::StaticTextSnapshotData::GetSelectedText   gfx_statictext.cpp:614
 namespace f4m_1422ffa50 {

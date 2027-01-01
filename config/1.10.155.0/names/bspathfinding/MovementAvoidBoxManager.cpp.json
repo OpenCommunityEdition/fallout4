@@ -11,29 +11,6 @@
 "?Update@MovementAvoidBoxManager@f4m_142530d80@@QEAAXXZ": "?Update@MovementAvoidBoxManager@@QEAAXXZ",
 "?etMemContextS@f4m_142530d80@@3HA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
 },
-"3": {
-"??_7hknpAllHitsCollector@f4m_142530f70@@6B@": "??_7hknpAllHitsCollector@@6B@",
-"??_7hknpConvexShape@f4m_142530f70@@6B@": "??_7hknpConvexShape@@6B@",
-"?CheckAvoidBox@MovementAvoidBoxManager@f4m_142530f70@@AEAA_NAEBVMovementAvoidBoxQuery@2@AEAVResult@MovementAvoidBoxResultSignal@2@@Z": "?CheckAvoidBox@MovementAvoidBoxManager@@AEAA_NAEBVMovementAvoidBoxQuery@@AEAVResult@MovementAvoidBoxResultSignal@@@Z",
-"?DAT_1458ceb18@f4m_142530f70@@3PEAVMovementAvoidBoxResultSignal@1@EA": "?pInstanceS@?1??QinstancePtr@?$BSTSingletonExplicit@VBSPathing@@@@CAAEAPEAVBSPathing@@XZ@4PEAV3@EA",
-"?DEG_TO_RAD@f4m_142530f70@@3MB": "DEG_TO_RAD",
-"?DirectX_g_XMIdentityR3@f4m_142530f70@@3T__m128@@A": "?g_XMIdentityR3@DirectX@@3UXMVECTORF32@1@B",
-"?DirectX_g_XMMask3@f4m_142530f70@@3T__m128@@A": "?g_XMMask3@DirectX@@3UXMVECTORI32@1@B",
-"?GetCell@BSPathingLocation@f4m_142530f70@@QEBAAEBV?$BSTSmartPointer@VBSPathingCell@f4m_142530f70@@UBSTSmartPointerIntrusiveRefCount@2@@2@XZ": "?GetCell@BSPathingLocation@@QEBAAEBV?$BSTSmartPointer@VBSPathingCell@@UBSTSmartPointerIntrusiveRefCount@@@@XZ",
-"?GetMaterialForShape@bhkUtilFunctions@f4m_142530f70@@YAIPEBVhknpShape@2@I@Z": "?GetMaterialForShape@bhkUtilFunctions@@YAIPEBVhknpShape@@I@Z",
-"?GetMaterialIsStairs@bhkUtilFunctions@f4m_142530f70@@YA_NI@Z": "?GetMaterialIsStairs@bhkUtilFunctions@@YA_NI@Z",
-"?Getbhk@bhkNPCollisionObject@f4m_142530f70@@SAPEAV12@AEBVhknpBody@2@@Z": "?Getbhk@bhkNPCollisionObject@@SAPEAV1@AEBVhknpBody@@@Z",
-"?acquireReadAccess@hknpThreadSafetyCheck@f4m_142530f70@@QEAAXXZ": "?acquireReadAccess@hknpThreadSafetyCheck@@QEAAXXZ",
-"?bhkAutoWorldMark_UseEmptyMarks@f4m_142530f70@@3_NA": "?UseEmptyMarks@bhkAutoWorldMark@@0_NA",
-"?fHk2BSScaleSC@f4m_142530f70@@3MB": "fHk2BSScaleSC",
-"?getClosestPoints@hknpWorld@f4m_142530f70@@QEBAXAEBUhknpClosestPointsQuery@2@AEBVhkTransformf@@PEAVhknpCollisionQueryCollector@2@@Z": "?getClosestPoints@hknpWorld@@QEBAXAEBUhknpClosestPointsQuery@@AEBVhkTransformf@@PEAVhknpCollisionQueryCollector@@@Z",
-"?hknpBSWorld_markForRead@hknpBSWorld@f4m_142530f70@@QEBAXXZ": "?markForRead@hknpBSWorld@@QEBAXXZ",
-"?hknpBSWorld_markForWrite@hknpBSWorld@f4m_142530f70@@QEBAXXZ": "?markForWrite@hknpBSWorld@@QEBAXXZ",
-"?hknpBSWorld_unmarkForRead@hknpBSWorld@f4m_142530f70@@QEBAXXZ": "?unmarkForRead@hknpBSWorld@@QEBAXXZ",
-"?hknpBSWorld_unmarkForWrite@hknpBSWorld@f4m_142530f70@@QEBAXXZ": "?unmarkForWrite@hknpBSWorld@@QEBAXXZ",
-"?releaseReadAccess@hknpThreadSafetyCheck@f4m_142530f70@@QEAAXXZ": "?releaseReadAccess@hknpThreadSafetyCheck@@QEAAXXZ",
-"hkVector4fComparison_maskToComparison_f": "hkVector4fComparison_maskToComparison"
-},
 "4": {
 "??0BSPathingLocation@f4m_142531a00@@QEAA@AEBV01@@Z": "??0BSPathingLocation@@QEAA@AEBV0@@Z",
 "?Add@?$BSTArray@VMovementAvoidBoxOperation@f4m_142531a00@@VBSTArrayHeapAllocator@@@f4m_142531a00@@QEAAIAEBVMovementAvoidBoxOperation@2@@Z": "?Add@?$BSTArray@VMovementAvoidBoxOperation@@VBSTArrayHeapAllocator@@@@QEAAIAEBVMovementAvoidBoxOperation@@@Z"

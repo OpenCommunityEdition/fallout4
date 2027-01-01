@@ -84,7 +84,6 @@
 "?gRenderer@BSGraphics@f4m_142886600@@3VRenderer@12@A": "?gRenderer@BSGraphics@@3VRenderer@1@A"
 },
 "6": {
-"?BSEffectShader_GetTechniqueName@f4m_1428887a0@@YAXPEBXIPEADI@Z": "?GetTechniqueName@BSEffectShader@@UEAAXIPEADI@Z",
 "?BSEffectShader_RestoreGeometry@f4m_142887ca0@@YAXPEBUBSEffectShader@1@PEBURenderPassInfo@1@@Z": "?RestoreGeometry@BSEffectShader@@UEAAXPEAVBSRenderPass@@@Z",
 "?BSEffectShader_RestoreTechnique@BSEffectShader@f4m_142885490@@QEAAXI@Z": "?RestoreTechnique@BSEffectShader@@UEAAXI@Z",
 "?BSGraphics_pCurContext@f4m_142885490@@3PEAURenderContext@1@EA": "?pCurContext@BSGraphics@@3PEAVContext@1@EA",

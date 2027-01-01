@@ -7,14 +7,18 @@
 #include "bssystem/bsfixedstring.h"
 #include "game/ai/actor.h"
 #include "game/ai/aiprocess.h"
+#include "game/ai/bgsprocedurecompanionutils.h"
+#include "game/savegame/buffers/bgsloadformbuffer.h"
 #include "shared/ai/bgsprocedurefollow.h"
 #include "shared/ai/bgsprocedurefollow.local.h"
 #include "shared/ai/bgstypeditem.h"
+#include "shared/ai/iaiworldlocation.h"
 #include "shared/ai/iproceduretreeitem.h"
 #include "shared/pathfinding/pathing/pathingrequest.h"
+#include "shared/tesforms/world/tesobjectrefr.h"
 
-extern SettingT<INISettingCollection> uFollowingCompanionFailsBeforeWarpAttempt;
 extern SettingT<INISettingCollection> fFollowingCompanionFailsAtDistanceRatio;
+extern SettingT<INISettingCollection> uFollowingCompanionFailsBeforeWarpAttempt;
 
 SettingT<INISettingCollection> bUseTargetNotFollowingPathBehaviorS("bUseTargetNotFollowingPathBehavior:AI", true);
 
@@ -76,4 +80,21 @@ void BGSProcedureFollowExecState::SetTargetNotFollowingPath(bool aTargetNotFollo
         return;
     }
     TargetNotFollowingPath = aTargetNotFollowingPath;
+}
+
+void BGSProcedureFollowExecState::InitLoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
+    if (!apLoadGameBuffer->GetLoadingPackageFromExtraData()) {
+        Actor *pactor = apLoadGameBuffer->GetActor();
+        if (pactor && pactor->GetCurrentAIProcess()) {
+            BSPointerHandle<TESObjectREFR> target = hTarget;
+            pactor->GetCurrentAIProcess()->SetFollowTarget(target);
+        }
+    }
+    WarpUtil.Initialize(uFollowingCompanionFailsBeforeWarpAttempt.uValue.i, fFollowingCompanionFailsAtDistanceRatio.uValue.f, 150, true);
+    if (pEndWhenFollowerAtLocation)
+        const_cast<IAIWorldLocation *>(pEndWhenFollowerAtLocation)->InitLoadGame(apLoadGameBuffer);
+    if (pEndWhenLeaderAtLocation)
+        const_cast<IAIWorldLocation *>(pEndWhenLeaderAtLocation)->InitLoadGame(apLoadGameBuffer);
+    if (pEndWhenLeaderLeavesLocation)
+        const_cast<IAIWorldLocation *>(pEndWhenLeaderLeavesLocation)->InitLoadGame(apLoadGameBuffer);
 }

@@ -10,57 +10,6 @@
 #include <emmintrin.h>
 #include <new>
 
-// @f4 0x14292da40
-// futSetLastError   lasterror.cpp:61
-namespace f4m_14292da50 {
-enum FutErrorCodeE : int { FUT_ERROR_NONE = 0 };
-extern int lastError_f;
-extern char DAT_146734584;
-void fr2Assert_f(const char* file, int line);
-void FreeDefaultAlignedAllocation(void* block);
-// src: PC_PDB_2019 0x14292da50
-void futSetLastError(FutErrorCodeE err, std::basic_string<char, std::char_traits<char>, std::allocator<char> > txt)
-{
-    {
-        if (lastError_f == 0)
-        {
-            uint64_t n = *(uint64_t*)((uint8_t*)&txt + 0x10);
-            lastError_f = err;
-            if ((uint32_t)n >= 0x100)
-                fr2Assert_f("lastError.cpp", 0x44);
-            uint32_t len = (uint32_t)n < 0x100 ? (uint32_t)n : 0xff;
-            const char* src = *(uint64_t*)((uint8_t*)&txt + 0x18) >= 0x10 ? *(const char**)&txt : (const char*)&txt;
-            memcpy(&DAT_146734584, src, len);
-            (&DAT_146734584)[len] = 0;
-        }
-    }
-}
-}   // namespace f4m_14292da50
-
-// @f4 0x14292db00
-// futGetLastError   lasterror.cpp:78
-namespace f4m_14292db10 {
-enum FutErrorCodeE
-{
-    FUT_ERROR_NONE = 0
-};
-
-struct FutErrorC
-{
-    FutErrorCodeE code;
-    char text[1];
-};
-
-extern FutErrorC lastError_f;
-
-// src: PC_PDB_2019 0x14292db10
-FutErrorCodeE futGetLastError(std::string& txt)
-{
-    txt.assign(lastError_f.text);
-    return lastError_f.code;
-}
-}   // namespace f4m_14292db10
-
 // @f4 0x14292db50
 // futGetLastErrorMessage   lasterror.cpp:84
 namespace f4m_14292db60 {
@@ -140,62 +89,6 @@ bool futGetLastErrorMessage(std::string& txt)  // src: PC_PDB_2019 0x14292db60
     return false;
 }
 }   // namespace f4m_14292db60
-
-// @f4 0x14292dd40
-// futPrintLastError   lasterror.cpp:167
-namespace f4m_14292dd50 {
-// The C++ library's string as far as this unit uses it (VS2012 layout).  src: PC_PDB_2019 (class name)
-namespace std {
-    template <class Elem>
-    struct char_traits;
-    template <class T>
-    class allocator;
-
-    template <class Elem, class Traits, class Alloc>
-    class basic_string {
-    public:
-        enum {
-            _BUF_SIZE = 16
-        };
-
-        basic_string() { _Tidy(); }
-        ~basic_string() { _Tidy(true); }
-
-        void _Tidy(bool _Built = false)
-        {
-            if (_Built && _BUF_SIZE <= _Myres) {
-                ::operator delete(_Bx._Ptr);
-            }
-            _Myres = _BUF_SIZE - 1;
-            _Mysize = 0;
-            _Bx._Buf[0] = Elem();
-        }
-
-        union {
-            Elem _Buf[_BUF_SIZE];
-            Elem* _Ptr;
-        } _Bx;
-        size_t _Mysize;
-        size_t _Myres;
-    };
-}
-
-typedef std::basic_string<char, std::char_traits<char>, std::allocator<char> > String;
-
-// src: PC_PDB_2019 (function names)
-bool futGetLastErrorMessage(String& arMessage);
-
-// fr2Assert (bound in the shared symbol map)
-void fr2Error(const char* apSystem, int aiLine, const char* apMessage);
-
-// src: PC_PDB_2019 0x14292dd50
-void futPrintLastError()
-{
-    String txt;
-    futGetLastErrorMessage(txt);
-    fr2Error("FUT System", 0, "Error");
-}
-}   // namespace f4m_14292dd50
 
 // @f4 0x14292ddb0
 // futAssertLastError   lasterror.cpp:179

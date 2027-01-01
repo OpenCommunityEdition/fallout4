@@ -25,6 +25,8 @@ MemoryFileStream::MemoryFileStream(const BSTSmartPointer<MemoryFileBuffer> &arsp
     Stream(static_cast<unsigned int>(arspBuffer->QSize()), false), spBuffer(arspBuffer), uiFilePos(0) {
 }
 
+MemoryFileStream::~MemoryFileStream() {}
+
 MemoryFileStream::MemoryFileStream(const MemoryFileStream &arRhs) : Stream(arRhs), spBuffer(arRhs.spBuffer), uiFilePos(0) {}
 
 ErrorCode MemoryFileStream::DoCreateAsync(BSTSmartPointer<AsyncStream, BSTSmartPointerIntrusiveRefCount> &arspResult) const {
@@ -42,9 +44,16 @@ ErrorCode MemoryFileStream::DoWrite(const void *apBuffer, unsigned __int64 auiBy
 
 void MemoryFileStream::DoClose() {}
 
+bool MemoryFileStream::DoGetName(BSFixedString &arResult) const {
+    arResult = spBuffer->QName();
+    return true;
+}
+
 ErrorCode MemoryFileStream::DoGetInfo(Info &arResult) {
     return EC_UNSUPPORTED;
 }
+
+MemoryFileLocation::~MemoryFileLocation() {}
 
 }  // namespace BSResource
 

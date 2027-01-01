@@ -27,18 +27,10 @@
 "?sNoteFactory_f@f4m_142b6d560@@3V?$ConcreteFormFactory@VBGSNote@f4m_142b6d560@@$0DC@@1@A": "sNoteFactory"
 },
 "3": {
-"?BGSDefaultObject_ctor@f4m_1429d3ea0@@YAXPEAXPEBDE1@Z": "??0BGSDefaultObject@@QEAA@PEBDE0@Z",
-"?BGSDefaultObject_dtor@f4m_142b6d550@@YAXPEAX@Z": "??1BGSDefaultObject@@UEAA@XZ",
 "?DAT_142cb5f68@f4m_1429d3f60@@3PAPEAXA": "??_7?$ConcreteObjectFormFactory@VBGSNote@@$0DC@$0DG@$00@@6B@",
-"?FutureRetroHolotapes_DO_f@f4m_1429d3ea0@@3PAEA": "?FutureRetroHolotapes_DO@@3VBGSDefaultObject@@A",
-"?FutureRetroHolotapes_DO_f@f4m_142b6d550@@3DA": "?FutureRetroHolotapes_DO@@3VBGSDefaultObject@@A",
 "?IFormFactory_RegisterFormFactory@f4m_1429d3f60@@YAXEPEAX@Z": "?RegisterFormFactory@IFormFactory@@SAXEPEAV1@@Z",
-"?atexit_f@f4m_1429d3ea0@@YAXP6AXXZ@Z": "atexit",
 "?atexit_f@f4m_1429d3f60@@YAHP6AXXZ@Z": "atexit",
-"?destroy_FutureRetroHolotapes_DO@f4m_1429d3ea0@@YAXXZ": "`dynamic atexit destructor for 'FutureRetroHolotapes_DO''",
-"?destroy_FutureRetroHolotapes_DO@f4m_142b6d550@@YAXXZ": "`dynamic atexit destructor for 'FutureRetroHolotapes_DO''",
 "?destroy_sNoteFactory@f4m_1429d3f60@@YAXXZ": "`anonymous namespace'::`dynamic atexit destructor for 'sNoteFactory''",
-"?init_FutureRetroHolotapes_DO@f4m_1429d3ea0@@YAXXZ": "`dynamic initializer for 'FutureRetroHolotapes_DO''",
 "?init_sNoteFactory@f4m_1429d3f60@@YAXXZ": "`anonymous namespace'::`dynamic initializer for 'sNoteFactory''",
 "?sNoteFactory_f@f4m_1429d3f60@@3PEAXEA": "sNoteFactory",
 "BGSNote_dtor": "??1BGSNote@@UEAA@XZ",

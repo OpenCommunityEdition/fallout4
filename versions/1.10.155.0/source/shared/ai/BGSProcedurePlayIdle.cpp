@@ -1,7 +1,15 @@
+#include <intrin.h>
+#include "bscore/bstevent.h"
 #include "bsmain/bspointerhandle.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "game/savegame/buffers/bgsloadformbuffer.h"
+#include "gamebryo/corelibs/nimain/nirefobject.h"
+#include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/ai/bgsprocedureplayidle.h"
 #include "shared/ai/bgsprocesscontext.h"
+#include "shared/misc/handlemanager.h"
+#include "shared/tesforms/world/tesobjectrefr.h"
+#include "shared/tesforms/world/tesobjectrefr_events.h"
 
 namespace TESObjectREFR_Events { void RegisterForPickNewIdleEvent(BSTEventSink<TESPickNewIdleEvent> *apSink); }
 namespace TESObjectREFR_Events { void UnregisterForPickNewIdleEvent(BSTEventSink<TESPickNewIdleEvent> *apSink); }
@@ -28,6 +36,18 @@ BGSProcedurePlayIdleExecState::BGSProcedurePlayIdleExecState() {
 
 BGSProcedurePlayIdleExecState::~BGSProcedurePlayIdleExecState() {
     TESObjectREFR_Events::UnregisterForPickNewIdleEvent(this);
+}
+
+BSEventNotifyControl BGSProcedurePlayIdleExecState::ProcessEvent(const TESPickNewIdleEvent &arEvt, BSTEventSource<TESPickNewIdleEvent> *) {
+    NiPointer<TESObjectREFR> spactor;
+    BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hActorRef, spactor);
+    if (spactor) {
+        if (spactor == arEvt.spSubject) {
+            ++uiIdlesPlayed;
+            pCurrentIdle = 0;
+        }
+    }
+    return Continue;
 }
 
 void BGSProcedurePlayIdleExecState::RecycleChildren() {

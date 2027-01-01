@@ -1,11 +1,13 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hknpWeldingModifier.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+#include <new>
 #include <xmmintrin.h>
 #include "havok/common/base/container/localarray/hklocalbuffer.h"
 #include "havok/common/base/math/functions/hkmathfuncs.h"
 #include "havok/common/base/math/vector/hksimdfloat32.h"
 #include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/types/hkbasetypes.h"
+#include "havok/geometry/internal/algorithms/welding/hkcdweldingutil.h"
 #include "havok/physics/internal/collide/narrowphase/welding/hknpweldingutil.h"
 #include "havok/physics/physics/collide/shape/convex/hknpconvexshapeutil.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
@@ -34,3 +36,8 @@ template hknpWeldingUtil::ManifoldData & hkFixedArray<hknpWeldingUtil::ManifoldD
 template struct EmitConversion<hkPadSpu<hknpWeldingUtil::ManifoldData *>, hknpWeldingUtil::ManifoldData *>;
 template hknpWeldingUtil::ManifoldData * hkFixedArray<hknpWeldingUtil::ManifoldData>::begin();
 template hknpWeldingUtil::ManifoldData * hkPadSpu<hknpWeldingUtil::ManifoldData *>::val() const;
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p, float a0) { ::new (p) hkcdWeldingUtil::Config(a0); }
+#pragma inline_depth()

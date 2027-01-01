@@ -29,25 +29,6 @@ int init_HandleEntries() {
 }
 }   // namespace f4m_1429a2290
 
-// @f4 0x1429a22d0
-// `dynamic initializer for 'BGSRetargetOnDeleteExtraData::RetargetExtraName''   bgsretargetondeleteextradata.cpp:13
-namespace f4m_1429a22e0 {
-// The dynamic initializer of a static object, written out as the function the compiler generates, because the
-// checker binds only placeholders.
-
-void BSFixedString_ctor(void* object, const char* name);
-int atexit_f(void* destructor);
-
-extern unsigned char BGSRetargetOnDeleteExtraData_RetargetExtraName[];
-extern unsigned char destroy_RetargetExtraName[];
-
-void init_RetargetExtraName()
-{
-    BSFixedString_ctor(BGSRetargetOnDeleteExtraData_RetargetExtraName, "BGSRetargetOnDeleteExtra");
-    atexit_f(destroy_RetargetExtraName);
-}
-}   // namespace f4m_1429a22e0
-
 // @f4 0x142b52500
 // `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''
 namespace f4m_142b52510 {
@@ -91,14 +72,3 @@ void destroy_HandleEntries()
     }
 }
 }   // namespace f4m_142b52510
-
-// @f4 0x142b52580
-// `dynamic atexit destructor for 'BGSRetargetOnDeleteExtraData::RetargetExtraName''
-namespace f4m_142b52590 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char BGSRetargetOnDeleteExtraData_RetargetExtraName;
-void BSFixedString_dtor(void *object);
-
-void destroy_RetargetExtraName_2() { BSFixedString_dtor(&BGSRetargetOnDeleteExtraData_RetargetExtraName); }
-}   // namespace f4m_142b52590

@@ -747,77 +747,6 @@ void ReferenceEffect::GetAimVectorEndpoint(TESObjectREFR* apReference, NiPoint3&
 }
 }   // namespace f4m_140c7c710
 
-// @f4 0x140c7cd30
-// ConcreteTempEffectFactory<ReferenceEffect,8>::Create   bstempeffect.h:104
-namespace f4m_140c7cd40 {
-class MemoryManager;
-extern MemoryManager DAT_1438cc980;
-extern int DAT_1438cce00;
-extern void MemoryManager_UpdateInitState(MemoryManager*, int*);
-extern void* MemoryManager_Allocate(MemoryManager*, size_t, unsigned, bool);
-
-
-class TESObjectCELL;
-class BSTempEffect;
-extern void BSTempEffect_ctor(BSTempEffect*, TESObjectCELL*, float) throw();
-
-class __declspec(novtable) NiRefObject {
-    unsigned refCount;
-public:
-    virtual ~NiRefObject();
-};
-class __declspec(novtable) NiObject : public NiRefObject {};
-
-class __declspec(novtable) BSTempEffect : public NiObject {
-public:
-    float lifetime;
-    TESObjectCELL* cell;
-    float age;
-    bool initialized;
-    unsigned effectID;
-public:
-    virtual ~BSTempEffect();
-    BSTempEffect(TESObjectCELL* parent, float duration) { BSTempEffect_ctor(this, parent, duration); }
-};
-
-class TESObjectREFR;
-template <class T>
-class BSPointerHandle {
-    unsigned handle;
-public:
-    BSPointerHandle() : handle(0) {}
-};
-class ReferenceEffectController;
-class ReferenceEffect : public BSTempEffect {
-    ReferenceEffectController* controller;
-    BSPointerHandle<TESObjectREFR> target, aimAtTarget;
-    bool finished, ownController;
-public:
-    ReferenceEffect() : BSTempEffect(0, 0.0f), controller(0),
-                        finished(false), ownController(false) { lifetime = FLT_MAX; }
-    virtual ~ReferenceEffect();
-};
-class ITempEffectFactory {
-public:
-    virtual BSTempEffect* Create() = 0;
-};
-
-template <class Effect, int Type>
-class ConcreteTempEffectFactory : public ITempEffectFactory {
-public:
-    virtual BSTempEffect* Create();
-};
-
-template <>
-// src: PC_PDB_2019 0x140c7cd40
-BSTempEffect* ConcreteTempEffectFactory<ReferenceEffect, 8>::Create() {
-    if (DAT_1438cce00 != 2)
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-    void* storage = MemoryManager_Allocate(&DAT_1438cc980, sizeof(ReferenceEffect), 0, false);
-    return new (storage) ReferenceEffect;
-}
-}   // namespace f4m_140c7cd40
-
 // @f4 0x142a97d20
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSResource:   bsresourcestreamer.h:162
 namespace f4m_142a97d30 {
@@ -844,37 +773,6 @@ void init_MaxKeyValue_5()
 }
 }   // namespace f4m_142a97d40
 
-// @f4 0x142a97d40
-// `dynamic initializer for 'ReferenceEffect::ms_RTTI''   referenceeffect.cpp:36
-namespace f4m_142a97d50 {
-extern "C" {
-void NiRTTI_ctor(void* a, const char* name, void* c);
-extern uint8_t ReferenceEffect_ms_RTTI;
-extern uint8_t BSTempEffect_ms_RTTI;
-}
-
-// src: string ReferenceEffect; registers this Gamebryo type.
-void RegisterType_ReferenceEffect()
-{
-    NiRTTI_ctor(&ReferenceEffect_ms_RTTI, "ReferenceEffect", &BSTempEffect_ms_RTTI);
-}
-}   // namespace f4m_142a97d50
-
-// @f4 0x142a97e40
-// `anonymous namespace'::`dynamic initializer for 'sDefaultMagicEffectFactory''   referenceeffect.cpp:43
-namespace f4m_142a97e50 {
-extern unsigned char sDefaultMagicEffectFactory_f[];
-void ITempEffectFactory_RegisterFactory(unsigned char, void*);
-void atexit_f(void (*)());
-void destroy_sDefaultMagicEffectFactory();
-
-void init_sDefaultMagicEffectFactory()
-{
-    ITempEffectFactory_RegisterFactory(8, sDefaultMagicEffectFactory_f);
-    atexit_f(destroy_sDefaultMagicEffectFactory);
-}
-}   // namespace f4m_142a97e50
-
 // @f4 0x142bd5d60
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSRes
 namespace f4m_142bd5d70 {
@@ -894,20 +792,3 @@ void destroy_MaxKeyValue_5()
 {
 }
 }   // namespace f4m_142bd5d80
-
-// @f4 0x142bd5d90
-// `anonymous namespace'::`dynamic atexit destructor for 'sDefaultMagicEffectFactory''
-namespace f4m_142bd5da0 {
-extern unsigned char DAT_142c5afb8[];
-extern unsigned char DAT_142d31840[];
-extern void* sDefaultMagicEffectFactory_f;
-void ITempEffectFactory_UnregisterFactory(unsigned char);
-
-void* destroy_sDefaultMagicEffectFactory()
-{
-    sDefaultMagicEffectFactory_f = DAT_142d31840;
-    ITempEffectFactory_UnregisterFactory(8);
-    sDefaultMagicEffectFactory_f = DAT_142c5afb8;
-    return DAT_142c5afb8;
-}
-}   // namespace f4m_142bd5da0

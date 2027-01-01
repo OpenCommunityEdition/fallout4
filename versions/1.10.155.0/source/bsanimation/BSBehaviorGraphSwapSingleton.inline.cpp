@@ -117,6 +117,7 @@ template BSTTuple<hkbBehaviorGraph const *, SymbolMapCollection>::BSTTuple();
 template CleanupQueue<GlobalTransitionDataQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>::CleanupQueue();
 template TupleUtils::FirstObjectComparisonFunctor<hkbBehaviorGraph const *, SymbolMapCollection>::FirstObjectComparisonFunctor();
 template BSTLocklessQueue::ObjMultiProdCons<hkRefPtr<hkbBehaviorGraph::GlobalTransitionData>, 64, 0>::ObjMultiProdCons();
+template BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<hkRefPtr<hkbBehaviorGraph::GlobalTransitionData>, 128, 0>, hkRefPtr<hkbBehaviorGraph::GlobalTransitionData>, 64, 0>::ObjQueueBase();
 template BSTLocklessQueue::PtrMultiProdCons<hkRefPtr<hkbBehaviorGraph::GlobalTransitionData>, 128, 0>::PtrMultiProdCons();
 template QueueWithOverflow<hkRefPtr<hkbBehaviorGraph::GlobalTransitionData>, 64>::QueueWithOverflow();
 template hkArray<int, hkContainerHeapAllocator>::hkArray(int, int const &);

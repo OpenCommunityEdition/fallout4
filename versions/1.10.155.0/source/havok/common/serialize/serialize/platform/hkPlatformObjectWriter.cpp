@@ -7,7 +7,14 @@
 #include "havok/source/common/base/container/pointermap/hkpointermap.h"
 #include "havok/source/common/serialize/util/hkstructurelayout.h"
 
+namespace hkDeepCopier { hkResult freeDeepCopy(void *); }
+
 hkPlatformObjectWriter::Cache::Cache() {}
+
+hkPlatformObjectWriter::Cache::~Cache() {
+    for (int i = 0; i < m_allocations.getSize(); ++i)
+        hkDeepCopier::freeDeepCopy(m_allocations[i]);
+}
 
 hkPlatformObjectWriter::~hkPlatformObjectWriter() {
     m_copier->removeReference();

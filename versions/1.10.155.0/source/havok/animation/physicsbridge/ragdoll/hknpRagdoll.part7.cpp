@@ -36,16 +36,3 @@ Object* Object::hknpRagdollData_ctor_3(void* context,Ref* r,const Array& rhs){hk
  int n=rhs.count;array.count=n;int* d=array.data;int* s=rhs.data;for(int i=0;i<n;++i)d[i]=s[i];return this;
 }
 }   // namespace f4m_1418db390
-
-// @f4 0x1418dc0b0
-// hknpRagdoll::getPoseWorldSpace   hknpragdoll.cpp:116
-namespace f4m_1418dc0c0 {
-extern unsigned char hkQsTransformf_identityStorage_f[];
-void hknpRagdoll_getPoseWorldSpace(void*, void*, void*, int);
-
-void hknpRagdoll_getPoseWorldSpace_2(void* apArg1, void* apArg2)
-{
-    hknpRagdoll_getPoseWorldSpace(apArg1, apArg2, hkQsTransformf_identityStorage_f, 0);
-}
-}   // namespace f4m_1418dc0c0
-

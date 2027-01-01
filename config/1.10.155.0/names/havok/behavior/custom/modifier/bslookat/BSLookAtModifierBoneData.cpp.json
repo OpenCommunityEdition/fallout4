@@ -15,9 +15,7 @@
 "?DAT_143828480@f4m_141f77970@@3T__m128@@A": "?g_vectorfConstants@@3QBT__m128@@B+0x30",
 "?DAT_143828650@f4m_141f777e0@@3T__m128@@B": "?g_vectorfConstants@@3QBT__m128@@B+0x200",
 "?DAT_143828650@f4m_141f77970@@3T__m128@@A": "?g_vectorfConstants@@3QBT__m128@@B+0x200",
-"?DAT_143828650@f4m_141f77d50@@3T__m128@@B": "?g_vectorfConstants@@3QBT__m128@@B+0x200",
 "?Init@BSLookAtModifierBoneData@f4m_141f77aa0@@QEAAXAEBVhkaSkeleton@2@@Z": "?Init@BSLookAtModifierBoneData@@QEAAXAEBVhkaSkeleton@@@Z",
-"?Reset@BSLookAtModifierBoneData@f4m_141f77aa0@@QEAAXXZ": "?Reset@BSLookAtModifierBoneData@@QEAAXXZ",
-"?Reset@BSLookAtModifierBoneData@f4m_141f77d50@@QEAAXXZ": "?Reset@BSLookAtModifierBoneData@@QEAAXXZ"
+"?Reset@BSLookAtModifierBoneData@f4m_141f77aa0@@QEAAXXZ": "?Reset@BSLookAtModifierBoneData@@QEAAXXZ"
 }
 }

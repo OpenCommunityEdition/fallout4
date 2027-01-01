@@ -9,49 +9,6 @@
 #include <xmmintrin.h>
 #include <emmintrin.h>
 
-// @f4 0x141ec26c0
-// hclSimClothData::LandscapeCollisionData::LandscapeCollisionData   hclsimclothdata.cpp:58
-namespace f4m_141ec26d0 {
-// src: PC_PDB_2019 0x141ec26d0 (class layout from the same build; stand-in types are named after the
-// field types, their members after offsets)
-
-struct hkBool
-{
-    hkBool() : unk00(0) {}
-
-    uint8_t unk00;   // 00
-    uint8_t pad01[0x3];
-};
-
-struct hkBool_0C
-{
-    hkBool_0C() : unk00(0) {}
-
-    uint8_t unk00;   // 00
-};
-
-namespace hclSimClothData {
-class LandscapeCollisionData
-{
-public:
-    LandscapeCollisionData();
-
-    float m_landscapeRadius;   // 00
-    hkBool m_enableStuckParticleDetection;   // 04 hkBool
-    float m_stuckParticlesStretchFactorSq;   // 08
-    hkBool_0C m_pinchDetectionEnabled;   // 0C hkBool
-    char m_pinchDetectionPriority;   // 0D
-    float m_pinchDetectionRadius;   // 10
-};
-}
-
-
-hclSimClothData::LandscapeCollisionData::LandscapeCollisionData()
-    : m_landscapeRadius(0.0500000007f), m_enableStuckParticleDetection(), m_stuckParticlesStretchFactorSq(9.0f), m_pinchDetectionEnabled(), m_pinchDetectionPriority(0), m_pinchDetectionRadius(0.0f)
-{
-}
-}   // namespace f4m_141ec26d0
-
 // @f4 0x141ec29f0
 // hclSimClothData::createPoseBuffer   hclsimclothdata.cpp:112
 namespace f4m_141ec2a00 {
@@ -159,23 +116,3 @@ OverridableSimulationInfo* hclSimClothData_OverridableSimulationInfo_ctor(Overri
     return result;
 }
 }   // namespace f4m_141ec2b20
-
-// @f4 0x141ec2bc0
-// hclSimClothData::TransferMotionData::TransferMotionData   hclsimclothdata.cpp:64
-namespace f4m_141ec2bd0 {
-// Fills the record with its defaults (two scales of 1, everything else cleared) and returns it.
-char* hclSimClothData_TransferMotionData_ctor(char* record)
-{
-    *reinterpret_cast<void**>(record) = 0;
-    record[8] = 0;
-    *reinterpret_cast<uint32_t*>(record + 0xC) = 0;
-    *reinterpret_cast<uint32_t*>(record + 0x10) = 0;
-    *reinterpret_cast<uint32_t*>(record + 0x14) = 0;
-    *reinterpret_cast<float*>(record + 0x18) = 1.0f;
-    record[0x1C] = 0;
-    *reinterpret_cast<void**>(record + 0x20) = 0;
-    *reinterpret_cast<uint32_t*>(record + 0x28) = 0;
-    *reinterpret_cast<float*>(record + 0x2C) = 1.0f;
-    return record;
-}
-}   // namespace f4m_141ec2bd0

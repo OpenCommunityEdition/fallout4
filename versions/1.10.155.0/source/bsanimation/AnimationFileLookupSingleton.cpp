@@ -7,12 +7,17 @@
 extern BSFixedString ProjectFileInfoRootPathSC;
 #endif
 
+namespace {
+
+BSFixedString ProjectFileInfoRootPathSC("Meshes/AnimTextData/AnimationFileData/");
+BSTArray<BSFixedString, BSTArrayHeapAllocator> EmptyAS;
+
+}  // namespace
+
 namespace AnimationFileLookupSingleton {
 
 #ifdef BETAVERSION
-const BSFixedString &GetAnimationFileDataRelativePath() {
-    return ProjectFileInfoRootPathSC;
-}
+
 #endif
 
 bool GetProjectRootBehavior(const BSFixedString &arProject, BSFixedString &arRootBehavior) {

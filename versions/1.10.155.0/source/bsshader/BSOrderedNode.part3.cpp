@@ -1,69 +1,6 @@
 #include "f4_common.h"
 
 
-// @f4 0x1428be870
-// BSOrderedNode::IsEqual   bsorderednode.cpp:190
-namespace f4m_1428be880 {
-class NiObject
-{
-public:
-    virtual ~NiObject();
-    virtual bool IsEqual(NiObject* pkObject);
-};
-
-class NiNode : public NiObject
-{
-public:
-    virtual bool IsEqual(NiObject* pkObject);
-    char pad08[0x138];
-};
-
-class BSNiNode : public NiNode
-{
-};
-
-class NiPoint3
-{
-public:
-    bool operator==(const NiPoint3& kPt) const { return x == kPt.x && y == kPt.y && z == kPt.z; }
-    float x, y, z;
-};
-
-class NiBound
-{
-public:
-    bool operator==(const NiBound& kBound) const { return m_kCenter == kBound.m_kCenter && m_fRadius == kBound.m_fRadius; }
-    NiPoint3 m_kCenter;
-    float m_fRadius;
-};
-
-class BSOrderedNode : public BSNiNode
-{
-public:
-    virtual bool IsEqual(NiObject* pkObject);
-
-    NiBound StaticBound;
-    bool bHasStaticBound;
-};
-
-// src: PC_PDB_2019 0x1428be880
-bool BSOrderedNode::IsEqual(NiObject* pkObject)
-{
-    bool bEqual = NiNode::IsEqual(pkObject);
-    if (bEqual)
-    {
-        BSOrderedNode* pkNode = (BSOrderedNode*)pkObject;
-        if (bHasStaticBound != pkNode->bHasStaticBound)
-            bEqual = false;
-        else if (bHasStaticBound)
-            bEqual = StaticBound == pkNode->StaticBound;
-        else
-            bEqual = true;
-    }
-    return bEqual;
-}
-}   // namespace f4m_1428be880
-
 // @f4 0x1428bea30
 // BSOrderedNode::BSOrderedNode   bsorderednode.cpp:37
 namespace f4m_1428bea40 {

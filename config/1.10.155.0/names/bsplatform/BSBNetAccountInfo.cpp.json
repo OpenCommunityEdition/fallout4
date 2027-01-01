@@ -1,8 +1,4 @@
 {
-"2": {
-"??0BSBNetAccountInfo@BSPlatform@f4m_14256bd40@@QEAA@XZ": "??0BSBNetAccountInfo@BSPlatform@@QEAA@XZ",
-"?Set@?$BSStringT@D$0?0VDynamicMemoryManagementPol@f4m_14256bd40@@@f4m_14256bd40@@QEAA_NPEBD_K@Z": "?Set@?$BSStringT@D$0?0VDynamicMemoryManagementPol@@@@QEAA_NPEBD_K@Z"
-},
 "3": {
 "?AddUninitialized@BSTArrayBase@@QEAAIAEAUIAllocatorFunctor@1@II@Z": "?AddUninitialized@BSTArrayBase@@QEAAIAEBUIAllocatorFunctor@1@II@Z",
 "?BSPlatform_BSBNetAccountInfo_ValidForQuickCreate@f4m_14256bf00@@YA_NPEBD@Z": "?ValidForQuickCreate@BSBNetAccountInfo@BSPlatform@@QEBA_NXZ",

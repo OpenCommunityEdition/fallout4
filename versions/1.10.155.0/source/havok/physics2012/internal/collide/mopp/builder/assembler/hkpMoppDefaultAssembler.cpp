@@ -13,7 +13,15 @@ void hkpMoppDefaultAssembler::updateParams(const hkpMoppAssembler::hkpMoppAssemb
     m_params = arMoppAssemblerParams;
 }
 
-hkpMoppDefaultAssembler::~hkpMoppDefaultAssembler() {}
+hkpMoppDefaultAssembler::~hkpMoppDefaultAssembler() {
+}
+
+int hkpMoppDefaultAssembler::calcRescaleBits(const hkpMoppAssemblerNodeInfo &arMoppAssemblerNodeInfo,
+                                             hkpMoppAssemblerNodeInfo &arMoppAssemblerNodeInfo2) {
+    int iValue = arMoppAssemblerNodeInfo2.m_maxExtentsSignificantBits - 8;
+    int iValue2 = arMoppAssemblerNodeInfo.m_currentBitsResolution - (iValue > 0 ? iValue : 0);
+    return iValue2 > arMoppAssemblerNodeInfo.m_currentBitsResolution ? arMoppAssemblerNodeInfo.m_currentBitsResolution : iValue2;
+}
 
 void hkpMoppDefaultAssembler::fixScale(hkpMoppTreeNode *apMoppTreeNode) {
     for (hkpMoppTreeNode *pMoppTreeNode = apMoppTreeNode; pMoppTreeNode; pMoppTreeNode = pMoppTreeNode->m_parent) {

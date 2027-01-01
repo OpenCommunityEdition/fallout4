@@ -4,15 +4,14 @@
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/source/cloth/cloth/buffer/usage/hclbufferusage.h"
 #include "havok/source/cloth/cloth/cloth/hclclothinstance.h"
-#include "havok/source/cloth/cloth/operator/hcloperator.h"
-#include "havok/source/cloth/cloth/operator/hcloperatortype.h"
-#include "havok/source/common/base/container/array/hkarray.h"
 
-hclBoneSpaceSkinPNTOperator::hclBoneSpaceSkinPNTOperator() : hclBoneSpaceSkinOperator(HCL_OPERATOR_BONESPACE_SKIN_PNT) {
+hclBoneSpaceSkinPNTOperator::hclBoneSpaceSkinPNTOperator() :
+    hclBoneSpaceSkinOperator(HCL_OPERATOR_BONESPACE_SKIN_PNT) {
     m_name = "Bone-Space Skin Operator (PNT)";
 }
 
-hclBoneSpaceSkinPNTOperator::~hclBoneSpaceSkinPNTOperator() {}
+hclBoneSpaceSkinPNTOperator::~hclBoneSpaceSkinPNTOperator() {
+}
 
 unsigned int hclBoneSpaceSkinPNTOperator::spuElfsSupported() const {
     return 1;

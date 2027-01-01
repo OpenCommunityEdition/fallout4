@@ -1,6 +1,8 @@
 #include "bsmain/bstestobjects.h"
+#include "bsshader/bsshaderutil.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/nicolor.h"
+#include "gamebryo/corelibs/nimain/ninode.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 
 extern NiColorA RED;
@@ -15,6 +17,11 @@ NiAVObject *BSTestObjects::CreateBox(const NiPoint3 &arCenter, float afRadius, c
     NiPoint3 kPoint3(arCenter.x, arCenter.y - afRadius, arCenter.z);
     NiPoint3 kPoint32(arCenter.x, arCenter.y + afRadius, arCenter.z);
     return CreateBox(kPoint3, kPoint32, afRadius, afRadius, afRadius, afRadius, apColor, apColor);
+}
+
+NiAVObject *BSTestObjects::CreateSphere(float afRadius, unsigned short aiSlices, unsigned short aiStacks, const NiColorA *apColor) {
+    return BSShaderUtil::GenerateSphere(afRadius, *(apColor ? apColor : &NiColorA::WHITE), *(apColor ? apColor : &NiColorA::WHITE),
+        aiSlices, aiStacks);
 }
 
 NiAVObject *BSTestObjects::CreateTorus(float afInnerRadius, float afOuterRadius, unsigned short aiSlices, unsigned short aiStacks,

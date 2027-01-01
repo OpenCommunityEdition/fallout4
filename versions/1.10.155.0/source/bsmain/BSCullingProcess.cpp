@@ -18,6 +18,7 @@
 #include "gamebryo/corelibs/nimain/nicamera.h"
 #include "gamebryo/corelibs/nimain/nicullingprocess.h"
 #include "gamebryo/corelibs/nimain/nifrustumplanes.h"
+#include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nitransform.h"
 #include "gamebryo/corelibs/nimain/nivisiblearray.h"
 
@@ -52,6 +53,8 @@ bool BSCuller::TestBaseVisibility(const DirectX::XMFLOAT4A &aBound) {
     }
     return bResult;
 }
+
+CullingJob::BatchCull::BatchParam::BatchParam() : pGroup(nullptr), pCustomCamera(nullptr), pCustomClipPlanes(nullptr), uiFetchP1Lock(0), bUseExistingVis(true), bFirstStageOnly(false) {}
 
 namespace CullingJob {
 
@@ -95,6 +98,12 @@ void *SubGroupAlloc::Allocate(unsigned int auiSize) {
 void SubGroupAlloc::Deallocate(void *apBlock) {
     SubGroupScrapHeap::QInstance().Deallocate(apBlock);
 }
+
+}  // namespace CullingJob
+
+CullingJob::SubGroup::SubGroup() : pCurP1(nullptr) {}
+
+namespace CullingJob {
 
 bool QBatchEnabled() {
     return INI::bBatchEnabled.Bool();
@@ -140,6 +149,32 @@ BSCullingProcess::~BSCullingProcess() {
 
 void BSCullingProcess::SetAccumulator(NiAccumulator *apAccumulator) {
     spAccumulator = apAccumulator;
+}
+
+void BSCullingProcess::Process(const NiCamera *apCamera, NiAVObject *apScene, NiVisibleArray *apVisibleSet) {
+    if (!apCamera)
+        return;
+    if (!apScene)
+        return;
+    m_pkCamera = apCamera;
+    SetFrustum(apCamera->GetViewFrustum());
+    if (bCustomCullPlanes)
+        m_kPlanes = kCustomCullPlanes;
+    NiVisibleArray *pkSaveVisibleSet = 0;
+    if (apVisibleSet) {
+        pkSaveVisibleSet = m_pkVisibleSet;
+        m_pkVisibleSet = apVisibleSet;
+    }
+    NiPointer<NiAccumulator> spSorter;
+    if (!m_pkVisibleSet) {
+        if (spAccumulator) {
+            spSorter = spAccumulator;
+            spSorter->StartAccumulating(apCamera);
+        }
+    }
+    apScene->Cull(*this);
+    if (apVisibleSet)
+        m_pkVisibleSet = pkSaveVisibleSet;
 }
 
 void BSCullingProcess::ProcessNonRecurse(const NiCamera *apCamera, NiAVObject *apScene) {

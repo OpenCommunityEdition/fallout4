@@ -1,15 +1,36 @@
 #include "bscore/bstarray.h"
+#include "bscore/memorycontexttracker.h"
+#include "bscore/memorydefs.h"
 #include "bscore/memorymanager.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstcreatefactory.h"
 #include "shared/ai/bgsnamedpackagedata.h"
 #include "shared/ai/bgsprocedure.h"
 #include "shared/ai/ipackagedata.h"
+#include "shared/ai/iprocedure.h"
 #include "shared/ai/iproceduretreeitem.h"
+#include "shared/fileio/tesfile.h"
 #include "shared/formcomponents/tesform.h"
 
 unsigned int BGSProcedureDone::GetNumParamsExpected() const {
     return 0;
+}
+
+void BGSProcedureBase::Load(TESFile *apFile) {
+    AutoMemContext tempMemContext(MC_AI_PROCESS, false, __FILE__, __LINE__);
+    if (apFile->GetTESChunk() == FNAM_ID) {
+        apFile->GetChunkData(&uiFlags, 4);
+        apFile->NextChunk();
+    }
+    unsigned int uinumParams = GetNumParamsExpected();
+    Parameters.Load(apFile, uinumParams);
+    if (apFile->GetTESChunk() == PFO2_ID) {
+        pFlagOverrides = new BGSPackageFlagOverrides;
+        pFlagOverrides->Load(apFile);
+    } else if (apFile->GetTESChunk() == PFOR_ID) {
+        pFlagOverrides = new BGSPackageFlagOverrides;
+        pFlagOverrides->Load_DEPRECATED(apFile);
+    }
 }
 
 void BGSProcedureBase::InitItem(TESForm *) {

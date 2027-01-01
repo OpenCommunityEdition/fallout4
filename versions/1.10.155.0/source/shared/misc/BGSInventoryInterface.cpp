@@ -19,6 +19,12 @@
 
 namespace AgentLock { extern BSCriticalSection cs; }
 
+namespace AgentLock {
+
+BSCriticalSection cs;
+
+}  // namespace AgentLock
+
 namespace {
 
 AgentSearchFunctor::AgentSearchFunctor(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahTargetRef,

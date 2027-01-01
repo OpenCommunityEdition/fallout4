@@ -1,10 +1,6 @@
 {
 "2": {
-"??0BufferTracker@hclBufferUsageTracker@f4m_141fb0740@@QEAA@XZ": "??0BufferTracker@hclBufferUsageTracker@@QEAA@XZ",
-"??0hclBufferUsageTracker@f4m_141fb0740@@IEAA@PEBVhclClothData@1@@Z": "??0hclBufferUsageTracker@@IEAA@PEBVhclClothData@@@Z",
-"??1BufferTracker@hclBufferUsageTracker@f4m_141fb0740@@QEAA@XZ": "??1BufferTracker@hclBufferUsageTracker@@QEAA@XZ",
-"?hkArrayUtil_construct@f4m_141fb0b50@@YAXPEAUBufferTracker@1@H@Z": "??$construct@UBufferTracker@hclBufferUsageTracker@@@hkArrayUtil@@SAXPEAUBufferTracker@hclBufferUsageTracker@@HU?$TraitBool@$0A@@hkTrait@@@Z",
-"?setNumberOfVertices@BufferTracker@hclBufferUsageTracker@f4m_141fb0740@@QEAAXI@Z": "?setNumberOfVertices@BufferTracker@hclBufferUsageTracker@@QEAAXI@Z"
+"?hkArrayUtil_construct@f4m_141fb0b50@@YAXPEAUBufferTracker@1@H@Z": "??$construct@UBufferTracker@hclBufferUsageTracker@@@hkArrayUtil@@SAXPEAUBufferTracker@hclBufferUsageTracker@@HU?$TraitBool@$0A@@hkTrait@@@Z"
 },
 "3": {
 "??1BufferTracker@hclBufferUsageTracker@f4m_141fb0ed0@@QEAA@XZ": "??1BufferTracker@hclBufferUsageTracker@@QEAA@XZ",

@@ -6,10 +6,18 @@
 #include "game/magic/magictarget.h"
 #include "game/magic/paralysiseffect.h"
 #include "game/magic/valuemodifiereffect.h"
+#include "shared/magic/effectarchetype.h"
 #include "shared/magic/effectitem.h"
 #include "shared/magic/magicitem.h"
 
 extern __declspec(thread) MEM_CONTEXT etMemContextS;
+namespace { bool CheckTarget(ActiveEffectFactory::CheckTargetArgs &); }
+
+namespace {
+
+ActiveEffectFactory::AutoAERegistrar paralyzeRegistrar(EffectArchetypes::PARALYZE, ParalysisEffect::Instantiate, 0, CheckTarget);
+
+}  // namespace
 
 ParalysisEffect::ParalysisEffect(Actor *apCaster, MagicItem *apSpell, EffectItem *apEffect) : ValueModifierEffect(apCaster, apSpell,
                                  apEffect) {}

@@ -18,19 +18,8 @@
 "?Setup@ImageSpaceEffectSunbeams@f4m_142870f10@@UEAAXPEAVImageSpaceManager@2@PEAVImageSpaceEffectParam@2@@Z": "?Setup@ImageSpaceEffectSunbeams@@UEAAXPEAVImageSpaceManager@@PEAVImageSpaceEffectParam@@@Z"
 },
 "3": {
-"?BSGraphics_gRenderTargetManager@f4m_142871280@@3QBUTarget@1@B": "?gRenderTargetManager@BSGraphics@@3VRenderTargetManager@1@A",
-"?BSShaderManager_spCamera@f4m_142871280@@3PEAUCameraState@1@EA": "?spCamera@BSShaderManager@@2PEAVNiCamera@@EA",
 "?DAT_1430989b8@f4m_142870e90@@3PAPEAXA": "??_7ImageSpaceEffectSunbeams@@6B@",
-"?DAT_143850cb8@f4m_142871280@@3MB": "?gRenderTargetManager@BSGraphics@@3VRenderTargetManager@1@A+0xf88",
-"?DAT_143850cbc@f4m_142871280@@3MB": "?gRenderTargetManager@BSGraphics@@3VRenderTargetManager@1@A+0xf8c",
-"?ImageSpaceEffectSunbeams_GlareColor@f4m_142871280@@3UNiColor@1@A": "?GlareColor@ImageSpaceEffectSunbeams@@2VNiColor@@A",
-"?ImageSpaceEffectSunbeams_SunPos@f4m_142871280@@3UNiPoint2@1@A": "?SunPos@ImageSpaceEffectSunbeams@@2VNiPoint2@@A",
 "?ImageSpaceEffectSunbeams_dtor@f4m_142870e90@@YAXPEAUObject@1@@Z": "??1ImageSpaceEffectSunbeams@@UEAA@XZ",
-"?ImageSpaceEffectSunbeams_fIntensity@f4m_142871280@@3MA": "?fIntensity@ImageSpaceEffectSunbeams@@2MA",
-"?ImageSpaceEffect_dtor@f4m_142870e90@@YAXPEAUObject@1@@Z": "??1ImageSpaceEffect@@UEAA@XZ",
-"?ImageSpaceShaderParam_SetPixelConstant@f4m_142871280@@YAXPEAVImageSpaceShaderParam@1@HMMMM@Z": "?SetPixelConstant@ImageSpaceShaderParam@@QEAAXHMMMM@Z",
-"?ImageSpaceTexture_GetRenderTarget@f4m_142871280@@YAHPEBVImageSpaceTexture@1@@Z": "?GetRenderTarget@ImageSpaceTexture@@QEBAHXZ",
-"?ImageSpaceTexture_SetFilterMode@f4m_142871280@@YAXPEAVImageSpaceTexture@1@H@Z": "?SetFilterMode@ImageSpaceTexture@@QEAAXW4TextureFilterMode@BSGraphics@@@Z",
-"?UpdateParams@ImageSpaceEffectSunbeams@f4m_142871280@@UEAA_NPEAVImageSpaceEffectParam@2@@Z": "?UpdateParams@ImageSpaceEffectSunbeams@@UEAA_NPEAVImageSpaceEffectParam@@@Z"
+"?ImageSpaceEffect_dtor@f4m_142870e90@@YAXPEAUObject@1@@Z": "??1ImageSpaceEffect@@UEAA@XZ"
 }
 }

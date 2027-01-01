@@ -3,7 +3,6 @@
 "?addModifier@hknpModifierManager@f4m_1416a4d30@@QEAAXUhknpCollisionFlags@2@PEIAVhknpModifier@2@W4Priority@12@@Z": "?addModifier@hknpModifierManager@@QEAAXUhknpCollisionFlags@@PEAVhknpModifier@@W4Priority@1@@Z"
 },
 "3": {
-"?InitializeFields0And8And18And28And38And48And58And68And78@f4m_1416a4b90@@YAPEAEPEAE@Z": "??0ModifierEntries@hknpModifierManager@@QEAA@XZ",
 "?addModifier@hknpModifierManager@f4m_1416a5010@@IEAAXUhknpCollisionFlags@2@PEAVhknpModifier@2@IW4Priority@12@@Z": "?addModifier@hknpModifierManager@@IEAAXUhknpCollisionFlags@@PEAVhknpModifier@@IW4Priority@1@@Z",
 "?hkString_memSet@f4m_1416a4bc0@@YAPEAXPEAXHI@Z": "?memSet@hkString@@YAXPEAXHH@Z",
 "?hknpModifierManager_ModifierEntries_ctor@f4m_1416a4bc0@@YAXPEAUElem_1416a4bc0@1@@Z": "??0ModifierEntries@hknpModifierManager@@QEAA@XZ",

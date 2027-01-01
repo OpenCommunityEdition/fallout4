@@ -21,6 +21,7 @@
 #include "game/ai/combat/combatpath.h"
 #include "game/ai/combat/combatpathingpolicy.h"
 #include "game/ai/combat/combatpathingrequestgeneric.h"
+#include "game/ai/combat/combatpathutilities.h"
 #include "game/ai/combat/combatsharedpath.h"
 #include "game/ai/combat/combatstate.h"
 #include "game/savegame/buffers/bgsloadformbuffer.h"
@@ -28,6 +29,7 @@
 #include "game/savegame/buffers/bgssaveformbuffer.h"
 #include "game/savegame/buffers/bgssavegamebuffer.h"
 #include "game/savegame/buffers/bgssaveloadbuffer.h"
+#include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/misc/xgamesetting.h"
 #include "shared/tesforms/world/bgsworldlocation.h"
@@ -88,6 +90,11 @@ void CombatBehaviorContextFlee::Enter() {
     pCombatController->GetCombatState()->SetFleeing(true);
     pCombatController->ForceUpdateCombatArea();
     pCombatController->QCombatInventory()->ForceEquipmentUpdate();
+}
+
+void CombatBehaviorContextFlee::Exit() {
+    CombatBehaviorController::QCurrentThread()->QController()->QCombatController()->GetCombatState()->SetFleeing(false);
+    CombatBehaviorController::QCurrentThread()->QController()->QCombatController()->ClearStance();
 }
 
 bool CombatBehaviorContextFlee::StartFlee() const {
@@ -166,6 +173,8 @@ void CombatBehaviorFleeToCover::DisplayDebugText(const CombatDebugText &arDebugT
     }
 }
 #endif
+
+CombatPathingGoalPolicyFlee::CombatPathingGoalPolicyFlee(const NiPoint3 &arLocation, float afMinDistance) : CombatPathingGoalPolicyRetreat(arLocation, afMinDistance) {}
 
 AutoRegisterCombatPathingRequestGeneric<CombatPathingGoalPolicyFlee, CombatPathingSearchPolicyStandard, CombatPathDestinationNone> autoRegisterCombatPathingRequestFlee;
 

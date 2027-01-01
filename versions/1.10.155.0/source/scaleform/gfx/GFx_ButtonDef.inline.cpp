@@ -53,6 +53,7 @@ template unsigned __int64 Scaleform::ArrayDataBase<Scaleform::GFx::ButtonRecord,
 template void Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::GFx::ButtonRecord, Scaleform::AllocatorLH<Scaleform::GFx::ButtonRecord, 258>, Scaleform::ArrayDefaultPolicy>>::InsertAt(unsigned __int64, Scaleform::GFx::ButtonRecord const &);
 template bool Scaleform::ConstructorMov<Scaleform::Ptr<Scaleform::GFx::ButtonActionBase>>::IsMovable();
 template bool Scaleform::ConstructorMov<Scaleform::GFx::ButtonRecord>::IsMovable();
+template struct Emit<void (Scaleform::GFx::Stream::*)(const Scaleform::Render::Cxform &), &Scaleform::GFx::Stream::LogParseClass>;
 template void Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Ptr<Scaleform::GFx::ButtonActionBase>, Scaleform::AllocatorLH<Scaleform::Ptr<Scaleform::GFx::ButtonActionBase>, 258>, Scaleform::ArrayDefaultPolicy>>::PushBack(Scaleform::Ptr<Scaleform::GFx::ButtonActionBase> const &);
 template void Scaleform::ArrayData<Scaleform::Ptr<Scaleform::GFx::ButtonActionBase>, Scaleform::AllocatorLH<Scaleform::Ptr<Scaleform::GFx::ButtonActionBase>, 258>, Scaleform::ArrayDefaultPolicy>::PushBack(Scaleform::Ptr<Scaleform::GFx::ButtonActionBase> const &);
 template void Scaleform::ArrayDataBase<Scaleform::Ptr<Scaleform::GFx::ButtonActionBase>, Scaleform::AllocatorLH<Scaleform::Ptr<Scaleform::GFx::ButtonActionBase>, 258>, Scaleform::ArrayDefaultPolicy>::Reserve(void const *, unsigned __int64);
@@ -60,5 +61,4 @@ template void Scaleform::ArrayDataBase<Scaleform::GFx::ButtonRecord, Scaleform::
 template void Scaleform::ArrayData<Scaleform::GFx::ButtonRecord, Scaleform::AllocatorLH<Scaleform::GFx::ButtonRecord, 258>, Scaleform::ArrayDefaultPolicy>::Resize(unsigned __int64);
 template void Scaleform::ArrayDataBase<Scaleform::Ptr<Scaleform::GFx::ButtonActionBase>, Scaleform::AllocatorLH<Scaleform::Ptr<Scaleform::GFx::ButtonActionBase>, 258>, Scaleform::ArrayDefaultPolicy>::ResizeNoConstruct(void const *, unsigned __int64);
 template void Scaleform::ArrayDataBase<Scaleform::GFx::ButtonRecord, Scaleform::AllocatorLH<Scaleform::GFx::ButtonRecord, 258>, Scaleform::ArrayDefaultPolicy>::ResizeNoConstruct(void const *, unsigned __int64);
-template struct Emit<void (Scaleform::GFx::Stream::*)(const Scaleform::Render::Cxform &), &Scaleform::GFx::Stream::LogParseClass>;
 template struct Emit<void (Scaleform::GFx::LoadProcess::*)(int), &Scaleform::GFx::LoadProcess::SetPosition>;

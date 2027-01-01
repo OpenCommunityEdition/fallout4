@@ -75,6 +75,12 @@ void CombatTargetLocation::LoadGame(BGSLoadGameBuffer *apLoadGameBuffer) {
     CombatTargetMap::QInstance().ReserveTarget(this);
 }
 
+void CombatTargetLocationSearch::Clear() {
+    GoalTriangleKeyArray.Clear();
+    GoalLocationArray.Clear();
+    eState = NONE;
+}
+
 void CombatTargetLocationSearch::ClearSearchResult() {
     BSAutoLock<BSSpinLock> lock(ResultLock);
     pTargetLocationSearchResult = 0;

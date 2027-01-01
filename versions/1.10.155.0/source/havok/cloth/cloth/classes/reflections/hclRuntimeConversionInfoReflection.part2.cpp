@@ -3,14 +3,16 @@
 #include "hkPlanarPrelude.h"
 #include <stdint.h>
 
-// @f4 0x142b13130
-// `dynamic initializer for 'hclRuntimeConversionInfo_ElementConversionClass_Members''   hclruntimeconversioninforeflection.cpp:115
-namespace f4m_142b13140 {
-extern uint64_t hclRuntimeConversionInfoVectorConversionEnum;
-extern uint64_t DAT_143862a80;
+// @f4 0x142b13070
+// `dynamic initializer for 'hclRuntimeConversionInfoElementConversionClass''   hclruntimeconversioninforeflection.cpp:131
+namespace f4m_142b13080 {
+extern unsigned char hclRuntimeConversionInfo_ElementConversionClass_Members_f[];
+extern unsigned char hclRuntimeConversionInfoElementConversionClass_f[];
 
-void init_hclRuntimeConversionInfo_ElementConversionClass_Members()
+void hkClass_ctor(void*, const char*, int, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, int);
+
+void init_hclRuntimeConversionInfoElementConversionClass()
 {
-    DAT_143862a80 = hclRuntimeConversionInfoVectorConversionEnum;
+    hkClass_ctor(hclRuntimeConversionInfoElementConversionClass_f, "hclRuntimeConversionInfoElementConversion", 0, 3, 0, 0, 0, 0, hclRuntimeConversionInfo_ElementConversionClass_Members_f, 3, 0, 0, 0, 0);
 }
-}   // namespace f4m_142b13140
+}   // namespace f4m_142b13080

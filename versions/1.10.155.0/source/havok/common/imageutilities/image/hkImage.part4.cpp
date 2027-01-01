@@ -4,59 +4,6 @@
 #include <cstdint>
 #include <new>
 
-// @f4 0x1420386c0
-// hkImage::Descriptor::isInterleaved   hkimage.cpp:140
-namespace f4m_1420386d0 {
-template <typename T>
-class hkArray
-{
-public:
-    int getSize() const { return m_size; }
-    T& operator[](int i) { return m_data[i]; }
-    const T& operator[](int i) const { return m_data[i]; }
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-struct hkImage
-{
-    struct ChannelInfo
-    {
-        int m_offset;       // 0
-        int m_rowStride;    // 4
-        int m_extra;        // 8
-    };
-
-    struct Descriptor
-    {
-        bool isInterleaved() const;
-
-        unsigned int m_imageWidth;      // 0
-        unsigned int m_imageHeight;     // 4
-        hkArray<ChannelInfo> m_channelInfos;    // 8
-    };
-};
-
-// src: PC_PDB_2019 0x1420386d0
-bool hkImage::Descriptor::isInterleaved() const
-{
-    const int n = m_channelInfos.getSize();
-    for (int i = n - 1; i >= 0; i--)
-    {
-        const ChannelInfo& ci = m_channelInfos[i];
-        int end = ci.m_offset + ci.m_rowStride * m_imageHeight;
-        for (int j = n - 1; j >= 0; j--)
-        {
-            if (m_channelInfos[j].m_offset >= end)
-                return false;
-        }
-    }
-    return true;
-}
-}   // namespace f4m_1420386d0
-
 // @f4 0x142038740
 // hkImage::Descriptor::getNumBitsPerPixel   hkimage.cpp:167
 namespace f4m_142038750 {
@@ -89,22 +36,6 @@ int hkImage_Descriptor_getNumBitsPerPixel(int64_t argument1)
   return value5 * 8;
 }
 }   // namespace f4m_142038750
-
-// @f4 0x142038820
-// hkImage::getSizeOf   hkimage.cpp:40
-namespace f4m_142038830 {
-int hkImage_getSizeOf(int mode)
-{
-    switch (mode)
-    {
-    case 0: return 1;
-    case 1: return 2;
-    case 2: return 4;
-    case 3: return 4;
-    default: return -1;
-    }
-}
-}   // namespace f4m_142038830
 
 // @f4 0x142038850
 // hkDefaultImage::hkDefaultImage   hkimage.cpp:92

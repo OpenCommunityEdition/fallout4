@@ -4,16 +4,14 @@
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/source/cloth/cloth/buffer/usage/hclbufferusage.h"
 #include "havok/source/cloth/cloth/cloth/hclclothinstance.h"
-#include "havok/source/cloth/cloth/operator/hcloperator.h"
-#include "havok/source/cloth/cloth/operator/hcloperatortype.h"
-#include "havok/source/common/base/container/array/hkarray.h"
 
 hclBoneSpaceMeshMeshDeformPOperator::hclBoneSpaceMeshMeshDeformPOperator() :
-                                                                         hclBoneSpaceMeshMeshDeformOperator(HCL_OPERATOR_BONESPACE_MESH_MESH_DEFORM_P) {
+    hclBoneSpaceMeshMeshDeformOperator(HCL_OPERATOR_BONESPACE_MESH_MESH_DEFORM_P) {
     m_name = "Bone-Space Mesh Mesh Deform Operator (P)";
 }
 
-hclBoneSpaceMeshMeshDeformPOperator::~hclBoneSpaceMeshMeshDeformPOperator() {}
+hclBoneSpaceMeshMeshDeformPOperator::~hclBoneSpaceMeshMeshDeformPOperator() {
+}
 
 unsigned int hclBoneSpaceMeshMeshDeformPOperator::spuElfsSupported() const {
     return 1;

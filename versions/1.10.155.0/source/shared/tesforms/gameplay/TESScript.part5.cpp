@@ -3951,22 +3951,6 @@ void init_ReferencesToFadeDisable()
 }
 }   // namespace f4m_1429d15d0
 
-// @f4 0x1429d15d0
-// `dynamic initializer for 'Script::ScriptRefListCrit''   tesscript.cpp:124
-namespace f4m_1429d15e0 {
-extern unsigned char Script_ScriptRefListCrit[];
-extern unsigned char destroy_ScriptRefListCrit[];
-extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(void*);
-
-void atexit_f(void (*)());
-
-void init_ScriptRefListCrit()
-{
-    InitializeCriticalSection(&Script_ScriptRefListCrit);
-    atexit_f((void (*)())&destroy_ScriptRefListCrit);
-}
-}   // namespace f4m_1429d15e0
-
 // @f4 0x1429d1740
 // `anonymous namespace'::`dynamic initializer for 'sScriptFactory''   tesscript.cpp:119
 namespace f4m_1429d1750 {
@@ -4047,16 +4031,3 @@ void BSSimpleList_dtor_5(void *object);
 
 void destroy_ReferencesToFadeDisable() { BSSimpleList_dtor_5(&Script_ReferencesToFadeDisable); }
 }   // namespace f4m_142b6c560
-
-// @f4 0x142b6c560
-// `dynamic atexit destructor for 'Script::ScriptRefListCrit''
-namespace f4m_142b6c570 {
-struct _RTL_CRITICAL_SECTION;
-extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(_RTL_CRITICAL_SECTION*);
-extern _RTL_CRITICAL_SECTION Script_ScriptRefListCrit;
-
-void destroy_ScriptRefListCrit_2()
-{
-    DeleteCriticalSection(&Script_ScriptRefListCrit);
-}
-}   // namespace f4m_142b6c570

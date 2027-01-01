@@ -6,25 +6,6 @@
 #include <string.h>
 #include <new>
 
-// @f4 0x1417c55f0
-// hkOArchive::hkOArchive   hkoarchive.cpp:18
-namespace f4m_1417c5600 {
-class hkOArchive : public hkReferencedObject
-{
-public:
-    hkOArchive(hkStreamWriter* sw, hkBool bs);
-
-private:
-    hkRefPtr<hkStreamWriter> m_writer;
-    hkBool m_byteSwap;
-};
-
-// src: PC_PDB_2019 0x1417c5600
-hkOArchive::hkOArchive(hkStreamWriter* sw, hkBool bs) : m_writer(sw), m_byteSwap(bs)
-{
-}
-}   // namespace f4m_1417c5600
-
 // @f4 0x1417c57d0
 // hkOArchive::hkOArchive   hkoarchive.cpp:35
 namespace f4m_1417c57e0 {

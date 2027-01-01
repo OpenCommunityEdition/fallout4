@@ -1,7 +1,6 @@
 {
 "3": {
 "?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
-"?Create_NiFloatExtraDataController_141c258e0@f4m_141c258e0@@YAPEAXXZ": "?CreateObject@NiFloatExtraDataController@@SAPEAVNiObject@@XZ",
 "?DAT_1438cc980@f4m_141c25a50@@3VMemoryManager@@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
 "?DAT_1438cce00@f4m_141c25a50@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
 "?MemoryManager_UpdateInitState@f4m_141c25a50@@YAXPEAX0@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",

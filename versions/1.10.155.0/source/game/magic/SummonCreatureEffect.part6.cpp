@@ -14,40 +14,6 @@
 #include "Setting.h"
 #include <atomic>
 
-// @f4 0x140c851b0
-// SummonCreatureEffect::SummonCreatureEffect   summoncreatureeffect.cpp:399
-namespace f4m_140c851c0 {
-void ActiveEffect_ctor(char*);
-extern char DAT_142d32b38[];
-extern float NiPoint3_ZERO;
-extern float DAT_145c08da4;
-extern float DAT_145c08da8;
-
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-char* SummonCreatureEffect_ctor(char* arg0)
-{
-    ActiveEffect_ctor(arg0);
-    *reinterpret_cast<char**>(arg0) = DAT_142d32b38;
-    *reinterpret_cast<uint32_t*>((arg0 + 0xB0)) = 0;
-    *reinterpret_cast<char**>((arg0 + 0xB8)) = 0;
-    *reinterpret_cast<uint16_t*>((arg0 + 0xC0)) = static_cast<uint16_t>(0);
-    *reinterpret_cast<uint8_t*>((arg0 + 0xC2)) = static_cast<uint8_t>(0);
-    float value2 = NiPoint3_ZERO;
-    *reinterpret_cast<float*>((arg0 + 0x98)) = value2;
-    float value3 = DAT_145c08da4;
-    *reinterpret_cast<float*>((arg0 + 0x9C)) = value3;
-    float value4 = DAT_145c08da8;
-    *reinterpret_cast<float*>((arg0 + 0xA0)) = value4;
-    float value5 = NiPoint3_ZERO;
-    *reinterpret_cast<float*>((arg0 + 0xA4)) = value5;
-    float value6 = DAT_145c08da4;
-    *reinterpret_cast<float*>((arg0 + 0xA8)) = value6;
-    float value7 = DAT_145c08da8;
-    *reinterpret_cast<float*>((arg0 + 0xAC)) = value7;
-    return arg0;
-}
-}   // namespace f4m_140c851c0
-
 // @f4 0x140c85710
 // SummonCreatureEffect::Finish   summoncreatureeffect.cpp:505
 namespace f4m_140c85720 {
@@ -1820,54 +1786,6 @@ void RegisterType_SummonPlacementEffect()
 }
 }   // namespace f4m_142a98d10
 
-// @f4 0x142a98d70
-// `dynamic initializer for 'PlaceActorTagC''   summoncreatureeffect.cpp:63
-namespace f4m_142a98d80 {
-class BSFixedString;
-
-extern BSFixedString PlaceActorTagC_f;
-extern BSFixedString* BSFixedString_ctor(BSFixedString* string, const char* text);
-extern int atexit_f(void (*callback)());
-extern void destroy_PlaceActorTagC();
-
-// src: The initializer's string literal supplies the name.
-void InitializePlaceActorFixedString()
-{
-    BSFixedString_ctor(&PlaceActorTagC_f, "PlaceActor");
-    atexit_f(destroy_PlaceActorTagC);
-}
-}   // namespace f4m_142a98d80
-
-// @f4 0x142a98e40
-// `anonymous namespace'::`dynamic initializer for 'sDefaultSummonEffectFactory''   summoncreatureeffect.cpp:112
-namespace f4m_142a98e50 {
-extern unsigned char sDefaultSummonEffectFactory_f[];
-void ITempEffectFactory_RegisterFactory(unsigned char, void*);
-void atexit_f(void (*)());
-void destroy_sDefaultSummonEffectFactory();
-
-void init_sDefaultSummonEffectFactory()
-{
-    ITempEffectFactory_RegisterFactory(0xb, sDefaultSummonEffectFactory_f);
-    atexit_f(destroy_sDefaultSummonEffectFactory);
-}
-}   // namespace f4m_142a98e50
-
-// @f4 0x142a98e70
-// `anonymous namespace'::`dynamic initializer for 'summonCreatureRegistrar''   summoncreatureeffect.cpp:387
-namespace f4m_142a98e80 {
-extern unsigned char DAT_145a6af34[];
-
-void ActiveEffect_CheckTargetActorsOnly();
-void ActiveEffectFactory_AutoAERegistrar_ctor(void*, uint32_t, void (*)(), int, void (*)());
-void SummonCreatureEffect_Instantiate();
-
-void init_summonCreatureRegistrar()
-{
-    ActiveEffectFactory_AutoAERegistrar_ctor(DAT_145a6af34, 18, SummonCreatureEffect_Instantiate, 0, ActiveEffect_CheckTargetActorsOnly);
-}
-}   // namespace f4m_142a98e80
-
 // @f4 0x142bd62c0
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSRes
 namespace f4m_142bd62d0 {
@@ -1887,31 +1805,3 @@ void destroy_MaxKeyValue_6()
 {
 }
 }   // namespace f4m_142bd62e0
-
-// @f4 0x142bd62e0
-// `dynamic atexit destructor for 'PlaceActorTagC''
-namespace f4m_142bd62f0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char PlaceActorTagC_f;
-void BSFixedString_dtor(void *object);
-
-void destroy_PlaceActorTagC() { BSFixedString_dtor(&PlaceActorTagC_f); }
-}   // namespace f4m_142bd62f0
-
-// @f4 0x142bd62f0
-// `anonymous namespace'::`dynamic atexit destructor for 'sDefaultSummonEffectFactory''
-namespace f4m_142bd6300 {
-extern unsigned char DAT_142c5afb8[];
-extern unsigned char DAT_142d32f68[];
-extern void* sDefaultSummonEffectFactory_f;
-void ITempEffectFactory_UnregisterFactory(unsigned char);
-
-void* destroy_sDefaultSummonEffectFactory()
-{
-    sDefaultSummonEffectFactory_f = DAT_142d32f68;
-    ITempEffectFactory_UnregisterFactory(0xb);
-    sDefaultSummonEffectFactory_f = DAT_142c5afb8;
-    return DAT_142c5afb8;
-}
-}   // namespace f4m_142bd6300

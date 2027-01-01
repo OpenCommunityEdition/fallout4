@@ -13,8 +13,6 @@
 "?hkaReferencePoseAnimation_getDataChunks@f4m_1419ae7f0@@YAXPEAX00PEAUObject@1@@Z": "?getDataChunks@hkaReferencePoseAnimation@@UEBAXIMPEAUDataChunk@hkaAnimation@@H@Z",
 "?hkaReferencePoseAnimation_samplePartialTracks@f4m_1419ae5c0@@YAXPEAUMainObject_1419ae5c0@1@PEAXI1I1@Z": "?samplePartialTracks@hkaReferencePoseAnimation@@UEBAXMIPEAVhkQsTransformf@@IPEAM@Z",
 "?hkaReferencePoseAnimation_samplePartialWithDataChunks@f4m_1419ae5c0@@YAXIIPEAX0PEAUContext_1419ae5c0@1@I00@Z": "?samplePartialWithDataChunks@hkaReferencePoseAnimation@@SAXHHPEBVhkQsTransformf@@PEBMPEBUDataChunk@hkaAnimation@@HPEAV2@PEAM@Z",
-"?hkaReferencePoseAnimation_setSkeleton@f4m_1419af520@@YAXPEAUObject@1@PEAX@Z": "?setSkeleton@hkaReferencePoseAnimation@@UEAAXPEBVhkaSkeleton@@@Z",
-"?sampleIndividualFloatTracks@hkaReferencePoseAnimation@f4m_1419ae690@@UEBAXMPEBFIPEAM@Z": "?sampleIndividualFloatTracks@hkaReferencePoseAnimation@@UEBAXMPEBFIPEAM@Z",
 "?sampleIndividualTransformTracks@hkaReferencePoseAnimation@f4m_1419ae620@@UEBAXMPEBFIPEAVhkQsTransformf@2@@Z": "?sampleIndividualTransformTracks@hkaReferencePoseAnimation@@UEBAXMPEBFIPEAVhkQsTransformf@@@Z",
 "?samplePartialWithDataChunks@hkaReferencePoseAnimation@f4m_1419ae820@@SAXHHPEBVhkQsTransformf@@PEBMPEBUDataChunk@hkaAnimation@2@HPEAV3@PEAM@Z": "?samplePartialWithDataChunks@hkaReferencePoseAnimation@@SAXHHPEBVhkQsTransformf@@PEBMPEBUDataChunk@hkaAnimation@@HPEAV2@PEAM@Z",
 "hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",

@@ -103,6 +103,15 @@ void NotifyOfLockPicked() {
 
 }  // namespace LocksPicked
 
+namespace {
+
+BSFixedString strRotatePick("RotatePick");
+BSFixedString strRotateLock("RotateLock");
+BSFixedString strForceLock("ForceLock");
+BSFixedString strDebugMode("DebugMode");
+
+}  // namespace
+
 void LockpickingMenu::PlayPickIntroAnimation() {
     const TESBoundObject *alternate = static_cast<const TESBoundObject *>(BGSDefaultObjectManager::GetDefaultObject(DO_SKELETON_KEY));
     bool bResult = pPlayer->GetInventoryObjectCount(pLockpick) || (alternate && pPlayer->GetInventoryObjectCount(alternate));
@@ -213,28 +222,9 @@ bool LockpickingMenu::ShouldHandleEvent(const InputEvent *apInputEvent) {
     return (QMenuFlags() & 0x80000) > 0 && IsMenuDisplayEnabled() && bModelsInit && !bAnimating && !bTutorialMenuOpening;
 }
 
-void LockpickingMenu::HandleEvent(const ButtonEvent *apEvent) {
-    if (operator==(const_cast<ButtonEvent *>(apEvent)->QUserEvent(), strRotateLock)) {
-        RotateLockInputHelper(apEvent->QAnalogValue());
-        apEvent->SetHandled_Stop();
-        return;
-    }
-    if (IMenu::ShouldHandleEvent(apEvent))
-        IMenu::HandleEvent(apEvent);
-}
 
-void LockpickingMenu::HandleEvent(const ThumbstickEvent *apEvent) {
-    bool bResult = !bTurningLock && operator==(const_cast<ThumbstickEvent *>(apEvent)->QUserEvent(), strRotatePick);
-    if (bResult) {
-        float eventCubed = apEvent->QXValue();
-        RotateLockpick(eventCubed * eventCubed * eventCubed * fPickRotationSpeed.uValue.f * appTimer.QRealTimeDeltaSeconds());
-        apEvent->SetHandled_Stop();
-        return;
-    }
-    if (operator==(const_cast<ThumbstickEvent *>(apEvent)->QUserEvent(), strRotateLock))
-        RotateLockInputHelper(apEvent->QXValue());
-    apEvent->SetHandled_Stop();
-}
+
+
 
 void LockpickingMenu::RotateLockInputHelper(float afInputVal) {
     if (afInputVal != 0.0f) {
@@ -251,13 +241,7 @@ void LockpickingMenu::RotateLockInputHelper(float afInputVal) {
     }
 }
 
-void LockpickingMenu::HandleEvent(const MouseMoveEvent *apEvent) {
-    if (!bTurningLock) {
-        if (operator==(const_cast<MouseMoveEvent *>(apEvent)->QUserEvent(), strRotatePick))
-            RotateLockpick(apEvent->QMouseInputX() * fPickMouseRotationSpeed.uValue.f * appTimer.QRealTimeDeltaSeconds());
-    }
-    apEvent->SetHandled_Stop();
-}
+
 
 void LockpickingMenu::OpenLockpickingMenu(TESObjectREFR *apLockedRef) {
     AutoMemContext tempMemContext(MC_UI_SYSTEM, true, BS_FILE, 1068);

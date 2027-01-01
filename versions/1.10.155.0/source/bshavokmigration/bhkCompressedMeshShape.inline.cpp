@@ -1,11 +1,14 @@
 // The inline functions and templates of headers that the original's compiler wrote out for bhkCompressedMeshShape.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 #ifdef BETAVERSION
+class __declspec(dllexport) bhkShapeCollection;
+class __declspec(dllexport) hkShapeCollectionCinfo;
+class __declspec(dllexport) hkpNamedMeshMaterial;
 class __declspec(dllexport) hkpCompressedMeshShapeCinfo;
 class __declspec(dllexport) bhkCompressedMeshShapeData;
 class __declspec(dllexport) hkpCompressedMeshShape;
-class __declspec(dllexport) hkpNamedMeshMaterial;
 class __declspec(dllexport) bhkCompressedMeshShape;
+class __declspec(dllexport) MaterialGeomData;
 class __declspec(dllexport) NiGeometry;
 class __declspec(dllexport) hkVector4f;
 class __declspec(dllexport) hkQsTransformf;
@@ -66,6 +69,7 @@ template void NiStreamSaveBinary<unsigned short>(NiStream &, unsigned short cons
 template void NiStreamSaveBinary<unsigned int>(NiStream &, unsigned int const *, unsigned int);
 template hkGeometry * hkMemoryAllocator::_bufAlloc<hkGeometry>(int &);
 template void hkArrayUtil::construct<hkQsTransformf>(hkQsTransformf *, int, hkTrait::TraitBool<1>);
+template void hkArrayUtil::construct<hkpNamedMeshMaterial>(hkpNamedMeshMaterial *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::destruct<hkpCompressedMeshShape::BigTriangle>(hkpCompressedMeshShape::BigTriangle *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::destruct<hkpCompressedMeshShape::ConvexPiece>(hkpCompressedMeshShape::ConvexPiece *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::destruct<hkpCompressedMeshShape::Chunk>(hkpCompressedMeshShape::Chunk *, int, hkTrait::TraitBool<0>);
@@ -131,6 +135,7 @@ template void hkArrayBase<hkGeometry>::_setDataUnchecked(hkGeometry *, int, int)
 template void hkArrayBase<hkQsTransformf>::_setDataUnchecked(hkQsTransformf *, int, int);
 template void hkArrayBase<hkpNamedMeshMaterial>::_setDataUnchecked(hkpNamedMeshMaterial *, int, int);
 template void hkArrayBase<hkQsTransformf>::_setSize(hkMemoryAllocator &, int);
+template void hkArrayBase<hkpNamedMeshMaterial>::_setSize(hkMemoryAllocator &, int);
 template unsigned char const * hkArrayBase<unsigned char>::begin() const;
 template hkpCompressedMeshShape::BigTriangle * hkArrayBase<hkpCompressedMeshShape::BigTriangle>::begin();
 template hkpCompressedMeshShape::ConvexPiece * hkArrayBase<hkpCompressedMeshShape::ConvexPiece>::begin();
@@ -170,4 +175,5 @@ template int hkArrayBase<hkpNamedMeshMaterial>::getCapacityAndFlags() const;
 template int hkArrayBase<hkpBSMaterial>::getSize() const;
 template int hkArrayBase<hkpNamedMeshMaterial>::getSize() const;
 template void hkArray<hkQsTransformf, hkContainerHeapAllocator>::setSize(int);
+template void hkArray<hkpNamedMeshMaterial, hkContainerHeapAllocator>::setSize(int);
 #endif

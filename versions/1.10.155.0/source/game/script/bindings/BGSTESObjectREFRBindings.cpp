@@ -3,13 +3,18 @@
 #include "bsanimation/bsanimationgraphmanager.h"
 #include "bscore/bsautolock.h"
 #include "bscore/bsreadwritelock.h"
+#include "bscore/bsspinlock.h"
+#include "bscore/bstarray.h"
+#include "bscore/memorycontexttracker.h"
 #include "bscore/memorymanager.h"
 #include "bscore/win32/bsstring_win32.h"
 #include "bsmain/bspointerhandle.h"
 #include "bsmain/setting.h"
 #include "bsmain/xinisetting.h"
+#include "bsscript/bsscriptarraywrapper.h"
 #include "bsscript/bsscripterrorlogger.h"
 #include "bsscript/bsscriptivirtualmachine.h"
+#include "bsscript/bsscriptnativefunctionbinding.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bsstorage.h"
 #include "bssystem/bstsmartpointer.h"
@@ -21,6 +26,7 @@
 #include "game/script/bgsgamescriptinventoryobj.h"
 #include "game/script/bgsgamescriptutils.h"
 #include "game/script/bindings/bgstesobjectrefrbindings.local.h"
+#include "game/script/eventhandlers/bgsgamescriptanimcallbackmgr.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
@@ -42,18 +48,28 @@
 #include "shared/misc/xgamesetting.h"
 #include "shared/sharedenums.h"
 #include "shared/tesforms/character/bgskeyword.h"
+#include "shared/tesforms/character/bgsscene.h"
+#include "shared/tesforms/character/bgsvoicetype.h"
+#include "shared/tesforms/character/tesfaction.h"
+#include "shared/tesforms/character/tesnpc.h"
 #include "shared/tesforms/character/testopic.h"
 #include "shared/tesforms/character/testopicinfo.h"
+#include "shared/tesforms/gameplay/bgscomponent.h"
 #include "shared/tesforms/gameplay/bgsimpactdataset.h"
+#include "shared/tesforms/gameplay/bgslistform.h"
 #include "shared/tesforms/gameplay/bgsmessage.h"
+#include "shared/tesforms/gameplay/bgssoundoutput.h"
 #include "shared/tesforms/objects/bgsconstructibleobject.h"
 #include "shared/tesforms/objects/bgsmod_object.h"
 #include "shared/tesforms/objects/teskey.h"
 #include "shared/tesforms/objects/tesobject.h"
 #include "shared/tesforms/objects/tesobjectacti.h"
+#include "shared/tesforms/world/bgsencounterzone.h"
 #include "shared/tesforms/world/bgslocation.h"
+#include "shared/tesforms/world/bgslocationreftype.h"
 #include "shared/tesforms/world/tesobjectcell.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
+#include "shared/tesforms/world/tesworldspace.h"
 
 extern SettingT<GameSettingCollection> sMapMarkerAdded;
 namespace SendHUDMessage { void ShowHUDMessage(const char *apcMessageA, const char *apcSoundA, bool abThrottle, bool abWarning); }
@@ -93,6 +109,123 @@ extern NiPointer<PlayerCharacter> pPlayer;
 namespace Workshop { void ToggleWorkshopMode(const ContextData &, TESObjectREFR *); }
 namespace Workshop { BGSConstructibleObject *GetRecipe(unsigned int); }
 namespace Workshop { void AddStoredItem(TESObjectREFR *, const TESForm *, unsigned int); }
+#undef BS_FILE
+#define BS_FILE "g:\\_f4\\code\\gamesln\\game\\script\\bindings\\BGSTESObjectREFRBindings.cpp"
+namespace GameScript { namespace { bool mem_ObjectReference_Activate(BSScript::IVirtualMachine *, unsigned int, TESObjectREFR *, TESObjectREFR *, bool); }}
+namespace GameScript { namespace { bool mem_ObjectReference_AddDependentAnimatedObjectReference(BSScript::IVirtualMachine *, unsigned int, TESObjectREFR *, TESObjectREFR *); }}
+namespace GameScript { namespace { bool latentMem_ObjectReference_AddItem(BSScript::IVirtualMachine *, unsigned int, TESObjectREFR *, FormOrInventoryObj, unsigned int, bool); }}
+namespace GameScript { namespace { void mem_ObjectReference_AddKeyword(BSScript::IVirtualMachine *, unsigned int, RefrOrInventoryObj *, const BGSKeyword *); }}
+namespace GameScript { namespace { void mem_ObjectReference_AddTextReplacementData(BSScript::IVirtualMachine *, unsigned int, RefrOrInventoryObj *, const BSFixedString &, TESForm *); }}
+namespace GameScript { namespace { void mem_ObjectReference_ApplyConveyorBelt(BSScript::IVirtualMachine *, unsigned int, TESObjectREFR *, const BSFixedString &, float, float, float, bool, bool); }}
+namespace GameScript { namespace { bool latentMem_ObjectReference_ApplyHavokImpulse(BSScript::IVirtualMachine *, unsigned int, TESObjectREFR *, float, float, float, float); }}
+namespace GameScript { namespace { void mem_ObjectReference_ApplyFanMotor(BSScript::IVirtualMachine *, unsigned int, TESObjectREFR *, const BSFixedString &, float, float, float, float, bool); }}
+namespace GameScript { namespace { bool mem_ObjectReference_AttachMod(BSScript::IVirtualMachine *, unsigned int, RefrOrInventoryObj *, BGSMod::Attachment::Mod *, unsigned int); }}
+namespace GameScript { namespace { void mem_ObjectReference_BlockActivation(BSScript::IVirtualMachine *, unsigned int, TESObjectREFR *, bool, bool); }}
+namespace GameScript { namespace { bool latentMem_ObjectReference_ClearDestruction(BSScript::IVirtualMachine *, unsigned int, TESObjectREFR *); }}
+namespace GameScript { namespace { int mem_ObjectReference_CountActorsLinkedToMe(BSScript::IVirtualMachine *, unsigned int, TESObjectREFR *, BGSKeyword *, BGSKeyword *); }}
+namespace GameScript { namespace { unsigned int mem_ObjectReference_CountLinkedRefChain(BSScript::IVirtualMachine *, unsigned int, TESObjectREFR *, BGSKeyword *, unsigned int); }}
+namespace GameScript { namespace { int mem_ObjectReference_CountRefsLinkedToMe(BSScript::IVirtualMachine *, unsigned int, TESObjectREFR *, BGSKeyword *, BGSKeyword *); }}
+namespace GameScript { namespace { void mem_ObjectReference_CreateDetectionEvent(BSScript::IVirtualMachine *, unsigned int, TESObjectREFR *, Actor *, unsigned int); }}
+namespace GameScript { namespace { bool latentMem_ObjectReference_DamageObject(BSScript::IVirtualMachine *, unsigned int, TESObjectREFR *, float); }}
+namespace GameScript { namespace { void mem_ObjectReference_DamageValue(BSScript::IVirtualMachine *, unsigned int, TESObjectREFR *, const ActorValueInfo *, float); }}
+namespace GameScript { namespace { bool latentMem_ObjectReference_Delete(BSScript::IVirtualMachine *, unsigned int, TESObjectREFR *); }}
+namespace GameScript { namespace { void mem_ObjectReference_DisableLinkChain(BSScript::IVirtualMachine *, unsigned int, TESObjectREFR *, BGSKeyword *, bool); }}
+namespace GameScript { namespace { bool latentMem_ObjectReference_Drop(BSScript::IVirtualMachine *, unsigned int, RefrOrInventoryObj *, bool); }}
+namespace GameScript { namespace { void mem_ObjectReference_EnableLinkChain(BSScript::IVirtualMachine *, unsigned int, TESObjectREFR *, BGSKeyword *, bool); }}
+namespace GameScript { namespace { BSScript::ArrayWrapper<TESObjectREFR *> mem_ObjectReference_FindAllReferencesOfType(BSScript::IVirtualMachine *, unsigned int, TESObjectREFR *, TESForm *, float); }}
+namespace GameScript { namespace { BSScript::ArrayWrapper<TESObjectREFR *> mem_ObjectReference_FindAllReferencesWithKeyword(BSScript::IVirtualMachine *, unsigned int, TESObjectREFR *, TESForm *, float); }}
+namespace GameScript { namespace { bool latentMem_ObjectReference_ForceAddRagdollToWorld(BSScript::IVirtualMachine *, unsigned int, TESObjectREFR *); }}
+namespace GameScript { namespace { bool latentMem_ObjectReference_ForceRemoveRagdollFromWorld(BSScript::IVirtualMachine *, unsigned int, TESObjectREFR *); }}
+namespace GameScript { namespace { TESNPC *mem_ObjectReference_GetActorOwner(BSScript::IVirtualMachine *, unsigned int, RefrOrInventoryObj *); }}
+namespace GameScript { namespace { Actor *mem_ObjectReference_GetActorRefOwner(BSScript::IVirtualMachine *, unsigned int, RefrOrInventoryObj *); }}
+namespace GameScript { namespace { BSScript::ArrayWrapper<Actor *> mem_ObjectReference_GetActorsLinkedToMe(BSScript::IVirtualMachine *, unsigned int, TESObjectREFR *, BGSKeyword *, BGSKeyword *); }}
+namespace GameScript { namespace { float mem_ObjectReference_GetAngleX(BSScript::IVirtualMachine *, unsigned int, TESObjectREFR *); }}
+namespace GameScript { namespace { float mem_ObjectReference_GetAngleY(BSScript::IVirtualMachine *, unsigned int, TESObjectREFR *); }}
+namespace GameScript { namespace { float mem_ObjectReference_GetAngleZ(BSScript::IVirtualMachine *, unsigned int, TESObjectREFR *); }}
+namespace GameScript { namespace { TESForm *mem_ObjectReference_GetBaseObject(BSScript::IVirtualMachine *, unsigned int, RefrOrInventoryObj *); }}
+namespace GameScript { namespace { TESFaction *mem_ObjectReference_GetFactionOwner(BSScript::IVirtualMachine *, unsigned int, RefrOrInventoryObj *); }}
+namespace GameScript { namespace { float mem_ObjectReference_GetHeadingAngle(BSScript::IVirtualMachine *, unsigned int, TESObjectREFR *, TESObjectREFR *); }}
+namespace GameScript { namespace { BSScript::ArrayWrapper<TESObjectREFR *> mem_ObjectReference_GetLinkedRefChain(BSScript::IVirtualMachine *, unsigned int, TESObjectREFR *, BGSKeyword *, unsigned int); }}
+namespace GameScript { namespace { BSScript::ArrayWrapper<TESObjectREFR *> mem_ObjectReference_GetLinkedRefChildren(BSScript::IVirtualMachine *, unsigned int, TESObjectREFR *, BGSKeyword *); }}
+namespace GameScript { namespace { BSScript::ArrayWrapper<BGSLocationRefType *> mem_ObjectReference_GetLocRefTypes(BSScript::IVirtualMachine *, unsigned int, TESObjectREFR *); }}
+namespace GameScript { namespace { BSScript::ArrayWrapper<TESObjectREFR *> mem_ObjectReference_GetRefsLinkedToMe(BSScript::IVirtualMachine *, unsigned int, TESObjectREFR *, BGSKeyword *, BGSKeyword *); }}
+namespace GameScript { namespace { float mem_ObjectReference_GetResourceDamage(BSScript::IVirtualMachine *, unsigned int, TESObjectREFR *, const ActorValueInfo *); }}
+namespace GameScript { namespace { BSScript::ArrayWrapper<float> mem_ObjectReference_GetSafePosition(BSScript::IVirtualMachine *, unsigned int, TESObjectREFR *, float, float); }}
+namespace GameScript { namespace { BSScript::ArrayWrapper<TESObjectREFR *> mem_ObjectReference_GetWorkshopOwnedObjects(BSScript::IVirtualMachine *, unsigned int, TESObjectREFR *, Actor *); }}
+namespace GameScript { namespace { BSScript::ArrayWrapper<TESObjectREFR *> mem_ObjectReference_GetWorkshopResourceObjects(BSScript::IVirtualMachine *, unsigned int, TESObjectREFR *, const ActorValueInfo *, unsigned int); }}
+namespace GameScript { namespace { float mem_ObjectReference_GetValue(BSScript::IVirtualMachine *, unsigned int, TESObjectREFR *, const ActorValueInfo *); }}
+namespace GameScript { namespace { float mem_ObjectReference_GetValuePercentage(BSScript::IVirtualMachine *, unsigned int, TESObjectREFR *, const ActorValueInfo *); }}
+namespace GameScript { namespace { bool mem_ObjectReference_HasActorRefOwner(BSScript::IVirtualMachine *, unsigned int, RefrOrInventoryObj *); }}
+namespace GameScript { namespace { bool mem_ObjectReference_HasDirectLOS(BSScript::IVirtualMachine *, unsigned int, TESObjectREFR *, TESObjectREFR *, const BSFixedString &, const BSFixedString &); }}
+namespace GameScript { namespace { bool mem_ObjectReference_HasKeyword(BSScript::IVirtualMachine *, unsigned int, RefrOrInventoryObj *, BGSKeyword *); }}
+namespace GameScript { namespace { bool mem_ObjectReference_HasKeywordInFormList(BSScript::IVirtualMachine *, unsigned int, RefrOrInventoryObj *, BGSListForm *); }}
+namespace GameScript { namespace { bool mem_ObjectReference_HasNode(BSScript::IVirtualMachine *, unsigned int, TESObjectREFR *, const BSFixedString &); }}
+namespace GameScript { namespace { bool mem_ObjectReference_HasLocRefType(BSScript::IVirtualMachine *, unsigned int, TESObjectREFR *, BGSLocationRefType *); }}
+namespace GameScript { namespace { bool mem_ObjectReference_HasSharedPowerGrid(BSScript::IVirtualMachine *, unsigned int, TESObjectREFR *, TESObjectREFR *); }}
+namespace GameScript { namespace { void mem_ObjectReference_InterruptCast(BSScript::IVirtualMachine *, unsigned int, TESObjectREFR *); }}
+namespace GameScript { namespace { bool mem_ObjectReference_Is3DLoaded(BSScript::IVirtualMachine *, unsigned int, RefrOrInventoryObj *); }}
+namespace GameScript { namespace { bool mem_ObjectReference_IsFurnitureInUse(BSScript::IVirtualMachine *, unsigned int, TESObjectREFR *, bool); }}
+namespace GameScript { namespace { bool mem_ObjectReference_IsInDialogueWithPlayer(BSScript::IVirtualMachine *, unsigned int, TESObjectREFR *); }}
+namespace GameScript { namespace { bool mem_ObjectReference_IsLocked(BSScript::IVirtualMachine *, unsigned int, TESObjectREFR *); }}
+namespace GameScript { namespace { bool mem_ObjectReference_IsQuestItem(BSScript::IVirtualMachine *, unsigned int, RefrOrInventoryObj *); }}
+namespace GameScript { namespace { bool mem_ObjectReference_IsRefInTransitionCell(BSScript::IVirtualMachine *, unsigned int, TESObjectREFR *, TESObjectREFR *); }}
+namespace GameScript { namespace { bool mem_ObjectReference_IsTeleportAreaLoaded(BSScript::IVirtualMachine *, unsigned int, TESObjectREFR *); }}
+namespace GameScript { namespace { bool mem_ObjectReference_IsWithinBuildableArea(BSScript::IVirtualMachine *, unsigned int, TESObjectREFR *, TESObjectREFR *); }}
+namespace GameScript { namespace { void mem_ObjectReference_Lock(BSScript::IVirtualMachine *, unsigned int, TESObjectREFR *, bool, bool); }}
+namespace GameScript { namespace { void mem_ObjectReference_MakeTransmitterRepeater(BSScript::IVirtualMachine *, unsigned int, TESObjectREFR *, TESObjectREFR *, float, float, bool); }}
+namespace GameScript { namespace { void mem_ObjectReference_ModValue(BSScript::IVirtualMachine *, unsigned int, TESObjectREFR *, const ActorValueInfo *, float); }}
+namespace GameScript { namespace { bool latentMem_ObjectReference_MoveTo(BSScript::IVirtualMachine *, unsigned int, RefrOrInventoryObj *, RefrOrInventoryObj, float, float, float, bool); }}
+namespace GameScript { namespace { bool latentMem_ObjectReference_MoveToMyEditorLocation(BSScript::IVirtualMachine *, unsigned int, RefrOrInventoryObj *); }}
+namespace GameScript { namespace { bool latentMem_ObjectReference_MoveToNearestNavmeshLocation(BSScript::IVirtualMachine *, unsigned int, RefrOrInventoryObj *); }}
+namespace GameScript { namespace { bool latentMem_ObjectReference_MoveToNode(BSScript::IVirtualMachine *, unsigned int, RefrOrInventoryObj *, TESObjectREFR *, const BSFixedString &, const BSFixedString &); }}
+namespace GameScript { namespace { bool latentMem_ObjectReference_OpenWorkshopSettlementMenu(BSScript::IVirtualMachine *, unsigned int, TESObjectREFR *, BGSKeyword *, BGSMessage *, BGSLocation *); }}
+namespace GameScript { namespace { bool latentMem_ObjectReference_OpenWorkshopSettlementMenuEx(BSScript::IVirtualMachine *, unsigned int, TESObjectREFR *, BGSKeyword *, BGSMessage *, BGSLocation *, BGSListForm *, BGSListForm *, bool, bool, bool, bool, bool); }}
+namespace GameScript { namespace { unsigned int mem_ObjectReference_RaidTargetsAvailable(BSScript::IVirtualMachine *, unsigned int, TESObjectREFR *, BGSKeyword *, BGSMessage *, BGSLocation *, BGSListForm *, BGSListForm *, bool, bool, bool, bool, bool); }}
+namespace GameScript { namespace { TESObjectREFR *mem_ObjectReference_PlaceAtMe(BSScript::IVirtualMachine *, unsigned int, RefrOrInventoryObj *, TESForm *, unsigned int, bool, bool, bool); }}
+namespace GameScript { namespace { Actor *mem_ObjectReference_PlaceActorAtMe(BSScript::IVirtualMachine *, unsigned int, RefrOrInventoryObj *, TESNPC *, unsigned int, BGSEncounterZone *); }}
+namespace GameScript { namespace { TESObjectREFR *mem_ObjectReference_PlaceAtNode(BSScript::IVirtualMachine *, unsigned int, TESObjectREFR *, const BSFixedString &, TESForm *, unsigned int, bool, bool, bool, bool); }}
+namespace GameScript { namespace { bool mem_ObjectReference_PlayAnimation(BSScript::IVirtualMachine *, unsigned int, TESObjectREFR *, const BSFixedString &); }}
+namespace GameScript { namespace { bool latentMem_ObjectReference_PlayAnimationAndWait(BSScript::IVirtualMachine *, unsigned int, TESObjectREFR *, const BSFixedString &, const BSFixedString &); }}
+namespace GameScript { namespace { bool mem_ObjectReference_PlayGamebryoAnimation(BSScript::IVirtualMachine *, unsigned int, TESObjectREFR *, const BSFixedString &, bool, float); }}
+namespace GameScript { namespace { bool mem_ObjectReference_PlaySyncedAnimationSS(BSScript::IVirtualMachine *, unsigned int, TESObjectREFR *, const BSFixedString &, TESObjectREFR *, const BSFixedString &); }}
+namespace GameScript { namespace { bool latentMem_ObjectReference_PlaySyncedAnimationAndWaitSS(BSScript::IVirtualMachine *, unsigned int, TESObjectREFR *, const BSFixedString &, const BSFixedString &, TESObjectREFR *, const BSFixedString &, const BSFixedString &); }}
+namespace GameScript { namespace { void mem_ObjectReference_PlayTerrainEffect(BSScript::IVirtualMachine *, unsigned int, TESObjectREFR *, const BSFixedString &, const BSFixedString &); }}
+namespace GameScript { namespace { void mem_ObjectReference_PreloadExteriorCell(BSScript::IVirtualMachine *, unsigned int, TESObjectREFR *); }}
+namespace GameScript { namespace { void mem_ObjectReference_PreloadTargetArea(BSScript::IVirtualMachine *, unsigned int, TESObjectREFR *); }}
+namespace GameScript { namespace { void mem_ObjectReference_ProcessTrapHit(BSScript::IVirtualMachine *, unsigned int, TESObjectREFR *, TESObjectREFR *, float, float, float, float, float, float, float, float, int, float); }}
+namespace GameScript { namespace { void mem_ObjectReference_PushActorAway(BSScript::IVirtualMachine *, unsigned int, RefrOrInventoryObj *, Actor *, float); }}
+namespace GameScript { namespace { void mem_ObjectReference_RecalculateResources(BSScript::IVirtualMachine *, unsigned int, TESObjectREFR *); }}
+namespace GameScript { namespace { void mem_ObjectReference_RemoveAllItems(BSScript::IVirtualMachine *, unsigned int, TESObjectREFR *, TESObjectREFR *, bool); }}
+namespace GameScript { namespace { bool latentMem_ObjectReference_RemoveComponents(BSScript::IVirtualMachine *, unsigned int, TESObjectREFR *, BGSComponent *, unsigned int, bool); }}
+namespace GameScript { namespace { bool latentMem_ObjectReference_RemoveItem(BSScript::IVirtualMachine *, unsigned int, TESObjectREFR *, FormOrInventoryObj, int, bool, TESObjectREFR *); }}
+namespace GameScript { namespace { bool latentMem_ObjectReference_RemoveItemByComponent(BSScript::IVirtualMachine *, unsigned int, TESObjectREFR *, TESForm *, unsigned int, bool, TESObjectREFR *); }}
+namespace GameScript { namespace { void mem_ObjectReference_RemoveKeyword(BSScript::IVirtualMachine *, unsigned int, RefrOrInventoryObj *, const BGSKeyword *); }}
+namespace GameScript { namespace { void mem_ObjectReference_RemoveAllMods(BSScript::IVirtualMachine *, unsigned int, RefrOrInventoryObj *); }}
+namespace GameScript { namespace { void mem_ObjectReference_RemoveMod(BSScript::IVirtualMachine *, unsigned int, RefrOrInventoryObj *, BGSMod::Attachment::Mod *); }}
+namespace GameScript { namespace { bool latentMem_ObjectReference_Reset(BSScript::IVirtualMachine *, unsigned int, TESObjectREFR *, TESObjectREFR *); }}
+namespace GameScript { namespace { void mem_ObjectReference_ResetKeyword(BSScript::IVirtualMachine *, unsigned int, RefrOrInventoryObj *, const BGSKeyword *); }}
+namespace GameScript { namespace { void mem_ObjectReference_SayCustom(BSScript::IVirtualMachine *, unsigned int, TESObjectREFR *, BGSKeyword *, Actor *, bool, TESObjectREFR *); }}
+namespace GameScript { namespace { void mem_ObjectReference_SendStealAlarm(BSScript::IVirtualMachine *, unsigned int, TESObjectREFR *, Actor *); }}
+namespace GameScript { namespace { void mem_ObjectReference_SetActorOwner(BSScript::IVirtualMachine *, unsigned int, RefrOrInventoryObj *, TESNPC *, bool); }}
+namespace GameScript { namespace { void mem_ObjectReference_SetActorRefOwner(BSScript::IVirtualMachine *, unsigned int, RefrOrInventoryObj *, Actor *, bool); }}
+namespace GameScript { namespace { bool latentMem_ObjectReference_SetAngle(BSScript::IVirtualMachine *, unsigned int, RefrOrInventoryObj *, float, float, float); }}
+namespace GameScript { namespace { void mem_ObjectReference_SetConveyorBeltVelocity(BSScript::IVirtualMachine *, unsigned int, TESObjectREFR *, float, float, float); }}
+namespace GameScript { namespace { void mem_ObjectReference_SetDirectAtTarget(BSScript::IVirtualMachine *, unsigned int, TESObjectREFR *, TESObjectREFR *); }}
+namespace GameScript { namespace { bool latentMem_ObjectReference_SetScale(BSScript::IVirtualMachine *, unsigned int, TESObjectREFR *, float); }}
+namespace GameScript { namespace { void mem_ObjectReference_SetFactionOwner(BSScript::IVirtualMachine *, unsigned int, RefrOrInventoryObj *, TESFaction *, bool); }}
+namespace GameScript { namespace { void mem_ObjectReference_SetLockLevel(BSScript::IVirtualMachine *, unsigned int, TESObjectREFR *, unsigned int); }}
+namespace GameScript { namespace { void mem_ObjectReference_SetLocRefType(BSScript::IVirtualMachine *, unsigned int, TESObjectREFR *, BGSLocation *, BGSLocationRefType *); }}
+namespace GameScript { namespace { bool latentMem_ObjectReference_SetMotionType(BSScript::IVirtualMachine *, unsigned int, TESObjectREFR *, unsigned int, bool); }}
+namespace GameScript { namespace { void mem_ObjectReference_SetPlayerHasTaken(BSScript::IVirtualMachine *, unsigned int, RefrOrInventoryObj *, bool); }}
+namespace GameScript { namespace { bool latentMem_ObjectReference_SetPosition(BSScript::IVirtualMachine *, unsigned int, RefrOrInventoryObj *, float, float, float); }}
+namespace GameScript { namespace { void mem_ObjectReference_SetValue(BSScript::IVirtualMachine *, unsigned int, TESObjectREFR *, const ActorValueInfo *, float); }}
+namespace GameScript { namespace { void mem_ObjectReference_SplineTranslateTo(BSScript::IVirtualMachine *, unsigned int, TESObjectREFR *, float, float, float, float, float, float, float, float, float); }}
+namespace GameScript { namespace { void mem_ObjectReference_SplineTranslateToRefNode(BSScript::IVirtualMachine *, unsigned int, TESObjectREFR *, TESObjectREFR *, const BSFixedString &, float, float, float); }}
+namespace GameScript { namespace { void mem_ObjectReference_StopTranslation(BSScript::IVirtualMachine *, unsigned int, TESObjectREFR *); }}
+namespace GameScript { namespace { void mem_ObjectReference_TranslateTo(BSScript::IVirtualMachine *, unsigned int, TESObjectREFR *, float, float, float, float, float, float, float, float); }}
+namespace GameScript { namespace { bool latentMem_ObjectReference_WaitFor3DLoad(BSScript::IVirtualMachine *, unsigned int, RefrOrInventoryObj *); }}
+namespace GameScript { namespace { bool latentMem_ObjectReference_WaitForAnimationEvent(BSScript::IVirtualMachine *, unsigned int, TESObjectREFR *, const BSFixedString &); }}
+namespace GameScript { namespace { bool latentMem_ObjectReference_WaitForWorkshopResourceRecalc(BSScript::IVirtualMachine *, unsigned int, TESObjectREFR *); }}
 
 namespace {
 
@@ -135,6 +268,8 @@ DelayFunctor::FunctorType AddItemFunctor::GetType() const {
     return DelayFunctor::FUNCTOR_ADD_ITEM;
 }
 
+GameScript::ConcreteDelayFunctorFactory<AddItemFunctor, 19> sAddItemFunctorFactory;
+
 bool RemoveItemFunctor::IsLatent() const {
     return true;
 }
@@ -143,6 +278,8 @@ DelayFunctor::FunctorType RemoveItemFunctor::GetType() const {
     return DelayFunctor::FUNCTOR_REMOVE_ITEM;
 }
 
+GameScript::ConcreteDelayFunctorFactory<RemoveItemFunctor, 23> sRemoveItemFunctorFactory;
+
 bool RemoveComponentFunctor::IsLatent() const {
     return true;
 }
@@ -150,6 +287,8 @@ bool RemoveComponentFunctor::IsLatent() const {
 DelayFunctor::FunctorType RemoveComponentFunctor::GetType() const {
     return DelayFunctor::FUNCTOR_REMOVE_COMPONENT;
 }
+
+GameScript::ConcreteDelayFunctorFactory<RemoveComponentFunctor, 29> sRemoveComponentFunctorFactory;
 
 bool IsRefLoadedOrWontLoad(TESObjectREFR &aObj) {
     return aObj.Get3D() || !tes->IsCellLoaded(aObj.GetParentCell(), false) || !TESObjectCELL::CheckRefWants3D(aObj.GetParentCell(), &aObj);
@@ -163,6 +302,8 @@ DelayFunctor::FunctorType DropRefFunctor::GetType() const {
     return DelayFunctor::FUNCTOR_DROP_REF;
 }
 
+GameScript::ConcreteDelayFunctorFactory<DropRefFunctor, 30> sDropRefFunctorFactory;
+
 bool MoveToBaseFunctor::IsLatent() const {
     return true;
 }
@@ -171,9 +312,13 @@ DelayFunctor::FunctorType MoveToFunctor::GetType() const {
     return DelayFunctor::FUNCTOR_MOVE_TO;
 }
 
+GameScript::ConcreteDelayFunctorFactory<MoveToFunctor, 0> sMoveToFunctorFactory;
+
 DelayFunctor::FunctorType MoveToOwnEditorLocFunctor::GetType() const {
     return DelayFunctor::FUNCTOR_MOVE_TO_OWN_EDITOR_LOC;
 }
+
+GameScript::ConcreteDelayFunctorFactory<MoveToOwnEditorLocFunctor, 1> sMoveToOwnEditorLocFunctorFactory;
 
 bool MoveToOwnEditorLocFunctor::SaveImpl(BSStorage &arStorage) const {
     return SaveBaseData(arStorage);
@@ -191,6 +336,8 @@ bool MoveToNearestNavmeshLocFunctor::LoadImpl(const BSStorage &arStorage, unsign
     return LoadBaseData(arStorage);
 }
 
+GameScript::ConcreteDelayFunctorFactory<MoveToNearestNavmeshLocFunctor, 26> sMoveToNearestNavmeshLocFunctorFactory;
+
 bool DamageObjectFunctor::IsLatent() const {
     return true;
 }
@@ -198,6 +345,10 @@ bool DamageObjectFunctor::IsLatent() const {
 DelayFunctor::FunctorType DamageObjectFunctor::GetType() const {
     return DelayFunctor::FUNCTOR_DAMAGE_OBJECT;
 }
+
+GameScript::ConcreteDelayFunctorFactory<DamageObjectFunctor, 2> sDamageObjectFunctorFactory;
+BSSpinLock kFadeStatusLock;
+BSTArray<FadeStatus, BSTArrayHeapAllocator> kItemsFading;
 
 bool EnableFunctor::WantsRequeue() const {
     return (ucFlags & FLAG_WAITING_FOR_FADE) != 0 || (ucFlags & FLAG_WAITING_FOR_3D) != 0;
@@ -214,6 +365,8 @@ bool EnableFunctor::QWaitingForFade() const {
 bool EnableFunctor::QWaitingFor3D() const {
     return ((ucFlags >> 2) & 1) != 0;
 }
+
+GameScript::ConcreteDelayFunctorFactory<EnableFunctor, 3> sEnableFunctorFactory;
 
 bool DisableFunctor::WantsRequeue() const {
     return (ucFlags & FLAG_WAITING_FOR_FADE) != 0 || (ucFlags & FLAG_WAITING_FOR_DISABLE) != 0;
@@ -238,6 +391,8 @@ void DisableFunctor::SetWaitingForDisable(bool aValue) {
         ucFlags &= ~FLAG_WAITING_FOR_DISABLE;
 }
 
+GameScript::ConcreteDelayFunctorFactory<DisableFunctor, 4> sDisableFunctorFactory;
+
 bool DeleteFunctor::IsLatent() const {
     return true;
 }
@@ -245,6 +400,8 @@ bool DeleteFunctor::IsLatent() const {
 DelayFunctor::FunctorType DeleteFunctor::GetType() const {
     return DelayFunctor::FUNCTOR_DELETE;
 }
+
+GameScript::ConcreteDelayFunctorFactory<DeleteFunctor, 5> sDeleteFunctorFactory;
 
 bool DeleteFunctor::SaveImpl(BSStorage &arStorage) const {
     return SaveObjectReferenceHandle(arStorage, hkObjectToDelete);
@@ -258,13 +415,19 @@ DelayFunctor::FunctorType NonLatentDeleteFunctor::GetType() const {
     return DelayFunctor::FUNCTOR_NON_LATENT_DELETE;
 }
 
+GameScript::ConcreteDelayFunctorFactory<NonLatentDeleteFunctor, 9> sNonLatentDeleteFunctorFactory;
+
 DelayFunctor::FunctorType SetPositionFunctor::GetType() const {
     return DelayFunctor::FUNCTOR_SET_POSITION;
 }
 
+GameScript::ConcreteDelayFunctorFactory<SetPositionFunctor, 6> sSetPositionFunctorFactory;
+
 DelayFunctor::FunctorType SetAngleFunctor::GetType() const {
     return DelayFunctor::FUNCTOR_SET_ANGLE;
 }
+
+GameScript::ConcreteDelayFunctorFactory<SetAngleFunctor, 7> sSetAngleFunctorFactory;
 
 bool DropObjectFunctor::IsLatent() const {
     return true;
@@ -274,6 +437,8 @@ DelayFunctor::FunctorType DropObjectFunctor::GetType() const {
     return DelayFunctor::FUNCTOR_DROP_OBJECT;
 }
 
+GameScript::ConcreteDelayFunctorFactory<DropObjectFunctor, 12> sDropObjectFunctorFactory;
+
 bool ForceAddRemoveRagdollFunctor::IsLatent() const {
     return true;
 }
@@ -281,6 +446,8 @@ bool ForceAddRemoveRagdollFunctor::IsLatent() const {
 DelayFunctor::FunctorType ForceAddRemoveRagdollFunctor::GetType() const {
     return DelayFunctor::FUNCTOR_ADD_REMOVE_RAGDOLL;
 }
+
+GameScript::ConcreteDelayFunctorFactory<ForceAddRemoveRagdollFunctor, 15> sForceAddRemoveRagdollFunctorFactory;
 
 bool ApplyHavokImpulseFunctor::IsLatent() const {
     return true;
@@ -290,6 +457,8 @@ DelayFunctor::FunctorType ApplyHavokImpulseFunctor::GetType() const {
     return DelayFunctor::FUNCTOR_APPLY_HAVOK_IMPULSE;
 }
 
+GameScript::ConcreteDelayFunctorFactory<ApplyHavokImpulseFunctor, 16> sApplyHavokImpulseFunctorFactory;
+
 bool ResetFunctor::IsLatent() const {
     return true;
 }
@@ -297,6 +466,8 @@ bool ResetFunctor::IsLatent() const {
 DelayFunctor::FunctorType ResetFunctor::GetType() const {
     return DelayFunctor::FUNCTOR_RESET_REFR;
 }
+
+GameScript::ConcreteDelayFunctorFactory<ResetFunctor, 17> sResetFunctorFactory;
 
 bool ResetFunctor::SaveImpl(BSStorage &arStorage) const {
     return SaveObjectReferenceHandle(arStorage, hkObjectToReset) && SaveObjectReferenceHandle(arStorage, hkTargetObject);
@@ -310,6 +481,8 @@ DelayFunctor::FunctorType WaitFor3DFunctor::GetType() const {
     return DelayFunctor::FUNCTOR_WAIT_FOR_3D;
 }
 
+GameScript::ConcreteDelayFunctorFactory<WaitFor3DFunctor, 24> sWaitFor3DFunctorFactory;
+
 bool WaitForResourceRecalcFunctor::IsLatent() const {
     return true;
 }
@@ -318,6 +491,8 @@ DelayFunctor::FunctorType WaitForResourceRecalcFunctor::GetType() const {
     return DelayFunctor::FUNCTOR_WAIT_FOR_RESOURCE_RECALC;
 }
 
+GameScript::ConcreteDelayFunctorFactory<WaitForResourceRecalcFunctor, 28> sWaitForResourceRecalcFunctorFactory;
+
 bool ClearDestructionFunctor::IsLatent() const {
     return true;
 }
@@ -325,6 +500,8 @@ bool ClearDestructionFunctor::IsLatent() const {
 DelayFunctor::FunctorType ClearDestructionFunctor::GetType() const {
     return DelayFunctor::FUNCTOR_CLEAR_DESTRUCTION;
 }
+
+GameScript::ConcreteDelayFunctorFactory<ClearDestructionFunctor, 27> sClearDestructionFunctorFactory;
 
 bool ClearDestructionFunctor::SaveImpl(BSStorage &arStorage) const {
     return SaveObjectReferenceHandle(arStorage, ObjectToClear);
@@ -844,6 +1021,8 @@ DelayFunctor::FunctorType SetScaleFunctor::GetType() const {
     return DelayFunctor::FUNCTOR_SET_SCALE;
 }
 
+GameScript::ConcreteDelayFunctorFactory<SetScaleFunctor, 11> sSetScaleFunctorFactory;
+
 void mem_ObjectReference_SetHarvested(BSScript::IVirtualMachine *apVM, unsigned int auiStackID, TESObjectREFR *apSelf, bool arg1) {
     if (!TESProduceForm::SetHarvested(apSelf, arg1))
         LogFormError(apSelf, "is not a Produce form", apVM, auiStackID, BSScript::ErrorLogger::ERR_ERROR);
@@ -856,6 +1035,8 @@ bool SetMotionTypeFunctor::IsLatent() const {
 DelayFunctor::FunctorType SetMotionTypeFunctor::GetType() const {
     return DelayFunctor::FUNCTOR_SET_MOTION_TYPE;
 }
+
+GameScript::ConcreteDelayFunctorFactory<SetMotionTypeFunctor, 8> sSetMotionTypeFunctorFactory;
 
 void mem_ObjectReference_SetOpen(BSScript::IVirtualMachine *apVM, unsigned int auiStackID, TESObjectREFR *apSelf, bool arg1) {
     BGSOpenCloseForm::OPEN_STATE eopenState = BGSOpenCloseForm::GetOpenState(apSelf);
@@ -938,8 +1119,263 @@ void mem_ObjectReference_StoreInWorkshop(BSScript::IVirtualMachine *apVM, unsign
 
 namespace GameScript {
 
-void BindTESObjectREFRTypeToScript(const BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> &apVM) {
-    apVM->RegisterObjectType(64, "ObjectReference");
+void BindTESObjectREFRTypeToScript(const BSTSmartPointer<BSScript::IVirtualMachine> &apVM) {
+    apVM->RegisterObjectType(TESObjectREFR::uiTypeID, "ObjectReference");
+}
+
+void BindTESObjectREFRToScript(const BSTSmartPointer<BSScript::IVirtualMachine> &apVM) {
+    AutoMemContext tempMemContext(MC_VM_GAME, true, BS_FILE, 9248);
+
+    AnimCallbackMgr::InitSDM();
+    BIND_MEM(2, TESObjectREFR, ObjectReference, Activate, bool, TESObjectREFR *, bool);
+    BIND_MEM(1, TESObjectREFR, ObjectReference, AddDependentAnimatedObjectReference, bool, TESObjectREFR *);
+    BIND_LATENT_MEM(3, TESObjectREFR, ObjectReference, AddItem, void, FormOrInventoryObj, unsigned int, bool);
+    apVM->SetCallableFromTasklets("ObjectReference", "AddItem", true);
+    BIND_MEM(1, RefrOrInventoryObj, ObjectReference, AddKeyword, void, const BGSKeyword *);
+    apVM->SetCallableFromTasklets("ObjectReference", "AddKeyword", true);
+    BIND_MEM(2, RefrOrInventoryObj, ObjectReference, AddTextReplacementData, void, const BSFixedString &, TESForm *);
+    BIND_MEM(1, TESObjectREFR, ObjectReference, AddToMap, void, bool);
+    BIND_MEM(6, TESObjectREFR, ObjectReference, ApplyConveyorBelt, void, const BSFixedString &, float, float, float, bool, bool);
+    BIND_LATENT_MEM(4, TESObjectREFR, ObjectReference, ApplyHavokImpulse, void, float, float, float, float);
+    BIND_MEM(6, TESObjectREFR, ObjectReference, ApplyFanMotor, void, const BSFixedString &, float, float, float, float, bool);
+    BIND_MEM(0, TESObjectREFR, ObjectReference, IsFanMotorOn, bool);
+    BIND_MEM(1, TESObjectREFR, ObjectReference, FanMotorOn, void, bool);
+    BIND_MEM(2, RefrOrInventoryObj, ObjectReference, AttachMod, bool, BGSMod::Attachment::Mod *, unsigned int);
+    BIND_MEM(2, TESObjectREFR, ObjectReference, AttachModToInventoryItem, bool, TESForm *, BGSMod::Attachment::Mod *);
+    BIND_MEM(1, TESObjectREFR, ObjectReference, AttachTo, void, TESObjectREFR *);
+    BIND_MEM(2, TESObjectREFR, ObjectReference, BlockActivation, void, bool, bool);
+    BIND_MEM(1, TESObjectREFR, ObjectReference, CalculateEncounterLevel, unsigned int, unsigned int);
+    BIND_MEM(0, TESObjectREFR, ObjectReference, CanFastTravelToMarker, bool);
+    BIND_MEM(0, TESObjectREFR, ObjectReference, CanProduceForWorkshop, bool);
+    apVM->SetCallableFromTasklets("ObjectReference", "CanProduceForWorkshop", true);
+    BIND_LATENT_MEM(0, TESObjectREFR, ObjectReference, ClearDestruction, void);
+    apVM->SetCallableFromTasklets("ObjectReference", "ClearDestruction", true);
+    BIND_MEM(0, TESObjectREFR, ObjectReference, ClearFromOldLocations, void);
+    BIND_MEM(1, TESObjectREFR, ObjectReference, ConveyorBeltOn, void, bool);
+    BIND_MEM(2, TESObjectREFR, ObjectReference, CountActorsLinkedToMe, int, BGSKeyword *, BGSKeyword *);
+    BIND_MEM(2, TESObjectREFR, ObjectReference, CountLinkedRefChain, unsigned int, BGSKeyword *, unsigned int);
+    BIND_MEM(2, TESObjectREFR, ObjectReference, CountRefsLinkedToMe, int, BGSKeyword *, BGSKeyword *);
+    BIND_MEM(2, TESObjectREFR, ObjectReference, CreateDetectionEvent, void, Actor *, unsigned int);
+    BIND_LATENT_MEM(1, TESObjectREFR, ObjectReference, DamageObject, void, float);
+    BIND_MEM(2, TESObjectREFR, ObjectReference, DamageValue, void, const ActorValueInfo *, float);
+    BIND_LATENT_MEM(0, TESObjectREFR, ObjectReference, Delete, void);
+    BIND_LATENT_MEM(1, TESObjectREFR, ObjectReference, Disable, void, bool);
+    apVM->SetCallableFromTasklets("ObjectReference", "Disable", true);
+    BIND_MEM(2, TESObjectREFR, ObjectReference, DisableLinkChain, void, BGSKeyword *, bool);
+    BIND_MEM(1, TESObjectREFR, ObjectReference, DisableNoWait, void, bool);
+    apVM->SetCallableFromTasklets("ObjectReference", "DisableNoWait", true);
+    BIND_LATENT_MEM(1, RefrOrInventoryObj, ObjectReference, Drop, void, bool);
+    apVM->SetCallableFromTasklets("ObjectReference", "Drop", true);
+    BIND_LATENT_MEM(1, TESObjectREFR, ObjectReference, DropFirstObject, TESObjectREFR *, bool);
+    BIND_LATENT_MEM(2, TESObjectREFR, ObjectReference, DropObject, TESObjectREFR *, TESForm *, unsigned int);
+    BIND_LATENT_MEM(1, TESObjectREFR, ObjectReference, Enable, void, bool);
+    apVM->SetCallableFromTasklets("ObjectReference", "Enable", true);
+    BIND_MEM(1, TESObjectREFR, ObjectReference, EnableFastTravel, void, bool);
+    BIND_MEM(2, TESObjectREFR, ObjectReference, EnableLinkChain, void, BGSKeyword *, bool);
+    BIND_MEM(1, TESObjectREFR, ObjectReference, EnableNoWait, void, bool);
+    apVM->SetCallableFromTasklets("ObjectReference", "EnableNoWait", true);
+    BIND_MEM(2, TESObjectREFR, ObjectReference, FindAllReferencesOfType, BSScript::ArrayWrapper<TESObjectREFR *>, TESForm *, float);
+    BIND_MEM(2, TESObjectREFR, ObjectReference, FindAllReferencesWithKeyword, BSScript::ArrayWrapper<TESObjectREFR *>, TESForm *, float);
+    BIND_LATENT_MEM(0, TESObjectREFR, ObjectReference, ForceAddRagdollToWorld, void);
+    BIND_LATENT_MEM(0, TESObjectREFR, ObjectReference, ForceRemoveRagdollFromWorld, void);
+    BIND_MEM(0, RefrOrInventoryObj, ObjectReference, GetActorOwner, TESNPC *);
+    BIND_MEM(0, RefrOrInventoryObj, ObjectReference, GetActorRefOwner, Actor *);
+    apVM->SetCallableFromTasklets("ObjectReference", "GetActorRefOwner", true);
+    BIND_MEM(2, TESObjectREFR, ObjectReference, GetActorsLinkedToMe, BSScript::ArrayWrapper<Actor *>, BGSKeyword *, BGSKeyword *);
+    BIND_MEM(0, TESObjectREFR, ObjectReference, GetAngleX, float);
+    BIND_MEM(0, TESObjectREFR, ObjectReference, GetAngleY, float);
+    BIND_MEM(0, TESObjectREFR, ObjectReference, GetAngleZ, float);
+    BIND_MEM(1, TESObjectREFR, ObjectReference, GetAnimationVariableBool, bool, const BSFixedString &);
+    BIND_MEM(1, TESObjectREFR, ObjectReference, GetAnimationVariableInt, int, const BSFixedString &);
+    BIND_MEM(1, TESObjectREFR, ObjectReference, GetAnimationVariableFloat, float, const BSFixedString &);
+    BIND_MEM(0, RefrOrInventoryObj, ObjectReference, GetBaseObject, TESForm *);
+    BIND_MEM(1, TESObjectREFR, ObjectReference, GetBaseValue, float, const ActorValueInfo *);
+    apVM->SetCallableFromTasklets("ObjectReference", "GetBaseValue", true);
+    BIND_MEM(0, TESObjectREFR, ObjectReference, GetCurrentDestructionStage, int);
+    BIND_INLINE_MEM_0(TESObjectREFR, ObjectReference, GetCurrentLocation, BGSLocation *, return apSelf->GetCurrentLocation());
+    BIND_INLINE_MEM_0(TESObjectREFR, ObjectReference, GetCurrentScene, BGSScene *, return apSelf->GetCurrentScene());
+    BIND_MEM(1, TESObjectREFR, ObjectReference, GetDistance, float, TESObjectREFR *);
+    BIND_INLINE_MEM_0(TESObjectREFR, ObjectReference, GetEditorLocation, BGSLocation *, return apSelf->GetEditorLocation());
+    BIND_INLINE_MEM_0(TESObjectREFR, ObjectReference, GetEncounterZone, BGSEncounterZone *, return apSelf->GetEncounterZone());
+    BIND_MEM(0, RefrOrInventoryObj, ObjectReference, GetFactionOwner, TESFaction *);
+    BIND_MEM(1, TESObjectREFR, ObjectReference, GetHeadingAngle, float, TESObjectREFR *);
+    BIND_MEM(0, TESObjectREFR, ObjectReference, GetHeight, float);
+    BIND_INLINE_MEM_0(TESObjectREFR, ObjectReference, GetInventoryValue, int, return apSelf->GetInventoryValue());
+    BIND_MEM(1, TESObjectREFR, ObjectReference, GetItemCount, unsigned int, TESForm *);
+    BIND_MEM(1, TESObjectREFR, ObjectReference, GetComponentCount, unsigned int, TESForm *);
+    BIND_MEM(0, RefrOrInventoryObj, ObjectReference, GetContainer, TESObjectREFR *);
+    apVM->SetCallableFromTasklets("ObjectReference", "GetContainer", true);
+    BIND_INLINE_MEM_0(TESObjectREFR, ObjectReference, GetItemHealthPercent, float, return apSelf->GetItemHealthPercent());
+    BIND_MEM(0, TESObjectREFR, ObjectReference, GetKey, TESKey *);
+    BIND_MEM(0, TESObjectREFR, ObjectReference, GetLength, float);
+    BIND_INLINE_MEM_1(TESObjectREFR, ObjectReference, GetLinkedRef, TESObjectREFR *, BGSKeyword *, return apSelf->GetLinkedRef(arg1));
+    BIND_MEM(2, TESObjectREFR, ObjectReference, GetLinkedRefChain, BSScript::ArrayWrapper<TESObjectREFR *>, BGSKeyword *, unsigned int);
+    BIND_MEM(1, TESObjectREFR, ObjectReference, GetLinkedRefChildren, BSScript::ArrayWrapper<TESObjectREFR *>, BGSKeyword *);
+    BIND_MEM(0, TESObjectREFR, ObjectReference, GetLockLevel, int);
+    BIND_MEM(0, TESObjectREFR, ObjectReference, GetLocRefTypes, BSScript::ArrayWrapper<BGSLocationRefType *>);
+    BIND_MEM(0, TESObjectREFR, ObjectReference, GetMass, float);
+    BIND_MEM(2, TESObjectREFR, ObjectReference, GetNthLinkedRef, TESObjectREFR *, unsigned int, BGSKeyword *);
+    BIND_MEM(0, TESObjectREFR, ObjectReference, GetOpenState, unsigned int);
+    BIND_INLINE_MEM_0(TESObjectREFR, ObjectReference, GetParentCell, TESObjectCELL *, return apSelf->GetParentCell());
+    BIND_MEM(0, TESObjectREFR, ObjectReference, GetPositionX, float);
+    BIND_MEM(0, TESObjectREFR, ObjectReference, GetPositionY, float);
+    BIND_MEM(0, TESObjectREFR, ObjectReference, GetPositionZ, float);
+    BIND_MEM(0, TESObjectREFR, ObjectReference, GetRadioFrequency, float);
+    apVM->SetCallableFromTasklets("ObjectReference", "GetRadioFrequency", true);
+    BIND_MEM(0, TESObjectREFR, ObjectReference, GetRadioVolume, float);
+    apVM->SetCallableFromTasklets("ObjectReference", "GetRadioVolume", true);
+    BIND_MEM(2, TESObjectREFR, ObjectReference, GetRefsLinkedToMe, BSScript::ArrayWrapper<TESObjectREFR *>, BGSKeyword *, BGSKeyword *);
+    BIND_MEM(1, TESObjectREFR, ObjectReference, GetResourceDamage, float, const ActorValueInfo *);
+    BIND_MEM(2, TESObjectREFR, ObjectReference, GetSafePosition, BSScript::ArrayWrapper<float>, float, float);
+    BIND_MEM(1, TESObjectREFR, ObjectReference, GetWorkshopOwnedObjects, BSScript::ArrayWrapper<TESObjectREFR *>, Actor *);
+    BIND_MEM(1, TESObjectREFR, ObjectReference, GetWorkshopResourceDamage, float, const ActorValueInfo *);
+    BIND_MEM(2, TESObjectREFR, ObjectReference, GetWorkshopResourceObjects, BSScript::ArrayWrapper<TESObjectREFR *>,
+             const ActorValueInfo *, unsigned int);
+    BIND_INLINE_MEM_0(TESObjectREFR, ObjectReference, GetScale, float, return apSelf->GetScale());
+    BIND_INLINE_MEM_0(TESObjectREFR, ObjectReference, GetTriggerObjectCount, unsigned int, return apSelf->GetObjectsInZone());
+    BIND_MEM(0, TESObjectREFR, ObjectReference, GetTeleportCell, TESObjectCELL *);
+    BIND_MEM(0, TESObjectREFR, ObjectReference, GetTransitionCell, TESObjectCELL *);
+    BIND_MEM(0, TESObjectREFR, ObjectReference, GetTransmitterDistance, float);
+    BIND_MEM(1, TESObjectREFR, ObjectReference, GetValue, float, const ActorValueInfo *);
+    apVM->SetCallableFromTasklets("ObjectReference", "GetValue", true);
+    BIND_MEM(1, TESObjectREFR, ObjectReference, GetValuePercentage, float, const ActorValueInfo *);
+    BIND_INLINE_MEM_0(TESObjectREFR, ObjectReference, GetVoiceType, BGSVoiceType *, return apSelf->GetVoiceType());
+    BIND_MEM(0, TESObjectREFR, ObjectReference, GetWidth, float);
+    BIND_INLINE_MEM_0(TESObjectREFR, ObjectReference, GetWorldSpace, TESWorldSpace *, return apSelf->GetWorldSpace());
+    BIND_MEM(0, RefrOrInventoryObj, ObjectReference, HasActorRefOwner, bool);
+    BIND_MEM(3, TESObjectREFR, ObjectReference, HasDirectLOS, bool, TESObjectREFR *, const BSFixedString &, const BSFixedString &);
+    BIND_INLINE_MEM_1(TESObjectREFR, ObjectReference, HasEffectKeyword, bool, BGSKeyword *, return apSelf->HasEffectKeyword(arg1));
+    BIND_MEM(1, RefrOrInventoryObj, ObjectReference, HasKeyword, bool, BGSKeyword *);
+    apVM->SetCallableFromTasklets("ObjectReference", "HasKeyword", true);
+    BIND_MEM(1, RefrOrInventoryObj, ObjectReference, HasKeywordInFormList, bool, BGSListForm *);
+    BIND_MEM(1, TESObjectREFR, ObjectReference, HasNode, bool, const BSFixedString &);
+    BIND_MEM(1, TESObjectREFR, ObjectReference, HasLocRefType, bool, BGSLocationRefType *);
+    BIND_MEM(1, TESObjectREFR, ObjectReference, HasSharedPowerGrid, bool, TESObjectREFR *);
+    BIND_MEM(1, TESObjectREFR, ObjectReference, IgnoreFriendlyHits, void, bool);
+    BIND_MEM(0, TESObjectREFR, ObjectReference, InterruptCast, void);
+    BIND_MEM(0, RefrOrInventoryObj, ObjectReference, Is3DLoaded, bool);
+    BIND_MEM(1, TESObjectREFR, ObjectReference, IsActivateChild, bool, TESObjectREFR *);
+    BIND_MEM(0, TESObjectREFR, ObjectReference, IsActivationBlocked, bool);
+    BIND_MEM(0, TESObjectREFR, ObjectReference, IsConveyorBeltOn, bool);
+    BIND_INLINE_MEM_0(TESObjectREFR, ObjectReference, IsCreated, bool, return apSelf->IsCreated());
+    BIND_INLINE_MEM_0(TESObjectREFR, ObjectReference, IsDeleted, bool, return apSelf->GetDelete());
+    BIND_INLINE_MEM_0(TESObjectREFR, ObjectReference, IsDestroyed, bool, return apSelf->GetDestroyed());
+    BIND_INLINE_MEM_0(TESObjectREFR, ObjectReference, IsDisabled, bool, return apSelf->GetDisabled());
+    BIND_MEM(1, TESObjectREFR, ObjectReference, IsFurnitureInUse, bool, bool);
+    BIND_MEM(2, TESObjectREFR, ObjectReference, IsFurnitureMarkerInUse, bool, unsigned int, bool);
+    BIND_INLINE_MEM_0(TESObjectREFR, ObjectReference, IsIgnoringFriendlyHits, bool, return apSelf->GetIgnoreFriendlyHits());
+    BIND_MEM(0, TESObjectREFR, ObjectReference, IsInDialogueWithPlayer, bool);
+    BIND_MEM(0, TESObjectREFR, ObjectReference, IsLockBroken, bool);
+    BIND_MEM(0, TESObjectREFR, ObjectReference, IsLocked, bool);
+    BIND_MEM(0, TESObjectREFR, ObjectReference, IsMapMarkerVisible, bool);
+    BIND_MEM(1, TESObjectREFR, ObjectReference, IsOwnedBy, bool, Actor *);
+    BIND_MEM(0, TESObjectREFR, ObjectReference, IsPowered, bool);
+    BIND_MEM(0, RefrOrInventoryObj, ObjectReference, IsQuestItem, bool);
+    BIND_MEM(0, TESObjectREFR, ObjectReference, IsRadioOn, bool);
+    apVM->SetCallableFromTasklets("ObjectReference", "IsRadioOn", true);
+    BIND_MEM(1, TESObjectREFR, ObjectReference, IsRefInTransitionCell, bool, TESObjectREFR *);
+    BIND_MEM(0, TESObjectREFR, ObjectReference, IsTeleportAreaLoaded, bool);
+    BIND_MEM(1, TESObjectREFR, ObjectReference, IsWithinBuildableArea, bool, TESObjectREFR *);
+    BIND_MEM(2, TESObjectREFR, ObjectReference, KnockAreaEffect, void, float, float);
+    BIND_MEM(2, TESObjectREFR, ObjectReference, Lock, void, bool, bool);
+    BIND_INLINE_MEM_5(TESObjectREFR, ObjectReference, MakeRadioReceiver, void, float, float, BGSSoundOutput *, bool, bool,
+                      apSelf->MakeReceiver(arg1, arg2, arg3, arg4, arg5));
+    BIND_MEM(4, TESObjectREFR, ObjectReference, MakeTransmitterRepeater, void, TESObjectREFR *, float, float, bool);
+    BIND_MEM(2, TESObjectREFR, ObjectReference, ModValue, void, const ActorValueInfo *, float);
+    BIND_LATENT_MEM(5, RefrOrInventoryObj, ObjectReference, MoveTo, void, RefrOrInventoryObj, float, float, float, bool);
+    BIND_LATENT_MEM(0, RefrOrInventoryObj, ObjectReference, MoveToMyEditorLocation, void);
+    BIND_LATENT_MEM(0, RefrOrInventoryObj, ObjectReference, MoveToNearestNavmeshLocation, void);
+    BIND_LATENT_MEM(3, RefrOrInventoryObj, ObjectReference, MoveToNode, void, TESObjectREFR *, const BSFixedString &,
+                    const BSFixedString &);
+    BIND_LATENT_MEM(3, TESObjectREFR, ObjectReference, OpenWorkshopSettlementMenu, BGSLocation *, BGSKeyword *, BGSMessage *,
+                    BGSLocation *);
+    BIND_LATENT_MEM(10, TESObjectREFR, ObjectReference, OpenWorkshopSettlementMenuEx, BGSLocation *, BGSKeyword *, BGSMessage *,
+                    BGSLocation *, BGSListForm *, BGSListForm *, bool, bool, bool, bool, bool);
+    BIND_MEM(10, TESObjectREFR, ObjectReference, RaidTargetsAvailable, unsigned int, BGSKeyword *, BGSMessage *, BGSLocation *,
+             BGSListForm *, BGSListForm *, bool, bool, bool, bool, bool);
+    BIND_INLINE_MEM_0(TESObjectREFR, ObjectReference, PauseAudio, void, apSelf->PauseCurrentDialogue());
+    BIND_INLINE_MEM_0(TESObjectREFR, ObjectReference, ResumeAudio, void, apSelf->ResumeCurrentDialogue());
+    BIND_MEM(5, RefrOrInventoryObj, ObjectReference, PlaceAtMe, TESObjectREFR *, TESForm *, unsigned int, bool, bool, bool);
+    BIND_MEM(3, RefrOrInventoryObj, ObjectReference, PlaceActorAtMe, Actor *, TESNPC *, unsigned int, BGSEncounterZone *);
+    BIND_MEM(7, TESObjectREFR, ObjectReference, PlaceAtNode, TESObjectREFR *, const BSFixedString &, TESForm *, unsigned int, bool, bool,
+             bool, bool);
+    BIND_MEM(1, TESObjectREFR, ObjectReference, PlayAnimation, bool, const BSFixedString &);
+    BIND_LATENT_MEM(2, TESObjectREFR, ObjectReference, PlayAnimationAndWait, bool, const BSFixedString &, const BSFixedString &);
+    BIND_MEM(3, TESObjectREFR, ObjectReference, PlayGamebryoAnimation, bool, const BSFixedString &, bool, float);
+    BIND_MEM(8, TESObjectREFR, ObjectReference, PlayImpactEffect, bool, BGSImpactDataSet *, const BSFixedString &, float, float, float,
+             float, bool, bool);
+    BIND_MEM(3, TESObjectREFR, ObjectReference, PlaySyncedAnimationSS, bool, const BSFixedString &, TESObjectREFR *, const BSFixedString &);
+    BIND_LATENT_MEM(5, TESObjectREFR, ObjectReference, PlaySyncedAnimationAndWaitSS, bool, const BSFixedString &, const BSFixedString &,
+                    TESObjectREFR *, const BSFixedString &, const BSFixedString &);
+    BIND_MEM(2, TESObjectREFR, ObjectReference, PlayTerrainEffect, void, const BSFixedString &, const BSFixedString &);
+    BIND_MEM(0, TESObjectREFR, ObjectReference, PreloadExteriorCell, void);
+    BIND_MEM(0, TESObjectREFR, ObjectReference, PreloadTargetArea, void);
+    BIND_MEM(11, TESObjectREFR, ObjectReference, ProcessTrapHit, void, TESObjectREFR *, float, float, float, float, float, float, float,
+             float, int, float);
+    BIND_MEM(2, RefrOrInventoryObj, ObjectReference, PushActorAway, void, Actor *, float);
+    BIND_MEM(0, TESObjectREFR, ObjectReference, RecalculateResources, void);
+    BIND_MEM(2, TESObjectREFR, ObjectReference, RemoveAllItems, void, TESObjectREFR *, bool);
+    BIND_LATENT_MEM(3, TESObjectREFR, ObjectReference, RemoveComponents, void, BGSComponent *, unsigned int, bool);
+    BIND_MEM(1, TESObjectREFR, ObjectReference, RemoveDependentAnimatedObjectReference, bool, TESObjectREFR *);
+    BIND_LATENT_MEM(4, TESObjectREFR, ObjectReference, RemoveItem, void, FormOrInventoryObj, int, bool, TESObjectREFR *);
+    BIND_LATENT_MEM(4, TESObjectREFR, ObjectReference, RemoveItemByComponent, void, TESForm *, unsigned int, bool, TESObjectREFR *);
+    BIND_MEM(1, RefrOrInventoryObj, ObjectReference, RemoveKeyword, void, const BGSKeyword *);
+    apVM->SetCallableFromTasklets("ObjectReference", "RemoveKeyword", true);
+    BIND_MEM(0, RefrOrInventoryObj, ObjectReference, RemoveAllMods, void);
+    BIND_MEM(1, TESObjectREFR, ObjectReference, RemoveAllModsFromInventoryItem, void, TESForm *);
+    BIND_MEM(1, RefrOrInventoryObj, ObjectReference, RemoveMod, void, BGSMod::Attachment::Mod *);
+    BIND_MEM(2, TESObjectREFR, ObjectReference, RemoveModFromInventoryItem, void, TESForm *, BGSMod::Attachment::Mod *);
+    BIND_MEM(0, TESObjectREFR, ObjectReference, Repair, void);
+    BIND_LATENT_MEM(1, TESObjectREFR, ObjectReference, Reset, void, TESObjectREFR *);
+    BIND_MEM(1, RefrOrInventoryObj, ObjectReference, ResetKeyword, void, const BGSKeyword *);
+    apVM->SetCallableFromTasklets("ObjectReference", "ResetKeyword", true);
+    BIND_MEM(2, TESObjectREFR, ObjectReference, RestoreValue, void, const ActorValueInfo *, float);
+    BIND_MEM(1, TESObjectREFR, ObjectReference, ReverseConveyorBelt, void, bool);
+    BIND_MEM(4, TESObjectREFR, ObjectReference, Say, void, TESTopic *, Actor *, bool, TESObjectREFR *);
+    BIND_MEM(4, TESObjectREFR, ObjectReference, SayCustom, void, BGSKeyword *, Actor *, bool, TESObjectREFR *);
+    BIND_MEM(1, TESObjectREFR, ObjectReference, SendStealAlarm, void, Actor *);
+    BIND_MEM(1, TESObjectREFR, ObjectReference, SetActivateTextOverride, void, BGSMessage *);
+    BIND_MEM(1, TESObjectREFR, ObjectReference, SetActorCause, void, Actor *);
+    BIND_MEM(2, RefrOrInventoryObj, ObjectReference, SetActorOwner, void, TESNPC *, bool);
+    BIND_MEM(2, RefrOrInventoryObj, ObjectReference, SetActorRefOwner, void, Actor *, bool);
+    BIND_LATENT_MEM(3, RefrOrInventoryObj, ObjectReference, SetAngle, void, float, float, float);
+    BIND_MEM(2, TESObjectREFR, ObjectReference, SetAnimationVariableBool, void, const BSFixedString &, bool);
+    BIND_MEM(2, TESObjectREFR, ObjectReference, SetAnimationVariableFloat, void, const BSFixedString &, float);
+    BIND_MEM(2, TESObjectREFR, ObjectReference, SetAnimationVariableInt, void, const BSFixedString &, int);
+    BIND_MEM(2, TESObjectREFR, ObjectReference, SetAttractionActive, void, BGSKeyword *, bool);
+    BIND_MEM(3, TESObjectREFR, ObjectReference, SetConveyorBeltVelocity, void, float, float, float);
+    BIND_INLINE_MEM_1(TESObjectREFR, ObjectReference, SetDestroyed, void, bool, apSelf->SetDestroyed(arg1));
+    BIND_MEM(1, TESObjectREFR, ObjectReference, SetDirectAtTarget, void, TESObjectREFR *);
+    BIND_LATENT_MEM(1, TESObjectREFR, ObjectReference, SetScale, void, float);
+    BIND_MEM(2, RefrOrInventoryObj, ObjectReference, SetFactionOwner, void, TESFaction *, bool);
+    BIND_MEM(1, TESObjectREFR, ObjectReference, SetHarvested, void, bool);
+    BIND_INLINE_MEM_2(TESObjectREFR, ObjectReference, SetLinkedRef, void, TESObjectREFR *, BGSKeyword *, apSelf->SetLinkedRef(arg1, arg2));
+    BIND_MEM(1, TESObjectREFR, ObjectReference, SetLockLevel, void, unsigned int);
+    BIND_MEM(2, TESObjectREFR, ObjectReference, SetLocRefType, void, BGSLocation *, BGSLocationRefType *);
+    BIND_LATENT_MEM(2, TESObjectREFR, ObjectReference, SetMotionType, void, unsigned int, bool);
+    BIND_INLINE_MEM_1(TESObjectREFR, ObjectReference, SetNoFavorAllowed, void, bool, apSelf->SetNoFavorAllowed(arg1));
+    BIND_MEM(1, TESObjectREFR, ObjectReference, SetOpen, void, bool);
+    BIND_MEM(1, TESObjectREFR, ObjectReference, SetPersistLoc, void, BGSLocation *);
+    BIND_MEM(1, RefrOrInventoryObj, ObjectReference, SetPlayerHasTaken, void, bool);
+    BIND_LATENT_MEM(3, RefrOrInventoryObj, ObjectReference, SetPosition, void, float, float, float);
+    BIND_MEM(1, TESObjectREFR, ObjectReference, SetRadioOn, void, bool);
+    apVM->SetCallableFromTasklets("ObjectReference", "SetRadioOn", true);
+    BIND_MEM(1, TESObjectREFR, ObjectReference, SetRadioFrequency, void, float);
+    apVM->SetCallableFromTasklets("ObjectReference", "SetRadioFrequency", true);
+    BIND_MEM(1, TESObjectREFR, ObjectReference, SetRadioVolume, void, float);
+    apVM->SetCallableFromTasklets("ObjectReference", "SetRadioVolume", true);
+    BIND_MEM(2, TESObjectREFR, ObjectReference, SetValue, void, const ActorValueInfo *, float);
+    BIND_MEM(9, TESObjectREFR, ObjectReference, SplineTranslateTo, void, float, float, float, float, float, float, float, float, float);
+    BIND_MEM(5, TESObjectREFR, ObjectReference, SplineTranslateToRefNode, void, TESObjectREFR *, const BSFixedString &, float, float,
+             float);
+    BIND_MEM(1, TESObjectREFR, ObjectReference, StartWorkshop, void, bool);
+    BIND_MEM(0, TESObjectREFR, ObjectReference, StopTranslation, void);
+    BIND_MEM(2, TESObjectREFR, ObjectReference, StoreInWorkshop, void, const TESForm *, unsigned int);
+    BIND_MEM(8, TESObjectREFR, ObjectReference, TranslateTo, void, float, float, float, float, float, float, float, float);
+    BIND_LATENT_MEM(0, RefrOrInventoryObj, ObjectReference, WaitFor3DLoad, bool);
+    BIND_LATENT_MEM(1, TESObjectREFR, ObjectReference, WaitForAnimationEvent, bool, const BSFixedString &);
+    BIND_LATENT_MEM(0, TESObjectREFR, ObjectReference, WaitForWorkshopResourceRecalc, void);
+    apVM->SetCallableFromTasklets("ObjectReference", "WaitForWorkshopResourceRecalc", true);
 }
 
 }  // namespace GameScript

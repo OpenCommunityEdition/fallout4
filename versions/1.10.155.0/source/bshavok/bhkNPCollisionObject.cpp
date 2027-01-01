@@ -17,6 +17,17 @@
 #include "havok/source/physics/physics/dynamics/motion/hknpmotionid.h"
 #include "havok/source/physics/physics/dynamics/motion/hknpmotionpropertiesid.h"
 #include "havok/source/physics/physics/dynamics/world/hknpworld.h"
+#ifdef BETAVERSION
+#include <ctype.h>
+#include <float.h>
+#include <math.h>
+#include <stdlib.h>
+#include <string.h>
+#include <time.h>
+#include <windows.h>
+#include "havok/source/common/base/types/hkbasetypes.h"
+#include "havok/source/physics/physics/collide/hknpcollisionflags.h"
+#endif
 
 #undef BS_FILE
 #define BS_FILE "bhkNPCollisionObject.cpp"
@@ -50,6 +61,21 @@ void bhkNPCollisionObject::CopyMembers(bhkNPCollisionObject *apDest, NiCloningPr
         apDest->uiSystemBodyIdx = uiSystemBodyIdx;
     }
 }
+
+namespace {
+
+#ifdef BETAVERSION
+void WriteBodyFlag(const hknpBody &arBody, hknpCollisionFlags::Enum aeFlag, const char *apStrCat, char *apStringOut,
+                   unsigned __int64 auiStringOutLen) {
+    if ((arBody.m_flags.get() & aeFlag) != 0) {
+        if (strlen(apStringOut) != 0)
+            strcat_s(apStringOut, auiStringOutLen, " | ");
+        strcat_s(apStringOut, auiStringOutLen, apStrCat);
+    }
+}
+#endif
+
+}  // namespace
 
 void bhkNPCollisionObject::RemoveFromWorld() {
     BSASSERT(525, spSystem != 0, "Bad (nullptr) system found in collision object.");

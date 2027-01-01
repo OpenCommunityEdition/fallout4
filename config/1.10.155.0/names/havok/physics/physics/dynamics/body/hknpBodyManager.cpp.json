@@ -11,9 +11,6 @@
 "4": {
 "?allocateBody@hknpBodyManager@f4m_1416e4280@@QEAA?AUhkResult@@UhknpBodyId@2@@Z": "?allocateBody@hknpBodyManager@@QEAA?AUhkResult@@UhknpBodyId@@@Z"
 },
-"5": {
-"hkString_memCpy": "?memCpy@hkString@@YAXPEAXPEBXH@Z"
-},
 "6": {
 "?hknpBody_s_isShapeReferenceCountingEnabled@@3_NA": "?s_isShapeReferenceCountingEnabled@hknpBody@@2_NA"
 },
@@ -23,16 +20,12 @@
 "?addActiveMotion@hknpMotionManager@f4m_1416e4de0@@QEAAXAEAVhknpMotion@2@UhknpMotionId@2@@Z": "?addActiveMotion@hknpMotionManager@@QEAAXAEAVhknpMotion@@UhknpMotionId@@@Z",
 "?addSingleBodyToActiveGroup@hknpBodyManager@f4m_1416e4f10@@QEAAXUhknpBodyId@2@@Z": "?addSingleBodyToActiveGroup@hknpBodyManager@@IEAAXUhknpBodyId@@@Z",
 "?appendToPendingAddList@hknpBodyManager@f4m_1416e5090@@QEAAXPEBUhknpBodyId@2@HV?$hkFlags@W4ScheduledBodyFlagsEnum@hknpBodyManager@f4m_1416e5090@@G@@@Z": "?appendToPendingAddList@hknpBodyManager@@IEAAXPEBUhknpBodyId@@HV?$hkFlags@W4ScheduledBodyFlagsEnum@hknpBodyManager@@G@@@Z",
-"?clear@?$hkMapBase@GPEAUPropertyBuffer@hknpBodyManager@f4m_1416e4a60@@U?$hkMapOperations@G@@@@QEAAXXZ": "?clear@?$hkMapBase@GPEAUPropertyBuffer@hknpBodyManager@@U?$hkMapOperations@G@@@@QEAAXXZ",
 "?clear@ScheduledBodyChange@hknpBodyManager@f4m_1416e5090@@QEAAXXZ": "?clear@ScheduledBodyChange@hknpBodyManager@@QEAAXXZ",
-"?clearAllPropertiesFromAllBodies@hknpBodyManager@f4m_1416e4a60@@QEAAXXZ": "?clearAllPropertiesFromAllBodies@hknpBodyManager@@QEAAXXZ",
 "?clearAllPropertiesFromBody@hknpBodyManager@f4m_1416e4330@@QEAAXUhknpBodyId@2@@Z": "?clearAllPropertiesFromBody@hknpBodyManager@@QEAAXUhknpBodyId@@@Z",
 "?clearAllPropertiesFromBody@hknpBodyManager@f4m_1416e43c0@@QEAAXUhknpBodyId@2@@Z": "?clearAllPropertiesFromBody@hknpBodyManager@@QEAAXUhknpBodyId@@@Z",
 "?clearAllPropertiesFromBody@hknpBodyManager@f4m_1416e49a0@@QEAAXUhknpBodyId@2@@Z": "?clearAllPropertiesFromBody@hknpBodyManager@@QEAAXUhknpBodyId@@@Z",
 "?clearPendingAddLists@hknpBodyManager@f4m_1416e5200@@IEAAXXZ": "?clearPendingAddLists@hknpBodyManager@@IEAAXXZ",
 "?clearProperty@hknpBodyManager@f4m_1416e48e0@@QEAAXUhknpBodyId@2@G@Z": "?clearProperty@hknpBodyManager@@QEAAXUhknpBodyId@@G@Z",
-"?copy@?$hkBitFieldBase@U?$hkBitFieldStorage@V?$hkArray@IUhkContainerHeapAllocator@@@@@f4m_1416e5d00@@@f4m_1416e5d00@@QEAAXPEIBIHH@Z": "?copy@?$hkBitFieldBase@U?$hkBitFieldStorage@V?$hkArray@IUhkContainerHeapAllocator@@@@@@@@QEAAXPEIBIHH@Z",
-"?destruct@PropertyBuffer@hknpBodyManager@f4m_1416e4a60@@SAXPEAU123@@Z": "?destruct@PropertyBuffer@hknpBodyManager@@SAXPEAU12@@Z",
 "?findOrInsertKey@?$hkMapBase@GPEAUPropertyBuffer@hknpBodyManager@f4m_1416e5e00@@U?$hkMapOperations@G@3@@f4m_1416e5e00@@QEAAPEAVDummy@2@AEAVhkMemoryAllocator@2@GPEAUPropertyBuffer@hknpBodyManager@2@@Z": "?findOrInsertKey@?$hkMapBase@GPEAUPropertyBuffer@hknpBodyManager@@U?$hkMapOperations@G@@@@QEAAPEAVDummy@@AEAVhkMemoryAllocator@@GPEAUPropertyBuffer@hknpBodyManager@@@Z",
 "?freeDestroyedBodyIds@hknpBodyManager@f4m_1416e4450@@QEAAHXZ": "?freeDestroyedBodyIds@hknpBodyManager@@QEAAHXZ",
 "?get@?$hkMapBase@GPEAUPropertyBuffer@hknpBodyManager@f4m_1416e48e0@@U?$hkMapOperations@G@@@@QEBA?AUhkResult@@GPEAPEAUPropertyBuffer@hknpBodyManager@f4m_1416e48e0@@@Z": "?get@?$hkMapBase@GPEAUPropertyBuffer@hknpBodyManager@@U?$hkMapOperations@G@@@@QEBA?AUhkResult@@GPEAPEAUPropertyBuffer@hknpBodyManager@@@Z",
@@ -53,7 +46,6 @@
 "?hknpBodyManager_getActiveBodies@f4m_1416e4b20@@YAPEAUActiveBodyArray@1@PEAUBodyManager@1@@Z": "?getActiveBodies@hknpBodyManager@@QEAAAEBV?$hkArray@UhknpBodyId@@UhkContainerHeapAllocator@@@@XZ",
 "?hknpBodyManager_prefetchActiveBodies@f4m_1416e4b50@@YAXPEAUObject@1@@Z": "?prefetchActiveBodies@hknpBodyManager@@QEAAXXZ",
 "?hknpBodyManager_rebuildActiveBodyArray@f4m_1416e4b80@@YAXPEAUSlotTable_1416e4b80@1@@Z": "?rebuildActiveBodyArray@hknpBodyManager@@QEAAXXZ",
-"?hknpBodyManager_rebuildBodyIdToCellIndexMap@Owner_1416e4be0@f4m_1416e4be0@@QEAAXXZ": "?rebuildBodyIdToCellIndexMap@hknpBodyManager@@QEAAXXZ",
 "?hknpBodyManager_rebuildFreeList@f4m_1416e4550@@YAXPEAUTable_1416e4550@1@@Z": "?rebuildFreeList@hknpBodyManager@@QEAAXXZ",
 "?hknpBodyManager_resetPreviousAabbsAndFlagsOfStaticBodies@World_1416e4d20@f4m_1416e4d20@@QEAAXXZ": "?resetPreviousAabbsAndFlagsOfStaticBodies@hknpBodyManager@@QEAAXXZ",
 "?hknpBodyManager_updatePreviousAabbsOfActiveBodies@Gatherer@f4m_1416e4c60@@QEAAXXZ": "?updatePreviousAabbsOfActiveBodies@hknpBodyManager@@QEAAXXZ",

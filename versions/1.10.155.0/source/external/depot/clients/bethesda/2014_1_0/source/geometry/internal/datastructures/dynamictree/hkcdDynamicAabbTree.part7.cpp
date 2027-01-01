@@ -283,41 +283,6 @@ hkUint32 hkcdDynamicAabbTree::insert(const hkAabb& aabb, hkUint32 id)
 }
 }   // namespace f4m_141f35170
 
-// @f4 0x141f35470
-// hkcdDynamicAabbTree::insertPoint   hkcddynamicaabbtree.cpp:57
-namespace f4m_141f35480 {
-// Havok compressed-dispatch dynamic tree types. The shared headers do not declare them.
-// src: PC_PDB_2019 0x141f35480
-
-class hkVector4f
-{
-public:
-    __m128 m_quad; // 0x00
-};
-
-class hkAabb
-{
-public:
-    hkVector4f m_min; // 0x00
-    hkVector4f m_max; // 0x10
-};
-
-class hkcdDynamicAabbTree
-{
-public:
-    unsigned int insertPoint(const hkVector4f& point, unsigned int key);
-    unsigned int insert(const hkAabb& aabb, unsigned int key);
-};
-
-unsigned int hkcdDynamicAabbTree::insertPoint(const hkVector4f& point, unsigned int key)
-{
-    hkAabb aabb;
-    aabb.m_min.m_quad = point.m_quad;
-    aabb.m_max.m_quad = point.m_quad;
-    return insert(aabb, key);
-}
-}   // namespace f4m_141f35480
-
 // @f4 0x141f354a0
 // hkcdDynamicAabbTree::tryInsert   hkcddynamicaabbtree.cpp:63
 namespace f4m_141f354b0 {
@@ -447,52 +412,6 @@ unsigned hkcdDynamicAabbTree::tryInsert(const hkAabb &aabb, unsigned key,
   return tree->tryInsert(aabb, key, res);
 }
 }   // namespace f4m_141f354b0
-
-// @f4 0x141f35800
-// hkcdDynamicAabbTree::tryInsertPoint   hkcddynamicaabbtree.cpp:74
-namespace f4m_141f35810 {
-// Havok compressed-dispatch dynamic tree types. The shared headers do not declare them.
-// src: PC_PDB_2019 0x141f35810
-
-class hkVector4f
-{
-public:
-    __m128 m_quad; // 0x00
-};
-
-class hkAabb
-{
-public:
-    hkVector4f m_min; // 0x00
-    hkVector4f m_max; // 0x10
-};
-
-enum hkResultEnum
-{
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
-
-struct hkResult
-{
-    hkResultEnum m_enum; // 0x00
-};
-
-class hkcdDynamicAabbTree
-{
-public:
-    unsigned int tryInsertPoint(const hkVector4f& point, unsigned int key, hkResult& res);
-    unsigned int tryInsert(const hkAabb& aabb, unsigned int key, hkResult& res);
-};
-
-unsigned int hkcdDynamicAabbTree::tryInsertPoint(const hkVector4f& point, unsigned int key, hkResult& res)
-{
-    hkAabb aabb;
-    aabb.m_min.m_quad = point.m_quad;
-    aabb.m_max.m_quad = point.m_quad;
-    return tryInsert(aabb, key, res);
-}
-}   // namespace f4m_141f35810
 
 // @f4 0x141f35ec0
 // hkcdDynamicAabbTree::rebuild   hkcddynamicaabbtree.cpp:104
@@ -675,18 +594,6 @@ void* hkcdDynamicAabbTree_queryAabb(Source141f36080* src, void* out, hkArray<uns
     return out;
 }
 }   // namespace f4m_141f36080
-
-// @f4 0x141f360c0
-// hkcdDynamicAabbTree::getClosestPoint   hkcddynamicaabbtree.cpp:163
-namespace f4m_141f360d0 {
-extern void hkcdAabbTree_getClosestPoint_f(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
-
-void hkcdDynamicAabbTree_getClosestPoint(int64_t argument1,uint64_t argument2,uint64_t argument3,uint64_t argument4)
-{
-  hkcdAabbTree_getClosestPoint_f((uint64_t)(*(uint64_t *)(argument1 + 0x18)), (uint64_t)(argument2), (uint64_t)(argument3), (uint64_t)(0), (uint64_t)(argument4));
-  return;
-}
-}   // namespace f4m_141f360d0
 
 // @f4 0x141f361b0
 // hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic,64,0>::aabbOverlapsNoEarlyExit<hkcdDynamicTree::DefaultTree48Storage,WrappedAabbHitsQuery<hkcdDynamicTree::DefaultTree48Storage> >   hkcdtreequeries.inl:240

@@ -1,3 +1,5 @@
+#include "bscore/bsspinlock.h"
+#include "bscore/bstsmallarray.h"
 #include "bsmain/bspointerhandle.h"
 #include "game/misc/bgsacousticspacelistener.local.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
@@ -25,5 +27,8 @@ void ASpaceRefData::CancelCountdown() {
 bool ASpaceRefData::operator==(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahOtherRef) const {
     return hRef == ahOtherRef;
 }
+
+BSSpinLock SpaceDataLock;
+BSTSmallArray<ASpaceRefData, 8> SpaceStack;
 
 }  // namespace

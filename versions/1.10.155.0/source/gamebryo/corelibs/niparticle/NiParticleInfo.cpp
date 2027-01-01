@@ -8,6 +8,19 @@ NiParticleInfo::NiParticleInfo() : m_kVelocity(NiPoint3::ZERO) {
     memset(&m_fAge, 0, 16);
 }
 
+void NiParticleInfo::LoadBinary(NiStream &kStream) {
+    m_kVelocity.LoadBinary(kStream);
+    if (kStream.GetFileVersion() < 0xA030005) {
+        NiPoint3 kPoint3;
+        kPoint3.LoadBinary(kStream);
+    }
+    NiStreamLoadBinary(kStream, m_fAge);
+    NiStreamLoadBinary(kStream, m_fLifeSpan);
+    NiStreamLoadBinary(kStream, m_fLastUpdate);
+    NiStreamLoadBinary(kStream, m_usGeneration);
+    NiStreamLoadBinary(kStream, m_usCode);
+}
+
 void NiParticleInfo::SaveBinary(NiStream &kStream) {
     m_kVelocity.SaveBinary(kStream);
     NiStreamSaveBinary(kStream, m_fAge);

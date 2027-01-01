@@ -11,18 +11,6 @@
 #include "BSFixedString.h"
 #include <stddef.h>
 
-// @f4 0x1427b64e0
-// BSPrecomputedVisibility::BSVisDB::NameContext::NameContext   bsvisdb.cpp:67
-namespace f4m_1427b64f0 {
-void* BSResource_PrepareName(void* apBuffer, int aiSize, const char* apName, const char* apPrefix);
-
-void* BSVisDB_NameContext_ctor(char* apThis, const char* apName)
-{
-	*reinterpret_cast<void**>(apThis + 0x108) = BSResource_PrepareName(apThis, 0x104, apName, "vis\\");
-	return apThis;
-}
-}   // namespace f4m_1427b64f0
-
 // @f4 0x1427b6530
 // BSPrecomputedVisibility::BSVisDB::DBTraits::Create   bsvisdb.cpp:29
 namespace f4m_1427b6540 {
@@ -1610,56 +1598,6 @@ void* Owner::BSResource_StreamRequestGetStreamKey()
 }
 }   // namespace f4m_1427b7a70
 
-// @f4 0x1427b7d10
-// BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSm   bstlocklessqueue.h:386
-namespace f4m_1427b7d20 {
-namespace VisibilityStreaming {
-
-struct StreamRequest {
-    unsigned __int64 keyHigh, keyLow;
-    StreamRequest *left, *right, **root;
-    unsigned __int64 parentAndBlack;
-    StreamRequest** tableSlot;
-    void* entry;
-    StreamRequest() : keyHigh(-1), keyLow(-1), left(0), right(0), root(0),
-        parentAndBlack(0), tableSlot(0), entry(0) {}
-};
-
-struct PointerQueue {
-    StreamRequest* entries[128];
-    __declspec(align(128)) volatile unsigned start;
-    __declspec(align(128)) volatile unsigned fetched;
-    __declspec(align(128)) volatile unsigned end;
-    __declspec(align(128)) volatile unsigned allocated;
-
-    PointerQueue() {
-        memset(entries, 0, sizeof(entries));
-        start = 0;
-        end = 0;
-        fetched = 0;
-        allocated = 0;
-    }
-};
-
-extern void BSTLocklessQueue_PtrMultiProdCons_Add(PointerQueue*, StreamRequest*);
-
-struct VisibilityRequestQueue {
-    StreamRequest storage[64];
-    PointerQueue queued;
-    PointerQueue free;
-
-    VisibilityRequestQueue();
-};
-
-// src: INFERRED fixed storage and paired producer-consumer queues
-VisibilityRequestQueue::VisibilityRequestQueue() {
-    for (unsigned i = 0; i < 64; ++i)
-        BSTLocklessQueue_PtrMultiProdCons_Add(&free, &storage[i]);
-}
-
-}
-}   // namespace f4m_1427b7d20
-
 // @f4 0x1427b8880
 // BSResource::REntryCache<BSResource::EntryCacheTraits<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSResource::EntryDBTraits<BSPrecomputedVisibility::BS   bsresourceentrycache.h:296
 namespace f4m_1427b8890 {
@@ -2211,17 +2149,3 @@ HashKey_1427bb3b0** BSResource_REntryCache_Search(HashTable* table, const HashKe
     return result;
 }
 }   // namespace f4m_1427bb3b0
-
-// @f4 0x142b49b40
-// BSPrecomputedVisibility::BSVisDB::`dynamic initializer for 'VisID''   bsvisdb.cpp:70
-namespace f4m_142b49b50 {
-// Tail-call stub: the shared symbol map has no name at 0x142b49b50.
-// src: disassembled entry (no RTTI/string/mapping provenance available).
-extern "C" char BSPrecomputedVisibility_BSVisDB_VisID[];
-extern "C" void BSResource_ID_ctor(void* object, const char* kind);
-
-void BSPrecomputedVisibility_BSVisDB_init_VisID()
-{
-    BSResource_ID_ctor(&BSPrecomputedVisibility_BSVisDB_VisID, ".uvd");
-}
-}   // namespace f4m_142b49b50

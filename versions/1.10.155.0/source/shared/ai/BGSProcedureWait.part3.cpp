@@ -249,48 +249,6 @@ void RegisterProcedureWaitFactory() // src: RTTI
 }
 }   // namespace f4m_140714120
 
-// @f4 0x140714270
-// BGSProcedureWaitExecState::SaveGame   bgsprocedurewait.cpp:148
-namespace f4m_140714280 {
-struct SaveBuffer;
-
-void BGSSaveGameBuffer_ExpandBuffer(SaveBuffer* buffer, uint32_t size);
-
-// Growable byte buffer that values are appended to.
-struct SaveBuffer
-{
-    void* header;
-    uint8_t* data;      // 0x08
-    uint32_t capacity;  // 0x10
-    uint32_t size;      // 0x14
-
-    template <class T>
-    void Write(T value)
-    {
-        uint32_t newSize = size + sizeof(T);
-        if (newSize > capacity)
-            BGSSaveGameBuffer_ExpandBuffer(this, newSize);
-        *reinterpret_cast<T*>(data + size) = value;
-        size = newSize;
-    }
-};
-
-// Execution state of a procedure's wait step.
-struct WaitExecState
-{
-    void* vtable;
-    float remainingTime;  // 0x08
-
-    void BGSProcedureWaitExecState_SaveGame(SaveBuffer* buffer);
-};
-
-// Saves the remaining wait time.
-void WaitExecState::BGSProcedureWaitExecState_SaveGame(SaveBuffer* buffer)
-{
-    buffer->Write(remainingTime);
-}
-}   // namespace f4m_140714280
-
 // @f4 0x140714360
 // UnitTestBGSProcedureWait   bgsprocedurewait.cpp:183
 namespace f4m_140714370 {

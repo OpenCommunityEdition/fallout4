@@ -54,59 +54,6 @@ hknpTriangleShape* hknpTriangleShape::createEmptyTriangleShape(float radius) {
 }
 }   // namespace f4m_14151e670
 
-// @f4 0x14151e6d0
-// hknpTriangleShape::hknpTriangleShape   hknptriangleshape.cpp:30
-namespace f4m_14151e6e0 {
-class hkFinishLoadedObjectFlag
-{
-public:
-    int m_finishing;
-};
-
-class hknpShape
-{
-public:
-    virtual ~hknpShape();
-    uint16_t m_memSizeAndFlags;     // 0x08
-    int16_t m_referenceCount;       // 0x0a
-    char pad0c[4];
-    uint16_t m_flags;               // 0x10
-    char pad12[0x40 - 0x12];
-};
-
-class hknpConvexShape : public hknpShape
-{
-public:
-    virtual ~hknpConvexShape();
-};
-
-class hknpConvexPolytopeShape : public hknpConvexShape
-{
-public:
-    hknpConvexPolytopeShape(hkFinishLoadedObjectFlag flag) throw();
-    virtual ~hknpConvexPolytopeShape();
-
-    int m_planes;       // 0x40
-    int m_faces;        // 0x44
-    int m_indices;      // 0x48
-};
-
-class hknpTriangleShape : public hknpConvexPolytopeShape
-{
-public:
-    hknpTriangleShape(hkFinishLoadedObjectFlag flag) throw();
-    virtual ~hknpTriangleShape();
-};
-
-// src: PC_PDB_2019 0x14151e6e0
-hknpTriangleShape::hknpTriangleShape(hkFinishLoadedObjectFlag flag) throw()
-    : hknpConvexPolytopeShape(flag)
-{
-    if (flag.m_finishing)
-        m_flags |= 0x9c3;
-}
-}   // namespace f4m_14151e6e0
-
 // @f4 0x14151e850
 // hknpTriangleShape::setVertices   hknptriangleshape.cpp:103
 #pragma push_macro("hkSse_floatHalf")
@@ -510,39 +457,3 @@ hknpTriangleShape::hknpTriangleShape(float radius)
     indices[7] = 3;
 }
 }   // namespace f4m_14151eb80
-
-// @f4 0x14151ec90
-// hknpTriangleShape::`scalar deleting destructor'
-namespace f4m_14151eca0 {
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
-extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" void hknpShape_dtor(void* self);
-
-struct Allocator {
-    virtual void v0();
-    virtual void v1();
-    virtual void Free(void* p, uint32_t size);
-};
-
-struct TlsBlock {
-    uint8_t unk00[0x58];
-    Allocator* alloc58;
-};
-
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
-};
-
-hkObj* target_14151eca0(hkObj* self, uint32_t flags) {
-    hknpShape_dtor(self);
-    if (flags & 1) {
-        uint16_t sz = self->memSizeAndFlags;
-        uint32_t allocSize = (sz == 0xffff) ? 0x50 : sz;
-        TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, allocSize);
-    }
-    return self;
-}
-}   // namespace f4m_14151eca0

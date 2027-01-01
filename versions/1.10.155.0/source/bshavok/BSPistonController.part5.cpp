@@ -6,82 +6,6 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 
-// @f4 0x141dce320
-// BSPistonController::CreateClone   bspistoncontroller.cpp:159
-namespace f4m_141dce330 {
-// src: PC_PDB_2019 0x141dce330
-
-class NiObject;
-class NiAVObject;
-class NiCloningProcess;
-class BSPistonController;
-
-extern unsigned int DAT_1438cce00;
-extern "C" __declspec(thread) unsigned int etMemContextS;
-
-class NiObject
-{
-public:
-    virtual ~NiObject();
-};
-
-class NiCollisionObject : public NiObject
-{
-public:
-    NiCollisionObject(NiAVObject* pkTarget) throw();
-    char pad[0x10];
-};
-
-class BSPistonController : public NiCollisionObject
-{
-public:
-    NiAVObject* pUpperMountTarget;      // 0x18
-    const void* pUpperMountPoint;       // 0x20
-    float fShaftLength;                 // 0x28
-    float fPistonLength;                // 0x2c
-    bool bEnabled;                      // 0x30
-    BSPistonController() throw()
-        : NiCollisionObject(0), pUpperMountTarget(0), pUpperMountPoint(0),
-          fShaftLength(0.0f), fPistonLength(0.0f), bEnabled(true) {}
-    void CopyMembers(BSPistonController* pkDest, NiCloningProcess& arCloneData);
-    virtual NiObject* CreateClone(NiCloningProcess& arCloneData);
-};
-
-class MemoryManager
-{
-public:
-    void* Allocate(size_t uiSize, unsigned int uiAlign, bool bAlignment);
-protected:
-    static void UpdateInitState(char* pData, unsigned int* pState);
-    friend NiObject* BSPistonController::CreateClone(NiCloningProcess& arCloneData);
-};
-
-extern MemoryManager DAT_1438cc980;
-
-NiObject* BSPistonController::CreateClone(NiCloningProcess& arCloneData)
-{
-    bool needInit = DAT_1438cce00 != 2;
-
-    struct Ctx { unsigned int saved; };
-    Ctx c;
-    c.saved = etMemContextS;
-    etMemContextS = 0x74;
-
-    if (needInit)
-        MemoryManager::UpdateInitState((char*)&DAT_1438cc980, &DAT_1438cce00);
-
-    BSPistonController* pkClone = (BSPistonController*)DAT_1438cc980.Allocate(0x38, 0, false);
-    if (pkClone)
-        ::new ((void*)pkClone) BSPistonController;
-    else
-        pkClone = 0;
-
-    CopyMembers(pkClone, arCloneData);
-    etMemContextS = c.saved;
-    return pkClone;
-}
-}   // namespace f4m_141dce330
-
 // @f4 0x141dce400
 // BSPistonController::CopyMembers   bspistoncontroller.cpp:173
 namespace f4m_141dce410 {
@@ -214,30 +138,6 @@ void BSPistonController::CopyMembers(BSPistonController* pDest, NiCloningProcess
     scope.Leave();
 }
 }   // namespace f4m_141dce410
-
-// @f4 0x141dceca0
-// BSPistonController::`scalar deleting destructor'
-namespace f4m_141dcecb0 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void NiCollisionObject_dtor(void*, int);
-
-void* BSPistonController_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    NiCollisionObject_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_141dcecb0
 
 // @f4 0x142af9260
 // `dynamic initializer for 'BSPistonController::ms_RTTI''   bspistoncontroller.cpp:27

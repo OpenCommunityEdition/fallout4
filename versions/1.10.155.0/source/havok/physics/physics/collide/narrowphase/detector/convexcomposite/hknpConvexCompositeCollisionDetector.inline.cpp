@@ -1,6 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hknpConvexCompositeCollisionDetector.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 namespace hkBlockStreamBase { class __declspec(dllexport) Writer; }
+class __declspec(dllexport) hknpQueryAabbNmpUtil;
 struct __declspec(dllexport) hknpCompositeCollisionCache;
 struct __declspec(dllexport) hknpAngularTimType;
 
@@ -27,6 +28,7 @@ struct __declspec(dllexport) hknpAngularTimType;
 #include "havok/source/physics/physics/collide/filter/hknpcollisionfilter.h"
 #include "havok/source/physics/physics/collide/narrowphase/detector/hknpcollisioncache.h"
 #include "havok/source/physics/physics/collide/query/hknpcollisionquery.h"
+#include "havok/source/physics/physics/collide/query/hknpqueryaabbnmputil.h"
 #include "havok/source/physics/physics/dynamics/body/hknpbodyquality.h"
 #include "havok/source/physics/physics/dynamics/motion/hknpmotionproperties.h"
 #include "havok/source/physics/physics/hknptypes.h"

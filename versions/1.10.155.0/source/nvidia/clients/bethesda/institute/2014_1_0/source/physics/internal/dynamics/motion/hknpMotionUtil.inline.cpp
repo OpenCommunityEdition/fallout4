@@ -4,6 +4,7 @@ struct __declspec(dllexport) hknpBodyBreachedExpandedAabbEvent;
 struct __declspec(dllexport) hknpBodyExitedBroadPhaseEvent;
 struct __declspec(dllexport) hkAabb16;
 class __declspec(dllexport) hknpSolverSumVelocity;
+class __declspec(dllexport) hknpMotionPropertiesLibrary;
 class __declspec(dllexport) hknpSpaceSplitter;
 class __declspec(dllexport) hknpSingleCellSpaceSplitter;
 class __declspec(dllexport) hknpSolverVelocity;
@@ -58,6 +59,7 @@ class __declspec(dllexport) hknpMotionManager;
 #include "havok/source/physics/physics/dynamics/motion/hknpmotionid.h"
 #include "havok/source/physics/physics/dynamics/motion/hknpmotionmanager.h"
 #include "havok/source/physics/physics/dynamics/motion/hknpmotionproperties.h"
+#include "havok/source/physics/physics/dynamics/motion/hknpmotionpropertieslibrary.h"
 #include "havok/source/physics/physics/dynamics/solver/hknpsolvervelocity.h"
 #include "havok/source/physics/physics/dynamics/world/events/hknpevents.h"
 

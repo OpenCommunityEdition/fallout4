@@ -1,8 +1,11 @@
+#include <ctype.h>
 #include <float.h>
 #include <intrin.h>
 #include <limits.h>
 #include <math.h>
+#include <stdlib.h>
 #include <string.h>
+#include <time.h>
 #include "bscore/bsassert.h"
 #include "bscore/bscoremath.h"
 #include "bscore/bscoretypes.h"
@@ -54,6 +57,7 @@
 #include "bsshader/shadowscenenode.h"
 #include "bsshader/visibility/bsprecomputedvisibility.h"
 #include "bsshader/visibility/bsvisdb.h"
+#include "bssystem/bsfixedstring.h"
 #include "bssystem/bsjobs.h"
 #include "bssystem/bstsmartpointer.h"
 #include "game/ai/actor.h"
@@ -114,6 +118,7 @@
 #include "shared/tesforms/character/tesfaction.h"
 #include "shared/tesforms/character/tesnpc.h"
 #include "shared/tesforms/gameplay/bgsacousticspace.h"
+#include "shared/tesforms/gameplay/bgsdefaultobject.h"
 #include "shared/tesforms/gameplay/bgsmusictype.h"
 #include "shared/tesforms/gameplay/tesglobal.h"
 #include "shared/tesforms/objects/teslight.h"
@@ -143,33 +148,27 @@ namespace { extern ExteriorCellSingleton *pExteriorCellSingleton; }
 namespace CELLJobs { extern BSTArray<CELLJobs::AnimatedRefJobData> AnimatedRefJobDataA; }
 extern SettingT<INISettingCollection> uDefaultCombinedObjectLevelsXY;
 extern SettingT<INISettingCollection> uDefaultCombinedObjectLevelsZ;
-extern SettingT<INISettingCollection> bUseCombinedObjects;
 namespace CELLJobs { extern BSTArray<AnimatedRefJobData, BSTArrayHeapAllocator> AnimatedRefJobDataA; }
 extern SettingT<INISettingCollection> bAllowPluginPreCalcDataWipe;
-extern SettingT<INISettingCollection> iNumCellWorldExtents;
-namespace HavokWorldProps {
-extern const float fIntHavokWorldSizeSC;
-}
-namespace FOIslandActivationListener {
-void AddToWorld(bhkWorld *apWorld);
-}
-namespace FOIslandActivationListener {
-void RemoveFromWorld(bhkWorld *apWorld);
-}
 extern __declspec(thread) MEM_CONTEXT etMemContextS;
 namespace TESObjectREFR_Events { void SendCellFullyLoaded(TESObjectCELL *); }
 namespace TESObjectREFR_Events { void SendCellReadyToApplyDecals(TESObjectCELL *); }
 namespace TESObjectREFR_Events { void RegisterForCellReadyToApplyDecals(BSTEventSink<TESCellReadyToApplyDecalsEvent> *); }
 namespace TESObjectREFR_Events { void UnregisterForCellReadyToApplyDecals(BSTEventSink<TESCellReadyToApplyDecalsEvent> *); }
 extern BSTimer appTimer;
+extern SettingT<INISettingCollection> bUseCombinedObjects;
 extern TES *tes;
 namespace BGSCombinedCellGeometryDB { BSResource::ErrorCode UpdateRequest(BSResource::RHandleType<BSResource::Entry<Data *, BSResource::EntryDBTraits<DBTraits, BSResource::EntryDB<DBTraits> >::CArgs>, BSResource::EntryDB<DBTraits> > &, NiPointer<QueuedFile> &, const TESObjectCELL *, IO_TASK_PRIORITY); }
+extern const float fHk2BSScaleSC;
 extern TESObjectCELL *pLastCheckedPointCell;
 extern TESObjectSTAT *pPlaneMarker;
 extern TESObjectSTAT *pPortalMarker;
 extern SettingT<INISettingCollection> bUseAttachRefController;
 extern SettingT<INISettingCollection> bDefaultCOCPlacement;
 extern SettingT<INISettingCollection> fFlickeringLightDistance;
+namespace HavokWorldProps {
+extern const float fIntHavokWorldSizeSC;
+}
 namespace CELLJobs {
 int QueueRef(BSPointerHandle<TESObjectREFR> ahRef, const RunAnimationsParams &arParams);
 }
@@ -178,6 +177,13 @@ void Queue3D(NiAVObject *ap3D, const RunAnimationsParams &arParams, bool abAllow
 }
 namespace CELLJobs {
 void QueueFlickeringLight(BSPointerHandle<TESObjectREFR> ahRef, const RunAnimationsParams &arParams);
+}
+extern SettingT<INISettingCollection> iNumCellWorldExtents;
+namespace FOIslandActivationListener {
+void AddToWorld(bhkWorld *apWorld);
+}
+namespace FOIslandActivationListener {
+void RemoveFromWorld(bhkWorld *apWorld);
 }
 extern SettingT<GameSettingCollection> fWeatherFlashDirectional;
 
@@ -192,6 +198,20 @@ SettingT<INISettingCollection> uDistantObjectExtraHideDelayMS("uDistantObjectExt
 SettingT<INISettingCollection> fFlickeringLightDistance("fFlickeringLightDistance:General", 1024.0f);
 SettingT<INISettingCollection> fSmallObjectSize("fSmallObjectSize:General", 100.0f);
 SettingT<INISettingCollection> bDefaultCOCPlacement("bDefaultCOCPlacement:General", false);
+
+namespace {
+
+BGSDefaultObject Skip3DLoadOnVertibird_DO("Skip3DLoadOnVertibird", 4,
+    "Put this keyword on an object to have it skip 3D load during vertibird flights.");
+
+BGSDefaultObject EMSystemTurfLink_DO("EMSystemTurfLink", 4, "This is the keyword used to link EMS actors to their turf.");
+BGSDefaultObject HoursToRespawnCellMult_DO("HoursToRespawnCellMult_DO", 11, "Global multiplier for the iHoursToRespawnCell GameSetting");
+
+BGSDefaultObject HoursToRespawnCellClearedMult_DO("HoursToRespawnCellClearedMult_DO", 11,
+    "Global multiplier for the iHoursToRespawnCellCleared GameSetting");
+
+}  // namespace
+
 SettingT<GameSettingCollection> TESObjectCELL::sDefaultCellName("sDefaultCellName", "Wilderness");
 SettingT<GameSettingCollection> TESObjectCELL::fSeenDataUpdateRadius("fSeenDataUpdateRadius", 1024.0f);
 SettingT<GameSettingCollection> TESObjectCELL::iHoursToClearCorpses("iHoursToClearCorpses", 24);
@@ -237,6 +257,10 @@ void QueueCellReference(TESObjectCELL *apCell, NiPointer<TESObjectREFR> &arspRef
         ModelLoader::QInstance().QueueReference(arspRef, aPriority, true);
 }
 
+BSFixedString pDrawName("MaxHeightNode");
+BSFixedString pMaxHeightPath("Data\\MaxHeights");
+BSFixedString pVisDataPath("Data\\Vis");
+
 }  // namespace
 
 unsigned int TESObjectCELL::QNonOccluderCombinedObjectBit() {
@@ -244,6 +268,8 @@ unsigned int TESObjectCELL::QNonOccluderCombinedObjectBit() {
 }
 
 namespace CELLJobs {
+
+BSTArray<CELLJobs::AnimatedRefJobData, BSTArrayHeapAllocator> AnimatedRefJobDataA;
 
 void RunMPS(void *apData) {
     NiUpdateData UpdateData(Main::QFrameAnimTime(), 1);
@@ -272,6 +298,12 @@ void FlickerngLightJob(void *apData) {
 }
 
 }  // namespace CELLJobs
+
+namespace HavokWorldProps {
+
+const float fIntHavokWorldSizeSC = fHk2BSScaleSC * 3250.0f;
+
+}  // namespace HavokWorldProps
 
 void TESObjectCELL::SetDecalsQueued(bool abQueued) {
     if (pLoadedData)
@@ -1242,9 +1274,24 @@ void TESObjectCELL::SetHasTempData(bool abVal) {
         sCellFlags &= ~0x10;
 }
 
+namespace {
+
+BSSpinLock SetLowestLock;
+
+}  // namespace
+
 bool TESObjectCELL::GetLowestProcessMiddleLow() {
     return spExtraList->GetExtraData(9) != 0;
 }
+
+#ifndef BETAVERSION
+bool TESObjectCELL::SetFormEditorID(const char *apString) {
+    AutoMemContext memContext(MC_GAME_FORMS, true, __FILE__, __LINE__);
+    if (strlen(apString) != 0)
+        spExtraList->SetEditorID(apString);
+    return true;
+}
+#endif
 
 bool TESObjectCELL::GetPersistentCell() const {
     return (GetFormFlags() & 0x400) ? true : false;
@@ -1388,6 +1435,8 @@ BSEventNotifyControl DecalApplier::ProcessEvent(const TESCellReadyToApplyDecalsE
         arCellReadyToApplyDecalsEvent.pCell->UpdateAllDecals();
     return Continue;
 }
+
+DecalApplier CellDecalApplier;
 
 }  // namespace
 

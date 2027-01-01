@@ -8,9 +8,13 @@
 #include "gamebryo/corelibs/nianimation/niextradatacontroller.h"
 #include "gamebryo/corelibs/nianimation/niinterpolator.h"
 #include "gamebryo/corelibs/nimain/nicloningprocess.h"
+#include "gamebryo/corelibs/nimain/niextradata.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
+#include "gamebryo/corelibs/nimain/nitimecontroller.h"
 
+#undef BS_FILE
+#define BS_FILE "NiColorExtraDataController.cpp"
 extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 NiColorExtraDataController::NiColorExtraDataController(const BSFixedString &kColorExtraDataName) : NiExtraDataController(kColorExtraDataName) {
@@ -47,6 +51,11 @@ NiObject *Create() {
 }
 
 }  // namespace CreateNS_NiColorExtraDataController
+
+NiObject *NiColorExtraDataController::CreateObject() {
+    AutoMemContext tempMemContext(MC_GB_ANIMATION, true, BS_FILE, 122);
+    return new NiColorExtraDataController;
+}
 
 void NiColorExtraDataController::LoadBinary(NiStream &kStream) {
     NiExtraDataController::LoadBinary(kStream);

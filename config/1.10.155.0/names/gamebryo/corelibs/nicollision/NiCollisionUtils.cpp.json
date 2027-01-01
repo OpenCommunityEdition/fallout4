@@ -7,7 +7,6 @@
 "??0NiTriIntersect@f4m_141be16f0@@QEAA@QEAPEAVNiPoint3@@AEBV2@01@Z": "??0NiTriIntersect@@QEAA@QEAPEAVNiPoint3@@AEBV1@01@Z",
 "?BoundingVolumeTestIntersect@NiCollisionUtils@f4m_141be1240@@YA_NMPEAVNiAVObject@2@0@Z": "?BoundingVolumeTestIntersect@NiCollisionUtils@@YA_NMPEAVNiAVObject@@0@Z",
 "?Find@NiTriIntersect@f4m_141be16f0@@QEAA_NMAEAMAEAVNiPoint3@@_NPEAV3@3@Z": "?Find@NiTriIntersect@@QEAA_NMAEAMAEAVNiPoint3@@_NPEAV2@3@Z",
-"?FindBoundIntersect@NiCollisionUtils@f4m_141be1f50@@YA_NPEAVNiAVObject@2@AEBVNiPoint3@2@1@Z": "?FindBoundIntersect@NiCollisionUtils@@YA_NPEAVNiAVObject@@AEBVNiPoint3@@1@Z",
 "?FindCollisionProcessing@NiCollisionData@f4m_141be16f0@@QEAAHAEAVIntersect@NiCollisionGroup@2@W4PropagationMode@12@1@Z": "?FindCollisionProcessing@NiCollisionData@@QEAAHAEAVIntersect@NiCollisionGroup@@W4PropagationMode@1@1@Z",
 "?GetWorldTriangle@NiCollisionData@f4m_141be1580@@QEAA_NGAEAPEAVNiPoint3@@00@Z": "?GetWorldTriangle@NiCollisionData@@QEAA_NGAEAPEAVNiPoint3@@00@Z",
 "?GetWorldTriangle@NiCollisionData@f4m_141be16f0@@QEAA_NGAEAPEAVNiPoint3@@00@Z": "?GetWorldTriangle@NiCollisionData@@QEAA_NGAEAPEAVNiPoint3@@00@Z",
@@ -29,5 +28,11 @@
 "?TestIntersect@NiBoundingVolume@f4m_141be1240@@SA_NMAEBV12@AEBVNiPoint3@@01@Z": "?TestIntersect@NiBoundingVolume@@SA_NMAEBV1@AEBVNiPoint3@@01@Z",
 "?TriTriFindIntersect@NiCollisionUtils@f4m_141be16f0@@YAHMPEAVNiAVObject@2@0_NAEAVIntersect@NiCollisionGroup@2@AEA_N@Z": "?TriTriFindIntersect@NiCollisionUtils@@YAHMPEAVNiAVObject@@0_NAEAVIntersect@NiCollisionGroup@@AEA_N@Z",
 "?TriTriTestIntersect@NiCollisionUtils@f4m_141be1580@@YAHMPEAVNiAVObject@2@0AEA_N@Z": "?TriTriTestIntersect@NiCollisionUtils@@YAHMPEAVNiAVObject@@0AEA_N@Z"
+},
+"4": {
+"?NiBound_FindIntersect@f4m_141be1360@@YA_NMAEBUNiBound@1@AEBVNiPoint3@@01AEAMAEAV3@_N33@Z": "?FindIntersect@NiBound@@SA_NMAEBV1@AEBVNiPoint3@@01AEAMAEAV2@_N33@Z",
+"?NiBoundingVolume_ConvertToSphereBV_Fast@f4m_141be1360@@YAPEAUNiBoundingVolume@1@AEBUNiBound@1@@Z": "?ConvertToSphereBV_Fast@NiBoundingVolume@@SAPEAV1@AEBVNiBound@@@Z",
+"?NiBoundingVolume_FindIntersect@f4m_141be1360@@YA_NMAEBUNiBoundingVolume@1@AEBVNiPoint3@@01AEAMAEAV3@_N33@Z": "?FindIntersect@NiBoundingVolume@@SA_NMAEBV1@AEBVNiPoint3@@01AEAMAEAV2@_N33@Z",
+"?NiCollisionUtils_BoundingVolumeFindIntersect@f4m_141be1360@@YA_NMPEAUNiAVObject@1@0AEAMAEAVNiPoint3@@_N22@Z": "?BoundingVolumeFindIntersect@NiCollisionUtils@@YA_NMPEAVNiAVObject@@0AEAMAEAVNiPoint3@@_N22@Z"
 }
 }

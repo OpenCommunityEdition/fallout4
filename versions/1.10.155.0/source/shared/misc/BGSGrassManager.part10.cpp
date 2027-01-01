@@ -1741,20 +1741,6 @@ void* init_MaxKeyValue_6(void) {
 }
 }   // namespace f4m_1429ae3a0
 
-// @f4 0x1429ae3a0
-// `anonymous namespace'::`dynamic initializer for 'CellGrassDir''   bgsgrassmanager.cpp:90
-namespace f4m_1429ae3b0 {
-// src: reasoned name
-
-extern unsigned char CellGrassDir_f[];
-void* BSResource_ID_ctor(void*, void*);
-
-void* init_CellGrassDir()
-{
-    return BSResource_ID_ctor(CellGrassDir_f, "meshes\\landscape\\cellgrass\\");
-}
-}   // namespace f4m_1429ae3b0
-
 // @f4 0x1429ae770
 // `dynamic initializer for 'fGrassStartFadeDistance''   bgsgrassmanager.cpp:51
 namespace f4m_1429ae780 {

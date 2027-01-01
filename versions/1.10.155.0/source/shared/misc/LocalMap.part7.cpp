@@ -1178,17 +1178,6 @@ struct Obj {
 void BSCullingProcess_SetCullMode(Obj* self, int v) { self->m_value = v; }
 }   // namespace f4m_1401e0e60
 
-// @f4 0x1401e0e80
-// ShadowSceneNode::SetDisableLightUpdate   shadowscenenode.h:390
-namespace f4m_1401e0e90 {
-struct Obj {
-    char m_pad[0x225];
-    unsigned char m_value;
-};
-
-void ShadowSceneNode_SetDisableLightUpdate(Obj* self, unsigned char v) { self->m_value = v; }
-}   // namespace f4m_1401e0e90
-
 // @f4 0x1429b2b30
 // `anonymous namespace'::`dynamic initializer for 'BackgroundColor''   localmap.cpp:54
 namespace f4m_1429b2b40 {
@@ -1211,15 +1200,3 @@ float init_BackgroundColor(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t
     return value3;
 }
 }   // namespace f4m_1429b2b40
-
-// @f4 0x1429b2c40
-// `anonymous namespace'::`dynamic initializer for 'fLocalCameraFarPlane''   localmap.cpp:52
-namespace f4m_1429b2c50 {
-extern float DAT_1436da5c8;
-extern float fLocalCameraFarPlane_f;
-
-void init_fLocalCameraFarPlane()
-{
-    fLocalCameraFarPlane_f = DAT_1436da5c8;
-}
-}   // namespace f4m_1429b2c50

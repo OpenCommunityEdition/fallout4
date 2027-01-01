@@ -138,7 +138,6 @@
 "?AddUninitialized@BSTArrayBase@@QEAAIAEAUIAllocatorFunctor@1@II@Z": "?AddUninitialized@BSTArrayBase@@QEAAIAEBUIAllocatorFunctor@1@II@Z",
 "?BSCRC32_GenerateCRC@f4m_14074ed20@@YAXAEAIII@Z": "?GenerateCRC@BSCRC32@@YAXAEAIII@Z",
 "?BSNavmeshInfoMap_dtor@f4m_14074da80@@YAX_K@Z": "??1BSNavmeshInfoMap@@UEAA@XZ",
-"?BSNavmeshInfo_QCell@f4m_1407540b0@@YAPEA_KPEAUWord50Holder@1@@Z": "?QCell@BSNavmeshInfo@@QEBAAEBV?$BSTSmartPointer@VBSPathingCell@@UBSTSmartPointerIntrusiveRefCount@@@@XZ",
 "?BSNavmeshInfo_QConnectedDoor@FUN_1407540e0_Table@f4m_1407540e0@@QEAAPEAUFUN_1407540e0_Entry@2@G@Z": "?QConnectedDoor@BSNavmeshInfo@@QEBAAEBV?$BSTSmartPointer@VBSPathingDoor@@UBSTSmartPointerIntrusiveRefCount@@@@G@Z",
 "?BSNavmeshInfo_QHasPrecomputedPaths@Object_1407540f0@f4m_1407540f0@@QEBAIXZ": "?QHasPrecomputedPaths@BSNavmeshInfo@@QEBA_NXZ",
 "?BSPointerHandleManager_HandleManagerLock@f4m_142a64bc0@@3DA": "?HandleManagerLock@?$BSPointerHandleManager@V?$BSUntypedPointerHandle@$0BF@$04@@@@1VBSReadWriteLock@@A",

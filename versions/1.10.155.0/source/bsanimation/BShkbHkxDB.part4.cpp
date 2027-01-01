@@ -7,62 +7,6 @@
 #include <string.h>
 #include <intrin.h>
 
-// @f4 0x1414a9610
-// BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTrait   bstlocklessqueue.h:386
-namespace f4m_1414a9620 {
-struct _1414a9620_Entry {
-    int64_t f00;
-    int64_t f08;
-    uint64_t f10[6];
-    _1414a9620_Entry() : f00(-1), f08(-1) {
-        f10[0] = 0;
-        f10[1] = 0;
-        f10[2] = 0;
-        f10[3] = 0;
-        f10[4] = 0;
-        f10[5] = 0;
-    }
-};
-
-struct _1414a9620_Ring {
-    void* buf[2048];
-    volatile long f10000;
-    uint8_t pad0[0x7c];
-    volatile long f10080;
-    uint8_t pad1[0x7c];
-    volatile long f10100;
-    uint8_t pad2[0x7c];
-    volatile long f10180;
-    uint8_t pad3[0x7c];
-
-    _1414a9620_Ring() {
-        memset(buf, 0, sizeof(buf));
-        f10000 = 0;
-        f10100 = 0;
-        f10080 = 0;
-        f10180 = 0;
-    }
-};
-
-extern "C" void BSTLocklessQueue_PtrMultiProdCons_Add(_1414a9620_Ring* r, _1414a9620_Entry* e);
-
-struct LockFreeEntryMap_1414a9620 {
-    _1414a9620_Entry entries[1024];
-    _1414a9620_Ring ring1;
-    _1414a9620_Ring ring2;
-
-    LockFreeEntryMap_1414a9620();
-};
-
-// Initializes the lock-free entry map and enqueues all 1024 free entries.
-// src: reasoned name
-LockFreeEntryMap_1414a9620::LockFreeEntryMap_1414a9620() {
-    for (int i = 0; i < 1024; ++i) {
-        BSTLocklessQueue_PtrMultiProdCons_Add(&ring2, &entries[i]);
-    }
-}
-}   // namespace f4m_1414a9620
-
 // @f4 0x1414a98d0
 // BSResource::Streamer<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTraits> >::CArgs>,BSResource::EntryD   bsresourcestreamer.h:441
 namespace f4m_1414a98e0 {

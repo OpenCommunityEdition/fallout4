@@ -3,43 +3,6 @@
 #include <stddef.h>
 #include "NiPoint3.h"
 
-// @f4 0x1400f90d0
-// TES::TestCell   tes.cpp:8530
-namespace f4m_1400f90e0 {
-extern unsigned __int64 pPlayer;
-extern unsigned __int64 pIOManager;
-extern unsigned __int64 DAT_1458d0ac0;
-extern unsigned __int64 DAT_1458cee98;
-extern "C" __declspec(dllimport) unsigned __int64 __stdcall GetTickCount64();
-void PlayerCharacter_CenterOnCell(unsigned __int64, unsigned int, unsigned __int64);
-void IOManager_LoadQueuedPriority(unsigned __int64, unsigned int);
-void Calendar_Update(unsigned __int64, float);
-void ProcessLists_ChangeProcessLevelTempList(unsigned __int64);
-void ProcessLists_UpdateProcessLists(unsigned __int64);
-void ProcessLists_ProcessInitPackageLocationsQueue(unsigned __int64);
-void ProcessLists_ProcessInitAnimPositionQueue(unsigned __int64);
-void ProcessLists_ProcessSyncPositionQueue(unsigned __int64);
-
-void TES_TestCell(void*, unsigned __int64 auiArg1)
-{
-	if (auiArg1)
-	{
-	GetTickCount64();
-	PlayerCharacter_CenterOnCell(pPlayer, 0, auiArg1);
-	IOManager_LoadQueuedPriority(pIOManager, 5);
-	GetTickCount64();
-	GetTickCount64();
-	Calendar_Update(DAT_1458d0ac0, 120.0f);
-	ProcessLists_ChangeProcessLevelTempList(DAT_1458cee98);
-	ProcessLists_UpdateProcessLists(DAT_1458cee98);
-	ProcessLists_ChangeProcessLevelTempList(DAT_1458cee98);
-	ProcessLists_ProcessInitPackageLocationsQueue(DAT_1458cee98);
-	ProcessLists_ProcessInitAnimPositionQueue(DAT_1458cee98);
-	ProcessLists_ProcessSyncPositionQueue(DAT_1458cee98);
-	}
-}
-}   // namespace f4m_1400f90e0
-
 // @f4 0x1400f9180
 // TES::CreateTextureImage   tes.cpp:6683
 namespace f4m_1400f9190 {

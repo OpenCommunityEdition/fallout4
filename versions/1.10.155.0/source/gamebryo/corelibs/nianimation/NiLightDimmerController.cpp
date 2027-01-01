@@ -16,6 +16,8 @@
 #include "gamebryo/corelibs/nimain/nistream.h"
 #include "gamebryo/corelibs/nimain/nitimecontroller.h"
 
+#undef BS_FILE
+#define BS_FILE "NiLightDimmerController.cpp"
 extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 NiLightDimmerController::NiLightDimmerController() {
@@ -61,6 +63,11 @@ NiObject *Create() {
 }
 
 }  // namespace CreateNS_NiLightDimmerController
+
+NiObject *NiLightDimmerController::CreateObject() {
+    AutoMemContext tempMemContext(MC_GB_ANIMATION, true, BS_FILE, 93);
+    return new NiLightDimmerController;
+}
 
 void NiLightDimmerController::LoadBinary(NiStream &kStream) {
     NiFloatInterpController::LoadBinary(kStream);

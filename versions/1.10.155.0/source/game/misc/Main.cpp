@@ -10,6 +10,7 @@
 #include "bscore/bstsingleton.h"
 #include "bscore/memorycontexttracker.h"
 #include "bscore/memorydefs.h"
+#include "bscore/memorymanager.h"
 #include "bscore/newoverloads.inl"
 #include "bsdevices/bsinputdefines.h"
 #include "bsdevices/bsinputdevicemanager.h"
@@ -17,25 +18,41 @@
 #include "bsdevices/controlmap.h"
 #include "bsdevices/xprefsettings.h"
 #include "bsgraphics/bsgraphicsrenderer.h"
+#include "bsgraphics/bsgraphicsstate.h"
 #include "bshavok/bhkworld.h"
 #include "bsmain/bscullingprocess.h"
 #include "bsmain/bsgeometrylistcullingprocess.h"
 #include "bsmain/bsmultiboundnode.h"
 #include "bsmain/bsmultiboundroom.h"
+#include "bsmain/bspointerhandle.h"
 #include "bsmain/bsportalgraph.h"
 #include "bsmain/bsprocedurallightningcontroller.h"
 #include "bsmain/bsscenegraph.h"
+#include "bsmain/iomanager.h"
 #include "bsmain/setting.h"
 #include "bsmain/xinisetting.h"
 #include "bsmain/xregsetting.h"
+#include "bsmenu/bsgfxeventbuffer.h"
+#include "bsmenu/bsguioverlay.h"
+#include "bsmenu/bsmenuenums.h"
+#include "bsmenu/bsoverlaymanager.h"
+#include "bsmenu/bsscaleformfileopener.h"
 #include "bsmenu/bsscaleformmanager.h"
 #include "bsmenu/bsscaleformrenderer.h"
+#include "bsmenu/debugtext.h"
+#include "bsmenu/interfacestrings.h"
+#include "bsmenu/menucursor.h"
 #include "bsmenu/ui.h"
+#include "bsmenu/uimessagequeue.h"
+#include "bspathfinding/bspathmanager.h"
 #include "bspathfinding/movementavoidboxmanager.h"
 #include "bspathfinding/movementavoidboxresultsignal.h"
 #include "bsplatform/bsbethesdaplatform.h"
+#include "bsresource/bsresource.h"
+#include "bsresource/bsresourcesdirectory.h"
 #include "bsshader/bsfadenode.h"
 #include "bsshader/bsfogproperty.h"
+#include "bsshader/bsresourcereloadmanager.h"
 #include "bsshader/bsshadermanager.h"
 #include "bsshader/bsshaderutil.h"
 #include "bsshader/visibility/bsprecomputedvisibility.h"
@@ -45,31 +62,55 @@
 #include "bssystem/bsjobs.h"
 #include "bssystem/bssocket.h"
 #include "bssystem/bsthreadstages.h"
+#include "bssystem/bstsmartpointer.h"
 #include "bssystemutilities/bsgamedatasystemutility.h"
+#include "bssystemutilities/bsgamestreamutility.h"
 #include "bssystemutilities/bsmsgdialogsystemutility.h"
+#include "bssystemutilities/bssavedatasystemutility.h"
 #include "bssystemutilities/bssystemutility.h"
+#include "game/ai/actor.h"
 #include "game/ai/bgsactorevents.h"
 #include "game/ai/bgsfootstepmanager.h"
 #include "game/ai/bgsplayerevents.h"
+#include "game/ai/combat/combatmathutilities.h"
 #include "game/ai/combat/explosion.h"
 #include "game/ai/combat/hazard.h"
 #include "game/ai/combat/projectile.h"
 #include "game/ai/combat/vats.h"
+#include "game/ai/movement/charactercollisionhandler.h"
 #include "game/ai/movement/movementcontrollernpc.h"
 #include "game/ai/movement/playercontrols.h"
 #include "game/ai/playercharacter.h"
 #include "game/ai/processlists.h"
+#include "game/debug/overlay/debugprocessmemoryproblemoverlay.h"
+#include "game/interface/backgroundscreenmodel.h"
 #include "game/interface/bsidleinputwatcher.h"
 #include "game/interface/companionapp/pipboycompanionservice.h"
+#include "game/interface/flatscreenmodel.h"
+#include "game/interface/helpmessagemanager.h"
 #include "game/interface/hud/huddatamodel.h"
+#include "game/interface/hudscreenmodel.h"
+#include "game/interface/interface3drenderer.h"
+#include "game/interface/menucontrols.h"
 #include "game/interface/menus/console.h"
+#include "game/interface/menus/consolelog.h"
+#include "game/interface/menus/favoritesmenu.h"
+#include "game/interface/menus/holotapemenu.h"
+#include "game/interface/menus/looksmenu.h"
 #include "game/interface/menus/messageboxmenu.h"
+#include "game/interface/pipboydatamanager.h"
+#include "game/interface/pipboymanager.h"
+#include "game/interface/subtitlemanager.h"
+#include "game/interface/ui3dscenemanager.h"
+#include "game/interface/uiblurmanager.h"
+#include "game/interface/uisaveloadmanager.h"
 #include "game/magic/nonactormagiccaster.h"
 #include "game/misc/bgsimpactmanager.h"
 #include "game/misc/calendar.h"
 #include "game/misc/joblistmanager.h"
 #include "game/misc/main.h"
 #include "game/misc/main.local.h"
+#include "game/misc/mainstatus.h"
 #include "game/misc/scenegraph.h"
 #include "game/misc/taskqueueinterface.h"
 #include "game/savegame/bgssaveloadmanager.h"
@@ -85,10 +126,13 @@
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nitimecontroller.h"
 #include "shared/distantterrain/bgsterrainmanager.h"
+#include "shared/fileio/modelloader.h"
 #include "shared/fileio/tes.h"
 #include "shared/fileio/tesdatahandler.h"
 #include "shared/fileio/tesfile.h"
 #include "shared/misc/bgsdynamicpersistencemanager.h"
+#include "shared/misc/bgsinteractionutils.h"
+#include "shared/misc/handletypes.h"
 #include "shared/misc/xgamesetting.h"
 #include "shared/sky/sky.h"
 #include "shared/speedtree/bstreemanager.h"
@@ -96,6 +140,7 @@
 #include "shared/tesforms/gameplay/tesscript.h"
 #include "shared/tesforms/world/tesobjectcell.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
+#include "shared/tesforms/world/tesobjectrefr_events.h"
 #include "shared/tesforms/world/tesworldspace.h"
 #ifdef BETAVERSION
 #include "bscore/bscoremessage.h"
@@ -164,6 +209,29 @@ namespace Rumble { void SetRumble(bool); }
 extern SettingT<INISettingCollection> bInvertMovementThumbstick;
 namespace UserEvents { const BSFixedString &QMove(); }
 namespace DrawWorld { void Render_UI(); }
+namespace { void Main_InitGameData(); }
+#undef BS_FILE
+#define BS_FILE "Misc\\Main.cpp"
+typedef BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Actor, HandleManager> > ActorPtr;
+void ShutdownModelLoaderAndIOManager();
+extern IOManager * pIOManager;
+namespace InterfaceStrings { const BSFixedString &QConsoleNativeUIMenu(); }
+void SystemUtilitySaveDataEventCallback(BSSaveDataSystemUtility::SAVE_DATA_EVENT aeSaveDataEvent);
+namespace PositionPlayerJob { bool Run(); }
+namespace { extern HINSTANCE__ * hInst; }
+namespace { extern char * pCmdLine; }
+namespace { void ShaderError(const char *apErrorString, const NiAVObject *apObject); }
+extern SettingT<GameSettingCollection> fActorAlphaFadeSeconds;
+namespace BSCoreMessage { void InitializationFlow(const char *, ...); }
+namespace { void Main_ShaderInit(); }
+namespace { void Main_InitStartUpArchive(); }
+namespace { void Main_SweepForLoose(); }
+namespace BSResource { void RegisterArchiveList(const char *, BSResource::Location *, BSResource::ArchiveFoundStreamCB *); }
+namespace BSResource { void RegisterArchiveMemoryCacheList(const char *); }
+namespace BSResource { void RegisterArchiveRetainFileNameList(const char *); }
+namespace WarningsHandler { void InitWarningsOverlaySink(); void ShutdownWarningsOverlaySink(); }
+namespace InteractionUtils { void KillSDM(); }
+namespace Workshop { void KillSDM(); }
 
 #ifdef BETAVERSION
 extern Main *appMain;
@@ -223,12 +291,15 @@ void HUDMessageWrapper(const char *apMessage) {
 }
 
 SettingT<INISettingCollection> fAudioRumblePowerAttackAdj("fAudioRumblePowerAttackAdj:audio", -0.15f);
+TESDataHandlerPostBuildFileListSource dataHandlerPostBuildFileListSource;
 
 void WaitOnUIUpdate() {
     BSGraphics::gRenderer.Unlock();
     BSThreadStagesManager::WaitOnThreadStage(0, 1);
     BSGraphics::gRenderer.Lock();
 }
+
+MainCullingCamera::MainCullingCamera() {}
 
 }  // namespace
 
@@ -247,6 +318,39 @@ void UpdateLeakTest() {
     }
 }
 #endif
+
+VMInitThread::VMInitThread() : WorkDoneEvent(false, false, nullptr) {}
+
+bool VMInitThread::WaitEnd() {
+    if (pInstance) {
+        pInstance->WorkDoneEvent.Wait();
+        delete pInstance;
+        pInstance = nullptr;
+    }
+    return true;
+}
+
+void VMInitThread::Start() {
+    pInstance = new VMInitThread;
+    pInstance->Initialize(BSThread::SS_64K, "VMInitThread");
+}
+
+InitGameDataThread::InitGameDataThread() : WorkDone(true, false, nullptr) {}
+
+unsigned int InitGameDataThread::ThreadProc() {
+    BSGraphics::gRenderer.SetContext(nullptr);
+    SetThreadProcessor(2);
+    Main_InitGameData();
+
+    ArchiveManager::SetStartupFinished();
+    TESDataHandler::QInstance().SetMasterFileLargeBuffer(-1);
+#ifdef BETAVERSION
+    MemoryManager::Instance().GetThreadScrapHeap()->CheckReset();
+#endif
+    WorkDone.Signal();
+    StageEventSource::QInstance().Notify(MainStatus::StageEvent(MainStatus::StageEvent::InitialLoad));
+    return 0;
+}
 
 }  // namespace
 
@@ -423,12 +527,122 @@ BSEventNotifyControl MovementAvoidBoxEventAdapter::ProcessEvent(const PositionPl
     return Continue;
 }
 
+BSEventNotifyControl PathManagerPositionPlayerAdapter::ProcessEvent(const TESSleepStartEvent &, BSTEventSource<TESSleepStartEvent> *) {
+    AutoMemContext tempMemContext(MC_NM_SYSTEM, true, BS_FILE, 1899);
+    BSPathManager::QInstance()->SetForceImmediatePathing(true);
+    return Continue;
+}
+
+BSEventNotifyControl PathManagerPositionPlayerAdapter::ProcessEvent(const TESSleepStopEvent &, BSTEventSource<TESSleepStopEvent> *) {
+    AutoMemContext tempMemContext(MC_NM_SYSTEM, true, BS_FILE, 1909);
+    BSPathManager::QInstance()->SetForceImmediatePathing(false);
+    return Continue;
+}
+
+BSEventNotifyControl PathManagerPositionPlayerAdapter::ProcessEvent(const TESWaitStartEvent &, BSTEventSource<TESWaitStartEvent> *) {
+    AutoMemContext tempMemContext(MC_NM_SYSTEM, true, BS_FILE, 1919);
+    BSPathManager::QInstance()->SetForceImmediatePathing(true);
+    return Continue;
+}
+
+BSEventNotifyControl PathManagerPositionPlayerAdapter::ProcessEvent(const TESWaitStopEvent &, BSTEventSource<TESWaitStopEvent> *) {
+    AutoMemContext tempMemContext(MC_NM_SYSTEM, true, BS_FILE, 1929);
+    BSPathManager::QInstance()->SetForceImmediatePathing(false);
+    return Continue;
+}
+
+BSEventNotifyControl CharacterCollisionMessagePlayerAdapter::ProcessEvent(const PositionPlayerEvent &arEvent, BSTEventSource<PositionPlayerEvent> *) {
+    AutoMemContext tempMemContext(MC_NM_SYSTEM, true, BS_FILE, 1947);
+    if (arEvent.QType() == PositionPlayerEvent::PRE_POSITION_PLAYER)
+        BSTSingletonSDM<CharacterCollisionHandler>::QInstance().DisableCharacterCollisionMessages();
+    else if (arEvent.QType() == PositionPlayerEvent::POST_POSITION_PLAYER)
+        BSTSingletonSDM<CharacterCollisionHandler>::QInstance().EnableCharacterCollisionMessages();
+    return Continue;
+}
+
+bool PlayerSleepWaitMovementControllerAdapter::SwitchToLoadedSetControllerFunctor::operator()(BSPointerHandle<Actor> ahActor) {
+    ActorPtr spactor(ahActor);
+    if (spactor) {
+        BSTSmartPointer<MovementControllerNPC> spcontroller = spactor->QMovementControllerNPC();
+        if (spcontroller) {
+            spcontroller->OnMoveToHigh();
+            spcontroller->SetMotionDriven();
+        }
+    }
+    return true;
+}
+
 PlayerSleepWaitMovementControllerAdapter::SwitchToUnloadedSetControllerFunctor::~SwitchToUnloadedSetControllerFunctor() {}
 
 BSContainer::ForEachResult PlayerSleepWaitMovementControllerAdapter::SwitchToUnloadedSetControllerFunctor::operator()(MovementControllerNPC &arController) {
     arController.OnMoveToNotHigh();
     arController.SetMotionDriven();
     return BSContainer::Continue;
+}
+
+BSEventNotifyControl PlayerSleepWaitMovementControllerAdapter::ProcessEvent(const TESSleepStartEvent &, BSTEventSource<TESSleepStartEvent> *) {
+    SwitchToUnloadedSet();
+    return Continue;
+}
+
+BSEventNotifyControl PlayerSleepWaitMovementControllerAdapter::ProcessEvent(const TESSleepStopEvent &, BSTEventSource<TESSleepStopEvent> *) {
+    SwitchToLoadedSet();
+    return Continue;
+}
+
+BSEventNotifyControl PlayerSleepWaitMovementControllerAdapter::ProcessEvent(const TESWaitStartEvent &, BSTEventSource<TESWaitStartEvent> *) {
+    SwitchToUnloadedSet();
+    return Continue;
+}
+
+BSEventNotifyControl PlayerSleepWaitMovementControllerAdapter::ProcessEvent(const TESWaitStopEvent &, BSTEventSource<TESWaitStopEvent> *) {
+    SwitchToLoadedSet();
+    return Continue;
+}
+
+BSEventNotifyControl PlayerSleepWaitMovementControllerAdapter::ProcessEvent(const PositionPlayerEvent &arEvent, BSTEventSource<PositionPlayerEvent> *) {
+    if (arEvent.QType() == PositionPlayerEvent::POSITION_PLAYER_PRE_UPDATE_PACKAGES)
+        SwitchToUnloadedSet();
+    else if (arEvent.QType() == PositionPlayerEvent::POSITION_PLAYER_POST_UPDATE_PACKAGES)
+        SwitchToLoadedSet();
+    return Continue;
+}
+
+void PlayerSleepWaitMovementControllerAdapter::SwitchToLoadedSet() {
+    SwitchToLoadedSetControllerFunctor switchToLoadedSet;
+    ProcessLists::QInstance().ForHighProcessArray(switchToLoadedSet);
+}
+
+void PlayerSleepWaitMovementControllerAdapter::SwitchToUnloadedSet() {
+    SwitchToUnloadedSetControllerFunctor switchToUnloadedSet;
+    ProcessLists::QInstance().ForEachMovementController(switchToUnloadedSet);
+}
+
+void ShutdownModelLoaderAndIOManager() {
+    if (pIOManager)
+        pIOManager->Pause();
+    if (ModelLoader::QInitialized())
+        ModelLoader::QInstance().Shutdown();
+    if (pIOManager)
+        pIOManager->Shutdown();
+}
+
+void SystemUtilitySaveDataEventCallback(BSSaveDataSystemUtility::SAVE_DATA_EVENT aeSaveDataEvent) {
+    switch (aeSaveDataEvent) {
+    case BSSaveDataSystemUtility::SAVE_DATA_EVENT_UNSPECIFIED_FAILURE:
+    case BSSaveDataSystemUtility::SAVE_DATA_EVENT_INSUFFICIENT_SPACE_FAILURE:
+        if (!appMain->QSaveDataMenuPauseActive() && UIMessageQueue::QInitialized()) {
+            appMain->SetSaveDataMenuPauseActive(true);
+            UIMessageQueue::QInstance().AddMessage(InterfaceStrings::QConsoleNativeUIMenu(), UIMT_SHOW);
+        }
+        break;
+    case BSSaveDataSystemUtility::SAVE_DATA_EVENT_POST_OP:
+        if (appMain->QSaveDataMenuPauseActive() && UIMessageQueue::QInitialized()) {
+            UIMessageQueue::QInstance().AddMessage(InterfaceStrings::QConsoleNativeUIMenu(), UIMT_HIDE);
+            appMain->SetSaveDataMenuPauseActive(false);
+        }
+        break;
+    }
 }
 
 BSMsgDialogSystemUtility::USER_RESPONSE SystemUtilityDialogIdleCallback() {
@@ -522,6 +736,16 @@ void ResetScaleformRenderTargets() {
 }
 
 }  // namespace
+
+int WINAPI WinMain(HINSTANCE ahInstance, HINSTANCE, char *apCmdLine, int) {
+    hInst = ahInstance;
+    pCmdLine = apCmdLine;
+    if (Main::StartUp()) {
+        Main::Run();
+        Main::Shutdown();
+    }
+    return 0;
+}
 
 Main::~Main() {
     ArchiveManager::CloseAll();
@@ -663,6 +887,13 @@ void Main::OnIdle_UpdateAudio() {
         BGSAudioMonitors::Update(0.0f);
 }
 
+void Main::OnIdle_UpdateProcessLists() {
+    if (!bInMenuMode && !bFreezeTime)
+        ProcessLists::QInstance().UpdateProcessLists();
+    else if (bInMenuMode || bFreezeTime)
+        pPlayer->UpdateAutoAimActor(0.0f, false);
+}
+
 void Main::OnIdle_UpdateCurrentGridCell() {
     if (bInMenuMode)
         return;
@@ -676,6 +907,12 @@ void Main::OnIdle_UpdateCurrentGridCell() {
 
 void Main::OnIdle_UpdateAnimationsAndEffects() {
     BSProceduralLightningController::Flush();
+}
+
+void Main::OnIdle_UpdatePathingAndNavMesh(BSJobs::JobList *apPhysicsPathingJobList) {
+    AutoMemContext tempMemContext(MC_NM_PATH, true, BS_FILE, 5392);
+    if (!bFreezeTime)
+        BSPathManager::QInstance()->Update(apPhysicsPathingJobList);
 }
 
 void Main::OnIdle_UpdatePathingDebugDraws() {}
@@ -750,6 +987,10 @@ void Main::CreateMenuRootNode3D() {
     sp3DMenuRoot = new SceneGraph("3DMenu", false, 0);
 }
 
+void Main::CreateMenuRootNode() {
+    spMenuRoot = new SceneGraph("Menu", true, nullptr);
+}
+
 void Main::FreeMenuRootNode3D() {
     sp3DMenuRoot = 0;
 }
@@ -768,6 +1009,20 @@ void RegisterBSAsFromPluginFile() {
 }
 
 namespace {
+
+void Main_ShaderInit() {
+#ifdef BETAVERSION
+    BSCoreMessage::InitializationFlow("Initializing Shader System...");
+    BSShaderManager::SetShaderErrorCallback(ShaderError);
+#else
+    BSShaderManager::SetShaderErrorCallback(nullptr);
+#endif
+    BSShaderManager::SetTimerFunc(ShaderTimer);
+    BSShaderManager::SetUseHardDriveCache(bUseHardDriveCache);
+    BSShaderManager::bDisplayLODLand = bDisplayLODLandINI;
+    BSFadeNode::fActorAlphaFadeSeconds = fActorAlphaFadeSeconds;
+    BSShaderManager::SetGarbageCollectorAddCallback(ShaderGarbageCollectorAdd);
+}
 
 void Main_InitResourceSystem() {
     BSResource::InitSDM(false);
@@ -806,6 +1061,15 @@ void Main_InstallNewDLC() {
 
 void Main_InitArchive() {
     Main_RegisterResourceArchives();
+    BSTextureStreamer::RefreshFromSources();
+}
+
+void Main_InitStartUpArchive() {
+    BSResource::RegisterArchiveRetainFileNameList(sResourceArchiveRetainFileNameList.String());
+    BSResource::RegisterArchiveMemoryCacheList(sResourceArchiveMemoryCacheList.String());
+    BSResource::RegisterArchiveList(sResourceStartUpArchiveList.String(), nullptr, nullptr);
+    if (bInvalidateOlderFiles.Bool())
+        Main_SweepForLoose();
     BSTextureStreamer::RefreshFromSources();
 }
 
@@ -893,6 +1157,14 @@ BSPortalGraphEntry *Main::GetCameraPortalGraphEntry() {
     return DrawWorld::QGeometryListCullingProcess()->QPortalGraphEntry();
 }
 
+unsigned int InitTESThread::ThreadProc() {
+    BSGraphics::gRenderer.SetContext(nullptr);
+    appMain->InitTES(Main::GetWorldSceneGraph());
+    bThreadIsActive = false;
+    Exit(0);
+    return 0;
+}
+
 void InitTESThread::WaitFinished() {
     while (QIsThreadActive()) {
         Sleep(0);
@@ -905,6 +1177,13 @@ void InitTESThread::WaitFinished() {
         }
         RecordRawInputFlag = true;
     }
+}
+
+bool Main::CheckForExit() {
+    bool bexit = false;
+    if (BSSystemUtility::QInstance().QExitApp())
+        bexit = true;
+    return bexit;
 }
 
 BSEventNotifyControl Main::ProcessEvent(const PositionPlayerEvent &arPositionPlayerEvent,
@@ -960,12 +1239,121 @@ void Main::OnSettingsLoaded() {
 
 void Main::OnGameSettingsLoaded() {}
 
+void Main::OnInitAllFormsStart() {
+    StageEventSource::QInstance().Notify(MainStatus::StageEvent(MainStatus::StageEvent::InitialLoadPreFormInit));
+}
+
 void Main::ProcessWindowsMessages() {
     tagMSG msg;
     ourMemset(&msg, 0, 48);
     while (PeekMessageA(&msg, 0, 0, 0, 1)) {
         TranslateMessage(&msg);
         DispatchMessageA(&msg);
+    }
+}
+
+void Main::Init_StreamingInstall() {
+    bool skipStreamInstallMenu = bSkipStreamInstall;
+    bool fakeStreamInstall = false;
+    unsigned int fakeInstallETAInSeconds = 0;
+    BSGameStreamUtility::QInstance().Initialize(skipStreamInstallMenu, fakeStreamInstall, fakeInstallETAInSeconds, 0, 0, false, false);
+}
+
+void Main::Init_UI_Systems() {
+    {
+        AutoMemContext tempMemContext(MC_UI_SYSTEM, true, BS_FILE, 10919);
+        BSScaleformFileOpener::InitSDM();
+        BSScaleformManager::InitSDM();
+        Interface3D::Renderer::InitSDM();
+        BSGFxEventBuffer::InitSDM();
+        HelpMessageManager::InitSDM();
+        BSInputDeviceManager::InitSDM();
+        MenuControls::InitSDM();
+        BSIdleInputWatcher::InitSDM();
+        UI3DSceneManager::InitSDM();
+        UI3DSceneManager::QInstance().CreateUICamera();
+        UIBlurManager::InitSDM();
+        BackgroundScreenModel::InitSDM();
+        FlatScreenModel::InitSDM();
+        HUDScreenModel::InitSDM();
+        FavoritesManager::InitSDM();
+        HolotapeDataManager::InitSDM();
+        PipboyDataManager::InitSDM();
+        MenuCursor::InitSDM();
+        MessageMenuManager::InitSDM();
+        Console::InitSDM();
+        GameUIModel::InitSDM();
+        LooksMenuEventHelper::InitSDM();
+        PlayerControls::InitSDM();
+        PipboyManager::InitSDM();
+        BSResourceReloadManager::InitSDM();
+        UISaveLoadManager::InitSDM();
+        SubtitleManager::InitSDM();
+        ConsoleLog::InitSDM();
+        MultiActivateManager::InitSDM();
+        MenuCursor::QInstance().SetCursorBounds(0, 0, BSGraphics::gState.uiScreenWidth, BSGraphics::gState.uiScreenHeight);
+    }
+
+#ifdef BETAVERSION
+    {
+        AutoMemContext tempMemContext(MC_DEBUG_SYSTEM, true, BS_FILE, 10965);
+        BSOverlayManager::InitSDM();
+        WarningsHandler::InitWarningsOverlaySink();
+        DebugProcessMemoryProblemOverlay::InitSDM();
+        if (DebugProcessMemoryProblemOverlay::QInstance().QVisible()) {
+            BSTSmartPointer<BSGUIOverlay> spoverlay(&DebugProcessMemoryProblemOverlay::QInstance());
+            BSOverlayManager::QInstance().AddOverlay(spoverlay);
+        }
+    }
+#endif
+}
+
+void Main::Shutdown_UI_Systems() {
+#ifdef BETAVERSION
+    {
+        AutoMemContext tempMemContext(MC_DEBUG_SYSTEM, true, BS_FILE, 10987);
+        WarningsHandler::ShutdownWarningsOverlaySink();
+        BSOverlayManager::KillSDM();
+        DebugProcessMemoryProblemOverlay::KillSDM();
+        DebugText::Free();
+    }
+#endif
+
+    {
+        AutoMemContext tempMemContext(MC_UI_SYSTEM, true, BS_FILE, 11001);
+        UI::QInstance().PreShutdown_ForceCloseAllMenus();
+        InteractionUtils::KillSDM();
+        Workshop::KillSDM();
+        MultiActivateManager::KillSDM();
+        ConsoleLog::KillSDM();
+        SubtitleManager::KillSDM();
+        MessageMenuManager::KillSDM();
+        UISaveLoadManager::KillSDM();
+        BSResourceReloadManager::KillSDM();
+        PipboyManager::KillSDM();
+        PipboyDataManager::KillSDM();
+        HolotapeDataManager::KillSDM();
+        FavoritesManager::KillSDM();
+        PlayerControls::KillSDM();
+        LooksMenuEventHelper::KillSDM();
+        GameUIModel::KillSDM();
+        Console::KillSDM();
+        MenuCursor::KillSDM();
+        FlatScreenModel::KillSDM();
+        HUDScreenModel::KillSDM();
+        BackgroundScreenModel::KillSDM();
+        UIBlurManager::KillSDM();
+        UI3DSceneManager::KillSDM();
+        BSIdleInputWatcher::KillSDM();
+        MenuControls::KillSDM();
+        BSInputDeviceManager::KillSDM();
+        UI::KillSDM();
+        UIMessageQueue::KillSDM();
+        HelpMessageManager::KillSDM();
+        BSGFxEventBuffer::KillSDM();
+        BSScaleformManager::KillSDM();
+        Interface3D::Renderer::KillSDM();
+        BSScaleformFileOpener::KillSDM();
     }
 }
 

@@ -12,7 +12,6 @@ namespace Scaleform { namespace GFx { class __declspec(dllexport) ResourceReport
 namespace Scaleform { namespace GFx { class __declspec(dllexport) ExporterInfoImpl; } }
 namespace Scaleform { class __declspec(dllexport) String; }
 namespace Scaleform { namespace GFx { class __declspec(dllexport) MovieBindProcess; } }
-namespace Scaleform { namespace GFx { class __declspec(dllexport) LoadProcess; } }
 namespace Scaleform { namespace GFx { class __declspec(dllexport) ResourceBinding; } }
 namespace Scaleform { namespace GFx { class __declspec(dllexport) MovieDefImpl; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) Font; } }
@@ -50,7 +49,6 @@ namespace Scaleform { namespace GFx { struct __declspec(dllexport) CharPosInfoFl
 #include "scaleform/kernel/sf_array.h"
 #include "scaleform/kernel/sf_atomic.h"
 #include "scaleform/kernel/sf_autoptr.h"
-#include "scaleform/kernel/sf_file.h"
 #include "scaleform/kernel/sf_hash.h"
 #include "scaleform/kernel/sf_memory.h"
 #include "scaleform/kernel/sf_memoryheap.h"
@@ -581,6 +579,7 @@ template Scaleform::HashSetBase<Scaleform::HashNode<Scaleform::GFx::ResourceId, 
 template Scaleform::HashSetBase<Scaleform::HashNode<Scaleform::String, bool, Scaleform::String::NoCaseHashFunctor>, Scaleform::HashNode<Scaleform::String, bool, Scaleform::String::NoCaseHashFunctor>::NodeHashF, Scaleform::HashNode<Scaleform::String, bool, Scaleform::String::NoCaseHashFunctor>::NodeAltHashF, Scaleform::AllocatorGH<bool, 2>, Scaleform::HashsetCachedNodeEntry<Scaleform::HashNode<Scaleform::String, bool, Scaleform::String::NoCaseHashFunctor>, Scaleform::HashNode<Scaleform::String, bool, Scaleform::String::NoCaseHashFunctor>::NodeHashF>>::Iterator Scaleform::StringHash<bool, Scaleform::AllocatorGH<bool, 2>>::FindCaseInsensitive(Scaleform::String const &);
 template Scaleform::HashSetBase<Scaleform::StringLH_HashNode<unsigned int, Scaleform::String::NoCaseHashFunctor>, Scaleform::StringLH_HashNode<unsigned int, Scaleform::String::NoCaseHashFunctor>::NodeHashF, Scaleform::StringLH_HashNode<unsigned int, Scaleform::String::NoCaseHashFunctor>::NodeAltHashF, Scaleform::AllocatorLH<unsigned int, 2>, Scaleform::HashsetCachedNodeEntry<Scaleform::StringLH_HashNode<unsigned int, Scaleform::String::NoCaseHashFunctor>, Scaleform::StringLH_HashNode<unsigned int, Scaleform::String::NoCaseHashFunctor>::NodeHashF>>::Iterator Scaleform::StringHashLH<unsigned int, 2, Scaleform::String::NoCaseHashFunctor, Scaleform::StringLH_HashNode<unsigned int, Scaleform::String::NoCaseHashFunctor>, Scaleform::HashsetCachedNodeEntry<Scaleform::StringLH_HashNode<unsigned int, Scaleform::String::NoCaseHashFunctor>, Scaleform::StringLH_HashNode<unsigned int, Scaleform::String::NoCaseHashFunctor>::NodeHashF>>::FindCaseInsensitive(Scaleform::String const &);
 template Scaleform::HashSetBase<Scaleform::StringLH_HashNode<Scaleform::GFx::ResourceHandle, Scaleform::String::NoCaseHashFunctor>, Scaleform::StringLH_HashNode<Scaleform::GFx::ResourceHandle, Scaleform::String::NoCaseHashFunctor>::NodeHashF, Scaleform::StringLH_HashNode<Scaleform::GFx::ResourceHandle, Scaleform::String::NoCaseHashFunctor>::NodeAltHashF, Scaleform::AllocatorLH<Scaleform::GFx::ResourceHandle, 2>, Scaleform::HashsetCachedNodeEntry<Scaleform::StringLH_HashNode<Scaleform::GFx::ResourceHandle, Scaleform::String::NoCaseHashFunctor>, Scaleform::StringLH_HashNode<Scaleform::GFx::ResourceHandle, Scaleform::String::NoCaseHashFunctor>::NodeHashF>>::Iterator Scaleform::StringHashLH<Scaleform::GFx::ResourceHandle, 2, Scaleform::String::NoCaseHashFunctor, Scaleform::StringLH_HashNode<Scaleform::GFx::ResourceHandle, Scaleform::String::NoCaseHashFunctor>, Scaleform::HashsetCachedNodeEntry<Scaleform::StringLH_HashNode<Scaleform::GFx::ResourceHandle, Scaleform::String::NoCaseHashFunctor>, Scaleform::StringLH_HashNode<Scaleform::GFx::ResourceHandle, Scaleform::String::NoCaseHashFunctor>::NodeHashF>>::FindCaseInsensitive(Scaleform::String const &);
+template struct Emit<bool (Scaleform::GFx::LoadProcess::*)() const, &Scaleform::GFx::LoadProcess::FrameTagsAvailable>;
 template void Scaleform::AllocatorBaseGH<264>::Free(void *);
 template void Scaleform::AllocatorBaseLH<264>::Free(void *);
 template void Scaleform::HashsetCachedEntry<unsigned int, Scaleform::FixedSizeHash<unsigned int>>::Free();
@@ -633,6 +632,7 @@ template unsigned __int64 Scaleform::HashNode<Scaleform::String, bool, Scaleform
 template unsigned __int64 Scaleform::StringLH_HashNode<unsigned int, Scaleform::String::NoCaseHashFunctor>::NodeRef::GetHash() const;
 template unsigned __int64 Scaleform::StringLH_HashNode<Scaleform::GFx::ResourceHandle, Scaleform::String::NoCaseHashFunctor>::NodeRef::GetHash() const;
 template struct Emit<unsigned int (Scaleform::GFx::MovieDefImpl::BindTaskData::*)() const, &Scaleform::GFx::MovieDefImpl::BindTaskData::GetLoadingFrame>;
+template struct Emit<const Scaleform::GFx::SWFProcessInfo & (Scaleform::GFx::LoadProcess::*)() const, &Scaleform::GFx::LoadProcess::GetProcessInfo>;
 template Scaleform::GFx::MovieDefImpl::BindTaskData * Scaleform::Ptr<Scaleform::GFx::MovieDefImpl::BindTaskData>::GetPtr() const;
 template Scaleform::GFx::FileOpener * Scaleform::Ptr<Scaleform::GFx::FileOpener>::GetPtr() const;
 template Scaleform::Render::Font * Scaleform::Ptr<Scaleform::Render::Font>::GetPtr() const;
@@ -739,11 +739,6 @@ template void Scaleform::HashSetBase<Scaleform::HashNode<Scaleform::String, bool
 template void Scaleform::HashSetBase<Scaleform::StringLH_HashNode<unsigned int, Scaleform::String::NoCaseHashFunctor>, Scaleform::StringLH_HashNode<unsigned int, Scaleform::String::NoCaseHashFunctor>::NodeHashF, Scaleform::StringLH_HashNode<unsigned int, Scaleform::String::NoCaseHashFunctor>::NodeAltHashF, Scaleform::AllocatorLH<unsigned int, 2>, Scaleform::HashsetCachedNodeEntry<Scaleform::StringLH_HashNode<unsigned int, Scaleform::String::NoCaseHashFunctor>, Scaleform::StringLH_HashNode<unsigned int, Scaleform::String::NoCaseHashFunctor>::NodeHashF>>::setRawCapacity(void *, unsigned __int64);
 template void Scaleform::HashSetBase<Scaleform::StringLH_HashNode<Scaleform::GFx::ResourceHandle, Scaleform::String::NoCaseHashFunctor>, Scaleform::StringLH_HashNode<Scaleform::GFx::ResourceHandle, Scaleform::String::NoCaseHashFunctor>::NodeHashF, Scaleform::StringLH_HashNode<Scaleform::GFx::ResourceHandle, Scaleform::String::NoCaseHashFunctor>::NodeAltHashF, Scaleform::AllocatorLH<Scaleform::GFx::ResourceHandle, 2>, Scaleform::HashsetCachedNodeEntry<Scaleform::StringLH_HashNode<Scaleform::GFx::ResourceHandle, Scaleform::String::NoCaseHashFunctor>, Scaleform::StringLH_HashNode<Scaleform::GFx::ResourceHandle, Scaleform::String::NoCaseHashFunctor>::NodeHashF>>::setRawCapacity(void *, unsigned __int64);
 template void Scaleform::HashSetBase<Scaleform::String, Scaleform::String::NoCaseHashFunctor, Scaleform::String::NoCaseHashFunctor, Scaleform::AllocatorGH<Scaleform::String, 2>, Scaleform::HashsetCachedEntry<Scaleform::String, Scaleform::String::NoCaseHashFunctor>>::setRawCapacity(void *, unsigned __int64);
-
-#ifndef SF_BUILD_SHIPPING
-template struct Emit<bool (Scaleform::GFx::LoadProcess::*)() const, &Scaleform::GFx::LoadProcess::FrameTagsAvailable>;
-template struct Emit<const Scaleform::GFx::SWFProcessInfo & (Scaleform::GFx::LoadProcess::*)() const, &Scaleform::GFx::LoadProcess::GetProcessInfo>;
-#endif
 
 // Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
 #pragma inline_depth(0)

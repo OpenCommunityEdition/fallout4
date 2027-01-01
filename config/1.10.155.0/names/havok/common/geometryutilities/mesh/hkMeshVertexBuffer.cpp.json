@@ -1,6 +1,5 @@
 {
 "2": {
-"??8hkVertexFormat@f4m_141ac7a30@@QEBA_NAEBU01@@Z": "??8hkVertexFormat@@QEBA_NAEBU0@@Z",
 "?addElement@hkVertexFormat@f4m_141ac7c20@@QEAAXW4ComponentUsage@12@W4ComponentType@12@HH@Z": "?addElement@hkVertexFormat@@QEAAXW4ComponentUsage@1@W4ComponentType@1@HH@Z",
 "?findNextSubUsage@hkVertexFormat@f4m_141ac7c20@@QEBAHW4ComponentUsage@12@@Z": "?findNextSubUsage@hkVertexFormat@@QEBAHW4ComponentUsage@1@@Z",
 "?hkVertexFormat_findNextSubUsage@f4m_141ac7be0@@YAHPEAUTable@1@H@Z": "?findNextSubUsage@hkVertexFormat@@QEBAHW4ComponentUsage@1@@Z",

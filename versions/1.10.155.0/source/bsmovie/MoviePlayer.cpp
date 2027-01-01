@@ -3,13 +3,19 @@
 #include "bsaudio/bsaudiomanager.h"
 #include "bscore/bsstring.h"
 #include "bscore/memorycontexttracker.h"
+#include "bscore/memorydefs.h"
 #include "bscore/memorymanager.h"
+#include "bscore/newoverloads.h"
 #include "bscore/win32/bscoreutils_win32.inl"
 #include "bscore/win32/bsstring_win32.h"
 #include "bsmain/setting.h"
 #include "bsmain/xinisetting.h"
 #include "bsmovie/movieplayer.h"
+#include "sdk/binksdk/bink.h"
 
+extern MoviePlayer *pMoviePlayer;
+#undef BS_FILE
+#define BS_FILE "MoviePlayer.cpp"
 extern SettingT<INISettingCollection> iIntroSequencePriority;
 extern "C" __declspec(dllimport) int __stdcall BinkPause(BINK *apBink, int aiPause);
 extern SettingT<INISettingCollection> bPreloadIntroSequence;
@@ -46,6 +52,30 @@ void Movie::ClearData() {
     Loop = false;
 }
 
+bool Movie::Play(const Movie::PlaybackSettings &arSettings) {
+    ePlayingState = MOVIE_PLAYING;
+    bLoading = true;
+    bool bresult = LoadBink(arSettings);
+    bLoading = false;
+    if (bresult) {
+        if (arSettings.hasOptions(0x10))
+            pMoviePlayer->MuteAudio();
+        if (arSettings.hasOptions(0x20))
+            pMoviePlayer->PauseMusic();
+        while (Update(arSettings.hasOptions(2), arSettings.hasOptions(8)))
+            ;
+        BINK *input = pBink;
+        bool bplaying = uiFrameCount >= input->Frames;
+        Stop();
+        if (arSettings.hasOptions(0x10))
+            pMoviePlayer->UnmuteAudio();
+        if (arSettings.hasOptions(0x20))
+            pMoviePlayer->UnPauseMusic();
+        bresult = bplaying;
+    }
+    return bresult;
+}
+
 bool Movie::PlayBackground(const Movie::PlaybackSettings &aSettings) {
     bLoading = true;
     bool bLoadBink = LoadBink(aSettings);
@@ -61,6 +91,15 @@ bool Movie::PlayBackground(const Movie::PlaybackSettings &aSettings) {
 void Movie::Pause() { BinkPause(pBink, 1); }
 
 void Movie::Resume() { BinkPause(pBink, 0); }
+
+void *BinkAlloc(unsigned int num_bytes) {
+    AutoMemContext tempMemContext(MC_UI_MOVIE, true, BS_FILE, 290);
+    return ourMalloc(num_bytes);
+}
+
+void BinkFree(void *ptr) {
+    ourFree(ptr);
+}
 
 MoviePlayer::~MoviePlayer() {}
 
@@ -108,6 +147,7 @@ void MoviePlayer::ClearPreloaded() {
     }
 }
 
+#ifndef BETAVERSION
 void MoviePlayer::PlaySequence(char *apString) {
     AutoMemContext tempMemContext26(MC_UI_MOVIE, true, "MoviePlayer.cpp", 452);
     LockRenderer();
@@ -142,6 +182,7 @@ void MoviePlayer::PlaySequence(char *apString) {
         SignalBinkOpen();
     UnlockRenderer();
 }
+#endif
 
 void MoviePlayer::StopSequence() {
     bStopSequence = true;
@@ -155,6 +196,7 @@ void MoviePlayer::WaitForSequenceToBegin() {
     }
 }
 
+#ifndef BETAVERSION
 void MoviePlayer::Pause() {
     if (pCurrentMovie) {
         if (pPausedMovie)
@@ -164,6 +206,7 @@ void MoviePlayer::Pause() {
         pCurrentMovie = nullptr;
     }
 }
+#endif
 
 void MoviePlayer::Resume() {
     if (!pCurrentMovie) {

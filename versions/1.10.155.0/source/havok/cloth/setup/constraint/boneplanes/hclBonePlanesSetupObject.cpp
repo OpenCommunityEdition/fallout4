@@ -5,19 +5,28 @@ hclConstraintSetType hclBonePlanesSetupObject::getConstraintSetType() const {
     return HCL_CONSTRAINTSET_BONE_PLANES;
 }
 
-hclBonePlanesSetupObject::PerParticlePlane::PerParticlePlane(hkFinishLoadedObjectFlag aFinishLoadedObjectFlag) :
-                                                             m_transformName(aFinishLoadedObjectFlag),
-                                                             m_particles(aFinishLoadedObjectFlag),
-                                                             m_allowedDistance(aFinishLoadedObjectFlag),
-                                                             m_stiffness(aFinishLoadedObjectFlag) {}
+hclBonePlanesSetupObject::PerParticlePlane::PerParticlePlane(hkFinishLoadedObjectFlag flag) :
+    m_transformName(flag),
+    m_particles(flag),
+    m_allowedDistance(flag),
+    m_stiffness(flag) {
+}
 
-hclBonePlanesSetupObject::GlobalPlane::GlobalPlane(hkFinishLoadedObjectFlag aFinishLoadedObjectFlag) :
-                                                   m_transformName(aFinishLoadedObjectFlag), m_particles(aFinishLoadedObjectFlag),
-                                                   m_allowedPenetration(aFinishLoadedObjectFlag), m_stiffness(aFinishLoadedObjectFlag) {}
+hclBonePlanesSetupObject::GlobalPlane::GlobalPlane(hkFinishLoadedObjectFlag flag) :
+    m_transformName(flag),
+    m_particles(flag),
+    m_allowedPenetration(flag),
+    m_stiffness(flag) {
+}
 
-hclBonePlanesSetupObject::PerParticleAngle::PerParticleAngle(hkFinishLoadedObjectFlag aFinishLoadedObjectFlag) :
-                                                             m_transformName(aFinishLoadedObjectFlag),
-                                                             m_particlesMaxAngle(aFinishLoadedObjectFlag),
-                                                             m_particlesMinAngle(aFinishLoadedObjectFlag),
-                                                             m_minAngle(aFinishLoadedObjectFlag), m_maxAngle(aFinishLoadedObjectFlag),
-                                                             m_stiffness(aFinishLoadedObjectFlag) {}
+hclBonePlanesSetupObject::PerParticleAngle::PerParticleAngle(hkFinishLoadedObjectFlag flag) :
+    m_transformName(flag),
+    m_particlesMaxAngle(flag),
+    m_particlesMinAngle(flag),
+    m_minAngle(flag),
+    m_maxAngle(flag),
+    m_stiffness(flag) {
+}
+
+hclBonePlanesSetupObject::~hclBonePlanesSetupObject() {
+}

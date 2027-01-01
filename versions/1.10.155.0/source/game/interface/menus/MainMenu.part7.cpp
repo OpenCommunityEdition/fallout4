@@ -1712,93 +1712,6 @@ void InitIdentityMatrix_142acdb20()
 }
 }   // namespace f4m_142acdb20
 
-// @f4 0x142acdb60
-// `dynamic initializer for 'MainMenu::LaunchDurangoUserSignIn''   mainmenu.cpp:94
-namespace f4m_142acdb70 {
-class BSFixedString;
-
-extern BSFixedString MainMenu_LaunchDurangoUserSignIn;
-extern void BSFixedString_ctor(BSFixedString* value, const char* text);
-extern void destroy_LaunchDurangoUserSignIn();
-extern int atexit_f(void (*cleanup)());
-
-void init_LaunchDurangoUserSignIn()
-{
-    BSFixedString_ctor(&MainMenu_LaunchDurangoUserSignIn, "LaunchDurangoUserSignIn");
-    atexit_f(destroy_LaunchDurangoUserSignIn);
-}
-}   // namespace f4m_142acdb70
-
-// @f4 0x142acdb90
-// `dynamic initializer for 'MainMenu::LoadSaveListFinishedFS''   mainmenu.cpp:96
-namespace f4m_142acdba0 {
-// init_LoadSaveListFinishedFS: static initialiser for the "LoadSaveListFinishedFS" node name string; schedules its
-// release at exit.
-
-extern BSFixedString MainMenu_LoadSaveListFinishedFS;
-
-BSFixedString* BSFixedString_ctor(BSFixedString* a_string, const char* a_text);
-void destroy_LoadSaveListFinishedFS();
-int atexit_f(void (*a_function)());
-
-int init_LoadSaveListFinishedFS()
-{
-    BSFixedString_ctor(&MainMenu_LoadSaveListFinishedFS, "LoadSaveListFinishedFS");
-    return atexit_f(destroy_LoadSaveListFinishedFS);
-}
-}   // namespace f4m_142acdba0
-
-// @f4 0x142acdbf0
-// `dynamic initializer for 'MainMenu::RefreshUserNameAndIconFS''   mainmenu.cpp:93
-namespace f4m_142acdc00 {
-class BSFixedString;
-
-extern BSFixedString MainMenu_RefreshUserNameAndIconFS;
-extern void BSFixedString_ctor(BSFixedString* value, const char* text);
-extern void destroy_RefreshUserNameAndIconFS();
-extern int atexit_f(void (*cleanup)());
-
-void init_RefreshUserNameAndIconFS()
-{
-    BSFixedString_ctor(&MainMenu_RefreshUserNameAndIconFS, "RefreshUserNameAndIconFS");
-    atexit_f(destroy_RefreshUserNameAndIconFS);
-}
-}   // namespace f4m_142acdc00
-
-// @f4 0x142acdc20
-// `dynamic initializer for 'MainMenu::UserSignEventFS''   mainmenu.cpp:92
-namespace f4m_142acdc30 {
-class BSFixedString;
-
-extern BSFixedString MainMenu_UserSignEventFS;
-extern void BSFixedString_ctor(BSFixedString* value, const char* text);
-extern void destroy_UserSignEventFS();
-extern int atexit_f(void (*cleanup)());
-
-void init_UserSignEventFS()
-{
-    BSFixedString_ctor(&MainMenu_UserSignEventFS, "UserSignEventFS");
-    atexit_f(destroy_UserSignEventFS);
-}
-}   // namespace f4m_142acdc30
-
-// @f4 0x142acdc50
-// `dynamic initializer for 'MainMenu::ValidateUserFinishedFS''   mainmenu.cpp:95
-namespace f4m_142acdc60 {
-class BSFixedString;
-
-extern BSFixedString MainMenu_ValidateUserFinishedFS;
-extern void BSFixedString_ctor(BSFixedString* value, const char* text);
-extern void destroy_ValidateUserFinishedFS();
-extern int atexit_f(void (*cleanup)());
-
-void init_ValidateUserFinishedFS()
-{
-    BSFixedString_ctor(&MainMenu_ValidateUserFinishedFS, "ValidateUserFinishedFS");
-    atexit_f(destroy_ValidateUserFinishedFS);
-}
-}   // namespace f4m_142acdc60
-
 // @f4 0x142acdcd0
 // LoginFunctions::`dynamic initializer for 'LoginObj''   mainmenu.cpp:368
 namespace f4m_142acdce0 {
@@ -1824,42 +1737,6 @@ void LoginFunctions_init_ManagerObj()
     atexit_f(LoginFunctions_destroy_ManagerObj);
 }
 }   // namespace f4m_142acdcf0
-
-// @f4 0x142acdcf0
-// LoginFunctions::`dynamic initializer for '_DocsAcceptedA''   mainmenu.cpp:376
-namespace f4m_142acdd00 {
-extern unsigned char LoginFunctions_DocsAcceptedA[];
-extern unsigned char DAT_145adc170[];
-void BSTArrayBase_ctor(void*);
-void BSTArrayHeapAllocator_ctor(void*);
-void atexit_f(void (*)());
-void LoginFunctions_destroy_DocsAcceptedA();
-
-void LoginFunctions_init_DocsAcceptedA()
-{
-    BSTArrayHeapAllocator_ctor(LoginFunctions_DocsAcceptedA);
-    BSTArrayBase_ctor(DAT_145adc170);
-    atexit_f(LoginFunctions_destroy_DocsAcceptedA);
-}
-}   // namespace f4m_142acdd00
-
-// @f4 0x142acdd20
-// LoginFunctions::`dynamic initializer for '_LegalDocsA''   mainmenu.cpp:375
-namespace f4m_142acdd30 {
-extern unsigned char LoginFunctions_LegalDocsA[];
-extern unsigned char DAT_145adc158[];
-void BSTArrayBase_ctor(void*);
-void BSTArrayHeapAllocator_ctor(void*);
-void atexit_f(void (*)());
-void LoginFunctions_destroy_LegalDocsA();
-
-void LoginFunctions_init_LegalDocsA()
-{
-    BSTArrayHeapAllocator_ctor(LoginFunctions_LegalDocsA);
-    BSTArrayBase_ctor(DAT_145adc158);
-    atexit_f(LoginFunctions_destroy_LegalDocsA);
-}
-}   // namespace f4m_142acdd30
 
 // @f4 0x142acdf50
 // `dynamic initializer for 'g_MainMenuFactory''   mainmenu.cpp:85
@@ -1946,61 +1823,6 @@ void nsMainMenu_init_strMainMenuMusicFilename()
 }
 }   // namespace f4m_142ace220
 
-// @f4 0x142bf4810
-// `dynamic atexit destructor for 'MainMenu::LaunchDurangoUserSignIn''
-namespace f4m_142bf4820 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char MainMenu_LaunchDurangoUserSignIn;
-void BSFixedString_dtor(void *object);
-
-void destroy_LaunchDurangoUserSignIn() { BSFixedString_dtor(&MainMenu_LaunchDurangoUserSignIn); }
-}   // namespace f4m_142bf4820
-
-// @f4 0x142bf4820
-// `dynamic atexit destructor for 'MainMenu::LoadSaveListFinishedFS''
-namespace f4m_142bf4830 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char MainMenu_LoadSaveListFinishedFS;
-void BSFixedString_dtor(void *object);
-
-void destroy_LoadSaveListFinishedFS() { BSFixedString_dtor(&MainMenu_LoadSaveListFinishedFS); }
-}   // namespace f4m_142bf4830
-
-// @f4 0x142bf4860
-// `dynamic atexit destructor for 'MainMenu::RefreshUserNameAndIconFS''
-namespace f4m_142bf4870 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char MainMenu_RefreshUserNameAndIconFS;
-void BSFixedString_dtor(void *object);
-
-void destroy_RefreshUserNameAndIconFS() { BSFixedString_dtor(&MainMenu_RefreshUserNameAndIconFS); }
-}   // namespace f4m_142bf4870
-
-// @f4 0x142bf4870
-// `dynamic atexit destructor for 'MainMenu::UserSignEventFS''
-namespace f4m_142bf4880 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char MainMenu_UserSignEventFS;
-void BSFixedString_dtor(void *object);
-
-void destroy_UserSignEventFS() { BSFixedString_dtor(&MainMenu_UserSignEventFS); }
-}   // namespace f4m_142bf4880
-
-// @f4 0x142bf4880
-// `dynamic atexit destructor for 'MainMenu::ValidateUserFinishedFS''
-namespace f4m_142bf4890 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char MainMenu_ValidateUserFinishedFS;
-void BSFixedString_dtor(void *object);
-
-void destroy_ValidateUserFinishedFS() { BSFixedString_dtor(&MainMenu_ValidateUserFinishedFS); }
-}   // namespace f4m_142bf4890
-
 // @f4 0x142bf4890
 // LoginFunctions::`dynamic atexit destructor for 'LoginObj''
 namespace f4m_142bf48a0 {
@@ -2040,64 +1862,6 @@ void LoginFunctions_destroy_ManagerObj()
     DAT_145adc110 = 0;
 }
 }   // namespace f4m_142bf48f0
-
-// @f4 0x142bf4930
-// LoginFunctions::`dynamic atexit destructor for '_DocsAcceptedA''
-namespace f4m_142bf4940 {
-// A global array: the heap block, then the count.  src: modding community (BSTArray layout)
-struct GlobalArray {
-    BSTArrayHeapAllocator heap;
-    BSTArrayBase base;
-};
-
-extern GlobalArray LoginFunctions_DocsAcceptedA;
-void BSTArray_DestructItems(GlobalArray* array, uint32_t first, uint32_t count);
-// The array halves' destructors.  src: BSTArray.h note
-void BSTArrayBase_dtor(BSTArrayBase* base);
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// Exit: destroys the elements, frees the block and tears the array down.
-void LoginFunctions_destroy_DocsAcceptedA()
-{
-    if (LoginFunctions_DocsAcceptedA.heap.data) {
-        BSTArray_DestructItems(&LoginFunctions_DocsAcceptedA, 0, LoginFunctions_DocsAcceptedA.base.size);
-        LoginFunctions_DocsAcceptedA.heap.Deallocate();
-        LoginFunctions_DocsAcceptedA.base.size = 0;
-    }
-    BSTArrayBase_dtor(&LoginFunctions_DocsAcceptedA.base);
-    BSTArrayHeapAllocator_dtor(&LoginFunctions_DocsAcceptedA.heap);
-}
-}   // namespace f4m_142bf4940
-
-// @f4 0x142bf4990
-// LoginFunctions::`dynamic atexit destructor for '_LegalDocsA''
-namespace f4m_142bf49a0 {
-extern BSTArrayHeapAllocator LoginFunctions_LegalDocsA;
-extern BSTArrayBase DAT_145adc158;
-void BSPlatform_BSLegalDocument_dtor(void* item);
-void BSTArrayBase_dtor(BSTArrayBase* base);
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// Destroys the global array at 0x145adc148: its items (BSPlatform_BSLegalDocument_dtor), its block, then the base and allocator.
-void LoginFunctions_destroy_LegalDocsA()
-{
-    char* item = static_cast<char*>(LoginFunctions_LegalDocsA.data);
-    if (item) {
-        uint32_t count = DAT_145adc158.size;
-        if (count) {
-            size_t n = count;
-            do {
-                BSPlatform_BSLegalDocument_dtor(item);
-                item += 0x40;
-            } while (--n);
-        }
-        LoginFunctions_LegalDocsA.Deallocate();
-        DAT_145adc158.size = 0;
-    }
-    BSTArrayBase_dtor(&DAT_145adc158);
-    BSTArrayHeapAllocator_dtor(&LoginFunctions_LegalDocsA);
-}
-}   // namespace f4m_142bf49a0
 
 // @f4 0x142bf4c80
 // LoginFunctions::`dynamic atexit destructor for 'strDefaultEmail''

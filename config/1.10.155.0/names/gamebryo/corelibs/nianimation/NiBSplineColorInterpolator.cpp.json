@@ -25,7 +25,6 @@
 "4": {
 "?NiBSplineColorInterpolator_GetDegree@NiBSplineColorInterpolator@f4m_141c36890@@QEBAIG@Z": "?GetDegree@NiBSplineColorInterpolator@@UEBAIG@Z",
 "?NiBSplineColorInterpolator_GetDimension@NiBSplineColorInterpolator@f4m_141c36870@@QEBAIG@Z": "?GetDimension@NiBSplineColorInterpolator@@UEBAIG@Z",
-"?NiBSplineColorInterpolator_SetPoseValue@Stand141c36810@f4m_141c36810@@QEAAXAEBURect141c36810@2@@Z": "?SetPoseValue@NiBSplineColorInterpolator@@QEAAXAEAVNiColorA@@@Z",
 "?NiBSplineColorInterpolator_ms_RTTI@f4m_142af1610@@3UTypeRegistration@1@A": "?ms_RTTI@NiBSplineColorInterpolator@@2VNiRTTI@@B",
 "?NiBSplineInterpolator_ms_RTTI@f4m_142af1610@@3UTypeInfo@1@A": "?ms_RTTI@NiBSplineInterpolator@@2VNiRTTI@@B",
 "?NiRTTI_ctor@f4m_142af1610@@YAXPEAUTypeRegistration@1@PEBDPEAUTypeInfo@1@@Z": "??0NiRTTI@@QEAA@PEBDPEBV0@@Z",

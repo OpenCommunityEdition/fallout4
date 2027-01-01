@@ -1,12 +1,18 @@
+#include <math.h>
+#include <string.h>
+#include "bscore/bsreadwritelock.h"
 #include "bscore/bssafesleep.h"
 #include "bscore/memorycontexttracker.h"
 #include "bscore/memorydefs.h"
+#include "bscore/memorymanager.h"
 #include "bsgraphics/bsgraphicsrenderer.h"
 #include "bsgraphics/bsgraphicsrendertargetmanager.h"
 #include "bsgraphics/bsgraphicsstate.h"
+#include "bsgraphics/bsgraphicstypes.h"
 #include "bsmain/bstexturedb.h"
 #include "bsresource/bsresourceentrydb.h"
 #include "bsresource/bsresourceutil.h"
+#include "bsshader/bsshadermanager.h"
 #include "bsshader/imagespacedata.h"
 #include "bsshader/imagespaceeffect.h"
 #include "bsshader/imagespaceeffectambientocclusion.h"
@@ -24,6 +30,7 @@
 #include "bsshader/imagespaceeffectmodmenu.h"
 #include "bsshader/imagespaceeffectmotionblur.h"
 #include "bsshader/imagespaceeffectnoise.h"
+#include "bsshader/imagespaceeffectparam.h"
 #include "bsshader/imagespaceeffectpipboyscreen.h"
 #include "bsshader/imagespaceeffectradialblur.h"
 #include "bsshader/imagespaceeffectrainsplash.h"
@@ -37,6 +44,9 @@
 #include "bsshader/imagespaceeffectvls.h"
 #include "bsshader/imagespaceeffectwaterdisplacement.h"
 #include "bsshader/imagespacemanager.h"
+#include "bsshader/imagespaceshaderparam.h"
+#include "bsshader/imagespacetexture.h"
+#include "bsshader/shaders/bsimagespaceshader.h"
 #include "bsshader/shaders/bsimagespaceshaderalphablend.h"
 #include "bsshader/shaders/bsimagespaceshaderambientocclusion.h"
 #include "bsshader/shaders/bsimagespaceshaderambientocclusionblur.h"
@@ -83,14 +93,32 @@
 #include "bsshader/shaders/bsimagespaceshadervatstarget.h"
 #include "bsshader/shaders/bsimagespaceshadervls.h"
 #include "bsshader/shaders/bsimagespaceshaderwaterdisplacement.h"
+#include "bssystem/bsfixedstring.h"
+#include "gamebryo/corelibs/nimain/bsdynamictrishape.h"
 #include "gamebryo/corelibs/nimain/bsresourcenibinarystream.h"
 #include "gamebryo/corelibs/nimain/bstrishape.h"
+#include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/nibound.h"
+#include "gamebryo/corelibs/nimain/nicamera.h"
+#include "gamebryo/corelibs/nimain/nicolor.h"
+#include "gamebryo/corelibs/nimain/nimath.h"
+#include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nipoint2.h"
+#include "gamebryo/corelibs/nimain/nipoint3.h"
+#include "gamebryo/corelibs/nimain/nirect.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nitarray.h"
+#include "gamebryo/corelibs/nimain/nitcollection.h"
 #include "gamebryo/corelibs/nimain/nitexture.h"
+#include "gamebryo/corelibs/nimain/nitransform.h"
 
+#undef BS_FILE
+#define BS_FILE "g:\\_f4\\code\\gamesln\\bsshader\\ImageSpaceShaderParam.h"
+#undef BS_FILE
+#define BS_FILE "ImageSpaceManager.cpp"
+namespace BSGraphics { extern BSGraphics::RenderTargetManager gRenderTargetManager; }
+namespace DirectX { namespace PackedVector { unsigned short XMConvertFloatToHalf(float Value); } }
+namespace { extern ImageSpaceData PushedData; }
 namespace BSGraphics { extern RenderTargetManager gRenderTargetManager; }
 extern MEM_CONTEXT etMemContextS;
 typedef BSResource::EntryDB<BSTextureDB::DBTraits> TextureDB;
@@ -99,6 +127,45 @@ ErrorCode GetOrCreateStream(const char *apNameText, BSTSmartPointer<Stream> &ars
 }
 namespace BSGraphics {
 extern Renderer gRenderer;
+}
+
+ImageSpaceBaseData ImageSpaceManager::kInitBaseData;
+BSReadWriteLock ImageSpaceManager::kBaseDataLock;
+
+ImageSpaceManager::~ImageSpaceManager() {
+    Shutdown();
+}
+
+void ImageSpaceManager::Initialize() {
+    AutoMemContext tempMemContext(MC_RENDER_IMAGESPACE, true, BS_FILE, 171);
+    if (!bIsReady) {
+        InitEffects();
+        InitGeometry();
+        bIsReady = true;
+        for (int i = 0; i < 72; ++i) {
+            ImageSpaceEffect *peffect = pEffectList.GetAt(i);
+            if (peffect)
+                peffect->Setup(this, 0);
+        }
+        {
+            AutoMemContext freeContext(MC_RENDER_IMAGESPACE, true, BS_FILE, 40);
+            delete[] BSImagespaceShader::DefaultParam.pfVertexConstantGroup;
+            delete[] BSImagespaceShader::DefaultParam.pfPixelConstantGroup;
+        }
+        kRefractionTint.Set(0.0f, 0.0f, 0.0f, 0.3f);
+        BSmemset(&kInitBaseData, 0, 88);
+        kInitBaseData.fHDRDataA[6] = 1.0f;
+        pBaseData = &kInitBaseData;
+        ResetToBaseData();
+        for (int j = 0; j < 4; ++j) {
+            LUTData.pTextureA[j] = 0;
+            LUTData.fWeightA[j] = 0.0f;
+        }
+        iMainTarget = 1;
+        iSwapTarget = 2;
+    } else {
+        return;
+    }
 }
 
 void ImageSpaceManager::InitEffects() {
@@ -377,6 +444,25 @@ void ImageSpaceManager::InitEffects() {
     AddEffect(EFFECT_SHADER_ISBrightPassBlur15_V_270_CS, new BSImagespaceShaderBrightPassBlurY15_270CS);
 }
 
+void ImageSpaceManager::UpdateDynamicGeometry() {
+    AutoMemContext tempMemContext(MC_RENDER_IMAGESPACE, true, BS_FILE, 618);
+    BSDynamicTriShape *dynShape = spDynamicScreenTriShape->IsDynamicTriShape();
+    void *result = dynShape->LockDynamicData();
+    static_cast<ImageSpaceManager *>(result)->ScissorRect.m_left = 0;
+    static_cast<unsigned short *>(result)[2] = 0;
+    unsigned short uiValue = DirectX::PackedVector::XMConvertFloatToHalf(BSGraphics::gRenderTargetManager.QGetDynamicHeightRatio() * 2.0f);
+    static_cast<unsigned short *>(result)[3] = uiValue;
+    unsigned short otherResult = DirectX::PackedVector::XMConvertFloatToHalf(BSGraphics::gRenderTargetManager.QGetDynamicWidthRatio() * 2.0f);
+    static_cast<unsigned short *>(result)[5] = 0;
+    static_cast<unsigned short *>(result)[4] = otherResult;
+    dynShape->UnlockDynamicData();
+}
+
+BSTriShape *ImageSpaceManager::CreatePartialScreenGeometry(unsigned int auiPixelsX, unsigned int auiPixelsY) {
+    return CreatePartialScreenGeometry(static_cast<float>(auiPixelsX) / BSGraphics::gRenderTargetManager.QRenderTargetTextureWidth(0),
+        static_cast<float>(auiPixelsY) / BSGraphics::gRenderTargetManager.QRenderTargetTextureHeight(0));
+}
+
 BSResource::ErrorCode ImageSpaceManager::GetOrCreateLUTDataTexture(NiPointer<NiTexture> &arspOutTexture, const BSFixedString &arFilename) {
     BSTextureDB::NameContext ctx(arFilename);
     BSResource::ID id(ctx.QName());
@@ -415,6 +501,20 @@ BSResource::ErrorCode ImageSpaceManager::GetOrCreateLUTDataTexture(NiPointer<NiT
     return ec;
 }
 
+void ImageSpaceManager::Shutdown() {
+    if (bIsReady) {
+        ShutdownEffects();
+        ShutdownGeometry();
+        BSImagespaceShader::DefaultParam.ClearConstantGroup();
+        ImageSpaceEffectHUDGlass::KillSDM();
+        bIsReady = false;
+        ImageSpaceBaseData *ptr = pConsoleBaseData;
+        MemoryManager::Instance().Deallocate(ptr);
+    } else {
+        return;
+    }
+}
+
 void ImageSpaceManager::ShutdownGeometry() {
     spScreenTriShape = 0;
     spPartialScreenTriShape = 0;
@@ -423,6 +523,13 @@ void ImageSpaceManager::ShutdownGeometry() {
 
 void ImageSpaceManager::AddEffect(ImageSpaceManager::ImageSpaceEffectEnum aiIndex, ImageSpaceEffect *apEffect) {
     pEffectList.SetAt(aiIndex, apEffect);
+}
+
+bool ImageSpaceManager::IsEffectActive(ImageSpaceManager::ImageSpaceEffectEnum aiEffect) const {
+    ImageSpaceEffect *peffect = pEffectList.GetAt(aiEffect);
+    if (peffect)
+        return peffect->IsActive();
+    return false;
 }
 
 void ImageSpaceManager::PrepareEndOfFrameEffects() {
@@ -436,6 +543,21 @@ void ImageSpaceManager::PrepareEndOfFrameEffects() {
     }
 }
 
+void ImageSpaceManager::PrepareEffectRange(int aiFirst, int aiLast) {
+    iLastEffect = EFFECT_NONE;
+    iActiveEffectsCount = 0;
+    if (aiFirst <= aiLast) {
+        int i = aiFirst;
+        do {
+            ImageSpaceEffect *peffect = pEffectList.GetAt(i);
+            if (peffect && peffect->IsActive()) {
+                ++iActiveEffectsCount;
+                iLastEffect = static_cast<ImageSpaceEffectEnum>(i);
+            }
+        } while (++i <= aiLast);
+    }
+}
+
 void ImageSpaceManager::RenderEndOfFrameEffects(int aiSourceTarget, int aiDestTarget) {
     RenderEffectRange(0, 21, aiSourceTarget, aiDestTarget);
 }
@@ -443,6 +565,53 @@ void ImageSpaceManager::RenderEndOfFrameEffects(int aiSourceTarget, int aiDestTa
 void ImageSpaceManager::Gamma(int auiSrc, int auiDst, bool abResizeToFullResolution) {
     AutoMemContext memContext(MC_RENDER_IMAGESPACE, true, __FILE__, __LINE__);
     pInstance->RenderEffect(pInstance->pEffectList.QBase()[abResizeToFullResolution ? 16 : 14], auiSrc, auiDst, 0);
+}
+
+void ImageSpaceManager::RenderEffect(ImageSpaceManager::ImageSpaceEffectEnum aiEffect, int aiSourceTarget, int aiDestTarget,
+    ImageSpaceEffectParam *apParam) {
+    AutoMemContext tempMemContext(MC_RENDER_IMAGESPACE, true, BS_FILE, 1094);
+    RenderEffect(pEffectList.GetAt(aiEffect), aiSourceTarget, aiDestTarget, apParam);
+}
+
+void ImageSpaceManager::RenderEffect(ImageSpaceEffect *apEffect, int aiSourceTarget, int aiDestTarget, ImageSpaceEffectParam *apParam) {
+    AutoMemContext tempMemContext(MC_RENDER_IMAGESPACE, true, BS_FILE, 1141);
+    ImageSpaceTexture src;
+    ImageSpaceTexture dest;
+    src.SetTextureRenderTarget(aiSourceTarget);
+    dest.SetTextureRenderTarget(aiDestTarget);
+    if (apEffect) {
+        apEffect->SetTexture(0, &dest, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
+        apEffect->SetTexture(1, &src, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
+        NiPointer<BSTriShape> *geom = bEnablePartialRender ? &spPartialScreenTriShape : apEffect->UseDynamicResolution()
+            && BSGraphics::gRenderTargetManager.GetUseDynamicResolutionViewportAsDefaultViewport() ? &spDynamicScreenTriShape : &spScreenTriShape;
+        apEffect->Render(*geom, apParam);
+        apEffect->SetTexture(0, 0, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
+        apEffect->SetTexture(1, 0, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
+    }
+}
+
+void ImageSpaceManager::RenderEffect(ImageSpaceManager::ImageSpaceEffectEnum aiEffect, NiTexture *apSourceBuffer, int aiDestTarget,
+    ImageSpaceEffectParam *apParam) {
+    AutoMemContext tempMemContext(MC_RENDER_IMAGESPACE, true, BS_FILE, 1175);
+    RenderEffect(pEffectList.GetAt(aiEffect), apSourceBuffer, aiDestTarget, apParam);
+}
+
+void ImageSpaceManager::RenderEffect(ImageSpaceEffect *apEffect, NiTexture *apSourceBuffer, int aiDestTarget,
+    ImageSpaceEffectParam *apParam) {
+    AutoMemContext tempMemContext(MC_RENDER_IMAGESPACE, true, BS_FILE, 1241);
+    ImageSpaceTexture src;
+    ImageSpaceTexture dest;
+    src.SetTexture(apSourceBuffer);
+    dest.SetTextureRenderTarget(aiDestTarget);
+    if (apEffect) {
+        apEffect->SetTexture(0, &dest, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
+        apEffect->SetTexture(1, &src, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
+        NiPointer<BSTriShape> *selected = bEnablePartialRender ? &spPartialScreenTriShape : apEffect->UseDynamicResolution()
+            && BSGraphics::gRenderTargetManager.GetUseDynamicResolutionViewportAsDefaultViewport() ? &spDynamicScreenTriShape : &spScreenTriShape;
+        apEffect->Render(*selected, apParam);
+        apEffect->SetTexture(0, 0, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
+        apEffect->SetTexture(1, 0, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
+    }
 }
 
 void ImageSpaceManager::SetBaseData(const ImageSpaceBaseData *apBaseData) {
@@ -454,12 +623,51 @@ void ImageSpaceManager::SetLUTData(const ImageSpaceLUTData *apLUTData) {
         UpdateLUTData(LUTData, *apLUTData);
 }
 
+void ImageSpaceManager::SetOverrideLUTData(const ImageSpaceLUTData *apLUTData) {
+    if (apLUTData) {
+        if (!pOverrideLUTData) {
+            pOverrideLUTData = new ImageSpaceLUTData;
+            for (unsigned int i = 0; i < 4; ++i) {
+                pOverrideLUTData->fWeightA[i] = apLUTData->fWeightA[i];
+                pOverrideLUTData->pFilenameA[i] = apLUTData->pFilenameA[i];
+                if (apLUTData->pFilenameA[i].QLength()) {
+                    GetOrCreateLUTDataTexture(pOverrideLUTData->spTextureA[i], apLUTData->pFilenameA[i]);
+                    pOverrideLUTData->pTextureA[i] = pOverrideLUTData->spTextureA[i]->QRendererTexture();
+                } else {
+                    pOverrideLUTData->pTextureA[i] = BSGraphics::gState.pDefaultImagespaceLUT;
+                }
+            }
+        } else {
+            UpdateLUTData(*pOverrideLUTData, *apLUTData);
+        }
+    } else {
+        delete pOverrideLUTData;
+        pOverrideLUTData = 0;
+    }
+}
+
 void ImageSpaceManager::SetOverrideBaseData(const ImageSpaceBaseData *apBaseData) {
     pOverRideBaseData = apBaseData;
 }
 
 void ImageSpaceManager::SetUnderwaterBaseData(const ImageSpaceBaseData *apBaseData) {
     pUnderwaterBaseData = apBaseData;
+}
+
+namespace {
+
+ImageSpaceData PushedData;
+
+}  // namespace
+
+void ImageSpaceManager::PushEOFData() {
+    BSmemcpy(&PushedData, 176, &kCurrentEOFData, 176);
+}
+
+void ImageSpaceManager::RestoreEOFData() {
+    BSmemcpy(&kCurrentEOFData, 176, &PushedData, 176);
+    if (kCurrentEOFData.kModData.fDataA[13] > 0.0f)
+        UseBokehDepthOfField = true;
 }
 
 void ImageSpaceManager::ApplyModifier(const ImageSpaceBaseData &aMult, const ImageSpaceBaseData &aAdd, const ImageSpaceModData &aModData,
@@ -485,6 +693,18 @@ void ImageSpaceManager::FinishApplyModifiers() {
 void ImageSpaceManager::GetRadialBlurCenterFromWorldBound(const NiBound &aWorldBound, NiPoint2 &aCenter) {
     float fValue;
     ImageSpaceEffectRadialBlur::GetBoundParams(aWorldBound, aCenter, fValue);
+}
+
+void ImageSpaceManager::GetDepthOfFieldParamsFromWorldBound(const NiBound &aWorldBound, NiPoint2 &aParams) {
+    NiPoint3 lookat = aWorldBound.m_kCenter;
+    NiPoint3 c = BSShaderManager::spCamera->GetWorldLocation();
+    float dy = lookat.y - c.y;
+    float dx = lookat.x - c.x;
+    float dz = lookat.z - c.z;
+    float sum = dy * dy;
+    sum += dx * dx;
+    sum += dz * dz;
+    aParams.x = NiSqrt(sum);
 }
 
 const NiPointer<BSTriShape> &ImageSpaceManager::SelectScreenShape(ImageSpaceEffect *apEffect) const {

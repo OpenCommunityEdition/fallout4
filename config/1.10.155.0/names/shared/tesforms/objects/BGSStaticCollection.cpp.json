@@ -179,10 +179,6 @@
 "?etMemContextS@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A",
 "?lambda_e6d70c67_op_call@f4m_1402fe090@@YAHPEBUCollisionLayerClosure@1@W4COL_LAYER@1@@Z": "<lambda_e6d70c674457c8c8950a90ff3fb17e47>::operator()"
 },
-"8": {
-"?BSResource_EntryDB_DemandUserCreate@@YA_NPEAV?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@AEAV?$RHandleType@V?$Entry@V?$NiPointer@VNiNode@@@@UCArgs@?$EntryDBTraits@UDBTraits@BSModelDB@@V?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@@BSResource@@@BSResource@@V?$EntryDB@UDBTraits@BSModelDB@@@2@@2@AEAUModelCreateParams@@@Z": "??$DemandUserCreate@V<lambda_fc72efbd854bd25c192f1686e44bde2e>@@@?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@QEAA_NAEBV?$RHandleType@V?$Entry@V?$NiPointer@VNiNode@@@@UCArgs@?$EntryDBTraits@UDBTraits@BSModelDB@@V?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@@BSResource@@@BSResource@@V?$EntryDB@UDBTraits@BSModelDB@@@2@@1@AEBV<lambda_fc72efbd854bd25c192f1686e44bde2e>@@@Z",
-"?DAT_1458cd0a0@@3PEAV?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@EA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@V?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@U?$BSTSingletonSDMOpStaticBuffer@V?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@@@@@@@CAAEAPEAV?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@XZ@4PEAV34@EA"
-},
 "10": {
 "??Rlambda_f59c794cfdc9024edeac6cb1065b3371@@QEBAHPEAVTESBoundObject@@PEAV?$BSSimpleList@UREF_COL_DATA@BGSStaticCollection@@@@@Z": "<lambda_f59c794cfdc9024edeac6cb1065b3371>::operator()",
 "?AddUninitialized@BSTArrayBase@@QEAAIAEAUIAllocatorFunctor@1@II@Z": "?AddUninitialized@BSTArrayBase@@QEAAIAEBUIAllocatorFunctor@1@II@Z",
@@ -421,7 +417,6 @@
 "?lambda_9ad1a97a@f4m_140300460@@YAPEAVBSXFlags@1@XZ": "<lambda_9ad1a97a0c4faad282cdecf6baae3342>::<helper_func_cdecl>",
 "?lambda_9ad1a97a_op_call@f4m_140300400@@YAPEAVBSXFlags@1@XZ": "<lambda_9ad1a97a0c4faad282cdecf6baae3342>::operator()",
 "?lambda_cbeb122f_op_call@f4m_1402ffcc0@@YAI_K0@Z": "<lambda_cbeb122faefbafc6a4e812a6704c41a2>::operator()",
-"?lambda_fc72efbd_op_call@f4m_1402fea50@@YAXPEAULookupSource@1@PEAUNiPointer@1@@Z": "<lambda_fc72efbd854bd25c192f1686e44bde2e>::operator()",
 "?sStaticCollFactory_f@f4m_1429c2850@@3PEAXEA": "sStaticCollFactory",
 "BGSStaticCollection_Build3D": "?Build3D@BGSStaticCollection@@IEBAPEAVBSFadeNode@@_N0@Z",
 "BGSStaticCollection_REF_COL_DATA_op_differs": "??9REF_COL_DATA@BGSStaticCollection@@QEBA_NAEBU01@@Z",

@@ -4601,33 +4601,6 @@ void CombatRayCastPath::ClearPath()
 }
 }   // namespace f4m_1411eb700
 
-// @f4 0x1411ebac0
-// BSVirtualPathingNode::GetActionAtNode   bsvirtualpathingnode.h:149
-namespace f4m_1411ebad0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint8_t unk30;
-};
-
-void* BSVirtualPathingNode_GetActionAtNode(UnkObject* self) {
-    return &self->unk30;
-}
-}   // namespace f4m_1411ebad0
-
-// @f4 0x1411ebb70
-// BSVirtualPathingNode::GetLocation   bsvirtualpathingnode.h:121
-namespace f4m_1411ebb80 {
-void* BSVirtualPathingNode_GetLocation(void* value)
-{
-    return value;
-}
-}   // namespace f4m_1411ebb80
-
 // @f4 0x1411ebd00
 // BSPathManager::QUpdateTimeRemaining   bspathmanager.h:179
 namespace f4m_1411ebd10 {

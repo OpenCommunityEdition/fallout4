@@ -1152,6 +1152,8 @@ template unsigned int BSTArray<BSTTuple<CombatNavmeshSearchNode, BSFastNavmeshEd
 template unsigned int BSTArray<CombatDelegateBase, BSTSmallArrayHeapAllocator<48>>::AddUninitialized();
 template unsigned int BSTArray<CombatNavmeshSearchNode, BSTArrayHeapAllocator>::AddUninitialized();
 template unsigned int BSTArray<CombatProblematicTargets::Target, BSTArrayHeapAllocator>::AddUninitialized();
+template struct Emit<void (CombatState::*)(const BGSWorldLocation &, float), &CombatState::AddUnreachableTarget>;
+template struct Emit<void (CombatState::*)(Actor *, const BGSWorldLocation &, float), &CombatState::AddUnreachableTarget>;
 template void BSTBTreePolicy<unsigned __int64, AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle> *, AStarSearch<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle, 3>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>::EntryAccum::AdoptNodeEntry(BSTBTreePolicy<unsigned __int64, AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle> *, AStarSearch<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle, 3>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>::Node *, unsigned int);
 template AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle> * BSTObjectArena<AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle>, BSTObjectArenaHeapAlloc, 512>::Allocate();
 template BSTScatterTableEntry<unsigned int, BSTSmallArray<CombatDelegateBase, 2> *, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSTSmallArray<CombatDelegateBase, 2> *, ::BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
@@ -1547,6 +1549,7 @@ template bool BSTArray<BSFastNavmeshEdgeHandle, BSTArrayHeapAllocator>::InsertUn
 template bool BSTArray<CombatNavmeshSearchNode, BSTArrayHeapAllocator>::InsertUninitialized(unsigned int);
 template bool CombatNavmeshSearchT<CombatPathingGoalPolicyWithdraw, CombatPathingSearchPolicyTunnel<CombatPathingSearchPolicyWithdraw>>::IsGoalNode(AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle> const *);
 template bool CombatNavmeshSearchT<CombatPathingGoalPolicyWithdraw, CombatPathingSearchPolicyWithdraw>::IsGoalNode(AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle> const *);
+template struct Emit<bool (CombatState::*)(Actor *) const, &CombatState::IsTargetUnreachable>;
 template void CombatBehaviorChildSelector<RandomChanceChildSelector>::LoadGame(BGSLoadFormBuffer *);
 template void CombatBehaviorDynamicSelector<ConditionalChildSelector>::LoadGame(BGSLoadFormBuffer *);
 template void CombatBehaviorFallbackSelector<NextChildSelector>::LoadGame(BGSLoadFormBuffer *);
@@ -1654,6 +1657,7 @@ template bool AStarSearch<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle, 3>::
 template unsigned int BSTHashMapBase<BSTHashMapTraits<unsigned int, BSTTuple<unsigned char, bool>, BSTDefaultScatterTable<unsigned int, BSTTuple<unsigned char, bool>>>>::QSize() const;
 template unsigned int BSTScatterTableBase<BSTScatterTableTraits<unsigned int, BSTTuple<unsigned char, bool>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSTTuple<unsigned char, bool>, ::BSTScatterTableDefaultKVStorage>>, 8>>::QSizeImpl() const;
 template AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle> * AStarSearch<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle, 3>::QStartNode();
+template struct Emit<bool (CombatState::*)() const, &CombatState::QTargetKnown>;
 template BSTScatterTableEntry<unsigned int, IBSTCreator<CombatObjectBase> const *, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, IBSTCreator<CombatObjectBase> const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTStaticHashMapBase<unsigned int, IBSTCreator<CombatObjectBase> const *, 512, ::BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<unsigned int, IBSTCreator<CombatObjectBase> const *, ::BSTScatterTableDefaultKVStorage>>, 512>>::QTerminatorAddr();
 template BSTScatterTableEntry<unsigned int, BSTTuple<unsigned char, bool>, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, BSTTuple<unsigned char, bool>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSTTuple<unsigned char, bool>, ::BSTScatterTableDefaultKVStorage>>, 8>>::QTerminatorAddr();
 template bool CombatPathingSearchPolicyTunnel<CombatPathingSearchPolicyCharge>::QTunneled() const;
@@ -1916,10 +1920,6 @@ template BSTArrayConstIterator<BSFastNavmeshTriLocation> BSTArray<BSFastNavmeshT
 template BSTArrayIterator<CombatDelegateBase> BSTArray<CombatDelegateBase, BSTSmallArrayHeapAllocator<48>>::end();
 template BSTArrayConstIterator<CombatMathUtilities::GenericShape> BSTArray<CombatMathUtilities::GenericShape, BSTSmallArrayHeapAllocator<320>>::end() const;
 template BSTArrayIterator<CombatProblematicTargets::Target> BSTArray<CombatProblematicTargets::Target, BSTArrayHeapAllocator>::end();
-template struct Emit<void (CombatState::*)(const BGSWorldLocation &, float), &CombatState::AddUnreachableTarget>;
-template struct Emit<void (CombatState::*)(Actor *, const BGSWorldLocation &, float), &CombatState::AddUnreachableTarget>;
-template struct Emit<bool (CombatState::*)(Actor *) const, &CombatState::IsTargetUnreachable>;
-template struct Emit<bool (CombatState::*)() const, &CombatState::QTargetKnown>;
 
 #ifdef BETAVERSION
 template bool BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, IBSTCreator<CombatObjectBase> const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTStaticHashMapBase<unsigned int, IBSTCreator<CombatObjectBase> const *, 512, ::BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<unsigned int, IBSTCreator<CombatObjectBase> const *, ::BSTScatterTableDefaultKVStorage>>, 512>>::GetAt<IBSTCreator<CombatObjectBase> const *>(BSTScatterTableEntry<unsigned int, IBSTCreator<CombatObjectBase> const *, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, unsigned int const &, IBSTCreator<CombatObjectBase> const *&) const;

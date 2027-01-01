@@ -12,6 +12,21 @@ hkImage::Descriptor::Descriptor(const hkImage::Descriptor &arDescriptor) : m_ima
 
 hkImage::~hkImage() {}
 
+int hkImage::getSizeOf(hkImage::DataType mode) {
+    switch (mode) {
+    case TYPE_UINT8:
+        return 1;
+    case TYPE_UINT16:
+        return 2;
+    case TYPE_UINT32:
+        return 4;
+    case TYPE_FLOAT32:
+        return 4;
+    default:
+        return -1;
+    }
+}
+
 void *hkDefaultImage::accessData() {
     return &m_data[0];
 }
@@ -22,4 +37,16 @@ void hkDefaultImage::getDescriptor(hkImage::Descriptor &arDescriptor) const {
 
 hkImage *hkImage::createImage(const hkImage::Descriptor &arDescriptor) {
     return new hkDefaultImage(arDescriptor);
+}
+
+bool hkImage::Descriptor::isInterleaved() const {
+    int n = m_channelInfos.getSize();
+    for (int i = n - 1; i >= 0; --i) {
+        unsigned int end = m_channelInfos[i].m_offset + m_channelInfos[i].m_pitch * m_imageHeight;
+        for (int j = n - 1; j >= 0; --j) {
+            if (static_cast<int>(m_channelInfos[j].m_offset) >= static_cast<int>(end))
+                return false;
+        }
+    }
+    return true;
 }

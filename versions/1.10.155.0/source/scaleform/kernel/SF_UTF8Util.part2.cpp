@@ -403,52 +403,6 @@ unsigned __int64 DecodeString(wchar_t* pbuff, char const* putf8str, __int64 byte
 }  // namespace Scaleform
 }   // namespace f4m_14211d2f0
 
-// @f4 0x14211d680
-// Scaleform::UTF8Util::EncodeChar   sf_utf8util.cpp:232
-namespace f4m_14211d690 {
-namespace Scaleform {
-namespace UTF8Util {
-
-void EncodeChar(char* pbuffer, intptr_t* pindex, uint32_t ucsCharacter);
-
-// src: reasoned name (the UTF-8 helpers of the Scaleform GFx library, UTF8Util)
-// appends the character as UTF-8 at *pindex and advances it; characters above 0x7FFFFFFF are skipped
-void EncodeChar(char* pbuffer, intptr_t* pindex, uint32_t ucsCharacter)
-{
-    if (ucsCharacter <= 0x7F) {
-        pbuffer[(*pindex)++] = (char)ucsCharacter;
-    } else if (ucsCharacter <= 0x7FF) {
-        pbuffer[(*pindex)++] = 0xC0 | (char)(ucsCharacter >> 6);
-        pbuffer[(*pindex)++] = 0x80 | (char)((ucsCharacter >> 0) & 0x3F);
-    } else if (ucsCharacter <= 0xFFFF) {
-        pbuffer[(*pindex)++] = 0xE0 | (char)(ucsCharacter >> 12);
-        pbuffer[(*pindex)++] = 0x80 | (char)((ucsCharacter >> 6) & 0x3F);
-        pbuffer[(*pindex)++] = 0x80 | (char)((ucsCharacter >> 0) & 0x3F);
-    } else if (ucsCharacter <= 0x1FFFFF) {
-        pbuffer[(*pindex)++] = 0xF0 | (char)(ucsCharacter >> 18);
-        pbuffer[(*pindex)++] = 0x80 | (char)((ucsCharacter >> 12) & 0x3F);
-        pbuffer[(*pindex)++] = 0x80 | (char)((ucsCharacter >> 6) & 0x3F);
-        pbuffer[(*pindex)++] = 0x80 | (char)((ucsCharacter >> 0) & 0x3F);
-    } else if (ucsCharacter <= 0x3FFFFFF) {
-        pbuffer[(*pindex)++] = 0xF8 | (char)(ucsCharacter >> 24);
-        pbuffer[(*pindex)++] = 0x80 | (char)((ucsCharacter >> 18) & 0x3F);
-        pbuffer[(*pindex)++] = 0x80 | (char)((ucsCharacter >> 12) & 0x3F);
-        pbuffer[(*pindex)++] = 0x80 | (char)((ucsCharacter >> 6) & 0x3F);
-        pbuffer[(*pindex)++] = 0x80 | (char)((ucsCharacter >> 0) & 0x3F);
-    } else if (ucsCharacter <= 0x7FFFFFFF) {
-        pbuffer[(*pindex)++] = 0xFC | (char)(ucsCharacter >> 30);
-        pbuffer[(*pindex)++] = 0x80 | (char)((ucsCharacter >> 24) & 0x3F);
-        pbuffer[(*pindex)++] = 0x80 | (char)((ucsCharacter >> 18) & 0x3F);
-        pbuffer[(*pindex)++] = 0x80 | (char)((ucsCharacter >> 12) & 0x3F);
-        pbuffer[(*pindex)++] = 0x80 | (char)((ucsCharacter >> 6) & 0x3F);
-        pbuffer[(*pindex)++] = 0x80 | (char)((ucsCharacter >> 0) & 0x3F);
-    }
-}
-
-}
-}
-}   // namespace f4m_14211d690
-
 // @f4 0x14211d790
 // Scaleform::UTF8Util::EncodeString   sf_utf8util.cpp:303
 namespace f4m_14211d7a0 {

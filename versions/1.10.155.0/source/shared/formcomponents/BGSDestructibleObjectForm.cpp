@@ -1,13 +1,25 @@
 #include <float.h>
 #include "bscore/bsassert.h"
+#include "bscore/bscriticalsection.h"
+#include "bscore/bstarray.h"
 #include "bscore/memorymanager.h"
 #include "bsmain/bspointerhandle.h"
 #include "bsmain/setting.h"
+#include "bssystem/bsfixedstring.h"
+#include "gamebryo/corelibs/nimain/niavobject.h"
+#include "gamebryo/corelibs/nimain/ninode.h"
+#include "gamebryo/corelibs/nimain/niobject.h"
+#include "gamebryo/corelibs/nimain/niobjectnet.h"
+#include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "gamebryo/corelibs/nimain/nitarray.h"
+#include "gamebryo/corelibs/nimain/nitcollection.h"
 #include "gamebryo/corelibs/nimain/nitmap.h"
+#include "shared/formcomponents/baseformcomponent.h"
 #include "shared/formcomponents/bgsdestructibleobjectform.h"
 #include "shared/formcomponents/bgsmodelmaterialswap.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesmodel.h"
+#include "shared/misc/globalfunc.h"
 #include "shared/misc/xgamesetting.h"
 #include "shared/tesforms/gameplay/bgsdamagetype.h"
 #include "shared/tesforms/objects/bgsexplosion.h"
@@ -22,6 +34,12 @@ DestructibleObjectData::~DestructibleObjectData() {
         delete pStagesArray[i];
     delete[] pStagesArray;
 }
+
+namespace Destructible {
+
+BSCriticalSection PreloadedModelLock;
+
+}  // namespace Destructible
 
 void DestructibleObjectMapManager::KillSDM() {
     Destructible::QDestructibleObjects().RemoveAll();
@@ -118,6 +136,18 @@ void BGSDestructibleObjectForm::DamageObject(TESObjectREFR *apRef, const ActorVa
     DamageObject(apRef, ffinalDamage, abSelfDamage);
 }
 
+void BGSDestructibleObjectForm::FindModelSwapNodes(NiAVObject *apRoot, BSTArray<NiNode *> &arNodeArray) {
+    if (!apRoot)
+        return;
+    NiNode *pnode = apRoot->IsNode();
+    if (pnode && pnode->GetName() != FixedStrings::strRefAttachNode) {
+        if (pnode->GetName().QString() && pnode->GetName() == FixedStrings::strModelSwapNode)
+            arNodeArray.Add(pnode);
+        for (unsigned int i = 0; i < pnode->GetArrayCount(); ++i)
+            FindModelSwapNodes(pnode->GetAt(i), arNodeArray);
+    }
+}
+
 bool BGSDestructibleObjectForm::IsDangerousObject(TESForm *apForm) {
     BGSDestructibleObjectForm *pdestructionForm = GetDestructionForm(apForm);
     if (pdestructionForm && pdestructionForm->GetData()) {
@@ -158,6 +188,33 @@ float BGSDestructibleObjectForm::CalculateDangerousExplosionDamage(unsigned char
     return fdamage;
 }
 
+float BGSDestructibleObjectForm::CalculateDangerousExplosionTerminalTime(unsigned char acCurrentHealthPercentage,
+    float afRequiredRadius, float afRequiredDamage, BGSExplosion **apOutExplosion, bool *apOutIsObjectBeingDestroyed) {
+    float fterminalTime = 0.0f;
+    unsigned int uilastStageSelfDPS = 0;
+    float fcurrentHealth = static_cast<float>(pData->iHealth) * acCurrentHealthPercentage * 0.01f;
+    for (unsigned int i = 0; i < pData->cNumStages; ++i) {
+        DestructibleObjectStage *pstage = pData->pStagesArray[i];
+        if (pstage->cHealthPercentage < acCurrentHealthPercentage) {
+            if (!uilastStageSelfDPS)
+                break;
+            float fnewHealth = static_cast<float>(pData->iHealth) * pstage->cHealthPercentage * 0.01f;
+            fterminalTime += (fcurrentHealth - fnewHealth) / uilastStageSelfDPS;
+            fcurrentHealth = fnewHealth;
+            if (apOutIsObjectBeingDestroyed && !*apOutIsObjectBeingDestroyed)
+                *apOutIsObjectBeingDestroyed = (pstage->cFlags & 4) != 0;
+            BGSExplosion *pExplosion = pstage->pExplosion;
+            if (pExplosion && afRequiredRadius <= pExplosion->GetOuterRadius() && afRequiredDamage <= pExplosion->GetDamage()) {
+                if (apOutExplosion)
+                    *apOutExplosion = pExplosion;
+                return fterminalTime;
+            }
+        }
+        uilastStageSelfDPS = pstage->iSelfDamagePerSecond;
+    }
+    return -1.0f;
+}
+
 void BGSDestructibleObjectForm::ClearStages() {
     if (!pData)
         return;
@@ -191,6 +248,48 @@ void BGSDestructibleObjectForm::SortStages() {
             pData->pStagesArray[i] = pstage;
         }
     }
+}
+
+void BGSDestructibleObjectForm::AddStage(DestructibleObjectStage *apNewStage) {
+    unsigned char cnewStagesCount = pData->cNumStages + 1;
+    DestructibleObjectStage **pnewStages = AllocateStages(cnewStagesCount);
+    unsigned int uinewStageCounter = 0;
+    bool binserted = false;
+    for (unsigned int i = 0; i < pData->cNumStages; ++i) {
+        if (apNewStage->cHealthPercentage > pData->pStagesArray[i]->cHealthPercentage && !binserted) {
+            pnewStages[uinewStageCounter++] = apNewStage;
+            binserted = true;
+        }
+        pnewStages[uinewStageCounter++] = pData->pStagesArray[i];
+    }
+    if (!binserted)
+        pnewStages[uinewStageCounter] = apNewStage;
+    DestructibleObjectStage **oldItems = pData->pStagesArray;
+    delete[] oldItems;
+    pData->cNumStages = cnewStagesCount;
+    pData->pStagesArray = pnewStages;
+}
+
+void DestructibleObjectStage::Copy(DestructibleObjectStage *apCopy) {
+    if (!apCopy)
+        return;
+    cHealthPercentage = apCopy->cHealthPercentage;
+    iSelfDamagePerSecond = apCopy->iSelfDamagePerSecond;
+    cModelDamageStage = apCopy->cModelDamageStage;
+    cFlags = apCopy->cFlags;
+    pExplosion = apCopy->pExplosion;
+    pDebris = apCopy->pDebris;
+    iDebrisCount = apCopy->iDebrisCount;
+    if (pReplacementModel) {
+        delete pReplacementModel;
+        pReplacementModel = 0;
+    }
+    if (apCopy->pReplacementModel) {
+        BGSModelMaterialSwap *clone = new BGSModelMaterialSwap;
+        pReplacementModel = clone;
+        pReplacementModel->CopyComponent(apCopy->pReplacementModel);
+    }
+    cSequenceName = apCopy->cSequenceName;
 }
 
 void DestructibleObjectStage::CheckReplacementModel() {

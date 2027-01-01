@@ -6,54 +6,6 @@
 #include <intrin.h>
 #include <float.h>
 
-// @f4 0x141c25e60
-// NiVisController::CreateObject   niviscontroller.cpp:82
-namespace f4m_141c25e70 {
-extern "C" uint8_t DAT_1438cc980;
-extern "C" uint32_t DAT_1438cce00;
-extern "C" void* DAT_142e1e7c8[];
-extern "C" void MemoryManager_UpdateInitState(void* mgr, uint32_t* state);
-extern "C" void* MemoryManager_Allocate(void* mgr, size_t size, uint32_t align, bool zero);
-extern "C" void NiBoolInterpController_ctor(void* obj);
-extern "C" __declspec(thread) uint32_t etMemContextS;
-
-struct AutoTag_141c25e70 {
-    uint32_t prev;
-    AutoTag_141c25e70(uint32_t v) {
-        prev = etMemContextS;
-        etMemContextS = v;
-    }
-    ~AutoTag_141c25e70() {
-        etMemContextS = prev;
-    }
-};
-
-struct CreatedObj_141c25e70 {
-    void* vtbl;
-};
-
-static inline void* GetMemMgr_141c25e70() {
-    if (DAT_1438cce00 != 2) {
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-    }
-    return &DAT_1438cc980;
-}
-
-// Allocates and initializes a NiVisController instance under TLS tag 0x74.
-// src: reasoned name
-void* Create_NiVisController_141c25e70()
-{
-    AutoTag_141c25e70 guard(0x74);
-    CreatedObj_141c25e70* obj = (CreatedObj_141c25e70*)MemoryManager_Allocate(GetMemMgr_141c25e70(), 0x50, 0, false);
-    if (obj) {
-        NiBoolInterpController_ctor(obj);
-        obj->vtbl = DAT_142e1e7c8;
-        return obj;
-    }
-    return 0;
-}
-}   // namespace f4m_141c25e70
-
 // @f4 0x141c25f40
 // NiVisController::Update   niviscontroller.cpp:41
 namespace f4m_141c25f50 {

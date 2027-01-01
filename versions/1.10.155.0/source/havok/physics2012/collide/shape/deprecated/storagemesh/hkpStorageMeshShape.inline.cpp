@@ -1,6 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hkpStorageMeshShape.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) hkpStorageMeshShape;
+class __declspec(dllexport) hkpMeshShape;
 
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
@@ -66,3 +67,8 @@ template float * hkArray<float, hkContainerHeapAllocator>::expandBy(int);
 
 
 
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(hkpStorageMeshShape::SubpartStorage *p) { p->hkpStorageMeshShape::SubpartStorage::~SubpartStorage(); }
+#pragma inline_depth()

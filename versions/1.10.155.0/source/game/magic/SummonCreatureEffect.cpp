@@ -1,6 +1,7 @@
 #include "bscore/memorycontexttracker.h"
 #include "bscore/memorydefs.h"
 #include "bscore/memorymanager.h"
+#include "bsmain/bspointerhandle.h"
 #include "bssystem/bsfixedstring.h"
 #include "game/ai/actor.h"
 #include "game/magic/activeeffect.h"
@@ -13,6 +14,7 @@
 #include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nirtti.h"
+#include "shared/magic/effectarchetype.h"
 #include "shared/magic/effectitem.h"
 #include "shared/magic/magicitem.h"
 #include "shared/tempeffects/bstempeffect.h"
@@ -22,6 +24,8 @@
 #define BS_FILE "Magic\\SummonCreatureEffect.cpp"
 extern __declspec(thread) MEM_CONTEXT etMemContextS;
 extern BSFixedString PlaceActorTagC;
+
+BSFixedString PlaceActorTagC("PlaceActor");
 
 const NiRTTI *SummonPlacementEffect::GetRTTI() const {
     return &ms_RTTI;
@@ -41,6 +45,12 @@ bool SummonPlacementEffect::QAnimationComplete() const {
     return bAnimationComplete;
 }
 
+namespace {
+
+ConcreteTempEffectFactory<SummonPlacementEffect, 11> sDefaultSummonEffectFactory;
+
+}  // namespace
+
 SummonPlacementEffect::SummonPlacementEffect(NiPoint3 &arLocation, ActiveEffectReferenceEffectController &arController) :
                                              ReferenceEffect(arController), FixedLocation(arLocation), bAnimationComplete(false) {
     pArtObject = arController.GetHitEffectArt();
@@ -57,6 +67,23 @@ bool SummonPlacementEffect::Init() {
         return true;
     }
     return false;
+}
+
+namespace {
+
+ActiveEffectFactory::AutoAERegistrar summonCreatureRegistrar(EffectArchetypes::SUMMON_CREATURE, SummonCreatureEffect::Instantiate, 0,
+    ActiveEffect::CheckTargetActorsOnly);
+
+}  // namespace
+
+SummonCreatureEffect::SummonCreatureEffect(Actor *apCaster, MagicItem *apSpell, EffectItem *apEffect) : ActiveEffect(apCaster, apSpell,
+                                           apEffect) {
+    spSummonVisual = 0;
+    bPlacement = false;
+    bSummonStarted = false;
+    bSummonVisualPlaced = false;
+    AppearLocation = NiPoint3::ZERO;
+    AppearRotation = NiPoint3::ZERO;
 }
 
 SummonCreatureEffect::~SummonCreatureEffect() {

@@ -8,12 +8,12 @@ namespace hkcdStaticTree { class __declspec(dllexport) DynamicStorage5; }
 class __declspec(dllexport) hkBitField;
 struct __declspec(dllexport) hkResult;
 class __declspec(dllexport) hkpShapeContainer;
+class __declspec(dllexport) hkpSingleShapeContainer;
 class __declspec(dllexport) hkcdShape;
 class __declspec(dllexport) hkpBvCompressedMeshShape;
 class __declspec(dllexport) hkpBvTreeShape;
 class __declspec(dllexport) hkpShape;
 class __declspec(dllexport) hkpShapeBase;
-class __declspec(dllexport) hkpSingleShapeContainer;
 class __declspec(dllexport) hkBool;
 class __declspec(dllexport) hkSimdFloat32;
 class __declspec(dllexport) hkStringBuf;
@@ -22,10 +22,12 @@ struct __declspec(dllexport) hkContainerTempAllocator;
 class __declspec(dllexport) hkAabb;
 namespace hkcdStaticTree { struct __declspec(dllexport) Codec3Axis4; }
 namespace hkcdStaticTree { struct __declspec(dllexport) Codec3Axis5; }
+class __declspec(dllexport) hkpConvexShape;
 class __declspec(dllexport) hkIntVector;
 class __declspec(dllexport) hkpCylinderShape;
 class __declspec(dllexport) hkVector4fComparison;
 
+#include <new>
 #include <xmmintrin.h>
 #include "havok/common/base/algorithm/sort/hksort.h"
 #include "havok/common/base/container/array/hkarray.h"
@@ -112,6 +114,16 @@ template unsigned __int64 * hkMemoryAllocator::_bufAlloc<unsigned __int64>(int &
 template void hkMemoryAllocator::_bufFree<unsigned int>(void *, int);
 template void hkMemoryAllocator::_bufFree<unsigned __int64>(void *, int);
 template struct Emit<float (*)(float), &hkMath::abs<float>>;
+
+
+template int hkcdStaticMeshTreeBase::arraySizeInBytes<unsigned short>(hkArrayBase<unsigned short> const &);
+template int hkcdStaticMeshTreeBase::arraySizeInBytes<unsigned int>(hkArrayBase<unsigned int> const &);
+template int hkcdStaticMeshTreeBase::arraySizeInBytes<hkcdStaticTree::Codec3Axis4>(hkArrayBase<hkcdStaticTree::Codec3Axis4> const &);
+template int hkcdStaticMeshTreeBase::arraySizeInBytes<hkcdStaticTree::Codec3Axis5>(hkArrayBase<hkcdStaticTree::Codec3Axis5> const &);
+template int hkcdStaticMeshTreeBase::arraySizeInBytes<hkcdStaticMeshTreeBase::Primitive>(hkArrayBase<hkcdStaticMeshTreeBase::Primitive> const &);
+template int hkcdStaticMeshTreeBase::arraySizeInBytes<hkcdStaticMeshTreeBase::Section>(hkArrayBase<hkcdStaticMeshTreeBase::Section> const &);
+
+template int hkcdStaticMeshTreeBase::arraySizeInBytes<unsigned __int64>(hkArrayBase<unsigned __int64> const &);
 template int hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::IfBeginFront<hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::AabbOverlapsNoEarlyExitWrapper<NeighborsQuery>>::call<hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage32>>(hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::AabbOverlapsNoEarlyExitWrapper<NeighborsQuery> &, hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage32> const &);
 template void hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::IfEndFront<hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::AabbOverlapsNoEarlyExitWrapper<NeighborsQuery>>::call<hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage32>>(hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::AabbOverlapsNoEarlyExitWrapper<NeighborsQuery> &, hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage32> const &);
 template int hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::IfBeginFront<hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::AabbOverlapsNoEarlyExitWrapper<NeighborsQuery>>::Default::call<hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage32>>(hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::AabbOverlapsNoEarlyExitWrapper<NeighborsQuery> &, hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage32> const &);
@@ -138,6 +150,8 @@ template void hkArrayUtil::construct<hkcdStaticTree::Codec3Axis5>(hkcdStaticTree
 template void hkArrayUtil::construct<hkcdDynamicTree::CodecRawUint>(hkcdDynamicTree::CodecRawUint *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::construct<hkcdDynamicTree::CodecRawUlong>(hkcdDynamicTree::CodecRawUlong *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::construct<hkcdStaticMeshTreeBase::Primitive>(hkcdStaticMeshTreeBase::Primitive *, int, hkTrait::TraitBool<1>);
+
+
 template void hkArrayUtil::construct<hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage32>::SAHBin>(hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage32>::SAHBin *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::construct<hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStoragePtr>::SAHBin>(hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStoragePtr>::SAHBin *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::construct<hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage32>::SAHTask>(hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage32>::SAHTask *, int, hkTrait::TraitBool<0>);
@@ -183,7 +197,7 @@ template void hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStoragePtr>::copyTo<
 
 
 
-
+template void hkArrayUtil::destruct<unsigned __int64>(unsigned __int64 *, int, hkTrait::TraitBool<1>);
 template hkSimdFloat32 const hkVector4f::distanceTo<(hkMathAccuracyMode)0, (hkMathNegSqrtMode)1>(hkVector4f const &) const;
 template unsigned int hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::BaseWrapper<NeighborsQuery>::filterNode<hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage32>::NodeContext>(hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage32>::NodeContext const &) const;
 template hkSimdFloat32 const hkSimdFloat32::getConstant<2>();
@@ -191,7 +205,7 @@ template hkSimdFloat32 const hkSimdFloat32::getConstant<2>();
 
 
 template hkStringPtr const * hkAddByteOffsetConst<hkStringPtr>(hkStringPtr const *, __int64);
-
+template unsigned int * hkAllocateStack<unsigned int>(int, char const *);
 
 template void hkDeallocateStack<unsigned int>(unsigned int *, int);
 
@@ -204,6 +218,7 @@ template void hkMemUtil::memCpyOneAligned<4, 4>(void *, void const *);
 template void hkMemUtil::memCpyOneAligned<8, 8>(void *, void const *);
 template void hkcdDynamicTree::AnisotropicMetric::metricInitialize<hkAabb>(hkAabb const &, hkcdDynamicTree::AnisotropicMetric::MetricData &) const;
 template unsigned int hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::AabbOverlapsNoEarlyExitWrapper<NeighborsQuery>::processNode<hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage32>, hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage32>::NodeContext>(hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage32>::NodeContext const &) const;
+
 
 
 
@@ -230,6 +245,8 @@ template void hkVector4f::store<4, (hkMathIoMode)1>(float *) const;
 template void hkMath::swap<int>(int &, int &);
 template void hkMath::swap<unsigned int>(unsigned int &, unsigned int &);
 template void hkMath::swap<unsigned __int64>(unsigned __int64 &, unsigned __int64 &);
+template void hkcdStaticMeshTreeBase::swapBlocks<unsigned short, unsigned __int64>(unsigned __int64 *, int);
+template void hkcdStaticMeshTreeBase::swapBlocks<unsigned int, unsigned __int64>(unsigned __int64 *, int);
 template hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::AabbOverlapsNoEarlyExitWrapper<NeighborsQuery>::AabbOverlapsNoEarlyExitWrapper(NeighborsQuery &);
 template hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::BaseWrapper<NeighborsQuery>::BaseWrapper(NeighborsQuery &);
 template hkcdDynamicTree::CodecRaw<unsigned int>::CodecRaw();
@@ -239,6 +256,7 @@ template hkcdStaticTree::DynamicStorage<hkcdStaticTree::Codec3Axis4>::DynamicSto
 template hkcdStaticTree::DynamicStorage<hkcdStaticTree::Codec3Axis5>::DynamicStorage();
 template hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage32>::Tree();
 template hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStoragePtr>::Tree();
+
 template hkArray<char, hkContainerTempAllocator>::hkArray(char *, int, int);
 template hkArray<unsigned char, hkContainerHeapAllocator>::hkArray();
 template hkArray<short, hkContainerTempAllocator>::hkArray(int);
@@ -253,6 +271,7 @@ template hkArray<hkcdDynamicTree::CodecRawUint, hkContainerHeapAllocator>::hkArr
 template hkArray<hkcdDynamicTree::CodecRawUlong, hkContainerHeapAllocator>::hkArray();
 
 template hkArray<hkcdStaticMeshTreeBase::Primitive, hkContainerHeapAllocator>::hkArray();
+
 
 template hkArray<hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage32>::SAHBin, hkContainerHeapAllocator>::hkArray();
 template hkArray<hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStoragePtr>::SAHBin, hkContainerHeapAllocator>::hkArray();
@@ -293,7 +312,7 @@ template hkArrayBase<hkcdStaticMeshTreeBase::Section>::hkArrayBase();
 
 template hkArrayBase<hkPointerMap<int, int, hkContainerHeapAllocator>>::hkArrayBase();
 template hkArrayBase<hkStringPtr>::hkArrayBase(hkFinishLoadedObjectFlag);
-
+template hkArrayBase<unsigned __int64>::hkArrayBase(unsigned __int64 *, int, int);
 template hkArrayBase<unsigned __int64>::hkArrayBase();
 template hkBitFieldBase<hkBitFieldStorage<hkArray<unsigned int, hkContainerHeapAllocator>>>::hkBitFieldBase(int, hkBitFieldValue::Initialized);
 template hkBitFieldStorage<hkArray<unsigned int, hkContainerHeapAllocator>>::hkBitFieldStorage(int, int);
@@ -317,12 +336,24 @@ template hkLocalArray<unsigned int>::hkLocalArray(int);
 
 template hkPointerMap<unsigned __int64, unsigned __int64, hkContainerHeapAllocator>::hkPointerMap();
 template hkStringMap<unsigned int, hkContainerHeapAllocator>::hkStringMap();
+
+
+
+
+
+
+
+
+
+
+
 template hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage32>::SAHBin::SAHBin();
 template hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStoragePtr>::SAHBin::SAHBin();
 template hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage32>::SAHTask::SAHTask(unsigned int, int);
 template hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStoragePtr>::SAHTask::SAHTask(unsigned __int64, int);
 template hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage32>::SAHBin::Sorter::Sorter(int, hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage32> const &);
 template hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStoragePtr>::SAHBin::Sorter::Sorter(int, hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStoragePtr> const &);
+
 template hkcdDynamicTree::DefaultDynamicStorage<hkcdDynamicTree::CodecRawUint>::~DefaultDynamicStorage();
 template hkcdDynamicTree::DefaultDynamicStorage<hkcdDynamicTree::CodecRawUlong>::~DefaultDynamicStorage();
 template hkcdTreeQueriesStacks::Dynamic<64, unsigned int>::~Dynamic();
@@ -404,6 +435,7 @@ template hkArray<unsigned __int64, hkContainerHeapAllocator> & hkArray<unsigned 
 
 template void hkEnum<hkcdShapeType::ShapeTypeEnum, unsigned char>::operator=(hkcdShapeType::ShapeTypeEnum);
 template hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage32>::NodeContext & hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage32>::NodeContext::operator=(hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage32>::NodeContext const &);
+
 template char & hkArrayBase<char>::operator[](int);
 template short & hkArrayBase<short>::operator[](int);
 template unsigned short & hkArrayBase<unsigned short>::operator[](int);
@@ -443,15 +475,19 @@ template unsigned __int64 & hkFixedInplaceArray<unsigned __int64, 128>::operator
 
 template struct EmitConversion<hkEnum<hkcdShapeType::ShapeTypeEnum, unsigned char>, hkcdShapeType::ShapeTypeEnum>;
 template hkcdDynamicTree::CodecRawUint const * hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage32>::NodeContext::operator->() const;
+
+
+
+
 template unsigned int hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage32>::SAHBin::Sorter::operator()(unsigned int, unsigned int) const;
 template unsigned int hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStoragePtr>::SAHBin::Sorter::operator()(unsigned __int64, unsigned __int64) const;
-
-
+template void * hkStringMap<unsigned int, hkContainerHeapAllocator>::operator new[](unsigned __int64, void *);
+template void hkStringMap<unsigned int, hkContainerHeapAllocator>::operator delete[](void *, void *);
 template unsigned __int64 hkPointerMapCast<unsigned __int64, unsigned __int64>::LoadCast(unsigned __int64);
 template unsigned __int64 hkPointerMapCast<unsigned __int64, unsigned __int64>::StoreCast(unsigned __int64);
-
+template void hkArrayBase<unsigned int>::_append(hkMemoryAllocator &, unsigned int const *, int);
 template void hkArrayBase<hkVector4f>::_append(hkMemoryAllocator &, hkVector4f const *, int);
-
+template void hkArrayBase<unsigned __int64>::_append(hkMemoryAllocator &, unsigned __int64 const *, int);
 template void hkArrayBase<char>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<short>::_clearAndDeallocate(hkMemoryAllocator &);
 
@@ -480,20 +516,21 @@ template unsigned __int64 * hkArrayBase<unsigned __int64>::_expandBy(hkMemoryAll
 template unsigned int & hkArrayBase<unsigned int>::_expandOne(hkMemoryAllocator &);
 template hkcdStaticMeshTreeBase::Primitive & hkArrayBase<hkcdStaticMeshTreeBase::Primitive>::_expandOne(hkMemoryAllocator &);
 
-template unsigned __int64 & hkArrayBase<unsigned __int64>::_expandOne(hkMemoryAllocator &);
-template void hkArrayBase<unsigned short>::_optimizeCapacity(hkMemoryAllocator &, int, unsigned int);
-template void hkArrayBase<unsigned int>::_optimizeCapacity(hkMemoryAllocator &, int, unsigned int);
-template void hkArrayBase<hkcdStaticTree::Codec3Axis4>::_optimizeCapacity(hkMemoryAllocator &, int, unsigned int);
-template void hkArrayBase<hkcdStaticTree::Codec3Axis5>::_optimizeCapacity(hkMemoryAllocator &, int, unsigned int);
-template void hkArrayBase<hkcdStaticMeshTreeBase::Primitive>::_optimizeCapacity(hkMemoryAllocator &, int, unsigned int);
 
-template void hkArrayBase<hkStringPtr>::_optimizeCapacity(hkMemoryAllocator &, int, unsigned int);
-template void hkArrayBase<unsigned __int64>::_optimizeCapacity(hkMemoryAllocator &, int, unsigned int);
-template void hkArrayBase<unsigned short>::_pushBack(hkMemoryAllocator &, unsigned short const &);
-template void hkArrayBase<unsigned int>::_pushBack(hkMemoryAllocator &, unsigned int const &);
+template unsigned __int64 & hkArrayBase<unsigned __int64>::_expandOne(hkMemoryAllocator &);
+
+
+
+
+
+
+
+
+
+
 
 template void hkArrayBase<hkStringPtr>::_pushBack(hkMemoryAllocator &, hkStringPtr const &);
-template void hkArrayBase<unsigned __int64>::_pushBack(hkMemoryAllocator &, unsigned __int64 const &);
+
 template hkResult hkArrayBase<char>::_reserve(hkMemoryAllocator &, int);
 template hkResult hkArrayBase<unsigned char>::_reserve(hkMemoryAllocator &, int);
 template hkResult hkArrayBase<unsigned short>::_reserve(hkMemoryAllocator &, int);
@@ -534,9 +571,10 @@ template void hkArrayBase<int>::_setSize(hkMemoryAllocator &, int);
 template void hkArrayBase<hkcdStaticTree::Codec3Axis4>::_setSize(hkMemoryAllocator &, int);
 template void hkArrayBase<hkcdStaticTree::Codec3Axis5>::_setSize(hkMemoryAllocator &, int);
 template void hkArrayBase<hkcdStaticMeshTreeBase::Primitive>::_setSize(hkMemoryAllocator &, int);
+
 template void hkArrayBase<hkVector4f>::_setSize(hkMemoryAllocator &, int);
 template void hkArrayBase<unsigned __int64>::_setSize(hkMemoryAllocator &, int);
-
+template void hkArrayBase<unsigned __int64>::_setSize(hkMemoryAllocator &, int, unsigned __int64 const &);
 template hkResult hkArrayBase<hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage32>::SAHBin>::_trySetSize(hkMemoryAllocator &, int);
 template hkResult hkArrayBase<hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStoragePtr>::SAHBin>::_trySetSize(hkMemoryAllocator &, int);
 template unsigned int hkcdDynamicTree::DynamicStorage<0, hkcdDynamicTree::AnisotropicMetric, hkcdDynamicTree::CodecRawUint>::allocateNode();
@@ -619,14 +657,17 @@ template void hkArray<hkcdStaticMeshTreeBase::Section, hkContainerHeapAllocator>
 
 
 template void hkArray<unsigned __int64, hkContainerHeapAllocator>::clearAndDeallocate();
-template void hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStoragePtr>::collectNodes(unsigned __int64, hkArray<unsigned __int64, hkContainerHeapAllocator> &) const;
-template void hkArrayBase<unsigned int>::copy(unsigned int *, unsigned int const *, int);
-template void hkArrayBase<unsigned __int64>::copy(unsigned __int64 *, unsigned __int64 const *, int);
+
+
+
+
+
 template hkArrayBase<unsigned int> & hkArrayBase<unsigned int>::copyFromArray(hkMemoryAllocator &, hkArrayBase<unsigned int> const &, hkTrait::TraitBool<1>);
 template hkArrayBase<unsigned __int64> & hkArrayBase<unsigned __int64>::copyFromArray(hkMemoryAllocator &, hkArrayBase<unsigned __int64> const &, hkTrait::TraitBool<1>);
 template int hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStoragePtr>::countLeaves(unsigned __int64) const;
+
 template unsigned int hkMapOperations<unsigned __int64>::equal(unsigned __int64, unsigned __int64);
-template void hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::unaryStackless<0, hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage32>, hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::AabbOverlapsNoEarlyExitWrapper<NeighborsQuery>>::evaluate(hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage32> const &, hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage32>::NodeContext const &, hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::AabbOverlapsNoEarlyExitWrapper<NeighborsQuery> &);
+
 template void hkcdDynamicTree::DynamicStorage<0, hkcdDynamicTree::AnisotropicMetric, hkcdDynamicTree::CodecRawUint>::exchange(hkcdDynamicTree::DynamicStorage<0, hkcdDynamicTree::AnisotropicMetric, hkcdDynamicTree::CodecRawUint> &);
 template void hkcdDynamicTree::DynamicStorage<0, hkcdDynamicTree::AnisotropicMetric, hkcdDynamicTree::CodecRawUlong>::exchange(hkcdDynamicTree::DynamicStorage<0, hkcdDynamicTree::AnisotropicMetric, hkcdDynamicTree::CodecRawUlong> &);
 template hkcdDynamicTree::CodecRawUint * hkArray<hkcdDynamicTree::CodecRawUint, hkContainerHeapAllocator>::expandBy(int);
@@ -637,18 +678,19 @@ template hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStoragePtr>::SAHTask * hk
 template unsigned int & hkArray<unsigned int, hkContainerHeapAllocator>::expandOne();
 template hkcdStaticMeshTreeBase::Primitive & hkArray<hkcdStaticMeshTreeBase::Primitive, hkContainerHeapAllocator>::expandOne();
 
+
 template unsigned __int64 & hkArray<unsigned __int64, hkContainerHeapAllocator>::expandOne();
 template unsigned short & hkFixedInplaceArray<unsigned short, 3>::expandOne();
 template int & hkFixedInplaceArray<int, 256>::expandOne();
 template hkcdStaticMeshTreeBase::Primitive & hkFixedInplaceArray<hkcdStaticMeshTreeBase::Primitive, 128>::expandOne();
 template unsigned __int64 & hkFixedInplaceArray<unsigned __int64, 128>::expandOne();
-template void hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage32>::fetchChildren(hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage32>::NodeContext const &, hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage32>::NodeContext *, bool) const;
+
 template Dummy * hkPointerMap<int, int, hkContainerHeapAllocator>::findKey(int) const;
 template Dummy * hkPointerMap<unsigned __int64, unsigned __int64, hkContainerHeapAllocator>::findKey(unsigned __int64) const;
 template Dummy * hkStringMap<unsigned int, hkContainerHeapAllocator>::findKey(char const *) const;
 template Dummy * hkStringMap<unsigned int, hkContainerHeapAllocator>::findOrInsertKey(char const *, unsigned int);
-template hkResult hkPointerMap<int, int, hkContainerHeapAllocator>::get(int, int *) const;
-template hkResult hkStringMap<unsigned int, hkContainerHeapAllocator>::get(char const *, unsigned int *) const;
+
+
 template void hkcdDynamicTree::CodecRaw<unsigned int>::getAabb(hkAabb &) const;
 template void hkcdDynamicTree::CodecRaw<unsigned __int64>::getAabb(hkAabb &) const;
 template int hkArrayBase<char>::getCapacity() const;
@@ -677,19 +719,28 @@ template int hkArrayBase<unsigned __int64>::getCapacity() const;
 template int hkStringMap<unsigned int, hkContainerHeapAllocator>::getCapacity() const;
 template unsigned int hkcdDynamicTree::CodecRaw<unsigned int>::getChild(int) const;
 template unsigned __int64 hkcdDynamicTree::CodecRaw<unsigned __int64>::getChild(int) const;
+template int hkcdStaticMeshTreeBase::PrimitiveDataRunBase<unsigned int>::getCount() const;
+template struct Emit<unsigned int (hkcdStaticMeshTreeBase::Section::DataRuns::*)() const, &hkcdStaticMeshTreeBase::Section::DataRuns::getCount>;
+template struct Emit<unsigned int (hkcdStaticMeshTreeBase::Section::Primitives::*)() const, &hkcdStaticMeshTreeBase::Section::Primitives::getCount>;
+
 template unsigned int hkcdDynamicTree::CodecRaw<unsigned int>::getData() const;
 template unsigned __int64 hkcdDynamicTree::CodecRaw<unsigned __int64>::getData() const;
 template void hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStoragePtr>::getDomain(hkAabb &) const;
 template void hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage4>::getDomain(hkAabb &) const;
 template struct Emit<unsigned int (hkcdStaticMeshTreeBase::Section::DataRuns::*)() const, &hkcdStaticMeshTreeBase::Section::DataRuns::getFirst>;
 template struct Emit<unsigned int (hkcdStaticMeshTreeBase::Section::Primitives::*)() const, &hkcdStaticMeshTreeBase::Section::Primitives::getFirst>;
+
+template struct Emit<unsigned int (hkcdStaticMeshTreeBase::Section::SharedVertices::*)() const, &hkcdStaticMeshTreeBase::Section::SharedVertices::getFirstLocal>;
 template struct Emit<unsigned int (hkcdStaticMeshTreeBase::Section::SharedVertices::*)() const, &hkcdStaticMeshTreeBase::Section::SharedVertices::getFirstShared>;
+template int hkcdStaticMeshTreeBase::PrimitiveDataRunBase<unsigned int>::getIndex() const;
 template unsigned int hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage32>::getIndex(hkcdDynamicTree::CodecRawUint const *) const;
 template unsigned __int64 hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStoragePtr>::getIndex(hkcdDynamicTree::CodecRawUlong const *) const;
 template Dummy * hkStringMap<unsigned int, hkContainerHeapAllocator>::getIterator() const;
 template char const * hkStringMap<unsigned int, hkContainerHeapAllocator>::getKey(Dummy *) const;
+
 template int hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStoragePtr>::getLevel(unsigned __int64) const;
 template Dummy * hkStringMap<unsigned int, hkContainerHeapAllocator>::getNext(Dummy *) const;
+
 template hkcdStaticTree::Codec3Axis4 * hkcdStaticTree::DynamicStorage<hkcdStaticTree::Codec3Axis4>::getNode(int);
 template hkcdStaticTree::Codec3Axis4 const * hkcdStaticTree::DynamicStorage<hkcdStaticTree::Codec3Axis4>::getNode(int, bool) const;
 template hkcdStaticTree::Codec3Axis5 * hkcdStaticTree::DynamicStorage<hkcdStaticTree::Codec3Axis5>::getNode(int);
@@ -707,9 +758,13 @@ template hkcdDynamicTree::CodecRawUlong * hkcdDynamicTree::DynamicStorage<0, hkc
 template hkcdDynamicTree::CodecRawUlong const * hkcdDynamicTree::DynamicStorage<0, hkcdDynamicTree::AnisotropicMetric, hkcdDynamicTree::CodecRawUlong>::getNodesBuffer() const;
 template int hkcdStaticTree::DynamicStorage<hkcdStaticTree::Codec3Axis4>::getNumNodes() const;
 template int hkcdStaticTree::DynamicStorage<hkcdStaticTree::Codec3Axis5>::getNumNodes() const;
+template struct Emit<int (hkcdStaticMeshTreeBase::Primitive::*)() const, &hkcdStaticMeshTreeBase::Primitive::getNumTriangles>;
 template unsigned int hkStringMap<unsigned int, hkContainerHeapAllocator>::getOrInsert(char const *, unsigned int);
 template unsigned int hkcdDynamicTree::CodecRaw<unsigned int>::getParent() const;
 template unsigned __int64 hkcdDynamicTree::CodecRaw<unsigned __int64>::getParent() const;
+
+template struct Emit<unsigned int (hkcdStaticMeshTreeBase::ExpandedPrimitiveKey::*)() const, &hkcdStaticMeshTreeBase::ExpandedPrimitiveKey::getPrimitiveKey>;
+
 template unsigned __int64 hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStoragePtr>::getRoot() const;
 template int hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage4>::getRoot() const;
 template int hkcdTreeQueriesStacks::Dynamic<64, unsigned int>::getSize() const;
@@ -739,6 +794,9 @@ template int hkFixedInplaceArray<int, 128>::getSize() const;
 
 template int hkFixedInplaceArray<unsigned __int64, 128>::getSize() const;
 template int hkStringMap<unsigned int, hkContainerHeapAllocator>::getSize() const;
+template struct Emit<hkcdStaticMeshTreeBase::Primitive::Type (hkcdStaticMeshTreeBase::Primitive::*)() const, &hkcdStaticMeshTreeBase::Primitive::getType>;
+template struct Emit<hkcdStaticMeshTreeBase::Primitive::Type (*)(int, int, int, int), &hkcdStaticMeshTreeBase::Primitive::getType>;
+template unsigned int const & hkcdStaticMeshTreeBase::PrimitiveDataRunBase<unsigned int>::getValue() const;
 template int hkPointerMap<int, int, hkContainerHeapAllocator>::getValue(Dummy *) const;
 template unsigned __int64 hkPointerMap<unsigned __int64, unsigned __int64, hkContainerHeapAllocator>::getValue(Dummy *) const;
 template unsigned int hkStringMap<unsigned int, hkContainerHeapAllocator>::getValue(Dummy *) const;
@@ -755,6 +813,7 @@ template void hkcdDynamicTree::CodecRaw<unsigned __int64>::include(hkAabb const 
 template int hkFixedInplaceArray<int, 256>::indexOf(int const &) const;
 template void hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage32>::SAHTask::init(unsigned int, int);
 template void hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStoragePtr>::SAHTask::init(unsigned __int64, int);
+
 template void hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage32>::initializeRootContext(hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage32>::NodeContext &, bool) const;
 template unsigned int hkPointerMap<unsigned __int64, unsigned __int64, hkContainerHeapAllocator>::insert(unsigned __int64, unsigned __int64);
 template void hkStringMap<unsigned int, hkContainerHeapAllocator>::insert(char const *, unsigned int);
@@ -774,6 +833,7 @@ template unsigned int hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage32>::
 template unsigned __int64 hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStoragePtr>::nextLeftNode(unsigned __int64, unsigned __int64) const;
 template unsigned int hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage32>::nextRightNode(unsigned int, unsigned int) const;
 template unsigned __int64 hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStoragePtr>::nextRightNode(unsigned __int64, unsigned __int64) const;
+
 template void hkArray<unsigned short, hkContainerHeapAllocator>::optimizeCapacity(int, unsigned int);
 template void hkArray<unsigned int, hkContainerHeapAllocator>::optimizeCapacity(int, unsigned int);
 template void hkArray<hkcdStaticTree::Codec3Axis4, hkContainerHeapAllocator>::optimizeCapacity(int, unsigned int);
@@ -802,8 +862,8 @@ template void hkFixedInplaceArray<unsigned __int64, 128>::pushBack(unsigned __in
 template void hkArrayBase<unsigned int>::pushBackUnchecked(unsigned int const &);
 
 template void hkArrayBase<unsigned __int64>::pushBackUnchecked(unsigned __int64 const &);
-
-
+template hkResult hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage32>::rebuildSAH(int, int, int);
+template hkResult hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStoragePtr>::rebuildSAH(int, int, int);
 template void hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStoragePtr>::refitUpdate(unsigned __int64, hkAabb const &);
 template void hkcdDynamicTree::DynamicStorage<0, hkcdDynamicTree::AnisotropicMetric, hkcdDynamicTree::CodecRawUint>::releaseAll();
 template void hkcdDynamicTree::DynamicStorage<0, hkcdDynamicTree::AnisotropicMetric, hkcdDynamicTree::CodecRawUlong>::releaseAll();
@@ -813,8 +873,8 @@ template hkResult hkStringMap<unsigned int, hkContainerHeapAllocator>::remove(ch
 template void hkStringMap<unsigned int, hkContainerHeapAllocator>::remove(Dummy *);
 template void hkArrayBase<unsigned int>::removeAt(int);
 template void hkArrayBase<unsigned __int64>::removeAt(int);
-
-
+template void hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage32>::replaceChild(unsigned int, unsigned int, unsigned int);
+template void hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStoragePtr>::replaceChild(unsigned __int64, unsigned __int64, unsigned __int64);
 template hkResult hkArray<unsigned short, hkContainerHeapAllocator>::reserve(int);
 template hkResult hkArray<hkcdDynamicTree::CodecRawUint, hkContainerHeapAllocator>::reserve(int);
 template hkResult hkArray<hkcdDynamicTree::CodecRawUlong, hkContainerHeapAllocator>::reserve(int);
@@ -841,33 +901,43 @@ template void hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage32>::SAHBin::
 template void hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStoragePtr>::SAHBin::reset();
 template unsigned __int64 hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStoragePtr>::rotateLeft(unsigned __int64);
 template unsigned __int64 hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStoragePtr>::rotateRight(unsigned __int64);
+
+
 template void hkcdDynamicTree::CodecRaw<unsigned int>::setAabb(hkAabb const &);
 template void hkcdDynamicTree::CodecRaw<unsigned __int64>::setAabb(hkAabb const &);
 template void hkcdDynamicTree::CodecRaw<unsigned int>::setChild(int, unsigned int);
 template void hkcdDynamicTree::CodecRaw<unsigned __int64>::setChild(int, unsigned __int64);
-
+template void hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage32>::setContextFromSlot(unsigned int const &, hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage32>::NodeContext &, bool) const;
+template void hkcdStaticMeshTreeBase::PrimitiveDataRunBase<unsigned int>::setCount(int);
+template struct Emit<void (hkcdStaticMeshTreeBase::Section::DataRuns::*)(unsigned int), &hkcdStaticMeshTreeBase::Section::DataRuns::setCount>;
+template struct Emit<void (hkcdStaticMeshTreeBase::Section::Primitives::*)(unsigned int), &hkcdStaticMeshTreeBase::Section::Primitives::setCount>;
 template struct Emit<void (hkcdStaticMeshTreeBase::Section::DataRuns::*)(unsigned int), &hkcdStaticMeshTreeBase::Section::DataRuns::setFirst>;
 template struct Emit<void (hkcdStaticMeshTreeBase::Section::Primitives::*)(unsigned int), &hkcdStaticMeshTreeBase::Section::Primitives::setFirst>;
+template struct Emit<void (hkcdStaticMeshTreeBase::Section::SharedVertices::*)(unsigned int), &hkcdStaticMeshTreeBase::Section::SharedVertices::setFirstLocal>;
 template struct Emit<void (hkcdStaticMeshTreeBase::Section::SharedVertices::*)(unsigned int), &hkcdStaticMeshTreeBase::Section::SharedVertices::setFirstShared>;
+template void hkcdStaticMeshTreeBase::PrimitiveDataRunBase<unsigned int>::setIndex(int);
 template void hkcdDynamicTree::CodecRaw<unsigned int>::setParent(unsigned int);
 template void hkcdDynamicTree::CodecRaw<unsigned __int64>::setParent(unsigned __int64);
+template struct Emit<void (hkcdStaticMeshTreeBase::ExpandedPrimitiveKey::*)(unsigned int), &hkcdStaticMeshTreeBase::ExpandedPrimitiveKey::setPrimitiveKey>;
 template void hkArray<char, hkContainerTempAllocator>::setSize(int);
-
+template void hkArray<unsigned char, hkContainerHeapAllocator>::setSize(int, unsigned char const &);
 template void hkArray<unsigned short, hkContainerHeapAllocator>::setSize(int);
 template void hkArray<int, hkContainerHeapAllocator>::setSize(int);
-
+template void hkArray<unsigned int, hkContainerHeapAllocator>::setSize(int, unsigned int const &);
 
 
 template void hkArray<hkcdStaticTree::Codec3Axis4, hkContainerHeapAllocator>::setSize(int);
 template void hkArray<hkcdStaticTree::Codec3Axis5, hkContainerHeapAllocator>::setSize(int);
 template void hkArray<hkcdStaticMeshTreeBase::Primitive, hkContainerHeapAllocator>::setSize(int);
+
 template void hkArray<hkVector4f, hkContainerHeapAllocator>::setSize(int);
 template void hkArray<unsigned __int64, hkContainerHeapAllocator>::setSize(int);
-
+template void hkArray<unsigned __int64, hkContainerHeapAllocator>::setSize(int, unsigned __int64 const &);
 template void hkFixedInplaceArray<int, 128>::setSize(int);
 template void hkFixedInplaceArray<unsigned int, 128>::setSize(int);
 
-
+template void hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage32>::setSlotFromContext(hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage32>::NodeContext const &, unsigned int &) const;
+template void hkcdStaticMeshTreeBase::PrimitiveDataRunBase<unsigned int>::setValue(unsigned int const &);
 template void hkStringMap<unsigned int, hkContainerHeapAllocator>::setValue(Dummy *, unsigned int);
 template hkSimdFloat32 hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStoragePtr>::surfaceArea(unsigned __int64) const;
 template void hkArray<unsigned int, hkContainerHeapAllocator>::swap(hkArray<unsigned int, hkContainerHeapAllocator> &);
@@ -875,17 +945,22 @@ template void hkArray<hkcdDynamicTree::CodecRawUint, hkContainerHeapAllocator>::
 template void hkArray<hkcdDynamicTree::CodecRawUlong, hkContainerHeapAllocator>::swap(hkArray<hkcdDynamicTree::CodecRawUlong, hkContainerHeapAllocator> &);
 template void hkArray<unsigned __int64, hkContainerHeapAllocator>::swap(hkArray<unsigned __int64, hkContainerHeapAllocator> &);
 template void hkStringMap<unsigned int, hkContainerHeapAllocator>::swap(hkStringMap<unsigned int, hkContainerHeapAllocator> &);
+
 template unsigned int hkcdDynamicTree::DynamicStorage<0, hkcdDynamicTree::AnisotropicMetric, hkcdDynamicTree::CodecRawUint>::tryAllocateNode(hkResult &);
 template unsigned __int64 hkcdDynamicTree::DynamicStorage<0, hkcdDynamicTree::AnisotropicMetric, hkcdDynamicTree::CodecRawUlong>::tryAllocateNode(hkResult &);
 template hkResult hkArray<hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage32>::SAHBin, hkContainerHeapAllocator>::trySetSize(int);
 template hkResult hkArray<hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStoragePtr>::SAHBin, hkContainerHeapAllocator>::trySetSize(int);
 template void hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage32>::updateAabbFromChildren(unsigned int);
 template void hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStoragePtr>::updateAabbFromChildren(unsigned __int64);
+
 template hkBool hkLocalArray<unsigned int>::wasReallocated() const;
 
 
 // Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
 #pragma inline_depth(0)
-void EmitCall1(hkGeometryUtils::IVertices *p) { p->hkGeometryUtils::IVertices::~IVertices(); }
-void EmitCall2(const hkGeometryUtils::IVertices *p, int a0, int a1) { p->hkGeometryUtils::IVertices::isWeldingAllowed(a0, a1); }
+void EmitCall1(void *p) { ::new (p) hkcdStaticMeshTreeBase::BuildConfig(); }
+void EmitCall2(void *p) { ::new (p) hkcdStaticMeshTreeBase::CodecParameters(); }
+void EmitCall3(void *p, unsigned int a0) { ::new (p) hkcdStaticMeshTreeBase::ExpandedPrimitiveKey(a0); }
+void EmitCall4(hkGeometryUtils::IVertices *p) { p->hkGeometryUtils::IVertices::~IVertices(); }
+void EmitCall5(const hkGeometryUtils::IVertices *p, int a0, int a1) { p->hkGeometryUtils::IVertices::isWeldingAllowed(a0, a1); }
 #pragma inline_depth()

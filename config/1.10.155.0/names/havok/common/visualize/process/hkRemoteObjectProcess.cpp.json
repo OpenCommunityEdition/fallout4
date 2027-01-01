@@ -6,14 +6,10 @@
 "?readObject@hkObjectSerialize@f4m_141a8f240@@SAPEAVhkReferencedObject@@PEAVhkDisplaySerializeIStream@2@AEAUErrorDetails@hkSerializeUtil@2@@Z": "?readObject@hkObjectSerialize@@SAPEAVhkReferencedObject@@PEAVhkDisplaySerializeIStream@@AEAUErrorDetails@hkSerializeUtil@@@Z"
 },
 "3": {
-"??0hkStructureLayout@f4m_141a8f190@@QEAA@AEBULayoutRules@01@@Z": "??0hkStructureLayout@@QEAA@AEBULayoutRules@0@@Z",
 "?hkMemoryRouter_s_memoryRouter@f4m_141a8f400@@3IA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "?hkRemoteObjectProcess_create@f4m_141a8f400@@YA_JXZ": "?create@hkRemoteObjectProcess@@SAPEAVhkProcess@@AEBV?$hkArray@PEAVhkProcessContext@@UhkContainerHeapAllocator@@@@@Z",
 "?hkRemoteObjectProcess_ctor@f4m_141a8f400@@YA_K_K@Z": "??0hkRemoteObjectProcess@@QEAA@XZ",
 "?hkRemoteObjectProcess_ctor@hkRemoteObjectProcess@f4m_141a8f010@@QEAAPEAU12@XZ": "??0hkRemoteObjectProcess@@QEAA@XZ",
-"?hkStructureLayout_MsvcWin32LayoutRules@f4m_141a8f190@@3ULayoutRules@hkStructureLayout@1@B": "?MsvcWin32LayoutRules@hkStructureLayout@@2ULayoutRules@1@B",
-"?sendObject@hkRemoteObjectProcess@f4m_141a8f190@@SAXPEAVhkDisplaySerializeOStream@2@PEAVhkReferencedObject@2@W4SendObjectType@12@@Z": "?sendObject@hkRemoteObjectProcess@@SAXPEAVhkDisplaySerializeOStream@@PEAVhkReferencedObject@@W4SendObjectType@1@@Z",
-"?writeObject@hkObjectSerialize@f4m_141a8f190@@SAXPEAVhkDisplaySerializeOStream@2@PEAVhkReferencedObject@2@_N2VhkStructureLayout@2@PEAVCache@hkPlatformObjectWriter@2@V?$hkFlags@W4ObjectCopierFlagBits@hkObjectCopier@f4m_141a8f190@@I@2@@Z": "?writeObject@hkObjectSerialize@@SAXPEAVhkDisplaySerializeOStream@@PEAVhkReferencedObject@@_N2VhkStructureLayout@@PEAVCache@hkPlatformObjectWriter@@V?$hkFlags@W4ObjectCopierFlagBits@hkObjectCopier@@I@@@Z",
 "DAT_142e028f8": "??_7hkRemoteObjectProcess@@6BhkReferencedObject@@@",
 "DAT_142e02928": "??_7hkRemoteObjectProcess@@6BhkProcess@@@",
 "hkContainerHeapAllocator_s_alloc": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",

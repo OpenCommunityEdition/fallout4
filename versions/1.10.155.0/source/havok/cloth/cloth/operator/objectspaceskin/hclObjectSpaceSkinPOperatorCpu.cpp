@@ -9,15 +9,14 @@
 #include "havok/source/cloth/cloth/buffer/hclvectorbuffer.h"
 #include "havok/source/cloth/cloth/buffer/usage/hclbufferusage.h"
 #include "havok/source/cloth/cloth/cloth/hclclothinstance.h"
-#include "havok/source/cloth/cloth/operator/hcloperator.h"
-#include "havok/source/cloth/cloth/operator/hcloperatortype.h"
-#include "havok/source/common/base/container/array/hkarray.h"
 
-hclObjectSpaceSkinPOperator::hclObjectSpaceSkinPOperator() : hclObjectSpaceSkinOperator(HCL_OPERATOR_OBJECTSPACE_SKIN_P) {
+hclObjectSpaceSkinPOperator::hclObjectSpaceSkinPOperator() :
+    hclObjectSpaceSkinOperator(HCL_OPERATOR_OBJECTSPACE_SKIN_P) {
     m_name = "Object-Space Skin Operator (P)";
 }
 
-hclObjectSpaceSkinPOperator::~hclObjectSpaceSkinPOperator() {}
+hclObjectSpaceSkinPOperator::~hclObjectSpaceSkinPOperator() {
+}
 
 unsigned int hclObjectSpaceSkinPOperator::spuElfsSupported() const {
     return 1;

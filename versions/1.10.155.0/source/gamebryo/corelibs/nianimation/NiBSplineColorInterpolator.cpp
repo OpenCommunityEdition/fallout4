@@ -1,3 +1,4 @@
+#include <intrin.h>
 #include "gamebryo/corelibs/nianimation/nibsplinebasisdata.h"
 #include "gamebryo/corelibs/nianimation/nibsplinecolorinterpolator.h"
 #include "gamebryo/corelibs/nianimation/nibsplinedata.h"
@@ -5,6 +6,8 @@
 #include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/nicolor.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
+#include "gamebryo/corelibs/nimain/nirefobject.h"
+#include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
 #include "gamebryo/corelibs/nisystem/nibinarystream.h"
 
@@ -28,6 +31,15 @@ bool NiBSplineColorInterpolator::GetChannelPosed(unsigned short usChannel) const
     for (unsigned short zero = 0; zero == usChannel; ++zero)
         return !const_cast<NiBSplineColorInterpolator *>(this)->GetControlPointCount(0);
     return false;
+}
+
+void NiBSplineColorInterpolator::SetPoseValue(NiColorA &rkPoseValue) {
+    m_kColorAValue = rkPoseValue;
+    NiBSplineData *ptmp = m_spData;
+    if (ptmp) {
+        m_kColorACPHandle = 65535;
+        m_spData = 0;
+    }
 }
 
 unsigned int NiBSplineColorInterpolator::GetControlHandle(unsigned short usChannel) const {

@@ -29,17 +29,7 @@
 "hkContainerHeapAllocator_s_alloc": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A"
 },
 "3": {
-"??0hknpDefaultExternMeshShapeGeometry@f4m_141dd9060@@QEAA@PEBVhknpExternMeshShapeGeometry@1@@Z": "??0hknpDefaultExternMeshShapeGeometry@@QEAA@PEBVhknpExternMeshShapeGeometry@@@Z",
-"??0hknpExternMeshShape@f4m_141dd9060@@QEAA@PEBVhknpExternMeshShapeGeometry@1@PEBUhknpExternMeshShapeData@1@@Z": "??0hknpExternMeshShape@@QEAA@PEBVhknpExternMeshShapeGeometry@@PEBUhknpExternMeshShapeData@@@Z",
-"?addObjectCallback@ObjectConverter@?A0x@f4m_141dd9060@@UEAAXAEAPEBXAEAPEBVhkClass@3@@Z": "?addObjectCallback@ObjectConverter@?A0x97d66a98@@UEAAXAEAPEBXAEAPEBVhkClass@@@Z",
-"?getName@hkClass@f4m_141dd9060@@QEBAPEBDXZ": "?getName@hkClass@@QEBAPEBDXZ",
-"?hknpDefaultExternMeshShapeGeometryClass@f4m_141dd9060@@3VhkClass@1@B": "?hknpDefaultExternMeshShapeGeometryClass@@3VhkClass@@B",
-"?hknpExternMeshShapeClass@f4m_141dd9060@@3VhkClass@1@B": "?hknpExternMeshShapeClass@@3VhkClass@@B",
-"?isSuperClass@hkClass@f4m_141dd9060@@QEBA?AVhkBool@@AEBV12@@Z": "?isSuperClass@hkClass@@QEBA?AVhkBool@@AEBV1@@Z",
 "?synchronizeMotion_f@f4m_141dd8850@@YAXAEBUhknpMotion@1@AEAU21@@Z": "`anonymous namespace'::synchronizeMotion"
-},
-"5": {
-"?hkArray_pushBack@@YAXPEAV?$hkArray@VhknpMotion@@UhkContainerHeapAllocator@@@@AEBVhknpMotion@@@Z": "?pushBack@?$hkArray@VhknpMotion@@UhkContainerHeapAllocator@@@@QEAAXAEBVhknpMotion@@@Z"
 },
 "7": {
 "?DAT_142c4a7c0@f4m_141dd8ac0@@3PAEA": "??_7hkBaseObject@@6B@",

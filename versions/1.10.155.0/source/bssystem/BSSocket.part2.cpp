@@ -6,18 +6,6 @@
 #include <stdint.h>
 #include <stdlib.h>
 
-// @f4 0x141b670d0
-// BSSocket::KillSDM   bssocket.cpp:54
-namespace f4m_141b670e0 {
-extern void (*imp_WSACleanup)(void);
-
-void BSSocket_KillSDM(void)
-{
-    imp_WSACleanup();
-    return;
-}
-}   // namespace f4m_141b670e0
-
 // @f4 0x141b67160
 // BSSocket::Send   bssocket.cpp:151
 namespace f4m_141b67170 {

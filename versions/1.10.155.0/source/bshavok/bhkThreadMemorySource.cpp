@@ -10,6 +10,7 @@
 #include "bscore/memorymanager.h"
 #include "bscore/win32/bsmemoryutility_win32.inl"
 #include "bshavok/bhkthreadmemorysource.h"
+#include "bssystem/bsfixedstring.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #ifdef BETAVERSION
 #include "bshavok/bhkthreadmemorysource.local.h"
@@ -21,6 +22,8 @@ extern const char *pname;
 const unsigned __int64 LARGE_BLOCK_UNIT = 1024;
 
 namespace {
+
+BSFixedString AllocNameC("bhkThreadMemorySource");
 
 unsigned int bhkThreadMemorySourceRunPMP(IMemoryHeap *apHeap, unsigned int auiMemoryPass, unsigned __int64 aDesiredSize) {
     bool bResult = false;

@@ -8,69 +8,6 @@
 #include <cstring>
 #include <intrin.h>
 
-// @f4 0x141bd4e50
-// NiStringsExtraData::IsEqual   nistringsextradata.cpp:200
-namespace f4m_141bd4e60 {
-struct Data { unsigned long long unk00,unk08,unk10;unsigned m_uiSize;unsigned unk1c;char** m_ppcValue;bool NiStringsExtraData_IsEqual(Data*);};
-bool Data::NiStringsExtraData_IsEqual(Data* pkObject)
-
-{
-
-    if (!pkObject)
-
-        return false;
-
-
-
-    Data* pkExtra = pkObject;
-
-
-
-    if (m_uiSize != pkExtra->m_uiSize)
-
-        return false;
-
-
-
-    if ((m_ppcValue && !pkExtra->m_ppcValue) || (!m_ppcValue && pkExtra->m_ppcValue))
-
-        return false;
-
-
-
-    if (m_ppcValue)
-
-    {
-
-        for (unsigned int i = 0; i < m_uiSize; i++)
-
-        {
-
-            if ((m_ppcValue[i] && !pkExtra->m_ppcValue[i]) || (!m_ppcValue[i] && pkExtra->m_ppcValue[i]))
-
-            {
-
-                return false;
-
-            }
-
-
-
-            if (m_ppcValue[i] && strcmp(m_ppcValue[i], pkExtra->m_ppcValue[i]) != 0)
-
-                return false;
-
-        }
-
-    }
-
-
-
-    return true;
-
-}
-}   // namespace f4m_141bd4e60
-
 // @f4 0x141bd4f30
 // NiStringsExtraData::CreateObject   nistringsextradata.cpp:153
 namespace f4m_141bd4f40 {

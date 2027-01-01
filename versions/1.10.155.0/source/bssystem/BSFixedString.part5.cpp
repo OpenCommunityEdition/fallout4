@@ -222,33 +222,6 @@ RefCountedNode_141b41ca0** BSFixedString_ctor(RefCountedNode_141b41ca0** handle)
 }
 }   // namespace f4m_141b41ca0
 
-// @f4 0x141b41d30
-// BSFixedString::BSFixedString   bsfixedstring.cpp:977
-namespace f4m_141b41d40 {
-namespace BSStringPool {
-struct Entry;
-}
-
-void GetEntry(BSStringPool::Entry*& result, const char* string, bool unk);
-
-// A pooled string: the pool entry it holds.  src: Fallout 3 twin (BSFixedString), modding community (F4SE StringCache::Ref)
-class BSFixedString {
-public:
-    BSFixedString(const char* string);
-
-    BSStringPool::Entry* data;
-};
-
-// Looks the text up in the string pool (empty for a null pointer).  src: modding community (F4SE 0.6.23, Ref::ctor)
-BSFixedString::BSFixedString(const char* string)
-    : data(0)
-{
-    if (string) {
-        GetEntry(data, string, false);
-    }
-}
-}   // namespace f4m_141b41d40
-
 // @f4 0x141b41d60
 // BSFixedString::BSFixedString   bsfixedstring.cpp:987
 namespace f4m_141b41d70 {
@@ -618,20 +591,6 @@ RefCountedNode_141b421a0** BSFixedStringW_ctor(RefCountedNode_141b421a0** handle
 }
 }   // namespace f4m_141b421a0
 
-// @f4 0x141b42230
-// BSFixedStringW::BSFixedStringW   bsfixedstring.cpp:1149
-namespace f4m_141b42240 {
-void GetEntry_2(void* object, void* source, uint8_t flag);
-
-void* BSFixedStringW_ctor_2(void* object, void* source)
-{
-    *static_cast<void**>(object) = nullptr;
-    if (source)
-        GetEntry_2(object, source, 0);
-    return object;
-}
-}   // namespace f4m_141b42240
-
 // @f4 0x141b422b0
 // BSFixedStringW::BSFixedStringW   bsfixedstring.cpp:1165
 namespace f4m_141b422c0 {
@@ -889,25 +848,6 @@ ResultSlot_141b426a0* BSFixedStringCS_ctor(ResultSlot_141b426a0* result)
     return result;
 }
 }   // namespace f4m_141b426a0
-
-// @f4 0x141b42730
-// BSFixedStringCS::BSFixedStringCS   bsfixedstring.cpp:1320
-namespace f4m_141b42740 {
-struct Object
-{
-    void* unknown000;
-};
-
-void GetEntry(Object* object, void* source, bool flag);
-
-Object* BSFixedStringCS_ctor_2(Object* object, void* source)
-{
-    object->unknown000 = NULL;
-    if (source != NULL)
-        GetEntry(object, source, true);
-    return object;
-}
-}   // namespace f4m_141b42740
 
 // @f4 0x141b42760
 // BSFixedStringCS::BSFixedStringCS   bsfixedstring.cpp:1330
@@ -1188,33 +1128,6 @@ RefCountedNode_141b42ac0** BSFixedStringWCS_ctor(RefCountedNode_141b42ac0** out)
     return out;
 }
 }   // namespace f4m_141b42ac0
-
-// @f4 0x141b42b50
-// BSFixedStringWCS::BSFixedStringWCS   bsfixedstring.cpp:1472
-namespace f4m_141b42b60 {
-namespace BSStringPool {
-struct Entry;
-}
-
-void GetEntry_2(BSStringPool::Entry*& result, const wchar_t* string, bool unk);
-
-// A pooled string: the pool entry it holds.  src: Fallout 3 twin (BSFixedString), modding community (F4SE StringCache::Ref)
-class BSFixedString {
-public:
-    BSFixedString(const wchar_t* string);
-
-    BSStringPool::Entry* data;
-};
-
-// Looks the wide text up in the string pool (empty for a null pointer).  src: modding community (F4SE 0.6.23, Ref::ctor_w)
-BSFixedString::BSFixedString(const wchar_t* string)
-    : data(0)
-{
-    if (string) {
-        GetEntry_2(data, string, true);
-    }
-}
-}   // namespace f4m_141b42b60
 
 // @f4 0x141b42b80
 // BSFixedStringWCS::BSFixedStringWCS   bsfixedstring.cpp:1482
@@ -1777,29 +1690,6 @@ unsigned int GenerateCaseInsensitiveCRC_2(unsigned short* ausCRC, const wchar_t*
 }
 }   // namespace f4m_141b43670
 
-// @f4 0x141b43710
-// `anonymous namespace'::GenerateCaseSensitiveCRC   bsfixedstring.cpp:706
-namespace f4m_141b43720 {
-extern const unsigned short usCRCTable_f[256];   // usCRCTable
-
-// `anonymous namespace'::GenerateCaseSensitiveCRC (BSSystem/BSFixedString.cpp); the anonymous namespace
-// decoration is unit-specific, so the target keeps its placeholder name.
-// src: PC_PDB_2019 0x141b43720
-unsigned int GenerateCaseSensitiveCRC_2(unsigned short& ausCRC, const wchar_t* apString)
-{
-    unsigned int uiCRC = 0;
-    unsigned int uiLength = 0;
-    while (*apString) {
-        wchar_t c = *apString++;
-        uiCRC = usCRCTable_f[(uiCRC ^ c) & 0xff] ^ (uiCRC >> 8);
-        uiCRC = usCRCTable_f[(uiCRC ^ (c >> 8)) & 0xff] ^ (uiCRC >> 8);
-        ++uiLength;
-    }
-    ausCRC = (unsigned short)uiCRC;
-    return uiLength;
-}
-}   // namespace f4m_141b43720
-
 // @f4 0x141b437e0
 // <lambda_bef22a035c12b07a77d7b98bc893f08b>::operator()   bsfixedstring.cpp:780
 namespace f4m_141b437f0 {
@@ -2288,15 +2178,6 @@ StringPool* StringPool::BucketTable_ctor()
 }
 }   // namespace f4m_141b450b0
 
-// @f4 0x141b45150
-// `anonymous namespace'::BucketTable::~BucketTable   bsfixedstring.cpp:66
-namespace f4m_141b45160 {
-// Does nothing (an empty override or callback).
-void BucketTable_dtor()
-{
-}
-}   // namespace f4m_141b45160
-
 // @f4 0x141b45160
 // BSFixedStringW::operator wchar_t const *   bsfixedstring.h:168
 namespace f4m_141b45170 {
@@ -2368,33 +2249,6 @@ wchar_t const* BSFixedStringWCS_op_convert(BSFixedStringWCS* self)
     return nullptr;
 }
 }   // namespace f4m_141b451a0
-
-// @f4 0x141b451c0
-// BSStringPool::IterationCallback::`scalar deleting destructor'
-namespace f4m_141b451d0 {
-extern "C" {
-extern uint32_t DAT_1438cce00;
-extern uint8_t DAT_1438cc980[];
-extern uint8_t DAT_142e0f320[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
-static inline void HeapFree(void* ptr) {
-    if (DAT_1438cce00 != 2) {
-        MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-    }
-    MemoryManager_Deallocate(DAT_1438cc980, ptr, 0);
-}
-
-void* BSStringPool_IterationCallback_scalar_deleting_destructor(void** self, uint32_t flags) {
-    *self = DAT_142e0f320;
-    if (flags & 1) {
-        HeapFree(self);
-    }
-    return self;
-}
-}   // namespace f4m_141b451d0
 
 // @f4 0x141b45210
 // `anonymous namespace'::BucketTable::AlignedLock::AcquireRead   bsfixedstring.cpp:93
@@ -2637,38 +2491,6 @@ void BucketTable_AlignedLock_LockForRead(Lock_141b45370* self) {
     }
 }
 }   // namespace f4m_141b45430
-
-// @f4 0x141b45480
-// `anonymous namespace'::BucketTable::AlignedLock::LockForWrite   bsfixedstring.cpp:145
-namespace f4m_141b45490 {
-extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
-
-// Read/write lock word: bit 31 is the writer, the low bits count readers.
-struct ReadWriteLock
-{
-    long lockWord;
-
-    void BucketTable_AlignedLock_LockForWrite();
-};
-
-// Takes the lock for writing, spinning (then sleeping) until no reader or writer holds it.
-void ReadWriteLock::BucketTable_AlignedLock_LockForWrite()
-{
-    uint32_t spinCount = 0;
-    while (_InterlockedCompareExchange(&lockWord, (long)0x80000000, 0) != 0)
-    {
-        if (spinCount < 10000)
-        {
-            ++spinCount;
-            Sleep(0);
-        }
-        else
-        {
-            Sleep(1);
-        }
-    }
-}
-}   // namespace f4m_141b45490
 
 // @f4 0x141b454f0
 // BSFixedStringW::QEmptyString   bsfixedstring.h:187

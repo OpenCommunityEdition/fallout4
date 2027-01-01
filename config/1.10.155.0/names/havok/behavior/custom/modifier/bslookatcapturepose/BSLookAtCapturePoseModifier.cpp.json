@@ -1,7 +1,4 @@
 {
-"2": {
-"?hkaPose_accessUnsyncedPoseLocalSpace@@YAAEAV?$hkArray@VhkQsTransformf@@UhkContainerHeapAllocator@@@@PEAVhkaPose@@@Z": "?accessUnsyncedPoseLocalSpace@hkaPose@@QEAAAEAV?$hkArray@VhkQsTransformf@@UhkContainerHeapAllocator@@@@XZ"
-},
 "3": {
 "??0BSLookAtCapturePoseModifier@f4m_141f6c190@@QEAA@XZ": "??0BSLookAtCapturePoseModifier@@QEAA@XZ",
 "??0BSLookAtCapturePoseModifier@f4m_141f6c1d0@@QEAA@UhkFinishLoadedObjectFlag@1@@Z": "??0BSLookAtCapturePoseModifier@@QEAA@VhkFinishLoadedObjectFlag@@@Z",

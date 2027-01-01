@@ -125,7 +125,6 @@ template BGSMod::Attachment::Instance const * BSTObjectArena<BGSMod::Attachment:
 template bool BSTObjectArena<BGSMod::Attachment::Instance, BSTObjectArenaScrapAlloc, 32>::QEmpty() const;
 template unsigned int BSTObjectArena<BGSMod::Attachment::Instance, BSTObjectArenaScrapAlloc, 32>::QSize() const;
 template unsigned short BSStreamer::BaseT<BSStreamer::ScrapAllocator>::QVersion() const;
-template struct Emit<int (*)(int, int), &RandomInt>;
 template void BSTArray<BGSMod::Attachment::Instance, BSScrapArrayAllocator>::Remove(unsigned int, unsigned int);
 template void BSTObjectArena<BGSMod::Attachment::Instance, BSTObjectArenaScrapAlloc, 32>::RemoveHeadPage(bool);
 template void * BSTObjectArena<BGSMod::Attachment::Instance, BSTObjectArenaScrapAlloc, 32>::Reserve();

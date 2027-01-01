@@ -1033,18 +1033,3 @@ void MagicTarget_ForEachActiveEffect_3(Source* source, Arg* arg)
     }
 }
 }   // namespace f4m_140c7a9a0
-
-// @f4 0x142a97a50
-// `anonymous namespace'::`dynamic initializer for 'peakValueRegistrar''   peakvaluemodifiereffect.cpp:33
-namespace f4m_142a97a60 {
-extern unsigned char DAT_145a6ac18[];
-
-void ActiveEffectFactory_AutoAERegistrar_ctor(void*, uint32_t, void (*)(), int, void (*)());
-void PeakValueModifierEffect_Instantiate();
-void ValueModifierEffect_CheckTarget();
-
-void init_peakValueRegistrar()
-{
-    ActiveEffectFactory_AutoAERegistrar_ctor(DAT_145a6ac18, 34, PeakValueModifierEffect_Instantiate, 0, ValueModifierEffect_CheckTarget);
-}
-}   // namespace f4m_142a97a60

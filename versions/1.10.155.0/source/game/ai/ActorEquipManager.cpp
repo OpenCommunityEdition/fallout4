@@ -1,3 +1,4 @@
+#include "bscore/bsspinlock.h"
 #include "game/ai/actor.h"
 #include "game/ai/actorequipmanager.h"
 #include "game/ai/actorequipmanager.local.h"
@@ -13,6 +14,12 @@
 #include "shared/magic/spellitem.h"
 #include "shared/tesforms/character/bgsequipslot.h"
 #include "shared/tesforms/objects/bgsobjectinstance.h"
+
+namespace {
+
+BSSpinLock EquipLock;
+
+}  // namespace
 
 void ObjectEquipParams::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) {
     apSaveGameBuffer->SaveData(&uiNumber, 4, 0);

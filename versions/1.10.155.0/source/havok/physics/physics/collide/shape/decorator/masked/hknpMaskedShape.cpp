@@ -1,9 +1,17 @@
+#include "havok/common/base/types/hkbasetypes.h"
+#include "havok/source/common/base/types/hkptrandint.h"
+#include "havok/source/common/base/types/hksignalslots.h"
 #include "havok/source/physics/physics/collide/shape/decorator/hknpdecoratorshape.h"
 #include "havok/source/physics/physics/collide/shape/decorator/masked/hknpmaskedshape.h"
 #include "havok/source/physics/physics/collide/shape/hknpshape.h"
 #include "havok/source/physics/physics/collide/shape/hknpshapecollector.h"
 #include "havok/source/physics/physics/collide/shape/hknpshapekeymask.h"
 #include "havok/source/physics/physics/collide/shape/hknpshapesignals.h"
+
+hknpMaskedShape::hknpMaskedShape(hkFinishLoadedObjectFlag f) : hknpDecoratorShape(f), m_maskWrapper(f) {
+    if (f.m_finishing)
+        m_maskWrapper.m_maskedShape = this;
+}
 
 int hknpMaskedShape::calcSize() const {
     return 112;
@@ -19,6 +27,14 @@ bool hknpMaskedShape::commitChanges() {
 
 int hknpMaskedShape::getLeafShapes(const unsigned int *apValue, int aiValue, hknpShapeCollector *apHknpShapeCollector) const {
     return m_coreShape->getLeafShapes(apValue, aiValue, apHknpShapeCollector);
+}
+
+int hknpMaskedShape::getShapeKeys(unsigned int *shapeKeysOut, int capacity, unsigned int previousKey,
+    const hknpShape::GetShapeKeysConfig &config) const {
+    const hknpShape *child = m_coreShape;
+    hknpShape::GetShapeKeysConfig childConfig = config;
+    childConfig.m_mask = m_mask;
+    return const_cast<hknpShape *>(child)->getShapeKeys(shapeKeysOut, capacity, previousKey, childConfig);
 }
 
 hknpShapeSignals *hknpMaskedShape::getMutationSignals() {

@@ -3,12 +3,16 @@
 class __declspec(dllexport) NiPoint2;
 class __declspec(dllexport) BSFaceGenAnimationData;
 class __declspec(dllexport) NiMatrix3;
+class __declspec(dllexport) BSShaderMaterial;
+class __declspec(dllexport) BSShaderProperty;
 class __declspec(dllexport) BSShaderManager;
 
 #include "bscore/bscoreutils.h"
 #include "bsresource/bsresourceentrydb.h"
 #include "bsresource/bsresourcestreamer.h"
 #include "bsshader/bsshadermanager.h"
+#include "bsshader/bsshadermaterial.h"
+#include "bsshader/bsshaderproperty.h"
 #include "gamebryo/corelibs/nimain/bsgeometry.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/nimatrix3.h"

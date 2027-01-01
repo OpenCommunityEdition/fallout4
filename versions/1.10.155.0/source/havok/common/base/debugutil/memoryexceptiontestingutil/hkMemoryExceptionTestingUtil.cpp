@@ -7,6 +7,12 @@ void hkSetOutOfMemoryState(hkMemoryAllocator::MemoryState aeMemoryState) {
     hkOutOfMemoryState = aeMemoryState;
 }
 
+hkMemoryExceptionTestingUtil::hkMemoryExceptionTestingUtil() {
+    m_frameCounter = 0;
+    m_outOfMemory = false;
+    m_allowMemoryExceptions = false;
+}
+
 hkMemoryExceptionTestingUtil::~hkMemoryExceptionTestingUtil() {}
 
 void hkMemoryExceptionTestingUtil::destroy() {

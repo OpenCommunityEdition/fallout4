@@ -19,6 +19,12 @@ SFRenderBufferManager::SFRenderBufferManager() :
 
 SFRenderBufferManager::~SFRenderBufferManager() {}
 
+void SFRenderBufferManager::EndFrame() {
+    Scaleform::Render::RBGenericImpl::RenderBufferManager::EndFrame();
+    int useLargeCache = bScaleformLargeCacheModeAllowed.uValue.b && &UI::QInstance() && UI::QInstance().QUseLargeCacheRenderMode();
+    ReuseLimit = static_cast<unsigned char>(useLargeCache) ? 0xFD8000 : 0;
+}
+
 bool SFRenderBufferManager::UseLargeCacheReusePolicy() const {
     return bScaleformLargeCacheModeAllowed.Bool() && &UI::QInstance() && UI::QInstance().QUseLargeCacheRenderMode();
 }

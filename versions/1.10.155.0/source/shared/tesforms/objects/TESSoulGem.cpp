@@ -6,6 +6,8 @@
 #include "shared/tesforms/objects/tesobjectmisc.h"
 #include "shared/tesforms/objects/tessoulgem.h"
 
+extern SettingT<GameSettingCollection> sNone;
+
 SettingT<GameSettingCollection> TESSoulGem::sSoulLevelNamePetty("sSoulLevelNamePetty", "Petty");
 SettingT<GameSettingCollection> TESSoulGem::sSoulLevelNameLesser("sSoulLevelNameLesser", "Lesser");
 SettingT<GameSettingCollection> TESSoulGem::sSoulLevelNameCommon("sSoulLevelNameCommon", "Common");
@@ -34,6 +36,31 @@ void TESSoulGem::InitializeData() {
     cCurrentSoul = 0;
     cSoulCapacity = 0;
     TESForm::InitializeData();
+}
+
+const char *TESSoulGem::GetSoulLevelName(SOUL_LEVEL aeVal) {
+    const char *pretval = nullptr;
+    switch (aeVal) {
+    case SOUL_NONE:
+        pretval = sNone.String();
+        break;
+    case SOUL_PETTY:
+        pretval = sSoulLevelNamePetty.String();
+        break;
+    case SOUL_LESSER:
+        pretval = sSoulLevelNameLesser.String();
+        break;
+    case SOUL_COMMON:
+        pretval = sSoulLevelNameCommon.String();
+        break;
+    case SOUL_GREATER:
+        pretval = sSoulLevelNameGreater.String();
+        break;
+    case SOUL_GRAND:
+        pretval = sSoulLevelNameGrand.String();
+        break;
+    }
+    return pretval;
 }
 
 BGSKeyword *TESSoulGem::GetDefaultKeyword() const {

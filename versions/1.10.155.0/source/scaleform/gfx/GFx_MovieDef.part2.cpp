@@ -326,77 +326,6 @@ namespace Scaleform
 }   // namespace f4m_1421f11d0
 #pragma pop_macro("SF_NOVTABLE")
 
-// @f4 0x1421f16d0
-// Scaleform::GFx::GFxMovieDefImplKey::GFxMovieDefImplKey   gfx_moviedef.cpp:2271
-namespace f4m_1421f16e0 {
-extern void* DAT_142eca8b0;
-
-namespace Scaleform {
-
-class RefCountImplCore
-{
-public:
-    RefCountImplCore() : RefCount(1) { }
-    virtual ~RefCountImplCore();
-    volatile int RefCount;
-};
-
-class __declspec(novtable) RefCountImpl : public RefCountImplCore
-{
-public:
-    RefCountImpl() { *reinterpret_cast<void**>(this) = &DAT_142eca8b0; }
-};
-
-namespace GFx {
-
-class Resource
-{
-public:
-    void AddRef();
-};
-
-class MovieDataDef : public Resource
-{
-};
-
-class MovieDefBindStates
-{
-public:
-    void Scaleform_RefCountImpl_AddRef();
-    void AddRef() { Scaleform_RefCountImpl_AddRef(); }
-};
-
-}
-
-template <class C>
-class Ptr
-{
-public:
-    Ptr(C* p) { if (p) p->AddRef(); pObject = p; }
-    C* pObject;
-};
-
-namespace GFx {
-
-class __declspec(novtable) GFxMovieDefImplKey : public RefCountImpl
-{
-public:
-    GFxMovieDefImplKey(MovieDataDef* pdataDef, MovieDefBindStates* pbindStates);
-
-    Ptr<MovieDataDef> pDataDef;
-    Ptr<MovieDefBindStates> pBindStates;
-};
-
-// src: PC_PDB_2019 0x1421f16e0
-GFxMovieDefImplKey::GFxMovieDefImplKey(MovieDataDef* pdataDef, MovieDefBindStates* pbindStates)
-    : pDataDef(pdataDef), pBindStates(pbindStates)
-{
-}
-
-}
-}
-}   // namespace f4m_1421f16e0
-
 // @f4 0x1421f18e0
 // Scaleform::GFx::MovieDataDef::LoadTaskData::LoadTaskData   gfx_moviedef.cpp:284
 #pragma push_macro("SF_NOVTABLE")
@@ -5485,87 +5414,6 @@ Ptr<Render::ShapeMeshProvider> GFx::MovieDefImpl::BindTaskData::GetShapeMeshProv
 }
 }   // namespace f4m_1421fb780
 
-// @f4 0x1421fe490
-// Scaleform::GFx::MovieDefImpl::BindTaskData::SetResourceBindData   gfx_moviedef.cpp:2178
-namespace f4m_1421fe4a0 {
-namespace Scaleform { namespace GFx {
-class Resource {
-public:
-    void Release();
-};
-class ResourceId {
-public:
-    ResourceId(const ResourceId& o) : Id(o.Id) {}
-    uint32_t Id;
-};
-struct ResourceBindData;
-class ResourceHandle {
-public:
-    enum HandleType { RH_Pointer = 0, RH_Index = 1 };
-    ResourceHandle() : HType(RH_Pointer), pResource(0) {}
-    ~ResourceHandle() {
-        if (HType == RH_Pointer && pResource)
-            pResource->Release();
-    }
-    unsigned GetBindIndex() const { return BindIndex; }
-    HandleType HType;
-    union {
-        Resource* pResource;
-        unsigned BindIndex;
-    };
-};
-class ResourceBinding {
-public:
-    void SetBindData(unsigned index, const ResourceBindData& bindData);
-};
-class MovieDataDef {
-public:
-    class LoadTaskData;
-    LoadTaskData* GetLoadTaskData() const { return pData; }
-    class LoadTaskData {
-    public:
-        bool GetResourceHandle(ResourceHandle* phandle, ResourceId rid) const;
-    };
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    LoadTaskData* pData;   // 40
-};
-class MovieDefImpl {
-public:
-    class BindTaskData {
-    public:
-        bool SetResourceBindData(ResourceId rid, ResourceBindData& bindData, const char* pimportSymbolName);
-        MovieDataDef* GetDataDef() const { return pDataDef; }
-        uint64_t unk00;
-        uint64_t unk08;
-        uint64_t unk10;
-        MovieDataDef* pDataDef;          // 18
-        uint64_t unk20;
-        uint64_t unk28;
-        ResourceBinding ResourceBinding;  // 30
-    };
-};
-}}
-
-using namespace Scaleform::GFx;
-
-// src: PC_PDB_2019 0x1421fe4a0
-bool MovieDefImpl::BindTaskData::SetResourceBindData(ResourceId rid, ResourceBindData& bindData, const char*) {
-    ResourceHandle rh;
-    if (GetDataDef()->GetLoadTaskData()->GetResourceHandle(&rh, rid)) {
-        ResourceBinding.SetBindData(rh.GetBindIndex(), bindData);
-        return true;
-    }
-    return false;
-}
-}   // namespace f4m_1421fe4a0
-
 // @f4 0x1421fe550
 // Scaleform::GFx::MovieDataDef::TranslateFrameString   gfx_moviedef.cpp:196
 namespace f4m_1421fe560 {
@@ -5798,4 +5646,3 @@ bool MovieDefImpl::BindTaskData::WaitForBindStateFlags(unsigned int flags)
 }
 }
 }   // namespace f4m_1421fefe0
-

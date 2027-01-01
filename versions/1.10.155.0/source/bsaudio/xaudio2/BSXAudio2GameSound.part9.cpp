@@ -165,76 +165,6 @@ BSXAudio2GameSound::BSXAudio2GameSound(const BSResource::ID& arFile)
 }
 }   // namespace f4m_141afab40
 
-// @f4 0x141afb120
-// BSXAudio2GameSound::TestAsyncOpenReady   bsxaudio2gamesound.cpp:205
-namespace f4m_141afb130 {
-bool BSXAudio2DataSrc_DoTestAsyncOpenReady(void* format);
-
-struct Voice_141afb130 {
-    char unk00[0x68];
-    void* format;  // 68
-};
-
-// src: reasoned; true when the voice has a format and BSXAudio2DataSrc_DoTestAsyncOpenReady accepts it. Name unknown.
-bool BSXAudio2GameSound_TestAsyncOpenReady(const Voice_141afb130* voice)
-{
-    void* format = voice->format;
-    return format && BSXAudio2DataSrc_DoTestAsyncOpenReady(format);
-}
-}   // namespace f4m_141afb130
-
-// @f4 0x141afb150
-// BSXAudio2GameSound::FinishAsyncOpen   bsxaudio2gamesound.cpp:212
-namespace f4m_141afb160 {
-// BSXAudio2GameSound, virtual function slot 8.  src: RTTI
-struct BSXAudio2GameSound {
-    void* vftable;                  // +0x00
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    void* soundSource;              // +0x68
-    uint64_t unk70;
-    uint64_t unk78;
-    uint64_t unk80;
-    uint64_t unk88;
-    uint64_t unk90;
-    uint32_t flags;                 // +0x98
-    uint32_t unk9C;
-
-    void BSXAudio2GameSound_FinishAsyncOpen();
-};
-
-extern __declspec(thread) int etMemContextS;   // thread slot at SECREL 0x9c0
-extern int _tls_index;
-bool BSXAudio2DataSrc_DoFinishAsyncOpen(void* sound);
-void BSGameSound_OpenResult(BSXAudio2GameSound* self, int stopped);
-
-struct TlsSave { int value; };
-
-void BSXAudio2GameSound::BSXAudio2GameSound_FinishAsyncOpen() {
-    TlsSave saved;
-    saved.value = etMemContextS;
-    etMemContextS = 0x2f;
-    bool stopped = false;
-    void* sound = soundSource;
-    if (sound && BSXAudio2DataSrc_DoFinishAsyncOpen(sound)) {
-        flags &= ~2u;
-        stopped = true;
-    }
-    BSGameSound_OpenResult(this, stopped);
-    etMemContextS = saved.value;
-}
-}   // namespace f4m_141afb160
-
 // @f4 0x141afb540
 // BSXAudio2GameSound::Copy   bsxaudio2gamesound.cpp:315
 namespace f4m_141afb550 {
@@ -483,28 +413,6 @@ bool BSXAudio2GameSound::Update()
     return BSGameSound::Update();
 }
 }   // namespace f4m_141afbb60
-
-// @f4 0x141afbd20
-// BSXAudio2GameSound::Seek   bsxaudio2gamesound.cpp:1099
-namespace f4m_141afbd30 {
-unsigned int BSXAudio2DataSrc_MillisecondsToSamples(void* format);
-void BSXAudio2GameSound_SeekInSamples(void* voice, unsigned int value);
-
-struct Voice_141afbd30 {
-    char unk000[0x68];
-    void* format;      // 68
-    char unk070[0x1b0];
-    void* source;      // 220
-};
-
-// src: reasoned; with a source, BSXAudio2GameSound_SeekInSamples with BSXAudio2DataSrc_MillisecondsToSamples of the format. Name unknown.
-void BSXAudio2GameSound_Seek(Voice_141afbd30* voice)
-{
-    if (voice->source) {
-        BSXAudio2GameSound_SeekInSamples(voice, BSXAudio2DataSrc_MillisecondsToSamples(voice->format));
-    }
-}
-}   // namespace f4m_141afbd30
 
 // @f4 0x141afbd60
 // BSXAudio2GameSound::SeekInSamples   bsxaudio2gamesound.cpp:1108
@@ -789,30 +697,6 @@ unsigned int BSXAudio2GameSound::GetCurrentPlaybackSamples() const
 }
 }   // namespace f4m_141afc0c0
 
-// @f4 0x141afc1a0
-// BSXAudio2GameSound::GetCurrentPlaybackPosition   bsxaudio2gamesound.cpp:1264
-namespace f4m_141afc1b0 {
-unsigned int BSXAudio2GameSound_GetCurrentPlaybackSamples(void* voice);
-unsigned int BSXAudio2DataSrc_SamplesToMilliseconds(void* format, unsigned int samples);
-
-struct Voice_141afc1b0 {
-    char unk000[0x68];
-    void* format;      // 68
-    char unk070[0x1b0];
-    void* source;      // 220
-};
-
-// src: reasoned; BSXAudio2GameSound_GetCurrentPlaybackSamples's value converted through the format (BSXAudio2DataSrc_SamplesToMilliseconds), or 0 without a source. Name unknown.
-unsigned int BSXAudio2GameSound_GetCurrentPlaybackPosition(Voice_141afc1b0* voice)
-{
-    if (voice->source) {
-        void* format = voice->format;
-        return BSXAudio2DataSrc_SamplesToMilliseconds(format, BSXAudio2GameSound_GetCurrentPlaybackSamples(voice));
-    }
-    return 0;
-}
-}   // namespace f4m_141afc1b0
-
 // @f4 0x141afc1e0
 // BSXAudio2GameSound::ProcessEvent   bsxaudio2gamesound.cpp:1487
 namespace f4m_141afc1f0 {
@@ -1003,34 +887,6 @@ BSEventNotifyControl BSXAudio2GameSound::ProcessEvent(const BSXAudio2StreamEvent
     return result;
 }
 }   // namespace f4m_141afc1f0
-
-// @f4 0x141afc4e0
-// BSXAudio2GameSound::ClearDefaultOutputMatrices   bsxaudio2gamesound.cpp:1654
-namespace f4m_141afc4f0 {
-extern unsigned int DAT_1438cce00;
-extern unsigned __int64 DAT_145b0d710;
-extern MemoryManager DAT_1438cc980;
-extern unsigned __int64 DAT_145b0d718;
-void MemoryManager_UpdateInitState(void*, void*);
-
-void BSXAudio2GameSound_ClearDefaultOutputMatrices()
-{
-	unsigned __int64 v0 = DAT_145b0d710;
-	if (DAT_1438cce00 != 2)
-	{
-	MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-	}
-	DAT_1438cc980.Deallocate((void*)v0, false);
-	unsigned __int64 v1 = DAT_145b0d718;
-	DAT_145b0d710 = 0;
-	if (DAT_1438cce00 != 2)
-	{
-	MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-	}
-	DAT_1438cc980.Deallocate((void*)v1, false);
-	DAT_145b0d718 = 0;
-}
-}   // namespace f4m_141afc4f0
 
 // @f4 0x141afc720
 // BSXAudio2GameSound::SubmitStreamPacket   bsxaudio2gamesound.cpp:1350
@@ -1598,132 +1454,6 @@ void BSXAudio2GameSound::StopImpl(bool immediate)
 }
 }   // namespace f4m_141afcbd0
 
-// @f4 0x141afcfc0
-// BSXAudio2GameSound::StopSyncedPlaybackImpl   bsxaudio2gamesound.cpp:1614
-namespace f4m_141afcfd0 {
-class IXAudio2SourceVoice_141afcfd0
-{
-public:
-    virtual void s00();
-    virtual void s08();
-    virtual void s10();
-    virtual void s18();
-    virtual void s20();
-    virtual void s28();
-    virtual void s30();
-    virtual void s38();
-    virtual void s40();
-    virtual void s48();
-    virtual void s50();
-    virtual void s58();
-    virtual void s60();
-    virtual void s68();
-    virtual void s70();
-    virtual void s78();
-    virtual void s80();
-    virtual void s88();
-    virtual void s90();
-    virtual void s98();
-    virtual int32_t Stop(uint32_t flags, uint32_t operationSet);     // 0xa0
-    virtual int32_t Start(uint32_t flags, uint32_t operationSet);    // 0xa8
-    virtual int32_t FlushSourceBuffers();                            // 0xb0
-};
-
-void BSXAudio2StreamState_UnregisterForStreamEvents(void* target, void* argument);
-
-class BSXAudio2GameSound
-{
-public:
-    virtual void v00();
-    virtual void v08();
-    virtual void v10();
-    virtual void v18();
-    virtual void v20();
-    virtual void v28();
-    virtual void v30();
-    virtual void v38();
-    virtual void v40();
-    virtual void v48();
-    virtual void v50();
-    virtual void v58();
-    virtual void v60();
-    virtual void v68();
-    virtual void v70();
-    virtual void v78();
-    virtual void v80();
-    virtual void v88();
-    virtual void v90();
-    virtual void v98();
-    virtual void va0();
-    virtual void va8();
-    virtual void BSXAudio2GameSound_StopSyncedPlaybackImpl();       // 0xb0
-
-    char pad08[0x90];
-    uint32_t flags;                     // 0x98
-    char pad9c[0x34];
-    char argument[0x50];                // 0xd0
-    char pad120[0x100];
-    IXAudio2SourceVoice_141afcfd0* voice;   // 0x220
-    void* target;                       // 0x228
-};
-
-void BSXAudio2GameSound::BSXAudio2GameSound_StopSyncedPlaybackImpl()
-{
-    uint32_t f = flags;
-    f &= ~0x2000u;
-    flags = f;
-    bool a = (f >> 7) & 1;
-    bool b = (f >> 9) & 1;
-    if (a || b)
-    {
-        if (voice->Stop(0, 0) >= 0)
-            voice->FlushSourceBuffers();
-    }
-    flags &= ~0x280u;
-    if (target)
-        BSXAudio2StreamState_UnregisterForStreamEvents(target, argument);
-}
-}   // namespace f4m_141afcfd0
-
-// @f4 0x141afd050
-// BSXAudio2GameSound::SetVolumeImpl   bsxaudio2gamesound.cpp:471
-namespace f4m_141afd060 {
-float BSGameSound_CalcEffectiveVolumeAmplitude();
-
-struct Sound_141afd060
-{
-    virtual void unk00();
-    virtual void unk01();
-    virtual void unk02();
-    virtual void unk03();
-    virtual void unk04();
-    virtual void unk05();
-    virtual void unk06();
-    virtual void unk07();
-    virtual void unk08();
-    virtual void unk09();
-    virtual void unk0A();
-    virtual void unk0B();
-    virtual void SetVolume(float volume, void* extra); // slot 12
-};
-
-struct Object_141afd060
-{
-    void BSXAudio2GameSound_SetVolumeImpl();
-
-    uint8_t          unk000[0x220];
-    Sound_141afd060* sound; // 0x220
-};
-
-void Object_141afd060::BSXAudio2GameSound_SetVolumeImpl()
-{
-    if (sound)
-    {
-        sound->SetVolume(BSGameSound_CalcEffectiveVolumeAmplitude(), NULL);
-    }
-}
-}   // namespace f4m_141afd060
-
 // @f4 0x141afd7d0
 // BSXAudio2GameSound::DoApplyReverbIndex   bsxaudio2gamesound.cpp:1065
 namespace f4m_141afd7e0 {
@@ -1786,81 +1516,6 @@ void BSXAudio2GameSound_DoApplyReverbIndex(Object_141afd7e0* obj)
                   &obj->subObject, obj->byteC0, amount, (obj->flags >> 15) & 1);
 }
 }   // namespace f4m_141afd7e0
-
-// @f4 0x141afdab0
-// BSXAudio2GameSound::StartXAudio2Voice   bsxaudio2gamesound.cpp:773
-namespace f4m_141afdac0 {
-struct PlayerInterface;
-
-struct PlaybackInfo
-{
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t unk08;
-    uint32_t position;
-    uint64_t unk10;
-    uint64_t unk18;
-};
-
-// Function table of the playback interface, listed up to the entries this routine uses.
-struct PlayerTable
-{
-    void* slot00;
-    void* slot01;
-    void* slot02;
-    void* slot03;
-    void* slot04;
-    void* slot05;
-    void* slot06;
-    void* slot07;
-    void* slot08;
-    void* slot09;
-    void* slot10;
-    void* slot11;
-    void* slot12;
-    void* slot13;
-    void* slot14;
-    void* slot15;
-    void* slot16;
-    void* slot17;
-    void* slot18;
-    int32_t (*SetPosition)(PlayerInterface* player, int32_t position, int32_t flags);
-    void* slot20;
-    void* slot21;
-    void* slot22;
-    void* slot23;
-    void* slot24;
-    int32_t (*GetInfo)(PlayerInterface* player, PlaybackInfo* info);
-};
-
-struct PlayerInterface
-{
-    const PlayerTable* vtable;
-};
-
-struct Playback
-{
-    uint8_t unk00[0x220];
-    PlayerInterface* player;
-    uint8_t unk228[0x10];
-    int32_t offset;
-
-    int32_t BSXAudio2GameSound_StartXAudio2Voice(int32_t base);
-};
-
-// Rebases the offset on the player's current position and restarts the player; fails when no player is attached.
-int32_t Playback::BSXAudio2GameSound_StartXAudio2Voice(int32_t base)
-{
-    if (player)
-    {
-        PlaybackInfo info;
-        player->vtable->GetInfo(player, &info);
-        offset = info.position - base;
-        return player->vtable->SetPosition(player, 0, 0);
-    }
-    return 0x80004005;
-}
-}   // namespace f4m_141afdac0
 
 // @f4 0x141afdb60
 // BSXAudio2GameSound::OnBufferEnd   bsxaudio2gamesound.cpp:1471

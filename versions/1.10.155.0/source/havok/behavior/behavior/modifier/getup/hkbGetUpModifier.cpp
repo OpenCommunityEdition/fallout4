@@ -10,6 +10,11 @@ void hkbGetUpModifier::activate(const hkbContext &arHkbContext) {
     m_timeStep = 0.0f;
 }
 
+void hkbGetUpModifier::update(const hkbContext &context, float deltaTime) {
+    m_timeSinceBegin += deltaTime;
+    m_timeStep += deltaTime;
+}
+
 hkbNode *hkbGetUpModifier::cloneNode(hkbBehaviorGraph &arHkbBehaviorGraph) const {
     return new hkbGetUpModifier(*this);
 }

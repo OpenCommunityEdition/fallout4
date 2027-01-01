@@ -75,11 +75,15 @@ namespace WeaponProperties { namespace { BGSAimModel *GetOrCreateAimModel(TESObj
 #undef BS_FILE
 #define BS_FILE "..\\Shared\\TESForms\\Objects\\TESObjectWEAP.cpp"
 namespace BGSTypedFormValuePair { void ModValues(BSTArray<BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal>> *&arpPairs, const BGSMod::Property::Mod &arMod, const TESBoundObject *apObj, BSTArray<BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal>> *apOrigPairs, unsigned char acRank); }
+namespace WeaponUtils { extern BSTEventSource<WeaponFiredEvent> WeaponFiredEventSource; }
+extern BSFixedString WEAPON_PROJECTILE_NODE;
+extern const SettingT<GameSettingCollection> *CombatSneakAttackMultipliersA[12];
+extern const char *pMeleeAttackSpeedLabels[5];
+BaseFormComponent *GetComponentsWEAP(TESForm *, unsigned int);
 namespace BSGraphics {
 namespace Utility {
 void CombineIntoCombinedTriShapes(NiNode *apNode, bool abDetachGeometries, unsigned int *apuiOriginalCount, unsigned int *apuiCombinedCount);
 }}
-extern BSFixedString WEAPON_PROJECTILE_NODE;
 extern BSFixedString WEAPON_PROJECTILE_NODE_BACKUP;
 extern SettingT<GameSettingCollection> fGunShellCameraDistance;
 extern SettingT<GameSettingCollection> fGunShellDirectionRandomize;
@@ -107,9 +111,6 @@ namespace WeaponUtils {
 float CalculateWeaponAnimationTime(TESNPC &arNPC, TESObjectREFR *apActor, const TESObjectWEAP &arWeapon, BGSKeywordForm *apWeaponKeywords,
                                    DEFAULT_OBJECT aeAction, const char *apQueryReasonForWarning, const BSFixedString &arEventName);
 }
-namespace WeaponUtils { extern BSTEventSource<WeaponFiredEvent> WeaponFiredEventSource; }
-extern const SettingT<GameSettingCollection> *CombatSneakAttackMultipliersA[12];
-extern const char *pMeleeAttackSpeedLabels[5];
 
 namespace WeaponProperties { namespace {
 
@@ -156,6 +157,16 @@ SettingT<INISettingCollection> bAimSights("bAimSights:Combat", false);
 SettingT<INISettingCollection> bForceNPCsUseAmmo("bForceNPCsUseAmmo:Combat", false);
 SettingT<INISettingCollection> f1PArrowTiltUpAngle("f1PArrowTiltUpAngle:Combat", 2.0f);
 SettingT<INISettingCollection> f3PArrowTiltUpAngle("f3PArrowTiltUpAngle:Combat", 2.5f);
+BGSDefaultObject WeaponEquipSlot("Weapon Equip Slot", 124, "Default Equip Slot for weapons");
+BGSDefaultObject WeaponRequiresMods("Weapon Requires Mods Keyword", 4, "Indicates the weapon requires mods to be functional");
+
+namespace {
+
+BSFixedString WEAPON_PROJECTILE_NODE("ProjectileNode");
+BSFixedString WEAPON_PROJECTILE_NODE_BACKUP("##ProjectileNode");
+RegisterComponentAccessFunction WEAPregister(43, GetComponentsWEAP);
+
+}  // namespace
 
 namespace WeaponProperties { namespace {
 
@@ -224,6 +235,16 @@ void ModZDCameraOffsetZ(TESObjectWEAP::InstanceData &arData, const BGSMod::Prope
     BGSZoomData *pzd = GetOrCreateZoomData(arData);
     pzd->ZoomData.CameraOffset.z = arMod.StepValue(pzd->ZoomData.CameraOffset.z, fbaseval, acRank);
 }
+
+}}  // namespace WeaponProperties
+
+namespace WeaponUtils {
+
+BSTEventSource<WeaponFiredEvent> WeaponFiredEventSource;
+
+}  // namespace WeaponUtils
+
+namespace WeaponProperties { namespace {
 
 bool GetZDCameraOffsetZ(const TESObjectWEAP::InstanceData &arData, BGSMod::Filter::Value &arDest) {
     if (arData.pZoomData) {
@@ -2127,9 +2148,7 @@ int TESObjectWEAP::GetSoundLevelValue(const TESObjectWEAP::InstanceData *apData)
     return AiFormulas::GetSoundLevelValue(WeaponData.eSoundLevel, WeaponData.fSoundLevelMult);
 }
 
-const BSFixedString &TESObjectWEAP::GetFireNodeName() const {
-    return WEAPON_PROJECTILE_NODE;
-}
+
 
 float TESObjectWEAP::GetSneakAttackMultiplier() const {
     if (static_cast<unsigned char>(WeaponData.eType) <= 11)
@@ -2185,7 +2204,6 @@ TESObjectWEAP::RangedData::RangedData()
       eRumblePattern(RUMBLE_CONSTANT), cNumProjectiles(1) {}
 
 float TESObjectWEAP::CalcSightsAdjustedFOV(float afDefaultFOV, const TESObjectWEAP::InstanceData *apData) const {
-    static const float RAD_TO_DEG = 57.295776f;
     float fadjustedFOV = BGSZoomData::fDefaultFOVMult;
     float fval = fadjustedFOV;
     BGSZoomData *reference = 0;

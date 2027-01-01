@@ -1,3 +1,8 @@
+#include "bscore/memorymanager.h"
+#include "game/savegame/bgschangeflags.h"
+#include "game/savegame/bgssaveloadstructs.h"
+#include "game/savegame/buffers/bgssaveformbuffer.h"
+#include "game/savegame/buffers/bgssavegamebuffer.h"
 #include "shared/formcomponents/tesspelllist.h"
 #include "shared/magic/spellitem.h"
 #include "shared/tesforms/gameplay/tesshout.h"
@@ -6,6 +11,22 @@
 TESSpellList::TESSpellList() : pSpellData(0) {}
 
 void TESSpellList::InitializeDataComponent() {}
+
+void TESSpellList::ClearDataComponent() {
+    SpellData *pSpellData = this->pSpellData;
+    if (pSpellData) {
+        delete pSpellData;
+        this->pSpellData = 0;
+    }
+}
+
+void TESSpellList::FreeSpellList() {
+    SpellData *pSpellData = this->pSpellData;
+    if (pSpellData) {
+        delete pSpellData;
+        this->pSpellData = 0;
+    }
+}
 
 bool TESSpellList::AddSpell(SpellItem *apSpellIn) {
     bool bresult = false;
@@ -34,6 +55,23 @@ bool TESSpellList::AddSpell(SpellItem *apSpellIn) {
             pSpellData->pSpellsA = ppnewspells;
             ++pSpellData->uiNumSpells;
         }
+        bresult = true;
+    }
+    return bresult;
+}
+
+bool TESSpellList::AddSpell(TESShout *apShoutIn) {
+    bool bresult = false;
+    if (apShoutIn && !HasShout(apShoutIn)) {
+        if (!pSpellData)
+            pSpellData = new SpellData;
+        TESShout **ppnewshouts = new TESShout *[pSpellData->uiNumShouts + 1];
+        for (unsigned int i = 0; i < pSpellData->uiNumShouts; ++i)
+            ppnewshouts[i] = pSpellData->pShoutsA[i];
+        ppnewshouts[pSpellData->uiNumShouts] = apShoutIn;
+        delete[] pSpellData->pShoutsA;
+        pSpellData->pShoutsA = ppnewshouts;
+        ++pSpellData->uiNumShouts;
         bresult = true;
     }
     return bresult;
@@ -127,4 +165,21 @@ void TESSpellList::RemoveSpell(TESShout *apSpell, bool abMaintainOrder) {
             i = pSpellData->uiNumShouts--;
         }
     }
+}
+
+void TESSpellList::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) {
+    if (!apSaveGameBuffer->GetChangeFlags().CheckFlags(0x10))
+        return;
+    unsigned int isaveCount = pSpellData ? pSpellData->uiNumSpells : 0;
+    apSaveGameBuffer->SaveVariableSizedValue(isaveCount);
+    for (unsigned int i = 0; i < isaveCount; ++i)
+        apSaveGameBuffer->SaveFormID(pSpellData->pSpellsA[i], 0);
+    isaveCount = pSpellData ? pSpellData->uiNumLevSpells : 0;
+    apSaveGameBuffer->SaveVariableSizedValue(isaveCount);
+    for (unsigned int j = 0; j < isaveCount; ++j)
+        apSaveGameBuffer->SaveFormID(pSpellData->pLevSpellsA[j], 0);
+    isaveCount = pSpellData ? pSpellData->uiNumShouts : 0;
+    apSaveGameBuffer->SaveVariableSizedValue(isaveCount);
+    for (unsigned int k = 0; k < isaveCount; ++k)
+        apSaveGameBuffer->SaveFormID(pSpellData->pShoutsA[k], 0);
 }

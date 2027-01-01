@@ -596,28 +596,6 @@ uint64_t GFx_ConstShapeWithStyles_Clone(uint64_t arg1)
 }
 }   // namespace f4m_14231a190
 
-// @f4 0x14231a360
-// Scaleform::GFx::StrokeStyleSwfReader::ConvertSwfLineStyles   gfx_shapeswf.cpp:302
-namespace f4m_14231a370 {
-// src: reasoned name — flag-mask normalizer. Copies the low ten flag bits into
-// the result, with a combined-flag case for the pair of bits 1 and 2.
-uint32_t NormalizeFlagMask(uint32_t flags) {
-    uint32_t result = 0;
-    if (flags & 1u) result = 1u;
-    if (flags & 2u) result |= 2u;
-    if (flags & 4u) result |= 4u;
-    if ((flags & 6u) == 6u) result = 6u;
-    if (flags & 0x10u) result |= 0x10u;
-    if (flags & 0x20u) result |= 0x20u;
-    if (flags & 0x40u) result |= 0x40u;
-    if (flags & 0x80u) result |= 0x80u;
-    if (flags & 0x100u) result |= 0x100u;
-    if (flags & 0x200u) result |= 0x200u;
-    if (flags & 8u) result |= 8u;
-    return result;
-}
-}   // namespace f4m_14231a370
-
 // @f4 0x14231a760
 // Scaleform::GFx::ConstShapeWithStyles::GetFillStyle   gfx_shapeswf.cpp:1390
 namespace f4m_14231a770 {
@@ -701,31 +679,6 @@ Scaleform::Render::StrokeStyleType& GFx_ConstShapeWithStyles_GetStrokeStyle(cons
                                                          *(const uint64_t*)((const char*)self + 0x20));
 }
 }   // namespace f4m_14231a9a0
-
-// @f4 0x14231a9c0
-// Scaleform::GFx::ShapeSwfReader::GetStrokeStyleCount   gfx_shapeswf.cpp:685
-namespace f4m_14231a9d0 {
-struct Record_14231a9d0
-{
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0c;
-    int unk10;
-    int unk14;
-    int unk18;
-    int unk1c;
-    int unk20;
-    int unk24;
-    int unk28;
-    int unk2c;
-    int unk30;
-};
-int GFx_ShapeSwfReader_GetStrokeStyleCount(const Record_14231a9d0* record)
-{
-    return record->unk30;
-}
-}   // namespace f4m_14231a9d0
 
 // @f4 0x14231ab30
 // Scaleform::GFx::ConstShapeNoStyles::Read   gfx_shapeswf.cpp:1348

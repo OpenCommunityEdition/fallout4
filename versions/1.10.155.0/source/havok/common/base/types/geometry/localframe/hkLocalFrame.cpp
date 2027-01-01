@@ -1,4 +1,6 @@
 #include "havok/common/base/math/matrix/hktransformf.h"
+#include "havok/common/base/math/vector/hkvector4f.h"
+#include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/object/hkreferencedobject.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/types/geometry/localframe/hklocalframe.h"
@@ -14,6 +16,28 @@ void hkLocalFrame::getTransformToRoot(hkTransformf &arTransformf) const {
     } else {
         getLocalTransform(arTransformf);
     }
+}
+
+void hkLocalFrame::getLocalPosition(hkVector4f &position) const {
+    hkTransformf transform;
+    getLocalTransform(transform);
+    position.m_quad = transform.getColumn<3>().m_quad;
+}
+
+void hkLocalFrame::getDescendants(hkArrayBase<const hkLocalFrame *> &descendants, hkMemoryAllocator &a) const {
+    if (!getNumChildFrames())
+        return;
+    for (int i = 0; i < getNumChildFrames(); ++i) {
+        hkLocalFrame *child = getChildFrame(i);
+        if (child) {
+            descendants._pushBack(a, child);
+            child->getDescendants(descendants, a);
+        }
+    }
+}
+
+void hkSimpleLocalFrame::setLocalTransform(const hkTransformf &transform) {
+    m_transform = transform;
 }
 
 void hkSimpleLocalFrame::setGroup(const hkLocalFrameGroup *apLocalFrameGroup) {

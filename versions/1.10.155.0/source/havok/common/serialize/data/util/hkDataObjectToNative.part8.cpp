@@ -2,64 +2,6 @@
 #include <windows.h>
 #include "hkPlanarPrelude.h"
 
-// @f4 0x141939860
-// hkDataObjectToNative::findClassOf   hkdataobjecttonative.cpp:50
-namespace f4m_141939870 {
-// src: PDB 1.10.155 (names and layouts of this function and its classes)
-
-class hkClass;
-
-class hkDataObjectImpl
-{
-public:
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual const hkClass* unknown010();
-};
-
-class hkDataObject
-{
-public:
-    hkDataObjectImpl* unknown000;
-};
-
-class hkClass
-{
-public:
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual const char* unknown010() const;
-};
-
-class hkClassNameRegistry
-{
-public:
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual const hkClass* unknown028(const char* name) const;
-};
-
-class hkDataObjectToNative
-{
-public:
-    const hkClassNameRegistry* classReg;
-    uint32_t allocatedOnHeap;
-    uint8_t unknown00c[0x4];
-
-    const hkClass* findClassOf(const hkDataObject& obj);
-};
-
-const hkClass* hkDataObjectToNative_findClassOf(hkDataObjectToNative* object, const hkDataObject& obj)
-{
-    const hkClass* dataClass = obj.unknown000->unknown010();
-    const char* className = dataClass->unknown010();
-    return object->classReg->unknown028(className);
-}
-}   // namespace f4m_141939870
-
 // @f4 0x14193b250
 // hkDataObjectToNative::fillNativeEnumMember   hkdataobjecttonative.cpp:649
 namespace f4m_14193b260 {

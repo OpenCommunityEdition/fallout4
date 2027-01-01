@@ -47,6 +47,7 @@ template hkArrayBase<hclStorageSetupMeshSection *>::hkArrayBase();
 
 
 
+
 template hclStorageSetupMeshSection *& hkArrayBase<hclStorageSetupMeshSection *>::operator[](int);
 template hclStorageSetupMeshSection *const & hkArrayBase<hclStorageSetupMeshSection *>::operator[](int) const;
 
@@ -59,6 +60,7 @@ template hclStorageSetupMeshSection *const & hkArrayBase<hclStorageSetupMeshSect
 
 
 template void hkArrayBase<hclStorageSetupMeshSection *>::_pushBack(hkMemoryAllocator &, hclStorageSetupMeshSection *const &);
+
 
 
 

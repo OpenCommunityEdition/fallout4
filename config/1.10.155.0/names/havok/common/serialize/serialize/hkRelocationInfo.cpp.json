@@ -1,16 +1,8 @@
 {
 "2": {
-"??0?$hkCachedHashMap@UhkStringMapOperations@f4m_141934a90@@UhkContainerHeapAllocator@@@f4m_141934a90@@QEAA@UhkStringMapOperations@1@@Z": "??0?$hkCachedHashMap@UhkStringMapOperations@@UhkContainerHeapAllocator@@@@QEAA@UhkStringMapOperations@@@Z",
 "??1?$hkCachedHashMap@UhkStringMapOperations@f4m_141934950@@UhkContainerHeapAllocator@2@@f4m_141934950@@QEAA@XZ": "??1?$hkCachedHashMap@UhkStringMapOperations@@UhkContainerHeapAllocator@@@@QEAA@XZ",
 "??1hkRelocationInfo@f4m_141934950@@QEAA@XZ": "??1hkRelocationInfo@@QEAA@XZ",
-"?addImport@hkRelocationInfo@f4m_141934a90@@QEAAXHPEBD@Z": "?addImport@hkRelocationInfo@@QEAAXHPEBD@Z",
 "?clear@?$hkStorageStringMap@HUhkContainerHeapAllocator@f4m_141934950@@@f4m_141934950@@QEAAXXZ": "?clear@?$hkStorageStringMap@HUhkContainerHeapAllocator@@@@QEAAXXZ",
-"?findKey@?$hkCachedHashMap@UhkStringMapOperations@f4m_141934a90@@UhkContainerHeapAllocator@@@f4m_141934a90@@QEBAPEAVDummy@@_K@Z": "?findKey@?$hkCachedHashMap@UhkStringMapOperations@@UhkContainerHeapAllocator@@@@QEBAPEAVDummy@@_K@Z",
-"?getKey@?$hkCachedHashMap@UhkStringMapOperations@f4m_141934a90@@UhkContainerHeapAllocator@@@f4m_141934a90@@QEBA_KPEAVDummy@@@Z": "?getKey@?$hkCachedHashMap@UhkStringMapOperations@@UhkContainerHeapAllocator@@@@QEBA_KPEAVDummy@@@Z",
-"?hkCachedHashMap_setValue@f4m_141934a90@@YAXPEAV?$hkCachedHashMap@UhkStringMapOperations@f4m_141934a90@@UhkContainerHeapAllocator@@@1@PEAVDummy@@_K@Z": "?setValue@?$hkCachedHashMap@UhkStringMapOperations@@UhkContainerHeapAllocator@@@@QEAAXPEAVDummy@@_K@Z",
-"?insert@?$hkCachedHashMap@UhkStringMapOperations@f4m_141934a90@@UhkContainerHeapAllocator@@@f4m_141934a90@@QEAAX_K0@Z": "?insert@?$hkCachedHashMap@UhkStringMapOperations@@UhkContainerHeapAllocator@@@@QEAAX_K0@Z",
-"?isValid@?$hkCachedHashMap@UhkStringMapOperations@f4m_141934a90@@UhkContainerHeapAllocator@@@f4m_141934a90@@QEBA?AVhkBool@@PEAVDummy@@@Z": "?isValid@?$hkCachedHashMap@UhkStringMapOperations@@UhkContainerHeapAllocator@@@@QEBA?AVhkBool@@PEAVDummy@@@Z",
-"?strDup@hkString@f4m_141934a90@@YAPEADPEBDAEAVhkMemoryAllocator@@@Z": "?strDup@hkString@@YAPEADPEBDAEAVhkMemoryAllocator@@@Z",
 "hkContainerHeapAllocator_s_alloc": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
 "hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A"
 },

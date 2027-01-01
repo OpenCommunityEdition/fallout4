@@ -1,8 +1,6 @@
 {
 "3": {
 "?BSLagBoneController_CopyMembers@f4m_141cfe910@@YAXPEAUPhysicsConstraintState@1@0PEAUPhysicsCloneContext@1@@Z": "?CopyMembers@BSLagBoneController@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z",
-"?IsEqual@BSLagBoneController@f4m_141cfeba0@@UEAA_NPEAVNiObject@2@@Z": "?IsEqual@BSLagBoneController@@UEAA_NPEAVNiObject@@@Z",
-"?IsEqual@NiTimeController@f4m_141cfeba0@@UEAA_NPEAVNiObject@2@@Z": "?IsEqual@NiTimeController@@UEAA_NPEAVNiObject@@@Z",
 "?NiTimeController_CopyMembers@f4m_141cfe910@@YAXPEAUPhysicsConstraintState@1@0PEAUPhysicsCloneContext@1@@Z": "?CopyMembers@NiTimeController@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z",
 "?etMemContextS@f4m_141cfe910@@3HA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
 },
@@ -14,18 +12,10 @@
 "?ToRotation@NiQuaternion@f4m_141cfed40@@QEBAXAEAVNiMatrix3@2@@Z": "?ToRotation@NiQuaternion@@QEBAXAEAVNiMatrix3@@@Z",
 "?Update@BSLagBoneController@f4m_141cfed40@@UEAAXAEAVNiUpdateData@2@@Z": "?Update@BSLagBoneController@@UEAAXAEAVNiUpdateData@@@Z"
 },
-"5": {
-"?FromRotation@NiQuaternion@f4m_141cff370@@QEAAXAEBVNiMatrix3@2@@Z": "?FromRotation@NiQuaternion@@QEAAXAEBVNiMatrix3@@@Z",
-"?SetTargetLocalData@BSLagBoneController@f4m_141cff370@@IEAAXXZ": "?SetTargetLocalData@BSLagBoneController@@IEAAXXZ"
-},
 "6": {
 "?BSLagBoneController_ms_RTTI@f4m_142af59e0@@3UTypeRegistration@1@A": "?ms_RTTI@BSLagBoneController@@2VNiRTTI@@B",
-"?DAT_142e34af8@f4m_141cfe9e0@@3MB": "__real@3fc8f5c3",
-"?LoadBinary@BSLagBoneController@f4m_141cfe9e0@@UEAAXAEAVNiStream@2@@Z": "?LoadBinary@BSLagBoneController@@UEAAXAEAVNiStream@@@Z",
-"?LoadBinary@NiTimeController@f4m_141cfe9e0@@UEAAXAEAVNiStream@2@@Z": "?LoadBinary@NiTimeController@@UEAAXAEAVNiStream@@@Z",
 "?NiRTTI_ctor@f4m_142af59e0@@YAXPEAUTypeRegistration@1@PEBDPEAUTypeInfo@1@@Z": "??0NiRTTI@@QEAA@PEBDPEBV0@@Z",
 "?NiTimeController_ms_RTTI@f4m_142af59e0@@3UTypeInfo@1@A": "?ms_RTTI@NiTimeController@@2VNiRTTI@@B",
-"?etMemContextS@f4m_141cfe9e0@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A",
 "?init_ms_RTTI@f4m_142af59e0@@YAXXZ": "`dynamic initializer for 'BSLagBoneController::ms_RTTI''"
 }
 }

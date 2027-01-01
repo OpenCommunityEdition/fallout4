@@ -8,6 +8,9 @@
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstsmartpointer.h"
 
+#undef BS_FILE
+#define BS_FILE "BSPathingStreamSimpleBuffer.cpp"
+
 bool BSPathingStreamRead::DoReadPathingRequest(BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount> &arTSmartPointer) { return false; }
 
 bool BSPathingStreamRead::DoReadPathingSolution(BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> &arTSmartPointer) { return false; }

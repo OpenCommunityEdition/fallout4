@@ -1540,85 +1540,6 @@ void BGSProcedureEscortExecState::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer, 
 }
 }   // namespace f4m_1406d0620
 
-// @f4 0x1406d08b0
-// BGSProcedureEscortExecState::InitLoadGame   bgsprocedureescort.cpp:1450
-namespace f4m_1406d08c0 {
-class Actor;
-
-class AIProcess {
-public:
-    void SetUpdateEditorDeadActorModel(bool abUpdate);
-};
-
-struct BGSLoadFormData {
-    Actor* GetActor();
-};
-
-class BGSLoadFormBuffer {
-public:
-    bool IsFlag5() const {
-        return ((flags >> 5) & 1) != 0;
-    }
-
-    char pad00[0x28];
-    BGSLoadFormData formData;
-    char pad28[0x20 - sizeof(BGSLoadFormData)];
-    uint16_t flags;
-};
-
-class Actor {
-public:
-    char pad00[0x300];
-    AIProcess* currentProcess;
-};
-
-struct BSPointerHandle_1406d08c0 {
-    uint32_t handle;
-    bool operator==(const BSPointerHandle_1406d08c0& rhs) const {
-        return handle == rhs.handle;
-    }
-};
-
-template <class T>
-class EscortArray_1406d08c0 : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    uint32_t find(const T& item) const {
-        uint32_t found = (uint32_t)-1;
-        for (uint32_t i = 0; i < size && found == (uint32_t)-1; ++i) {
-            if (((const T*)data)[i] == item) {
-                found = i;
-            }
-        }
-        return found;
-    }
-};
-
-class BGSProcedureEscortExecState_1406d08c0 {
-public:
-    void* parentExecState;
-    EscortArray_1406d08c0<BSPointerHandle_1406d08c0> EscortedActorsA;
-
-    // src: PC_PDB_2019 0x1406d08c0
-    virtual void InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
-};
-
-extern BSPointerHandle_1406d08c0 hPlayer;
-
-void BGSProcedureEscortExecState_1406d08c0::InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffer) {
-    if (!apLoadGameBuffer->IsFlag5()) {
-        Actor* actor = apLoadGameBuffer->formData.GetActor();
-        if (actor && actor->currentProcess) {
-            actor->currentProcess->SetUpdateEditorDeadActorModel(EscortedActorsA.find(hPlayer) != (uint32_t)-1);
-        }
-    }
-    if (parentExecState) {
-        typedef void (*VFn)(void*, BGSLoadFormBuffer*);
-        VFn* vt = *(VFn**)parentExecState;
-        vt[0xd0 / 8](parentExecState, apLoadGameBuffer);
-    }
-}
-}   // namespace f4m_1406d08c0
-
 // @f4 0x1406d0b50
 // UnitTestBGSProcedureEscort   bgsprocedureescort.cpp:1541
 namespace f4m_1406d0b60 {
@@ -2006,21 +1927,6 @@ int init_TypeName_11()
 }
 }   // namespace f4m_142a596f0
 
-// @f4 0x142a59700
-// `dynamic initializer for 'ActionEscortWaitDO_SC''   bgsprocedureescort.cpp:55
-namespace f4m_142a59710 {
-extern unsigned char ActionEscortWaitDO_SC_f[];
-void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
-void atexit_f(void (*)());
-void destroy_ActionEscortWaitDO_SC();
-
-void init_ActionEscortWaitDO_SC()
-{
-    BGSDefaultObject_ctor(ActionEscortWaitDO_SC_f, "ActionEscortWait_DO", 6, "Action for an escorting actor who is waiting for its follower(s) to catch up.");
-    atexit_f(destroy_ActionEscortWaitDO_SC);
-}
-}   // namespace f4m_142a59710
-
 // @f4 0x142a59830
 // `dynamic initializer for 'kProcedureEscortParamTypes''   bgsprocedureescort.cpp:88
 namespace f4m_142a59840 {
@@ -2341,17 +2247,6 @@ void BSFixedString_dtor(void *object);
 
 void destroy_TypeName_12() { BSFixedString_dtor(&BGSTypedItem_TypeName_11); }
 }   // namespace f4m_142bb9bc0
-
-// @f4 0x142bb9bc0
-// `dynamic atexit destructor for 'ActionEscortWaitDO_SC''
-namespace f4m_142bb9bd0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char ActionEscortWaitDO_SC_f;
-void BGSDefaultObject_dtor(void *object);
-
-void destroy_ActionEscortWaitDO_SC() { BGSDefaultObject_dtor(&ActionEscortWaitDO_SC_f); }
-}   // namespace f4m_142bb9bd0
 
 // @f4 0x142bb9bd0
 // `BGSProcedureEscort::InitSDM'::`2'::`dynamic atexit destructor for 'autoRegBGSProcedureEscort''

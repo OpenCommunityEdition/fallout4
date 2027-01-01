@@ -10,51 +10,6 @@
 #include <xmmintrin.h>
 #include <windows.h>
 
-// @f4 0x141898aa0
-// hkbStateMachine::collectBindables   hkbstatemachine.cpp:203
-namespace f4m_141898ab0 {
-struct Visitor_141898ab0 {
-    virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20(void* arg);
-};
-
-struct VisitorVtable_141898ab0 {
-    void (*accept)(void* self, void* arg);
-};
-
-struct VisitorArg_141898ab0 {
-    VisitorVtable_141898ab0* vtable;
-};
-
-struct Child_141898ab0 {
-    virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void accept(VisitorArg_141898ab0* visitor);
-};
-
-struct Container_141898ab0 {
-    uint8_t unk000[0xd0];
-    Child_141898ab0** children;
-    int childCount;
-};
-
-void hkbStateMachine_collectBindables(Container_141898ab0* container, VisitorArg_141898ab0* visitor)
-{
-    visitor->vtable->accept(visitor, container);
-
-    int count = container->childCount;
-    for (int i = 0; i < count; ++i) {
-        Child_141898ab0* child = container->children[i];
-        child->accept(visitor);
-    }
-}
-}   // namespace f4m_141898ab0
-
 // @f4 0x141898b20
 // hkbStateMachine::activate   hkbstatemachine.cpp:1289
 namespace f4m_141898b30 {
@@ -1052,63 +1007,6 @@ void hkbStateMachine::getActiveEvents(hkPointerMap<int, bool, hkContainerHeapAll
 }
 }   // namespace f4m_14189a020
 
-// @f4 0x14189a0f0
-// hkbStateMachine::getActiveVariablesSpecial   hkbstatemachine.cpp:593
-namespace f4m_14189a100 {
-class hkMemoryAllocator { public: virtual ~hkMemoryAllocator(); };
-extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;   // hkContainerHeapAllocator::s_alloc
-struct hkContainerHeapAllocator { static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; } };
-template <class K> struct hkMapOperations {};
-template <class K, class V, class Ops>
-class hkMapBase {
-public:
-    unsigned int insert(hkMemoryAllocator& alloc, K key, V val);
-};
-template <class K, class V, class Ops = hkMapOperations<K> >
-class hkMap : public hkMapBase<K, V, Ops> {};
-template <class K, class V, class Allocator>
-class hkPointerMap {
-public:
-    void insert(K key, V val) { m_map.insert(Allocator::get(), static_cast<uint64_t>(key), static_cast<uint64_t>(val)); }
-    hkMap<uint64_t, uint64_t> m_map;
-};
-class hkbGenerator { public: virtual ~hkbGenerator(); };
-class hkbStateMachine : public hkbGenerator {
-public:
-    virtual void getActiveVariablesSpecial(hkPointerMap<int, bool, hkContainerHeapAllocator>& activeVariables) const;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
-    uint64_t unk78;
-    uint64_t unk80;
-    uint64_t unk88;
-    uint64_t unk90;
-    uint64_t unk98;
-    uint64_t unka0;
-    uint64_t unka8;
-    uint64_t unkb0;
-    uint32_t unkb8;
-    int m_syncVariableIndex;   // bc
-};
-
-// src: PC_PDB_2019 0x14189a100
-void hkbStateMachine::getActiveVariablesSpecial(hkPointerMap<int, bool, hkContainerHeapAllocator>& activeVariables) const {
-    if (m_syncVariableIndex >= 0)
-        activeVariables.insert(m_syncVariableIndex, true);
-}
-}   // namespace f4m_14189a100
-
 // @f4 0x14189a270
 // hkbStateMachine::TransitionInfoArray::TransitionInfoArray   hkbstatemachine.cpp:35
 namespace f4m_14189a280 {
@@ -1167,45 +1065,6 @@ hkbStateMachine::TransitionInfoArray::TransitionInfoArray()
 {
 }
 }   // namespace f4m_14189a280
-
-// @f4 0x14189a2b0
-// hkbStateMachine::TransitionInfoArray::hasEventlessTransitions   hkbstatemachine.cpp:2862
-namespace f4m_14189a2c0 {
-struct Item_14189a2c0
-{
-    uint64_t unk00;   
-    uint64_t unk08;   
-    uint64_t unk10;   
-    uint64_t unk18;   
-    uint64_t unk20;   
-    uint64_t unk28;   
-    int32_t flag;     
-    uint32_t unk34;   
-    uint32_t unk38;   
-    uint32_t unk3c;   
-    uint32_t unk40;   
-    uint32_t unk44;   
-};
-
-struct Owner_14189a2c0
-{
-    uint64_t unk00;            
-    uint64_t unk08;            
-    Item_14189a2c0* items;     
-    int32_t count;             
-};
-
-bool hkbStateMachine_TransitionInfoArray_hasEventlessTransitions(Owner_14189a2c0* owner)
-{
-    bool result = false;
-    int32_t count = owner->count;
-    for (int32_t i = 0; i < count; ++i)
-    {
-        result |= (owner->items[i].flag == -1);
-    }
-    return result;
-}
-}   // namespace f4m_14189a2c0
 
 // @f4 0x14189a420
 // hkbStateMachine::TransitionInfoArray::TransitionInfoArray   hkbstatemachine.cpp:41
@@ -3496,84 +3355,6 @@ void hkbStateMachine_beginGlobalTransition(Machine* machine, const Context& cont
 }
 }   // namespace f4m_14189bbd0
 
-// @f4 0x14189c050
-// hkbStateMachine::isThereNextClosestStateId   hkbstatemachine.cpp:2407
-namespace f4m_14189c060 {
-// src: PC_PDB_2019 0x14189c060
-// Minimal stand-ins for the state machine and its state records.
-struct hkbStateMachineStateInfo {
-    char reserved[0x68];
-    int m_stateId;
-};
-
-class hkbStateMachine {
-public:
-    char reserved0[0xb4];
-    int m_transitionToNextLowerStateEventId;
-    char reserved1[8];
-    int m_currentStateId;
-    bool m_wrapAroundStateId;
-    char reserved2[0xb];
-    hkbStateMachineStateInfo** m_states;
-    int m_numStates;
-
-private:
-    bool isThereNextClosestStateId(int stateId, int eventId, int& nextClosestStateId);
-};
-
-bool hkbStateMachine::isThereNextClosestStateId(int stateId, int eventId, int& nextClosestStateId)
-{
-    int minStateId = m_states[0]->m_stateId;
-    int maxStateId = minStateId;
-    nextClosestStateId = m_currentStateId;
-
-    const bool goToHigher = (m_transitionToNextLowerStateEventId != eventId);
-
-    for (int i = 0; i < m_numStates; ++i)
-    {
-        const int candidateId = m_states[i]->m_stateId;
-        if (candidateId < minStateId) minStateId = candidateId;
-        if (candidateId > maxStateId) maxStateId = candidateId;
-
-        if (goToHigher)
-        {
-            if (candidateId < m_currentStateId &&
-                (m_currentStateId == nextClosestStateId || candidateId > nextClosestStateId))
-            {
-                nextClosestStateId = candidateId;
-            }
-        }
-        else
-        {
-            if (candidateId > m_currentStateId &&
-                (m_currentStateId == nextClosestStateId || candidateId < nextClosestStateId))
-            {
-                nextClosestStateId = candidateId;
-            }
-        }
-    }
-
-    if (m_currentStateId == nextClosestStateId)
-    {
-        nextClosestStateId = goToHigher ? maxStateId : minStateId;
-    }
-
-    if (m_wrapAroundStateId)
-        return true;
-
-    if (!goToHigher)
-    {
-        if (nextClosestStateId > m_currentStateId)
-            return true;
-    }
-    else if (nextClosestStateId < m_currentStateId)
-    {
-        return true;
-    }
-    return false;
-}
-}   // namespace f4m_14189c060
-
 // @f4 0x14189c160
 // hkbStateMachine::canTransition   hkbstatemachine.cpp:2461
 namespace f4m_14189c170 {
@@ -5515,37 +5296,6 @@ void hkbStateMachine_setCurrentStateID(int64_t argument1,uint32_t argument2)
 }
 }   // namespace f4m_1418a0a00
 
-// @f4 0x1418a1ce0
-// hkbStateMachine::EventPropertyArray::operator new   hkbstatemachine.h:471
-namespace f4m_1418a1cf0 {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
-
-typedef unsigned int uint32_t;
-
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
-
-extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
-
-class Handler
-{
-public:
-    virtual void FirstFunction();  // slot 0, not used here
-    virtual void Handle(uint32_t value);
-};
-
-struct ThreadData
-{
-    unsigned char unknown000[0x58];
-    Handler* handler;
-};
-
-void hkbStateMachine_EventPropertyArray_op_new(unsigned long long value)
-{
-    ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
-}
-}   // namespace f4m_1418a1cf0
-
 // @f4 0x1418a1d10
 // hkbStateMachine::StateInfo::operator new   hkbstatemachine.h:491
 namespace f4m_1418a1d20 {
@@ -5576,45 +5326,6 @@ void hkbStateMachine_StateInfo_op_new(unsigned long long value)
     data->handler->Handle(static_cast<uint32_t>(value));
 }
 }   // namespace f4m_1418a1d20
-
-// @f4 0x1418a1dc0
-// hkbStateMachine::StateInfo::operator delete   hkbstatemachine.h:491
-namespace f4m_1418a1dd0 {
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
-
-extern unsigned long hkMemoryRouter_s_memoryRouter;
-
-struct GameObject
-{
-    uint8_t unknown000[0xa];
-    uint16_t storedIndex;
-};
-
-struct Handler;
-
-struct ThreadData
-{
-    uint8_t unknown000[0x58];
-    Handler* handler;
-};
-
-struct Handler
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010(GameObject* object, unsigned int index);
-};
-
-void hkbStateMachine_StateInfo_op_delete(GameObject* object, uint64_t index)
-{
-    uint16_t stored = object->storedIndex;
-    if (stored != 0xffff)
-        index = stored;
-    ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
-}
-}   // namespace f4m_1418a1dd0
 
 // @f4 0x1418a1e10
 // hkbStateMachine::TransitionInfoArray::operator delete   hkbstatemachine.h:440
@@ -5655,42 +5366,6 @@ void hkbStateMachine_TransitionInfoArray_op_delete(GameObject* object, uint64_t 
 }
 }   // namespace f4m_1418a1e20
 
-// @f4 0x1418a2310
-// hkbStateMachine::StateInfo::`scalar deleting destructor'
-namespace f4m_1418a2320 {
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
-extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" void hkbStateMachine_StateInfo_dtor(void* self);
-
-struct Allocator {
-    virtual void v0();
-    virtual void v1();
-    virtual void Free(void* p, uint32_t size);
-};
-
-struct TlsBlock {
-    uint8_t unk00[0x58];
-    Allocator* alloc58;
-};
-
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
-};
-
-hkObj* target_1418a2320(hkObj* self, uint32_t flags) {
-    hkbStateMachine_StateInfo_dtor(self);
-    if (flags & 1) {
-        uint16_t sz = self->memSizeAndFlags;
-        uint32_t allocSize = (sz == 0xffff) ? 0x78 : sz;
-        TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, allocSize);
-    }
-    return self;
-}
-}   // namespace f4m_1418a2320
-
 // @f4 0x1418a2370
 // hkbStateMachine::TransitionInfoArray::`scalar deleting destructor'
 namespace f4m_1418a2380 {
@@ -5726,63 +5401,6 @@ hkObj* target_1418a2380(hkObj* self, uint32_t flags) {
     return self;
 }
 }   // namespace f4m_1418a2380
-
-// @f4 0x1418a24c0
-// hkbStateMachine::`scalar deleting destructor'
-namespace f4m_1418a24d0 {
-// Destructor and deletion of one state machine: it is released and its
-// block returned to the thread's scrap memory.
-
-// Windows thread-local storage, and the slot the engine's thread state lives in.
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
-extern "C" unsigned long hkMemoryRouter_s_memoryRouter;
-
-// Memory router the engine allocates and frees through.
-class hkMemoryRouter
-{
-public:
-    virtual ~hkMemoryRouter();
-    virtual void* Allocate(int numBytes);
-    virtual void Deallocate(void* p, int numBytes);
-};
-
-// Header every reference-counted Havok object carries.
-class hkReferencedObject
-{
-public:
-    virtual ~hkReferencedObject();
-
-    short m_referenceCount;            // 0x08
-    unsigned short m_memSizeAndFlags;  // 0x0a
-};
-
-class hkbStateMachine : public hkReferencedObject
-{
-public:
-    virtual ~hkbStateMachine();
-
-    // Block size the allocator reserves for one state machine.
-    static const unsigned int kBlockSize = 328;
-};
-
-// src: PC_PDB_2019 0x1418a24d0
-void* hkbStateMachine_scalar_deleting_destructor(hkbStateMachine* pThis, unsigned int flags)
-{
-    pThis->hkbStateMachine::~hkbStateMachine();
-
-    if (flags & 1)
-    {
-        unsigned int size = hkbStateMachine::kBlockSize;
-        if (pThis->m_memSizeAndFlags != 0xffff)
-            size = pThis->m_memSizeAndFlags;
-
-        void* pThreadState = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        hkMemoryRouter* pRouter = *(hkMemoryRouter**)((char*)pThreadState + 0x58);
-        pRouter->Deallocate(pThis, size);
-    }
-    return pThis;
-}
-}   // namespace f4m_1418a24d0
 
 // @f4 0x1418a2ad0
 // hkArrayBase<hkbEventProperty>::_pushBack   hkarray.inl:274

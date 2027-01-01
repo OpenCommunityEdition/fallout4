@@ -1,3 +1,9 @@
+#include <ctype.h>
+#include <float.h>
+#include <math.h>
+#include <stdlib.h>
+#include <string.h>
+#include <time.h>
 #include <windows.h>
 #include "bscore/bsassert.h"
 #include "bscore/bssimplelist.h"
@@ -83,11 +89,13 @@ SettingT<GameSettingCollection> sDefaultPlayerAddressFileMiss("sDefaultPlayerAdd
 
 }  // namespace
 
+#ifndef BETAVERSION
 const char *TESTopic::GetFormEditorID() const {
     if (cFormEditorID.QString())
         return cFormEditorID.QString();
     return "";
 }
+#endif
 
 void TESTopic::Compact(bool abForceReallocate) {
     unsigned int uicurrGap = 0xFFFFFFFF;
@@ -328,6 +336,13 @@ void TESTopic::KillSDM() {
         BSFixedString *pDefaultTopicTextSettingString = pTopicSubtypeData[i].pDefaultTopicTextSettingString;
         delete pDefaultTopicTextSettingString;
     }
+}
+
+unsigned int TESTopic::GetFullNameLength() const {
+    unsigned int uiLength = GetFullNameString().QLength();
+    if (uiLength == 0)
+        return static_cast<unsigned int>(strlen(pTopicSubtypeData[m_Data.iSubtype].pDefaultTopicTextSetting->String()));
+    return uiLength;
 }
 
 const char *TESTopic::GetFullName() const {

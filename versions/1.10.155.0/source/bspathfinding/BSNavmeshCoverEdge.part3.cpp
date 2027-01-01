@@ -807,47 +807,6 @@ uint32_t PackedFlags::BSNavmeshCoverEdge_QConnectedHeight(uint32_t field) const
 }
 }   // namespace f4m_1424fadd0
 
-// @f4 0x142b3a560
-// `dynamic initializer for 'BSNavmeshCoverEdgeBase::CONNECTED_HEIGHT_MAX''   bsnavmeshcoveredge.cpp:44
-namespace f4m_142b3a570 {
-extern uint32_t BSNavmeshCoverEdgeBase_CONNECTED_MASK;
-extern uint32_t DAT_1438a5604;
-extern uint8_t BSNavmeshCoverEdgeBase_CONNECTED_HEIGHT_MAX;
-
-// Stores the value at 0x1438a55f8 shifted right by the count at 0x1438a5604 into the byte at 0x1465947bd.
-void init_CONNECTED_HEIGHT_MAX()
-{
-    BSNavmeshCoverEdgeBase_CONNECTED_HEIGHT_MAX = static_cast<uint8_t>(BSNavmeshCoverEdgeBase_CONNECTED_MASK >> DAT_1438a5604);
-}
-}   // namespace f4m_142b3a570
-
-// @f4 0x142b3a580
-// `dynamic initializer for 'BSNavmeshCoverEdgeBase::HEIGHT_GRANULARITY''   bsnavmeshcoveredge.cpp:40
-namespace f4m_142b3a590 {
-extern uint32_t DAT_1438a55d0; // a bit index
-extern uint32_t BSNavmeshCoverEdgeBase_HEIGHT_GRANULARITY;
-
-// Static initialiser: the mask for the configured bit.
-void init_HEIGHT_GRANULARITY()
-{
-    BSNavmeshCoverEdgeBase_HEIGHT_GRANULARITY = 1 << DAT_1438a55d0;
-}
-}   // namespace f4m_142b3a590
-
-// @f4 0x142b3a5a0
-// `dynamic initializer for 'BSNavmeshCoverEdgeBase::HEIGHT_GRANULARITY_INVERSE''   bsnavmeshcoveredge.cpp:41
-namespace f4m_142b3a5b0 {
-extern uint32_t BSNavmeshCoverEdgeBase_HEIGHT_GRANULARITY;
-extern float DAT_142c48d60;
-extern float BSNavmeshCoverEdgeBase_HEIGHT_GRANULARITY_INVERSE;
-
-// Stores the constant at 0x142c48d60 divided by the count at 0x1465947c0.
-void init_HEIGHT_GRANULARITY_INVERSE()
-{
-    BSNavmeshCoverEdgeBase_HEIGHT_GRANULARITY_INVERSE = DAT_142c48d60 / static_cast<float>(BSNavmeshCoverEdgeBase_HEIGHT_GRANULARITY);
-}
-}   // namespace f4m_142b3a5b0
-
 // @f4 0x142b3a5d0
 // `dynamic initializer for 'BSNavmeshCoverEdgeBase::HEIGHT_MAX''   bsnavmeshcoveredge.cpp:38
 namespace f4m_142b3a5e0 {

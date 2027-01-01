@@ -229,31 +229,6 @@ TerminalMenu::~TerminalMenu()
 }
 }   // namespace f4m_140bc70c0
 
-// @f4 0x140bc7330
-// TerminalMenu::MapCodeObjectFunctions   terminalmenu.cpp:1384
-namespace f4m_140bc7340 {
-struct TerminalMenu;
-
-void SWFToCodeFunctionHandler_MapCodeMethodToASFunction(TerminalMenu* menu, const char* name, int index);
-
-void TerminalMenu_MapCodeObjectFunctions(TerminalMenu* menu)
-{
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(menu, "RegisterTerminalElements", 0);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(menu, "PlaySound", 1);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(menu, "ActivateScrollSound", 2);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(menu, "OnMenuItemSelect", 3);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(menu, "GetHackingBoardCharWidth", 4);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(menu, "GetHackingBoardCharHeight", 5);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(menu, "GetDisplayImageTextureName", 6);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(menu, "SelectHackingWord", 7);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(menu, "ValidateHackingWord", 8);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(menu, "GetStartingListPosition", 9);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(menu, "GetNumGuesses", 11);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(menu, "GetDisplayRate", 12);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(menu, "HolotapeActivate", 13);
-}
-}   // namespace f4m_140bc7340
-
 // @f4 0x140bc95a0
 // TerminalMenu::SetWelcomeText   terminalmenu.cpp:2152
 namespace f4m_140bc95b0 {
@@ -820,86 +795,6 @@ void TerminalMenu_OnMenuItemPress(TerminalMenu* a_menu)
 }
 }   // namespace f4m_140bca4c0
 
-// @f4 0x140bca690
-// TerminalMenu::ShouldHandleEvent   terminalmenu.cpp:2621
-namespace f4m_140bca6a0 {
-class BSFixedString;
-
-// src: modding community (UI: the menu manager; UI_GetMenuOpen is UI::GetMenuOpen)
-class UI {
-public:
-    bool UI_GetMenuOpen(const BSFixedString& menu);
-};
-
-extern UI* DAT_1458d0898;  // the UI singleton (modding community: UI::GetSingleton)
-
-// src: reasoned layout from this function: the Pipboy manager (flags at +0x1C6, +0x1C7, a count at +0x1A8)
-struct TerminalPipboyState {
-    uint8_t unk000[0x1a8];
-    uint32_t unk1A8;         // 1A8
-    uint8_t unk1AC[0x1a];
-    bool unk1C6;             // 1C6
-    bool unk1C7;             // 1C7
-};
-
-// src: modding community (InputEvent: a device-specific code at +0x10)
-struct TerminalInputEvent {
-    uint8_t unk00[0x10];
-    uint32_t unk10;   // 10
-};
-
-class TerminalMenu;
-extern TerminalPipboyState* DAT_1459d9dd0;                                      // the Pipboy manager
-const BSFixedString& InterfaceStrings_QTerminalHolotapeMenu();                                          // the menu that blocks input
-bool IMenu_ShouldHandleEvent(TerminalMenu* menu, TerminalInputEvent* event);             // the base menu's check
-bool TerminalMenuUtils_IsCloseMenuButtonEvent(TerminalInputEvent* event);                                 // the terminal's own check
-
-// src: RTTI (slot 1 of TerminalMenu's vtable for its input handler); the function's name is not known. Takes the
-// event only while the Pipboy manager is idle and the blocking menu is closed, by the base check or (for code 0) the
-// terminal's own check.
-bool TerminalMenu_ShouldHandleEvent(TerminalMenu* menu, TerminalInputEvent* event)
-{
-    TerminalPipboyState* state = DAT_1459d9dd0;
-    if (state->unk1C6 || state->unk1C7 || state->unk1A8) {
-        return false;
-    }
-    UI* ui = DAT_1458d0898;
-    if (ui->UI_GetMenuOpen(InterfaceStrings_QTerminalHolotapeMenu())) {
-        return false;
-    }
-    if (!IMenu_ShouldHandleEvent(menu, event) && (event->unk10 != 0 || !TerminalMenuUtils_IsCloseMenuButtonEvent(event))) {
-        return false;
-    }
-    return true;
-}
-}   // namespace f4m_140bca6a0
-
-// @f4 0x140bcabf0
-// TerminalMenu::CanHandleWhenDisabled   terminalmenu.cpp:2615
-namespace f4m_140bcac00 {
-void BSFixedString_ctor(char**, const char*);
-void atexit_f(char*);
-extern char QActivate_2_destroy_ActivateStr[];
-extern char* DAT_145a65830;
-extern uint32_t DAT_145a65838;
-
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-bool TerminalMenu_CanHandleWhenDisabled(char* arg0, char* arg1)
-{
-    uint32_t value1 = DAT_145a65838;
-    if ((value1 & 1) == 0) {
-        uint32_t value2 = value1 | 1;
-        DAT_145a65838 = value2;
-        BSFixedString_ctor(&DAT_145a65830, "Activate");
-        atexit_f(QActivate_2_destroy_ActivateStr);
-    }
-    char* value6 = DAT_145a65830;
-    char* value7 = *reinterpret_cast<char**>((arg1 + 0x28));
-    bool value8 = value7 == value6;
-    return value8;
-}
-}   // namespace f4m_140bcac00
-
 // @f4 0x140bcac50
 // TerminalMenu::OnHolotapeActivate   terminalmenu.cpp:2739
 namespace f4m_140bcac60 {
@@ -1133,28 +1028,6 @@ int __fastcall fn_140bcb580(int x) {
 }
 }   // namespace f4m_140bcb580
 
-// @f4 0x140bcb6a0
-// TerminalMenuUtils::PrepareTextForDisplay   terminalmenu.cpp:276
-namespace f4m_140bcb6b0 {
-extern __int64 TerminalMenuUtils_spTerminalRef;
-__int64 ExtraDataList_GetTextData(__int64);
-__int64 ExtraTextDisplayData_ReplaceTagsInString(__int64, __int64);
-void TerminalMenuUtils_StripCarriageReturns();
-
-__int64 TerminalMenuUtils_PrepareTextForDisplay(__int64 value)
-{
-    TerminalMenuUtils_StripCarriageReturns();
-    __int64 result = TerminalMenuUtils_spTerminalRef;
-    if (result != 0) {
-        result = ExtraDataList_GetTextData(*(__int64*)((char*)result + 0x100));
-        if (result != 0) {
-            return ExtraTextDisplayData_ReplaceTagsInString(result, value);
-        }
-    }
-    return result;
-}
-}   // namespace f4m_140bcb6b0
-
 // @f4 0x140bcb730
 // TerminalMenuUtils::GetLoginScreenText   terminalmenu.cpp:290
 namespace f4m_140bcb740 {
@@ -1256,31 +1129,6 @@ uint32_t lambda_0be2aa1e_op_call(char* arg0, char* arg1)
 }
 }   // namespace f4m_140bcb980
 
-// @f4 0x140bcba50
-// TerminalMenuUtils::PlayHolotapeMovie   terminalmenu.cpp:352
-namespace f4m_140bcba60 {
-extern void* DAT_1458d0ac8;
-extern void* TerminalMenuUtils_pHolotapeMovie;
-
-void* InterfaceStrings_QTerminalMenu();
-void UIMessageQueue_AddMessage(void*, void*, int);
-void GFx_Movie_Release(void*);
-void Scaleform_RefCountImpl_AddRef(void*);
-
-void TerminalMenuUtils_PlayHolotapeMovie(void* object)
-{
-    if (object != 0) {
-        Scaleform_RefCountImpl_AddRef(object);
-    }
-    if (TerminalMenuUtils_pHolotapeMovie != 0) {
-        GFx_Movie_Release(TerminalMenuUtils_pHolotapeMovie);
-    }
-    TerminalMenuUtils_pHolotapeMovie = object;
-    void* value = DAT_1458d0ac8;
-    UIMessageQueue_AddMessage(value, InterfaceStrings_QTerminalMenu(), 3);
-}
-}   // namespace f4m_140bcba60
-
 // @f4 0x140bcbb00
 // HackingGame::WordBucket::Shuffle   terminalmenu.cpp:1298
 namespace f4m_140bcbb10 {
@@ -1313,29 +1161,6 @@ void Owner::HackingGame_WordBucket_Shuffle()
     }
 }
 }   // namespace f4m_140bcbb10
-
-// @f4 0x140bcbb60
-// HackingGame::ResetGuesses   terminalmenu.cpp:499
-namespace f4m_140bcbb70 {
-// Recomputes a count from the player's perks: starts from the default (DAT_142c4b1b4), lets entry point 0x7e adjust
-// it for the perk owner in pPlayer (BGSEntryPoint_HandleEntryPoint), and stores it clamped to 1..5 in HackingGame_uiNumGuesses. Real
-// names unknown.
-
-struct Actor140bcbb70;
-extern const float DAT_142c4b1b4;
-extern Actor140bcbb70* pPlayer;
-extern uint32_t HackingGame_uiNumGuesses;
-void BGSEntryPoint_HandleEntryPoint(uint32_t entryPoint, Actor140bcbb70* perkOwner, float* value);
-
-void UpdateCount140bcbb70()
-{
-    float value = DAT_142c4b1b4;
-    BGSEntryPoint_HandleEntryPoint(0x7e, pPlayer, &value);
-    uint32_t count = (uint32_t)value;
-    count = count > 5 ? 5 : count;
-    HackingGame_uiNumGuesses = count < 1 ? 1 : count;
-}
-}   // namespace f4m_140bcbb70
 
 // @f4 0x140bcbbc0
 // HackingGame::Reset   terminalmenu.cpp:507
@@ -1607,47 +1432,6 @@ void HackingGame_SetSelection(int32_t a, int32_t b)
 }
 }   // namespace f4m_140bcdd40
 
-// @f4 0x140bcddb0
-// HackingGame::ConvertCharIndex   terminalmenu.cpp:1218
-namespace f4m_140bcddc0 {
-// addr: 0x140bcddc0
-// src: PC_PDB_2019 0x140bcddc0
-// src: public symbol name, PC_PDB_2019 0x140bcddc0
-extern "C" float DAT_142d27274, DAT_142c49180, DAT_142d27278, DAT_142c4b1bc;
-
-// HackingGame
-struct HackingGame_140bcddc0
-{
-    // column of a character index, or -1 when out of range
-    static uint32_t GetColumn(uint32_t auiIndex)
-    {
-        uint32_t uiResult = 0xffffffff;
-        if (auiIndex < 0x180)
-            uiResult = (uint32_t)((float)auiIndex * DAT_142d27274 * DAT_142c49180);
-        return uiResult;
-    }
-
-    // row of a character index within its column, or -1 when out of range
-    static uint32_t GetRow(uint32_t auiIndex)
-    {
-        uint32_t uiResult = 0xffffffff;
-        if (auiIndex < 0x180)
-            uiResult = (uint32_t)((float)(auiIndex % 0xc0) * DAT_142d27278 * DAT_142c4b1bc);
-        return uiResult;
-    }
-
-    // ConvertCharIndex
-    static uint32_t HackingGame_ConvertCharIndex(uint32_t auiIndex);
-};
-
-uint32_t HackingGame_140bcddc0::HackingGame_ConvertCharIndex(uint32_t auiIndex)
-{
-    uint32_t uiColumn = GetColumn(auiIndex);
-    uint32_t uiRow = GetRow(auiIndex);
-    return auiIndex + 7 + (uiRow * 0x1c - uiColumn * 0xac);
-}
-}   // namespace f4m_140bcddc0
-
 // @f4 0x140bcde40
 // HackingGame::ConvertCharIndexInverse   terminalmenu.cpp:1234
 namespace f4m_140bcde50 {
@@ -1669,49 +1453,6 @@ int HackingGame_ConvertCharIndexInverse(int argument1,int argument2)
   return argument1 + -7 + value2 * 0xac + argument2 * -0x1c;
 }
 }   // namespace f4m_140bcde50
-
-// @f4 0x140bcdeb0
-// HackingGame::GetRowNum   terminalmenu.cpp:1256
-namespace f4m_140bcdec0 {
-extern float DAT_142d27278;
-extern float DAT_142c4b1bc;
-
-int HackingGame_GetRowNum(uint32_t index)
-{
-    if (index < 0x180)
-    {
-        uint32_t remainder = index % 0xC0;
-        float value = (float)remainder;
-        value = value * DAT_142d27278;
-        value = value * DAT_142c4b1bc;
-        return (uint32_t)value;
-    }
-    return -1;
-}
-}   // namespace f4m_140bcdec0
-
-// @f4 0x140bcdf40
-// HackingGame::CommonPositions   terminalmenu.cpp:1284
-namespace f4m_140bcdf50 {
-extern "C" int HackingGame_CommonPositions(const char* str1, const char* str2)
-{
-    int count = 0;
-    if (str1 != nullptr && str2 != nullptr) {
-        uint32_t i = 0;
-        if (*str1 != '\0') {
-            do {
-                char c = str2[i];
-                if (c == '\0') {
-                    break;
-                }
-                count += (str1[i] == c) ? 1 : 0;
-                ++i;
-            } while (str1[i] != '\0');
-        }
-    }
-    return count;
-}
-}   // namespace f4m_140bcdf50
 
 // @f4 0x140bcdf90
 // <lambda_2ad3bb42a3097008d79d1668238150a4>::operator()   terminalmenu.cpp:712
@@ -2097,62 +1838,6 @@ uint32_t EligibleNameVisitor::lambda_de62e156_op_call(NamedEntry* entry)
 }
 }   // namespace f4m_140bce3e0
 
-// @f4 0x140bce760
-// <lambda_8a3e806b19528292376bd8bea3d0ed45>::operator()   terminalmenu.cpp:2289
-namespace f4m_140bce770 {
-// src: reasoned (ForEach lambda body as free function)
-struct Entry16 { void* pad; void* key; };
-
-struct OwnerStub {
-    char pad[0x1a0];
-    Entry16* data;
-    char pad2[0x1b0 - 0x1a8];
-    unsigned int count;
-};
-
-struct CompStub { void* pad; void* target; };
-struct FormStub {
-    char pad0[0x10];
-    unsigned int flags;
-    char pad1[0xe0 - 0x14];
-    void* pComponents;
-};
-
-struct TargetStub { char pad[0x1b8]; };
-
-struct LambdaClosure {
-    OwnerStub* pOwner;
-    void* unused;
-    TargetStub** pOut;
-    void* pInner;
-};
-
-CompStub* TESForm_GetFormComponent(void* components, unsigned int type);
-void BSTArray_ForEach(void* array, void* inner);
-
-int lambda_8a3e806b_op_call(LambdaClosure* self, void* unusedArg, FormStub* form) {
-    if (form && !((unsigned char)(form->flags >> 11) & 1)) {
-        CompStub* comp = TESForm_GetFormComponent(form->pComponents, 0x52544e43);
-        if (comp) {
-            void* p = comp->target;
-            if (p) {
-                OwnerStub* owner = self->pOwner;
-                int idx = -1;
-                unsigned int n = owner->count;
-                for (unsigned int i = 0; i < n && idx == -1; ++i) {
-                    if (owner->data[i].key == p) idx = i;
-                }
-                if (idx == -1) {
-                    *self->pOut = (TargetStub*)p;
-                    BSTArray_ForEach((char*)*self->pOut + 0x1b8, self->pInner);
-                }
-            }
-        }
-    }
-    return 1;
-}
-}   // namespace f4m_140bce770
-
 // @f4 0x140bce830
 // <lambda_3b6d3d398dc710432da1801cf3e1cafb>::operator()   terminalmenu.cpp:2757
 namespace f4m_140bce840 {
@@ -2307,48 +1992,6 @@ int lambda_3b6d3d398dc710432da1801cf3e1cafb::operator()(PipboyObject* apEntry) c
     return 1;
 }
 }   // namespace f4m_140bce840
-
-// @f4 0x140bcea80
-// <lambda_4fb0397741f15ef09f0e8d2585aeb924>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140bcea90 {
-extern unsigned char* DAT_1458cd0a0;
-void BSResource_Streamer_RescheduleEntry(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_4fb03977_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry(DAT_1458cd0a0 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_140bcea90
-
-// @f4 0x140bced50
-// <lambda_468933603d5582004b956517bb76717d>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140bced60 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1458cd0a0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_46893360_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1458cd0a0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140bced60
 
 // @f4 0x140bcef40
 // <lambda_8ca1b96e2a1cb43473b02f641bed68ba>::operator()   tesobjectrefr.h:1042
@@ -2558,25 +2201,6 @@ int lambda_4ef44d26_op_call(Object* apArg1, Object2* apArg2)
 }
 }   // namespace f4m_140bcf0a0
 
-// @f4 0x140bcf1d0
-// <lambda_9adff0596f5ec0793938b51355640afb>::operator()   extradataobjects.h:1304
-namespace f4m_140bcf1e0 {
-char* ExtraLinkedRef_GetReferenceFromData(char*, char*, uint8_t);
-void lambda_8a3e806b_op_call(char*, char*, char*);
-
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void lambda_9adff059_op_call(char* arg0, char* arg1)
-{
-    char* value1 = *reinterpret_cast<char**>((arg0 + 0x10));
-    char* value2 = *reinterpret_cast<char**>((arg0 + 0x8));
-    uint8_t value3 = *reinterpret_cast<uint8_t*>(value1);
-    char* result4 = ExtraLinkedRef_GetReferenceFromData(value2, arg1, value3);
-    char* value5 = *reinterpret_cast<char**>(arg1);
-    char* value6 = *reinterpret_cast<char**>(arg0);
-    lambda_8a3e806b_op_call(value6, value5, result4);
-}
-}   // namespace f4m_140bcf1e0
-
 // @f4 0x140bcf2c0
 // BSTArray<HackingGame::WordBucket,BSTArrayHeapAllocator>::Add<unsigned __int64>   bstarray.inl:629
 namespace f4m_140bcf2d0 {
@@ -2702,43 +2326,6 @@ void BSTArray_ConstructItems(Owner32_140bcf670* owner, uint32_t index, uint32_t 
     }
 }
 }   // namespace f4m_140bcf670
-
-// @f4 0x140bcf6c0
-// Find<TerminalMenu::ListItem,<lambda_f56ec4b9796df7816ab2b1557e08c0cc>,BSTArrayHeapAllocator,BGSTerminal const *>   bstarrayalg.h:197
-namespace f4m_140bcf6d0 {
-struct Entry
-{
-    uint64_t unknown000;
-    uint64_t value;
-};
-
-struct Object
-{
-    Entry* entries;
-    uint8_t unknown008[8];
-    uint32_t count;
-};
-
-struct SearchValue
-{
-    uint64_t value;
-};
-
-int Find_f(Object* object, SearchValue* target, uint32_t startIndex)
-{
-    uint32_t count = object->count;
-    int result = -1;
-    while (startIndex < count)
-    {
-        if (result != -1)
-            break;
-        if (object->entries[startIndex].value == target->value)
-            result = (int)startIndex;
-        ++startIndex;
-    }
-    return result;
-}
-}   // namespace f4m_140bcf6d0
 
 // @f4 0x140bcf710
 // Find<HackingGame::WordBucket,ArrayEqualFunctor<HackingGame::WordBucket,unsigned int>,BSTArrayHeapAllocator,unsigned int>   bstarrayalg.h:197
@@ -2949,45 +2536,6 @@ int BSTArray_ForEach_3(PointerArray* array, void** value) {
 }
 }   // namespace f4m_140bcf970
 
-// @f4 0x140bcf9d0
-// BSTArray<BGSTerminal::MenuItem,BSTArrayHeapAllocator>::ForEach<<lambda_592d46bb7b1b83f418d75362e79b92a8> >   bstarray.h:712
-namespace f4m_140bcf9e0 {
-struct Element
-{
-    uint8_t unknown000[0x28];
-};
-
-class Visitor
-{
-public:
-    uint32_t lambda_592d46bb_op_call(Element* element);
-};
-
-class ElementArray
-{
-public:
-    uint32_t BSTArray_ForEach(Visitor* visitor);
-
-    Element* data;
-    uint8_t unknown008[0x8];
-    uint32_t count;
-};
-
-uint32_t ElementArray::BSTArray_ForEach(Visitor* visitor)
-{
-    uint32_t result = 1;
-    Element* begin = count == 0 ? 0 : data;
-    Element* end = count == 0 ? 0 : data + count;
-    for (Element* element = begin; element != end; ++element)
-    {
-        result = visitor->lambda_592d46bb_op_call(element);
-        if (result != 1)
-            break;
-    }
-    return result;
-}
-}   // namespace f4m_140bcf9e0
-
 // @f4 0x140bcfa50
 // BSTArray<PipboyObject *,BSTArrayHeapAllocator>::ForEach<<lambda_87f64408f8ff8503d1e1a0f0f59e56fb> >   bstarray.h:712
 namespace f4m_140bcfa60 {
@@ -3014,80 +2562,6 @@ int BSTArray_ForEach_4(PointerArray* array, void** value) {
     return result;
 }
 }   // namespace f4m_140bcfa60
-
-// @f4 0x140bcfac0
-// BSTArray<ExtraLinkedRef::LinkedRef,BSTSmallArrayHeapAllocator<16> >::ForEach<<lambda_9adff0596f5ec0793938b51355640afb> >   bstarray.h:700
-namespace f4m_140bcfad0 {
-// src: PC_PDB_2019 0x140bcfad0
-// BSTArray<ExtraLinkedRef::LinkedRef,BSTSmallArrayHeapAllocator<16> >::ForEach<lambda>
-namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
-
-class BGSKeyword;
-class TESObjectREFR;
-
-class ExtraLinkedRef
-{
-public:
-    struct LinkedRef
-    {
-        BGSKeyword* pKeyword;
-        unsigned __int64 uiRefData;
-    };
-protected:
-    TESObjectREFR* GetReferenceFromData(const LinkedRef& arData, bool abLoad) const;
-    friend struct Functor_140bcfad0;
-};
-
-struct InnerFunctor_140bce770
-{
-    BSContainer::ForEachResult lambda_8a3e806b_op_call(BGSKeyword* apKeyword, TESObjectREFR* apRef) const; // <lambda_8a3e806b19528292376bd8bea3d0ed45>::operator()
-};
-
-struct Functor_140bcfad0
-{
-    const InnerFunctor_140bce770* pInner;
-    const ExtraLinkedRef* pExtra;
-    const bool* pbLoad;
-    BSContainer::ForEachResult operator()(const ExtraLinkedRef::LinkedRef& arRef) const
-    {
-        return pInner->lambda_8a3e806b_op_call(arRef.pKeyword, pExtra->GetReferenceFromData(arRef, *pbLoad));
-    }
-};
-
-template <unsigned int N> class BSTSmallArrayHeapAllocator
-{
-public:
-    unsigned int uiCapacityAndFlag;
-    unsigned int pad04;
-    union
-    {
-        void* pHeap;
-        char cBuffer[N];
-    };
-    void* GetData() const { return (uiCapacityAndFlag & 0x80000000) ? (void*)cBuffer : pHeap; }
-};
-
-template <class T, class Allocator> class LinkedRefArray_140bcfad0 : public Allocator
-{
-public:
-    unsigned int uiSize; // +0x18
-    T* begin() const { return uiSize == 0 ? NULL : (T*)Allocator::GetData(); }
-    T* end() const { return uiSize == 0 ? NULL : (T*)Allocator::GetData() + uiSize; }
-    template <class F> BSContainer::ForEachResult ForEach(F& arFunc) const
-    {
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
-        for (T* it = begin(), *last = end(); it != last; ++it)
-        {
-            eResult = arFunc(*it);
-            if (eResult != BSContainer::kContinue)
-                break;
-        }
-        return eResult;
-    }
-};
-
-template BSContainer::ForEachResult LinkedRefArray_140bcfad0<ExtraLinkedRef::LinkedRef, BSTSmallArrayHeapAllocator<16> >::ForEach<Functor_140bcfad0>(Functor_140bcfad0&) const;
-}   // namespace f4m_140bcfad0
 
 // @f4 0x140bcfb80
 // BSTArray<BGSInventoryItem,BSTArrayHeapAllocator>::ForEach<<lambda_bab6dcab47ecd49a5a4e5912ae5a0a11> >   bstarray.h:712
@@ -3755,34 +3229,6 @@ void ItemArray::PipboyInventoryData_ForEachItem_2(ItemVisitor* visitor)
 }
 }   // namespace f4m_140bd02a0
 
-// @f4 0x140bd0390
-// ExtraLinkedRef::ForEachPair<<lambda_8a3e806b19528292376bd8bea3d0ed45> >   extradataobjects.h:1302
-namespace f4m_140bd03a0 {
-struct Object
-{
-    uint8_t unknown000[0x18];
-    uint8_t unknown018;
-};
-
-struct CallArgs
-{
-    void* unknown000;
-    void* unknown008;
-    uint8_t* flagPtr;
-};
-
-void BSTArray_ForEach_7(void* object, CallArgs* args);
-
-void ExtraLinkedRef_ForEachPair(Object* object, void* source, uint8_t flag)
-{
-    CallArgs args;
-    args.unknown000 = source;
-    args.unknown008 = object;
-    args.flagPtr = &flag;
-    BSTArray_ForEach_7(&object->unknown018, &args);
-}
-}   // namespace f4m_140bd03a0
-
 // @f4 0x140bd0430
 // HeapSort<HackingGame::WordMapping,<lambda_2ad3bb42a3097008d79d1668238150a4>,BSTArrayHeapAllocator>   bstarrayalg.inl:148
 namespace f4m_140bd0440 {
@@ -3859,24 +3305,6 @@ void HeapSortArray::HeapSort_2(void* a_compare)
 	}
 }
 }   // namespace f4m_140bd04d0
-
-// @f4 0x140bd0570
-// IsInArray<TerminalMenu::ListItem,<lambda_f56ec4b9796df7816ab2b1557e08c0cc>,BSTArrayHeapAllocator,BGSTerminal const *>   bstarrayalg.h:305
-namespace f4m_140bd0580 {
-bool IsInArray_f(const void* arr, const uint64_t* key)
-{
-    const uint8_t* base = static_cast<const uint8_t*>(arr);
-    uint32_t size = *reinterpret_cast<const uint32_t*>(base + 0x10);
-    uint32_t idx = static_cast<uint32_t>(-1);
-    for (uint32_t i = 0; i < size && idx == static_cast<uint32_t>(-1); ++i) {
-        const uint8_t* p = *reinterpret_cast<const uint8_t* const*>(base) + i * 16ULL;
-        if (*reinterpret_cast<const uint64_t*>(p + 0x8) == *key) {
-            idx = i;
-        }
-    }
-    return idx != static_cast<uint32_t>(-1);
-}
-}   // namespace f4m_140bd0580
 
 // @f4 0x140bd0690
 // HackingGame::MakeHexString<21>   terminalmenu.cpp:789
@@ -4132,55 +3560,6 @@ char* HackingGame_WordMapping_op_assign(char* arg0, char* arg1)
 }
 }   // namespace f4m_140bd1610
 
-// @f4 0x140bd1770
-// TESObjectREFRDef::NativeLinkFunctor<<lambda_8a3e806b19528292376bd8bea3d0ed45> >::operator()   terminalmenu.cpp:2226
-namespace f4m_140bd1780 {
-class PinnedArrayAllocator;
-void lambda_8a3e806b_op_call(PinnedArrayAllocator* allocator);
-
-class PinnedArrayAllocatorFunctor
-{
-public:
-    void TESObjectREFRDef_NativeLinkFunctor_op_call();
-
-private:
-    const void* vtable;
-    PinnedArrayAllocator* allocator;
-};
-
-void PinnedArrayAllocatorFunctor::TESObjectREFRDef_NativeLinkFunctor_op_call()
-{
-    lambda_8a3e806b_op_call(allocator);
-}
-}   // namespace f4m_140bd1780
-
-// @f4 0x140bd1a60
-// TESObjectREFRDef::NativeLinkFunctor<<lambda_8a3e806b19528292376bd8bea3d0ed45> >::`scalar deleting destructor'
-namespace f4m_140bd1a70 {
-extern "C" {
-extern uint32_t DAT_1438cce00;
-extern uint8_t DAT_1438cc980[];
-extern uint8_t DAT_142c51f90[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
-static inline void HeapFree(void* ptr) {
-    if (DAT_1438cce00 != 2) {
-        MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-    }
-    MemoryManager_Deallocate(DAT_1438cc980, ptr, 0);
-}
-
-void* TESObjectREFRDef_NativeLinkFunctor_scalar_deleting_destructor(void** self, uint32_t flags) {
-    *self = DAT_142c51f90;
-    if (flags & 1) {
-        HeapFree(self);
-    }
-    return self;
-}
-}   // namespace f4m_140bd1a70
-
 // @f4 0x140bd1ab0
 // TerminalMenuUtils::HolotapeSelectionCallback::`scalar deleting destructor'
 namespace f4m_140bd1ac0 {
@@ -4307,25 +3686,6 @@ void *ObjectStub::TerminalMenuButtons_scalar_deleting_destructor(unsigned int fl
     return this;
 }
 }   // namespace f4m_140bd1b90
-
-// @f4 0x140bd20f0
-// HolotapeMenuItemHandler::CheckActivateOptionText   terminalmenu.cpp:110
-namespace f4m_140bd2100 {
-extern void* DAT_143731b58;
-extern void* DAT_143731b70;
-
-void BGSLocalizedString_SetString(void*, void*);
-uint8_t BGSLocalizedString_GetEquals(void*, void*);
-
-bool HolotapeMenuItemHandler_CheckActivateOptionText(void* object)
-{
-    if (BGSLocalizedString_GetEquals(object, DAT_143731b70) != 0) {
-        BGSLocalizedString_SetString(object, DAT_143731b58);
-        return true;
-    }
-    return false;
-}
-}   // namespace f4m_140bd2100
 
 // @f4 0x140bd2530
 // REFREventCallbacks::ConcreteEventCallbackFactory<TerminalRunResultsCallback>::Create   tesobjectrefr_events.h:100
@@ -4477,51 +3837,6 @@ namespace TerminalMenuUtils
 }
 }   // namespace f4m_140bd26f0
 
-// @f4 0x140bd2ac0
-// HackingGame::GetLockedOut   terminalmenu.cpp:471
-namespace f4m_140bd2ad0 {
-extern uint8_t HackingGame_ucFlags;
-
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t HackingGame_GetLockedOut()
-{
-    uint8_t value1 = HackingGame_ucFlags;
-    uint32_t value2 = value1 >> 2;
-    uint32_t value3 = value2 & 1;
-    return value3;
-}
-}   // namespace f4m_140bd2ad0
-
-// @f4 0x140bd2b60
-// HackingGame::GetPositionDirty   terminalmenu.cpp:470
-namespace f4m_140bd2b70 {
-extern uint8_t HackingGame_ucFlags;
-
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t HackingGame_GetPositionDirty()
-{
-    uint8_t value1 = HackingGame_ucFlags;
-    uint32_t value2 = value1 >> 1;
-    uint32_t value3 = value2 & 1;
-    return value3;
-}
-}   // namespace f4m_140bd2b70
-
-// @f4 0x140bd2b80
-// HackingGame::GetReplenishUsed   terminalmenu.cpp:472
-namespace f4m_140bd2b90 {
-extern uint8_t HackingGame_ucFlags;
-
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t HackingGame_GetReplenishUsed()
-{
-    uint8_t value1 = HackingGame_ucFlags;
-    uint32_t value2 = value1 >> 3;
-    uint32_t value3 = value2 & 1;
-    return value3;
-}
-}   // namespace f4m_140bd2b90
-
 // @f4 0x140bd32e0
 // HolotapeMenuItemHandler::SetActiveHolotape   terminalmenu.cpp:90
 namespace f4m_140bd32f0 {
@@ -4542,94 +3857,6 @@ void HolotapeMenuItemHandler_SetActiveHolotape()
     BSFixedString_dtor(&text);
 }
 }   // namespace f4m_140bd32f0
-
-// @f4 0x142a8c190
-// `dynamic initializer for 'TerminalRunResultsCallback::RunCallbackCS''   terminalmenu.cpp:180
-namespace f4m_142a8c1a0 {
-extern unsigned char TerminalRunResultsCallback_RunCallbackCS[];
-extern unsigned char destroy_RunCallbackCS[];
-extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(void*);
-
-void atexit_f(void (*)());
-
-void init_RunCallbackCS()
-{
-    InitializeCriticalSection(&TerminalRunResultsCallback_RunCallbackCS);
-    atexit_f((void (*)())&destroy_RunCallbackCS);
-}
-}   // namespace f4m_142a8c1a0
-
-// @f4 0x142a8c1c0
-// `dynamic initializer for 'TerminalRunResultsCallback::sCallbackTypeC''   terminalmenu.cpp:178
-namespace f4m_142a8c1d0 {
-class BSFixedString;
-
-extern BSFixedString TerminalRunResultsCallback_sCallbackTypeC;
-extern BSFixedString* BSFixedString_ctor(BSFixedString* string, const char* text);
-extern int atexit_f(void (*callback)());
-extern void destroy_sCallbackTypeC();
-
-// src: The initializer's string literal supplies the name.
-void InitializeTerminalRunResultsFixedString()
-{
-    BSFixedString_ctor(&TerminalRunResultsCallback_sCallbackTypeC, "TerminalRunResults");
-    atexit_f(destroy_sCallbackTypeC);
-}
-}   // namespace f4m_142a8c1d0
-
-// @f4 0x142a8c1f0
-// HackingGame::`dynamic initializer for 'AllWordsMap''   terminalmenu.cpp:436
-namespace f4m_142a8c200 {
-extern unsigned char HackingGame_AllWordsMap[];
-extern unsigned char DAT_145a68e90[];
-void BSTArrayBase_ctor(void*);
-void BSTArrayHeapAllocator_ctor(void*);
-void atexit_f(void (*)());
-void HackingGame_destroy_AllWordsMap();
-
-void HackingGame_init_AllWordsMap()
-{
-    BSTArrayHeapAllocator_ctor(HackingGame_AllWordsMap);
-    BSTArrayBase_ctor(DAT_145a68e90);
-    atexit_f(HackingGame_destroy_AllWordsMap);
-}
-}   // namespace f4m_142a8c200
-
-// @f4 0x142a8c270
-// HackingGame::`dynamic initializer for 'GameWordMap''   terminalmenu.cpp:437
-namespace f4m_142a8c280 {
-extern unsigned char HackingGame_GameWordMap[];
-extern unsigned char DAT_145a68ea8[];
-void BSTArrayBase_ctor(void*);
-void BSTArrayHeapAllocator_ctor(void*);
-void atexit_f(void (*)());
-void HackingGame_destroy_GameWordMap();
-
-void HackingGame_init_GameWordMap()
-{
-    BSTArrayHeapAllocator_ctor(HackingGame_GameWordMap);
-    BSTArrayBase_ctor(DAT_145a68ea8);
-    atexit_f(HackingGame_destroy_GameWordMap);
-}
-}   // namespace f4m_142a8c280
-
-// @f4 0x142a8c2a0
-// HackingGame::`dynamic initializer for 'PastGuesses''   terminalmenu.cpp:438
-namespace f4m_142a8c2b0 {
-extern unsigned char HackingGame_PastGuesses[];
-extern unsigned char DAT_145a68ec0[];
-void BSTArrayBase_ctor(void*);
-void BSTArrayHeapAllocator_ctor(void*);
-void atexit_f(void (*)());
-void HackingGame_destroy_PastGuesses();
-
-void HackingGame_init_PastGuesses()
-{
-    BSTArrayHeapAllocator_ctor(HackingGame_PastGuesses);
-    BSTArrayBase_ctor(DAT_145a68ec0);
-    atexit_f(HackingGame_destroy_PastGuesses);
-}
-}   // namespace f4m_142a8c2b0
 
 // @f4 0x142a8c2d0
 // HackingGame::`dynamic initializer for 'TerminalMenuObj''   terminalmenu.cpp:433
@@ -4668,24 +3895,6 @@ void init_TerminalRunResultsCallbackFactory()
     atexit_f(destroy_TerminalRunResultsCallbackFactory);
 }
 }   // namespace f4m_142a8c2f0
-
-// @f4 0x142a8c340
-// HackingGame::`dynamic initializer for 'UsedBonuses''   terminalmenu.cpp:439
-namespace f4m_142a8c350 {
-extern unsigned char HackingGame_UsedBonuses[];
-extern unsigned char DAT_145a68ed8[];
-void BSTArrayBase_ctor(void*);
-void BSTArrayHeapAllocator_ctor(void*);
-void atexit_f(void (*)());
-void HackingGame_destroy_UsedBonuses();
-
-void HackingGame_init_UsedBonuses()
-{
-    BSTArrayHeapAllocator_ctor(HackingGame_UsedBonuses);
-    BSTArrayBase_ctor(DAT_145a68ed8);
-    atexit_f(HackingGame_destroy_UsedBonuses);
-}
-}   // namespace f4m_142a8c350
 
 // @f4 0x142a8c410
 // `dynamic initializer for 'g_TerminalMenuButtonsFactory''   terminalmenu.cpp:55
@@ -4733,23 +3942,6 @@ void init_g_TerminalMenuFactory()
 }
 }   // namespace f4m_142a8c460
 
-// @f4 0x142a8c490
-// TerminalMenuUtils::`dynamic initializer for 'holotapeMenuItemHandler''   terminalmenu.cpp:186
-namespace f4m_142a8c4a0 {
-struct GlobalObject;
-extern GlobalObject TerminalMenuUtils_holotapeMenuItemHandler;
-void BGSTerminal_MenuItem_ctor(GlobalObject* object);
-void TerminalMenuUtils_destroy_holotapeMenuItemHandler();
-int atexit_f(void (*function)());
-
-// Constructs a global object and schedules its destruction.
-int TerminalMenuUtils_init_holotapeMenuItemHandler()
-{
-    BGSTerminal_MenuItem_ctor(&TerminalMenuUtils_holotapeMenuItemHandler);
-    return atexit_f(TerminalMenuUtils_destroy_holotapeMenuItemHandler);
-}
-}   // namespace f4m_142a8c4a0
-
 // @f4 0x142a8c4b0
 // TerminalMenuUtils::`dynamic initializer for 'pHolotapeMovie''   terminalmenu.cpp:190
 namespace f4m_142a8c4c0 {
@@ -4774,24 +3966,6 @@ void TerminalMenuUtils_init_spTerminalRef()
 }
 }   // namespace f4m_142a8c4d0
 
-// @f4 0x142a8c4d0
-// TerminalMenuUtils::`dynamic initializer for 'strBackLevel''   terminalmenu.cpp:197
-namespace f4m_142a8c4e0 {
-class BSFixedString;
-
-extern BSFixedString TerminalMenuUtils_strBackLevel;
-extern BSFixedString* BSFixedString_ctor(BSFixedString* string, const char* text);
-extern int atexit_f(void (*callback)());
-extern void TerminalMenuUtils_destroy_strBackLevel();
-
-// src: The initializer's string literal supplies the name.
-void InitializeBackLevelFixedString()
-{
-    BSFixedString_ctor(&TerminalMenuUtils_strBackLevel, "BackLevel");
-    atexit_f(TerminalMenuUtils_destroy_strBackLevel);
-}
-}   // namespace f4m_142a8c4e0
-
 // @f4 0x142a8c500
 // HackingGame::`dynamic initializer for 'strGameBoard''   terminalmenu.cpp:440
 namespace f4m_142a8c510 {
@@ -4803,184 +3977,6 @@ void HackingGame_init_strGameBoard()
     atexit_f(HackingGame_destroy_strGameBoard);
 }
 }   // namespace f4m_142a8c510
-
-// @f4 0x142a8c510
-// TerminalMenuUtils::`dynamic initializer for 'strHolotapeActivate''   terminalmenu.cpp:198
-namespace f4m_142a8c520 {
-class BSFixedString;
-
-extern BSFixedString TerminalMenuUtils_strHolotapeActivate;
-extern BSFixedString* BSFixedString_ctor(BSFixedString* string, const char* text);
-extern int atexit_f(void (*callback)());
-extern void TerminalMenuUtils_destroy_strHolotapeActivate();
-
-// src: The initializer's string literal supplies the name.
-void InitializeHolotapeActivateFixedString()
-{
-    BSFixedString_ctor(&TerminalMenuUtils_strHolotapeActivate, "HolotapeActivate");
-    atexit_f(TerminalMenuUtils_destroy_strHolotapeActivate);
-}
-}   // namespace f4m_142a8c520
-
-// @f4 0x142bd0e10
-// `dynamic atexit destructor for 'TerminalRunResultsCallback::RunCallbackCS''
-namespace f4m_142bd0e20 {
-struct _RTL_CRITICAL_SECTION;
-extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(_RTL_CRITICAL_SECTION*);
-extern _RTL_CRITICAL_SECTION TerminalRunResultsCallback_RunCallbackCS;
-
-void destroy_RunCallbackCS_2()
-{
-    DeleteCriticalSection(&TerminalRunResultsCallback_RunCallbackCS);
-}
-}   // namespace f4m_142bd0e20
-
-// @f4 0x142bd0e20
-// `dynamic atexit destructor for 'TerminalRunResultsCallback::sCallbackTypeC''
-namespace f4m_142bd0e30 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char TerminalRunResultsCallback_sCallbackTypeC;
-void BSFixedString_dtor(void *object);
-
-void destroy_sCallbackTypeC() { BSFixedString_dtor(&TerminalRunResultsCallback_sCallbackTypeC); }
-}   // namespace f4m_142bd0e30
-
-// @f4 0x142bd0e30
-// HackingGame::`dynamic atexit destructor for 'AllWordsMap''
-namespace f4m_142bd0e40 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    uint8_t pad0[0x8];
-    unsigned char m8; // +0x8
-};
-
-struct Object2
-{
-    void* m0; // +0x0
-    uint8_t pad8[0x8];
-    int m10; // +0x10
-};
-
-extern Object* HackingGame_AllWordsMap;
-extern int DAT_145a68e90;
-void BSTArrayBase_dtor(void*);
-void BSTArrayHeapAllocator_Deallocate(void*);
-void BSTArrayHeapAllocator_dtor(void*);
-void BSFixedStringCS_dtor(void*);
-
-void HackingGame_destroy_AllWordsMap()
-{
-    Object2* value11 = (Object2*)HackingGame_AllWordsMap;
-    if (HackingGame_AllWordsMap != 0)
-    {
-        Object2* value10 = (Object2*)HackingGame_AllWordsMap;
-        if (DAT_145a68e90 != 0)
-        {
-            int value = DAT_145a68e90;
-            unsigned __int64 cur = (unsigned int)value;
-            Object2* cur2 = (Object2*)&HackingGame_AllWordsMap->m8;
-            void* value9;
-            do
-            {
-                value9 = cur2->m0;
-                if (cur2->m0 != 0)
-                {
-                    void* value8 = cur2->m0;
-                    if (cur2->m10 != 0)
-                    {
-                        void* value4 = cur2->m0;
-                        int value5 = cur2->m10;
-                        void* cur3 = value4;
-                        unsigned __int64 cur4 = (unsigned int)value5;
-                        do
-                        {
-                            BSFixedStringCS_dtor(cur3);
-                            cur3 = (uint8_t*)cur3 + 0x8;
-                            cur4 = cur4 - 1;
-                        } while ((cur4) != 0);
-                        value8 = cur3;
-                    }
-                    BSTArrayHeapAllocator_Deallocate(cur2);
-                    cur2->m10 = 0;
-                    value9 = value8;
-                }
-                BSTArrayBase_dtor((uint8_t*)cur2 + 0x10);
-                BSTArrayHeapAllocator_dtor(cur2);
-                cur = cur - 1;
-                cur2 = (Object2*)((uint8_t*)cur2 + 0x20);
-            } while ((cur) != 0);
-            value10 = cur2;
-        }
-        BSTArrayHeapAllocator_Deallocate(&HackingGame_AllWordsMap);
-        DAT_145a68e90 = 0;
-        value11 = value10;
-    }
-    BSTArrayBase_dtor(&DAT_145a68e90);
-    BSTArrayHeapAllocator_dtor(&HackingGame_AllWordsMap);
-}
-}   // namespace f4m_142bd0e40
-
-// @f4 0x142bd0f00
-// HackingGame::`dynamic atexit destructor for 'GameWordMap''
-namespace f4m_142bd0f10 {
-extern BSTArrayHeapAllocator HackingGame_GameWordMap;
-extern BSTArrayBase DAT_145a68ea8;
-void BSFixedStringCS_dtor(void* item);
-void BSTArrayBase_dtor(BSTArrayBase* base);
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// Destroys the global array at 0x145a68e98: its items (BSFixedStringCS_dtor), its block, then the base and allocator.
-void HackingGame_destroy_GameWordMap()
-{
-    char* item = static_cast<char*>(HackingGame_GameWordMap.data);
-    if (item) {
-        uint32_t count = DAT_145a68ea8.size;
-        if (count) {
-            size_t n = count;
-            do {
-                BSFixedStringCS_dtor(item);
-                item += 0x10;
-            } while (--n);
-        }
-        HackingGame_GameWordMap.Deallocate();
-        DAT_145a68ea8.size = 0;
-    }
-    BSTArrayBase_dtor(&DAT_145a68ea8);
-    BSTArrayHeapAllocator_dtor(&HackingGame_GameWordMap);
-}
-}   // namespace f4m_142bd0f10
-
-// @f4 0x142bd0f70
-// HackingGame::`dynamic atexit destructor for 'PastGuesses''
-namespace f4m_142bd0f80 {
-// A global array: the heap block, then the count.  src: modding community (BSTArray layout)
-struct GlobalArray {
-    BSTArrayHeapAllocator heap;
-    BSTArrayBase base;
-};
-
-extern GlobalArray HackingGame_PastGuesses;
-void BSTArray_DestructItems_2(GlobalArray* array, uint32_t first, uint32_t count);
-// The array halves' destructors.  src: BSTArray.h note
-void BSTArrayBase_dtor(BSTArrayBase* base);
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// Exit: destroys the elements, frees the block and tears the array down.
-void HackingGame_destroy_PastGuesses()
-{
-    if (HackingGame_PastGuesses.heap.data) {
-        BSTArray_DestructItems_2(&HackingGame_PastGuesses, 0, HackingGame_PastGuesses.base.size);
-        HackingGame_PastGuesses.heap.Deallocate();
-        HackingGame_PastGuesses.base.size = 0;
-    }
-    BSTArrayBase_dtor(&HackingGame_PastGuesses.base);
-    BSTArrayHeapAllocator_dtor(&HackingGame_PastGuesses.heap);
-}
-}   // namespace f4m_142bd0f80
 
 // @f4 0x142bd0fd0
 // HackingGame::`dynamic atexit destructor for 'TerminalMenuObj''
@@ -5018,40 +4014,6 @@ void destroy_TerminalRunResultsCallbackFactory()
     REFREventCallbacks_IEventCallbackFactory_dtor(&TerminalRunResultsCallbackFactory_f);
 }
 }   // namespace f4m_142bd1030
-
-// @f4 0x142bd1050
-// HackingGame::`dynamic atexit destructor for 'UsedBonuses''
-namespace f4m_142bd1060 {
-struct BSTArray_DAT_145a68ec8 : BSTArrayHeapAllocator, BSTArrayBase {};
-
-extern BSTArray_DAT_145a68ec8 HackingGame_UsedBonuses;
-void BSTArray_DestructItems_2(void* array, uint32_t index, uint32_t count);
-void BSTArrayBase_dtor(void* base);
-void BSTArrayHeapAllocator_dtor(void* allocator);
-
-// Exit-time destructor of a global BSTArray.
-void HackingGame_destroy_UsedBonuses()
-{
-    if (HackingGame_UsedBonuses.data) {
-        BSTArray_DestructItems_2(&HackingGame_UsedBonuses, 0, HackingGame_UsedBonuses.size);
-        HackingGame_UsedBonuses.Deallocate();
-        HackingGame_UsedBonuses.size = 0;
-    }
-    BSTArrayBase_dtor(static_cast<BSTArrayBase*>(&HackingGame_UsedBonuses));
-    BSTArrayHeapAllocator_dtor(static_cast<BSTArrayHeapAllocator*>(&HackingGame_UsedBonuses));
-}
-}   // namespace f4m_142bd1060
-
-// @f4 0x142bd10b0
-// TerminalMenuUtils::`dynamic atexit destructor for 'holotapeMenuItemHandler''
-namespace f4m_142bd10c0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char TerminalMenuUtils_holotapeMenuItemHandler;
-void BGSTerminal_MenuItem_dtor(void *object);
-
-void TerminalMenuUtils_destroy_holotapeMenuItemHandler() { BGSTerminal_MenuItem_dtor(&TerminalMenuUtils_holotapeMenuItemHandler); }
-}   // namespace f4m_142bd10c0
 
 // @f4 0x142bd10c0
 // TerminalMenuUtils::`dynamic atexit destructor for 'pHolotapeMovie''
@@ -5094,17 +4056,6 @@ void TerminalMenuUtils_destroy_spTerminalRef()
 }
 }   // namespace f4m_142bd10f0
 
-// @f4 0x142bd1110
-// TerminalMenuUtils::`dynamic atexit destructor for 'strBackLevel''
-namespace f4m_142bd1120 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char TerminalMenuUtils_strBackLevel;
-void BSFixedString_dtor(void *object);
-
-void TerminalMenuUtils_destroy_strBackLevel() { BSFixedString_dtor(&TerminalMenuUtils_strBackLevel); }
-}   // namespace f4m_142bd1120
-
 // @f4 0x142bd1120
 // HackingGame::`dynamic atexit destructor for 'strGameBoard''
 namespace f4m_142bd1130 {
@@ -5128,17 +4079,6 @@ void HackingGame_destroy_strGameBoard()
     }
 }
 }   // namespace f4m_142bd1130
-
-// @f4 0x142bd1180
-// TerminalMenuUtils::`dynamic atexit destructor for 'strHolotapeActivate''
-namespace f4m_142bd1190 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char TerminalMenuUtils_strHolotapeActivate;
-void BSFixedString_dtor(void *object);
-
-void TerminalMenuUtils_destroy_strHolotapeActivate() { BSFixedString_dtor(&TerminalMenuUtils_strHolotapeActivate); }
-}   // namespace f4m_142bd1190
 
 // @f4 0x142bd1190
 // `TerminalMenu::AdvanceMovie'::`56'::`dynamic atexit destructor for 'thButtonState''

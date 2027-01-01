@@ -2,21 +2,24 @@
 // Once the code there uses them itself, their lines can go.
 struct __declspec(dllexport) hkJob;
 class __declspec(dllexport) hkpBroadPhaseBorderListener;
+class __declspec(dllexport) hkpCollisionCallbackUtil;
 class __declspec(dllexport) hkpConvexListFilter;
+class __declspec(dllexport) hkpDefaultConvexListFilter;
 class __declspec(dllexport) hkpPhantomBroadPhaseListener;
+class __declspec(dllexport) hkpSimpleWorldRayCaster;
+class __declspec(dllexport) hkpWorldRayCaster;
 class __declspec(dllexport) hkpBroadPhaseCastCollector;
 class __declspec(dllexport) hkpBroadPhaseListener;
 class __declspec(dllexport) hkpCollidableCollidableFilter;
 class __declspec(dllexport) hkpRayCollidableFilter;
 class __declspec(dllexport) hkpRayShapeCollectionFilter;
 class __declspec(dllexport) hkpShapeCollectionFilter;
+class __declspec(dllexport) hkpWorldLinearCaster;
 class __declspec(dllexport) hkpWorldPostSimulationListener;
 class __declspec(dllexport) hkCriticalSection;
 class __declspec(dllexport) hkpBroadPhaseBorder;
 class __declspec(dllexport) hkpCollisionAgentConfig;
-class __declspec(dllexport) hkpCollisionCallbackUtil;
 class __declspec(dllexport) hkpCollisionDispatcher;
-class __declspec(dllexport) hkpDefaultConvexListFilter;
 class __declspec(dllexport) hkpDefaultWorldMaintenanceMgr;
 class __declspec(dllexport) hkpEntityEntityBroadPhaseListener;
 class __declspec(dllexport) hkpMtThreadStructure;
@@ -31,11 +34,14 @@ class __declspec(dllexport) hkpWorldOperationQueue;
 class __declspec(dllexport) hkpContactMgr;
 class __declspec(dllexport) hkpContactMgrFactory;
 class __declspec(dllexport) hkpNullContactMgr;
-class __declspec(dllexport) hkpSimpleWorldRayCaster;
 class __declspec(dllexport) hkpWorld;
-class __declspec(dllexport) hkpWorldLinearCaster;
-class __declspec(dllexport) hkpWorldRayCaster;
+class __declspec(dllexport) hkpSimulation;
+class __declspec(dllexport) hkpConstraintInstance;
+class __declspec(dllexport) hkpCdBodyPairCollector;
 class __declspec(dllexport) hkpWorldExtension;
+class __declspec(dllexport) hkpCdBody;
+class __declspec(dllexport) hkpBroadPhase;
+class __declspec(dllexport) hkpAction;
 class __declspec(dllexport) hkpCollisionFilter;
 
 #include <xmmintrin.h>
@@ -66,9 +72,15 @@ class __declspec(dllexport) hkpCollisionFilter;
 #include "havok/source/common/base/types/geometry/aabb/hkaabb.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/types/hkrefptr.h"
-#include "havok/source/common/base/types/properties/hksimpleproperty.h"
 #include "havok/source/physics/constraint/atom/hkpconstraintatom.h"
 #include "havok/source/physics/constraintsolver/solve/hkpsolverinfo.h"
+
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
 
 // A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
 template <class Class, class Type>
@@ -416,6 +428,9 @@ template void hkArrayBase<hkpSimulationIsland const *>::copy(hkpSimulationIsland
 template hkpSimulationIsland *const * hkArrayBase<hkpSimulationIsland *>::end() const;
 template hkAabb * hkArrayBase<hkAabb>::expandByUnchecked(int);
 template hkpBroadPhaseHandlePair & hkArray<hkpBroadPhaseHandlePair, hkContainerHeapAllocator>::expandOne();
+template struct Emit<const hkArray<hkpAction *, hkContainerHeapAllocator> & (hkpPhysicsSystem::*)() const, &hkpPhysicsSystem::getActions>;
+template struct Emit<const hkArray<hkpAction *, hkContainerHeapAllocator> & (hkpSimulationIsland::*)() const, &hkpSimulationIsland::getActions>;
+template struct Emit<const hkArray<hkpSimulationIsland *, hkContainerHeapAllocator> & (hkpWorld::*)() const, &hkpWorld::getActiveSimulationIslands>;
 template int hkArrayBase<hkpAgentNnEntry *>::getCapacity() const;
 template int hkArrayBase<hkpActionListener *>::getCapacity() const;
 template int hkArrayBase<hkpBroadPhaseHandle *>::getCapacity() const;
@@ -439,6 +454,10 @@ template int hkArrayBase<hkpSimulationIsland const *>::getCapacity() const;
 template int hkArrayBase<hkpEndOfStepCallbackUtil::Collision>::getCapacity() const;
 template int hkArrayBase<hkpEndOfStepCallbackUtil::NewCollision>::getCapacity() const;
 template int hkArrayBase<hkpBroadPhaseHandlePair>::getCapacity() const;
+template struct Emit<const hkArray<hkpEntity *, hkContainerHeapAllocator> & (hkpSimulationIsland::*)() const, &hkpSimulationIsland::getEntities>;
+template struct Emit<const hkArray<hkpSimulationIsland *, hkContainerHeapAllocator> & (hkpWorld::*)() const, &hkpWorld::getInactiveSimulationIslands>;
+template struct Emit<const hkArray<hkpPhantom *, hkContainerHeapAllocator> & (hkpPhysicsSystem::*)() const, &hkpPhysicsSystem::getPhantoms>;
+template struct Emit<const hkArray<hkpPhantom *, hkContainerHeapAllocator> & (hkpWorld::*)() const, &hkpWorld::getPhantoms>;
 template int hkArrayBase<hkpAgentNnEntry *>::getSize() const;
 template int hkArrayBase<hkpAgentNnSector *>::getSize() const;
 template int hkArrayBase<hkpAction *>::getSize() const;

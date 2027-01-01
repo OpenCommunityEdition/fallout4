@@ -2286,34 +2286,6 @@ void* init_RadioReceiverDataMap(void) {
 }
 }   // namespace f4m_1429c4c50
 
-// @f4 0x1429c4c50
-// `anonymous namespace'::`dynamic initializer for 'TESObjectACTIregister''   tesobjectacti.cpp:81
-namespace f4m_1429c4c60 {
-extern unsigned char DAT_1458e3884[];
-void RegisterComponentAccessFunction_ctor(void*, unsigned char, void (*)());
-void GetComponentsTESObjectACTI_f();
-
-void init_TESObjectACTIregister()
-{
-    RegisterComponentAccessFunction_ctor(DAT_1458e3884, 0x1b, GetComponentsTESObjectACTI_f);
-}
-}   // namespace f4m_1429c4c60
-
-// @f4 0x1429c4d10
-// `dynamic initializer for 'kActivatorIsSwitch''   tesobjectacti.cpp:335
-namespace f4m_1429c4d20 {
-extern unsigned char kActivatorIsSwitch_f[];
-void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
-void atexit_f(void (*)());
-void destroy_kActivatorIsSwitch();
-
-void init_kActivatorIsSwitch()
-{
-    BGSDefaultObject_ctor(kActivatorIsSwitch_f, "ActivatorIsSwitch", 4, "Keyword to signify whether an Activator is a switch.");
-    atexit_f(destroy_kActivatorIsSwitch);
-}
-}   // namespace f4m_1429c4d20
-
 // @f4 0x1429c4d50
 // `anonymous namespace'::`dynamic initializer for 'sActivatorFactory''   tesobjectacti.cpp:79
 namespace f4m_1429c4d60 {
@@ -2374,14 +2346,3 @@ void BSTScatterTableBase_dtor(void *object);
 
 void destroy_RadioReceiverDataMap_2() { BSTScatterTableBase_dtor(&DAT_1436e3e10); }
 }   // namespace f4m_142b64870
-
-// @f4 0x142b64870
-// `dynamic atexit destructor for 'kActivatorIsSwitch''
-namespace f4m_142b64880 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char kActivatorIsSwitch_f;
-void BGSDefaultObject_dtor(void *object);
-
-void destroy_kActivatorIsSwitch() { BGSDefaultObject_dtor(&kActivatorIsSwitch_f); }
-}   // namespace f4m_142b64880

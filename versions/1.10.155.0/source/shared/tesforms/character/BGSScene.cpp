@@ -55,6 +55,8 @@ const BSFixedString &SceneResultsCallBack::GetType() const {
     return sCallbackTypeC;
 }
 
+const BSFixedString SceneResultsCallBack::sCallbackTypeC("SceneResults");
+
 }  // namespace
 
 CalculateActorScenePackageFunctor::CalculateActorScenePackageFunctor(BGSScene *apParentScene) : pParentScene(apParentScene), pActor(0) {}

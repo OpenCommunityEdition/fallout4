@@ -209,57 +209,6 @@ void nsSWFFunctionHandler_init_spMovie()
 }
 }   // namespace f4m_142b15400
 
-// @f4 0x142b15400
-// nsSWFFunctionHandler::`dynamic initializer for 'strCleanupFuncName''   swftocodefunctionhandler.cpp:19
-namespace f4m_142b15410 {
-class BSFixedString;
-
-extern BSFixedString strCleanupFuncName_f;
-extern void BSFixedString_ctor(BSFixedString* value, const char* text);
-extern void nsSWFFunctionHandler_destroy_strCleanupFuncName();
-extern int atexit_f(void (*cleanup)());
-
-void nsSWFFunctionHandler_init_strCleanupFuncName()
-{
-    BSFixedString_ctor(&strCleanupFuncName_f, "onCodeObjDestruction");
-    atexit_f(nsSWFFunctionHandler_destroy_strCleanupFuncName);
-}
-}   // namespace f4m_142b15410
-
-// @f4 0x142b15430
-// nsSWFFunctionHandler::`dynamic initializer for 'strCodeObjName''   swftocodefunctionhandler.cpp:17
-namespace f4m_142b15440 {
-class BSFixedString;
-
-extern BSFixedString strCodeObjName_f;
-extern void BSFixedString_ctor(BSFixedString* value, const char* text);
-extern void nsSWFFunctionHandler_destroy_strCodeObjName();
-extern int atexit_f(void (*cleanup)());
-
-void nsSWFFunctionHandler_init_strCodeObjName()
-{
-    BSFixedString_ctor(&strCodeObjName_f, "BGSCodeObj");
-    atexit_f(nsSWFFunctionHandler_destroy_strCodeObjName);
-}
-}   // namespace f4m_142b15440
-
-// @f4 0x142b15460
-// nsSWFFunctionHandler::`dynamic initializer for 'strCreateFuncName''   swftocodefunctionhandler.cpp:18
-namespace f4m_142b15470 {
-class BSFixedString;
-
-extern BSFixedString strCreateFuncName_f;
-extern void BSFixedString_ctor(BSFixedString* value, const char* text);
-extern void nsSWFFunctionHandler_destroy_strCreateFuncName();
-extern int atexit_f(void (*cleanup)());
-
-void nsSWFFunctionHandler_init_strCreateFuncName()
-{
-    BSFixedString_ctor(&strCreateFuncName_f, "onCodeObjCreate");
-    atexit_f(nsSWFFunctionHandler_destroy_strCreateFuncName);
-}
-}   // namespace f4m_142b15470
-
 // @f4 0x142c01170
 // nsSWFFunctionHandler::`dynamic atexit destructor for 'CodeObj''
 namespace f4m_142c01180 {
@@ -296,36 +245,3 @@ void nsSWFFunctionHandler_destroy_spMovie()
     }
 }
 }   // namespace f4m_142c011d0
-
-// @f4 0x142c011e0
-// nsSWFFunctionHandler::`dynamic atexit destructor for 'strCleanupFuncName''
-namespace f4m_142c011f0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char strCleanupFuncName_f;
-void BSFixedString_dtor(void *object);
-
-void nsSWFFunctionHandler_destroy_strCleanupFuncName() { BSFixedString_dtor(&strCleanupFuncName_f); }
-}   // namespace f4m_142c011f0
-
-// @f4 0x142c011f0
-// nsSWFFunctionHandler::`dynamic atexit destructor for 'strCodeObjName''
-namespace f4m_142c01200 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char strCodeObjName_f;
-void BSFixedString_dtor(void *object);
-
-void nsSWFFunctionHandler_destroy_strCodeObjName() { BSFixedString_dtor(&strCodeObjName_f); }
-}   // namespace f4m_142c01200
-
-// @f4 0x142c01200
-// nsSWFFunctionHandler::`dynamic atexit destructor for 'strCreateFuncName''
-namespace f4m_142c01210 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char strCreateFuncName_f;
-void BSFixedString_dtor(void *object);
-
-void nsSWFFunctionHandler_destroy_strCreateFuncName() { BSFixedString_dtor(&strCreateFuncName_f); }
-}   // namespace f4m_142c01210

@@ -1,7 +1,5 @@
 {
 "3": {
-"?NiColorA_SaveBinary@f4m_141ba9c70@@YA_K_K0@Z": "?SaveBinary@NiColorA@@QEAAXAEAVNiStream@@@Z",
-"?NiColorA_SaveBinary_2@f4m_141ba9d60@@YA_K_K00@Z": "?SaveBinary@NiColorA@@SAXAEAVNiStream@@PEAV1@I@Z",
 "NiColor_LoadBinary": "?LoadBinary@NiColor@@QEAAXAEAVNiStream@@@Z"
 },
 "2": {

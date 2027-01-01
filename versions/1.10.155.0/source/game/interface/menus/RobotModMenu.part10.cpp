@@ -2239,21 +2239,6 @@ void init_KeywordAndIndexIntoDefaultObj()
 }
 }   // namespace f4m_142a8a3e0
 
-// @f4 0x142a8a3e0
-// `dynamic initializer for 'RobotRenamed_AV''   robotmodmenu.cpp:1304
-namespace f4m_142a8a3f0 {
-extern unsigned char RobotRenamed_AV_f[];
-void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
-void atexit_f(void (*)());
-void destroy_RobotRenamed_AV();
-
-void init_RobotRenamed_AV()
-{
-    BGSDefaultObject_ctor(RobotRenamed_AV_f, "RobotRenamed_AV", 0x62, "Actor value to indicate a renamed robot.");
-    atexit_f(destroy_RobotRenamed_AV);
-}
-}   // namespace f4m_142a8a3f0
-
 // @f4 0x142a8a4c0
 // `dynamic initializer for 'g_RobotModMenuFactory''   robotmodmenu.cpp:57
 namespace f4m_142a8a4d0 {
@@ -2290,14 +2275,3 @@ void BSTScatterTableBase_dtor_2(void *object);
 
 void destroy_KeywordAndIndexIntoDefaultObj() { BSTScatterTableBase_dtor_2(&DAT_143782090); }
 }   // namespace f4m_142bcfde0
-
-// @f4 0x142bcfde0
-// `dynamic atexit destructor for 'RobotRenamed_AV''
-namespace f4m_142bcfdf0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char RobotRenamed_AV_f;
-void BGSDefaultObject_dtor(void *object);
-
-void destroy_RobotRenamed_AV() { BGSDefaultObject_dtor(&RobotRenamed_AV_f); }
-}   // namespace f4m_142bcfdf0

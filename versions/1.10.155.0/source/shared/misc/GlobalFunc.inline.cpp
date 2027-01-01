@@ -61,7 +61,6 @@ class __declspec(dllexport) TextureCollectorFunctor;
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/niproperty.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
-#include "gamebryo/corelibs/nimain/nitexture.h"
 #include "gamebryo/corelibs/nimain/nitimecontroller.h"
 #include "gamebryo/corelibs/niparticle/niparticlesystem.h"
 #include "gamebryo/gamebryoenums.h"
@@ -72,6 +71,7 @@ class __declspec(dllexport) TextureCollectorFunctor;
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
+#include "gamebryo/corelibs/nimain/nitexture.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
 #endif
 

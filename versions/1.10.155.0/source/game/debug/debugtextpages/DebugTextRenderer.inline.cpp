@@ -2,6 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 #ifdef BETAVERSION
 class __declspec(dllexport) BSShaderProperty;
+class __declspec(dllexport) BSShaderAccumulator;
 class __declspec(dllexport) ShadowSceneNode;
 class __declspec(dllexport) DebugTextRenderer;
 class __declspec(dllexport) BSShadowLight;
@@ -22,6 +23,7 @@ class __declspec(dllexport) BSShadowDirectionalLight;
 #include "bsresource/bsresourceentrydb.h"
 #include "bsresource/bsresourcestreamer.h"
 #include "bsshader/bsfadenode.h"
+#include "bsshader/bsshaderaccumulator.h"
 #include "bsshader/bsshaderproperty.h"
 #include "bsshader/bsshadowdirectionallight.h"
 #include "bsshader/bsshadowlight.h"

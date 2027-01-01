@@ -11,6 +11,8 @@ namespace hkcdStaticTree { class __declspec(dllexport) DynamicStorage5; }
 #include "havok/geometry/internal/datastructures/statictree/hkcdstatictreestorages.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 
+template int hkcdStaticMeshTreeBase::arraySizeInBytes<unsigned char>(hkArrayBase<unsigned char> const &);
+template int hkcdStaticMeshTreeBase::arraySizeInBytes<hkcdStaticMeshTreeBase::Connectivity::SectionHeader>(hkArrayBase<hkcdStaticMeshTreeBase::Connectivity::SectionHeader> const &);
 template bool hkcdStaticTree::Filtering<1>::computeFilter<hkcdStaticMeshTreeBase>(hkcdStaticMeshTreeBase const &, unsigned int *);
 template hkcdStaticTree::DynamicStorage<hkcdStaticTree::Codec3Axis5>::DynamicStorage(hkFinishLoadedObjectFlag);
 template hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage5>::Tree(hkFinishLoadedObjectFlag);

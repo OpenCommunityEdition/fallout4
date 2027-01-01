@@ -432,40 +432,6 @@ TESForm* ConcreteFormFactory<Form, FormID>::Create()
 template TESForm* ConcreteFormFactory<TESGlobal, 11>::Create();
 }   // namespace f4m_1404df5c0
 
-// @f4 0x1429d1250
-// `anonymous namespace'::`dynamic initializer for 'ValueIntSubTag''   tesglobal.cpp:77
-namespace f4m_1429d1260 {
-class BSFixedString;
-
-extern BSFixedString DAT_1459d9de0;
-extern void BSFixedString_ctor(BSFixedString* value, const char* text);
-extern void destroy_ValueIntSubTag();
-extern int atexit_f(void (*cleanup)());
-
-void init_ValueIntSubTag()
-{
-    BSFixedString_ctor(&DAT_1459d9de0, "ValueInt");
-    atexit_f(destroy_ValueIntSubTag);
-}
-}   // namespace f4m_1429d1260
-
-// @f4 0x1429d1280
-// `anonymous namespace'::`dynamic initializer for 'ValueSubTag''   tesglobal.cpp:76
-namespace f4m_1429d1290 {
-class BSFixedString;
-
-extern BSFixedString DAT_1459d9dd8;
-extern void BSFixedString_ctor(BSFixedString* value, const char* text);
-extern void destroy_ValueSubTag();
-extern int atexit_f(void (*cleanup)());
-
-void init_ValueSubTag()
-{
-    BSFixedString_ctor(&DAT_1459d9dd8, "Value");
-    atexit_f(destroy_ValueSubTag);
-}
-}   // namespace f4m_1429d1290
-
 // @f4 0x1429d12b0
 // `anonymous namespace'::`dynamic initializer for 'sGlobalFactory''   tesglobal.cpp:20
 namespace f4m_1429d12c0 {
@@ -482,25 +448,3 @@ void init_sGlobalFactory()
 	atexit_f(destroy_sGlobalFactory);
 }
 }   // namespace f4m_1429d12c0
-
-// @f4 0x142b6c360
-// `anonymous namespace'::`dynamic atexit destructor for 'ValueIntSubTag''
-namespace f4m_142b6c370 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char DAT_1459d9de0;
-void BSFixedString_dtor(void *object);
-
-void destroy_ValueIntSubTag() { BSFixedString_dtor(&DAT_1459d9de0); }
-}   // namespace f4m_142b6c370
-
-// @f4 0x142b6c370
-// `anonymous namespace'::`dynamic atexit destructor for 'ValueSubTag''
-namespace f4m_142b6c380 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char DAT_1459d9dd8;
-void BSFixedString_dtor(void *object);
-
-void destroy_ValueSubTag() { BSFixedString_dtor(&DAT_1459d9dd8); }
-}   // namespace f4m_142b6c380

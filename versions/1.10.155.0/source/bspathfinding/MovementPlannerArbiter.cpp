@@ -42,6 +42,9 @@ const BSFixedString &MovementPlannerAgent::GetPlannerAgentType() const {
     return GetAgentType();
 }
 
+const BSFixedString IMovementPlannerSetArbitration::TypeString("IMovementPlannerSetArbitration");
+const BSFixedString IMovementPlannerAgent::StageString("Planner Stage");
+
 MovementPlannerAgentReturnDataSmallDelta::~MovementPlannerAgentReturnDataSmallDelta() {}
 
 const BSFixedString &MovementPlannerArbiter::GetPipelineStage() const {

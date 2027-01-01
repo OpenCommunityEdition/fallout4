@@ -219,6 +219,7 @@ template WorkshopMenu::FXWorkshopMenu * std::unique_ptr<WorkshopMenu::FXWorkshop
 template void std::unique_ptr<WorkshopMenu::FXWorkshopMenu, std::default_delete<WorkshopMenu::FXWorkshopMenu>>::reset(WorkshopMenu::FXWorkshopMenu *);
 
 #ifdef BETAVERSION
+template WorkshopMenu::FXWorkshopMenu & mustDerefHelper::mustDerefT<std::unique_ptr<WorkshopMenu::FXWorkshopMenu, std::default_delete<WorkshopMenu::FXWorkshopMenu>>>(std::unique_ptr<WorkshopMenu::FXWorkshopMenu, std::default_delete<WorkshopMenu::FXWorkshopMenu>> const &, char const *);
 template WorkshopMenu::FXWorkshopMenu & mustDerefHelper::mustDerefT<WorkshopMenu::FXWorkshopMenu>(WorkshopMenu::FXWorkshopMenu *, char const *);
 template BSTArray<BSTTuple<DisplayItemModel, TESObjectREFR *>, BSTArrayHeapAllocator>::BSTArray(unsigned int);
 template BSTArray<BSTTuple<DisplayItemModel, TESObjectREFR *>, BSTArrayHeapAllocator>::~BSTArray();

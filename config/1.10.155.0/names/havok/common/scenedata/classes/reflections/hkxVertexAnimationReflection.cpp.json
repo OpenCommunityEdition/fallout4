@@ -1,8 +1,9 @@
 {
-"3": {
-"?DAT_143840560@f4m_142aea030@@3_KA": "hkxVertexAnimation_UsageMapClass_Members+0x10",
-"?hkxVertexDescriptionDataUsageEnum@f4m_142aea030@@3_KA": "?hkxVertexDescriptionDataUsageEnum@@3PEBVhkClassEnum@@EB",
-"?init_hkxVertexAnimation_UsageMapClass_Members@f4m_142aea030@@YAXXZ": "`dynamic initializer for 'hkxVertexAnimation_UsageMapClass_Members''",
+"2": {
+"?hkClass_ctor@f4m_142ae9fd0@@YAXPEAXPEBDHI_JH2H0I22HH@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
+"?hkxVertexAnimationUsageMapClass_f@f4m_142ae9fd0@@3PAEA": "?hkxVertexAnimationUsageMapClass@@3VhkClass@@B",
+"?hkxVertexAnimation_UsageMapClass_Members_f@f4m_142ae9fd0@@3PAEA": "hkxVertexAnimation_UsageMapClass_Members",
+"?init_hkxVertexAnimationUsageMapClass@f4m_142ae9fd0@@YAXXZ": "`dynamic initializer for 'hkxVertexAnimationUsageMapClass''",
 "DAT_142e04a28": "??_7hkxVertexAnimation@@6B@",
 "hkContainerHeapAllocator_s_alloc": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
 "hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",

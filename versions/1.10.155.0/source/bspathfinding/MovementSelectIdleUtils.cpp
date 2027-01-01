@@ -8,9 +8,16 @@
 #include "bspathfinding/movementselectidleutils.local.h"
 #include "bssystem/bsfixedstring.h"
 
+extern const float DEG_5;
+extern const float DEG_45;
+extern const float DEG_15;
+
 namespace {
 
 SettingT<INISettingCollection> fPathToAnimLengthMaxMultiplierSC("fPathToAnimLengthMaxMultiplier:Pathfinding", 2.0f);
+const float fPathSelectRotationAngleEpsilonSC = DEG_15;
+const float fIdleSelectMovementAngleMaxDifferenceSC = DEG_45;
+const float fIdleSelectMaxAngleDifferenceInPathSC = DEG_5;
 SettingT<INISettingCollection> fMaxOffsetFromPathToIgnoreSqrSC("fMaxOffsetFromPathToIgnoreSqr:Pathfinding", 400.0f);
 SettingT<INISettingCollection> fMaxPercentDesiredOrientationAngleToTweenS("fMaxPercentDesiredOrientationAngleToTween:Pathfinding", 1.0f);
 SettingT<INISettingCollection> fMaxAcceptablePercentDesiredSpeedS("fMaxAcceptablePercentDesiredSpeed:Pathfinding", 2.0f);

@@ -815,19 +815,6 @@ uint32_t lambda_caf8147c_op_call(uint64_t arg1, uint64_t arg2, uint64_t arg3)
 }
 }   // namespace f4m_140344ff0
 
-// @f4 0x1429c6420
-// `anonymous namespace'::`dynamic initializer for 'MISCregister''   tesobjectmisc.cpp:49
-namespace f4m_1429c6430 {
-extern unsigned char DAT_1458e3d40[];
-void RegisterComponentAccessFunction_ctor(void*, unsigned char, void (*)());
-void GetComponentsMISC_f();
-
-void init_MISCregister()
-{
-    RegisterComponentAccessFunction_ctor(DAT_1458e3d40, 0x23, GetComponentsMISC_f);
-}
-}   // namespace f4m_1429c6430
-
 // @f4 0x1429c6440
 // `anonymous namespace'::`dynamic initializer for 'sMiscItemFactory''   tesobjectmisc.cpp:48
 namespace f4m_1429c6450 {

@@ -381,68 +381,6 @@ void* BSStateVariableFilter_XAPO_ctor(Object* apArg1)
 }
 }   // namespace f4m_141b040e0
 
-// @f4 0x141b04160
-// `anonymous namespace'::BSCXAPOCache<`anonymous namespace'::BSDelayEffect_XAPO,8>::~BSCXAPOCache<`anonymous namespace'::BSDelayEffect_XAPO,8>
-namespace f4m_141b04170 {
-extern "C" void CXAPOBase_dtor(void* self);
-extern "C" void* DAT_142e0a208;
-
-extern "C" void BSCXAPOCache_dtor(void* self)
-{
-    uint8_t* p = static_cast<uint8_t*>(self) + 0x4b280;
-    for (int i = 7; i >= 0; --i) {
-        p -= 0x9650;
-        *reinterpret_cast<void**>(p) = &DAT_142e0a208;
-        CXAPOBase_dtor(p);
-    }
-}
-}   // namespace f4m_141b04170
-
-// @f4 0x141b041b0
-// `anonymous namespace'::BSCXAPOCache<`anonymous namespace'::BSOverdrive_XAPO,16>::~BSCXAPOCache<`anonymous namespace'::BSOverdrive_XAPO,16>
-namespace f4m_141b041c0 {
-extern "C" void* DAT_142e0a208;
-extern "C" void CXAPOBase_dtor(void* self);
-
-struct BSCXAPOWrapper_141b041c0 {
-    void* vtable;
-};
-
-extern "C" void BSCXAPOCache_dtor_2(void* self)
-{
-    uint8_t* p = reinterpret_cast<uint8_t*>(self);
-    BSCXAPOWrapper_141b041c0* elem = reinterpret_cast<BSCXAPOWrapper_141b041c0*>(p + 0x500);
-    int count = 0xF;
-    do {
-        elem = reinterpret_cast<BSCXAPOWrapper_141b041c0*>(reinterpret_cast<uint8_t*>(elem) - 0x50);
-        elem->vtable = &DAT_142e0a208;
-        CXAPOBase_dtor(elem);
-        --count;
-    } while (count >= 0);
-}
-}   // namespace f4m_141b041c0
-
-// @f4 0x141b04210
-// `anonymous namespace'::BSCXAPOCache<`anonymous namespace'::BSStateVariableFilter_XAPO,16>::~BSCXAPOCache<`anonymous namespace'::BSStateVariableFilter_XAPO,16>
-namespace f4m_141b04220 {
-extern "C" void CXAPOBase_dtor(void* self);
-extern "C" void* DAT_142e0a208;
-
-extern "C" void BSCXAPOCache_dtor_3(void* self)
-{
-    uint8_t* p = reinterpret_cast<uint8_t*>(self);
-    uint8_t* rbx = p + 0x880;
-    int edi = 0xF;
-    void* vtable = &DAT_142e0a208;
-    do {
-        rbx -= 0x88;
-        *reinterpret_cast<void**>(rbx) = vtable;
-        CXAPOBase_dtor(rbx);
-        --edi;
-    } while (edi >= 0);
-}
-}   // namespace f4m_141b04220
-
 // @f4 0x141b04540
 // `anonymous namespace'::BSStateVariableFilter_XAPO::`scalar deleting destructor'
 namespace f4m_141b04550 {
@@ -997,23 +935,6 @@ void init_BSCXAPOFactory()
 }
 }   // namespace f4m_142aec220
 
-// @f4 0x142aec220
-// `anonymous namespace'::`dynamic initializer for 'BSDelayEffect_XAPOCache''   bsxaudio2audioeffect.cpp:462
-namespace f4m_142aec230 {
-struct GlobalObject;
-extern GlobalObject DAT_145b0e4e0;
-void BSCXAPOCache_ctor_2(GlobalObject* object);
-void destroy_BSDelayEffect_XAPOCache();
-int atexit_f(void (*function)());
-
-// Constructs a global object and schedules its destruction.
-int init_BSDelayEffect_XAPOCache()
-{
-    BSCXAPOCache_ctor_2(&DAT_145b0e4e0);
-    return atexit_f(destroy_BSDelayEffect_XAPOCache);
-}
-}   // namespace f4m_142aec230
-
 // @f4 0x142aec240
 // `anonymous namespace'::`dynamic initializer for 'BSDelayEffect_XAPOCreator''   bsxaudio2audioeffect.cpp:462
 namespace f4m_142aec250 {
@@ -1137,25 +1058,6 @@ void init_BSDelayEffect_XAPO_RegPropC()
 }
 }   // namespace f4m_142aec310
 
-// @f4 0x142aec3e0
-// `anonymous namespace'::`dynamic initializer for 'BSOverdrive_XAPOCache''   bsxaudio2audioeffect.cpp:460
-namespace f4m_142aec3f0 {
-// Dynamic initializer: constructs a global object in place, then schedules its destructor at exit.
-// src: reasoned name unknown; kept as the placeholder.
-
-extern uint8_t DAT_145b0d750[];
-
-void BSCXAPOCache_ctor(void* object);   // the object's constructor
-void destroy_BSOverdrive_XAPOCache();               // its exit-time destructor
-int atexit_f(void (*function)());   // atexit
-
-int init_BSOverdrive_XAPOCache()
-{
-    BSCXAPOCache_ctor(DAT_145b0d750);
-    return atexit_f(destroy_BSOverdrive_XAPOCache);
-}
-}   // namespace f4m_142aec3f0
-
 // @f4 0x142aec400
 // `anonymous namespace'::`dynamic initializer for 'BSOverdrive_XAPOCreator''   bsxaudio2audioeffect.cpp:460
 namespace f4m_142aec410 {
@@ -1226,23 +1128,6 @@ void init_BSOverdrive_XAPO_RegPropC()
     DAT_143843478 = 1;
 }
 }   // namespace f4m_142aec4d0
-
-// @f4 0x142aec5a0
-// `anonymous namespace'::`dynamic initializer for 'BSStateVariableFilter_XAPOCache''   bsxaudio2audioeffect.cpp:461
-namespace f4m_142aec5b0 {
-struct GlobalObject;
-extern GlobalObject DAT_145b0dc60;
-void BSCXAPOCache_ctor_3(GlobalObject* object);
-void destroy_BSStateVariableFilter_XAPOCache();
-int atexit_f(void (*function)());
-
-// Constructs a global object and schedules its destruction.
-int init_BSStateVariableFilter_XAPOCache()
-{
-    BSCXAPOCache_ctor_3(&DAT_145b0dc60);
-    return atexit_f(destroy_BSStateVariableFilter_XAPOCache);
-}
-}   // namespace f4m_142aec5b0
 
 // @f4 0x142aec5c0
 // `anonymous namespace'::`dynamic initializer for 'BSStateVariableFilter_XAPOCreator''   bsxaudio2audioeffect.cpp:461
@@ -1324,89 +1209,3 @@ void BSTScatterTableBase_dtor(void *object);
 
 void destroy_BSCXAPOFactory() { BSTScatterTableBase_dtor(&DAT_143843ce8); }
 }   // namespace f4m_142bfd020
-
-// @f4 0x142bfd020
-// `anonymous namespace'::`dynamic atexit destructor for 'BSDelayEffect_XAPOCache''
-namespace f4m_142bfd030 {
-extern "C" void* DAT_142e0a208;
-extern "C" void CXAPOBase_dtor(void* self);
-extern "C" uint8_t BSCompanionAutodiscover_IS_BUSY_KEY;
-
-extern "C" void destroy_BSDelayEffect_XAPOCache()
-{
-    uint8_t* p = reinterpret_cast<uint8_t*>(&BSCompanionAutodiscover_IS_BUSY_KEY);
-    int count = 7;
-    do {
-        p -= 0x9650;
-        *reinterpret_cast<void**>(p) = &DAT_142e0a208;
-        CXAPOBase_dtor(p);
-        --count;
-    } while (count >= 0);
-}
-}   // namespace f4m_142bfd030
-
-// @f4 0x142bfd070
-// `anonymous namespace'::`dynamic atexit destructor for 'BSOverdrive_XAPOCache''
-namespace f4m_142bfd080 {
-struct Object_142bfd080
-{
-    void* vtable;          
-    uint64_t unk08;        
-    uint64_t unk10;        
-    uint64_t unk18;        
-    uint64_t unk20;        
-    uint64_t unk28;        
-    uint64_t unk30;        
-    uint64_t unk38;        
-    uint64_t unk40;        
-    uint64_t unk48;        
-};
-
-extern "C" {
-    extern Object_142bfd080 DAT_145b0dc50;
-    extern void* DAT_142e0a208;
-}
-void CXAPOBase_dtor(void*);
-
-void destroy_BSOverdrive_XAPOCache()
-{
-    Object_142bfd080* object = &DAT_145b0dc50;
-    int count = 0xf;
-    void* vtable = &DAT_142e0a208;
-    do {
-        --object;
-        object->vtable = vtable;
-        CXAPOBase_dtor((void*)object);
-        --count;
-    } while (count >= 0);
-}
-}   // namespace f4m_142bfd080
-
-// @f4 0x142bfd0d0
-// `anonymous namespace'::`dynamic atexit destructor for 'BSStateVariableFilter_XAPOCache''
-namespace f4m_142bfd0e0 {
-extern "C" {
-extern uint8_t DAT_145b0e4e0;
-extern void* DAT_142e0a208;
-}
-
-void CXAPOBase_dtor(void* object);
-
-struct WrapperObject_142bfd0e0
-{
-    void* vtable;                    
-};
-
-void destroy_BSStateVariableFilter_XAPOCache()
-{
-    char* cursor = (char*)&DAT_145b0e4e0;
-    int i = 15;
-    void* vtable = &DAT_142e0a208;
-    do {
-        cursor -= 0x88;
-        ((WrapperObject_142bfd0e0*)cursor)->vtable = vtable;
-        CXAPOBase_dtor(cursor);
-        --i;
-    } while (i >= 0);
-}
-}   // namespace f4m_142bfd0e0

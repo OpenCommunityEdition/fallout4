@@ -63,6 +63,7 @@ template BSGFxDisplayObject * std::unique_ptr<BSGFxDisplayObject, std::default_d
 template void std::unique_ptr<BSGFxDisplayObject, std::default_delete<BSGFxDisplayObject>>::reset(BSGFxDisplayObject *);
 
 #ifdef BETAVERSION
+template BSGFxDisplayObject & mustDerefHelper::mustDerefT<std::unique_ptr<BSGFxDisplayObject, std::default_delete<BSGFxDisplayObject>>>(std::unique_ptr<BSGFxDisplayObject, std::default_delete<BSGFxDisplayObject>> const &, char const *);
 template BSGFxDisplayObject & mustDerefHelper::mustDerefT<BSGFxDisplayObject>(BSGFxDisplayObject *, char const *);
 template BSGFxDisplayObject * std::unique_ptr<BSGFxDisplayObject, std::default_delete<BSGFxDisplayObject>>::get() const;
 #endif

@@ -88,38 +88,6 @@ hkVector4f getLargestLinearImpulse(hkpConstraintData::ConstraintType constraintT
 }
 }   // namespace f4m_1417c05a0
 
-// @f4 0x1417c0710
-// hkpConstraintDataUtils::getSizeOfRuntime   hkpconstraintdatautils.cpp:362
-namespace f4m_1417c0720 {
-class hkpConstraintData
-{
-public:
-    virtual ~hkpConstraintData();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual int getType() const;
-};
-namespace hkpConstraintDataUtils { int hkpConstraintDataUtils_getSizeOfRuntime(const hkpConstraintData* dataIn); }
-// src: PC_PDB_2019 0x1417c0720
-int hkpConstraintDataUtils::hkpConstraintDataUtils_getSizeOfRuntime(const hkpConstraintData* dataIn)
-{
-    switch (dataIn->getType())
-    {
-    case 0: return 0x18;
-    case 9: case 23: case 24: return 0x30;
-    case 1: return 0x28;
-    case 2: return 0x60;
-    case 7: return 0xb0;
-    case 18: case 19: return 0x1c;
-    case 6: return 0x58;
-    case 8: case 14: case 15: return 8;
-    case 3: return 0x44;
-    default: return 0;
-    }
-}
-}   // namespace f4m_1417c0720
-
 // @f4 0x1417c0810
 // hkpConstraintDataUtils::constraintSupportsPivotGetSet   hkpconstraintdatautils.cpp:544
 namespace f4m_1417c0820 {

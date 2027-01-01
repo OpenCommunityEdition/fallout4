@@ -3,9 +3,9 @@
 class __declspec(dllexport) hknpMotionPropertiesLibrary;
 class __declspec(dllexport) hknpMotionProperties;
 class __declspec(dllexport) hknpMotionManager;
-class __declspec(dllexport) hknpWorld;
 class __declspec(dllexport) hknpMotion;
 
+#include <new>
 #include <xmmintrin.h>
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
@@ -19,31 +19,23 @@ class __declspec(dllexport) hknpMotion;
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/base/types/hksignalslots.h"
 #include "havok/common/base/types/hktrait.h"
-#include "havok/physics/physics/dynamics/body/hknpbodyqualitylibrary.h"
 #include "havok/physics/physics/dynamics/motion/hknpmotion.h"
 #include "havok/physics/physics/dynamics/motion/hknpmotionmanager.h"
 #include "havok/physics/physics/dynamics/motion/hknpmotionproperties.h"
 #include "havok/physics/physics/dynamics/motion/hknpmotionpropertieslibrary.h"
-#include "havok/physics/physics/dynamics/world/commands/hknpinternalcommands.h"
 #include "havok/physics/physics/dynamics/world/hknpworld.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/container/bitfield/hkbitfield.h"
-#include "havok/source/common/base/container/blockstream/allocator/hkblockstreamallocator.h"
-#include "havok/source/common/base/container/commandstream/hkcommandstream.h"
 #include "havok/source/common/base/container/freelistarray/hkfreelistarray.h"
 #include "havok/source/common/base/container/localarray/hklocalarray.h"
 #include "havok/source/common/base/types/hksignalslots.hxx"
-#include "havok/source/physics/physics/collide/shape/tagcodec/hknpshapetagcodec.h"
-#include "havok/source/physics/physics/dynamics/material/hknpmateriallibrary.h"
 #include "havok/source/physics/physics/dynamics/motion/hknpmotion.h"
 #include "havok/source/physics/physics/dynamics/motion/hknpmotionmanager.h"
 #include "havok/source/physics/physics/dynamics/motion/hknpmotionproperties.h"
 #include "havok/source/physics/physics/dynamics/motion/hknpmotionpropertiesid.h"
 #include "havok/source/physics/physics/dynamics/motion/hknpmotionpropertieslibrary.h"
-#include "havok/source/physics/physics/dynamics/solver/hknpsolvervelocity.h"
-#include "havok/source/physics/physics/dynamics/world/events/hknpeventdispatcher.h"
-#include "havok/source/physics/physics/dynamics/world/hknpworld.h"
 #include "havok/source/physics/physics/dynamics/solver/hknpsolverinfo.h"
+#include "havok/source/physics/physics/dynamics/world/hknpworld.h"
 
 template <class Function, Function pFunction>
 struct Emit {
@@ -93,6 +85,7 @@ template struct Emit<const hknpMotion & (hknpMotionManager::MotionIterator::*)()
 template struct Emit<unsigned int (*)(const hknpMotionProperties &), &hknpMotionProperties::FreeListArrayOperations::getNext>;
 template int hkBitFieldStorage<hkLocalArray<unsigned int>>::getOffset() const;
 template int hkArrayBase<hkFreeListArrayElement<hknpMotionProperties>>::getSize() const;
+template struct Emit<const hknpSolverInfo & (hknpWorld::*)() const, &hknpWorld::getSolverInfo>;
 template hkArray<hknpMotionProperties, hkContainerHeapAllocator> const & hkFreeListArray<hknpMotionProperties, hknpMotionPropertiesId, 8, hknpMotionProperties::FreeListArrayOperations>::getStorage() const;
 template unsigned int hkFreeListArray<hknpMotionProperties, hknpMotionPropertiesId, 8, hknpMotionProperties::FreeListArrayOperations>::isAllocated(hknpMotionPropertiesId) const;
 template struct Emit<unsigned int (*)(const hknpMotionProperties &), &hknpMotionProperties::FreeListArrayOperations::isEmpty>;
@@ -104,4 +97,9 @@ template void hkBitFieldBase<hkBitFieldStorage<hkLocalArray<unsigned int>>>::set
 template struct Emit<void (*)(hknpMotionProperties &, unsigned int), &hknpMotionProperties::FreeListArrayOperations::setEmpty>;
 template hkBool hkLocalArray<unsigned int>::wasReallocated() const;
 
-template struct Emit<const hknpSolverInfo & (hknpWorld::*)() const, &hknpWorld::getSolverInfo>;
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p) { ::new (p) hknpMotionPropertiesLibrary::MotionPropertiesAddedSignal(); }
+void EmitCall2(void *p) { ::new (p) hknpMotionPropertiesLibrary::MotionPropertiesModifiedSignal(); }
+void EmitCall3(void *p) { ::new (p) hknpMotionPropertiesLibrary::MotionPropertiesRemovedSignal(); }
+#pragma inline_depth()

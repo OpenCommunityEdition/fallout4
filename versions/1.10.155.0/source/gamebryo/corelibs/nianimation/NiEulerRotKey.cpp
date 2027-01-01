@@ -3,6 +3,8 @@
 #include "gamebryo/corelibs/nianimation/nieulerrotkey.h"
 #include "gamebryo/corelibs/nianimation/nieulerrotkey.local.h"
 #include "gamebryo/corelibs/nianimation/nifloatkey.h"
+#include "gamebryo/corelibs/nimain/nistream.h"
+#include "gamebryo/corelibs/nisystem/nibinarystream.h"
 
 extern int NiEulerRotKeyautoloaderresult;
 
@@ -49,5 +51,20 @@ void NiEulerRotKey::DeleteArray(NiAnimationKey *pkKeyArray) {
     if (pkKeyArray) {
         NiAnimationKey *pHeader = &pkKeyArray[-2];
         MemoryManager::Instance().Deallocate(pHeader);
+    }
+}
+
+void NiEulerRotKey::SaveToStream(NiStream &stream, NiAnimationKey *pkKeys, unsigned int uiNumKeys) {
+    NiEulerRotKey *pkEuler = static_cast<NiEulerRotKey *>(pkKeys);
+    for (unsigned int ui = 0; ui < uiNumKeys; ++ui) {
+        NiEulerRotKey *pkKey = &pkEuler[ui];
+        for (unsigned int uc = 0; uc < 3; ++uc) {
+            NiStreamSaveBinary(stream, pkKey->m_uiNumKeys[uc]);
+            if (pkKey->m_uiNumKeys[uc] > 0) {
+                NiStreamSaveEnum(stream, pkKey->m_eType[uc]);
+                void (*pfnSave)(NiStream &, NiAnimationKey *, unsigned int) = NiFloatKey::GetSaveFunction(pkKey->m_eType[uc]);
+                pfnSave(stream, pkKey->m_apkKeys[uc], pkKey->m_uiNumKeys[uc]);
+            }
+        }
     }
 }

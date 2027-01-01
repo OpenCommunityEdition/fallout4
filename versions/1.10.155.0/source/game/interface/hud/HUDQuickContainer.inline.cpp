@@ -192,6 +192,8 @@ template void BSTArray<BSTEventSink<QuickContainerStateEvent> *, BSTArrayHeapAll
 template void BSTArray<BSGFxObject, BSTSmallArrayHeapAllocator<280>>::Clear(bool);
 template void BSTArray<InventoryItemDisplayData, BSTSmallArrayHeapAllocator<120>>::Clear(bool);
 template void BSTOptional<QuickContainerStateData>::ClearValue();
+template BSTValueEventSink<ControlsRemappedEvent>::BSTEventValueData BSTValueEventSink<ControlsRemappedEvent>::CopyEventData(CopyEventDataAction);
+template BSTValueEventSink<QuickContainerStateEvent>::BSTEventValueData BSTValueEventSink<QuickContainerStateEvent>::CopyEventData(CopyEventDataAction);
 template BSTValueEventSink<QuickContainerStateEvent>::BSTEventValueData BSTValueEventSink<QuickContainerStateEvent>::CopyEventData() const;
 template void BSTOptional<QuickContainerStateData>::Create(QuickContainerStateData const &);
 template void BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<280>>::Deallocate() const;

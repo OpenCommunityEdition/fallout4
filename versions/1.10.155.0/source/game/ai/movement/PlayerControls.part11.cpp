@@ -5067,30 +5067,6 @@ void init_MaxKeyValue_6()
 }
 }   // namespace f4m_142ab0260
 
-// @f4 0x142ab0370
-// nsPlayerControls::`dynamic initializer for 'HandlerArrayLock''   playercontrols.cpp:184
-namespace f4m_142ab0380 {
-extern unsigned char nsPlayerControls_HandlerArrayLock[];
-void BSReadWriteLock_ctor(void*);
-
-void nsPlayerControls_init_HandlerArrayLock()
-{
-    BSReadWriteLock_ctor(nsPlayerControls_HandlerArrayLock);
-}
-}   // namespace f4m_142ab0380
-
-// @f4 0x142ab0380
-// nsPlayerControls::`dynamic initializer for 'HeldStateHandlerArrayLock''   playercontrols.cpp:185
-namespace f4m_142ab0390 {
-extern unsigned char nsPlayerControls_HeldStateHandlerArrayLock[];
-void BSReadWriteLock_ctor(void*);
-
-void nsPlayerControls_init_HeldStateHandlerArrayLock()
-{
-    BSReadWriteLock_ctor(nsPlayerControls_HeldStateHandlerArrayLock);
-}
-}   // namespace f4m_142ab0390
-
 // @f4 0x142ab07d0
 // `dynamic initializer for 'fGamepadHeadingSensitivity_G''   playercontrols.cpp:97
 namespace f4m_142ab07e0 {

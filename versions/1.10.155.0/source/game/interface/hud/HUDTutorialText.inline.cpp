@@ -34,6 +34,7 @@ template BSTValueEventSink<HUDTutorialTextEvent>::BSTEventValueData::~BSTEventVa
 template bool BSTArrayConstIterator<BSTEventSink<BSTValueRequestEvent<HUDTutorialTextEvent>> *>::operator!=(BSTArrayConstIterator<BSTEventSink<BSTValueRequestEvent<HUDTutorialTextEvent>> *> const &) const;
 template BSTEventSink<BSTValueRequestEvent<HUDTutorialTextEvent>> *& BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<HUDTutorialTextEvent>> *>::operator*() const;
 template BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<HUDTutorialTextEvent>> *> & BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<HUDTutorialTextEvent>> *>::operator++();
+template BSTValueEventSink<HUDTutorialTextEvent>::BSTEventValueData BSTValueEventSink<HUDTutorialTextEvent>::CopyEventData(CopyEventDataAction);
 template void BSTEventSource<BSTValueRequestEvent<HUDTutorialTextEvent>>::Notify(BSTValueRequestEvent<HUDTutorialTextEvent> const &);
 template void BSTValueEventSink<HUDTutorialTextEvent>::OnEventReceived(BSTOptional<BSFixedString> const &);
 template BSEventNotifyControl BSTValueEventSink<HUDTutorialTextEvent>::ProcessEvent(HUDTutorialTextEvent const &, BSTEventSource<HUDTutorialTextEvent> *);

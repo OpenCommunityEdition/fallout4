@@ -6,6 +6,7 @@
 #include "bshavokmigration/bhkconstraint.h"
 #include "bshavokmigration/bhklimitedhingeconstraint.h"
 #include "gamebryo/corelibs/nimain/nirtti.h"
+#include "havok/physics/constraint/data/limitedhinge/hkplimitedhingeconstraintdata.h"
 #include "havok/physics2012/dynamics/entity/hkpentity.h"
 #include "havok/source/physics/constraint/data/hkpconstraintdata.h"
 #include "havok/source/physics/constraint/data/limitedhinge/hkplimitedhingeconstraintdata.h"
@@ -14,6 +15,15 @@
 #define BS_FILE "bhkLimitedHingeConstraint.cpp"
 
 NiImplementRTTI(bhkLimitedHingeConstraint, bhkConstraint);
+
+void hkLimitedHingeConstraintCinfo::ApplyScale(float afScale, hkpConstraintData *apInfo) {
+    if (apInfo && afScale != 1.0f) {
+        hkpLimitedHingeConstraintData *pdata = static_cast<hkpLimitedHingeConstraintData *>(apInfo);
+        hkSimdFloat32 scale(afScale);
+        pdata->m_atoms.m_transforms.m_transformA.getTranslation().mul4(scale);
+        pdata->m_atoms.m_transforms.m_transformB.getTranslation().mul4(scale);
+    }
+}
 
 unsigned int hkLimitedHingeConstraintCinfo::CreateData() {
     AutoMemContext memContext(MC_HAVOK_CONSTRAINT, true, BS_FILE, 179);

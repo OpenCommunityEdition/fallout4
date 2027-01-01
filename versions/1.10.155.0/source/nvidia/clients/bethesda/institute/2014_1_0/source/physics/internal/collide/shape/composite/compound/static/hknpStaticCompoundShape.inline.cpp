@@ -42,6 +42,7 @@ class __declspec(dllexport) hkVector4f;
 #include "havok/geometry/internal/datastructures/statictree/hkcdstatictreestorages.h"
 #include "havok/physics/internal/collide/shape/composite/compound/hknpcompoundshapeinternals.h"
 #include "havok/physics/internal/collide/shape/composite/compound/static/hknpstaticcompoundshapeinternals.h"
+#include "havok/physics/physics/collide/query/dispatcher/hknpcollisionquerydispatcher.h"
 #include "havok/physics/physics/collide/shape/composite/compound/hknpcompoundshape.h"
 #include "havok/physics/physics/collide/shape/hknpshapekeymask.h"
 #include "havok/source/common/base/container/array/hkarray.h"
@@ -56,7 +57,6 @@ class __declspec(dllexport) hkVector4f;
 #include "havok/source/physics/physics/collide/shape/composite/compound/static/hknpstaticcompoundshape.h"
 #include "havok/source/physics/physics/collide/shape/hknpshapekeymask.h"
 #include "havok/source/physics/physics/hknptypes.h"
-#include "havok/physics/physics/collide/query/dispatcher/hknpcollisionquerydispatcher.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 
 template <class Function, Function pFunction>

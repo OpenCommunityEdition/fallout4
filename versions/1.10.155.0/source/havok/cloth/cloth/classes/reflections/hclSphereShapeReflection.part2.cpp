@@ -47,49 +47,6 @@ Object* hclSphereShape_ctor(Object* apThis)
 }
 }   // namespace f4m_141e018a0
 
-// @f4 0x141e018b0
-// hclSphereShape::~hclSphereShape
-namespace f4m_141e018c0 {
-// src: RTTI
-class hkBaseObject
-{
-public:
-    hkBaseObject() {}
-    virtual ~hkBaseObject();
-
-    void hclSphereShape_dtor();
-};
-
-// Installs the class vtable (the body of an empty constructor or destructor).
-void hkBaseObject::hclSphereShape_dtor()
-{
-    this->hkBaseObject::hkBaseObject();
-}
-}   // namespace f4m_141e018c0
-
-// @f4 0x141e01920
-// hclSphereShape::`scalar deleting destructor'
-namespace f4m_141e01930 {
-extern const void* const DAT_142c4a7c0[];
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
-extern unsigned long hkMemoryRouter_s_memoryRouter;
-typedef void (*FreePhysicsStorage)(void*, void*, uint32_t);
-
-// src: RTTI hclSphereShape; REASONED destroys the object and conditionally releases its storage.
-void* DeletehclSphereShape(void* object, uint32_t flags) {
-    *static_cast<const void* const**>(object) = DAT_142c4a7c0;
-    if (flags & 1) {
-        uint16_t storedSize = *reinterpret_cast<uint16_t*>(static_cast<unsigned char*>(object) + 0xA);
-        const uint32_t size = storedSize == 0xFFFF ? 48 : storedSize;
-        auto context = static_cast<unsigned char*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        void* allocator = *reinterpret_cast<void**>(context + 0x58);
-        auto methods = *static_cast<FreePhysicsStorage**>(allocator);
-        methods[2](allocator, object, size);
-    }
-    return object;
-}
-}   // namespace f4m_141e01930
-
 // @f4 0x141e01980
 // hclSphereShape::_getClosestPoint4   hclsphereshape.inl:34
 namespace f4m_141e01990 {

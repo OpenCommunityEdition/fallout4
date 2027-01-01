@@ -579,38 +579,3 @@ void ResetTarget_Reset(ResetTarget* target)
     }
 }
 }   // namespace f4m_14256c870
-
-// @f4 0x14256c8e0
-// BSPlatform::BSLegalDocument::GetDocumentType   bslegaldocument.cpp:193
-namespace f4m_14256c8f0 {
-extern "C" __declspec(dllimport) int __cdecl _stricmp(const char* a, const char* b);
-
-extern "C" const char DAT_143036c30[];
-extern "C" const char DAT_143036c34[];
-extern "C" const char DAT_143036c38[];
-extern "C" const char DAT_143036c3c[];
-extern "C" const char DAT_143036c44[];
-
-extern "C" int BSPlatform_BSLegalDocument_GetDocumentType(const char* self, const char* name)
-{
-    int result = 5;
-    if (name != nullptr && name[0] != '\0') {
-        if (_stricmp(name, DAT_143036c30) == 0) {
-            return 0;
-        }
-        if (_stricmp(name, DAT_143036c34) == 0) {
-            return 1;
-        }
-        if (_stricmp(name, DAT_143036c38) == 0) {
-            return 2;
-        }
-        if (_stricmp(name, DAT_143036c3c) == 0) {
-            return 3;
-        }
-        if (_stricmp(name, DAT_143036c44) == 0) {
-            result = 4;
-        }
-    }
-    return result;
-}
-}   // namespace f4m_14256c8f0

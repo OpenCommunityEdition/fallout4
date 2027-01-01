@@ -9,12 +9,10 @@
 "?g_vectordConstants_f@@3QBUhkQuadDouble64@@B": "?g_vectordConstants@@3QBUhkQuadDouble64@@B"
 },
 "6": {
-"?add@hkMatrix4d@f4m_141a7e160@@QEAAXAEBV12@@Z": "?add@hkMatrix4d@@QEAAXAEBV1@@Z",
 "?get4x4RowMajor@f4m_141a7dd80@@YAXPEBVhkMatrix4d@@PEIAM@Z": "?get4x4RowMajor@hkMatrix4d@@QEBAXPEIAM@Z",
 "?get4x4RowMajor@f4m_141a7de50@@YAXPEBVhkMatrix4d@@PEIAN@Z": "?get4x4RowMajor@hkMatrix4d@@QEBAXPEIAN@Z",
 "?isOk@hkMatrix4d@f4m_141a7e260@@QEBA_NXZ": "?isOk@hkMatrix4d@@QEBA_NXZ",
 "?set4x4RowMajor@f4m_141a7df10@@YAXPEAVhkMatrix4d@@PEBM@Z": "?set4x4RowMajor@hkMatrix4d@@QEAAXPEBM@Z",
-"?set4x4RowMajor@f4m_141a7dfe0@@YAXPEAVhkMatrix4d@@PEBN@Z": "?set4x4RowMajor@hkMatrix4d@@QEAAXPEBN@Z",
-"?sub@hkMatrix4d@f4m_141a7e1e0@@QEAAXAEBV12@@Z": "?sub@hkMatrix4d@@QEAAXAEBV1@@Z"
+"?set4x4RowMajor@f4m_141a7dfe0@@YAXPEAVhkMatrix4d@@PEBN@Z": "?set4x4RowMajor@hkMatrix4d@@QEAAXPEBN@Z"
 }
 }

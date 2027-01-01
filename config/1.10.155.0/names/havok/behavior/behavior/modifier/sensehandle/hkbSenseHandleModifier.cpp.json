@@ -57,7 +57,6 @@
 "?setRigidBody@hkbClosestLocalFrameCollector@f4m_141ef48a0@@QEAAXPEAVhkReferencedObject@@@Z": "?setRigidBody@hkbClosestLocalFrameCollector@@QEAAXPEAVhkReferencedObject@@@Z"
 },
 "3": {
-"?computeMinAndMaxDistance@hkbSenseHandleModifier@f4m_141ef3ed0@@QEBAXAEAM0@Z": "?computeMinAndMaxDistance@hkbSenseHandleModifier@@AEBAXAEAM0@Z",
 "?findBindingByMemberPath@hkbVariableBindingSet@f4m_141ef39a0@@QEBAPEBUBinding@12@PEBD@Z": "?findBindingByMemberPath@hkbVariableBindingSet@@QEBAPEBUBinding@1@PEBD@Z",
 "?isValid@hkbSenseHandleModifier@f4m_141ef39a0@@UEBA_NPEBVhkbCharacter@2@AEAVhkStringPtr@@@Z": "?isValid@hkbSenseHandleModifier@@UEBA_NPEBVhkbCharacter@@AEAVhkStringPtr@@@Z",
 "?setOutputProperties@hkbSenseHandleModifier@f4m_141ef4df0@@AEAAXXZ": "?setOutputProperties@hkbSenseHandleModifier@@AEAAXXZ"

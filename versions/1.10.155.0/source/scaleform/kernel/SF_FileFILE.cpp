@@ -1,7 +1,10 @@
+#include <ctype.h>
+#include <float.h>
 #include <math.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <time.h>
 #include "scaleform/kernel/sf_file.h"
 #include "scaleform/kernel/sf_filefile.local.h"
 #include "scaleform/kernel/sf_refcount.h"
@@ -52,6 +55,26 @@ __int64 FILEFile::LGetLength() {
 
 int FILEFile::GetErrorCode() {
     return ErrorCode;
+}
+
+int FILEFile::Write(const unsigned char *apValue, int aiValue) {
+    if ((LastOp & ~0x2) != 0)
+        fflush(fs);
+    LastOp = 2;
+    unsigned __int64 uiFwrite = fwrite(apValue, 1, aiValue, fs);
+    if (static_cast<int>(static_cast<unsigned int>(uiFwrite)) < aiValue)
+        ErrorCode = *_errno() == 2 ? 0x1001 : *_errno() != 13 && *_errno() != 1 ? *_errno() == 28 ? 4100 : 0x1003 : 0x1002;
+    return uiFwrite;
+}
+
+int FILEFile::Read(unsigned char *apValue, int aiValue) {
+    if (LastOp < 0 || LastOp > 1)
+        fflush(fs);
+    LastOp = 1;
+    unsigned __int64 uiFread = fread(apValue, 1, aiValue, fs);
+    if (static_cast<int>(static_cast<unsigned int>(uiFread)) < aiValue)
+        ErrorCode = *_errno() == 2 ? 0x1001 : *_errno() != 13 && *_errno() != 1 ? *_errno() == 28 ? 4100 : 0x1003 : 0x1002;
+    return uiFread;
 }
 
 int FILEFile::SkipBytes(int aiValue) {

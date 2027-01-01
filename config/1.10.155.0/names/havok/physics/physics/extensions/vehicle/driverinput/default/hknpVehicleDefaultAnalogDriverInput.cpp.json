@@ -4,7 +4,6 @@
 },
 "3": {
 "?acquireReadAccess@hknpThreadSafetyCheck@f4m_141f95cd0@@QEAAXXZ": "?acquireReadAccess@hknpThreadSafetyCheck@@QEAAXXZ",
-"?calcDriverInput@hknpVehicleDefaultAnalogDriverInput@f4m_141f95b70@@UEAAXMPEBVhknpVehicleInstance@2@PEBVhknpVehicleDriverInputStatus@2@AEAUFilteredDriverInputOutput@hknpVehicleDriverInput@2@@Z": "?calcDriverInput@hknpVehicleDefaultAnalogDriverInput@@UEAAXMPEBVhknpVehicleInstance@@PEBVhknpVehicleDriverInputStatus@@AEAUFilteredDriverInputOutput@hknpVehicleDriverInput@@@Z",
 "?calcTryingToReverse@hknpVehicleDefaultAnalogDriverInput@f4m_141f95cd0@@UEAA?AVhkBool@@MPEBVhknpVehicleInstance@2@PEBVhknpVehicleDriverInputAnalogStatus@2@AEAUFilteredDriverInputOutput@hknpVehicleDriverInput@2@@Z": "?calcTryingToReverse@hknpVehicleDefaultAnalogDriverInput@@UEAA?AVhkBool@@MPEBVhknpVehicleInstance@@PEBVhknpVehicleDriverInputAnalogStatus@@AEAUFilteredDriverInputOutput@hknpVehicleDriverInput@@@Z",
 "?releaseReadAccess@hknpThreadSafetyCheck@f4m_141f95cd0@@QEAAXXZ": "?releaseReadAccess@hknpThreadSafetyCheck@@QEAAXXZ"
 }

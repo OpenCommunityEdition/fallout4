@@ -1,26 +1,15 @@
 {
-"2": {
-"??0ImageScanlineBufferImpl@Render@Scaleform@f4m_14241fd80@@QEAA@W4ImageFormat@123@I0PEAE_K@Z": "??0ImageScanlineBufferImpl@Render@Scaleform@@QEAA@W4ImageFormat@12@I0PEAE_K@Z",
-"??1ImageScanlineBufferImpl@Render@Scaleform@f4m_14241fd80@@QEAA@XZ": "??1ImageScanlineBufferImpl@Render@Scaleform@@QEAA@XZ",
-"?ConvertReadBuffer@ImageScanlineBufferImpl@Render@Scaleform@f4m_14241fd80@@QEAAXPEAEPEAVPalette@234@P6AX0PEBE_K1PEAX@Z4@Z": "?ConvertReadBuffer@ImageScanlineBufferImpl@Render@Scaleform@@QEAAXPEAEPEAVPalette@23@P6AX0PEBE_K1PEAX@Z4@Z",
-"?Decode@TGAFileImageSource@TGA@Render@Scaleform@f4m_14241fd80@@UEBA_NPEAVImageData@345@P6AXPEAEPEBE_KPEAVPalette@345@PEAX@Z5@Z": "?Decode@TGAFileImageSource@TGA@Render@Scaleform@@UEBA_NPEAVImageData@34@P6AXPEAEPEBE_KPEAVPalette@34@PEAX@Z5@Z",
-"?Scaleform_Memory_pGlobalHeap@Scaleform@f4m_14241fd80@@3PEAVMemoryHeap@12@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",
-"?seekFileToDecodeStart@FileImageSource@Render@Scaleform@f4m_14241fd80@@IEBA_NXZ": "?seekFileToDecodeStart@FileImageSource@Render@Scaleform@@IEBA_NXZ"
-},
 "3": {
 "??0FileHeaderReaderImpl@Render@Scaleform@f4m_14241ffe0@@QEAA@PEAVFile@23@PEAE_K1E@Z": "??0FileHeaderReaderImpl@Render@Scaleform@@QEAA@PEAVFile@2@PEAE_K1E@Z",
 "?MatchFormat@FileReader@TGA@Render@Scaleform@f4m_14241ffe0@@UEBA_NPEAVFile@45@PEAE_K@Z": "?MatchFormat@FileReader@TGA@Render@Scaleform@@UEBA_NPEAVFile@4@PEAE_K@Z"
 },
 "4": {
-"?Create@Palette@Render@Scaleform@f4m_142420100@@SAPEAV1234@I_NPEAVMemoryHeap@34@@Z": "?Create@Palette@Render@Scaleform@@SAPEAV123@I_NPEAVMemoryHeap@3@@Z",
 "?DAT_142f1a740@f4m_142c01b90@@3DA": "??_7ImageFileHandler@Render@Scaleform@@6B@",
 "?DAT_142f1a810@f4m_142420410@@3PAEA": "??_7TGAFileImageSource@TGA@Render@Scaleform@@6B@",
-"?ReadHeader@TGAFileImageSource@TGA@Render@Scaleform@f4m_142420100@@QEAA_NPEAVMemoryHeap@45@@Z": "?ReadHeader@TGAFileImageSource@TGA@Render@Scaleform@@QEAA_NPEAVMemoryHeap@4@@Z",
 "?Render_FileHeaderReaderImpl_ctor@f4m_14241fad0@@YAXPEAUObject@1@_K11PEAXE@Z": "??0FileHeaderReaderImpl@Render@Scaleform@@QEAA@PEAVFile@2@PEAE_K1E@Z",
 "?Render_FileHeaderReader_ctor@f4m_14241fad0@@YAPEAUObject@1@PEAU21@_K11@Z": "??0?$FileHeaderReader@$0BC@@Render@Scaleform@@QEAA@PEAVFile@2@PEAE_K@Z",
 "?Render_FileImageSource_ctor@f4m_142420410@@YAX_J0HH@Z": "??0FileImageSource@Render@Scaleform@@QEAA@PEAVFile@2@W4ImageFormat@12@_K@Z",
 "?Render_ImageScanlineBufferImpl_IsValid@f4m_14241ffb0@@YA_NPEBUUnknownData@1@@Z": "?IsValid@ImageScanlineBufferImpl@Render@Scaleform@@QEBA_NXZ",
-"?Scaleform_Memory_pGlobalHeap@Memory@Scaleform@f4m_142420100@@2PEAVMemoryHeap@23@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",
 "?Scaleform_Memory_pGlobalHeap@f4m_142420410@@3PAEA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",
 "?TGA_FileReader_Instance@f4m_142c01b90@@3PEAXEA": "?Instance@FileReader@TGA@Render@Scaleform@@2V1234@A",
 "?TGA_FileReader_ReadImageSource@f4m_142420410@@YA_J_J00@Z": "?ReadImageSource@FileReader@TGA@Render@Scaleform@@UEBAPEAVImageSource@34@PEAVFile@4@AEBUImageCreateArgs@34@@Z",

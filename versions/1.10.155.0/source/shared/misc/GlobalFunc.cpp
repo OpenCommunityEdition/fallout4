@@ -1,6 +1,8 @@
 #include <string.h>
 #include "bshavok/bhknpcollisionobject.h"
 #include "bshavok/bhkworld.h"
+#include "bsmain/setting.h"
+#include "bsmain/xinisetting.h"
 #include "bsshader/bsshaderproperty.h"
 #include "bsshader/shaders/bsgrassshaderproperty.h"
 #include "bsshader/shaders/bslightingshaderproperty.h"
@@ -31,12 +33,15 @@
 
 void GetCollisionObjectByIndex(bhkNPCollisionObject *apCollision, bhkWorldNS::ObjectRecData &arData);
 void GetCollisionObjectIndex(bhkNPCollisionObject *apCollision, bhkWorldNS::ObjectRecData &arData);
+extern SettingT<INISettingCollection> bLoadMarkers;
+extern SettingT<INISettingCollection> bShowMarkersGame;
 bool BoundInFrustum(const NiBound &, NiCamera *);
 bool RecurseAndGetObjectIndexInSceneGraph(NiAVObject *, NiAVObject *, int &, bool, bool);
 NiAVObject *RecurseAndGetObjectByIndexInSceneGraph(NiAVObject *, int &, bool, bool);
 bool RecurseAndGetGeometryIndexInSceneGraph(NiAVObject *, NiAVObject *, int &, bool, bool, bool);
 bool RecurseAndGetGeometryIndexInSceneGraph(NiAVObject *, BSShaderProperty *, int &, bool, bool, bool);
 NiAVObject *RecurseAndGetGeometryByIndexInSceneGraph(NiAVObject *, int &, bool, bool, bool);
+extern const char *const RACE_HEAD_NODE_NAME_SKINNED;
 
 void RunOnPreDisplayOnAllControllers(NiObjectNET *apObj) {
     if (!apObj)
@@ -57,6 +62,13 @@ bool EditorMarkerRemover::RemoveMarkersFromPalette() {
     if (spPalette)
         bResult = true;
     return bResult;
+}
+
+void EditorMarkerRemover::DetachFromParent(NiAVObject *apObject) {
+    if (bLoadMarkers.Bool())
+        apObject->SetAppCulled(!bShowMarkersGame.Bool());
+    else if (apObject->GetParent())
+        apObject->GetParent()->DetachChild(apObject);
 }
 
 }  // namespace
@@ -349,3 +361,211 @@ TESObjectCELL *GetLocationCell(TESForm *apLocationForm, const NiPoint3 &arLocati
         return static_cast<TESObjectCELL *>(apLocationForm);
     return static_cast<TESWorldSpace *>(apLocationForm)->GetCellFromWorldCoord(arLocation);
 }
+
+namespace FixedStrings {
+
+const BSFixedString strBip01Spine("NPC Spine [Spn0]");
+const BSFixedString strBip01Spine2("NPC Spine2 [Spn2]");
+const BSFixedString strSpecialIdle_AreaEffect("SpecialIdle_AreaEffect");
+const BSFixedString strAttachSound("AttachSound");
+const BSFixedString strSoundMarker("Sound Marker");
+const BSFixedString strSkinnedDecalNode("Skinned Decal Node");
+const BSFixedString strDecalNode("Decal Node");
+const BSFixedString strModelSwapNode("ModelSwapNode");
+const BSFixedString strRefAttachNode("REF_ATTACH_NODE");
+const BSFixedString strOpenString("Open");
+const BSFixedString strCloseString("Close");
+const BSFixedString strDVPG("DVPG");
+const BSFixedString strPrn("Prn");
+const BSFixedString strWeapon("Weapon");
+const BSFixedString strWeaponLeft("WeaponLeft");
+const BSFixedString strSwordBone("WeaponSword");
+const BSFixedString strDaggerBone("WeaponDagger");
+const BSFixedString strAxeBone("WeaponAxe");
+const BSFixedString strMaceBone("WeaponMace");
+const BSFixedString strShieldBone("Shield");
+const BSFixedString strWeapBackBone("WeaponBack");
+const BSFixedString strBowBone("WeaponBow");
+const BSFixedString strQuiverBone("Quiver");
+const BSFixedString strEditorMarker("EditorMarker");
+const BSFixedString strArrow("Arrow");
+const BSFixedString strArrowQuiver("ArrowQuiver");
+const BSFixedString strMarkerSource("MarkerSource");
+const BSFixedString strMarkerTarget("MarkerTarget");
+const BSFixedString strAttachLight("p-AttachLight");
+const BSFixedString strAttachLightOverride("p-AttachLightOverride");
+const BSFixedString strUnequip("Unequip");
+const BSFixedString strLaserSightsName("LaserSight");
+const BSFixedString strAimSightsName("AimSight");
+const BSFixedString strDecal("Decal");
+const BSFixedString strPermanentDecal("Permanent Decal");
+const BSFixedString strArrow0("Arrow:0");
+const BSFixedString strRaceHeadSkinned(RACE_HEAD_NODE_NAME_SKINNED);
+const BSFixedString strPinnedLimb("PinnedLimb");
+const BSFixedString strBackpack("Backpack");
+const BSFixedString strProjectileNode("ProjectileNode");
+const BSFixedString strBlastRadiusNode("BlastRadiusNode");
+const BSFixedString strTorchFire("TorchFire");
+const BSFixedString strLightOn("##LightOn");
+const BSFixedString strNifRound("##NifRound");
+const BSFixedString strScb("Scb");
+const BSFixedString strUpperBody("UpperBody");
+const BSFixedString strLightOff("##LightOff");
+const BSFixedString strHeadMagicNode("Head");
+const BSFixedString strLeftMagicNode("NPC L MagicNode [LMag]");
+const BSFixedString strRightMagicNode("NPC R MagicNode [RMag]");
+const BSFixedString strMagicLeft("MagicLeft");
+const BSFixedString strMagicRight("MagicRight");
+const BSFixedString strMagicOther("MagicOther");
+const BSFixedString strCameraControlNode("Camera Control");
+const BSFixedString strHorseSaddleNode("SaddleBone");
+const BSFixedString strPerchFireNode("PerchFireNode");
+const BSFixedString strLimbNodeName("Severed Limbs");
+const BSFixedString strAmmoSingle("AmmoSingle");
+const BSFixedString strAmmoMultiple("AmmoMultiple");
+const BSFixedString strBodyMorphOffset("fBodyMorphOffset");
+const BSFixedString strGraphDeleting("GraphDeleting");
+const BSFixedString strIsShouting("IsShouting");
+const BSFixedString strIsPlayer("IsPlayer");
+const BSFixedString strIsNPC("IsNPC");
+const BSFixedString striIsPlayer("iIsPlayer");
+const BSFixedString strAnimVariableScaleName("fScale");
+const BSFixedString strFemaleOffset("FemaleOffset");
+const BSFixedString strIsFirstPerson("IsFirstPerson");
+const BSFixedString strHumanoidFootIKEnable("bHumanoidFootIKEnable");
+const BSFixedString strSyncLocomotionState("iSyncIdleLocomotion");
+const BSFixedString strSyncTurnState("iSyncTurnState");
+const BSFixedString strIsVoiceReady("bVoiceReady");
+const BSFixedString strIsFemale("bIsFemale");
+const BSFixedString strIsLeftCastReady("bMLh_Ready");
+const BSFixedString strIsRightCastReady("bMRh_Ready");
+const BSFixedString strHitFrame("HitFrame");
+const BSFixedString strWantSprint("iSyncSprintState");
+const BSFixedString strWeaponAdjust("weapAdj");
+const BSFixedString strWeaponSpeed("weaponSpeedMult");
+const BSFixedString strLeftWeaponSpeed("leftWeaponSpeedMult");
+const BSFixedString strBowZoom("BowZoom");
+const BSFixedString strIsBowZoomed("bBowZoomed");
+const BSFixedString strLeftGraphName("bLeftHand");
+const BSFixedString strRightGraphName("bRightHand");
+const BSFixedString strInjured("Injured");
+const BSFixedString strLand("Land");
+const BSFixedString strCrashLand("bCrashLand");
+const BSFixedString strLandTypeIndex("LandTypeIndex");
+const BSFixedString strActorResponse("ActorResponse");
+const BSFixedString strPlayerResponse("PlayerCharacterResponse");
+const BSFixedString strMaxHeadTrackAngle("LookAtHeadingMaxAngle");
+const BSFixedString strEnglish("en");
+const BSFixedString strLeftSpellRelease("MLh_SpellFire_Event");
+const BSFixedString strRightSpellRelease("MRh_SpellFire_Event");
+const BSFixedString strVoiceRelease("Voice_SpellFire_Event");
+const BSFixedString strArrowRelease("arrowRelease");
+const BSFixedString strEndAnim("EndAnim");
+const BSFixedString strStopEffect("StopEffect");
+const BSFixedString strTweenPosition("TweenPosition");
+const BSFixedString strTweenRotation("TweenRotation");
+const BSFixedString strWardStrengthC("fCastStrength");
+const BSFixedString strMovementDirection("MovementDirection");
+const BSFixedString strStaggerMagnitude("staggerMagnitude");
+const BSFixedString strStaggerDirection("staggerDirection");
+const BSFixedString strImod("Imod");
+const BSFixedString strRimod("Rimod");
+const BSFixedString strPreHitFrame("preHitFrame");
+const BSFixedString strWeaponSwing("weaponSwing");
+const BSFixedString strWeaponLeftSwing("weaponLeftSwing");
+const BSFixedString strAttackWinStart("AttackWinStart");
+const BSFixedString strAttackWinEnd("AttackWinEnd");
+const BSFixedString strVelocityZ("VelocityZ");
+const BSFixedString strSpeed("Speed");
+const BSFixedString strTurnDelta("TurnDelta");
+const BSFixedString strTurnDeltaSmoothed("TurnDeltaSmoothed");
+const BSFixedString strLookAtOnGain("LookAtOnGain");
+const BSFixedString strLookAtOnLeadIn("LookAtOnLeadIn");
+const BSFixedString strDirection("Direction");
+const BSFixedString strSpeedSampled("SpeedSampled");
+const BSFixedString strSpeedSmoothed("SpeedSmoothed");
+const BSFixedString strHorseSpeedSampled("HorseSpeedSampled");
+const BSFixedString strLookAtOutOfRange("LookAtOutOfRange");
+const BSFixedString strSyncForwardState("iSyncForwardState");
+const BSFixedString strSyncSightedState("iSyncSightedState");
+const BSFixedString strSyncStrafeState("iSyncStrafeState");
+const BSFixedString strAnimationDriven("bAnimationDriven");
+const BSFixedString strAllowRotation("bAllowRotation");
+const BSFixedString strGetUpType("iGetUpType");
+const BSFixedString strObjectActivated("ObjectActivated");
+const BSFixedString strFlameProjectileLength("fFlameProjectileLength");
+const BSFixedString strPairedKillTarget("PairedKillTarget");
+const BSFixedString strIsAimActive("bAimActive");
+const BSFixedString strAimHeadingMaxLeft("AimHeadingMaxCCW");
+const BSFixedString strAimHeadingMaxRight("AimHeadingMaxCW");
+const BSFixedString strAimLookingMaxUp("AimPitchMaxUp");
+const BSFixedString strAimLookingMaxDown("AimPitchMaxDown");
+const BSFixedString strAimHeadingCurrent("AimHeadingCurrent");
+const BSFixedString strAimLookingCurrent("AimPitchCurrent");
+const BSFixedString strHavokDynamicEvent("TurnDynamic");
+const BSFixedString strConstraintOffset("ConstraintOffset");
+const BSFixedString strLeft("Left");
+const BSFixedString strPickup("PickUp");
+const BSFixedString strTweenStartEvent("PathTweenerStart");
+const BSFixedString strTweenEndEvent("PathTweenerEnd");
+const BSFixedString strTweenRotateStartEvent("PathTweenerRotateStart");
+const BSFixedString strTweenRotateEndEvent("PathTweenerRotateEnd");
+const BSFixedString strHitReactionXChainTwist("XTwist");
+const BSFixedString strHitReactionYChainTwist("YTwist");
+const BSFixedString strHitReactionZChainTwist("ZTwist");
+const BSFixedString strInitialStumbleDirection("fStumbleDir");
+const BSFixedString strHitReactionBodyPart("cHitReactionBodyPart");
+const BSFixedString strHitReactionDir("cHitReactionDir");
+const BSFixedString strSyncFootLeftEvent("SyncLeft");
+const BSFixedString strSyncFootRightEvent("SyncRight");
+const BSFixedString strSecondSyncFootLeftEvent("SyncLeft2");
+const BSFixedString strSecondSyncFootRightEvent("SyncRight2");
+const BSFixedString strIdleStopEvent("IdleStop");
+const BSFixedString strWeaponCharge("iWeaponCharge");
+const BSFixedString strWeaponPower("fWeaponPower");
+const BSFixedString strAimWobble("AimWobble");
+const BSFixedString strAimWobbleSpeedMult("AimWobbleSpeedMult");
+const BSFixedString strAimCrippleWobble("fCrippledWobbleWeight");
+const BSFixedString ActorMobilityNotFullyCrippled("bActorMobilityNotFullyCrippled");
+const BSFixedString strAttackStopEvent("attackStop");
+const BSFixedString strDirectionDegrees("DirectionDegrees");
+const BSFixedString strPartialCover("bPartialCover");
+const BSFixedString strArmorModBodyPartPropName("ebBodyPart");
+const BSFixedString strWeaponDrawnSyncState("iSyncWeaponDrawState");
+const BSFixedString strReloadSpeedMult("ReloadSpeedMult");
+const BSFixedString strIsGraphDriven("bGraphDriven");
+const BSFixedString strStumpGeomName("Stump");
+const BSFixedString strDismemberedLimbName("DismemberedLimb");
+const BSFixedString strWeaponFire("WeaponFire");
+const BSFixedString strSyncGunDown("iSyncGunDown");
+const BSFixedString strTunneling("bTunneling");
+const BSFixedString strReloadEnd("ReloadEnd");
+const BSFixedString strReloadComplete("ReloadComplete");
+const BSFixedString strCullBoneEvent("CullBone");
+const BSFixedString strIsInSneak("iIsInSneak");
+const BSFixedString strIsInMT("bIsInMT");
+const BSFixedString strLookAtNode("LookAtNode");
+const BSFixedString strDialogueCameraMidLookAtNode("DialogueCameraMidLookAtNode");
+const BSFixedString strDialogueCameraMidGroundNode("DialogueCameraMidGroundNode");
+const BSFixedString strDialogueCameraEventRefNode("DialogueCameraEventRefNode");
+const BSFixedString strSightedSpeedMult("SightedSpeedMult");
+const BSFixedString strIdleStopTime("fIdleStopTime");
+const BSFixedString strAnimObjLoad("AnimObjLoad");
+const BSFixedString strAnimObjDraw("AnimObjDraw");
+const BSFixedString strSyncJumpState("iSyncJumpState");
+const BSFixedString strSyncSwimState("iSyncSwimState");
+const BSFixedString strPowered("Powered");
+const BSFixedString strUnpowered("Unpowered");
+const BSFixedString strOriginPointString("P-WS-Origin");
+const BSFixedString strRotationPointString("P-WS-Rotation");
+const BSFixedString strSinkMaxPointString("P-WS-SinkMax");
+const BSFixedString strForwardCastPointString("P-WS-AutoPlace");
+const BSFixedString strWorkshopSnapPointString("P-WS-Snap");
+const BSFixedString strWorkshopPowerInputString("P-WS-Input");
+const BSFixedString strWorkshopPowerOutputString("P-WS-Output");
+const BSFixedString strMantleHeight("fVaultHeight");
+const BSFixedString strMantleDistance("fVaultDistance");
+const BSFixedString strSnapToDirectAtTarget("SnapToDirectAtTarget");
+const BSFixedString strDogNose("Dogmeat_Nose");
+
+}  // namespace FixedStrings

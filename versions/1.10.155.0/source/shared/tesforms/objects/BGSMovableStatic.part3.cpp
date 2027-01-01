@@ -124,34 +124,6 @@ BaseFormComponent* GetComponentsMSTT(TESForm* form, unsigned int componentID)
 }
 }   // namespace f4m_1402f11c0
 
-// @f4 0x1429c17e0
-// `anonymous namespace'::`dynamic initializer for 'BGSMovableStaticRegister''   bgsmovablestatic.cpp:60
-namespace f4m_1429c17f0 {
-extern unsigned char DAT_1458e2fb0[];
-void RegisterComponentAccessFunction_ctor(void*, unsigned char, void (*)());
-void GetComponentsBGSMovableStatic_f();
-
-void init_BGSMovableStaticRegister()
-{
-    RegisterComponentAccessFunction_ctor(DAT_1458e2fb0, 0x26, GetComponentsBGSMovableStatic_f);
-}
-}   // namespace f4m_1429c17f0
-
-// @f4 0x1429c1800
-// `dynamic initializer for 'ExplodableCar_DO''   bgsmovablestatic.cpp:35
-namespace f4m_1429c1810 {
-extern unsigned char ExplodableCar_DO_f[];
-void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
-void atexit_f(void (*)());
-void destroy_ExplodableCar_DO();
-
-void init_ExplodableCar_DO()
-{
-    BGSDefaultObject_ctor(ExplodableCar_DO_f, "ExplodableCar_DO", 4, "Keyword indicating explodable cars.");
-    atexit_f(destroy_ExplodableCar_DO);
-}
-}   // namespace f4m_1429c1810
-
 // @f4 0x1429c1840
 // `anonymous namespace'::`dynamic initializer for 'sMovableStaticFactory''   bgsmovablestatic.cpp:39
 namespace f4m_1429c1850 {
@@ -168,14 +140,3 @@ void init_sMovableStaticFactory()
 	atexit_f(destroy_sMovableStaticFactory);
 }
 }   // namespace f4m_1429c1850
-
-// @f4 0x142b62d40
-// `dynamic atexit destructor for 'ExplodableCar_DO''
-namespace f4m_142b62d50 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char ExplodableCar_DO_f;
-void BGSDefaultObject_dtor(void *object);
-
-void destroy_ExplodableCar_DO() { BGSDefaultObject_dtor(&ExplodableCar_DO_f); }
-}   // namespace f4m_142b62d50

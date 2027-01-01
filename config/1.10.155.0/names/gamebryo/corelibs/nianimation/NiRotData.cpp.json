@@ -1,14 +1,4 @@
 {
-"3": {
-"??0NiObject@f4m_141c44840@@IEAA@XZ": "??0NiObject@@IEAA@XZ",
-"??_7NiRotData@f4m_141c44840@@6B@": "??_7NiRotData@@6B@",
-"?CreateObject@NiRotData@f4m_141c44840@@SAPEAVNiObject@2@XZ": "?CreateObject@NiRotData@@SAPEAVNiObject@@XZ",
-"?DAT_1438cc980@f4m_141c44840@@3VMemoryManager@1@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@f4m_141c44840@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?MemoryManager_Allocate@MemoryManager@f4m_141c44840@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
-"?MemoryManager_UpdateInitState@MemoryManager@f4m_141c44840@@SAXPEAV12@PEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?etMemContextS@f4m_141c44840@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
-},
 "4": {
 "??1NiRotData@f4m_141c44940@@UEAA@XZ": "??1NiRotData@@UEAA@XZ",
 "??_7NiRefObject@f4m_141c44940@@6B@": "??_7NiRefObject@@6B@",

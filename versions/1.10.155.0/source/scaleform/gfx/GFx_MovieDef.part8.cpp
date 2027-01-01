@@ -468,79 +468,6 @@ void MovieDefImpl_BindTaskData_dtor(Object* apArg1)
 }
 }   // namespace f4m_1421f3530
 
-// @f4 0x1421f3680
-// Scaleform::GFx::DataAllocator::~DataAllocator   gfx_moviedef.cpp:65
-namespace f4m_1421f3690 {
-// src: PC_PDB_2019 0x1421f3690
-class MemMgr_1421f3690
-{
-public:
-	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
-	virtual void Unknown04();
-	virtual void Unknown05();
-	virtual void Unknown06();
-	virtual void Unknown07();
-	virtual void Unknown08();
-	virtual void Unknown09();
-	virtual void Unknown10();
-	virtual void Unknown11();
-	virtual void Free(void* p);
-};
-
-extern MemMgr_1421f3690* Scaleform_Memory_pGlobalHeap;
-
-struct Holder_1421f3690
-{
-	char m_pad[0x10];
-	void* m_pList;
-};
-
-// src: PC_PDB_2019 0x1421f3690
-void FreeList_1421f3690(Holder_1421f3690* pC)
-{
-	while (pC->m_pList != 0)
-	{
-		void* pNext = *(void**)pC->m_pList;
-		MemMgr_1421f3690& mgr = *Scaleform_Memory_pGlobalHeap;
-		mgr.Free(pC->m_pList);
-		pC->m_pList = pNext;
-	}
-}
-}   // namespace f4m_1421f3690
-
-// @f4 0x1421f38b0
-// Scaleform::GFx::GFxMovieDefImplKey::~GFxMovieDefImplKey
-namespace f4m_1421f38c0 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x10];
-    void* m10; // +0x10
-    void* m18; // +0x18
-};
-
-void Scaleform_RefCountImplCore_dtor(void*);
-void Scaleform_RefCountImpl_Release(void*);
-void GFx_Resource_Release(void*);
-
-void GFx_GFxMovieDefImplKey_dtor(Object* apArg1)
-{
-    if (apArg1->m18 != 0)
-    {
-        Scaleform_RefCountImpl_Release(apArg1->m18);
-    }
-    if (apArg1->m10 != 0)
-    {
-        GFx_Resource_Release(apArg1->m10);
-    }
-    Scaleform_RefCountImplCore_dtor(apArg1);
-}
-}   // namespace f4m_1421f38c0
-
 // @f4 0x1421f3970
 // Scaleform::GFx::ImportData::~ImportData
 namespace f4m_1421f3980 {
@@ -898,60 +825,6 @@ UnkObject *GFx_GFxMovieDataDefFileKeyInterface_scalar_deleting_destructor(UnkObj
     return object;
 }
 }   // namespace f4m_1421f5c20
-
-// @f4 0x1421f5c40
-// Scaleform::GFx::GFxMovieDefImplKey::`scalar deleting destructor'
-namespace f4m_1421f5c50 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    uint8_t pad0[0x10];
-    void* m10; // +0x10
-    void* m18; // +0x18
-};
-
-struct Object2
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
-};
-
-extern Object2* Scaleform_Memory_pGlobalHeap;
-void Scaleform_RefCountImplCore_dtor(void*);
-void Scaleform_RefCountImpl_Release(void*, int);
-void GFx_Resource_Release(void*);
-
-void* GFx_GFxMovieDefImplKey_scalar_deleting_destructor(Object* apArg1, int apArg2)
-{
-    if (apArg1->m18 != 0)
-    {
-        Scaleform_RefCountImpl_Release(apArg1->m18, apArg2);
-    }
-    if (apArg1->m10 != 0)
-    {
-        GFx_Resource_Release(apArg1->m10);
-    }
-    Scaleform_RefCountImplCore_dtor(apArg1);
-    if ((apArg2 & 1) != 0)
-    {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
-    }
-    return apArg1;
-}
-}   // namespace f4m_1421f5c50
 
 // @f4 0x1421f5ca0
 // Scaleform::GFx::GFxMovieDefImplKeyInterface::`scalar deleting destructor'
@@ -1971,41 +1844,6 @@ LAB_1421f8c96:
 }
 }   // namespace f4m_1421f8bf0
 
-// @f4 0x1421f9da0
-// Scaleform::GFx::GFxMovieDataDefFileKeyInterface::GetFileURL   gfx_moviedef.cpp:1137
-namespace f4m_1421f9db0 {
-// src: PC_PDB_2019 0x1421f9db0
-
-namespace Scaleform
-{
-namespace GFx
-{
-
-// The key's stored file data: the URL is kept as a tagged offset at +0x10,
-// whose low two bits are flags.
-struct MovieDataFileKeyData
-{
-    unsigned char m_reserved00[0x10];
-    uintptr_t     m_urlOffset;   // 0x10
-};
-
-// Inherits its vtable from ResourceKey::KeyInterface.
-class GFxMovieDataDefFileKeyInterface
-{
-public:
-    virtual const char* GetFileURL(void* hdata) const;
-};
-
-const char* GFxMovieDataDefFileKeyInterface::GetFileURL(void* hdata) const
-{
-    const MovieDataFileKeyData* pData = (const MovieDataFileKeyData*)hdata;
-    return (const char*)((pData->m_urlOffset & ~(uintptr_t)3) + 0xc);
-}
-
-} // namespace GFx
-} // namespace Scaleform
-}   // namespace f4m_1421f9db0
-
 // @f4 0x1421fa910
 // Scaleform::GFx::GFxMovieDataDefFileKeyData::GetHashCode   gfx_moviedef.cpp:1090
 namespace f4m_1421fa920 {
@@ -2535,26 +2373,6 @@ namespace Scaleform {
 
 }
 }   // namespace f4m_1421fb600
-
-// @f4 0x1421fba00
-// Scaleform::GFx::MovieDataDef::LoadTaskData::InitEmptyMovieDef   gfx_moviedef.cpp:373
-namespace f4m_1421fba10 {
-extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void *);
-extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void *);
-extern void Scaleform_ArrayData_Resize(uint64_t, uint64_t);
-extern void MovieDataDef_LoadTaskData_UpdateLoadState(uint64_t, uint64_t, uint64_t);
-
-void MovieDataDef_LoadTaskData_InitEmptyMovieDef(int64_t argument1)
-{
-  EnterCriticalSection((void *)(argument1 + 400));
-  Scaleform_ArrayData_Resize((uint64_t)(argument1 + 0x1b8), (uint64_t)(*(uint32_t *)(argument1 + 0x74)));
-  Scaleform_ArrayData_Resize((uint64_t)(argument1 + 0x1d0), (uint64_t)(*(uint32_t *)(argument1 + 0x74)));
-  *(uint32_t *)(argument1 + 0x1e8) = 0;
-  LeaveCriticalSection((void *)(argument1 + 400));
-  MovieDataDef_LoadTaskData_UpdateLoadState((uint64_t)(argument1), (uint64_t)(*(uint32_t *)(argument1 + 0x74)), (uint64_t)(2));
-  return;
-}
-}   // namespace f4m_1421fba10
 
 // @f4 0x1421fbf30
 // Scaleform::GFx::GFxMovieDataDefFileKeyInterface::KeyEquals   gfx_moviedef.cpp:1129

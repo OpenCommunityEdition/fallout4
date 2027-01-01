@@ -9,59 +9,6 @@
 #include <xmmintrin.h>
 #include <windows.h>
 
-// @f4 0x141eea340
-// hkbLayerGenerator::collectBindables   hkblayergenerator.cpp:76
-namespace f4m_141eea350 {
-struct Visitor_141eea350 {
-    virtual void unk00(void* arg);
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20(void* arg);
-};
-
-struct Visitable_141eea350 {
-    virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20(void* arg);
-};
-
-struct Container_141eea350 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
-    uint64_t unk78;
-    uint64_t unk80;
-    Visitable_141eea350** items;
-    int count;
-};
-
-void hkbLayerGenerator_collectBindables(Container_141eea350* container, Visitor_141eea350* visitor)
-{
-    visitor->unk00(container);
-
-    int count = container->count;
-    for (int i = 0; i < count; ++i) {
-        Visitable_141eea350* item = container->items[i];
-        item->unk20(visitor);
-    }
-}
-}   // namespace f4m_141eea350
-
 // @f4 0x141eeaa50
 // hkbLayerGenerator::getChildren   hkblayergenerator.cpp:225
 namespace f4m_141eeaa60 {
@@ -244,39 +191,3 @@ void hkbLayerGenerator::generate(const hkbContext& context, const hkbGeneratorOu
     hkbLayerGeneratorUtils::generateInternal(*this, *character->m_setup->m_animationSkeleton, *character->m_poseHolder->m_data->getPose(), activeChildrenOutput, output);
 }
 }   // namespace f4m_141eeaf70
-
-// @f4 0x141eec120
-// hkbLayerGenerator::`scalar deleting destructor'
-namespace f4m_141eec130 {
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
-extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" void hkbLayerGenerator_dtor(void* self);
-
-struct Allocator {
-    virtual void v0();
-    virtual void v1();
-    virtual void Free(void* p, uint32_t size);
-};
-
-struct TlsBlock {
-    uint8_t unk00[0x58];
-    Allocator* alloc58;
-};
-
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
-};
-
-hkObj* target_141eec130(hkObj* self, uint32_t flags) {
-    hkbLayerGenerator_dtor(self);
-    if (flags & 1) {
-        uint16_t sz = self->memSizeAndFlags;
-        uint32_t allocSize = (sz == 0xffff) ? 0xb8 : sz;
-        TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, allocSize);
-    }
-    return self;
-}
-}   // namespace f4m_141eec130

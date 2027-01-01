@@ -166,26 +166,6 @@ unsigned int BSMeshLODTriShape::GetStartIndex(unsigned int aLodLevel) const
 }
 }   // namespace f4m_1428bd160
 
-// @f4 0x1428bd1f0
-// BSMeshLODTriShape::GetRenderable   bsmeshlodtrishape.cpp:244
-namespace f4m_1428bd200 {
-// A triangle shape whose index buffer holds several levels of detail.  src: RTTI
-class BSMeshLODTriShape {
-public:
-    bool GetRenderable(uint32_t auiLODMode, uint32_t auiFadeLOD, bool abMeshLODFade);
-    uint32_t GetNumPrimitivesAtLodMode(uint32_t auiLODMode) const;
-};
-
-// Whether the shape has triangles at its level of detail (or at the one it fades to).  src: PC_PDB_2019 0x1428bd200
-bool BSMeshLODTriShape::GetRenderable(uint32_t auiLODMode, uint32_t auiFadeLOD, bool abMeshLODFade)
-{
-    bool bRenderable = GetNumPrimitivesAtLodMode(auiLODMode) != 0;
-    if (abMeshLODFade)
-        abMeshLODFade = GetNumPrimitivesAtLodMode(auiFadeLOD) != 0;
-    return bRenderable || abMeshLODFade;
-}
-}   // namespace f4m_1428bd200
-
 // @f4 0x1428bd260
 // BSMeshLODTriShape::GetNumPrimitivesAtLodMode   bsmeshlodtrishape.cpp:185
 namespace f4m_1428bd270 {
