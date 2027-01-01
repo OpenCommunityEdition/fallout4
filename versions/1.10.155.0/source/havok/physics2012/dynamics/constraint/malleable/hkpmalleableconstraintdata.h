@@ -20,7 +20,7 @@ protected:
 public:
     hkpMalleableConstraintData(hkpConstraintData *);
     virtual ~hkpMalleableConstraintData();
-    void setStrength(const float);
+    void setStrength(const float tau) { m_strength = tau; }
     float getStrength() const;
     virtual int getType() const;
     virtual void getConstraintInfo(hkpConstraintData::ConstraintInfo &) const;

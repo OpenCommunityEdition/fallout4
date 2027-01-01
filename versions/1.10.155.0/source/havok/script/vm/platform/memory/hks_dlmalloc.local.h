@@ -351,7 +351,7 @@ void * hks_create_mspace_with_base(void *, unsigned __int64, int);
 unsigned __int64 hks_destroy_mspace(void *);
 void * hks_mspace_realloc(void *, void *, unsigned __int64);
 static void * hks_mspace_malloc(void *, unsigned __int64);
-static void hks_mspace_free(void *, void *);
+void hks_mspace_free(void *, void *);
 
 }  // namespace dlmalloc
 

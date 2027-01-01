@@ -47,11 +47,11 @@ public:
     void setInBodySpace(const hkVector4f &, const hkVector4f &, const hkVector4f &, const hkVector4f &);
     void getConstraintFrameA(hkMatrix3f &) const;
     void getConstraintFrameB(hkMatrix3f &) const;
-    void setTwistMinAngularLimit(float rad);
-    void setTwistMaxAngularLimit(float rad);
-    void setPlaneMaxAngularLimit(float rad);
-    void setPlaneMinAngularLimit(float rad);
-    void setConeAngularLimit(float rad);
+    void setTwistMinAngularLimit(float rad) { m_atoms.m_twistLimit.m_minAngle = rad; }
+    void setTwistMaxAngularLimit(float rad) { m_atoms.m_twistLimit.m_maxAngle = rad; }
+    void setPlaneMaxAngularLimit(float rad) { m_atoms.m_planesLimit.m_maxAngle = rad; }
+    void setPlaneMinAngularLimit(float rad) { m_atoms.m_planesLimit.m_minAngle = rad; }
+    void setConeAngularLimit(float rad) { m_atoms.m_coneLimit.m_maxAngle = rad; }
     void setConeLimitStabilization(hkBool);
     void setAsymmetricConeAngle(float, float);
     void setAngularLimitsTauFactor(float);

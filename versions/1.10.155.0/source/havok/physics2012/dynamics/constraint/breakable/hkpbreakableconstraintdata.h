@@ -31,10 +31,10 @@ protected:
 public:
     hkpBreakableConstraintData(hkpConstraintData *);
     virtual ~hkpBreakableConstraintData();
-    void setThreshold(float thresh);
-    void setRemoveWhenBroken(hkBool tf);
+    void setThreshold(float thresh) { m_solverResultLimit = thresh; }
+    void setRemoveWhenBroken(hkBool tf) { m_removeWhenBroken = tf; }
     void setRevertBackVelocityOnBreak(hkBool);
-    hkBool getRemoveWhenBroken() const;
+    hkBool getRemoveWhenBroken() const { return m_removeWhenBroken; }
     hkBool getRevertBackVelocityOnBreak() const;
     hkBool getIsBroken(const hkpConstraintInstance *instance);
     void setBroken(hkpConstraintInstance *, hkBool, float);

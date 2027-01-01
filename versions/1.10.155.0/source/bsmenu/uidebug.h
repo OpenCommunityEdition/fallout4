@@ -60,8 +60,14 @@ public:
     DebugStringMaker(const T &arVar) { ValueToString(arVar); }
 
 private:
-    void ValueToString(const T &) { Set("[no debug string]"); }
+    void ValueToString(const T &);
 };
+
+// Below the class: inside it, the specializations of the sources would only come into being where they are used.
+template <class T>
+void DebugStringMaker<T>::ValueToString(const T &) {
+    Set("[no debug string]");
+}
 
 template <>
 void DebugStringMaker<bool>::ValueToString(const bool &arVar);

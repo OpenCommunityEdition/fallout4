@@ -1,6 +1,8 @@
 #pragma once
 #include "bscore/bsstring.h"
 #include "bscore/bstarray.h"
+
+#ifdef BETAVERSION
 #include "game/debug/overlay/basicoverlay.h"
 
 class BSTArrayHeapAllocator;
@@ -21,3 +23,4 @@ protected:
 };
 
 }  // namespace
+#endif

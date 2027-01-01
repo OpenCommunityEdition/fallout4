@@ -183,6 +183,8 @@ public:
             BSAutoLock<BSSpinLock> autoLock(Lock);
             AddRequest(arRequestData);
             PathBuilderInfos.Clear();
+            if (arRequestData.spRequest)
+                arRequestData.spRequest->SetPathBuilderTracker(*this);
         }
     private:
         // The oldest request goes when there are enough.
