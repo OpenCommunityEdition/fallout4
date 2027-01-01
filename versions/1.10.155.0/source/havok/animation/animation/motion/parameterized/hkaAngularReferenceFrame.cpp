@@ -1,0 +1,558 @@
+#include "f4_common.h"
+#include <xmmintrin.h>
+#include "hkPlanarPrelude.h"
+#include <intrin.h>
+#include <emmintrin.h>
+#include "havok_base.h"
+
+// @f4 0x141f9dc80
+// hkaAngularReferenceFrame::hkaAngularReferenceFrame   hkaangularreferenceframe.cpp:28
+namespace f4m_141f9dc90 {
+struct Object;
+
+struct Object
+{
+    void* m0;
+    uint32_t m8;
+    uint8_t padc[0x4];
+    unsigned char m10;
+    int8_t pad11[0x37];
+    void* m48;
+    uint32_t m50;
+    unsigned int m54;
+};
+
+extern uint8_t DAT_142ea9cb8[];
+extern unsigned char DAT_142ea9d08[];
+void hkaAngularReferenceFrame_initialize(Object*, void*);
+void hkaDefaultAnimatedReferenceFrame_op_assign(Object*, void*);
+
+Object* hkaAngularReferenceFrame_ctor(Object* apArg1, void* apArg2)
+{
+    apArg1->m8 = 0xffff0001;
+    apArg1->m10 = 1;
+    (&apArg1->m48)[0] = 0;
+    (&apArg1->m50)[0] = 0;
+    (&apArg1->m54)[0] = 0x80000000;
+    void* vft = DAT_142ea9cb8;
+    Object* self = apArg1;
+    (&self->m0)[0] = vft;
+    void* base;
+    base = apArg2;
+    hkaDefaultAnimatedReferenceFrame_op_assign(self, base);
+    self->m0 = DAT_142ea9d08;
+    self->m10 = 2;
+    hkaAngularReferenceFrame_initialize(self, base);
+    return self;
+}
+}   // namespace f4m_141f9dc90
+
+// @f4 0x141f9dcf0
+// hkaAngularReferenceFrame::hkaAngularReferenceFrame   hkaangularreferenceframe.cpp:53
+namespace f4m_141f9dd00 {
+struct Object;
+
+struct Object
+{
+    void* m0; // +0x0
+    uint8_t pad8[0x8];
+    unsigned char m10; // +0x10
+};
+
+extern unsigned char DAT_142ea9d08[];
+
+Object* hkaAngularReferenceFrame_ctor_2(Object* apArg1)
+{
+    apArg1->m10 = 2;
+    apArg1->m0 = DAT_142ea9d08;
+    return apArg1;
+}
+}   // namespace f4m_141f9dd00
+
+// @f4 0x141f9dd10
+// hkaAngularReferenceFrame::getParameters   hkaangularreferenceframe.cpp:57
+namespace f4m_141f9dd20 {
+class hkaAnimatedReferenceFrame:public hkReferencedObject {
+public:
+ enum hkaReferenceFrameTypeEnum {REFERENCE_FRAME_DEFAULT};hkEnum<hkaReferenceFrameTypeEnum,signed char> m_frameType;
+ virtual void getReferenceFrame(float,hkQsTransformf&)const=0;
+ virtual void getDeltaReferenceFrame(float,float,int,hkQsTransformf&,float,float)const=0;
+ virtual float getDuration()const=0;
+};
+class hkaDefaultAnimatedReferenceFrame:public hkaAnimatedReferenceFrame {
+ hkVector4f m_up,m_forward;float m_duration;hkArray<hkVector4f,hkContainerHeapAllocator> m_referenceFrameSamples;
+public:virtual float getDuration()const;
+};
+class hkaParameterizedReferenceFrame:public hkaDefaultAnimatedReferenceFrame {};
+class hkaAngularReferenceFrame:public hkaParameterizedReferenceFrame {
+ float m_topAngle,m_radius;
+public:virtual void getParameters(hkVector4f&)const;
+};
+// src: PC_PDB_2019 0x141f9dd20
+void hkaAngularReferenceFrame::getParameters(hkVector4f& outParamVec)const {
+ float durationValue=getDuration(); hkSimdFloat32 radius;radius.setFromFloat(m_radius); hkSimdFloat32 duration;duration.setFromFloat(durationValue); hkSimdFloat32 invDuration;invDuration.setReciprocal<HK_ACC_23_BIT,HK_DIV_IGNORE>(duration);
+ hkSimdFloat32 angle;angle.setFromFloat(m_topAngle);
+ hkSimdFloat32 absAngle;absAngle.setAbs(angle);
+ if(absAngle.isGreaterEqual(hkSimdFloat32::getConstant<HK_QUADREAL_EPS>())) {absAngle.mul(radius);angle.mul(invDuration);absAngle.mul(invDuration);} else {absAngle=invDuration;angle.setZero();absAngle.mul(radius);} outParamVec.set(angle,absAngle,hkSimdFloat32::getConstant<HK_QUADREAL_0>(),hkSimdFloat32::getConstant<HK_QUADREAL_0>());
+}
+}   // namespace f4m_141f9dd20
+
+// @f4 0x141f9ddb0
+// hkaAngularReferenceFrame::getDistanceCovered   hkaangularreferenceframe.cpp:80
+namespace f4m_141f9ddc0 {
+// src: PC_PDB_2019 0x141f9ddc0
+
+extern "C" const __m128 DAT_143828480;
+
+// Stand-in for hkaAngularReferenceFrame (112 bytes): only the two fields
+// this function reads.
+class hkaAngularReferenceFrame
+{
+public:
+    virtual float getDistanceCovered() const;
+
+    char m_lead[0x58];
+    float m_topAngle;   // +0x60
+    float m_radius;     // +0x64
+};
+
+float hkaAngularReferenceFrame::getDistanceCovered() const
+{
+    __m128 k = DAT_143828480;
+    __m128 a = _mm_load_ss(&m_topAngle);
+    __m128 r = _mm_load_ss(&m_radius);
+    a = _mm_shuffle_ps(a, a, 0);
+    r = _mm_shuffle_ps(r, r, 0);
+    r = _mm_add_ps(r, k);
+    a = _mm_castsi128_ps(_mm_srli_epi32(_mm_slli_epi32(_mm_castps_si128(a), 1), 1));
+    a = _mm_add_ps(a, k);
+    a = _mm_mul_ps(a, r);
+    return _mm_cvtss_f32(a);
+}
+}   // namespace f4m_141f9ddc0
+
+// @f4 0x141f9ddf0
+// hkaAngularReferenceFrame::initialize   hkaangularreferenceframe.cpp:33
+#pragma push_macro("hkSse_floatHalf")
+#pragma push_macro("hkSse_floatThree")
+namespace f4m_141f9de00 {
+// Bind the stock Havok square-root constants used in this unit.
+#define hkSse_floatThree hkMath_hkSse_floatThree
+#define hkSse_floatHalf hkMath_hkSse_floatHalf
+#undef hkSse_floatHalf
+#undef hkSse_floatThree
+
+class hkaAnimatedReferenceFrame : public hkReferencedObject
+{
+public:
+    virtual void getReferenceFrame(float time, hkQsTransformf& frame) const = 0;
+    virtual void getDeltaReferenceFrame(float time, float nextTime, int loops, hkQsTransformf& delta,
+                                        float cropStart, float cropEnd) const = 0;
+    virtual float getDuration() const = 0;
+
+protected:
+    hkUint8 m_frameType;
+};
+
+class hkaDefaultAnimatedReferenceFrame : public hkaAnimatedReferenceFrame
+{
+public:
+    const hkVector4f& getUp() const { return m_up; }
+    const hkVector4f& getForward() const { return m_forward; }
+    int getNumSamples() const { return m_referenceFrameSamples.getSize(); }
+
+protected:
+    hkVector4f m_up;
+    hkVector4f m_forward;
+    float m_duration;
+    hkArray<hkVector4f> m_referenceFrameSamples;
+};
+
+class hkaParameterizedReferenceFrame : public hkaDefaultAnimatedReferenceFrame
+{
+public:
+    virtual void getParameters(hkVector4f& parameters) const = 0;
+    virtual float getDistanceCovered() const = 0;
+};
+
+class hkaAngularReferenceFrame : public hkaParameterizedReferenceFrame
+{
+    void initialize(const hkaDefaultAnimatedReferenceFrame* frame);
+
+    float m_angle;
+    float m_radius;
+};
+
+class hkaParameterizeAnimationUtil
+{
+public:
+    static hkBool computeTurnParameters(const hkaAnimatedReferenceFrame* frame, float sampleInterval,
+                                        const hkVector4f& right, const hkVector4f& forward,
+                                        const hkVector4f& up, float& angle, float& radius,
+                                        hkVector4f& turnCenter);
+    static void computeMovementDisplacement(const hkaAnimatedReferenceFrame* frame,
+                                            const hkVector4f& up, hkVector4f& displacement);
+};
+
+extern "C" const float DAT_142ea9d50;
+
+// src: PC_PDB_2019 0x141f9de00
+void hkaAngularReferenceFrame::initialize(const hkaDefaultAnimatedReferenceFrame* frame)
+{
+    const int sampleCount = frame->getNumSamples();
+    const float sampleInterval = frame->getDuration() / static_cast<float>(sampleCount);
+    const hkVector4f& forward = frame->getForward();
+    const hkVector4f& up = frame->getUp();
+    hkVector4f right;
+    const __m128 forwardDirection = forward.getQuad();
+    const __m128 upDirection = up.getQuad();
+    const int cycle = _MM_SHUFFLE(3, 0, 2, 1);
+    const __m128 crossA = _mm_mul_ps(_mm_shuffle_ps(upDirection, upDirection, cycle), forwardDirection);
+    const __m128 crossB = _mm_mul_ps(_mm_shuffle_ps(forwardDirection, forwardDirection, cycle), upDirection);
+    const __m128 difference = _mm_sub_ps(crossA, crossB);
+    right.m_quad = _mm_shuffle_ps(difference, difference, cycle);
+    hkVector4f turnCenter;
+    const hkBool turning = hkaParameterizeAnimationUtil::computeTurnParameters(
+        frame, sampleInterval, right, forward, up, m_angle, m_radius, turnCenter);
+    if (turning && hkMath::fabs(m_angle) >= DAT_142ea9d50)
+        return;
+
+    hkVector4f displacement;
+    hkaParameterizeAnimationUtil::computeMovementDisplacement(frame, up, displacement);
+    displacement.length<3>().store<1>(&m_radius);
+    m_angle = 0.0f;
+}
+}   // namespace f4m_141f9de00
+#pragma pop_macro("hkSse_floatHalf")
+#pragma pop_macro("hkSse_floatThree")
+
+// @f4 0x141f9df90
+// hkaParameterizedReferenceFrame::hkaParameterizedReferenceFrame   hkaparameterizedreferenceframe.h:26
+namespace f4m_141f9dfa0 {
+struct Object;
+
+struct Object
+{
+    void* m0; // +0x0
+};
+
+extern unsigned char DAT_142ea9cb8[];
+void hkaDefaultAnimatedReferenceFrame_ctor(void*, void*, int);
+
+void* hkaParameterizedReferenceFrame_ctor(Object* apArg1, void* apArg2)
+{
+    hkaDefaultAnimatedReferenceFrame_ctor(apArg1, apArg2, 2);
+    apArg1->m0 = DAT_142ea9cb8;
+    return apArg1;
+}
+}   // namespace f4m_141f9dfa0
+
+// @f4 0x141f9e020
+// hkaAngularReferenceFrame::~hkaAngularReferenceFrame
+namespace f4m_141f9e030 {
+struct Object;
+struct Object2;
+
+struct Object
+{
+    void* m0; // +0x0
+    uint8_t pad8[0x40];
+    void* m48; // +0x48
+    int m50; // +0x50
+    int m54; // +0x54
+};
+
+struct Object2
+{
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4(void*, int);
+};
+
+extern unsigned char DAT_142c4a7c0[];
+extern unsigned char DAT_142ea9cb8[];
+extern unsigned char hkContainerHeapAllocator_s_alloc[];
+
+void* hkaAngularReferenceFrame_dtor(Object* apArg1)
+{
+    apArg1->m0 = DAT_142ea9cb8;
+    int value = (&apArg1->m54)[0];
+    apArg1->m50 = 0;
+    if (value >= 0)
+    {
+        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m48, (value & 0x3fffffff) * 0x10);
+    }
+    apArg1->m48 = 0;
+    apArg1->m54 = 0x80000000;
+    apArg1->m0 = DAT_142c4a7c0;
+    return DAT_142c4a7c0;
+}
+}   // namespace f4m_141f9e030
+
+// @f4 0x141f9e100
+// hkaDefaultAnimatedReferenceFrame::operator new   hkadefaultanimatedreferenceframe.h:27
+namespace f4m_141f9e110 {
+// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+
+typedef unsigned int uint32_t;
+
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
+
+extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
+
+class Handler
+{
+public:
+    virtual void FirstFunction();  // slot 0, not used here
+    virtual void Handle(uint32_t value);
+};
+
+struct ThreadData
+{
+    unsigned char unknown000[0x58];
+    Handler* handler;
+};
+
+void hkaDefaultAnimatedReferenceFrame_op_new(unsigned long long value)
+{
+    ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+    data->handler->Handle(static_cast<uint32_t>(value));
+}
+}   // namespace f4m_141f9e110
+
+// @f4 0x141f9e130
+// hkaAngularReferenceFrame::operator delete   hkaangularreferenceframe.h:21
+namespace f4m_141f9e140 {
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
+
+extern unsigned long hkMemoryRouter_s_memoryRouter;
+
+struct GameObject
+{
+    uint8_t unknown000[0xa];
+    uint16_t storedIndex;
+};
+
+struct Handler;
+
+struct ThreadData
+{
+    uint8_t unknown000[0x58];
+    Handler* handler;
+};
+
+struct Handler
+{
+    virtual void unknown000();
+    virtual void unknown008();
+    virtual void unknown010(GameObject* object, unsigned int index);
+};
+
+void hkaAngularReferenceFrame_op_delete(GameObject* object, uint64_t index)
+{
+    uint16_t stored = object->storedIndex;
+    if (stored != 0xffff)
+        index = stored;
+    ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    Handler* handler = data->handler;
+    handler->unknown010(object, (unsigned int)index);
+}
+}   // namespace f4m_141f9e140
+
+// @f4 0x141f9e180
+// hkaParameterizedReferenceFrame::operator delete   hkaparameterizedreferenceframe.h:19
+namespace f4m_141f9e190 {
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
+
+extern unsigned long hkMemoryRouter_s_memoryRouter;
+
+struct GameObject
+{
+    uint8_t unknown000[0xa];
+    uint16_t storedIndex;
+};
+
+struct Handler;
+
+struct ThreadData
+{
+    uint8_t unknown000[0x58];
+    Handler* handler;
+};
+
+struct Handler
+{
+    virtual void unknown000();
+    virtual void unknown008();
+    virtual void unknown010(GameObject* object, unsigned int index);
+};
+
+void hkaParameterizedReferenceFrame_op_delete(GameObject* object, uint64_t index)
+{
+    uint16_t stored = object->storedIndex;
+    if (stored != 0xffff)
+        index = stored;
+    ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    Handler* handler = data->handler;
+    handler->unknown010(object, (unsigned int)index);
+}
+}   // namespace f4m_141f9e190
+
+// @f4 0x141f9e1f0
+// hkaDefaultAnimatedReferenceFrame::operator=
+namespace f4m_141f9e200 {
+extern hkContainerHeapAllocator::Allocator hkContainerHeapAllocator_s_alloc;
+
+struct ReferenceFrameSampleAllocator {
+    hkMemoryAllocator& get(const void*) { return hkContainerHeapAllocator_s_alloc; }
+};
+
+class hkaAnimatedReferenceFrame : public hkReferencedObject {
+public:
+    enum hkaReferenceFrameTypeEnum {
+        REFERENCE_FRAME_DEFAULT = 1,
+        REFERENCE_FRAME_PARAMETRIC = 2,
+    };
+
+    virtual void getReferenceFrame(float time, hkQsTransformf& frame) const = 0;
+    virtual void getDeltaReferenceFrame(float time, float nextTime, int loops, hkQsTransformf& delta,
+                                        float cropStart, float cropEnd) const = 0;
+    virtual float getDuration() const = 0;
+
+protected:
+    hkEnum<hkaReferenceFrameTypeEnum, hkUint8> m_frameType;
+};
+
+class hkaDefaultAnimatedReferenceFrame : public hkaAnimatedReferenceFrame {
+public:
+    hkaDefaultAnimatedReferenceFrame& operator=(const hkaDefaultAnimatedReferenceFrame& other);
+    virtual void getReferenceFrame(float time, hkQsTransformf& frame) const;
+    virtual void getDeltaReferenceFrame(float time, float nextTime, int loops, hkQsTransformf& delta,
+                                        float cropStart, float cropEnd) const;
+    virtual float getDuration() const;
+
+protected:
+    hkVector4f m_up;
+    hkVector4f m_forward;
+    float m_duration;
+    hkArray<hkVector4f, ReferenceFrameSampleAllocator> m_referenceFrameSamples;
+};
+
+// src: PC_PDB_2019 0x141f9e200
+hkaDefaultAnimatedReferenceFrame& hkaDefaultAnimatedReferenceFrame::operator=(
+    const hkaDefaultAnimatedReferenceFrame& other)
+{
+    m_frameType = other.m_frameType;
+    m_up = other.m_up;
+    m_forward = other.m_forward;
+    m_duration = other.m_duration;
+
+    m_referenceFrameSamples = other.m_referenceFrameSamples;
+    return *this;
+}
+}   // namespace f4m_141f9e200
+
+// @f4 0x141f9e370
+// hkaParameterizedReferenceFrame::`scalar deleting destructor'
+namespace f4m_141f9e380 {
+extern void* (__stdcall *imp_TlsGetValue)(unsigned long index);   // TlsGetValue import slot
+extern unsigned long hkMemoryRouter_s_memoryRouter;     // hkMemoryRouter::s_memoryRouter (TLS index)
+
+class hkMemoryAllocator
+{
+public:
+    virtual ~hkMemoryAllocator();
+    virtual void* blockAlloc(int numBytes);
+    virtual void blockFree(void* p, int numBytes);     // 0x10
+    virtual void* bufAlloc(int& reqNumBytes);
+    virtual void bufFree(void* p, int numBytes);       // 0x20
+};
+
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
+
+struct hkContainerHeapAllocator
+{
+    static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
+};
+
+class hkMemoryRouter
+{
+public:
+    static hkMemoryRouter& getInstance() { return *(hkMemoryRouter*)imp_TlsGetValue(hkMemoryRouter_s_memoryRouter); }
+    hkMemoryAllocator& heap() { return *m_heap; }
+
+    char pad00[0x58];
+    hkMemoryAllocator* m_heap;          // 0x58
+};
+
+struct hkVec16 { char data[16]; };
+
+struct hkArrayVec16
+{
+    hkArrayVec16() : m_data(0), m_size(0), m_capacityAndFlags(0x80000000) {}
+    ~hkArrayVec16() throw()
+    {
+        m_size = 0;
+        if (m_capacityAndFlags >= 0)
+            hkContainerHeapAllocator::get().bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(hkVec16));
+        m_data = 0;
+        m_capacityAndFlags = 0x80000000;
+    }
+    hkVec16* m_data;
+    int m_size;
+    int m_capacityAndFlags;
+};
+
+class hkBaseObject
+{
+public:
+    virtual ~hkBaseObject() throw() {}
+};
+
+class hkReferencedObject : public hkBaseObject
+{
+public:
+    virtual ~hkReferencedObject() throw() {}
+    uint16_t m_referenceCount;
+    uint16_t m_memSizeAndFlags;
+};
+
+class hkaAnimatedReferenceFrame : public hkReferencedObject
+{
+public:
+    virtual ~hkaAnimatedReferenceFrame() throw() {}
+    char pad[0x48 - 0x10];
+};
+
+class __declspec(novtable) hkaDefaultAnimatedReferenceFrame : public hkaAnimatedReferenceFrame
+{
+public:
+    virtual ~hkaDefaultAnimatedReferenceFrame() throw() {}
+    hkArrayVec16 m_referenceFrameSamples;   // 0x48
+    char pad2[0x60 - 0x58];
+};
+
+class hkaParameterizedReferenceFrame : public hkaDefaultAnimatedReferenceFrame
+{
+public:
+    virtual ~hkaParameterizedReferenceFrame() throw() {}
+
+    void operator delete(void* p, size_t nbytes)
+    {
+        hkReferencedObject* object = static_cast<hkReferencedObject*>(p);
+        hkMemoryRouter::getInstance().heap().blockFree(p, object->m_memSizeAndFlags == 0xFFFF ? (int)nbytes : object->m_memSizeAndFlags);
+    }
+
+    void* hkaParameterizedReferenceFrame_scalar_deleting_destructor(uint32_t flags);
+};
+
+void* hkaParameterizedReferenceFrame::hkaParameterizedReferenceFrame_scalar_deleting_destructor(uint32_t flags)
+{
+    this->hkaParameterizedReferenceFrame::~hkaParameterizedReferenceFrame();
+    if (flags & 1)
+        operator delete(this, sizeof(*this));
+    return this;
+}
+}   // namespace f4m_141f9e380

@@ -1,0 +1,9 @@
+{
+"1": {
+"?IsNonwritableInCurrentImage@f4m_142937cf0@@YAIPEAE@Z": "_IsNonwritableInCurrentImage",
+"?ValidateImageBase@f4m_142937d40@@YAHPEBD@Z": "_ValidateImageBase",
+"?filt$0@?0??IsNonwritableInCurrentImage@f4m_142937cf0@@YAIPEAE@Z@4HA": "_IsNonwritableInCurrentImage",
+"DAT_140000000": "_sub_140000000",
+"FindPESection": "_FindPESection"
+}
+}

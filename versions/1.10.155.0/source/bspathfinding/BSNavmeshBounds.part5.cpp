@@ -1,0 +1,30 @@
+#include "f4_common.h"
+#include <string.h>
+#include "MemoryManager.h"
+
+// @f4 0x142510140
+// BSNavmeshBounds::BSNavmeshBounds   bsnavmeshbounds.cpp:51
+namespace f4m_142510150 {
+// A 3-component float vector.
+struct BoundsCorner {
+    BoundsCorner(float value) : x(value), y(value), z(value) {}
+
+    float x, y, z;
+};
+
+// An axis-aligned box that starts empty (max below min) so the first point sets both corners.
+struct EmptyBoundsBox {
+    EmptyBoundsBox();
+
+    BoundsCorner max;
+    BoundsCorner min;
+    void* first;
+    void* last;
+    uint32_t count;
+};
+
+// src: reasoned name (starts the box inverted at -FLT_MAX/+FLT_MAX and clears the rest)
+EmptyBoundsBox::EmptyBoundsBox() : max(-3.402823466e+38f), min(3.402823466e+38f), first(0), last(0), count(0)
+{
+}
+}   // namespace f4m_142510150

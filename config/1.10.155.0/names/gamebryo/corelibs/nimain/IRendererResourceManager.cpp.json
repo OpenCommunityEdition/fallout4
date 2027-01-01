@@ -1,0 +1,12 @@
+{
+"1": {
+"??1IRendererResourceManager@f4m_141ba0750@@UEAA@XZ": "??1IRendererResourceManager@@UEAA@XZ",
+"??_7IRendererResourceManager@f4m_141ba0750@@6B@": "??_7IRendererResourceManager@@6B@",
+"??_7IRendererResourceManager@f4m_141ba0760@@6B@": "??_7IRendererResourceManager@@6B@",
+"?DAT_1438cc980@f4m_141ba0760@@3VMemoryManager@@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
+"?DAT_1438cce00@f4m_141ba0760@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
+"?Deallocate@MemoryManager@@QEAAXPEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
+"?MemoryManager_UpdateInitState@f4m_141ba0760@@YAXPEAVMemoryManager@@PEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
+"?ScalarDeletingDestructor@f4m_141ba0760@@YAPEAXPEAVIRendererResourceManager@1@I@Z": "??_EIRendererResourceManager@@UEAAPEAXI@Z"
+}
+}

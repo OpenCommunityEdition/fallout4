@@ -1,0 +1,22 @@
+{
+"1": {
+"?DAT_14302aa98@f4m_14245e7e0@@3QBDB": "??_C@_0CO@BHFFHNIH@Only?5compression?5method?58?5is?5sup@",
+"?png_convert_from_time_t_f@f4m_14245d8b0@@YAXPEAUDateTime@1@_J@Z": "png_convert_from_time_t",
+"?png_create_write_struct_2@f4m_14245f320@@YAXPEAX000000@Z": "png_create_write_struct_2",
+"?png_create_write_struct_f@f4m_14245f320@@YAXPEAX000@Z": "png_create_write_struct",
+"?png_error@f4m_14245dc80@@YAXPEAUPngState@1@PEBD@Z": "png_error",
+"?png_malloc@f4m_14245dc80@@YAPEAEPEAUPngState@1@_K@Z": "png_malloc",
+"?png_set_compression_window_bits_f@f4m_14245e660@@YAX_JH@Z": "png_set_compression_window_bits",
+"?png_set_filter_f@f4m_14245dc80@@YAXPEAUPngState@1@HH@Z": "png_set_filter",
+"?png_set_text_compression_method_f@f4m_14245e7e0@@YAXPEAUpng_struct@1@H@Z": "png_set_text_compression_method",
+"?png_set_text_compression_window_bits_f@f4m_14245e770@@YAX_JH@Z": "png_set_text_compression_window_bits",
+"?png_warning_f@f4m_14245dc80@@YAXPEAUPngState@1@PEBD@Z": "png_warning",
+"?png_warning_f@f4m_14245e660@@YAE_JPEAD@Z": "png_warning",
+"?png_warning_f@f4m_14245e770@@YAE_JPEAD@Z": "png_warning",
+"?png_warning_f@f4m_14245e7e0@@YAXPEAUpng_struct@1@PEBD@Z": "png_warning",
+"__ImageBase": "_sub_140000000",
+"png_set_compression_method_f": "png_set_compression_method",
+"png_warning_f": "png_warning",
+"png_write_png_f": "png_write_png"
+}
+}

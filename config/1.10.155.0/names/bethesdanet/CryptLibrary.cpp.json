@@ -1,0 +1,17 @@
+{
+"1": {
+"??0Handle_1425fb920@f4m_1425fb920@@QEAA@PEAX@Z": "??0ScopedBuffer@CryptLibrary@@QEAA@_K@Z",
+"?CryptLibrary_Compressor_sConfig@f4m_1425fba10@@3IA": "?sConfig@Compressor@CryptLibrary@@0VCompressionConfig@2@A",
+"?CryptLibrary_CryptLibrary_Initialize@f4m_1425fba10@@YAXPEAUGlobalPair_1425fba10@1@PEBI@Z": "?Initialize@CryptLibrary@1@SAXAEBVAllocator@1@AEBVCompressionConfig@1@P6AXPEBD@Z@Z",
+"?CryptLibrary_CryptLibrary_sAllocator@f4m_1425fb920@@3P6APEAXPEAX@ZEA": "?sAllocator@CryptLibrary@1@0VAllocator@1@A",
+"?CryptLibrary_CryptLibrary_sAllocator@f4m_1425fba10@@3_KA": "?sAllocator@CryptLibrary@1@0VAllocator@1@A",
+"?CryptLibrary_CryptLibrary_sInitialized@f4m_1425fba10@@3EA": "?sInitialized@CryptLibrary@1@0_NA",
+"?CryptLibrary_ScopedBuffer_Get@f4m_1425fba00@@YA_JPEB_J@Z": "?Get@ScopedBuffer@CryptLibrary@@QEAAPEADXZ",
+"?DAT_14304d7a8@f4m_1425fba10@@3PADA": "??_C@_1CK@CFJJIDDO@?$AAs?$AAr?$AAc?$AA?2?$AAC?$AAr?$AAy?$AAp?$AAt?$AAL?$AAi?$AAb?$AAr?$AAa?$AAr?$AAy?$AA?4?$AAc?$AAp?$AAp?$AA?$AA@",
+"?DAT_14304d7e0@f4m_1425fba10@@3PADA": "??_C@_1GG@LJHMJKEF@?$AA?$CB?$AAs?$AAI?$AAn?$AAi?$AAt?$AAi?$AAa?$AAl?$AAi?$AAz?$AAe?$AAd?$AA?5?$AA?$CG?$AA?$CG?$AA?5?$AA?$CC?$AAC?$AAr?$AAy?$AAp?$AAt?$AAL?$AAi?$AAb?$AAr?$AAa?$AAr?$AAy?$AA?5?$AAa@",
+"?DAT_1466a3998@f4m_1425fba10@@3_KA": "?sAllocator@CryptLibrary@1@0VAllocator@1@A+0x8",
+"CryptLibrary_CryptLibrary_sAllocator": "?sAllocator@CryptLibrary@1@0VAllocator@1@A",
+"CryptLibrary_ScopedBuffer_Allocate": "?Allocate@ScopedBuffer@CryptLibrary@@QEAA_N_K@Z",
+"DAT_1466a3998": "?sAllocator@CryptLibrary@1@0VAllocator@1@A+0x8"
+}
+}

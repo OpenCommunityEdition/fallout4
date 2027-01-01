@@ -1,0 +1,11 @@
+{
+"1": {
+"?capsuleCapsuleManifold@hkLineSegmentUtil@f4m_141890ac0@@SAHPEBVhkVector4f@@M0MPEAVhkContactPoint@2@@Z": "?capsuleCapsuleManifold@hkLineSegmentUtil@@SAHPEBVhkVector4f@@M0MPEAVhkContactPoint@@@Z",
+"?closestPointInfLineInfLine@hkLineSegmentUtil@f4m_141891320@@SA?AUhkResult@@AEBVhkVector4f@@000AEAUClosestPointInfLineInfLineResult@12@@Z": "?closestPointInfLineInfLine@hkLineSegmentUtil@@SA?AUhkResult@@AEBVhkVector4f@@000AEAUClosestPointInfLineInfLineResult@1@@Z",
+"?intersectionInfLinePlane@hkLineSegmentUtil@f4m_141891520@@SA?AUhkResult@@AEBVhkVector4f@@00AEAUIntersectionInfLinePlaneResult@12@@Z": "?intersectionInfLinePlane@hkLineSegmentUtil@@SA?AUhkResult@@AEBVhkVector4f@@00AEAUIntersectionInfLinePlaneResult@1@@Z"
+},
+"2": {
+"?closestLineSegLineSeg@hkLineSegmentUtil@f4m_141890830@@SAHAEBVhkVector4f@@000AEAUClosestLineSegLineSegResult@12@@Z": "?closestLineSegLineSeg@hkLineSegmentUtil@@SAHAEBVhkVector4f@@000AEAUClosestLineSegLineSegResult@1@@Z",
+"?hkLineSegmentUtil_closestPointLineSeg@f4m_141891260@@YAHAEBVhkVector4f@@00AEAUClosestPointLineSegResult@1@@Z": "?closestPointLineSeg@hkLineSegmentUtil@@SAHAEBVhkVector4f@@00AEAUClosestPointLineSegResult@1@@Z"
+}
+}

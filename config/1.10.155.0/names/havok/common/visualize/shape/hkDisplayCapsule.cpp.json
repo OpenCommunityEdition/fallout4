@@ -1,0 +1,26 @@
+{
+"1": {
+"?DAT_142c68178@f4m_141928ef0@@3PAEA": "??_7hkGeometry@@6B@",
+"?DAT_142dd50d8@f4m_141928e60@@3PAEA": "??_7hkDisplayGeometry@@6B@",
+"?DAT_142dd5258@f4m_141928e60@@3PAEA": "??_7hkDisplayCapsule@@6B@",
+"?DAT_143828620@f4m_141928e60@@3T__m128@@A": "?g_vectorfConstants@@3QBT__m128@@B+0x1d0",
+"?DAT_143828620@f4m_141928ef0@@3PAEA": "?g_vectorfConstants@@3QBT__m128@@B+0x1d0",
+"?DAT_143828630@f4m_141928e60@@3T__m128@@A": "?g_vectorfConstants@@3QBT__m128@@B+0x1e0",
+"?DAT_143828640@f4m_141928e60@@3T__m128@@A": "?g_vectorfConstants@@3QBT__m128@@B+0x1f0",
+"?hkDisplayCapsule_buildGeometry@f4m_141928ef0@@YAXPEAUObject4@1@@Z": "?buildGeometry@hkDisplayCapsule@@UEAAXXZ",
+"?hkDisplayCapsule_ctor@f4m_141928e60@@YAPEAUhkDisplayCapsule@1@PEAU21@PEAUObject2@1@PEAUObject3@1@MHH@Z": "??0hkDisplayCapsule@@QEAA@AEBVhkVector4f@@0MHH@Z",
+"?hkDisplayCapsule_op_delete@f4m_141929210@@YAXPEAUGameObject@1@_K@Z": "??3hkDisplayCapsule@@SAXPEAX_K@Z",
+"?hkGeometryUtils_createCapsuleGeometry@f4m_141928ef0@@YAXPEAX0MHH0PEAUObject3@1@@Z": "?createCapsuleGeometry@hkGeometryUtils@@SAXAEBVhkVector4f@@0MHHAEBVhkTransformf@@AEAUhkGeometry@@@Z",
+"?hkMemoryRouter_s_memoryRouter@f4m_141928ef0@@3HA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
+"?hkMemoryRouter_s_memoryRouter@f4m_141929210@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
+"?target_141929260@f4m_141929260@@YAPEAUhkObj@1@PEAU21@I@Z": "??_EhkDisplayCapsule@@UEAAPEAXI@Z",
+"hkDisplayGeometry_dtor": "??1hkDisplayGeometry@@UEAA@XZ",
+"hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A"
+},
+"2": {
+"??_7hkGeometry@f4m_141928fa0@@6B@": "??_7hkGeometry@@6B@",
+"?DAT_143828620@f4m_141928fa0@@3VhkTransformf@@B": "?g_vectorfConstants@@3QBT__m128@@B+0x1d0",
+"?createCapsuleGeometry@hkGeometryUtils@f4m_141928fa0@@SAXAEBVhkVector4f@@0MHHAEBVhkTransformf@@AEAUhkGeometry@2@@Z": "?createCapsuleGeometry@hkGeometryUtils@@SAXAEBVhkVector4f@@0MHHAEBVhkTransformf@@AEAUhkGeometry@@@Z",
+"?getWireframeGeometry@hkDisplayCapsule@f4m_141928fa0@@UEAAXAEAV?$hkArrayBase@VhkVector4f@@@@AEAVhkMemoryAllocator@@@Z": "?getWireframeGeometry@hkDisplayCapsule@@UEAAXAEAV?$hkArrayBase@VhkVector4f@@@@AEAVhkMemoryAllocator@@@Z"
+}
+}

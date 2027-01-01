@@ -1,0 +1,10 @@
+{
+"1": {
+"?vsnprintf_s_f@f4m_1426426c0@@YAHPEAD_KPEBD0@Z": "??$vsnprintf_s@$0EAA@@@YAHAEAY0EAA@D_KPEBDPEAD@Z"
+},
+"2": {
+"?CryptLibrary_CryptLogger_Log@f4m_1426426e0@@YAXPEBDZZ": "?Log@CryptLogger@CryptLibrary@@SAXPEBDZZ",
+"?CryptLibrary_CryptLogger_sLogFct@f4m_1426426e0@@3P6AXPEBD@ZEA": "?sLogFct@CryptLogger@CryptLibrary@@0P6AXPEBD@ZEA",
+"?imp_vsnprintf_s@f4m_1426426e0@@3P6AHPEAD_K1PEBD0@ZEA": "__imp__vsnprintf_s"
+}
+}

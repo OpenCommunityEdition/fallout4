@@ -1,0 +1,16 @@
+{
+"1": {
+"?DAT_143833940@f4m_142ae2f70@@3_KA": "?Members@hkbTransitionEffect@@2QBUhkInternalClassMember@@B+0x10",
+"?DAT_143833968@f4m_142ae2f70@@3_KA": "?Members@hkbTransitionEffect@@2QBUhkInternalClassMember@@B+0x38",
+"?hkClass_ctor@f4m_142ae2f90@@YAXPEAXPEBD0I_JH0I0I02HH@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
+"?hkbGeneratorClass@f4m_142ae2f90@@3PAEA": "?hkbGeneratorClass@@3VhkClass@@B",
+"?hkbTransitionEffectClass_f@f4m_142ae2f90@@3PAEA": "?hkbTransitionEffectClass@@3VhkClass@@B",
+"?hkbTransitionEffectEnums@f4m_142ae2f90@@3PAEA": "hkbTransitionEffectEnums",
+"?hkbTransitionEffectEventModeEnum@f4m_142ae2f70@@3_KA": "?hkbTransitionEffectEventModeEnum@@3PEBVhkClassEnum@@EB",
+"?hkbTransitionEffectSelfTransitionModeEnum@f4m_142ae2f70@@3_KA": "?hkbTransitionEffectSelfTransitionModeEnum@@3PEBVhkClassEnum@@EB",
+"?hkbTransitionEffect_Default@f4m_142ae2f90@@3PAEA": "hkbTransitionEffect_Default",
+"?hkbTransitionEffect_Members@f4m_142ae2f90@@3PAEA": "?Members@hkbTransitionEffect@@2QBUhkInternalClassMember@@B",
+"?init_Members@f4m_142ae2f70@@YAXXZ": "`dynamic initializer for 'hkbTransitionEffect::Members''",
+"?init_hkbTransitionEffectClass@f4m_142ae2f90@@YAXXZ": "`dynamic initializer for 'hkbTransitionEffectClass''"
+}
+}

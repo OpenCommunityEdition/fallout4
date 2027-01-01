@@ -1,0 +1,13 @@
+{
+"1": {
+"??1hkaAnimationPreviewColorContainer@f4m_141f9e460@@UEAA@XZ": "??1hkaAnimationPreviewColorContainer@@UEAA@XZ",
+"??_7hkBaseObject@f4m_141f9e460@@6B@": "??_7hkBaseObject@@6B@",
+"??_7hkaAnimationPreviewColorContainer@f4m_141f9e460@@6B@": "??_7hkaAnimationPreviewColorContainer@@6B@",
+"?hkContainerHeapAllocator_s_alloc@f4m_141f9e460@@3VhkMemoryAllocator@1@A": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A"
+},
+"2": {
+"?hkArrayUtil_reserveMore@f4m_141f9e4d0@@YAXPEAXPEAUIntArray_141f9e4d0@1@I@Z": "?_reserveMore@hkArrayUtil@@SAXAEAVhkMemoryAllocator@@PEAXH@Z",
+"?hkContainerHeapAllocator_s_alloc@f4m_141f9e4d0@@3IA": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
+"?hkaAnimationPreviewColorContainer_newPreviewColor@f4m_141f9e4d0@@YAXPEAUIntArrayOwner_141f9e4d0@1@H@Z": "?newPreviewColor@hkaAnimationPreviewColorContainer@@QEAAXI@Z"
+}
+}

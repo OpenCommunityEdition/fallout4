@@ -1,0 +1,26 @@
+{
+"1": {
+"?DAT_142dc4890@f4m_142b103d0@@3PADA": "??_C@_0BO@IHGKDMNA@hknpConstraintCollisionFilter?$AA@",
+"?DAT_142e90000@f4m_142b103d0@@3PADA": "??_C@_0BP@OHAMFKGF@?$CBhknpConstraintCollisionFilter?$AA@",
+"?DAT_146574508@f4m_142b103d0@@3PEBXEB": "?hknpConstraintCollisionFilterTypeInfo@@3VhkTypeInfo@@B+0x8",
+"?DAT_146574510@f4m_142b103d0@@3P6AXXZEA": "?hknpConstraintCollisionFilterTypeInfo@@3VhkTypeInfo@@B+0x10",
+"?DAT_146574518@f4m_142b103d0@@3P6AXXZEA": "?hknpConstraintCollisionFilterTypeInfo@@3VhkTypeInfo@@B+0x18",
+"?DAT_146574520@f4m_142b103d0@@3PEAXEA": "?hknpConstraintCollisionFilterTypeInfo@@3VhkTypeInfo@@B+0x20",
+"?DAT_146574528@f4m_142b103d0@@3_KA": "?hknpConstraintCollisionFilterTypeInfo@@3VhkTypeInfo@@B+0x28",
+"?cleanupLoadedObjecthknpConstraintCollisionFilter_f@f4m_141e05a10@@YAXPEAUObject@1@@Z": "cleanupLoadedObjecthknpConstraintCollisionFilter",
+"?cleanupLoadedObjecthknpConstraintCollisionFilter_f@f4m_142b103d0@@YAXXZ": "cleanupLoadedObjecthknpConstraintCollisionFilter",
+"?finishLoadedObjecthknpConstraintCollisionFilter_f@f4m_141e059f0@@YAXPEAX@Z": "finishLoadedObjecthknpConstraintCollisionFilter",
+"?finishLoadedObjecthknpConstraintCollisionFilter_f@f4m_142b103d0@@YAXXZ": "finishLoadedObjecthknpConstraintCollisionFilter",
+"?getVtablehknpConstraintCollisionFilter_f@f4m_141e05a20@@YAPEAXXZ": "getVtablehknpConstraintCollisionFilter",
+"?getVtablehknpConstraintCollisionFilter_f@f4m_142b103d0@@YAPEAXXZ": "getVtablehknpConstraintCollisionFilter",
+"?hkClass_ctor@f4m_142b10360@@YAXPEAXPEBD0I_JH2H0I22HH@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
+"?hknpConstraintCollisionFilterClass_f@f4m_142b10360@@3PAEA": "?hknpConstraintCollisionFilterClass@@3VhkClass@@B",
+"?hknpConstraintCollisionFilterTypeInfo_f@f4m_142b103d0@@3PEBXEB": "?hknpConstraintCollisionFilterTypeInfo@@3VhkTypeInfo@@B",
+"?hknpConstraintCollisionFilter_Members@f4m_142b10360@@3PAEA": "?Members@hknpConstraintCollisionFilter@@2QBUhkInternalClassMember@@B",
+"?hknpConstraintCollisionFilter_ctor@f4m_141e059f0@@YAXPEAX@Z": "??0hknpConstraintCollisionFilter@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
+"?hknpConstraintCollisionFilter_ctor@f4m_141e05a20@@YAXPEAUResult@1@H@Z": "??0hknpConstraintCollisionFilter@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
+"?hknpPairCollisionFilterClass@f4m_142b10360@@3PAEA": "?hknpPairCollisionFilterClass@@3VhkClass@@B",
+"?init_hknpConstraintCollisionFilterClass@f4m_142b10360@@YAXXZ": "`dynamic initializer for 'hknpConstraintCollisionFilterClass''",
+"?init_hknpConstraintCollisionFilterTypeInfo@f4m_142b103d0@@YAXXZ": "`dynamic initializer for 'hknpConstraintCollisionFilterTypeInfo''"
+}
+}

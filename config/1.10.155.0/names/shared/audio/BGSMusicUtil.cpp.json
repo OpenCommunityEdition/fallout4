@@ -1,0 +1,18 @@
+{
+"1": {
+"?AddUninitialized@BSTArrayBase@@QEAAIAEAUIAllocatorFunctor@1@II@Z": "?AddUninitialized@BSTArrayBase@@QEAAIAEBUIAllocatorFunctor@1@II@Z",
+"?DAT_142c496c8@f4m_140832510@@3PAPEBXA": "??_7IAllocatorFunctor@BSTArrayBase@@6B@",
+"?DAT_142c49db8@f4m_140832510@@3PAPEBXA": "??_7?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@@6B@",
+"?QualifyTracks@BGSMusicUtil@f4m_140832510@@YA_NAEBV?$BSTArray@PEAVBSIMusicTrack@f4m_140832510@@@2@AEAV?$BSScrapArray@I@2@_NI@Z": "?QualifyTracks@BGSMusicUtil@@YA_NAEBV?$BSTArray@PEAVBSIMusicTrack@@VBSTArrayHeapAllocator@@@@AEAV?$BSScrapArray@I@@_NI@Z"
+},
+"2": {
+"??_7?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@f4m_140832600@@@@6B@": "??_7?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@@6B@",
+"?BSTArrayBase_InitialReserve@f4m_140832600@@YA_NPEAUBSTArrayBase@@AEBUIAllocatorFunctor@2@II@Z": "?InitialReserve@BSTArrayBase@@QEAA_NAEBUIAllocatorFunctor@1@II@Z",
+"?BSTArrayBase_ctor@f4m_140832600@@YAXPEAUBSTArrayBase@@@Z": "??0BSTArrayBase@@QEAA@XZ",
+"?BSTArrayBase_dtor@f4m_140832600@@YAXPEAUBSTArrayBase@@@Z": "??1BSTArrayBase@@IEAA@XZ",
+"?Deallocate@BSScrapArrayAllocator@f4m_140832600@@QEAAXXZ": "?Deallocate@BSScrapArrayAllocator@@QEAAXXZ",
+"?PickRandomTrack@BGSMusicUtil@f4m_140832600@@YA_NAEAIAEBV?$BSTArray@PEAVBSIMusicTrack@f4m_140832600@@VBSTArrayHeapAllocator@@@2@_NI@Z": "?PickRandomTrack@BGSMusicUtil@@YA_NAEAIAEBV?$BSTArray@PEAVBSIMusicTrack@@VBSTArrayHeapAllocator@@@@_NI@Z",
+"?QualifyTracks@BGSMusicUtil@f4m_140832600@@YA_NAEBV?$BSTArray@PEAVBSIMusicTrack@f4m_140832600@@VBSTArrayHeapAllocator@@@2@AEAV?$BSScrapArray@I@2@_NI@Z": "?QualifyTracks@BGSMusicUtil@@YA_NAEBV?$BSTArray@PEAVBSIMusicTrack@@VBSTArrayHeapAllocator@@@@AEAV?$BSScrapArray@I@@_NI@Z",
+"?UnsignedInt@BSRandom@f4m_140832600@@YAII@Z": "?UnsignedInt@BSRandom@@YAII@Z"
+}
+}

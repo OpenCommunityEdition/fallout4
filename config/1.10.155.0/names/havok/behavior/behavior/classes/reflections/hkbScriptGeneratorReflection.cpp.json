@@ -1,0 +1,26 @@
+{
+"1": {
+"??0hkbScriptGenerator@f4m_141de6dd0@@QEAA@VhkFinishLoadedObjectFlag@1@@Z": "??0hkbScriptGenerator@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
+"?DAT_142e5b430@f4m_142aff040@@3PADA": "??_C@_0BD@IOABMCGF@hkbScriptGenerator?$AA@",
+"?DAT_142e5b448@f4m_142aff040@@3PADA": "??_C@_0BE@CEEHPLMK@?$CBhkbScriptGenerator?$AA@",
+"?DAT_146568f98@f4m_142aff040@@3PEBXEB": "?hkbScriptGeneratorTypeInfo@@3VhkTypeInfo@@B+0x8",
+"?DAT_146568fa0@f4m_142aff040@@3P6AXXZEA": "?hkbScriptGeneratorTypeInfo@@3VhkTypeInfo@@B+0x10",
+"?DAT_146568fa8@f4m_142aff040@@3P6AXXZEA": "?hkbScriptGeneratorTypeInfo@@3VhkTypeInfo@@B+0x18",
+"?DAT_146568fb0@f4m_142aff040@@3PEAXEA": "?hkbScriptGeneratorTypeInfo@@3VhkTypeInfo@@B+0x20",
+"?DAT_146568fb8@f4m_142aff040@@3_KA": "?hkbScriptGeneratorTypeInfo@@3VhkTypeInfo@@B+0x28",
+"?cleanupLoadedObjecthkbScriptGenerator_f@f4m_141de6dc0@@YAXPEAUObject@1@@Z": "cleanupLoadedObjecthkbScriptGenerator",
+"?cleanupLoadedObjecthkbScriptGenerator_f@f4m_142aff040@@YAXXZ": "cleanupLoadedObjecthkbScriptGenerator",
+"?finishLoadedObjecthkbScriptGenerator_f@f4m_141de6da0@@YAXPEAX@Z": "finishLoadedObjecthkbScriptGenerator",
+"?finishLoadedObjecthkbScriptGenerator_f@f4m_142aff040@@YAXXZ": "finishLoadedObjecthkbScriptGenerator",
+"?getVtablehkbScriptGenerator@f4m_141de6dd0@@YAPEAXXZ": "getVtablehkbScriptGenerator",
+"?getVtablehkbScriptGenerator_f@f4m_142aff040@@YAPEAXXZ": "getVtablehkbScriptGenerator",
+"?hkClass_ctor@f4m_142afefd0@@YAXPEAXPEBD0I_JH2H0I22HH@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
+"?hkbGeneratorClass@f4m_142afefd0@@3PAEA": "?hkbGeneratorClass@@3VhkClass@@B",
+"?hkbScriptGeneratorClass_f@f4m_142afefd0@@3PAEA": "?hkbScriptGeneratorClass@@3VhkClass@@B",
+"?hkbScriptGeneratorTypeInfo_f@f4m_142aff040@@3PEBXEB": "?hkbScriptGeneratorTypeInfo@@3VhkTypeInfo@@B",
+"?hkbScriptGenerator_Members@f4m_142afefd0@@3PAEA": "?Members@hkbScriptGenerator@@2QBUhkInternalClassMember@@B",
+"?hkbScriptGenerator_ctor@f4m_141de6da0@@YAXPEAX@Z": "??0hkbScriptGenerator@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
+"?init_hkbScriptGeneratorClass@f4m_142afefd0@@YAXXZ": "`dynamic initializer for 'hkbScriptGeneratorClass''",
+"?init_hkbScriptGeneratorTypeInfo@f4m_142aff040@@YAXXZ": "`dynamic initializer for 'hkbScriptGeneratorTypeInfo''"
+}
+}

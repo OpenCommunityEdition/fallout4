@@ -1,0 +1,6 @@
+{
+"1": {
+"?BSCoreUtils_StackTrace_SetCaptureDepth@f4m_141b16930@@YAXI@Z": "?SetCaptureDepth@StackTrace@BSCoreUtils@@SAXI@Z",
+"?BSCoreUtils_StackTrace_uiFramesS@f4m_141b16930@@3IA": "?uiFramesS@StackTrace@BSCoreUtils@@0IA"
+}
+}

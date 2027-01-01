@@ -1,0 +1,11 @@
+{
+"1": {
+"?BSILookAtModifierSingleton_ctor@f4m_141720f70@@YAPEAUDispatchObject141720f70@1@PEAU21@@Z": "??0BSILookAtModifierSingleton@@IEAA@XZ",
+"?BSILookAtModifierSingleton_dtor@f4m_141720f90@@YAXPEAUC141720f90@1@@Z": "??1BSILookAtModifierSingleton@@MEAA@XZ",
+"?BSILookAtModifierSingleton_dtor@f4m_141720fa0@@YAXPEAXH@Z": "??1BSILookAtModifierSingleton@@MEAA@XZ",
+"?BSILookAtModifierSingleton_scalar_deleting_destructor@f4m_141720fa0@@YAPEAXPEAXH@Z": "??_EBSILookAtModifierSingleton@@MEAAPEAXI@Z",
+"?DAT_142dc26e8@f4m_141720f70@@3QBDB": "??_7BSILookAtModifierSingleton@@6B@",
+"?FreeDefaultAlignedAllocation@f4m_141720fa0@@YAXPEAX@Z": "??3@YAXPEAX@Z",
+"DAT_142dc26e8": "??_7BSILookAtModifierSingleton@@6B@"
+}
+}

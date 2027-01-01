@@ -1,0 +1,14 @@
+{
+"1": {
+"?FindCharWithFlags@WordWrapHelper@Text@Render@Scaleform@f4m_1422f6d90@@SA_NI_WI@Z": "?FindCharWithFlags@WordWrapHelper@Text@Render@Scaleform@@SA_NI_WI@Z",
+"?FindNextNonWhiteSpace@WordWrapHelper@Text@Render@Scaleform@f4m_1422f6e10@@SA_KPEB_W_K1@Z": "?FindNextNonWhiteSpace@WordWrapHelper@Text@Render@Scaleform@@SA_KPEB_W_K1@Z",
+"?FindNextNonWhiteSpace@WordWrapHelper@Text@Render@Scaleform@f4m_1422f6f30@@SA_KPEB_W_K1@Z": "?FindNextNonWhiteSpace@WordWrapHelper@Text@Render@Scaleform@@SA_KPEB_W_K1@Z",
+"?FindPrevNonWhiteSpace@WordWrapHelper@Text@Render@Scaleform@f4m_1422f6ea0@@SA_KPEB_W_K@Z": "?FindPrevNonWhiteSpace@WordWrapHelper@Text@Render@Scaleform@@SA_KPEB_W_K@Z",
+"?FindWordWrapPos@WordWrapHelper@Text@Render@Scaleform@f4m_1422f6f30@@SA_KI_KPEB_W000@Z": "?FindWordWrapPos@WordWrapHelper@Text@Render@Scaleform@@SA_KI_KPEB_W000@Z",
+"?IsLineBreakOpportunityAt@WordWrapHelper@Text@Render@Scaleform@f4m_1422f6f30@@SA_NI_W0@Z": "?IsLineBreakOpportunityAt@WordWrapHelper@Text@Render@Scaleform@@SA_NI_W0@Z",
+"?Scaleform_UnicodeSpaceBits@Scaleform@f4m_1422f6e10@@3QBGB": "?UnicodeSpaceBits@Scaleform@@3QBGB",
+"?Scaleform_UnicodeSpaceBits@Scaleform@f4m_1422f6ea0@@3QBGB": "?UnicodeSpaceBits@Scaleform@@3QBGB",
+"?Scaleform_UnicodeSpaceBits@f4m_1422f6f30@@3QBGB": "?UnicodeSpaceBits@Scaleform@@3QBGB",
+"?Text_WordWrapHelper_CharBreakInfoArray@f4m_1422f6d90@@3PAUCharBreakEntry_1422f6d90@1@A": "?CharBreakInfoArray@WordWrapHelper@Text@Render@Scaleform@@2PAUCharBreakInfo@1234@A"
+}
+}

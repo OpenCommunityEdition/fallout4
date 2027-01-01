@@ -1,0 +1,28 @@
+{
+"1": {
+"??0GameAccountAuthenticationRequest@bnet@f4m_1426c7c50@@QEAA@PEBXPEBD11AEBUCbBase_1426d9e70@2@@Z": "??0GameAccountAuthenticationRequest@bnet@@QEAA@AEBVGlobalInfo@1@PEBD1W4Platform@1@AEBV?$Callback@VSessionAuthResult@bnet@@VHttpResponseInfo@2@@1@@Z",
+"??0SessionTokenRequest@bnet@f4m_1426c7c50@@QEAA@PEBX0AEBUCbBase_1426d9e70@2@@Z": "??0SessionTokenRequest@bnet@@IEAA@AEBVGlobalInfo@1@PEBDAEBV?$Callback@VSessionAuthResult@bnet@@VHttpResponseInfo@2@@1@@Z",
+"??1Base_1426c7dd0@f4m_1426c7dd0@@UEAA@XZ": "??1BaseHttpRequest@bnet@@UEAA@XZ",
+"??1Base_1426c7e30@f4m_1426c7e30@@UEAA@XZ": "??1BaseHttpRequest@bnet@@UEAA@XZ",
+"??1HttpRequest_1426c7dd0@f4m_1426c7dd0@@UEAA@XZ": "??1GameAccountAuthenticationRequest@bnet@@UEAA@XZ",
+"??1Member_1426c7dd0@f4m_1426c7dd0@@QEAA@XZ": "??1JsonBuilder@_impl@bnet@@QEAA@XZ",
+"??1Member_1426c7e30@f4m_1426c7e30@@QEAA@XZ": "??1JsonBuilder@_impl@bnet@@QEAA@XZ",
+"??_7GameAccountAuthenticationRequest@bnet@f4m_1426c7c50@@6B@": "??_7GameAccountAuthenticationRequest@bnet@@6B@",
+"??_7HttpRequest_1426c7dd0@f4m_1426c7dd0@@6B@": "??_7?$HttpRequest@V?$Callback@VSessionAuthResult@bnet@@VHttpResponseInfo@2@@bnet@@@bnet@@6B@",
+"??_7HttpRequest_1426c7e30@f4m_1426c7e30@@6B@": "??_7?$HttpRequest@V?$Callback@VSessionAuthResult@bnet@@VHttpResponseInfo@2@@bnet@@@bnet@@6B@",
+"?BeginObject@JsonWriter@f4m_1426c7c50@@QEAAXXZ": "?ObjectBegin@JsonBuilder@_impl@bnet@@QEAAXXZ",
+"?RemapCodes8And11@f4m_1426c7c50@@YAHH@Z": "?GetUnlocalizedLanguage@bnet@@YA?AW4Language@1@W421@@Z",
+"?bnet_BaseHttpRequest_AddBEAMKey@f4m_1426c7c50@@YAXPEAVGameAccountAuthenticationRequest@bnet@1@@Z": "?AddBEAMKey@BaseHttpRequest@bnet@@QEAAXXZ",
+"?bnet_BaseHttpRequest_AddPlatform@f4m_1426c7c50@@YAXPEAVGameAccountAuthenticationRequest@bnet@1@@Z": "?AddPlatform@BaseHttpRequest@bnet@@QEAAXXZ",
+"?bnet_BaseHttpRequest_HasBNETKey@f4m_1426c7c50@@YA_NPEAVGameAccountAuthenticationRequest@bnet@1@@Z": "?HasBNETKey@BaseHttpRequest@bnet@@QEAA_NXZ",
+"?bnet_GlobalInfo_GetLanguage@f4m_1426c7c50@@YAHPEBX@Z": "?GetLanguage@GlobalInfo@bnet@@QEBA?AW4Language@2@XZ",
+"?bnet_GlobalInfo_GetProduct@f4m_1426c7c50@@YAPEADPEBX@Z": "?GetProduct@GlobalInfo@bnet@@QEBAAEBVProduct@2@XZ",
+"?bnet_LanguageEnumToString@f4m_1426c7c50@@YAPEBDH@Z": "?LanguageEnumToString@bnet@@YAPEBDW4Language@1@@Z",
+"?detail_FixedString_Append@f4m_1426c7c50@@YAXPEAUFixedString512@1@PEBD_K@Z": "?Append@?$FixedString@D$0CAA@$0A@$0A@V?$StdAllocator@D@_impl@bnet@@@_detail@_impl@bnet@@AEAAXPEBD_K@Z",
+"?impl_JsonBuilder_AddKeyValue@f4m_1426c7c50@@YAXPEAVJsonWriter@1@PEBD1@Z": "??$AddKeyValue@PEBD@JsonBuilder@_impl@bnet@@QEAAXPEBD0@Z",
+"?impl_JsonBuilder_ObjectEnd@f4m_1426c7c50@@YAXPEAVJsonWriter@1@@Z": "?ObjectEnd@JsonBuilder@_impl@bnet@@QEAAXXZ",
+"?impl_StringUtil_CodePointLength@f4m_1426c7c50@@YA_KPEBD@Z": "?CodePointLength@StringUtil@_impl@bnet@@SA_KPEBD@Z",
+"?scalar_dtor_1426c7e30@f4m_1426c7e30@@YAPEAXPEAUHttpRequest_1426c7e30@1@I@Z": "??_GGameAccountAuthenticationRequest@bnet@@UEAAPEAXI@Z",
+"op_delete": "??3@YAXPEAX@Z"
+}
+}

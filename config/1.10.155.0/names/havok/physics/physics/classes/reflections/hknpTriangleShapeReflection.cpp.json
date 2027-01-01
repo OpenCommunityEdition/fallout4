@@ -1,0 +1,25 @@
+{
+"1": {
+"??0hknpTriangleShape@f4m_141dee2e0@@QEAA@VhkFinishLoadedObjectFlag@1@@Z": "??0hknpTriangleShape@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
+"?DAT_142e6d610@f4m_142b04680@@3PADA": "??_C@_0BC@DEHPAJEL@hknpTriangleShape?$AA@",
+"?DAT_142e6d628@f4m_142b04680@@3PADA": "??_C@_0BD@HIAKPJCF@?$CBhknpTriangleShape?$AA@",
+"?DAT_14656c7c8@f4m_142b04680@@3PEBXEB": "?hknpTriangleShapeTypeInfo@@3VhkTypeInfo@@B+0x8",
+"?DAT_14656c7d0@f4m_142b04680@@3P6AXXZEA": "?hknpTriangleShapeTypeInfo@@3VhkTypeInfo@@B+0x10",
+"?DAT_14656c7d8@f4m_142b04680@@3P6AXXZEA": "?hknpTriangleShapeTypeInfo@@3VhkTypeInfo@@B+0x18",
+"?DAT_14656c7e0@f4m_142b04680@@3PEAXEA": "?hknpTriangleShapeTypeInfo@@3VhkTypeInfo@@B+0x20",
+"?DAT_14656c7e8@f4m_142b04680@@3_KA": "?hknpTriangleShapeTypeInfo@@3VhkTypeInfo@@B+0x28",
+"?cleanupLoadedObjecthknpTriangleShape_f@f4m_141dee2d0@@YAXPEAUObject@1@@Z": "cleanupLoadedObjecthknpTriangleShape",
+"?cleanupLoadedObjecthknpTriangleShape_f@f4m_142b04680@@YAXXZ": "cleanupLoadedObjecthknpTriangleShape",
+"?finishLoadedObjecthknpTriangleShape_f@f4m_141dee2b0@@YAXPEAX@Z": "finishLoadedObjecthknpTriangleShape",
+"?finishLoadedObjecthknpTriangleShape_f@f4m_142b04680@@YAXXZ": "finishLoadedObjecthknpTriangleShape",
+"?getVtablehknpTriangleShape@f4m_141dee2e0@@YAPEAXXZ": "getVtablehknpTriangleShape",
+"?getVtablehknpTriangleShape_f@f4m_142b04680@@YAPEAXXZ": "getVtablehknpTriangleShape",
+"?hkClass_ctor@f4m_142b04620@@YAXPEAXPEBD0I_JH2H2H22HI@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
+"?hknpConvexPolytopeShapeClass@f4m_142b04620@@3PAEA": "?hknpConvexPolytopeShapeClass@@3VhkClass@@B",
+"?hknpTriangleShapeClass_f@f4m_142b04620@@3PAEA": "?hknpTriangleShapeClass@@3VhkClass@@B",
+"?hknpTriangleShapeTypeInfo_f@f4m_142b04680@@3PEBXEB": "?hknpTriangleShapeTypeInfo@@3VhkTypeInfo@@B",
+"?hknpTriangleShape_ctor@f4m_141dee2b0@@YAXPEAX@Z": "??0hknpTriangleShape@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
+"?init_hknpTriangleShapeClass@f4m_142b04620@@YAXXZ": "`dynamic initializer for 'hknpTriangleShapeClass''",
+"?init_hknpTriangleShapeTypeInfo@f4m_142b04680@@YAXXZ": "`dynamic initializer for 'hknpTriangleShapeTypeInfo''"
+}
+}

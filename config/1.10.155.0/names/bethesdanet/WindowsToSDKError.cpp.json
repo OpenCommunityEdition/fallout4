@@ -1,0 +1,10 @@
+{
+"1": {
+"?bnet_WindowsToSDKError_GetError@f4m_142642c50@@YA_KI@Z": "?GetError@WindowsToSDKError@bnet@@SA?AW4BNetError@2@K@Z",
+"?bnet_WindowsToSDKError_GetError@f4m_142643170@@YAXI@Z": "?GetError@WindowsToSDKError@bnet@@SA?AW4BNetError@2@K@Z",
+"?bnet_WindowsToSDKError_GetLastError@f4m_142643170@@YAXXZ": "?GetLastError@WindowsToSDKError@bnet@@SA?AW4BNetError@2@XZ",
+"?bnet_WindowsToSDKError_GetLastWSAError@f4m_142643190@@YAHXZ": "?GetLastWSAError@WindowsToSDKError@bnet@@SA?AW4BNetError@2@XZ",
+"?bnet_WindowsToSDKError_GetWSAError@f4m_142643190@@YAHH@Z": "?GetWSAError@WindowsToSDKError@bnet@@SA?AW4BNetError@2@H@Z",
+"__ImageBase": "_sub_140000000"
+}
+}

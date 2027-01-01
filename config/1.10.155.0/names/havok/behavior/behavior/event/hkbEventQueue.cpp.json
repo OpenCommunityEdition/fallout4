@@ -1,0 +1,8 @@
+{
+"1": {
+"?contains@hkbEventQueue@f4m_141889e30@@QEAA_NVhkbEvent@2@@Z": "?contains@hkbEventQueue@@QEAA_NVhkbEvent@@@Z",
+"?enqueueAll@hkbEventQueue@f4m_141889cf0@@QEAAXAEAV12@@Z": "?enqueueAll@hkbEventQueue@@QEAAXAEAV1@@Z",
+"?setCapacity@?$hkQueue@VhkbEvent@f4m_141889cf0@@@f4m_141889cf0@@QEAAXH@Z": "?setCapacity@?$hkQueue@VhkbEvent@@@@QEAAXH@Z",
+"?setCapacity@?$hkQueue@VhkbEvent@f4m_141889e30@@@f4m_141889e30@@QEAAXH@Z": "?setCapacity@?$hkQueue@VhkbEvent@@@@QEAAXH@Z"
+}
+}

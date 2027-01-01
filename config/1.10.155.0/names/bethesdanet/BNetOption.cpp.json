@@ -1,0 +1,24 @@
+{
+"1": {
+"??0Base@bnet_Allocator_ctor@f4m_1425ae1f0@@QEAA@_K0I@Z": "??0Allocator@bnet@@QEAA@AEBV01@@Z",
+"??0FUN_1425ae2f0_Client@f4m_1425ae2f0@@QEAA@XZ": "??0BNetOption@bnet@@QEAA@XZ",
+"??0Object_1425ae1f0@f4m_1425ae1f0@@QEAA@_K0IE@Z": "??0BNetOption@bnet@@QEAA@AEBVAllocator@1@P6AXW4LoggerSeverity@1@W4LoggerChannel@1@PEBD@ZI_N@Z",
+"?DAT_1438b0ad8@f4m_1425ae1f0@@3_JA": "data_1438b0ad8",
+"?DAT_1438b0ad8@f4m_1425ae2f0@@3_JA": "data_1438b0ad8",
+"?bitset_reference_op_convert@Reference_1425ae4a0@f4m_1425ae4a0@@QEBA_NXZ": "??Breference@?$bitset@$0BE@@std@@QEBA_NXZ",
+"?bnet_Allocator_ctor_2@f4m_1425ae2f0@@YAXPEAX@Z": "??0Allocator@bnet@@QEAA@XZ",
+"?bnet_BNetOption_IsAnySystemEnabled@FlagSet20@f4m_1425ae510@@QEAA_NXZ": "?IsAnySystemEnabled@BNetOption@bnet@@QEBA_NXZ",
+"?bnet_BNetOption_IsSystemEnabled@Object_1425ae590@f4m_1425ae590@@QEBA_NH@Z": "?IsSystemEnabled@BNetOption@bnet@@QEBA_NW4BNetServer@2@@Z",
+"?bnet_BNetOption_SetJobThreadCount@f4m_1425ae610@@YAPEAUInlineBufferPair@1@PEAU21@I@Z": "?SetJobThreadCount@BNetOption@bnet@@QEAAAEAV12@I@Z",
+"?bnet_BNetOption_UpdateArraySizes@FUN_1425ae2f0_Client@f4m_1425ae2f0@@QEAAXXZ": "?UpdateArraySizes@BNetOption@bnet@@AEAAXXZ",
+"?bnet_BNetOption_UpdateArraySizes@f4m_1425ae1f0@@YAXPEAX@Z": "?UpdateArraySizes@BNetOption@bnet@@AEAAXXZ",
+"?bnet_BNetOption_UpdateArraySizes@f4m_1425ae610@@YAXPEAUInlineBufferPair@1@@Z": "?UpdateArraySizes@BNetOption@bnet@@AEAAXXZ",
+"?bnet_DefaultAssertHandler@f4m_1425ae1f0@@YAXXZ": "?DefaultAssertHandler@bnet@@YA_NPEBD00H@Z",
+"?bnet_DefaultAssertHandler@f4m_1425ae2f0@@YAXPEBDH00@Z": "?DefaultAssertHandler@bnet@@YA_NPEBD00H@Z",
+"?bnet_GetDefaultPlatform@f4m_1425ae1f0@@YAIXZ": "?GetDefaultPlatform@bnet@@YA?AW4Platform@1@XZ",
+"?bnet_GetDefaultPlatform@f4m_1425ae2f0@@YAHXZ": "?GetDefaultPlatform@bnet@@YA?AW4Platform@1@XZ",
+"?std_bitset_Xran@f4m_1425ae8f0@@YAXXZ": "?_Xran@?$bitset@$0BE@@std@@AEBAXXZ",
+"?std_bitset_set@Bitset20@f4m_1425aea90@@QEAAAEAU12@_K_N@Z": "?set@?$bitset@$0BE@@std@@QEAAAEAV12@_K_N@Z",
+"?test@bitset20@f4m_1425ae440@@QEBA_N_K@Z": "??A?$bitset@$0BE@@std@@QEBA_N_K@Z"
+}
+}

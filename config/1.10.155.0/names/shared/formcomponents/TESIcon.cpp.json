@@ -1,0 +1,14 @@
+{
+"1": {
+"?DAT_142c59b68@f4m_14015aed0@@3DA": "??_7TESIcon@@6B@",
+"?DAT_1438cc980@f4m_14015af10@@3EA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
+"?DAT_1438cce00@f4m_14015af10@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
+"?GetIconDefaultPath@f4m_14015af00@@YAPEBDPEBVTESIcon@1@@Z": "?GetDefaultPath@TESIcon@@UEBAPEBDXZ",
+"?MemoryManager_Deallocate@f4m_14015af10@@YAXPEAX0I@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
+"?MemoryManager_UpdateInitState@f4m_14015af10@@YAXPEAXPEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
+"?TESIcon_ctor@f4m_14015aed0@@YAPEAUVtableObject@1@PEAU21@@Z": "??0TESIcon@@QEAA@XZ",
+"?TESIcon_scalar_deleting_destructor@f4m_14015af10@@YAPEAXPEAXI@Z": "??_ETESIcon@@UEAAPEAXI@Z",
+"?TESTexture_ctor@f4m_14015aed0@@YAXPEAUVtableObject@1@@Z": "??0TESTexture@@QEAA@XZ",
+"?TESTexture_dtor@f4m_14015af10@@YAXPEAX@Z": "??1TESTexture@@UEAA@XZ"
+}
+}

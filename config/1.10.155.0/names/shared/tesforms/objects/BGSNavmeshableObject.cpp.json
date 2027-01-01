@@ -1,0 +1,24 @@
+{
+"1": {
+"?BGSNavmeshableObject_GetAsNavmeshableObject@f4m_1402f7880@@YAPEAUComponent1402f7880@1@PEAUForm1402f7880@1@@Z": "?GetAsNavmeshableObject@BGSNavmeshableObject@@SAPEAV1@PEAVTESBoundObject@@@Z",
+"?BGSNavmeshableObject_GetEmbeddedNavmesh@f4m_1402f78f0@@YAXPEAPEAURefCounted@1@0@Z": "?GetEmbeddedNavmesh@BGSNavmeshableObject@@QEBAXAEAV?$BSTSmartPointer@VNavMesh@@UBSTSmartPointerIntrusiveRefCount@@@@@Z",
+"?BGSNavmeshableObject_HasEmbeddedNavmesh@f4m_1402f7930@@YA_NPEBQEAX@Z": "?HasEmbeddedNavmesh@BGSNavmeshableObject@@QEBA_NXZ",
+"?BGSNavmeshableObject_SetEmbeddedNavmesh@ObjectRef@f4m_1402f78b0@@QEAAXAEBU12@@Z": "?SetEmbeddedNavmesh@BGSNavmeshableObject@@QEAAXAEAV?$BSTSmartPointer@VNavMesh@@UBSTSmartPointerIntrusiveRefCount@@@@@Z",
+"?BSTSmartPointer_op_assign@f4m_1402f7a90@@YAPEAURefHandle@1@PEAU21@PEAPEAURefCountedObject@1@@Z": "??4?$BSTSmartPointer@VNavMesh@@UBSTSmartPointerIntrusiveRefCount@@@@QEAAAEBV0@AEBV0@@Z"
+},
+"2": {
+"??0AutoScrapBuffer@MemoryManager@f4m_1402f7940@@QEAA@_K0@Z": "??0AutoScrapBuffer@MemoryManager@@QEAA@_K0@Z",
+"??0NavMesh@f4m_1402f7940@@QEAA@XZ": "??0NavMesh@@QEAA@XZ",
+"??1AutoScrapBuffer@MemoryManager@f4m_1402f7940@@QEAA@XZ": "??1AutoScrapBuffer@MemoryManager@@QEAA@XZ",
+"??_7BSPathingStreamRead@f4m_1402f7940@@6B@": "??_7BSPathingStreamRead@@6B@",
+"??_7PathingStreamMasterFileRead@f4m_1402f7940@@6B@": "??_7PathingStreamMasterFileRead@@6B@",
+"?Allocate@MemoryManager@f4m_1402f7940@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
+"?DAT_1438cc980@f4m_1402f7940@@3VMemoryManager@1@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
+"?DAT_1438cce00@f4m_1402f7940@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
+"?GetChunkData@TESFile@f4m_1402f7940@@QEAA_NPEAXI@Z": "?GetChunkData@TESFile@@QEAA_NPEAXI@Z",
+"?GetTESChunk@TESFile@f4m_1402f7940@@QEAA?AW4CHUNK_ID@2@XZ": "?GetTESChunk@TESFile@@QEAA?AW4CHUNK_ID@@XZ",
+"?LoadEmbeddedNavmesh@BGSNavmeshableObject@f4m_1402f7940@@QEAAXPEAVTESFile@2@@Z": "?LoadEmbeddedNavmesh@BGSNavmeshableObject@@QEAAXPEAVTESFile@@@Z",
+"?Read@BSNavmesh@f4m_1402f7940@@QEAAXAEAVBSPathingStreamRead@2@@Z": "?Read@BSNavmesh@@QEAAXAEAVBSPathingStreamRead@@@Z",
+"?UpdateInitState@MemoryManager@f4m_1402f7940@@KAXPEADPEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z"
+}
+}

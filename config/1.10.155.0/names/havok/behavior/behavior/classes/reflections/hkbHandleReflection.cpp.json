@@ -1,0 +1,28 @@
+{
+"1": {
+"??2hkbHandle@f4m_141de4810@@SAPEAX_KPEAX@Z": "??2hkbHandle@@SAPEAX_KPEAX@Z",
+"?DAT_142dcc548@f4m_141de47c0@@3EA": "??_7hkbHandle@@6B@",
+"?DAT_142dcc548@f4m_141de47f0@@3PAEA": "??_7hkbHandle@@6B@",
+"?DAT_142dcc548@f4m_141de4800@@3PAEA": "??_7hkbHandle@@6B@",
+"?DAT_146567bc8@f4m_142afd110@@3PEBDEB": "?hkbHandleTypeInfo@@3VhkTypeInfo@@B+0x8",
+"?DAT_146567bd0@f4m_142afd110@@3PEAXEA": "?hkbHandleTypeInfo@@3VhkTypeInfo@@B+0x10",
+"?DAT_146567bd8@f4m_142afd110@@3PEAXEA": "?hkbHandleTypeInfo@@3VhkTypeInfo@@B+0x18",
+"?DAT_146567be0@f4m_142afd110@@3PEAXEA": "?hkbHandleTypeInfo@@3VhkTypeInfo@@B+0x20",
+"?DAT_146567be8@f4m_142afd110@@3_KA": "?hkbHandleTypeInfo@@3VhkTypeInfo@@B+0x28",
+"?cleanupLoadedObjecthkbHandle_f@f4m_141de47e0@@YAXPEAUObject@1@@Z": "cleanupLoadedObjecthkbHandle",
+"?cleanupLoadedObjecthkbHandle_f@f4m_142afd110@@YAXPEAX@Z": "cleanupLoadedObjecthkbHandle",
+"?finishLoadedObjecthkbHandle_f@f4m_141de47c0@@YAXPEAX@Z": "finishLoadedObjecthkbHandle",
+"?finishLoadedObjecthkbHandle_f@f4m_142afd110@@YAXPEAX@Z": "finishLoadedObjecthkbHandle",
+"?getVtablehkbHandle_f@f4m_141de47f0@@YAPEAXXZ": "getVtablehkbHandle",
+"?getVtablehkbHandle_f@f4m_142afd110@@YAPEAXXZ": "getVtablehkbHandle",
+"?hkClass_ctor@f4m_142afd0a0@@YAXPEAXPEBD0I_JH2H0I02HI@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
+"?hkReferencedObjectClass_f@f4m_142afd0a0@@3PAEA": "?hkReferencedObjectClass@@3VhkClass@@B",
+"?hkbHandleClass_Members@f4m_142afd0a0@@3PAEA": "hkbHandleClass_Members",
+"?hkbHandleClass_f@f4m_142afd0a0@@3PAEA": "?hkbHandleClass@@3VhkClass@@B",
+"?hkbHandleTypeInfo_f@f4m_142afd110@@3PEBDEB": "?hkbHandleTypeInfo@@3VhkTypeInfo@@B",
+"?hkbHandle_Default@f4m_142afd0a0@@3PAEA": "hkbHandle_Default",
+"?hkbHandle_ctor@f4m_141de4800@@YAPEAUObject@1@PEAU21@@Z": "??0hkbHandle@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
+"?init_hkbHandleClass@f4m_142afd0a0@@YAXXZ": "`dynamic initializer for 'hkbHandleClass''",
+"?init_hkbHandleTypeInfo@f4m_142afd110@@YAXXZ": "`dynamic initializer for 'hkbHandleTypeInfo''"
+}
+}

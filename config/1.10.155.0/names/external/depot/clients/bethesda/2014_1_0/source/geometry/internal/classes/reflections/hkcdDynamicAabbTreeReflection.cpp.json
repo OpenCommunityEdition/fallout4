@@ -1,0 +1,24 @@
+{
+"1": {
+"??0hkcdDynamicAabbTree@f4m_141dea100@@QEAA@VhkFinishLoadedObjectFlag@1@@Z": "??0hkcdDynamicAabbTree@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
+"?DAT_14656b078@f4m_142b02040@@3PEBDEB": "?hkcdDynamicAabbTreeTypeInfo@@3VhkTypeInfo@@B+0x8",
+"?DAT_14656b080@f4m_142b02040@@3PEAXEA": "?hkcdDynamicAabbTreeTypeInfo@@3VhkTypeInfo@@B+0x10",
+"?DAT_14656b088@f4m_142b02040@@3PEAXEA": "?hkcdDynamicAabbTreeTypeInfo@@3VhkTypeInfo@@B+0x18",
+"?DAT_14656b090@f4m_142b02040@@3PEAXEA": "?hkcdDynamicAabbTreeTypeInfo@@3VhkTypeInfo@@B+0x20",
+"?DAT_14656b098@f4m_142b02040@@3_KA": "?hkcdDynamicAabbTreeTypeInfo@@3VhkTypeInfo@@B+0x28",
+"?cleanupLoadedObjecthkcdDynamicAabbTree_f@f4m_141dea0f0@@YAXPEAUObject@1@@Z": "cleanupLoadedObjecthkcdDynamicAabbTree",
+"?cleanupLoadedObjecthkcdDynamicAabbTree_f@f4m_142b02040@@YAXPEAX@Z": "cleanupLoadedObjecthkcdDynamicAabbTree",
+"?finishLoadedObjecthkcdDynamicAabbTree_f@f4m_141dea0d0@@YAXPEAX@Z": "finishLoadedObjecthkcdDynamicAabbTree",
+"?finishLoadedObjecthkcdDynamicAabbTree_f@f4m_142b02040@@YAXPEAX@Z": "finishLoadedObjecthkcdDynamicAabbTree",
+"?getVtablehkcdDynamicAabbTree@f4m_141dea100@@YAPEAXXZ": "getVtablehkcdDynamicAabbTree",
+"?getVtablehkcdDynamicAabbTree_f@f4m_142b02040@@YAPEAXXZ": "getVtablehkcdDynamicAabbTree",
+"?hkClass_ctor@f4m_142b01fd0@@YAPEAUhkClass@1@PEAU21@PEBDPEBU21@HPEAPEBU21@HPEBUhkClassEnum@1@HPEBUhkClassMember@1@HPEBXPEBUhkCustomAttributes@1@II@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
+"?hkReferencedObjectClass_f@f4m_142b01fd0@@3UhkClass@1@A": "?hkReferencedObjectClass@@3VhkClass@@B",
+"?hkcdDynamicAabbTreeClass_f@f4m_142b01fd0@@3UhkClass@1@A": "?hkcdDynamicAabbTreeClass@@3VhkClass@@B",
+"?hkcdDynamicAabbTreeTypeInfo_f@f4m_142b02040@@3PEBDEB": "?hkcdDynamicAabbTreeTypeInfo@@3VhkTypeInfo@@B",
+"?hkcdDynamicAabbTree_Members@f4m_142b01fd0@@3UhkClassMember@1@A": "?Members@hkcdDynamicAabbTree@@2QBUhkInternalClassMember@@B",
+"?hkcdDynamicAabbTree_ctor@f4m_141dea0d0@@YAXPEAX@Z": "??0hkcdDynamicAabbTree@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
+"?init_hkcdDynamicAabbTreeClass@f4m_142b01fd0@@YAXXZ": "`dynamic initializer for 'hkcdDynamicAabbTreeClass''",
+"?init_hkcdDynamicAabbTreeTypeInfo@f4m_142b02040@@YAXXZ": "`dynamic initializer for 'hkcdDynamicAabbTreeTypeInfo''"
+}
+}

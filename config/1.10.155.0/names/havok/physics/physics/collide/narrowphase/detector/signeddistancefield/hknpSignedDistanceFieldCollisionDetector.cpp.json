@@ -1,0 +1,30 @@
+{
+"1": {
+"?DAT_143828470@f4m_141788d70@@3VhkVector4f@@B": "?g_vectorfConstants@@3QBT__m128@@B+0x20",
+"?fireManifoldDestroyed@hknpManifoldCollisionCache@f4m_141788aa0@@QEAAXAEBVhknpSimulationThreadContext@2@AEBVhknpModifierSharedData@2@AEBUhknpCdBodyBase@2@2W4Enum@hknpCollisionCacheDestructReason@2@@Z": "?fireManifoldDestroyed@hknpManifoldCollisionCache@@QEAAXAEBVhknpSimulationThreadContext@@AEBVhknpModifierSharedData@@AEBUhknpCdBodyBase@@2W4Enum@hknpCollisionCacheDestructReason@@@Z",
+"?freeAndAdvanceToNewBlock@Consumer@hkBlockStreamBase@f4m_141788aa0@@IEAAPEBXXZ": "?freeAndAdvanceToNewBlock@Consumer@hkBlockStreamBase@@IEAAPEBXXZ",
+"?readContactPointCache@hknpCachedVertexReader@f4m_141788aa0@@QEAAXAEBVhknpSimulationThreadContext@2@AEBVhknpModifierSharedData@2@PEIAUhknpCdBody@2@2GGAEAVhkSimdFloat32@@33@Z": "?readContactPointCache@hknpCachedVertexReader@@QEAAXAEBVhknpSimulationThreadContext@@AEBVhknpModifierSharedData@@PEIAUhknpCdBody@@2GGAEAVhkSimdFloat32@@33@Z",
+"?setNumContactPoints@hknpManifoldCollisionCache@f4m_141788d70@@QEAAXH_N@Z": "?setNumContactPoints@hknpManifoldCollisionCache@@QEAAXH_N@Z"
+},
+"2": {
+"?consumeRemaining@hknpCachedVertexReader@f4m_141788830@@QEAAXAEBVhknpSimulationThreadContext@2@AEBVhknpModifierSharedData@2@PEIAUhknpCdBody@2@2G@Z": "?consumeRemaining@hknpCachedVertexReader@@QEAAXAEBVhknpSimulationThreadContext@@AEBVhknpModifierSharedData@@PEIAUhknpCdBody@@2G@Z",
+"?fireManifoldDestroyed@hknpManifoldCollisionCache@f4m_141788830@@QEAAXAEBVhknpSimulationThreadContext@2@AEBVhknpModifierSharedData@2@AEBUhknpCdBodyBase@2@2W4Enum@hknpCollisionCacheDestructReason@2@@Z": "?fireManifoldDestroyed@hknpManifoldCollisionCache@@QEAAXAEBVhknpSimulationThreadContext@@AEBVhknpModifierSharedData@@AEBUhknpCdBodyBase@@2W4Enum@hknpCollisionCacheDestructReason@@@Z",
+"?freeAndAdvanceToNewBlock@Consumer@hkBlockStreamBase@f4m_141788830@@IEAAPEBXXZ": "?freeAndAdvanceToNewBlock@Consumer@hkBlockStreamBase@@IEAAPEBXXZ"
+},
+"3": {
+"?buildSdfJacobians_f@f4m_141787460@@YAXAEBVhknpSimulationThreadContext@1@AEBVhknpInternalCollideSharedData@1@AEBUhknpCdBody@1@2PEAVReader@hkBlockStreamBase@1@PEAVConsumer@61@PEAVhknpCollisionCacheWriter@1@PEAUhknpCsContactJacInjector@1@@Z": "buildSdfJacobians",
+"?clear@Stream@hkBlockStreamBase@f4m_141787460@@QEAAXPEIAVhkThreadLocalBlockStreamAllocator@3@@Z": "?clear@Stream@hkBlockStreamBase@@QEAAXPEIAVhkThreadLocalBlockStreamAllocator@@@Z",
+"?collideWithChildren@hknpSignedDistanceFieldCollisionDetector@f4m_141787460@@UEAAXAEBVhknpSimulationThreadContext@2@AEBVhknpInternalCollideSharedData@2@PEIAUhknpCdBody@2@PEBVhknpShape@2@23PEAUhknpCompositeCollisionCache@2@PEAVhknpCollisionCacheStream@2@5PEAVhknpCollisionCacheWriter@2@PEIAUhknpJacobianConsumer@2@PEIAUhknpCsContactJacInjector@2@PEIAVhknpCollideTimers@2@@Z": "?collideWithChildren@hknpSignedDistanceFieldCollisionDetector@@UEAAXAEBVhknpSimulationThreadContext@@AEBVhknpInternalCollideSharedData@@PEIAUhknpCdBody@@PEBVhknpShape@@23PEAUhknpCompositeCollisionCache@@PEAVhknpCollisionCacheStream@@5PEAVhknpCollisionCacheWriter@@PEIAUhknpJacobianConsumer@@PEIAUhknpCsContactJacInjector@@PEIAVhknpCollideTimers@@@Z",
+"?finalize@Writer@hkBlockStreamBase@f4m_141787460@@QEAAXXZ": "?finalize@Writer@hkBlockStreamBase@@QEAAXXZ",
+"?initBlockStream@Stream@hkBlockStreamBase@f4m_141787460@@QEAAXPEAVhkThreadLocalBlockStreamAllocator@3@_N@Z": "?initBlockStream@Stream@hkBlockStreamBase@@QEAAXPEAVhkThreadLocalBlockStreamAllocator@@_N@Z",
+"?setToRange@Consumer@hkBlockStreamBase@f4m_141787460@@QEAAXPEAVhkThreadLocalBlockStreamAllocator@3@PEAVStream@23@1PEBVRange@23@@Z": "?setToRange@Consumer@hkBlockStreamBase@@QEAAXPEAVhkThreadLocalBlockStreamAllocator@@PEAVStream@2@1PEBVRange@2@@Z",
+"?setToStartOfStream@Reader@hkBlockStreamBase@f4m_141787460@@QEAAXPEBVStream@23@@Z": "?setToStartOfStream@Reader@hkBlockStreamBase@@QEAAXPEBVStream@2@@Z",
+"?setToStartOfStream@Writer@hkBlockStreamBase@f4m_141787460@@QEAAXPEAVhkThreadLocalBlockStreamAllocator@3@PEAVStream@23@@Z": "?setToStartOfStream@Writer@hkBlockStreamBase@@QEAAXPEAVhkThreadLocalBlockStreamAllocator@@PEAVStream@2@@Z",
+"DAT_143828610": "?g_vectorfConstants@@3QBT__m128@@B+0x1c0"
+},
+"4": {
+"?buildSdfJacobians@@YAXAEBVhknpSimulationThreadContext@@AEBVhknpModifierSharedData@@PEIAUhknpCdBody@@2PEAVReader@?$hkBlockStream@USdfContactPoint@@@@PEAVhknpCollisionCacheConsumer@@PEIAVhknpCollisionCacheWriter@@PEAUhknpCsContactJacInjector@@@Z": "buildSdfJacobians",
+"?g_vectorfConstants_f@@3QBT__m128@@B": "?g_vectorfConstants@@3QBT__m128@@B",
+"?hknpShapeKeyPath_usedBitsMaskTable@@3IB": "?hknpShapeKeyPath_usedBitsMaskTable@@3QBIB"
+}
+}

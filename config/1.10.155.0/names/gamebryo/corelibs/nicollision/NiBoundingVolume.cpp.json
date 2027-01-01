@@ -1,0 +1,24 @@
+{
+"1": {
+"?FindTriIntersect@NiBoundingVolume@f4m_141bf3850@@SA_NMAEBV12@AEBVNiPoint3@2@1111AEAMAEAV32@_N33@Z": "?FindTriIntersect@NiBoundingVolume@@SA_NMAEBV1@AEBVNiPoint3@@1111AEAMAEAV2@_N33@Z",
+"?NiBinaryStreamLoadEnum_f@f4m_141bf3930@@YAXPEAUStream@1@PEAX@Z": "??$NiBinaryStreamLoadEnum@H@@YAXAEAVNiBinaryStream@@PEAH@Z",
+"?NiBoundingVolume_ConvertToSphereBV_Fast@f4m_141bf38d0@@YAXPEAUEvent_141bf38d0@1@@Z": "?ConvertToSphereBV_Fast@NiBoundingVolume@@SAPEAV1@AEBVNiBound@@@Z",
+"?NiBoundingVolume_ConvertToSphereBV_Safe@f4m_141bf38f0@@YAXPEAUEvent_141bf38f0@1@@Z": "?ConvertToSphereBV_Safe@NiBoundingVolume@@SAPEAV1@AEBVNiBound@@@Z",
+"?NiBoundingVolume_CreateFromStream@NiStream@f4m_141bf3500@@QEAAPEAVNiObject@2@XZ": "?CreateFromStream@NiBoundingVolume@@SAPEAV1@AEAVNiStream@@@Z",
+"?NiBoundingVolume_FindIntersect@f4m_141bf3690@@YAXMPEAUOperand_141bf3690@1@PEAX0111E11@Z": "?FindIntersect@NiBoundingVolume@@SA_NMAEBV1@AEBVNiPoint3@@01AEAMAEAV2@_N33@Z",
+"?NiBoundingVolume_LoadBinary@f4m_141bf3570@@YAXPEAVNiBoundingVolume@1@@Z": "?LoadBinary@NiBoundingVolume@@UEAAXAEAVNiStream@@@Z",
+"?NiBoundingVolume_SaveBinary@NiBoundingVolume@f4m_141bf3580@@QEAAXAEAVNiStream@2@@Z": "?SaveBinary@NiBoundingVolume@@UEAAXAEAVNiStream@@@Z",
+"?NiBoundingVolume_ms_apfnLoaders@f4m_141bf3500@@3PAP6APEAVNiObject@1@PEAVNiStream@1@@ZA": "?ms_apfnLoaders@NiBoundingVolume@@1PAP6APEAV1@AEAVNiStream@@@ZA",
+"?NiBoundingVolume_ms_pfnConvertToSphereBV_Fast@f4m_141bf38d0@@3P6AXMPEAUEvent_141bf38d0@1@@ZEA": "?ms_pfnConvertToSphereBV_Fast@NiBoundingVolume@@1P6APEAV1@MAEBVNiPoint3@@@ZEA",
+"?NiBoundingVolume_ms_pfnConvertToSphereBV_Safe@f4m_141bf38f0@@3P6AXMPEAUEvent_141bf38f0@1@@ZEA": "?ms_pfnConvertToSphereBV_Safe@NiBoundingVolume@@1P6APEAV1@MAEBVNiPoint3@@@ZEA",
+"?NiBoundingVolume_ms_pfnFindFuncTable@f4m_141bf3690@@3PEAP6AXMPEAUOperand_141bf3690@1@PEAX0111E11@ZEA": "?ms_pfnFindFuncTable@NiBoundingVolume@@1PEAP6A_NMAEBV1@AEBVNiPoint3@@01AEAMAEAV2@_N33@ZEA",
+"?NiBoundingVolume_ms_pfnTestFuncTable@f4m_141bf35c0@@3PEAP6A_NMAEBVNiBoundingVolume@1@AEBVNiPoint3@@01@ZEA": "?ms_pfnTestFuncTable@NiBoundingVolume@@1PEAP6A_NMAEBV1@AEBVNiPoint3@@01@ZEA",
+"?NiBoundingVolume_ms_pfnTriFindFuncTable@f4m_141bf3850@@3PEAP6A_NMAEBVNiBoundingVolume@1@AEBVNiPoint3@1@1111AEAMAEAV31@_N33@ZEA": "?ms_pfnTriFindFuncTable@NiBoundingVolume@@1PEAP6A_NMAEBV1@AEBVNiPoint3@@1111AEAMAEAV2@_N33@ZEA",
+"?NiBoundingVolume_ms_pfnTriTestFuncTable@f4m_141bf37f0@@3PEAP6A_NMAEBVNiBoundingVolume@1@AEBVNiPoint3@1@1111@ZEA": "?ms_pfnTriTestFuncTable@NiBoundingVolume@@1PEAP6A_NMAEBV1@AEBVNiPoint3@@1111@ZEA",
+"?NiStreamLoadEnum_f@Reader@f4m_141bf3950@@QEAAXPEAX@Z": "??$NiStreamLoadEnum@H@@YAXAEAVNiStream@@AEAH@Z",
+"?TestIntersect@NiBoundingVolume@f4m_141bf35c0@@SA_NMAEBV12@AEBVNiPoint3@@01@Z": "?TestIntersect@NiBoundingVolume@@SA_NMAEBV1@AEBVNiPoint3@@01@Z",
+"?TestTriIntersect@NiBoundingVolume@f4m_141bf37f0@@SA_NMAEBV12@AEBVNiPoint3@2@1111@Z": "?TestTriIntersect@NiBoundingVolume@@SA_NMAEBV1@AEBVNiPoint3@@1111@Z",
+"NiBoundingVolume_ConvertToBoxBV": "?ConvertToBoxBV@NiBoundingVolume@@SAPEAV1@GPEBVNiPoint3@@@Z",
+"NiBoundingVolume_ms_pfnConvertToBoxBV": "?ms_pfnConvertToBoxBV@NiBoundingVolume@@1P6APEAV1@GPEBVNiPoint3@@@ZEA"
+}
+}

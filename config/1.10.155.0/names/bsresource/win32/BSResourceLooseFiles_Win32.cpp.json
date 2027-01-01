@@ -1,0 +1,8 @@
+{
+"1": {
+"?BSResource_LooseFileLocation_DirectoryExists@f4m_141b8f590@@YA_NPEBD@Z": "?DirectoryExists@LooseFileLocation@BSResource@@KA_NPEBD@Z",
+"BSFixedString_QString": "?QString@BSFixedString@@QEBAPEBDXZ",
+"BSResource_LooseFileLocation_FileExists": "?FileExists@LooseFileLocation@BSResource@@KA_NPEBDAEAI@Z",
+"BSResource_LooseFileLocation_GetLocationFreeSpace": "?GetLocationFreeSpace@LooseFileLocation@BSResource@@QEBA_NAEA_K@Z"
+}
+}

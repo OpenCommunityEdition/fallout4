@@ -1,0 +1,11 @@
+{
+"1": {
+"?hclOperator_getOperatorTempMemorySize@f4m_141f7e900@@YAHPEBVhclOperator@1@@Z": "?_getOperatorTempMemorySize@hclOperator@@UEBAIPEBVhclClothInstance@@@Z",
+"?hclOperator_getStepTempMemorySize@f4m_141f7e8e0@@YAHPEBVhclOperator@1@@Z": "?_getStepTempMemorySize@hclOperator@@UEBAIPEBVhclWorld@@PEBVhclClothInstance@@@Z",
+"?hclOperator_notifyPreExecution@f4m_141f7e8d0@@YAXPEAVhclOperator@1@@Z": "?notifyPreExecution@hclOperator@@UEBAXAEBVhclOperatorExecutionData@@@Z",
+"?hclOperator_prepareOperatorTempMemory@f4m_141f7e910@@YAHPEBVhclOperator@1@@Z": "?_prepareOperatorTempMemory@hclOperator@@UEBAIPEBVhclClothInstance@@PEAX@Z",
+"?hclOperator_prepareStepTempMemory@f4m_141f7e8f0@@YAHPEBVhclOperator@1@@Z": "?_prepareStepTempMemory@hclOperator@@UEBAIPEBVhclWorld@@PEBVhclClothInstance@@PEAX@Z",
+"?hclOperator_spuElfsSupported@f4m_141f7e8c0@@YAHPEBVhclOperator@1@@Z": "?spuElfsSupported@hclOperator@@UEBAIXZ",
+"?hclOperator_spuSupported@Object_141f7e8b0@f4m_141f7e8b0@@QEAA?AUResult_141f7e8b0@2@XZ": "?spuSupported@hclOperator@@UEBA?AVhkBool@@PEBVhclClothInstance@@@Z"
+}
+}

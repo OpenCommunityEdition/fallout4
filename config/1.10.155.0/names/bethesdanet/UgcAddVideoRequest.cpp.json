@@ -1,0 +1,31 @@
+{
+"1": {
+"??0UgcAddVideoRequest@bnet@f4m_142628ef0@@QEAA@PEAX0000@Z": "??0UgcAddVideoRequest@bnet@@QEAA@AEBVUser@1@AEBVGlobalInfo@1@PEBD2AEBV?$Callback@Uvoid_t@bnet_std@@VHttpResponseInfo@bnet@@@1@@Z",
+"??0UgcRequestBase_FUN_14260aed0@bnet@f4m_142628ef0@@QEAA@HPEAXPEBDH0_N@Z": "??0?$HttpRequest@V?$Callback@Uvoid_t@bnet_std@@VHttpResponseInfo@bnet@@@bnet@@@bnet@@QEAA@W4BNetServer@1@AEBVGlobalInfo@1@PEBDW4HttpMethod@1@AEBV?$Callback@Uvoid_t@bnet_std@@VHttpResponseInfo@bnet@@@1@_N@Z",
+"??1Base_142628fe0@f4m_142628fe0@@UEAA@XZ": "??1BaseHttpRequest@bnet@@UEAA@XZ",
+"??1Base_142629040@f4m_142629040@@UEAA@XZ": "??1BaseHttpRequest@bnet@@UEAA@XZ",
+"??1HttpRequest_142628fe0@f4m_142628fe0@@UEAA@XZ": "??1UgcAddVideoRequest@bnet@@UEAA@XZ",
+"??1Member_142628fe0@f4m_142628fe0@@QEAA@XZ": "??1JsonBuilder@_impl@bnet@@QEAA@XZ",
+"??1Member_142629040@f4m_142629040@@QEAA@XZ": "??1JsonBuilder@_impl@bnet@@QEAA@XZ",
+"??1UgcRequestBase_FUN_14260aed0@bnet@f4m_142628ef0@@UEAA@XZ": "??0?$HttpRequest@V?$Callback@Uvoid_t@bnet_std@@VHttpResponseInfo@bnet@@@bnet@@@bnet@@QEAA@W4BNetServer@1@AEBVGlobalInfo@1@PEBDW4HttpMethod@1@AEBV?$Callback@Uvoid_t@bnet_std@@VHttpResponseInfo@bnet@@@1@_N@Z",
+"??_7HttpRequest_142628fe0@f4m_142628fe0@@6B@": "??_7?$HttpRequest@V?$Callback@Uvoid_t@bnet_std@@VHttpResponseInfo@bnet@@@bnet@@@bnet@@6B@",
+"??_7HttpRequest_142629040@f4m_142629040@@6B@": "??_7?$HttpRequest@V?$Callback@Uvoid_t@bnet_std@@VHttpResponseInfo@bnet@@@bnet@@@bnet@@6B@",
+"??_7UgcAddVideoRequest@bnet@f4m_142628ef0@@6B@": "??_7UgcAddVideoRequest@bnet@@6B@",
+"?bnet_BaseHttpRequest_AddBNETKey@bnet@f4m_142628ef0@@YAXPEAX@Z": "?AddBNETKey@BaseHttpRequest@bnet@@QEAAXXZ",
+"?bnet_BaseHttpRequest_AddContentType@bnet@f4m_142628ef0@@YAXPEAXPEBD@Z": "?AddContentType@BaseHttpRequest@bnet@@QEAAXPEBD@Z",
+"?bnet_BaseHttpRequest_AddFingerprint@bnet@f4m_142628ef0@@YAXPEAX@Z": "?AddFingerprint@BaseHttpRequest@bnet@@QEAAXXZ",
+"?bnet_BaseHttpRequest_AddUserToken@bnet@f4m_142628ef0@@YAXPEAX0_N@Z": "?AddUserToken@BaseHttpRequest@bnet@@QEAAXAEBVUser@2@_N@Z",
+"?bnet_HttpRequest_SetResponseInfo@f4m_1426290c0@@YAXPEAUOwner@1@PEAUInput@1@1PEAXH@Z": "?SetResponseInfo@?$HttpRequest@V?$Callback@Uvoid_t@bnet_std@@VHttpResponseInfo@bnet@@@bnet@@@bnet@@IEAAXAEBVHttpResponse@2@@Z",
+"?bnet_HttpResponse_GetCode@f4m_1426290c0@@YAIPEAUInput@1@@Z": "?GetCode@HttpResponse@bnet@@QEBAHXZ",
+"?bnet_HttpResponse_HasError@f4m_1426290c0@@YADPEAUInput@1@@Z": "?HasError@HttpResponse@bnet@@QEBA_NXZ",
+"?bnet_StatusCodeToUslError@f4m_1426290c0@@YAPEAXII@Z": "?StatusCodeToUslError@bnet@@YA?AW4BNetError@1@HH@Z",
+"?bnet_UgcAddVideoRequest_ApplyResponse@f4m_1426290c0@@YAPEAXPEAUOwner@1@PEAXPEAUInput@1@1@Z": "?ApplyResponse@UgcAddVideoRequest@bnet@@UEAA?AV?$UniquePtr@VBaseCallback@bnet@@@2@$$QEAVHttpResponse@2@@Z",
+"?impl_JsonBuilder_AddKeyValue@bnet@f4m_142628ef0@@YAXPEAUHeaders_142628ef0@2@PEBDPEAX@Z": "??$AddKeyValue@PEBD@JsonBuilder@_impl@bnet@@QEAAXPEBD0@Z",
+"?impl_JsonBuilder_ObjectBegin@bnet@f4m_142628ef0@@YAXPEAUHeaders_142628ef0@2@@Z": "?ObjectBegin@JsonBuilder@_impl@bnet@@QEAAXXZ",
+"?impl_JsonBuilder_ObjectEnd@bnet@f4m_142628ef0@@YAXPEAUHeaders_142628ef0@2@@Z": "?ObjectEnd@JsonBuilder@_impl@bnet@@QEAAXXZ",
+"?impl_UniquePtrFactory_StaticCast@f4m_1426290c0@@YAXPEAXPEAPEAUTarget@1@@Z": "??$StaticCast@VBaseCallback@bnet@@V?$Callback@Uvoid_t@bnet_std@@VHttpResponseInfo@bnet@@@2@@UniquePtrFactory@_impl@bnet@@SA?AV?$UniquePtr@VBaseCallback@bnet@@@2@$$QEAV?$UniquePtr@V?$Callback@Uvoid_t@bnet_std@@VHttpResponseInfo@bnet@@@bnet@@@2@@Z",
+"?scalar_dtor_142629040@f4m_142629040@@YAPEAXPEAUHttpRequest_142629040@1@I@Z": "??_GUgcAddVideoRequest@bnet@@UEAAPEAXI@Z",
+"?v0@UgcRequestBase_FUN_14260aed0@bnet@f4m_142628ef0@@UEAAXXZ": "??0?$HttpRequest@V?$Callback@Uvoid_t@bnet_std@@VHttpResponseInfo@bnet@@@bnet@@@bnet@@QEAA@W4BNetServer@1@AEBVGlobalInfo@1@PEBDW4HttpMethod@1@AEBV?$Callback@Uvoid_t@bnet_std@@VHttpResponseInfo@bnet@@@1@_N@Z",
+"op_delete": "??3@YAXPEAX@Z"
+}
+}

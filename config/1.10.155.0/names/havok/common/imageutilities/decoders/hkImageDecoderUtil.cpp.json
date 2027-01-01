@@ -1,0 +1,14 @@
+{
+"1": {
+"?DAT_142eac390@f4m_141fffff0@@3EA": "??_C@_03LJIJAGL@tga?$AA@",
+"?hkContainerTempAllocator_s_alloc@f4m_141fffff0@@3UGlobal_141fffff0@1@A": "?s_alloc@hkContainerTempAllocator@@2UAllocator@1@A",
+"?hkImageDecoderUtil_loadFromFile@f4m_141fffff0@@YAPEAXPEAX@Z": "?loadFromFile@hkImageDecoderUtil@@SAPEAVhkImage@@PEBD@Z",
+"hkIstream_ctor": "??0hkIstream@@QEAA@PEBD@Z",
+"hkIstream_dtor": "??1hkIstream@@UEAA@XZ",
+"hkIstream_isOk": "?isOk@hkIstream@@QEBA?AVhkBool@@XZ",
+"hkStringBuf_ctor": "??0hkStringBuf@@QEAA@PEBD@Z",
+"hkStringBuf_endsWith": "?endsWith@hkStringBuf@@QEBAIPEBD@Z",
+"hkStringBuf_lowerCase": "?lowerCase@hkStringBuf@@QEAAXXZ",
+"hkTgaImageDecoder_load": "?load@hkTgaImageDecoder@@SAPEAVhkImage@@AEAVhkIstream@@@Z"
+}
+}

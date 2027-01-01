@@ -1,0 +1,26 @@
+{
+"1": {
+"??0hkRefCountedProperties_Entry_ctor@f4m_1417b9e60@@QEAA@XZ": "??0Entry@hkRefCountedProperties@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
+"??1hkRefPtr_1417b9dc0@f4m_1417b9dc0@@QEAA@XZ": "cleanupLoadedObjecthkRefCountedPropertiesEntry",
+"?cleanupLoadedObjecthkRefCountedProperties_f@f4m_1417b9e50@@YAXXZ": "cleanupLoadedObjecthkRefCountedProperties",
+"?finishLoadedObjecthkRefCountedProperties_f@f4m_1417b9e30@@YAXPEAX@Z": "finishLoadedObjecthkRefCountedProperties",
+"?hkClass_ctor@f4m_142ae1bb0@@YAXPEAXPEBDHI_JH0I0I22HI@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
+"?hkClass_ctor@hkClass@f4m_142ae1c20@@QEAAPEAV12@PEBDPEBV12@HPEAPEBV12@HPEBVhkClassEnum@2@HPEBVhkClassMember@2@HPEBXPEBVhkCustomAttributes@2@II@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
+"?hkRefCountedPropertiesClass_f@f4m_1417b9d90@@3PAEA": "?hkRefCountedPropertiesClass@@3VhkClass@@B",
+"?hkRefCountedPropertiesClass_f@f4m_142ae1bb0@@3PAEA": "?hkRefCountedPropertiesClass@@3VhkClass@@B",
+"?hkRefCountedPropertiesEntryClass_f@f4m_1417b9da0@@3PAEA": "?hkRefCountedPropertiesEntryClass@@3VhkClass@@B",
+"?hkRefCountedPropertiesEntryClass_f@f4m_142ae1c20@@3VhkClass@1@A": "?hkRefCountedPropertiesEntryClass@@3VhkClass@@B",
+"?hkRefCountedPropertiesEnums@f4m_142ae1bb0@@3PAEA": "hkRefCountedPropertiesEnums",
+"?hkRefCountedProperties_EntryClass_Members@f4m_142ae1c20@@3QBVhkClassMember@1@B": "hkRefCountedProperties_EntryClass_Members",
+"?hkRefCountedProperties_Entry_op_new@f4m_1417b9e70@@YAPEAX_KPEAX@Z": "??2Entry@hkRefCountedProperties@@SAPEAX_KPEAX@Z",
+"?hkRefCountedProperties_Entry_staticClass@f4m_1417b9da0@@YAPEAXXZ": "?staticClass@Entry@hkRefCountedProperties@@SAAEBVhkClass@@XZ",
+"?hkRefCountedProperties_Members@f4m_142ae1bb0@@3PAEA": "?Members@hkRefCountedProperties@@2QBUhkInternalClassMember@@B",
+"?hkRefCountedProperties_ctor@f4m_1417b9e30@@YAXPEAX@Z": "??0hkRefCountedProperties@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
+"?hkRefCountedProperties_dtor@f4m_1417b9e50@@YAXXZ": "??1hkRefCountedProperties@@QEAA@XZ",
+"?hkRefCountedProperties_op_new@f4m_1417b9e80@@YAPEAX_KPEAX@Z": "??2hkRefCountedProperties@@SAPEAX_KPEAX@Z",
+"?hkRefCountedProperties_staticClass@f4m_1417b9d90@@YAPEAXXZ": "?staticClass@hkRefCountedProperties@@SAAEBVhkClass@@XZ",
+"?init_hkRefCountedPropertiesClass@f4m_142ae1bb0@@YAXXZ": "`dynamic initializer for 'hkRefCountedPropertiesClass''",
+"?init_hkRefCountedPropertiesEntryClass@f4m_142ae1c20@@YAXXZ": "`dynamic initializer for 'hkRefCountedPropertiesEntryClass''",
+"finishLoadedObjecthkRefCountedPropertiesEntry_f": "finishLoadedObjecthkRefCountedPropertiesEntry"
+}
+}

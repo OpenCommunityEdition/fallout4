@@ -1,0 +1,10 @@
+{
+"1": {
+"?hclVolumeConstraint_calculateFramePosition@hclVolumeConstraint_142011020@f4m_142011020@@QEBAXAEAUhkTransformf_142011020@2@PEBUhkVector4f_142011020@2@@Z": "?_calculateFramePosition@hclVolumeConstraint@@IEBAXAEAVhkTransformf@@PEBVhkVector4f@@@Z"
+},
+"2": {
+"?_calculateFrameRotation@hclVolumeConstraint@f4m_142011070@@IEBAXAEAVhkTransformf@@AEAVhkMatrix3f@@PEBVhkVector4f@@@Z": "?_calculateFrameRotation@hclVolumeConstraint@@IEBAXAEAVhkTransformf@@AEAVhkMatrix3f@@PEBVhkVector4f@@@Z",
+"DAT_142c4b18c": "__real@34000000",
+"hkVector4fComparison_maskToComparison_f": "hkVector4fComparison_maskToComparison"
+}
+}

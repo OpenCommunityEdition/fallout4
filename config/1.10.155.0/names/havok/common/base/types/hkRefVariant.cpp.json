@@ -1,0 +1,9 @@
+{
+"1": {
+"??0hkRefVariant@f4m_1418e1ef0@@QEAA@PEAXPEBVhkClass@1@@Z": "??0hkRefVariant@@QEAA@PEAXPEBVhkClass@@@Z",
+"??4?$hkRefPtr@VObj_1418e1f40@f4m_1418e1f40@@@f4m_1418e1f40@@QEAAXPEAVObj_1418e1f40@1@@Z": "?set@hkRefVariant@@QEAAXPEAXPEBVhkClass@@@Z",
+"?getClass@hkRefVariant@f4m_1418e1fd0@@QEBAPEBXXZ": "?getClass@hkRefVariant@@QEBAPEBVhkClass@@XZ",
+"?hkRefVariant_ctor@f4m_1418e1ea0@@YAPEAURefPtr_1418e1ea0@1@PEAU21@PEAPEAUObject_1418e1ea0@1@@Z": "??0hkRefVariant@@QEAA@AEBUhkVariant@@@Z",
+"?hkSingleton_s_instance@f4m_1418e1fd0@@3PEAVhkClassTypeRegistry@1@EA": "?s_instance@?$hkSingleton@VhkVtableClassRegistry@@@@2PEAVhkVtableClassRegistry@@EA"
+}
+}

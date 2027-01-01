@@ -1,0 +1,10 @@
+{
+"1": {
+"?getExtrapolatedWorldFromHandle@hkbHandle@f4m_14198b0e0@@QEBAXPEAVhkbPhysicsInterface@2@AEAVhkTransformf@@M@Z": "?getExtrapolatedWorldFromHandle@hkbHandle@@QEBAXPEAVhkbPhysicsInterface@@AEAVhkTransformf@@M@Z",
+"?getTransformToRoot@hkLocalFrame@f4m_14198adb0@@QEBAXAEAVhkTransformf@@@Z": "?getTransformToRoot@hkLocalFrame@@QEBAXAEAVhkTransformf@@@Z",
+"?getTransformToRoot@hkLocalFrame@f4m_14198b0e0@@QEBAXAEAVhkTransformf@@@Z": "?getTransformToRoot@hkLocalFrame@@QEBAXAEAVhkTransformf@@@Z",
+"?getWorldFromHandleTransform@hkbHandle@f4m_14198adb0@@QEBAXPEAVhkbPhysicsInterface@2@AEAVhkTransformf@@PEBV?$hkPointerMap@PEAVhkbCharacter@f4m_14198adb0@@PEAVhkbGeneratorOutput@2@UhkContainerHeapAllocator@@@@@Z": "?getWorldFromHandleTransform@hkbHandle@@QEBAXPEAVhkbPhysicsInterface@@AEAVhkTransformf@@PEBV?$hkPointerMap@PEAVhkbCharacter@@PEAVhkbGeneratorOutput@@UhkContainerHeapAllocator@@@@@Z",
+"?hkbHandle_areHandlesSame@f4m_14198b240@@YA_NPEBUCompareRecord_14198b240@1@0@Z": "?areHandlesSame@hkbHandle@@SA_NAEBV1@0@Z",
+"?transformLocalBoneToModelBone@hkbLodUtils@f4m_14198adb0@@SAXHAEBVhkbGeneratorOutput@2@PEBVhkaSkeleton@2@AEAVhkQsTransformf@@@Z": "?transformLocalBoneToModelBone@hkbLodUtils@@SAXHAEBVhkbGeneratorOutput@@PEBVhkaSkeleton@@AEAVhkQsTransformf@@@Z"
+}
+}

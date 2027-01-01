@@ -1,0 +1,27 @@
+{
+"1": {
+"?BSOffsetAnimationGeneratorClass_f@f4m_142b07e00@@3VhkClass@1@A": "?BSOffsetAnimationGeneratorClass@@3VhkClass@@B",
+"?BSOffsetAnimationGeneratorTypeInfo_f@f4m_142b07e70@@3PEBXEB": "?BSOffsetAnimationGeneratorTypeInfo@@3VhkTypeInfo@@B",
+"?BSOffsetAnimationGenerator_Default@f4m_142b07e00@@3DB": "BSOffsetAnimationGenerator_Default",
+"?BSOffsetAnimationGenerator_Members@f4m_142b07e00@@3VhkClassMember@1@B": "?Members@BSOffsetAnimationGenerator@@2QBUhkInternalClassMember@@B",
+"?BSOffsetAnimationGenerator_ctor@f4m_141df1bb0@@YAXPEAX@Z": "??0BSOffsetAnimationGenerator@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
+"?BSOffsetAnimationGenerator_ctor@f4m_141df1be0@@YAXPEAXI@Z": "??0BSOffsetAnimationGenerator@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
+"?DAT_142e7b4f8@f4m_142b07e70@@3PADA": "??_C@_0BL@NBHEOANH@BSOffsetAnimationGenerator?$AA@",
+"?DAT_142e7b518@f4m_142b07e70@@3PADA": "??_C@_0BM@HMHEJLDA@?$CBBSOffsetAnimationGenerator?$AA@",
+"?DAT_14656ec38@f4m_142b07e70@@3PEBXEB": "?BSOffsetAnimationGeneratorTypeInfo@@3VhkTypeInfo@@B+0x8",
+"?DAT_14656ec40@f4m_142b07e70@@3P6AXXZEA": "?BSOffsetAnimationGeneratorTypeInfo@@3VhkTypeInfo@@B+0x10",
+"?DAT_14656ec48@f4m_142b07e70@@3P6AXXZEA": "?BSOffsetAnimationGeneratorTypeInfo@@3VhkTypeInfo@@B+0x18",
+"?DAT_14656ec50@f4m_142b07e70@@3PEAXEA": "?BSOffsetAnimationGeneratorTypeInfo@@3VhkTypeInfo@@B+0x20",
+"?DAT_14656ec58@f4m_142b07e70@@3_KA": "?BSOffsetAnimationGeneratorTypeInfo@@3VhkTypeInfo@@B+0x28",
+"?cleanupLoadedObjectBSOffsetAnimationGenerator_f@f4m_141df1bd0@@YAXPEAUObject@1@@Z": "cleanupLoadedObjectBSOffsetAnimationGenerator",
+"?cleanupLoadedObjectBSOffsetAnimationGenerator_f@f4m_142b07e70@@YAXXZ": "cleanupLoadedObjectBSOffsetAnimationGenerator",
+"?finishLoadedObjectBSOffsetAnimationGenerator_f@f4m_141df1bb0@@YAXPEAX@Z": "finishLoadedObjectBSOffsetAnimationGenerator",
+"?finishLoadedObjectBSOffsetAnimationGenerator_f@f4m_142b07e70@@YAXXZ": "finishLoadedObjectBSOffsetAnimationGenerator",
+"?getVtableBSOffsetAnimationGenerator_f@f4m_141df1be0@@YAPEAXXZ": "getVtableBSOffsetAnimationGenerator",
+"?getVtableBSOffsetAnimationGenerator_f@f4m_142b07e70@@YAPEAXXZ": "getVtableBSOffsetAnimationGenerator",
+"?hkClass_ctor@f4m_142b07e00@@YAPEAVhkClass@1@PEAV21@PEBDPEBV21@HPEBQEBV21@HPEBVhkClassEnum@1@HPEBVhkClassMember@1@HPEBXPEBVhkCustomAttributes@1@IH@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
+"?hkbGeneratorClass@f4m_142b07e00@@3VhkClass@1@B": "?hkbGeneratorClass@@3VhkClass@@B",
+"?init_BSOffsetAnimationGeneratorClass@f4m_142b07e00@@YAXXZ": "`dynamic initializer for 'BSOffsetAnimationGeneratorClass''",
+"?init_BSOffsetAnimationGeneratorTypeInfo@f4m_142b07e70@@YAXXZ": "`dynamic initializer for 'BSOffsetAnimationGeneratorTypeInfo''"
+}
+}

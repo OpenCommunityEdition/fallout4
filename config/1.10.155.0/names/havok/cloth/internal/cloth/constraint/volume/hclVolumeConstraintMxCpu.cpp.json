@@ -1,0 +1,42 @@
+{
+"1": {
+"??$_applyBatchesForces@U?$hclMxBatchReaderCpu@UApplyBatchData@hclVolumeConstraintMx@f4m_141f91430@@@f4m_141f91430@@@hclVolumeConstraintMx@f4m_141f91430@@IEBAXAEBVhkTransformf@1@PEAVhkVector4f@1@AEBVhkSimdFloat32@1@@Z": "??$_applyBatchesForces@U?$hclMxBatchReaderCpu@UApplyBatchData@hclVolumeConstraintMx@@@@@hclVolumeConstraintMx@@IEBAXAEBVhkTransformf@@PEAVhkVector4f@@AEBVhkSimdFloat32@@@Z",
+"??$_applyBatchesForces@U?$hclMxBatchReaderCpu@UApplyBatchData@hclVolumeConstraintMx@f4m_141f91830@@@f4m_141f91830@@@hclVolumeConstraintMx@f4m_141f91830@@IEBAXAEBVhkTransformf@@PEAVhkVector4f@@AEBVhkSimdFloat32@@@Z": "??$_applyBatchesForces@U?$hclMxBatchReaderCpu@UApplyBatchData@hclVolumeConstraintMx@@@@@hclVolumeConstraintMx@@IEBAXAEBVhkTransformf@@PEAVhkVector4f@@AEBVhkSimdFloat32@@@Z",
+"??$_calculateBatchesFramePosition@U?$hclMxBatchReaderCpu@UFrameBatchData@hclVolumeConstraintMx@f4m_141f91430@@@f4m_141f91430@@@hclVolumeConstraintMx@f4m_141f91430@@IEBAXAEAVhkTransformf@1@PEBVhkVector4f@1@@Z": "??$_calculateBatchesFramePosition@U?$hclMxBatchReaderCpu@UFrameBatchData@hclVolumeConstraintMx@@@@@hclVolumeConstraintMx@@IEBAXAEAVhkTransformf@@PEBVhkVector4f@@@Z",
+"??$_calculateBatchesOptimalRigidTransform@U?$hclMxBatchReaderCpu@UFrameBatchData@hclVolumeConstraintMx@f4m_141f91430@@@f4m_141f91430@@@hclVolumeConstraintMx@f4m_141f91430@@IEBAXAEBVhkTransformf@1@AEAVhkMatrix3f@1@PEBVhkVector4f@1@@Z": "??$_calculateBatchesOptimalRigidTransform@U?$hclMxBatchReaderCpu@UFrameBatchData@hclVolumeConstraintMx@@@@@hclVolumeConstraintMx@@IEBAXAEBVhkTransformf@@AEAVhkMatrix3f@@PEBVhkVector4f@@@Z",
+"??0hclVolumeConstraintMx@f4m_141f91310@@QEAA@H@Z": "??0hclVolumeConstraintMx@@QEAA@XZ",
+"??_7hclVolumeConstraintMx@f4m_141f91310@@6B@": "??_7hclVolumeConstraintMx@@6B@",
+"?DAT_142c4a7c0@f4m_141f923e0@@3QBQEBXB": "??_7hkBaseObject@@6B@",
+"?DAT_142c4b18c@f4m_141f91670@@3MB": "__real@34000000",
+"?DeletehclVolumeConstraintMxInstanceData@f4m_141f923e0@@YAPEAXPEAXI@Z": "??_EhclVolumeConstraintMxInstanceData@@UEAAPEAXI@Z",
+"?MulTransform_141f91200@f4m_141f91200@@YAXPEBUMat4_141f91200@1@0PEAU21@@Z": "hkMxVectorUtil::hkMxVectorfUtil_Implementation::transformPositionH",
+"?_applySinglesForces@hclVolumeConstraintMx@f4m_141f91430@@IEBAXAEBVhkTransformf@2@PEAVhkVector4f@2@AEBVhkSimdFloat32@2@@Z": "?_applySinglesForces@hclVolumeConstraintMx@@IEBAXAEBVhkTransformf@@PEAVhkVector4f@@AEBVhkSimdFloat32@@@Z",
+"?_calculateSinglesFramePosition@hclVolumeConstraintMx@f4m_141f91430@@IEBAXAEAVhkTransformf@2@PEBVhkVector4f@2@@Z": "?_calculateSinglesFramePosition@hclVolumeConstraintMx@@IEBAXAEAVhkTransformf@@PEBVhkVector4f@@@Z",
+"?_calculateSinglesOptimalRigidTransform@hclVolumeConstraintMx@f4m_141f91430@@IEBAXAEBVhkTransformf@2@AEAVhkMatrix3f@2@PEBVhkVector4f@2@@Z": "?_calculateSinglesOptimalRigidTransform@hclVolumeConstraintMx@@IEBAXAEBVhkTransformf@@AEAVhkMatrix3f@@PEBVhkVector4f@@@Z",
+"?_extractFrameRotation@hclVolumeConstraintMx@f4m_141f91430@@IEBAXAEAVhkTransformf@2@AEAVhkMatrix3f@2@1@Z": "?_extractFrameRotation@hclVolumeConstraintMx@@IEBAXAEAVhkTransformf@@AEAVhkMatrix3f@@1@Z",
+"?_extractFrameRotation@hclVolumeConstraintMx@f4m_141f91670@@IEBAXAEAVhkTransformf@@AEAVhkMatrix3f@@1@Z": "?_extractFrameRotation@hclVolumeConstraintMx@@IEBAXAEAVhkTransformf@@AEAVhkMatrix3f@@1@Z",
+"?apply@hclVolumeConstraintMx@f4m_141f91430@@UEBAXPEAVhclSimClothInstance@2@PEBVhclClothInstance@2@HM_N@Z": "?apply@hclVolumeConstraintMx@@UEBAXPEAVhclSimClothInstance@@PEBVhclClothInstance@@HM_N@Z",
+"?hclConstraintSet_ctor@f4m_141f91310@@YAXPEAXH@Z": "??0hclConstraintSet@@QEAA@W4hclConstraintSetType@@@Z",
+"?hclVolumeConstraintMxInstanceData_op_delete@f4m_141f92390@@YAXPEAX_K@Z": "??3hclVolumeConstraintMxInstanceData@@SAXPEAX_K@Z",
+"?hclVolumeConstraintMxInstanceData_op_new@f4m_141f92360@@YAPEAX_K@Z": "??2hclVolumeConstraintMxInstanceData@@SAPEAX_K@Z",
+"?hclVolumeConstraintMx_spuElfsSupported@f4m_141f91420@@YAIPEBVhclVolumeConstraintMx@1@@Z": "?spuElfsSupported@hclVolumeConstraintMx@@UEBAIXZ",
+"?hclVolumeConstraintMx_spuSupported@Object_141f91410@f4m_141f91410@@QEAA?AUResult_141f91410@2@XZ": "?spuSupported@hclVolumeConstraintMx@@UEBA?AVhkBool@@PEBVhclSimClothInstance@@@Z",
+"?hkMemoryRouter_s_memoryRouter@f4m_141f92360@@3V?$hkThreadLocalData@PEAVhkMemoryRouter@f4m_141f92360@@@1@A": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
+"?hkMemoryRouter_s_memoryRouter@f4m_141f92390@@3V?$hkThreadLocalData@PEAVhkMemoryRouter@f4m_141f92390@@@1@A": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
+"?hkMemoryRouter_s_memoryRouter@f4m_141f923e0@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
+"?hkMonitorStream_m_instance@f4m_141f91430@@3KA": "?hkMonitorStream__m_instance@@3V?$hkThreadLocalData@PEAVhkMonitorStream@@@@A",
+"?hkMxVectorUtil_transformPosition@f4m_141f92110@@YAXPEBUSimdTransform@1@PEBUSimdPoints4@1@PEAU31@@Z": "??$transformPosition@$03@hkMxVectorUtil@@YAXAEBV?$hkMxVectorf@$03@@0AEAV1@@Z",
+"DAT_142ea9678": "??_7hclVolumeConstraintMxInstanceData@@6B@",
+"DAT_143828620": "?g_vectorfConstants@@3QBT__m128@@B+0x1d0",
+"DAT_143828630": "?g_vectorfConstants@@3QBT__m128@@B+0x1e0",
+"DAT_143828640": "?g_vectorfConstants@@3QBT__m128@@B+0x1f0",
+"hclVolumeConstraintMx_createInstanceData": "?createInstanceData@hclVolumeConstraintMx@@UEBAPEAVhkReferencedObject@@PEBVhclSimClothInstance@@@Z",
+"hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
+"imp_TlsGetValue": "__imp_TlsGetValue"
+},
+"2": {
+"??$_calculateBatchesFramePosition@U?$hclMxBatchReaderCpu@UFrameBatchData@hclVolumeConstraintMx@f4m_141f91b00@@@f4m_141f91b00@@@hclVolumeConstraintMx@f4m_141f91b00@@IEBAXAEAVhkTransformf@@PEBVhkVector4f@@@Z": "??$_calculateBatchesFramePosition@U?$hclMxBatchReaderCpu@UFrameBatchData@hclVolumeConstraintMx@@@@@hclVolumeConstraintMx@@IEBAXAEAVhkTransformf@@PEBVhkVector4f@@@Z",
+"??$_calculateBatchesOptimalRigidTransform@U?$hclMxBatchReaderCpu@UFrameBatchData@hclVolumeConstraintMx@f4m_141f91c30@@@f4m_141f91c30@@@hclVolumeConstraintMx@f4m_141f91c30@@IEBAXAEBVhkTransformf@@AEAVhkMatrix3f@@PEBVhkVector4f@@@Z": "??$_calculateBatchesOptimalRigidTransform@U?$hclMxBatchReaderCpu@UFrameBatchData@hclVolumeConstraintMx@@@@@hclVolumeConstraintMx@@IEBAXAEBVhkTransformf@@AEAVhkMatrix3f@@PEBVhkVector4f@@@Z",
+"?hkMatrix3f_add@f4m_141f91c30@@YAXPEAVhkMatrix3f@@PEBV2@@Z": "?add@hkMatrix3f@@QEAAXAEBV1@@Z"
+}
+}

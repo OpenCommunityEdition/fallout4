@@ -1,0 +1,25 @@
+{
+"1": {
+"?cleanupLoadedObjecthkbEvent@f4m_1419cbf00@@YAXXZ": "cleanupLoadedObjecthkbEvent",
+"?cleanupLoadedObjecthkbEventBase@f4m_1419cbf20@@YAXXZ": "cleanupLoadedObjecthkbEventBase",
+"?finishLoadedObjecthkbEvent_f@f4m_1419cbef0@@YAXXZ": "finishLoadedObjecthkbEvent",
+"?hkClass_ctor@f4m_142ae6070@@YAXPEAXPEBDHI_JH0I0I02HH@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
+"?hkClass_ctor@f4m_142ae60e0@@YAXPEAXPEBD0I_JH2H0I22HI@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
+"?hkClass_ctor@f4m_142ae6150@@YAXPEAXPEBD0I_JH2H2H22HI@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
+"?hkbEventBaseClass_Members@f4m_142ae6070@@3PAEA": "hkbEventBaseClass_Members",
+"?hkbEventBaseClass_f@f4m_142ae6070@@3PAEA": "?hkbEventBaseClass@@3VhkClass@@B",
+"?hkbEventBaseClass_f@f4m_142ae60e0@@3PAEA": "?hkbEventBaseClass@@3VhkClass@@B",
+"?hkbEventBaseClass_f@f4m_142ae6150@@3PAEA": "?hkbEventBaseClass@@3VhkClass@@B",
+"?hkbEventBaseEnums@f4m_142ae6070@@3PAEA": "hkbEventBaseEnums",
+"?hkbEventBase_Default@f4m_142ae6070@@3PAEA": "hkbEventBase_Default",
+"?hkbEventClass_f@f4m_142ae60e0@@3PAEA": "?hkbEventClass@@3VhkClass@@B",
+"?hkbEventPropertyClass_f@f4m_142ae6150@@3PAEA": "?hkbEventPropertyClass@@3VhkClass@@B",
+"?hkbEvent_Members@f4m_142ae60e0@@3PAEA": "?Members@hkbEvent@@2QBUhkInternalClassMember@@B",
+"?init_hkbEventBaseClass@f4m_142ae6070@@YAXXZ": "`dynamic initializer for 'hkbEventBaseClass''",
+"?init_hkbEventClass@f4m_142ae60e0@@YAXXZ": "`dynamic initializer for 'hkbEventClass''",
+"?init_hkbEventPropertyClass@f4m_142ae6150@@YAXXZ": "`dynamic initializer for 'hkbEventPropertyClass''",
+"?target_1419cbf40@f4m_1419cbf40@@YAXPEAUhkbClipTrigger_1419cbf40@1@@Z": "cleanupLoadedObjecthkbEventProperty",
+"finishLoadedObjecthkbEventBase_f": "finishLoadedObjecthkbEventBase",
+"finishLoadedObjecthkbEventProperty_f": "finishLoadedObjecthkbEventProperty"
+}
+}

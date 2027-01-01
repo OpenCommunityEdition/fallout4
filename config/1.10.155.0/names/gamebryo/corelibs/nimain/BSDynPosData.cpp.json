@@ -1,0 +1,17 @@
+{
+"1": {
+"?BSDynPosData_CreateClone@f4m_141bc69b0@@YAPEAVBSDynPosData@1@PEAV21@@Z": "?CreateClone@BSDynPosData@@UEAAPEAVNiObject@@AEAVNiCloningProcess@@@Z",
+"?BSDynPosData_TagS@f4m_142aefa10@@3VBSFixedString@1@A": "?TagS@BSDynPosData@@0VBSFixedString@@B",
+"?BSDynPosData_TagS@f4m_142bfe0d0@@3DA": "?TagS@BSDynPosData@@0VBSFixedString@@B",
+"?BSDynPosData_ms_RTTI@f4m_142aefa40@@3UTypeRegistration@1@A": "?ms_RTTI@BSDynPosData@@2VNiRTTI@@B",
+"?BSFixedString_ctor@f4m_142aefa10@@YAPEAVBSFixedString@1@PEAV21@PEBD@Z": "??0BSFixedString@@QEAA@PEBD@Z",
+"?BSFixedString_dtor@f4m_142bfe0d0@@YAXPEAX@Z": "??1BSFixedString@@QEAA@XZ",
+"?InitializeDynPosDataFixedString@f4m_142aefa10@@YAXXZ": "`dynamic initializer for 'BSDynPosData::TagS''",
+"?NiExtraData_ms_RTTI@f4m_142aefa40@@3UTypeInfo@1@A": "?ms_RTTI@NiExtraData@@2VNiRTTI@@B",
+"?NiRTTI_ctor@f4m_142aefa40@@YAXPEAUTypeRegistration@1@PEBDPEAUTypeInfo@1@@Z": "??0NiRTTI@@QEAA@PEBDPEBV0@@Z",
+"?atexit_f@f4m_142aefa10@@YAHP6AXXZ@Z": "atexit",
+"?destroy_TagS@f4m_142aefa10@@YAXXZ": "`dynamic atexit destructor for 'BSDynPosData::TagS''",
+"?destroy_TagS@f4m_142bfe0d0@@YAXXZ": "`dynamic atexit destructor for 'BSDynPosData::TagS''",
+"?init_ms_RTTI@f4m_142aefa40@@YAXXZ": "`dynamic initializer for 'BSDynPosData::ms_RTTI''"
+}
+}

@@ -1,0 +1,16 @@
+{
+"1": {
+"?hclStretchLinkConstraintSet_ctor@f4m_141f8c3b0@@YAPEAUhclStretchLinkConstraintSet@1@PEAU21@@Z": "??0hclStretchLinkConstraintSet@@QEAA@XZ",
+"?hclStretchLinkConstraintSet_spuElfsSupported@f4m_141f8c400@@YAIPEBVhclStretchLinkConstraintSet@1@@Z": "?spuElfsSupported@hclStretchLinkConstraintSet@@UEBAIXZ",
+"?hclStretchLinkConstraintSet_spuSupported@f4m_141f8c3f0@@YAPEAEPEBXPEAE@Z": "?spuSupported@hclStretchLinkConstraintSet@@UEBA?AVhkBool@@PEBVhclSimClothInstance@@@Z",
+"?hkMath_quadReciprocalSquareRoot@f4m_141f8c380@@YA?AT__m128@@PEBUVector4@1@@Z": "hkMath::quadReciprocalSquareRoot",
+"?solveStretchLinkBatch@f4m_141f8c500@@YAXHPEAVhkVector4f@@PEBUParticleData@hclSimClothData@1@PEBXAEBVhkSimdFloat32@@@Z": "?solveStretchLinkBatch@@YAXHPEAVhkVector4f@@PEBUParticleData@hclSimClothData@@PEBXAEBVhkSimdFloat32@@@Z",
+"DAT_142e8df58": "??_7hclStretchLinkConstraintSet@@6B@",
+"hclConstraintSet_ctor": "??0hclConstraintSet@@QEAA@W4hclConstraintSetType@@@Z"
+},
+"2": {
+"?hclStretchLinkConstraintSet_apply@LinkSolver@f4m_141f8c410@@QEAAXPEAUSolverInput@2@PEAX1M@Z": "?apply@hclStretchLinkConstraintSet@@UEBAXPEAVhclSimClothInstance@@PEBVhclClothInstance@@HM_N@Z",
+"?hkMonitorStream_m_instance@f4m_141f8c410@@3V?$hkThreadLocalData@PEAVhkMonitorStream@f4m_141f8c410@@@1@A": "?hkMonitorStream__m_instance@@3V?$hkThreadLocalData@PEAVhkMonitorStream@@@@A",
+"?solveStretchLinkBatch@f4m_141f8c410@@YAXHPEAX00AEBVhkSimdFloat32@1@@Z": "?solveStretchLinkBatch@@YAXHPEAVhkVector4f@@PEBUParticleData@hclSimClothData@@PEBXAEBVhkSimdFloat32@@@Z"
+}
+}

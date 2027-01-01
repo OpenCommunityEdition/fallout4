@@ -1,0 +1,10 @@
+{
+"1": {
+"?pack@Codec3Axis@hkcdStaticTree@f4m_141802fb0@@SAXAEBVhkAabb@@0AEAU123@@Z": "?pack@Codec3Axis@hkcdStaticTree@@SAXAEBVhkAabb@@0AEAU12@@Z",
+"?unpack@Codec3Axis@hkcdStaticTree@f4m_141802fb0@@SAXAEBVhkAabb@@AEBU123@AEAV4@@Z": "?unpack@Codec3Axis@hkcdStaticTree@@SAXAEBVhkAabb@@AEBU12@AEAV3@@Z"
+},
+"2": {
+"?hkcdStaticTree_Codec3Axis_v_mask@f4m_1418030c0@@3VhkIntVector@@B": "?v_mask@Codec3Axis@hkcdStaticTree@@2VhkIntVector@@B",
+"?unpack@Codec3Axis@hkcdStaticTree@f4m_1418030c0@@SAXAEBVhkAabb@@AEBU123@AEAV4@@Z": "?unpack@Codec3Axis@hkcdStaticTree@@SAXAEBVhkAabb@@AEBU12@AEAV3@@Z"
+}
+}

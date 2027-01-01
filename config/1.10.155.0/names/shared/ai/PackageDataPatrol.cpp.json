@@ -1,0 +1,43 @@
+{
+"1": {
+"??0TESPatrolPackageData@f4m_1407238d0@@QEAA@XZ": "??0TESPatrolPackageData@@QEAA@XZ",
+"??_7TESPackageData@f4m_140723910@@6B@": "??_7TESPackageData@@6B@",
+"??_7TESPatrolPackageData@f4m_1407238d0@@6B@": "??_7TESPatrolPackageData@@6B@",
+"??_R0?AVTESPackageData@f4m_140723930@@@8": "??_R0?AVTESPackageData@@@8",
+"??_R0?AVTESPackageData@f4m_140723980@@@8": "??_R0?AVTESPackageData@@@8",
+"??_R0?AVTESPatrolPackageData@f4m_140723930@@@8": "??_R0?AVTESPatrolPackageData@@@8",
+"??_R0?AVTESPatrolPackageData@f4m_140723980@@@8": "??_R0?AVTESPatrolPackageData@@@8",
+"?BGSSaveGameBuffer_ExpandBuffer@f4m_1407239f0@@YAXPEAUByteBuffer@1@I@Z": "?ExpandBuffer@BGSSaveGameBuffer@@IEAAXI@Z",
+"?Compare@TESPatrolPackageData@f4m_140723980@@UEAA_NPEAVTESPackageData@2@@Z": "?Compare@TESPatrolPackageData@@UEAA_NPEAVTESPackageData@@@Z",
+"?DAT_142cfc048@f4m_140723bd0@@3DA": "??_7TESPackageData@@6B@",
+"?DAT_142cfc340@f4m_1407238f0@@3PAEA": "??_7TESPatrolPackageData@@6B@",
+"?DAT_1438cc980@f4m_140723bd0@@3EA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
+"?DAT_1438cce00@f4m_140723bd0@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
+"?MemoryManager_Deallocate@f4m_140723bd0@@YAXPEAX0I@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
+"?MemoryManager_UpdateInitState@f4m_140723bd0@@YAXPEAX0@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
+"?PackageEventAction_Copy@f4m_140723b30@@YAXPEAX0@Z": "?Copy@PackageEventAction@@QEAAXPEAV1@@Z",
+"?PackageEventAction_GetTopicInfo@f4m_140723bc0@@YAXPEAX@Z": "?GetTopicInfo@PackageEventAction@@QEBAPEAVTESTopicInfo@@PEAVTESObjectREFR@@@Z",
+"?PackageEventAction_InitItem@f4m_140723ba0@@YAXPEAX@Z": "?InitItem@PackageEventAction@@QEAAXPEAVTESForm@@@Z",
+"?PackageEventAction_ctor@Inner_140723b00@f4m_140723b00@@QEAAXXZ": "??0PackageEventAction@@QEAA@XZ",
+"?PackageEventAction_ctor@f4m_140723ac0@@YAXPEAUMember@1@@Z": "??0PackageEventAction@@QEAA@XZ",
+"?PackageEventAction_dtor@f4m_140723af0@@YAXPEAX@Z": "??1PackageEventAction@@QEAA@XZ",
+"?PatrolRefData_Copy@f4m_140723b30@@YAXPEAUObject@1@PEAUArg1@1@@Z": "?Copy@PatrolRefData@@QEAAXPEAV1@@Z",
+"?PatrolRefData_GetOnPatrolTopicInfo@f4m_140723bc0@@YAXPEAUObject@1@@Z": "?GetOnPatrolTopicInfo@PatrolRefData@@QEBAPEAVTESTopicInfo@@PEAVTESObjectREFR@@@Z",
+"?PatrolRefData_InitItem@f4m_140723ba0@@YAXPEAUObject@1@@Z": "?InitItem@PatrolRefData@@QEAAXPEAVTESForm@@@Z",
+"?PatrolRefData_ctor@Holder@f4m_140723ac0@@QEAAPEAU12@XZ": "??0PatrolRefData@@QEAA@XZ",
+"?PatrolRefData_ctor_2@f4m_140723b00@@YAPEAUPair_140723b00@1@PEAU21@PEBI@Z": "??0PatrolRefData@@QEAA@AEBUREF_PATROL_DATA@@@Z",
+"?PatrolRefData_dtor@f4m_140723af0@@YAXPEAUObject@1@@Z": "??1PatrolRefData@@QEAA@XZ",
+"?TESPatrolPackageData_Copy@TESPatrolPackageData@f4m_140723930@@QEAAXPEAVTESPackageData@2@PEAVTESForm@2@@Z": "?Copy@TESPatrolPackageData@@UEAAXPEAVTESPackageData@@PEAVTESForm@@@Z",
+"?TESPatrolPackageData_InitItem@TESPatrolPackageData@f4m_1407239e0@@UEAAXXZ": "?InitItem@TESPatrolPackageData@@UEAAXPEAVTESForm@@@Z",
+"?TESPatrolPackageData_SaveGame@f4m_1407239f0@@YAXPEBUBytePair@1@PEAUByteBuffer@1@@Z": "?SaveGame@TESPatrolPackageData@@UEAAXPEAVBGSSaveFormBuffer@@@Z",
+"?TESPatrolPackageData_ctor@f4m_1407238f0@@YA_K_K0@Z": "??0TESPatrolPackageData@@QEAA@UPACK_PATROL_DATA@@@Z",
+"?TESPatrolPackageData_dtor@TESPackageData@f4m_140723910@@QEAAXXZ": "??1TESPatrolPackageData@@UEAA@XZ",
+"?TESPatrolPackageData_scalar_deleting_destructor@f4m_140723bd0@@YAPEAXPEAUPolymorphicObject@1@I@Z": "??_ETESPatrolPackageData@@UEAAPEAXI@Z",
+"BGSLoadGameBuffer_LoadDataEndian": "?LoadDataEndian@BGSLoadGameBuffer@@QEAAXPEAXII@Z",
+"TESPatrolPackageData_LoadGame": "?LoadGame@TESPatrolPackageData@@UEAAXPEAVBGSLoadFormBuffer@@@Z"
+},
+"2": {
+"PackageEventAction_Compare": "?Compare@PackageEventAction@@QEAA_NPEAV1@@Z",
+"PatrolRefData_Compare": "?Compare@PatrolRefData@@QEAA_NPEAV1@@Z"
+}
+}

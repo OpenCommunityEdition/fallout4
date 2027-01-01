@@ -1,0 +1,358 @@
+#include "f4_common.h"
+#include <intrin.h>
+#include <xmmintrin.h>
+#include "hkPlanarPrelude.h"
+#include "havok_base.h"
+#include <new>
+
+// @f4 0x141ef5fa0
+// hkbTimerModifier::hkbTimerModifier   hkbtimermodifier.cpp:20
+namespace f4m_141ef5fb0 {
+struct Object;
+
+struct Object
+{
+    void* __restrict m0;
+    uint8_t pad8[0x48];
+    unsigned char m50;
+    uint8_t pad51[0x7];
+    int m58;
+    uint8_t pad5c[0x4];
+    unsigned int m60;
+    uint8_t pad64[0x4];
+    void* m68;
+    int32_t m70;
+};
+
+extern unsigned char DAT_142ea0d78[];
+void hkbNode_ctor(void*, int) throw();
+void* hkbTimerModifier_ctor(Object* apArg1)
+{
+    hkbNode_ctor(apArg1, 0x59);
+    apArg1->m50 = 1;
+    (&apArg1->m0)[0] = DAT_142ea0d78;
+    (&apArg1->m58)[0] = 0;
+    apArg1->m68 = 0;
+    (&apArg1->m60)[0] = 0xffffffff;
+    apArg1->m70 = 0;
+    return apArg1;
+}
+}   // namespace f4m_141ef5fb0
+
+// @f4 0x141ef60d0
+// hkbTimerModifier::activate   hkbtimermodifier.cpp:43
+namespace f4m_141ef60e0 {
+struct Object;
+
+struct Object
+{
+    uint8_t pad0[0x70];
+    int m70; // +0x70
+};
+
+
+void hkbTimerModifier_activate(Object* apArg1)
+{
+    apArg1->m70 = 0;
+}
+}   // namespace f4m_141ef60e0
+
+// @f4 0x141ef60e0
+// hkbTimerModifier::update   hkbtimermodifier.cpp:53
+namespace f4m_141ef60f0 {
+class hkbNode {
+public:
+  virtual ~hkbNode();
+  char m_nodeState[0x48];
+};
+class hkbSymbolIdMap : public hkReferencedObject {
+public:
+  virtual int getExternalId(int) const;
+};
+class hkbBehaviorGraph {
+public:
+  char m_graphData[240];
+  hkbSymbolIdMap *m_eventIdMap;
+  char m_runtimeData[183];
+  hkBool m_stateOrTransitionChanged;
+  hkbNode *getNodeTemplate(const hkbNode *) const;
+};
+class hkbEventPayload : public hkReferencedObject {};
+class hkbEvent {
+public:
+  int m_id;
+  hkbEventPayload *m_payload;
+  hkbNode *m_sender;
+};
+class hkbEventProperty {
+public:
+  int m_id;
+  hkbEventPayload *m_payload;
+};
+class hkbEventQueue {
+public:
+  void enqueue(const hkbEvent &);
+};
+extern void hkQueue_enqueue(void *, const hkbEvent &);
+class hkbCharacter {
+public:
+  char m_characterData[128];
+  hkbBehaviorGraph *m_behaviorGraph;
+  char m_runtimeData[48];
+  hkbEventQueue *m_eventQueue;
+};
+class hkbContext {
+public:
+  hkbCharacter *m_character;
+  hkbBehaviorGraph *m_rootBehavior, *m_behavior;
+  void *m_nodeToIndexMap;
+  hkbEventQueue *m_eventQueue;
+  hkbBehaviorGraph *root() const {
+    return m_rootBehavior ? m_rootBehavior : m_character->m_behaviorGraph;
+  }
+  hkbEventQueue *events() const {
+    return m_eventQueue ? m_eventQueue : m_character->m_eventQueue;
+  }
+};
+class hkbTimerModifier : public hkbNode {
+public:
+  hkBool m_enable;
+  char pad[7];
+  float m_alarmTimeSeconds;
+  hkbEventProperty m_alarmEvent;
+  float m_secondsElapsed;
+  virtual void update(const hkbContext &, float);
+};
+
+// src: PC_PDB_2019 0x141ef60f0
+void hkbTimerModifier::update(const hkbContext &context, float timestep)
+{
+  const float newElapsed = m_secondsElapsed + timestep;
+  if (m_alarmTimeSeconds >= m_secondsElapsed && !(m_alarmTimeSeconds >= newElapsed) && m_alarmEvent.m_id != -1) {
+    hkbSymbolIdMap *map = context.m_behavior->m_eventIdMap;
+    hkbBehaviorGraph *root = context.root();
+    hkbEventQueue *queue = context.events();
+    hkbNode *sender = root->getNodeTemplate(this);
+    hkbEvent event = {m_alarmEvent.m_id, m_alarmEvent.m_payload, sender};
+    if (map)
+      event.m_id = map->getExternalId(m_alarmEvent.m_id);
+    hkQueue_enqueue(queue, event);
+  }
+  m_secondsElapsed = newElapsed;
+}
+}   // namespace f4m_141ef60f0
+
+// @f4 0x141ef61d0
+// hkbTimerModifier::cloneNode   hkbtimermodifier.cpp:48
+namespace f4m_141ef61e0 {
+typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
+extern uint32_t hkMemoryRouter_s_memoryRouter;
+extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
+extern void hkbTimerModifier_ctor_2(uint64_t, uint64_t);
+
+void hkbTimerModifier_cloneNode(uint64_t argument1)
+{
+  int64_t value1;
+
+  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  value1 = ((Callback2R)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 8)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(0x78));
+  if (value1 == 0) {
+    return;
+  }
+  hkbTimerModifier_ctor_2((uint64_t)(value1), (uint64_t)(argument1));
+  return;
+}
+}   // namespace f4m_141ef61e0
+
+// @f4 0x141ef6220
+// hkbTimerModifier::hkbTimerModifier   hkbtimermodifier.cpp:34
+namespace f4m_141ef6230 {
+// src: PC_PDB_2019 141ef6230 hkbTimerModifier::hkbTimerModifier
+class hkFinishLoadedObjectFlag { public: int m_finishing; };
+class hkbNode {
+public:
+  virtual ~hkbNode();
+  char pad[0x3b];
+  char m_flagByte; // 0x43
+  char pad2[0xc];
+  hkbNode(hkFinishLoadedObjectFlag f);
+};
+class hkbModifier : public hkbNode {
+public:
+  virtual ~hkbModifier();
+  char m_enable; // 0x50
+  hkbModifier(hkFinishLoadedObjectFlag f) : hkbNode(f) { }
+};
+class hkbTimerModifier : public hkbModifier {
+public:
+  virtual ~hkbTimerModifier();
+  hkbTimerModifier(hkFinishLoadedObjectFlag f);
+};
+hkbTimerModifier::hkbTimerModifier(hkFinishLoadedObjectFlag f)
+  : hkbModifier(f)
+{
+  if (f.m_finishing) m_flagByte = 0x59;
+}
+}   // namespace f4m_141ef6230
+
+// @f4 0x141ef62b0
+// hkbTimerModifier::operator new   hkbtimermodifier.h:22
+namespace f4m_141ef62c0 {
+// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+
+typedef unsigned int uint32_t;
+
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
+
+extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
+
+class Handler
+{
+public:
+    virtual void FirstFunction();  // slot 0, not used here
+    virtual void Handle(uint32_t value);
+};
+
+struct ThreadData
+{
+    unsigned char unknown000[0x58];
+    Handler* handler;
+};
+
+void hkbTimerModifier_op_new(unsigned long long value)
+{
+    ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+    data->handler->Handle(static_cast<uint32_t>(value));
+}
+}   // namespace f4m_141ef62c0
+
+// @f4 0x141ef62e0
+// hkbTimerModifier::operator delete   hkbtimermodifier.h:22
+namespace f4m_141ef62f0 {
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
+
+extern unsigned long hkMemoryRouter_s_memoryRouter;
+
+struct GameObject
+{
+    uint8_t unknown000[0xa];
+    uint16_t storedIndex;
+};
+
+struct Handler;
+
+struct ThreadData
+{
+    uint8_t unknown000[0x58];
+    Handler* handler;
+};
+
+struct Handler
+{
+    virtual void unknown000();
+    virtual void unknown008();
+    virtual void unknown010(GameObject* object, unsigned int index);
+};
+
+void hkbTimerModifier_op_delete(GameObject* object, uint64_t index)
+{
+    uint16_t stored = object->storedIndex;
+    if (stored != 0xffff)
+        index = stored;
+    ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    Handler* handler = data->handler;
+    handler->unknown010(object, (unsigned int)index);
+}
+}   // namespace f4m_141ef62f0
+
+// @f4 0x141ef6330
+// hkbTimerModifier::`scalar deleting destructor'
+namespace f4m_141ef6340 {
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
+
+extern unsigned long hkMemoryRouter_s_memoryRouter;     // hkMemoryRouter::s_memoryRouter (TLS index)
+
+class hkMemoryAllocator
+{
+public:
+    virtual ~hkMemoryAllocator();
+    virtual void* blockAlloc(int numBytes);
+    virtual void blockFree(void* p, int numBytes);     // 0x10
+};
+
+class hkMemoryRouter
+{
+public:
+    static hkMemoryRouter& getInstance() { return *(hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter); }
+    hkMemoryAllocator& heap() { return *m_heap; }
+
+    char pad00[0x58];
+    hkMemoryAllocator* m_heap;          // 0x58
+};
+
+class Shared_141ef6340
+{
+public:
+	virtual void v0();
+	virtual void v1();
+	virtual void v2();
+	virtual void Destroy();
+
+	uint16_t count;               // 0x08
+	uint16_t extra;               // 0x0A
+
+	void Release() throw()
+	{
+		if (extra)
+		{
+			long old, desired;
+			do
+			{
+				old = *(long*)&count;
+				desired = old ^ (((old - 1) ^ old) & 0xffff);
+			} while (_InterlockedCompareExchange((long*)&count, desired, old) != old);
+			if ((desired & 0xffff) == 0)
+				Destroy();
+		}
+	}
+};
+
+class hkReferencedObject_141ef6340
+{
+public:
+	virtual ~hkReferencedObject_141ef6340() throw() {}
+
+	void operator delete(void* p, size_t nbytes)
+	{
+		hkReferencedObject_141ef6340* object = static_cast<hkReferencedObject_141ef6340*>(p);
+		hkMemoryRouter::getInstance().heap().blockFree(p, object->m_memSizeAndFlags == 0xFFFF ? (int)nbytes : object->m_memSizeAndFlags);
+	}
+
+	uint16_t m_referenceCount;      // 0x08
+	uint16_t m_memSizeAndFlags;     // 0x0A
+};
+
+class hkbTimerModifier : public hkReferencedObject_141ef6340
+{
+public:
+	void* hkbTimerModifier_scalar_deleting_destructor(uint32_t flags);
+
+	char pad10[0x58];
+	Shared_141ef6340* shared;       // 0x68
+	char pad70[8];
+};
+
+void hkbNode_dtor(hkbTimerModifier* self) throw();
+
+void* hkbTimerModifier::hkbTimerModifier_scalar_deleting_destructor(uint32_t flags)
+{
+	Shared_141ef6340* s = shared;
+	if (s)
+		s->Release();
+	shared = 0;
+	hkbNode_dtor(this);
+	if (flags & 1)
+		operator delete(this, sizeof(*this));
+	return this;
+}
+}   // namespace f4m_141ef6340

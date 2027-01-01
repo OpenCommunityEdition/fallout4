@@ -1,0 +1,15 @@
+{
+"1": {
+"?BSVisit_TraverseScenegraphNPCollision@f4m_14063aff0@@YAXPEAXPEB_N@Z": "??$TraverseScenegraphNPCollision@V<lambda_cf1d63106e5cbc3e7d302a8f958064a6>@@@BSVisit@@YA?AW4BSVisitControl@0@PEAVNiAVObject@@AEBV<lambda_cf1d63106e5cbc3e7d302a8f958064a6>@@@Z",
+"?BSVisit_TraverseScenegraphNPCollision@f4m_14063b0a0@@YAHPEAUNode@1@PEAUContext@1@@Z": "??$TraverseScenegraphNPCollision@V<lambda_cf1d63106e5cbc3e7d302a8f958064a6>@@@BSVisit@@YA?AW4BSVisitControl@0@PEAVNiAVObject@@AEBV<lambda_cf1d63106e5cbc3e7d302a8f958064a6>@@@Z",
+"?DAT_142c66ac0@f4m_14063af40@@3T__m128@@B": "__xmm@3dcccccd3dcccccd3dcccccd3dcccccd",
+"?DAT_142cbef80@f4m_14063af40@@3T__m128@@B": "__xmm@40000000400000004000000040000000",
+"?DAT_143828470@f4m_14063af40@@3T__m128@@B": "?g_vectorfConstants@@3QBT__m128@@B+0x20",
+"?RagdollFurnitureModifier_SetRagdollInFurnitureForScene@f4m_14063aff0@@YAXPEAX0_N@Z": "?SetRagdollInFurnitureForScene@RagdollFurnitureModifier@@QEAAXAEAVNiAVObject@@_N@Z",
+"?bhkNPCollisionObject_AccessBody@f4m_14063b030@@YAPEAUResult1@1@_K@Z": "?AccessBody@bhkNPCollisionObject@@QEAAPEAVhknpBody@@XZ",
+"?bhkNPCollisionObject_GetBodyId@f4m_14063b030@@YAPEAUResult0@1@_KPEAX@Z": "?GetBodyId@bhkNPCollisionObject@@QEBA?AUhknpBodyId@@XZ",
+"?lambda_cf1d6310_op_call@f4m_14063b030@@YAIPEAUObject@1@_K@Z": "<lambda_cf1d63106e5cbc3e7d302a8f958064a6>::operator()",
+"?lambda_cf1d6310_op_call@f4m_14063b0a0@@YAHPEAUContext@1@PEAUNode@1@@Z": "<lambda_cf1d63106e5cbc3e7d302a8f958064a6>::operator()",
+"?manifoldProcessCallback@RagdollFurnitureModifier@f4m_14063af40@@UEAAXAEBVhknpSimulationThreadContext@2@AEBVhknpModifierSharedData@2@AEBUhknpCdBody@2@2PEIAUhknpManifold@2@@Z": "?manifoldProcessCallback@RagdollFurnitureModifier@@UEAAXAEBVhknpSimulationThreadContext@@AEBVhknpModifierSharedData@@AEBUhknpCdBody@@2PEIAUhknpManifold@@@Z"
+}
+}

@@ -1,0 +1,74 @@
+#include "f4_common.h"
+#include <excpt.h>
+#include <exception>
+#include <windows.h>
+#include <stdint.h>
+
+// @f4 0x142937c90
+// _FindPESection   pesect.c:86
+namespace f4m_142937ca0 {
+extern "C" void* FindPESection(void* self, uint64_t value)
+{
+    uint8_t* base = reinterpret_cast<uint8_t*>(self);
+    uint8_t* header = base + *reinterpret_cast<int32_t*>(base + 0x3C);
+    uint16_t count = *reinterpret_cast<uint16_t*>(header + 6);
+    uint8_t* entry = header + 0x18 + *reinterpret_cast<uint16_t*>(header + 0x14);
+    for (uint32_t i = 0; i < count; ++i) {
+        uint32_t start = *reinterpret_cast<uint32_t*>(entry + 0xC);
+        if (value >= start) {
+            uint32_t end = start + *reinterpret_cast<uint32_t*>(entry + 8);
+            if (value < end) {
+                return entry;
+            }
+        }
+        entry += 0x28;
+    }
+    return nullptr;
+}
+}   // namespace f4m_142937ca0
+
+// @f4 0x142937ce0
+// _IsNonwritableInCurrentImage   pesect.c:143
+namespace f4m_142937cf0 {
+extern "C" uint8_t DAT_140000000[];
+extern "C" int _ValidateImageBase(void *);
+extern "C" uint64_t _FindPESection(void *, uint64_t);
+
+uint32_t IsNonwritableInCurrentImage(uint8_t *argument1)
+{
+  int value1;
+  uint64_t value2;
+
+  __try {
+    value1 = _ValidateImageBase((void *)(DAT_140000000));
+    if (value1 == 0) {
+      return 0;
+    }
+    value2 = _FindPESection((void *)(DAT_140000000), (uint64_t)(argument1 - DAT_140000000));
+    if (value2 == 0) {
+      return 0;
+    }
+    uint32_t flags = *(uint32_t *)(value2 + 0x24);
+    return (flags & 0x80000000) == 0;
+  } __except (GetExceptionCode() == STATUS_ACCESS_VIOLATION) {
+    return 0;
+  }
+}
+}   // namespace f4m_142937cf0
+
+// @f4 0x142937d30
+// _ValidateImageBase   pesect.c:38
+namespace f4m_142937d40 {
+// True when the image at base is a valid PE32+ image (MZ, PE and optional-header magic 0x20b).
+int ValidateImageBase(const char* base)
+{
+    if (*reinterpret_cast<const uint16_t*>(base) != 0x5A4D) {
+        return 0;
+    }
+    const char* headers = base + *reinterpret_cast<const int32_t*>(base + 0x3c);
+    if (*reinterpret_cast<const uint32_t*>(headers) != 0x4550) {
+        return 0;
+    }
+    return *reinterpret_cast<const uint16_t*>(headers + 0x18) == 0x20B;
+}
+}   // namespace f4m_142937d40

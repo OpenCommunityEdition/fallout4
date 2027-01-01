@@ -1,0 +1,9 @@
+{
+"1": {
+"?CxxSetUnhandledExceptionFilter@f4m_142937c58@@YAIXZ": "__CxxSetUnhandledExceptionFilter",
+"?CxxUnhandledExceptionFilter@f4m_142937c58@@3PAEA": "?__CxxUnhandledExceptionFilter@@YAJPEAU_EXCEPTION_POINTERS@@@Z",
+"?__CxxUnhandledExceptionFilter@f4m_142937c20@@YAJPEAU_EXCEPTION_POINTERS@@@Z": "?__CxxUnhandledExceptionFilter@@YAJPEAU_EXCEPTION_POINTERS@@@Z",
+"?crtSetUnhandledExceptionFilter@f4m_142937c58@@YA_K_K@Z": "__crtSetUnhandledExceptionFilter",
+"?terminate@f4m_142937c20@@YAXXZ": "?terminate@@YAXXZ"
+}
+}

@@ -1,0 +1,16 @@
+{
+"1": {
+"??0Lock@Scaleform@f4m_14210e7e0@@QEAA@I@Z": "??0Lock@Scaleform@@QEAA@I@Z",
+"??0MemoryHeap@Scaleform@f4m_14210e7e0@@QEAA@XZ": "??0MemoryHeap@Scaleform@@IEAA@XZ",
+"?DAT_142eae230@f4m_14210e7e0@@3QBQEBXB": "??_7MemoryHeap@Scaleform@@6B@",
+"?Scaleform_MemoryHeap_AssignToCurrentThread@f4m_14210e890@@YAX_K@Z": "?AssignToCurrentThread@MemoryHeap@Scaleform@@QEAAXXZ",
+"?Scaleform_MemoryHeap_ReleaseOnFree@f4m_14210ea00@@YAXPEAX000@Z": "?ReleaseOnFree@MemoryHeap@Scaleform@@QEAAXPEAX@Z",
+"?Scaleform_MemoryHeap_UltimateCheck@f4m_14210ea10@@YAXXZ": "?UltimateCheck@MemoryHeap@Scaleform@@QEAAXXZ",
+"?Scaleform_Memory_pGlobalHeap@f4m_14210ea10@@3PEAVType_146577eb0@1@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA"
+},
+"2": {
+"?DumpMemoryLeaks@MemoryHeap@Scaleform@f4m_14210e8e0@@QEAA_NXZ": "?DumpMemoryLeaks@MemoryHeap@Scaleform@@QEAA_NXZ",
+"?LockAndVisit@MemoryHeap@Scaleform@f4m_14210e990@@QEAAXPEAUHeapVisitor@123@@Z": "?LockAndVisit@MemoryHeap@Scaleform@@QEAAXPEAUHeapVisitor@12@@Z",
+"?VisitChildHeaps@MemoryHeap@Scaleform@f4m_14210ea30@@QEAAXPEAUHeapVisitor@123@@Z": "?VisitChildHeaps@MemoryHeap@Scaleform@@QEAAXPEAUHeapVisitor@12@@Z"
+}
+}

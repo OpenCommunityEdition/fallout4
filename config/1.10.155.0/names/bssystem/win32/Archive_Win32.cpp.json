@@ -1,0 +1,16 @@
+{
+"1": {
+"?ArchiveManager_TrimFileName@f4m_141b69ae0@@YAPEBDPEBD@Z": "?TrimFileName@ArchiveManager@@SAPEBDPEBD@Z",
+"?Archive_FindDirectory@f4m_141b69b40@@YA_NPEAUObject_141b69b40@1@AEAUHash_141b69b40@1@AEA_KPEBD@Z": "?FindDirectory@Archive@@QEAA_NAEAVBSHash@@AEA_KPEBD@Z",
+"?Archive_InvalidateFile@f4m_141b69b40@@YA_NPEAUObject_141b69b40@1@_KAEAUHash_141b69b40@1@PEBD@Z": "?InvalidateFile@Archive@@QEAA_N_KAEAVBSHash@@PEBD@Z",
+"?Archive_InvalidateOlderFilesByPath@f4m_141b69b40@@YAIPEAUObject_141b69b40@1@PEBD1PEAU_FILETIME@@@Z": "?InvalidateOlderFilesByPath@Archive@@IEAAIPEBD0PEAU_FILETIME@@@Z",
+"?BSHash_ctor@f4m_141b69b40@@YAXPEAUHash_141b69b40@1@PEBDI@Z": "??0BSHash@@QEAA@PEBDW4HASHPROCESS@0@@Z",
+"?DAT_142c4bc50@f4m_141b69b40@@3DA": "??_C@_01KICIPPFI@?2?$AA@",
+"?DAT_142e12870@f4m_141b69b40@@3DA": "??_C@_03EMIMMIHL@?$CK?4?$CK?$AA@",
+"?ReadFromArchive@ArchiveFile@f4m_141b69d80@@QEAA_KPEAX_K_J@Z": "?ReadFromArchive@ArchiveFile@@IEAA_KPEAX_K_J@Z",
+"?ReadFromBuffer@ArchiveFile@f4m_141b69d80@@QEAA_KPEAX_K@Z": "?ReadFromBuffer@ArchiveFile@@IEAA_KPEAX_K@Z",
+"Archive_PlatformGetLastWriteTime": "?PlatformGetLastWriteTime@Archive@@IEAA_NPEAU_FILETIME@@@Z",
+"imp_FindClose": "__imp_FindClose",
+"imp_FindFirstFileA": "__imp_FindFirstFileA"
+}
+}

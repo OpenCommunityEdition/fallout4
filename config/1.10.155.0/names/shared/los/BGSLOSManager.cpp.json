@@ -1,0 +1,7 @@
+{
+"1": {
+"?BGSLOSManager_dtor@f4m_1407fdb60@@YAX_K@Z": "??1BGSLOSManager@@QEAA@XZ",
+"?BGSLOSManager_pInstance@f4m_1407fdb60@@3_KA": "?pInstance@BGSLOSManager@@1PEAV1@EA",
+"?DAT_145a58028@f4m_1407fdb60@@3_KA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VBGSLOSManager@@U?$BSTSingletonSDMOpStaticBuffer@VBGSLOSManager@@@@@@@@CAAEAPEAVBGSLOSManager@@XZ@4PEAV3@EA"
+}
+}

@@ -1,0 +1,21 @@
+{
+"1": {
+"??0bnet_UniquePtr_dtor@f4m_1426c4e50@@QEAA@PEAUAccountData@1@P6AX0@Z@Z": "??1?$UniquePtr@VTwitchAccountInfoResult@bnet@@@bnet@@QEAA@XZ",
+"??0bnet_UniquePtr_dtor@f4m_1426c4e50@@QEAA@XZ": "??1?$UniquePtr@VTwitchAccountInfoResult@bnet@@@bnet@@QEAA@XZ",
+"??1bnet_UniquePtr_dtor@f4m_1426c4e50@@QEAA@XZ": "??1?$UniquePtr@VTwitchAccountInfoResult@bnet@@@bnet@@QEAA@XZ",
+"?CreateTwitchAccountData@TwitchConverter@bnet@f4m_1426c4e50@@SA?AVbnet_UniquePtr_dtor@3@AEBVElementNode@23@AEAW4BNetError@23@AEAUErrorMessage@3@@Z": "?CreateTwitchAccountData@TwitchConverter@bnet@@SA?AV?$UniquePtr@VTwitchAccountInfoResult@bnet@@@2@AEBVElementNode@2@AEAW4BNetError@2@AEAV?$FixedString@$0CAA@$0A@$0A@V?$StdAllocator@D@_impl@bnet@@@_impl@2@@Z",
+"?bnet_ElementNode_GetNode@f4m_1426c4e50@@YAHPEBVElementNode@bnet@1@PEBDPEAPEBV231@@Z": "?GetNode@ElementNode@bnet@@QEBA?AW4ErrorCode@12@PEBDPEAPEBV12@@Z",
+"?bnet_ElementNode_GetString@f4m_1426c4e50@@YAHPEBVElementNode@bnet@1@PEBDPEAUJsonStringView@1@@Z": "?GetString@ElementNode@bnet@@QEBA?AW4ErrorCode@12@PEBDAEAVJsonSubString@2@@Z",
+"?bnet_JsonSubString_CopyTo@f4m_1426c4e50@@YAXPEBUJsonStringView@1@PEAUAccountData@1@@Z": "??$CopyTo@V?$FixedString@$0CI@$00$00V?$StdAllocator@D@_impl@bnet@@@_impl@bnet@@@JsonSubString@bnet@@QEBAXAEAV?$FixedString@$0CI@$00$00V?$StdAllocator@D@_impl@bnet@@@_impl@1@@Z",
+"?bnet_JsonSubString_CopyTo_2@f4m_1426c4e50@@YAXPEBUJsonStringView@1@PEAU21@@Z": "??$CopyTo@V?$FixedString@$0EA@$00$00V?$StdAllocator@D@_impl@bnet@@@_impl@bnet@@@JsonSubString@bnet@@QEBAXAEAV?$FixedString@$0EA@$00$00V?$StdAllocator@D@_impl@bnet@@@_impl@1@@Z",
+"?bnet_JsonSubString_CopyTo_3@f4m_1426c4e50@@YAXPEBUJsonStringView@1@PEAU21@@Z": "??$CopyTo@V?$FixedString@$0GA@$00$00V?$StdAllocator@D@_impl@bnet@@@_impl@bnet@@@JsonSubString@bnet@@QEBAXAEAV?$FixedString@$0GA@$00$00V?$StdAllocator@D@_impl@bnet@@@_impl@1@@Z",
+"?detail_FixedString_Append@f4m_1426c4e50@@YAXPEAUErrorMessage@1@PEBD_K@Z": "?Append@?$FixedString@D$0CAA@$0A@$0A@V?$StdAllocator@D@_impl@bnet@@@_detail@_impl@bnet@@AEAAXPEBD_K@Z",
+"?dtor$0@?0??CreateTwitchAccountData@TwitchConverter@bnet@f4m_1426c4e50@@SA?AVbnet_UniquePtr_dtor@3@AEBVElementNode@23@AEAW4BNetError@23@AEAUErrorMessage@3@@Z@4HA": "??1?$UniquePtr@VTwitchAccountInfoResult@bnet@@@bnet@@QEAA@XZ",
+"?dtor$1@?0??CreateTwitchAccountData@TwitchConverter@bnet@f4m_1426c4e50@@SA?AVbnet_UniquePtr_dtor@3@AEBVElementNode@23@AEAW4BNetError@23@AEAUErrorMessage@3@@Z@4HA": "??1?$UniquePtr@VTwitchAccountInfoResult@bnet@@@bnet@@QEAA@XZ",
+"?impl_Memory_New@f4m_1426c4d30@@YAPEA_KXZ": "??$New@VTwitchAccountInfoResult@bnet@@@Memory@_impl@bnet@@SAPEAVTwitchAccountInfoResult@2@XZ",
+"?impl_Memory_New@f4m_1426c4e50@@YAPEAUAccountData@1@XZ": "??$New@VTwitchAccountInfoResult@bnet@@@Memory@_impl@bnet@@SAPEAVTwitchAccountInfoResult@2@XZ",
+"?impl_Memory_s_allocator@f4m_1426c4d30@@3P6A_KZZEA": "?s_allocator@Memory@_impl@bnet@@0VAllocator@3@A",
+"?impl_StringUtil_CodePointLength@f4m_1426c4e50@@YA_KPEBD@Z": "?CodePointLength@StringUtil@_impl@bnet@@SA_KPEBD@Z",
+"?impl_UniquePtrFactory_Create@f4m_1426c4e50@@YA?AUAccountHandle@1@PEAUAccountData@1@@Z": "??$Create@VTwitchAccountInfoResult@bnet@@@UniquePtrFactory@_impl@bnet@@SA?AV?$UniquePtr@VTwitchAccountInfoResult@bnet@@@2@PEAVTwitchAccountInfoResult@2@@Z"
+}
+}

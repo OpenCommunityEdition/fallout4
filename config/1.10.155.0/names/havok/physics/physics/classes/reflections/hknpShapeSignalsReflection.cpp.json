@@ -1,0 +1,18 @@
+{
+"1": {
+"?cleanupLoadedObjecthknpShapeSignals_f@f4m_141994790@@YAXPEAUObject@1@@Z": "cleanupLoadedObjecthknpShapeSignals",
+"?hkClass_ctor@f4m_142ae3c90@@YAXPEAXPEBDHI_JH0I0I22HH@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
+"?hkMemoryRouter_s_memoryRouter@f4m_1419947b0@@3V?$hkThreadLocalData@PEAVhkMemoryRouter@f4m_1419947b0@@@1@A": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
+"?hkMemoryRouter_s_memoryRouter@f4m_1419947f0@@3IA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
+"?hkSignal_destroy@f4m_141994790@@YAXPEAX@Z": "?destroy@hkSignal@@QEAAXXZ",
+"?hkSignal_destroy@f4m_1419947f0@@YAXPEAX@Z": "?destroy@hkSignal@@QEAAXXZ",
+"?hknpShapeSignalsClass_Members@f4m_142ae3c90@@3PAEA": "hknpShapeSignalsClass_Members",
+"?hknpShapeSignalsClass_f@f4m_141994780@@3PAEA": "?hknpShapeSignalsClass@@3VhkClass@@B",
+"?hknpShapeSignalsClass_f@f4m_142ae3c90@@3PAEA": "?hknpShapeSignalsClass@@3VhkClass@@B",
+"?hknpShapeSignalsEnums@f4m_142ae3c90@@3PAEA": "hknpShapeSignalsEnums",
+"?hknpShapeSignals_op_delete@f4m_1419947b0@@YAXPEAX_K@Z": "??3hknpShapeSignals@@SAXPEAX_K@Z",
+"?hknpShapeSignals_scalar_deleting_destructor@f4m_1419947f0@@YAPEAXPEAXI@Z": "??_GhknpShapeSignals@@QEAAPEAXI@Z",
+"?hknpShapeSignals_staticClass@f4m_141994780@@YAPEAXXZ": "?staticClass@hknpShapeSignals@@SAAEBVhkClass@@XZ",
+"?init_hknpShapeSignalsClass@f4m_142ae3c90@@YAXXZ": "`dynamic initializer for 'hknpShapeSignalsClass''"
+}
+}

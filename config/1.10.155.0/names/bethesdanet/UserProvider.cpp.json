@@ -1,0 +1,29 @@
+{
+"1": {
+"?CopyPointer@f4m_14264c1c0@@YAPEAUSmartPointer@1@PEBU21@PEAU21@@Z": "?lock@?$weak_ptr@VInternalUser@bnet@@@std@@QEBA?AV?$shared_ptr@VInternalUser@bnet@@@2@XZ",
+"?CxxThrowException@f4m_14264c140@@YAXPEAXPEBX@Z": "_CxxThrowException",
+"?RefHolder_Assign@f4m_14264bf00@@YAXPEAURefHolder@1@PEBU21@@Z": "??$_Resetw@VInternalUser@bnet@@@?$_Ptr_base@VInternalUser@bnet@@@std@@QEAAXAEBV01@@Z",
+"?bnet_GetWeakUser@f4m_14264c010@@YAXPEAX@Z": "?GetWeakUser@bnet@@YA?AV?$weak_ptr@VInternalUser@bnet@@@std@@AEAVUser@1@@Z",
+"?bnet_GetWeakUser@f4m_14264c060@@YA?AV?$weak_ptr@H@std@@AEBV23@@Z": "?GetWeakUser@bnet@@YA?AV?$weak_ptr@VInternalUser@bnet@@@std@@AEAVUser@1@@Z",
+"?bnet_UserLock_ctor@f4m_14264bf50@@YAPEAXPEAX0@Z": "??0UserLock@bnet@@QEAA@AEBV?$weak_ptr@VInternalUser@bnet@@@std@@@Z",
+"?bnet_UserProvider_GetUser@f4m_14264c040@@YA_K_K000@Z": "?GetUser@UserProvider@bnet@@QEBA?AVUserLock@2@XZ",
+"?bnet_UserProvider_ctor@f4m_14264bf70@@YAPEAUObject@1@PEAU21@_K@Z": "??0UserProvider@bnet@@QEAA@AEBVInternalUser@1@@Z",
+"?bnet_UserProvider_ctor_2@f4m_14264c010@@YAPEAXPEAX@Z": "??0UserProvider@bnet@@QEAA@AEBVUser@1@@Z",
+"?std_Ptr_base_Reset0@PtrBase_1425ef420@f4m_14264be80@@QEAAXPEAUObj_1425ef420@2@PEAURefBase_1425ef420@2@@Z": "?_Reset0@?$_Ptr_base@VInternalUser@bnet@@@std@@QEAAXPEAVInternalUser@bnet@@PEAV_Ref_count_base@2@@Z",
+"?std_Ptr_base_Reset0@f4m_14264c140@@YAXPEAX0PEAURefCountBlock_14264c140@1@@Z": "?_Reset0@?$_Ptr_base@VInternalUser@bnet@@@std@@QEAAXPEAVInternalUser@bnet@@PEAV_Ref_count_base@2@@Z",
+"?std_Ptr_base_Reset0@f4m_14264c220@@YAXPEAUPtrBase_14264c220@1@PEAXPEAUControlBlock_14264c220@1@@Z": "?_Reset0@?$_Ptr_base@VInternalUser@bnet@@@std@@QEAAXPEAVInternalUser@bnet@@PEAV_Ref_count_base@2@@Z",
+"?std_Ptr_base_Reset@PtrBase_1425ef420@f4m_14264be80@@QEAAXAEBU12@_N@Z": "??$_Reset@VInternalUser@bnet@@@?$_Ptr_base@VInternalUser@bnet@@@std@@QEAAXAEBV01@_N@Z",
+"?std_Ptr_base_Reset_2@f4m_14264c140@@YAXPEAX0PEAURefCountBlock_14264c140@1@_N@Z": "?_Reset@?$_Ptr_base@VInternalUser@bnet@@@std@@QEAAXPEAVInternalUser@bnet@@PEAV_Ref_count_base@2@_N@Z",
+"?std_enable_shared_from_this_shared_from_this@EnableSharedHolder_14264c220@f4m_14264c220@@QEAA?AUSharedPtr_14264c220@2@XZ": "?shared_from_this@?$enable_shared_from_this@VInternalUser@bnet@@@std@@QEAA?AV?$shared_ptr@VInternalUser@bnet@@@2@XZ",
+"?std_enable_shared_from_this_shared_from_this@f4m_14264bf70@@YAPEAUResult0@1@_KPEAX@Z": "?shared_from_this@?$enable_shared_from_this@VInternalUser@bnet@@@std@@QEAA?AV?$shared_ptr@VInternalUser@bnet@@@2@XZ",
+"?std_shared_ptr_ctor@f4m_14264be00@@YAPEAUTargetObject@1@PEAU21@@Z": "??$?0VInternalUser@bnet@@@?$shared_ptr@VInternalUser@bnet@@@std@@QEAA@AEBV?$weak_ptr@VInternalUser@bnet@@@1@_N@Z",
+"?std_weak_ptr_lock@f4m_14264bf50@@YAXPEAX0@Z": "?lock@?$weak_ptr@VInternalUser@bnet@@@std@@QEBA?AV?$shared_ptr@VInternalUser@bnet@@@2@XZ",
+"?std_weak_ptr_lock@f4m_14264c040@@YAX_K000I@Z": "?lock@?$weak_ptr@VInternalUser@bnet@@@std@@QEBA?AV?$shared_ptr@VInternalUser@bnet@@@2@XZ",
+"DAT_142c17b08": "__imp_??0exception@std@@QEAA@XZ",
+"DAT_14304ca80": "??_7bad_weak_ptr@std@@6B@",
+"DAT_1436c5070": "_TI2?AVbad_weak_ptr@std@@",
+"std_Ptr_base_Reset": "??$_Reset@VInternalUser@bnet@@@?$_Ptr_base@VInternalUser@bnet@@@std@@QEAAXAEBV01@_N@Z",
+"std_Ptr_base_Reset0": "?_Reset0@?$_Ptr_base@VInternalUser@bnet@@@std@@QEAAXPEAVInternalUser@bnet@@PEAV_Ref_count_base@2@@Z",
+"std_weak_ptr_ctor": "??$?0VInternalUser@bnet@@@?$weak_ptr@VInternalUser@bnet@@@std@@QEAA@AEBV?$shared_ptr@VInternalUser@bnet@@@1@PEAPEAX@Z"
+}
+}

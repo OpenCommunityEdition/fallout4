@@ -1,0 +1,27 @@
+{
+"1": {
+"??0BSSpeedSamplerModifier@f4m_141df2a50@@QEAA@VhkFinishLoadedObjectFlag@1@@Z": "??0BSSpeedSamplerModifier@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
+"?BSSpeedSamplerModifierClass_Members@f4m_142b08c60@@3PAEA": "BSSpeedSamplerModifierClass_Members",
+"?BSSpeedSamplerModifierClass_f@f4m_142b08c60@@3PAEA": "?BSSpeedSamplerModifierClass@@3VhkClass@@B",
+"?BSSpeedSamplerModifierTypeInfo_f@f4m_142b08cd0@@3PEBXEB": "?BSSpeedSamplerModifierTypeInfo@@3VhkTypeInfo@@B",
+"?BSSpeedSamplerModifier_Default@f4m_142b08c60@@3PAEA": "BSSpeedSamplerModifier_Default",
+"?BSSpeedSamplerModifier_ctor@f4m_141df2a20@@YAXPEAX@Z": "??0BSSpeedSamplerModifier@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
+"?DAT_142e7ea40@f4m_142b08cd0@@3PADA": "??_C@_0BH@HCHMPKFH@BSSpeedSamplerModifier?$AA@",
+"?DAT_142e7ea58@f4m_142b08cd0@@3PADA": "??_C@_0BI@NMOOIPGO@?$CBBSSpeedSamplerModifier?$AA@",
+"?DAT_14656f588@f4m_142b08cd0@@3PEBXEB": "?BSSpeedSamplerModifierTypeInfo@@3VhkTypeInfo@@B+0x8",
+"?DAT_14656f590@f4m_142b08cd0@@3P6AXXZEA": "?BSSpeedSamplerModifierTypeInfo@@3VhkTypeInfo@@B+0x10",
+"?DAT_14656f598@f4m_142b08cd0@@3P6AXXZEA": "?BSSpeedSamplerModifierTypeInfo@@3VhkTypeInfo@@B+0x18",
+"?DAT_14656f5a0@f4m_142b08cd0@@3PEAXEA": "?BSSpeedSamplerModifierTypeInfo@@3VhkTypeInfo@@B+0x20",
+"?DAT_14656f5a8@f4m_142b08cd0@@3_KA": "?BSSpeedSamplerModifierTypeInfo@@3VhkTypeInfo@@B+0x28",
+"?cleanupLoadedObjectBSSpeedSamplerModifier_f@f4m_141df2a40@@YAXPEAUObject@1@@Z": "cleanupLoadedObjectBSSpeedSamplerModifier",
+"?cleanupLoadedObjectBSSpeedSamplerModifier_f@f4m_142b08cd0@@YAXXZ": "cleanupLoadedObjectBSSpeedSamplerModifier",
+"?finishLoadedObjectBSSpeedSamplerModifier_f@f4m_141df2a20@@YAXPEAX@Z": "finishLoadedObjectBSSpeedSamplerModifier",
+"?finishLoadedObjectBSSpeedSamplerModifier_f@f4m_142b08cd0@@YAXXZ": "finishLoadedObjectBSSpeedSamplerModifier",
+"?getVtableBSSpeedSamplerModifier@f4m_141df2a50@@YAPEAXXZ": "getVtableBSSpeedSamplerModifier",
+"?getVtableBSSpeedSamplerModifier_f@f4m_142b08cd0@@YAPEAXXZ": "getVtableBSSpeedSamplerModifier",
+"?hkClass_ctor@f4m_142b08c60@@YAXPEAXPEBD0I_JH2H0I02HI@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
+"?hkbModifierClass@f4m_142b08c60@@3PAEA": "?hkbModifierClass@@3VhkClass@@B",
+"?init_BSSpeedSamplerModifierClass@f4m_142b08c60@@YAXXZ": "`dynamic initializer for 'BSSpeedSamplerModifierClass''",
+"?init_BSSpeedSamplerModifierTypeInfo@f4m_142b08cd0@@YAXXZ": "`dynamic initializer for 'BSSpeedSamplerModifierTypeInfo''"
+}
+}

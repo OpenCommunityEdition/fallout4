@@ -1,0 +1,58 @@
+{
+"1": {
+"??4?$hkRefPtr@VObj_1418e0610@f4m_1418e0610@@@f4m_1418e0610@@QEAAXPEAVObj_1418e0610@1@@Z": "??4?$hkRefPtr@$$CBVhkaAnimationBinding@@@@QEAAXPEBVhkaAnimationBinding@@@Z",
+"?DAT_142dd1e38@f4m_1418df940@@3PAEA": "??_7hkaDefaultAnimationControl@@6B@",
+"?clearAndDeallocate@?$hkArray_1418e0500@UElem_1418e0500@f4m_1418e0500@@@f4m_1418e0500@@QEAAXXZ": "??1?$hkArray@PEAVhkaDefaultAnimationControlListener@@UhkContainerHeapAllocator@@@@QEAA@XZ",
+"?clearAndDeallocate@?$hkArray_1418e07e0@UElem_1418e07e0@f4m_1418e07e0@@@f4m_1418e07e0@@QEAAXXZ": "?clearAndDeallocate@?$hkArray@PEAVhkaDefaultAnimationControlListener@@UhkContainerHeapAllocator@@@@QEAAXXZ",
+"?getExtractedMotionDeltaReferenceFrame@hkaDefaultAnimationControl@f4m_1418e0260@@UEBAXMAEAVhkQsTransformf@2@@Z": "?getExtractedMotionDeltaReferenceFrame@hkaDefaultAnimationControl@@UEBAXMAEAVhkQsTransformf@@@Z",
+"?getExtractedMotionDeltaReferenceFrameInternal@hkaAnimationControl@f4m_1418e0260@@IEBAXMAEAVhkQsTransformf@2@MM@Z": "?getExtractedMotionDeltaReferenceFrameInternal@hkaAnimationControl@@IEBAXMAEAVhkQsTransformf@@MM@Z",
+"?hkArrayBase_clearAndDeallocate@f4m_1418e0770@@YAXPEAUValueBuffer_141505ed0@1@PEAVAllocator_141505ed0@1@@Z": "?_clearAndDeallocate@?$hkArrayBase@PEAVhkaDefaultAnimationControlListener@@@@QEAAXAEAVhkMemoryAllocator@@@Z",
+"?hkContainerHeapAllocator_s_alloc@f4m_1418df940@@3PAEA": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
+"?hkMemoryRouter_s_memoryRouter@f4m_1418e0570@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
+"?hkMemoryRouter_s_memoryRouter@f4m_1418e05c0@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
+"?hkaAnimationControl_dtor@f4m_1418df940@@YAXPEAUObject@1@@Z": "??1hkaAnimationControl@@UEAA@XZ",
+"?hkaDefaultAnimationControlMapperData_op_delete@f4m_1418e05c0@@YAXPEAUGameObject@1@_K@Z": "??3hkaDefaultAnimationControlMapperData@@SAXPEAX_K@Z",
+"?hkaDefaultAnimationControl_dtor@f4m_1418df940@@YAXPEAUObject@1@@Z": "??1hkaDefaultAnimationControl@@UEAA@XZ",
+"?hkaDefaultAnimationControl_getNumTransformTrackToBoneIndices@f4m_1418e0010@@YAHPEAUObject@1@@Z": "?getNumTransformTrackToBoneIndices@hkaDefaultAnimationControl@@UEBAHXZ",
+"?hkaDefaultAnimationControl_getNumberOfFloatTracks@f4m_1418dfff0@@YAHPEAUObject@1@@Z": "?getNumberOfFloatTracks@hkaDefaultAnimationControl@@UEBAHXZ",
+"?hkaDefaultAnimationControl_getNumberOfTransformTracks@f4m_1418dffc0@@YAHPEAUObject@1@@Z": "?getNumberOfTransformTracks@hkaDefaultAnimationControl@@UEBAHXZ",
+"?hkaDefaultAnimationControl_getSkeletonMapper@f4m_1418dfee0@@YAPEAXPEAUNode_1418dfee0@1@@Z": "?getSkeletonMapper@hkaDefaultAnimationControl@@UEBAPEBVhkaSkeletonMapper@@XZ",
+"?hkaDefaultAnimationControl_getTransformTrackToBoneIndices@f4m_1418e0030@@YAPEAXPEAUObject@1@@Z": "?getTransformTrackToBoneIndices@hkaDefaultAnimationControl@@UEBAPEBFXZ",
+"?hkaDefaultAnimationControl_op_delete@f4m_1418e0570@@YAXPEAUGameObject@1@_K@Z": "??3hkaDefaultAnimationControl@@SAXPEAX_K@Z",
+"?hkaDefaultAnimationControl_samplePartialTracks@f4m_1418e0220@@YAXPEBUhkaDefaultAnimationControl@1@IPEAUhkQsTransformf@1@IPEAM@Z": "?samplePartialTracks@hkaDefaultAnimationControl@@UEBAXIPEAVhkQsTransformf@@IPEAM@Z",
+"?mapExtractedMotion@hkaSkeletonMapper@f4m_1418e0260@@QEBAXAEBVhkQsTransformf@2@AEAV32@@Z": "?mapExtractedMotion@hkaSkeletonMapper@@QEBAXAEBVhkQsTransformf@@AEAV2@@Z",
+"?mapPoseLocalSpace@hkaSkeletonMapper@f4m_1418e0050@@QEBAXPEBVhkQsTransformf@@PEAV3@PEBF2W4BlendHint@hkaAnimationBinding@2@PEBMPEAM@Z": "?mapPoseLocalSpace@hkaSkeletonMapper@@QEBAXPEBVhkQsTransformf@@PEAV2@PEBF2W4BlendHint@hkaAnimationBinding@@PEBMPEAM@Z",
+"?sampleTracks@hkaDefaultAnimationControl@f4m_1418e0050@@UEBAXPEAVhkQsTransformf@@PEAM@Z": "?sampleTracks@hkaDefaultAnimationControl@@UEBAXPEAVhkQsTransformf@@PEAM@Z",
+"?target_1418e06b0@f4m_1418e06b0@@YAPEAUhkObj@1@PEAU21@I@Z": "??_EhkaDefaultAnimationControl@@UEAAPEAXI@Z",
+"?target_1418e0710@f4m_1418e0710@@YAPEAUhkObj@1@PEAU21@I@Z": "??_EhkaDefaultAnimationControlMapperData@@UEAAPEAXI@Z",
+"hkContainerHeapAllocator_s_alloc": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
+"hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
+"hkaDefaultAnimationControlMapperData_dtor": "??1hkaDefaultAnimationControlMapperData@@UEAA@XZ",
+"hkaDefaultAnimationControl_dtor": "??1hkaDefaultAnimationControl@@UEAA@XZ"
+},
+"2": {
+"??0hkaAnimationControl@f4m_1418df710@@QEAA@PEBVhkaAnimationBinding@1@@Z": "??0hkaAnimationControl@@QEAA@PEBVhkaAnimationBinding@@@Z",
+"??0hkaAnimationControl@f4m_1418df860@@QEAA@PEBVhkaAnimationBinding@1@@Z": "??0hkaAnimationControl@@QEAA@PEBVhkaAnimationBinding@@@Z",
+"??0hkaDefaultAnimationControl@f4m_1418df710@@QEAA@PEBVhkaAnimationBinding@1@VhkBool@1@H@Z": "??0hkaDefaultAnimationControl@@QEAA@PEBVhkaAnimationBinding@@VhkBool@@H@Z",
+"??0hkaDefaultAnimationControl@f4m_1418df860@@QEAA@AEBV01@@Z": "??0hkaDefaultAnimationControl@@QEAA@AEBV0@@Z",
+"??0hkaDefaultAnimationControlMapperData@f4m_1418dff00@@QEAA@PEBVhkaSkeletonMapper@1@PEBVhkaAnimationBinding@1@@Z": "??0hkaDefaultAnimationControlMapperData@@QEAA@PEBVhkaSkeletonMapper@@PEBVhkaAnimationBinding@@@Z",
+"??1hkaDefaultAnimationControlMapperData@f4m_1418e03a0@@UEAA@XZ": "??1hkaDefaultAnimationControlMapperData@@UEAA@XZ",
+"??_7hkBaseObject@f4m_1418e03a0@@6B@": "??_7hkBaseObject@@6B@",
+"??_7hkaDefaultAnimationControl@f4m_1418df710@@6B@": "??_7hkaDefaultAnimationControl@@6B@",
+"??_7hkaDefaultAnimationControl@f4m_1418df860@@6B@": "??_7hkaDefaultAnimationControl@@6B@",
+"??_7hkaDefaultAnimationControlMapperData@f4m_1418e03a0@@6B@": "??_7hkaDefaultAnimationControlMapperData@@6B@",
+"?hkMemoryRouter_s_memoryRouter@f4m_1418dff00@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
+"?setSkeletonMapper@hkaDefaultAnimationControl@f4m_1418df860@@QEAAXPEBVhkaSkeletonMapper@2@@Z": "?setSkeletonMapper@hkaDefaultAnimationControl@@QEAAXPEBVhkaSkeletonMapper@@@Z",
+"?setSkeletonMapper@hkaDefaultAnimationControl@f4m_1418dff00@@QEAAXPEBVhkaSkeletonMapper@2@@Z": "?setSkeletonMapper@hkaDefaultAnimationControl@@QEAAXPEBVhkaSkeletonMapper@@@Z",
+"hkContainerHeapAllocator_s_alloc": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A"
+},
+"3": {
+"?getFutureTime@hkaDefaultAnimationControl@f4m_1418dfda0@@UEBAXMAEAMAEAH@Z": "?getFutureTime@hkaDefaultAnimationControl@@UEBAXMAEAMAEAH@Z",
+"?update@hkaDefaultAnimationControl@f4m_1418dfa00@@UEAAXM@Z": "?update@hkaDefaultAnimationControl@@UEAAXM@Z"
+},
+"4": {
+"??0hkaDefaultAnimationControlMapperData@f4m_1418e02f0@@QEAA@PEBVhkaSkeletonMapper@1@PEBVhkaAnimationBinding@@@Z": "??0hkaDefaultAnimationControlMapperData@@QEAA@PEBVhkaSkeletonMapper@@PEBVhkaAnimationBinding@@@Z",
+"DAT_142dd1ed0": "??_7hkaDefaultAnimationControlMapperData@@6B@",
+"hkaSkeletonMapper_initializeBindingMaps": "?initializeBindingMaps@hkaSkeletonMapper@@QEBAXPEBVhkaAnimationBinding@@AEAV?$hkArray@FUhkContainerHeapAllocator@@@@11@Z"
+}
+}

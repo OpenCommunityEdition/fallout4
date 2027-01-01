@@ -1,0 +1,26 @@
+{
+"1": {
+"?DAT_142c4a7c0@f4m_141896cb0@@3PEAXEA": "??_7hkBaseObject@@6B@",
+"?DAT_142dcd5e8@f4m_141896c80@@3PAEA": "??_7hkStdioStreamReader@@6B@",
+"?DAT_142dcd5e8@f4m_141896cb0@@3PEAXEA": "??_7hkStdioStreamReader@@6B@",
+"?hkMemoryRouter_s_memoryRouter@f4m_141896e20@@3IA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
+"?hkMemoryRouter_s_memoryRouter@f4m_141896e50@@3V?$hkThreadLocalData@PEAVhkMemoryRouter@f4m_141896e50@@@1@A": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
+"?hkSeekableStreamReader_op_new@f4m_141896e20@@YAX_K@Z": "??2hkSeekableStreamReader@@SAPEAX_K@Z",
+"?hkStdioStreamReader_ctor@f4m_141896c80@@YAPEAUObject@1@PEAU21@PEAX@Z": "??0hkStdioStreamReader@@QEAA@PEAX@Z",
+"?hkStdioStreamReader_dtor@f4m_141896cb0@@YAXPEAUStreamReader_141896cb0@1@@Z": "??1hkStdioStreamReader@@UEAA@XZ",
+"?hkStdioStreamReader_dtor@f4m_141896e50@@YAXPEAVhkReferencedObject@1@@Z": "??1hkStdioStreamReader@@UEAA@XZ",
+"?hkStdioStreamReader_isOk@f4m_141896d30@@YAPEAUObject2@1@PEAUObject@1@PEAU21@@Z": "?isOk@hkStdioStreamReader@@UEBA?AVhkBool@@XZ",
+"?hkStdioStreamReader_peek@f4m_141896d40@@YAHPEAUStream_141896d40@1@PEAXH@Z": "?peek@hkStdioStreamReader@@UEAAHPEAXH@Z",
+"?hkStdioStreamReader_scalar_deleting_destructor@f4m_141896e50@@YAPEAXPEAVhkReferencedObject@1@I@Z": "??_EhkStdioStreamReader@@UEAAPEAXI@Z",
+"?hkStdioStreamReader_seek@f4m_141896db0@@YAPEAHPEAUFileHandle_141896db0@1@PEAHHH@Z": "?seek@hkStdioStreamReader@@UEAA?AUhkResult@@HW4SeekWhence@hkSeekableStreamReader@@@Z",
+"?hkStdioStreamReader_tell@f4m_141896e10@@YAJPEAUStreamHolder_141896e10@1@@Z": "?tell@hkStdioStreamReader@@UEBAHXZ",
+"?imp_fclose@f4m_141896cb0@@3P6AXPEAX@ZEA": "__imp_fclose",
+"?read@hkStdioStreamReader@f4m_141896cf0@@UEAAHPEAXH@Z": "?read@hkStdioStreamReader@@UEAAHPEAXH@Z"
+},
+"2": {
+"?hkContainerTempAllocator_s_alloc@@3PEAEEA": "?s_alloc@hkContainerTempAllocator@@2UAllocator@1@A",
+"?hkMemoryRouter_s_memoryRouter@@3IA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
+"?hkStdioStreamReader_ctor@@YA_KPEAE0@Z": "??0hkStdioStreamReader@@QEAA@PEAX@Z",
+"?hkUtf8_WideFromUtf8_ctor@@YA_KPEAEPEAD@Z": "??0WideFromUtf8@hkUtf8@@QEAA@PEBD@Z"
+}
+}

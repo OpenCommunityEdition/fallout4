@@ -1,0 +1,28 @@
+{
+"1": {
+"??1hkpLinearClearanceConstraintData@f4m_141f73260@@UEAA@XZ": "??1hkpLinearClearanceConstraintData@@UEAA@XZ",
+"??_7hkBaseObject@f4m_141f73260@@6B@": "??_7hkBaseObject@@6B@",
+"??_7hkpLinearClearanceConstraintData@f4m_141f73260@@6B@": "??_7hkpLinearClearanceConstraintData@@6B@",
+"?DAT_142c89518@f4m_141f73830@@3MA": "__real@3727c5ac",
+"?hkpConstraintData_getConstraintInfoUtil@f4m_141f738d0@@YAXPEAXIPEBX@Z": "?getConstraintInfoUtil@hkpConstraintData@@SAXPEBUhkpConstraintAtom@@HAEAUConstraintInfo@1@@Z",
+"?hkpLinearClearanceConstraintData_Atoms_ctor@f4m_141f730b0@@YAPEAUObj_141f730b0@1@PEAU21@H@Z": "??0Atoms@hkpLinearClearanceConstraintData@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
+"?hkpLinearClearanceConstraintData_Atoms_ctor_2@f4m_141f73900@@YAPEAUInitTarget@1@PEAU21@@Z": "??0Atoms@hkpLinearClearanceConstraintData@@QEAA@XZ",
+"?hkpLinearClearanceConstraintData_Atoms_getAtoms@f4m_141f73990@@YAPEAXPEAX@Z": "?getAtoms@Atoms@hkpLinearClearanceConstraintData@@QEBAPEBUhkpConstraintAtom@@XZ",
+"?hkpLinearClearanceConstraintData_Atoms_getSizeOfAllAtoms@f4m_141f739b0@@YAHXZ": "?getSizeOfAllAtoms@Atoms@hkpLinearClearanceConstraintData@@QEBAHXZ",
+"?hkpLinearClearanceConstraintData_ctor@hkpLinearClearanceConstraintData@f4m_141f730e0@@QEAAPEAU12@XZ": "??0hkpLinearClearanceConstraintData@@QEAA@XZ",
+"?hkpLinearClearanceConstraintData_getConstraintInfo@f4m_141f738d0@@YAXPEAXPEBX@Z": "?getConstraintInfo@hkpLinearClearanceConstraintData@@UEBAXAEAUConstraintInfo@hkpConstraintData@@@Z",
+"?hkpLinearClearanceConstraintData_getRuntime@f4m_141f739a0@@YAPEAXPEAX@Z": "?getRuntime@hkpLinearClearanceConstraintData@@SAPEAURuntime@1@PEAUhkpConstraintRuntime@@@Z",
+"?hkpLinearClearanceConstraintData_getRuntimeInfo@f4m_141f738f0@@YAXPEAX0PEAUObject@1@@Z": "?getRuntimeInfo@hkpLinearClearanceConstraintData@@UEBAXVhkBool@@AEAURuntimeInfo@hkpConstraintData@@@Z",
+"?hkpLinearClearanceConstraintData_getType@f4m_141f73820@@YAHXZ": "?getType@hkpLinearClearanceConstraintData@@UEBAHXZ",
+"?hkpLinearClearanceConstraintData_setMotor@f4m_141f73750@@YAXPEAUHolder_141f73750@1@PEAVShared_1414cec70@1@@Z": "?setMotor@hkpLinearClearanceConstraintData@@QEAAXPEAVhkpConstraintMotor@@@Z",
+"?isOrthonormal@hkRotationf@f4m_141f73830@@QEBA_NM@Z": "?isOrthonormal@hkRotationf@@QEBA_NM@Z",
+"?isValid@hkpLinearClearanceConstraintData@f4m_141f73830@@UEBA?AVhkBool@2@XZ": "?isValid@hkpLinearClearanceConstraintData@@UEBA?AVhkBool@@XZ",
+"?setInBodySpace@hkpLinearClearanceConstraintData@f4m_141f732e0@@QEAAXW4Type@12@AEBVhkVector4f@@11111@Z": "?setInBodySpace@hkpLinearClearanceConstraintData@@QEAAXW4Type@1@AEBVhkVector4f@@11111@Z",
+"?setInBodySpace@hkpLinearClearanceConstraintData@f4m_141f73550@@QEAAXW4Type@12@AEBVhkVector4f@@11111@Z": "?setInBodySpace@hkpLinearClearanceConstraintData@@QEAAXW4Type@1@AEBVhkVector4f@@11111@Z",
+"?setInWorldSpace@hkpLinearClearanceConstraintData@f4m_141f732e0@@QEAAXW4Type@12@AEBVhkTransformf@@1AEBVhkVector4f@@22@Z": "?setInWorldSpace@hkpLinearClearanceConstraintData@@QEAAXW4Type@1@AEBVhkTransformf@@1AEBVhkVector4f@@22@Z",
+"DAT_142e7d028": "??_7hkpLinearClearanceConstraintData@@6B@",
+"DAT_143828620": "?g_vectorfConstants@@3QBT__m128@@B+0x1d0",
+"DAT_143828630": "?g_vectorfConstants@@3QBT__m128@@B+0x1e0",
+"DAT_143828640": "?g_vectorfConstants@@3QBT__m128@@B+0x1f0"
+}
+}

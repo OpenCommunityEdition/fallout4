@@ -1,0 +1,9 @@
+{
+"1": {
+"?BSResource_CacheDrive_FlushCache@f4m_141b8f5f0@@YAXXZ": "?FlushCache@CacheDrive@BSResource@@QEAAXXZ",
+"?BSResource_CacheDrive_GetShouldValidate@f4m_141b8f6b0@@YA_NXZ": "?GetShouldValidate@CacheDrive@BSResource@@AEAA_N_K@Z",
+"?BSResource_CacheDrive_PostValidate@f4m_141b8f6c0@@YAXXZ": "?PostValidate@CacheDrive@BSResource@@AEAAX_K@Z",
+"?BSResource_CacheDrive_SetupDrive@f4m_141b8f6a0@@YA_NXZ": "?SetupDrive@CacheDrive@BSResource@@CA_N_N@Z",
+"?InfoEqual@Task@CacheDrive@BSResource@f4m_141b8f600@@SA_NAEBUInfo@34@0@Z": "?InfoEqual@Task@CacheDrive@BSResource@@CA_NAEBUInfo@3@0@Z"
+}
+}

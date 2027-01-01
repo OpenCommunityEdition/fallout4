@@ -1,0 +1,25 @@
+{
+"1": {
+"?BSUtilityShaderMacros_Get@f4m_14291b550@@YAPEAUShaderDefine@1@IPEAU21@@Z": "?Get@BSUtilityShaderMacros@@YAPEAUShaderMacro@BSGraphics@@IPEAU23@@Z",
+"?BSUtilityShaderMacros_GetPixelShaderID@f4m_14291b9a0@@YAII@Z": "?GetPixelShaderID@BSUtilityShaderMacros@@YAII@Z",
+"?BSUtilityShaderMacros_GetShaderVersion@f4m_14291b9e0@@YAHXZ": "?GetShaderVersion@BSUtilityShaderMacros@@YAIXZ",
+"?BSUtilityShaderMacros_GetVertexShaderID@f4m_14291b990@@YAII@Z": "?GetVertexShaderID@BSUtilityShaderMacros@@YAII@Z",
+"?BSUtilityShaderPixelConstants_GetString@f4m_14291b400@@YAPEBDI@Z": "?GetString@BSUtilityShaderPixelConstants@@YAPEBDI@Z",
+"?BSUtilityShaderVertexConstants_GetSize@f4m_14291b390@@YAII@Z": "?GetSize@BSUtilityShaderVertexConstants@@YAII@Z",
+"?DAT_1430a1300@f4m_14291b400@@3QBDB": "??_C@_0EA@JJCJEMAJ@Add?9your?9constant?9to?9BSUtilitySh@",
+"?DAT_146733798@f4m_14291b550@@3IA": "$S4",
+"?MapKind@f4m_14291b4a0@@YAHI@Z": "?GetSize@BSUtilityShaderPixelConstants@@YAIII@Z",
+"?buffer_f@f4m_14291b550@@3PADA": "buffer",
+"?buffer_f@f4m_14291b9f0@@3PAEA": "buffer",
+"?buffer_f@f4m_14291ba30@@3PAEA": "buffer",
+"?lambda_e5e578d4@f4m_14291ba30@@YAPEAXXZ": "<lambda_e5e578d48b21fe6cc66d561f43c9daed>::<helper_func_cdecl>",
+"?lambda_e5e578d4_op_call@f4m_14291b9f0@@YAPEAXXZ": "<lambda_e5e578d48b21fe6cc66d561f43c9daed>::operator()",
+"?maxInstances@f4m_14291b550@@3PEBDEB": "maxInstances",
+"?snprintf_s@f4m_14291b9f0@@YAXPEAXHPEBDH@Z": "??$_snprintf_s@$0BE@@@YAHAEAY0BE@D_KPEBDZZ",
+"?snprintf_s@f4m_14291ba30@@YAXPEAXHPEBDH@Z": "??$_snprintf_s@$0BE@@@YAHAEAY0BE@D_KPEBDZZ",
+"BSUtilityShaderSamplers_GetString": "?GetString@BSUtilityShaderSamplers@@YAPEBDI@Z",
+"DAT_1430a1340": "??_C@_0DK@MLBNJGAH@Add?9your?9constant?9to?9BSUtilitySh@",
+"__ImageBase": "_sub_140000000",
+"snprintf_s": "??$_snprintf_s@$0BE@@@YAHAEAY0BE@D_KPEBDZZ"
+}
+}

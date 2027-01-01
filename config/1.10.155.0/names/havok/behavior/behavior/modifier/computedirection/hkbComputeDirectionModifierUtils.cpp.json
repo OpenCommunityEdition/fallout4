@@ -1,0 +1,40 @@
+{
+"1": {
+"?coeff0_f@f4m_141fca4a0@@3T__m128@@B": "coeff0",
+"?coeff0_f@f4m_141fca5a0@@3T__m128@@B": "coeff0",
+"?coeff1_f@f4m_141fca4a0@@3T__m128@@B": "coeff1",
+"?coeff1_f@f4m_141fca5a0@@3T__m128@@B": "coeff1",
+"?coeff2_f@f4m_141fca4a0@@3T__m128@@B": "coeff2",
+"?coeff2_f@f4m_141fca5a0@@3T__m128@@B": "coeff2",
+"?coeff3_f@f4m_141fca4a0@@3T__m128@@B": "coeff3",
+"?coeff3_f@f4m_141fca5a0@@3T__m128@@B": "coeff3",
+"?coeff4_f@f4m_141fca4a0@@3T__m128@@B": "coeff4",
+"?coeff4_f@f4m_141fca5a0@@3T__m128@@B": "coeff4",
+"?hkMath_asin@f4m_141fca5a0@@YAMM@Z": "hkMath::asin",
+"?hkMath_hkSse_floatHalf@f4m_141fca4a0@@3T__m128@@B": "?hkSse_floatHalf@hkMath@@3QBHB",
+"?hkMath_hkSse_floatHalf@f4m_141fca5a0@@3T__m128@@B": "?hkSse_floatHalf@hkMath@@3QBHB",
+"?hkMath_hkSse_floatOne@f4m_141fca4a0@@3T__m128@@B": "?hkSse_floatOne@hkMath@@3QBHB",
+"?hkMath_hkSse_floatOne@f4m_141fca5a0@@3T__m128@@B": "?hkSse_floatOne@hkMath@@3QBHB",
+"?hkMath_hkSse_piOver2@f4m_141fca4a0@@3T__m128@@B": "?hkSse_piOver2@hkMath@@3QBHB",
+"?hkMath_hkSse_piOver2@f4m_141fca5a0@@3T__m128@@B": "?hkSse_piOver2@hkMath@@3QBHB",
+"?hkMath_hkSse_signMask@f4m_141fca4a0@@3T__m128@@B": "?hkSse_signMask@hkMath@@3QBHB",
+"?hkMath_hkSse_signMask@f4m_141fca5a0@@3T__m128@@B": "?hkSse_signMask@hkMath@@3QBHB",
+"?linearLimit_f@f4m_141fca4a0@@3T__m128@@B": "linearLimit",
+"?linearLimit_f@f4m_141fca5a0@@3T__m128@@B": "linearLimit",
+"?quadAsin_141fca4a0@hkMath@f4m_141fca4a0@@YA?AT__m128@@T3@@Z": "hkMath::quadAsin"
+},
+"2": {
+"?DAT_142dfcd08@@3MB": "__real@42652ee1",
+"?coeff0_f@@3QBHB": "coeff0",
+"?coeff1_f@@3QBHB": "coeff1",
+"?coeff2_f@@3QBHB": "coeff2",
+"?coeff3_f@@3QBHB": "coeff3",
+"?coeff4_f@@3QBHB": "coeff4",
+"?hkMath_hkSse_floatHalf@hkMath@@3QBHB": "?hkSse_floatHalf@hkMath@@3QBHB",
+"?hkMath_hkSse_floatOne@hkMath@@3QBHB": "?hkSse_floatOne@hkMath@@3QBHB",
+"?hkMath_hkSse_floatThree@hkMath@@3QBHB": "?hkSse_floatThree@hkMath@@3QBHB",
+"?hkMath_hkSse_piOver2@hkMath@@3QBHB": "?hkSse_piOver2@hkMath@@3QBHB",
+"?hkMath_hkSse_signMask@hkMath@@3QBHB": "?hkSse_signMask@hkMath@@3QBHB",
+"?linearLimit_f@@3QBHB": "linearLimit"
+}
+}

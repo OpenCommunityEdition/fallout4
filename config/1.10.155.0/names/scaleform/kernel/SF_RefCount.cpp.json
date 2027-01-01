@@ -1,0 +1,26 @@
+{
+"1": {
+"??2?$NewOverrideBase@$01@Scaleform@f4m_14210eb50@@SAPEAX_KPEAUMemAddressStub@12@@Z": "??2?$NewOverrideBase@$01@Scaleform@@SAPEAX_KPEAUMemAddressStub@1@@Z",
+"?DAT_142eaf320@f4m_14210eaf0@@3PEAEEA": "??_7RefCountNTSImplCore@Scaleform@@6B@",
+"?DAT_142eaf320@f4m_14210eb80@@3PEAXEA": "??_7RefCountNTSImplCore@Scaleform@@6B@",
+"?DAT_142eb4bc8@f4m_14210eaf0@@3EA": "??_7RefCountWeakSupportImpl@Scaleform@@6B@",
+"?DAT_142eb4bc8@f4m_14210eb80@@3PEAXEA": "??_7RefCountWeakSupportImpl@Scaleform@@6B@",
+"?Release@RefCountVImpl@Scaleform@f4m_14210ecd0@@UEAAXXZ": "?Release@RefCountVImpl@Scaleform@@UEAAXXZ",
+"?Scaleform_Memory_pGlobalHeap@f4m_14210eaf0@@3PEA_JEA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",
+"?Scaleform_Memory_pGlobalHeap@f4m_14210eb50@@3PEAVMemoryHeap@Scaleform@1@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",
+"?Scaleform_Memory_pGlobalHeap@f4m_14210eb80@@3PEAUHeapInterface@1@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",
+"?Scaleform_Memory_pGlobalHeap@f4m_14210ec10@@3PEAVGlobalHeap@Scaleform@1@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",
+"?Scaleform_RefCountImplCore_dtor@f4m_14210ead0@@YAXPEAX@Z": "??1RefCountImplCore@Scaleform@@UEAA@XZ",
+"?Scaleform_RefCountImpl_AddRef@FUN_14210ebf0_RefCounted@f4m_14210ebf0@@QEAAIXZ": "?AddRef@RefCountImpl@Scaleform@@QEAAXXZ",
+"?Scaleform_RefCountImpl_Release@RefCountImpl@Scaleform@f4m_14210ec90@@QEAAXXZ": "?Release@RefCountImpl@Scaleform@@QEAAXXZ",
+"?Scaleform_RefCountNTSImplCore_dtor@f4m_14210eae0@@YAXPEAX@Z": "??1RefCountNTSImplCore@Scaleform@@UEAA@XZ",
+"?Scaleform_RefCountNTSImpl_Release@RefCountNTSImpl@Scaleform@f4m_14210ecb0@@QEBAXXZ": "?Release@RefCountNTSImpl@Scaleform@@QEBAXXZ",
+"?Scaleform_RefCountVImpl_AddRef@f4m_14210ec00@@YAHPEAURefCounted_14210ec00@1@@Z": "?AddRef@RefCountVImpl@Scaleform@@UEAAXXZ",
+"?Scaleform_RefCountWeakSupportImpl_CreateWeakProxy@RefCountWeakSupportImpl@Scaleform@f4m_14210ec10@@QEBAPEAVWeakPtrProxy@23@XZ": "?CreateWeakProxy@RefCountWeakSupportImpl@Scaleform@@QEBAPEAVWeakPtrProxy@2@XZ",
+"?Scaleform_RefCountWeakSupportImpl_dtor@f4m_14210eaf0@@YAXPEAE@Z": "??1RefCountWeakSupportImpl@Scaleform@@UEAA@XZ",
+"?Scaleform_RefCountWeakSupportImpl_scalar_deleting_destructor@RefCountWeakSupportImpl@Scaleform@f4m_14210eb80@@QEAAPEAXI@Z": "??_ERefCountWeakSupportImpl@Scaleform@@UEAAPEAXI@Z",
+"DAT_142d274a0": "??_7RefCountImplCore@Scaleform@@6B@",
+"DAT_142eaf320": "??_7RefCountNTSImplCore@Scaleform@@6B@",
+"op_delete": "??3@YAXPEAX@Z"
+}
+}

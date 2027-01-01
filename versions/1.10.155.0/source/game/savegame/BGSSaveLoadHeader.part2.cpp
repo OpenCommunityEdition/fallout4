@@ -1,0 +1,263 @@
+#include "f4_common.h"
+#include "NiRefObject.h"
+#include "TESForm.h"
+#include "ActorValueOwner.h"
+#include "BSTEventSink.h"
+#include "BSTEventSource.h"
+#include "BSFixedString.h"
+#include "Actor.h"
+#include <string.h>
+#include "Setting.h"
+
+// @f4 0x140ce8d30
+// BGSSaveLoadHeader::SaveHeader   bgssaveloadheader.cpp:170
+namespace f4m_140ce8d40 {
+class PlayerCharacter : public Actor {};
+// Only slot 58 (+0x1d0) is called; the other slots stand in so it lands at that offset.
+class TESRace {
+public:
+  virtual void Slot00();
+  virtual void Slot01();
+  virtual void Slot02();
+  virtual void Slot03();
+  virtual void Slot04();
+  virtual void Slot05();
+  virtual void Slot06();
+  virtual void Slot07();
+  virtual void Slot08();
+  virtual void Slot09();
+  virtual void Slot10();
+  virtual void Slot11();
+  virtual void Slot12();
+  virtual void Slot13();
+  virtual void Slot14();
+  virtual void Slot15();
+  virtual void Slot16();
+  virtual void Slot17();
+  virtual void Slot18();
+  virtual void Slot19();
+  virtual void Slot20();
+  virtual void Slot21();
+  virtual void Slot22();
+  virtual void Slot23();
+  virtual void Slot24();
+  virtual void Slot25();
+  virtual void Slot26();
+  virtual void Slot27();
+  virtual void Slot28();
+  virtual void Slot29();
+  virtual void Slot30();
+  virtual void Slot31();
+  virtual void Slot32();
+  virtual void Slot33();
+  virtual void Slot34();
+  virtual void Slot35();
+  virtual void Slot36();
+  virtual void Slot37();
+  virtual void Slot38();
+  virtual void Slot39();
+  virtual void Slot40();
+  virtual void Slot41();
+  virtual void Slot42();
+  virtual void Slot43();
+  virtual void Slot44();
+  virtual void Slot45();
+  virtual void Slot46();
+  virtual void Slot47();
+  virtual void Slot48();
+  virtual void Slot49();
+  virtual void Slot50();
+  virtual void Slot51();
+  virtual void Slot52();
+  virtual void Slot53();
+  virtual void Slot54();
+  virtual void Slot55();
+  virtual void Slot56();
+  virtual void Slot57();
+  virtual const char *GetName();
+};
+// Only the race pointer at +0x1b8 is read (the listing loads it from the player's base object).
+class TESNPC {
+public:
+  char pad[0x1b8];
+  TESRace *pRace;
+};
+class BGSSaveLoadFile;
+// The save number is read at +0x28 of the manager.
+class BGSSaveLoadManager {
+public:
+  char pad[0x28];
+  int iSaveGameNumber;
+};
+// Height and width are read at +0x28 and +0x2a of the renderer texture hanging off the NiTexture at +0x38.
+class ScreenTexture {
+public:
+  char pad[0x28];
+  unsigned short usHeight, usWidth;
+};
+class NiTexture : public NiRefObject {
+public:
+  char pad[0x28];
+  ScreenTexture *pRendererTexture;
+};
+
+template <class T> class NiPointer {
+public:
+  T *m_pObject;
+  // The temporary passed to SaveScreenShot is stored twice in the listing (before and after the
+  // reference increment), so the pointer is held in a local and stored again after the increment.
+  NiPointer(const NiPointer &arOther) {
+    T *p = arOther.m_pObject;
+    m_pObject = p;
+    if (p)
+      p->IncRefCount();
+    m_pObject = p;
+  }
+  ~NiPointer() {
+    if (m_pObject)
+      m_pObject->DecRefCount();
+  }
+};
+
+struct SYSTEMTIME {
+  unsigned short wYear, wMonth, wDayOfWeek, wDay, wHour, wMinute, wSecond, wMilliseconds;
+};
+struct FILETIME {
+  unsigned long dwLowDateTime, dwHighDateTime;
+};
+extern "C" __declspec(dllimport) void __stdcall GetLocalTime(SYSTEMTIME *);
+extern "C" __declspec(dllimport) int __stdcall SystemTimeToFileTime(const SYSTEMTIME *, FILETIME *);
+extern "C" __declspec(dllimport) int __stdcall LocalFileTimeToFileTime(const FILETIME *, FILETIME *);
+
+class BGSSaveGameBuffer {
+public:
+  BGSSaveGameBuffer();
+  virtual ~BGSSaveGameBuffer();
+  char *data;
+  unsigned capacity, position;
+  void SaveString(const char *apString, unsigned aiUnusuedMetaDataArg);
+  void Save(BGSSaveLoadFile *apFile);
+  void SaveDataEndian(const void *source, unsigned bytes, unsigned elementSize, unsigned flags);
+  template <class T> void SaveData(const T *source, unsigned bytes, unsigned flags = 0) {
+    if (bytes == sizeof(T)) {
+      T value = *source;
+      unsigned end = position + sizeof(T);
+      if (end > capacity)
+        ExpandBuffer(end);
+      *reinterpret_cast<T *>(data + position) = value;
+      position = end;
+    } else {
+      SaveDataEndian(source, bytes, sizeof(T), flags);
+    }
+  }
+protected:
+  void ExpandBuffer(unsigned auiMinSize);
+};
+
+extern const char *pSaveGameHeaderString;
+extern BGSSaveLoadManager *pSaveLoadManager;
+extern PlayerCharacter *pPlayer;
+extern unsigned BSTPoint2_ZERO, DAT_145b5bc14;
+extern unsigned __int64 BGSSaveLoadFile_Write(BGSSaveLoadFile *self, void const *apBuffer, unsigned __int64 aiBytes);
+extern int BGSSaveLoadManager_GetMajorVersion(BGSSaveLoadManager *self);
+extern char const *TESObjectREFR_GetBaseFullName(TESObjectREFR const *self);
+extern unsigned short Actor_GetLevel(Actor const *self);
+extern void BGSSaveLoadManager_GetPlayerLocationName(BGSSaveLoadManager const *self, char *apLocationName);
+extern void BGSSaveLoadManager_GetPlayTimeString(BGSSaveLoadManager *self, char *apPlayTimeString, bool __formal);
+// The listing calls the TESNPC spelling of GetSex (same code as TESActorBase::GetSex), so the receiver is a TESNPC.
+extern int TESActorBase_GetSex(TESNPC const *self);
+extern float PlayerCharacter_GetLevelProgress(PlayerCharacter const *self);
+extern float PlayerCharacter_GetLevelThreshold(PlayerCharacter const *self);
+namespace ScreenShot {
+void SaveScreenShot(BGSSaveLoadFile *apFile, NiPointer<NiTexture> aspScreenshot);
+}
+
+class BGSSaveLoadHeader {
+public:
+  static void SaveHeader(BGSSaveLoadFile *apFile, NiPointer<NiTexture> aspScreenshot);
+};
+
+// src: PC_PDB_2019 0x140ce8d40
+void BGSSaveLoadHeader::SaveHeader(BGSSaveLoadFile *apFile, NiPointer<NiTexture> aspScreenshot) {
+  unsigned int uiLength = static_cast<unsigned int>(strlen(pSaveGameHeaderString));
+  BGSSaveLoadFile_Write(apFile, pSaveGameHeaderString, uiLength);
+  BGSSaveGameBuffer saveBuffer;
+  int iversion = BGSSaveLoadManager_GetMajorVersion(pSaveLoadManager);
+  saveBuffer.SaveData(&iversion, sizeof(iversion));
+  int isaveGameNumber = pSaveLoadManager->iSaveGameNumber;
+  saveBuffer.SaveData(&isaveGameNumber, sizeof(isaveGameNumber));
+  saveBuffer.SaveString(TESObjectREFR_GetBaseFullName(pPlayer), 0);
+  unsigned iplayerLevel = Actor_GetLevel(pPlayer);
+  saveBuffer.SaveData(&iplayerLevel, sizeof(iplayerLevel));
+  char pplayTime[260];
+  char plocation[260];
+  BGSSaveLoadManager_GetPlayerLocationName(pSaveLoadManager, plocation);
+  saveBuffer.SaveString(plocation, 0);
+  BGSSaveLoadManager_GetPlayTimeString(pSaveLoadManager, pplayTime, true);
+  saveBuffer.SaveString(pplayTime, 0);
+  TESNPC *pNPC = reinterpret_cast<TESNPC *>(pPlayer->data.pObjectReference);
+  saveBuffer.SaveString(pNPC->pRace->GetName(), 0);
+  unsigned short isex = static_cast<unsigned short>(TESActorBase_GetSex(pNPC));
+  saveBuffer.SaveData(&isex, sizeof(isex));
+  float fprogress = PlayerCharacter_GetLevelProgress(pPlayer);
+  float fthreshold = PlayerCharacter_GetLevelThreshold(pPlayer);
+  saveBuffer.SaveData(&fprogress, sizeof(fprogress));
+  saveBuffer.SaveData(&fthreshold, sizeof(fthreshold));
+  SYSTEMTIME localTime;
+  FILETIME localFileTime, UTCFileTime;
+  GetLocalTime(&localTime);
+  SystemTimeToFileTime(&localTime, &localFileTime);
+  LocalFileTimeToFileTime(&localFileTime, &UTCFileTime);
+  unsigned uiHighTime = UTCFileTime.dwHighDateTime;
+  unsigned uilowTime = UTCFileTime.dwLowDateTime;
+  saveBuffer.SaveData(&uilowTime, sizeof(uilowTime));
+  saveBuffer.SaveData(&uiHighTime, sizeof(uiHighTime));
+  unsigned screenShotDims[2] = {BSTPoint2_ZERO, DAT_145b5bc14};
+  {
+    // A reference-counted copy that lives only while the dimensions are read (the listing increments
+    // and decrements around the reads).
+    NiPointer<NiTexture> spScreenshot(aspScreenshot);
+    if (spScreenshot.m_pObject && spScreenshot.m_pObject->pRendererTexture) {
+      screenShotDims[0] = spScreenshot.m_pObject->pRendererTexture->usWidth;
+      screenShotDims[1] = spScreenshot.m_pObject->pRendererTexture->usHeight;
+    }
+  }
+  saveBuffer.SaveData(&screenShotDims[0], sizeof(unsigned));
+  saveBuffer.SaveData(&screenShotDims[1], sizeof(unsigned));
+  saveBuffer.Save(apFile);
+  if (screenShotDims[0] != BSTPoint2_ZERO || screenShotDims[1] != DAT_145b5bc14)
+    ScreenShot::SaveScreenShot(apFile, aspScreenshot);
+}
+}   // namespace f4m_140ce8d40
+
+// @f4 0x142a9cb10
+// `dynamic initializer for 'sSaveGameFaceScreenshotName''   bgssaveloadheader.cpp:123
+namespace f4m_142a9cb20 {
+// src: PC_PDB_2019 0x142a9cb20: sSaveGameFaceScreenshotName. One definition, two functions: its dynamic initializer 0x142a9cb20 and its atexit
+// destructor 0x142bd8260.
+SettingT<INISettingCollection> sSaveGameFaceScreenshotName("sSaveGameFaceScreenshotName", "BGSSaveLoadHeader_FaceScreenshot");
+}   // namespace f4m_142a9cb20
+
+// @f4 0x142a9cb70
+// `dynamic initializer for 'sSaveGameScreenshotName''   bgssaveloadheader.cpp:122
+namespace f4m_142a9cb80 {
+// src: PC_PDB_2019 0x142a9cb80: sSaveGameScreenshotName. One definition, two functions: its dynamic initializer 0x142a9cb80 and its atexit
+// destructor 0x142bd82a0.
+SettingT<INISettingCollection> sSaveGameScreenshotName("sSaveGameScreenshotName", "BGSSaveLoadHeader_Screenshot");
+}   // namespace f4m_142a9cb80
+
+// @f4 0x142bd8250
+// `dynamic atexit destructor for 'sSaveGameFaceScreenshotName''
+namespace f4m_142bd8260 {
+// src: PC_PDB_2019 0x142a9cb20: sSaveGameFaceScreenshotName. One definition, two functions: its dynamic initializer 0x142a9cb20 and its atexit
+// destructor 0x142bd8260.
+SettingT<INISettingCollection> sSaveGameFaceScreenshotName("sSaveGameFaceScreenshotName", "BGSSaveLoadHeader_FaceScreenshot");
+}   // namespace f4m_142bd8260
+
+// @f4 0x142bd8290
+// `dynamic atexit destructor for 'sSaveGameScreenshotName''
+namespace f4m_142bd82a0 {
+// src: PC_PDB_2019 0x142a9cb80: sSaveGameScreenshotName. One definition, two functions: its dynamic initializer 0x142a9cb80 and its atexit
+// destructor 0x142bd82a0.
+SettingT<INISettingCollection> sSaveGameScreenshotName("sSaveGameScreenshotName", "BGSSaveLoadHeader_Screenshot");
+}   // namespace f4m_142bd82a0

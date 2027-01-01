@@ -1,0 +1,42 @@
+{
+"1": {
+"?BSGamepadDevice_FLerp@f4m_141b33d60@@YAMMMMMM@Z": "?FLerp@BSGamepadDevice@@KAMMMMMM@Z",
+"?BSPCOrbisGamepadDevice_NormalizeThumbstickValue@f4m_141b33d60@@YAXPEAVBSPCOrbisGamepadDevice@1@HHPEAM1@Z": "?NormalizeThumbstickValue@BSPCOrbisGamepadDevice@@MEBAXHHAEAM0@Z",
+"?BSPCOrbisGamepadDevice_ResetDeviceLight@HandleOwner@f4m_141b33d50@@QEAAHXZ": "?ResetDeviceLight@BSPCOrbisGamepadDevice@@UEAAXXZ",
+"?BSPCOrbisGamepadDevice_SetDeviceLight@BSPCOrbisGamepadDevice@f4m_141b33d10@@QEAAXPEBUColorInput@2@@Z": "?SetDeviceLight@BSPCOrbisGamepadDevice@@UEAAXAEAY02$$CBI@Z",
+"?BSPCOrbisGamepadDevice_Shutdown@f4m_141b33c40@@YAXPEBUObject_141b33c40@1@@Z": "?Shutdown@BSPCOrbisGamepadDevice@@UEAAXXZ",
+"?ClearInputState@BSPCOrbisGamepadDevice@f4m_141b33c60@@QEAAXXZ": "?ClearInputState@BSPCOrbisGamepadDevice@@UEAAXXZ",
+"?memset@f4m_141b33c60@@YA_J_JHH@Z": "memset",
+"?scePadClose@f4m_141b33c40@@YAXH@Z": "scePadClose",
+"?scePadResetLightBar@f4m_141b33d50@@YAHI@Z": "scePadResetLightBar",
+"?scePadSetLightBar@f4m_141b33d10@@YAXHPEAUPadColor@1@@Z": "scePadSetLightBar",
+"BSInputDevice_LoadButtonInfoFromStream": "?LoadButtonInfoFromStream@BSInputDevice@@IEAA_NAEAVNiBinaryStream@@@Z",
+"BSPCOrbisGamepadDevice_Initialize": "?Initialize@BSPCOrbisGamepadDevice@@UEAAXXZ",
+"ControlMap_SwitchGamepadBindings": "?SwitchGamepadBindings@ControlMap@@QEAAXW4PC_GAMEPAD_TYPE@@@Z",
+"DAT_1459da210": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VControlMap@@U?$BSTSingletonSDMOpStaticBuffer@VControlMap@@@@@@@@CAAEAPEAVControlMap@@XZ@4PEAV3@EA",
+"NiMemStream_ctor": "??0NiMemStream@@QEAA@PEBX_K@Z",
+"NiMemStream_dtor": "??1NiMemStream@@UEAA@XZ"
+},
+"2": {
+"?BSGamepadDevice_NormalizeTriggerValue@f4m_141b33890@@YAMPEBVBSGamepadDevice@1@HM@Z": "?NormalizeTriggerValue@BSGamepadDevice@@IEBAMHM@Z",
+"?BSGamepadDevice_ProcessThumbstickValue@f4m_141b33890@@YAXPEAVBSGamepadDevice@1@HHMMAEAM1@Z": "?ProcessThumbstickValue@BSGamepadDevice@@IEAAXHHMMAEAM0@Z",
+"?BSInputDevice_CreateButtonEvent@f4m_141b33890@@YAXPEAVBSInputDevice@1@HM_N1@Z": "?CreateButtonEvent@BSInputDevice@@IEAAXHM_N0@Z",
+"?BSInputDevice_CreateButtonEvent_2@f4m_141b33890@@YAXPEAVBSInputDevice@1@HMMM@Z": "?CreateButtonEvent@BSInputDevice@@IEAAXHMMM@Z",
+"?BSInputEventQueue_AddThumbstickEvent@f4m_141b33890@@YAXPEAVBSInputEventQueue@1@HHMMHH@Z": "?AddThumbstickEvent@BSInputEventQueue@@QEAAXHW4THUMBSTICK_ID@ThumbstickEvent@@MMW4DIRECTION_VAL@@1@Z",
+"?BSPCOrbisGamepadDevice_SetVibration@BSPCOrbisGamepadDevice@f4m_141b33ca0@@QEAAXMM@Z": "?SetVibration@BSPCOrbisGamepadDevice@@UEAAXMM@Z",
+"?DAT_142c75d78@f4m_141b33ca0@@3MA": "__real@437f0000",
+"?DAT_143846340@f4m_141b33890@@3_NA": "?bGamepadEnable_G@@3V?$SettingT@VINIPrefSettingCollection@@@@A+0x8",
+"?DAT_143846540@f4m_141b33890@@3MA": "?fLThumbDeadzone_G@@3V?$SettingT@VINISettingCollection@@@@A+0x8",
+"?DAT_143846558@f4m_141b33890@@3MA": "?fRThumbDeadzone_G@@3V?$SettingT@VINISettingCollection@@@@A+0x8",
+"?DAT_143846570@f4m_141b33890@@3MA": "?fTriggerDeadzone_G@@3V?$SettingT@VINISettingCollection@@@@A+0x8",
+"?DAT_143846588@f4m_141b33890@@3MA": "?fLThumbDeadzoneMax_G@@3V?$SettingT@VINISettingCollection@@@@A+0x8",
+"?DAT_1438465a0@f4m_141b33890@@3MA": "?fRThumbDeadzoneMax_G@@3V?$SettingT@VINISettingCollection@@@@A+0x8",
+"?DAT_145a5fa60@f4m_141b33890@@3PEAVBSInputEventQueue@1@EA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VBSInputEventQueue@@U?$BSTSingletonSDMOpStaticBuffer@VBSInputEventQueue@@@@@@@@CAAEAPEAVBSInputEventQueue@@XZ@4PEAV3@EA",
+"?Poll@BSPCOrbisGamepadDevice@f4m_141b33890@@UEAAXM@Z": "?Poll@BSPCOrbisGamepadDevice@@UEAAXM@Z",
+"?ThumbstickDirectionHandler_HandleThumbstickEvent@f4m_141b33890@@YAXPEAVThumbstickDirectionHandler@1@MMMPEAX1@Z": "?HandleThumbstickEvent@ThumbstickDirectionHandler@@QEAAXMMMAEAW4DIRECTION_VAL@@0@Z",
+"?buttonMapA@f4m_141b33890@@3PAHA": "buttonMapA",
+"?scePadClose@f4m_141b33890@@YAXH@Z": "scePadClose",
+"?scePadReadState@f4m_141b33890@@YAHHPEAUPadState@1@@Z": "scePadReadState",
+"?scePadSetVibration@f4m_141b33ca0@@YAXIPEAURumble_141b33ca0@1@@Z": "scePadSetVibration"
+}
+}

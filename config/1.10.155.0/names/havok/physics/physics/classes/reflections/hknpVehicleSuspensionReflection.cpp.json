@@ -1,0 +1,14 @@
+{
+"1": {
+"?cleanupLoadedObjecthknpVehicleSuspensionSuspensionWheelParameters_f@f4m_141e02140@@YAXXZ": "cleanupLoadedObjecthknpVehicleSuspensionSuspensionWheelParameters",
+"?hkClass_ctor@f4m_142b0eae0@@YAXPEAXPEBD0I_JH2H0I22HH@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
+"?hkClass_ctor@f4m_142b0eb50@@YAXPEAXPEBDHI_JH2H0I22HH@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
+"?hkReferencedObjectClass_f@f4m_142b0eae0@@3PAEA": "?hkReferencedObjectClass@@3VhkClass@@B",
+"?hknpVehicleSuspensionClass_Members@f4m_142b0eae0@@3PAEA": "hknpVehicleSuspensionClass_Members",
+"?hknpVehicleSuspensionClass_f@f4m_142b0eae0@@3PAEA": "?hknpVehicleSuspensionClass@@3VhkClass@@B",
+"?hknpVehicleSuspensionSuspensionWheelParametersClass_f@f4m_142b0eb50@@3PAEA": "?hknpVehicleSuspensionSuspensionWheelParametersClass@@3VhkClass@@B",
+"?hknpVehicleSuspension_SuspensionWheelParametersClass_Members@f4m_142b0eb50@@3PAEA": "hknpVehicleSuspension_SuspensionWheelParametersClass_Members",
+"?init_hknpVehicleSuspensionClass@f4m_142b0eae0@@YAXXZ": "`dynamic initializer for 'hknpVehicleSuspensionClass''",
+"?init_hknpVehicleSuspensionSuspensionWheelParametersClass@f4m_142b0eb50@@YAXXZ": "`dynamic initializer for 'hknpVehicleSuspensionSuspensionWheelParametersClass''"
+}
+}

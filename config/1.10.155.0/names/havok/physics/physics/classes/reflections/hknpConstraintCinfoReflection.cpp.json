@@ -1,0 +1,13 @@
+{
+"1": {
+"??1hkRefPtr_141a6a680@f4m_141a6a680@@QEAA@XZ": "cleanupLoadedObjecthknpConstraintCinfo",
+"?DAT_14383ec88@f4m_142ae84f0@@3_KA": "hknpConstraintCinfoClass_Members+0x88",
+"?finishLoadedObjecthknpConstraintCinfo_f@f4m_141a6a670@@YAXXZ": "finishLoadedObjecthknpConstraintCinfo",
+"?hkClass_ctor@f4m_142ae8480@@YAXPEAXPEBDHI_JH2H0I22HI@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
+"?hknpConstraintCinfoClass_Members_f@f4m_142ae8480@@3PAEA": "hknpConstraintCinfoClass_Members",
+"?hknpConstraintCinfoClass_f@f4m_142ae8480@@3PAEA": "?hknpConstraintCinfoClass@@3VhkClass@@B",
+"?hknpConstraintFlagsEnumEnum@f4m_142ae84f0@@3_KA": "?hknpConstraintFlagsEnumEnum@@3PEBVhkClassEnum@@EB",
+"?init_hknpConstraintCinfoClass@f4m_142ae8480@@YAXXZ": "`dynamic initializer for 'hknpConstraintCinfoClass''",
+"?init_hknpConstraintCinfoClass_Members@f4m_142ae84f0@@YAXXZ": "`dynamic initializer for 'hknpConstraintCinfoClass_Members''"
+}
+}

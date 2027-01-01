@@ -1,0 +1,24 @@
+{
+"1": {
+"?RegisterHknpBodyQualityLibrary@f4m_142b0f630@@YAXXZ": "`dynamic initializer for 'hknpBodyQualityLibraryTypeInfo''",
+"?cleanupLoadedObjecthknpBodyQualityLibrary_f@f4m_141e03820@@YAXPEAUObject@1@@Z": "cleanupLoadedObjecthknpBodyQualityLibrary",
+"?finishLoadedObjecthknpBodyQualityLibrary_f@f4m_141e03800@@YAXPEAX@Z": "finishLoadedObjecthknpBodyQualityLibrary",
+"?getVtablehknpBodyQualityLibrary_f@f4m_141e03830@@YAPEAXXZ": "getVtablehknpBodyQualityLibrary",
+"?hkClass_ctor@f4m_142b0f5c0@@YAXPEAXPEBD0I_JH2H0I22HH@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
+"?hkReferencedObjectClass_f@f4m_142b0f5c0@@3PAEA": "?hkReferencedObjectClass@@3VhkClass@@B",
+"?hknpBodyQualityLibraryClass_f@f4m_142b0f5c0@@3PAEA": "?hknpBodyQualityLibraryClass@@3VhkClass@@B",
+"?hknpBodyQualityLibrary_Members@f4m_142b0f5c0@@3PAEA": "?Members@hknpBodyQualityLibrary@@2QBUhkInternalClassMember@@B",
+"?hknpBodyQualityLibrary_ctor@f4m_141e03800@@YAXPEAX@Z": "??0hknpBodyQualityLibrary@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
+"?hknpBodyQualityLibrary_ctor@f4m_141e03830@@YAXPEAUResult@1@H@Z": "??0hknpBodyQualityLibrary@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
+"?init_hknpBodyQualityLibraryClass@f4m_142b0f5c0@@YAXXZ": "`dynamic initializer for 'hknpBodyQualityLibraryClass''",
+"DAT_146573c08": "?hknpBodyQualityLibraryTypeInfo@@3VhkTypeInfo@@B+0x8",
+"DAT_146573c10": "?hknpBodyQualityLibraryTypeInfo@@3VhkTypeInfo@@B+0x10",
+"DAT_146573c18": "?hknpBodyQualityLibraryTypeInfo@@3VhkTypeInfo@@B+0x18",
+"DAT_146573c20": "?hknpBodyQualityLibraryTypeInfo@@3VhkTypeInfo@@B+0x20",
+"DAT_146573c28": "?hknpBodyQualityLibraryTypeInfo@@3VhkTypeInfo@@B+0x28",
+"cleanupLoadedObjecthknpBodyQualityLibrary_2": "cleanupLoadedObjecthknpBodyQualityLibrary",
+"finishLoadedObjecthknpBodyQualityLibrary_2": "finishLoadedObjecthknpBodyQualityLibrary",
+"getVtablehknpBodyQualityLibrary_f": "getVtablehknpBodyQualityLibrary",
+"hknpBodyQualityLibraryTypeInfo_f": "?hknpBodyQualityLibraryTypeInfo@@3VhkTypeInfo@@B"
+}
+}

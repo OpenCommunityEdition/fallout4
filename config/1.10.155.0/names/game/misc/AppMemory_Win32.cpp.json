@@ -1,0 +1,14 @@
+{
+"1": {
+"?ScrapHeap_QMaxMemory@f4m_140d0c4f0@@YAHXZ": "?QMaxMemory@ScrapHeap@@SAIXZ"
+},
+"2": {
+"?DAT_1438cc980@@3UHeapManager@@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
+"?DAT_1438cce00@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
+"?MemoryHeap_ctor@@YAPEAUMemoryHeap@@PEAX_K1PEBD_N3@Z": "??0MemoryHeap@@QEAA@_K0PEBD_N2@Z",
+"?MemoryManager_Allocate@@YAPEAXPEAUHeapManager@@_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
+"?MemoryManager_SpecifyMemoryLayout@@YAXPEAUHeapManager@@@Z": "?SpecifyMemoryLayout@MemoryManager@@IEAAXXZ",
+"?MemoryManager_UpdateInitState@@YAXPEAUHeapManager@@PEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
+"?ZeroOverheadHeap_ctor@@YAPEAUMemoryHeap@@PEAX_KPEBD_N@Z": "??0ZeroOverheadHeap@@QEAA@_KPEBDI@Z"
+}
+}

@@ -1,0 +1,572 @@
+#include "f4_common.h"
+#include <intrin.h>
+#include "MemoryManager.h"
+#include <new>
+#include <stdint.h>
+#include "BSFixedString.h"
+
+// @f4 0x141c56130
+// NiPoint3InterpController::CopyMembers   nipoint3interpcontroller.cpp:80
+namespace f4m_141c56140 {
+void NiSingleInterpController_CopyMembers();
+
+void NiPoint3InterpController_CopyMembers(void)
+{
+    NiSingleInterpController_CopyMembers();
+    return;
+}
+}   // namespace f4m_141c56140
+
+// @f4 0x141c56140
+// NiPoint3InterpController::LoadBinary   nipoint3interpcontroller.cpp:89
+namespace f4m_141c56150 {
+void NiSingleInterpController_LoadBinary();
+
+void NiPoint3InterpController_LoadBinary(void)
+{
+    NiSingleInterpController_LoadBinary();
+    return;
+}
+}   // namespace f4m_141c56150
+
+// @f4 0x141c56150
+// NiPoint3InterpController::LinkObject   nipoint3interpcontroller.cpp:94
+namespace f4m_141c56160 {
+void NiSingleInterpController_LinkObject();
+
+void NiPoint3InterpController_LinkObject(void)
+{
+    NiSingleInterpController_LinkObject();
+    return;
+}
+}   // namespace f4m_141c56160
+
+// @f4 0x141c56160
+// NiPoint3InterpController::RegisterStreamables   nipoint3interpcontroller.cpp:99
+namespace f4m_141c56170 {
+void NiSingleInterpController_RegisterStreamables();
+
+void NiPoint3InterpController_RegisterStreamables(void)
+{
+    NiSingleInterpController_RegisterStreamables();
+    return;
+}
+}   // namespace f4m_141c56170
+
+// @f4 0x141c56170
+// NiPoint3InterpController::SaveBinary   nipoint3interpcontroller.cpp:104
+namespace f4m_141c56180 {
+void NiSingleInterpController_SaveBinary();
+
+void NiPoint3InterpController_SaveBinary(void)
+{
+    NiSingleInterpController_SaveBinary();
+    return;
+}
+}   // namespace f4m_141c56180
+
+// @f4 0x141c56180
+// NiPoint3InterpController::IsEqual   nipoint3interpcontroller.cpp:109
+namespace f4m_141c56190 {
+void NiSingleInterpController_IsEqual();
+
+void NiPoint3InterpController_IsEqual(void)
+{
+    NiSingleInterpController_IsEqual();
+    return;
+}
+}   // namespace f4m_141c56190
+
+// @f4 0x141c56190
+// NiPoint3InterpController::CreatePoseInterpolator   nipoint3interpcontroller.cpp:32
+namespace f4m_141c561a0 {
+extern MemoryManager DAT_1438cc980;
+extern int32_t DAT_1438cce00;
+void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
+
+inline MemoryManager* GetMemoryManager() {
+    if (DAT_1438cce00 != 2) {
+        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
+    }
+    return &DAT_1438cc980;
+}
+
+struct NiPoint3 {
+    __forceinline NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
+    __forceinline NiPoint3() {}
+
+    float x;
+    float y;
+    float z;
+};
+
+class PositionedObject {
+public:
+    PositionedObject* NiPoint3Interpolator_ctor(NiPoint3 position);
+};
+
+__forceinline PositionedObject* NewPositionedObject(const NiPoint3& position) {
+    void* memory = GetMemoryManager()->Allocate(0x38, 0, false);
+    return memory ? static_cast<PositionedObject*>(memory)->NiPoint3Interpolator_ctor(position) : 0;
+}
+
+class Source {
+public:
+    virtual void v00();
+    virtual void v01();
+    virtual void v02();
+    virtual void v03();
+    virtual void v04();
+    virtual void v05();
+    virtual void v06();
+    virtual void v07();
+    virtual void v08();
+    virtual void v09();
+    virtual void v0a();
+    virtual void v0b();
+    virtual void v0c();
+    virtual void v0d();
+    virtual void v0e();
+    virtual void v0f();
+    virtual void v10();
+    virtual void v11();
+    virtual void v12();
+    virtual void v13();
+    virtual void v14();
+    virtual void v15();
+    virtual void v16();
+    virtual void v17();
+    virtual void v18();
+    virtual void v19();
+    virtual void v1a();
+    virtual void v1b();
+    virtual void v1c();
+    virtual void v1d();
+    virtual void v1e();
+    virtual void v1f();
+    virtual void v20();
+    virtual void v21();
+    virtual void v22();
+    virtual void v23();
+    virtual void v24();
+    virtual void v25();
+    virtual void v26();
+    virtual void v27();
+    virtual void v28();
+    virtual void v29();
+    virtual void v2a();
+    virtual void v2b();
+    virtual void v2c();
+    virtual void v2d();
+    virtual void v2e();
+    virtual void v2f();
+    virtual void v30();
+    virtual void v31();
+    virtual void v32();
+    virtual void v33();
+    virtual void v34();
+    virtual void v35();
+    virtual void v36();
+    virtual void v37();
+    virtual void v38();
+    virtual void v39();
+    virtual void v3a();
+    virtual void v3b();
+    virtual void v3c();
+    virtual void v3d();
+    virtual void v3e();
+    virtual void v3f();
+    virtual NiPoint3 GetPosition() const;
+
+    PositionedObject* NiPoint3InterpController_CreatePoseInterpolator() const;
+};
+
+// Creates an object at this source's position.
+PositionedObject* Source::NiPoint3InterpController_CreatePoseInterpolator() const {
+    NiPoint3 position = GetPosition();
+    return NewPositionedObject(position);
+}
+}   // namespace f4m_141c561a0
+
+// @f4 0x141c56220
+// NiPoint3InterpController::SynchronizePoseInterpolator   nipoint3interpcontroller.cpp:42
+namespace f4m_141c56230 {
+// src: PC_PDB_2019 0x141c56230 (function name)
+// src: PDB 1.10.155 (class, method, parameter and local names, layouts, virtual slots)
+
+// src: PDB 1.10.155 (members, GetBaseRTTI)
+class NiRTTI
+{
+public:
+    const NiRTTI* GetBaseRTTI() const { return m_pkBaseRTTI; }
+
+private:
+    const char* m_pcName;
+    const NiRTTI* m_pkBaseRTTI;
+};
+
+// src: PDB 1.10.155 (members, constructors, assignment)
+class NiPoint3
+{
+public:
+    NiPoint3() {}
+    NiPoint3(const NiPoint3& arOther) : x(arOther.x), y(arOther.y), z(arOther.z) {}
+
+    NiPoint3& operator=(const NiPoint3& arOther)
+    {
+        x = arOther.x;
+        y = arOther.y;
+        z = arOther.z;
+        return *this;
+    }
+
+    float x;
+    float y;
+    float z;
+};
+
+// src: PDB 1.10.155 (virtual slots 0 to 2, IsKindOf and DynamicCast with their parameters); an object is of a kind
+// when its class or one of its bases has that RTTI
+class NiObject
+{
+public:
+    virtual ~NiObject();
+    virtual void DeleteThis();
+    virtual const NiRTTI* GetRTTI() const;
+
+    bool IsKindOf(const NiRTTI* pkRTTI) const
+    {
+        for (const NiRTTI* rtti = GetRTTI(); rtti; rtti = rtti->GetBaseRTTI())
+        {
+            if (rtti == pkRTTI)
+            {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    NiObject* DynamicCast(const NiRTTI* pkRTTI) const
+    {
+        return IsKindOf(pkRTTI) ? const_cast<NiObject*>(this) : 0;
+    }
+
+    static NiObject* DynamicCast(const NiRTTI* pkRTTI, const NiObject* pkObject)
+    {
+        if (!pkObject)
+        {
+            return 0;
+        }
+        return pkObject->DynamicCast(pkRTTI);
+    }
+};
+
+// src: PDB 1.10.155 (base)
+class NiInterpolator : public NiObject
+{
+};
+
+// NiPoint3Interpolator::ms_RTTI (src: PDB 1.10.155), a static member the shared map does not name
+extern const NiRTTI NiPoint3Interpolator_ms_RTTI;
+
+// src: PDB 1.10.155 (base, SetPoseValue and its parameter)
+class NiPoint3Interpolator : public NiInterpolator
+{
+public:
+    void SetPoseValue(NiPoint3 kPoseValue);
+};
+
+// src: PDB 1.10.155 (base, slot 64 GetTargetPoint3Value, SynchronizePoseInterpolator and its parameters); the slots this
+// function does not call are named by their vtable offsets
+class NiPoint3InterpController : public NiObject
+{
+public:
+    virtual void unknown018();
+    virtual void unknown020();
+    virtual void unknown028();
+    virtual void unknown030();
+    virtual void unknown038();
+    virtual void unknown040();
+    virtual void unknown048();
+    virtual void unknown050();
+    virtual void unknown058();
+    virtual void unknown060();
+    virtual void unknown068();
+    virtual void unknown070();
+    virtual void unknown078();
+    virtual void unknown080();
+    virtual void unknown088();
+    virtual void unknown090();
+    virtual void unknown098();
+    virtual void unknown0a0();
+    virtual void unknown0a8();
+    virtual void unknown0b0();
+    virtual void unknown0b8();
+    virtual void unknown0c0();
+    virtual void unknown0c8();
+    virtual void unknown0d0();
+    virtual void unknown0d8();
+    virtual void unknown0e0();
+    virtual void unknown0e8();
+    virtual void unknown0f0();
+    virtual void unknown0f8();
+    virtual void unknown100();
+    virtual void unknown108();
+    virtual void unknown110();
+    virtual void unknown118();
+    virtual void unknown120();
+    virtual void unknown128();
+    virtual void unknown130();
+    virtual void unknown138();
+    virtual void unknown140();
+    virtual void unknown148();
+    virtual void unknown150();
+    virtual void unknown158();
+    virtual void unknown160();
+    virtual void unknown168();
+    virtual void unknown170();
+    virtual void unknown178();
+    virtual void unknown180();
+    virtual void unknown188();
+    virtual void unknown190();
+    virtual void unknown198();
+    virtual void unknown1a0();
+    virtual void unknown1a8();
+    virtual void unknown1b0();
+    virtual void unknown1b8();
+    virtual void unknown1c0();
+    virtual void unknown1c8();
+    virtual void unknown1d0();
+    virtual void unknown1d8();
+    virtual void unknown1e0();
+    virtual void unknown1e8();
+    virtual void unknown1f0();
+    virtual void unknown1f8();
+    virtual void GetTargetPoint3Value(NiPoint3& kValue);
+
+    void SynchronizePoseInterpolator(NiInterpolator* pkInterp, unsigned short usIndex);
+};
+
+// Sets the pose of the point interpolator pkInterp to the controller's present target value.
+void NiPoint3InterpController::SynchronizePoseInterpolator(NiInterpolator* pkInterp, unsigned short usIndex)
+{
+    NiPoint3Interpolator* point3Interpolator =
+        static_cast<NiPoint3Interpolator*>(NiObject::DynamicCast(&NiPoint3Interpolator_ms_RTTI, pkInterp));
+
+    NiPoint3 kValue;
+    GetTargetPoint3Value(kValue);
+    point3Interpolator->SetPoseValue(kValue);
+}
+}   // namespace f4m_141c56230
+
+// @f4 0x141c562d0
+// NiPoint3InterpController::CreateBlendInterpolator   nipoint3interpcontroller.cpp:58
+namespace f4m_141c562e0 {
+extern char DAT_1438cc980;
+extern int DAT_1438cce00;
+
+void MemoryManager_UpdateInitState(void* manager, int* state);
+
+struct Controller_141c3af90
+{
+    static void* operator new(size_t size)
+    {
+        if (DAT_1438cce00 != 2)
+            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
+        return ((MemoryManager*)&DAT_1438cc980)->Allocate(size, 0, false);
+    }
+    char data[0x58];
+};
+
+Controller_141c3af90* NiBlendPoint3Interpolator_ctor(void* memory, uint8_t flag, float value, uint8_t other);
+
+Controller_141c3af90* NiPoint3InterpController_CreateBlendInterpolator(void* self, void* unused, uint8_t flag, void* unused2, float value, uint8_t other)
+{
+    void* memory = new Controller_141c3af90;
+    if (memory)
+        return NiBlendPoint3Interpolator_ctor(memory, flag, value, other);
+    return 0;
+}
+}   // namespace f4m_141c562e0
+
+// @f4 0x141c56340
+// NiPoint3InterpController::NiPoint3InterpController   nipoint3interpcontroller.cpp:27
+namespace f4m_141c56350 {
+// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+extern const void* const DAT_142e25668[];
+
+struct CombatInventoryItem {
+    const void* const* vftable;
+
+    CombatInventoryItem* NiPoint3InterpController_ctor();
+};
+// Base class constructor.
+void NiSingleInterpController_ctor(CombatInventoryItem* item);
+
+// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
+CombatInventoryItem* CombatInventoryItem::NiPoint3InterpController_ctor()
+{
+    NiSingleInterpController_ctor(this);
+    vftable = DAT_142e25668;
+    return this;
+}
+}   // namespace f4m_141c56350
+
+// @f4 0x141c56370
+// NiPoint3InterpController::InterpolatorIsCorrectType   nipoint3interpcontroller.cpp:68
+namespace f4m_141c56380 {
+// NiPoint3InterpController_InterpolatorIsCorrectType: calls virtual function 49 of the given object (this object is not used).
+// src: reasoned (name unknown)
+class Inner_141c56380 {
+public:
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void Unk06();
+    virtual void Unk07();
+    virtual void Unk08();
+    virtual void Unk09();
+    virtual void Unk0A();
+    virtual void Unk0B();
+    virtual void Unk0C();
+    virtual void Unk0D();
+    virtual void Unk0E();
+    virtual void Unk0F();
+    virtual void Unk10();
+    virtual void Unk11();
+    virtual void Unk12();
+    virtual void Unk13();
+    virtual void Unk14();
+    virtual void Unk15();
+    virtual void Unk16();
+    virtual void Unk17();
+    virtual void Unk18();
+    virtual void Unk19();
+    virtual void Unk1A();
+    virtual void Unk1B();
+    virtual void Unk1C();
+    virtual void Unk1D();
+    virtual void Unk1E();
+    virtual void Unk1F();
+    virtual void Unk20();
+    virtual void Unk21();
+    virtual void Unk22();
+    virtual void Unk23();
+    virtual void Unk24();
+    virtual void Unk25();
+    virtual void Unk26();
+    virtual void Unk27();
+    virtual void Unk28();
+    virtual void Unk29();
+    virtual void Unk2A();
+    virtual void Unk2B();
+    virtual void Unk2C();
+    virtual void Unk2D();
+    virtual void Unk2E();
+    virtual void Unk2F();
+    virtual void Unk30();
+    virtual void Unk31();  // 188
+};
+
+struct Object_141c56380 {
+    uint64_t unk00;  // 00
+
+    void NiPoint3InterpController_InterpolatorIsCorrectType(Inner_141c56380* a_object);
+};
+
+void Object_141c56380::NiPoint3InterpController_InterpolatorIsCorrectType(Inner_141c56380* a_object)
+{
+    a_object->Unk31();
+}
+}   // namespace f4m_141c56380
+
+// @f4 0x141c56380
+// NiPoint3InterpController::`scalar deleting destructor'
+namespace f4m_141c56390 {
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
+
+extern MemoryManager DAT_1438cc980;  // the heap manager singleton
+extern int DAT_1438cce00;            // its construction state, 2 once constructed
+
+class NiInterpController;
+
+void NiTimeController_dtor(NiInterpController* object);  // NiInterpController's destructor
+
+// src: modding community (NiRefObject: reference count at +8, DeleteThis is vtable slot 1)
+class NiPoint3InterpControllerMemberRef {
+public:
+    virtual ~NiPoint3InterpControllerMemberRef();
+    virtual void DeleteThis();
+
+    volatile long refCount;  // 08
+};
+
+// src: RTTI (.?AVNiPoint3InterpController@@); the reference it holds at +0x48
+struct NiPoint3InterpControllerDtorView {
+    void* vtable;
+    void* unk08;
+    void* unk10;
+    void* unk18;
+    void* unk20;
+    void* unk28;
+    void* unk30;
+    void* unk38;
+    void* unk40;
+    NiPoint3InterpControllerMemberRef* member;  // 48
+};
+
+// src: RTTI (slot 0 of NiPoint3InterpController's vtable: its scalar deleting destructor, written out). Releases the reference at
+// +0x48 (an NiPointer), runs NiInterpController's destructor, and returns the memory to the engine heap when bit 0 of flags is set.
+void* ScalarDeletingDestructor(NiPoint3InterpControllerDtorView* object, unsigned int flags)
+{
+    NiPoint3InterpControllerMemberRef* member = object->member;
+    if (member && _InterlockedDecrement(&member->refCount) == 0) {
+        member->DeleteThis();
+    }
+    NiTimeController_dtor(reinterpret_cast<NiInterpController*>(object));
+    if (flags & 1) {
+        if (DAT_1438cce00 != 2) {
+            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
+        }
+        DAT_1438cc980.Deallocate(object, false);
+    }
+    return object;
+}
+}   // namespace f4m_141c56390
+
+// @f4 0x141c563f0
+// NiPoint3InterpController::GetRTTI   nipoint3interpcontroller.h:24
+namespace f4m_141c56400 {
+struct NiRTTI;
+extern const NiRTTI NiPoint3InterpController_ms_RTTI;
+
+class NiPoint3InterpController {
+public:
+    virtual const NiRTTI* GetRTTI() const;
+};
+
+// src: RTTI identifies the class. Modding community identifies NiObject slot 2 as GetRTTI.
+const NiRTTI* NiPoint3InterpController::GetRTTI() const
+{
+    return &NiPoint3InterpController_ms_RTTI;
+}
+}   // namespace f4m_141c56400
+
+// @f4 0x142af2320
+// `dynamic initializer for 'NiPoint3InterpController::ms_RTTI''   nipoint3interpcontroller.cpp:23
+namespace f4m_142af2330 {
+struct TypeRegistration;
+struct TypeInfo;
+extern TypeRegistration NiPoint3InterpController_ms_RTTI;
+extern TypeInfo NiSingleInterpController_ms_RTTI;
+void NiRTTI_ctor(TypeRegistration* registration, const char* name, TypeInfo* info);
+
+// Registers the NiPoint3InterpController type by name.  src: STRING "NiPoint3InterpController"
+void init_ms_RTTI()
+{
+    NiRTTI_ctor(&NiPoint3InterpController_ms_RTTI, "NiPoint3InterpController", &NiSingleInterpController_ms_RTTI);
+}
+}   // namespace f4m_142af2330

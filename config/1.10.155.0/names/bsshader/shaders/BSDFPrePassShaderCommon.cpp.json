@@ -1,0 +1,22 @@
+{
+"1": {
+"?BSDFPrePassShaderMacros_Get@f4m_1428ddfd0@@YAPEAUShaderDefine_1428ddfd0@1@IPEAU21@@Z": "?Get@BSDFPrePassShaderMacros@@YAPEAUShaderMacro@BSGraphics@@IPEAU23@@Z",
+"?BSDFPrePassShaderMacros_GetDomainShaderID@f4m_1428de520@@YAII@Z": "?GetDomainShaderID@BSDFPrePassShaderMacros@@YAII@Z",
+"?BSDFPrePassShaderMacros_GetHullShaderID@f4m_1428de4f0@@YAII@Z": "?GetHullShaderID@BSDFPrePassShaderMacros@@YAII@Z",
+"?BSDFPrePassShaderMacros_GetPixelShaderID@f4m_1428de550@@YAII@Z": "?GetPixelShaderID@BSDFPrePassShaderMacros@@YAII@Z",
+"?BSDFPrePassShaderMacros_GetShaderVersion@f4m_1428de560@@YAHH@Z": "?GetShaderVersion@BSDFPrePassShaderMacros@@YAIXZ",
+"?BSDFPrePassShaderMacros_GetVertexShaderID@f4m_1428de4c0@@YAII@Z": "?GetVertexShaderID@BSDFPrePassShaderMacros@@YAII@Z",
+"?DAT_146721bc6@f4m_1428ddfd0@@3_NA": "?St@BSShaderManager@@0UState@1@A+0x56",
+"?DAT_1467336c0@f4m_1428ddfd0@@3IA": "$S4",
+"?buffer_f@f4m_1428ddfd0@@3PADA": "buffer",
+"?buffer_f@f4m_1428de570@@3PAEA": "buffer",
+"?buffer_f@f4m_1428de5b0@@3PAEA": "buffer",
+"?lambda_6a812fae@f4m_1428de5b0@@YAPEAXXZ": "<lambda_6a812fae3d357b34dddc81f03efa14e6>::<helper_func_cdecl>",
+"?lambda_6a812fae_op_call@f4m_1428de570@@YAPEAXXZ": "<lambda_6a812fae3d357b34dddc81f03efa14e6>::operator()",
+"?maxInstances@f4m_1428ddfd0@@3PEBDEB": "maxInstances",
+"?snprintf_s@f4m_1428ddfd0@@YAHPEAD_KPEBDZZ": "??$_snprintf_s@$0BE@@@YAHAEAY0BE@D_KPEBDZZ",
+"?snprintf_s@f4m_1428de570@@YAXPEAXHPEBDH@Z": "??$_snprintf_s@$0BE@@@YAHAEAY0BE@D_KPEBDZZ",
+"?snprintf_s@f4m_1428de5b0@@YAXPEAXHPEBDH@Z": "??$_snprintf_s@$0BE@@@YAHAEAY0BE@D_KPEBDZZ",
+"?snprintf_s@f4m_1428de600@@YAHPEAD_KPEBDZZ": "??$_snprintf_s@$0BE@@@YAHAEAY0BE@D_KPEBDZZ"
+}
+}

@@ -1,0 +1,1082 @@
+#include "f4_common.h"
+#include "TESForm.h"
+#include "NiPoint3.h"
+#include "BSSpinLock.h"
+#include "BSTArray.h"
+#include <intrin.h>
+#include <float.h>
+#include "MemoryManager.h"
+#include "hkPlanarPrelude.h"
+#include "havok_base.h"
+#include "NiRefObject.h"
+#include "Setting.h"
+
+// @f4 0x1407d7ed0
+// BGSWaterCollisionManager::BGSWaterUpdateI::ResetAllWaterRefData   bgswatercollisionmanager.cpp:961
+namespace f4m_1407d7ee0 {
+// An object that handles can point at; the low 10 bits of its count are references.  src: PC_PDB_2019 (BSHandleRefObject)
+class BSHandleRefObject {
+public:
+    virtual ~BSHandleRefObject();
+    virtual void DeleteThis();
+
+    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&uiRefCount)); }
+    void DecRefCount()
+    {
+        if ((_InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount)) & 0x3ff) == 0) {
+            DeleteThis();
+        }
+    }
+
+    uint32_t uiRefCount;
+};
+
+class TESObjectCELL;
+class TESBoundObject;
+class ExtraDataList;
+class BGSInventoryList;
+struct LOADED_REF_DATA;
+
+// A NiPoint3 aligned to 16 bytes.  src: PC_PDB_2019 NiPoint3A
+class __declspec(align(16)) NiPoint3A : public NiPoint3 {
+};
+
+// The placement of a reference.  src: PC_PDB_2019 OBJ_REFR
+struct OBJ_REFR {
+    NiPoint3A Angle;
+    NiPoint3A Location;
+    TESBoundObject* pObjectReference;
+};
+
+// A BSTArray on the heap allocator.  src: PC_PDB_2019 (BSTArray<T,BSTArrayHeapAllocator> layout)
+template <class T>
+struct Unknown1407d7ee0Array : public BSTArrayHeapAllocator, public BSTArrayBase {
+    T& operator[](uint32_t index) { return static_cast<T*>(data)[index]; }
+    const T& operator[](uint32_t index) const { return static_cast<const T*>(data)[index]; }
+};
+
+// An intrusive smart pointer.  src: PC_PDB_2019 BSTSmartPointer<T,BSTSmartPointerIntrusiveRefCount>
+template <class T>
+class Unknown1407d7ee0SmartPointer {
+public:
+    T* operator->() const { return pObj; }
+    operator T*() const { return pObj; }
+
+    T* pObj;
+};
+
+// A placed reference.  src: PC_PDB_2019 (TESObjectREFR bases and layout)
+class TESObjectREFR : public TESForm, public BSHandleRefObject {
+public:
+    // event sinks and interfaces
+    const void* const* activeGraphSinkVtable;
+    const void* const* animationGraphSinkVtable;
+    const void* const* inventoryListSinkVtable;
+    const void* const* animationGraphHolderVtable;
+    const void* const* keywordFormBaseVtable;
+    const void* const* actorValueOwnerVtable;
+    // BSTEventSource<ActorValueEvents::ActorValueChangedEvent>
+    BSSpinLock actorValueSourceLock;
+    Unknown1407d7ee0Array<void*> actorValueSinks;
+    Unknown1407d7ee0Array<void*> actorValuePendingRegisters;
+    Unknown1407d7ee0Array<void*> actorValuePendingUnregisters;
+    int8_t actorValueNotifying;
+    TESObjectCELL* pParentCell;
+    OBJ_REFR data;
+    LOADED_REF_DATA* pLoadedData;
+    BGSInventoryList* pInventoryList;
+    Unknown1407d7ee0SmartPointer<ExtraDataList> spExtraList;
+    uint16_t usRefScale;
+    uint8_t eModelState;
+    bool bPredestroyed;
+};
+
+// A smart pointer that holds a reference.  src: PC_PDB_2019 (NiPointer<TESObjectREFR>)
+template <class T>
+class NiPointer {
+public:
+    NiPointer() : m_pObject(nullptr) {}
+    ~NiPointer()
+    {
+        if (m_pObject) {
+            m_pObject->DecRefCount();
+        }
+    }
+
+    NiPointer& operator=(T* apObject)
+    {
+        T* pOld = m_pObject;
+        if (pOld != apObject) {
+            if (apObject) {
+                apObject->IncRefCount();
+            }
+            m_pObject = apObject;
+            if (pOld) {
+                pOld->DecRefCount();
+            }
+        }
+        return *this;
+    }
+
+    T* operator->() const { return m_pObject; }
+    operator T*() const { return m_pObject; }
+
+    T* m_pObject;
+};
+
+// A handle: 21 bits of entry index, then 5 bits of age.  src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
+template <int I, int J>
+class BSUntypedPointerHandle {
+public:
+    BSUntypedPointerHandle() : iBits(0) {}
+    BSUntypedPointerHandle(const BSUntypedPointerHandle& aHandle) : iBits(aHandle.iBits) {}
+
+    unsigned int iBits;
+};
+
+// A handle to an object.  src: PC_PDB_2019 (BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >)
+template <class T, class Handle>
+class BSPointerHandle : public Handle {
+};
+
+// The table of objects that handles point at.  src: PC_PDB_2019 BSPointerHandleManager<BSUntypedPointerHandle<21,5> >
+template <class Handle>
+class BSPointerHandleManager {
+public:
+    // src: PC_PDB_2019 BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::Entry
+    struct Entry {
+        unsigned int iHandleEntryBits;
+        NiPointer<BSHandleRefObject> spPointer;
+    };
+};
+
+// src: PC_PDB_2019 HandleManager
+class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {
+};
+
+// BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries.  src: PC_PDB_2019 (static member)
+extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_HandleEntries[];
+
+// Turns handles into objects.  src: PC_PDB_2019 BSPointerHandleManagerInterface<TESObjectREFR,HandleManager>
+template <class T, class Manager>
+class BSPointerHandleManagerInterface {
+public:
+    static bool GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& aHandle, NiPointer<T>& spSmartPointerOut);
+    static bool GetSmartPointer(const BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& aHandle, NiPointer<T>& spSmartPointerOut);
+};
+
+// Points the smart pointer at the handle's object; a null or stale handle gives nothing and a stale one is cleared.
+// src: PC_PDB_2019 0x14000ab60
+template <class T, class Manager>
+bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& aHandle, NiPointer<T>& spSmartPointerOut)
+{
+    const unsigned int iBits = aHandle.iBits;
+    if (iBits) {
+        const unsigned int iIndex = iBits & 0x1fffff;
+        const unsigned int iAge = iBits & 0x3e00000;
+        BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = BSPointerHandleManager_HandleEntries[iIndex];
+        spSmartPointerOut = static_cast<T*>(rEntry.spPointer.m_pObject);
+        if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge
+            || (spSmartPointerOut.m_pObject->uiRefCount >> 11) != iIndex) {
+            aHandle.iBits = 0;
+            spSmartPointerOut = nullptr;
+        }
+    } else {
+        spSmartPointerOut = nullptr;
+    }
+    return spSmartPointerOut.m_pObject != nullptr;
+}
+
+// Points the smart pointer at the handle's object, or at nothing when the handle is null or stale.
+// src: PC_PDB_2019 0x14000ac90
+template <class T, class Manager>
+bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& aHandle, NiPointer<T>& spSmartPointerOut)
+{
+    const unsigned int iBits = aHandle.iBits;
+    if (iBits) {
+        const unsigned int iIndex = iBits & 0x1fffff;
+        const unsigned int iAge = iBits & 0x3e00000;
+        BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = BSPointerHandleManager_HandleEntries[iIndex];
+        spSmartPointerOut = static_cast<T*>(rEntry.spPointer.m_pObject);
+        if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge
+            || (spSmartPointerOut.m_pObject->uiRefCount >> 11) != iIndex) {
+            spSmartPointerOut = nullptr;
+        }
+    } else {
+        spSmartPointerOut = nullptr;
+    }
+    return spSmartPointerOut.m_pObject != nullptr;
+}
+
+
+// A NiPointer that takes its object from a handle.  src: PC_PDB_2019 BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR,HandleManager> >
+template <class Interface>
+class BSPointerHandleSmartPointer;
+
+template <class T, class Manager>
+class BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<T, Manager> > : public NiPointer<T> {
+public:
+    explicit BSPointerHandleSmartPointer(const BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& ahHandle)
+    {
+        BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(ahHandle, *this);
+    }
+};
+
+class TESWaterForm;
+class NiAVObject;
+
+// What a loaded reference keeps of its 3D.  src: PC_PDB_2019 LOADED_REF_DATA
+struct LOADED_REF_DATA {
+    void* HandleList;
+    NiPointer<NiAVObject> m_spData3D;
+    TESWaterForm* pCurrentWaterType;
+    float fRelevantWaterHeight;
+    float fCachedRadius;
+    unsigned short iFlags;
+    short iUnderwaterCount;
+};
+
+// A count of references kept inside the object.  src: PC_PDB_2019 BSIntrusiveRefCounted
+class BSIntrusiveRefCounted {
+public:
+    unsigned int uiRefCount;
+};
+
+// A BSTSmallArray<hknpBodyId,1>: one body id inline, more on the heap.  src: PC_PDB_2019 (BSTSmallArray layout)
+struct Unknown1407d7ee0SmallArray {
+    uint32_t capacity;
+    void* data;
+    uint32_t size;
+};
+
+class bhkNPCollisionObject;
+
+// The water collision of the references in one kind of water.  src: PC_PDB_2019 BGSWaterCollisionManager
+class BGSWaterCollisionManager {
+public:
+    // A reference in the water.  src: PC_PDB_2019 BGSWaterCollisionManager::RefInWater
+    struct RefInWater {
+        Unknown1407d7ee0SmallArray BodyIdA;
+        BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hRef;
+        unsigned int CameraBodyId;
+    };
+
+    // src: PC_PDB_2019 BGSWaterCollisionManager::BGSWaterUpdateI
+    class BGSWaterUpdateI : public BSIntrusiveRefCounted {
+    public:
+        virtual ~BGSWaterUpdateI();
+
+    protected:
+        virtual void ResetAllWaterRefData() const;
+
+    public:
+        unsigned int uiFlags;
+        Unknown1407d7ee0Array<RefInWater*> ObjectA;
+        BGSWaterUpdateI* pNext;
+        TESWaterForm* pWaterType;
+        void* pCurrents;
+        NiPointer<bhkNPCollisionObject> spColObj;
+    };
+};
+
+// Clears the water height and type of every loaded reference in this water.
+// src: PC_PDB_2019 0x1407d7ee0
+void BGSWaterCollisionManager::BGSWaterUpdateI::ResetAllWaterRefData() const
+{
+    for (uint32_t i = 0; i < ObjectA.size; ++i) {
+        BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > spref(ObjectA[i]->hRef);
+        if (spref) {
+            if (spref->pLoadedData) {
+                spref->pLoadedData->fRelevantWaterHeight = -FLT_MAX;
+                spref->pLoadedData->pCurrentWaterType = nullptr;
+            }
+        }
+    }
+}
+}   // namespace f4m_1407d7ee0
+
+// @f4 0x1407d8750
+// BGSWaterCollisionManager::bhkWaterfall::~bhkWaterfall   bgswatercollisionmanager.cpp:1407
+namespace f4m_1407d8760 {
+struct hknpEventHandlerInput;
+struct hknpEvent;
+struct bhkWorld;
+
+struct hkBool
+{
+    char m_bool;
+};
+
+struct hknpBodyId
+{
+    uint32_t m_serialAndIndex;
+};
+
+template <class P0, class P1>
+class hkSignal2;
+
+class hknpWorld
+{
+public:
+    hkSignal2<const hknpEventHandlerInput&, const hknpEvent&>* hknpWorld_getEventSignal(int32_t eventType, hknpBodyId bodyId);
+};
+
+class bhkNPCollisionObject
+{
+public:
+    hknpBodyId bhkNPCollisionObject_GetBodyId();
+    bhkWorld* bhkNPCollisionObject_GetWorld();
+    hknpWorld* bhkNPCollisionObject_AccessWorld();
+};
+
+struct BSIntrusiveRefCounted
+{
+    uint32_t refCount;
+};
+
+class BGSWaterCollisionManager
+{
+public:
+    class BGSWaterUpdateI : public BSIntrusiveRefCounted
+    {
+    public:
+        virtual ~BGSWaterUpdateI();
+
+        uint32_t unk0C;
+        uint64_t unk10;
+        uint64_t unk18;
+        uint64_t unk20;
+        uint64_t unk28;
+        uint64_t unk30;
+        uint64_t unk38;
+        bhkNPCollisionObject* collisionObject;
+    };
+
+    class bhkWaterfall : public BGSWaterUpdateI
+    {
+    public:
+        virtual ~bhkWaterfall();
+        void BGSWaterCollisionManager_BGSWaterUpdateI_onTriggerEvent(const hknpEventHandlerInput& input, const hknpEvent& event);
+    };
+};
+
+template <class P0, class P1>
+class hkSignal2
+{
+public:
+    hkBool hkSignal2_unsubscribe(BGSWaterCollisionManager::bhkWaterfall* object, void (BGSWaterCollisionManager::BGSWaterUpdateI::*method)(P0, P1));
+};
+
+BGSWaterCollisionManager::bhkWaterfall::~bhkWaterfall()  // src: RTTI
+{
+    if (collisionObject && collisionObject->bhkNPCollisionObject_GetWorld())
+    {
+        bhkNPCollisionObject* object = collisionObject;
+        object->bhkNPCollisionObject_AccessWorld()->hknpWorld_getEventSignal(0, object->bhkNPCollisionObject_GetBodyId())
+            ->hkSignal2_unsubscribe(this, static_cast<void (BGSWaterUpdateI::*)(const hknpEventHandlerInput&, const hknpEvent&)>(&bhkWaterfall::BGSWaterCollisionManager_BGSWaterUpdateI_onTriggerEvent));
+    }
+}
+}   // namespace f4m_1407d8760
+
+// @f4 0x1407d8940
+// BGSWaterCollisionManager::AutoWater::AutoWater   bgswatercollisionmanager.cpp:1460
+#pragma push_macro("g_vectorfConstants")
+namespace f4m_1407d8950 {
+#define g_vectorfConstants g_vectorfConstants_f
+
+extern __declspec(thread) bool bhkAutoWorldMark_UseEmptyMarks;       // thread is inside a physics step
+
+extern MemoryManager DAT_1438cc980;
+extern unsigned int DAT_1438cce00;
+extern void MemoryManager_UpdateInitState(MemoryManager* apInstanceBuffer, unsigned int* apuiInitFence);
+
+static inline void* AllocateFromManager(unsigned __int64 size)
+{
+    if (DAT_1438cce00 != 2)
+        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
+    return DAT_1438cc980.Allocate(size, 0, false);
+}
+
+class bhkWorld;
+class hknpBSWorld {
+public:
+    char worldState[0x6d0];
+    bhkWorld* pOwner;
+};
+class bhkWorld {
+public:
+    char worldState[0x60];
+    hknpBSWorld* world;
+};
+
+extern void hknpBSWorld_markForWrite(hknpBSWorld const* self);
+extern void hknpBSWorld_unmarkForRead(hknpBSWorld const* self);
+extern void hknpBSWorld_unmarkForWrite(hknpBSWorld const* self);
+
+struct WorldLock {
+    enum Mode { Read, Write, None };
+    hknpBSWorld* world;
+    Mode mode;
+    WorldLock(bhkWorld* owner) : mode(Write)
+    {
+        if (!bhkAutoWorldMark_UseEmptyMarks) {
+            world = owner ? owner->world : 0;
+            if (world)
+                hknpBSWorld_markForWrite(world);
+        } else {
+            mode = None;
+            world = 0;
+        }
+    }
+    ~WorldLock()
+    {
+        if (world) {
+            if (mode == Read)
+                hknpBSWorld_unmarkForRead(world);
+            else
+                hknpBSWorld_unmarkForWrite(world);
+        }
+    }
+};
+
+class hknpShape : public hkReferencedObject {
+public:
+    enum ScaleMode { SCALE_SURFACE, SCALE_VERTICES };
+};
+class hknpConvexShape : public hknpShape {
+public:
+    struct BuildConfig {
+        float m_simplificationTolerance;
+        hkBool m_shrinkByRadius;
+        float m_featurePreservationFactor;
+        hkBool m_buildFaces, m_buildMassProperties;
+        char m_massConfig[16];
+        hkTransformf *m_extraTransform;
+        unsigned m_sizeOfBaseClass, m_maxNumVertices;
+        hkBool m_checkForDegenerateFaces, m_verbose;
+        BuildConfig();
+    };
+    static hknpConvexShape* createFromAabb(const hkAabb&, float, const BuildConfig&);
+};
+struct hknpBodyQualityIdDiscriminant;
+struct hknpBodyQualityId : hkHandle<hkUint8, 0xff, hknpBodyQualityIdDiscriminant> {
+    hknpBodyQualityId() {}
+    explicit hknpBodyQualityId(int value) : hkHandle<hkUint8, 0xff, hknpBodyQualityIdDiscriminant>(value) {}
+};
+struct hknpMaterialIdDiscriminant;
+struct hknpMaterialId : hkHandle<hkUint16, 0xffff, hknpMaterialIdDiscriminant> {
+    hknpMaterialId() {}
+    explicit hknpMaterialId(int value) : hkHandle<hkUint16, 0xffff, hknpMaterialIdDiscriminant>(value) {}
+};
+struct hknpMotionIdDiscriminant;
+struct hknpMotionId : hkHandle<hkUint32, 0x7fffffff, hknpMotionIdDiscriminant> {
+    hknpMotionId() {}
+    explicit hknpMotionId(int value) : hkHandle<hkUint32, 0x7fffffff, hknpMotionIdDiscriminant>(value) {}
+    static hknpMotionId invalid() { return hknpMotionId(InvalidValue); }
+};
+
+enum hknpBodyFlags { HKNP_BODY_FLAG_BOUND = 0x10 };
+
+struct hknpBodyCinfo {
+    hknpBodyCinfo();
+
+    const hknpShape* m_shape;
+    hkUint32 m_reservedBodyId;
+    hknpMotionId m_motionId;
+    hknpBodyQualityId m_qualityId;
+    hknpMaterialId m_materialId;
+    hkUint32 m_collisionFilterInfo;
+    hkFlags<hknpBodyFlags, hkUint32> m_flags;
+    hkReal m_collisionLookAheadDistance;
+    const char* m_name;
+    hkUlong m_userData;
+    hkVector4f m_position;
+    hkVector4f m_orientation;
+    hkUlong m_spuFlags;
+    hkReferencedObject* m_localFrame;
+};
+
+struct hknpMaterial {
+    hknpMaterial();
+    void synchronizeFlags();
+
+    const char* m_name;
+    hkUint32 m_isExclusive;
+    hkInt32 m_flags;
+    hkUint8 m_triggerType;
+    char materialState[0x3f];
+};
+
+class hknpPhysicsSystemData : public hkReferencedObject {
+public:
+    hknpPhysicsSystemData();
+
+    hkArray<hknpMaterial> m_materials;
+    hkArray<char> m_motionProperties;
+    hkArray<char> m_motionCinfos;
+    hkArray<hknpBodyCinfo> m_bodyCinfos;
+    hkArray<char> m_constraintCinfos;
+    hkArray<hkRefPtr<const hkReferencedObject> > m_referencedObjects;
+    const char* m_name;
+};
+
+class bhkPhysicsSystem {
+public:
+    void* operator new(size_t size) { return AllocateFromManager(size); }
+    bhkPhysicsSystem(hknpPhysicsSystemData& data);
+    char systemState[0x28];
+};
+
+struct hknpBodyId {
+    hkUint32 m_value;
+};
+
+class bhkNPCollisionObject {
+public:
+    struct VTable {
+        void* destructor;
+        void (*DeleteThis)(bhkNPCollisionObject*);
+        void* methods[0x170 / 8 - 2];
+        void (*SetWorld)(bhkNPCollisionObject*, bhkWorld*);
+    };
+    void* operator new(size_t size) { return AllocateFromManager(size); }
+    bhkNPCollisionObject(unsigned int systemBodyIndex, bhkPhysicsSystem& system);
+    hknpBodyId GetBodyId() const;
+
+    VTable* vtable;
+    long refCount;
+    char objectState[0x24];
+};
+
+struct hknpEventHandlerInput;
+struct hknpEvent;
+struct hknpEventSignal;
+extern hknpEventSignal& hknpWorld_getEventSignal(hknpBSWorld*, int, hknpBodyId);
+
+class BSIntrusiveRefCounted { protected: unsigned refCount; };
+namespace BGSWaterCollisionManager { class BGSWaterUpdateI; }
+typedef void (BGSWaterCollisionManager::BGSWaterUpdateI::*WaterHandler)(const hknpEventHandlerInput&,const hknpEvent&);
+namespace BGSWaterCollisionManager {
+    class BGSWaterUpdateI : public BSIntrusiveRefCounted {
+    public:
+        BGSWaterUpdateI();
+        virtual ~BGSWaterUpdateI();
+        void onTriggerEvent(const hknpEventHandlerInput&, const hknpEvent&);
+        unsigned uiFlags;
+        char ObjectA[24];
+        BGSWaterUpdateI* pNext;
+        void* pWaterType;
+        void* pCurrents;
+        bhkNPCollisionObject* spColObj;
+        char RemovePostUpdate[48];
+    };
+    class AutoWater : public BGSWaterUpdateI {
+    public:
+        AutoWater(const hkAabb&, bhkWorld&);
+        virtual ~AutoWater();
+        hkAabb Aabb;
+    };
+}
+
+extern void* hkSignal2_subscribe(hknpEventSignal*, BGSWaterCollisionManager::AutoWater*, WaterHandler, const char*);
+
+// src: PC_PDB_2019 0x1407d8950
+BGSWaterCollisionManager::AutoWater::AutoWater(const hkAabb& arAabb, bhkWorld& arPhysicsWorld) : Aabb(arAabb) {
+    hknpPhysicsSystemData* data = new hknpPhysicsSystemData();
+    hknpBodyCinfo& body = data->m_bodyCinfos.expandOne();
+    body.m_collisionFilterInfo = 0x2000b;
+    body.m_motionId = hknpMotionId::invalid();
+    body.m_shape = hknpConvexShape::createFromAabb(arAabb, 0.01f, hknpConvexShape::BuildConfig());
+    body.m_flags.orWith(HKNP_BODY_FLAG_BOUND);
+    body.m_materialId = hknpMaterialId(data->m_materials.getSize());
+    hknpMaterial& material = data->m_materials.expandOne();
+    material.m_triggerType = 2;
+    material.synchronizeFlags();
+    data->m_referencedObjects.pushBack(body.m_shape);
+    body.m_shape->removeReference();
+    bhkPhysicsSystem* system = new bhkPhysicsSystem(*data);
+    data->removeReference();
+    bhkNPCollisionObject* object = new bhkNPCollisionObject(0,*system);
+    bhkNPCollisionObject* previous = spColObj;
+    if (previous != object) {
+        if (object) _InterlockedIncrement(&object->refCount);
+        spColObj = object;
+        if (previous) {
+            unsigned count = _InterlockedDecrement(&previous->refCount);
+            if (!count) previous->vtable->DeleteThis(previous);
+        }
+    }
+    spColObj->vtable->SetWorld(spColObj, &arPhysicsWorld);
+    WorldLock lock(&arPhysicsWorld);
+    hknpBSWorld* world = arPhysicsWorld.world;
+    hkSignal2_subscribe(&hknpWorld_getEventSignal(world,0,spColObj->GetBodyId()),this,&BGSWaterUpdateI::onTriggerEvent,"AutoWater");
+}
+}   // namespace f4m_1407d8950
+#pragma pop_macro("g_vectorfConstants")
+
+// @f4 0x1407d9060
+// BGSWaterCollisionManager::ApplyCurrent   bgswatercollisionmanager.cpp:492
+#pragma push_macro("VSLOT")
+namespace f4m_1407d9070 {
+#define VSLOT(n) virtual void VirtualSlot##n();
+
+struct hknpBodyIdBaseDiscriminant;
+struct hknpMotionIdBaseDiscriminant;
+
+struct hknpBodyId : public hkHandle<hkUint32, 0x7fffffff, hknpBodyIdBaseDiscriminant>
+{
+};
+
+struct hknpMotionId : public hkHandle<hkUint32, 0x7fffffff, hknpMotionIdBaseDiscriminant>
+{
+};
+
+class hknpThreadSafetyCheck
+{
+public:
+    void acquireReadAccess();
+    void releaseReadAccess();
+
+    struct ReadScope
+    {
+        ReadScope(hknpThreadSafetyCheck* apCheck) : m_pCheck(apCheck) { m_pCheck->acquireReadAccess(); }
+        ~ReadScope() { m_pCheck->releaseReadAccess(); }
+        hknpThreadSafetyCheck* m_pCheck;
+    };
+
+    hkUint8 m_data[0x28];
+};
+
+class hknpBody
+{
+public:
+    const hkTransformf& getTransform() const { return m_transform; }
+
+    hkTransformf m_transform;          // 00
+    hkUint32 m_flags;                  // 40
+    hkUint32 m_collisionFilterInfo;    // 44
+    hkUint8 m_pad48[0x68 - 0x48];
+    hknpMotionId m_motionId;           // 68
+    hkUint8 m_pad6c[0x70 - 0x6c];
+    hkUint16 m_materialId;             // 70
+    hkUint8 m_pad72[0x90 - 0x72];
+};
+
+class hknpMaterial
+{
+public:
+    hkUint8 m_pad00[0x10];
+    hkUint8 m_triggerType;             // 10
+    hkUint8 m_pad11[0x50 - 0x11];
+};
+
+class hknpMaterialLibrary
+{
+public:
+    const hknpMaterial& getEntry(hkUint16 id) const { return m_entries[id]; }
+
+    hkUint8 m_pad00[0x28];
+    hknpMaterial* m_entries;           // 28
+};
+
+class hknpMotion
+{
+public:
+    __forceinline const hkSimdFloat32 getInverseMass() const
+    {
+        hkVector4f invInertia;
+        invInertia.load<4>(&m_inverseInertia[0]);
+        return invInertia.getComponent<3>();
+    }
+
+    hkUint8 m_pad00[0x20];
+    hkHalf m_inverseInertia[4];        // 20
+    hkUint8 m_pad28[0x80 - 0x28];
+};
+
+class hknpWorld
+{
+public:
+    const hkVector4f& getBodyLinearVelocity(hknpBodyId bodyId) const;
+    void getBodyAngularVelocity(hknpBodyId bodyId, hkVector4f& velocityOut) const;
+
+    __forceinline const hknpBody& getBody(const hknpBodyId& bodyId) const
+    {
+        hknpThreadSafetyCheck::ReadScope scope(&m_threadSafetyCheck);
+        return m_bodies[bodyId.value()];
+    }
+
+    __forceinline const hknpMaterialLibrary* getMaterialLibrary() const
+    {
+        hknpThreadSafetyCheck::ReadScope scope(&m_threadSafetyCheck);
+        return m_materialLibrary;
+    }
+
+    __forceinline const hknpMotion& getMotion(hknpMotionId motionId) const
+    {
+        hknpThreadSafetyCheck::ReadScope scope(&m_threadSafetyCheck);
+        return m_motions[motionId.value()];
+    }
+
+    hkUint8 m_pad000[0x20];
+    hkArray<hknpBody> m_bodies;                   // 020
+    hkUint8 m_pad030[0xe0 - 0x30];
+    hkArray<hknpMotion> m_motions;                // 0E0
+    hkUint8 m_pad0f0[0x5c8 - 0xf0];
+    hknpMaterialLibrary* m_materialLibrary;       // 5C8
+    hkUint8 m_pad5d0[0x690 - 0x5d0];
+    mutable hknpThreadSafetyCheck m_threadSafetyCheck;   // 690
+};
+
+// stand-in for the Bethesda hknpWorld subclass
+class hknpBSWorld : public hknpWorld
+{
+public:
+    void hknpBSWorld_applyBodyLinearImpulse(hknpBodyId bodyId, const hkVector4f& impulse);   // applyBodyLinearImpulse
+    void hknpBSWorld_applyBodyAngularImpulse(hknpBodyId bodyId, const hkVector4f& impulse);   // applyBodyAngularImpulse
+
+    void hknpBSWorld_markForWrite();   // markForWrite
+    void hknpBSWorld_markForRead();   // markForRead
+    void hknpBSWorld_unmarkForWrite();   // unmarkForWrite
+    void hknpBSWorld_unmarkForRead();   // unmarkForRead
+};
+
+class bhkWorld
+{
+public:
+    hkUint8 pad00[0x60];
+    hknpBSWorld* pWorld;   // 60
+};
+
+extern __declspec(thread) bool bhkAutoWorldMark_UseEmptyMarks;
+
+// stand-in for the scoped hknpBSWorld access lock (same form as verified 0x141dcb240)
+class bhkWorldLock
+{
+public:
+    enum LockType
+    {
+        kRead = 0,
+        kWrite = 1,
+        kNone = 2
+    };
+
+    void Lock()
+    {
+        if (eType == kRead)
+            pWorld->hknpBSWorld_markForRead();
+        else
+            pWorld->hknpBSWorld_markForWrite();
+    }
+
+    bhkWorldLock(hknpBSWorld* apWorld, LockType aeType) : pWorld(apWorld), eType(aeType)
+    {
+        if (!bhkAutoWorldMark_UseEmptyMarks)
+        {
+            if (pWorld)
+                Lock();
+        }
+        else
+        {
+            pWorld = 0;
+            eType = kNone;
+        }
+    }
+
+    ~bhkWorldLock()
+    {
+        if (pWorld)
+        {
+            if (eType == kRead)
+                pWorld->hknpBSWorld_unmarkForRead();
+            else
+                pWorld->hknpBSWorld_unmarkForWrite();
+        }
+    }
+
+    hknpBSWorld* pWorld;
+    LockType eType;
+};
+
+class TESObjectCELL
+{
+public:
+    bhkWorld* GetHavokWorld();
+};
+
+class NiPoint3A
+{
+public:
+    float x, y, z, w;
+};
+
+struct OBJ_REFR
+{
+    NiPoint3A angle;                   // 00
+    NiPoint3A location;                // 10
+    void* objectReference;             // 20
+};
+
+class TESObjectREFR : public TESForm
+{
+public:
+    VSLOT(74) VSLOT(75) VSLOT(76) VSLOT(77) VSLOT(78) VSLOT(79)
+    VSLOT(80) VSLOT(81) VSLOT(82) VSLOT(83) VSLOT(84) VSLOT(85) VSLOT(86) VSLOT(87) VSLOT(88) VSLOT(89)
+    VSLOT(90) VSLOT(91) VSLOT(92) VSLOT(93) VSLOT(94) VSLOT(95) VSLOT(96) VSLOT(97) VSLOT(98) VSLOT(99)
+    VSLOT(100) VSLOT(101) VSLOT(102) VSLOT(103) VSLOT(104) VSLOT(105) VSLOT(106) VSLOT(107) VSLOT(108) VSLOT(109)
+    VSLOT(110) VSLOT(111) VSLOT(112) VSLOT(113) VSLOT(114) VSLOT(115) VSLOT(116) VSLOT(117) VSLOT(118) VSLOT(119)
+    VSLOT(120) VSLOT(121) VSLOT(122) VSLOT(123) VSLOT(124) VSLOT(125) VSLOT(126) VSLOT(127) VSLOT(128) VSLOT(129)
+    VSLOT(130) VSLOT(131) VSLOT(132) VSLOT(133) VSLOT(134) VSLOT(135) VSLOT(136) VSLOT(137) VSLOT(138) VSLOT(139)
+    VSLOT(140) VSLOT(141) VSLOT(142) VSLOT(143) VSLOT(144) VSLOT(145) VSLOT(146) VSLOT(147) VSLOT(148) VSLOT(149)
+    VSLOT(150) VSLOT(151) VSLOT(152) VSLOT(153) VSLOT(154) VSLOT(155) VSLOT(156) VSLOT(157) VSLOT(158) VSLOT(159)
+    VSLOT(160) VSLOT(161) VSLOT(162) VSLOT(163) VSLOT(164) VSLOT(165) VSLOT(166) VSLOT(167) VSLOT(168) VSLOT(169)
+    VSLOT(170) VSLOT(171) VSLOT(172) VSLOT(173) VSLOT(174) VSLOT(175) VSLOT(176) VSLOT(177) VSLOT(178) VSLOT(179)
+    VSLOT(180) VSLOT(181) VSLOT(182) VSLOT(183) VSLOT(184) VSLOT(185) VSLOT(186) VSLOT(187) VSLOT(188) VSLOT(189)
+    VSLOT(190) VSLOT(191) VSLOT(192) VSLOT(193)
+    virtual bool ApplyCurrent(float afDeltaTime, const hkVector4f& arLinVel, const hkVector4f& arAngVel);   // +0x610
+
+    hkUint8 pad020[0xb8 - 0x20];
+    TESObjectCELL* pParentCell;        // B8
+    OBJ_REFR data;                     // C0
+};
+
+namespace BSCurrent
+{
+    class Point
+    {
+    public:
+        Point(const __m128& arPosition, const __m128& arLinVel, const __m128& arAngVel);
+
+        __m128 kPosition;              // 00
+        hkVector4f kLinVel;            // 10
+        hkVector4f kAngVel;            // 20
+    };
+
+    class ActionArray
+    {
+    public:
+        bool Do(Point& arPoint) const;
+
+        __m128* pBuffer;
+        unsigned int uiBufferSize;
+        unsigned int uiEffectiveSize;
+        unsigned int uiCount;
+    };
+}
+
+namespace DirectX
+{
+    struct XMVECTORI32
+    {
+        union
+        {
+            int i[4];
+            __m128 v;
+        };
+    };
+    extern const XMVECTORI32 g_XMMask3;
+}
+
+extern __m128 vBS2HkScaleSC_f;   // vBS2HkScaleSC
+
+namespace BGSWaterCollisionManager
+{
+    void ApplyCurrent(float afDeltaTime, TESObjectREFR* apRef, hknpBodyId aBodyId, const BSCurrent::ActionArray& arCurrents);
+}
+
+// src: PC_PDB_2019 0x1407d9070
+void BGSWaterCollisionManager::ApplyCurrent(float afDeltaTime, TESObjectREFR* apRef, hknpBodyId aBodyId, const BSCurrent::ActionArray& arCurrents)
+{
+    hknpBSWorld* pWorld = apRef->pParentCell->GetHavokWorld()->pWorld;
+    const hknpBody& body = pWorld->getBody(aBodyId);
+    const hknpMaterialLibrary* pMaterials = pWorld->getMaterialLibrary();
+    const bool bCharacter = (body.m_collisionFilterInfo & 0x7f) == 30;
+
+    hkVector4f hkangVel;
+    hkVector4f hkpos;
+    hkVector4f linVel;
+    hkSimdFloat32 mass;
+    if (!bCharacter)
+    {
+        if (pMaterials->getEntry(body.m_materialId).m_triggerType != 0)
+            return;
+        hkpos = body.getTransform().getTranslation();
+        linVel = pWorld->getBodyLinearVelocity(aBodyId);
+        pWorld->getBodyAngularVelocity(aBodyId, hkangVel);
+        const hknpMotion& motion = pWorld->getMotion(body.m_motionId);
+        hkSimdFloat32 motionMass;
+        motionMass.setReciprocal<HK_ACC_23_BIT, HK_DIV_SET_ZERO>(motion.getInverseMass());
+        mass = hkSimdFloat32(motionMass.getReal());
+    }
+    else
+    {
+        linVel = hkVector4f::getZero();
+        hkpos.m_quad = _mm_and_ps(_mm_mul_ps(_mm_load_ps(&apRef->data.location.x), vBS2HkScaleSC_f), DirectX::g_XMMask3.v);
+        hkangVel = linVel;
+        mass = hkSimdFloat32(1.0f);
+    }
+
+    hkVector4f hklinPoint;
+    hklinPoint.setXYZ_W(linVel, mass);
+    const hkVector4f hkangPoint = hkangVel;
+    BSCurrent::Point myPoint(hkpos.m_quad, hklinPoint.m_quad, hkangPoint.m_quad);
+    if (arCurrents.Do(myPoint))
+    {
+        const hkVector4f linVel2 = myPoint.kLinVel;
+        const hkVector4f angVel = myPoint.kAngVel;
+        if (bCharacter)
+        {
+            apRef->ApplyCurrent(afDeltaTime, linVel2, angVel);
+        }
+        else
+        {
+            hknpBSWorld* pImpulseWorld = apRef->pParentCell->GetHavokWorld()->pWorld;
+            bhkWorldLock lock(pImpulseWorld, bhkWorldLock::kWrite);
+            hkSimdFloat32 dt;
+            dt.setFromFloat(afDeltaTime);
+            hkVector4f impulse;
+            impulse.setMul(dt, linVel2);
+            pImpulseWorld->hknpBSWorld_applyBodyLinearImpulse(aBodyId, impulse);
+            impulse.setMul(dt, angVel);
+            pImpulseWorld->hknpBSWorld_applyBodyAngularImpulse(aBodyId, impulse);
+        }
+    }
+}
+}   // namespace f4m_1407d9070
+#pragma pop_macro("VSLOT")
+
+// @f4 0x1407d9380
+// <lambda_7caa45bbede2d6866a8b192258b6a05f>::operator()   bgswatercollisionmanager.cpp:799
+namespace f4m_1407d9390 {
+class TESWaterSystem {
+public:
+    void SetUnderwaterVariables(bool underwater, float level);
+};
+extern TESWaterSystem* DAT_1458d0ab0;
+extern const float DAT_142c48d68;
+
+struct HandleRef {
+    virtual ~HandleRef();
+    virtual void DeleteThis();
+    long refs;
+    void Release() {
+        if (((_InterlockedDecrement(&refs)) & 0x3ff) == 0)
+            DeleteThis();
+    }
+};
+class TESObjectREFR {
+public:
+    void SetUnderwater(bool underwater);
+    char prefix[0x20];
+    HandleRef handleRef;
+};
+struct SmartPtr_14000ac90 { TESObjectREFR* pointer; SmartPtr_14000ac90() : pointer(nullptr) {} };
+bool ResolveHandle_14000ac90(const unsigned int*, SmartPtr_14000ac90&);
+
+class BSTSmallArrayHeapAllocatorCore {
+public:
+    void Deallocate();
+    unsigned int capacityAndFlags;
+    union { void* heap; unsigned char local[8]; };
+    void* Data() {
+        return (capacityAndFlags & 0x80000000u) ? static_cast<void*>(local) : heap;
+    }
+};
+void BSTArrayBase_dtor(BSTArrayBase* base);
+
+struct RefInWater {
+    BSTSmallArrayHeapAllocatorCore storage;
+    BSTArrayBase entries;
+    unsigned int padding;
+    unsigned int handle;
+    int waterState;
+    ~RefInWater() {
+        if (storage.Data()) { storage.Deallocate(); entries.size = 0; }
+        BSTArrayBase_dtor(&entries);
+    }
+    static void operator delete(void* data);
+};
+
+extern char DAT_1438cc980[];
+extern unsigned int DAT_1438cce00;
+class MemoryManager {
+protected:
+    static void UpdateInitState(char*, unsigned int*);
+public:
+    static MemoryManager* Get() {
+        if (DAT_1438cce00 != 2)
+            UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
+        return reinterpret_cast<MemoryManager*>(DAT_1438cc980);
+    }
+    void Deallocate(void*, bool);
+};
+
+inline void RefInWater::operator delete(void* data) {
+    MemoryManager::Get()->Deallocate(data, false);
+}
+
+struct AdoptedRef {
+    TESObjectREFR* pointer;
+    explicit AdoptedRef(TESObjectREFR* p) : pointer(p) {}
+    ~AdoptedRef() { if (pointer) pointer->handleRef.Release(); }
+    TESObjectREFR* operator->() const { return pointer; }
+};
+class WaterCollisionCleanup {
+public:
+    unsigned int operator()(RefInWater* apRefInWater) const;
+};
+
+// src: PC_PDB_2019 0x1407d9390
+unsigned int WaterCollisionCleanup::operator()(RefInWater* apRefInWater) const
+{
+    if (apRefInWater->waterState != 0x7fffffff)
+        DAT_1458d0ab0->SetUnderwaterVariables(false, DAT_142c48d68);
+    SmartPtr_14000ac90 resolved;
+    ResolveHandle_14000ac90(&apRefInWater->handle, resolved);
+    AdoptedRef spref(resolved.pointer);
+    if (spref.pointer)
+        spref->SetUnderwater(false);
+    delete apRefInWater;
+    return 1;
+}
+}   // namespace f4m_1407d9390
+
+// @f4 0x142bbf5a0
+// `dynamic atexit destructor for 'fFloatingObjectBobbingForceMultiplier''
+namespace f4m_142bbf5b0 {
+// src: PC_PDB_2019 0x142a682f0: fFloatingObjectBobbingForceMultiplier. One definition, two functions: its dynamic initializer 0x142a682f0 and its atexit
+// destructor 0x142bbf5b0.
+SettingT<INISettingCollection> fFloatingObjectBobbingForceMultiplier("fFloatingObjectBobbingForceMultiplier:Havok", 0.1f);
+}   // namespace f4m_142bbf5b0
+
+// @f4 0x142bbf5e0
+// `dynamic atexit destructor for 'fFloatingObjectClampOffsetForceDistanceFromCenter''
+namespace f4m_142bbf5f0 {
+// src: PC_PDB_2019 0x142a68360: fFloatingObjectClampOffsetForceDistanceFromCenter. One definition, two functions: its dynamic initializer 0x142a68360 and its atexit
+// destructor 0x142bbf5f0.
+SettingT<INISettingCollection> fFloatingObjectClampOffsetForceDistanceFromCenter("fFloatingObjectClampOffsetForceDistanceFromCenter:Havok", 0.1f);
+}   // namespace f4m_142bbf5f0
+
+// @f4 0x142bbf620
+// `dynamic atexit destructor for 'fFloatingObjectFlattenedPrecisionMod''
+namespace f4m_142bbf630 {
+// src: PC_PDB_2019 0x142a683d0: fFloatingObjectFlattenedPrecisionMod. One definition, two functions: its dynamic initializer 0x142a683d0 and its atexit
+// destructor 0x142bbf630.
+SettingT<INISettingCollection> fFloatingObjectFlattenedPrecisionMod("fFloatingObjectFlattenedPrecisionMod:Havok", 0.01f);
+}   // namespace f4m_142bbf630
+
+// @f4 0x142bbf660
+// `dynamic atexit destructor for 'fFloatingObjectStartBobAtSubmergedPercent''
+namespace f4m_142bbf670 {
+// src: PC_PDB_2019 0x142a68440: fFloatingObjectStartBobAtSubmergedPercent. One definition, two functions: its dynamic initializer 0x142a68440 and its atexit
+// destructor 0x142bbf670.
+SettingT<INISettingCollection> fFloatingObjectStartBobAtSubmergedPercent("fFloatingObjectStartBobAtSubmergedPercent:Havok", 0.25f);
+}   // namespace f4m_142bbf670
+
+// @f4 0x142bbf6a0
+// `dynamic atexit destructor for 'fWaterGravityFactor''
+namespace f4m_142bbf6b0 {
+// src: PC_PDB_2019 0x142a68510: fWaterGravityFactor. One definition, two functions: its dynamic initializer 0x142a68510 and its atexit
+// destructor 0x142bbf6b0.
+SettingT<INISettingCollection> fWaterGravityFactor("fWaterGravityFactor:Havok", 0.1f);
+}   // namespace f4m_142bbf6b0

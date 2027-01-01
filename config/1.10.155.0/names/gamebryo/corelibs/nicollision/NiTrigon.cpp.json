@@ -1,0 +1,10 @@
+{
+"1": {
+"?GetNormal@Triangle@f4m_141bfed60@@QEBA?AUTrianglePoint@2@XZ": "?GetNormal@NiTrigon@@QEBA?AVNiPoint3@@XZ",
+"?NiPoint3_Unitize@TrianglePoint@f4m_141bfed60@@QEAAXXZ": "?Unitize@NiPoint3@@QEAAXXZ",
+"NiPoint3_LoadBinary": "?LoadBinary@NiPoint3@@QEAAXAEAVNiStream@@@Z",
+"NiPoint3_SaveBinary": "?SaveBinary@NiPoint3@@QEBAXAEAVNiStream@@@Z",
+"NiTrigon_LoadBinary": "?LoadBinary@NiTrigon@@QEAAXAEAVNiStream@@@Z",
+"NiTrigon_SaveBinary": "?SaveBinary@NiTrigon@@QEAAXAEAVNiStream@@@Z"
+}
+}

@@ -1,0 +1,24 @@
+{
+"1": {
+"?DAT_143828650@f4m_142013260@@3T__m128@@B": "?g_vectorfConstants@@3QBT__m128@@B+0x200",
+"?computeLinearDirection@hkaParameterizeAnimationUtil@f4m_142013490@@SAXPEBVhkaAnimatedReferenceFrame@2@AEBVhkVector4f@@1AEAM@Z": "?computeLinearDirection@hkaParameterizeAnimationUtil@@SAXPEBVhkaAnimatedReferenceFrame@@AEBVhkVector4f@@1AEAM@Z",
+"?computeLinearSpeed@hkaParameterizeAnimationUtil@f4m_142013390@@SAXPEBVhkaAnimatedReferenceFrame@2@AEAM@Z": "?computeLinearSpeed@hkaParameterizeAnimationUtil@@SAXPEBVhkaAnimatedReferenceFrame@@AEAM@Z",
+"?computeTurnSpeed@hkaParameterizeAnimationUtil@f4m_142013cf0@@SAXMMMAEAM0@Z": "?computeTurnSpeed@hkaParameterizeAnimationUtil@@SAXMMMAEAM0@Z",
+"?project@hkaParameterizeAnimationUtil@f4m_142013260@@SAXAEBUMotionExtractionOptions@hkaDefaultAnimatedReferenceFrame@2@AEBVhkQsTransformf@@AEAV5@@Z": "?project@hkaParameterizeAnimationUtil@@SAXAEBUMotionExtractionOptions@hkaDefaultAnimatedReferenceFrame@@AEBVhkQsTransformf@@AEAV4@@Z",
+"?sampleReferenceFrame_1420130d0@f4m_1420130d0@@YA?AVhkQsTransformf@@MPEBV2@HM@Z": "?sampleReferenceFrame@hkaParameterizeAnimationUtil@@SA?AVhkQsTransformf@@MPEBV2@HM@Z"
+},
+"2": {
+"?computeTurnParameters@hkaParameterizeAnimationUtil@f4m_142013880@@SA?AVhkBool@@PEBVhkaAnimatedReferenceFrame@2@MAEBVhkVector4f@@11AEAM2AEAV5@@Z": "?computeTurnParameters@hkaParameterizeAnimationUtil@@SA?AVhkBool@@PEBVhkaAnimatedReferenceFrame@@MAEBVhkVector4f@@11AEAM2AEAV4@@Z",
+"?fitCircle@hkaParameterizeAnimationUtil@f4m_142013880@@KA?AUhkResult@@PEBVhkVector4f@@HAEBV4@1AEAV4@AEAM@Z": "?fitCircle@hkaParameterizeAnimationUtil@@KA?AUhkResult@@PEBVhkVector4f@@HAEBV3@1AEAV3@AEAM@Z",
+"?hkaParameterizeAnimationUtil_projectPointOntoCircle@f4m_142013880@@YAXAEBVhkVector4f@@0MAEAV2@@Z": "?projectPointOntoCircle@hkaParameterizeAnimationUtil@@KAXAEBVhkVector4f@@0MAEAV2@@Z"
+},
+"3": {
+"?fitCircle@hkaParameterizeAnimationUtil@f4m_142013da0@@KA?AUhkResult@@PEBVhkVector4f@@HAEBV4@1AEAV4@AEAM@Z": "?fitCircle@hkaParameterizeAnimationUtil@@KA?AUhkResult@@PEBVhkVector4f@@HAEBV3@1AEAV3@AEAM@Z",
+"DAT_142ead3c0": "__real@3db851ec",
+"__ImageBase": "_sub_140000000",
+"hkVector4fComparison_maskToComparison_f": "hkVector4fComparison_maskToComparison"
+},
+"4": {
+"?projectPointOntoCircle@hkaParameterizeAnimationUtil@f4m_142014140@@SAXAEBVhkVector4f@@0MAEAV3@@Z": "?projectPointOntoCircle@hkaParameterizeAnimationUtil@@KAXAEBVhkVector4f@@0MAEAV2@@Z"
+}
+}

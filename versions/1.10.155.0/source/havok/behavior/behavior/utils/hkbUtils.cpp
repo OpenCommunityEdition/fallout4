@@ -1,0 +1,1045 @@
+#include "f4_common.h"
+#include <stdint.h>
+#include <intrin.h>
+#include "hkPlanarPrelude.h"
+#include <xmmintrin.h>
+
+// @f4 0x141881c40
+// hkMath::quadAsin   hkssemathfuncs.inl:1831
+namespace f4m_141881c50 {
+extern __m128 hkMath_hkSse_signMask;
+extern __m128 hkMath_hkSse_floatOne;
+extern __m128 hkMath_hkSse_floatHalf;
+extern __m128 hkMath_hkSse_piOver2;
+extern __m128 linearLimit_f;
+extern __m128 coeff4_f;
+extern __m128 coeff3_f;
+extern __m128 coeff2_f;
+extern __m128 coeff1_f;
+extern __m128 coeff0_f;
+
+// Four-lane arcsine: polynomial on |x| <= 0.5, half-angle identity above it.
+// src: Havok 2014.1.0 SDK (hkSseMathFuncs.inl, quadAsin)
+__m128 hkMath_quadAsin(const __m128* input) {
+    __m128 a = _mm_andnot_ps(hkMath_hkSse_signMask, *input);
+    a = _mm_min_ps(hkMath_hkSse_floatOne, a);
+    __m128 sign = _mm_and_ps(hkMath_hkSse_signMask, *input);
+
+    __m128 lessLimit = _mm_cmplt_ps(a, linearLimit_f);
+
+    __m128 zGT = _mm_mul_ps(hkMath_hkSse_floatHalf, _mm_sub_ps(hkMath_hkSse_floatOne, a));
+    __m128 xGT = _mm_sqrt_ps(zGT);
+
+    __m128 xLE = a;
+    __m128 zLE = _mm_mul_ps(xLE, xLE);
+
+    __m128 rangeMask = _mm_cmpgt_ps(a, hkMath_hkSse_floatHalf);
+    __m128 x = _mm_or_ps(_mm_andnot_ps(rangeMask, xLE), _mm_and_ps(rangeMask, xGT));
+    __m128 z = _mm_or_ps(_mm_andnot_ps(rangeMask, zLE), _mm_and_ps(rangeMask, zGT));
+
+    __m128 zz = _mm_mul_ps(coeff4_f, z);
+    zz = _mm_add_ps(coeff3_f, zz);
+    zz = _mm_mul_ps(zz, z);
+    zz = _mm_add_ps(coeff2_f, zz);
+    zz = _mm_mul_ps(zz, z);
+    zz = _mm_add_ps(coeff1_f, zz);
+    zz = _mm_mul_ps(zz, z);
+    zz = _mm_add_ps(coeff0_f, zz);
+    zz = _mm_mul_ps(zz, z);
+    zz = _mm_mul_ps(zz, x);
+    zz = _mm_add_ps(zz, x);
+
+    __m128 zzGT = _mm_add_ps(zz, zz);
+    zzGT = _mm_sub_ps(hkMath_hkSse_piOver2, zzGT);
+    zz = _mm_or_ps(_mm_andnot_ps(rangeMask, zz), _mm_and_ps(rangeMask, zzGT));
+
+    zz = _mm_or_ps(_mm_andnot_ps(lessLimit, zz), _mm_and_ps(lessLimit, a));
+
+    return _mm_xor_ps(zz, sign);
+}
+}   // namespace f4m_141881c50
+
+// @f4 0x141881d40
+// hkMath::quadAcos   hkssemathfuncs.inl:2043
+namespace f4m_141881d50 {
+extern const __m128 hkMath_hkSse_floatOne;
+extern const __m128 hkMath_hkSse_signMask;
+extern const __m128 coeff4_f;
+extern const __m128 hkMath_hkSse_floatHalf;
+extern const __m128 linearLimit_f;
+extern const __m128 hkMath_hkSse_piOver2;
+extern const __m128 coeff3_f;
+extern const __m128 coeff2_f;
+extern const __m128 coeff1_f;
+extern const __m128 coeff0_f;
+
+// Four-wide polynomial approximation with a half-angle reduction above one half.
+__m128 hkMath_quadAcos(__m128 value)
+{
+    __m128 magnitude = _mm_min_ps(hkMath_hkSse_floatOne, _mm_andnot_ps(hkMath_hkSse_signMask, value));
+    __m128 sign = _mm_and_ps(value, hkMath_hkSse_signMask);
+    __m128 reduced = _mm_mul_ps(_mm_sub_ps(hkMath_hkSse_floatOne, magnitude), hkMath_hkSse_floatHalf);
+    __m128 isSmall = _mm_cmplt_ps(magnitude, linearLimit_f);
+    __m128 isLarge = _mm_cmplt_ps(hkMath_hkSse_floatHalf, magnitude);
+    __m128 root = _mm_sqrt_ps(reduced);
+    __m128 x = _mm_or_ps(_mm_and_ps(root, isLarge), _mm_andnot_ps(isLarge, magnitude));
+    __m128 y = _mm_or_ps(_mm_andnot_ps(isLarge, _mm_mul_ps(magnitude, magnitude)), _mm_and_ps(isLarge, reduced));
+    __m128 poly = _mm_mul_ps(coeff4_f, y);
+    poly = _mm_mul_ps(_mm_add_ps(poly, coeff3_f), y);
+    poly = _mm_mul_ps(_mm_add_ps(poly, coeff2_f), y);
+    poly = _mm_mul_ps(_mm_add_ps(poly, coeff1_f), y);
+    poly = _mm_mul_ps(_mm_add_ps(poly, coeff0_f), y);
+    __m128 result = _mm_add_ps(_mm_mul_ps(poly, x), x);
+    __m128 folded = _mm_or_ps(_mm_and_ps(_mm_sub_ps(hkMath_hkSse_piOver2, _mm_add_ps(result, result)), isLarge), _mm_andnot_ps(isLarge, result));
+    __m128 selected = _mm_or_ps(_mm_andnot_ps(isSmall, folded), _mm_and_ps(isSmall, magnitude));
+    return _mm_sub_ps(hkMath_hkSse_piOver2, _mm_xor_ps(selected, sign));
+}
+}   // namespace f4m_141881d50
+
+// @f4 0x141881e60
+// hkMath::acos   hkssemathfuncs.inl:2156
+namespace f4m_141881e70 {
+// src: PC_PDB_2019 0x14187a520
+
+extern "C" {
+extern const __m128 hkMath_hkSse_signMask;   // 0x80000000 in every lane (sign mask)
+extern const __m128 hkMath_hkSse_piOver2;   // pi/2 in every lane
+extern const __m128 hkMath_hkSse_floatOne;   // 1.0f in every lane
+extern const __m128 hkMath_hkSse_floatHalf;   // 0.5f in every lane
+extern const __m128 linearLimit_f;   // linearLimit: below it hkMath_acos(x) == pi/2 - x
+extern const __m128 coeff4_f;   // coeff4
+extern const __m128 coeff3_f;   // coeff3
+extern const __m128 coeff2_f;   // coeff2
+extern const __m128 coeff1_f;   // coeff1
+extern const __m128 coeff0_f;   // coeff0
+}
+
+namespace hkMath {
+__m128 hkMath_acos(float r)
+{
+    __m128 v = _mm_load_ss(&r);                             // the unit homes the float
+    __m128 mag = _mm_andnot_ps(hkMath_hkSse_signMask, v);              // |r|
+    __m128 sign = _mm_and_ps(hkMath_hkSse_signMask, v);                // sign bits kept for the end
+    __m128 x = _mm_min_ps(hkMath_hkSse_floatOne, mag);                 // clamp magnitude to 1
+
+    __m128 oneMinusX = _mm_sub_ps(hkMath_hkSse_floatOne, x);
+    __m128 linear = _mm_cmplt_ps(x, linearLimit_f);            // x inside the linear region
+    __m128 t = _mm_mul_ps(oneMinusX, hkMath_hkSse_floatHalf);           // (1 - x) / 2
+    __m128 big = _mm_cmplt_ps(hkMath_hkSse_floatHalf, x);               // x > 0.5: halve the angle
+
+    __m128 root = _mm_sqrt_ps(t);
+    __m128 arg = _mm_or_ps(_mm_and_ps(root, big), _mm_andnot_ps(big, x));
+    __m128 red = _mm_or_ps(_mm_andnot_ps(big, _mm_mul_ps(x, x)), _mm_and_ps(t, big));
+
+    auto poly5 = [](__m128 v, const __m128* c) {                // by value: the callee copies v
+        __m128 p = _mm_mul_ps(v, c[0]);
+        p = _mm_add_ps(p, c[1]);
+        p = _mm_mul_ps(p, v);
+        p = _mm_add_ps(p, c[2]);
+        p = _mm_mul_ps(p, v);
+        p = _mm_add_ps(p, c[3]);
+        p = _mm_mul_ps(p, v);
+        p = _mm_add_ps(p, c[4]);
+        return _mm_mul_ps(p, v);
+    };
+    __m128 p = poly5(red, &coeff4_f);
+
+    __m128 s = _mm_add_ps(_mm_mul_ps(p, arg), arg);            // arg * (1 + p)
+    __m128 wide = _mm_sub_ps(hkMath_hkSse_piOver2, _mm_add_ps(s, s)); // pi/2 - 2s
+
+    __m128 asin = _mm_or_ps(_mm_and_ps(wide, big), _mm_andnot_ps(big, s));
+    asin = _mm_or_ps(_mm_andnot_ps(linear, asin), _mm_and_ps(x, linear));
+    asin = _mm_xor_ps(asin, sign);
+
+    return _mm_sub_ps(hkMath_hkSse_piOver2, asin);                    // hkMath_acos = pi/2 - asin
+}
+} // namespace hkMath
+}   // namespace f4m_141881e70
+
+// @f4 0x1418821b0
+// hkbUtils::collectNodesLeafFirst   hkbutils.cpp:128
+namespace f4m_1418821c0 {
+uint64_t hkbUtils_collectNodesLeafFirstInternal(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
+uint64_t hkMapBase_clearAndDeallocate(uint64_t, uint64_t);
+uint64_t hkMapBase_dtor(uint64_t);
+
+extern unsigned char hkContainerHeapAllocator_s_alloc[];
+
+uint64_t hkbUtils_collectNodesLeafFirst(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
+{
+    struct LocalHelperState1 {
+        uint64_t value1;
+        uint32_t value2;
+        uint32_t value3;
+    };
+    LocalHelperState1 localState1;
+    localState1.value3 = 0xffffffffu;
+    localState1.value1 = static_cast<uint64_t>(0);
+    localState1.value2 = 0;
+    hkbUtils_collectNodesLeafFirstInternal(arg1, arg2, arg3, arg4, reinterpret_cast<uintptr_t>(&localState1));
+    hkMapBase_clearAndDeallocate(reinterpret_cast<uintptr_t>(&localState1), reinterpret_cast<uintptr_t>(hkContainerHeapAllocator_s_alloc));
+    const uint64_t callResult3 = hkMapBase_dtor(reinterpret_cast<uintptr_t>(&localState1));
+    return callResult3;
+}
+}   // namespace f4m_1418821c0
+
+// @f4 0x141882200
+// hkbUtils::collectActiveNodes   hkbutils.cpp:137
+namespace f4m_141882210 {
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
+extern unsigned long hkMonitorStream_m_instance;
+extern "C" char DAT_142c630d0[];
+
+struct ProfileEvent {
+    const char* name;
+    unsigned int ticks;
+};
+
+struct ProfileLog {
+    unsigned __int64 unk00;
+    ProfileEvent* current;
+    unsigned __int64 unk10;
+    ProfileEvent* end;
+};
+
+struct hkContainerHeapAllocator {};
+struct hkbNodeInfo {
+    unsigned char m_data[0x3a];
+    unsigned char m_flags3a;
+    unsigned char m_pad3b;
+    unsigned char m_flags3c;
+    unsigned char m_pad[3];
+};
+
+template <class T, class A>
+class hkArray {
+public:
+    T* m_data;
+    int m_size;
+    int m_capacity;
+};
+
+class hkbNode;
+
+struct hkbCharacter {
+    unsigned char m_pad[0x80];
+    class hkbBehaviorGraph* m_behaviorGraph;
+};
+
+class hkbBehaviorGraph {
+public:
+    unsigned char m_pad[0xc0];
+    hkbNode* m_rootNode;
+    hkbNode* getNodeClone(hkbNode* node) const;
+};
+
+class hkbContext {
+public:
+    hkbCharacter* m_character;
+    hkbBehaviorGraph* m_rootBehavior;
+};
+
+struct hkbUtils {
+    static void collectActiveNodes(hkbContext const& context, hkArray<hkbNodeInfo*, hkContainerHeapAllocator>& nodeClonesOut);
+private:
+    static void collectActiveNodesInternal(hkbContext const& context, hkbNode* node, hkArray<hkbNodeInfo*, hkContainerHeapAllocator>& nodeClonesOut);
+};
+
+// src: PC_PDB_2019 0x141882210
+void hkbUtils::collectActiveNodes(hkbContext const& context, hkArray<hkbNodeInfo*, hkContainerHeapAllocator>& nodeClonesOut)
+{
+    ProfileLog* log = (ProfileLog*)TlsGetValue(hkMonitorStream_m_instance);
+    if (log->current < log->end) {
+        ProfileEvent* event = log->current;
+        event->name = "TtcollectActiveNodes";
+        event->ticks = (unsigned int)__rdtsc();
+        log->current = event + 1;
+    }
+
+    hkbBehaviorGraph* graph = context.m_rootBehavior;
+    if (!graph)
+        graph = context.m_character->m_behaviorGraph;
+    hkbNode* clone = graph->getNodeClone(graph->m_rootNode);
+    collectActiveNodesInternal(context, clone, nodeClonesOut);
+
+    hkbNodeInfo* last = nodeClonesOut.m_data[nodeClonesOut.m_size - 1];
+    last->m_flags3c &= ~0x08;
+    last->m_flags3a = 1;
+
+    int size = nodeClonesOut.m_size;
+    last = nodeClonesOut.m_data[size - 1];
+    last->m_flags3c &= ~0x20;
+
+    for (int i = size - 2; i >= 0; --i)
+        nodeClonesOut.m_data[i]->m_flags3c &= ~0x20;
+
+    log = (ProfileLog*)TlsGetValue(hkMonitorStream_m_instance);
+    if (log->current < log->end) {
+        ProfileEvent* event = log->current;
+        event->name = DAT_142c630d0;
+        event->ticks = (unsigned int)__rdtsc();
+        log->current = event + 1;
+    }
+}
+}   // namespace f4m_141882210
+
+// @f4 0x141882fa0
+// hkbUtils::applyIdMap   hkbutils.cpp:823
+namespace f4m_141882fb0 {
+class hkbSymbolIdMap : public hkReferencedObject
+{
+public:
+    virtual int getExternal(int internal) const;
+    virtual int getInternal(int external) const;
+};
+
+class hkbUtils
+{
+public:
+    static void applyIdMap(const hkbSymbolIdMap* idMap, const hkPointerMap<int, bool>& symbolsIn, hkPointerMap<int, bool>& symbolsOut, bool externalToInternal);
+};
+
+// src: PC_PDB_2019 0x141882fb0
+void hkbUtils::applyIdMap(const hkbSymbolIdMap* idMap, const hkPointerMap<int, bool>& symbolsIn, hkPointerMap<int, bool>& symbolsOut, bool externalToInternal)
+{
+    hkPointerMap<int, bool>::Iterator it = symbolsIn.getIterator();
+    while (symbolsIn.isValid(it))
+    {
+        int id = symbolsIn.getKey(it);
+        if (idMap)
+        {
+            id = externalToInternal ? idMap->getInternal(id) : idMap->getExternal(id);
+        }
+        if (!idMap || id >= 0)
+        {
+            symbolsOut.insert(id, true);
+        }
+        it = symbolsIn.getNext(it);
+    }
+}
+}   // namespace f4m_141882fb0
+
+// @f4 0x1418830a0
+// hkbUtils::copyMapToArray   hkbutils.cpp:813
+namespace f4m_1418830b0 {
+class hkbUtils
+{
+public:
+    static void copyMapToArray(const hkPointerMap<int, bool>& symbolsIn, hkArray<hkInt16>& symbolsOut);
+};
+
+// src: PC_PDB_2019 0x1418830b0
+void hkbUtils::copyMapToArray(const hkPointerMap<int, bool>& symbolsIn, hkArray<hkInt16>& symbolsOut)
+{
+    symbolsOut.reserveExactly(symbolsIn.getSize());
+    hkPointerMap<int, bool>::Iterator it = symbolsIn.getIterator();
+    while (symbolsIn.isValid(it))
+    {
+        symbolsOut.pushBack((hkInt16)symbolsIn.getKey(it));
+        it = symbolsIn.getNext(it);
+    }
+}
+}   // namespace f4m_1418830b0
+
+// @f4 0x141883460
+// hkbUtils::collectActiveNodesInternal   hkbutils.cpp:332
+namespace f4m_141883470 {
+struct hkbNodeInfo;
+
+struct Object : hkArray<hkbNodeInfo*, hkContainerHeapAllocator>
+{
+};
+
+struct ParentSlot
+{
+    __int64 parent;
+};
+
+extern unsigned char hkContainerHeapAllocator_s_alloc[];
+void hkArrayUtil_reserveMore(void*, Object*, int);
+void hkStringPtr_ctor(void*);
+void hkStringPtr_dtor(void*);
+
+extern "C" void hkbUtils_collectActiveNodesInternal(__int64 context, __int64 nodeClone, __int64 nodeClones)
+{
+    __int64 info = *(__int64*)((char*)nodeClone + 72);
+    __int64 clones = nodeClones;
+    __int64 node = nodeClone;
+    __int64 count = (__int64)*(int*)((char*)info + 48);
+    __int64 activeContext = context;
+    __int64 savedCount = count;
+
+    if (count > (__int64)0)
+    {
+        __int64 remaining = count;
+        __int64 offset = (unsigned int)0;
+        do
+        {
+            unsigned char parentActive =
+                (unsigned char)(*(unsigned char*)((char*)info + 60) & (unsigned char)1);
+            __int64 children = *(__int64*)((char*)info + 40);
+            __int64 child = *(__int64*)((char*)children + offset + 8);
+            __int64 childInfo = *(__int64*)((char*)child + 72);
+
+            if (parentActive == (unsigned char)0)
+            {
+                if (*(unsigned char*)((char*)children + offset + 16) == (unsigned char)0)
+                {
+                    *(unsigned char*)((char*)childInfo + 60) &= (unsigned char)254;
+                    goto CollectChild;
+                }
+            }
+
+            {
+                unsigned int flags = (unsigned int)*(signed char*)((char*)childInfo + 60);
+                unsigned int shifted = flags >> (unsigned char)5;
+                unsigned char collected = (unsigned char)((unsigned char)shifted & (unsigned char)1);
+                if (collected == (unsigned char)0)
+                {
+                    unsigned char updated = (unsigned char)((unsigned char)flags | (unsigned char)1);
+                    *(unsigned char*)((char*)childInfo + 60) = updated;
+                }
+            }
+
+        CollectChild:
+            __int64 childClones = clones;
+            __int64 childContext = activeContext;
+            hkbUtils_collectActiveNodesInternal(childContext, child, childClones);
+
+            unsigned int parentFlags = (unsigned int)*(signed char*)((char*)info + 60);
+            unsigned int parentShifted = parentFlags >> (unsigned char)5;
+            unsigned char parentCollected =
+                (unsigned char)((unsigned char)parentShifted & (unsigned char)1);
+            if (parentCollected == (unsigned char)0)
+            {
+                unsigned int flags = (unsigned int)*(signed char*)((char*)childInfo + 60);
+                unsigned int copiedFlags = flags;
+                *(unsigned char*)((char*)childInfo + 58) += (unsigned char)1;
+                unsigned int shifted = copiedFlags >> (unsigned char)3;
+                unsigned char enabled = (unsigned char)((unsigned char)shifted & (unsigned char)1);
+                unsigned char keepBit;
+
+                if (enabled != (unsigned char)0)
+                {
+                    if (*(unsigned char*)((char*)children + offset + 19) != (unsigned char)0)
+                    {
+                        keepBit = (unsigned char)1;
+                        goto UpdateChildFlags;
+                    }
+                }
+                keepBit = (unsigned char)0;
+
+            UpdateChildFlags:
+                unsigned char inverseBit = (unsigned char)(keepBit - (unsigned char)1);
+                unsigned char mask = (unsigned char)~inverseBit;
+                unsigned char changed = (unsigned char)(mask ^ (unsigned char)flags);
+                unsigned char selected = (unsigned char)(changed & (unsigned char)8);
+                unsigned char updated = (unsigned char)(selected ^ (unsigned char)flags);
+                *(unsigned char*)((char*)childInfo + 60) = updated;
+            }
+
+            clones = nodeClones;
+            activeContext = context;
+            offset = offset + (__int64)24;
+            remaining = remaining - (__int64)1;
+        } while (remaining != (__int64)0);
+
+        node = nodeClone;
+        count = savedCount;
+    }
+
+    unsigned int flags = (unsigned int)*(signed char*)((char*)info + 60);
+    unsigned int shifted = flags >> (unsigned char)5;
+    unsigned char collected = (unsigned char)((unsigned char)shifted & (unsigned char)1);
+    if (collected == (unsigned char)0)
+    {
+        if (count > (__int64)0)
+        {
+            __int64 offset = (unsigned int)0;
+            do
+            {
+                __int64 children = *(__int64*)((char*)info + 40);
+                __int64 child = *(__int64*)((char*)children + offset + 8);
+                __int64 childInfo = *(__int64*)((char*)child + 72);
+
+                if (*(unsigned char*)((char*)children + offset + 18) != (unsigned char)0)
+                {
+                    ParentSlot* slot = (ParentSlot*)((char*)childInfo + 32);
+                    (&slot->parent)[0] = node;
+                    *(unsigned char*)((char*)childInfo + 60) |= (unsigned char)4;
+                }
+                if (*(__int64*)((char*)childInfo + 32) == (__int64)0)
+                {
+                    *(__int64*)((char*)childInfo + 32) = node;
+                }
+
+                offset = offset + (__int64)24;
+                count = count - (__int64)1;
+            } while (count != (__int64)0);
+        }
+
+        *(unsigned char*)((char*)info + 60) &= (unsigned char)83;
+        {
+            __int64& currentInfo = info;
+            *(unsigned char*)((char*)currentInfo + 60) |= (unsigned char)40;
+            *(unsigned char*)((char*)currentInfo + 58) = (unsigned char)0;
+        }
+        *(__int64*)((char*)info + 32) = (__int64)0;
+        unsigned int index = (unsigned int)*(unsigned short*)((char*)clones + 8);
+        *(unsigned short*)((char*)info + 56) = (unsigned short)index;
+
+        unsigned int capacityAndFlags = (unsigned int)*(int*)((char*)clones + 12);
+        unsigned int capacity = capacityAndFlags & (unsigned int)1073741823;
+        if (*(int*)((char*)clones + 8) == (int)capacity)
+        {
+            hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, (Object*)clones, 8);
+            clones = nodeClones;
+        }
+
+        __int64 size = (__int64)*(int*)((char*)clones + 8);
+        __int64 data = *(__int64*)((char*)clones);
+        *(__int64*)((char*)data + size * 8) = info;
+        *(int*)((char*)clones + 8) += (int)1;
+
+        unsigned int appendedFlags = (unsigned int)*(signed char*)((char*)info + 60);
+        unsigned int appendedShifted = appendedFlags >> (int)1;
+        unsigned char visit = (unsigned char)((unsigned char)appendedShifted & (unsigned char)1);
+        if (visit != (unsigned char)0)
+        {
+            hkStringPtr* errorString = reinterpret_cast<hkStringPtr*>(&nodeClone);
+            hkStringPtr_ctor(errorString);
+
+            __int64 savedContext = context;
+            __int64 behavior = *(__int64*)((char*)savedContext + 8);
+            if (behavior == (__int64)0)
+            {
+                __int64 character = *(__int64*)((char*)savedContext);
+                behavior = *(__int64*)((char*)character + 128);
+            }
+
+            if (*(unsigned char*)((char*)behavior + 430) != (unsigned char)0)
+            {
+                __int64 table = *(__int64*)((char*)node);
+                __int64 character = *(__int64*)((char*)savedContext);
+                __int64 error = (__int64)errorString;
+                __int64 currentNode = node;
+                unsigned char valid =
+                    ((unsigned char (*)(__int64, __int64, __int64))
+                        (*(__int64*)((char*)table + 104)))(currentNode, character, error);
+                if (valid == (unsigned char)0)
+                    goto DestroyErrorString;
+            }
+
+            {
+                __int64 table = *(__int64*)((char*)node);
+                __int64 children = info + (__int64)40;
+                __int64 visitContext = savedContext;
+                __int64 currentNode = node;
+                ((void (*)(__int64, __int64, __int64))
+                    (*(__int64*)((char*)table + 232)))(currentNode, children, visitContext);
+            }
+
+        DestroyErrorString:
+            hkStringPtr_dtor(errorString);
+        }
+    }
+    return;
+}
+}   // namespace f4m_141883470
+
+// @f4 0x141883710
+// hkAllocateStack<hkbEvent>   hkmemoryrouter.h:372
+namespace f4m_141883720 {
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
+extern "C" extern uint32_t hkMemoryRouter_s_memoryRouter;
+extern "C" void* hkLifoAllocator_allocateFromNewSlab(void* stack, int bytes);
+
+struct hkLifoAllocator {
+    uint64_t unk00[2];
+    int32_t m_maxAllocSize;
+    uint32_t pad14;
+    uint8_t* m_cur;
+    uint8_t* m_end;
+};
+
+struct hkMemoryRouter {
+    hkLifoAllocator m_stack;
+};
+
+struct Elem { uint64_t d[3]; };
+
+Elem* hkAllocateStack_f(int numElems) {
+    hkMemoryRouter* r = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    int bytes = ((numElems * (int)sizeof(Elem)) + 0x7f) & ~0x7f;
+    uint8_t* cur = r->m_stack.m_cur;
+    uint8_t* next = cur + bytes;
+    if (bytes <= r->m_stack.m_maxAllocSize && next <= r->m_stack.m_end) {
+        r->m_stack.m_cur = next;
+        return (Elem*)cur;
+    }
+    return (Elem*)hkLifoAllocator_allocateFromNewSlab(&r->m_stack, bytes);
+}
+}   // namespace f4m_141883720
+
+// @f4 0x141883760
+// hkDeallocateStack<hkbEvent>   hkmemoryrouter.h:385
+namespace f4m_141883770 {
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long a_index);
+
+// The thread's scrap heap: a stack of blocks; the newest block can be handed back by moving the top down.
+struct ScrapHeap883770
+{
+	void*  unk00;    // 00
+	void*  unk08;    // 08
+	int    m_limit;  // 10: largest block served from the stack
+	int    unk14;    // 14
+	char*  m_top;    // 18: end of the newest block
+	void*  unk20;    // 20
+	void*  m_floor;  // 28
+};
+
+// The TLS slot that holds the thread's scrap heap.
+extern unsigned long hkMemoryRouter_s_memoryRouter;
+
+// The scrap heap's general free (block and its 16-byte aligned size).
+void hkLifoAllocator_slowBlockFree(ScrapHeap883770* a_heap, void* a_block, int a_size);
+
+// Frees a scrap block of a_count 24-byte elements: when it is the newest block on the thread's scrap stack, the top
+// just moves back down to it; otherwise the heap's general free takes it.
+void hkDeallocateStack_f(void* a_block, int a_count)
+{
+	int size = (a_count * 24 + 0x7f) & ~0x7f;
+	ScrapHeap883770* heap = static_cast<ScrapHeap883770*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+	int aligned = (size + 0xf) & ~0xf;
+	if (size <= heap->m_limit && static_cast<char*>(a_block) + aligned == heap->m_top && heap->m_floor != a_block) {
+		heap->m_top = static_cast<char*>(a_block);
+		return;
+	}
+	hkLifoAllocator_slowBlockFree(heap, a_block, aligned);
+}
+}   // namespace f4m_141883770
+
+// @f4 0x1418837e0
+// hkLocalBuffer<hkbEvent>::hkLocalBuffer<hkbEvent>   hklocalbuffer.h:69
+namespace f4m_1418837f0 {
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
+
+extern unsigned long hkMemoryRouter_s_memoryRouter;
+
+// Thread-local stack (last in, first out) allocator.
+struct LifoAllocator
+{
+    const void* const* vtable;
+    void* unk08;
+    int slabSize;
+    char* cur;
+    char* end;
+
+    void* hkLifoAllocator_allocateFromNewSlab(int numBytes);
+
+    void* BlockAlloc(int numBytes)
+    {
+        int alignedSize = (numBytes + 127) & ~127;
+        char* result = cur;
+        char* next = result + alignedSize;
+        if (alignedSize <= slabSize && next <= end)
+        {
+            cur = next;
+            return result;
+        }
+        return hkLifoAllocator_allocateFromNewSlab(alignedSize);
+    }
+};
+
+struct MemoryRouter
+{
+    LifoAllocator stack;
+};
+
+struct Element24
+{
+    void* unk00;
+    void* unk08;
+    void* unk10;
+};
+
+// Buffer of 24-byte elements taken from the thread's stack allocator.
+struct LocalBuffer
+{
+    Element24* data;
+    int size;
+
+    LocalBuffer* hkLocalBuffer_ctor(int count);
+};
+
+LocalBuffer* LocalBuffer::hkLocalBuffer_ctor(int count)
+{
+    MemoryRouter* router = static_cast<MemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+    data = static_cast<Element24*>(router->stack.BlockAlloc(count * static_cast<int>(sizeof(Element24))));
+    size = count;
+    return this;
+}
+}   // namespace f4m_1418837f0
+
+// @f4 0x141883850
+// hkLocalPointerMap<int,hkbEventPayload *,hkContainerHeapAllocator>::hkLocalPointerMap<int,hkbEventPayload *,hkContainerHeapAllocator>   hklocalpointermap.h:21
+namespace f4m_141883860 {
+extern unsigned hkMemoryRouter_s_memoryRouter;
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
+
+template <typename T> struct hkMapOperations
+{
+};
+
+class hkLifoAllocator
+{
+public:
+    char pad00[0x10];
+    int slabSize;           // 0x10
+    char* cur;              // 0x18
+    char* end;              // 0x20
+
+protected:
+    void* allocateFromNewSlab(int size);
+
+    friend struct hkMapUser_141883860;
+};
+
+template <typename K, typename V, typename Ops>
+class hkMapBase
+{
+public:
+    static int getSizeInBytesFor(int numElements);
+    void init(void* buffer, int sizeInBytes);
+
+    void* elem;             // 0x00
+    int numElems;           // 0x08
+    int hashMod;            // 0x0c
+};
+
+typedef hkMapBase<unsigned long long, unsigned long long, hkMapOperations<unsigned long long> > hkMap64;
+
+struct hkMapUser_141883860 : public hkMap64
+{
+    void* buffer;           // 0x10
+    int sizeInBytes;        // 0x18
+
+    hkMapUser_141883860* hkLocalPointerMap_ctor(int numElements);
+};
+
+hkMapUser_141883860* hkMapUser_141883860::hkLocalPointerMap_ctor(int numElements)
+{
+    int size = getSizeInBytesFor(numElements);
+    sizeInBytes = size;
+    hkLifoAllocator* allocator = (hkLifoAllocator*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    int bytes = (size + 127) & ~127;
+    char* p = allocator->cur;
+    char* next = p + bytes;
+    void* memory;
+    if (bytes > allocator->slabSize || next > allocator->end)
+        memory = allocator->allocateFromNewSlab(bytes);
+    else
+    {
+        allocator->cur = next;
+        memory = p;
+    }
+    buffer = memory;
+    init(buffer, sizeInBytes);
+    return this;
+}
+}   // namespace f4m_141883860
+
+// @f4 0x141883910
+// hkLocalBuffer<hkbEvent>::~hkLocalBuffer<hkbEvent>   hklocalbuffer.h:76
+namespace f4m_141883920 {
+// Thread-local heap state used by the scrap-allocation fast path.
+struct ScrapHeapTls {
+    uint64_t unk00;
+    uint64_t unk08;
+    int capacity;          // 0x10: largest scrap block this heap can serve
+    int unk14;
+    char* cacheEnd;        // 0x18: end of the last cached allocation
+    uint64_t unk20;
+    char* currentBlock;    // 0x28: block currently owned by this heap
+};
+
+// A scrap request: the buffer to place and its element count.
+struct ScrapRequest {
+    char* data;            // 0x00
+    int count;             // 0x08
+};
+
+extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
+extern "C" __declspec(dllimport) void* TlsGetValue(uint32_t dwTlsIndex);
+extern "C" void hkLifoAllocator_slowBlockFree(void* tls, char* data, int aligned);
+
+void hkLocalBuffer_dtor(ScrapRequest* request)
+{
+    int count = request->count;
+    char* data = request->data;
+    uint32_t tlsIndex = hkMemoryRouter_s_memoryRouter;
+
+    // Round the 24-byte-per-element request up to a 128-byte block.
+    int rounded = ((count + count + count) * 8 + 127) & ~127;
+
+    ScrapHeapTls* tls = (ScrapHeapTls*)TlsGetValue(tlsIndex);
+    int aligned = (rounded + 15) & ~15;
+
+    // Reuse the cached block when it still ends exactly at this buffer and
+    // the buffer is not already the heap's current block; otherwise grow.
+    if (rounded > tls->capacity ||
+        data + aligned != tls->cacheEnd ||
+        tls->currentBlock == data)
+    {
+        hkLifoAllocator_slowBlockFree(tls, data, aligned);
+    }
+    else
+    {
+        tls->cacheEnd = data;
+    }
+}
+}   // namespace f4m_141883920
+
+// @f4 0x141883a10
+// hkPointerMap<int,hkbEventPayload *,hkContainerHeapAllocator>::~hkPointerMap<int,hkbEventPayload *,hkContainerHeapAllocator>   hkpointermap.h:123
+namespace f4m_141883a20 {
+extern unsigned char hkContainerHeapAllocator_s_alloc[];
+void hkMapBase_dtor(void*);
+void hkMapBase_clearAndDeallocate(void*, void*);
+
+void hkPointerMap_dtor(void* apArg1)
+{
+    hkMapBase_clearAndDeallocate(apArg1, hkContainerHeapAllocator_s_alloc);
+    hkMapBase_dtor(apArg1);
+}
+}   // namespace f4m_141883a20
+
+// @f4 0x141883a40
+// hkPointerMap<hkbNode const *,int,hkContainerHeapAllocator>::~hkPointerMap<hkbNode const *,int,hkContainerHeapAllocator>   hkpointermap.h:123
+namespace f4m_141883a50 {
+extern unsigned char hkContainerHeapAllocator_s_alloc[];
+void hkMapBase_dtor(void*);
+void hkMapBase_clearAndDeallocate(void*, void*);
+
+void hkPointerMap_dtor_2(void* apArg1)
+{
+    hkMapBase_clearAndDeallocate(apArg1, hkContainerHeapAllocator_s_alloc);
+    hkMapBase_dtor(apArg1);
+}
+}   // namespace f4m_141883a50
+
+// @f4 0x141883ad0
+// hkArrayBase<hkbUtils::NodeBehaviorPair>::_pushBack   hkarray.inl:274
+namespace f4m_141883ae0 {
+extern "C" void hkArrayUtil_reserveMore(void* self, void* param_rdx, uint32_t param_r8);
+
+struct FUN_141883ae0_Struct
+{
+    uint64_t* data;
+    uint32_t size;
+    uint32_t unk0c;
+};
+
+extern "C" void hkArrayBase_pushBack(FUN_141883ae0_Struct* self, void* param_rdx, uint64_t* param_r8)
+{
+    uint32_t capacity = self->unk0c & 0x3FFFFFFF;
+    if (self->size == capacity) {
+        hkArrayUtil_reserveMore(param_rdx, self, 0x10);
+    }
+    int64_t index = static_cast<int64_t>(static_cast<int32_t>(self->size));
+    uint64_t* slot = reinterpret_cast<uint64_t*>(
+        reinterpret_cast<uint8_t*>(self->data) + index * 16);
+    if (slot != nullptr) {
+        slot[0] = param_r8[0];
+        slot[1] = param_r8[1];
+    }
+    ++self->size;
+}
+}   // namespace f4m_141883ae0
+
+// @f4 0x141883b30
+// hkArrayBase<short>::_reserveExactly   hkarray.inl:65
+namespace f4m_141883b40 {
+uint64_t hkArrayUtil_reserve(uint64_t, uint64_t, uint64_t, uint64_t, uint32_t);
+
+uint64_t hkArrayBase_reserveExactly(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
+{
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 + 0xc);
+    if (!(static_cast<int32_t>((value1 & 0x3fffffff)) >= static_cast<int32_t>(static_cast<uint32_t>(arg4)))) {
+        hkArrayUtil_reserve(arg2, arg3, arg1, arg4, 2);
+        return arg2;
+    }
+    *reinterpret_cast<uint32_t*>(arg2) = 0;
+    return arg2;
+}
+}   // namespace f4m_141883b40
+
+// @f4 0x141883e20
+// hkArray<hkbNode *,hkContainerTempAllocator>::pushBack   hkarray.h:345
+namespace f4m_141883e30 {
+// hkArray_pushBack: appends an 8-byte element to an array, growing the buffer through the container allocator first
+// when it is full. Written after the Havok 2014.1.0 SDK headers (hkArray, hkArrayUtil, hkMemoryAllocator); private
+// stand-ins until include/ has them.
+
+// src: Havok 2014.1.0 SDK, Common/Base/Memory/Allocator/hkMemoryAllocator.h
+class hkMemoryAllocator
+{
+public:
+    virtual ~hkMemoryAllocator();
+};
+
+extern hkMemoryAllocator hkContainerTempAllocator_s_alloc;   // the allocator of container buffers
+
+inline hkMemoryAllocator& ContainerAllocator()
+{
+    return hkContainerTempAllocator_s_alloc;
+}
+
+// src: Havok 2014.1.0 SDK, Common/Base/Container/Array/hkArrayUtil.h and .inl (the plain-data overload)
+struct hkArrayUtil
+{
+    template <class T>
+    static void constructWithCopy(T* t, int n, const T& tcopy)
+    {
+        for (int i = 0; i < n; ++i)
+            t[i] = tcopy;
+    }
+};
+
+// src: Havok 2014.1.0 SDK, Common/Base/Container/Array/hkArray.h and .inl
+template <class T>
+class hkArray
+{
+public:
+    enum
+    {
+        CAPACITY_MASK = 0x3FFFFFFF
+    };
+
+    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
+
+    void hkArray_pushBack(const T& t);
+
+    T* m_data;
+    int m_size;
+    int m_capacityAndFlags;
+};
+
+void hkArrayUtil_reserveMore(hkMemoryAllocator& a, void* array, int sizeElem);   // hkArrayUtil::_reserveMore
+
+template <class T>
+void hkArray<T>::hkArray_pushBack(const T& t)
+{
+    if (m_size == getCapacity())
+        hkArrayUtil_reserveMore(ContainerAllocator(), this, sizeof(T));
+    hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, t);
+    m_size++;
+}
+
+template void hkArray<uint64_t>::hkArray_pushBack(const uint64_t& t);
+}   // namespace f4m_141883e30
+
+// @f4 0x141883e80
+// hkArray<hkbUtils::NodeBehaviorPair,hkContainerTempAllocator>::pushBack   hkarray.h:345
+namespace f4m_141883e90 {
+struct Entry
+{
+    uint64_t unknown000;
+    uint64_t unknown008;
+};
+
+struct Array
+{
+    Entry* entries;
+    int32_t count;
+    int32_t capacityAndFlags;
+};
+
+extern unsigned char hkContainerTempAllocator_s_alloc[];
+
+void hkArrayUtil_reserveMore(unsigned char* allocator, Array* array, int entrySize);
+
+void hkArray_pushBack_2(Array* array, const Entry* source)
+{
+    if (array->count == (array->capacityAndFlags & 0x3fffffff))
+        hkArrayUtil_reserveMore(hkContainerTempAllocator_s_alloc, array, sizeof(Entry));
+    Entry* entry = array->entries + array->count;
+    if (entry != nullptr)
+    {
+        entry->unknown000 = source->unknown000;
+        entry->unknown008 = source->unknown008;
+    }
+    array->count++;
+}
+}   // namespace f4m_141883e90
+
+// @f4 0x141883ee0
+// hkArray<short,hkContainerHeapAllocator>::reserveExactly   hkarray.h:347
+namespace f4m_141883ef0 {
+// Havok's heap allocator interface.  src: modding community (Buffout 4 PDB)
+class hkMemoryAllocator;
+
+// Success or failure.  src: modding community (Buffout 4 PDB)
+enum hkResultEnum {
+    HK_SUCCESS = 0,
+    HK_FAILURE = 1
+};
+
+// src: modding community (Buffout 4 PDB)
+struct hkResult {
+    hkResult(hkResultEnum value) : m_enum(value) {}
+
+    hkResultEnum m_enum;
+};
+
+// Havok's untyped array growth.  src: modding community (Buffout 4 PDB)
+struct hkArrayUtil {
+    // hkArrayUtil::_reserve  // src: modding community (Buffout 4 PDB)
+    static hkResult hkArrayUtil_reserve(hkMemoryAllocator& allocator, void* array, int requestedCapacity, int elementSize);
+    // hkArrayUtil::_reserveMore  // src: modding community (Buffout 4 PDB)
+    static void hkArrayUtil_reserveMore(hkMemoryAllocator& allocator, void* array, int elementSize);
+};
+
+// The storage of Havok's dynamic array.  src: modding community (Buffout 4 PDB)
+template <class T>
+class hkArrayBase {
+public:
+    enum { CAPACITY_MASK = 0x3FFFFFFF };
+
+    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
+
+    hkResult _reserve(hkMemoryAllocator& allocator, int n);
+    T& _expandOne(hkMemoryAllocator& allocator);
+
+    T* m_data;
+    int m_size;
+    int m_capacityAndFlags;
+};
+
+// hkContainerHeapAllocator::s_alloc  // src: reasoned (the allocator Havok containers use)
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
+
+// The allocator Havok containers use.  src: modding community (Buffout 4 PDB)
+struct hkContainerHeapAllocator {
+    static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
+};
+
+// Havok's dynamic array.  src: modding community (Buffout 4 PDB)
+template <class T, class Allocator>
+class hkArray : public hkArrayBase<T> {
+public:
+    hkResult reserve(int n);
+    hkResult reserveExactly(int n);
+    void setSize(int n);
+};
+
+// Grows the block to room for exactly n items.  src: modding community (Buffout 4 PDB)
+template <>
+hkResult hkArray<short, hkContainerHeapAllocator>::reserveExactly(int n)
+{
+    if (getCapacity() < n) {
+        return hkArrayUtil::hkArrayUtil_reserve(hkContainerHeapAllocator::get(), this, n, sizeof(short));
+    }
+    return HK_SUCCESS;
+}
+}   // namespace f4m_141883ef0

@@ -1,0 +1,21 @@
+#include "f4_common.h"
+
+
+// @f4 0x1425fbfb0
+// ??1?$Sequence@UNonThreadSafe@ta@bnet@@UErrorPropagation@23@@bnet@@UEAA@XZ
+namespace f4m_1425fbfc0 {
+extern void detail_Composite_dtor(void*);
+extern void ProducerConsumerQueue_QueueInternal_dtor(void*);
+extern void eh_vector_destructor_iterator(void*,unsigned __int64,int,void(*)(void*));
+extern void FreeDefaultAlignedAllocation(void*);
+namespace bnet {
+class Job; template<class T> class UniquePtr;
+template<class T> class IProducerConsumerQueue { public: virtual ~IProducerConsumerQueue(){} unsigned __int64 field08; };
+}
+struct __declspec(novtable) CompositeStorage {  unsigned __int64 field08; unsigned __int64 field10; unsigned __int64 field18; unsigned __int64 field20; unsigned __int64 field28; unsigned __int64 field30; unsigned __int64 field38; unsigned __int64 field40; unsigned __int64 field48; unsigned __int64 field50; unsigned __int64 field58; unsigned __int64 field60; unsigned __int64 field68; unsigned __int64 field70; unsigned __int64 field78; unsigned __int64 field80; unsigned __int64 field88; unsigned __int64 field90; unsigned __int64 field98; unsigned __int64 fielda0; unsigned __int64 fielda8; unsigned __int64 fieldb0; unsigned __int64 fieldb8; unsigned __int64 fieldc0; unsigned __int64 fieldc8; unsigned __int64 fieldd0; unsigned __int64 fieldd8;  virtual ~CompositeStorage(){detail_Composite_dtor(this);} };
+struct QueueEntry { unsigned __int64 field00,field08,field10; };
+struct Queue { bnet::IProducerConsumerQueue<bnet::UniquePtr<bnet::Job> > interface; QueueEntry entries[2]; ~Queue(){eh_vector_destructor_iterator(entries,sizeof(QueueEntry),2,ProducerConsumerQueue_QueueInternal_dtor);} };
+struct Record { CompositeStorage composite; Queue queue; };
+// src: RTTI bnet::_detail::implComposite<bnet::ta::NonThreadSafe> implicit destructor, 0x1425fbfc0
+void bnet_Sequence_dtor(Record* object) { object->~Record(); }
+}   // namespace f4m_1425fbfc0

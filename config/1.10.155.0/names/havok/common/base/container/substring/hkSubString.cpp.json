@@ -1,0 +1,13 @@
+{
+"1": {
+"??8hkSubString@f4m_141941820@@QEBA?AVhkBool@@AEBU01@@Z": "??8hkSubString@@QEBA?AVhkBool@@AEBU0@@Z",
+"?hkOstream_write@f4m_141941890@@YAX_K0I@Z": "?write@hkOstream@@QEAAHPEBDH@Z",
+"?hkString_atoi@f4m_1419416f0@@YAHPEADH@Z": "?atoi@hkString@@YAHPEBDH@Z",
+"?hkString_strLen@f4m_1419416c0@@YA_K_K@Z": "?strLen@hkString@@YAHPEBD@Z",
+"?hkString_strNcpy@f4m_1419416f0@@YAXPEADPEBDH@Z": "?strNcpy@hkString@@YAXPEADPEBDH@Z",
+"?hkSubString_getInt@f4m_1419416f0@@YAHPEAUCharRange_1419416f0@1@@Z": "?getInt@hkSubString@@QEBAHXZ",
+"?hkSubString_op_assign@f4m_1419416c0@@YAXPEA_J_J@Z": "??4hkSubString@@QEAAXPEBD@Z",
+"?hkSubString_op_equals@f4m_1419417d0@@YAPEA_NPEAUStringRange_1419417d0@1@PEA_NPEBE@Z": "??8hkSubString@@QEBA?AVhkBool@@PEBD@Z",
+"?op_shift_left@f4m_141941890@@YA_K_KPEAH@Z": "??6@YAAEAVhkOstream@@AEAV0@AEBUhkSubString@@@Z"
+}
+}

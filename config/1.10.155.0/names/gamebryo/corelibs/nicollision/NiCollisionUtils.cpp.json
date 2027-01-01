@@ -1,0 +1,37 @@
+{
+"1": {
+"??0NiTriIntersect@f4m_141be1580@@QEAA@QEAPEAVNiPoint3@@AEBV2@01@Z": "??0NiTriIntersect@@QEAA@QEAPEAVNiPoint3@@AEBV1@01@Z",
+"??0NiTriIntersect@f4m_141be16f0@@QEAA@QEAPEAVNiPoint3@@AEBV2@01@Z": "??0NiTriIntersect@@QEAA@QEAPEAVNiPoint3@@AEBV1@01@Z",
+"?BoundingVolumeTestIntersect@NiCollisionUtils@f4m_141be1240@@YA_NMPEAVNiAVObject@2@0@Z": "?BoundingVolumeTestIntersect@NiCollisionUtils@@YA_NMPEAVNiAVObject@@0@Z",
+"?Find@NiTriIntersect@f4m_141be16f0@@QEAA_NMAEAMAEAVNiPoint3@@_NPEAV3@3@Z": "?Find@NiTriIntersect@@QEAA_NMAEAMAEAVNiPoint3@@_NPEAV2@3@Z",
+"?FindBoundIntersect@NiCollisionUtils@f4m_141be1f50@@YA_NPEAVNiAVObject@2@AEBVNiPoint3@2@1@Z": "?FindBoundIntersect@NiCollisionUtils@@YA_NPEAVNiAVObject@@AEBVNiPoint3@@1@Z",
+"?FindCollisionProcessing@NiCollisionData@f4m_141be16f0@@QEAAHAEAVIntersect@NiCollisionGroup@2@W4PropagationMode@12@1@Z": "?FindCollisionProcessing@NiCollisionData@@QEAAHAEAVIntersect@NiCollisionGroup@@W4PropagationMode@1@1@Z",
+"?GetWorldTriangle@NiCollisionData@f4m_141be1580@@QEAA_NGAEAPEAVNiPoint3@@00@Z": "?GetWorldTriangle@NiCollisionData@@QEAA_NGAEAPEAVNiPoint3@@00@Z",
+"?GetWorldTriangle@NiCollisionData@f4m_141be16f0@@QEAA_NGAEAPEAVNiPoint3@@00@Z": "?GetWorldTriangle@NiCollisionData@@QEAA_NGAEAPEAVNiPoint3@@00@Z",
+"?NiBound_FindIntersect@f4m_141be1360@@YA_NMAEBUNiBound@1@AEBVNiPoint3@@01AEAMAEAV3@_N33@Z": "?FindIntersect@NiBound@@SA_NMAEBV1@AEBVNiPoint3@@01AEAMAEAV2@_N33@Z",
+"?NiBoundingVolume_ConvertToSphereBV_Fast@f4m_141be1240@@YAPEAVNiBoundingVolume@1@AEBVNiBound@1@@Z": "?ConvertToSphereBV_Fast@NiBoundingVolume@@SAPEAV1@AEBVNiBound@@@Z",
+"?NiBoundingVolume_ConvertToSphereBV_Fast@f4m_141be1360@@YAPEAUNiBoundingVolume@1@AEBUNiBound@1@@Z": "?ConvertToSphereBV_Fast@NiBoundingVolume@@SAPEAV1@AEBVNiBound@@@Z",
+"?NiBoundingVolume_FindIntersect@f4m_141be1360@@YA_NMAEBUNiBoundingVolume@1@AEBVNiPoint3@@01AEAMAEAV3@_N33@Z": "?FindIntersect@NiBoundingVolume@@SA_NMAEBV1@AEBVNiPoint3@@01AEAMAEAV2@_N33@Z",
+"?NiBoundingVolume_FindTriIntersect@f4m_141be1be0@@YA_NMPEAUCollisionVolume@1@AEBUCollisionPoint@1@PEBU31@221AEAMAEAU31@_N44@Z": "?FindTriIntersect@NiBoundingVolume@@SA_NMAEBV1@AEBVNiPoint3@@1111AEAMAEAV2@_N33@Z",
+"?NiBoundingVolume_TestTriIntersect@f4m_141be18d0@@YA_NMPEAUCollisionVolume@1@AEBUCollisionPoint@1@PEBU31@221@Z": "?TestTriIntersect@NiBoundingVolume@@SA_NMAEBV1@AEBVNiPoint3@@1111@Z",
+"?NiCollisionData_CreateWorldVertices@f4m_141be18d0@@YAXPEAUCollisionData@1@@Z": "?CreateWorldVertices@NiCollisionData@@QEAAXXZ",
+"?NiCollisionData_CreateWorldVertices@f4m_141be1be0@@YAXPEAUCollisionData@1@@Z": "?CreateWorldVertices@NiCollisionData@@QEAAXXZ",
+"?NiCollisionData_FindCollisionProcessing@f4m_141be1be0@@YAHPEAUCollisionData@1@AEAUCollisionResult@1@HH@Z": "?FindCollisionProcessing@NiCollisionData@@QEAAHAEAVIntersect@NiCollisionGroup@@W4PropagationMode@1@1@Z",
+"?NiCollisionData_GetWorldTriangle@f4m_141be18d0@@YA_NPEAUCollisionData@1@GAEAPEBUCollisionPoint@1@11@Z": "?GetWorldTriangle@NiCollisionData@@QEAA_NGAEAPEAVNiPoint3@@00@Z",
+"?NiCollisionData_GetWorldTriangle@f4m_141be1be0@@YA_NPEAUCollisionData@1@GAEAPEBUCollisionPoint@1@11@Z": "?GetWorldTriangle@NiCollisionData@@QEAA_NGAEAPEAVNiPoint3@@00@Z",
+"?NiCollisionData_TestCollisionProcessing@f4m_141be18d0@@YAHPEAUCollisionData@1@HH@Z": "?TestCollisionProcessing@NiCollisionData@@QEAAHW4PropagationMode@1@0@Z",
+"?NiCollisionData_UpdateWorldVertices@f4m_141be18d0@@YAXPEAUCollisionData@1@@Z": "?UpdateWorldVertices@NiCollisionData@@QEAAXXZ",
+"?NiCollisionData_UpdateWorldVertices@f4m_141be1be0@@YAXPEAUCollisionData@1@@Z": "?UpdateWorldVertices@NiCollisionData@@QEAAXXZ",
+"?NiCollisionUtils_BoundingVolumeFindIntersect@f4m_141be1360@@YA_NMPEAUNiAVObject@1@0AEAMAEAVNiPoint3@@_N22@Z": "?BoundingVolumeFindIntersect@NiCollisionUtils@@YA_NMPEAVNiAVObject@@0AEAMAEAVNiPoint3@@_N22@Z",
+"?NiCollisionUtils_TriToBndVolFindIntersect@f4m_141be1be0@@YAHMPEAUSceneObject@1@0_NAEAUCollisionResult@1@AEA_N@Z": "?TriToBndVolFindIntersect@NiCollisionUtils@@YAHMPEAVNiAVObject@@0_NAEAVIntersect@NiCollisionGroup@@AEA_N@Z",
+"?NiCollisionUtils_TriToBndVolTestIntersect@f4m_141be18d0@@YA_NMPEAUSceneObject@1@0AEA_N@Z": "?TriToBndVolTestIntersect@NiCollisionUtils@@YA_NMPEAVNiAVObject@@0AEA_N@Z",
+"?Test@NiTriIntersect@f4m_141be1580@@QEAA_NM@Z": "?Test@NiTriIntersect@@QEAA_NM@Z",
+"?TestIntersect@NiBound@f4m_141be1240@@SA_NMAEBV12@AEBVNiPoint3@@01@Z": "?TestIntersect@NiBound@@SA_NMAEBV1@AEBVNiPoint3@@01@Z",
+"?TestIntersect@NiBoundingVolume@f4m_141be1240@@SA_NMAEBV12@AEBVNiPoint3@@01@Z": "?TestIntersect@NiBoundingVolume@@SA_NMAEBV1@AEBVNiPoint3@@01@Z",
+"?TriTriFindIntersect@NiCollisionUtils@f4m_141be16f0@@YAHMPEAVNiAVObject@2@0_NAEAVIntersect@NiCollisionGroup@2@AEA_N@Z": "?TriTriFindIntersect@NiCollisionUtils@@YAHMPEAVNiAVObject@@0_NAEAVIntersect@NiCollisionGroup@@AEA_N@Z",
+"?TriTriTestIntersect@NiCollisionUtils@f4m_141be1580@@YAHMPEAVNiAVObject@2@0AEA_N@Z": "?TriTriTestIntersect@NiCollisionUtils@@YAHMPEAVNiAVObject@@0AEA_N@Z"
+},
+"2": {
+"?NiCollisionUtils_IntersectTriangle@f4m_141be2060@@YA_NAEBUNiPoint3@1@0000_NAEAU21@AEAM33@Z": "?IntersectTriangle@NiCollisionUtils@@YA_NAEBVNiPoint3@@0000_NAEAV2@AEAM33@Z"
+}
+}

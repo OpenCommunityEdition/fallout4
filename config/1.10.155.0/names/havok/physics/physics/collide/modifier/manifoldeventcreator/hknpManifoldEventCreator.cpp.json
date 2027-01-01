@@ -1,0 +1,8 @@
+{
+"1": {
+"?manifoldCreatedCallback@hknpManifoldEventCreator@f4m_14177fbf0@@UEAAXAEBVhknpSimulationThreadContext@2@AEBVhknpModifierSharedData@2@AEBUhknpCdBody@2@2PEIAUManifoldCreatedCallbackInput@hknpModifier@2@@Z": "?manifoldCreatedCallback@hknpManifoldEventCreator@@UEAAXAEBVhknpSimulationThreadContext@@AEBVhknpModifierSharedData@@AEBUhknpCdBody@@2PEIAUManifoldCreatedCallbackInput@hknpModifier@@@Z",
+"?manifoldDestroyedCallback@hknpManifoldEventCreator@f4m_14177fd80@@UEAAXAEBVhknpSimulationThreadContext@2@AEBVhknpModifierSharedData@2@AEBUhknpCdBodyBase@2@2PEIAUhknpManifoldCollisionCache@2@W4Enum@hknpCollisionCacheDestructReason@2@@Z": "?manifoldDestroyedCallback@hknpManifoldEventCreator@@UEAAXAEBVhknpSimulationThreadContext@@AEBVhknpModifierSharedData@@AEBUhknpCdBodyBase@@2PEIAUhknpManifoldCollisionCache@@W4Enum@hknpCollisionCacheDestructReason@@@Z",
+"?manifoldProcessCallback@hknpManifoldEventCreator@f4m_14177fc70@@UEAAXAEBVhknpSimulationThreadContext@2@AEBVhknpModifierSharedData@2@AEBUhknpCdBody@2@2PEIAUhknpManifold@2@@Z": "?manifoldProcessCallback@hknpManifoldEventCreator@@UEAAXAEBVhknpSimulationThreadContext@@AEBVhknpModifierSharedData@@AEBUhknpCdBody@@2PEIAUhknpManifold@@@Z",
+"?postContactJacobianReused@hknpManifoldEventCreator@f4m_14177fe00@@UEAAXAEBVhknpSimulationThreadContext@2@AEBUhknpSolverInfo@@AEBUhknpCdBodyBase@2@2PEAUhknpManifoldCollisionCache@2@PEAUhknpStreamContactJacobian@2@@Z": "?postContactJacobianReused@hknpManifoldEventCreator@@UEAAXAEBVhknpSimulationThreadContext@@AEBUhknpSolverInfo@@AEBUhknpCdBodyBase@@2PEAUhknpManifoldCollisionCache@@PEAUhknpStreamContactJacobian@@@Z"
+}
+}

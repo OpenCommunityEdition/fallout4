@@ -1,0 +1,46 @@
+{
+"1": {
+"?BSPathingSearchParameters_ctor@f4m_142562420@@YAPEAUInitRecord@1@PEAU21@@Z": "??0BSPathingSearchParameters@@QEAA@XZ",
+"?DAT_142c4a930@f4m_142c04000@@3PAEA": "??_7?$SettingT@VINISettingCollection@@@@6B@",
+"?DAT_142c4a930@f4m_142c04080@@3PAEA": "??_7?$SettingT@VINISettingCollection@@@@6B@",
+"?DAT_1438ad428@f4m_142b404f0@@3VSetting@1@A": "?iDefaultRetryCountC@?A0x01731d5b@@3V?$SettingT@VINISettingCollection@@@@A",
+"?DAT_1438ad428@f4m_142c04080@@3PEAXEA": "?iDefaultRetryCountC@?A0x01731d5b@@3V?$SettingT@VINISettingCollection@@@@A",
+"?DAT_1438ad430@f4m_142562420@@3GA": "?iDefaultRetryCountC@?A0x01731d5b@@3V?$SettingT@VINISettingCollection@@@@A+0x8",
+"?DAT_1438ad440@f4m_142c04000@@3PEAXEA": "?fDefaultPreferredFactorC@?A0x01731d5b@@3V?$SettingT@VINISettingCollection@@@@A",
+"?DAT_1438ad448@f4m_142562420@@3MA": "?fDefaultPreferredFactorC@?A0x01731d5b@@3V?$SettingT@VINISettingCollection@@@@A+0x8",
+"?DAT_1438ad460@f4m_142562420@@3MA": "?fDefaultTangentSmoothingFactorC@@3V?$SettingT@VINISettingCollection@@@@A+0x8",
+"?DestroyINISetting_fDefaultPreferredFactor_Pathfinding@f4m_142c04000@@YAXXZ": "`anonymous namespace'::`dynamic atexit destructor for 'fDefaultPreferredFactorC''",
+"?DestroyINISetting_iDefaultRetryCount_Pathfinding@f4m_142c04080@@YAXXZ": "`anonymous namespace'::`dynamic atexit destructor for 'iDefaultRetryCountC''",
+"?InitINISetting_iDefaultRetryCount_Pathfinding@f4m_142b404f0@@YAXXZ": "`anonymous namespace'::`dynamic initializer for 'iDefaultRetryCountC''",
+"?SettingT_InitCollection@f4m_142b404f0@@YAXXZ": "?InitCollection@?$SettingT@VINISettingCollection@@@@KAXXZ",
+"?SettingT_InitCollection@f4m_142c04000@@YAXXZ": "?InitCollection@?$SettingT@VINISettingCollection@@@@KAXXZ",
+"?SettingT_InitCollection@f4m_142c04080@@YAXXZ": "?InitCollection@?$SettingT@VINISettingCollection@@@@KAXXZ",
+"?SettingT_pCollection@f4m_142b404f0@@3PEAVINISettingCollection@1@EA": "?pCollection@?$SettingT@VINISettingCollection@@@@1PEAVINISettingCollection@@EA",
+"?SettingT_pCollection@f4m_142c04000@@3PEAVINISettingCollection@1@EA": "?pCollection@?$SettingT@VINISettingCollection@@@@1PEAVINISettingCollection@@EA",
+"?SettingT_pCollection@f4m_142c04080@@3PEAVINISettingCollection@1@EA": "?pCollection@?$SettingT@VINISettingCollection@@@@1PEAVINISettingCollection@@EA",
+"?Setting_dtor@f4m_142c04000@@YAXPEAX@Z": "??1Setting@@UEAA@XZ",
+"?Setting_dtor@f4m_142c04080@@YAXPEAX@Z": "??1Setting@@UEAA@XZ",
+"?atexit_f@f4m_142b404f0@@YAHP6AXXZ@Z": "atexit",
+"?destroy_iDefaultRetryCountC@f4m_142b404f0@@YAXXZ": "`anonymous namespace'::`dynamic atexit destructor for 'iDefaultRetryCountC''",
+"?etMemContextS@f4m_142b404f0@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A",
+"BSPathingSearchParameters_Read": "?Read@BSPathingSearchParameters@@QEAAXAEAVBSPathingStreamRead@@@Z",
+"BSPathingSearchParameters_Write": "?Write@BSPathingSearchParameters@@QEBAXAEAVBSPathingStreamWrite@@@Z"
+},
+"2": {
+"??__EfDefaultTangentSmoothingFactorC@f4m_142b40480@@YAXXZ": "`dynamic initializer for 'fDefaultTangentSmoothingFactorC''",
+"?DAT_1438ad440@f4m_142b40410@@3USetting_142b40410@1@A": "?fDefaultPreferredFactorC@?A0x01731d5b@@3V?$SettingT@VINISettingCollection@@@@A",
+"?DestroyINISetting_fDefaultPreferredFactor_Pathfinding@f4m_142b40410@@YAXXZ": "`anonymous namespace'::`dynamic atexit destructor for 'fDefaultPreferredFactorC''",
+"?InitINISetting_fDefaultPreferredFactor_Pathfinding@f4m_142b40410@@YAXXZ": "`anonymous namespace'::`dynamic initializer for 'fDefaultPreferredFactorC''",
+"?SettingT_InitCollection@f4m_142b40410@@YAXXZ": "?InitCollection@?$SettingT@VINISettingCollection@@@@KAXXZ",
+"?SettingT_pCollection@f4m_142b40410@@3PEAUSettingCollection_142b40410@1@EA": "?pCollection@?$SettingT@VINISettingCollection@@@@1PEAVINISettingCollection@@EA",
+"?atexit_f@f4m_142b40410@@YAHP6AXXZ@Z": "atexit",
+"?etMemContextS@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A",
+"?etMemContextS@f4m_142b40410@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A",
+"?fDefaultTangentSmoothingFactorC@f4m_142b40480@@3V?$SettingT@VINISettingCollection@@@@A": "?fDefaultTangentSmoothingFactorC@@3V?$SettingT@VINISettingCollection@@@@A"
+},
+"3": {
+"??__FfDefaultTangentSmoothingFactorC@f4m_142c04040@@YAXXZ": "`dynamic atexit destructor for 'fDefaultTangentSmoothingFactorC''",
+"?etMemContextS@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A",
+"?fDefaultTangentSmoothingFactorC@f4m_142c04040@@3V?$SettingT@VINISettingCollection@@@@A": "?fDefaultTangentSmoothingFactorC@@3V?$SettingT@VINISettingCollection@@@@A"
+}
+}

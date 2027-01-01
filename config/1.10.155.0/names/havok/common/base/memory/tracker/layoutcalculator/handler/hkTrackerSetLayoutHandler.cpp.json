@@ -1,0 +1,11 @@
+{
+"1": {
+"?DAT_142dc7408@f4m_141ac61a0@@3QBDB": "??_C@_07CBKKOCFO@hkArray?$AA@",
+"?getReferences@hkTrackerSetLayoutHandler@f4m_141ac61a0@@UEAAXPEAVhkTrackerLayoutBlock@2@PEBXPEBVhkTrackerTypeTreeNode@2@PEAVhkTrackerLayoutCalculator@2@AEAV?$hkArray@PEBVhkTrackerLayoutBlock@f4m_141ac61a0@@VhkContainerTempAllocator@2@@2@@Z": "?getReferences@hkTrackerSetLayoutHandler@@UEAAXPEAUhkTrackerLayoutBlock@@PEBXPEBVhkTrackerTypeTreeNode@@PEAVhkTrackerLayoutCalculator@@AEAV?$hkArray@PEBUhkTrackerLayoutBlock@@UhkContainerTempAllocator@@@@@Z",
+"?hkTrackerSetLayoutHandler_getSize@f4m_141ac6240@@YAIXZ": "?getSize@hkTrackerSetLayoutHandler@@UEAA_KPEBVhkTrackerTypeTreeNode@@PEAVhkTrackerLayoutCalculator@@@Z",
+"hkSubString_op_assign": "??4hkSubString@@QEAAXPEBD@Z",
+"hkTrackerLayoutCalculator_getReferencesRecursive": "?getReferencesRecursive@hkTrackerLayoutCalculator@@QEAAXPEAUhkTrackerLayoutBlock@@PEBXPEBVhkTrackerTypeTreeNode@@AEAV?$hkArray@PEBUhkTrackerLayoutBlock@@UhkContainerTempAllocator@@@@@Z",
+"hkTrackerTypeTreeCache_newNode": "?newNode@hkTrackerTypeTreeCache@@QEAAPEAVhkTrackerTypeTreeNode@@W4Type@2@@Z",
+"hkTrackerTypeTreeCache_newText": "?newText@hkTrackerTypeTreeCache@@QEAAPEBDPEBD@Z"
+}
+}

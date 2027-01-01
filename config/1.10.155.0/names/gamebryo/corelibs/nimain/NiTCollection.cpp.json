@@ -1,0 +1,16 @@
+{
+"1": {
+"?DAT_1438cc980@f4m_142971b60@@3UMemoryManager@1@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
+"?DAT_1438cc980@f4m_142971bc0@@3PAEA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
+"?DAT_1438cce00@f4m_142971b60@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
+"?DAT_1438cce00@f4m_142971bc0@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
+"?MemoryManager_GetThreadScrapHeap@MemoryManager@f4m_142971b60@@QEAAPEAUScrapHeap@2@XZ": "?GetThreadScrapHeap@MemoryManager@@QEAAPEAVScrapHeap@@XZ",
+"?MemoryManager_GetThreadScrapHeap@f4m_142971bc0@@YAPEAXPEAX@Z": "?GetThreadScrapHeap@MemoryManager@@QEAAPEAVScrapHeap@@XZ",
+"?MemoryManager_UpdateInitState@MemoryManager@f4m_142971b60@@QEAAXPEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
+"?MemoryManager_UpdateInitState@f4m_142971bc0@@YAXPEAX0@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
+"?NiBSScrapAdapter_AllocateFromBSScrap@f4m_142971b60@@YAPEAXI@Z": "?AllocateFromBSScrap@NiBSScrapAdapter@@YAPEAXI@Z",
+"?NiBSScrapAdapter_DeallocateFromScrap@f4m_142971bc0@@YAXPEAX@Z": "?DeallocateFromScrap@NiBSScrapAdapter@@YAXPEAX@Z",
+"?ScrapHeap_Allocate@ScrapHeap@f4m_142971b60@@QEAAPEAX_KI@Z": "?Allocate@ScrapHeap@@QEAAPEAX_K0@Z",
+"?ScrapHeap_Deallocate@f4m_142971bc0@@YAXPEAX0@Z": "?Deallocate@ScrapHeap@@QEAAXPEAX@Z"
+}
+}

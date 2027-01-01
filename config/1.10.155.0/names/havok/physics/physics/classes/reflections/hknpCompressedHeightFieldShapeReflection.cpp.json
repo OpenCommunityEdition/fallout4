@@ -1,0 +1,26 @@
+{
+"1": {
+"?DAT_142e8fac8@f4m_142b100b0@@3PADA": "??_C@_0BP@JFHCPMPJ@hknpCompressedHeightFieldShape?$AA@",
+"?DAT_142e8fae8@f4m_142b100b0@@3PADA": "??_C@_0CA@COBJNNJM@?$CBhknpCompressedHeightFieldShape?$AA@",
+"?DAT_1465742c8@f4m_142b100b0@@3PEBXEB": "?hknpCompressedHeightFieldShapeTypeInfo@@3VhkTypeInfo@@B+0x8",
+"?DAT_1465742d0@f4m_142b100b0@@3P6AXXZEA": "?hknpCompressedHeightFieldShapeTypeInfo@@3VhkTypeInfo@@B+0x10",
+"?DAT_1465742d8@f4m_142b100b0@@3P6AXXZEA": "?hknpCompressedHeightFieldShapeTypeInfo@@3VhkTypeInfo@@B+0x18",
+"?DAT_1465742e0@f4m_142b100b0@@3PEAXEA": "?hknpCompressedHeightFieldShapeTypeInfo@@3VhkTypeInfo@@B+0x20",
+"?DAT_1465742e8@f4m_142b100b0@@3_KA": "?hknpCompressedHeightFieldShapeTypeInfo@@3VhkTypeInfo@@B+0x28",
+"?cleanupLoadedObjecthknpCompressedHeightFieldShape_f@f4m_141e05040@@YAXPEAUObject@1@@Z": "cleanupLoadedObjecthknpCompressedHeightFieldShape",
+"?cleanupLoadedObjecthknpCompressedHeightFieldShape_f@f4m_142b100b0@@YAXXZ": "cleanupLoadedObjecthknpCompressedHeightFieldShape",
+"?finishLoadedObjecthknpCompressedHeightFieldShape_f@f4m_141e05020@@YAXPEAX@Z": "finishLoadedObjecthknpCompressedHeightFieldShape",
+"?finishLoadedObjecthknpCompressedHeightFieldShape_f@f4m_142b100b0@@YAXXZ": "finishLoadedObjecthknpCompressedHeightFieldShape",
+"?getVtablehknpCompressedHeightFieldShape_f@f4m_141e05050@@YAPEAXXZ": "getVtablehknpCompressedHeightFieldShape",
+"?getVtablehknpCompressedHeightFieldShape_f@f4m_142b100b0@@YAPEAXXZ": "getVtablehknpCompressedHeightFieldShape",
+"?hkClass_ctor@f4m_142b10040@@YAXPEAXPEBD0I_JH2H0I22HH@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
+"?hknpCompressedHeightFieldShapeClass_Members@f4m_142b10040@@3PAEA": "hknpCompressedHeightFieldShapeClass_Members",
+"?hknpCompressedHeightFieldShapeClass_f@f4m_142b10040@@3PAEA": "?hknpCompressedHeightFieldShapeClass@@3VhkClass@@B",
+"?hknpCompressedHeightFieldShapeTypeInfo_f@f4m_142b100b0@@3PEBXEB": "?hknpCompressedHeightFieldShapeTypeInfo@@3VhkTypeInfo@@B",
+"?hknpCompressedHeightFieldShape_ctor@f4m_141e05020@@YAXPEAX@Z": "??0hknpCompressedHeightFieldShape@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
+"?hknpCompressedHeightFieldShape_ctor@f4m_141e05050@@YAXPEAUResult@1@H@Z": "??0hknpCompressedHeightFieldShape@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
+"?hknpHeightFieldShapeClass@f4m_142b10040@@3PAEA": "?hknpHeightFieldShapeClass@@3VhkClass@@B",
+"?init_hknpCompressedHeightFieldShapeClass@f4m_142b10040@@YAXXZ": "`dynamic initializer for 'hknpCompressedHeightFieldShapeClass''",
+"?init_hknpCompressedHeightFieldShapeTypeInfo@f4m_142b100b0@@YAXXZ": "`dynamic initializer for 'hknpCompressedHeightFieldShapeTypeInfo''"
+}
+}

@@ -1,0 +1,25 @@
+{
+"1": {
+"?ClosePath@VertexPath@Render@Scaleform@f4m_14242fa50@@UEAAXXZ": "?ClosePath@VertexPath@Render@Scaleform@@UEAAXXZ",
+"?FinalizePath@VertexPath@Render@Scaleform@f4m_14242fb50@@UEAAXII_N0@Z": "?FinalizePath@VertexPath@Render@Scaleform@@UEAAXII_N0@Z",
+"?InitializeFields20And18And10And28And48And40And38And50And58@f4m_14242f9e0@@YAXPEAE@Z": "?Clear@VertexPath@Render@Scaleform@@UEAAXXZ",
+"?InsertArenaPointerTableBlockOfSize20_14242fca0@f4m_14242fca0@@YAXPEA_K_K@Z": "?allocPage@?$ArrayPaged@UPathBasic@Render@Scaleform@@$01$03@Render@Scaleform@@AEAAX_K@Z",
+"?InsertArenaPointerTableBlockOfSize80_14242fd40@f4m_14242fd40@@YAXPEA_K_K@Z": "?allocPage@?$ArrayPaged@UVertexBasic@Render@Scaleform@@$03$0BA@@Render@Scaleform@@AEAAX_K@Z",
+"?Render_ArrayPaged_ClearAndRelease@StandInClass@f4m_14242fa10@@QEAAXXZ": "?ClearAndRelease@?$ArrayPaged@UPathBasic@Render@Scaleform@@$01$03@Render@Scaleform@@QEAAXXZ",
+"?Render_ArrayPaged_ClearAndRelease_2@StandInClass@f4m_14242fa30@@QEAAXXZ": "?ClearAndRelease@?$ArrayPaged@UVertexBasic@Render@Scaleform@@$03$0BA@@Render@Scaleform@@QEAAXXZ",
+"?Render_ArrayPaged_PushBack@f4m_14242fbe0@@YAXPEAUObject@1@PEA_K@Z": "?PushBack@?$ArrayPaged@UPathBasic@Render@Scaleform@@$01$03@Render@Scaleform@@QEAAXAEBUPathBasic@23@@Z",
+"?Render_ArrayPaged_PushBack_2@BlockList14242fc40@f4m_14242fc40@@QEAAXAEBQEAX@Z": "?PushBack@?$ArrayPaged@UVertexBasic@Render@Scaleform@@$03$0BA@@Render@Scaleform@@QEAAXAEBUVertexBasic@23@@Z",
+"?Render_ArrayPaged_allocPage@f4m_14242fc40@@YAXPEAUBlockList14242fc40@1@_K@Z": "?allocPage@?$ArrayPaged@UVertexBasic@Render@Scaleform@@$03$0BA@@Render@Scaleform@@AEAAX_K@Z",
+"?Render_ArrayPaged_allocPage@f4m_14242fe20@@YAXPEAUPagedStorage@1@_K@Z": "?allocPage@?$ArrayPaged@UVertexBasic@Render@Scaleform@@$03$0BA@@Render@Scaleform@@AEAAX_K@Z",
+"?Render_ArrayPaged_allocPage_2@f4m_14242fbe0@@YAXPEAUObject@1@_K@Z": "?allocPage@?$ArrayPaged@UPathBasic@Render@Scaleform@@$01$03@Render@Scaleform@@AEAAX_K@Z",
+"?Render_ArrayPaged_allocPage_2@f4m_14242fde0@@YAXPEAUObject@1@_K@Z": "?allocPage@?$ArrayPaged@UPathBasic@Render@Scaleform@@$01$03@Render@Scaleform@@AEAAX_K@Z",
+"?Render_ArrayPaged_dataPtr@f4m_14242fde0@@YAPEAUElement@1@PEAUObject@1@@Z": "?dataPtr@?$ArrayPaged@UPathBasic@Render@Scaleform@@$01$03@Render@Scaleform@@AEAAPEAUPathBasic@23@XZ",
+"?Render_ArrayPaged_dataPtr_2@f4m_14242fe20@@YAPEA_KPEAUPagedStorage@1@@Z": "?dataPtr@?$ArrayPaged@UVertexBasic@Render@Scaleform@@$03$0BA@@Render@Scaleform@@AEAAPEAUVertexBasic@23@XZ",
+"?Render_LinearHeap_Alloc@f4m_14242fca0@@YAPEAXPEAX_K@Z": "?Alloc@LinearHeap@Render@Scaleform@@QEAAPEAX_K@Z",
+"?Render_LinearHeap_Alloc@f4m_14242fd40@@YAPEAXPEAX_K@Z": "?Alloc@LinearHeap@Render@Scaleform@@QEAAPEAX_K@Z",
+"?allocPage@?$ArrayPaged@UVertexBasic@Render@Scaleform@f4m_14242fa50@@$03$0BA@@Render@Scaleform@f4m_14242fa50@@AEAAX_K@Z": "?allocPage@?$ArrayPaged@UVertexBasic@Render@Scaleform@@$03$0BA@@Render@Scaleform@@AEAAX_K@Z",
+"Render_ArrayPaged_allocPage": "?allocPage@?$ArrayPaged@UVertexBasic@Render@Scaleform@@$03$0BA@@Render@Scaleform@@AEAAX_K@Z",
+"Render_ArrayPaged_allocPage_2": "?allocPage@?$ArrayPaged@UPathBasic@Render@Scaleform@@$01$03@Render@Scaleform@@AEAAX_K@Z",
+"Render_VertexPath_AddVertex": "?AddVertex@VertexPath@Render@Scaleform@@UEAAXMM@Z"
+}
+}

@@ -1,0 +1,6 @@
+{
+"1": {
+"?InitIdentityMatrix_142a754b0@f4m_142a754b0@@YAXXZ": "`dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity''",
+"?Render_Matrix3x4_Identity@f4m_142a754b0@@3PAY03MA": "?Identity@?$Matrix3x4@M@Render@Scaleform@@2V123@A"
+}
+}

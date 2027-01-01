@@ -1,0 +1,14 @@
+{
+"1": {
+"?bnet_FileChunk_GetNextChunk@f4m_1425de0f0@@YA_KPEAUContext1425de0f0@1@PEAX1@Z": "?GetNextChunk@FileChunk@bnet@@QEAA?AW4BNetError@2@PEAE_K@Z",
+"?bnet_FileChunk_ctor@f4m_1425de040@@YA_K_K00000@Z": "??0FileChunk@bnet@@AEAA@PEAVIDownloader@1@PEAE_K2PEAVSharedMutex@_impl@1@@Z",
+"?bnet_FileChunk_dtor@f4m_1425de070@@YAXPEAUTargetObj@1@@Z": "??1FileChunk@bnet@@QEAA@XZ",
+"?dtor$0@?0??bnet_FileChunk_GetNextChunk@f4m_1425de0f0@@YA_KPEAUContext1425de0f0@1@PEAX1@Z@4HA": "?GetNextChunk@FileChunk@bnet@@QEAA?AW4BNetError@2@PEAE_K@Z",
+"?dtor$0@?0??bnet_FileChunk_dtor@f4m_1425de070@@YAXPEAUTargetObj@1@@Z@4HA": "??1FileChunk@bnet@@QEAA@XZ",
+"?impl_Mutex_lock@f4m_1425de0f0@@YAXPEAUGuardPart1425de0f0@1@@Z": "?lock@Mutex@_impl@bnet@@QEAAXXZ",
+"?impl_Mutex_unlock@f4m_1425de0f0@@YAXPEAUGuardPart1425de0f0@1@@Z": "?unlock@Mutex@_impl@bnet@@QEAAXXZ",
+"DAT_1465a34c0": "?s_allocator@Memory@_impl@bnet@@0VAllocator@3@A+0x8",
+"impl_Mutex_lock": "?lock@Mutex@_impl@bnet@@QEAAXXZ",
+"impl_Mutex_unlock": "?unlock@Mutex@_impl@bnet@@QEAAXXZ"
+}
+}

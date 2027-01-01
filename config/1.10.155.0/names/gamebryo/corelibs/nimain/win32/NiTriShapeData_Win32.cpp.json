@@ -1,0 +1,9 @@
+{
+"1": {
+"?NiGeometryData_CreateNormals@Object@f4m_141bdb220@@QEAAX_N@Z": "?CreateNormals@NiGeometryData@@QEAAX_N@Z",
+"?NiGeometryData_MarkAsChanged@Object@f4m_141bdb220@@QEAAXI@Z": "?MarkAsChanged@NiGeometryData@@QEAAXG@Z",
+"?NiPoint3_UnitizeVectors@f4m_141bdb220@@YAXPEAUPoint@1@II@Z": "?UnitizeVectors@NiPoint3@@SAXPEAV1@II@Z",
+"?NiPoint3_ms_pSqrtTable@f4m_141bdb220@@3PEAIEA": "?ms_pSqrtTable@NiPoint3@@1PEAIEA",
+"?NiTriShapeData_CalculateNormals@Object@f4m_141bdb220@@QEAAXXZ": "?CalculateNormals@NiTriShapeData@@UEAAXXZ"
+}
+}

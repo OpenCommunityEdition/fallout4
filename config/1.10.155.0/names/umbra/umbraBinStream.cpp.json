@@ -1,0 +1,30 @@
+{
+"1": {
+"??0MemOutputStream@Umbra@f4m_1428f6bd0@@QEAA@PEAVOutputStream@12@@Z": "??0MemOutputStream@Umbra@@QEAA@PEAVAllocator@1@@Z",
+"??1MemOutputStream@Umbra@f4m_1428f6c30@@UEAA@XZ": "??1MemOutputStream@Umbra@@UEAA@XZ",
+"??_7MemOutputStream@Umbra@f4m_1428f6c30@@6B@": "??_7MemOutputStream@Umbra@@6B@",
+"??_7OutputStream@Umbra@f4m_1428f6bd0@@6B@": "??_7OutputStream@Umbra@@6B@",
+"??_7OutputStream@Umbra@f4m_1428f6c30@@6B@": "??_7OutputStream@Umbra@@6B@",
+"?AllocatorBuffer_Release_1428f7030@f4m_1428f7030@@YAPEAXPEAUAllocatorBuffer@1@@Z": "?release@?$Array@D@Umbra@@AEAAXXZ",
+"?DAT_1430a0c88@f4m_1428f6c90@@3QBEB": "??_7OutputStream@Umbra@@6B@",
+"?DAT_1430a0c88@f4m_1428f6d00@@3PEAXEA": "??_7OutputStream@Umbra@@6B@",
+"?DAT_1430a0c98@f4m_1428f6bd0@@3QBEB": "??_7MemOutputStream@Umbra@@6B@",
+"?DAT_1430a0c98@f4m_1428f6c90@@3QBEB": "??_7MemOutputStream@Umbra@@6B@",
+"?FUN_1428f6cf0@f4m_1428f6d00@@YAPEAUUnkObject@1@PEAU21@E@Z": "??_GOutputStream@Umbra@@UEAAPEAXI@Z",
+"?ReadLine@f4m_1428f6f90@@YAHPEAUUmbraLineReader@1@PEAU?$Array@D@Umbra@1@@Z": "?readLineAppend@StreamReader@Umbra@@QEAAHAEAV?$Array@D@2@@Z",
+"?Umbra_MemOutputStream_write@ByteArray_1428f7250@f4m_1428f7250@@QEAAIPEBDI@Z": "?write@MemOutputStream@Umbra@@UEAAIPEBXI@Z",
+"?Umbra_OutputStream_dtor@f4m_1428f6c80@@YAXPEAX@Z": "??1OutputStream@Umbra@@UEAA@XZ",
+"?Umbra_StreamReader_get@f4m_1428f6b20@@YAXPEAUReader_1428f6b20@1@PEAE@Z": "??$get@D@StreamReader@Umbra@@QEAAXAEAD@Z",
+"?Umbra_StreamWriter_put@f4m_1428f6eb0@@YAXPEAUObject_1428f6eb0@1@PEAXH@Z": "?put@StreamWriter@Umbra@@QEAAXPEBDI@Z",
+"?Umbra_StreamWriter_putStr@f4m_1428f6ef0@@YAXPEAUWriter_1428f6ef0@1@PEBD@Z": "?putStr@StreamWriter@Umbra@@QEAAXPEBD@Z",
+"?Umbra_getAllocator@f4m_1428f6bd0@@YAPEAXXZ": "?getAllocator@Umbra@@YAPEAVAllocator@1@XZ",
+"?op_delete@f4m_1428f6d00@@YAXPEAX@Z": "??3@YAXPEAX@Z",
+"?pushBack@?$Array@D@Umbra@f4m_1428f6f90@@QEAA_NAEBD@Z": "?pushBack@?$Array@D@Umbra@@QEAA_NAEBD@Z",
+"?scalar_deleting_destructor@MemOutputStream@Umbra@f4m_1428f6c90@@QEAAPEAU123@I@Z": "??_GMemOutputStream@Umbra@@UEAAPEAXI@Z",
+"DAT_1430a0c88": "??_7OutputStream@Umbra@@6B@",
+"Umbra_MemInputStream_read": "?read@MemInputStream@Umbra@@UEAAIPEAXI@Z",
+"_TI1?AVOutOfMemoryException@Umbra@f4m_1428f7250@@": "_TI1?AVOutOfMemoryException@Umbra@@",
+"memcpy_f": "memcpy",
+"op_delete": "??3@YAXPEAX@Z"
+}
+}

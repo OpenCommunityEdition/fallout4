@@ -1,0 +1,44 @@
+{
+"1": {
+"??0?$hkCachedHashMap@UhkStringMapOperations@f4m_1419b0690@@UhkContainerHeapAllocator@@@f4m_1419b0690@@QEAA@UhkStringMapOperations@1@@Z": "??0?$hkCachedHashMap@UhkStringMapOperations@@UhkContainerHeapAllocator@@@@QEAA@UhkStringMapOperations@@@Z",
+"??0hkbCompiledExpressionSet@f4m_1419b0690@@QEAA@XZ": "??0hkbCompiledExpressionSet@@QEAA@XZ",
+"??1?$hkCachedHashMap@UhkStringMapOperations@f4m_1419b0690@@UhkContainerHeapAllocator@@@f4m_1419b0690@@QEAA@XZ": "??1?$hkCachedHashMap@UhkStringMapOperations@@UhkContainerHeapAllocator@@@@QEAA@XZ",
+"??1hkRefPtr_1419b0970@f4m_1419b0970@@QEAA@XZ": "??1?$hkRefPtr@VhkbCompiledExpressionSet@@@@QEAA@XZ",
+"?DAT_142c4bb83@f4m_1419b0690@@3QBDB": "??_C@_00CNPNBAHC@?$AA@",
+"?DAT_142c55330@f4m_1419b0690@@3QBDB": "??_C@_01EEMJAFIK@?6?$AA@",
+"?DAT_142ca0304@f4m_1419b0690@@3QBDB": "??_C@_01GPOEFGEJ@?7?$AA@",
+"?DAT_142de4428@f4m_1419b0560@@3PAEA": "??_7hkbExpressionCondition@@6B@",
+"?compile@hkbExpressionCondition@f4m_1419b0690@@QEAAXAEBVhkbContext@2@@Z": "?compile@hkbExpressionCondition@@QEAAXAEBVhkbContext@@@Z",
+"?hkContainerTempAllocator_s_alloc@f4m_1419b0690@@3UAllocator@hkContainerTempAllocator@@A": "?s_alloc@hkContainerTempAllocator@@2UAllocator@1@A",
+"?hkMemoryRouter_s_memoryRouter@f4m_1419b09e0@@3IA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
+"?hkMemoryRouter_s_memoryRouter@f4m_1419b0a10@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
+"?hkMemoryRouter_s_memoryRouter@f4m_1419b0a60@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
+"?hkMemoryRouter_s_memoryRouter@f4m_1419b0b30@@3V?$hkThreadLocalData@PEAVhkMemoryRouter@f4m_1419b0b30@@@1@A": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
+"?hkStringBuf_ctor@f4m_1419b0690@@YAXPEAVStrBuf@1@AEBVhkStringPtr@@@Z": "??0hkStringBuf@@QEAA@AEBVhkStringPtr@@@Z",
+"?hkStringBuf_replace@f4m_1419b0690@@YAIPEAVStrBuf@1@PEBD1H@Z": "?replace@hkStringBuf@@QEAAIPEBD0W4ReplaceType@1@@Z",
+"?hkStringPtr_ctor@f4m_1419b0560@@YAXPEAX@Z": "??0hkStringPtr@@QEAA@XZ",
+"?hkbCompiledExpressionSet_addExpression@f4m_1419b0690@@YA_NPEAXPEBD00AEAVStrBuf@1@@Z": "?addExpression@hkbCompiledExpressionSet@@QEAA_NPEBDPEAV?$hkStringMap@HUhkContainerHeapAllocator@@@@1AEAVhkStringBuf@@@Z",
+"?hkbCompiledExpressionSet_op_new@f4m_1419b09e0@@YAX_K@Z": "??2hkbCompiledExpressionSet@@SAPEAX_K@Z",
+"?hkbCondition_op_delete@f4m_1419b0a10@@YAXPEAUGameObject@1@_K@Z": "??3hkbCondition@@SAXPEAX_K@Z",
+"?hkbCondition_requiresLua@Obj_1419b0b90@f4m_1419b0b90@@QEAA_NXZ": "?requiresLua@hkbCondition@@UEBA_NXZ",
+"?hkbExpressionCondition_ctor@f4m_1419b0560@@YAPEAXPEAUObject@1@@Z": "??0hkbExpressionCondition@@QEAA@XZ",
+"?hkbExpressionCondition_dtor@f4m_1419b0b30@@YAXPEAVhkReferencedObject@1@@Z": "??1hkbExpressionCondition@@UEAA@XZ",
+"?hkbExpressionCondition_op_delete@f4m_1419b0a60@@YAXPEAUGameObject@1@_K@Z": "??3hkbExpressionCondition@@SAXPEAX_K@Z",
+"?hkbExpressionCondition_scalar_deleting_destructor@f4m_1419b0b30@@YAPEAXPEAVhkReferencedObject@1@I@Z": "??_EhkbExpressionCondition@@UEAAPEAXI@Z",
+"?insert@?$hkCachedHashMap@UhkStringMapOperations@f4m_1419b0690@@UhkContainerHeapAllocator@@@f4m_1419b0690@@QEAAX_K0@Z": "?insert@?$hkCachedHashMap@UhkStringMapOperations@@UhkContainerHeapAllocator@@@@QEAAX_K0@Z",
+"?setAndDontIncrementRefCount@?$hkRefPtr@UObj_1419b0ba0@f4m_1419b0ba0@@@f4m_1419b0ba0@@QEAAXPEAUObj_1419b0ba0@2@@Z": "?setAndDontIncrementRefCount@?$hkRefPtr@VhkbCompiledExpressionSet@@@@QEAAXPEAVhkbCompiledExpressionSet@@@Z",
+"?target_1419b0ad0@f4m_1419b0ad0@@YAPEAUhkObj@1@PEAU21@I@Z": "??_EhkbCondition@@UEAAPEAXI@Z",
+"DAT_142c4a7c0": "??_7hkBaseObject@@6B@",
+"hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A"
+},
+"2": {
+"??1hkStringPtr@f4m_1419b05a0@@QEAA@XZ": "??1hkStringPtr@@QEAA@XZ",
+"??1hkbExpressionCondition@f4m_1419b05a0@@UEAA@XZ": "??1hkbExpressionCondition@@UEAA@XZ",
+"??_7hkBaseObject@f4m_1419b05a0@@6B@": "??_7hkBaseObject@@6B@",
+"??_7hkbExpressionCondition@f4m_1419b05a0@@6B@": "??_7hkbExpressionCondition@@6B@"
+},
+"3": {
+"?evaluateExpression@hkbCompiledExpressionSet@f4m_1419b0620@@QEBA_NAEBVhkbContext@2@HAEAM@Z": "?evaluateExpression@hkbCompiledExpressionSet@@QEBA_NAEBVhkbContext@@HAEAM@Z",
+"?hkbExpressionCondition_isTrue@f4m_1419b0620@@YA_NAEBUhkbExpressionCondition@1@AEBVhkbContext@1@@Z": "?isTrue@hkbExpressionCondition@@UEBA_NAEBVhkbContext@@@Z"
+}
+}

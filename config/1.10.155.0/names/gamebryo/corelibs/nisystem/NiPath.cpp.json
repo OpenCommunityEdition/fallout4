@@ -1,0 +1,26 @@
+{
+"1": {
+"?ConvertToAbsolute@NiPath@f4m_141b3e250@@SA_KPEAD_KPEBD2@Z": "?ConvertToAbsolute@NiPath@@SA_KPEAD_KPEBD2@Z",
+"?DAT_142c4bc50@f4m_141b3e0e0@@3PADA": "??_C@_01KICIPPFI@?2?$AA@",
+"?NiPath_ConvertToAbsolute@f4m_141b3e0e0@@YA_KPEAD_KPEBD@Z": "?ConvertToAbsolute@NiPath@@SA_KPEAD_KPEBD@Z",
+"?NiPath_ConvertToAbsolute_2@f4m_141b3e1f0@@YAHPEAX0@Z": "?ConvertToAbsolute@NiPath@@SA_KPEAD_K@Z",
+"?NiPath_ConvertToRelative@f4m_141b3de80@@YA_KPEAD_KPEBD2@Z": "?ConvertToRelative@NiPath@@SA_KPEAD_KPEBD2@Z",
+"?NiPath_RemoveDotDots@f4m_141b3de80@@YAXPEAD@Z": "?RemoveDotDots@NiPath@@SAXPEAD@Z",
+"?NiPath_RemoveDotDots@f4m_141b3e0e0@@YAXPEAD@Z": "?RemoveDotDots@NiPath@@SAXPEAD@Z",
+"?NiPath_ReplaceInvalidFilenameCharacters@f4m_141b3e540@@YAXPEADD@Z": "?ReplaceInvalidFilenameCharacters@NiPath@@SAXPEADD@Z",
+"?NiPath_Standardize@f4m_141b3e530@@YA_NXZ": "?Standardize@NiPath@@SA_NPEAD@Z",
+"?NiPath_StripAbsoluteBase@f4m_141b3de80@@YAPEADPEAD@Z": "?StripAbsoluteBase@NiPath@@KAPEBDPEBD@Z",
+"?NiPath_StripAbsoluteBase@f4m_141b3e610@@YAXXZ": "?StripAbsoluteBase@NiPath@@KAPEBDPEBD@Z",
+"?NiPath_StripAbsoluteBase_2@f4m_141b3e610@@YAXXZ": "?StripAbsoluteBase@NiPath@@KAPEADPEAD@Z",
+"?RemoveDotDots@NiPath@f4m_141b3e250@@SAXPEAD@Z": "?RemoveDotDots@NiPath@@SAXPEAD@Z",
+"?RemoveDotDots@NiPath@f4m_141b3e3b0@@YAXPEAD@Z": "?RemoveDotDots@NiPath@@SAXPEAD@Z",
+"?RemoveSlashDotSlash@NiPath@f4m_141b3e340@@SAXPEAD@Z": "?RemoveSlashDotSlash@NiPath@@SAXPEAD@Z",
+"DAT_142d20040": "??_C@_02DJGKEECL@?4?4?$AA@",
+"NiPath_ConvertToAbsolute": "?ConvertToAbsolute@NiPath@@SA_KPEAD_KPEBD@Z",
+"NiPath_GetCurrentWorkingDirectory": "?GetCurrentWorkingDirectory@NiPath@@SA_NPEAD_K@Z",
+"NiPath_IsRelative": "?IsRelative@NiPath@@SA_NPEBD@Z",
+"NiPath_IsUniqueAbsolute": "?IsUniqueAbsolute@NiPath@@SA_NPEBD@Z",
+"NiPath_StripAbsoluteBase": "?StripAbsoluteBase@NiPath@@KAPEBDPEBD@Z",
+"__ImageBase": "_sub_140000000"
+}
+}

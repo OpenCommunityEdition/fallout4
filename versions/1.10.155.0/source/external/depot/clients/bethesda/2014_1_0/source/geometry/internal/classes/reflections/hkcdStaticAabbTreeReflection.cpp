@@ -1,0 +1,114 @@
+#include "f4_common.h"
+#include <new>
+#include <stdint.h>
+#include <intrin.h>
+
+// @f4 0x141dea130
+// finishLoadedObjecthkcdStaticAabbTree   hkcdstaticaabbtreereflection.cpp:68
+namespace f4m_141dea140 {
+// Same code as 0x1414d8440 (matched). Original name unknown.
+
+void hkcdStaticAabbTree_ctor(void* apThis);
+
+void finishLoadedObjecthkcdStaticAabbTree_f(void* apThis)
+{
+	if (apThis)
+		hkcdStaticAabbTree_ctor(apThis);
+}
+}   // namespace f4m_141dea140
+
+// @f4 0x141dea150
+// cleanupLoadedObjecthkcdStaticAabbTree   hkcdstaticaabbtreereflection.cpp:74
+namespace f4m_141dea160 {
+// Same code as 0x14174c600 (matched). Original name unknown.
+
+struct Object;
+
+struct Object
+{
+    virtual void vf0(int);
+};
+
+void cleanupLoadedObjecthkcdStaticAabbTree_f(Object* apArg1)
+{
+    apArg1->vf0(0);
+}
+}   // namespace f4m_141dea160
+
+// @f4 0x141dea160
+// getVtablehkcdStaticAabbTree   hkcdstaticaabbtreereflection.cpp:78
+namespace f4m_141dea170 {
+// The flag the loader passes when it finishes an object that was constructed in place.
+class hkFinishLoadedObjectFlag {
+public:
+    hkFinishLoadedObjectFlag(int flags) : m_flags(flags) {}
+
+    int m_flags;
+};
+
+class hkcdStaticAabbTree {
+public:
+    hkcdStaticAabbTree(hkFinishLoadedObjectFlag flag);
+
+    void* m_vtable;                  // +0x00
+    unsigned char m_treeState[0x18]; // +0x08
+};
+
+// src: PC_PDB_2019 0x141dea170
+void* getVtablehkcdStaticAabbTree()
+{
+    hkcdStaticAabbTree obj(hkFinishLoadedObjectFlag(0));
+    return obj.m_vtable;
+}
+}   // namespace f4m_141dea170
+
+// @f4 0x142b02090
+// `dynamic initializer for 'hkcdStaticAabbTreeClass''   hkcdstaticaabbtreereflection.cpp:58
+namespace f4m_142b020a0 {
+extern const char hkcdStaticAabbTree_Members[];
+extern unsigned char hkcdStaticAabbTreeClass_f[];
+extern unsigned char hkReferencedObjectClass_f[];
+
+void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, const char*, uint32_t, int64_t, int64_t, int, uint32_t);
+
+void init_hkcdStaticAabbTreeClass()
+{
+    hkClass_ctor(hkcdStaticAabbTreeClass_f, "hkcdStaticAabbTree", hkReferencedObjectClass_f, 32, 0, 0, 0, 0, hkcdStaticAabbTree_Members, 2, 0, 0, 0, 1);
+}
+}   // namespace f4m_142b020a0
+
+// @f4 0x142b02100
+// `dynamic initializer for 'hkcdStaticAabbTreeTypeInfo''   hkcdstaticaabbtreereflection.cpp:100
+namespace f4m_142b02110 {
+typedef void (*hkFinishLoadedObjectFunction)(void* object, int finishing);
+typedef void (*hkCleanupLoadedObjectFunction)(void* object);
+
+// Havok serialization type info.
+struct hkTypeInfo
+{
+    const char* typeName;
+    const char* scopedName;                           // 0x08
+    hkFinishLoadedObjectFunction finishLoadedObject;  // 0x10
+    hkCleanupLoadedObjectFunction cleanupLoadedObject; // 0x18
+    const void* vtable;                               // 0x20
+    size_t size;                                      // 0x28
+};
+
+extern hkTypeInfo hkcdStaticAabbTreeTypeInfo_f;
+
+const void* getVtablehkcdStaticAabbTree_f();
+void finishLoadedObjecthkcdStaticAabbTree_2(void* object, int finishing);
+void cleanupLoadedObjecthkcdStaticAabbTree_2(void* object);
+
+// Dynamic initializer: fills in the type info for hkcdStaticAabbTree.
+void init_hkcdStaticAabbTreeTypeInfo()
+{
+    const void* vtable = getVtablehkcdStaticAabbTree_f();
+    hkcdStaticAabbTreeTypeInfo_f.typeName = "hkcdStaticAabbTree";
+    hkcdStaticAabbTreeTypeInfo_f.scopedName = "!hkcdStaticAabbTree";
+    hkcdStaticAabbTreeTypeInfo_f.finishLoadedObject = finishLoadedObjecthkcdStaticAabbTree_2;
+    hkcdStaticAabbTreeTypeInfo_f.cleanupLoadedObject = cleanupLoadedObjecthkcdStaticAabbTree_2;
+    hkcdStaticAabbTreeTypeInfo_f.vtable = vtable;
+    hkcdStaticAabbTreeTypeInfo_f.size = 0x20;
+}
+}   // namespace f4m_142b02110

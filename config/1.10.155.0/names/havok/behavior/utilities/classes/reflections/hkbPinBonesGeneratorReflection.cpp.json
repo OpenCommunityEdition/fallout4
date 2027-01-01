@@ -1,0 +1,27 @@
+{
+"1": {
+"??0hkbPinBonesGenerator@f4m_141deea70@@QEAA@VhkFinishLoadedObjectFlag@1@@Z": "??0hkbPinBonesGenerator@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
+"?DAT_142e6f020@f4m_142b04e40@@3QBDB": "??_C@_0BF@NANKHLFP@hkbPinBonesGenerator?$AA@",
+"?DAT_142e6f038@f4m_142b04e40@@3QBDB": "??_C@_0BG@KGEAPJDH@?$CBhkbPinBonesGenerator?$AA@",
+"?DAT_14656cd28@f4m_142b04e40@@3_KA": "?hkbPinBonesGeneratorTypeInfo@@3VhkTypeInfo@@B+0x8",
+"?DAT_14656cd30@f4m_142b04e40@@3_KA": "?hkbPinBonesGeneratorTypeInfo@@3VhkTypeInfo@@B+0x10",
+"?DAT_14656cd38@f4m_142b04e40@@3_KA": "?hkbPinBonesGeneratorTypeInfo@@3VhkTypeInfo@@B+0x18",
+"?DAT_14656cd40@f4m_142b04e40@@3_KA": "?hkbPinBonesGeneratorTypeInfo@@3VhkTypeInfo@@B+0x20",
+"?DAT_14656cd48@f4m_142b04e40@@3_KA": "?hkbPinBonesGeneratorTypeInfo@@3VhkTypeInfo@@B+0x28",
+"?cleanupLoadedObjecthkbPinBonesGenerator_f@f4m_141deea60@@YAXPEAUObject@1@@Z": "cleanupLoadedObjecthkbPinBonesGenerator",
+"?cleanupLoadedObjecthkbPinBonesGenerator_f@f4m_142b04e40@@YAXPEAX@Z": "cleanupLoadedObjecthkbPinBonesGenerator",
+"?finishLoadedObjecthkbPinBonesGenerator_f@f4m_141deea40@@YAXPEAX@Z": "finishLoadedObjecthkbPinBonesGenerator",
+"?finishLoadedObjecthkbPinBonesGenerator_f@f4m_142b04e40@@YAXPEAXH@Z": "finishLoadedObjecthkbPinBonesGenerator",
+"?getVtablehkbPinBonesGenerator@f4m_141deea70@@YAPEBXXZ": "getVtablehkbPinBonesGenerator",
+"?getVtablehkbPinBonesGenerator_f@f4m_142b04e40@@YA_KXZ": "getVtablehkbPinBonesGenerator",
+"?hkClass_ctor@f4m_142b04dd0@@YAXPEAXPEBD0I_JH2H0I02HH@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
+"?hkbGeneratorClass@f4m_142b04dd0@@3PAEA": "?hkbGeneratorClass@@3VhkClass@@B",
+"?hkbPinBonesGeneratorClass_Members@f4m_142b04dd0@@3PAEA": "hkbPinBonesGeneratorClass_Members",
+"?hkbPinBonesGeneratorClass_f@f4m_142b04dd0@@3PAEA": "?hkbPinBonesGeneratorClass@@3VhkClass@@B",
+"?hkbPinBonesGeneratorTypeInfo_f@f4m_142b04e40@@3_KA": "?hkbPinBonesGeneratorTypeInfo@@3VhkTypeInfo@@B",
+"?hkbPinBonesGenerator_Default@f4m_142b04dd0@@3PAEA": "hkbPinBonesGenerator_Default",
+"?hkbPinBonesGenerator_ctor@f4m_141deea40@@YAXPEAX@Z": "??0hkbPinBonesGenerator@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
+"?init_hkbPinBonesGeneratorClass@f4m_142b04dd0@@YAXXZ": "`dynamic initializer for 'hkbPinBonesGeneratorClass''",
+"?init_hkbPinBonesGeneratorTypeInfo@f4m_142b04e40@@YA_KXZ": "`dynamic initializer for 'hkbPinBonesGeneratorTypeInfo''"
+}
+}

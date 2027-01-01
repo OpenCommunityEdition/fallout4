@@ -1,0 +1,26 @@
+{
+"1": {
+"??0hkMemoryMeshBody@f4m_141aab220@@QEAA@VhkFinishLoadedObjectFlag@1@@Z": "??0hkMemoryMeshBody@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
+"?DAT_145b0c858@f4m_142aea4b0@@3PEBDEB": "?hkMemoryMeshBodyTypeInfo@@3VhkTypeInfo@@B+0x8",
+"?DAT_145b0c860@f4m_142aea4b0@@3PEAXEA": "?hkMemoryMeshBodyTypeInfo@@3VhkTypeInfo@@B+0x10",
+"?DAT_145b0c868@f4m_142aea4b0@@3PEAXEA": "?hkMemoryMeshBodyTypeInfo@@3VhkTypeInfo@@B+0x18",
+"?DAT_145b0c870@f4m_142aea4b0@@3PEAXEA": "?hkMemoryMeshBodyTypeInfo@@3VhkTypeInfo@@B+0x20",
+"?DAT_145b0c878@f4m_142aea4b0@@3_KA": "?hkMemoryMeshBodyTypeInfo@@3VhkTypeInfo@@B+0x28",
+"?cleanupLoadedObjecthkMemoryMeshBody_f@f4m_141aab210@@YAXPEAUObject@1@@Z": "cleanupLoadedObjecthkMemoryMeshBody",
+"?cleanupLoadedObjecthkMemoryMeshBody_f@f4m_142aea4b0@@YAXPEAX@Z": "cleanupLoadedObjecthkMemoryMeshBody",
+"?finishLoadedObjecthkMemoryMeshBody_f@f4m_141aab1f0@@YAXPEAX@Z": "finishLoadedObjecthkMemoryMeshBody",
+"?finishLoadedObjecthkMemoryMeshBody_f@f4m_142aea4b0@@YAXPEAX@Z": "finishLoadedObjecthkMemoryMeshBody",
+"?getVtablehkMemoryMeshBody@f4m_141aab220@@YAPEAXXZ": "getVtablehkMemoryMeshBody",
+"?getVtablehkMemoryMeshBody_f@f4m_142aea4b0@@YAPEAXXZ": "getVtablehkMemoryMeshBody",
+"?hkClass_ctor@f4m_142aea440@@YAXPEAXPEBD0I_JH2H0I22HH@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
+"?hkMemoryMeshBodyClass_f@f4m_141aab1e0@@3PAEA": "?hkMemoryMeshBodyClass@@3VhkClass@@B",
+"?hkMemoryMeshBodyClass_f@f4m_142aea440@@3PAEA": "?hkMemoryMeshBodyClass@@3VhkClass@@B",
+"?hkMemoryMeshBodyTypeInfo_f@f4m_142aea4b0@@3PEBDEB": "?hkMemoryMeshBodyTypeInfo@@3VhkTypeInfo@@B",
+"?hkMemoryMeshBody_Members@f4m_142aea440@@3PAEA": "?Members@hkMemoryMeshBody@@2QBUhkInternalClassMember@@B",
+"?hkMemoryMeshBody_ctor@f4m_141aab1f0@@YAXPEAX@Z": "??0hkMemoryMeshBody@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
+"?hkMemoryMeshBody_staticClass@f4m_141aab1e0@@YAPEAXXZ": "?staticClass@hkMemoryMeshBody@@SAAEBVhkClass@@XZ",
+"?hkMeshBodyClass@f4m_142aea440@@3PAEA": "?hkMeshBodyClass@@3VhkClass@@B",
+"?init_hkMemoryMeshBodyClass@f4m_142aea440@@YAXXZ": "`dynamic initializer for 'hkMemoryMeshBodyClass''",
+"?init_hkMemoryMeshBodyTypeInfo@f4m_142aea4b0@@YAXXZ": "`dynamic initializer for 'hkMemoryMeshBodyTypeInfo''"
+}
+}

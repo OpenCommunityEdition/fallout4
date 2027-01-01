@@ -1,0 +1,8 @@
+{
+"1": {
+"??0hkPadSpu_ref@f4m_141ac5ee0@@QEAA@XZ": "?ref@?$hkPadSpu@PEAX@@QEBAAEAPEAXXZ",
+"?hkTrackerLayoutCalculator_getReferencesRecursive@f4m_141ac5eb0@@YAXPEAX0PEBXPEBUHkTrackerTypeTreeNode@1@0@Z": "?getReferencesRecursive@hkTrackerLayoutCalculator@@QEAAXPEAUhkTrackerLayoutBlock@@PEBXPEBVhkTrackerTypeTreeNode@@AEAV?$hkArray@PEBUhkTrackerLayoutBlock@@UhkContainerTempAllocator@@@@@Z",
+"?hkTrackerPadSpuLayoutHandler_getReferences@f4m_141ac5eb0@@YAXPEAX0PEBXPEBUHkTrackerTypeTreeNode@1@00@Z": "?getReferences@hkTrackerPadSpuLayoutHandler@@UEAAXPEAUhkTrackerLayoutBlock@@PEBXPEBVhkTrackerTypeTreeNode@@PEAVhkTrackerLayoutCalculator@@AEAV?$hkArray@PEBUhkTrackerLayoutBlock@@UhkContainerTempAllocator@@@@@Z",
+"?hkTrackerPadSpuLayoutHandler_getSize@f4m_141ac5ed0@@YAHXZ": "?getSize@hkTrackerPadSpuLayoutHandler@@UEAA_KPEBVhkTrackerTypeTreeNode@@PEAVhkTrackerLayoutCalculator@@@Z"
+}
+}

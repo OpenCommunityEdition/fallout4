@@ -1,0 +1,36 @@
+{
+"1": {
+"??0Result_bnet_ResendVerificationRequest_ApplyResponse@f4m_14265f0a0@@QEAA@AEAU01@@Z": "?ApplyResponse@ResendVerificationRequest@bnet@@UEAA?AV?$UniquePtr@VBaseCallback@bnet@@@2@$$QEAVHttpResponse@2@@Z",
+"??0bnet_Url_dtor@f4m_14265f1c0@@QEAA@PEBD@Z": "??1Url@bnet@@QEAA@XZ",
+"??1Base_14265efc0@f4m_14265efc0@@UEAA@XZ": "??1BaseHttpRequest@bnet@@UEAA@XZ",
+"??1Base_14265f020@f4m_14265f020@@UEAA@XZ": "??1BaseHttpRequest@bnet@@UEAA@XZ",
+"??1HttpRequest_14265efc0@f4m_14265efc0@@UEAA@XZ": "??1ResendVerificationRequest@bnet@@UEAA@XZ",
+"??1Member_14265efc0@f4m_14265efc0@@QEAA@XZ": "??1JsonBuilder@_impl@bnet@@QEAA@XZ",
+"??1Member_14265f020@f4m_14265f020@@QEAA@XZ": "??1JsonBuilder@_impl@bnet@@QEAA@XZ",
+"??1bnet_Url_dtor@f4m_14265f1c0@@QEAA@XZ": "??1Url@bnet@@QEAA@XZ",
+"??_7HttpRequest_14265efc0@f4m_14265efc0@@6B@": "??_7?$HttpRequest@V?$Callback@Uvoid_t@bnet_std@@VHttpResponseInfo@bnet@@@bnet@@@bnet@@6B@",
+"??_7HttpRequest_14265f020@f4m_14265f020@@6B@": "??_7?$HttpRequest@V?$Callback@Uvoid_t@bnet_std@@VHttpResponseInfo@bnet@@@bnet@@@bnet@@6B@",
+"?BuildUrl@ResendVerification@bnet@f4m_14265f1c0@@YA?AVbnet_Url_dtor@3@PEBD@Z": "?BuildUrl@?A0x96e38446@bnet@@YA?AVUrl@2@PEBD@Z",
+"?bnet_ElementNode_GetBool@f4m_14265f0a0@@YAH_KPEBDPEA_N@Z": "?GetBool@ElementNode@bnet@@QEBA?AW4ErrorCode@12@PEBDAEA_N@Z",
+"?bnet_HttpRequest_SetResponseInfo@Handler_bnet_ResendVerificationRequest_ApplyResponse@f4m_14265f0a0@@QEAAE_J0_KI@Z": "?SetResponseInfo@?$HttpRequest@V?$Callback@Uvoid_t@bnet_std@@VHttpResponseInfo@bnet@@@bnet@@@bnet@@IEAAXAEBVHttpResponse@2@@Z",
+"?bnet_HttpResponse_GetCode@f4m_14265f0a0@@YAI_J@Z": "?GetCode@HttpResponse@bnet@@QEBAHXZ",
+"?bnet_HttpResponse_GetData@f4m_14265f0a0@@YA_K_J@Z": "?GetData@HttpResponse@bnet@@QEBAAEBVElementNode@2@XZ",
+"?bnet_HttpResponse_HasError@f4m_14265f0a0@@YAD_J@Z": "?HasError@HttpResponse@bnet@@QEBA_NXZ",
+"?bnet_ResendVerificationRequest_ApplyResponse@Handler_bnet_ResendVerificationRequest_ApplyResponse@f4m_14265f0a0@@QEAA?AUResult_bnet_ResendVerificationRequest_ApplyResponse@2@_J_K@Z": "?ApplyResponse@ResendVerificationRequest@bnet@@UEAA?AV?$UniquePtr@VBaseCallback@bnet@@@2@$$QEAVHttpResponse@2@@Z",
+"?bnet_StatusCodeToUslError@f4m_14265f0a0@@YA_KII@Z": "?StatusCodeToUslError@bnet@@YA?AW4BNetError@1@HH@Z",
+"?bnet_Url_AppendPath@f4m_14265f1c0@@YAXPEAVbnet_Url_dtor@1@PEBD@Z": "?AppendPath@Url@bnet@@QEAAXPEBD@Z",
+"?bnet_Url_ctor@f4m_14265f1c0@@YAXPEAVbnet_Url_dtor@1@PEBD@Z": "??0Url@bnet@@QEAA@PEBD@Z",
+"?dtor$0@?0??BuildUrl@ResendVerification@bnet@f4m_14265f1c0@@YA?AVbnet_Url_dtor@3@PEBD@Z@4HA": "??1Url@bnet@@QEAA@XZ",
+"?scalar_dtor_14265f020@f4m_14265f020@@YAPEAXPEAUHttpRequest_14265f020@1@I@Z": "??_GResendVerificationRequest@bnet@@UEAAPEAXI@Z",
+"op_delete": "??3@YAXPEAX@Z"
+},
+"2": {
+"??0HttpRequestResendVerification_FUN_14260aed0@bnet@f4m_14265eef0@@QEAA@HPEBVSession@12@PEBDHAEBVResendVerificationCallback@12@_N@Z": "??0?$HttpRequest@V?$Callback@Uvoid_t@bnet_std@@VHttpResponseInfo@bnet@@@bnet@@@bnet@@QEAA@W4BNetServer@1@AEBVGlobalInfo@1@PEBDW4HttpMethod@1@AEBV?$Callback@Uvoid_t@bnet_std@@VHttpResponseInfo@bnet@@@1@_N@Z",
+"??0ResendVerificationRequest@bnet@f4m_14265eef0@@QEAA@PEBVSession@12@PEBDAEBVResendVerificationCallback@12@@Z": "??0ResendVerificationRequest@bnet@@QEAA@AEBVGlobalInfo@1@PEBDAEBV?$Callback@Uvoid_t@bnet_std@@VHttpResponseInfo@bnet@@@1@@Z",
+"??1HttpRequestResendVerification_FUN_14260aed0@bnet@f4m_14265eef0@@UEAA@XZ": "??0?$HttpRequest@V?$Callback@Uvoid_t@bnet_std@@VHttpResponseInfo@bnet@@@bnet@@@bnet@@QEAA@W4BNetServer@1@AEBVGlobalInfo@1@PEBDW4HttpMethod@1@AEBV?$Callback@Uvoid_t@bnet_std@@VHttpResponseInfo@bnet@@@1@_N@Z",
+"??_7ResendVerificationRequest@bnet@f4m_14265eef0@@6B@": "??_7ResendVerificationRequest@bnet@@6B@",
+"?DAT_1465a34c0@bnet@f4m_14265eef0@@3P6AXPEAX@ZEA": "?s_allocator@Memory@_impl@bnet@@0VAllocator@3@A+0x8",
+"?FUN_14265f1b0@bnet@f4m_14265eef0@@YA?AVQueryString@12@PEBD@Z": "?BuildUrl@?A0x96e38446@bnet@@YA?AVUrl@2@PEBD@Z",
+"?bnet_BaseHttpRequest_AddBNETorBEAMKey@bnet@f4m_14265eef0@@YAXPEAVBaseHttpRequest@12@@Z": "?AddBNETorBEAMKey@BaseHttpRequest@bnet@@QEAAXXZ"
+}
+}

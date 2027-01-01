@@ -1,0 +1,44 @@
+{
+"1": {
+"??0BSOcclusionShape@f4m_141cbeef0@@QEAA@XZ": "??0BSOcclusionShape@@QEAA@XZ",
+"??0NiObject@f4m_141cbeef0@@IEAA@XZ": "??0NiObject@@IEAA@XZ",
+"??_7BSOcclusionShape@f4m_141cbeef0@@6B@": "??_7BSOcclusionShape@@6B@",
+"?BSOcclusionShape_CopyMembers@f4m_141cbee50@@YAXPEAUObject@1@PEAUObject2@1@@Z": "?CopyMembers@BSOcclusionShape@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z",
+"?BSOcclusionShape_CreateClone@f4m_141cbee40@@YAHPEBVBSOcclusionShape@1@@Z": "?CreateClone@BSOcclusionShape@@UEAAPEAVNiObject@@AEAVNiCloningProcess@@@Z",
+"?BSOcclusionShape_SetAdjustedViewPlanes@f4m_141cbfb00@@YAXPEAX0@Z": "?SetAdjustedViewPlanes@BSOcclusionShape@@SAXAEBVNiFrustumPlanes@@AEBVNiPoint3@@@Z",
+"?BSOcclusionShape_SetCullResult@f4m_141cbfcb0@@YAXPEAUUnknownRecord@1@H@Z": "?SetCullResult@BSOcclusionShape@@QEAAXW4BSMBCullResult@BSMultiBoundShape@@@Z",
+"?BSOcclusionShape_kAdjustedViewPlanes@f4m_141cbfb00@@3PAEA": "?kAdjustedViewPlanes@BSOcclusionShape@@1VNiFrustumPlanes@@A",
+"?BSOcclusionShape_kAdjustedViewPlanes@f4m_142af47f0@@3PAUPlane@1@A": "?kAdjustedViewPlanes@BSOcclusionShape@@1VNiFrustumPlanes@@A",
+"?BSOcclusionShape_ms_RTTI@f4m_141cbfca0@@3UNiRTTI@1@B": "?ms_RTTI@BSOcclusionShape@@2VNiRTTI@@B",
+"?BSOcclusionShape_ms_RTTI@f4m_142af4840@@3UTypeRegistration@1@A": "?ms_RTTI@BSOcclusionShape@@2VNiRTTI@@B",
+"?CopyToViewOffset@NiFrustumPlanes@f4m_141cbfb70@@QEBAXAEAV12@AEBVNiPoint3@@@Z": "?CopyToViewOffset@NiFrustumPlanes@@QEBAXAEAV1@AEBVNiPoint3@@@Z",
+"?DAT_146098c80@f4m_142af47f0@@3IA": "?kAdjustedViewPlanes@BSOcclusionShape@@1VNiFrustumPlanes@@A+0x60",
+"?DAT_146098c84@f4m_142af47f0@@3IA": "?kAdjustedViewPlanes@BSOcclusionShape@@1VNiFrustumPlanes@@A+0x64",
+"?GetRTTI@BSOcclusionShape@f4m_141cbfca0@@UEBAPEBUNiRTTI@2@XZ": "?GetRTTI@BSOcclusionShape@@UEBAPEBVNiRTTI@@XZ",
+"?NiFrustumPlanes_CopyToViewOffset@f4m_141cbfb00@@YAXPEAX00@Z": "?CopyToViewOffset@NiFrustumPlanes@@QEBAXAEAV1@AEBVNiPoint3@@@Z",
+"?NiMatrix3_IDENTITY@f4m_141cbeef0@@3VNiMatrix3@1@B": "?IDENTITY@NiMatrix3@@2V1@B",
+"?NiObject_ms_RTTI@f4m_142af4840@@3UTypeInfo@1@A": "?ms_RTTI@NiObject@@2VNiRTTI@@B",
+"?NiPlane_ctor@f4m_142af47f0@@YAPEAUPlane@1@PEAU21@@Z": "??0NiPlane@@QEAA@XZ",
+"?NiPoint3_ZERO@f4m_141cbeef0@@3VNiPoint3@@B": "?ZERO@NiPoint3@@2V1@B",
+"?NiRTTI_ctor@f4m_142af4840@@YAXPEAUTypeRegistration@1@PEBDPEAUTypeInfo@1@@Z": "??0NiRTTI@@QEAA@PEBDPEBV0@@Z",
+"?init_kAdjustedViewPlanes@f4m_142af47f0@@YAXXZ": "`dynamic initializer for 'BSOcclusionShape::kAdjustedViewPlanes''",
+"?init_ms_RTTI@f4m_142af4840@@YAXXZ": "`dynamic initializer for 'BSOcclusionShape::ms_RTTI''",
+"BSOcclusionShape_scalar_deleting_destructor": "??_EBSOcclusionShape@@UEAAPEAXI@Z",
+"DAT_142c4cc38": "??_7NiRefObject@@6B@",
+"DAT_1438cc980": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
+"DAT_1438cce00": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
+"MemoryManager_Deallocate": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
+"MemoryManager_UpdateInitState": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
+"NiRefObject_ms_uiObjects": "?ms_uiObjects@NiRefObject@@0IA"
+},
+"2": {
+"?TestLineSegment@BSOcclusionShape@f4m_141cbeff0@@SA_NAEAVNiPoint3@2@0AEBVNiPlane@2@11@Z": "?TestLineSegment@BSOcclusionShape@@SA_NAEAVNiPoint3@@0AEBVNiPlane@@11@Z"
+},
+"3": {
+"?TestLineSegmentAllPlanes@BSOcclusionShape@f4m_141cbf140@@SA_NAEAVNiPoint3@@0AEBVNiPlane@2@AEBVNiFrustumPlanes@2@@Z": "?TestLineSegmentAllPlanes@BSOcclusionShape@@SA_NAEAVNiPoint3@@0AEBVNiPlane@@AEBVNiFrustumPlanes@@@Z"
+},
+"4": {
+"?TestLineSegmentAllPlanes@BSOcclusionShape@f4m_141cbf290@@SA_NAEAVNiPoint3@@0AEBVNiPlane@2@AEBVNiFrustumPlanes@2@@Z": "?TestLineSegmentAllPlanes@BSOcclusionShape@@SA_NAEAVNiPoint3@@0AEBVNiPlane@@AEBVNiFrustumPlanes@@@Z",
+"?TestQuadVisible@BSOcclusionShape@f4m_141cbf290@@SA_NAEBVNiFrustumPlanes@2@PEAVNiPoint3@@PEA_N@Z": "?TestQuadVisible@BSOcclusionShape@@SA_NAEBVNiFrustumPlanes@@PEAVNiPoint3@@PEA_N@Z"
+}
+}

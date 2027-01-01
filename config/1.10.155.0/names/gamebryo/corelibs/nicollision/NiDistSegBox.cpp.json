@@ -1,0 +1,19 @@
+{
+"1": {
+"?Case00_f@BoxShape@f4m_141bfdc60@@QEAAXHHHPEAMPEBM00@Z": "Case00",
+"?Case0_f@f4m_141bfd9e0@@YAXAEBUBoxAxes@1@HHHQEAMQEBMAEAM3@Z": "Case0",
+"?Face@f4m_141bfd160@@YAXAEBUNiBox@1@HHHAEAVNiPoint3@@AEBV3@2AEAM3@Z": "Face"
+},
+"2": {
+"?Case000@f4m_141bfdd70@@YAXAEBVNiBox@1@AEAVNiPoint3@@AEAM@Z": "Case000",
+"?CaseNoZeros_f@Shape_141bfd8f0@f4m_141bfd8f0@@QEAAXPEBUVec3_141bfd8f0@2@0PEAX1@Z": "CaseNoZeros",
+"?Face_f@f4m_141bfd8f0@@YAXPEAUShape_141bfd8f0@1@IIIPEBUVec3_141bfd8f0@1@1PEAU31@PEAX3@Z": "Face"
+},
+"3": {
+"?Case000@f4m_141bfcb10@@YAXAEBVNiBox@1@AEAVNiPoint3@@AEAM@Z": "Case000",
+"?Case0@f4m_141bfcb10@@YAXAEBVNiBox@1@HHHAEAVNiPoint3@@AEBV3@AEAM3@Z": "Case0",
+"?Compute@NiSqrDistance@f4m_141bfcb10@@SAMAEBVNiPoint3@@AEBVNiBox@2@AEAM22@Z": "?Compute@NiSqrDistance@@SAMAEBVNiPoint3@@AEBVNiBox@@AEAM22@Z",
+"?Compute@NiSqrDistance@f4m_141bfcb10@@SAMAEBVNiSegment@2@AEBVNiBox@2@AEAM222@Z": "?Compute@NiSqrDistance@@SAMAEBVNiSegment@@AEBVNiBox@@AEAM222@Z",
+"?Face_f@f4m_141bfcb10@@YAXAEBVNiBox@1@HHHAEAVNiPoint3@@AEBV3@2AEAM3@Z": "Face"
+}
+}

@@ -1,0 +1,19 @@
+{
+"1": {
+"?BSGameStreamUtility_QInstance@f4m_14292d0e0@@YAPEAXXZ": "?QInstance@BSGameStreamUtility@@SAAEAV1@XZ",
+"?BSGameStreamUtility_dtor@f4m_14292d130@@YAXPEAXH@Z": "??1BSGameStreamUtility@@UEAA@XZ",
+"?BSGameStreamUtility_dtor@f4m_142c0bdd0@@YAXPEAX@Z": "??1BSGameStreamUtility@@UEAA@XZ",
+"?BSGameStreamUtility_scalar_deleting_destructor@f4m_14292d130@@YAPEAXPEAXH@Z": "??_EBSGameStreamUtility@@UEAAPEAXI@Z",
+"?DAT_1430a2120@f4m_14292d0e0@@3PAEA": "??_7BSGameStreamUtility@@6B@",
+"?DAT_1438cc980@f4m_14292d130@@3PAEA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
+"?DAT_1438cce00@f4m_14292d130@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
+"?DAT_146734380@f4m_14292d0e0@@3HA": "$S1",
+"?MemoryManager_Deallocate@f4m_14292d130@@YAXPEAX0H@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
+"?MemoryManager_UpdateInitState@f4m_14292d130@@YAXPEAX0@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
+"?QInstance_2_destroy_gameStreamUtilityS@f4m_14292d0e0@@YAXXZ": "`BSGameStreamUtility::QInstance'::`2'::`dynamic atexit destructor for 'gameStreamUtilityS''",
+"?QInstance_2_destroy_gameStreamUtilityS@f4m_142c0bdd0@@YAXXZ": "`BSGameStreamUtility::QInstance'::`2'::`dynamic atexit destructor for 'gameStreamUtilityS''",
+"?atexit_f@f4m_14292d0e0@@YAPEAXP6AXXZ@Z": "atexit",
+"?gameStreamUtilityS_f@f4m_14292d0e0@@3PEAXEA": "gameStreamUtilityS",
+"?gameStreamUtilityS_f@f4m_142c0bdd0@@3DA": "gameStreamUtilityS"
+}
+}

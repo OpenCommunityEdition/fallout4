@@ -1,0 +1,10 @@
+{
+"1": {
+"?hclConstraintStiffnessModelUtil_setStiffnessModel@f4m_141dd9c90@@YAXPEAUEffectParams_141dd9c90@1@HMM@Z": "?setStiffnessModel@hclConstraintStiffnessModelUtil@@SAXPEAVhclSimClothInstance@@W4Type@1@MM@Z",
+"?hclConstraintStiffnessModelUtil_setStiffnessModel@f4m_141dd9cd0@@YAXPEAUEffectParams_141dd9c90@1@HMM@Z": "?setStiffnessModel@hclConstraintStiffnessModelUtil@@SAXPEAVhclSimClothInstance@@W4Type@1@MM@Z",
+"?hclConstraintStiffnessModelUtil_setStiffnessModel_2@Group_141dd9cd0@f4m_141dd9cd0@@QEAAXHMM@Z": "?setStiffnessModel@hclConstraintStiffnessModelUtil@@SAXPEAVhclClothInstance@@W4Type@1@MM@Z"
+},
+"2": {
+"?getStiffness@hclConstraintStiffnessModelUtil@f4m_141dd9bb0@@SAMPEBVhclConstraintSet@2@W4Type@12@HHMM@Z": "?getStiffness@hclConstraintStiffnessModelUtil@@SAMPEBVhclConstraintSet@@W4Type@1@HHMM@Z"
+}
+}

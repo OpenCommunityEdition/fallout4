@@ -1,0 +1,53 @@
+{
+"1": {
+"??$hkArrayUtil_destruct@V?$hkRefPtr@VhkReferencedObject@f4m_141f93f10@@@f4m_141f93f10@@@hkArrayUtil@f4m_141f93f10@@SAXPEAV?$hkRefPtr@VhkReferencedObject@f4m_141f93f10@@@1@H@Z": "??$destruct@V?$hkRefPtr@VhknpPhysicsSystemData@@@@@hkArrayUtil@@SAXPEAV?$hkRefPtr@VhknpPhysicsSystemData@@@@HU?$TraitBool@$0A@@hkTrait@@@Z",
+"??1?$hkArray@V?$hkRefPtr@VhknpPhysicsSystemData@f4m_141f94020@@@f4m_141f94020@@UhkContainerHeapAllocator@2@@f4m_141f94020@@QEAA@XZ": "??1?$hkArray@V?$hkRefPtr@VhknpPhysicsSystemData@@@@UhkContainerHeapAllocator@@@@QEAA@XZ",
+"?DAT_142e91ec0@f4m_141f93ff0@@3PAEA": "??_7hknpRefWorldCinfo@@6B@",
+"?DAT_142ea99c8@f4m_141f93850@@3PAEA": "??_7hknpPhysicsSceneData@@6B@",
+"?_clearAndDeallocate@hkArrayBase_141f94280@f4m_141f94280@@QEAAXAEAUhkMemoryAllocator_141f94280@2@@Z": "?_clearAndDeallocate@?$hkArrayBase@V?$hkRefPtr@VhknpPhysicsSystemData@@@@@@QEAAXAEAVhkMemoryAllocator@@@Z",
+"?_reserveMore@hkArrayUtil@f4m_141f94530@@SAXAEAVhkMemoryAllocator@2@PEAXH@Z": "?_reserveMore@hkArrayUtil@@SAXAEAVhkMemoryAllocator@@PEAXH@Z",
+"?accessBodyCinfo@hknpPhysicsSceneData@f4m_141f93c70@@QEAAPEAUhknpBodyCinfo@2@UhknpBodyId@2@@Z": "?accessBodyCinfo@hknpPhysicsSceneData@@QEAAPEAUhknpBodyCinfo@@UhknpBodyId@@@Z",
+"?clear@hkArrayBase_141f943b0@f4m_141f943b0@@QEAAXXZ": "?clear@?$hkArrayBase@V?$hkRefPtr@VhknpPhysicsSystemData@@@@@@QEAAXXZ",
+"?clearAndDeallocate@?$hkArray@V?$hkRefPtr@VhknpPhysicsSystemData@f4m_141f94460@@@f4m_141f94460@@UhkContainerHeapAllocator@2@@f4m_141f94460@@QEAAXXZ": "?clearAndDeallocate@?$hkArray@V?$hkRefPtr@VhknpPhysicsSystemData@@@@UhkContainerHeapAllocator@@@@QEAAXXZ",
+"?getBodyCinfo@hknpPhysicsSceneData@f4m_141f93c70@@QEBAPEBUhknpBodyCinfo@2@UhknpBodyId@2@@Z": "?getBodyCinfo@hknpPhysicsSceneData@@QEBAPEBUhknpBodyCinfo@@UhknpBodyId@@@Z",
+"?hkArrayBase_expandOne@f4m_141f94350@@YAPEAUEntry@1@PEAUArray@1@PEAX@Z": "?_expandOne@?$hkArrayBase@V?$hkRefPtr@VhknpPhysicsSystemData@@@@@@QEAAAEAV?$hkRefPtr@VhknpPhysicsSystemData@@@@AEAVhkMemoryAllocator@@@Z",
+"?hkArrayUtil_reserveMore@f4m_141f94350@@YAXPEAX0H@Z": "?_reserveMore@hkArrayUtil@@SAXAEAVhkMemoryAllocator@@PEAXH@Z",
+"?hkArray_expandOne@?$hkArray@VhkDataObject@f4m_141f94530@@UhkContainerHeapAllocator@2@@f4m_141f94530@@QEAAAEAVhkDataObject@2@XZ": "?expandOne@?$hkArray@V?$hkRefPtr@VhknpPhysicsSystemData@@@@UhkContainerHeapAllocator@@@@QEAAAEAV?$hkRefPtr@VhknpPhysicsSystemData@@@@XZ",
+"?hkContainerHeapAllocator_s_alloc@f4m_141f94020@@3VhkMemoryAllocator@1@A": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
+"?hkContainerHeapAllocator_s_alloc@f4m_141f94460@@3VhkMemoryAllocator@1@A": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
+"?hkContainerHeapAllocator_s_alloc@f4m_141f94530@@3VhkMemoryAllocator@1@A": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
+"?hkMemoryRouter_s_memoryRouter@f4m_141f94100@@3IA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
+"?hkMemoryRouter_s_memoryRouter@f4m_141f94140@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
+"?hkString_strCmp@f4m_141f93af0@@YAH_KPEAX@Z": "?strCmp@hkString@@YAHPEBD0@Z",
+"?hknpPhysicsSceneData_ctor@f4m_141f93850@@YAPEAUObject@1@PEAU21@@Z": "??0hknpPhysicsSceneData@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
+"?hknpPhysicsSceneData_getBodyCinfo@f4m_141f93c30@@YAPEAXPEAXH@Z": "?getBodyCinfo@hknpPhysicsSceneData@@QEBAPEBUhknpBodyCinfo@@UhknpBodyId@@@Z",
+"?hknpPhysicsSceneData_getBodySystem@f4m_141f93c30@@YAPEAUContainer_141f93c30@1@PEAXPEAH@Z": "?getBodySystem@hknpPhysicsSceneData@@QEBAPEBVhknpPhysicsSystemData@@AEAUhknpBodyId@@@Z",
+"?hknpPhysicsSceneData_getBodySystem@f4m_141f93e60@@YAPEAUSegment_141f93e60@1@PEAUSegmentList_141f93e60@1@PEAH@Z": "?getBodySystem@hknpPhysicsSceneData@@QEBAPEBVhknpPhysicsSystemData@@AEAUhknpBodyId@@@Z",
+"?hknpPhysicsSceneData_getSystemByName@f4m_141f93af0@@YAPEAUItem_141f93af0@1@PEAUContainer_141f93af0@1@PEAX@Z": "?getSystemByName@hknpPhysicsSceneData@@QEAAPEAVhknpPhysicsSystemData@@PEBD@Z",
+"?hknpPhysicsSceneData_op_delete@f4m_141f94140@@YAXPEAUGameObject@1@_K@Z": "??3hknpPhysicsSceneData@@SAXPEAX_K@Z",
+"?hknpRefWorldCinfo_ctor@f4m_141f93ff0@@YAPEAXPEAUObject@1@@Z": "??0hknpRefWorldCinfo@@QEAA@XZ",
+"?hknpRefWorldCinfo_op_new@f4m_141f94100@@YAX_K@Z": "??2hknpRefWorldCinfo@@SAPEAX_K@Z",
+"?hknpWorldCinfo_ctor@f4m_141f93ff0@@YAXPEAX@Z": "??0hknpWorldCinfo@@QEAA@XZ",
+"?target_141f941b0@f4m_141f941b0@@YAPEAUhkRefPtr_141f941b0@1@PEAU21@@Z": "??_G?$hkRefPtr@VhknpPhysicsSystemData@@@@QEAAPEAXI@Z",
+"?target_141f94220@f4m_141f94220@@YAPEAUhkObj@1@PEAU21@I@Z": "??_EhknpPhysicsSceneData@@UEAAPEAXI@Z",
+"?tryRemoveShape@hknpPhysicsSceneData@f4m_141f93c90@@QEAAXPEBVhknpShape@2@@Z": "?tryRemoveShape@hknpPhysicsSceneData@@QEAAXPEBVhknpShape@@@Z",
+"hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
+"hknpPhysicsSceneData_dtor": "??1hknpPhysicsSceneData@@UEAA@XZ"
+},
+"2": {
+"??1hknpPhysicsSceneData@f4m_141f93870@@UEAA@XZ": "??1hknpPhysicsSceneData@@UEAA@XZ",
+"??_7hkBaseObject@f4m_141f93870@@6B@": "??_7hkBaseObject@@6B@",
+"??_7hknpPhysicsSceneData@f4m_141f93870@@6B@": "??_7hknpPhysicsSceneData@@6B@",
+"?findBodyByName@hknpPhysicsSystemData@f4m_141f93b90@@QEBA?AUhknpBodyId@2@PEBD@Z": "?findBodyByName@hknpPhysicsSystemData@@QEBA?AUhknpBodyId@@PEBD@Z",
+"?getBodyByName@hknpPhysicsSceneData@f4m_141f93b90@@QEBA?AUhknpBodyId@2@VhkStringPtr@@@Z": "?getBodyByName@hknpPhysicsSceneData@@QEBA?AUhknpBodyId@@VhkStringPtr@@@Z",
+"?hkContainerHeapAllocator_s_alloc@f4m_141f93870@@3VhkMemoryAllocator@1@A": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A"
+},
+"3": {
+"??0hknpPhysicsSystemData@f4m_141f93990@@QEAA@XZ": "??0hknpPhysicsSystemData@@QEAA@XZ",
+"??0hknpWorldCinfo@f4m_141f93990@@QEAA@XZ": "??0hknpWorldCinfo@@QEAA@XZ",
+"??_7hknpRefWorldCinfo@f4m_141f93990@@6B@": "??_7hknpRefWorldCinfo@@6B@",
+"?addWorld@hknpPhysicsSceneData@f4m_141f93990@@QEAAXPEBVhknpWorld@2@@Z": "?addWorld@hknpPhysicsSceneData@@QEAAXPEBVhknpWorld@@@Z",
+"?addWorld@hknpPhysicsSystemData@f4m_141f93990@@QEAAXPEBVhknpWorld@2@UhknpCollisionFlags@2@@Z": "?addWorld@hknpPhysicsSystemData@@QEAAXPEBVhknpWorld@@UhknpCollisionFlags@@@Z",
+"?getCinfo@hknpWorld@f4m_141f93990@@QEBAXAEAUhknpWorldCinfo@2@@Z": "?getCinfo@hknpWorld@@QEBAXAEAUhknpWorldCinfo@@@Z"
+}
+}

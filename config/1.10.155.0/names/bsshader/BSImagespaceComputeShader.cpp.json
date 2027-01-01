@@ -1,0 +1,23 @@
+{
+"1": {
+"?BSImagespaceComputeShader_ScalarDeletingDestructor@f4m_1428d9200@@YAPEAUBSImagespaceComputeShader@1@PEAU21@I@Z": "??_EBSImagespaceComputeShader@@UEAAPEAXI@Z",
+"?BSImagespaceComputeShader_ctor@f4m_1428d9170@@YAPEAUObject@1@PEAU21@@Z": "??0BSImagespaceComputeShader@@QEAA@PEBD@Z",
+"?BSImagespaceComputeShader_dtor@f4m_1428d91c0@@YAXPEAUObject@1@@Z": "??1BSImagespaceComputeShader@@UEAA@XZ",
+"?BSImagespaceShader_ctor@f4m_1428d9170@@YAXPEAUObject@1@@Z": "??0BSImagespaceShader@@QEAA@PEBD@Z",
+"?BSImagespaceShader_dtor@f4m_1428d91c0@@YAXPEAUObject@1@@Z": "??1BSImagespaceShader@@UEAA@XZ",
+"?BSImagespaceShader_dtor@f4m_1428d9200@@YAXPEAX@Z": "??1BSImagespaceShader@@UEAA@XZ",
+"?DAT_14309e418@f4m_1428d9170@@3PAPEAXA": "??_7BSImagespaceComputeShader@@6BNiRefObject@@@",
+"?DAT_14309e418@f4m_1428d91c0@@3PAPEAXA": "??_7BSImagespaceComputeShader@@6BNiRefObject@@@",
+"?DAT_14309e418@f4m_1428d9200@@3QBQEBXB": "??_7BSImagespaceComputeShader@@6BNiRefObject@@@",
+"?DAT_14309e4b0@f4m_1428d9170@@3PAPEAXA": "??_7BSImagespaceComputeShader@@6BBSReloadShaderI@@@",
+"?DAT_14309e4b0@f4m_1428d91c0@@3PAPEAXA": "??_7BSImagespaceComputeShader@@6BBSReloadShaderI@@@",
+"?DAT_14309e4b0@f4m_1428d9200@@3QBQEBXB": "??_7BSImagespaceComputeShader@@6BBSReloadShaderI@@@",
+"?DAT_14309e4c8@f4m_1428d9170@@3PAPEAXA": "??_7BSImagespaceComputeShader@@6B@",
+"?DAT_14309e4c8@f4m_1428d91c0@@3PAPEAXA": "??_7BSImagespaceComputeShader@@6B@",
+"?DAT_14309e4c8@f4m_1428d9200@@3QBQEBXB": "??_7BSImagespaceComputeShader@@6B@",
+"?DAT_1438cc980@f4m_1428d9200@@3PADA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
+"?DAT_1438cce00@f4m_1428d9200@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
+"?MemoryManager_Deallocate@f4m_1428d9200@@YAXPEAX0H@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
+"?MemoryManager_UpdateInitState@f4m_1428d9200@@YAXPEAXPEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z"
+}
+}

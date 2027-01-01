@@ -1,0 +1,14 @@
+{
+"1": {
+"??0?$FixedPool@$0CIAAA@$02@_impl@bnet@f4m_1426dab20@@QEAA@AEBVAllocator@23@@Z": "??0?$FixedPool@$0CIAAA@$02@_impl@bnet@@QEAA@AEBVAllocator@2@@Z",
+"??_7?$FixedPool@$0CIAAA@$02@_impl@bnet@f4m_1426dab20@@6B@": "??_7?$FixedPool@$0CIAAA@$02@_impl@bnet@@6B@",
+"?DAT_14304b718@f4m_1426daba0@@3PEAXEA": "??_7IPool@_impl@bnet@@6B@",
+"?FUN_1426dab90@f4m_1426daba0@@YAPEAUUnkObject@1@PEAU21@E@Z": "??_G?$FixedPool@$0CIAAA@$02@_impl@bnet@@UEAAPEAXI@Z",
+"?bnet_Allocator_ctor@f4m_1426dab20@@YAXPEAXAEBVAllocator@bnet@1@@Z": "??0Allocator@bnet@@QEAA@AEBV01@@Z",
+"?impl_FixedPool_Allocate@f4m_1426dabd0@@YAPEAXPEAUPool_1426dabd0@1@@Z": "?Allocate@?$FixedPool@$0CIAAA@$02@_impl@bnet@@UEAAPEAEXZ",
+"?impl_FixedPool_Deallocate@f4m_1426dac20@@YAXPEAUPool_1426dac20@1@PEAD@Z": "?Deallocate@?$FixedPool@$0CIAAA@$02@_impl@bnet@@UEAAXPEAX@Z",
+"?impl_FixedPool_GetElementSize@f4m_1426dac70@@YAHXZ": "?GetElementSize@?$FixedPool@$0CIAAA@$02@_impl@bnet@@UEBA_KXZ",
+"?impl_FixedPool_Increment@f4m_1426dac80@@YAXPEAXPEAH@Z": "?Increment@?$FixedPool@$0CIAAA@$02@_impl@bnet@@AEAAXAEAH@Z",
+"?op_delete@f4m_1426daba0@@YAXPEAX@Z": "??3@YAXPEAX@Z"
+}
+}

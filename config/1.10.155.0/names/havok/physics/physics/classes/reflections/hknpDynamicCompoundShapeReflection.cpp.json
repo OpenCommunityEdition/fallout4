@@ -1,0 +1,25 @@
+{
+"1": {
+"??0hknpDynamicCompoundShape@f4m_1418916e0@@QEAA@VhkFinishLoadedObjectFlag@1@@Z": "??0hknpDynamicCompoundShape@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
+"?DAT_145b07238@f4m_142ae2130@@3PEBDEB": "?hknpDynamicCompoundShapeTypeInfo@@3VhkTypeInfo@@B+0x8",
+"?DAT_145b07240@f4m_142ae2130@@3P6AXXZEA": "?hknpDynamicCompoundShapeTypeInfo@@3VhkTypeInfo@@B+0x10",
+"?DAT_145b07248@f4m_142ae2130@@3P6AXXZEA": "?hknpDynamicCompoundShapeTypeInfo@@3VhkTypeInfo@@B+0x18",
+"?DAT_145b07250@f4m_142ae2130@@3PEAXEA": "?hknpDynamicCompoundShapeTypeInfo@@3VhkTypeInfo@@B+0x20",
+"?DAT_145b07258@f4m_142ae2130@@3_KA": "?hknpDynamicCompoundShapeTypeInfo@@3VhkTypeInfo@@B+0x28",
+"?cleanupLoadedObjecthknpDynamicCompoundShape_f@f4m_1418916d0@@YAXPEAUObject@1@@Z": "cleanupLoadedObjecthknpDynamicCompoundShape",
+"?cleanupLoadedObjecthknpDynamicCompoundShape_f@f4m_142ae2130@@YAXXZ": "cleanupLoadedObjecthknpDynamicCompoundShape",
+"?finishLoadedObjecthknpDynamicCompoundShape_f@f4m_1418916b0@@YAXPEAX@Z": "finishLoadedObjecthknpDynamicCompoundShape",
+"?finishLoadedObjecthknpDynamicCompoundShape_f@f4m_142ae2130@@YAXXZ": "finishLoadedObjecthknpDynamicCompoundShape",
+"?getVtablehknpDynamicCompoundShape@f4m_1418916e0@@YAPEAXXZ": "getVtablehknpDynamicCompoundShape",
+"?getVtablehknpDynamicCompoundShape_f@f4m_142ae2130@@YAPEAXXZ": "getVtablehknpDynamicCompoundShape",
+"?hkClass_ctor@f4m_142ae20c0@@YAPEAUHkClass@1@PEAU21@PEBDPEBU21@HPEBUHkClassInterface@1@HPEBUHkClassEnum@1@HPEBUHkClassMember@1@HPEBXPEBUHkCustomAttributes@1@IH@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
+"?hknpCompoundShapeClass@f4m_142ae20c0@@3UHkClass@1@A": "?hknpCompoundShapeClass@@3VhkClass@@B",
+"?hknpDynamicCompoundShapeClass_f@f4m_142ae20c0@@3UHkClass@1@A": "?hknpDynamicCompoundShapeClass@@3VhkClass@@B",
+"?hknpDynamicCompoundShapeTypeInfo_f@f4m_142ae2130@@3PEBDEB": "?hknpDynamicCompoundShapeTypeInfo@@3VhkTypeInfo@@B",
+"?hknpDynamicCompoundShape_Attributes@f4m_142ae20c0@@3UHkCustomAttributes@1@B": "hknpDynamicCompoundShape_Attributes",
+"?hknpDynamicCompoundShape_Members@f4m_142ae20c0@@3UHkClassMember@1@B": "?Members@hknpDynamicCompoundShape@@2QBUhkInternalClassMember@@B",
+"?hknpDynamicCompoundShape_ctor@f4m_1418916b0@@YAXPEAX@Z": "??0hknpDynamicCompoundShape@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
+"?init_hknpDynamicCompoundShapeClass@f4m_142ae20c0@@YAXXZ": "`dynamic initializer for 'hknpDynamicCompoundShapeClass''",
+"?init_hknpDynamicCompoundShapeTypeInfo@f4m_142ae2130@@YAXXZ": "`dynamic initializer for 'hknpDynamicCompoundShapeTypeInfo''"
+}
+}

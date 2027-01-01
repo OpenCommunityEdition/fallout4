@@ -1,0 +1,27 @@
+{
+"1": {
+"?BSDecomposeVectorModifierClass_Members@f4m_142b06ab0@@3PAEA": "BSDecomposeVectorModifierClass_Members",
+"?BSDecomposeVectorModifierClass_f@f4m_142b06ab0@@3PAEA": "?BSDecomposeVectorModifierClass@@3VhkClass@@B",
+"?BSDecomposeVectorModifierTypeInfo_f@f4m_142b06b20@@3PEBXEB": "?BSDecomposeVectorModifierTypeInfo@@3VhkTypeInfo@@B",
+"?BSDecomposeVectorModifier_Default@f4m_142b06ab0@@3PAEA": "BSDecomposeVectorModifier_Default",
+"?BSDecomposeVectorModifier_ctor@f4m_141df0fd0@@YAXPEAX@Z": "??0BSDecomposeVectorModifier@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
+"?BSDecomposeVectorModifier_ctor@f4m_141df1000@@YAXPEAUResult@1@H@Z": "??0BSDecomposeVectorModifier@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
+"?DAT_142e75618@f4m_142b06b20@@3PADA": "??_C@_0BK@CAKHPKOH@BSDecomposeVectorModifier?$AA@",
+"?DAT_142e75638@f4m_142b06b20@@3PADA": "??_C@_0BL@EHFEFLIN@?$CBBSDecomposeVectorModifier?$AA@",
+"?DAT_14656e058@f4m_142b06b20@@3PEBXEB": "?BSDecomposeVectorModifierTypeInfo@@3VhkTypeInfo@@B+0x8",
+"?DAT_14656e060@f4m_142b06b20@@3P6AXXZEA": "?BSDecomposeVectorModifierTypeInfo@@3VhkTypeInfo@@B+0x10",
+"?DAT_14656e068@f4m_142b06b20@@3P6AXXZEA": "?BSDecomposeVectorModifierTypeInfo@@3VhkTypeInfo@@B+0x18",
+"?DAT_14656e070@f4m_142b06b20@@3PEAXEA": "?BSDecomposeVectorModifierTypeInfo@@3VhkTypeInfo@@B+0x20",
+"?DAT_14656e078@f4m_142b06b20@@3_KA": "?BSDecomposeVectorModifierTypeInfo@@3VhkTypeInfo@@B+0x28",
+"?cleanupLoadedObjectBSDecomposeVectorModifier_f@f4m_141df0ff0@@YAXPEAUObject@1@@Z": "cleanupLoadedObjectBSDecomposeVectorModifier",
+"?cleanupLoadedObjectBSDecomposeVectorModifier_f@f4m_142b06b20@@YAXXZ": "cleanupLoadedObjectBSDecomposeVectorModifier",
+"?finishLoadedObjectBSDecomposeVectorModifier_f@f4m_141df0fd0@@YAXPEAX@Z": "finishLoadedObjectBSDecomposeVectorModifier",
+"?finishLoadedObjectBSDecomposeVectorModifier_f@f4m_142b06b20@@YAXXZ": "finishLoadedObjectBSDecomposeVectorModifier",
+"?getVtableBSDecomposeVectorModifier_f@f4m_141df1000@@YAPEAXXZ": "getVtableBSDecomposeVectorModifier",
+"?getVtableBSDecomposeVectorModifier_f@f4m_142b06b20@@YAPEAXXZ": "getVtableBSDecomposeVectorModifier",
+"?hkClass_ctor@f4m_142b06ab0@@YAXPEAXPEBD0I_JH2H0I02HH@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
+"?hkbModifierClass@f4m_142b06ab0@@3PAEA": "?hkbModifierClass@@3VhkClass@@B",
+"?init_BSDecomposeVectorModifierClass@f4m_142b06ab0@@YAXXZ": "`dynamic initializer for 'BSDecomposeVectorModifierClass''",
+"?init_BSDecomposeVectorModifierTypeInfo@f4m_142b06b20@@YAXXZ": "`dynamic initializer for 'BSDecomposeVectorModifierTypeInfo''"
+}
+}

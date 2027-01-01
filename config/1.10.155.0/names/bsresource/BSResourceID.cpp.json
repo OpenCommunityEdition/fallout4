@@ -1,0 +1,20 @@
+{
+"1": {
+"??0FileID@BSResource@f4m_141b6efc0@@QEAA@PEBD@Z": "??0FileID@BSResource@@QEAA@PEBD@Z",
+"??0ID@BSResource@f4m_141b6f0e0@@QEAA@PEBD@Z": "??0ID@BSResource@@QEAA@PEIBD@Z",
+"?BSCRC32_GenerateCRC@f4m_141b6f110@@YAXPEAIPEBDIPEAUStringPool@1@I@Z": "?GenerateCRC@BSCRC32@@YAIAEAIPEIBD_K1I@Z",
+"?BSCRC32_GenerateCRC@f4m_141b6f1e0@@YAIAEAIPEIBD_K1I@Z": "?GenerateCRC@BSCRC32@@YAIAEAIPEIBD_K1I@Z",
+"?BSCRC32_GenerateCRC@f4m_141b6f360@@YAPEAXPEAX000I@Z": "?GenerateCRC@BSCRC32@@YAIAEAIPEIBD_K1I@Z",
+"?BSCRC32_GenerateCRC_2@f4m_141b6f360@@YAPEAXPEAX000@Z": "?GenerateCRC@BSCRC32@@YAIAEAIPEIBD_K1@Z",
+"?BSResource_FileID_ctor@IntPair_141b6efb0@f4m_141b6efb0@@QEAAPEAU12@HH@Z": "??0FileID@BSResource@@QEAA@II@Z",
+"?BSResource_FileID_ctor_2@f4m_141b6f110@@YAPEAUPathKey@1@PEAU21@PEBD@Z": "??0FileID@BSResource@@QEAA@PEBD@Z",
+"?BSResource_ID_GenerateFromPath@f4m_141b6f1e0@@YAXAEAUID@1@PEIBD@Z": "?GenerateFromPath@ID@BSResource@@CAXAEAU12@PEIBD@Z",
+"?BSResource_ID_ctor@PathEntry@f4m_141b6f110@@QEAAPEAU12@PEBD0@Z": "??0ID@BSResource@@QEAA@PEIBD0@Z",
+"?BSResource_RemapTable_ctor@f4m_141b6ef50@@YAPEADPEAD@Z": "??0RemapTable@BSResource@@QEAA@XZ",
+"?BSTSingletonImplicit_QInstance@f4m_141b6f110@@YAPEAUStringPool@1@XZ": "?QInstance@?$BSTSingletonImplicit@VRemapTable@BSResource@@@@SAAEAVRemapTable@BSResource@@XZ",
+"?BSTSingletonImplicit_QInstance@f4m_141b6f1e0@@YAPEBDXZ": "?QInstance@?$BSTSingletonImplicit@VRemapTable@BSResource@@@@SAAEAVRemapTable@BSResource@@XZ",
+"?GetCRCTable@BSCRC32@f4m_141b6efc0@@YAXAEAPEIBI@Z": "?GetCRCTable@BSCRC32@@YAXAEAPEIBI@Z",
+"?QInstance@?$BSTSingletonImplicit@VRemapTable@BSResource@f4m_141b6efc0@@@f4m_141b6efc0@@SAAEAVRemapTable@BSResource@2@XZ": "?QInstance@?$BSTSingletonImplicit@VRemapTable@BSResource@@@@SAAEAVRemapTable@BSResource@@XZ",
+"BSResource_ID_GenerateFromPath": "?GenerateFromPath@ID@BSResource@@CAXAEAU12@PEIBD@Z"
+}
+}

@@ -1,0 +1,28 @@
+{
+"1": {
+"??$CopyTo@VBSPathingAvoidNode@f4m_142519b10@@VBSTArrayHeapAllocator@@@?$BSTArray@VBSPathingAvoidNode@f4m_142519b10@@VBSTArrayHeapAllocator@@@f4m_142519b10@@QEBA_NAEAV01@@Z": "??$CopyTo@VBSPathingAvoidNode@@VBSTArrayHeapAllocator@@@?$BSTArray@VBSPathingAvoidNode@@VBSTArrayHeapAllocator@@@@QEBA_NAEAV0@@Z",
+"?Add@?$BSTArray@VBSPathingAvoidNode@f4m_142519b10@@VBSTArrayHeapAllocator@@@f4m_142519b10@@QEAAIAEBVBSPathingAvoidNode@2@@Z": "?Add@?$BSTArray@VBSPathingAvoidNode@@VBSTArrayHeapAllocator@@@@QEAAIAEBVBSPathingAvoidNode@@@Z",
+"?BSPathingAvoidNode_Write@f4m_142519600@@YAXPEAUValueSource@1@PEAUValueSink@1@@Z": "?Write@BSPathingAvoidNode@@QEBAXAEAVBSPathingStreamWrite@@@Z",
+"?BSPathingStreamRead_ReadEnum@f4m_142519d00@@YAPEAXPEAUSource142519d00@1@PEAI@Z": "??$ReadEnum@W4AVOID_NODE_TYPE@BSPathingAvoidNode@@@BSPathingStreamRead@@QEAA_NAEAW4AVOID_NODE_TYPE@BSPathingAvoidNode@@@Z",
+"?GetCostForPoint@BSPathingAvoidNode@f4m_142519750@@QEBAMAEBVNiPoint3@@@Z": "?GetCostForPoint@BSPathingAvoidNode@@QEBAMAEBVNiPoint3@@@Z",
+"?GetCostForPoint@BSPathingAvoidNodeArray@f4m_142519750@@QEBAMAEBVNiPoint3@@@Z": "?GetCostForPoint@BSPathingAvoidNodeArray@@QEBAMAEBVNiPoint3@@@Z",
+"?Read@BSPathingAvoidNode@f4m_1425196a0@@QEAAXAEAVBSPathingStreamRead@2@@Z": "?Read@BSPathingAvoidNode@@QEAAXAEAVBSPathingStreamRead@@@Z",
+"?SetSize@?$BSTArray@VBSPathingAvoidNode@f4m_142519b10@@VBSTArrayHeapAllocator@@@f4m_142519b10@@QEAA_NI@Z": "?SetSize@?$BSTArray@VBSPathingAvoidNode@@VBSTArrayHeapAllocator@@@@QEAA_NI@Z"
+},
+"2": {
+"?GetCostForPoint@BSPathingAvoidNode@f4m_1425193f0@@QEBAMAEBVNiPoint3@@@Z": "?GetCostForPoint@BSPathingAvoidNode@@QEBAMAEBVNiPoint3@@@Z"
+},
+"3": {
+"?ComputeCenter@BSPathingAvoidNodeArray@f4m_1425197c0@@QEBAMAEBVNiPoint3@@AEAV3@@Z": "?ComputeCenter@BSPathingAvoidNodeArray@@QEBAMAEBVNiPoint3@@AEAV2@@Z"
+},
+"4": {
+"?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
+"?BSPathingAvoidNodeArray_Clone@f4m_142519a90@@YAPEAUChildList@1@PEAUChildOwner@1@@Z": "?Clone@BSPathingAvoidNodeArray@@QEBAPEAV1@XZ",
+"?BSTArrayBase_ctor@f4m_142519a90@@YAXPEAX@Z": "??0BSTArrayBase@@QEAA@XZ",
+"?BSTArrayHeapAllocator_ctor@f4m_142519a90@@YAXPEAUChildList@1@@Z": "??0BSTArrayHeapAllocator@@QEAA@XZ",
+"?BSTArray_CopyTo@f4m_142519a90@@YAXPEAUChildOwner@1@PEAUChildList@1@@Z": "??$CopyTo@VBSPathingAvoidNode@@VBSTArrayHeapAllocator@@@?$BSTArray@VBSPathingAvoidNode@@VBSTArrayHeapAllocator@@@@QEBA_NAEAV0@@Z",
+"?DAT_1438cc980@f4m_142519a90@@3VMemoryManager@@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
+"?DAT_1438cce00@f4m_142519a90@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
+"?MemoryManager_UpdateInitState@f4m_142519a90@@YAXPEAVMemoryManager@@PEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z"
+}
+}

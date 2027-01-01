@@ -1,0 +1,7 @@
+{
+"1": {
+"?findBestProjection@hkcdConvexPenetrationUtil@f4m_141946f80@@QEAA?AVhkSimdFloat32@2@AEBVhkVector4f@2@0AEAUVertex@hkcdWingedEdge@2@@Z": "?findBestProjection@hkcdConvexPenetrationUtil@@QEAA?AVhkSimdFloat32@@AEBVhkVector4f@@0AEAUVertex@hkcdWingedEdge@@@Z",
+"?getPointForSimplex@hkcdConvexPenetrationUtil@f4m_141946f80@@QEAAXAEBVhkVector4f@2@PEIAUVertex@hkcdWingedEdge@2@@Z": "?getPointForSimplex@hkcdConvexPenetrationUtil@@QEAAXAEBVhkVector4f@@PEIAUVertex@hkcdWingedEdge@@@Z",
+"?hkcdConvexPenetrationUtil_getPointForSimplex@f4m_141946f00@@YAXPEAUhkcdConvexPenetrationUtil@1@AEBUhkVector4f@1@PEAUVertex@hkcdWingedEdge@1@@Z": "?getPointForSimplex@hkcdConvexPenetrationUtil@@QEAAXAEBVhkVector4f@@PEIAUVertex@hkcdWingedEdge@@@Z"
+}
+}

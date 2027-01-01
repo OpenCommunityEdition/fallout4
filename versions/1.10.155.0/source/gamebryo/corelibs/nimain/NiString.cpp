@@ -1,0 +1,3377 @@
+#include "f4_common.h"
+#include <float.h>
+#include <string.h>
+#include "BSTArray.h"
+#include "BSSpinLock.h"
+#include <intrin.h>
+#include <windows.h>
+#include <stdarg.h>
+#include <stdint.h>
+#include <stdlib.h>
+#include "NiPoint3.h"
+#include <stdio.h>
+#include <wchar.h>
+#include <math.h>
+
+// @f4 0x142972310
+// NiString::NiString   nistring.cpp:307
+namespace f4m_142972320 {
+struct Holder_142972320 {
+    char* text;
+};
+char* NiString_Allocate(void* source);
+
+// Takes an empty text buffer from NiString_Allocate, storing its length in the header 8 bytes before it.
+Holder_142972320* NiString_ctor(Holder_142972320* holder, void* source)
+{
+    holder->text = NiString_Allocate(source);
+    *holder->text = 0;
+    char* text = holder->text;
+    if (text) {
+        *reinterpret_cast<size_t*>(text - 8) = strlen(text);
+    }
+    return holder;
+}
+}   // namespace f4m_142972320
+
+// @f4 0x142972350
+// NiString::NiString   nistring.cpp:315
+namespace f4m_142972360 {
+struct Holder_142972360 {
+    char* text;
+};
+char* NiString_Allocate(void* source);
+
+// Takes an empty text buffer of the size (none when negative) from NiString_Allocate, storing its length before it.
+Holder_142972360* NiString_ctor_2(Holder_142972360* holder, int size)
+{
+    holder->text = NiString_Allocate(reinterpret_cast<void*>(static_cast<intptr_t>(size < 0 ? 0 : size)));
+    *holder->text = 0;
+    char* text = holder->text;
+    if (text) {
+        *reinterpret_cast<size_t*>(text - 8) = strlen(text);
+    }
+    return holder;
+}
+}   // namespace f4m_142972360
+
+// @f4 0x1429723a0
+// NiString::NiString   nistring.cpp:298
+namespace f4m_1429723b0 {
+struct CharacterStorage
+{
+    size_t allocationSize;
+    size_t referenceCount;
+    size_t length;
+    char text[8];
+};
+
+struct OwnedText
+{
+    char* text;
+
+    OwnedText* NiString_ctor_3(char character);
+
+    void RefreshLength()
+    {
+        if (text)
+        {
+            size_t length = strlen(text);
+            CharacterStorage* storage = reinterpret_cast<CharacterStorage*>(text - offsetof(CharacterStorage, text));
+            storage->length = length;
+        }
+    }
+};
+
+void* NiMalloc_f(size_t allocationSize);
+
+OwnedText* OwnedText::NiString_ctor_3(char character)
+{
+    CharacterStorage* storage = static_cast<CharacterStorage*>(NiMalloc_f(sizeof(CharacterStorage)));
+    storage->allocationSize = sizeof(CharacterStorage);
+    storage->referenceCount = 1;
+    storage->length = 0;
+    char* buffer = storage->text;
+    text = buffer;
+    buffer[0] = character;
+    buffer[1] = '\0';
+    RefreshLength();
+    return this;
+}
+}   // namespace f4m_1429723b0
+
+// @f4 0x142972420
+// NiString::NiString   nistring.cpp:326
+namespace f4m_142972430 {
+struct Holder_142972430 {
+    char* text;
+};
+char* NiString_AllocateAndCopy(void* source);
+
+// Takes the text from NiString_AllocateAndCopy, storing its length in the header 8 bytes before it.
+Holder_142972430* NiString_ctor_4(Holder_142972430* holder, void* source)
+{
+    char* text = NiString_AllocateAndCopy(source);
+    holder->text = text;
+    if (text) {
+        *reinterpret_cast<size_t*>(text - 8) = strlen(text);
+    }
+    return holder;
+}
+}   // namespace f4m_142972430
+
+// @f4 0x142972480
+// NiString::NiString   nistring.cpp:332
+namespace f4m_142972490 {
+extern void* BSFixedString_QString(void*);
+extern char* NiString_AllocateAndCopy(void*);
+
+struct StrHead142972490 {
+    uint64_t len;
+};
+
+// Stand-in for the string owner (Q5 flagged until include/ has the class).
+class Owner142972490 {
+public:
+    char* f00;            // +0x00
+
+    Owner142972490* NiString_ctor_5(void* a2);
+};
+
+Owner142972490* Owner142972490::NiString_ctor_5(void* a2)
+{
+    f00 = NiString_AllocateAndCopy(BSFixedString_QString(a2));
+    if (f00) {
+        size_t n = (size_t)-1;
+        do {
+            n++;
+        } while (f00[n] != 0);
+        ((StrHead142972490*)f00)[-1].len = n;
+    }
+    return this;
+}
+}   // namespace f4m_142972490
+
+// @f4 0x1429724d0
+// NiString::~NiString   nistring.cpp:344
+namespace f4m_1429724e0 {
+struct Holder_1429724e0 {
+    char* text;
+};
+void NiFree_f(void* block);
+
+// Releases the shared text (reference count 16 bytes before it), freeing its block (24 bytes before) on the last one.
+void NiString_dtor(Holder_1429724e0* holder)
+{
+    char* text = holder->text;
+    if (text) {
+        _InterlockedDecrement64(reinterpret_cast<long long*>(text - 0x10));
+        if (*reinterpret_cast<long long*>(text - 0x10) == 0) {
+            if (holder->text) {
+                NiFree_f(holder->text - 0x18);
+                holder->text = 0;
+            }
+        }
+        holder->text = 0;
+    }
+}
+}   // namespace f4m_1429724e0
+
+// @f4 0x142972520
+// NiString::Length   nistring.cpp:350
+namespace f4m_142972530 {
+// Returns the count stored 8 bytes before the data, or 0 for no data.
+uint32_t NiString_Length(char** holder)
+{
+    char* data = *holder;
+    if (!data) {
+        return 0;
+    }
+    return *reinterpret_cast<uint32_t*>(data - 8);
+}
+}   // namespace f4m_142972530
+
+// @f4 0x142972540
+// NiString::IsEmpty   nistring.cpp:356
+namespace f4m_142972550 {
+struct StringHolder {
+    uint64_t* data;
+    bool NiString_IsEmpty() const;
+};
+
+bool StringHolder::NiString_IsEmpty() const
+{
+    uint64_t len = (data == nullptr ? 0 : data[-1]);
+    return (uint32_t)len == 0;
+}
+}   // namespace f4m_142972550
+
+// @f4 0x142972570
+// NiString::Empty   nistring.cpp:362
+namespace f4m_142972580 {
+struct Holder_142972580 {
+    char* text;
+};
+void NiFree_f(void* block);
+
+// Releases the shared text (reference count 16 bytes before it), freeing its block (24 bytes before) on the last one.
+void NiString_Empty(Holder_142972580* holder)
+{
+    char* text = holder->text;
+    if (text) {
+        _InterlockedDecrement64(reinterpret_cast<long long*>(text - 0x10));
+        if (*reinterpret_cast<long long*>(text - 0x10) == 0) {
+            if (holder->text) {
+                NiFree_f(holder->text - 0x18);
+                holder->text = 0;
+            }
+        }
+        holder->text = 0;
+    }
+}
+}   // namespace f4m_142972580
+
+// @f4 0x1429725e0
+// NiString::SetAt   nistring.cpp:379
+namespace f4m_1429725f0 {
+void NiFree(void* pvMem) throw();
+
+class NiString
+{
+public:
+    typedef char* StringHandle;
+    struct StringHeader
+    {
+        size_t m_cbBufferSize;
+        size_t m_RefCount;
+        size_t m_cchStringLength;
+    };
+
+    NiString(unsigned int uiBuffLength)
+    {
+        m_kHandle = Allocate(uiBuffLength);
+        m_kHandle[0] = 0;
+        CalcLength();
+    }
+    NiString() : m_kHandle(0) {}
+    NiString(const NiString& kString)
+    {
+        m_kHandle = kString.m_kHandle;
+        IncRefCount(m_kHandle);
+    }
+    ~NiString() { DecRefCount(m_kHandle); }
+
+    unsigned int Length() const
+    {
+        return (unsigned int)(m_kHandle == 0 ? 0 : GetLength(m_kHandle));
+    }
+
+    void SetAt(unsigned int ui, char c);
+    void Concatenate(char ch);
+    void ToUpper();
+    void ToLower();
+    NiString GetSubstring(unsigned int uiBegin, unsigned int uiEnd) const;
+    NiString Mid(unsigned int uiStart, unsigned int uiCount) const;
+    NiString Left(unsigned int uiCount) const;
+    NiString Right(unsigned int uiCount) const;
+
+protected:
+    static StringHandle Allocate(size_t stCount);
+    static StringHandle AllocateAndCopyHandle(StringHandle kHandle);
+    static size_t GetRefCount(const StringHandle& kHandle)
+    {
+        return GetRealBufferStart(kHandle)->m_RefCount;
+    }
+    void CopyOnWrite(bool bForceCopy = false)
+    {
+        if ((m_kHandle && GetRefCount(m_kHandle) > 1) || bForceCopy)
+        {
+            StringHandle kOldHandle = m_kHandle;
+            m_kHandle = AllocateAndCopyHandle(m_kHandle);
+            DecRefCount(kOldHandle);
+        }
+    }
+    static StringHeader* GetRealBufferStart(const StringHandle& kHandle)
+    {
+        return (StringHeader*)(kHandle - sizeof(StringHeader));
+    }
+    static size_t GetLength(const StringHandle& kHandle)
+    {
+        return GetRealBufferStart(kHandle)->m_cchStringLength;
+    }
+    static void IncRefCount(StringHandle& kHandle, bool bValidate = false)
+    {
+        if (kHandle == 0)
+            return;
+        _InterlockedIncrement64((__int64*)&GetRealBufferStart(kHandle)->m_RefCount);
+    }
+    static void DecRefCount(StringHandle& kHandle, bool bValidate = false)
+    {
+        if (kHandle == 0)
+            return;
+        StringHeader* pHeader = GetRealBufferStart(kHandle);
+        _InterlockedDecrement64((__int64*)&pHeader->m_RefCount);
+        if (pHeader->m_RefCount == 0)
+            Deallocate(kHandle);
+        kHandle = 0;
+    }
+    static void Deallocate(StringHandle& kHandle)
+    {
+        if (kHandle)
+        {
+            NiFree(GetRealBufferStart(kHandle));
+            kHandle = 0;
+        }
+    }
+    bool Resize(unsigned int uiDelta);
+    void SetLength(size_t stLength)
+    {
+        if (m_kHandle == 0)
+            return;
+        GetRealBufferStart(m_kHandle)->m_cchStringLength = stLength;
+    }
+    void CalcLength()
+    {
+        if (m_kHandle == 0)
+            return;
+        GetRealBufferStart(m_kHandle)->m_cchStringLength = strlen(m_kHandle);
+    }
+
+    StringHandle m_kHandle;
+};
+
+inline void NiStrncpy(char* pcDest, size_t stDestSize, const char* pcSrc, size_t stCount)
+{
+    strncpy_s(pcDest, stDestSize, pcSrc, stCount);
+}
+
+// src: PC_PDB_2019 0x1429725f0
+void NiString::SetAt(unsigned int ui, char c)
+{
+    unsigned int uiLength = Length();
+    if (ui < uiLength)
+    {
+        CopyOnWrite();
+        m_kHandle[ui] = c;
+        if (c == 0)
+            SetLength(ui);
+    }
+}
+}   // namespace f4m_1429725f0
+
+// @f4 0x142972760
+// NiString::EqualsNoCase   nistring.cpp:426
+namespace f4m_142972770 {
+class NiString {
+public:
+    char* handle;
+    unsigned int Length() const
+    {
+        size_t length = 0;
+        if (handle)
+            length = reinterpret_cast<const size_t*>(handle)[-1];
+        return static_cast<unsigned int>(length);
+    }
+    int CompareNoCase(const char* text) const
+    {
+        if (!handle)
+            return -*text;
+        return _stricmp(handle, text);
+    }
+    bool EqualsNoCase(const char* text) const;
+};
+
+// src: PC_PDB_2019 0x142972770
+bool NiString::EqualsNoCase(const char* text) const
+{
+    if (!text)
+        return !handle;
+    if (strlen(text) != Length())
+        return false;
+    return CompareNoCase(text) == 0;
+}
+}   // namespace f4m_142972770
+
+// @f4 0x1429728e0
+// NiString::GetSubstring   nistring.cpp:481
+namespace f4m_1429728f0 {
+// src: PC_PDB_2019 0x1429728f0 (declaration types; members are read and written at byte offsets)
+
+extern uint8_t* imp_strpbrk;
+void NiString_GetSubstring(uint8_t*, uint8_t*, uint32_t, uint32_t);
+
+uint8_t* NiString_GetSubstring_2(uint8_t* self, uint8_t* a1, uint32_t a2, uint8_t* a3)
+{
+    uint64_t t0;
+    uint64_t r1;
+    uint8_t* t2;
+    t0 = *(uint64_t*)(self);
+    if ((t0 != (uint64_t)0)) {
+        if ((a2 < *(uint32_t*)((uint8_t*)(uint8_t*)t0 - 0x8))) {
+            if (((uint64_t)a3 != (uint64_t)0)) {
+                r1 = ((uint64_t (*)(uint64_t, uint8_t*))imp_strpbrk)((t0 + (uint64_t)a2), a3);
+                t2 = imp_strpbrk;
+                if ((r1 == (uint64_t)0)) {
+                    *(uint64_t*)(a1) = (uint64_t)0;
+                    return a1;
+                } else {
+                    NiString_GetSubstring(self, a1, a2, ((uint32_t)r1 - *(uint32_t*)(self)));
+                    return a1;
+                }
+            } else {
+                *(uint64_t*)(a1) = (uint64_t)0;
+                return a1;
+            }
+        } else {
+            *(uint64_t*)(a1) = (uint64_t)0;
+            return a1;
+        }
+    } else {
+        *(uint64_t*)(a1) = (uint64_t)0;
+        return a1;
+    }
+}
+}   // namespace f4m_1429728f0
+
+// @f4 0x142972980
+// NiString::Find   nistring.cpp:498
+namespace f4m_142972990 {
+// src: PC_PDB_2019 0x142972990
+
+struct NiStringFind142972990
+{
+    char* m_kHandle;
+    unsigned int Find(char c, unsigned int uiStart) const;
+};
+
+unsigned int NiStringFind142972990::Find(char c, unsigned int uiStart) const
+{
+    if (!m_kHandle || uiStart >= *(unsigned int*)(m_kHandle - 8))
+        return 0xffffffff;
+    const char* found = strchr(m_kHandle + uiStart, c);
+    if (!found)
+        return 0xffffffff;
+    int offset = (int)(found - m_kHandle);
+    return offset < 0 ? 0xffffffffu : (unsigned int)offset;
+}
+}   // namespace f4m_142972990
+
+// @f4 0x1429729d0
+// NiString::Find   nistring.cpp:514
+namespace f4m_1429729e0 {
+struct String_1429729e0 {
+    char* data;
+};
+
+int NiString_Find(String_1429729e0* self, const char* sub, uint32_t start)
+{
+    if (!self->data || start >= *(uint32_t*)(self->data - 8) || !sub || !*sub)
+        return -1;
+    char* found = strstr(self->data + start, sub);
+    if (!found)
+        return -1;
+    int index = (int)(found - self->data);
+    if (index < 0)
+        index = -1;
+    return index;
+}
+}   // namespace f4m_1429729e0
+
+// @f4 0x142972a30
+// NiString::Contains   nistring.cpp:435
+namespace f4m_142972a40 {
+class NiString {
+public:
+    char* handle;
+    unsigned int Length() const
+    {
+        return handle ? static_cast<unsigned int>(reinterpret_cast<const size_t*>(handle)[-1]) : 0;
+    }
+
+    unsigned int Find(const char* text, unsigned int start = 0) const
+    {
+        if (!handle || start >= Length() || !text || !*text)
+            return static_cast<unsigned int>(-1);
+        const char* found = strstr(handle + start, text);
+        if (!found)
+            return static_cast<unsigned int>(-1);
+        int offset = static_cast<int>(found - handle);
+        return offset < 0 ? static_cast<unsigned int>(-1) : offset;
+    }
+
+    bool Contains(const char* text) const;
+};
+
+// src: PC_PDB_2019 0x142972a40
+bool NiString::Contains(const char* text) const
+{
+    return Find(text) != static_cast<unsigned int>(-1);
+}
+}   // namespace f4m_142972a40
+
+// @f4 0x142972a90
+// NiString::ContainsNoCase   nistring.cpp:440
+namespace f4m_142972aa0 {
+// src: PC_PDB_2019 0x142972aa0
+class NiString
+{
+public:
+    unsigned int Length() const;
+    bool ContainsNoCase(const char* pcStr) const;
+    char* m_kHandle;
+};
+
+bool NiString::ContainsNoCase(const char* pcStr) const
+{
+    const char* pcHandle = m_kHandle;
+    if (pcHandle == pcStr && pcStr != NULL)
+        return true;
+    if (pcStr == NULL || pcHandle == NULL)
+        return false;
+    size_t stLen = strlen(pcStr);
+    for (unsigned int ui = 0; ui < Length(); ui++)
+    {
+        if (_strnicmp(&pcHandle[ui], pcStr, stLen) == 0)
+            return true;
+    }
+    return false;
+}
+}   // namespace f4m_142972aa0
+
+// @f4 0x142972b60
+// NiString::FindReverse   nistring.cpp:531
+namespace f4m_142972b70 {
+class NiString
+{
+public:
+    char* m_kHandle;
+
+    unsigned int FindReverse(char c) const;
+};
+
+// src: PC_PDB_2019 0x142972b70
+unsigned int NiString::FindReverse(char c) const
+{
+    if (m_kHandle == nullptr)
+        return 0xFFFFFFFFu;
+    const char* found = strrchr(m_kHandle, c);
+    if (found == nullptr)
+        return 0xFFFFFFFFu;
+    if (c == 0)
+        return 0xFFFFFFFFu;
+    int diff = static_cast<int>(found - m_kHandle);
+    return diff < 0 ? 0xFFFFFFFFu : static_cast<unsigned int>(diff);
+}
+}   // namespace f4m_142972b70
+
+// @f4 0x142972bc0
+// NiString::FindOneOf   nistring.cpp:549
+namespace f4m_142972bd0 {
+struct String_142972bd0
+{
+    int32_t NiString_FindOneOf(const char* characters, uint32_t start) const;
+
+    char* text;
+};
+
+// Returns the index of the first character at or after start that is one of characters, or -1 when there is none.
+int32_t String_142972bd0::NiString_FindOneOf(const char* characters, uint32_t start) const
+{
+    if (!characters || !*characters || !text)
+        return -1;
+    const char* found = strpbrk(text + start, characters);
+    if (!found)
+        return -1;
+    int32_t index = (int32_t)(found - text);
+    if (index < 0)
+        index = -1;
+    return index;
+}
+}   // namespace f4m_142972bd0
+
+// @f4 0x142972c10
+// NiString::Mid   nistring.cpp:1372
+namespace f4m_142972c20 {
+void NiFree(void* pvMem) throw();
+extern "C" char* NiString_Allocate(size_t stCount) throw();
+
+class NiString
+{
+public:
+    typedef char* StringHandle;
+    struct StringHeader
+    {
+        size_t m_cbBufferSize;
+        size_t m_RefCount;
+        size_t m_cchStringLength;
+    };
+
+    NiString(unsigned int uiBuffLength)
+    {
+        m_kHandle = NiString_Allocate(uiBuffLength);
+        m_kHandle[0] = 0;
+        CalcLength();
+    }
+    NiString() : m_kHandle(0) {}
+    NiString(const NiString& kString)
+    {
+        m_kHandle = kString.m_kHandle;
+        IncRefCount(m_kHandle);
+    }
+    ~NiString() { DecRefCount(m_kHandle); }
+
+    size_t Length() const
+    {
+        return m_kHandle == 0 ? 0 : GetLength(m_kHandle);
+    }
+
+    NiString Mid(unsigned int uiBegin, unsigned int uiCount) const throw();
+    NiString Right(unsigned int uiCount) const;
+
+protected:
+    static StringHeader* GetRealBufferStart(const StringHandle& kHandle)
+    {
+        return (StringHeader*)(kHandle - sizeof(StringHeader));
+    }
+    static size_t GetLength(const StringHandle& kHandle)
+    {
+        return GetRealBufferStart(kHandle)->m_cchStringLength;
+    }
+    static void IncRefCount(StringHandle& kHandle, bool bValidate = false)
+    {
+        if (kHandle == 0) return;
+        _InterlockedIncrement64((__int64*)&GetRealBufferStart(kHandle)->m_RefCount);
+    }
+    static void DecRefCount(StringHandle& kHandle, bool bValidate = false)
+    {
+        if (kHandle == 0) return;
+        StringHeader* pHeader = GetRealBufferStart(kHandle);
+        _InterlockedDecrement64((__int64*)&pHeader->m_RefCount);
+        if (pHeader->m_RefCount == 0) Deallocate(kHandle);
+        kHandle = 0;
+    }
+    static void Deallocate(StringHandle& kHandle)
+    {
+        if (kHandle) { NiFree(GetRealBufferStart(kHandle)); kHandle = 0; }
+    }
+    void CalcLength()
+    {
+        if (m_kHandle == 0) return;
+        GetRealBufferStart(m_kHandle)->m_cchStringLength = strlen(m_kHandle);
+    }
+
+    StringHandle m_kHandle;
+};
+
+
+// src: PC_PDB_2019 0x142972c20
+NiString NiString::Mid(unsigned int uiBegin, unsigned int uiCount) const throw()
+{
+    unsigned int uiEnd = uiBegin + uiCount;
+    if (uiEnd > (unsigned int)Length() || uiCount == 0xffffffff)
+        uiEnd = (unsigned int)Length();
+
+    if (uiBegin < uiEnd && m_kHandle != 0 && uiBegin < (unsigned int)Length() && uiEnd <= (unsigned int)Length())
+    {
+        NiString kString(uiEnd - uiBegin + 2);
+        strncpy_s(kString.m_kHandle, (size_t)(uiEnd - uiBegin) + 1, m_kHandle + uiBegin, uiEnd - uiBegin);
+        kString.m_kHandle[uiEnd - uiBegin] = 0;
+        kString.CalcLength();
+        return kString;
+    }
+    return NiString();
+}
+}   // namespace f4m_142972c20
+
+// @f4 0x142972f80
+// NiString::Replace   nistring.cpp:1446
+namespace f4m_142972f90 {
+void NiFree(void* pvMem);
+
+// src: Gamebryo (NiString: a reference-counted string handle with its header in front of the characters)
+class NiString
+{
+public:
+    typedef char* StringHandle;
+
+    explicit NiString(size_t stBuffLength)
+    {
+        m_kHandle = Allocate(stBuffLength);
+        m_kHandle[0] = '\0';
+        CalcLength();
+    }
+    explicit NiString(StringHandle kHandle) : m_kHandle(kHandle) {}
+    NiString(const NiString& kString)
+    {
+        m_kHandle = kString.m_kHandle;
+        IncRefCount(m_kHandle);
+    }
+    ~NiString()
+    {
+        DecRefCount(m_kHandle);
+    }
+
+    unsigned int Length() const { return (unsigned int)GetLength(m_kHandle); }
+    static size_t GetLength(const StringHandle& kHandle) { if (kHandle == 0) return 0; return GetHeader(kHandle)->m_cchStringLength; }
+
+    unsigned int Find(const char* pcString, unsigned int uiStart = 0) const
+    {
+        if (uiStart >= Length() || pcString[0] == '\0')
+            return (unsigned int)-1;
+
+        const char* pcFound = strstr(m_kHandle + uiStart, pcString);
+        if (pcFound == 0)
+            return (unsigned int)-1;
+
+        int iIndex = (int)(pcFound - m_kHandle);
+        if (iIndex < 0)
+            return (unsigned int)-1;
+        return iIndex;
+    }
+    void Replace(const char* pcWhatToReplace, const char* pcReplaceWith);
+
+protected:
+    struct StringHeader
+    {
+        size_t m_cbBufferSize;
+        LONG64 m_RefCount;
+        size_t m_cchStringLength;
+    };
+
+    static char* Allocate(size_t stCount);
+    static char* AllocateAndCopyHandle(StringHandle kHandle);
+    size_t GetRefCount() const { if (m_kHandle == 0) return 0; return GetHeader(m_kHandle)->m_RefCount; }
+    bool Resize(unsigned int uiDelta);
+    void CopyOnWrite(bool bForceCopy = false)
+    {
+        if (GetRefCount() > 1 || bForceCopy)
+        {
+            StringHandle kOldHandle = m_kHandle;
+            m_kHandle = AllocateAndCopyHandle(kOldHandle);
+            DecRefCount(kOldHandle);
+        }
+    }
+    static StringHeader* GetHeader(StringHandle kHandle) { return (StringHeader*)(kHandle - sizeof(StringHeader)); }
+    static void IncRefCount(StringHandle kHandle)
+    {
+        if (kHandle)
+            InterlockedIncrement64(&GetHeader(kHandle)->m_RefCount);
+    }
+    static void DecRefCount(StringHandle& kHandle)
+    {
+        if (kHandle)
+        {
+            StringHeader* pkHeader = GetHeader(kHandle);
+            InterlockedDecrement64(&pkHeader->m_RefCount);
+            if (pkHeader->m_RefCount == 0)
+                Deallocate(kHandle);
+            kHandle = 0;
+        }
+    }
+    static void Deallocate(StringHandle& kHandle)
+    {
+        if (kHandle)
+        {
+            NiFree(GetHeader(kHandle));
+            kHandle = 0;
+        }
+    }
+    void CalcLength()
+    {
+        if (m_kHandle)
+            GetHeader(m_kHandle)->m_cchStringLength = strlen(m_kHandle);
+    }
+
+    StringHandle m_kHandle;
+};
+
+// NiString::Replace: replaces every occurrence of pcWhatToReplace with pcReplaceWith.
+// src: PC_PDB_2019 0x142972f90
+void NiString::Replace(const char* pcWhatToReplace, const char* pcReplaceWith)
+{
+    if (pcWhatToReplace == 0 || pcReplaceWith == 0)
+        return;
+
+    unsigned int uiWhatLength = (unsigned int)strlen(pcWhatToReplace);
+    unsigned int uiWithLength = (unsigned int)strlen(pcReplaceWith);
+    unsigned int uiOccurrences = 0;
+    unsigned int uiOrigLength = Length();
+    unsigned int uiStart = 0;
+
+    while (uiStart < uiOrigLength && uiStart != (unsigned int)-1)
+    {
+        uiStart = Find(pcWhatToReplace, uiStart);
+        if (uiStart != (unsigned int)-1)
+        {
+            uiOccurrences++;
+            uiStart += uiWhatLength;
+        }
+    }
+
+    if (uiOccurrences > 0)
+    {
+        unsigned int uiNewLength = uiOrigLength + uiOccurrences * (uiWithLength - uiWhatLength);
+        if (uiNewLength > uiOrigLength)
+        {
+            if (!Resize(uiNewLength - uiOrigLength))
+                CopyOnWrite();
+        }
+        else
+        {
+            CopyOnWrite();
+        }
+
+        uiStart = 0;
+        while (uiStart < uiNewLength && uiOccurrences > 0)
+        {
+            char* pcStart = strstr(m_kHandle + uiStart, pcWhatToReplace);
+            char* pcEnd = pcStart + uiWhatLength;
+            memmove(pcStart + uiWithLength, pcEnd, strlen(pcEnd) + 1);
+            memcpy(pcStart, pcReplaceWith, uiWithLength);
+            uiOccurrences--;
+            uiStart = (unsigned int)(pcStart - m_kHandle) + uiWithLength;
+        }
+
+        CalcLength();
+    }
+}
+}   // namespace f4m_142972f90
+
+// @f4 0x142973160
+// NiString::Format   nistring.cpp:1018
+namespace f4m_142973170 {
+void NiFree_f(void* p);
+char* NiString_AllocateAndCopyHandle(char* handle);
+struct NiString;
+char* NiString_vformat(NiString* self, const char* fmt, char* args);
+
+struct Header_142973170
+{
+    uint64_t capacity;              // 0x00
+    long long refCount;    // 0x08
+    uint64_t length;                // 0x10
+};
+
+inline void Dec_142973170(volatile long long* v) { _InterlockedDecrement64(v); }
+inline void Inc_142973170(volatile long long* v) { _InterlockedIncrement64(v); }
+
+struct NiString
+{
+    char* data;
+
+    void NiString_Format(const char* fmt, ...);
+};
+
+void NiString::NiString_Format(const char* fmt, ...)
+{
+    char* old = data;
+    if (old)
+        Inc_142973170(&((Header_142973170*)(old - 0x18))->refCount);
+    char* current = data;
+    data = NiString_AllocateAndCopyHandle(current);
+    if (current)
+    {
+        Header_142973170* header = (Header_142973170*)(current - 0x18);
+        Dec_142973170(&header->refCount);
+        if (header->refCount == 0)
+            NiFree_f(header);
+    }
+    va_list args;
+    va_start(args, fmt);
+    data = NiString_vformat(this, fmt, args);
+    va_end(args);
+    if (old)
+    {
+        Header_142973170* header = (Header_142973170*)(old - 0x18);
+        Dec_142973170(&header->refCount);
+        if (header->refCount == 0)
+            NiFree_f(header);
+    }
+}
+}   // namespace f4m_142973170
+
+// @f4 0x1429731f0
+// NiString::ToUpper   nistring.cpp:564
+namespace f4m_142973200 {
+void NiFree(void* pvMem) throw();
+
+class NiString
+{
+public:
+    typedef char* StringHandle;
+    struct StringHeader
+    {
+        size_t m_cbBufferSize;
+        size_t m_RefCount;
+        size_t m_cchStringLength;
+    };
+
+    NiString(unsigned int uiBuffLength)
+    {
+        m_kHandle = Allocate(uiBuffLength);
+        m_kHandle[0] = 0;
+        CalcLength();
+    }
+    NiString() : m_kHandle(0) {}
+    NiString(const NiString& kString)
+    {
+        m_kHandle = kString.m_kHandle;
+        IncRefCount(m_kHandle);
+    }
+    ~NiString() { DecRefCount(m_kHandle); }
+
+    unsigned int Length() const;
+
+    void ToUpper();
+    void ToLower();
+    NiString GetSubstring(unsigned int uiBegin, unsigned int uiEnd) const;
+    NiString Mid(unsigned int uiStart, unsigned int uiCount) const;
+    NiString Left(unsigned int uiCount) const;
+    NiString Right(unsigned int uiCount) const;
+
+protected:
+    static StringHandle Allocate(size_t stCount);
+    static StringHandle AllocateAndCopyHandle(StringHandle kHandle);
+    static size_t GetRefCount(const StringHandle& kHandle)
+    {
+        return GetRealBufferStart(kHandle)->m_RefCount;
+    }
+    void CopyOnWrite(bool bForceCopy = false)
+    {
+        if ((m_kHandle && GetRefCount(m_kHandle) > 1) || bForceCopy)
+        {
+            StringHandle kOldHandle = m_kHandle;
+            m_kHandle = AllocateAndCopyHandle(m_kHandle);
+            DecRefCount(kOldHandle);
+        }
+    }
+    static StringHeader* GetRealBufferStart(const StringHandle& kHandle)
+    {
+        return (StringHeader*)(kHandle - sizeof(StringHeader));
+    }
+    static size_t GetLength(const StringHandle& kHandle)
+    {
+        return GetRealBufferStart(kHandle)->m_cchStringLength;
+    }
+    static void IncRefCount(StringHandle& kHandle, bool bValidate = false)
+    {
+        if (kHandle == 0)
+            return;
+        _InterlockedIncrement64((__int64*)&GetRealBufferStart(kHandle)->m_RefCount);
+    }
+    static void DecRefCount(StringHandle& kHandle, bool bValidate = false)
+    {
+        if (kHandle == 0)
+            return;
+        StringHeader* pHeader = GetRealBufferStart(kHandle);
+        _InterlockedDecrement64((__int64*)&pHeader->m_RefCount);
+        if (pHeader->m_RefCount == 0)
+            Deallocate(kHandle);
+        kHandle = 0;
+    }
+    static void Deallocate(StringHandle& kHandle)
+    {
+        if (kHandle)
+        {
+            NiFree(GetRealBufferStart(kHandle));
+            kHandle = 0;
+        }
+    }
+    void CalcLength()
+    {
+        if (m_kHandle == 0)
+            return;
+        GetRealBufferStart(m_kHandle)->m_cchStringLength = strlen(m_kHandle);
+    }
+
+    StringHandle m_kHandle;
+};
+
+inline void NiStrncpy(char* pcDest, size_t stDestSize, const char* pcSrc, size_t stCount)
+{
+    strncpy_s(pcDest, stDestSize, pcSrc, stCount);
+}
+
+// src: PC_PDB_2019 0x142973200
+void NiString::ToUpper()
+{
+    if (m_kHandle == 0)
+        return;
+    CopyOnWrite();
+    for (unsigned int ui = 0; ui < Length(); ui++)
+    {
+        char c = m_kHandle[ui];
+        if (c >= 'a' && c <= 'z')
+            m_kHandle[ui] = c - 'a' + 'A';
+    }
+}
+}   // namespace f4m_142973200
+
+// @f4 0x142973280
+// NiString::ToLower   nistring.cpp:579
+namespace f4m_142973290 {
+void NiFree(void* pvMem) throw();
+
+class NiString
+{
+public:
+    typedef char* StringHandle;
+    struct StringHeader
+    {
+        size_t m_cbBufferSize;
+        size_t m_RefCount;
+        size_t m_cchStringLength;
+    };
+
+    NiString(unsigned int uiBuffLength)
+    {
+        m_kHandle = Allocate(uiBuffLength);
+        m_kHandle[0] = 0;
+        CalcLength();
+    }
+    NiString() : m_kHandle(0) {}
+    NiString(const NiString& kString)
+    {
+        m_kHandle = kString.m_kHandle;
+        IncRefCount(m_kHandle);
+    }
+    ~NiString() { DecRefCount(m_kHandle); }
+
+    unsigned int Length() const;
+
+    void ToUpper();
+    void ToLower();
+    NiString GetSubstring(unsigned int uiBegin, unsigned int uiEnd) const;
+    NiString Mid(unsigned int uiStart, unsigned int uiCount) const;
+    NiString Left(unsigned int uiCount) const;
+    NiString Right(unsigned int uiCount) const;
+
+protected:
+    static StringHandle Allocate(size_t stCount);
+    static StringHandle AllocateAndCopyHandle(StringHandle kHandle);
+    static size_t GetRefCount(const StringHandle& kHandle)
+    {
+        return GetRealBufferStart(kHandle)->m_RefCount;
+    }
+    void CopyOnWrite(bool bForceCopy = false)
+    {
+        if ((m_kHandle && GetRefCount(m_kHandle) > 1) || bForceCopy)
+        {
+            StringHandle kOldHandle = m_kHandle;
+            m_kHandle = AllocateAndCopyHandle(m_kHandle);
+            DecRefCount(kOldHandle);
+        }
+    }
+    static StringHeader* GetRealBufferStart(const StringHandle& kHandle)
+    {
+        return (StringHeader*)(kHandle - sizeof(StringHeader));
+    }
+    static size_t GetLength(const StringHandle& kHandle)
+    {
+        return GetRealBufferStart(kHandle)->m_cchStringLength;
+    }
+    static void IncRefCount(StringHandle& kHandle, bool bValidate = false)
+    {
+        if (kHandle == 0)
+            return;
+        _InterlockedIncrement64((__int64*)&GetRealBufferStart(kHandle)->m_RefCount);
+    }
+    static void DecRefCount(StringHandle& kHandle, bool bValidate = false)
+    {
+        if (kHandle == 0)
+            return;
+        StringHeader* pHeader = GetRealBufferStart(kHandle);
+        _InterlockedDecrement64((__int64*)&pHeader->m_RefCount);
+        if (pHeader->m_RefCount == 0)
+            Deallocate(kHandle);
+        kHandle = 0;
+    }
+    static void Deallocate(StringHandle& kHandle)
+    {
+        if (kHandle)
+        {
+            NiFree(GetRealBufferStart(kHandle));
+            kHandle = 0;
+        }
+    }
+    void CalcLength()
+    {
+        if (m_kHandle == 0)
+            return;
+        GetRealBufferStart(m_kHandle)->m_cchStringLength = strlen(m_kHandle);
+    }
+
+    StringHandle m_kHandle;
+};
+
+inline void NiStrncpy(char* pcDest, size_t stDestSize, const char* pcSrc, size_t stCount)
+{
+    strncpy_s(pcDest, stDestSize, pcSrc, stCount);
+}
+
+// src: PC_PDB_2019 0x142973290
+void NiString::ToLower()
+{
+    if (m_kHandle == 0)
+        return;
+    CopyOnWrite();
+    for (unsigned int ui = 0; ui < Length(); ui++)
+    {
+        char c = m_kHandle[ui];
+        if (c >= 'A' && c <= 'Z')
+            m_kHandle[ui] = c - 'A' + 'a';
+    }
+}
+}   // namespace f4m_142973290
+
+// @f4 0x142973310
+// NiString::Reverse   nistring.cpp:594
+namespace f4m_142973320 {
+// src: PC_PDB_2019 0x141b3d920
+void NiFree(void* mem);
+
+class NiString
+{
+public:
+    // src: reasoned name
+    struct StringHeader
+    {
+        size_t m_cbBufferSize;
+        size_t m_RefCount;
+        size_t m_cchStringLength;
+    };
+
+    // src: PC_PDB_2019 0x142972530
+    unsigned int Length() const
+    {
+        return (unsigned int)GetLength(m_kHandle);
+    }
+
+    void Reverse();
+
+protected:
+    // src: reasoned name
+    static StringHeader* GetHeader(char* handle)
+    {
+        return (StringHeader*)(handle - sizeof(StringHeader));
+    }
+
+    // src: reasoned name
+    static size_t GetLength(char* handle)
+    {
+        if (handle == 0)
+            return 0;
+        else
+            return GetHeader(handle)->m_cchStringLength;
+    }
+
+    // src: PC_PDB_2019 0x142975070
+    static char* AllocateAndCopyHandle(char* handle);
+
+    // src: reasoned name
+    static void Deallocate(char* handle)
+    {
+        if (handle)
+            NiFree(GetHeader(handle));
+    }
+
+    // src: reasoned name
+    static void DecRefCount(char* handle)
+    {
+        if (handle == 0)
+            return;
+        StringHeader* header = GetHeader(handle);
+        _InterlockedDecrement64((long long*)&header->m_RefCount);
+        if (header->m_RefCount == 0)
+            Deallocate(handle);
+    }
+
+    // src: PC_PDB_2019 0x142975470
+    void CopyOnWrite(bool bForceCopy = false)
+    {
+        if ((m_kHandle && GetHeader(m_kHandle)->m_RefCount > 1) || bForceCopy)
+        {
+            char* oldHandle = m_kHandle;
+            m_kHandle = AllocateAndCopyHandle(oldHandle);
+            DecRefCount(oldHandle);
+        }
+    }
+
+    // src: reasoned name
+    char* m_kHandle;
+};
+
+// src: PC_PDB_2019 0x142973320
+void NiString::Reverse()
+{
+    if (m_kHandle == 0 || Length() < 2)
+        return;
+
+    CopyOnWrite();
+
+    unsigned int uiEnd = Length() - 1;
+    for (unsigned int uiBegin = 0; uiBegin < uiEnd; uiBegin++, uiEnd--)
+    {
+        char c = m_kHandle[uiBegin];
+        m_kHandle[uiBegin] = m_kHandle[uiEnd];
+        m_kHandle[uiEnd] = c;
+    }
+}
+}   // namespace f4m_142973320
+
+// @f4 0x1429733c0
+// NiString::TrimLeft   nistring.cpp:612
+namespace f4m_1429733d0 {
+void NiFree(void* pvMem);
+
+// src: Gamebryo (NiString: a reference-counted string handle with its header in front of the characters)
+class NiString
+{
+public:
+    typedef char* StringHandle;
+
+    explicit NiString(size_t stBuffLength)
+    {
+        m_kHandle = Allocate(stBuffLength);
+        m_kHandle[0] = '\0';
+        CalcLength();
+    }
+    explicit NiString(StringHandle kHandle) : m_kHandle(kHandle) {}
+    NiString(const NiString& kString)
+    {
+        m_kHandle = kString.m_kHandle;
+        IncRefCount(m_kHandle);
+    }
+    ~NiString()
+    {
+        DecRefCount(m_kHandle);
+    }
+
+    unsigned int Length() const { return (unsigned int)GetLength(m_kHandle); }
+    static size_t GetLength(const StringHandle& kHandle) { if (kHandle == 0) return 0; return GetHeader(kHandle)->m_cchStringLength; }
+
+    void TrimLeft(char c);
+
+protected:
+    struct StringHeader
+    {
+        size_t m_cbBufferSize;
+        LONG64 m_RefCount;
+        size_t m_cchStringLength;
+    };
+
+    static char* Allocate(size_t stCount);
+    static char* AllocateAndCopyHandle(StringHandle kHandle);
+    size_t GetRefCount() const { if (m_kHandle == 0) return 0; return GetHeader(m_kHandle)->m_RefCount; }
+    bool Resize(unsigned int uiDelta);
+    void CopyOnWrite(bool bForceCopy = false)
+    {
+        if (GetRefCount() > 1 || bForceCopy)
+        {
+            StringHandle kOldHandle = m_kHandle;
+            m_kHandle = AllocateAndCopyHandle(kOldHandle);
+            DecRefCount(kOldHandle);
+        }
+    }
+    static StringHeader* GetHeader(StringHandle kHandle) { return (StringHeader*)(kHandle - sizeof(StringHeader)); }
+    static void IncRefCount(StringHandle kHandle)
+    {
+        if (kHandle)
+            InterlockedIncrement64(&GetHeader(kHandle)->m_RefCount);
+    }
+    static void DecRefCount(StringHandle& kHandle)
+    {
+        if (kHandle)
+        {
+            StringHeader* pkHeader = GetHeader(kHandle);
+            InterlockedDecrement64(&pkHeader->m_RefCount);
+            if (pkHeader->m_RefCount == 0)
+                Deallocate(kHandle);
+            kHandle = 0;
+        }
+    }
+    static void Deallocate(StringHandle& kHandle)
+    {
+        if (kHandle)
+        {
+            NiFree(GetHeader(kHandle));
+            kHandle = 0;
+        }
+    }
+    void CalcLength()
+    {
+        if (m_kHandle)
+            GetHeader(m_kHandle)->m_cchStringLength = strlen(m_kHandle);
+    }
+
+    StringHandle m_kHandle;
+};
+
+// NiString::TrimLeft: removes every leading c.
+// src: PC_PDB_2019 0x1429733d0
+void NiString::TrimLeft(char c)
+{
+    if (c == '\0' || m_kHandle == 0)
+        return;
+
+    CopyOnWrite();
+
+    unsigned int uiTrimCount = 0;
+    bool bContinue = true;
+    for (unsigned int ui = 0; ui < Length() && bContinue; ui++)
+    {
+        if (m_kHandle[ui] == c)
+            uiTrimCount++;
+        else
+            bContinue = false;
+    }
+
+    if (uiTrimCount > 0)
+    {
+        memmove(m_kHandle, m_kHandle + uiTrimCount, Length() - uiTrimCount + 1);
+        CalcLength();
+    }
+}
+}   // namespace f4m_1429733d0
+
+// @f4 0x1429734c0
+// NiString::TrimRight   nistring.cpp:638
+namespace f4m_1429734d0 {
+void NiFree(void* memory);
+
+class NiString {
+public:
+    struct StringHeader {
+        uint64_t unk00;
+        int64_t refCount;
+        uint64_t length;
+    };
+
+    __forceinline static StringHeader* Header(char* handle) {
+        return reinterpret_cast<StringHeader*>(handle) - 1;
+    }
+    __forceinline static size_t GetLength(char* handle) {
+        size_t length = 0;
+        if (handle) {
+            length = Header(handle)->length;
+        }
+        return length;
+    }
+    __forceinline uint32_t Length() const {
+        return static_cast<uint32_t>(GetLength(handle));
+    }
+    __forceinline static void DecRefCount(char* handle) {
+        if (handle) {
+            StringHeader* header = Header(handle);
+            _InterlockedDecrement64(&header->refCount);
+            if (header->refCount == 0) {
+                NiFree(header);
+            }
+        }
+    }
+    __forceinline void CopyOnWrite(bool force = false) {
+        if ((handle && static_cast<uint64_t>(Header(handle)->refCount) > 1) || force) {
+            char* old = handle;
+            handle = NiString_AllocateAndCopyHandle(handle);
+            DecRefCount(old);
+        }
+    }
+    __forceinline void CalcLength() {
+        if (handle) {
+            Header(handle)->length = strlen(handle);
+        }
+    }
+
+    static char* NiString_AllocateAndCopyHandle(char* handle);
+    void NiString_TrimRight(char c);
+
+    char* handle;
+};
+
+// Removes trailing c characters.
+void NiString::NiString_TrimRight(char c) {
+    if (c == 0) {
+        return;
+    }
+    if (!handle) {
+        return;
+    }
+    CopyOnWrite();
+    uint32_t count = 0;
+    bool keepGoing = true;
+    for (int32_t i = Length() - 1; i >= 0 && keepGoing; --i) {
+        if (handle[i] == c) {
+            ++count;
+        } else {
+            keepGoing = false;
+        }
+    }
+    if (count > 0) {
+        *(handle + Length() - count) = 0;
+        CalcLength();
+    }
+}
+}   // namespace f4m_1429734d0
+
+// @f4 0x1429735a0
+// NiString::Concatenate   nistring.cpp:664
+namespace f4m_1429735b0 {
+void NiFree(void* pvMem);
+
+// src: Gamebryo (NiString: a reference-counted string handle with its header in front of the characters)
+class NiString
+{
+public:
+    typedef char* StringHandle;
+
+    explicit NiString(size_t stBuffLength)
+    {
+        m_kHandle = Allocate(stBuffLength);
+        m_kHandle[0] = '\0';
+        CalcLength();
+    }
+    explicit NiString(StringHandle kHandle) : m_kHandle(kHandle) {}
+    NiString(const NiString& kString)
+    {
+        m_kHandle = kString.m_kHandle;
+        IncRefCount(m_kHandle);
+    }
+    ~NiString()
+    {
+        DecRefCount(m_kHandle);
+    }
+
+    unsigned int Length() const { return (unsigned int)GetLength(m_kHandle); }
+    static size_t GetLength(const StringHandle& kHandle) { if (kHandle == 0) return 0; return GetHeader(kHandle)->m_cchStringLength; }
+
+    void Concatenate(const char* pcString);
+
+protected:
+    struct StringHeader
+    {
+        size_t m_cbBufferSize;
+        LONG64 m_RefCount;
+        size_t m_cchStringLength;
+    };
+
+    static char* Allocate(size_t stCount);
+    static char* AllocateAndCopyHandle(StringHandle kHandle);
+    size_t GetRefCount() const { if (m_kHandle == 0) return 0; return GetHeader(m_kHandle)->m_RefCount; }
+    bool Resize(unsigned int uiDelta);
+    void CopyOnWrite(bool bForceCopy = false)
+    {
+        if (GetRefCount() > 1 || bForceCopy)
+        {
+            StringHandle kOldHandle = m_kHandle;
+            m_kHandle = AllocateAndCopyHandle(kOldHandle);
+            DecRefCount(kOldHandle);
+        }
+    }
+    static StringHeader* GetHeader(StringHandle kHandle) { return (StringHeader*)(kHandle - sizeof(StringHeader)); }
+    static void IncRefCount(StringHandle kHandle)
+    {
+        if (kHandle)
+            InterlockedIncrement64(&GetHeader(kHandle)->m_RefCount);
+    }
+    static void DecRefCount(StringHandle& kHandle)
+    {
+        if (kHandle)
+        {
+            StringHeader* pkHeader = GetHeader(kHandle);
+            InterlockedDecrement64(&pkHeader->m_RefCount);
+            if (pkHeader->m_RefCount == 0)
+                Deallocate(kHandle);
+            kHandle = 0;
+        }
+    }
+    static void Deallocate(StringHandle& kHandle)
+    {
+        if (kHandle)
+        {
+            NiFree(GetHeader(kHandle));
+            kHandle = 0;
+        }
+    }
+    void CalcLength()
+    {
+        if (m_kHandle)
+            GetHeader(m_kHandle)->m_cchStringLength = strlen(m_kHandle);
+    }
+
+    StringHandle m_kHandle;
+};
+
+// NiString::Concatenate: appends pcString, also when pcString points into this string's own buffer.
+// src: PC_PDB_2019 0x1429735b0
+void NiString::Concatenate(const char* pcString)
+{
+    if (pcString == 0)
+        return;
+
+    unsigned int uiLength = (unsigned int)strlen(pcString);
+    if (uiLength > 0)
+    {
+        StringHandle kHandle = m_kHandle;
+        bool bHandleHeld = false;
+        if (pcString == m_kHandle)
+        {
+            IncRefCount(kHandle);
+            if (!Resize(uiLength))
+                CopyOnWrite(true);
+            bHandleHeld = true;
+        }
+        else
+        {
+            if (!Resize(uiLength))
+                CopyOnWrite();
+        }
+
+        strcpy_s(m_kHandle + Length(), uiLength + 1, pcString);
+        CalcLength();
+
+        if (bHandleHeld)
+            DecRefCount(kHandle);
+    }
+}
+}   // namespace f4m_1429735b0
+
+// @f4 0x1429736f0
+// NiString::Concatenate   nistring.cpp:715
+namespace f4m_142973700 {
+void NiFree(void* pvMem) throw();
+
+class NiString
+{
+public:
+    typedef char* StringHandle;
+    struct StringHeader
+    {
+        size_t m_cbBufferSize;
+        size_t m_RefCount;
+        size_t m_cchStringLength;
+    };
+
+    NiString(unsigned int uiBuffLength)
+    {
+        m_kHandle = Allocate(uiBuffLength);
+        m_kHandle[0] = 0;
+        CalcLength();
+    }
+    NiString() : m_kHandle(0) {}
+    NiString(const NiString& kString)
+    {
+        m_kHandle = kString.m_kHandle;
+        IncRefCount(m_kHandle);
+    }
+    ~NiString() { DecRefCount(m_kHandle); }
+
+    unsigned int Length() const
+    {
+        return (unsigned int)(m_kHandle == 0 ? 0 : GetLength(m_kHandle));
+    }
+
+    void SetAt(unsigned int ui, char c);
+    void Concatenate(char ch);
+    void ToUpper();
+    void ToLower();
+    NiString GetSubstring(unsigned int uiBegin, unsigned int uiEnd) const;
+    NiString Mid(unsigned int uiStart, unsigned int uiCount) const;
+    NiString Left(unsigned int uiCount) const;
+    NiString Right(unsigned int uiCount) const;
+
+protected:
+    static StringHandle Allocate(size_t stCount);
+    static StringHandle AllocateAndCopyHandle(StringHandle kHandle);
+    static size_t GetRefCount(const StringHandle& kHandle)
+    {
+        return GetRealBufferStart(kHandle)->m_RefCount;
+    }
+    void CopyOnWrite(bool bForceCopy = false)
+    {
+        if ((m_kHandle && GetRefCount(m_kHandle) > 1) || bForceCopy)
+        {
+            StringHandle kOldHandle = m_kHandle;
+            m_kHandle = AllocateAndCopyHandle(m_kHandle);
+            DecRefCount(kOldHandle);
+        }
+    }
+    static StringHeader* GetRealBufferStart(const StringHandle& kHandle)
+    {
+        return (StringHeader*)(kHandle - sizeof(StringHeader));
+    }
+    static size_t GetLength(const StringHandle& kHandle)
+    {
+        return GetRealBufferStart(kHandle)->m_cchStringLength;
+    }
+    static void IncRefCount(StringHandle& kHandle, bool bValidate = false)
+    {
+        if (kHandle == 0)
+            return;
+        _InterlockedIncrement64((__int64*)&GetRealBufferStart(kHandle)->m_RefCount);
+    }
+    static void DecRefCount(StringHandle& kHandle, bool bValidate = false)
+    {
+        if (kHandle == 0)
+            return;
+        StringHeader* pHeader = GetRealBufferStart(kHandle);
+        _InterlockedDecrement64((__int64*)&pHeader->m_RefCount);
+        if (pHeader->m_RefCount == 0)
+            Deallocate(kHandle);
+        kHandle = 0;
+    }
+    static void Deallocate(StringHandle& kHandle)
+    {
+        if (kHandle)
+        {
+            NiFree(GetRealBufferStart(kHandle));
+            kHandle = 0;
+        }
+    }
+    bool Resize(unsigned int uiDelta);
+    void SetLength(size_t stLength)
+    {
+        if (m_kHandle == 0)
+            return;
+        GetRealBufferStart(m_kHandle)->m_cchStringLength = stLength;
+    }
+    void CalcLength()
+    {
+        if (m_kHandle == 0)
+            return;
+        GetRealBufferStart(m_kHandle)->m_cchStringLength = strlen(m_kHandle);
+    }
+
+    StringHandle m_kHandle;
+};
+
+inline void NiStrncpy(char* pcDest, size_t stDestSize, const char* pcSrc, size_t stCount)
+{
+    strncpy_s(pcDest, stDestSize, pcSrc, stCount);
+}
+
+// src: PC_PDB_2019 0x142973700
+void NiString::Concatenate(char ch)
+{
+    if (!Resize(1))
+        CopyOnWrite();
+    size_t stLength = Length();
+    m_kHandle[stLength] = ch;
+    m_kHandle[stLength + 1] = 0;
+    CalcLength();
+}
+}   // namespace f4m_142973700
+
+// @f4 0x1429737a0
+// NiString::ToBool   nistring.cpp:740
+namespace f4m_1429737b0 {
+extern "C" {
+extern const char DAT_142c937f4[];
+extern const char DAT_142c937ec[];
+}
+
+struct NiString_1429737b0 {
+    const char* m_kHandle;
+    bool ToBool(bool& b) const;
+};
+
+// Parses a boolean value from the string after skipping leading whitespace.
+// src: PC_PDB_2019 0x1429737b0
+bool NiString_1429737b0::ToBool(bool& b) const {
+    size_t len = 0;
+    if (m_kHandle) {
+        len = *reinterpret_cast<const size_t*>(m_kHandle - 8);
+    }
+    bool ws = true;
+    uint32_t i = 0;
+    if (static_cast<uint32_t>(len) != 0) {
+        const char* p = m_kHandle;
+        do {
+            if (!ws) break;
+            char c = *p;
+            if (c != '\t' && c != ' ') ws = false;
+            ++i;
+            ++p;
+        } while (i < static_cast<uint32_t>(len));
+    }
+    const char* s = m_kHandle + i - 1;
+    if (strlen(s) < 4) return false;
+    if (_strnicmp(s, DAT_142c937f4, 4) == 0) {
+        b = true;
+        return true;
+    }
+    if (_strnicmp(s, DAT_142c937ec, 4) == 0) {
+        b = false;
+        return true;
+    }
+    return false;
+}
+}   // namespace f4m_1429737b0
+
+// @f4 0x142973900
+// NiString::ToInt   nistring.cpp:783
+namespace f4m_142973910 {
+class NiString {
+public:
+    char* handle;
+
+    unsigned int FindOneOf(const char* characters, unsigned int start = 0) const
+    {
+        if (!characters || !*characters || !handle)
+            return static_cast<unsigned int>(-1);
+        const char* found = strpbrk(handle + start, characters);
+        if (found) {
+            int offset = static_cast<int>(found - handle);
+            if (offset >= 0)
+                return offset;
+        }
+        return static_cast<unsigned int>(-1);
+    }
+
+    bool ToInt(int& value);
+};
+
+// src: PC_PDB_2019 0x142973910
+bool NiString::ToInt(int& value)
+{
+    if (!handle)
+        return false;
+    value = atoi(handle);
+    if (value == 0 && FindOneOf("-0") == static_cast<unsigned int>(-1))
+        return false;
+    return true;
+}
+}   // namespace f4m_142973910
+
+// @f4 0x142974400
+// NiString::FromBool   nistring.cpp:958
+namespace f4m_142974410 {
+extern "C" __declspec(dllimport) int __cdecl memcpy_s(void* dest, size_t destSize, const void* src, size_t count);
+
+char* NiString_Allocate(uint64_t size);
+
+struct BoolString_142974410
+{
+    BoolString_142974410* NiString_FromBool(bool value);
+
+    char* data;
+};
+
+BoolString_142974410* BoolString_142974410::NiString_FromBool(bool value)
+{
+    if (value)
+    {
+        char* p = NiString_Allocate(4);
+        if (p)
+        {
+            memcpy_s(p, 5, "TRUE", 5);
+            *(uint64_t*)(p - 8) = 4;
+        }
+        data = p;
+        if (p)
+            *(uint64_t*)(p - 8) = strlen(p);
+        return this;
+    }
+    char* p = NiString_Allocate(5);
+    if (p)
+    {
+        memcpy_s(p, 6, "FALSE", 6);
+        *(uint64_t*)(p - 8) = 5;
+    }
+    data = p;
+    if (p)
+        *(uint64_t*)(p - 8) = strlen(p);
+    return this;
+}
+}   // namespace f4m_142974410
+
+// @f4 0x1429744e0
+// NiString::FromFloat   nistring.cpp:967
+namespace f4m_1429744f0 {
+int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
+
+class NiString
+{
+public:
+    static NiString FromFloat(float f);
+    NiString(const char* pcString);
+    void Replace(const char* pcOld, const char* pcNew);
+
+protected:
+    static char* Allocate(size_t stLen);
+
+public:
+    char* m_kHandle;
+};
+
+NiString::NiString(const char* pcString)
+{
+    size_t len = strlen(pcString);
+    char* handle = Allocate(len);
+    if (handle)
+    {
+        memcpy_s(handle, len + 1, pcString, len + 1);
+        ((size_t*)handle)[-1] = len;
+    }
+    m_kHandle = handle;
+    if (m_kHandle)
+        ((size_t*)m_kHandle)[-1] = strlen(m_kHandle);
+}
+
+// src: PC_PDB_2019 0x1429744f0
+NiString NiString::FromFloat(float f)
+{
+    char acString[50];
+    FormatTextBuffer(acString, 50, "%f", (double)f);
+    NiString kString(acString);
+    kString.Replace(",", ".");
+    return kString;
+}
+}   // namespace f4m_1429744f0
+
+// @f4 0x142974660
+// NiString::FromPoint3   nistring.cpp:985
+namespace f4m_142974670 {
+int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
+char* NiString_Allocate(size_t length);
+
+// The characters of a counted string are preceded by this header.
+struct CountedStringHeader {
+    size_t length;
+};
+
+struct CountedString {
+    CountedString(const char* source) : text(Copy(source))
+    {
+        if (text) {
+            Header(text)->length = Length(text);
+        }
+    }
+
+    static CountedStringHeader* Header(char* characters) { return reinterpret_cast<CountedStringHeader*>(characters) - 1; }
+
+    static size_t Length(const char* characters) { return strlen(characters); }
+
+    static char* Copy(const char* source)
+    {
+        size_t length = Length(source);
+        char* copy = NiString_Allocate(length);
+        if (copy) {
+            memcpy_s(copy, length + 1, source, length + 1);
+            Header(copy)->length = length;
+        }
+        return copy;
+    }
+
+    char* text;
+};
+
+// Formats the vector as text and returns it as a counted string.
+CountedString NiString_FromPoint3(const NiPoint3& vector)
+{
+    char buffer[0x80];
+    FormatTextBuffer(buffer, 0x80, "(%f, %f, %f)", vector.x, vector.y, vector.z);
+    return CountedString(buffer);
+}
+}   // namespace f4m_142974670
+
+// @f4 0x142974730
+// NiString::FromRGB   nistring.cpp:994
+namespace f4m_142974740 {
+// NiString_FromRGB: makes a text string of a colour, "#RGB(r, g, b)" with the three channels printed by
+// FormatTextBuffer (bound by name in the symbol map) into a 128-byte buffer. The string keeps its length in a header
+// just before its characters: the buffer is copied into a block of the text's length (NiString_Allocate) whose header
+// gets the length, and the string's constructor then counts the length again. The string and the colour are private
+// stand-ins in own words, structured after the Gamebryo 2.6 SDK's string class.
+
+int FormatTextBuffer(char* buffer, size_t bufferSize, const char* format, ...);
+
+struct RGBColor
+{
+    float r;
+    float g;
+    float b;
+};
+
+char* NiString_Allocate(size_t length);   // a string block for the given length
+
+class TextString
+{
+public:
+    // The header before the characters.
+    struct Header
+    {
+        size_t length;
+    };
+
+    TextString(const char* text)
+    {
+        handle = MakeHandle(text);
+        UpdateLength();
+    }
+
+    static Header* GetHeader(char* characters) { return reinterpret_cast<Header*>(characters) - 1; }
+    Header* GetHeader() const { return GetHeader(handle); }
+
+    // A new block holding a copy of the text, its length in the header.
+    static char* MakeHandle(const char* text)
+    {
+        size_t length = strlen(text);
+        char* characters = NiString_Allocate(length);
+        if (characters)
+        {
+            memcpy_s(characters, length + 1, text, length + 1);
+            GetHeader(characters)->length = length;
+        }
+        return characters;
+    }
+
+    void UpdateLength()
+    {
+        if (handle)
+            GetHeader()->length = strlen(handle);
+    }
+
+    static TextString NiString_FromRGB(RGBColor& color);
+
+    char* handle;
+};
+
+TextString TextString::NiString_FromRGB(RGBColor& color)
+{
+    char text[128];
+    FormatTextBuffer(text, 128, "#RGB(%f, %f, %f)", color.r, color.g, color.b);
+    TextString result(text);
+    return result;
+}
+}   // namespace f4m_142974740
+
+// @f4 0x142974800
+// NiString::FromRGBA   nistring.cpp:1004
+namespace f4m_142974810 {
+int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
+
+class NiColorA
+{
+public:
+    float r;
+    float g;
+    float b;
+    float a;
+};
+
+class NiString
+{
+public:
+    static NiString FromRGBA(NiColorA& kColor);
+    NiString(const char* pcString);
+
+protected:
+    static char* Allocate(size_t stLen);
+
+public:
+    char* m_kHandle;
+};
+
+NiString::NiString(const char* pcString)
+{
+    size_t len = strlen(pcString);
+    char* handle = Allocate(len);
+    if (handle)
+    {
+        memcpy_s(handle, len + 1, pcString, len + 1);
+        ((size_t*)handle)[-1] = len;
+    }
+    m_kHandle = handle;
+    if (m_kHandle)
+        ((size_t*)m_kHandle)[-1] = strlen(m_kHandle);
+}
+
+// src: PC_PDB_2019 0x142974810
+NiString NiString::FromRGBA(NiColorA& kColor)
+{
+    char acString[160];
+    FormatTextBuffer(acString, 160, "#RGBA(%f, %f, %f, %f)", (double)kColor.r, (double)kColor.g, (double)kColor.b, (double)kColor.a);
+    return NiString(acString);
+}
+}   // namespace f4m_142974810
+
+// @f4 0x1429748f0
+// NiString::operator=   nistring.cpp:1085
+namespace f4m_142974900 {
+struct Holder_142974900 {
+    void* value;
+};
+void NiString_SetBuffer(Holder_142974900* holder, Holder_142974900* other);
+
+// Assigns from the other holder unless both already hold the same value.
+Holder_142974900* NiString_op_assign(Holder_142974900* holder, Holder_142974900* other)
+{
+    if (other->value != holder->value) {
+        NiString_SetBuffer(holder, other);
+    }
+    return holder;
+}
+}   // namespace f4m_142974900
+
+// @f4 0x142974920
+// NiString::operator=   nistring.cpp:1115
+namespace f4m_142974930 {
+// src: PC_PDB_2019 0x142974930
+// NiString::operator=(char*) (Gamebryo/CoreLibs/NiMain/NiString.cpp): releases the current string body and replaces it
+// with a fresh reference-counted copy of the given C string.
+
+void NiFree(void* pvMem);
+
+// src: PC_PDB_2019 (NiString: a handle to a reference-counted body; the header in front of the characters holds the
+// buffer size, the reference count and the length)
+class NiString
+{
+public:
+    typedef char* StringHandle;
+
+    NiString& operator=(char* lpsz);
+
+protected:
+    static StringHandle Allocate(size_t stStrLength);
+
+    static void* GetRealBufferStart(const StringHandle& kHandle) { return (size_t*)kHandle - 3; }
+    static void IncRefCount(StringHandle& kHandle);
+    static void DecRefCount(StringHandle& kHandle)
+    {
+        if (kHandle == 0)
+            return;
+        size_t* pkMem = (size_t*)GetRealBufferStart(kHandle);
+        _InterlockedDecrement64((__int64*)&pkMem[1]);
+        if (pkMem[1] == 0)
+            Deallocate(kHandle);
+        kHandle = 0;
+    }
+    static void SetLength(StringHandle& kHandle, size_t stLength) { ((size_t*)kHandle)[-1] = stLength; }
+
+    static void Deallocate(StringHandle& kHandle)
+    {
+        if (kHandle)
+        {
+            NiFree(GetRealBufferStart(kHandle));
+            kHandle = 0;
+        }
+    }
+
+    static __forceinline StringHandle AllocateAndCopy(const char* pcStr)
+    {
+        if (pcStr == 0)
+            return 0;
+        size_t stLen = strlen(pcStr);
+        StringHandle kHandle = Allocate(stLen);
+        if (kHandle == 0)
+            return 0;
+        memcpy_s(kHandle, stLen + 1, pcStr, stLen + 1);
+        SetLength(kHandle, stLen);
+        return kHandle;
+    }
+
+    void CalcLength()
+    {
+        if (m_kHandle)
+            SetLength(m_kHandle, strlen(m_kHandle));
+    }
+
+    StringHandle m_kHandle;   // 00
+};
+
+NiString& NiString::operator=(char* lpsz)
+{
+    if (lpsz == m_kHandle)
+        return *this;
+
+    DecRefCount(m_kHandle);
+    m_kHandle = AllocateAndCopy(lpsz);
+    CalcLength();
+    return *this;
+}
+}   // namespace f4m_142974930
+
+// @f4 0x142974a00
+// NiString::operator=   nistring.cpp:1094
+namespace f4m_142974a10 {
+// src: PC_PDB_2019 0x142974a10
+// NiString::operator=(char*) (Gamebryo/CoreLibs/NiMain/NiString.cpp): releases the current string body and replaces it
+// with a fresh reference-counted copy of the given C string.
+
+void NiFree(void* pvMem);
+
+// src: PC_PDB_2019 (NiString: a handle to a reference-counted body; the header in front of the characters holds the
+// buffer size, the reference count and the length)
+class NiString
+{
+public:
+    typedef char* StringHandle;
+
+    NiString& NiString_op_assign_2(char* lpsz);
+
+protected:
+    static StringHandle Allocate(size_t stStrLength);
+
+    static void* GetRealBufferStart(const StringHandle& kHandle) { return (size_t*)kHandle - 3; }
+    static void IncRefCount(StringHandle& kHandle);
+    static void DecRefCount(StringHandle& kHandle)
+    {
+        if (kHandle == 0)
+            return;
+        size_t* pkMem = (size_t*)GetRealBufferStart(kHandle);
+        _InterlockedDecrement64((__int64*)&pkMem[1]);
+        if (pkMem[1] == 0)
+            Deallocate(kHandle);
+        kHandle = 0;
+    }
+    static void SetLength(StringHandle& kHandle, size_t stLength) { ((size_t*)kHandle)[-1] = stLength; }
+
+    static void Deallocate(StringHandle& kHandle)
+    {
+        if (kHandle)
+        {
+            NiFree(GetRealBufferStart(kHandle));
+            kHandle = 0;
+        }
+    }
+
+    static __forceinline StringHandle AllocateAndCopy(const char* pcStr)
+    {
+        if (pcStr == 0)
+            return 0;
+        size_t stLen = strlen(pcStr);
+        StringHandle kHandle = Allocate(stLen);
+        if (kHandle == 0)
+            return 0;
+        memcpy_s(kHandle, stLen + 1, pcStr, stLen + 1);
+        SetLength(kHandle, stLen);
+        return kHandle;
+    }
+
+    void CalcLength()
+    {
+        if (m_kHandle)
+            SetLength(m_kHandle, strlen(m_kHandle));
+    }
+
+    StringHandle m_kHandle;   // 00
+};
+
+NiString& NiString::NiString_op_assign_2(char* lpsz)
+{
+    if (lpsz == m_kHandle)
+        return *this;
+
+    DecRefCount(m_kHandle);
+    m_kHandle = AllocateAndCopy(lpsz);
+    CalcLength();
+    return *this;
+}
+}   // namespace f4m_142974a10
+
+// @f4 0x142974b70
+// NiString::operator=   nistring.cpp:1105
+namespace f4m_142974b80 {
+// src: PC_PDB_2019 0x142974b80
+
+void* NiMalloc(size_t stSize);
+void NiFree(void* pvMem);
+
+class NiString
+{
+public:
+    typedef char* StringHandle;
+    struct StringHeader
+    {
+        size_t m_cbBufferSize;
+        __int64 m_RefCount;
+        size_t m_cchStringLength;
+    };
+
+    NiString& operator=(char ch);
+    void Concatenate(char ch);
+
+protected:
+    bool Resize(unsigned int uiDelta);
+    static char* AllocateAndCopyHandle(char* kHandle);
+
+    static StringHeader* GetRealBufferStart(StringHandle kHandle) { return ((StringHeader*)kHandle) - 1; }
+    static size_t GetRefCount(StringHandle kHandle) { return GetRealBufferStart(kHandle)->m_RefCount; }
+    static size_t GetLength(StringHandle kHandle) { return kHandle ? GetRealBufferStart(kHandle)->m_cchStringLength : 0; }
+    static void Deallocate(StringHandle& kHandle)
+    {
+        if (kHandle)
+        {
+            NiFree(GetRealBufferStart(kHandle));
+            kHandle = 0;
+        }
+    }
+    static void DecRefCount(StringHandle& kHandle)
+    {
+        if (kHandle == 0)
+            return;
+        StringHeader* pString = GetRealBufferStart(kHandle);
+        _InterlockedDecrement64(&pString->m_RefCount);
+        if (pString->m_RefCount == 0)
+            Deallocate(kHandle);
+    }
+    static StringHandle Allocate(size_t stStrLength)
+    {
+        size_t stBufferSize = 0x20;
+        StringHeader* pString = (StringHeader*)NiMalloc(stBufferSize);
+        StringHandle kHandle = (StringHandle)(pString + 1);
+        pString->m_cbBufferSize = stBufferSize;
+        pString->m_RefCount = 1;
+        pString->m_cchStringLength = 0;
+        return kHandle;
+    }
+    void CalcLength()
+    {
+        if (m_kHandle)
+            GetRealBufferStart(m_kHandle)->m_cchStringLength = strlen(m_kHandle);
+    }
+    void CopyOnWrite()
+    {
+        if (m_kHandle && GetRefCount(m_kHandle) > 1)
+        {
+            StringHandle kHandle = m_kHandle;
+            m_kHandle = AllocateAndCopyHandle(kHandle);
+            DecRefCount(kHandle);
+        }
+    }
+
+    StringHandle m_kHandle;
+};
+
+NiString& NiString::operator=(char ch)
+{
+    if (m_kHandle)
+    {
+        DecRefCount(m_kHandle);
+        m_kHandle = 0;
+    }
+    m_kHandle = Allocate(1);
+    m_kHandle[0] = ch;
+    m_kHandle[1] = '\0';
+    CalcLength();
+    return *this;
+}
+}   // namespace f4m_142974b80
+
+// @f4 0x142974c20
+// NiString::operator+=   nistring.cpp:1140
+namespace f4m_142974c30 {
+void NiString_Concatenate(void* result, void* value);
+
+// Builds the result from the value the second argument points to.
+void* NiString_op_add(void* result, void** source)
+{
+    NiString_Concatenate(result, *source);
+    return result;
+}
+}   // namespace f4m_142974c30
+
+// @f4 0x142974c40
+// NiString::operator+=   nistring.cpp:1134
+namespace f4m_142974c50 {
+void NiString_Concatenate_2(void* apThis);
+
+void* NiString_op_add_2(void* apThis)
+{
+	NiString_Concatenate_2(apThis);
+	return apThis;
+}
+}   // namespace f4m_142974c50
+
+// @f4 0x142974c60
+// NiString::operator+=   nistring.cpp:1146
+namespace f4m_142974c70 {
+void NiString_Concatenate(void* apThis);
+
+void* NiString_op_add_3(void* apThis)
+{
+	NiString_Concatenate(apThis);
+	return apThis;
+}
+}   // namespace f4m_142974c70
+
+// @f4 0x142974c80
+// NiString::operator+=   nistring.cpp:1152
+namespace f4m_142974c90 {
+void NiString_Concatenate(void* apThis);
+
+void* NiString_op_add_4(void* apThis)
+{
+	NiString_Concatenate(apThis);
+	return apThis;
+}
+}   // namespace f4m_142974c90
+
+// @f4 0x142974ca0
+// NiString::operator+=   nistring.cpp:1158
+namespace f4m_142974cb0 {
+void* BSFixedString_QString(void*);
+void NiString_Concatenate(void*, void*);
+
+void* NiString_op_add_5(void* object, void* object2)
+{
+    NiString_Concatenate(object, BSFixedString_QString(object2));
+    return object;
+}
+}   // namespace f4m_142974cb0
+
+// @f4 0x142974cd0
+// operator+   nistring.cpp:1328
+namespace f4m_142974ce0 {
+// Assigns a C string to a fixed string, taking a reference on its block.
+// src: reasoned name (0x1429735b0, BSFixedString::Assign)
+extern "C" void NiString_Concatenate(void* self, const char* text);
+
+// The header a string block keeps in front of its characters: the reference
+// count and the cached length.  src: Fallout 3 / New Vegas twin
+struct StringBlock
+{
+    volatile __int64 refCount;   // 0x00
+    __int64 length;              // 0x08
+};
+
+// A reference-counted, copy-on-write string.  src: Fallout 3 / New Vegas twin
+// (BSFixedString: the characters sit just past a StringBlock header)
+struct BSFixedString
+{
+    const char* data;   // 0x00
+
+    BSFixedString(const BSFixedString& other) : data(other.data)
+    {
+        if (this->data != NULL) {
+            StringBlock* block = reinterpret_cast<StringBlock*>(
+                const_cast<char*>(this->data)) - 1;
+            _InterlockedIncrement64(&block->refCount);
+        }
+    }
+};
+
+// The source of a line's lookup name.  src: reasoned name
+struct NameSource
+{
+    const char* text;   // 0x00
+};
+
+// A chat line: its text and the string table it belongs to.
+// src: reasoned name
+struct ChatLine
+{
+    BSFixedString text;   // 0x00
+
+    ChatLine(const BSFixedString& text, const NameSource* source);
+};
+
+// src: reasoned name
+ChatLine::ChatLine(const BSFixedString& text, const NameSource* source)
+    : text(text)
+{
+    NiString_Concatenate(&this->text, source->text);
+}
+}   // namespace f4m_142974ce0
+
+// @f4 0x142974d00
+// operator+   nistring.cpp:1164
+namespace f4m_142974d10 {
+struct SharedName;
+void NiString_Concatenate_2(SharedName* name, bool flag);
+
+// A pointer to a shared string whose 64-bit count sits 0x10 bytes before the text.
+struct SharedName {
+    SharedName(const SharedName& other, bool flag);
+
+    char* text;
+};
+
+SharedName::SharedName(const SharedName& other, bool flag) : text(other.text) {
+    if (text) {
+        _InterlockedIncrement64(reinterpret_cast<__int64*>(text - 0x10));
+    }
+    NiString_Concatenate_2(this, flag);
+}
+}   // namespace f4m_142974d10
+
+// @f4 0x142974d40
+// operator+   nistring.cpp:1171
+namespace f4m_142974d50 {
+struct StringBufferHeader
+{
+    size_t allocationSize;
+    size_t references;
+    size_t length;
+};
+
+void* NiMalloc_f(size_t bytes);
+
+struct SharedString
+{
+    char* characters;
+
+    void UpdateLength()
+    {
+        char* text = characters;
+        if (text)
+        {
+            const size_t length = strlen(text);
+            (reinterpret_cast<StringBufferHeader*>(text) - 1)->length = length;
+        }
+    }
+
+    SharedString* op_plus(char first, const SharedString& suffix);
+};
+
+void NiString_Concatenate(SharedString* destination, const char* suffix);
+
+SharedString* SharedString::op_plus(char first, const SharedString& suffix)
+{
+    const size_t initialAllocationSize = 32;
+    StringBufferHeader* buffer = static_cast<StringBufferHeader*>(NiMalloc_f(initialAllocationSize));
+    buffer->allocationSize = initialAllocationSize;
+    buffer->references = 1;
+    buffer->length = 0;
+    char* text = reinterpret_cast<char*>(buffer + 1);
+    characters = text;
+    text[0] = first;
+    text[1] = '\0';
+    UpdateLength();
+    NiString_Concatenate(this, suffix.characters);
+    return this;
+}
+}   // namespace f4m_142974d50
+
+// @f4 0x142974dd0
+// operator+   nistring.cpp:1335
+namespace f4m_142974de0 {
+void NiString_Concatenate(uint64_t, uint64_t);
+
+int64_t * op_plus_2(int64_t *argument1,int64_t *argument2,uint64_t argument3)
+
+{
+  int64_t value1;
+  
+  value1 = *argument2;
+  *argument1 = value1;
+  if (value1 != 0) {
+    _InterlockedIncrement64((__int64 *)(value1 + -0x10));
+  }
+  NiString_Concatenate((uint64_t)(argument1),(uint64_t)(argument3));
+  return argument1;
+}
+}   // namespace f4m_142974de0
+
+// @f4 0x142974e00
+// operator+   nistring.cpp:1342
+namespace f4m_142974e10 {
+struct Holder_142974d10 {
+    char* data;
+};
+const char* BSFixedString_QString(void* name);
+void NiString_Concatenate(void* result, void* value);
+
+// Shares the other's buffer (reference count 16 bytes before it), then runs NiString_Concatenate with the name's text.
+Holder_142974d10* op_plus_3(Holder_142974d10* holder, const Holder_142974d10* other, void* name)
+{
+    char* data = other->data;
+    holder->data = data;
+    if (data) {
+        _InterlockedIncrement64(reinterpret_cast<long long*>(data - 0x10));
+    }
+    NiString_Concatenate(holder, const_cast<char*>(BSFixedString_QString(name)));
+    return holder;
+}
+}   // namespace f4m_142974e10
+
+// @f4 0x142974e40
+// operator+   nistring.cpp:1349
+namespace f4m_142974e50 {
+class NiString;
+char* NiString_AllocateAndCopy(const char* string) throw();          // NiString::AllocateAndCopy
+void NiString_Concatenate(NiString* string, const char* other);  // NiString::Concatenate(const char*)
+
+// Gamebryo's reference-counted string: the handle points at the characters, the length is stored just before them.
+// src: Gamebryo (NiString)
+class NiString {
+public:
+    NiString(const char* string)
+    {
+        m_kHandle = NiString_AllocateAndCopy(string);
+        CalcLength();
+    }
+
+    void CalcLength()
+    {
+        if (m_kHandle)
+            ((size_t*)m_kHandle)[-1] = strlen(m_kHandle);
+    }
+
+    void Concatenate(const NiString& other) { NiString_Concatenate(this, other.m_kHandle); }
+
+    char* m_kHandle;
+};
+
+// src: Gamebryo (NiString.cpp operator+)
+NiString operator+(const char* left, const NiString& right)
+{
+    NiString result(left);
+    result.Concatenate(right);
+    return result;
+}
+}   // namespace f4m_142974e50
+
+// @f4 0x142974e90
+// operator+   nistring.cpp:1356
+namespace f4m_142974ea0 {
+extern uint64_t BSFixedString_QString(uint64_t);
+extern void NiString_Concatenate(uint64_t, uint64_t);
+extern uint64_t NiString_AllocateAndCopy(uint64_t);
+
+int64_t * op_plus_4(int64_t *argument1,uint64_t argument2,uint64_t *argument3)
+{
+  uint64_t value1;
+  int64_t value2;
+  int64_t value3;
+
+  value1 = BSFixedString_QString(argument2);
+  value2 = NiString_AllocateAndCopy(value1);
+  *argument1 = value2;
+  if (value2 != 0) {
+    value3 = strlen((char *)value2);
+    *(int64_t *)(value2 + -8) = value3;
+  }
+  NiString_Concatenate((uint64_t)argument1, *argument3);
+  return argument1;
+}
+}   // namespace f4m_142974ea0
+
+// @f4 0x142974ef0
+// NiString::MakeExternalCopy   nistring.cpp:1363
+namespace f4m_142974f00 {
+extern "C" void* NiMalloc_f(size_t);
+class NiString
+{
+public:
+    char* MakeExternalCopy();
+private:
+    char* m_kHandle;
+};
+// src: PC_PDB_2019 0x142974f00
+char* NiString::MakeExternalCopy()
+{
+    char* handle = m_kHandle;
+    size_t length = handle == 0 ? 0 : *(size_t*)(handle - 8);
+    unsigned int size = (unsigned int)length + 1;
+    char* copy = (char*)NiMalloc_f(size);
+    char** slot = &m_kHandle;
+    strcpy_s(copy, size, *slot);
+    return copy;
+}
+}   // namespace f4m_142974f00
+
+// @f4 0x142974f50
+// NiString::Allocate   nistring.cpp:27
+namespace f4m_142974f60 {
+// src: RTTI / symbols in the executable
+extern "C" void* NiMalloc_f(size_t bytes);
+
+char* NiString_Allocate(uint64_t stStrLength)
+{
+    uint64_t one = 1;
+    uint64_t len = stStrLength;
+    if (len == 0)
+        len = one;
+    uint64_t total = (uint32_t)(len + 0x19);
+    uint64_t cap;
+    if (total < 0x20)
+        cap = 0x20;
+    else if (total < 0x40)
+        cap = 0x40;
+    else if (total < 0x80)
+        cap = 0x80;
+    else if (total < 0xff)
+        cap = 0xff;
+    else if (total < 0x200)
+        cap = 0x200;
+    else if (total < 0x400)
+        cap = 0x400;
+    else
+        cap = total + 1;
+    char* p = (char*)NiMalloc_f(cap);
+    *(uint64_t*)p = cap;
+    *(uint64_t*)(p + 8) = one;
+    *(uint64_t*)(p + 0x10) = 0;
+    return p + 0x18;
+}
+}   // namespace f4m_142974f60
+
+// @f4 0x142974fe0
+// NiString::AllocateAndCopy   nistring.cpp:44
+namespace f4m_142974ff0 {
+void* NiString_Allocate(size_t size);
+
+void* NiString_AllocateAndCopy(const char* str)
+{
+    if (str == 0)
+        return 0;
+
+    size_t len = strlen(str);
+
+    char* buffer = (char*)NiString_Allocate(len);
+    if (buffer == 0)
+        return 0;
+
+    memcpy_s(buffer, len + 1, str, len + 1);
+    *(size_t*)(buffer - 8) = len;
+    return buffer;
+}
+}   // namespace f4m_142974ff0
+
+// @f4 0x142975060
+// NiString::AllocateAndCopyHandle   nistring.cpp:62
+namespace f4m_142975070 {
+uint64_t NiMalloc_f(uint64_t);
+
+uint64_t NiString_AllocateAndCopyHandle(uint64_t arg1)
+{
+    if (!(arg1 != 0)) {
+        return static_cast<uint64_t>(0);
+    }
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 - 0x18);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 - 0x8);
+    const uint64_t callResult1 = NiMalloc_f(value1);
+    *reinterpret_cast<uint64_t*>(callResult1) = value1;
+    *reinterpret_cast<uint64_t*>(callResult1 + 0x8) = 1;
+    *reinterpret_cast<uint64_t*>(callResult1 + 0x10) = value2;
+    static_cast<uint32_t>(memcpy_s(reinterpret_cast<void*>(callResult1 + 0x18), static_cast<size_t>(value2 + 0x1), reinterpret_cast<const void*>(arg1), static_cast<size_t>(value2 + 0x1)));
+    return callResult1 + 0x18;
+}
+}   // namespace f4m_142975070
+
+// @f4 0x1429750d0
+// NiString::Deallocate   nistring.cpp:80
+namespace f4m_1429750e0 {
+struct Holder_1429750e0 {
+    char* data;
+};
+void NiFree_f(void* block);
+
+// Frees the held block (it starts 0x18 bytes before the data), if any, and clears the holder.
+void NiString_Deallocate(Holder_1429750e0* holder)
+{
+    if (holder->data) {
+        NiFree_f(holder->data - 0x18);
+        holder->data = 0;
+    }
+}
+}   // namespace f4m_1429750e0
+
+// @f4 0x142975120
+// NiString::DecRefCount   nistring.cpp:110
+namespace f4m_142975130 {
+struct Holder_142975130 {
+    char* text;
+};
+void NiFree_f(void* block);
+
+// Releases the shared text (reference count 16 bytes before it), freeing its block (24 bytes before) on the last one.
+void NiString_DecRefCount(Holder_142975130* holder)
+{
+    char* text = holder->text;
+    if (text) {
+        _InterlockedDecrement64(reinterpret_cast<long long*>(text - 0x10));
+        if (*reinterpret_cast<long long*>(text - 0x10) == 0) {
+            if (holder->text) {
+                NiFree_f(holder->text - 0x18);
+                holder->text = 0;
+            }
+        }
+        holder->text = 0;
+    }
+}
+}   // namespace f4m_142975130
+
+// @f4 0x1429752c0
+// NiString::Resize   nistring.cpp:693
+namespace f4m_1429752d0 {
+void NiFree(void* apMem);
+
+class NiString
+{
+protected:
+    static char* Allocate(size_t auiStrLength);
+
+    static size_t GetRealBufferSize(char* apHandle)
+    {
+        if (apHandle == 0)
+            return 0;
+        return *reinterpret_cast<size_t*>(apHandle - 0x18) - 0x18;
+    }
+
+    static size_t GetLength(const char* apHandle)
+    {
+        if (apHandle == 0)
+            return 0;
+        return *reinterpret_cast<const size_t*>(apHandle - 8);
+    }
+
+    static __int64* GetRefCountPtr(char* apHandle)
+    {
+        return reinterpret_cast<__int64*>(apHandle - 0x10);
+    }
+
+    void Deallocate(char*& arpHandle)
+    {
+        if (arpHandle)
+        {
+            NiFree(arpHandle - 0x18);
+            arpHandle = 0;
+        }
+    }
+
+    void DecRefCount(char*& arpHandle)
+    {
+        if (arpHandle)
+        {
+            __int64* pRefCount = GetRefCountPtr(arpHandle);
+            _InterlockedDecrement64(pRefCount);
+            if (*pRefCount == 0)
+            {
+                Deallocate(arpHandle);
+            }
+            arpHandle = 0;
+        }
+    }
+
+    void CalcLength()
+    {
+        if (m_kHandle)
+        {
+            *reinterpret_cast<size_t*>(m_kHandle - 8) = strlen(m_kHandle);
+        }
+    }
+
+    bool Resize(unsigned int uiDelta);
+
+private:
+    char* m_kHandle;
+};
+
+// src: PC_PDB_2019 0x1429752d0
+bool NiString::Resize(unsigned int uiDelta)
+{
+    size_t stNewSize = static_cast<unsigned int>(GetLength(m_kHandle)) + uiDelta;
+    if (stNewSize + 1 > GetRealBufferSize(m_kHandle))
+    {
+        char* pcNewHandle = Allocate(stNewSize);
+        unsigned int uiCopyLen = static_cast<unsigned int>(GetLength(m_kHandle));
+        memcpy_s(pcNewHandle, stNewSize, m_kHandle, static_cast<unsigned int>(GetLength(m_kHandle)));
+        pcNewHandle[uiCopyLen] = '\0';
+        DecRefCount(m_kHandle);
+        m_kHandle = pcNewHandle;
+        CalcLength();
+        return true;
+    }
+    return false;
+}
+}   // namespace f4m_1429752d0
+
+// @f4 0x1429753c0
+// NiString::SetBuffer   nistring.cpp:265
+namespace f4m_1429753d0 {
+// Frees an allocation through the engine allocator.  src: symbol (?NiFree@@YAXPEAX@Z)
+extern "C" void NiFree_f(void* pBlock);
+
+// The header in front of a reference-counted payload: the payload starts at
+// +0x18 and the shared 64-bit count sits at +0x08.  src: reasoned name
+struct RefCountHeader
+{
+    uint32_t m_uiPad00;              // +0x00
+    uint32_t m_uiPad04;
+    long long m_iRefCount;           // +0x08
+    uint64_t m_uiPad10;              // +0x10
+};
+
+// Assigns one reference-counted pointer to another.  src: reasoned name
+void NiString_SetBuffer(void** ppDst, void** ppSrc)
+{
+    void* pOld = *ppDst;
+    if (*ppSrc == pOld)
+        return;
+
+    if (pOld != 0)
+    {
+        RefCountHeader* pOldHeader = (RefCountHeader*)((char*)pOld - 0x18);
+        _InterlockedDecrement64(&pOldHeader->m_iRefCount);
+        if (pOldHeader->m_iRefCount == 0)
+        {
+            if (*ppDst != 0)
+            {
+                NiFree_f((char*)*ppDst - 0x18);
+                *ppDst = 0;
+            }
+        }
+        *ppDst = 0;
+    }
+
+    if (*ppSrc != 0)
+    {
+        RefCountHeader* pNewHeader = (RefCountHeader*)((char*)*ppSrc - 0x18);
+        _InterlockedIncrement64(&pNewHeader->m_iRefCount);
+    }
+
+    *ppDst = *ppSrc;
+}
+}   // namespace f4m_1429753d0
+
+// @f4 0x142975460
+// NiString::CopyOnWrite   nistring.cpp:275
+namespace f4m_142975470 {
+void NiFree(void* p);
+
+struct Header_142975470
+{
+    uint64_t capacity;              // 0x00
+    unsigned long long refCount;    // 0x08
+    uint64_t length;                // 0x10
+};
+
+class NiString
+{
+protected:
+    void CopyOnWrite(bool bForceCopy);
+    static char* AllocateAndCopyHandle(char* pcHandle);
+
+public:
+    char* m_kHandle;
+};
+
+// src: PC_PDB_2019 0x142975470
+void NiString::CopyOnWrite(bool bForceCopy)
+{
+    char* old = m_kHandle;
+    if ((old && ((Header_142975470*)(old - 0x18))->refCount > 1) || bForceCopy)
+    {
+        m_kHandle = AllocateAndCopyHandle(old);
+        if (old)
+        {
+            Header_142975470* header = (Header_142975470*)(old - 0x18);
+            _InterlockedDecrement64((long long*)&header->refCount);
+            if (header->refCount == 0)
+                NiFree(header);
+        }
+    }
+}
+}   // namespace f4m_142975470
+
+// @f4 0x1429754c0
+// NiString::CopyOnWriteAndResize   nistring.cpp:285
+namespace f4m_1429754d0 {
+// NiString::CopyOnWriteAndResize  // src: PDB 1.10.155
+
+void NiFree(void* pvMemory);
+
+struct NiStringHandle
+{
+    void* m_pvUnk00;
+    uint64_t m_uiRefCount;
+    uint64_t m_uiUnk10;
+    char m_acString[1];
+};
+
+class NiString
+{
+public:
+    void NiString_CopyOnWriteAndResize(unsigned int uiSize, bool bForceCopy);
+
+protected:
+    bool Resize(unsigned int uiSize);
+    static char* AllocateAndCopyHandle(char* pcData);
+
+    char* m_pcData;
+};
+
+void NiString::NiString_CopyOnWriteAndResize(unsigned int uiSize, bool bForceCopy)
+{
+    if (Resize(uiSize))
+        return;
+
+    char* pcOld = m_pcData;
+    if ((pcOld && reinterpret_cast<NiStringHandle*>(pcOld - 0x18)->m_uiRefCount > 1) || bForceCopy)
+    {
+        m_pcData = AllocateAndCopyHandle(pcOld);
+        if (pcOld)
+        {
+            NiStringHandle* pkOld = reinterpret_cast<NiStringHandle*>(pcOld - 0x18);
+            _InterlockedDecrement64(reinterpret_cast<__int64*>(&pkOld->m_uiRefCount));
+            if (pkOld->m_uiRefCount == 0)
+                NiFree(pkOld);
+        }
+    }
+}
+}   // namespace f4m_1429754d0
+
+// @f4 0x142975580
+// NiString::vformat   nistring.cpp:1037
+namespace f4m_142975590 {
+// src: PC_PDB_2019 0x142975590
+// NiString owns a handle to a buffer with a 24-byte header before the characters.
+struct NiString
+{
+    char* m_kHandle;  // src: PDB 1.10.155
+
+    char* vformat(const char* fmt, char* argPtr);  // src: PC_PDB_2019 0x142975590
+};
+
+extern "C" __declspec(dllimport) int _vsnprintf_s(char* buffer, size_t bufferSize, size_t count, const char* format, char* argPtr);
+extern "C" void* NiMalloc_f(size_t size);
+extern "C" void NiFree_f(void* ptr);
+
+char* NiString::vformat(const char* fmt, char* argPtr)  // src: PC_PDB_2019 0x142975590
+{
+    char* handle = m_kHandle;
+    size_t capacity;
+    if (handle == nullptr)
+        capacity = 0;
+    else
+        capacity = *(size_t*)(handle - 0x18) - 0x18;
+
+    int written = -1;
+    if (capacity != 0)
+        _vsnprintf_s(handle, capacity, capacity - 1, fmt, argPtr);
+
+    while (true)
+    {
+        if (written >= 0)
+        {
+            if (handle == nullptr)
+                goto allocate;
+            if ((unsigned int)written != capacity - 1)
+                break;
+        }
+        if (handle != nullptr)
+            NiFree_f(handle - 0x18);
+
+    allocate:
+        size_t doubled = capacity + capacity;
+        if (doubled == 0)
+            doubled = 1;
+        size_t wanted = (unsigned int)(doubled + 25);
+        size_t allocSize;
+        if (wanted < 0x20)
+            allocSize = 0x20;
+        else if (wanted < 0x40)
+            allocSize = 0x40;
+        else if (wanted < 0x80)
+            allocSize = 0x80;
+        else if (wanted < 0xff)
+            allocSize = 0xff;
+        else if (wanted < 0x200)
+            allocSize = 0x200;
+        else if (wanted < 0x400)
+            allocSize = 0x400;
+        else
+            allocSize = wanted + 1;
+
+        void* memory = NiMalloc_f(allocSize);
+        *(size_t*)memory = allocSize;
+        handle = (char*)memory + 0x18;
+        *(size_t*)((char*)memory + 8) = 1;
+        *(size_t*)((char*)memory + 0x10) = 0;
+
+        if (handle == nullptr)
+            capacity = 0;
+        else
+            capacity = *(size_t*)(handle - 0x18) - 0x18;
+
+        written = _vsnprintf_s(handle, capacity, capacity - 1, fmt, argPtr);
+    }
+
+    handle[written] = '\0';
+    *(long long*)(handle - 8) = written;
+    return handle;
+}
+}   // namespace f4m_142975590
+
+// @f4 0x1429757b0
+// operator==   nistring.cpp:1188
+namespace f4m_1429757c0 {
+struct BSFixedString_1429757c0 {
+    const char* data;
+};
+
+extern "C" const char* __fastcall BSFixedString_QString(const BSFixedString_1429757c0* s);
+
+struct NiString_1429757c0 {
+    const char* m_kHandle;
+
+    __forceinline int Compare(const char* s2) const {
+        if (!s2) {
+            if (!m_kHandle) return 0;
+            return *m_kHandle;
+        }
+        if (!m_kHandle) {
+            return -static_cast<int>(*s2);
+        }
+        return strcmp(m_kHandle, s2);
+    }
+};
+
+// Compares an NiString and a BSFixedString using nullable C-string ordering.
+// src: PC_PDB_2019 0x1429757c0
+bool CompareNiFixed_1429757c0(const NiString_1429757c0& a, const BSFixedString_1429757c0& b) {
+    return a.Compare(BSFixedString_QString(&b)) == 0;
+}
+}   // namespace f4m_1429757c0
+
+// @f4 0x142975960
+// operator!=   nistring.cpp:1213
+namespace f4m_142975970 {
+struct BSFixedString_142975970 {
+    const char* data;
+};
+
+extern "C" const char* __fastcall BSFixedString_QString(const BSFixedString_142975970* s);
+
+struct NiString_142975970 {
+    const char* m_kHandle;
+
+    __forceinline int Compare(const char* s2) const {
+        if (!s2) {
+            if (!m_kHandle) return 0;
+            return *m_kHandle;
+        }
+        if (!m_kHandle) {
+            return -static_cast<int>(*s2);
+        }
+        return strcmp(m_kHandle, s2);
+    }
+};
+
+// Compares an NiString and a BSFixedString using nullable C-string ordering.
+// src: PC_PDB_2019 0x142975970
+bool CompareNiFixed_142975970(const NiString_142975970& a, const BSFixedString_142975970& b) {
+    return a.Compare(BSFixedString_QString(&b)) != 0;
+}
+}   // namespace f4m_142975970
+
+// @f4 0x142975a50
+// operator!=   nistring.cpp:1223
+namespace f4m_142975a60 {
+struct BSFixedString_142975a60 {
+    const char* data;
+};
+
+extern "C" const char* __fastcall BSFixedString_QString(const BSFixedString_142975a60* s);
+
+struct NiString_142975a60 {
+    const char* m_kHandle;
+
+    __forceinline int Compare(const char* s2) const {
+        if (!s2) {
+            if (!m_kHandle) return 0;
+            return *m_kHandle;
+        }
+        if (!m_kHandle) {
+            return -static_cast<int>(*s2);
+        }
+        return strcmp(m_kHandle, s2);
+    }
+};
+
+// Compares an NiString and a BSFixedString using nullable C-string ordering.
+// src: PC_PDB_2019 0x142975a60
+bool CompareFixedNi_142975a60(const BSFixedString_142975a60& a, const NiString_142975a60& b) {
+    return b.Compare(BSFixedString_QString(&a)) != 0;
+}
+}   // namespace f4m_142975a60
+
+// @f4 0x142975ba0
+// operator<   nistring.cpp:1238
+namespace f4m_142975bb0 {
+struct BSFixedString_142975bb0 {
+    const char* data;
+};
+
+extern "C" const char* __fastcall BSFixedString_QString(const BSFixedString_142975bb0* s);
+
+struct NiString_142975bb0 {
+    const char* m_kHandle;
+
+    __forceinline int Compare(const char* s2) const {
+        if (!s2) {
+            if (!m_kHandle) return 0;
+            return *m_kHandle;
+        }
+        if (!m_kHandle) {
+            return -static_cast<int>(*s2);
+        }
+        return strcmp(m_kHandle, s2);
+    }
+};
+
+// Compares an NiString and a BSFixedString using nullable C-string ordering.
+// src: PC_PDB_2019 0x142975bb0
+bool CompareNiFixed_142975bb0(const NiString_142975bb0& a, const BSFixedString_142975bb0& b) {
+    return a.Compare(BSFixedString_QString(&b)) < 0;
+}
+}   // namespace f4m_142975bb0
+
+// @f4 0x142975c90
+// operator<   nistring.cpp:1248
+namespace f4m_142975ca0 {
+struct BSFixedString_142975ca0 {
+    const char* data;
+};
+
+extern "C" const char* __fastcall BSFixedString_QString(const BSFixedString_142975ca0* s);
+
+struct NiString_142975ca0 {
+    const char* m_kHandle;
+
+    __forceinline int Compare(const char* s2) const {
+        if (!s2) {
+            if (!m_kHandle) return 0;
+            return *m_kHandle;
+        }
+        if (!m_kHandle) {
+            return -static_cast<int>(*s2);
+        }
+        return strcmp(m_kHandle, s2);
+    }
+};
+
+// Compares an NiString and a BSFixedString using nullable C-string ordering.
+// src: PC_PDB_2019 0x142975ca0
+bool CompareFixedNi_142975ca0(const BSFixedString_142975ca0& a, const NiString_142975ca0& b) {
+    return b.Compare(BSFixedString_QString(&a)) > 0;
+}
+}   // namespace f4m_142975ca0
+
+// @f4 0x142975de0
+// operator>   nistring.cpp:1263
+namespace f4m_142975df0 {
+struct NiString { const char* m_pcString; };
+struct BSFixedString { const char* QString() const; };
+
+bool op_greater(const NiString& s1, const BSFixedString& s2)
+{
+    int r;
+    const char* p2 = s2.QString();
+    if (!p2)
+    {
+        const char* p1 = s1.m_pcString;
+        r = p1 ? *p1 : 0;
+    }
+    else
+    {
+        const char* p1 = s1.m_pcString;
+        if (!p1) r = -*p2;
+        else r = strcmp(p1, p2);
+    }
+    return r > 0;
+}
+}   // namespace f4m_142975df0
+
+// @f4 0x142975ed0
+// operator>   nistring.cpp:1273
+namespace f4m_142975ee0 {
+struct BSFixedString_142975ee0 {
+    const char* data;
+};
+
+extern "C" const char* __fastcall BSFixedString_QString(const BSFixedString_142975ee0* s);
+
+struct NiString_142975ee0 {
+    const char* m_kHandle;
+
+    __forceinline int Compare(const char* s2) const {
+        if (!s2) {
+            if (!m_kHandle) return 0;
+            return *m_kHandle;
+        }
+        if (!m_kHandle) {
+            return -static_cast<int>(*s2);
+        }
+        return strcmp(m_kHandle, s2);
+    }
+};
+
+// Compares an NiString and a BSFixedString using nullable C-string ordering.
+// src: PC_PDB_2019 0x142975ee0
+bool CompareFixedNi_142975ee0(const BSFixedString_142975ee0& a, const NiString_142975ee0& b) {
+    return b.Compare(BSFixedString_QString(&a)) < 0;
+}
+}   // namespace f4m_142975ee0
+
+// @f4 0x142976020
+// operator<=   nistring.cpp:1288
+namespace f4m_142976030 {
+struct BSFixedString_142976030 {
+    const char* data;
+};
+
+extern "C" const char* __fastcall BSFixedString_QString(const BSFixedString_142976030* s);
+
+struct NiString_142976030 {
+    const char* m_kHandle;
+
+    __forceinline int Compare(const char* s2) const {
+        if (!s2) {
+            if (!m_kHandle) return 0;
+            return *m_kHandle;
+        }
+        if (!m_kHandle) {
+            return -static_cast<int>(*s2);
+        }
+        return strcmp(m_kHandle, s2);
+    }
+};
+
+// Compares an NiString and a BSFixedString using nullable C-string ordering.
+// src: PC_PDB_2019 0x142976030
+bool CompareNiFixed_142976030(const NiString_142976030& a, const BSFixedString_142976030& b) {
+    return a.Compare(BSFixedString_QString(&b)) <= 0;
+}
+}   // namespace f4m_142976030
+
+// @f4 0x142976110
+// operator<=   nistring.cpp:1298
+namespace f4m_142976120 {
+struct BSFixedString_142976120 {
+    const char* data;
+};
+
+extern "C" const char* __fastcall BSFixedString_QString(const BSFixedString_142976120* s);
+
+struct NiString_142976120 {
+    const char* m_kHandle;
+
+    __forceinline int Compare(const char* s2) const {
+        if (!s2) {
+            if (!m_kHandle) return 0;
+            return *m_kHandle;
+        }
+        if (!m_kHandle) {
+            return -static_cast<int>(*s2);
+        }
+        return strcmp(m_kHandle, s2);
+    }
+};
+
+// Compares an NiString and a BSFixedString using nullable C-string ordering.
+// src: PC_PDB_2019 0x142976120
+bool CompareFixedNi_142976120(const BSFixedString_142976120& a, const NiString_142976120& b) {
+    return b.Compare(BSFixedString_QString(&a)) >= 0;
+}
+}   // namespace f4m_142976120
+
+// @f4 0x142976260
+// operator>=   nistring.cpp:1313
+namespace f4m_142976270 {
+// src: REASONED
+
+// The fixed string is not in the shared headers; only the accessor this comparison calls is declared.
+struct BSFixedString_142976270
+{
+    const char* data;  // 0x00
+};
+
+const char* BSFixedString_QString(const BSFixedString_142976270* fixedString);
+
+struct Name_142976270
+{
+    bool op_at_least(const BSFixedString_142976270& other) const;
+
+    const char* text;  // 0x00
+};
+
+// Whether this name sorts at or after the other; either string may be null and sorts as empty.
+bool Name_142976270::op_at_least(const BSFixedString_142976270& other) const
+{
+    const char* b = BSFixedString_QString(&other);
+
+    int result;
+    if (b == 0)
+    {
+        if (text == 0)
+            result = 0;
+        else
+            result = (int)(signed char)*text;
+    }
+    else if (text == 0)
+    {
+        result = -(int)(signed char)*b;
+    }
+    else
+    {
+        result = strcmp(text, b);
+    }
+
+    return result >= 0;
+}
+}   // namespace f4m_142976270
+
+// @f4 0x142976350
+// operator>=   nistring.cpp:1323
+namespace f4m_142976360 {
+struct BSFixedString_142976360 {
+    const char* data;
+};
+
+extern "C" const char* __fastcall BSFixedString_QString(const BSFixedString_142976360* s);
+
+struct NiString_142976360 {
+    const char* m_kHandle;
+
+    __forceinline int Compare(const char* s2) const {
+        if (!s2) {
+            if (!m_kHandle) return 0;
+            return *m_kHandle;
+        }
+        if (!m_kHandle) {
+            return -static_cast<int>(*s2);
+        }
+        return strcmp(m_kHandle, s2);
+    }
+};
+
+// Compares an NiString and a BSFixedString using nullable C-string ordering.
+// src: PC_PDB_2019 0x142976360
+bool CompareFixedNi_142976360(const BSFixedString_142976360& a, const NiString_142976360& b) {
+    return b.Compare(BSFixedString_QString(&a)) <= 0;
+}
+}   // namespace f4m_142976360
+
+// @f4 0x142976480
+// operator==   nistring.cpp:1198
+namespace f4m_142976490 {
+struct BSFixedString_142976490 {
+    const char* data;
+};
+
+extern "C" const char* __fastcall BSFixedString_QString(const BSFixedString_142976490* s);
+
+struct NiString_142976490 {
+    const char* m_kHandle;
+
+    __forceinline int Compare(const char* s2) const {
+        if (!s2) {
+            if (!m_kHandle) return 0;
+            return *m_kHandle;
+        }
+        if (!m_kHandle) {
+            return -static_cast<int>(*s2);
+        }
+        return strcmp(m_kHandle, s2);
+    }
+};
+
+// Compares an NiString and a BSFixedString using nullable C-string ordering.
+// src: PC_PDB_2019 0x142976490
+bool CompareFixedNi_142976490(const BSFixedString_142976490& a, const NiString_142976490& b) {
+    return b.Compare(BSFixedString_QString(&a)) == 0;
+}
+}   // namespace f4m_142976490

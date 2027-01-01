@@ -1,0 +1,18 @@
+{
+"1": {
+"?hkClass_ctor@f4m_142ae1c80@@YAXPEAXPEBD0H0H0H0H00HH@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
+"?hkClass_ctor@f4m_142ae1ce0@@YAXPEAXPEBD0H0H0H0H00HH@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
+"?hknpCollisionDispatchTypeClass_f@f4m_1417b9ea0@@3PAEA": "?hknpCollisionDispatchTypeClass@@3VhkClass@@B",
+"?hknpCollisionDispatchTypeClass_f@f4m_142ae1c80@@3PAEA": "?hknpCollisionDispatchTypeClass@@3VhkClass@@B",
+"?hknpCollisionDispatchTypeEnums@f4m_142ae1c80@@3PAEA": "hknpCollisionDispatchTypeEnums",
+"?hknpCollisionDispatchType_staticClass@f4m_1417b9ea0@@YAPEAXXZ": "?staticClass@hknpCollisionDispatchType@@SAAEBVhkClass@@XZ",
+"?hknpShapeTypeClass_f@f4m_1417b9e90@@3PAEA": "?hknpShapeTypeClass@@3VhkClass@@B",
+"?hknpShapeTypeClass_f@f4m_142ae1ce0@@3DA": "?hknpShapeTypeClass@@3VhkClass@@B",
+"?hknpShapeTypeEnums@f4m_142ae1ce0@@3DA": "hknpShapeTypeEnums",
+"?hknpShapeType_staticClass@f4m_1417b9e90@@YAPEAXXZ": "?staticClass@hknpShapeType@@SAAEBVhkClass@@XZ",
+"?init_hknpCollisionDispatchTypeClass@f4m_142ae1c80@@YAXXZ": "`dynamic initializer for 'hknpCollisionDispatchTypeClass''",
+"?init_hknpShapeTypeClass@f4m_142ae1ce0@@YAXXZ": "`dynamic initializer for 'hknpShapeTypeClass''",
+"cleanupLoadedObjecthknpCollisionDispatchType_f": "cleanupLoadedObjecthknpCollisionDispatchType",
+"cleanupLoadedObjecthknpShapeType_f": "cleanupLoadedObjecthknpShapeType"
+}
+}

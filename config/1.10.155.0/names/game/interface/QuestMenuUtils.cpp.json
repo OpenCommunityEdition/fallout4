@@ -1,0 +1,12 @@
+{
+"1": {
+"?PipboyQuestData_GetQuestFromInfo@f4m_140c4b840@@YAPEAUTESQuest@1@I@Z": "?GetQuestFromInfo@PipboyQuestData@@SAPEAVTESQuest@@I@Z",
+"?QuestMenuUtils_IsValidForJournal@StateCheck@f4m_140c4b800@@QEAA_NXZ": "?IsValidForJournal@QuestMenuUtils@@SA_NAEBVBGSInstancedQuestObjective@@@Z",
+"?QuestMenuUtils_SetDisplayingMiscObjectives@f4m_140c4b7f0@@YAXXZ": "?SetDisplayingMiscObjectives@QuestMenuUtils@@SAX_N@Z",
+"?TESQuest_GetActive@f4m_140c4b840@@YA_NPEAUTESQuest@1@@Z": "?GetActive@TESQuest@@QEBA_NXZ",
+"?TESQuest_SetActive@f4m_140c4b840@@YAXPEAUTESQuest@1@_N@Z": "?SetActive@TESQuest@@QEAAX_N@Z",
+"?ToggleQuestActiveStatus@QuestMenuUtils@f4m_140c4b840@@SAXIIH@Z": "?ToggleQuestActiveStatus@QuestMenuUtils@@SAXIIW4QUEST_TYPE@@@Z",
+"?lambda_e73b3edf@f4m_140c4b7c0@@YAIPEAD@Z": "<lambda_e73b3edf9291fd2d4fe792c9d827cf41>::<helper_func_cdecl>",
+"?lambda_e73b3edf_op_call@f4m_140c4b790@@YAHPEAXPEAUOwner6@1@@Z": "<lambda_e73b3edf9291fd2d4fe792c9d827cf41>::operator()"
+}
+}

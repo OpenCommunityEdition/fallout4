@@ -1,0 +1,13 @@
+{
+"1": {
+"?BSSaveDataSystemUtility_QInstance@f4m_14292c110@@YAPEAUObj@1@XZ": "?QInstance@BSSaveDataSystemUtility@@SAAEAV1@XZ",
+"?BSSaveDataSystemUtility_ctor@f4m_14292c110@@YAXPEAUObj@1@@Z": "??0BSSaveDataSystemUtility@@IEAA@XZ",
+"?BSSaveDataSystemUtility_dtor@f4m_142c0bd50@@YAXPEAX@Z": "??1BSSaveDataSystemUtility@@UEAA@XZ",
+"?DAT_146733c10@f4m_14292c110@@3HA": "$S1",
+"?QInstance_2_destroy_stsaveDataSystemUtility@f4m_14292c110@@3PEAXEA": "`BSSaveDataSystemUtility::QInstance'::`2'::`dynamic atexit destructor for 'stsaveDataSystemUtility''",
+"?QInstance_2_destroy_stsaveDataSystemUtility_2@f4m_142c0bd50@@YAXXZ": "`BSSaveDataSystemUtility::QInstance'::`2'::`dynamic atexit destructor for 'stsaveDataSystemUtility''",
+"?atexit_f@f4m_14292c110@@YAXPEAX@Z": "atexit",
+"?stsaveDataSystemUtility_f@f4m_14292c110@@3UObj@1@A": "stsaveDataSystemUtility",
+"?stsaveDataSystemUtility_f@f4m_142c0bd50@@3DA": "stsaveDataSystemUtility"
+}
+}

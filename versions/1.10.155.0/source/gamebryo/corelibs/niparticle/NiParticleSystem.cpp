@@ -1,0 +1,2045 @@
+#include "f4_common.h"
+#include <intrin.h>
+#include "MemoryManager.h"
+#include <new>
+#include <stdint.h>
+#include "BSFixedString.h"
+#include <xmmintrin.h>
+#include <emmintrin.h>
+#include "NiPoint3.h"
+
+// @f4 0x141c56eb0
+// NiParticleSystem::CreateClone   niparticlesystem.cpp:402
+namespace f4m_141c56ec0 {
+extern char DAT_1438cc980;      // the memory manager
+extern int DAT_1438cce00;       // its initialization state (2 = ready)
+extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
+
+void MemoryManager_UpdateInitState(void* manager, int* state) throw();
+
+class MemoryManager
+{
+public:
+    void* Allocate(size_t size, uint32_t alignment, bool aligned) throw();
+};
+
+struct ScopedMemoryContext_141c56ec0
+{
+    explicit ScopedMemoryContext_141c56ec0(uint32_t context) throw() : saved(etMemContextS) { etMemContextS = context; }
+    ~ScopedMemoryContext_141c56ec0() throw() { etMemContextS = saved; }
+
+    uint32_t saved;
+};
+
+class NiCloningProcess;
+
+// neutral stand-in: NiParticleSystem (ctor 0x141c57f20)
+class ParticleSystem_FUN_141c57f20
+{
+public:
+    ParticleSystem_FUN_141c57f20() throw();
+
+    static void* operator new(size_t size) throw()
+    {
+        if (DAT_1438cce00 != 2)
+            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
+        return ((MemoryManager*)&DAT_1438cc980)->Allocate(size, 0x10, true);
+    }
+
+    void NiParticleSystem_CopyMembers(ParticleSystem_FUN_141c57f20* clone, NiCloningProcess& cloning) throw();   // CopyMembers
+    ParticleSystem_FUN_141c57f20* NiParticleSystem_CreateClone(NiCloningProcess& cloning);                      // CreateClone
+
+    char data[0x1a0];
+};
+
+ParticleSystem_FUN_141c57f20* ParticleSystem_FUN_141c57f20::NiParticleSystem_CreateClone(NiCloningProcess& cloning)
+{
+    ScopedMemoryContext_141c56ec0 context(0x3e);
+    ParticleSystem_FUN_141c57f20* clone = new ParticleSystem_FUN_141c57f20;
+    NiParticleSystem_CopyMembers(clone, cloning);
+    return clone;
+}
+}   // namespace f4m_141c56ec0
+
+// @f4 0x141c57190
+// NiParticleSystem::LoadBinary   niparticlesystem.cpp:472
+namespace f4m_141c571a0 {
+struct ParticleTransform_141c571a0 {
+    float rotation[3][4];
+    float translation[3];
+    float scale;
+};
+
+struct ParticleBinaryStream_141c571a0 {
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Slot4();
+    virtual size_t Read(void* data, uint32_t size);
+
+    size_t position;
+};
+
+struct ParticleStream_141c571a0 {
+    char unknown[0x398];
+    ParticleBinaryStream_141c571a0* binary;
+};
+
+struct NiParticleSystem {
+    char unknown0[0x70];
+    ParticleTransform_141c571a0 transform;
+    char unknown1[0xee];
+    bool resetTransform;
+
+    void NiParticleSystem_LoadBinary(ParticleStream_141c571a0* stream);
+};
+
+void NiParticles_LoadBinary(NiParticleSystem* system, ParticleStream_141c571a0* stream);
+void NiTransform_MakeIdentity(ParticleTransform_141c571a0* transform);
+void NiStream_ReadMultipleLinkIDs(ParticleStream_141c571a0* stream);
+
+void NiParticleSystem::NiParticleSystem_LoadBinary(ParticleStream_141c571a0* stream)
+{
+    NiParticles_LoadBinary(this, stream);
+    uint8_t flag;
+    ParticleBinaryStream_141c571a0* input = stream->binary;
+    input->position += input->Read(&flag, sizeof(flag));
+    resetTransform = flag != 0;
+    if (resetTransform) {
+        NiTransform_MakeIdentity(&transform);
+    }
+    NiStream_ReadMultipleLinkIDs(stream);
+}
+}   // namespace f4m_141c571a0
+
+// @f4 0x141c57420
+// NiParticleSystem::RegisterStreamables   niparticlesystem.cpp:501
+namespace f4m_141c57430 {
+class BinaryStream;
+class ParticleModifier {
+public:
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Slot4();
+    virtual void Slot5();
+    virtual void Slot6();
+    virtual void Slot7();
+    virtual void Slot8();
+    virtual void Slot9();
+    virtual void Slot10();
+    virtual void Slot11();
+    virtual void Slot12();
+    virtual void Slot13();
+    virtual void Slot14();
+    virtual void Slot15();
+    virtual void Slot16();
+    virtual void Slot17();
+    virtual void Slot18();
+    virtual void Slot19();
+    virtual void Slot20();
+    virtual void Slot21();
+    virtual void Slot22();
+    virtual void Slot23();
+    virtual void Slot24();
+    virtual void Slot25();
+    virtual void Slot26();
+    virtual void Slot27();
+    virtual void Slot28();
+    virtual bool RegisterStreamables(BinaryStream* stream);
+};
+
+struct ParticleModifierEntry {
+    ParticleModifierEntry* next;
+    ParticleModifierEntry* prev;
+    ParticleModifier* modifier;
+};
+
+struct ModifierList {
+    ParticleModifierEntry* head;
+    ParticleModifierEntry* GetHeadPos() const { return head; }
+    ParticleModifier* const& GetNext(ParticleModifierEntry*& pos) const
+    {
+        ParticleModifier* const& element = pos->modifier;
+        pos = pos->next;
+        return element;
+    }
+};
+
+struct ParticleSystem {
+    char base[0x170];
+    ModifierList modifiers;
+};
+
+extern bool NiParticles_RegisterStreamables(ParticleSystem*, BinaryStream*);
+bool NiParticleSystem_RegisterStreamables(ParticleSystem* system, BinaryStream* stream)
+{
+    if (!NiParticles_RegisterStreamables(system, stream))
+        return false;
+
+    ParticleModifierEntry* pos = system->modifiers.GetHeadPos();
+    while (pos)
+    {
+        ParticleModifier* modifier = system->modifiers.GetNext(pos);
+        modifier->RegisterStreamables(stream);
+    }
+    return true;
+}
+}   // namespace f4m_141c57430
+
+// @f4 0x141c57480
+// NiParticleSystem::SaveBinary   niparticlesystem.cpp:518
+namespace f4m_141c57490 {
+struct Stream;
+struct Serializer;
+
+// Updates the writer before it is serialized.  src: reasoned name
+extern "C" void NiParticles_SaveBinary(void* self);
+
+// The stream's virtual table: the writer entry at 0x30.  src: reasoned name
+struct StreamVTable {
+    void* pad000[0x30 / 8];
+    uint64_t (*write)(Stream* stream, const void* data, uint32_t size);  // 0x30
+};
+
+// The stream the object state is written to.  src: reasoned name
+struct Stream {
+    StreamVTable* vtable;  // 0x00
+    uint64_t count;        // 0x08
+};
+
+// The serializer's virtual table: the child visitor at 0x58.  src: reasoned name
+struct SerializerVTable {
+    void* pad000[0x58 / 8];
+    void (*visit)(Serializer* self, void* child);  // 0x58
+};
+
+// What the writer is attached to: its vtable, the state flag at 0x19e, the value at 0x180,
+// the child list at 0x170 and the stream at 0x3a0.  src: reasoned name
+struct Writer {
+    void* vtable;      // 0x00
+    uint8_t pad008[0x168];
+    void* children;    // 0x170
+    uint32_t pad178;   // 0x178
+    uint32_t pad17c;   // 0x17c
+    uint32_t value;    // 0x180
+    uint8_t pad184[0x1a];
+    uint8_t flag;      // 0x19e
+};
+
+// The owner of the stream: the vtable plus the stream at 0x3a0.  src: reasoned name
+struct Serializer {
+    SerializerVTable* vtable;  // 0x00
+    uint8_t pad008[0x398];
+    Stream* stream;            // 0x3a0
+};
+
+// A child list node: the next node at +0 and the child pointer at +0x10.  src: reasoned name
+struct ChildNode {
+    ChildNode* next;  // 0x00
+    uint8_t pad008[8];
+    void* child;      // 0x10
+};
+
+// Writes the writer's flag and value, then asks the serializer to visit every child.
+// src: reasoned name
+void NiParticleSystem_SaveBinary(Writer* self, Serializer* serializer)
+{
+    NiParticles_SaveBinary(self);
+
+    uint8_t flag = self->flag;
+    Stream* stream = serializer->stream;
+    stream->count += stream->vtable->write(stream, &flag, 1);
+
+    uint32_t value = self->value;
+    stream = serializer->stream;
+    stream->count += stream->vtable->write(stream, &value, 4);
+
+    ChildNode* node = (ChildNode*)self->children;
+    while (node != NULL) {
+        void*& child = node->child;
+        node = node->next;
+        serializer->vtable->visit(serializer, child);
+    }
+}
+}   // namespace f4m_141c57490
+
+// @f4 0x141c57530
+// NiParticleSystem::IsEqual   niparticlesystem.cpp:534
+namespace f4m_141c57540 {
+// src: modding community (Gamebryo NiPSysModifier: a NiObject, IsEqual is vtable slot 31; its name at +0x10)
+class NiPSysModifier {
+public:
+    virtual void Slot00();
+    virtual void Slot01();
+    virtual void Slot02();
+    virtual void Slot03();
+    virtual void Slot04();
+    virtual void Slot05();
+    virtual void Slot06();
+    virtual void Slot07();
+    virtual void Slot08();
+    virtual void Slot09();
+    virtual void Slot10();
+    virtual void Slot11();
+    virtual void Slot12();
+    virtual void Slot13();
+    virtual void Slot14();
+    virtual void Slot15();
+    virtual void Slot16();
+    virtual void Slot17();
+    virtual void Slot18();
+    virtual void Slot19();
+    virtual void Slot20();
+    virtual void Slot21();
+    virtual void Slot22();
+    virtual void Slot23();
+    virtual void Slot24();
+    virtual void Slot25();
+    virtual void Slot26();
+    virtual void Slot27();
+    virtual void Slot28();
+    virtual void Slot29();
+    virtual void Slot30();
+    virtual bool IsEqual(NiPSysModifier* other);  // slot 31
+
+    void* unk08;
+    const char* name;  // 10 (a pooled string: equal names share one pointer)
+};
+
+// src: modding community (Gamebryo NiTPointerList node: next, previous, element)
+struct PSysModifierNode {
+    PSysModifierNode* next;      // 00
+    PSysModifierNode* previous;  // 08
+    NiPSysModifier* element;     // 10
+};
+
+// src: modding community (Gamebryo NiTPointerList::GetNext: the element at the position, then step to the next node)
+inline NiPSysModifier* const& GetNext(PSysModifierNode*& position)
+{
+    NiPSysModifier* const& element = position->element;
+    position = position->next;
+    return element;
+}
+
+// src: RTTI (.?AVNiParticleSystem@@); fields from this function, names from the modding community (Gamebryo)
+struct ParticleSystemView {
+    void* vtable;
+    void* unk008;
+    void* unk010;
+    void* unk018;
+    void* unk020;
+    void* unk028;
+    void* unk030;
+    void* unk038;
+    void* unk040;
+    void* unk048;
+    void* unk050;
+    void* unk058;
+    void* unk060;
+    void* unk068;
+    void* unk070;
+    void* unk078;
+    void* unk080;
+    void* unk088;
+    void* unk090;
+    void* unk098;
+    void* unk0A0;
+    void* unk0A8;
+    void* unk0B0;
+    void* unk0B8;
+    void* unk0C0;
+    void* unk0C8;
+    void* unk0D0;
+    void* unk0D8;
+    void* unk0E0;
+    void* unk0E8;
+    void* unk0F0;
+    void* unk0F8;
+    void* unk100;
+    void* unk108;
+    void* unk110;
+    void* unk118;
+    void* unk120;
+    void* unk128;
+    void* unk130;
+    void* unk138;
+    void* unk140;
+    void* unk148;
+    void* unk150;
+    void* unk158;
+    void* unk160;
+    void* unk168;
+    PSysModifierNode* modifiers;  // 170
+    void* unk178;
+    void* unk180;
+    void* unk188;
+    void* unk190;
+    uint8_t unk198[5];
+    bool worldSpace;              // 19D
+    bool unk19E;                  // 19E
+};
+
+bool NiParticles_IsEqual(ParticleSystemView* system, ParticleSystemView* other);  // the base class's IsEqual
+
+// src: modding community (Gamebryo NiParticleSystem::GetModifierByName, inlined)
+inline NiPSysModifier* GetModifierByName(ParticleSystemView* system, const char* const& name)
+{
+    PSysModifierNode* position = system->modifiers;
+    while (position) {
+        NiPSysModifier* modifier = GetNext(position);
+        if (modifier && modifier->name == name) {
+            return modifier;
+        }
+    }
+    return 0;
+}
+
+// src: modding community (NiObject::IsEqual, slot 31, overridden by NiParticleSystem) and RTTI. Equal when the base
+// part, two flags and every modifier (against the other's modifier of the same name) are equal.
+bool IsEqual(ParticleSystemView* system, ParticleSystemView* other)
+{
+    if (!NiParticles_IsEqual(system, other) || system->unk19E != other->unk19E || system->worldSpace != other->worldSpace) {
+        return false;
+    }
+    PSysModifierNode* position = system->modifiers;
+    while (position) {
+        NiPSysModifier* modifier = GetNext(position);
+        if (!modifier->IsEqual(GetModifierByName(other, modifier->name))) {
+            return false;
+        }
+    }
+    return true;
+}
+}   // namespace f4m_141c57540
+
+// @f4 0x141c577a0
+// NiParticleSystem::NiParticleSystem   niparticlesystem.cpp:85
+namespace f4m_141c577b0 {
+extern uint8_t DAT_142e25b18[];
+void NiParticles_ctor();
+
+uint64_t * NiParticleSystem_ctor(uint64_t *argument1,uint64_t argument2,uint8_t argument3)
+
+{
+  NiParticles_ctor();
+  *argument1 = (uint64_t)DAT_142e25b18;
+  *(uint32_t *)(argument1 + 0x30) = 0;
+  argument1[0x2e] = 0;
+  argument1[0x2f] = 0;
+  *(uint16_t *)((int64_t)argument1 + 0x19c) = 0;
+  *(uint32_t *)(argument1 + 0x31) = 0x3f800000;
+  *(uint32_t *)((int64_t)argument1 + 0x18c) = 0x3f800000;
+  *(uint32_t *)(argument1 + 0x32) = 0x3f800000;
+  *(uint32_t *)((int64_t)argument1 + 0x194) = 0x3f800000;
+  *(uint32_t *)(argument1 + 0x33) = 0xff7fffff;
+  *(uint8_t *)((int64_t)argument1 + 0x19e) = argument3;
+  return argument1;
+}
+}   // namespace f4m_141c577b0
+
+// @f4 0x141c57830
+// NiParticleSystem::UpdateSystem   niparticlesystem.cpp:89
+namespace f4m_141c57840 {
+struct Object;
+
+struct Object
+{
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
+    virtual void vf6();
+    virtual void vf7();
+    virtual void vf8();
+    virtual void vf9();
+    virtual void vf10();
+    virtual void vf11();
+    virtual void vf12();
+    virtual void vf13();
+    virtual void vf14();
+    virtual void vf15();
+    virtual void vf16();
+    virtual void vf17();
+    virtual void vf18();
+    virtual void vf19();
+    virtual void vf20();
+    virtual void vf21();
+    virtual void vf22();
+    virtual void vf23();
+    virtual void vf24();
+    virtual void vf25();
+    virtual void vf26();
+    virtual void vf27();
+    virtual void vf28();
+    virtual void vf29();
+    virtual void vf30();
+    virtual void vf31();
+    virtual void vf32();
+    virtual void vf33();
+    virtual void vf34();
+    virtual void vf35();
+    virtual void vf36();
+    virtual void vf37();
+    virtual void vf38();
+    virtual void vf39();
+    virtual void vf40();
+    virtual void vf41();
+    virtual void vf42();
+    virtual void vf43();
+    virtual void vf44();
+    virtual void vf45();
+    virtual void vf46();
+    virtual void vf47();
+    virtual void vf48();
+    virtual void vf49();
+    virtual void vf50();
+    virtual void vf51();
+    virtual void vf52();
+    virtual void vf53();
+    virtual void vf54();
+    virtual void vf55();
+    virtual void vf56();
+    virtual void vf57();
+    virtual void vf58();
+    virtual void vf59();
+    virtual void vf60();
+    virtual void vf61();
+    virtual void vf62();
+    virtual void vf63();
+    virtual void vf64();
+    virtual void vf65();
+    virtual void vf66();
+    virtual void vf67();
+};
+
+
+void NiParticleSystem_UpdateSystem(Object* apArg1)
+{
+    apArg1->vf67();
+}
+}   // namespace f4m_141c57840
+
+// @f4 0x141c57bb0
+// NiParticleSystem::InitializeNewParticle   niparticlesystem.cpp:244
+namespace f4m_141c57bc0 {
+class Node
+{
+public:
+    virtual void unknown000();
+    virtual void unknown008();
+    virtual void unknown010();
+    virtual void unknown018();
+    virtual void unknown020();
+    virtual void unknown028();
+    virtual void unknown030();
+    virtual void unknown038();
+    virtual void unknown040();
+    virtual void unknown048();
+    virtual void unknown050();
+    virtual void unknown058();
+    virtual void unknown060();
+    virtual void unknown068();
+    virtual void unknown070();
+    virtual void unknown078();
+    virtual void unknown080();
+    virtual void unknown088();
+    virtual void unknown090();
+    virtual void unknown098();
+    virtual void unknown0a0();
+    virtual void unknown0a8();
+    virtual void unknown0b0();
+    virtual void unknown0b8();
+    virtual void unknown0c0();
+    virtual void unknown0c8();
+    virtual void unknown0d0();
+    virtual void unknown0d8();
+    virtual void unknown0e0();
+    virtual void unknown0e8();
+    virtual void unknown0f0();
+    virtual void unknown0f8();
+    virtual void unknown100();
+    virtual void unknown108();
+    virtual void unknown110();
+    virtual void unknown118();
+    virtual void unknown120();
+    virtual void unknown128();
+    virtual void unknown130();
+    virtual void unknown138();
+    virtual void unknown140();
+    virtual void unknown148(Node* node, uint16_t kind, void* context);
+};
+
+struct ListNode
+{
+    ListNode* next;
+    uint8_t unknown008[0x8];
+    Node* node;
+};
+
+struct Owner
+{
+    uint8_t unknown000[0x160];
+    Node* node;
+    uint8_t unknown168[0x8];
+    ListNode* list;
+};
+
+void NiParticleSystem_InitializeNewParticle(Owner* object, uint16_t kind, void* context)
+{
+    Node* node = object->node;
+    ListNode* current = object->list;
+    while (current)
+    {
+        Node** slot = &current->node;
+        ListNode* next = current->next;
+        (*slot)->unknown148(node, kind, context);
+        current = next;
+    }
+}
+}   // namespace f4m_141c57bc0
+
+// @f4 0x141c57c20
+// NiParticleSystem::UpdateDownwardPass   niparticlesystem.cpp:259
+namespace f4m_141c57c30 {
+uint64_t NiParticleSystem_UpdateSystemTransform(uint64_t, uint64_t);
+uint64_t BSGeometry_UpdateDownwardPass(uint64_t, uint64_t, uint32_t);
+
+uint64_t NiParticleSystem_UpdateDownwardPass(uint64_t arg1, uint64_t arg2, uint32_t arg3)
+{
+    const uint32_t value181 = *reinterpret_cast<const uint32_t*>(arg2 + 0x10);
+    if (!((static_cast<uint8_t>((value181 >> 1)) & 1) == 0)) {
+        *reinterpret_cast<uint32_t*>(arg2 + 0x10) = (value181 | (1u << 16));
+    } else {
+        NiParticleSystem_UpdateSystemTransform(arg1, arg2);
+        BSGeometry_UpdateDownwardPass(arg1, arg2, arg3);
+    }
+    const uint64_t value661 = *reinterpret_cast<const uint64_t*>(arg1 + 0x138);
+    if (!(value661 == 0)) {
+        const uint64_t value881 = *reinterpret_cast<const uint64_t*>(value661 + 0x30);
+        if (!((value881 & 0x4000000000000000ULL) <= 0)) {
+            *reinterpret_cast<uint32_t*>(arg2 + 0x10) = (*reinterpret_cast<const uint32_t*>(arg2 + 0x10) | 0x200000);
+        }
+    }
+    return value661;
+}
+}   // namespace f4m_141c57c30
+
+// @f4 0x141c57ca0
+// NiParticleSystem::UpdateSelectedDownwardPass   niparticlesystem.cpp:279
+namespace f4m_141c57cb0 {
+// The particle system's selective downward update. When the update data's bit 1 is set, only its bit 16 is set;
+// otherwise the system's transform is updated first when the object's flag bit 2 asks for it, then the geometry's
+// own pass runs. Either way, a shader property with the effect-lighting flag sets the update data's bit 21.
+// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
+
+
+// Private stand-ins until include/ has the types.
+
+class NiCamera;
+
+// src: PDB 1.10.155 (type, member and method names)
+class NiUpdateData
+{
+public:
+    bool GetFlag(uint32_t bit) const
+    {
+        return ((Flags >> bit) & 1) != 0;
+    }
+
+    void SetFlag(uint32_t bit, bool value)
+    {
+        if (value) {
+            Flags |= 1u << bit;
+        } else {
+            Flags &= ~(1u << bit);
+        }
+    }
+
+    float fTime;            // 00
+    uint8_t unknown004[0x4];
+    NiCamera* pCamera;      // 08
+    uint32_t Flags;         // 10
+    uint32_t RenderObjects; // 14
+    uint32_t FadeNodeDepth; // 18
+};
+
+// src: CommonLibF4 NiFlags.h
+template <class Integral, class Owner>
+class NiTFlags
+{
+public:
+    bool TestBit(uint32_t bit) const
+    {
+        return ((flags >> bit) & 1) != 0;
+    }
+
+    Integral flags;  // 00
+};
+
+// src: RTTI (NiProperty)
+class NiProperty
+{
+public:
+    virtual ~NiProperty();
+};
+
+// src: RTTI (BSShaderProperty); the member and the flag's name from the PDB 1.10.155
+class BSShaderProperty : public NiProperty
+{
+public:
+    enum EShaderPropertyFlag
+    {
+        BSSP_FLAG_EFFECT_LIGHTING = 0x3E
+    };
+
+    uint8_t unknown008[0x28];
+    uint64_t ulFlags;  // 30
+};
+
+// src: CommonLibF4 NiSmartPointer.h (NiPointer: one pointer)
+template <class T>
+class NiPointer
+{
+public:
+    T* get() const
+    {
+        return _ptr;
+    }
+
+    T* _ptr;
+};
+
+// src: RTTI (NiAVObject), flags after CommonLibF4 NiAVObject.h
+class NiAVObject
+{
+public:
+    virtual ~NiAVObject();
+
+    uint8_t unknown008[0x100];
+    NiTFlags<uint64_t, NiAVObject> flags;  // 108
+};
+
+// src: RTTI (BSGeometry); the shader property in the second property slot (PDB 1.10.155: spProperties)
+class BSGeometry : public NiAVObject
+{
+public:
+    void BSGeometry_UpdateSelectedDownwardPass(NiUpdateData& updateData, uint32_t updateFlags);  // BSGeometry::UpdateSelectedDownwardPass (src: PDB 1.10.155)
+
+    uint8_t unknown110[0x20];
+    NiPointer<NiProperty> spProperties[2];  // 130
+};
+
+// src: RTTI (NiParticles)
+class NiParticles : public BSGeometry
+{
+};
+
+// src: RTTI (NiParticleSystem)
+class NiParticleSystem : public NiParticles
+{
+public:
+    void NiParticleSystem_UpdateSystemTransform(NiUpdateData& updateData);  // NiParticleSystem::UpdateSystemTransform (src: PDB 1.10.155)
+
+    void UpdateSelectedDownwardPass(NiUpdateData& updateData, uint32_t updateFlags);
+};
+
+// src: PDB 1.10.155 (function name; slot 49 of NiParticleSystem's vtable in the shared symbol map)
+void NiParticleSystem::UpdateSelectedDownwardPass(NiUpdateData& updateData, uint32_t updateFlags)
+{
+    if (updateData.GetFlag(1)) {
+        updateData.SetFlag(16, true);
+    } else {
+        if (flags.TestBit(2)) {
+            NiParticleSystem_UpdateSystemTransform(updateData);
+        }
+        BSGeometry::BSGeometry_UpdateSelectedDownwardPass(updateData, updateFlags);
+    }
+    BSShaderProperty* shaderProperty = static_cast<BSShaderProperty*>(spProperties[1].get());
+    if (shaderProperty && (shaderProperty->ulFlags & (1ull << BSShaderProperty::BSSP_FLAG_EFFECT_LIGHTING)) > 0) {
+        updateData.Flags |= 0x200000;
+    }
+}
+}   // namespace f4m_141c57cb0
+
+// @f4 0x141c57d30
+// NiParticleSystem::UpdateRigidDownwardPass   niparticlesystem.cpp:303
+namespace f4m_141c57d40 {
+class NiCamera;
+
+class NiUpdateData {
+public:
+    bool TestFlag(unsigned int uiBit) const { return ((Flags >> uiBit) & 1) != 0; }
+
+    float fTime;
+    NiCamera* pCamera;
+    unsigned int Flags;
+    unsigned int RenderObjects;
+    unsigned int FadeNodeDepth;
+};
+
+class NiAVObject {
+public:
+    virtual ~NiAVObject();
+    virtual void VirtualSlot01();
+    virtual void VirtualSlot02();
+    virtual void VirtualSlot03();
+    virtual void VirtualSlot04();
+    virtual void VirtualSlot05();
+    virtual void VirtualSlot06();
+    virtual void VirtualSlot07();
+    virtual void VirtualSlot08();
+    virtual void VirtualSlot09();
+    virtual void VirtualSlot10();
+    virtual void VirtualSlot11();
+    virtual void VirtualSlot12();
+    virtual void VirtualSlot13();
+    virtual void VirtualSlot14();
+    virtual void VirtualSlot15();
+    virtual void VirtualSlot16();
+    virtual void VirtualSlot17();
+    virtual void VirtualSlot18();
+    virtual void VirtualSlot19();
+    virtual void VirtualSlot20();
+    virtual void VirtualSlot21();
+    virtual void VirtualSlot22();
+    virtual void VirtualSlot23();
+    virtual void VirtualSlot24();
+    virtual void VirtualSlot25();
+    virtual void VirtualSlot26();
+    virtual void VirtualSlot27();
+    virtual void VirtualSlot28();
+    virtual void VirtualSlot29();
+    virtual void VirtualSlot30();
+    virtual void VirtualSlot31();
+    virtual void VirtualSlot32();
+    virtual void VirtualSlot33();
+    virtual void VirtualSlot34();
+    virtual void VirtualSlot35();
+    virtual void VirtualSlot36();
+    virtual void VirtualSlot37();
+    virtual void VirtualSlot38();
+    virtual void VirtualSlot39();
+    virtual void VirtualSlot40();
+    virtual void VirtualSlot41();
+    virtual void VirtualSlot42();
+    virtual void VirtualSlot43();
+    virtual void VirtualSlot44();
+
+    bool TestFlag(unsigned int uiBit) const { return ((m_uFlags >> uiBit) & 1) != 0; }
+
+    void* pUnknown08;
+    void* pUnknown10;
+    void* pUnknown18;
+    void* pUnknown20;
+    void* m_pkParent;
+    float m_kLocal[16];
+    float m_kWorld[16];
+    float m_kWorldBound[4];
+    float m_kPreviousWorld[16];
+    void* m_spCollisionObject;
+    unsigned __int64 m_uFlags;
+    unsigned __int64 uiUserData;
+    float fFadeAmount;
+    unsigned char eMultType;
+    unsigned char cMeshLODFadingLevel;
+    unsigned char ucCurrentMeshLODLevel;
+    unsigned char ucPreviousMeshLODLevel;
+};
+
+class BSShaderProperty {
+public:
+    void* pUnknown00;
+    void* pUnknown08;
+    void* pUnknown10;
+    void* pUnknown18;
+    void* pUnknown20;
+    void* pUnknown28;
+    unsigned __int64 uiShaderFlags;
+};
+
+class BSGeometry : public NiAVObject {
+public:
+    virtual void UpdateRigidDownwardPass(NiUpdateData& UpdateData, unsigned int uFlags);
+
+    float kModelBound[4];
+    void* pUnknown130;
+    BSShaderProperty* spShaderProperty;
+};
+
+class NiParticles : public BSGeometry {
+};
+
+class NiParticleSystem : public NiParticles {
+public:
+    virtual void UpdateRigidDownwardPass(NiUpdateData& UpdateData, unsigned int uFlags);
+
+protected:
+    void UpdateSystemTransform(NiUpdateData& UpdateData);
+};
+
+// src: PC_PDB_2019 0x141c57d40
+void NiParticleSystem::UpdateRigidDownwardPass(NiUpdateData& UpdateData, unsigned int uFlags)
+{
+    if (UpdateData.TestFlag(1)) {
+        UpdateData.Flags |= 0x10000;
+        return;
+    }
+
+    if (TestFlag(2))
+        UpdateSystemTransform(UpdateData);
+
+    BSGeometry::UpdateRigidDownwardPass(UpdateData, uFlags);
+
+    BSShaderProperty* pProperty = spShaderProperty;
+    if (pProperty && (pProperty->uiShaderFlags & 0x4000000000000000ULL) > 0)
+        UpdateData.Flags |= 0x200000;
+}
+}   // namespace f4m_141c57d40
+
+// @f4 0x141c57dd0
+// NiParticleSystem::SetSelectiveUpdateFlags   niparticlesystem.cpp:356
+namespace f4m_141c57de0 {
+// Gamebryo scene graph object; only the flag word this function touches.
+class NiParticleSystem
+{
+public:
+    enum
+    {
+        SELECTIVE_UPDATE = 0x2,
+        SELECTIVE_UPDATE_TRANSFORMS = 0x4,
+        SELECTIVE_UPDATE_PROPERTY_CONTROLLER = 0x8,
+        SELECTIVE_UPDATE_RIGID = 0x10
+    };
+
+    virtual void SetSelectiveUpdateFlags(bool& bSelectiveUpdate, bool bSelectiveUpdateTransforms, bool& bRigid);
+
+    void SetBit(bool bVal, unsigned long long uMask)
+    {
+        if (bVal)
+            m_uFlags |= uMask;
+        else
+            m_uFlags &= ~uMask;
+    }
+
+    char m_pad[0x100];
+    unsigned long long m_uFlags;  // +0x108
+};
+
+// src: Gamebryo NiAVObject virtual SetSelectiveUpdateFlags (NiParticleSystem override, RTTI slot 47).
+// Particle systems always update selectively and are never rigid.
+void NiParticleSystem::SetSelectiveUpdateFlags(bool& bSelectiveUpdate, bool bSelectiveUpdateTransforms, bool& bRigid)
+{
+    bSelectiveUpdate = true;
+    bRigid = false;
+    SetBit(bSelectiveUpdate, SELECTIVE_UPDATE);
+    m_uFlags |= SELECTIVE_UPDATE_TRANSFORMS | SELECTIVE_UPDATE_PROPERTY_CONTROLLER;
+    SetBit(bRigid, SELECTIVE_UPDATE_RIGID);
+}
+}   // namespace f4m_141c57de0
+
+// @f4 0x141c57e30
+// NiParticleSystem::UpdateWorldData   niparticlesystem.cpp:347
+namespace f4m_141c57e40 {
+class NiParticleSystem;
+
+void NiParticleSystem_UpdateWorldData(NiParticleSystem*)
+{
+}
+}   // namespace f4m_141c57e40
+
+// @f4 0x141c57e40
+// NiParticleSystem::ProcessClone   niparticlesystem.cpp:444
+namespace f4m_141c57e50 {
+class NiCloningProcess;
+
+class NiObject
+{
+public:
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Slot4();
+    virtual void Slot5();
+    virtual void Slot6();
+    virtual void Slot7();
+    virtual void Slot8();
+    virtual void Slot9();
+    virtual void Slot10();
+    virtual void Slot11();
+    virtual void Slot12();
+    virtual void Slot13();
+    virtual void Slot14();
+    virtual void Slot15();
+    virtual void Slot16();
+    virtual void Slot17();
+    virtual void Slot18();
+    virtual void Slot19();
+    virtual void Slot20();
+    virtual void Slot21();
+    virtual void Slot22();
+    virtual void Slot23();
+    virtual void Slot24();
+    virtual void Slot25();
+    virtual void Slot26();
+    virtual void Slot27();
+    virtual void Slot28();
+    virtual void Slot29();
+    virtual void Slot30();
+    virtual void Slot31();
+    virtual void ProcessClone(NiCloningProcess& kCloning);
+};
+
+class NiPSysModifier : public NiObject
+{
+};
+
+class BSGeometry : public NiObject
+{
+public:
+    virtual void ProcessClone(NiCloningProcess& kCloning);
+    char pad08[0x160 - 0x8];
+    NiObject* pModelData;               // 0x160
+    char pad168[0x8];
+};
+
+struct CloneEntry_141c57e50
+{
+    void* key;                          // 0x00
+    NiObject* value;                    // 0x08
+    CloneEntry_141c57e50* next;         // 0x10
+};
+
+class NiCloningProcess
+{
+public:
+    char pad00[0xc];
+    uint32_t capacity;                  // 0x0C
+    char pad10[0x8];
+    CloneEntry_141c57e50* sentinel;     // 0x18
+    char pad20[0x8];
+    CloneEntry_141c57e50* entries;      // 0x28
+};
+
+void BSCRC32_GenerateCRC(uint32_t* hash, void* key, uint32_t seed);
+
+static inline CloneEntry_141c57e50* Find_141c57e50(NiCloningProcess* map, CloneEntry_141c57e50* entries, uint32_t hash, void* key)
+{
+    CloneEntry_141c57e50* result = 0;
+    if (entries)
+    {
+        CloneEntry_141c57e50* entry = &entries[hash & (map->capacity - 1)];
+        if (entry && entry->next)
+        {
+            do
+            {
+                if (entry->key == key)
+                {
+                    result = entry;
+                    break;
+                }
+                entry = entry->next;
+            } while (entry && entry != map->sentinel);
+        }
+    }
+    return result;
+}
+
+static inline bool GetAt_141c57e50(NiCloningProcess* map, void* key, NiObject*& value)
+{
+    uint32_t hash;
+    BSCRC32_GenerateCRC(&hash, key, 0);
+    CloneEntry_141c57e50* entry = Find_141c57e50(map, map->entries, hash, key);
+    if (!entry)
+        return false;
+    value = entry->value;
+    return true;
+}
+
+template <class T>
+class NiPointer
+{
+public:
+    operator T*() const { return m_pObject; }
+    T* operator->() const { return m_pObject; }
+    T* m_pObject;
+};
+
+typedef void* NiTListIterator;
+
+template <class T>
+class NiTListItem
+{
+public:
+    NiTListItem* m_pkNext;              // 0x00
+    NiTListItem* m_pkPrev;              // 0x08
+    T m_element;                        // 0x10
+};
+
+template <class T>
+class NiTPointerList
+{
+public:
+    NiTListIterator GetHeadPos() const { return m_pkHead; }
+    T& GetNext(NiTListIterator& kPos) const
+    {
+        T& element = ((NiTListItem<T>*)kPos)->m_element;
+        kPos = ((NiTListItem<T>*)kPos)->m_pkNext;
+        return element;
+    }
+
+    NiTListItem<T>* m_pkHead;           // 0x00
+    NiTListItem<T>* m_pkTail;           // 0x08
+    uint32_t m_uiCount;                 // 0x10
+};
+
+class NiParticleSystem : public BSGeometry
+{
+public:
+    virtual void ProcessClone(NiCloningProcess& kCloning);
+
+    NiTPointerList<NiPointer<NiPSysModifier> > m_kModifierList;   // 0x170
+};
+
+// src: PC_PDB_2019 0x141c57e50
+void NiParticleSystem::ProcessClone(NiCloningProcess& kCloning)
+{
+    BSGeometry::ProcessClone(kCloning);
+    NiObject* pkClone = 0;
+    GetAt_141c57e50(&kCloning, this, pkClone);
+    NiTListIterator kIter = m_kModifierList.GetHeadPos();
+    while (kIter)
+    {
+        NiPSysModifier* pkModifier = m_kModifierList.GetNext(kIter);
+        pkModifier->ProcessClone(kCloning);
+    }
+    pModelData->ProcessClone(kCloning);
+}
+}   // namespace f4m_141c57e50
+
+// @f4 0x141c57f10
+// NiParticleSystem::NiParticleSystem   niparticlesystem.cpp:54
+namespace f4m_141c57f20 {
+extern uint8_t DAT_142e25b18[];
+void NiParticles_ctor_2();
+
+uint64_t * NiParticleSystem_ctor_2(uint64_t *argument1)
+
+{
+  NiParticles_ctor_2();
+  *argument1 = (uint64_t)DAT_142e25b18;
+  *(uint32_t *)(argument1 + 0x30) = 0;
+  argument1[0x2e] = 0;
+  argument1[0x2f] = 0;
+  *(uint16_t *)((int64_t)argument1 + 0x19c) = 0;
+  *(uint32_t *)(argument1 + 0x31) = 0x3f800000;
+  *(uint32_t *)((int64_t)argument1 + 0x18c) = 0x3f800000;
+  *(uint32_t *)(argument1 + 0x32) = 0x3f800000;
+  *(uint32_t *)((int64_t)argument1 + 0x194) = 0x3f800000;
+  *(uint32_t *)(argument1 + 0x33) = 0xff7fffff;
+  *(uint8_t *)((int64_t)argument1 + 0x19e) = 1;
+  return argument1;
+}
+}   // namespace f4m_141c57f20
+
+// @f4 0x141c581a0
+// NiParticleSystem::UpdateSystemTransform   niparticlesystem.cpp:327
+namespace f4m_141c581b0 {
+class NiUpdateData;
+class NiNode;
+
+class NiPoint3 {
+public:
+    float x, y, z;
+
+    NiPoint3& operator=(const NiPoint3& other)
+    {
+        x = other.x;
+        y = other.y;
+        z = other.z;
+        return *this;
+    }
+};
+
+struct NiPoint4 {
+    float x, y, z, w;
+
+    NiPoint4& operator=(const NiPoint4& other)
+    {
+        Set(other.x, other.y, other.z, other.w);
+        return *this;
+    }
+
+    void Set(float newX, float newY, float newZ, float newW)
+    {
+        x = newX;
+        y = newY;
+        z = newZ;
+        w = newW;
+    }
+};
+
+class NiMatrix3 {
+public:
+    NiMatrix3& operator=(const NiMatrix3& matrix)
+    {
+        for (unsigned int row = 0; row < 3; ++row)
+            m_rows[row] = matrix.m_rows[row];
+        return *this;
+    }
+
+private:
+    NiPoint4 m_rows[3];
+};
+
+struct NiTransform {
+    NiMatrix3 m_Rotate;
+    NiPoint3 m_Translate;
+    float m_fScale;
+};
+
+extern const NiPoint3 NiPoint3_ZERO; // NiPoint3::ZERO
+extern const NiMatrix3 NiMatrix3_IDENTITY; // NiMatrix3::IDENTITY
+
+class NiAVObject {
+public:
+    virtual ~NiAVObject();
+    const NiTransform& GetWorldTransform() const { return m_kWorld; }
+
+protected:
+    unsigned char objectState[0x20];
+    NiNode* m_pkParent;
+    NiTransform m_kLocal;
+    NiTransform m_kWorld;
+    unsigned char worldState[0x70];
+};
+
+class NiNode : public NiAVObject {};
+
+class BSGeometry : public NiAVObject {
+public:
+    virtual void UpdateWorldData(NiUpdateData* update);
+
+private:
+    unsigned char geometryState[0x48];
+};
+
+class NiParticles : public BSGeometry {
+private:
+    unsigned short particleSettings[4];
+};
+
+class NiParticleSystem : public NiParticles {
+protected:
+    void UpdateSystemTransform(NiUpdateData& update);
+
+private:
+    unsigned char modifierList[0x18];
+    float fLODEmitScale;
+    float fLODLastEmitScale;
+    float fLODSizeScale;
+    float fEmitScale;
+    float m_fLastTime;
+    bool m_bResetSystem;
+    bool m_bDynamicBounds;
+    bool m_bWorldSpace;
+};
+
+static_assert(sizeof(NiAVObject) == 0x120, "NiAVObject layout");
+static_assert(sizeof(NiParticles) == 0x170, "NiParticles layout");
+static_assert(sizeof(NiParticleSystem) == 0x1A0, "NiParticleSystem layout");
+
+// src: PC_PDB_2019 0x141c581b0
+void NiParticleSystem::UpdateSystemTransform(NiUpdateData& update)
+{
+    if (m_bWorldSpace) {
+        m_kWorld.m_Translate = NiPoint3_ZERO;
+        m_kWorld.m_Rotate = NiMatrix3_IDENTITY;
+        m_kWorld.m_fScale = (m_pkParent ? m_pkParent->GetWorldTransform().m_fScale : 1.0f) * m_kLocal.m_fScale;
+    } else {
+        BSGeometry::UpdateWorldData(&update);
+    }
+}
+}   // namespace f4m_141c581b0
+
+// @f4 0x141c582e0
+// CreateNS_NiParticleSystem::Create   niparticlesystem.cpp:469
+namespace f4m_141c582f0 {
+void NiParticleSystem_CreateObject();
+
+void CreateNS_NiParticleSystem_Create(void)
+{
+    NiParticleSystem_CreateObject();
+    return;
+}
+}   // namespace f4m_141c582f0
+
+// @f4 0x141c582f0
+// NiPointer<NiPSysModifier>::NiPointer<NiPSysModifier>   nismartpointer.h:106
+namespace f4m_141c58300 {
+struct RefCounted {
+    void* unk00;
+    long refCount;
+};
+
+struct Holder {
+    RefCounted* ptr;
+};
+
+Holder* NiPointer_ctor(Holder* holder, RefCounted* p) {
+    holder->ptr = p;
+    if (p)
+        _InterlockedIncrement(&p->refCount);
+    return holder;
+}
+}   // namespace f4m_141c58300
+
+// @f4 0x141c58310
+// NiTListBase<NiTPointerAllocator<unsigned __int64>,NiPointer<NiPSysModifier> >::NiTListBase<NiTPointerAllocator<unsigned __int64>,NiPointer<NiPSysModifier> >   nitlistbase.inl:19
+namespace f4m_141c58320 {
+// src: RTTI
+struct Foo
+{
+    unsigned long long a;
+    unsigned long long b;
+    unsigned int c;
+};
+
+Foo* NiTListBase_ctor(Foo* self)
+{
+    self->c = 0;
+    self->a = 0;
+    self->b = 0;
+    return self;
+}
+}   // namespace f4m_141c58320
+
+// @f4 0x141c58320
+// NiTPointerList<NiPointer<NiPSysModifier> >::NiTPointerList<NiPointer<NiPSysModifier> >
+namespace f4m_141c58330 {
+struct Object
+{
+	unsigned __int64 u0;
+	unsigned __int64 u8;
+	unsigned int u10;
+};
+
+
+Object* NiTPointerList_ctor(Object* apThis)
+{
+	apThis->u10 = 0;
+	apThis->u0 = 0;
+	apThis->u8 = 0;
+	return apThis;
+}
+}   // namespace f4m_141c58330
+
+// @f4 0x141c58330
+// NiTPointerListBase<NiTPointerAllocator<unsigned __int64>,NiPointer<NiPSysModifier> >::NiTPointerListBase<NiTPointerAllocator<unsigned __int64>,NiPointer<NiPSysModifier> >
+namespace f4m_141c58340 {
+struct Object
+{
+	unsigned __int64 u0;
+	unsigned __int64 u8;
+	unsigned int u10;
+};
+
+
+Object* NiTPointerListBase_ctor(Object* apThis)
+{
+	apThis->u10 = 0;
+	apThis->u0 = 0;
+	apThis->u8 = 0;
+	return apThis;
+}
+}   // namespace f4m_141c58340
+
+// @f4 0x141c58340
+// NiPointer<NiPSysModifier>::~NiPointer<NiPSysModifier>   nismartpointer.h:119
+namespace f4m_141c58350 {
+struct RefCounted
+{
+	virtual void* Dtor(unsigned int auiFlags);
+	virtual void DeleteThis();
+	long iRefCount;
+};
+
+void NiPointer_dtor(RefCounted** apObject)
+{
+	RefCounted* pObject = *apObject;
+	if (pObject && _InterlockedDecrement(&pObject->iRefCount) == 0)
+		pObject->DeleteThis();
+}
+}   // namespace f4m_141c58350
+
+// @f4 0x141c58360
+// NiTListBase<NiTPointerAllocator<unsigned __int64>,NiPointer<NiPSysModifier> >::~NiTListBase<NiTPointerAllocator<unsigned __int64>,NiPointer<NiPSysModifier> >   nitlistbase.inl:27
+namespace f4m_141c58370 {
+// Does nothing (an empty override or callback).
+void NiTListBase_dtor()
+{
+}
+}   // namespace f4m_141c58370
+
+// @f4 0x141c58370
+// NiTPointerList<NiPointer<NiPSysModifier> >::~NiTPointerList<NiPointer<NiPSysModifier> >
+namespace f4m_141c58380 {
+void NiTPointerListBase_RemoveAll();
+
+void NiTPointerList_dtor(void)
+{
+    NiTPointerListBase_RemoveAll();
+    return;
+}
+}   // namespace f4m_141c58380
+
+// @f4 0x141c58380
+// NiTPointerListBase<NiTPointerAllocator<unsigned __int64>,NiPointer<NiPSysModifier> >::~NiTPointerListBase<NiTPointerAllocator<unsigned __int64>,NiPointer<NiPSysModifier> >   nitpointerlistbase.inl:33
+namespace f4m_141c58390 {
+void NiTPointerListBase_RemoveAll();
+
+void NiTPointerListBase_dtor(void)
+{
+    NiTPointerListBase_RemoveAll();
+    return;
+}
+}   // namespace f4m_141c58390
+
+// @f4 0x141c58390
+// NiParticleSystem::~NiParticleSystem
+namespace f4m_141c583a0 {
+// NiParticleSystem_dtor: runs NiTPointerListBase_RemoveAll on its part at +0x170, then NiParticles_dtor on itself.
+// src: reasoned (name unknown)
+struct Inner_141c583a0 {
+    uint64_t unk00;  // 00
+
+    void NiTPointerListBase_RemoveAll();
+};
+
+struct Object_141c583a0 {
+    uint64_t unk00;  // 00
+    uint64_t unk08;  // 08
+    uint64_t unk10;  // 10
+    uint64_t unk18;  // 18
+    uint64_t unk20;  // 20
+    uint64_t unk28;  // 28
+    uint64_t unk30;  // 30
+    uint64_t unk38;  // 38
+    uint64_t unk40;  // 40
+    uint64_t unk48;  // 48
+    uint64_t unk50;  // 50
+    uint64_t unk58;  // 58
+    uint64_t unk60;  // 60
+    uint64_t unk68;  // 68
+    uint64_t unk70;  // 70
+    uint64_t unk78;  // 78
+    uint64_t unk80;  // 80
+    uint64_t unk88;  // 88
+    uint64_t unk90;  // 90
+    uint64_t unk98;  // 98
+    uint64_t unkA0;  // A0
+    uint64_t unkA8;  // A8
+    uint64_t unkB0;  // B0
+    uint64_t unkB8;  // B8
+    uint64_t unkC0;  // C0
+    uint64_t unkC8;  // C8
+    uint64_t unkD0;  // D0
+    uint64_t unkD8;  // D8
+    uint64_t unkE0;  // E0
+    uint64_t unkE8;  // E8
+    uint64_t unkF0;  // F0
+    uint64_t unkF8;  // F8
+    uint64_t unk100;  // 100
+    uint64_t unk108;  // 108
+    uint64_t unk110;  // 110
+    uint64_t unk118;  // 118
+    uint64_t unk120;  // 120
+    uint64_t unk128;  // 128
+    uint64_t unk130;  // 130
+    uint64_t unk138;  // 138
+    uint64_t unk140;  // 140
+    uint64_t unk148;  // 148
+    uint64_t unk150;  // 150
+    uint64_t unk158;  // 158
+    uint64_t unk160;  // 160
+    uint64_t unk168;  // 168
+    Inner_141c583a0 part;  // 170
+
+    void NiParticles_dtor();
+    void NiParticleSystem_dtor();
+};
+
+void Object_141c583a0::NiParticleSystem_dtor()
+{
+    part.NiTPointerListBase_RemoveAll();
+    NiParticles_dtor();
+}
+}   // namespace f4m_141c583a0
+
+// @f4 0x141c583c0
+// NiPointer<NiPSysModifier>::operator=   nismartpointer.h:143
+namespace f4m_141c583d0 {
+class OwnedRef {
+public:
+    virtual ~OwnedRef();
+    virtual void OnLastReference();
+    volatile long referenceCount;
+};
+
+// src: REASONED; Retains the new reference before releasing the old one.
+OwnedRef** NiPointer_op_assign(OwnedRef** destination, OwnedRef* const* source) {
+    auto next = *source;
+    auto previous = *destination;
+    if (previous != next) {
+        if (next) {
+            _InterlockedIncrement(&next->referenceCount);
+        }
+        *destination = next;
+        if (previous && _InterlockedDecrement(&previous->referenceCount) == 0) {
+            previous->OnLastReference();
+        }
+    }
+    return destination;
+}
+}   // namespace f4m_141c583d0
+
+// @f4 0x141c58400
+// NiPointer<NiPSysModifier>::operator=   nismartpointer.h:155
+namespace f4m_141c58410 {
+// Private stand-ins (Q5 debt): reference-counted objects with the count at
+// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
+// with 1 in edx to free).
+struct RefCounted42a {
+    virtual void reset();
+    virtual void deleteSelf(unsigned long flags);
+    long count;                       // 0x08
+};
+
+struct RefCell42a {
+    RefCounted42a* held;              // 0x00
+};
+
+// Replaces the held pointer: raises the newcomer's count, stores it, then
+// drops the predecessor, freeing it when the count reaches zero.
+RefCell42a* NiPointer_op_assign_2(RefCell42a* self, RefCounted42a* next)
+{
+    RefCounted42a* prev = self->held;
+
+    if (prev != next) {
+        if (next != NULL) {
+            _InterlockedIncrement(&next->count);
+        }
+        self->held = next;
+        if (prev != NULL) {
+            if (_InterlockedDecrement(&prev->count) == 0) {
+                prev->deleteSelf(reinterpret_cast<unsigned long>(next));
+            }
+        }
+    }
+
+    return self;
+}
+}   // namespace f4m_141c58410
+
+// @f4 0x141c58440
+// NiParticleSystem::`scalar deleting destructor'
+namespace f4m_141c58450 {
+extern MemoryManager DAT_1438cc980;
+extern int DAT_1438cce00;
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
+
+struct ParticleSystemBase_FUN_141bb6ff0 {
+    ~ParticleSystemBase_FUN_141bb6ff0() throw();
+    char reserved[0x170];
+};
+
+struct ParticleState_FUN_141c58840 {
+    ~ParticleState_FUN_141c58840() throw();
+    char reserved[8];
+};
+
+// src: RTTI
+struct NiParticleSystem : ParticleSystemBase_FUN_141bb6ff0 {
+    static void operator delete(void* memory) {
+        if (DAT_1438cce00 != 2) {
+            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
+        }
+        DAT_1438cc980.Deallocate(memory, true);
+    }
+
+    void* NiParticleSystem_scalar_deleting_destructor(unsigned int flags);
+    ParticleState_FUN_141c58840 state;
+};
+
+void* NiParticleSystem::NiParticleSystem_scalar_deleting_destructor(unsigned int flags) {
+    this->NiParticleSystem::~NiParticleSystem();
+    if (flags & 1) {
+        operator delete(this);
+    }
+    return this;
+}
+}   // namespace f4m_141c58450
+
+// @f4 0x141c584c0
+// NiTPointerListBase<NiTPointerAllocator<unsigned __int64>,NiPointer<NiPSysModifier> >::AddHead   nitpointerlistbase.inl:209
+namespace f4m_141c584d0 {
+uint64_t BSPointerAllocator_Allocate(uint64_t);
+struct InterlockedWord4At8 {
+    uint8_t precedingFields[8];
+    volatile long value;
+};
+class DispatchInterface141c584d0_4d {
+public:
+    virtual void ReservedSlot0() = 0;
+    virtual uint64_t Invoke() = 0;
+};
+
+struct ObservedLayout1 {
+    uint64_t field0;
+    uint64_t field8;
+    uint32_t field10;
+};
+
+uint64_t NiTPointerListBase_AddHead(ObservedLayout1* typed1, uint64_t arg2)
+{
+    const uint64_t callResult301 = BSPointerAllocator_Allocate((reinterpret_cast<uintptr_t>(typed1) + 16));
+    const uint64_t value381 = *reinterpret_cast<const uint64_t*>(callResult301 + 0x10);
+    const uint64_t value421 = *reinterpret_cast<const uint64_t*>(arg2);
+    if (!(value381 == value421)) {
+        if (!(value421 == 0)) {
+            _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value421)->value);
+        }
+        *reinterpret_cast<uint64_t*>(callResult301 + 0x10) = value421;
+        if (!(value381 == 0)) {
+            const uint32_t atomicValue681 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value381)->value));
+            if (!(atomicValue681 != 0)) {
+                const uint64_t value741 = *reinterpret_cast<const uint64_t*>(value381);
+                reinterpret_cast<DispatchInterface141c584d0_4d*>(value381)->Invoke();
+            }
+        }
+    }
+    *reinterpret_cast<uint64_t*>(callResult301 + 0x8) = 0;
+    const uint64_t value881 = typed1->field0;
+    *reinterpret_cast<uint64_t*>(callResult301) = value881;
+    const uint64_t value941 = typed1->field0;
+    if (!(value941 == 0)) {
+        *reinterpret_cast<uint64_t*>(value941 + 0x8) = callResult301;
+    } else {
+        typed1->field8 = callResult301;
+    }
+    typed1->field10 = (typed1->field10 + 1);
+    typed1->field0 = callResult301;
+    return value941;
+}
+}   // namespace f4m_141c584d0
+
+// @f4 0x141c585e0
+// NiTPointerListBase<NiTPointerAllocator<unsigned __int64>,NiPointer<NiPSysModifier> >::AddTail   nitpointerlistbase.inl:220
+namespace f4m_141c585f0 {
+struct RefObject {
+    virtual void slot0();
+    virtual void DeleteThis();
+    long refCount;
+};
+
+struct ListNode {
+    ListNode* next;
+    ListNode* previous;
+    RefObject* item;
+};
+
+struct List {
+    ListNode* head;
+    ListNode* tail;
+    unsigned int count;
+};
+
+extern ListNode* BSPointerAllocator_Allocate(unsigned int* pool);
+
+// Appends a node holding a counted reference to the list.
+void NiTPointerListBase_AddTail(List* list, RefObject** value)
+{
+    ListNode* node = BSPointerAllocator_Allocate(&list->count);
+    RefObject* old = node->item;
+    RefObject* item = *value;
+    if (old != item) {
+        if (item) {
+            _InterlockedIncrement(&item->refCount);
+        }
+        node->item = item;
+        if (old) {
+            unsigned int newRefCount = _InterlockedDecrement(&old->refCount);
+            if (newRefCount == 0) {
+                old->DeleteThis();
+            }
+        }
+    }
+    node->next = 0;
+    node->previous = list->tail;
+    if (list->tail) {
+        list->tail->next = node;
+    } else {
+        list->head = node;
+    }
+    ++list->count;
+    list->tail = node;
+}
+}   // namespace f4m_141c585f0
+
+// @f4 0x141c58670
+// NiPSysData::ClearAllParticles   nipsysdata.inl:61
+namespace f4m_141c58680 {
+struct UpdateTarget;
+
+// Object with a deep virtual interface; only slot 40 is used here.
+class ResettableObject
+{
+public:
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void Unk06();
+    virtual void Unk07();
+    virtual void Unk08();
+    virtual void Unk09();
+    virtual void Unk0A();
+    virtual void Unk0B();
+    virtual void Unk0C();
+    virtual void Unk0D();
+    virtual void Unk0E();
+    virtual void Unk0F();
+    virtual void Unk10();
+    virtual void Unk11();
+    virtual void Unk12();
+    virtual void Unk13();
+    virtual void Unk14();
+    virtual void Unk15();
+    virtual void Unk16();
+    virtual void Unk17();
+    virtual void Unk18();
+    virtual void Unk19();
+    virtual void Unk1A();
+    virtual void Unk1B();
+    virtual void Unk1C();
+    virtual void Unk1D();
+    virtual void Unk1E();
+    virtual void Unk1F();
+    virtual void Unk20();
+    virtual void Unk21();
+    virtual void Unk22();
+    virtual void Unk23();
+    virtual void Unk24();
+    virtual void Unk25();
+    virtual void Unk26();
+    virtual void Unk27();
+    virtual void SetTarget(UpdateTarget* target);
+
+    void NiPSysData_ClearAllParticles();
+
+    uint8_t pad08[0x98];
+    uint32_t pendingCount : 16;  // 0xA0
+    uint32_t pendingFlags : 16;
+};
+
+// Clears the target and the pending count and flags.
+void ResettableObject::NiPSysData_ClearAllParticles()
+{
+    SetTarget(0);
+    pendingCount = 0;
+    pendingFlags = 0;
+}
+}   // namespace f4m_141c58680
+
+// @f4 0x141c586a0
+// NiTPointerListBase<NiTPointerAllocator<unsigned __int64>,NiPointer<NiPSysModifier> >::DeleteItem   nitpointerlistbase.inl:50
+namespace f4m_141c586b0 {
+// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
+class NiRefObject
+{
+public:
+	virtual ~NiRefObject();
+	virtual void DeleteThis();
+
+	long DecRefCount()
+	{
+		long count = _InterlockedDecrement(&m_refCount);
+		if (count == 0) {
+			DeleteThis();
+		}
+		return count;
+	}
+
+	volatile long m_refCount;  // 08
+};
+
+template <class T>
+class NiPointer
+{
+public:
+	void Release()
+	{
+		if (m_object) {
+			m_object->DecRefCount();
+		}
+	}
+
+	T* m_object;
+};
+
+// An entry handed to the owner: a reference-counted pointer at +0x10.
+struct ListEntry
+{
+	void* m_unk00;  // 00
+	void* m_unk08;  // 08
+	NiPointer<NiRefObject> m_object10;  // 10
+};
+
+// The owner's member at +0x10 that takes the entry (BSPointerAllocator_Deallocate).
+struct EntryList
+{
+	void* m_head;  // 00
+
+	void BSPointerAllocator_Deallocate(ListEntry* a_entry);
+};
+
+struct EntryListOwner_141c586b0
+{
+	void* m_unk00;  // 00
+	void* m_unk08;  // 08
+	EntryList m_list;  // 10
+
+	void NiTPointerListBase_DeleteItem(ListEntry* a_entry);
+};
+
+// Drops the entry's pointer at +0x10 (set to null, the old object released), then hands the entry to the list at
+// +0x10.
+void EntryListOwner_141c586b0::NiTPointerListBase_DeleteItem(ListEntry* a_entry)
+{
+	NiRefObject* old = a_entry->m_object10.m_object;
+	if (old) {
+		a_entry->m_object10.m_object = 0;
+		old->DecRefCount();
+	}
+	m_list.BSPointerAllocator_Deallocate(a_entry);
+}
+}   // namespace f4m_141c586b0
+
+// @f4 0x141c58750
+// NiParticleSystem::GetRTTI   niparticlesystem.h:33
+namespace f4m_141c58760 {
+struct NiRTTI;
+extern const NiRTTI NiParticleSystem_ms_RTTI;
+
+class NiParticleSystem {
+public:
+    virtual const NiRTTI* GetRTTI() const;
+};
+
+// src: RTTI identifies the class. Modding community identifies NiObject slot 2 as GetRTTI.
+const NiRTTI* NiParticleSystem::GetRTTI() const
+{
+    return &NiParticleSystem_ms_RTTI;
+}
+}   // namespace f4m_141c58760
+
+// @f4 0x141c58760
+// NiTPointerListBase<NiTPointerAllocator<unsigned __int64>,NiPointer<NiPSysModifier> >::InsertBefore   nitpointerlistbase.inl:198
+namespace f4m_141c58770 {
+uint64_t BSPointerAllocator_Allocate(uint64_t);
+struct InterlockedWord4At8 {
+    uint8_t precedingFields[8];
+    volatile long value;
+};
+class DispatchInterface141c58770_4e {
+public:
+    virtual void ReservedSlot0() = 0;
+    virtual uint64_t Invoke() = 0;
+};
+
+struct ObservedLayout1 {
+    uint64_t field0;
+    uint8_t unknown8[8];
+    uint32_t field10;
+};
+
+uint64_t NiTPointerListBase_InsertBefore(ObservedLayout1* typed1, uint64_t arg2, uint64_t arg3)
+{
+    const uint64_t callResult311 = BSPointerAllocator_Allocate((reinterpret_cast<uintptr_t>(typed1) + 16));
+    const uint64_t value361 = *reinterpret_cast<const uint64_t*>(callResult311 + 0x10);
+    const uint64_t value431 = *reinterpret_cast<const uint64_t*>(arg3);
+    if (!(value361 == value431)) {
+        if (!(value431 == 0)) {
+            _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value431)->value);
+        }
+        *reinterpret_cast<uint64_t*>(callResult311 + 0x10) = value431;
+        if (!(value361 == 0)) {
+            const uint32_t atomicValue691 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value361)->value));
+            if (!(atomicValue691 != 0)) {
+                const uint64_t value751 = *reinterpret_cast<const uint64_t*>(value361);
+                reinterpret_cast<DispatchInterface141c58770_4e*>(value361)->Invoke();
+            }
+        }
+    }
+    *reinterpret_cast<uint64_t*>(callResult311) = arg2;
+    const uint64_t value841 = *reinterpret_cast<const uint64_t*>(arg2 + 0x8);
+    *reinterpret_cast<uint64_t*>(callResult311 + 0x8) = value841;
+    const uint64_t value921 = *reinterpret_cast<const uint64_t*>(arg2 + 0x8);
+    if (!(value921 == 0)) {
+        *reinterpret_cast<uint64_t*>(value921) = callResult311;
+    } else {
+        typed1->field0 = callResult311;
+    }
+    *reinterpret_cast<uint64_t*>(arg2 + 0x8) = callResult311;
+    typed1->field10 = (typed1->field10 + 1);
+    return callResult311;
+}
+}   // namespace f4m_141c58770
+
+// @f4 0x141c587f0
+// NiParticleSystem::IsParticleSystem   niparticlesystem.h:48
+namespace f4m_141c58800 {
+class NiParticleSystem;
+
+NiParticleSystem* NiParticleSystem_IsParticleSystem(NiParticleSystem* self)
+{
+    return self;
+}
+}   // namespace f4m_141c58800
+
+// @f4 0x141c58800
+// NiTPointerListBase<NiTPointerAllocator<unsigned __int64>,NiPointer<NiPSysModifier> >::NewItem   nitpointerlistbase.inl:43
+namespace f4m_141c58810 {
+struct Object;
+
+struct Object
+{
+    uint8_t pad0[0x10];
+    unsigned char m10; // +0x10
+};
+
+void* BSPointerAllocator_Allocate(void*) throw();
+
+void NiTPointerListBase_NewItem(Object* apArg1)
+{
+    BSPointerAllocator_Allocate(&apArg1->m10);
+}
+}   // namespace f4m_141c58810
+
+// @f4 0x141c58810
+// NiPointer<NiPSysModifier>::Release   nismartpointer.h:82
+namespace f4m_141c58820 {
+// NiPointer_Release: drops one reference to the given object and lets it delete itself (virtual function 1) at zero.
+// src: reasoned (name unknown)
+
+class Inner_141c58820 {
+public:
+    virtual void Unk00();
+    virtual void Unk01();  // 08
+
+        volatile long refCount;  // 08
+};
+
+struct Object_141c58820 {
+    uint64_t unk00;  // 00
+
+    void NiPointer_Release(Inner_141c58820* a_object);
+};
+
+void Object_141c58820::NiPointer_Release(Inner_141c58820* a_object)
+{
+    if (a_object && _InterlockedDecrement(&a_object->refCount) == 0) {
+        a_object->Unk01();
+    }
+}
+}   // namespace f4m_141c58820
+
+// @f4 0x141c58830
+// NiTPointerListBase<NiTPointerAllocator<unsigned __int64>,NiPointer<NiPSysModifier> >::RemoveAll   nitpointerlistbase.inl:16
+namespace f4m_141c58840 {
+// Ref-counted object; the release path is the engine's
+// DecRefCount(): atomic decrement, DeleteThis() at zero.
+struct NiRefObject
+{
+    virtual ~NiRefObject();
+    virtual void DeleteThis();
+
+    long m_uiRefCount;   // +0x08
+
+    void DecRefCount()
+    {
+        long refCount = _InterlockedDecrement(&m_uiRefCount);
+        if (refCount == 0)
+            DeleteThis();
+    }
+};
+
+struct NiTListItem
+{
+    NiTListItem* m_pkNext;    // +0x00
+    NiTListItem* m_pkPrev;    // +0x08
+    NiRefObject* m_spObject;  // +0x10
+};
+
+// Node storage of the list.
+struct NiTListPool
+{
+    uint32_t m_uiCount;   // +0x00
+};
+
+struct NiTList
+{
+    NiTListItem* m_pkFirst;   // +0x00
+    NiTListItem* m_pkLast;    // +0x08
+    NiTListPool m_kPool;      // +0x10
+};
+
+extern void BSPointerAllocator_Deallocate(NiTListPool* pool, NiTListItem* item);
+
+// src: reasoned name (list node storage)
+void NiTPointerListBase_RemoveAll(NiTList* list)
+{
+    NiTListItem* next = list->m_pkFirst;
+    while (next)
+    {
+        NiTListItem* item = next;
+        next = next->m_pkNext;
+
+        if (item->m_spObject)
+        {
+            NiRefObject* object = item->m_spObject;
+            item->m_spObject = 0;
+            object->DecRefCount();
+        }
+
+        BSPointerAllocator_Deallocate(&list->m_kPool, item);
+    }
+
+    list->m_kPool.m_uiCount = 0;
+    list->m_pkFirst = 0;
+    list->m_pkLast = 0;
+}
+}   // namespace f4m_141c58840
+
+// @f4 0x142af2380
+// `dynamic initializer for 'NiParticleSystem::ms_RTTI''   niparticlesystem.cpp:35
+namespace f4m_142af2390 {
+struct TypeRegistration;
+struct TypeInfo;
+extern TypeRegistration NiParticleSystem_ms_RTTI;
+extern TypeInfo NiParticles_ms_RTTI;
+void NiRTTI_ctor(TypeRegistration* registration, const char* name, TypeInfo* info);
+
+// Registers the NiParticleSystem type by name.  src: STRING "NiParticleSystem"
+void init_ms_RTTI()
+{
+    NiRTTI_ctor(&NiParticleSystem_ms_RTTI, "NiParticleSystem", &NiParticles_ms_RTTI);
+}
+}   // namespace f4m_142af2390

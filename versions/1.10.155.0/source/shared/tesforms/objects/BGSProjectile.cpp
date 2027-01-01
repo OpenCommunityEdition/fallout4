@@ -1,0 +1,2910 @@
+#include "f4_common.h"
+#include <stdint.h>
+#include "MemoryManager.h"
+#include "BSFixedString.h"
+#include <intrin.h>
+#include "TESForm.h"
+#include <new>
+
+// @f4 0x1402f9570
+// <lambda_3763db3ea44bebb6b5a5ba80abe5d030>::<lambda_3763db3ea44bebb6b5a5ba80abe5d030>   bsmodeldb.h:365
+namespace f4m_1402f9580 {
+// Private stand-in (Q5 debt): a two-pointer record.
+struct PairB220 {
+    void* first;
+    void* second;
+};
+
+// Initializes the record from the two arguments and returns it.
+PairB220* lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
+{
+    self->first = first;
+    self->second = second;
+    return self;
+}
+}   // namespace f4m_1402f9580
+
+// @f4 0x1402f9590
+// <lambda_3763db3ea44bebb6b5a5ba80abe5d030>::operator()   bsmodeldb.h:365
+namespace f4m_1402f95a0 {
+extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
+
+struct HolderStub
+{
+    void **current;
+    void **slot;
+
+    // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
+    // entry into the slot when the two picks agree.
+    bool lambda_3763db3e_op_call(void **item);
+};
+
+bool HolderStub::lambda_3763db3e_op_call(void **item)
+{
+    void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (*item == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+
+    if (incoming == existing)
+        *this->slot = item;
+
+    return *this->slot == 0;
+}
+}   // namespace f4m_1402f95a0
+
+// @f4 0x1402f95d0
+// <lambda_3917b636d00e7b1a4c4f23c1c804481b>::<lambda_3917b636d00e7b1a4c4f23c1c804481b>   bsqueuedresourcecollection.h:216
+namespace f4m_1402f95e0 {
+// Copies the tracked counter into this cell and returns the cell.
+unsigned int* lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
+{
+    *self = *source;
+    return self;
+}
+}   // namespace f4m_1402f95e0
+
+// @f4 0x1402f95e0
+// <lambda_3917b636d00e7b1a4c4f23c1c804481b>::operator()   bsqueuedresourcecollection.h:216
+namespace f4m_1402f95f0 {
+extern void* DAT_1458cd0a0;
+
+void BSResource_Streamer_RescheduleEntry(void* list, void* item, uint32_t key);
+
+// Passes a non-null item and its key to the global manager's second list; always returns false.
+bool lambda_3917b636_op_call(const uint32_t& key, void* const& item)
+{
+    if (item) {
+        BSResource_Streamer_RescheduleEntry(static_cast<char*>(DAT_1458cd0a0) + 0x200, item, key);
+    }
+    return false;
+}
+}   // namespace f4m_1402f95f0
+
+// @f4 0x1402f9630
+// <lambda_4b8419320259b2f2cc53891aa22d910e>::operator()   bsqueuedresourcecollection.h:251
+namespace f4m_1402f9640 {
+// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
+struct ManagedObject {
+    uint64_t unk00;
+    uint32_t unk08;
+    volatile uint32_t flags;
+};
+
+extern void* DAT_1458cd0a0;
+
+void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
+
+// Hands the object to the global manager when it is in state 1 or 2; always returns true.
+bool lambda_4b841932_op_call(void* context, ManagedObject* const& object)
+{
+    char* manager = static_cast<char*>(DAT_1458cd0a0);
+    ManagedObject* item = object;
+    uint32_t state = item->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
+        item->flags;  // the state word is read once more after the hand-over
+    }
+    return true;
+}
+}   // namespace f4m_1402f9640
+
+// @f4 0x1402f96a0
+// <lambda_b4f61d57904c0ffecd01dc78c216c0cd>::operator()   setting.h:704
+namespace f4m_1402f96b0 {
+struct MaskResponder14b5 {
+    virtual void open();
+    virtual void close();
+    virtual void sync();
+    virtual unsigned char consult(void* arg);   // 0x18
+};
+
+struct FlagHolder14b5 {
+    unsigned char* flags;            // 0x00
+    MaskResponder14b5* consulted;    // 0x08
+};
+
+int lambda_b4f61d57_op_call(FlagHolder14b5* self, void* unused, void* arg)
+{
+    if (arg != NULL) {
+        void* a = arg;
+        MaskResponder14b5* responder = self->consulted;
+        unsigned char* flags = self->flags;
+        unsigned char answer = responder->consult(a);
+        *flags &= answer;
+    }
+    return true;
+}
+}   // namespace f4m_1402f96b0
+
+// @f4 0x1402f9700
+// <lambda_8070c6ed09f52be4e953113e631d0082>::operator()   setting.h:728
+namespace f4m_1402f9710 {
+// lambda_8070c6ed_op_call: a for-each callback: asks the checker at +0x08 about each item (its virtual function 4) and ANDs the
+// answer into the result flag at +0x00. Always asks to continue (returns 1).
+// src: reasoned (name unknown)
+
+struct Item_1402f9710;
+
+class Checker_1402f9710 {
+public:
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual bool Unk04(Item_1402f9710* a_item);  // 20
+};
+
+struct Callback_1402f9710 {
+    bool*              result;   // 00
+    Checker_1402f9710* checker;  // 08
+
+    uint32_t lambda_8070c6ed_op_call(void* a_key, Item_1402f9710* a_item);
+};
+
+uint32_t Callback_1402f9710::lambda_8070c6ed_op_call(void* a_key, Item_1402f9710* a_item)
+{
+    if (a_item) {
+        *result &= checker->Unk04(a_item);
+    }
+    return 1;
+}
+}   // namespace f4m_1402f9710
+
+// @f4 0x1402f9840
+// BGSProjectileData::LoadFrom   bgsprojectile.cpp:761
+namespace f4m_1402f9850 {
+struct SavedRecordReader {
+    const unsigned char* bufferStart;
+    const unsigned char* bufferEnd;
+    const unsigned char* cursor;
+    uint16_t version;
+
+    void ReadBytes(void* buffer, uint32_t size) {
+        unsigned char* destination = static_cast<unsigned char*>(buffer);
+        for (uint32_t index = 0; index < size; ++index) {
+            destination[index] = *cursor;
+            ++cursor;
+        }
+    }
+};
+
+struct SavedRecord {
+    uint32_t headerWords[4];
+    uint64_t headerForms[2];
+    uint32_t typeWords[2];
+    uint64_t typeForms[2];
+    uint32_t attributeWords[3];
+    uint64_t attributeForms[3];
+    uint32_t stateWords[4];
+    uint64_t stateForms[3];
+    unsigned char flags;
+
+    void BGSProjectileData_LoadFrom(SavedRecordReader* reader);
+};
+
+void SavedRecord::BGSProjectileData_LoadFrom(SavedRecordReader* reader) {
+    uint32_t headerFormID1 = 0;
+    uint32_t headerFormID2 = 0;
+    uint32_t typeFormID1 = 0;
+    uint32_t typeFormID2 = 0;
+    uint32_t attributeFormID1 = 0;
+    uint32_t attributeFormID2 = 0;
+    uint32_t attributeFormID3 = 0;
+    uint32_t stateFormID1 = 0;
+    uint32_t stateFormID2 = 0;
+    uint32_t stateFormID3 = 0;
+
+    reader->ReadBytes(&headerWords[0], 4);
+    reader->ReadBytes(&headerWords[1], 4);
+    reader->ReadBytes(&headerWords[2], 4);
+    reader->ReadBytes(&headerWords[3], 4);
+    reader->ReadBytes(&headerFormID1, 4);
+    reader->ReadBytes(&headerFormID2, 4);
+    reader->ReadBytes(&typeWords[0], 4);
+    reader->ReadBytes(&typeWords[1], 4);
+    reader->ReadBytes(&typeFormID1, 4);
+    reader->ReadBytes(&typeFormID2, 4);
+    reader->ReadBytes(&attributeWords[0], 4);
+    reader->ReadBytes(&attributeWords[1], 4);
+    reader->ReadBytes(&attributeWords[2], 4);
+    reader->ReadBytes(&attributeFormID1, 4);
+    reader->ReadBytes(&attributeFormID2, 4);
+    reader->ReadBytes(&attributeFormID3, 4);
+    reader->ReadBytes(&stateWords[0], 4);
+    reader->ReadBytes(&stateWords[1], 4);
+    reader->ReadBytes(&stateWords[2], 4);
+    reader->ReadBytes(&stateWords[3], 4);
+    reader->ReadBytes(&stateFormID1, 4);
+    reader->ReadBytes(&stateFormID2, 4);
+    reader->ReadBytes(&flags, 1);
+    if (reader->version >= 64)
+        reader->ReadBytes(&stateFormID3, 4);
+
+    headerForms[0] = headerFormID1;
+    headerForms[1] = headerFormID2;
+    typeForms[0] = typeFormID1;
+    typeForms[1] = typeFormID2;
+    attributeForms[0] = attributeFormID1;
+    attributeForms[1] = attributeFormID2;
+    attributeForms[2] = attributeFormID3;
+    stateForms[0] = stateFormID1;
+    stateForms[1] = stateFormID2;
+    stateForms[2] = stateFormID3;
+}
+}   // namespace f4m_1402f9850
+
+// @f4 0x1402f9f70
+// BGSProjectile::~BGSProjectile   bgsprojectile.cpp:230
+namespace f4m_1402f9f80 {
+class DispatchInterface1402f9f80_68 {
+public:
+    virtual void ReservedSlot0() = 0;
+    virtual void ReservedSlot1() = 0;
+    virtual void ReservedSlot2() = 0;
+    virtual uint64_t Invoke() = 0;
+};
+uint64_t TESModel_dtor(uint64_t);
+uint64_t BGSDestructibleObjectForm_dtor(uint64_t);
+uint64_t BSFixedStringCS_dtor(uint64_t);
+uint64_t TESBoundObject_dtor(uint64_t);
+
+extern unsigned char DAT_142c72688[];
+extern unsigned char DAT_142c729c8[];
+extern unsigned char DAT_142c72a18[];
+extern unsigned char DAT_142c72a78[];
+extern unsigned char DAT_142c72ac8[];
+extern unsigned char DAT_142c4bf38[];
+
+uint64_t BGSProjectile_dtor(uint64_t arg1)
+{
+    *reinterpret_cast<uint64_t*>((arg1 + 0x150) - 0x150) = reinterpret_cast<uintptr_t>(DAT_142c72688);
+    *reinterpret_cast<uint64_t*>((arg1 + 0x150) - 0xe8) = reinterpret_cast<uintptr_t>(DAT_142c729c8);
+    *reinterpret_cast<uint64_t*>((arg1 + 0x150) - 0xd8) = reinterpret_cast<uintptr_t>(DAT_142c72a18);
+    *reinterpret_cast<uint64_t*>((arg1 + 0x150) - 0xa8) = reinterpret_cast<uintptr_t>(DAT_142c72a78);
+    *reinterpret_cast<uint64_t*>((arg1 + 0x150) - 0xa0) = reinterpret_cast<uintptr_t>(DAT_142c72ac8);
+    reinterpret_cast<DispatchInterface1402f9f80_68*>((arg1 + 0x150))->Invoke();
+    TESModel_dtor(arg1 + 0x150);
+    BGSDestructibleObjectForm_dtor(arg1 + 0xb0);
+    *reinterpret_cast<uint64_t*>(arg1 + 0xa8) = reinterpret_cast<uintptr_t>(DAT_142c4bf38);
+    TESModel_dtor(arg1 + 0x78);
+    BSFixedStringCS_dtor(arg1 + 0x70);
+    *reinterpret_cast<uint64_t*>(arg1 + 0x68) = reinterpret_cast<uintptr_t>(DAT_142c4bf38);
+    return TESBoundObject_dtor(arg1);
+}
+}   // namespace f4m_1402f9f80
+
+// @f4 0x1402fa040
+// BGSProjectile::InitializeData   bgsprojectile.cpp:236
+namespace f4m_1402fa050 {
+struct BSResource_ID;
+
+struct BaseFormComponent {
+    void *__vftable;
+};
+
+struct TESModel {
+    void *__vftable;
+    BSFixedString cModel;           // +0x08
+    BSResource_ID *pTexturesA;       // +0x10
+    BSResource_ID *pMaterialsA;      // +0x18
+    unsigned int *pAddonsA;          // +0x20
+    unsigned __int8 uiNumTextures;   // +0x28
+    unsigned __int8 uiNumTexturesSRGB;
+    unsigned __int8 uiNumAddons;
+    unsigned __int8 NumMaterials;
+    unsigned __int8 cFlags;          // +0x2C
+};
+
+typedef void (__fastcall *InitializeDataComponentFunc)(TESModel *);
+
+struct TESModel_vtable {
+    void *reserved1;
+    void *reserved2;
+    InitializeDataComponentFunc InitializeDataComponent;
+};
+
+struct BGSProjectileData {
+    unsigned int iFlags;             // +0x00
+    float fGravity;                  // +0x04
+    float fSpeed;                    // +0x08
+    float fRange;                    // +0x0C
+    void *pLight;                    // +0x10
+    void *pMuzzleFlashLight;         // +0x18
+    float fExplosionProximity;       // +0x20
+    float fExplosionTimer;           // +0x24
+    void *pExplosionType;            // +0x28
+    void *pActiveSoundLoop;          // +0x30
+    float fMuzzleFlashDuration;      // +0x38
+    float fFadeOutTime;              // +0x3C
+    float fForce;                    // +0x40
+    void *pCountdownSound;           // +0x48
+    void *pDeactivateSound;          // +0x50
+    void *pDefaultWeaponSource;      // +0x58
+    float fConeSpread;               // +0x60
+    float fCollisionRadius;          // +0x64
+    float fLifetime;                 // +0x68
+    float fRelaunchInterval;         // +0x6C
+    void *pDecalData;                // +0x70
+    void *pCollisionLayer;           // +0x78
+    void *pVATSProjectile;           // +0x80
+    unsigned __int8 ucTracerFrequency; // +0x88
+};
+
+enum SOUND_LEVEL : int {
+    SOUND_LEVEL_NORMAL = 1,
+};
+
+class BGSProjectile {
+public:
+    char _pad[0xC0];                 // base classes
+    BGSProjectileData Data;          // +0xC0
+    TESModel MuzzleFlashModel;       // +0x150
+    SOUND_LEVEL eSoundLevel;         // +0x180
+};
+
+extern "C" float DAT_1436e2448;
+
+void __fastcall BGSProjectile_InitializeData(BGSProjectile *aThis)  // src: PC_PDB_2019 0x1402fa050
+{
+    *(uint64_t *)&aThis->Data.iFlags = 0x10000;
+    aThis->Data.fSpeed = 1000.0f;
+    aThis->Data.fRange = 4000.0f;
+    *(uint64_t *)&aThis->Data.fCollisionRadius = 0x41200000;
+    *(uint64_t *)&aThis->Data.fExplosionProximity = 0;
+    aThis->Data.pLight = nullptr;
+    aThis->Data.pMuzzleFlashLight = nullptr;
+    aThis->Data.pExplosionType = nullptr;
+    aThis->Data.pActiveSoundLoop = nullptr;
+    *(uint64_t *)&aThis->Data.fMuzzleFlashDuration = 0;
+    aThis->Data.fForce = 0.0f;
+    aThis->Data.pCountdownSound = nullptr;
+    aThis->Data.pDeactivateSound = nullptr;
+    aThis->Data.pDefaultWeaponSource = nullptr;
+    aThis->Data.fConeSpread = 0.0f;
+    TESModel *p_MuzzleFlashModel = &aThis->MuzzleFlashModel;
+    float relaunchInterval = DAT_1436e2448;
+    *(void **)((char *)p_MuzzleFlashModel - 0x20) = nullptr;
+    *(void **)((char *)p_MuzzleFlashModel - 0x18) = nullptr;
+    *(float *)((char *)p_MuzzleFlashModel - 0x24) = relaunchInterval;
+    *(void **)((char *)p_MuzzleFlashModel - 0x10) = nullptr;
+    *(unsigned __int8 *)((char *)p_MuzzleFlashModel - 8) = 0;
+    ((TESModel_vtable *)p_MuzzleFlashModel->__vftable)->InitializeDataComponent(p_MuzzleFlashModel);
+    aThis->eSoundLevel = SOUND_LEVEL_NORMAL;
+}
+}   // namespace f4m_1402fa050
+
+// @f4 0x1402fa100
+// BGSProjectile::Load   bgsprojectile.cpp:484
+namespace f4m_1402fa110 {
+// src: RTTI (BGSProjectile). Loads a projectile record from the plugin file:
+// reads every chunk and converts the old DATA layout.
+
+struct TESFile
+{
+    uint64_t unk000[86];
+    uint16_t version;            // +0x2b0
+    uint16_t unk2b2;
+    uint32_t unk2b4;
+    uint32_t chunkSize;          // +0x2b8
+};
+
+extern __declspec(thread) uint32_t etMemContextS;
+
+struct ContextSave
+{
+    explicit ContextSave(uint32_t context) : old(etMemContextS) { etMemContextS = context; }
+    void Restore() { etMemContextS = old; }
+    uint32_t old;
+};
+
+struct ScrapBuffer
+{
+    char* data;
+};
+
+struct ChunkStream
+{
+    char*    data;               // +0x00
+    uint32_t size;               // +0x08
+    uint32_t pad0c;
+    char*    cursor;             // +0x10
+    uint16_t version;            // +0x18
+};
+
+// Old (version < 0x2f) DATA layout.
+struct ProjectileDataOld
+{
+    uint32_t flags;
+    float    f04;
+    float    f08;
+    float    f0c;
+    uint64_t q10;
+    uint64_t q18;
+    float    rate;               // +0x20
+    float    f24;
+    float    f28;
+    uint64_t q30;
+    uint64_t q38;
+    float    f40;
+    float    f44;
+    float    f48;
+    uint64_t q50;
+    uint64_t q58;
+    uint64_t q60;
+    float    f68;
+    float    f6c;
+    float    f70;
+    float    f74;
+    uint64_t q78;
+    uint64_t q80;
+};
+
+struct ProjectileData
+{
+    uint32_t flags;              // +0x00
+    float    f04;
+    float    f08;
+    float    f0c;
+    uint64_t q10;
+    uint64_t q18;
+    float    f20;
+    float    f24;
+    uint64_t q28;
+    uint64_t q30;
+    float    f38;
+    float    f3c;
+    float    f40;
+    uint64_t q48;
+    uint64_t q50;
+    uint64_t q58;
+    float    f60;
+    float    f64;
+    float    f68;
+    float    f6c;
+    uint64_t q70;
+    uint64_t q78;
+    uint64_t q80;
+    uint8_t  count;              // +0x88
+};
+
+class ProjectileModel
+{
+public:
+    virtual void V00(); virtual void V01(); virtual void V02(); virtual void V03(); virtual void V04();
+    virtual void V05(); virtual void V06(); virtual void V07(); virtual void SetModel(const char* path);
+};
+
+class BGSProjectile
+{
+public:
+    virtual void V00(); virtual void V01(); virtual void V02(); virtual void V03(); virtual void V04();
+    virtual void V05(); virtual void V06(); virtual void V07(); virtual void InitDefaults(); virtual void V09();
+    virtual void V10(); virtual void V11(); virtual void V12(); virtual void V13(); virtual void V14();
+    virtual void V15(); virtual void V16(); virtual void V17(); virtual void V18(); virtual void V19();
+    virtual void V20(); virtual void V21(); virtual void V22(); virtual void V23(); virtual void V24();
+    virtual void V25(); virtual void V26(); virtual void V27(); virtual void V28(); virtual void V29();
+    virtual void V30(); virtual void V31(); virtual void V32(); virtual void V33(); virtual void V34();
+    virtual void V35(); virtual void V36(); virtual void V37(); virtual void V38(); virtual void V39();
+    virtual void V40(); virtual void V41(); virtual void V42(); virtual void LoadBounds(TESFile* file); virtual void V44();
+    virtual void LoadPattern(TESFile* file); virtual void V46(); virtual void V47(); virtual void V48(); virtual void V49();
+    virtual void V50(); virtual void V51(); virtual void V52(); virtual void V53(); virtual void V54();
+    virtual void V55(); virtual void V56(); virtual void V57(); virtual const char* GetFormEditorID(); virtual bool SetFormEditorID(const char* id);
+    virtual void V60(); virtual void V61(); virtual void V62(); virtual void V63(); virtual void V64();
+    virtual void V65(); virtual void V66(); virtual void V67(); virtual void* GetObjectTemplate();
+
+    bool BGSProjectile_Load(TESFile* file);
+
+    uint64_t unk08[12];
+    uint8_t  fullName[0x10];     // +0x68
+    uint8_t  model[0x38];        // +0x78
+    uint8_t  destructible[0x10]; // +0xb0
+    ProjectileData data;         // +0xc0
+    ProjectileModel muzzleFlash; // +0x150
+    uint64_t unk158[5];
+    uint32_t soundLevel;         // +0x180
+};
+
+uint8_t TESFile_GetTESForm(TESFile* file);
+void    TESForm_LoadForm(BGSProjectile* form, TESFile* file);
+void    TESForm_SetInitialized(BGSProjectile* form, uint32_t value);
+int32_t TESFile_GetTESChunk(TESFile* file);
+bool    TESFile_NextChunk(TESFile* file);
+bool    TESFile_GetChunkData(TESFile* file, void* buffer, uint32_t size);
+void    TESFile_GetChunkData_2(TESFile* file, char* buffer);
+void    TESForm_LoadData(BGSProjectile* form, TESFile* file, void* buffer, uint32_t size);
+void    TESForm_LoadVMData(BGSProjectile* form, TESFile* file);
+void    TESForm_LoadSoundTagComponent(BGSProjectile* form, TESFile* file);
+void    MemoryManager_AutoScrapBuffer_ctor(ScrapBuffer* buffer, uint64_t size, uint32_t align);
+void    MemoryManager_AutoScrapBuffer_dtor(ScrapBuffer* buffer);
+void    TESFullName_LoadFullNameChunk(void* fullName, TESFile* file);
+void    TESModel_LoadModelChunk(void* model, TESFile* file);
+void    TESModel_LoadModelChildDataChunk(ProjectileModel* model, TESFile* file);
+void    BGSDestructibleObjectForm_LoadChunk(void* destructible, TESFile* file);
+void    Template_Items_Load(void* objectTemplate, TESFile* file);
+void    BSStreamer_ScrapAllocator_Allocate(ChunkStream* stream);
+void    BSStreamer_ScrapAllocator_Free(ChunkStream* stream);
+void    BGSProjectileData_LoadFrom(ProjectileData* data, ChunkStream* stream);
+
+bool BGSProjectile::BGSProjectile_Load(TESFile* file)
+{
+    if (TESFile_GetTESForm(file) != 0x33)
+        return false;
+    InitDefaults();
+    TESForm_LoadForm(this, file);
+    TESForm_SetInitialized(this, 0);
+    int32_t chunk = TESFile_GetTESChunk(file);
+    while (chunk) {
+        {
+            switch (chunk) {
+            case 'ATAD':
+                if (file->version < 0x2f) {
+                    ProjectileDataOld old;
+                    TESForm_LoadData(this, file, &old, 0x88);
+                    data.flags = old.flags;
+                    data.f04 = old.f04;
+                    data.f08 = old.f08;
+                    data.f0c = old.f0c;
+                    data.q10 = old.q10;
+                    data.q18 = old.q18;
+                    data.f20 = old.f24;
+                    data.f24 = old.f28;
+                    data.q28 = old.q30;
+                    data.q30 = old.q38;
+                    data.f38 = old.f40;
+                    data.f3c = old.f44;
+                    data.f40 = old.f48;
+                    data.q48 = old.q50;
+                    data.q50 = old.q58;
+                    data.q58 = old.q60;
+                    data.f60 = old.f68;
+                    data.f64 = old.f6c;
+                    data.f68 = old.f70;
+                    data.f6c = old.f74;
+                    data.q70 = old.q78;
+                    data.q78 = old.q80;
+                    data.count = old.rate > 0.0f ? (uint8_t)(1.0f / old.rate) : 0;
+                } else if (file->version < 0x3e) {
+                    TESForm_LoadData(this, file, &data, 0x90);
+                } else {
+                    TESForm_LoadData(this, file, 0, 0);
+                }
+                break;
+            case '2MAN':
+                if (file->chunkSize)
+                    TESModel_LoadModelChildDataChunk(&muzzleFlash, file);
+                break;
+            case '1MAN':
+                {
+                    uint32_t size = file->chunkSize;
+                    if (size) {
+                        ScrapBuffer buffer;
+                        MemoryManager_AutoScrapBuffer_ctor(&buffer, size, 8);
+                        char* text = buffer.data;
+                        TESFile_GetChunkData_2(file, text);
+                        muzzleFlash.SetModel(text);
+                        MemoryManager_AutoScrapBuffer_dtor(&buffer);
+                    }
+                }
+                break;
+            case 'DAMV':
+                TESForm_LoadVMData(this, file);
+                break;
+            case 'DIDE':
+                {
+                    ContextSave context(0x62);
+                    ScrapBuffer buffer;
+                    MemoryManager_AutoScrapBuffer_ctor(&buffer, file->chunkSize, 8);
+                    char* text = buffer.data;
+                    TESFile_GetChunkData(file, text, file->chunkSize);
+                    SetFormEditorID(text);
+                    MemoryManager_AutoScrapBuffer_dtor(&buffer);
+                    context.Restore();
+                }
+                break;
+            case 'DNBO':
+                LoadBounds(file);
+                break;
+            case 'ETBO':
+            case 'LMBO':
+            case 'TLBO':
+                {
+                    void* objectTemplate = GetObjectTemplate();
+                    if (objectTemplate)
+                        Template_Items_Load(objectTemplate, file);
+                }
+                break;
+            case 'MANV':
+                {
+                    uint32_t value;
+                    TESFile_GetChunkData(file, &value, 4);
+                    soundLevel = value > 5 ? 1 : value;
+                }
+                break;
+            case 'MAND':
+                {
+                    ChunkStream stream;
+                    stream.size = file->chunkSize;
+                    BSStreamer_ScrapAllocator_Allocate(&stream);
+                    stream.cursor = stream.data;
+                    stream.version = file->version;
+                    if (TESFile_GetChunkData(file, stream.data, stream.size))
+                        BGSProjectileData_LoadFrom(&data, &stream);
+                    BSStreamer_ScrapAllocator_Free(&stream);
+                }
+                break;
+            case 'LLUF':
+                TESFullName_LoadFullNameChunk(fullName, file);
+                break;
+            case 'NRTP':
+                LoadPattern(file);
+                break;
+            case 'TSED':
+            case 'DTSD':
+            case 'CMAD':
+                BGSDestructibleObjectForm_LoadChunk(destructible, file);
+                break;
+            case 'LDOM':
+            case 'TDOM':
+                TESModel_LoadModelChunk(model, file);
+                break;
+            case 'PCTS':
+                TESForm_LoadSoundTagComponent(this, file);
+                break;
+            }
+        }
+        if (!TESFile_NextChunk(file))
+            break;
+        chunk = TESFile_GetTESChunk(file);
+    }
+    return true;
+}
+}   // namespace f4m_1402fa110
+
+// @f4 0x1402fa6b0
+// BGSProjectile::InitItemImpl   bgsprojectile.cpp:258
+namespace f4m_1402fa6c0 {
+class TESFile;
+class TESForm {
+public:
+  virtual ~TESForm();
+  void *sourceFiles;
+  unsigned formFlags, formID;
+  unsigned short changeFlags;
+  unsigned char formType;
+  bool initialized() const { return ((formFlags >> 3) & 1) != 0; }
+};
+class TESObjectLIGH : public TESForm {};
+class BGSExplosion : public TESForm {};
+class TESObjectWEAP : public TESForm {};
+class BGSTextureSet : public TESForm {};
+class BGSCollisionLayer : public TESForm {};
+class BGSSoundDescriptorForm;
+extern TESFile *TESForm_GetFile(TESForm *, int);
+extern void TESForm_AddCompileIndex(unsigned &, TESFile *);
+extern TESForm *TESForm_GetFormByNumericID(unsigned);
+extern BGSSoundDescriptorForm *BGSAudio_GetSoundDescriptor(unsigned);
+extern void TESForm_SetInitialized(TESForm *, bool);
+
+class BGSProjectile;
+struct BGSProjectileData {
+  unsigned flags;
+  float gravity, speed, range;
+  TESObjectLIGH *light, *muzzleFlashLight;
+  float explosionProximity, explosionTimer;
+  BGSExplosion *explosionType;
+  BGSSoundDescriptorForm *activeSoundLoop;
+  float muzzleFlashDuration, fadeOutTime, force;
+  BGSSoundDescriptorForm *countdownSound, *deactivateSound;
+  TESObjectWEAP *defaultWeaponSource;
+  float coneSpread, collisionRadius, lifetime, relaunchInterval;
+  BGSTextureSet *decalData;
+  BGSCollisionLayer *collisionLayer;
+  BGSProjectile *vatsProjectile;
+  bool hasExplosion() const { return ((flags >> 1) & 1) != 0; }
+};
+template<class T> inline T *lookupForm(unsigned id) {
+  return dynamic_cast<T *>(TESForm_GetFormByNumericID(id));
+}
+template<> inline BGSSoundDescriptorForm *lookupForm(unsigned id) {
+  return BGSAudio_GetSoundDescriptor(id);
+}
+template<class T> inline void linkForm(T *&field, TESForm *owner) {
+  unsigned id = static_cast<unsigned>(reinterpret_cast<uintptr_t>(field));
+  if (id) {
+    TESForm_AddCompileIndex(id, TESForm_GetFile(owner, -1));
+    field = lookupForm<T>(id);
+  }
+}
+class BGSProjectile : public TESForm {
+public:
+  char boundObjectAndComponents[0xa0];
+  BGSProjectileData data;
+  void InitItemImpl();
+};
+// src: RTTI and public projectile property layout
+void BGSProjectile::InitItemImpl() {
+  if (!initialized()) {
+    linkForm(data.light, this);
+    linkForm(data.muzzleFlashLight, this);
+    linkForm(data.explosionType, this);
+    linkForm(data.activeSoundLoop, this);
+    linkForm(data.countdownSound, this);
+    linkForm(data.deactivateSound, this);
+    linkForm(data.defaultWeaponSource, this);
+    linkForm(data.decalData, this);
+    linkForm(data.collisionLayer, this);
+    linkForm(data.vatsProjectile, this);
+    if (!data.hasExplosion())
+      data.explosionType = 0;
+    unsigned type = data.flags & 0x7f0000;
+    if (type != 0x100000 && type != 0x20000 && type != 0x10000 && type != 0x400000)
+      data.collisionRadius = 0;
+    TESForm_SetInitialized(this, true);
+  }
+}
+}   // namespace f4m_1402fa6c0
+
+// @f4 0x1402faa00
+// BGSProjectile::ClearData   bgsprojectile.cpp:251
+namespace f4m_1402faa10 {
+struct Base {
+    virtual void a0();
+    virtual void a1();
+    virtual void a2();
+    virtual void target();
+};
+struct Obj {
+    char m_pad_0[0x150];
+    Base m_base;
+};
+
+void BGSProjectile_ClearData(Obj* self) { self->m_base.target(); }
+}   // namespace f4m_1402faa10
+
+// @f4 0x1402faa20
+// BGSProjectile::Clone3D   bgsprojectile.cpp:351
+namespace f4m_1402faa30 {
+struct Object;
+struct Object2;
+struct BGSProjectile;
+struct TESObjectREFR;
+struct Object5;
+struct Object6;
+
+struct Object
+{
+    Object2* m0; // +0x0
+};
+
+struct Object2
+{
+    virtual void vf0();
+    virtual void* vf1(void*, Object*, unsigned char);
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
+    virtual Object6* vf6();
+    int m8; // +0x8
+    uint8_t padc[0xfc];
+    int m108; // +0x108
+};
+
+struct BGSProjectile
+{
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
+    virtual void vf6();
+    virtual void vf7();
+    virtual void vf8();
+    virtual void vf9();
+    virtual void vf10();
+    virtual void vf11();
+    virtual void vf12();
+    virtual void vf13();
+    virtual void vf14();
+    virtual void vf15();
+    virtual void vf16();
+    virtual void vf17();
+    virtual void vf18();
+    virtual void vf19();
+    virtual void vf20();
+    virtual void vf21();
+    virtual void vf22();
+    virtual void vf23();
+    virtual void vf24();
+    virtual void vf25();
+    virtual void vf26();
+    virtual void vf27();
+    virtual void vf28();
+    virtual void vf29();
+    virtual void vf30();
+    virtual void vf31();
+    virtual void vf32();
+    virtual void vf33();
+    virtual void vf34();
+    virtual void vf35();
+    virtual void vf36();
+    virtual void vf37();
+    virtual void vf38();
+    virtual void vf39();
+    virtual void vf40();
+    virtual void vf41();
+    virtual void vf42();
+    virtual void vf43();
+    virtual void vf44();
+    virtual void vf45();
+    virtual void vf46();
+    virtual void vf47();
+    virtual void vf48();
+    virtual void vf49();
+    virtual void vf50();
+    virtual void vf51();
+    virtual void vf52();
+    virtual void vf53();
+    virtual void vf54();
+    virtual void vf55();
+    virtual void vf56();
+    virtual void vf57();
+    virtual void vf58();
+    virtual void vf59();
+    virtual void vf60();
+    virtual void vf61();
+    virtual void vf62();
+    virtual void vf63();
+    virtual void vf64();
+    virtual void vf65();
+    virtual void vf66();
+    virtual void vf67();
+    virtual void vf68();
+    virtual void vf69();
+    virtual void vf70();
+    virtual void vf71();
+    virtual void vf72();
+    virtual void vf73();
+    virtual void vf74();
+    virtual void vf75();
+    virtual void vf76();
+    virtual void vf77();
+    virtual void vf78();
+    virtual void vf79();
+    virtual void vf80();
+    virtual void vf81();
+    virtual void vf82();
+    virtual void vf83();
+    virtual void vf84();
+    virtual void* vf85(void*);
+};
+
+struct TESObjectREFR
+{
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
+    virtual void vf6();
+    virtual void vf7();
+    virtual void vf8();
+    virtual void vf9();
+    virtual void vf10();
+    virtual void vf11();
+    virtual void vf12();
+    virtual void vf13();
+    virtual void vf14();
+    virtual void vf15();
+    virtual void vf16();
+    virtual void vf17();
+    virtual void vf18();
+    virtual void vf19();
+    virtual void vf20();
+    virtual void vf21();
+    virtual void vf22();
+    virtual void vf23();
+    virtual void vf24();
+    virtual void vf25();
+    virtual void vf26();
+    virtual void vf27();
+    virtual void vf28();
+    virtual void vf29();
+    virtual void vf30();
+    virtual void vf31();
+    virtual void vf32();
+    virtual void vf33();
+    virtual void vf34();
+    virtual void vf35();
+    virtual void vf36();
+    virtual void vf37();
+    virtual void vf38();
+    virtual void vf39();
+    virtual void vf40();
+    virtual void vf41();
+    virtual void vf42();
+    virtual void vf43();
+    virtual void vf44();
+    virtual void vf45();
+    virtual void vf46();
+    virtual void vf47();
+    virtual void vf48();
+    virtual void vf49();
+    virtual void vf50();
+    virtual void vf51();
+    virtual void vf52();
+    virtual void vf53();
+    virtual void vf54();
+    virtual void vf55();
+    virtual void vf56();
+    virtual void vf57();
+    virtual void vf58();
+    virtual void vf59();
+    virtual void vf60();
+    virtual void vf61();
+    virtual void vf62();
+    virtual void vf63();
+    virtual void vf64();
+    virtual void vf65();
+    virtual void vf66();
+    virtual void vf67();
+    virtual void vf68();
+    virtual void vf69();
+    virtual void vf70();
+    virtual void vf71();
+    virtual void vf72();
+    virtual void vf73();
+    virtual void vf74();
+    virtual void vf75();
+    virtual void vf76();
+    virtual void vf77();
+    virtual void vf78();
+    virtual void vf79();
+    virtual void vf80();
+    virtual void vf81();
+    virtual void vf82();
+    virtual void vf83();
+    virtual void vf84();
+    virtual void vf85();
+    virtual void vf86();
+    virtual void vf87();
+    virtual void vf88();
+    virtual void vf89();
+    virtual void vf90();
+    virtual void vf91();
+    virtual void vf92();
+    virtual void vf93();
+    virtual void vf94();
+    virtual void vf95();
+    virtual void vf96();
+    virtual void vf97();
+    virtual void vf98();
+    virtual void vf99();
+    virtual void vf100();
+    virtual void vf101();
+    virtual void vf102();
+    virtual void vf103();
+    virtual void vf104();
+    virtual void vf105();
+    virtual void vf106();
+    virtual void vf107();
+    virtual void vf108();
+    virtual void vf109();
+    virtual void vf110();
+    virtual void vf111();
+    virtual void vf112();
+    virtual void vf113();
+    virtual void vf114();
+    virtual void vf115();
+    virtual void vf116();
+    virtual void vf117();
+    virtual void vf118();
+    virtual void vf119();
+    virtual void vf120();
+    virtual void vf121();
+    virtual void vf122();
+    virtual void vf123();
+    virtual void vf124();
+    virtual void vf125();
+    virtual void vf126();
+    virtual void vf127();
+    virtual void vf128();
+    virtual void vf129();
+    virtual void vf130();
+    virtual void vf131();
+    virtual void vf132();
+    virtual void vf133();
+    virtual void vf134();
+    virtual void vf135();
+    virtual void vf136();
+    virtual void vf137();
+    virtual void vf138();
+    virtual void vf139();
+    virtual void vf140();
+    virtual void vf141();
+    virtual void vf142();
+    virtual void vf143();
+    virtual void vf144();
+    virtual void vf145();
+    virtual void vf146();
+    virtual void vf147();
+    virtual void vf148();
+    virtual void vf149();
+    virtual void vf150();
+    virtual void vf151();
+    virtual void vf152();
+    virtual void vf153();
+    virtual void vf154();
+    virtual void vf155();
+    virtual void vf156();
+    virtual void vf157();
+    virtual void vf158();
+    virtual void vf159();
+    virtual void vf160();
+    virtual void vf161();
+    virtual void vf162();
+    virtual void vf163();
+    virtual void vf164();
+    virtual void vf165();
+    virtual void vf166();
+    virtual void vf167();
+    virtual void vf168();
+    virtual void vf169();
+    virtual void vf170();
+    virtual void vf171();
+    virtual void vf172();
+    virtual void vf173();
+    virtual void vf174();
+    virtual void vf175();
+    virtual void vf176();
+    virtual void vf177();
+    virtual void vf178();
+    virtual void vf179();
+    virtual void vf180();
+    virtual void vf181();
+    virtual void vf182();
+    virtual void vf183();
+    virtual void vf184();
+    virtual void vf185();
+    virtual void vf186();
+    virtual void vf187();
+    virtual void vf188();
+    virtual void vf189();
+    virtual void vf190();
+    virtual void vf191();
+    virtual void vf192();
+    virtual void vf193();
+    virtual void vf194();
+    virtual void vf195();
+    virtual void vf196();
+    virtual void vf197();
+    virtual unsigned char vf198(unsigned int);
+    uint8_t pad8[0xc];
+    int m14; // +0x14
+    uint8_t pad18[0x1b0];
+    void* m1c8; // +0x1c8
+    uint8_t pad1d0[0x40];
+    void* m210; // +0x210
+};
+
+struct Object5
+{
+    uint8_t pad0[0x360];
+    int m360; // +0x360
+};
+
+struct Object6
+{
+    uint8_t pad0[0x108];
+    __int64 m108; // +0x108
+    uint8_t pad110[0x90];
+    int m1a0; // +0x1a0
+};
+
+
+extern Object5* pSaveLoadGame;
+extern void* DAT_1458cf080;
+extern void* DAT_1458d4bf0;
+unsigned char TESDataHandler_IsFormIDCreated(void*, int);
+void* BSClonePools_RequestClone(void*, void*, Object*);
+void* TESBoundObject_CloneLoadedGraphics(void*, void*, void*, Object*, unsigned char);
+
+void BGSProjectile_Clone3D(BGSProjectile* apThis, TESObjectREFR* apRequester, Object* arsp3d, unsigned char aDeepCopy)
+{
+    Object2* value;
+    void* result;
+    void* result2;
+    unsigned char result3;
+    unsigned char result4;
+    void* result5;
+    void* result6;
+    Object6* result7;
+    if (arsp3d->m0 != 0)
+    {
+        value = arsp3d->m0;
+        arsp3d->m0 = 0;
+        long count0 = _InterlockedDecrement((long*)&value->m8);
+        if (count0 == 0)
+        {
+            result = value->vf1(apRequester, arsp3d, aDeepCopy);
+        }
+    }
+    if (apRequester != 0)
+    {
+        result2 = apThis->vf85(apRequester);
+        if (result2 != 0)
+        {
+            result3 = TESDataHandler_IsFormIDCreated(DAT_1458cf080, apRequester->m14);
+            if (result3 != 0)
+            {
+                if ((((unsigned int)pSaveLoadGame->m360 >> 1) & 1) == 0 && apRequester->m1c8 == 0)
+                {
+                    result4 = apRequester->vf198((unsigned int)pSaveLoadGame->m360 >> 1);
+                    if (result4 == 0)
+                    {
+                        result5 = BSClonePools_RequestClone(DAT_1458d4bf0, result2, arsp3d);
+                        if (arsp3d->m0 == 0)
+                        {
+                            goto L_c2;
+                        }
+                        apRequester->m210 = result2;
+                    }
+                }
+            }
+        }
+        if (arsp3d->m0 != 0)
+        {
+            goto L_e0;
+        }
+        L_c2: ;
+        result6 = TESBoundObject_CloneLoadedGraphics(apThis, apRequester, result2, arsp3d, aDeepCopy);
+    }
+    if (arsp3d->m0 != 0)
+    {
+        L_e0: ;
+        if ((((uint8_t)(((unsigned __int64)arsp3d->m0->m108) >> 14) & 1)) != 0)
+        {
+            result7 = (Object6*)arsp3d->m0->vf6();
+            if (result7 != 0)
+            {
+                result7->m108 |= 0x8000;
+                result7->m1a0 = 0x3f800000;
+            }
+        }
+    }
+}
+}   // namespace f4m_1402faa30
+
+// @f4 0x1402fab50
+// BGSProjectile::UnClone3D   bgsprojectile.cpp:340
+namespace f4m_1402fab60 {
+void TESObject_UnClone3D(void*, void*);
+void TESObject_ClearRequesterHandle(void*, void*);
+
+void BGSProjectile_UnClone3D(void* apArg1, void* apArg2)
+{
+    TESObject_ClearRequesterHandle(apArg1, apArg2);
+    if (apArg2 != 0)
+    {
+        TESObject_UnClone3D(apArg1, apArg2);
+    }
+}
+}   // namespace f4m_1402fab60
+
+// @f4 0x1402fab90
+// BGSProjectile::GetRicochetSound   bgsprojectile.cpp:719
+namespace f4m_1402faba0 {
+extern void* DAT_1458e30d0;
+
+void* BGSProjectile_GetRicochetSound()
+{
+    return DAT_1458e30d0;
+}
+}   // namespace f4m_1402faba0
+
+// @f4 0x1402faba0
+// BGSProjectile::GetRelaunchInterval   bgsprojectile.cpp:728
+namespace f4m_1402fabb0 {
+extern float DAT_1436e2448; // the default value
+
+struct FUN_1402fabb0_Object
+{
+    uint8_t unk000[0x12c];
+    float   value; // 0x12c
+};
+
+// Reasoned: the object's value, or the default without an object.
+float BGSProjectile_GetRelaunchInterval(const FUN_1402fabb0_Object* object)
+{
+    if (object)
+        return object->value;
+    return DAT_1436e2448;
+}
+}   // namespace f4m_1402fabb0
+
+// @f4 0x1402fabc0
+// BGSProjectile::GetCollisionLayer   bgsprojectile.cpp:734
+namespace f4m_1402fabd0 {
+struct FUN_1402fabd0_Data
+{
+    uint8_t  unk00[0x38];
+    uint32_t value; // 0x38
+};
+
+// Reasoned: the value of the data at 0x138, or 6 without data.
+struct FUN_1402fabd0_Object
+{
+    uint32_t BGSProjectile_GetCollisionLayer() const;
+
+    uint8_t             unk000[0x138];
+    FUN_1402fabd0_Data* data; // 0x138
+};
+
+uint32_t FUN_1402fabd0_Object::BGSProjectile_GetCollisionLayer() const
+{
+    if (data)
+        return data->value;
+    return 6;
+}
+}   // namespace f4m_1402fabd0
+
+// @f4 0x1402fabe0
+// BGSProjectile::GetDefaultCollisionLayer   bgsprojectile.cpp:740
+namespace f4m_1402fabf0 {
+// BGSProjectile_GetDefaultCollisionLayer: returns the constant 6.
+// src: reasoned â€” immediate-return shape.
+int BGSProjectile_GetDefaultCollisionLayer(void* self) { return 6; }
+}   // namespace f4m_1402fabf0
+
+// @f4 0x1402fabf0
+// BGSProjectile::CollidesWithSmallTransparentLayer   bgsprojectile.cpp:747
+namespace f4m_1402fac00 {
+struct BGSProjectileData {
+    enum { TypeMask = 0x7f0000, Missile = 1 << 16, Grenade = 2 << 16, Hitscan = 1 };
+    uint32_t flags;
+    uint32_t type() const { return flags & TypeMask; }
+    bool hitscan() const { return (flags & Hitscan) != 0; }
+    bool passesSmallTransparent() const { return (flags >> 9) & 1; }
+};
+class BGSProjectile {
+    const BGSProjectileData& data() const {
+        return *reinterpret_cast<const BGSProjectileData*>(reinterpret_cast<const char*>(this) + 0xc0);
+    }
+public:
+    bool CollidesWithSmallTransparentLayer() const;
+};
+
+// src: PC_PDB_2019 0x1402fac00
+bool BGSProjectile::CollidesWithSmallTransparentLayer() const {
+    const BGSProjectileData& projectile = data();
+    bool collides = true;
+    if (projectile.type() != BGSProjectileData::Grenade && (projectile.type() != BGSProjectileData::Missile || projectile.hitscan() || projectile.passesSmallTransparent())) collides = false;
+    return collides;
+}
+}   // namespace f4m_1402fac00
+
+// @f4 0x1402fac30
+// BGSProjectile::SetFlag   bgsprojectile.cpp:581
+namespace f4m_1402fac40 {
+// Reasoned: sets or clears flag bits in the word at 0xc0.
+struct FUN_1402fac40_Object
+{
+    void BGSProjectile_SetFlag(uint32_t mask, bool on);
+
+    uint8_t  unk00[0xc0];
+    uint32_t flags; // 0xc0
+};
+
+void FUN_1402fac40_Object::BGSProjectile_SetFlag(uint32_t mask, bool on)
+{
+    if (on)
+        flags |= mask;
+    else
+        flags &= ~mask;
+}
+}   // namespace f4m_1402fac40
+
+// @f4 0x1402fac50
+// BGSProjectile::GetProjectileRefFormType   bgsprojectile.cpp:695
+namespace f4m_1402fac60 {
+struct Object_1402fac60
+{
+    uint8_t unk00[0xc0];   
+    uint32_t flags;        
+};
+
+int BGSProjectile_GetProjectileRefFormType(Object_1402fac60* object)
+{
+    int value = object->flags & 0x7f0000;
+    int result;
+
+    switch (value)
+    {
+    case 0x10000:
+        result = 0x42;
+        break;
+    case 0x20000:
+        result = 0x44;
+        break;
+    case 0x40000:
+        result = 0x45;
+        break;
+    case 0x80000:
+        result = 0x46;
+        break;
+    case 0x100000:
+        result = 0x47;
+        break;
+    case 0x200000:
+        result = 0x48;
+        break;
+    case 0x400000:
+        result = 0x43;
+        break;
+    default:
+        result = 0;
+        break;
+    }
+
+    return result;
+}
+}   // namespace f4m_1402fac60
+
+// @f4 0x1402facd0
+// BGSProjectile::UsesCollisionRadius   bgsprojectile.cpp:318
+namespace f4m_1402face0 {
+unsigned char BGSProjectile_UsesCollisionRadius(unsigned int auiArg0)
+{
+	if ((unsigned int)auiArg0 != 0x10000)
+	{
+	if ((unsigned int)auiArg0 != 0x20000)
+	{
+	if ((unsigned int)auiArg0 != 0x100000)
+	{
+	if ((unsigned int)auiArg0 != 0x400000)
+	{
+	return 0;
+	}
+	}
+	}
+	}
+	return 1;
+}
+}   // namespace f4m_1402face0
+
+// @f4 0x1402fad00
+// BGSProjectile::GetSoundLevelValue   bgsprojectile.cpp:796
+namespace f4m_1402fad10 {
+struct Object;
+
+struct Object
+{
+	char pad00[0x180];
+	unsigned int u180;
+};
+
+void AiFormulas_GetSoundLevelValue(unsigned int, float);
+
+void BGSProjectile_GetSoundLevelValue(Object* apThis)
+{
+	AiFormulas_GetSoundLevelValue(apThis->u180, 1.0f);
+}
+}   // namespace f4m_1402fad10
+
+// @f4 0x1402fb080
+// BGSProjectile::GetActivateText   bgsprojectile.cpp:635
+namespace f4m_1402fb090 {
+template <class CharT, int N>
+class DynamicMemoryManagementPol
+{
+};
+
+template <class CharT, int N, template <class, int> class AllocPol>
+class BSStringT : public AllocPol<CharT, N>
+{
+public:
+    CharT* pString;
+    uint16_t sLen;
+    uint16_t sMaxLen;
+
+    int32_t SPrintF(const char* apFmt, ...);
+};
+
+class ExtraDataList
+{
+public:
+    int16_t GetCount() const;
+};
+
+class Projectile
+{
+public:
+    uint8_t pad00[0x260];
+    uint64_t uiFlags;
+
+    bool IsDisabled() const { return (uiFlags & 0x200) != 0; }
+};
+
+class TESObjectREFR
+{
+public:
+    virtual void v000(); virtual void v008(); virtual void v010(); virtual void v018();
+    virtual void v020(); virtual void v028(); virtual void v030(); virtual void v038();
+    virtual void v040(); virtual void v048(); virtual void v050(); virtual void v058();
+    virtual void v060(); virtual void v068(); virtual void v070(); virtual void v078();
+    virtual void v080(); virtual void v088(); virtual void v090(); virtual void v098();
+    virtual void v0a0(); virtual void v0a8(); virtual void v0b0(); virtual void v0b8();
+    virtual void v0c0(); virtual void v0c8(); virtual void v0d0(); virtual void v0d8();
+    virtual void v0e0(); virtual void v0e8(); virtual void v0f0(); virtual void v0f8();
+    virtual void v100(); virtual void v108(); virtual void v110(); virtual void v118();
+    virtual void v120(); virtual void v128(); virtual void v130(); virtual void v138();
+    virtual void v140(); virtual void v148(); virtual void v150(); virtual void v158();
+    virtual void v160(); virtual void v168(); virtual void v170(); virtual void v178();
+    virtual void v180(); virtual void v188(); virtual void v190(); virtual void v198();
+    virtual void v1a0(); virtual void v1a8(); virtual void v1b0(); virtual void v1b8();
+    virtual void v1c0(); virtual void v1c8(); virtual void v1d0(); virtual void v1d8();
+    virtual void v1e0(); virtual void v1e8(); virtual void v1f0(); virtual void v1f8();
+    virtual void v200(); virtual void v208(); virtual void v210(); virtual void v218();
+    virtual void v220(); virtual void v228(); virtual void v230(); virtual void v238();
+    virtual void v240(); virtual void v248(); virtual void v250(); virtual void v258();
+    virtual void v260(); virtual void v268(); virtual void v270(); virtual void v278();
+    virtual void v280(); virtual void v288(); virtual void v290(); virtual void v298();
+    virtual void v2a0(); virtual void v2a8(); virtual void v2b0(); virtual void v2b8();
+    virtual void v2c0(); virtual void v2c8(); virtual void v2d0(); virtual void v2d8();
+    virtual void v2e0(); virtual void v2e8(); virtual void v2f0(); virtual void v2f8();
+    virtual void v300(); virtual void v308(); virtual void v310(); virtual void v318();
+    virtual void v320(); virtual void v328(); virtual void v330(); virtual void v338();
+    virtual void v340(); virtual void v348(); virtual void v350(); virtual void v358();
+    virtual void v360(); virtual void v368(); virtual void v370(); virtual void v378();
+    virtual void v380(); virtual void v388(); virtual void v390(); virtual void v398();
+    virtual void v3a0(); virtual void v3a8(); virtual void v3b0(); virtual void v3b8();
+    virtual void v3c0(); virtual void v3c8(); virtual void v3d0(); virtual void v3d8();
+    virtual void v3e0(); virtual void v3e8(); virtual void v3f0(); virtual void v3f8();
+    virtual void v400(); virtual void v408(); virtual void v410(); virtual void v418();
+    virtual void v420(); virtual void v428(); virtual void v430(); virtual void v438();
+    virtual void v440(); virtual void v448(); virtual void v450(); virtual void v458();
+    virtual void v460(); virtual void v468(); virtual void v470(); virtual void v478();
+    virtual void v480(); virtual void v488(); virtual void v490(); virtual void v498();
+    virtual void v4a0(); virtual void v4a8(); virtual void v4b0(); virtual void v4b8();
+    virtual void v4c0(); virtual void v4c8(); virtual void v4d0(); virtual void v4d8();
+    virtual void v4e0(); virtual void v4e8(); virtual void v4f0(); virtual void v4f8();
+    virtual void v500(); virtual void v508(); virtual void v510(); virtual void v518();
+    virtual void v520(); virtual void v528(); virtual void v530(); virtual void v538();
+    virtual void v540(); virtual void v548(); virtual void v550(); virtual void v558();
+    virtual void v560(); virtual void v568(); virtual void v570(); virtual void v578();
+    virtual void v580(); virtual void v588(); virtual void v590(); virtual void v598();
+    virtual void v5a0(); virtual void v5a8();
+    virtual Projectile* AsProjectile();
+
+    uint8_t pad08[0xf8];
+    ExtraDataList* spExtraList;
+
+    const char* GetDisplayFullName();
+    bool IsCrimeToActivate();
+};
+
+struct BGSProjectileData
+{
+    uint32_t uiFlags;
+};
+
+class BGSProjectile
+{
+public:
+    virtual ~BGSProjectile();
+    uint8_t pad08[0xb8];
+    BGSProjectileData Data;
+
+    bool CanBeDisabled() const { return ((Data.uiFlags >> 5) & 1) != 0; }
+    bool CanBePickedUp() const { return ((Data.uiFlags >> 6) & 1) != 0; }
+
+    // src: PC_PDB_2019 0x1402fb090
+    virtual bool GetActivateText(TESObjectREFR* apItemActivated, BSStringT<char, -1, DynamicMemoryManagementPol>& arstrResultString);
+};
+
+extern const char* DAT_14372fcf8;
+extern const char* DAT_14372fc08;
+extern const char* DAT_14372f590;
+extern char DAT_142c72c30[];
+extern char DAT_142c72c24[];
+
+// src: PC_PDB_2019 0x1402fb090
+bool BGSProjectile::GetActivateText(TESObjectREFR* apItemActivated, BSStringT<char, -1, DynamicMemoryManagementPol>& arstrResultString)
+{
+    int32_t iCount = apItemActivated ? apItemActivated->spExtraList->GetCount() : 0;
+    Projectile* pProj = apItemActivated->AsProjectile();
+
+    bool bResult = true;
+    if (pProj && CanBeDisabled() && !pProj->IsDisabled())
+    {
+        arstrResultString.SPrintF(DAT_142c72c24, apItemActivated->GetDisplayFullName(), DAT_14372fcf8);
+    }
+    else if (CanBePickedUp())
+    {
+        bool bCrime = apItemActivated->IsCrimeToActivate();
+        if (iCount > 1)
+        {
+            arstrResultString.SPrintF(DAT_142c72c30, apItemActivated->GetDisplayFullName(), bCrime ? DAT_14372f590 : DAT_14372fc08, iCount);
+        }
+        else
+        {
+            arstrResultString.SPrintF(DAT_142c72c24, apItemActivated->GetDisplayFullName(), bCrime ? DAT_14372f590 : DAT_14372fc08);
+        }
+    }
+    else
+    {
+        bResult = false;
+    }
+
+    return bResult;
+}
+}   // namespace f4m_1402fb090
+
+// @f4 0x1402fb190
+// BGSProjectile::GetPreCloneCount   bgsprojectile.cpp:676
+namespace f4m_1402fb1a0 {
+class TESForm;
+class TBO_InstanceData;
+
+class BGSObjectInstance
+{
+public:
+    TESForm* pObject;                   // 0x00
+    TBO_InstanceData* pInstanceData;    // 0x08
+};
+
+template <class T>
+class BGSObjectInstanceT : public BGSObjectInstance
+{
+public:
+    T* GetObject() const { return (T*)pObject; }
+    typename T::InstanceData* GetInstanceData() const { return (typename T::InstanceData*)pInstanceData; }
+};
+
+struct RangedData_1402fb1a0
+{
+    char pad00[0x2c];
+    uint8_t ucNumProjectiles;           // 0x2c
+};
+
+class TESObjectWEAP
+{
+public:
+    struct InstanceData
+    {
+        char pad00[0x98];
+        RangedData_1402fb1a0* pRangedData;  // 0x98
+    };
+
+    float GetShotsPerSecond(const InstanceData* apInstanceData) const;
+
+    char pad00[0x198];
+    InstanceData weaponData;            // 0x198
+};
+
+extern uint8_t TESObjectWEAP_ucDefaultNumProjectiles;           // default projectile count
+
+class BGSProjectile
+{
+public:
+    unsigned int GetPreCloneCount(const BGSObjectInstanceT<TESObjectWEAP>& arSourceWeapon);
+
+    char pad00[0xc0];
+    uint32_t uiFlags;                   // 0xc0 (BGSProjectileData)
+};
+
+// src: PC_PDB_2019 0x1402fb1a0
+unsigned int BGSProjectile::GetPreCloneCount(const BGSObjectInstanceT<TESObjectWEAP>& arSourceWeapon)
+{
+    TESObjectWEAP* weapon = arSourceWeapon.GetObject();
+    if (!weapon || (uiFlags & 0x7f0000) == 0x80000)
+        return 0;
+    TESObjectWEAP::InstanceData* data = arSourceWeapon.GetInstanceData();
+    uint8_t numProjectiles = TESObjectWEAP_ucDefaultNumProjectiles;
+    RangedData_1402fb1a0* ranged = data ? data->pRangedData : 0;
+    if (!ranged)
+        ranged = weapon->weaponData.pRangedData;
+    if (ranged)
+        numProjectiles = ranged->ucNumProjectiles;
+    unsigned int count = (unsigned int)(int64_t)(weapon->GetShotsPerSecond(data) * (float)numProjectiles);
+    if (count > 16)
+        return 16;
+    return count < 1 ? 1 : count;
+}
+}   // namespace f4m_1402fb1a0
+
+// @f4 0x1402fb230
+// BGSProjectile::QueueModelsImpl   bgsprojectile.cpp:666
+namespace f4m_1402fb240 {
+struct VirtualTarget_1402fb240 {
+    virtual void unk00();
+    virtual void unk08();
+    virtual void unk10();
+    virtual void unk18();
+    virtual void unk20();
+    virtual void unk28();
+    virtual void unk30();
+    virtual void unk38(void* argument, uint32_t count, void* tag, uint64_t reserved);
+};
+
+struct CallbackHost_1402fb240 {
+    uint64_t unk00;    
+    uint64_t unk08;    
+    uint64_t unk10;    
+    uint64_t unk18;    
+    uint64_t unk20;    
+    uint64_t unk28;    
+    uint64_t unk30;    
+    uint64_t unk38;    
+    uint64_t unk40;    
+    uint64_t unk48;    
+    uint64_t unk50;    
+    uint64_t unk58;    
+    uint64_t unk60;    
+    uint64_t unk68;    
+    uint64_t unk70;    
+    uint64_t unk78;    
+    uint64_t unk80;    
+    uint64_t unk88;    
+    uint64_t unk90;    
+    uint64_t unk98;    
+    uint64_t unka0;    
+    uint64_t unka8;    
+    uint64_t unkb0;    
+    uint64_t unkb8;    
+    VirtualTarget_1402fb240 unkc0;  
+};
+
+struct Node_1402fb240 {
+    uint64_t unk00;    
+    uint64_t unk08;    
+    uint64_t unk10;    
+    uint64_t unk18;    
+    uint64_t unk20;    
+    uint64_t unk28;    
+    uint64_t unk30;    
+    uint64_t unk38;    
+    CallbackHost_1402fb240* unk40;  
+    uint64_t unk48;    
+    uint64_t unk50;    
+    uint64_t unk58;    
+    uint64_t unk60;    
+    uint64_t unk68;    
+    uint64_t unk70;    
+    uint64_t unk78;    
+    uint64_t unk80;    
+    uint64_t unk88;    
+    uint64_t unk90;    
+    uint64_t unk98;    
+    uint64_t unka0;    
+};
+
+struct KeySlot_1402fb240 {
+    uint64_t unk00;    
+    uint64_t unk08;    
+    uint64_t unk10;    
+    uint64_t unk18;    
+    uint64_t unk20;    
+    uint64_t unk28;    
+};
+
+struct CallArg_1402fb240 {
+    uint32_t value;    
+    uint32_t reserved; 
+    uint8_t flags;     
+};
+
+uint32_t TES_GetLODMult(Node_1402fb240* node);
+void** BSAutoQueuedResourceCollection_op_arrow(void* argument);
+void TESModelDB_TESQueuedHandles_AddRequest(void* target, void* key, CallArg_1402fb240* arg);
+
+void BGSProjectile_QueueModelsImpl(Node_1402fb240* object, void* argument, uint32_t count, void* tag)
+{
+    Node_1402fb240* node = object;
+    Node_1402fb240* previous = node - 1;
+    void* key = previous ? (void*)((KeySlot_1402fb240*)node - 1) : 0;
+
+    CallArg_1402fb240 arg;
+    arg.value = TES_GetLODMult(previous);
+    arg.reserved = 0;
+    arg.flags = (arg.flags & 0xfd) | 0x3d;
+
+    void** manager = BSAutoQueuedResourceCollection_op_arrow(argument);
+    TESModelDB_TESQueuedHandles_AddRequest(*manager, key, &arg);
+
+    arg.value = 3;
+    arg.reserved = 0;
+    arg.flags = (arg.flags & 0xfd) | 0x3d;
+
+    manager = BSAutoQueuedResourceCollection_op_arrow(argument);
+    TESModelDB_TESQueuedHandles_AddRequest(*manager, node + 1, &arg);
+
+    CallbackHost_1402fb240* host = node->unk40;
+    if (host)
+        host->unkc0.unk38(argument, count, tag, 0);
+}
+}   // namespace f4m_1402fb240
+
+// @f4 0x1402fb330
+// <lambda_733ac7e1ab29c4f76366c1f874f0672c>::operator()   bsqueuedresourcecollection.h:216
+namespace f4m_1402fb340 {
+extern void* DAT_1438ccfd0;
+
+void BSResource_Streamer_RescheduleEntry_2(void* list, void* item, uint32_t key);
+
+// Passes a non-null item and its key to the global manager's second list; always returns false.
+bool lambda_733ac7e1_op_call(const uint32_t& key, void* const& item)
+{
+    if (item) {
+        BSResource_Streamer_RescheduleEntry_2(static_cast<char*>(DAT_1438ccfd0) + 0x200, item, key);
+    }
+    return false;
+}
+}   // namespace f4m_1402fb340
+
+// @f4 0x1402fb3b0
+// <lambda_57ee0ef9b63ef869d53bdd86d0f53344>::operator()   bsqueuedresourcecollection.h:216
+namespace f4m_1402fb3c0 {
+extern void* DAT_1438ccfd8;
+
+void BSResource_Streamer_RescheduleEntry_3(void* list, void* item, uint32_t key);
+
+// Passes a non-null item and its key to the global manager's second list; always returns false.
+bool lambda_57ee0ef9_op_call(const uint32_t& key, void* const& item)
+{
+    if (item) {
+        BSResource_Streamer_RescheduleEntry_3(static_cast<char*>(DAT_1438ccfd8) + 0x200, item, key);
+    }
+    return false;
+}
+}   // namespace f4m_1402fb3c0
+
+// @f4 0x1402fb440
+// <lambda_a9e1024e939c698ddb204836a711026f>::operator()   bsqueuedresourcecollection.h:251
+namespace f4m_1402fb450 {
+// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
+struct ManagedObject {
+    uint64_t unk00;
+    uint32_t unk08;
+    volatile uint32_t flags;
+};
+
+extern void* DAT_1438ccfd0;
+
+void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
+
+// Hands the object to the global manager when it is in state 1 or 2; always returns true.
+bool lambda_a9e1024e_op_call(void* context, ManagedObject* const& object)
+{
+    char* manager = static_cast<char*>(DAT_1438ccfd0);
+    ManagedObject* item = object;
+    uint32_t state = item->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
+        item->flags;  // the state word is read once more after the hand-over
+    }
+    return true;
+}
+}   // namespace f4m_1402fb450
+
+// @f4 0x1402fb490
+// <lambda_a9e1024e939c698ddb204836a711026f>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
+namespace f4m_1402fb4a0 {
+// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
+struct ManagedObject {
+    uint64_t unk00;
+    uint32_t unk08;
+    volatile uint32_t flags;
+};
+
+extern void* DAT_1438ccfd0;
+
+void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
+
+// Hands the object to the global manager when it is in state 1 or 2; always returns true.
+bool lambda_a9e1024e(ManagedObject* const& object)
+{
+    char* manager = static_cast<char*>(DAT_1438ccfd0);
+    ManagedObject* item = object;
+    uint32_t state = item->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
+        item->flags;  // the state word is read once more after the hand-over
+    }
+    return true;
+}
+}   // namespace f4m_1402fb4a0
+
+// @f4 0x1402fb510
+// <lambda_2a3b83db41a95715cfe5d1e9f7f78751>::operator()   bsqueuedresourcecollection.h:251
+namespace f4m_1402fb520 {
+extern void* DAT_1438ccfd8;
+extern void BSResource_EntryDB_Force(void* context, void* entry);
+
+bool lambda_2a3b83db_op_call(void*, void* entry)
+{
+    BSResource_EntryDB_Force(DAT_1438ccfd8, entry);
+    return true;
+}
+}   // namespace f4m_1402fb520
+
+// @f4 0x1402fb530
+// <lambda_2a3b83db41a95715cfe5d1e9f7f78751>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
+namespace f4m_1402fb540 {
+// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
+extern unsigned char* DAT_1438ccfd8;
+extern void BSResource_EntryDB_Force(void* database, void** handle);
+
+bool lambda_2a3b83db(void** handle)
+{
+    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
+    return true;
+}
+}   // namespace f4m_1402fb540
+
+// @f4 0x1402fb660
+// TESForm::InitItemTT<BGSCollisionLayer,TESForm::DefaultFormIDResolver<BGSCollisionLayer> >   tesform.h:1165
+#pragma push_macro("F4_FORM_REFERENCE_BASE_DEFINED")
+#pragma push_macro("F4_FORM_REFERENCE_BGSCollisionLayer_DEFINED")
+namespace f4m_1402fb670 {
+class TESFile;
+#ifndef F4_FORM_REFERENCE_BASE_DEFINED
+#define F4_FORM_REFERENCE_BASE_DEFINED
+template <class T>
+union FormReference {
+    uint32_t id;
+    T* form;
+};
+#endif
+
+#ifndef F4_FORM_REFERENCE_BGSCollisionLayer_DEFINED
+#define F4_FORM_REFERENCE_BGSCollisionLayer_DEFINED
+class BGSCollisionLayer : public TESForm {};
+#endif
+
+extern TESFile* TESForm_GetFile(TESForm* owner, int index);
+extern void TESForm_AddCompileIndex(uint32_t& id, TESFile* file);
+extern TESForm* TESForm_GetFormByNumericID(uint32_t id);
+
+bool TESForm_InitItemTT(FormReference<BGSCollisionLayer>& reference, uint32_t& id, TESForm* owner)
+{
+    bool resolved = true;
+    id = reference.id;
+    if (id && owner) {
+        TESForm_AddCompileIndex(id, TESForm_GetFile(owner, -1));
+        TESForm* form = TESForm_GetFormByNumericID(id);
+        reference.form = dynamic_cast<BGSCollisionLayer*>(form);
+        resolved = reference.form != 0;
+    }
+    return resolved;
+}
+}   // namespace f4m_1402fb670
+#pragma pop_macro("F4_FORM_REFERENCE_BASE_DEFINED")
+#pragma pop_macro("F4_FORM_REFERENCE_BGSCollisionLayer_DEFINED")
+
+// @f4 0x1402fb6e0
+// TESForm::InitItemTT<TESObjectWEAP,TESForm::DefaultFormIDResolver<TESObjectWEAP> >   tesform.h:1165
+#pragma push_macro("F4_FORM_REFERENCE_BASE_DEFINED")
+#pragma push_macro("F4_FORM_REFERENCE_TESObjectWEAP_DEFINED")
+namespace f4m_1402fb6f0 {
+class TESFile;
+#ifndef F4_FORM_REFERENCE_BASE_DEFINED
+#define F4_FORM_REFERENCE_BASE_DEFINED
+template <class T>
+union FormReference {
+    uint32_t id;
+    T* form;
+};
+#endif
+
+#ifndef F4_FORM_REFERENCE_TESObjectWEAP_DEFINED
+#define F4_FORM_REFERENCE_TESObjectWEAP_DEFINED
+class TESObjectWEAP : public TESForm {};
+#endif
+
+extern TESFile* TESForm_GetFile(TESForm* owner, int index);
+extern void TESForm_AddCompileIndex(uint32_t& id, TESFile* file);
+extern TESForm* TESForm_GetFormByNumericID(uint32_t id);
+
+bool TESForm_InitItemTT_2(FormReference<TESObjectWEAP>& reference, uint32_t& id, TESForm* owner)
+{
+    bool resolved = true;
+    id = reference.id;
+    if (id && owner) {
+        TESForm_AddCompileIndex(id, TESForm_GetFile(owner, -1));
+        TESForm* form = TESForm_GetFormByNumericID(id);
+        reference.form = dynamic_cast<TESObjectWEAP*>(form);
+        resolved = reference.form != 0;
+    }
+    return resolved;
+}
+}   // namespace f4m_1402fb6f0
+#pragma pop_macro("F4_FORM_REFERENCE_BASE_DEFINED")
+#pragma pop_macro("F4_FORM_REFERENCE_TESObjectWEAP_DEFINED")
+
+// @f4 0x1402fb760
+// ConcreteFormFactory<BGSProjectile,51>::ConcreteFormFactory<BGSProjectile,51>   tesform.h:206
+namespace f4m_1402fb770 {
+class TESForm;
+class BGSProjectile;
+
+// Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
+class IFormFactory {
+public:
+    IFormFactory(const char* name)
+        : name(name)
+    {
+    }
+
+    virtual TESForm* Create() = 0;
+
+    // IFormFactory::RegisterFormFactory  // src: modding community (Buffout 4 PDB)
+    static void IFormFactory_RegisterFormFactory(uint8_t formType, IFormFactory* factory);
+    // IFormFactory::UnregisterFormFactory  // src: modding community (Buffout 4 PDB)
+    static void IFormFactory_UnregisterFormFactory(uint8_t formType);
+
+    const char* name;
+};
+
+// IFormFactory::~IFormFactory  // src: modding community (Buffout 4 PDB)
+void IFormFactory_dtor(IFormFactory* factory);
+
+// The factory of the forms of type FormType, which are T objects.  src: RTTI
+template <class T, int FormType>
+class ConcreteFormFactory : public IFormFactory {
+public:
+    ConcreteFormFactory(const char* name);
+    virtual ~ConcreteFormFactory();
+    virtual TESForm* Create();
+};
+
+// src: modding community (Buffout 4 PDB)
+template <>
+ConcreteFormFactory<BGSProjectile, 51>::ConcreteFormFactory(const char* name)
+    : IFormFactory(name)
+{
+    IFormFactory_RegisterFormFactory(51, this);
+}
+}   // namespace f4m_1402fb770
+
+// @f4 0x1402fb7d0
+// ConcreteFormFactory<BGSProjectile,51>::~ConcreteFormFactory<BGSProjectile,51>   tesform.h:207
+namespace f4m_1402fb7e0 {
+class TESForm;
+class BGSProjectile;
+
+// Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
+class IFormFactory {
+public:
+    IFormFactory(const char* name)
+        : name(name)
+    {
+    }
+
+    virtual TESForm* Create() = 0;
+
+    // IFormFactory::RegisterFormFactory  // src: modding community (Buffout 4 PDB)
+    static void IFormFactory_RegisterFormFactory(uint8_t formType, IFormFactory* factory);
+    // IFormFactory::UnregisterFormFactory  // src: modding community (Buffout 4 PDB)
+    static void IFormFactory_UnregisterFormFactory(uint8_t formType);
+
+    const char* name;
+};
+
+// IFormFactory::~IFormFactory  // src: modding community (Buffout 4 PDB)
+void IFormFactory_dtor(IFormFactory* factory);
+
+// The factory of the forms of type FormType, which are T objects.  src: RTTI
+template <class T, int FormType>
+class ConcreteFormFactory : public IFormFactory {
+public:
+    ConcreteFormFactory(const char* name);
+    virtual ~ConcreteFormFactory();
+    virtual TESForm* Create();
+};
+
+// src: modding community (Buffout 4 PDB)
+template <>
+ConcreteFormFactory<BGSProjectile, 51>::~ConcreteFormFactory()
+{
+    IFormFactory_UnregisterFormFactory(51);
+    IFormFactory_dtor(this);
+}
+}   // namespace f4m_1402fb7e0
+
+// @f4 0x1402fb830
+// TESForm::DefaultFormIDResolver<BGSCollisionLayer>::operator()   tesform.h:1147
+namespace f4m_1402fb840 {
+// Looks up a form by its form ID and casts it to BGSCollisionLayer.
+
+class BGSCollisionLayer : public TESForm
+{
+public:
+    virtual ~BGSCollisionLayer();
+};
+
+TESForm* TESForm_GetFormByNumericID(uint32_t formID);
+
+BGSCollisionLayer* TESForm_DefaultFormIDResolver_op_call(void* context, const uint32_t* formID)
+{
+    (void)context;
+    return dynamic_cast<BGSCollisionLayer*>(TESForm_GetFormByNumericID(*formID));
+}
+}   // namespace f4m_1402fb840
+
+// @f4 0x1402fb860
+// TESForm::DefaultFormIDResolver<TESObjectWEAP>::operator()   tesform.h:1147
+namespace f4m_1402fb870 {
+// Looks up a form by its form ID and casts it to TESObjectWEAP.
+
+class TESObjectWEAP : public TESForm
+{
+public:
+    virtual ~TESObjectWEAP();
+};
+
+TESForm* TESForm_GetFormByNumericID(uint32_t formID);
+
+TESObjectWEAP* TESForm_DefaultFormIDResolver_op_call_2(void* context, const uint32_t* formID)
+{
+    (void)context;
+    return dynamic_cast<TESObjectWEAP*>(TESForm_GetFormByNumericID(*formID));
+}
+}   // namespace f4m_1402fb870
+
+// @f4 0x1402fb8c0
+// ConcreteFormFactory<BGSProjectile,51>::`scalar deleting destructor'
+#pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
+namespace f4m_1402fb8d0 {
+extern unsigned char DAT_1438cc980[];
+extern uint32_t DAT_1438cce00;
+extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
+extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
+extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
+extern void IFormFactory_dtor(void* factory);
+
+class BGSProjectile;
+#ifndef CONCRETE_FORM_FACTORY_DECLARED
+#define CONCRETE_FORM_FACTORY_DECLARED
+template<class Form, int FormType>
+class ConcreteFormFactory {
+public:
+    virtual ~ConcreteFormFactory()
+    {
+        IFormFactory_UnregisterFormFactory(FormType);
+        IFormFactory_dtor(this);
+    }
+};
+#endif
+
+ConcreteFormFactory<BGSProjectile, 51>* ConcreteFormFactory_scalar_deleting_destructor(ConcreteFormFactory<BGSProjectile, 51>* object, unsigned int flags)
+{
+    object->ConcreteFormFactory<BGSProjectile, 51>::~ConcreteFormFactory();
+    if (flags & 1) {
+        if (DAT_1438cce00 != 2) {
+            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
+        }
+        MemoryManager_Deallocate(DAT_1438cc980, object, false);
+    }
+    return object;
+}
+}   // namespace f4m_1402fb8d0
+#pragma pop_macro("CONCRETE_FORM_FACTORY_DECLARED")
+
+// @f4 0x1402fb930
+// ConcreteObjectFormFactory<BGSProjectile,51,32,6>::`scalar deleting destructor'
+#pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
+namespace f4m_1402fb940 {
+extern unsigned char DAT_1438cc980[];
+extern uint32_t DAT_1438cce00;
+extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
+extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
+extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
+extern void IFormFactory_dtor(void* factory);
+
+class BGSProjectile;
+#ifndef CONCRETE_FORM_FACTORY_DECLARED
+#define CONCRETE_FORM_FACTORY_DECLARED
+template<class Form, int FormType>
+class ConcreteFormFactory {
+public:
+    virtual ~ConcreteFormFactory()
+    {
+        IFormFactory_UnregisterFormFactory(FormType);
+        IFormFactory_dtor(this);
+    }
+};
+#endif
+
+ConcreteFormFactory<BGSProjectile, 51>* ConcreteObjectFormFactory_scalar_deleting_destructor(ConcreteFormFactory<BGSProjectile, 51>* object, unsigned int flags)
+{
+    object->ConcreteFormFactory<BGSProjectile, 51>::~ConcreteFormFactory();
+    if (flags & 1) {
+        if (DAT_1438cce00 != 2) {
+            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
+        }
+        MemoryManager_Deallocate(DAT_1438cc980, object, false);
+    }
+    return object;
+}
+}   // namespace f4m_1402fb940
+#pragma pop_macro("CONCRETE_FORM_FACTORY_DECLARED")
+
+// @f4 0x1402fb9a0
+// BGSProjectile::`scalar deleting destructor'
+namespace f4m_1402fb9b0 {
+// Engine globals for the heap hooks and the shared heap state.
+extern int DAT_1438cce00;
+extern uint8_t DAT_1438cc980;
+
+void BGSProjectile_dtor(void* object);
+void MemoryManager_UpdateInitState(void* allocator, int* state);
+void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
+
+// Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
+void* BGSProjectile_scalar_deleting_destructor(void* object, uint32_t flags)
+{
+    BGSProjectile_dtor(object);
+    if (flags & 1)
+    {
+        if (DAT_1438cce00 != 2)
+            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
+        MemoryManager_Deallocate(&DAT_1438cc980, object, 0);
+    }
+    return object;
+}
+}   // namespace f4m_1402fb9b0
+
+// @f4 0x1402fbaa0
+// ConcreteFormFactory<BGSProjectile,51>::Create   tesform.h:210
+namespace f4m_1402fbab0 {
+class MemoryManager;
+class BGSProjectile;
+enum class ENUM_FORM_ID : int;
+
+extern MemoryManager DAT_1438cc980;
+extern int DAT_1438cce00;
+extern void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
+extern void* MemoryManager_Allocate(MemoryManager* manager, size_t size, unsigned alignment, bool alignmentRequired);
+extern BGSProjectile* BGSProjectile_ctor(void* storage);
+
+template <class Form, ENUM_FORM_ID FormID>
+class ConcreteFormFactory;
+
+template <>
+class ConcreteFormFactory<BGSProjectile, static_cast<ENUM_FORM_ID>(51)> {
+public:
+    virtual BGSProjectile* ConcreteFormFactory_Create();
+};
+
+// src: RTTI identifies the form factory specialization.
+BGSProjectile* ConcreteFormFactory<BGSProjectile, static_cast<ENUM_FORM_ID>(51)>::ConcreteFormFactory_Create()
+{
+    const int initialized = 2;
+    if (DAT_1438cce00 != initialized) {
+        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
+    }
+
+    const size_t formSize = 0x188;
+    void* storage = MemoryManager_Allocate(&DAT_1438cc980, formSize, 0, false);
+    if (storage) {
+        return BGSProjectile_ctor(storage);
+    }
+    return nullptr;
+}
+}   // namespace f4m_1402fbab0
+
+// @f4 0x1402fbb00
+// ConcreteFormFactory<BGSProjectile,51>::GetFormID   tesform.h:219
+namespace f4m_1402fbb10 {
+class IFormFactory;
+enum class ENUM_FORM_ID;
+
+// src: BGSProjectile factory RTTI and the CommonLibF4 IFormFactory virtual interface.
+ENUM_FORM_ID GetBGSProjectileFactoryFormID(const IFormFactory*)
+{
+    return static_cast<ENUM_FORM_ID>(0x33);
+}
+}   // namespace f4m_1402fbb10
+
+// @f4 0x1402fbb10
+// ConcreteFormFactory<BGSProjectile,51>::GetFormName   tesform.h:215
+namespace f4m_1402fbb20 {
+class BGSProjectileFactory
+{
+public:
+    virtual ~BGSProjectileFactory();
+    virtual const char* ConcreteFormFactory_GetFormName() const;
+
+private:
+    const char* formName;
+};
+
+const char* BGSProjectileFactory::ConcreteFormFactory_GetFormName() const
+{
+    return formName;
+}
+}   // namespace f4m_1402fbb20
+
+// @f4 0x1402fbb20
+// BGSProjectile::GetHasExplosion   bgsprojectile.h:168
+namespace f4m_1402fbb30 {
+// Reasoned: bit 1 of the flags at 0xc0.
+struct FUN_1402fbb30_Object
+{
+    bool BGSProjectile_GetHasExplosion() const;
+    bool IsBit1() const { return bit1 ? true : false; }
+
+    uint8_t  unk00[0xc0];
+    uint32_t bit0 : 1; // 0xc0
+    uint32_t bit1 : 1;
+    uint32_t unkHigh : 30;
+};
+
+bool FUN_1402fbb30_Object::BGSProjectile_GetHasExplosion() const
+{
+    return IsBit1();
+}
+}   // namespace f4m_1402fbb30
+
+// @f4 0x1402fbb30
+// BGSProjectile::GetHitScan   bgsprojectile.h:167
+namespace f4m_1402fbb40 {
+struct Record_1402fbb40
+{
+    unsigned char unk00;
+    unsigned char unk01;
+    unsigned char unk02;
+    unsigned char unk03;
+    unsigned char unk04;
+    unsigned char unk05;
+    unsigned char unk06;
+    unsigned char unk07;
+    unsigned char unk08;
+    unsigned char unk09;
+    unsigned char unk0a;
+    unsigned char unk0b;
+    unsigned char unk0c;
+    unsigned char unk0d;
+    unsigned char unk0e;
+    unsigned char unk0f;
+    unsigned char unk10;
+    unsigned char unk11;
+    unsigned char unk12;
+    unsigned char unk13;
+    unsigned char unk14;
+    unsigned char unk15;
+    unsigned char unk16;
+    unsigned char unk17;
+    unsigned char unk18;
+    unsigned char unk19;
+    unsigned char unk1a;
+    unsigned char unk1b;
+    unsigned char unk1c;
+    unsigned char unk1d;
+    unsigned char unk1e;
+    unsigned char unk1f;
+    unsigned char unk20;
+    unsigned char unk21;
+    unsigned char unk22;
+    unsigned char unk23;
+    unsigned char unk24;
+    unsigned char unk25;
+    unsigned char unk26;
+    unsigned char unk27;
+    unsigned char unk28;
+    unsigned char unk29;
+    unsigned char unk2a;
+    unsigned char unk2b;
+    unsigned char unk2c;
+    unsigned char unk2d;
+    unsigned char unk2e;
+    unsigned char unk2f;
+    unsigned char unk30;
+    unsigned char unk31;
+    unsigned char unk32;
+    unsigned char unk33;
+    unsigned char unk34;
+    unsigned char unk35;
+    unsigned char unk36;
+    unsigned char unk37;
+    unsigned char unk38;
+    unsigned char unk39;
+    unsigned char unk3a;
+    unsigned char unk3b;
+    unsigned char unk3c;
+    unsigned char unk3d;
+    unsigned char unk3e;
+    unsigned char unk3f;
+    unsigned char unk40;
+    unsigned char unk41;
+    unsigned char unk42;
+    unsigned char unk43;
+    unsigned char unk44;
+    unsigned char unk45;
+    unsigned char unk46;
+    unsigned char unk47;
+    unsigned char unk48;
+    unsigned char unk49;
+    unsigned char unk4a;
+    unsigned char unk4b;
+    unsigned char unk4c;
+    unsigned char unk4d;
+    unsigned char unk4e;
+    unsigned char unk4f;
+    unsigned char unk50;
+    unsigned char unk51;
+    unsigned char unk52;
+    unsigned char unk53;
+    unsigned char unk54;
+    unsigned char unk55;
+    unsigned char unk56;
+    unsigned char unk57;
+    unsigned char unk58;
+    unsigned char unk59;
+    unsigned char unk5a;
+    unsigned char unk5b;
+    unsigned char unk5c;
+    unsigned char unk5d;
+    unsigned char unk5e;
+    unsigned char unk5f;
+    unsigned char unk60;
+    unsigned char unk61;
+    unsigned char unk62;
+    unsigned char unk63;
+    unsigned char unk64;
+    unsigned char unk65;
+    unsigned char unk66;
+    unsigned char unk67;
+    unsigned char unk68;
+    unsigned char unk69;
+    unsigned char unk6a;
+    unsigned char unk6b;
+    unsigned char unk6c;
+    unsigned char unk6d;
+    unsigned char unk6e;
+    unsigned char unk6f;
+    unsigned char unk70;
+    unsigned char unk71;
+    unsigned char unk72;
+    unsigned char unk73;
+    unsigned char unk74;
+    unsigned char unk75;
+    unsigned char unk76;
+    unsigned char unk77;
+    unsigned char unk78;
+    unsigned char unk79;
+    unsigned char unk7a;
+    unsigned char unk7b;
+    unsigned char unk7c;
+    unsigned char unk7d;
+    unsigned char unk7e;
+    unsigned char unk7f;
+    unsigned char unk80;
+    unsigned char unk81;
+    unsigned char unk82;
+    unsigned char unk83;
+    unsigned char unk84;
+    unsigned char unk85;
+    unsigned char unk86;
+    unsigned char unk87;
+    unsigned char unk88;
+    unsigned char unk89;
+    unsigned char unk8a;
+    unsigned char unk8b;
+    unsigned char unk8c;
+    unsigned char unk8d;
+    unsigned char unk8e;
+    unsigned char unk8f;
+    unsigned char unk90;
+    unsigned char unk91;
+    unsigned char unk92;
+    unsigned char unk93;
+    unsigned char unk94;
+    unsigned char unk95;
+    unsigned char unk96;
+    unsigned char unk97;
+    unsigned char unk98;
+    unsigned char unk99;
+    unsigned char unk9a;
+    unsigned char unk9b;
+    unsigned char unk9c;
+    unsigned char unk9d;
+    unsigned char unk9e;
+    unsigned char unk9f;
+    unsigned char unka0;
+    unsigned char unka1;
+    unsigned char unka2;
+    unsigned char unka3;
+    unsigned char unka4;
+    unsigned char unka5;
+    unsigned char unka6;
+    unsigned char unka7;
+    unsigned char unka8;
+    unsigned char unka9;
+    unsigned char unkaa;
+    unsigned char unkab;
+    unsigned char unkac;
+    unsigned char unkad;
+    unsigned char unkae;
+    unsigned char unkaf;
+    unsigned char unkb0;
+    unsigned char unkb1;
+    unsigned char unkb2;
+    unsigned char unkb3;
+    unsigned char unkb4;
+    unsigned char unkb5;
+    unsigned char unkb6;
+    unsigned char unkb7;
+    unsigned char unkb8;
+    unsigned char unkb9;
+    unsigned char unkba;
+    unsigned char unkbb;
+    unsigned char unkbc;
+    unsigned char unkbd;
+    unsigned char unkbe;
+    unsigned char unkbf;
+    bool flag : 1;
+};
+bool BGSProjectile_GetHitScan(const Record_1402fbb40* record)
+{
+    return record->flag;
+}
+}   // namespace f4m_1402fbb40
+
+// @f4 0x1402fbb40
+// TESObjectWEAP::GetNumProjectiles   tesobjectweap.h:585
+namespace f4m_1402fbb50 {
+struct Arg1;
+struct Type1_98;
+struct Object;
+struct Type3_230;
+
+struct Arg1
+{
+	char pad00[0x98];
+	Type1_98* p98;
+};
+
+struct Type1_98
+{
+	char pad00[0x2c];
+	unsigned char u2c;
+};
+
+struct Object
+{
+	char pad00[0x230];
+	Type3_230* p230;
+};
+
+struct Type3_230
+{
+	char pad00[0x2c];
+	unsigned char u2c;
+};
+
+extern unsigned char TESObjectWEAP_ucDefaultNumProjectiles;
+
+unsigned int TESObjectWEAP_GetNumProjectiles(Object* apThis, Arg1* apArg1)
+{
+	if (apArg1)
+	{
+	Type1_98* v0 = apArg1->p98;
+	if (v0)
+	{
+	return v0->u2c;
+	}
+	}
+	if (apThis->p230)
+	{
+	return apThis->p230->u2c;
+	}
+	return TESObjectWEAP_ucDefaultNumProjectiles;
+}
+}   // namespace f4m_1402fbb50
+
+// @f4 0x1402fbb70
+// ConcreteObjectFormFactory<BGSProjectile,51,32,6>::GetObjectCategory   tesform.h:235
+namespace f4m_1402fbb80 {
+class IFormFactory;
+enum class OBJECT_CATEGORY_TYPE;
+
+// src: BGSProjectile factory RTTI and the CommonLibF4 IFormFactory virtual interface.
+OBJECT_CATEGORY_TYPE GetBGSProjectileFactoryObjectCategory(const IFormFactory*)
+{
+    return static_cast<OBJECT_CATEGORY_TYPE>(0x6);
+}
+}   // namespace f4m_1402fbb80
+
+// @f4 0x1402fbb80
+// ConcreteObjectFormFactory<BGSProjectile,51,32,6>::GetObjectName   tesform.h:233
+namespace f4m_1402fbb90 {
+struct UnkObject {
+    uint64_t unk00;
+    void* unk08;
+};
+
+void* ConcreteObjectFormFactory_GetObjectName(UnkObject* self) {
+    return self->unk08;
+}
+}   // namespace f4m_1402fbb90
+
+// @f4 0x1402fbb90
+// ConcreteObjectFormFactory<BGSProjectile,51,32,6>::GetObjectType   tesform.h:234
+namespace f4m_1402fbba0 {
+class IFormFactory;
+enum class OBJECT_TYPE;
+
+// src: RTTI, BGSProjectile factory object-type argument. IFormFactory slot 5.
+extern "C" OBJECT_TYPE ConcreteObjectFormFactory_GetObjectType(const IFormFactory*)
+{
+    return static_cast<OBJECT_TYPE>(32);
+}
+}   // namespace f4m_1402fbba0
+
+// @f4 0x1402fbba0
+// BGSProjectile::GetPassThroughSmTransp   bgsprojectile.h:175
+namespace f4m_1402fbbb0 {
+struct Record_1402fbbb0
+{
+    unsigned __int64 unk00;
+    unsigned __int64 unk08;
+    unsigned __int64 unk10;
+    unsigned __int64 unk18;
+    unsigned __int64 unk20;
+    unsigned __int64 unk28;
+    unsigned __int64 unk30;
+    unsigned __int64 unk38;
+    unsigned __int64 unk40;
+    unsigned __int64 unk48;
+    unsigned __int64 unk50;
+    unsigned __int64 unk58;
+    unsigned __int64 unk60;
+    unsigned __int64 unk68;
+    unsigned __int64 unk70;
+    unsigned __int64 unk78;
+    unsigned __int64 unk80;
+    unsigned __int64 unk88;
+    unsigned __int64 unk90;
+    unsigned __int64 unk98;
+    unsigned __int64 unka0;
+    unsigned __int64 unka8;
+    unsigned __int64 unkb0;
+    unsigned __int64 unkb8;
+    unsigned int flags;
+};
+unsigned char BGSProjectile_GetPassThroughSmTransp(const Record_1402fbbb0* record)
+{
+    unsigned char bits = static_cast<unsigned char>(record->flags >> 9);
+    return static_cast<unsigned char>(bits & 0x1ULL);
+}
+}   // namespace f4m_1402fbbb0
+
+// @f4 0x1402fbbb0
+// BGSProjectile::GetSoundLevel   bgsprojectile.h:203
+namespace f4m_1402fbbc0 {
+struct Obj {
+    char m_pad[0x180];
+    int m_value;
+};
+
+int BGSProjectile_GetSoundLevel(Obj* self) { return self->m_value; }
+}   // namespace f4m_1402fbbc0
+
+// @f4 0x1402fbbc0
+// Projectile::IsFlagSet   projectile.h:584
+namespace f4m_1402fbbd0 {
+// Projectile_IsFlagSet: true when any of the given flag bits is set in the 64-bit flags at offset 0x260.  src: reasoned name (placeholder kept)
+bool Projectile_IsFlagSet(char* self, uint64_t mask)
+{
+    return (*(uint64_t*)(self + 0x260) & mask) != 0;
+}
+}   // namespace f4m_1402fbbd0
+
+// @f4 0x1402fbbd0
+// Projectile::QAmmoSource   projectile.h:543
+namespace f4m_1402fbbe0 {
+struct Obj {
+    char m_pad_0x0[0x248];
+    void* m_value;
+};
+
+void* Projectile_QAmmoSource(Obj* self) { return self->m_value; }
+}   // namespace f4m_1402fbbe0
+
+// @f4 0x1402fbbe0
+// BGSCollisionLayer::QCollisionIdx   bgscollisionlayer.h:54
+namespace f4m_1402fbbf0 {
+struct UnknownRecord
+{
+    __int64 unk00;
+    __int64 unk08;
+    __int64 unk10;
+    __int64 unk18;
+    __int64 unk20;
+    __int64 unk28;
+    __int64 unk30;
+    int unk38;
+};
+int BGSCollisionLayer_QCollisionIdx(const UnknownRecord* record)
+{
+    return record->unk38;
+}
+}   // namespace f4m_1402fbbf0
+
+// @f4 0x1402fbbf0
+// BGSProjectile::QCollisionLayer   bgsprojectile.h:212
+namespace f4m_1402fbc00 {
+uintptr_t BGSProjectile_QCollisionLayer(const void* record)
+{
+    const char* data = static_cast<const char*>(record);
+    return *reinterpret_cast<const uintptr_t*>(data + 0x138);
+}
+}   // namespace f4m_1402fbc00
+
+// @f4 0x1402fbc00
+// BGSProjectile::QRelaunchInterval   bgsprojectile.h:210
+namespace f4m_1402fbc10 {
+struct Obj {
+    char m_pad_0x0[0x12c];
+    float m_value;
+};
+
+float BGSProjectile_QRelaunchInterval(Obj* self) { return self->m_value; }
+}   // namespace f4m_1402fbc10
+
+// @f4 0x1402fbc10
+// Projectile::QSpell   projectile.h:620
+namespace f4m_1402fbc20 {
+struct Obj {
+    char m_pad_0x0[0x1c8];
+    void* m_value;
+};
+
+void* Projectile_QSpell(Obj* self) { return self->m_value; }
+}   // namespace f4m_1402fbc20
+
+// @f4 0x1402fbc20
+// Projectile::SetClonePoolKey   projectile.h:704
+namespace f4m_1402fbc30 {
+struct Obj {
+    char m_pad_0x0[0x210];
+    void* m_value;
+};
+
+void Projectile_SetClonePoolKey(Obj* self, void* v) { self->m_value = v; }
+}   // namespace f4m_1402fbc30
+
+// @f4 0x1402fbc30
+// BGSProjectile::SetExplosion   bgsprojectile.h:238
+namespace f4m_1402fbc40 {
+struct Obj {
+    char m_pad_0x0[0xe8];
+    void* m_value;
+};
+
+void BGSProjectile_SetExplosion(Obj* self, void* v) { self->m_value = v; }
+}   // namespace f4m_1402fbc40
+
+// @f4 0x1429c22d0
+// `dynamic initializer for 'DEG_15''   bscoremath.h:47
+namespace f4m_1429c22e0 {
+extern float DEG_1_f;
+extern float DAT_142c494e8;
+extern float DEG_15_f;
+
+void init_DEG_15()
+{
+	DEG_15_f = DAT_142c494e8 * DEG_1_f;
+}
+}   // namespace f4m_1429c22e0
+
+// @f4 0x1429c22f0
+// `dynamic initializer for 'DEG_1''   bscoremath.h:44
+namespace f4m_1429c2300 {
+extern float DEG_TO_RAD;
+extern float DEG_1_f;
+
+void init_DEG_1()
+{
+    DEG_1_f = DEG_TO_RAD;
+}
+}   // namespace f4m_1429c2300
+
+// @f4 0x1429c2310
+// `dynamic initializer for 'DefaultRicochetSound_DO''   bgsprojectile.cpp:712
+namespace f4m_1429c2320 {
+extern unsigned char DefaultRicochetSound_DO_f[];
+void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
+void atexit_f(void (*)());
+void destroy_DefaultRicochetSound_DO();
+
+void init_DefaultRicochetSound_DO()
+{
+    BGSDefaultObject_ctor(DefaultRicochetSound_DO_f, "DefaultRicochetSound_DO", 0x84, "Default sound played when a projectile ricochets.");
+    atexit_f(destroy_DefaultRicochetSound_DO);
+}
+}   // namespace f4m_1429c2320
+
+// @f4 0x1429c2350
+// SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
+namespace f4m_1429c2360 {
+extern unsigned char EmptyIdentifierSC_f[];
+void SubgraphIdentifier_ctor(void* apData, int aiValue);
+
+void SubgraphDataUtils_init_EmptyIdentifierSC()
+{
+	SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
+}
+}   // namespace f4m_1429c2360
+
+// @f4 0x1429c2520
+// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
+namespace f4m_1429c2530 {
+extern float fHk2BSScaleSC;
+extern float fBS2HkScaleSC_f;
+
+float bhkConvert_init_fBS2HkScaleSC()
+{
+    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
+    return 1.0f / fHk2BSScaleSC;
+}
+}   // namespace f4m_1429c2530
+
+// @f4 0x1429c25b0
+// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
+namespace f4m_1429c25c0 {
+extern float DEG_15_f;
+extern float fMaxAngleToConsiderForwardC_f;
+
+void Movement_Constants_init_fMaxAngleToConsiderForwardC()
+{
+    fMaxAngleToConsiderForwardC_f = DEG_15_f;
+}
+}   // namespace f4m_1429c25c0
+
+// @f4 0x1429c25d0
+// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
+namespace f4m_1429c25e0 {
+extern float DEG_1_f;
+extern float fSmallAngleS_f;
+
+void Movement_Constants_init_fSmallAngleS()
+{
+    fSmallAngleS_f = DEG_1_f;
+}
+}   // namespace f4m_1429c25e0
+
+// @f4 0x1429c25f0
+// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
+namespace f4m_1429c2600 {
+extern float DEG_1_f;
+extern float fSmallAngleSpeedS_f;
+
+void Movement_Constants_init_fSmallAngleSpeedS()
+{
+    fSmallAngleSpeedS_f = DEG_1_f;
+}
+}   // namespace f4m_1429c2600
+
+// @f4 0x1429c2610
+// `anonymous namespace'::`dynamic initializer for 'sProjectileFactory''   bgsprojectile.cpp:63
+namespace f4m_1429c2620 {
+extern void* sProjectileFactory_f;
+extern void* DAT_142c72b58[];
+void IFormFactory_RegisterFormFactory(unsigned char aucType, void* apFactory);
+void destroy_sProjectileFactory();
+int atexit_f(void (*apFunc)());
+
+void init_sProjectileFactory()
+{
+	IFormFactory_RegisterFormFactory(0x33, &sProjectileFactory_f);
+	sProjectileFactory_f = DAT_142c72b58;
+	atexit_f(destroy_sProjectileFactory);
+}
+}   // namespace f4m_1429c2620
+
+// @f4 0x1429c2640
+// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
+namespace f4m_1429c2650 {
+extern "C" float fBS2HkScaleSC_f;
+extern "C" float vBS2HkScaleSC_f;
+extern "C" float DAT_1458e3104;
+extern "C" float DAT_1458e3108;
+
+// src: reasoned name - copies the source float into the three component globals.
+void bhkConvert_init_vBS2HkScaleSC()
+{
+    float v = fBS2HkScaleSC_f;
+    vBS2HkScaleSC_f = v;
+    DAT_1458e3104 = v;
+    DAT_1458e3108 = v;
+}
+}   // namespace f4m_1429c2650
+
+// @f4 0x1429c2670
+// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
+namespace f4m_1429c2680 {
+extern "C" float fHk2BSScaleSC;
+extern "C" float vHk2BSScaleSC_f;
+extern "C" float DAT_1458e30f4;
+extern "C" float DAT_1458e30f8;
+
+// src: reasoned name - copies the source float into the three component globals.
+void bhkConvert_init_vHk2BSScaleSC()
+{
+    float v = fHk2BSScaleSC;
+    vHk2BSScaleSC_f = v;
+    DAT_1458e30f4 = v;
+    DAT_1458e30f8 = v;
+}
+}   // namespace f4m_1429c2680
+
+// @f4 0x142b633f0
+// `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''
+namespace f4m_142b63400 {
+// A handle-referenced object: the low 10 bits of refCount are the reference count; slot 1 deletes it.
+struct HandleRefObject {
+    virtual void Slot0();
+    virtual void DeleteThis();
+    long refCount;  // 08
+};
+
+// One entry of the global handle table.
+struct HandleEntry {
+    HandleRefObject* object;  // 00
+    uint64_t data;            // 08
+};
+
+// The handle table: 0x200000 entries ending at 0x1458cd038.
+extern HandleEntry DAT_1438cd038[0x200000];
+
+// At exit: release every entry of the handle table, last to first.
+void destroy_HandleEntries()
+{
+    int32_t i = 0x200000 - 1;
+    HandleEntry* entry = DAT_1438cd038 + 0x200000;
+    for (; i >= 0; --i)
+    {
+        --entry;
+        HandleRefObject* object = entry->object;
+        if (object != NULL && (_InterlockedDecrement(&object->refCount) & 0x3ff) == 0)
+        {
+            object->DeleteThis();
+        }
+    }
+}
+}   // namespace f4m_142b63400
+
+// @f4 0x142b63480
+// `dynamic atexit destructor for 'DefaultRicochetSound_DO''
+namespace f4m_142b63490 {
+// Same code as 0x142a62da0 (matched). Original name unknown.
+
+extern char DefaultRicochetSound_DO_f;
+void BGSDefaultObject_dtor(void *object);
+
+void destroy_DefaultRicochetSound_DO() { BGSDefaultObject_dtor(&DefaultRicochetSound_DO_f); }
+}   // namespace f4m_142b63490

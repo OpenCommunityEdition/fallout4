@@ -1,0 +1,13 @@
+{
+"1": {
+"?FUN_1425a7ec0@f4m_1425a7e70@@YAHXZ": "?NullReturningAllocator@?A0x99608a2e@bnet@@YAPEAX_K@Z",
+"?FUN_1425a7ec0@f4m_1425a7ed0@@YAHXZ": "?NullReturningAllocator@?A0x99608a2e@bnet@@YAPEAX_K@Z",
+"?FUN_1425a7ec0@f4m_1425a7ee0@@YAXPEAX@Z": "?NullReturningAllocator@?A0x99608a2e@bnet@@YAPEAX_K@Z",
+"?bnet_Allocator_Reset@f4m_1425a7ee0@@YAXPEAUCallback@1@@Z": "?Reset@Allocator@bnet@@QEAAXXZ",
+"?bnet_Allocator_ctor_2@f4m_1425a7e60@@YAPEAUPairB220@1@PEAU21@PEAX1@Z": "??0Allocator@bnet@@QEAA@P6APEAX_K@ZP6AXPEAX@Z@Z",
+"?bnet_Allocator_ctor_3@f4m_1425a7e70@@YAPEAUCallbackHolder@1@PEAU21@@Z": "??0Allocator@bnet@@QEAA@XZ",
+"?bnet_Allocator_op_equals@f4m_1425a7eb0@@YA_NAEBUValue@1@0@Z": "??8Allocator@bnet@@QEAA_NAEBV01@@Z",
+"bnet_Allocator_ctor": "??0Allocator@bnet@@QEAA@AEBV01@@Z",
+"bnet_Allocator_op_assign": "??4Allocator@bnet@@QEAAAEAV01@AEBV01@@Z"
+}
+}

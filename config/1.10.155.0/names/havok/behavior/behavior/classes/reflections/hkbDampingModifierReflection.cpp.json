@@ -1,0 +1,25 @@
+{
+"1": {
+"?DAT_1465667a8@f4m_142afb050@@3PEBDEB": "?hkbDampingModifierTypeInfo@@3VhkTypeInfo@@B+0x8",
+"?DAT_1465667b0@f4m_142afb050@@3PEAXEA": "?hkbDampingModifierTypeInfo@@3VhkTypeInfo@@B+0x10",
+"?DAT_1465667b8@f4m_142afb050@@3PEAXEA": "?hkbDampingModifierTypeInfo@@3VhkTypeInfo@@B+0x18",
+"?DAT_1465667c0@f4m_142afb050@@3PEAXEA": "?hkbDampingModifierTypeInfo@@3VhkTypeInfo@@B+0x20",
+"?DAT_1465667c8@f4m_142afb050@@3_KA": "?hkbDampingModifierTypeInfo@@3VhkTypeInfo@@B+0x28",
+"?cleanupLoadedObjecthkbDampingModifier_f@f4m_141de16d0@@YAXPEAUObject@1@@Z": "cleanupLoadedObjecthkbDampingModifier",
+"?cleanupLoadedObjecthkbDampingModifier_f@f4m_142afb050@@YAXPEAX@Z": "cleanupLoadedObjecthkbDampingModifier",
+"?finishLoadedObjecthkbDampingModifier_f@f4m_141de16b0@@YAXPEAX@Z": "finishLoadedObjecthkbDampingModifier",
+"?finishLoadedObjecthkbDampingModifier_f@f4m_142afb050@@YAXPEAX@Z": "finishLoadedObjecthkbDampingModifier",
+"?getVtablehkbDampingModifier_f@f4m_141de16e0@@YAPEAXXZ": "getVtablehkbDampingModifier",
+"?getVtablehkbDampingModifier_f@f4m_142afb050@@YAPEAXXZ": "getVtablehkbDampingModifier",
+"?hkClass_ctor@f4m_142afafe0@@YAXPEAXPEBD0I_JH2H0I12HI@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
+"?hkbDampingModifierClass_f@f4m_142afafe0@@3PAEA": "?hkbDampingModifierClass@@3VhkClass@@B",
+"?hkbDampingModifierTypeInfo_f@f4m_142afb050@@3PEBDEB": "?hkbDampingModifierTypeInfo@@3VhkTypeInfo@@B",
+"?hkbDampingModifier_Default@f4m_142afafe0@@3QBDB": "hkbDampingModifier_Default",
+"?hkbDampingModifier_Members@f4m_142afafe0@@3PAEA": "?Members@hkbDampingModifier@@2QBUhkInternalClassMember@@B",
+"?hkbDampingModifier_ctor@f4m_141de16b0@@YAXPEAX@Z": "??0hkbDampingModifier@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
+"?hkbDampingModifier_ctor@f4m_141de16e0@@YAXPEAXH@Z": "??0hkbDampingModifier@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
+"?hkbModifierClass@f4m_142afafe0@@3PAEA": "?hkbModifierClass@@3VhkClass@@B",
+"?init_hkbDampingModifierClass@f4m_142afafe0@@YAXXZ": "`dynamic initializer for 'hkbDampingModifierClass''",
+"?init_hkbDampingModifierTypeInfo@f4m_142afb050@@YAXXZ": "`dynamic initializer for 'hkbDampingModifierTypeInfo''"
+}
+}

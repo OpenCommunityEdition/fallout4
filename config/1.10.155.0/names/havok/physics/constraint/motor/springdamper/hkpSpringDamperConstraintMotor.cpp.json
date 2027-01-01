@@ -1,0 +1,11 @@
+{
+"1": {
+"??_7hkpConstraintMotor@f4m_141ed3c80@@6B@": "??_7hkpConstraintMotor@@6B@",
+"??_7hkpLimitedForceConstraintMotor@f4m_141ed3c80@@6B@": "??_7hkpLimitedForceConstraintMotor@@6B@",
+"??_7hkpSpringDamperConstraintMotor@f4m_141ed3c80@@6B@": "??_7hkpSpringDamperConstraintMotor@@6B@",
+"?hkMemoryRouter_s_memoryRouter@f4m_141ed3d50@@3IA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
+"?hkpSpringDamperConstraintMotor_clone@f4m_141ed3c80@@YAPEAVhkpConstraintMotor@1@PEBVhkpSpringDamperConstraintMotor@1@@Z": "?clone@hkpSpringDamperConstraintMotor@@UEBAPEAVhkpConstraintMotor@@XZ",
+"?hkpSpringDamperConstraintMotor_op_new@f4m_141ed3d50@@YAX_K@Z": "??2hkpSpringDamperConstraintMotor@@SAPEAX_K@Z",
+"hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A"
+}
+}

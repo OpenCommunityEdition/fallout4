@@ -1,0 +1,27 @@
+{
+"1": {
+"?DAT_142c68f10@f4m_142122800@@3NA": "__real@3eb0c6f7a0b5ed8d",
+"?DAT_14657d380@f4m_142122800@@3IA": "$S1",
+"?GetRawFrequency@Timer@Scaleform@f4m_1421228e0@@SA_KXZ": "?GetRawFrequency@Timer@Scaleform@@SA_KXZ",
+"?GetTicks@Timer@Scaleform@f4m_142122970@@SA_KXZ": "?GetTicks@Timer@Scaleform@@SA_KXZ",
+"?Scaleform_Timer_GetProfileSeconds@f4m_142122800@@YANXZ": "?GetProfileSeconds@Timer@Scaleform@@SANXZ",
+"?Scaleform_Timer_GetProfileTicks@f4m_142122800@@YA_KXZ": "?GetProfileTicks@Timer@Scaleform@@SA_KXZ",
+"?Scaleform_Timer_GetProfileTicks@f4m_142122850@@YA_KXZ": "?GetProfileTicks@Timer@Scaleform@@SA_KXZ",
+"?Scaleform_Timer_GetRawTicks@f4m_142122930@@YA_KXZ": "?GetRawTicks@Timer@Scaleform@@SA_KXZ",
+"?Scaleform_Timer_GetTicksMs@f4m_142122990@@YAXXZ": "?GetTicksMs@Timer@Scaleform@@SAKXZ",
+"?Scaleform_Timer_GetTimerOverride@f4m_1421229a0@@YAPEAXXZ": "?GetTimerOverride@Timer@Scaleform@@SAPEAVTimerOverride@12@XZ",
+"?Scaleform_Timer_SetTimerOverride@f4m_1421229b0@@YAXPEAX@Z": "?SetTimerOverride@Timer@Scaleform@@SAXPEAVTimerOverride@12@@Z",
+"?Scaleform_Timer_initializeTimerSystem@f4m_1421229e0@@YAXXZ": "?initializeTimerSystem@Timer@Scaleform@@CAXXZ",
+"?Scaleform_Timer_shutdownTimerSystem@f4m_1421229f0@@YAXXZ": "?shutdownTimerSystem@Timer@Scaleform@@CAXXZ",
+"?StartTime@f4m_142122800@@3_KA": "StartTime",
+"?TicksToSeconds@Timer@Scaleform@f4m_1421229c0@@SAN_K@Z": "?TicksToSeconds@Timer@Scaleform@@SAN_K@Z",
+"?TimerOverrideInstance@f4m_142122850@@3PEAUCounterTarget_142122930@1@EA": "TimerOverrideInstance",
+"?TimerOverrideInstance@f4m_1421228e0@@3PEAVTimerOverride@Timer@Scaleform@1@EA": "TimerOverrideInstance",
+"?TimerOverrideInstance@f4m_142122930@@3PEAUCounterTarget_142122930@1@EA": "TimerOverrideInstance",
+"?TimerOverrideInstance@f4m_1421229a0@@3PEAXEA": "TimerOverrideInstance",
+"?TimerOverrideInstance@f4m_1421229b0@@3PEAXEA": "TimerOverrideInstance",
+"?imp_GetTickCount64@f4m_142122990@@3P6AXXZEA": "__imp_GetTickCount64",
+"?perfFreq@f4m_142122850@@3_KA": "perfFreq",
+"?perfFreq@f4m_1421228e0@@3_KA": "perfFreq"
+}
+}

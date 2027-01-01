@@ -1,0 +1,115 @@
+#include "f4_common.h"
+#include "MemoryManager.h"
+#include <intrin.h>
+#include <new>
+
+// @f4 0x141c6d0c0
+// NiPSysColliderManager::CreateClone   nipsyscollidermanager.cpp:103
+namespace f4m_141c6d0d0 {
+extern char DAT_1438cc980;      // the memory manager
+extern int DAT_1438cce00;       // its initialization state (2 = ready)
+extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
+
+void MemoryManager_UpdateInitState(void* manager, int* state) throw();
+
+struct ScopedMemoryContext_141c6d0d0
+{
+    explicit ScopedMemoryContext_141c6d0d0(uint32_t context) throw() : saved(etMemContextS) { etMemContextS = context; }
+    ~ScopedMemoryContext_141c6d0d0() throw() { etMemContextS = saved; }
+
+    uint32_t saved;
+};
+
+inline long AtomicDecrement(volatile long* v) { long count = _InterlockedDecrement(v); return count; }
+
+class NiCloningProcess;
+
+class NiRefObject
+{
+public:
+    virtual ~NiRefObject();
+    virtual void DeleteThis();
+
+    volatile long m_uiRefCount;
+};
+
+class NiObject : public NiRefObject
+{
+public:
+    virtual void v2(); virtual void v3(); virtual void v4();
+    virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();
+    virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();
+    virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24();
+    virtual void v25();
+    virtual NiObject* CreateClone(NiCloningProcess& kCloning);
+};
+
+class NiPSysCollider : public NiObject
+{
+};
+
+template <class T>
+class NiPointer
+{
+public:
+    NiPointer() : m_pObject(0) {}
+    NiPointer& operator=(T* pObject)
+    {
+        T* pOld = m_pObject;
+        if (pOld != pObject)
+        {
+            if (pObject)
+                _InterlockedIncrement(&pObject->m_uiRefCount);
+            m_pObject = pObject;
+            if (pOld)
+            {
+                if (AtomicDecrement(&pOld->m_uiRefCount) == 0)
+                    pOld->DeleteThis();
+            }
+        }
+        return *this;
+    }
+    operator T*() const { return m_pObject; }
+    T* operator->() const { return m_pObject; }
+
+    T* m_pObject;
+};
+
+class NiPSysModifier_FUN_141c65180 : public NiObject
+{
+public:
+    NiPSysModifier_FUN_141c65180() throw();
+    void NiPSysModifier_CopyMembers(NiPSysModifier_FUN_141c65180* clone, NiCloningProcess& cloning) throw();   // CopyMembers
+
+    char data[0x30 - 0x10];
+};
+
+class NiPSysColliderManager : public NiPSysModifier_FUN_141c65180
+{
+public:
+    NiPSysColliderManager() throw() { m_spColliders.m_pObject = 0; }
+
+    static void* operator new(size_t size) throw()
+    {
+        if (DAT_1438cce00 != 2)
+            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
+        return ((MemoryManager*)&DAT_1438cc980)->Allocate(size, 0, false);
+    }
+
+    virtual NiObject* CreateClone(NiCloningProcess& kCloning);
+
+    NiPointer<NiPSysCollider> m_spColliders;     // 0x30
+};
+
+// src: PC_PDB_2019 0x141c6d0d0
+NiObject* NiPSysColliderManager::CreateClone(NiCloningProcess& kCloning)
+{
+    ScopedMemoryContext_141c6d0d0 context(0x3e);
+    NiPSysColliderManager* pClone = new NiPSysColliderManager;
+    NiPSysModifier_CopyMembers(pClone, kCloning);
+    if (m_spColliders)
+        pClone->m_spColliders = (NiPSysCollider*)m_spColliders->CreateClone(kCloning);
+    return pClone;
+}
+}   // namespace f4m_141c6d0d0

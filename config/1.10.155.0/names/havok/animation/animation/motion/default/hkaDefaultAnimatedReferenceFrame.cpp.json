@@ -1,0 +1,23 @@
+{
+"1": {
+"?DAT_143828480@f4m_141f9ea30@@3VhkVector4f@@B": "?g_vectorfConstants@@3QBT__m128@@B+0x30",
+"?getReferenceFrame@hkaDefaultAnimatedReferenceFrame@f4m_141f9ea30@@UEBAXMAEAVhkQsTransformf@@@Z": "?getReferenceFrame@hkaDefaultAnimatedReferenceFrame@@UEBAXMAEAVhkQsTransformf@@@Z",
+"?hkMath_hkSse_floatTwo@f4m_141f9ea30@@3VhkVector4f@@B": "?hkSse_floatTwo@hkMath@@3QBHB",
+"?hkaDefaultAnimatedReferenceFrame_getDuration@f4m_141f9f2b0@@YAMPEBURecord_141f9f2b0@1@@Z": "?getDuration@hkaDefaultAnimatedReferenceFrame@@UEBAMXZ",
+"?sampleReferenceFrame@f4m_141f9f480@@YA?AVhkQsTransformf@@MPEBV2@HM@Z": "?sampleReferenceFrame@@YA?AVhkQsTransformf@@MPEBV1@HM@Z"
+},
+"2": {
+"??0hkaDefaultAnimatedReferenceFrame@f4m_141f9e5d0@@QEAA@AEBUMotionExtractionOptions@01@W4hkaReferenceFrameTypeEnum@hkaAnimatedReferenceFrame@1@@Z": "??0hkaDefaultAnimatedReferenceFrame@@QEAA@AEBUMotionExtractionOptions@0@W4hkaReferenceFrameTypeEnum@hkaAnimatedReferenceFrame@@@Z",
+"??_7hkaDefaultAnimatedReferenceFrame@f4m_141f9e5d0@@6B@": "??_7hkaDefaultAnimatedReferenceFrame@@6B@",
+"?hkError_messageWarning@f4m_141f9e5d0@@YAHHPEBD0H@Z": "?messageWarning@hkError@@SAHHPEBD0H@Z",
+"?hkQsTransformf_identityStorage_f@f4m_141f9e5d0@@3VhkQsTransformf@@B": "?hkQsTransformf_identityStorage@@3PAMA",
+"?hkaDefaultAnimatedReferenceFrame_project@f4m_141f9e5d0@@YAXAEBUMotionExtractionOptions@hkaDefaultAnimatedReferenceFrame@1@AEBVhkQsTransformf@@AEBVhkVector4f@@AEAV5@@Z": "?project@hkaDefaultAnimatedReferenceFrame@@SAXAEBUMotionExtractionOptions@1@AEBVhkQsTransformf@@AEBVhkVector4f@@AEAV4@@Z",
+"?sampleReferenceFrame@f4m_141f9e5d0@@YA?AVhkQsTransformf@@MPEBV2@HM@Z": "?sampleReferenceFrame@@YA?AVhkQsTransformf@@MPEBV1@HM@Z"
+},
+"3": {
+"?getDeltaReferenceFrame@hkaDefaultAnimatedReferenceFrame@f4m_141f9eb50@@UEBAXMMHAEAVhkQsTransformf@@MM@Z": "?getDeltaReferenceFrame@hkaDefaultAnimatedReferenceFrame@@UEBAXMMHAEAVhkQsTransformf@@MM@Z"
+},
+"4": {
+"?project@hkaDefaultAnimatedReferenceFrame@f4m_141f9f2c0@@SAXAEBUMotionExtractionOptions@12@AEBVhkQsTransformf@@AEBVhkVector4f@@AEAV5@@Z": "?project@hkaDefaultAnimatedReferenceFrame@@SAXAEBUMotionExtractionOptions@1@AEBVhkQsTransformf@@AEBVhkVector4f@@AEAV4@@Z"
+}
+}

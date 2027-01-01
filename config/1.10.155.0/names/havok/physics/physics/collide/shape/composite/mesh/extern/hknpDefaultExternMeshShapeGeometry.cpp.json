@@ -1,0 +1,10 @@
+{
+"1": {
+"??0hknpDefaultExternMeshShapeGeometry@f4m_141e25ae0@@QEAA@PEBUhknpExternMeshShapeGeometry@1@@Z": "??0hknpDefaultExternMeshShapeGeometry@@QEAA@PEBVhknpExternMeshShapeGeometry@@@Z",
+"??_7hkGeometry@f4m_141e25ae0@@6B@": "??_7hkGeometry@@6B@",
+"??_7hknpDefaultExternMeshShapeGeometry@f4m_141e25ae0@@6B@": "??_7hknpDefaultExternMeshShapeGeometry@@6B@"
+},
+"2": {
+"?hkRefPtr_setAndDontIncrementRefCount@f4m_141e25ce0@@YAXPEAPEAVRefCountedObject@1@PEAV21@@Z": "?setAndDontIncrementRefCount@?$hkRefPtr@UhkGeometry@@@@QEAAXPEAUhkGeometry@@@Z"
+}
+}

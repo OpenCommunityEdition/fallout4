@@ -1,0 +1,52 @@
+{
+"1": {
+"?CollisionCallback@NiOBBNode@f4m_141c07460@@IEAAHAEAVIntersect@NiCollisionGroup@2@@Z": "?CollisionCallback@NiOBBNode@@IEAAHAEAVIntersect@NiCollisionGroup@@@Z",
+"?ComputeBarycenter@NiOBBLeaf@f4m_141c060f0@@SAXAEBVNiPoint3@2@000PEAM@Z": "?ComputeBarycenter@NiOBBLeaf@@KAXAEBVNiPoint3@@000QEAM@Z",
+"?ComputeNormal@NiOBBox@f4m_141c07460@@QEBAXAEBVNiPoint3@2@AEAV32@@Z": "?ComputeNormal@NiOBBox@@QEBAXAEBVNiPoint3@@AEAV2@@Z",
+"?DAT_1438cc980@f4m_141c07570@@3PAEA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
+"?DAT_1438cce00@f4m_141c07570@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
+"?DAT_145c08da4@f4m_141c07460@@3MA": "?ZERO@NiPoint3@@2V1@B+0x4",
+"?DAT_145c08da8@f4m_141c07460@@3MA": "?ZERO@NiPoint3@@2V1@B+0x8",
+"?FaceFaceCollision@NiOBBLeaf@f4m_141c07460@@IEAAHPEAV12@PEAVNiAVObject@2@111AEA_N@Z": "?FaceFaceCollision@NiOBBLeaf@@IEAAHPEAV1@PEAVNiAVObject@@111AEA_N@Z",
+"?FindIntersection@NiOBBLeaf@f4m_141c07050@@KAHQEAPEBVNiPoint3@2@0AEBV32@MAEAMAEAV32@@Z": "?FindIntersection@NiOBBLeaf@@KAHQEAPEBVNiPoint3@@0AEBV2@MAEAMAEAV2@@Z",
+"?FindIntersection@NiOBBLeaf@f4m_141c07460@@KAHPEAV12@0AEAMAEAVNiPoint3@2@@Z": "?FindIntersection@NiOBBLeaf@@KAHPEAV1@0AEAMAEAVNiPoint3@@@Z",
+"?MemoryManager_Deallocate@f4m_141c07570@@YAXPEAX0H@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
+"?MemoryManager_UpdateInitState@f4m_141c07570@@YAXPEAX0@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
+"?NiOBBLeaf_FaceFaceCollision@Node@f4m_141c05ca0@@QEAAHPEAU12@PEAX1PEAUBody@2@21@Z": "?FaceFaceCollision@NiOBBLeaf@@IEAAHPEAV1@PEAVNiAVObject@@111AEA_N@Z",
+"?NiOBBLeaf_FindCollisions@Node@f4m_141c05ca0@@UEAAHPEAU12@PEAX1PEAUBody@2@2HHHH1@Z": "?FindCollisions@NiOBBLeaf@@UEAAHPEAVNiOBBNode@@PEAVNiAVObject@@111HHIIAEA_N@Z",
+"?NiOBBLeaf_IsLeaf@f4m_141c07630@@YA_NPEBVNiOBBLeaf@1@@Z": "?IsLeaf@NiOBBLeaf@@UEAA_NXZ",
+"?NiOBBLeaf_TestCollision@CollisionNode@f4m_141c05b50@@QEAA_NPEAU12@PEAE1IIHH@Z": "?TestCollision@NiOBBLeaf@@UEAA_NPEAVNiOBBNode@@PEAVNiAVObject@@1HHII@Z",
+"?NiOBBLeaf_scalar_deleting_destructor@f4m_141c07570@@YAPEAXPEAXH@Z": "??_ENiOBBLeaf@@UEAAPEAXI@Z",
+"?NiOBBNode_BoxBoxCollision@Node@f4m_141c05ca0@@QEAAHPEAU12@PEAX1PEAUBody@2@21@Z": "?BoxBoxCollision@NiOBBNode@@IEAAHPEAV1@PEAVNiAVObject@@111AEA_N@Z",
+"?NiOBBNode_dtor@f4m_141c07570@@YAXPEAXH@Z": "??1NiOBBNode@@UEAA@XZ",
+"?NiOBBox_TestIntersection@Bounds@f4m_141c05b50@@QEAAHPEAU12@@Z": "?TestIntersection@NiOBBox@@QEAAHAEBV1@@Z",
+"?NiOBBox_TestIntersection@Bounds@f4m_141c05ca0@@QEAAHAEBU12@@Z": "?TestIntersection@NiOBBox@@QEAAHAEBV1@@Z",
+"?NiOBBox_Transform@Bounds@f4m_141c05b50@@QEAAXPEAX@Z": "?Transform@NiOBBox@@QEAAXAEBVNiTransform@@@Z",
+"?NiOBBox_Transform@Bounds@f4m_141c05ca0@@QEAAXAEBUTransform@2@@Z": "?Transform@NiOBBox@@QEAAXAEBVNiTransform@@@Z",
+"?NiPick_Record_SetNormal@f4m_141c07640@@YAXPEAUParameterBlock@1@AEBUComponents@1@@Z": "?SetNormal@Record@NiPick@@QEAAXAEBVNiPoint3@@@Z",
+"?NiPoint3_ZERO@f4m_141c07460@@3MA": "?ZERO@NiPoint3@@2V1@B",
+"?TestEdgeTri@NiOBBLeaf@f4m_141c07050@@KAHAEBVNiPoint3@2@0QEAPEBV32@0M0MAEAMAEAV32@@Z": "?TestEdgeTri@NiOBBLeaf@@KAHAEBVNiPoint3@@0QEAPEBV2@0M0MAEAMAEAV2@@Z"
+},
+"2": {
+"?AddNew@Results@NiPick@f4m_141c05eb0@@QEAAPEAVRecord@23@PEAVNiAVObject@3@@Z": "?AddNew@Results@NiPick@@QEAAPEAVRecord@2@PEAVNiAVObject@@@Z",
+"?FindIntersections@NiOBBLeaf@f4m_141c05eb0@@UEAAHAEBVNiPoint3@2@0AEAVNiPick@2@AEA_NPEAVNiAVObject@2@I@Z": "?FindIntersections@NiOBBLeaf@@UEAAHAEBVNiPoint3@@0AEAVNiPick@@AEA_NPEAVNiAVObject@@I@Z",
+"?IntersectTriangle@NiCollisionUtils@f4m_141c05eb0@@YA_NAEBVNiPoint3@2@0000_NAEAV32@AEAM33@Z": "?IntersectTriangle@NiCollisionUtils@@YA_NAEBVNiPoint3@@0000_NAEAV2@AEAM33@Z",
+"?NiOBBLeaf_TentativeCollision@f4m_141c062f0@@YAHMAEBUSweepPoint@1@M000AEAMAEAU21@12@Z": "?TentativeCollision@NiOBBLeaf@@KAHMAEBVNiPoint3@@M000AEAMAEAV2@12@Z",
+"?Transform@NiOBBox@f4m_141c05eb0@@QEAAXAEBVNiTransform@2@@Z": "?Transform@NiOBBox@@QEAAXAEBVNiTransform@@@Z"
+},
+"3": {
+"??0NiOBBLeaf@f4m_141c05430@@QEAA@PEAVNiOBBRoot@1@PEBGPEBVNiPoint3@@2G@Z": "??0NiOBBLeaf@@QEAA@PEAVNiOBBRoot@@PEBGPEBVNiPoint3@@2G@Z",
+"??0NiOBBNode@f4m_141c05430@@IEAA@XZ": "??0NiOBBNode@@IEAA@XZ",
+"??_7NiOBBLeaf@f4m_141c05430@@6B@": "??_7NiOBBLeaf@@6B@",
+"?Transform@NiOBBox@f4m_141c05430@@QEAAXAEBVNiTransform@@@Z": "?Transform@NiOBBox@@QEAAXAEBVNiTransform@@@Z"
+},
+"4": {
+"?ComputeBarycenter@NiOBBLeaf@f4m_141c06c50@@KAXAEBVNiPoint3@@000QEAM@Z": "?ComputeBarycenter@NiOBBLeaf@@KAXAEBVNiPoint3@@000QEAM@Z",
+"?TentativeCollision@NiOBBLeaf@f4m_141c06c50@@KAHMAEBVNiPoint3@@M000AEAMAEAV3@12@Z": "?TentativeCollision@NiOBBLeaf@@KAHMAEBVNiPoint3@@M000AEAMAEAV2@12@Z",
+"?TestEdgeTri@NiOBBLeaf@f4m_141c06c50@@KAHAEBVNiPoint3@@0QEAPEBV3@0M0MAEAMAEAV3@@Z": "?TestEdgeTri@NiOBBLeaf@@KAHAEBVNiPoint3@@0QEAPEBV2@0M0MAEAMAEAV2@@Z"
+},
+"5": {
+"?FindIntersection@NiOBBLeaf@f4m_141c07210@@KAHPEAV12@0AEAMAEAVNiPoint3@@@Z": "?FindIntersection@NiOBBLeaf@@KAHPEAV1@0AEAMAEAVNiPoint3@@@Z",
+"?FindIntersection@NiOBBLeaf@f4m_141c07210@@KAHQEAPEBVNiPoint3@@0AEBV3@MAEAMAEAV3@@Z": "?FindIntersection@NiOBBLeaf@@KAHQEAPEBVNiPoint3@@0AEBV2@MAEAMAEAV2@@Z"
+}
+}

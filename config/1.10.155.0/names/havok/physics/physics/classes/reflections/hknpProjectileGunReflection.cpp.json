@@ -1,0 +1,25 @@
+{
+"1": {
+"?RegisterProjectileGun@f4m_142b0f3d0@@YAPEAXXZ": "`dynamic initializer for 'hknpProjectileGunTypeInfo''",
+"?cleanupLoadedObjecthknpProjectileGun_f@f4m_141e03260@@YAXPEAUObject@1@@Z": "cleanupLoadedObjecthknpProjectileGun",
+"?finishLoadedObjecthknpProjectileGun_f@f4m_141e03240@@YAXPEAX@Z": "finishLoadedObjecthknpProjectileGun",
+"?getVtablehknpProjectileGun_f@f4m_141e03270@@YAPEAXXZ": "getVtablehknpProjectileGun",
+"?hkClass_ctor@f4m_142b0f360@@YAXPEAXPEBD0I_JH2H0I02HH@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
+"?hknpFirstPersonGunClass@f4m_142b0f360@@3PAEA": "?hknpFirstPersonGunClass@@3VhkClass@@B",
+"?hknpProjectileGunClass_Members@f4m_142b0f360@@3PAEA": "hknpProjectileGunClass_Members",
+"?hknpProjectileGunClass_f@f4m_142b0f360@@3PAEA": "?hknpProjectileGunClass@@3VhkClass@@B",
+"?hknpProjectileGun_Default@f4m_142b0f360@@3PAEA": "hknpProjectileGun_Default",
+"?hknpProjectileGun_ctor@f4m_141e03240@@YAXPEAX@Z": "??0hknpProjectileGun@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
+"?hknpProjectileGun_ctor@f4m_141e03270@@YAXPEAUResult@1@H@Z": "??0hknpProjectileGun@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
+"?init_hknpProjectileGunClass@f4m_142b0f360@@YAXXZ": "`dynamic initializer for 'hknpProjectileGunClass''",
+"DAT_146573a68": "?hknpProjectileGunTypeInfo@@3VhkTypeInfo@@B+0x8",
+"DAT_146573a70": "?hknpProjectileGunTypeInfo@@3VhkTypeInfo@@B+0x10",
+"DAT_146573a78": "?hknpProjectileGunTypeInfo@@3VhkTypeInfo@@B+0x18",
+"DAT_146573a80": "?hknpProjectileGunTypeInfo@@3VhkTypeInfo@@B+0x20",
+"DAT_146573a88": "?hknpProjectileGunTypeInfo@@3VhkTypeInfo@@B+0x28",
+"cleanupLoadedObjecthknpProjectileGun_2": "cleanupLoadedObjecthknpProjectileGun",
+"finishLoadedObjecthknpProjectileGun_2": "finishLoadedObjecthknpProjectileGun",
+"getVtablehknpProjectileGun_f": "getVtablehknpProjectileGun",
+"hknpProjectileGunTypeInfo_f": "?hknpProjectileGunTypeInfo@@3VhkTypeInfo@@B"
+}
+}

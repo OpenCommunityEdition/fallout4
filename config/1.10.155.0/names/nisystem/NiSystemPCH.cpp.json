@@ -1,0 +1,13 @@
+{
+"1": {
+"?DAT_142c67040@f4m_142bfdcf0@@3DA": "??_7error_category@std@@6B@",
+"?DAT_142c67040@f4m_142bfdd00@@3DA": "??_7error_category@std@@6B@",
+"?DAT_142c67040@f4m_142bfdd10@@3DA": "??_7error_category@std@@6B@",
+"?destroy_Generic_object@f4m_142bfdcf0@@YAXXZ": "`dynamic atexit destructor for 'std::_Error_objects<int>::_Generic_object''",
+"?destroy_Iostream_object@f4m_142bfdd00@@YAXXZ": "`dynamic atexit destructor for 'std::_Error_objects<int>::_Iostream_object''",
+"?destroy_System_object@f4m_142bfdd10@@YAXXZ": "`dynamic atexit destructor for 'std::_Error_objects<int>::_System_object''",
+"?std_Error_objects_Generic_object@f4m_142bfdcf0@@3PEAXEA": "?_Generic_object@?$_Error_objects@H@std@@2V_Generic_error_category@2@A",
+"?std_Error_objects_Iostream_object@f4m_142bfdd00@@3PEAXEA": "?_Iostream_object@?$_Error_objects@H@std@@2V_Iostream_error_category@2@A",
+"?std_Error_objects_System_object@f4m_142bfdd10@@3PEAXEA": "?_System_object@?$_Error_objects@H@std@@2V_System_error_category@2@A"
+}
+}

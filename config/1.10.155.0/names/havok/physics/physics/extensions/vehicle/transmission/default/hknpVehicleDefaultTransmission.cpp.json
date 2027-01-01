@@ -1,0 +1,17 @@
+{
+"1": {
+"?DAT_142e948e0@f4m_141f96f00@@3PAEA": "??_7hknpVehicleTransmission@@6B@",
+"?calcTransmission@hknpVehicleDefaultTransmission@f4m_141f96aa0@@UEAAXMPEBVhknpVehicleInstance@2@AEAUTransmissionOutput@hknpVehicleTransmission@2@@Z": "?calcTransmission@hknpVehicleDefaultTransmission@@UEAAXMPEBVhknpVehicleInstance@@AEAUTransmissionOutput@hknpVehicleTransmission@@@Z",
+"?calculatePrimaryTransmissionRatio@hknpVehicleDefaultTransmission@f4m_141f96b70@@SAMMMMM@Z": "?calculatePrimaryTransmissionRatio@hknpVehicleDefaultTransmission@@SAMMMMM@Z",
+"?calculatePrimaryTransmissionRatio@hknpVehicleDefaultTransmission@f4m_141f96bb0@@SAMMMMM@Z": "?calculatePrimaryTransmissionRatio@hknpVehicleDefaultTransmission@@SAMMMMM@Z",
+"?calculatePrimaryTransmissionRatioKPH@hknpVehicleDefaultTransmission@f4m_141f96bb0@@SAMMMMM@Z": "?calculatePrimaryTransmissionRatioKPH@hknpVehicleDefaultTransmission@@SAMMMMM@Z",
+"?hknpVehicleDefaultTransmission_calcIsReversing@f4m_141f96e20@@YAPEAEPEAE0PEAUFlagHolder_141f96e20@1@PEAUSignedHolder_141f96e20@1@@Z": "?calcIsReversing@hknpVehicleDefaultTransmission@@UEBA?AVhkBool@@PEBVhknpVehicleInstance@@AEAUTransmissionOutput@hknpVehicleTransmission@@@Z",
+"?hknpVehicleDefaultTransmission_calcMainTransmittedTorque@f4m_141f96bd0@@YAMPEAUScaledObject_141f96bd0@1@PEAUScaleSource_141f96bd0@1@PEAUFlagHolder_141f96bd0@1@@Z": "?calcMainTransmittedTorque@hknpVehicleDefaultTransmission@@UEBAMPEBVhknpVehicleInstance@@AEAUTransmissionOutput@hknpVehicleTransmission@@@Z",
+"?hknpVehicleDefaultTransmission_getCurrentRatio@f4m_141f96ed0@@YAMPEAUData_141f96ed0@1@PEAXPEAUParam_141f96ed0@1@@Z": "?getCurrentRatio@hknpVehicleDefaultTransmission@@UEBAMPEBVhknpVehicleInstance@@AEAUTransmissionOutput@hknpVehicleTransmission@@@Z",
+"?hknpVehicleTransmission_ctor@f4m_141f96f00@@YAPEAUObject@1@PEAU21@@Z": "??0hknpVehicleTransmission@@IEAA@XZ",
+"?updateCurrentGear@hknpVehicleDefaultTransmission@f4m_141f96e50@@QEAAXMPEBVhknpVehicleInstance@2@AEAUTransmissionOutput@hknpVehicleTransmission@2@@Z": "?updateCurrentGear@hknpVehicleDefaultTransmission@@UEAAXMPEBVhknpVehicleInstance@@AEAUTransmissionOutput@hknpVehicleTransmission@@@Z"
+},
+"2": {
+"?calcTransmissionRPM@hknpVehicleDefaultTransmission@f4m_141f96c10@@UEBAMPEBVhknpVehicleInstance@2@AEAUTransmissionOutput@hknpVehicleTransmission@2@@Z": "?calcTransmissionRPM@hknpVehicleDefaultTransmission@@UEBAMPEBVhknpVehicleInstance@@AEAUTransmissionOutput@hknpVehicleTransmission@@@Z"
+}
+}

@@ -1,0 +1,27 @@
+{
+"1": {
+"?DAT_142dd02f8@f4m_141a89f80@@3PAEA": "??_7hkbBoneWeightArray@@6B@",
+"?DAT_142dd02f8@f4m_141a89fc0@@3PAEA": "??_7hkbBoneWeightArray@@6B@",
+"?DAT_142dd02f8@f4m_141a89fd0@@3PAEA": "??_7hkbBoneWeightArray@@6B@",
+"?DAT_145b0bbc8@f4m_142ae9310@@3PEBDEB": "?hkbBoneWeightArrayTypeInfo@@3VhkTypeInfo@@B+0x8",
+"?DAT_145b0bbd0@f4m_142ae9310@@3PEAXEA": "?hkbBoneWeightArrayTypeInfo@@3VhkTypeInfo@@B+0x10",
+"?DAT_145b0bbd8@f4m_142ae9310@@3PEAXEA": "?hkbBoneWeightArrayTypeInfo@@3VhkTypeInfo@@B+0x18",
+"?DAT_145b0bbe0@f4m_142ae9310@@3PEAXEA": "?hkbBoneWeightArrayTypeInfo@@3VhkTypeInfo@@B+0x20",
+"?DAT_145b0bbe8@f4m_142ae9310@@3_KA": "?hkbBoneWeightArrayTypeInfo@@3VhkTypeInfo@@B+0x28",
+"?cleanupLoadedObjecthkbBoneWeightArray_f@f4m_141a89fb0@@YAXPEAUObject@1@@Z": "cleanupLoadedObjecthkbBoneWeightArray",
+"?cleanupLoadedObjecthkbBoneWeightArray_f@f4m_142ae9310@@YAXPEAX@Z": "cleanupLoadedObjecthkbBoneWeightArray",
+"?finishLoadedObjecthkbBoneWeightArray_f@f4m_141a89f80@@YAXPEA_K@Z": "finishLoadedObjecthkbBoneWeightArray",
+"?finishLoadedObjecthkbBoneWeightArray_f@f4m_142ae9310@@YAXPEAX@Z": "finishLoadedObjecthkbBoneWeightArray",
+"?getVtablehkbBoneWeightArray_f@f4m_141a89fc0@@YAPEAXXZ": "getVtablehkbBoneWeightArray",
+"?getVtablehkbBoneWeightArray_f@f4m_142ae9310@@YAPEAXXZ": "getVtablehkbBoneWeightArray",
+"?hkClassInit_hkbBoneWeightArray@f4m_142ae92a0@@YAXXZ": "`dynamic initializer for 'hkbBoneWeightArrayClass''",
+"?hkClass_ctor@f4m_142ae92a0@@YAXPEAVhkClass@1@PEBDPEBV21@HPEBQEBV21@HPEBVhkClassEnum@1@HPEBVhkClassMember@1@HPEBXPEBVhkCustomAttributes@1@II@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
+"?hkbBindableClass@f4m_142ae92a0@@3VhkClass@1@B": "?hkbBindableClass@@3VhkClass@@B",
+"?hkbBoneWeightArrayClass_Members@f4m_142ae92a0@@3QBVhkClassMember@1@B": "hkbBoneWeightArrayClass_Members",
+"?hkbBoneWeightArrayClass_f@f4m_142ae92a0@@3VhkClass@1@A": "?hkbBoneWeightArrayClass@@3VhkClass@@B",
+"?hkbBoneWeightArrayTypeInfo_f@f4m_142ae9310@@3PEBDEB": "?hkbBoneWeightArrayTypeInfo@@3VhkTypeInfo@@B",
+"?hkbBoneWeightArray_ctor@f4m_141a89fd0@@YAPEAUObject@1@PEAU21@@Z": "??0hkbBoneWeightArray@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
+"?hkbBoneWeightArray_op_new@f4m_141a89ff0@@YAPEAX_KPEAX@Z": "??2hkbBoneWeightArray@@SAPEAX_KPEAX@Z",
+"?init_hkbBoneWeightArrayTypeInfo@f4m_142ae9310@@YAXXZ": "`dynamic initializer for 'hkbBoneWeightArrayTypeInfo''"
+}
+}

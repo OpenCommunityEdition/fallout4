@@ -1,0 +1,34 @@
+{
+"1": {
+"??0hkDisplayCone@f4m_141aa98c0@@QEAA@XZ": "??0hkDisplayCone@@QEAA@XZ",
+"??_7hkGeometry@f4m_141aa9980@@6B@": "??_7hkGeometry@@6B@",
+"?DAT_142dd50d8@f4m_141aa98c0@@3PADA": "??_7hkDisplayGeometry@@6B@",
+"?DAT_142e065d8@f4m_141aa98c0@@3PADA": "??_7hkDisplayCone@@6B@",
+"?DAT_143828620@f4m_141aa98c0@@3T__m128@@A": "?g_vectorfConstants@@3QBT__m128@@B+0x1d0",
+"?DAT_143828630@f4m_141aa98c0@@3T__m128@@A": "?g_vectorfConstants@@3QBT__m128@@B+0x1e0",
+"?DAT_143828640@f4m_141aa98c0@@3T__m128@@A": "?g_vectorfConstants@@3QBT__m128@@B+0x1f0",
+"?buildGeometry@hkDisplayCone@f4m_141aa9980@@QEAAXXZ": "?buildGeometry@hkDisplayCone@@UEAAXXZ",
+"?generateConeVertices@hkDisplayCone@f4m_141aa9980@@IEAAXAEAV?$hkArray@VhkVector4f@@UhkContainerHeapAllocator@@@@@Z": "?generateConeVertices@hkDisplayCone@@IEAAXAEAV?$hkArray@VhkVector4f@@UhkContainerHeapAllocator@@@@@Z",
+"?getAxis@hkDisplayCone@f4m_141aa9ca0@@QEAA?AVhkVector4f@2@XZ": "?getAxis@hkDisplayCone@@QEAA?AVhkVector4f@@XZ",
+"?getPosition@hkDisplayCone@f4m_141aa9c80@@QEAA?AVhkVector4f@2@XZ": "?getPosition@hkDisplayCone@@QEAA?AVhkVector4f@@XZ",
+"?hkDisplayCone_getAngle@f4m_141aa9cd0@@YAMPEAUObject@1@@Z": "?getAngle@hkDisplayCone@@QEAAMXZ",
+"?hkDisplayCone_getHeight@f4m_141aa9cc0@@YAMPEAUObject@1@@Z": "?getHeight@hkDisplayCone@@QEAAMXZ",
+"?hkDisplayCone_getNumSegments@f4m_141aa9ce0@@YAHPEBURecord_141aa9ce0@1@@Z": "?getNumSegments@hkDisplayCone@@QEAAHXZ",
+"?hkDisplayCone_op_delete@f4m_141aa9ef0@@YAXPEAUGameObject@1@_K@Z": "??3hkDisplayCone@@SAXPEAX_K@Z",
+"?hkDisplayCone_setParameters@f4m_141aa9940@@YAXPEAUhkDisplayCone@1@MMHAEBUhkVector4f@1@1@Z": "?setParameters@hkDisplayCone@@QEAAXMMHAEBVhkVector4f@@0@Z",
+"?hkMemoryRouter_s_memoryRouter@f4m_141aa9ef0@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
+"?target_141aa9f40@f4m_141aa9f40@@YAPEAUhkObj@1@PEAU21@I@Z": "??_EhkDisplayCone@@UEAAPEAXI@Z",
+"hkDisplayGeometry_dtor": "??1hkDisplayGeometry@@UEAA@XZ",
+"hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A"
+},
+"2": {
+"??0hkDisplayCone@f4m_141aa9820@@QEAA@MMHAEBVhkVector4f@@0@Z": "??0hkDisplayCone@@QEAA@MMHAEBVhkVector4f@@0@Z",
+"??_7hkDisplayCone@f4m_141aa9820@@6B@": "??_7hkDisplayCone@@6B@",
+"??_7hkDisplayGeometry@f4m_141aa9820@@6B@": "??_7hkDisplayGeometry@@6B@",
+"?generateConeVertices@hkDisplayCone@f4m_141aa9cf0@@IEAAXAEAV?$hkArray@VhkVector4f@@UhkContainerHeapAllocator@@@@@Z": "?generateConeVertices@hkDisplayCone@@IEAAXAEAV?$hkArray@VhkVector4f@@UhkContainerHeapAllocator@@@@@Z"
+},
+"3": {
+"?generateConeVertices@hkDisplayCone@f4m_141aa9b10@@IEAAXAEAV?$hkArray@VhkVector4f@@UhkContainerHeapAllocator@@@@@Z": "?generateConeVertices@hkDisplayCone@@IEAAXAEAV?$hkArray@VhkVector4f@@UhkContainerHeapAllocator@@@@@Z",
+"?getWireframeGeometry@hkDisplayCone@f4m_141aa9b10@@QEAAXAEAV?$hkArrayBase@VhkVector4f@@@@AEAVhkMemoryAllocator@@@Z": "?getWireframeGeometry@hkDisplayCone@@UEAAXAEAV?$hkArrayBase@VhkVector4f@@@@AEAVhkMemoryAllocator@@@Z"
+}
+}

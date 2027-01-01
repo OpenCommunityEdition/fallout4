@@ -1,0 +1,77 @@
+// @f4 0x14051e460
+// Script::RefreshINIFunction   tesscriptfunctions_console.cpp:9873
+#include "Setting.h"
+
+struct SCRIPT_PARAMETER;
+class TESObjectREFR;
+class ScriptLocals;
+class ConsoleLog {
+public:
+    void PrintLine(const char* apFormat, ...);
+};
+
+extern const char* pAppININame;
+extern const char* pAppCustomININame;
+extern const char* pAppPrefININame;
+extern char BSUtilities_pPersonalPath[];
+extern const char DAT_142c52d90[];
+extern ConsoleLog* DAT_1458e0ae0;
+
+template <class Collection>
+struct INISettingAccess : SettingT<Collection> {
+    static Collection* GetCollection() {
+        SettingT<Collection>::InitCollection();
+        return SettingT<Collection>::pCollection;
+    }
+};
+
+struct MemoryContext {
+    uint32_t previous;
+    explicit MemoryContext(uint32_t value) : previous(etMemContextS) { etMemContextS = value; }
+    ~MemoryContext() { etMemContextS = previous; }
+};
+
+template <class T>
+inline bool SettingCollection<T>::ReadSettingsFromFile(const char* file) {
+    MemoryContext context(99);
+    if (!file)
+        pSettingFile[0] = 0;
+    else if (file != pSettingFile)
+        strcpy_s(pSettingFile, sizeof(pSettingFile), file);
+    bool success = Open(false);
+    if (success) {
+        ReadSettings();
+        Close();
+    }
+    return success;
+}
+
+class Script {
+public:
+    static bool RefreshINIFunction(const SCRIPT_PARAMETER*, const char*, TESObjectREFR*, TESObjectREFR*,
+                                   Script*, ScriptLocals*, float&, unsigned&);
+};
+
+// src: PC_PDB_2019 0x14051e470
+bool Script::RefreshINIFunction(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams,
+    TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals,
+    float& afReturnValue, unsigned& auiOffset) {
+    char piniPath[260];
+    if (pAppININame) {
+        strcpy_s(piniPath, sizeof(piniPath), BSUtilities_pPersonalPath);
+        strcat_s(piniPath, sizeof(piniPath), pAppININame);
+        INISettingAccess<INISettingCollection>::GetCollection()->ReadSettingsFromFile(piniPath);
+    }
+    if (pAppCustomININame) {
+        strcpy_s(piniPath, sizeof(piniPath), BSUtilities_pPersonalPath);
+        strcat_s(piniPath, sizeof(piniPath), pAppCustomININame);
+        INISettingAccess<INISettingCollection>::GetCollection()->ReadSettingsFromFile(piniPath);
+    }
+    if (pAppPrefININame) {
+        strcpy_s(piniPath, sizeof(piniPath), BSUtilities_pPersonalPath);
+        strcat_s(piniPath, sizeof(piniPath), pAppPrefININame);
+        INISettingAccess<INIPrefSettingCollection>::GetCollection()->ReadSettingsFromFile(piniPath);
+    }
+    DAT_1458e0ae0->PrintLine("The in-game settings have been refreshed from the %s file.", pAppININame ? pAppININame : DAT_142c52d90);
+    return true;
+}

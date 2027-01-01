@@ -1,0 +1,29 @@
+{
+"1": {
+"?BSCombinedNode_UpdateDownwardPass@f4m_1428a2500@@YAPEAXPEAX00@Z": "?UpdateDownwardPass@BSCombinedNode@@UEAAXAEAVNiUpdateData@@I@Z",
+"?BSCombinedNode_UpdateRigidDownwardPass@f4m_1428a2540@@YAPEAXPEAX00@Z": "?UpdateRigidDownwardPass@BSCombinedNode@@UEAAXAEAVNiUpdateData@@I@Z",
+"?BSCombinedNode_UpdateSelectedDownwardPass@f4m_1428a2520@@YAPEAXPEAX00@Z": "?UpdateSelectedDownwardPass@BSCombinedNode@@UEAAXAEAVNiUpdateData@@I@Z",
+"?BSCombinedNode_ctor@f4m_1428a24b0@@YAPEAUObject@1@PEAU21@@Z": "??0BSCombinedNode@@QEAA@XZ",
+"?BSVisit_TraverseScenegraphGeometries@f4m_1428a2500@@YAPEAXPEAXPEAUScratch_1428a2500@1@0@Z": "??$TraverseScenegraphGeometries@V<lambda_92e4693626099b75350a1a4e27dbc911>@@@BSVisit@@YA?AW4BSVisitControl@0@PEAVNiAVObject@@AEAV<lambda_92e4693626099b75350a1a4e27dbc911>@@@Z",
+"?BSVisit_TraverseScenegraphGeometries_2@f4m_1428a2520@@YAPEAXPEAXPEAUScratch_1428a2500@1@0@Z": "??$TraverseScenegraphGeometries@V<lambda_47e356581107be0853a480eaee2dbbd5>@@@BSVisit@@YA?AW4BSVisitControl@0@PEAVNiAVObject@@AEAV<lambda_47e356581107be0853a480eaee2dbbd5>@@@Z",
+"?BSVisit_TraverseScenegraphGeometries_3@f4m_1428a2540@@YAPEAXPEAXPEAUScratch_1428a2500@1@0@Z": "??$TraverseScenegraphGeometries@V<lambda_aa06b2d00b476c8c818b804b7f9cb66b>@@@BSVisit@@YA?AW4BSVisitControl@0@PEAVNiAVObject@@AEAV<lambda_aa06b2d00b476c8c818b804b7f9cb66b>@@@Z",
+"?DAT_14309ae98@f4m_1428a24b0@@3PAPEAXA": "??_7BSCombinedNode@@6B@",
+"?DAT_14309ae98@f4m_1428a2890@@3QBQEBXB": "??_7BSCombinedNode@@6B@",
+"?DAT_1438cc980@f4m_1428a2890@@3PAEA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
+"?DAT_1438cce00@f4m_1428a2890@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
+"?DeleteBSCombinedNode@f4m_1428a2890@@YAPEAXPEAXI@Z": "??_EBSCombinedNode@@UEAAPEAXI@Z",
+"?MemoryManager_Deallocate@f4m_1428a2890@@YAXPEAX0_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
+"?MemoryManager_UpdateInitState@f4m_1428a2890@@YAXPEAXPEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
+"?NiNode_ctor@f4m_1428a24b0@@YAXPEAUObject@1@I@Z": "??0NiNode@@QEAA@I@Z",
+"?NiNode_dtor@f4m_1428a2890@@YAXPEAX@Z": "??1NiNode@@UEAA@XZ",
+"?Traverse_1428a2650@f4m_1428a2650@@YAIPEAUNiAVObject_1428a2650@1@AEAUFunctor_1428a2650@1@@Z": "??$TraverseScenegraphGeometries@V<lambda_47e356581107be0853a480eaee2dbbd5>@@@BSVisit@@YA?AW4BSVisitControl@0@PEAVNiAVObject@@AEAV<lambda_47e356581107be0853a480eaee2dbbd5>@@@Z",
+"?Traverse_1428a2710@f4m_1428a2710@@YAIPEAUNiAVObject_1428a2710@1@AEAUFunctor_1428a2710@1@@Z": "??$TraverseScenegraphGeometries@V<lambda_92e4693626099b75350a1a4e27dbc911>@@@BSVisit@@YA?AW4BSVisitControl@0@PEAVNiAVObject@@AEAV<lambda_92e4693626099b75350a1a4e27dbc911>@@@Z",
+"?Traverse_1428a27d0@f4m_1428a27d0@@YAIPEAUNiAVObject_1428a27d0@1@AEAUFunctor_1428a27d0@1@@Z": "??$TraverseScenegraphGeometries@V<lambda_aa06b2d00b476c8c818b804b7f9cb66b>@@@BSVisit@@YA?AW4BSVisitControl@0@PEAVNiAVObject@@AEAV<lambda_aa06b2d00b476c8c818b804b7f9cb66b>@@@Z",
+"?lambda_47e35658@f4m_1428a25d0@@YAIPEAX@Z": "<lambda_47e356581107be0853a480eaee2dbbd5>::<helper_func_cdecl>",
+"?lambda_47e35658_op_call@f4m_1428a25b0@@YAIPEAXPEAVObject_1428a2560@1@@Z": "<lambda_47e356581107be0853a480eaee2dbbd5>::operator()",
+"?lambda_92e46936@f4m_1428a2580@@YAIPEAVObject_1428a2580@1@@Z": "<lambda_92e4693626099b75350a1a4e27dbc911>::<helper_func_cdecl>",
+"?lambda_92e46936_op_call@f4m_1428a2560@@YAIPEAXPEAVObject_1428a2560@1@@Z": "<lambda_92e4693626099b75350a1a4e27dbc911>::operator()",
+"?lambda_aa06b2d0@f4m_1428a2620@@YAIPEAVObject_1428a2580@1@@Z": "<lambda_aa06b2d00b476c8c818b804b7f9cb66b>::<helper_func_cdecl>",
+"?lambda_aa06b2d0_op_call@f4m_1428a2600@@YAIPEAXPEAVObject_1428a2560@1@@Z": "<lambda_aa06b2d00b476c8c818b804b7f9cb66b>::operator()"
+}
+}

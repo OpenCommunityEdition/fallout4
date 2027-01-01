@@ -1,0 +1,53 @@
+{
+"1": {
+"?DAT_142f1a740@f4m_142420650@@3PEAXEA": "??_7ImageFileHandler@Render@Scaleform@@6B@",
+"?DAT_142f1a740@f4m_1424206d0@@3PAPEAXA": "??_7ImageFileHandler@Render@Scaleform@@6B@",
+"?DAT_142f1a740@f4m_142c01ba0@@3DA": "??_7ImageFileHandler@Render@Scaleform@@6B@",
+"?DAT_142f1a8f0@f4m_142420550@@3EA": "??_7DDSFileImageSource@DDS@Render@Scaleform@@6B@",
+"?DDS_DDSDescr_CalcShifts@f4m_142420750@@YAXPEAUBitWidths_142420750@1@@Z": "?CalcShifts@DDSDescr@DDS@Render@Scaleform@@QEAAXXZ",
+"?DDS_DDSFileImageSource_GetMipmapCount@f4m_142420af0@@YAHPEBURecord_142420af0@1@@Z": "?GetMipmapCount@DDSFileImageSource@DDS@Render@Scaleform@@UEBAIXZ",
+"?DDS_DDSFileImageSource_ctor@f4m_142420550@@YAPEAUState_142420550@1@PEAU21@PEAX1@Z": "??0DDSFileImageSource@DDS@Render@Scaleform@@QEAA@PEAVFile@3@W4ImageFormat@23@@Z",
+"?DDS_DDSFileImageSource_ctor@f4m_142420f90@@YAPEAVDDSFileImageSource@DDS@Render@Scaleform@1@PEAXPEAVFile@51@W4ImageFormat@451@@Z": "??0DDSFileImageSource@DDS@Render@Scaleform@@QEAA@PEAVFile@3@W4ImageFormat@23@@Z",
+"?DDS_FileReader_GetFormat@f4m_142420ae0@@YAHXZ": "?GetFormat@FileReader@DDS@Render@Scaleform@@UEBA?AW4ImageFileFormat@34@XZ",
+"?DDS_FileReader_Instance@f4m_142c01ba0@@3PEAXEA": "?Instance@FileReader@DDS@Render@Scaleform@@2V1234@A",
+"?DDS_FileReader_scalar_deleting_destructor@f4m_1424206d0@@YAPEAPEAXPEAPEAXI@Z": "??_EFileReader@DDS@Render@Scaleform@@UEAAPEAXI@Z",
+"?FreeDefaultAlignedAllocation@f4m_1424206d0@@YAXPEAX@Z": "??3@YAXPEAX@Z",
+"?Image_ParseDDSHeader@DDS@Render@Scaleform@f4m_142420b00@@YA_NPEAUImageInfo@1234@PEBIPEAPEBX@Z": "Scaleform::Render::DDS::Image_ParseDDSHeader",
+"?ReadHeader@DDSFileImageSource@DDS@Render@Scaleform@f4m_142420f90@@QEAA_NXZ": "?ReadHeader@DDSFileImageSource@DDS@Render@Scaleform@@QEAA_NXZ",
+"?ReadImageSource@FileReader@DDS@Render@Scaleform@f4m_142420f90@@UEBAPEAVImageSource@345@PEAVFile@45@AEBUImageCreateArgs@345@@Z": "?ReadImageSource@FileReader@DDS@Render@Scaleform@@UEBAPEAVImageSource@34@PEAVFile@4@AEBUImageCreateArgs@34@@Z",
+"?Render_DDS_ProcessUDDSData@f4m_142420d20@@YA_NPEAE_KIPEBUShifts_142420d20@1@@Z": "Scaleform::Render::DDS::ProcessUDDSData",
+"?Render_FileHeaderReaderImpl_ctor@SharedInitTarget@f4m_1424204e0@@QEAAXPEAX000E@Z": "??0FileHeaderReaderImpl@Render@Scaleform@@QEAA@PEAVFile@2@PEAE_K1E@Z",
+"?Render_FileHeaderReader_ctor@SharedInitTarget@f4m_1424204e0@@QEAAPEAU12@PEAX00@Z": "??0?$FileHeaderReader@$03@Render@Scaleform@@QEAA@PEAVFile@2@PEAE_K@Z",
+"?Render_FileImageSource_ctor@f4m_142420550@@YAXPEAUState_142420550@1@PEAX1I@Z": "??0FileImageSource@Render@Scaleform@@QEAA@PEAVFile@2@W4ImageFormat@12@_K@Z",
+"?Render_ImageFileReader_Mixin_scalar_deleting_destructor@f4m_142420650@@YAPEAUUnkObject@1@PEAU21@E@Z": "??_E?$ImageFileReader_Mixin@VFileReader@DDS@Render@Scaleform@@VImageFileReader@34@@Render@Scaleform@@UEAAPEAXI@Z",
+"?Scaleform_Memory_pGlobalHeap@f4m_142420f90@@3PEAVMemoryHeap@Scaleform@1@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",
+"?atexit_f@f4m_142b37e10@@YAXP6AXXZ@Z": "atexit",
+"?destroy_Instance@f4m_142b37e10@@YAXXZ": "`dynamic atexit destructor for 'Scaleform::Render::DDS::FileReader::Instance''",
+"?destroy_Instance@f4m_142c01ba0@@YAXXZ": "`dynamic atexit destructor for 'Scaleform::Render::DDS::FileReader::Instance''",
+"?init_Instance@f4m_142b37e10@@YAXXZ": "`dynamic initializer for 'Scaleform::Render::DDS::FileReader::Instance''",
+"?op_delete@f4m_142420650@@YAXPEAX@Z": "??3@YAXPEAX@Z",
+"DAT_142f1a8f0": "??_7DDSFileImageSource@DDS@Render@Scaleform@@6B@",
+"DDS_DDSFileImageSource_scalar_deleting_destructor": "??_EDDSFileImageSource@DDS@Render@Scaleform@@UEAAPEAXI@Z",
+"Render_FileImageSource_dtor": "??1FileImageSource@Render@Scaleform@@UEAA@XZ",
+"Scaleform_Memory_pGlobalHeap": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA"
+},
+"2": {
+"??0FileHeaderReaderImpl@Render@Scaleform@f4m_142420c90@@QEAA@PEAVFile@23@PEAE_K1E@Z": "??0FileHeaderReaderImpl@Render@Scaleform@@QEAA@PEAVFile@2@PEAE_K1E@Z",
+"?MatchFormat@FileReader@DDS@Render@Scaleform@f4m_142420c90@@UEBA_NPEAVFile@45@PEAE_K@Z": "?MatchFormat@FileReader@DDS@Render@Scaleform@@UEBA_NPEAVFile@4@PEAE_K@Z",
+"?ReadHeader@DDSFileImageSource@DDS@Render@Scaleform@f4m_142420e80@@QEAA_NXZ": "?ReadHeader@DDSFileImageSource@DDS@Render@Scaleform@@QEAA_NXZ",
+"DDS_DDSDescr_CalcShifts": "?CalcShifts@DDSDescr@DDS@Render@Scaleform@@QEAAXXZ",
+"Render_DDS_Image_ParseDDSHeader": "Scaleform::Render::DDS::Image_ParseDDSHeader"
+},
+"3": {
+"??0ImageScanlineBufferImpl@Render@Scaleform@f4m_142420890@@QEAA@W4ImageFormat@123@I0PEAE_K@Z": "??0ImageScanlineBufferImpl@Render@Scaleform@@QEAA@W4ImageFormat@12@I0PEAE_K@Z",
+"??1ImageScanlineBufferImpl@Render@Scaleform@f4m_142420890@@QEAA@XZ": "??1ImageScanlineBufferImpl@Render@Scaleform@@QEAA@XZ",
+"?ConvertReadBuffer@ImageScanlineBufferImpl@Render@Scaleform@f4m_142420890@@QEAAXPEAEPEAVPalette@234@P6AX0PEBE_K1PEAX@Z4@Z": "?ConvertReadBuffer@ImageScanlineBufferImpl@Render@Scaleform@@QEAAXPEAEPEAVPalette@23@P6AX0PEBE_K1PEAX@Z4@Z",
+"?Decode@DDSFileImageSource@DDS@Render@Scaleform@f4m_142420890@@UEBA_NPEAVImageData@345@P6AXPEAEPEBE_KPEAVPalette@345@PEAX@Z5@Z": "?Decode@DDSFileImageSource@DDS@Render@Scaleform@@UEBA_NPEAVImageData@34@P6AXPEAEPEBE_KPEAVPalette@34@PEAX@Z5@Z",
+"?GetFormatPlaneCount@ImageData@Render@Scaleform@f4m_142420890@@SAIW4ImageFormat@234@@Z": "?GetFormatPlaneCount@ImageData@Render@Scaleform@@SAIW4ImageFormat@23@@Z",
+"?GetFormatScanlineCount@ImageData@Render@Scaleform@f4m_142420890@@SA_KW4ImageFormat@234@KI@Z": "?GetFormatScanlineCount@ImageData@Render@Scaleform@@SA_KW4ImageFormat@23@KI@Z",
+"?GetMipLevel@ImagePlane@Render@Scaleform@f4m_142420890@@QEBAXW4ImageFormat@234@IPEAU1234@I@Z": "?GetMipLevel@ImagePlane@Render@Scaleform@@QEBAXW4ImageFormat@23@IPEAU123@I@Z",
+"?GetPlane@ImageData@Render@Scaleform@f4m_142420890@@QEBAXIPEAUImagePlane@234@@Z": "?GetPlane@ImageData@Render@Scaleform@@QEBAXIPEAUImagePlane@23@@Z",
+"?Render_DDS_ProcessUDDSData@DDS@Render@Scaleform@f4m_142420890@@YA_NPEAE_KW4ImageFormat@234@AEBUDDSDescr@1234@@Z": "Scaleform::Render::DDS::ProcessUDDSData",
+"?seekFileToDecodeStart@FileImageSource@Render@Scaleform@f4m_142420890@@IEBA_NXZ": "?seekFileToDecodeStart@FileImageSource@Render@Scaleform@@IEBA_NXZ"
+}
+}

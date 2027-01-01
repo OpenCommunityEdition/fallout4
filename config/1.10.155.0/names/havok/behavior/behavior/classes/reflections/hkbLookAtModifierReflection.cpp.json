@@ -1,0 +1,27 @@
+{
+"1": {
+"?DAT_142ddc1c0@f4m_142afd8c0@@3PADA": "??_C@_0BC@KIMNDIAA@hkbLookAtModifier?$AA@",
+"?DAT_142e58460@f4m_142afd8c0@@3PADA": "??_C@_0BD@OELIMIGO@?$CBhkbLookAtModifier?$AA@",
+"?DAT_146568078@f4m_142afd8c0@@3PEBXEB": "?hkbLookAtModifierTypeInfo@@3VhkTypeInfo@@B+0x8",
+"?DAT_146568080@f4m_142afd8c0@@3P6AXXZEA": "?hkbLookAtModifierTypeInfo@@3VhkTypeInfo@@B+0x10",
+"?DAT_146568088@f4m_142afd8c0@@3P6AXXZEA": "?hkbLookAtModifierTypeInfo@@3VhkTypeInfo@@B+0x18",
+"?DAT_146568090@f4m_142afd8c0@@3PEAXEA": "?hkbLookAtModifierTypeInfo@@3VhkTypeInfo@@B+0x20",
+"?DAT_146568098@f4m_142afd8c0@@3_KA": "?hkbLookAtModifierTypeInfo@@3VhkTypeInfo@@B+0x28",
+"?cleanupLoadedObjecthkbLookAtModifier_f@f4m_141de5170@@YAXPEAUObject@1@@Z": "cleanupLoadedObjecthkbLookAtModifier",
+"?cleanupLoadedObjecthkbLookAtModifier_f@f4m_142afd8c0@@YAXXZ": "cleanupLoadedObjecthkbLookAtModifier",
+"?finishLoadedObjecthkbLookAtModifier_f@f4m_141de5150@@YAXPEAX@Z": "finishLoadedObjecthkbLookAtModifier",
+"?finishLoadedObjecthkbLookAtModifier_f@f4m_142afd8c0@@YAXXZ": "finishLoadedObjecthkbLookAtModifier",
+"?getVtablehkbLookAtModifier_f@f4m_141de5180@@YAPEAXXZ": "getVtablehkbLookAtModifier",
+"?getVtablehkbLookAtModifier_f@f4m_142afd8c0@@YAPEAXXZ": "getVtablehkbLookAtModifier",
+"?hkClass_ctor@f4m_142afd850@@YAXPEAXPEBD0I_JH2H0I12HI@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
+"?hkbLookAtModifierClass_f@f4m_142afd850@@3PAEA": "?hkbLookAtModifierClass@@3VhkClass@@B",
+"?hkbLookAtModifierTypeInfo_f@f4m_142afd8c0@@3PEBXEB": "?hkbLookAtModifierTypeInfo@@3VhkTypeInfo@@B",
+"?hkbLookAtModifier_Default@f4m_142afd850@@3QBDB": "hkbLookAtModifier_Default",
+"?hkbLookAtModifier_Members@f4m_142afd850@@3PAEA": "?Members@hkbLookAtModifier@@2QBUhkInternalClassMember@@B",
+"?hkbLookAtModifier_ctor@f4m_141de5150@@YAXPEAX@Z": "??0hkbLookAtModifier@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
+"?hkbLookAtModifier_ctor@f4m_141de5180@@YAXPEAXH@Z": "??0hkbLookAtModifier@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
+"?hkbModifierClass@f4m_142afd850@@3PAEA": "?hkbModifierClass@@3VhkClass@@B",
+"?init_hkbLookAtModifierClass@f4m_142afd850@@YAXXZ": "`dynamic initializer for 'hkbLookAtModifierClass''",
+"?init_hkbLookAtModifierTypeInfo@f4m_142afd8c0@@YAXXZ": "`dynamic initializer for 'hkbLookAtModifierTypeInfo''"
+}
+}

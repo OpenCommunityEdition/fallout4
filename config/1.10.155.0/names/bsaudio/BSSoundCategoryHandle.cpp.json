@@ -1,0 +1,28 @@
+{
+"1": {
+"?BSAudioManager_CategoryFade@ObjectManager@f4m_141aee2b0@@QEAAXPEAUManagedObject@2@IGG@Z": "?CategoryFade@BSAudioManager@@QEAAXPEBVBSISoundCategory@@W4FadeType@BSISoundCategoryUtils@@GG@Z",
+"?BSAudioManager_CategoryFade@f4m_141aee0f0@@YAXPEAUAudioManager@1@PEAUPlayingSound@1@W4SoundAction@1@GG@Z": "?CategoryFade@BSAudioManager@@QEAAXPEBVBSISoundCategory@@W4FadeType@BSISoundCategoryUtils@@GG@Z",
+"?BSAudioManager_CategoryFade@f4m_141aee160@@YAXPEAX0IGG@Z": "?CategoryFade@BSAudioManager@@QEAAXPEBVBSISoundCategory@@W4FadeType@BSISoundCategoryUtils@@GG@Z",
+"?BSAudioManager_CategoryFade@f4m_141aee1d0@@YAXPEAUSoundManager@1@PEAUSoundSource@1@IGG@Z": "?CategoryFade@BSAudioManager@@QEAAXPEBVBSISoundCategory@@W4FadeType@BSISoundCategoryUtils@@GG@Z",
+"?BSAudioManager_CategoryFade@f4m_141aee240@@YAXPEAX0IGG@Z": "?CategoryFade@BSAudioManager@@QEAAXPEBVBSISoundCategory@@W4FadeType@BSISoundCategoryUtils@@GG@Z",
+"?BSAudioManager_ComposeMessage@f4m_141aee320@@YAXPEAXI00000@Z": "?ComposeMessage@BSAudioManager@@QEAAXW4SOUND_MSG@@I_JPEAXPEAVNiAVObject@@AEBVNiPoint3@@@Z",
+"?BSAudioManager_ComposeMessage@f4m_141aee370@@YAXPEAXHHHPEAVBSISoundCategory@1@00@Z": "?ComposeMessage@BSAudioManager@@QEAAXW4SOUND_MSG@@I_JPEAXPEAVNiAVObject@@AEBVNiPoint3@@@Z",
+"?BSAudioManager_QInstance@f4m_141aee0f0@@YAPEAUAudioManager@1@XZ": "?QInstance@BSAudioManager@@SAAEAV1@XZ",
+"?BSAudioManager_QInstance@f4m_141aee160@@YAPEAXXZ": "?QInstance@BSAudioManager@@SAAEAV1@XZ",
+"?BSAudioManager_QInstance@f4m_141aee1d0@@YAPEAUSoundManager@1@XZ": "?QInstance@BSAudioManager@@SAAEAV1@XZ",
+"?BSAudioManager_QInstance@f4m_141aee240@@YAPEAXXZ": "?QInstance@BSAudioManager@@SAAEAV1@XZ",
+"?BSAudioManager_QInstance@f4m_141aee2b0@@YAPEAUObjectManager@1@XZ": "?QInstance@BSAudioManager@@SAAEAV1@XZ",
+"?BSAudioManager_QInstance@f4m_141aee320@@YAPEAXXZ": "?QInstance@BSAudioManager@@SAAEAV1@XZ",
+"?BSAudioManager_QInstance@f4m_141aee370@@YAPEAXXZ": "?QInstance@BSAudioManager@@SAAEAV1@XZ",
+"?BSSoundCategoryHandle_FadeTo@ManagedObjectRef@f4m_141aee2b0@@QEAAX_NGG@Z": "?FadeTo@BSSoundCategoryHandle@@QEAAX_NGG@Z",
+"?BSSoundCategoryHandle_Mute@SoundHandle@f4m_141aee1d0@@QEAAX_NG@Z": "?Mute@BSSoundCategoryHandle@@QEAAX_NG@Z",
+"?BSSoundCategoryHandle_Pause@SoundHandle@f4m_141aee0f0@@QEAAX_NG@Z": "?Pause@BSSoundCategoryHandle@@QEAAX_NG@Z",
+"?BSSoundCategoryHandle_SetVolume@f4m_141aee320@@YAXPEAUHolder_141aee320@1@@Z": "?SetVolume@BSSoundCategoryHandle@@QEAAXM@Z",
+"?BSSoundCategoryHandle_ctor@f4m_141aee0e0@@YAPEAXPEAPEAXPEAX@Z": "??0BSSoundCategoryHandle@@QEAA@PEAVBSISoundCategory@@@Z",
+"?NiPoint3_ZERO@f4m_141aee320@@3DA": "?ZERO@NiPoint3@@2V1@B",
+"?NiPoint3_ZERO@f4m_141aee370@@3HA": "?ZERO@NiPoint3@@2V1@B",
+"?SetFrequency@BSSoundCategoryHandle@f4m_141aee370@@QEAAXM@Z": "?SetFrequency@BSSoundCategoryHandle@@QEAAXM@Z",
+"?send_holder@f4m_141aee240@@YAXPEAUHolder@1@_NG@Z": "?Unmute@BSSoundCategoryHandle@@QEAAX_NG@Z",
+"?send_holder_14@f4m_141aee160@@YAXPEAUHolder@1@_NG@Z": "?Unpause@BSSoundCategoryHandle@@QEAAX_NG@Z"
+}
+}

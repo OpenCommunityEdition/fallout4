@@ -1,0 +1,7 @@
+{
+"1": {
+"?hkbStringCondition_isTrue@f4m_141ef5f90@@YAEPEAUObject_141ef5f90@1@@Z": "?isTrue@hkbStringCondition@@UEBA_NAEBVhkbContext@@@Z",
+"?hkbStringCondition_m_defaultReturnValue@f4m_141ef5f90@@3EA": "?m_defaultReturnValue@hkbStringCondition@@2_NA",
+"?hkbStringCondition_m_evaluationFunction@f4m_141ef5f90@@3PEAXEA": "?m_evaluationFunction@hkbStringCondition@@2P6A_NPEBD@ZEA"
+}
+}

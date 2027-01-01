@@ -1,0 +1,18 @@
+{
+"1": {
+"?BSSocketError_FromPlatformCode@f4m_141b671b0@@YAXPEAHH@Z": "?FromPlatformCode@BSSocketError@@SA?AV1@H@Z",
+"?BSSocket_Close@f4m_141b67140@@YAXPEAVSocket_141b67140@1@@Z": "?Close@BSSocket@@QEAAXXZ",
+"?BSSocket_Disconnect@f4m_141b67100@@YAXPEAVSocket_141b67100@1@@Z": "?Disconnect@BSSocket@@QEAAXXZ",
+"?BSSocket_Disconnect_2@f4m_141b67210@@YAH_K@Z": "?Disconnect@BSSocket@@SAX_K@Z",
+"?BSSocket_InitSDM@f4m_141b670b0@@YAHXZ": "?InitSDM@BSSocket@@SAXXZ",
+"?BSSocket_KillSDM@f4m_141b670e0@@YAXXZ": "?KillSDM@BSSocket@@SAXXZ",
+"?BSSocket_Receive@f4m_141b671b0@@YAPEAHPEAUConnection@1@PEAHPEAD_KPEA_J@Z": "?Receive@BSSocket@@UEAA?AVBSSocketError@@PEAE_KAEA_K@Z",
+"?BSSocket_ctor@f4m_141b67230@@YAPEAUObject@1@PEAU21@@Z": "??0BSSocket@@IEAA@XZ",
+"?DAT_142e105b8@f4m_141b67230@@3PAPEAXA": "??_7BSSocket@@6B@",
+"?QwordAt8DiffersWithFFFFFFFFFFFFFFFF@f4m_141b670f0@@YA_NPEB_K@Z": "?QValid@BSSocket@@QEBA_NXZ",
+"?imp_WSACleanup@f4m_141b670e0@@3P6AXXZEA": "__imp_WSACleanup",
+"BSSocketError_FromPlatformCode": "?FromPlatformCode@BSSocketError@@SA?AV1@H@Z",
+"BSSocketError_NONE": "?NONE@BSSocketError@@2V1@B",
+"BSSocket_Send": "?Send@BSSocket@@UEAA?AVBSSocketError@@PEBE_K@Z"
+}
+}

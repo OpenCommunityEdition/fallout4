@@ -1,0 +1,35 @@
+{
+"1": {
+"?_getPointVelocity@hknpMotion@f4m_14174f880@@QEBAXAEBVhkVector4f@@AEAV3@@Z": "?_getPointVelocity@hknpMotion@@QEBAXAEBVhkVector4f@@AEAV2@@Z",
+"?applyAngularImpulse@hknpMotion@f4m_14174eeb0@@QEAAXAEBVhkVector4f@@@Z": "?applyAngularImpulse@hknpMotion@@QEAAXAEBVhkVector4f@@@Z",
+"?applyPointImpulse@hknpMotion@f4m_14174edb0@@QEAAXAEBVhkVector4f@@0@Z": "?applyPointImpulse@hknpMotion@@QEAAXAEBVhkVector4f@@0@Z",
+"?buildEffMassMatrixAt@hknpMotion@f4m_14174ef80@@QEBAXAEBVhkVector4f@@AEAVhkMatrix3f@@@Z": "?buildEffMassMatrixAt@hknpMotion@@QEBAXAEBVhkVector4f@@AEAVhkMatrix3f@@@Z",
+"?getInertiaWorld@hknpMotion@f4m_14174ebb0@@QEBAXAEAVhkMatrix3f@@@Z": "?getInertiaWorld@hknpMotion@@QEBAXAEAVhkMatrix3f@@@Z",
+"?getPointVelocity@hknpMotion@f4m_14174ed00@@QEBAXAEBVhkVector4f@@AEAV3@@Z": "?getPointVelocity@hknpMotion@@QEBAXAEBVhkVector4f@@AEAV2@@Z",
+"?hkMath_quadReciprocal@f4m_14174e8b0@@YA?AT__m128@@PEBT2@@Z": "hkMath::quadReciprocal",
+"?hkMath_quadReciprocalSquareRoot@f4m_14174e8d0@@YA?AT__m128@@PEBUVector4@1@@Z": "hkMath::quadReciprocalSquareRoot",
+"?hkMatrix3f_setMulInverse@f4m_14174eb20@@YAXPEAXPEBUMatrix_14174eb20@1@1@Z": "?setMulInverse@hkMatrix3f@@QEAAXAEBV1@AEBVhkRotationf@@@Z",
+"?hkRotationf_set@f4m_14174eb20@@YAXPEAXPEBX@Z": "?set@hkRotationf@@QEAAXAEBVhkQuaternionf@@@Z",
+"?hknpMotion_getAngularVelocity@f4m_14174ec70@@YAXPEBUhknpMotion@1@AEAUhkVector4f@1@@Z": "?getAngularVelocity@hknpMotion@@QEBAXAEAVhkVector4f@@@Z",
+"?hknpMotion_getInverseInertiaWorld@f4m_14174eb20@@YAXPEAUSource_14174eb20@1@PEAX@Z": "?getInverseInertiaWorld@hknpMotion@@QEBAXAEAVhkMatrix3f@@@Z",
+"?integrateMotionTransform@hknpMotionUtil@f4m_14174f370@@SAXAEBVhkVector4f@2@0AEBVhkSimdFloat32@2@PEIAVhknpMotion@2@@Z": "?integrateMotionTransform@hknpMotionUtil@@SAXAEBVhkVector4f@@0AEBVhkSimdFloat32@@PEIAVhknpMotion@@@Z",
+"?reduceKineticEnergy@hknpMotion@f4m_14174f720@@QEAAXAEBVhkSimdFloat32@@@Z": "?reduceKineticEnergy@hknpMotion@@QEAAXAEBVhkSimdFloat32@@@Z",
+"?reintegrate@hknpMotion@f4m_14174f370@@QEAAXAEBVhkSimdFloat32@2@0@Z": "?reintegrate@hknpMotion@@QEAAXAEBVhkSimdFloat32@@0@Z",
+"?setAngularVelocity@hknpMotion@f4m_14174f180@@QEAAXAEBVhkVector4f@@@Z": "?setAngularVelocity@hknpMotion@@QEAAXAEBVhkVector4f@@@Z",
+"?setPointVelocity@hknpMotion@f4m_14174ef80@@QEAAXAEBVhkVector4f@@0@Z": "?setPointVelocity@hknpMotion@@QEAAXAEBVhkVector4f@@0@Z",
+"?setPreviousStepVelocities@hknpMotion@f4m_14174f2c0@@QEAAXAEBVhkVector4f@@00@Z": "?setPreviousStepVelocities@hknpMotion@@QEAAXAEBVhkVector4f@@00@Z",
+"?setVelocities@hknpMotion@f4m_14174f210@@QEAAXAEBVhkVector4f@@00@Z": "?setVelocities@hknpMotion@@QEAAXAEBVhkVector4f@@00@Z",
+"DAT_143828570": "?g_vectorfConstants@@3QBT__m128@@B+0x120"
+},
+"2": {
+"?getAngularVelocity@hknpMotion@f4m_14174e900@@QEBAXAEAVhkVector4f@@@Z": "?getAngularVelocity@hknpMotion@@QEBAXAEAVhkVector4f@@@Z",
+"?setFromMassProperties@hknpMotion@f4m_14174e900@@QEAAXAEBUhkMassProperties@2@AEBVhkTransformf@@@Z": "?setFromMassProperties@hknpMotion@@QEAAXAEBUhkMassProperties@@AEBVhkTransformf@@@Z",
+"?setPreviousStepVelocities@hknpMotion@f4m_14174e900@@QEAAXAEBVhkVector4f@@00@Z": "?setPreviousStepVelocities@hknpMotion@@QEAAXAEBVhkVector4f@@00@Z",
+"?setVelocities@hknpMotion@f4m_14174e900@@QEAAXAEBVhkVector4f@@00@Z": "?setVelocities@hknpMotion@@QEAAXAEBVhkVector4f@@00@Z"
+},
+"3": {
+"?buildEffMassMatrixAt@hknpMotion@f4m_14174f400@@QEBAXAEBVhkVector4f@@AEAVhkMatrix3f@@@Z": "?buildEffMassMatrixAt@hknpMotion@@QEBAXAEBVhkVector4f@@AEAVhkMatrix3f@@@Z",
+"?getInverseInertiaWorld@hknpMotion@f4m_14174f400@@QEBAXAEAVhkMatrix3f@@@Z": "?getInverseInertiaWorld@hknpMotion@@QEBAXAEAVhkMatrix3f@@@Z",
+"hkMatrix3f_sub": "?sub@hkMatrix3f@@QEAAXAEBV1@@Z"
+}
+}

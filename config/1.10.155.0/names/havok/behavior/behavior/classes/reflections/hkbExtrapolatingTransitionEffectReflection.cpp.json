@@ -1,0 +1,42 @@
+{
+"1": {
+"?DAT_142e51418@f4m_141de35e0@@3PAEA": "??_7hkbExtrapolatingTransitionEffect@@6B@",
+"?DAT_1465672e8@f4m_142afc2b0@@3PEBDEB": "?hkbExtrapolatingTransitionEffectTypeInfo@@3VhkTypeInfo@@B+0x8",
+"?DAT_1465672f0@f4m_142afc2b0@@3PEAXEA": "?hkbExtrapolatingTransitionEffectTypeInfo@@3VhkTypeInfo@@B+0x10",
+"?DAT_1465672f8@f4m_142afc2b0@@3PEAXEA": "?hkbExtrapolatingTransitionEffectTypeInfo@@3VhkTypeInfo@@B+0x18",
+"?DAT_146567300@f4m_142afc2b0@@3PEAXEA": "?hkbExtrapolatingTransitionEffectTypeInfo@@3VhkTypeInfo@@B+0x20",
+"?DAT_146567308@f4m_142afc2b0@@3_KA": "?hkbExtrapolatingTransitionEffectTypeInfo@@3VhkTypeInfo@@B+0x28",
+"?cleanupLoadedObjecthkbExtrapolatingTransitionEffect_f@f4m_141de35b0@@YAXPEAUObject@1@@Z": "cleanupLoadedObjecthkbExtrapolatingTransitionEffect",
+"?cleanupLoadedObjecthkbExtrapolatingTransitionEffect_f@f4m_142afc2b0@@YAXPEAX@Z": "cleanupLoadedObjecthkbExtrapolatingTransitionEffect",
+"?finishLoadedObjecthkbExtrapolatingTransitionEffect_f@f4m_141de3590@@YAXPEAX@Z": "finishLoadedObjecthkbExtrapolatingTransitionEffect",
+"?finishLoadedObjecthkbExtrapolatingTransitionEffect_f@f4m_142afc2b0@@YAXPEAX@Z": "finishLoadedObjecthkbExtrapolatingTransitionEffect",
+"?getVtablehkbExtrapolatingTransitionEffect_f@f4m_141de35c0@@YAPEAXXZ": "getVtablehkbExtrapolatingTransitionEffect",
+"?getVtablehkbExtrapolatingTransitionEffect_f@f4m_142afc2b0@@YAPEAXXZ": "getVtablehkbExtrapolatingTransitionEffect",
+"?hkClass_ctor@f4m_142afc240@@YAXPEAXPEBD0I_JH2H0I22HH@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
+"?hkContainerHeapAllocator_s_alloc@f4m_141de3710@@3VhkMemoryAllocator@1@A": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
+"?hkMemoryRouter_s_memoryRouter@f4m_141de3820@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
+"?hkbBlendingTransitionEffectClass@f4m_142afc240@@3PAEA": "?hkbBlendingTransitionEffectClass@@3VhkClass@@B",
+"?hkbBlendingTransitionEffect_ctor@f4m_141de35e0@@YAXXZ": "??0hkbBlendingTransitionEffect@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
+"?hkbBlendingTransitionEffect_dtor@f4m_141de3710@@YAXPEAVhkbExtrapolatingTransitionEffect@1@@Z": "??1hkbBlendingTransitionEffect@@UEAA@XZ",
+"?hkbExtrapolatingTransitionEffectClass_f@f4m_142afc240@@3PAEA": "?hkbExtrapolatingTransitionEffectClass@@3VhkClass@@B",
+"?hkbExtrapolatingTransitionEffectTypeInfo_f@f4m_142afc2b0@@3PEBDEB": "?hkbExtrapolatingTransitionEffectTypeInfo@@3VhkTypeInfo@@B",
+"?hkbExtrapolatingTransitionEffect_Members@f4m_142afc240@@3PAEA": "?Members@hkbExtrapolatingTransitionEffect@@2QBUhkInternalClassMember@@B",
+"?hkbExtrapolatingTransitionEffect_ctor@f4m_141de3590@@YAXPEAX@Z": "??0hkbExtrapolatingTransitionEffect@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
+"?hkbExtrapolatingTransitionEffect_ctor@f4m_141de35c0@@YAXPEAXH@Z": "??0hkbExtrapolatingTransitionEffect@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
+"?hkbExtrapolatingTransitionEffect_ctor@f4m_141de35e0@@YAPEA_KPEA_K@Z": "??0hkbExtrapolatingTransitionEffect@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
+"?hkbExtrapolatingTransitionEffect_dtor@f4m_141de3710@@YAXPEAVhkbExtrapolatingTransitionEffect@1@@Z": "??1hkbExtrapolatingTransitionEffect@@UEAA@XZ",
+"?hkbExtrapolatingTransitionEffect_op_delete@f4m_141de3820@@YAXPEAUGameObject@1@_K@Z": "??3hkbExtrapolatingTransitionEffect@@SAXPEAX_K@Z",
+"?hkbGeneratorPartitionInfo_ctor@f4m_141de35e0@@YAX_K@Z": "??0hkbGeneratorPartitionInfo@@QEAA@XZ",
+"?hkbGeneratorSyncInfo_ctor@f4m_141de35e0@@YAX_K@Z": "??0hkbGeneratorSyncInfo@@QEAA@XZ",
+"?init_hkbExtrapolatingTransitionEffectClass@f4m_142afc240@@YAXXZ": "`dynamic initializer for 'hkbExtrapolatingTransitionEffectClass''",
+"?init_hkbExtrapolatingTransitionEffectTypeInfo@f4m_142afc2b0@@YAXXZ": "`dynamic initializer for 'hkbExtrapolatingTransitionEffectTypeInfo''",
+"?target_141de3870@f4m_141de3870@@YAPEAUhkObj@1@PEAU21@I@Z": "??_EhkbExtrapolatingTransitionEffect@@UEAAPEAXI@Z",
+"hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
+"hkbExtrapolatingTransitionEffect_dtor": "??1hkbExtrapolatingTransitionEffect@@UEAA@XZ"
+},
+"2": {
+"??1hkbBlendingTransitionEffect@f4m_141de3660@@UEAA@XZ": "??1hkbBlendingTransitionEffect@@UEAA@XZ",
+"??1hkbGenerator@f4m_141de3660@@UEAA@XZ": "??1hkbGenerator@@UEAA@XZ",
+"?hkContainerHeapAllocator_s_alloc@f4m_141de3660@@3UAllocator_14382a4d0@1@A": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A"
+}
+}

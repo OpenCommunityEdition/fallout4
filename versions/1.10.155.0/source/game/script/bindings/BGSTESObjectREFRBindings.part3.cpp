@@ -1,0 +1,950 @@
+#include "f4_common.h"
+#include "BSFixedString.h"
+#include "NiPoint3.h"
+#include <intrin.h>
+#include <math.h>
+#include "BSTArray.h"
+#include <windows.h>
+#include "TESForm.h"
+#include <functional>
+
+// @f4 0x141403310
+// GameScript::`anonymous namespace'::latentMem_ObjectReference_ApplyHavokImpulse   bgstesobjectrefrbindings.cpp:3806
+namespace f4m_141403320 {
+// permuter: matched under flags: /O2 /GS- /MD /GR /fp:fast
+// src: PC_PDB_2019 0x141403320
+
+// Papyrus native ObjectReference.ApplyHavokImpulse: normalises the direction and queues a delayed impulse functor.
+
+struct ICachedErrorMessage {
+    void* vtable;
+};
+
+struct CachedErrorMessageImpl : ICachedErrorMessage {
+    const char* message;
+    BSFixedString name;
+};
+
+struct TESObjectREFR;
+struct VirtualMachine {
+    virtual void Slot00();
+    virtual void Slot01();
+    virtual void Slot02();
+    virtual void Slot03();
+    virtual void Slot04();
+    virtual void Slot05();
+    virtual void Slot06();
+    virtual void Slot07();
+    virtual void Slot08();
+    virtual void Slot09();
+    virtual void Slot10();
+    virtual void Slot11();
+    virtual void Slot12();
+    virtual void Slot13();
+    virtual void Slot14();
+    virtual void Slot15();
+    virtual void Slot16();
+    virtual void Slot17();
+    virtual void Slot18();
+    virtual void Slot19();
+    virtual void Slot20();
+    virtual void Slot21();
+    virtual void Slot22();
+    virtual void Slot23();
+    virtual void Slot24();
+    virtual void Slot25();
+    virtual void Slot26();
+    virtual void Slot27();
+    virtual void Slot28();
+    virtual void Slot29();
+    virtual void Slot30();
+    virtual void Slot31();
+    virtual void Slot32();
+    virtual void Slot33();
+    virtual void Slot34();
+    virtual void Slot35();
+    virtual void Slot36();
+    virtual void Slot37();
+    virtual void Slot38();
+    virtual void Slot39();
+    virtual void Slot40();
+    virtual void Slot41();
+    virtual void Slot42();
+    virtual void Slot43();
+    virtual void Slot44();
+    virtual void Slot45();
+    virtual void Slot46();
+    virtual void Slot47();
+    virtual void Slot48();
+    virtual void ReturnVariable(unsigned int stackId, const void* value);
+    virtual void Slot50();
+    virtual void Slot51();
+    virtual void Slot52();
+    virtual void Slot53();
+    virtual void Slot54();
+    virtual void Slot55();
+    virtual void Slot56();
+    virtual void Slot57();
+    virtual void Slot58();
+    virtual void Slot59();
+    virtual void LogError(const ICachedErrorMessage& message, unsigned int stackId, int severity);
+    int refCount;
+    bool GameScript_latentMem_ObjectReference_ApplyHavokImpulse(unsigned int stackId, TESObjectREFR* self, float x, float y, float z, float magnitude);
+};
+
+struct NiAVObject;
+
+struct TESObjectREFR {
+    virtual void Slot00();
+    virtual void Slot01();
+    virtual void Slot02();
+    virtual void Slot03();
+    virtual void Slot04();
+    virtual void Slot05();
+    virtual void Slot06();
+    virtual void Slot07();
+    virtual void Slot08();
+    virtual void Slot09();
+    virtual void Slot10();
+    virtual void Slot11();
+    virtual void Slot12();
+    virtual void Slot13();
+    virtual void Slot14();
+    virtual void Slot15();
+    virtual void Slot16();
+    virtual void Slot17();
+    virtual void Slot18();
+    virtual void Slot19();
+    virtual void Slot20();
+    virtual void Slot21();
+    virtual void Slot22();
+    virtual void Slot23();
+    virtual void Slot24();
+    virtual void Slot25();
+    virtual void Slot26();
+    virtual void Slot27();
+    virtual void Slot28();
+    virtual void Slot29();
+    virtual void Slot30();
+    virtual void Slot31();
+    virtual void Slot32();
+    virtual void Slot33();
+    virtual void Slot34();
+    virtual void Slot35();
+    virtual void Slot36();
+    virtual void Slot37();
+    virtual void Slot38();
+    virtual void Slot39();
+    virtual void Slot40();
+    virtual void Slot41();
+    virtual void Slot42();
+    virtual void Slot43();
+    virtual void Slot44();
+    virtual void Slot45();
+    virtual void Slot46();
+    virtual void Slot47();
+    virtual void Slot48();
+    virtual void Slot49();
+    virtual void Slot50();
+    virtual void Slot51();
+    virtual void Slot52();
+    virtual void Slot53();
+    virtual void Slot54();
+    virtual void Slot55();
+    virtual void Slot56();
+    virtual void Slot57();
+    virtual void Slot58();
+    virtual void Slot59();
+    virtual void Slot60();
+    virtual void Slot61();
+    virtual void Slot62();
+    virtual void Slot63();
+    virtual void Slot64();
+    virtual void Slot65();
+    virtual void Slot66();
+    virtual void Slot67();
+    virtual void Slot68();
+    virtual void Slot69();
+    virtual void Slot70();
+    virtual void Slot71();
+    virtual void Slot72();
+    virtual void Slot73();
+    virtual void Slot74();
+    virtual void Slot75();
+    virtual void Slot76();
+    virtual void Slot77();
+    virtual void Slot78();
+    virtual void Slot79();
+    virtual void Slot80();
+    virtual void Slot81();
+    virtual void Slot82();
+    virtual void Slot83();
+    virtual void Slot84();
+    virtual void Slot85();
+    virtual void Slot86();
+    virtual void Slot87();
+    virtual void Slot88();
+    virtual void Slot89();
+    virtual void Slot90();
+    virtual void Slot91();
+    virtual void Slot92();
+    virtual void Slot93();
+    virtual void Slot94();
+    virtual void Slot95();
+    virtual void Slot96();
+    virtual void Slot97();
+    virtual void Slot98();
+    virtual void Slot99();
+    virtual void Slot100();
+    virtual void Slot101();
+    virtual void Slot102();
+    virtual void Slot103();
+    virtual void Slot104();
+    virtual void Slot105();
+    virtual void Slot106();
+    virtual void Slot107();
+    virtual void Slot108();
+    virtual void Slot109();
+    virtual void Slot110();
+    virtual void Slot111();
+    virtual void Slot112();
+    virtual void Slot113();
+    virtual void Slot114();
+    virtual void Slot115();
+    virtual void Slot116();
+    virtual void Slot117();
+    virtual void Slot118();
+    virtual void Slot119();
+    virtual void Slot120();
+    virtual void Slot121();
+    virtual void Slot122();
+    virtual void Slot123();
+    virtual void Slot124();
+    virtual void Slot125();
+    virtual void Slot126();
+    virtual void Slot127();
+    virtual void Slot128();
+    virtual void Slot129();
+    virtual void Slot130();
+    virtual void Slot131();
+    virtual void Slot132();
+    virtual void Slot133();
+    virtual void Slot134();
+    virtual void Slot135();
+    virtual void Slot136();
+    virtual void Slot137();
+    virtual void Slot138();
+    virtual void Slot139();
+    virtual NiAVObject* Get3D();
+};
+
+struct ApplyHavokImpulseFunctor {
+    void* vtable;
+    int refCount;
+    unsigned int stackId;
+    unsigned int handle;
+    float x;
+    float y;
+    float z;
+    float magnitude;
+    VirtualMachine* vm;
+};
+
+struct FunctorPointer {
+    ApplyHavokImpulseFunctor* ptr;
+    explicit FunctorPointer(ApplyHavokImpulseFunctor* p) throw() : ptr(p)
+    {
+        if (ptr)
+            _InterlockedIncrement(reinterpret_cast<long*>(&ptr->refCount));
+    }
+    ~FunctorPointer() throw()
+    {
+        ApplyHavokImpulseFunctor* object = ptr;
+        if (object) {
+            if (_InterlockedDecrement(reinterpret_cast<long*>(&object->refCount)) == 0)
+                reinterpret_cast<void (**)(ApplyHavokImpulseFunctor*, int)>(object->vtable)[0](object, 1u);
+        }
+    }
+};
+
+extern void* DAT_1458d3308;
+extern unsigned long long DAT_145a69250;
+extern unsigned long long DAT_145a69258;
+extern unsigned int DAT_145a69260;
+extern void QNoneValue_2_destroy_noneVar();
+extern int DAT_1438cce00;
+extern char DAT_1438cc980;
+extern char DAT_142da7e88;
+extern char DAT_142da79c8;
+extern char DAT_142d8dce0;
+extern NiPoint3 NiPoint3_ZERO;
+extern float DAT_142c4b190;
+
+void BSScript_ICachedErrorMessage_ctor(ICachedErrorMessage* message) throw();
+void BSScript_ICachedErrorMessage_dtor(ICachedErrorMessage* message) throw();
+void BSFixedString_ctor(BSFixedString* name) throw();
+void BSFixedString_dtor(BSFixedString* name) throw();
+void BSScript_IVirtualMachine_PostErrorToLogger(VirtualMachine* vm, const char* text, unsigned int stackId, int severity) throw();
+void MemoryManager_UpdateInitState(void* heap, void* flags) throw();
+void* MemoryManager_Allocate(void* heap, size_t size, size_t align, bool flag) throw();
+void atexit_f(void (*function)()) throw();
+unsigned int* TESObjectREFR_GetHandle(TESObjectREFR* self, unsigned int* handle) throw();
+bool GameVM_QueuePostRenderCall(void* gameVM, const FunctorPointer& functor) throw();
+
+bool VirtualMachine::GameScript_latentMem_ObjectReference_ApplyHavokImpulse(unsigned int stackId, TESObjectREFR* self, float x, float y, float z, float magnitude)
+{
+    bool failed;
+    failed = true;
+    bool result = true;
+    if (self->Get3D()) {
+        if (x == NiPoint3_ZERO.x && y == NiPoint3_ZERO.y && z == NiPoint3_ZERO.z) {
+            BSScript_IVirtualMachine_PostErrorToLogger(this, &DAT_142da7e88, stackId, 2);
+        } else {
+            float length = sqrtf(x*x + y*y + z*z);
+            float nx;
+            float ny;
+            float nz;
+            if (length > DAT_142c4b190) {
+                float inverse = 1.0f / length;
+                nx = x * inverse;
+                ny = inverse * y;
+                nz = inverse * z;
+            } else {
+                ny = 0.0f;
+                nx = 0.0f;
+                nz = 0.0f;
+            }
+            if (DAT_1438cce00 != 2)
+                MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
+            void* memory = MemoryManager_Allocate(&DAT_1438cc980, 0x30, 0, false);
+            ApplyHavokImpulseFunctor* functor;
+            if (memory) {
+                functor = static_cast<ApplyHavokImpulseFunctor*>(memory);
+                unsigned int handleStorage;
+                unsigned int* handle = TESObjectREFR_GetHandle(self, &handleStorage);
+                functor->refCount = 0;
+                (&functor->stackId)[0] = stackId;
+                functor->vtable = &DAT_142da79c8;
+                functor->handle = *handle;
+                (&functor->x)[0] = nx;
+                functor->y = ny;
+                functor->z = nz;
+                (&functor->magnitude)[0] = magnitude;
+                *reinterpret_cast<VirtualMachine**>(&functor->vm) = this;
+                if (this) {
+                    _InterlockedIncrement(reinterpret_cast<long*>(&this->refCount));
+                }
+            } else {
+                functor = 0;
+            }
+            result = GameVM_QueuePostRenderCall(DAT_1458d3308, FunctorPointer(functor));
+            failed = false;
+        }
+    } else {
+        CachedErrorMessageImpl message;
+        BSScript_ICachedErrorMessage_ctor(&message);
+        message.vtable = &DAT_142d8dce0;
+        message.message = "Object has no 3D";
+        BSFixedString_ctor(&message.name);
+        this->LogError(message, stackId, 2);
+        BSFixedString_dtor(&message.name);
+        BSScript_ICachedErrorMessage_dtor(&message);
+    }
+    if (failed) {
+    if ((DAT_145a69260 & 1) == 0) {
+        DAT_145a69260 |= 1;
+        DAT_145a69250 = 0;
+        *reinterpret_cast<int*>(&DAT_145a69250) = 0;
+        DAT_145a69258 = 0;
+        atexit_f(QNoneValue_2_destroy_noneVar);
+    }
+    this->ReturnVariable(stackId, &DAT_145a69250);
+    }
+    return result;
+}
+}   // namespace f4m_141403320
+
+// @f4 0x141403e90
+// GameScript::`anonymous namespace'::mem_ObjectReference_CalculateEncounterLevel   bgstesobjectrefrbindings.cpp:4164
+namespace f4m_141403ea0 {
+namespace BSScript
+{
+	class IVirtualMachine;
+}
+
+class TESObjectREFR
+{
+public:
+	unsigned short GetCalcLevel(bool abAdjustLevel) const;
+};
+
+enum LEV_CREA_MODIFIER
+{
+};
+
+class ExtraLevCreaModifier
+{
+public:
+	static float GetMultiplier(LEV_CREA_MODIFIER aeModifier);
+};
+
+namespace GameScript
+{
+	namespace
+	{
+		// src: PC_PDB_2019 0x141403ea0
+		unsigned int mem_ObjectReference_CalculateEncounterLevel(BSScript::IVirtualMachine* apVM, unsigned int auiStackID, TESObjectREFR* apSelf, unsigned int arg1)
+		{
+			const float level = floorf(static_cast<float>(apSelf->GetCalcLevel(false)) * ExtraLevCreaModifier::GetMultiplier(static_cast<LEV_CREA_MODIFIER>(arg1)));
+			return static_cast<unsigned int>(!(level >= 1.0f) ? 1.0f : level);
+		}
+	}
+}
+}   // namespace f4m_141403ea0
+
+// @f4 0x141407960
+// GameScript::`anonymous namespace'::mem_ObjectReference_GetValuePercentage   bgstesobjectrefrbindings.cpp:5609
+namespace f4m_141407970 {
+// Stand-in for the script VM. Virtual slots 0-59 are not used by this function.
+struct VirtualMachine {
+    virtual void Slot00() {}
+    virtual void Slot01() {}
+    virtual void Slot02() {}
+    virtual void Slot03() {}
+    virtual void Slot04() {}
+    virtual void Slot05() {}
+    virtual void Slot06() {}
+    virtual void Slot07() {}
+    virtual void Slot08() {}
+    virtual void Slot09() {}
+    virtual void Slot10() {}
+    virtual void Slot11() {}
+    virtual void Slot12() {}
+    virtual void Slot13() {}
+    virtual void Slot14() {}
+    virtual void Slot15() {}
+    virtual void Slot16() {}
+    virtual void Slot17() {}
+    virtual void Slot18() {}
+    virtual void Slot19() {}
+    virtual void Slot20() {}
+    virtual void Slot21() {}
+    virtual void Slot22() {}
+    virtual void Slot23() {}
+    virtual void Slot24() {}
+    virtual void Slot25() {}
+    virtual void Slot26() {}
+    virtual void Slot27() {}
+    virtual void Slot28() {}
+    virtual void Slot29() {}
+    virtual void Slot30() {}
+    virtual void Slot31() {}
+    virtual void Slot32() {}
+    virtual void Slot33() {}
+    virtual void Slot34() {}
+    virtual void Slot35() {}
+    virtual void Slot36() {}
+    virtual void Slot37() {}
+    virtual void Slot38() {}
+    virtual void Slot39() {}
+    virtual void Slot40() {}
+    virtual void Slot41() {}
+    virtual void Slot42() {}
+    virtual void Slot43() {}
+    virtual void Slot44() {}
+    virtual void Slot45() {}
+    virtual void Slot46() {}
+    virtual void Slot47() {}
+    virtual void Slot48() {}
+    virtual void Slot49() {}
+    virtual void Slot50() {}
+    virtual void Slot51() {}
+    virtual void Slot52() {}
+    virtual void Slot53() {}
+    virtual void Slot54() {}
+    virtual void Slot55() {}
+    virtual void Slot56() {}
+    virtual void Slot57() {}
+    virtual void Slot58() {}
+    virtual void Slot59() {}
+    virtual void LogError(void* errorMessage, unsigned int stackId, int severity) {}
+};
+
+struct ActorValueOwner {
+    virtual void Slot00() {}
+    virtual float GetCurrentValue(void* actorValue) { return 0.0f; }
+    virtual float GetBaseValue(void* actorValue) { return 0.0f; }
+};
+
+struct ObjectReferenceStandIn {
+    unsigned char field_00[0x58];
+    ActorValueOwner valueOwner;
+};
+
+struct CachedErrorMessageBase {
+    void* vtable;
+};
+
+struct CachedErrorMessageImpl : CachedErrorMessageBase {
+    const char* message;
+    BSFixedString name;
+};
+
+void BSScript_ICachedErrorMessage_ctor(CachedErrorMessageBase* object);
+void BSScript_ICachedErrorMessage_dtor(CachedErrorMessageBase* object);
+void BSFixedString_ctor(BSFixedString* name);
+void BSFixedString_dtor(BSFixedString* name);
+extern char DAT_142d8dce0;
+extern float DAT_142c48d60;
+
+// Papyrus native: returns the current value of an actor value as a fraction of its base value.
+float GameScript_mem_ObjectReference_GetValuePercentage(VirtualMachine* vm, unsigned int stackId, ObjectReferenceStandIn* reference, void* actorValue)
+{
+    float result = 0.0f;
+    if (actorValue != 0) {
+        ActorValueOwner* owner = &reference->valueOwner;
+        float baseValue = owner->GetBaseValue(actorValue);
+        if (baseValue != 0.0f) {
+            result = owner->GetCurrentValue(actorValue) / baseValue;
+        } else {
+            result = DAT_142c48d60;
+        }
+    } else {
+        CachedErrorMessageImpl errorMessage;
+        BSScript_ICachedErrorMessage_ctor(&errorMessage);
+        errorMessage.vtable = &DAT_142d8dce0;
+        errorMessage.message = "Cannot GetValuePercentage with None ActorValue";
+        BSFixedString_ctor(&errorMessage.name);
+        vm->LogError(&errorMessage, stackId, 2);
+        BSFixedString_dtor(&errorMessage.name);
+        BSScript_ICachedErrorMessage_dtor(&errorMessage);
+    }
+    return result;
+}
+}   // namespace f4m_141407970
+
+// @f4 0x141407cb0
+// <lambda_a27eebe404193ed3730d4c470e85ad63>::operator()   bgstesobjectrefrbindings.cpp:5741
+namespace f4m_141407cc0 {
+class TESObjectREFR;
+class HandleManager;
+class BSScrapArrayAllocator {};
+template<class T, class M> class BSPointerHandleManagerInterface {};
+template<class I> class BSPointerHandleSmartPointer {
+public:
+    BSPointerHandleSmartPointer(TESObjectREFR* p) : m_ptr(p) {}
+    BSPointerHandleSmartPointer(const BSPointerHandleSmartPointer& o) : m_ptr(o.m_ptr) {}
+    ~BSPointerHandleSmartPointer() { }
+    TESObjectREFR* m_ptr;
+};
+template<class T, class A> class BSTArray {
+public:
+    template<class U> unsigned int Add(U);
+};
+struct Arg {};
+class Cond { void* vptr; public:
+    float get() { return ((float(*)(Cond*))(*(void***)this)[3])(this); }
+    float check(Arg* a) { return ((float(*)(Cond*, Arg*))(*(void***)this)[1])(this, a); }
+};
+class TESObjectREFR {
+public:
+    char pad0[0x28];
+    volatile long refCount;
+    char pad1[0x2b];
+    Cond cond;   // +0x58
+};
+class State { public: void* array; char pad[8]; unsigned int mode; }; // mode +0x10
+class Holder { public: TESObjectREFR* refr; };
+class Lambda {
+public:
+    State* state;       // +0x00
+    Holder* holder;     // +0x08
+    int* counter1;      // +0x10
+    int* counter2;      // +0x18
+};
+
+struct WC { int* p; };
+
+// src: PC_PDB_2019 0x141407cc0
+int lambda_a27eebe4_op_call(Lambda* self, Arg* arInfo)
+{
+    Holder* holder = self->holder;
+    WC c1w = { self->counter1 };
+    State* st = self->state;
+    TESObjectREFR* refr = holder->refr;
+    Cond* cond = &refr->cond;
+    int result = 1;
+    float v1 = cond->get();
+    if (v1 != 0.0f) {
+        ++*c1w.p;
+        if (st->mode != 0) {
+            float v2 = cond->check(arInfo);
+            float diff = v2 - v1;
+            if (st->mode == 1) {
+                if (diff == 0.0f) goto ok;
+            } else {
+                if (diff != 0.0f) goto ok;
+            }
+        }
+    } else goto ok;
+    if (self->state->mode >= 2) { ++*self->counter2; goto ok; }
+    {
+        TESObjectREFR* r2 = self->holder->refr;
+        if (r2) _InterlockedIncrement(&r2->refCount);
+        typedef BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > Handle;
+        Handle h(r2);
+        ((BSTArray<TESObjectREFR*, BSScrapArrayAllocator>*)self->state->array)->Add(h);
+        result = 0;
+    }
+ok:
+    return result;
+}
+}   // namespace f4m_141407cc0
+
+// @f4 0x14140fda0
+// GameScript::`anonymous namespace'::mem_ObjectReference_SetValue   bgstesobjectrefrbindings.cpp:8884
+namespace f4m_14140fdb0 {
+class Actor;
+class ActorValueInfo;
+class TESFile;
+
+// src: modding community (localized string storage)
+class BGSLocalizedString
+{
+    BSFixedString text;
+};
+
+// src: PC_PDB_2019 (form components)
+class TESFullName
+{
+public:
+    virtual ~TESFullName();
+
+private:
+    BGSLocalizedString fullName;
+};
+
+class TESDescription
+{
+public:
+    virtual ~TESDescription();
+
+private:
+    unsigned int fileOffset;
+    unsigned int chunkOffset;
+    BGSLocalizedString description;
+};
+
+// src: PC_PDB_2019 (memory manager members)
+extern char DAT_1438cc980[];
+extern unsigned int DAT_1438cce00;
+
+class MemoryManager
+{
+public:
+    void Deallocate(void* memory, bool aligned);
+
+    static MemoryManager* GetSingleton()
+    {
+        if (DAT_1438cce00 != 2)
+            UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
+        return reinterpret_cast<MemoryManager*>(DAT_1438cc980);
+    }
+
+protected:
+    static void UpdateInitState(char* buffer, unsigned int* initFence);
+};
+
+// src: PC_PDB_2019 (string types in the formatting symbols)
+class DynamicMemoryManagementPol
+{
+public:
+    static void Deallocate(char* string)
+    {
+        if (string)
+            MemoryManager::GetSingleton()->Deallocate(string, false);
+    }
+};
+
+template <class Char, int MaxLength, class MemoryPolicy>
+class BSStringT
+{
+public:
+    BSStringT() : pString(nullptr), usLength(0), usMaxLength(0) {}
+
+    Char* GetBuffer() const { return pString; }
+
+
+private:
+    Char* pString;
+    unsigned short usLength;
+    unsigned short usMaxLength;
+};
+
+class BSString : public BSStringT<char, -1, DynamicMemoryManagementPol>
+{};
+
+int FormatBSString(BSString* string, const char* format, ...);
+
+// src: PC_PDB_2019 (actor value form layout)
+namespace ActorValue
+{
+enum AVType : int;
+}
+
+class ActorValueOwner;
+class ActorValueInfo : public TESForm, public TESFullName, public TESDescription
+{
+public:
+    bool IsEnumerated() const
+    {
+        return (uFlags / 4u) % 2u != 0;
+    }
+
+    std::function<void(Actor*, const ActorValueInfo&, float, float, Actor*)> pModifiedCallback;
+    BSStringT<char, -1, DynamicMemoryManagementPol> cFormEditorID;
+    const ActorValueInfo* pDependentActorValues[15];
+    std::function<float(const ActorValueOwner*, const ActorValueInfo&)> pDerivationFunction;
+    const char* sEnumNames[10];
+    BGSLocalizedString strAbbreviation;
+    int iOldActorValue;
+    unsigned int uFlags;
+    ActorValue::AVType eAVType;
+    unsigned int uiNumDependentActorValues;
+    unsigned int uiEnumCount;
+};
+
+// src: PC_PDB_2019 (actor value accessor symbols)
+enum ACTOR_VALUE_MODIFIER : int;
+
+class ActorValueOwner
+{
+public:
+    virtual ~ActorValueOwner();
+    virtual float GetActorValue(const ActorValueInfo& info) const;
+    virtual float GetPermanentActorValue(const ActorValueInfo& info) const;
+    virtual float GetBaseActorValue(const ActorValueInfo& info) const;
+    virtual void SetBaseActorValue(const ActorValueInfo& info, float value);
+    virtual void ModBaseActorValue(const ActorValueInfo& info, float amount);
+    virtual void ModActorValue(ACTOR_VALUE_MODIFIER modifier, const ActorValueInfo& info, float amount);
+    virtual float GetModifier(ACTOR_VALUE_MODIFIER modifier, const ActorValueInfo& info) const;
+    virtual void RestoreActorValue(const ActorValueInfo& info, float amount);
+    virtual void SetActorValue(const ActorValueInfo& info, float value);
+};
+
+// src: RTTI (reference object, event sinks, animation and keyword interfaces)
+class BSHandleRefObject
+{
+public:
+    virtual ~BSHandleRefObject();
+
+private:
+    unsigned int refCount;
+};
+
+template <class Event>
+class BSTEventSink
+{
+public:
+    virtual ~BSTEventSink();
+};
+
+struct BSActiveGraphIfInactiveEvent;
+struct BSAnimationGraphEvent;
+namespace BGSInventoryListEvent
+{
+struct Event;
+}
+
+class IAnimationGraphManagerHolder
+{
+public:
+    virtual ~IAnimationGraphManagerHolder();
+};
+
+class IKeywordFormBase
+{
+public:
+    virtual ~IKeywordFormBase();
+};
+
+// src: PC_PDB_2019 (base classes through ActorValueOwner)
+class TESObjectREFR :
+    public TESForm,
+    public BSHandleRefObject,
+    public BSTEventSink<BSActiveGraphIfInactiveEvent>,
+    public BSTEventSink<BSAnimationGraphEvent>,
+    public BSTEventSink<BGSInventoryListEvent::Event>,
+    public IAnimationGraphManagerHolder,
+    public IKeywordFormBase,
+    public ActorValueOwner
+{};
+
+namespace BSScript
+{
+// src: PC_PDB_2019 (cached error message interface)
+class ICachedErrorMessage
+{
+public:
+    ICachedErrorMessage();
+    virtual ~ICachedErrorMessage();
+
+    virtual const BSFixedString& GetErrorMessage() const = 0;
+};
+
+namespace Internal
+{
+// src: RTTI (cached message template)
+template <class Message>
+class CachedErrorMessageImpl : public ICachedErrorMessage
+{
+public:
+    explicit CachedErrorMessageImpl(Message message) : message(message) {}
+
+    virtual const BSFixedString& GetErrorMessage() const;
+
+private:
+    Message message;
+    BSFixedString cachedText;
+};
+}
+
+class ErrorLogger
+{
+public:
+    enum Severity
+    {
+        kError = 2 // src: reasoned name (severity for invalid native calls)
+    };
+};
+
+// src: PC_PDB_2019 (virtual machine logger signature)
+class IVirtualMachine
+{
+private:
+    // Unmapped interface entries before the stack-aware logger.
+    virtual ~IVirtualMachine();
+    virtual void Reserved01();
+    virtual void Reserved02();
+    virtual void Reserved03();
+    virtual void Reserved04();
+    virtual void Reserved05();
+    virtual void Reserved06();
+    virtual void Reserved07();
+    virtual void Reserved08();
+    virtual void Reserved09();
+    virtual void Reserved10();
+    virtual void Reserved11();
+    virtual void Reserved12();
+    virtual void Reserved13();
+    virtual void Reserved14();
+    virtual void Reserved15();
+    virtual void Reserved16();
+    virtual void Reserved17();
+    virtual void Reserved18();
+    virtual void Reserved19();
+    virtual void Reserved20();
+    virtual void Reserved21();
+    virtual void Reserved22();
+    virtual void Reserved23();
+    virtual void Reserved24();
+    virtual void Reserved25();
+    virtual void Reserved26();
+    virtual void Reserved27();
+    virtual void Reserved28();
+    virtual void Reserved29();
+    virtual void Reserved30();
+    virtual void Reserved31();
+    virtual void Reserved32();
+    virtual void Reserved33();
+    virtual void Reserved34();
+    virtual void Reserved35();
+    virtual void Reserved36();
+    virtual void Reserved37();
+    virtual void Reserved38();
+    virtual void Reserved39();
+    virtual void Reserved40();
+    virtual void Reserved41();
+    virtual void Reserved42();
+    virtual void Reserved43();
+    virtual void Reserved44();
+    virtual void Reserved45();
+    virtual void Reserved46();
+    virtual void Reserved47();
+    virtual void Reserved48();
+    virtual void Reserved49();
+    virtual void Reserved50();
+    virtual void Reserved51();
+    virtual void Reserved52();
+    virtual void Reserved53();
+    virtual void Reserved54();
+    virtual void Reserved55();
+    virtual void Reserved56();
+    virtual void Reserved57();
+    virtual void Reserved58();
+    virtual void Reserved59();
+
+public:
+    virtual void PostCachedErrorToLogger(const ICachedErrorMessage& message, unsigned int stackID,
+                                        ErrorLogger::Severity severity) const;
+};
+}
+
+void GameScript_LogOPError(const ActorValueInfo* info, const char* message,
+                   BSScript::IVirtualMachine* vm, unsigned int stackID);
+
+// src: reasoned name (storage for a deferred string diagnostic)
+struct LiteralErrorMessage
+{
+    const void* dispatchTable;
+    const char* message;
+    const char* cachedText;
+};
+
+extern const char DAT_142d8dce0[];
+extern const char DAT_142c4bb83[];
+extern "C" void BSScript_ICachedErrorMessage_ctor(LiteralErrorMessage* error);
+extern "C" void BSScript_ICachedErrorMessage_dtor(LiteralErrorMessage* error);
+extern "C" void BSFixedString_ctor(const char** text);
+extern "C" void BSFixedString_dtor(const char** text);
+
+namespace GameScript
+{
+namespace
+{
+// src: PC_PDB_2019 0x14140fdb0
+void mem_ObjectReference_SetValue(BSScript::IVirtualMachine* apVM, unsigned int auiStackID,
+                                  TESObjectREFR* apSelf, const ActorValueInfo* arg1, float arg2)
+{
+    if (arg1)
+    {
+        if (arg1->IsEnumerated() &&
+            (arg2 != static_cast<float>(static_cast<int>(arg2)) ||
+             arg2 >= static_cast<float>(arg1->uiEnumCount)))
+        {
+            BSString strerror;
+            FormatBSString(&strerror, "- attempt made to set illegal value (%.2f).", arg2);
+            char* message = strerror.GetBuffer();
+            GameScript_LogOPError(arg1, message ? message : DAT_142c4bb83, apVM, auiStackID);
+            DynamicMemoryManagementPol::Deallocate(message);
+            return;
+        }
+
+        return apSelf->SetActorValue(*arg1, arg2);
+    }
+    else
+    {
+        LiteralErrorMessage error;
+        BSScript_ICachedErrorMessage_ctor(&error);
+        error.dispatchTable = DAT_142d8dce0;
+        error.message = "Cannot SetValue with None ActorValue";
+        BSFixedString_ctor(&error.cachedText);
+        apVM->PostCachedErrorToLogger(reinterpret_cast<const BSScript::ICachedErrorMessage&>(error), auiStackID,
+                                     BSScript::ErrorLogger::kError);
+        BSFixedString_dtor(&error.cachedText);
+        BSScript_ICachedErrorMessage_dtor(&error);
+    }
+}
+}
+}
+}   // namespace f4m_14140fdb0

@@ -1,0 +1,276 @@
+#include "f4_common.h"
+#include "havok_base.h"
+#include "Setting.h"
+
+// @f4 0x140633260
+// HavokSystem::Init   havokstream.cpp:516
+namespace f4m_140633270 {
+extern __declspec(thread) uint32_t etMemContextS;
+
+struct ScopedMemoryContext {
+  explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS) { etMemContextS = context; }
+  ~ScopedMemoryContext() throw() { etMemContextS = saved; }
+  uint32_t saved;
+};
+
+class HavokError : public hkReferencedObject {
+public:
+  HavokError();
+  char fields[0x20];
+};
+
+class HavokStreambufFactory : public hkReferencedObject {
+public:
+  __forceinline HavokStreambufFactory() {}
+  virtual ~HavokStreambufFactory();
+};
+
+class RagdollFurnitureModifier {
+public:
+  virtual ~RagdollFurnitureModifier();
+  void *operator new(size_t, void *p) { return p; }
+};
+
+class BGSMaterialType {
+public:
+  static bool GetIsStairs(unsigned int auiMaterial);
+};
+
+class bhkWorld {
+public:
+  static void GarbageCollectHavokMemory();
+};
+
+namespace bhkUtilFunctions {
+void SetCallbackIsStairs(bool (*apfFunction)(unsigned int));
+}
+
+void InitializeHavokSystem();
+
+extern hkReferencedObject *hkSingleton_s_instance;
+extern hkReferencedObject *hkSingleton_s_instance_2;
+extern RagdollFurnitureModifier DAT_1459db6c0;
+extern RagdollFurnitureModifier *DAT_1459d6df8;
+
+namespace HavokSystem {
+void Init();
+}
+
+// src: PC_PDB_2019 0x140633270
+void HavokSystem::Init() {
+  ScopedMemoryContext context(0x32);
+  InitializeHavokSystem();
+  HavokError *error = new HavokError;
+  if (hkSingleton_s_instance)
+    hkSingleton_s_instance->removeReference();
+  hkSingleton_s_instance = error;
+  HavokStreambufFactory *factory = new HavokStreambufFactory;
+  if (hkSingleton_s_instance_2)
+    hkSingleton_s_instance_2->removeReference();
+  hkSingleton_s_instance_2 = factory;
+  bhkUtilFunctions::SetCallbackIsStairs(BGSMaterialType::GetIsStairs);
+  if (!DAT_1459d6df8) {
+    new (&DAT_1459db6c0) RagdollFurnitureModifier;
+    DAT_1459d6df8 = &DAT_1459db6c0;
+  }
+  bhkWorld::GarbageCollectHavokMemory();
+}
+}   // namespace f4m_140633270
+
+// @f4 0x140633bc0
+// HavokError::HavokError   havokstream.cpp:109
+namespace f4m_140633bd0 {
+class ErrorReference {
+public:
+    virtual ~ErrorReference();
+    uint32_t sizeAndRefCount;
+    ErrorReference() : sizeAndRefCount(0xffff0001u) {}
+};
+
+struct SourceLocation;
+struct IgnoredLocationList {
+    SourceLocation* entries;
+    int32_t size;
+    uint32_t capacityAndFlags;
+    IgnoredLocationList() : entries(0), size(0), capacityAndFlags(0x80000000u) {}
+};
+
+struct DiagnosticMap {
+    void* entries;
+    uint32_t count;
+    int32_t hashMask;
+    DiagnosticMap() : entries(0), count(0), hashMask(-1) {}
+};
+
+struct MapAllocator;
+extern MapAllocator hkContainerHeapAllocator_s_alloc;
+extern void* DAT_1459db6a8;
+void hkMapBase_insert(DiagnosticMap*, MapAllocator*, intptr_t id, uintptr_t disabled);
+class HavokError;
+void HavokError_disableReport(HavokError*, const char* filename, int line);
+
+class HavokError : public ErrorReference {
+public:
+    virtual ~HavokError();
+    HavokError();
+
+private:
+    IgnoredLocationList ignoredLocations;
+    DiagnosticMap disabledIds;
+    void Disable(int32_t id)
+    {
+        hkMapBase_insert(&disabledIds, &hkContainerHeapAllocator_s_alloc, id, 1);
+    }
+};
+
+// src: HavokError RTTI, diagnostic IDs and source locations registered by the game.
+HavokError::HavokError()
+{
+    if (DAT_1459db6a8) {
+        Disable(0xa781b89f);
+        Disable(0x490ad614);
+    }
+    Disable(0xad906071);
+    Disable(0x2ff8c16f);
+    Disable(0x71c72fe7);
+    Disable(0x34bd3b6e);
+    Disable(0xd891b23b);
+    Disable(0x6173b782);
+    Disable(0x7c81b452);
+    Disable(0x3aa3eb74);
+    Disable(0xf0dccfce);
+    Disable(0xa83f81d5);
+    Disable(0x5f87c60d);
+    Disable(0x5f87c60e);
+    Disable(0x5f87c60f);
+    Disable(0x78d05102);
+
+    HavokError_disableReport(this, "hkVisualDebugger.cpp", 38);
+    HavokError_disableReport(this, "hkVisualDebugger.cpp", 86);
+    HavokError_disableReport(this, "hkVisualDebugger.cpp", 93);
+    HavokError_disableReport(this, "hkVisualDebugger.cpp", 106);
+    HavokError_disableReport(this, "hkVisualDebugger.cpp", 110);
+    HavokError_disableReport(this, "hkVisualDebugger.cpp", 115);
+    HavokError_disableReport(this, "hkVisualDebugger.cpp", 126);
+    HavokError_disableReport(this, "hkVisualDebugger.cpp", 133);
+    HavokError_disableReport(this, "hkVisualDebugger.cpp", 191);
+    HavokError_disableReport(this, "hkVisualDebugger.cpp", 246);
+    HavokError_disableReport(this, "hkVisualDebugger.cpp", 277);
+    HavokError_disableReport(this, "hkaSkeletonMapperUtils.cpp", 561);
+}
+}   // namespace f4m_140633bd0
+
+// @f4 0x140634710
+// HavokError::~HavokError   havokerror.h:289
+namespace f4m_140634720 {
+// src: PC_PDB_2019 0x140634720
+class hkMemoryAllocator
+{
+public:
+    virtual ~hkMemoryAllocator();
+    virtual void* blockAlloc(int numBytes);
+    virtual void blockFree(void* p, int numBytes);
+    virtual void* bufAlloc(int& reqNumBytesInOut);
+    virtual void bufFree(void* p, int numBytes);
+};
+
+struct hkContainerHeapAllocator
+{
+    static hkMemoryAllocator s_alloc;
+};
+struct Allocator_14382a4d0
+{
+    struct VTable
+    {
+        void* slots[4];
+        void (*bufFree)(Allocator_14382a4d0* self, void* p, int numBytes); // +0x20
+    };
+    VTable* vtbl;
+};
+extern Allocator_14382a4d0 hkContainerHeapAllocator_s_alloc; // hkContainerHeapAllocator::s_alloc
+
+template <class T, class Alloc>
+class hkArray
+{
+public:
+    T* m_data;
+    int m_size;
+    int m_capacityAndFlags;
+    ~hkArray()
+    {
+        m_size = 0;
+        if (m_capacityAndFlags >= 0)
+            hkContainerHeapAllocator_s_alloc.vtbl->bufFree(&hkContainerHeapAllocator_s_alloc, m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
+        m_data = 0;
+        m_capacityAndFlags = 0x80000000;
+    }
+};
+
+template <class K> struct hkMapOperations {};
+
+template <class K, class V, class Ops>
+class hkMapBase
+{
+public:
+    void* m_elem;
+    int m_numElems;
+    int m_hashMod;
+    ~hkMapBase();
+    void clearAndDeallocate(hkMemoryAllocator& alloc);
+    void clearAndDeallocate(Allocator_14382a4d0& alloc) { clearAndDeallocate((hkMemoryAllocator&)alloc); }
+};
+
+class hkBaseObject
+{
+public:
+    virtual ~hkBaseObject() {}
+};
+
+class hkReferencedObject : public hkBaseObject
+{
+public:
+    virtual ~hkReferencedObject() {}
+    unsigned short m_memSizeAndFlags;
+    unsigned short m_referenceCount;
+};
+
+class hkError : public hkReferencedObject
+{
+public:
+    virtual ~hkError() {}
+};
+
+class HavokError : public hkError
+{
+public:
+    struct hkFileLine { const char* file; int line; };
+    virtual ~HavokError();
+protected:
+    void KillArray(hkArray<hkFileLine, hkContainerHeapAllocator>& a);
+public:
+    hkArray<hkFileLine, hkContainerHeapAllocator> m_array;
+    hkMapBase<unsigned __int64, unsigned __int64, hkMapOperations<unsigned __int64> > m_map;
+};
+
+HavokError::~HavokError()
+{
+    KillArray(m_array);
+    m_map.clearAndDeallocate(hkContainerHeapAllocator_s_alloc);
+}
+}   // namespace f4m_140634720
+
+// @f4 0x1429d94d0
+// `dynamic initializer for 'bDisableHavokAsserts''   havokstream.cpp:83
+namespace f4m_1429d94e0 {
+// src: PC_PDB_2019 0x1429d94e0: bDisableHavokAsserts. One definition, two functions: its dynamic initializer 0x1429d94e0 and its atexit
+// destructor 0x142b70310.
+SettingT<INISettingCollection> bDisableHavokAsserts("bDisableHavokAsserts:HAVOK", false);
+}   // namespace f4m_1429d94e0
+
+// @f4 0x142b70300
+// `dynamic atexit destructor for 'bDisableHavokAsserts''
+namespace f4m_142b70310 {
+// src: PC_PDB_2019 0x1429d94e0: bDisableHavokAsserts. One definition, two functions: its dynamic initializer 0x1429d94e0 and its atexit
+// destructor 0x142b70310.
+SettingT<INISettingCollection> bDisableHavokAsserts("bDisableHavokAsserts:HAVOK", false);
+}   // namespace f4m_142b70310

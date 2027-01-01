@@ -1,0 +1,32 @@
+{
+"1": {
+"?DAT_142dc4770@f4m_14176a480@@3QBDB": "??_C@_0CE@OJADDKKF@Unregistered?5cache?5creator?5dispa@",
+"?DAT_142dc4798@f4m_14176a480@@3QBDB": "??_C@_0CP@FIKGLLLB@Collide?2Dispatcher?2hknpCollision@",
+"?acquireReadAccess@hknpThreadSafetyCheck@f4m_14176a150@@QEAAXXZ": "?acquireReadAccess@hknpThreadSafetyCheck@@QEAAXXZ",
+"?advanceToNewBlock@Reader@hkBlockStreamBase@f4m_14176a150@@IEAAPEBXXZ": "?advanceToNewBlock@Reader@hkBlockStreamBase@@IEAAPEBXXZ",
+"?construct@hknpTriggerCollisionCache@f4m_14176a150@@SAXAEBVhknpWorld@2@AEBVhknpBody@2@1PEAVhknpCollisionCacheWriter@2@@Z": "?construct@hknpTriggerCollisionCache@@SAXAEBVhknpWorld@@AEBVhknpBody@@1PEAVhknpCollisionCacheWriter@@@Z",
+"?dispatchBodyPairs@hknpCollisionDispatcher@f4m_14176a150@@QEBAXPEIBVhknpWorld@2@AEBVRange@hkBlockStreamBase@2@PEAVhknpCollisionCacheWriter@2@PEAV?$hkArray@VhknpCollisionCacheRange@f4m_14176a150@@UhkContainerHeapAllocator@@@@@Z": "?dispatchBodyPairs@hknpCollisionDispatcher@@QEBAXPEIBVhknpWorld@@AEBVRange@hkBlockStreamBase@@PEAVhknpCollisionCacheWriter@@PEAV?$hkArray@VhknpCollisionCacheRange@@UhkContainerHeapAllocator@@@@@Z",
+"?hkArrayBase_reserveExactly@f4m_14176a560@@YAPEAUHashSlot_14176a560@1@PEAUHashTable_14176a560@1@PEAU21@PEAXH@Z": "?_reserveExactly@?$hkArrayBase@VhknpCollisionCacheRange@@@@QEAA?AUhkResult@@AEAVhkMemoryAllocator@@H@Z",
+"?hkArrayUtil_reserve@f4m_14176a560@@YAXPEAUHashSlot_141763e10@1@PEAXPEAUHashTable_141763e10@1@HH@Z": "?_reserve@hkArrayUtil@@SA?AUhkResult@@AEAVhkMemoryAllocator@@PEAXHH@Z",
+"?hkContainerHeapAllocator_s_alloc@f4m_14176a670@@3UhkContainerHeapAllocator@1@A": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
+"?hkErrStream_ctor@f4m_14176a480@@YAXPEAX0H@Z": "??0hkErrStream@@QEAA@PEAXH@Z",
+"?hkErrStream_dtor@f4m_14176a480@@YAXPEAX@Z": "??1hkErrStream@@UEAA@XZ",
+"?hkError_messageError@f4m_14176a480@@YAHIPEAXPEBDH@Z": "?messageError@hkError@@SAHHPEBD0H@Z",
+"?hkOstream_op_shift_left@f4m_14176a480@@YAXPEAXPEBD@Z": "??6hkOstream@@QEAAAEAV0@PEBD@Z",
+"?hknpCollisionDispatcher_createCollisionCache@f4m_14176a5c0@@YAX_JHH_K111@Z": "?createCollisionCache@hknpCollisionDispatcher@@QEBAXW4Enum@hknpCollisionDispatchType@@0AEBVhknpWorld@@AEBVhknpBody@@2PEAVhknpCollisionCacheWriter@@@Z",
+"?hknpCollisionDispatcher_ctor@f4m_14176a090@@YAPEAUObject@1@PEAU21@@Z": "??0hknpCollisionDispatcher@@QEAA@XZ",
+"?hknpCompositeCompositeCollisionCache_construct@f4m_14176a090@@YAXXZ": "?construct@hknpCompositeCompositeCollisionCache@@SAXAEBVhknpWorld@@AEBVhknpBody@@1PEAVhknpCollisionCacheWriter@@@Z",
+"?hknpConvexCompositeCollisionCache_construct@f4m_14176a090@@YAXXZ": "?construct@hknpConvexCompositeCollisionCache@@SAXAEBVhknpWorld@@AEBVhknpBody@@1PEAVhknpCollisionCacheWriter@@@Z",
+"?hknpGskCollisionCache_construct@f4m_14176a090@@YAXXZ": "?construct@hknpGskCollisionCache@@SAXAEBVhknpWorld@@AEBVhknpBody@@1PEAVhknpCollisionCacheWriter@@@Z",
+"?hknpSignedDistanceFieldCollisionCache_construct@f4m_14176a090@@YAXXZ": "?construct@hknpSignedDistanceFieldCollisionCache@@SAXAEBVhknpWorld@@AEBVhknpBody@@1PEAVhknpCollisionCacheWriter@@@Z",
+"?nullCacheCreator_f@f4m_14176a090@@YAXXZ": "`anonymous namespace'::nullCacheCreator",
+"?nullCacheCreator_f@f4m_14176a4f0@@YAXXZ": "`anonymous namespace'::nullCacheCreator",
+"?releaseReadAccess@hknpThreadSafetyCheck@f4m_14176a150@@QEAAXXZ": "?releaseReadAccess@hknpThreadSafetyCheck@@QEAAXXZ",
+"?reserveExactly@?$hkArray@UhknpCollisionCacheRange@f4m_14176a670@@UhkContainerHeapAllocator@2@@f4m_14176a670@@QEAAPEAUhkResult@2@PEAU32@H@Z": "?reserveExactly@?$hkArray@VhknpCollisionCacheRange@@UhkContainerHeapAllocator@@@@QEAA?AUhkResult@@H@Z",
+"?setEndPoint@Range@hkBlockStreamBase@f4m_14176a150@@QEAAXPEIBVWriter@23@@Z": "?setEndPoint@Range@hkBlockStreamBase@@QEAAXPEIBVWriter@2@@Z",
+"?setToRange@Reader@hkBlockStreamBase@f4m_14176a150@@QEAAXPEBVRange@23@@Z": "?setToRange@Reader@hkBlockStreamBase@@QEAAXPEBVRange@2@@Z",
+"?unregisteredCacheCreator_f@f4m_14176a090@@YAXXZ": "`anonymous namespace'::unregisteredCacheCreator",
+"?unregisteredCacheCreator_f@f4m_14176a480@@YAXXZ": "`anonymous namespace'::unregisteredCacheCreator",
+"hkArrayUtil_reserve": "?_reserve@hkArrayUtil@@SA?AUhkResult@@AEAVhkMemoryAllocator@@PEAXHH@Z"
+}
+}

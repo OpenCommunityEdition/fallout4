@@ -1,0 +1,14 @@
+{
+"1": {
+"??0FileList@f4m_141b56a10@@QEAA@PEBD@Z": "??0BSSystemDir@@QEAA@PEBD@Z",
+"?BSSystemDir_DoClose@f4m_141b56a40@@YAXXZ": "?DoClose@BSSystemDir@@AEAA?AW4ErrorCode@BSSystemFile@@XZ",
+"?BSSystemDir_MakeEntireDirPath@f4m_141b56b30@@YAXPEAX@Z": "?MakeEntireDirPath@BSSystemDir@@SA_NPEBD@Z",
+"?BSSystemDir_MakePartialDirPath@f4m_141b56b30@@YAXPEAXH@Z": "?MakePartialDirPath@BSSystemDir@@SA_NPEBD_K@Z",
+"?BSSystemDir_cSep@f4m_141b56a50@@3DB": "?cSep@BSSystemDir@@0DB",
+"?BSSystemDir_dtor@f4m_141b56a40@@YAXXZ": "??1BSSystemDir@@QEAA@XZ",
+"?BSstrempty@f4m_141b56a50@@YA_NPEBD@Z": "?BSstrempty@@YA_NPEBD@Z",
+"?MakeDir@BSSystemDir@f4m_141b56a50@@SA?AW4ErrorCode@BSSystemFile@2@PEBD@Z": "?MakeDir@BSSystemDir@@SA?AW4ErrorCode@BSSystemFile@@PEBD@Z",
+"?MakePartialDirPath@BSSystemDir@f4m_141b56a50@@SA_NPEBD_K@Z": "?MakePartialDirPath@BSSystemDir@@SA_NPEBD_K@Z",
+"BSSystemDir_DoOpen": "?DoOpen@BSSystemDir@@AEAA?AW4ErrorCode@BSSystemFile@@PEBD@Z"
+}
+}

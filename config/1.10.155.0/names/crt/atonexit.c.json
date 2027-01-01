@@ -1,0 +1,13 @@
+{
+"1": {
+"?atexit@f4m_142936bcc@@YAHP6AXXZ@Z": "atexit",
+"?onexit_f@f4m_142936bcc@@YAP6AHXZP6AHXZ@Z": "_onexit",
+"onexitbegin_f": "__onexitbegin",
+"onexitend_f": "__onexitend"
+},
+"2": {
+"?atonexitinit@f4m_142936acc@@YAHXZ": "__atonexitinit",
+"?onexitbegin_f@f4m_142936acc@@3PEAP6AXXZEA": "__onexitbegin",
+"?onexitend@f4m_142936acc@@3PEAP6AXXZEA": "__onexitend"
+}
+}

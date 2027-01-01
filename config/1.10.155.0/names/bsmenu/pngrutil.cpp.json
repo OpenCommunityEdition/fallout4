@@ -1,0 +1,31 @@
+{
+"1": {
+"?DAT_14247a890@f4m_14247aba0@@3EA": "_sub_14247A890",
+"?DAT_14247a8e0@f4m_14247aba0@@3EA": "_sub_14247A8E0",
+"?DAT_14247a920@f4m_14247aba0@@3EA": "_sub_14247A920",
+"?DAT_14302bac0@f4m_14247b570@@3QBDB": "??_C@_0BB@BLPFHNNN@No?5image?5in?5file?$AA@",
+"?DAT_14302bad8@f4m_14247b570@@3QBDB": "??_C@_0BM@PFCLLCBO@Incorrect?5IEND?5chunk?5length?$AA@",
+"?FUN_14247a990@f4m_14247aba0@@YAXXZ": "_sub_14247A990",
+"?FUN_14247aa50@f4m_14247aba0@@YAXXZ": "_sub_14247AA50",
+"?png_calculate_crc@f4m_142479a20@@YAXPEAX00@Z": "png_calculate_crc",
+"?png_calculate_crc@f4m_14247b790@@YAXPEAUPngReadState@1@PEBE_K@Z": "png_calculate_crc",
+"?png_crc_error_f@f4m_142479a70@@YAHPEAX@Z": "png_crc_error",
+"?png_crc_finish@f4m_14247b570@@YAHPEAUpng_struct@1@I@Z": "png_crc_finish",
+"?png_crc_finish@f4m_14247b790@@YAHPEAUPngReadState@1@I@Z": "png_crc_finish",
+"?png_crc_read_f@f4m_142479a20@@YAXPEAX00@Z": "png_crc_read",
+"?png_error_f@f4m_14247b570@@YAXPEAUpng_struct@1@PEBD@Z": "png_error",
+"?png_error_f@f4m_14247b790@@YAXPEAUPngReadState@1@PEBD@Z": "png_error",
+"?png_handle_IEND_f@f4m_14247b570@@YAHPEAUpng_struct@1@_JI@Z": "png_handle_IEND",
+"?png_handle_sBIT@f4m_14247b790@@YAXPEAUPngReadState@1@PEAUPngImageInfo@1@I@Z": "png_handle_sBIT",
+"?png_read_data_f@f4m_142479a20@@YAXPEAX@Z": "png_read_data",
+"?png_read_data_f@f4m_142479a70@@YAXPEAXPEAEI@Z": "png_read_data",
+"?png_read_data_f@f4m_14247b790@@YAXPEAUPngReadState@1@PEAE_K@Z": "png_read_data",
+"?png_read_filter_row_f@f4m_14247aba0@@YAXPEAUHandler_14247aba0@1@PEAX11H@Z": "png_read_filter_row",
+"?png_set_sBIT@f4m_14247b790@@YAXPEAX0PEBX@Z": "png_set_sBIT",
+"?png_warning_f@f4m_14247b570@@YAXPEAUpng_struct@1@PEBD@Z": "png_warning",
+"?png_warning_f@f4m_14247b790@@YAXPEAUPngReadState@1@PEBD@Z": "png_warning"
+},
+"2": {
+"png_handle_pHYs_f": "png_handle_pHYs"
+}
+}

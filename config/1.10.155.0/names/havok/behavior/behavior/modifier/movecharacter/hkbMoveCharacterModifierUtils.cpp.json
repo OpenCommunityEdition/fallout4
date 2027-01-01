@@ -1,0 +1,6 @@
+{
+"1": {
+"?modifyInternal@hkbMoveCharacterModifierUtils@f4m_141fd3530@@SAXAEAUhkbMoveCharacterModifier@2@AEAUhkbGeneratorOutput@2@M@Z": "?modifyInternal@hkbMoveCharacterModifierUtils@@SAXAEAVhkbMoveCharacterModifier@@AEAVhkbGeneratorOutput@@M@Z",
+"hkVector4f_setRotatedDir": "?setRotatedDir@hkVector4f@@QEAAXAEBVhkQuaternionf@@AEBV1@@Z"
+}
+}

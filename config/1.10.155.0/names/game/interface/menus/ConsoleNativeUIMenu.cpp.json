@@ -1,0 +1,36 @@
+{
+"1": {
+"?ConsoleNativeUIMenu_ProcessMessage@f4m_141263360@@YAIPEAD0@Z": "?ProcessMessage@ConsoleNativeUIMenu@@UEAA?AW4UI_MESSAGE_RESULTS@@AEAVUIMessage@@@Z",
+"?ConsoleNativeUIMenu_ScalarDeletingDestructor@f4m_141263440@@YAPEAUConsoleNativeUIMenu@1@PEAU21@I@Z": "??_EConsoleNativeUIMenu@@UEAAPEAXI@Z",
+"?ConsoleNativeUIMenu_ctor@f4m_141263320@@YAPEAUObject@1@PEAU21@@Z": "??0ConsoleNativeUIMenu@@QEAA@AEBVUIMessage@@@Z",
+"?DAT_142d861b8@f4m_141263320@@3PAPEAXA": "??_7ConsoleNativeUIMenu@@6BSWFToCodeFunctionHandler@@@",
+"?DAT_142d861b8@f4m_141263440@@3QBQEBXB": "??_7ConsoleNativeUIMenu@@6BSWFToCodeFunctionHandler@@@",
+"?DAT_142d86268@f4m_141263320@@3PAPEAXA": "??_7ConsoleNativeUIMenu@@6BBSInputEventUser@@@",
+"?DAT_142d86268@f4m_141263440@@3QBQEBXB": "??_7ConsoleNativeUIMenu@@6BBSInputEventUser@@@",
+"?DAT_1458d0898@f4m_1412633b0@@3PEAXEA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VUI@@U?$BSTSingletonSDMOpStaticBuffer@VUI@@@@@@@@CAAEAPEAVUI@@XZ@4PEAV3@EA",
+"?DAT_1458d0898@f4m_142ac77b0@@3PEAXEA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VUI@@U?$BSTSingletonSDMOpStaticBuffer@VUI@@@@@@@@CAAEAPEAVUI@@XZ@4PEAV3@EA",
+"?DAT_145a66dd0@f4m_1412633b0@@3DA": "?cBuffer@?1??QBuffer@?$BSTSingletonSDMOpStaticBuffer@VUI@@@@SAPEAXXZ@4PADA",
+"?DAT_145a66dd0@f4m_142ac77b0@@3DA": "?cBuffer@?1??QBuffer@?$BSTSingletonSDMOpStaticBuffer@VUI@@@@SAPEAXXZ@4PADA",
+"?GameMenuBase_ctor@f4m_141263320@@YAXXZ": "??0GameMenuBase@@IEAA@XZ",
+"?GameMenuBase_dtor@f4m_141263440@@YAXPEAUConsoleNativeUIMenu@1@@Z": "??1GameMenuBase@@MEAA@XZ",
+"?InitIdentityMatrix_142ac7760@f4m_142ac7760@@YAXXZ": "`dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity''",
+"?Render_Matrix3x4_Identity@f4m_142ac7760@@3PAY03MA": "?Identity@?$Matrix3x4@M@Render@Scaleform@@2V123@A",
+"?Scaleform_Memory_pGlobalHeap@f4m_141263440@@3PEAUScaleformMemoryHeap@1@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",
+"?TMenuFactory_CreateMenu@f4m_1412633b0@@YAXXZ": "?CreateMenu@?$TMenuFactory@VConsoleNativeUIMenu@@$1?g_pConsoleNativeUIMenuNameA@@3PADA@@SAPEAVIMenu@@AEBVUIMessage@@@Z",
+"?TMenuFactory_CreateMenu@f4m_142ac77b0@@YAXXZ": "?CreateMenu@?$TMenuFactory@VConsoleNativeUIMenu@@$1?g_pConsoleNativeUIMenuNameA@@3PADA@@SAPEAVIMenu@@AEBVUIMessage@@@Z",
+"?TMenuFactory_ctor@f4m_1412633b0@@YAPEAURegistrar_TMenuFactory_ctor@1@PEAU21@PEAX@Z": "??0?$TMenuFactory@VConsoleNativeUIMenu@@$1?g_pConsoleNativeUIMenuNameA@@3PADA@@QEAA@P6AXXZ@Z",
+"?UI_RegisterMenu@f4m_1412633b0@@YAXPEAXPEBD00@Z": "?RegisterMenu@UI@@QEAAXPEBDP6APEAVIMenu@@AEBVUIMessage@@@ZP6AXXZ@Z",
+"?UI_RegisterMenu@f4m_142ac77b0@@YA_KPEAXPEBD0H@Z": "?RegisterMenu@UI@@QEAAXPEBDP6APEAVIMenu@@AEBVUIMessage@@@ZP6AXXZ@Z",
+"?UI_ctor@f4m_1412633b0@@YAPEAXPEAX@Z": "??0UI@@QEAA@XZ",
+"?UI_ctor@f4m_142ac77b0@@YAPEAXPEBD@Z": "??0UI@@QEAA@XZ",
+"?init_g_ConsoleNativeUIMenuFactory@f4m_142ac77b0@@YA_KXZ": "`dynamic initializer for 'g_ConsoleNativeUIMenuFactory''"
+},
+"2": {
+"??0GameMenuBase_FUN_140b324e0@f4m_141263490@@QEAA@XZ": "??0GameMenuBase@@IEAA@XZ",
+"??_7ConsoleNativeUIMenu@f4m_141263490@@6BBSInputEventUser@1@@": "??_7ConsoleNativeUIMenu@@6BBSInputEventUser@@@",
+"??_7ConsoleNativeUIMenu@f4m_141263490@@6BSWFToCodeFunctionHandler@1@@": "??_7ConsoleNativeUIMenu@@6BSWFToCodeFunctionHandler@@@",
+"?CreateMenu@?$TMenuFactory@VConsoleNativeUIMenu@f4m_141263490@@$1?g_pConsoleNativeUIMenuNameA@2@3PEADEA@f4m_141263490@@SAPEAVIMenu@2@AEBUUIMessage@2@@Z": "?CreateMenu@?$TMenuFactory@VConsoleNativeUIMenu@@$1?g_pConsoleNativeUIMenuNameA@@3PADA@@SAPEAVIMenu@@AEBVUIMessage@@@Z",
+"?Scaleform_Memory_pGlobalHeap@f4m_141263490@@3PEAVAllocator_141263490@1@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",
+"?etMemContextS@f4m_141263490@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
+}
+}

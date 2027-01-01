@@ -1,0 +1,11 @@
+{
+"1": {
+"?BSIDirectAtModifierSingleton_ctor@f4m_141739870@@YAPEAUDispatchObject141739870@1@PEAU21@@Z": "??0BSIDirectAtModifierSingleton@@IEAA@XZ",
+"?BSIDirectAtModifierSingleton_dtor@f4m_141739890@@YAXPEAUC141739890@1@@Z": "??1BSIDirectAtModifierSingleton@@MEAA@XZ",
+"?BSIDirectAtModifierSingleton_dtor@f4m_1417398a0@@YAXPEAXH@Z": "??1BSIDirectAtModifierSingleton@@MEAA@XZ",
+"?BSIDirectAtModifierSingleton_scalar_deleting_destructor@f4m_1417398a0@@YAPEAXPEAXH@Z": "??_EBSIDirectAtModifierSingleton@@MEAAPEAXI@Z",
+"?DAT_142dc2c48@f4m_141739870@@3QBDB": "??_7BSIDirectAtModifierSingleton@@6B@",
+"?FreeDefaultAlignedAllocation@f4m_1417398a0@@YAXPEAX@Z": "??3@YAXPEAX@Z",
+"DAT_142dc2c48": "??_7BSIDirectAtModifierSingleton@@6B@"
+}
+}

@@ -1,0 +1,18 @@
+{
+"1": {
+"??1SystemAllocator@Umbra@f4m_1428e3910@@UEAA@XZ": "??1SystemAllocator@Umbra@@UEAA@XZ",
+"??_7Allocator@Umbra@f4m_1428e3910@@6B@": "??_7Allocator@Umbra@@6B@",
+"??_7Allocator@Umbra@f4m_1428e3950@@6B@": "??_7Allocator@Umbra@@6B@",
+"??_7Object_1428e38d0@f4m_1428e38d0@@6B@": "??_7SystemAllocator@Umbra@@6B@",
+"??_7SystemAllocator@Umbra@f4m_1428e3910@@6B@": "??_7SystemAllocator@Umbra@@6B@",
+"??_7SystemAllocator@Umbra@f4m_1428e3950@@6B@": "??_7SystemAllocator@Umbra@@6B@",
+"?FUN_1428e3940@f4m_1428e3950@@YAPEAXPEAVSystemAllocator@Umbra@1@I@Z": "??_GSystemAllocator@Umbra@@UEAAPEAXI@Z",
+"?FreeDefaultAlignedAllocation@f4m_1428e3950@@YAXPEAX@Z": "??3@YAXPEAX@Z",
+"?Umbra_SystemAllocator_ctor@f4m_1428e38d0@@YAPEAUObject_1428e38d0@1@PEAU21@@Z": "??0SystemAllocator@Umbra@@QEAA@XZ",
+"?Umbra_Thread_allocTls@f4m_1428e38d0@@YAIXZ": "?allocTls@Thread@Umbra@@SAHXZ",
+"?dtor$0@?0??FUN_1428e3940@f4m_1428e3950@@YAPEAXPEAVSystemAllocator@Umbra@1@I@Z@4HA": "??_GSystemAllocator@Umbra@@UEAAPEAXI@Z",
+"?dtor$0@?0??Umbra_SystemAllocator_ctor@f4m_1428e38d0@@YAPEAUObject_1428e38d0@1@PEAU21@@Z@4HA": "??0SystemAllocator@Umbra@@QEAA@XZ",
+"?freeTls@Thread@Umbra@f4m_1428e3910@@SAXH@Z": "?freeTls@Thread@Umbra@@SAXH@Z",
+"?freeTls@Thread@Umbra@f4m_1428e3950@@SAXH@Z": "?freeTls@Thread@Umbra@@SAXH@Z"
+}
+}

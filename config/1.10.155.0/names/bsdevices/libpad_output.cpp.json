@@ -1,0 +1,39 @@
+{
+"1": {
+"?getDeviceByHandle@f4m_141b33e40@@YAPEAXPEAXE@Z": "?getDeviceByHandle@@YAPEAUDevice@@H_N@Z",
+"?getDeviceByHandle@f4m_141b33f30@@YAPEAUHidDeviceHandle@1@PEAUHidDeviceContext@1@_N@Z": "?getDeviceByHandle@@YAPEAUDevice@@H_N@Z",
+"?getDeviceByHandle@f4m_141b341c0@@YAPEAUPadDeviceSlot@1@I_N@Z": "?getDeviceByHandle@@YAPEAUDevice@@H_N@Z",
+"?getDeviceByHandle@f4m_141b34260@@YAPEAUDeviceConnection@1@PEAUDeviceManager@1@_N@Z": "?getDeviceByHandle@@YAPEAUDevice@@H_N@Z",
+"?libpadGetHostBdAddr@f4m_141b33e40@@YAIPEAXPEAE@Z": "?_libpadGetHostBdAddr@@YAHHPEAUScePadBdAddr@@@Z",
+"?libpadGetPadBdAddr@f4m_141b33f30@@YAHPEAUHidDeviceContext@1@PEAE@Z": "?_libpadGetPadBdAddr@@YAHHPEAUScePadBdAddr@@@Z",
+"?libpadReceiveFeatureReport@f4m_141b33e40@@YAHIPEAXI@Z": "?_libpadReceiveFeatureReport@@YAHHPEAEG@Z",
+"?libpadReceiveFeatureReport@f4m_141b33f30@@YAHIPEAEI@Z": "?_libpadReceiveFeatureReport@@YAHHPEAEG@Z",
+"?libpadSendFeatureReport@f4m_141b341c0@@YAHIPEBXI@Z": "?_libpadSendFeatureReport@@YAHHPEAEG@Z",
+"?libpadSendFeatureReport@f4m_141b34260@@YAHIPEBEI@Z": "?_libpadSendFeatureReport@@YAHHPEAEG@Z",
+"?libpadSetAudioOutPath@f4m_141b341c0@@YAIII@Z": "?_libpadSetAudioOutPath@@YAHHW4ScePadAudioOutPath@@@Z",
+"?libpadSetHostBdAddr@f4m_141b34260@@YAHPEAUDeviceManager@1@PEBUDeviceKeyRecord@1@@Z": "?_libpadSetHostBdAddr@@YAHHPEAUScePadBdAddr@@@Z"
+},
+"2": {
+"?DAT_142e0e950@f4m_141b34490@@3QBEB": "data_142e0e950",
+"?DAT_142e0e9d0@f4m_141b34490@@3QBEB": "data_142e0e9d0",
+"?DAT_142e0ea50@f4m_141b34490@@3QBEB": "data_142e0ea50",
+"?FUN_141b34690@f4m_141b34340@@YAXXZ": "_sub_141B34690",
+"?FUN_141b34690@f4m_141b34490@@YAXXZ": "_sub_141B34690",
+"?getDeviceByHandle@f4m_141b34020@@YAPEAUIdObject@1@IH@Z": "?getDeviceByHandle@@YAPEAUDevice@@H_N@Z",
+"?getDeviceByHandle@f4m_141b34340@@YAPEAUDevice_141b34340@1@PEAXI@Z": "?getDeviceByHandle@@YAPEAUDevice@@H_N@Z",
+"?getDeviceByHandle@f4m_141b34490@@YAPEAUPadControllerContext@1@HH@Z": "?getDeviceByHandle@@YAPEAUDevice@@H_N@Z",
+"?libpadResetLightBar@f4m_141b34020@@YAHI@Z": "?_libpadResetLightBar@@YAHH@Z",
+"?libpadSendOutputReportAsync@f4m_141b34340@@YAIIPEAUCommand_141b34340@1@IPEAX@Z": "?_libpadSendOutputReportAsync@@YAHHPEAEGP6AXHHH@Z@Z",
+"?libpadSendOutputReportAsync@f4m_141b34490@@YAHIPEAUPadOutputReport@1@IP6AXXZ@Z": "?_libpadSendOutputReportAsync@@YAHHPEAEGP6AXHHH@Z@Z",
+"?libpadSetLightBar2@f4m_141b34020@@YAHIPEAUByteTriple@1@@Z": "?_libpadSetLightBar2@@YAHHPEBUScePadColor@@@Z",
+"?libpadSetLightBar2@f4m_141b34340@@YAIPEAXPEBE@Z": "?_libpadSetLightBar2@@YAHHPEBUScePadColor@@@Z",
+"?libpadSetVolumeGain@f4m_141b34490@@YAHHPEBUPadLightColorParam@1@@Z": "?_libpadSetVolumeGain@@YAHHPEBUScePadVolumeGain@@@Z",
+"?setSystemColor@f4m_141b34020@@YAHPEAUIdObject@1@@Z": "?setSystemColor@@YAHPEAUDevice@@@Z",
+"FUN_141b34690": "_sub_141B34690",
+"__ImageBase": "_sub_140000000",
+"getDeviceByHandle": "?getDeviceByHandle@@YAPEAUDevice@@H_N@Z",
+"libpadGetSystemTime": "?_libpadGetSystemTime@@YA_KXZ",
+"libpadRumbleStartDualShockEffect2": "?_libpadRumbleStartDualShockEffect2@@YAHHEE@Z",
+"libpadSendOutputReportAsync": "?_libpadSendOutputReportAsync@@YAHHPEAEGP6AXHHH@Z@Z"
+}
+}

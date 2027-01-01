@@ -1,0 +1,36 @@
+{
+"1": {
+"??0Atoms@hkpBallAndSocketConstraintData@f4m_14192d620@@QEAA@XZ": "??0Atoms@hkpBallAndSocketConstraintData@@QEAA@XZ",
+"??4hkUFloat8@f4m_14192d620@@QEAAAEAV01@AEBM@Z": "??4hkUFloat8@@QEAAAEAV0@AEBM@Z",
+"?DAT_142c48d60@f4m_14192d5a0@@3MA": "__real@3f800000",
+"?getNotifiedBodyIndex@hkpBallAndSocketConstraintData@f4m_14192d550@@UEBAEXZ": "?getNotifiedBodyIndex@hkpBallAndSocketConstraintData@@UEBAEXZ",
+"?getType@hkpBallAndSocketConstraintData@f4m_14192d490@@UEBAHXZ": "?getType@hkpBallAndSocketConstraintData@@UEBAHXZ",
+"?hkMemoryRouter_s_memoryRouter@f4m_14192d6a0@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
+"?hkpBallAndSocketConstraintData_getBreachImpulse@Obj_14192d4f0@f4m_14192d4f0@@QEAAMXZ": "?getBreachImpulse@hkpBallAndSocketConstraintData@@UEBAMXZ",
+"?hkpBallAndSocketConstraintData_getConstraintInfo@f4m_14192d4c0@@YAXPEAUObject@1@PEAX@Z": "?getConstraintInfo@hkpBallAndSocketConstraintData@@UEBAXAEAUConstraintInfo@hkpConstraintData@@@Z",
+"?hkpBallAndSocketConstraintData_getInertiaStabilizationFactor@f4m_14192d580@@YAPEAUObject2@1@PEAUObject@1@PEAU21@PEAUObject3@1@@Z": "?getInertiaStabilizationFactor@hkpBallAndSocketConstraintData@@UEBA?AUhkResult@@AEAM@Z",
+"?hkpBallAndSocketConstraintData_getMaximumLinearImpulse@Obj_14192d520@f4m_14192d520@@QEAAMXZ": "?getMaximumLinearImpulse@hkpBallAndSocketConstraintData@@UEBAMXZ",
+"?hkpBallAndSocketConstraintData_isValid@f4m_14192d4a0@@YAPEAUObject2@1@PEAUObject@1@PEAU21@@Z": "?isValid@hkpBallAndSocketConstraintData@@UEBA?AVhkBool@@XZ",
+"?hkpBallAndSocketConstraintData_op_delete@f4m_14192d6a0@@YAXPEAUGameObject@1@_K@Z": "??3hkpBallAndSocketConstraintData@@SAXPEAX_K@Z",
+"?hkpBallAndSocketConstraintData_setBodyToNotify@f4m_14192d530@@YAXPEAVhkpBallAndSocketConstraintData@1@H@Z": "?setBodyToNotify@hkpBallAndSocketConstraintData@@UEAAXH@Z",
+"?hkpBallAndSocketConstraintData_setBreachImpulse@Obj_14192d4e0@f4m_14192d4e0@@QEAAXM@Z": "?setBreachImpulse@hkpBallAndSocketConstraintData@@UEAAXM@Z",
+"?hkpBallAndSocketConstraintData_setInBodySpace@f4m_14192d3b0@@YAXPEAUTransform_14192d3b0@1@PEBT__m128@@1@Z": "?setInBodySpace@hkpBallAndSocketConstraintData@@QEAAXAEBVhkVector4f@@0@Z",
+"?hkpBallAndSocketConstraintData_setInertiaStabilizationFactor@f4m_14192d5a0@@YAPEAUOut@1@PEAUTarget@1@PEAU21@M@Z": "?setInertiaStabilizationFactor@hkpBallAndSocketConstraintData@@UEAA?AUhkResult@@M@Z",
+"?hkpBallAndSocketConstraintData_setSolvingMethod@f4m_14192d560@@YAXPEAXI@Z": "?setSolvingMethod@hkpBallAndSocketConstraintData@@UEAAXW4SolvingMethod@hkpConstraintAtom@@@Z",
+"?hkpConstraintData_getConstraintInfoUtil@f4m_14192d4c0@@YAXPEAXH0@Z": "?getConstraintInfoUtil@hkpConstraintData@@SAXPEBUhkpConstraintAtom@@HAEAUConstraintInfo@1@@Z",
+"?setInWorldSpace@hkpBallAndSocketConstraintData@f4m_14192d3d0@@QEAAXAEBVhkTransformf@@0AEBVhkVector4f@@@Z": "?setInWorldSpace@hkpBallAndSocketConstraintData@@QEAAXAEBVhkTransformf@@0AEBVhkVector4f@@@Z",
+"?target_14192d6f0@f4m_14192d6f0@@YAPEAUhkObj@1@PEAU21@I@Z": "??_EhkpBallAndSocketConstraintData@@UEAAPEAXI@Z",
+"DAT_142c4a7c0": "??_7hkBaseObject@@6B@",
+"hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A"
+},
+"2": {
+"?DAT_142cbf224@f4m_14192d5f0@@3MA": "__real@7f7fffee",
+"?hkpBallAndSocketConstraintData_getRuntimeInfo@f4m_14192d5f0@@YAXPEBUConstraintData@1@_NPEAURuntimeInfo@1@@Z": "?getRuntimeInfo@hkpBallAndSocketConstraintData@@UEBAXVhkBool@@AEAURuntimeInfo@hkpConstraintData@@@Z",
+"?setMaximumLinearImpulse@hkpBallAndSocketConstraintData@f4m_14192d500@@UEAAXM@Z": "?setMaximumLinearImpulse@hkpBallAndSocketConstraintData@@UEAAXM@Z"
+},
+"3": {
+"??0Atoms@hkpBallAndSocketConstraintData@f4m_14192d360@@QEAA@XZ": "??0Atoms@hkpBallAndSocketConstraintData@@QEAA@XZ",
+"??0hkpBallAndSocketConstraintData@f4m_14192d360@@QEAA@XZ": "??0hkpBallAndSocketConstraintData@@QEAA@XZ",
+"??_7hkpBallAndSocketConstraintData@f4m_14192d360@@6B@": "??_7hkpBallAndSocketConstraintData@@6B@"
+}
+}

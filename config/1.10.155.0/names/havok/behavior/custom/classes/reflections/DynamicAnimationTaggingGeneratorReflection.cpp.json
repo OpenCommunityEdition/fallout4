@@ -1,0 +1,28 @@
+{
+"1": {
+"??0DynamicAnimationTaggingGenerator@f4m_141df3100@@QEAA@VhkFinishLoadedObjectFlag@1@@Z": "??0DynamicAnimationTaggingGenerator@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
+"?DAT_142e7fc90@f4m_142b093a0@@3PADA": "??_C@_0CB@EEDGJOP@DynamicAnimationTaggingGenerator@",
+"?DAT_142e7fc90@f4m_142b09410@@3PADA": "??_C@_0CB@EEDGJOP@DynamicAnimationTaggingGenerator@",
+"?DAT_142e7fcb8@f4m_142b09410@@3PADA": "??_C@_0CC@FAKAFNDI@?$CBDynamicAnimationTaggingGenerato@",
+"?DAT_14656fa48@f4m_142b09410@@3PEBXEB": "?DynamicAnimationTaggingGeneratorTypeInfo@@3VhkTypeInfo@@B+0x8",
+"?DAT_14656fa50@f4m_142b09410@@3P6AXXZEA": "?DynamicAnimationTaggingGeneratorTypeInfo@@3VhkTypeInfo@@B+0x10",
+"?DAT_14656fa58@f4m_142b09410@@3P6AXXZEA": "?DynamicAnimationTaggingGeneratorTypeInfo@@3VhkTypeInfo@@B+0x18",
+"?DAT_14656fa60@f4m_142b09410@@3PEAXEA": "?DynamicAnimationTaggingGeneratorTypeInfo@@3VhkTypeInfo@@B+0x20",
+"?DAT_14656fa68@f4m_142b09410@@3_KA": "?DynamicAnimationTaggingGeneratorTypeInfo@@3VhkTypeInfo@@B+0x28",
+"?DynamicAnimationTaggingGeneratorClass_Members@f4m_142b093a0@@3PADA": "DynamicAnimationTaggingGeneratorClass_Members",
+"?DynamicAnimationTaggingGeneratorClass_f@f4m_142b093a0@@3PADA": "?DynamicAnimationTaggingGeneratorClass@@3VhkClass@@B",
+"?DynamicAnimationTaggingGeneratorTypeInfo_f@f4m_142b09410@@3PEBXEB": "?DynamicAnimationTaggingGeneratorTypeInfo@@3VhkTypeInfo@@B",
+"?DynamicAnimationTaggingGenerator_Default@f4m_142b093a0@@3PADA": "DynamicAnimationTaggingGenerator_Default",
+"?DynamicAnimationTaggingGenerator_ctor@f4m_141df30d0@@YAXPEAX@Z": "??0DynamicAnimationTaggingGenerator@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
+"?cleanupLoadedObjectDynamicAnimationTaggingGenerator_f@f4m_141df30f0@@YAXPEAUObject@1@@Z": "cleanupLoadedObjectDynamicAnimationTaggingGenerator",
+"?cleanupLoadedObjectDynamicAnimationTaggingGenerator_f@f4m_142b09410@@YAXXZ": "cleanupLoadedObjectDynamicAnimationTaggingGenerator",
+"?finishLoadedObjectDynamicAnimationTaggingGenerator_f@f4m_141df30d0@@YAXPEAX@Z": "finishLoadedObjectDynamicAnimationTaggingGenerator",
+"?finishLoadedObjectDynamicAnimationTaggingGenerator_f@f4m_142b09410@@YAXXZ": "finishLoadedObjectDynamicAnimationTaggingGenerator",
+"?getVtableDynamicAnimationTaggingGenerator@f4m_141df3100@@YAPEAXXZ": "getVtableDynamicAnimationTaggingGenerator",
+"?getVtableDynamicAnimationTaggingGenerator_f@f4m_142b09410@@YAPEAXXZ": "getVtableDynamicAnimationTaggingGenerator",
+"?hkClass_ctor@f4m_142b093a0@@YAXPEAX00I_KI1I0I01II@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
+"?hkbGeneratorClass@f4m_142b093a0@@3PADA": "?hkbGeneratorClass@@3VhkClass@@B",
+"?init_DynamicAnimationTaggingGeneratorClass@f4m_142b093a0@@YAXXZ": "`dynamic initializer for 'DynamicAnimationTaggingGeneratorClass''",
+"?init_DynamicAnimationTaggingGeneratorTypeInfo@f4m_142b09410@@YAXXZ": "`dynamic initializer for 'DynamicAnimationTaggingGeneratorTypeInfo''"
+}
+}

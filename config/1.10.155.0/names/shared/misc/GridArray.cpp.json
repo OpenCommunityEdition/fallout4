@@ -1,0 +1,19 @@
+{
+"1": {
+"?ConstructGridArray@f4m_1401d2730@@YAXPEAUGridArray@1@@Z": "??1GridArray@@UEAA@XZ",
+"?DAT_142c5efb8@f4m_1401d2710@@3QBDB": "??_7GridArray@@6B@",
+"?DAT_142c5efb8@f4m_1401d2730@@3QBQEBXB": "??_7GridArray@@6B@",
+"?DAT_142c5efb8@f4m_1401d2a70@@3DA": "??_7GridArray@@6B@",
+"?DAT_1438cc980@f4m_1401d2a70@@3EA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
+"?DAT_1438cce00@f4m_1401d2a70@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
+"?GridArray_DetachAll@GridArray@f4m_1401d2770@@QEAAXXZ": "?DetachAll@GridArray@@UEAAXXZ",
+"?GridArray_Init@f4m_1401d2750@@YAXPEAUObject@1@@Z": "?Init@GridArray@@QEAAXXZ",
+"?GridArray_KillAll@f4m_1401d27e0@@YAX_J@Z": "?KillAll@GridArray@@UEAAXXZ",
+"?GridArray_SetCenter@GridArray@f4m_1401d27f0@@QEAA_NHH@Z": "?SetCenter@GridArray@@UEAA_NHH@Z",
+"?GridArray_Shift@GridArray@f4m_1401d2840@@QEAAXHH@Z": "?Shift@GridArray@@UEAAXHH@Z",
+"?GridArray_ctor@f4m_1401d2710@@YAPEAUDispatchObject1401d2710@1@PEAU21@@Z": "??0GridArray@@QEAA@XZ",
+"?GridArray_scalar_deleting_destructor@f4m_1401d2a70@@YAPEAXPEAUPolymorphicObject@1@I@Z": "??_EGridArray@@UEAAPEAXI@Z",
+"?MemoryManager_Deallocate@f4m_1401d2a70@@YAXPEAX0I@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
+"?MemoryManager_UpdateInitState@f4m_1401d2a70@@YAXPEAX0@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z"
+}
+}

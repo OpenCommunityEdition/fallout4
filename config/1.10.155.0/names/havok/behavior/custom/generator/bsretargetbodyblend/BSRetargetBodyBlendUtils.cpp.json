@@ -1,0 +1,27 @@
+{
+"1": {
+"?cos_14200d1e0@hkMath@f4m_14200d1e0@@YAMM@Z": "hkMath::cos",
+"?quadCos_14200d0b0@hkMath@f4m_14200d0b0@@YA?AT__m128@@AEBT3@@Z": "hkMath::quadCos",
+"hkMath_hkSse_DP1": "?hkSse_DP1@hkMath@@3QBHB",
+"hkMath_hkSse_DP2": "?hkSse_DP2@hkMath@@3QBHB",
+"hkMath_hkSse_DP3": "?hkSse_DP3@hkMath@@3QBHB",
+"hkMath_hkSse_cosCoeff0": "?hkSse_cosCoeff0@hkMath@@3QBHB",
+"hkMath_hkSse_cosCoeff1": "?hkSse_cosCoeff1@hkMath@@3QBHB",
+"hkMath_hkSse_cosCoeff2": "?hkSse_cosCoeff2@hkMath@@3QBHB",
+"hkMath_hkSse_floatHalf": "?hkSse_floatHalf@hkMath@@3QBHB",
+"hkMath_hkSse_floatOne": "?hkSse_floatOne@hkMath@@3QBHB",
+"hkMath_hkSse_fourOverPi": "?hkSse_fourOverPi@hkMath@@3QBHB",
+"hkMath_hkSse_intOne": "?hkSse_intOne@hkMath@@3QBHB",
+"hkMath_hkSse_signMask": "?hkSse_signMask@hkMath@@3QBHB",
+"hkMath_hkSse_sinCoeff0": "?hkSse_sinCoeff0@hkMath@@3QBHB",
+"hkMath_hkSse_sinCoeff1": "?hkSse_sinCoeff1@hkMath@@3QBHB",
+"hkMath_hkSse_sinCoeff2": "?hkSse_sinCoeff2@hkMath@@3QBHB"
+},
+"2": {
+"?DAT_142c5b760@@3VhkSimdFloat32@@B": "__xmm@3f8000003f8000003f8000003f800000",
+"?hkaPose_accessUnsyncedPoseLocalSpace@@YAAEAV?$hkArray@VhkQsTransformf@@UhkContainerHeapAllocator@@@@PEAVhkaPose@@@Z": "?accessUnsyncedPoseLocalSpace@hkaPose@@QEAAAEAV?$hkArray@VhkQsTransformf@@UhkContainerHeapAllocator@@@@XZ",
+"?hkaPose_dtor@@YAXPEAVhkaPose@@@Z": "??1hkaPose@@QEAA@XZ",
+"?hkaPose_getSyncedPoseLocalSpace@@YAAEBV?$hkArray@VhkQsTransformf@@UhkContainerHeapAllocator@@@@PEBVhkaPose@@@Z": "?getSyncedPoseLocalSpace@hkaPose@@QEBAAEBV?$hkArray@VhkQsTransformf@@UhkContainerHeapAllocator@@@@XZ",
+"?hkbContext_getWorldUpWS@@YAAEBVhkVector4f@@AEBVhkbContext@@@Z": "?getWorldUpWS@hkbContext@@QEBAAEBVhkVector4f@@XZ"
+}
+}

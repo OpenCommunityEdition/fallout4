@@ -1,0 +1,12 @@
+{
+"1": {
+"?cleanupLoadedObjecthclBufferUsage_f@f4m_141e07160@@YAXXZ": "cleanupLoadedObjecthclBufferUsage",
+"?hclBufferUsageClass_Members@f4m_142b11af0@@3PAEA": "hclBufferUsageClass_Members",
+"?hclBufferUsageClass_f@f4m_141e07150@@3PAEA": "?hclBufferUsageClass@@3VhkClass@@B",
+"?hclBufferUsageClass_f@f4m_142b11af0@@3PAEA": "?hclBufferUsageClass@@3VhkClass@@B",
+"?hclBufferUsageEnums@f4m_142b11af0@@3PAEA": "hclBufferUsageEnums",
+"?hclBufferUsage_staticClass@f4m_141e07150@@YAPEAXXZ": "?staticClass@hclBufferUsage@@SAAEBVhkClass@@XZ",
+"?hkClass_ctor@f4m_142b11af0@@YAXPEAXPEBDHI_JH0I0I22HH@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
+"?init_hclBufferUsageClass@f4m_142b11af0@@YAXXZ": "`dynamic initializer for 'hclBufferUsageClass''"
+}
+}

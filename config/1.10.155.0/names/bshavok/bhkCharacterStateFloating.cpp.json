@@ -1,0 +1,25 @@
+{
+"1": {
+"?DAT_142c4a7c0@f4m_141e14d40@@3QBQEBXB": "??_7hkBaseObject@@6B@",
+"?DAT_142e9a108@f4m_141e14ac0@@3PAPEAXA": "??_7bhkCharacterStateFloating@@6B@",
+"?DeletebhkCharacterStateFloating@f4m_141e14d40@@YAPEAXPEAXI@Z": "??_EbhkCharacterStateFloating@@UEAAPEAXI@Z",
+"?bhkCharacterStateFloating_ctor@f4m_141e14ac0@@YAPEAUObject@1@PEAU21@@Z": "??0bhkCharacterStateFloating@@QEAA@XZ",
+"?bhkCharacterStateFloating_getType@f4m_141e14ae0@@YAIPEBVbhkCharacterStateFloating@1@@Z": "?getType@bhkCharacterStateFloating@@UEBA?AW4hknpCharacterStateType@hknpCharacterState@@XZ",
+"?bhkConvert_init_fBS2HkScaleSC@f4m_142b146d0@@YAXXZ": "bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''",
+"?fBS2HkScaleSC_f@f4m_142b146d0@@3MA": "fBS2HkScaleSC",
+"?fHk2BSScaleSC@f4m_142b146d0@@3MA": "fHk2BSScaleSC",
+"?hkMemoryRouter_s_memoryRouter@f4m_141e14d40@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A"
+},
+"2": {
+"?ApplyVelocityMod@bhkCharacterController@f4m_141e14af0@@QEAAXXZ": "?ApplyVelocityMod@bhkCharacterController@@QEAAXXZ",
+"?GetLinearVelocity@bhkCharacterController@f4m_141e14af0@@QEBAXAEAVNiPoint3@@@Z": "?GetLinearVelocity@bhkCharacterController@@QEBAXAEAVNiPoint3@@@Z",
+"?GetPosition@bhkCharacterController@f4m_141e14af0@@QEBAXAEAVNiPoint3@@@Z": "?GetPosition@bhkCharacterController@@QEBAXAEAVNiPoint3@@@Z",
+"?Update@bhkCharacterStateFloating@f4m_141e14af0@@UEAAXAEAVbhkCharacterController@2@@Z": "?Update@bhkCharacterStateFloating@@UEAAXAEAVbhkCharacterController@@@Z",
+"?UpdateState@bhkCharacterController@f4m_141e14af0@@QEAAXXZ": "?UpdateState@bhkCharacterController@@QEAAXXZ",
+"?bhkCharacterController_UpVecSC@f4m_141e14af0@@3VhkVector4f@@A": "?UpVecSC@bhkCharacterController@@2VhkVector4f@@B",
+"?calculateMovement@hknpCharacterMovementUtil@f4m_141e14af0@@SAXAEBUhknpMovementUtilInput@12@AEAVhkVector4f@@@Z": "?calculateMovement@hknpCharacterMovementUtil@@SAXAEBUhknpMovementUtilInput@1@AEAVhkVector4f@@@Z",
+"?fBS2HkScaleSC@f4m_141e14af0@@3MA": "fBS2HkScaleSC",
+"?fHk2BSScaleSC@f4m_141e14af0@@3MA": "fHk2BSScaleSC",
+"hkVector4fComparison_maskToComparison_f": "hkVector4fComparison_maskToComparison"
+}
+}

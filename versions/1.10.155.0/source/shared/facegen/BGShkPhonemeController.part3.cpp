@@ -1,0 +1,83 @@
+#include "f4_common.h"
+#include "Setting.h"
+#include <new>
+
+// @f4 0x142a519a0
+// `dynamic initializer for 'registerPhonemeController''   bgshkphonemecontroller.cpp:78
+namespace f4m_142a519b0 {
+// A pooled, case-insensitive string handle.  src: modding community
+class BSFixedString {
+public:
+    BSFixedString(const char* string);
+    ~BSFixedString();
+    const char* data;
+};
+
+class BShkNonTransformController;
+class BGShkPhonemeController;
+
+// Creates objects of one interface.  src: RTTI
+template <class Interface>
+class IBSTCreator {
+public:
+    virtual ~IBSTCreator() {}
+};
+
+// Creates a Derived as its Base.  src: RTTI
+template <class Derived, class Base>
+struct BSTDerivedCreator : IBSTCreator<Base> {
+};
+
+// The registry of creators by name.  src: RTTI
+template <class Key, class Interface, int32_t Size>
+class BSTCreateFactoryManager;
+
+// The name map inside the creator registry.
+struct CreatorMap;
+
+struct CreatorRegistry {
+    void* vtable;
+    CreatorMap* map;
+};
+
+CreatorRegistry* BSTSingletonImplicit_QInstance();
+void BSTScatterTableBase_SetAtImpl(void* map, const BSFixedString& name, void* const& creator);
+
+// A creator that registers itself under its name when constructed.  src: RTTI
+template <class Creator, class Manager>
+class AutoRegisterFactory : public Creator {
+public:
+    AutoRegisterFactory(const BSFixedString& name) {
+        void* creator = this;
+        BSTScatterTableBase_SetAtImpl(reinterpret_cast<char*>(BSTSingletonImplicit_QInstance()) + 8, name, creator);
+    }
+};
+
+// The registered creator of one class.  src: RTTI
+template <class Object, class Manager>
+class AutoRegisterCreator
+    : public AutoRegisterFactory<BSTDerivedCreator<Object, BShkNonTransformController>, Manager> {
+public:
+    AutoRegisterCreator(const BSFixedString& name)
+        : AutoRegisterFactory<BSTDerivedCreator<Object, BShkNonTransformController>, Manager>(name) {}
+};
+
+typedef AutoRegisterCreator<BGShkPhonemeController, BSTCreateFactoryManager<BSFixedString, BShkNonTransformController, 32> >
+    PhonemeControllerCreator;
+
+extern char registerPhonemeController_f[8];
+
+// Constructs the creator in its static storage.
+inline void ConstructCreator(void* storage, const BSFixedString& name) {
+    new (storage) PhonemeControllerCreator(name);
+}
+
+void destroy_registerPhonemeController();
+void atexit_f(void (*function)());
+
+// Registers the "hkPhoneme" controller creator at start-up and its destructor for exit.
+void init_registerPhonemeController() {
+    ConstructCreator(registerPhonemeController_f, BSFixedString("hkPhoneme"));
+    atexit_f(destroy_registerPhonemeController);
+}
+}   // namespace f4m_142a519b0

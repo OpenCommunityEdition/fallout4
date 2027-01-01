@@ -1,0 +1,24 @@
+{
+"1": {
+"?DAT_146575138@f4m_142b115e0@@3PEBDEB": "?hknpMotionPropertiesLibraryTypeInfo@@3VhkTypeInfo@@B+0x8",
+"?DAT_146575140@f4m_142b115e0@@3PEAXEA": "?hknpMotionPropertiesLibraryTypeInfo@@3VhkTypeInfo@@B+0x10",
+"?DAT_146575148@f4m_142b115e0@@3PEAXEA": "?hknpMotionPropertiesLibraryTypeInfo@@3VhkTypeInfo@@B+0x18",
+"?DAT_146575150@f4m_142b115e0@@3PEAXEA": "?hknpMotionPropertiesLibraryTypeInfo@@3VhkTypeInfo@@B+0x20",
+"?DAT_146575158@f4m_142b115e0@@3_KA": "?hknpMotionPropertiesLibraryTypeInfo@@3VhkTypeInfo@@B+0x28",
+"?cleanupLoadedObjecthknpMotionPropertiesLibrary_f@f4m_141e06d70@@YAXPEAUObject@1@@Z": "cleanupLoadedObjecthknpMotionPropertiesLibrary",
+"?cleanupLoadedObjecthknpMotionPropertiesLibrary_f@f4m_142b115e0@@YAXPEAX@Z": "cleanupLoadedObjecthknpMotionPropertiesLibrary",
+"?finishLoadedObjecthknpMotionPropertiesLibrary_f@f4m_141e06d50@@YAXPEAX@Z": "finishLoadedObjecthknpMotionPropertiesLibrary",
+"?finishLoadedObjecthknpMotionPropertiesLibrary_f@f4m_142b115e0@@YAXPEAX@Z": "finishLoadedObjecthknpMotionPropertiesLibrary",
+"?getVtablehknpMotionPropertiesLibrary_f@f4m_141e06d80@@YAPEAXXZ": "getVtablehknpMotionPropertiesLibrary",
+"?getVtablehknpMotionPropertiesLibrary_f@f4m_142b115e0@@YAPEAXXZ": "getVtablehknpMotionPropertiesLibrary",
+"?hkClass_ctor@f4m_142b11570@@YAXPEAXPEBD0I_JH2H0I22HH@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
+"?hkReferencedObjectClass_f@f4m_142b11570@@3PAEA": "?hkReferencedObjectClass@@3VhkClass@@B",
+"?hknpMotionPropertiesLibraryClass_f@f4m_142b11570@@3PAEA": "?hknpMotionPropertiesLibraryClass@@3VhkClass@@B",
+"?hknpMotionPropertiesLibraryTypeInfo_f@f4m_142b115e0@@3PEBDEB": "?hknpMotionPropertiesLibraryTypeInfo@@3VhkTypeInfo@@B",
+"?hknpMotionPropertiesLibrary_Members@f4m_142b11570@@3PAEA": "?Members@hknpMotionPropertiesLibrary@@2QBUhkInternalClassMember@@B",
+"?hknpMotionPropertiesLibrary_ctor@f4m_141e06d50@@YAXPEAX@Z": "??0hknpMotionPropertiesLibrary@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
+"?init_hknpMotionPropertiesLibraryClass@f4m_142b11570@@YAXXZ": "`dynamic initializer for 'hknpMotionPropertiesLibraryClass''",
+"?init_hknpMotionPropertiesLibraryTypeInfo@f4m_142b115e0@@YAXXZ": "`dynamic initializer for 'hknpMotionPropertiesLibraryTypeInfo''",
+"hknpMotionPropertiesLibrary_ctor": "??0hknpMotionPropertiesLibrary@@QEAA@VhkFinishLoadedObjectFlag@@@Z"
+}
+}

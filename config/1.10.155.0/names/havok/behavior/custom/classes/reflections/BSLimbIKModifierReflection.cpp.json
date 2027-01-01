@@ -1,0 +1,27 @@
+{
+"1": {
+"?BSLimbIKModifierClass_f@f4m_142b077f0@@3PAEA": "?BSLimbIKModifierClass@@3VhkClass@@B",
+"?BSLimbIKModifierTypeInfo_f@f4m_142b07860@@3PEBXEB": "?BSLimbIKModifierTypeInfo@@3VhkTypeInfo@@B",
+"?BSLimbIKModifier_Default@f4m_142b077f0@@3QBDB": "BSLimbIKModifier_Default",
+"?BSLimbIKModifier_Members@f4m_142b077f0@@3PAEA": "?Members@BSLimbIKModifier@@2QBUhkInternalClassMember@@B",
+"?BSLimbIKModifier_ctor@f4m_141df1790@@YAXPEAX@Z": "??0BSLimbIKModifier@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
+"?BSLimbIKModifier_ctor@f4m_141df17c0@@YAXPEAUResult@1@H@Z": "??0BSLimbIKModifier@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
+"?DAT_142e793f8@f4m_142b07860@@3PADA": "??_C@_0BB@MAMKPOGF@BSLimbIKModifier?$AA@",
+"?DAT_142e79410@f4m_142b07860@@3PADA": "??_C@_0BC@NMCKMOEE@?$CBBSLimbIKModifier?$AA@",
+"?DAT_14656e898@f4m_142b07860@@3PEBXEB": "?BSLimbIKModifierTypeInfo@@3VhkTypeInfo@@B+0x8",
+"?DAT_14656e8a0@f4m_142b07860@@3P6AXXZEA": "?BSLimbIKModifierTypeInfo@@3VhkTypeInfo@@B+0x10",
+"?DAT_14656e8a8@f4m_142b07860@@3P6AXXZEA": "?BSLimbIKModifierTypeInfo@@3VhkTypeInfo@@B+0x18",
+"?DAT_14656e8b0@f4m_142b07860@@3PEAXEA": "?BSLimbIKModifierTypeInfo@@3VhkTypeInfo@@B+0x20",
+"?DAT_14656e8b8@f4m_142b07860@@3_KA": "?BSLimbIKModifierTypeInfo@@3VhkTypeInfo@@B+0x28",
+"?cleanupLoadedObjectBSLimbIKModifier_f@f4m_141df17b0@@YAXPEAUObject@1@@Z": "cleanupLoadedObjectBSLimbIKModifier",
+"?cleanupLoadedObjectBSLimbIKModifier_f@f4m_142b07860@@YAXXZ": "cleanupLoadedObjectBSLimbIKModifier",
+"?finishLoadedObjectBSLimbIKModifier_f@f4m_141df1790@@YAXPEAX@Z": "finishLoadedObjectBSLimbIKModifier",
+"?finishLoadedObjectBSLimbIKModifier_f@f4m_142b07860@@YAXXZ": "finishLoadedObjectBSLimbIKModifier",
+"?getVtableBSLimbIKModifier_f@f4m_141df17c0@@YAPEAXXZ": "getVtableBSLimbIKModifier",
+"?getVtableBSLimbIKModifier_f@f4m_142b07860@@YAPEAXXZ": "getVtableBSLimbIKModifier",
+"?hkClass_ctor@f4m_142b077f0@@YAXPEAXPEBD0I_JH2H0I12HH@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
+"?hkbModifierClass@f4m_142b077f0@@3PAEA": "?hkbModifierClass@@3VhkClass@@B",
+"?init_BSLimbIKModifierClass@f4m_142b077f0@@YAXXZ": "`dynamic initializer for 'BSLimbIKModifierClass''",
+"?init_BSLimbIKModifierTypeInfo@f4m_142b07860@@YAXXZ": "`dynamic initializer for 'BSLimbIKModifierTypeInfo''"
+}
+}

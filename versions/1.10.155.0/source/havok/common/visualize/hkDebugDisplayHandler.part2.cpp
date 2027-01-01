@@ -1,0 +1,268 @@
+#include "f4_common.h"
+#include <xmmintrin.h>
+#include "hkPlanarPrelude.h"
+
+// @f4 0x1419cf5c0
+// hkDebugDisplayHandler::addGeometry   hkdebugdisplayhandler.cpp:19
+namespace f4m_1419cf5d0 {
+typedef uint32_t hkUint32;
+typedef uint64_t hkUlong;
+
+struct hkResult
+{
+    int m_enum;
+};
+
+class hkBaseObject
+{
+public:
+    virtual ~hkBaseObject() {}
+};
+
+class hkReferencedObject : public hkBaseObject
+{
+public:
+    mutable hkUint32 m_memSizeAndRefCount;
+};
+
+class hkMemoryAllocator
+{
+public:
+    virtual ~hkMemoryAllocator();
+    virtual void* blockAlloc(int numBytes);
+    virtual void blockFree(void* p, int numBytes);
+    virtual void* bufAlloc(int& reqNumBytesInOut);
+    virtual void bufFree(void* p, int numBytes);
+};
+
+namespace hkArrayUtil
+{
+    // (Havok declares this HK_FORCE_INLINE.)
+    template<typename T>
+    __forceinline void destruct(T* t, int n)
+    {
+        for (int i = n - 1; i >= 0; --i)
+        {
+            t[i].~T();
+        }
+    }
+}
+
+template<typename T>
+class hkArrayBase
+{
+public:
+    enum
+    {
+        CAPACITY_MASK = 0x3FFFFFFF,
+        DONT_DEALLOCATE_FLAG = 0x80000000
+    };
+
+    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
+
+    // (Havok declares this HK_FORCE_INLINE.)
+    __forceinline void clear()
+    {
+        hkArrayUtil::destruct(m_data, m_size);
+        m_size = 0;
+    }
+
+    // Destroys the elements and frees the buffer (unless it is not owned).
+    void _clearAndDeallocate(hkMemoryAllocator& alloc)
+    {
+        clear();
+        if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
+        {
+            alloc.bufFree(m_data, getCapacity() * static_cast<int>(sizeof(T)));
+        }
+        m_data = 0;
+        m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
+    }
+
+    T*  m_data;
+    int m_size;
+    int m_capacityAndFlags;
+};
+
+template<typename T, int N, typename Allocator = struct hkContainerHeapAllocator>
+class hkInplaceArray;
+
+struct hkContainerHeapAllocator
+{
+    struct Allocator : public hkMemoryAllocator
+    {
+    };
+
+    static hkMemoryAllocator& get(const void*);
+};
+
+// hkContainerHeapAllocator::s_alloc
+extern hkContainerHeapAllocator::Allocator hkContainerHeapAllocator_s_alloc;
+
+inline hkMemoryAllocator& hkContainerHeapAllocator::get(const void*)
+{
+    return hkContainerHeapAllocator_s_alloc;
+}
+
+template<typename T, typename Allocator>
+class hkArray : public hkArrayBase<T>
+{
+public:
+    ~hkArray()
+    {
+        this->_clearAndDeallocate(Allocator::get(this));
+    }
+};
+
+template<typename T, int N, typename Allocator>
+class hkInplaceArray : public hkArray<T, Allocator>
+{
+public:
+    hkInplaceArray()
+    {
+        this->m_data = m_storage;
+        this->m_size = 0;
+        this->m_capacityAndFlags = N | hkArrayBase<T>::DONT_DEALLOCATE_FLAG;
+    }
+
+    void pushBackUnchecked(const T& t) { this->m_data[this->m_size++] = t; }
+
+    T m_storage[N];
+};
+
+class hkVector4f
+{
+public:
+    __m128 m_quad;
+};
+
+class hkTransformf
+{
+public:
+    hkVector4f m_col0;
+    hkVector4f m_col1;
+    hkVector4f m_col2;
+    hkVector4f m_translation;
+};
+
+class hkDisplayGeometry : public hkReferencedObject
+{
+public:
+    hkTransformf& getTransform() { return m_transform; }
+
+    int m_type;
+    hkTransformf m_transform;
+};
+
+class hkDebugDisplayHandler
+{
+public:
+    virtual ~hkDebugDisplayHandler();
+    virtual hkResult addGeometry(hkDisplayGeometry* geometry, hkUlong id, int tag, hkUlong shapeIdHint);
+    virtual hkResult addGeometry(const hkArrayBase<hkDisplayGeometry*>& geometries, const hkTransformf& transform, hkUlong id, int tag, hkUlong shapeIdHint, int geometryType = 0);
+};
+
+// Adds a single geometry by wrapping it in a one-element array.
+// src: PC_PDB_2019 0x1419cf5d0
+hkResult hkDebugDisplayHandler::addGeometry(hkDisplayGeometry* geometry, hkUlong id, int tag, hkUlong shapeIdHint)
+{
+    hkInplaceArray<hkDisplayGeometry*, 1> arrayOfGeometries;
+    arrayOfGeometries.pushBackUnchecked(geometry);
+    return addGeometry(arrayOfGeometries, geometry->getTransform(), id, tag, shapeIdHint);
+}
+}   // namespace f4m_1419cf5d0
+
+// @f4 0x1419d05b0
+// hkDebugDisplayHandler::addGeometryLazily   hkdebugdisplayhandler.cpp:218
+namespace f4m_1419d05c0 {
+// Havok 2014.1 hkGeometry.h
+struct hkGeometry
+{
+	enum GeometryType
+	{
+		GEOMETRY_STATIC,
+		GEOMETRY_DYNAMIC_VERTICES
+	};
+};
+
+// Havok 2014.1 hkDisplayGeometryTypes.h
+enum hkDisplayGeometryType
+{
+	HK_DISPLAY_RECTANGLE = 0,
+	HK_DISPLAY_SPHERE,
+	HK_DISPLAY_BOX,
+	HK_DISPLAY_AABB,
+	HK_DISPLAY_CONE,
+	HK_DISPLAY_SEMICIRCLE,
+	HK_DISPLAY_CONVEX,
+	HK_DISPLAY_PLANE,
+	HK_DISPLAY_CAPSULE,
+	HK_DISPLAY_CYLINDER,
+	HK_DISPLAY_TAPERED_CAPSULE,
+	HK_DISPLAY_MESH,
+	HK_DISPLAY_WIREFRAME
+};
+
+// Havok 2014.1 hkDisplayGeometry.h
+class hkDisplayGeometry : public hkReferencedObject
+{
+	public:
+		virtual ~hkDisplayGeometry();
+		inline hkGeometry* getGeometry() { return m_geometry; }
+		inline hkDisplayGeometryType getType() const { return m_type; }
+		virtual void buildGeometry() = 0;
+		virtual void getWireframeGeometry( hkArrayBase<hkVector4>& lines, hkMemoryAllocator& a ) = 0;
+	protected:
+		hkGeometry* m_geometry;
+		hkTransform m_transform;
+		hkDisplayGeometryType m_type;
+};
+
+// Havok 2014.1 hkDisplayGeometryBuilder.h
+class hkDisplayGeometryBuilder : public hkReferencedObject
+{
+	public:
+		virtual void buildDisplayGeometries( const hkReferencedObject* source, hkArray<hkDisplayGeometry*>& displayGeometries ) = 0;
+};
+
+// Havok 2014.1 hkDebugDisplayHandler.h
+class hkDebugDisplayHandler
+{
+	public:
+		virtual ~hkDebugDisplayHandler() {}
+		virtual hkResult addGeometry(hkDisplayGeometry* geometry, hkUlong id, int tag, hkUlong shapeIdHint);
+		virtual hkResult addGeometry(const hkArrayBase<hkDisplayGeometry*>& geometries, const hkTransform& transform, hkUlong id, int tag, hkUlong shapeIdHint, hkGeometry::GeometryType createDyanamicGeometry = hkGeometry::GEOMETRY_STATIC) = 0;
+		virtual hkResult addGeometryLazily( const hkReferencedObject* source, hkDisplayGeometryBuilder* builder, const hkTransform& transform, hkUlong id, int tag, hkUlong shapeIdHint);
+};
+
+// src: PC_PDB_2019 0x1419d05c0
+hkResult hkDebugDisplayHandler::addGeometryLazily( const hkReferencedObject* source, hkDisplayGeometryBuilder* builder, const hkTransform& transform, hkUlong id, int tag, hkUlong shapeIdHint )
+{
+	hkInplaceArray<hkDisplayGeometry*, 8> displayGeometries;
+	builder->buildDisplayGeometries( source, displayGeometries );
+
+	for ( int i = displayGeometries.getSize() - 1; i >= 0; --i )
+	{
+		if ( ( displayGeometries[i]->getType() == HK_DISPLAY_CONVEX ) && ( displayGeometries[i]->getGeometry() == 0 ) )
+		{
+			{
+				// HK_REPORT from hkError.h
+				char reportBuf[512];
+				hkErrStream ostr(reportBuf,sizeof(reportBuf));
+				ostr << "Unable to build display geometry from source";
+				hkError::messageReport(-1, reportBuf, "hkDebugDisplayHandler.cpp", 228);
+			}
+			displayGeometries[i]->removeReference();
+			displayGeometries.removeAt( i );
+		}
+	}
+
+	hkResult result = HK_FAILURE;
+	if ( displayGeometries.getSize() > 0 )
+	{
+		result = addGeometry( displayGeometries, transform, id, tag, shapeIdHint );
+	}
+	hkReferencedObject::removeReferences( displayGeometries.begin(), displayGeometries.getSize() );
+	return result;
+}
+}   // namespace f4m_1419d05c0

@@ -1,0 +1,16 @@
+{
+"1": {
+"?DAT_1438345b8@f4m_142ae31a0@@3PEAXEA": "?Members@hkClassMember@@2QBUhkInternalClassMember@@B+0x88",
+"?DAT_1438345e0@f4m_142ae31a0@@3PEAXEA": "?Members@hkClassMember@@2QBUhkInternalClassMember@@B+0xb0",
+"?DAT_143834630@f4m_142ae31a0@@3PEAXEA": "?Members@hkClassMember@@2QBUhkInternalClassMember@@B+0x100",
+"?cleanupLoadedObjecthkClassMember_f@f4m_141935770@@YAXXZ": "cleanupLoadedObjecthkClassMember",
+"?hkClassMemberClass_f@f4m_142ae31d0@@3PAEA": "?hkClassMemberClass@@3VhkClass@@B",
+"?hkClassMemberEnums@f4m_142ae31d0@@3PAEA": "hkClassMemberEnums",
+"?hkClassMemberFlagValuesEnum@f4m_142ae31a0@@3PEAXEA": "?hkClassMemberFlagValuesEnum@@3PEBVhkClassEnum@@EB",
+"?hkClassMemberTypeEnum@f4m_142ae31a0@@3PEAXEA": "?hkClassMemberTypeEnum@@3PEBVhkClassEnum@@EB",
+"?hkClassMember_Members@f4m_142ae31d0@@3PAEA": "?Members@hkClassMember@@2QBUhkInternalClassMember@@B",
+"?hkClass_ctor@f4m_142ae31d0@@YAXPEAXPEBDHI_JH0I0I22HH@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
+"?init_Members@f4m_142ae31a0@@YAPEAXXZ": "`dynamic initializer for 'hkClassMember::Members''",
+"?init_hkClassMemberClass@f4m_142ae31d0@@YAXXZ": "`dynamic initializer for 'hkClassMemberClass''"
+}
+}

@@ -1,0 +1,9 @@
+{
+"1": {
+"?fillInMissingBone@hkbGeneratorOutputUtils@f4m_141fd1c90@@SAXAEAVhkbGeneratorOutput@2@FPEBVhkQsTransformf@@@Z": "?fillInMissingBone@hkbGeneratorOutputUtils@@SAXAEAVhkbGeneratorOutput@@FPEBVhkQsTransformf@@@Z",
+"?hkBitFieldBase_countOnes@f4m_141fd1c90@@YAHPEBIH@Z": "?countOnes@?$hkBitFieldBase@U?$hkBitFieldStorage@V?$hkArray@IUhkContainerHeapAllocator@@@@@@@@SAHPEBIH@Z",
+"?isBoneWithinRange@hkbGeneratorOutputUtils@f4m_141fd1c90@@SA_NAEBVhkbGeneratorOutput@2@AEBVhkaSkeleton@2@FF@Z": "?isBoneWithinRange@hkbGeneratorOutputUtils@@SA_NAEBVhkbGeneratorOutput@@AEBVhkaSkeleton@@FF@Z",
+"?modifyInternal@hkbLookAtModifierUtils@f4m_141fd1c90@@SAXAEAVhkbLookAtModifier@2@PEBVhkaSkeleton@2@AEAVhkbGeneratorOutput@2@M@Z": "?modifyInternal@hkbLookAtModifierUtils@@SAXAEAVhkbLookAtModifier@@PEBVhkaSkeleton@@AEAVhkbGeneratorOutput@@M@Z",
+"?solve@hkaLookAtIkSolver@f4m_141fd1c90@@SA?AVhkBool@@AEBUSetup@12@AEBVhkVector4f@@MAEAVhkQsTransformf@@PEBURangeLimits@12@@Z": "?solve@hkaLookAtIkSolver@@SA?AVhkBool@@AEBUSetup@1@AEBVhkVector4f@@MAEAVhkQsTransformf@@PEBURangeLimits@1@@Z"
+}
+}

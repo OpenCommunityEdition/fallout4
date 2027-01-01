@@ -1,0 +1,29 @@
+{
+"1": {
+"?getSize@hkTrackerStringMapLayoutHandler@f4m_141ac5340@@UEAA_KPEBVhkTrackerTypeTreeNode@2@PEAVhkTrackerLayoutCalculator@2@@Z": "?getSize@hkTrackerStringMapLayoutHandler@@UEAA_KPEBVhkTrackerTypeTreeNode@@PEAVhkTrackerLayoutCalculator@@@Z",
+"?hkCachedHashMap_getCapacity@f4m_141ac5350@@YAXXZ": "?getCapacity@?$hkCachedHashMap@UhkStringMapOperations@@UhkContainerHeapAllocator@@@@QEBAHXZ",
+"?hkCachedHashMap_getIterator@f4m_141ac5360@@YAXXZ": "?getIterator@?$hkCachedHashMap@UhkStringMapOperations@@UhkContainerHeapAllocator@@@@QEBAPEAVDummy@@XZ",
+"?hkCachedHashMap_getKey@f4m_141ac5370@@YAXXZ": "?getKey@?$hkCachedHashMap@UhkStringMapOperations@@UhkContainerHeapAllocator@@@@QEBA_KPEAVDummy@@@Z",
+"?hkCachedHashMap_getNext@f4m_141ac5380@@YAXXZ": "?getNext@?$hkCachedHashMap@UhkStringMapOperations@@UhkContainerHeapAllocator@@@@QEBAPEAVDummy@@PEAV2@@Z",
+"?hkCachedHashMap_getValue@f4m_141ac5390@@YAXXZ": "?getValue@?$hkCachedHashMap@UhkStringMapOperations@@UhkContainerHeapAllocator@@@@QEBA_KPEAVDummy@@@Z",
+"?hkCachedHashMap_isValid@f4m_141ac53a0@@YAXPEAX0@Z": "?isValid@?$hkCachedHashMap@UhkStringMapOperations@@UhkContainerHeapAllocator@@@@QEBA?AVhkBool@@PEAVDummy@@@Z",
+"?hkStringMap_getCapacity@f4m_141ac5350@@YAXXZ": "?getCapacity@?$hkStringMap@PEAXUhkContainerHeapAllocator@@@@QEBAHXZ",
+"?hkStringMap_getIterator@f4m_141ac5360@@YAXXZ": "?getIterator@?$hkStringMap@PEAXUhkContainerHeapAllocator@@@@QEBAPEAVDummy@@XZ",
+"?hkStringMap_getKey@f4m_141ac5370@@YAXXZ": "?getKey@?$hkStringMap@PEAXUhkContainerHeapAllocator@@@@QEBAPEBDPEAVDummy@@@Z",
+"?hkStringMap_getNext@f4m_141ac5380@@YAXXZ": "?getNext@?$hkStringMap@PEAXUhkContainerHeapAllocator@@@@QEBAPEAVDummy@@PEAV2@@Z",
+"?hkStringMap_getValue@f4m_141ac5390@@YAXXZ": "?getValue@?$hkStringMap@PEAXUhkContainerHeapAllocator@@@@QEBAPEAXPEAVDummy@@@Z",
+"?hkStringMap_isValid@f4m_141ac53a0@@YAPEAXPEAX0@Z": "?isValid@?$hkStringMap@PEAXUhkContainerHeapAllocator@@@@QEBA?AVhkBool@@PEAVDummy@@@Z"
+},
+"2": {
+"??8hkSubString@f4m_141ac5000@@QEBA?AVhkBool@@PEBD@Z": "??8hkSubString@@QEBA?AVhkBool@@PEBD@Z",
+"?getCapacity@?$hkCachedHashMap@UhkStringMapOperations@f4m_141ac5000@@UhkContainerHeapAllocator@@@f4m_141ac5000@@QEBAHXZ": "?getCapacity@?$hkCachedHashMap@UhkStringMapOperations@@UhkContainerHeapAllocator@@@@QEBAHXZ",
+"?getIterator@?$hkCachedHashMap@UhkStringMapOperations@f4m_141ac5000@@UhkContainerHeapAllocator@@@f4m_141ac5000@@QEBAPEAVDummy@2@XZ": "?getIterator@?$hkCachedHashMap@UhkStringMapOperations@@UhkContainerHeapAllocator@@@@QEBAPEAVDummy@@XZ",
+"?getKey@?$hkCachedHashMap@UhkStringMapOperations@f4m_141ac5000@@UhkContainerHeapAllocator@@@f4m_141ac5000@@QEBA_KPEAVDummy@2@@Z": "?getKey@?$hkCachedHashMap@UhkStringMapOperations@@UhkContainerHeapAllocator@@@@QEBA_KPEAVDummy@@@Z",
+"?getNext@?$hkCachedHashMap@UhkStringMapOperations@f4m_141ac5000@@UhkContainerHeapAllocator@@@f4m_141ac5000@@QEBAPEAVDummy@2@PEAV32@@Z": "?getNext@?$hkCachedHashMap@UhkStringMapOperations@@UhkContainerHeapAllocator@@@@QEBAPEAVDummy@@PEAV2@@Z",
+"?getReferences@hkTrackerStringMapLayoutHandler@f4m_141ac5000@@UEAAXPEAUhkTrackerLayoutBlock@2@PEBXPEBVhkTrackerTypeTreeNode@2@PEAVhkTrackerLayoutCalculator@2@AEAV?$hkArray@PEBUhkTrackerLayoutBlock@f4m_141ac5000@@UhkContainerTempAllocator@@@@@Z": "?getReferences@hkTrackerStringMapLayoutHandler@@UEAAXPEAUhkTrackerLayoutBlock@@PEBXPEBVhkTrackerTypeTreeNode@@PEAVhkTrackerLayoutCalculator@@AEAV?$hkArray@PEBUhkTrackerLayoutBlock@@UhkContainerTempAllocator@@@@@Z",
+"?getValue@?$hkCachedHashMap@UhkStringMapOperations@f4m_141ac5000@@UhkContainerHeapAllocator@@@f4m_141ac5000@@QEBA_KPEAVDummy@2@@Z": "?getValue@?$hkCachedHashMap@UhkStringMapOperations@@UhkContainerHeapAllocator@@@@QEBA_KPEAVDummy@@@Z",
+"?hkContainerTempAllocator_s_alloc@f4m_141ac5000@@3UAllocator@hkContainerTempAllocator@@A": "?s_alloc@hkContainerTempAllocator@@2UAllocator@1@A",
+"?isValid@?$hkCachedHashMap@UhkStringMapOperations@f4m_141ac5000@@UhkContainerHeapAllocator@@@f4m_141ac5000@@QEBA?AVhkBool@@PEAVDummy@2@@Z": "?isValid@?$hkCachedHashMap@UhkStringMapOperations@@UhkContainerHeapAllocator@@@@QEBA?AVhkBool@@PEAVDummy@@@Z",
+"?newNamedNode@hkTrackerTypeTreeCache@f4m_141ac5000@@QEAAPEBVhkTrackerTypeTreeNode@2@W4Type@32@PEBDVhkBool@@@Z": "?newNamedNode@hkTrackerTypeTreeCache@@QEAAPEBVhkTrackerTypeTreeNode@@W4Type@2@PEBDVhkBool@@@Z"
+}
+}

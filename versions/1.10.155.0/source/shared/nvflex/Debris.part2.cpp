@@ -1,0 +1,346 @@
+#include "f4_common.h"
+#include "BSTArray.h"
+#include <new>
+#include "NiPoint3.h"
+#include <stdio.h>
+
+// @f4 0x14025e350
+// NVFlex::InitDebris   debris.cpp:502
+namespace f4m_14025e360 {
+// BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
+extern const void* DAT_142c4a948[];
+extern const void* DAT_142c496c8[];
+
+// A BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>, its vtable set by hand.
+struct Unknown14025e360Functor {
+    const void* const* vtable;
+    BSTArrayHeapAllocator* allocator;
+};
+
+void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator) throw();
+void BSTArrayBase_ctor(BSTArrayBase* base) throw();
+void BSTArrayBase_dtor(BSTArrayBase* base) throw();
+void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator) throw();
+
+namespace NVFlex {
+
+struct DebrisTemplate;
+
+// A BSTArray<DebrisTemplate*>.  src: PC_PDB_2019 (BSTArray<NVFlex::DebrisTemplate*> copy constructor)
+struct Unknown14025e360TemplateArray {
+    Unknown14025e360TemplateArray()
+    {
+        BSTArrayHeapAllocator_ctor(&allocator);
+        BSTArrayBase_ctor(&base);
+    }
+    ~Unknown14025e360TemplateArray()
+    {
+        if (allocator.data) {
+            allocator.Deallocate();
+            base.size = 0;
+        }
+        BSTArrayBase_dtor(&base);
+        BSTArrayHeapAllocator_dtor(&allocator);
+    }
+
+    BSTArrayHeapAllocator allocator;
+    BSTArrayBase base;
+};
+
+void BSTArray_ctor(Unknown14025e360TemplateArray* array, const Unknown14025e360TemplateArray& other);
+
+// A BSTArray<BSTArray<DebrisTemplate*>>.
+struct Unknown14025e360Array {
+    Unknown14025e360TemplateArray* Data() const { return static_cast<Unknown14025e360TemplateArray*>(allocator.data); }
+
+    void Add(const Unknown14025e360TemplateArray& item)
+    {
+        Unknown14025e360Functor functor;
+        functor.vtable = DAT_142c4a948;
+        functor.allocator = &allocator;
+        uint32_t index = base.AddUninitialized(reinterpret_cast<BSTArrayBase::IAllocatorFunctor&>(functor), allocator.capacity, sizeof(Unknown14025e360TemplateArray));
+        functor.vtable = DAT_142c496c8;
+        Unknown14025e360TemplateArray* slot = Data() + index;
+        if (slot) {
+            BSTArray_ctor(slot, item);
+        }
+    }
+
+    BSTArrayHeapAllocator allocator;
+    BSTArrayBase base;
+};
+
+extern Unknown14025e360Array NVFlex_debrisTemplates;
+
+void LoadDebrisPrefs();
+void InitDebris();
+
+// Fills the debris template table with 24 empty template lists, then loads the debris preferences.
+// src: PC_PDB_2019 0x14025e360
+void InitDebris()
+{
+    for (int i = 0; i < 24; ++i) {
+        Unknown14025e360TemplateArray empty;
+        NVFlex_debrisTemplates.Add(empty);
+    }
+    LoadDebrisPrefs();
+}
+
+}
+}   // namespace f4m_14025e360
+
+// @f4 0x14025f650
+// NVFlex::LoadDebris   debris.cpp:266
+namespace f4m_14025f660 {
+struct MatrixRow {
+  float x, y, z, w;
+  void Set(float a, float b, float c, float d) {
+    x = a;
+    y = b;
+    z = c;
+    w = d;
+  }
+  MatrixRow &operator=(const MatrixRow &other) {
+    Set(other.x, other.y, other.z, other.w);
+    return *this;
+  }
+};
+struct NiMatrix3 {
+  MatrixRow rows[3];
+};
+extern const NiMatrix3 NiMatrix3_IDENTITY;
+class NiAVObject {
+public:
+  char objectState[0x30];
+  NiMatrix3 rotation;
+  NiPoint3 translation;
+};
+class MemoryManager;
+struct FlexExtAsset;
+extern unsigned DAT_1438cce00;
+extern char DAT_1438cc980[];
+extern void MemoryManager_UpdateInitState(char *, unsigned *);
+extern void *MemoryManager_Allocate(MemoryManager *, size_t, unsigned, bool);
+static inline MemoryManager *GetMemoryManager() {
+  if (DAT_1438cce00 != 2)
+    MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
+  return reinterpret_cast<MemoryManager *>(DAT_1438cc980);
+}
+static inline char *AllocatePath(size_t bytes) {
+  return static_cast<char *>(
+      MemoryManager_Allocate(GetMemoryManager(), bytes, 0, false));
+}
+struct ModelEntry {
+  char entryState[0x20];
+  NiAVObject *model;
+};
+struct ModelQueue {
+  unsigned lock;
+  ModelEntry *head, **tail;
+};
+extern void BSResource_EntryQueue_Push(void *, void *);
+struct ReleaseQueue {
+  ModelQueue buckets[512];
+  volatile unsigned step;
+  void PushAbsolute(ModelEntry *entry, unsigned n) {
+    BSResource_EntryQueue_Push(&buckets[n % 512], entry);
+  }
+  void Push(ModelEntry *entry, unsigned delay) {
+    PushAbsolute(entry, step + delay);
+  }
+};
+struct ModelDatabase {
+  char cacheAndStreamer[0x88700];
+  ReleaseQueue queue;
+};
+extern ModelDatabase *DAT_1458cd0a0;
+extern bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(void *);
+
+struct ModelHandle {
+  ModelEntry *entry;
+  ModelHandle() : entry(0) {}
+  ~ModelHandle() {
+    ModelEntry *current = entry;
+    if (current) {
+      ModelDatabase *db = DAT_1458cd0a0;
+      if (BSResource_EntryDBBaseUtil_ReleaseEntryAction(current))
+        db->queue.Push(current, 511);
+    }
+  }
+};
+struct ModelArgs {
+  unsigned lod, priority;
+  unsigned char useLOD : 1, forceLoad : 1, loadTextures : 1, loadCollision : 1,
+      background : 1, postProcess : 1;
+  ModelArgs() : lod(1), priority(0) {
+    useLOD = 1;
+    forceLoad = 0;
+    loadTextures = 1;
+    loadCollision = 1;
+    background = 0;
+    postProcess = 1;
+  }
+};
+extern int BSModelDB_Demand(const char *, void *, void *);
+extern FlexExtAsset *NVFlex_ConvertMeshToFlexAsset(NiAVObject *, float, float, const char *);
+
+namespace NVFlex {
+struct DebrisTemplate {
+  char *path;
+  FlexExtAsset *asset;
+  float scale;
+  char particleState[20];
+  DebrisTemplate() : path(0), asset(0) {}
+};
+// src: PC_PDB_2019 0x14025f660
+DebrisTemplate *LoadDebris(const char *path, float scale,
+                           float particleSpacingScale) {
+  ModelArgs argstype;
+  ModelHandle hmodel;
+  int error = BSModelDB_Demand(path, &hmodel, &argstype);
+  if (!error) {
+    NiAVObject *root = hmodel.entry->model;
+    FlexExtAsset *asset =
+        NVFlex_ConvertMeshToFlexAsset(root, scale, particleSpacingScale, path);
+    root->translation.x = 0;
+    root->translation.y = 0;
+    root->translation.z = 0;
+    root->rotation = NiMatrix3_IDENTITY;
+    DebrisTemplate *result = new (MemoryManager_Allocate(
+        GetMemoryManager(), sizeof(DebrisTemplate), 0, false)) DebrisTemplate;
+    result->asset = asset;
+    result->scale = scale;
+    result->path = AllocatePath(strlen(path) + 1);
+    strcpy(result->path, path);
+    return result;
+  } else {
+    printf("%s:", path);
+    if (error == 1)
+      printf("EC_NOT_EXIST\n");
+    else if (error == 2)
+      printf("EC_INVALID_PATH\n");
+    else if (error == 3)
+      printf("EC_FILE_ERROR\n");
+    else if (error == 4)
+      printf("EC_INVALID_TYPE\n");
+    else if (error == 5)
+      printf("EC_MEMORY_ERROR\n");
+    else if (error == 7)
+      printf("EC_INVALID_PARAM\n");
+    else if (error == 8)
+      printf("EC_UNSUPPORTED\n");
+    else
+      printf("POOP ERROR\n");
+    return 0;
+  }
+}
+} // namespace NVFlex
+}   // namespace f4m_14025f660
+
+// @f4 0x140260a60
+// std::basic_ofstream<char,std::char_traits<char> >::basic_ofstream<char,std::char_traits<char> >   fstream:950
+namespace f4m_140260a70 {
+extern "C" int DAT_1458e1150;
+
+namespace std {
+
+template <class T>
+struct char_traits {
+    typedef T char_type;
+    typedef int int_type;
+    typedef int state_type;
+};
+
+class ios_base {
+public:
+    virtual ~ios_base();
+};
+
+template <class C, class T>
+class basic_ios : public ios_base {
+protected:
+    __declspec(dllimport) basic_ios();
+
+public:
+    __declspec(dllimport) void setstate(int state, bool reraise);
+    virtual void _Add_vtordisp1();
+    virtual void _Add_vtordisp2();
+};
+
+template <class C, class T>
+class basic_streambuf {
+public:
+    virtual ~basic_streambuf();
+
+protected:
+    __declspec(dllimport) basic_streambuf();
+    __declspec(dllimport) void _Init();
+
+private:
+    char _padding[0x60];
+};
+
+template <class C, class T>
+class basic_filebuf : public basic_streambuf<C, T> {
+public:
+    basic_filebuf();
+    virtual ~basic_filebuf();
+
+    basic_filebuf *open(const char *filename, int mode, int prot);
+
+private:
+    char _putback_begin[8];
+    char _putback_end[8];
+    const void *_codecvt;
+    C _putback_char;
+    bool _wrote_some;
+    char _align_state[2];
+    int _state;
+    bool _close_file;
+    char _align_file[7];
+    void *_file;
+};
+
+template <class C, class T>
+class basic_ostream : virtual public basic_ios<C, T> {
+public:
+    __declspec(dllimport) basic_ostream(basic_streambuf<C, T> *buffer, bool noskipws);
+};
+
+template <class C, class T>
+class basic_ofstream : public basic_ostream<C, T> {
+public:
+    basic_ofstream(const char *filename, int mode, int prot);
+    virtual ~basic_ofstream();
+    virtual void _Add_vtordisp1();
+    virtual void _Add_vtordisp2();
+
+private:
+    basic_filebuf<C, T> _filebuffer;
+};
+
+template <class C, class T>
+basic_filebuf<C, T>::basic_filebuf() : basic_streambuf<C, T>()
+{
+    this->_close_file = false;
+    this->_wrote_some = false;
+    this->_Init();
+    this->_file = 0;
+    this->_state = DAT_1458e1150;
+    this->_codecvt = 0;
+}
+
+// src: PC_PDB_2019 0x140260a70
+template <class C, class T>
+basic_ofstream<C, T>::basic_ofstream(const char *filename, int mode, int prot)
+    : basic_ostream<C, T>(&this->_filebuffer, false)
+{
+    if (this->_filebuffer.open(filename, mode | 2, prot) == 0)
+        this->setstate(2, false);
+}
+
+}  // namespace std
+
+template std::basic_ofstream<char, std::char_traits<char> >::basic_ofstream(
+    const char *, int, int);
+}   // namespace f4m_140260a70

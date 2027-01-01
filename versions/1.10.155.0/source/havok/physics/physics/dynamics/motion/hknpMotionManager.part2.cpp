@@ -1,0 +1,114 @@
+#include "f4_common.h"
+#include "hkPlanarPrelude.h"
+#include "havok_base.h"
+
+// @f4 0x14175eba0
+// hknpMotionManager::~hknpMotionManager   hknpmotionmanager.cpp:85
+namespace f4m_14175ebb0 {
+// Destroying the physics motion manager: free the motion buffer unless the user owns it, then the motion grid and
+// motion arrays release themselves.
+
+// The container heap allocator's static instance (hkContainerHeapAllocator::s_alloc) is not in the symbol map, so the
+// arrays reach it through its placeholder. The allocator only decides where memory comes from; the arrays are the
+// SDK's hkArray.
+extern hkContainerHeapAllocator::Allocator hkContainerHeapAllocator_s_alloc;
+
+struct ContainerHeap
+{
+    hkMemoryAllocator& get(const void*) { return hkContainerHeapAllocator_s_alloc; }
+};
+
+// The memory router's thread-local slot (hkMemoryRouter::s_memoryRouter) is not in the symbol map; read the router
+// through its TLS index placeholder, as the shared havok_base.h does.
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
+extern unsigned long hkMemoryRouter_s_memoryRouter;
+
+class hknpBodyManager;
+
+struct hknpMotionId
+{
+    hkUint32 m_value;
+};
+
+struct hknpMotion
+{
+    hkUint8 m_data[128];
+};
+
+class hknpMotionManager
+{
+public:
+    struct CellData
+    {
+        hkArray<hknpMotionId, ContainerHeap> m_solverIdToMotionId;
+    };
+
+    ~hknpMotionManager();
+
+    hknpBodyManager* m_bodyManager;
+    hkArray<hknpMotion, ContainerHeap> m_motions;
+    hkBool m_motionBufferIsUserOwned;
+    hknpMotionId m_firstFreeMotionId;
+    hknpMotionId m_firstMarkedMotionId;
+    hkUint32 m_numAllocatedMotions;
+    hkUint32 m_numMarkedMotions;
+    hkUint32 m_peakMotionIndex;
+    hkArray<CellData, ContainerHeap> m_activeMotionGrid;
+    hkBool m_isLocked;
+};
+
+// src: PC_PDB_2019 0x14175ebb0
+hknpMotionManager::~hknpMotionManager()
+{
+    if (!m_motionBufferIsUserOwned)
+    {
+        hkMemoryRouter::alignedFree(static_cast<hkMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter))->heap(), m_motions.begin());
+    }
+}
+}   // namespace f4m_14175ebb0
+
+// @f4 0x14175f1a0
+// hknpMotionManager::allocateMotion   hknpmotionmanager.cpp:271
+#pragma push_macro("g_vectorfConstants")
+namespace f4m_14175f1b0 {
+#define g_vectorfConstants g_vectorfConstants_f
+struct hknpMotionIdBaseDiscriminant;
+struct hknpMotionId:hkHandle<unsigned,0x7fffffff,hknpMotionIdBaseDiscriminant>{};
+struct hknpSolverIdDiscriminant;
+struct MotionPropertiesIdTag; struct hknpMotionPropertiesId:hkHandle<unsigned short,0xffff,MotionPropertiesIdTag>{hknpMotionPropertiesId(){} explicit hknpMotionPropertiesId(unsigned short v):hkHandle(v){}};
+struct hknpMotion {
+ hknpMotionId m_nextFreeId;unsigned field04;unsigned __int64 field08;
+ hkQuaternionf m_orientation;unsigned __int64 field20;unsigned field28;
+ hkHandle<unsigned,0x7fffffff,hknpSolverIdDiscriminant> m_solverId;
+ unsigned __int64 field30;hknpMotionPropertiesId m_motionPropertiesId;unsigned short field3a,field3c;
+ unsigned char m_cellIndex,m_spaceSplitterWeight;
+ hkVector4f m_linearVelocity,m_angularVelocity,m_previousStepLinearVelocity,m_previousStepAngularVelocity;
+};
+class hknpBodyManager;
+class hknpMotionManager {public:
+ hknpBodyManager* m_bodyManager;hkArray<hknpMotion,hkContainerHeapAllocator> m_motions;
+ hkBool m_motionBufferIsUserOwned;hknpMotionId m_firstFreeMotionId,m_firstMarkedMotionId;
+ unsigned m_numAllocatedMotions,m_numMarkedMotions,m_peakMotionIndex;
+ hknpMotionId allocateMotion();
+};
+extern const char DAT_142dc4328[];
+extern const char DAT_142dc4340[];
+// src: PC_PDB_2019 0x14175f1b0
+hknpMotionId hknpMotionManager::allocateMotion(){
+ if(m_firstFreeMotionId.isValid()) {
+  hknpMotionId id=m_firstFreeMotionId;
+  m_motions[int(id.value())].m_spaceSplitterWeight=1;
+  m_firstFreeMotionId=m_motions[int(id.value())].m_nextFreeId;
+  m_peakMotionIndex=hkMath::max2(m_peakMotionIndex,id.value());
+  ++m_numAllocatedMotions;
+  return id;
+ }
+ char buffer[512];
+ { hkErrStream stream(buffer,sizeof(buffer));
+ stream<<DAT_142dc4328;
+ if(hkError::messageError(0x606609a5,buffer,DAT_142dc4340,0x11b)) __debugbreak();
+ }
+ hknpMotionId invalid; invalid.m_value=0x7fffffff; return invalid;
+}
+}   // namespace f4m_14175f1b0
+#pragma pop_macro("g_vectorfConstants")

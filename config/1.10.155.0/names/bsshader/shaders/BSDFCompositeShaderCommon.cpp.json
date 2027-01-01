@@ -1,0 +1,29 @@
+{
+"1": {
+"?BSDFCompositeShaderMacros_Get@f4m_1428de8c0@@YAPEAUShaderDefine_1428de8c0@1@IPEAU21@@Z": "?Get@BSDFCompositeShaderMacros@@YAPEAUShaderMacro@BSGraphics@@IPEAU23@@Z",
+"?BSDFCompositeShaderMacros_GetPixelShaderID@f4m_1428deb60@@YAII@Z": "?GetPixelShaderID@BSDFCompositeShaderMacros@@YAII@Z",
+"?BSDFCompositeShaderMacros_GetVertexShaderID@f4m_1428deb50@@YAII@Z": "?GetVertexShaderID@BSDFCompositeShaderMacros@@YAII@Z",
+"?BSDFCompositeShaderSamplers_GetString@f4m_1428de7d0@@YAPEAEI@Z": "?GetString@BSDFCompositeShaderSamplers@@YAPEBDI@Z",
+"?DAT_143094008@f4m_1428de7d0@@3PAEA": "??_C@_0N@ECEABIMO@DepthSampler?$AA@",
+"?DAT_1430941b8@f4m_1428de7d0@@3PAEA": "??_C@_0O@MDJDOHLD@NormalSampler?$AA@",
+"?DAT_143095af0@f4m_1428de7d0@@3PAEA": "??_C@_0M@FLJHLGEM@BaseSampler?$AA@",
+"?DAT_14309e810@f4m_1428de7d0@@3PAEA": "??_C@_0BM@NELAKLLL@DiffuseAlbedoSpecPowSampler?$AA@",
+"?DAT_14309e830@f4m_1428de7d0@@3PAEA": "??_C@_0BE@GMIBCPOB@AmbientMatIDSampler?$AA@",
+"?DAT_14309e8a8@f4m_1428de7d0@@3PAEA": "??_C@_0DK@BLOLGEIN@Add?9your?9constant?9to?9BSDFLightSh@",
+"?DAT_14309f708@f4m_1428de7d0@@3PAEA": "??_C@_0O@GDJDNJFI@SSREnvSampler?$AA@",
+"?DAT_14309f718@f4m_1428de7d0@@3PAEA": "??_C@_0M@KOCCIKBH@EmitSampler?$AA@",
+"?DAT_14309f728@f4m_1428de7d0@@3PAEA": "??_C@_0N@ONOCIHGJ@LightSampler?$AA@",
+"?DAT_14309f738@f4m_1428de7d0@@3PAEA": "??_C@_0M@PKPIIEPB@SpecSampler?$AA@",
+"?DAT_14309f748@f4m_1428de7d0@@3PAEA": "??_C@_0O@BIMPIPMB@EnvmapSampler?$AA@",
+"?DAT_14309f758@f4m_1428de7d0@@3PAEA": "??_C@_0BA@KOIGNKFG@MainCopySampler?$AA@",
+"?DAT_14309f768@f4m_1428de7d0@@3PAEA": "??_C@_0BD@NPOMODPN@DecalNormalSampler?$AA@",
+"?DAT_14309f780@f4m_1428de7d0@@3PAEA": "??_C@_0BB@PDEMIDOJ@DecalSpecSampler?$AA@",
+"?DAT_14309f798@f4m_1428de7d0@@3PAEA": "??_C@_0L@OCJGLELG@SSRSampler?$AA@",
+"?DAT_14309f7a8@f4m_1428de7d0@@3PAEA": "??_C@_0BA@CNMKIHAE@SSRBlendSampler?$AA@",
+"?DAT_146721bc6@f4m_1428de8c0@@3_NA": "?St@BSShaderManager@@0UState@1@A+0x56",
+"?DAT_146721bc7@f4m_1428de8c0@@3_NA": "?St@BSShaderManager@@0UState@1@A+0x57",
+"?DrawWorld_QTiledLighting@f4m_1428deb60@@YA_NI@Z": "?QTiledLighting@DrawWorld@@YA_NXZ",
+"?GetSize@BSDFCompositeShaderPixelConstants@f4m_1428de770@@YAIII@Z": "?GetSize@BSDFCompositeShaderPixelConstants@@YAIII@Z",
+"__ImageBase": "_sub_140000000"
+}
+}

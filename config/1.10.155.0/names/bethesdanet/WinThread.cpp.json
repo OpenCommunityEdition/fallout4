@@ -1,0 +1,19 @@
+{
+"1": {
+"?DAT_1465a34c0@f4m_1425ed7b0@@3P6AXPEAX@ZEA": "?s_allocator@Memory@_impl@bnet@@0VAllocator@3@A+0x8",
+"?bnet_Thread_Create@WorkerThread@f4m_1425ed840@@QEAAHXZ": "?Create@Thread@bnet@@AEAA?AW4BNetError@2@XZ",
+"?bnet_Thread_Create_2@ThreadObject@f4m_1425ed8a0@@QEAA_K_KH@Z": "?Create@Thread@bnet@@AEAA?AW4BNetError@2@_KH@Z",
+"?bnet_Thread_ThreadFunction@f4m_1425ed840@@YAKPEAX@Z": "?ThreadFunction@Thread@bnet@@CAKPEAX@Z",
+"?bnet_Thread_ThreadFunction@f4m_1425ed8a0@@YAKPEAX@Z": "?ThreadFunction@Thread@bnet@@CAKPEAX@Z",
+"?bnet_Thread_ThreadFunction@f4m_1425ed9a0@@YAHPEAPEAUTarget_1425ed9a0@1@@Z": "?ThreadFunction@Thread@bnet@@CAKPEAX@Z",
+"?bnet_WindowsToSDKError_GetLastError@f4m_1425ed840@@YAHXZ": "?GetLastError@WindowsToSDKError@bnet@@SA?AW4BNetError@2@XZ",
+"?bnet_WindowsToSDKError_GetLastError@f4m_1425ed8a0@@YA_KXZ": "?GetLastError@WindowsToSDKError@bnet@@SA?AW4BNetError@2@XZ",
+"?impl_Memory_Delete@f4m_1425ed7b0@@YAXPEAVRuntimeObjectForRelease@1@@Z": "??$Delete@VBaseCallback@bnet@@@Memory@_impl@bnet@@SAXPEAVBaseCallback@2@@Z",
+"?impl_ThreadType_THREAD_DEFAULT_AFFINITY@f4m_1425ed8a0@@3_KB": "?THREAD_DEFAULT_AFFINITY@ThreadType@_impl@bnet@@3_KB",
+"?impl_ThreadType_THREAD_DEFAULT_PRIORITY@f4m_1425ed8a0@@3HB": "?THREAD_DEFAULT_PRIORITY@ThreadType@_impl@bnet@@3HB",
+"DAT_1465a34c0": "?s_allocator@Memory@_impl@bnet@@0VAllocator@3@A+0x8",
+"bnet_Thread_Shutdown": "?Shutdown@Thread@bnet@@QEAAXXZ",
+"bnet_Thread_dtor": "??1Thread@bnet@@QEAA@XZ",
+"bnet_Thread_join": "?join@Thread@bnet@@QEAAXXZ"
+}
+}

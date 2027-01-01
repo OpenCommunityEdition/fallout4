@@ -1,0 +1,12 @@
+{
+"1": {
+"?DAT_143066fd8@f4m_14267d280@@3QB_WB": "??_C@_19LAGCFIGP@?$AAb?$AAn?$AAe?$AAt?$AA?$AA@",
+"?InitializeFields0And8And10_14267d1c0@f4m_14267d1c0@@YAPEAEPEAE@Z": "??0HttpConnection@bnet@@QEAA@XZ",
+"?bnet_HttpConnection_Close@Session_14267d280@f4m_14267d280@@QEAAXXZ": "?Close@HttpConnection@bnet@@QEAA?AW4BNetError@2@XZ",
+"?bnet_HttpConnection_Connect@Session_14267d280@f4m_14267d280@@QEAA_KPEAUConfig_14267d280@2@@Z": "?Connect@HttpConnection@bnet@@QEAA?AW4BNetError@2@AEBUServer@ConnectionInfo@2@AEBUPlatformInfo@52@@Z",
+"?bnet_HttpConnection_ctor@f4m_14267d190@@YAPEAUObject@1@PEAU21@PEAUArg1@1@@Z": "??0HttpConnection@bnet@@QEAA@$$QEAV01@@Z",
+"?bnet_WindowsToSDKError_GetLastError@f4m_14267d280@@YA_KXZ": "?GetLastError@WindowsToSDKError@bnet@@SA?AW4BNetError@2@XZ",
+"bnet_HttpConnection_Close": "?Close@HttpConnection@bnet@@QEAA?AW4BNetError@2@XZ",
+"bnet_HttpConnection_dtor": "??1HttpConnection@bnet@@QEAA@XZ"
+}
+}

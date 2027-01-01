@@ -1,0 +1,29 @@
+{
+"1": {
+"??0TESCamera@f4m_14082e640@@QEAA@XZ": "??0TESCamera@@QEAA@XZ",
+"??_7TESCamera@f4m_14082e640@@6B@": "??_7TESCamera@@6B@",
+"?BSTPoint2_ZERO@f4m_14082e640@@3MA": "?ZERO@?$BSTPoint2@MV?$BSTPointDefaultOps@M@@@@2V1@B",
+"?BSTPoint3_ZERO@f4m_14082e640@@3MA": "?ZERO@?$BSTPoint3@MV?$BSTPointDefaultOps@M@@@@2V1@B",
+"?DAT_142d06480@f4m_14082e6b0@@3PAEA": "??_7TESCamera@@6B@",
+"?DAT_142d06480@f4m_14082ea60@@3PAEA": "??_7TESCamera@@6B@",
+"?DAT_143845a74@f4m_14082e640@@3MA": "?ZERO@?$BSTPoint2@MV?$BSTPointDefaultOps@M@@@@2V1@B+0x4",
+"?DAT_143845b9c@f4m_14082e640@@3MA": "?ZERO@?$BSTPoint3@MV?$BSTPointDefaultOps@M@@@@2V1@B+0x4",
+"?DAT_143845ba0@f4m_14082e640@@3MA": "?ZERO@?$BSTPoint3@MV?$BSTPointDefaultOps@M@@@@2V1@B+0x8",
+"?DAT_1438cc980@f4m_14082ea60@@3PAEA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
+"?DAT_1438cce00@f4m_14082ea60@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
+"?MemoryManager_Deallocate@f4m_14082ea60@@YAPEAXPEAX0H@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
+"?MemoryManager_UpdateInitState@f4m_14082ea60@@YAPEAXPEAX0@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
+"?SetCameraState@TESCamera@f4m_14082e930@@QEAAXPEAVTESCameraState@2@@Z": "?SetState@TESCamera@@IEAAXPEAVTESCameraState@@@Z",
+"?TESCamera_SetEnabled@f4m_14082e810@@YAXPEAUFieldHolder_u8_30@1@E@Z": "?SetEnabled@TESCamera@@UEAAX_N@Z",
+"?TESCamera_SetState@f4m_14082eb30@@YAXPEAUHolder@1@PEAPEAURC@1@@Z": "?SetState@TESCamera@@IEAAXAEBV?$BSTSmartPointer@VTESCameraState@@UBSTSmartPointerIntrusiveRefCount@@@@@Z",
+"?TESCamera_dtor@f4m_14082e6b0@@YAX_K@Z": "??1TESCamera@@UEAA@XZ",
+"?TESCamera_scalar_deleting_destructor@f4m_14082ea60@@YAPEAXPEAUObject@1@H@Z": "??_ETESCamera@@UEAAPEAXI@Z",
+"TESCamera_GetCameraRoot": "?GetCameraRoot@TESCamera@@QEAA_NAEAV?$NiPointer@VNiNode@@@@@Z",
+"TESCamera_SetCameraRoot": "?SetCameraRoot@TESCamera@@UEAAXPEAVNiNode@@@Z"
+},
+"2": {
+"?BSTPoint2_ZERO@f4m_14082e820@@3V?$BSTPoint2@M@1@A": "?ZERO@?$BSTPoint2@MV?$BSTPointDefaultOps@M@@@@2V1@B",
+"?BSTPoint3_ZERO@f4m_14082e820@@3V?$BSTPoint3@M@1@A": "?ZERO@?$BSTPoint3@MV?$BSTPointDefaultOps@M@@@@2V1@B",
+"?Update@TESCamera@f4m_14082e820@@UEAAXXZ": "?Update@TESCamera@@UEAAXXZ"
+}
+}

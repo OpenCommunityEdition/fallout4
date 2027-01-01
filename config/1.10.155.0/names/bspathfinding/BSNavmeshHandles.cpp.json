@@ -1,0 +1,24 @@
+{
+"1": {
+"??0Record_142555540@f4m_142555540@@QEAA@AEBU01@@Z": "??0BSNavmeshEdgeLocation@@QEAA@AEBUBSFastNavmeshEdgeLocation@@@Z",
+"?BSNavmeshEdgeHandle_Print@BSNavmeshEdgeHandle@f4m_142555430@@QEAAXPEADI@Z": "?Print@BSNavmeshEdgeHandle@@QEBAXPEADI@Z",
+"?BSNavmeshEdgeHandle_ctor@f4m_1425553f0@@YAPEADPEADPEBD@Z": "??0BSNavmeshEdgeHandle@@QEAA@AEBUBSFastNavmeshEdgeHandle@@@Z",
+"?BSNavmeshEdgeLocation_Print@NavMeshEdge@f4m_142555590@@QEAAXPEADI@Z": "?Print@BSNavmeshEdgeLocation@@QEBAXPEADI@Z",
+"?BSNavmeshTriHandle_Print@f4m_1425553b0@@YAHPEBULocation_1425553b0@1@PEADI@Z": "?Print@BSNavmeshTriHandle@@QEBAXPEADI@Z",
+"?BSNavmeshTriLocation_Print@NavLoc_1425554d0@f4m_1425554d0@@QEAAXPEADI@Z": "?Print@BSNavmeshTriLocation@@QEBAXPEADI@Z",
+"?BSNavmesh_QNavmeshInfo@f4m_1425553f0@@YAPEAXPEAX@Z": "?QNavmeshInfo@BSNavmesh@@QEBAPEAVBSNavmeshInfo@@XZ",
+"?BSNavmesh_QNavmeshInfo@f4m_142555540@@YAPEAXPEAX@Z": "?QNavmeshInfo@BSNavmesh@@QEBAPEAVBSNavmeshInfo@@XZ",
+"?BSsprintf_f@f4m_142555430@@YAHPEAD_K0ZZ": "?BSsprintf@@YAHPEAD_KPEBDZZ",
+"?DAT_143035f20@f4m_142555430@@3QBDB": "??_C@_0BO@JBAOANNE@?$CINav?50x?$CF08x?0?5Tri?5?$CFu?0?5Edge?5?$CFd?$CJ?$AA@",
+"?FormatTextBuffer@f4m_1425553b0@@YAHPEAD_KPEBDZZ": "?BSsprintf@@YAHPEAD_KPEBDZZ",
+"?FormatTextBuffer@f4m_1425554d0@@YAHPEAD_KPEBDZZ": "?BSsprintf@@YAHPEAD_KPEBDZZ",
+"?FormatTextBuffer@f4m_142555590@@YAHPEAD_KPEBDZZ": "?BSsprintf@@YAHPEAD_KPEBDZZ",
+"BSNavmeshTriHandle_ctor": "??0BSNavmeshTriHandle@@QEAA@AEBUBSFastNavmeshTriHandle@@@Z",
+"BSNavmeshTriLocation_ctor": "??0BSNavmeshTriLocation@@QEAA@AEBUBSFastNavmeshTriLocation@@@Z",
+"BSNavmeshVertHandle_Print": "?Print@BSNavmeshVertHandle@@QEBAXPEADI@Z",
+"BSNavmeshVertHandle_ctor": "??0BSNavmeshVertHandle@@QEAA@AEBUBSFastNavmeshVertHandle@@@Z",
+"BSNavmesh_QNavmeshInfo": "?QNavmeshInfo@BSNavmesh@@QEBAPEAVBSNavmeshInfo@@XZ",
+"BSsprintf_f": "?BSsprintf@@YAHPEAD_KPEBDZZ",
+"DAT_143035ef0": "??_C@_0BG@LILBKLIF@?$CINav?50x?$CF08x?0?5Vert?5?$CFu?$CJ?$AA@"
+}
+}

@@ -1,0 +1,37 @@
+{
+"1": {
+"??1Base_142655c70@f4m_142655c70@@UEAA@XZ": "??1BaseHttpRequest@bnet@@UEAA@XZ",
+"??1Base_142655cd0@f4m_142655cd0@@UEAA@XZ": "??1BaseHttpRequest@bnet@@UEAA@XZ",
+"??1HttpRequest_142655c70@f4m_142655c70@@UEAA@XZ": "??1AccountDeletionRequest@bnet@@UEAA@XZ",
+"??1Member_142655c70@f4m_142655c70@@QEAA@XZ": "??1JsonBuilder@_impl@bnet@@QEAA@XZ",
+"??1Member_142655cd0@f4m_142655cd0@@QEAA@XZ": "??1JsonBuilder@_impl@bnet@@QEAA@XZ",
+"??_7HttpRequest_142655c70@f4m_142655c70@@6B@": "??_7?$HttpRequest@V?$Callback@Uvoid_t@bnet_std@@VHttpResponseInfo@bnet@@@bnet@@@bnet@@6B@",
+"??_7HttpRequest_142655cd0@f4m_142655cd0@@6B@": "??_7?$HttpRequest@V?$Callback@Uvoid_t@bnet_std@@VHttpResponseInfo@bnet@@@bnet@@@bnet@@6B@",
+"?DAT_14305ad70@f4m_142655df0@@3QBDB": "??_C@_0LJ@JEMFNEMC@Possible?5causes?3?6?5?5?5?5?9?5Invalid?5o@",
+"?DAT_14305ae30@f4m_142655df0@@3QBDB": "??_C@_0GP@BKIOAIAC@Possible?5causes?3?6?5?5?5?5?9?5No?5accoun@",
+"?bnet_AccountDeletionRequest_ApplyResponse@f4m_142655d50@@YAPEAXPEAUOwner@1@PEAXPEAUInput@1@1@Z": "?ApplyResponse@AccountDeletionRequest@bnet@@UEAA?AV?$UniquePtr@VBaseCallback@bnet@@@2@$$QEAVHttpResponse@2@@Z",
+"?bnet_AccountDeletionRequest_GetAdditionalInfo@f4m_142655df0@@YAPEBXPEAUObject_6c4cf0@1@HPEAX@Z": "?GetAdditionalInfo@AccountDeletionRequest@bnet@@MEBAPEBDHH@Z",
+"?bnet_BaseHttpRequest_GetAdditionalInfo@f4m_142655df0@@YAPEBDPEAUObject_6c4cf0@1@HPEAX@Z": "?GetAdditionalInfo@BaseHttpRequest@bnet@@UEBAPEBDHH@Z",
+"?bnet_HttpRequest_SetResponseInfo@f4m_142655d50@@YAXPEAUOwner@1@PEAUInput@1@1PEAXH@Z": "?SetResponseInfo@?$HttpRequest@V?$Callback@Uvoid_t@bnet_std@@VHttpResponseInfo@bnet@@@bnet@@@bnet@@IEAAXAEBVHttpResponse@2@@Z",
+"?bnet_HttpResponse_GetCode@f4m_142655d50@@YAIPEAUInput@1@@Z": "?GetCode@HttpResponse@bnet@@QEBAHXZ",
+"?bnet_HttpResponse_HasError@f4m_142655d50@@YADPEAUInput@1@@Z": "?HasError@HttpResponse@bnet@@QEBA_NXZ",
+"?bnet_StatusCodeToUslError@f4m_142655d50@@YAPEAXII@Z": "?StatusCodeToUslError@bnet@@YA?AW4BNetError@1@HH@Z",
+"?impl_UniquePtrFactory_StaticCast@f4m_142655d50@@YAXPEAXPEAPEAUTarget@1@@Z": "??$StaticCast@VBaseCallback@bnet@@V?$Callback@Uvoid_t@bnet_std@@VHttpResponseInfo@bnet@@@2@@UniquePtrFactory@_impl@bnet@@SA?AV?$UniquePtr@VBaseCallback@bnet@@@2@$$QEAV?$UniquePtr@V?$Callback@Uvoid_t@bnet_std@@VHttpResponseInfo@bnet@@@bnet@@@2@@Z",
+"?scalar_dtor_142655cd0@f4m_142655cd0@@YAPEAXPEAUHttpRequest_142655cd0@1@I@Z": "??_GAccountDeletionRequest@bnet@@UEAAPEAXI@Z",
+"op_delete": "??3@YAXPEAX@Z"
+},
+"2": {
+"??0AccountDeletionRequest@bnet@f4m_142655b60@@QEAA@PEBX00@Z": "??0AccountDeletionRequest@bnet@@QEAA@AEBVGlobalInfo@1@AEBVUser@1@AEBV?$Callback@Uvoid_t@bnet_std@@VHttpResponseInfo@bnet@@@1@@Z",
+"??0Request@bnet_HttpRequest_ctor@bnet@f4m_142655b60@@QEAA@HPEBXPEBDH0_N@Z": "??0?$HttpRequest@V?$Callback@Uvoid_t@bnet_std@@VHttpResponseInfo@bnet@@@bnet@@@bnet@@QEAA@W4BNetServer@1@AEBVGlobalInfo@1@PEBDW4HttpMethod@1@AEBV?$Callback@Uvoid_t@bnet_std@@VHttpResponseInfo@bnet@@@1@_N@Z",
+"??1Request@bnet_HttpRequest_ctor@bnet@f4m_142655b60@@QEAA@XZ": "??0?$HttpRequest@V?$Callback@Uvoid_t@bnet_std@@VHttpResponseInfo@bnet@@@bnet@@@bnet@@QEAA@W4BNetServer@1@AEBVGlobalInfo@1@PEBDW4HttpMethod@1@AEBV?$Callback@Uvoid_t@bnet_std@@VHttpResponseInfo@bnet@@@1@_N@Z",
+"?DAT_14305acf8@f4m_142655b60@@3PAPEAXA": "??_7AccountDeletionRequest@bnet@@6B@",
+"?DAT_1438b9888@f4m_142655b60@@3PEBDEB": "?ENDPOINT@?A0x0c029202@bnet@@3PEBDEB",
+"?DAT_1465a34c0@f4m_142655b60@@3P6AXPEAX@ZEA": "?s_allocator@Memory@_impl@bnet@@0VAllocator@3@A+0x8",
+"?bnet_AccountUtil_GenerateDeletionUrl@bnet@f4m_142655b60@@YA?AUPathBuffer@12@PEBDPEBX@Z": "?GenerateDeletionUrl@AccountUtil@bnet@@SA?AVUrl@2@PEBD0@Z",
+"?bnet_BaseHttpRequest_AddBNETorBEAMKey@Request@bnet_HttpRequest_ctor@bnet@f4m_142655b60@@QEAAXXZ": "?AddBNETorBEAMKey@BaseHttpRequest@bnet@@QEAAXXZ",
+"?bnet_BaseHttpRequest_AddContentType@Request@bnet_HttpRequest_ctor@bnet@f4m_142655b60@@QEAAXPEBD@Z": "?AddContentType@BaseHttpRequest@bnet@@QEAAXPEBD@Z",
+"?bnet_BaseHttpRequest_AddFingerprint@Request@bnet_HttpRequest_ctor@bnet@f4m_142655b60@@QEAAXXZ": "?AddFingerprint@BaseHttpRequest@bnet@@QEAAXXZ",
+"?bnet_BaseHttpRequest_AddUserToken@Request@bnet_HttpRequest_ctor@bnet@f4m_142655b60@@QEAAXPEBX@Z": "?AddUserToken@BaseHttpRequest@bnet@@QEAAXAEBVUser@2@@Z",
+"?bnet_User_GetId@bnet@f4m_142655b60@@YAPEBXPEBX@Z": "?GetId@User@bnet@@QEBAPEBDXZ"
+}
+}

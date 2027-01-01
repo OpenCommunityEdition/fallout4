@@ -1,0 +1,28 @@
+{
+"1": {
+"??$_convertVerts@UhclConverterByte4@f4m_141ec14f0@@@f4m_141ec14f0@@YAXPEBXEPEAXEI@Z": "_convertVerts<hclConverterByte4>",
+"?DAT_142c4a7c0@f4m_141ec0fe0@@3PAPEAXA": "??_7hkBaseObject@@6B@",
+"?DAT_142c630d0@f4m_141ec10a0@@3QBDB": "??_C@_02DNLMNFDE@Et?$AA@",
+"?DAT_142dbc420@f4m_141ec10a0@@3T__m128@@B": "?two31@?1??setConvertF32toU32@hkIntVector@@QEAAXAEBVhkVector4f@@@Z@4QBIB",
+"?DAT_142e858f8@f4m_141ec0f70@@3PAEA": "??_7hclOperator@@6B@",
+"?DAT_142e858f8@f4m_141ec0fe0@@3PAPEAXA": "??_7hclOperator@@6B@",
+"?DAT_142e8a3e8@f4m_141ec0f70@@3PAEA": "??_7hclOutputConvertOperator@@6B@",
+"?DAT_142e9cd50@f4m_141ec0f70@@3PAEA": "??_C@_0BI@KNHCOBHN@Convert?5Output?5Operator?$AA@",
+"?DAT_143828480@f4m_141ec10a0@@3VhkVector4f@@B": "?g_vectorfConstants@@3QBT__m128@@B+0x30",
+"?convertVerts@f4m_141ec1630@@YAXPEBXEPEAXEI@Z": "_convertVerts<hclConverterHalfFloat3>",
+"?executeCpu@hclOutputConvertOperator@f4m_141ec10a0@@QEBAXAEBVhclBuffer@2@0@Z": "?executeCpu@hclOutputConvertOperator@@QEBAXAEBVhclBuffer@@0@Z",
+"?hclConverterByte4_s_q127p5@f4m_141ec10a0@@3VhkVector4f@@B": "?s_q127p5@hclConverterByte4@@2T__m128@@A",
+"?hclConverterByte4_s_q127p5@f4m_141ec14f0@@3VhkVector4f@@B": "?s_q127p5@hclConverterByte4@@2T__m128@@A",
+"?hclOutputConvertOperator_ctor@f4m_141ec0f70@@YA_KPEAE@Z": "??0hclOutputConvertOperator@@QEAA@XZ",
+"?hclOutputConvertOperator_dtor@f4m_141ec0fe0@@YAXPEAUObject@1@@Z": "??1hclOutputConvertOperator@@UEAA@XZ",
+"?hclOutputConvertOperator_getBufferUsage@f4m_141ec1080@@YAXPEAVhclOutputConvertOperator@1@@Z": "?getBufferUsage@hclOutputConvertOperator@@UEBAXAEAVhclBufferUsageTracker@@@Z",
+"?hclOutputConvertOperator_getTransformSetUsage@f4m_141ec1090@@YAXPEAVhclOutputConvertOperator@1@@Z": "?getTransformSetUsage@hclOutputConvertOperator@@UEBAXAEAVhclTransformSetUsageTracker@@@Z",
+"?hclOutputConvertOperator_spuElfsSupported@f4m_141ec1020@@YAIPEBVhclOutputConvertOperator@1@@Z": "?spuElfsSupported@hclOutputConvertOperator@@UEBAIXZ",
+"?hclOutputConvertOperator_spuSupported@hclInputConvertOperator@f4m_141ec1030@@QEBA?AVhkBool@@XZ": "?spuSupported@hclOutputConvertOperator@@UEBA?AVhkBool@@PEBVhclClothInstance@@@Z",
+"?hkMonitorStream_m_instance@f4m_141ec10a0@@3KA": "?hkMonitorStream__m_instance@@3V?$hkThreadLocalData@PEAVhkMonitorStream@@@@A",
+"?hkStringPtr_ctor@f4m_141ec0f70@@YAXPEAE0@Z": "??0hkStringPtr@@QEAA@PEBD@Z",
+"?hkStringPtr_dtor@f4m_141ec0fe0@@YAXPEAX@Z": "??1hkStringPtr@@QEAA@XZ",
+"?hkStringPtr_op_assign@f4m_141ec0f70@@YAPEAEPEAE0@Z": "??4hkStringPtr@@QEAAAEAV0@PEBD@Z",
+"?write@hclConverterHalfFloat3@f4m_141ec17b0@@SAXAEBUhkVector4f@2@PEAX@Z": "?write@hclConverterHalfFloat3@@SAXAEBVhkVector4f@@PEAX@Z"
+}
+}

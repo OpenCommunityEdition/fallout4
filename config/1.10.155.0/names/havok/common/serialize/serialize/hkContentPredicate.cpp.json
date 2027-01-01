@@ -1,0 +1,11 @@
+{
+"1": {
+"?hkContentPredicate_ctor@f4m_1417fac80@@YAPEAUObject@1@PEAU21@GPEAX1@Z": "??0hkContentPredicate@@QEAA@V?$hkEnum@W4PredicateIdEnum@hkContentPredicate@@G@@PEBDP6A_NUhkVariant@@@Z@Z",
+"?hkContentPredicate_findPredicate@f4m_1417facb0@@YAPEAFF@Z": "?findPredicate@hkContentPredicate@@SAPEAV1@V?$hkEnum@W4PredicateIdEnum@hkContentPredicate@@G@@@Z",
+"?hkContentPredicate_findPredicate@f4m_1417face0@@YAPEAX_K@Z": "?findPredicate@hkContentPredicate@@SAPEAV1@V?$hkEnum@W4PredicateIdEnum@hkContentPredicate@@G@@@Z",
+"?hkContentPredicate_m_head@f4m_1417fac80@@3PEAXEA": "?m_head@hkContentPredicate@@0PEAV1@EA",
+"?hkContentPredicate_m_head@f4m_1417facb0@@3_KA": "?m_head@hkContentPredicate@@0PEAV1@EA",
+"?hkContentPredicate_m_head@f4m_1417face0@@3REAXEA": "?m_head@hkContentPredicate@@0PEAV1@EA",
+"?hkContentPredicate_mergePredicateList@f4m_1417face0@@YAXPEAX@Z": "?mergePredicateList@hkContentPredicate@@SAXPEAV1@@Z"
+}
+}

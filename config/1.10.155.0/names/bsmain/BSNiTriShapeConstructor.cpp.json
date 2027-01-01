@@ -1,0 +1,32 @@
+{
+"1": {
+"?AddTriangles@BSNiTriShapeConstructor@f4m_141d03200@@QEAAXAEBV?$BSScrapArray@VNiPoint3@f4m_141d03200@@@2@AEBV?$BSScrapArray@VNiColorA@f4m_141d03200@@@2@AEBV?$BSScrapArray@G@2@@Z": "?AddTriangles@BSNiTriShapeConstructor@@QEAAXAEBV?$BSScrapArray@VNiPoint3@@@@AEBV?$BSScrapArray@VNiColorA@@@@AEBV?$BSScrapArray@G@@@Z",
+"?Allocate@MemoryManager@f4m_141d02e20@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
+"?BSGeometry_AttachProperty@f4m_141d03310@@YAXPEAX0@Z": "?AttachProperty@BSGeometry@@QEAAXPEAVNiShadeProperty@@@Z",
+"?BSNiTriShapeConstructor_AddTriangles@f4m_141d03010@@YAXPEAUBuilder_141d03010@1@IPEBUSource_141d03010@1@PEBUVertex_141d03010@1@@Z": "?AddTriangles@BSNiTriShapeConstructor@@QEAAXIPEBVNiPoint3@@AEBVNiColorA@@@Z",
+"?BSNiTriShapeConstructor_AddTriangles_2@f4m_141d03100@@YAXPEAUMeshData_141d03100@1@IIPEBX1PEBG@Z": "?AddTriangles@BSNiTriShapeConstructor@@QEAAXIIPEBVNiPoint3@@PEBVNiColorA@@PEBG@Z",
+"?BSNiTriShapeConstructor_Flush@f4m_141d03010@@YAXPEAUBuilder_141d03010@1@@Z": "?Flush@BSNiTriShapeConstructor@@QEAAXXZ",
+"?BSNiTriShapeConstructor_Flush@f4m_141d03100@@YAXPEAUMeshData_141d03100@1@@Z": "?Flush@BSNiTriShapeConstructor@@QEAAXXZ",
+"?BSNiTriShapeConstructor_Flush@f4m_141d03310@@YAXPEAUCtor@1@@Z": "?Flush@BSNiTriShapeConstructor@@QEAAXXZ",
+"?BSNiTriShapeConstructor_ctor@f4m_141d02e20@@YAPEAUContainer@1@PEAU21@PEAURefCounted@1@@Z": "??0BSNiTriShapeConstructor@@QEAA@PEAVNiNode@@@Z",
+"?DAT_1438cc980@f4m_141d02e20@@3UMemoryManager@1@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
+"?DAT_1438cc980@f4m_141d03310@@3PAEA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
+"?DAT_1438cce00@f4m_141d02e20@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
+"?DAT_1438cce00@f4m_141d03310@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
+"?Flush@BSNiTriShapeConstructor@f4m_141d03200@@QEAAXXZ": "?Flush@BSNiTriShapeConstructor@@QEAAXXZ",
+"?IRendererResourceManager_pInstance@f4m_141d03310@@3PEAXEA": "?pInstance@IRendererResourceManager@@2PEAV1@EA",
+"?MemoryManager_GetThreadScrapHeap@f4m_141d03310@@YAPEAXPEAX@Z": "?GetThreadScrapHeap@MemoryManager@@QEAAPEAVScrapHeap@@XZ",
+"?MemoryManager_UpdateInitState@f4m_141d02e20@@YAXPEAX0@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
+"?MemoryManager_UpdateInitState@f4m_141d03310@@YAXPEAX0@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
+"?ScrapHeap_Allocate@f4m_141d03310@@YAPEAXPEAX_K1@Z": "?Allocate@ScrapHeap@@QEAAPEAX_K0@Z",
+"?ScrapHeap_Deallocate@f4m_141d03310@@YAXPEAX0@Z": "?Deallocate@ScrapHeap@@QEAAXPEAX@Z",
+"?memcpy_f@f4m_141d03310@@YAPEAXPEAXPEBX_K@Z": "memcpy"
+},
+"2": {
+"??1BSNiTriShapeConstructor@f4m_141d02f40@@QEAA@XZ": "??1BSNiTriShapeConstructor@@QEAA@XZ",
+"?DAT_1438cc980@f4m_141d02f40@@3PADA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
+"?DAT_1438cce00@f4m_141d02f40@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
+"?Deallocate@MemoryManager@f4m_141d02f40@@QEAAXPEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
+"?UpdateInitState@MemoryManager@f4m_141d02f40@@KAXPEADPEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z"
+}
+}

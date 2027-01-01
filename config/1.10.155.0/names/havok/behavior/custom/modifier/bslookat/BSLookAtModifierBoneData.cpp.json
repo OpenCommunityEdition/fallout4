@@ -1,0 +1,26 @@
+{
+"1": {
+"??0BSLookAtModifierBoneData@f4m_141f777e0@@QEAA@XZ": "??0BSLookAtModifierBoneData@@QEAA@XZ",
+"?BSLookAtModifierBoneData_ctor@f4m_141f77970@@YAPEAUBSLookAtModifierBoneData@1@PEAU21@@Z": "??0BSLookAtModifierBoneData@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
+"?BSLookAtModifierUtils_ComputeRefPoseBoneModelSpaceTransform@f4m_141f77aa0@@YAXAEBVhkaSkeleton@1@AEBUBSLookAtModifierBoneData@1@AEAVhkQsTransformf@@@Z": "?ComputeRefPoseBoneModelSpaceTransform@BSLookAtModifierUtils@@SAXAEBVhkaSkeleton@@AEBUBSLookAtModifierBoneData@@AEAVhkQsTransformf@@@Z",
+"?DAT_142c4c7e0@f4m_141f77970@@3T__m128@@A": "__xmm@00000000000000003f80000000000000",
+"?DAT_142c66a90@f4m_141f77970@@3T__m128@@A": "__xmm@000000003f8000000000000000000000",
+"?DAT_142c68f30@f4m_141f77970@@3T__m128@@A": "__xmm@0000000000000000000000003f800000",
+"?DAT_143828480@f4m_141f777e0@@3T__m128@@B": "?g_vectorfConstants@@3QBT__m128@@B+0x30",
+"?DAT_143828480@f4m_141f77970@@3T__m128@@A": "?g_vectorfConstants@@3QBT__m128@@B+0x30",
+"?DAT_143828650@f4m_141f777e0@@3T__m128@@B": "?g_vectorfConstants@@3QBT__m128@@B+0x200",
+"?DAT_143828650@f4m_141f77970@@3T__m128@@A": "?g_vectorfConstants@@3QBT__m128@@B+0x200",
+"?DAT_143828650@f4m_141f77d50@@3T__m128@@B": "?g_vectorfConstants@@3QBT__m128@@B+0x200",
+"?Init@BSLookAtModifierBoneData@f4m_141f77aa0@@QEAAXAEBVhkaSkeleton@2@@Z": "?Init@BSLookAtModifierBoneData@@QEAAXAEBVhkaSkeleton@@@Z",
+"?Reset@BSLookAtModifierBoneData@f4m_141f77aa0@@QEAAXXZ": "?Reset@BSLookAtModifierBoneData@@QEAAXXZ",
+"?Reset@BSLookAtModifierBoneData@f4m_141f77d50@@QEAAXXZ": "?Reset@BSLookAtModifierBoneData@@QEAAXXZ",
+"?hkMath_hkSse_floatHalf@f4m_141f777b0@@3T__m128@@A": "?hkSse_floatHalf@hkMath@@3QBHB",
+"?hkMath_hkSse_floatThree@f4m_141f777b0@@3T__m128@@A": "?hkSse_floatThree@hkMath@@3QBHB",
+"?hkMath_quadReciprocalSquareRoot@f4m_141f777b0@@YA?AT__m128@@AEBT2@@Z": "hkMath::quadReciprocalSquareRoot"
+},
+"2": {
+"?GetFwdAxisMS@BSLookAtModifierBoneData@f4m_141f77d80@@QEBAXAEBVhkQsTransformf@@AEAVhkVector4f@@@Z": "?GetFwdAxisMS@BSLookAtModifierBoneData@@QEBAXAEBVhkQsTransformf@@AEAVhkVector4f@@@Z",
+"?GetSideAxisMS@BSLookAtModifierBoneData@f4m_141f77e80@@QEBAXAEBVhkQsTransformf@@AEAVhkVector4f@@@Z": "?GetSideAxisMS@BSLookAtModifierBoneData@@QEBAXAEBVhkQsTransformf@@AEAVhkVector4f@@@Z",
+"?GetUpAxisMS@BSLookAtModifierBoneData@f4m_141f77e00@@QEBAXAEBVhkQsTransformf@@AEAVhkVector4f@@@Z": "?GetUpAxisMS@BSLookAtModifierBoneData@@QEBAXAEBVhkQsTransformf@@AEAVhkVector4f@@@Z"
+}
+}

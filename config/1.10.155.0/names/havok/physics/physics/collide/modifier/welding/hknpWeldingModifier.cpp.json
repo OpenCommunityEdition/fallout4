@@ -1,0 +1,57 @@
+{
+"1": {
+"?DAT_142c54428@f4m_141781ab0@@3MB": "__real@3d4ccccd",
+"?DAT_142c630d0@f4m_14177ff80@@3QBDB": "??_C@_02DNLMNFDE@Et?$AA@",
+"?DAT_143828570@f4m_141781860@@3VhkSimdFloat32@@B": "?g_vectorfConstants@@3QBT__m128@@B+0x120",
+"?DAT_143828610@f4m_141781860@@3VhkSimdFloat32@@B": "?g_vectorfConstants@@3QBT__m128@@B+0x1c0",
+"?DAT_143828660@f4m_141781860@@3VhkSimdFloat32@@B": "?g_vectorfConstants@@3QBT__m128@@B+0x210",
+"?LOOKUP_EDGE_BITS_FROM_SINGLE_VERTEX@f4m_141781ab0@@3QAY03$$CBEA": "LOOKUP_EDGE_BITS_FROM_SINGLE_VERTEX",
+"?LOOKUP_EDGE_BITS_FROM_TWO_VERTICES@f4m_141781ab0@@3QAY133$$CBEA": "LOOKUP_EDGE_BITS_FROM_TWO_VERTICES",
+"?_applyModifiedNormal@hkcdWeldingUtil@f4m_141782130@@SAXAEBVhkVector4f@@AEBVhkSimdFloat32@@PEIAUhkcdManifold4@2@@Z": "?_applyModifiedNormal@hkcdWeldingUtil@@SAXAEBVhkVector4f@@AEBVhkSimdFloat32@@PEIAUhkcdManifold4@@@Z",
+"?_neighborWeld@?A0x@f4m_141781ab0@@YAXAEBVhknpSimulationThreadContext@2@PEBUhknpSolverInfo@@AEBUWeldingInfo@hknpWeldingModifier@2@AEBUhknpCdBody@2@AEBUhknpCdBodyBase@2@PEAUhknpManifold@2@HAEBVhkSimdFloat32@@@Z": "`anonymous namespace'::_neighborWeld",
+"?_triNormalWeld@?A0x@f4m_141781860@@YAXPEAXPEAUCdBody_141781860@2@1PEIAUManifold_141781860@2@HMM@Z": "`anonymous namespace'::_triNormalWeld",
+"?hkMonitorStream_m_instance@f4m_14177ff80@@3KA": "?hkMonitorStream__m_instance@@3V?$hkThreadLocalData@PEAVhkMonitorStream@@@@A",
+"?hknpWeldingUtil_neighborWeld@f4m_141781ab0@@YAXPEAUhknpManifold@1@PEAUManifoldData@hknpWeldingUtil@1@HHAEBUhknpCdBody@1@AEBUhknpCdBodyBase@1@PEAUhknpShapeCollector@1@AEBUConfig@hkcdWeldingUtil@1@PEAUMotionWeldConfig@91@@Z": "?neighborWeld@hknpWeldingUtil@@SAXPEAUhknpManifold@@PEAUManifoldData@1@HHAEBUhknpCdBody@@AEBUhknpCdBodyBase@@PEAUhknpShapeCollector@@AEBUConfig@hkcdWeldingUtil@@PEAUMotionWeldConfig@8@@Z",
+"?postMeshCollideCallback@hknpTriangleWeldingModifier@f4m_14177ff80@@UEAAXAEBVhknpSimulationThreadContext@2@AEBVhknpModifierSharedData@2@AEBUWeldingInfo@hknpWeldingModifier@2@AEBUhknpCdBody@2@AEBUhknpCdBodyBase@2@PEIAUhknpManifold@2@H@Z": "?postMeshCollideCallback@hknpTriangleWeldingModifier@@UEAAXAEBVhknpSimulationThreadContext@@AEBVhknpModifierSharedData@@AEBUWeldingInfo@hknpWeldingModifier@@AEBUhknpCdBody@@AEBUhknpCdBodyBase@@PEIAUhknpManifold@@H@Z",
+"?setupMotionWeldConfigBodyA@f4m_141781ab0@@YA?AUhkResult@@PEIBUhknpSolverInfo@@AEBUhknpCdBody@1@AEBUhknpCdBodyBase@1@AEBVhkSimdFloat32@@PEAV?$hkLocalBuffer@VhkcdVertex@f4m_141781ab0@@@1@AEAUMotionWeldConfig@hkcdWeldingUtil@1@@Z": "?setupMotionWeldConfigBodyA@?A0x6aad2d58@@YA?AUhkResult@@PEIBUhknpSolverInfo@@AEBUhknpCdBody@@AEBUhknpCdBodyBase@@AEBVhkSimdFloat32@@PEAV?$hkLocalBuffer@VhkcdVertex@@@@AEAUMotionWeldConfig@hkcdWeldingUtil@@@Z",
+"__ImageBase": "_sub_140000000"
+},
+"2": {
+"??1?$hkLocalBuffer@VManifoldData@hknpWeldingUtil@f4m_141782090@@@f4m_141782090@@QEAA@XZ": "??1?$hkLocalBuffer@UManifoldData@hknpWeldingUtil@@@@QEAA@XZ",
+"?allocateFromNewSlab@hkLifoAllocator@f4m_141782000@@IEAAPEAXH@Z": "?allocateFromNewSlab@hkLifoAllocator@@IEAAPEAXH@Z",
+"?hkDeallocateStack_f@f4m_141781f80@@YAXPEAUhkbGeneratorOutput_141781f80@1@H@Z": "??$hkDeallocateStack@UManifoldData@hknpWeldingUtil@@@@YAXPEAUManifoldData@hknpWeldingUtil@@H@Z",
+"?hkLifoAllocator_slowBlockFree@f4m_141781f80@@YAXPEAUhkLifoAllocator_141781f80@1@PEAXH@Z": "?slowBlockFree@hkLifoAllocator@@IEAAXPEAXH@Z",
+"?hkLocalBuffer_ctor@f4m_141782000@@YAPEAXPEAVLocalBuffer@1@HPEBD@Z": "??0?$hkLocalBuffer@UManifoldData@hknpWeldingUtil@@@@QEAA@HPEBD@Z",
+"?hkMemoryRouter_s_memoryRouter@f4m_141781f80@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
+"?hkMemoryRouter_s_memoryRouter@f4m_141782000@@3HA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
+"?hkMemoryRouter_s_memoryRouter@f4m_141782090@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
+"?slowBlockFree@hkLifoAllocator@f4m_141782090@@IEAAXPEAXH@Z": "?slowBlockFree@hkLifoAllocator@@IEAAXPEAXH@Z"
+},
+"3": {
+"?DAT_142c54428@f4m_141780250@@3MB": "__real@3d4ccccd",
+"?DAT_142c630d0@f4m_141780250@@3QBDB": "??_C@_02DNLMNFDE@Et?$AA@",
+"?LOOKUP_EDGE_BITS_FROM_SINGLE_VERTEX@f4m_141780250@@3QAY03$$CBEA": "LOOKUP_EDGE_BITS_FROM_SINGLE_VERTEX",
+"?LOOKUP_EDGE_BITS_FROM_TWO_VERTICES@f4m_141780250@@3QAY133$$CBEA": "LOOKUP_EDGE_BITS_FROM_TWO_VERTICES",
+"?hkMonitorStream_m_instance@f4m_141780250@@3KA": "?hkMonitorStream__m_instance@@3V?$hkThreadLocalData@PEAVhkMonitorStream@@@@A",
+"?hkcdWeldingUtil_motionWeldCvxVsCvx@f4m_141780710@@YA?AUhkResult@@AEBUMotionWeldConfig@1@PEBDPEAVhkVector4f@@@Z": "?motionWeldCvxVsCvx@hkcdWeldingUtil@@SA?AUhkResult@@AEBUMotionWeldConfig@1@AEBUCache@hkcdGsk@@PEAVhkVector4f@@@Z",
+"?hknpWeldingUtil_neighborWeld@f4m_141780250@@YAXPEAUhknpManifold@1@PEAUManifoldData@hknpWeldingUtil@1@HHAEBUhknpCdBody@1@AEBUhknpCdBodyBase@1@PEAUhknpShapeCollector@1@AEBUConfig@hkcdWeldingUtil@1@PEAUMotionWeldConfig@91@@Z": "?neighborWeld@hknpWeldingUtil@@SAXPEAUhknpManifold@@PEAUManifoldData@1@HHAEBUhknpCdBody@@AEBUhknpCdBodyBase@@PEAUhknpShapeCollector@@AEBUConfig@hkcdWeldingUtil@@PEAUMotionWeldConfig@8@@Z",
+"?hknpWeldingUtil_setupMotionWeldConfigBodyB@f4m_141780710@@YAHAEBUhknpCdBody@1@AEBUhknpCdBodyBase@1@AEBUhknpManifold@1@AEBVhkSimdFloat32@@PEAUMotionWeldConfig@1@PEAUhkcdVertex@1@PEAUhknpShapeCollector@1@@Z": "?setupMotionWeldConfigBodyB@hknpWeldingUtil@@SA?AW4motionWeldSetupResult@1@AEBUhknpCdBody@@AEBUhknpCdBodyBase@@AEBUhknpManifold@@AEBVhkSimdFloat32@@PEAUMotionWeldConfig@hkcdWeldingUtil@@PEAVhkcdVertex@@PEAUhknpShapeCollector@@@Z",
+"?postMeshCollideCallback@hknpMotionWeldingModifier@f4m_141780710@@UEAAXAEBVhknpSimulationThreadContext@2@AEBVhknpModifierSharedData@2@AEBUWeldingInfo@hknpWeldingModifier@2@AEBUhknpCdBody@2@AEBUhknpCdBodyBase@2@PEIAUhknpManifold@2@H@Z": "?postMeshCollideCallback@hknpMotionWeldingModifier@@UEAAXAEBVhknpSimulationThreadContext@@AEBVhknpModifierSharedData@@AEBUWeldingInfo@hknpWeldingModifier@@AEBUhknpCdBody@@AEBUhknpCdBodyBase@@PEIAUhknpManifold@@H@Z",
+"?postMeshCollideCallback@hknpNeighborWeldingModifier@f4m_141780250@@UEAAXAEBVhknpSimulationThreadContext@2@AEBVhknpModifierSharedData@2@AEBUWeldingInfo@hknpWeldingModifier@2@AEBUhknpCdBody@2@AEBUhknpCdBodyBase@2@PEIAUhknpManifold@2@H@Z": "?postMeshCollideCallback@hknpNeighborWeldingModifier@@UEAAXAEBVhknpSimulationThreadContext@@AEBVhknpModifierSharedData@@AEBUWeldingInfo@hknpWeldingModifier@@AEBUhknpCdBody@@AEBUhknpCdBodyBase@@PEIAUhknpManifold@@H@Z",
+"?setupMotionWeldConfigBodyA@f4m_141780250@@YA?AUhkResult@@PEIBUhknpSolverInfo@@AEBUhknpCdBody@1@AEBUhknpCdBodyBase@1@AEBVhkSimdFloat32@@PEAV?$hkFixedArray@VhkcdVertex@f4m_141780250@@@1@AEAUMotionWeldConfig@hkcdWeldingUtil@1@@Z": "?setupMotionWeldConfigBodyA@?A0x6aad2d58@@YA?AUhkResult@@PEIBUhknpSolverInfo@@AEBUhknpCdBody@@AEBUhknpCdBodyBase@@AEBVhkSimdFloat32@@PEAV?$hkLocalBuffer@VhkcdVertex@@@@AEAUMotionWeldConfig@hkcdWeldingUtil@@@Z",
+"?setupMotionWeldConfigBodyA@f4m_141780710@@YA?AUhkResult@@PEBXAEBUhknpCdBody@1@AEBUhknpCdBodyBase@1@AEBVhkSimdFloat32@@PEAUVertexBuffer@1@AEAUMotionWeldConfig@1@@Z": "?setupMotionWeldConfigBodyA@?A0x6aad2d58@@YA?AUhkResult@@PEIBUhknpSolverInfo@@AEBUhknpCdBody@@AEBUhknpCdBodyBase@@AEBVhkSimdFloat32@@PEAV?$hkLocalBuffer@VhkcdVertex@@@@AEAUMotionWeldConfig@hkcdWeldingUtil@@@Z",
+"DAT_142c630d0": "??_C@_02DNLMNFDE@Et?$AA@",
+"DAT_142dc5af8": "??_C@_0BA@FPGGDEEI@TtMotionWelding?$AA@",
+"DAT_143828570": "?g_vectorfConstants@@3QBT__m128@@B+0x120",
+"DAT_143828660": "?g_vectorfConstants@@3QBT__m128@@B+0x210",
+"__ImageBase": "_sub_140000000",
+"hkMonitorStream_m_instance": "?hkMonitorStream__m_instance@@3V?$hkThreadLocalData@PEAVhkMonitorStream@@@@A"
+},
+"4": {
+"?getSupportingVertices2@hknpConvexShapeUtil@f4m_141782280@@SAXPEBVhkVector4f@@H0HAEBV3@1PEAV3@2@Z": "?getSupportingVertices2@hknpConvexShapeUtil@@SAXPEBVhkVector4f@@H0HAEBV2@1PEAV2@2@Z",
+"?setupMotionWeldConfigBodyA@?A0x@f4m_141780bc0@@YA?AUhkResult@@PEIBUhknpSolverInfo@@AEBUhknpCdBody@2@AEBUhknpCdBodyBase@2@AEBVhkSimdFloat32@@PEAV?$hkLocalBuffer@VhkcdVertex@f4m_141780bc0@@@2@AEAUMotionWeldConfig@hkcdWeldingUtil@2@@Z": "?setupMotionWeldConfigBodyA@?A0x6aad2d58@@YA?AUhkResult@@PEIBUhknpSolverInfo@@AEBUhknpCdBody@@AEBUhknpCdBodyBase@@AEBVhkSimdFloat32@@PEAV?$hkLocalBuffer@VhkcdVertex@@@@AEAUMotionWeldConfig@hkcdWeldingUtil@@@Z"
+},
+"5": {
+"?hkMemoryRouter_s_memoryRouter@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A"
+}
+}

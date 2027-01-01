@@ -1,0 +1,8 @@
+{
+"1": {
+"?SubgraphHandle_ctor@f4m_1414a5ba0@@YAPEAUPointer@1@PEAU21@@Z": "??0SubgraphHandle@@QEAA@XZ",
+"?SubgraphHandle_ctor_2@f4m_1414a5bc0@@YAPEAXPEAPEAXPEAX@Z": "??0SubgraphHandle@@QEAA@_K@Z",
+"?SubgraphIdentifier_ctor@f4m_1414a5bd0@@YAPEAUPointer@1@PEAU21@@Z": "??0SubgraphIdentifier@@QEAA@XZ",
+"?SubgraphIdentifier_ctor_2@f4m_1414a5bf0@@YAPEA_KPEA_K_K@Z": "??0SubgraphIdentifier@@QEAA@_K@Z"
+}
+}

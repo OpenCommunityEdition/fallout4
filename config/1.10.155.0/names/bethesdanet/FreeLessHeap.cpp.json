@@ -1,0 +1,31 @@
+{
+"1": {
+"??0AcquirableFreeLessHeap@bnet@f4m_142643670@@QEAA@_K@Z": "??0AcquirableFreeLessHeap@bnet@@QEAA@_K@Z",
+"??0FreeLessHeap@f4m_1426436e0@@QEAA@PEAX@Z": "??0FreeLessHeap@bnet@@QEAA@_K@Z",
+"??1FreeLessHeap@bnet@f4m_142643740@@UEAA@XZ": "??1FreeLessHeap@bnet@@UEAA@XZ",
+"??_7AcquirableFreeLessHeap@bnet@f4m_142643670@@6B@": "??_7AcquirableFreeLessHeap@bnet@@6B@",
+"??_7FreeLessHeap@bnet@f4m_142643670@@6B@": "??_7FreeLessHeap@bnet@@6B@",
+"??_7FreeLessHeap@bnet@f4m_142643740@@6B@": "??_7FreeLessHeap@bnet@@6B@",
+"??_7FreeLessHeap@bnet@f4m_142643780@@6B@": "??_7FreeLessHeap@bnet@@6B@",
+"??_7FreeLessHeap@bnet@f4m_1426437f0@@6B@": "??_7FreeLessHeap@bnet@@6B@",
+"??_7FreeLessHeap@f4m_1426436e0@@6B@": "??_7FreeLessHeap@bnet@@6B@",
+"??_7IHeap@bnet@f4m_142643740@@6B@": "??_7IHeap@bnet@@6B@",
+"??_7IHeap@bnet@f4m_142643780@@6B@": "??_7IHeap@bnet@@6B@",
+"??_7IHeap@bnet@f4m_1426437f0@@6B@": "??_7IHeap@bnet@@6B@",
+"?DAT_1465a34c0@f4m_142643740@@3P6AXPEAX@ZEA": "?s_allocator@Memory@_impl@bnet@@0VAllocator@3@A+0x8",
+"?DAT_1465a34c0@f4m_142643780@@3P6AXPEAX@ZEA": "?s_allocator@Memory@_impl@bnet@@0VAllocator@3@A+0x8",
+"?DAT_1465a34c0@f4m_1426437f0@@3P6AXPEAX@ZEA": "?s_allocator@Memory@_impl@bnet@@0VAllocator@3@A+0x8",
+"?DAT_1465a34c0@f4m_1426438a0@@3P6A_K_K00@ZEA": "?s_allocator@Memory@_impl@bnet@@0VAllocator@3@A+0x8",
+"?FUN_142643770@AcquirableFreeLessHeap@bnet@f4m_142643780@@QEAAPEAU123@I@Z": "??_GAcquirableFreeLessHeap@bnet@@UEAAPEAXI@Z",
+"?FUN_1426437e0@FreeLessHeap@bnet@f4m_1426437f0@@QEAAPEAU123@I@Z": "??_GFreeLessHeap@bnet@@UEAAPEAXI@Z",
+"?bnet_AcquirableFreeLessHeap_Allocate@f4m_142643850@@YAXPEAUDispatchState_142643850@1@@Z": "?Allocate@AcquirableFreeLessHeap@bnet@@UEAAPEAX_K@Z",
+"?bnet_AcquirableFreeLessHeap_Deallocate@FUN_142643890_Owner@f4m_142643890@@QEAAXXZ": "?Deallocate@AcquirableFreeLessHeap@bnet@@UEAAXPEAX@Z",
+"?bnet_FreeLessHeap_Allocate@f4m_142643860@@YA_K_K0@Z": "?Allocate@FreeLessHeap@bnet@@UEAAPEAX_K@Z",
+"?bnet_FreeLessHeap_Deallocate@f4m_1426438a0@@YAX_K0@Z": "?Deallocate@FreeLessHeap@bnet@@UEAAXPEAX@Z",
+"?dtor$0@?0??FUN_142643770@AcquirableFreeLessHeap@bnet@f4m_142643780@@QEAAPEAU123@I@Z@4HA": "??_GAcquirableFreeLessHeap@bnet@@UEAAPEAXI@Z",
+"?dtor$0@?0??FUN_1426437e0@FreeLessHeap@bnet@f4m_1426437f0@@QEAAPEAU123@I@Z@4HA": "??_GFreeLessHeap@bnet@@UEAAPEAXI@Z",
+"?dtor$2@?0??FUN_142643770@AcquirableFreeLessHeap@bnet@f4m_142643780@@QEAAPEAU123@I@Z@4HA": "??_GAcquirableFreeLessHeap@bnet@@UEAAPEAXI@Z",
+"?impl_Memory_s_allocator@f4m_142643860@@3P6A_K_K000@ZEA": "?s_allocator@Memory@_impl@bnet@@0VAllocator@3@A",
+"impl_Memory_s_allocator": "?s_allocator@Memory@_impl@bnet@@0VAllocator@3@A"
+}
+}

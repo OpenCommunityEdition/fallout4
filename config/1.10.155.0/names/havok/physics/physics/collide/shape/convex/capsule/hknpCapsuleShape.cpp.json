@@ -1,0 +1,36 @@
+{
+"1": {
+"??_7hknpCapsuleShape@f4m_1416583f0@@6B@": "??_7hknpCapsuleShape@@6B@",
+"?allocateAndAccessNewBlock@Writer@hkBlockStreamBase@f4m_1416588c0@@IEAAPEAXXZ": "?allocateAndAccessNewBlock@Writer@hkBlockStreamBase@@IEAAPEAXXZ",
+"?buildCapsuleMassProperties@hknpShapeUtil@f4m_141658a90@@SA?AUhkResult@2@AEBUMassConfig@hknpShape@2@AEBVhkVector4f@2@1MAEAUhkDiagonalizedMassProperties@2@@Z": "?buildCapsuleMassProperties@hknpShapeUtil@@SA?AUhkResult@@AEBUMassConfig@hknpShape@@AEBVhkVector4f@@1MAEAUhkDiagonalizedMassProperties@@@Z",
+"?buildMassProperties@hknpCapsuleShape@f4m_141658a90@@UEBAXAEBUMassConfig@hknpShape@2@AEAUhkDiagonalizedMassProperties@2@@Z": "?buildMassProperties@hknpCapsuleShape@@UEBAXAEBUMassConfig@hknpShape@@AEAUhkDiagonalizedMassProperties@@@Z",
+"?buildMassProperties@hknpShape@f4m_141658a90@@UEBAXAEBUMassConfig@12@AEAUhkDiagonalizedMassProperties@2@@Z": "?buildMassProperties@hknpShape@@UEBAXAEBUMassConfig@1@AEAUhkDiagonalizedMassProperties@@@Z",
+"?calcConvexPolytopeShapeSize@hknpConvexPolytopeShape@f4m_1416583f0@@SAHHHHH@Z": "?calcConvexPolytopeShapeSize@hknpConvexPolytopeShape@@SAHHHHH@Z",
+"?capsuleCapsuleManifold@hkLineSegmentUtil@f4m_1416588c0@@SAHPEBVhkVector4f@@M0MPEAVhkContactPoint@2@@Z": "?capsuleCapsuleManifold@hkLineSegmentUtil@@SAHPEBVhkVector4f@@M0MPEAVhkContactPoint@@@Z",
+"?createCapsuleShape@hknpCapsuleShape@f4m_1416583f0@@SAPEAV12@AEBVhkVector4f@@0M@Z": "?createCapsuleShape@hknpCapsuleShape@@SAPEAV1@AEBVhkVector4f@@0M@Z",
+"?getSignedDistanceContacts@hknpCapsuleShape@f4m_1416588c0@@UEBAHAEBUhknpCdBody@2@MHAEAVWriter@?$hkBlockStream@USdfContactPoint@hknpShape@f4m_1416588c0@@@2@@Z": "?getSignedDistanceContacts@hknpCapsuleShape@@UEBAHAEBUhknpCdBody@@MHAEAVWriter@?$hkBlockStream@USdfContactPoint@hknpShape@@@@@Z",
+"?getSignedDistanceContacts@hknpShape@f4m_1416588c0@@UEBAHAEBUhknpCdBody@2@MHAEAVWriter@?$hkBlockStream@USdfContactPoint@hknpShape@f4m_1416588c0@@@2@@Z": "?getSignedDistanceContacts@hknpShape@@UEBAHAEBUhknpCdBody@@MHAEAVWriter@?$hkBlockStream@USdfContactPoint@hknpShape@@@@@Z",
+"?getSignedDistances@hknpCapsuleShape@f4m_1416586b0@@UEBAXAEBUSdfQuery@hknpShape@2@PEAUSdfContactPoint@42@@Z": "?getSignedDistances@hknpCapsuleShape@@UEBAXAEBUSdfQuery@hknpShape@@PEAUSdfContactPoint@3@@Z",
+"?getSupportVertices@hknpCapsuleShape@f4m_141658580@@UEBAPEBVhkcdVertex@2@PEAV32@H@Z": "?getSupportVertices@hknpCapsuleShape@@UEBAPEBVhkcdVertex@@PEAV2@H@Z",
+"?hkcdPointSegmentDistanceSquared_f@f4m_141659430@@YA?AVhkSimdFloat32@@AEBVhkVector4f@@00PEAV3@@Z": "hkcdPointSegmentDistanceSquared",
+"?hknpCapsuleShape_calcMinAngleBetweenFaces@f4m_1416586a0@@YAMXZ": "?calcMinAngleBetweenFaces@hknpCapsuleShape@@UEBAMXZ",
+"?hknpCapsuleShape_calcSize@f4m_141658550@@YAXXZ": "?calcSize@hknpCapsuleShape@@UEBAHXZ",
+"?hknpCapsuleShape_ctor@hknpCapsuleShape@f4m_141658510@@QEAAPEAU12@UhkFinishLoadedObjectFlag@2@@Z": "??0hknpCapsuleShape@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
+"?hknpCapsuleShape_getNumberOfSupportVertices@f4m_141658570@@YAHXZ": "?getNumberOfSupportVertices@hknpCapsuleShape@@UEBAHXZ",
+"?hknpConvexPolytopeShape_calcConvexPolytopeShapeSize@f4m_141658550@@YAX_K000@Z": "?calcConvexPolytopeShapeSize@hknpConvexPolytopeShape@@SAHHHHH@Z",
+"?init@hknpCapsuleShape@f4m_1416583f0@@IEAAXAEBVhkVector4f@@0@Z": "?init@hknpCapsuleShape@@IEAAXAEBVhkVector4f@@0@Z",
+"?init@hknpCapsuleShape@f4m_141658f90@@IEAAXAEBVhkVector4f@@0@Z": "?init@hknpCapsuleShape@@IEAAXAEBVhkVector4f@@0@Z",
+"DAT_142c631e8": "??_7hknpCapsuleShape@@6B@",
+"hkVector4fComparison_maskToComparison_3": "hkVector4fComparison_maskToComparison",
+"hknpConvexPolytopeShape_ctor": "??0hknpConvexPolytopeShape@@QEAA@VhkFinishLoadedObjectFlag@@@Z"
+},
+"2": {
+"??0BuildConfig@hkgpConvexHull@f4m_141658b00@@QEAA@XZ": "??0BuildConfig@hkgpConvexHull@@QEAA@XZ",
+"??0hkgpConvexHull@f4m_141658b00@@QEAA@XZ": "??0hkgpConvexHull@@QEAA@XZ",
+"??1hkgpConvexHull@f4m_141658b00@@UEAA@XZ": "??1hkgpConvexHull@@UEAA@XZ",
+"?build@hkgpConvexHull@f4m_141658b00@@QEAAHAEBUhkStridedVertices@2@AEBUBuildConfig@12@@Z": "?build@hkgpConvexHull@@QEAAHAEBUhkStridedVertices@@AEBUBuildConfig@1@@Z",
+"?buildSurfaceGeometry@hknpCapsuleShape@f4m_141658b00@@UEBA?AUhkResult@@AEBUBuildSurfaceGeometryConfig@hknpShape@2@PEAUhkGeometry@2@@Z": "?buildSurfaceGeometry@hknpCapsuleShape@@UEBA?AUhkResult@@AEBUBuildSurfaceGeometryConfig@hknpShape@@PEAUhkGeometry@@@Z",
+"?generateGeometry@hkgpConvexHull@f4m_141658b00@@QEBAXW4Inputs@12@AEAUhkGeometry@2@H_N@Z": "?generateGeometry@hkgpConvexHull@@QEBAXW4Inputs@1@AEAUhkGeometry@@H_N@Z",
+"?octahedronToNormal@hkGeometryProcessing@f4m_141658b00@@SAXAEBVhkVector4f@@AEAV3@@Z": "?octahedronToNormal@hkGeometryProcessing@@SAXAEBVhkVector4f@@AEAV2@@Z"
+}
+}

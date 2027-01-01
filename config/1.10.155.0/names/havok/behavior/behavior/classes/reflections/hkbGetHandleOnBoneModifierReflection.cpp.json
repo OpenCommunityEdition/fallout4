@@ -1,0 +1,24 @@
+{
+"1": {
+"?InitTypeInfo_hkbGetHandleOnBoneModifier@f4m_142afca70@@YAXXZ": "`dynamic initializer for 'hkbGetHandleOnBoneModifierTypeInfo''",
+"?cleanupLoadedObjecthkbGetHandleOnBoneModifier_f@f4m_141de41d0@@YAXPEAUObject@1@@Z": "cleanupLoadedObjecthkbGetHandleOnBoneModifier",
+"?cleanupLoadedObjecthkbGetHandleOnBoneModifier_f@f4m_142afca70@@YAXPEAX@Z": "cleanupLoadedObjecthkbGetHandleOnBoneModifier",
+"?finishLoadedObjecthkbGetHandleOnBoneModifier_f@f4m_141de41b0@@YAXPEAX@Z": "finishLoadedObjecthkbGetHandleOnBoneModifier",
+"?finishLoadedObjecthkbGetHandleOnBoneModifier_f@f4m_142afca70@@YAXPEAXH@Z": "finishLoadedObjecthkbGetHandleOnBoneModifier",
+"?getVtablehkbGetHandleOnBoneModifier@f4m_142afca70@@YAPEBXXZ": "getVtablehkbGetHandleOnBoneModifier",
+"?hkClass_ctor@f4m_142afca00@@YAXPEAXPEBD0I_JH2H0I02HH@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
+"?hkbGetHandleOnBoneModifierClass_Members@f4m_142afca00@@3PAEA": "hkbGetHandleOnBoneModifierClass_Members",
+"?hkbGetHandleOnBoneModifierClass_f@f4m_141de41a0@@3PAEA": "?hkbGetHandleOnBoneModifierClass@@3VhkClass@@B",
+"?hkbGetHandleOnBoneModifierClass_f@f4m_142afca00@@3PAEA": "?hkbGetHandleOnBoneModifierClass@@3VhkClass@@B",
+"?hkbGetHandleOnBoneModifierTypeInfo_f@f4m_142afca70@@3UhkTypeInfo@1@A": "?hkbGetHandleOnBoneModifierTypeInfo@@3VhkTypeInfo@@B",
+"?hkbGetHandleOnBoneModifier_Default@f4m_142afca00@@3PAEA": "hkbGetHandleOnBoneModifier_Default",
+"?hkbGetHandleOnBoneModifier_ctor@f4m_141de41b0@@YAXPEAX@Z": "??0hkbGetHandleOnBoneModifier@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
+"?hkbGetHandleOnBoneModifier_staticClass@f4m_141de41a0@@YAPEAXXZ": "?staticClass@hkbGetHandleOnBoneModifier@@SAAEBVhkClass@@XZ",
+"?hkbModifierClass@f4m_142afca00@@3PAEA": "?hkbModifierClass@@3VhkClass@@B",
+"?init_hkbGetHandleOnBoneModifierClass@f4m_142afca00@@YAXXZ": "`dynamic initializer for 'hkbGetHandleOnBoneModifierClass''"
+},
+"2": {
+"??0hkbGetHandleOnBoneModifier@f4m_141de41e0@@QEAA@VhkFinishLoadedObjectFlag@1@@Z": "??0hkbGetHandleOnBoneModifier@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
+"?getVtablehkbGetHandleOnBoneModifier@f4m_141de41e0@@YAPEAXXZ": "getVtablehkbGetHandleOnBoneModifier"
+}
+}

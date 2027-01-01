@@ -1,0 +1,13 @@
+{
+"1": {
+"?BSNavmeshTriangleDoorPortal_FixupNumericID@Object_142510120@f4m_142510120@@QEAAXXZ": "?FixupNumericID@BSNavmeshTriangleDoorPortal@@QEAAXAEAVBSPathingNumericIDVisitor@@@Z",
+"?BSNavmeshTriangleDoorPortal_IsValid@f4m_142510130@@YA_NPEAUObject@1@@Z": "?IsValid@BSNavmeshTriangleDoorPortal@@QEBA_NXZ",
+"?BSNavmeshTriangleDoorPortal_Read@f4m_1425100e0@@YAXPEADPEAUStream_1425100e0@1@@Z": "?Read@BSNavmeshTriangleDoorPortal@@QEAAXAEAVBSPathingStreamRead@@@Z",
+"?BSNavmeshTriangleEdgePortal_FixupNumericID@f4m_142510020@@YAXPEAXPEAUVisitor_142510020@1@@Z": "?FixupNumericID@BSNavmeshTriangleEdgePortal@@QEAAXAEAVBSPathingNumericIDVisitor@@@Z",
+"?BSNavmeshTriangleEdgePortal_Read@f4m_14250ffb0@@YA_K_K0@Z": "?Read@BSNavmeshTriangleEdgePortal@@QEAAXAEAVBSPathingStreamRead@@@Z",
+"?BSNavmeshTriangleEdgePortal_Write@f4m_14250ff60@@YAXPEBDPEAUStream_14250ff60@1@@Z": "?Write@BSNavmeshTriangleEdgePortal@@QEBAXAEAVBSPathingStreamWrite@@@Z",
+"?BSTPathingFactoryManager_Read@f4m_1425100e0@@YAXPEAUStream_1425100e0@1@PEAX@Z": "?Read@?$BSTPathingFactoryManager@VBSPathingDoor@@UBSTSmartPointerIntrusiveRefCount@@$0EA@@@SA_NAEAVBSPathingStreamRead@@AEAV?$BSTSmartPointer@VBSPathingDoor@@UBSTSmartPointerIntrusiveRefCount@@@@@Z",
+"?IsValid@BSNavmeshTriangleEdgePortal@f4m_142510040@@QEBA_NXZ": "?IsValid@BSNavmeshTriangleEdgePortal@@QEBA_NXZ",
+"BSNavmeshTriangleDoorPortal_Write": "?Write@BSNavmeshTriangleDoorPortal@@QEBAXAEAVBSPathingStreamWrite@@@Z"
+}
+}

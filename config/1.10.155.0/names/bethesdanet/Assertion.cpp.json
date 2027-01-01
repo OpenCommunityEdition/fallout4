@@ -1,0 +1,10 @@
+{
+"1": {
+"?DAT_14303c610@f4m_14259b490@@3PAEA": "??_C@_0BH@JEFKAAKL@?$CI?$CFs?0?5line?5?$CFd?5?$CJ?5?$CFs?5?3?5?$CFs?$AA@",
+"?bnet_DefaultAssertHandler@f4m_14259b490@@YAE_K000@Z": "?DefaultAssertHandler@bnet@@YA_NPEBD00H@Z",
+"?bnet_Logger_Log@f4m_14259b490@@YA_KI_K0000@Z": "??$Log@VBdkAssertLogT@bnet@@@Logger@bnet@@SAXW4LoggerSeverity@1@PEBDZZ",
+"?bnet_Logger_s_logFct@f4m_14259b490@@3_KA": "?s_logFct@Logger@bnet@@0P6AXW4LoggerSeverity@2@W4LoggerChannel@2@PEBD@ZEA",
+"?bnet_Logger_s_maxDetail@f4m_14259b490@@3IA": "?s_maxDetail@Logger@bnet@@2W4Detail@12@A",
+"?bnet_Logger_s_minSeverity@f4m_14259b490@@3IA": "?s_minSeverity@Logger@bnet@@2W4LoggerSeverity@2@A"
+}
+}

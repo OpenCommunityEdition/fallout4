@@ -1,0 +1,257 @@
+#include "f4_common.h"
+#include "BSTArray.h"
+#include <string.h>
+#include <cmath>
+#include <math.h>
+
+// @f4 0x14211b770
+// DebugText::GetDebugText   debugtext.cpp:703
+namespace f4m_14211b780 {
+// src: PC_PDB_2019 0x14211b780 (BSMenu/DebugText.cpp)
+// DebugText::GetDebugText: copies the text printed at (afX, afY) with the given justification into apBuf, looking at
+// the queued print data first and then at the fixed table of debug text lines.
+
+// src: PC_PDB_2019 (BSStringT<char>)
+class BSStringT
+{
+public:
+    unsigned int GetLength() const { return sLen == 0xFFFF ? (unsigned int)strlen(pString) : sLen; }
+    const char* c_str() const { return pString ? pString : ""; }
+
+    char* pString;          // 00
+    unsigned short sLen;    // 08
+    unsigned short sMaxLen; // 0a
+};
+
+// src: PC_PDB_2019 (DebugTextData)
+struct DebugTextData
+{
+    float fX;                // 00
+    float fY;                // 04
+    int iJustify;            // 08
+    float fTimer;            // 0c
+    unsigned int uiColor;    // 10
+    BSStringT Text;          // 18
+    float fRed;              // 28
+    float fGreen;            // 2c
+    float fBlue;             // 30
+    float fAlpha;            // 34
+    float fScale;            // 38
+    float fTimeLeft;         // 3c
+    int iFont;               // 40
+    int iLine;               // 44
+
+    bool Matches(float afX, float afY, int aiJustify) const
+    {
+        return fX == afX && fY == afY && iJustify == aiJustify;
+    }
+};
+
+// src: PC_PDB_2019 (BSTArray<T, BSTArrayHeapAllocator>)
+template <class T>
+class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
+{
+public:
+    T& operator[](unsigned int auiIndex) const { return ((T*)data)[auiIndex]; }
+};
+
+// src: PC_PDB_2019 (IDebugText)
+class IDebugText
+{
+public:
+    virtual ~IDebugText();
+};
+
+// src: PC_PDB_2019 (DebugText)
+class DebugText : public IDebugText
+{
+public:
+    struct sPrintData
+    {
+        DebugTextData* pData;   // 00
+    };
+
+    bool GetDebugText(char* apBuf, float afX, float afY, int aiJustify);
+
+    void* xFloatingTextList[3];            // 08 NiTList<DebugTextData*>
+    BSTArray<sPrintData*> xPrintData;      // 20
+};
+
+extern DebugTextData DAT_146578a30[200];   // the fixed table of debug text lines
+
+// src: PC_PDB_2019 0x14211b780
+bool DebugText::GetDebugText(char* apBuf, float afX, float afY, int aiJustify)
+{
+    bool bFound = false;
+    *apBuf = 0;
+    for (unsigned int i = 0; !bFound && i < xPrintData.size; ++i)
+    {
+        DebugTextData* pData = xPrintData[i]->pData;
+        if (pData->Matches(afX, afY, aiJustify))
+        {
+            if (pData->Text.GetLength())
+                strncpy(apBuf, pData->Text.c_str(), 0x7FE);
+            bFound = true;
+        }
+    }
+    for (int i = 0; !bFound && i < 200; ++i)
+    {
+        DebugTextData* pData = &DAT_146578a30[i];
+        if (pData->Matches(afX, afY, aiJustify))
+        {
+            if (pData->Text.GetLength())
+                strncpy(apBuf, pData->Text.c_str(), 0x7FE);
+            bFound = true;
+        }
+    }
+    return bFound;
+}
+}   // namespace f4m_14211b780
+
+// @f4 0x14211b8d0
+// DebugText::GetDebugText   debugtext.cpp:751
+namespace f4m_14211b8e0 {
+extern unsigned char DAT_142c4bb83[];
+extern unsigned char DAT_146578a34[];
+extern unsigned char DAT_146578a48[];
+extern unsigned char DAT_14657c274[];
+
+__int64 DebugText_GetDebugText(__int64 obj, float x, float x2, int value)
+{
+    unsigned int value2;
+    unsigned int index;
+    unsigned int index2;
+    __int64 ptr;
+    __int64 cursor;
+    __int64 ptr2;
+    __int64 cursor2;
+    __int64 value3;
+    __int64 value4;
+    __int64 value5;
+    value2 = *(int*)((char*)obj + 0x30);
+    index = 0;
+    index2 = index;
+    if (value2 != 0) {
+        ptr = *(__int64*)((char*)obj + 0x20);
+        cursor = ptr;
+        do {
+            ptr2 = *(__int64*)*(__int64*)cursor;
+            if (!(x != *(float*)ptr2)) {
+                if (!(x2 != *(float*)((char*)ptr2 + 4))) {
+                    if (*(int*)((char*)ptr2 + 8) == (int)(unsigned int)value) goto done;
+                }
+            }
+            ++index2;
+            cursor += 8;
+        } while (index2 < value2);
+    }
+    cursor2 = (__int64)DAT_146578a34;
+    do {
+        if (!(x != *(float*)((char*)cursor2 - 4))) {
+            if (!(x2 != *(float*)cursor2)) {
+                if (*(int*)((char*)cursor2 + 4) == (int)(unsigned int)value) goto done2;
+            }
+        }
+        cursor2 += 72;
+        ++index;
+    } while (cursor2 < (__int64)DAT_14657c274);
+    return 0;
+    done:
+    value3 = *(__int64*)((char*)*(__int64*)*(__int64*)((char*)ptr + (__int64)index2 * 8) + 0x18);
+    return value3 != 0 ? value3 : (__int64)DAT_142c4bb83;
+    done2:
+    value4 = (int)index;
+    value5 = *(__int64*)((char*)(__int64)DAT_146578a48 + (value4 + (value4 << 3)) * 8);
+    return value5 != 0 ? value5 : (__int64)DAT_142c4bb83;
+}
+}   // namespace f4m_14211b8e0
+
+// @f4 0x14211c180
+// <lambda_dd3fcfe441d15cffc82351d2fef0babf>::operator()   debugtext.cpp:544
+namespace f4m_14211c190 {
+extern char DAT_142c4bb83[];
+
+struct CallbackObject14211c190 {
+    virtual void unk00();
+    virtual void unk08();
+    virtual void unk10();
+    virtual void notify(const char* id, uint64_t value);
+};
+
+struct MatchTarget14211c190 {
+    float value0;
+    float value1;
+    int32_t value2;
+    uint32_t unk0c;
+    uint64_t unk10;
+    uint64_t unk18;
+    uint64_t unk20;
+    uint64_t unk28;
+    uint64_t unk30;
+    uint64_t unk38;
+    CallbackObject14211c190* callback;
+};
+
+struct Source14211c190 {
+    int32_t* value0;
+    int32_t* value1;
+    int32_t* value2;
+    uint8_t* flag;
+};
+
+extern "C" void BSStringT_Set(void* obj, const char* id, uint64_t value);
+
+bool lambda_dd3fcfe4_op_call(Source14211c190* source, MatchTarget14211c190** targetPtr)
+{
+    MatchTarget14211c190* target = *targetPtr;
+    if (target != 0 &&
+        static_cast<float>(*source->value0) == target->value0 &&
+        static_cast<float>(*source->value1) == target->value1 &&
+        target->value2 == *source->value2)
+    {
+        if (target->callback != 0)
+            target->callback->notify(DAT_142c4bb83, -1);
+
+        BSStringT_Set(&(*targetPtr)->unk18, DAT_142c4bb83, 0);
+        *source->flag = 1;
+    }
+
+    return *source->flag == 0;
+}
+}   // namespace f4m_14211c190
+
+// @f4 0x142b15c00
+// `dynamic initializer for 'ISQRT_ADDITIVE_CONSTANT''   niquaternion.inl:220
+namespace f4m_142b15c10 {
+// Two tuning constants and the slot the derived value is written back to.
+extern float DAT_142d055b0;
+extern float DAT_142d055b4;
+extern float ISQRT_ADDITIVE_CONSTANT_f;
+
+// Divides the second constant by the square root of the first and stores the result.
+void init_ISQRT_ADDITIVE_CONSTANT() {
+    ISQRT_ADDITIVE_CONSTANT_f = DAT_142d055b4 / sqrtf(DAT_142d055b0);
+}
+}   // namespace f4m_142b15c10
+
+// @f4 0x142b15c20
+// `dynamic initializer for 'ISQRT_FACTOR''   niquaternion.inl:222
+namespace f4m_142b15c30 {
+extern "C" float DAT_142d055b0;
+extern "C" float DAT_142c5d278;
+extern "C" float DAT_142d055b4;
+extern "C" float ISQRT_FACTOR_f;
+
+void init_ISQRT_FACTOR()
+{
+    float val1 = DAT_142d055b0;
+    float val2 = DAT_142c5d278;
+    float val3 = DAT_142d055b4;
+
+    float sqrt_val = std::sqrt(val1);
+    float product = sqrt_val * val1;
+    float result = (val2 / product) * val3;
+
+    ISQRT_FACTOR_f = result;
+}
+}   // namespace f4m_142b15c30

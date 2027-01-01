@@ -1,0 +1,22 @@
+{
+"1": {
+"?DAT_142dd8940@f4m_142ae90d0@@3QBDB": "??_C@_0BD@FHINMDED@hkxAttributeHolder?$AA@",
+"?DAT_142dff228@f4m_141a894c0@@3EA": "??_7hkxAttributeHolder@@6B@",
+"?DAT_142dff228@f4m_141a894f0@@3PAEA": "??_7hkxAttributeHolder@@6B@",
+"?DAT_142e01d40@f4m_142ae90d0@@3QBDB": "??_C@_0BE@PNMLPKOM@?$CBhkxAttributeHolder?$AA@",
+"?cleanupLoadedObjecthkxAttributeHolder_f@f4m_141a894e0@@YAXPEAUObject@1@@Z": "cleanupLoadedObjecthkxAttributeHolder",
+"?cleanupLoadedObjecthkxAttributeHolder_f@f4m_142ae90d0@@YAXPEAX@Z": "cleanupLoadedObjecthkxAttributeHolder",
+"?finishLoadedObjecthkxAttributeHolder_f@f4m_141a894c0@@YAXPEAX@Z": "finishLoadedObjecthkxAttributeHolder",
+"?finishLoadedObjecthkxAttributeHolder_f@f4m_142ae90d0@@YAXPEAXH@Z": "finishLoadedObjecthkxAttributeHolder",
+"?getVtablehkxAttributeHolder_f@f4m_141a894f0@@YAPEAXXZ": "getVtablehkxAttributeHolder",
+"?getVtablehkxAttributeHolder_f@f4m_142ae90d0@@YAPEAPEAXXZ": "getVtablehkxAttributeHolder",
+"?hkClass_ctor@f4m_142ae9060@@YAXPEAXPEBD0I_JH2H0I22HI@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
+"?hkReferencedObjectClass_f@f4m_142ae9060@@3PAEA": "?hkReferencedObjectClass@@3VhkClass@@B",
+"?hkxAttributeHolderClass_Members@f4m_142ae9060@@3PAEA": "hkxAttributeHolderClass_Members",
+"?hkxAttributeHolderClass_f@f4m_142ae9060@@3PAEA": "?hkxAttributeHolderClass@@3VhkClass@@B",
+"?hkxAttributeHolderTypeInfo_f@f4m_142ae90d0@@3UhkTypeInfo@1@A": "?hkxAttributeHolderTypeInfo@@3VhkTypeInfo@@B",
+"?hkxAttributeHolder_op_new@f4m_141a89500@@YAPEAX_KPEAX@Z": "??2hkxAttributeHolder@@SAPEAX_KPEAX@Z",
+"?init_hkxAttributeHolderClass@f4m_142ae9060@@YAXXZ": "`dynamic initializer for 'hkxAttributeHolderClass''",
+"?init_hkxAttributeHolderTypeInfo@f4m_142ae90d0@@YAXXZ": "`dynamic initializer for 'hkxAttributeHolderTypeInfo''"
+}
+}

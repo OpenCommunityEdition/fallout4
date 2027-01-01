@@ -1,0 +1,27 @@
+{
+"1": {
+"??0C_1426b9ec0@f4m_1426b9ec0@@QEAA@_J0@Z": "??0SessionResumeRequest@bnet@@QEAA@PEBDAEBVGlobalInfo@1@AEBV?$Callback@VSessionAuthResult@bnet@@VHttpResponseInfo@2@@1@@Z",
+"??0M0_1426b9ec0_FUN_1426b9c00@f4m_1426b9ec0@@QEAA@_J0@Z": "??1SessionTokenRequest@bnet@@UEAA@XZ",
+"??1Base_1426b9f90@f4m_1426b9f90@@UEAA@XZ": "??1BaseHttpRequest@bnet@@UEAA@XZ",
+"??1Base_1426b9ff0@f4m_1426b9ff0@@UEAA@XZ": "??1BaseHttpRequest@bnet@@UEAA@XZ",
+"??1HttpRequest_1426b9f90@f4m_1426b9f90@@UEAA@XZ": "??1SessionResumeRequest@bnet@@UEAA@XZ",
+"??1M0_1426b9ec0_FUN_1426b9c00@f4m_1426b9ec0@@QEAA@XZ": "??1SessionTokenRequest@bnet@@UEAA@XZ",
+"??1Member_1426b9f90@f4m_1426b9f90@@QEAA@XZ": "??1JsonBuilder@_impl@bnet@@QEAA@XZ",
+"??1Member_1426b9ff0@f4m_1426b9ff0@@QEAA@XZ": "??1JsonBuilder@_impl@bnet@@QEAA@XZ",
+"??_7HttpRequest_1426b9f90@f4m_1426b9f90@@6B@": "??_7?$HttpRequest@V?$Callback@VSessionAuthResult@bnet@@VHttpResponseInfo@2@@bnet@@@bnet@@6B@",
+"??_7HttpRequest_1426b9ff0@f4m_1426b9ff0@@6B@": "??_7?$HttpRequest@V?$Callback@VSessionAuthResult@bnet@@VHttpResponseInfo@2@@bnet@@@bnet@@6B@",
+"?DAT_143059e48@f4m_1426b9ec0@@3PAEA": "??_C@_05JMKJMOPH@token?$AA@",
+"?DAT_14306a8f8@f4m_1426b9ec0@@3PAEA": "??_C@_09GBINOLEF@client_id?$AA@",
+"?DAT_14306f028@f4m_1426b9ec0@@3PAEA": "data_14306f028",
+"?DAT_14306f0c8@f4m_1426b9ec0@@3PAEA": "??_7SessionResumeRequest@bnet@@6B@",
+"?bnet_BaseHttpRequest_AddBEAMKey@f4m_1426b9ec0@@YAX_J@Z": "?AddBEAMKey@BaseHttpRequest@bnet@@QEAAXXZ",
+"?bnet_BaseHttpRequest_AddPlatform@f4m_1426b9ec0@@YAX_J@Z": "?AddPlatform@BaseHttpRequest@bnet@@QEAAXXZ",
+"?bnet_GlobalInfo_GetProduct@f4m_1426b9ec0@@YA_J_J@Z": "?GetProduct@GlobalInfo@bnet@@QEBAAEBVProduct@2@XZ",
+"?bnet_SessionTokenRequest_ctor@f4m_1426b9ec0@@YAX_J00@Z": "??0SessionTokenRequest@bnet@@IEAA@AEBVGlobalInfo@1@PEBDAEBV?$Callback@VSessionAuthResult@bnet@@VHttpResponseInfo@2@@1@@Z",
+"?impl_JsonBuilder_AddKeyValue@f4m_1426b9ec0@@YAX_J00@Z": "??$AddKeyValue@PEBD@JsonBuilder@_impl@bnet@@QEAAXPEBD0@Z",
+"?impl_JsonBuilder_ObjectBegin@f4m_1426b9ec0@@YAX_J@Z": "?ObjectBegin@JsonBuilder@_impl@bnet@@QEAAXXZ",
+"?impl_JsonBuilder_ObjectEnd@f4m_1426b9ec0@@YAX_J@Z": "?ObjectEnd@JsonBuilder@_impl@bnet@@QEAAXXZ",
+"?scalar_dtor_1426b9ff0@f4m_1426b9ff0@@YAPEAXPEAUHttpRequest_1426b9ff0@1@I@Z": "??_GSessionResumeRequest@bnet@@UEAAPEAXI@Z",
+"op_delete": "??3@YAXPEAX@Z"
+}
+}

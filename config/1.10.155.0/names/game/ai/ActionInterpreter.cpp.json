@@ -1,0 +1,8 @@
+{
+"1": {
+"?ActionInterpreter_InterpretAction@f4m_140d6d820@@YA_NPEAD@Z": "?InterpretAction@ActionInterpreter@@YA_NAEAVBGSActionData@@@Z",
+"?BSFixedString_QString@f4m_140d6d820@@YAPEADPEAD@Z": "?QString@BSFixedString@@QEBAPEBDXZ",
+"?DAT_1458d0aa0@f4m_140d6d820@@3PEADEA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VTESIdleManager@@U?$BSTSingletonSDMOpStaticBuffer@VTESIdleManager@@@@@@@@CAAEAPEAVTESIdleManager@@XZ@4PEAV3@EA",
+"?TESIdleManager_GetIdleToPlay@f4m_140d6d820@@YAPEADPEAD0@Z": "?GetIdleToPlay@TESIdleManager@@QEAAPEAVTESIdleForm@@PEAVBGSActionData@@@Z"
+}
+}

@@ -1,0 +1,30 @@
+{
+"1": {
+"??0hkpConstraintData@f4m_141de3460@@QEAA@VhkFinishLoadedObjectFlag@1@@Z": "??0hkpConstraintData@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
+"??_7hkpStiffSpringConstraintData@f4m_141de3460@@6B@": "??_7hkpStiffSpringConstraintData@@6B@",
+"?DAT_142dd5f98@f4m_141de3420@@3PAEA": "??_7hkpStiffSpringConstraintData@@6B@",
+"?DAT_142dd5f98@f4m_141de34c0@@3PAEA": "??_7hkpStiffSpringConstraintData@@6B@",
+"?cleanupLoadedObjecthkpStiffSpringConstraintDataAtoms_f@f4m_141de3410@@YAXXZ": "cleanupLoadedObjecthkpStiffSpringConstraintDataAtoms",
+"?cleanupLoadedObjecthkpStiffSpringConstraintData_2@f4m_142afc110@@YAXPEAX@Z": "cleanupLoadedObjecthkpStiffSpringConstraintData",
+"?cleanupLoadedObjecthkpStiffSpringConstraintData_f@f4m_141de3450@@YAXPEAUObject@1@@Z": "cleanupLoadedObjecthkpStiffSpringConstraintData",
+"?finishLoadedObjecthkpStiffSpringConstraintDataAtoms_f@f4m_141de3400@@YAXXZ": "finishLoadedObjecthkpStiffSpringConstraintDataAtoms",
+"?finishLoadedObjecthkpStiffSpringConstraintData_f@f4m_141de3420@@YAXPEA_K@Z": "finishLoadedObjecthkpStiffSpringConstraintData",
+"?finishLoadedObjecthkpStiffSpringConstraintData_f@f4m_142afc110@@YAXPEAXH@Z": "finishLoadedObjecthkpStiffSpringConstraintData",
+"?getVtablehkpStiffSpringConstraintData_f@f4m_141de3460@@YAPEAXXZ": "getVtablehkpStiffSpringConstraintData",
+"?getVtablehkpStiffSpringConstraintData_f@f4m_142afc110@@YAPEBXXZ": "getVtablehkpStiffSpringConstraintData",
+"?hkClass_ctor@f4m_142afc030@@YAXPEAXPEBDHI_JH2H0I22HI@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
+"?hkClass_ctor@f4m_142afc0a0@@YAXPEAXPEBD0I_JH2H0I22HH@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
+"?hkpConstraintDataClass@f4m_142afc0a0@@3PAEA": "?hkpConstraintDataClass@@3VhkClass@@B",
+"?hkpConstraintData_ctor@f4m_141de3420@@YAXXZ": "??0hkpConstraintData@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
+"?hkpConstraintData_ctor@f4m_141de34c0@@YAXPEAX@Z": "??0hkpConstraintData@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
+"?hkpStiffSpringConstraintDataAtomsClass_f@f4m_142afc030@@3PAEA": "?hkpStiffSpringConstraintDataAtomsClass@@3VhkClass@@B",
+"?hkpStiffSpringConstraintDataClass_Members@f4m_142afc0a0@@3PAEA": "hkpStiffSpringConstraintDataClass_Members",
+"?hkpStiffSpringConstraintDataClass_f@f4m_142afc0a0@@3PAEA": "?hkpStiffSpringConstraintDataClass@@3VhkClass@@B",
+"?hkpStiffSpringConstraintDataTypeInfo_f@f4m_142afc110@@3UHavokTypeInfo@1@A": "?hkpStiffSpringConstraintDataTypeInfo@@3VhkTypeInfo@@B",
+"?hkpStiffSpringConstraintData_AtomsClass_Members@f4m_142afc030@@3PAEA": "hkpStiffSpringConstraintData_AtomsClass_Members",
+"?hkpStiffSpringConstraintData_ctor@f4m_141de34c0@@YAPEAXPEAUObject@1@@Z": "??0hkpStiffSpringConstraintData@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
+"?init_hkpStiffSpringConstraintDataAtomsClass@f4m_142afc030@@YAXXZ": "`dynamic initializer for 'hkpStiffSpringConstraintDataAtomsClass''",
+"?init_hkpStiffSpringConstraintDataClass@f4m_142afc0a0@@YAXXZ": "`dynamic initializer for 'hkpStiffSpringConstraintDataClass''",
+"?init_hkpStiffSpringConstraintDataTypeInfo@f4m_142afc110@@YAXXZ": "`dynamic initializer for 'hkpStiffSpringConstraintDataTypeInfo''"
+}
+}

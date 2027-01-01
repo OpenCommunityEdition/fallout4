@@ -1,0 +1,25 @@
+{
+"1": {
+"?DAT_145a580b4@f4m_142a6b9a0@@3MA": "vHk2BSScaleSC+0x4",
+"?DAT_145a580b8@f4m_142a6b9a0@@3MA": "vHk2BSScaleSC+0x8",
+"?DAT_145a580c4@f4m_142a6b970@@3MA": "vBS2HkScaleSC+0x4",
+"?DAT_145a580c8@f4m_142a6b970@@3MA": "vBS2HkScaleSC+0x8",
+"?atexit_f@f4m_142a6b930@@YAPEAXPEAX@Z": "atexit",
+"?atexit_f@f4m_142a6b940@@YAPEAXPEAX@Z": "atexit",
+"?bhkConvert_init_fBS2HkScaleSC@f4m_142a6b950@@YAXXZ": "bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''",
+"?bhkConvert_init_vBS2HkScaleSC@f4m_142a6b970@@YAXXZ": "bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''",
+"?bhkConvert_init_vHk2BSScaleSC@f4m_142a6b9a0@@YAXXZ": "bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''",
+"?destroy_MaxKeyValue@f4m_142a6b930@@3EA": "`dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData * __ptr64,BSResource::EntryDBTraits<BGSTerrainVisibilityDataDB::DBTraits,BSResource::EntryDB<BGSTerrainVisibilityDataDB::DBTraits> >::CArgs>,BSResource::EntryDB<BGSTerrainVisibilityDataDB::DBTraits> >,64>::MaxKeyValue''",
+"?destroy_MaxKeyValue_2@f4m_142a6b940@@3EA": "`dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSResource::EntryDBTraits<BSPrecomputedVisibility::BSVisDB::DBTraits,BSResource::EntryDB<BSPrecomputedVisibility::BSVisDB::DBTraits> >::CArgs>,BSResource::EntryDB<BSPrecomputedVisibility::BSVisDB::DBTraits> >,64>::MaxKeyValue''",
+"?destroy_MaxKeyValue_3@f4m_142bc2380@@YAXXZ": "`dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData * __ptr64,BSResource::EntryDBTraits<BGSTerrainVisibilityDataDB::DBTraits,BSResource::EntryDB<BGSTerrainVisibilityDataDB::DBTraits> >::CArgs>,BSResource::EntryDB<BGSTerrainVisibilityDataDB::DBTraits> >,64>::MaxKeyValue''",
+"?destroy_MaxKeyValue_4@f4m_142bc2390@@YAXXZ": "`dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSResource::EntryDBTraits<BSPrecomputedVisibility::BSVisDB::DBTraits,BSResource::EntryDB<BSPrecomputedVisibility::BSVisDB::DBTraits> >::CArgs>,BSResource::EntryDB<BSPrecomputedVisibility::BSVisDB::DBTraits> >,64>::MaxKeyValue''",
+"?fBS2HkScaleSC_f@f4m_142a6b950@@3MA": "fBS2HkScaleSC",
+"?fBS2HkScaleSC_f@f4m_142a6b970@@3MA": "fBS2HkScaleSC",
+"?fHk2BSScaleSC@f4m_142a6b950@@3MA": "fHk2BSScaleSC",
+"?fHk2BSScaleSC@f4m_142a6b9a0@@3MA": "fHk2BSScaleSC",
+"?init_MaxKeyValue@f4m_142a6b930@@YAPEAXXZ": "`dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData * __ptr64,BSResource::EntryDBTraits<BGSTerrainVisibilityDataDB::DBTraits,BSResource::EntryDB<BGSTerrainVisibilityDataDB::DBTraits> >::CArgs>,BSResource::EntryDB<BGSTerrainVisibilityDataDB::DBTraits> >,64>::MaxKeyValue''",
+"?init_MaxKeyValue_2@f4m_142a6b940@@YAPEAXXZ": "`dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSResource::EntryDBTraits<BSPrecomputedVisibility::BSVisDB::DBTraits,BSResource::EntryDB<BSPrecomputedVisibility::BSVisDB::DBTraits> >::CArgs>,BSResource::EntryDB<BSPrecomputedVisibility::BSVisDB::DBTraits> >,64>::MaxKeyValue''",
+"?vBS2HkScaleSC_f@f4m_142a6b970@@3MA": "vBS2HkScaleSC",
+"?vHk2BSScaleSC_f@f4m_142a6b9a0@@3MA": "vHk2BSScaleSC"
+}
+}

@@ -1,0 +1,12 @@
+{
+"1": {
+"?DAT_14302ae60@f4m_142465660@@3PAEA": "??_C@_0EE@LKAKJMIG@Can?8t?5set?5both?5read_data_fn?5and?5@",
+"?DAT_14302aec8@f4m_142465610@@3PADA": "??_C@_0L@BAFDDAPG@Read?5Error?$AA@",
+"?png_default_read_data_2@f4m_142465660@@3PAEA": "png_default_read_data",
+"?png_default_read_data_f@f4m_142465610@@YAXPEAUObject@1@PEAX1@Z": "png_default_read_data",
+"?png_error@f4m_142465610@@YAXPEAUObject@1@PEBD@Z": "png_error",
+"?png_read_data_f@f4m_1424655e0@@YAHPEAUSelf@1@PEAXII@Z": "png_read_data",
+"?png_set_read_fn_f@f4m_142465660@@YAX_K00@Z": "png_set_read_fn",
+"?png_warning@f4m_142465660@@YA_K_K0@Z": "png_warning"
+}
+}

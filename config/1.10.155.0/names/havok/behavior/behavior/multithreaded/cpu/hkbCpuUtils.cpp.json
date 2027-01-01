@@ -1,0 +1,38 @@
+{
+"1": {
+"?DAT_142c630d0@f4m_142020b10@@3QBDB": "??_C@_02DNLMNFDE@Et?$AA@",
+"?_getOutputIndexFromPool@f4m_142020f40@@YAHAEAV?$hkArray@HUhkContainerHeapAllocator@@@@AEAV?$hkArray@GUhkContainerHeapAllocator@@@@G@Z": "_getOutputIndexFromPool",
+"?canRecycleOutput@f4m_142021170@@YA_NAEBUhkbNodeInfo@1@PEBXF@Z": "?_canRecycleOutput@@YA_NAEBUhkbNodeInfo@@AEAVGenerateWorkingData@hkbBehaviorGraph@@F@Z",
+"?computeMapperDataSizeForSpu@hkbCpuUtils@f4m_142020fe0@@SAHAEBVhkbMapperData@2@_N@Z": "computeMapperDataSizeForSpu",
+"?computeSpuBytes@hkbCpuUtils@f4m_142020b10@@SAHPEAVhkbModifier@2@AEAVGenerateWorkingData@hkbBehaviorGraph@2@@Z": "?computeSpuBytes@hkbCpuUtils@@SAHPEAVhkbModifier@@AEAVGenerateWorkingData@hkbBehaviorGraph@@@Z",
+"?computeSpuBytesForBehavior@hkbCpuUtils@f4m_142020d80@@SAHAEBUhkbBehaviorGraph@2@@Z": "?computeSpuBytesForBehavior@hkbCpuUtils@@SAHAEBVhkbBehaviorGraph@@@Z",
+"?computeSpuBytesForMirroredSkeleton@hkbCpuUtils@f4m_142020b10@@SAHAEBVhkaSkeleton@2@@Z": "?computeSpuBytesForMirroredSkeleton@hkbCpuUtils@@SAHAEBVhkaSkeleton@@@Z",
+"?countOnes@?$hkBitFieldBase@U?$hkBitFieldStorage@V?$hkArray@IUhkContainerHeapAllocator@@@@@f4m_142021170@@@f4m_142021170@@SAHPEBIH@Z": "?countOnes@?$hkBitFieldBase@U?$hkBitFieldStorage@V?$hkArray@IUhkContainerHeapAllocator@@@@@@@@SAHPEBIH@Z",
+"?hkArrayUtil_reserveMore@f4m_142020e30@@YAXPEAXPEAUObject@1@H@Z": "?_reserveMore@hkArrayUtil@@SAXAEAVhkMemoryAllocator@@PEAXH@Z",
+"?hkContainerHeapAllocator_s_alloc@f4m_142020e30@@3PAEA": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
+"?hkMonitorStream_m_instance@f4m_142020b10@@3KA": "?hkMonitorStream__m_instance@@3V?$hkThreadLocalData@PEAVhkMonitorStream@@@@A",
+"?hkStringPtr_getLength@f4m_142021230@@YAHPEAX@Z": "?getLength@hkStringPtr@@QEBAHXZ",
+"?hkbCpuUtils_canModifyOnSpu@f4m_142020580@@YA_NPEAUObject@1@@Z": "?canModifyOnSpu@hkbCpuUtils@@SA_NPEAVhkbModifier@@AEAVhkbBehaviorGraph@@@Z",
+"?hkbCpuUtils_computeSpuBytesForMirroredSkeleton@f4m_142020df0@@YA_J_J@Z": "?computeSpuBytesForMirroredSkeleton@hkbCpuUtils@@SAHAEBVhkaSkeleton@@@Z",
+"?hkbCpuUtils_flattenModifiers@f4m_142020e30@@YAXPEIAUObject3@1@AEAUBehaviorGraph@1@PEAUObject@1@@Z": "?flattenModifiers@hkbCpuUtils@@SAXPEAVhkbModifier@@AEAVhkbBehaviorGraph@@AEAV?$hkArray@PEAVhkbModifier@@UhkContainerHeapAllocator@@@@@Z",
+"?hkbScriptGenerator_hasGenerateScript@f4m_142021230@@YAMPEAD@Z": "?hasGenerateScript@hkbScriptGenerator@@QEAAMXZ",
+"__ImageBase": "_sub_140000000"
+},
+"2": {
+"?_getOutputIndexFromPool@@YAHAEAV?$hkArray@HUhkContainerHeapAllocator@@@@AEAV?$hkArray@GUhkContainerHeapAllocator@@@@G@Z": "_getOutputIndexFromPool"
+},
+"3": {
+"?DAT_142c630d0@f4m_142020300@@3QBDB": "??_C@_02DNLMNFDE@Et?$AA@",
+"?canGenerateOnSpu@hkbCpuUtils@f4m_142020300@@SA_NPEAVhkbGenerator@2@W4hkbNodeType@2@AEAVhkbBehaviorGraph@2@@Z": "?canGenerateOnSpu@hkbCpuUtils@@SA_NPEAVhkbGenerator@@W4hkbNodeType@@AEAVhkbBehaviorGraph@@@Z",
+"?flattenModifiers@hkbCpuUtils@f4m_142020300@@SAXPEAVhkbModifier@2@AEAVhkbBehaviorGraph@2@AEAV?$hkArray@PEAVhkbModifier@f4m_142020300@@UhkContainerHeapAllocator@@@@@Z": "?flattenModifiers@hkbCpuUtils@@SAXPEAVhkbModifier@@AEAVhkbBehaviorGraph@@AEAV?$hkArray@PEAVhkbModifier@@UhkContainerHeapAllocator@@@@@Z",
+"?getNodeClone@hkbBehaviorGraph@f4m_142020300@@QEBAPEAVhkbNode@2@PEAV32@@Z": "?getNodeClone@hkbBehaviorGraph@@QEBAPEAVhkbNode@@PEAV2@@Z",
+"?hkMonitorStream_m_instance@f4m_142020300@@3KA": "?hkMonitorStream__m_instance@@3V?$hkThreadLocalData@PEAVhkMonitorStream@@@@A",
+"?hkbCpuUtils_canModifyOnSpu@f4m_142020300@@YA_NPEAVhkbModifier@1@AEAVhkbBehaviorGraph@1@@Z": "?canModifyOnSpu@hkbCpuUtils@@SA_NPEAVhkbModifier@@AEAVhkbBehaviorGraph@@@Z"
+},
+"4": {
+"?DAT_142c630d0@@3QBDB": "??_C@_02DNLMNFDE@Et?$AA@",
+"?computeMapperDataSizeForSpu@hkbCpuUtils@@SAHAEBVhkbMapperData@@_N@Z": "computeMapperDataSizeForSpu",
+"?hkMonitorStream_m_instance@@3KA": "?hkMonitorStream__m_instance@@3V?$hkThreadLocalData@PEAVhkMonitorStream@@@@A",
+"__ImageBase": "_sub_140000000"
+}
+}

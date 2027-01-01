@@ -1,0 +1,32 @@
+{
+"1": {
+"?InitializeTreeTraversal@f4m_1428e3180@@YAXPEAUTreeTraversal@1@AEBUTreeData@1@AEBUTreeBounds@1@@Z": "?init@?$KDTraverseStack@UNoUserData@Umbra@@@Umbra@@QEAAXAEBVKDTree@2@AEBVAABB@2@@Z",
+"?Umbra_KDRankLUT_construct@f4m_1428e20b0@@YAXPEAUOptions@1@@Z": "?construct@KDRankLUT@Umbra@@QEAAXPEBI@Z",
+"?Umbra_KDRankLUT_lookup@RankTable@f4m_1428e32d0@@QEBAHH@Z": "?lookup@KDRankLUT@Umbra@@QEAAHH@Z",
+"?Umbra_KDRankLUT_lookup@f4m_1428e1da0@@YAHAEBURankTable@1@H@Z": "?lookup@KDRankLUT@Umbra@@QEAAHH@Z",
+"?Umbra_KDRankLUT_lookup@f4m_1428e2920@@YAIPEAULocal_1428e2920@1@I@Z": "?lookup@KDRankLUT@Umbra@@QEAAHH@Z",
+"?Umbra_KDRankLUT_lookup@f4m_1428e3630@@YAIPEAULocal_1428e3630@1@H@Z": "?lookup@KDRankLUT@Umbra@@QEAAHH@Z",
+"?Umbra_KDTraversal_init@f4m_1428e3140@@YAXPEAUObject@1@PEAX1PEAUArg3@1@@Z": "?init@?$KDTraversal@V?$PointTraverse@$00@Umbra@@@Umbra@@QEAAXAEBVKDTree@2@AEBVAABB@2@AEBV?$PointTraverse@$00@2@@Z",
+"?Umbra_KDTraverseStack_init@f4m_1428e3140@@YA_KPEAX@Z": "?init@?$KDTraverseStack@UNoUserData@Umbra@@@Umbra@@QEAAXAEBVKDTree@2@AEBVAABB@2@@Z",
+"?Umbra_KDTraverseStack_pushChildren@KDTraverseStack@Umbra@f4m_1428e33c0@@QEAAXHM_NUNoUserData@23@1@Z": "??$pushChildren@$00@?$KDTraverseStack@UNoUserData@Umbra@@@Umbra@@QEAAXW4KDTraverseEntry@1@M_NUNoUserData@1@2@Z",
+"?Umbra_KDTraverseStack_pushChildren@Walker@f4m_1428e3810@@QEAAXIM_NEE@Z": "??$pushChildren@$00@?$KDTraverseStack@UNoUserData@Umbra@@@Umbra@@QEAAXW4KDTraverseEntry@1@M_NUNoUserData@1@2@Z",
+"?Umbra_KDTraverseStack_pushChildren@f4m_1428e1da0@@YAXAEAUTreeTraversal@1@HMEEE@Z": "??$pushChildren@$00@?$KDTraverseStack@UNoUserData@Umbra@@@Umbra@@QEAAXW4KDTraverseEntry@1@M_NUNoUserData@1@2@Z",
+"?Umbra_KDTraverseStack_traverse@Walker@f4m_1428e3810@@QEAAXI@Z": "?traverse@?$KDTraverseStack@UNoUserData@Umbra@@@Umbra@@QEAAXW4KDTraverseEntry@2@@Z",
+"?Umbra_KDTree_buildLut@f4m_1428e20b0@@YAXPEAX0I@Z": "?buildLut@KDTree@Umbra@@CAXPEAIPEBIH@Z",
+"?Umbra_KDTree_getLeftChildIdx@f4m_1428e2920@@YAIPEAUSource_1428e2920@1@I@Z": "?getLeftChildIdx@KDTree@Umbra@@QEBAHH@Z",
+"?Umbra_KDTree_getRightChildIdx@f4m_1428e2f90@@YAHPEAUTagTable@1@H@Z": "?getRightChildIdx@KDTree@Umbra@@QEBAHH@Z",
+"?Umbra_KDTree_rank@f4m_1428e3630@@YAIPEAUDescriptor_1428e3630@1@H@Z": "?rank@KDTree@Umbra@@AEBAHH@Z",
+"?Umbra_NodeLocator_findNode@NodeLocator@f4m_1428e2450@@QEAA_NAEBUKDTree@2@AEBUAABB@2@AEBUVector3@2@AEAUNode@32@@Z": "?findNode@NodeLocator@Umbra@@QEAA_NAEBVKDTree@2@AEBVAABB@2@AEBVVector3@2@AEAVNode@32@@Z",
+"?WriteBoxEdgeVertices@f4m_1428e2570@@YAXPEBUBounds@box_geometry@1@PEAUPoint@31@@Z": "?getDebugLines@Node@KDTree@Umbra@@QEBAXPEAVVector3@3@@Z",
+"?next@KDTreePointLocator@Umbra@f4m_1428e33c0@@QEAA_NAEAVKDTreeNode@23@AEAUNoUserData@23@@Z": "?next@?$KDTraversal@V?$PointTraverse@$00@Umbra@@@Umbra@@QEAA_NAEAVNode@KDTree@2@AEAUNoUserData@2@@Z",
+"Umbra_KDRankLUT_lookup": "?lookup@KDRankLUT@Umbra@@QEAAHH@Z",
+"Umbra_KDTraversal_next": "?next@?$KDTraversal@V?$PointTraverse@$00@Umbra@@@Umbra@@QEAA_NAEAVNode@KDTree@2@AEAUNoUserData@2@@Z",
+"Umbra_KDTraverseStack_init": "?init@?$KDTraverseStack@UNoUserData@Umbra@@@Umbra@@QEAAXAEBVKDTree@2@AEBVAABB@2@@Z"
+},
+"2": {
+"?Umbra_KDRankLUT_lookup@Umbra@f4m_1428e29d0@@YAHPEAUKDRankLUT@12@H@Z": "?lookup@KDRankLUT@Umbra@@QEAAHH@Z",
+"?Umbra_KDRankLUT_lookup@f4m_1428e2c70@@YAHPEBVKDRankLUT@Umbra@1@H@Z": "?lookup@KDRankLUT@Umbra@@QEAAHH@Z",
+"?getMaxDepth@KDTree@Umbra@f4m_1428e29d0@@QEBAHXZ": "?getMaxDepth@KDTree@Umbra@@QEBAHXZ",
+"?getPaths@KDTree@Umbra@f4m_1428e2c70@@QEBAXPEAIH@Z": "?getPaths@KDTree@Umbra@@QEBAXPEAIH@Z"
+}
+}

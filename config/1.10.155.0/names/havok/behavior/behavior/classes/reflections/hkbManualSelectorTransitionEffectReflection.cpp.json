@@ -1,0 +1,21 @@
+{
+"1": {
+"?cleanupLoadedObjecthkbManualSelectorTransitionEffect_f@f4m_141de5550@@YAXPEAUObject@1@@Z": "cleanupLoadedObjecthkbManualSelectorTransitionEffect",
+"?cleanupLoadedObjecthkbManualSelectorTransitionEffect_f@f4m_142afdc10@@YAXPEAX@Z": "cleanupLoadedObjecthkbManualSelectorTransitionEffect",
+"?finishLoadedObjecthkbManualSelectorTransitionEffect_f@f4m_141de5530@@YAXPEAX@Z": "finishLoadedObjecthkbManualSelectorTransitionEffect",
+"?finishLoadedObjecthkbManualSelectorTransitionEffect_f@f4m_142afdc10@@YAXPEAX@Z": "finishLoadedObjecthkbManualSelectorTransitionEffect",
+"?getVtablehkbManualSelectorTransitionEffect_f@f4m_141de5560@@YAPEAXXZ": "getVtablehkbManualSelectorTransitionEffect",
+"?getVtablehkbManualSelectorTransitionEffect_f@f4m_142afdc10@@YAPEAXXZ": "getVtablehkbManualSelectorTransitionEffect",
+"?hkClass_ctor@f4m_142afdb90@@YAXPEAXPEBD0I_JH2H0I00HH@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
+"?hkbManualSelectorTransitionEffectClass_f@f4m_142afdb90@@3PAEA": "?hkbManualSelectorTransitionEffectClass@@3VhkClass@@B",
+"?hkbManualSelectorTransitionEffectTypeInfo_f@f4m_142afdc10@@3UTypeInfo_142afdc10@1@A": "?hkbManualSelectorTransitionEffectTypeInfo@@3VhkTypeInfo@@B",
+"?hkbManualSelectorTransitionEffect_Attributes@f4m_142afdb90@@3PAEA": "hkbManualSelectorTransitionEffect_Attributes",
+"?hkbManualSelectorTransitionEffect_Default@f4m_142afdb90@@3PAEA": "hkbManualSelectorTransitionEffect_Default",
+"?hkbManualSelectorTransitionEffect_Members@f4m_142afdb90@@3PAEA": "?Members@hkbManualSelectorTransitionEffect@@2QBUhkInternalClassMember@@B",
+"?hkbManualSelectorTransitionEffect_ctor@f4m_141de5530@@YAXPEAX@Z": "??0hkbManualSelectorTransitionEffect@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
+"?hkbManualSelectorTransitionEffect_ctor@f4m_141de5560@@YAXPEAXI@Z": "??0hkbManualSelectorTransitionEffect@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
+"?hkbTransitionEffectClass@f4m_142afdb90@@3PAEA": "?hkbTransitionEffectClass@@3VhkClass@@B",
+"?init_hkbManualSelectorTransitionEffectClass@f4m_142afdb90@@YAXXZ": "`dynamic initializer for 'hkbManualSelectorTransitionEffectClass''",
+"?init_hkbManualSelectorTransitionEffectTypeInfo@f4m_142afdc10@@YAXXZ": "`dynamic initializer for 'hkbManualSelectorTransitionEffectTypeInfo''"
+}
+}

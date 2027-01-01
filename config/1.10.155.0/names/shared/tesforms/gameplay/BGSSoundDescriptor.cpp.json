@@ -1,0 +1,17 @@
+{
+"1": {
+"??1BSISoundDescriptor@f4m_1404be970@@UEAA@XZ": "??1BGSSoundDescriptor@@UEAA@XZ",
+"??_7BSISoundDescriptor@f4m_1404be970@@6B@": "??_7BSISoundDescriptor@@6B@",
+"?BGSSoundDescriptor_DoHasChildForm@f4m_1404bea80@@YA_NPEBVBGSSoundDescriptor@1@@Z": "?DoHasChildForm@BGSSoundDescriptor@@MEBA_NPEBVTESForm@@I@Z",
+"?BGSSoundDescriptor_InitItem@f4m_1404be990@@YAX_K0@Z": "?InitItem@BGSSoundDescriptor@@UEAAXPEAVTESForm@@@Z",
+"?BGSSoundDescriptor_Load@MovementSettings@f4m_1404bea00@@QEAAXPEAURecordReader@2@@Z": "?Load@BGSSoundDescriptor@@UEAAXPEAVTESFile@@@Z",
+"?DAT_1436cb140@f4m_1404be990@@3PAEA": "??_R0?AVTESForm@@@8",
+"?DAT_1436d14d8@f4m_1404be990@@3PAEA": "??_R0?AVBGSSoundCategory@@@8",
+"?RTDynamicCast@f4m_1404be990@@YA_K_KI00I@Z": "__RTDynamicCast",
+"?TESFile_GetChunkData@f4m_1404bea00@@YA_NPEAURecordReader@1@PEAXI@Z": "?GetChunkData@TESFile@@QEAA_NPEAXI@Z",
+"?TESFile_GetTESChunk@f4m_1404bea00@@YAIPEAURecordReader@1@@Z": "?GetTESChunk@TESFile@@QEAA?AW4CHUNK_ID@@XZ",
+"?TESForm_AddCompileIndex@f4m_1404be990@@YA_K_K0@Z": "?AddCompileIndex@TESForm@@SAXAEAIPEAVTESFile@@@Z",
+"?TESForm_GetFile@f4m_1404be990@@YA_K_KI@Z": "?GetFile@TESForm@@QEBAPEAVTESFile@@H@Z",
+"?TESForm_GetFormByNumericID@f4m_1404be990@@YA_KI@Z": "?GetFormByNumericID@TESForm@@SAPEAV1@I@Z"
+}
+}

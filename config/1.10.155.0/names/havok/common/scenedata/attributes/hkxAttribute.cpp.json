@@ -1,0 +1,8 @@
+{
+"1": {
+"?hkStringPtr_ctor@f4m_141ab8490@@YAXPEAX@Z": "??0hkStringPtr@@QEAA@XZ",
+"?hkStringPtr_ctor_2@f4m_141ab84c0@@YAXPEAX@Z": "??0hkStringPtr@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
+"?hkxAttribute_ctor@f4m_141ab8490@@YAPEAXPEAUObject@1@@Z": "??0hkxAttribute@@QEAA@XZ",
+"?hkxAttribute_ctor_2@f4m_141ab84c0@@YAPEAXPEAX@Z": "??0hkxAttribute@@QEAA@VhkFinishLoadedObjectFlag@@@Z"
+}
+}

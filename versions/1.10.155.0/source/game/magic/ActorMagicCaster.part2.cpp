@@ -1,0 +1,830 @@
+#include "f4_common.h"
+#include <intrin.h>
+#include "NiPoint3.h"
+#include "BSTArray.h"
+#include "havok_base.h"
+#include <bitset>
+#include "BSSpinLock.h"
+#include "NiRefObject.h"
+
+// @f4 0x140c52510
+// ActorMagicCaster::~ActorMagicCaster   actormagiccaster.cpp:326
+namespace f4m_140c52520 {
+// The game heap: a static buffer that is set up on first use.
+extern char DAT_1438cc980[];          // cbuffer
+extern unsigned int DAT_1438cce00;    // uiinitFence
+
+class MemoryManager
+{
+public:
+    static MemoryManager& GetSingleton()
+    {
+        if (DAT_1438cce00 != 2)
+            UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
+        return *reinterpret_cast<MemoryManager*>(DAT_1438cc980);
+    }
+
+    void Deallocate(void* pMemory, bool bAligned);
+
+protected:
+    static void UpdateInitState(char* pBuffer, unsigned int* pFence);
+};
+
+// The game routes the global delete to its own heap.
+inline void __cdecl operator delete[](void* pMemory)
+{
+    MemoryManager::GetSingleton().Deallocate(pMemory, false);
+}
+
+namespace MagicSystem
+{
+    enum CastingSource
+    {
+        CS_LEFT_HAND,
+        CS_RIGHT_HAND,
+        CS_OTHER,
+        CS_INSTANT
+    };
+}
+
+// Small-buffer allocator: bit 31 of the capacity word set = the elements are stored in place.
+template <unsigned int N>
+class BSTSmallArrayHeapAllocator
+{
+public:
+    void* GetData() const
+    {
+        return (uiCapacityAndFlag & 0x80000000u) ? (void*)&pHeapBuffer : pHeapBuffer;
+    }
+
+protected:
+    unsigned int uiCapacityAndFlag;  // 00
+    void* pHeapBuffer;               // 08 (or the first in-place elements)
+};
+
+template <class T, class Allocator>
+class BSTArray : public Allocator
+{
+public:
+    unsigned int GetSize() const { return uiSize; }
+    T& operator[](unsigned int uiIndex) const { return static_cast<T*>(this->GetData())[uiIndex]; }
+
+
+    void Remove(unsigned int uiIndex, unsigned int uiCount);
+
+protected:
+    unsigned int uiSize;  // 10
+};
+
+// The reticule controller; only its list of active casting sources is used here (guessed name).
+struct ReticuleController
+{
+    BSTArray<MagicSystem::CastingSource, BSTSmallArrayHeapAllocator<4> > CastingSources;  // 00
+};
+
+extern ReticuleController DAT_143786528;
+extern void* TESObjectREFR_pPlayerRefr;  // the player character
+
+class Actor;
+class NiNode;
+class BGSArtObject;
+class WeaponEnchantmentController;
+
+class NiRefObject
+{
+public:
+    virtual ~NiRefObject();
+    virtual void DeleteThis();
+
+    long DecRefCount()
+    {
+        long lRefCount = _InterlockedDecrement(&m_uiRefCount);
+        if (lRefCount == 0)
+            DeleteThis();
+        return lRefCount;
+    }
+
+protected:
+    volatile long m_uiRefCount;  // 08
+};
+
+class BSLight : public NiRefObject
+{
+};
+
+// A queued art-object clone task; reference count at +30, deleted through its virtual destructor.
+class BGSArtObjectCloneTask
+{
+public:
+    virtual ~BGSArtObjectCloneTask();
+
+    void DecRefCount()
+    {
+        if (_InterlockedDecrement(&m_uiRefCount) == 0)
+            delete this;
+    }
+
+protected:
+    uint64_t uiData08;            // 08 (placeholder: not used here)
+    uint64_t uiData10;            // 10 (placeholder: not used here)
+    uint64_t uiData18;            // 18 (placeholder: not used here)
+    uint64_t uiData20;            // 20 (placeholder: not used here)
+    uint64_t uiData28;            // 28 (placeholder: not used here)
+    volatile long m_uiRefCount;   // 30
+};
+
+template <class T>
+class NiPointer
+{
+public:
+    ~NiPointer()
+    {
+        T* pObject = m_pObject;
+        if (pObject)
+            pObject->DecRefCount();
+    }
+
+protected:
+    T* m_pObject;
+};
+
+class BSFixedString
+{
+public:
+    ~BSFixedString();
+
+protected:
+    const char* pData;
+};
+
+namespace BSAttachTechniques
+{
+    class AttachTechniqueInput
+    {
+    public:
+        virtual ~AttachTechniqueInput();
+
+    protected:
+        uint64_t uiData08;  // 08 (placeholder: not used here)
+        uint64_t uiData10;  // 10 (placeholder: not used here)
+        uint64_t uiData18;  // 18 (placeholder: not used here)
+        uint64_t uiData20;  // 20 (placeholder: not used here)
+        uint64_t uiData28;  // 28 (placeholder: not used here)
+        uint64_t uiData30;  // 30 (placeholder: not used here)
+        uint64_t uiData38;  // 38 (placeholder: not used here)
+    };
+}
+
+class RefAttachTechniqueInput : public BSAttachTechniques::AttachTechniqueInput
+{
+protected:
+    BSFixedString strName;  // 40
+};
+
+// Save-game buffer owned by the caster.
+class BGSLoadGameSubBuffer
+{
+public:
+    void DeleteBuffer()
+    {
+        delete[] pBuffer;
+        pBuffer = 0;
+    }
+
+    char* pBuffer;  // 00
+};
+
+class MagicCaster
+{
+public:
+    virtual ~MagicCaster();
+
+protected:
+    uint64_t uiData08;  // 08 (placeholder: not used here)
+    uint64_t uiData10;  // 10 (placeholder: not used here)
+    uint64_t uiData18;  // 18 (placeholder: not used here)
+    uint64_t uiData20;  // 20 (placeholder: not used here)
+    uint64_t uiData28;  // 28 (placeholder: not used here)
+    uint64_t uiData30;  // 30 (placeholder: not used here)
+    uint64_t uiData38;  // 38 (placeholder: not used here)
+    uint64_t uiData40;  // 40 (placeholder: not used here)
+};
+
+class SimpleAnimationGraphManagerHolder
+{
+protected:
+    virtual ~SimpleAnimationGraphManagerHolder();
+
+    uint64_t uiData08;  // 08 (placeholder: not used here)
+    uint64_t uiData10;  // 10 (placeholder: not used here)
+};
+
+struct BSAnimationGraphEvent;
+
+template <class Event>
+class BSTEventSink
+{
+public:
+    virtual ~BSTEventSink() {}
+};
+
+class ActorMagicCaster : public MagicCaster,
+                         public SimpleAnimationGraphManagerHolder,
+                         public BSTEventSink<BSAnimationGraphEvent>
+{
+public:
+    virtual ~ActorMagicCaster();
+
+    void DetachCastingArt(bool abRemoveFromNode);
+
+protected:
+    RefAttachTechniqueInput CastingArtData;              // 68
+    NiPointer<BGSArtObjectCloneTask> spCloneTask;        // b0
+    Actor* pCasterActor;                                 // b8
+    NiNode* pMagicNode;                                  // c0
+    NiPointer<BSLight> spLight;                          // c8
+    void (*pfInterruptHandler)(Actor*);                  // d0
+    BGSLoadGameSubBuffer LoadGameSubBuffer;              // d8
+    BGSArtObject* pWaitingForCastingArt;                 // e0
+    WeaponEnchantmentController* pWeaponEnchantmentController;  // e8
+    float fCostCharged;                                  // f0
+    MagicSystem::CastingSource eCastingSource;           // f4
+    unsigned int uiFlags;                                // f8
+};
+
+// src: PC_PDB_2019 0x140c52520
+ActorMagicCaster::~ActorMagicCaster()
+{
+    DetachCastingArt(true);
+
+    LoadGameSubBuffer.DeleteBuffer();
+
+    // The player's casting source no longer shows on the reticule.
+    if (pCasterActor && pCasterActor == TESObjectREFR_pPlayerRefr)
+    {
+        MagicSystem::CastingSource eSource = eCastingSource;
+        unsigned int uiSize = DAT_143786528.CastingSources.GetSize();
+        unsigned int uiIndex = (unsigned int)-1;
+        for (unsigned int i = 0; i < uiSize && uiIndex == (unsigned int)-1; ++i)
+        {
+            if (DAT_143786528.CastingSources[i] == eSource)
+                uiIndex = i;
+        }
+        if (uiIndex < uiSize)
+            DAT_143786528.CastingSources.Remove(uiIndex, 1);
+    }
+}
+}   // namespace f4m_140c52520
+
+// @f4 0x140c52c50
+// ActorMagicCaster::Update   actormagiccaster.cpp:809
+namespace f4m_140c52c60 {
+class Actor;
+class ActorMagicCaster;
+class ActorValueInfo;
+class EffectItem;
+class MagicItemTraversalFunctor;
+class MagicTarget;
+class TESForm;
+class TESObjectCELL;
+
+namespace MagicSystem {
+enum CastingSource : int;
+enum CastingType { kConcentration = 2 };
+enum Delivery { kAimed = 2 };
+}
+
+namespace BSContainer {
+enum ForEachResult : int;
+}
+
+typedef void (*VirtualSlot)();
+
+class MagicItem {
+public:
+    struct SkillUsageData {
+        EffectItem* effect;
+        const ActorValueInfo* skill;
+        float magnitude;
+        bool customSkillUse;
+    };
+
+    MagicSystem::CastingType GetCastingType() const { return vtable->GetCastingType(this); }
+    MagicSystem::Delivery GetDelivery() const { return vtable->GetDelivery(this); }
+    bool GetSkillUsageData(SkillUsageData& data) const { return vtable->GetSkillUsageData(this, data); }
+    float GetChargeTime() const { return vtable->GetChargeTime(this); }
+    void Traverse(MagicItemTraversalFunctor& functor) const;
+
+private:
+    struct VTable {
+        VirtualSlot prefix[0x348 / 8];
+        MagicSystem::CastingType (*GetCastingType)(const MagicItem*);
+        VirtualSlot hasFixedDelivery;
+        MagicSystem::Delivery (*GetDelivery)(const MagicItem*);
+        VirtualSlot restBeforeSkillUsage[8];
+        bool (*GetSkillUsageData)(const MagicItem*, SkillUsageData&);
+        VirtualSlot restBeforeChargeTime[3];
+        float (*GetChargeTime)(const MagicItem*);
+    };
+    const VTable* vtable;
+};
+
+class ActorValueOwner {
+public:
+    enum Modifier { kDamage = 2 };
+
+    float GetActorValue(const ActorValueInfo& value) const { return vtable->GetActorValue(this, value); }
+    void ModActorValue(Modifier modifier, const ActorValueInfo& value, float amount) {
+        vtable->ModActorValue(this, modifier, value, amount);
+    }
+
+private:
+    struct VTable {
+        VirtualSlot destructor;
+        float (*GetActorValue)(const ActorValueOwner*, const ActorValueInfo&);
+        VirtualSlot otherAccessors[4];
+        void (*ModActorValue)(ActorValueOwner*, Modifier, const ActorValueInfo&, float);
+    };
+    const VTable* vtable;
+};
+
+class Actor {
+public:
+    void UseSkill(const ActorValueInfo* skill, float magnitude, TESForm* source) {
+        vtable->UseSkill(this, skill, magnitude, source);
+    }
+
+    const struct VTable {
+        VirtualSlot prefix[0x840 / 8];
+        void (*UseSkill)(Actor*, const ActorValueInfo*, float, TESForm*);
+    }* vtable;
+    unsigned char otherComponents[0x50];
+    ActorValueOwner actorValues;
+};
+
+class PlayerCharacter {
+public:
+    static bool IsGodMode();
+};
+
+class VATS {
+public:
+    void ProcessSpell(ActorMagicCaster& caster);
+};
+
+namespace MagicUtilities {
+const ActorValueInfo* GetAssociatedResource(const MagicItem* spell, MagicSystem::CastingSource source);
+bool UsesResourceWhileCasting(const MagicItem* spell, MagicSystem::CastingSource source);
+bool UsesResourceWhileCharging(const MagicItem* spell, MagicSystem::CastingSource source);
+}
+
+class __declspec(align(16)) bhkPickData {
+public:
+    bhkPickData();
+    ~bhkPickData() {
+        if (shape) {
+            shape->removeReference();
+        }
+    }
+    bool HasHit() const;
+
+    unsigned char queryAndHit[0xC0];
+    hkReferencedObject* shape;
+    unsigned char collectorsAndFlags[0x16];
+    bool invalidPlacement;
+};
+
+extern "C" void BSTArrayBase_dtor(BSTArrayBase*);
+extern "C" void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator*);
+
+template <class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase {
+public:
+    ~BSTArray() {
+        if (this->data) {
+            this->Deallocate();
+            size = 0;
+        }
+        BSTArrayBase_dtor(this);
+        BSTArrayHeapAllocator_dtor(this);
+    }
+
+    T operator[](uint32_t index) const { return static_cast<T*>(this->data)[index]; }
+};
+
+class MagicItemTraversalFunctor {
+public:
+    virtual ~MagicItemTraversalFunctor() {}
+    virtual BSContainer::ForEachResult operator()(EffectItem*) = 0;
+
+private:
+    void* traversalContext;
+};
+
+class MagicItemDataCollector : public MagicItemTraversalFunctor {
+public:
+    enum CollectionFlag { kSkipCostliest = 0, kSkipArea = 2 };
+
+    void GatherPlacementEffects(const MagicItem& spell) {
+        collectionFlags.set(kSkipCostliest).set(kSkipArea);
+        spell.Traverse(*this);
+    }
+
+    explicit MagicItemDataCollector(MagicItem& spell);
+    virtual ~MagicItemDataCollector() {}
+    virtual BSContainer::ForEachResult operator()(EffectItem*);
+
+    BSTArray<EffectItem*, BSTArrayHeapAllocator> placementEffects;
+    EffectItem* costliestEffect;
+    int costliestEffectIndex;
+    EffectItem* largestAreaEffect;
+    float largestArea;
+    std::bitset<32> collectionFlags;
+    bool hasTerrainEffect;
+};
+
+struct BSAnimationUpdateData {
+    float deltaTime;
+    void* updateContext;
+    void* visitor;
+    bool updateBounds;
+    bool isVisible;
+    bool forceUpdate;
+    bool updateAnimation;
+    bool updateTransforms;
+    bool updateAttachments;
+};
+
+class IAnimationGraphManagerHolder {
+public:
+    bool UpdateAnimationGraphManager(const BSAnimationUpdateData& updateData);
+
+private:
+    const VirtualSlot* vtable;
+};
+
+class SimpleAnimationGraphManagerHolder : public IAnimationGraphManagerHolder {
+    void* graphManager;
+    void* graphContext;
+};
+
+class MagicCaster {
+public:
+    virtual void Update(float deltaTime);
+    float GetCurrentSpellCost();
+    void InterruptCast(bool refund);
+
+protected:
+    MagicTarget* FindPickTarget(NiPoint3& position, TESObjectCELL** cell, bhkPickData& pick);
+    static bool TestProjectilePlacement(const EffectItem& effect, const bhkPickData& pick);
+
+    enum State { kCharging = 2, kCasting = 6 };
+    unsigned char castingSounds[0x20];
+    MagicItem* currentSpell;
+    State state;
+    float castingTime;
+    float currentSpellCost;
+    float effectDuration;
+    float targetUpdateTime;
+    float projectileTimer;
+};
+
+class ActorMagicCaster : public MagicCaster, public SimpleAnimationGraphManagerHolder {
+public:
+    virtual void Update(float deltaTime);
+
+private:
+    void CheckAttachCastingArt();
+
+    enum CastingFlagBit { kSkipResourceUse = 1 };
+
+    bool SkipsResourceUse() const {
+        return (static_cast<uint8_t>(flags >> kSkipResourceUse) & 1) != 0;
+    }
+
+    unsigned char eventSinkAndCastingNodes[0x58];
+    Actor* actor;
+    unsigned char castingArtState[0x20];
+    void* castingArt;
+    void* castingLight;
+    float consumedCharge;
+    MagicSystem::CastingSource castingSource;
+    uint32_t flags;
+};
+
+struct PlacementSources {
+    uint32_t capacity;
+    union {
+        MagicSystem::CastingSource local[2];
+        MagicSystem::CastingSource* heap;
+    } storage;
+    uint32_t count;
+
+    const MagicSystem::CastingSource* data() const {
+        return capacity & 0x80000000 ? storage.local : storage.heap;
+    }
+};
+
+extern Actor* TESObjectREFR_pPlayerRefr;
+extern VATS* DAT_1458e2a30;
+extern PlacementSources DAT_143786528;
+extern uint64_t DAT_143786540;
+extern "C" __declspec(dllimport) unsigned __int64 __stdcall GetTickCount64();
+
+// src: PC_PDB_2019 0x140c52c60
+void ActorMagicCaster::Update(float deltaTime) {
+    CheckAttachCastingArt();
+    MagicItem* spell = currentSpell;
+    if (spell && actor) {
+        bool isPlayer = actor == TESObjectREFR_pPlayerRefr;
+        if (spell->GetCastingType() == MagicSystem::kConcentration && state == kCasting) {
+            if (spell->GetDelivery() == MagicSystem::kAimed) {
+                if (!(projectileTimer - deltaTime > 0.0f) && isPlayer) {
+                    DAT_1458e2a30->ProcessSpell(*this);
+                }
+            } else {
+                MagicItem::SkillUsageData use = { 0, 0, 0.0f, false };
+                if (spell->GetSkillUsageData(use) && !use.customSkillUse) {
+                    use.magnitude *= deltaTime;
+                    actor->UseSkill(use.skill, use.magnitude, 0);
+                }
+            }
+        }
+
+        const ActorValueInfo* resource = MagicUtilities::GetAssociatedResource(spell, castingSource);
+        if (resource && (!isPlayer || !PlayerCharacter::IsGodMode()) && !SkipsResourceUse()) {
+            const bool usesResourceWhileCasting = MagicUtilities::UsesResourceWhileCasting(spell, castingSource);
+            float drain = 0.0f;
+            if (usesResourceWhileCasting && state == kCasting) {
+                drain = GetCurrentSpellCost() * deltaTime;
+                const float available = actor->actorValues.GetActorValue(*resource);
+                if (drain >= available) {
+                    drain = available;
+                }
+            } else if (MagicUtilities::UsesResourceWhileCharging(spell, castingSource) && state == kCharging) {
+                const float cost = GetCurrentSpellCost();
+                drain = cost * deltaTime;
+                if (!usesResourceWhileCasting) {
+                    drain /= spell->GetChargeTime();
+                }
+                consumedCharge += drain;
+                if (!usesResourceWhileCasting && consumedCharge > cost) {
+                    const float excess = consumedCharge - cost;
+                    consumedCharge -= excess;
+                    drain -= excess;
+                }
+                const float available = actor->actorValues.GetActorValue(*resource);
+                if (cost - consumedCharge > available) {
+                    InterruptCast(false);
+                    drain = 0.0f;
+                }
+            }
+            if (drain > 0.0f) {
+                actor->actorValues.ModActorValue(ActorValueOwner::kDamage, *resource, -drain);
+            }
+        }
+
+        if (isPlayer) {
+            const MagicSystem::CastingSource source = castingSource;
+            if (DAT_143786528.count && DAT_143786528.data()[0] == source &&
+                GetTickCount64() >= DAT_143786540) {
+                DAT_143786540 = GetTickCount64() + 200;
+                bhkPickData pick;
+                NiPoint3 position;
+                TESObjectCELL* cell;
+                FindPickTarget(position, &cell, pick);
+                MagicItemDataCollector collector(*spell);
+                collector.GatherPlacementEffects(*spell);
+                bool canPlace = !pick.invalidPlacement && pick.HasHit();
+                for (uint32_t i = 0; canPlace && i < collector.placementEffects.size; ++i) {
+                    canPlace = TestProjectilePlacement(*collector.placementEffects[i], pick);
+                }
+            }
+        }
+    }
+
+    if (!castingArt) {
+        BSAnimationUpdateData animationUpdate = { deltaTime, 0, 0, false, false, false, true, true, true };
+        UpdateAnimationGraphManager(animationUpdate);
+    }
+    MagicCaster::Update(deltaTime);
+}
+}   // namespace f4m_140c52c60
+
+// @f4 0x140c53c10
+// ActorMagicCaster::DetachEnchantmentVisuals   actormagiccaster.cpp:599
+namespace f4m_140c53c20 {
+namespace BSContainer
+{
+enum ForEachResult
+{
+    kStop = 0,
+    kContinue = 1
+};
+}
+
+class NiRTTI
+{
+public:
+    const NiRTTI* GetBaseRTTI() const { return m_pkBaseRTTI; }
+
+    const char* m_pcName;
+    const NiRTTI* m_pkBaseRTTI;
+};
+
+class NiObject : public NiRefObject
+{
+public:
+    virtual const NiRTTI* GetRTTI() const;
+
+    static bool IsKindOf(const NiRTTI* pkRTTI, const NiObject* pkObject)
+    {
+        if (!pkObject)
+            return false;
+        return pkObject->IsKindOf(pkRTTI);
+    }
+    bool IsKindOf(const NiRTTI* pkRTTI) const
+    {
+        const NiRTTI* pkTmp = GetRTTI();
+        while (pkTmp)
+        {
+            if (pkTmp == pkRTTI)
+                return true;
+            pkTmp = pkTmp->GetBaseRTTI();
+        }
+        return false;
+    }
+};
+
+extern const NiRTTI ReferenceEffect_ms_RTTI;   // ReferenceEffect::ms_RTTI (no map name; ReferenceEffect::GetRTTI 0x140c7cdc0 returns it)
+
+class ReferenceEffectController
+{
+public:
+    virtual ~ReferenceEffectController();
+};
+
+class WeaponEnchantmentController : public ReferenceEffectController
+{
+};
+
+// src: PC_PDB_2019 (class BSTempEffect, 48 bytes); only what is used here is declared
+class BSTempEffect : public NiObject
+{
+public:
+    char cPad10[0x30 - 0x10];   // fLifetime, pCell, fAge, bInitialized, uiEffectID
+};
+
+// src: PC_PDB_2019 (class ReferenceEffect, 72 bytes); only what is used here is declared
+class ReferenceEffect : public BSTempEffect
+{
+public:
+    ReferenceEffectController* pController;   // 30
+};
+
+template <class T>
+class NiPointer
+{
+public:
+    operator T*() const { return m_pObject; }
+
+    T* m_pObject;
+};
+
+template <class T>
+class BSTArrayIterator
+{
+public:
+    explicit BSTArrayIterator(T* apEntry) : pEntry(apEntry) {}
+    T& operator*() const { return *pEntry; }
+    BSTArrayIterator& operator++()
+    {
+        ++pEntry;
+        return *this;
+    }
+    bool operator!=(const BSTArrayIterator& arOther) const { return pEntry != arOther.pEntry; }
+
+    T* pEntry;
+};
+
+template <class T, class Allocator = BSTArrayHeapAllocator>
+class BSTArray : public Allocator, public BSTArrayBase
+{
+public:
+    typedef BSTArrayIterator<const T> const_iterator;
+
+    const_iterator begin() const { return const_iterator(size == 0 ? 0 : (const T*)data); }
+    const_iterator end() const { return const_iterator(size == 0 ? 0 : (const T*)data + size); }
+
+    template <class F>
+    BSContainer::ForEachResult ForEach(F& arFunctor) const
+    {
+        BSContainer::ForEachResult eResult = BSContainer::kContinue;
+        for (const_iterator it = begin(), itEnd = end(); it != itEnd; ++it)
+        {
+            eResult = arFunctor(*it);
+            if (eResult != BSContainer::kContinue)
+                break;
+        }
+        return eResult;
+    }
+};
+
+// src: PC_PDB_2019 (ProcessLists); only what is used here is declared
+class ProcessLists
+{
+public:
+    // src: PC_PDB_2019 (ForEachMagicTempEffect<ClearControllerEnchantmentEffectsVisitor>, kept at 0x140c55970)
+    template <class F>
+    void ForEachMagicTempEffect(F& arFunctor) const
+    {
+        BSAutoLock<BSSpinLock> lock(MagicEffectsLock);
+        MagicEffectA.ForEach(arFunctor);
+    }
+
+    char cPad00[0x118];
+    BSTArray<NiPointer<BSTempEffect> > MagicEffectA;   // 118
+    mutable BSSpinLock MagicEffectsLock;               // 130
+};
+
+extern ProcessLists* DAT_1458cee98;   // ProcessLists::pinstanceS
+
+namespace
+{
+// src: PC_PDB_2019 (ClearControllerEnchantmentEffectsVisitor, operator() kept at 0x140c55e70)
+class ClearControllerEnchantmentEffectsVisitor
+{
+public:
+    explicit ClearControllerEnchantmentEffectsVisitor(ReferenceEffectController* apController) : pController(apController) {}
+
+    BSContainer::ForEachResult operator()(BSTempEffect* apEffect)
+    {
+        if (NiObject::IsKindOf(&ReferenceEffect_ms_RTTI, apEffect))
+        {
+            ReferenceEffect* pEffect = static_cast<ReferenceEffect*>(apEffect);
+            if (pEffect->pController == pController)
+                pEffect->pController = 0;
+        }
+        return BSContainer::kContinue;
+    }
+
+    ReferenceEffectController* pController;
+};
+}
+
+// src: PC_PDB_2019 (class ActorMagicCaster, 256 bytes); only what is used here is declared
+class ActorMagicCaster
+{
+public:
+    void DetachEnchantmentVisuals();
+
+    char cPad00[0xe8];   // MagicCaster, SimpleAnimationGraphManagerHolder, BSTEventSink, CastingArtData ... pWaitingForCastingArt
+    WeaponEnchantmentController* pWeaponEnchantmentController;   // E8
+};
+
+// src: PC_PDB_2019 0x140c53c20
+void ActorMagicCaster::DetachEnchantmentVisuals()
+{
+    if (pWeaponEnchantmentController)
+    {
+        ClearControllerEnchantmentEffectsVisitor kVisitor(pWeaponEnchantmentController);
+        DAT_1458cee98->ForEachMagicTempEffect(kVisitor);
+        delete pWeaponEnchantmentController;
+        pWeaponEnchantmentController = 0;
+    }
+}
+}   // namespace f4m_140c53c20
+
+// @f4 0x140c55960
+// ProcessLists::ForEachMagicTempEffect<`anonymous namespace'::ClearControllerEnchantmentEffectsVisitor>   processlists.h:486
+namespace f4m_140c55970 {
+// Takes the owner's spin lock, forwards the argument to the member at 0x118, then releases the lock.
+
+void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseCount);
+void BSTArray_ForEach(void* member, void* arg);
+
+struct LockScope {
+    BSSpinLock* lock;
+    explicit LockScope(BSSpinLock* a_lock) : lock(a_lock) { BSSpinLock_Lock(lock, 0); }
+    ~LockScope()
+    {
+        if (lock) {
+            uint32_t count = lock->lockCount;
+            uint32_t next = count - 1;
+            if (next == 0) {
+                lock->owningThread = next;
+                _mm_mfence();
+                _InterlockedCompareExchange((long*)&lock->lockCount, (long)next, (long)count);
+            } else {
+                _InterlockedDecrement((long*)&lock->lockCount);
+            }
+        }
+    }
+};
+
+void ProcessLists_ForEachMagicTempEffect(char* self, void* arg)
+{
+    LockScope guard((BSSpinLock*)(self + 0x130));
+    BSTArray_ForEach(self + 0x118, arg);
+}
+}   // namespace f4m_140c55970

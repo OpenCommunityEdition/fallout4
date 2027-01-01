@@ -1,0 +1,426 @@
+#include "f4_common.h"
+#include "hkPlanarPrelude.h"
+#include <intrin.h>
+#include <xmmintrin.h>
+#include <emmintrin.h>
+#include <stdint.h>
+
+// @f4 0x142007920
+// `anonymous namespace'::HasHeadingLimits   bsdirectatmodifierutils.cpp:55
+namespace f4m_142007930 {
+struct Result_142007930 {
+    bool value;
+};
+
+struct Source_142007930 {
+    uint8_t unk00[0x64];
+    float angleA;   
+    float angleB;   
+};
+
+extern float DAT_142c54434;
+
+Result_142007930* HasHeadingLimits_f(Result_142007930* result, Source_142007930* source)
+{
+    float limit = DAT_142c54434;
+    if (limit > source->angleA || limit > source->angleB)
+        result->value = true;
+    else
+        result->value = false;
+    return result;
+}
+}   // namespace f4m_142007930
+
+// @f4 0x142007c30
+// `anonymous namespace'::GetSourceBoneTargetOffsets   bsdirectatmodifierutils.cpp:115
+namespace f4m_142007c40 {
+class hkbModifier
+{
+public:
+    virtual ~hkbModifier();
+    uint64_t m_unk08;   // meaning unknown
+    uint64_t m_unk10;
+    uint64_t m_unk18;
+    uint64_t m_unk20;
+    uint64_t m_unk28;
+    uint64_t m_unk30;
+    uint64_t m_unk38;
+    uint64_t m_unk40;
+    uint64_t m_unk48;
+    hkBool m_enable;    // 0x50
+};
+
+class BSDirectAtModifier : public hkbModifier
+{
+public:
+    hkBool m_directAtOn;                  // 0x58
+    int8_t m_target;                      // 0x59
+    int8_t m_context;                     // 0x5A
+    int16_t m_sourceBoneIndex;            // 0x5C
+    hkBool m_offsetsCharacterRelative;    // 0x5E
+    int16_t m_startBoneIndex;             // 0x60
+    int16_t m_endBoneIndex;               // 0x62
+    float m_limitHeadingDegreesCCW;   // 0x64
+    float m_limitHeadingDegreesCW;    // 0x68
+    float m_limitPitchDegreesUp;      // 0x6C
+    float m_limitPitchDegreesDown;    // 0x70
+};
+
+namespace BSCustomUtils
+{
+    float ComputeYawOffsetBetweenVectors(const hkVector4f& arVector1, const hkVector4f& arVector2);
+    float ComputePitchOffsetBetweenVectors(const hkVector4f& arVector1, const hkVector4f& arVector2);
+}
+
+// `anonymous namespace'::HasHeadingLimits
+hkBool HasHeadingLimits_f(const BSDirectAtModifier& arMod);
+
+namespace
+{
+    // src: PC_PDB_2019 0x142007c40
+    void GetSourceBoneTargetOffsets(const BSDirectAtModifier& arMod, hkBool aDirectAt, const hkVector4f& arTargetLocation,
+                                    const hkVector4f& arSourceLocation, const hkVector4f& arSourceDir, float& arYawOffset,
+                                    float& arPitchOffset)
+    {
+        if (aDirectAt)
+        {
+            const float fDegToRad = 0.017453292f;
+            hkVector4f vecSourceToTarget;
+            vecSourceToTarget.setSub(arTargetLocation, arSourceLocation);
+            vecSourceToTarget.normalize<3>();
+
+            arYawOffset = -BSCustomUtils::ComputeYawOffsetBetweenVectors(arSourceDir, vecSourceToTarget);
+            arPitchOffset = BSCustomUtils::ComputePitchOffsetBetweenVectors(arSourceDir, vecSourceToTarget);
+
+            const float fPitchUp = arMod.m_limitPitchDegreesUp * fDegToRad;
+            const float fPitchDown = arMod.m_limitPitchDegreesDown * fDegToRad;
+            if (HasHeadingLimits_f(arMod))
+            {
+                arYawOffset = hkMath::clamp(arYawOffset, -(arMod.m_limitHeadingDegreesCW * fDegToRad),
+                                            arMod.m_limitHeadingDegreesCCW * fDegToRad);
+            }
+            arPitchOffset = hkMath::clamp(arPitchOffset, -fPitchDown, fPitchUp);
+        }
+        else
+        {
+            arYawOffset = 0.0f;
+            arPitchOffset = 0.0f;
+        }
+    }
+}
+}   // namespace f4m_142007c40
+
+// @f4 0x142007f40
+// `anonymous namespace'::UnwrapForNoYawLimit   bsdirectatmodifierutils.cpp:179
+namespace f4m_142007f50 {
+class hkBool {
+public:
+    char m_bool;
+};
+
+class BSDirectAtModifier {
+public:
+    char pad00[0xc4];
+    float m_headingOffset;
+};
+
+namespace BSCustomUtils {
+    void Wrap(float& value, float minVal, float maxVal);
+}
+
+namespace {
+// src: PC_PDB_2019 0x142007f50
+void UnwrapForNoYawLimit(BSDirectAtModifier& arMod, hkBool aWasWrapped) {
+    if (aWasWrapped.m_bool) {
+        BSCustomUtils::Wrap(arMod.m_headingOffset, -3.1415927f, 3.1415927f);
+    }
+}
+}
+}   // namespace f4m_142007f50
+
+// @f4 0x142007f70
+// `anonymous namespace'::ApplySourceWSCounterAct   bsdirectatmodifierutils.cpp:196
+namespace f4m_142007f80 {
+extern float DAT_142c49190;
+
+float BSCustomUtils_ComputeYawOffsetBetweenVectors(void* self, void* arg);
+float BSCustomUtils_ComputePitchOffsetBetweenVectors(void* self, void* arg);
+float GetClampedSourceWSCounterActAngle(float a, float b);
+
+struct Object_142007f80 {
+    uint8_t unk00[0x9c];      
+    bool flag9c;              
+    uint8_t unk9d[0x23];      
+    bool flagC0;              
+    float valueC4;            
+    float valueC8;            
+    uint8_t unkCC[0x74];      
+    uint8_t data140[0x10];    
+};
+
+void ApplySourceWSCounterAct_f(Object_142007f80* self, bool enabled, void* arg, float delta, float delta2)
+{
+    if (!enabled)
+        return;
+    if (!self->flag9c)
+        return;
+    if (self->flagC0)
+        return;
+
+    float a = BSCustomUtils_ComputeYawOffsetBetweenVectors(self->data140, arg);
+    float negA = a;
+    negA = -negA;
+    float b = BSCustomUtils_ComputePitchOffsetBetweenVectors(self->data140, arg);
+
+    float v1 = self->valueC4;
+    float r1 = GetClampedSourceWSCounterActAngle(negA, v1 - delta);
+    self->valueC4 = v1 - r1;
+
+    float v2 = self->valueC8;
+    float r2 = GetClampedSourceWSCounterActAngle(b, v2 - delta2);
+    self->valueC8 = v2 - r2;
+}
+}   // namespace f4m_142007f80
+
+// @f4 0x142008070
+// `anonymous namespace'::UpdateGains   bsdirectatmodifierutils.cpp:220
+namespace f4m_142008080 {
+struct hkBool
+{
+    char m_bool;
+};
+
+struct BSDirectAtModifier
+{
+    char pad00[0x58];
+    char pad58[0x1c];
+    float m_onGain;
+    float m_offGain;
+    float m_onLeadIn;
+    float m_offLeadIn;
+    char pad84[0x38];
+    float m_currentGain;
+    char padC0[0x90];
+    hkBool m_counteractSourceBoneWorldSpaceDelta;
+};
+
+extern "C" float BSCustomUtils_CalcTimeDeltaAdjustedGain(float gain, float timeStep);
+
+namespace
+{
+// src: PC_PDB_2019 0x142008080
+void UpdateGains(BSDirectAtModifier& arMod, hkBool aDirectAt, float aTimeStep)
+{
+    float gain = BSCustomUtils_CalcTimeDeltaAdjustedGain(aDirectAt.m_bool ? arMod.m_onGain : arMod.m_offGain, aTimeStep);
+    float leadIn = BSCustomUtils_CalcTimeDeltaAdjustedGain(aDirectAt.m_bool ? arMod.m_onLeadIn : arMod.m_offLeadIn, aTimeStep);
+    if (arMod.m_counteractSourceBoneWorldSpaceDelta.m_bool)
+    {
+        arMod.m_currentGain = 1.0f;
+        arMod.m_counteractSourceBoneWorldSpaceDelta.m_bool = 0;
+        return;
+    }
+    float currentGain = arMod.m_currentGain;
+    arMod.m_currentGain = currentGain + (gain - currentGain) * leadIn;
+}
+}
+}   // namespace f4m_142008080
+
+// @f4 0x142008130
+// `anonymous namespace'::UpdateAngles   bsdirectatmodifierutils.cpp:242
+namespace f4m_142008140 {
+void UpdateAngles_f(int64_t argument1,float argument2,float argument3)
+{
+  *(float *)(argument1 + 0xc4) =
+       (argument2 - *(float *)(argument1 + 0xc4)) * *(float *)(argument1 + 0xbc) +
+       *(float *)(argument1 + 0xc4);
+  *(float *)(argument1 + 200) =
+       (argument3 - *(float *)(argument1 + 200)) * *(float *)(argument1 + 0xbc) +
+       *(float *)(argument1 + 200);
+  return;
+}
+}   // namespace f4m_142008140
+
+// @f4 0x142008180
+// `anonymous namespace'::ApplyHeuristics   bsdirectatmodifierutils.cpp:255
+namespace f4m_142008190 {
+extern unsigned char g_142c4b198[];
+
+int ApplyHeuristics_f(__int64 a0, unsigned char a1, float a2, float a3)
+{
+    float t1004;
+    unsigned int t1006;
+    float t1001;
+    float v_lh1;
+    __m128 t5001;
+    __m128i t1002;
+    __m128i t1003;
+    __m128i t1005;
+    __m128 t5002;
+    float t5003;
+    float t1007;
+    __m128 t5004;
+    __m128i t1008;
+    __m128i t1009;
+    __m128i t1010;
+    __m128 t5005;
+    float t5006;
+    float t1011;
+    __m128 t5007;
+    __m128i t1012;
+    __m128i t1013;
+    __m128i t1014;
+    __m128 t5008;
+    float t5009;
+    float t1015;
+    __m128 t5010;
+    __m128i t1016;
+    __m128i t1017;
+    __m128i t1018;
+    __m128 t5011;
+    float t5012;
+    t1004 = (float)((float)(*(float*)g_142c4b198));
+    t1006 = (unsigned int)((unsigned int)0);
+    if ((unsigned char)(a1) == (unsigned char)0) {
+        t1001 = (float)(*(float*)((char*)((__int64)(a0)) + 196));
+        v_lh1 = (float)(t1001);
+        t5001 = _mm_load_ss((float*)((__int64)&v_lh1));
+        t1002 = _mm_castps_si128(t5001);
+        t1003 = _mm_slli_epi32(t1002, (int)1);
+        t1005 = _mm_srli_epi32(t1003, (int)1);
+        t5002 = _mm_castsi128_ps(t1005);
+        t5003 = _mm_cvtss_f32(t5002);
+        if (!(t5003 >= t1004)) {
+            *(int*)((char*)((__int64)(a0)) + 196) = (int)(t1006);
+        }
+        t1007 = (float)(*(float*)((char*)((__int64)(a0)) + 200));
+        v_lh1 = (float)(t1007);
+        t5004 = _mm_load_ss((float*)((__int64)&v_lh1));
+        t1008 = _mm_castps_si128(t5004);
+        t1009 = _mm_slli_epi32(t1008, (int)1);
+        t1010 = _mm_srli_epi32(t1009, (int)1);
+        t5005 = _mm_castsi128_ps(t1010);
+        t5006 = _mm_cvtss_f32(t5005);
+        if (!(t5006 >= t1004)) {
+            *(int*)((char*)((__int64)(a0)) + 200) = (int)(t1006);
+        }
+    }
+    t1011 = (float)((float)(a2) - (float)*(float*)((char*)((__int64)(a0)) + 196));
+    v_lh1 = (float)(t1011);
+    t5007 = _mm_load_ss((float*)((__int64)&v_lh1));
+    t1012 = _mm_castps_si128(t5007);
+    t1013 = _mm_slli_epi32(t1012, (int)1);
+    t1014 = _mm_srli_epi32(t1013, (int)1);
+    t5008 = _mm_castsi128_ps(t1014);
+    t5009 = _mm_cvtss_f32(t5008);
+    if (!(t5009 >= t1004)) {
+        t1015 = (float)((float)(a3) - (float)*(float*)((char*)((__int64)(a0)) + 200));
+        v_lh1 = (float)(t1015);
+        t5010 = _mm_load_ss((float*)((__int64)&v_lh1));
+        t1016 = _mm_castps_si128(t5010);
+        t1017 = _mm_slli_epi32(t1016, (int)1);
+        t1018 = _mm_srli_epi32(t1017, (int)1);
+        t5011 = _mm_castsi128_ps(t1018);
+        t5012 = _mm_cvtss_f32(t5011);
+        if (!(t5012 >= t1004)) {
+            *(int*)((char*)((__int64)(a0)) + 188) = (int)(t1006);
+        }
+    }
+    return (int)((int)(t1006));
+}
+}   // namespace f4m_142008190
+
+// @f4 0x142008990
+// `anonymous namespace'::SetOutputVariables   bsdirectatmodifierutils.cpp:367
+namespace f4m_1420089a0 {
+extern float DAT_142c49190;
+
+float BSCustomUtils_ComputeYawOffsetBetweenVectors(void* a, void* b);
+float BSCustomUtils_ComputePitchOffsetBetweenVectors(void* a, void* b);
+
+struct State_1420089a0
+{
+    uint8_t unk00[0x5e];
+    uint8_t flag;              
+    uint8_t unk5f[0xb4 - 0x5f];
+    float x;                   
+    float y;                   
+    uint8_t unkbc[0xc4 - 0xbc];
+    float srcX;                
+    float srcY;                
+};
+
+void SetOutputVariables_f(void* a, void* b, State_1420089a0* state)
+{
+    state->x = state->srcX;
+    state->y = state->srcY;
+
+    if (state->flag)
+    {
+        float dx = BSCustomUtils_ComputeYawOffsetBetweenVectors(b, a);
+        dx = -dx;
+        float dy = BSCustomUtils_ComputePitchOffsetBetweenVectors(b, a);
+        state->x = state->x - dx;
+        state->y = state->y - dy;
+    }
+}
+}   // namespace f4m_1420089a0
+
+// @f4 0x142008a40
+// `anonymous namespace'::DrawDebugVisuals   bsdirectatmodifierutils.cpp:391
+namespace f4m_142008a50 {
+extern float DAT_142c494e8;
+
+void BSCustomUtils_DrawDebugTripod(void* arg, float value);
+
+void DrawDebugVisuals_f(uint8_t* object, void* arg)
+{
+    if (object[0xb0] != 0)
+        BSCustomUtils_DrawDebugTripod(arg, DAT_142c494e8);
+}
+}   // namespace f4m_142008a50
+
+// @f4 0x142008a70
+// `anonymous namespace'::PostModify   bsdirectatmodifierutils.cpp:405
+namespace f4m_142008a80 {
+class hkBool
+{
+public:
+    hkBool() : m_bool(false) {}
+    hkBool(bool b) : m_bool(b) {}
+    hkBool& operator=(bool b)
+    {
+        m_bool = b;
+        return *this;
+    }
+
+private:
+    bool m_bool;
+};
+
+class BSDirectAtModifier
+{
+public:
+    uint8_t m_unk000[0xC0];     // 0x000
+    hkBool  m_firstModify;      // 0x0C0
+    uint8_t m_unk0C1[0x7F];     // 0x0C1
+    __m128  m_sourceBoneDirWS;  // 0x140
+};
+
+void PostModify_f(BSDirectAtModifier& arMod, const __m128& aSourceDirWS)
+{
+    arMod.m_sourceBoneDirWS = aSourceDirWS;
+    arMod.m_firstModify = false;
+}
+}   // namespace f4m_142008a80
+
+// @f4 0x142b14e70
+// `anonymous namespace'::`dynamic initializer for 'CharacterFwd''   bsdirectatmodifierutils.cpp:26
+namespace f4m_142b14e80 {
+extern __m128 DAT_142c4c7e0;
+extern __m128 CharacterFwd_f;
+
+// src: REASONED; Copies the static scalar value.
+void init_CharacterFwd() {
+    CharacterFwd_f = DAT_142c4c7e0;
+}
+}   // namespace f4m_142b14e80

@@ -1,0 +1,27 @@
+{
+"1": {
+"?BSComputeAddBoneAnimModifierClass_f@f4m_142b06820@@3PAEA": "?BSComputeAddBoneAnimModifierClass@@3VhkClass@@B",
+"?BSComputeAddBoneAnimModifierTypeInfo_f@f4m_142b06890@@3PEBXEB": "?BSComputeAddBoneAnimModifierTypeInfo@@3VhkTypeInfo@@B",
+"?BSComputeAddBoneAnimModifier_Default@f4m_142b06820@@3PAEA": "BSComputeAddBoneAnimModifier_Default",
+"?BSComputeAddBoneAnimModifier_Members@f4m_142b06820@@3PAEA": "?Members@BSComputeAddBoneAnimModifier@@2QBUhkInternalClassMember@@B",
+"?BSComputeAddBoneAnimModifier_ctor@f4m_141df0e80@@YAXPEAX@Z": "??0BSComputeAddBoneAnimModifier@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
+"?BSComputeAddBoneAnimModifier_ctor@f4m_141df0eb0@@YAXPEAUResult@1@H@Z": "??0BSComputeAddBoneAnimModifier@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
+"?DAT_142e74a38@f4m_142b06890@@3PADA": "??_C@_0BN@IBMGLAGJ@BSComputeAddBoneAnimModifier?$AA@",
+"?DAT_142e74a58@f4m_142b06890@@3PADA": "??_C@_0BO@FHCONAPG@?$CBBSComputeAddBoneAnimModifier?$AA@",
+"?DAT_14656ded8@f4m_142b06890@@3PEBXEB": "?BSComputeAddBoneAnimModifierTypeInfo@@3VhkTypeInfo@@B+0x8",
+"?DAT_14656dee0@f4m_142b06890@@3P6AXXZEA": "?BSComputeAddBoneAnimModifierTypeInfo@@3VhkTypeInfo@@B+0x10",
+"?DAT_14656dee8@f4m_142b06890@@3P6AXXZEA": "?BSComputeAddBoneAnimModifierTypeInfo@@3VhkTypeInfo@@B+0x18",
+"?DAT_14656def0@f4m_142b06890@@3PEAXEA": "?BSComputeAddBoneAnimModifierTypeInfo@@3VhkTypeInfo@@B+0x20",
+"?DAT_14656def8@f4m_142b06890@@3_KA": "?BSComputeAddBoneAnimModifierTypeInfo@@3VhkTypeInfo@@B+0x28",
+"?cleanupLoadedObjectBSComputeAddBoneAnimModifier_f@f4m_141df0ea0@@YAXPEAUObject@1@@Z": "cleanupLoadedObjectBSComputeAddBoneAnimModifier",
+"?cleanupLoadedObjectBSComputeAddBoneAnimModifier_f@f4m_142b06890@@YAXXZ": "cleanupLoadedObjectBSComputeAddBoneAnimModifier",
+"?finishLoadedObjectBSComputeAddBoneAnimModifier_f@f4m_141df0e80@@YAXPEAX@Z": "finishLoadedObjectBSComputeAddBoneAnimModifier",
+"?finishLoadedObjectBSComputeAddBoneAnimModifier_f@f4m_142b06890@@YAXXZ": "finishLoadedObjectBSComputeAddBoneAnimModifier",
+"?getVtableBSComputeAddBoneAnimModifier_f@f4m_141df0eb0@@YAPEAXXZ": "getVtableBSComputeAddBoneAnimModifier",
+"?getVtableBSComputeAddBoneAnimModifier_f@f4m_142b06890@@YAPEAXXZ": "getVtableBSComputeAddBoneAnimModifier",
+"?hkClass_ctor@f4m_142b06820@@YAXPEAXPEBD0I_JH2H0I02HI@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
+"?hkbModifierClass@f4m_142b06820@@3PAEA": "?hkbModifierClass@@3VhkClass@@B",
+"?init_BSComputeAddBoneAnimModifierClass@f4m_142b06820@@YAXXZ": "`dynamic initializer for 'BSComputeAddBoneAnimModifierClass''",
+"?init_BSComputeAddBoneAnimModifierTypeInfo@f4m_142b06890@@YAXXZ": "`dynamic initializer for 'BSComputeAddBoneAnimModifierTypeInfo''"
+}
+}

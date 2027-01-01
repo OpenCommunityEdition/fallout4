@@ -1,0 +1,23 @@
+{
+"1": {
+"?DebuggerWasPresent@f4m_142937370@@3HA": "DebuggerWasPresent",
+"?raise_securityfailure@f4m_142937370@@YAXPEAU_EXCEPTION_POINTERS@@@Z": "__raise_securityfailure",
+"?report_rangecheckfailure@f4m_142937490@@YAPEAXUValue@1@@Z": "__report_rangecheckfailure",
+"?report_securityfailure@f4m_142937490@@YAPEAX_K@Z": "__report_securityfailure"
+},
+"3": {
+"?DAT_1467347f4@f4m_1429373bc@@3IA": "GS_ExceptionRecord+0x4",
+"?DAT_146734800@f4m_1429373bc@@3_KA": "GS_ExceptionRecord+0x10",
+"?DAT_146734808@f4m_1429373bc@@3IA": "GS_ExceptionRecord+0x18",
+"?DAT_146734810@f4m_1429373bc@@3PA_KA": "GS_ExceptionRecord+0x20",
+"?DAT_146734910@f4m_1429373bc@@3_KA": "GS_ContextRecord+0x80",
+"?DAT_146734928@f4m_1429373bc@@3_KA": "GS_ContextRecord+0x98",
+"?DAT_146734988@f4m_1429373bc@@3_KA": "GS_ContextRecord+0xf8",
+"?GS_ContextRecord@f4m_1429373bc@@3PAEA": "GS_ContextRecord",
+"?GS_ExceptionPointers@f4m_1429373bc@@3PAEA": "GS_ExceptionPointers",
+"?GS_ExceptionRecord@f4m_1429373bc@@3IA": "GS_ExceptionRecord",
+"?raise_securityfailure@f4m_1429373bc@@YAXPEAX@Z": "__raise_securityfailure",
+"?report_gsfailure@f4m_1429373bc@@YAX_K@Z": "__report_gsfailure",
+"?security_cookie_complement@f4m_1429373bc@@3_KA": "__security_cookie_complement"
+}
+}

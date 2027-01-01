@@ -1,0 +1,415 @@
+#include "f4_common.h"
+#include <xmmintrin.h>
+#include "hkPlanarPrelude.h"
+
+// @f4 0x141ed55e0
+// hkbExtrapolatingTransitionEffect::activate   hkbextrapolatingtransitioneffect.cpp:48
+namespace f4m_141ed55f0 {
+class hkbContext;
+
+class hkbBlendingTransitionEffect
+{
+public:
+    virtual void activate(hkbContext const& context);
+    unsigned char m_pad[0x2a0 - 8];
+};
+
+class hkbExtrapolatingTransitionEffect : public hkbBlendingTransitionEffect
+{
+public:
+    virtual void activate(hkbContext const& context);
+
+    float m_toGeneratorDuration;
+    bool m_isFromGeneratorActive;
+    bool m_gotPose;
+    bool m_gotAdditivePose;
+};
+
+// src: PC_PDB_2019 0x141ed55f0
+void hkbExtrapolatingTransitionEffect::activate(hkbContext const& context)
+{
+    hkbBlendingTransitionEffect::activate(context);
+    m_toGeneratorDuration = 0.0f;
+    m_isFromGeneratorActive = true;
+    m_gotPose = false;
+    m_gotAdditivePose = false;
+}
+}   // namespace f4m_141ed55f0
+
+// @f4 0x141ed5620
+// hkbExtrapolatingTransitionEffect::update   hkbextrapolatingtransitioneffect.cpp:262
+namespace f4m_141ed5630 {
+struct Object_141ed5630
+{
+    uint8_t unk000[0x130];
+    float unk130;
+    uint8_t unk134[0x288 - 0x134];
+    int unk288;
+    uint8_t unk28c[0x2a4 - 0x28c];
+    uint8_t unk2a4;
+};
+
+struct EventTarget_141ed5630
+{
+    void* unk00;
+    void* unk08;
+};
+
+void hkbBlendingTransitionEffect_update(Object_141ed5630* source, EventTarget_141ed5630* target);
+void hkbBehaviorGraph_requestUpdateActiveNodes(void* context, EventTarget_141ed5630* target, Object_141ed5630* source, bool flag);
+
+static inline void* GetContext_141ed5630(EventTarget_141ed5630* target)
+{
+    void* context = target->unk08;
+    if (context == 0)
+        context = *(void**)(*(uintptr_t*)target + 0x80);
+    return context;
+}
+
+void hkbExtrapolatingTransitionEffect_update(Object_141ed5630* source, EventTarget_141ed5630* target)
+{
+    hkbBlendingTransitionEffect_update(source, target);
+
+    hkbBehaviorGraph_requestUpdateActiveNodes(GetContext_141ed5630(target), target, source,
+                  source->unk2a4 != 0 && (source->unk288 > 0 || 0.0f > source->unk130));
+}
+}   // namespace f4m_141ed5630
+
+// @f4 0x141ed5690
+// hkbExtrapolatingTransitionEffect::deactivate   hkbextrapolatingtransitioneffect.cpp:330
+namespace f4m_141ed56a0 {
+struct Elem {
+    uint8_t data[0x30];
+};
+
+struct Allocator {
+    virtual void f0() {}
+    virtual void f1() {}
+    virtual void f2() {}
+    virtual void f3() {}
+    virtual void Free(void* ptr, int size) {}
+};
+
+extern "C" void* hkContainerHeapAllocator_s_alloc;
+extern "C" void hkbBlendingTransitionEffect_deactivate(void*, void*);
+
+struct hkArray {
+    Elem* data;
+    int32_t size;
+    int32_t capacityAndFlags;
+
+    void clear()
+    {
+        size = 0;
+        if (capacityAndFlags >= 0) {
+            ((Allocator*)&hkContainerHeapAllocator_s_alloc)->Free(data, (capacityAndFlags & 0x3fffffff) * (int)sizeof(Elem));
+        }
+        data = 0;
+        capacityAndFlags = (int32_t)0x80000000;
+    }
+};
+
+struct Object {
+    uint8_t pad0[0x270];
+    hkArray arr1;
+    hkArray arr2;
+
+    void hkbExtrapolatingTransitionEffect_deactivate(void* ctx);
+};
+
+void Object::hkbExtrapolatingTransitionEffect_deactivate(void* ctx)
+{
+    arr1.clear();
+    arr2.clear();
+    hkbBlendingTransitionEffect_deactivate(this, ctx);
+}
+}   // namespace f4m_141ed56a0
+
+// @f4 0x141ed5940
+// hkbExtrapolatingTransitionEffect::cloneNode   hkbextrapolatingtransitioneffect.cpp:415
+namespace f4m_141ed5950 {
+typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
+extern uint32_t hkMemoryRouter_s_memoryRouter;
+extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
+extern void hkbExtrapolatingTransitionEffect_ctor(uint64_t, uint64_t);
+
+void hkbExtrapolatingTransitionEffect_cloneNode(uint64_t argument1)
+{
+  int64_t value1;
+
+  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  value1 = ((Callback2R)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 8)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(0x2b0));
+  if (value1 == 0) {
+    return;
+  }
+  hkbExtrapolatingTransitionEffect_ctor((uint64_t)(value1), (uint64_t)(argument1));
+  return;
+}
+}   // namespace f4m_141ed5950
+
+// @f4 0x141ed6ae0
+// hkbExtrapolatingTransitionEffect::computePartitionInfo   hkbextrapolatingtransitioneffect.cpp:278
+namespace f4m_141ed6af0 {
+struct Object;
+struct Object2;
+struct Object3;
+struct Object4;
+
+struct Object
+{
+    uint8_t pad0[0x50];
+    unsigned char m50; // +0x50
+    uint8_t pad51[0x47];
+    void* m98; // +0x98
+    void* ma0; // +0xa0
+    uint8_t pada8[0x140];
+    unsigned char m1e8; // +0x1e8
+    uint8_t pad1e9[0x9f];
+    int m288; // +0x288
+};
+
+struct Object2
+{
+    Object3* m0; // +0x0
+};
+
+struct Object3
+{
+    uint8_t pad0[0x78];
+    Object4* m78; // +0x78
+};
+
+struct Object4
+{
+    uint8_t pad0[0x20];
+    void* m20; // +0x20
+};
+
+void hkbGeneratorPartitionInfo_mergePartitionInfos(void*, void*, void*);
+void hkbGenerator_computePartitionInfo(void*, void*, void*);
+
+void hkbExtrapolatingTransitionEffect_computePartitionInfo(Object* apArg1, void* apArg2, Object2* apArg3)
+{
+    hkbGenerator_computePartitionInfo(apArg1, apArg2, apArg3);
+    if (apArg1->m98 != apArg1->ma0)
+    {
+        if (apArg1->m288 > 0)
+        {
+            hkbGeneratorPartitionInfo_mergePartitionInfos(&apArg1->m50, apArg3->m0->m78->m20, &apArg1->m1e8);
+        }
+    }
+}
+}   // namespace f4m_141ed6af0
+
+// @f4 0x141ed6b40
+// hkbExtrapolatingTransitionEffect::canRecycleOutput   hkbextrapolatingtransitioneffect.cpp:273
+namespace f4m_141ed6b50 {
+struct Object;
+
+struct Object
+{
+    uint8_t pad0[0x2a4];
+    unsigned char m2a4; // +0x2a4
+};
+
+
+bool hkbExtrapolatingTransitionEffect_canRecycleOutput(Object* apArg1)
+{
+    return (apArg1->m2a4 != 0);
+}
+}   // namespace f4m_141ed6b50
+
+// @f4 0x141ed6b60
+// hkbExtrapolatingTransitionEffect::isDone   hkbextrapolatingtransitioneffect.cpp:404
+namespace f4m_141ed6b70 {
+// addr: 0x141ed6b70
+// src: reasoned
+
+struct Effect_141ed6b70
+{
+    uint8_t unk000[0x98];
+    void* boundObject98;
+    void* boundObjectA0;
+    uint8_t unkA8[0x130 - 0xA8];
+    float unk130;
+    float unk134;
+    uint8_t unk138[0x2A4 - 0x138];
+    uint8_t flag2A4;
+};
+
+bool hkbExtrapolatingTransitionEffect_isDone(Effect_141ed6b70* effect)
+{
+    if (effect->unk134 <= 0.0f)
+        goto LABEL_FALSE;
+    if (effect->boundObject98 != effect->boundObjectA0)
+    {
+        if (!(effect->unk130 <= 0.0f))
+            goto LABEL_FALSE;
+        if (effect->flag2A4 != 0)
+            goto LABEL_FALSE;
+    }
+    return true;
+
+LABEL_FALSE:
+    return false;
+}
+}   // namespace f4m_141ed6b70
+
+// @f4 0x141ed6cb0
+// hkbExtrapolatingTransitionEffect::getFromGeneratorSyncInfo   hkbextrapolatingtransitioneffect.cpp:314
+namespace f4m_141ed6cc0 {
+// src: PC_PDB_2019 0x141ed6cc0
+
+namespace hkString {
+void memCpy(void* dst, const void* value, int count);
+}
+
+struct hkbGeneratorSyncInfo {
+    char m_storage[168];
+};
+
+class hkbNode;
+
+class hkbBehaviorGraph {
+public:
+    hkbNode* getNodeClone(hkbNode* node) const;
+};
+
+class hkbNode {
+    char m_pad[0x43];
+public:
+    char m_tag;
+    char m_pad2[0x34];
+    hkbGeneratorSyncInfo* m_syncInfo;
+};
+
+class hkbExtrapolatingTransitionEffect {
+    char m_padBeforeFromGenerator[0x98 - 8];
+    hkbNode* m_fromGenerator;
+    char m_padBeforeSyncInfo[0x140 - 0xa0];
+    hkbGeneratorSyncInfo m_fromGeneratorSyncInfo;
+    char m_padBeforeActive[0x2a4 - 0x1e8];
+    char m_isFromGeneratorActive;
+    char m_padAfterActive[688 - 0x2a5];
+protected:
+    virtual hkbGeneratorSyncInfo const& getFromGeneratorSyncInfo(hkbBehaviorGraph& behaviorGraph);
+};
+
+// src: PC_PDB_2019 0x141ed6cc0
+hkbGeneratorSyncInfo const& hkbExtrapolatingTransitionEffect::getFromGeneratorSyncInfo(hkbBehaviorGraph& behaviorGraph)
+{
+    if (m_isFromGeneratorActive != 0) {
+        hkbNode* node = m_fromGenerator;
+        unsigned char tag = static_cast<unsigned char>(node->m_tag - '0');
+        hkbGeneratorSyncInfo* syncInfo;
+        if (tag <= 15)
+            syncInfo = node->m_syncInfo;
+        else
+            syncInfo = behaviorGraph.getNodeClone(node)->m_syncInfo;
+
+        typedef void (*MemSetFn)(void*, const void*, int);
+        ((MemSetFn)&hkString::memCpy)(&m_fromGeneratorSyncInfo, syncInfo, sizeof(m_fromGeneratorSyncInfo));
+    }
+    return m_fromGeneratorSyncInfo;
+}
+}   // namespace f4m_141ed6cc0
+
+// @f4 0x141ed6d20
+// hkbExtrapolatingTransitionEffect::getTransitionDuration   hkbextrapolatingtransitioneffect.cpp:325
+namespace f4m_141ed6d30 {
+struct Object;
+
+struct Object
+{
+    uint8_t pad0[0xa8];
+    float ma8; // +0xa8
+    uint8_t padac[0x1f4];
+    float m2a0; // +0x2a0
+    unsigned char m2a4; // +0x2a4
+};
+
+
+float hkbExtrapolatingTransitionEffect_getTransitionDuration(Object* apArg1)
+{
+    if (apArg1->m2a4 != 0)
+    {
+        return apArg1->ma8;
+    }
+    return apArg1->m2a0;
+}
+}   // namespace f4m_141ed6d30
+
+// @f4 0x141ed6d40
+// hkQsTransformf::hkQsTransformf   hkqstransformf.inl:73
+namespace f4m_141ed6d50 {
+// src: PC_PDB_2019 0x141ed6d50 (class layout from the same build; stand-in types are named after the
+// field types, their members after offsets)
+
+struct hkVector4f
+{
+    hkVector4f() : unk00(_mm_setzero_ps()) {}
+
+    __m128 unk00;   // 00
+};
+
+struct hkQuaternionf
+{
+    hkQuaternionf() : unk00(_mm_setzero_ps()) {}
+
+    __m128 unk00;   // 00
+};
+
+struct hkVector4f_20
+{
+    hkVector4f_20() : unk00(_mm_setzero_ps()) {}
+
+    __m128 unk00;   // 00
+};
+
+class hkQsTransformf
+{
+public:
+    enum ZeroInitializer {};
+    hkQsTransformf(hkQsTransformf::ZeroInitializer);
+
+    hkVector4f m_translation;   // 00 hkVector4f
+    hkQuaternionf m_rotation;   // 10 hkQuaternionf
+    hkVector4f_20 m_scale;   // 20 hkVector4f
+};
+
+hkQsTransformf::hkQsTransformf(hkQsTransformf::ZeroInitializer __formal)
+    : m_translation(), m_rotation(), m_scale()
+{
+}
+}   // namespace f4m_141ed6d50
+
+// @f4 0x141ed6d60
+// hkbExtrapolatingTransitionEffect::operator new   hkbextrapolatingtransitioneffect.h:29
+namespace f4m_141ed6d70 {
+// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+
+typedef unsigned int uint32_t;
+
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
+
+extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
+
+class Handler
+{
+public:
+    virtual void FirstFunction();  // slot 0, not used here
+    virtual void Handle(uint32_t value);
+};
+
+struct ThreadData
+{
+    unsigned char unknown000[0x58];
+    Handler* handler;
+};
+
+void hkbExtrapolatingTransitionEffect_op_new(unsigned long long value)
+{
+    ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+    data->handler->Handle(static_cast<uint32_t>(value));
+}
+}   // namespace f4m_141ed6d70

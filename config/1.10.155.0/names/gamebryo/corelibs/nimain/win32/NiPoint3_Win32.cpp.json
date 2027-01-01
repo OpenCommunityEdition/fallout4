@@ -1,0 +1,15 @@
+{
+"1": {
+"?NiFree@f4m_141bc5550@@YAXPEAX@Z": "?_NiFree@@YAXPEAX@Z",
+"?NiPoint3_InitSqrtTable@f4m_141bc5530@@YAPEAXXZ": "?InitSqrtTable@NiPoint3@@KAPEAIXZ",
+"?NiPoint3_SDMInit@f4m_141bc5530@@YAXXZ": "?_SDMInit@NiPoint3@@SAXXZ",
+"?NiPoint3_SDMShutdown@f4m_141bc5550@@YAXXZ": "?_SDMShutdown@NiPoint3@@SAXXZ",
+"?NiPoint3_WeightedPointsPlusWeightedPoints@f4m_141bc5c60@@YAXPEAUBlendPoint@1@MPEBU21@I@Z": "?WeightedPointsPlusWeightedPoints@NiPoint3@@SAXPEAV1@MPEBV1@I@Z",
+"?NiPoint3_ms_pSqrtTable@f4m_141bc5530@@3PEAXEA": "?ms_pSqrtTable@NiPoint3@@1PEAIEA",
+"?NiPoint3_ms_pSqrtTable@f4m_141bc5550@@3PEAXEA": "?ms_pSqrtTable@NiPoint3@@1PEAIEA",
+"?NiPoint3_ms_pSqrtTable@f4m_141bc5580@@3PEBIEB": "?ms_pSqrtTable@NiPoint3@@1PEAIEA",
+"?NormalizeMeshNormals@f4m_141bc5580@@YAXPEAUMeshNormal@1@II@Z": "?UnitizeVectors@NiPoint3@@SAXPEAV1@II@Z",
+"?PointsEqualFloatTimesPoints@NiPoint3@f4m_141bc5950@@SAXPEIAV12@MPEIBV12@I@Z": "?PointsEqualFloatTimesPoints@NiPoint3@@SAXPEIAV1@MPEIBV1@I@Z",
+"?PointsPlusEqualFloatTimesPoints@NiPoint3@f4m_141bc5ab0@@SAXPEAV12@MPEBV12@I@Z": "?PointsPlusEqualFloatTimesPoints@NiPoint3@@SAXPEAV1@MPEBV1@I@Z"
+}
+}

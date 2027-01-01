@@ -1,0 +1,14 @@
+{
+"1": {
+"?DAT_143828470@f4m_1418ea9b0@@3T__m128@@A": "?g_vectorfConstants@@3QBT__m128@@B+0x20",
+"?clearNmp@hknpQueryAabbNmpUtil@f4m_1418eaac0@@KAXPEAVhkAabb@2@@Z": "?clearNmp@hknpQueryAabbNmpUtil@@KAXPEAVhkAabb@@@Z",
+"?hkBlockStreamBase_Writer_allocateAndAccessNewBlock@f4m_1418ea9b0@@YAPEAXPEAUBufferManager_1418ea9b0@1@@Z": "?allocateAndAccessNewBlock@Writer@hkBlockStreamBase@@IEAAPEAXXZ",
+"?hknpCompositeCollisionCache_resetNmpState@f4m_1418eab00@@YAXPEAUObject@1@@Z": "?resetNmpState@hknpCompositeCollisionCache@@QEAAXXZ",
+"?hknpConvexCompositeCollisionCache_construct@f4m_1418ea9b0@@YAXPEAUOwner_1418ea9b0@1@PEAUSubject_1418ea9b0@1@1PEAUBufferManager_1418ea9b0@1@@Z": "?construct@hknpConvexCompositeCollisionCache@@SAXAEBVhknpWorld@@AEBVhknpBody@@1PEAVhknpCollisionCacheWriter@@@Z",
+"?hknpConvexCompositeCollisionCache_init@f4m_1418eaac0@@YAXPEAUObject@1@@Z": "?init@hknpConvexCompositeCollisionCache@@QEAAXXZ",
+"?hknpQueryAabbNmpUtil_clearNmp@f4m_1418ea9b0@@YAXPEAX@Z": "?clearNmp@hknpQueryAabbNmpUtil@@KAXPEAVhkAabb@@@Z",
+"?hknpQueryAabbNmpUtil_clearNmp@f4m_1418eab00@@YAXPEAX@Z": "?clearNmp@hknpQueryAabbNmpUtil@@KAXPEAVhkAabb@@@Z",
+"?hknpThreadSafetyCheck_acquireReadAccess@f4m_1418ea9b0@@YAXPEAX@Z": "?acquireReadAccess@hknpThreadSafetyCheck@@QEAAXXZ",
+"?hknpThreadSafetyCheck_releaseReadAccess@f4m_1418ea9b0@@YAXPEAX@Z": "?releaseReadAccess@hknpThreadSafetyCheck@@QEAAXXZ"
+}
+}

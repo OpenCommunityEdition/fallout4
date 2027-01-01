@@ -1,0 +1,84 @@
+#include "f4_common.h"
+#include <new>
+#include "BSTArray.h"
+#include <memory>
+#include <intrin.h>
+
+// @f4 0x141263480
+// TMenuFactory<ConsoleNativeUIMenu,&g_pConsoleNativeUIMenuNameA>::CreateMenu   tmenufactory.h:49
+namespace f4m_141263490 {
+extern __declspec(thread) uint32_t etMemContextS;
+
+struct ScopedMemoryContext_141263490
+{
+    explicit ScopedMemoryContext_141263490(uint32_t context) throw() : saved(etMemContextS) { etMemContextS = context; }
+    ~ScopedMemoryContext_141263490() throw() { etMemContextS = saved; }
+    uint32_t saved;
+};
+
+class Allocator_141263490
+{
+public:
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
+    virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();
+    virtual void* Allocate(size_t size, uint32_t alignment) throw();
+};
+extern Allocator_141263490* Scaleform_Memory_pGlobalHeap;
+
+class __declspec(novtable) SWFToCodeFunctionHandler
+{
+public:
+    virtual void Dummy0();
+    uint64_t field08;
+};
+
+class __declspec(novtable) BSInputEventUser
+{
+public:
+    virtual void Dummy1();
+    uint64_t field18;
+};
+
+class IMenu : public SWFToCodeFunctionHandler, public BSInputEventUser
+{
+public:
+    uint8_t pad20[0x58 - 0x20];
+    uint32_t menuFlags;             // 0x58
+    uint8_t pad5c[0xe0 - 0x5c];
+};
+
+class GameMenuBase_FUN_140b324e0 : public IMenu
+{
+public:
+    GameMenuBase_FUN_140b324e0() throw();
+};
+
+class ConsoleNativeUIMenu : public GameMenuBase_FUN_140b324e0
+{
+public:
+    ConsoleNativeUIMenu() throw() : bFlag(false) { menuFlags |= 1; }
+    static void* operator new(size_t size) throw() { return Scaleform_Memory_pGlobalHeap->Allocate(size, 0); }
+    virtual void Dummy2();
+
+    bool bFlag;                     // 0xe0
+};
+
+struct UIMessage;
+extern char* g_pConsoleNativeUIMenuNameA;
+
+template <class T, char** Name>
+struct TMenuFactory
+{
+    static IMenu* CreateMenu(const UIMessage& arMessage);
+};
+
+// src: PC_PDB_2019 0x141263490
+template <class T, char** Name>
+IMenu* TMenuFactory<T, Name>::CreateMenu(const UIMessage& arMessage)
+{
+    ScopedMemoryContext_141263490 scope(0x42);
+    return new T();
+}
+
+template struct TMenuFactory<ConsoleNativeUIMenu, &g_pConsoleNativeUIMenuNameA>;
+}   // namespace f4m_141263490

@@ -1,0 +1,59 @@
+{
+"1": {
+"??0?$hkLocalBuffer@VhkBool@f4m_1418a8f60@@@f4m_1418a8f60@@QEAA@HPEBD@Z": "??0?$hkLocalBuffer@VhkBool@@@@QEAA@HPEBD@Z",
+"?FUN@f4m_1418a8360@@YAXPEAX00HM@Z": "?getApproxCurrentPoseWorldSpace@hkbRagdollUtils@@SAXPEAVhkbPhysicsInterface@@PEAVhkbRagdollInterface@@PEAVhkQsTransformf@@HM@Z",
+"?accumulateRagdollBoneCenterOfMassFromModelPose@hkbRagdollUtils@f4m_1418a87f0@@SAXHAEAVhkbPhysicsInterface@2@AEBVhkbRagdollInterface@2@PEBVhkQsTransformf@2@AEBV52@AEAVhkVector4f@2@AEAM@Z": "?accumulateRagdollBoneCenterOfMassFromModelPose@hkbRagdollUtils@@SAXHAEAVhkbPhysicsInterface@@AEBVhkbRagdollInterface@@PEBVhkQsTransformf@@AEBV4@AEAVhkVector4f@@AEAM@Z",
+"?addCharacterPropertyToRagdollRigidBodies@hkbRagdollUtils@f4m_1418a7160@@SAXPEAVhkbPhysicsInterface@2@PEAVhkbCharacter@2@GPEAHH@Z": "?addCharacterPropertyToRagdollRigidBodies@hkbRagdollUtils@@SAXPEAVhkbPhysicsInterface@@PEAVhkbCharacter@@GPEAHH@Z",
+"?allocateFromNewSlab@hkLifoAllocator@f4m_1418a8f60@@IEAAPEAXH@Z": "?allocateFromNewSlab@hkLifoAllocator@@IEAAPEAXH@Z",
+"?computeRagdollBoneCenterOfMassFromModelPose@hkbRagdollUtils@f4m_1418a8460@@SAXHPEAVhkbPhysicsInterface@2@PEBVhkbRagdollInterface@2@PEBVhkQsTransformf@2@AEBV52@AEAVhkVector4f@2@@Z": "?computeRagdollBoneCenterOfMassFromModelPose@hkbRagdollUtils@@SAXHPEAVhkbPhysicsInterface@@PEBVhkbRagdollInterface@@PEBVhkQsTransformf@@AEBV4@AEAVhkVector4f@@@Z",
+"?getApproxCurrentPoseWorldSpaceInternal@hkbRagdollUtils@f4m_1418a8d30@@KAXPEAVhkbPhysicsInterface@2@PEAVhkbRagdollInterface@2@HAEAVhkQsTransformf@@M@Z": "?getApproxCurrentPoseWorldSpaceInternal@hkbRagdollUtils@@KAXPEAVhkbPhysicsInterface@@PEAVhkbRagdollInterface@@HAEAVhkQsTransformf@@M@Z",
+"?getModelSpaceScale@hkaSkeletonUtils@f4m_1418a8d30@@SAXAEBVhkaSkeleton@2@PEBVhkQsTransformf@@HAEAVhkVector4f@@@Z": "?getModelSpaceScale@hkaSkeletonUtils@@SAXAEBVhkaSkeleton@@PEBVhkQsTransformf@@HAEAVhkVector4f@@@Z",
+"?getRagdollRigidBodySpeedSum@hkbRagdollUtils@f4m_1418a8a60@@SAMPEAVhkbPhysicsInterface@2@PEBVhkbRagdollInterface@2@@Z": "?getRagdollRigidBodySpeedSum@hkbRagdollUtils@@SAMPEAVhkbPhysicsInterface@@PEBVhkbRagdollInterface@@@Z",
+"?getRigidBodiesInRagdoll@hkbRagdollUtils@f4m_1418a7d00@@SAXPEAVhkbPhysicsInterface@2@PEBVhkbRagdollInterface@2@IAEAV?$hkArray@PEAVhkReferencedObject@f4m_1418a7d00@@UhkContainerHeapAllocator@@@@_N@Z": "?getRigidBodiesInRagdoll@hkbRagdollUtils@@SAXPEAVhkbPhysicsInterface@@PEBVhkbRagdollInterface@@IAEAV?$hkArray@PEAVhkReferencedObject@@UhkContainerHeapAllocator@@@@_N@Z",
+"?hkLifoAllocator_allocateFromNewSlab@f4m_1418a8c10@@YAPEAXPEAUhkLifoAllocator_1418a8c10@1@H@Z": "?allocateFromNewSlab@hkLifoAllocator@@IEAAPEAXH@Z",
+"?hkLifoAllocator_slowBlockFree@f4m_1418a8c10@@YAXPEAUhkLifoAllocator_1418a8c10@1@PEAXH@Z": "?slowBlockFree@hkLifoAllocator@@IEAAXPEAXH@Z",
+"?hkLifoAllocator_slowBlockFree@f4m_1418a8fe0@@YAXPEAVhkLifoAllocator@1@PEAXI@Z": "?slowBlockFree@hkLifoAllocator@@IEAAXPEAXH@Z",
+"?hkMemoryRouter_s_memoryRouter@f4m_1418a8c10@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
+"?hkMemoryRouter_s_memoryRouter@f4m_1418a8f60@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
+"?hkMemoryRouter_s_memoryRouter@f4m_1418a8fe0@@3IA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
+"?hkaSkeletonMapper_mapPose@f4m_1418a8c10@@YAXPEBUhkaSkeletonMapper_x@1@PEBUhkQsTransformf_x@1@1PEAU31@H@Z": "?mapPose@hkaSkeletonMapper@@QEBAXPEBVhkQsTransformf@@0PEAV2@W4ConstraintSource@1@@Z",
+"?hkaSkeletonUtils_transformLocalPoseToModelPose@f4m_1418a8c10@@YAXHPEBFPEBUhkQsTransformf_x@1@PEAU21@@Z": "?transformLocalPoseToModelPose@hkaSkeletonUtils@@SAXHPEBFPEIBVhkQsTransformf@@PEIAV2@@Z",
+"?hkbRagdollUtils_driveControllerToPose@f4m_1418a83f0@@YAXPEAUSource_1418a83f0@1@PEAX1PEAUContext_1418a83f0@1@E_K3M333PEAPEAUTarget_1418a83f0@1@@Z": "?driveControllerToPose@hkbRagdollUtils@@SAXPEAVhkbPhysicsInterface@@AEAUhkbRagdollControllerSetup@@AEAUhkbRagdollControllerInstanceSetup@@AEAUhkbRagdollControllerData@@VhkBool@@PEAMHMPEBVhkQsTransformf@@HAEBV7@AEAPEAVhkbRagdollController@@@Z",
+"?hkbRagdollUtils_getApproxCurrentPoseWorldSpaceInternal@f4m_1418a8360@@YAXPEAX0H0M@Z": "?getApproxCurrentPoseWorldSpaceInternal@hkbRagdollUtils@@KAXPEAVhkbPhysicsInterface@@PEAVhkbRagdollInterface@@HAEAVhkQsTransformf@@M@Z",
+"?hkbRagdollUtils_mapAnimationPoseLocalToRagdollPoseModel@f4m_1418a8c10@@YAXPEBUhkQsTransformf_x@1@PEBUhkaSkeletonMapper_x@1@PEAU21@@Z": "?mapAnimationPoseLocalToRagdollPoseModel@hkbRagdollUtils@@SAXPEBVhkQsTransformf@@PEBVhkaSkeletonMapper@@PEAV2@@Z",
+"?imp_TlsGetValue@f4m_1418a8f60@@3P6APEAXK@ZEA": "__imp_TlsGetValue",
+"?setPoseAndVelocitiesModelSpace@hkbRagdollUtils@f4m_1418a7e00@@SAXPEAVhkbPhysicsInterface@2@PEAVhkbRagdollInterface@2@PEBVhkQsTransformf@@HAEBV5@2H3M@Z": "?setPoseAndVelocitiesModelSpace@hkbRagdollUtils@@SAXPEAVhkbPhysicsInterface@@PEAVhkbRagdollInterface@@PEBVhkQsTransformf@@HAEBV4@2H3M@Z",
+"?setRigidBodyProperty@hkbPhysicsInterface@f4m_1418a9130@@QEBAXPEAVhkReferencedObject@2@GThkSimplePropertyValue@2@@Z": "?setRigidBodyProperty@hkbPhysicsInterface@@QEBAXPEAVhkReferencedObject@@GUhkSimplePropertyValue@@@Z",
+"?setTransformedPos@hkVector4f@f4m_1418a8460@@QEAAXAEBVhkQsTransformf@2@AEBV12@@Z": "?setTransformedPos@hkVector4f@@QEAAXAEBVhkQsTransformf@@AEBV1@@Z",
+"?setTransformedPos@hkVector4f@f4m_1418a87f0@@QEAAXAEBVhkQsTransformf@2@AEBV12@@Z": "?setTransformedPos@hkVector4f@@QEAAXAEBVhkQsTransformf@@AEBV1@@Z",
+"hkLocalBuffer_dtor": "??1?$hkLocalBuffer@VhkBool@@@@QEAA@XZ"
+},
+"2": {
+"?accumulateRagdollBoneCenterOfMassFromModelPose@hkbRagdollUtils@f4m_1418a8510@@SAXHAEAVhkbPhysicsInterface@2@AEBVhkbRagdollInterface@2@PEBVhkQsTransformf@@AEBV5@AEAVhkVector4f@@AEAM@Z": "?accumulateRagdollBoneCenterOfMassFromModelPose@hkbRagdollUtils@@SAXHAEAVhkbPhysicsInterface@@AEBVhkbRagdollInterface@@PEBVhkQsTransformf@@AEBV4@AEAVhkVector4f@@AEAM@Z",
+"?computeRagdollBalancedCom@hkbRagdollUtils@f4m_1418a88f0@@SAXPEAVhkbPhysicsInterface@2@PEBVhkbRagdollInterface@2@PEBUhkQsTransformf@2@AEBU52@HHMAEAUhkVector4f@2@@Z": "?computeRagdollBalancedCom@hkbRagdollUtils@@SAXPEAVhkbPhysicsInterface@@PEBVhkbRagdollInterface@@PEBVhkQsTransformf@@AEBV4@HHMAEAVhkVector4f@@@Z",
+"?computeRagdollCenterOfMassFromModelPose@hkbRagdollUtils@f4m_1418a8510@@SAMPEAVhkbPhysicsInterface@2@PEBVhkbRagdollInterface@2@PEBVhkQsTransformf@@AEBV5@AEAVhkVector4f@@@Z": "?computeRagdollCenterOfMassFromModelPose@hkbRagdollUtils@@SAMPEAVhkbPhysicsInterface@@PEBVhkbRagdollInterface@@PEBVhkQsTransformf@@AEBV4@AEAVhkVector4f@@@Z",
+"?scaleCharacter@hkbRagdollUtils@f4m_1418a7250@@SAXAEAVhkbCharacterSetup@2@PEAVhkbRagdollInterface@2@PEAVhkaSkeleton@2@MM@Z": "?scaleCharacter@hkbRagdollUtils@@SAXAEAVhkbCharacterSetup@@PEAVhkbRagdollInterface@@PEAVhkaSkeleton@@MM@Z",
+"?scaleMapping@hkaSkeletonMapperUtils@f4m_1418a7250@@SAXAEAVhkaSkeletonMapper@2@M@Z": "?scaleMapping@hkaSkeletonMapperUtils@@SAXAEAVhkaSkeletonMapper@@M@Z",
+"?scaleTranslations@hkaSampleAndCombineUtils@f4m_1418a7250@@SAXMPEAVhkQsTransformf@2@H@Z": "?scaleTranslations@hkaSampleAndCombineUtils@@SAXMPEAVhkQsTransformf@@H@Z",
+"hkVector4f_setTransformedPos": "?setTransformedPos@hkVector4f@@QEAAXAEBVhkQsTransformf@@AEBV1@@Z",
+"hkbRagdollUtils_computeRagdollBoneCenterOfMassFromModelPose": "?computeRagdollBoneCenterOfMassFromModelPose@hkbRagdollUtils@@SAXHPEAVhkbPhysicsInterface@@PEBVhkbRagdollInterface@@PEBVhkQsTransformf@@AEBV4@AEAVhkVector4f@@@Z"
+},
+"3": {
+"??0hkStringPtr@f4m_1418a7320@@QEAA@AEBV01@@Z": "??0hkStringPtr@@QEAA@AEBV0@@Z",
+"??0hkStringPtr@f4m_1418a7320@@QEAA@XZ": "??0hkStringPtr@@QEAA@XZ",
+"??1hkStringPtr@f4m_1418a7320@@QEAA@XZ": "??1hkStringPtr@@QEAA@XZ",
+"??4LocalFrameOnBone@hkaSkeleton@f4m_1418a7320@@QEAAAEAU012@AEBU012@@Z": "??4LocalFrameOnBone@hkaSkeleton@@QEAAAEAU01@AEBU01@@Z",
+"??4hkStringPtr@f4m_1418a7320@@QEAAAEAV01@AEBV01@@Z": "??4hkStringPtr@@QEAAAEAV0@AEBV0@@Z",
+"??_7hkaSkeleton@f4m_1418a7320@@6B@": "??_7hkaSkeleton@@6B@",
+"?_reserve@hkArrayUtil@f4m_1418a7320@@SA?AUhkResult@2@AEAVhkMemoryAllocator@2@PEAXHH@Z": "?_reserve@hkArrayUtil@@SA?AUhkResult@@AEAVhkMemoryAllocator@@PEAXHH@Z",
+"?hkContainerHeapAllocator_s_alloc@f4m_1418a7320@@3UAllocator@hkContainerHeapAllocator@1@A": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
+"?hkMemoryRouter_s_memoryRouter@f4m_1418a7320@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
+"?setAnimationSkeletonClone@hkbRagdollUtils@f4m_1418a7320@@SAXPEAVhkbCharacter@2@PEBVhkaSkeleton@2@@Z": "?setAnimationSkeletonClone@hkbRagdollUtils@@SAXPEAVhkbCharacter@@PEBVhkaSkeleton@@@Z",
+"?setUnscaledSkeleton@hkbCharacterSetup@f4m_1418a7320@@QEAAXPEBVhkaSkeleton@2@@Z": "?setUnscaledSkeleton@hkbCharacterSetup@@QEAAXPEBVhkaSkeleton@@@Z"
+},
+"4": {
+"?accumulateRagdollBoneCenterOfMassFromModelPose@hkbRagdollUtils@f4m_1418a8610@@SAXHAEAVhkbPhysicsInterface@2@AEBVhkbRagdollInterface@2@PEBVhkQsTransformf@@AEBV5@AEAVhkVector4f@@AEAM@Z": "?accumulateRagdollBoneCenterOfMassFromModelPose@hkbRagdollUtils@@SAXHAEAVhkbPhysicsInterface@@AEBVhkbRagdollInterface@@PEBVhkQsTransformf@@AEBV4@AEAVhkVector4f@@AEAM@Z",
+"?computeRagdollSubtreeCenterOfMassFromModelPose@hkbRagdollUtils@f4m_1418a8610@@SAMHPEAVhkbPhysicsInterface@2@PEBVhkbRagdollInterface@2@PEBVhkQsTransformf@@AEBV5@AEAVhkVector4f@@@Z": "?computeRagdollSubtreeCenterOfMassFromModelPose@hkbRagdollUtils@@SAMHPEAVhkbPhysicsInterface@@PEBVhkbRagdollInterface@@PEBVhkQsTransformf@@AEBV4@AEAVhkVector4f@@@Z",
+"DAT_142c48d60": "__real@3f800000"
+}
+}

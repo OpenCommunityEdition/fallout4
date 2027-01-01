@@ -1,0 +1,157 @@
+// @f4 0x1425f4cc0
+// ?LoadSecurity@Network@bnet@@AEAA?AV?$shared_ptr@PEAUHINSTANCE__@@@std@@XZ
+#include "f4_common.h"
+#include <intrin.h>
+#include <new>
+#include <memory>
+#include <utility>
+#include <windows.h>
+#define SECURITY_WIN32
+#include <sspi.h>
+
+size_t impl_StringUtil_CodePointLength(const char* text);
+void impl_FixedVector_push_back(void* log, void* error);
+void impl_Mutex_lock(void* mutex);
+void impl_Mutex_unlock(void* mutex);
+
+extern void* (*impl_Memory_s_allocator)(size_t size);
+extern char DAT_14304cdd8[];
+
+namespace bnet { namespace _impl {
+
+template <class T>
+class StdAllocator {
+public:
+    typedef T value_type;
+    typedef T* pointer;
+    typedef size_t size_type;
+    template <class U> struct rebind { typedef StdAllocator<U> other; };
+
+    template <class U> operator StdAllocator<U>() const { StdAllocator<U> other = {}; return other; }
+    T* allocate(size_t count);
+    void deallocate(T* block, size_t count);
+    template <class U> void destroy(U* object) { object->~U(); }
+    template <class U, class V> void construct(U* object, V&& value) { new (object) U(value); }
+    size_t max_size() const;
+};
+
+namespace _detail {
+
+template <class C, int N, int A, int B, class Alloc>
+class FixedString {
+public:
+    explicit FixedString(const C* text) : m_size(0)
+    {
+        m_buffer[0] = 0;
+        Append(text, impl_StringUtil_CodePointLength(text));
+    }
+
+private:
+    void Append(const C* text, size_t length);
+
+    C* m_data;
+    size_t m_size;
+    C m_buffer[N];
+};
+
+} // namespace _detail
+}} // namespace bnet::_impl
+
+typedef bnet::_impl::_detail::FixedString<char, 256, 0, 0, bnet::_impl::StdAllocator<char> > ErrorText;
+
+struct ErrorInfo {
+    uint64_t code;
+    ErrorText text;
+
+    ErrorInfo(uint64_t errorCode, const char* message) : code(errorCode), text(message) {}
+};
+
+struct MutexLock {
+    void* mutex;
+    explicit MutexLock(void* object) : mutex(object) { if (mutex) impl_Mutex_lock(mutex); }
+    ~MutexLock() { if (mutex) impl_Mutex_unlock(mutex); }
+};
+
+struct ModuleFree {
+    void operator()(HMODULE* module) const;
+};
+
+// A shared module handle: VS2012's std::shared_ptr<HMODULE> (a _Ptr_base that releases its reference when destroyed), with the
+// two _Resetp instances this unit calls under their addresses.
+class ModuleHandle : public std::_Ptr_base<HMODULE> {
+public:
+    explicit ModuleHandle(HMODULE* apModule) { std_shared_ptr_Resetp(apModule); }
+    ModuleHandle(HMODULE* apModule, ModuleFree akFree, bnet::_impl::StdAllocator<HMODULE> akAllocator) { FUN_1425ef600(apModule, akFree, akAllocator); }
+    ModuleHandle(ModuleHandle&& arOther) throw() : std::_Ptr_base<HMODULE>(std::move(arOther)) {}
+    ~ModuleHandle() throw() { this->_Decref(); }
+
+private:
+    void std_shared_ptr_Resetp(HMODULE* apModule);   // _Resetp
+    void FUN_1425ef600(HMODULE* apModule, ModuleFree akFree, bnet::_impl::StdAllocator<HMODULE> akAllocator);   // _Resetp with deleter and allocator
+};
+
+// Takes ownership of the module with a control block that holds the deleter and the allocator.
+void ModuleHandle::FUN_1425ef600(HMODULE* apModule, ModuleFree akFree, bnet::_impl::StdAllocator<HMODULE> akAllocator)
+{
+    typedef std::_Ref_count_del_alloc<HMODULE, ModuleFree, bnet::_impl::StdAllocator<HMODULE> > Refd;
+    bnet::_impl::StdAllocator<Refd> kAllocator = akAllocator;
+    try {
+        Refd* pRep = kAllocator.allocate(1);
+        ::new (pRep) Refd(apModule, akFree, kAllocator);
+        this->_Reset0(apModule, pRep);
+        std::_Enable_shared(apModule, pRep);
+    } catch (...) {
+        akFree(apModule);
+        throw;
+    }
+}
+
+struct SecurityContext {
+    uint8_t unk00[0x18];
+    uint8_t errorLog[0x368];
+    uint8_t errorMutex[0x1a4b0];
+    SecurityFunctionTableA functionTable;
+
+    ModuleHandle LoadSecurityModule();
+};
+
+// src: reasoned from the strings "Security.dll", "Secur32.dll not found" and "InitSecurityInterfaceA"
+ModuleHandle SecurityContext::LoadSecurityModule()
+{
+    HMODULE module = LoadLibraryA("Security.dll");
+    if (!module) {
+        ErrorInfo error(0x17000000000003, "Secur32.dll not found");
+        {
+            MutexLock lock(errorMutex);
+            impl_FixedVector_push_back(errorLog, &error);
+        }
+        return ModuleHandle(static_cast<HMODULE*>(0));
+    }
+
+    ModuleHandle handle(new (impl_Memory_s_allocator(sizeof(HMODULE))) HMODULE(module), ModuleFree(),
+                        bnet::_impl::StdAllocator<HMODULE>());
+
+    INIT_SECURITY_INTERFACE_A init =
+        reinterpret_cast<INIT_SECURITY_INTERFACE_A>(GetProcAddress(module, "InitSecurityInterfaceA"));
+    if (!init) {
+        ErrorInfo error(0x17000000000003, "Secur32.dll InitSecurityInterface not found");
+        {
+            MutexLock lock(errorMutex);
+            impl_FixedVector_push_back(errorLog, &error);
+        }
+        return ModuleHandle(static_cast<HMODULE*>(0));
+    }
+
+    PSecurityFunctionTableA table = init();
+    if (!table) {
+        ErrorInfo error(0x17000000000003, DAT_14304cdd8);
+        {
+            MutexLock lock(errorMutex);
+            impl_FixedVector_push_back(errorLog, &error);
+        }
+        return ModuleHandle(static_cast<HMODULE*>(0));
+    }
+
+    functionTable = *table;
+    return static_cast<ModuleHandle&&>(handle);
+}

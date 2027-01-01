@@ -1,0 +1,13 @@
+{
+"1": {
+"?set@hkDataArrayImpl@f4m_1419381b0@@QEAAXHAEBVhkDataObject_Value@2@@Z": "?set@hkDataArrayImpl@@QEAAXHAEBVhkDataObject_Value@@@Z",
+"__ImageBase": "_sub_140000000",
+"hkTypeManager_Type_getTupleSize": "?getTupleSize@Type@hkTypeManager@@QEBAHXZ"
+},
+"2": {
+"?assignValueImpl@hkDataObjectImpl@f4m_141938370@@SAXPEAV12@PEBU_hkDataObject_MemberHandle@2@AEBVhkDataObject_Value@2@@Z": "?assignValueImpl@hkDataObjectImpl@@SAXPEAV1@PEBU_hkDataObject_MemberHandle@@AEBVhkDataObject_Value@@@Z",
+"?getType@hkDataObject_Value@f4m_141938370@@QEBAPEAUType@hkTypeManager@2@XZ": "?getType@hkDataObject_Value@@QEBAPEAUType@hkTypeManager@@XZ",
+"?hkTypeManager_Type_getTupleSize@f4m_141938370@@YAHPEBUType@hkTypeManager@1@@Z": "?getTupleSize@Type@hkTypeManager@@QEBAHXZ",
+"__ImageBase": "_sub_140000000"
+}
+}

@@ -1,0 +1,26 @@
+{
+"1": {
+"?DAT_142dd1b70@f4m_142b09840@@3QBDB": "??_C@_0BG@JDFOJFNK@hkbnpPhysicsInterface?$AA@",
+"?DAT_142e81250@f4m_142b09840@@3QBDB": "??_C@_0BH@NAEBOGDC@?$CBhkbnpPhysicsInterface?$AA@",
+"?DAT_14656fd08@f4m_142b09840@@3_KA": "?hkbnpPhysicsInterfaceTypeInfo@@3VhkTypeInfo@@B+0x8",
+"?DAT_14656fd10@f4m_142b09840@@3_KA": "?hkbnpPhysicsInterfaceTypeInfo@@3VhkTypeInfo@@B+0x10",
+"?DAT_14656fd18@f4m_142b09840@@3_KA": "?hkbnpPhysicsInterfaceTypeInfo@@3VhkTypeInfo@@B+0x18",
+"?DAT_14656fd20@f4m_142b09840@@3_KA": "?hkbnpPhysicsInterfaceTypeInfo@@3VhkTypeInfo@@B+0x20",
+"?DAT_14656fd28@f4m_142b09840@@3_KA": "?hkbnpPhysicsInterfaceTypeInfo@@3VhkTypeInfo@@B+0x28",
+"?cleanupLoadedObjecthkbnpPhysicsInterface_f@f4m_141df3600@@YAXPEAUObject@1@@Z": "cleanupLoadedObjecthkbnpPhysicsInterface",
+"?cleanupLoadedObjecthkbnpPhysicsInterface_f@f4m_142b09840@@YAXXZ": "cleanupLoadedObjecthkbnpPhysicsInterface",
+"?finishLoadedObjecthkbnpPhysicsInterface_f@f4m_141df35e0@@YAXPEAX@Z": "finishLoadedObjecthkbnpPhysicsInterface",
+"?finishLoadedObjecthkbnpPhysicsInterface_f@f4m_142b09840@@YAXXZ": "finishLoadedObjecthkbnpPhysicsInterface",
+"?getVtablehkbnpPhysicsInterface_f@f4m_141df3610@@YAPEAXXZ": "getVtablehkbnpPhysicsInterface",
+"?getVtablehkbnpPhysicsInterface_f@f4m_142b09840@@YAPEAXXZ": "getVtablehkbnpPhysicsInterface",
+"?hkClass_ctor@f4m_142b097d0@@YAXPEAXPEBD0I_JH2H0I22HH@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
+"?hkbPhysicsInterfaceClass@f4m_142b097d0@@3PAEA": "?hkbPhysicsInterfaceClass@@3VhkClass@@B",
+"?hkbnpPhysicsInterfaceClass_f@f4m_142b097d0@@3PAEA": "?hkbnpPhysicsInterfaceClass@@3VhkClass@@B",
+"?hkbnpPhysicsInterfaceTypeInfo_f@f4m_142b09840@@3_KA": "?hkbnpPhysicsInterfaceTypeInfo@@3VhkTypeInfo@@B",
+"?hkbnpPhysicsInterface_Members@f4m_142b097d0@@3PAEA": "?Members@hkbnpPhysicsInterface@@2QBUhkInternalClassMember@@B",
+"?hkbnpPhysicsInterface_ctor@f4m_141df35e0@@YAXPEAX@Z": "??0hkbnpPhysicsInterface@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
+"?hkbnpPhysicsInterface_ctor@f4m_141df3610@@YAXPEAUResult@1@H@Z": "??0hkbnpPhysicsInterface@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
+"?init_hkbnpPhysicsInterfaceClass@f4m_142b097d0@@YAXXZ": "`dynamic initializer for 'hkbnpPhysicsInterfaceClass''",
+"?init_hkbnpPhysicsInterfaceTypeInfo@f4m_142b09840@@YAPEAXXZ": "`dynamic initializer for 'hkbnpPhysicsInterfaceTypeInfo''"
+}
+}

@@ -1,0 +1,63 @@
+{
+"1": {
+"?DAT_142ea1b10@f4m_141ffc3a0@@3T__m128i@@B": "__xmm@ffffffffffffffffffffffffffffffff",
+"?approxCompareFractions@hkcdPlanarGeometryPredicatesImpl@f4m_141ff7120@@YAIAEBVhkSimdDouble64@@00000AEAH@Z": "hkcdPlanarGeometryPredicatesImpl::approxCompareFractions",
+"?countLeadingZeros@?$hkSimdInt@$0CAA@@f4m_141ffa710@@QEBAHXZ": "?countLeadingZeros@?$hkSimdInt@$0CAA@@@QEBAHXZ",
+"?countLeadingZeros@?$hkSimdInt@$0IA@@f4m_141ffa710@@QEBAHXZ": "?countLeadingZeros@?$hkSimdInt@$0IA@@@QEBAHXZ",
+"?hkInt128Vector4_setUnsignedDiv@f4m_141ff86b0@@YAXPEAUObject3@1@PEAUObject2@1@PEAUObject@1@@Z": "??$setUnsignedDiv@$02@hkInt128Vector4@@QEAAXAEBV0@0@Z",
+"?hkSimdInt_increment@f4m_141ffc3a0@@YAXPEAUMatrix_141ffc3a0@1@@Z": "?increment@?$hkSimdInt@$0CAA@@@QEAAXXZ",
+"?hkSimdInt_setAdd@f4m_141ffc3a0@@YAXPEAX0PEAUMatrix_141ffc3a0@1@@Z": "?setAdd@?$hkSimdInt@$0CAA@@@QEAAXAEBV1@0@Z",
+"?hkSimdInt_setMul@f4m_141ffc3a0@@YAXPEAUMatrix_141ffc3a0@1@@Z": "?setMul@?$hkSimdInt@$0CAA@@@QEAAXAEBV?$hkSimdInt@$0BAA@@@0@Z",
+"?hkSimdInt_setUnsignedDiv@f4m_141ff86b0@@YAXPEAX00@Z": "?setUnsignedDiv@?$hkSimdInt@$0IA@@@QEAAXAEBV1@0@Z",
+"?hkSimdInt_subMul@f4m_141ffc3a0@@YAXPEAX@Z": "?subMul@?$hkSimdInt@$0CAA@@@QEAAXAEBV?$hkSimdInt@$0BAA@@@0@Z",
+"?hkcdPlanarGeometryPredicatesImpl_compareFinalFractions_exactWinding@f4m_141ff74a0@@YAHAEAY02$$CBUPlane@hkcdPlanarGeometryPrimitives@@00HH@Z": "hkcdPlanarGeometryPredicatesImpl::compareFinalFractions_exactWinding",
+"?hkcdPlanarGeometryPredicates_orientation@f4m_141ff3700@@YA?AW4Orientation@hkcdPlanarGeometryPredicates@@AEBUPlane@hkcdPlanarGeometryPrimitives@@000@Z": "?orientation@hkcdPlanarGeometryPredicates@@SA?AW4Orientation@1@AEBUPlane@hkcdPlanarGeometryPrimitives@@000@Z",
+"?less@hkInt128Vector4Target@f4m_141ff7f00@@QEBA?BUhkVector4fComparison@2@AEBUhkInt128Vector4@2@@Z": "??$less@$02@hkInt128Vector4@@QEBA?BVhkVector4fComparison@@AEBV0@@Z",
+"?setAdd@?$hkSimdInt@$0CAA@@f4m_141ffaad0@@QEAAXAEBV12@0@Z": "?setAdd@?$hkSimdInt@$0CAA@@@QEAAXAEBV1@0@Z",
+"?setSub@Simd@f4m_141ffb620@@QEAAXAEBU12@0@Z": "?setSub@?$hkSimdInt@$0CAA@@@QEAAXAEBV1@0@Z",
+"?setUnsignedAdd@?$hkSimdInt@$0CAA@@f4m_141ffaad0@@QEAAXAEBV?$hkSimdInt@$0BAA@@2@0@Z": "?setUnsignedAdd@?$hkSimdInt@$0CAA@@@QEAAXAEBV?$hkSimdInt@$0BAA@@@0@Z",
+"DAT_142ea1b10": "__xmm@ffffffffffffffffffffffffffffffff",
+"hkSimdInt_increment": "?increment@?$hkSimdInt@$0CAA@@@QEAAXXZ",
+"hkSimdInt_setAdd": "?setAdd@?$hkSimdInt@$0CAA@@@QEAAXAEBV1@0@Z",
+"hkSimdInt_setSub": "?setSub@?$hkSimdInt@$0IA@@@QEAAXAEBV1@0@Z",
+"hkVector4dComparison_maskToComparison_2": "hkVector4dComparison_maskToComparison",
+"hkVector4fComparison_maskToComparison_3": "hkVector4fComparison_maskToComparison"
+},
+"2": {
+"hkVector4fComparison_maskToComparison_3": "hkVector4fComparison_maskToComparison"
+},
+"3": {
+"?g_vectordConstants_f@@3QBUhkQuadDouble64@@B": "?g_vectordConstants@@3QBUhkQuadDouble64@@B",
+"hkVector4fComparison_maskToComparison_3": "hkVector4fComparison_maskToComparison"
+},
+"4": {
+"hkVector4dComparison_maskToComparison_2": "hkVector4dComparison_maskToComparison"
+},
+"5": {
+"hkVector4fComparison_maskToComparison_3": "hkVector4fComparison_maskToComparison"
+},
+"6": {
+"?g_intVectorConstants_f@@3QAY03$$CBIA": "?g_intVectorConstants@@3QAY03$$CBIA",
+"hkVector4fComparison_maskToComparison_3": "hkVector4fComparison_maskToComparison"
+},
+"7": {
+"?hkVector4Comparison_maskToLastIndex_f@@3QBEB": "?hkVector4Comparison_maskToLastIndex@@3QBEB",
+"DAT_142cfd800": "__xmm@00000001000000010000000100000001",
+"DAT_142db9708": "__real@c1e0000000000000",
+"DAT_142eabd40": "?two31@?1??setConvertF32toS32@hkIntVector@@QEAAXAEBVhkVector4d@@@Z@4QB_KB",
+"DAT_143828a30": "?g_vectordConstants@@3QBUhkQuadDouble64@@B+0x240",
+"hkVector4dComparison_maskToComparison_f": "hkVector4dComparison_maskToComparison"
+},
+"8": {
+"?estimateTriangleWinding@hkcdPlanarGeometryPredicates@@SA?AW4Winding@1@AEAY02$$CBUPlane@hkcdPlanarGeometryPrimitives@@00AEBU34@HHH@Z": "?estimateTriangleWinding@hkcdPlanarGeometryPredicates@@KA?AW4Winding@1@AEAY02$$CBUPlane@hkcdPlanarGeometryPrimitives@@00AEBU34@HHH@Z",
+"hkVector4dComparison_maskToComparison_f": "hkVector4dComparison_maskToComparison",
+"hkVector4fComparison_maskToComparison_3": "hkVector4fComparison_maskToComparison"
+},
+"9": {
+"?computeExactTriangleWinding@hkcdPlanarGeometryPredicates@@SA?AW4Winding@1@AEAY02$$CBUPlane@hkcdPlanarGeometryPrimitives@@00AEBU34@HHH@Z": "?computeExactTriangleWinding@hkcdPlanarGeometryPredicates@@KA?AW4Winding@1@AEAY02$$CBUPlane@hkcdPlanarGeometryPrimitives@@00AEBU34@HHH@Z",
+"hkVector4fComparison_maskToComparison_3": "hkVector4fComparison_maskToComparison"
+},
+"10": {
+"hkVector4fComparison_maskToComparison_3": "hkVector4fComparison_maskToComparison"
+}
+}

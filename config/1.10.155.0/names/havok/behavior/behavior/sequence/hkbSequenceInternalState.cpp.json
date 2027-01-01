@@ -1,0 +1,23 @@
+{
+"1": {
+"??1hkbSequenceInternalState@f4m_141a7abd0@@UEAA@XZ": "??1hkbSequenceInternalState@@UEAA@XZ",
+"??2hkbSequenceInternalState@f4m_141a7ab50@@SAPEAX_K@Z": "??2hkbSequenceInternalState@@SAPEAX_K@Z",
+"??_7hkbSequenceInternalState@f4m_141a7a3c0@@6B@": "??_7hkbSequenceInternalState@@6B@",
+"?createInternalState@hkbSequence@f4m_141a7a3c0@@UEAAPEAVhkReferencedObject@2@XZ": "?createInternalState@hkbSequence@@UEAAPEAVhkReferencedObject@@XZ",
+"?getInternalState@hkbSequence@f4m_141a7a450@@UEBAXAEAVhkReferencedObject@@@Z": "?getInternalState@hkbSequence@@UEBAXAEAVhkReferencedObject@@@Z",
+"?hkContainerHeapAllocator_s_alloc@f4m_141a7a710@@3_KA": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
+"?hkMemoryRouter_s_memoryRouter@f4m_141a7a3c0@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
+"?hkMemoryRouter_s_memoryRouter@f4m_141a7ab50@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
+"?hkMemoryRouter_s_memoryRouter@f4m_141a7ab80@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
+"?hkMemoryRouter_s_memoryRouter@f4m_141a7abd0@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
+"?hkbFootIkSceneModifier_scalar_deleting_destructor@hkbSequenceInternalState@f4m_141a7abd0@@QEAAPEAXI@Z": "??_EhkbSequenceInternalState@@UEAAPEAXI@Z",
+"?hkbSequenceInternalState_op_delete@f4m_141a7ab80@@YAXPEAUGameObject@1@_K@Z": "??3hkbSequenceInternalState@@SAXPEAX_K@Z",
+"?imp_TlsGetValue@f4m_141a7a3c0@@3P6APEAXK@ZEA": "__imp_TlsGetValue",
+"?setInternalState@hkbSequence@f4m_141a7a710@@UEAAXAEBVhkReferencedObject@@@Z": "?setInternalState@hkbSequence@@UEAAXAEBVhkReferencedObject@@@Z"
+},
+"2": {
+"??1hkbSequenceInternalState@f4m_141a7aa50@@UEAA@XZ": "??1hkbSequenceInternalState@@UEAA@XZ",
+"??_7hkBaseObject@f4m_141a7aa50@@6B@": "??_7hkBaseObject@@6B@",
+"?hkContainerHeapAllocator_s_alloc@f4m_141a7aa50@@3UAlloc@1@A": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A"
+}
+}

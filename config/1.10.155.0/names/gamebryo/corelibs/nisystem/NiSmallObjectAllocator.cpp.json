@@ -1,0 +1,29 @@
+{
+"1": {
+"??1NiFixedAllocator@f4m_141b415d0@@QEAA@XZ": "??1NiFixedAllocator@@QEAA@XZ",
+"?Allocate@NiFixedAllocator@f4m_141b41690@@QEAAPEAXXZ": "?Allocate@NiFixedAllocator@@QEAAPEAXXZ",
+"?Deallocate@NiSmallObjectAllocator@f4m_141b419a0@@QEAAXPEAX_K@Z": "?Deallocate@NiSmallObjectAllocator@@QEAAXPEAX_K@Z",
+"?DoDeallocate@NiFixedAllocator@f4m_141b419a0@@AEAAXPEAX@Z": "?DoDeallocate@NiFixedAllocator@@AEAAXPEAX@Z",
+"?NiExternalAlignedFree@f4m_141b41430@@YAXPEAX@Z": "?_NiExternalAlignedFree@@YAXPEAX@Z",
+"?NiExternalAlignedFree@f4m_141b415d0@@YAXPEAX@Z": "?_NiExternalAlignedFree@@YAXPEAX@Z",
+"?NiExternalAlignedMalloc@f4m_141b41200@@YAPEAX_KI@Z": "?_NiExternalAlignedMalloc@@YAPEAX_K0@Z",
+"?NiExternalAlignedMalloc@f4m_141b41690@@YAPEAX_K0@Z": "?_NiExternalAlignedMalloc@@YAPEAX_K0@Z",
+"?NiExternalFree@f4m_141b415d0@@YAXPEAX@Z": "?_NiExternalFree@@YAXPEAX@Z",
+"?NiExternalRealloc@f4m_141b41690@@YAPEAXPEAX_K@Z": "?_NiExternalRealloc@@YAPEAXPEAX_K@Z",
+"?NiFixedAllocator_Allocate@f4m_141b41980@@YAX_K0@Z": "?Allocate@NiFixedAllocator@@QEAAPEAXXZ",
+"?NiFixedAllocator_Chunk_Init@f4m_141b41200@@YAXPEAUIndexedBuffer_141b41200@1@_KE@Z": "?Init@Chunk@NiFixedAllocator@@QEAAX_KE@Z",
+"?NiFixedAllocator_DoDeallocate@Pool_141b41430@f4m_141b41430@@QEAAXPEAD@Z": "?DoDeallocate@NiFixedAllocator@@AEAAXPEAX@Z",
+"?NiSmallObjectAllocator_Allocate@f4m_141b41980@@YAX_K0@Z": "?Allocate@NiSmallObjectAllocator@@QEAAPEAX_K@Z",
+"?VicinityFind@NiFixedAllocator@f4m_141b414e0@@QEAAPEAUChunk@12@PEAX@Z": "?VicinityFind@NiFixedAllocator@@AEAAPEAUChunk@1@PEAX@Z",
+"?VicinityFind@NiFixedAllocator@f4m_141b419a0@@AEAAPEAUChunk@12@PEAX@Z": "?VicinityFind@NiFixedAllocator@@AEAAPEAUChunk@1@PEAX@Z",
+"NiExternalRealloc": "?_NiExternalRealloc@@YAPEAXPEAX_K@Z",
+"NiFixedAllocator_Deallocate": "?Deallocate@NiFixedAllocator@@QEAAXPEAX@Z",
+"NiFixedAllocator_DoDeallocate": "?DoDeallocate@NiFixedAllocator@@AEAAXPEAX@Z",
+"NiFixedAllocator_Push_Back": "?Push_Back@NiFixedAllocator@@AEAAXAEAUChunk@1@@Z",
+"NiFixedAllocator_Reserve": "?Reserve@NiFixedAllocator@@AEAAX_K@Z",
+"NiFixedAllocator_VicinityFind": "?VicinityFind@NiFixedAllocator@@AEAAPEAUChunk@1@PEAX@Z",
+"NiFixedAllocator_ctor": "??0NiFixedAllocator@@QEAA@XZ",
+"NiSmallObjectAllocator_ctor": "??0NiSmallObjectAllocator@@QEAA@_K@Z",
+"imp_InitializeCriticalSection": "__imp_InitializeCriticalSection"
+}
+}

@@ -1,0 +1,31 @@
+{
+"1": {
+"??1BSIAttenuationCharacteristics@BSISoundOutputModel@f4m_141aee0b0@@UEAA@XZ": "??1BSIAttenuationCharacteristics@BSISoundOutputModel@@UEAA@XZ",
+"??_7BSIAttenuationCharacteristics@BSISoundOutputModel@f4m_141aee0b0@@6B@": "??_7BSIAttenuationCharacteristics@BSISoundOutputModel@@6B@",
+"??_7BSISoundOutputModel@f4m_141aee090@@6B@": "??_7BSISoundOutputModel@@6B@",
+"?BSAudioUtil_AmplitudeToMillibels@f4m_141aedf70@@YAFM@Z": "?AmplitudeToMillibels@BSAudioUtil@@YAFM@Z",
+"?BSAudioUtil_AudioSliderToVolume@f4m_141aee030@@YAMM@Z": "?AudioSliderToVolume@BSAudioUtil@@YAMM@Z",
+"?BSAudioUtil_AudioVolumeToSlider@f4m_141aee060@@YAMM@Z": "?AudioVolumeToSlider@BSAudioUtil@@YAMM@Z",
+"?BSAudioUtil_ClampAttenDecibels@f4m_141aedf40@@YAGM@Z": "?ClampAttenDecibels@BSAudioUtil@@YAGM@Z",
+"?BSAudioUtil_ClampFadeTimeMS@f4m_141aedec0@@YAGI@Z": "?ClampFadeTimeMS@BSAudioUtil@@YAGI@Z",
+"?BSAudioUtil_ClampFadeTimeSeconds@f4m_141aedee0@@YAIM@Z": "?ClampFadeTimeSeconds@BSAudioUtil@@YAGM@Z",
+"?BSAudioUtil_DecibelsToAmplitudeRatio@f4m_141aedfd0@@YAMM@Z": "?DecibelsToAmplitudeRatio@BSAudioUtil@@YAMM@Z",
+"?BSAudioUtil_DecibelsToMillibels@f4m_141aedf20@@YAIM@Z": "?DecibelsToMillibels@BSAudioUtil@@YAGM@Z",
+"?BSAudioUtil_MillibelsToDecibels@f4m_141aedf00@@YAMPEBG@Z": "?MillibelsToDecibels@BSAudioUtil@@YAMAEBG@Z",
+"?BSAudioUtil_SecondsToMilliseconds@f4m_141aedea0@@YAHM@Z": "?SecondsToMilliseconds@BSAudioUtil@@YAIM@Z",
+"?BSClamp_f@f4m_141aee0c0@@YAXPEAFFF@Z": "??$BSClamp@F@@YAXAEAFFF@Z",
+"?BSISoundOutputModel_dtor@BSISoundOutputModel@f4m_141aee090@@QEAAXXZ": "??1BSISoundOutputModel@@UEAA@XZ",
+"?DAT_142c48d60@f4m_141aedf70@@3MA": "__real@3f800000",
+"?DAT_142c48d60@f4m_142aebae0@@3MA": "__real@3f800000",
+"?DAT_142c52e94@f4m_142aebae0@@3MA": "__real@41200000",
+"?DAT_142c89518@f4m_141aedf70@@3MA": "__real@3727c5ac",
+"?DAT_142d3e32c@f4m_141aedf70@@3MA": "__real@44fa0000",
+"?SliderTranslationLogInvC_f@f4m_141aee060@@3MA": "SliderTranslationLogInvC",
+"?SliderTranslationLogInvC_f@f4m_142aebae0@@3MA": "SliderTranslationLogInvC",
+"?fDecibelsPerMillibelC@f4m_141aedf00@@3MB": "fDecibelsPerMillibelC",
+"?init_SliderTranslationLogInvC@f4m_142aebae0@@YAXXZ": "`anonymous namespace'::`dynamic initializer for 'SliderTranslationLogInvC''"
+},
+"2": {
+"?BSAudioUtil_AmplitudeRatioToDecibels@f4m_141aedff0@@YAMM@Z": "?AmplitudeRatioToDecibels@BSAudioUtil@@YAMM@Z"
+}
+}

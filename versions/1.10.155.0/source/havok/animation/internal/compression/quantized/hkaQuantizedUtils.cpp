@@ -1,0 +1,76 @@
+#include "f4_common.h"
+#include <Windows.h>
+#include <windows.h>
+#include "hkPlanarPrelude.h"
+
+// @f4 0x14201a720
+// hkaCompression::sampleDynamicScalarsInternal   hkaquantizedutils.cpp:20
+namespace f4m_14201a730 {
+// Animation feature-enabled flag, set by hkaProcessFlyingColors (unnamed in the symbol map)
+extern hkBool HK_flyingcolors_animation;
+
+extern "C" void hkaCheckKeycode();
+extern "C" void hkaProcessFlyingColors(hkBool* pEnabled);
+
+class hkaCompression
+{
+public:
+	static void sampleDynamicScalarsInternal(float* poseOut, int numPoseOut, unsigned short const* elements, float const* minimums, float const* spans, unsigned short const* values, int n);
+};
+
+// src: PC_PDB_2019 0x14201a730
+void hkaCompression::sampleDynamicScalarsInternal(float* poseOut, int numPoseOut, unsigned short const* elements, float const* minimums, float const* spans, unsigned short const* values, int n)
+{
+	if (!HK_flyingcolors_animation)
+	{
+		hkaCheckKeycode();
+		hkaProcessFlyingColors(&HK_flyingcolors_animation);
+		if (!HK_flyingcolors_animation)
+		{
+			return;
+		}
+	}
+
+	// Four scalars at a time
+	int i = 0;
+	const int numBlocks = n & ~3;
+	for (; i < numBlocks; i += 4)
+	{
+		hkIntVector quantized;
+		quantized.load<2>(reinterpret_cast<const hkUint32*>(values + i));
+		quantized.setConvertLowerU16ToU32(quantized);
+
+		hkVector4f value;
+		quantized.convertS32ToF32(value);
+
+		hkVector4f span;
+		span.load<4>(spans + i);
+		hkVector4f minimum;
+		minimum.load<4>(minimums + i);
+
+		value.mul(span);
+		value.add(minimum);
+
+		value.getComponent<0>().store<1>(poseOut + elements[i]);
+		value.getComponent<1>().store<1>(poseOut + elements[i + 1]);
+		value.getComponent<2>().store<1>(poseOut + elements[i + 2]);
+		value.getComponent<3>().store<1>(poseOut + elements[i + 3]);
+	}
+
+	// Remaining scalars one by one
+	for (; i < n; i++)
+	{
+		hkSimdFloat32 value;
+		value.setFromUint16(values[i]);
+
+		hkSimdFloat32 span;
+		span.load<1>(spans + i);
+		hkSimdFloat32 minimum;
+		minimum.load<1>(minimums + i);
+
+		value.mul(span);
+		value.add(minimum);
+		value.store<1>(poseOut + elements[i]);
+	}
+}
+}   // namespace f4m_14201a730

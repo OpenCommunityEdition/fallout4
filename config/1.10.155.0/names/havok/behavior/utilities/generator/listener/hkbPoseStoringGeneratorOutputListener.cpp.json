@@ -1,0 +1,32 @@
+{
+"1": {
+"?clear@?$hkMapBase@_K_KU?$hkMapOperations@_K@f4m_141f52ed0@@@f4m_141f52ed0@@QEAAXXZ": "?clear@?$hkMapBase@_K_KU?$hkMapOperations@_K@@@@QEAAXXZ",
+"?handleOutput@hkbPoseStoringGeneratorOutputListener@f4m_141f52d60@@UEAAXAEBVhkbNode@2@AEBVhkbGeneratorOutput@2@@Z": "?handleOutput@hkbPoseStoringGeneratorOutputListener@@UEAAXAEBVhkbNode@@AEBVhkbGeneratorOutput@@@Z",
+"?hkContainerHeapAllocator_s_alloc@f4m_141f52d60@@3UAllocator@hkContainerHeapAllocator@@A": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
+"?hkContainerHeapAllocator_s_alloc@f4m_141f52ed0@@3VhkMemoryAllocator@1@A": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
+"?hkContainerHeapAllocator_s_alloc@f4m_141f53030@@3PAEA": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
+"?hkMapBase_clearAndDeallocate@f4m_141f53030@@YAX_K0@Z": "?clearAndDeallocate@?$hkMapBase@_K_KU?$hkMapOperations@_K@@@@QEAAXAEAVhkMemoryAllocator@@@Z",
+"?hkMapBase_dtor@f4m_141f53030@@YAX_K@Z": "??1?$hkMapBase@_K_KU?$hkMapOperations@_K@@@@QEAA@XZ",
+"?hkMemoryRouter_s_memoryRouter@f4m_141f52fe0@@3V?$hkThreadLocalData@PEAVhkMemoryRouter@f4m_141f52fe0@@@1@A": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
+"?hkMemoryRouter_s_memoryRouter@f4m_141f53030@@3IA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
+"?hkPointerMap_op_delete@f4m_141f52fe0@@YAXPEAX_K@Z": "??3?$hkPointerMap@PEBVhkbNode@@HUhkContainerHeapAllocator@@@@SAXPEAX_K@Z",
+"?hkPointerMap_scalar_deleting_destructor@f4m_141f53030@@YA_J_JI@Z": "??_G?$hkPointerMap@PEBVhkbNode@@HUhkContainerHeapAllocator@@@@QEAAPEAXI@Z",
+"?insert@?$hkMapBase@_K_KU?$hkMapOperations@_K@f4m_141f52ed0@@@f4m_141f52ed0@@QEAAIAEAVhkMemoryAllocator@2@_K1@Z": "?insert@?$hkMapBase@_K_KU?$hkMapOperations@_K@@@@QEAAIAEAVhkMemoryAllocator@@_K1@Z",
+"?recomputeNodeToIndexMap@hkbPoseStoringGeneratorOutputListener@f4m_141f52d60@@AEAAXXZ": "?recomputeNodeToIndexMap@hkbPoseStoringGeneratorOutputListener@@AEAAXXZ",
+"?recomputeNodeToIndexMap@hkbPoseStoringGeneratorOutputListener@f4m_141f52ed0@@QEAAXXZ": "?recomputeNodeToIndexMap@hkbPoseStoringGeneratorOutputListener@@AEAAXXZ",
+"?reserve@?$hkMapBase@_K_KU?$hkMapOperations@_K@f4m_141f52ed0@@@f4m_141f52ed0@@QEAAXAEAVhkMemoryAllocator@2@H@Z": "?reserve@?$hkMapBase@_K_KU?$hkMapOperations@_K@@@@QEAAXAEAVhkMemoryAllocator@@H@Z",
+"hkString_memCpy": "?memCpy@hkString@@YAXPEAXPEBXH@Z"
+},
+"2": {
+"??0hkbPoseStoringGeneratorOutputListener@f4m_141f52bb0@@QEAA@XZ": "??0hkbPoseStoringGeneratorOutputListener@@QEAA@XZ",
+"??1?$hkMapBase@_K_KU?$hkMapOperations@_K@f4m_141f52c40@@@f4m_141f52c40@@QEAA@XZ": "??1?$hkMapBase@_K_KU?$hkMapOperations@_K@@@@QEAA@XZ",
+"??1hkbPoseStoringGeneratorOutputListener@f4m_141f52c40@@UEAA@XZ": "??1hkbPoseStoringGeneratorOutputListener@@UEAA@XZ",
+"??_7hkBaseObject@f4m_141f52c40@@6B@": "??_7hkBaseObject@@6B@",
+"??_7hkbPoseStoringGeneratorOutputListener@f4m_141f52bb0@@6B@": "??_7hkbPoseStoringGeneratorOutputListener@@6B@",
+"??_7hkbPoseStoringGeneratorOutputListener@f4m_141f52c40@@6B@": "??_7hkbPoseStoringGeneratorOutputListener@@6B@",
+"?clearAndDeallocate@?$hkMapBase@_K_KU?$hkMapOperations@_K@f4m_141f52c40@@@f4m_141f52c40@@QEAAXAEAVhkMemoryAllocator@2@@Z": "?clearAndDeallocate@?$hkMapBase@_K_KU?$hkMapOperations@_K@@@@QEAAXAEAVhkMemoryAllocator@@@Z",
+"?hkContainerHeapAllocator_s_alloc@f4m_141f52c40@@3VhkMemoryAllocator@1@A": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
+"?hkMemoryRouter_s_memoryRouter@f4m_141f52bb0@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
+"?hkMemoryRouter_s_memoryRouter@f4m_141f52c40@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A"
+}
+}

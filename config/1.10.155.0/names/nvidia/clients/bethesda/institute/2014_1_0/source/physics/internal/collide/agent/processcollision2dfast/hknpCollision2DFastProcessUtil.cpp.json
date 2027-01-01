@@ -1,0 +1,60 @@
+{
+"1": {
+"?DAT_142dba620@f4m_14190f250@@3T__m128@@B": "__xmm@477fff00477fff00477fff00477fff00",
+"?DAT_142dccd40@f4m_1419152c0@@3QBIB": "?g_intVectorConstants@@3QAY03$$CBIA+0x50",
+"?collideWithInteriorTriangle@hknpCollision2DFastProcessUtil@f4m_14190f250@@SAHAEBVhknpSimulationThreadContext@2@AEBVhknpModifierSharedData@2@AEBVhkTransformf@@IAEBUhknpCdBody@2@3PEIAUhknpGskCollisionCache@2@4PEIAUhknpManifold@2@@Z": "?collideWithInteriorTriangle@hknpCollision2DFastProcessUtil@@SAHAEBVhknpSimulationThreadContext@@AEBVhknpModifierSharedData@@AEBVhkTransformf@@IAEBUhknpCdBody@@3PEIAUhknpGskCollisionCache@@4PEIAUhknpManifold@@@Z",
+"?computeMinMax@f4m_1419134d0@@YAXAEBVhk4xVector2f@@0000AEAVhkVector4f@@11@Z": "?computeMinMax@@YAXAEBVhk4xVector2f@@0000AEAVhkVector4f@@11@Z",
+"?dot4xyz1_1vs4@?$hkVector4UtilImpl@M@f4m_141913a90@@SAXAEBVhkVector4f@2@0000AEAV32@@Z": "?dot4xyz1_1vs4@?$hkVector4UtilImpl@M@@SAXAEBVhkVector4f@@0000AEAV2@@Z",
+"?fireManifoldDestroyed@hknpManifoldCollisionCache@f4m_14190f250@@QEAAXAEBVhknpSimulationThreadContext@2@AEBVhknpModifierSharedData@2@AEBUhknpCdBodyBase@2@2W4Enum@hknpCollisionCacheDestructReason@2@@Z": "?fireManifoldDestroyed@hknpManifoldCollisionCache@@QEAAXAEBVhknpSimulationThreadContext@@AEBVhknpModifierSharedData@@AEBUhknpCdBodyBase@@2W4Enum@hknpCollisionCacheDestructReason@@@Z",
+"?getSupportingFace@hknpConvexShapeUtil@f4m_1419152c0@@SAXPEIBVhkVector4f@@HAEBV3@AEAH@Z": "?getSupportingFace@hknpConvexShapeUtil@@SAXPEIBVhkVector4f@@HAEBV2@AEAH@Z",
+"?hknpCollision2DFastProcessUtil_checkIfBestQuadIsStillValid@f4m_1419154f0@@YAIAEBVhknpModifierSharedData@1@PEIAUhknpConvexConvexManifoldCollisionCache@1@AEBUhknpManifoldUtilVertices@1@HHHAEBVhkSimdFloat32@@@Z": "?hknpCollision2DFastProcessUtil_checkIfBestQuadIsStillValid@@YAIAEBVhknpModifierSharedData@@PEIAUhknpConvexConvexManifoldCollisionCache@@AEBUhknpManifoldUtilVertices@@HHHAEBVhkSimdFloat32@@@Z",
+"?hknpCollision2dUtil_computePlanesInA@f4m_141910a00@@YAXHPEBVhknpShape@1@H0HAEBVhkTransformf@@PEAVhkVector4f@@PEAH23@Z": "hknpCollision2dUtil_computePlanesInA",
+"?setFrictionAndRestitution@hknpManifoldCollisionCache@f4m_14190f250@@QEAAXAEBVhknpMaterial@2@0@Z": "?setFrictionAndRestitution@hknpManifoldCollisionCache@@QEAAXAEBVhknpMaterial@@0@Z",
+"?setXAtVectorMax@?$hkVector4UtilImpl@M@f4m_141915dd0@@SAXAEBVhkVector4f@2@AEAVhkIntVector@2@AEAV32@2@Z": "?setXAtVectorMax@?$hkVector4UtilImpl@M@@SAXAEBVhkVector4f@@AEAVhkIntVector@@AEAV2@2@Z"
+},
+"2": {
+"?computeMinMax4@f4m_141913110@@YAXAEBVhk4xVector2f@@000AEAVhkVector4f@@11@Z": "?computeMinMax4@@YAXAEBVhk4xVector2f@@000AEAVhkVector4f@@11@Z",
+"?findBestQuad@f4m_141914f40@@YAHPEIAEHPEIAHHAEBVhkSimdFloat32@@PEIBVhkcdVertex@1@HPEIBV2@PEIAUhknpConvexConvexManifoldCollisionCache@1@AEBVhkVector4f@@AEBVhkTransformf@@@Z": "?findBestQuad@@YAHPEIAEHPEIAHHAEBVhkSimdFloat32@@PEIBVhkcdVertex@@HPEIBV1@PEIAUhknpConvexConvexManifoldCollisionCache@@AEBVhkVector4f@@AEBVhkTransformf@@@Z",
+"?fireManifoldDestroyed@hknpManifoldCollisionCache@f4m_141910db0@@QEAAXAEBVhknpSimulationThreadContext@2@AEBVhknpModifierSharedData@2@AEBUhknpCdBodyBase@2@2W4Enum@hknpCollisionCacheDestructReason@2@@Z": "?fireManifoldDestroyed@hknpManifoldCollisionCache@@QEAAXAEBVhknpSimulationThreadContext@@AEBVhknpModifierSharedData@@AEBUhknpCdBodyBase@@2W4Enum@hknpCollisionCacheDestructReason@@@Z",
+"?hkVector4ComparisonMask_indexRemap_f@f4m_141915740@@3QAY03$$CBEA": "?hkVector4ComparisonMask_indexRemap@@3PAY03EA",
+"?hknpCollision2dUtil_matchContactPointSolverProperties@f4m_141915740@@YAHAEBUhknpManifoldUtilVertices@1@AEBUhknpCdBody@1@1PEIAUhknpConvexConvexManifoldCollisionCache@1@QEAHH@Z": "?hknpCollision2dUtil_matchContactPointSolverProperties@@YAHAEBUhknpManifoldUtilVertices@@AEBUhknpCdBody@@1PEIAUhknpConvexConvexManifoldCollisionCache@@QEAHH@Z",
+"?setFrictionAndRestitution@hknpManifoldCollisionCache@f4m_141910db0@@QEAAXAEBVhknpMaterial@2@0@Z": "?setFrictionAndRestitution@hknpManifoldCollisionCache@@QEAAXAEBVhknpMaterial@@0@Z",
+"?setupManifoldAndCvxManifoldCache@f4m_141910db0@@YAHAEBVhknpSimulationThreadContext@1@AEBVhknpModifierSharedData@1@AEBUhknpCdBodyBase@1@2HHPEIAVhknpManifoldCollisionCache@1@PEAV51@IPEIAUhknpManifold@1@H@Z": "setupManifoldAndCvxManifoldCache"
+},
+"3": {
+"?faceFaceIntersect_2D@hknpFullManifoldUtil@f4m_141913b40@@SAXPEIAUhknpManifoldUtilVertices@2@HH@Z": "?faceFaceIntersect_2D@hknpFullManifoldUtil@@SAXPEIAUhknpManifoldUtilVertices@@HH@Z",
+"?faceFaceIntersect_2D_4@hknpFullManifoldUtil@f4m_141914210@@SAXPEAUhknpManifoldUtilVertices@2@@Z": "?faceFaceIntersect_2D_4@hknpFullManifoldUtil@@SAXPEAUhknpManifoldUtilVertices@@@Z",
+"?hknpCollision2DFastProcessUtil_faceFaceIntersect@f4m_141911190@@YAXPEIAUhknpManifoldUtilVertices@1@HH_J@Z": "hknpCollision2DFastProcessUtil_faceFaceIntersect",
+"?hknpFullManifoldUtil_QuadRealEdgeDistance@f4m_141911190@@3VhkVector4f@@B": "?QuadRealEdgeDistance@hknpFullManifoldUtil@@2T__m128@@B",
+"?hknpFullManifoldUtil_QuadRealEdgeDistance@f4m_141913b40@@3VhkVector4f@@B": "?QuadRealEdgeDistance@hknpFullManifoldUtil@@2T__m128@@B",
+"?hknpFullManifoldUtil_QuadRealEdgeDistance@f4m_141914210@@3VhkVector4f@@B": "?QuadRealEdgeDistance@hknpFullManifoldUtil@@2T__m128@@B",
+"?hknpFullManifoldUtil_minusEpsilon_f@f4m_141911190@@3VhkVector4f@@B": "hknpFullManifoldUtil_minusEpsilon",
+"?hknpFullManifoldUtil_minusEpsilon_f@f4m_141913b40@@3VhkVector4f@@B": "hknpFullManifoldUtil_minusEpsilon",
+"?hknpFullManifoldUtil_minusEpsilon_f@f4m_141914210@@3VhkVector4f@@B": "hknpFullManifoldUtil_minusEpsilon",
+"?hknpFullManifoldUtil_onePlusEpsilon_f@f4m_141911190@@3VhkVector4f@@B": "hknpFullManifoldUtil_onePlusEpsilon",
+"?hknpFullManifoldUtil_onePlusEpsilon_f@f4m_141913b40@@3VhkVector4f@@B": "hknpFullManifoldUtil_onePlusEpsilon",
+"?hknpFullManifoldUtil_onePlusEpsilon_f@f4m_141914210@@3VhkVector4f@@B": "hknpFullManifoldUtil_onePlusEpsilon"
+},
+"4": {
+"?DAT_142dba620@@3T__m128@@B": "__xmm@477fff00477fff00477fff00477fff00",
+"?hkMath_g_popcount_table8_f@@3QBEB": "?hkMath_g_popcount_table8@@3QBEB",
+"?hkVector4ComparisonMask_indexRemap_f@@3PAY03EA": "?hkVector4ComparisonMask_indexRemap@@3PAY03EA",
+"?hknpFullManifoldUtil_QuadRealEdgeDistance@@3VhkVector4f@@B": "?QuadRealEdgeDistance@hknpFullManifoldUtil@@2T__m128@@B",
+"?hknpFullManifoldUtil_minusEpsilon_f@@3VhkVector4f@@B": "hknpFullManifoldUtil_minusEpsilon",
+"?hknpFullManifoldUtil_onePlusEpsilon_f@@3VhkVector4f@@B": "hknpFullManifoldUtil_onePlusEpsilon",
+"__ImageBase": "_sub_140000000",
+"hkVector4fComparison_maskToComparison_f": "hkVector4fComparison_maskToComparison"
+},
+"5": {
+"?hknpCollision2DFastProcessUtil_store4PointsAndDistances@f4m_141910ba0@@YAXAEBUhknpManifoldUtilVertices@1@AEBVhknpShape@1@1PEBEAEBVhkTransformf@@AEBVhkVector4f@@4_NPEIAUhknpManifold@1@@Z": "hknpCollision2DFastProcessUtil_store4PointsAndDistances",
+"__ImageBase": "_sub_140000000",
+"hkVector4fComparison_maskToComparison_f": "hkVector4fComparison_maskToComparison"
+},
+"6": {
+"?build2dVertices@hknpFullManifoldUtil@f4m_141912080@@SAXAEBVhkTransformf@@0AEBVhkVector4f@@QEIBV4@AEBVhkSimdFloat32@@H1123H11PEIAUhknpManifoldUtilVertices@2@@Z": "?build2dVertices@hknpFullManifoldUtil@@SAXAEBVhkTransformf@@0AEBVhkVector4f@@QEIBV3@AEBVhkSimdFloat32@@H1123H11PEIAUhknpManifoldUtilVertices@@@Z"
+},
+"7": {
+"?DAT_142cfd800@@3QBIB": "__xmm@00000001000000010000000100000001",
+"?g_intVectorConstants_f@@3QAY03$$CBIA": "?g_intVectorConstants@@3QAY03$$CBIA"
+}
+}

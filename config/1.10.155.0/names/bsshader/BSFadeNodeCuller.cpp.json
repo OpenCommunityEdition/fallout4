@@ -1,0 +1,12 @@
+{
+"1": {
+"?BSFadeNodeCuller_Process@f4m_1428844e0@@YAXPEAUUnkObject@1@PEAX@Z": "?Process@BSFadeNodeCuller@@UEAAXPEBVNiCamera@@PEAVNiAVObject@@PEAVNiVisibleArray@@@Z",
+"?BSFadeNodeCuller_ms_RTTI@f4m_142b4e210@@3UTypeRegistration@1@A": "?ms_RTTI@BSFadeNodeCuller@@2VNiRTTI@@B",
+"?NiCullingProcess_ms_RTTI@f4m_142b4e210@@3UTypeInfo@1@A": "?ms_RTTI@NiCullingProcess@@2VNiRTTI@@B",
+"?NiRTTI_ctor@f4m_142b4e210@@YAXPEAUTypeRegistration@1@PEBDPEAUTypeInfo@1@@Z": "??0NiRTTI@@QEAA@PEBDPEBV0@@Z",
+"?init_ms_RTTI@f4m_142b4e210@@YAXXZ": "`dynamic initializer for 'BSFadeNodeCuller::ms_RTTI''"
+},
+"2": {
+"?Process@BSFadeNodeCuller@f4m_1428844f0@@UEAAXPEAVNiAVObject@2@@Z": "?Process@BSFadeNodeCuller@@UEAAXPEAVNiAVObject@@@Z"
+}
+}

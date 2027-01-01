@@ -1,0 +1,9 @@
+{
+"1": {
+"?NiGetCurrentTimeInSec@f4m_1429717a0@@YAMXZ": "?NiGetCurrentTimeInSec@@YAMXZ",
+"?NiStandardizeFilePath@f4m_142971810@@YAXPEAD@Z": "?NiStandardizeFilePath@@YAXPEAD@Z",
+"?bFirst@f4m_1429717a0@@3_NA": "bFirst",
+"?freq@f4m_1429717a0@@3T_LARGE_INTEGER@@A": "freq",
+"?initial@f4m_1429717a0@@3T_LARGE_INTEGER@@A": "initial"
+}
+}

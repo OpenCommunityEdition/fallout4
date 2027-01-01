@@ -1,0 +1,28 @@
+{
+"1": {
+"??0BSSystemFileStorage@f4m_141b62a60@@QEAA@PEBDII@Z": "??0BSSystemFileStorage@@QEAA@PEBDW4AccessMode@BSSystemFile@@W4OpenMode@2@@Z",
+"??_7BSSystemFileStorage@f4m_141b62a60@@6B@": "??_7BSSystemFileStorage@@6B@",
+"?BSStorage_dtor@f4m_141b62ae0@@YAXPEAUObject@1@@Z": "??1BSStorage@@UEAA@XZ",
+"?BSSystemFileStorage_GetPosition@Storage_141b62b90@f4m_141b62b90@@QEAAPEAXXZ": "?GetPosition@BSSystemFileStorage@@UEBA_KXZ",
+"?BSSystemFileStorage_GetSize@f4m_141b62b30@@YA_KPEAUObject@1@@Z": "?GetSize@BSSystemFileStorage@@UEBA_KXZ",
+"?BSSystemFileStorage_IsGood@f4m_141b62b10@@YA_NPEBUObject_141b62b10@1@@Z": "?IsGood@BSSystemFileStorage@@QEBA_NXZ",
+"?BSSystemFileStorage_dtor@f4m_141b62ae0@@YAXPEAUObject@1@@Z": "??1BSSystemFileStorage@@UEAA@XZ",
+"?BSSystemFileStorage_scalar_deleting_destructor@f4m_141b62df0@@YAPEAXPEAPEAXI@Z": "??_EBSSystemFileStorage@@UEAAPEAXI@Z",
+"?BSSystemFile_DoRead@f4m_141b62c80@@YAIPEAIPEBX_KPEA_K@Z": "?DoRead@BSSystemFile@@AEBA?AW4ErrorCode@1@PEAX_KAEA_K@Z",
+"?BSSystemFile_DoSeek@f4m_141b62b90@@YAIPEAUArrayHdr_141b62b90@1@HHPEAPEAX@Z": "?DoSeek@BSSystemFile@@AEBA?AW4ErrorCode@1@_JW4SeekMode@1@AEA_K@Z",
+"?BSSystemFile_ctor@f4m_141b62a60@@YAPEAVBSSystemFile@1@PEAV21@PEBDII_N_K2@Z": "??0BSSystemFile@@QEAA@PEBDW4AccessMode@0@W4OpenMode@0@_N_K3@Z",
+"?BSSystemFile_dtor@f4m_141b62ae0@@YAXPEAX@Z": "??1BSSystemFile@@QEAA@XZ",
+"?DAT_142e10490@f4m_141b62ae0@@3PAPEAXA": "??_7BSSystemFileStorage@@6B@",
+"?DoSeek@BSSystemFile@f4m_141b62bf0@@AEBA?AW4ErrorCode@12@_JW4SeekMode@12@AEA_K@Z": "?DoSeek@BSSystemFile@@AEBA?AW4ErrorCode@1@_JW4SeekMode@1@AEA_K@Z",
+"?Seek@BSSystemFileStorage@f4m_141b62bf0@@UEBA?AW4ErrorCode@BSStorageDefs@2@_JW4SeekMode@42@@Z": "?Seek@BSSystemFileStorage@@UEBA?AW4ErrorCode@BSStorageDefs@@_JW4SeekMode@3@@Z",
+"?Write@FileStorage_141b62c80@f4m_141b62c80@@UEAAI_KPEBX@Z": "?Read@BSSystemFileStorage@@UEBA?AW4ErrorCode@BSStorageDefs@@_KQEAE@Z",
+"BSStorage_dtor": "??1BSStorage@@UEAA@XZ",
+"BSSystemFile_DoGetSize": "?DoGetSize@BSSystemFile@@AEBA?AW4ErrorCode@1@AEA_K@Z",
+"BSSystemFile_dtor": "??1BSSystemFile@@QEAA@XZ",
+"DAT_142e10490": "??_7BSSystemFileStorage@@6B@",
+"DAT_1438cc980": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
+"DAT_1438cce00": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
+"MemoryManager_Deallocate": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
+"MemoryManager_UpdateInitState": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z"
+}
+}

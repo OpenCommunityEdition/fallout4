@@ -1,0 +1,10 @@
+{
+"1": {
+"?hkClass_ctor@f4m_142b0ef30@@YAXPEAXPEBD0I_JH0I0I22HH@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
+"?hkReferencedObjectClass_f@f4m_142b0ef30@@3PAEA": "?hkReferencedObjectClass@@3VhkClass@@B",
+"?hknpVehicleWheelCollideClass_Members@f4m_142b0ef30@@3PAEA": "hknpVehicleWheelCollideClass_Members",
+"?hknpVehicleWheelCollideClass_f@f4m_142b0ef30@@3PAEA": "?hknpVehicleWheelCollideClass@@3VhkClass@@B",
+"?hknpVehicleWheelCollideEnums@f4m_142b0ef30@@3PAEA": "hknpVehicleWheelCollideEnums",
+"?init_hknpVehicleWheelCollideClass@f4m_142b0ef30@@YAXXZ": "`dynamic initializer for 'hknpVehicleWheelCollideClass''"
+}
+}

@@ -1,0 +1,9 @@
+{
+"1": {
+"?bnet_TomCryptLibrary_Initialize@f4m_1425fbb00@@YAXXZ": "?Initialize@TomCryptLibrary@bnet@@SAXXZ",
+"?bnet_TomCryptLibrary_Terminate@f4m_1425fbb20@@YAXXZ": "?Terminate@TomCryptLibrary@bnet@@SAXXZ",
+"?bnet_TomCryptLibrary_s_indexSha1@f4m_1425fbb00@@3HA": "?s_indexSha1@TomCryptLibrary@bnet@@0HA",
+"?register_hash@f4m_1425fbb00@@YAHPEAX@Z": "register_hash",
+"?sha1_desc@f4m_1425fbb00@@3PAEA": "sha1_desc"
+}
+}

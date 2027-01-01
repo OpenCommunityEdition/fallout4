@@ -1,0 +1,57 @@
+{
+"1": {
+"??_7NavMeshSearchSLPoint@f4m_14078e500@@6B@": "??_7NavMeshSearchSLPoint@@6B@",
+"?BSNavmeshSearchFilters_ctor@f4m_14078d860@@YAXPEAXPEBX11@Z": "??0BSNavmeshSearchFilters@@QEAA@AEBVBSPathingRequest@@AEBV?$BSScrapArray@PEBVBSNavmeshInfo@@@@AEBV?$BSScrapArray@UBSFastNavmeshEdgeHandle@@@@@Z",
+"?BSNavmeshSearch_BuildNodePath@f4m_14078d860@@YA_NPEAXPEBX10001@Z": "?BuildNodePath@BSNavmeshSearch@@QEAA_NAEBUBSFastNavmeshTriLocation@@0AEAV?$BSScrapArray@UBSFastNavmeshTriLocation@@@@AEAV?$BSScrapArray@UBSFastNavmeshEdgeHandle@@@@AEAUINavmeshSearchFilterSet@@PEBV3@@Z",
+"?BSNavmeshSearch_ctor@f4m_14078d3c0@@YA_KXZ": "??0BSNavmeshSearch@@QEAA@XZ",
+"?BSNavmeshSearch_dtor@f4m_14078d460@@YAXPEAUDispatchObject14078d460@1@@Z": "??1BSNavmeshSearch@@UEAA@XZ",
+"?BSNavmeshSearch_dtor@f4m_14078e500@@YAXPEAX@Z": "??1BSNavmeshSearch@@UEAA@XZ",
+"?BSTArrayBase_dtor@f4m_14078d860@@YAXPEAX@Z": "??1BSTArrayBase@@IEAA@XZ",
+"?BSTArrayRefCounted_DecRefCount@f4m_14078d860@@YAXPEAX@Z": "?DecRefCount@?$BSTArrayRefCounted@VBSPathingAvoidNode@@VBSTArrayHeapAllocator@@@@QEAAXXZ",
+"?BSTArray_dtor@f4m_14078d860@@YAXPEAX@Z": "??1?$BSTArray@V?$BSTSmartPointer@VBSNavmesh@@UBSTSmartPointerIntrusiveRefCount@@@@V?$BSTSmallArrayHeapAllocator@$0BAA@@@@@QEAA@XZ",
+"?BSTSmallArrayHeapAllocatorCore_Deallocate@f4m_14078d860@@YAXPEAX@Z": "?Deallocate@BSTSmallArrayHeapAllocatorCore@@QEAAXXZ",
+"?BuildPathToSafeStraightLine@NavMeshSearchSLPoint@f4m_14078d860@@QEAA_NAEAUBSFastNavmeshTriLocation@2@0AEAV?$BSScrapArray@UBSFastNavmeshTriLocation@f4m_14078d860@@@2@AEAV?$BSScrapArray@UBSFastNavmeshEdgeHandle@f4m_14078d860@@@2@@Z": "?BuildPathToSafeStraightLine@NavMeshSearchSLPoint@@QEAA_NAEAUBSFastNavmeshTriLocation@@0AEAV?$BSScrapArray@UBSFastNavmeshTriLocation@@@@AEAV?$BSScrapArray@UBSFastNavmeshEdgeHandle@@@@@Z",
+"?DAT_142d00418@f4m_14078d3c0@@3PAEA": "??_7NavMeshSearchSLPoint@@6B@",
+"?DAT_142d00418@f4m_14078d460@@3QBDB": "??_7NavMeshSearchSLPoint@@6B@",
+"?DAT_1438cc980@f4m_14078e500@@3UMemoryManager@1@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
+"?DAT_1438cce00@f4m_14078e500@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
+"?INavmeshSearchFilterSet_dtor@f4m_14078d860@@YAXPEAX@Z": "??1INavmeshSearchFilterSet@@UEAA@XZ",
+"?MemoryManager_Deallocate@f4m_14078e500@@YAXPEAUMemoryManager@1@PEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
+"?MemoryManager_UpdateInitState@f4m_14078e500@@YAXPEAUMemoryManager@1@PEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
+"?NavMeshSearchSLPoint_ctor@f4m_14078d3c0@@YA_K_K000@Z": "??0NavMeshSearchSLPoint@@QEAA@AEBVPathingRequestSafeStraightLine@@AEBV?$BSScrapArray@PEBVBSNavmeshInfo@@@@AEBV?$BSScrapArray@UBSFastNavmeshEdgeHandle@@@@@Z",
+"?NavMeshSearchSLPoint_dtor@f4m_14078d460@@YAXPEAUDispatchObject14078d460@1@@Z": "??1NavMeshSearchSLPoint@@UEAA@XZ",
+"?NavMeshSearchSLPoint_scalar_deleting_destructor@NavMeshSearchSLPoint@f4m_14078e500@@QEAAPEAXI@Z": "??_ENavMeshSearchSLPoint@@UEAAPEAXI@Z"
+},
+"2": {
+"??0BSNavmeshSearchFilters@f4m_14078d480@@QEAA@AEBVBSPathingRequest@1@AEBV?$BSScrapArray@PEBVBSNavmeshInfo@f4m_14078d480@@@1@AEBV?$BSScrapArray@UBSFastNavmeshEdgeHandle@f4m_14078d480@@@1@@Z": "??0BSNavmeshSearchFilters@@QEAA@AEBVBSPathingRequest@@AEBV?$BSScrapArray@PEBVBSNavmeshInfo@@@@AEBV?$BSScrapArray@UBSFastNavmeshEdgeHandle@@@@@Z",
+"??1INavmeshSearchFilterSet@f4m_14078d480@@UEAA@XZ": "??1INavmeshSearchFilterSet@@UEAA@XZ",
+"??_7?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@f4m_14078d480@@@@6B@": "??_7?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@@6B@",
+"?BSNavmeshSearch_BuildNodePath@f4m_14078d480@@YA_NPEAVBSNavmeshSearch@1@AEBUBSFastNavmeshTriLocation@1@1AEAV?$BSScrapArray@UBSFastNavmeshTriLocation@f4m_14078d480@@@1@AEAV?$BSScrapArray@UBSFastNavmeshEdgeHandle@f4m_14078d480@@@1@AEAVINavmeshSearchFilterSet@1@PEBV41@@Z": "?BuildNodePath@BSNavmeshSearch@@QEAA_NAEBUBSFastNavmeshTriLocation@@0AEAV?$BSScrapArray@UBSFastNavmeshTriLocation@@@@AEAV?$BSScrapArray@UBSFastNavmeshEdgeHandle@@@@AEAUINavmeshSearchFilterSet@@PEBV3@@Z",
+"?BSScrapArrayAllocator_Deallocate@f4m_14078d480@@YAXPEAVBSScrapArrayAllocator@1@@Z": "?Deallocate@BSScrapArrayAllocator@@QEAAXXZ",
+"?BSTArrayBase_InitialReserve@f4m_14078d480@@YA_NPEAUBSTArrayBase@@AEAU?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@f4m_14078d480@@@@II@Z": "?InitialReserve@BSTArrayBase@@QEAA_NAEBUIAllocatorFunctor@1@II@Z",
+"?BSTArrayBase_ctor@f4m_14078d480@@YAXPEAUBSTArrayBase@@@Z": "??0BSTArrayBase@@QEAA@XZ",
+"?BSTArrayBase_dtor@f4m_14078d480@@YAXPEAUBSTArrayBase@@@Z": "??1BSTArrayBase@@IEAA@XZ",
+"?BSTArrayRefCounted_DecRefCount@f4m_14078d480@@YAXPEAX@Z": "?DecRefCount@?$BSTArrayRefCounted@VBSPathingAvoidNode@@VBSTArrayHeapAllocator@@@@QEAAXXZ",
+"?BSTArray_dtor@f4m_14078d480@@YAXPEAX@Z": "??1?$BSTArray@V?$BSTSmartPointer@VBSNavmesh@@UBSTSmartPointerIntrusiveRefCount@@@@V?$BSTSmallArrayHeapAllocator@$0BAA@@@@@QEAA@XZ",
+"?BSTSmallArrayHeapAllocatorCore_Deallocate@f4m_14078d480@@YAXPEAVBSTSmallArrayHeapAllocatorCore@1@@Z": "?Deallocate@BSTSmallArrayHeapAllocatorCore@@QEAAXXZ",
+"?DAT_142c48d60@f4m_14078d480@@3MA": "__real@3f800000",
+"?FindStraightLinePath@NavMeshSearchSLPoint@f4m_14078d480@@QEAA_NAEAUBSFastNavmeshTriLocation@2@0@Z": "?FindStraightLinePath@NavMeshSearchSLPoint@@QEAA_NAEAUBSFastNavmeshTriLocation@@0@Z"
+},
+"3": {
+"?BSNavmesh_QNavmeshInfo@f4m_14078d980@@YAPEBVBSNavmeshInfo@1@PEBVBSNavmesh@1@@Z": "?QNavmeshInfo@BSNavmesh@@QEBAPEAVBSNavmeshInfo@@XZ",
+"?BSPathingLocation_GetNavMeshAndTriangle@f4m_14078d980@@YA_NPEBVBSPathingLocation@@AEAV?$BSTSmartPointer@VBSNavmesh@f4m_14078d980@@UBSTSmartPointerIntrusiveRefCount@@@@AEAG@Z": "?GetNavMeshAndTriangle@BSPathingLocation@@QEBA_NAEAV?$BSTSmartPointer@VBSNavmesh@@UBSTSmartPointerIntrusiveRefCount@@@@AEAG@Z",
+"?BSPathingLocation_ctor@f4m_14078d980@@YAPEAVBSPathingLocation@@PEAV2@AEBVNiPoint3@@PEBVBSNavmeshInfo@1@@Z": "??0BSPathingLocation@@QEAA@AEBVNiPoint3@@PEBVBSNavmeshInfo@@@Z",
+"?BSPathingLocation_ctor_2@f4m_14078d980@@YAPEAVBSPathingLocation@@PEAV2@AEBVNiPoint3@@AEBV2@@Z": "??0BSPathingLocation@@QEAA@AEBVNiPoint3@@AEBV0@@Z",
+"?BSPathingLocation_dtor@f4m_14078d980@@YAXPEAVBSPathingLocation@@@Z": "??1BSPathingLocation@@QEAA@XZ",
+"?CheckLineOfSight@BSPathing@f4m_14078d980@@QEAA_NAEAVBSPathingLocation@@0PEAV3@PEAUCheckLineOfSightFilter@12@@Z": "?CheckLineOfSight@BSPathing@@QEAA_NAEAVBSPathingLocation@@0PEAV2@PEAUCheckLineOfSightFilter@1@@Z",
+"?CheckPointOnGoalCircle@NavMeshSearchSLPoint@f4m_14078d980@@QEAA_NAEBVNiPoint3@@0PEAVBSNavmesh@2@AEAV3@@Z": "?CheckPointOnGoalCircle@NavMeshSearchSLPoint@@QEAA_NAEBVNiPoint3@@0PEAVBSNavmesh@@AEAV2@@Z",
+"?DAT_1458ceb18@f4m_14078d980@@3PEAVBSPathing@1@EA": "?pInstanceS@?1??QinstancePtr@?$BSTSingletonExplicit@VBSPathing@@@@CAAEAPEAVBSPathing@@XZ@4PEAV3@EA",
+"?IsPointInsideTriangle@BSNavmesh@f4m_14078d980@@QEBA_NGAEBVNiPoint3@@AEAM@Z": "?IsPointInsideTriangle@BSNavmesh@@QEBA_NGAEBVNiPoint3@@AEAM@Z"
+},
+"4": {
+"?CheckPointOnGoalCircle@NavMeshSearchSLPoint@f4m_14078e040@@QEAA_NAEBVNiPoint3@2@0PEAVBSNavmesh@2@AEAV32@@Z": "?CheckPointOnGoalCircle@NavMeshSearchSLPoint@@QEAA_NAEBVNiPoint3@@0PEAVBSNavmesh@@AEAV2@@Z",
+"?GetCircumCenter2D@BSNavmesh@f4m_14078e040@@QEBAXGAEAVNiPoint3@2@@Z": "?GetCircumCenter2D@BSNavmesh@@QEBAXGAEAVNiPoint3@@@Z",
+"?GetTriangleVertices@BSNavmesh@f4m_14078e040@@QEBAXGAEAPEBUBSNavmeshVertex@2@00@Z": "?GetTriangleVertices@BSNavmesh@@QEBAXGAEAPEBUBSNavmeshVertex@@00@Z",
+"?IsGoalNode@NavMeshSearchSLPoint@f4m_14078e040@@UEAA_NPEBV?$AStarNode@UBSFastNavmeshTriLocation@f4m_14078e040@@UBSFastNavmeshEdgeHandle@2@@2@@Z": "?IsGoalNode@NavMeshSearchSLPoint@@UEAA_NPEBV?$AStarNode@UBSFastNavmeshTriLocation@@UBSFastNavmeshEdgeHandle@@@@@Z"
+}
+}

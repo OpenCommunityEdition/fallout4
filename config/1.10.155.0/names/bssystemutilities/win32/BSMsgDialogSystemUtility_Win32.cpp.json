@@ -1,0 +1,13 @@
+{
+"1": {
+"?BSMsgDialogSystemUtility_QInstance@f4m_14292d190@@YAPEAXXZ": "?QInstance@BSMsgDialogSystemUtility@@SAAEAV1@XZ",
+"?BSMsgDialogSystemUtility_ctor@f4m_14292d190@@YAXPEAX@Z": "??0BSMsgDialogSystemUtility@@IEAA@XZ",
+"?BSMsgDialogSystemUtility_dtor@f4m_142c0bde0@@YAXPEAX@Z": "??1BSMsgDialogSystemUtility@@UEAA@XZ",
+"?DAT_1467343a0@f4m_14292d190@@3HA": "$S1",
+"?QInstance_2_destroy_stmsgDialogSystemUtility@f4m_14292d190@@YAXXZ": "`BSMsgDialogSystemUtility::QInstance'::`2'::`dynamic atexit destructor for 'stmsgDialogSystemUtility''",
+"?QInstance_2_destroy_stmsgDialogSystemUtility@f4m_142c0bde0@@YAXXZ": "`BSMsgDialogSystemUtility::QInstance'::`2'::`dynamic atexit destructor for 'stmsgDialogSystemUtility''",
+"?atexit_f@f4m_14292d190@@YAXP6AXXZ@Z": "atexit",
+"?stmsgDialogSystemUtility_f@f4m_14292d190@@3PAEA": "stmsgDialogSystemUtility",
+"?stmsgDialogSystemUtility_f@f4m_142c0bde0@@3DA": "stmsgDialogSystemUtility"
+}
+}

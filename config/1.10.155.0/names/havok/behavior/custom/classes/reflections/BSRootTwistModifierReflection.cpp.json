@@ -1,0 +1,31 @@
+{
+"1": {
+"??0BSRootTwistModifier@f4m_141df29e0@@QEAA@VhkFinishLoadedObjectFlag@1@@Z": "??0BSRootTwistModifier@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
+"?BSRootTwistModifierClass_f@f4m_142b08b80@@3PAEA": "?BSRootTwistModifierClass@@3VhkClass@@B",
+"?BSRootTwistModifierEnums@f4m_142b08b80@@3QBDB": "BSRootTwistModifierEnums",
+"?BSRootTwistModifierSetTwistMethodEnum@f4m_142b08b70@@3_KA": "?BSRootTwistModifierSetTwistMethodEnum@@3PEBVhkClassEnum@@EB",
+"?BSRootTwistModifierTypeInfo_f@f4m_142b08c00@@3PEBXEB": "?BSRootTwistModifierTypeInfo@@3VhkTypeInfo@@B",
+"?BSRootTwistModifier_Default@f4m_142b08b80@@3PAEA": "BSRootTwistModifier_Default",
+"?BSRootTwistModifier_Members@f4m_142b08b80@@3PAEA": "?Members@BSRootTwistModifier@@2QBUhkInternalClassMember@@B",
+"?BSRootTwistModifier_ctor@f4m_141df29b0@@YAXPEAX@Z": "??0BSRootTwistModifier@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
+"?DAT_142e7e6d8@f4m_142b08c00@@3PADA": "??_C@_0BE@EMPCKEBK@BSRootTwistModifier?$AA@",
+"?DAT_142e7e6f0@f4m_142b08c00@@3PADA": "??_C@_0BF@KDBFMFK@?$CBBSRootTwistModifier?$AA@",
+"?DAT_14385e6f8@f4m_142b08b70@@3_KA": "?Members@BSRootTwistModifier@@2QBUhkInternalClassMember@@B+0x38",
+"?DAT_14656f4f8@f4m_142b08c00@@3PEBXEB": "?BSRootTwistModifierTypeInfo@@3VhkTypeInfo@@B+0x8",
+"?DAT_14656f500@f4m_142b08c00@@3P6AXXZEA": "?BSRootTwistModifierTypeInfo@@3VhkTypeInfo@@B+0x10",
+"?DAT_14656f508@f4m_142b08c00@@3P6AXXZEA": "?BSRootTwistModifierTypeInfo@@3VhkTypeInfo@@B+0x18",
+"?DAT_14656f510@f4m_142b08c00@@3PEAXEA": "?BSRootTwistModifierTypeInfo@@3VhkTypeInfo@@B+0x20",
+"?DAT_14656f518@f4m_142b08c00@@3_KA": "?BSRootTwistModifierTypeInfo@@3VhkTypeInfo@@B+0x28",
+"?cleanupLoadedObjectBSRootTwistModifier_f@f4m_141df29d0@@YAXPEAUObject@1@@Z": "cleanupLoadedObjectBSRootTwistModifier",
+"?cleanupLoadedObjectBSRootTwistModifier_f@f4m_142b08c00@@YAXXZ": "cleanupLoadedObjectBSRootTwistModifier",
+"?finishLoadedObjectBSRootTwistModifier_f@f4m_141df29b0@@YAXPEAX@Z": "finishLoadedObjectBSRootTwistModifier",
+"?finishLoadedObjectBSRootTwistModifier_f@f4m_142b08c00@@YAXXZ": "finishLoadedObjectBSRootTwistModifier",
+"?getVtableBSRootTwistModifier@f4m_141df29e0@@YAPEAXXZ": "getVtableBSRootTwistModifier",
+"?getVtableBSRootTwistModifier_f@f4m_142b08c00@@YAPEAXXZ": "getVtableBSRootTwistModifier",
+"?hkClass_ctor@f4m_142b08b80@@YAXPEAXPEBD0I_JH1I0I02HI@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
+"?hkbModifierClass@f4m_142b08b80@@3PAEA": "?hkbModifierClass@@3VhkClass@@B",
+"?init_BSRootTwistModifierClass@f4m_142b08b80@@YAXXZ": "`dynamic initializer for 'BSRootTwistModifierClass''",
+"?init_BSRootTwistModifierTypeInfo@f4m_142b08c00@@YAXXZ": "`dynamic initializer for 'BSRootTwistModifierTypeInfo''",
+"?init_Members@f4m_142b08b70@@YAXXZ": "`dynamic initializer for 'BSRootTwistModifier::Members''"
+}
+}

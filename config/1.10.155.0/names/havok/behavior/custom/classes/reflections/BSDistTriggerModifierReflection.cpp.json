@@ -1,0 +1,27 @@
+{
+"1": {
+"?BSDistTriggerModifierClass_Members@f4m_142b06dc0@@3PAEA": "BSDistTriggerModifierClass_Members",
+"?BSDistTriggerModifierClass_f@f4m_142b06dc0@@3PAEA": "?BSDistTriggerModifierClass@@3VhkClass@@B",
+"?BSDistTriggerModifierTypeInfo_f@f4m_142b06e30@@3PEBXEB": "?BSDistTriggerModifierTypeInfo@@3VhkTypeInfo@@B",
+"?BSDistTriggerModifier_Default@f4m_142b06dc0@@3PAEA": "BSDistTriggerModifier_Default",
+"?BSDistTriggerModifier_ctor@f4m_141df1170@@YAXPEAX@Z": "??0BSDistTriggerModifier@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
+"?BSDistTriggerModifier_ctor@f4m_141df11a0@@YAXPEAUResult@1@H@Z": "??0BSDistTriggerModifier@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
+"?DAT_142e77058@f4m_142b06e30@@3PADA": "??_C@_0BG@JEEKHEIP@BSDistTriggerModifier?$AA@",
+"?DAT_142e77070@f4m_142b06e30@@3PADA": "??_C@_0BH@NHFFAHGH@?$CBBSDistTriggerModifier?$AA@",
+"?DAT_14656e228@f4m_142b06e30@@3PEBXEB": "?BSDistTriggerModifierTypeInfo@@3VhkTypeInfo@@B+0x8",
+"?DAT_14656e230@f4m_142b06e30@@3P6AXXZEA": "?BSDistTriggerModifierTypeInfo@@3VhkTypeInfo@@B+0x10",
+"?DAT_14656e238@f4m_142b06e30@@3P6AXXZEA": "?BSDistTriggerModifierTypeInfo@@3VhkTypeInfo@@B+0x18",
+"?DAT_14656e240@f4m_142b06e30@@3PEAXEA": "?BSDistTriggerModifierTypeInfo@@3VhkTypeInfo@@B+0x20",
+"?DAT_14656e248@f4m_142b06e30@@3_KA": "?BSDistTriggerModifierTypeInfo@@3VhkTypeInfo@@B+0x28",
+"?cleanupLoadedObjectBSDistTriggerModifier_f@f4m_141df1190@@YAXPEAUObject@1@@Z": "cleanupLoadedObjectBSDistTriggerModifier",
+"?cleanupLoadedObjectBSDistTriggerModifier_f@f4m_142b06e30@@YAXXZ": "cleanupLoadedObjectBSDistTriggerModifier",
+"?finishLoadedObjectBSDistTriggerModifier_f@f4m_141df1170@@YAXPEAX@Z": "finishLoadedObjectBSDistTriggerModifier",
+"?finishLoadedObjectBSDistTriggerModifier_f@f4m_142b06e30@@YAXXZ": "finishLoadedObjectBSDistTriggerModifier",
+"?getVtableBSDistTriggerModifier_f@f4m_141df11a0@@YAPEAXXZ": "getVtableBSDistTriggerModifier",
+"?getVtableBSDistTriggerModifier_f@f4m_142b06e30@@YAPEAXXZ": "getVtableBSDistTriggerModifier",
+"?hkClass_ctor@f4m_142b06dc0@@YAXPEAXPEBD0I_JH2H0I02HI@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
+"?hkbModifierClass@f4m_142b06dc0@@3PAEA": "?hkbModifierClass@@3VhkClass@@B",
+"?init_BSDistTriggerModifierClass@f4m_142b06dc0@@YAXXZ": "`dynamic initializer for 'BSDistTriggerModifierClass''",
+"?init_BSDistTriggerModifierTypeInfo@f4m_142b06e30@@YAXXZ": "`dynamic initializer for 'BSDistTriggerModifierTypeInfo''"
+}
+}

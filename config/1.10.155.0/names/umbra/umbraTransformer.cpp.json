@@ -1,0 +1,32 @@
+{
+"1": {
+"?BoxIntersectsClipPlanes@f4m_1428fc280@@YA_NAEBUClipPlanes@1@PEBUPlaneList@1@AEBT__m128@@2@Z": "?frustumTestBoundsFully@Transformer@Umbra@@QEBA_NPEBUActivePlaneSet@2@T__m128@@1@Z",
+"?Umbra_ImpCameraTransform_update@ImpCameraTransform@Umbra@f4m_1428fc930@@QEBAXXZ": "?update@ImpCameraTransform@Umbra@@QEAAXXZ",
+"?Umbra_Matrix4x4_det@Matrix4x4@Umbra@f4m_1428fc930@@QEBAMXZ": "?det@Matrix4x4@Umbra@@QEBAMXZ",
+"?Umbra_Matrix4x4_transpose@Matrix4x4@Umbra@f4m_1428fc930@@QEAAXXZ": "?transpose@Matrix4x4@Umbra@@QEAAXXZ",
+"?Umbra_SIMDLoadW0@f4m_1428fbda0@@YA?AT__m128@@PEBM@Z": "?SIMDLoadW0@Umbra@@YA?AT__m128@@AEBVVector3@1@@Z",
+"?Umbra_Transformer_getFrustumCorner@ViewFrustum@f4m_1428fc590@@QEBA?AUFrustumPoint@2@H@Z": "?getFrustumCorner@Transformer@Umbra@@QEBA?AVVector3@2@H@Z",
+"?Umbra_Transformer_getFrustumCorner@f4m_1428fc860@@YA_K_K00@Z": "?getFrustumCorner@Transformer@Umbra@@QEBA?AVVector3@2@H@Z",
+"?Umbra_Transformer_getNearPlaneQuad@f4m_1428fc860@@YAPEA_K_KPEA_K@Z": "?getNearPlaneQuad@Transformer@Umbra@@QEBA?AUQuad@2@XZ",
+"?Umbra_Transformer_setScissor@Transformer@Umbra@f4m_1428fc930@@QEAAXAEBVVector4i@23@@Z": "?setScissor@Transformer@Umbra@@QEAAXAEBVVector4i@2@@Z",
+"?init@Transformer@Umbra@f4m_1428fc930@@QEAAXAEBVImpCameraTransform@23@VVector3@23@HHH@Z": "?init@Transformer@Umbra@@QEAAXAEBVImpCameraTransform@2@VVector3@2@HHH@Z",
+"?init@Transformer@f4m_1428fcee0@@QEAAXPEAUVector4@2@H@Z": "?init@Transformer@Umbra@@QEAAXPEBVVector4@2@H@Z"
+},
+"2": {
+"?UmbraMatrix4x4SetIdentity@f4m_1428fcfd0@@YAXPEAM@Z": "?ident@Matrix4x4@Umbra@@QEAAXXZ",
+"?UmbraMatrix4x4SetIdentity@f4m_1428fd4b0@@YAXPEAM@Z": "?ident@Matrix4x4@Umbra@@QEAAXXZ",
+"?Umbra_MatrixFactory_subFrustum@f4m_1428fd4b0@@YAPEAMPEAMPEBMMMMM@Z": "?subFrustum@MatrixFactory@Umbra@@SA?AVMatrix4x4@2@AEBV32@MMMM@Z",
+"?Umbra_Transformer_computeActivePlaneSet@SIMDPlaneVolume@f4m_1428fbe00@@QEBA_NPEAUPlaneIndexList@2@PEBU32@AEBT__m128@@2@Z": "?computeActivePlaneSet@Transformer@Umbra@@QEBA_NAEAUActivePlaneSet@2@PEBU32@T__m128@@2@Z",
+"?Umbra_Transformer_getFrustumCorner@Transformer@Umbra@f4m_1428fcfd0@@QEBA?AVVector3@23@H@Z": "?getFrustumCorner@Transformer@Umbra@@QEBA?AVVector3@2@H@Z",
+"?Umbra_op_times@Umbra@f4m_1428fcfd0@@YA?AVMatrix4x4@12@AEBV312@0@Z": "??DUmbra@@YA?AVMatrix4x4@0@AEBV10@0@Z",
+"?Umbra_op_times@f4m_1428fd4b0@@YAXPEAMPEBM1@Z": "??DUmbra@@YA?AVMatrix4x4@0@AEBV10@0@Z",
+"?frustumShrinkBox@Transformer@Umbra@f4m_1428fbf10@@QEBAXPEBUActivePlaneSet@23@T__m128@@1AEAT5@2@Z": "?frustumShrinkBox@Transformer@Umbra@@QEBAXPEBUActivePlaneSet@2@T__m128@@1AEAT4@2@Z",
+"?setScissor@Transformer@Umbra@f4m_1428fcfd0@@QEAAXAEBVVector4i@23@@Z": "?setScissor@Transformer@Umbra@@QEAAXAEBVVector4i@2@@Z",
+"DAT_146733730": "data_146733730",
+"DAT_146733740": "data_146733740",
+"DAT_146733750": "data_146733750",
+"DAT_146733760": "data_146733760",
+"DAT_146733770": "data_146733770",
+"DAT_146733780": "data_146733780"
+}
+}

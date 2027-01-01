@@ -1,0 +1,10 @@
+{
+"1": {
+"?hkClass_ctor@f4m_142b13be0@@YAXPEAXPEBD0I_JH2H2H22HH@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
+"?hkaDefaultAnimatedReferenceFrameClass@f4m_142b13be0@@3PAEA": "?hkaDefaultAnimatedReferenceFrameClass@@3VhkClass@@B",
+"?hkaParameterizedReferenceFrameClass_f@f4m_141e12680@@3PAEA": "?hkaParameterizedReferenceFrameClass@@3VhkClass@@B",
+"?hkaParameterizedReferenceFrameClass_f@f4m_142b13be0@@3PAEA": "?hkaParameterizedReferenceFrameClass@@3VhkClass@@B",
+"?hkaParameterizedReferenceFrame_staticClass@f4m_141e12680@@YAPEAXXZ": "?staticClass@hkaParameterizedReferenceFrame@@SAAEBVhkClass@@XZ",
+"?init_hkaParameterizedReferenceFrameClass@f4m_142b13be0@@YAXXZ": "`dynamic initializer for 'hkaParameterizedReferenceFrameClass''"
+}
+}

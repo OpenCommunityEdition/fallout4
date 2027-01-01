@@ -1,0 +1,10 @@
+{
+"1": {
+"?hkPackfileHeader_getSectionHeader@f4m_1417f4bf0@@YAPEAEPEAE0H@Z": "?getSectionHeader@hkPackfileHeader@@QEBAPEBVhkPackfileSectionHeader@@PEBXH@Z",
+"?hkPackfileHeader_getSectionHeader@f4m_1417f4c50@@YAXXZ": "?getSectionHeader@hkPackfileHeader@@QEBAPEBVhkPackfileSectionHeader@@PEBXH@Z",
+"?hkPackfileHeader_getSectionHeader_2@f4m_1417f4c50@@YAXXZ": "?getSectionHeader@hkPackfileHeader@@QEBAPEAVhkPackfileSectionHeader@@PEAXH@Z",
+"?hkString_memSet@f4m_1417f4d90@@YAXPEAXHH@Z": "?memSet@hkString@@YAXPEAXHH@Z",
+"?readHeader@hkPackfileHeader@f4m_1417f4d90@@SA?AUhkResult@@PEAVhkStreamReader@2@AEAV12@@Z": "?readHeader@hkPackfileHeader@@SA?AUhkResult@@PEAVhkStreamReader@@AEAV1@@Z",
+"?readPredicates@hkPackfileHeader@f4m_1417f4c60@@QEBA?AUhkResult@@PEAVhkStreamReader@2@AEAV?$hkArray@GUhkContainerHeapAllocator@@@@@Z": "?readPredicates@hkPackfileHeader@@QEBA?AUhkResult@@PEAVhkStreamReader@@AEAV?$hkArray@GUhkContainerHeapAllocator@@@@@Z"
+}
+}

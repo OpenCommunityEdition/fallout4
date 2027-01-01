@@ -1,0 +1,11 @@
+{
+"1": {
+"?_fireManifoldDestroyed@hknpManifoldCollisionCache@f4m_141787380@@QEAAXAEBVhknpSimulationThreadContext@2@AEBVhknpModifierSharedData@2@AEBUhknpCdBodyBase@2@2W4Enum@hknpCollisionCacheDestructReason@2@@Z": "?_fireManifoldDestroyed@hknpManifoldCollisionCache@@QEAAXAEBVhknpSimulationThreadContext@@AEBVhknpModifierSharedData@@AEBUhknpCdBodyBase@@2W4Enum@hknpCollisionCacheDestructReason@@@Z",
+"?destructAndKillJacobian@hknpConvexConvexCollisionDetector@f4m_1417871e0@@UEAAXAEBUhknpSimulationThreadContext@2@AEBUhknpModifierSharedData@2@PEAUhknpCollisionCache@2@PEAUhknpCollisionCacheStream@2@3PEAUhknpCdBodyBase@2@4W4Enum@hknpCollisionCacheDestructReason@2@@Z": "?destructAndKillJacobian@hknpConvexConvexCollisionDetector@@UEAAXAEBVhknpSimulationThreadContext@@AEBVhknpModifierSharedData@@PEAUhknpCollisionCache@@PEAVhknpCollisionCacheStream@@3PEIAUhknpCdBodyBase@@4W4Enum@hknpCollisionCacheDestructReason@@@Z",
+"?hknpContactJacobianUtil_disableContacts@f4m_1417871e0@@YAXW4Enum@hknpContactSolverType@1@PEAUhknpContactJacobian@1@@Z": "?disableContacts@hknpContactJacobianUtil@@YAXW4Enum@hknpContactSolverType@@PEAUhknpContactJacobian@@@Z",
+"?hknpContactJacobianUtil_setManifoldCollisionCache@f4m_1417871e0@@YAXW4Enum@hknpContactSolverType@1@PEAUhknpContactJacobian@1@PEAUhknpManifoldCollisionCache@1@@Z": "?setManifoldCollisionCache@hknpContactJacobianUtil@@YAXW4Enum@hknpContactSolverType@@PEAUhknpContactJacobian@@PEAUhknpManifoldCollisionCache@@@Z",
+"?hknpConvexConvexCollisionDetector_destructCollisionCache@f4m_1417872c0@@YAXPEAE0000000I@Z": "?destructCollisionCache@hknpConvexConvexCollisionDetector@@UEAAXAEBVhknpSimulationThreadContext@@AEBVhknpModifierSharedData@@PEAUhknpCollisionCache@@PEAVhknpCollisionCacheStream@@3PEIAUhknpCdBodyBase@@4W4Enum@hknpCollisionCacheDestructReason@@@Z",
+"?hknpThreadSafetyCheck_acquireReadAccess@f4m_1417871e0@@YAXPEAUhknpThreadSafetyCheck@1@@Z": "?acquireReadAccess@hknpThreadSafetyCheck@@QEAAXXZ",
+"?hknpThreadSafetyCheck_releaseReadAccess@f4m_1417871e0@@YAXPEAUhknpThreadSafetyCheck@1@@Z": "?releaseReadAccess@hknpThreadSafetyCheck@@QEAAXXZ"
+}
+}

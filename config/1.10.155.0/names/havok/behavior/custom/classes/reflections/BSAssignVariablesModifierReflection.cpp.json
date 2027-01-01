@@ -1,0 +1,25 @@
+{
+"1": {
+"??0BSAssignVariablesModifier@f4m_141df0650@@QEAA@VhkFinishLoadedObjectFlag@1@@Z": "??0BSAssignVariablesModifier@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
+"?BSAssignVariablesModifierClass_Members@f4m_142b06050@@3PAEA": "BSAssignVariablesModifierClass_Members",
+"?BSAssignVariablesModifierClass_f@f4m_142b06050@@3PAEA": "?BSAssignVariablesModifierClass@@3VhkClass@@B",
+"?BSAssignVariablesModifierTypeInfo_f@f4m_142b060c0@@3PEBDEB": "?BSAssignVariablesModifierTypeInfo@@3VhkTypeInfo@@B",
+"?BSAssignVariablesModifier_Default@f4m_142b06050@@3PAEA": "BSAssignVariablesModifier_Default",
+"?BSAssignVariablesModifier_ctor@f4m_141df0620@@YAXPEAX@Z": "??0BSAssignVariablesModifier@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
+"?DAT_14656d9d8@f4m_142b060c0@@3PEBDEB": "?BSAssignVariablesModifierTypeInfo@@3VhkTypeInfo@@B+0x8",
+"?DAT_14656d9e0@f4m_142b060c0@@3PEAXEA": "?BSAssignVariablesModifierTypeInfo@@3VhkTypeInfo@@B+0x10",
+"?DAT_14656d9e8@f4m_142b060c0@@3PEAXEA": "?BSAssignVariablesModifierTypeInfo@@3VhkTypeInfo@@B+0x18",
+"?DAT_14656d9f0@f4m_142b060c0@@3PEAXEA": "?BSAssignVariablesModifierTypeInfo@@3VhkTypeInfo@@B+0x20",
+"?DAT_14656d9f8@f4m_142b060c0@@3_KA": "?BSAssignVariablesModifierTypeInfo@@3VhkTypeInfo@@B+0x28",
+"?cleanupLoadedObjectBSAssignVariablesModifier_f@f4m_141df0640@@YAXPEAUObject@1@@Z": "cleanupLoadedObjectBSAssignVariablesModifier",
+"?cleanupLoadedObjectBSAssignVariablesModifier_f@f4m_142b060c0@@YAXPEAX@Z": "cleanupLoadedObjectBSAssignVariablesModifier",
+"?finishLoadedObjectBSAssignVariablesModifier_f@f4m_141df0620@@YAXPEAX@Z": "finishLoadedObjectBSAssignVariablesModifier",
+"?finishLoadedObjectBSAssignVariablesModifier_f@f4m_142b060c0@@YAXPEAX@Z": "finishLoadedObjectBSAssignVariablesModifier",
+"?getVtableBSAssignVariablesModifier@f4m_141df0650@@YAPEBXXZ": "getVtableBSAssignVariablesModifier",
+"?getVtableBSAssignVariablesModifier_f@f4m_142b060c0@@YAPEAXXZ": "getVtableBSAssignVariablesModifier",
+"?hkClass_ctor@f4m_142b06050@@YAXPEAXPEBD0I_JH2H0I02HI@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
+"?hkbModifierClass@f4m_142b06050@@3PAEA": "?hkbModifierClass@@3VhkClass@@B",
+"?init_BSAssignVariablesModifierClass@f4m_142b06050@@YAXXZ": "`dynamic initializer for 'BSAssignVariablesModifierClass''",
+"?init_BSAssignVariablesModifierTypeInfo@f4m_142b060c0@@YAXXZ": "`dynamic initializer for 'BSAssignVariablesModifierTypeInfo''"
+}
+}

@@ -1,0 +1,630 @@
+#include "f4_common.h"
+#include <intrin.h>
+#include "NiPoint3.h"
+#include <stdint.h>
+#include "MemoryManager.h"
+#include <string.h>
+#include "BSFixedString.h"
+#include <new>
+
+// @f4 0x141cbfcb0
+// BSRangeNode::CreateClone   bsrangenode.cpp:66
+namespace f4m_141cbfcc0 {
+extern char DAT_1438cc980;
+extern int DAT_1438cce00;
+
+void MemoryManager_UpdateInitState(void* manager, int* state);
+void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned);
+
+class NiCloningProcess_141cbfcc0;
+
+// Stand-in for the BSRangeNode base class (constructor BSNiNode_ctor, copy helper BSNiNode_CopyMembers).
+class BSRangeNodeBase_FUN_141cd4710
+{
+public:
+    BSRangeNodeBase_FUN_141cd4710() throw();
+    virtual ~BSRangeNodeBase_FUN_141cd4710() throw();
+
+    void BSNiNode_CopyMembers(BSRangeNodeBase_FUN_141cd4710* clone, NiCloningProcess_141cbfcc0* process) throw();
+
+    char pad08[0x140 - 0x8];
+};
+
+// src: RTTI (vtable ??_7BSRangeNode@@6B@)
+class BSRangeNode : public BSRangeNodeBase_FUN_141cd4710
+{
+public:
+    BSRangeNode() throw() : value(0xff000001) {}
+    virtual ~BSRangeNode() throw();
+
+    static void* operator new(size_t size)
+    {
+        if (DAT_1438cce00 != 2)
+            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
+        return MemoryManager_Allocate(&DAT_1438cc980, size, 0x10, true);
+    }
+    static void operator delete(void* memory);
+
+    void BSRangeNode_SetCurrent(uint32_t flag) throw();
+
+    BSRangeNode* BSRangeNode_CreateClone(NiCloningProcess_141cbfcc0* process);
+
+    uint32_t value;     // 0x140 (bytes 0x141..0x143 are flags)
+    char pad144[0x150 - 0x144];
+};
+
+BSRangeNode* BSRangeNode::BSRangeNode_CreateClone(NiCloningProcess_141cbfcc0* process)
+{
+    BSRangeNode* clone = new BSRangeNode();
+    BSNiNode_CopyMembers(clone, process);
+    ((uint8_t*)clone)[0x142] = ((uint8_t*)this)[0x142];
+    ((uint8_t*)clone)[0x143] = ((uint8_t*)this)[0x143];
+    clone->BSRangeNode_SetCurrent(((uint8_t*)this)[0x141]);
+    return clone;
+}
+}   // namespace f4m_141cbfcc0
+
+// @f4 0x141cbfd80
+// BSRangeNode::CopyMembers   bsrangenode.cpp:78
+namespace f4m_141cbfd90 {
+extern "C" void BSNiNode_CopyMembers(void* self);
+extern "C" void BSRangeNode_SetCurrent(void* self, uint8_t value);
+
+extern "C" void BSRangeNode_CopyMembers(void* self, void* other)
+{
+    uint8_t* src = reinterpret_cast<uint8_t*>(self);
+    uint8_t* dst = reinterpret_cast<uint8_t*>(other);
+    BSNiNode_CopyMembers(self);
+    dst[0x142] = src[0x142];
+    dst[0x143] = src[0x143];
+    uint8_t value = src[0x141];
+    BSRangeNode_SetCurrent(other, value);
+}
+}   // namespace f4m_141cbfd90
+
+// @f4 0x141cbfdd0
+// BSRangeNode::LoadBinary   bsrangenode.cpp:95
+namespace f4m_141cbfde0 {
+uint64_t NiNode_LoadBinary();
+class DispatchInterface141cbfde0_32 {
+public:
+    virtual void ReservedSlot0() = 0;
+    virtual void ReservedSlot1() = 0;
+    virtual void ReservedSlot2() = 0;
+    virtual void ReservedSlot3() = 0;
+    virtual void ReservedSlot4() = 0;
+    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
+};
+class DispatchInterface141cbfde0_5c {
+public:
+    virtual void ReservedSlot0() = 0;
+    virtual void ReservedSlot1() = 0;
+    virtual void ReservedSlot2() = 0;
+    virtual void ReservedSlot3() = 0;
+    virtual void ReservedSlot4() = 0;
+    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
+};
+class DispatchInterface141cbfde0_86 {
+public:
+    virtual void ReservedSlot0() = 0;
+    virtual void ReservedSlot1() = 0;
+    virtual void ReservedSlot2() = 0;
+    virtual void ReservedSlot3() = 0;
+    virtual void ReservedSlot4() = 0;
+    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
+};
+uint64_t BSRangeNode_SetCurrent(uint64_t, uint32_t);
+
+uint64_t BSRangeNode_LoadBinary(uint64_t arg1, uint64_t arg2)
+{
+    uint8_t outputValue1;
+    NiNode_LoadBinary();
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg2 + 0x398);
+    const uint64_t callResult2 = reinterpret_cast<DispatchInterface141cbfde0_32*>(value2)->Invoke(reinterpret_cast<uintptr_t>(&outputValue1), 1);
+    *reinterpret_cast<uint64_t*>(value2 + 0x8) = (*reinterpret_cast<const uint64_t*>(value2 + 0x8) + callResult2);
+    const uint8_t value6 = outputValue1;
+    *reinterpret_cast<uint8_t*>(arg1 + 0x142) = static_cast<uint8_t>(static_cast<uint32_t>(value6));
+    const uint64_t value8 = *reinterpret_cast<const uint64_t*>(arg2 + 0x398);
+    const uint64_t callResult3 = reinterpret_cast<DispatchInterface141cbfde0_5c*>(value8)->Invoke(reinterpret_cast<uintptr_t>(&outputValue1), 1);
+    *reinterpret_cast<uint64_t*>(value8 + 0x8) = (*reinterpret_cast<const uint64_t*>(value8 + 0x8) + callResult3);
+    const uint8_t value12 = outputValue1;
+    *reinterpret_cast<uint8_t*>(arg1 + 0x143) = static_cast<uint8_t>(static_cast<uint32_t>(value12));
+    const uint64_t value14 = *reinterpret_cast<const uint64_t*>(arg2 + 0x398);
+    const uint64_t callResult4 = reinterpret_cast<DispatchInterface141cbfde0_86*>(value14)->Invoke(reinterpret_cast<uintptr_t>(&outputValue1), 1);
+    *reinterpret_cast<uint64_t*>(value14 + 0x8) = (*reinterpret_cast<const uint64_t*>(value14 + 0x8) + callResult4);
+    const uint8_t value18 = outputValue1;
+    const uint64_t callResult5 = BSRangeNode_SetCurrent(arg1, static_cast<uint32_t>(value18));
+    return callResult5;
+}
+}   // namespace f4m_141cbfde0
+
+// @f4 0x141cbfe80
+// BSRangeNode::LinkObject   bsrangenode.cpp:115
+namespace f4m_141cbfe90 {
+void NiNode_LinkObject();
+
+void BSRangeNode_LinkObject(void)
+{
+    NiNode_LinkObject();
+    return;
+}
+}   // namespace f4m_141cbfe90
+
+// @f4 0x141cbfe90
+// BSRangeNode::RegisterStreamables   bsrangenode.cpp:127
+namespace f4m_141cbfea0 {
+unsigned char NiNode_RegisterStreamables();
+
+bool BSRangeNode_RegisterStreamables()
+{
+    unsigned char result = NiNode_RegisterStreamables();
+    return result != 0;
+}
+}   // namespace f4m_141cbfea0
+
+// @f4 0x141cbfeb0
+// BSRangeNode::SaveBinary   bsrangenode.cpp:141
+namespace f4m_141cbfec0 {
+// src: modding community (NiBinaryStream: Write is slot 6, the count so far at +8)
+class RangeNodeBinaryStream {
+public:
+    virtual void Slot00(); virtual void Slot01(); virtual void Slot02(); virtual void Slot03(); virtual void Slot04();
+    virtual void Slot05();
+    virtual size_t Write(const void* buffer, size_t bytes);   // slot 6
+
+    uint64_t bytesDone;  // 08
+};
+
+// src: modding community (NiStream: its output stream at +0x3A0)
+struct RangeNodeStream {
+    uint8_t unk000[0x3a0];
+    RangeNodeBinaryStream* output;   // 3A0
+};
+
+// src: modding community (NiStreamSaveBinary, inlined)
+template <class T>
+inline void RangeNodeSaveBinary(RangeNodeStream& stream, const T& value)
+{
+    RangeNodeBinaryStream* output = stream.output;
+    output->bytesDone += output->Write(&value, sizeof(T));
+}
+
+// src: RTTI (.?AVBSRangeNode@@, an NiNode); the fields this function saves
+struct BSRangeNodeView {
+    uint8_t unk000[0x141];
+    uint8_t unk141;   // 141
+    uint8_t unk142;   // 142
+    uint8_t unk143;   // 143
+};
+
+void NiNode_SaveBinary(BSRangeNodeView* node, RangeNodeStream& stream);   // NiNode::SaveBinary
+
+// src: RTTI (slot 30 of BSRangeNode's vtable) and Gamebryo (SaveBinary): the base node, then the bytes at +0x142,
+// +0x143 and +0x141.
+void SaveBinary(BSRangeNodeView* node, RangeNodeStream& stream)
+{
+    NiNode_SaveBinary(node, stream);
+    uint8_t value = node->unk142;
+    RangeNodeSaveBinary(stream, value);
+    value = node->unk143;
+    RangeNodeSaveBinary(stream, value);
+    value = node->unk141;
+    RangeNodeSaveBinary(stream, value);
+}
+}   // namespace f4m_141cbfec0
+
+// @f4 0x141cbff60
+// BSRangeNode::IsEqual   bsrangenode.cpp:161
+namespace f4m_141cbff70 {
+class NiObject
+{
+public:
+    virtual ~NiObject();
+    virtual bool IsEqual(NiObject* object);
+};
+
+class NiNode : public NiObject
+{
+public:
+    virtual bool IsEqual(NiObject* object);
+
+    uint8_t pad08[0x138];
+};
+
+class BSRangeNode : public NiNode
+{
+public:
+    virtual bool IsEqual(NiObject* object);
+
+    uint8_t cFlags;    // +0x140
+    uint8_t cMin;      // +0x141
+    uint8_t cMax;      // +0x142
+    uint8_t cCurrent;  // +0x143
+};
+
+// src: PC_PDB_2019 0x141cbff70
+bool BSRangeNode::IsEqual(NiObject* object)
+{
+    bool equal = NiNode::IsEqual(object);
+    if (equal)
+    {
+        BSRangeNode* node = static_cast<BSRangeNode*>(object);
+        equal = cMax == node->cMax && cCurrent == node->cCurrent && cMin == node->cMin;
+    }
+    return equal;
+}
+}   // namespace f4m_141cbff70
+
+// @f4 0x141cbffd0
+// BSRangeNode::CreateObject   bsrangenode.cpp:178
+namespace f4m_141cbffe0 {
+struct Result1;
+
+struct Result1
+{
+	void** pVtable;
+	char pad08[0x138];
+	unsigned int u140;
+};
+
+extern unsigned int DAT_1438cce00;
+extern MemoryManager DAT_1438cc980;
+extern void* DAT_142e2f448[];
+void MemoryManager_UpdateInitState(void*, void*);
+void BSNiNode_ctor(Result1*);
+
+Result1* BSRangeNode_CreateObject()
+{
+	if (DAT_1438cce00 != 2)
+	{
+	MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
+	}
+	Result1* r1 = static_cast<Result1*>(DAT_1438cc980.Allocate(0x150, 0x10, true));
+	if (r1)
+	{
+	BSNiNode_ctor(r1);
+	r1->u140 = 0xff000001;
+	r1->pVtable = DAT_142e2f448;
+	return r1;
+	}
+	return r1;
+}
+}   // namespace f4m_141cbffe0
+
+// @f4 0x141cc0050
+// BSRangeNode::BSRangeNode   bsrangenode.cpp:37
+namespace f4m_141cc0060 {
+struct FUN_141cc0060_Object {
+    void** vtable;
+    uint8_t base[0x138];
+    uint32_t flags;
+};
+
+void BSNiNode_ctor(FUN_141cc0060_Object* object);
+
+extern void* DAT_142e2f448[];
+
+// Constructor: runs the base constructor, installs the vtable and sets the initial flags.
+FUN_141cc0060_Object* BSRangeNode_ctor(FUN_141cc0060_Object* object)
+{
+    BSNiNode_ctor(object);
+    object->vtable = DAT_142e2f448;
+    object->flags = 0xff000001;
+    return object;
+}
+}   // namespace f4m_141cc0060
+
+// @f4 0x141cc0090
+// BSRangeNode::BSRangeNode   bsrangenode.cpp:48
+namespace f4m_141cc00a0 {
+uint64_t BSNiNode_ctor_2(uint64_t, uint64_t, uint8_t);
+
+extern unsigned char DAT_142e2f448[];
+
+uint64_t BSRangeNode_ctor_2(uint64_t arg1, uint64_t arg2)
+{
+    BSNiNode_ctor_2(arg1, arg2, 1);
+    *reinterpret_cast<uint32_t*>(arg1 + 0x140) = 0xff000001u;
+    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(DAT_142e2f448);
+    return arg1;
+}
+}   // namespace f4m_141cc00a0
+
+// @f4 0x141cc00d0
+// BSRangeNode::SetCurrent   bsrangenode.cpp:209
+namespace f4m_141cc00e0 {
+template <class T, class Owner>
+class NiTFlags {
+public:
+    bool GetBit(T uMask) const { return (m_uFlags & uMask) != 0; }
+
+    T m_uFlags;
+};
+
+class NiCamera;
+
+class NiUpdateData {
+public:
+    NiUpdateData() : fTime(0.0f), pCamera(nullptr), Flags(0), RenderObjects(0), FadeNodeDepth(0) {}
+
+    float fTime;
+    NiCamera* pCamera;
+    unsigned int Flags;
+    unsigned int RenderObjects;
+    unsigned int FadeNodeDepth;
+};
+
+class NiAVObject {
+public:
+    enum { APP_CULLED_MASK = 1 };
+
+    virtual ~NiAVObject();
+    virtual void VirtualSlot01();
+    virtual void VirtualSlot02();
+    virtual void VirtualSlot03();
+    virtual void VirtualSlot04();
+    virtual void VirtualSlot05();
+    virtual void VirtualSlot06();
+    virtual void VirtualSlot07();
+    virtual void VirtualSlot08();
+    virtual void VirtualSlot09();
+    virtual void VirtualSlot10();
+    virtual void VirtualSlot11();
+    virtual void VirtualSlot12();
+    virtual void VirtualSlot13();
+    virtual void VirtualSlot14();
+    virtual void VirtualSlot15();
+    virtual void VirtualSlot16();
+    virtual void VirtualSlot17();
+    virtual void VirtualSlot18();
+    virtual void VirtualSlot19();
+    virtual void VirtualSlot20();
+    virtual void VirtualSlot21();
+    virtual void VirtualSlot22();
+    virtual void VirtualSlot23();
+    virtual void VirtualSlot24();
+    virtual void VirtualSlot25();
+    virtual void VirtualSlot26();
+    virtual void VirtualSlot27();
+    virtual void VirtualSlot28();
+    virtual void VirtualSlot29();
+    virtual void VirtualSlot30();
+    virtual void VirtualSlot31();
+    virtual void VirtualSlot32();
+    virtual void VirtualSlot33();
+    virtual void VirtualSlot34();
+    virtual void VirtualSlot35();
+    virtual void VirtualSlot36();
+    virtual void VirtualSlot37();
+    virtual void VirtualSlot38();
+    virtual void VirtualSlot39();
+    virtual void VirtualSlot40();
+    virtual void VirtualSlot41();
+    virtual void VirtualSlot42();
+    virtual void VirtualSlot43();
+    virtual void VirtualSlot44();
+    virtual void SetAppCulled(bool bAppCulled);
+
+    bool GetAppCulled() const { return m_uFlags.GetBit(APP_CULLED_MASK); }
+    void Update(NiUpdateData& kUpdateData);
+
+    void* pUnknown08;
+    void* pUnknown10;
+    void* pUnknown18;
+    void* pUnknown20;
+    void* m_pkParent;
+    float m_kLocal[16];
+    float m_kWorld[16];
+    float m_kWorldBound[4];
+    float m_kPreviousWorld[16];
+    void* m_spCollisionObject;
+    NiTFlags<unsigned __int64, NiAVObject> m_uFlags;
+    unsigned __int64 uiUserData;
+    float fFadeAmount;
+    unsigned char eMultType;
+    unsigned char cMeshLODFadingLevel;
+    unsigned char ucCurrentMeshLODLevel;
+    unsigned char ucPreviousMeshLODLevel;
+};
+
+class NiNode : public NiAVObject {
+public:
+    void* m_kChildren[3];
+    unsigned int DirtyState;
+    float fMeshLODFadeAmount;
+};
+
+class BSNiNode : public NiNode {};
+
+class BSRangeNode;
+
+// Callback pointer in uninitialized data (zero in the file image, set at runtime).
+extern void (*BSRangeNode_pVisibilityChangedCB)(BSRangeNode*, bool);
+
+class BSRangeNode : public BSNiNode {
+public:
+    bool SetCurrent(unsigned char acVal);
+
+    bool bEnabled;
+    unsigned char cCurrent;
+    unsigned char cMin;
+    unsigned char cMax;
+};
+
+// src: PC_PDB_2019 0x141cc00e0
+bool BSRangeNode::SetCurrent(unsigned char acVal) {
+    const bool bVisible = !GetAppCulled();
+    const bool bInRange = acVal >= cMin && acVal <= cMax;
+    if (bVisible != bInRange) {
+        SetAppCulled(!bInRange);
+        if (BSRangeNode_pVisibilityChangedCB) {
+            BSRangeNode_pVisibilityChangedCB(this, bInRange);
+        } else if (bInRange) {
+            NiUpdateData kupdatedata;
+            Update(kupdatedata);
+        }
+    }
+    return bInRange;
+}
+}   // namespace f4m_141cc00e0
+
+// @f4 0x141cc0180
+// BSRangeNode::ParseNameForRanges   bsrangenode.cpp:241
+namespace f4m_141cc0190 {
+extern const char* (*imp_strstr)(const char*, const char*);   // strstr
+extern int (*imp_atoi)(const char*);                         // atoi
+extern const char DAT_142c6d088[];
+
+const char* BSFixedString_QString(void* fixedString) throw();
+
+class BSRangeNode
+{
+public:
+    virtual void v0();
+    void BSRangeNode_ParseNameForRanges();
+
+    char pad08[0x10 - 0x8];
+    char name[0x142 - 0x10];        // 0x10
+    uint8_t minValue;               // 0x142
+    uint8_t maxValue;               // 0x143
+};
+
+// Parses a trailing "low-high" or single number out of the name.
+void BSRangeNode::BSRangeNode_ParseNameForRanges()
+{
+    const char* text = BSFixedString_QString(name);
+    uint32_t length = (uint32_t)strlen(text);
+    uint32_t i = 1;
+    for (;;)
+    {
+        uint8_t c = text[length - i];
+        if (!((uint8_t)(c - '0') <= 9 || c == '-'))
+            break;
+        if (i > length)
+            break;
+        ++i;
+    }
+    text += length - i + 1;
+    int low = 0;
+    int high = 255;
+    const char* dash = imp_strstr(text, DAT_142c6d088);
+    if (dash)
+    {
+        if (dash != text)
+            low = imp_atoi(text);
+        if (dash[1] != 0)
+            high = imp_atoi(dash + 1);
+    }
+    else if (*text != 0)
+    {
+        low = imp_atoi(text);
+        high = low;
+    }
+    minValue = (uint8_t)(low < high ? low : high);
+    maxValue = (uint8_t)(low > high ? low : high);
+}
+}   // namespace f4m_141cc0190
+
+// @f4 0x141cc0290
+// BSRangeNode::`scalar deleting destructor'
+namespace f4m_141cc02a0 {
+extern int DAT_1438cce00;
+extern unsigned char DAT_1438cc980[];
+void MemoryManager_Deallocate(void*, void*, unsigned char);
+void MemoryManager_UpdateInitState(void*, void*);
+void BSNiNode_dtor(void*, int);
+
+void* BSRangeNode_scalar_deleting_destructor(void* apArg1, int apArg2)
+{
+    BSNiNode_dtor(apArg1, apArg2);
+    if ((apArg2 & 1) != 0)
+    {
+        if (DAT_1438cce00 != 2)
+        {
+            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
+        }
+        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 1);
+    }
+    return apArg1;
+}
+}   // namespace f4m_141cc02a0
+
+// @f4 0x141cc02f0
+// BSRangeNode::GetRTTI   bsrangenode.h:37
+namespace f4m_141cc0300 {
+struct NiRTTI;
+extern const NiRTTI BSRangeNode_ms_RTTI;
+
+class BSRangeNode {
+public:
+    virtual const NiRTTI* GetRTTI() const;
+};
+
+// src: RTTI identifies the class. Modding community identifies NiObject slot 2 as GetRTTI.
+const NiRTTI* BSRangeNode::GetRTTI() const
+{
+    return &BSRangeNode_ms_RTTI;
+}
+}   // namespace f4m_141cc0300
+
+// @f4 0x141cc0300
+// BSRangeNode::QCurrent   bsrangenode.h:52
+namespace f4m_141cc0310 {
+struct Object_141cc0310
+{
+    uint8_t BSRangeNode_QCurrent() const;
+
+    uint8_t unk00[0x141];
+    uint8_t value; // 0x141
+};
+
+// Returns the field at 0x141.
+uint8_t Object_141cc0310::BSRangeNode_QCurrent() const
+{
+    return value;
+}
+}   // namespace f4m_141cc0310
+
+// @f4 0x141cc0310
+// BSRangeNode::SetMax   bsrangenode.h:58
+namespace f4m_141cc0320 {
+struct Obj {
+    char m_pad[0x143];
+    unsigned char m_value;
+};
+
+void BSRangeNode_SetMax(Obj* self, unsigned char v) { self->m_value = v; }
+}   // namespace f4m_141cc0320
+
+// @f4 0x141cc0320
+// BSRangeNode::SetMin   bsrangenode.h:56
+namespace f4m_141cc0330 {
+struct Object141cc0330 {
+    char pad000[0x142];
+    bool flag;  // 142
+
+    void BSRangeNode_SetMin(bool value);
+};
+
+// Set the flag at +0x142.
+void Object141cc0330::BSRangeNode_SetMin(bool value)
+{
+    flag = value;
+}
+}   // namespace f4m_141cc0330
+
+// @f4 0x142af4850
+// `dynamic initializer for 'BSRangeNode::ms_RTTI''   bsrangenode.cpp:23
+namespace f4m_142af4860 {
+struct TypeRegistration;
+struct TypeInfo;
+extern TypeRegistration BSRangeNode_ms_RTTI;
+extern TypeInfo BSNiNode_ms_RTTI;
+void NiRTTI_ctor(TypeRegistration* registration, const char* name, TypeInfo* info);
+
+// Registers the BSRangeNode type by name.  src: STRING "BSRangeNode"
+void init_ms_RTTI()
+{
+    NiRTTI_ctor(&BSRangeNode_ms_RTTI, "BSRangeNode", &BSNiNode_ms_RTTI);
+}
+}   // namespace f4m_142af4860

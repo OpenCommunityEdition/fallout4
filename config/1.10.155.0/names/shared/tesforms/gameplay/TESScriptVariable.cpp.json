@@ -1,0 +1,17 @@
+{
+"1": {
+"?BSStringT_Set@f4m_140558170@@YAXPEAUDestString@1@PEBDI@Z": "?Set@?$BSStringT@D$0?0VDynamicMemoryManagementPol@@@@QEAA_NPEBD_K@Z",
+"?BSStringT_op_differs@f4m_1405582e0@@YA_NPEBUFixedString1405582e0@1@0@Z": "??9?$BSStringT@D$0?0VDynamicMemoryManagementPol@@@@QEBA_NAEBV0@@Z",
+"?CompareNullableTextEqual@f4m_140558280@@YA_NPEBQEBD0@Z": "??8?$BSStringT@D$0?0VDynamicMemoryManagementPol@@@@QEBA_NAEBV0@@Z",
+"?DAT_142c4bb83@f4m_140558170@@3DB": "??_C@_00CNPNBAHC@?$AA@",
+"?ScriptVariable_Load@f4m_140558220@@YAXPEAX0@Z": "?Load@ScriptVariable@@QEAAXPEAVTESFile@@@Z",
+"?ScriptVariable_ctor@f4m_140558150@@YAPEAUObject@1@PEAU21@@Z": "??0ScriptVariable@@QEAA@XZ",
+"?ScriptVariable_ctor_2@f4m_140558170@@YAPEAUDest@1@PEAU21@PEBUSrc@1@@Z": "??0ScriptVariable@@QEAA@PEAU0@@Z",
+"?TESFile_GetChunkData@f4m_140558220@@YAXPEAX0I@Z": "?GetChunkData@TESFile@@QEAA_NPEAXI@Z",
+"?TESFile_GetTESChunk@f4m_140558220@@YAIPEAX@Z": "?GetTESChunk@TESFile@@QEAA?AW4CHUNK_ID@@XZ"
+},
+"2": {
+"?ScriptVariable_Compare@f4m_1405581d0@@YA_NPEAUCompareObject@1@0@Z": "?Compare@ScriptVariable@@QEAA_NPEAU1@@Z",
+"BSStringT_op_differs": "??9?$BSStringT@D$0?0VDynamicMemoryManagementPol@@@@QEBA_NAEBV0@@Z"
+}
+}

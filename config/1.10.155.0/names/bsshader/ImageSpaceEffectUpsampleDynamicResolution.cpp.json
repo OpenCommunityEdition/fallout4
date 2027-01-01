@@ -1,0 +1,39 @@
+{
+"1": {
+"?DAT_14309e3a8@f4m_1428d8da0@@3PAPEAXA": "??_7ImageSpaceEffectUpsampleDynamicResolution@@6B@",
+"?DAT_14309e3a8@f4m_1428d8de0@@3QBQEBXB": "??_7ImageSpaceEffectUpsampleDynamicResolution@@6B@",
+"?DAT_14384fd50@f4m_1428d8fa0@@3IA": "?gRenderTargetManager@BSGraphics@@3VRenderTargetManager@1@A+0x20",
+"?DAT_14384fd54@f4m_1428d8fa0@@3IA": "?gRenderTargetManager@BSGraphics@@3VRenderTargetManager@1@A+0x24",
+"?DAT_143850cb8@f4m_1428d8fa0@@3MA": "?gRenderTargetManager@BSGraphics@@3VRenderTargetManager@1@A+0xf88",
+"?DAT_143850cbc@f4m_1428d8fa0@@3MA": "?gRenderTargetManager@BSGraphics@@3VRenderTargetManager@1@A+0xf8c",
+"?DAT_1438cc980@f4m_1428d9110@@3PAEA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
+"?DAT_1438cce00@f4m_1428d9110@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
+"?DestroyImageSpaceEffectUpsampleDynamicResolution@f4m_1428d8de0@@YAXPEAUImageSpaceEffectUpsampleDynamicResolution_Object@1@@Z": "??1ImageSpaceEffectUpsampleDynamicResolution@@UEAA@XZ",
+"?ImageSpaceEffectUpsampleDynamicResolution_IsActive@f4m_1428d9030@@YA_NPEBVImageSpaceEffectUpsampleDynamicResolution@1@@Z": "?IsActive@ImageSpaceEffectUpsampleDynamicResolution@@UEBA_NXZ",
+"?ImageSpaceEffectUpsampleDynamicResolution_UpdateParams@f4m_1428d8fa0@@YA_NPEAE0@Z": "?UpdateParams@ImageSpaceEffectUpsampleDynamicResolution@@UEAA_NPEAVImageSpaceEffectParam@@@Z",
+"?ImageSpaceEffectUpsampleDynamicResolution_ctor@f4m_1428d8da0@@YAPEAUObject@1@PEAU21@@Z": "??0ImageSpaceEffectUpsampleDynamicResolution@@QEAA@XZ",
+"?ImageSpaceEffectUpsampleDynamicResolution_dtor@f4m_1428d9110@@YAXPEAXH@Z": "??1ImageSpaceEffectUpsampleDynamicResolution@@UEAA@XZ",
+"?ImageSpaceEffectUpsampleDynamicResolution_scalar_deleting_destructor@f4m_1428d9110@@YAPEAXPEAXH@Z": "??_EImageSpaceEffectUpsampleDynamicResolution@@UEAAPEAXI@Z",
+"?ImageSpaceEffect_ctor@f4m_1428d8da0@@YAXPEAUObject@1@@Z": "??0ImageSpaceEffect@@QEAA@XZ",
+"?ImageSpaceEffect_dtor@f4m_1428d8de0@@YAXPEAX@Z": "??1ImageSpaceEffect@@UEAA@XZ",
+"?ImageSpaceShaderParam_SetPixelConstant@f4m_1428d8fa0@@YAXPEAEHMMMM@Z": "?SetPixelConstant@ImageSpaceShaderParam@@QEAAXHMMMM@Z",
+"?MemoryManager_Deallocate@f4m_1428d9110@@YAXPEAX0H@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
+"?MemoryManager_UpdateInitState@f4m_1428d9110@@YAXPEAX0@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z"
+},
+"2": {
+"??0ImageSpaceShaderParam@f4m_1428d8e50@@QEAA@XZ": "??0ImageSpaceShaderParam@@QEAA@XZ",
+"?Allocate@MemoryManager@f4m_1428d8e50@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
+"?DAT_1438cc980@f4m_1428d8e50@@3PADA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
+"?DAT_1438cce00@f4m_1428d8e50@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
+"?ImageSpaceEffect_ApplyEffectTextures@f4m_1428d9040@@YAXPEAUImageSpaceEffect@1@I@Z": "?ApplyEffectTextures@ImageSpaceEffect@@QEAAXH@Z",
+"?NiTArray_SetSize@f4m_1428d8e50@@YAXPEAXI@Z": "?SetSize@?$NiTArray@PEAVImageSpaceTexture@@V?$NiTMallocInterface@PEAVImageSpaceTexture@@@@@@QEAAXI@Z",
+"?Render@ImageSpaceEffectUpsampleDynamicResolution@f4m_1428d9040@@UEAAXPEAUBSTriShape@2@PEAUImageSpaceEffectParam@2@@Z": "?Render@ImageSpaceEffectUpsampleDynamicResolution@@UEAAXPEAVBSTriShape@@PEAVImageSpaceEffectParam@@@Z",
+"?ResizeConstantGroup@ImageSpaceShaderParam@f4m_1428d8e50@@QEAAXHH@Z": "?ResizeConstantGroup@ImageSpaceShaderParam@@QEAAXHH@Z",
+"?SetEffect@ImageSpaceEffect@f4m_1428d8e50@@QEAAXHPEAV12@PEAVImageSpaceEffectParam@2@H@Z": "?SetEffect@ImageSpaceEffect@@QEAAXHPEAV1@PEAVImageSpaceEffectParam@@H@Z",
+"?SetEffectCount@ImageSpaceEffect@f4m_1428d8e50@@QEAAXI@Z": "?SetEffectCount@ImageSpaceEffect@@QEAAXH@Z",
+"?SetEffectInputs@ImageSpaceEffect@f4m_1428d8e50@@QEAAXHHW4TextureFilterMode@BSGraphics@2@@Z": "?SetEffectInputs@ImageSpaceEffect@@QEAAXHHW4TextureFilterMode@BSGraphics@@@Z",
+"?Setup@ImageSpaceEffectUpsampleDynamicResolution@f4m_1428d8e50@@UEAAXPEAVImageSpaceManager@2@PEAVImageSpaceEffectParam@2@@Z": "?Setup@ImageSpaceEffectUpsampleDynamicResolution@@UEAAXPEAVImageSpaceManager@@PEAVImageSpaceEffectParam@@@Z",
+"?UpdateInitState@MemoryManager@f4m_1428d8e50@@KAXPEADPEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
+"?etMemContextS@f4m_1428d9040@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
+}
+}

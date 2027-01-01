@@ -1,13 +1,31 @@
-# Never commit game files, executables or build output.
+# Original game files
+/orig/
+
+# Generated
+/build/
+/build.ninja
+/.ninja_*
+/objdiff.json
+/compile_commands.json
+__pycache__/
+*.pyc
+
+# IDA databases
+*.i64
+*.idb
+*.id[0-2]
+*.nam
+*.til
+
+# Never commit binaries or game files
 *.exe
 *.dll
-*.obj
 *.lib
+*.obj
 *.pdb
 *.bsa
 *.esm
 *.esp
-results*.json
-/out/
-/obj/
-__pycache__/
+
+.vscode/
+.cache/

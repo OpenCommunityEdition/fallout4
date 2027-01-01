@@ -1,0 +1,20 @@
+{
+"1": {
+"??0hkbComputeWorldFromModelModifier@f4m_141f49290@@QEAA@XZ": "??0hkbComputeWorldFromModelModifier@@QEAA@XZ",
+"??0hkbComputeWorldFromModelModifier@f4m_141f49820@@QEAA@VhkFinishLoadedObjectFlag@1@@Z": "??0hkbComputeWorldFromModelModifier@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
+"??0hkbNode@f4m_141f49290@@QEAA@W4hkbNodeType@1@@Z": "??0hkbNode@@QEAA@W4hkbNodeType@@@Z",
+"??0hkbNode@f4m_141f49820@@QEAA@VhkFinishLoadedObjectFlag@1@@Z": "??0hkbNode@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
+"??_7hkbComputeWorldFromModelModifier@f4m_141f49290@@6B@": "??_7hkbComputeWorldFromModelModifier@@6B@",
+"??_7hkbComputeWorldFromModelModifier@f4m_141f49820@@6B@": "??_7hkbComputeWorldFromModelModifier@@6B@",
+"?cloneNode@hkbComputeWorldFromModelModifier@f4m_141f492d0@@UEBAPEAVhkbNode@2@AEAVhkbBehaviorGraph@2@@Z": "?cloneNode@hkbComputeWorldFromModelModifier@@UEBAPEAVhkbNode@@AEAVhkbBehaviorGraph@@@Z",
+"?cloneNode@hkbNode@f4m_141f492d0@@UEBAPEAV12@AEAVhkbBehaviorGraph@2@@Z": "?cloneNode@hkbNode@@UEBAPEAV1@AEAVhkbBehaviorGraph@@@Z",
+"?hkMemoryRouter_s_memoryRouter@f4m_141f49860@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
+"?hkbComputeWorldFromModelModifier_op_delete@f4m_141f49860@@YAXPEAUGameObject@1@_K@Z": "??3hkbComputeWorldFromModelModifier@@SAXPEAX_K@Z",
+"?target_141f498b0@f4m_141f498b0@@YAPEAUhkObj@1@PEAU21@I@Z": "??_EhkbComputeWorldFromModelModifier@@UEAAPEAXI@Z",
+"hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
+"hkbNode_dtor": "??1hkbNode@@UEAA@XZ"
+},
+"2": {
+"hkQsTransformf_identityStorage_f": "?hkQsTransformf_identityStorage@@3PAMA"
+}
+}

@@ -1,0 +1,9 @@
+{
+"1": {
+"?cleanupLoadedObjecthkCompressedMassProperties@f4m_1417b9d20@@YAXPEAX@Z": "cleanupLoadedObjecthkCompressedMassProperties",
+"?hkClass_ctor@f4m_142ae1a80@@YAXPEAXPEBDHI_JH2H0I22HH@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
+"?hkCompressedMassPropertiesClass_Members@f4m_142ae1a80@@3PAEA": "hkCompressedMassPropertiesClass_Members",
+"?hkCompressedMassPropertiesClass_f@f4m_142ae1a80@@3PAEA": "?hkCompressedMassPropertiesClass@@3VhkClass@@B",
+"?init_hkCompressedMassPropertiesClass@f4m_142ae1a80@@YAXXZ": "`dynamic initializer for 'hkCompressedMassPropertiesClass''"
+}
+}

@@ -1,0 +1,7 @@
+{
+"1": {
+"?hkbFootIkControlsModifierUtils_setLegOutputProperties@f4m_141fcbca0@@YAXAEAVhkbFootIkControlsModifier@1@PEAXH@Z": "?setLegOutputProperties@hkbFootIkControlsModifierUtils@@SAXAEAVhkbFootIkControlsModifier@@PEBUInternalLegData@hkbFootIkDriver@@H@Z",
+"?modifyInternal@hkbFootIkControlsModifierUtils@f4m_141fcbca0@@SAXAEAVhkbFootIkControlsModifier@2@AEAVhkbGeneratorOutput@2@PEBUInternalLegData@hkbFootIkDriver@2@H@Z": "?modifyInternal@hkbFootIkControlsModifierUtils@@SAXAEAVhkbFootIkControlsModifier@@AEAVhkbGeneratorOutput@@PEBUInternalLegData@hkbFootIkDriver@@H@Z",
+"?setLegOutputProperties@hkbFootIkControlsModifierUtils@f4m_141fcbdb0@@SAXAEAUhkbFootIkControlsModifier@2@PEBUInternalLegData@hkbFootIkDriver@2@H@Z": "?setLegOutputProperties@hkbFootIkControlsModifierUtils@@SAXAEAVhkbFootIkControlsModifier@@PEBUInternalLegData@hkbFootIkDriver@@H@Z"
+}
+}

@@ -1,0 +1,25 @@
+{
+"1": {
+"?DAT_14656aac8@f4m_142b017d0@@3PEBDEB": "?hkcdPlanarGeometryPlanesCollectionTypeInfo@@3VhkTypeInfo@@B+0x8",
+"?DAT_14656aad0@f4m_142b017d0@@3PEAXEA": "?hkcdPlanarGeometryPlanesCollectionTypeInfo@@3VhkTypeInfo@@B+0x10",
+"?DAT_14656aad8@f4m_142b017d0@@3PEAXEA": "?hkcdPlanarGeometryPlanesCollectionTypeInfo@@3VhkTypeInfo@@B+0x18",
+"?DAT_14656aae0@f4m_142b017d0@@3PEAXEA": "?hkcdPlanarGeometryPlanesCollectionTypeInfo@@3VhkTypeInfo@@B+0x20",
+"?DAT_14656aae8@f4m_142b017d0@@3_KA": "?hkcdPlanarGeometryPlanesCollectionTypeInfo@@3VhkTypeInfo@@B+0x28",
+"?cleanupLoadedObjecthkcdPlanarGeometryPlanesCollection_f@f4m_141de97c0@@YAXPEAUObject@1@@Z": "cleanupLoadedObjecthkcdPlanarGeometryPlanesCollection",
+"?cleanupLoadedObjecthkcdPlanarGeometryPlanesCollection_f@f4m_142b017d0@@YAXPEAX@Z": "cleanupLoadedObjecthkcdPlanarGeometryPlanesCollection",
+"?finishLoadedObjecthkcdPlanarGeometryPlanesCollection_f@f4m_141de97a0@@YAXPEAX@Z": "finishLoadedObjecthkcdPlanarGeometryPlanesCollection",
+"?finishLoadedObjecthkcdPlanarGeometryPlanesCollection_f@f4m_142b017d0@@YAXPEAX@Z": "finishLoadedObjecthkcdPlanarGeometryPlanesCollection",
+"?getVtablehkcdPlanarGeometryPlanesCollection_f@f4m_141de97d0@@YAPEAXXZ": "getVtablehkcdPlanarGeometryPlanesCollection",
+"?getVtablehkcdPlanarGeometryPlanesCollection_f@f4m_142b017d0@@YAPEAXXZ": "getVtablehkcdPlanarGeometryPlanesCollection",
+"?hkClass_ctor@f4m_142b01760@@YAXPEAXPEBD0I_JH0I0I22HH@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
+"?hkReferencedObjectClass_f@f4m_142b01760@@3PAEA": "?hkReferencedObjectClass@@3VhkClass@@B",
+"?hkcdPlanarGeometryPlanesCollectionClass_f@f4m_142b01760@@3PAEA": "?hkcdPlanarGeometryPlanesCollectionClass@@3VhkClass@@B",
+"?hkcdPlanarGeometryPlanesCollectionEnums@f4m_142b01760@@3PAEA": "hkcdPlanarGeometryPlanesCollectionEnums",
+"?hkcdPlanarGeometryPlanesCollectionTypeInfo_f@f4m_142b017d0@@3PEBDEB": "?hkcdPlanarGeometryPlanesCollectionTypeInfo@@3VhkTypeInfo@@B",
+"?hkcdPlanarGeometryPlanesCollection_Members@f4m_142b01760@@3PAEA": "?Members@hkcdPlanarGeometryPlanesCollection@@2QBUhkInternalClassMember@@B",
+"?hkcdPlanarGeometryPlanesCollection_ctor@f4m_141de97a0@@YAXPEAX@Z": "??0hkcdPlanarGeometryPlanesCollection@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
+"?init_hkcdPlanarGeometryPlanesCollectionClass@f4m_142b01760@@YAXXZ": "`dynamic initializer for 'hkcdPlanarGeometryPlanesCollectionClass''",
+"?init_hkcdPlanarGeometryPlanesCollectionTypeInfo@f4m_142b017d0@@YAXXZ": "`dynamic initializer for 'hkcdPlanarGeometryPlanesCollectionTypeInfo''",
+"hkcdPlanarGeometryPlanesCollection_ctor": "??0hkcdPlanarGeometryPlanesCollection@@QEAA@VhkFinishLoadedObjectFlag@@@Z"
+}
+}

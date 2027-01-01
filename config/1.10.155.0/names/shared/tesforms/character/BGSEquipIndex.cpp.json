@@ -1,0 +1,8 @@
+{
+"1": {
+"?BGSLoadGameBuffer_LoadDataEndian@f4m_1402abb70@@YAXPEAVBGSLoadGameBuffer@1@PEAXII@Z": "?LoadDataEndian@BGSLoadGameBuffer@@QEAAXPEAXII@Z",
+"?LoadFourByteField@f4m_1402abb70@@YAXAEAIPEAVBGSLoadGameBuffer@1@@Z": "?LoadGame@BGSEquipIndex@@QEAAXPEAVBGSLoadGameBuffer@@@Z",
+"BGSEquipIndex_SaveGame": "?SaveGame@BGSEquipIndex@@QEBAXPEAVBGSSaveGameBuffer@@@Z",
+"BGSSaveGameBuffer_ExpandBuffer": "?ExpandBuffer@BGSSaveGameBuffer@@IEAAXI@Z"
+}
+}

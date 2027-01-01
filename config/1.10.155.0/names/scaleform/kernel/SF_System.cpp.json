@@ -1,0 +1,12 @@
+{
+"1": {
+"?Scaleform_System_Destroy@f4m_142040910@@YAXXZ": "?Destroy@System@Scaleform@@SAXXZ",
+"?Scaleform_System_HasMemoryLeaks@f4m_142040910@@3_NA": "?HasMemoryLeaks@System@Scaleform@@2_NA",
+"?Scaleform_System_Init@f4m_142040960@@YAXPEAXPEAUObject@1@@Z": "?Init@System@Scaleform@@SAXAEBUHeapDesc@MemoryHeap@2@PEAVSysAllocBase@2@@Z",
+"?Scaleform_Thread_FinishAllThreads@f4m_142040910@@YAXXZ": "?FinishAllThreads@Thread@Scaleform@@SAXXZ",
+"?Scaleform_Timer_initializeTimerSystem@f4m_142040960@@YAXPEAX0@Z": "?initializeTimerSystem@Timer@Scaleform@@CAXXZ",
+"?Scaleform_Timer_shutdownTimerSystem@f4m_142040910@@YAXXZ": "?shutdownTimerSystem@Timer@Scaleform@@CAXXZ",
+"?System_pSysAlloc@f4m_142040910@@3PEAUManager_142040910@1@EA": "System_pSysAlloc",
+"?System_pSysAlloc@f4m_142040960@@3PEAXEA": "System_pSysAlloc"
+}
+}

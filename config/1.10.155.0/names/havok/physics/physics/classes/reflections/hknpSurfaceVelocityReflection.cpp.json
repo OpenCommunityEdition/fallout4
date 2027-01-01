@@ -1,0 +1,11 @@
+{
+"1": {
+"?hkClass_ctor@f4m_142ae8770@@YAXPEAXPEBD0H0H0H0H00II@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
+"?hkReferencedObjectClass_f@f4m_142ae8770@@3PADA": "?hkReferencedObjectClass@@3VhkClass@@B",
+"?hknpSurfaceVelocityClass_f@f4m_141a82ae0@@3PAEA": "?hknpSurfaceVelocityClass@@3VhkClass@@B",
+"?hknpSurfaceVelocityClass_f@f4m_142ae8770@@3PADA": "?hknpSurfaceVelocityClass@@3VhkClass@@B",
+"?hknpSurfaceVelocityEnums@f4m_142ae8770@@3PADA": "hknpSurfaceVelocityEnums",
+"?hknpSurfaceVelocity_staticClass@f4m_141a82ae0@@YAPEAXXZ": "?staticClass@hknpSurfaceVelocity@@SAAEBVhkClass@@XZ",
+"?init_hknpSurfaceVelocityClass@f4m_142ae8770@@YAXXZ": "`dynamic initializer for 'hknpSurfaceVelocityClass''"
+}
+}

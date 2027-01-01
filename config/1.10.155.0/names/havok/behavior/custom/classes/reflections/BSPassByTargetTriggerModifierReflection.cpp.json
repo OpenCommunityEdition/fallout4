@@ -1,0 +1,27 @@
+{
+"1": {
+"??0BSPassByTargetTriggerModifier@f4m_141df1e30@@QEAA@VhkFinishLoadedObjectFlag@1@@Z": "??0BSPassByTargetTriggerModifier@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
+"?BSPassByTargetTriggerModifierClass_Members@f4m_142b08000@@3PAEA": "BSPassByTargetTriggerModifierClass_Members",
+"?BSPassByTargetTriggerModifierClass_f@f4m_142b08000@@3PAEA": "?BSPassByTargetTriggerModifierClass@@3VhkClass@@B",
+"?BSPassByTargetTriggerModifierTypeInfo_f@f4m_142b08070@@3PEBXEB": "?BSPassByTargetTriggerModifierTypeInfo@@3VhkTypeInfo@@B",
+"?BSPassByTargetTriggerModifier_Default@f4m_142b08000@@3PAEA": "BSPassByTargetTriggerModifier_Default",
+"?BSPassByTargetTriggerModifier_ctor@f4m_141df1e00@@YAXPEAX@Z": "??0BSPassByTargetTriggerModifier@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
+"?DAT_142e7baf8@f4m_142b08070@@3PADA": "??_C@_0BO@DBCGPMIN@BSPassByTargetTriggerModifier?$AA@",
+"?DAT_142e7bb18@f4m_142b08070@@3PADA": "??_C@_0BP@FBEAJKDI@?$CBBSPassByTargetTriggerModifier?$AA@",
+"?DAT_14656ed88@f4m_142b08070@@3PEBXEB": "?BSPassByTargetTriggerModifierTypeInfo@@3VhkTypeInfo@@B+0x8",
+"?DAT_14656ed90@f4m_142b08070@@3P6AXXZEA": "?BSPassByTargetTriggerModifierTypeInfo@@3VhkTypeInfo@@B+0x10",
+"?DAT_14656ed98@f4m_142b08070@@3P6AXXZEA": "?BSPassByTargetTriggerModifierTypeInfo@@3VhkTypeInfo@@B+0x18",
+"?DAT_14656eda0@f4m_142b08070@@3PEAXEA": "?BSPassByTargetTriggerModifierTypeInfo@@3VhkTypeInfo@@B+0x20",
+"?DAT_14656eda8@f4m_142b08070@@3_KA": "?BSPassByTargetTriggerModifierTypeInfo@@3VhkTypeInfo@@B+0x28",
+"?cleanupLoadedObjectBSPassByTargetTriggerModifier_f@f4m_141df1e20@@YAXPEAUObject@1@@Z": "cleanupLoadedObjectBSPassByTargetTriggerModifier",
+"?cleanupLoadedObjectBSPassByTargetTriggerModifier_f@f4m_142b08070@@YAXXZ": "cleanupLoadedObjectBSPassByTargetTriggerModifier",
+"?finishLoadedObjectBSPassByTargetTriggerModifier_f@f4m_141df1e00@@YAXPEAX@Z": "finishLoadedObjectBSPassByTargetTriggerModifier",
+"?finishLoadedObjectBSPassByTargetTriggerModifier_f@f4m_142b08070@@YAXXZ": "finishLoadedObjectBSPassByTargetTriggerModifier",
+"?getVtableBSPassByTargetTriggerModifier@f4m_141df1e30@@YAPEAXXZ": "getVtableBSPassByTargetTriggerModifier",
+"?getVtableBSPassByTargetTriggerModifier_f@f4m_142b08070@@YAPEAXXZ": "getVtableBSPassByTargetTriggerModifier",
+"?hkClass_ctor@f4m_142b08000@@YAXPEAXPEBD0I_JH2H0I02HI@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
+"?hkbModifierClass@f4m_142b08000@@3PAEA": "?hkbModifierClass@@3VhkClass@@B",
+"?init_BSPassByTargetTriggerModifierClass@f4m_142b08000@@YAXXZ": "`dynamic initializer for 'BSPassByTargetTriggerModifierClass''",
+"?init_BSPassByTargetTriggerModifierTypeInfo@f4m_142b08070@@YAXXZ": "`dynamic initializer for 'BSPassByTargetTriggerModifierTypeInfo''"
+}
+}

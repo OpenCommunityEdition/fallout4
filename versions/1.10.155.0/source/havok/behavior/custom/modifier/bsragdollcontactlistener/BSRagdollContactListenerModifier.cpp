@@ -1,0 +1,534 @@
+#include "f4_common.h"
+#include "hkPlanarPrelude.h"
+#include <xmmintrin.h>
+#include <intrin.h>
+#include <stdint.h>
+
+// @f4 0x141f71d40
+// BSRagdollContactListenerModifier::BSRagdollContactListenerModifier   bsragdollcontactlistenermodifier.cpp:25
+namespace f4m_141f71d50 {
+class __declspec(novtable) hkbModifier {
+public:
+    __forceinline explicit hkbModifier(uint32_t type) {
+        hkbNode_ctor(type);
+        enable = true;
+    }
+    virtual ~hkbModifier();
+
+    void hkbNode_ctor(uint32_t type);
+
+    uint8_t unk08[0x28];
+    uint64_t flags;
+    uint8_t unk38[0x18];
+    bool enable;
+    uint8_t pad51[7];
+};
+
+struct ContactListenerState {
+    __forceinline ContactListenerState() : contactEvent(0xffffffff), bones(0), payload(0), throwEvent(false) {}
+
+    uint32_t contactEvent;
+    uint32_t pad04;
+    void* bones;
+    void* payload;
+    bool throwEvent;
+};
+
+class BSRagdollContactListenerModifier : public hkbModifier {
+public:
+    __forceinline BSRagdollContactListenerModifier() : hkbModifier(0x77) {
+        flags |= 2;
+    }
+    virtual ~BSRagdollContactListenerModifier();
+
+    BSRagdollContactListenerModifier* BSRagdollContactListenerModifier_ctor();
+
+    ContactListenerState state;
+};
+
+// Constructs the modifier in place.
+BSRagdollContactListenerModifier* BSRagdollContactListenerModifier::BSRagdollContactListenerModifier_ctor() {
+    this->BSRagdollContactListenerModifier::BSRagdollContactListenerModifier();
+    return this;
+}
+}   // namespace f4m_141f71d50
+
+// @f4 0x141f71d90
+// BSRagdollContactListenerModifier::BSRagdollContactListenerModifier   bsragdollcontactlistenermodifier.cpp:36
+namespace f4m_141f71da0 {
+// BSRagdollContactListenerModifier vtable.  src: RTTI (??_7BSRagdollContactListenerModifier@@6B@)
+extern "C" char DAT_142ea61e8[];
+
+// The base node constructor.  src: traced callee
+extern "C" void hkbNode_ctor_2(void* self, int nArg);
+
+// The constructor argument record.  src: reasoned name
+struct ModifierInit {
+    int m_nValue;   // +0x00
+};
+
+// The ragdoll contact listener modifier.  src: RTTI (BSRagdollContactListenerModifier)
+struct BSRagdollContactListenerModifier {
+    void* m_pVTable;              // +0x00
+    uint8_t m_pad08[0x28];
+    volatile uint64_t m_uFlags30; // +0x30
+    uint8_t m_pad38[0x0b];
+    uint8_t m_ucField43;          // +0x43
+    uint8_t m_pad44[0x2c];
+    uint8_t m_ucField70;          // +0x70
+};
+
+// Initialises the modifier.  src: RTTI (BSRagdollContactListenerModifier)
+BSRagdollContactListenerModifier* BSRagdollContactListenerModifier_ctor_2(
+    BSRagdollContactListenerModifier* self, ModifierInit arg)
+{
+    hkbNode_ctor_2(self, arg.m_nValue);
+
+    self->m_pVTable = DAT_142ea61e8;
+    self->m_ucField70 = 0;
+    self->m_uFlags30 |= 2;
+
+    if (arg.m_nValue)
+        self->m_ucField43 = 0x77;
+
+    return self;
+}
+}   // namespace f4m_141f71da0
+
+// @f4 0x141f71dd0
+// BSRagdollContactListenerModifier::~BSRagdollContactListenerModifier   bsragdollcontactlistenermodifier.cpp:72
+namespace f4m_141f71de0 {
+class Shared_141f71de0
+{
+public:
+	virtual void v0();
+	virtual void v1();
+	virtual void v2();
+	virtual void Destroy();
+
+	union
+	{
+		volatile long state;        // 0x08
+		struct
+		{
+			uint16_t count;
+			uint16_t extra;
+		};
+	};
+
+	void Release() throw()
+	{
+		if (extra)
+		{
+			long old, desired;
+			do
+			{
+				old = state;
+				desired = old ^ (((old - 1) ^ old) & 0xffff);
+			} while (_InterlockedCompareExchange(&state, desired, old) != old);
+			if ((desired & 0xffff) == 0)
+				Destroy();
+		}
+	}
+};
+
+
+class hkBase_FUN_14171ccb0
+{
+public:
+    virtual ~hkBase_FUN_14171ccb0() throw();
+
+    uint16_t m_referenceCount;      // 0x08
+    uint16_t m_memSizeAndFlags;     // 0x0a
+    char pad10[0x50];
+};
+
+// src: RTTI
+class BSRagdollContactListenerModifier : public hkBase_FUN_14171ccb0
+{
+public:
+    virtual ~BSRagdollContactListenerModifier() throw();
+
+    Shared_141f71de0* shared60;     // 0x60
+    Shared_141f71de0* shared68;     // 0x68
+};
+
+BSRagdollContactListenerModifier::~BSRagdollContactListenerModifier() throw()
+{
+    Shared_141f71de0** p = &shared68;
+    if (*p)
+        (*p)->Release();
+    *p = 0;
+    p = &shared60;
+    if (*p)
+        (*p)->Release();
+    *p = 0;
+}
+}   // namespace f4m_141f71de0
+
+// @f4 0x141f71ea0
+// BSRagdollContactListenerModifier::collectBindables   bsragdollcontactlistenermodifier.cpp:86
+namespace f4m_141f71eb0 {
+struct Visitor_141f71eb0 {
+    virtual void Visit(void* object);
+};
+
+struct Listener_141f71eb0 {
+    virtual void Unused0();
+    virtual void Unused1();
+    virtual void Unused2();
+    virtual void Unused3();
+    virtual void Accept(Visitor_141f71eb0* visitor);
+};
+
+// src: RTTI (slot 4 of BSRagdollContactListenerModifier's vtable); the function's name is not known. Lets the visitor
+// visit the modifier, then hands it to the modifier's listener (+0x68) when there is one.
+void BSRagdollContactListenerModifier_collectBindables(char* object, Visitor_141f71eb0* visitor)
+{
+    visitor->Visit(object);
+    Listener_141f71eb0* listener = *reinterpret_cast<Listener_141f71eb0**>(object + 0x68);
+    if (listener) {
+        listener->Accept(visitor);
+    }
+}
+}   // namespace f4m_141f71eb0
+
+// @f4 0x141f71ee0
+// BSRagdollContactListenerModifier::cloneNode   bsragdollcontactlistenermodifier.cpp:79
+namespace f4m_141f71ef0 {
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
+extern "C" extern uint32_t hkMemoryRouter_s_memoryRouter;
+extern "C" void* BSRagdollContactListenerModifier_ctor_3(void* mem, void* arg);
+
+struct hkMemoryAllocator {
+    virtual ~hkMemoryAllocator();
+    virtual void* blockAlloc(int numBytes);
+    virtual void blockFree(void* p, int numBytes);
+};
+
+struct hkMemoryRouter {
+    uint64_t unk00[11];
+    hkMemoryAllocator* m_heap;
+};
+
+// src: Havok SDK (hkMemoryRouter heap alloc + construct)
+void* AllocAndConstruct_141f71ef0(void* arg) {
+    hkMemoryRouter* router = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    void* mem = router->m_heap->blockAlloc(0x78);
+    return mem ? BSRagdollContactListenerModifier_ctor_3(mem, arg) : 0;
+}
+}   // namespace f4m_141f71ef0
+
+// @f4 0x141f71f30
+// BSRagdollContactListenerModifier::activate   bsragdollcontactlistenermodifier.cpp:99
+namespace f4m_141f71f40 {
+void BSIRagdollContactListenerModifierSingleton_ModifyListenerAttachment(void*, void*, unsigned char);
+
+void BSRagdollContactListenerModifier_activate(void* apArg1, void* apArg2)
+{
+    BSIRagdollContactListenerModifierSingleton_ModifyListenerAttachment(apArg2, apArg1, 1);
+}
+}   // namespace f4m_141f71f40
+
+// @f4 0x141f71f50
+// BSRagdollContactListenerModifier::deactivate   bsragdollcontactlistenermodifier.cpp:106
+namespace f4m_141f71f60 {
+void BSIRagdollContactListenerModifierSingleton_ModifyListenerAttachment(void*, void*, int);
+
+void BSRagdollContactListenerModifier_deactivate(void* apArg1, void* apArg2)
+{
+    BSIRagdollContactListenerModifierSingleton_ModifyListenerAttachment(apArg2, apArg1, 0);
+}
+}   // namespace f4m_141f71f60
+
+// @f4 0x141f72300
+// BSRagdollContactListenerModifier::update   bsragdollcontactlistenermodifier.cpp:114
+namespace f4m_141f72310 {
+class hkbEvent
+{
+public:
+    int m_id;        // 0x00
+    void* m_payload; // 0x08
+    void* m_sender;  // 0x10
+};
+
+template <class T>
+struct hkQueue
+{
+    void enqueue(const T& element);
+};
+
+struct hkbCharacter
+{
+    uint8_t unk00[0xb8];
+    hkQueue<hkbEvent>* m_eventQueue; // 0xb8
+};
+
+struct hkbSymbolIdMap
+{
+    virtual void* unk00();
+    virtual void* unk08();
+    virtual void* unk10();
+    virtual void* unk18();
+    virtual int getExternal(int id); // 0x20
+};
+
+struct hkbBehaviorGraph
+{
+    uint8_t unk00[0xf0];
+    hkbSymbolIdMap* m_eventIdMap; // 0xf0
+};
+
+struct hkbContext
+{
+    hkbCharacter* m_character;        // 0x00
+    hkbBehaviorGraph* m_rootBehavior; // 0x08
+    hkbBehaviorGraph* m_behavior;     // 0x10
+    uint8_t unk18[8];
+    hkQueue<hkbEvent>* m_eventQueue;  // 0x20
+};
+
+struct hkbEventProperty
+{
+    int m_id;        // 0x58
+    void* m_payload; // 0x60
+};
+
+// src: PC_PDB_2019 0x141f72310
+class BSRagdollContactListenerModifier
+{
+public:
+    virtual void update(const hkbContext& arContext, float);
+
+    uint8_t unk08[0x50];             // hkbModifier base
+    hkbEventProperty m_contactEvent; // 0x58
+    uint8_t unk68[8];                // m_bones
+    hkBool m_throwEvent;             // 0x70
+};
+
+void BSRagdollContactListenerModifier::update(const hkbContext& arContext, float)
+{
+    int m_id;
+    hkQueue<hkbEvent>* m_eventQueue;
+    hkbSymbolIdMap* m_pntr;
+    void* m_payload;
+    hkbEvent element;
+
+    if (m_throwEvent && (m_id = m_contactEvent.m_id) != -1)
+    {
+        m_eventQueue = arContext.m_eventQueue;
+        m_pntr = arContext.m_behavior->m_eventIdMap;
+        if (m_eventQueue == nullptr)
+            m_eventQueue = arContext.m_character->m_eventQueue;
+        m_payload = m_contactEvent.m_payload;
+        element.m_id = m_id;
+        element.m_sender = this;
+        element.m_payload = m_payload;
+        if (m_pntr != nullptr)
+            element.m_id = m_pntr->getExternal(m_id);
+        m_eventQueue->enqueue(element);
+        m_throwEvent = false;
+    }
+    else
+    {
+        m_throwEvent = false;
+    }
+}
+}   // namespace f4m_141f72310
+
+// @f4 0x141f72580
+// BSRagdollContactListenerModifier::operator new   bsragdollcontactlistenermodifier.h:30
+namespace f4m_141f72590 {
+// Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
+// hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
+// code needs; offsets as in the x64 build.
+typedef unsigned char hkUint8;
+typedef unsigned short hkUint16;
+typedef unsigned int hkUint32;
+typedef unsigned long long hkUlong;
+typedef unsigned long long hk_size_t;
+
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
+
+template<typename T>
+class hkThreadLocalData
+{
+public:
+    T getData() const { return (T)(hkUlong)TlsGetValue(m_slotID); }
+    unsigned long m_slotID;
+};
+
+class hkBool
+{
+public:
+    hkBool() {}
+    hkBool(bool b) { m_bool = static_cast<char>(b); }
+    char m_bool;
+};
+
+class hkMemoryAllocator
+{
+public:
+    virtual ~hkMemoryAllocator();
+    virtual void* blockAlloc(int numBytes) = 0;
+    virtual void blockFree(void* p, int numBytes) = 0;
+};
+
+template<typename T> class hkThreadLocalData;
+class hkMemoryRouter;
+extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
+
+class hkMemoryRouter
+{
+public:
+    typedef hkMemoryAllocator Allocator;
+    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
+    Allocator& heap() { return *m_heap; }
+protected:
+    char m_stack[0x50];         // hkLifoAllocator
+    Allocator* m_temp;          // +0x50
+    Allocator* m_heap;          // +0x58
+    Allocator* m_debug;
+    Allocator* m_solver;
+    void* m_userData;
+    hkUint32 m_refObjLocalStore;
+};
+
+class hkBaseObject
+{
+public:
+    virtual ~hkBaseObject() {}
+    virtual void __first_virtual_table_function__() {}
+};
+
+class hkReferencedObject : public hkBaseObject
+{
+public:
+    void operator delete(void* p, hk_size_t nbytes)
+    {
+        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
+        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
+    }
+    virtual ~hkReferencedObject() {}
+    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
+    virtual const void* getClassType() const;
+    virtual void calcContentStatistics(void* collector, const void* cls) const;
+    hkUint32 m_memSizeAndRefCount;
+};
+
+// operator new of a Havok class: a heap block of nbytes (hkMemoryRouter.h), out of line
+void* BSRagdollContactListenerModifier_op_new(hk_size_t nbytes)
+{
+    return hkMemoryRouter::getInstance().heap().blockAlloc(static_cast<int>(nbytes));
+}
+}   // namespace f4m_141f72590
+
+// @f4 0x141f725b0
+// BSRagdollContactListenerModifier::operator delete   bsragdollcontactlistenermodifier.h:30
+namespace f4m_141f725c0 {
+// Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
+// hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
+// code needs; offsets as in the x64 build.
+typedef unsigned char hkUint8;
+typedef unsigned short hkUint16;
+typedef unsigned int hkUint32;
+typedef unsigned long long hkUlong;
+typedef unsigned long long hk_size_t;
+
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
+
+template<typename T>
+class hkThreadLocalData
+{
+public:
+    T getData() const { return (T)(hkUlong)TlsGetValue(m_slotID); }
+    unsigned long m_slotID;
+};
+
+class hkBool
+{
+public:
+    hkBool() {}
+    hkBool(bool b) { m_bool = static_cast<char>(b); }
+    char m_bool;
+};
+
+class hkMemoryAllocator
+{
+public:
+    virtual ~hkMemoryAllocator();
+    virtual void* blockAlloc(int numBytes) = 0;
+    virtual void blockFree(void* p, int numBytes) = 0;
+};
+
+template<typename T> class hkThreadLocalData;
+class hkMemoryRouter;
+extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
+
+class hkMemoryRouter
+{
+public:
+    typedef hkMemoryAllocator Allocator;
+    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
+    Allocator& heap() { return *m_heap; }
+protected:
+    char m_stack[0x50];         // hkLifoAllocator
+    Allocator* m_temp;          // +0x50
+    Allocator* m_heap;          // +0x58
+    Allocator* m_debug;
+    Allocator* m_solver;
+    void* m_userData;
+    hkUint32 m_refObjLocalStore;
+};
+
+class hkBaseObject
+{
+public:
+    virtual ~hkBaseObject() {}
+    virtual void __first_virtual_table_function__() {}
+};
+
+class hkReferencedObject : public hkBaseObject
+{
+public:
+    void operator delete(void* p, hk_size_t nbytes)
+    {
+        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
+        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
+    }
+    virtual ~hkReferencedObject() {}
+    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
+    virtual const void* getClassType() const;
+    virtual void calcContentStatistics(void* collector, const void* cls) const;
+    hkUint32 m_memSizeAndRefCount;
+};
+
+// hkReferencedObject::operator delete (HK_DECLARE_CLASS_ALLOCATOR, hkMemoryRouter.h), out of line
+void BSRagdollContactListenerModifier_op_delete(void* p, hk_size_t nbytes)
+{
+    hkReferencedObject::operator delete(p, nbytes);
+}
+}   // namespace f4m_141f725c0
+
+// @f4 0x141f72600
+// BSRagdollContactListenerModifier::`scalar deleting destructor'
+namespace f4m_141f72610 {
+void BSRagdollContactListenerModifier_dtor(void* object);
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
+extern unsigned long hkMemoryRouter_s_memoryRouter;
+typedef void (*FreePhysicsStorage)(void*, void*, uint32_t);
+
+// src: RTTI BSRagdollContactListenerModifier; REASONED destroys the object and conditionally releases its storage.
+void* DeleteBSRagdollContactListenerModifier(void* object, uint32_t flags) {
+    BSRagdollContactListenerModifier_dtor(object);
+    if (flags & 1) {
+        uint16_t storedSize = *reinterpret_cast<uint16_t*>(static_cast<unsigned char*>(object) + 0xA);
+        const uint32_t size = storedSize == 0xFFFF ? 120 : storedSize;
+        auto context = static_cast<unsigned char*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+        void* allocator = *reinterpret_cast<void**>(context + 0x58);
+        auto methods = *static_cast<FreePhysicsStorage**>(allocator);
+        methods[2](allocator, object, size);
+    }
+    return object;
+}
+}   // namespace f4m_141f72610

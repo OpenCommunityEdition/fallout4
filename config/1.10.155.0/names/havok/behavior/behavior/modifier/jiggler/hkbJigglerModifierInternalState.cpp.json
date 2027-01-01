@@ -1,0 +1,12 @@
+{
+"1": {
+"??_7hkbJigglerModifierInternalState@f4m_141fcc140@@6B@": "??_7hkbJigglerModifierInternalState@@6B@",
+"?createInternalState@hkbJigglerModifier@f4m_141fcc140@@UEAAPEAVhkReferencedObject@2@XZ": "?createInternalState@hkbJigglerModifier@@UEAAPEAVhkReferencedObject@@XZ",
+"?getInternalState@hkbJigglerModifier@f4m_141fcc1b0@@UEBAXAEAVhkReferencedObject@2@@Z": "?getInternalState@hkbJigglerModifier@@UEBAXAEAVhkReferencedObject@@@Z",
+"?hkMemoryRouter_s_memoryRouter@f4m_141fcc140@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
+"?hkMemoryRouter_s_memoryRouter@f4m_141fcc4d0@@3IA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
+"?hkbJigglerModifierInternalState_op_new@f4m_141fcc4d0@@YAX_K@Z": "??2hkbJigglerModifierInternalState@@SAPEAX_K@Z",
+"?setInternalState@hkbJigglerModifier@f4m_141fcc320@@UEAAXAEBVhkReferencedObject@2@@Z": "?setInternalState@hkbJigglerModifier@@UEAAXAEBVhkReferencedObject@@@Z",
+"hkContainerHeapAllocator_s_alloc": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A"
+}
+}

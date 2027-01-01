@@ -1,0 +1,29 @@
+{
+"1": {
+"??2hkbTimerModifierInternalState@f4m_141de7980@@SAPEAX_KPEAX@Z": "??2hkbTimerModifierInternalState@@SAPEAX_KPEAX@Z",
+"?DAT_142c4a7c0@f4m_141de7970@@3PAEA": "??_7hkBaseObject@@6B@",
+"?DAT_142e5e750@f4m_141de7920@@3EA": "??_7hkbTimerModifierInternalState@@6B@",
+"?DAT_142e5e750@f4m_141de7950@@3PAEA": "??_7hkbTimerModifierInternalState@@6B@",
+"?DAT_142e5e750@f4m_141de7960@@3PAEA": "??_7hkbTimerModifierInternalState@@6B@",
+"?cleanupLoadedObjecthkbTimerModifierInternalState_f@f4m_141de7940@@YAXPEAUObject@1@@Z": "cleanupLoadedObjecthkbTimerModifierInternalState",
+"?cleanupLoadedObjecthkbTimerModifierInternalState_f@f4m_142afffb0@@YAXPEAX@Z": "cleanupLoadedObjecthkbTimerModifierInternalState",
+"?finishLoadedObjecthkbTimerModifierInternalState_f@f4m_141de7920@@YAXPEAX@Z": "finishLoadedObjecthkbTimerModifierInternalState",
+"?finishLoadedObjecthkbTimerModifierInternalState_f@f4m_142afffb0@@YAXPEAX@Z": "finishLoadedObjecthkbTimerModifierInternalState",
+"?getVtablehkbTimerModifierInternalState_f@f4m_141de7950@@YAPEAXXZ": "getVtablehkbTimerModifierInternalState",
+"?getVtablehkbTimerModifierInternalState_f@f4m_142afffb0@@YAPEAXXZ": "getVtablehkbTimerModifierInternalState",
+"?hkClass_ctor@f4m_142afff40@@YAXPEAXPEBD0I_JH2H0I22HH@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
+"?hkMemoryRouter_s_memoryRouter@f4m_141de7990@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
+"?hkReferencedObjectClass_f@f4m_142afff40@@3PAEA": "?hkReferencedObjectClass@@3VhkClass@@B",
+"?hkbTimerModifierInternalStateClass_Members@f4m_142afff40@@3PAEA": "hkbTimerModifierInternalStateClass_Members",
+"?hkbTimerModifierInternalStateClass_f@f4m_142afff40@@3PAEA": "?hkbTimerModifierInternalStateClass@@3VhkClass@@B",
+"?hkbTimerModifierInternalStateTypeInfo_f@f4m_142afffb0@@3UTypeInfo_142afffb0@1@A": "?hkbTimerModifierInternalStateTypeInfo@@3VhkTypeInfo@@B",
+"?hkbTimerModifierInternalState_ctor@f4m_141de7960@@YAPEAUObject@1@PEAU21@@Z": "??0hkbTimerModifierInternalState@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
+"?hkbTimerModifierInternalState_dtor@f4m_141de7970@@YAPEAXPEAUObject@1@@Z": "??1hkbTimerModifierInternalState@@UEAA@XZ",
+"?hkbTimerModifierInternalState_op_delete@f4m_141de7990@@YAXPEAUGameObject@1@_K@Z": "??3hkbTimerModifierInternalState@@SAXPEAX_K@Z",
+"?init_hkbTimerModifierInternalStateClass@f4m_142afff40@@YAXXZ": "`dynamic initializer for 'hkbTimerModifierInternalStateClass''",
+"?init_hkbTimerModifierInternalStateTypeInfo@f4m_142afffb0@@YAXXZ": "`dynamic initializer for 'hkbTimerModifierInternalStateTypeInfo''",
+"?target_141de79e0@f4m_141de79e0@@YAPEAUhkObj@1@PEAU21@I@Z": "??_EhkbTimerModifierInternalState@@UEAAPEAXI@Z",
+"DAT_142c4a7c0": "??_7hkBaseObject@@6B@",
+"hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A"
+}
+}

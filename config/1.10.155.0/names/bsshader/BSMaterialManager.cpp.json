@@ -1,0 +1,35 @@
+{
+"1": {
+"??0BSMaterialManager@f4m_14285fa50@@QEAA@XZ": "??0BSMaterialManager@@QEAA@XZ",
+"?AcquireRead_f@f4m_1428600e0@@YAXPECJPEAI@Z": "?AcquireRead@?A0xc4240a28@@YAXAEAV?$BSTAtomicValue@$$CCI@@AEAVBSSafeSleep@@@Z",
+"?AcquireWrite_f@?A0x@f4m_142860190@@YAXAEAU?$BSTAtomicValue_142860190@$$CCJ@2@AEAVBSSafeSleep@2@@Z": "?AcquireWrite@?A0xc4240a28@@YAXAEAV?$BSTAtomicValue@$$CCI@@AEAVBSSafeSleep@@@Z",
+"?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
+"?Allocate@MemoryManager@f4m_14285fa50@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
+"?BSMaterialManagerUtil_RegisterHits@f4m_14285fb00@@3U?$BSTAtomicValue@I@1@A": "?RegisterHits@BSMaterialManagerUtil@@3V?$BSTAtomicValue@I@@A",
+"?BSMaterialManagerUtil_RegisterMisses@f4m_14285fb00@@3U?$BSTAtomicValue@I@1@A": "?RegisterMisses@BSMaterialManagerUtil@@3V?$BSTAtomicValue@I@@A",
+"?BSMaterialManager_dtor@f4m_14285fae0@@YAXXZ": "??1BSMaterialManager@@QEAA@XZ",
+"?DAT_1438c9538@f4m_14285fb00@@3VBSShaderMaterial@1@A": "?deadbeef@?A0xc4240a28@@3PAEA",
+"?DAT_1438c9538@f4m_14285ffa0@@3VBSShaderMaterial@1@A": "?deadbeef@?A0xc4240a28@@3PAEA",
+"?DAT_1438cc980@f4m_14285fa50@@3VMemoryManager@1@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
+"?DAT_1438cce00@f4m_14285fa50@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
+"?DAT_1459d96a0@f4m_14285fa50@@3PEAVBSMaterialManager@1@EA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VBSMaterialManager@@U?$BSTSingletonSDMOpStaticBuffer@VBSMaterialManager@@@@@@@@CAAEAPEAVBSMaterialManager@@XZ@4PEAV3@EA",
+"?DAT_1459d96a0@f4m_14285fae0@@3PEAXEA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VBSMaterialManager@@U?$BSTSingletonSDMOpStaticBuffer@VBSMaterialManager@@@@@@@@CAAEAPEAVBSMaterialManager@@XZ@4PEAV3@EA",
+"?DAT_146723a18@f4m_14285fa50@@3_NA": "?bActive@?A0xc4240a28@@3_NA",
+"?DAT_146723a18@f4m_14285fae0@@3EA": "?bActive@?A0xc4240a28@@3_NA",
+"?DAT_146723a18@f4m_14285fb00@@3_NA": "?bActive@?A0xc4240a28@@3_NA",
+"?DAT_146723a18@f4m_14285ffa0@@3_NA": "?bActive@?A0xc4240a28@@3_NA",
+"?Deallocate@MemoryManager@@QEAAXPEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
+"?IsCopy@BSShaderMaterial@f4m_14285fb00@@QEBA_NPEBV12@@Z": "?IsCopy@BSShaderMaterial@@QEBA_NPEBV1@@Z",
+"?RegisterMaterial@BSMaterialManager@f4m_14285fb00@@QEAAPEAVBSShaderMaterial@2@PEAV32@_N1@Z": "?RegisterMaterial@BSMaterialManager@@QEAAPEAVBSShaderMaterial@@PEAV2@_N1@Z",
+"?TryPromoteToWriteOrReleaseRead_f@f4m_142860210@@YA_NAEAU?$BSTAtomicValue@$$CCI@1@AEAUBSSafeSleep@1@@Z": "?TryPromoteToWriteOrReleaseRead@?A0xc4240a28@@YA_NAEAV?$BSTAtomicValue@$$CCI@@AEAVBSSafeSleep@@@Z",
+"?UnregisterMaterial@BSMaterialManager@f4m_14285ffa0@@QEAAXPEAVBSShaderMaterial@2@@Z": "?UnregisterMaterial@BSMaterialManager@@QEAAXPEAVBSShaderMaterial@@@Z",
+"?UpdateInitState@MemoryManager@f4m_14285fa50@@KAXPEADPEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z"
+},
+"2": {
+"??__EbWarnOnMaterialCollisions@f4m_142b4caa0@@YAXXZ": "`dynamic initializer for 'bWarnOnMaterialCollisions''",
+"??__FbWarnOnMaterialCollisions@f4m_142c09dc0@@YAXXZ": "`dynamic atexit destructor for 'bWarnOnMaterialCollisions''",
+"?bWarnOnMaterialCollisions@f4m_142b4caa0@@3V?$SettingT@VINISettingCollection@@@@A": "?bWarnOnMaterialCollisions@@3V?$SettingT@VINISettingCollection@@@@A",
+"?bWarnOnMaterialCollisions@f4m_142c09dc0@@3V?$SettingT@VINISettingCollection@@@@A": "?bWarnOnMaterialCollisions@@3V?$SettingT@VINISettingCollection@@@@A",
+"?etMemContextS@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
+}
+}

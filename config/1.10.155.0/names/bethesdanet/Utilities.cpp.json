@@ -1,0 +1,17 @@
+{
+"1": {
+"?bnet_Utilities_GetCurrentTimestamp@f4m_14264ae00@@YAXPEA_J0@Z": "?GetCurrentTimestamp@Utilities@bnet@@YAXAEA_J0@Z",
+"?bnet_Utilities_GetTimestamp@f4m_14264ae70@@YAX_JPEA_J1@Z": "?GetTimestamp@Utilities@bnet@@YAXV?$time_point@Usystem_clock@chrono@std@@V?$duration@_JU?$ratio@$00$0JIJGIA@@std@@@23@@chrono@std@@AEA_J1@Z",
+"?chrono_duration_count@f4m_14264aec0@@YA_KPEBUObject_14264aec0@1@@Z": "?count@?$duration@_JU?$ratio@$00$0PECEA@@std@@@chrono@std@@QEBA_JXZ",
+"?impl_UUID_dtor@f4m_14264ad20@@YAXPEAUObject@1@@Z": "??1UUID@_impl@bnet@@QEAA@XZ"
+},
+"2": {
+"?bnet_Utilities_GenerateUUID@f4m_14264ad50@@YA?AUResult_14264ad50@1@XZ": "?GenerateUUID@Utilities@bnet@@YA?AV?$FixedString@$0CI@$00$00V?$StdAllocator@D@_impl@bnet@@@_impl@2@XZ",
+"?detail_FixedString_Append@f4m_14264ad50@@YAXPEAUResult_14264ad50@1@PEAX@Z": "?Append@?$FixedString@D$0CI@$00$00V?$StdAllocator@D@_impl@bnet@@@_detail@_impl@bnet@@AEAAXPEBD@Z",
+"?dtor$0@?0??bnet_Utilities_GenerateUUID@f4m_14264ad50@@YA?AUResult_14264ad50@1@XZ@4HA": "?GenerateUUID@Utilities@bnet@@YA?AV?$FixedString@$0CI@$00$00V?$StdAllocator@D@_impl@bnet@@@_impl@2@XZ",
+"?dtor$2@?0??bnet_Utilities_GenerateUUID@f4m_14264ad50@@YA?AUResult_14264ad50@1@XZ@4HA": "?GenerateUUID@Utilities@bnet@@YA?AV?$FixedString@$0CI@$00$00V?$StdAllocator@D@_impl@bnet@@@_impl@2@XZ",
+"?impl_UUID_ToString@f4m_14264ad50@@YAPEAXAEBUString_1426b96e0@1@@Z": "?ToString@UUID@_impl@bnet@@QEAAPEBDXZ",
+"?impl_UUID_ctor@f4m_14264ad50@@YA?AUString_1426b96e0@1@XZ": "??0UUID@_impl@bnet@@QEAA@XZ",
+"DAT_1465a34c0": "?s_allocator@Memory@_impl@bnet@@0VAllocator@3@A+0x8"
+}
+}

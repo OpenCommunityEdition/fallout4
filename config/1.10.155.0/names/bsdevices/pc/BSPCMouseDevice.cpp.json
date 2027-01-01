@@ -1,0 +1,23 @@
+{
+"1": {
+"?AddCursorMoveEvent@BSInputEventQueue@f4m_141b2f380@@QEAAXHHH@Z": "?AddCursorMoveEvent@BSInputEventQueue@@QEAAXHHH@Z",
+"?AddMouseMoveEvent@BSInputEventQueue@f4m_141b2f380@@QEAAXHHH@Z": "?AddMouseMoveEvent@BSInputEventQueue@@QEAAXHHH@Z",
+"?BSPCMouseDevice_ClearInputState@Slot@f4m_141b2f4e0@@QEAAXXZ": "?ClearInputState@BSPCMouseDevice@@UEAAXXZ",
+"?BSPCMouseDevice_PerFrameReset@f4m_141b2f5c0@@YAXPEAUObject@1@@Z": "?PerFrameReset@BSPCMouseDevice@@IEAAXXZ",
+"?BSPCMouseDevice_ProcessWinPCRawInput@State_141b2f500@f4m_141b2f500@@QEAAXPEAUEvent_141b2f500@2@@Z": "?ProcessWinPCRawInput@BSPCMouseDevice@@QEAAXPEBUtagRAWINPUT@@@Z",
+"?BSPCMouseDevice_ProcessWinPCStandardInput@f4m_141b2f5a0@@YAXPEAUObject_141b2f5a0@1@PEAXUPoint16_141b2f5a0@1@@Z": "?ProcessWinPCStandardInput@BSPCMouseDevice@@QEAAX_K_J@Z",
+"?BSPCMouseDevice_Shutdown@f4m_141b2f4d0@@YAXPEAVBSPCMouseDevice@1@@Z": "?Shutdown@BSPCMouseDevice@@UEAAXXZ",
+"?CreateButtonEvent@BSInputDevice@f4m_141b2f380@@IEAAXHMMM@Z": "?CreateButtonEvent@BSInputDevice@@IEAAXHMMM@Z",
+"?CreateButtonEvent@BSInputDevice@f4m_141b2f380@@IEAAXHM_N0@Z": "?CreateButtonEvent@BSInputDevice@@IEAAXHM_N0@Z",
+"?Initialize@BSPCMouseDevice@f4m_141b2f370@@UEAAXXZ": "?Initialize@BSPCMouseDevice@@UEAAXXZ",
+"?Poll@BSPCMouseDevice@f4m_141b2f380@@UEAAXM@Z": "?Poll@BSPCMouseDevice@@UEAAXM@Z",
+"DAT_145a5fa60": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VBSInputEventQueue@@U?$BSTSingletonSDMOpStaticBuffer@VBSInputEventQueue@@@@@@@@CAAEAPEAVBSInputEventQueue@@XZ@4PEAV3@EA"
+},
+"2": {
+"??__EbBackgroundMouse_G@f4m_142aedb40@@YAXXZ": "`dynamic initializer for 'bBackgroundMouse_G''",
+"??__FbBackgroundMouse_G@f4m_142bfdc50@@YAXXZ": "`dynamic atexit destructor for 'bBackgroundMouse_G''",
+"?bBackgroundMouse_G@f4m_142aedb40@@3V?$SettingT@VINISettingCollection@@@@A": "?bBackgroundMouse_G@@3V?$SettingT@VINISettingCollection@@@@A",
+"?bBackgroundMouse_G@f4m_142bfdc50@@3V?$SettingT@VINISettingCollection@@@@A": "?bBackgroundMouse_G@@3V?$SettingT@VINISettingCollection@@@@A",
+"?etMemContextS@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
+}
+}

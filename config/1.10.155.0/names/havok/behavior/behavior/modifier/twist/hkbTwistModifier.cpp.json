@@ -1,0 +1,42 @@
+{
+"1": {
+"??0hkbNode@f4m_141ef66a0@@QEAA@W4hkbNodeType@1@@Z": "??0hkbNode@@QEAA@W4hkbNodeType@@@Z",
+"??0hkbNode@f4m_141ef6b40@@QEAA@VhkFinishLoadedObjectFlag@1@@Z": "??0hkbNode@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
+"??0hkbTwistModifier@f4m_141ef66a0@@QEAA@XZ": "??0hkbTwistModifier@@QEAA@XZ",
+"??0hkbTwistModifier@f4m_141ef6b40@@QEAA@VhkFinishLoadedObjectFlag@1@@Z": "??0hkbTwistModifier@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
+"??_7hkbTwistModifier@f4m_141ef66a0@@6B@": "??_7hkbTwistModifier@@6B@",
+"??_7hkbTwistModifier@f4m_141ef6b40@@6B@": "??_7hkbTwistModifier@@6B@",
+"?DAT_142def588@f4m_141ef6730@@3PAEA": "??_7hkbModifier@@6B@",
+"?DAT_142ea0f38@f4m_141ef6730@@3PAEA": "??_7hkbTwistModifier@@6B@",
+"?activate@hkbTwistModifier@f4m_141ef67c0@@UEAAXAEBVhkbContext@2@@Z": "?activate@hkbTwistModifier@@UEAAXAEBVhkbContext@@@Z",
+"?getBoneChain@hkaSkeletonUtils@f4m_141ef67c0@@SA?AVhkBool@@AEBVhkaSkeleton@2@FFAEAV?$hkArray@FUhkContainerHeapAllocator@@@@@Z": "?getBoneChain@hkaSkeletonUtils@@SA?AVhkBool@@AEBVhkaSkeleton@@FFAEAV?$hkArray@FUhkContainerHeapAllocator@@@@@Z",
+"?getBonesForChain@hkbTwistModifier@f4m_141ef67c0@@IEBAXAEAF0@Z": "?getBonesForChain@hkbTwistModifier@@IEBAXAEAF0@Z",
+"?hkContainerHeapAllocator_s_alloc@f4m_141ef6bf0@@3EA": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
+"?hkMemoryRouter_s_memoryRouter@f4m_141ef6a90@@3IA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
+"?hkMemoryRouter_s_memoryRouter@f4m_141ef6ca0@@3IA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
+"?hkMemoryRouter_s_memoryRouter@f4m_141ef6cd0@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
+"?hkString_memCpy@f4m_141ef6730@@YAXPEAX0H@Z": "?memCpy@hkString@@YAXPEAXPEBXH@Z",
+"?hkbNode_ctor@f4m_141ef6730@@YAXPEAX0@Z": "??0hkbNode@@IEAA@AEBV0@@Z",
+"?hkbNode_dtor@f4m_141ef6bf0@@YAXPEAUObject_141ef1630@1@@Z": "??1hkbNode@@UEAA@XZ",
+"?hkbTwistModifierUtils_modifyInternal@f4m_141ef6ae0@@YAXPEAX0@Z": "?modifyInternal@hkbTwistModifierUtils@@SAXAEAVhkbTwistModifier@@PEBVhkaSkeleton@@AEAVhkbGeneratorOutput@@@Z",
+"?hkbTwistModifier_cloneNode@f4m_141ef6a90@@YAX_K@Z": "?cloneNode@hkbTwistModifier@@UEBAPEAVhkbNode@@AEAVhkbBehaviorGraph@@@Z",
+"?hkbTwistModifier_ctor@f4m_141ef6730@@YAPEAXPEAUObject2@1@PEAUObject@1@@Z": "??0hkbTwistModifier@@IEAA@AEBV0@@Z",
+"?hkbTwistModifier_ctor@f4m_141ef6a90@@YAX_K0@Z": "??0hkbTwistModifier@@IEAA@AEBV0@@Z",
+"?hkbTwistModifier_deactivate@f4m_141ef68b0@@YAHPEAUObject@1@@Z": "?deactivate@hkbTwistModifier@@UEAAXAEBVhkbContext@@@Z",
+"?hkbTwistModifier_dtor@f4m_141ef6bf0@@YAXPEAUBufferPair_141ef6bf0@1@@Z": "??1hkbTwistModifier@@UEAA@XZ",
+"?hkbTwistModifier_getBonesForChain@f4m_141ef6b10@@YAXPEAURangeSource_141ef6b10@1@PEAG1@Z": "?getBonesForChain@hkbTwistModifier@@IEBAXAEAF0@Z",
+"?hkbTwistModifier_modify@f4m_141ef6ae0@@YAXPEAXPEAUObject@1@@Z": "?modify@hkbTwistModifier@@UEAAXAEBVhkbContext@@AEAVhkbGeneratorOutput@@@Z",
+"?hkbTwistModifier_op_delete@f4m_141ef6cd0@@YAXPEAUGameObject@1@_K@Z": "??3hkbTwistModifier@@SAXPEAX_K@Z",
+"?hkbTwistModifier_op_new@f4m_141ef6ca0@@YAX_K@Z": "??2hkbTwistModifier@@SAPEAX_K@Z",
+"?hkbTwistModifier_predictiveModify@f4m_141ef6b00@@YAXPEAUObject@1@@Z": "?predictiveModify@hkbTwistModifier@@UEAAXAEBVhkbContext@@AEAVhkbGeneratorOutput@@M@Z",
+"?target_141ef6d20@f4m_141ef6d20@@YAPEAUhkObj@1@PEAU21@I@Z": "??_EhkbTwistModifier@@UEAAPEAXI@Z",
+"hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
+"hkbTwistModifier_dtor": "??1hkbTwistModifier@@UEAA@XZ"
+},
+"2": {
+"?findBindingByMemberPath@hkbVariableBindingSet@f4m_141ef68d0@@QEBAPEBUBinding@12@PEBD@Z": "?findBindingByMemberPath@hkbVariableBindingSet@@QEBAPEBUBinding@1@PEBD@Z",
+"?getBoneChain@hkaSkeletonUtils@f4m_141ef68d0@@SA?AVhkBool@@AEBVhkaSkeleton@2@FFAEAV?$hkArray@FUhkContainerHeapAllocator@@@@@Z": "?getBoneChain@hkaSkeletonUtils@@SA?AVhkBool@@AEBVhkaSkeleton@@FFAEAV?$hkArray@FUhkContainerHeapAllocator@@@@@Z",
+"?getBonesForChain@hkbTwistModifier@f4m_141ef68d0@@IEBAXAEAF0@Z": "?getBonesForChain@hkbTwistModifier@@IEBAXAEAF0@Z",
+"?isValid@hkbTwistModifier@f4m_141ef68d0@@UEBA_NPEBVhkbCharacter@2@AEAVhkStringPtr@@@Z": "?isValid@hkbTwistModifier@@UEBA_NPEBVhkbCharacter@@AEAVhkStringPtr@@@Z"
+}
+}

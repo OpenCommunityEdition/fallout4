@@ -1,0 +1,33 @@
+{
+"1": {
+"?DAT_142dc3ea0@f4m_14174e840@@3QBMB": "hkVector4fComparison_maskToComparison+0x20",
+"?DAT_142dc3ec0@f4m_14174e840@@3QBMB": "hkVector4fComparison_maskToComparison+0x40",
+"?convertInertiaTensorToPrincipleAxis@hkInertiaTensorComputer@f4m_14174e4a0@@SAXAEAVhkMatrix3f@@AEAVhkRotationf@@@Z": "?convertInertiaTensorToPrincipleAxis@hkInertiaTensorComputer@@SAXAEAVhkMatrix3f@@AEAVhkRotationf@@@Z",
+"?hkMatrix3UtilImpl_getDiagonal@f4m_14174e840@@YAXPEBT__m128@@PEAT2@@Z": "?_getDiagonal@?$hkMatrix3UtilImpl@M@@SAXAEBVhkMatrix3f@@AEAVhkVector4f@@@Z",
+"?hkPackedVector3_unpack@f4m_14174e890@@YAXPEBXPEAT__m128@@@Z": "?unpack@hkPackedVector3@@QEBAXAEAVhkVector4f@@@Z",
+"?pack@hkCompressedMassProperties@f4m_14174e4a0@@QEAAXAEBUhkMassProperties@2@@Z": "?pack@hkCompressedMassProperties@@QEAAXAEBUhkMassProperties@@@Z",
+"?pack@hkDiagonalizedMassProperties@f4m_14174e330@@QEAAXAEBUhkMassProperties@2@@Z": "?pack@hkDiagonalizedMassProperties@@QEAAXAEBUhkMassProperties@@@Z",
+"?storeAsFloat32BitRepresentation@hkIntVector@f4m_14174e880@@QEBAXAEAUhkVector4f@2@@Z": "?storeAsFloat32BitRepresentation@hkIntVector@@QEBAXAEAVhkVector4f@@@Z",
+"?unpack@hkCompressedMassProperties@f4m_14174e640@@QEBAXAEAUhkMassProperties@2@@Z": "?unpack@hkCompressedMassProperties@@QEBAXAEAUhkMassProperties@@@Z",
+"DAT_142c67d70": "?two31@?1??setConvertF32toS32@hkIntVector@@QEAAXAEBVhkVector4f@@@Z@4QBIB",
+"DAT_142dc3ea0": "hkVector4fComparison_maskToComparison+0x20",
+"DAT_142dc3ec0": "hkVector4fComparison_maskToComparison+0x40",
+"hkInertiaTensorComputer_convertInertiaTensorToPrincipleAxis": "?convertInertiaTensorToPrincipleAxis@hkInertiaTensorComputer@@SAXAEAVhkMatrix3f@@AEAVhkRotationf@@@Z",
+"hkIntVector_setBroadcast": "??$setBroadcast@$02@hkIntVector@@QEAAXAEBV0@@Z",
+"hkPackedUnitVector_m_offset_f": "?hkPackedUnitVector_m_offset@@3QBIB",
+"hkQuaternionf_set": "?set@hkQuaternionf@@QEAAXAEBVhkRotationf@@@Z"
+},
+"2": {
+"?hkCompressedMassProperties_pack@Dst_14174e5b0@f4m_14174e5b0@@QEAAXAEBUSrc_14174e5b0@2@@Z": "?pack@hkCompressedMassProperties@@QEAAXAEBUhkDiagonalizedMassProperties@@@Z",
+"?hkPackedUnitVector_m_offset_f@f4m_14174e780@@3QBIB": "?hkPackedUnitVector_m_offset@@3QBIB",
+"?unpack@hkCompressedMassProperties@f4m_14174e780@@QEBAXPEAUhkDiagonalizedMassProperties@2@@Z": "?unpack@hkCompressedMassProperties@@QEBAXPEAUhkDiagonalizedMassProperties@@@Z",
+"DAT_142c67d70": "?two31@?1??setConvertF32toS32@hkIntVector@@QEAAXAEBVhkVector4f@@@Z@4QBIB",
+"DAT_143828750": "?g_vectorfConstants@@3QBT__m128@@B+0x300",
+"hkPackedUnitVector_m_offset_f": "?hkPackedUnitVector_m_offset@@3QBIB"
+},
+"3": {
+"?set@hkRotationf@f4m_14174e400@@QEAAXAEBVhkQuaternionf@2@@Z": "?set@hkRotationf@@QEAAXAEBVhkQuaternionf@@@Z",
+"?setMulInverse@hkMatrix3f@f4m_14174e400@@QEAAXAEBV12@AEBVhkRotationf@2@@Z": "?setMulInverse@hkMatrix3f@@QEAAXAEBV1@AEBVhkRotationf@@@Z",
+"?unpack@hkDiagonalizedMassProperties@f4m_14174e400@@QEBAXPEAUhkMassProperties@2@@Z": "?unpack@hkDiagonalizedMassProperties@@QEBAXPEAUhkMassProperties@@@Z"
+}
+}

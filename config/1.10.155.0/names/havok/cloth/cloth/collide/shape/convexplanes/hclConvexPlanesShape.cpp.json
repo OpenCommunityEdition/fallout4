@@ -1,0 +1,29 @@
+{
+"1": {
+"??_7hclConvexPlanesShape@f4m_141f84c60@@6B@": "??_7hclConvexPlanesShape@@6B@",
+"??_7hkBaseObject@f4m_141f84c60@@6B@": "??_7hkBaseObject@@6B@",
+"?DAT_142e882f8@f4m_141f84b50@@3PAEA": "??_7hclConvexPlanesShape@@6B@",
+"?hclConvexPlanesShape_createTransformedShape@f4m_141f84f10@@YAPEAUNode_141f84f10@1@PEAXPEBUTransform_141f84f10@1@PEAU21@@Z": "?createTransformedShape@hclConvexPlanesShape@@QEBAPEAV1@AEBVhkTransformf@@AEAUhclShapeBufferStorage@hclShape@@@Z",
+"?hclConvexPlanesShape_ctor@f4m_141f84b50@@YAPEAUObject_141f84b50@1@PEAU21@PEAUSource_141f84b50@1@PEBT__m128@@2@Z": "??0hclConvexPlanesShape@@QEAA@AEBV?$hkArray@VhkVector4f@@UhkContainerHeapAllocator@@@@AEBVhkAabb@@AEBVhkVector4f@@@Z",
+"?hclConvexPlanesShape_dtor@f4m_141f84c60@@YAXPEAVhclConvexPlanesShape@1@@Z": "??1hclConvexPlanesShape@@UEAA@XZ",
+"?hkContainerHeapAllocator_s_alloc@f4m_141f84b50@@3VAllocator_141f8cb90@1@A": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
+"?hkContainerHeapAllocator_s_alloc@f4m_141f84c60@@3VhkMemoryAllocator@1@A": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
+"?hkString_memCpy@f4m_141f84f10@@YAXPEAUNode_141f84f10@1@PEAXI@Z": "?memCpy@hkString@@YAXPEAXPEBXH@Z",
+"?hkTransformf_setInverse@f4m_141f84f10@@YAXPEAXPEBX@Z": "?setInverse@hkTransformf@@QEAAXAEBV1@@Z"
+},
+"2": {
+"??0hclConvexPlanesShape@f4m_141f849c0@@QEAA@AEBV?$hkArray@VhkVector4f@@UhkContainerHeapAllocator@@@@AEAV2@@Z": "??0hclConvexPlanesShape@@QEAA@AEBV?$hkArray@VhkVector4f@@UhkContainerHeapAllocator@@@@AEAV1@@Z",
+"??_7hclConvexPlanesShape@f4m_141f849c0@@6B@": "??_7hclConvexPlanesShape@@6B@"
+},
+"3": {
+"??_7hkGeometry@f4m_141f84cd0@@6B@": "??_7hkGeometry@@6B@",
+"?appendGeometry@hkGeometry@f4m_141f84cd0@@QEAA?AUhkResult@@AEBU12@PEBVhkMatrix4f@@@Z": "?appendGeometry@hkGeometry@@QEAA?AUhkResult@@AEBU1@PEBVhkMatrix4f@@@Z",
+"?createPlaneGeometry@hkGeometryUtils@f4m_141f84cd0@@SAXAEBVhkVector4f@@000AEAUhkGeometry@2@@Z": "?createPlaneGeometry@hkGeometryUtils@@SAXAEBVhkVector4f@@000AEAUhkGeometry@@@Z",
+"?getDisplayGeometry@hclConvexPlanesShape@f4m_141f84cd0@@QEBAXAEAUhkGeometry@2@@Z": "?getDisplayGeometry@hclConvexPlanesShape@@QEBAXAEAUhkGeometry@@@Z"
+},
+"4": {
+"?getClosestPoint@hclConvexPlanesShape@f4m_141f84f80@@QEBAXAEBVhkVector4f@@AEBVhkSimdFloat32@@GAEAV3@2AEAV4@@Z": "?getClosestPoint@hclConvexPlanesShape@@QEBAXAEBVhkVector4f@@AEBVhkSimdFloat32@@GAEAV2@2AEAV3@@Z",
+"__ImageBase": "_sub_140000000",
+"hkVector4fComparison_maskToComparison_f": "hkVector4fComparison_maskToComparison"
+}
+}

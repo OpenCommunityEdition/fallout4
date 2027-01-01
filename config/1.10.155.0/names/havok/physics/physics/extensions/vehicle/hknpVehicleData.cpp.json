@@ -1,0 +1,15 @@
+{
+"1": {
+"?_reserve@?$hkArrayBase@UElem_141f95650@f4m_141f95650@@@f4m_141f95650@@QEAA?AUhkResult@2@AEAVhkMemoryAllocator@2@H@Z": "?_reserve@?$hkArrayBase@C@@QEAA?AUhkResult@@AEAVhkMemoryAllocator@@H@Z",
+"?_reserve@hkArrayUtil@f4m_141f95650@@SA?AUhkResult@2@AEAVhkMemoryAllocator@2@PEAXHH@Z": "?_reserve@hkArrayUtil@@SA?AUhkResult@@AEAVhkMemoryAllocator@@PEAXHH@Z",
+"?_reserve@hkArrayUtil@f4m_141f956a0@@SA?AUhkResult@2@AEAVhkMemoryAllocator@2@PEAXHH@Z": "?_reserve@hkArrayUtil@@SA?AUhkResult@@AEAVhkMemoryAllocator@@PEAXHH@Z",
+"?_reserve@hkArrayUtil@f4m_141f95700@@SA?AUhkResult@2@AEAVhkMemoryAllocator@2@PEAXHH@Z": "?_reserve@hkArrayUtil@@SA?AUhkResult@@AEAVhkMemoryAllocator@@PEAXHH@Z",
+"?_setSize@?$hkArrayBase@UElem_141f956a0@f4m_141f956a0@@@f4m_141f956a0@@QEAAXAEAVhkMemoryAllocator@2@H@Z": "?_setSize@?$hkArrayBase@C@@QEAAXAEAVhkMemoryAllocator@@H@Z",
+"?setSize@?$hkArray@UElem_141f95700@f4m_141f95700@@UAlloc_141f95700@2@@f4m_141f95700@@QEAAXH@Z": "?setSize@?$hkArray@CUhkContainerHeapAllocator@@@@QEAAXH@Z",
+"hkContainerHeapAllocator_s_alloc": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A"
+},
+"2": {
+"?hkVehicleFrictionDescriptionInitValues@f4m_141f95270@@YAXAEBUCinfo@hkVehicleFrictionDescription@1@AEAU31@@Z": "hkVehicleFrictionDescriptionInitValues",
+"?init@hknpVehicleData@f4m_141f95270@@UEAAXAEBV?$hkArray@USuspensionWheelParameters@hknpVehicleSuspension@f4m_141f95270@@UhkContainerHeapAllocator@@@@AEBVhkTransformf@@AEBVhknpMotion@2@@Z": "?init@hknpVehicleData@@UEAAXAEBV?$hkArray@USuspensionWheelParameters@hknpVehicleSuspension@@UhkContainerHeapAllocator@@@@AEBVhkTransformf@@AEBVhknpMotion@@@Z"
+}
+}

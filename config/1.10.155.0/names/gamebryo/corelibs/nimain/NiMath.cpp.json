@@ -1,0 +1,13 @@
+{
+"1": {
+"?CreateSinTable@f4m_141ba88a0@@YAXXZ": "?CreateSinTable@@YAXXZ",
+"?NI_TWO_PI@f4m_141ba88a0@@3MB": "NI_TWO_PI",
+"?s_fCosTableA@f4m_141ba88a0@@3PAMA": "?s_fCosTableA@@3PAMA",
+"?s_fSinTableA@f4m_141ba88a0@@3PAMA": "?s_fSinTableA@@3PAMA",
+"__ImageBase": "_sub_140000000"
+},
+"2": {
+"?NI_HALF_PI@f4m_141ba8930@@3MA": "NI_HALF_PI",
+"?NiFastATan2@f4m_141ba8930@@YAMMM@Z": "?NiFastATan2@@YAMMM@Z"
+}
+}

@@ -1,0 +1,10 @@
+{
+"1": {
+"??0hkArrayBase_ctor@f4m_141ac32f0@@QEAA@XZ": "??0?$hkArrayBase@UElementDecl@hkxVertexDescription@@@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
+"??0hkArray_ctor@f4m_141ac32e0@@QEAA@XZ": "??0?$hkArray@UElementDecl@hkxVertexDescription@@UhkContainerHeapAllocator@@@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
+"??0hkxVertexDescription_ctor@f4m_141ac3260@@QEAA@XZ": "??0hkxVertexDescription@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
+"??8hkxVertexDescription@f4m_141ac3270@@QEBA_NAEBU01@@Z": "??8hkxVertexDescription@@QEBA_NAEBV0@@Z",
+"?hkEnum_op_differs@f4m_141ac3300@@YAPEAUObject2@1@PEAUObject@1@PEAU21@G@Z": "??9?$hkEnum@W4DataType@hkxVertexDescription@@G@@QEBA?AVhkBool@@W4DataType@hkxVertexDescription@@@Z",
+"?hkEnum_op_differs_2@f4m_141ac3310@@YAPEAUObject2@1@PEAUObject@1@PEAU21@G@Z": "??9?$hkEnum@W4DataUsage@hkxVertexDescription@@G@@QEBA?AVhkBool@@W4DataUsage@hkxVertexDescription@@@Z"
+}
+}

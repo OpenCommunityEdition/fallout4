@@ -1,0 +1,8 @@
+{
+"1": {
+"?initDeactivationState@hknpDeactivationState@f4m_141771ba0@@QEAAXH_N@Z": "?initDeactivationState@hknpDeactivationState@@QEAAXH_N@Z"
+},
+"2": {
+"?checkMotionForDeactivation@hknpDeactivationState@f4m_141771c80@@QEAAHAEAVhknpMotion@2@PEBVhknpMotionProperties@2@AEBVhkVector4f@@@Z": "?checkMotionForDeactivation@hknpDeactivationState@@QEAAHAEAVhknpMotion@@PEBVhknpMotionProperties@@AEBVhkVector4f@@@Z"
+}
+}

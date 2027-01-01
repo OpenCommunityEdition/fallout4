@@ -1,0 +1,17 @@
+{
+"1": {
+"?DAT_142c630d0@f4m_141fb73c0@@3QBDB": "??_C@_02DNLMNFDE@Et?$AA@",
+"?DAT_142c630d0@f4m_141fb7640@@3QBDB": "??_C@_02DNLMNFDE@Et?$AA@",
+"?_collideAndSolveTaskCpu@hclSimulateOperator@f4m_141fb73c0@@QEBAXPEBVhclClothInstance@2@PEAVhclSimClothInstance@2@M@Z": "?_collideAndSolveTaskCpu@hclSimulateOperator@@QEBAXPEBVhclClothInstance@@PEAVhclSimClothInstance@@M@Z",
+"?_collideAndSolveTaskCpu@hclSimulateOperator@f4m_141fb7640@@QEBAXPEBVhclClothInstance@2@PEAVhclSimClothInstance@2@M@Z": "?_collideAndSolveTaskCpu@hclSimulateOperator@@QEBAXPEBVhclClothInstance@@PEAVhclSimClothInstance@@M@Z",
+"?_solveTaskCpu@hclSimulateOperator@f4m_141fb73c0@@QEBAXPEBVhclClothInstance@2@PEAVhclSimClothInstance@2@MI@Z": "?_solveTaskCpu@hclSimulateOperator@@QEBAXPEBVhclClothInstance@@PEAVhclSimClothInstance@@MI@Z",
+"?_solveTaskOrderedCpu@hclSimulateOperator@f4m_141fb7640@@QEBAXPEBVhclClothInstance@2@PEAVhclSimClothInstance@2@MI@Z": "?_solveTaskOrderedCpu@hclSimulateOperator@@QEBAXPEBVhclClothInstance@@PEAVhclSimClothInstance@@MI@Z",
+"?getSimulationInfo@hclSimClothInstance@f4m_141fb73c0@@QEBAAEBUOverridableSimulationInfo@hclSimClothData@2@XZ": "?getSimulationInfo@hclSimClothInstance@@QEBAAEBUOverridableSimulationInfo@hclSimClothData@@XZ",
+"?getSimulationInfo@hclSimClothInstance@f4m_141fb7640@@QEBAAEBUOverridableSimulationInfo@hclSimClothData@2@XZ": "?getSimulationInfo@hclSimClothInstance@@QEBAAEBUOverridableSimulationInfo@hclSimClothData@@XZ",
+"?getStiffness@hclConstraintStiffnessModelUtil@f4m_141fb73c0@@SAMPEBVhclConstraintSet@2@W4Type@12@HHMM@Z": "?getStiffness@hclConstraintStiffnessModelUtil@@SAMPEBVhclConstraintSet@@W4Type@1@HHMM@Z",
+"?getStiffness@hclConstraintStiffnessModelUtil@f4m_141fb7640@@SAMPEBVhclConstraintSet@2@W4Type@12@HHMM@Z": "?getStiffness@hclConstraintStiffnessModelUtil@@SAMPEBVhclConstraintSet@@W4Type@1@HHMM@Z",
+"?hkMonitorStream_m_instance@f4m_141fb73c0@@3KA": "?hkMonitorStream__m_instance@@3V?$hkThreadLocalData@PEAVhkMonitorStream@@@@A",
+"?hkMonitorStream_m_instance@f4m_141fb7640@@3KA": "?hkMonitorStream__m_instance@@3V?$hkThreadLocalData@PEAVhkMonitorStream@@@@A",
+"?step@hclAntiPinchConstraintInstanceData@f4m_141fb7640@@QEAAXM@Z": "?step@hclAntiPinchConstraintInstanceData@@QEAAXM@Z"
+}
+}

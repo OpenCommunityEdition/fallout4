@@ -1,0 +1,15 @@
+{
+"1": {
+"??_7BaseFormComponent@f4m_14014d2f0@@6B@": "??_7BaseFormComponent@@6B@",
+"??_R0?AVBaseFormComponent@f4m_14014d2b0@@@8": "??_R0?AVBaseFormComponent@@@8",
+"??_R0?AVTESAttackDamageForm@f4m_14014d2b0@@@8": "??_R0?AVTESAttackDamageForm@@@8",
+"?CopyComponent@TESAttackDamageForm@f4m_14014d2b0@@UEAAXPEAVBaseFormComponent@2@@Z": "?CopyComponent@TESAttackDamageForm@@UEAAXPEAVBaseFormComponent@@@Z",
+"?DAT_1438cc980@f4m_14014d2f0@@3PAEA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
+"?DAT_1438cce00@f4m_14014d2f0@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
+"?MemoryManager_Deallocate@f4m_14014d2f0@@YAXPEAX0_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
+"?MemoryManager_UpdateInitState@f4m_14014d2f0@@YAXPEAXPEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
+"?TESAttackDamageForm_ClearDataComponent@f4m_14014d2a0@@YAXXZ": "?ClearDataComponent@TESAttackDamageForm@@UEAAXXZ",
+"?TESAttackDamageForm_InitializeDataComponent@f4m_14014d290@@YAXPEAUSelf14014d290@1@@Z": "?InitializeDataComponent@TESAttackDamageForm@@UEAAXXZ",
+"?TESAttackDamageForm_scalar_deleting_destructor@f4m_14014d2f0@@YAPEAVBaseFormComponent@1@PEAV21@I@Z": "??_ETESAttackDamageForm@@UEAAPEAXI@Z"
+}
+}

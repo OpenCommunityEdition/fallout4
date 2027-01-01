@@ -1,0 +1,13 @@
+{
+"1": {
+"?DAT_14385f880@f4m_142b0a720@@3_KA": "hclBoneSpaceMeshMeshDeformOperatorClass_Members+0x60",
+"?hclBoneSpaceMeshMeshDeformOperatorClass_Members_f@f4m_142b0a6b0@@3PAEA": "hclBoneSpaceMeshMeshDeformOperatorClass_Members",
+"?hclBoneSpaceMeshMeshDeformOperatorClass_f@f4m_142b0a6b0@@3PAEA": "?hclBoneSpaceMeshMeshDeformOperatorClass@@3VhkClass@@B",
+"?hclBoneSpaceMeshMeshDeformOperatorEnums@f4m_142b0a6b0@@3PAEA": "hclBoneSpaceMeshMeshDeformOperatorEnums",
+"?hclBoneSpaceMeshMeshDeformOperatorScaleNormalBehaviourEnum@f4m_142b0a720@@3_KA": "?hclBoneSpaceMeshMeshDeformOperatorScaleNormalBehaviourEnum@@3PEBVhkClassEnum@@EB",
+"?hclOperatorClass@f4m_142b0a6b0@@3PAEA": "?hclOperatorClass@@3VhkClass@@B",
+"?hkClass_ctor@f4m_142b0a6b0@@YAXPEAXPEBD0I_JH0I0I22HH@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
+"?init_hclBoneSpaceMeshMeshDeformOperatorClass@f4m_142b0a6b0@@YAXXZ": "`dynamic initializer for 'hclBoneSpaceMeshMeshDeformOperatorClass''",
+"?init_hclBoneSpaceMeshMeshDeformOperatorClass_Members@f4m_142b0a720@@YAXXZ": "`dynamic initializer for 'hclBoneSpaceMeshMeshDeformOperatorClass_Members''"
+}
+}

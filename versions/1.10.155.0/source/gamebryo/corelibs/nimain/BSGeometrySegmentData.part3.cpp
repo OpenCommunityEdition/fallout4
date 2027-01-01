@@ -1,0 +1,232 @@
+#include "f4_common.h"
+#include "BSFixedString.h"
+#include "NiObject.h"
+#include "NiRefObject.h"
+#include <math.h>
+#include <float.h>
+#include <cmath>
+
+// @f4 0x141b9dd00
+// BSGeometrySegmentData::FindFirstEmptyCutOffsetEntry   bsgeometrysegmentdata.cpp:519
+namespace f4m_141b9dd10 {
+// src: PC_PDB_2019 0x141b9dd10
+extern float DAT_142c48d68;
+struct BSGeometrySegmentSharedData {
+    unsigned int unk00; unsigned int unk04; unsigned int unk08; unsigned int unk0c; unsigned int unk10; unsigned int unk14;
+    unsigned int* piSegmentStarts; // +0x18
+    float* pfCutOffsets;           // +0x20
+    volatile long refCount;
+};
+struct BSGeometrySegment { unsigned int a0; unsigned int a1; unsigned int a2; unsigned int uiNumSubSegments; unsigned int a4; };
+class BSGeometrySegmentData {
+public:
+    virtual ~BSGeometrySegmentData();
+    char pad[8];
+    BSGeometrySegmentSharedData* spSharedData; // +0x10
+    BSGeometrySegment* pSegments;              // +0x18
+    void* pSegmentDrawData;                    // +0x20
+    unsigned int uiNumDraws;                   // +0x28
+    unsigned int uiNumSegments;                // +0x2c
+    unsigned int uiTotalNumSegments;           // +0x30
+    unsigned int uiTotalNumPrimitives;         // +0x34
+    unsigned int uiSegToZeroMap;               // +0x38
+    unsigned int FindFirstEmptyCutOffsetEntry(unsigned int auiSegmentIndex, unsigned int auiSubsegmentIndex);
+};
+unsigned int BSGeometrySegmentData::FindFirstEmptyCutOffsetEntry(unsigned int auiSegmentIndex, unsigned int auiSubsegmentIndex)
+{
+    unsigned int seg = auiSegmentIndex;
+    if (seg == uiSegToZeroMap) seg = 0;
+    unsigned int entry = 0xFFFFFFFF;
+    if (seg < uiNumSegments) {
+        if (spSharedData) {
+            unsigned int start = spSharedData->piSegmentStarts[seg];
+            if (auiSubsegmentIndex == 0xFF) entry = start;
+            else if (pSegments[start].uiNumSubSegments > auiSubsegmentIndex) entry = start + auiSubsegmentIndex + 1;
+        } else if (auiSubsegmentIndex == 0xFF) entry = seg;
+    }
+    size_t idx = entry;
+    float* p = (float*)((char*)spSharedData->pfCutOffsets + (idx * 5 + 1) * 8);
+    for (unsigned int i = 0; i < 8; i++) {
+        if (DAT_142c48d68 == p[i]) return i;
+    }
+    return 0xFFFFFFFF;
+}
+}   // namespace f4m_141b9dd10
+
+// @f4 0x141b9f170
+// BSTObjectArena<unsigned int,BSTObjectArenaScrapAlignAlloc<16>,32>::ForEach<<lambda_b81da4bb1dc3d543ff31717ba426f6bc> >   bstobjectarena.h:401
+namespace f4m_141b9f180 {
+namespace BSContainer { enum ForEachResult { Stop, Continue }; }
+
+class ScrapHeap;
+class BSTObjectArenaScrapAllocBase {
+    ScrapHeap* pScrapHeap;
+};
+template<unsigned Alignment>
+struct BSTObjectArenaScrapAlignAlloc : BSTObjectArenaScrapAllocBase {};
+
+template<class T, class Alloc, unsigned N>
+class BSTObjectArena : public Alloc {
+    struct Page {
+        T items[N]; // Objects held by this page.
+        Page* pNext;
+    };
+    Page* pHead;
+    Page** ppTail;
+    Page* pCurr;
+    Page* pAvail;
+    char* pCurrAddPos;
+    char* pCurrHeadPos;
+    unsigned Size;
+public:
+    template<class F> BSContainer::ForEachResult ForEach(const F& aFunctor) const;
+};
+
+class BSIntrusiveRefCounted { unsigned int uiRefCount; };
+namespace BSStringPool { class Entry; }
+class BSGeometrySegmentSharedData : public BSIntrusiveRefCounted {
+public:
+    struct PerSegmentSharedData {
+        unsigned userIndex;
+        unsigned uiUnknown04; // meaning unknown
+        float cutOffsets[8]; // Candidate cut positions.
+    };
+    BSFixedString SSFFileName;
+    unsigned uiNumSegments;
+    unsigned uiTotalNumSegments;
+    unsigned* pSegmentStarts;
+    PerSegmentSharedData* pPerSegmentSharedData;
+};
+
+struct BSTSmartPointerIntrusiveRefCount;
+template<class T, class Manager = BSTSmartPointerIntrusiveRefCount>
+class BSTSmartPointer {
+    T* pPtr;
+public:
+    T* operator->() const { return pPtr; }
+    operator bool() const { return pPtr != 0; }
+};
+
+// Segment and draw field names inferred from their readers and writers.
+class BSGeometrySegmentData : public NiObject {
+public:
+    struct Segment {
+        unsigned startIndex;
+        unsigned numPrimitives;
+        unsigned parentIndex;
+        unsigned numSubSegments;
+        unsigned char disableCount;
+    };
+    struct DrawRange;
+    BSTSmartPointer<BSGeometrySegmentSharedData> sharedData;
+    Segment* segments;
+    DrawRange* draws;
+    unsigned drawCount;
+    unsigned numSegments;
+    unsigned totalNumSegments;
+    unsigned totalNumPrimitives;
+    unsigned uiUnknown38; // meaning unknown
+};
+
+struct lambda_b81da4bb1dc3d543ff31717ba426f6bc {
+    const BSGeometrySegmentData* geometry;
+    const unsigned& segment;
+    const float& target;
+    float& bestDistance;
+    float& bestOffset;
+
+    BSContainer::ForEachResult operator()(unsigned subSegment) const
+    {
+        unsigned id = segment == geometry->uiUnknown38 ? 0 : segment;
+        unsigned index = ~0u;
+
+        if (id < geometry->numSegments) {
+            if (geometry->sharedData) {
+                unsigned start = geometry->sharedData->pSegmentStarts[id];
+                if (subSegment == 0xff)
+                    index = start;
+                else if (geometry->segments[start].numSubSegments > subSegment)
+                    index = start + 1 + subSegment;
+            } else if (subSegment == 0xff) {
+                index = id;
+            }
+        }
+        for (int i = 0; i < 8; ++i) {
+            float offset = geometry->sharedData->pPerSegmentSharedData[index].cutOffsets[i];
+            if (offset != FLT_MAX) {
+                float distance = fabs(offset - target);
+                if (distance < bestDistance) {
+                    bestDistance = distance;
+                    bestOffset = offset;
+                }
+            }
+        }
+        return BSContainer::Continue;
+    }
+};
+
+// src: PC_PDB_2019 0x141b9f180
+template<class T, class Alloc, unsigned N>
+template<class F>
+BSContainer::ForEachResult BSTObjectArena<T, Alloc, N>::ForEach(const F& aFunctor) const
+{
+    Page* page = pHead;
+    T* pos = reinterpret_cast<T*>(pCurrHeadPos);
+    T* end = page->items + N;
+    unsigned remaining = Size;
+    while (remaining--) {
+        if (aFunctor(*pos) == BSContainer::Stop)
+            return BSContainer::Stop;
+        if (++pos >= end) {
+            page = page->pNext;
+            if (page) {
+                pos = page->items;
+                end = page->items + N;
+            }
+        }
+    }
+    return BSContainer::Continue;
+}
+
+typedef BSTObjectArena<unsigned, BSTObjectArenaScrapAlignAlloc<16>, 32> IndexArena;
+template BSContainer::ForEachResult IndexArena::ForEach(
+    const lambda_b81da4bb1dc3d543ff31717ba426f6bc&) const;
+}   // namespace f4m_141b9f180
+
+// @f4 0x142aeeaf0
+// `dynamic initializer for 'ISQRT_ADDITIVE_CONSTANT''   niquaternion.inl:220
+namespace f4m_142aeeb00 {
+extern float DAT_142d055b0;
+extern float DAT_142d055b4;
+extern float ISQRT_ADDITIVE_CONSTANT_f;
+
+// Stores the factor globals' ratio, scaled by the square root of the first.
+void init_ISQRT_ADDITIVE_CONSTANT()
+{
+    float divisor = DAT_142d055b0;
+    float factor = DAT_142d055b4;
+    ISQRT_ADDITIVE_CONSTANT_f = factor / sqrtf(divisor);
+}
+}   // namespace f4m_142aeeb00
+
+// @f4 0x142aeeb10
+// `dynamic initializer for 'ISQRT_FACTOR''   niquaternion.inl:222
+namespace f4m_142aeeb20 {
+extern "C" float DAT_142d055b0;
+extern "C" float DAT_142c5d278;
+extern "C" float DAT_142d055b4;
+extern "C" float ISQRT_FACTOR_f;
+
+void init_ISQRT_FACTOR()
+{
+    float val1 = DAT_142d055b0;
+    float val2 = DAT_142c5d278;
+    float val3 = DAT_142d055b4;
+
+    float sqrt_val = std::sqrt(val1);
+    float product = sqrt_val * val1;
+    float result = (val2 / product) * val3;
+
+    ISQRT_FACTOR_f = result;
+}
+}   // namespace f4m_142aeeb20

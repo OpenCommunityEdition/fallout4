@@ -1,0 +1,27 @@
+{
+"1": {
+"?BSEventEveryNEventsModifierClass_f@f4m_142b06e90@@3PAEA": "?BSEventEveryNEventsModifierClass@@3VhkClass@@B",
+"?BSEventEveryNEventsModifierTypeInfo_f@f4m_142b06f00@@3PEBXEB": "?BSEventEveryNEventsModifierTypeInfo@@3VhkTypeInfo@@B",
+"?BSEventEveryNEventsModifier_Default@f4m_142b06e90@@3PAEA": "BSEventEveryNEventsModifier_Default",
+"?BSEventEveryNEventsModifier_Members@f4m_142b06e90@@3PAEA": "?Members@BSEventEveryNEventsModifier@@2QBUhkInternalClassMember@@B",
+"?BSEventEveryNEventsModifier_ctor@f4m_141df11e0@@YAXPEAX@Z": "??0BSEventEveryNEventsModifier@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
+"?BSEventEveryNEventsModifier_ctor@f4m_141df1210@@YAXPEAUResult@1@H@Z": "??0BSEventEveryNEventsModifier@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
+"?DAT_142e77540@f4m_142b06f00@@3PADA": "??_C@_0BM@LNGHHAKJ@BSEventEveryNEventsModifier?$AA@",
+"?DAT_142e77560@f4m_142b06f00@@3PADA": "??_C@_0BN@IDKEAHAJ@?$CBBSEventEveryNEventsModifier?$AA@",
+"?DAT_14656e2a8@f4m_142b06f00@@3PEBXEB": "?BSEventEveryNEventsModifierTypeInfo@@3VhkTypeInfo@@B+0x8",
+"?DAT_14656e2b0@f4m_142b06f00@@3P6AXXZEA": "?BSEventEveryNEventsModifierTypeInfo@@3VhkTypeInfo@@B+0x10",
+"?DAT_14656e2b8@f4m_142b06f00@@3P6AXXZEA": "?BSEventEveryNEventsModifierTypeInfo@@3VhkTypeInfo@@B+0x18",
+"?DAT_14656e2c0@f4m_142b06f00@@3PEAXEA": "?BSEventEveryNEventsModifierTypeInfo@@3VhkTypeInfo@@B+0x20",
+"?DAT_14656e2c8@f4m_142b06f00@@3_KA": "?BSEventEveryNEventsModifierTypeInfo@@3VhkTypeInfo@@B+0x28",
+"?cleanupLoadedObjectBSEventEveryNEventsModifier_f@f4m_141df1200@@YAXPEAUObject@1@@Z": "cleanupLoadedObjectBSEventEveryNEventsModifier",
+"?cleanupLoadedObjectBSEventEveryNEventsModifier_f@f4m_142b06f00@@YAXXZ": "cleanupLoadedObjectBSEventEveryNEventsModifier",
+"?finishLoadedObjectBSEventEveryNEventsModifier_f@f4m_141df11e0@@YAXPEAX@Z": "finishLoadedObjectBSEventEveryNEventsModifier",
+"?finishLoadedObjectBSEventEveryNEventsModifier_f@f4m_142b06f00@@YAXXZ": "finishLoadedObjectBSEventEveryNEventsModifier",
+"?getVtableBSEventEveryNEventsModifier_f@f4m_141df1210@@YAPEAXXZ": "getVtableBSEventEveryNEventsModifier",
+"?getVtableBSEventEveryNEventsModifier_f@f4m_142b06f00@@YAPEAXXZ": "getVtableBSEventEveryNEventsModifier",
+"?hkClass_ctor@f4m_142b06e90@@YAXPEAXPEBD0I_JH2H0I02HI@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
+"?hkbModifierClass@f4m_142b06e90@@3PAEA": "?hkbModifierClass@@3VhkClass@@B",
+"?init_BSEventEveryNEventsModifierClass@f4m_142b06e90@@YAXXZ": "`dynamic initializer for 'BSEventEveryNEventsModifierClass''",
+"?init_BSEventEveryNEventsModifierTypeInfo@f4m_142b06f00@@YAXXZ": "`dynamic initializer for 'BSEventEveryNEventsModifierTypeInfo''"
+}
+}

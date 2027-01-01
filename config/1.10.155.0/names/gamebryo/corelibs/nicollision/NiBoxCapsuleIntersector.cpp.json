@@ -1,0 +1,19 @@
+{
+"1": {
+"??0NiBoxCapsuleIntersector@f4m_141bfde70@@QEAA@AEBVNiBoxBV@1@AEBVNiCapsuleBV@1@MMMH@Z": "??0NiBoxCapsuleIntersector@@QEAA@AEBVNiBoxBV@@AEBVNiCapsuleBV@@MMMH@Z",
+"??0NiIntersector@f4m_141bfde70@@QEAA@MMMH@Z": "??0NiIntersector@@QEAA@MMMH@Z",
+"??_7NiBoxCapsuleIntersector@f4m_141bfde70@@6B@": "??_7NiBoxCapsuleIntersector@@6B@",
+"?Compute@NiSqrDistance@f4m_141bfdf00@@SAMAEBVNiSegment@2@AEBVNiBox@2@AEAM222@Z": "?Compute@NiSqrDistance@@SAMAEBVNiSegment@@AEBVNiBox@@AEAM222@Z",
+"?DAT_1438cc980@f4m_141bfe2b0@@3VMemoryManager@@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
+"?DAT_1438cce00@f4m_141bfe2b0@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
+"?Deallocate@MemoryManager@@QEAAXPEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
+"?MemoryManager_UpdateInitState@f4m_141bfe2b0@@YAXPEAVMemoryManager@@PEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
+"?NiIntersector_dtor@f4m_141bfe2b0@@YAXPEAVNiBoxCapsuleIntersector@1@@Z": "??1NiIntersector@@UEAA@XZ",
+"?Pseudodistance@NiBoxCapsuleIntersector@f4m_141bfdf00@@UEBAMAEBVNiPoint3@2@0M@Z": "?Pseudodistance@NiBoxCapsuleIntersector@@EEBAMAEBVNiPoint3@@0M@Z",
+"?ScalarDeletingDestructor@f4m_141bfe2b0@@YAPEAXPEAVNiBoxCapsuleIntersector@1@I@Z": "??_ENiBoxCapsuleIntersector@@UEAAPEAXI@Z"
+},
+"2": {
+"?ComputeContactInformation@NiBoxCapsuleIntersector@f4m_141bfe0c0@@UEAAXAEBVNiPoint3@2@0@Z": "?ComputeContactInformation@NiBoxCapsuleIntersector@@EEAAXAEBVNiPoint3@@0@Z",
+"?GetNormal@NiBoxBV@f4m_141bfe0c0@@QEBA?AVNiPoint3@2@HHHV32@@Z": "?GetNormal@NiBoxBV@@QEBA?AVNiPoint3@@HHHV2@@Z"
+}
+}

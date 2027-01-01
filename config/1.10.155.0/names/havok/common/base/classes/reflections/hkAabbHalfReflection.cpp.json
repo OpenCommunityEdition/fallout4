@@ -1,0 +1,9 @@
+{
+"1": {
+"?cleanupLoadedObjecthkAabbHalf_f@f4m_141ab49f0@@YAXXZ": "cleanupLoadedObjecthkAabbHalf",
+"?hkAabbHalfClass_Members@f4m_142aea510@@3PAEA": "hkAabbHalfClass_Members",
+"?hkAabbHalfClass_f@f4m_142aea510@@3PAEA": "?hkAabbHalfClass@@3VhkClass@@B",
+"?hkClass_ctor@f4m_142aea510@@YAXPEAXPEBDHI_JH2H0I22HI@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
+"?init_hkAabbHalfClass@f4m_142aea510@@YAXXZ": "`dynamic initializer for 'hkAabbHalfClass''"
+}
+}

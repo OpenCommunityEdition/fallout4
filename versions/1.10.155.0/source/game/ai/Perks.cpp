@@ -1,0 +1,2697 @@
+#include "f4_common.h"
+#include "MemoryManager.h"
+#include "BSFixedString.h"
+#include <intrin.h>
+#include <new>
+#include <stdlib.h>
+#include <stdint.h>
+#include "BSTArray.h"
+#include "TESForm.h"
+
+// @f4 0x1409c87d0
+// <lambda_3917b636d00e7b1a4c4f23c1c804481b>::operator()   bsqueuedresourcecollection.h:216
+namespace f4m_1409c87e0 {
+class RegistryItem;
+
+// src: reasoned name. A singleton whose table at +0x200 receives registrations.
+struct RegistryHost {
+    char unk000[0x200];
+    char table[1];  // 200
+};
+
+// src: reasoned name. A functor carrying the id under which items are registered.
+struct RegistryKey {
+    uint32_t id;  // 00
+};
+
+extern RegistryHost* DAT_1458cd0a0;  // the host singleton
+
+void BSResource_Streamer_RescheduleEntry(void* table, RegistryItem* item, uint32_t id);  // registers item under id
+
+// src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
+// host's table under the functor's id; returns false so the caller's walk goes on.
+bool lambda_3917b636_op_call(const RegistryKey* key, RegistryItem* const& item)
+{
+    RegistryItem* entry = item;
+    if (entry) {
+        BSResource_Streamer_RescheduleEntry(DAT_1458cd0a0->table, entry, key->id);
+    }
+    return false;
+}
+}   // namespace f4m_1409c87e0
+
+// @f4 0x1409c8820
+// <lambda_4b8419320259b2f2cc53891aa22d910e>::operator()   bsqueuedresourcecollection.h:251
+namespace f4m_1409c8830 {
+// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
+struct ManagedObject {
+    uint64_t unk00;
+    uint32_t unk08;
+    volatile uint32_t flags;
+};
+
+extern void* DAT_1458cd0a0;
+
+void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
+
+// Hands the object to the global manager when it is in state 1 or 2; always returns true.
+bool lambda_4b841932_op_call(void* context, ManagedObject* const& object)
+{
+    char* manager = static_cast<char*>(DAT_1458cd0a0);
+    ManagedObject* item = object;
+    uint32_t state = item->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
+        item->flags;  // the state word is read once more after the hand-over
+    }
+    return true;
+}
+}   // namespace f4m_1409c8830
+
+// @f4 0x1409c8870
+// Perks::~Perks   perks.cpp:33
+namespace f4m_1409c8880 {
+extern uint8_t DAT_1438cc980[];
+extern uint32_t DAT_1438cce00;
+void BSTArrayHeapAllocator_Deallocate(uint64_t);
+void BSTArrayBase_dtor(uint64_t);
+void BSTArrayHeapAllocator_dtor(uint64_t);
+void MemoryManager_UpdateInitState(uint64_t, uint64_t);
+void MemoryManager_Deallocate(uint64_t, uint64_t, uint64_t);
+
+void Perks_dtor(int64_t *argument1)
+
+{
+  int64_t *value1;
+  
+  value1 = (int64_t *)*argument1;
+  if ((value1 != (int64_t *)0x0) && (*value1 != 0)) {
+    BSTArrayHeapAllocator_Deallocate((uint64_t)(value1));
+    *(uint32_t *)(value1 + 2) = 0;
+  }
+  value1 = (int64_t *)*argument1;
+  if (value1 != (int64_t *)0x0) {
+    if (*value1 != 0) {
+      BSTArrayHeapAllocator_Deallocate((uint64_t)(value1));
+      *(uint32_t *)(value1 + 2) = 0;
+    }
+    BSTArrayBase_dtor((uint64_t)(value1 + 2));
+    BSTArrayHeapAllocator_dtor((uint64_t)(value1));
+    if (DAT_1438cce00 != 2) {
+      MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(DAT_1438cc980)),(uint64_t)(reinterpret_cast<uintptr_t>(&DAT_1438cce00)));
+    }
+    MemoryManager_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(DAT_1438cc980)),(uint64_t)(value1),(uint64_t)(0));
+  }
+  value1 = (int64_t *)argument1[2];
+  if ((value1 != (int64_t *)0x0) && (*value1 != 0)) {
+    BSTArrayHeapAllocator_Deallocate((uint64_t)(value1));
+    *(uint32_t *)(value1 + 2) = 0;
+  }
+  value1 = (int64_t *)argument1[2];
+  if (value1 != (int64_t *)0x0) {
+    if (*value1 != 0) {
+      BSTArrayHeapAllocator_Deallocate((uint64_t)(value1));
+      *(uint32_t *)(value1 + 2) = 0;
+    }
+    BSTArrayBase_dtor((uint64_t)(value1 + 2));
+    BSTArrayHeapAllocator_dtor((uint64_t)(value1));
+    if (DAT_1438cce00 != 2) {
+      MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(DAT_1438cc980)),(uint64_t)(reinterpret_cast<uintptr_t>(&DAT_1438cce00)));
+    }
+    MemoryManager_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(DAT_1438cc980)),(uint64_t)(value1),(uint64_t)(0));
+  }
+  value1 = (int64_t *)argument1[1];
+  if ((value1 != (int64_t *)0x0) && (*value1 != 0)) {
+    BSTArrayHeapAllocator_Deallocate((uint64_t)(value1));
+    *(uint32_t *)(value1 + 2) = 0;
+  }
+  value1 = (int64_t *)argument1[1];
+  if (value1 != (int64_t *)0x0) {
+    if (*value1 != 0) {
+      BSTArrayHeapAllocator_Deallocate((uint64_t)(value1));
+      *(uint32_t *)(value1 + 2) = 0;
+    }
+    BSTArrayBase_dtor((uint64_t)(value1 + 2));
+    BSTArrayHeapAllocator_dtor((uint64_t)(value1));
+    if (DAT_1438cce00 != 2) {
+      MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(DAT_1438cc980)),(uint64_t)(reinterpret_cast<uintptr_t>(&DAT_1438cce00)));
+    }
+    MemoryManager_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(DAT_1438cc980)),(uint64_t)(value1),(uint64_t)(0));
+  }
+  return;
+}
+}   // namespace f4m_1409c8880
+
+// @f4 0x1409c89f0
+// Perks::AddPerk   perks.cpp:212
+namespace f4m_1409c8a00 {
+class Actor;
+class BGSPerk;
+class PerkRankData;
+class ReferenceCountedPerk;
+
+extern "C" char DAT_1438cc980[];
+extern "C" unsigned int DAT_1438cce00;
+
+class MemoryManager {
+public:
+    static MemoryManager& GetSingleton()
+    {
+        if (DAT_1438cce00 != 2)
+            UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
+        return *reinterpret_cast<MemoryManager*>(DAT_1438cc980);
+    }
+
+    void* Allocate(size_t size, unsigned int alignment, bool aligned);
+
+protected:
+    static void UpdateInitState(char* storage, unsigned int* initState);
+};
+
+extern "C" void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
+extern "C" void BSTArrayBase_ctor(BSTArrayBase* array);
+extern "C" bool BSTArrayBase_InitialReserve(BSTArrayBase* array, const BSTArrayBase::IAllocatorFunctor& allocator,
+                               uint32_t capacity, uint32_t itemSize);
+
+template <class T, class Allocator = BSTArrayHeapAllocator> class BSTArray : public Allocator, public BSTArrayBase {
+public:
+
+    unsigned int Find(const T& value) const
+    {
+        unsigned int found = -1;
+        for (unsigned int i = 0; i < size; ++i) {
+            if (found != static_cast<unsigned int>(-1))
+                break;
+            if (static_cast<const T*>(data)[i] == value)
+                found = i;
+        }
+        return found;
+    }
+
+    void Add(const T& value)
+    {
+        BSTArrayAllocatorFunctor<Allocator> allocator(this);
+        const unsigned int index = AddUninitialized(allocator, capacity, sizeof(T));
+        if (index != static_cast<unsigned int>(-1)) {
+            T* item = static_cast<T*>(data) + index;
+            if (item)
+                *item = value;
+        }
+    }
+};
+
+class Perks {
+public:
+    void AddPerk(Actor& owner, BGSPerk* perk, unsigned char rank);
+
+private:
+    bool AddPerkImpl(Actor& owner, BGSPerk* perk, unsigned char rank);
+
+    BSTArray<PerkRankData*>* perkRanks;
+    BSTArray<BGSPerk*>* permanentPerks;
+    BSTArray<ReferenceCountedPerk>* temporaryPerks;
+};
+
+// src: PC_PDB_2019 0x1409c8a00
+void Perks::AddPerk(Actor& owner, BGSPerk* perk, unsigned char rank)
+{
+    AddPerkImpl(owner, perk, rank);
+    typedef BSTArray<BGSPerk*> PerkArray;
+    PerkArray* perks = permanentPerks;
+    if (!perks) {
+        void* storage = MemoryManager::GetSingleton().Allocate(sizeof(PerkArray), 0, false);
+        if (storage) {
+            perks = static_cast<PerkArray*>(storage);
+            BSTArrayHeapAllocator_ctor(perks);
+            BSTArrayBase_ctor(perks);
+            const BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(perks);
+            BSTArrayBase_InitialReserve(perks, allocator, 4, sizeof(BGSPerk*));
+        } else {
+            perks = nullptr;
+        }
+    }
+    permanentPerks = perks;
+    if (perks->Find(perk) == static_cast<unsigned int>(-1))
+        perks->Add(perk);
+}
+}   // namespace f4m_1409c8a00
+
+// @f4 0x1409c8b20
+// Perks::RemovePerk   perks.cpp:248
+namespace f4m_1409c8b30 {
+extern "C" void* TaskQueueInterface_pInstance;
+extern "C" void TaskQueueInterface_QueueRemovePerk(void* self, void* a2, void* a3, int a4);
+
+struct Node_1409c8b30 {
+    uint64_t unk00;
+    uint64_t unk08;
+    uint32_t unk10;
+};
+
+struct Obj_1409c8b30 {
+    Node_1409c8b30* unk00;
+    Node_1409c8b30* unk08;
+    Node_1409c8b30* unk10;
+};
+
+extern "C" void Perks_RemovePerk(Obj_1409c8b30* self, void* a2, void* a3)
+{
+    if (a3 == nullptr) {
+        return;
+    }
+    Node_1409c8b30* n = self->unk00;
+    if (n != nullptr && n->unk10 != 0) {
+        TaskQueueInterface_QueueRemovePerk(TaskQueueInterface_pInstance, a2, a3, 0);
+        return;
+    }
+    n = self->unk08;
+    if (n != nullptr && n->unk10 != 0) {
+        TaskQueueInterface_QueueRemovePerk(TaskQueueInterface_pInstance, a2, a3, 0);
+        return;
+    }
+    n = self->unk10;
+    if (n == nullptr || n->unk10 == 0) {
+        return;
+    }
+    TaskQueueInterface_QueueRemovePerk(TaskQueueInterface_pInstance, a2, a3, 0);
+}
+}   // namespace f4m_1409c8b30
+
+// @f4 0x1409c8b70
+// Perks::AddTemporaryPerk   perks.cpp:300
+namespace f4m_1409c8b80 {
+class Actor;
+class BGSPerk;
+
+struct ReferenceCountedPerk {
+    BGSPerk* pPerk;
+    unsigned int uiRefCount;
+};
+
+extern const void* DAT_142c4a948[];
+extern void BSTArrayHeapAllocator_ctor(void* self) throw();
+extern void BSTArrayBase_ctor(void* self) throw();
+struct ArrayFunctor {
+    const void* const* vtable;
+    BSTArrayHeapAllocator* allocator;
+};
+
+template <class T> class BSTArrayIterator {
+public:
+    T* current;
+    BSTArrayIterator(T* p) : current(p) {}
+    bool operator!=(const BSTArrayIterator& o) const { return current != o.current; }
+    BSTArrayIterator& operator++() { ++current; return *this; }
+    T& operator*() const { return *current; }
+};
+
+template <class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase {
+public:
+    T* GetData() { return static_cast<T*>(this->data); }
+    T& operator[](unsigned i) { return GetData()[i]; }
+    bool empty() const { return size == 0; }
+    BSTArrayIterator<T> begin() { return BSTArrayIterator<T>(empty() ? 0 : GetData()); }
+    BSTArrayIterator<T> end() { return BSTArrayIterator<T>(empty() ? 0 : GetData() + size); }
+
+    void Reserve(uint32_t auiCount) {
+        ArrayFunctor functor;
+        functor.vtable = DAT_142c4a948;
+        functor.allocator = this;
+        InitialReserve(reinterpret_cast<BSTArrayBase::IAllocatorFunctor&>(functor), auiCount, sizeof(T));
+    }
+    template <class U> unsigned int Add(U apItem);
+};
+
+template <class T, class U> static __forceinline unsigned int FindIndex(BSTArray<T, BSTArrayHeapAllocator>& arr, U apItem) {
+    unsigned int index = (unsigned int)-1;
+    unsigned int count = arr.size;
+    for (unsigned int i = 0; i < count && index == (unsigned int)-1; ++i) {
+        if (arr[i] == apItem)
+            index = i;
+    }
+    return index;
+}
+
+class Perks {
+public:
+    void AddTemporaryPerk(Actor& arOwner, BGSPerk* apPerk);
+
+    BSTArray<void*, BSTArrayHeapAllocator>* pPerkRankA;
+    BSTArray<BGSPerk*, BSTArrayHeapAllocator>* pPermanentPerksA;
+    BSTArray<ReferenceCountedPerk, BSTArrayHeapAllocator>* pTemporaryPerksA;
+
+private:
+    bool AddPerkImpl(Actor& arOwner, BGSPerk* apPerk, unsigned char acRank);
+};
+
+typedef BSTArray<ReferenceCountedPerk, BSTArrayHeapAllocator> PerkArray;
+static __forceinline PerkArray* Construct(void* apMemory) {
+    PerkArray* pArray = static_cast<PerkArray*>(apMemory);
+    BSTArrayHeapAllocator_ctor(static_cast<BSTArrayHeapAllocator*>(pArray));
+    BSTArrayBase_ctor(static_cast<BSTArrayBase*>(pArray));
+    pArray->Reserve(4);
+    return pArray;
+}
+
+// src: PC_PDB_2019 0x1409c8b80
+void Perks::AddTemporaryPerk(Actor& arOwner, BGSPerk* apPerk) {
+    if (!apPerk)
+        return;
+    PerkArray* pArray = pTemporaryPerksA;
+    if (!pArray) {
+        void* pMemory = MemoryManager::Instance().Allocate(sizeof(PerkArray), 0, false);
+        pArray = pMemory ? Construct(pMemory) : 0;
+    }
+    pTemporaryPerksA = pArray;
+    for (ReferenceCountedPerk& perk : *pArray) {
+        if (perk.pPerk == apPerk) {
+            ++perk.uiRefCount;
+            return;
+        }
+    }
+    pArray->Add(apPerk);
+    if (!pPermanentPerksA || FindIndex(*pPermanentPerksA, apPerk) == (unsigned int)-1)
+        AddPerkImpl(arOwner, apPerk, 1);
+}
+}   // namespace f4m_1409c8b80
+
+// @f4 0x1409c8ce0
+// Perks::RemoveTemporaryPerk   perks.cpp:324
+namespace f4m_1409c8cf0 {
+class EventSource;
+class EventSink;
+class EventManager;
+
+extern EventManager* TaskQueueInterface_pInstance;  // the manager singleton
+
+void TaskQueueInterface_QueueRemovePerk(EventManager* manager, EventSource* source, EventSink* sink, bool flag);
+
+// src: reasoned name. Registers a non-null sink for the source with the manager (flag = true).
+void Perks_RemoveTemporaryPerk(void* unused, EventSource* source, EventSink* sink)
+{
+    if (sink) {
+        TaskQueueInterface_QueueRemovePerk(TaskQueueInterface_pInstance, source, sink, true);
+    }
+}
+}   // namespace f4m_1409c8cf0
+
+// @f4 0x1409c8d00
+// Perks::ForEachPerk   perks.cpp:50
+namespace f4m_1409c8d10 {
+void BSTArray_ForEach(void* apObject);
+
+void Perks_ForEachPerk(void** apThis)
+{
+	if (*apThis)
+		BSTArray_ForEach(*apThis);
+}
+}   // namespace f4m_1409c8d10
+
+// @f4 0x1409c8d20
+// Perks::ApplyPerksFromBase   perks.cpp:333
+namespace f4m_1409c8d30 {
+void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* apThis) throw();   // BSTArrayHeapAllocator::BSTArrayHeapAllocator; Q14: nothrow
+void BSTArrayBase_ctor(BSTArrayBase* apThis) throw();            // BSTArrayBase::BSTArrayBase; Q14: nothrow
+bool BSTArrayBase_InitialReserve(BSTArrayBase* apThis, const BSTArrayBase::IAllocatorFunctor& arAllocator, uint32_t auiCount, uint32_t auiItemSize) throw();   // BSTArrayBase::InitialReserve; Q14: nothrow
+
+namespace BSContainer { enum ForEachResult { STOP = 0, CONTINUE = 1 }; }
+
+template <class T>
+class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
+{
+public:
+    static void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
+    static void operator delete(void* apMem) { MemoryManager::Instance().Deallocate(apMem, false); }
+
+    __forceinline BSTArray(uint32_t auiReserve)
+    {
+        BSTArrayHeapAllocator_ctor(this);
+        BSTArrayBase_ctor(this);
+        BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kFunctor(this);
+        BSTArrayBase_InitialReserve(this, kFunctor, auiReserve, sizeof(T));
+    }
+    T* begin() const { return size == 0 ? 0 : (T*)data; }
+    T* end() const { return size == 0 ? 0 : (T*)data + size; }
+
+    template <class F>
+    void ForEach(F& arFunctor) const
+    {
+        T* p = begin();
+        T* pEnd = end();
+        for (; p != pEnd; ++p)
+            if (arFunctor(*p) != BSContainer::CONTINUE)
+                break;
+    }
+};
+
+class Actor;
+class BGSPerk;
+struct PerkRankData;
+struct ReferenceCountedPerk;
+
+class PerkRankVisitor
+{
+public:
+    virtual BSContainer::ForEachResult operator()(PerkRankData* apData);
+};
+
+class BGSPerk
+{
+public:
+    class ApplyPerksVisitor : public PerkRankVisitor
+    {
+    public:
+        ApplyPerksVisitor(Actor& arOwner) : pOwner(&arOwner) {}
+        virtual BSContainer::ForEachResult operator()(PerkRankData* apData);
+        Actor* pOwner;
+    };
+};
+
+class Perks
+{
+public:
+    void ApplyPerksFromBase(Actor& arOwner);
+    BSTArray<PerkRankData*>* pPerkRankA;          // 00
+    BSTArray<BGSPerk*>* pPermanentPerksA;         // 08
+    BSTArray<ReferenceCountedPerk>* pTemporaryPerksA;   // 10
+};
+
+// src: PC_PDB_2019 0x1409c8d30
+void Perks::ApplyPerksFromBase(Actor& arOwner)
+{
+    BSTArray<PerkRankData*>* pArray = pPerkRankA;
+    if (!pArray)
+        pArray = new BSTArray<PerkRankData*>(4);
+    pPerkRankA = pArray;
+    BGSPerk::ApplyPerksVisitor visitor(arOwner);
+    if (pArray)
+        pArray->ForEach(visitor);
+}
+}   // namespace f4m_1409c8d30
+
+// @f4 0x1409c8e40
+// Perks::DoRemovePerk   perks.cpp:259
+namespace f4m_1409c8e50 {
+class Actor;
+class BGSPerk;
+
+struct ReferenceCountedPerk {
+    BGSPerk* pPerk;
+    unsigned int uiRefCount;
+};
+
+extern bool FindReferenceCountedPerk_f(const ReferenceCountedPerk* self, BGSPerk* apPerk);
+
+template <class T> class BSTArrayIterator {
+public:
+    T* current;
+    BSTArrayIterator(T* p) : current(p) {}
+    bool operator!=(const BSTArrayIterator& o) const { return current != o.current; }
+    BSTArrayIterator& operator++() { ++current; return *this; }
+    T& operator*() const { return *current; }
+};
+
+template <class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase {
+public:
+    T* GetData() { return static_cast<T*>(this->data); }
+    T& operator[](unsigned i) { return GetData()[i]; }
+    bool empty() const { return size == 0; }
+    BSTArrayIterator<T> begin() { return BSTArrayIterator<T>(empty() ? 0 : GetData()); }
+    BSTArrayIterator<T> end() { return BSTArrayIterator<T>(empty() ? 0 : GetData() + size); }
+
+    void RemoveFast(unsigned int aiIndex, unsigned int aiHowMany);
+};
+
+template <class T, class U> static __forceinline unsigned int FindIndex(BSTArray<T, BSTArrayHeapAllocator>& arr, U apItem) {
+    unsigned int index = (unsigned int)-1;
+    unsigned int count = arr.size;
+    for (unsigned int i = 0; i < count && index == (unsigned int)-1; ++i) {
+        if (arr[i] == apItem)
+            index = i;
+    }
+    return index;
+}
+
+static __forceinline bool operator==(const ReferenceCountedPerk& arPerk, BGSPerk* apPerk) {
+    return FindReferenceCountedPerk_f(&arPerk, apPerk);
+}
+
+class Perks {
+public:
+    void DoRemovePerk(Actor& arOwner, BGSPerk* apPerk, bool abTemporary);
+
+    BSTArray<void*, BSTArrayHeapAllocator>* pPerkRankA;
+    BSTArray<BGSPerk*, BSTArrayHeapAllocator>* pPermanentPerksA;
+    BSTArray<ReferenceCountedPerk, BSTArrayHeapAllocator>* pTemporaryPerksA;
+
+private:
+    void RemovePerkImpl(Actor& arOwner, BGSPerk* apPerk);
+};
+
+// src: PC_PDB_2019 0x1409c8e50
+void Perks::DoRemovePerk(Actor& arOwner, BGSPerk* apPerk, bool abTemporary) {
+    if (!apPerk)
+        return;
+    if (!abTemporary) {
+        if (!pTemporaryPerksA || FindIndex(*pTemporaryPerksA, apPerk) == (unsigned int)-1)
+            RemovePerkImpl(arOwner, apPerk);
+        if (pPermanentPerksA) {
+            unsigned int index = FindIndex(*pPermanentPerksA, apPerk);
+            if (index < (unsigned int)-1)
+                pPermanentPerksA->RemoveFast(index, 1);
+        }
+    } else if (pTemporaryPerksA) {
+        unsigned int index = 0;
+        for (ReferenceCountedPerk& perk : *pTemporaryPerksA) {
+            if (perk.pPerk == apPerk) {
+                if (--perk.uiRefCount == 0 && index < (unsigned int)-1) {
+                    pTemporaryPerksA->RemoveFast(index, 1);
+                    if (!pPermanentPerksA || FindIndex(*pPermanentPerksA, apPerk) == (unsigned int)-1)
+                        RemovePerkImpl(arOwner, apPerk);
+                }
+                return;
+            }
+            ++index;
+        }
+    }
+}
+}   // namespace f4m_1409c8e50
+
+// @f4 0x1409c9010
+// Perks::SaveGame   perks.cpp:344
+namespace f4m_1409c9020 {
+class TESForm
+{
+public:
+    virtual ~TESForm();
+
+    uint8_t pad08[0x20 - 0x08];
+};
+
+class BGSPerk : public TESForm
+{
+};
+
+// src: PC_PDB_2019 (BGSSaveGameBuffer)
+class BGSSaveGameBuffer
+{
+public:
+    virtual ~BGSSaveGameBuffer();
+
+    void SaveFormID(const TESForm* form, uint32_t flags);
+    void SaveVariableSizedValue(uint32_t value);
+    void SaveDataEndian(const void* data, uint32_t size, uint32_t elementSize, uint32_t flags);
+
+    // writes count copies of value; values wider than 16 bytes go through SaveDataEndian
+    template <class T>
+    __forceinline void Write(const T& value, uint32_t count = 1)
+    {
+        for (uint32_t i = 0; i < count; ++i) {
+            if (sizeof(T) > 16) {
+                SaveDataEndian(&value, sizeof(T), sizeof(T), 0);
+            } else {
+                WriteValue(value);
+            }
+        }
+    }
+
+    // copies one value into the buffer
+    template <class T>
+    void WriteValue(T value)
+    {
+        const uint32_t size = m_size + sizeof(T);
+        if (size > m_capacity)
+            ExpandBuffer(size);
+        *(T*)(m_buffer + m_size) = value;
+        m_size = size;
+    }
+
+protected:
+    void ExpandBuffer(uint32_t size);
+
+public:
+    char* m_buffer;         // 08
+    uint32_t m_capacity;    // 10
+    uint32_t m_size;        // 14
+};
+
+
+// src: PC_PDB_2019 (BGSSaveFormBuffer)
+class BGSSaveFormBuffer : public BGSSaveGameBuffer
+{
+public:
+    uint8_t Header[0x10];   // 18
+    TESForm* pForm;         // 28
+};
+
+// src: symbol map (BSTArray<T, Allocator>)
+template <class T, class Allocator = BSTArrayHeapAllocator>
+class BSTArray : public Allocator, public BSTArrayBase
+{
+public:
+    T& operator[](uint32_t index) const { return static_cast<T*>(this->data)[index]; }
+};
+
+// src: PC_PDB_2019 (PerkRankData)
+struct PerkRankData
+{
+    // src: reasoned name
+    BGSPerk* pPerk;         // 00
+    // src: reasoned name
+    int8_t cRank;           // 08
+};
+
+// src: PC_PDB_2019 (ReferenceCountedPerk)
+struct ReferenceCountedPerk
+{
+    // src: reasoned name
+    BGSPerk* pPerk;         // 00
+    // src: reasoned name
+    uint32_t uiRefCount;    // 08
+};
+
+// src: PC_PDB_2019 (Perks)
+class Perks
+{
+public:
+    void SaveGame(BGSSaveFormBuffer* apSaveGameBuffer);
+
+    BSTArray<PerkRankData*>* pPerkRankA;                // 00
+    BSTArray<BGSPerk*>* pPermanentPerksA;               // 08
+    BSTArray<ReferenceCountedPerk>* pTemporaryPerksA;   // 10
+};
+
+// src: PC_PDB_2019 0x1409c9020
+void Perks::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
+{
+    {
+        const uint32_t count = pPerkRankA ? pPerkRankA->size : 0;
+        apSaveGameBuffer->SaveVariableSizedValue(count);
+        for (uint32_t i = 0; i < count; ++i) {
+            PerkRankData* const& rank = (*pPerkRankA)[i];
+            apSaveGameBuffer->SaveFormID(rank->pPerk, 0);
+            apSaveGameBuffer->Write(rank->cRank);
+        }
+    }
+    {
+        const uint32_t count = pPermanentPerksA ? pPermanentPerksA->size : 0;
+        apSaveGameBuffer->SaveVariableSizedValue(count);
+        for (uint32_t i = 0; i < count; ++i)
+            apSaveGameBuffer->SaveFormID((*pPermanentPerksA)[i], 0);
+    }
+    {
+        const uint32_t count = pTemporaryPerksA ? pTemporaryPerksA->size : 0;
+        apSaveGameBuffer->SaveVariableSizedValue(count);
+        for (uint32_t i = 0; i < count; ++i) {
+            const ReferenceCountedPerk& perk = (*pTemporaryPerksA)[i];
+            apSaveGameBuffer->SaveFormID(perk.pPerk, 0);
+            apSaveGameBuffer->Write(perk.uiRefCount);
+        }
+    }
+}
+}   // namespace f4m_1409c9020
+
+// @f4 0x1409c9180
+// Perks::LoadGame   perks.cpp:363
+namespace f4m_1409c9190 {
+// Loads three perk lists from a save stream: perks with a rank, plain perks, and perks with a value.
+
+class BGSPerk : public TESForm {
+};
+
+struct PerkArray : BSTArrayHeapAllocator, BSTArrayBase {
+};
+
+struct PerkRankEntry {
+    BGSPerk* perk;  // 00
+    uint8_t rank;   // 08
+};
+
+struct PerkValueEntry {
+    BGSPerk* perk;   // 00
+    uint32_t value;  // 08
+};
+
+struct PerkLists {
+    PerkArray* rankPerks;   // 00
+    PerkArray* perks;       // 08
+    PerkArray* valuePerks;  // 10
+};
+
+extern uint32_t DAT_1438cce00;
+extern uint8_t DAT_1438cc980;
+
+void MemoryManager_UpdateInitState(void* heap, uint32_t* state);
+void* MemoryManager_Allocate(void* heap, size_t size, uint32_t alignment, bool aligned);
+void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
+void BSTArrayBase_ctor(BSTArrayBase* base);
+void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor* functor, uint32_t count, uint32_t itemSize);
+bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t itemSize);
+bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
+void BSTArray_SetSize(PerkArray* array, uint32_t count);
+uint32_t BGSLoadGameBuffer_LoadVariableSizedValue(void* stream);
+void BGSLoadGameBuffer_LoadFormID(void* stream, uint32_t* formID);
+void BGSLoadGameBuffer_LoadDataEndian(void* stream, void* dest, uint32_t size, uint32_t count);
+TESForm* TESForm_GetFormByNumericID(uint32_t formID);
+
+static inline void* HeapAllocate(size_t size)
+{
+    if (DAT_1438cce00 != 2)
+        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
+    return MemoryManager_Allocate(&DAT_1438cc980, size, 0, false);
+}
+
+
+static inline void SetSize(PerkArray* array, uint32_t count)
+{
+    bool ok = true;
+    if (count != array->size && count > array->capacity) {
+        if (array->capacity == 0)
+            ok = BSTArrayHeapAllocator_Allocate(array, count, 8);
+        else
+            ok = BSTArrayHeapAllocator_Reallocate(array, count, array->size, 0, 0, 8);
+    }
+    if (ok)
+        array->size = count;
+}
+
+static inline uint32_t ReadFormID(void* stream)
+{
+    uint32_t formID = 0;
+    BGSLoadGameBuffer_LoadFormID(stream, &formID);
+    return formID;
+}
+
+static inline PerkRankEntry* NewEntry()
+{
+    PerkRankEntry* entry = (PerkRankEntry*)HeapAllocate(sizeof(PerkRankEntry));
+    if (entry) {
+        entry->perk = 0;
+        entry->rank = 1;
+    } else
+        entry = 0;
+    return entry;
+}
+
+void Perks_LoadGame(PerkLists* lists, void* stream)
+{
+    uint32_t count = BGSLoadGameBuffer_LoadVariableSizedValue(stream);
+    if (count) {
+        PerkArray* array = lists->rankPerks;
+        if (!array) {
+            array = (PerkArray*)HeapAllocate(sizeof(PerkArray));
+            if (array) {
+                BSTArrayHeapAllocator_ctor(array);
+                BSTArrayBase_ctor(array);
+                BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(array);
+                BSTArrayBase_InitialReserve(array, &functor, 0, 8);
+            } else {
+                array = 0;
+            }
+        }
+        lists->rankPerks = array;
+        SetSize(array, count);
+        for (uint32_t i = 0; i < count; ++i) {
+            PerkRankEntry** data = (PerkRankEntry**)lists->rankPerks->data;
+            PerkRankEntry*& slot = data[i];
+            PerkRankEntry* entry = NewEntry();
+            slot = entry;
+            uint32_t formID = ReadFormID(stream);
+            entry->perk = dynamic_cast<BGSPerk*>(TESForm_GetFormByNumericID(formID));
+            BGSLoadGameBuffer_LoadDataEndian(stream, &data[i]->rank, 1, 1);
+        }
+    }
+
+    count = BGSLoadGameBuffer_LoadVariableSizedValue(stream);
+    if (count) {
+        PerkArray* array = lists->perks;
+        if (!array) {
+            array = (PerkArray*)HeapAllocate(sizeof(PerkArray));
+            if (array) {
+                BSTArrayHeapAllocator_ctor(array);
+                BSTArrayBase_ctor(array);
+                BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(array);
+                BSTArrayBase_InitialReserve(array, &functor, 0, 8);
+            } else {
+                array = 0;
+            }
+        }
+        lists->perks = array;
+        SetSize(array, count);
+        for (uint32_t i = 0; i < count; ++i) {
+            BGSPerk** data = (BGSPerk**)lists->perks->data;
+            BGSPerk*& slot = data[i];
+            uint32_t formID = ReadFormID(stream);
+            slot = dynamic_cast<BGSPerk*>(TESForm_GetFormByNumericID(formID));
+        }
+    }
+
+    count = BGSLoadGameBuffer_LoadVariableSizedValue(stream);
+    if (count) {
+        PerkArray* array = lists->valuePerks;
+        if (!array) {
+            array = (PerkArray*)HeapAllocate(sizeof(PerkArray));
+            if (array) {
+                BSTArrayHeapAllocator_ctor(array);
+                BSTArrayBase_ctor(array);
+                BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(array);
+                BSTArrayBase_InitialReserve(array, &functor, 0, 0x10);
+            } else {
+                array = 0;
+            }
+        }
+        lists->valuePerks = array;
+        BSTArray_SetSize(array, count);
+        for (uint32_t i = 0; i < count; ++i) {
+            PerkValueEntry* data = (PerkValueEntry*)lists->valuePerks->data;
+            PerkValueEntry& e = data[i];
+            uint32_t formID = ReadFormID(stream);
+            e.perk = dynamic_cast<BGSPerk*>(TESForm_GetFormByNumericID(formID));
+            BGSLoadGameBuffer_LoadDataEndian(stream, &e.value, 4, 4);
+        }
+    }
+}
+}   // namespace f4m_1409c9190
+
+// @f4 0x1409c95c0
+// Perks::AddPerkImpl   perks.cpp:165
+namespace f4m_1409c95d0 {
+// src: PC_PDB_2019 0x1409c95d0
+
+extern int DAT_1438cce00;
+extern char DAT_1438cc980;
+void MemoryManager_UpdateInitState(void* heap, void* initState);
+void* MemoryManager_Allocate(void* heap, size_t size, uint32_t alignment, bool aligned);
+
+static inline void* HeapAllocate(size_t size)
+{
+    if (DAT_1438cce00 != 2)
+        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
+    return MemoryManager_Allocate(&DAT_1438cc980, size, 0, false);
+}
+
+template <class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase {
+public:
+    T* begin() { return !size ? 0 : (T*)this->data; }
+    T* end() { return !size ? 0 : (T*)this->data + size; }
+
+    uint32_t Find(const T& aItem) const
+    {
+        uint32_t uiIndex = (uint32_t)-1;
+        for (uint32_t i = 0; i < size && uiIndex == (uint32_t)-1; ++i) {
+            if (static_cast<const T*>(this->data)[i] == aItem)
+                uiIndex = i;
+        }
+        return uiIndex;
+    }
+
+    __forceinline void push_back(T aItem)
+    {
+        BSTArrayAllocatorFunctor<Allocator> functor(this);
+        uint32_t index = AddUninitialized(functor, this->capacity, sizeof(T));
+        if (index != (uint32_t)-1)
+            new (&static_cast<T*>(this->data)[index]) T(aItem);
+    }
+};
+
+class Actor;
+class BGSPerk;
+
+namespace BSContainer {
+enum ForEachResult { kStop = 0, kContinue = 1 };
+}
+
+class PerkRankData {
+public:
+    PerkRankData() : pPerk(0), cCurrentRank(1) {}
+
+    BGSPerk* pPerk;
+    uint8_t cCurrentRank;
+};
+
+class PerkRankVisitor {
+public:
+    virtual BSContainer::ForEachResult operator()(PerkRankData* apEntry) = 0;
+};
+
+class BGSPerk {
+public:
+    class AddPerkVisitor : public PerkRankVisitor {
+    public:
+        AddPerkVisitor(Actor* apActor, BGSPerk* apPerk, uint8_t acRank) : pActor(apActor), pPerk(apPerk), cRank(acRank), bFound(false) {}
+        BSContainer::ForEachResult operator()(PerkRankData* apEntry);
+
+        Actor* pActor;
+        BGSPerk* pPerk;
+        uint8_t cRank;
+        bool bFound;
+    };
+
+    char pad00[0x5a];
+    uint8_t cNumRanks;
+};
+
+class Actor {
+public:
+    uint8_t GetPerkRank(const BGSPerk* apPerk);
+};
+
+class TaskQueueInterface {
+public:
+    void QueueApplyPerk(Actor* apActor, BGSPerk* apPerk, uint8_t acOldRank, uint8_t acNewRank);
+};
+
+extern TaskQueueInterface* TaskQueueInterface_pInstance;
+
+typedef BSTArray<PerkRankData*, BSTArrayHeapAllocator> PerkRankArray;
+PerkRankArray* CheckAllocArray_f(PerkRankArray* apArray, uint32_t auiCount);
+
+class Perks {
+public:
+    bool AddPerkImpl(Actor& arOwner, BGSPerk* apPerk, unsigned char acRank);
+
+    void ForEachPerkRank(PerkRankVisitor& arVisitor)
+    {
+        if (pPerkRanks) {
+            for (PerkRankData* pEntry : *pPerkRanks) {
+                if (arVisitor(pEntry) != BSContainer::kContinue)
+                    break;
+            }
+        }
+    }
+
+    PerkRankArray* pPerkRanks;
+    void* pad08;
+    void* pad10;
+};
+
+bool Perks::AddPerkImpl(Actor& arOwner, BGSPerk* apPerk, unsigned char acRank)
+{
+    if (apPerk) {
+        if (!acRank)
+            acRank = arOwner.GetPerkRank(apPerk) + 1;
+        if (apPerk->cNumRanks >= acRank) {
+            BGSPerk::AddPerkVisitor visitor(&arOwner, apPerk, acRank);
+    ForEachPerkRank(visitor);
+    if (visitor.bFound)
+        return false;
+    PerkRankData* pData = new (HeapAllocate(sizeof(PerkRankData))) PerkRankData();
+    pData->pPerk = apPerk;
+    uint8_t cMax = apPerk->cNumRanks;
+        pData->cCurrentRank = acRank < cMax ? acRank : cMax;
+    if (!pPerkRanks || pPerkRanks->Find(pData) == (uint32_t)-1) {
+        pPerkRanks = CheckAllocArray_f(pPerkRanks, 4);
+        pPerkRanks->push_back(pData);
+    }
+    TaskQueueInterface_pInstance->QueueApplyPerk(&arOwner, apPerk, 0, acRank);
+    return true;
+        }
+    }
+    return false;
+}
+}   // namespace f4m_1409c95d0
+
+// @f4 0x1409c97e0
+// Perks::RemovePerkImpl   perks.cpp:226
+namespace f4m_1409c97f0 {
+class Actor;
+struct PerkRankData;
+
+namespace BSContainer
+{
+    enum ForEachResult
+    {
+        kStop = 0,
+        kContinue = 1,
+    };
+}
+
+template <class T>
+class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
+{
+public:
+    class const_iterator
+    {
+    public:
+        const_iterator(T* apEntry) : pEntry(apEntry) {}
+        bool operator!=(const const_iterator& arOther) const { return pEntry != arOther.pEntry; }
+        const_iterator& operator++() { ++pEntry; return *this; }
+        T& operator*() const { return *pEntry; }
+
+        T* pEntry;
+    };
+
+    const_iterator begin() const { return const_iterator(size == 0 ? static_cast<T*>(0) : static_cast<T*>(data)); }
+    const_iterator end() const { return const_iterator(size == 0 ? static_cast<T*>(0) : static_cast<T*>(data) + size); }
+};
+
+// Visits the perk rank entries of an actor.
+class PerkRankVisitor
+{
+public:
+    virtual BSContainer::ForEachResult operator()(PerkRankData* apRankData) = 0;
+};
+
+inline void VisitPerkRanks(const BSTArray<PerkRankData*>& arRanks, PerkRankVisitor& arVisitor)
+{
+    for (PerkRankData* pRankData : arRanks)
+    {
+        if (arVisitor(pRankData) != BSContainer::kContinue)
+            break;
+    }
+}
+
+class BGSPerk
+{
+public:
+    // Finds the rank entry that belongs to one perk.
+    class FindPerkInRanksVisitor : public PerkRankVisitor
+    {
+    public:
+        explicit FindPerkInRanksVisitor(BGSPerk* apPerk) : pPerk(apPerk), pFound(0) {}
+
+        virtual BSContainer::ForEachResult operator()(PerkRankData* apRankData);
+
+        BGSPerk* pPerk;
+        PerkRankData* pFound;
+    };
+
+    void RemovePerk(Actor* apActor);
+};
+
+class Actor
+{
+public:
+    void ResetCachedValuesForPerk();
+};
+
+void RemoveFirstEqual_f(BSTArray<PerkRankData*>& arArray, PerkRankData* const& arValue);
+
+class Perks
+{
+public:
+    void RemovePerkImpl(Actor& arOwner, BGSPerk* apPerk);
+
+    BSTArray<PerkRankData*>* pPerkRankA;
+    void* pPermanentPerksA;
+    void* pTemporaryPerksA;
+};
+
+// src: PC_PDB_2019 0x1409c97f0
+void Perks::RemovePerkImpl(Actor& arOwner, BGSPerk* apPerk)
+{
+    if (apPerk && pPerkRankA)
+    {
+        BGSPerk::FindPerkInRanksVisitor kFinder(apPerk);
+        VisitPerkRanks(*pPerkRankA, kFinder);
+        PerkRankData* pRankData = kFinder.pFound;
+        if (pRankData)
+        {
+            apPerk->RemovePerk(&arOwner);
+            RemoveFirstEqual_f(*pPerkRankA, pRankData);
+            arOwner.ResetCachedValuesForPerk();
+        }
+    }
+}
+}   // namespace f4m_1409c97f0
+
+// @f4 0x1409c98b0
+// `anonymous namespace'::FindReferenceCountedPerk   perks.cpp:156
+namespace f4m_1409c98c0 {
+bool FindReferenceCountedPerk_f(void** slot, void* value)
+{
+    return *slot == value;
+}
+}   // namespace f4m_1409c98c0
+
+// @f4 0x1409c98c0
+// <lambda_fd7265fe03db14364c030cfd908d0924>::<lambda_fd7265fe03db14364c030cfd908d0924>   bsqueuedresourcecollection.h:216
+namespace f4m_1409c98d0 {
+// src: reasoned name. A 32-bit handle or value wrapper.
+struct Handle32 {
+    Handle32& lambda_fd7265fe_ctor(const Handle32& other);
+
+    uint32_t value;  // 00
+};
+
+// Copies the other's value (one instance of the wrapper's assignment).
+Handle32& Handle32::lambda_fd7265fe_ctor(const Handle32& other)
+{
+    value = other.value;
+    return *this;
+}
+}   // namespace f4m_1409c98d0
+
+// @f4 0x1409c98d0
+// <lambda_fd7265fe03db14364c030cfd908d0924>::operator()   bsqueuedresourcecollection.h:216
+namespace f4m_1409c98e0 {
+class RegistryItem;
+
+// src: reasoned name. A singleton whose table at +0x200 receives registrations.
+struct RegistryHost {
+    char unk000[0x200];
+    char table[1];  // 200
+};
+
+// src: reasoned name. A functor carrying the id under which items are registered.
+struct RegistryKey {
+    uint32_t id;  // 00
+};
+
+extern RegistryHost* DAT_1438ccfd8;  // the host singleton
+
+void BSResource_Streamer_RescheduleEntry_2(void* table, RegistryItem* item, uint32_t id);  // registers item under id
+
+// src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
+// host's table under the functor's id; returns false so the caller's walk goes on.
+bool lambda_fd7265fe_op_call(const RegistryKey* key, RegistryItem* const& item)
+{
+    RegistryItem* entry = item;
+    if (entry) {
+        BSResource_Streamer_RescheduleEntry_2(DAT_1438ccfd8->table, entry, key->id);
+    }
+    return false;
+}
+}   // namespace f4m_1409c98e0
+
+// @f4 0x1409c9950
+// <lambda_32fe06de190064f52d5324b759409a34>::operator()   bsqueuedresourcecollection.h:216
+namespace f4m_1409c9960 {
+class RegistryItem;
+
+// src: reasoned name. A singleton whose table at +0x200 receives registrations.
+struct RegistryHost {
+    char unk000[0x200];
+    char table[1];  // 200
+};
+
+// src: reasoned name. A functor carrying the id under which items are registered.
+struct RegistryKey {
+    uint32_t id;  // 00
+};
+
+extern RegistryHost* DAT_1438ccfd0;  // the host singleton
+
+void BSResource_Streamer_RescheduleEntry_3(void* table, RegistryItem* item, uint32_t id);  // registers item under id
+
+// src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
+// host's table under the functor's id; returns false so the caller's walk goes on.
+bool lambda_32fe06de_op_call(const RegistryKey* key, RegistryItem* const& item)
+{
+    RegistryItem* entry = item;
+    if (entry) {
+        BSResource_Streamer_RescheduleEntry_3(DAT_1438ccfd0->table, entry, key->id);
+    }
+    return false;
+}
+}   // namespace f4m_1409c9960
+
+// @f4 0x1409c99e0
+// <lambda_b94a1f948a6aac9e728015f15b76f4c3>::operator()   bsqueuedresourcecollection.h:251
+namespace f4m_1409c99f0 {
+// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
+extern unsigned char* DAT_1438ccfd8;
+extern void BSResource_EntryDB_Force(void* database, void** handle);
+
+bool lambda_b94a1f94_op_call(void*, void** handle)
+{
+    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
+    return true;
+}
+}   // namespace f4m_1409c99f0
+
+// @f4 0x1409c9a00
+// <lambda_b94a1f948a6aac9e728015f15b76f4c3>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
+namespace f4m_1409c9a10 {
+extern void* DAT_1438ccfd8;
+void BSResource_EntryDB_Force(void* manager, void* object);
+
+// Hands the object to the global manager and reports success.
+bool lambda_b94a1f94(void* object) {
+    BSResource_EntryDB_Force(DAT_1438ccfd8, object);
+    return true;
+}
+}   // namespace f4m_1409c9a10
+
+// @f4 0x1409c9a50
+// <lambda_578391506682b21d512438cecae223aa>::operator()   bsqueuedresourcecollection.h:251
+namespace f4m_1409c9a60 {
+// An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
+struct Entry1409c9a60 {
+    char pad00[0xc];
+    volatile uint32_t flags;  // 0C
+};
+
+struct EntryManager1409c9a60 {
+    char pad000[0x100];
+    char pending[1];  // 100
+};
+
+extern EntryManager1409c9a60* DAT_1438ccfd0;
+// Queue an entry on the manager's pending list.
+void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, Entry1409c9a60* entry);
+
+// Visitor: queue entries in state 1 or 2; always continue.
+bool lambda_57839150_op_call(void* context, Entry1409c9a60** item)
+{
+    EntryManager1409c9a60* manager = DAT_1438ccfd0;
+    Entry1409c9a60* entry = *item;
+    uint32_t state = entry->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000)
+    {
+        BSResource_EntryDBBase_ForceLoadEntry_2(manager->pending, entry);
+        entry->flags;
+    }
+    return true;
+}
+}   // namespace f4m_1409c9a60
+
+// @f4 0x1409c9aa0
+// <lambda_578391506682b21d512438cecae223aa>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
+namespace f4m_1409c9ab0 {
+// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
+struct ManagedObject {
+    uint64_t unk00;
+    uint32_t unk08;
+    volatile uint32_t flags;
+};
+
+extern void* DAT_1438ccfd0;
+
+void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
+
+// Hands the object to the global manager when it is in state 1 or 2; always returns true.
+bool lambda_57839150(ManagedObject* const& object)
+{
+    char* manager = static_cast<char*>(DAT_1438ccfd0);
+    ManagedObject* item = object;
+    uint32_t state = item->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
+        item->flags;  // the state word is read once more after the hand-over
+    }
+    return true;
+}
+}   // namespace f4m_1409c9ab0
+
+// @f4 0x1409c9b00
+// BSTArray<ReferenceCountedPerk,BSTArrayHeapAllocator>::Add<BGSPerk *>   bstarray.inl:629
+namespace f4m_1409c9b10 {
+struct Object;
+struct Elem1_0;
+
+struct Object
+{
+	BSTArrayHeapAllocator k0;
+	BSTArrayBase k10;
+};
+
+struct Elem1_0
+{
+	unsigned __int64 u0;
+	unsigned int u8;
+	char pad0c[0x4];
+};
+
+
+
+unsigned int BSTArray_Add(Object* apThis, unsigned __int64 auiArg1)
+{
+	unsigned int v0 = apThis->k0.capacity;
+	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
+	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm18, v0, 0x10);
+	if ((unsigned int)r0 != 0xffffffff)
+	{
+	Elem1_0* v1 = (Elem1_0*)&((Elem1_0*)apThis->k0.data)[(unsigned __int64)((unsigned int)r0)];
+	if (v1)
+	{
+	v1->u0 = auiArg1;
+	v1->u8 = 1;
+	}
+	}
+	return r0;
+}
+}   // namespace f4m_1409c9b10
+
+// @f4 0x1409c9b60
+// `anonymous namespace'::CheckAllocArray<PerkRankData *>   perks.cpp:63
+namespace f4m_1409c9b70 {
+extern unsigned int DAT_1438cce00;
+extern MemoryManager DAT_1438cc980;
+void MemoryManager_UpdateInitState(void*, void*);
+unsigned __int64 BSTArray_ctor(unsigned __int64, unsigned int);
+
+unsigned __int64 CheckAllocArray_f(unsigned __int64 auiArg0, unsigned int auiArg1)
+{
+	if (!auiArg0)
+	{
+	if (DAT_1438cce00 != 2)
+	{
+	MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
+	}
+	unsigned __int64 r1 = (unsigned __int64)DAT_1438cc980.Allocate(0x18, 0, false);
+	if (r1)
+	{
+	return BSTArray_ctor(r1, (unsigned int)auiArg1);
+
+	}
+	return r1;
+	}
+	return auiArg0;
+}
+}   // namespace f4m_1409c9b70
+
+// @f4 0x1409c9bd0
+// `anonymous namespace'::CheckAllocArray<BGSPerk *>   perks.cpp:63
+namespace f4m_1409c9be0 {
+// Global registry object and its initialization flag (named from the call pattern).
+extern char DAT_1438cc980;
+extern int  DAT_1438cce00;
+
+extern void  MemoryManager_UpdateInitState(void* registry, int* flag);
+extern void* MemoryManager_Allocate(void* registry, uint32_t size, int a, int b);
+extern void* BSTArray_ctor_2(void* object, int value);
+
+// src: reasoned name — return the given object, or look one up in the global registry.
+void* GetOrCreateTypeHandler(void* existing, int value) {
+    if (!existing) {
+        if (DAT_1438cce00 != 2)
+            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
+        void* found = MemoryManager_Allocate(&DAT_1438cc980, 0x18, 0, 0);
+        if (found)
+            return BSTArray_ctor_2(found, value);
+        return nullptr;
+    }
+    return existing;
+}
+}   // namespace f4m_1409c9be0
+
+// @f4 0x1409c9c40
+// `anonymous namespace'::CheckAllocArray<ReferenceCountedPerk>   perks.cpp:63
+namespace f4m_1409c9c50 {
+extern unsigned int DAT_1438cce00;
+extern MemoryManager DAT_1438cc980;
+void MemoryManager_UpdateInitState(void*, void*);
+unsigned __int64 BSTArray_ctor_3(unsigned __int64, unsigned int);
+
+unsigned __int64 CheckAllocArray_2(unsigned __int64 auiArg0, unsigned int auiArg1)
+{
+	if (!auiArg0)
+	{
+	if (DAT_1438cce00 != 2)
+	{
+	MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
+	}
+	unsigned __int64 r1 = (unsigned __int64)DAT_1438cc980.Allocate(0x18, 0, false);
+	if (r1)
+	{
+	return BSTArray_ctor_3(r1, (unsigned int)auiArg1);
+
+	}
+	return r1;
+	}
+	return auiArg0;
+}
+}   // namespace f4m_1409c9c50
+
+// @f4 0x1409c9d40
+// Find<PerkRankData *,ArrayEqualFunctor<PerkRankData *,PerkRankData *>,BSTArrayHeapAllocator,PerkRankData *>   bstarrayalg.h:197
+namespace f4m_1409c9d50 {
+// A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
+struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
+};
+
+// src: reasoned name (BSTArray find, one instance of the template). Returns the index of the first item at or
+// after start equal to item, or -1.
+int32_t Find_f(const PointerArray* array, void* const& item, uint32_t start)
+{
+    int32_t index = -1;
+    for (uint32_t i = start; i < array->size && index == -1; ++i) {
+        if (static_cast<void* const*>(array->data)[i] == item) {
+            index = i;
+        }
+    }
+    return index;
+}
+}   // namespace f4m_1409c9d50
+
+// @f4 0x1409c9d90
+// Find<BGSPerk *,ArrayEqualFunctor<BGSPerk *,BGSPerk *>,BSTArrayHeapAllocator,BGSPerk *>   bstarrayalg.h:197
+namespace f4m_1409c9da0 {
+// A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
+struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
+};
+
+// src: reasoned name (BSTArray find, one instance of the template). Returns the index of the first item at or
+// after start equal to item, or -1.
+int32_t Find_2(const PointerArray* array, void* const& item, uint32_t start)
+{
+    int32_t index = -1;
+    for (uint32_t i = start; i < array->size && index == -1; ++i) {
+        if (static_cast<void* const*>(array->data)[i] == item) {
+            index = i;
+        }
+    }
+    return index;
+}
+}   // namespace f4m_1409c9da0
+
+// @f4 0x1409c9de0
+// Find<BGSPerk *,BSTArrayHeapAllocator,BGSPerk *>   bstarrayalg.h:215
+namespace f4m_1409c9df0 {
+// A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
+struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
+};
+
+// src: reasoned name (BSTArray find, one instance of the template). Returns the index of the first item at or
+// after start equal to item, or -1.
+int32_t Find_3(const PointerArray* array, void* const& item, uint32_t start)
+{
+    int32_t index = -1;
+    for (uint32_t i = start; i < array->size && index == -1; ++i) {
+        if (static_cast<void* const*>(array->data)[i] == item) {
+            index = i;
+        }
+    }
+    return index;
+}
+}   // namespace f4m_1409c9df0
+
+// @f4 0x1409c9e30
+// Find<ReferenceCountedPerk,bool __cdecl(ReferenceCountedPerk const &,BGSPerk *),BSTArrayHeapAllocator,BGSPerk *>   bstarrayalg.h:197
+namespace f4m_1409c9e40 {
+struct KeyedEntry
+{
+    const void* key;
+    void* value;
+};
+
+struct KeyedArray
+{
+    const KeyedEntry* entries;
+    uint32_t capacity;
+    uint32_t growth;
+    uint32_t count;
+};
+
+typedef bool (*EntryMatches)(const KeyedEntry* entry, const void* key);
+
+uint32_t Find_4(const KeyedArray* array, const void* const& key, uint32_t start, EntryMatches matches)
+{
+    uint32_t found = UINT32_MAX;
+    const uint32_t count = array->count;
+    for (uint32_t index = start; index < count && found == UINT32_MAX; ++index)
+    {
+        if (matches(&array->entries[index], key))
+        {
+            found = index;
+        }
+    }
+    return found;
+}
+}   // namespace f4m_1409c9e40
+
+// @f4 0x1409c9f00
+// BSTArray<PerkRankData *,BSTArrayHeapAllocator>::ForEach<PerkRankVisitor>   bstarray.h:676
+namespace f4m_1409c9f10 {
+struct VisitEntry;
+
+struct EntryVisitor {
+    virtual int Visit(VisitEntry* entry);
+};
+
+struct VisitArray {
+    VisitEntry** entries;
+    uint32_t capacity;
+    uint32_t growth;
+    uint32_t count;
+};
+
+int BSTArray_ForEach(const VisitArray* array, EntryVisitor* visitor)
+{
+    VisitEntry** end = 0;
+    VisitEntry** entry = end;
+    if (array->count)
+        entry = array->entries;
+    if (array->count)
+        end = array->entries + array->count;
+
+    int result = 1;
+    for (; entry != end; ++entry) {
+        const int status = visitor->Visit(*entry);
+        result = status;
+        if (status != 1)
+            break;
+    }
+    return result;
+}
+}   // namespace f4m_1409c9f10
+
+// @f4 0x1409c9fe0
+// IsInArray<PerkRankData *,ArrayEqualFunctor<PerkRankData *,PerkRankData *>,BSTArrayHeapAllocator,PerkRankData *>   bstarrayalg.h:305
+namespace f4m_1409c9ff0 {
+// A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
+struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
+};
+
+// src: reasoned name (BSTArray contains, one instance of the template). Whether some item equals item.
+bool IsInArray_f(const PointerArray* array, void* const& item)
+{
+    int32_t index = -1;
+    for (uint32_t i = 0; i < array->size && index == -1; ++i) {
+        if (static_cast<void* const*>(array->data)[i] == item) {
+            index = i;
+        }
+    }
+    return index != -1;
+}
+}   // namespace f4m_1409c9ff0
+
+// @f4 0x1409ca040
+// IsInArray<PerkRankData *,BSTArrayHeapAllocator,PerkRankData *>   bstarrayalg.h:310
+namespace f4m_1409ca050 {
+// A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
+struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
+};
+
+// src: reasoned name (BSTArray contains, one instance of the template). Whether some item equals item.
+bool IsInArray_2(const PointerArray* array, void* const& item)
+{
+    int32_t index = -1;
+    for (uint32_t i = 0; i < array->size && index == -1; ++i) {
+        if (static_cast<void* const*>(array->data)[i] == item) {
+            index = i;
+        }
+    }
+    return index != -1;
+}
+}   // namespace f4m_1409ca050
+
+// @f4 0x1409ca0a0
+// BGSLoadGameBuffer::LoadFormID<BGSPerk>   bgsloadgamebuffer.h:123
+namespace f4m_1409ca0b0 {
+// src: RTTI
+class BGSPerk : public TESForm {
+};
+
+struct Reader;
+bool BGSLoadGameBuffer_LoadFormID(Reader* reader, uint32_t* formID);
+TESForm* TESForm_GetFormByNumericID(uint32_t formID);
+
+// Reads a form id and resolves it to a BGSPerk; returns whether the read worked.
+bool BGSLoadGameBuffer_LoadFormID_2(Reader* reader, BGSPerk** out)
+{
+    uint32_t formID = 0;
+    bool result = BGSLoadGameBuffer_LoadFormID(reader, &formID);
+    *out = dynamic_cast<BGSPerk*>(TESForm_GetFormByNumericID(formID));
+    return result;
+}
+}   // namespace f4m_1409ca0b0
+
+// @f4 0x1409ca100
+// RemoveFirstEqual<PerkRankData *,ArrayEqualFunctor<PerkRankData *,PerkRankData *>,BSTArrayHeapAllocator,PerkRankData *>   bstarrayalg.h:409
+namespace f4m_1409ca110 {
+class ListedItem;
+
+// A BSTArray of item pointers on the engine heap.
+struct ListedItemArray : public BSTArrayHeapAllocator, public BSTArrayBase {
+};
+
+// src: reasoned name (BSTArray<T*>::Remove, one instance of the template). Removes the first occurrence of the
+// item, keeping the order of the rest; returns whether it was there.
+bool RemoveFirstEqual_2(ListedItemArray* array, ListedItem* const* item)
+{
+    uint32_t index = static_cast<uint32_t>(-1);
+    uint32_t count = array->size;
+    for (uint32_t i = 0; i < count && index == static_cast<uint32_t>(-1); ++i) {
+        if (static_cast<ListedItem**>(array->data)[i] == *item) {
+            index = i;
+        }
+    }
+    if (index != static_cast<uint32_t>(-1)) {
+        if (count == 1) {
+            if (array->data) {
+                array->size = 0;
+            }
+        } else {
+            array->MoveItems(array->data, index, index + 1, count - index - 1, sizeof(ListedItem*));
+            --array->size;
+        }
+    }
+    return index != static_cast<uint32_t>(-1);
+}
+}   // namespace f4m_1409ca110
+
+// @f4 0x1409ca1a0
+// RemoveFirstEqual<PerkRankData *,BSTArrayHeapAllocator,PerkRankData *>   bstarrayalg.h:417
+namespace f4m_1409ca1b0 {
+// ArrayRemovePointer: removes the pointer element equal to *value. // src: reasoned name
+struct PointerArray {
+    BSTArrayHeapAllocator allocator;
+    BSTArrayBase base;
+};
+
+bool ArrayRemovePointer(PointerArray* array, void** value)
+{
+    uint32_t const count = array->base.size;
+    uint32_t* const sizePtr = &array->base.size;
+    uint32_t found = 0xFFFFFFFFu;
+    void** const valuePtr = value;
+    uint32_t index = 0;
+
+    if (count > 0) {
+        uintptr_t offset = 0;
+        for (; index < count && found == 0xFFFFFFFFu; ++index) {
+            if (*(void**)((char*)array->allocator.data + offset) == *valuePtr)
+                found = index;
+            offset += sizeof(void*);
+        }
+    }
+
+    if (found != 0xFFFFFFFFu) {
+        if (count == 1) {
+            if (array->allocator.data != nullptr)
+                *sizePtr = 0;
+        } else {
+            array->base.MoveItems(array->allocator.data, found, found + 1, count - found - 1, 8);
+            --*sizePtr;
+        }
+    }
+
+    return found != 0xFFFFFFFFu;
+}
+}   // namespace f4m_1409ca1b0
+
+// @f4 0x1409ca240
+// BSTArray<PerkRankData *,BSTArrayHeapAllocator>::BSTArray<PerkRankData *,BSTArrayHeapAllocator>   bstarray.inl:56
+namespace f4m_1409ca250 {
+// One element of the pointer array: a single word.  src: reasoned name
+struct PointerEntry
+{
+    void* value;
+};
+
+// BSTArray<PointerEntry, BSTArrayHeapAllocator>
+struct PointerEntryArray : BSTArrayHeapAllocator
+{
+    BSTArrayBase count;
+};
+
+void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
+void BSTArrayBase_ctor(BSTArrayBase* count);
+bool BSTArrayBase_InitialReserve(BSTArrayBase* count, BSTArrayBase::IAllocatorFunctor* reserve,
+                   uint32_t capacity, uint32_t elementSize);
+
+// Builds an empty array of pointers with room for capacity elements.
+PointerEntryArray* BSTArray_ctor(PointerEntryArray* array, uint32_t capacity)
+{
+    BSTArrayHeapAllocator_ctor(array);
+    BSTArrayBase_ctor(&array->count);
+    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> reserve(array);
+    BSTArrayBase_InitialReserve(&array->count, &reserve, capacity, sizeof(PointerEntry));
+    return array;
+}
+}   // namespace f4m_1409ca250
+
+// @f4 0x1409ca2a0
+// BSTArray<BGSPerk *,BSTArrayHeapAllocator>::BSTArray<BGSPerk *,BSTArrayHeapAllocator>   bstarray.inl:56
+namespace f4m_1409ca2b0 {
+// One element of the pointer array: a single word.  src: reasoned name
+struct PointerEntry_1409ca2b0
+{
+    void* value;
+};
+
+// BSTArray<PointerEntry_1409ca2b0, BSTArrayHeapAllocator>
+struct PointerEntryArray_1409ca2b0 : BSTArrayHeapAllocator
+{
+    BSTArrayBase count;
+};
+
+void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
+void BSTArrayBase_ctor(BSTArrayBase* count);
+bool BSTArrayBase_InitialReserve(BSTArrayBase* count, BSTArrayBase::IAllocatorFunctor* reserve,
+                   uint32_t capacity, uint32_t elementSize);
+
+// Builds an empty array of pointers with room for capacity elements.
+PointerEntryArray_1409ca2b0* BSTArray_ctor_2(PointerEntryArray_1409ca2b0* array, uint32_t capacity)
+{
+    BSTArrayHeapAllocator_ctor(array);
+    BSTArrayBase_ctor(&array->count);
+    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> reserve(array);
+    BSTArrayBase_InitialReserve(&array->count, &reserve, capacity, sizeof(PointerEntry_1409ca2b0));
+    return array;
+}
+}   // namespace f4m_1409ca2b0
+
+// @f4 0x1409ca300
+// BSTArray<ReferenceCountedPerk,BSTArrayHeapAllocator>::BSTArray<ReferenceCountedPerk,BSTArrayHeapAllocator>   bstarray.inl:56
+namespace f4m_1409ca310 {
+extern void BSTArrayBase_ctor(BSTArrayBase*);
+extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator*);
+extern bool BSTArrayBase_InitialReserve(BSTArrayBase*, BSTArrayBase::IAllocatorFunctor*, uint32_t, uint32_t);
+
+// src: REASONED initializes the array and reserves storage with the allocator identified by RTTI.
+uint8_t* InitializeHeapArrayFor10ByteEntries_1409ca310(uint8_t* fields, uint32_t count) {
+    BSTArrayHeapAllocator* heap = reinterpret_cast<BSTArrayHeapAllocator*>(fields);
+    BSTArrayHeapAllocator_ctor(heap);
+    BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x10);
+    BSTArrayBase_ctor(entries);
+    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> callback(heap);
+    BSTArrayBase_InitialReserve(entries, &callback, count, 0x10);
+    return fields;
+}
+}   // namespace f4m_1409ca310
+
+// @f4 0x1409ca450
+// BSTArray<PerkRankData *,BSTArrayHeapAllocator>::~BSTArray<PerkRankData *,BSTArrayHeapAllocator>   bstarray.inl:155
+namespace f4m_1409ca460 {
+struct PerkRankData;  // PerkRankData
+// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
+void BSTArrayBase_dtor(BSTArrayBase* array);
+// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
+void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
+
+// BSTArray<PerkRankData*, BSTArrayHeapAllocator>
+struct PerkRankDataPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
+    void BSTArray_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
+};
+
+// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
+void PerkRankDataPtrArray::BSTArray_dtor()
+{
+    if (data) {
+        Deallocate();
+        size = 0;
+    }
+    BSTArrayBase_dtor(this);
+    BSTArrayHeapAllocator_dtor(this);
+}
+}   // namespace f4m_1409ca460
+
+// @f4 0x1409ca490
+// BSTArray<BGSPerk *,BSTArrayHeapAllocator>::~BSTArray<BGSPerk *,BSTArrayHeapAllocator>   bstarray.inl:155
+namespace f4m_1409ca4a0 {
+struct BGSPerk;  // BGSPerk
+// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
+void BSTArrayBase_dtor(BSTArrayBase* array);
+// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
+void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
+
+// BSTArray<BGSPerk*, BSTArrayHeapAllocator>
+struct BGSPerkPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
+    void BSTArray_dtor_2();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
+};
+
+// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
+void BGSPerkPtrArray::BSTArray_dtor_2()
+{
+    if (data) {
+        Deallocate();
+        size = 0;
+    }
+    BSTArrayBase_dtor(this);
+    BSTArrayHeapAllocator_dtor(this);
+}
+}   // namespace f4m_1409ca4a0
+
+// @f4 0x1409ca4d0
+// BSTArray<ReferenceCountedPerk,BSTArrayHeapAllocator>::~BSTArray<ReferenceCountedPerk,BSTArrayHeapAllocator>   bstarray.inl:155
+namespace f4m_1409ca4e0 {
+struct ReferenceCountedPerk;  // ReferenceCountedPerk
+// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
+void BSTArrayBase_dtor(BSTArrayBase* array);
+// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
+void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
+
+// BSTArray<ReferenceCountedPerk, BSTArrayHeapAllocator>
+struct ReferenceCountedPerkArray : BSTArrayHeapAllocator, BSTArrayBase {
+    void BSTArray_dtor_3();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
+};
+
+// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
+void ReferenceCountedPerkArray::BSTArray_dtor_3()
+{
+    if (data) {
+        Deallocate();
+        size = 0;
+    }
+    BSTArrayBase_dtor(this);
+    BSTArrayHeapAllocator_dtor(this);
+}
+}   // namespace f4m_1409ca4e0
+
+// @f4 0x1409ca670
+// BSTArray<PerkRankData *,BSTArrayHeapAllocator>::`scalar deleting destructor'
+namespace f4m_1409ca680 {
+extern int DAT_1438cce00;
+extern char DAT_1438cc980;
+
+void BSTArrayBase_dtor(void* object);
+void BSTArrayHeapAllocator_dtor(void* object);
+void MemoryManager_UpdateInitState(void* context, void* kind);
+void MemoryManager_Deallocate(void* context, void* memory, uint32_t flags);
+
+// Array object: allocator block at offset 0, element count at 0x10.
+struct ArrayObject {
+    BSTArrayHeapAllocator allocator;
+    uint32_t size;
+};
+
+// Releases the array contents, then frees the object itself when the
+// destructor flags ask for deallocation.
+void* BSTArray_scalar_deleting_destructor(ArrayObject* object, uint32_t flags)
+{
+    if (object->allocator.data != 0) {
+        object->allocator.Deallocate();
+        object->size = 0;
+    }
+    BSTArrayBase_dtor(&object->size);
+    BSTArrayHeapAllocator_dtor(object);
+    if (flags & 1) {
+        if (DAT_1438cce00 != 2)
+            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
+        MemoryManager_Deallocate(&DAT_1438cc980, object, 0);
+    }
+    return object;
+}
+}   // namespace f4m_1409ca680
+
+// @f4 0x1409ca6f0
+// BSTArray<BGSPerk *,BSTArrayHeapAllocator>::`scalar deleting destructor'
+namespace f4m_1409ca700 {
+// Memory manager singleton: its buffer and the initialisation fence.  src: PDB 1.10.155
+extern unsigned char DAT_1438cc980[];
+extern unsigned int DAT_1438cce00;
+
+// MemoryManager::UpdateInitState  // src: PDB 1.10.155
+void MemoryManager_UpdateInitState(unsigned char* apInitialized, unsigned int* apInitFence);
+// MemoryManager::Deallocate  // src: PDB 1.10.155
+void MemoryManager_Deallocate(void* apMemoryManager, void* apBlock, bool abAligned);
+// BSTArrayBase::~BSTArrayBase  // src: PDB 1.10.155
+void BSTArrayBase_dtor(BSTArrayBase* apBase);
+// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: PDB 1.10.155
+void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* apAllocator);
+
+// BSTArray<BGSPerk *, BSTArrayHeapAllocator>  // src: PDB 1.10.155
+struct BSTArray_BGSPerk
+{
+    BSTArrayHeapAllocator allocator;  // +0x00
+    BSTArrayBase base;                // +0x10
+};
+
+// BSTArray<BGSPerk *,BSTArrayHeapAllocator>::`scalar deleting destructor'  // src: PDB 1.10.155
+BSTArray_BGSPerk* BSTArray_scalar_deleting_destructor_2(BSTArray_BGSPerk* this_, int aDestroy)
+{
+    if (this_->allocator.data != nullptr)
+    {
+        this_->allocator.Deallocate();
+        this_->base.size = 0;
+    }
+    BSTArrayBase_dtor(&this_->base);
+    BSTArrayHeapAllocator_dtor(&this_->allocator);
+    if ((aDestroy & 1) != 0)
+    {
+        if (DAT_1438cce00 != 2)
+            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
+        MemoryManager_Deallocate(DAT_1438cc980, this_, false);
+    }
+    return this_;
+}
+}   // namespace f4m_1409ca700
+
+// @f4 0x1409ca770
+// BSTArray<ReferenceCountedPerk,BSTArrayHeapAllocator>::`scalar deleting destructor'
+namespace f4m_1409ca780 {
+extern int DAT_1438cce00;
+extern char DAT_1438cc980;
+
+void BSTArrayBase_dtor(void* object);
+void BSTArrayHeapAllocator_dtor(void* object);
+void MemoryManager_UpdateInitState(void* context, void* kind);
+void MemoryManager_Deallocate(void* context, void* memory, uint32_t flags);
+
+// Array object: allocator block at offset 0, element count at 0x10.
+struct ArrayObject {
+    BSTArrayHeapAllocator allocator;
+    uint32_t size;
+};
+
+// Releases the array contents, then frees the object itself when the
+// destructor flags ask for deallocation.
+void* BSTArray_scalar_deleting_destructor_3(ArrayObject* object, uint32_t flags)
+{
+    if (object->allocator.data != 0) {
+        object->allocator.Deallocate();
+        object->size = 0;
+    }
+    BSTArrayBase_dtor(&object->size);
+    BSTArrayHeapAllocator_dtor(object);
+    if (flags & 1) {
+        if (DAT_1438cce00 != 2)
+            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
+        MemoryManager_Deallocate(&DAT_1438cc980, object, 0);
+    }
+    return object;
+}
+}   // namespace f4m_1409ca780
+
+// @f4 0x1409ca7f0
+// BSTArray<PerkRankData *,BSTArrayHeapAllocator>::Add   bstarray.inl:584
+namespace f4m_1409ca800 {
+// Array object: the heap block (data and capacity) followed by the element count.
+struct PointerArray {
+    BSTArrayHeapAllocator allocator;
+    BSTArrayBase base;
+};
+
+// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
+uint32_t BSTArray_Add_2(PointerArray* array, void* const& item) {
+    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
+    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (index != 0xffffffff) {
+        void** elements = static_cast<void**>(array->allocator.data);
+        void** slot = &elements[index];
+        if (slot) {
+            *slot = item;
+        }
+    }
+    return index;
+}
+}   // namespace f4m_1409ca800
+
+// @f4 0x1409ca850
+// BSTArray<BGSPerk *,BSTArrayHeapAllocator>::Add   bstarray.inl:584
+namespace f4m_1409ca860 {
+// Array object: the heap block (data and capacity) followed by the element count.
+struct PointerArray {
+    BSTArrayHeapAllocator allocator;
+    BSTArrayBase base;
+};
+
+// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
+uint32_t BSTArray_Add_3(PointerArray* array, void* const& item) {
+    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
+    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (index != 0xffffffff) {
+        void** elements = static_cast<void**>(array->allocator.data);
+        void** slot = &elements[index];
+        if (slot) {
+            *slot = item;
+        }
+    }
+    return index;
+}
+}   // namespace f4m_1409ca860
+
+// @f4 0x1409ca8b0
+// BSTArray<PerkRankData *,BSTArrayHeapAllocator>::AddUninitialized   bstarray.inl:731
+namespace f4m_1409ca8c0 {
+// A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
+struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
+};
+
+// src: reasoned name (BSTArray<T*>::AddUninitialized, one instance of the template). Makes room for one more item
+// through the heap allocator's functor and returns its index, or -1.
+uint32_t BSTArray_AddUninitialized(PointerArray* array)
+{
+    uint32_t capacity = array->capacity;
+    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(array);
+    return array->AddUninitialized(functor, capacity, sizeof(void*));
+}
+}   // namespace f4m_1409ca8c0
+
+// @f4 0x1409ca8f0
+// BSTArray<BGSPerk *,BSTArrayHeapAllocator>::AddUninitialized   bstarray.inl:731
+namespace f4m_1409ca900 {
+// A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
+struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
+};
+
+// src: reasoned name (BSTArray<T*>::AddUninitialized, one instance of the template). Makes room for one more item
+// through the heap allocator's functor and returns its index, or -1.
+uint32_t BSTArray_AddUninitialized_2(PointerArray* array)
+{
+    uint32_t capacity = array->capacity;
+    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(array);
+    return array->AddUninitialized(functor, capacity, sizeof(void*));
+}
+}   // namespace f4m_1409ca900
+
+// @f4 0x1409ca930
+// BSTArray<ReferenceCountedPerk,BSTArrayHeapAllocator>::AddUninitialized   bstarray.inl:731
+namespace f4m_1409ca940 {
+// A BSTArray of 0x10-byte items on the engine heap (allocator at +0, count at +0x10).
+struct HeapArray10 : public BSTArrayHeapAllocator, public BSTArrayBase {
+};
+
+// src: reasoned name (BSTArray<T>::AddUninitialized, one instance of the template). Makes room for one more
+// 0x10-byte item through the heap allocator's functor and returns its index, or -1.
+uint32_t BSTArray_AddUninitialized_3(HeapArray10* array)
+{
+    uint32_t capacity = array->capacity;
+    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(array);
+    return array->AddUninitialized(functor, capacity, 0x10);
+}
+}   // namespace f4m_1409ca940
+
+// @f4 0x1409ca970
+// BSTArray<PerkRankData *,BSTArrayHeapAllocator>::Clear   bstarray.inl:1188
+namespace f4m_1409ca980 {
+struct PerkRankData;  // PerkRankData
+
+// BSTArray<PerkRankData*, BSTArrayHeapAllocator>
+struct PerkRankDataPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
+    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
+};
+
+// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
+void PerkRankDataPtrArray::Clear(bool freeMemory)
+{
+    if (data) {
+        if (freeMemory) {
+            Deallocate();
+        }
+        size = 0;
+    }
+}
+}   // namespace f4m_1409ca980
+
+// @f4 0x1409ca9a0
+// BSTArray<BGSPerk *,BSTArrayHeapAllocator>::Clear   bstarray.inl:1188
+namespace f4m_1409ca9b0 {
+struct BGSPerk;  // BGSPerk
+
+// BSTArray<BGSPerk*, BSTArrayHeapAllocator>
+struct BGSPerkPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
+    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
+};
+
+// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
+void BGSPerkPtrArray::Clear(bool freeMemory)
+{
+    if (data) {
+        if (freeMemory) {
+            Deallocate();
+        }
+        size = 0;
+    }
+}
+}   // namespace f4m_1409ca9b0
+
+// @f4 0x1409ca9d0
+// BSTArray<ReferenceCountedPerk,BSTArrayHeapAllocator>::Clear   bstarray.inl:1188
+namespace f4m_1409ca9e0 {
+struct ReferenceCountedPerk;  // ReferenceCountedPerk
+
+// BSTArray<ReferenceCountedPerk, BSTArrayHeapAllocator>
+struct ReferenceCountedPerkArray : BSTArrayHeapAllocator, BSTArrayBase {
+    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
+};
+
+// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
+void ReferenceCountedPerkArray::Clear(bool freeMemory)
+{
+    if (data) {
+        if (freeMemory) {
+            Deallocate();
+        }
+        size = 0;
+    }
+}
+}   // namespace f4m_1409ca9e0
+
+// @f4 0x1409caa80
+// BSTArray<PerkRankData *,BSTArrayHeapAllocator>::InitialReserve   bstarray.inl:1486
+namespace f4m_1409caa90 {
+// A BSTArray on the engine heap, seen as its allocator and base parts.
+struct HeapArrayParts {
+    BSTArrayHeapAllocator allocator;  // 00
+    BSTArrayBase base;                // 10
+};
+
+void BSTArrayBase_InitialReserve(BSTArrayBase* base, const BSTArrayBase::IAllocatorFunctor& allocator, uint32_t count,
+                   uint32_t itemSize);  // reserves room for count items
+
+// src: reasoned name (BSTArray<T>::reserve, one instance of the template). Makes room for count items of 0x8 bytes
+// through a temporary heap-allocator functor.
+void BSTArray_InitialReserve(HeapArrayParts* array, uint32_t count)
+{
+    BSTArrayBase_InitialReserve(&array->base, BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>(&array->allocator), count, 0x8);
+}
+}   // namespace f4m_1409caa90
+
+// @f4 0x1409caac0
+// BSTArray<BGSPerk *,BSTArrayHeapAllocator>::InitialReserve   bstarray.inl:1486
+namespace f4m_1409caad0 {
+// A BSTArray on the engine heap, seen as its allocator and base parts.
+struct HeapArrayParts {
+    BSTArrayHeapAllocator allocator;  // 00
+    BSTArrayBase base;                // 10
+};
+
+void BSTArrayBase_InitialReserve(BSTArrayBase* base, const BSTArrayBase::IAllocatorFunctor& allocator, uint32_t count,
+                   uint32_t itemSize);  // reserves room for count items
+
+// src: reasoned name (BSTArray<T>::reserve, one instance of the template). Makes room for count items of 0x8 bytes
+// through a temporary heap-allocator functor.
+void BSTArray_InitialReserve_2(HeapArrayParts* array, uint32_t count)
+{
+    BSTArrayBase_InitialReserve(&array->base, BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>(&array->allocator), count, 0x8);
+}
+}   // namespace f4m_1409caad0
+
+// @f4 0x1409cab00
+// BSTArray<ReferenceCountedPerk,BSTArrayHeapAllocator>::InitialReserve   bstarray.inl:1486
+namespace f4m_1409cab10 {
+// A BSTArray on the engine heap, seen as its allocator and base parts.
+struct HeapArrayParts {
+    BSTArrayHeapAllocator allocator;  // 00
+    BSTArrayBase base;                // 10
+};
+
+void BSTArrayBase_InitialReserve(BSTArrayBase* base, const BSTArrayBase::IAllocatorFunctor& allocator, uint32_t count,
+                   uint32_t itemSize);  // reserves room for count items
+
+// src: reasoned name (BSTArray<T>::reserve, one instance of the template). Makes room for count items of 0x10 bytes
+// through a temporary heap-allocator functor.
+void BSTArray_InitialReserve_3(HeapArrayParts* array, uint32_t count)
+{
+    BSTArrayBase_InitialReserve(&array->base, BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>(&array->allocator), count, 0x10);
+}
+}   // namespace f4m_1409cab10
+
+// @f4 0x1409cab40
+// BSTArray<PerkRankData *,BSTArrayHeapAllocator>::MoveItems   bstarray.inl:1478
+namespace f4m_1409cab50 {
+// A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
+struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
+};
+
+// src: reasoned name (BSTArray<T*>::MoveItems, one instance of the template). Moves count items from srcIndex to
+// destIndex inside the block.
+void BSTArray_MoveItems(PointerArray* array, uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+{
+    array->MoveItems(array->data, destIndex, srcIndex, count, sizeof(void*));
+}
+}   // namespace f4m_1409cab50
+
+// @f4 0x1409cab70
+// BSTArray<BGSPerk *,BSTArrayHeapAllocator>::MoveItems   bstarray.inl:1478
+namespace f4m_1409cab80 {
+// A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
+struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
+};
+
+// src: reasoned name (BSTArray<T*>::MoveItems, one instance of the template). Moves count items from srcIndex to
+// destIndex inside the block.
+void BSTArray_MoveItems_2(PointerArray* array, uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+{
+    array->MoveItems(array->data, destIndex, srcIndex, count, sizeof(void*));
+}
+}   // namespace f4m_1409cab80
+
+// @f4 0x1409caba0
+// BSTArray<ReferenceCountedPerk,BSTArrayHeapAllocator>::MoveItems   bstarray.inl:1478
+namespace f4m_1409cabb0 {
+// A BSTArray of 0x10-byte items on the engine heap (allocator at +0, count at +0x10).
+struct HeapArray10 : public BSTArrayHeapAllocator, public BSTArrayBase {
+};
+
+// src: reasoned name (BSTArray<T>::MoveItems, one instance of the template). Moves count 0x10-byte items from
+// srcIndex to destIndex inside the block.
+void BSTArray_MoveItems_3(HeapArray10* array, uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+{
+    array->MoveItems(array->data, destIndex, srcIndex, count, 0x10);
+}
+}   // namespace f4m_1409cabb0
+
+// @f4 0x1409cac50
+// BSTArray<PerkRankData *,BSTArrayHeapAllocator>::Remove   bstarray.inl:1040
+namespace f4m_1409cac60 {
+void BSTArray_Remove(void* storage, uint32_t first, uint32_t count)
+{
+    struct ArrayStorage {
+        BSTArrayHeapAllocator allocator;
+        BSTArrayBase elements;
+    };
+    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
+
+    if (count == array->elements.size) {
+        if (array->allocator.data)
+            array->elements.size = 0;
+    } else {
+        array->elements.MoveItems(array->allocator.data, first, first + count,
+                                  array->elements.size - first - count, 8);
+        array->elements.size -= count;
+    }
+}
+}   // namespace f4m_1409cac60
+
+// @f4 0x1409cacb0
+// BSTArray<BGSPerk *,BSTArrayHeapAllocator>::RemoveFast   bstarray.inl:1146
+namespace f4m_1409cacc0 {
+void BSTArray_RemoveFast(void* storage, uint32_t first, uint32_t count)
+{
+    struct ArrayStorage {
+        BSTArrayHeapAllocator allocator;
+        BSTArrayBase elements;
+    };
+    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
+    const uint32_t remaining = array->elements.size - first - count;
+    const uint32_t moved = remaining < count ? remaining : count;
+    array->elements.MoveItems(array->allocator.data, first, array->elements.size - moved,
+                              moved, 8);
+    array->elements.size -= count;
+}
+}   // namespace f4m_1409cacc0
+
+// @f4 0x1409cad10
+// BSTArray<ReferenceCountedPerk,BSTArrayHeapAllocator>::RemoveFast   bstarray.inl:1146
+namespace f4m_1409cad20 {
+void BSTArray_RemoveFast_2(void* storage, uint32_t first, uint32_t count)
+{
+    struct ArrayStorage {
+        BSTArrayHeapAllocator allocator;
+        BSTArrayBase elements;
+    };
+    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
+    const uint32_t remaining = array->elements.size - first - count;
+    const uint32_t moved = remaining < count ? remaining : count;
+    array->elements.MoveItems(array->allocator.data, first, array->elements.size - moved,
+                              moved, 16);
+    array->elements.size -= count;
+}
+}   // namespace f4m_1409cad20
+
+// @f4 0x1409cad70
+// BSTArray<PerkRankData *,BSTArrayHeapAllocator>::SetSize   bstarray.inl:380
+namespace f4m_1409cad80 {
+bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t itemSize);
+bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
+
+// A BSTArray of 8-byte elements.
+struct PointerArray_1409cad80 {
+    BSTArrayHeapAllocator allocator;
+    BSTArrayBase base;
+};
+
+// Sets the element count, growing the block when needed.
+bool BSTArray_SetSize_2(PointerArray_1409cad80* array, uint32_t count)
+{
+    bool ok = true;
+    if (count == 0) {
+        if (array->allocator.data) {
+            array->base.size = 0;
+        }
+    } else if (count == array->base.size) {
+        ok = true;
+    } else if (count > array->allocator.capacity) {
+        if (array->allocator.capacity == 0) {
+            ok = BSTArrayHeapAllocator_Allocate(&array->allocator, count, 8);
+        } else {
+            ok = BSTArrayHeapAllocator_Reallocate(&array->allocator, count, array->base.size, 0, 0, 8);
+        }
+    }
+    if (ok) {
+        array->base.size = count;
+    }
+    return ok;
+}
+}   // namespace f4m_1409cad80
+
+// @f4 0x1409cae00
+// BSTArray<BGSPerk *,BSTArrayHeapAllocator>::SetSize   bstarray.inl:380
+namespace f4m_1409cae10 {
+bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t itemSize);
+bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
+
+// A BSTArray of 8-byte elements.
+struct PointerArray_1409cae10 {
+    BSTArrayHeapAllocator allocator;
+    BSTArrayBase base;
+};
+
+// Sets the element count, growing the block when needed.
+bool BSTArray_SetSize_3(PointerArray_1409cae10* array, uint32_t count)
+{
+    bool ok = true;
+    if (count == 0) {
+        if (array->allocator.data) {
+            array->base.size = 0;
+        }
+    } else if (count == array->base.size) {
+        ok = true;
+    } else if (count > array->allocator.capacity) {
+        if (array->allocator.capacity == 0) {
+            ok = BSTArrayHeapAllocator_Allocate(&array->allocator, count, 8);
+        } else {
+            ok = BSTArrayHeapAllocator_Reallocate(&array->allocator, count, array->base.size, 0, 0, 8);
+        }
+    }
+    if (ok) {
+        array->base.size = count;
+    }
+    return ok;
+}
+}   // namespace f4m_1409cae10
+
+// @f4 0x1409cae90
+// BSTArray<ReferenceCountedPerk,BSTArrayHeapAllocator>::SetSize   bstarray.inl:380
+namespace f4m_1409caea0 {
+class BGSPerk;
+
+// The element type named by the PDB declaration of SetSize (a struct). Its layout is inferred, not a
+// PDB fact: 16 bytes, a perk pointer then a 32-bit reference count, both zeroed by the default
+// constructor; the field names and the count's type are guesses.
+struct ReferenceCountedPerk {
+	ReferenceCountedPerk() : pPerk(NULL), uiRefCount(0) {}
+
+	BGSPerk* pPerk;
+	uint32_t uiRefCount;
+};
+
+// The heap allocator's grow functions (BSTArrayHeapAllocator::Allocate and ::Reallocate); the shared
+// header does not declare them yet, so they are called as free functions taking the allocator.
+bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* apAllocator, uint32_t auiCount, uint32_t auiItemSize);
+bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* apAllocator, uint32_t auiMinCount, uint32_t auiFrontCount,
+	uint32_t auiShiftCount, uint32_t auiBackCount, uint32_t auiItemSize);
+
+// A growable array: the allocator at offset 0, the shared element count after it.
+// src: PC_PDB_2019 0x1409caea0
+template <class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase {
+public:
+	bool SetSize(uint32_t aiNewSize);
+
+private:
+	// Default-constructs aiCount elements in place, starting at aiStartIndex.
+	void ConstructDefaultItems(uint32_t aiStartIndex, uint32_t aiCount)
+	{
+		T* pItem = static_cast<T*>(this->data) + aiStartIndex;
+		for (uint32_t i = 0; i < aiCount; ++i, ++pItem) {
+			new (pItem) T();
+		}
+	}
+
+	// Runs the destructor of aiCount elements, starting at aiStartIndex.
+	void DestructItems(uint32_t aiStartIndex, uint32_t aiCount)
+	{
+		T* pItem = static_cast<T*>(this->data) + aiStartIndex;
+		for (uint32_t i = 0; i < aiCount; ++i, ++pItem) {
+			pItem->~T();
+		}
+	}
+};
+
+typedef BSTArray<ReferenceCountedPerk, BSTArrayHeapAllocator> ReferenceCountedPerkArray;
+
+// Resizes the array to aiNewSize elements: growing allocates or reallocates the block and
+// default-constructs the new elements, shrinking destroys the extra ones. Returns false
+// only when the block could not grow.
+// src: PC_PDB_2019 0x1409caea0
+template <>
+bool ReferenceCountedPerkArray::SetSize(uint32_t aiNewSize)
+{
+	bool bResult = true;
+	if (aiNewSize == 0) {
+		if (data) {
+			DestructItems(0, size);
+			size = 0;
+		}
+	} else if (aiNewSize == size) {
+		bResult = true;
+	} else if (aiNewSize > capacity) {
+		if (capacity == 0) {
+			bResult = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(ReferenceCountedPerk));
+		} else {
+			bResult = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(ReferenceCountedPerk));
+		}
+		if (bResult) {
+			ConstructDefaultItems(size, aiNewSize - size);
+		}
+	} else if (aiNewSize < size) {
+		DestructItems(aiNewSize, size - aiNewSize);
+	} else {
+		ConstructDefaultItems(size, aiNewSize - size);
+	}
+	if (bResult) {
+		size = aiNewSize;
+	}
+	return bResult;
+}
+}   // namespace f4m_1409caea0
+
+// @f4 0x142a74090
+// `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615
+namespace f4m_142a740a0 {
+extern unsigned char DAT_1438cd038[];
+void destroy_HandleEntries();
+int atexit_f(void (*callback)());
+
+// src: REASONED; clears the entry pointers and registers the exit callback.
+int init_HandleEntries() {
+    struct StaticPointerTableEntry { void* pointer; uint64_t state; };
+    const int entryCount = 0x200000;
+    int remaining = entryCount - 1;
+    auto entry = reinterpret_cast<StaticPointerTableEntry*>(DAT_1438cd038);
+    do {
+        entry->pointer = nullptr;
+        ++entry;
+    } while (--remaining >= 0);
+    return atexit_f(destroy_HandleEntries);
+}
+}   // namespace f4m_142a740a0
+
+// @f4 0x142a740c0
+// `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleManagerLock''   bspointerhandlemanager.h:614
+namespace f4m_142a740d0 {
+void BSReadWriteLock_ctor(void* object);
+extern char BSPointerHandleManager_HandleManagerLock;
+
+void init_HandleManagerLock()
+{
+    BSReadWriteLock_ctor(&BSPointerHandleManager_HandleManagerLock);
+}
+}   // namespace f4m_142a740d0
+
+// @f4 0x142a740d0
+// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryD   bsresourcestreamer.h:162
+namespace f4m_142a740e0 {
+void atexit_f(void* object);
+extern char destroy_MaxKeyValue;
+
+void init_MaxKeyValue()
+{
+    atexit_f(&destroy_MaxKeyValue);
+}
+}   // namespace f4m_142a740e0
+
+// @f4 0x142a740e0
+// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
+namespace f4m_142a740f0 {
+void atexit_f(void* object);
+extern char destroy_MaxKeyValue_2;
+
+void init_MaxKeyValue_2()
+{
+    atexit_f(&destroy_MaxKeyValue_2);
+}
+}   // namespace f4m_142a740f0
+
+// @f4 0x142a740f0
+// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTraits>    bsresourcestreamer.h:162
+namespace f4m_142a74100 {
+void atexit_f(void* object);
+extern char destroy_MaxKeyValue_3;
+
+void init_MaxKeyValue_3()
+{
+    atexit_f(&destroy_MaxKeyValue_3);
+}
+}   // namespace f4m_142a74100
+
+// @f4 0x142a74100
+// `dynamic initializer for 'DEG_15''   bscoremath.h:47
+namespace f4m_142a74110 {
+extern float DEG_1_f;
+extern float DAT_142c494e8;
+extern float DEG_15_f;
+
+void init_DEG_15()
+{
+	DEG_15_f = DAT_142c494e8 * DEG_1_f;
+}
+}   // namespace f4m_142a74110
+
+// @f4 0x142a74120
+// `dynamic initializer for 'DEG_1''   bscoremath.h:44
+namespace f4m_142a74130 {
+extern float DEG_TO_RAD;
+extern float DEG_1_f;
+
+void init_DEG_1()
+{
+    DEG_1_f = DEG_TO_RAD;
+}
+}   // namespace f4m_142a74130
+
+// @f4 0x142a74140
+// SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
+namespace f4m_142a74150 {
+extern unsigned char EmptyIdentifierSC_f[];
+void SubgraphIdentifier_ctor(void* apData, int aiValue);
+
+void SubgraphDataUtils_init_EmptyIdentifierSC()
+{
+	SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
+}
+}   // namespace f4m_142a74150
+
+// @f4 0x142a74150
+// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
+namespace f4m_142a74160 {
+extern float fHk2BSScaleSC;
+extern float fBS2HkScaleSC_f;
+
+float bhkConvert_init_fBS2HkScaleSC()
+{
+    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
+    return 1.0f / fHk2BSScaleSC;
+}
+}   // namespace f4m_142a74160
+
+// @f4 0x142a74170
+// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
+namespace f4m_142a74180 {
+extern float DEG_15_f;
+extern float fMaxAngleToConsiderForwardC_f;
+
+void Movement_Constants_init_fMaxAngleToConsiderForwardC()
+{
+    fMaxAngleToConsiderForwardC_f = DEG_15_f;
+}
+}   // namespace f4m_142a74180
+
+// @f4 0x142a74190
+// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
+namespace f4m_142a741a0 {
+extern float DEG_1_f;
+extern float fSmallAngleS_f;
+
+void Movement_Constants_init_fSmallAngleS()
+{
+    fSmallAngleS_f = DEG_1_f;
+}
+}   // namespace f4m_142a741a0
+
+// @f4 0x142a741b0
+// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
+namespace f4m_142a741c0 {
+extern float DEG_1_f;
+extern float fSmallAngleSpeedS_f;
+
+void Movement_Constants_init_fSmallAngleSpeedS()
+{
+    fSmallAngleSpeedS_f = DEG_1_f;
+}
+}   // namespace f4m_142a741c0
+
+// @f4 0x142a741d0
+// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
+namespace f4m_142a741e0 {
+extern float fBS2HkScaleSC_f;
+extern float vBS2HkScaleSC_f;
+extern float DAT_145a5f5c4;
+extern float DAT_145a5f5c8;
+
+void bhkConvert_init_vBS2HkScaleSC()
+{
+	vBS2HkScaleSC_f = fBS2HkScaleSC_f;
+	DAT_145a5f5c4 = fBS2HkScaleSC_f;
+	DAT_145a5f5c8 = fBS2HkScaleSC_f;
+}
+}   // namespace f4m_142a741e0
+
+// @f4 0x142a74200
+// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
+namespace f4m_142a74210 {
+extern float fHk2BSScaleSC;
+extern float vHk2BSScaleSC_f;
+extern float DAT_145a5f5b4;
+extern float DAT_145a5f5b8;
+
+void bhkConvert_init_vHk2BSScaleSC()
+{
+	vHk2BSScaleSC_f = fHk2BSScaleSC;
+	DAT_145a5f5b4 = fHk2BSScaleSC;
+	DAT_145a5f5b8 = fHk2BSScaleSC;
+}
+}   // namespace f4m_142a74210
+
+// @f4 0x142bc6320
+// `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''
+namespace f4m_142bc6330 {
+// A handle-referenced object: the low 10 bits of refCount are the reference count; slot 1 deletes it.
+struct HandleRefObject {
+    virtual void Slot0();
+    virtual void DeleteThis();
+    long refCount;  // 08
+};
+
+// One entry of the global handle table.
+struct HandleEntry {
+    HandleRefObject* object;  // 00
+    uint64_t data;            // 08
+};
+
+// The handle table: 0x200000 entries ending at 0x1458cd038.
+extern HandleEntry DAT_1438cd038[0x200000];
+
+// At exit: release every entry of the handle table, last to first.
+void destroy_HandleEntries()
+{
+    int32_t i = 0x200000 - 1;
+    HandleEntry* entry = DAT_1438cd038 + 0x200000;
+    for (; i >= 0; --i)
+    {
+        --entry;
+        HandleRefObject* object = entry->object;
+        if (object != NULL && (_InterlockedDecrement(&object->refCount) & 0x3ff) == 0)
+        {
+            object->DeleteThis();
+        }
+    }
+}
+}   // namespace f4m_142bc6330
+
+// @f4 0x142bc6380
+// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::
+namespace f4m_142bc6390 {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void destroy_MaxKeyValue_4()
+{
+}
+}   // namespace f4m_142bc6390
+
+// @f4 0x142bc6390
+// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::
+namespace f4m_142bc63a0 {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void destroy_MaxKeyValue_5()
+{
+}
+}   // namespace f4m_142bc63a0
+
+// @f4 0x142bc63a0
+// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTr
+namespace f4m_142bc63b0 {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void destroy_MaxKeyValue_6()
+{
+}
+}   // namespace f4m_142bc63b0

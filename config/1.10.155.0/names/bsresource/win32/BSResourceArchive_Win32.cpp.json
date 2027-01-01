@@ -1,0 +1,8 @@
+{
+"1": {
+"?Archive2_ReaderStream_CreatePlatformContext@f4m_141b8ce70@@YAIXZ": "?CreatePlatformContext@ReaderStream@Archive2@BSResource@@AEAA?AW4ErrorCode@3@XZ",
+"?Archive2_ReaderStream_DestroyPlatformContext@f4m_141b8cec0@@YAXXZ": "?DestroyPlatformContext@ReaderStream@Archive2@BSResource@@AEAAXXZ",
+"?Archive2_ReaderStream_PlatformSeek@f4m_141b8cea0@@YAIPEAX0PEAUArg2@1@@Z": "?PlatformSeek@ReaderStream@Archive2@BSResource@@AEBA?AW4ErrorCode@3@_KAEA_K@Z",
+"?ClearQwordOutputAt0AndReturn8_141b8ce80@f4m_141b8ce80@@YAIPEBX00PEA_K@Z": "?PlatformRead@ReaderStream@Archive2@BSResource@@AEBA?AW4ErrorCode@3@PEAX_KAEA_K@Z"
+}
+}

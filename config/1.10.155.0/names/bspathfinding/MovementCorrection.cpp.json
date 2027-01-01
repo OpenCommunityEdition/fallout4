@@ -1,0 +1,56 @@
+{
+"1": {
+"?BSPathingStreamRead_ReadEnum@f4m_142537e00@@YAPEAXPEAUSource142537e00@1@PEAI@Z": "??$ReadEnum@W4CORRECTION_TYPE@MovementCorrection@@@BSPathingStreamRead@@QEAA_NAEAW4CORRECTION_TYPE@MovementCorrection@@@Z",
+"?DAT_142c494e8@f4m_142b3c5a0@@3MA": "__real@41700000",
+"?DEG_15_f@f4m_142b3c5a0@@3MA": "DEG_15",
+"?DEG_15_f@f4m_142b3c5e0@@3MA": "DEG_15",
+"?DEG_1_f@f4m_142b3c5a0@@3MA": "DEG_1",
+"?DEG_1_f@f4m_142b3c5c0@@3MA": "DEG_1",
+"?DEG_1_f@f4m_142b3c600@@3MA": "DEG_1",
+"?DEG_1_f@f4m_142b3c620@@3MA": "DEG_1",
+"?DEG_TO_RAD@f4m_142b3c5c0@@3MA": "DEG_TO_RAD",
+"?MovementCorrection_ClearCorrection@f4m_142537130@@YAXPEAUObj@1@@Z": "?ClearCorrection@MovementCorrection@@QEAAXXZ",
+"?MovementCorrection_ComputeCorrection@f4m_142537140@@YA_NPEAIPEAX1@Z": "?ComputeCorrection@MovementCorrection@@QEBA_NAEBUIMovementState@@AEAUMovementCorrectionData@@@Z",
+"?MovementCorrection_ComputeCorrectionFixedDelta@f4m_142537140@@YA_NPEAX00@Z": "?ComputeCorrectionFixedDelta@MovementCorrection@@AEBA_NAEBUIMovementState@@AEAUMovementCorrectionData@@@Z",
+"?MovementCorrection_ComputeCorrectionTargetPosVelAndIdle@f4m_142537140@@YA_NPEAX00@Z": "?ComputeCorrectionTargetPosVelAndIdle@MovementCorrection@@AEBA_NAEBUIMovementState@@AEAUMovementCorrectionData@@@Z",
+"?MovementCorrection_SetTargetLocation@f4m_142537330@@YA_NPEAUTarget_142537330@1@PEBUSource_142537330@1@@Z": "?SetTargetLocation@MovementCorrection@@QEAA_NAEBVNiPoint3@@@Z",
+"?MovementCorrection_SetupCorrectionFixedDelta@f4m_142536f60@@YAXPEAUShapeRecord@1@PEBUSourceTransform@1@PEBUPoint3@1@2@Z": "?SetupCorrectionFixedDelta@MovementCorrection@@QEAAXAEBUIdleResultMovementData@@AEBVNiPoint3@@1@Z",
+"?MovementCorrection_ctor@f4m_142536d20@@YAPEADPEAD@Z": "??0MovementCorrection@@QEAA@XZ",
+"?MovementCorrection_dtor@f4m_142536d40@@YAXXZ": "??1MovementCorrection@@QEAA@XZ",
+"?Movement_Constants_init_fMaxAngleToConsiderForwardC@f4m_142b3c5e0@@YAXXZ": "Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''",
+"?Movement_Constants_init_fSmallAngleS@f4m_142b3c600@@YAXXZ": "Movement::Constants::`dynamic initializer for 'fSmallAngleS''",
+"?Movement_Constants_init_fSmallAngleSpeedS@f4m_142b3c620@@YAXXZ": "Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''",
+"?Read@MovementCorrection@f4m_142537250@@QEAAXPEAUObject_142537250@2@@Z": "?Read@MovementCorrection@@QEAAXAEAVBSPathingStreamRead@@@Z",
+"?SetupCorrectionTargetPosVelAndIdle@MovementCorrection@f4m_142536e30@@QEAAXAEBUIdleResultMovementData@2@AEBVNiPoint3@@111@Z": "?SetupCorrectionTargetPosVelAndIdle@MovementCorrection@@QEAAXAEBUIdleResultMovementData@@AEBVNiPoint3@@111@Z",
+"?SetupCorrectionUpdateToFaceTarget@MovementCorrection@f4m_142537000@@QEAAXAEBUIdleResultMovementData@2@AEBVNiPoint3@@111@Z": "?SetupCorrectionUpdateToFaceTarget@MovementCorrection@@QEAAXAEBUIdleResultMovementData@@AEBVNiPoint3@@111@Z",
+"?fMaxAngleToConsiderForwardC_f@f4m_142b3c5e0@@3MA": "fMaxAngleToConsiderForwardC",
+"?fSmallAngleS_f@f4m_142b3c600@@3MA": "fSmallAngleS",
+"?fSmallAngleSpeedS_f@f4m_142b3c620@@3MA": "fSmallAngleSpeedS",
+"?init_DEG_15@f4m_142b3c5a0@@YAXXZ": "`dynamic initializer for 'DEG_15''",
+"?init_DEG_1@f4m_142b3c5c0@@YAXXZ": "`dynamic initializer for 'DEG_1''",
+"MovementCorrection_Write": "?Write@MovementCorrection@@QEBAXAEAVBSPathingStreamWrite@@@Z",
+"MovementCorrection_ctor_2": "??0MovementCorrection@@QEAA@AEBV0@@Z",
+"MovementCorrection_op_assign": "??4MovementCorrection@@QEAAAEBV0@AEBV0@@Z"
+},
+"2": {
+"?ComputeCorrectionTargetPosVelAndIdle@MovementCorrection@f4m_142537360@@AEBA_NAEBUIMovementState@2@AEAUMovementCorrectionData@2@@Z": "?ComputeCorrectionTargetPosVelAndIdle@MovementCorrection@@AEBA_NAEBUIMovementState@@AEAUMovementCorrectionData@@@Z",
+"?GetCCTransform@IMovementState@f4m_142537360@@QEBAXAEAVNiTransform@@@Z": "?GetCCTransform@IMovementState@@QEBAXAEAVNiTransform@@@Z",
+"?GetDirectionVector@IMovementState@f4m_142537360@@QEBAXAEAVNiPoint3@@_N@Z": "?GetDirectionVector@IMovementState@@QEBAXAEAVNiPoint3@@_N@Z",
+"?fTweeningMaxPercentSpeedDeltaSC@f4m_142537360@@3V?$SettingT@VINISettingCollection@@@@A": "?fTweeningMaxPercentSpeedDeltaSC@@3V?$SettingT@VINISettingCollection@@@@A"
+},
+"3": {
+"?IMovementState_GetCCTransform@f4m_142537aa0@@YAXPEAUMovementActor@1@AEAUMovementTransform@1@@Z": "?GetCCTransform@IMovementState@@QEBAXAEAVNiTransform@@@Z",
+"?MovementCorrection_ComputeCorrectionFixedDelta@f4m_142537aa0@@YA_NPEBUMovementSample@1@PEAUMovementActor@1@PEAUMovementDifference@1@@Z": "?ComputeCorrectionFixedDelta@MovementCorrection@@AEBA_NAEBUIMovementState@@AEAUMovementCorrectionData@@@Z",
+"?NiPoint3_ZERO@f4m_142537aa0@@3UMovementVector@1@B": "?ZERO@NiPoint3@@2V1@B"
+},
+"4": {
+"??__EfTweeningMaxPercentSpeedDeltaSC@f4m_142b3c640@@YAXXZ": "`dynamic initializer for 'fTweeningMaxPercentSpeedDeltaSC''",
+"?etMemContextS@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A",
+"?fTweeningMaxPercentSpeedDeltaSC@f4m_142b3c640@@3V?$SettingT@VINISettingCollection@@@@A": "?fTweeningMaxPercentSpeedDeltaSC@@3V?$SettingT@VINISettingCollection@@@@A"
+},
+"5": {
+"??__FfTweeningMaxPercentSpeedDeltaSC@f4m_142c031a0@@YAXXZ": "`dynamic atexit destructor for 'fTweeningMaxPercentSpeedDeltaSC''",
+"?etMemContextS@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A",
+"?fTweeningMaxPercentSpeedDeltaSC@f4m_142c031a0@@3V?$SettingT@VINISettingCollection@@@@A": "?fTweeningMaxPercentSpeedDeltaSC@@3V?$SettingT@VINISettingCollection@@@@A"
+}
+}

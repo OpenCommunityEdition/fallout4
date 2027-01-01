@@ -1,0 +1,20 @@
+{
+"1": {
+"?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
+"?BSComputeShader_FreeComputeShaders@f4m_14283b040@@YAXPEAX@Z": "?FreeComputeShaders@BSComputeShader@@QEAAXXZ",
+"?BSComputeShader_FreeComputeShaders@f4m_14283b060@@YAXPEAX@Z": "?FreeComputeShaders@BSComputeShader@@QEAAXXZ",
+"?BSComputeShader_LoadTechniquesFromStream@f4m_14283afd0@@YAX_K0@Z": "?LoadTechniquesFromStream@BSComputeShader@@QEAAIPEAVBSIStream@@@Z",
+"?BSComputeShader_ctor@f4m_14283afd0@@YA_K_KPEAX@Z": "??0BSComputeShader@@QEAA@PEBD@Z",
+"?BSDismemberCompute_CompileShaders@f4m_14283b080@@YAXXZ": "?CompileShaders@BSDismemberCompute@@YAXXZ",
+"?BSDismemberCompute_InitSDM@f4m_14283afd0@@YAX_K@Z": "?InitSDM@BSDismemberCompute@@YAXPEAVBSIStream@@@Z",
+"?BSDismemberCompute_KillSDM@f4m_14283b060@@YAXXZ": "?KillSDM@BSDismemberCompute@@YAXXZ",
+"?BSDismemberCompute_ReloadShaders@f4m_14283b040@@YAXXZ": "?ReloadShaders@BSDismemberCompute@@YAXXZ",
+"?BSDismemberCompute_pDismemberCS@f4m_14283afd0@@3_KA": "?pDismemberCS@BSDismemberCompute@@3PEAVBSComputeShader@@EA",
+"?BSDismemberCompute_pDismemberCS@f4m_14283b040@@3PEAXEA": "?pDismemberCS@BSDismemberCompute@@3PEAVBSComputeShader@@EA",
+"?BSDismemberCompute_pDismemberCS@f4m_14283b060@@3PEAXEA": "?pDismemberCS@BSDismemberCompute@@3PEAVBSComputeShader@@EA",
+"?DAT_143097ad8@f4m_14283afd0@@3PADA": "??_C@_0M@GIHMMFEF@DismemberCS?$AA@",
+"?DAT_1438cc980@f4m_14283afd0@@3VMemoryManager@@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
+"?DAT_1438cce00@f4m_14283afd0@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
+"?MemoryManager_UpdateInitState@f4m_14283afd0@@YAXPEAX0@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z"
+}
+}

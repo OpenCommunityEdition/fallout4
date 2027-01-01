@@ -1,0 +1,8 @@
+{
+"1": {
+"?PluginsFile_Backup@f4m_140046d80@@YA_NXZ": "?Backup@PluginsFile@@YA_NW4BackupRestoreType@1@@Z",
+"?PluginsFile_BackupExists@f4m_140046d70@@YA_NXZ": "?BackupExists@PluginsFile@@YA_NXZ",
+"?PluginsFile_Restore@f4m_140046d90@@YA_NXZ": "?Restore@PluginsFile@@YA_NW4BackupRestoreType@1@@Z",
+"?PluginsFile_SupportsBackup@f4m_140046d60@@YA_NXZ": "?SupportsBackup@PluginsFile@@YA_NXZ"
+}
+}

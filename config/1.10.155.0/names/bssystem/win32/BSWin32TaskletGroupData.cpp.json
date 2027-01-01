@@ -1,0 +1,26 @@
+{
+"1": {
+"??0BSWin32TaskletGroupData@f4m_141b6ccc0@@QEAA@XZ": "??0BSWin32TaskletGroupData@@QEAA@XZ",
+"??_7BSWin32TaskletGroupData@f4m_141b6ccc0@@6B@": "??_7BSWin32TaskletGroupData@@6B@",
+"?BSWin32TaskletGroupData_Cancel@f4m_141b6cf40@@YAXPEAUTasklet_141b6cf40@1@@Z": "?Cancel@BSWin32TaskletGroupData@@EEAAXXZ",
+"?BSWin32TaskletGroupData_WaitForCompletion@f4m_141b6cd70@@YAXPEAUBSWin32TaskletGroupDataView@1@_N@Z": "?WaitForCompletion@BSWin32TaskletGroupData@@EEAAX_N@Z",
+"?BSWin32TaskletGroupData_scalar_deleting_destructor@f4m_141b6ceb0@@YAPEAUObject2_141b6ceb0@1@PEAU21@H@Z": "??_EBSWin32TaskletGroupData@@UEAAPEAXI@Z",
+"?BSWin32TaskletManager_ProcessTasklet@f4m_141b6cd70@@YAXPEAVBSWin32TaskletManager@1@PEAUBSWin32TaskletGroupDataView@1@PEAX@Z": "?ProcessTasklet@BSWin32TaskletManager@@QEAAXPEAVBSWin32TaskletGroupData@@_N@Z",
+"?BSWin32TaskletManager_QWin32Instance@f4m_141b6cd70@@YAPEAVBSWin32TaskletManager@1@XZ": "?QWin32Instance@BSWin32TaskletManager@@SAAEAV1@XZ",
+"BSPrecisionTimer_GetTimer": "?GetTimer@BSPrecisionTimer@@SA_JXZ",
+"BSPrecisionTimer_fFrequencyMS": "?fFrequencyMS@BSPrecisionTimer@@1MA",
+"BSTaskletGroupData_dtor": "??1BSTaskletGroupData@@UEAA@XZ",
+"BSWin32TaskletGroupData_ForceProcess": "?ForceProcess@BSWin32TaskletGroupData@@EEAAXM@Z",
+"BSWin32TaskletGroupData_dtor": "??1BSWin32TaskletGroupData@@UEAA@XZ",
+"BSWin32TaskletManager_ProcessTasklet": "?ProcessTasklet@BSWin32TaskletManager@@QEAAXPEAVBSWin32TaskletGroupData@@_N@Z",
+"BSWin32TaskletManager_QWin32Instance": "?QWin32Instance@BSWin32TaskletManager@@SAAEAV1@XZ",
+"DAT_142e13430": "??_7BSWin32TaskletGroupData@@6B@",
+"DAT_142e13438": "??_7BSWin32TaskletGroupData@@6B@+0x8",
+"DAT_1438cc980": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
+"DAT_1438cce00": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
+"MemoryManager_Deallocate": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
+"MemoryManager_UpdateInitState": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
+"imp_CloseHandle": "__imp_CloseHandle",
+"imp_DeleteCriticalSection": "__imp_DeleteCriticalSection"
+}
+}

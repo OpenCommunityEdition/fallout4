@@ -1,0 +1,9 @@
+{
+"1": {
+"?hkCurrentFunctionUtil_getClassName@f4m_141ac78b0@@YAXXZ": "?getClassName@hkCurrentFunctionUtil@@SAXPEBDPEAD@Z",
+"?hkGetMsvcClassName_f@f4m_141ac78b0@@YAXXZ": "hkGetMsvcClassName",
+"?hkGetMsvcClassName_f@f4m_141ac78c0@@YAXPEBDPEAD@Z": "hkGetMsvcClassName",
+"hkString_strLen": "?strLen@hkString@@YAHPEBD@Z",
+"hkString_strNcpy": "?strNcpy@hkString@@YAXPEADPEBDH@Z"
+}
+}

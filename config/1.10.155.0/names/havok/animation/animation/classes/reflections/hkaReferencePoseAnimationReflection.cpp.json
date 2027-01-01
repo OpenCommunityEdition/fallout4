@@ -1,0 +1,27 @@
+{
+"1": {
+"??2hkaReferencePoseAnimation@f4m_141e13b90@@SAPEAX_KPEAX@Z": "??2hkaReferencePoseAnimation@@SAPEAX_KPEAX@Z",
+"?DAT_142de42f8@f4m_141e13b40@@3EA": "??_7hkaReferencePoseAnimation@@6B@",
+"?DAT_142de42f8@f4m_141e13b70@@3PAEA": "??_7hkaReferencePoseAnimation@@6B@",
+"?DAT_142de42f8@f4m_141e13b80@@3PAEA": "??_7hkaReferencePoseAnimation@@6B@",
+"?DAT_1465771f8@f4m_142b14670@@3PEBDEB": "?hkaReferencePoseAnimationTypeInfo@@3VhkTypeInfo@@B+0x8",
+"?DAT_146577200@f4m_142b14670@@3PEAXEA": "?hkaReferencePoseAnimationTypeInfo@@3VhkTypeInfo@@B+0x10",
+"?DAT_146577208@f4m_142b14670@@3PEAXEA": "?hkaReferencePoseAnimationTypeInfo@@3VhkTypeInfo@@B+0x18",
+"?DAT_146577210@f4m_142b14670@@3PEAXEA": "?hkaReferencePoseAnimationTypeInfo@@3VhkTypeInfo@@B+0x20",
+"?DAT_146577218@f4m_142b14670@@3_KA": "?hkaReferencePoseAnimationTypeInfo@@3VhkTypeInfo@@B+0x28",
+"?cleanupLoadedObjecthkaReferencePoseAnimation_f@f4m_141e13b60@@YAXPEAUObject@1@@Z": "cleanupLoadedObjecthkaReferencePoseAnimation",
+"?cleanupLoadedObjecthkaReferencePoseAnimation_f@f4m_142b14670@@YAXPEAX@Z": "cleanupLoadedObjecthkaReferencePoseAnimation",
+"?finishLoadedObjecthkaReferencePoseAnimation_f@f4m_141e13b40@@YAXPEAX@Z": "finishLoadedObjecthkaReferencePoseAnimation",
+"?finishLoadedObjecthkaReferencePoseAnimation_f@f4m_142b14670@@YAXPEAX@Z": "finishLoadedObjecthkaReferencePoseAnimation",
+"?getVtablehkaReferencePoseAnimation_f@f4m_141e13b70@@YAPEAXXZ": "getVtablehkaReferencePoseAnimation",
+"?getVtablehkaReferencePoseAnimation_f@f4m_142b14670@@YAPEAXXZ": "getVtablehkaReferencePoseAnimation",
+"?hkClass_ctor@f4m_142b14600@@YAXPEAXPEBD0I_JH2H0I22HH@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
+"?hkaAnimationClass@f4m_142b14600@@3PAEA": "?hkaAnimationClass@@3VhkClass@@B",
+"?hkaReferencePoseAnimationClass_f@f4m_142b14600@@3PAEA": "?hkaReferencePoseAnimationClass@@3VhkClass@@B",
+"?hkaReferencePoseAnimationTypeInfo_f@f4m_142b14670@@3PEBDEB": "?hkaReferencePoseAnimationTypeInfo@@3VhkTypeInfo@@B",
+"?hkaReferencePoseAnimation_Members@f4m_142b14600@@3PAEA": "?Members@hkaReferencePoseAnimation@@2QBUhkInternalClassMember@@B",
+"?hkaReferencePoseAnimation_ctor@f4m_141e13b80@@YAPEAUObject@1@PEAU21@@Z": "??0hkaReferencePoseAnimation@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
+"?init_hkaReferencePoseAnimationClass@f4m_142b14600@@YAXXZ": "`dynamic initializer for 'hkaReferencePoseAnimationClass''",
+"?init_hkaReferencePoseAnimationTypeInfo@f4m_142b14670@@YAXXZ": "`dynamic initializer for 'hkaReferencePoseAnimationTypeInfo''"
+}
+}

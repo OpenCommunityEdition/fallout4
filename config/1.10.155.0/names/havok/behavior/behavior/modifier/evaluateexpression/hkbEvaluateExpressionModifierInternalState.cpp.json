@@ -1,0 +1,18 @@
+{
+"1": {
+"??2hkbEvaluateExpressionModifierInternalState@f4m_141fcb7a0@@SAPEAX_K@Z": "??2hkbEvaluateExpressionModifierInternalState@@SAPEAX_K@Z",
+"??4?$hkArray@UInternalExpressionData@hkbEvaluateExpressionModifier@f4m_141fcb7d0@@UhkContainerHeapAllocator@3@@f4m_141fcb7d0@@QEAAAEAV01@AEBV01@@Z": "??4?$hkArray@UInternalExpressionData@hkbEvaluateExpressionModifier@@UhkContainerHeapAllocator@@@@QEAAAEAV0@AEBV0@@Z",
+"??_7hkbEvaluateExpressionModifierInternalState@f4m_141fcb530@@6B@": "??_7hkbEvaluateExpressionModifierInternalState@@6B@",
+"?_reserve@hkArrayUtil@f4m_141fcb670@@SA?AUhkResult@2@AEAVhkMemoryAllocator@2@PEAXHH@Z": "?_reserve@hkArrayUtil@@SA?AUhkResult@@AEAVhkMemoryAllocator@@PEAXHH@Z",
+"?_reserve@hkArrayUtil@f4m_141fcb7d0@@SA?AUhkResult@2@AEAVhkMemoryAllocator@2@PEAXHH@Z": "?_reserve@hkArrayUtil@@SA?AUhkResult@@AEAVhkMemoryAllocator@@PEAXHH@Z",
+"?_reserve@hkArrayUtil@f4m_141fcb8e0@@SA?AUhkResult@2@AEAVhkMemoryAllocator@2@PEAXHH@Z": "?_reserve@hkArrayUtil@@SA?AUhkResult@@AEAVhkMemoryAllocator@@PEAXHH@Z",
+"?copyFromArray_141fcb8e0@?$hkArrayBase@UInternalExpressionData@hkbEvaluateExpressionModifier@f4m_141fcb8e0@@@f4m_141fcb8e0@@QEAAAEAV12@AEAVhkMemoryAllocator@2@AEBV12@U?$TraitBool@$0A@@hkTrait@2@@Z": "?copyFromArray@?$hkArrayBase@UInternalExpressionData@hkbEvaluateExpressionModifier@@@@IEAAAEAV1@AEAVhkMemoryAllocator@@AEBV1@U?$TraitBool@$0A@@hkTrait@@@Z",
+"?createInternalState@hkbEvaluateExpressionModifier@f4m_141fcb530@@UEAAPEAVhkReferencedObject@2@XZ": "?createInternalState@hkbEvaluateExpressionModifier@@UEAAPEAVhkReferencedObject@@XZ",
+"?getInternalState@hkbModifierU16@f4m_141fcb590@@UEBAXAEAVhkReferencedObject@@@Z": "?getInternalState@hkbEvaluateExpressionModifier@@UEBAXAEAVhkReferencedObject@@@Z",
+"?hkContainerHeapAllocator_s_alloc@f4m_141fcb670@@3VhkMemoryAllocator@1@A": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
+"?hkContainerHeapAllocator_s_alloc@f4m_141fcb7d0@@3VhkMemoryAllocator@1@A": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
+"?hkMemoryRouter_s_memoryRouter@f4m_141fcb530@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
+"?hkMemoryRouter_s_memoryRouter@f4m_141fcb7a0@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
+"?setInternalState@hkbEvaluateExpressionModifier@f4m_141fcb670@@UEAAXAEBVhkReferencedObject@2@@Z": "?setInternalState@hkbEvaluateExpressionModifier@@UEAAXAEBVhkReferencedObject@@@Z"
+}
+}

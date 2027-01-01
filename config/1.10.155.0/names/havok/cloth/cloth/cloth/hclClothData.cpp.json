@@ -1,0 +1,32 @@
+{
+"1": {
+"??0hclClothData@f4m_141e18060@@QEAA@XZ": "??0hclClothData@@QEAA@PEBD@Z",
+"??_7hclClothData@f4m_141e18060@@6B@": "??_7hclClothData@@6B@",
+"?DAT_142c4a7c0@f4m_141e180f0@@3PAPEAXA": "??_7hkBaseObject@@6B@",
+"?DAT_142e86fe8@f4m_141e180f0@@3PAPEAXA": "??_7hclClothData@@6B@",
+"?hclClothData_InstanceOptions_ctor@f4m_141e18700@@YAPEAURecord@1@PEAU21@@Z": "??0InstanceOptions@hclClothData@@QEAA@XZ",
+"?hclClothData_addAction@f4m_141e185f0@@YAXPEAUOwner@1@PEAURefObject@1@@Z": "?addAction@hclClothData@@QEAAXPEBVhclAction@@@Z",
+"?hclClothData_createInstance@f4m_141e18750@@YAX_JPEAI@Z": "?createInstance@hclClothData@@QEBAPEAVhclClothInstance@@AEBUInstanceOptions@1@@Z",
+"?hclClothData_dtor@Object@f4m_141e180f0@@QEAAXXZ": "??1hclClothData@@UEAA@XZ",
+"?hclClothData_findClothState@f4m_141e18570@@YAHPEAUOwner_141e18570@1@PEAX@Z": "?findClothState@hclClothData@@QEBAHPEBD@Z",
+"?hclClothInstance_ctor@f4m_141e18750@@YA_J_J0IPEAX@Z": "??0hclClothInstance@@QEAA@PEBVhclClothData@@IAEBVhkTransformf@@@Z",
+"?hclClothInstance_op_new@f4m_141e189f0@@YAPEAX_K@Z": "??2hclClothInstance@@SAPEAX_K@Z",
+"?hclSimClothInstance_updateAabbs@f4m_141e18750@@YAX_J@Z": "?updateAabbs@hclSimClothInstance@@QEAAXXZ",
+"?hkContainerHeapAllocator_s_alloc@f4m_141e180f0@@3UHeap@1@A": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
+"?hkMemoryRouter_s_memoryRouter@f4m_141e18750@@3HA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
+"?hkMemoryRouter_s_memoryRouter@f4m_141e189f0@@3V?$hkThreadLocalData@PEAVhkMemoryRouter@f4m_141e189f0@@@1@A": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
+"?hkStringPtr_ctor@f4m_141e18060@@YAPEAVhkStringPtr@1@PEAV21@@Z": "??0hkStringPtr@@QEAA@PEBD@Z",
+"?hkStringPtr_dtor@Part@f4m_141e180f0@@QEAAXXZ": "??1hkStringPtr@@QEAA@XZ",
+"?hkString_strCasecmp@f4m_141e18570@@YAHPEAX_K@Z": "?strCasecmp@hkString@@YAHPEBD0@Z",
+"?hkVector4f_setTransformedPos@f4m_141e18750@@YAXPEAM00@Z": "?setTransformedPos@hkVector4f@@QEAAXAEBVhkTransformf@@AEBV1@@Z",
+"DAT_143828620": "?g_vectorfConstants@@3QBT__m128@@B+0x1d0",
+"DAT_143828630": "?g_vectorfConstants@@3QBT__m128@@B+0x1e0",
+"DAT_143828640": "?g_vectorfConstants@@3QBT__m128@@B+0x1f0",
+"DAT_143828650": "?g_vectorfConstants@@3QBT__m128@@B+0x200",
+"hclClothData_findMeshBufferIndex": "?findMeshBufferIndex@hclClothData@@QEBAHPEBDHH@Z",
+"hkArrayUtil_reserveMore": "?_reserveMore@hkArrayUtil@@SAXAEAVhkMemoryAllocator@@PEAXH@Z",
+"hkContainerHeapAllocator_s_alloc": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
+"hkString_strCasecmp": "?strCasecmp@hkString@@YAHPEBD0@Z",
+"imp_TlsGetValue": "__imp_TlsGetValue"
+}
+}

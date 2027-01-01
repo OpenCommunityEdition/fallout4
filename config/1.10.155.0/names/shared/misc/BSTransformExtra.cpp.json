@@ -1,0 +1,16 @@
+{
+"1": {
+"?BSFixedString_ctor@f4m_1429af9f0@@YAXPEAUBSFixedString@1@PEBD@Z": "??0BSFixedString@@QEAA@PEBD@Z",
+"?BSFixedString_dtor@f4m_142b59bf0@@YAXPEAX@Z": "??1BSFixedString@@QEAA@XZ",
+"?BSTransformExtra_TagS@f4m_1429af9f0@@3UBSFixedString@1@A": "?TagS@BSTransformExtra@@1VBSFixedString@@B",
+"?BSTransformExtra_TagS@f4m_142b59bf0@@3DA": "?TagS@BSTransformExtra@@1VBSFixedString@@B",
+"?RegisterType_BSTransformExtra@f4m_1429afa20@@YAXXZ": "`dynamic initializer for 'BSTransformExtra::ms_RTTI''",
+"?atexit_f@f4m_1429af9f0@@YAHP6AXXZ@Z": "atexit",
+"?destroy_TagS@f4m_1429af9f0@@YAXXZ": "`dynamic atexit destructor for 'BSTransformExtra::TagS''",
+"?destroy_TagS@f4m_142b59bf0@@YAXXZ": "`dynamic atexit destructor for 'BSTransformExtra::TagS''",
+"?init_TagS@f4m_1429af9f0@@YAHXZ": "`dynamic initializer for 'BSTransformExtra::TagS''",
+"BSTransformExtra_ms_RTTI": "?ms_RTTI@BSTransformExtra@@2VNiRTTI@@B",
+"NiExtraData_ms_RTTI": "?ms_RTTI@NiExtraData@@2VNiRTTI@@B",
+"NiRTTI_ctor": "??0NiRTTI@@QEAA@PEBDPEBV0@@Z"
+}
+}

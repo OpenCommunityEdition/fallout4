@@ -1,0 +1,23 @@
+{
+"1": {
+"?FormatV@DynFixedString_1426b9940@f4m_1426b9940@@QEAAHPEBDPEAD@Z": "?vFormat@?$FixedString@D$0CI@$00$00V?$StdAllocator@D@_impl@bnet@@@_detail@_impl@bnet@@QEAAHPEBDPEAD@Z",
+"?ReserveWithLog_1426b98b0@f4m_1426b98b0@@YAXPEAU_1426b98b0_Buf@1@_K@Z": "?reserve@?$FixedString@D$0CI@$00$00V?$StdAllocator@D@_impl@bnet@@@_detail@_impl@bnet@@QEAAX_K@Z",
+"?detail_FixedString_format@f4m_1426b9880@@YAPEAXPEAXPEBDZZ": "?format@?$FixedString@D$0CI@$00$00V?$StdAllocator@D@_impl@bnet@@@_detail@_impl@bnet@@QEAAAEAV1234@PEBDZZ",
+"?detail_FixedString_reserve@f4m_1426b9940@@YAXPEAUDynFixedString_1426b9940@1@_K@Z": "?reserve@?$FixedString@D$0CI@$00$00V?$StdAllocator@D@_impl@bnet@@@_detail@_impl@bnet@@QEAAX_K@Z",
+"?detail_FixedString_vFormat@f4m_1426b9880@@YAXPEAXPEBDPEAD@Z": "?vFormat@?$FixedString@D$0CI@$00$00V?$StdAllocator@D@_impl@bnet@@@_detail@_impl@bnet@@QEAAHPEBDPEAD@Z",
+"?impl_StringUtil_vsnprintf@f4m_1426b9940@@YAHPEAD_KPEBD0@Z": "?vsnprintf@StringUtil@_impl@bnet@@SAHPEAD_KPEBD0@Z",
+"?impl_UUID_ToString@f4m_1426b9870@@YAPEAXPEAUStandInStruct@1@@Z": "?ToString@UUID@_impl@bnet@@QEAAPEBDXZ",
+"DAT_1430383c0": "??_C@_0FL@MLBHDNDE@FixedString?5Warning?3?5?$CFs?6Add?5BNET@",
+"DAT_14303b180": "??_C@_0EG@GFIIJMPE@FixedString?5size?5exceeded?5origin@",
+"bnet_Logger_Log": "??$Log@VBdkMemoryLogT@bnet@@@Logger@bnet@@SAXW4LoggerSeverity@1@PEBDZZ",
+"bnet_Logger_s_logFct": "?s_logFct@Logger@bnet@@0P6AXW4LoggerSeverity@2@W4LoggerChannel@2@PEBD@ZEA",
+"bnet_Logger_s_maxDetail": "?s_maxDetail@Logger@bnet@@2W4Detail@12@A",
+"bnet_Logger_s_minSeverity": "?s_minSeverity@Logger@bnet@@2W4LoggerSeverity@2@A",
+"std_vector_Reallocate": "?_Reallocate@?$vector@DV?$StdAllocator@D@_impl@bnet@@@std@@IEAAX_K@Z"
+},
+"2": {
+"??0GuidString@f4m_1426b96e0@@QEAA@XZ": "??0UUID@_impl@bnet@@QEAA@XZ",
+"?DAT_1465a34c0@f4m_1426b96e0@@3P6AXPEAD@ZEA": "?s_allocator@Memory@_impl@bnet@@0VAllocator@3@A+0x8",
+"?detail_FixedString_format@f4m_1426b96e0@@YAPEAUDynFixedString_1426b9940@1@PEAU21@PEBDZZ": "?format@?$FixedString@D$0CI@$00$00V?$StdAllocator@D@_impl@bnet@@@_detail@_impl@bnet@@QEAAAEAV1234@PEBDZZ"
+}
+}

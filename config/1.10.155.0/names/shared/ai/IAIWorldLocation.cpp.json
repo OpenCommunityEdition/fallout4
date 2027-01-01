@@ -1,0 +1,15 @@
+{
+"1": {
+"??0BSFixedString@f4m_14002abc0@@QEAA@XZ": "??0BSFixedString@@QEAA@XZ",
+"??1BSFixedString@f4m_14002abc0@@QEAA@XZ": "??1BSFixedString@@QEAA@XZ",
+"?BGSLoadGameBuffer_LoadStringA@f4m_14002abc0@@YAXPEAVBGSLoadGameBuffer@1@AEAVBSFixedString@1@@Z": "?LoadStringA@BGSLoadGameBuffer@@QEAAXAEAVBSFixedString@@@Z",
+"?ExpandBuffer@BGSSaveGameBuffer@f4m_14002ab20@@IEAAXI@Z": "?ExpandBuffer@BGSSaveGameBuffer@@IEAAXI@Z",
+"?GenerateCRC@BSCRC32@f4m_14002abc0@@YAXAEAI_KI@Z": "?GenerateCRC@BSCRC32@@YAXAEAI_KI@Z",
+"?LoadDataEndian@BGSLoadGameBuffer@f4m_14002abc0@@QEAAXPEAXII@Z": "?LoadDataEndian@BGSLoadGameBuffer@@QEAAXPEAXII@Z",
+"?LoadGame@IAIWorldLocationSaveLoadUtils@f4m_14002abc0@@YAXPEAVBGSLoadFormBuffer@2@AEAPEBVIAIWorldLocation@2@@Z": "?LoadGame@IAIWorldLocationSaveLoadUtils@@YAXPEAVBGSLoadFormBuffer@@AEAPEBVIAIWorldLocation@@@Z",
+"?QInstance@?$BSTSingletonImplicit@V?$BSTFactoryManager@VBSFixedString@f4m_14002abc0@@U?$IBSTCreator@VIAIWorldLocation@f4m_14002abc0@@@2@$0BA@VBSTSingletonImplicit@2@@f4m_14002abc0@@@f4m_14002abc0@@SAAEAV?$BSTFactoryManager@VBSFixedString@f4m_14002abc0@@U?$IBSTCreator@VIAIWorldLocation@f4m_14002abc0@@@2@$0BA@VBSTSingletonImplicit@2@@2@XZ": "?QInstance@?$BSTSingletonImplicit@V?$BSTFactoryManager@VBSFixedString@@U?$IBSTCreator@VIAIWorldLocation@@@@$0BA@VBSTSingletonImplicit@@@@@@SAAEAV?$BSTFactoryManager@VBSFixedString@@U?$IBSTCreator@VIAIWorldLocation@@@@$0BA@VBSTSingletonImplicit@@@@XZ",
+"?QString@BSFixedString@f4m_14002ab20@@QEBAPEBDXZ": "?QString@BSFixedString@@QEBAPEBDXZ",
+"?SaveGame@IAIWorldLocationSaveLoadUtils@f4m_14002ab20@@YAXPEAVBGSSaveFormBuffer@2@PEBVIAIWorldLocation@2@@Z": "?SaveGame@IAIWorldLocationSaveLoadUtils@@YAXPEAVBGSSaveFormBuffer@@PEBVIAIWorldLocation@@@Z",
+"?SaveString@BGSSaveGameBuffer@f4m_14002ab20@@QEAAXPEBDI@Z": "?SaveString@BGSSaveGameBuffer@@QEAAXPEBDI@Z"
+}
+}

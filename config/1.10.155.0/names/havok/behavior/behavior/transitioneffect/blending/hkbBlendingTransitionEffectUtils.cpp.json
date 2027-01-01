@@ -1,0 +1,12 @@
+{
+"1": {
+"??1hkBitField@f4m_141fc88f0@@QEAA@XZ": "??1hkBitField@@QEAA@XZ",
+"?blendOutputs@hkbGeneratorOutputUtils@f4m_141fc88f0@@SAXPEBVhkaSkeleton@2@AEBVhkbGeneratorOutput@2@1MAEAV42@@Z": "?blendOutputs@hkbGeneratorOutputUtils@@SAXPEBVhkaSkeleton@@AEBVhkbGeneratorOutput@@1MAEAV3@@Z",
+"?copyGeneratorOutput@hkbGeneratorOutputUtils@f4m_141fc88f0@@SAXAEBVhkbGeneratorOutput@2@AEAV32@@Z": "?copyGeneratorOutput@hkbGeneratorOutputUtils@@SAXAEBVhkbGeneratorOutput@@AEAV2@@Z",
+"?evaluateBlendCurve@hkbBlendCurveUtils@f4m_141fc88f0@@SAMHM@Z": "?evaluateBlendCurve@hkbBlendCurveUtils@@SAMHM@Z",
+"?generateInternal@hkbBlendingTransitionEffectUtils@f4m_141fc88f0@@SAXAEBVhkbBlendingTransitionEffect@2@MPEBVhkaSkeleton@2@AEBVhkQsTransformf@@PEBV5@QEAPEBVhkbGeneratorOutput@2@AEAV62@@Z": "?generateInternal@hkbBlendingTransitionEffectUtils@@SAXAEBVhkbBlendingTransitionEffect@@MPEBVhkaSkeleton@@AEBVhkQsTransformf@@PEBV4@QEAPEBVhkbGeneratorOutput@@AEAV5@@Z",
+"?hkMonitorStream__m_instance@@3V?$hkThreadLocalData@PEAVhkMonitorStream@f4m_141fc88f0@@@@A": "?hkMonitorStream__m_instance@@3V?$hkThreadLocalData@PEAVhkMonitorStream@@@@A",
+"?isBoneWithinRange@hkbGeneratorOutputUtils@f4m_141fc88f0@@SA_NAEBVhkbGeneratorOutput@2@AEBVhkaSkeleton@2@FF@Z": "?isBoneWithinRange@hkbGeneratorOutputUtils@@SA_NAEBVhkbGeneratorOutput@@AEBVhkaSkeleton@@FF@Z",
+"?transformLocalBoneToModelBone@hkbLodUtils@f4m_141fc88f0@@SAXHAEBVhkbGeneratorOutput@2@PEBVhkaSkeleton@2@AEAVhkQsTransformf@@@Z": "?transformLocalBoneToModelBone@hkbLodUtils@@SAXHAEBVhkbGeneratorOutput@@PEBVhkaSkeleton@@AEAVhkQsTransformf@@@Z"
+}
+}

@@ -1,0 +1,15 @@
+{
+"1": {
+"?UmbraAABBOverlaps@f4m_14291e940@@YA_NPEBM0@Z": "?intersect@Umbra@@YA_NAEBVAABB@1@0@Z",
+"?UmbraAABB_ComputeOutcode@f4m_14291dac0@@YAHAEBUUmbraAABB@1@AEBUUmbraVec3@1@@Z": "?getClipMask@@YAIAEBVAABB@Umbra@@AEBVVector3@2@@Z",
+"?Umbra_intersect@f4m_14291e200@@YA_NAEBUSphere3@1@AEBUTriangle3@1@@Z": "?intersect@Umbra@@YA_NAEBUSphere@1@AEBUTriangle@1@@Z",
+"?Umbra_intersect_2@Umbra@f4m_14291ebf0@@YA_NAEBVAABB@12@AEBULineSegment@12@@Z": "?intersect@Umbra@@YA_NAEBVAABB@1@AEBULineSegment@1@@Z",
+"?Umbra_intersect_2@f4m_14291e990@@YA_NAEBUBounds3@1@AEBUSegment3@1@@Z": "?intersect@Umbra@@YA_NAEBVAABB@1@AEBULineSegment@1@@Z",
+"?Umbra_intersect_3@Umbra@f4m_14291ebf0@@YA_NAEBULineSegment@12@AEBUQuad@12@@Z": "?intersect@Umbra@@YA_NAEBULineSegment@1@AEBUQuad@1@@Z",
+"?Umbra_intersect_4@f4m_14291f1d0@@YA_NAEBUUmbraAABB@1@AEBUUmbraSphere@1@@Z": "?intersect@Umbra@@YA_NAEBVAABB@1@AEBUSphere@1@@Z",
+"?Umbra_intersect_5@f4m_14291f2b0@@YA_NAEBUVector4@Umbra@1@AEBUTriangle@31@@Z": "?intersect@Umbra@@YA_NAEBVVector4@1@AEBUTriangle@1@@Z",
+"?Umbra_intersect_6@f4m_14291f3a0@@YA_NAEBUVector4_14291f3a0@1@AEBUAABB_14291f3a0@1@@Z": "?intersect@Umbra@@YA_NAEBVVector4@1@AEBVAABB@1@@Z",
+"?intersect@Umbra@f4m_14291dc40@@YA_NAEBULineSegment@12@AEBUQuad@12@@Z": "?intersect@Umbra@@YA_NAEBULineSegment@1@AEBUQuad@1@@Z",
+"?intersect@Umbra@f4m_14291ebf0@@YA_NAEBVAABB@12@AEBUQuad@12@@Z": "?intersect@Umbra@@YA_NAEBVAABB@1@AEBUQuad@1@@Z"
+}
+}

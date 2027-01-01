@@ -1,0 +1,155 @@
+#include "f4_common.h"
+#include "BSTArray.h"
+
+// @f4 0x1407f1e00
+// BGSStoryManagerNodeBase::Load   bgsstorymanagernodebase.cpp:60
+namespace f4m_1407f1e10 {
+class TESFile {
+public:
+    bool NextChunk();
+    char header[0x2b8];
+    unsigned chunkSize;
+};
+
+struct ChunkedForm {
+    void** vtable;
+    char baseData[0x20];
+    uint64_t pnam;
+    uint64_t snam;
+    unsigned xnam;
+    unsigned dnam;
+    void* conditions;
+
+    void LoadBounds(TESFile* file)
+    {
+        typedef void (*Fn)(ChunkedForm*, TESFile*);
+        reinterpret_cast<Fn>(vtable[43])(this, file);
+    }
+
+    void SetEditorID(const char* id)
+    {
+        typedef void (*Fn)(ChunkedForm*, const char*);
+        reinterpret_cast<Fn>(vtable[59])(this, id);
+    }
+
+    void LoadPattern(TESFile* file)
+    {
+        typedef void (*Fn)(ChunkedForm*, TESFile*);
+        reinterpret_cast<Fn>(vtable[45])(this, file);
+    }
+
+    void* FindTemplate()
+    {
+        typedef void* (*Fn)(ChunkedForm*);
+        return reinterpret_cast<Fn>(vtable[68])(this);
+    }
+};
+
+extern __declspec(thread) unsigned etMemContextS;
+extern "C" void TESForm_LoadForm(ChunkedForm*, TESFile*);
+extern "C" int TESFile_GetTESChunk(TESFile*);
+extern "C" void TESFile_GetChunkData(TESFile*, void*, unsigned);
+extern "C" void TESForm_LoadVMData(ChunkedForm*, TESFile*);
+extern "C" void TESForm_LoadSoundTagComponent(ChunkedForm*, TESFile*);
+extern "C" void TESCondition_LoadCompact(void*, TESFile*);
+extern "C" void Template_Items_Load(void*, TESFile*);
+extern "C" void MemoryManager_AutoScrapBuffer_ctor(char**, unsigned, unsigned);
+extern "C" void MemoryManager_AutoScrapBuffer_dtor(char**);
+
+struct EditorIDBuffer {
+    char* data;
+
+    explicit EditorIDBuffer(unsigned count) throw()
+    {
+        MemoryManager_AutoScrapBuffer_ctor(&data, count, 8);
+    }
+
+    ~EditorIDBuffer() throw()
+    {
+        MemoryManager_AutoScrapBuffer_dtor(&data);
+    }
+};
+
+struct ScopedMemoryCategory {
+    unsigned previous;
+
+    explicit ScopedMemoryCategory(unsigned value) throw() : previous(etMemContextS)
+    {
+        etMemContextS = value;
+    }
+
+    ~ScopedMemoryCategory() throw()
+    {
+        etMemContextS = previous;
+    }
+};
+
+// src: The subrecord tags and TESFile operations identify the form chunk loader.
+bool LoadFormChunks(ChunkedForm* form, TESFile* file)
+{
+    TESForm_LoadForm(form, file);
+    int tag = TESFile_GetTESChunk(file);
+    if (tag != 0) {
+        do {
+            switch (tag) {
+            case 'DNBO':
+                form->LoadBounds(file);
+                break;
+            case 'DIDE': {
+                ScopedMemoryCategory scope(0x62);
+                EditorIDBuffer buffer(file->chunkSize);
+                const char* const value = buffer.data;
+                TESFile_GetChunkData(file, buffer.data, file->chunkSize);
+                form->SetEditorID(value);
+                break;
+            }
+            case 'DAMV':
+                TESForm_LoadVMData(form, file);
+                break;
+            case 'CTIC':
+                TESCondition_LoadCompact(&form->conditions, file);
+                break;
+            case 'MAND':
+                TESFile_GetChunkData(file, &form->dnam, sizeof(form->dnam));
+                break;
+            case 'MANP': {
+                unsigned id = 0;
+                TESFile_GetChunkData(file, &id, sizeof(id));
+                form->pnam = id;
+                break;
+            }
+            case 'MANS': {
+                unsigned id = 0;
+                TESFile_GetChunkData(file, &id, sizeof(id));
+                form->snam = id;
+                break;
+            }
+            case 'MANX':
+                TESFile_GetChunkData(file, &form->xnam, sizeof(form->xnam));
+                break;
+            case 'LMBO':
+            case 'ETBO':
+            case 'TLBO': {
+                void* objectTemplate = form->FindTemplate();
+                if (objectTemplate != nullptr)
+                    Template_Items_Load(objectTemplate, file);
+                break;
+            }
+            case 'PCTS':
+                TESForm_LoadSoundTagComponent(form, file);
+                break;
+            case 'NRTP':
+                form->LoadPattern(file);
+                break;
+            case 'MANH':
+            case 'MANE':
+            case 'MANM':
+            case 'MANQ':
+                return true;
+            }
+        } while (file->NextChunk() && (tag = TESFile_GetTESChunk(file)) != 0);
+        return true;
+    }
+    return true;
+}
+}   // namespace f4m_1407f1e10

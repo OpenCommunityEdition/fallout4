@@ -1,0 +1,23 @@
+{
+"1": {
+"??_7BaseFormComponent@f4m_14004a0d0@@6B@": "??_7BaseFormComponent@@6B@",
+"?BGSInstanceNamingRulesForm_ClearDataComponent@f4m_14004a000@@YAXPEAX@Z": "?ClearDataComponent@BGSInstanceNamingRulesForm@@UEAAXXZ",
+"?BGSInstanceNamingRulesForm_CopyComponent@f4m_14004a080@@YAXPEAUS@1@PEAX@Z": "?CopyComponent@BGSInstanceNamingRulesForm@@UEAAXPEAVBaseFormComponent@@@Z",
+"?BGSInstanceNamingRulesForm_GetFormComponentType@f4m_14004a120@@YAIPEBVBGSInstanceNamingRulesForm@1@@Z": "?GetFormComponentType@BGSInstanceNamingRulesForm@@UEBAIXZ",
+"?BGSInstanceNamingRulesForm_InitComponent@f4m_14004a010@@YAXPEAUNamingRuleLink@1@PEAUFormFile@1@@Z": "?InitComponent@BGSInstanceNamingRulesForm@@UEAAXPEAVTESForm@@@Z",
+"?BGSInstanceNamingRulesForm_InitializeDataComponent@f4m_140049ff0@@YAX_J@Z": "?InitializeDataComponent@BGSInstanceNamingRulesForm@@UEAAXXZ",
+"?BGSInstanceNamingRulesForm_ctor@f4m_140049fc0@@YAPEAUS@1@PEAU21@@Z": "??0BGSInstanceNamingRulesForm@@QEAA@XZ",
+"?BGSInstanceNamingRulesForm_scalar_deleting_destructor@f4m_14004a0d0@@YAPEAVBaseFormComponent@1@PEAV21@I@Z": "??_EBGSInstanceNamingRulesForm@@UEAAPEAXI@Z",
+"?DAT_1438cc980@f4m_14004a0d0@@3PAEA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
+"?DAT_1438cce00@f4m_14004a0d0@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
+"?MemoryManager_Deallocate@f4m_14004a0d0@@YAXPEAX0_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
+"?MemoryManager_UpdateInitState@f4m_14004a0d0@@YAXPEAXPEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
+"?TESForm_AddCompileIndex@f4m_14004a010@@YAXPEAIPEAUPluginFile@1@@Z": "?AddCompileIndex@TESForm@@SAXAEAIPEAVTESFile@@@Z",
+"?TESForm_GetFile@f4m_14004a010@@YAPEAUPluginFile@1@PEAUFormFile@1@H@Z": "?GetFile@TESForm@@QEBAPEAVTESFile@@H@Z",
+"?TESForm_GetFormByNumericID@f4m_14004a010@@YAPEAUResolvedForm@1@I@Z": "?GetFormByNumericID@TESForm@@SAPEAV1@I@Z",
+"DAT_142c4c0a8": "??_7BGSInstanceNamingRulesForm@@6B@",
+"DAT_142c4c0c0": "??_7BGSInstanceNamingRulesForm@@6B@+0x18",
+"DAT_1436cdee8": "??_R0?AVBaseFormComponent@@@8",
+"DAT_1436ce0c0": "??_R0?AVBGSInstanceNamingRulesForm@@@8"
+}
+}

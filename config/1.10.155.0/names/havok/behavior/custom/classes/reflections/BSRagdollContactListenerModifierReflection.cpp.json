@@ -1,0 +1,26 @@
+{
+"1": {
+"??0BSRagdollContactListenerModifier@f4m_141df1fd0@@QEAA@VhkFinishLoadedObjectFlag@1@@Z": "??0BSRagdollContactListenerModifier@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
+"?BSRagdollContactListenerModifierClass_Members@f4m_142b08200@@3PAEA": "BSRagdollContactListenerModifierClass_Members",
+"?BSRagdollContactListenerModifierClass_f@f4m_142b08200@@3PAEA": "?BSRagdollContactListenerModifierClass@@3VhkClass@@B",
+"?BSRagdollContactListenerModifierTypeInfo_f@f4m_142b08270@@3PEBXEB": "?BSRagdollContactListenerModifierTypeInfo@@3VhkTypeInfo@@B",
+"?BSRagdollContactListenerModifier_ctor@f4m_141df1fa0@@YAXPEAX@Z": "??0BSRagdollContactListenerModifier@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
+"?DAT_142e7bf70@f4m_142b08270@@3PADA": "??_C@_0CB@IPJENEK@BSRagdollContactListenerModifier@",
+"?DAT_142e7bf98@f4m_142b08270@@3PADA": "??_C@_0CC@FMBKHJJN@?$CBBSRagdollContactListenerModifie@",
+"?DAT_14656eed8@f4m_142b08270@@3PEBXEB": "?BSRagdollContactListenerModifierTypeInfo@@3VhkTypeInfo@@B+0x8",
+"?DAT_14656eee0@f4m_142b08270@@3P6AXXZEA": "?BSRagdollContactListenerModifierTypeInfo@@3VhkTypeInfo@@B+0x10",
+"?DAT_14656eee8@f4m_142b08270@@3P6AXXZEA": "?BSRagdollContactListenerModifierTypeInfo@@3VhkTypeInfo@@B+0x18",
+"?DAT_14656eef0@f4m_142b08270@@3PEAXEA": "?BSRagdollContactListenerModifierTypeInfo@@3VhkTypeInfo@@B+0x20",
+"?DAT_14656eef8@f4m_142b08270@@3_KA": "?BSRagdollContactListenerModifierTypeInfo@@3VhkTypeInfo@@B+0x28",
+"?cleanupLoadedObjectBSRagdollContactListenerModifier_f@f4m_141df1fc0@@YAXPEAUObject@1@@Z": "cleanupLoadedObjectBSRagdollContactListenerModifier",
+"?cleanupLoadedObjectBSRagdollContactListenerModifier_f@f4m_142b08270@@YAXXZ": "cleanupLoadedObjectBSRagdollContactListenerModifier",
+"?finishLoadedObjectBSRagdollContactListenerModifier_f@f4m_141df1fa0@@YAXPEAX@Z": "finishLoadedObjectBSRagdollContactListenerModifier",
+"?finishLoadedObjectBSRagdollContactListenerModifier_f@f4m_142b08270@@YAXXZ": "finishLoadedObjectBSRagdollContactListenerModifier",
+"?getVtableBSRagdollContactListenerModifier@f4m_141df1fd0@@YAPEAXXZ": "getVtableBSRagdollContactListenerModifier",
+"?getVtableBSRagdollContactListenerModifier_f@f4m_142b08270@@YAPEAXXZ": "getVtableBSRagdollContactListenerModifier",
+"?hkClass_ctor@f4m_142b08200@@YAXPEAXPEBD0I_JH2H0I22HH@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
+"?hkbModifierClass@f4m_142b08200@@3PAEA": "?hkbModifierClass@@3VhkClass@@B",
+"?init_BSRagdollContactListenerModifierClass@f4m_142b08200@@YAXXZ": "`dynamic initializer for 'BSRagdollContactListenerModifierClass''",
+"?init_BSRagdollContactListenerModifierTypeInfo@f4m_142b08270@@YAXXZ": "`dynamic initializer for 'BSRagdollContactListenerModifierTypeInfo''"
+}
+}

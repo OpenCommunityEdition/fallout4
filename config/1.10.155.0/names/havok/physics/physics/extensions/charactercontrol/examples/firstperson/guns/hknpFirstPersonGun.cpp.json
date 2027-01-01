@@ -1,0 +1,41 @@
+{
+"1": {
+"??0hknpFirstPersonGun@f4m_141f8ba60@@QEAA@XZ": "??0hknpFirstPersonGun@@QEAA@XZ",
+"??_7hknpFirstPersonGun@f4m_141f8ba60@@6B@": "??_7hknpFirstPersonGun@@6B@",
+"??_7hknpFirstPersonGun@f4m_141f8bac0@@6B@": "??_7hknpFirstPersonGun@@6B@",
+"?DAT_142c4a7c0@f4m_141f8bb10@@3DB": "??_7hkBaseObject@@6B@",
+"?DAT_142c4bb83@f4m_141f8ba60@@3QBDB": "??_C@_00CNPNBAHC@?$AA@",
+"?DAT_142ea8cc8@f4m_141f8bb10@@3DB": "??_7hknpFirstPersonGun@@6B@",
+"?calcVelocityToTarget@hknpFirstPersonGun@f4m_141f8bf90@@SAXAEBVhkVector4f@@00MAEAV3@@Z": "?calcVelocityToTarget@hknpFirstPersonGun@@SAXAEBVhkVector4f@@00MAEAV2@@Z",
+"?clearAndDeallocate@?$hkArray_141f8c160@UElem_141f8c160@f4m_141f8c160@@@f4m_141f8c160@@QEAAXXZ": "??1?$hkArray@PEAVhknpFirstPersonGunBulletListener@@UhkContainerHeapAllocator@@@@QEAA@XZ",
+"?clearAndDeallocate@?$hkArray_141f8c2f0@UElem_141f8c2f0@f4m_141f8c2f0@@@f4m_141f8c2f0@@QEAAXXZ": "?clearAndDeallocate@?$hkArray@PEAVhknpFirstPersonGunBulletListener@@UhkContainerHeapAllocator@@@@QEAAXXZ",
+"?getName@hknpFirstPersonGun@f4m_141f8bc10@@UEBAPEBDXZ": "?getName@hknpFirstPersonGun@@UEBAPEBDXZ",
+"?hkArrayBase_clearAndDeallocate@f4m_141f8c280@@YAXPEAUValueBuffer_141505ed0@1@PEAVAllocator_141505ed0@1@@Z": "?_clearAndDeallocate@?$hkArrayBase@PEAVhknpFirstPersonGunBulletListener@@@@QEAAXAEAVhkMemoryAllocator@@@Z",
+"?hkArrayBase_getCapacity@f4m_141f8c360@@YAHPEAUObject@1@@Z": "?getCapacity@?$hkArrayBase@PEAVhknpFirstPersonGunBulletListener@@@@QEBAHXZ",
+"?hkContainerHeapAllocator_s_alloc@f4m_141f8bb10@@3UHeapAllocator@1@A": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
+"?hkMemoryRouter_s_memoryRouter@f4m_141f8c1d0@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
+"?hkStringPtr_ctor@f4m_141f8ba60@@YAXPEAUhkStringPtr_141f8ba60@1@PEBD@Z": "??0hkStringPtr@@QEAA@PEBD@Z",
+"?hkStringPtr_ctor_2@hknpGunMember@f4m_141f8bac0@@QEAAXXZ": "??0hkStringPtr@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
+"?hkStringPtr_dtor@f4m_141f8bb10@@YAXPEAUGunName@1@@Z": "??1hkStringPtr@@QEAA@XZ",
+"?hknpFirstPersonGun_ctor@hknpFirstPersonGun@f4m_141f8bac0@@QEAAPEAV12@UhkFinishLoadedObjectFlag@2@@Z": "??0hknpFirstPersonGun@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
+"?hknpFirstPersonGun_dtor@f4m_141f8bb10@@YAXPEAUhknpFirstPersonGun@1@@Z": "??1hknpFirstPersonGun@@UEAA@XZ",
+"?hknpFirstPersonGun_fireGun@f4m_141f8c350@@YAXXZ": "?fireGun@hknpFirstPersonGun@@UEAAXPEAVhknpWorld@@AEBVhkTransformf@@@Z",
+"?hknpFirstPersonGun_op_delete@f4m_141f8c1d0@@YAXPEAUGameObject@1@_K@Z": "??3hknpFirstPersonGun@@SAXPEAX_K@Z",
+"?hknpFirstPersonGun_quitGun@f4m_141f8bc00@@YAX_J@Z": "?quitGun@hknpFirstPersonGun@@UEAAXPEAVhknpWorld@@@Z",
+"?hknpFirstPersonGun_reset@f4m_141f8c370@@YAXXZ": "?reset@hknpFirstPersonGun@@UEAAXPEAVhknpWorld@@@Z",
+"?target_141f8c220@f4m_141f8c220@@YAPEAUhkObj@1@PEAU21@I@Z": "??_EhknpFirstPersonGun@@UEAAPEAXI@Z",
+"hkContainerHeapAllocator_s_alloc": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
+"hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
+"hknpFirstPersonGun_dtor": "??1hknpFirstPersonGun@@UEAA@XZ"
+},
+"2": {
+"??_7hknpClosestHitCollector@f4m_141f8bc20@@6B@": "??_7hknpClosestHitCollector@@6B@",
+"??_7hknpSphereShape@f4m_141f8bc20@@6B@": "??_7hknpSphereShape@@6B@",
+"?DAT_142c4b194@f4m_141f8bc20@@3MB": "__real@3a83126f",
+"?DAT_142cbf224@f4m_141f8bc20@@3MB": "__real@7f7fffee",
+"?acquireReadAccess@hknpThreadSafetyCheck@f4m_141f8bc20@@QEAAXXZ": "?acquireReadAccess@hknpThreadSafetyCheck@@QEAAXXZ",
+"?castShape@hknpWorld@f4m_141f8bc20@@QEBAXAEBUhknpShapeCastQuery@2@AEBVhkRotationf@@PEAVhknpCollisionQueryCollector@2@2@Z": "?castShape@hknpWorld@@QEBAXAEBUhknpShapeCastQuery@@AEBVhkRotationf@@PEAVhknpCollisionQueryCollector@@2@Z",
+"?releaseReadAccess@hknpThreadSafetyCheck@f4m_141f8bc20@@QEAAXXZ": "?releaseReadAccess@hknpThreadSafetyCheck@@QEAAXXZ",
+"?sweepSphere@hknpFirstPersonGun@f4m_141f8bc20@@SA?AUhkResult@@PEBVhknpWorld@2@AEBVhkVector4f@@M1AEAUSweepSphereOut@12@I@Z": "?sweepSphere@hknpFirstPersonGun@@SA?AUhkResult@@PEBVhknpWorld@@AEBVhkVector4f@@M1AEAUSweepSphereOut@1@I@Z"
+}
+}

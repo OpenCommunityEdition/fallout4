@@ -1,0 +1,27 @@
+{
+"1": {
+"?BSModifyOnceModifierClass_Members@f4m_142b07c40@@3PAEA": "BSModifyOnceModifierClass_Members",
+"?BSModifyOnceModifierClass_f@f4m_142b07c40@@3UhkClassRecord@1@A": "?BSModifyOnceModifierClass@@3VhkClass@@B",
+"?BSModifyOnceModifierTypeInfo_f@f4m_142b07cb0@@3PEBXEB": "?BSModifyOnceModifierTypeInfo@@3VhkTypeInfo@@B",
+"?BSModifyOnceModifier_Default@f4m_142b07c40@@3PAEA": "BSModifyOnceModifier_Default",
+"?BSModifyOnceModifier_ctor@f4m_141df1a00@@YAXPEAX@Z": "??0BSModifyOnceModifier@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
+"?BSModifyOnceModifier_ctor@f4m_141df1a30@@YAXPEAUResult@1@H@Z": "??0BSModifyOnceModifier@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
+"?DAT_142e7abd0@f4m_142b07cb0@@3PADA": "??_C@_0BF@KPMPICNP@BSModifyOnceModifier?$AA@",
+"?DAT_142e7abe8@f4m_142b07cb0@@3PADA": "??_C@_0BG@NJFFAALH@?$CBBSModifyOnceModifier?$AA@",
+"?DAT_14656eb38@f4m_142b07cb0@@3PEBXEB": "?BSModifyOnceModifierTypeInfo@@3VhkTypeInfo@@B+0x8",
+"?DAT_14656eb40@f4m_142b07cb0@@3P6AXXZEA": "?BSModifyOnceModifierTypeInfo@@3VhkTypeInfo@@B+0x10",
+"?DAT_14656eb48@f4m_142b07cb0@@3P6AXXZEA": "?BSModifyOnceModifierTypeInfo@@3VhkTypeInfo@@B+0x18",
+"?DAT_14656eb50@f4m_142b07cb0@@3PEAXEA": "?BSModifyOnceModifierTypeInfo@@3VhkTypeInfo@@B+0x20",
+"?DAT_14656eb58@f4m_142b07cb0@@3_KA": "?BSModifyOnceModifierTypeInfo@@3VhkTypeInfo@@B+0x28",
+"?cleanupLoadedObjectBSModifyOnceModifier_f@f4m_141df1a20@@YAXPEAUObject@1@@Z": "cleanupLoadedObjectBSModifyOnceModifier",
+"?cleanupLoadedObjectBSModifyOnceModifier_f@f4m_142b07cb0@@YAXXZ": "cleanupLoadedObjectBSModifyOnceModifier",
+"?finishLoadedObjectBSModifyOnceModifier_f@f4m_141df1a00@@YAXPEAX@Z": "finishLoadedObjectBSModifyOnceModifier",
+"?finishLoadedObjectBSModifyOnceModifier_f@f4m_142b07cb0@@YAXXZ": "finishLoadedObjectBSModifyOnceModifier",
+"?getVtableBSModifyOnceModifier_f@f4m_141df1a30@@YAPEAXXZ": "getVtableBSModifyOnceModifier",
+"?getVtableBSModifyOnceModifier_f@f4m_142b07cb0@@YAPEAXXZ": "getVtableBSModifyOnceModifier",
+"?hkClass_ctor@f4m_142b07c40@@YAXPEAUhkClassRecord@1@PEBDPEBU21@HPEBXH3H3H33IH@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
+"?hkbModifierClass@f4m_142b07c40@@3UhkClassRecord@1@A": "?hkbModifierClass@@3VhkClass@@B",
+"?init_BSModifyOnceModifierClass@f4m_142b07c40@@YAXXZ": "`dynamic initializer for 'BSModifyOnceModifierClass''",
+"?init_BSModifyOnceModifierTypeInfo@f4m_142b07cb0@@YAXXZ": "`dynamic initializer for 'BSModifyOnceModifierTypeInfo''"
+}
+}

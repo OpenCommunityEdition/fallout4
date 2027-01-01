@@ -1,0 +1,24 @@
+{
+"1": {
+"??0hkArrayBase_ctor@f4m_141de0ca0@@QEAA@XZ": "??0?$hkArrayBase@UEcho@hkbClipGenerator@@@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
+"??0hkArray_ctor@f4m_141de0c90@@QEAA@XZ": "??0?$hkArray@UEcho@hkbClipGenerator@@UhkContainerHeapAllocator@@@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
+"?DAT_142de4220@f4m_141de0c50@@3EA": "??_7hkbClipGeneratorInternalState@@6B@",
+"?DAT_142de4220@f4m_141de0c80@@3PAEA": "??_7hkbClipGeneratorInternalState@@6B@",
+"?DAT_142de4220@f4m_141de0cb0@@3PAEA": "??_7hkbClipGeneratorInternalState@@6B@",
+"?InitTypeInfo_hkbClipGeneratorInternalState@f4m_142afa580@@YAXXZ": "`dynamic initializer for 'hkbClipGeneratorInternalStateTypeInfo''",
+"?cleanupLoadedObjecthkbClipGeneratorInternalState_2@f4m_142afa580@@YAXPEAX@Z": "cleanupLoadedObjecthkbClipGeneratorInternalState",
+"?cleanupLoadedObjecthkbClipGeneratorInternalState_f@f4m_141de0c70@@YAXPEAUObject@1@@Z": "cleanupLoadedObjecthkbClipGeneratorInternalState",
+"?finishLoadedObjecthkbClipGeneratorInternalState_2@f4m_142afa580@@YAXPEAXH@Z": "finishLoadedObjecthkbClipGeneratorInternalState",
+"?finishLoadedObjecthkbClipGeneratorInternalState_f@f4m_141de0c50@@YAXPEAX@Z": "finishLoadedObjecthkbClipGeneratorInternalState",
+"?getVtablehkbClipGeneratorInternalState_f@f4m_141de0c80@@YAPEAXXZ": "getVtablehkbClipGeneratorInternalState",
+"?getVtablehkbClipGeneratorInternalState_f@f4m_142afa580@@YAPEBXXZ": "getVtablehkbClipGeneratorInternalState",
+"?hkClass_ctor@f4m_142afa510@@YAXPEAXPEBD0I_JH2H0I22HH@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
+"?hkReferencedObjectClass_f@f4m_142afa510@@3PAEA": "?hkReferencedObjectClass@@3VhkClass@@B",
+"?hkbClipGeneratorInternalStateClass_Members@f4m_142afa510@@3PAEA": "hkbClipGeneratorInternalStateClass_Members",
+"?hkbClipGeneratorInternalStateClass_f@f4m_142afa510@@3PAEA": "?hkbClipGeneratorInternalStateClass@@3VhkClass@@B",
+"?hkbClipGeneratorInternalStateTypeInfo_f@f4m_142afa580@@3UhkTypeInfo@1@A": "?hkbClipGeneratorInternalStateTypeInfo@@3VhkTypeInfo@@B",
+"?hkbClipGeneratorInternalState_ctor@f4m_141de0cb0@@YAPEAUObject@1@PEAU21@@Z": "??0hkbClipGeneratorInternalState@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
+"?hkbClipGeneratorInternalState_op_new@f4m_141de0cc0@@YAPEAX_KPEAX@Z": "??2hkbClipGeneratorInternalState@@SAPEAX_KPEAX@Z",
+"?init_hkbClipGeneratorInternalStateClass@f4m_142afa510@@YAXXZ": "`dynamic initializer for 'hkbClipGeneratorInternalStateClass''"
+}
+}

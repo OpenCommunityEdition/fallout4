@@ -1,0 +1,6 @@
+{
+"1": {
+"?_transferMotionTaskCpu@hclSimulateOperator@f4m_141fb79d0@@QEBAXPEAVhclSimClothInstance@2@AEBVhkTransformf@@1M@Z": "?_transferMotionTaskCpu@hclSimulateOperator@@QEBAXPEAVhclSimClothInstance@@AEBVhkTransformf@@1M@Z",
+"?hkMonitorStream_m_instance@f4m_141fb79d0@@3V?$hkThreadLocalData@PEAVhkMonitorStream@f4m_141fb79d0@@@@A": "?hkMonitorStream__m_instance@@3V?$hkThreadLocalData@PEAVhkMonitorStream@@@@A"
+}
+}

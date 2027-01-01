@@ -1,0 +1,10 @@
+{
+"1": {
+"?hkDebugDisplayProcess_registerProcess@f4m_141a77360@@YAXXZ": "?registerProcess@hkDebugDisplayProcess@@SAXXZ",
+"?hkInspectProcess_registerProcess@f4m_141a77360@@YAXXZ": "?registerProcess@hkInspectProcess@@SAXXZ",
+"?hkMemorySnapshotProcess_registerProcess@f4m_141a77360@@YAXXZ": "?registerProcess@hkMemorySnapshotProcess@@SAXXZ",
+"?hkProcessRegisterUtil_registerAllCommonProcesses@f4m_141a77360@@YAXXZ": "?registerAllCommonProcesses@hkProcessRegisterUtil@@SAXXZ",
+"?hkRemoteObjectProcess_registerProcess@f4m_141a77360@@YAXXZ": "?registerProcess@hkRemoteObjectProcess@@SAXXZ",
+"?hkStatisticsProcess_registerProcess@f4m_141a77360@@YAXXZ": "?registerProcess@hkStatisticsProcess@@SAXXZ"
+}
+}

@@ -1,0 +1,15 @@
+{
+"1": {
+"?BSFixedString_ctor@f4m_141b27770@@YAXPEAXPEBD@Z": "??0BSFixedString@@QEAA@PEBD@Z",
+"?BSFixedString_dtor@f4m_142bfd6e0@@YAXPEAX@Z": "??1BSFixedString@@QEAA@XZ",
+"?BSFixedString_op_assign@f4m_141b27770@@YAXPEAX0@Z": "??4BSFixedString@@QEAAAEAV0@AEBV0@@Z",
+"?BSFixedString_op_shift_left@f4m_141b27770@@YAXPEAXPEBD@Z": "??6BSFixedString@@QEAAAEAV0@PEBD@Z",
+"?DAT_145b5be68@f4m_141b27770@@3HA": "$S1",
+"?FlagToString_2_destroy_sUnknownFlagC@f4m_141b27770@@3PAEA": "`UserEvents::FlagToString'::`2'::`dynamic atexit destructor for 'sUnknownFlagC''",
+"?FlagToString_2_destroy_sUnknownFlagC_2@f4m_142bfd6e0@@YAXXZ": "`UserEvents::FlagToString'::`2'::`dynamic atexit destructor for 'sUnknownFlagC''",
+"?UserEvents_FlagToString@f4m_141b27770@@YA_NHPEAX@Z": "?FlagToString@UserEvents@@YA_NW4USER_EVENT_FLAG@1@AEAVBSFixedString@@@Z",
+"?kFlagReferenceMapC@f4m_141b27770@@3PAUEntry@1@A": "kFlagReferenceMapC",
+"?sUnknownFlagC_f@f4m_141b27770@@3PAEA": "sUnknownFlagC",
+"?sUnknownFlagC_f@f4m_142bfd6e0@@3DA": "sUnknownFlagC"
+}
+}

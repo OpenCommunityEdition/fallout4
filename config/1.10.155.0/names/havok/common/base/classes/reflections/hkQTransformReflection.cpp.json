@@ -1,0 +1,15 @@
+{
+"1": {
+"??0hkQTransform@f4m_141de8bc0@@QEAA@VhkFinishLoadedObjectFlag@1@@Z": "??0hkQTransform@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
+"??2hkQTransform@f4m_141de8be0@@SAPEAX_KPEAX@Z": "??2hkQTransform@@SAPEAX_KPEAX@Z",
+"?cleanupLoadedObjecthkQTransform_f@f4m_141de8bb0@@YAXXZ": "cleanupLoadedObjecthkQTransform",
+"?finishLoadedObjecthkQTransform_f@f4m_141de8ba0@@YAXXZ": "finishLoadedObjecthkQTransform",
+"?hkClass_ctor@f4m_142b00970@@YAXPEAXPEBD0I0H0H0H00HH@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
+"?hkQTransformClass_f@f4m_141de8b90@@3PAEA": "?hkQTransformClass@@3VhkClass@@B",
+"?hkQTransformClass_f@f4m_142b00970@@3DA": "?hkQTransformClass@@3VhkClass@@B",
+"?hkQTransform_staticClass@f4m_141de8b90@@YAPEAXXZ": "?staticClass@hkQTransform@@SAAEBVhkClass@@XZ",
+"?hkQTransformfClass@f4m_142b00970@@3DA": "?hkQTransformfClass@@3VhkClass@@B",
+"?hkQTransformf_ctor@Obj_141de8bd0@f4m_141de8bd0@@QEAAPEAXXZ": "??0hkQTransformf@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
+"?init_hkQTransformClass@f4m_142b00970@@YAXXZ": "`dynamic initializer for 'hkQTransformClass''"
+}
+}

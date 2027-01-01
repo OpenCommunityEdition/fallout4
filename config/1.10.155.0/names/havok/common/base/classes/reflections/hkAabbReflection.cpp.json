@@ -1,0 +1,14 @@
+{
+"1": {
+"?cleanupLoadedObjecthkAabbUint32_f@f4m_141994770@@YAXXZ": "cleanupLoadedObjecthkAabbUint32",
+"?cleanupLoadedObjecthkAabb_f@f4m_141994760@@YAXXZ": "cleanupLoadedObjecthkAabb",
+"?hkAabbClass_Members@f4m_142ae3bd0@@3PAEA": "hkAabbClass_Members",
+"?hkAabbClass_f@f4m_142ae3bd0@@3PAEA": "?hkAabbClass@@3VhkClass@@B",
+"?hkAabbUint32Class_Members@f4m_142ae3c30@@3PAEA": "hkAabbUint32Class_Members",
+"?hkAabbUint32Class_f@f4m_142ae3c30@@3PAEA": "?hkAabbUint32Class@@3VhkClass@@B",
+"?hkClass_ctor@f4m_142ae3bd0@@YAXPEAXPEBD0H0H0H0H00HH@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
+"?hkClass_ctor@f4m_142ae3c30@@YAXPEAXPEBDHI_JH2H0I22HH@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
+"?init_hkAabbClass@f4m_142ae3bd0@@YAXXZ": "`dynamic initializer for 'hkAabbClass''",
+"?init_hkAabbUint32Class@f4m_142ae3c30@@YAXXZ": "`dynamic initializer for 'hkAabbUint32Class''"
+}
+}

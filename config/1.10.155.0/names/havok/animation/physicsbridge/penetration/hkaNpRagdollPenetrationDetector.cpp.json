@@ -1,0 +1,51 @@
+{
+"1": {
+"??_7hkBaseObject@f4m_141e1a430@@6B@": "??_7hkBaseObject@@6B@",
+"?DAT_142c4a7c0@f4m_141e1a370@@3QBQEBXB": "??_7hkBaseObject@@6B@",
+"?_clearAndDeallocate@?$hkArrayBase_141e1a4d0@UElem_141e1a4d0@f4m_141e1a4d0@@@f4m_141e1a4d0@@QEAAXAEAUhkMemoryAllocator_141e1a4d0@2@@Z": "?_clearAndDeallocate@?$hkArrayBase@W4BonePenetrationStatus@hkaNpRagdollPenetrationDetector@@@@QEAAXAEAVhkMemoryAllocator@@@Z",
+"?_reserve@hkArrayUtil@f4m_141e1a5f0@@SA?AUhkResult@2@AEAVhkMemoryAllocator@2@PEAXHH@Z": "?_reserve@hkArrayUtil@@SA?AUhkResult@@AEAVhkMemoryAllocator@@PEAXHH@Z",
+"?_reserveMore@hkArrayUtil@f4m_141e1a710@@SAXAEAVhkMemoryAllocator@2@PEAXH@Z": "?_reserveMore@hkArrayUtil@@SAXAEAVhkMemoryAllocator@@PEAXH@Z",
+"?_setSize@?$hkArrayBase@W4BonePenetrationStatus@hkaNpRagdollPenetrationDetector@f4m_141e1a5f0@@@f4m_141e1a5f0@@QEAAXAEAVhkMemoryAllocator@2@HAEBW4BonePenetrationStatus@hkaNpRagdollPenetrationDetector@2@@Z": "?_setSize@?$hkArrayBase@W4BonePenetrationStatus@hkaNpRagdollPenetrationDetector@@@@QEAAXAEAVhkMemoryAllocator@@HAEBW4BonePenetrationStatus@hkaNpRagdollPenetrationDetector@@@Z",
+"?clearAndDeallocate@?$hkArray_141e1a690@UElem_141e1a690@f4m_141e1a690@@@f4m_141e1a690@@QEAAXXZ": "?clearAndDeallocate@?$hkArray@W4BonePenetrationStatus@hkaNpRagdollPenetrationDetector@@UhkContainerHeapAllocator@@@@QEAAXXZ",
+"?hkAddByteOffsetConst_2@f4m_141e1a2b0@@YAPEAXPEAX_J@Z": "??$hkAddByteOffsetConst@W4BonePenetrationStatus@hkaNpRagdollPenetrationDetector@@@@YAPEBW4BonePenetrationStatus@hkaNpRagdollPenetrationDetector@@PEBW401@_J@Z",
+"?hkAddByteOffsetConst_f@f4m_141e1a2a0@@YAPEAXPEAX_J@Z": "??$hkAddByteOffsetConst@UBonePenetration@hkaNpRagdollPenetrationDetector@@@@YAPEBUBonePenetration@hkaNpRagdollPenetrationDetector@@PEBU01@_J@Z",
+"?hkArrayBase_pushBack@f4m_141e1a530@@YAXPEAUEntryArray_141e1a530@1@PEAXPEBUObject_141e1a530@1@@Z": "?_pushBack@?$hkArrayBase@UBonePenetration@hkaNpRagdollPenetrationDetector@@@@QEAAXAEAVhkMemoryAllocator@@AEBUBonePenetration@hkaNpRagdollPenetrationDetector@@@Z",
+"?hkArrayBase_reserve@f4m_141e1a5a0@@YAPEAUHashSlot_141e1a5a0@1@PEAUHashTable_141e1a5a0@1@PEAU21@PEAXH@Z": "?_reserve@?$hkArrayBase@W4BonePenetrationStatus@hkaNpRagdollPenetrationDetector@@@@QEAA?AUhkResult@@AEAVhkMemoryAllocator@@H@Z",
+"?hkArrayUtil_constructWithCopy@f4m_141e1a240@@YAXPEAURotation_141e1a240@1@HPEBU21@@Z": "??$constructWithCopy@UBonePenetration@hkaNpRagdollPenetrationDetector@@@hkArrayUtil@@SAXPEAUBonePenetration@hkaNpRagdollPenetrationDetector@@HAEBU12@U?$TraitBool@$0A@@hkTrait@@@Z",
+"?hkArrayUtil_constructWithCopy_2@f4m_141e1a270@@YAXPEAIHPEBI@Z": "??$constructWithCopy@W4BonePenetrationStatus@hkaNpRagdollPenetrationDetector@@@hkArrayUtil@@SAXPEAW4BonePenetrationStatus@hkaNpRagdollPenetrationDetector@@HAEBW412@U?$TraitBool@$0A@@hkTrait@@@Z",
+"?hkArrayUtil_destruct@f4m_141e1a290@@YAXXZ": "??$destruct@W4BonePenetrationStatus@hkaNpRagdollPenetrationDetector@@@hkArrayUtil@@SAXPEAW4BonePenetrationStatus@hkaNpRagdollPenetrationDetector@@HU?$TraitBool@$0A@@hkTrait@@@Z",
+"?hkArrayUtil_reserve@f4m_141e1a5a0@@YAXPEAUHashSlot_141e1a5a0@1@PEAXPEAUHashTable_141e1a5a0@1@HH@Z": "?_reserve@hkArrayUtil@@SA?AUhkResult@@AEAVhkMemoryAllocator@@PEAXHH@Z",
+"?hkArrayUtil_reserve@f4m_141e1a780@@YA?AUhkResult@1@PEAU21@AEAVhkMemoryAllocator@1@PEAXHH@Z": "?_reserve@hkArrayUtil@@SA?AUhkResult@@AEAVhkMemoryAllocator@@PEAXHH@Z",
+"?hkArrayUtil_reserveMore@f4m_141e1a530@@YAXPEAX0H@Z": "?_reserveMore@hkArrayUtil@@SAXAEAVhkMemoryAllocator@@PEAXH@Z",
+"?hkArray_dtor@f4m_141e1a300@@YAXPEAUValueBuffer@1@@Z": "??1?$hkArray@W4BonePenetrationStatus@hkaNpRagdollPenetrationDetector@@UhkContainerHeapAllocator@@@@QEAA@XZ",
+"?hkContainerHeapAllocator_s_alloc@f4m_141e1a300@@3VAllocator@1@A": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
+"?hkContainerHeapAllocator_s_alloc@f4m_141e1a370@@3VAllocator@1@A": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
+"?hkContainerHeapAllocator_s_alloc@f4m_141e1a430@@3VhkMemoryAllocator@1@A": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
+"?hkContainerHeapAllocator_s_alloc@f4m_141e1a710@@3PADA": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
+"?hkContainerHeapAllocator_s_alloc@f4m_141e1a780@@3VhkMemoryAllocator@1@A": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
+"?hkMemoryRouter_s_memoryRouter@f4m_141e1a3d0@@3V?$hkThreadLocalData@PEAVhkMemoryRouter@f4m_141e1a3d0@@@1@A": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
+"?hkMemoryRouter_s_memoryRouter@f4m_141e1a430@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
+"?hkaNpRagdollPenetrationDetector_BonePenetration_ctor@f4m_141e19e20@@YAPEADPEAD@Z": "??0BonePenetration@hkaNpRagdollPenetrationDetector@@QEAA@XZ",
+"?hkaNpRagdollPenetrationDetector_BonePenetration_dtor@f4m_141e19e40@@YAXXZ": "??1BonePenetration@hkaNpRagdollPenetrationDetector@@QEAA@XZ",
+"?hkaNpRagdollPenetrationDetector_Setup_ctor@f4m_141e19e00@@YAPEAUTwoPointers@1@PEAU21@@Z": "??0Setup@hkaNpRagdollPenetrationDetector@@QEAA@XZ",
+"?hkaNpRagdollPenetrationDetector_dtor@f4m_141e1a370@@YAXPEAUBaseObjectWithBuffer@1@@Z": "??1hkaNpRagdollPenetrationDetector@@UEAA@XZ",
+"?hkaNpRagdollPenetrationDetector_op_delete@f4m_141e1a3d0@@YAXPEAX_K@Z": "??3hkaNpRagdollPenetrationDetector@@SAXPEAX_K@Z",
+"?hkaNpRagdollPenetrationDetector_resetBoneStates@f4m_141e1a200@@YAXPEAUIntArrayOwner_141e1a200@1@@Z": "?resetBoneStates@hkaNpRagdollPenetrationDetector@@QEAAXXZ",
+"?hkaNpRagdollPenetrationDetector_scalar_deleting_destructor@hkaNpRagdollPenetrationDetector@f4m_141e1a430@@QEAAPEAXI@Z": "??_EhkaNpRagdollPenetrationDetector@@UEAAPEAXI@Z",
+"?pushBack@?$hkArray@UBonePenetration@hkaNpRagdollPenetrationDetector@f4m_141e1a710@@UhkContainerHeapAllocator@3@@f4m_141e1a710@@QEAAXAEBUBonePenetration@hkaNpRagdollPenetrationDetector@2@@Z": "?pushBack@?$hkArray@UBonePenetration@hkaNpRagdollPenetrationDetector@@UhkContainerHeapAllocator@@@@QEAAXAEBUBonePenetration@hkaNpRagdollPenetrationDetector@@@Z",
+"?setSize@?$hkArray@W4BonePenetrationStatus@hkaNpRagdollPenetrationDetector@f4m_141e1a780@@UhkContainerHeapAllocator@3@@f4m_141e1a780@@QEAAXHAEBW4BonePenetrationStatus@hkaNpRagdollPenetrationDetector@2@@Z": "?setSize@?$hkArray@W4BonePenetrationStatus@hkaNpRagdollPenetrationDetector@@UhkContainerHeapAllocator@@@@QEAAXHAEBW4BonePenetrationStatus@hkaNpRagdollPenetrationDetector@@@Z",
+"hkArrayBase_ctor": "??0?$hkArrayBase@W4BonePenetrationStatus@hkaNpRagdollPenetrationDetector@@@@QEAA@XZ",
+"hkArray_ctor": "??0?$hkArray@W4BonePenetrationStatus@hkaNpRagdollPenetrationDetector@@UhkContainerHeapAllocator@@@@QEAA@XZ",
+"hkContainerHeapAllocator_s_alloc": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A"
+},
+"2": {
+"??0hkaNpRagdollPenetrationDetector@f4m_141e19e50@@QEAA@AEBUSetup@01@@Z": "??0hkaNpRagdollPenetrationDetector@@QEAA@AEBUSetup@0@@Z",
+"??_7hkaNpRagdollPenetrationDetector@f4m_141e19e50@@6B@": "??_7hkaNpRagdollPenetrationDetector@@6B@"
+},
+"3": {
+"??0BonePenetration@hkaNpRagdollPenetrationDetector@f4m_141e19f30@@QEAA@XZ": "??0BonePenetration@hkaNpRagdollPenetrationDetector@@QEAA@XZ",
+"?calculateBoneModelSpace@hkaPose@f4m_141e19f30@@AEBAAEBVhkQsTransformf@@H@Z": "?calculateBoneModelSpace@hkaPose@@AEBAAEBVhkQsTransformf@@H@Z",
+"?detectPenetration@hkaNpRagdollPenetrationDetector@f4m_141e19f30@@QEAA?AVhkBool@@AEBVhkaPose@2@AEAUOutput@12@@Z": "?detectPenetration@hkaNpRagdollPenetrationDetector@@QEAA?AVhkBool@@AEBVhkaPose@@AEAUOutput@1@@Z",
+"?getDescendants@hkaSkeletonUtils@f4m_141e19f30@@SAXAEBVhkaSkeleton@2@FAEAV?$hkArray@FUhkContainerHeapAllocator@@@@_N@Z": "?getDescendants@hkaSkeletonUtils@@SAXAEBVhkaSkeleton@@FAEAV?$hkArray@FUhkContainerHeapAllocator@@@@_N@Z"
+}
+}

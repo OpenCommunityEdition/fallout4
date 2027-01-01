@@ -1,0 +1,622 @@
+#include "f4_common.h"
+#include "hkPlanarPrelude.h"
+#include "havok_base.h"
+#include <windows.h>
+#include <xmmintrin.h>
+
+// @f4 0x141886720
+// hkaSkeletonUtils::getBoneChain   hkaskeletonutils.cpp:194
+namespace f4m_141886730 {
+template <class T> class hkLocalArray : public hkArray<T> {
+public:
+  __forceinline hkLocalArray(int capacity) {
+    m_initialCapacity = capacity;
+    this->m_data = capacity ? hkAllocateStack<T>(capacity) : 0;
+    this->m_capacityAndFlags = capacity | hkArray<T>::DONT_DEALLOCATE_FLAG;
+    m_localMemory = this->m_data;
+  }
+  __forceinline ~hkLocalArray() {
+    if (m_localMemory == this->m_data) {
+      this->m_size = 0;
+    }
+    hkDeallocateStack(m_localMemory, m_initialCapacity);
+  }
+
+  T *m_localMemory;
+  int m_initialCapacity;
+};
+
+struct hkaBone { hkStringPtr m_name; hkBool m_lockTranslation; };
+class hkaSkeleton : public hkReferencedObject {
+public:
+  hkStringPtr m_name;
+  hkArray<short> m_parentIndices;
+  hkArray<hkaBone> m_bones;
+};
+class hkaSkeletonUtils {
+public:
+  static hkBool getBoneChain(const hkaSkeleton&, short, short, hkArray<short>&);
+};
+// src: PC_PDB_2019 0x141886730
+hkBool hkaSkeletonUtils::getBoneChain(const hkaSkeleton& skeleton, short startBone, short endBone, hkArray<short>& bonesOut) {
+  if (startBone > endBone) {
+    bonesOut.clear();
+    return false;
+  }
+  hkLocalArray<short> chain(skeleton.m_bones.getSize());
+  short current = endBone;
+  while (current > -1 && current != startBone) {
+    chain.pushBack(current);
+    current = skeleton.m_parentIndices[current];
+  }
+  hkBool found = current > -1;
+  if (found) {
+    chain.pushBack(startBone);
+    const int count = chain.getSize();
+    bonesOut.setSize(count);
+    for (int i = 0; i < count; ++i)
+      bonesOut[i] = chain[count - 1 - i];
+  }
+  return found;
+}
+}   // namespace f4m_141886730
+
+// @f4 0x1418869a0
+// hkaSkeletonUtils::getBoneChainWithinPartition   hkaskeletonutils.cpp:236
+namespace f4m_1418869b0 {
+template <class T> class hkLocalArray : public hkArray<T> {
+public:
+  __forceinline hkLocalArray(int capacity) {
+    m_initialCapacity = capacity;
+    this->m_data = capacity ? hkAllocateStack<T>(capacity) : 0;
+    m_localMemory = this->m_data;
+    this->m_capacityAndFlags = capacity | hkArray<T>::DONT_DEALLOCATE_FLAG;
+  }
+  __forceinline ~hkLocalArray() {
+    if (m_localMemory == this->m_data) {
+      this->m_size = 0;
+    }
+    hkDeallocateStack(m_localMemory, m_initialCapacity);
+  }
+
+  T *m_localMemory;
+  int m_initialCapacity;
+};
+
+class hkaSkeleton {
+public:
+  struct Partition {
+    const char *m_name;
+    short m_startBoneIndex, m_numBones;
+    hkBool32 isBonePresentWithinPartition(short bone) const {
+      return hkMath::intInRange(bone, m_startBoneIndex,
+                                m_startBoneIndex + m_numBones);
+    }
+  };
+  char namedObject[24];
+  hkArray<short> m_parentIndices;
+  hkArray<void *> m_bones;
+  char poseAndSlots[64];
+  hkArray<Partition> m_partitions;
+};
+class hkaSkeletonUtils {
+public:
+  static hkBool getBoneChainWithinPartition(const hkaSkeleton &, short, short,
+                                            hkArray<short> &);
+};
+// src: PC_PDB_2019 0x1418869b0
+hkBool
+hkaSkeletonUtils::getBoneChainWithinPartition(const hkaSkeleton &skeleton,
+                                              short startBone, short endBone,
+                                              hkArray<short> &bonesOut) {
+  if (startBone > endBone) {
+    bonesOut.clear();
+    return false;
+  }
+  hkLocalArray<short> chain(skeleton.m_bones.getSize());
+  const hkArray<hkaSkeleton::Partition> &partitions = skeleton.m_partitions;
+  int partition = -1;
+  for (int i = 0, n = partitions.getSize(); i < n; ++i)
+    if (partitions[i].isBonePresentWithinPartition(endBone))
+      partition = i;
+  short bone = endBone;
+  while (bone > -1 && bone != startBone) {
+    if (partition != -1 &&
+        !partitions[partition].isBonePresentWithinPartition(bone)) {
+      bone = -1;
+      break;
+    }
+    chain.pushBack(bone);
+    bone = skeleton.m_parentIndices[bone];
+  }
+  hkBool found = bone > -1;
+  if (found) {
+    chain.pushBack(startBone);
+    int n = chain.getSize();
+    bonesOut.setSize(n);
+    for (int i = 0; i < n; ++i)
+      bonesOut[i] = chain[n - 1 - i];
+  }
+  return found;
+}
+}   // namespace f4m_1418869b0
+
+// @f4 0x141886cd0
+// hkaSkeletonUtils::getDescendants   hkaskeletonutils.cpp:330
+namespace f4m_141886ce0 {
+template <class T> class hkLocalArray : public hkArray<T> {
+public:
+  __forceinline hkLocalArray(int capacity) {
+    m_initialCapacity = capacity;
+    this->m_data = capacity ? hkAllocateStack<T>(capacity) : 0;
+    m_localMemory = this->m_data;
+    this->m_capacityAndFlags = capacity | hkArray<T>::DONT_DEALLOCATE_FLAG;
+  }
+  __forceinline ~hkLocalArray() {
+    if (m_localMemory == this->m_data) {
+      this->m_size = 0;
+    }
+    hkDeallocateStack(m_localMemory, m_initialCapacity);
+  }
+
+  T *m_localMemory;
+  int m_initialCapacity;
+};
+
+class hkaSkeleton {
+public:
+  struct Partition {
+    const char *m_name;
+    short m_startBoneIndex, m_numBones;
+    hkBool32 isBonePresentWithinPartition(short bone) const {
+      return hkMath::intInRange(bone, m_startBoneIndex,
+                                m_startBoneIndex + m_numBones);
+    }
+  };
+  char namedObject[24];
+  hkArray<short> m_parentIndices;
+  hkArray<void *> m_bones;
+  char poseAndSlots[64];
+  hkArray<Partition> m_partitions;
+};
+class hkaSkeletonUtils {
+public:
+  static void getDescendants(const hkaSkeleton&, short, hkArray<short>&, bool);
+};
+// src: PC_PDB_2019 0x141886ce0
+void hkaSkeletonUtils::getDescendants(const hkaSkeleton& skeleton, short startBone,
+                                      hkArray<short>& bonesOut, bool includeStart) {
+  hkLocalArray<hkUint8> included(skeleton.m_bones.getSize());
+  included.setSize(skeleton.m_bones.getSize(), 0);
+  if (includeStart) bonesOut.pushBack(startBone);
+  included[startBone] = 1;
+  for (short i = startBone + 1; i < skeleton.m_bones.getSize(); ++i) {
+    short parent = skeleton.m_parentIndices[i];
+    if (parent != -1 && included[parent]) {
+      included[i] = 1;
+      bonesOut.pushBack(i);
+    }
+  }
+}
+}   // namespace f4m_141886ce0
+
+// @f4 0x141887050
+// hkaSkeletonUtils::getLeaves   hkaskeletonutils.cpp:389
+namespace f4m_141887060 {
+class hkaBone;
+
+class hkaSkeleton : public hkReferencedObject
+{
+public:
+    struct LocalFrameOnBone;
+    struct Partition;
+
+    hkStringPtr m_name;
+    hkArray<short> m_parentIndices;
+    hkArray<hkaBone> m_bones;
+    hkArray<hkQsTransformf> m_referencePose;
+    hkArray<float> m_referenceFloats;
+    hkArray<hkStringPtr> m_floatSlots;
+    hkArray<LocalFrameOnBone> m_localFrames;
+    hkArray<Partition> m_partitions;
+};
+
+template <class T>
+class hkLocalArray : public hkArray<T>
+{
+public:
+    explicit __forceinline hkLocalArray(int capacity) : m_localCapacity(capacity)
+    {
+        this->m_data = capacity ? hkAllocateStack<T>(capacity) : 0;
+        this->m_capacityAndFlags = capacity | this->DONT_DEALLOCATE_FLAG;
+        m_localMemory = this->m_data;
+    }
+
+    __forceinline ~hkLocalArray()
+    {
+        if (m_localMemory == this->begin()) {
+            this->clear();
+        }
+        hkDeallocateStack(m_localMemory, m_localCapacity);
+    }
+
+private:
+    T* m_localMemory;
+    int m_localCapacity;
+};
+
+class hkaSkeletonUtils
+{
+public:
+    static void getLeaves(const hkaSkeleton& skeleton, hkArray<short>& leavesOut);
+};
+
+// src: PC_PDB_2019 0x141887060
+void hkaSkeletonUtils::getLeaves(const hkaSkeleton& skeleton, hkArray<short>& leavesOut)
+{
+    hkLocalArray<hkBool> isParent(skeleton.m_bones.getSize());
+    isParent.setSize(skeleton.m_bones.getSize(), false);
+
+    for (int bone = 0; bone < skeleton.m_parentIndices.getSize(); ++bone) {
+        const short parent = skeleton.m_parentIndices[bone];
+        if (parent != -1) {
+            isParent[parent] = true;
+        }
+    }
+    for (short bone = 0; bone < skeleton.m_bones.getSize(); ++bone) {
+        if (!isParent[bone]) {
+            leavesOut.pushBack(bone);
+        }
+    }
+}
+}   // namespace f4m_141887060
+
+// @f4 0x141887450
+// hkaSkeletonUtils::bindByName   hkaskeletonutils.cpp:577
+namespace f4m_141887460 {
+struct hkaBone { hkStringPtr m_name; hkBool m_lockTranslation; };
+struct hkaAnnotationTrack {
+    hkStringPtr m_trackName;
+    struct Annotation;
+    hkArray<Annotation> m_annotations;
+};
+class hkaSkeleton : public hkReferencedObject {
+public:
+    hkStringPtr m_name;
+    hkArray<short> m_parentIndices;
+    hkArray<hkaBone> m_bones;
+};
+class hkaAnimation : public hkReferencedObject {
+public:
+    int m_type;
+    float m_duration;
+    int m_numberOfTransformTracks, m_numberOfFloatTracks;
+    hkRefPtr<hkReferencedObject> m_extractedMotion;
+    hkArray<hkaAnnotationTrack> m_annotationTracks;
+};
+class hkaAnimationBinding : public hkReferencedObject {
+public:
+    hkStringPtr m_originalSkeletonName;
+    hkRefPtr<hkaAnimation> m_animation;
+    hkArray<short> m_transformTrackToBoneIndices;
+};
+class hkaSkeletonUtils {
+public:
+    static hkResult bindByName(const hkaSkeleton&, const hkaAnimation&, int (*)(const char*, const char*), hkaAnimationBinding&);
+};
+extern int hkError_messageWarning(int, const char*, const char*, int);
+
+// src: PC_PDB_2019 0x141887460
+hkResult hkaSkeletonUtils::bindByName(const hkaSkeleton& skeleton, const hkaAnimation& anim,
+    int (*compare)(const char*, const char*), hkaAnimationBinding& bindingOut) {
+    if (!bindingOut.m_transformTrackToBoneIndices.getSize() ||
+        bindingOut.m_transformTrackToBoneIndices.getSize() != anim.m_numberOfTransformTracks) {
+        char assertBuf[512];
+        { hkErrStream ostr(assertBuf, sizeof(assertBuf));
+          ostr << "Binding is not initiialized";
+          hkError_messageWarning(0x654e3435, assertBuf, "Rig\\hkaSkeletonUtils.cpp", 581); }
+        return HK_FAILURE;
+    }
+    if (anim.m_annotationTracks.getSize() != anim.m_numberOfTransformTracks) {
+        char assertBuf[512];
+        { hkErrStream ostr(assertBuf, sizeof(assertBuf));
+          ostr << "No track names present in animation";
+          hkError_messageWarning(0x654e3437, assertBuf, "Rig\\hkaSkeletonUtils.cpp", 588); }
+        return HK_FAILURE;
+    }
+    for (int i = 0; i < skeleton.m_bones.getSize(); ++i) {
+        if (!skeleton.m_bones[i].m_name.cString()) {
+            char assertBuf[512];
+            { hkErrStream ostr(assertBuf, sizeof(assertBuf));
+              ostr << "No bone name for bone " << i;
+              hkError_messageWarning(0x654e3437, assertBuf, "Rig\\hkaSkeletonUtils.cpp", 598); }
+            return HK_FAILURE;
+        }
+    }
+    for (int t = 0; t < anim.m_numberOfTransformTracks; ++t) {
+        const char* trackName = anim.m_annotationTracks[t].m_trackName.cString();
+        bool found = false;
+        for (short b = 0; b < skeleton.m_bones.getSize(); ++b) {
+            if (compare(skeleton.m_bones[b].m_name.cString(), trackName) == 0) {
+                bindingOut.m_transformTrackToBoneIndices[t] = b;
+                found = true;
+            }
+        }
+        if (!found) {
+            char assertBuf[512];
+            { hkErrStream ostr(assertBuf, sizeof(assertBuf));
+              ostr << "No match for track " << trackName;
+              hkError_messageWarning(0x654e3438, assertBuf, "Rig\\hkaSkeletonUtils.cpp", 620); }
+            return HK_FAILURE;
+        }
+    }
+    return HK_SUCCESS;
+}
+}   // namespace f4m_141887460
+
+// @f4 0x1418877a0
+// hkaSkeletonUtils::calcAabb   hkaskeletonutils.cpp:629
+#pragma push_macro("g_vectorfConstants")
+namespace f4m_1418877b0 {
+#define g_vectorfConstants g_vectorfConstants_f
+
+extern const hkQuadFloat32 g_vectorfConstants_f[HK_QUADREAL_END];
+
+class hkaSkeletonUtils
+{
+public:
+    static void __cdecl calcAabb(unsigned int numBones, const hkQsTransformf* poseLocal, const hkInt16* parentIndices, const hkQsTransformf& worldFromModel, hkAabb& aabbOut);
+    static void __cdecl transformLocalPoseToWorldPose(int numBones, const hkInt16* parentIndices, const hkQsTransformf& worldFromModel, const hkQsTransformf* __restrict poseLocal, hkQsTransformf* __restrict poseWorld);
+};
+
+// src: PC_PDB_2019 0x1418877b0
+void __cdecl hkaSkeletonUtils::calcAabb(unsigned int numBones, const hkQsTransformf* poseLocal, const hkInt16* parentIndices, const hkQsTransformf& worldFromModel, hkAabb& aabbOut)
+{
+    aabbOut.setEmpty();
+
+    hkArray<hkQsTransformf> poseWorld;
+    poseWorld.setSize(numBones);
+
+    hkaSkeletonUtils::transformLocalPoseToWorldPose(numBones, parentIndices, worldFromModel, poseLocal, poseWorld.begin());
+
+    for (unsigned int i = 0; i < numBones; ++i)
+    {
+        aabbOut.includePoint(poseWorld[i].m_translation);
+    }
+}
+}   // namespace f4m_1418877b0
+#pragma pop_macro("g_vectorfConstants")
+
+// @f4 0x141887f90
+// hkBitFieldBase<hkBitFieldInplaceStorage<8> >::hkBitFieldBase<hkBitFieldInplaceStorage<8> >   hkbitfield.inl:31
+namespace f4m_141887fa0 {
+// hkBitField.h (Havok 2014.1)
+struct hkBitFieldValue
+{
+	enum Initialized
+	{
+		ZERO = 0,
+		ONE = 1
+	};
+};
+
+template <class Storage>
+struct hkBitFieldStorage
+{
+	__forceinline hkBitFieldStorage(int startBit, int numBits)
+		: m_words((numBits + 31) >> 5)
+		, m_numBits(numBits)
+	{
+		m_words.setSize((numBits + 31) >> 5);
+	}
+
+	Storage m_words;
+	int m_numBits;
+};
+
+template <unsigned N>
+struct hkBitFieldInplaceStorage : hkBitFieldStorage< hkInplaceArray<hkUint32, N> >
+{
+	__forceinline hkBitFieldInplaceStorage(int startBit, int numBits)
+		: hkBitFieldStorage< hkInplaceArray<hkUint32, N> >(startBit, numBits)
+	{}
+};
+
+template <class Storage>
+class hkBitFieldBase
+{
+public:
+	hkBitFieldBase(int numBits, hkBitFieldValue::Initialized initialValue);
+
+	__forceinline void assignAll(int bitVal)
+	{
+		hkString::memSet4(m_storage.m_words.begin(), -bitVal, m_storage.m_words.getSize());
+	}
+
+	Storage m_storage;
+};
+
+// hkBitField.inl (Havok 2014.1)
+// src: PC_PDB_2019 0x141887fa0
+template <>
+hkBitFieldBase< hkBitFieldInplaceStorage<8> >::hkBitFieldBase(int numBits, hkBitFieldValue::Initialized initialValue)
+	: m_storage(0, numBits)
+{
+	assignAll(initialValue);
+}
+}   // namespace f4m_141887fa0
+
+// @f4 0x1418884b0
+// hkLocalArray<hkBool>::~hkLocalArray<hkBool>   hklocalarray.h:54
+namespace f4m_1418884c0 {
+class hkMemoryAllocator
+{
+public:
+    virtual ~hkMemoryAllocator();
+    virtual void* blockAlloc(int numBytes);
+    virtual void blockFree(void* p, int numBytes);
+    virtual void* bufAlloc(int& reqNumBytesInOut);
+    virtual void bufFree(void* p, int numBytes);
+};
+
+struct hkContainerHeapAllocator
+{
+    struct Allocator : public hkMemoryAllocator
+    {
+    };
+
+    static hkMemoryAllocator& get(const void*) { return hkContainerHeapAllocator_s_alloc; }
+
+    // hkContainerHeapAllocator::s_alloc
+    static Allocator hkContainerHeapAllocator_s_alloc;
+};
+
+class hkLifoAllocator : public hkMemoryAllocator
+{
+public:
+    struct Implementation;
+
+    // (Havok declares these HK_FORCE_INLINE.)
+    __forceinline void* fastBlockAlloc(int numBytesIn)
+    {
+        const int numBytes = (numBytesIn + 127) & ~127;
+        void* ret = m_cur;
+        void* nextPtr = static_cast<char*>(ret) + numBytes;
+        if (numBytes <= m_slabSize && nextPtr <= m_end)
+        {
+            m_cur = nextPtr;
+            return ret;
+        }
+        return allocateFromNewSlab(numBytes);
+    }
+
+    __forceinline void fastBlockFree(void* p, int numBytes)
+    {
+        const int numBytesAligned = (numBytes + 15) & ~15;
+        if (numBytes <= m_slabSize && static_cast<char*>(p) + numBytesAligned == m_cur && m_firstNonLifoEnd != p)
+        {
+            m_cur = p;
+        }
+        else
+        {
+            slowBlockFree(p, numBytesAligned);
+        }
+    }
+
+protected:
+    void* allocateFromNewSlab(int nbytes);
+    void slowBlockFree(void* p, int numBytes);
+
+public:
+    Implementation* m_impl;
+    int m_slabSize;
+    void* m_cur;
+    void* m_end;
+    void* m_firstNonLifoEnd;
+    void* m_cachedEmptySlab;
+    hkMemoryAllocator* m_slabAllocator;
+    hkMemoryAllocator* m_largeAllocator;
+    hkMemoryAllocator* m_internalAllocator;
+};
+
+// hkMemoryRouter::s_memoryRouter (the TLS slot of the thread's router)
+extern DWORD hkMemoryRouter_s_memoryRouter;
+
+class hkMemoryRouter
+{
+public:
+    static __forceinline hkMemoryRouter& getInstance() { return *static_cast<hkMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter)); }
+
+    hkLifoAllocator& stack() { return m_stack; }
+
+    hkLifoAllocator m_stack;
+};
+
+template<typename T>
+__forceinline T* hkAllocateStack(int n)
+{
+    return static_cast<T*>(hkMemoryRouter::getInstance().stack().fastBlockAlloc(n * int(sizeof(T))));
+}
+
+template<typename T>
+__forceinline void hkDeallocateStack(T* p, int n)
+{
+    hkMemoryRouter::getInstance().stack().fastBlockFree(p, (n * int(sizeof(T)) + 127) & ~127);
+}
+
+class hkBool
+{
+public:
+    char m_bool;
+};
+
+template<typename T>
+class hkArrayBase
+{
+public:
+    enum
+    {
+        CAPACITY_MASK = 0x3FFFFFFF,
+        DONT_DEALLOCATE_FLAG = 0x80000000
+    };
+
+    hkArrayBase() : m_data(0), m_size(0), m_capacityAndFlags(DONT_DEALLOCATE_FLAG) {}
+
+    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
+
+    static __forceinline void destruct(T* t, int n)
+    {
+        for (int i = n - 1; i >= 0; --i)
+            t[i].~T();
+    }
+
+    T* m_data;
+    int m_size;
+    int m_capacityAndFlags;
+};
+
+template<typename T, typename Allocator>
+class hkArray : public hkArrayBase<T>
+{
+public:
+    // (Havok declares these HK_FORCE_INLINE.)
+    __forceinline hkArray() {}
+
+    __forceinline ~hkArray() { releaseMemory(); }
+
+    __forceinline void clear()
+    {
+        this->m_size = 0;
+    }
+
+    __forceinline void releaseMemory()
+    {
+        clear();
+        if ((this->m_capacityAndFlags & hkArrayBase<T>::DONT_DEALLOCATE_FLAG) == 0)
+            Allocator::get(this).bufFree(this->m_data, this->getCapacity() * int(sizeof(T)));
+        this->m_data = 0;
+        this->m_capacityAndFlags = hkArrayBase<T>::DONT_DEALLOCATE_FLAG;
+    }
+};
+
+template<typename T>
+class hkLocalArray : public hkArray<T, hkContainerHeapAllocator>
+{
+public:
+    // Gives the lifo stack memory back (the elements too if they are still in it), then the heap buffer if it grew.
+    // src: PC_PDB_2019 0x1418884c0
+    ~hkLocalArray()
+    {
+        if (m_localMemory == this->m_data)
+        {
+            this->m_size = 0;
+        }
+        hkDeallocateStack(m_localMemory, m_initialCapacity);
+    }
+
+    T* m_localMemory;
+    int m_initialCapacity;
+};
+
+template hkLocalArray<hkBool>::~hkLocalArray();
+}   // namespace f4m_1418884c0

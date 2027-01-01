@@ -1,0 +1,12 @@
+{
+"1": {
+"?DetectionData_ctor@TargetRecord@f4m_140f5f5d0@@QEAAPEAU12@XZ": "??0DetectionData@@QEAA@XZ",
+"?DetectionFormulaData_ctor@f4m_140f5f570@@YAPEAIPEAI@Z": "??0DetectionFormulaData@@QEAA@XZ",
+"?Merge@DetectionLevels@f4m_140f5f440@@QEAA_NV12@@Z": "?Merge@DetectionLevels@@QEAA_NV1@@Z",
+"?NiPoint3_ZERO@f4m_140f5f5d0@@3VNiPoint3@1@A": "?ZERO@NiPoint3@@2V1@B",
+"BGSLoadGameBuffer_LoadDataEndian": "?LoadDataEndian@BGSLoadGameBuffer@@QEAAXPEAXII@Z",
+"BGSSaveGameBuffer_ExpandBuffer": "?ExpandBuffer@BGSSaveGameBuffer@@IEAAXI@Z",
+"DetectionLevels_LoadGame": "?LoadGame@DetectionLevels@@QEAAXPEAVBGSLoadGameBuffer@@@Z",
+"DetectionLevels_SaveGame": "?SaveGame@DetectionLevels@@QEBAXPEAVBGSSaveGameBuffer@@@Z"
+}
+}

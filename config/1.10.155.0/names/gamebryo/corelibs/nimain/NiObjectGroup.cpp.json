@@ -1,0 +1,8 @@
+{
+"1": {
+"?NiFree@f4m_141bc9a60@@YAXPEAVPinnedArrayAllocator@1@@Z": "?_NiFree@@YAXPEAX@Z",
+"?NiObjectGroup_dtor@PinnedArrayAllocatorFunctor@f4m_141bc9a60@@QEAAXXZ": "??1NiObjectGroup@@QEAA@XZ",
+"NiMalloc": "?_NiMalloc@@YAPEAX_K@Z",
+"NiObjectGroup_ctor": "??0NiObjectGroup@@QEAA@I@Z"
+}
+}

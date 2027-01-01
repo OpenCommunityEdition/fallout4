@@ -1,0 +1,30 @@
+{
+"1": {
+"?Add@NiBoundPtrArray@f4m_142977c50@@QEAAIAEBQEAUNiBound@2@@Z": "?Add@?$BSTArray@PEBVNiBound@@VBSTArrayHeapAllocator@@@@QEAAIAEBQEBVNiBound@@@Z",
+"?Add@NiBoundPtrArray@f4m_142978200@@QEAAIAEBQEAUNiBound@2@@Z": "?Add@?$BSTArray@PEBVNiBound@@VBSTArrayHeapAllocator@@@@QEAAIAEBQEBVNiBound@@@Z",
+"?AddUninitialized@BSTArrayBase@@QEAAIAEAUIAllocatorFunctor@1@II@Z": "?AddUninitialized@BSTArrayBase@@QEAAIAEBUIAllocatorFunctor@1@II@Z",
+"?AddUninitialized@BoolArray@f4m_142978300@@QEAAIXZ": "?AddUninitialized@?$BSTArray@_NVBSTArrayHeapAllocator@@@@AEAAIXZ",
+"?AddUninitialized@NiBoundPtrArray@f4m_1429782c0@@QEAAIXZ": "?AddUninitialized@?$BSTArray@PEBVNiBound@@VBSTArrayHeapAllocator@@@@AEAAIXZ",
+"?AppendVirtual@BSCullingProcess@f4m_142977c50@@UEAAXAEAVBSGeometry@2@@Z": "?AppendVirtual@BSCullingProcess@@UEAAXAEAVBSGeometry@@@Z",
+"?AppendVirtual@BSGeometryListCullingProcess@f4m_142977c50@@UEAAXAEAVBSGeometry@2@@Z": "?AppendVirtual@BSGeometryListCullingProcess@@UEAAXAEAVBSGeometry@@@Z",
+"?BSCullingProcess_dtor@f4m_142977b10@@YAXPEAUObject@1@@Z": "??1BSCullingProcess@@UEAA@XZ",
+"?BSCullingProcess_ms_RTTI@f4m_142b51570@@3UTypeInfo@1@A": "?ms_RTTI@BSCullingProcess@@2VNiRTTI@@B",
+"?BSGeometryListCullingProcess_AppendNonAccum@GeometryListCullingView@f4m_142977df0@@QEAAXPEAVCulledObject@2@@Z": "?AppendNonAccum@BSGeometryListCullingProcess@@UEAAXAEAVNiAVObject@@@Z",
+"?BSGeometryListCullingProcess_ClearCollectedGeometry@f4m_142977e80@@YAXPEAUObject_142977e80@1@@Z": "?ClearCollectedGeometry@BSGeometryListCullingProcess@@QEAAXXZ",
+"?BSGeometryListCullingProcess_RegisterCollectedGeometry@f4m_142977ee0@@YAXPEAUGroupedItemList@1@PEAVGroupedItemVisitor@1@@Z": "?RegisterCollectedGeometry@BSGeometryListCullingProcess@@QEBAXPEAVNiAccumulator@@@Z",
+"?BSGeometryListCullingProcess_dtor@f4m_142977b10@@YAXPEAUObject@1@@Z": "??1BSGeometryListCullingProcess@@UEAA@XZ",
+"?BSGeometryListCullingProcess_ms_RTTI@f4m_142b51570@@3UTypeRegistration@1@A": "?ms_RTTI@BSGeometryListCullingProcess@@2VNiRTTI@@B",
+"?BSTArrayBase_dtor@f4m_142977b10@@YAXPEAX@Z": "??1BSTArrayBase@@IEAA@XZ",
+"?BSTArrayHeapAllocator_dtor@f4m_142977b10@@YAXPEAX@Z": "??1BSTArrayHeapAllocator@@IEAA@XZ",
+"?BSTArray_Add@f4m_1429780b0@@YAIPEAVPointerArray@1@PEAX@Z": "??$Add@PEAVBSGeometry@@@?$BSTArray@PEAVNiAVObject@@VBSTArrayHeapAllocator@@@@QEAAIPEAVBSGeometry@@@Z",
+"?BSTArray_Add_2@f4m_1429781a0@@YAIPEAUKeywordPointerArray@1@AEBQEAUKeyword@1@@Z": "?Add@?$BSTArray@PEAVNiAVObject@@VBSTArrayHeapAllocator@@@@QEAAI$$QEAPEAVNiAVObject@@@Z",
+"?BSTArray_Add_3@f4m_142978260@@YAIPEAUFUN_142978260_Array@1@PEBE@Z": "?Add@?$BSTArray@_NVBSTArrayHeapAllocator@@@@QEAAIAEB_N@Z",
+"?CullCollectedGeometry@BSGeometryListCullingProcess@f4m_142977fb0@@QEBAXPEAUBSCullingProcess@2@@Z": "?CullCollectedGeometry@BSGeometryListCullingProcess@@QEBAXPEAVBSCullingProcess@@@Z",
+"?DAT_143097f98@f4m_142977b10@@3PAPEAXA": "??_7BSGeometryListCullingProcess@@6B@",
+"?NiRTTI_ctor@f4m_142b51570@@YAXPEAUTypeRegistration@1@PEBDPEAUTypeInfo@1@@Z": "??0NiRTTI@@QEAA@PEBDPEBV0@@Z",
+"?ResetCollectedGeometryArray@BSGeometryListCullingProcess@f4m_142978040@@QEAAXXZ": "?ResetCollectedGeometryArray@BSGeometryListCullingProcess@@QEAAXXZ",
+"?init_ms_RTTI@f4m_142b51570@@YAXXZ": "`dynamic initializer for 'BSGeometryListCullingProcess::ms_RTTI''",
+"BSTArrayHeapAllocator_Allocate": "?Allocate@BSTArrayHeapAllocator@@QEAA_NII@Z",
+"BSTArrayHeapAllocator_Reallocate": "?Reallocate@BSTArrayHeapAllocator@@QEAA_NIIIII@Z"
+}
+}

@@ -1,0 +1,10 @@
+{
+"1": {
+"??0hkbClosestLocalFrameCollector@f4m_14198bc80@@QEAA@PEBD@Z": "??0hkbClosestLocalFrameCollector@@QEAA@PEBD@Z",
+"??1hkbClosestLocalFrameCollector@f4m_14198bc80@@UEAA@XZ": "??1hkbClosestLocalFrameCollector@@UEAA@XZ",
+"??_7hkBaseObject@f4m_14198beb0@@6B@": "??_7hkBaseObject@@6B@",
+"?getHandleOnSkeleton@hkbHandleUtils@f4m_14198bc80@@SA_NAEBVhkbContext@2@PEBDAEAVhkbHandle@2@@Z": "?getHandleOnSkeleton@hkbHandleUtils@@SA_NAEBVhkbContext@@PEBDAEAVhkbHandle@@@Z",
+"?hkbClosestLocalFrameCollector_dtor@hkbClosestLocalFrameCollector@f4m_14198beb0@@QEAAXXZ": "??1hkbClosestLocalFrameCollector@@UEAA@XZ",
+"?setCharacterAndBone@hkbClosestLocalFrameCollector@f4m_14198bc80@@QEAAXPEAVhkbCharacter@2@F@Z": "?setCharacterAndBone@hkbClosestLocalFrameCollector@@QEAAXPEAVhkbCharacter@@F@Z"
+}
+}

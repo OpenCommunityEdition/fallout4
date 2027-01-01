@@ -1,0 +1,37 @@
+{
+"1": {
+"?BSCRC32_GenerateCRC@f4m_1414b00b0@@YAPEAXPEAX000I@Z": "?GenerateCRC@BSCRC32@@YAIAEAIPEIBD_KW4ForceCaseMode@1@I@Z",
+"?BSCRC32_GenerateCRC_2@f4m_1414b00b0@@YAPEAXPEAX000@Z": "?GenerateCRC@BSCRC32@@YAIAEAIPEIBD_KW4ForceCaseMode@1@@Z",
+"?BSStaticStringT_ctor@f4m_1414b0050@@YAPEAUObject@1@PEAU21@_K@Z": "??0?$BSStaticStringT@$0EAA@@@QEAA@PEBD@Z",
+"?BSStringT_Set@f4m_1414b0050@@YAXPEAUObject@1@_KI@Z": "?Set@?$BSStringT@D$0EAA@VFixedLengthMemoryManagementPol@@@@QEAA_NPEBD_K@Z",
+"?BSStringT_Set@f4m_1414b0080@@YAXPEAUObject@1@_KI@Z": "?Set@?$BSStringT@D$0EAA@VFixedLengthMemoryManagementPol@@@@QEAA_NPEBD_K@Z",
+"?BSStringT_ctor@f4m_1414b0080@@YAPEAUObject@1@PEAU21@_K@Z": "??0?$BSStringT@D$0EAA@VFixedLengthMemoryManagementPol@@@@QEAA@PEBD@Z",
+"?BSSubBehaviorUtils_DoesBehaviorWrap@f4m_1414b0030@@YA_NPEAX@Z": "?DoesBehaviorWrap@BSSubBehaviorUtils@@YA_NPEBD@Z",
+"?BSSubBehaviorUtils_IDValidForSubGraphData@f4m_1414b0010@@YA_NPEBUPair_1414b0010@1@@Z": "?IDValidForSubGraphData@BSSubBehaviorUtils@@YA_NAEBUSubgraphIdentifier@@@Z",
+"?BSstristr@f4m_1414b0030@@YAPEAXPEAXPEBD@Z": "?BSstristr@@YAPEBDPEBD0@Z",
+"?EmptyIdentifierSC_f@f4m_142adfc10@@3PAEA": "EmptyIdentifierSC",
+"?SubgraphDataUtils_init_EmptyIdentifierSC@f4m_142adfc10@@YAXXZ": "SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''",
+"?SubgraphIdentifier_ctor@f4m_142adfc10@@YAXPEAXH@Z": "??0SubgraphIdentifier@@QEAA@_K@Z"
+},
+"2": {
+"??0BSFixedString@f4m_1414afc10@@QEAA@PEBD@Z": "??0BSFixedString@@QEAA@PEBD@Z",
+"??0BSFixedString@f4m_1414afeb0@@QEAA@XZ": "??0BSFixedString@@QEAA@XZ",
+"??0SubgraphIdentifier@f4m_1414afeb0@@QEAA@_K@Z": "??0SubgraphIdentifier@@QEAA@_K@Z",
+"??1BSFixedString@f4m_1414afc10@@QEAA@XZ": "??1BSFixedString@@QEAA@XZ",
+"??1BSFixedString@f4m_1414afeb0@@QEAA@XZ": "??1BSFixedString@@QEAA@XZ",
+"??4BSFixedString@f4m_1414afc10@@QEAAAEAV01@$$QEAV01@@Z": "??4BSFixedString@@QEAAAEAV0@$$QEAV0@@Z",
+"??Y?$BSStringT@D$0EAA@VFixedLengthMemoryManagementPol@f4m_1414afc10@@@f4m_1414afc10@@QEAAAEAV01@PEBD@Z": "??Y?$BSStringT@D$0EAA@VFixedLengthMemoryManagementPol@@@@QEAAAEAV0@PEBD@Z",
+"?BSSubBehaviorUtils_CreateID@QuerySource@f4m_1414afe30@@QEAA_NPEAUQueryContext@2@PEAX@Z": "?CreateID@BSSubBehaviorUtils@@YA_NPEBDAEBV?$BSTObjectArena@VBSFixedString@@UBSTObjectArenaScrapAlloc@@$0CA@@@AEAUSubgraphIdentifier@@@Z",
+"?BSSubBehaviorUtils_CreateID_2@QuerySource@f4m_1414afe30@@QEAA_NPEAX@Z": "?CreateID@BSSubBehaviorUtils@@YA_NPEBDAEAUSubgraphIdentifier@@@Z",
+"?BSTObjectArenaScrapAllocBase_ctor@ScrapBuffer@f4m_1414afe30@@QEAAXXZ": "??0BSTObjectArenaScrapAllocBase@@QEAA@XZ",
+"?BSTObjectArena_dtor@QueryContext@f4m_1414afe30@@QEAAXXZ": "??1?$BSTObjectArena@VBSFixedString@@UBSTObjectArenaScrapAlloc@@$0CA@@@QEAA@XZ",
+"?CreateID@BSSubBehaviorUtils@f4m_1414afeb0@@YA_NPEBDAEBV?$BSTObjectArena@VBSFixedString@f4m_1414afeb0@@UBSTObjectArenaScrapAlloc@2@$0CA@@2@AEAUSubgraphIdentifier@2@@Z": "?CreateID@BSSubBehaviorUtils@@YA_NPEBDAEBV?$BSTObjectArena@VBSFixedString@@UBSTObjectArenaScrapAlloc@@$0CA@@@AEAUSubgraphIdentifier@@@Z",
+"?GenerateCRC@BSCRC32@f4m_1414afeb0@@YAIAEAIPEIBD_KW4ForceCaseMode@12@I@Z": "?GenerateCRC@BSCRC32@@YAIAEAIPEIBD_KW4ForceCaseMode@1@I@Z",
+"?JoinAnimationPaths@BSSubBehaviorUtils@f4m_1414afc10@@YA_NAEBV?$BSTObjectArena@VBSFixedString@f4m_1414afc10@@UBSTObjectArenaScrapAlloc@2@$0CA@@2@AEAVBSFixedString@2@@Z": "?JoinAnimationPaths@BSSubBehaviorUtils@@YA_NAEBV?$BSTObjectArena@VBSFixedString@@UBSTObjectArenaScrapAlloc@@$0CA@@@AEAVBSFixedString@@@Z",
+"?JoinAnimationPaths@BSSubBehaviorUtils@f4m_1414afeb0@@YA_NAEBV?$BSTObjectArena@VBSFixedString@f4m_1414afeb0@@UBSTObjectArenaScrapAlloc@2@$0CA@@2@AEAVBSFixedString@2@@Z": "?JoinAnimationPaths@BSSubBehaviorUtils@@YA_NAEBV?$BSTObjectArena@VBSFixedString@@UBSTObjectArenaScrapAlloc@@$0CA@@@AEAVBSFixedString@@@Z",
+"?QString@BSFixedString@f4m_1414afc10@@QEBAPEBDXZ": "?QString@BSFixedString@@QEBAPEBDXZ",
+"?QString@BSFixedString@f4m_1414afeb0@@QEBAPEBDXZ": "?QString@BSFixedString@@QEBAPEBDXZ",
+"?Set@?$BSStringT@D$0BAE@VFixedLengthMemoryManagementPol@f4m_1414afeb0@@@f4m_1414afeb0@@QEAA_NPEBD_K@Z": "?Set@?$BSStringT@D$0BAE@VFixedLengthMemoryManagementPol@@@@QEAA_NPEBD_K@Z",
+"?Set@?$BSStringT@D$0EAA@VFixedLengthMemoryManagementPol@f4m_1414afc10@@@f4m_1414afc10@@QEAA_NPEBD_K@Z": "?Set@?$BSStringT@D$0EAA@VFixedLengthMemoryManagementPol@@@@QEAA_NPEBD_K@Z"
+}
+}

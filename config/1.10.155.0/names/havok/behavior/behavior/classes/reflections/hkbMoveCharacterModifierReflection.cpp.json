@@ -1,0 +1,25 @@
+{
+"1": {
+"??0hkbMoveCharacterModifier@f4m_141de5aa0@@QEAA@VhkFinishLoadedObjectFlag@1@@Z": "??0hkbMoveCharacterModifier@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
+"?cleanupLoadedObjecthkbMoveCharacterModifier_f@f4m_141de5a90@@YAXPEAUObject@1@@Z": "cleanupLoadedObjecthkbMoveCharacterModifier",
+"?finishLoadedObjecthkbMoveCharacterModifier_f@f4m_141de5a70@@YAXPEAX@Z": "finishLoadedObjecthkbMoveCharacterModifier",
+"?getVtablehkbMoveCharacterModifier@f4m_141de5aa0@@YAPEAXXZ": "getVtablehkbMoveCharacterModifier",
+"?hkClass_ctor@f4m_142afe150@@YAXPEAXPEBD0I_JH2H0I02HH@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
+"?hkbModifierClass@f4m_142afe150@@3PAEA": "?hkbModifierClass@@3VhkClass@@B",
+"?hkbMoveCharacterModifierClass_f@f4m_142afe150@@3PAEA": "?hkbMoveCharacterModifierClass@@3VhkClass@@B",
+"?hkbMoveCharacterModifier_Default@f4m_142afe150@@3PAEA": "hkbMoveCharacterModifier_Default",
+"?hkbMoveCharacterModifier_Members@f4m_142afe150@@3PAEA": "?Members@hkbMoveCharacterModifier@@2QBUhkInternalClassMember@@B",
+"?hkbMoveCharacterModifier_ctor@f4m_141de5a70@@YAXPEAX@Z": "??0hkbMoveCharacterModifier@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
+"?init_hkbMoveCharacterModifierClass@f4m_142afe150@@YAXXZ": "`dynamic initializer for 'hkbMoveCharacterModifierClass''",
+"?init_hkbMoveCharacterModifierTypeInfo@f4m_142afe1c0@@YAXXZ": "`dynamic initializer for 'hkbMoveCharacterModifierTypeInfo''",
+"DAT_1465685f8": "?hkbMoveCharacterModifierTypeInfo@@3VhkTypeInfo@@B+0x8",
+"DAT_146568600": "?hkbMoveCharacterModifierTypeInfo@@3VhkTypeInfo@@B+0x10",
+"DAT_146568608": "?hkbMoveCharacterModifierTypeInfo@@3VhkTypeInfo@@B+0x18",
+"DAT_146568610": "?hkbMoveCharacterModifierTypeInfo@@3VhkTypeInfo@@B+0x20",
+"DAT_146568618": "?hkbMoveCharacterModifierTypeInfo@@3VhkTypeInfo@@B+0x28",
+"cleanupLoadedObjecthkbMoveCharacterModifier_2": "cleanupLoadedObjecthkbMoveCharacterModifier",
+"finishLoadedObjecthkbMoveCharacterModifier_2": "finishLoadedObjecthkbMoveCharacterModifier",
+"getVtablehkbMoveCharacterModifier_f": "getVtablehkbMoveCharacterModifier",
+"hkbMoveCharacterModifierTypeInfo_f": "?hkbMoveCharacterModifierTypeInfo@@3VhkTypeInfo@@B"
+}
+}

@@ -1,0 +1,33 @@
+{
+"1": {
+"??0LuaOptions@hkbLuaBase@f4m_141fd3c70@@QEAA@PEBVhkbContext@@@Z": "??0LuaOptions@hkbLuaBase@@QEAA@PEBVhkbContext@@@Z",
+"?DAT_142c630d0@f4m_141fd3b10@@3QBDB": "??_C@_02DNLMNFDE@Et?$AA@",
+"?DAT_142c630d0@f4m_141fd3c70@@3QBDB": "??_C@_02DNLMNFDE@Et?$AA@",
+"?DAT_142c630d0@f4m_141fd3ec0@@3QBDB": "??_C@_02DNLMNFDE@Et?$AA@",
+"?DAT_142c630d0@f4m_141fd41d0@@3QBDB": "??_C@_02DNLMNFDE@Et?$AA@",
+"?DAT_142e3d85c@f4m_141fd3b10@@3QBDB": "??_C@_02DACLFAOC@Ot?$AA@",
+"?DAT_142e3d85c@f4m_141fd3c70@@3QBDB": "??_C@_02DACLFAOC@Ot?$AA@",
+"?DAT_142e3d85c@f4m_141fd3ec0@@3QBDB": "??_C@_02DACLFAOC@Ot?$AA@",
+"?DAT_142e3d85c@f4m_141fd41d0@@3QBDB": "??_C@_02DACLFAOC@Ot?$AA@",
+"?activate@hkbScriptGenerator@f4m_141fd3b10@@UEAAXAEBVhkbContext@@@Z": "?activate@hkbScriptGenerator@@UEAAXAEBVhkbContext@@@Z",
+"?callLua_f@f4m_141fd3c70@@YAHPEBDAEBVhkStringPtr@@HAEBVhkbContext@@PEAVhkbGeneratorOutput@1@PEBVhkbEvent@1@M@Z": "callLua",
+"?callLua_f@f4m_141fd3ec0@@YAHPEBDAEBVhkStringPtr@@HAEBVhkbContext@@PEAVhkbGeneratorOutput@1@PEBVhkbEvent@1@M@Z": "callLua",
+"?callLua_f@f4m_141fd4030@@YAHPEBDAEB_KHAEBVhkbContext@1@PEBVhkbGeneratorOutput@1@PEBVhkbEvent@1@M@Z": "callLua",
+"?callLua_f@f4m_141fd41d0@@YAHPEBDAEBVhkStringPtr@@HAEBVhkbContext@1@PEAVhkbGeneratorOutput@1@PEBVhkbEvent@1@M@Z": "callLua",
+"?callLua_f@f4m_141fd4340@@YAIPEAXPEA_KI0_K2M@Z": "callLua",
+"?copyGeneratorOutput@hkbGeneratorOutputUtils@f4m_141fd4030@@SAXAEBVhkbGeneratorOutput@2@AEAV32@@Z": "?copyGeneratorOutput@hkbGeneratorOutputUtils@@SAXAEBVhkbGeneratorOutput@@AEAV2@@Z",
+"?deactivate@hkbScriptGenerator@f4m_141fd3c70@@UEAAXAEBVhkbContext@@@Z": "?deactivate@hkbScriptGenerator@@UEAAXAEBVhkbContext@@@Z",
+"?generate@hkbScriptGenerator@f4m_141fd4030@@UEBAXAEBVhkbContext@2@PEAPEBVhkbGeneratorOutput@2@AEAV42@M@Z": "?generate@hkbScriptGenerator@@UEBAXAEBVhkbContext@@PEAPEBVhkbGeneratorOutput@@AEAV3@M@Z",
+"?handleEvent@hkbScriptGenerator@f4m_141fd3ec0@@UEAAXAEBVhkbContext@@VhkbEvent@2@@Z": "?handleEvent@hkbScriptGenerator@@UEAAXAEBVhkbContext@@VhkbEvent@@@Z",
+"?hkMonitorStream_m_instance@f4m_141fd3b10@@3KA": "?hkMonitorStream__m_instance@@3V?$hkThreadLocalData@PEAVhkMonitorStream@@@@A",
+"?hkMonitorStream_m_instance@f4m_141fd3c70@@3V?$hkThreadLocalData@PEAVhkMonitorStream@f4m_141fd3c70@@@@A": "?hkMonitorStream__m_instance@@3V?$hkThreadLocalData@PEAVhkMonitorStream@@@@A",
+"?hkMonitorStream_m_instance@f4m_141fd3ec0@@3V?$hkThreadLocalData@PEAVhkMonitorStream@f4m_141fd3ec0@@@@A": "?hkMonitorStream__m_instance@@3V?$hkThreadLocalData@PEAVhkMonitorStream@@@@A",
+"?hkMonitorStream_m_instance@f4m_141fd4030@@3V?$hkThreadLocalData@PEAVhkMonitorStream@f4m_141fd4030@@@@A": "?hkMonitorStream__m_instance@@3V?$hkThreadLocalData@PEAVhkMonitorStream@@@@A",
+"?hkMonitorStream_m_instance@f4m_141fd41d0@@3V?$hkThreadLocalData@PEAVhkMonitorStream@f4m_141fd41d0@@@@A": "?hkMonitorStream__m_instance@@3V?$hkThreadLocalData@PEAVhkMonitorStream@@@@A",
+"?preUpdate@hkbScriptGenerator@f4m_141fd41d0@@UEAAXAEBVhkbContext@2@M@Z": "?preUpdate@hkbScriptGenerator@@UEAAXAEBVhkbContext@@M@Z",
+"?unloadScript@hkbLuaBase@f4m_141fd3c70@@SAHPEBVLuaOptions@12@@Z": "?unloadScript@hkbLuaBase@@SAHPEBVLuaOptions@1@@Z",
+"callLua_f": "callLua",
+"hkbLuaBase_LuaOptions_ctor": "??0LuaOptions@hkbLuaBase@@QEAA@PEBVhkbContext@@@Z",
+"hkbLuaBase_callLua": "?callLua@hkbLuaBase@@SAHPEBVLuaOptions@1@_NPEA_N@Z"
+}
+}

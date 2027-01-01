@@ -1,0 +1,10 @@
+{
+"1": {
+"?acquireReadAccess@hknpThreadSafetyCheck@f4m_1418ecda0@@QEAAXXZ": "?acquireReadAccess@hknpThreadSafetyCheck@@QEAAXXZ",
+"?allocateAndAccessNewBlock@Writer@hkBlockStreamBase@f4m_1418ecf80@@IEAAPEAXXZ": "?allocateAndAccessNewBlock@Writer@hkBlockStreamBase@@IEAAPEAXXZ",
+"?construct@hknpCollisionShapeKeyArrayCache@f4m_1418ecf80@@SAPEAU12@PEBIHPEAVhknpCollisionCacheWriter@2@@Z": "?construct@hknpCollisionShapeKeyArrayCache@@SAPEAU1@PEBIHPEAVhknpCollisionCacheWriter@@@Z",
+"?destructAndKillJacobian@hknpCollisionCache@f4m_1418ecda0@@QEAAXAEBVhknpSimulationThreadContext@2@PEAVhknpCollisionCacheStream@2@1UhknpBodyId@2@2W4Enum@hknpCollisionCacheDestructReason@2@@Z": "?destructAndKillJacobian@hknpCollisionCache@@QEAAXAEBVhknpSimulationThreadContext@@PEAVhknpCollisionCacheStream@@1UhknpBodyId@@2W4Enum@hknpCollisionCacheDestructReason@@@Z",
+"?initSt@hknpModifierSharedData@f4m_1418ecda0@@QEAAXPEAVhknpWorld@2@@Z": "?initSt@hknpModifierSharedData@@QEAAXPEAVhknpWorld@@@Z",
+"?releaseReadAccess@hknpThreadSafetyCheck@f4m_1418ecda0@@QEAAXXZ": "?releaseReadAccess@hknpThreadSafetyCheck@@QEAAXXZ"
+}
+}

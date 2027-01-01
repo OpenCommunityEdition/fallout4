@@ -1,0 +1,24 @@
+{
+"1": {
+"??0hkbClientCharacterState@f4m_141dede10@@QEAA@VhkFinishLoadedObjectFlag@1@@Z": "??0hkbClientCharacterState@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
+"?DAT_14656c2c8@f4m_142b03db0@@3PEBDEB": "?hkbClientCharacterStateTypeInfo@@3VhkTypeInfo@@B+0x8",
+"?DAT_14656c2d0@f4m_142b03db0@@3PEAXEA": "?hkbClientCharacterStateTypeInfo@@3VhkTypeInfo@@B+0x10",
+"?DAT_14656c2d8@f4m_142b03db0@@3PEAXEA": "?hkbClientCharacterStateTypeInfo@@3VhkTypeInfo@@B+0x18",
+"?DAT_14656c2e0@f4m_142b03db0@@3PEAXEA": "?hkbClientCharacterStateTypeInfo@@3VhkTypeInfo@@B+0x20",
+"?DAT_14656c2e8@f4m_142b03db0@@3_KA": "?hkbClientCharacterStateTypeInfo@@3VhkTypeInfo@@B+0x28",
+"?cleanupLoadedObjecthkbClientCharacterState_f@f4m_141dede00@@YAXPEAUObject@1@@Z": "cleanupLoadedObjecthkbClientCharacterState",
+"?cleanupLoadedObjecthkbClientCharacterState_f@f4m_142b03db0@@YAXPEAX@Z": "cleanupLoadedObjecthkbClientCharacterState",
+"?finishLoadedObjecthkbClientCharacterState_f@f4m_141dedde0@@YAXPEAX@Z": "finishLoadedObjecthkbClientCharacterState",
+"?finishLoadedObjecthkbClientCharacterState_f@f4m_142b03db0@@YAXPEAX@Z": "finishLoadedObjecthkbClientCharacterState",
+"?getVtablehkbClientCharacterState@f4m_141dede10@@YAPEAXXZ": "getVtablehkbClientCharacterState",
+"?getVtablehkbClientCharacterState_f@f4m_142b03db0@@YAPEAXXZ": "getVtablehkbClientCharacterState",
+"?hkClass_ctor@f4m_142b03d40@@YAXPEAXPEBD0I_JH2H0I22HI@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
+"?hkReferencedObjectClass_f@f4m_142b03d40@@3PAEA": "?hkReferencedObjectClass@@3VhkClass@@B",
+"?hkbClientCharacterStateClass_Members@f4m_142b03d40@@3PAEA": "hkbClientCharacterStateClass_Members",
+"?hkbClientCharacterStateClass_f@f4m_142b03d40@@3PAEA": "?hkbClientCharacterStateClass@@3VhkClass@@B",
+"?hkbClientCharacterStateTypeInfo_f@f4m_142b03db0@@3PEBDEB": "?hkbClientCharacterStateTypeInfo@@3VhkTypeInfo@@B",
+"?hkbClientCharacterState_ctor@f4m_141dedde0@@YAXPEAX@Z": "??0hkbClientCharacterState@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
+"?init_hkbClientCharacterStateClass@f4m_142b03d40@@YAXXZ": "`dynamic initializer for 'hkbClientCharacterStateClass''",
+"?init_hkbClientCharacterStateTypeInfo@f4m_142b03db0@@YAXXZ": "`dynamic initializer for 'hkbClientCharacterStateTypeInfo''"
+}
+}

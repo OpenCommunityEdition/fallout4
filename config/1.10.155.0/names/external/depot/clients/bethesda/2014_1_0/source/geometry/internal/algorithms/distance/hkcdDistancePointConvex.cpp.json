@@ -1,0 +1,26 @@
+{
+"1": {
+"?DAT_143828470@f4m_1418904c0@@3T__m128@@B": "?g_vectorfConstants@@3QBT__m128@@B+0x20",
+"?_hkcdPointConvex@hkcdDistancePointConvex@f4m_14188ed70@@CA_NAEBVhkVector4f@@PEIBV3@HAEBVhkSimdFloat32@@HAEAV3@3AEAV4@AEAH@Z": "?_hkcdPointConvex@hkcdDistancePointConvex@@CA_NAEBVhkVector4f@@PEIBV2@HAEBVhkSimdFloat32@@HAEAV2@3AEAV3@AEAH@Z",
+"?g_eps_addPlane_f@f4m_142ae1fd0@@3T__m128@@A": "g_eps_addPlane",
+"?init_g_eps_addPlane@f4m_142ae1fd0@@YAXXZ": "`dynamic initializer for 'g_eps_addPlane''",
+"?projectPointOntoThreePlanes@f4m_1418904c0@@YAXAEBUhkVector4f@1@000AEAU21@PEIAU21@@Z": "?projectPointOntoThreePlanes@@YAXAEBVhkVector4f@@000AEAV1@PEIAV1@@Z",
+"?setInverse@hkMatrix3f@f4m_1418904c0@@QEAAXAEBV12@@Z": "?setInverse@hkMatrix3f@@QEAAXAEBV1@@Z",
+"__ImageBase": "_sub_140000000",
+"g_eps_addPlane_f": "g_eps_addPlane",
+"hkVector4fComparison_maskToComparison_3": "hkVector4fComparison_maskToComparison"
+},
+"2": {
+"?dualGJK_init@f4m_14188f920@@YAXAEBVhkVector4f@@PEIBV2@HPEIAV2@AEAHAEAV2@4@Z": "?dualGJK_init@@YAXAEBVhkVector4f@@PEIBV1@HPEIAV1@AEAHAEAV1@4@Z",
+"?dualGJK_iteration@f4m_14188fb10@@YA_NAEBVhkVector4f@@PEIBV2@HPEIAV2@AEAHAEAV2@4@Z": "?dualGJK_iteration@@YA_NAEBVhkVector4f@@PEIBV1@HPEIAV1@AEAHAEAV1@4@Z",
+"?findFurthestPlaneAndDistance@f4m_1418902e0@@YAXAEBVhkVector4f@@PEIBV2@HAEAV2@AEAVhkSimdFloat32@@@Z": "?findFurthestPlaneAndDistance@@YAXAEBVhkVector4f@@PEIBV1@HAEAV1@AEAVhkSimdFloat32@@@Z",
+"?g_eps_addPlane_f@f4m_14188fb10@@3VhkSimdFloat32@@A": "g_eps_addPlane",
+"?g_zeroMax_f@f4m_14188fb10@@3VhkVector4f@@A": "g_zeroMax",
+"__ImageBase": "_sub_140000000",
+"g_zeroMax_f": "g_zeroMax",
+"hkVector4fComparison_maskToComparison_f": "hkVector4fComparison_maskToComparison"
+},
+"3": {
+"?projectPointOntoTwoPlanes@f4m_1418905d0@@YAXAEBVhkVector4f@@00AEAV2@PEIAV2@@Z": "?projectPointOntoTwoPlanes@@YAXAEBVhkVector4f@@00AEAV1@PEIAV1@@Z"
+}
+}

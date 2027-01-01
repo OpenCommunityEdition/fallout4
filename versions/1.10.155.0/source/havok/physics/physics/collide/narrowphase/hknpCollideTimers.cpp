@@ -1,0 +1,691 @@
+#include "f4_common.h"
+#include <windows.h>
+#include <intrin.h>
+#include "hkPlanarPrelude.h"
+#include "havok_base.h"
+#include <xmmintrin.h>
+
+// @f4 0x1419d1860
+// hknpCvxCvxDetectorTimers::exportTimers   hknpcollidetimers.cpp:68
+namespace f4m_1419d1870 {
+extern const char DAT_142defca8[];
+
+struct hkMonitorStream {
+    char* m_start;
+    char* m_end;
+    char* m_capacity;
+    char* m_capacityMinus16;
+    struct Command {
+        const char* m_commandAndMonitor;
+    };
+    struct TimerCommand {
+        const char* m_commandAndMonitor;
+        unsigned __int64 m_time0;
+        unsigned __int64 m_time1;
+    };
+    struct AddValueCommand {
+        const char* m_commandAndMonitor;
+        float m_value;
+    };
+    bool memoryAvailable() { return m_end < m_capacityMinus16; }
+    __forceinline void command(const char* name, char* cap)
+    {
+        if (m_end < cap) {
+            Command* h = reinterpret_cast<Command*>(m_end);
+            h->m_commandAndMonitor = name;
+            m_end = reinterpret_cast<char*>(h + 1);
+        }
+    }
+    __forceinline void addValue(const char* name, const unsigned& value, char* cap)
+    {
+        if (m_end < cap) {
+            AddValueCommand* h = reinterpret_cast<AddValueCommand*>(m_end);
+            h->m_commandAndMonitor = name;
+            float v = (float)value;
+            m_end = reinterpret_cast<char*>(h + 1);
+            h->m_value = v;
+        }
+    }
+    __forceinline void timerEnd(const TimerCommand& t, char* cap)
+    {
+        if (m_end < cap) {
+            TimerCommand* h = reinterpret_cast<TimerCommand*>(m_end);
+            *h = t;
+            h->m_commandAndMonitor = DAT_142defca8;
+            m_end = reinterpret_cast<char*>(h + 1);
+        }
+    }
+    __forceinline void timerEndTimes(const TimerCommand& t, char* cap)
+    {
+        if (m_end < cap) {
+            TimerCommand* h = reinterpret_cast<TimerCommand*>(m_end);
+            unsigned __int64* p = reinterpret_cast<unsigned __int64*>(m_end);
+            p[1] = t.m_time0;
+            p[2] = t.m_time1;
+            h->m_commandAndMonitor = DAT_142defca8;
+            m_end = reinterpret_cast<char*>(h + 1);
+        }
+    }
+};
+
+struct hknpCvxCvxDetectorTimers {
+    typedef hkMonitorStream::TimerCommand TimerCommand;
+    TimerCommand m_cvx;
+    TimerCommand m_checkContactCache;
+    unsigned m_maxRotationExceeded;
+    unsigned m_maxPositionExceeded;
+    TimerCommand m_reuseContactCache;
+    unsigned m_numCachesReused;
+    unsigned m_pad;
+    TimerCommand m_cvxReuse;
+    TimerCommand m_gsk;
+    unsigned m_rerunGsk;
+    unsigned m_skipped;
+    TimerCommand m_buildJac;
+
+    void exportTimers(hkMonitorStream& stream);
+};
+
+// src: reasoned name, from the timer strings and the class layout
+void hknpCvxCvxDetectorTimers::exportTimers(hkMonitorStream& stream)
+{
+    char* end = stream.m_end;
+    char* cap = stream.m_capacityMinus16;
+    if (end < cap) {
+        hkMonitorStream::Command* h = reinterpret_cast<hkMonitorStream::Command*>(end);
+        h->m_commandAndMonitor = "YtCvxCvx";
+        stream.m_end = reinterpret_cast<char*>(h + 1);
+    }
+
+    stream.command("YtcheckContactCache", cap);
+    if (m_maxRotationExceeded)
+        stream.addValue("MimaxRotationExceeded", m_maxRotationExceeded, cap);
+    if (m_maxPositionExceeded)
+        stream.addValue("MimaxPositionExceeded", m_maxPositionExceeded, cap);
+    stream.timerEnd(m_checkContactCache, cap);
+    if ((unsigned)m_reuseContactCache.m_time1) {
+        stream.command("YtreuseContactCache", cap);
+        if (m_numCachesReused)
+            stream.addValue("MicompositeNumCachesReused", m_numCachesReused, cap);
+        stream.timerEnd(m_reuseContactCache, cap);
+    }
+    stream.command("YtCvxCvx", cap);
+    stream.command("YtGsk", cap);
+    if (m_rerunGsk)
+        stream.addValue("MirerunGskBecauseOfNormal", m_rerunGsk, cap);
+    if (m_skipped)
+        stream.addValue("MiskippedSinceNoPredictedHit", m_skipped, cap);
+    stream.timerEnd(m_gsk, cap);
+    stream.timerEnd(m_cvxReuse, cap);
+    if ((unsigned)m_buildJac.m_time1) {
+        stream.command("YtbuildJac", cap);
+        stream.timerEndTimes(m_buildJac, cap);
+    }
+    stream.timerEndTimes(m_cvx, cap);
+}
+}   // namespace f4m_1419d1870
+
+// @f4 0x1419d1b30
+// hknpSdfDetectorTimers::exportTimers   hknpcollidetimers.cpp:78
+namespace f4m_1419d1b40 {
+// src: PC_PDB_2019 0x1419d1b40 (declaration types; members are read and written at byte offsets)
+
+extern uint8_t DAT_142defca8[];
+extern uint8_t DAT_142defd30[];
+extern uint8_t DAT_142defd3c[];
+
+void hknpSdfDetectorTimers_exportTimers(uint8_t* self, uint8_t* a1)
+{
+    uint64_t v0;
+    uint64_t v1;
+    uint64_t v2;
+    uint64_t v3;
+    uint64_t v4;
+    uint64_t t0;
+    uint64_t t1;
+    uint64_t t2;
+    uint64_t t3;
+    uint64_t t4;
+    t0 = *(uint64_t*)(a1 + 0x8);
+    t1 = *(uint64_t*)(a1 + 0x18);
+    if ((t0 < t1)) {
+        *(uint64_t*)((uint8_t*)(uint8_t*)(t0 + (uint64_t)8) - 0x8) = (uint64_t)DAT_142defd3c;
+        *(uint64_t*)(a1 + 0x8) = (t0 + (uint64_t)8);
+        v0 = (t0 + (uint64_t)8);
+    } else {
+        v0 = t0;
+    }
+    if ((*(uint32_t*)(self + 0x28) != 0)) {
+        t2 = *(uint64_t*)(a1 + 0x8);
+        if ((t2 < t1)) {
+            *(uint64_t*)((uint8_t*)(uint8_t*)(t2 + (uint64_t)8) - 0x8) = (uint64_t)DAT_142defd30;
+            *(uint64_t*)(a1 + 0x8) = (t2 + (uint64_t)8);
+            v1 = (t2 + (uint64_t)8);
+        } else {
+            v1 = t2;
+        }
+        t3 = *(uint64_t*)(a1 + 0x8);
+        if ((t3 < t1)) {
+            *(uint64_t*)((uint8_t*)(uint8_t*)t3 + 0x8) = *(uint64_t*)(self + 0x20);
+            *(uint64_t*)((uint8_t*)(uint8_t*)t3 + 0x10) = *(uint64_t*)(self + 0x28);
+            ((uint64_t*)((uint8_t*)(uint8_t*)t3))[0] = (uint64_t)DAT_142defca8;
+            *(uint64_t*)(a1 + 0x8) = (t3 + (uint64_t)0x18);
+            v2 = (t3 + (uint64_t)0x18);
+        } else {
+            v2 = v1;
+        }
+        v3 = v2;
+    } else {
+        v3 = v0;
+    }
+    t4 = *(uint64_t*)(a1 + 0x8);
+    if ((t4 < t1)) {
+        *(uint64_t*)((uint8_t*)(uint8_t*)t4 + 0x8) = *(uint64_t*)(self + 0x8);
+        *(uint64_t*)((uint8_t*)(uint8_t*)t4 + 0x10) = *(uint64_t*)(self + 0x10);
+        ((uint64_t*)((uint8_t*)(uint8_t*)t4))[0] = (uint64_t)DAT_142defca8;
+        *(uint64_t*)(a1 + 0x8) = (t4 + (uint64_t)0x18);
+        v4 = (t4 + (uint64_t)0x18);
+    } else {
+        v4 = v3;
+    }
+}
+}   // namespace f4m_1419d1b40
+
+// @f4 0x1419d1bd0
+// hknpCvxCompositeKeysTimers::exportTimers   hknpcollidetimers.cpp:87
+namespace f4m_1419d1be0 {
+extern const char DAT_142defca8[];
+
+struct hkMonitorStream {
+    char* m_start;
+    char* m_end;
+    char* m_capacity;
+    char* m_capacityMinus16;
+    struct Command {
+        const char* m_commandAndMonitor;
+    };
+    struct TimerCommand {
+        const char* m_commandAndMonitor;
+        unsigned __int64 m_time0;
+        unsigned __int64 m_time1;
+    };
+    struct AddValueCommand {
+        const char* m_commandAndMonitor;
+        float m_value;
+    };
+    bool memoryAvailable() { return m_end < m_capacityMinus16; }
+    __forceinline void command(const char* name, char* cap)
+    {
+        if (m_end < cap) {
+            Command* h = reinterpret_cast<Command*>(m_end);
+            h->m_commandAndMonitor = name;
+            m_end = reinterpret_cast<char*>(h + 1);
+        }
+    }
+    __forceinline void addValue(const char* name, const unsigned& value, char* cap)
+    {
+        if (m_end < cap) {
+            AddValueCommand* h = reinterpret_cast<AddValueCommand*>(m_end);
+            h->m_commandAndMonitor = name;
+            float v = (float)value;
+            m_end = reinterpret_cast<char*>(h + 1);
+            h->m_value = v;
+        }
+    }
+    __forceinline void timerEnd(const TimerCommand& t, char* cap)
+    {
+        if (m_end < cap) {
+            TimerCommand* h = reinterpret_cast<TimerCommand*>(m_end);
+            *h = t;
+            h->m_commandAndMonitor = DAT_142defca8;
+            m_end = reinterpret_cast<char*>(h + 1);
+        }
+    }
+    __forceinline void timerEndTimes(const TimerCommand& t, char* cap)
+    {
+        if (m_end < cap) {
+            TimerCommand* h = reinterpret_cast<TimerCommand*>(m_end);
+            unsigned __int64* p = reinterpret_cast<unsigned __int64*>(m_end);
+            p[1] = t.m_time0;
+            p[2] = t.m_time1;
+            h->m_commandAndMonitor = DAT_142defca8;
+            m_end = reinterpret_cast<char*>(h + 1);
+        }
+    }
+};
+
+struct hknpCvxCompositeKeysTimers {
+    typedef hkMonitorStream::TimerCommand TimerCommand;
+    char m_pad0[0x20];
+    TimerCommand m_getData;
+    TimerCommand m_getLeafShapes;
+    TimerCommand m_createNewCache;
+    TimerCommand m_cvx;
+    TimerCommand m_gsk;
+    unsigned m_rerunGsk;
+    unsigned m_skipped;
+    TimerCommand m_vsPlane;
+    TimerCommand m_pad2;
+    TimerCommand m_weld;
+    TimerCommand m_modifiers;
+
+    void exportTimers(hkMonitorStream& stream);
+};
+
+// src: reasoned name, from the timer strings and the class layout
+void hknpCvxCompositeKeysTimers::exportTimers(hkMonitorStream& stream)
+{
+    char* end = stream.m_end;
+    char* cap = stream.m_capacityMinus16;
+    if (end < cap) {
+        hkMonitorStream::Command* h = reinterpret_cast<hkMonitorStream::Command*>(end);
+        h->m_commandAndMonitor = "YtgetData";
+        stream.m_end = reinterpret_cast<char*>(h + 1);
+    }
+    stream.timerEndTimes(m_getData, cap);
+    stream.command("YtgetLeafShapes", cap);
+    stream.timerEndTimes(m_getLeafShapes, cap);
+    stream.command("YtcreateNewCache", cap);
+    stream.timerEndTimes(m_createNewCache, cap);
+    stream.command("YtCvxCvx", cap);
+    stream.command("YtGsk", cap);
+    if (m_rerunGsk)
+        stream.addValue("MirerunGskBecauseOfNormal", m_rerunGsk, cap);
+    if (m_skipped)
+        stream.addValue("MiskippedSinceNoPredictedHit", m_skipped, cap);
+    stream.timerEnd(m_gsk, cap);
+    stream.timerEnd(m_cvx, cap);
+    if ((unsigned)m_vsPlane.m_time1) {
+        stream.command("YtCvxVsPlane", cap);
+        stream.timerEndTimes(m_vsPlane, cap);
+    }
+    if ((unsigned)m_weld.m_time1) {
+        stream.command("YtweldingModifier", cap);
+        stream.timerEndTimes(m_weld, cap);
+    }
+    if ((unsigned)m_modifiers.m_time1) {
+        stream.command("YtprocessModifiers", cap);
+        stream.timerEndTimes(m_modifiers, cap);
+    }
+}
+}   // namespace f4m_1419d1be0
+
+// @f4 0x1419d1ea0
+// hknpCvxCompositeTimers::exportTimers   hknpcollidetimers.cpp:109
+namespace f4m_1419d1eb0 {
+extern const char DAT_142defca8[];
+
+class hkMonitorStream {
+public:
+    char* m_start;
+    char* m_end;
+    char* m_capacity;
+    char* m_capacityMinus16;
+    struct Command {
+        const char* m_commandAndMonitor;
+    };
+    struct TimerCommand {
+        const char* m_commandAndMonitor;
+        unsigned __int64 m_time0;
+        unsigned __int64 m_time1;
+    };
+    struct AddValueCommand {
+        const char* m_commandAndMonitor;
+        float m_value;
+    };
+    __forceinline void command(const char* name, char* cap)
+    {
+        if (m_end < cap) {
+            Command* h = reinterpret_cast<Command*>(m_end);
+            h->m_commandAndMonitor = name;
+            m_end = reinterpret_cast<char*>(h + 1);
+        }
+    }
+    __forceinline void addValue(const char* name, const unsigned& value, char* cap)
+    {
+        if (m_end < cap) {
+            AddValueCommand* h = reinterpret_cast<AddValueCommand*>(m_end);
+            h->m_commandAndMonitor = name;
+            float v = (float)value;
+            m_end = reinterpret_cast<char*>(h + 1);
+            h->m_value = v;
+        }
+    }
+    __forceinline void timerEnd(const TimerCommand& t, char* cap)
+    {
+        if (m_end < cap) {
+            TimerCommand* h = reinterpret_cast<TimerCommand*>(m_end);
+            *h = t;
+            h->m_commandAndMonitor = DAT_142defca8;
+            m_end = reinterpret_cast<char*>(h + 1);
+        }
+    }
+    __forceinline void timerEndTimes(const TimerCommand& t, char* cap)
+    {
+        if (m_end < cap) {
+            TimerCommand* h = reinterpret_cast<TimerCommand*>(m_end);
+            unsigned __int64* p = reinterpret_cast<unsigned __int64*>(m_end);
+            p[1] = t.m_time0;
+            p[2] = t.m_time1;
+            h->m_commandAndMonitor = DAT_142defca8;
+            m_end = reinterpret_cast<char*>(h + 1);
+        }
+    }
+};
+
+struct hknpCvxCompositeKeysTimers {
+    void exportTimers(hkMonitorStream*);
+};
+
+struct hknpCvxCompositeTimers {
+    typedef hkMonitorStream::TimerCommand Timer;
+    Timer composite;
+    Timer queryAabb;
+    Timer sort;
+    unsigned numHits;
+    Timer reuse;
+    unsigned numReused;
+    Timer checkCache;
+    unsigned maxRotationExceeded;
+    unsigned maxPositionExceeded;
+    hknpCvxCompositeKeysTimers keys;
+    void exportTimers(hkMonitorStream* stream);
+};
+
+// src: PC_PDB_2019 0x1419d1eb0
+void hknpCvxCompositeTimers::exportTimers(hkMonitorStream* stream)
+{
+    if (!static_cast<unsigned>(composite.m_time1))
+        return;
+    char* end = stream->m_end;
+    char* cap = stream->m_capacityMinus16;
+    if (end < cap) {
+        hkMonitorStream::Command* command = reinterpret_cast<hkMonitorStream::Command*>(end);
+        command->m_commandAndMonitor = "YtCvxVsComposite";
+        stream->m_end = reinterpret_cast<char*>(command + 1);
+    }
+    stream->command("YtQueryAabb", cap);
+    if (numHits)
+        stream->addValue("MinumHits", numHits, cap);
+    if (static_cast<unsigned>(sort.m_time1)) {
+        stream->command("Ytsort", cap);
+        stream->timerEnd(sort, cap);
+    }
+    stream->timerEnd(queryAabb, cap);
+    if (static_cast<unsigned>(reuse.m_time1)) {
+        stream->command("YtreuseContactCache", cap);
+        if (numReused)
+            stream->addValue("MicompositeNumCachesReused", numReused, cap);
+        stream->timerEnd(reuse, cap);
+    }
+    stream->command("YtcheckContactCache", cap);
+    if (maxRotationExceeded)
+        stream->addValue("MimaxRotationExceeded", maxRotationExceeded, cap);
+    if (maxPositionExceeded)
+        stream->addValue("MimaxPositionExceeded", maxPositionExceeded, cap);
+    stream->timerEnd(checkCache, cap);
+    keys.exportTimers(stream);
+    stream->timerEndTimes(composite, stream->m_capacityMinus16);
+}
+}   // namespace f4m_1419d1eb0
+
+// @f4 0x1419d2130
+// hknpCompositeCompositeTimers::exportTimers   hknpcollidetimers.cpp:122
+namespace f4m_1419d2140 {
+struct Object;
+struct Object2;
+struct Object3;
+
+struct Object3
+{
+    const char* m0;
+    uint64_t m8;
+    uint64_t m10;
+};
+
+struct Object
+{
+    uint8_t pad0[0x8];
+    void* m8;
+    int m10;
+    uint8_t pad14[0xc];
+    void* m20;
+    void* m28;
+    Object3 m30;
+    Object3 m48;
+    int m60;
+    uint8_t pad64[0x4];
+    Object3 m68;
+    int m80;
+    int m84;
+    unsigned char m88;
+    uint8_t pad89[0xff];
+    Object3 m188;
+    int m1a0;
+};
+
+struct Object2
+{
+    uint8_t pad0[0x8];
+    Object3* m8;
+    uint8_t pad10[0x8];
+    Object3* m18;
+};
+
+extern const char DAT_142defca8[];
+void hknpCvxCompositeKeysTimers_exportTimers(void*, void*);
+
+void hknpCompositeCompositeTimers_exportTimers(Object* apArg1, Object2* apArg2)
+{
+    if (apArg1->m10 != 0)
+    {
+        Object3* value = apArg2->m8;
+        Object3* value3 = apArg2->m18;
+        if ((void*)value < (void*)value3)
+        {
+            apArg2->m8->m0 = "YtCompositeVsComposite";
+            apArg2->m8 = (Object3*)((uint8_t*)value + 8);
+        }
+        if ((void*)apArg2->m8 < (void*)value3)
+        {
+            Object3* value4 = apArg2->m8;
+            apArg2->m8->m0 = "YtCheckAndQueryAabb";
+            apArg2->m8 = (Object3*)((uint8_t*)value4 + 8);
+        }
+        if ((void*)apArg2->m8 < (void*)value3)
+        {
+            Object3* value5 = apArg2->m8;
+            apArg2->m8->m0 = "YtQueryAabb";
+            apArg2->m8 = (Object3*)((uint8_t*)value5 + 8);
+        }
+        if (apArg1->m60 != 0 && (void*)apArg2->m8 < (void*)value3)
+        {
+            Object3* value6 = apArg2->m8;
+            apArg2->m8->m0 = "MinumHits";
+            float value7 = (float)((__int64)((unsigned int)apArg1->m60));
+            apArg2->m8 = (Object3*)&value6->m10;
+            *(float*)&value6->m8 = value7;
+        }
+        if (*(int*)&apArg1->m48.m10 != 0)
+        {
+            if ((void*)apArg2->m8 < (void*)value3)
+            {
+                Object3* value8 = apArg2->m8;
+                apArg2->m8->m0 = "Ytsort";
+                apArg2->m8 = (Object3*)((uint8_t*)value8 + 8);
+            }
+            if ((void*)apArg2->m8 < (void*)value3)
+            {
+                Object3* value9 = apArg2->m8;
+                *value9 = apArg1->m48;
+                value9->m0 = DAT_142defca8;
+                apArg2->m8 = value9 + 1;
+            }
+        }
+        if ((void*)apArg2->m8 < (void*)value3)
+        {
+            Object3* value10 = apArg2->m8;
+            *value10 = apArg1->m30;
+            value10->m0 = DAT_142defca8;
+            apArg2->m8 = value10 + 1;
+        }
+        if ((void*)apArg2->m8 < (void*)value3)
+        {
+            Object3* value11 = apArg2->m8;
+            (*(void**)&value11->m8) = apArg1->m20;
+            value11->m10 = (uint64_t)apArg1->m28;
+            (&value11->m0)[0] = DAT_142defca8;
+            apArg2->m8 = (Object3*)((uint8_t*)value11 + 0x18);
+        }
+        if (*(int*)&apArg1->m188.m10 != 0)
+        {
+            if ((void*)apArg2->m8 < (void*)value3)
+            {
+                Object3* value12 = apArg2->m8;
+                apArg2->m8->m0 = "YtreuseContactCache";
+                apArg2->m8 = (Object3*)((uint8_t*)value12 + 8);
+            }
+            if (apArg1->m1a0 != 0 && (void*)apArg2->m8 < (void*)value3)
+            {
+                Object3* value13 = apArg2->m8;
+                apArg2->m8->m0 = "MicompositeNumCachesReused";
+                float value14 = (float)((__int64)((unsigned int)apArg1->m1a0));
+                apArg2->m8 = (Object3*)&value13->m10;
+                *(float*)&value13->m8 = value14;
+            }
+            if ((void*)apArg2->m8 < (void*)value3)
+            {
+                Object3* value15 = apArg2->m8;
+                *value15 = apArg1->m188;
+                value15->m0 = DAT_142defca8;
+                apArg2->m8 = value15 + 1;
+            }
+        }
+        if ((void*)apArg2->m8 < (void*)value3)
+        {
+            Object3* value16 = apArg2->m8;
+            apArg2->m8->m0 = "YtcheckContactCache";
+            apArg2->m8 = (Object3*)((uint8_t*)value16 + 8);
+        }
+        if (apArg1->m80 != 0 && (void*)apArg2->m8 < (void*)value3)
+        {
+            Object3* value17 = apArg2->m8;
+            apArg2->m8->m0 = "MimaxRotationExceeded";
+            float value18 = (float)((__int64)((unsigned int)apArg1->m80));
+            apArg2->m8 = (Object3*)&value17->m10;
+            *(float*)&value17->m8 = value18;
+        }
+        if (apArg1->m84 != 0 && (void*)apArg2->m8 < (void*)value3)
+        {
+            Object3* value19 = apArg2->m8;
+            apArg2->m8->m0 = "MimaxPositionExceeded";
+            float value20 = (float)((__int64)((unsigned int)apArg1->m84));
+            apArg2->m8 = (Object3*)&value19->m10;
+            *(float*)&value19->m8 = value20;
+        }
+        if ((void*)apArg2->m8 < (void*)value3)
+        {
+            Object3* value21 = apArg2->m8;
+            *value21 = apArg1->m68;
+            value21->m0 = DAT_142defca8;
+            apArg2->m8 = value21 + 1;
+        }
+        hknpCvxCompositeKeysTimers_exportTimers(&apArg1->m88, apArg2);
+        if ((void*)apArg2->m8 < (void*)apArg2->m18)
+        {
+            Object3* value23 = apArg2->m8;
+            (*(void**)&value23->m8) = apArg1->m8;
+            value23->m10 = (uint64_t)(*(void**)&apArg1->m10);
+            (&value23->m0)[0] = DAT_142defca8;
+            apArg2->m8 = (Object3*)((uint8_t*)value23 + 0x18);
+        }
+    }
+}
+}   // namespace f4m_1419d2140
+
+// @f4 0x1419d2410
+// hknpCollideTimers::clear   hknpcollidetimers.cpp:26
+#pragma push_macro("g_vectorfConstants")
+namespace f4m_1419d2420 {
+#define g_vectorfConstants g_vectorfConstants_f
+#undef g_vectorfConstants
+
+class hkMonitorStream;
+
+struct hknpCvxCvxDetectorTimers {
+    void exportTimers(hkMonitorStream* stream);
+    hkUint32 m_timerWords[42];
+};
+
+struct hknpSdfDetectorTimers {
+    void exportTimers(hkMonitorStream* stream);
+    hkUint32 m_timerWords[12];
+};
+
+struct hknpCvxCompositeTimers {
+    void exportTimers(hkMonitorStream* stream);
+    hkUint32 m_timerWords[100];
+};
+
+struct hknpCompositeCompositeTimers {
+    void exportTimers(hkMonitorStream* stream);
+    hkUint32 m_timerWords[106];
+};
+
+class __declspec(align(16)) hknpCollideTimers {
+public:
+    void clear(bool enabled);
+
+private:
+    hknpCvxCvxDetectorTimers m_cvxCvx;
+    hknpSdfDetectorTimers m_sdf;
+    hknpCvxCompositeTimers m_cvxComposite;
+    hknpCompositeCompositeTimers m_compositeComposite;
+    bool m_enabled;
+};
+
+// src: PC_PDB_2019 0x1419d2420
+void hknpCollideTimers::clear(bool enabled)
+{
+    if (enabled)
+        hkString::memClear16(this, sizeof(*this) / 16);
+    else
+        hkString::memSet4(this, 1, sizeof(*this) / sizeof(hkUint32));
+    m_enabled = enabled;
+}
+}   // namespace f4m_1419d2420
+#pragma pop_macro("g_vectorfConstants")
+
+// @f4 0x1419d24b0
+// hknpCollideTimers::exportTimers   hknpcollidetimers.cpp:137
+namespace f4m_1419d24c0 {
+struct Object;
+
+struct Object
+{
+    uint8_t pad0[0xa8];
+    unsigned char ma8; // +0xa8
+    uint8_t pada9[0x2f];
+    unsigned char md8; // +0xd8
+    uint8_t padd9[0x18f];
+    unsigned char m268; // +0x268
+    uint8_t pad269[0x1a7];
+    unsigned char m410; // +0x410
+};
+
+void hknpCvxCvxDetectorTimers_exportTimers(Object*, void*);
+void hknpSdfDetectorTimers_exportTimers(void*, void*);
+void hknpCvxCompositeTimers_exportTimers(void*, void*);
+void hknpCompositeCompositeTimers_exportTimers(void*, void*);
+
+void hknpCollideTimers_exportTimers(Object* apArg1, void* apArg2)
+{
+    if (apArg1->m410 != 0)
+    {
+        hknpCvxCvxDetectorTimers_exportTimers(apArg1, apArg2);
+        hknpSdfDetectorTimers_exportTimers(&apArg1->ma8, apArg2);
+        hknpCvxCompositeTimers_exportTimers(&apArg1->md8, apArg2);
+        hknpCompositeCompositeTimers_exportTimers(&apArg1->m268, apArg2);
+    }
+}
+}   // namespace f4m_1419d24c0

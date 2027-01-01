@@ -1,0 +1,13 @@
+{
+"1": {
+"?BGSStoryEventScriptFunctions_QFunctionName@f4m_1407ee320@@YAPEAXH@Z": "?QFunctionName@BGSStoryEventScriptFunctions@@SAPEBDW4FUNCTION@1@@Z",
+"?BGSStoryEvent_QBaseForm@f4m_1407ee340@@YAPEAVTESForm@1@PEBVBGSStoryEvent@1@I@Z": "?QBaseForm@BGSStoryEvent@@QEBAPEAVTESForm@@I@Z",
+"?GetEventData@BGSStoryEventScriptFunctions@f4m_1407ee340@@SAIPEBVBGSStoryEvent@2@W4FUNCTION@12@IPEAX@Z": "?GetEventData@BGSStoryEventScriptFunctions@@SAIPEBVBGSStoryEvent@@W4FUNCTION@1@IPEAX@Z",
+"?GetEventMemberIndex@BGSStoryEventManager@f4m_1407ee340@@QEBAIII@Z": "?GetEventMemberIndex@BGSStoryEventManager@@QEBAIII@Z",
+"?GetFormAsKeywordForm@BGSKeywordForm@f4m_1407ee340@@SAPEAV12@PEAVTESForm@2@@Z": "?GetFormAsKeywordForm@BGSKeywordForm@@SAPEAV1@PEAVTESForm@@@Z",
+"?GetItemIndex@BGSListForm@f4m_1407ee340@@QEBAHPEBVTESForm@2@@Z": "?GetItemIndex@BGSListForm@@QEBAHPEBVTESForm@@@Z",
+"?QInstance@?$BSTSingletonImplicit@VBGSStoryEventManager@f4m_1407ee340@@@f4m_1407ee340@@SAAEAVBGSStoryEventManager@2@XZ": "?QInstance@?$BSTSingletonImplicit@VBGSStoryEventManager@@@@SAAEAVBGSStoryEventManager@@XZ",
+"?QValue@BGSStoryEvent@f4m_1407ee340@@QEBAII@Z": "?QValue@BGSStoryEvent@@QEBAII@Z",
+"?pEventDataFunctionNames@f4m_1407ee320@@3PAPEAXA": "pEventDataFunctionNames"
+}
+}

@@ -1,0 +1,33 @@
+{
+"1": {
+"??1Log@Scaleform@f4m_1421af8f0@@UEAA@XZ": "??1Log@Scaleform@@UEAA@XZ",
+"??1RefCountImplCore@Scaleform@f4m_142c016c0@@UEAA@XZ": "??1RefCountImplCore@Scaleform@@UEAA@XZ",
+"??_7Log@Scaleform@f4m_1421af8f0@@6B@": "??_7Log@Scaleform@@6B@",
+"??_7Log@Scaleform@f4m_1421afa50@@6B@": "??_7Log@Scaleform@@6B@",
+"??_7Log@Scaleform@f4m_142c016c0@@6B@": "??_7Log@Scaleform@@6B@",
+"??_7RefCountImplCore@Scaleform@f4m_1421afa50@@6B@": "??_7RefCountImplCore@Scaleform@@6B@",
+"?DAT_142c55330@f4m_1421af930@@3QBDB": "??_C@_01EEMJAFIK@?6?$AA@",
+"?DAT_14657e460@f4m_1421afa50@@3IA": "$S1",
+"?FormatLog@Log@Scaleform@f4m_1421af930@@SAXPEADIULogMessageId@23@PEBD0@Z": "?FormatLog@Log@Scaleform@@SAXPEADIVLogMessageId@2@PEBD0@Z",
+"?GetDefaultLog@Log@Scaleform@f4m_1421afa50@@SAPEAV123@XZ": "?GetDefaultLog@Log@Scaleform@@SAPEAV12@XZ",
+"?GetDefaultLog_2_destroy_defaultLog@f4m_1421afa50@@YAXXZ": "`Scaleform::Log::GetDefaultLog'::`2'::`dynamic atexit destructor for 'defaultLog''",
+"?GetDefaultLog_2_destroy_defaultLog@f4m_142c016c0@@YAXXZ": "`Scaleform::Log::GetDefaultLog'::`2'::`dynamic atexit destructor for 'defaultLog''",
+"?Scaleform_LogMessageId_GetMessageType@f4m_1421afac0@@YAHPEAUObject@1@@Z": "?GetMessageType@LogMessageId@Scaleform@@QEBA?AW4LogMessageType@2@XZ",
+"?Scaleform_Log_DefaultLogMessageVarg@f4m_1421af920@@YAXXZ": "?DefaultLogMessageVarg@Log@Scaleform@@SAXVLogMessageId@2@PEBDPEAD@Z",
+"?Scaleform_Log_GetGlobalLog@f4m_1421afab0@@YAPEAXXZ": "?GetGlobalLog@Log@Scaleform@@SAPEAV12@XZ",
+"?Scaleform_Log_LogMessageById@Log@f4m_1421afad0@@QEAAXPEBULogMessageId@2@PEBDZZ": "?LogMessageById@Log@Scaleform@@QEAAXVLogMessageId@2@PEBDZZ",
+"?Scaleform_Log_LogMessageVarg@f4m_1421afb00@@YAXXZ": "?LogMessageVarg@Log@Scaleform@@UEAAXVLogMessageId@2@PEBDPEAD@Z",
+"?Scaleform_SF_GlobalLog@f4m_1421afab0@@3PEAXEA": "?SF_GlobalLog@Scaleform@@3REAVLog@1@EA",
+"?Scaleform_SF_GlobalLog@f4m_142c016c0@@3REAVLog@Scaleform@1@EA": "?SF_GlobalLog@Scaleform@@3REAVLog@1@EA",
+"?Scaleform_SFstrcat@f4m_1421afb10@@YAPEAXPEAX@Z": "?SFstrcat@Scaleform@@YAPEADPEAD_KPEBD@Z",
+"?Scaleform_SFvsprintf@f4m_1421afb30@@YA_KPEAD_KPEBD0@Z": "?SFvsprintf@Scaleform@@YA_KPEAD_KPEBD0@Z",
+"?defaultLog_f@f4m_1421afa50@@3UDefaultLogStorage@1@A": "defaultLog",
+"?defaultLog_f@f4m_142c016c0@@3VLog@Scaleform@1@A": "defaultLog",
+"?strcat_s_f@f4m_1421af930@@YAHPEAD_KPEBD@Z": "strcat_s",
+"?strcat_s_f@f4m_1421afb10@@YAXPEAX@Z": "strcat_s",
+"?strcpy_s_f@f4m_1421af930@@YAHPEAD_KPEBD@Z": "strcpy_s",
+"Scaleform_RefCountImplCore_dtor": "??1RefCountImplCore@Scaleform@@UEAA@XZ",
+"Scaleform_SF_GlobalLog": "?SF_GlobalLog@Scaleform@@3REAVLog@1@EA",
+"atexit_f": "atexit"
+}
+}

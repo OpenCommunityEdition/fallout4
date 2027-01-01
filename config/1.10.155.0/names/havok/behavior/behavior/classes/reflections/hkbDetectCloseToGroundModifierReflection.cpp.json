@@ -1,0 +1,27 @@
+{
+"1": {
+"??0hkbDetectCloseToGroundModifier@f4m_141de1a20@@QEAA@VhkFinishLoadedObjectFlag@1@@Z": "??0hkbDetectCloseToGroundModifier@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
+"?DAT_142e4ecd0@f4m_142afb390@@3PADA": "??_C@_0BP@KKPLNPFP@hkbDetectCloseToGroundModifier?$AA@",
+"?DAT_142e4ecf0@f4m_142afb390@@3PADA": "??_C@_0CA@BBJAPODK@?$CBhkbDetectCloseToGroundModifier?$AA@",
+"?DAT_1465669a8@f4m_142afb390@@3PEBXEB": "?hkbDetectCloseToGroundModifierTypeInfo@@3VhkTypeInfo@@B+0x8",
+"?DAT_1465669b0@f4m_142afb390@@3P6AXXZEA": "?hkbDetectCloseToGroundModifierTypeInfo@@3VhkTypeInfo@@B+0x10",
+"?DAT_1465669b8@f4m_142afb390@@3P6AXXZEA": "?hkbDetectCloseToGroundModifierTypeInfo@@3VhkTypeInfo@@B+0x18",
+"?DAT_1465669c0@f4m_142afb390@@3PEAXEA": "?hkbDetectCloseToGroundModifierTypeInfo@@3VhkTypeInfo@@B+0x20",
+"?DAT_1465669c8@f4m_142afb390@@3_KA": "?hkbDetectCloseToGroundModifierTypeInfo@@3VhkTypeInfo@@B+0x28",
+"?cleanupLoadedObjecthkbDetectCloseToGroundModifier_f@f4m_141de1a10@@YAXPEAUObject@1@@Z": "cleanupLoadedObjecthkbDetectCloseToGroundModifier",
+"?cleanupLoadedObjecthkbDetectCloseToGroundModifier_f@f4m_142afb390@@YAXXZ": "cleanupLoadedObjecthkbDetectCloseToGroundModifier",
+"?finishLoadedObjecthkbDetectCloseToGroundModifier_f@f4m_141de19f0@@YAXPEAX@Z": "finishLoadedObjecthkbDetectCloseToGroundModifier",
+"?finishLoadedObjecthkbDetectCloseToGroundModifier_f@f4m_142afb390@@YAXXZ": "finishLoadedObjecthkbDetectCloseToGroundModifier",
+"?getDefaulthkbDetectCloseToGroundModifierName@f4m_141de1a20@@YAPEAXXZ": "getVtablehkbDetectCloseToGroundModifier",
+"?getVtablehkbDetectCloseToGroundModifier_f@f4m_142afb390@@YAPEAXXZ": "getVtablehkbDetectCloseToGroundModifier",
+"?hkClass_ctor@f4m_142afb320@@YAXPEAXPEBD0I_JH2H0I02HI@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
+"?hkbDetectCloseToGroundModifierClass_f@f4m_142afb320@@3PAEA": "?hkbDetectCloseToGroundModifierClass@@3VhkClass@@B",
+"?hkbDetectCloseToGroundModifierTypeInfo_f@f4m_142afb390@@3PEBXEB": "?hkbDetectCloseToGroundModifierTypeInfo@@3VhkTypeInfo@@B",
+"?hkbDetectCloseToGroundModifier_Default@f4m_142afb320@@3PAEA": "hkbDetectCloseToGroundModifier_Default",
+"?hkbDetectCloseToGroundModifier_Members@f4m_142afb320@@3PAEA": "?Members@hkbDetectCloseToGroundModifier@@2QBUhkInternalClassMember@@B",
+"?hkbDetectCloseToGroundModifier_ctor@f4m_141de19f0@@YAXPEAX@Z": "??0hkbDetectCloseToGroundModifier@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
+"?hkbModifierClass@f4m_142afb320@@3PAEA": "?hkbModifierClass@@3VhkClass@@B",
+"?init_hkbDetectCloseToGroundModifierClass@f4m_142afb320@@YAXXZ": "`dynamic initializer for 'hkbDetectCloseToGroundModifierClass''",
+"?init_hkbDetectCloseToGroundModifierTypeInfo@f4m_142afb390@@YAXXZ": "`dynamic initializer for 'hkbDetectCloseToGroundModifierTypeInfo''"
+}
+}

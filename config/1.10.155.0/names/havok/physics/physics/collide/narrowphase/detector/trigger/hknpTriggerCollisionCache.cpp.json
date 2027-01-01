@@ -1,0 +1,6 @@
+{
+"1": {
+"?allocateAndAccessNewBlock@Writer@hkBlockStreamBase@f4m_1418eba90@@IEAAPEAXXZ": "?allocateAndAccessNewBlock@Writer@hkBlockStreamBase@@IEAAPEAXXZ",
+"?construct@hknpTriggerCollisionCache@f4m_1418eba90@@SAXAEBVhknpWorld@2@AEBVhknpBody@2@1PEAVhknpCollisionCacheWriter@2@@Z": "?construct@hknpTriggerCollisionCache@@SAXAEBVhknpWorld@@AEBVhknpBody@@1PEAVhknpCollisionCacheWriter@@@Z"
+}
+}

@@ -1,0 +1,22 @@
+{
+"1": {
+"?ConversionUtil_ConvertDoubleT_operator@f4m_1426de7d0@@YA_NPEAUJSONField@1@PEBDPEAX_N3@Z": "??RConvertDoubleT@ConversionUtil@bnet@@QEBA_NPEBDAEAN_N2@Z",
+"?ConversionUtil_ConvertIntegerT_operator@f4m_1426de910@@YA_NPEAUJson_1426de910@1@PEBD_K_N@Z": "??RConvertIntegerT@ConversionUtil@bnet@@QEBA_NPEBDAEAH_N@Z",
+"?ConversionUtil_ConvertSizeTypeT_operator@JsonReader_1426de990@f4m_1426de990@@QEAA_NPEBDPEAX_N@Z": "??RConvertSizeTypeT@ConversionUtil@bnet@@QEBA_NPEBDAEA_K_N@Z",
+"?ConversionUtil_ConvertUnsignedInteger64T_operator@f4m_1426dea10@@YA_NPEAUJSONField@1@PEBDPEAX_N3@Z": "??RConvertUnsignedInteger64T@ConversionUtil@bnet@@QEBA_NPEBDAEA_K_N2@Z",
+"?DAT_14306a278@f4m_1426de910@@3QBDB": "??_C@_0BL@NKFGMCFM@?$CFs?3?5?$CC?$CFs?$CC?5not?5found?5in?5JSON?$AA@",
+"?bnet_ElementNode_GetDouble@f4m_1426de7d0@@YAHPEAXPEBD0@Z": "?GetDouble@ElementNode@bnet@@QEBA?AW4ErrorCode@12@PEBDAEAN@Z",
+"?bnet_ElementNode_GetInteger@f4m_1426de910@@YAHPEAXPEBD_K@Z": "?GetInteger@ElementNode@bnet@@QEBA?AW4ErrorCode@12@PEBDAEAH@Z",
+"?bnet_ElementNode_GetSizeType@f4m_1426de990@@YAHPEAXPEBD0@Z": "?GetSizeType@ElementNode@bnet@@QEBA?AW4ErrorCode@12@PEBDAEA_K@Z",
+"?bnet_ElementNode_GetUnsignedLongLong@f4m_1426dea10@@YAHPEAXPEBD0@Z": "?GetUnsignedLongLong@ElementNode@bnet@@QEBA?AW4ErrorCode@12@PEBDAEA_K@Z",
+"?detail_FixedString_format@f4m_1426de7d0@@YAXPEAXPEBD11@Z": "?format@?$FixedString@D$0CAA@$0A@$0A@V?$StdAllocator@D@_impl@bnet@@@_detail@_impl@bnet@@QEAAAEAV1234@PEBDZZ",
+"?detail_FixedString_format@f4m_1426de910@@YAXPEAXPEBD11@Z": "?format@?$FixedString@D$0CAA@$0A@$0A@V?$StdAllocator@D@_impl@bnet@@@_detail@_impl@bnet@@QEAAAEAV1234@PEBDZZ",
+"?detail_FixedString_format@f4m_1426de990@@YAXPEAXPEBDZZ": "?format@?$FixedString@D$0CAA@$0A@$0A@V?$StdAllocator@D@_impl@bnet@@@_detail@_impl@bnet@@QEAAAEAV1234@PEBDZZ",
+"?detail_FixedString_format@f4m_1426dea10@@YAXPEAXPEBD11@Z": "?format@?$FixedString@D$0CAA@$0A@$0A@V?$StdAllocator@D@_impl@bnet@@@_detail@_impl@bnet@@QEAAAEAV1234@PEBDZZ",
+"ConversionUtil_ConvertBoolT_operator": "??RConvertBoolT@ConversionUtil@bnet@@QEBA_NPEBDAEA_N_N@Z",
+"ConversionUtil_ConvertInteger64T_operator": "??RConvertInteger64T@ConversionUtil@bnet@@QEBA_NPEBDAEA_J_N@Z",
+"bnet_ElementNode_GetBool": "?GetBool@ElementNode@bnet@@QEBA?AW4ErrorCode@12@PEBDAEA_N@Z",
+"bnet_ElementNode_GetLongLong": "?GetLongLong@ElementNode@bnet@@QEBA?AW4ErrorCode@12@PEBDAEA_J@Z",
+"detail_FixedString_format": "?format@?$FixedString@D$0CAA@$0A@$0A@V?$StdAllocator@D@_impl@bnet@@@_detail@_impl@bnet@@QEAAAEAV1234@PEBDZZ"
+}
+}

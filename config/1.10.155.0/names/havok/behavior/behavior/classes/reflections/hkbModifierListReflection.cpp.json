@@ -1,0 +1,26 @@
+{
+"1": {
+"??0hkbModifierList@f4m_141de57e0@@QEAA@VhkFinishLoadedObjectFlag@1@@Z": "??0hkbModifierList@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
+"?DAT_142ddd0f8@f4m_142afdf50@@3PADA": "??_C@_0BA@HMIHCNFL@hkbModifierList?$AA@",
+"?DAT_142e59140@f4m_142afdf50@@3PADA": "??_C@_0BB@PANGGOAK@?$CBhkbModifierList?$AA@",
+"?DAT_146568478@f4m_142afdf50@@3PEBXEB": "?hkbModifierListTypeInfo@@3VhkTypeInfo@@B+0x8",
+"?DAT_146568480@f4m_142afdf50@@3P6AXXZEA": "?hkbModifierListTypeInfo@@3VhkTypeInfo@@B+0x10",
+"?DAT_146568488@f4m_142afdf50@@3P6AXXZEA": "?hkbModifierListTypeInfo@@3VhkTypeInfo@@B+0x18",
+"?DAT_146568490@f4m_142afdf50@@3PEAXEA": "?hkbModifierListTypeInfo@@3VhkTypeInfo@@B+0x20",
+"?DAT_146568498@f4m_142afdf50@@3_KA": "?hkbModifierListTypeInfo@@3VhkTypeInfo@@B+0x28",
+"?cleanupLoadedObjecthkbModifierList_f@f4m_141de57d0@@YAXPEAUObject@1@@Z": "cleanupLoadedObjecthkbModifierList",
+"?cleanupLoadedObjecthkbModifierList_f@f4m_142afdf50@@YAXXZ": "cleanupLoadedObjecthkbModifierList",
+"?finishLoadedObjecthkbModifierList_f@f4m_141de57b0@@YAXPEAX@Z": "finishLoadedObjecthkbModifierList",
+"?finishLoadedObjecthkbModifierList_f@f4m_142afdf50@@YAXXZ": "finishLoadedObjecthkbModifierList",
+"?getVtablehkbModifierList_f@f4m_141de57e0@@YAPEAXXZ": "getVtablehkbModifierList",
+"?getVtablehkbModifierList_f@f4m_142afdf50@@YAPEAXXZ": "getVtablehkbModifierList",
+"?hkClass_ctor@f4m_142afdee0@@YAXPEAXPEBD0I_JH2H0I22HH@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
+"?hkbModifierClass@f4m_142afdee0@@3PAEA": "?hkbModifierClass@@3VhkClass@@B",
+"?hkbModifierListClass_Members@f4m_142afdee0@@3PAEA": "hkbModifierListClass_Members",
+"?hkbModifierListClass_f@f4m_142afdee0@@3PAEA": "?hkbModifierListClass@@3VhkClass@@B",
+"?hkbModifierListTypeInfo_f@f4m_142afdf50@@3PEBXEB": "?hkbModifierListTypeInfo@@3VhkTypeInfo@@B",
+"?hkbModifierList_ctor@f4m_141de57b0@@YAXPEAX@Z": "??0hkbModifierList@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
+"?init_hkbModifierListClass@f4m_142afdee0@@YAXXZ": "`dynamic initializer for 'hkbModifierListClass''",
+"?init_hkbModifierListTypeInfo@f4m_142afdf50@@YAXXZ": "`dynamic initializer for 'hkbModifierListTypeInfo''"
+}
+}

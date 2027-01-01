@@ -1,0 +1,18 @@
+{
+"1": {
+"?DecodeNextChar_Advance0@UTF8Util@Scaleform@f4m_14211cf90@@YAKPEAPEBD@Z": "?DecodeNextChar_Advance0@UTF8Util@Scaleform@@YAKPEAPEBD@Z",
+"?DecodeNextChar_Advance0@UTF8Util@Scaleform@f4m_14211d2f0@@YAKPEAPEBD@Z": "?DecodeNextChar_Advance0@UTF8Util@Scaleform@@YAKPEAPEBD@Z",
+"?DecodeNextChar_Advance0@UTF8Util@Scaleform@f4m_14211d9b0@@YAKPEAPEBD@Z": "?DecodeNextChar_Advance0@UTF8Util@Scaleform@@YAKPEAPEBD@Z",
+"?DecodeNextChar_Advance0@UTF8Util@Scaleform@f4m_14211e120@@YAKPEAPEBD@Z": "?DecodeNextChar_Advance0@UTF8Util@Scaleform@@YAKPEAPEBD@Z",
+"?DecodeString@UTF8Util@Scaleform@f4m_14211d2f0@@YA_KPEA_WPEBD_J@Z": "?DecodeString@UTF8Util@Scaleform@@YA_KPEA_WPEBD_J@Z",
+"?EncodeChar@UTF8Util@Scaleform@f4m_14211d690@@YAXPEADPEA_JI@Z": "?EncodeChar@UTF8Util@Scaleform@@YAXPEADPEA_JK@Z",
+"?EncodeChar@UTF8Util@Scaleform@f4m_14211d7a0@@YAXPEADPEA_JI@Z": "?EncodeChar@UTF8Util@Scaleform@@YAXPEADPEA_JK@Z",
+"?EncodeString@UTF8Util@Scaleform@f4m_14211d7a0@@YAXPEADPEB_W_J@Z": "?EncodeString@UTF8Util@Scaleform@@YAXPEADPEB_W_J@Z",
+"?GetByteIndex@UTF8Util@Scaleform@f4m_14211d9b0@@YA_J_JPEBD0@Z": "?GetByteIndex@UTF8Util@Scaleform@@YA_J_JPEBD0@Z",
+"?GetLength@UTF8Util@Scaleform@f4m_14211e120@@YA_JPEBD_J@Z": "?GetLength@UTF8Util@Scaleform@@YA_JPEBD_J@Z",
+"?GetUtf8SequenceLength@f4m_14211dfb0@@YAHI@Z": "?GetEncodeCharSize@UTF8Util@Scaleform@@YAHK@Z",
+"?Scaleform_UTF8Util_DecodeNextChar_Advance0@f4m_14211dba0@@YAIPEAPEBD@Z": "?DecodeNextChar_Advance0@UTF8Util@Scaleform@@YAKPEAPEBD@Z",
+"?Scaleform_UTF8Util_GetCharAt@f4m_14211dba0@@YAI_JPEBD0@Z": "?GetCharAt@UTF8Util@Scaleform@@YAK_JPEBD0@Z",
+"?target_14211e010@f4m_14211e010@@YA_JPEBG_J@Z": "?GetEncodeStringSize@UTF8Util@Scaleform@@YA_JPEB_W_J@Z"
+}
+}

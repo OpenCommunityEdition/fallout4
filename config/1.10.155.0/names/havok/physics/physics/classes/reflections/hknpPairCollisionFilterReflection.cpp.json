@@ -1,0 +1,29 @@
+{
+"1": {
+"??0hknpPairCollisionFilter@f4m_141e06e10@@QEAA@VhkFinishLoadedObjectFlag@1@@Z": "??0hknpPairCollisionFilter@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
+"?DAT_146575208@f4m_142b11710@@3PEBDEB": "?hknpPairCollisionFilterTypeInfo@@3VhkTypeInfo@@B+0x8",
+"?DAT_146575210@f4m_142b11710@@3PEAXEA": "?hknpPairCollisionFilterTypeInfo@@3VhkTypeInfo@@B+0x10",
+"?DAT_146575218@f4m_142b11710@@3PEAXEA": "?hknpPairCollisionFilterTypeInfo@@3VhkTypeInfo@@B+0x18",
+"?DAT_146575220@f4m_142b11710@@3PEAXEA": "?hknpPairCollisionFilterTypeInfo@@3VhkTypeInfo@@B+0x20",
+"?DAT_146575228@f4m_142b11710@@3_KA": "?hknpPairCollisionFilterTypeInfo@@3VhkTypeInfo@@B+0x28",
+"?cleanupLoadedObjecthknpPairCollisionFilterMapPairFilterKeyOverrideType_f@f4m_141e06dd0@@YAXXZ": "cleanupLoadedObjecthknpPairCollisionFilterMapPairFilterKeyOverrideType",
+"?cleanupLoadedObjecthknpPairCollisionFilter_f@f4m_141e06e00@@YAXPEAUObject@1@@Z": "cleanupLoadedObjecthknpPairCollisionFilter",
+"?cleanupLoadedObjecthknpPairCollisionFilter_f@f4m_142b11710@@YAXPEAX@Z": "cleanupLoadedObjecthknpPairCollisionFilter",
+"?finishLoadedObjecthknpPairCollisionFilter_f@f4m_141e06de0@@YAXPEAX@Z": "finishLoadedObjecthknpPairCollisionFilter",
+"?finishLoadedObjecthknpPairCollisionFilter_f@f4m_142b11710@@YAXPEAX@Z": "finishLoadedObjecthknpPairCollisionFilter",
+"?getVtablehknpPairCollisionFilter@f4m_141e06e10@@YAPEBXXZ": "getVtablehknpPairCollisionFilter",
+"?getVtablehknpPairCollisionFilter_f@f4m_142b11710@@YAPEAXXZ": "getVtablehknpPairCollisionFilter",
+"?hkClass_ctor@f4m_142b11640@@YAXPEAXPEBD0I_JH2H0I22HH@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
+"?hkClass_ctor@f4m_142b116b0@@YAXPEAXPEBD0I0I0I0I00II@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
+"?hknpCollisionFilterClass@f4m_142b11640@@3PAEA": "?hknpCollisionFilterClass@@3VhkClass@@B",
+"?hknpPairCollisionFilterClass_Members@f4m_142b11640@@3PAEA": "hknpPairCollisionFilterClass_Members",
+"?hknpPairCollisionFilterClass_f@f4m_142b11640@@3PAEA": "?hknpPairCollisionFilterClass@@3VhkClass@@B",
+"?hknpPairCollisionFilterMapPairFilterKeyOverrideTypeClass_f@f4m_142b116b0@@3PAEA": "?hknpPairCollisionFilterMapPairFilterKeyOverrideTypeClass@@3VhkClass@@B",
+"?hknpPairCollisionFilterTypeInfo_f@f4m_142b11710@@3PEBDEB": "?hknpPairCollisionFilterTypeInfo@@3VhkTypeInfo@@B",
+"?hknpPairCollisionFilter_MapPairFilterKeyOverrideTypeClass_Members@f4m_142b116b0@@3PAEA": "hknpPairCollisionFilter_MapPairFilterKeyOverrideTypeClass_Members",
+"?hknpPairCollisionFilter_ctor@f4m_141e06de0@@YAXPEAX@Z": "??0hknpPairCollisionFilter@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
+"?initPairFilterKeyOverrideType@f4m_142b116b0@@YAXXZ": "`dynamic initializer for 'hknpPairCollisionFilterMapPairFilterKeyOverrideTypeClass''",
+"?init_hknpPairCollisionFilterClass@f4m_142b11640@@YAXXZ": "`dynamic initializer for 'hknpPairCollisionFilterClass''",
+"?init_hknpPairCollisionFilterTypeInfo@f4m_142b11710@@YAXXZ": "`dynamic initializer for 'hknpPairCollisionFilterTypeInfo''"
+}
+}

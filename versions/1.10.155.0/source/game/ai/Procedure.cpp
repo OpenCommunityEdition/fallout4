@@ -1,0 +1,18 @@
+#include "f4_common.h"
+#include "BSTArray.h"
+#include "MemoryManager.h"
+#include "BSSpinLock.h"
+
+// @f4 0x140f02c70
+// Procedure::GetProcedureCount   procedure.cpp:577
+namespace f4m_140f02c80 {
+extern const int8_t ProcedureCount[]; // a per-kind table (52 entries)
+
+// Reasoned: the table entry for a kind, or -1 out of range.
+int32_t Procedure_GetProcedureCount(int32_t kind)
+{
+    if ((uint32_t)kind <= 0x33)
+        return ProcedureCount[kind];
+    return -1;
+}
+}   // namespace f4m_140f02c80

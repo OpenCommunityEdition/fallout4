@@ -1,0 +1,34 @@
+{
+"1": {
+"??$?0VObj_bnet_WinHttpTransport_ctor@f4m_142647e00@@@bnet_UniquePtr_dtor_2@f4m_142647e00@@QEAA@$$QEAV?$Handle@VObj_bnet_WinHttpTransport_ctor@f4m_142647e00@@@1@@Z": "??0WinHttpTransport@bnet@@QEAA@$$QEAV?$UniquePtr@VBaseHttpRequest@bnet@@@1@AEBVOnOperationCompleted@1@V?$Optional@V?$duration@_JU?$ratio@$00$0DOI@@std@@@chrono@std@@$00@1@@Z",
+"??0Obj@bnet_WinHttpTransport_ctor@f4m_142647c80@@QEAA@PEAX00@Z": "??0WinHttpTransport@bnet@@QEAA@$$QEAV?$UniquePtr@VBaseHttpRequest@bnet@@@1@AEBVOnOperationCompleted@1@V?$Optional@V?$duration@_JU?$ratio@$00$0DOI@@std@@@chrono@std@@$00@1@@Z",
+"??0Obj_bnet_WinHttpTransport_ctor@f4m_142647e00@@QEAA@PEAXAEB_KU?$Optional@_K@1@@Z": "??0WinHttpTransport@bnet@@QEAA@$$QEAV?$UniquePtr@VBaseHttpRequest@bnet@@@1@AEBVOnOperationCompleted@1@V?$Optional@V?$duration@_JU?$ratio@$00$0DOI@@std@@@chrono@std@@$00@1@@Z",
+"??1?$Handle@VObj_bnet_WinHttpTransport_ctor@f4m_142647e00@@@f4m_142647e00@@QEAA@XZ": "??0WinHttpTransport@bnet@@QEAA@$$QEAV?$UniquePtr@VBaseHttpRequest@bnet@@@1@AEBVOnOperationCompleted@1@V?$Optional@V?$duration@_JU?$ratio@$00$0DOI@@std@@@chrono@std@@$00@1@@Z",
+"??1bnet_UniquePtr_dtor_2@f4m_142647e00@@QEAA@XZ": "??1?$UniquePtr@VHttpTransport@bnet@@@bnet@@QEAA@XZ",
+"?Create@TransportFactory@bnet@f4m_142647e00@@SA?AVbnet_UniquePtr_dtor_2@3@PEAX_KAEBU?$Optional@_K@3@@Z": "?Create@TransportFactory@bnet@@SA?AV?$UniquePtr@VHttpTransport@bnet@@@2@$$QEAV?$UniquePtr@VBaseHttpRequest@bnet@@@2@VOnOperationCompleted@2@AEBV?$Optional@V?$duration@_JU?$ratio@$00$0DOI@@std@@@chrono@std@@$00@2@@Z",
+"?DAT_1465a34c0@f4m_142647c20@@3P6AXPEAX@ZEA": "?s_allocator@Memory@_impl@bnet@@0VAllocator@3@A+0x8",
+"?DAT_1465a34c0@f4m_142647c50@@3P6AXPEAX@ZEA": "?s_allocator@Memory@_impl@bnet@@0VAllocator@3@A+0x8",
+"?bnet_Network_GetHttpRequestTimeout@f4m_142647ee0@@YAPEAUSettingValueResult@1@PEAUSettingValueSource@1@PEAU21@@Z": "?GetHttpRequestTimeout@Network@bnet@@QEBA?BV?$Optional@V?$duration@_JU?$ratio@$00$0DOI@@std@@@chrono@std@@$00@2@XZ",
+"?bnet_UniquePtr_dtor@f4m_142647d40@@YAXPEAUOwnerSlot58A@1@@Z": "??1?$UniquePtr@VWinHttpTransport@bnet@@@bnet@@QEAA@XZ",
+"?bnet_UniquePtr_reset@f4m_142647f10@@YAXPEAUOwnerSlot58A@1@@Z": "?reset@?$UniquePtr@VWinHttpTransport@bnet@@@bnet@@QEAAXXZ",
+"?dtor$0@?0??Create@TransportFactory@bnet@f4m_142647e00@@SA?AVbnet_UniquePtr_dtor_2@3@PEAX_KAEBU?$Optional@_K@3@@Z@4HA": "??1?$UniquePtr@VHttpTransport@bnet@@@bnet@@QEAA@XZ",
+"?dtor$0@?0??impl_Memory_New@f4m_142647c80@@YAPEAXPEAX0PEAUStack@?A0x@1@@Z@4HA": "??$New@VWinHttpTransport@bnet@@V?$UniquePtr@VBaseHttpRequest@bnet@@@2@AEAVOnOperationCompleted@2@AEBV?$Optional@V?$duration@_JU?$ratio@$00$0DOI@@std@@@chrono@std@@$00@2@@Memory@_impl@bnet@@SAPEAVWinHttpTransport@2@$$QEAV?$UniquePtr@VBaseHttpRequest@bnet@@@2@AEAVOnOperationCompleted@2@AEBV?$Optional@V?$duration@_JU?$ratio@$00$0DOI@@std@@@chrono@std@@$00@2@@Z",
+"?dtor$2@?0??Create@TransportFactory@bnet@f4m_142647e00@@SA?AVbnet_UniquePtr_dtor_2@3@PEAX_KAEBU?$Optional@_K@3@@Z@4HA": "??1?$UniquePtr@VHttpTransport@bnet@@@bnet@@QEAA@XZ",
+"?impl_Memory_Delete@f4m_142647c20@@YAXPEAVRuntimeObjectForRelease@1@@Z": "??$Delete@VWinHttpTransport@bnet@@@Memory@_impl@bnet@@SAXPEAVWinHttpTransport@2@@Z",
+"?impl_Memory_Deleter@f4m_142647be0@@YAXPEAUObject@1@@Z": "??$Deleter@VWinHttpTransport@bnet@@@Memory@_impl@bnet@@SAXPEAVWinHttpTransport@2@@Z",
+"?impl_Memory_Deleter@f4m_142647c50@@YAXPEAVRuntimeObjectForRelease@1@@Z": "??$Deleter@VWinHttpTransport@bnet@@@Memory@_impl@bnet@@SAXPEAVWinHttpTransport@2@@Z",
+"?impl_Memory_New@f4m_142647c80@@YAPEAXPEAX0PEAUStack@?A0x@1@@Z": "??$New@VWinHttpTransport@bnet@@V?$UniquePtr@VBaseHttpRequest@bnet@@@2@AEAVOnOperationCompleted@2@AEBV?$Optional@V?$duration@_JU?$ratio@$00$0DOI@@std@@@chrono@std@@$00@2@@Memory@_impl@bnet@@SAPEAVWinHttpTransport@2@$$QEAV?$UniquePtr@VBaseHttpRequest@bnet@@@2@AEAVOnOperationCompleted@2@AEBV?$Optional@V?$duration@_JU?$ratio@$00$0DOI@@std@@@chrono@std@@$00@2@@Z",
+"?impl_Memory_s_allocator@f4m_142647e00@@3P6APEAX_K@ZEA": "?s_allocator@Memory@_impl@bnet@@0VAllocator@3@A",
+"?impl_UniquePtrFactory_Create@f4m_142647be0@@YA?AV?$unique_ptr@UObject@f4m_142647be0@@P6AXPEAU12@@Z@std@@PEAUObject@1@@Z": "??$Create@VWinHttpTransport@bnet@@@UniquePtrFactory@_impl@bnet@@SA?AV?$UniquePtr@VWinHttpTransport@bnet@@@2@PEAVWinHttpTransport@2@@Z",
+"?impl_UniquePtrFactory_Create@f4m_142647e00@@YA?AV?$Handle@VObj_bnet_WinHttpTransport_ctor@f4m_142647e00@@@1@PEAVObj_bnet_WinHttpTransport_ctor@1@@Z": "??$Create@VWinHttpTransport@bnet@@@UniquePtrFactory@_impl@bnet@@SA?AV?$UniquePtr@VWinHttpTransport@bnet@@@2@PEAVWinHttpTransport@2@@Z",
+"impl_Memory_s_allocator": "?s_allocator@Memory@_impl@bnet@@0VAllocator@3@A"
+},
+"2": {
+"?bnet_Network_GetHttpRequestTimeout@GlobalContext@f4m_142647d80@@QEAA?AUOptionalStorage@2@XZ": "?GetHttpRequestTimeout@Network@bnet@@QEBA?BV?$Optional@V?$duration@_JU?$ratio@$00$0DOI@@std@@@chrono@std@@$00@2@XZ",
+"?bnet_TransportFactory_Create@f4m_142647d80@@YA?AUOwnedResult@1@PEAXUValueArg@1@AEBUOptionalStorage@1@@Z": "?Create@TransportFactory@bnet@@SA?AV?$UniquePtr@VHttpTransport@bnet@@@2@$$QEAV?$UniquePtr@VBaseHttpRequest@bnet@@@2@VOnOperationCompleted@2@AEBV?$Optional@V?$duration@_JU?$ratio@$00$0DOI@@std@@@chrono@std@@$00@2@@Z",
+"?bnet_TransportFactory_Create_2@f4m_142647d80@@YA?AUOwnedResult@1@PEAXUValueArg@1@@Z": "?Create@TransportFactory@bnet@@SA?AV?$UniquePtr@VHttpTransport@bnet@@@2@$$QEAV?$UniquePtr@VBaseHttpRequest@bnet@@@2@VOnOperationCompleted@2@@Z",
+"?bnet_g_bnet@f4m_142647d80@@3PEAUGlobalContext@1@EA": "?g_bnet@bnet@@3PEAVInternalBNet@1@EA",
+"?dtor$0@?0??bnet_TransportFactory_Create_2@f4m_142647d80@@YA?AUOwnedResult@1@PEAXUValueArg@1@@Z@4HA": "?Create@TransportFactory@bnet@@SA?AV?$UniquePtr@VHttpTransport@bnet@@@2@$$QEAV?$UniquePtr@VBaseHttpRequest@bnet@@@2@VOnOperationCompleted@2@@Z",
+"?dtor$1@?0??bnet_TransportFactory_Create_2@f4m_142647d80@@YA?AUOwnedResult@1@PEAXUValueArg@1@@Z@4HA": "?Create@TransportFactory@bnet@@SA?AV?$UniquePtr@VHttpTransport@bnet@@@2@$$QEAV?$UniquePtr@VBaseHttpRequest@bnet@@@2@VOnOperationCompleted@2@@Z"
+}
+}

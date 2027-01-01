@@ -1,0 +1,8 @@
+{
+"1": {
+"?acquireReadAccess@hknpThreadSafetyCheck@f4m_1417890e0@@QEAAXXZ": "?acquireReadAccess@hknpThreadSafetyCheck@@QEAAXXZ",
+"?hknpBreakableConstraintData_getBreakingThreshold@f4m_1417890e0@@YAMPEAX@Z": "?getBreakingThreshold@hknpBreakableConstraintData@@QEBAMXZ",
+"?postConstraintExport@hknpConstraintForceExceededEventCreator@f4m_1417890e0@@UEAAXAEBVhknpSimulationThreadContext@2@AEBUConstraintSolverCallbackInput@hknpModifier@2@PEAVhkpSolverResults@2@@Z": "?postConstraintExport@hknpConstraintForceExceededEventCreator@@UEAAXAEBVhknpSimulationThreadContext@@AEBUConstraintSolverCallbackInput@hknpModifier@@PEAVhkpSolverResults@@@Z",
+"?releaseReadAccess@hknpThreadSafetyCheck@f4m_1417890e0@@QEAAXXZ": "?releaseReadAccess@hknpThreadSafetyCheck@@QEAAXXZ"
+}
+}

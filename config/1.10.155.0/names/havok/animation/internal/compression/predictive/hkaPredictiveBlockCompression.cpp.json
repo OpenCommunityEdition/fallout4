@@ -1,0 +1,40 @@
+{
+"1": {
+"?DAT_142c5e298@f4m_142015770@@3QBDB": "??_C@_07BDHEOLMN@Block?5?$CI?$AA@",
+"?DAT_142ead510@f4m_142015770@@3QBDB": "??_C@_0BN@EELECOAI@Predictive?5Block?5Compression?$AA@",
+"?DAT_142ead530@f4m_142015770@@3QBDB": "??_C@_0BJ@KIINCKIB@?5samples?$CJ?5compressed?5to?5?$AA@",
+"?DAT_142ead550@f4m_142015770@@3QBDB": "??_C@_08KNMCALBO@?5bytes?5?$CI?$AA@",
+"?DAT_142ead560@f4m_142015770@@3QBDB": "??_C@_0O@NAPBIJFG@?$CF?5of?5original?$AA@",
+"?DAT_142ead570@f4m_142015770@@3QBDB": "??_C@_0DJ@IIMJKDDM@Compression?2Predictive?2hkaPredic@",
+"?HK_flyingcolors_animation@f4m_142014200@@3VhkBool@@A": "HK_flyingcolors_animation",
+"?HK_flyingcolors_animation@f4m_142014960@@3VhkBool@@A": "HK_flyingcolors_animation",
+"?HK_flyingcolors_animation@f4m_1420150e0@@3VhkBool@@A": "HK_flyingcolors_animation",
+"?HK_flyingcolors_animation@f4m_142015e20@@3EA": "HK_flyingcolors_animation",
+"?decodeAdjacentFrames@ScalarDecoder@hkaPredictiveBlockCompression@f4m_142014960@@YAPEBEPEBEHPEAF@Z": "?decodeAdjacentFrames@ScalarDecoder@hkaPredictiveBlockCompression@@YAPEBEPEBEHPEAF@Z",
+"?decodeSegment@ScalarDecoder@hkaPredictiveBlockCompression@f4m_142015e20@@YAXPEBEPEAF@Z": "hkaPredictiveBlockCompression::ScalarDecoder::decodeSegment",
+"?decodeSingleFrame@ScalarDecoder@hkaPredictiveBlockCompression@f4m_142014200@@YAPEBEPEBEHPEAF@Z": "?decodeSingleFrame@ScalarDecoder@hkaPredictiveBlockCompression@@YAPEBEPEBEHPEAF@Z",
+"?decodeWholeBlock@ScalarDecoder@hkaPredictiveBlockCompression@f4m_1420150e0@@YAPEBEPEBEPEAUBlock@23@@Z": "?decodeWholeBlock@ScalarDecoder@hkaPredictiveBlockCompression@@YAPEBEPEBEPEAUBlock@2@@Z",
+"?encodeBlock@ScalarEncoder@hkaPredictiveBlockCompression@f4m_142015770@@YAPEAEPEAUBlock@23@HHPEAE@Z": "?encodeBlock@ScalarEncoder@hkaPredictiveBlockCompression@@YAPEAEPEAUBlock@2@HHPEAE@Z",
+"?hkSingleton_s_instance@f4m_142015770@@3PEAVhkError@@EA": "?s_instance@?$hkSingleton@VhkError@@@@2PEAVhkError@@EA",
+"?hkaCheckKeycode_f@f4m_142015e20@@YAXXZ": "hkaCheckKeycode",
+"?hkaPredictiveBlockCompression_ScalarDecoder_decodeAdjacentFrames@f4m_1420141f0@@YAXXZ": "?decodeAdjacentFrames@ScalarDecoder@hkaPredictiveBlockCompression@@YAPEBEPEBEHPEAF@Z",
+"?hkaPredictiveBlockCompression_ScalarDecoder_decodeSingleFrame@f4m_1420141e0@@YAXXZ": "?decodeSingleFrame@ScalarDecoder@hkaPredictiveBlockCompression@@YAPEBEPEBEHPEAF@Z",
+"?hkaPredictiveBlockCompression_ScalarDecoder_decodeWholeBlock@f4m_1420141d0@@YAXXZ": "?decodeWholeBlock@ScalarDecoder@hkaPredictiveBlockCompression@@YAPEBEPEBEPEAUBlock@2@@Z",
+"?hkaPredictiveBlockCompression_ScalarEncoder_encodeBlock@f4m_1420141c0@@YAXXZ": "?encodeBlock@ScalarEncoder@hkaPredictiveBlockCompression@@YAPEAEPEAUBlock@2@HHPEAE@Z",
+"?hkaPredictiveBlockCompression_ScalarEncoder_encodeSegment@f4m_142015d50@@YAIPEBGHPEAPEAD@Z": "hkaPredictiveBlockCompression::ScalarEncoder::encodeSegment",
+"?hkaPredictiveBlockCompression_ScalarEncoder_encodeTrackBlock@f4m_142015770@@YAXPEAFHAEAPEAEAEAE@Z": "hkaPredictiveBlockCompression::ScalarEncoder::encodeTrackBlock",
+"?hkaPredictiveBlockCompression_ScalarEncoder_encodeTrackBlock@f4m_142015d50@@YAXPEBGHPEAPEADPEAE@Z": "hkaPredictiveBlockCompression::ScalarEncoder::encodeTrackBlock",
+"?hkaPredictiveBlockCompression_ScalarEncoder_fitsIn@f4m_142015aa0@@YA_NHH@Z": "hkaPredictiveBlockCompression::ScalarEncoder::fitsIn",
+"?hkaPredictiveBlockCompression_decodeAdjacentFrames@f4m_1420141f0@@YAXXZ": "?decodeAdjacentFrames@hkaPredictiveBlockCompression@@YAPEBEPEBEHPEAF@Z",
+"?hkaPredictiveBlockCompression_decodeSingleFrame@f4m_1420141e0@@YAXXZ": "?decodeSingleFrame@hkaPredictiveBlockCompression@@YAPEBEPEBEHPEAF@Z",
+"?hkaPredictiveBlockCompression_decodeWholeBlock@f4m_1420141d0@@YAXXZ": "?decodeWholeBlock@hkaPredictiveBlockCompression@@YAPEBEPEBEPEAUBlock@1@@Z",
+"?hkaPredictiveBlockCompression_encodeBlock@f4m_1420141c0@@YAXXZ": "?encodeBlock@hkaPredictiveBlockCompression@@YAPEAEPEAUBlock@1@HHPEAE@Z",
+"?hkaProcessFlyingColors_f@f4m_142015e20@@YAXPEAE@Z": "hkaProcessFlyingColors",
+"?writeBits@ScalarEncoder@hkaPredictiveBlockCompression@f4m_142015ad0@@SAXPEAEAEAHHH@Z": "hkaPredictiveBlockCompression::ScalarEncoder::writeBits"
+},
+"2": {
+"?hkaPredictiveBlockCompression_ScalarEncoder_encodeSegment@f4m_142015bf0@@YAHPEAFHAEAPEAE@Z": "hkaPredictiveBlockCompression::ScalarEncoder::encodeSegment",
+"?hkaPredictiveBlockCompression_ScalarEncoder_fitsIn@f4m_142015bf0@@YA_NHH@Z": "hkaPredictiveBlockCompression::ScalarEncoder::fitsIn",
+"?writeBits@ScalarEncoder@hkaPredictiveBlockCompression@f4m_142015bf0@@SAXPEAEAEAHHH@Z": "hkaPredictiveBlockCompression::ScalarEncoder::writeBits"
+}
+}

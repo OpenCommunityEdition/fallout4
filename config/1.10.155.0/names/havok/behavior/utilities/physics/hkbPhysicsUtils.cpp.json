@@ -1,0 +1,26 @@
+{
+"1": {
+"?applyHardKeyFrame@hkbPhysicsUtils@f4m_1418a91e0@@SAXPEAVhkbPhysicsInterface@2@AEBVhkVector4f@@AEBVhkQuaternionf@@MPEAVhkReferencedObject@@@Z": "?applyHardKeyFrame@hkbPhysicsUtils@@SAXPEAVhkbPhysicsInterface@@AEBVhkVector4f@@AEBVhkQuaternionf@@MPEAVhkReferencedObject@@@Z"
+},
+"2": {
+"??0?$hkQueue@VhkbEvent@f4m_1418a94a0@@@f4m_1418a94a0@@QEAA@XZ": "??0?$hkQueue@VhkbEvent@@@@QEAA@XZ",
+"??0hkbBehaviorGraph@f4m_1418a94a0@@QEAA@PEAVhkbGenerator@1@PEAVhkbBehaviorGraphData@1@@Z": "??0hkbBehaviorGraph@@QEAA@PEAVhkbGenerator@@PEAVhkbBehaviorGraphData@@@Z",
+"??0hkbGeneratorOutput@f4m_1418a94a0@@QEAA@AEBUOutputSetup@01@@Z": "??0hkbGeneratorOutput@@QEAA@AEBUOutputSetup@0@@Z",
+"??1?$hkQueue@VhkbEvent@f4m_1418a94a0@@@f4m_1418a94a0@@QEAA@XZ": "??1?$hkQueue@VhkbEvent@@@@QEAA@XZ",
+"??1hkbBehaviorGraph@f4m_1418a94a0@@UEAA@XZ": "??1hkbBehaviorGraph@@UEAA@XZ",
+"?DAT_142c48d60@f4m_1418a94a0@@3MB": "__real@3f800000",
+"?activate@hkbBehaviorGraph@f4m_1418a94a0@@UEAAXAEBVhkbContext@2@@Z": "?activate@hkbBehaviorGraph@@UEAAXAEBVhkbContext@@@Z",
+"?computeComVelocity@hkbPhysicsUtils@f4m_1418a94a0@@SAXPEAVhkbGenerator@2@AEAVhkbContext@2@MMAEAVhkVector4f@@@Z": "?computeComVelocity@hkbPhysicsUtils@@SAXPEAVhkbGenerator@@AEAVhkbContext@@MMAEAVhkVector4f@@@Z",
+"?computeRagdollCenterOfMassFromModelPose@hkbRagdollUtils@f4m_1418a94a0@@SAMPEAVhkbPhysicsInterface@2@PEBVhkbRagdollInterface@2@PEBVhkQsTransformf@@AEBV5@AEAVhkVector4f@@@Z": "?computeRagdollCenterOfMassFromModelPose@hkbRagdollUtils@@SAMPEAVhkbPhysicsInterface@@PEBVhkbRagdollInterface@@PEBVhkQsTransformf@@AEBV4@AEAVhkVector4f@@@Z",
+"?deactivate@hkbBehaviorGraph@f4m_1418a94a0@@UEAAXAEBVhkbContext@2@@Z": "?deactivate@hkbBehaviorGraph@@UEAAXAEBVhkbContext@@@Z",
+"?generate@hkbBehaviorGraph@f4m_1418a94a0@@QEAAXAEBVhkbContext@2@AEAVhkbGeneratorOutput@2@_NM2@Z": "?generate@hkbBehaviorGraph@@QEAAXAEBVhkbContext@@AEAVhkbGeneratorOutput@@_NM2@Z",
+"?getPhysicsInterface@hkbContext@f4m_1418a94a0@@QEBAPEAVhkbPhysicsInterface@2@XZ": "?getPhysicsInterface@hkbContext@@QEBAPEAVhkbPhysicsInterface@@XZ",
+"?mapAnimationPoseLocalToRagdollPoseModel@hkbRagdollUtils@f4m_1418a94a0@@SAXPEBVhkQsTransformf@@PEBVhkaSkeletonMapper@2@PEAV3@@Z": "?mapAnimationPoseLocalToRagdollPoseModel@hkbRagdollUtils@@SAXPEBVhkQsTransformf@@PEBVhkaSkeletonMapper@@PEAV2@@Z",
+"?setBehavior@hkbCharacter@f4m_1418a94a0@@QEAAXPEAVhkbBehaviorGraph@2@@Z": "?setBehavior@hkbCharacter@@QEAAXPEAVhkbBehaviorGraph@@@Z",
+"?update@hkbBehaviorGraph@f4m_1418a94a0@@UEAAXAEBVhkbContext@2@M@Z": "?update@hkbBehaviorGraph@@UEAAXAEBVhkbContext@@M@Z"
+},
+"3": {
+"?computeComVelocity@hkbPhysicsUtils@f4m_1418a98f0@@SAXPEAVhkbGenerator@2@AEAVhkbContext@2@MMAEAVhkVector4f@2@@Z": "?computeComVelocity@hkbPhysicsUtils@@SAXPEAVhkbGenerator@@AEAVhkbContext@@MMAEAVhkVector4f@@@Z",
+"?computeRadialComVelocity@hkbPhysicsUtils@f4m_1418a98f0@@SAXPEAVhkbGenerator@2@AEAVhkbContext@2@MMHHAEAM2@Z": "?computeRadialComVelocity@hkbPhysicsUtils@@SAXPEAVhkbGenerator@@AEAVhkbContext@@MMHHAEAM2@Z"
+}
+}

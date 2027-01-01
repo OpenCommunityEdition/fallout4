@@ -1,0 +1,31 @@
+{
+"1": {
+"?DAT_142e599b0@f4m_142afe380@@3PADA": "??_C@_0BN@JOGJKDED@hkbParametricMotionGenerator?$AA@",
+"?DAT_142e599d0@f4m_142afe380@@3PADA": "??_C@_0BO@EIIBMDNM@?$CBhkbParametricMotionGenerator?$AA@",
+"?DAT_143858af0@f4m_142afe2f0@@3_KA": "?Members@hkbParametricMotionGenerator@@2QBUhkInternalClassMember@@B+0x10",
+"?DAT_1465686f8@f4m_142afe380@@3PEBXEB": "?hkbParametricMotionGeneratorTypeInfo@@3VhkTypeInfo@@B+0x8",
+"?DAT_146568700@f4m_142afe380@@3P6AXXZEA": "?hkbParametricMotionGeneratorTypeInfo@@3VhkTypeInfo@@B+0x10",
+"?DAT_146568708@f4m_142afe380@@3P6AXXZEA": "?hkbParametricMotionGeneratorTypeInfo@@3VhkTypeInfo@@B+0x18",
+"?DAT_146568710@f4m_142afe380@@3PEAXEA": "?hkbParametricMotionGeneratorTypeInfo@@3VhkTypeInfo@@B+0x20",
+"?DAT_146568718@f4m_142afe380@@3_KA": "?hkbParametricMotionGeneratorTypeInfo@@3VhkTypeInfo@@B+0x28",
+"?cleanupLoadedObjecthkbParametricMotionGenerator_f@f4m_141de5c30@@YAXPEAUObject@1@@Z": "cleanupLoadedObjecthkbParametricMotionGenerator",
+"?cleanupLoadedObjecthkbParametricMotionGenerator_f@f4m_142afe380@@YAXXZ": "cleanupLoadedObjecthkbParametricMotionGenerator",
+"?finishLoadedObjecthkbParametricMotionGenerator_f@f4m_141de5c10@@YAXPEAX@Z": "finishLoadedObjecthkbParametricMotionGenerator",
+"?finishLoadedObjecthkbParametricMotionGenerator_f@f4m_142afe380@@YAXXZ": "finishLoadedObjecthkbParametricMotionGenerator",
+"?getVtablehkbParametricMotionGenerator_f@f4m_141de5c40@@YAPEAXXZ": "getVtablehkbParametricMotionGenerator",
+"?getVtablehkbParametricMotionGenerator_f@f4m_142afe380@@YAPEAXXZ": "getVtablehkbParametricMotionGenerator",
+"?hkClass_ctor@f4m_142afe300@@YAXPEAXPEBD0I_JH0I0I02HI@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
+"?hkbParametricMotionGeneratorClass_f@f4m_142afe300@@3PAEA": "?hkbParametricMotionGeneratorClass@@3VhkClass@@B",
+"?hkbParametricMotionGeneratorEnums@f4m_142afe300@@3PAEA": "hkbParametricMotionGeneratorEnums",
+"?hkbParametricMotionGeneratorMotionSpaceTypeEnum@f4m_142afe2f0@@3_KA": "?hkbParametricMotionGeneratorMotionSpaceTypeEnum@@3PEBVhkClassEnum@@EB",
+"?hkbParametricMotionGeneratorTypeInfo_f@f4m_142afe380@@3PEBXEB": "?hkbParametricMotionGeneratorTypeInfo@@3VhkTypeInfo@@B",
+"?hkbParametricMotionGenerator_Default@f4m_142afe300@@3PAEA": "hkbParametricMotionGenerator_Default",
+"?hkbParametricMotionGenerator_Members@f4m_142afe300@@3PAEA": "?Members@hkbParametricMotionGenerator@@2QBUhkInternalClassMember@@B",
+"?hkbParametricMotionGenerator_ctor@f4m_141de5c10@@YAXPEAX@Z": "??0hkbParametricMotionGenerator@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
+"?hkbParametricMotionGenerator_ctor@f4m_141de5c40@@YAXPEAXI@Z": "??0hkbParametricMotionGenerator@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
+"?hkbProceduralBlenderGeneratorClass@f4m_142afe300@@3PAEA": "?hkbProceduralBlenderGeneratorClass@@3VhkClass@@B",
+"?init_Members@f4m_142afe2f0@@YAXXZ": "`dynamic initializer for 'hkbParametricMotionGenerator::Members''",
+"?init_hkbParametricMotionGeneratorClass@f4m_142afe300@@YAXXZ": "`dynamic initializer for 'hkbParametricMotionGeneratorClass''",
+"?init_hkbParametricMotionGeneratorTypeInfo@f4m_142afe380@@YAXXZ": "`dynamic initializer for 'hkbParametricMotionGeneratorTypeInfo''"
+}
+}

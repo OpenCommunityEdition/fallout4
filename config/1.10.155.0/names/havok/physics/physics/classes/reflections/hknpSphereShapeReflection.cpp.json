@@ -1,0 +1,25 @@
+{
+"1": {
+"?DAT_14656a7d8@f4m_142b01350@@3PEBDEB": "?hknpSphereShapeTypeInfo@@3VhkTypeInfo@@B+0x8",
+"?DAT_14656a7e0@f4m_142b01350@@3PEAXEA": "?hknpSphereShapeTypeInfo@@3VhkTypeInfo@@B+0x10",
+"?DAT_14656a7e8@f4m_142b01350@@3PEAXEA": "?hknpSphereShapeTypeInfo@@3VhkTypeInfo@@B+0x18",
+"?DAT_14656a7f0@f4m_142b01350@@3PEAXEA": "?hknpSphereShapeTypeInfo@@3VhkTypeInfo@@B+0x20",
+"?DAT_14656a7f8@f4m_142b01350@@3_KA": "?hknpSphereShapeTypeInfo@@3VhkTypeInfo@@B+0x28",
+"?cleanupLoadedObjecthknpSphereShape_f@f4m_141de92a0@@YAXPEAUObject@1@@Z": "cleanupLoadedObjecthknpSphereShape",
+"?cleanupLoadedObjecthknpSphereShape_f@f4m_142b01350@@YAXPEAX@Z": "cleanupLoadedObjecthknpSphereShape",
+"?finishLoadedObjecthknpSphereShape_f@f4m_141de9280@@YAXPEAX@Z": "finishLoadedObjecthknpSphereShape",
+"?finishLoadedObjecthknpSphereShape_f@f4m_142b01350@@YAXPEAX@Z": "finishLoadedObjecthknpSphereShape",
+"?getVtablehknpSphereShape_f@f4m_141de92b0@@YAPEAXXZ": "getVtablehknpSphereShape",
+"?getVtablehknpSphereShape_f@f4m_142b01350@@YAPEAXXZ": "getVtablehknpSphereShape",
+"?hkClass_ctor@f4m_142b012f0@@YAXPEAXPEBD0I_JH2H2H22HH@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
+"?hknpConvexShapeClass@f4m_142b012f0@@3PAEA": "?hknpConvexShapeClass@@3VhkClass@@B",
+"?hknpSphereShapeClass_f@f4m_141de9270@@3PAEA": "?hknpSphereShapeClass@@3VhkClass@@B",
+"?hknpSphereShapeClass_f@f4m_142b012f0@@3PAEA": "?hknpSphereShapeClass@@3VhkClass@@B",
+"?hknpSphereShapeTypeInfo_f@f4m_142b01350@@3PEBDEB": "?hknpSphereShapeTypeInfo@@3VhkTypeInfo@@B",
+"?hknpSphereShape_ctor@f4m_141de9280@@YAXPEAX@Z": "??0hknpSphereShape@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
+"?hknpSphereShape_staticClass@f4m_141de9270@@YAPEAXXZ": "?staticClass@hknpSphereShape@@SAAEBVhkClass@@XZ",
+"?init_hknpSphereShapeClass@f4m_142b012f0@@YAXXZ": "`dynamic initializer for 'hknpSphereShapeClass''",
+"?init_hknpSphereShapeTypeInfo@f4m_142b01350@@YAXXZ": "`dynamic initializer for 'hknpSphereShapeTypeInfo''",
+"hknpSphereShape_ctor": "??0hknpSphereShape@@QEAA@VhkFinishLoadedObjectFlag@@@Z"
+}
+}

@@ -1,0 +1,15 @@
+{
+"1": {
+"??_7hkVtableClassRegistry@f4m_1417fb330@@6B@": "??_7hkVtableClassRegistry@@6B@",
+"?hkContainerHeapAllocator_s_alloc@f4m_1417fb1e0@@3PAEA": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
+"?hkMapBase_insert@f4m_1417fb1e0@@YAXPEAX000@Z": "?insert@?$hkMapBase@_K_KU?$hkMapOperations@_K@@@@QEAAIAEAVhkMemoryAllocator@@_K1@Z",
+"?hkVtableClassRegistry_registerList@f4m_1417fb200@@YAXPEAUContext_1417fb200@1@PEAPEAUItem_1417fb200@1@PEAPEAX@Z": "?registerList@hkVtableClassRegistry@@QEAAXPEBQEBVhkTypeInfo@@PEBQEBVhkClass@@@Z",
+"?hkVtableClassRegistry_registerVtable@f4m_1417fb1e0@@YAXPEAUObject@1@PEAX1@Z": "?registerVtable@hkVtableClassRegistry@@UEAAXPEBXPEBVhkClass@@@Z",
+"?hkVtableClassRegistrycreate_f@f4m_1417fb330@@YAPEAVhkVtableClassRegistry@1@XZ": "hkVtableClassRegistrycreate",
+"?init_hkSingletonRegisterhkVtableClassRegistry@f4m_142ae1eb0@@YAXXZ": "`dynamic initializer for 'hkSingletonRegisterhkVtableClassRegistry''",
+"?merge@hkVtableClassRegistry@f4m_1417fb260@@QEAAXAEBV12@@Z": "?merge@hkVtableClassRegistry@@QEAAXAEBV1@@Z",
+"DAT_143830ce8": "hkSingletonRegisterhkVtableClassRegistry+0x10",
+"hkSingletonInitList_f": "?hkSingletonInitList@@3PEAUhkSingletonInitNode@@EA",
+"hkSingletonRegisterhkVtableClassRegistry_f": "hkSingletonRegisterhkVtableClassRegistry"
+}
+}

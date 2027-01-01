@@ -1,0 +1,43 @@
+{
+"1": {
+"?ComputePitch@DirectX@f4m_141d3c360@@YAXW4DXGI_FORMAT@2@_K1AEA_K2K@Z": "?ComputePitch@DirectX@@YAXW4DXGI_FORMAT@@_K1AEA_K2K@Z",
+"?ComputePitch@DirectX@f4m_141d3c910@@YAXW4DXGI_FORMAT@2@_K1AEA_K2K@Z": "?ComputePitch@DirectX@@YAXW4DXGI_FORMAT@@_K1AEA_K2K@Z",
+"?DirectX_Blob_Release@f4m_141d3ce00@@YAXXZ": "?Release@Blob@DirectX@@QEAAXXZ",
+"?DirectX_Blob_dtor@f4m_141d3ce00@@YAXXZ": "??1Blob@DirectX@@QEAA@XZ",
+"?DirectX_Copy24bppScanline@f4m_141d3cd90@@YAXPEAX_KPEBX1@Z": "DirectX::_Copy24bppScanline",
+"?DirectX_CopyPixels@DirectX@f4m_141d3b580@@YAJPEBX_KPEBUImage@12@K@Z": "DirectX::_CopyPixels",
+"?DirectX_CopyPixels@DirectX@f4m_141d3b710@@YAJPEBX_KPEBUImage@12@K@Z": "DirectX::_CopyPixels",
+"?DirectX_CopyPixels@f4m_141d3c910@@YAJPEBX_KPEBUImage@DirectX@1@K@Z": "DirectX::_CopyPixels",
+"?DirectX_DecodeTGAHeader@DirectX@f4m_141d3b580@@YAJPEBX_KAEAUTexMetadata@12@AEA_KPEAK@Z": "DirectX::_DecodeTGAHeader",
+"?DirectX_DecodeTGAHeader@DirectX@f4m_141d3b710@@YAJPEBX_KAEAUTexMetadata@12@AEA_KPEAK@Z": "DirectX::_DecodeTGAHeader",
+"?DirectX_DecodeTGAHeader@f4m_141d3c140@@YAJPEBX_KAEAUTexMetadata@1@AEA_KPEAI@Z": "DirectX::_DecodeTGAHeader",
+"?DirectX_GetMetadataFromTGAFile@f4m_141d3b340@@YAJPEB_WAEAUTexMetadata@1@@Z": "?GetMetadataFromTGAFile@DirectX@@YAJPEB_WAEAUTexMetadata@1@@Z",
+"?DirectX_SetAlphaChannelToOpaque@DirectX@f4m_141d3b710@@YAJPEBUImage@12@@Z": "DirectX::_SetAlphaChannelToOpaque",
+"?DirectX_SetAlphaChannelToOpaque@f4m_141d3c360@@YAJPEBUImage@DirectX@1@@Z": "DirectX::_SetAlphaChannelToOpaque",
+"?DirectX_SetAlphaChannelToOpaque@f4m_141d3c910@@YAJPEBUImage@DirectX@1@@Z": "DirectX::_SetAlphaChannelToOpaque",
+"?DirectX_UncompressPixels@DirectX@f4m_141d3b580@@YAJPEBX_KPEBUImage@12@K@Z": "DirectX::_UncompressPixels",
+"?DirectX_UncompressPixels@DirectX@f4m_141d3b710@@YAJPEBX_KPEBUImage@12@K@Z": "DirectX::_UncompressPixels",
+"?DirectX_UncompressPixels@f4m_141d3c360@@YAJPEBX_KPEBUImage@DirectX@1@K@Z": "DirectX::_UncompressPixels",
+"?GetImage@ScratchImage@DirectX@f4m_141d3b580@@QEBAPEBUImage@23@_K00@Z": "?GetImage@ScratchImage@DirectX@@QEBAPEBUImage@2@_K00@Z",
+"?GetImage@ScratchImage@DirectX@f4m_141d3b710@@QEBAPEBUImage@23@_K00@Z": "?GetImage@ScratchImage@DirectX@@QEBAPEBUImage@2@_K00@Z",
+"?Initialize2D@ScratchImage@DirectX@f4m_141d3b580@@QEAAJW4DXGI_FORMAT@@_K111@Z": "?Initialize2D@ScratchImage@DirectX@@QEAAJW4DXGI_FORMAT@@_K111@Z",
+"?Initialize2D@ScratchImage@DirectX@f4m_141d3b710@@QEAAJW4DXGI_FORMAT@@_K111@Z": "?Initialize2D@ScratchImage@DirectX@@QEAAJW4DXGI_FORMAT@@_K111@Z",
+"?LoadFromTGAFile@DirectX@f4m_141d3b710@@YAJPEB_WPEAUTexMetadata@12@AEAVScratchImage@12@@Z": "?LoadFromTGAFile@DirectX@@YAJPEB_WPEAUTexMetadata@1@AEAVScratchImage@1@@Z",
+"?LoadFromTGAMemory@DirectX@f4m_141d3b580@@YAJPEBX_KPEAUTexMetadata@12@AEAVScratchImage@12@@Z": "?LoadFromTGAMemory@DirectX@@YAJPEBX_KPEAUTexMetadata@1@AEAVScratchImage@1@@Z",
+"?Release@ScratchImage@DirectX@f4m_141d3b580@@QEAAXXZ": "?Release@ScratchImage@DirectX@@QEAAXXZ",
+"?Release@ScratchImage@DirectX@f4m_141d3b710@@QEAAXXZ": "?Release@ScratchImage@DirectX@@QEAAXXZ",
+"?_EncodeTGAHeader@DirectX@f4m_141d3cc70@@YAHAEBUImage@2@AEAUTGA_HEADER@2@AEAI@Z": "DirectX::_EncodeTGAHeader",
+"?_SwizzleScanline@DirectX@f4m_141d3b710@@YAXPEAX_KPEBX1W4DXGI_FORMAT@@K@Z": "?_SwizzleScanline@DirectX@@YAXPEAX_KPEBX1W4DXGI_FORMAT@@K@Z",
+"DirectX_CopyScanline": "?_CopyScanline@DirectX@@YAXPEAX_KPEBX1W4DXGI_FORMAT@@K@Z",
+"ResetTypedArrayElements": "DirectX::_SetAlphaChannelToOpaque",
+"__ImageBase": "_sub_140000000"
+},
+"2": {
+"?DirectX_SaveToTGAMemory@@YAJAEBUImage@DirectX@@AEAVBlob@2@@Z": "?SaveToTGAMemory@DirectX@@YAJAEBUImage@1@AEAVBlob@1@@Z",
+"?_EncodeTGAHeader@DirectX@@YAHAEBUImage@@AEAUTGA_HEADER@@AEAI@Z": "DirectX::_EncodeTGAHeader"
+},
+"3": {
+"?Deallocate@MemoryManager@@QEAAXPEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
+"?DirectX_Copy24bppScanline@DirectX@@YAXPEAX_KPEBX1@Z": "DirectX::_Copy24bppScanline"
+}
+}

@@ -1,0 +1,51 @@
+#include "f4_common.h"
+#include "BSTArray.h"
+#include "MemoryManager.h"
+#include <winsock2.h>
+#include <ws2tcpip.h>
+#include <stdint.h>
+#include <stdlib.h>
+
+// @f4 0x141b67bf0
+// BSTranslateFileError   bswin32fileutils.cpp:17
+namespace f4m_141b67c00 {
+uint32_t BSTranslateFileError_f(uint32_t value)
+{
+    switch (value)
+    {
+    case 0:
+        return 0;
+    case 2:
+        return 2;
+    case 3:
+        return 4;
+    case 0x13:
+        return 5;
+    case 0xb7:
+        return 3;
+    default:
+        return 6;
+    }
+}
+}   // namespace f4m_141b67c00
+
+// @f4 0x141b67c40
+// BSAddTrailingSlash   bswin32fileutils.cpp:47
+namespace f4m_141b67c50 {
+void BSAddTrailingSlash_f(char* text)
+{
+    int current = *text;
+    if (current != 0) {
+        int last;
+        do {
+            ++text;
+            last = current;
+            current = *text;
+        } while (current != 0);
+        if (last == '\\')
+            return;
+    }
+    text[0] = '\\';
+    text[1] = 0;
+}
+}   // namespace f4m_141b67c50

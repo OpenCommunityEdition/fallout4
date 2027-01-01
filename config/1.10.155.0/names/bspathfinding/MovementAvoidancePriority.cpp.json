@@ -1,0 +1,18 @@
+{
+"1": {
+"?MovementAvoidancePriority_Read@f4m_14253a260@@YAXPEAIPEAUStream_14253a260@1@@Z": "?Read@MovementAvoidancePriority@@QEAAXAEAVBSPathingStreamRead@@@Z",
+"?MovementAvoidancePriority_Write@Pair_14253a220@f4m_14253a220@@QEAAXPEAVStream_14253a220@2@@Z": "?Write@MovementAvoidancePriority@@QEBAXAEAVBSPathingStreamWrite@@@Z",
+"?atexit_f@f4m_142b3cae0@@YAXP6AXXZ@Z": "atexit",
+"?atexit_f@f4m_142b3caf0@@YAXP6AXXZ@Z": "atexit",
+"?atexit_f@f4m_142b3cb00@@YAXP6AXXZ@Z": "atexit",
+"?destroy_MaxPrioritySC@f4m_142b3cae0@@YAXXZ": "`dynamic atexit destructor for 'MovementAvoidancePriority::MaxPrioritySC''",
+"?destroy_MaxPrioritySC@f4m_142c03290@@YAXXZ": "`dynamic atexit destructor for 'MovementAvoidancePriority::MaxPrioritySC''",
+"?destroy_MinPrioritySC@f4m_142b3caf0@@YAXXZ": "`dynamic atexit destructor for 'MovementAvoidancePriority::MinPrioritySC''",
+"?destroy_MinPrioritySC@f4m_142c032a0@@YAXXZ": "`dynamic atexit destructor for 'MovementAvoidancePriority::MinPrioritySC''",
+"?destroy_StaticPrioritySC@f4m_142b3cb00@@YAXXZ": "`dynamic atexit destructor for 'MovementAvoidancePriority::StaticPrioritySC''",
+"?destroy_StaticPrioritySC@f4m_142c032b0@@YAXXZ": "`dynamic atexit destructor for 'MovementAvoidancePriority::StaticPrioritySC''",
+"?init_MaxPrioritySC@f4m_142b3cae0@@YAXXZ": "`dynamic initializer for 'MovementAvoidancePriority::MaxPrioritySC''",
+"?init_MinPrioritySC@f4m_142b3caf0@@YAXXZ": "`dynamic initializer for 'MovementAvoidancePriority::MinPrioritySC''",
+"?init_StaticPrioritySC@f4m_142b3cb00@@YAXXZ": "`dynamic initializer for 'MovementAvoidancePriority::StaticPrioritySC''"
+}
+}

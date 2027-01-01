@@ -1,0 +1,19 @@
+{
+"1": {
+"?DAT_142c630d0@f4m_141f7b1f0@@3QBDB": "??_C@_02DNLMNFDE@Et?$AA@",
+"?DAT_142e84f08@f4m_141f7b190@@3DB": "??_7hclBendStiffnessConstraintSet@@6B@",
+"?apply@hclBendStiffnessConstraintSet@f4m_141f7b1f0@@UEBAXPEAVhclSimClothInstance@2@PEBVhclClothInstance@2@HM_N@Z": "?apply@hclBendStiffnessConstraintSet@@UEBAXPEAVhclSimClothInstance@@PEBVhclClothInstance@@HM_N@Z",
+"?hclBendStiffnessConstraintSet_ctor@f4m_141f7b190@@YAPEAUConstraintSetObject_141f7b190@1@PEAU21@@Z": "??0hclBendStiffnessConstraintSet@@QEAA@XZ",
+"?hclBendStiffnessConstraintSet_spuElfsSupported@f4m_141f7b1e0@@YAIPEBVhclBendStiffnessConstraintSet@1@@Z": "?spuElfsSupported@hclBendStiffnessConstraintSet@@UEBAIXZ",
+"?hclBendStiffnessConstraintSet_spuSupported@f4m_141f7b1d0@@YAPEAEPEBXPEAE@Z": "?spuSupported@hclBendStiffnessConstraintSet@@UEBA?AVhkBool@@PEBVhclSimClothInstance@@@Z",
+"?hclConstraintSet_ctor@f4m_141f7b190@@YAXPEAXH@Z": "??0hclConstraintSet@@QEAA@W4hclConstraintSetType@@@Z",
+"?hkMonitorStream_m_instance@f4m_141f7b1f0@@3KA": "?hkMonitorStream__m_instance@@3V?$hkThreadLocalData@PEAVhkMonitorStream@@@@A",
+"?solveBendStiffnessBatch@f4m_141f7b1f0@@YAXHPEAVhkVector4f@1@PEBUParticleData@hclSimClothData@1@PEBXAEBVhkSimdFloat32@1@@Z": "?solveBendStiffnessBatch@@YAXHPEAVhkVector4f@@PEBUParticleData@hclSimClothData@@PEBXAEBVhkSimdFloat32@@@Z",
+"?solveBendStiffnessRestPoseConfigBatch@f4m_141f7b1f0@@YAXHPEAVhkVector4f@1@PEBUParticleData@hclSimClothData@1@PEBXAEBVhkSimdFloat32@1@@Z": "?solveBendStiffnessRestPoseConfigBatch@@YAXHPEAVhkVector4f@@PEBUParticleData@hclSimClothData@@PEBXAEBVhkSimdFloat32@@@Z",
+"?solveBendStiffnessRestPoseConfigBatch@f4m_141f7b4b0@@YAXHPEAVhkVector4f@@PEBUParticleData@hclSimClothData@1@PEBXAEBVhkSimdFloat32@@@Z": "?solveBendStiffnessRestPoseConfigBatch@@YAXHPEAVhkVector4f@@PEBUParticleData@hclSimClothData@@PEBXAEBVhkSimdFloat32@@@Z",
+"DAT_142c5b760": "__xmm@3f8000003f8000003f8000003f800000"
+},
+"2": {
+"?solveBendStiffnessBatch@f4m_141f7b310@@YAXHPEAVhkVector4f@@PEBUParticleData@hclSimClothData@1@PEBXAEBVhkSimdFloat32@@@Z": "?solveBendStiffnessBatch@@YAXHPEAVhkVector4f@@PEBUParticleData@hclSimClothData@@PEBXAEBVhkSimdFloat32@@@Z"
+}
+}

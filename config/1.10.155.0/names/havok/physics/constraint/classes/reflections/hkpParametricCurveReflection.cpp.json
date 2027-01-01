@@ -1,0 +1,10 @@
+{
+"1": {
+"?hkClass_ctor@f4m_142affc20@@YAXPEAXPEBD0I_JH2H2H22HH@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
+"?hkReferencedObjectClass_f@f4m_142affc20@@3PAEA": "?hkReferencedObjectClass@@3VhkClass@@B",
+"?hkpParametricCurveClass_f@f4m_141de7680@@3PAEA": "?hkpParametricCurveClass@@3VhkClass@@B",
+"?hkpParametricCurveClass_f@f4m_142affc20@@3PAEA": "?hkpParametricCurveClass@@3VhkClass@@B",
+"?hkpParametricCurve_staticClass@f4m_141de7680@@YAPEAXXZ": "?staticClass@hkpParametricCurve@@SAAEBVhkClass@@XZ",
+"?init_hkpParametricCurveClass@f4m_142affc20@@YAXXZ": "`dynamic initializer for 'hkpParametricCurveClass''"
+}
+}

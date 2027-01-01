@@ -1,0 +1,28 @@
+{
+"1": {
+"?DAT_142e0eae0@f4m_141b358a0@@3QBIB": "data_142e0eae0",
+"?DAT_142e0eae0@f4m_141b35900@@3PAIA": "data_142e0eae0",
+"?DAT_145b65ce8@f4m_141b35790@@3EA": "data_145b65ce8",
+"?DAT_145b65ce8@f4m_141b357c0@@3EA": "data_145b65ce8",
+"?DAT_145b65ce8@f4m_141b357e0@@3EA": "data_145b65ce8",
+"?DAT_145b65ce8@f4m_141b35810@@3EA": "data_145b65ce8",
+"?DAT_145b65ce8@f4m_141b35830@@3_NA": "data_145b65ce8",
+"?DAT_145b65ce8@f4m_141b35870@@3EA": "data_145b65ce8",
+"?DAT_145b65cf0@f4m_141b357e0@@3PAEA": "data_145b65cf0",
+"?DAT_145b65cf0@f4m_141b35810@@3PAEA": "data_145b65cf0",
+"?DAT_145b65cf0@f4m_141b35830@@3PAEA": "data_145b65cf0",
+"?DAT_145b65cf0@f4m_141b35870@@3PAEA": "data_145b65cf0",
+"?DAT_145b65d18@f4m_141b35790@@3PAEA": "data_145b65d18",
+"?DAT_145b65d18@f4m_141b357c0@@3PAEA": "data_145b65d18",
+"?DAT_145b65d18@f4m_141b35830@@3PAEA": "data_145b65d18",
+"?DAT_145b65d18@f4m_141b35870@@3PAEA": "data_145b65d18",
+"?getCrc32OnBtHid_f@f4m_141b358a0@@YAIEPEBEH@Z": "getCrc32OnBtHid",
+"?hasCrcErrorOnBtHid_f@f4m_141b35900@@YA_NEPEBEH@Z": "hasCrcErrorOnBtHid",
+"?libpadDeviceLock@f4m_141b35790@@YAHXZ": "_libpadDeviceLock",
+"?libpadDeviceUnlock@f4m_141b357c0@@YAXXZ": "_libpadDeviceUnlock",
+"?libpadGiantLock@f4m_141b357e0@@YAHXZ": "_libpadGiantLock",
+"?libpadGiantUnlock@f4m_141b35810@@YAXXZ": "_libpadGiantUnlock",
+"?libpadInitializeUtility@f4m_141b35830@@YAXXZ": "_libpadInitializeUtility",
+"?libpadTerminateUtility@f4m_141b35870@@YAXXZ": "_libpadTerminateUtility"
+}
+}

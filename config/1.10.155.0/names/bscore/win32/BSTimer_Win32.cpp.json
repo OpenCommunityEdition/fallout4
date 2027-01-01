@@ -1,0 +1,7 @@
+{
+"1": {
+"?BSTimer_GetHighPrecisionTime@f4m_141b1a1a0@@YA_JPEAX@Z": "?GetHighPrecisionTime@BSTimer@@IEBA_JXZ",
+"?BSTimer_Init@f4m_141b1a0f0@@YAXPEA_KI@Z": "?Init@BSTimer@@IEAAXI@Z",
+"?BSTimer_uiFrequency@f4m_141b1a0f0@@3_KA": "?uiFrequency@BSTimer@@1_KA"
+}
+}

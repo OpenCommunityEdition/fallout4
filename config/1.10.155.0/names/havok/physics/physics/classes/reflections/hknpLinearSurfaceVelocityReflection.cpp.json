@@ -1,0 +1,30 @@
+{
+"1": {
+"??2hknpLinearSurfaceVelocity@f4m_141e06410@@SAPEAX_KPEAX@Z": "??2hknpLinearSurfaceVelocity@@SAPEAX_KPEAX@Z",
+"?DAT_142dba678@f4m_141e063c0@@3EA": "??_7hknpLinearSurfaceVelocity@@6B@",
+"?DAT_142dba678@f4m_141e063f0@@3PAEA": "??_7hknpLinearSurfaceVelocity@@6B@",
+"?DAT_142dba678@f4m_141e06400@@3PAEA": "??_7hknpLinearSurfaceVelocity@@6B@",
+"?DAT_143861c30@f4m_142b10f40@@3_KA": "hknpLinearSurfaceVelocityClass_Members+0x10",
+"?DAT_143861c58@f4m_142b10f40@@3_KA": "hknpLinearSurfaceVelocityClass_Members+0x38",
+"?cleanupLoadedObjecthknpLinearSurfaceVelocity_f@f4m_141e063e0@@YAXPEAUObject@1@@Z": "cleanupLoadedObjecthknpLinearSurfaceVelocity",
+"?cleanupLoadedObjecthknpLinearSurfaceVelocity_f@f4m_142b10f60@@YAXPEAX@Z": "cleanupLoadedObjecthknpLinearSurfaceVelocity",
+"?finishLoadedObjecthknpLinearSurfaceVelocity_f@f4m_141e063c0@@YAXPEAX@Z": "finishLoadedObjecthknpLinearSurfaceVelocity",
+"?finishLoadedObjecthknpLinearSurfaceVelocity_f@f4m_142b10f60@@YAXPEAX@Z": "finishLoadedObjecthknpLinearSurfaceVelocity",
+"?getVtablehknpLinearSurfaceVelocity_f@f4m_141e063f0@@YAPEAXXZ": "getVtablehknpLinearSurfaceVelocity",
+"?getVtablehknpLinearSurfaceVelocity_f@f4m_142b10f60@@YAPEAXXZ": "getVtablehknpLinearSurfaceVelocity",
+"?hkClass_ctor@f4m_142b10ed0@@YAXPEAXPEBD0I_JH0I0I22HH@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
+"?hknpLinearSurfaceVelocityClass_Members_f@f4m_142b10ed0@@3PAEA": "hknpLinearSurfaceVelocityClass_Members",
+"?hknpLinearSurfaceVelocityClass_f@f4m_141e063b0@@3PAEA": "?hknpLinearSurfaceVelocityClass@@3VhkClass@@B",
+"?hknpLinearSurfaceVelocityClass_f@f4m_142b10ed0@@3PAEA": "?hknpLinearSurfaceVelocityClass@@3VhkClass@@B",
+"?hknpLinearSurfaceVelocityEnums@f4m_142b10ed0@@3PAEA": "hknpLinearSurfaceVelocityEnums",
+"?hknpLinearSurfaceVelocityProjectMethodEnum@f4m_142b10f40@@3_KA": "?hknpLinearSurfaceVelocityProjectMethodEnum@@3PEBVhkClassEnum@@EB",
+"?hknpLinearSurfaceVelocityTypeInfo_f@f4m_142b10f60@@3UTypeInfo_142b10f60@1@A": "?hknpLinearSurfaceVelocityTypeInfo@@3VhkTypeInfo@@B",
+"?hknpLinearSurfaceVelocity_ctor@f4m_141e06400@@YAPEAUObject@1@PEAU21@@Z": "??0hknpLinearSurfaceVelocity@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
+"?hknpLinearSurfaceVelocity_staticClass@f4m_141e063b0@@YAPEAXXZ": "?staticClass@hknpLinearSurfaceVelocity@@SAAEBVhkClass@@XZ",
+"?hknpSurfaceVelocityClass@f4m_142b10ed0@@3PAEA": "?hknpSurfaceVelocityClass@@3VhkClass@@B",
+"?hknpSurfaceVelocitySpaceEnum@f4m_142b10f40@@3_KA": "?hknpSurfaceVelocitySpaceEnum@@3PEBVhkClassEnum@@EB",
+"?init_hknpLinearSurfaceVelocityClass@f4m_142b10ed0@@YAXXZ": "`dynamic initializer for 'hknpLinearSurfaceVelocityClass''",
+"?init_hknpLinearSurfaceVelocityClass_Members@f4m_142b10f40@@YAXXZ": "`dynamic initializer for 'hknpLinearSurfaceVelocityClass_Members''",
+"?init_hknpLinearSurfaceVelocityTypeInfo@f4m_142b10f60@@YAXXZ": "`dynamic initializer for 'hknpLinearSurfaceVelocityTypeInfo''"
+}
+}

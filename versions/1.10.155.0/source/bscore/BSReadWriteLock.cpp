@@ -1,0 +1,375 @@
+#include "f4_common.h"
+#include "BSTArray.h"
+#include "BSSpinLock.h"
+#include <intrin.h>
+#include <new>
+#include <cctype>
+#include <ctype.h>
+#include <cstdint>
+#include <windows.h>
+#include <stdint.h>
+#include <string.h>
+
+// @f4 0x141b10900
+// BSReadWriteLock::BSReadWriteLock   bsreadwritelock.cpp:16
+namespace f4m_141b10910 {
+// The game's reader/writer lock: the writing thread's id and the lock count, both read and written across threads.
+class BSReadWriteLock
+{
+public:
+	BSReadWriteLock* BSReadWriteLock_ctor();
+
+	volatile long writerThread;  // 00
+	volatile long lockCount;     // 04
+};
+
+// Sets the lock up free (no writer, count 0) and returns it; it sits with the lock's other functions
+// (TryLockWrite at 0x141b10ba0, UnlockWrite at 0x141b10c00) and does what its constructor does.
+BSReadWriteLock* BSReadWriteLock::BSReadWriteLock_ctor()
+{
+	writerThread = 0;
+	lockCount = 0;
+	return this;
+}
+}   // namespace f4m_141b10910
+
+// @f4 0x141b10920
+// BSReadWriteLock::LockForRead   bsreadwritelock.cpp:27
+namespace f4m_141b10930 {
+// src: PC_PDB_2019 0x141b10930
+
+extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
+extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
+
+struct SpinCount_141b10930 { unsigned int count; };
+
+class BSReadWriteLock
+{
+public:
+    void LockForRead();
+
+    unsigned int uiWriterThread;
+    volatile long uiLock;
+};
+
+void BSReadWriteLock::LockForRead()
+{
+    if (uiWriterThread == GetCurrentThreadId())
+    {
+        _InterlockedIncrement(&uiLock);
+        return;
+    }
+    long expected = static_cast<long>(uiLock & 0xfffffff);
+    SpinCount_141b10930 spins = { 0 };
+    for (;;)
+    {
+        long old = _InterlockedCompareExchange(&uiLock, expected + 1, expected);
+        if (old == expected)
+            break;
+        if (old < 0)
+        {
+            if (spins.count < 10000)
+            {
+                ++spins.count;
+                Sleep(0);
+            }
+            else
+                Sleep(1);
+            old = uiLock;
+        }
+        expected = old & 0xfffffff;
+    }
+}
+}   // namespace f4m_141b10930
+
+// @f4 0x141b109a0
+// BSReadWriteLock::LockForWrite   bsreadwritelock.cpp:75
+namespace f4m_141b109b0 {
+// src: PC_PDB_2019 0x141b109b0
+
+extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void);
+extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
+
+// Experiment v4: the spin counter lives in a one-field local struct.
+// Q5: BSReadWriteLock not in shared headers.
+// Pack PDB names uiLock as volatile unsigned int; field typed volatile long so
+// Interlocked* takes it without a cast (Q1 refused the cast in v1). Same 4-byte slot.
+class BSReadWriteLock {
+public:
+	unsigned int uiWriterThread;
+	volatile long uiLock;
+
+	void LockForWrite();
+};
+
+void BSReadWriteLock::LockForWrite()
+{
+	unsigned int threadId = GetCurrentThreadId();
+	if (uiWriterThread == threadId) {
+		_InterlockedIncrement(&uiLock);
+		return;
+	}
+
+	struct SpinCount { unsigned int value; } spins;
+	spins.value = 0;
+	while (_InterlockedCompareExchange(&uiLock, static_cast<long>(0x80000001), 0) != 0) {
+		if (spins.value < 10000) {
+			++spins.value;
+			Sleep(0);
+		} else {
+			Sleep(1);
+		}
+	}
+
+	uiWriterThread = threadId;
+	_mm_mfence();
+}
+}   // namespace f4m_141b109b0
+
+// @f4 0x141b10a30
+// BSReadWriteLock::LockForReadAndWrite   bsreadwritelock.cpp:103
+namespace f4m_141b10a40 {
+extern "C" unsigned long (*imp_GetCurrentThreadId)();
+extern "C" void (*imp_Sleep)(unsigned long);
+
+struct BSReadWriteLock {
+    void LockForReadAndWrite();
+    unsigned int owningThread;
+    long lockCount;
+};
+
+// src: PC_PDB_2019 0x141b10a40
+void BSReadWriteLock::LockForReadAndWrite()
+{
+    if (owningThread == imp_GetCurrentThreadId()) {
+        _InterlockedIncrement(&lockCount);
+    } else {
+        unsigned int uiSpins = 0;
+        long lPrevious = _InterlockedCompareExchange(&lockCount, 1, 0);
+        while (lPrevious != 0) {
+            if (uiSpins < 10000) {
+                ++uiSpins;
+                imp_Sleep(0);
+            } else {
+                imp_Sleep(1);
+            }
+            lPrevious = _InterlockedCompareExchange(&lockCount, 1, 0);
+        }
+    }
+}
+}   // namespace f4m_141b10a40
+
+// @f4 0x141b10aa0
+// BSReadWriteLock::StartWriteLock   bsreadwritelock.cpp:131
+namespace f4m_141b10ab0 {
+extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void);
+extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
+
+// src: PDB 1.10.155
+struct BSReadWriteLock {
+    enum {
+        kFastSpinThreshold = 10000,
+        kLockWrite = 0x80000000
+    };
+
+    unsigned int uiWriterThread;     // 00
+    volatile unsigned int uiLock;    // 04
+};
+
+// src: PDB 1.10.155
+// BSReadWriteLock::StartWriteLock
+void BSReadWriteLock_StartWriteLock(BSReadWriteLock* lock)
+{
+    unsigned long currentThreadId = GetCurrentThreadId();
+
+    if (lock->uiWriterThread != currentThreadId) {
+        unsigned int spinCount = 0;
+        while (_InterlockedCompareExchange((long*)&lock->uiLock, BSReadWriteLock::kLockWrite | 1, 1) != 1) {
+            unsigned long sleepMs;
+            if (spinCount < BSReadWriteLock::kFastSpinThreshold) {
+                ++spinCount;
+                sleepMs = 0;
+            } else {
+                sleepMs = 1;
+            }
+            Sleep(sleepMs);
+        }
+        lock->uiWriterThread = (unsigned int)currentThreadId;
+        _mm_mfence();
+    }
+}
+}   // namespace f4m_141b10ab0
+
+// @f4 0x141b10b20
+// BSReadWriteLock::TryLockForRead   bsreadwritelock.cpp:157
+namespace f4m_141b10b30 {
+bool BSReadWriteLock_TryLockForRead(BSSpinLock* lock)
+{
+    if (lock->owningThread == GetCurrentThreadId())
+    {
+        _InterlockedIncrement((long*)&lock->lockCount);
+        return true;
+    }
+
+    uint32_t expected = lock->lockCount & 0xfffffff;
+    uint32_t observed = (uint32_t)_InterlockedCompareExchange((long*)&lock->lockCount, expected + 1, expected);
+
+    while ((int32_t)observed >= 0 && observed != expected)
+    {
+        expected = observed & 0xfffffff;
+        observed = (uint32_t)_InterlockedCompareExchange((long*)&lock->lockCount, expected + 1, expected);
+    }
+
+    return (uint8_t)((observed >> 31) == 0);
+}
+}   // namespace f4m_141b10b30
+
+// @f4 0x141b10b90
+// BSReadWriteLock::TryLockForWrite   bsreadwritelock.cpp:194
+namespace f4m_141b10ba0 {
+extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
+
+// A reader/writer lock: the writing thread at 0, the lock count at 4 (bit 31: held for writing).  src: modding community (F4SE BSReadWriteLock)
+class BSReadWriteLock {
+public:
+    bool TryLockWrite();
+
+    uint32_t threadID;
+    volatile long lockValue;
+};
+
+// Takes the lock for writing if it is free (or already this thread's), without waiting.  src: modding community (CommonLibF4 + Address Library, try_lock_write)
+bool BSReadWriteLock::TryLockWrite()
+{
+    uint32_t thread = GetCurrentThreadId();
+    if (threadID == thread) {
+        _InterlockedIncrement(&lockValue);
+        return true;
+    }
+    bool locked = _InterlockedCompareExchange(&lockValue, static_cast<long>(0x80000001), 0) == 0;
+    if (locked) {
+        threadID = thread;
+        _mm_mfence();
+    }
+    return locked;
+}
+}   // namespace f4m_141b10ba0
+
+// @f4 0x141b10be0
+// BSReadWriteLock::UnlockRead   bsreadwritelock.cpp:224
+namespace f4m_141b10bf0 {
+// Object with a reference count at offset 4.
+struct FUN_141b10bf0_Object {
+    uint32_t unk00;
+    long refCount;
+};
+
+// Atomically decrement the object's reference count.
+void BSReadWriteLock_UnlockRead(FUN_141b10bf0_Object* obj)
+{
+    _InterlockedDecrement(&obj->refCount);
+}
+}   // namespace f4m_141b10bf0
+
+// @f4 0x141b10bf0
+// BSReadWriteLock::UnlockWrite   bsreadwritelock.cpp:240
+namespace f4m_141b10c00 {
+// A reader/writer lock: the writing thread at 0, the lock count at 4 (bit 31: held for writing).  src: modding community (F4SE BSReadWriteLock)
+class BSReadWriteLock {
+public:
+    void UnlockWrite();
+
+    volatile uint32_t threadID;
+    volatile long lockValue;
+};
+
+// Releases one write hold: the last one clears the owner and the count, others just count down.  src: modding community (F4SE 0.6.23)
+void BSReadWriteLock::UnlockWrite()
+{
+    if (lockValue - 1 == 0x80000000) {
+        threadID = 0;
+        _mm_mfence();
+        _InterlockedExchange(&lockValue, 0);
+    } else {
+        _InterlockedDecrement(&lockValue);
+    }
+}
+}   // namespace f4m_141b10c00
+
+// @f4 0x141b10c20
+// BSReadWriteLock::IsWritingThread   bsreadwritelock.cpp:267
+namespace f4m_141b10c30 {
+extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
+
+// src: reasoned; a lock whose first 32 bits are the owning thread id
+struct Lock_141b10c30 {
+    unsigned long owningThread;  // 00
+};
+
+// src: Windows import (GetCurrentThreadId); true when the calling thread owns the lock. Name unknown.
+bool BSReadWriteLock_IsWritingThread(const Lock_141b10c30* lock)
+{
+    return GetCurrentThreadId() == lock->owningThread;
+}
+}   // namespace f4m_141b10c30
+
+// @f4 0x141b10c40
+// BSAutoReadAndWriteLock::BSAutoReadAndWriteLock   bsreadwritelock.cpp:279
+namespace f4m_141b10c50 {
+struct Arg1;
+struct Object;
+
+struct Arg1
+{
+	unsigned int u0;
+};
+
+struct Object
+{
+	Arg1* p0;
+};
+
+extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
+void BSReadWriteLock_LockForWrite(Arg1*);
+void BSReadWriteLock_LockForReadAndWrite(Arg1*);
+
+Object* BSAutoReadAndWriteLock_ctor(Object* apThis, Arg1* apArg1)
+{
+	apThis->p0 = apArg1;
+	unsigned int r0 = (unsigned int)GetCurrentThreadId();
+	Arg1* v0 = apThis->p0;
+	if ((unsigned int)r0 == apArg1->u0)
+	{
+	BSReadWriteLock_LockForWrite(v0);
+	return apThis;
+	}
+	BSReadWriteLock_LockForReadAndWrite(v0);
+	return apThis;
+}
+}   // namespace f4m_141b10c50
+
+// @f4 0x141b10c90
+// BSAutoReadAndWriteLock::~BSAutoReadAndWriteLock   bsreadwritelock.cpp:289
+namespace f4m_141b10ca0 {
+// Holds a spin lock for its lifetime.  src: modding community (BSAutoLock)
+struct SpinLockGuard {
+    BSSpinLock* lock;
+};
+
+// Releases the guard's lock: the owning thread clears ownership on its last release, other releases just count down.
+void BSAutoReadAndWriteLock_dtor(SpinLockGuard* guard) {
+    BSSpinLock* lock = guard->lock;
+    if (GetCurrentThreadId() == lock->owningThread) {
+        lock = guard->lock;
+        if (lock->lockCount - 1 == 0x80000000) {
+            lock->owningThread = 0;
+            _mm_mfence();
+            _InterlockedExchange((long*)&lock->lockCount, 0);
+        } else {
+            _InterlockedDecrement((long*)&lock->lockCount);
+        }
+    } else {
+        _InterlockedDecrement((long*)&guard->lock->lockCount);
+    }
+}
+}   // namespace f4m_141b10ca0

@@ -1,0 +1,22 @@
+{
+"1": {
+"?AITimeStamp_LoadGame@f4m_140e8f200@@YAXPEAMPEAUSaveStream_140e8f200@1@@Z": "?LoadGame@AITimeStamp@@QEAAXPEAVBGSLoadGameBuffer@@@Z",
+"?AITimer_fTimer@f4m_140e8f060@@3MA": "?fTimer@AITimer@@1MA",
+"?AITimer_fTimer@f4m_140e8f200@@3MB": "?fTimer@AITimer@@1MA",
+"?BGSLoadGameBuffer_LoadDataEndian@f4m_140e8f200@@YAXPEAUSaveStream_140e8f200@1@PEAXII@Z": "?LoadDataEndian@BGSLoadGameBuffer@@QEAAXPEAXII@Z",
+"?DAT_142c48d68@f4m_140e8f200@@3MB": "__real@7f7fffff",
+"?DAT_142c4b1f4@f4m_140e8f200@@3MB": "__real@ff7fffff",
+"?ExpandBuffer@BGSSaveGameBuffer@f4m_140e8f060@@IEAAXI@Z": "?ExpandBuffer@BGSSaveGameBuffer@@IEAAXI@Z",
+"?SaveGame@AITimer@f4m_140e8f060@@QEBAXPEAVBGSSaveGameBuffer@2@@Z": "?SaveGame@AITimer@@QEBAXPEAVBGSSaveGameBuffer@@@Z",
+"AITimer_LoadGame": "?LoadGame@AITimer@@QEAAXPEAVBGSLoadGameBuffer@@@Z",
+"AITimer_fTimer": "?fTimer@AITimer@@1MA",
+"BGSLoadGameBuffer_LoadDataEndian": "?LoadDataEndian@BGSLoadGameBuffer@@QEAAXPEAXII@Z",
+"DAT_142c48d68": "__real@7f7fffff",
+"DAT_142c4b1f4": "__real@ff7fffff"
+},
+"2": {
+"?AITimer_fTimer@f4m_140e8f180@@3MA": "?fTimer@AITimer@@1MA",
+"?ExpandBuffer@BGSSaveGameBuffer@f4m_140e8f180@@IEAAXI@Z": "?ExpandBuffer@BGSSaveGameBuffer@@IEAAXI@Z",
+"?SaveGame@AITimeStamp@f4m_140e8f180@@QEBAXPEAVBGSSaveGameBuffer@2@@Z": "?SaveGame@AITimeStamp@@QEBAXPEAVBGSSaveGameBuffer@@@Z"
+}
+}

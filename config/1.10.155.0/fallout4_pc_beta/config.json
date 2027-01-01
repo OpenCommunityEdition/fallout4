@@ -1,0 +1,10 @@
+{
+    // Fallout4Beta.exe 1.10.155.0, built on Oct 20 2019 at 14:47:50 UTC from the configuration `x64 Release Beta`, 17 minutes before the other.
+    // It has assertions, more members in some classes and half again as many functions. Other flags than the other program's gain next to nothing.
+    "executable": "Fallout4Beta",
+    "date": "Oct 20 2019 14:47:50",
+    "description": "Test build",
+    "sha256": {"exe": "541a4967cdd1cfeacef872a0b919a45f7e90ffd83ae5fdf49b9c82e1152bdee6", "pdb": "9398b7f82aa08e0b95cb88744af433e57303175f5085cf64ec45f04e9081a099"},
+    // Source, flags and compiled objects are those of the other program.
+    "shares": "fallout4_pc_final"
+}

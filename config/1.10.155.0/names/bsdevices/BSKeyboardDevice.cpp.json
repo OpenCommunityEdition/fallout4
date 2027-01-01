@@ -1,0 +1,29 @@
+{
+"1": {
+"??0BSFixedStringCS@f4m_141b31740@@QEAA@PEBD@Z": "??0BSFixedStringCS@@QEAA@PEBD@Z",
+"??0BSFixedStringCS@f4m_141b31740@@QEAA@XZ": "??0BSFixedStringCS@@QEAA@XZ",
+"??1BSFixedStringCS@f4m_141b31740@@QEAA@XZ": "??1BSFixedStringCS@@QEAA@XZ",
+"??4BSFixedStringCS@f4m_141b31740@@QEAAAEAV01@$$QEAV01@@Z": "??4BSFixedStringCS@@QEAAAEAV0@$$QEAV0@@Z",
+"??4BSFixedStringCS@f4m_141b31740@@QEAAAEAV01@AEBV01@@Z": "??4BSFixedStringCS@@QEAAAEAV0@AEBV0@@Z",
+"?BSInputDevice_LoadButtonInfoFromStream@f4m_141b31600@@YAXPEAUDevice_141b31600@1@PEAULayoutData_141b31600@1@@Z": "?LoadButtonInfoFromStream@BSInputDevice@@IEAA_NAEAVNiBinaryStream@@@Z",
+"?BSKeyboardDevice_LoadLocaleDiffsFromStream@f4m_141b31600@@YAXPEAUDevice_141b31600@1@PEAULayoutData_141b31600@1@@Z": "?LoadLocaleDiffsFromStream@BSKeyboardDevice@@IEAAXAEAVNiBinaryStream@@@Z",
+"?BSKeyboardDevice_ctor@f4m_141b31600@@YAPEAUDevice_141b31600@1@PEAU21@@Z": "??0BSKeyboardDevice@@QEAA@XZ",
+"?BSKeyboardDevice_scalar_deleting_destructor@f4m_141b31910@@YAPEAUObj@1@PEAU21@I@Z": "??_EBSKeyboardDevice@@UEAAPEAXI@Z",
+"?GenerateCRC@BSCRC32@f4m_141b31740@@YAXAEAIII@Z": "?GenerateCRC@BSCRC32@@YAXAEAIII@Z",
+"?GetLine@NiBinaryStream@f4m_141b31740@@QEAA_KPEAD_K@Z": "?GetLine@NiBinaryStream@@QEAA_KPEAD_K@Z",
+"?LoadLocaleDiffsFromStream@BSKeyboardDevice@f4m_141b31740@@IEAAXAEAVNiBinaryStream@2@@Z": "?LoadLocaleDiffsFromStream@BSKeyboardDevice@@IEAAXAEAVNiBinaryStream@@@Z",
+"?NiMemStream_ctor@f4m_141b31600@@YAXPEAULayoutData_141b31600@1@PEBD_K@Z": "??0NiMemStream@@QEAA@PEBX_K@Z",
+"?NiMemStream_dtor@f4m_141b31600@@YAXPEAULayoutData_141b31600@1@@Z": "??1NiMemStream@@UEAA@XZ",
+"BSInputDevice_ClearButtonMap": "?ClearButtonMap@BSInputDevice@@IEAAXXZ",
+"BSTScatterTableBase_dtor": "??1?$BSTScatterTableBase@U?$BSTScatterTableTraits@VBSFixedStringCS@@IUBSTScatterTableDefaultKVStorage@@U?$BSTScatterTableDefaultHashPolicy@VBSFixedStringCS@@@@U?$BSTScatterTableHeapAllocator@U?$BSTScatterTableEntry@VBSFixedStringCS@@IUBSTScatterTableDefaultKVStorage@@@@@@$07@@@@IEAA@XZ",
+"BSTScatterTableBase_dtor_2": "??1?$BSTScatterTableBase@U?$BSTScatterTableTraits@IPEAUInputButton@BSInputDevice@@UBSTScatterTableDefaultKVStorage@@U?$BSTScatterTableDefaultHashPolicy@I@@U?$BSTScatterTableHeapAllocator@U?$BSTScatterTableEntry@IPEAUInputButton@BSInputDevice@@UBSTScatterTableDefaultKVStorage@@@@@@$07@@@@IEAA@XZ",
+"DAT_142e0db18": "??_7BSInputDevice@@6B@",
+"DAT_142e0e448": "??_7BSKeyboardDevice@@6B@",
+"DAT_143846610": "?deadbeef@?1??QTerminatorAddr@?$BSTScatterTableKernel@U?$BSTScatterTableTraits@IPEAUInputButton@BSInputDevice@@UBSTScatterTableDefaultKVStorage@@U?$BSTScatterTableDefaultHashPolicy@I@@U?$BSTScatterTableHeapAllocator@U?$BSTScatterTableEntry@IPEAUInputButton@BSInputDevice@@UBSTScatterTableDefaultKVStorage@@@@@@$07@@@@SAPEAU?$BSTScatterTableEntry@IPEAUInputButton@BSInputDevice@@UBSTScatterTableDefaultKVStorage@@@@XZ@4PAEA",
+"DAT_143846614": "?deadbeef@?1??QTerminatorAddr@?$BSTScatterTableKernel@U?$BSTScatterTableTraits@VBSFixedStringCS@@IUBSTScatterTableDefaultKVStorage@@U?$BSTScatterTableDefaultHashPolicy@VBSFixedStringCS@@@@U?$BSTScatterTableHeapAllocator@U?$BSTScatterTableEntry@VBSFixedStringCS@@IUBSTScatterTableDefaultKVStorage@@@@@@$07@@@@SAPEAU?$BSTScatterTableEntry@VBSFixedStringCS@@IUBSTScatterTableDefaultKVStorage@@@@XZ@4PAEA",
+"DAT_1438cc980": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
+"DAT_1438cce00": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
+"MemoryManager_Deallocate": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
+"MemoryManager_UpdateInitState": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z"
+}
+}

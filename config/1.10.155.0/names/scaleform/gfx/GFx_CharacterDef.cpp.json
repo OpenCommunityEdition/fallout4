@@ -1,0 +1,8 @@
+{
+"1": {
+"?GFx_CharacterDef_Display@f4m_14239d890@@YAXXZ": "?Display@CharacterDef@GFx@Scaleform@@UEAAXAEAVDisplayContext@23@PEAVDisplayObjectBase@23@@Z",
+"?InitIdentityMatrix142b31a40@f4m_142b31a40@@YAXXZ": "`dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity''",
+"?Render_Matrix3x4_Identity@f4m_142b31a40@@3UMatrix3x4@1@A": "?Identity@?$Matrix3x4@M@Render@Scaleform@@2V123@A",
+"TimelineDef_Frame_DestroyTags": "?DestroyTags@Frame@TimelineDef@GFx@Scaleform@@QEAAXXZ"
+}
+}

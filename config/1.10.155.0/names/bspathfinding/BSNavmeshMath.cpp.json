@@ -1,0 +1,108 @@
+{
+"1": {
+"?BSNavmeshMath_AngleWithinRange@f4m_1424c9160@@YA_NMMM_N@Z": "?AngleWithinRange@BSNavmeshMath@@SA_NMMM_N@Z",
+"?BSNavmeshMath_CircleLineIntersection@f4m_1424c8830@@YA_NAEBUCircle3@1@AEBUSegment3@1@AEAULineCircleHit@1@@Z": "?CircleLineIntersection@BSNavmeshMath@@SA_NAEBUSphere@@AEBUSegment@@AEAUCSIResults@1@@Z",
+"?BSNavmeshMath_CircleLineIntersection@f4m_1424c8a80@@YA_NAEBUFlatCircle@1@AEBUCircleSegment@1@AEAUCircleIntersections@1@@Z": "?CircleLineIntersection@BSNavmeshMath@@SA_NAEBUSphere@@AEBUSegment@@AEAUCSIResults@1@@Z",
+"?BSNavmeshMath_CircleSegmentIntersection@f4m_1424c8a80@@YA_NAEBUFlatCircle@1@AEBUCircleSegment@1@AEAUCircleIntersections@1@@Z": "?CircleSegmentIntersection@BSNavmeshMath@@SA_NAEBUSphere@@AEBUSegment@@AEAUCSIResults@1@@Z",
+"?BSNavmeshMath_ClosestPointOnSegmentToLine@f4m_1424c7180@@YAXAEBUNavPoint2@1@000AEAU21@@Z": "?ClosestPointOnSegmentToLine@BSNavmeshMath@@SAXAEBVNiPoint2@@000AEAV2@@Z",
+"?BSNavmeshMath_ComputeTangentPoints@f4m_1424c8ce0@@YAHAEBVSphere@1@0W4ANGLE_DIRECTION@1@AEAVSphereTangents@1@@Z": "?ComputeTangentPoints@BSNavmeshMath@@SAHAEBUSphere@@0W4ANGLE_DIRECTION@@AEAUCCTResults@1@@Z",
+"?BSNavmeshMath_ComputeTriangleXYArea@f4m_1424c8440@@YAMPEBUPoint2_1424c8440@1@00@Z": "?ComputeTriangleXYArea@BSNavmeshMath@@SAMAEBVNiPoint3@@00@Z",
+"?BSNavmeshMath_DoTrianglesOverlap2D@f4m_1424ca030@@YA_NAEBUNiPoint3@1@00000@Z": "?DoTrianglesOverlap2D@BSNavmeshMath@@SA_NAEBVNiPoint3@@00000@Z",
+"?BSNavmeshMath_Find2DIntersection@f4m_1424c6c40@@YA_NAEBUNavPoint2@1@000AEAU21@@Z": "?Find2DIntersection@BSNavmeshMath@@SA_NAEBVNiPoint2@@000PEAV2@@Z",
+"?BSNavmeshMath_Find2DIntersectionStable@f4m_1424c77c0@@YA_NAEBUPoint@1@000AEAU21@@Z": "?Find2DIntersectionStable@BSNavmeshMath@@SA_NAEBVNiPoint3@@000PEAV2@@Z",
+"?BSNavmeshMath_Find2DIntersection_2@f4m_1424ca030@@YA_NAEBUNiPoint3@1@000@Z": "?Find2DIntersection@BSNavmeshMath@@SA_NAEBVNiPoint3@@000@Z",
+"?BSNavmeshMath_Get2DBaryCentricCoord@f4m_1424c5240@@YA_NPEBUPoint2_1424c5240@1@000PEAUObject_1424c5240@1@@Z": "?Get2DBaryCentricCoord@BSNavmeshMath@@SA_NAEBVNiPoint2@@000AEAVNiPoint3@@@Z",
+"?BSNavmeshMath_IsPointInsideTriangle@f4m_1424ca030@@YA_NAEBUNiPoint3@1@000AEAMMM@Z": "?IsPointInsideTriangle@BSNavmeshMath@@SA_NAEBVNiPoint3@@000AEAMMM@Z",
+"?BSNavmeshMath_IsPointLeft@f4m_1424c5010@@YA_NAEBUVec2@1@00@Z": "?IsPointLeft@BSNavmeshMath@@SA_NAEBVNiPoint3@@00@Z",
+"?BSNavmeshMath_IsSphereContained@f4m_1424c8650@@YA_NAEBUNiPoint3@1@M0M@Z": "?IsSphereContained@BSNavmeshMath@@SA_NAEBVNiPoint3@@M0M@Z",
+"?BSNavmeshMath_LineSegment2DIntersection@f4m_1424c70c0@@YA_NPEAM000@Z": "?LineSegment2DIntersection@BSNavmeshMath@@SA_NAEBVNiPoint2@@000@Z",
+"?BSNavmeshMath_SqrLengthFromVerticalSegment@f4m_1424c9680@@YAM_K0M@Z": "?SqrLengthFromVerticalSegment@BSNavmeshMath@@SAMAEBVNiPoint3@@0M@Z",
+"?CalculateTriangleNormalAndArea@BSNavmeshMath@f4m_1424ca620@@SAMAEBVNiPoint3@2@00AEAV32@@Z": "?CalculateTriangleNormalAndArea@BSNavmeshMath@@SAMAEBVNiPoint3@@00AEAV2@@Z",
+"?CheckSegmentsOverlap@BSNavmeshMath@f4m_1424c7ee0@@SA_NAEBVNiPoint3@@000@Z": "?CheckSegmentsOverlap@BSNavmeshMath@@SA_NAEBVNiPoint3@@000@Z",
+"?CheckSegmentsOverlap@BSNavmeshMath@f4m_1424c7fb0@@SA_NAEBVNiPoint3@2@000AEAM1@Z": "?CheckSegmentsOverlap@BSNavmeshMath@@SA_NAEBVNiPoint3@@000AEAM1@Z",
+"?ClosestPointsOnNavLines@f4m_1424c69e0@@YAXAEBUNavPoint3@1@000AEAU21@1@Z": "?ClosestPointsBetweenLines@BSNavmeshMath@@SAXAEBVNiPoint3@@000PEAV2@1@Z",
+"?ClosestPointsOnNavSegments@f4m_1424c7ba0@@YAXAEBUNavPoint3@1@000AEAMAEAU21@12@Z": "?ClosestPointBetweenSegments@BSNavmeshMath@@SAXAEBVNiPoint3@@000AEAMAEAV2@12@Z",
+"?ComputeIntervalIntersectionLine@BSNavmeshMath@f4m_1424ca750@@SA_NQEBM00MMMMMMMMPEAM1QEAM2@Z": "?ComputeIntervalIntersectionLine@BSNavmeshMath@@SA_NQEBM00MMMMMMMMPEAM1QEAM2@Z",
+"?ComputeNormalAngleToTangentsFromPoint@BSNavmeshMath@f4m_1424c81f0@@SA_NAEBUSphere@2@AEBVNiPoint3@@AEAUAngleSinCos@2@2@Z": "?ComputeNormalAngleToTangentsFromPoint@BSNavmeshMath@@SA_NAEBUSphere@@AEBVNiPoint3@@AEAUAngleSinCos@@2@Z",
+"?ComputeWorldBoxBounds@f4m_1424c4760@@YAAEAUAxisBounds@1@AEAU21@AEBUTransformedBounds@1@@Z": "??0AxisAlignedBoundingBox@BSNavmeshMath@@QEAA@AEBVOrientedBoundingBox@1@@Z",
+"?Contains2D@OrientedBoundingBox@BSNavmeshMath@f4m_1424c4570@@QEBA_NAEBVNiPoint3@@@Z": "?Contains2D@OrientedBoundingBox@BSNavmeshMath@@QEBA_NAEBVNiPoint3@@@Z",
+"?Contains@OrientedBoundingBox@BSNavmeshMath@f4m_1424c4370@@QEBA_NAEBVNiPoint3@@@Z": "?Contains@OrientedBoundingBox@BSNavmeshMath@@QEBA_NAEBVNiPoint3@@@Z",
+"?DAT_142c48d60@f4m_1424c6560@@3MA": "__real@3f800000",
+"?DAT_142c4b198@f4m_1424c5970@@3MB": "__real@3c23d70a",
+"?DAT_142c66a6c@f4m_142b39100@@3MA": "__real@43b40000",
+"?DEG_1_f@f4m_142b390e0@@3MA": "DEG_1",
+"?DEG_1_f@f4m_142b39100@@3MA": "DEG_1",
+"?DEG_360_f@f4m_142b39100@@3MA": "DEG_360",
+"?DEG_TO_RAD@f4m_142b390e0@@3MA": "DEG_TO_RAD",
+"?DistanceFromLine@BSNavmeshMath@f4m_1424c49e0@@SAMAEBVNiPoint3A@2@00@Z": "?DistanceFromLine@BSNavmeshMath@@SAMAEBVNiPoint3A@@00@Z",
+"?DistanceFromSegment@BSNavmeshMath@f4m_1424c4ae0@@SAMAEBVNiPoint3@2@00PEA_NPEAV32@@Z": "?DistanceFromSegment@BSNavmeshMath@@SAMAEBVNiPoint3@@00PEA_NPEAV2@@Z",
+"?Find2DIntersection@BSNavmeshMath@f4m_1424c6ea0@@SA_NAEBVNiPoint2@2@000@Z": "?Find2DIntersection@BSNavmeshMath@@SA_NAEBVNiPoint2@@000@Z",
+"?Find2DIntersection@BSNavmeshMath@f4m_1424c6fb0@@SA_NAEBVNiPoint3A@@000AEAV3@@Z": "?Find2DIntersection@BSNavmeshMath@@SA_NAEBVNiPoint3A@@000AEAV2@@Z",
+"?Float0To1@BSRandom@f4m_1424c9220@@YAMXZ": "?Float0To1@BSRandom@@YAMXZ",
+"?Get2DBaryCentricCoord@BSNavmeshMath@f4m_1424c5100@@SA_NAEBVNiPoint3@@000AEAV3@@Z": "?Get2DBaryCentricCoord@BSNavmeshMath@@SA_NAEBVNiPoint3@@000AEAV2@@Z",
+"?GetInnerAngle@BSNavmeshMath@f4m_1424c4d60@@SAMAEBVNiPoint3@@00@Z": "?GetInnerAngle@BSNavmeshMath@@SAMAEBVNiPoint3@@00@Z",
+"?GetIntersectionOfPlaneAndSegment@BSNavmeshMath@f4m_1424c5970@@SA_NAEBVNiPoint3A@2@M00AEAV32@@Z": "?GetIntersectionOfPlaneAndSegment@BSNavmeshMath@@SA_NAEBVNiPoint3A@@M00AEAV2@@Z",
+"?GetTriangleSmallestAngle@BSNavmeshMath@f4m_1424c4d60@@SAMAEBVNiPoint3@@00@Z": "?GetTriangleSmallestAngle@BSNavmeshMath@@SAMAEBVNiPoint3@@00@Z",
+"?Intersect2@BSNavmeshMath@f4m_1424ca750@@SAXQEBM00MMMMMMPEAM1QEAM2@Z": "?Intersect2@BSNavmeshMath@@SAXQEBM00MMMMMMPEAM1QEAM2@Z",
+"?Intersect2@BSNavmeshMath@f4m_1424caa90@@SAXQEBM00MMMMMMPEAM1QEAM2@Z": "?Intersect2@BSNavmeshMath@@SAXQEBM00MMMMMMPEAM1QEAM2@Z",
+"?IntersectNavSegmentWithLine2D@f4m_1424c7980@@YAXAEBUNavPoint3@1@000AEAU21@@Z": "?ClosestPointOnSegmentToLine@BSNavmeshMath@@SAXAEBVNiPoint3@@000AEAV2@@Z",
+"?IsPointInsideTriangle@BSNavmeshMath@f4m_1424c6560@@SA_NAEBVNiPoint3@@000AEAMMM@Z": "?IsPointInsideTriangle@BSNavmeshMath@@SA_NAEBVNiPoint3@@000AEAMMM@Z",
+"?IsPointInsideTriangle@BSNavmeshMath@f4m_1424c66e0@@SA_NAEBVNiPoint3A@2@000AEAMMM@Z": "?IsPointInsideTriangle@BSNavmeshMath@@SA_NAEBVNiPoint3A@@000AEAMMM@Z",
+"?IsPointLeft@BSNavmeshMath@f4m_1424c50a0@@SA_NAEBVNiPoint2@2@00@Z": "?IsPointLeft@BSNavmeshMath@@SA_NAEBVNiPoint2@@00@Z",
+"?LineSegmentToLine2DIntersection@BSNavmeshMath@f4m_1424c75f0@@SA_NAEBVNiPoint3@2@000AEAM@Z": "?LineSegmentToLine2DIntersection@BSNavmeshMath@@SA_NAEBVNiPoint3@@000AEAM@Z",
+"?LineToLineSegment2DIntersection@BSNavmeshMath@f4m_1424c7390@@SA_NAEBVNiPoint3@2@000PEAV32@@Z": "?LineToLineSegment2DIntersection@BSNavmeshMath@@SA_NAEBVNiPoint3@@000PEAV2@@Z",
+"?ProjectPointOntoSegment@BSNavmeshMath@f4m_1424c5470@@SAXAEBVNiPoint3@2@00AEAV32@@Z": "?ProjectPointOntoSegment@BSNavmeshMath@@SAXAEBVNiPoint3@@00AEAV2@@Z",
+"?ProjectPointOntoSegment@BSNavmeshMath@f4m_1424c55a0@@SAXAEBVNiPoint3@2@00AEAMAEAV32@@Z": "?ProjectPointOntoSegment@BSNavmeshMath@@SAXAEBVNiPoint3@@00AEAMAEAV2@@Z",
+"?RandomPointOnTriangle@BSNavmeshMath@f4m_1424c9220@@SAXAEBVNiPoint3@2@00AEAV32@@Z": "?RandomPointOnTriangle@BSNavmeshMath@@SAXAEBVNiPoint3@@00AEAV2@@Z",
+"?RaySphereIntersection@BSNavmeshMath@f4m_1424c93a0@@SAIAEBVNiPoint3@@00MAEAM1@Z": "?RaySphereIntersection@BSNavmeshMath@@SAIAEBVNiPoint3@@00MAEAM1@Z",
+"?SegmentCircleIntersection@BSNavmeshMath@f4m_1424c82c0@@SA_NAEBVNiPoint3@2@00M@Z": "?SegmentCircleIntersection@BSNavmeshMath@@SA_NAEBVNiPoint3@@00M@Z",
+"?SegmentPlaneIntersection@BSNavmeshMath@f4m_1424c6880@@SAHAEBVNiPoint3@2@000PEAV32@@Z": "?SegmentPlaneIntersection@BSNavmeshMath@@SAHAEBVNiPoint3@@000PEAV2@@Z",
+"?SnapPointToPlane@BSNavmeshMath@f4m_1424c9620@@SA_NAEBVNiPoint3@2@00AEAM@Z": "?SnapPointToPlane@BSNavmeshMath@@SA_NAEBVNiPoint3@@00AEAM@Z",
+"?SqrDistanceFromLine@BSNavmeshMath@f4m_1424c4a60@@SAMAEBVNiPoint3A@2@00@Z": "?SqrDistanceFromLine@BSNavmeshMath@@SAMAEBVNiPoint3A@@00@Z",
+"?UnitizeGetLength@NiPoint3@f4m_1424ca620@@QEAAMXZ": "?UnitizeGetLength@NiPoint3@@QEAAMXZ",
+"?ZeroVectorSC@f4m_1424c66e0@@3VNiPoint3A@1@B": "ZeroVectorSC",
+"?ZeroVectorSC@f4m_1424c6fb0@@3T__m128@@B": "ZeroVectorSC",
+"?init_DEG_1@f4m_142b390e0@@YAXXZ": "`dynamic initializer for 'DEG_1''",
+"?init_DEG_360@f4m_142b39100@@YAXXZ": "`dynamic initializer for 'DEG_360''"
+},
+"2": {
+"?DistanceFromSegment2D@BSNavmeshMath@f4m_1424c4ca0@@SAMAEBVNiPoint3@@00@Z": "?DistanceFromSegment2D@BSNavmeshMath@@SAMAEBVNiPoint3@@00@Z",
+"?GetInnerAngle@BSNavmeshMath@f4m_1424c4df0@@SAMAEBVNiPoint3@@00@Z": "?GetInnerAngle@BSNavmeshMath@@SAMAEBVNiPoint3@@00@Z",
+"?RAD_TO_DEG_f@f4m_1424c4df0@@3MB": "RAD_TO_DEG"
+},
+"3": {
+"?DoNavmeshTrianglesIntersect@BSNavmeshMath@f4m_1424c9720@@SA_NAEBVNiPoint3@@00000MM@Z": "?DoNavmeshTrianglesIntersect@BSNavmeshMath@@SA_NAEBVNiPoint3@@00000MM@Z",
+"?Find2DIntersection@BSNavmeshMath@f4m_1424c9720@@SA_NAEBVNiPoint3@@000@Z": "?Find2DIntersection@BSNavmeshMath@@SA_NAEBVNiPoint3@@000@Z",
+"?GetFullXYAngle@BSNavmeshMath@f4m_1424c4ef0@@SAMAEBVNiPoint3@@00_N@Z": "?GetFullXYAngle@BSNavmeshMath@@SAMAEBVNiPoint3@@00_N@Z",
+"?IsPointInsideTriangle@BSNavmeshMath@f4m_1424c9720@@SA_NAEBVNiPoint3@@000AEAMMM@Z": "?IsPointInsideTriangle@BSNavmeshMath@@SA_NAEBVNiPoint3@@000AEAMMM@Z",
+"?RAD_TO_DEG@f4m_1424c4ef0@@3MA": "RAD_TO_DEG"
+},
+"4": {
+"?CheckArcAgainstCircle@BSNavmeshMath@f4m_1424c8f40@@SA_NAEBUSphere@2@AEBUAngleSinCosArc@2@0@Z": "?CheckArcAgainstCircle@BSNavmeshMath@@SA_NAEBUSphere@@AEBUAngleSinCosArc@@0@Z",
+"?ComputeIntervalIntersectionLine@BSNavmeshMath@f4m_1424c5a50@@SA_NQEBM00MMMMMMMMPEAM1QEAM2@Z": "?ComputeIntervalIntersectionLine@BSNavmeshMath@@SA_NQEBM00MMMMMMMMPEAM1QEAM2@Z",
+"?TriTriIntersectionLine@BSNavmeshMath@f4m_1424c5a50@@SA_NAEBVNiPoint3@@00000AEAV3@1@Z": "?TriTriIntersectionLine@BSNavmeshMath@@SA_NAEBVNiPoint3@@00000AEAV2@1@Z",
+"?WithinRange@AngleSinCosArc@f4m_1424c8f40@@QEBA_NAEBUAngleSinCos@2@@Z": "?WithinRange@AngleSinCosArc@@QEBA_NAEBUAngleSinCos@@@Z"
+},
+"5": {
+"?FindPointOnCircleAtGivenOffsetFromLine@BSNavmeshMath@f4m_1424c94b0@@SA_NAEBVNiPoint3@@000MAEAV3@@Z": "?FindPointOnCircleAtGivenOffsetFromLine@BSNavmeshMath@@SA_NAEBVNiPoint3@@000MAEAV2@@Z",
+"?LineSegmentToLine2DIntersection@BSNavmeshMath@f4m_1424c74d0@@SA_NAEBVNiPoint3@@000PEAV3@@Z": "?LineSegmentToLine2DIntersection@BSNavmeshMath@@SA_NAEBVNiPoint3@@000PEAV2@@Z"
+},
+"6": {
+"?ProjectPointOntoSegment@BSNavmeshMath@f4m_1424c5390@@SAMAEBVNiPoint3@@00@Z": "?ProjectPointOntoSegment@BSNavmeshMath@@SAMAEBVNiPoint3@@00@Z"
+},
+"7": {
+"?ProjectPointOntoLine@BSNavmeshMath@f4m_1424c57e0@@SAXAEBVNiPoint3@@00AEAV3@PEA_N@Z": "?ProjectPointOntoLine@BSNavmeshMath@@SAXAEBVNiPoint3@@00AEAV2@PEA_N@Z"
+},
+"8": {
+"?Find2DIntersection@BSNavmeshMath@f4m_1424c7680@@SA_NAEBVNiPoint3@@000PEAV3@@Z": "?Find2DIntersection@BSNavmeshMath@@SA_NAEBVNiPoint3@@000PEAV2@@Z"
+},
+"9": {
+"?ComputeTangentPointsToCircleFromPoint@BSNavmeshMath@f4m_1424c80d0@@SA_NAEBVNiPoint3@@M0AEAV3@1@Z": "?ComputeTangentPointsToCircleFromPoint@BSNavmeshMath@@SA_NAEBVNiPoint3@@M0AEAV2@1@Z"
+},
+"10": {
+"?ComputeTriangleNormalAndXYArea@BSNavmeshMath@f4m_1424c84e0@@SAXAEBVNiPoint3@@00PEAV3@PEAM@Z": "?ComputeTriangleNormalAndXYArea@BSNavmeshMath@@SAXAEBVNiPoint3@@00PEAV2@PEAM@Z"
+},
+"11": {
+"?DoCircleAndSegmentIntersect@BSNavmeshMath@f4m_1424c86b0@@SA_NAEBVNiPoint3@@M00@Z": "?DoCircleAndSegmentIntersect@BSNavmeshMath@@SA_NAEBVNiPoint3@@M00@Z"
+}
+}

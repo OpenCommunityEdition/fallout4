@@ -1,0 +1,39 @@
+{
+"1": {
+"??0hkLocalArrayFloat_1418a6fd0@f4m_1418a6fd0@@QEAA@H@Z": "??0?$hkLocalArray@M@@QEAA@H@Z",
+"??1?$hkLocalArray@M@f4m_1418a7060@@QEAA@XZ": "??1?$hkLocalArray@M@@QEAA@XZ",
+"?DAT_142c48d60@f4m_1418a6e70@@3MA": "__real@3f800000",
+"?allocateFromNewSlab@hkLifoAllocator@f4m_1418a6fd0@@IEAAPEAXH@Z": "?allocateFromNewSlab@hkLifoAllocator@@IEAAPEAXH@Z",
+"?clearWeights@hkbLodUtils@f4m_1418a67f0@@CAXHPEAM@Z": "?clearWeights@hkbLodUtils@@CAXHPEAM@Z",
+"?clearWeights@hkbLodUtils@f4m_1418a6f90@@SAXHPEAM@Z": "?clearWeights@hkbLodUtils@@CAXHPEAM@Z",
+"?fillInMissingBones@hkbGeneratorOutputUtils@f4m_1418a67f0@@SAXHPEAVhkQsTransformf@@PEBMPEBV3@@Z": "?fillInMissingBones@hkbGeneratorOutputUtils@@SAXHPEAVhkQsTransformf@@PEBMPEBV2@@Z",
+"?fillWeights@hkbLodUtils@f4m_1418a67f0@@SAXHPEAM@Z": "?fillWeights@hkbLodUtils@@SAXHPEAM@Z",
+"?hkContainerHeapAllocator_s_alloc@f4m_1418a7060@@3UHeapAllocator@1@A": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
+"?hkLifoAllocator_slowBlockFree@f4m_1418a7060@@YAXPEAUhkLifoAllocator@1@PEADH@Z": "?slowBlockFree@hkLifoAllocator@@IEAAXPEAXH@Z",
+"?hkMemoryRouter_s_memoryRouter@f4m_1418a6fd0@@3IA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
+"?hkMemoryRouter_s_memoryRouter@f4m_1418a7060@@3IA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
+"?hkbLodUtils_fillWeights@f4m_1418a6e70@@YAXHPEAM@Z": "?fillWeights@hkbLodUtils@@SAXHPEAM@Z",
+"?initPoseFromPartialPoseLocal@hkbLodUtils@f4m_1418a6340@@SAXAEBVhkbGeneratorOutput@2@PEBVhkaSkeleton@2@AEAV32@@Z": "?initPoseFromPartialPoseLocal@hkbLodUtils@@SAXAEBVhkbGeneratorOutput@@PEBVhkaSkeleton@@AEAV2@@Z",
+"?initPoseFromPartialPoseLocal@hkbLodUtils@f4m_1418a6340@@SAXPEBVhkQsTransformf@@HPEBMPEBVhkaSkeleton@2@AEBVhkbGeneratorPartitionInfo@2@PEAV3@HPEAM_N@Z": "?initPoseFromPartialPoseLocal@hkbLodUtils@@SAXPEBVhkQsTransformf@@HPEBMPEBVhkaSkeleton@@AEBVhkbGeneratorPartitionInfo@@PEAV2@HPEAM_N@Z",
+"?initPoseFromPartialPoseLocal@hkbLodUtils@f4m_1418a67f0@@SAXPEBVhkQsTransformf@@HPEBMPEBVhkaSkeleton@2@AEBVhkbGeneratorPartitionInfo@2@PEAV3@HPEAM_N@Z": "?initPoseFromPartialPoseLocal@hkbLodUtils@@SAXPEBVhkQsTransformf@@HPEBMPEBVhkaSkeleton@@AEBVhkbGeneratorPartitionInfo@@PEAV2@HPEAM_N@Z"
+},
+"2": {
+"?computeFullPoseModelFromPartialPoseLocal@hkbLodUtils@f4m_1418a6170@@SAXPEBVhkQsTransformf@@HPEBVhkaSkeleton@2@AEBVhkbGeneratorPartitionInfo@2@PEBMPEAV3@@Z": "?computeFullPoseModelFromPartialPoseLocal@hkbLodUtils@@SAXPEBVhkQsTransformf@@HPEBVhkaSkeleton@@AEBVhkbGeneratorPartitionInfo@@PEBMPEAV2@@Z",
+"?getLocalOrReferenceTransform@hkbLodUtils@f4m_1418a6c20@@CAAEBVhkQsTransformf@@FPEBV3@HPEBMPEBVhkaSkeleton@2@AEBVhkbGeneratorPartitionInfo@2@@Z": "?getLocalOrReferenceTransform@hkbLodUtils@@CAAEBVhkQsTransformf@@FPEBV2@HPEBMPEBVhkaSkeleton@@AEBVhkbGeneratorPartitionInfo@@@Z",
+"?getLocalOrReferenceTransform@hkbLodUtils@f4m_1418a6eb0@@SAAEBVhkQsTransformf@@FPEBV3@HPEBMPEBVhkaSkeleton@2@AEBVhkbGeneratorPartitionInfo@2@@Z": "?getLocalOrReferenceTransform@hkbLodUtils@@CAAEBVhkQsTransformf@@FPEBV2@HPEBMPEBVhkaSkeleton@@AEBVhkbGeneratorPartitionInfo@@@Z",
+"?hkBitFieldBase_countOnes@f4m_1418a6eb0@@YAHPEBIH@Z": "?countOnes@?$hkBitFieldBase@U?$hkBitFieldStorage@V?$hkArray@IUhkContainerHeapAllocator@@@@@@@@SAHPEBIH@Z",
+"?initPoseFromPartialPoseLocal@hkbLodUtils@f4m_1418a6170@@SAXPEBVhkQsTransformf@@HPEBMPEBVhkaSkeleton@2@AEBVhkbGeneratorPartitionInfo@2@PEAV3@H@Z": "?initPoseFromPartialPoseLocal@hkbLodUtils@@SAXPEBVhkQsTransformf@@HPEBMPEBVhkaSkeleton@@AEBVhkbGeneratorPartitionInfo@@PEAV2@H@Z",
+"?initPoseFromPartialPoseLocal@hkbLodUtils@f4m_1418a6a60@@SAXPEBVhkQsTransformf@@HPEBMPEBVhkaSkeleton@2@AEBVhkbGeneratorPartitionInfo@2@PEAV3@H@Z": "?initPoseFromPartialPoseLocal@hkbLodUtils@@SAXPEBVhkQsTransformf@@HPEBMPEBVhkaSkeleton@@AEBVhkbGeneratorPartitionInfo@@PEAV2@H@Z",
+"?mapPose@hkaSkeletonMapper@f4m_1418a6a60@@QEBAXPEBVhkQsTransformf@@0PEAV3@W4ConstraintSource@12@@Z": "?mapPose@hkaSkeletonMapper@@QEBAXPEBVhkQsTransformf@@0PEAV2@W4ConstraintSource@1@@Z",
+"?mapRagdollPoseUsingPartialLocalPose@hkbLodUtils@f4m_1418a6a60@@SAXPEBVhkQsTransformf@@AEBVhkbGeneratorOutput@2@PEBVhkaSkeletonMapper@2@PEAV3@@Z": "?mapRagdollPoseUsingPartialLocalPose@hkbLodUtils@@SAXPEBVhkQsTransformf@@AEBVhkbGeneratorOutput@@PEBVhkaSkeletonMapper@@PEAV2@@Z",
+"?transformLocalBoneToModelBone@hkaSkeletonUtils@f4m_1418a6c20@@SAXHPEBFPEBVhkQsTransformf@@AEAV3@@Z": "?transformLocalBoneToModelBone@hkaSkeletonUtils@@SAXHPEBFPEBVhkQsTransformf@@AEAV2@@Z",
+"?transformLocalBoneToModelBone@hkbLodUtils@f4m_1418a6c20@@SAXHAEBVhkbGeneratorOutput@2@PEBVhkaSkeleton@2@AEAVhkQsTransformf@@@Z": "?transformLocalBoneToModelBone@hkbLodUtils@@SAXHAEBVhkbGeneratorOutput@@PEBVhkaSkeleton@@AEAVhkQsTransformf@@@Z",
+"?transformLocalPoseToModelPose@hkaSkeletonUtils@f4m_1418a6170@@SAXHPEBFPEIBVhkQsTransformf@@PEIAV3@@Z": "?transformLocalPoseToModelPose@hkaSkeletonUtils@@SAXHPEBFPEIBVhkQsTransformf@@PEIAV2@@Z"
+},
+"3": {
+"?initPoseFromPartialPoseLocal@hkbLodUtils@f4m_1418a6420@@SAXAEBVhkbGeneratorOutput@2@PEBVhkaSkeleton@2@AEBVhkbGeneratorPartitionInfo@2@PEAVhkQsTransformf@@H@Z": "?initPoseFromPartialPoseLocal@hkbLodUtils@@SAXAEBVhkbGeneratorOutput@@PEBVhkaSkeleton@@AEBVhkbGeneratorPartitionInfo@@PEAVhkQsTransformf@@H@Z",
+"?initPoseFromPartialPoseLocal@hkbLodUtils@f4m_1418a6420@@SAXPEBVhkQsTransformf@@HPEBMPEBVhkaSkeleton@2@AEBVhkbGeneratorPartitionInfo@2@PEAV3@HPEAM_N@Z": "?initPoseFromPartialPoseLocal@hkbLodUtils@@SAXPEBVhkQsTransformf@@HPEBMPEBVhkaSkeleton@@AEBVhkbGeneratorPartitionInfo@@PEAV2@HPEAM_N@Z",
+"?initPoseFromPartialPoseLocal@hkbLodUtils@f4m_1418a6620@@SAXPEBVhkQsTransformf@@HPEBMPEBVhkaSkeleton@2@AEBVhkbGeneratorPartitionInfo@2@PEAV3@H@Z": "?initPoseFromPartialPoseLocal@hkbLodUtils@@SAXPEBVhkQsTransformf@@HPEBMPEBVhkaSkeleton@@AEBVhkbGeneratorPartitionInfo@@PEAV2@H@Z",
+"?initPoseFromPartialPoseLocal@hkbLodUtils@f4m_1418a6620@@SAXPEBVhkQsTransformf@@HPEBMPEBVhkaSkeleton@2@AEBVhkbGeneratorPartitionInfo@2@PEAV3@HPEAM_N@Z": "?initPoseFromPartialPoseLocal@hkbLodUtils@@SAXPEBVhkQsTransformf@@HPEBMPEBVhkaSkeleton@@AEBVhkbGeneratorPartitionInfo@@PEAV2@HPEAM_N@Z"
+}
+}

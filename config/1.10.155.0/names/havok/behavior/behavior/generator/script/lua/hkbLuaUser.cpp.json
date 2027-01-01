@@ -1,0 +1,21 @@
+{
+"1": {
+"?hkMath_quadReciprocal@f4m_141a7eb90@@YA?AT__m128@@PEBT2@@Z": "hkMath::quadReciprocal",
+"?hkbLuaBase_registerFunction@f4m_141a7ebb0@@YAXPEAXPEBDP6AXXZ@Z": "?registerFunction@hkbLuaBase@@SAXPEAUlua_State@hkbInternal@@PEBDP6AH0@Z@Z",
+"?hkbLuaUser_hklua_hkbGetRagdollBalanceErrorModelSpace@f4m_141a7ebb0@@YAXXZ": "?hklua_hkbGetRagdollBalanceErrorModelSpace@hkbLuaUser@@CAHPEAUlua_State@hkbInternal@@@Z",
+"?hkbLuaUser_openLuaUser@f4m_141a7ebb0@@YAXPEAX@Z": "?openLuaUser@hkbLuaUser@@SAXPEAUlua_State@hkbInternal@@@Z"
+},
+"2": {
+"?DAT_142e00a80@@3QBDB": "??_C@_0FG@OJPGBIDG@Character?5must?5have?5a?5ragdollInt@",
+"?DAT_142e00ae0@@3VhkVector4f@@B": "__xmm@0000000000000000000000003c75c28f",
+"?hkbContext_getPhysicsInterface@@YAPEAVhkbPhysicsInterface@@PEBVhkbContext@@@Z": "?getPhysicsInterface@hkbContext@@QEBAPEAVhkbPhysicsInterface@@XZ",
+"?hkbInternal_lua_tointeger@@YAHPEAUlua_State@hkbInternal@@H@Z": "?lua_tointeger@hkbInternal@@YAHPEAUlua_State@1@H@Z",
+"?hkbLuaBase_accessContext@@YAPEBVhkbContext@@PEAUlua_State@hkbInternal@@PEBV1@@Z": "?accessContext@hkbLuaBase@@CAPEBVhkbContext@@PEAUlua_State@hkbInternal@@PEBVLuaOptions@1@@Z",
+"?hkbLuaBase_checkNumArgs@@YAXPEAUlua_State@hkbInternal@@HPEBD@Z": "?checkNumArgs@hkbLuaBase@@CAXPEAUlua_State@hkbInternal@@HPEBD@Z",
+"?hkbLuaBase_getOptions@@YAPEBVhkbContext@@PEAUlua_State@hkbInternal@@@Z": "?getOptions@hkbLuaBase@@CAPEBVLuaOptions@1@PEAUlua_State@hkbInternal@@@Z",
+"?hkbLuaBase_hkVector4_push@@YAAEAVhkVector4f@@PEAUlua_State@hkbInternal@@AEBV1@@Z": "?hkVector4_push@hkbLuaBase@@CAAEAVhkVector4f@@PEAUlua_State@hkbInternal@@AEBV2@@Z",
+"?hkbLuaBase_hklua_error@@YAHPEAUlua_State@hkbInternal@@_NPEBDZZ": "?hklua_error@hkbLuaBase@@CAHPEAUlua_State@hkbInternal@@_NPEBDZZ",
+"?hkbRagdollUtils_computeRagdollBalancedCom@@YAXPEAVhkbPhysicsInterface@@PEBVhkbRagdollInterface@@PEBVhkQsTransformf@@AEBV3@HHMAEAVhkVector4f@@@Z": "?computeRagdollBalancedCom@hkbRagdollUtils@@SAXPEAVhkbPhysicsInterface@@PEBVhkbRagdollInterface@@PEBVhkQsTransformf@@AEBV4@HHMAEAVhkVector4f@@@Z",
+"?hkbRagdollUtils_computeRagdollCenterOfMassFromModelPose@@YAMPEAVhkbPhysicsInterface@@PEBVhkbRagdollInterface@@PEBVhkQsTransformf@@AEBV3@AEAVhkVector4f@@@Z": "?computeRagdollCenterOfMassFromModelPose@hkbRagdollUtils@@SAMPEAVhkbPhysicsInterface@@PEBVhkbRagdollInterface@@PEBVhkQsTransformf@@AEBV4@AEAVhkVector4f@@@Z"
+}
+}

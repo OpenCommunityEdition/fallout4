@@ -1,0 +1,896 @@
+#include "f4_common.h"
+#include <stdint.h>
+#include <intrin.h>
+
+// @f4 0x1428c6c00
+// BSPSysSimpleColorModifier::CopyMembers   bspsyssimplecolormodifier.cpp:264
+namespace f4m_1428c6c10 {
+struct Object;
+struct Arg1;
+
+struct Object
+{
+	char pad00[0x30];
+	unsigned int u30;
+	unsigned int u34;
+	unsigned int u38;
+	unsigned int u3c;
+	unsigned int u40;
+	unsigned int u44;
+	unsigned int u48;
+	unsigned int u4c;
+	unsigned int u50;
+	unsigned int u54;
+	unsigned int u58;
+	unsigned int u5c;
+	unsigned int u60;
+	unsigned int u64;
+	unsigned int u68;
+	unsigned int u6c;
+	unsigned int u70;
+	unsigned int u74;
+};
+
+struct Arg1
+{
+	char pad00[0x30];
+	unsigned int u30;
+	unsigned int u34;
+	unsigned int u38;
+	unsigned int u3c;
+	unsigned int u40;
+	unsigned int u44;
+	unsigned int u48;
+	unsigned int u4c;
+	unsigned int u50;
+	unsigned int u54;
+	unsigned int u58;
+	unsigned int u5c;
+	unsigned int u60;
+	unsigned int u64;
+	unsigned int u68;
+	unsigned int u6c;
+	unsigned int u70;
+	unsigned int u74;
+};
+
+void NiPSysModifier_CopyMembers();
+
+void BSPSysSimpleColorModifier_CopyMembers(Object* apThis, Arg1* apArg1)
+{
+	NiPSysModifier_CopyMembers();
+	apArg1->u30 = apThis->u30;
+	apArg1->u34 = apThis->u34;
+	apArg1->u38 = apThis->u38;
+	apArg1->u3c = apThis->u3c;
+	apArg1->u40 = apThis->u40;
+	apArg1->u44 = apThis->u44;
+	apArg1->u48 = apThis->u48;
+	apArg1->u4c = apThis->u4c;
+	apArg1->u50 = apThis->u50;
+	apArg1->u54 = apThis->u54;
+	apArg1->u58 = apThis->u58;
+	apArg1->u5c = apThis->u5c;
+	apArg1->u60 = apThis->u60;
+	apArg1->u64 = apThis->u64;
+	apArg1->u68 = apThis->u68;
+	apArg1->u6c = apThis->u6c;
+	apArg1->u70 = apThis->u70;
+	unsigned int v0 = apThis->u74;
+	apArg1->u74 = v0;
+}
+}   // namespace f4m_1428c6c10
+
+// @f4 0x1428c6ca0
+// BSPSysSimpleColorModifier::LoadBinary   bspsyssimplecolormodifier.cpp:285
+namespace f4m_1428c6cb0 {
+// BSPSysSimpleColorModifier::LoadBinary  // src: RTTI (owner class, virtual slot 27) and the NiObject stream layout
+// Reads six floats and three colours after the base modifier data.
+
+struct NiBinaryStream
+{
+    virtual void v00();
+    virtual void v01();
+    virtual void v02();
+    virtual void v03();
+    virtual void v04();
+    virtual size_t DoRead(void* buffer, size_t bytes);
+    size_t absolutePos;
+};
+
+struct NiStream
+{
+    char pad000[0x398];
+    NiBinaryStream* istr;
+};
+
+struct NiColorA
+{
+    float r, g, b, a;
+};
+
+struct BSPSysSimpleColorModifier
+{
+    char pad00[0x30];
+    NiColorA colors[3];
+    float fadeInPercent;
+    float fadeOutPercent;
+    float color1EndPercent;
+    float color1StartPercent;
+    float color2EndPercent;
+    float color2StartPercent;
+};
+
+void NiPSysModifier_LoadBinary(BSPSysSimpleColorModifier* self, NiStream* stream);
+void NiColorA_LoadBinary(NiColorA* color, NiStream* stream);
+
+inline void StreamRead(NiStream* stream, float* value)
+{
+    NiBinaryStream* s = stream->istr;
+    s->absolutePos += s->DoRead(value, 4);
+}
+
+void BSPSysSimpleColorModifier_LoadBinary(BSPSysSimpleColorModifier* self, NiStream* stream)
+{
+    NiPSysModifier_LoadBinary(self, stream);
+    StreamRead(stream, &self->fadeInPercent);
+    StreamRead(stream, &self->fadeOutPercent);
+    StreamRead(stream, &self->color1EndPercent);
+    StreamRead(stream, &self->color1StartPercent);
+    StreamRead(stream, &self->color2EndPercent);
+    StreamRead(stream, &self->color2StartPercent);
+    NiColorA_LoadBinary(&self->colors[0], stream);
+    NiColorA_LoadBinary(&self->colors[1], stream);
+    NiColorA_LoadBinary(&self->colors[2], stream);
+}
+}   // namespace f4m_1428c6cb0
+
+// @f4 0x1428c6db0
+// BSPSysSimpleColorModifier::LinkObject   bspsyssimplecolormodifier.cpp:302
+namespace f4m_1428c6dc0 {
+void NiPSysModifier_LinkObject();
+
+void BSPSysSimpleColorModifier_LinkObject(void)
+{
+    NiPSysModifier_LinkObject();
+    return;
+}
+}   // namespace f4m_1428c6dc0
+
+// @f4 0x1428c6dc0
+// BSPSysSimpleColorModifier::RegisterStreamables   bspsyssimplecolormodifier.cpp:307
+namespace f4m_1428c6dd0 {
+void NiPSysModifier_RegisterStreamables();
+
+void BSPSysSimpleColorModifier_RegisterStreamables(void)
+{
+    NiPSysModifier_RegisterStreamables();
+    return;
+}
+}   // namespace f4m_1428c6dd0
+
+// @f4 0x1428c6dd0
+// BSPSysSimpleColorModifier::SaveBinary   bspsyssimplecolormodifier.cpp:312
+namespace f4m_1428c6de0 {
+struct NiBinaryStream
+{
+    virtual void v00();
+    virtual void v08();
+    virtual void v10();
+    virtual void v18();
+    virtual void v20();
+    virtual uint64_t DoRead(void* buffer, uint64_t bytes);
+    virtual uint64_t DoWrite(const void* buffer, uint64_t bytes);
+
+    uint64_t position; // 08
+
+    void Write(const void* buffer, uint64_t bytes) { position += DoWrite(buffer, bytes); }
+};
+
+struct NiStream
+{
+    char pad000[0x398];
+    NiBinaryStream* input;  // 398
+    NiBinaryStream* output; // 3A0
+};
+
+struct NiColorA
+{
+    float r, g, b, a;
+};
+
+void NiPSysModifier_SaveBinary(void* modifier, NiStream* stream);
+void NiColorA_SaveBinary(NiColorA* color, NiStream* stream);
+
+struct BSPSysSimpleColorModifier
+{
+    char pad00[0x30];
+    NiColorA colors[3];  // 30
+    float fadeInPercent;   // 60
+    float fadeOutPercent;  // 64
+    float color1EndPercent;   // 68
+    float color1StartPercent; // 6C
+    float color2EndPercent;   // 70
+    float color2StartPercent; // 74
+
+    void SaveBinary(NiStream* stream);
+};
+
+// src: RTTI BSPSysSimpleColorModifier, virtual slot 30 (stream save)
+void BSPSysSimpleColorModifier::SaveBinary(NiStream* stream)
+{
+    NiPSysModifier_SaveBinary(this, stream);
+    stream->output->Write(&fadeInPercent, 4);
+    stream->output->Write(&fadeOutPercent, 4);
+    stream->output->Write(&color1EndPercent, 4);
+    stream->output->Write(&color1StartPercent, 4);
+    stream->output->Write(&color2EndPercent, 4);
+    stream->output->Write(&color2StartPercent, 4);
+    NiColorA_SaveBinary(&colors[0], stream);
+    NiColorA_SaveBinary(&colors[1], stream);
+    NiColorA_SaveBinary(&colors[2], stream);
+}
+}   // namespace f4m_1428c6de0
+
+// @f4 0x1428c6fa0
+// BSPSysSimpleColorModifier::CreateObject   bspsyssimplecolormodifier.cpp:282
+namespace f4m_1428c6fb0 {
+extern unsigned int DAT_1438cce00;
+extern char DAT_1438cc980[];
+extern __declspec(thread) unsigned int etMemContextS;
+
+class MemoryManager {
+public:
+    void* Allocate(unsigned __int64 size, unsigned int alignment, bool aligned);
+    static MemoryManager* GetInstance()
+    {
+        if (DAT_1438cce00 != 2)
+            UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
+        return (MemoryManager*)DAT_1438cc980;
+    }
+
+protected:
+    static void UpdateInitState(char* manager, unsigned int* state);
+};
+
+struct Saved { unsigned int value; };
+
+class NiObject;
+class NiPSysModifier;
+
+extern const void* const DAT_14309d6a8[];
+void NiPSysModifier_ctor(NiPSysModifier* modifier);
+
+class BSPSysSimpleColorModifier {
+public:
+    static NiObject* CreateObject();
+
+    const void* const* vtable;
+    uint64_t unk08, unk10, unk18, unk20, unk28;
+    float kColor1[4];
+    float kColor2[4];
+    float kColor3[4];
+    float fFadeInPct;
+    float fFadeOutPct;
+    float fColor1EndPct;
+    float fColor2StartPct;
+    float fColor2EndPct;
+    float fColor3StartPct;
+    bool bSetupSystem;
+};
+
+// src: PC_PDB_2019 0x1428c6fb0
+NiObject* BSPSysSimpleColorModifier::CreateObject()
+{
+    Saved previous = { etMemContextS };
+    etMemContextS = 0x3b;
+
+    BSPSysSimpleColorModifier* obj = (BSPSysSimpleColorModifier*)MemoryManager::GetInstance()->Allocate(0x80, 0, false);
+    if (obj) {
+        NiPSysModifier_ctor((NiPSysModifier*)obj);
+        obj->vtable = DAT_14309d6a8;
+        obj->kColor1[0] = 0.0f;
+        obj->kColor1[1] = 0.0f;
+        obj->kColor1[2] = 0.0f;
+        obj->kColor1[3] = 0.0f;
+        obj->kColor2[0] = 0.0f;
+        obj->kColor2[1] = 0.0f;
+        obj->kColor2[2] = 0.0f;
+        obj->kColor2[3] = 0.0f;
+        obj->kColor3[0] = 0.0f;
+        obj->kColor3[1] = 0.0f;
+        obj->kColor3[2] = 0.0f;
+        obj->kColor3[3] = 0.0f;
+        obj->fFadeInPct = 0.0f;
+        obj->fFadeOutPct = 0.0f;
+        obj->fColor1EndPct = 0.0f;
+        obj->fColor2StartPct = 0.0f;
+        obj->fColor2EndPct = 0.0f;
+        obj->fColor3StartPct = 0.0f;
+        obj->bSetupSystem = false;
+    }
+    etMemContextS = previous.value;
+    return (NiObject*)obj;
+}
+}   // namespace f4m_1428c6fb0
+
+// @f4 0x1428c7070
+// BSPSysSimpleColorModifier::BSPSysSimpleColorModifier   bspsyssimplecolormodifier.cpp:33
+namespace f4m_1428c7080 {
+// The engine's pooled string.  src: symbol map (??0BSFixedString@@QEAA@PEBD@Z, ??1BSFixedString@@QEAA@XZ)
+class BSFixedString
+{
+public:
+    BSFixedString(const char* string) throw();
+    ~BSFixedString() throw();
+
+    const char* data;
+};
+
+// An RGBA colour.  src: modding community (NiColorA)
+struct NiColorA
+{
+    float r;
+    float g;
+    float b;
+    float a;
+};
+
+// The particle-system modifier base class (src: RTTI); its constructor is NiPSysModifier_ctor_2.
+class BSPSysModifier_FUN_141c651d0
+{
+public:
+    BSPSysModifier_FUN_141c651d0(const BSFixedString& name, uint32_t order) throw();
+    virtual ~BSPSysModifier_FUN_141c651d0();
+
+    BSFixedString name;
+    uint32_t order;
+    bool active;
+    void* system;
+    void* target;
+    void* next;
+};
+
+// Fades particles through three colours.  src: RTTI (BSPSysSimpleColorModifier)
+class BSPSysSimpleColorModifier : public BSPSysModifier_FUN_141c651d0
+{
+public:
+    BSPSysSimpleColorModifier(const char* name, const NiColorA& color1, const NiColorA& color2, const NiColorA& color3,
+                              float fadeInEnd, float fadeOutStart, float color1End, float color2Start, float color2End,
+                              float color3Start) throw();
+
+    NiColorA color1;
+    NiColorA color2;
+    NiColorA color3;
+    float fadeInEnd;
+    float fadeOutStart;
+    float color1End;
+    float color2Start;
+    float color2End;
+    float color3Start;
+    bool initialized;
+};
+
+// src: RTTI (the vtable stored is BSPSysSimpleColorModifier's)
+BSPSysSimpleColorModifier::BSPSysSimpleColorModifier(const char* name, const NiColorA& color1, const NiColorA& color2,
+                                                     const NiColorA& color3, float fadeInEnd, float fadeOutStart,
+                                                     float color1End, float color2Start, float color2End,
+                                                     float color3Start) throw()
+    : BSPSysModifier_FUN_141c651d0(BSFixedString(name), 3000)
+{
+    this->color1 = color1;
+    this->color2 = color2;
+    this->color3 = color3;
+    this->fadeInEnd = fadeInEnd;
+    this->fadeOutStart = fadeOutStart;
+    this->color1End = color1End;
+    this->color2Start = color2Start;
+    this->color2End = color2End;
+    this->color3Start = color3Start;
+    initialized = false;
+}
+}   // namespace f4m_1428c7080
+
+// @f4 0x1428c7450
+// BSPSysSimpleColorModifier::SetSystemPointer   bspsyssimplecolormodifier.cpp:245
+namespace f4m_1428c7460 {
+struct NiRTTI_1428c7460
+{
+    const char* name;                 // 0x00
+    const NiRTTI_1428c7460* base;     // 0x08
+};
+
+class NiObject_1428c7460
+{
+public:
+    virtual void Unknown00();
+    virtual void Unknown08();
+    virtual const NiRTTI_1428c7460* GetRTTI();   // 0x10
+};
+
+struct ParticleSystem_1428c7460
+{
+    char pad000[0x160];
+    NiObject_1428c7460* colorSource;  // 0x160
+};
+
+extern NiRTTI_1428c7460 NiMeshPSysData_ms_RTTI;
+
+static inline int IsKindOf_1428c7460(const NiRTTI_1428c7460* rtti, NiObject_1428c7460* object)
+{
+    if (!object)
+        return 0;
+    for (const NiRTTI_1428c7460* r = object->GetRTTI(); r; r = r->base)
+    {
+        if (r == rtti)
+            return 1;
+    }
+    return 0;
+}
+
+// src: RTTI (BSPSysSimpleColorModifier, virtual slot 44)
+class BSPSysSimpleColorModifier
+{
+public:
+    char pad00[0x20];
+    ParticleSystem_1428c7460* target;   // 0x20
+    char pad28[0x78 - 0x28];
+    uint8_t sourceIsKind;               // 0x78
+
+    void BSPSysSimpleColorModifier_SetSystemPointer();
+};
+
+void NiPSysModifier_SetSystemPointer(BSPSysSimpleColorModifier* modifier);
+
+// Runs the base update, then records whether the target's color source is of the NiMeshPSysData_ms_RTTI kind.
+void BSPSysSimpleColorModifier::BSPSysSimpleColorModifier_SetSystemPointer()
+{
+    NiPSysModifier_SetSystemPointer(this);
+    if (target)
+        sourceIsKind = IsKindOf_1428c7460(&NiMeshPSysData_ms_RTTI, target->colorSource);
+}
+}   // namespace f4m_1428c7460
+
+// @f4 0x1428c74c0
+// BSPSysSimpleColorModifier::BSPSysSimpleColorModifier   bspsyssimplecolormodifier.cpp:67
+namespace f4m_1428c74d0 {
+struct Object
+{
+	void** pVtable;
+	char pad08[0x28];
+	unsigned __int64 u30;
+	unsigned __int64 u38;
+	unsigned __int64 u40;
+	unsigned __int64 u48;
+	unsigned __int64 u50;
+	unsigned __int64 u58;
+	unsigned __int64 u60;
+	unsigned __int64 u68;
+	unsigned __int64 u70;
+	unsigned char u78;
+};
+extern void* DAT_14309d6a8[];
+void NiPSysModifier_ctor(Object* apThis);
+
+Object* BSPSysSimpleColorModifier_ctor(Object* apThis)
+{
+	NiPSysModifier_ctor(apThis);
+	apThis->pVtable = DAT_14309d6a8;
+	apThis->u30 = 0;
+	apThis->u38 = 0;
+	apThis->u40 = 0;
+	apThis->u48 = 0;
+	apThis->u50 = 0;
+	apThis->u58 = 0;
+	apThis->u60 = 0;
+	apThis->u68 = 0;
+	apThis->u70 = 0;
+	apThis->u78 = 0;
+	return apThis;
+}
+}   // namespace f4m_1428c74d0
+
+// @f4 0x1428c7510
+// BSPSysSimpleColorModifier::EnsureUniqueMaterials   bspsyssimplecolormodifier.cpp:202
+namespace f4m_1428c7520 {
+struct NiRTTI
+{
+    const char* name;
+    const NiRTTI* base;
+    const NiRTTI* GetBaseRTTI() const { return base; }
+};
+extern NiRTTI NiMeshPSysData_ms_RTTI, NiPSysMeshUpdateModifier_ms_RTTI;
+struct NiNode;
+struct BSGeometry;
+struct NiObject
+{
+    virtual ~NiObject();
+    virtual void DeleteThis();
+    virtual const NiRTTI* GetRTTI() const;
+    virtual void* AsObject();
+    virtual NiNode* AsNode();
+    virtual void* AsSwitch();
+    virtual void* AsFadeNode();
+    virtual void* AsMultiBoundNode();
+    virtual BSGeometry* AsGeometry();
+    template <class T> static T* DynamicCast(const NiRTTI* type, NiObject* object)
+    {
+        if (object && object->IsKindOf(type))
+            return static_cast<T*>(object);
+        return 0;
+    }
+    bool IsKindOf(const NiRTTI* type) const
+    {
+        for (const NiRTTI* r = GetRTTI(); r; r = r->GetBaseRTTI())
+            if (r == type)
+                return true;
+        return false;
+    }
+};
+struct NiAVObject : NiObject
+{
+};
+template <class T> struct NiPointer
+{
+    T* m_pObject;
+    T* get() const { return m_pObject; }
+    operator T*() const { return get(); }
+};
+struct BSShaderMaterial;
+struct BSShaderProperty
+{
+    char propertyState[0x58];
+    NiPointer<BSShaderMaterial> material;
+    BSShaderMaterial* GetMaterial() const { return material; }
+};
+extern void BSShaderProperty_SetMaterial(BSShaderProperty*, BSShaderMaterial*, bool);
+struct BSGeometry : NiAVObject
+{
+    char geometryState[0x130];
+    NiPointer<BSShaderProperty> shaderProperty;
+    BSShaderProperty* GetShaderProperty() const { return shaderProperty; }
+};
+template <typename T> struct NiTObjectArray
+{
+    const T& operator[](unsigned int index) const { return m_pBase[index]; }
+    unsigned short GetSize() const { return m_usESize; }
+    void* vtable;
+    T* m_pBase;
+    unsigned short m_usMaxSize, m_usESize, m_usCount, m_usGrowBy;
+};
+
+typedef NiTObjectArray<NiPointer<NiAVObject>> MeshArray;
+struct NiNode : NiAVObject
+{
+    char nodeState[0x118];
+    MeshArray m_kChildren;
+    NiAVObject* GetAt(unsigned int i) const { return m_kChildren[i]; }
+    unsigned int GetChildCount() const { return m_kChildren.GetSize(); }
+};
+struct NiMeshPSysData : NiObject
+{
+    char dataState[0xc];
+    unsigned short m_usVertices;
+    unsigned short GetVertexCount() const { return m_usVertices; }
+    NiAVObject* GetParticleMesh(unsigned int i) const { return m_spParticleMeshes.get()->GetAt(i); }
+    char particleState[0x9a];
+    NiPointer<NiNode> m_spParticleMeshes;
+    bool m_bFillPoolsOnLoad;
+    unsigned int m_uiDefaultPoolSize;
+    NiTObjectArray<MeshArray*> m_kPools;
+    unsigned short GetNumPools() const { return m_kPools.GetSize(); }
+    unsigned int GetPoolSize(unsigned int index) const { return m_kPools[index]->GetSize(); }
+};
+extern MeshArray* NiMeshPSysData_GetPool(NiMeshPSysData*, unsigned int);
+struct NiPSysMeshUpdateModifier : NiObject
+{
+    char modifierState[0x28];
+    MeshArray m_kMeshes;
+    unsigned int GetMeshCount() const { return m_kMeshes.GetSize(); }
+    NiAVObject* GetMesh(unsigned int j) const { return j < m_kMeshes.GetSize() ? m_kMeshes[j].get() : 0; }
+};
+struct ModifierEntry
+{
+    ModifierEntry* next;
+    ModifierEntry* prev;
+    NiPointer<NiObject> value;
+    static NiPointer<NiObject>& GetNext(ModifierEntry*& p)
+    {
+        NiPointer<NiObject>& item = p->value;
+        p = p->next;
+        return item;
+    }
+};
+struct NiParticleSystem
+{
+    char geometryState[0x160];
+    NiPointer<NiMeshPSysData> data;
+    void* particleState;
+    ModifierEntry* head;
+    ModifierEntry* tail;
+    unsigned int count;
+    unsigned int GetModifierCount() const { return count; }
+    NiMeshPSysData* GetData() const { return data; }
+    NiObject* GetModifierAt(unsigned int index) const
+    {
+        if (index < count)
+        {
+            unsigned int i = 0;
+            for (ModifierEntry* p = head; p;)
+            {
+                NiObject* value = ModifierEntry::GetNext(p);
+                if (i++ == index)
+                    return value;
+            }
+        }
+        return 0;
+    }
+};
+struct CreateUniqueMaterialFunctor
+{
+    __forceinline int operator()(BSGeometry* geometry) const
+    {
+        BSShaderProperty* property = geometry->GetShaderProperty();
+        if (property)
+            BSShaderProperty_SetMaterial(property, property->GetMaterial(), true);
+        return 0;
+    }
+};
+// The recursive visit returns its control enum in a full integer register.
+extern int BSVisit_TraverseScenegraphGeometries(NiAVObject*, CreateUniqueMaterialFunctor&);
+static __forceinline int Visit(NiAVObject* object, CreateUniqueMaterialFunctor& visitor)
+{
+    int result = 0;
+    if (!object)
+        return 0;
+    if (BSGeometry* geometry = object->AsGeometry())
+    {
+        return visitor(geometry);
+    }
+    else if (NiNode* node = object->AsNode())
+    {
+        unsigned int count = node->GetChildCount();
+        for (unsigned int i = 0; i < count && result != 1; ++i)
+            result = BSVisit_TraverseScenegraphGeometries(node->GetAt(i), visitor);
+    }
+    return result;
+}
+class BSPSysSimpleColorModifier
+{
+    char modifierState[0x20];
+    NiPointer<NiParticleSystem> m_pkTarget;
+    NiParticleSystem* GetTarget() const { return m_pkTarget; }
+
+  protected:
+    void EnsureUniqueMaterials();
+};
+// src: PC_PDB_2019 0x1428c7520
+void BSPSysSimpleColorModifier::EnsureUniqueMaterials()
+{
+    NiMeshPSysData* data = NiObject::DynamicCast<NiMeshPSysData>(&NiMeshPSysData_ms_RTTI, GetTarget()->GetData());
+    if (!data)
+        return;
+    CreateUniqueMaterialFunctor createMatFunctor;
+    unsigned short poolCount = data->GetNumPools();
+    for (unsigned int i = 0; i < poolCount; ++i)
+    {
+        unsigned int count = data->GetPoolSize(i);
+        MeshArray* pool = NiMeshPSysData_GetPool(data, i);
+        for (unsigned int j = 0; j < count; ++j)
+        {
+            Visit((*pool)[j], createMatFunctor);
+        }
+    }
+    unsigned int modifierCount = GetTarget()->GetModifierCount();
+    for (unsigned int i = 0; i < modifierCount; ++i)
+    {
+        NiObject* object = GetTarget()->GetModifierAt(i);
+        if (NiPSysMeshUpdateModifier* modifier =
+                NiObject::DynamicCast<NiPSysMeshUpdateModifier>(&NiPSysMeshUpdateModifier_ms_RTTI, object))
+        {
+            unsigned int count = modifier->GetMeshCount();
+            for (unsigned int j = 0; j < count; ++j)
+                Visit(modifier->GetMesh(j), createMatFunctor);
+        }
+    }
+    int count = data->GetVertexCount();
+    for (unsigned short i = 0; i < count; ++i)
+        Visit(data->GetParticleMesh(i), createMatFunctor);
+}
+}   // namespace f4m_1428c7520
+
+// @f4 0x1428c7950
+// CreateNS_BSPSysSimpleColorModifier::Create   bspsyssimplecolormodifier.cpp:282
+namespace f4m_1428c7960 {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void BSPSysSimpleColorModifier_CreateObject();
+
+void CreateNS_BSPSysSimpleColorModifier_Create(void)
+{
+    BSPSysSimpleColorModifier_CreateObject();
+    return;
+}
+}   // namespace f4m_1428c7960
+
+// @f4 0x1428c7960
+// BSVisit::TraverseScenegraphGeometries<`anonymous namespace'::CreateUniqueMaterialFunctor>   bsnodevisitation.h:130
+namespace f4m_1428c7970 {
+// src: PC_PDB_2019 0x1428c7970
+class NiNode;
+class BSGeometry;
+class BSTriShape;
+
+class NiAVObject
+{
+public:
+    virtual void vf00(); virtual void vf01(); virtual void vf02(); virtual void vf03();
+    virtual NiNode* IsNode();          // slot 4
+    virtual void vf05(); virtual void vf06(); virtual void vf07();
+    virtual BSGeometry* IsGeometry();  // slot 8
+    virtual void vf09();
+    virtual BSTriShape* IsTriShape();  // slot 10
+};
+
+class BSShaderMaterial;
+class BSShaderProperty
+{
+public:
+    void SetMaterial(BSShaderMaterial* apMaterial, bool abUnique);
+    char pad00[0x58];
+    BSShaderMaterial* pMaterial; // +0x58
+};
+class BSGeometry : public NiAVObject
+{
+public:
+    char pad008[0x138 - 0x8];
+    BSShaderProperty* pShaderProperty; // +0x138
+};
+
+template <class T> class NiTObjectArray
+{
+public:
+    T* m_pBase;                    // +0x00
+    unsigned short m_usMaxSize;    // +0x08
+    unsigned short m_usSize;       // +0x0a
+    unsigned short m_usESize;      // +0x0c
+    unsigned short m_usGrowBy;     // +0x0e
+    unsigned short GetSize() const { return m_usSize; }
+    T& GetAt(unsigned int i) const { return m_pBase[i]; }
+};
+
+template <class T> class NiPointer
+{
+public:
+    operator T*() const { return m_pObject; }
+    T* m_pObject;
+};
+
+class NiNode : public NiAVObject
+{
+public:
+    char pad008[0x128 - 0x8];
+    NiTObjectArray<NiPointer<NiAVObject> > m_kChildren; // +0x128
+};
+
+
+namespace BSVisit {
+enum BSVisitControl { kContinue = 0, kStop = 1 };
+
+template <class F> BSVisitControl TraverseScenegraphGeometries(NiAVObject* apAVObject, F& visitor)
+{
+    BSVisitControl eResult = kContinue;
+    if (apAVObject)
+    {
+        BSGeometry* pGeometry = apAVObject->IsGeometry();
+        if (pGeometry)
+        {
+            eResult = visitor(pGeometry);
+        }
+        else
+        {
+            NiNode* pNode = apAVObject->IsNode();
+            if (pNode)
+            {
+                unsigned int uiCount = pNode->m_kChildren.GetSize();
+                for (unsigned int i = 0; i < uiCount && eResult != kStop; ++i)
+                    eResult = TraverseScenegraphGeometries(pNode->m_kChildren.GetAt(i), visitor);
+            }
+        }
+    }
+    return eResult;
+}
+}
+
+namespace {
+struct CreateUniqueMaterialFunctor
+{
+    BSVisit::BSVisitControl operator()(BSGeometry* apGeometry) const
+    {
+        BSShaderProperty* pProperty = apGeometry->pShaderProperty;
+        if (pProperty)
+            pProperty->SetMaterial(pProperty->pMaterial, true);
+        return BSVisit::kContinue;
+    }
+};
+}
+
+template BSVisit::BSVisitControl BSVisit::TraverseScenegraphGeometries<CreateUniqueMaterialFunctor>(NiAVObject*, CreateUniqueMaterialFunctor&);
+}   // namespace f4m_1428c7970
+
+// @f4 0x1428c7a40
+// `anonymous namespace'::CreateUniqueMaterialFunctor::operator()   bspsyssimplecolormodifier.cpp:189
+namespace f4m_1428c7a50 {
+struct Inner_1428c7a50 {
+    char pad00[0x58];
+    void* value;  // 58
+};
+struct Source_1428c7a50 {
+    char pad00[0x138];
+    Inner_1428c7a50* inner;  // 138
+};
+void BSShaderProperty_SetMaterial(Inner_1428c7a50* inner, void* value, bool flag);
+
+// Runs BSShaderProperty_SetMaterial on the source's inner object (+0x138) when there is one; answers 0.
+uint32_t CreateUniqueMaterialFunctor_op_call(void* unused, Source_1428c7a50* source)
+{
+    Inner_1428c7a50* inner = source->inner;
+    if (inner) {
+        BSShaderProperty_SetMaterial(inner, inner->value, true);
+    }
+    return 0;
+}
+}   // namespace f4m_1428c7a50
+
+// @f4 0x1428c7a70
+// BSPSysSimpleColorModifier::`scalar deleting destructor'
+namespace f4m_1428c7a80 {
+extern int DAT_1438cce00;
+extern unsigned char DAT_1438cc980[];
+void MemoryManager_Deallocate(void*, void*, int);
+void MemoryManager_UpdateInitState(void*, void*);
+void NiPSysModifier_dtor(void*, int);
+
+void* BSPSysSimpleColorModifier_scalar_deleting_destructor(void* apArg1, int apArg2)
+{
+    NiPSysModifier_dtor(apArg1, apArg2);
+    if ((apArg2 & 1) != 0)
+    {
+        if (DAT_1438cce00 != 2)
+        {
+            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
+        }
+        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
+    }
+    return apArg1;
+}
+}   // namespace f4m_1428c7a80
+
+// @f4 0x1428c7af0
+// BSPSysSimpleColorModifier::GetRTTI   bspsyssimplecolormodifier.h:35
+namespace f4m_1428c7b00 {
+class NiRTTI;
+class BSPSysSimpleColorModifier;
+extern const NiRTTI BSPSysSimpleColorModifier_ms_RTTI;
+
+// src: RTTI identifies the receiver of BSPSysSimpleColorModifier_GetRTTI_f. The modding community identifies slot 2 as GetRTTI.
+const NiRTTI* BSPSysSimpleColorModifier_GetRTTI(const BSPSysSimpleColorModifier*)
+{
+    return &BSPSysSimpleColorModifier_ms_RTTI;
+}
+}   // namespace f4m_1428c7b00
+
+// @f4 0x142b4fc30
+// `dynamic initializer for 'BSPSysSimpleColorModifier::ms_RTTI''   bspsyssimplecolormodifier.cpp:19
+namespace f4m_142b4fc40 {
+struct TypeRegistration;
+struct TypeInfo;
+extern TypeRegistration BSPSysSimpleColorModifier_ms_RTTI;
+extern TypeInfo NiPSysModifier_ms_RTTI;
+void NiRTTI_ctor(TypeRegistration* registration, const char* name, TypeInfo* info);
+
+// Registers the BSPSysSimpleColorModifier type by name.  src: STRING "BSPSysSimpleColorModifier"
+void init_ms_RTTI()
+{
+    NiRTTI_ctor(&BSPSysSimpleColorModifier_ms_RTTI, "BSPSysSimpleColorModifier", &NiPSysModifier_ms_RTTI);
+}
+}   // namespace f4m_142b4fc40

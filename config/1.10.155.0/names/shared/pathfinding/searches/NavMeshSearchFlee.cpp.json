@@ -1,0 +1,60 @@
+{
+"1": {
+"?AStarSearch_AddNode@f4m_140789260@@YAPEAXPEAUTracker@1@IPEAUTrackInfo@1@MM@Z": "?AddNode@?$AStarSearch@UBSFastNavmeshTriLocation@@UBSFastNavmeshEdgeHandle@@$02@@QEAAPEAV?$AStarNode@UBSFastNavmeshTriLocation@@UBSFastNavmeshEdgeHandle@@@@_KAEBUBSFastNavmeshTriLocation@@MM@Z",
+"?AStarSearch_Search@f4m_140789260@@YA_NPEAUTracker@1@PEAUTrackList@1@PEAX_N@Z": "??$Search@VBSScrapArrayAllocator@@@?$AStarSearch@UBSFastNavmeshTriLocation@@UBSFastNavmeshEdgeHandle@@$02@@QEAA_NAEAV?$BSTArray@UBSFastNavmeshTriLocation@@VBSScrapArrayAllocator@@@@AEAV?$BSTArray@UBSFastNavmeshEdgeHandle@@VBSScrapArrayAllocator@@@@_N@Z",
+"?AStarSearch_ctor@f4m_1407891d0@@YAXPEAUObject@1@@Z": "??0?$AStarSearch@UBSFastNavmeshTriLocation@@UBSFastNavmeshEdgeHandle@@$02@@QEAA@XZ",
+"?AStarSearch_dtor@f4m_140789f40@@YAPEAXPEAX@Z": "??1?$AStarSearch@UBSFastNavmeshTriLocation@@UBSFastNavmeshEdgeHandle@@$02@@UEAA@XZ",
+"?BSPathingAvoidNodeArray_ComputeCenter@f4m_140789260@@YAXPEAXPEAVNiPoint3@@1@Z": "?ComputeCenter@BSPathingAvoidNodeArray@@QEBAMAEBVNiPoint3@@AEAV2@@Z",
+"?BSTSmartPointer_op_assign@SmartPointer140789ef0@f4m_140789ef0@@QEAAPEAU12@AEBU12@@Z": "??4?$BSTSmartPointer@VPathingRequestFlee@@UBSTSmartPointerIntrusiveRefCount@@@@QEAAAEBV0@AEBV0@@Z",
+"?DAT_142c4b1d0@f4m_140789260@@3MA": "__real@43800000",
+"?DAT_142d00260@f4m_1407891d0@@3PAPEAXA": "??_7NavMeshSearchFlee@@6B@",
+"?DAT_142d00260@f4m_140789f40@@3PAEA": "??_7NavMeshSearchFlee@@6B@",
+"?DAT_1438cc980@f4m_140789f40@@3PAEA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
+"?DAT_1438cce00@f4m_140789f40@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
+"?DEG_15_f@f4m_142a65c70@@3MA": "DEG_15",
+"?DEG_15_f@f4m_142a65cb0@@3MA": "DEG_15",
+"?DEG_1_f@f4m_142a65c70@@3MA": "DEG_1",
+"?DEG_1_f@f4m_142a65c90@@3MA": "DEG_1",
+"?DEG_1_f@f4m_142a65cd0@@3MA": "DEG_1",
+"?DEG_1_f@f4m_142a65cf0@@3MA": "DEG_1",
+"?DEG_TO_RAD@f4m_142a65c90@@3MA": "DEG_TO_RAD",
+"?MemoryManager_Deallocate@f4m_140789f40@@YAPEAXPEAX0H@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
+"?MemoryManager_UpdateInitState@f4m_140789f40@@YAPEAXPEAX0@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
+"?Movement_Constants_init_fMaxAngleToConsiderForwardC@f4m_142a65cb0@@YAXXZ": "Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''",
+"?Movement_Constants_init_fSmallAngleS@f4m_142a65cd0@@YAXXZ": "Movement::Constants::`dynamic initializer for 'fSmallAngleS''",
+"?Movement_Constants_init_fSmallAngleSpeedS@f4m_142a65cf0@@YAXXZ": "Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''",
+"?NavMeshSearchFlee_BuildNodePath@f4m_140789260@@YA_NPEAUTracker@1@PEAPEAUTargetObject@1@PEAUTrackInfo@1@PEAUTrackList@1@PEAX@Z": "?BuildNodePath@NavMeshSearchFlee@@QEAA_NAEBV?$BSTSmartPointer@VPathingRequestFlee@@UBSTSmartPointerIntrusiveRefCount@@@@AEBUBSFastNavmeshTriLocation@@AEAV?$BSScrapArray@UBSFastNavmeshTriLocation@@@@AEAV?$BSScrapArray@UBSFastNavmeshEdgeHandle@@@@@Z",
+"?NavMeshSearchFlee_SetNodeData@f4m_140789260@@YAXPEAUTracker@1@PEAXPEAUKeySource@1@G@Z": "?SetNodeData@NavMeshSearchFlee@@QEBAXPEAV?$AStarNode@UBSFastNavmeshTriLocation@@UBSFastNavmeshEdgeHandle@@@@PEAVBSNavmesh@@G@Z",
+"?NavMeshSearchFlee_ctor@f4m_1407891d0@@YAPEAUObject@1@PEAU21@@Z": "??0NavMeshSearchFlee@@QEAA@XZ",
+"?NavMeshSearchFlee_scalar_deleting_destructor@f4m_140789f40@@YAPEAXPEAUObject@1@H@Z": "??_ENavMeshSearchFlee@@UEAAPEAXI@Z",
+"?NiPoint3_ZERO@f4m_140789260@@3VNiPoint3@@A": "?ZERO@NiPoint3@@2V1@B",
+"?fMaxAngleToConsiderForwardC_f@f4m_142a65cb0@@3MA": "fMaxAngleToConsiderForwardC",
+"?fSmallAngleS_f@f4m_142a65cd0@@3MA": "fSmallAngleS",
+"?fSmallAngleSpeedS_f@f4m_142a65cf0@@3MA": "fSmallAngleSpeedS",
+"?init_DEG_15@f4m_142a65c70@@YAXXZ": "`dynamic initializer for 'DEG_15''",
+"?init_DEG_1@f4m_142a65c90@@YAXXZ": "`dynamic initializer for 'DEG_1''",
+"AStarSearch_dtor": "??1?$AStarSearch@UBSFastNavmeshTriLocation@@UBSFastNavmeshEdgeHandle@@$02@@UEAA@XZ",
+"DAT_142d00260": "??_7NavMeshSearchFlee@@6B@",
+"NavMeshSearchFlee_dtor": "??1NavMeshSearchFlee@@UEAA@XZ"
+},
+"2": {
+"?SetNodeData@NavMeshSearchFlee@f4m_1407894c0@@QEBAXPEAU?$AStarNode@UBSFastNavmeshTriLocation@f4m_1407894c0@@UBSFastNavmeshEdgeHandle@2@@2@PEAVBSNavmesh@2@G@Z": "?SetNodeData@NavMeshSearchFlee@@QEBAXPEAV?$AStarNode@UBSFastNavmeshTriLocation@@UBSFastNavmeshEdgeHandle@@@@PEAVBSNavmesh@@G@Z"
+},
+"3": {
+"?BSPathingLockDataUtils_CanActorOpenClosedDoorsOnNavmeshTriangle@f4m_1407895d0@@YA_NAEAVBSNavmesh@1@GAEBQEAVBSPathingLockData@1@AEAM@Z": "?CanActorOpenClosedDoorsOnNavmeshTriangle@BSPathingLockDataUtils@@YA_NAEAVBSNavmesh@@GAEBV?$BSTSmartPointer@VBSPathingLockData@@UBSTSmartPointerIntrusiveRefCount@@@@AEAM@Z",
+"?BSTBTreePolicy_SetAtImpl@f4m_1407895d0@@YA_NPEAUNodeIndex@1@AEB_KAEBQEAV?$AStarNode@UBSFastNavmeshTriLocation@f4m_1407895d0@@UBSFastNavmeshEdgeHandle@2@@1@@Z": "?SetAtImpl@?$BSTBTreePolicy@_KPEAV?$AStarNode@UBSFastNavmeshTriLocation@@UBSFastNavmeshEdgeHandle@@@@UMapEntry@?$AStarSearch@UBSFastNavmeshTriLocation@@UBSFastNavmeshEdgeHandle@@$02@@UBSTObjectArenaHeapAlloc@@$0IAA@$0A@@@QEAA_NAEB_KAEBQEAV?$AStarNode@UBSFastNavmeshTriLocation@@UBSFastNavmeshEdgeHandle@@@@@Z",
+"?GetCostForPoint@BSPathingAvoidNodeArray@f4m_1407895d0@@QEBAMAEBVNiPoint3@@@Z": "?GetCostForPoint@BSPathingAvoidNodeArray@@QEBAMAEBVNiPoint3@@@Z",
+"?GetEdgeType@BSNavmesh@f4m_1407895d0@@SA?AW4EDGE_EXTRA_INFO_TYPE@2@AEBUBSFastNavmeshEdgeHandle@2@@Z": "?GetEdgeType@BSNavmesh@@SA?AW4EDGE_EXTRA_INFO_TYPE@@AEBUBSFastNavmeshEdgeHandle@@@Z",
+"?GetLargeCreature@BSPathingRequest@f4m_1407895d0@@QEBA_NXZ": "?GetLargeCreature@BSPathingRequest@@QEBA_NXZ",
+"?GetMatchingEdge@BSNavmesh@f4m_1407895d0@@QEAA_NGHAEAPEAV12@AEAGAEAH@Z": "?GetMatchingEdge@BSNavmesh@@QEAA_NGHAEAPEAV1@AEAGAEAH@Z",
+"?GetNodeConnections@NavMeshSearchFlee@f4m_1407895d0@@UEAA_NPEBV?$AStarNode@UBSFastNavmeshTriLocation@f4m_1407895d0@@UBSFastNavmeshEdgeHandle@2@@2@AEAV?$BSTSmallArray@PEAV?$AStarNode@UBSFastNavmeshTriLocation@f4m_1407895d0@@UBSFastNavmeshEdgeHandle@2@@f4m_1407895d0@@$02@2@@Z": "?GetNodeConnections@NavMeshSearchFlee@@UEAA_NPEBV?$AStarNode@UBSFastNavmeshTriLocation@@UBSFastNavmeshEdgeHandle@@@@AEAV?$BSTSmallArray@PEAV?$AStarNode@UBSFastNavmeshTriLocation@@UBSFastNavmeshEdgeHandle@@@@$02@@@Z",
+"?NiPoint3_ZERO@f4m_1407895d0@@3VNiPoint3@@B": "?ZERO@NiPoint3@@2V1@B",
+"?Reserve@?$BSTObjectArena@V?$AStarNode@UBSFastNavmeshTriLocation@f4m_1407895d0@@UBSFastNavmeshEdgeHandle@2@@f4m_1407895d0@@UBSTObjectArenaHeapAlloc@2@$0CAA@@f4m_1407895d0@@AEAAPEAXXZ": "?Reserve@?$BSTObjectArena@V?$AStarNode@UBSFastNavmeshTriLocation@@UBSFastNavmeshEdgeHandle@@@@UBSTObjectArenaHeapAlloc@@$0CAA@@@AEAAPEAXXZ",
+"?SetNodeData@NavMeshSearchFlee@f4m_1407895d0@@QEBAXPEAV?$AStarNode@UBSFastNavmeshTriLocation@f4m_1407895d0@@UBSFastNavmeshEdgeHandle@2@@2@PEAVBSNavmesh@2@G@Z": "?SetNodeData@NavMeshSearchFlee@@QEBAXPEAV?$AStarNode@UBSFastNavmeshTriLocation@@UBSFastNavmeshEdgeHandle@@@@PEAVBSNavmesh@@G@Z"
+},
+"4": {
+"?GetCostForPoint@BSPathingAvoidNodeArray@f4m_140789ce0@@QEBAMAEBVNiPoint3@@@Z": "?GetCostForPoint@BSPathingAvoidNodeArray@@QEBAMAEBVNiPoint3@@@Z",
+"?GetNavMeshAndTriangle@BSPathingLocation@f4m_140789ce0@@QEBA_NAEAV?$BSTSmartPointer@VBSNavmesh@f4m_140789ce0@@UBSTSmartPointerIntrusiveRefCount@2@@2@AEAG@Z": "?GetNavMeshAndTriangle@BSPathingLocation@@QEBA_NAEAV?$BSTSmartPointer@VBSNavmesh@@UBSTSmartPointerIntrusiveRefCount@@@@AEAG@Z",
+"?IsGoalNode@NavMeshSearchFlee@f4m_140789ce0@@UEAA_NPEBV?$AStarNode@UBSFastNavmeshTriLocation@f4m_140789ce0@@UBSFastNavmeshEdgeHandle@2@@2@@Z": "?IsGoalNode@NavMeshSearchFlee@@UEAA_NPEBV?$AStarNode@UBSFastNavmeshTriLocation@@UBSFastNavmeshEdgeHandle@@@@@Z"
+}
+}

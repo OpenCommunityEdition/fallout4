@@ -1,0 +1,27 @@
+{
+"1": {
+"??0hkbComputeRotationFromAxisAngleModifier@f4m_141de13a0@@QEAA@VhkFinishLoadedObjectFlag@1@@Z": "??0hkbComputeRotationFromAxisAngleModifier@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
+"?DAT_142e4d280@f4m_142afad10@@3PADA": "??_C@_0CI@HANMCMNL@hkbComputeRotationFromAxisAngleM@",
+"?DAT_142e4d2a8@f4m_142afad10@@3PADA": "??_C@_0CJ@KKEIHBFB@?$CBhkbComputeRotationFromAxisAngle@",
+"?DAT_1465665a8@f4m_142afad10@@3PEBXEB": "?hkbComputeRotationFromAxisAngleModifierTypeInfo@@3VhkTypeInfo@@B+0x8",
+"?DAT_1465665b0@f4m_142afad10@@3P6AXXZEA": "?hkbComputeRotationFromAxisAngleModifierTypeInfo@@3VhkTypeInfo@@B+0x10",
+"?DAT_1465665b8@f4m_142afad10@@3P6AXXZEA": "?hkbComputeRotationFromAxisAngleModifierTypeInfo@@3VhkTypeInfo@@B+0x18",
+"?DAT_1465665c0@f4m_142afad10@@3PEAXEA": "?hkbComputeRotationFromAxisAngleModifierTypeInfo@@3VhkTypeInfo@@B+0x20",
+"?DAT_1465665c8@f4m_142afad10@@3_KA": "?hkbComputeRotationFromAxisAngleModifierTypeInfo@@3VhkTypeInfo@@B+0x28",
+"?cleanupLoadedObjecthkbComputeRotationFromAxisAngleModifier_f@f4m_141de1390@@YAXPEAUObject@1@@Z": "cleanupLoadedObjecthkbComputeRotationFromAxisAngleModifier",
+"?cleanupLoadedObjecthkbComputeRotationFromAxisAngleModifier_f@f4m_142afad10@@YAXXZ": "cleanupLoadedObjecthkbComputeRotationFromAxisAngleModifier",
+"?finishLoadedObjecthkbComputeRotationFromAxisAngleModifier_f@f4m_141de1370@@YAXPEAX@Z": "finishLoadedObjecthkbComputeRotationFromAxisAngleModifier",
+"?finishLoadedObjecthkbComputeRotationFromAxisAngleModifier_f@f4m_142afad10@@YAXXZ": "finishLoadedObjecthkbComputeRotationFromAxisAngleModifier",
+"?getVtablehkbComputeRotationFromAxisAngleModifier@f4m_141de13a0@@YAPEAXXZ": "getVtablehkbComputeRotationFromAxisAngleModifier",
+"?getVtablehkbComputeRotationFromAxisAngleModifier_f@f4m_142afad10@@YAPEAXXZ": "getVtablehkbComputeRotationFromAxisAngleModifier",
+"?hkClass_ctor@f4m_142afaca0@@YAXPEAXPEBD0I_JH2H0I02HH@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
+"?hkbComputeRotationFromAxisAngleModifierClass_Members@f4m_142afaca0@@3PAEA": "hkbComputeRotationFromAxisAngleModifierClass_Members",
+"?hkbComputeRotationFromAxisAngleModifierClass_f@f4m_142afaca0@@3PAEA": "?hkbComputeRotationFromAxisAngleModifierClass@@3VhkClass@@B",
+"?hkbComputeRotationFromAxisAngleModifierTypeInfo_f@f4m_142afad10@@3PEBXEB": "?hkbComputeRotationFromAxisAngleModifierTypeInfo@@3VhkTypeInfo@@B",
+"?hkbComputeRotationFromAxisAngleModifier_Default@f4m_142afaca0@@3PAEA": "hkbComputeRotationFromAxisAngleModifier_Default",
+"?hkbComputeRotationFromAxisAngleModifier_ctor@f4m_141de1370@@YAXPEAX@Z": "??0hkbComputeRotationFromAxisAngleModifier@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
+"?hkbModifierClass@f4m_142afaca0@@3PAEA": "?hkbModifierClass@@3VhkClass@@B",
+"?init_hkbComputeRotationFromAxisAngleModifierClass@f4m_142afaca0@@YAXXZ": "`dynamic initializer for 'hkbComputeRotationFromAxisAngleModifierClass''",
+"?init_hkbComputeRotationFromAxisAngleModifierTypeInfo@f4m_142afad10@@YAXXZ": "`dynamic initializer for 'hkbComputeRotationFromAxisAngleModifierTypeInfo''"
+}
+}

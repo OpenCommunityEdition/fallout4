@@ -1,0 +1,26 @@
+{
+"1": {
+"?BSDFLightShaderCommonFeatures_ConvertFilterSettingToFeature@f4m_1428db980@@YAII@Z": "?ConvertFilterSettingToFeature@BSDFLightShaderCommonFeatures@@YAII@Z",
+"?BSDFLightShaderMacros_GetShaderVersion@f4m_1428dbff0@@YAHH@Z": "?GetShaderVersion@BSDFLightShaderMacros@@YAIXZ",
+"?BSDFLightShaderMacros_GetVertexShaderID@f4m_1428dbfb0@@YAHXZ": "?GetVertexShaderID@BSDFLightShaderMacros@@YAII@Z",
+"?BSDFLightShaderPixelConstants_GetSize@f4m_1428dbae0@@YAIIE@Z": "?GetSize@BSDFLightShaderPixelConstants@@YAIII@Z",
+"?BSDFLightShaderSamplers_GetString@f4m_1428dbb70@@YAI_K@Z": "?GetString@BSDFLightShaderSamplers@@YAPEBDI@Z",
+"?BSDFLightShaderVertexConstants_GetSize@f4m_1428db9c0@@YAIH@Z": "?GetSize@BSDFLightShaderVertexConstants@@YAII@Z",
+"?BSDFLightShaderVertexConstants_GetString@f4m_1428db9a0@@YAPEBDI@Z": "?GetString@BSDFLightShaderVertexConstants@@YAPEBDI@Z",
+"?BSDFLightShader_SanitizeTechniqueFlags@f4m_1428dbfc0@@YAII@Z": "?GetPixelShaderID@BSDFLightShaderMacros@@YAII@Z",
+"?BuildLightKeywordList@f4m_1428dbc10@@YAPEAULightKeyword@1@IPEAU21@@Z": "?Get@BSDFLightShaderMacros@@YAPEAUShaderMacro@BSGraphics@@IPEAU23@@Z",
+"?DAT_143094008@f4m_1428dbb70@@3PAEA": "??_C@_0N@ECEABIMO@DepthSampler?$AA@",
+"?DAT_1430941b8@f4m_1428dbb70@@3PAEA": "??_C@_0O@MDJDOHLD@NormalSampler?$AA@",
+"?DAT_14309e810@f4m_1428dbb70@@3PAEA": "??_C@_0BM@NELAKLLL@DiffuseAlbedoSpecPowSampler?$AA@",
+"?DAT_14309e830@f4m_1428dbb70@@3PAEA": "??_C@_0BE@GMIBCPOB@AmbientMatIDSampler?$AA@",
+"?DAT_14309e848@f4m_1428dbb70@@3PAEA": "??_C@_0BB@DIEFKPOG@ShadowMapSampler?$AA@",
+"?DAT_14309e860@f4m_1428dbb70@@3PAEA": "??_C@_0BF@FLEHKONK@ShadowMapCompSampler?$AA@",
+"?DAT_14309e878@f4m_1428dbb70@@3PAEA": "??_C@_09PFBDCCPK@AOSampler?$AA@",
+"?DAT_14309e888@f4m_1428dbb70@@3PAEA": "??_C@_0M@MMAAIKBC@GoboSampler?$AA@",
+"?DAT_14309e898@f4m_1428dbb70@@3PAEA": "??_C@_0N@HAIOJEEF@HDRLuminance?$AA@",
+"?DAT_14309e8a8@f4m_1428dbb70@@3PAEA": "??_C@_0DK@BLOLGEIN@Add?9your?9constant?9to?9BSDFLightSh@",
+"?DAT_146721bc7@f4m_1428dbc10@@3EA": "?St@BSShaderManager@@0UState@1@A+0x57",
+"?GetString@BSDFLightShaderPixelConstants@f4m_1428db9e0@@YAPEBDI@Z": "?GetString@BSDFLightShaderPixelConstants@@YAPEBDI@Z",
+"__ImageBase": "_sub_140000000"
+}
+}

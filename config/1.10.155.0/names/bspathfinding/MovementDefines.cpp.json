@@ -1,0 +1,29 @@
+{
+"1": {
+"?BSPathingStreamRead_Read@f4m_14255ae00@@YA_NPEAVElementVisitor@1@PEAH@Z": "??$Read@UMaxSpeeds@Movement@@@BSPathingStreamRead@@QEAA_NAEAUMaxSpeeds@Movement@@@Z",
+"?DEG_15_f@f4m_142b401d0@@3MA": "DEG_15",
+"?DEG_15_f@f4m_142b40210@@3MA": "DEG_15",
+"?DEG_1_f@f4m_142b401d0@@3MA": "DEG_1",
+"?DEG_1_f@f4m_142b401f0@@3MA": "DEG_1",
+"?DEG_1_f@f4m_142b40230@@3MA": "DEG_1",
+"?DEG_1_f@f4m_142b40250@@3MA": "DEG_1",
+"?DEG_TO_RAD@f4m_142b401f0@@3MA": "DEG_TO_RAD",
+"?IdleThresholds_Read@f4m_14255adb0@@YAXPEAIPEAUStream_14255adb0@1@@Z": "?Read@IdleThresholds@?A0xba0ac9dd@@QEAAXAEAVBSPathingStreamRead@@@Z",
+"?Movement_Constants_init_fMaxAngleToConsiderForwardC@f4m_142b40210@@YAXXZ": "Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''",
+"?Movement_Constants_init_fSmallAngleS@f4m_142b40230@@YAXXZ": "Movement::Constants::`dynamic initializer for 'fSmallAngleS''",
+"?Movement_Constants_init_fSmallAngleSpeedS@f4m_142b40250@@YAXXZ": "Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''",
+"?Movement_MaxSpeeds_Read@f4m_14255ab90@@YAXPEAXPEAVSource_14255ab90@1@@Z": "?Read@MaxSpeeds@Movement@@QEAAXAEAVBSPathingStreamRead@@@Z",
+"?Movement_MaxSpeeds_Write@f4m_14255ab20@@YAXPEBMPEAVFloatSink_14255ab20@1@@Z": "?Write@MaxSpeeds@Movement@@QEBAXAEAVBSPathingStreamWrite@@@Z",
+"?Movement_TypeData_Read@f4m_14255acb0@@YAX_JPEA_J@Z": "?Read@TypeData@Movement@@QEAAXAEAVBSPathingStreamRead@@@Z",
+"?fMaxAngleToConsiderForwardC_f@f4m_142b40210@@3MA": "fMaxAngleToConsiderForwardC",
+"?fSmallAngleS_f@f4m_142b40230@@3MA": "fSmallAngleS",
+"?fSmallAngleSpeedS_f@f4m_142b40250@@3MA": "fSmallAngleSpeedS",
+"?init_DEG_15@f4m_142b401d0@@YAXXZ": "`dynamic initializer for 'DEG_15''",
+"?init_DEG_1@f4m_142b401f0@@YAXXZ": "`dynamic initializer for 'DEG_1''",
+"BSPathingStreamWrite_Write": "??$Write@UMaxSpeeds@Movement@@@BSPathingStreamWrite@@QEAA_NAEBUMaxSpeeds@Movement@@@Z",
+"BSPathingStream_Trait_Read": "?Read@?$Trait@UMaxSpeeds@Movement@@@BSPathingStream@@SA_NAEAVBSPathingStreamRead@@AEAUMaxSpeeds@Movement@@@Z",
+"BSPathingStream_Trait_Write": "?Write@?$Trait@UMaxSpeeds@Movement@@@BSPathingStream@@SA_NAEAVBSPathingStreamWrite@@AEBUMaxSpeeds@Movement@@@Z",
+"IdleThresholds_Write": "?Write@IdleThresholds@?A0xba0ac9dd@@QEBAXAEAVBSPathingStreamWrite@@@Z",
+"Movement_TypeData_Write": "?Write@TypeData@Movement@@QEBAXAEAVBSPathingStreamWrite@@@Z"
+}
+}

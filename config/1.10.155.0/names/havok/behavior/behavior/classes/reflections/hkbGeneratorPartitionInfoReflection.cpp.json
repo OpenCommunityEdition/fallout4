@@ -1,0 +1,15 @@
+{
+"1": {
+"??0hkbGeneratorPartitionInfo_ctor@f4m_1419cbdc0@@QEAA@XZ": "??0hkbGeneratorPartitionInfo@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
+"?cleanupLoadedObjecthkbGeneratorPartitionInfo_f@f4m_1419cbdb0@@YAXXZ": "cleanupLoadedObjecthkbGeneratorPartitionInfo",
+"?finishLoadedObjecthkbGeneratorPartitionInfo_f@f4m_1419cbda0@@YAXXZ": "finishLoadedObjecthkbGeneratorPartitionInfo",
+"?hkClass_ctor@f4m_142ae5f40@@YAXPEAXPEBDHI_JH2H0I22HH@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
+"?hkMemoryRouter_s_memoryRouter@f4m_1419cbdd0@@3IA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
+"?hkMemoryRouter_s_memoryRouter@f4m_1419cbe10@@3IA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
+"?hkbGeneratorPartitionInfoClass_f@f4m_142ae5f40@@3PAEA": "?hkbGeneratorPartitionInfoClass@@3VhkClass@@B",
+"?hkbGeneratorPartitionInfo_Members@f4m_142ae5f40@@3PAEA": "?Members@hkbGeneratorPartitionInfo@@2QBUhkInternalClassMember@@B",
+"?hkbGeneratorPartitionInfo_op_delete@f4m_1419cbdd0@@YAXPEAX@Z": "??3hkbGeneratorPartitionInfo@@SAXPEAX_K@Z",
+"?hkbGeneratorPartitionInfo_scalar_deleting_destructor@f4m_1419cbe10@@YA_J_J_K@Z": "??_GhkbGeneratorPartitionInfo@@QEAAPEAXI@Z",
+"?init_hkbGeneratorPartitionInfoClass@f4m_142ae5f40@@YAXXZ": "`dynamic initializer for 'hkbGeneratorPartitionInfoClass''"
+}
+}

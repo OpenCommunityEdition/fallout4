@@ -1,0 +1,20 @@
+{
+"1": {
+"??0hclSimpleMeshBoneDeformOperator@f4m_141ebc6b0@@QEAA@H@Z": "??0hclSimpleMeshBoneDeformOperator@@QEAA@XZ",
+"??_7hclOperator@f4m_141ebc6b0@@6B@": "??_7hclOperator@@6B@",
+"??_7hclSimpleMeshBoneDeformOperator@f4m_141ebc6b0@@6B@": "??_7hclSimpleMeshBoneDeformOperator@@6B@",
+"?flagTransformWritten@hclTransformSetUsageTracker@f4m_141ebc7c0@@QEAAXIIW4Component@hclTransformSetUsage@2@@Z": "?flagTransformWritten@hclTransformSetUsageTracker@@QEAAXIIW4Component@hclTransformSetUsage@@@Z",
+"?hclBufferUsageTracker_flagAllVerticesRead@f4m_141ebc780@@YAX_KII@Z": "?flagAllVerticesRead@hclBufferUsageTracker@@QEAAXIW4Component@hclBufferUsage@@@Z",
+"?hclBufferUsageTracker_flagTrianglesRead@f4m_141ebc780@@YAX_KI@Z": "?flagTrianglesRead@hclBufferUsageTracker@@QEAAXI@Z",
+"?hclSimpleMeshBoneDeformOperator_getBufferUsage@f4m_141ebc780@@YAXPEAUObject@1@_K@Z": "?getBufferUsage@hclSimpleMeshBoneDeformOperator@@UEBAXAEAVhclBufferUsageTracker@@@Z",
+"?hclSimpleMeshBoneDeformOperator_getTransformSetUsage@f4m_141ebc7c0@@YAXPEBUhclSimpleMeshBoneDeformOperator@1@AEAVhclTransformSetUsageTracker@1@@Z": "?getTransformSetUsage@hclSimpleMeshBoneDeformOperator@@UEBAXAEAVhclTransformSetUsageTracker@@@Z",
+"?hclSimpleMeshBoneDeformOperator_spuElfsSupported@f4m_141ebc730@@YAIPEBVhclSimpleMeshBoneDeformOperator@1@@Z": "?spuElfsSupported@hclSimpleMeshBoneDeformOperator@@UEBAIXZ",
+"?hclSimpleMeshBoneDeformOperator_spuSupported@f4m_141ebc740@@YAPEAEPEAUSimpleMeshBoneDeformOperator@1@PEAEPEAUBoneSource@1@@Z": "?spuSupported@hclSimpleMeshBoneDeformOperator@@UEBA?AVhkBool@@PEBVhclClothInstance@@@Z",
+"hkStringPtr_ctor": "??0hkStringPtr@@QEAA@PEBD@Z",
+"hkStringPtr_op_assign": "??4hkStringPtr@@QEAAAEAV0@PEBD@Z"
+},
+"2": {
+"?executeCpu@hclSimpleMeshBoneDeformOperator@f4m_141ebc830@@QEBAXAEBVhclBuffer@2@AEAVhclTransformSet@2@@Z": "?executeCpu@hclSimpleMeshBoneDeformOperator@@QEBAXAEBVhclBuffer@@AEAVhclTransformSet@@@Z",
+"hkMonitorStream_m_instance": "?hkMonitorStream__m_instance@@3V?$hkThreadLocalData@PEAVhkMonitorStream@@@@A"
+}
+}

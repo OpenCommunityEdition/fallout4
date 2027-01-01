@@ -1,0 +1,30 @@
+{
+"1": {
+"?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
+"?BSComputeShader_FreeComputeShaders@f4m_142860370@@YAXPEAX@Z": "?FreeComputeShaders@BSComputeShader@@QEAAXXZ",
+"?BSComputeShader_FreeComputeShaders@f4m_142860390@@YAXPEAX@Z": "?FreeComputeShaders@BSComputeShader@@QEAAXXZ",
+"?BSComputeShader_LoadTechniquesFromStream@f4m_142860300@@YAX_K0@Z": "?LoadTechniquesFromStream@BSComputeShader@@QEAAIPEAVBSIStream@@@Z",
+"?BSComputeShader_ctor@f4m_142860300@@YA_K_KPEAX@Z": "??0BSComputeShader@@QEAA@PEBD@Z",
+"?BSDFDecals_Compute_CompileShaders@f4m_1428603b0@@YAXXZ": "?CompileShaders@BSDFDecals_Compute@@YAXXZ",
+"?BSDFDecals_Compute_InitSDM@f4m_142860300@@YAX_K@Z": "?InitSDM@BSDFDecals_Compute@@YAXPEAVBSIStream@@@Z",
+"?BSDFDecals_Compute_KillSDM@f4m_142860390@@YAXXZ": "?KillSDM@BSDFDecals_Compute@@YAXXZ",
+"?BSDFDecals_Compute_ReloadShaders@f4m_142860370@@YAXXZ": "?ReloadShaders@BSDFDecals_Compute@@YAXXZ",
+"?BSDFDecals_Compute_pDFDecalCS@f4m_142860300@@3_KA": "?pDFDecalCS@BSDFDecals_Compute@@3PEAVBSComputeShader@@EA",
+"?BSDFDecals_Compute_pDFDecalCS@f4m_142860370@@3PEAXEA": "?pDFDecalCS@BSDFDecals_Compute@@3PEAVBSComputeShader@@EA",
+"?BSDFDecals_Compute_pDFDecalCS@f4m_142860390@@3PEAXEA": "?pDFDecalCS@BSDFDecals_Compute@@3PEAVBSComputeShader@@EA",
+"?BSResource_EntryDB_Force@f4m_142860460@@YAXPEAXPEAPEAX@Z": "?Force@?$EntryDB@UDBTraits@BSTextureDB@@@BSResource@@QEAA?AW4ErrorCode@2@AEBV?$RHandleType@V?$Entry@V?$NiPointer@VNiTexture@@@@UCArgs@?$EntryDBTraits@UDBTraits@BSTextureDB@@V?$EntryDB@UDBTraits@BSTextureDB@@@BSResource@@@BSResource@@@BSResource@@V?$EntryDB@UDBTraits@BSTextureDB@@@2@@2@@Z",
+"?BSResource_EntryDB_Force@f4m_142860480@@YAXPEAX0@Z": "?Force@?$EntryDB@UDBTraits@BSTextureDB@@@BSResource@@QEAA?AW4ErrorCode@2@AEBV?$RHandleType@V?$Entry@V?$NiPointer@VNiTexture@@@@UCArgs@?$EntryDBTraits@UDBTraits@BSTextureDB@@V?$EntryDB@UDBTraits@BSTextureDB@@@BSResource@@@BSResource@@@BSResource@@V?$EntryDB@UDBTraits@BSTextureDB@@@2@@2@@Z",
+"?BSResource_Streamer_RescheduleEntry@f4m_1428603d0@@YAXPEAUDeferredWorkTable@1@PEAUDeferredObject@1@I@Z": "?RescheduleEntry@?$Streamer@V?$RHandleType@V?$Entry@V?$NiPointer@VNiTexture@@@@UCArgs@?$EntryDBTraits@UDBTraits@BSTextureDB@@V?$EntryDB@UDBTraits@BSTextureDB@@@BSResource@@@BSResource@@@BSResource@@V?$EntryDB@UDBTraits@BSTextureDB@@@2@@BSResource@@$0EAA@@BSResource@@QEAAXPEAV?$Entry@V?$NiPointer@VNiTexture@@@@UCArgs@?$EntryDBTraits@UDBTraits@BSTextureDB@@V?$EntryDB@UDBTraits@BSTextureDB@@@BSResource@@@BSResource@@@2@I@Z",
+"?DAT_1430982e0@f4m_142860300@@3PADA": "??_C@_0L@MFMMINPK@DFDecalsCS?$AA@",
+"?DAT_1438cc980@f4m_142860300@@3VMemoryManager@@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
+"?DAT_1438cce00@f4m_142860300@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
+"?DAT_1458d0800@f4m_1428603d0@@3PEAUWorkPool@1@EA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@V?$EntryDB@UDBTraits@BSTextureDB@@@BSResource@@U?$BSTSingletonSDMOpStaticBuffer@V?$EntryDB@UDBTraits@BSTextureDB@@@BSResource@@@@@@@@CAAEAPEAV?$EntryDB@UDBTraits@BSTextureDB@@@BSResource@@XZ@4PEAV34@EA",
+"?DAT_1458d0800@f4m_142860460@@3PEAEEA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@V?$EntryDB@UDBTraits@BSTextureDB@@@BSResource@@U?$BSTSingletonSDMOpStaticBuffer@V?$EntryDB@UDBTraits@BSTextureDB@@@BSResource@@@@@@@@CAAEAPEAV?$EntryDB@UDBTraits@BSTextureDB@@@BSResource@@XZ@4PEAV34@EA",
+"?DAT_1458d0800@f4m_142860480@@3PEAXEA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@V?$EntryDB@UDBTraits@BSTextureDB@@@BSResource@@U?$BSTSingletonSDMOpStaticBuffer@V?$EntryDB@UDBTraits@BSTextureDB@@@BSResource@@@@@@@@CAAEAPEAV?$EntryDB@UDBTraits@BSTextureDB@@@BSResource@@XZ@4PEAV34@EA",
+"?MemoryManager_UpdateInitState@f4m_142860300@@YAXPEAX0@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
+"?lambda_1d13599e@f4m_142860480@@YA_NPEAX@Z": "<lambda_1d13599e5ca2db04581fcb6dc847bdb5>::<helper_func_cdecl>",
+"?lambda_1d13599e_op_call@f4m_142860460@@YA_NPEAXPEAPEAX@Z": "<lambda_1d13599e5ca2db04581fcb6dc847bdb5>::operator()",
+"?lambda_83ea7b8e_ctor@f4m_1428603c0@@YAPEAIPEAIPEBI@Z": "<lambda_83ea7b8ef56500546442dda80ac2d809>::<lambda_83ea7b8ef56500546442dda80ac2d809>",
+"?lambda_83ea7b8e_op_call@f4m_1428603d0@@YA_NPEBUWorkSubmission@1@PEBQEAUDeferredObject@1@@Z": "<lambda_83ea7b8ef56500546442dda80ac2d809>::operator()"
+}
+}

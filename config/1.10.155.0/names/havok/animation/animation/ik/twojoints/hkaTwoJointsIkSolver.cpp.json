@@ -1,0 +1,27 @@
+{
+"1": {
+"?hkMath_acos@hkMath@f4m_1418be650@@YA?AT__m128@@M@Z": "hkMath::acos",
+"?quadAcos_1418be530@hkMath@f4m_1418be530@@YA?AT__m128@@T3@@Z": "hkMath::quadAcos",
+"?quadAsin@hkMath@f4m_1418be430@@YA?AT__m128@@AEBT3@@Z": "hkMath::quadAsin",
+"coeff0_f": "coeff0",
+"coeff1_f": "coeff1",
+"coeff2_f": "coeff2",
+"coeff3_f": "coeff3",
+"coeff4_f": "coeff4",
+"hkMath_hkSse_floatHalf": "?hkSse_floatHalf@hkMath@@3QBHB",
+"hkMath_hkSse_floatOne": "?hkSse_floatOne@hkMath@@3QBHB",
+"hkMath_hkSse_piOver2": "?hkSse_piOver2@hkMath@@3QBHB",
+"hkMath_hkSse_signMask": "?hkSse_signMask@hkMath@@3QBHB",
+"linearLimit_f": "linearLimit"
+},
+"2": {
+"?accessBoneModelSpace@hkaPose@f4m_1418be770@@QEAAAEAVhkQsTransformf@@HW4PropagateOrNot@12@@Z": "?accessBoneModelSpace@hkaPose@@QEAAAEAVhkQsTransformf@@HW4PropagateOrNot@1@@Z",
+"?calculateBoneModelSpace@hkaPose@f4m_1418be770@@AEBAAEBVhkQsTransformf@@H@Z": "?calculateBoneModelSpace@hkaPose@@AEBAAEBVhkQsTransformf@@H@Z",
+"?hkMonitorStream__m_instance@@3V?$hkThreadLocalData@PEAVhkMonitorStream@f4m_1418be770@@@@A": "?hkMonitorStream__m_instance@@3V?$hkThreadLocalData@PEAVhkMonitorStream@@@@A",
+"?solve@hkaTwoJointsIkSolver@f4m_1418be770@@SA?AVhkBool@@AEBUSetup@12@AEAVhkaPose@2@@Z": "?solve@hkaTwoJointsIkSolver@@SA?AVhkBool@@AEBUSetup@1@AEAVhkaPose@@@Z"
+},
+"3": {
+"?calculateBoneModelSpace@hkaPose@f4m_1418c0970@@AEBAAEBVhkQsTransformf@@H@Z": "?calculateBoneModelSpace@hkaPose@@AEBAAEBVhkQsTransformf@@H@Z",
+"?setBoneModelSpace@hkaPose@f4m_1418c0970@@QEAAXHAEBVhkQsTransformf@@W4PropagateOrNot@12@@Z": "?setBoneModelSpace@hkaPose@@QEAAXHAEBVhkQsTransformf@@W4PropagateOrNot@1@@Z"
+}
+}

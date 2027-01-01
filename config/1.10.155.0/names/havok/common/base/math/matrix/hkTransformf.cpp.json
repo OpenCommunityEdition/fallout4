@@ -1,0 +1,19 @@
+{
+"1": {
+"?DAT_143828480@f4m_141507d90@@3T__m128@@A": "?g_vectorfConstants@@3QBT__m128@@B+0x30",
+"?_computeMulInverse@?$hkMatrix3UtilImpl@M@f4m_141508060@@SAXAEBVhkMatrix3f@@AEBVhkRotationf@@AEAV3@@Z": "?_computeMulInverse@?$hkMatrix3UtilImpl@M@@SAXAEBVhkMatrix3f@@AEBVhkRotationf@@AEAV2@@Z",
+"?_computeMulInverse@?$hkTransformUtilImpl@M@f4m_141508110@@SAXAEBVhkTransformf@@0AEAV3@@Z": "?_computeMulInverse@?$hkTransformUtilImpl@M@@SAXAEBVhkTransformf@@0AEAV2@@Z",
+"?get4x4ColumnMajor@hkTransformf@f4m_141507d90@@QEBAXPEAN@Z": "?get4x4ColumnMajor@hkTransformf@@QEBAXPEIAN@Z",
+"?hkMath_quadFabs@f4m_141507880@@YA?AT__m128i@@AEBT2@@Z": "hkMath::quadFabs",
+"?hkRotationf_isOk@f4m_141507fe0@@YA_NPEAX@Z": "?isOk@hkRotationf@@QEBA_NXZ",
+"?hkTransformf_isApproximatelyEqualSimd@f4m_141507920@@YAHPEBUBounds_141507920@1@0PEBUVec4_141507920@1@@Z": "?isApproximatelyEqualSimd@hkTransformf@@QEBAIAEBV1@AEBVhkSimdFloat32@@@Z",
+"?hkTransformf_isOk@f4m_141507fe0@@YA_NPEAX@Z": "?isOk@hkTransformf@@QEBA_NXZ",
+"?isApproximatelyEqual@hkTransformf@f4m_1415078a0@@QEBA_NAEBV12@M@Z": "?isApproximatelyEqual@hkTransformf@@QEBA_NAEBV1@M@Z",
+"?isApproximatelyEqualSimd@hkMatrix3f@f4m_1415078a0@@QEBA_NAEBV12@AEBVhkSimdFloat32@2@@Z": "?isApproximatelyEqualSimd@hkMatrix3f@@QEBA_NAEBV1@AEBVhkSimdFloat32@@@Z",
+"?setMul@hkTransformf@f4m_141507a10@@QEAAXAEBV12@0@Z": "?setMul@hkTransformf@@QEAAXAEBV1@0@Z",
+"?setTransformFromDoubleColumns@f4m_141507e80@@YAXPEIAVhkTransformf@@PEBN@Z": "?set4x4ColumnMajor@hkTransformf@@QEAAXPEBN@Z"
+},
+"6": {
+"?g_vectorfConstants_f@@3QBT__m128@@B": "?g_vectorfConstants@@3QBT__m128@@B"
+}
+}

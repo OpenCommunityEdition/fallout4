@@ -1,0 +1,25 @@
+{
+"1": {
+"??0hkpHingeLimitsData@f4m_14192cb80@@QEAA@XZ": "??0hkpHingeLimitsData@@QEAA@XZ",
+"??_7hkpHingeLimitsData@f4m_14192cb80@@6B@": "??_7hkpHingeLimitsData@@6B@",
+"?DAT_142c4a7c0@f4m_14192d090@@3PAEA": "??_7hkBaseObject@@6B@",
+"?DAT_143828620@f4m_14192cb80@@3VhkRotationf@1@B": "?g_vectorfConstants@@3QBT__m128@@B+0x1d0",
+"?hkMath_hkSse_floatHalf@f4m_14192cc40@@3T__m128@@B": "?hkSse_floatHalf@hkMath@@3QBHB",
+"?hkMath_hkSse_floatThree@f4m_14192cc40@@3T__m128@@B": "?hkSse_floatThree@hkMath@@3QBHB",
+"?hkMemoryRouter_s_memoryRouter@f4m_14192d0a0@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
+"?hkRotationf_isOrthonormal@f4m_14192cfc0@@YAEPEAXM@Z": "?isOrthonormal@hkRotationf@@QEBA_NM@Z",
+"?hkpConstraintData_getConstraintInfoUtil@f4m_14192d030@@YAXPEAXH0@Z": "?getConstraintInfoUtil@hkpConstraintData@@SAXPEBUhkpConstraintAtom@@HAEAUConstraintInfo@1@@Z",
+"?hkpHingeLimitsData_Atoms_ctor@f4m_14192d060@@YAPEAGPEAG@Z": "??0Atoms@hkpHingeLimitsData@@QEAA@XZ",
+"?hkpHingeLimitsData_dtor@f4m_14192d090@@YAPEAXPEAUObject@1@@Z": "??1hkpHingeLimitsData@@UEAA@XZ",
+"?hkpHingeLimitsData_getConstraintInfo@f4m_14192d030@@YAXPEAUObject@1@PEAX@Z": "?getConstraintInfo@hkpHingeLimitsData@@UEBAXAEAUConstraintInfo@hkpConstraintData@@@Z",
+"?hkpHingeLimitsData_getRuntimeInfo@f4m_14192d050@@YAXPEAX0PEAUObject@1@@Z": "?getRuntimeInfo@hkpHingeLimitsData@@UEBAXVhkBool@@AEAURuntimeInfo@hkpConstraintData@@@Z",
+"?hkpHingeLimitsData_getType@Obj_14192cfb0@f4m_14192cfb0@@QEAAHXZ": "?getType@hkpHingeLimitsData@@UEBAHXZ",
+"?hkpHingeLimitsData_isValid@f4m_14192cfc0@@YAPEAXPEAUObject@1@PEAUObject2@1@@Z": "?isValid@hkpHingeLimitsData@@UEBA?AVhkBool@@XZ",
+"?hkpHingeLimitsData_op_delete@f4m_14192d0a0@@YAXPEAUGameObject@1@_K@Z": "??3hkpHingeLimitsData@@SAXPEAX_K@Z",
+"?hkpHingeLimitsData_setInBodySpace@f4m_14192cc40@@YAXPEAUHingeLimits_14192cc40@1@AEBUVector4_14192cc40@1@111@Z": "?setInBodySpace@hkpHingeLimitsData@@QEAAXAEBVhkVector4f@@000@Z",
+"?setInWorldSpace@hkpHingeLimitsData@f4m_14192ce10@@QEAAXAEBVhkTransformf@@0AEBVhkVector4f@@@Z": "?setInWorldSpace@hkpHingeLimitsData@@QEAAXAEBVhkTransformf@@0AEBVhkVector4f@@@Z",
+"?target_14192d0f0@f4m_14192d0f0@@YAPEAUhkObj@1@PEAU21@I@Z": "??_EhkpHingeLimitsData@@UEAAPEAXI@Z",
+"DAT_142c4a7c0": "??_7hkBaseObject@@6B@",
+"hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A"
+}
+}

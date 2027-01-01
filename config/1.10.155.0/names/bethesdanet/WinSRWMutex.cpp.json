@@ -1,0 +1,14 @@
+{
+"1": {
+"?AcquireSrwLockThunk@f4m_142649af0@@YAXPEAX@Z": "?lock@WinSRWMutex@_impl@bnet@@QEAAXXZ",
+"?imp_AcquireSRWLockShared@f4m_142649b00@@3P6AXXZEA": "__imp_AcquireSRWLockShared",
+"?imp_ReleaseSRWLockExclusive@f4m_142649b50@@3P6AXXZEA": "__imp_ReleaseSRWLockExclusive",
+"?imp_ReleaseSRWLockShared@f4m_142649b60@@3P6AXXZEA": "__imp_ReleaseSRWLockShared",
+"?impl_WinSRWMutex_ctor@Lock@f4m_142649ad0@@QEAAPEAU12@XZ": "??0WinSRWMutex@_impl@bnet@@QEAA@XZ",
+"?impl_WinSRWMutex_lock_shared@f4m_142649b00@@YAXXZ": "?lock_shared@WinSRWMutex@_impl@bnet@@QEAAXXZ",
+"?impl_WinSRWMutex_try_lock@f4m_142649b10@@YA_NPEAX@Z": "?try_lock@WinSRWMutex@_impl@bnet@@QEAA_NXZ",
+"?impl_WinSRWMutex_try_lock_shared@f4m_142649b30@@YA_NPEAX@Z": "?try_lock_shared@WinSRWMutex@_impl@bnet@@QEAA_NXZ",
+"?impl_WinSRWMutex_unlock@f4m_142649b50@@YAXXZ": "?unlock@WinSRWMutex@_impl@bnet@@QEAAXXZ",
+"?impl_WinSRWMutex_unlock_shared@f4m_142649b60@@YAXXZ": "?unlock_shared@WinSRWMutex@_impl@bnet@@QEAAXXZ"
+}
+}

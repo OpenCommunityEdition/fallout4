@@ -1,0 +1,42 @@
+{
+"1": {
+"??1Base_1426c2bb0@f4m_1426c2bb0@@UEAA@XZ": "??1BaseHttpRequest@bnet@@UEAA@XZ",
+"??1Base_1426c2c10@f4m_1426c2c10@@UEAA@XZ": "??1BaseHttpRequest@bnet@@UEAA@XZ",
+"??1HttpRequest_1426c2bb0@f4m_1426c2bb0@@UEAA@XZ": "??1SessionQuickCreateRequest@bnet@@UEAA@XZ",
+"??1Member_1426c2bb0@f4m_1426c2bb0@@QEAA@XZ": "??1JsonBuilder@_impl@bnet@@QEAA@XZ",
+"??1Member_1426c2c10@f4m_1426c2c10@@QEAA@XZ": "??1JsonBuilder@_impl@bnet@@QEAA@XZ",
+"??_7HttpRequest_1426c2bb0@f4m_1426c2bb0@@6B@": "??_7?$HttpRequest@V?$Callback@VSessionAuthResult@bnet@@VHttpResponseInfo@2@@bnet@@@bnet@@6B@",
+"??_7HttpRequest_1426c2c10@f4m_1426c2c10@@6B@": "??_7?$HttpRequest@V?$Callback@VSessionAuthResult@bnet@@VHttpResponseInfo@2@@bnet@@@bnet@@6B@",
+"?scalar_dtor_1426c2c10@f4m_1426c2c10@@YAPEAXPEAUHttpRequest_1426c2c10@1@I@Z": "??_GSessionQuickCreateRequest@bnet@@UEAAPEAXI@Z",
+"op_delete": "??3@YAXPEAX@Z"
+},
+"2": {
+"??$Log@VBdkMemoryLogT@bnet@f4m_1426c2910@@@Logger@bnet@f4m_1426c2910@@SAXW4LoggerSeverity@12@PEBDZZ": "??$Log@VBdkMemoryLogT@bnet@@@Logger@bnet@@SAXW4LoggerSeverity@1@PEBDZZ",
+"??0SessionQuickCreateRequest@bnet@f4m_1426c2910@@QEAA@PEBXPEBUBnetQuickCreateData@2@0AEBUCbBase_1426d9e70@2@@Z": "??0SessionQuickCreateRequest@bnet@@QEAA@AEBVGlobalInfo@1@AEBVAccountQuickCreationInfo@1@W4Platform@1@AEBV?$Callback@VSessionAuthResult@bnet@@VHttpResponseInfo@2@@1@@Z",
+"??0SessionTokenRequest@bnet@f4m_1426c2910@@QEAA@PEBX0AEBUCbBase_1426d9e70@2@@Z": "??0SessionTokenRequest@bnet@@IEAA@AEBVGlobalInfo@1@PEBDAEBV?$Callback@VSessionAuthResult@bnet@@VHttpResponseInfo@2@@1@@Z",
+"??_7SessionQuickCreateRequest@bnet@f4m_1426c2910@@6B@": "??_7SessionQuickCreateRequest@bnet@@6B@",
+"?AddSeparator@JsonBuilder@_impl@bnet@f4m_1426c2910@@QEAAXXZ": "?AddSeparator@JsonBuilder@_impl@bnet@@AEAAXXZ",
+"?BeginObject@JsonWriter@f4m_1426c2910@@QEAAXXZ": "?ObjectBegin@JsonBuilder@_impl@bnet@@QEAAXXZ",
+"?BnetFetchById@f4m_1426c2910@@YAXPEAXI@Z": "??$Push@H@JsonBuilder@_impl@bnet@@QEAAXH@Z",
+"?DAT_1430383c0@f4m_1426c2910@@3PADA": "??_C@_0FL@MLBHDNDE@FixedString?5Warning?3?5?$CFs?6Add?5BNET@",
+"?DAT_1465a34c0@f4m_1426c2910@@3P6AXPEBD@ZEA": "?s_allocator@Memory@_impl@bnet@@0VAllocator@3@A+0x8",
+"?RemapCodes8And11@f4m_1426c2910@@YAHH@Z": "?GetUnlocalizedLanguage@bnet@@YA?AW4Language@1@W421@@Z",
+"?bnet_BaseHttpRequest_AddBEAMKey@f4m_1426c2910@@YAXPEAX@Z": "?AddBEAMKey@BaseHttpRequest@bnet@@QEAAXXZ",
+"?bnet_BaseHttpRequest_AddBEAMPlatform@f4m_1426c2910@@YAXPEAX@Z": "?AddBEAMPlatform@BaseHttpRequest@bnet@@QEAAXXZ",
+"?bnet_CountryEnumToString@f4m_1426c2910@@YAPEBDI@Z": "?CountryEnumToString@bnet@@YAPEBDW4Country@1@@Z",
+"?bnet_GlobalInfo_GetProduct@f4m_1426c2910@@YAPEAUBnetClient_1426c2910@1@PEBX@Z": "?GetProduct@GlobalInfo@bnet@@QEBAAEBVProduct@2@XZ",
+"?bnet_LanguageEnumToString@f4m_1426c2910@@YAPEBDH@Z": "?LanguageEnumToString@bnet@@YAPEBDW4Language@1@@Z",
+"?bnet_Logger_s_logFct@f4m_1426c2910@@3PEAXEA": "?s_logFct@Logger@bnet@@0P6AXW4LoggerSeverity@2@W4LoggerChannel@2@PEBD@ZEA",
+"?bnet_Logger_s_maxDetail@f4m_1426c2910@@3HA": "?s_maxDetail@Logger@bnet@@2W4Detail@12@A",
+"?bnet_Logger_s_minSeverity@f4m_1426c2910@@3HA": "?s_minSeverity@Logger@bnet@@2W4LoggerSeverity@2@A",
+"?detail_FixedString_Append@f4m_1426c2910@@YAXPEAXPEBD_K@Z": "?Append@?$FixedString@D$0BAAA@$00$00V?$StdAllocator@D@_impl@bnet@@@_detail@_impl@bnet@@AEAAXPEBD_K@Z",
+"?detail_ToValue_ctor@f4m_1426c2910@@YA?AUBnetFixedString_1426c2910@1@_N@Z": "??0ToValue@_detail@_impl@bnet@@QEAA@_N@Z",
+"?impl_JsonBuilder_AddKey@f4m_1426c2910@@YAXPEAXPEBD@Z": "?AddKey@JsonBuilder@_impl@bnet@@AEAAXPEBD@Z",
+"?impl_JsonBuilder_AddKeyValue@f4m_1426c2910@@YAXPEAXPEBD1@Z": "??$AddKeyValue@PEBD@JsonBuilder@_impl@bnet@@QEAAXPEBD0@Z",
+"?impl_JsonBuilder_AddKeyValue_2@f4m_1426c2910@@YAXPEAXPEBD_N@Z": "??$AddKeyValue@_N@JsonBuilder@_impl@bnet@@QEAAXPEBD_N@Z",
+"?impl_JsonBuilder_ArrayBegin@f4m_1426c2910@@YAXPEAXPEBD@Z": "?ArrayBegin@JsonBuilder@_impl@bnet@@QEAAXPEBD@Z",
+"?impl_JsonBuilder_ArrayEnd@f4m_1426c2910@@YAXPEAX@Z": "?ArrayEnd@JsonBuilder@_impl@bnet@@QEAAXXZ",
+"?impl_JsonBuilder_ObjectEnd@f4m_1426c2910@@YAXPEAX@Z": "?ObjectEnd@JsonBuilder@_impl@bnet@@QEAAXXZ",
+"?impl_StringUtil_CodePointLength@f4m_1426c2910@@YA_KPEBD@Z": "?CodePointLength@StringUtil@_impl@bnet@@SA_KPEBD@Z"
+}
+}

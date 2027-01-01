@@ -1,0 +1,13 @@
+{
+"1": {
+"?DecalData_Copy@f4m_1404c4920@@YAX_K0@Z": "?Copy@DecalData@@QEAAXPEAV1@@Z",
+"?DecalData_ctor@f4m_1404c48c0@@YAPEAUSet1404c48c0@1@PEAU21@@Z": "??0DecalData@@QEAA@XZ",
+"?DecalData_dtor@f4m_1404c4910@@YAXXZ": "??1DecalData@@QEAA@XZ",
+"?LoadDecalData@f4m_1404c4960@@YA_NAEAVDecalData@1@PEAVTESFile@1@@Z": "?Load@DecalData@@QEAAXPEAVTESFile@@@Z",
+"?TESFile_GetChunkData@f4m_1404c4960@@YA_NPEAVTESFile@1@PEAXI@Z": "?GetChunkData@TESFile@@QEAA_NPEAXI@Z",
+"?atexit_f@f4m_1429d0be0@@YAXP6AXXZ@Z": "atexit",
+"?destroy_DefaultDecalData@f4m_1429d0be0@@YAXXZ": "`dynamic atexit destructor for 'DecalData::DefaultDecalData''",
+"?destroy_DefaultDecalData@f4m_142b6c0f0@@YAXXZ": "`dynamic atexit destructor for 'DecalData::DefaultDecalData''",
+"?init_DefaultDecalData@f4m_1429d0be0@@YAXXZ": "`dynamic initializer for 'DecalData::DefaultDecalData''"
+}
+}

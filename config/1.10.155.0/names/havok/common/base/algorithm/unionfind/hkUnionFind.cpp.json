@@ -1,0 +1,27 @@
+{
+"1": {
+"??0hkUnionFind@f4m_1418e3870@@QEAA@AEAV?$hkFixedArray@H@1@H@Z": "??0hkUnionFind@@QEAA@AEAV?$hkFixedArray@H@@H@Z",
+"?_reserve@hkArrayUtil@f4m_1418e4380@@SA?AUhkResult@2@AEAVhkMemoryAllocator@2@PEAXHH@Z": "?_reserve@hkArrayUtil@@SA?AUhkResult@@AEAVhkMemoryAllocator@@PEAXHH@Z",
+"?addEdge@hkUnionFind@f4m_1418e38f0@@QEAAXHH@Z": "?addEdge@hkUnionFind@@QEAAXHH@Z",
+"?assignGroups@hkUnionFind@f4m_1418e39e0@@QEAA?AUhkResult@@AEAV?$hkArray@HUhkContainerHeapAllocator@@@@@Z": "?assignGroups@hkUnionFind@@QEAA?AUhkResult@@AEAV?$hkArray@HUhkContainerHeapAllocator@@@@@Z",
+"?clear@hkUnionFind@f4m_1418e3870@@QEAAXXZ": "?clear@hkUnionFind@@QEAAXXZ",
+"?collapseTree@hkUnionFind@f4m_1418e39e0@@QEAAHXZ": "?collapseTree@hkUnionFind@@QEAAHXZ",
+"?collapseTree@hkUnionFind@f4m_1418e4110@@QEAAHXZ": "?collapseTree@hkUnionFind@@QEAAHXZ",
+"?findRootOfNode@hkUnionFind@f4m_1418e3fd0@@QEAAHH@Z": "?findRootOfNode@hkUnionFind@@QEAAHH@Z",
+"?hkArrayUtil_reserve@f4m_1418e4300@@YAXPEAUHashSlot@1@PEAXPEAUHashTable@1@HH@Z": "?_reserve@hkArrayUtil@@SA?AUhkResult@@AEAVhkMemoryAllocator@@PEAXHH@Z",
+"?hkArray_trySetSize@f4m_1418e4300@@YAPEAUHashSlot_1418e4300@1@PEAUHashTable_1418e4300@1@PEAU21@H@Z": "?trySetSize@?$hkArray@HUhkContainerHeapAllocator@@@@QEAA?AUhkResult@@H@Z",
+"?hkContainerHeapAllocator_s_alloc@f4m_1418e4300@@3DA": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
+"?hkContainerTempAllocator_s_alloc@f4m_1418e4380@@3VhkMemoryAllocator@1@A": "?s_alloc@hkContainerTempAllocator@@2UAllocator@1@A",
+"?hkUnionFind_addEdge@f4m_1418e40a0@@YAXPEAUIntTarget_1418e40a0@1@HH@Z": "?addEdge@hkUnionFind@@QEAAXHH@Z",
+"?hkUnionFind_clear@f4m_1418e38a0@@YAXPEAUIndexSet_1418e38a0@1@@Z": "?clear@hkUnionFind@@QEAAXXZ",
+"?hkUnionFind_merge@f4m_1418e40a0@@YAXPEAUIntTarget_1418e40a0@1@PEAUIntSource_1418e40a0@1@@Z": "?merge@hkUnionFind@@QEAAXAEBV1@@Z",
+"?hkUnionFind_unionRoots@hkUnionFind_1418e4030@f4m_1418e4030@@QEAAXHH@Z": "?unionRoots@hkUnionFind@@QEAAXHH@Z",
+"?hkUnionFind_unionRoots_2@hkUnionFind_1418e4030@f4m_1418e42a0@@QEAAXHH@Z": "?_unionRoots@hkUnionFind@@AEAAXHH@Z",
+"?moveLargestToFront@BucketSorter@f4m_1418e3e10@@QEAAHAEAV?$hkArray@HUhkContainerHeapAllocator@@@@@Z": "?moveBiggestGroupToIndexZero@hkUnionFind@@QEAAHAEAV?$hkArray@HUhkContainerHeapAllocator@@@@@Z",
+"?trySetSize@?$hkArray@HUhkContainerTempAllocator@f4m_1418e4380@@@f4m_1418e4380@@QEAA?AUhkResult@2@H@Z": "?trySetSize@?$hkArray@HUhkContainerTempAllocator@@@@QEAA?AUhkResult@@H@Z"
+},
+"2": {
+"?remapBuckets@BucketSorter@f4m_1418e3c60@@QEAAXAEBV?$hkArray@HUhkContainerHeapAllocator@@@@HAEAV3@@Z": "?reindex@hkUnionFind@@QEAAXAEBV?$hkFixedArray@H@@HAEAV?$hkArray@HUhkContainerHeapAllocator@@@@@Z",
+"?sort@BucketSorter@f4m_1418e3ae0@@QEAA?AUhkResult@@AEBV?$hkArray@HUhkContainerHeapAllocator@@@@AEAV4@@Z": "?sortByGroupId@hkUnionFind@@QEBA?AUhkResult@@AEBV?$hkArray@HUhkContainerHeapAllocator@@@@AEAV3@@Z"
+}
+}

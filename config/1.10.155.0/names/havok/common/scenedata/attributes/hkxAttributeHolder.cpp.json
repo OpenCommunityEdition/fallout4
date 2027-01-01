@@ -1,0 +1,41 @@
+{
+"1": {
+"??$constructWithArray@UhkxAttributeGroup@f4m_141a87bd0@@@hkArrayUtil@f4m_141a87bd0@@SAXPEAUhkxAttributeGroup@1@HPEBU21@U?$TraitBool@$0A@@hkTrait@1@@Z": "??$constructWithArray@UhkxAttributeGroup@@@hkArrayUtil@@SAXPEAUhkxAttributeGroup@@HPEBU1@U?$TraitBool@$0A@@hkTrait@@@Z",
+"??0hkStringPtr@f4m_141a87780@@QEAA@XZ": "??0hkStringPtr@@QEAA@XZ",
+"??0hkStringPtr@f4m_141a87bd0@@QEAA@XZ": "??0hkStringPtr@@QEAA@XZ",
+"??0hkStringPtr@f4m_141a87ef0@@QEAA@XZ": "??0hkStringPtr@@QEAA@XZ",
+"??0hkxAttributeHolder@f4m_141a87780@@QEAA@AEBV01@@Z": "??0hkxAttributeHolder@@QEAA@AEBV0@@Z",
+"??1hkxAttributeGroup@f4m_141a87780@@QEAA@XZ": "??1hkxAttributeGroup@@QEAA@XZ",
+"??1hkxAttributeGroup@f4m_141a878e0@@QEAA@XZ": "??1hkxAttributeGroup@@QEAA@XZ",
+"??1hkxAttributeGroup@f4m_141a87ef0@@QEAA@XZ": "??1hkxAttributeGroup@@QEAA@XZ",
+"??1hkxAttributeHolder@f4m_141a878e0@@UEAA@XZ": "??1hkxAttributeHolder@@UEAA@XZ",
+"??4hkxAttributeGroup@f4m_141a87780@@QEAAAEAU01@AEBU01@@Z": "??4hkxAttributeGroup@@QEAAAEAU0@AEBU0@@Z",
+"??4hkxAttributeGroup@f4m_141a87bd0@@QEAAAEAU01@AEBU01@@Z": "??4hkxAttributeGroup@@QEAAAEAU0@AEBU0@@Z",
+"??4hkxAttributeGroup@f4m_141a87ef0@@QEAAAEAU01@AEBU01@@Z": "??4hkxAttributeGroup@@QEAAAEAU0@AEBU0@@Z",
+"??_7hkBaseObject@f4m_141a878e0@@6B@": "??_7hkBaseObject@@6B@",
+"??_7hkxAttributeHolder@f4m_141a87780@@6B@": "??_7hkxAttributeHolder@@6B@",
+"??_7hkxAttributeHolder@f4m_141a878e0@@6B@": "??_7hkxAttributeHolder@@6B@",
+"?_reserve@hkArrayUtil@f4m_141a87780@@SA?AUhkResult@2@AEAVhkMemoryAllocator@2@PEAXHH@Z": "?_reserve@hkArrayUtil@@SA?AUhkResult@@AEAVhkMemoryAllocator@@PEAXHH@Z",
+"?_reserve@hkArrayUtil@f4m_141a87ef0@@SA?AUhkResult@2@AEAVhkMemoryAllocator@2@PEAXHH@Z": "?_reserve@hkArrayUtil@@SA?AUhkResult@@AEAVhkMemoryAllocator@@PEAXHH@Z",
+"?copyFromArray@?$hkArrayBase@UhkxAttributeGroup@f4m_141a87ef0@@@f4m_141a87ef0@@IEAAAEAV12@AEAVhkMemoryAllocator@2@AEBV12@U?$TraitBool@$0A@@hkTrait@2@@Z": "?copyFromArray@?$hkArrayBase@UhkxAttributeGroup@@@@IEAAAEAV1@AEAVhkMemoryAllocator@@AEBV1@U?$TraitBool@$0A@@hkTrait@@@Z",
+"?findAttributeVariantByName@hkxAttributeGroup@f4m_141a87ad0@@QEBA?AVhkRefVariant@@PEBD@Z": "?findAttributeVariantByName@hkxAttributeGroup@@QEBA?AVhkRefVariant@@PEBD@Z",
+"?findAttributeVariantByName@hkxAttributeHolder@f4m_141a87ad0@@QEBA?AVhkRefVariant@@PEBD@Z": "?findAttributeVariantByName@hkxAttributeHolder@@QEBA?AVhkRefVariant@@PEBD@Z",
+"?hkContainerHeapAllocator_s_alloc@f4m_141a87780@@3VhkMemoryAllocator@1@A": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
+"?hkContainerHeapAllocator_s_alloc@f4m_141a878e0@@3VhkMemoryAllocator@1@A": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A"
+},
+"2": {
+"?hkArrayBase_copy@f4m_141a87ea0@@YAX_K0H@Z": "?copy@?$hkArrayBase@UhkxAttributeGroup@@@@SAXPEAUhkxAttributeGroup@@PEBU2@H@Z",
+"?hkArrayBase_reserve@f4m_141a87e50@@YAPEAUHashSlot_141a87e50@1@PEAUHashTable_141a87e50@1@PEAU21@PEAXH@Z": "?_reserve@?$hkArrayBase@UhkxAttributeGroup@@@@QEAA?AUhkResult@@AEAVhkMemoryAllocator@@H@Z",
+"?hkArrayUtil_reserve@f4m_141a87e50@@YAXPEAUHashSlot@1@PEAXPEAUHashTable@1@HH@Z": "?_reserve@hkArrayUtil@@SA?AUhkResult@@AEAVhkMemoryAllocator@@PEAXHH@Z",
+"?hkArray_op_assign@f4m_141a87d00@@YAPEAV?$hkArray@VhkxAttributeGroup@f4m_141a87d00@@UhkContainerHeapAllocator@@@@PEAV2@AEBV2@@Z": "??4?$hkArray@UhkxAttributeGroup@@UhkContainerHeapAllocator@@@@QEAAAEAV0@AEBV0@@Z",
+"?hkStringPtr_ctor@f4m_141a87cc0@@YAXPEAX0@Z": "??0hkStringPtr@@QEAA@XZ",
+"?hkString_strCasecmp@f4m_141a87980@@YA_K_K0@Z": "?strCasecmp@hkString@@YAHPEBD0@Z",
+"?hkxAttributeGroup_ctor@f4m_141a87cc0@@YAPEAXPEAUObject@1@PEAX@Z": "??0hkxAttributeGroup@@QEAA@AEBU0@@Z",
+"?hkxAttributeGroup_op_assign@f4m_141a87cc0@@YAXPEAX0@Z": "??4hkxAttributeGroup@@QEAAAEAU0@AEBU0@@Z",
+"?hkxAttributeGroup_op_assign@f4m_141a87ea0@@YAX_K0@Z": "??4hkxAttributeGroup@@QEAAAEAU0@AEBU0@@Z",
+"?hkxAttributeHolder_findAttributeGroupByName@f4m_141a87980@@YAPEA_K_J0@Z": "?findAttributeGroupByName@hkxAttributeHolder@@QEBAPEBUhkxAttributeGroup@@PEBD@Z",
+"hkStringPtr_ctor": "??0hkStringPtr@@QEAA@XZ",
+"hkxAttributeGroup_dtor": "??1hkxAttributeGroup@@QEAA@XZ",
+"hkxAttributeGroup_op_assign": "??4hkxAttributeGroup@@QEAAAEAU0@AEBU0@@Z"
+}
+}

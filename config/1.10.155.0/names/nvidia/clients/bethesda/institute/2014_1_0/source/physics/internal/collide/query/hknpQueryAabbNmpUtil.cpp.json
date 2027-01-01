@@ -1,0 +1,12 @@
+{
+"1": {
+"?DAT_143828660@f4m_1417c4590@@3T__m128@@A": "?g_vectorfConstants@@3QBT__m128@@B+0x210",
+"?DAT_143828660@f4m_1417c4670@@3T__m128@@A": "?g_vectorfConstants@@3QBT__m128@@B+0x210",
+"?checkOverlapWithNmp@hknpQueryAabbNmpUtil@f4m_1417c4600@@SAIAEBVhkAabb@@0PEAV3@@Z": "?checkOverlapWithNmp@hknpQueryAabbNmpUtil@@SAIAEBVhkAabb@@0PEAV2@@Z",
+"?hkAabbUtil_calcMinGap@f4m_1417c46e0@@YAPEAT__m128@@PEAT2@PEBUVec_1417c46e0@1@1@Z": "?calcMinGap@hkAabbUtil@@YA?AVhkSimdFloat32@@AEBVhkAabb@@0@Z",
+"?hknpQueryAabbNmpUtil_calcTIMWithNmp@f4m_1417c46a0@@YAPEAT__m128@@PEAT2@PEBUVec_1417c46a0@1@1@Z": "?calcTIMWithNmp@hknpQueryAabbNmpUtil@@KA?AVhkSimdFloat32@@AEBVhkAabb@@0@Z",
+"?hknpQueryAabbNmpUtil_checkNmpStillValid@f4m_1417c45c0@@YA_NPEBUBounds_1417c45c0@1@0PEAE@Z": "?checkNmpStillValid@hknpQueryAabbNmpUtil@@SA_NAEBVhkAabb@@0PEIAE@Z",
+"?hknpQueryAabbNmpUtil_clearNmp@f4m_1417c4670@@YAXPEAT__m128@@@Z": "?clearNmp@hknpQueryAabbNmpUtil@@KAXPEAVhkAabb@@@Z",
+"?hknpQueryAabbNmpUtil_resetNmp@f4m_1417c4590@@YAXPEAUVec4Pair_1417c4590@1@@Z": "?resetNmp@hknpQueryAabbNmpUtil@@SAXPEAVhkAabb@@@Z"
+}
+}

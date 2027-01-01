@@ -1,0 +1,11 @@
+{
+"1": {
+"?png_create_read_struct_2@f4m_14245cfc0@@YAX_K000000@Z": "png_create_read_struct_2",
+"?png_create_read_struct_f@f4m_14245cfc0@@YAX_K000@Z": "png_create_read_struct",
+"?png_read_start_row@f4m_14245c1a0@@YAXPEAX@Z": "png_read_start_row",
+"?png_read_start_row@f4m_14245c1e0@@YAXPEAXUDummy@1@@Z": "png_read_start_row",
+"?png_read_transform_info@f4m_14245c1a0@@YAXPEAX0@Z": "png_read_transform_info",
+"?png_read_update_info_f@f4m_14245c1a0@@YAXPEAX0@Z": "png_read_update_info",
+"?png_start_read_image_f@f4m_14245c1e0@@YAXPEAXUDummy@1@@Z": "png_start_read_image"
+}
+}

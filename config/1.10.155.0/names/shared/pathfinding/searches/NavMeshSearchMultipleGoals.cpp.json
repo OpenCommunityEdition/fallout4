@@ -1,0 +1,37 @@
+{
+"1": {
+"??0GoalSet_BSTArrayBase_ctor@f4m_14078cd80@@QEAA@XZ": "??0BSTArrayBase@@QEAA@XZ",
+"??0NavMeshSearchBase_BSNavmeshSearch_ctor@f4m_14078cd80@@QEAA@XZ": "??0BSNavmeshSearch@@QEAA@XZ",
+"??0NavMeshSearchMultipleGoals@f4m_14078cd80@@QEAA@XZ": "??0NavMeshSearchMultipleGoals@@QEAA@XZ",
+"??1NavMeshSearchBase_BSNavmeshSearch_ctor@f4m_14078cd80@@UEAA@XZ": "??0BSNavmeshSearch@@QEAA@XZ",
+"??_7NavMeshSearchMultipleGoals@f4m_14078cd80@@6B@": "??_7NavMeshSearchMultipleGoals@@6B@",
+"?NavMeshSearchMultipleGoals_IsGoalNode@f4m_14078d2d0@@YA_NPEAUSelf@1@PEAUKey@1@@Z": "?IsGoalNode@NavMeshSearchMultipleGoals@@UEAA_NPEBV?$AStarNode@UBSFastNavmeshTriLocation@@UBSFastNavmeshEdgeHandle@@@@@Z",
+"?ScalarDtor@NavMeshSearchMultipleGoals_14078d320@f4m_14078d320@@QEAAPEAXI@Z": "??_ENavMeshSearchMultipleGoals@@UEAAPEAXI@Z",
+"BSNavmeshSearch_dtor": "??1BSNavmeshSearch@@UEAA@XZ",
+"BSScrapArrayAllocator_Deallocate": "?Deallocate@BSScrapArrayAllocator@@QEAAXXZ",
+"BSTArrayBase_dtor": "??1BSTArrayBase@@IEAA@XZ",
+"DAT_142d003d8": "??_7NavMeshSearchMultipleGoals@@6B@",
+"DAT_1438cc980": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
+"DAT_1438cce00": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
+"MemoryManager_Deallocate": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
+"MemoryManager_UpdateInitState": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z"
+},
+"2": {
+"??1BSNavmeshSearch@f4m_14078cde0@@UEAA@XZ": "??1BSNavmeshSearch@@UEAA@XZ",
+"??1NavMeshSearchMultipleGoals@f4m_14078cde0@@UEAA@XZ": "??1NavMeshSearchMultipleGoals@@UEAA@XZ",
+"??_7NavMeshSearchMultipleGoals@f4m_14078cde0@@6B@": "??_7NavMeshSearchMultipleGoals@@6B@",
+"?BSTArrayBase_dtor@f4m_14078cde0@@YAXPEAUBSTArrayBase@@@Z": "??1BSTArrayBase@@IEAA@XZ",
+"?Deallocate@BSScrapArrayAllocator@f4m_14078cde0@@QEAAXXZ": "?Deallocate@BSScrapArrayAllocator@@QEAAXXZ"
+},
+"3": {
+"??$GetPathToNode@VBSScrapArrayAllocator@@@?$AStarSearch@UBSFastNavmeshTriLocation@f4m_14078ce40@@UBSFastNavmeshEdgeHandle@2@$02@f4m_14078ce40@@QEAAXPEBV?$AStarNode@UBSFastNavmeshTriLocation@f4m_14078ce40@@UBSFastNavmeshEdgeHandle@2@@1@AEAV?$BSTArray@UBSFastNavmeshTriLocation@f4m_14078ce40@@VBSScrapArrayAllocator@@@1@AEAV?$BSTArray@UBSFastNavmeshEdgeHandle@f4m_14078ce40@@VBSScrapArrayAllocator@@@1@@Z": "??$GetPathToNode@VBSScrapArrayAllocator@@@?$AStarSearch@UBSFastNavmeshTriLocation@@UBSFastNavmeshEdgeHandle@@$02@@QEAAXPEBV?$AStarNode@UBSFastNavmeshTriLocation@@UBSFastNavmeshEdgeHandle@@@@AEAV?$BSTArray@UBSFastNavmeshTriLocation@@VBSScrapArrayAllocator@@@@AEAV?$BSTArray@UBSFastNavmeshEdgeHandle@@VBSScrapArrayAllocator@@@@@Z",
+"?AddNode@?$AStarSearch@UBSFastNavmeshTriLocation@f4m_14078ce40@@UBSFastNavmeshEdgeHandle@2@$02@f4m_14078ce40@@QEAAPEAV?$AStarNode@UBSFastNavmeshTriLocation@f4m_14078ce40@@UBSFastNavmeshEdgeHandle@2@@2@_KAEBUBSFastNavmeshTriLocation@2@MM@Z": "?AddNode@?$AStarSearch@UBSFastNavmeshTriLocation@@UBSFastNavmeshEdgeHandle@@$02@@QEAAPEAV?$AStarNode@UBSFastNavmeshTriLocation@@UBSFastNavmeshEdgeHandle@@@@_KAEBUBSFastNavmeshTriLocation@@MM@Z",
+"?BuildNodePath@NavMeshSearchMultipleGoals@f4m_14078ce40@@QEAAIAEBUBSFastNavmeshTriLocation@2@AEAV?$BSScrapArray@VBSPathingLocation@f4m_14078ce40@@@2@AEAV?$BSScrapArray@UBSFastNavmeshTriLocation@f4m_14078ce40@@@2@AEAV?$BSScrapArray@UBSFastNavmeshEdgeHandle@f4m_14078ce40@@@2@AEAUINavmeshSearchFilterSet@2@@Z": "?BuildNodePath@NavMeshSearchMultipleGoals@@QEAAIAEBUBSFastNavmeshTriLocation@@AEAV?$BSScrapArray@VBSPathingLocation@@@@AEAV?$BSScrapArray@UBSFastNavmeshTriLocation@@@@AEAV?$BSScrapArray@UBSFastNavmeshEdgeHandle@@@@AEAUINavmeshSearchFilterSet@@@Z",
+"?BuildPathStep@?$AStarSearch@UBSFastNavmeshTriLocation@f4m_14078ce40@@UBSFastNavmeshEdgeHandle@2@$02@f4m_14078ce40@@QEAA_NXZ": "?BuildPathStep@?$AStarSearch@UBSFastNavmeshTriLocation@@UBSFastNavmeshEdgeHandle@@$02@@QEAA_NXZ",
+"?GetNavMeshAndTriangle@BSPathingLocation@f4m_14078ce40@@QEBA_NAEAV?$BSTSmartPointer@VBSNavmesh@f4m_14078ce40@@UBSTSmartPointerIntrusiveRefCount@@@@AEAG@Z": "?GetNavMeshAndTriangle@BSPathingLocation@@QEBA_NAEAV?$BSTSmartPointer@VBSNavmesh@@UBSTSmartPointerIntrusiveRefCount@@@@AEAG@Z",
+"?GetTimer@BSPrecisionTimer@f4m_14078ce40@@SA_JXZ": "?GetTimer@BSPrecisionTimer@@SA_JXZ",
+"?HasNavMeshData@BSPathingLocation@f4m_14078ce40@@QEBA_NXZ": "?HasNavMeshData@BSPathingLocation@@QEBA_NXZ",
+"?QIsTaskletThread@BSPathManagerUtils@f4m_14078ce40@@YA_NXZ": "?QIsTaskletThread@BSPathManagerUtils@@YA_NXZ",
+"?ResolveNavMeshInfo@BSPathingLocation@f4m_14078ce40@@QEAA_NXZ": "?ResolveNavMeshInfo@BSPathingLocation@@QEAA_NXZ"
+}
+}

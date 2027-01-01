@@ -1,0 +1,181 @@
+#include "f4_common.h"
+#include <windows.h>
+#include <emmintrin.h>
+#include <xmmintrin.h>
+#include <intrin.h>
+#include <cstddef>
+#include <new>
+#include "hkPlanarPrelude.h"
+#include "havok_base.h"
+
+// @f4 0x141fcb0a0
+// hkbDampingModifier::createInternalState   hkbdampingmodifierinternalstate.cpp:16
+namespace f4m_141fcb0b0 {
+extern uint32_t hkMemoryRouter_s_memoryRouter;
+extern uint8_t DAT_142e4e478;
+extern void* imp_TlsGetValue;
+
+struct ThreadData_141fcb0b0
+{
+    uint64_t unk00[11];
+    void* allocator;
+};
+
+struct AllocatorVtable_141fcb0b0
+{
+    void* unk00;
+    void* (*allocate)(void* allocator, uint32_t size);
+};
+
+struct State_141fcb0b0
+{
+    void* vtable;
+    uint32_t unk08;
+    uint32_t unk0c;
+};
+
+void* hkbDampingModifier_createInternalState()
+{
+    uint32_t tlsIndex = hkMemoryRouter_s_memoryRouter;
+    void* tls = ((void* (*)(uint32_t))imp_TlsGetValue)(tlsIndex);
+    ThreadData_141fcb0b0* threadData = (ThreadData_141fcb0b0*)tls;
+    AllocatorVtable_141fcb0b0* vtable = *(AllocatorVtable_141fcb0b0**)threadData->allocator;
+    void* memory = vtable->allocate(threadData->allocator, 0x50);
+    if (memory != 0) {
+        State_141fcb0b0* state = (State_141fcb0b0*)memory;
+        state->unk08 = 0xffff0001;
+        state->vtable = &DAT_142e4e478;
+        return memory;
+    }
+    return memory;
+}
+}   // namespace f4m_141fcb0b0
+
+// @f4 0x141fcb0f0
+// hkbDampingModifier::getInternalState   hkbdampingmodifierinternalstate.cpp:21
+namespace f4m_141fcb100 {
+struct Source
+{
+    uint8_t unknown000[0x6c];
+    uint32_t unknown06c;
+    uint8_t unknown070[0x10];
+    __m128 unknown080;
+    __m128 unknown090;
+    __m128 unknown0a0;
+    uint32_t unknown0b0;
+    uint32_t unknown0b4;
+};
+
+struct Destination
+{
+    uint8_t unknown000[0x10];
+    __m128 unknown010;
+    __m128 unknown020;
+    __m128 unknown030;
+    uint32_t unknown040;
+    uint32_t unknown044;
+    uint32_t unknown048;
+};
+
+void hkbDampingModifier_getInternalState(const Source* source, Destination* destination)
+{
+    destination->unknown010 = source->unknown080;
+    destination->unknown020 = source->unknown090;
+    destination->unknown030 = source->unknown0a0;
+    destination->unknown040 = source->unknown06c;
+    destination->unknown044 = source->unknown0b0;
+    destination->unknown048 = source->unknown0b4;
+}
+}   // namespace f4m_141fcb100
+
+// @f4 0x141fcb130
+// hkbDampingModifier::setInternalState   hkbdampingmodifierinternalstate.cpp:33
+namespace f4m_141fcb140 {
+struct SourceData_141fcb140
+{
+    uint8_t unk00[0x10];       
+    uint8_t block10[0x10];     
+    uint8_t block20[0x10];     
+    uint8_t block30[0x10];     
+    uint32_t value40;          
+    uint32_t value44;          
+    uint32_t value48;          
+};
+
+struct DestData_141fcb140
+{
+    uint8_t unk00[0x6c];       
+    uint32_t value6c;          
+    uint8_t unk70[0x10];       
+    uint8_t block80[0x10];     
+    uint8_t block90[0x10];     
+    uint8_t blockA0[0x10];     
+    uint32_t valueB0;          
+    uint32_t valueB4;          
+};
+
+void hkbDampingModifier_setInternalState(DestData_141fcb140* dest, const SourceData_141fcb140* src)
+{
+    __m128 a = *(__m128*)src->block10;
+    *(__m128*)dest->block80 = a;
+    __m128 b = *(__m128*)src->block20;
+    *(__m128*)dest->block90 = b;
+    __m128 c = *(__m128*)src->block30;
+    *(__m128*)dest->blockA0 = c;
+    dest->value6c = src->value40;
+    dest->valueB0 = src->value44;
+    dest->valueB4 = src->value48;
+}
+}   // namespace f4m_141fcb140
+
+// @f4 0x141fcb170
+// hkbDampingModifierInternalState::hkbDampingModifierInternalState   hkbdampingmodifierinternalstate.h:26
+namespace f4m_141fcb180 {
+struct Object;
+
+struct Object
+{
+    void* m0; // +0x0
+    unsigned int m8; // +0x8
+};
+
+extern unsigned char DAT_142e4e478[];
+
+Object* hkbDampingModifierInternalState_ctor(Object* apArg1)
+{
+    apArg1->m8 = 0xffff0001;
+    apArg1->m0 = DAT_142e4e478;
+    return apArg1;
+}
+}   // namespace f4m_141fcb180
+
+// @f4 0x141fcb190
+// hkbDampingModifierInternalState::operator new   hkbdampingmodifierinternalstate.h:24
+namespace f4m_141fcb1a0 {
+// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+
+typedef unsigned int uint32_t;
+
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
+
+extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
+
+class Handler
+{
+public:
+    virtual void FirstFunction();  // slot 0, not used here
+    virtual void Handle(uint32_t value);
+};
+
+struct ThreadData
+{
+    unsigned char unknown000[0x58];
+    Handler* handler;
+};
+
+void hkbDampingModifierInternalState_op_new(unsigned long long value)
+{
+    ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+    data->handler->Handle(static_cast<uint32_t>(value));
+}
+}   // namespace f4m_141fcb1a0

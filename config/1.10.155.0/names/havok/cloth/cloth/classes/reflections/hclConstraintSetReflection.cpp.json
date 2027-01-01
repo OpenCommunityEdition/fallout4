@@ -1,0 +1,10 @@
+{
+"1": {
+"?hclConstraintSetClass_f@f4m_142b0a7a0@@3VhkClass@1@A": "?hclConstraintSetClass@@3VhkClass@@B",
+"?hclConstraintSetEnums@f4m_142b0a7a0@@3VhkClassEnum@1@B": "hclConstraintSetEnums",
+"?hclConstraintSet_Members@f4m_142b0a7a0@@3VhkClassMember@1@B": "?Members@hclConstraintSet@@2QBUhkInternalClassMember@@B",
+"?hkClass_ctor@f4m_142b0a7a0@@YAPEAVhkClass@1@PEAV21@PEBDPEBV21@HPEBQEBV21@HPEBVhkClassEnum@1@HPEBVhkClassMember@1@HPEBXPEBVhkCustomAttributes@1@IH@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
+"?hkReferencedObjectClass_f@f4m_142b0a7a0@@3VhkClass@1@B": "?hkReferencedObjectClass@@3VhkClass@@B",
+"?init_hclConstraintSetClass@f4m_142b0a7a0@@YAXXZ": "`dynamic initializer for 'hclConstraintSetClass''"
+}
+}

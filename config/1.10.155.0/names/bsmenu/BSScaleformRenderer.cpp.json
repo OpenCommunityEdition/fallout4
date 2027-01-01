@@ -1,0 +1,28 @@
+{
+"1": {
+"?BSScaleformRenderer_GetTextureManager@f4m_1422e7290@@YAXPEAUObj@1@@Z": "?GetTextureManager@BSScaleformRenderer@@QEBAPEAVTextureManager@Render@Scaleform@@XZ",
+"?DAT_142ee8468@f4m_1422e71b0@@3PAPEAXA": "??_7SFRenderBufferManager@@6B@",
+"?DAT_142ee8468@f4m_1422e72a0@@3QBQEBXB": "??_7SFRenderBufferManager@@6B@",
+"?DAT_143872240@f4m_1422e7200@@3EA": "?bScaleformLargeCacheModeAllowed@@3V?$SettingT@VINISettingCollection@@@@A+0x8",
+"?DAT_143872240@f4m_1422e7250@@3_NA": "?bScaleformLargeCacheModeAllowed@@3V?$SettingT@VINISettingCollection@@@@A+0x8",
+"?DAT_1458d0898@f4m_1422e7200@@3PEAXEA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VUI@@U?$BSTSingletonSDMOpStaticBuffer@VUI@@@@@@@@CAAEAPEAVUI@@XZ@4PEAV3@EA",
+"?DAT_1458d0898@f4m_1422e7250@@3PEAUManager@1@EA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VUI@@U?$BSTSingletonSDMOpStaticBuffer@VUI@@@@@@@@CAAEAPEAVUI@@XZ@4PEAV3@EA",
+"?DeleteSFRenderBufferManager@f4m_1422e72a0@@YAPEAXPEAXI@Z": "??_ESFRenderBufferManager@@UEAAPEAXI@Z",
+"?RBGenericImpl_RenderBufferManager_EndFrame@f4m_1422e7200@@YAXPEAUSFRenderBufferManager@1@@Z": "?EndFrame@RenderBufferManager@RBGenericImpl@Render@Scaleform@@UEAAXXZ",
+"?RBGenericImpl_RenderBufferManager_ctor@f4m_1422e71b0@@YAXPEAUObject@1@III@Z": "??0RenderBufferManager@RBGenericImpl@Render@Scaleform@@QEAA@W4DSSizeMode@123@_K1@Z",
+"?RBGenericImpl_RenderBufferManager_dtor@f4m_1422e72a0@@YAXPEAX@Z": "??1RenderBufferManager@RBGenericImpl@Render@Scaleform@@UEAA@XZ",
+"?SFRenderBufferManager_EndFrame@f4m_1422e7200@@YAXPEAUSFRenderBufferManager@1@@Z": "?EndFrame@SFRenderBufferManager@@EEAAXXZ",
+"?SFRenderBufferManager_UseLargeCacheReusePolicy@f4m_1422e7250@@YA_NXZ": "?UseLargeCacheReusePolicy@SFRenderBufferManager@@AEBA_NXZ",
+"?SFRenderBufferManager_ctor@f4m_1422e71b0@@YAPEAUObject@1@PEAU21@@Z": "??0SFRenderBufferManager@@QEAA@XZ",
+"?Scaleform_Memory_pGlobalHeap@f4m_1422e72a0@@3PEAXEA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",
+"?UI_QUseLargeCacheRenderMode@f4m_1422e7200@@YA_NPEBI@Z": "?QUseLargeCacheRenderMode@UI@@QEBA_NXZ",
+"?UI_QUseLargeCacheRenderMode@f4m_1422e7250@@YA_NPEAUManager@1@@Z": "?QUseLargeCacheRenderMode@UI@@QEBA_NXZ"
+},
+"2": {
+"??__EbScaleformLargeCacheModeAllowed@f4m_142b242e0@@YAXXZ": "`dynamic initializer for 'bScaleformLargeCacheModeAllowed''",
+"??__FbScaleformLargeCacheModeAllowed@f4m_142c01790@@YAXXZ": "`dynamic atexit destructor for 'bScaleformLargeCacheModeAllowed''",
+"?bScaleformLargeCacheModeAllowed@f4m_142b242e0@@3V?$SettingT@VINISettingCollection@@@@A": "?bScaleformLargeCacheModeAllowed@@3V?$SettingT@VINISettingCollection@@@@A",
+"?bScaleformLargeCacheModeAllowed@f4m_142c01790@@3V?$SettingT@VINISettingCollection@@@@A": "?bScaleformLargeCacheModeAllowed@@3V?$SettingT@VINISettingCollection@@@@A",
+"?etMemContextS@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
+}
+}

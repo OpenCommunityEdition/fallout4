@@ -1,0 +1,27 @@
+{
+"1": {
+"??_7BGSCraftingUseSound@f4m_140049920@@6B@": "??_7BGSCraftingUseSound@@6B@",
+"??_7BaseFormComponent@f4m_140049ab0@@6B@": "??_7BaseFormComponent@@6B@",
+"?AddCompileIndex@TESForm@f4m_1400499a0@@SAXAEAIPEAVTESFile@2@@Z": "?AddCompileIndex@TESForm@@SAXAEAIPEAVTESFile@@@Z",
+"?BGSAudio_GetSoundDescriptor@f4m_1400499a0@@YAPEAVTESForm@1@I@Z": "?GetSoundDescriptor@BGSAudio@@YAPEAVBGSSoundDescriptorForm@@I@Z",
+"?BGSAudio_GetSoundDescriptor@f4m_140049a40@@YAPEAUFormData@1@I@Z": "?GetSoundDescriptor@BGSAudio@@YAPEAVBGSSoundDescriptorForm@@I@Z",
+"?BGSCraftingUseSound_ClearDataComponent@f4m_140049970@@YAXXZ": "?ClearDataComponent@BGSCraftingUseSound@@UEAAXXZ",
+"?BGSCraftingUseSound_CopyComponent@f4m_140049980@@YAXPEAUBSTArrayBase_140049980@1@0@Z": "?CopyComponent@BGSCraftingUseSound@@UEAAXPEAVBaseFormComponent@@PEAVTESForm@@@Z",
+"?BGSCraftingUseSound_GetCraftingUseSound@f4m_1400499f0@@YAPEAXPEAX@Z": "?GetCraftingUseSound@BGSCraftingUseSound@@SAPEAVBGSSoundDescriptorForm@@PEAVTESForm@@@Z",
+"?BGSCraftingUseSound_InitComponent@BGSCraftingUseSound@f4m_1400499a0@@QEAAXPEAVTESForm@2@@Z": "?InitComponent@BGSCraftingUseSound@@UEAAXPEAVTESForm@@@Z",
+"?BGSCraftingUseSound_InitializeDataComponent@f4m_140049960@@YAXPEAX@Z": "?InitializeDataComponent@BGSCraftingUseSound@@UEAAXXZ",
+"?BGSCraftingUseSound_ctor@f4m_140049920@@YAPEAVBGSCraftingUseSound@1@PEAV21@@Z": "??0BGSCraftingUseSound@@QEAA@XZ",
+"?BGSCraftingUseSound_scalar_deleting_destructor@f4m_140049ab0@@YAPEAVBaseFormComponent@1@PEAV21@I@Z": "??_EBGSCraftingUseSound@@UEAAPEAXI@Z",
+"?ConstructBaseFormComponent_140049940@f4m_140049940@@YAXPEAUBaseFormComponent@1@@Z": "??1BGSCraftingUseSound@@UEAA@XZ",
+"?DAT_142c4bf38@f4m_140049940@@3QBQEBXB": "??_7BaseFormComponent@@6B@",
+"?DAT_1438cc980@f4m_140049ab0@@3PAEA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
+"?DAT_1438cce00@f4m_140049ab0@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
+"?GetFile@TESForm@f4m_1400499a0@@QEAAPEAVTESFile@2@H@Z": "?GetFile@TESForm@@QEBAPEAVTESFile@@H@Z",
+"?MemoryManager_Deallocate@f4m_140049ab0@@YAXPEAX0_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
+"?MemoryManager_UpdateInitState@f4m_140049ab0@@YAXPEAXPEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
+"?TESForm_AddCompileIndex@f4m_140049a40@@YAXPEAIPEBUPluginFile@1@@Z": "?AddCompileIndex@TESForm@@SAXAEAIPEAVTESFile@@@Z",
+"?TESForm_GetFile@f4m_140049a40@@YAPEAUPluginFile@1@PEBUFileList@1@H@Z": "?GetFile@TESForm@@QEBAPEAVTESFile@@H@Z",
+"?TESForm_InitItemTT@f4m_140049a40@@YA_NPEATSavedFormReference@1@AEAIPEBUFileList@1@@Z": "??$InitItemTT@VBGSSoundDescriptorForm@@USoundResolver@BGSAudio@@@TESForm@@SA_NAEAPEAVBGSSoundDescriptorForm@@AEAIPEAV0@@Z",
+"TESForm_GetFormComponent": "?GetFormComponent@TESForm@@AEAAPEAVBaseFormComponent@@I@Z"
+}
+}

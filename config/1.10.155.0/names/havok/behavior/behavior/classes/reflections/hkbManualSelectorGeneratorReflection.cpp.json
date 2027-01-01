@@ -1,0 +1,27 @@
+{
+"1": {
+"??0hkbManualSelectorGenerator@f4m_141de5320@@QEAA@VhkFinishLoadedObjectFlag@1@@Z": "??0hkbManualSelectorGenerator@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
+"?DAT_142e58a08@f4m_142afda60@@3PADA": "??_C@_0BL@GNAGMBME@hkbManualSelectorGenerator?$AA@",
+"?DAT_142e58a28@f4m_142afda60@@3PADA": "??_C@_0BM@MAAGLKCD@?$CBhkbManualSelectorGenerator?$AA@",
+"?DAT_146568178@f4m_142afda60@@3PEBXEB": "?hkbManualSelectorGeneratorTypeInfo@@3VhkTypeInfo@@B+0x8",
+"?DAT_146568180@f4m_142afda60@@3P6AXXZEA": "?hkbManualSelectorGeneratorTypeInfo@@3VhkTypeInfo@@B+0x10",
+"?DAT_146568188@f4m_142afda60@@3P6AXXZEA": "?hkbManualSelectorGeneratorTypeInfo@@3VhkTypeInfo@@B+0x18",
+"?DAT_146568190@f4m_142afda60@@3PEAXEA": "?hkbManualSelectorGeneratorTypeInfo@@3VhkTypeInfo@@B+0x20",
+"?DAT_146568198@f4m_142afda60@@3_KA": "?hkbManualSelectorGeneratorTypeInfo@@3VhkTypeInfo@@B+0x28",
+"?cleanupLoadedObjecthkbManualSelectorGenerator_f@f4m_141de5310@@YAXPEAUObject@1@@Z": "cleanupLoadedObjecthkbManualSelectorGenerator",
+"?cleanupLoadedObjecthkbManualSelectorGenerator_f@f4m_142afda60@@YAXXZ": "cleanupLoadedObjecthkbManualSelectorGenerator",
+"?finishLoadedObjecthkbManualSelectorGenerator_f@f4m_141de52f0@@YAXPEAX@Z": "finishLoadedObjecthkbManualSelectorGenerator",
+"?finishLoadedObjecthkbManualSelectorGenerator_f@f4m_142afda60@@YAXXZ": "finishLoadedObjecthkbManualSelectorGenerator",
+"?getVtablehkbManualSelectorGenerator@f4m_141de5320@@YAPEAXXZ": "getVtablehkbManualSelectorGenerator",
+"?getVtablehkbManualSelectorGenerator_f@f4m_142afda60@@YAPEAXXZ": "getVtablehkbManualSelectorGenerator",
+"?hkClass_ctor@f4m_142afd9f0@@YAXPEAXPEBD0I_JH2H0I02HI@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
+"?hkbGeneratorClass@f4m_142afd9f0@@3PAEA": "?hkbGeneratorClass@@3VhkClass@@B",
+"?hkbManualSelectorGeneratorClass_f@f4m_142afd9f0@@3PAEA": "?hkbManualSelectorGeneratorClass@@3VhkClass@@B",
+"?hkbManualSelectorGeneratorTypeInfo_f@f4m_142afda60@@3PEBXEB": "?hkbManualSelectorGeneratorTypeInfo@@3VhkTypeInfo@@B",
+"?hkbManualSelectorGenerator_Default@f4m_142afd9f0@@3PAEA": "hkbManualSelectorGenerator_Default",
+"?hkbManualSelectorGenerator_Members@f4m_142afd9f0@@3PAEA": "?Members@hkbManualSelectorGenerator@@2QBUhkInternalClassMember@@B",
+"?hkbManualSelectorGenerator_ctor@f4m_141de52f0@@YAXPEAX@Z": "??0hkbManualSelectorGenerator@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
+"?init_hkbManualSelectorGeneratorClass@f4m_142afd9f0@@YAXXZ": "`dynamic initializer for 'hkbManualSelectorGeneratorClass''",
+"?init_hkbManualSelectorGeneratorTypeInfo@f4m_142afda60@@YAXXZ": "`dynamic initializer for 'hkbManualSelectorGeneratorTypeInfo''"
+}
+}

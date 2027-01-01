@@ -1,0 +1,30 @@
+{
+"1": {
+"?And@InstructionSet@SSE@SIMD@Scaleform@f4m_1421ad680@@SA?AT__m128@@AEBT6@0@Z": "?And@InstructionSet@SSE@SIMD@Scaleform@@SA?AT__m128@@T5@0@Z",
+"?Append@?$Matrix2x4@M@Render@Scaleform@f4m_1421ad690@@QEAAAEAV1234@AEBV1234@@Z": "?Append@?$Matrix2x4@M@Render@Scaleform@@QEAAAEAV123@AEBV123@@Z",
+"?DAT_14386c760@f4m_1421ad600@@3T__m128@@A": "?v@?1???$Constant@$0A@$0A@$0A@$0PPPPPPPP@@InstructionSet@SSE@SIMD@Scaleform@@SA?AT__m128@@XZ@4T__m128i@@A",
+"?DAT_14386c760@f4m_1421ad690@@3T__m128@@B": "?v@?1???$Constant@$0A@$0A@$0A@$0PPPPPPPP@@InstructionSet@SSE@SIMD@Scaleform@@SA?AT__m128@@XZ@4T__m128i@@A",
+"?DAT_14386c760@f4m_1421ad7d0@@3T__m128@@B": "?v@?1???$Constant@$0A@$0A@$0A@$0PPPPPPPP@@InstructionSet@SSE@SIMD@Scaleform@@SA?AT__m128@@XZ@4T__m128i@@A",
+"?DAT_14386c760@f4m_1421ad8c0@@3T__m128@@B": "?v@?1???$Constant@$0A@$0A@$0A@$0PPPPPPPP@@InstructionSet@SSE@SIMD@Scaleform@@SA?AT__m128@@XZ@4T__m128i@@A",
+"?DAT_14386c770@f4m_1421ad610@@3T__m128@@A": "?v@?1???$Constant@$0PPPPPPPP@$0PPPPPPPP@$0A@$0PPPPPPPP@@InstructionSet@SSE@SIMD@Scaleform@@SA?AT__m128@@XZ@4T__m128i@@A",
+"?DAT_14386c770@f4m_1421ad690@@3T__m128@@B": "?v@?1???$Constant@$0PPPPPPPP@$0PPPPPPPP@$0A@$0PPPPPPPP@@InstructionSet@SSE@SIMD@Scaleform@@SA?AT__m128@@XZ@4T__m128i@@A",
+"?DAT_14386c770@f4m_1421ad7d0@@3T__m128@@B": "?v@?1???$Constant@$0PPPPPPPP@$0PPPPPPPP@$0A@$0PPPPPPPP@@InstructionSet@SSE@SIMD@Scaleform@@SA?AT__m128@@XZ@4T__m128i@@A",
+"?DAT_14386c770@f4m_1421ad8c0@@3T__m128@@B": "?v@?1???$Constant@$0PPPPPPPP@$0PPPPPPPP@$0A@$0PPPPPPPP@@InstructionSet@SSE@SIMD@Scaleform@@SA?AT__m128@@XZ@4T__m128i@@A",
+"?EncloseTransform@?$Matrix2x4@M@Render@Scaleform@f4m_1421ad710@@QEBAXPEAV?$Rect@M@234@AEBV5234@@Z": "?EncloseTransform@?$Matrix2x4@M@Render@Scaleform@@QEBAXPEAV?$Rect@M@23@AEBV423@@Z",
+"?LoadAligned@InstructionSet@SSE@SIMD@Scaleform@f4m_1421ad780@@SA?AT__m128@@PEBM@Z": "?LoadAligned@InstructionSet@SSE@SIMD@Scaleform@@SA?AT__m128@@PEBM@Z",
+"?Min@InstructionSet@SSE@SIMD@Scaleform@f4m_1421ad7a0@@SA?AT__m128@@T6@0@Z": "?Min@InstructionSet@SSE@SIMD@Scaleform@@SA?AT__m128@@T5@0@Z",
+"?MultiplyAdd@InstructionSet@SSE@SIMD@Scaleform@f4m_1421ad7c0@@SA?AT__m128@@T6@00@Z": "?MultiplyAdd@InstructionSet@SSE@SIMD@Scaleform@@SA?AT__m128@@T5@00@Z",
+"?SSE_InstructionSet_Add@f4m_1421ad670@@YA?AT__m128@@PEBT2@0@Z": "?Add@InstructionSet@SSE@SIMD@Scaleform@@SA?AT__m128@@T5@0@Z",
+"?SSE_InstructionSet_Constant@f4m_1421ad600@@YA?AT__m128@@XZ": "??$Constant@$0A@$0A@$0A@$0PPPPPPPP@@InstructionSet@SSE@SIMD@Scaleform@@SA?AT__m128@@XZ",
+"?SSE_InstructionSet_Constant_2@f4m_1421ad610@@YA?AT__m128@@XZ": "??$Constant@$0PPPPPPPP@$0PPPPPPPP@$0A@$0PPPPPPPP@@InstructionSet@SSE@SIMD@Scaleform@@SA?AT__m128@@XZ",
+"?SSE_InstructionSet_Max@f4m_1421ad790@@YA?AT__m128@@PEBT2@0@Z": "?Max@InstructionSet@SSE@SIMD@Scaleform@@SA?AT__m128@@T5@0@Z",
+"?SSE_InstructionSet_Multiply@f4m_1421ad7b0@@YA?AT__m128@@PEBT2@0@Z": "?Multiply@InstructionSet@SSE@SIMD@Scaleform@@SA?AT__m128@@T5@0@Z",
+"?SSE_InstructionSet_Shuffle@f4m_1421ad620@@YA?AT__m128@@T2@0@Z": "??$Shuffle@$00$00$00$00@InstructionSet@SSE@SIMD@Scaleform@@SA?AT__m128@@T4@0@Z",
+"?SSE_InstructionSet_Shuffle_2@InstructionSet@SSE@SIMD@Scaleform@f4m_1421ad630@@SA?AT__m128@@T6@0@Z": "??$Shuffle@$00$0A@$02$01@InstructionSet@SSE@SIMD@Scaleform@@SA?AT__m128@@T4@0@Z",
+"?SSE_InstructionSet_Shuffle_3@InstructionSet@SSE@SIMD@Scaleform@f4m_1421ad640@@SA?AT__m128@@T6@0@Z": "??$Shuffle@$02$02$02$02@InstructionSet@SSE@SIMD@Scaleform@@SA?AT__m128@@T4@0@Z",
+"?SSE_InstructionSet_Shuffle_4@InstructionSet@SSE@SIMD@Scaleform@f4m_1421ad650@@SA?AT__m128@@T6@0@Z": "??$Shuffle@$0A@$01$0A@$01@InstructionSet@SSE@SIMD@Scaleform@@SA?AT__m128@@T4@0@Z",
+"?SSE_InstructionSet_Shuffle_5@InstructionSet@SSE@SIMD@Scaleform@f4m_1421ad660@@SA?AT__m128@@T6@0@Z": "??$Shuffle@$0A@$0A@$0A@$0A@@InstructionSet@SSE@SIMD@Scaleform@@SA?AT__m128@@T4@0@Z",
+"?SetToAppend@?$Matrix2x4@M@Render@Scaleform@f4m_1421ad7d0@@QEAAXAEBV1234@00@Z": "?SetToAppend@?$Matrix2x4@M@Render@Scaleform@@QEAAXAEBV123@00@Z",
+"?SetToAppend@?$Matrix2x4@M@Render@Scaleform@f4m_1421ad8c0@@QEAAXAEBV1234@0@Z": "?SetToAppend@?$Matrix2x4@M@Render@Scaleform@@QEAAXAEBV123@0@Z"
+}
+}

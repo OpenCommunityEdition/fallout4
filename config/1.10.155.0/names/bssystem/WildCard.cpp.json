@@ -1,0 +1,22 @@
+{
+"1": {
+"?MakeString@WildCard@f4m_141b46bc0@@YAXPEADPEBD_KI@Z": "?MakeString@WildCard@@YAXPEADPEBD_KI@Z",
+"?MatchAny@WildCard@f4m_141b468b0@@YA_NPEBD0I@Z": "?MatchAny@WildCard@@YA_NPEBD0I@Z",
+"?WildCard_RecMatch@f4m_141b46cf0@@YA?AW4PatternResult@1@PEBD0I@Z": "?RecMatch@WildCard@@YAHPEBD0I@Z",
+"MemoryManager_AutoScrapBuffer_ctor": "??0AutoScrapBuffer@MemoryManager@@QEAA@_K0@Z",
+"MemoryManager_AutoScrapBuffer_dtor": "??1AutoScrapBuffer@MemoryManager@@QEAA@XZ",
+"WildCard_MakeString": "?MakeString@WildCard@@YAXPEADPEBD_KI@Z",
+"WildCard_RecMatch": "?RecMatch@WildCard@@YAHPEBD0I@Z"
+},
+"2": {
+"??0AutoScrapBuffer@MemoryManager@f4m_141b46780@@QEAA@_K0@Z": "??0AutoScrapBuffer@MemoryManager@@QEAA@_K0@Z",
+"??0AutoScrapBuffer@MemoryManager@f4m_141b46ab0@@QEAA@_K0@Z": "??0AutoScrapBuffer@MemoryManager@@QEAA@_K0@Z",
+"??1AutoScrapBuffer@MemoryManager@f4m_141b46780@@QEAA@XZ": "??1AutoScrapBuffer@MemoryManager@@QEAA@XZ",
+"??1AutoScrapBuffer@MemoryManager@f4m_141b46ab0@@QEAA@XZ": "??1AutoScrapBuffer@MemoryManager@@QEAA@XZ",
+"?MakeString@WildCard@f4m_141b46ab0@@YAXPEADPEBD_KI@Z": "?MakeString@WildCard@@YAXPEADPEBD_KI@Z",
+"?Match@WildCard@f4m_141b46ab0@@YA_NPEBD0I@Z": "?Match@WildCard@@YA_NPEBD0I@Z",
+"?MatchAll@WildCard@f4m_141b46780@@YA_NAEBV?$BSTArray@PEBDVBSTArrayHeapAllocator@@@2@PEBDI@Z": "?MatchAll@WildCard@@YA_NAEBV?$BSTArray@PEBDVBSTArrayHeapAllocator@@@@PEBDI@Z",
+"?MatchAny@WildCard@f4m_141b46780@@YA_NPEBD0I@Z": "?MatchAny@WildCard@@YA_NPEBD0I@Z",
+"?RecMatch@WildCard@f4m_141b46ab0@@YAHPEBD0I@Z": "?RecMatch@WildCard@@YAHPEBD0I@Z"
+}
+}

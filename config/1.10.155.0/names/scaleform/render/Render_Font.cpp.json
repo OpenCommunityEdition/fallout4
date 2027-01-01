@@ -1,0 +1,18 @@
+{
+"1": {
+"?DAT_142c4bb83@f4m_1424686a0@@3QBDB": "??_C@_00CNPNBAHC@?$AA@",
+"?DAT_142eea0d8@f4m_1424686a0@@3QBEB": "??_C@_09KCEEMOLJ@HEFTUVWXZ?$AA@",
+"?DAT_142eea0e4@f4m_1424686a0@@3QBEB": "??_C@_05MMDBJINP@zxvwy?$AA@",
+"?DAT_142eea0f0@f4m_1424686a0@@3QBDB": "??_C@_07POPPODDA@?5Italic?$AA@",
+"?DAT_142eea0f8@f4m_1424686a0@@3QBDB": "??_C@_05EILLCLPB@?5Bold?$AA@",
+"?DAT_14302b3a0@f4m_1424686a0@@3QBDB": "??_C@_0FJ@LOOKDMJI@Font?5?8?$CFs?$CFs?$CFs?8?3?5No?5hinting?5chars?5@",
+"?calcLowerUpperTop@Font@Render@Scaleform@f4m_1424686a0@@QEAAXPEAVGlyphCache@234@@Z": "?calcLowerUpperTop@Font@Render@Scaleform@@IEAAXPEAVGlyphCache@23@@Z",
+"?calcTopBound@Font@Render@Scaleform@f4m_1424686a0@@IEAAGG@Z": "?calcTopBound@Font@Render@Scaleform@@IEAAGG@Z",
+"?calcTopBound@Font@Render@Scaleform@f4m_142468830@@IEAAGG@Z": "?calcTopBound@Font@Render@Scaleform@@IEAAGG@Z",
+"Render_GlyphCache_LogWarning": "?LogWarning@GlyphCache@Render@Scaleform@@QEAAXPEBDZZ"
+},
+"2": {
+"?InitIdentityMatrix142b38020@f4m_142b38020@@YAXXZ": "`dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity''",
+"?Render_Matrix3x4_Identity@f4m_142b38020@@3UMatrix3x4@1@A": "?Identity@?$Matrix3x4@M@Render@Scaleform@@2V123@A"
+}
+}

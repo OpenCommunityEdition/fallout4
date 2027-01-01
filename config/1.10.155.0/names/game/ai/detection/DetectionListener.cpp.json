@@ -1,0 +1,36 @@
+{
+"1": {
+"?AddUninitialized@BSTArrayBase@@QEAAIAEAUIAllocatorFunctor@1@II@Z": "?AddUninitialized@BSTArrayBase@@QEAAIAEBUIAllocatorFunctor@1@II@Z",
+"?DAT_1438cd038@f4m_142ab2890@@3PAEA": "?HandleEntries@?$BSPointerHandleManager@V?$BSUntypedPointerHandle@$0BF@$04@@@@1PAVEntry@1@A+0x8",
+"?DAT_1458cd038@f4m_142be6d40@@3PAEA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VPathing@@U?$BSTSingletonSDMOpStaticBuffer@VPathing@@@@@@@@CAAEAPEAVPathing@@XZ@4PEAV3@EA",
+"?DetectionCollector_DetectionListenerAdded@f4m_140f5f880@@YAXPEAUUnknownRecord@1@@Z": "?DetectionListenerAdded@DetectionCollector@@MEAAXPEAVActorKnowledge@@@Z",
+"?DetectionCollector_Start@Object_140f5f710@f4m_140f5f710@@QEAAXXZ": "?Start@DetectionCollector@@QEAAXXZ",
+"?DetectionUpdated@DetectionCollector@f4m_140f5f7b0@@MEAA?AW4DETECTION_PRIORITY@2@PEAVActorKnowledge@2@@Z": "?DetectionUpdated@DetectionCollector@@MEAA?AW4DETECTION_PRIORITY@@PEAVActorKnowledge@@@Z",
+"?atexit_f@f4m_142ab2890@@YAHP6AXXZ@Z": "atexit",
+"?destroy_HandleEntries@f4m_142ab2890@@YAXXZ": "`dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''",
+"?destroy_HandleEntries@f4m_142be6d40@@YAXXZ": "`dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''",
+"?init_HandleEntries@f4m_142ab2890@@YAHXZ": "`dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''",
+"BSTArray_dtor": "??1?$BSTArray@V?$NiPointer@VActorKnowledge@@@@VBSTArrayHeapAllocator@@@@QEAA@XZ",
+"DAT_142c4cc38": "??_7NiRefObject@@6B@",
+"DAT_142d4b678": "??_7DetectionCollector@@6B@",
+"DAT_1438cc980": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
+"DAT_1438cce00": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
+"DetectionCollector_scalar_deleting_destructor": "??_EDetectionCollector@@UEAAPEAXI@Z",
+"MemoryManager_Deallocate": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
+"MemoryManager_UpdateInitState": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
+"NiRefObject_ms_uiObjects": "?ms_uiObjects@NiRefObject@@0IA"
+},
+"2": {
+"??0DetectionCollector@f4m_140f5f660@@QEAA@I@Z": "??0DetectionCollector@@QEAA@I@Z",
+"??1DetectionCollector@f4m_140f5f6d0@@UEAA@XZ": "??1DetectionCollector@@UEAA@XZ",
+"??_7DetectionCollector@f4m_140f5f660@@6B@": "??_7DetectionCollector@@6B@",
+"??_7DetectionCollector@f4m_140f5f6d0@@6B@": "??_7DetectionCollector@@6B@",
+"??_7NiRefObject@f4m_140f5f660@@6B@": "??_7NiRefObject@@6B@",
+"??_7NiRefObject@f4m_140f5f6d0@@6B@": "??_7NiRefObject@@6B@",
+"?BSTArrayBase_ctor@f4m_140f5f660@@YAXPEAUBSTArrayBase@@@Z": "??0BSTArrayBase@@QEAA@XZ",
+"?BSTArrayHeapAllocator_ctor@f4m_140f5f660@@YAXPEAVBSTArrayHeapAllocator@@@Z": "??0BSTArrayHeapAllocator@@QEAA@XZ",
+"?BSTArray_dtor@f4m_140f5f6d0@@YAXPEAUDetectionCollectorMember@1@@Z": "??1?$BSTArray@V?$NiPointer@VActorKnowledge@@@@VBSTArrayHeapAllocator@@@@QEAA@XZ",
+"?NiRefObject_ms_uiObjects@f4m_140f5f660@@3IA": "?ms_uiObjects@NiRefObject@@0IA",
+"?NiRefObject_ms_uiObjects@f4m_140f5f6d0@@3JC": "?ms_uiObjects@NiRefObject@@0IA"
+}
+}

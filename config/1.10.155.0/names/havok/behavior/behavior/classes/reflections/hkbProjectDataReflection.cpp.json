@@ -1,0 +1,29 @@
+{
+"1": {
+"?DAT_14382f780@f4m_142ae1880@@3_KA": "hkbProjectDataClass_Members+0x60",
+"?DAT_145b06a38@f4m_142ae1890@@3PEBDEB": "?hkbProjectDataTypeInfo@@3VhkTypeInfo@@B+0x8",
+"?DAT_145b06a40@f4m_142ae1890@@3PEAXEA": "?hkbProjectDataTypeInfo@@3VhkTypeInfo@@B+0x10",
+"?DAT_145b06a48@f4m_142ae1890@@3PEAXEA": "?hkbProjectDataTypeInfo@@3VhkTypeInfo@@B+0x18",
+"?DAT_145b06a50@f4m_142ae1890@@3PEAXEA": "?hkbProjectDataTypeInfo@@3VhkTypeInfo@@B+0x20",
+"?DAT_145b06a58@f4m_142ae1890@@3_KA": "?hkbProjectDataTypeInfo@@3VhkTypeInfo@@B+0x28",
+"?cleanupLoadedObjecthkbProjectData_f@f4m_14174c600@@YAXPEAUObject@1@@Z": "cleanupLoadedObjecthkbProjectData",
+"?cleanupLoadedObjecthkbProjectData_f@f4m_142ae1890@@YAXPEAX@Z": "cleanupLoadedObjecthkbProjectData",
+"?finishLoadedObjecthkbProjectData_f@f4m_14174c5e0@@YAXPEAX@Z": "finishLoadedObjecthkbProjectData",
+"?finishLoadedObjecthkbProjectData_f@f4m_142ae1890@@YAXPEAX@Z": "finishLoadedObjecthkbProjectData",
+"?getVtablehkbProjectData_f@f4m_14174c610@@YAPEAXXZ": "getVtablehkbProjectData",
+"?getVtablehkbProjectData_f@f4m_142ae1890@@YAPEAXXZ": "getVtablehkbProjectData",
+"?hkClass_ctor@f4m_142ae1810@@YAXPEAXPEBD0I_JH2H0I22HI@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
+"?hkReferencedObjectClass_f@f4m_142ae1810@@3PAEA": "?hkReferencedObjectClass@@3VhkClass@@B",
+"?hkbProjectDataClass_Members_f@f4m_142ae1810@@3PAEA": "hkbProjectDataClass_Members",
+"?hkbProjectDataClass_f@f4m_14174c5d0@@3PAEA": "?hkbProjectDataClass@@3VhkClass@@B",
+"?hkbProjectDataClass_f@f4m_142ae1810@@3PAEA": "?hkbProjectDataClass@@3VhkClass@@B",
+"?hkbProjectDataTypeInfo_f@f4m_142ae1890@@3PEBDEB": "?hkbProjectDataTypeInfo@@3VhkTypeInfo@@B",
+"?hkbProjectData_ctor@f4m_14174c5e0@@YAXPEAX@Z": "??0hkbProjectData@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
+"?hkbProjectData_staticClass@f4m_14174c5d0@@YAPEAXXZ": "?staticClass@hkbProjectData@@SAAEBVhkClass@@XZ",
+"?hkbTransitionEffectEventModeEnum@f4m_142ae1880@@3_KA": "?hkbTransitionEffectEventModeEnum@@3PEBVhkClassEnum@@EB",
+"?init_hkbProjectDataClass@f4m_142ae1810@@YAXXZ": "`dynamic initializer for 'hkbProjectDataClass''",
+"?init_hkbProjectDataClass_Members@f4m_142ae1880@@YAXXZ": "`dynamic initializer for 'hkbProjectDataClass_Members''",
+"?init_hkbProjectDataTypeInfo@f4m_142ae1890@@YAXXZ": "`dynamic initializer for 'hkbProjectDataTypeInfo''",
+"hkbProjectData_ctor": "??0hkbProjectData@@QEAA@VhkFinishLoadedObjectFlag@@@Z"
+}
+}

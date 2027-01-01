@@ -1,0 +1,467 @@
+#include "f4_common.h"
+#include "BSTArray.h"
+#include "MemoryManager.h"
+#include <intrin.h>
+
+// @f4 0x140c783c0
+// NonActorMagicTarget::GetTargetStatsObject   nonactormagictarget.cpp:38
+namespace f4m_140c783d0 {
+struct UnkObject {
+    uint64_t unk00;
+    uint64_t unk08;
+    uint64_t unk10;
+    void* unk18;
+};
+
+void* NonActorMagicTarget_GetTargetStatsObject(UnkObject* self) {
+    return self->unk18;
+}
+}   // namespace f4m_140c783d0
+
+// @f4 0x140c783d0
+// NonActorMagicTarget::SetTargetStatsObject   nonactormagictarget.cpp:43
+namespace f4m_140c783e0 {
+struct UnkObject {
+    uint64_t unk00;
+    uint64_t unk08;
+    uint64_t unk10;
+    uint64_t unk18;
+    uint64_t unk20;
+    uint64_t unk28;
+    void* unk30;
+};
+
+void NonActorMagicTarget_SetTargetStatsObject(UnkObject* self, void* value) {
+    self->unk30 = value;
+}
+}   // namespace f4m_140c783e0
+
+// @f4 0x140c783e0
+// NonActorMagicTarget::AddTarget   nonactormagictarget.cpp:48
+namespace f4m_140c783f0 {
+uint8_t MagicTarget_AddTarget(void*);
+void MagicTarget_UpdateTarget(void*, float);
+
+uint32_t NonActorMagicTarget_AddTarget(void* object)
+{
+    uint8_t result = MagicTarget_AddTarget(object);
+    if (result != 0) {
+        MagicTarget_UpdateTarget(object, 1.0f);
+    }
+    return result;
+}
+}   // namespace f4m_140c783f0
+
+// @f4 0x140c78420
+// NonActorMagicTarget::CanAddActiveEffect   nonactormagictarget.cpp:66
+namespace f4m_140c78430 {
+class NonActorMagicTarget;
+
+bool NonActorMagicTarget_CanAddActiveEffect(const NonActorMagicTarget*)
+{
+    return true;
+}
+}   // namespace f4m_140c78430
+
+// @f4 0x140c78430
+// NonActorMagicTarget::GetActiveEffectList   nonactormagictarget.cpp:58
+namespace f4m_140c78440 {
+struct UnkObject {
+    uint64_t unk00;
+    uint64_t unk08;
+    uint64_t unk10;
+    uint64_t unk18;
+    uint8_t unk20;
+};
+
+void* NonActorMagicTarget_GetActiveEffectList(UnkObject* self) {
+    return &self->unk20;
+}
+}   // namespace f4m_140c78440
+
+// @f4 0x140c78440
+// <lambda_de97b4e3f2fde4c672f0a40127108c5e>::<lambda_de97b4e3f2fde4c672f0a40127108c5e>   bsqueuedresourcecollection.h:216
+namespace f4m_140c78450 {
+// Copies the tracked counter into this cell and returns the cell.
+unsigned int* lambda_de97b4e3_ctor(unsigned int* self, const unsigned int* source)
+{
+    *self = *source;
+    return self;
+}
+}   // namespace f4m_140c78450
+
+// @f4 0x140c78450
+// <lambda_de97b4e3f2fde4c672f0a40127108c5e>::operator()   bsqueuedresourcecollection.h:216
+namespace f4m_140c78460 {
+extern unsigned char* DAT_1438ccfd0;
+void BSResource_Streamer_RescheduleEntry(void* apList, void* apObject, unsigned int auiValue);
+
+bool lambda_de97b4e3_op_call(unsigned int* apValue, void** appObject)
+{
+	if (*appObject)
+		BSResource_Streamer_RescheduleEntry(DAT_1438ccfd0 + 0x200, *appObject, *apValue);
+	return false;
+}
+}   // namespace f4m_140c78460
+
+// @f4 0x140c784d0
+// <lambda_7a0c5f31ee24a4e51898ac2c6035fbcf>::operator()   bsqueuedresourcecollection.h:216
+namespace f4m_140c784e0 {
+extern unsigned char* DAT_1438ccfd8;
+void BSResource_Streamer_RescheduleEntry_2(void* apList, void* apObject, unsigned int auiValue);
+
+bool lambda_7a0c5f31_op_call(unsigned int* apValue, void** appObject)
+{
+	if (*appObject)
+		BSResource_Streamer_RescheduleEntry_2(DAT_1438ccfd8 + 0x200, *appObject, *apValue);
+	return false;
+}
+}   // namespace f4m_140c784e0
+
+// @f4 0x140c78560
+// <lambda_76c6664b22db5a676b3e042013d7ff9c>::operator()   bsqueuedresourcecollection.h:251
+namespace f4m_140c78570 {
+// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
+struct ManagedObject {
+    uint64_t unk00;
+    uint32_t unk08;
+    volatile uint32_t flags;
+};
+
+extern void* DAT_1438ccfd0;
+
+void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
+
+// Hands the object to the global manager when it is in state 1 or 2; always returns true.
+bool lambda_76c6664b_op_call(void* context, ManagedObject* const& object)
+{
+    char* manager = static_cast<char*>(DAT_1438ccfd0);
+    ManagedObject* item = object;
+    uint32_t state = item->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
+        item->flags;  // the state word is read once more after the hand-over
+    }
+    return true;
+}
+}   // namespace f4m_140c78570
+
+// @f4 0x140c785b0
+// <lambda_76c6664b22db5a676b3e042013d7ff9c>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
+namespace f4m_140c785c0 {
+// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
+struct ManagedObject {
+    uint64_t unk00;
+    uint32_t unk08;
+    volatile uint32_t flags;
+};
+
+extern void* DAT_1438ccfd0;
+
+void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
+
+// Hands the object to the global manager when it is in state 1 or 2; always returns true.
+bool lambda_76c6664b(ManagedObject* const& object)
+{
+    char* manager = static_cast<char*>(DAT_1438ccfd0);
+    ManagedObject* item = object;
+    uint32_t state = item->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
+        item->flags;  // the state word is read once more after the hand-over
+    }
+    return true;
+}
+}   // namespace f4m_140c785c0
+
+// @f4 0x140c78630
+// <lambda_191cc6a1158386c36e0432df1a0a85a8>::operator()   bsqueuedresourcecollection.h:251
+namespace f4m_140c78640 {
+// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
+extern unsigned char* DAT_1438ccfd8;
+extern void BSResource_EntryDB_Force(void* database, void** handle);
+
+bool lambda_191cc6a1_op_call(void*, void** handle)
+{
+    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
+    return true;
+}
+}   // namespace f4m_140c78640
+
+// @f4 0x140c78650
+// <lambda_191cc6a1158386c36e0432df1a0a85a8>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
+namespace f4m_140c78660 {
+struct EventSource;
+struct EventSink;
+
+extern EventSource* DAT_1438ccfd8;
+void BSResource_EntryDB_Force(EventSource* source, EventSink* sink);
+
+// Hands the sink to the global source; always succeeds.
+bool lambda_191cc6a1(EventSink* sink)
+{
+    BSResource_EntryDB_Force(DAT_1438ccfd8, sink);
+    return true;
+}
+}   // namespace f4m_140c78660
+
+// @f4 0x140c78680
+// ActiveEffectList::ActiveEffectList   magictarget.h:57
+namespace f4m_140c78690 {
+void BSTArrayBase_ctor(char*);
+void BSTArrayHeapAllocator_ctor(char*);
+
+// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
+char* ActiveEffectList_ctor(char* arg0)
+{
+    BSTArrayHeapAllocator_ctor(arg0);
+    BSTArrayBase_ctor((arg0 + 0x10));
+    *reinterpret_cast<uint8_t*>((arg0 + 0x18)) = 0x0;
+    return arg0;
+}
+}   // namespace f4m_140c78690
+
+// @f4 0x140c786d0
+// ActiveEffectList::~ActiveEffectList   magictarget.h:58
+namespace f4m_140c786e0 {
+void ActiveEffectList_Revert(void*, int);
+void BSTArray_dtor(void*);
+
+void ActiveEffectList_dtor(void* apArg1)
+{
+    ActiveEffectList_Revert(apArg1, 0);
+    BSTArray_dtor(apArg1);
+}
+}   // namespace f4m_140c786e0
+
+// @f4 0x140c786f0
+// NonActorMagicTarget::~NonActorMagicTarget
+namespace f4m_140c78700 {
+struct Object;
+
+struct Member18_Object
+{
+	char data[0x20];
+};
+
+struct Member38_Object
+{
+	char data[0x8];
+};
+
+struct Object
+{
+	void** pVtable;
+	char pad08[0x10];
+	Member18_Object k18;
+	Member38_Object k38;
+};
+
+extern void* DAT_142c4bdf0[];
+void ActiveEffectList_Revert(void*, unsigned int);
+void BSTArray_dtor(void*);
+void MagicTarget_dtor(void*);
+
+void NonActorMagicTarget_dtor(Object* apThis)
+{
+	ActiveEffectList_Revert(&apThis->k38, 0);
+	BSTArray_dtor(&apThis->k38);
+	MagicTarget_dtor(&apThis->k18);
+	apThis->pVtable = DAT_142c4bdf0;
+}
+}   // namespace f4m_140c78700
+
+// @f4 0x140c78740
+// NonActorMagicTarget::`scalar deleting destructor'
+namespace f4m_140c78750 {
+extern char DAT_1438cc980;      // the memory manager
+extern int DAT_1438cce00;       // its initialization state (2 = ready)
+void MemoryManager_UpdateInitState(void* manager, int* state);
+void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
+
+// Stand-in for the member at 0x18; its destructor is MagicTarget_dtor.
+class MemberA_FUN_140c6b230
+{
+public:
+    ~MemberA_FUN_140c6b230() throw();
+    char data[0x20];
+};
+
+// Stand-in for the member at 0x38; its destructor is BSTArray_dtor.
+class MemberB_FUN_140c72320
+{
+public:
+    ~MemberB_FUN_140c72320() throw();
+    char data[0x20];
+};
+
+void ActiveEffectList_Revert(void* member, int flag) throw();
+
+struct Holder_140c78750
+{
+    ~Holder_140c78750() throw() { ActiveEffectList_Revert(this, 0); }
+    MemberB_FUN_140c72320 inner;
+};
+
+// src: RTTI (vtable ??_7BSExtraData@@6B@)
+class BSExtraData
+{
+public:
+    virtual ~BSExtraData() throw() {}
+
+    static void operator delete(void* memory)
+    {
+        if (DAT_1438cce00 != 2)
+            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
+        MemoryManager_Deallocate(&DAT_1438cc980, memory, false);
+    }
+
+    char pad08[0x10];
+};
+
+// src: RTTI (class name, virtual slot 0: deleting destructor)
+class NonActorMagicTarget : public BSExtraData
+{
+public:
+
+    void* NonActorMagicTarget_scalar_deleting_destructor(uint32_t flags);
+
+    MemberA_FUN_140c6b230 a;    // 0x18
+    Holder_140c78750 b;    // 0x38
+};
+
+void* NonActorMagicTarget::NonActorMagicTarget_scalar_deleting_destructor(uint32_t flags)
+{
+    this->NonActorMagicTarget::~NonActorMagicTarget();
+    if (flags & 1)
+        operator delete(this);
+    return this;
+}
+}   // namespace f4m_140c78750
+
+// @f4 0x142a97580
+// `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615
+namespace f4m_142a97590 {
+extern unsigned char DAT_1438cd038[];
+void destroy_HandleEntries();
+int atexit_f(void (*callback)());
+
+// src: REASONED; clears the entry pointers and registers the exit callback.
+int init_HandleEntries() {
+    struct StaticPointerTableEntry { void* pointer; uint64_t state; };
+    const int entryCount = 0x200000;
+    int remaining = entryCount - 1;
+    auto entry = reinterpret_cast<StaticPointerTableEntry*>(DAT_1438cd038);
+    do {
+        entry->pointer = nullptr;
+        ++entry;
+    } while (--remaining >= 0);
+    return atexit_f(destroy_HandleEntries);
+}
+}   // namespace f4m_142a97590
+
+// @f4 0x142a975b0
+// `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleManagerLock''   bspointerhandlemanager.h:614
+namespace f4m_142a975c0 {
+extern unsigned char BSPointerHandleManager_HandleManagerLock[];
+void BSReadWriteLock_ctor(void*);
+
+void init_HandleManagerLock()
+{
+    BSReadWriteLock_ctor(BSPointerHandleManager_HandleManagerLock);
+}
+}   // namespace f4m_142a975c0
+
+// @f4 0x142a975c0
+// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryD   bsresourcestreamer.h:162
+namespace f4m_142a975d0 {
+void destroy_MaxKeyValue();
+void atexit_f(void (*cleanup)());
+
+// Registers the static object's teardown with the engine atexit helper.
+void init_MaxKeyValue()
+{
+    atexit_f(destroy_MaxKeyValue);
+}
+}   // namespace f4m_142a975d0
+
+// @f4 0x142a975d0
+// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
+namespace f4m_142a975e0 {
+void destroy_MaxKeyValue_2();
+void atexit_f(void (*cleanup)());
+
+// Registers the static object's teardown with the engine atexit helper.
+void init_MaxKeyValue_2()
+{
+    atexit_f(destroy_MaxKeyValue_2);
+}
+}   // namespace f4m_142a975e0
+
+// @f4 0x142a975e0
+// SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
+namespace f4m_142a975f0 {
+extern unsigned char EmptyIdentifierSC_f[];
+void SubgraphIdentifier_ctor(void* apData, int aiValue);
+
+void SubgraphDataUtils_init_EmptyIdentifierSC()
+{
+	SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
+}
+}   // namespace f4m_142a975f0
+
+// @f4 0x142bd59e0
+// `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''
+namespace f4m_142bd59f0 {
+// A handle-referenced object: the low 10 bits of refCount are the reference count; slot 1 deletes it.
+struct HandleRefObject {
+    virtual void Slot0();
+    virtual void DeleteThis();
+    long refCount;  // 08
+};
+
+// One entry of the global handle table.
+struct HandleEntry {
+    HandleRefObject* object;  // 00
+    uint64_t data;            // 08
+};
+
+// The handle table: 0x200000 entries ending at 0x1458cd038.
+extern HandleEntry DAT_1438cd038[0x200000];
+
+// At exit: release every entry of the handle table, last to first.
+void destroy_HandleEntries()
+{
+    int32_t i = 0x200000 - 1;
+    HandleEntry* entry = DAT_1438cd038 + 0x200000;
+    for (; i >= 0; --i)
+    {
+        --entry;
+        HandleRefObject* object = entry->object;
+        if (object != NULL && (_InterlockedDecrement(&object->refCount) & 0x3ff) == 0)
+        {
+            object->DeleteThis();
+        }
+    }
+}
+}   // namespace f4m_142bd59f0
+
+// @f4 0x142bd5a40
+// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::
+namespace f4m_142bd5a50 {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void destroy_MaxKeyValue()
+{
+}
+}   // namespace f4m_142bd5a50
+
+// @f4 0x142bd5a50
+// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::
+namespace f4m_142bd5a60 {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void destroy_MaxKeyValue_2()
+{
+}
+}   // namespace f4m_142bd5a60

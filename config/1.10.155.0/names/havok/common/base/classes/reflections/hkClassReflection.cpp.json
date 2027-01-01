@@ -1,0 +1,15 @@
+{
+"1": {
+"?DAT_143834940@f4m_142ae3320@@3_KA": "?Members@hkClass@@2QBUhkInternalClassMember@@B+0x150",
+"?cleanupLoadedObjecthkClass_f@f4m_1419357d0@@YAXXZ": "cleanupLoadedObjecthkClass",
+"?hkClassClass_f@f4m_1419357c0@@3PAEA": "?hkClassClass@@3VhkClass@@B",
+"?hkClassClass_f@f4m_142ae3330@@3PAEA": "?hkClassClass@@3VhkClass@@B",
+"?hkClassEnums@f4m_142ae3330@@3PAEA": "hkClassEnums",
+"?hkClassFlagValuesEnum@f4m_142ae3320@@3_KA": "?hkClassFlagValuesEnum@@3PEBVhkClassEnum@@EB",
+"?hkClass_Members@f4m_142ae3330@@3PAEA": "?Members@hkClass@@2QBUhkInternalClassMember@@B",
+"?hkClass_ctor@f4m_142ae3330@@YAXPEAXPEBDHI_JH0I0I22HI@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
+"?hkClass_staticClass@f4m_1419357c0@@YAPEAXXZ": "?staticClass@hkClass@@SAAEBV1@XZ",
+"?init_Members@f4m_142ae3320@@YAXXZ": "`dynamic initializer for 'hkClass::Members''",
+"?init_hkClassClass@f4m_142ae3330@@YAXXZ": "`dynamic initializer for 'hkClassClass''"
+}
+}

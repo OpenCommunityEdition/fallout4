@@ -1,0 +1,15 @@
+{
+"1": {
+"?DAT_142dccd00@f4m_14201eb70@@3VhkIntVector@@B": "?g_intVectorConstants@@3QAY03$$CBIA+0x10",
+"?DAT_142dccd10@f4m_14201eb70@@3VhkIntVector@@B": "?g_intVectorConstants@@3QAY03$$CBIA+0x20",
+"?DAT_142dccd20@f4m_14201eb70@@3VhkIntVector@@B": "?g_intVectorConstants@@3QAY03$$CBIA+0x30",
+"?DAT_142dccd60@f4m_14201eb70@@3VhkIntVector@@B": "?g_intVectorConstants@@3QAY03$$CBIA+0x70",
+"?SMALLEST_MIN_REAL@f4m_14201e650@@3VhkVector4f@@B": "SMALLEST_MIN_REAL",
+"?SMALLEST_MIN_f@f4m_14201eb70@@3T__m128@@B": "SMALLEST_MIN",
+"?SMALLEST_RNG_INV_f@f4m_14201eb70@@3T__m128@@B": "SMALLEST_RNG_INV",
+"?SMALLEST_RNG_REAL@f4m_14201e650@@3VhkVector4f@@B": "SMALLEST_RNG_REAL",
+"?packQuaternions48@hkaQuantizedQuaternion@f4m_14201e650@@SAXQEAGAEBVhkQuaternionf@@111@Z": "?packQuaternions48@hkaQuantizedQuaternion@@SAXQEAGAEBVhkQuaternionf@@111@Z",
+"?shuffleW@f4m_14201efe0@@YAXAEAVhkVector4f@@000AEBV2@1@Z": "_shuffleW",
+"?unpackQuaternions48@hkaQuantizedQuaternion@f4m_14201eb70@@SAXAEAVhkVector4f@@000QEBG@Z": "?unpackQuaternions48@hkaQuantizedQuaternion@@SAXAEAVhkVector4f@@000QEBG@Z"
+}
+}

@@ -1,0 +1,11 @@
+{
+"1": {
+"?hkCalculateFrictionalEllipsoidScale@f4m_142012b40@@YAXPEBUAxisDescription@hkpVehicleFrictionDescription@1@MMAEAM1@Z": "hkCalculateFrictionalEllipsoidScale",
+"?hkVehicleFrictionDescriptionInitValues@f4m_142011690@@YAXAEBUCinfo@hkVehicleFrictionDescription@1@AEAU31@@Z": "hkVehicleFrictionDescriptionInitValues",
+"?hkVehicleFrictionSolverClipImpulse@f4m_142012b40@@YAXPEBUhkpVehicleFrictionSolverAxleParams@1@PEAUhkpVehicleFrictionAxisTmp@1@PEBUAxisDescription@hkpVehicleFrictionDescription@1@PEAUAxisStatus@hkpVehicleFrictionStatus@1@@Z": "hkVehicleFrictionSolverClipImpulse"
+},
+"2": {
+"?hkCalculateFrictionalEllipsoidScale@f4m_142012970@@YAXAEBUFrictionAxisDesc@1@MMAEAM1@Z": "hkCalculateFrictionalEllipsoidScale",
+"?hkCalculateFrictionalEllipsoidScale_f@f4m_142011a40@@YAXAEBUAxisDescription@hkpVehicleFrictionDescription@1@MMAEAM1@Z": "hkCalculateFrictionalEllipsoidScale"
+}
+}

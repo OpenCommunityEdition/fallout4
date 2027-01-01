@@ -1,0 +1,23 @@
+{
+"1": {
+"??1BSFixedString@f4m_142050260@@QEAA@XZ": "??1BSFixedString@@QEAA@XZ",
+"?BSFixedString_ctor_2@f4m_1420502b0@@YAXPEAX@Z": "??0BSFixedString@@QEAA@XZ",
+"?BSFixedString_op_assign@f4m_142050280@@YA_KPEAX@Z": "??4BSFixedString@@QEAAAEAV0@AEBV0@@Z",
+"?DAT_142eaeea0@f4m_142050260@@3PAPEAXA": "??_7UIMessage@@6B@",
+"?DAT_142eaeea0@f4m_1420502b0@@3PAPEAXA": "??_7UIMessage@@6B@",
+"?UIMessage_QData@f4m_142050350@@YAHPEBVUIMessage@1@@Z": "?QData@UIMessage@@UEAAPEAVIUIMessageData@@XZ",
+"?UIMessage_QData_2@f4m_142050360@@YAHPEBVUIMessage@1@@Z": "?QData@UIMessage@@UEBAPEBVIUIMessageData@@XZ",
+"?UIMessage_SetMenuAndType@f4m_142050280@@YAXPEAUObject@1@PEAXI@Z": "?SetMenuAndType@UIMessage@@QEAAXAEBVBSFixedString@@W4UI_MESSAGE_TYPE@@@Z",
+"?UIMessage_ctor_2@f4m_1420502b0@@YAPEAUObject@1@PEAU21@@Z": "??0UIMessage@@IEAA@XZ",
+"?UIMessage_dtor@UIMessage@f4m_142050260@@QEAAXXZ": "??1UIMessage@@UEAA@XZ",
+"?UIMessage_scalar_deleting_destructor@f4m_1420502e0@@YAPEAXPEAPEAXI@Z": "??_EUIMessage@@UEAAPEAXI@Z",
+"BSFixedString_ctor": "??0BSFixedString@@QEAA@AEBV0@@Z",
+"BSFixedString_dtor": "??1BSFixedString@@QEAA@XZ",
+"DAT_142eaeea0": "??_7UIMessage@@6B@",
+"DAT_1438cc980": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
+"DAT_1438cce00": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
+"MemoryManager_Deallocate": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
+"MemoryManager_UpdateInitState": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
+"UIMessage_ctor": "??0UIMessage@@QEAA@AEBVBSFixedString@@W4UI_MESSAGE_TYPE@@@Z"
+}
+}

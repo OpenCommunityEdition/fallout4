@@ -1,0 +1,30 @@
+{
+"1": {
+"??0GameAccountLinkRequest@bnet@f4m_1426c74f0@@QEAA@AEBVGlobalInfo@12@AEBVUser@12@AEBW4AuthScheme@12@PEBDAEBV?$Callback@VSessionAuthResult@bnet@f4m_1426c74f0@@VHttpResponseInfo@23@@12@@Z": "??0GameAccountLinkRequest@bnet@@QEAA@AEBVGlobalInfo@1@AEBVUser@1@AEBW4AuthScheme@1@PEBDAEBV?$Callback@VSessionAuthResult@bnet@@VHttpResponseInfo@2@@1@@Z",
+"??0SessionTokenRequest@bnet@f4m_1426c74f0@@QEAA@PEBX0AEBUCbBase_1426d9e70@2@@Z": "??0SessionTokenRequest@bnet@@IEAA@AEBVGlobalInfo@1@PEBDAEBV?$Callback@VSessionAuthResult@bnet@@VHttpResponseInfo@2@@1@@Z",
+"??1Base_1426c76c0@f4m_1426c76c0@@UEAA@XZ": "??1BaseHttpRequest@bnet@@UEAA@XZ",
+"??1Base_1426c7720@f4m_1426c7720@@UEAA@XZ": "??1BaseHttpRequest@bnet@@UEAA@XZ",
+"??1HttpRequest_1426c76c0@f4m_1426c76c0@@UEAA@XZ": "??1GameAccountLinkRequest@bnet@@UEAA@XZ",
+"??1Member_1426c76c0@f4m_1426c76c0@@QEAA@XZ": "??1JsonBuilder@_impl@bnet@@QEAA@XZ",
+"??1Member_1426c7720@f4m_1426c7720@@QEAA@XZ": "??1JsonBuilder@_impl@bnet@@QEAA@XZ",
+"??_7GameAccountLinkRequest@bnet@f4m_1426c74f0@@6B@": "??_7GameAccountLinkRequest@bnet@@6B@",
+"??_7HttpRequest_1426c76c0@f4m_1426c76c0@@6B@": "??_7?$HttpRequest@V?$Callback@VSessionAuthResult@bnet@@VHttpResponseInfo@2@@bnet@@@bnet@@6B@",
+"??_7HttpRequest_1426c7720@f4m_1426c7720@@6B@": "??_7?$HttpRequest@V?$Callback@VSessionAuthResult@bnet@@VHttpResponseInfo@2@@bnet@@@bnet@@6B@",
+"?BeginObject@JsonWriter@f4m_1426c74f0@@QEAAXXZ": "?ObjectBegin@JsonBuilder@_impl@bnet@@QEAAXXZ",
+"?scalar_dtor_1426c7720@f4m_1426c7720@@YAPEAXPEAUHttpRequest_1426c7720@1@I@Z": "??_GGameAccountLinkRequest@bnet@@UEAAPEAXI@Z",
+"DAT_142c4bb83": "??_C@_00CNPNBAHC@?$AA@",
+"DAT_14305c608": "??_C@_03PNDOLAGM@xb1?$AA@",
+"DAT_14305c60c": "??_C@_03FIBJKFIB@ps4?$AA@",
+"bnet_BaseHttpRequest_AddBEAMKey": "?AddBEAMKey@BaseHttpRequest@bnet@@QEAAXXZ",
+"bnet_BaseHttpRequest_AddPlatform": "?AddPlatform@BaseHttpRequest@bnet@@QEAAXXZ",
+"bnet_BaseHttpRequest_AddUserToken": "?AddUserToken@BaseHttpRequest@bnet@@QEAAXPEBD_N@Z",
+"bnet_BaseHttpRequest_HasBNETKey": "?HasBNETKey@BaseHttpRequest@bnet@@QEAA_NXZ",
+"bnet_GlobalInfo_GetProduct": "?GetProduct@GlobalInfo@bnet@@QEBAAEBVProduct@2@XZ",
+"bnet_User_GetSessionId": "?GetSessionId@User@bnet@@QEBAPEBDXZ",
+"detail_FixedString_Append": "?Append@?$FixedString@D$0CAA@$0A@$0A@V?$StdAllocator@D@_impl@bnet@@@_detail@_impl@bnet@@AEAAXPEBD_K@Z",
+"impl_JsonBuilder_AddKeyValue": "??$AddKeyValue@PEBD@JsonBuilder@_impl@bnet@@QEAAXPEBD0@Z",
+"impl_JsonBuilder_ObjectEnd": "?ObjectEnd@JsonBuilder@_impl@bnet@@QEAAXXZ",
+"impl_StringUtil_CodePointLength": "?CodePointLength@StringUtil@_impl@bnet@@SA_KPEBD@Z",
+"op_delete": "??3@YAXPEAX@Z"
+}
+}

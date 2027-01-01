@@ -1,0 +1,27 @@
+{
+"1": {
+"?DAT_143828570@f4m_141654640@@3T__m128@@B": "?g_vectorfConstants@@3QBT__m128@@B+0x120",
+"?_setTransformedPos@Vec4f_1416546c0@f4m_1416546c0@@QEAAXAEBUQsTransformf_1416546c0@2@AEBU12@@Z": "?_setTransformedPos@hkVector4f@@QEAAXAEBVhkQsTransformf@@AEBV1@@Z",
+"?_setTransformedPos@hkVector4f@f4m_141654640@@QEAAXAEBVhkQTransformf@2@AEBV12@@Z": "?_setTransformedPos@hkVector4f@@QEAAXAEBVhkQTransformf@@AEBV1@@Z",
+"?hkVector4f_setRotatedDir@f4m_1416540a0@@YAXPEAT__m128@@PEBUMatrix_1416540a0@1@PEBT2@@Z": "?setRotatedDir@hkVector4f@@QEAAXAEBVhkMatrix3f@@AEBV1@@Z",
+"?setTransformedPos@hkVector4f@f4m_141654140@@QEAAXAEBVhkTransformf@2@AEBV12@@Z": "?setTransformedPos@hkVector4f@@QEAAXAEBVhkTransformf@@AEBV1@@Z",
+"?setTransformedPosWithScale@f4m_1416542e0@@YAXAEAVhkVector4f@@AEBVhkQsTransformf@@AEBV2@@Z": "?setTransformedPos@hkVector4f@@QEAAXAEBVhkQsTransformf@@AEBV1@@Z",
+"DAT_143828570": "?g_vectorfConstants@@3QBT__m128@@B+0x120"
+},
+"2": {
+"?DAT_143828570@f4m_1416541e0@@3T__m128@@B": "?g_vectorfConstants@@3QBT__m128@@B+0x120",
+"?DAT_143828570@f4m_141654260@@3T__m128@@B": "?g_vectorfConstants@@3QBT__m128@@B+0x120",
+"?setRotatedDir@hkVector4f@f4m_1416541e0@@QEAAXAEBVhkQuaternionf@2@AEBV12@@Z": "?setRotatedDir@hkVector4f@@QEAAXAEBVhkQuaternionf@@AEBV1@@Z",
+"?setRotatedInverseDir@hkVector4f@f4m_141654260@@QEAAXAEBVhkQuaternionf@2@AEBV12@@Z": "?setRotatedInverseDir@hkVector4f@@QEAAXAEBVhkQuaternionf@@AEBV1@@Z"
+},
+"5": {
+"?g_vectorfConstants_f@@3QBT__m128@@B": "?g_vectorfConstants@@3QBT__m128@@B",
+"?hkMath_hkSse_floatTwo@hkMath@@3QBHB": "?hkSse_floatTwo@hkMath@@3QBHB"
+},
+"6": {
+"?g_vectorfConstants_f@@3QBT__m128@@B": "?g_vectorfConstants@@3QBT__m128@@B"
+},
+"7": {
+"?g_vectorfConstants_f@@3QBT__m128@@B": "?g_vectorfConstants@@3QBT__m128@@B"
+}
+}

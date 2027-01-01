@@ -1,0 +1,8 @@
+{
+"1": {
+"?updateWorldFromModelPosition@hkbCharacterControllerDriverUtils@f4m_1419f7860@@SAXAEBVhkVector4f@@00AEBUhkbCharacterControllerControlData@2@MAEAV3@2@Z": "?updateWorldFromModelPosition@hkbCharacterControllerDriverUtils@@SAXAEBVhkVector4f@@00AEBUhkbCharacterControllerControlData@@MAEAV2@2@Z"
+},
+"2": {
+"?calculateDesiredVelocity@hkbCharacterControllerDriverUtils@f4m_1419f7a60@@SAXAEBUhkbCharacterControllerControlData@2@AEBVhkVector4f@@11AEBVhkQsTransformf@@AEAV4@M@Z": "?calculateDesiredVelocity@hkbCharacterControllerDriverUtils@@SAXAEBUhkbCharacterControllerControlData@@AEBVhkVector4f@@11AEBVhkQsTransformf@@AEAV3@M@Z"
+}
+}

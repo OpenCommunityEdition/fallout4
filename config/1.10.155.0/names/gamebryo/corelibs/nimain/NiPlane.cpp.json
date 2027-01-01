@@ -1,0 +1,17 @@
+{
+"1": {
+"??0Plane@f4m_141baaca0@@QEAA@AEBUVector3@1@M@Z": "??0NiPlane@@QEAA@AEBVNiPoint3@@M@Z",
+"?DAT_145c08da4@f4m_141baac60@@3MA": "?ZERO@NiPoint3@@2V1@B+0x4",
+"?DAT_145c08da8@f4m_141baac60@@3MA": "?ZERO@NiPoint3@@2V1@B+0x8",
+"?NiPlane_LoadBinary@Record@f4m_141baae50@@QEAAXPEAUFile@2@@Z": "?LoadBinary@NiPlane@@QEAAXAEAVNiStream@@@Z",
+"?NiPlane_SaveBinary@Record@f4m_141baaea0@@QEAAXPEAUFile@2@@Z": "?SaveBinary@NiPlane@@QEAAXAEAVNiStream@@@Z",
+"?NiPlane_ctor@f4m_141baacc0@@YAPEAUVec4_141baacc0@1@PEAU21@PEBU21@1@Z": "??0NiPlane@@QEAA@AEBVNiPoint3@@0@Z",
+"?NiPoint3_LoadBinary@f4m_141baae50@@YAXPEAURecord@1@PEAUFile@1@@Z": "?LoadBinary@NiPoint3@@QEAAXAEAVNiStream@@@Z",
+"?NiPoint3_SaveBinary@f4m_141baaea0@@YAXPEAURecord@1@PEAUFile@1@@Z": "?SaveBinary@NiPoint3@@QEBAXAEAVNiStream@@@Z",
+"?NiPoint3_ZERO@f4m_141baac60@@3MA": "?ZERO@NiPoint3@@2V1@B",
+"?init@Point@f4m_141baac60@@QEAAPEAU12@XZ": "??0NiPlane@@QEAA@XZ"
+},
+"2": {
+"??0NiPlane@f4m_141baad10@@QEAA@AEBVNiPoint3@1@00@Z": "??0NiPlane@@QEAA@AEBVNiPoint3@@00@Z"
+}
+}

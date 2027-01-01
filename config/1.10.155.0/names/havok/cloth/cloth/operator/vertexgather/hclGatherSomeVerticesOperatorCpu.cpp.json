@@ -1,0 +1,26 @@
+{
+"1": {
+"?DAT_142e858f8@f4m_141e267b0@@3PAEA": "??_7hclOperator@@6B@",
+"?DAT_142e88738@f4m_141e267b0@@3PAEA": "??_7hclGatherSomeVerticesOperator@@6B@",
+"?_execute_float_P@hclGatherSomeVerticesOperator@f4m_141e26920@@IEBAXAEBVhclBuffer@2@0@Z": "?_execute_float_P@hclGatherSomeVerticesOperator@@IEBAXAEBVhclBuffer@@0@Z",
+"?_execute_float_P@hclGatherSomeVerticesOperator@f4m_141e26a30@@IEBAXAEBVhclBuffer@2@0@Z": "?_execute_float_P@hclGatherSomeVerticesOperator@@IEBAXAEBVhclBuffer@@0@Z",
+"?_execute_float_PN@hclGatherSomeVerticesOperator@f4m_141e26920@@IEBAXAEBVhclBuffer@2@0@Z": "?_execute_float_PN@hclGatherSomeVerticesOperator@@IEBAXAEBVhclBuffer@@0@Z",
+"?_execute_float_PN@hclGatherSomeVerticesOperator@f4m_141e26bf0@@IEBAXAEBVhclBuffer@2@0@Z": "?_execute_float_PN@hclGatherSomeVerticesOperator@@IEBAXAEBVhclBuffer@@0@Z",
+"?_execute_simd_P@hclGatherSomeVerticesOperator@f4m_141e26920@@IEBAXAEBVhclBuffer@2@0@Z": "?_execute_simd_P@hclGatherSomeVerticesOperator@@IEBAXAEBVhclBuffer@@0@Z",
+"?_execute_simd_P@hclGatherSomeVerticesOperator@f4m_141e26e50@@IEBAXAEBVhclBuffer@2@0@Z": "?_execute_simd_P@hclGatherSomeVerticesOperator@@IEBAXAEBVhclBuffer@@0@Z",
+"?_execute_simd_PN@hclGatherSomeVerticesOperator@f4m_141e26920@@IEBAXAEBVhclBuffer@2@0@Z": "?_execute_simd_PN@hclGatherSomeVerticesOperator@@IEBAXAEBVhclBuffer@@0@Z",
+"?_execute_simd_PN@hclGatherSomeVerticesOperator@f4m_141e26fe0@@IEBAXAEBVhclBuffer@2@0@Z": "?_execute_simd_PN@hclGatherSomeVerticesOperator@@IEBAXAEBVhclBuffer@@0@Z",
+"?executeCpu@hclGatherSomeVerticesOperator@f4m_141e26920@@QEBAXAEBVhclBuffer@2@AEAV32@@Z": "?executeCpu@hclGatherSomeVerticesOperator@@QEBAXAEBVhclBuffer@@AEAV2@@Z",
+"?hclGatherSomeVerticesOperator_ctor@f4m_141e267b0@@YAPEAXPEAUObject@1@@Z": "??0hclGatherSomeVerticesOperator@@QEAA@XZ",
+"?hclGatherSomeVerticesOperator_getBufferUsage@hclGatherSomeVerticesOperator@f4m_141e26850@@QEBAXAEAUhclBufferUsageTracker@2@@Z": "?getBufferUsage@hclGatherSomeVerticesOperator@@UEBAXAEAVhclBufferUsageTracker@@@Z",
+"?hclGatherSomeVerticesOperator_getTransformSetUsage@f4m_141e26910@@YAXPEAVhclGatherSomeVerticesOperator@1@@Z": "?getTransformSetUsage@hclGatherSomeVerticesOperator@@UEBAXAEAVhclTransformSetUsageTracker@@@Z",
+"?hclGatherSomeVerticesOperator_spuElfsSupported@f4m_141e26830@@YAIPEBVhclGatherSomeVerticesOperator@1@@Z": "?spuElfsSupported@hclGatherSomeVerticesOperator@@UEBAIXZ",
+"?hclGatherSomeVerticesOperator_spuSupported@f4m_141e26840@@YAPEAUFlagByte@1@PEAXPEAU21@@Z": "?spuSupported@hclGatherSomeVerticesOperator@@UEBA?AVhkBool@@PEBVhclClothInstance@@@Z",
+"?hkStringPtr_ctor@f4m_141e267b0@@YAXPEAXH@Z": "??0hkStringPtr@@QEAA@PEBD@Z",
+"?hkStringPtr_op_assign@f4m_141e267b0@@YAXPEAXPEBD@Z": "??4hkStringPtr@@QEAAAEAV0@PEBD@Z",
+"DAT_142c630d0": "??_C@_02DNLMNFDE@Et?$AA@",
+"hclBufferUsageTracker_flagVertexRead": "?flagVertexRead@hclBufferUsageTracker@@QEAAXIIW4Component@hclBufferUsage@@@Z",
+"hclBufferUsageTracker_flagVertexWritten": "?flagVertexWritten@hclBufferUsageTracker@@QEAAXIIW4Component@hclBufferUsage@@@Z",
+"hkMonitorStream_m_instance": "?hkMonitorStream__m_instance@@3V?$hkThreadLocalData@PEAVhkMonitorStream@@@@A"
+}
+}
