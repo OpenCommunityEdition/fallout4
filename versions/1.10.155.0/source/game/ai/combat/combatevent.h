@@ -39,6 +39,7 @@ public:
     ~CombatEventSource();
 
     template <class T> void Register(const CombatDelegate<void(T &)> &arDelegate);
+    template <class T> void Register(const CombatDelegate<void(const T &)> &arDelegate);
     template <class T> void Unregister(const CombatPtr &arObjectPtr);
     template <class T> bool IsEventRegistered() const;
     template <class T> bool IsRegistered(const CombatDelegateBase &arDelegate) const;

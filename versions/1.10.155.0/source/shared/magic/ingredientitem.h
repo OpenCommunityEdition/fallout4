@@ -1,4 +1,5 @@
 #pragma once
+#include "bscore/bsassert.h"
 #include "shared/formcomponents/bgsdestructibleobjectform.h"
 #include "shared/formcomponents/bgsequiptype.h"
 #include "shared/formcomponents/bgsmodelmaterialswap.h"
@@ -9,6 +10,9 @@
 #include "shared/formcomponents/tesweightform.h"
 #include "shared/magic/magicitem.h"
 #include "shared/magic/magicsystemdefs.h"
+
+#undef BS_FILE
+#define BS_FILE "g:\\_f4\\code\\gamesln\\shared\\magic\\IngredientItem.h"
 
 class ActorValueInfo;
 class BGSKeyword;
@@ -42,7 +46,10 @@ public:
     virtual MagicSystem::CastingType GetCastingType() const { return MagicSystem::FIRE_AND_FORGET; }
     virtual MagicSystem::Delivery GetDelivery() const { return MagicSystem::SELF; }
     virtual unsigned int GetMaxEffectCount() const { return 4; }
-    bool GetIngredientEffectLearned(unsigned int aiEffectIndex) const { return (gamedata.usKnownEffectFlags & (1 << aiEffectIndex)) != 0; }
+    bool GetIngredientEffectLearned(unsigned int aiEffectIndex) const {
+        BSASSERT(114, aiEffectIndex < 4, "Invalid effect index passed to GetIngredientEffectLearned");
+        return (gamedata.usKnownEffectFlags & (1 << aiEffectIndex)) != 0;
+    }
     unsigned short QKnownEffectFlags() const { return gamedata.usKnownEffectFlags; }
     void SetIngredientEffectLearned(unsigned int aiEffectIndex);
     void LearnAllIngredientEffects();

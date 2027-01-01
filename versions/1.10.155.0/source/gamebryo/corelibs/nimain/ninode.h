@@ -26,6 +26,9 @@ public:
     virtual void SetAt(unsigned int i, NiAVObject *pkChild);
     virtual void SetAt(unsigned int i, NiAVObject *pkChild, NiPointer<NiAVObject> &aspAVObject);
     virtual void UpdateUpwardPass(NiUpdateData &arData);
+#ifdef BETAVERSION
+    virtual bool IsCombined();
+#endif
     virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
     virtual NiObject *CreateClone(NiCloningProcess &kCloning);
     void CopyMembers(NiNode *pkDest, NiCloningProcess &kCloning);
@@ -69,6 +72,9 @@ public:
     virtual void AttachProperty(NiAlphaProperty *apProp);
     virtual const NiNode *IsNode() const { return this; }
     virtual NiNode *IsNode() { return this; }
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+#endif
     static const NiRTTI ms_RTTI;
 protected:
     NiTObjectArray<NiPointer<NiAVObject> > m_kChildren;

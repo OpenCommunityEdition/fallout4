@@ -42,6 +42,9 @@ public:
     virtual bool UpdateParams(ImageSpaceEffectParam *);
     virtual void BorrowTextures(ImageSpaceEffectParam *);
     virtual void ReturnTextures();
+#ifdef BETAVERSION
+    virtual const char *GetEffectName();
+#endif
     void DoStandard();
     void DoFog();
     bool QUseFog() const;

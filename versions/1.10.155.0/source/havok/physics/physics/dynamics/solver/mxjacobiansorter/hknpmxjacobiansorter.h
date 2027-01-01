@@ -6,7 +6,7 @@ class hknpCsContactJacWriter;
 struct hknpMotionId;
 template <int SIZE> struct hknpMxContactJacobianBase;
 
-class hknpMxJacobianSorter {
+class __declspec(align(16)) hknpMxJacobianSorter {
 public:
     struct MxJacobianElement {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(MxJacobianElement);

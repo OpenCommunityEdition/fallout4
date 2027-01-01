@@ -33,6 +33,9 @@ public:
     virtual void UpdateWorldData(NiUpdateData *apData);
     virtual void OnVisible(NiCullingProcess &kCuller);
     virtual void SetSelectiveUpdateFlags(bool &, bool, bool &);
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+#endif
     static const NiRTTI ms_RTTI;
 protected:
     float m_fTime;

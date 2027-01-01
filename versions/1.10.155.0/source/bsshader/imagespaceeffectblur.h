@@ -30,6 +30,9 @@ public:
     virtual ~ImageSpaceEffectBlur();
     virtual void Setup(ImageSpaceManager *, ImageSpaceEffectParam *);
     virtual bool UpdateParams(ImageSpaceEffectParam *);
+#ifdef BETAVERSION
+    virtual const char *GetEffectName();
+#endif
     static void SetBlurRadius(float);
     static int iBlurTexSize;
     static float fSpecularMult;
@@ -85,6 +88,9 @@ public:
     virtual bool UpdateParams(ImageSpaceEffectParam *);
     virtual void BorrowTextures(ImageSpaceEffectParam *);
     virtual void ReturnTextures();
+#ifdef BETAVERSION
+    virtual const char *GetEffectName();
+#endif
     static void CheckCamera(NiCamera * apCam);
     static NiPoint3 kCamDir;
     static NiPoint3 kCamLoc;

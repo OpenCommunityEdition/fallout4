@@ -96,6 +96,16 @@ public:
     static void PrepareObjectWithNoLightingRecurse(NiAVObject * apObject);
     static const unsigned int MAX_ARRAY_SIZE;
     static bool bTintMipMaps;
+#ifdef BETAVERSION
+    static BSTHashMap<NiAVObject *, NiPointer<NiNode>, BSTDefaultScatterTable> lDebugBoundVisMap;
+    static BSTHashMap<NiAVObject *, NiPointer<NiAVObject>, BSTDefaultScatterTable> lDebugBoundRefMap;
+    static bool bDebugCombine;
+#endif
     static BSFixedString * pConvertedTextureName;
     static BSFixedString * pBGConvertedTextureName;
+#ifdef BETAVERSION
+private:
+    static bool DisplayCombinedBoundsS;
+public:
+#endif
 };

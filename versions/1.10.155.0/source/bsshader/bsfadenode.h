@@ -88,6 +88,9 @@ public:
     virtual void UpdateDownwardPass(NiUpdateData & arUpdateData, unsigned int aFlags);
     virtual void UpdateTransformAndBounds(NiUpdateData & arUpdateData);
     virtual void UpdateUpwardPass(NiUpdateData & arUpdateData);
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+#endif
     bool ShouldUpdate(NiCamera * apCamera, float afDistMult);
     void SetRange(float afNearDist, float afFarDist);
     void SetLODMultType(ENUM_LOD_MULT aeMultType);
@@ -207,6 +210,9 @@ public:
     static SettingT<INISettingCollection> fLODMultActors;
     static BSFixedString * pFadeNodeAnimName;
     static NiPointer<BSFadeNode> spNullFadeNode;
+#ifdef BETAVERSION
+    static unsigned int uiLightingUpdates;
+#endif
 protected:
     static float pfFadeOutMultiplierA[11];
     static BSFadeNode::AppFrustrumResult (*pApplicationDefinedFrustrumTest)(BSFadeNode *);

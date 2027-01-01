@@ -24,6 +24,9 @@ protected:
 public:
     NiSwitchStringExtraData(const unsigned int uiSize, const char **ppcValue, const int iIndex);
     virtual ~NiSwitchStringExtraData();
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+#endif
     void SetValue(const unsigned int auiSize, const char **appcValue, const int aiIndex);
     void GetValue(unsigned int &, char **&, int &) const;
     void SetActiveIndex(const int);

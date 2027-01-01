@@ -24,6 +24,9 @@ public:
     BSDynamicLines();
     BSDynamicLines(unsigned __int64 auiVertexDesc, unsigned int auiVertexCount, unsigned int auiLineCount, unsigned int auiDynamicBufferSize);
     virtual ~BSDynamicLines();
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+#endif
     void *LockDynamicData();
     void UnlockDynamicData();
     void SetDynamicDataSize(unsigned int auiDynamicDataSize);

@@ -1,4 +1,5 @@
 #pragma once
+#include "bscore/bsassert.h"
 #include "bscore/bscoremath.h"
 #include "bscore/bscoretypes.h"
 #include "shared/ai/packagedefs.h"
@@ -8,6 +9,9 @@
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesformdef.h"
 #include "shared/sharedenums.h"
+
+#undef BS_FILE
+#define BS_FILE "g:\\_F4\\Code\\GameSln\\Shared/AI/Package.h"
 
 class Actor;
 class BGSIdleCollection;
@@ -459,8 +463,16 @@ public:
     virtual void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer);
     virtual void LoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
     virtual void Revert(BGSLoadFormBuffer * apLoadGameBuffer);
-    unsigned int IncRefCount() { return BSAtomicIncrement(uiRefCount); }
-    unsigned int DecRefCount() { return BSAtomicDecrement(uiRefCount); }
+    unsigned int IncRefCount() {
+        unsigned int uirefCount = BSAtomicIncrement(uiRefCount);
+        BSASSERT(479, uirefCount != 0, "Package refcount incremented to 0.");
+        return uirefCount;
+    }
+    unsigned int DecRefCount() {
+        unsigned int uirefCount = BSAtomicDecrement(uiRefCount);
+        BSASSERT(485, (int)uirefCount >= 0, "Package refcount decremented from 0");
+        return uirefCount;
+    }
     virtual unsigned int GetRefCount() const { return uiRefCount; }
     PACKAGE_PROCEDURE_TYPE GetPackProcedure() { return ePROCEDURE_TYPE; }
     bool QualifyAsCurrentPackage(Actor * apActor);

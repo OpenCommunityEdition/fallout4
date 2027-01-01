@@ -29,6 +29,9 @@ public:
     virtual bool IsActive() const;
     static void SetEnabled(bool abEnabled) { bDisable = !abEnabled; }
     virtual bool UpdateParams(ImageSpaceEffectParam *);
+#ifdef BETAVERSION
+    virtual const char *GetEffectName();
+#endif
     static const float DAMPING_CONST;
     static const float BLUR_DAMPING_CONSTANT;
     static const float GETHIT_BLURRADIUS;

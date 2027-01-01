@@ -26,6 +26,9 @@ public:
     virtual void OnVisible(NiCullingProcess & arCuller);
     virtual BSLeafAnimNode * IsLeafAnimNode() { return this; }
     virtual const BSLeafAnimNode * IsLeafAnimNode() const { return this; }
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+#endif
     float GetAdjustedAmplitude() const;
     float QReferenceAmplitude() const { return fLeafAmplitudeRefr; }
     void SetReferenceAmplitude(float afAmplitude) { fLeafAmplitudeRefr = afAmplitude; }

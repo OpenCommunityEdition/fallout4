@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/base/math/matrix/hktransformf.h"
 #include "havok/common/base/types/hktrait.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
 #include "havok/common/base/memory/router/hkmemoryrouter.h"
@@ -6,10 +7,6 @@
 class hkAabb;
 class hkClass;
 class hkFourTransposedPointsf;
-class hkMatrix3f;
-class hkSimdFloat32;
-class hkTransformf;
-class hkVector4fComparison;
 class hkcdVertex;
 struct hkContainerHeapAllocator;
 struct hkInternalClassMember;
@@ -76,3 +73,5 @@ public:
     static const hkInternalClassMember Members[];
     hkVector4f m_vertices[3];
 };
+
+#include "havok/common/base/math/vector/hkfourtransposedpointsf.inl"

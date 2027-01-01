@@ -7,7 +7,7 @@ class hkpJacobianSchema;
 class hkpVelocityAccumulatorOffset;
 struct hkpConstraintChainMatrixTriple;
 
-class hkpJacobianBallSocketChainSchema {
+class __declspec(align(16)) hkpJacobianBallSocketChainSchema {
 public:
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkpJacobianBallSocketChainSchema);
     void initBallSocketChainSchema(int, hkpVelocityAccumulatorOffset *, float, float);

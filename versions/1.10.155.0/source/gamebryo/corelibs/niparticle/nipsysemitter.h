@@ -26,6 +26,9 @@ public:
     virtual void SaveBinary(NiStream &kStream);
     virtual bool IsEqual(NiObject *pkObject);
     virtual bool Update(float, NiPSysData *, NiPoint3 *, NiPoint3 *, NiColorA *);
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+#endif
     float GetSpeed() const { return m_fSpeed; }
     void SetSpeed(float fSpeed) { m_fSpeed = fSpeed; }
     float GetSpeedVar() const;

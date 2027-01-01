@@ -23,7 +23,7 @@ public:
         MOTOR_PLANE,
         MOTOR_CONE,
     };
-    struct Runtime {
+    struct __declspec(align(16)) Runtime {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Runtime);
         hkpSolverResults m_solverResults[18];
         unsigned char m_initialized[3];

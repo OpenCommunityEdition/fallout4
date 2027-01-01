@@ -6,7 +6,11 @@
 #include <utility>
 
 #undef BS_FILE
+#ifdef BS_ALT_BSTOBJECTARENA   // some objects found this header by another path
+#define BS_FILE "g:\\_F4\\Code\\GameSln\\BSCore/BSTObjectArena.h"
+#else
 #define BS_FILE "g:\\_f4\\code\\gamesln\\bscore\\BSTObjectArena.h"
+#endif
 
 struct BSTObjectArenaScrapAlloc;
 
@@ -48,8 +52,10 @@ private:
             }
             pCurr = new (pMem) Page(ppTail);
             pCurrAddPos = pCurr->cBuffer;
-            if (!pCurrHeadPos)
+            if (!pCurrHeadPos) {
+                BSASSERT(92, pHead == pCurr, "Corruped arena, pCurrHeadPos == null should imply first page added.");
                 pCurrHeadPos = pCurrAddPos;
+            }
         }
 
         void *pReserved = pCurrAddPos;
@@ -61,11 +67,13 @@ private:
     void RemoveHeadPage(bool abFreeMemory) {
         Page *pNewHead = pHead->pNext;
         if (pHead == pCurr) {
+            BSASSERT(109, !pNewHead, "Corrupted arena, pHead == pCurr should mean last page.");
             pCurrAddPos = nullptr;
             pCurrHeadPos = nullptr;
             ppTail = &pHead;
             pCurr = nullptr;
         } else {
+            BSASSERT(118, pNewHead, "Corrupted arena, pHead != Curr should mean more pages.");
             pCurrHeadPos = pNewHead->cBuffer;
         }
 
@@ -209,6 +217,7 @@ public:
         const T *pEnd = PageEndT(pPage);
         while (uiLeft && eResult == BSContainer::Continue) {
             --uiLeft;
+            BSASSERT(411, pPage, "Object count is out of sync.");
             eResult = arFunctor(*pPos);
             ++pPos;
             if (pPos >= pEnd) {
@@ -231,6 +240,7 @@ public:
         const T *pEnd = PageEndT(pPage);
         while (uiLeft && eResult == BSContainer::Continue) {
             --uiLeft;
+            BSASSERT(443, pPage, "Object count is out of sync.");
             eResult = arFunctor(*pPos);
             ++pPos;
             if (pPos >= pEnd) {
@@ -260,6 +270,7 @@ public:
         bool operator!=(const Iterator &aRhs) const { return pCurrPos != aRhs.pCurrPos; }
 
         Iterator &operator++() {
+            BSASSERT(493, pCurrPage, "Invalid iterator increment");
             ++pCurrPos;
             if (pCurrPos >= PageEndT(pCurrPage)) {
                 pCurrPage = pCurrPage->pNext;
@@ -271,7 +282,10 @@ public:
 
         T *operator->() { return pCurrPos; }
         const T *operator->() const { return pCurrPos; }
-        T &operator*() { return *pCurrPos; }
+        T &operator*() {
+            BSASSERT(517, pCurrPos, "Invalid iterator derefernce.");
+            return *pCurrPos;
+        }
         const T &operator*() const { return *pCurrPos; }
 
     private:
@@ -303,7 +317,7 @@ public:
     }
 
     const T &QFront() const {
-        BSASSERT(563, pCurrHeadPos != pCurrAddPos, "pCurrHeadPos != pCurrAddPos");
+        BSASSERT(559, pCurrHeadPos != pCurrAddPos, "pCurrHeadPos != pCurrAddPos");
         return *reinterpret_cast<const T *>(pCurrHeadPos);
     }
 

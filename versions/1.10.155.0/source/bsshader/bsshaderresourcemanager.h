@@ -72,4 +72,7 @@ class BSShaderResourceManager : public IRendererResourceManager {
     virtual float GetShaderTimerDelta();
     virtual void GetFadeNodeSettings(IRendererResourceManager::FadeNodeSettings & aSettings);
     virtual void GetCameraVectors(NiPoint3 & arUp, NiPoint3 & arRight, NiPoint3 & arDir);
+#ifdef BETAVERSION
+    virtual void ConvertNiGeometry(NiAVObject *, bool);
+#endif
 };

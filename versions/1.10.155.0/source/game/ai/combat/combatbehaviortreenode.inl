@@ -69,7 +69,7 @@ void CombatBehaviorTreeNodeCondition<T>::Enter(CombatBehaviorThread *apThread) c
 template <class T>
 void CombatBehaviorTreeNodeUpdateFunction<T>::Update(CombatBehaviorThread *apThread) const {
     const CombatBehaviorTreeNode *pCurrentNode = apThread->QCurrentNode();
-    if (static_cast<bool>(Func) && apThread->QCurrentNode() == pCurrentNode)
+    if (!static_cast<bool>(Func) && pCurrentNode == apThread->QCurrentNode())
         apThread->Ascend();
 }
 
@@ -79,7 +79,7 @@ void CombatBehaviorTreeNodeEvaluateFunction<T>::Update(CombatBehaviorThread *apT
     bool bResult = static_cast<bool>(Func);
     if (!bResult)
         apThread->SetStatus(CombatBehaviorThread::FAILED);
-    if (apThread->QCurrentNode() == pCurrentNode)
+    if (pCurrentNode == apThread->QCurrentNode())
         apThread->Ascend();
 }
 
@@ -87,7 +87,7 @@ template <class T>
 void CombatBehaviorTreeNodeExecuteFunction<T>::Update(CombatBehaviorThread *apThread) const {
     const CombatBehaviorTreeNode *pCurrentNode = apThread->QCurrentNode();
     Func();
-    if (apThread->QCurrentNode() == pCurrentNode)
+    if (pCurrentNode == apThread->QCurrentNode())
         apThread->Ascend();
 }
 
@@ -113,7 +113,7 @@ const BSFixedString &CombatBehaviorTreeValueNode<T>::GetClassType() {
     if (BSstrempty(type)) {
         char pType[MAX_PATH] = "CombatBehaviorTreeValueNode - ";
         strcat_s(pType, MAX_PATH, typeid(T).name());
-        type = pType;
+        type = BSFixedString(pType);
     }
 
     return type;
@@ -164,7 +164,7 @@ void CombatBehaviorTreeCreateContextNode<T>::EnterContext(CombatBehaviorThread *
 
     T *pContext = apContextPtr.template GetObjectA<T>();
     pContext->Enter();
-    if (apThread->QCurrentNode() == pCurrentNode) {
+    if (pCurrentNode == apThread->QCurrentNode()) {
         pContext->Update();
         if (!apThread->QFailed())
             apThread->Descend(0u);

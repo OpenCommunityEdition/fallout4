@@ -7,7 +7,7 @@ class hknpBodyQuality;
 struct hkInternalClassMember;
 namespace hkTrait { template <bool B> struct TraitBool; }
 
-class hknpBodyQuality {
+class __declspec(align(16)) hknpBodyQuality {
 public:
     enum FlagsEnum {
         DROP_MANIFOLD_CACHE = 1,

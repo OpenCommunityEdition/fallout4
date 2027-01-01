@@ -25,7 +25,7 @@ namespace {
 class RobotSelectionCallback : public IMessageBoxCallback {
 public:
     virtual void operator()(char);
-    void BuildBotList(BSScrapArray<BSString > &);
+    void BuildBotList(BSScrapArray<BSString> &);
     BSTArray<NiPointer<Actor> > NearbyRobots;
     BSPointerHandle<TESObjectREFR> FurnitureHandle;
 };

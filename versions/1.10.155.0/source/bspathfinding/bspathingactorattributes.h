@@ -82,6 +82,11 @@ public:
     static const unsigned int uiSetAllowWarpFlagSC;
     static const unsigned int uiStaticPathingFlagSC;
 private:
+#ifdef BETAVERSION
+public:
+    unsigned int uiRequesterID;
+private:
+#endif
     float fRadius;  // 0x0
     float fHeight;  // 0x4
     float fFloatHeight;  // 0x8
@@ -92,9 +97,9 @@ private:
 
 // Whether an actor can go on a triangle with these flags: large creatures, water and ground for those that float are special.
 inline bool TraversalFlagsAreCompatible(unsigned char aucActorTraversalFlags, unsigned char aucNavmeshTraversalFlags) {
-    bool bActorCanSwim = (aucActorTraversalFlags & BSPathingActorAttributes::CAN_SWIM) != 0;
     bool bActorCanTraverseNoLargeCreature = (aucActorTraversalFlags & BSPathingActorAttributes::IS_LARGE) == 0;
     bool bActorCanTraverseFloat = (aucActorTraversalFlags & BSPathingActorAttributes::CAN_FLOAT) != 0;
+    bool bActorCanSwim = (aucActorTraversalFlags & BSPathingActorAttributes::CAN_SWIM) != 0;
     bool bNavmeshIsNoLargeCreature = (aucNavmeshTraversalFlags & 1) != 0;
     bool bNavmeshIsWater = (aucNavmeshTraversalFlags & 4) != 0;
     return (!(aucNavmeshTraversalFlags & 16) || bActorCanTraverseFloat) && (!bNavmeshIsNoLargeCreature || bActorCanTraverseNoLargeCreature) &&

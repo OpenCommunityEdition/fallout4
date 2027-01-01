@@ -36,6 +36,9 @@ public:
     NiParticlesData();
     NiParticlesData(unsigned short usVertices);
     virtual ~NiParticlesData();
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+#endif
     const float *GetRadii() const;
     float *GetRadii();
     const float *GetSizes() const;

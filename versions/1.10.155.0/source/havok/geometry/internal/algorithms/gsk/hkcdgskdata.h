@@ -12,7 +12,7 @@ namespace hkcdGsk {
 
 struct Cache {
     typedef unsigned char VertexId;
-    void setDims(int dimA, int dimB, int userData) { m_dimAb = static_cast<unsigned char>((((dimB << 4) | userData) << 2) | dimA); }
+    void setDims(int dimA, int dimB, int userData) { m_dimAb = static_cast<unsigned char>((((dimA << 4) | userData) << 2) | dimB); }
     int getDimA() const { return m_dimAb >> 6; }
     int getDimB() const { return m_dimAb & 3; }
     unsigned char dimBisNot3_orPenetrating();

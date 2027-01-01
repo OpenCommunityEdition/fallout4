@@ -20,3 +20,5 @@ public:
     bool isOk() const;
     void renormalize();
 };
+
+#include "havok/common/base/math/matrix/hkrotationd.inl"

@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/base/container/string/hkstring.h"
 #include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/physics/physics/dynamics/motion/hknpmotionpropertiesid.h"
@@ -30,7 +31,11 @@ public:
         DEACTIVATION_STRATEGY_ACCURATE,
     };
     struct FreeListArrayOperations {
-        static void setEmpty(hknpMotionProperties &, unsigned int);
+        static void setEmpty(hknpMotionProperties &properties, unsigned int next) {
+            ::new (reinterpret_cast<hkPlacementNewArg *>(&properties)) hknpMotionProperties(hknpMotionPropertiesId::PRESET_DYNAMIC);
+            properties.m_numDeactivationFrequencyPasses = 255;
+            properties.m_isExclusive = next;
+        }
         static unsigned int getNext(const hknpMotionProperties &other) { return other.m_isExclusive; }
         static unsigned int isEmpty(const hknpMotionProperties &other) { return other.m_numDeactivationFrequencyPasses == 255; }
     };
@@ -38,8 +43,13 @@ public:
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hknpMotionProperties);
     static const hkClass &staticClass();
     hknpMotionProperties(hkFinishLoadedObjectFlag);
-    hknpMotionProperties(hknpMotionPropertiesId::Preset);
-    bool operator==(const hknpMotionProperties &) const;
+    hknpMotionProperties(hknpMotionPropertiesId::Preset preset) {
+        m_isExclusive = 0;
+        setPreset(preset, 9.81f, 1.0f);
+    }
+    bool operator==(const hknpMotionProperties &other) const {
+        return hkString::memCmpUint32(&m_isExclusive, &other.m_isExclusive, 16) == 0;
+    }
     void setPreset(hknpMotionPropertiesId::Preset, float, float);
     void setSolverStabilization(SolverStabilizationType, float);
     void setDeactivationParameters(float, float, DeactivationStrategy);

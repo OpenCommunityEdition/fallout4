@@ -68,6 +68,9 @@ public:
         BSL_SHAPE_BOX,
         BSL_SHAPE_CONE,
     };
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+#endif
     virtual void SetLight(NiLight * apLight);
     virtual bool GetIsShadowLight() const { return false; }
     virtual void GetProjection(unsigned int, DirectX::XMFLOAT4X4A &) const;

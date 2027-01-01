@@ -24,6 +24,10 @@ public:
     virtual void GetTechniqueName(unsigned int auiTechniqueID, char * apBuffer, unsigned int auiBufferSize);
     static unsigned int GetTechniqueCount();
     virtual unsigned int GetBonesVertexConstant() const;
+#ifdef BETAVERSION
+    virtual void CreateVertexShader(unsigned int);
+    virtual void CreatePixelShader(unsigned int);
+#endif
     static BSUtilityShader * pInstance;
 protected:
     static const unsigned int TECHNIQUE_COUNT;

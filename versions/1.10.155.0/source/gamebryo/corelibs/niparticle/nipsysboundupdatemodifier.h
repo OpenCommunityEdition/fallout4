@@ -35,6 +35,9 @@ public:
     void SetUpdateSkip(short sUpdateSkip);
     void ResetUpdateSkipBounds();
     virtual void SetSystemPointer(NiParticleSystem *pkTarget);
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+#endif
 protected:
     void UpdateMeshBounds(float, NiMeshPSysData *);
     void UpdateStripBounds(float, BSStripPSysData *, NiPoint3 *);

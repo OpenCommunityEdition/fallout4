@@ -1,4 +1,5 @@
 #pragma once
+#include "bspathfinding/imovementdebugrenderinginterface.h"
 #include "bscore/bstarray.h"
 #include "bspathfinding/movementarbiter.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
@@ -32,7 +33,11 @@ struct MovementHandlerDebugData {
     NiPoint3 MovementRotationOutput;  // 0x20
 };
 
-class MovementHandlerArbiter : public MovementArbiter {
+class MovementHandlerArbiter : public MovementArbiter
+#ifdef BETAVERSION
+    , public IMovementDebugRenderingInterface
+#endif
+{
 public:
     struct StateData {
         MovementHandlerDebugData DebugData;  // 0x0
@@ -61,6 +66,11 @@ public:
     virtual void RemoveAllAgents();
     virtual void SaveGame(BSPathingStreamWrite &) const;
     virtual void LoadGame(BSPathingStreamRead &);
+#ifdef BETAVERSION
+    virtual IMovementDebugRenderingInterface *GetDebugRenderingInterface();
+    virtual void EnableDebugRendering();
+    virtual void DisableDebugRendering();
+#endif
     void SetInDataTracker(IMovementAgentDataTracker<IMovementHandlerAgent, MovementHandlerUpdateDataSmallDelta> & arTracker);
     void SetOutDataTracker(IMovementAgentDataTracker<IMovementHandlerAgent, MovementHandlerOutputDataSmallDelta> & arTracker);
 private:

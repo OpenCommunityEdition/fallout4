@@ -41,4 +41,7 @@ private:
     bool bActorVectorToPathContributing;  // 0x38
     bool bPassedParameterIsGoal;  // 0x39
     bool bNextNodeSpeedNormalized;  // 0x3a
+#ifdef BETAVERSION
+    bool bWarnedForUnableToSync;
+#endif
 };

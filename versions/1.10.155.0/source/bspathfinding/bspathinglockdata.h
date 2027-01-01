@@ -16,6 +16,9 @@ public:
     virtual bool CanTraverse(const BSTSmartPointer<BSPathingDoor, BSTSmartPointerIntrusiveRefCount> &, float &, bool &) const = 0;
     virtual void Write(BSPathingStreamWrite &) const = 0;
     virtual void Read(BSPathingStreamRead &) = 0;
+#ifdef BETAVERSION
+    virtual void PrintActorName(char *, unsigned int) const = 0;
+#endif
 protected:
     BSPathingLockData() {}
 };

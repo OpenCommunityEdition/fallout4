@@ -27,6 +27,12 @@ public:
     BSTriShape * QScreenTriShape() const;
 protected:
     virtual unsigned int GetBonesVertexConstant() const;
+#ifdef BETAVERSION
+public:
+    virtual void CreateVertexShader(unsigned int);
+    virtual void CreatePixelShader(unsigned int);
+protected:
+#endif
 public:
     static BSDFCompositeShader * pInstance;
 protected:

@@ -1,10 +1,15 @@
 #pragma once
+#include "bscore/bsassert.h"
 #include "bscore/bscoretypes.h"
 #include "bsmain/bspointerhandle.h"
 #include "bssystem/bstsmartpointer.h"
 #include "shared/extradata/extradatalist.h"
+#include "shared/formcomponents/bgsequiptype.h"
 #include "shared/misc/bgsinventoryinterface.h"
 #include "shared/misc/bipedanimdef.h"
+
+#undef BS_FILE
+#define BS_FILE "g:\\_f4\\code\\gamesln\\shared\\misc\\BGSInventoryItem.h"
 
 class AlchemyItem;
 class BGSEquipSlot;
@@ -49,9 +54,18 @@ public:
         void MakeDeepCopy(BSTSmartPointer<BGSInventoryItem::Stack, BSTSmartPointerIntrusiveRefCount> & arspOutCopy) const;
         bool operator==(const BGSInventoryItem::Stack & arCompStack) const;
         bool IsUIEqual(const BGSInventoryItem::Stack & arCompStack) const;
-        const ExtraDataList &QExtra() const { return *spExtra; }
-        ExtraDataList &QExtra() { return *spExtra; }
-        void SetExtra(ExtraDataList *apExtra) { spExtra = apExtra; }
+        const ExtraDataList &QExtra() const {
+            BSASSERT(86, spExtra, "Null ExtraDataList ptr in Stack.");
+            return *spExtra;
+        }
+        ExtraDataList &QExtra() {
+            BSASSERT(85, spExtra, "Null ExtraDataList ptr in Stack.");
+            return *spExtra;
+        }
+        void SetExtra(ExtraDataList *apExtra) {
+            BSASSERT(87, apExtra, "Setting nullptr ExtraDataList ptr in Stack.");
+            spExtra = apExtra;
+        }
         unsigned int QCount() const { return uiCount; }
         void SetCount(unsigned int auiCount) { uiCount = auiCount; }
         const BGSInventoryItem::Stack *QNext() const { return spNextStack.GetPtr(); }
@@ -76,6 +90,7 @@ public:
     protected:
         BGSInventoryItem::Stack & operator=(const BGSInventoryItem::Stack & arSourceStack);
         void InsertStack(BGSInventoryItem::Stack *apNewStack) {
+            BSASSERT(135, apNewStack && !apNewStack->spNextStack, "InsertStack called with invalid stack.");
             if (apNewStack) {
                 apNewStack->spNextStack = spNextStack;
                 spNextStack = apNewStack;
@@ -210,7 +225,19 @@ public:
     public:
         GetEquippedStackFunctor(TESBoundObject *apObject, const BGSEquipSlot *apEquipSlot)
             : pFoundStack(0), usFoundStackID(0), pObject(apObject), pEquipSlot(apEquipSlot) {}
-        BSContainer::ForEachResult operator()(const BGSInventoryItem::Stack & arStack);
+        BSContainer::ForEachResult operator()(const BGSInventoryItem::Stack &arStack) {
+            if (arStack.IsEquipped()) {
+                unsigned int slotIndex = pEquipSlot ? BGSEquipType::GetEquipSlotIndex(
+                    BGSObjectInstance(pObject, arStack.QExtra().GetInstanceData()), pEquipSlot) : 0;
+                if (arStack.IsEquipped(slotIndex))
+                    pFoundStack = &arStack;
+                else
+                    ++usFoundStackID;
+            } else {
+                ++usFoundStackID;
+            }
+            return pFoundStack ? BSContainer::Stop : BSContainer::Continue;
+        }
         const BGSInventoryItem::Stack *QFoundStack() const { return pFoundStack; }
         unsigned int QStackID() const { return usFoundStackID; }
     private:
@@ -278,7 +305,7 @@ public:
     unsigned int GetStealValue(TESForm * apOwner, unsigned int auiStackID, int aiAmountToTake, bool abDefaultStolen) const;
     void Poison(AlchemyItem * apPoison, unsigned int auiUses);
     void Enchant(EnchantmentItem * apEnch);
-    bool IsEmpty() const { return !spStackData->QNext() && spStackData->QCount() == 0; }
+    bool IsEmpty() const { return !spStackData->QNext() && QTopStack().QCount() == 0; }
     bool RemoveStack(BGSInventoryItem::Stack * apStackToRemove);
     unsigned int RemoveFromStack(unsigned int auiStackID, unsigned int auiNumberToRemove, bool abManualMerge, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahListOwner);
     bool HasMultipleStacks() const { return spStackData->QNext() != 0; }
@@ -288,7 +315,7 @@ public:
     template <class Functor>
     BSContainer::ForEachResult ForEachStack(Functor &arFunctor) const {
         BSContainer::ForEachResult eresult = BSContainer::Continue;
-        for (Stack *pstack = spStackData.GetPtr(); pstack && eresult == BSContainer::Continue; pstack = pstack->spNextStack.GetPtr())
+        for (Stack *pstack = spStackData.GetPtr(); eresult == BSContainer::Continue && pstack; pstack = pstack->spNextStack.GetPtr())
             eresult = arFunctor(*pstack);
         return eresult;
     }
@@ -296,7 +323,7 @@ public:
     template <class Functor>
     BSContainer::ForEachResult ForEachStack(const Functor &arFunctor) const {
         BSContainer::ForEachResult eresult = BSContainer::Continue;
-        for (Stack *pstack = spStackData.GetPtr(); pstack && eresult == BSContainer::Continue; pstack = pstack->spNextStack.GetPtr())
+        for (Stack *pstack = spStackData.GetPtr(); eresult == BSContainer::Continue && pstack; pstack = pstack->spNextStack.GetPtr())
             eresult = arFunctor(*pstack);
         return eresult;
     }
@@ -304,7 +331,7 @@ public:
     template <class Functor>
     BSContainer::ForEachResult ForEachExtraList(Functor &arFunctor) const {
         BSContainer::ForEachResult eresult = BSContainer::Continue;
-        for (Stack *pstack = spStackData.GetPtr(); pstack && eresult == BSContainer::Continue; pstack = pstack->spNextStack.GetPtr())
+        for (Stack *pstack = spStackData.GetPtr(); eresult == BSContainer::Continue && pstack; pstack = pstack->spNextStack.GetPtr())
             eresult = arFunctor(pstack->QExtra());
         return eresult;
     }
@@ -312,7 +339,7 @@ public:
     template <class Functor>
     BSContainer::ForEachResult ForEachExtraList(const Functor &arFunctor) const {
         BSContainer::ForEachResult eresult = BSContainer::Continue;
-        for (Stack *pstack = spStackData.GetPtr(); pstack && eresult == BSContainer::Continue; pstack = pstack->spNextStack.GetPtr())
+        for (Stack *pstack = spStackData.GetPtr(); eresult == BSContainer::Continue && pstack; pstack = pstack->spNextStack.GetPtr())
             eresult = arFunctor(pstack->QExtra());
         return eresult;
     }

@@ -32,6 +32,9 @@ public:
     NiPSysSpawnModifier *GetSpawnModifier() const;
     void SetSpawnModifier(NiPSysSpawnModifier *);
     virtual void ProcessClone(NiCloningProcess &kCloning);
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+#endif
     static const NiRTTI ms_RTTI;
 protected:
     bool m_bSpawnOnDeath;

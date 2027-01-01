@@ -26,7 +26,7 @@ public:
     CombatBehaviorTreeNode();
 
     const char *GetDisplayName() const;
-    void SetName(const char *apName) { Name = apName; }
+    void SetName(const char *apName) { Name = BSFixedString(apName); }
     const BSFixedString &QID() const { return Name; }
 
     void AddChild(CombatBehaviorTreeNode *apChild);

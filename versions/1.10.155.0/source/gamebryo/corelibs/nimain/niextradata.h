@@ -31,6 +31,9 @@ public:
     NiExtraData(const BSFixedString &kName);
     NiExtraData();
     virtual ~NiExtraData();
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+#endif
     const BSFixedString &GetName() const;
     void SetName(const BSFixedString &kName);
     void ClearName();

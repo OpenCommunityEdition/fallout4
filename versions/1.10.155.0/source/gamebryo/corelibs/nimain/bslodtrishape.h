@@ -24,6 +24,9 @@ public:
     unsigned int GetPrimitiveCount() const;
     unsigned int GetStartIndex(unsigned int aLodLevel) const;
     virtual unsigned int GetRenderableTris(unsigned int auiLODMode);
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+#endif
     bool GetRenderable(unsigned int auiLODMode, unsigned int auiFadeLOD, bool abMeshLODFade);
     unsigned int GetNumPrimitivesAtLodMode(unsigned int auiLODMode) const;
     unsigned int QNumPrimitivesAtLevel(unsigned int auiLevel) const;

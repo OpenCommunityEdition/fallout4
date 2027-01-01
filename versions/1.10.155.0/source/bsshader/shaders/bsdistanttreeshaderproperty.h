@@ -25,6 +25,9 @@ public:
     virtual BSRenderPass * GetRenderDepthPass(BSGeometry * apGeom);
     virtual int ForEachTexture(BSShaderProperty::ForEachVisitor & arVisitor);
     virtual NiTexture * GetBaseTexture() const { return spTexture[0]; }
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+#endif
     NiTexture * GetTexture(unsigned int auiIndex) const { return spTexture[auiIndex]; }
     void SetTexture(unsigned int, NiTexture *);
     void LoadTexture(unsigned int, const char *);

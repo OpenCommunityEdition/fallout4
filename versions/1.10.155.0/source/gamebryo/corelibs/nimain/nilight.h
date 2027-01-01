@@ -45,6 +45,9 @@ public:
     void *GetRendererData() const;
     void SetRendererData(void *);
     virtual NiLight *IsLight();
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+#endif
     static const NiRTTI ms_RTTI;
 protected:
     NiColor m_kAmb;

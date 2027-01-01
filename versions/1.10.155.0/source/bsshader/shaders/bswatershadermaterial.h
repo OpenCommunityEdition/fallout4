@@ -24,6 +24,11 @@ public:
     NiTexture * QNormalTexture03() const;
 private:
     virtual bool DoIsCopy(const BSShaderMaterial * apMaterial) const;
+#ifdef BETAVERSION
+public:
+    virtual void Print() const;
+private:
+#endif
 public:
     static BSWaterShaderMaterial * pWaterDefault;
     NiPointer<NiTexture> spStaticReflectionMap;  // 0x38

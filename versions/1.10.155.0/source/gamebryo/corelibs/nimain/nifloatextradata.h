@@ -23,6 +23,9 @@ protected:
 public:
     NiFloatExtraData(const float);
     virtual ~NiFloatExtraData();
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+#endif
     void SetValue(const float fValue);
     float GetValue() const { return m_fValue; }
     static const NiRTTI ms_RTTI;

@@ -39,6 +39,11 @@ private:
     BSTriShape * CombineSameFormat(const BSMeshCombiner::DescEntry & Entry);
     BSTriShape * CombineSameFormatGPU(const BSMeshCombiner::DescEntry & Entry);
     static bool MaterialsCompatible(const BSTriShape * apShape0, const BSTriShape * apShape1);
+#ifdef BETAVERSION
+public:
+    static bool bSingleMaterial;
+private:
+#endif
     BSTArray<BSMeshCombiner::DescEntry, BSTArrayHeapAllocator> entries;  // 0x0
     BSTArray<NiPointer<BSTriShape>, BSTArrayHeapAllocator> markers;  // 0x18
     bool bGenerateExtra;  // 0x30

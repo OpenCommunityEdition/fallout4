@@ -30,11 +30,11 @@ struct BSTSetTraits {
     typedef BSTScatterTable<T, T, BSTSetKeyValuePolicy, HashPolicy, Allocator, 8> MapType;
 };
 
-template <class Traits>
-class BSTSetBase : public Traits, protected Traits::MapType {
+template <class SetTraits>
+class BSTSetBase : public SetTraits, protected SetTraits::MapType {
 public:
-    typedef typename Traits::MapType BaseType;
-    typedef typename Traits::ElemType ElemType;
+    typedef typename SetTraits::MapType BaseType;
+    typedef typename SetTraits::ElemType ElemType;
 
     BSTSetBase() {}
     BSTSetBase(unsigned int auiSize) : BaseType(auiSize) {}

@@ -31,6 +31,11 @@ protected:
     NiExtraDataController();
     NiExtraDataController(const BSFixedString &kExtraDataName);
     virtual bool InterpTargetIsCorrectType(NiObjectNET *pkTarget) const;
+#ifdef BETAVERSION
+public:
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+protected:
+#endif
 private:
     void GetExtraDataPointerFromName();
     void SetExtraDataName(const BSFixedString &kName) { m_kExtraDataName = kName; }

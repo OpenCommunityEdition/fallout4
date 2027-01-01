@@ -13,7 +13,7 @@ class hkpVelocityAccumulator;
 struct hkpSolverInfo;
 struct hkpViolatedConstraintArray;
 
-class hkpConstraintQueryStepInfo {
+class __declspec(align(16)) hkpConstraintQueryStepInfo {
 public:
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkpConstraintQueryStepInfo);
     hkPadSpu<float> m_subStepDeltaTime;

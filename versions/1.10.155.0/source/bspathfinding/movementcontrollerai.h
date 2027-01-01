@@ -4,10 +4,10 @@
 #include "bscore/bstsmallarray.h"
 #include "bscore/bsttuple.h"
 #include "bspathfinding/imovementregisteragent.h"
+#include "bssystem/bsfixedstring.h"
 #include "bssystem/bstpointerandflags.h"
 #include "bssystem/bstsmartpointer.h"
 
-class BSFixedString;
 class IMovementControllerDataTracker;
 class MovementAgent;
 class MovementArbiter;
@@ -79,6 +79,9 @@ public:
     virtual void Init();
     virtual void UpdateSmallDelta(float afDeltaTime, MovementHandlerOutputDataSmallDelta & arRetData, MovementTweenerOutputData & arOutTweenerData);
     virtual void UpdateLargeDelta(float afTime, MovementHandlerOutputDataLargeDelta & aRetData);
+#ifdef BETAVERSION
+    virtual void SetDebugRendering(bool);
+#endif
 private:
     virtual void PreUpdateSmallDelta();
     virtual void PostUpdateSmallDelta();

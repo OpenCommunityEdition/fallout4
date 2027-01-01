@@ -39,6 +39,9 @@ public:
     virtual BSDynamicTriShape *IsDynamicTriShape() { return this; }
     virtual BSGeometrySegmentData *GetSegmentData() const { return spSegments; }
     virtual void SetSegmentData(BSGeometrySegmentData *apNewSegments) { spSegments = apNewSegments; }
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+#endif
     unsigned int QFrameCount() const { return uiFrameCount; }
     void SetFrameCount(unsigned int auiFrameCount) { uiFrameCount = auiFrameCount; }
     BSGraphics::DynamicTriShapeData &QDynamicData() { return DynamicData; }

@@ -24,6 +24,9 @@ protected:
 public:
     NiFloatsExtraData(const unsigned int uiSize, const float *pfValue);
     virtual ~NiFloatsExtraData();
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+#endif
     void SetArray(const unsigned int uiSize, const float *pfValue);
     void GetArray(unsigned int &, float *&) const;
     bool SetValue(const unsigned int uiIndex, float fValue);

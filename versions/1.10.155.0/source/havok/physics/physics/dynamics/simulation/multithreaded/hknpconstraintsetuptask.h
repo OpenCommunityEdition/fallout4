@@ -8,7 +8,7 @@ class hknpSimulationContext;
 class hknpSolverData;
 namespace hknpConstraintAtomSolverSetup { struct ConstraintGroups; struct ConstraintStates; }
 
-class hknpPrepareConstraintsTask : public hkTask {
+class __declspec(align(16)) hknpPrepareConstraintsTask : public hkTask {
 public:
     HK_DECLARE_CLASS_ALLOCATOR(hknpPrepareConstraintsTask);
     hknpPrepareConstraintsTask(hknpSimulationContext &, hknpConstraintAtomSolverSetup::ConstraintStates *, hknpConstraintAtomSolverSetup::ConstraintGroups *);

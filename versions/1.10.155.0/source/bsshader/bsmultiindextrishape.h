@@ -24,6 +24,9 @@ public:
     void RemoveAdditionalTriList();
     void CloneAdditionalShaderProperty(BSShaderProperty * apSourceProperty);
     virtual BSMultiIndexTriShape * IsMultiIndexTriShape();
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+#endif
     BSGraphics::IndexBuffer * GetAddIB() const { return pAltIndexBuffer; }
     int GetAddPrimitiveCount() const { return uiAltPrimCount; }
     const NiPointer<BSShaderProperty> & QAdditionalShaderProperty() const { return spAdditionalShaderProperty; }

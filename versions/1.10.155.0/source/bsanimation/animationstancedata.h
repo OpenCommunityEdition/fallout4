@@ -48,6 +48,12 @@ public:
     virtual void GenerateFireLocationDataArray(unsigned int, const NiAVObject *, const NiPoint3 &, BSTArray<BSTTuple<unsigned int, AnimationStanceFireLocationData<NiPoint3> >, BSTArrayHeapAllocator> &) = 0;
     virtual const BSFixedString & GetType() const = 0;
     virtual bool LoadBinary(NiBinaryStream &) = 0;
+#ifdef BETAVERSION
+    virtual bool VerifyData() const = 0;
+    virtual void SaveBinary(NiBinaryStream &) const = 0;
+    virtual void SetModifyTime(const _FILETIME &) = 0;
+    virtual const _FILETIME &GetModifyTime() const = 0;
+#endif
     IAnimationStanceData();
 };
 
@@ -63,10 +69,19 @@ public:
     virtual void GenerateFireLocationDataArray(unsigned int auiFireLocationKey, const NiAVObject * apSkeleton, const NiPoint3 & arFireLocationOffset, BSTArray<BSTTuple<unsigned int, AnimationStanceFireLocationData<NiPoint3> >, BSTArrayHeapAllocator> & arFireLocationArray);
     virtual const BSFixedString & GetType() const;
     virtual bool LoadBinary(NiBinaryStream & arStream);
+#ifdef BETAVERSION
+    virtual void SaveBinary(NiBinaryStream &) const;
+    virtual bool VerifyData() const;
+    virtual void SetModifyTime(const _FILETIME &arTime);
+    virtual const _FILETIME &GetModifyTime() const;
+#endif
     static const BSFixedString & GetClassType();
 private:
     BSTArray<BSTTuple<unsigned int, AnimationStanceNodeLocationData<T> >, BSTArrayHeapAllocator> NodeLocationDataArray;
     BSTArray<BSTTuple<unsigned int, AnimationStanceFireLocationData<T> >, BSTArrayHeapAllocator> FireLocationDataArray;
+#ifdef BETAVERSION
+    _FILETIME ModifyTime;
+#endif
 };
 
 template <class T>

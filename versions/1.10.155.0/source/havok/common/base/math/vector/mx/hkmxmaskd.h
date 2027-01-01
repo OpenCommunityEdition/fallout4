@@ -2,7 +2,6 @@
 #include "havok/common/base/math/types/mx/hkmxmathtypes.h"
 #include "havok/common/base/memory/router/hkmemoryrouter.h"
 
-class hkVector4dComparison;
 template <int N> class hkMxMaskd;
 
 template <int N>
@@ -15,3 +14,5 @@ public:
     void horizontalAnd4(hkVector4dComparison &) const;
     hkMxMaskdStorage<N> m_comp;
 };
+
+#include "havok/common/base/math/vector/mx/hkmxmaskd.inl"

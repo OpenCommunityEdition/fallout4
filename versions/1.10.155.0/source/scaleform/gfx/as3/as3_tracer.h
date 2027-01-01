@@ -1,4 +1,5 @@
 #pragma once
+#include "scaleform/gfx/as3/as3_vm.h"
 #include "scaleform/gfx/as3/abc/as3_abc.h"
 #include "scaleform/gfx/as3/as3_flashui.h"
 #include "scaleform/gfx/as3/as3_object.h"
@@ -76,7 +77,7 @@ public:
     Scaleform::GFx::AS3::TR::State & GetState() const { return *State; }
     Scaleform::GFx::AS3::TR::State * GetStatePtr() const { return State; }
 private:
-    void SetInitialized(bool);
+    void SetInitialized(bool value) { IsInitialized = value; }
     Scaleform::GFx::AS3::TR::Block * GetThis();
     unsigned long IsInitialized : 1;  // 0x10
     unsigned long Type;  // 0x14
@@ -98,32 +99,39 @@ public:
     Scaleform::ArrayDH<Scaleform::GFx::AS3::Value, 2, Scaleform::ArrayDefaultPolicy> & GetOpStack() { return OpStack; }
     const Scaleform::ArrayDH<Scaleform::GFx::AS3::Value, 2, Scaleform::ArrayDefaultPolicy> & GetOpStack() const;
     Scaleform::ArrayDH<Scaleform::GFx::AS3::Value, 2, Scaleform::ArrayDefaultPolicy> & GetScopeStack() { return ScopeStack; }
-    const Scaleform::ArrayDH<Scaleform::GFx::AS3::Value, 2, Scaleform::ArrayDefaultPolicy> & GetScopeStack() const;
+    const Scaleform::ArrayDH<Scaleform::GFx::AS3::Value, 2, Scaleform::ArrayDefaultPolicy> & GetScopeStack() const { return ScopeStack; }
     const Scaleform::ArrayDH<Scaleform::GFx::AS3::Value, 2, Scaleform::ArrayDefaultPolicy> & GetValueArray(Scaleform::GFx::AS3::TR::MergeSet) const;
     Scaleform::ArrayDH<Scaleform::GFx::AS3::Value, 2, Scaleform::ArrayDefaultPolicy> & GetValueArray(Scaleform::GFx::AS3::TR::MergeSet);
-    const Scaleform::GFx::AS3::Value & GetOpValue(unsigned __int64) const;
-    Scaleform::GFx::AS3::Value & BackOpValue();
+    const Scaleform::GFx::AS3::Value & GetOpValue(unsigned __int64 ind) const { return OpStack[ind]; }
+    Scaleform::GFx::AS3::Value & BackOpValue() { return OpStack.Back(); }
     const Scaleform::GFx::AS3::Value & BackOpValue() const;
     Scaleform::GFx::AS3::Value & BackOp2ndValue() { return OpStack.GetDataPtr()[OpStack.GetSize() - 2]; }
     const Scaleform::GFx::AS3::Value & BackOp2ndValue() const;
     void SetBackOpValue(const Scaleform::GFx::AS3::Value &);
     void SetBackOp2ndValue(const Scaleform::GFx::AS3::Value &);
-    void SetBackOpValueUnsafe(const Scaleform::GFx::AS3::Value &);
+    void SetBackOpValueUnsafe(const Scaleform::GFx::AS3::Value & v) { OpStack.Back().AssignUnsafe(v); }
     void SetBackOp2ndValueUnsafe(const Scaleform::GFx::AS3::Value &);
     Scaleform::GFx::AS3::Value PopOpValue() { return OpStack.Pop(); }
-    void PopOp(unsigned __int64);
-    void PushOp(Scaleform::GFx::AS3::ClassTraits::Traits &, Scaleform::GFx::AS3::Value::TraceNullType);
+    void PopOp(unsigned __int64 num) { OpStack.Resize(OpStack.GetSize() - num); }
+    void PushOp(Scaleform::GFx::AS3::ClassTraits::Traits & tr, Scaleform::GFx::AS3::Value::TraceNullType type) {
+        OpStack.PushBack(Value(tr, type));
+    }
+
     void PushOp(Scaleform::GFx::AS3::InstanceTraits::Traits &, Scaleform::GFx::AS3::Value::TraceNullType);
-    void PushOp(const Scaleform::GFx::AS3::Value &);
+    void PushOp(const Scaleform::GFx::AS3::Value & v) { OpStack.PushBack(v); }
     void ConvertOpTo(Scaleform::GFx::AS3::InstanceTraits::Traits &, Scaleform::GFx::AS3::Value::TraceNullType);
     void SwapOp();
-    const Scaleform::GFx::AS3::Value & GetScopeValue(unsigned __int64);
-    void PopScope(unsigned __int64);
-    void PushScope(const Scaleform::GFx::AS3::Value &);
+    const Scaleform::GFx::AS3::Value & GetScopeValue(unsigned __int64 ind) { return ScopeStack[ind]; }
+    void PopScope(unsigned __int64 num) { ScopeStack.Resize(ScopeStack.GetSize() - num); }
+    void PushScope(const Scaleform::GFx::AS3::Value & v) { ScopeStack.PushBack(v); }
     bool RegisterIsAlive(Scaleform::GFx::AS3::AbsoluteIndex) const;
-    void SetRegister(Scaleform::GFx::AS3::AbsoluteIndex, const Scaleform::GFx::AS3::Value &);
-    const Scaleform::GFx::AS3::Value & GetRegister(Scaleform::GFx::AS3::AbsoluteIndex) const;
-    Scaleform::GFx::AS3::Value & GetRegister(Scaleform::GFx::AS3::AbsoluteIndex);
+    void SetRegister(Scaleform::GFx::AS3::AbsoluteIndex reg, const Scaleform::GFx::AS3::Value & v) {
+        Registers[reg.Get()].Assign(v);
+        RegistersAlive.Set(unsigned(reg.Get()));
+    }
+
+    const Scaleform::GFx::AS3::Value & GetRegister(Scaleform::GFx::AS3::AbsoluteIndex reg) const { return Registers[reg.Get()]; }
+    Scaleform::GFx::AS3::Value & GetRegister(Scaleform::GFx::AS3::AbsoluteIndex reg) { return Registers[reg.Get()]; }
     void ConvertRegisterTo(Scaleform::GFx::AS3::AbsoluteIndex, Scaleform::GFx::AS3::InstanceTraits::Traits &, Scaleform::GFx::AS3::Value::TraceNullType);
     const Scaleform::GFx::AS3::Value & GetThis() const;
     Scaleform::GFx::AS3::Tracer & GetTracer() const { return *pTracer; }
@@ -180,7 +188,8 @@ public:
     void exec_getabsobject(Scaleform::GFx::AS3::Abc::Code::OpCode, Scaleform::GFx::AS3::InstanceTraits::Traits &);
     void exec_getlocal(unsigned long);
     void exec_setlocal(unsigned long);
-    void exec_getglobalscope(bool);
+    void exec_getglobalscope(bool initial);
+
     void exec_getscopeobject(unsigned long);
     void exec_deleteproperty(unsigned long);
     void exec_getslot(unsigned long, bool);
@@ -256,7 +265,8 @@ private:
     Scaleform::GFx::AS3::InstanceTraits::Traits & GetNullType() const;
     Scaleform::GFx::AS3::InstanceTraits::Traits & GetVoidType() const;
     Scaleform::GFx::AS3::InstanceTraits::Traits & GetFunctType(const Scaleform::GFx::AS3::Value &) const;
-    Scaleform::GFx::AS3::Value::TraceNullType CanBeNull(const Scaleform::GFx::AS3::InstanceTraits::Traits &) const;
+    Scaleform::GFx::AS3::Value::TraceNullType CanBeNull(const Scaleform::GFx::AS3::InstanceTraits::Traits & tr) const;
+
     Scaleform::GFx::AS3::Value::TraceNullType CanBeNull(const Scaleform::GFx::AS3::Value &) const;
     Scaleform::GFx::AS3::CheckResult GetPropertyType(const Scaleform::GFx::AS3::Traits &, const Scaleform::GFx::AS3::SlotInfo &, Scaleform::GFx::AS3::Value &) const;
     Scaleform::GFx::AS3::VMAbcFile & GetFile() const;
@@ -265,6 +275,7 @@ private:
     void PushNewOpCodeArgNumber0(double) const;
     const Scaleform::GFx::AS3::Traits * GetValueTraits(const Scaleform::GFx::AS3::Value &) const;
     const Scaleform::ArrayDH<Scaleform::GFx::AS3::Value, 2, Scaleform::ArrayDefaultPolicy> & GetSavedScope() const;
+
     void FindProp(Scaleform::GFx::AS3::PropRef &, const Scaleform::GFx::AS3::Multiname &, Scaleform::GFx::AS3::TR::State::ScopeType &, unsigned __int64 &);
     void RefineOpCodeStack1(Scaleform::GFx::AS3::Abc::Code::OpCode, Scaleform::GFx::AS3::InstanceTraits::Traits &, Scaleform::GFx::AS3::Abc::Code::OpCode);
     void RefineOpCodeStack2(Scaleform::GFx::AS3::Abc::Code::OpCode, Scaleform::GFx::AS3::InstanceTraits::Traits &, Scaleform::GFx::AS3::Abc::Code::OpCode);
@@ -282,16 +293,21 @@ private:
 class StackReader {
 public:
     typedef Scaleform::GFx::AS3::TR::StackReader SelfType;
-    StackReader(Scaleform::GFx::AS3::VM &, Scaleform::GFx::AS3::TR::State &);
+    StackReader(Scaleform::GFx::AS3::VM & vm, Scaleform::GFx::AS3::TR::State & st) : VMRef(vm), StateRef(st), Num(0) { }
 protected:
     void HaveRead(int value) { Num += value; }
-    int GetRead() const;
+    int GetRead() const { return Num; }
 public:
-    Scaleform::GFx::AS3::VM & GetVM() const;
-    Scaleform::GFx::AS3::TR::State & GetState() const;
+    Scaleform::GFx::AS3::VM & GetVM() const { return VMRef; }
+    Scaleform::GFx::AS3::TR::State & GetState() const { return StateRef; }
 protected:
-    Scaleform::ArrayDH<Scaleform::GFx::AS3::Value, 2, Scaleform::ArrayDefaultPolicy> & GetOpStack() const;
-    Scaleform::GFx::AS3::Value PopOpValue();
+    Scaleform::ArrayDH<Scaleform::GFx::AS3::Value, 2, Scaleform::ArrayDefaultPolicy> & GetOpStack() const { return StateRef.GetOpStack(); }
+    Scaleform::GFx::AS3::Value PopOpValue() {
+        Value v = GetOpStack().Pop();
+        HaveRead(1);
+        return v;
+    }
+
     void CheckObject(const Scaleform::GFx::AS3::Value &) const;
     int Read(Scaleform::GFx::AS3::Multiname &) const;
 private:
@@ -303,9 +319,9 @@ private:
 
 class MnReader {
 public:
-    MnReader(Scaleform::GFx::AS3::VMAbcFile &);
+    MnReader(Scaleform::GFx::AS3::VMAbcFile & file) : File(file) { }
     Scaleform::GFx::AS3::VMAbcFile & GetFile() const { return File; }
-    const Scaleform::GFx::AS3::Abc::Multiname & GetMultiname(unsigned __int64) const;
+    const Scaleform::GFx::AS3::Abc::Multiname & GetMultiname(unsigned __int64 ind) const { return File.GetConstPool().GetMultiname(ind); }
 private:
     Scaleform::GFx::AS3::TR::MnReader & operator=(const Scaleform::GFx::AS3::TR::MnReader &);
     Scaleform::GFx::AS3::VMAbcFile & File;  // 0x0
@@ -314,7 +330,7 @@ private:
 struct ReadArgs : public Scaleform::GFx::AS3::TR::StackReader {
     typedef Scaleform::GFx::AS3::TR::ReadArgs SelfType;
     ReadArgs(Scaleform::GFx::AS3::VM &, Scaleform::GFx::AS3::TR::State &, unsigned long);
-    const Scaleform::GFx::AS3::Value * GetCallArgs() const;
+    const Scaleform::GFx::AS3::Value * GetCallArgs() const { return ArgNum > CallArgs.GetSize() ? FixedArr : CallArgs.GetDataPtr(); }
     unsigned int GetCallArgsNum() const { return ArgNum; }
 private:
     Scaleform::GFx::AS3::TR::ReadArgs & operator=(const Scaleform::GFx::AS3::TR::ReadArgs &);
@@ -325,7 +341,9 @@ private:
 
 struct ReadArgsObject : public Scaleform::GFx::AS3::TR::ReadArgs {
     typedef Scaleform::GFx::AS3::TR::ReadArgsObject SelfType;
-    ReadArgsObject(Scaleform::GFx::AS3::VM &, Scaleform::GFx::AS3::TR::State &, unsigned long);
+    ReadArgsObject(Scaleform::GFx::AS3::VM & vm, Scaleform::GFx::AS3::TR::State & st, unsigned long argc) : ReadArgs(vm, st, argc), ArgObject(PopOpValue()) {
+    }
+
 private:
     Scaleform::GFx::AS3::TR::ReadArgsObject & operator=(const Scaleform::GFx::AS3::TR::ReadArgsObject &);
 public:
@@ -334,13 +352,18 @@ public:
 
 struct ReadArgsObjectValue : public Scaleform::GFx::AS3::TR::ReadArgsObject {
     typedef Scaleform::GFx::AS3::TR::ReadArgsObjectValue SelfType;
-    ReadArgsObjectValue(Scaleform::GFx::AS3::VM &, Scaleform::GFx::AS3::TR::State &, unsigned long);
+    ReadArgsObjectValue(Scaleform::GFx::AS3::VM & vm, Scaleform::GFx::AS3::TR::State & st, unsigned long argc) : ReadArgsObject(vm, st, argc), value(PopOpValue()) {
+    }
+
     const Scaleform::GFx::AS3::Value value;  // 0x160
 };
 
 struct ReadArgsMn : public Scaleform::GFx::AS3::TR::ReadArgs, public Scaleform::GFx::AS3::TR::MnReader {
     typedef Scaleform::GFx::AS3::TR::ReadArgsMn SelfType;
-    ReadArgsMn(Scaleform::GFx::AS3::VMAbcFile &, Scaleform::GFx::AS3::TR::State &, unsigned long, unsigned long);
+    ReadArgsMn(Scaleform::GFx::AS3::VMAbcFile & file, Scaleform::GFx::AS3::TR::State & st, unsigned long argc, unsigned long ind) : ReadArgs(file.GetVM(), st, argc), MnReader(file), ArgMN(file, GetMultiname(ind)) {
+        HaveRead(Read(ArgMN));
+    }
+
 private:
     Scaleform::GFx::AS3::TR::ReadArgsMn & operator=(const Scaleform::GFx::AS3::TR::ReadArgsMn &);
 public:
@@ -349,7 +372,9 @@ public:
 
 struct ReadArgsMnObject : public Scaleform::GFx::AS3::TR::ReadArgsMn {
     typedef Scaleform::GFx::AS3::TR::ReadArgsMnObject SelfType;
-    ReadArgsMnObject(Scaleform::GFx::AS3::VMAbcFile &, Scaleform::GFx::AS3::TR::State &, unsigned long, unsigned long);
+    ReadArgsMnObject(Scaleform::GFx::AS3::VMAbcFile & file, Scaleform::GFx::AS3::TR::State & st, unsigned long argc, unsigned long ind) : ReadArgsMn(file, st, argc, ind), ArgObject(PopOpValue()) {
+    }
+
 private:
     Scaleform::GFx::AS3::TR::ReadArgsMnObject & operator=(const Scaleform::GFx::AS3::TR::ReadArgsMnObject &);
 public:
@@ -358,7 +383,10 @@ public:
 
 struct ReadMn : public Scaleform::GFx::AS3::TR::StackReader, public Scaleform::GFx::AS3::TR::MnReader {
     typedef Scaleform::GFx::AS3::TR::ReadMn SelfType;
-    ReadMn(Scaleform::GFx::AS3::VMAbcFile &, Scaleform::GFx::AS3::TR::State &, unsigned long);
+    ReadMn(Scaleform::GFx::AS3::VMAbcFile & file, Scaleform::GFx::AS3::TR::State & st, unsigned long ind) : StackReader(file.GetVM(), st), MnReader(file), ArgMN(file, GetMultiname(ind)) {
+        HaveRead(Read(ArgMN));
+    }
+
 private:
     Scaleform::GFx::AS3::TR::ReadMn & operator=(const Scaleform::GFx::AS3::TR::ReadMn &);
 public:
@@ -367,7 +395,9 @@ public:
 
 struct ReadMnCt : public Scaleform::GFx::AS3::TR::StackReader, public Scaleform::GFx::AS3::TR::MnReader {
     typedef Scaleform::GFx::AS3::TR::ReadMnCt SelfType;
-    ReadMnCt(Scaleform::GFx::AS3::VMAbcFile &, Scaleform::GFx::AS3::TR::State &, unsigned long);
+    ReadMnCt(Scaleform::GFx::AS3::VMAbcFile & file, Scaleform::GFx::AS3::TR::State & st, unsigned long ind) : StackReader(file.GetVM(), st), MnReader(file), ArgMN(GetMultiname(ind)) {
+    }
+
 private:
     Scaleform::GFx::AS3::TR::ReadMnCt & operator=(const Scaleform::GFx::AS3::TR::ReadMnCt &);
 public:
@@ -376,7 +406,7 @@ public:
 
 struct ReadValue : public Scaleform::GFx::AS3::TR::StackReader {
     typedef Scaleform::GFx::AS3::TR::ReadValue SelfType;
-    ReadValue(Scaleform::GFx::AS3::VM &, Scaleform::GFx::AS3::TR::State &);
+    ReadValue(Scaleform::GFx::AS3::VM & vm, Scaleform::GFx::AS3::TR::State & st) : StackReader(vm, st), ArgValue(PopOpValue()) { }
 private:
     Scaleform::GFx::AS3::TR::ReadValue & operator=(const Scaleform::GFx::AS3::TR::ReadValue &);
 public:
@@ -385,7 +415,7 @@ public:
 
 struct ReadObject : public Scaleform::GFx::AS3::TR::StackReader {
     typedef Scaleform::GFx::AS3::TR::ReadObject SelfType;
-    ReadObject(Scaleform::GFx::AS3::VM &, Scaleform::GFx::AS3::TR::State &);
+    ReadObject(Scaleform::GFx::AS3::VM & vm, Scaleform::GFx::AS3::TR::State & st) : StackReader(vm, st), ArgObject(PopOpValue()) { }
 private:
     Scaleform::GFx::AS3::TR::ReadObject & operator=(const Scaleform::GFx::AS3::TR::ReadObject &);
 public:
@@ -394,7 +424,9 @@ public:
 
 struct ReadMnCtValue : public Scaleform::GFx::AS3::TR::ReadMnCt {
     typedef Scaleform::GFx::AS3::TR::ReadMnCtValue SelfType;
-    ReadMnCtValue(Scaleform::GFx::AS3::VMAbcFile &, Scaleform::GFx::AS3::TR::State &, unsigned long);
+    ReadMnCtValue(Scaleform::GFx::AS3::VMAbcFile & file, Scaleform::GFx::AS3::TR::State & st, unsigned long ind) : ReadMnCt(file, st, ind), value(PopOpValue()) {
+    }
+
 private:
     Scaleform::GFx::AS3::TR::ReadMnCtValue & operator=(const Scaleform::GFx::AS3::TR::ReadMnCtValue &);
 public:
@@ -403,7 +435,7 @@ public:
 
 struct ReadValueObject : public Scaleform::GFx::AS3::TR::ReadValue {
     typedef Scaleform::GFx::AS3::TR::ReadValueObject SelfType;
-    ReadValueObject(Scaleform::GFx::AS3::VM &, Scaleform::GFx::AS3::TR::State &);
+    ReadValueObject(Scaleform::GFx::AS3::VM & vm, Scaleform::GFx::AS3::TR::State & st) : ReadValue(vm, st), ArgObject(PopOpValue()) { }
 private:
     Scaleform::GFx::AS3::TR::ReadValueObject & operator=(const Scaleform::GFx::AS3::TR::ReadValueObject &);
 public:
@@ -412,7 +444,10 @@ public:
 
 struct ReadValueMn : public Scaleform::GFx::AS3::TR::ReadValue, public Scaleform::GFx::AS3::TR::MnReader {
     typedef Scaleform::GFx::AS3::TR::ReadValueMn SelfType;
-    ReadValueMn(Scaleform::GFx::AS3::VMAbcFile &, Scaleform::GFx::AS3::TR::State &, unsigned long);
+    ReadValueMn(Scaleform::GFx::AS3::VMAbcFile & file, Scaleform::GFx::AS3::TR::State & st, unsigned long ind) : ReadValue(file.GetVM(), st), MnReader(file), ArgMN(file, GetMultiname(ind)) {
+        HaveRead(Read(ArgMN));
+    }
+
 private:
     Scaleform::GFx::AS3::TR::ReadValueMn & operator=(const Scaleform::GFx::AS3::TR::ReadValueMn &);
 public:
@@ -421,7 +456,9 @@ public:
 
 struct ReadValueMnObject : public Scaleform::GFx::AS3::TR::ReadValueMn {
     typedef Scaleform::GFx::AS3::TR::ReadValueMnObject SelfType;
-    ReadValueMnObject(Scaleform::GFx::AS3::VMAbcFile &, Scaleform::GFx::AS3::TR::State &, unsigned long);
+    ReadValueMnObject(Scaleform::GFx::AS3::VMAbcFile & file, Scaleform::GFx::AS3::TR::State & st, unsigned long ind) : ReadValueMn(file, st, ind), ArgObject(PopOpValue()) {
+    }
+
 private:
     Scaleform::GFx::AS3::TR::ReadValueMnObject & operator=(const Scaleform::GFx::AS3::TR::ReadValueMnObject &);
 public:
@@ -430,7 +467,9 @@ public:
 
 struct ReadMnObject : public Scaleform::GFx::AS3::TR::ReadMn {
     typedef Scaleform::GFx::AS3::TR::ReadMnObject SelfType;
-    ReadMnObject(Scaleform::GFx::AS3::VMAbcFile &, Scaleform::GFx::AS3::TR::State &, unsigned long);
+    ReadMnObject(Scaleform::GFx::AS3::VMAbcFile & file, Scaleform::GFx::AS3::TR::State & st, unsigned long ind) : ReadMn(file, st, ind), ArgObject(PopOpValue()) {
+    }
+
 private:
     Scaleform::GFx::AS3::TR::ReadMnObject & operator=(const Scaleform::GFx::AS3::TR::ReadMnObject &);
 public:
@@ -440,9 +479,11 @@ public:
 }  // namespace TR
 
 class Tracer : private Scaleform::GFx::AS3::FlashUI {
+    friend class TR::State;
+
 public:
     struct Recalculate {
-        Recalculate(unsigned __int64, int);
+        Recalculate(unsigned __int64 p, int b) : pos(p), base(b) { }
         unsigned __int64 pos;  // 0x0
         int base;  // 0x8
     };
@@ -597,6 +638,69 @@ private:
     Scaleform::List<Scaleform::GFx::AS3::TR::Block, Scaleform::GFx::AS3::TR::Block> Blocks;  // 0x108
     Scaleform::ArrayDH<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::InstanceTraits::fl::Catch>, 2, Scaleform::ArrayDefaultPolicy> CatchTraits;  // 0x118
 };
+
+namespace TR {
+
+inline Scaleform::GFx::AS3::InstanceTraits::Traits & State::GetObjectType() const {
+    return GetVM().GetITraitsObject();
+}
+
+inline Scaleform::GFx::AS3::InstanceTraits::Traits & State::GetFunctionType() const {
+    return GetVM().GetITraitsFunction();
+}
+
+inline Scaleform::GFx::AS3::InstanceTraits::Traits & State::GetArrayType() const {
+    return GetVM().GetITraitsArray();
+}
+
+inline Scaleform::GFx::AS3::InstanceTraits::Traits & State::GetStringType() const {
+    return GetVM().GetITraitsString();
+}
+
+inline Scaleform::GFx::AS3::InstanceTraits::Traits & State::GetNumberType() const {
+    return GetVM().GetITraitsNumber();
+}
+
+inline Scaleform::GFx::AS3::InstanceTraits::Traits & State::GetSIntType() const {
+    return GetVM().GetITraitsSInt();
+}
+
+inline Scaleform::GFx::AS3::InstanceTraits::Traits & State::GetUIntType() const {
+    return GetVM().GetITraitsUInt();
+}
+
+inline Scaleform::GFx::AS3::InstanceTraits::Traits & State::GetBooleanType() const {
+    return GetVM().GetITraitsBoolean();
+}
+
+inline Scaleform::GFx::AS3::InstanceTraits::Traits & State::GetXMLListType() const {
+    return *GetVM().GetXMLSupport().GetITraitsXMLList();
+}
+
+inline void State::exec_getglobalscope(bool initial) {
+    if (!initial)
+        pTracer->PushNewOpCode(Abc::Code::op_getglobalscope);
+    const Value v = GetSavedScope().GetSize() > 0 ? GetSavedScope()[0] : Registers[0];
+    PushOp(v);
+}
+
+inline const Scaleform::ArrayDH<Scaleform::GFx::AS3::Value, 2, Scaleform::ArrayDefaultPolicy> & State::GetSavedScope() const {
+    return pTracer->CF.GetSavedScope();
+}
+
+inline Scaleform::GFx::AS3::VMAbcFile & State::GetFile() const {
+    return pTracer->CF.GetFile();
+}
+
+inline Scaleform::GFx::AS3::VM & State::GetVM() const {
+    return pTracer->CF.GetFile().GetVM();
+}
+
+inline Scaleform::GFx::AS3::Value::TraceNullType State::CanBeNull(const Scaleform::GFx::AS3::InstanceTraits::Traits & tr) const {
+    return GetVM().IsPrimitiveType(tr) ? Value::NotNull : Value::NullOrNot;
+}
+
+}  // namespace TR
 
 }  // namespace AS3
 

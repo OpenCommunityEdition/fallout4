@@ -1,14 +1,13 @@
 #pragma once
 #include "bspathfinding/movementmodifiers.h"
+#include "bspathfinding/movementtypes.h"
+#include "bssystem/bstsmartpointer.h"
 
 class IMovementParameters;
 class MovementPlannerAgentReturnDataSmallDelta;
-class MovementVector;
 class NiPoint3;
 struct BSTObjectArenaScrapAlloc;
 template <class T, class U, int V> class BSTObjectArena;
-template <class T, template <class> class U> class BSTSmartPointer;
-template <class T> struct BSTSmartPointerIntrusiveRefCount;
 namespace VelocityObstacle { class ObstacleMovingSphere; class ObstaclePolygon; }
 
 class MovementPlannerAgentReturnDataSmallDelta {

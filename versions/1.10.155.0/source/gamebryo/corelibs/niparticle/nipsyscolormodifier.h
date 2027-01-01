@@ -28,6 +28,9 @@ protected:
 public:
     NiPSysColorModifier(const char *pcName, NiColorData *pkColorData);
     virtual bool Update(float, NiPSysData *, NiPoint3 *, NiPoint3 *, NiColorA *);
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+#endif
     NiColorData *GetColorData() const;
     void SetColorData(NiColorData *pkColorData);
     void ResetKeyTimeExtrema();

@@ -1,9 +1,10 @@
 #pragma once
 #include "havok/common/base/math/types/mx/hkmxmathtypes.h"
+#include "havok/common/base/math/vector/hkhalf8util.h"
+#include "havok/common/base/math/vector/mx/hkmxvectorf.h"
 #include "havok/common/base/memory/router/hkmemoryrouter.h"
 
 template <int N> class hkMxVectord;
-template <int N> class hkMxVectorf;
 
 template <int N>
 class hkMxHalf8 {
@@ -22,8 +23,11 @@ public:
     void unpackSecond(hkMxVectord<N> &) const;
     void unpackSecond(hkMxVectorf<N> &) const;
     void setZero();
+    template <int BYTE_ADDRESS_INCREMENT> void scatter(hkHalf *base) const;
     static void reducePrecision(hkMxVectord<N> &v);
     static void reducePrecision(hkMxVectorf<N> &v);
 protected:
     hkMxHalf8Storage<N> m_half;
 };
+
+#include "havok/common/base/math/vector/mx/hkmxhalf8f.inl"

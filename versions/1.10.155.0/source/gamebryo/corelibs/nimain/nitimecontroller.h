@@ -81,6 +81,9 @@ public:
     bool GetActive() const;
     bool GetManagerControlledBit() const;
     virtual void ProcessClone(NiCloningProcess &kCloning);
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+#endif
     void ForceNextUpdate();
 protected:
     void SetManagerControlledBit(bool bManagerControlled);

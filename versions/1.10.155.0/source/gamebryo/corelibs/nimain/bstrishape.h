@@ -26,6 +26,10 @@ public:
     void SetVertexCount(unsigned int auiCount) { VertexCount = auiCount; }
     void SetTriangleCount(unsigned int auiCount) { TriangleCount = auiCount; }
     virtual BSTriShape *IsTriShape() { return this; }
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+    virtual unsigned int GetRenderableTris(unsigned int);
+#endif
     static const NiRTTI ms_RTTI;
 protected:
     unsigned int TriangleCount;

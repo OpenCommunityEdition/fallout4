@@ -46,6 +46,11 @@ protected:
     void RotateToCamera(const NiCamera *pkCamera);
     bool RotateToCenter(const NiCamera *pkCamera, const NiPoint3 &kWorldTranslate, NiPoint3 &kCamD, NiPoint3 &kCamU, NiPoint3 &kCamR);
     virtual void OnVisible(NiCullingProcess &kCuller);
+#ifdef BETAVERSION
+public:
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+protected:
+#endif
 public:
     static const NiRTTI ms_RTTI;
 protected:

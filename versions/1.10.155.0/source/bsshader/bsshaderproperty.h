@@ -168,6 +168,10 @@ public:
     virtual unsigned short GetNumberofPasses(BSGeometry * apGeom) { return 1; }
     virtual BSRenderPass * GetRenderDepthPass(BSGeometry *) { return 0; }
     virtual bool CanMerge(const BSShaderProperty * apProp) const;
+#ifdef BETAVERSION
+    virtual unsigned __int64 Compare(const BSShaderProperty &) const;
+    virtual bool DiffToString(const BSShaderProperty &, unsigned __int64, char *, unsigned int) const;
+#endif
     virtual void SetMaterialAlpha(float) {}
     virtual float QMaterialAlpha() const { return 1.0f; }
     virtual const BSFixedString & GetRootName() const;
@@ -199,6 +203,9 @@ public:
     BSShaderProperty();
     virtual ~BSShaderProperty();
     virtual bool SetupGeometry(BSGeometry *);
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+#endif
     const BSShaderProperty::RenderPassArray * QRenderPasses() const;
     BSShaderProperty::RenderPassArray * GetDebugRenderPasses(BSGeometry * apGeom, unsigned int auiRenderMode);
     BSShaderProperty::RenderPassArray * GetSilhouetteRenderPass(BSGeometry * apGeom);

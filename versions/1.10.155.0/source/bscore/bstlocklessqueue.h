@@ -1,13 +1,18 @@
 #pragma once
+#include "bscore/bsassert.h"
 #include "bscore/bscoretypes.h"
 #include "bscore/bssafesleep.h"
 #include <intrin.h>
 #include <string.h>
 
+#undef BS_FILE
+#define BS_FILE "g:\\_F4\\Code\\GameSln\\BSCore/BSTLocklessQueue.h"
+
 // Queues of pointers in a ring, which several threads use without locks. Size is a power of two.
 namespace BSTLocklessQueue {
 
 inline int LocklessQueueSize(int aiStart, int aiEnd, int aiSize) {
+    BSASSERT(59, (aiSize & (aiSize - 1)) == 0 && aiSize > 0, "ISPOWEROFTWO( aiSize )");
     int iStart = aiStart & (aiSize - 1);
     int iEnd = aiEnd & (aiSize - 1);
     return iEnd >= iStart ? iEnd - iStart : iEnd - iStart + aiSize;
@@ -94,6 +99,7 @@ public:
                 break;
             uiSlot = uiQueueAlloced;
         }
+        BSASSERT(235, !QueueA[uiSlot % Size], "Spot already taken in queue.");
         QueueA[uiSlot % Size] = apElement;
         Sync(BSIntToType<SyncType>());
 
@@ -114,6 +120,7 @@ public:
                 break;
             uiSlot = uiQueueAlloced;
         }
+        BSASSERT(269, !QueueA[uiSlot % Size], "Spot already taken in queue.");
         QueueA[uiSlot % Size] = apElement;
         Sync(BSIntToType<SyncType>());
 
@@ -181,7 +188,11 @@ public:
 
     int GetNumQueuedElements() const { return Queued.GetNumElements(); }
     int GetNumFreeElements() const { return Free.GetNumElements(); }
-    unsigned int QObjectIndex(const T *apObj) const { return static_cast<unsigned int>(apObj - ObjectA); }
+
+    unsigned int QObjectIndex(const T *apObj) const {
+        BSASSERT(377, apObj >= ObjectA && apObj <= ObjectA + (Size - 1), "apObj >= ObjectA && apObj <= ObjectA + (NUM_ELEMENTS - 1)");
+        return static_cast<unsigned int>(apObj - ObjectA);
+    }
 
     ObjQueueBase() : Queued(PtrQueue()), Free(PtrQueue()) {
         for (int i = 0; i < Size; ++i)

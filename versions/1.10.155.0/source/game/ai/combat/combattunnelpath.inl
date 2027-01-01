@@ -1,21 +1,10 @@
 #pragma once
 #include "bspathfinding/bsnavmesh.h"
 #include "bspathfinding/bsnavmeshtriangle.h"
+#include "bspathfinding/bspathingactorattributes.h"
 #include "shared/pathfinding/pathing/pathfind.h"
 
 extern SettingT<GameSettingCollection> fCombatPathingTunnelHavokSearchDistance;
-
-// Can an actor with these traversal flags be on a triangle with those?
-inline bool TraversalFlagsAreCompatible(const unsigned char aucActorFlags, const unsigned char aucNavmeshFlags) {
-    bool bactorCanSwim = (aucActorFlags >> 1) & 1;
-    bool bactorCanTraverseFloat = (aucActorFlags >> 3) & 1;
-    bool bactorCanTraverseNoLargeCreature = !((aucActorFlags >> 4) & 1);
-    bool bnavmeshIsNoLargeCreature = (aucNavmeshFlags >> 1) & 1;
-    bool bnavmeshIsWater = (aucNavmeshFlags >> 2) & 1;
-    bool bnavmeshIsFloat = (aucNavmeshFlags >> 4) & 1;
-    return (!bnavmeshIsFloat || bactorCanTraverseFloat) && (!bnavmeshIsNoLargeCreature || bactorCanTraverseNoLargeCreature) &&
-           (!bnavmeshIsWater || bactorCanSwim || bactorCanTraverseFloat);
-}
 
 template <class T>
 void CombatPathingSearchPolicyTunnel<T>::Setup(CombatNavmeshSearch *apSearch) {

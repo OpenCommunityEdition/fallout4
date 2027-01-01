@@ -88,7 +88,7 @@ struct hknpCompositeCompositeTimers {
     hknpReuseContactCacheTimers m_reuseContactCacheTimers;
 };
 
-class hknpCollideTimers {
+class __declspec(align(16)) hknpCollideTimers {
 public:
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hknpCollideTimers);
     hknpCollideTimers(bool);

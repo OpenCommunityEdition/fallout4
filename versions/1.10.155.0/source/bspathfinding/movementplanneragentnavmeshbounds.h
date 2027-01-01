@@ -1,9 +1,11 @@
 #pragma once
+#include "bspathfinding/imovementdebugrenderinginterface.h"
 #include "bscore/bsreadwritelock.h"
 #include "bscore/bstsmallarray.h"
 #include "bspathfinding/imovementpathmanageragent.h"
 #include "bspathfinding/imovementplanneragent.h"
 #include "bspathfinding/movementagent.h"
+#include "bspathfinding/velocityobstacle.h"
 #include "bssystem/bstsmartpointer.h"
 
 class BSFixedString;
@@ -22,9 +24,12 @@ struct MovementPathManagerUpdateData;
 struct MovementPlannerUpdateDataLargeDelta;
 struct MovementPlannerUpdateDataSmallDelta;
 template <class T> struct BSTSmartPointerIntrusiveRefCount;
-namespace VelocityObstacle { class ObstaclePolygon; }
 
-class MovementPlannerAgentNavmeshBounds : public MovementAgent, public IMovementPlannerAgent, public IMovementPathManagerAgent {
+class MovementPlannerAgentNavmeshBounds : public MovementAgent, public IMovementPlannerAgent, public IMovementPathManagerAgent
+#ifdef BETAVERSION
+    , public IMovementDebugRenderingInterface
+#endif
+{
 public:
     enum OBSTACLE_STATE {
         OS_INVALID = -1,
@@ -51,6 +56,11 @@ public:
     virtual void ClearPath();
     virtual void SaveGame(BSPathingStreamWrite & arStream) const;
     virtual void LoadGame(BSPathingStreamRead & arStream);
+#ifdef BETAVERSION
+    virtual IMovementDebugRenderingInterface *GetDebugRenderingInterface();
+    virtual void EnableDebugRendering();
+    virtual void DisableDebugRendering();
+#endif
 private:
     bool RequestObstacleSet(BSPathingLocation & arLocation, float afDistance);
     bool CheckVelocity(BSPathingLocation &, const NiPoint3 &, float, float, float);
@@ -58,6 +68,9 @@ private:
     unsigned int MyID;  // 0x28
     IMovementControllerRegisterInterface * pRegisterInterface;  // 0x30
     BSReadWriteLock Lock;  // 0x38
+#ifdef BETAVERSION
+    NiPointer<NiNode> spDebugGeometry;
+#endif
     MovementPlannerAgentNavmeshBounds::OBSTACLE_STATE eState;  // 0x40
     float fNormalizedDeceleration;  // 0x44
     float fTimeSinceLastRequest;  // 0x48

@@ -4,7 +4,11 @@
 #include <utility>
 
 #undef BS_FILE
+#ifdef BS_ALT_BSCOREUTILS   // some objects found this header by another path
+#define BS_FILE "g:\\_F4\\Code\\GameSln\\BSCore/BSCoreUtils.h"
+#else
 #define BS_FILE "g:\\_f4\\code\\gamesln\\bscore\\BSCoreUtils.h"
+#endif
 
 // A static_cast where the type is known. The beta checks it with a dynamic_cast.
 template <class To, class From>

@@ -31,6 +31,9 @@ public:
     void SetNumPrimitives(const unsigned int *, unsigned int);
     unsigned int GetWhichLevel(unsigned int) const;
     virtual void OnVisible(NiCullingProcess & kCuller);
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+#endif
     static const NiRTTI ms_RTTI;
     static const unsigned int MAX_LEVELS;
     static const unsigned int SINGLE_LEVEL_MODE_FLAG;

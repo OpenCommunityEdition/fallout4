@@ -50,6 +50,15 @@ public:
     virtual void RestoreGeometry(BSRenderPass *) = 0;
     virtual void GetTechniqueName(unsigned int auiTechniqueID, char * apBuffer, unsigned int auiBufferSize);
     virtual void RecreateRendererData();
+#ifdef BETAVERSION
+protected:
+    virtual void CreateVertexShader(unsigned int) = 0;
+    virtual void CreateHullShader(unsigned int);
+    virtual void CreateDomainShader(unsigned int);
+    virtual void CreatePixelShader(unsigned int) = 0;
+    virtual void CreateComputeShader(unsigned int);
+public:
+#endif
     virtual void ReloadShaders(bool apStream);
 private:
     virtual unsigned int GetBonesVertexConstant() const;
@@ -83,6 +92,14 @@ protected:
     static BSGraphics::DomainShader * pCurrentDomainShader;
     static BSGraphics::PixelShader * pCurrentPixelShader;
     static BSGraphics::ComputeShader * pCurrentComputeShader;
+#ifdef BETAVERSION
+public:
+    static const int BSS_DEBUG_LIGHTSNUMCOLORS;
+    static const int BSS_DEBUG_PASSESNUMCOLORS;
+    static NiColorA pLightsDebugColorsA[11];
+    static NiColorA pPassesDebugColorsA[17];
+protected:
+#endif
     int iShaderType;  // 0x18
     BSShaderTechniqueIDMap::MapType<BSGraphics::VertexShader *> VertexShaderMap;  // 0x20
     BSShaderTechniqueIDMap::MapType<BSGraphics::HullShader *> HullShaderMap;  // 0x50

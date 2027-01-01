@@ -7,7 +7,7 @@ struct hkContainerHeapAllocator;
 template <class TYPE> class hknpGrid;
 
 template <class TYPE>
-class hknpGrid {
+class __declspec(align(16)) hknpGrid {
 public:
     typedef TYPE Type;
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hknpGrid);

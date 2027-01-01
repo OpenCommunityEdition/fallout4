@@ -25,7 +25,9 @@ void CombatBehaviorChildSelector<T>::LoadGame(BGSLoadFormBuffer *apLoadGameBuffe
 template <class T>
 bool CombatBehaviorChildSelector<T>::Validate(const CombatBehaviorTreeNode *apNode) {
     bool bResult = CombatBehaviorNode::Validate(apNode);
-    return T::Validate(apNode) && bResult;
+    if (!T::Validate(apNode))
+        bResult = false;
+    return bResult;
 }
 
 template <class T>
@@ -41,11 +43,11 @@ void CombatBehaviorFallbackSelector<T>::Enter() {
 
 template <class T>
 void CombatBehaviorFallbackSelector<T>::Update() {
-    if (GetFailed()) {
+    if (!GetFailed()) {
+        Finish();
+    } else {
         SetFailed(false);
         Enter();
-    } else {
-        Finish();
     }
 }
 
@@ -64,7 +66,9 @@ void CombatBehaviorFallbackSelector<T>::LoadGame(BGSLoadFormBuffer *apLoadGameBu
 template <class T>
 bool CombatBehaviorFallbackSelector<T>::Validate(const CombatBehaviorTreeNode *apNode) {
     bool bResult = CombatBehaviorNode::Validate(apNode);
-    return T::Validate(apNode) && bResult;
+    if (!T::Validate(apNode))
+        bResult = false;
+    return bResult;
 }
 
 template <class T>
@@ -89,11 +93,11 @@ void CombatBehaviorImmediateFallbackSelector<T>::LoadGame(BGSLoadFormBuffer *apL
 
 template <class T>
 void CombatBehaviorLoopFallbackSelector<T>::Update() {
-    if (GetFailed()) {
+    if (!GetFailed()) {
+        Restart();
+    } else {
         SetFailed(false);
         Enter();
-    } else {
-        Restart();
     }
 }
 
@@ -158,7 +162,7 @@ void CombatBehaviorDynamicSelector<T>::Abort() {
 template <class T>
 const CombatBehaviorTreeNode *CombatBehaviorDynamicSelector<T>::GetSelectedNode() {
     CombatBehaviorThread *pThread = GetThread();
-    return pThread->QChildThreadCount() > 0 ? pThread->QChildThread(0)->QStackNode(0) : 0;
+    return pThread->QChildThreadCount() ? pThread->QChildThread(0)->QStackNode(0) : 0;
 }
 
 template <class T>
@@ -186,7 +190,9 @@ void CombatBehaviorDynamicSelector<T>::LoadGame(BGSLoadFormBuffer *apLoadGameBuf
 template <class T>
 bool CombatBehaviorDynamicSelector<T>::Validate(const CombatBehaviorTreeNode *apNode) {
     bool bResult = CombatBehaviorNode::Validate(apNode);
-    return T::Validate(apNode) && bResult;
+    if (!T::Validate(apNode))
+        bResult = false;
+    return bResult;
 }
 
 template <class T, class U>
@@ -220,7 +226,7 @@ void CombatBehaviorWaitForEventBase<T, U>::Update() {
     if (pThread->GetAscendingUpdate()) {
         // The child has finished. The flags say whether its result ends the waiting.
         bool bFailed = GetFailed();
-        if (bFailed ? QFlag(FAILURE) : QFlag(SUCCESS)) {
+        if ((bFailed && QFlag(FAILURE)) || (!bFailed && QFlag(SUCCESS))) {
             SetFailed(false);
             SetFlag(WAITING, true);
             pThread->Pause();

@@ -56,6 +56,9 @@ public:
     virtual void SetSelectiveUpdateFlags(bool &bSelectiveUpdate, bool bSelectiveUpdateTransforms, bool &bRigid);
     virtual void UpdateWorldData(NiUpdateData *);
     virtual void ProcessClone(NiCloningProcess &kCloning);
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+#endif
     void SetLODEmitScale(float afScale);
     void SetLODSizeScale(float afScale) { fLODSizeScale = afScale; }
     void SetEmitScale(float afScale) { fEmitScale = afScale; }

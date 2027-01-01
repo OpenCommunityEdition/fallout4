@@ -40,6 +40,9 @@ public:
     virtual void Initialize(NiPSysData *apData, unsigned short ausNewParticle, NiPoint3 *apVerts);
     virtual void PostLinkObject(NiStream &arStream);
     virtual void ProcessClone(NiCloningProcess &arCloning);
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+#endif
     void CopyUpdateModifier(NiPSysMeshUpdateModifier &arMeshModifier);
     static const NiRTTI ms_RTTI;
     static BSFixedString HavokUpdateModTagS;

@@ -32,6 +32,9 @@ public:
     virtual ~BSGrassShaderProperty();
     virtual int QShader() const;
     virtual bool SetupGeometry(BSGeometry *) { return true; }
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+#endif
     void LoadTexture(unsigned int, const char *);
     float QWavePeriod() const { return fWavePeriod; }
     void SetWavePeriod(float afWavePeriod) { fWavePeriod = afWavePeriod; }

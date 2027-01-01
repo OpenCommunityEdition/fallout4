@@ -463,6 +463,14 @@ struct RendererShadowState {
     unsigned char ClearStencil;  // 0x900
 };
 
+#ifdef BETAVERSION
+struct RenderStatsEntry {
+    unsigned int uiDrawCount;
+    unsigned int uiTriangleCount;
+    unsigned __int64 uiTextureMemory;
+};
+#endif
+
 class Context {
 public:
     Context();
@@ -512,6 +520,10 @@ public:
     BSGraphics::ConstantGroup ComputeConstantBuffersA[3];  // 0x2f68
     BSTHashMap<unsigned __int64, ID3D11InputLayout *, BSTDefaultScatterTable> InputLayoutMap;  // 0x2fb0
     ID3D11InputLayout * pParticleShaderInputLayout;  // 0x2fe0
+#ifdef BETAVERSION
+    unsigned int uiCurrentRenderStatsGroup;
+    RenderStatsEntry RenderStatsA[10];
+#endif
 };
 
 class CmdBuffer {

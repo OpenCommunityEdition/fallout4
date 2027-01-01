@@ -27,6 +27,9 @@ public:
     virtual ~ImageSpaceEffectAmbientOcclusion();
     virtual void Setup(ImageSpaceManager *, ImageSpaceEffectParam *);
     virtual bool UpdateParams(ImageSpaceEffectParam *);
+#ifdef BETAVERSION
+    virtual const char *GetEffectName();
+#endif
     static bool SetBlurSigma(float afValue);
     static float QBlurSigma() { return fBlurSigma; }
     static float fLightingStrength;

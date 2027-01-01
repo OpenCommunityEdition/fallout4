@@ -79,6 +79,9 @@ public:
     NiTimeController *GetController(const NiRTTI *pkRTTI) const;
     virtual void PostLinkObject(NiStream &kStream);
     virtual void ProcessClone(NiCloningProcess &kCloning);
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+#endif
     void MoveExtraDataFrom(NiObjectNET &arFrom);
 protected:
     NiObjectNET();

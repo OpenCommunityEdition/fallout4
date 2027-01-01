@@ -23,6 +23,9 @@ public:
     virtual BSShaderProperty::RenderPassArray * GetRenderPasses(BSGeometry * apGeom, unsigned int auiRenderMode, BSShaderAccumulator * apAccumulator);
     virtual int ForEachTexture(BSShaderProperty::ForEachVisitor & arVisitor);
     virtual NiTexture * GetBaseTexture() const;
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+#endif
     void LoadTexture(unsigned int auiIndex, const char * apFilename);
     BSGraphics::TextureAddressMode QClampMode() const;
     void SetClampNI(BSGraphics::TextureAddressMode);

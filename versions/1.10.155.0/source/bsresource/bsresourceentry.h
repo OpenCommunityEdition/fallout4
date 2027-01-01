@@ -48,6 +48,8 @@ template <class T, class Args>
 class Entry : public EntryBase {
     template <class Traits> friend struct EntryDBBase;
 
+    template <class Traits> friend class REntryCache;
+
 public:
     typedef Entry<T, Args> MyType;
     typedef Args ArgsType;

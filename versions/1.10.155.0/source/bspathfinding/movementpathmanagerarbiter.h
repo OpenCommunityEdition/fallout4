@@ -1,4 +1,5 @@
 #pragma once
+#include "bspathfinding/imovementdebugrenderinginterface.h"
 #include "bscore/bsreadwritelock.h"
 #include "bscore/bstarray.h"
 #include "bspathfinding/imovementpathmanageragent.h"
@@ -23,7 +24,11 @@ struct MovementUpdateDataLargeDelta;
 struct MovementUpdateDataSmallDelta;
 template <class T> struct BSTSmartPointerIntrusiveRefCount;
 
-class MovementPathManagerArbiter : public MovementArbiter, public IMovementSetGoal, public IMovementQueryPathingState {
+class MovementPathManagerArbiter : public MovementArbiter, public IMovementSetGoal, public IMovementQueryPathingState
+#ifdef BETAVERSION
+    , public IMovementDebugRenderingInterface
+#endif
+{
 public:
     enum PATH_MANAGER_STATE {
         PATH_MANAGER_STATE_IDLE,
@@ -70,6 +75,11 @@ public:
     virtual bool IsPathing() const;
     virtual bool IsPathValid() const;
     virtual bool IsWaitingOnPath() const;
+#ifdef BETAVERSION
+    virtual IMovementDebugRenderingInterface *GetDebugRenderingInterface();
+    virtual void EnableDebugRendering();
+    virtual void DisableDebugRendering();
+#endif
     bool TryLockForRead();
     void UnlockRead();
 private:
@@ -89,5 +99,8 @@ private:
     BSTSmartPointer<BSActorPathingMessageQueue, BSTSmartPointerIntrusiveRefCount> spMessageQueue;  // 0x60
     BSReadWriteLock Lock;  // 0x68
     unsigned int MyID;  // 0x70
+#ifdef BETAVERSION
+    NiPointer<NiNode> spRequestDebugGeometry;
+#endif
     IMovementPathManagerDataTracker * pDataTracker;  // 0x78
 };

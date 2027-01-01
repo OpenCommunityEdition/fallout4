@@ -7,7 +7,11 @@
 #include "bscore/memorymanager.h"
 
 #undef BS_FILE
+#ifdef BS_ALT_BSTSCATTERTABLE   // some objects found this header by another path
+#define BS_FILE "g:\\_f4\\code\\gamesln\\bscore\\BSTScatterTable.h"
+#else
 #define BS_FILE "g:\\_F4\\Code\\GameSln\\BSCore/BSTScatterTable.h"
+#endif
 
 // Beta counts the changes of a table, to find iterators that are used after one.
 #ifdef BETAVERSION
@@ -68,14 +72,14 @@ struct BSTScatterTableTraits {
 };
 
 // The operations on a table, without its memory.
-template <class Traits>
-class BSTScatterTableKernel : public Traits, public Traits::HashType {
+template <class TableTraits>
+class BSTScatterTableKernel : public TableTraits, public TableTraits::HashType {
 public:
-    enum { DefaultSize = Traits::DefaultSize };
-    typedef typename Traits::KeyType KT;
-    typedef typename Traits::ValueType VT;
-    typedef typename Traits::EntryType EntryType;
-    typedef typename Traits::HashType HashType;
+    enum { DefaultSize = TableTraits::DefaultSize };
+    typedef typename TableTraits::KeyType KT;
+    typedef typename TableTraits::ValueType VT;
+    typedef typename TableTraits::EntryType EntryType;
+    typedef typename TableTraits::HashType HashType;
 
     struct NoOpPreviousValueFunctor {
         void operator=(const VT &) {}
@@ -412,19 +416,19 @@ protected:
 #endif
 };
 
-template <class Traits>
-class BSTScatterTableBase : protected BSTScatterTableKernel<Traits>, public Traits::AllocType {
+template <class TableTraits>
+class BSTScatterTableBase : protected BSTScatterTableKernel<TableTraits>, public TableTraits::AllocType {
 public:
-    typedef BSTScatterTableKernel<Traits> BaseType;
-    typedef typename Traits::KeyType KT;
-    typedef typename Traits::ValueType VT;
-    typedef typename Traits::EntryType EntryType;
-    typedef typename Traits::HashType HashType;
-    typedef typename Traits::AllocType AllocType;
+    typedef BSTScatterTableKernel<TableTraits> BaseType;
+    typedef typename TableTraits::KeyType KT;
+    typedef typename TableTraits::ValueType VT;
+    typedef typename TableTraits::EntryType EntryType;
+    typedef typename TableTraits::HashType HashType;
+    typedef typename TableTraits::AllocType AllocType;
     typedef typename BaseType::NoOpPreviousValueFunctor NoOpPreviousValueFunctor;
 
     struct ConstIterator {
-        friend class BSTScatterTableBase<Traits>;
+        friend class BSTScatterTableBase<TableTraits>;
 
         ConstIterator() : pCurr(nullptr), pEnd(nullptr) SCATTER_TABLE_DEBUG(, uiStamp(0)) {}
         ConstIterator(const ConstIterator &aRhs) : pCurr(aRhs.pCurr), pEnd(aRhs.pEnd) SCATTER_TABLE_DEBUG(, uiStamp(aRhs.uiStamp)) {}
@@ -459,7 +463,7 @@ public:
     };
 
     struct Iterator : public ConstIterator {
-        friend class BSTScatterTableBase<Traits>;
+        friend class BSTScatterTableBase<TableTraits>;
 
         Iterator() {}
         Iterator(const Iterator &aRhs) : ConstIterator(aRhs) {}

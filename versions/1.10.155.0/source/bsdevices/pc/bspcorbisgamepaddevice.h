@@ -1,8 +1,8 @@
 #pragma once
 #include "bsdevices/bsgamepaddevice.h"
 #include "bsdevices/pc/bspcgamepaddevicedelegate.h"
+#include "external/program_files__x86_/sce/common/external_tools/libscepad_for_pc_games/include/pad.h"
 
-struct ScePadData;
 
 class BSPCOrbisGamepadDevice : public BSPCGamepadDeviceDelegate {
 public:

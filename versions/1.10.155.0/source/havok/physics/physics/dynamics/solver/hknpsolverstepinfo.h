@@ -21,7 +21,7 @@ struct hknpDeactivationState;
 struct hknpIdxRange;
 struct hknpSolverInfo;
 
-class hknpSolverStepInfo {
+class __declspec(align(16)) hknpSolverStepInfo {
 public:
     enum DmaChannels {
         DMA_ID_SPLITTER = 4,

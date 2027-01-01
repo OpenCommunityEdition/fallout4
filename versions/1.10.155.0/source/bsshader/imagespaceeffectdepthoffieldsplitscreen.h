@@ -48,6 +48,9 @@ public:
     virtual bool RestoreRenderStates(ImageSpaceEffectParam * apParam);
     virtual void BorrowTextures(ImageSpaceEffectParam *);
     virtual void ReturnTextures();
+#ifdef BETAVERSION
+    virtual const char *GetEffectName();
+#endif
     void DoStandard();
 protected:
     ImageSpaceTexture MaskBuffer;  // 0xc8

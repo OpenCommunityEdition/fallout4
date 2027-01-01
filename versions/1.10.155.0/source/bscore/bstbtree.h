@@ -7,7 +7,11 @@
 #include "bscore/memorymanager.h"
 
 #undef BS_FILE
+#ifdef BS_ALT_BSTBTREE   // some objects found this header by another path
+#define BS_FILE "g:\\_f4\\code\\gamesln\\bscore\\BSTBTree.h"
+#else
 #define BS_FILE "g:\\_F4\\Code\\GameSln\\BSCore/BSTBTree.h"
+#endif
 
 // A b-tree with the interface of a map. Each node takes about uiNodeSize bytes.
 template <class Key, class Value, class EntryType, class Allocator, int uiNodeSize, int uiAllocatorArg>

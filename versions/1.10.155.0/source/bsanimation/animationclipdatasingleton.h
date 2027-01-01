@@ -168,4 +168,7 @@ private:
     float Duration;  // 0x30
     unsigned char EventCount;  // 0x34
     bool bBindingsAddedToSingleton;  // 0x35
+#ifdef BETAVERSION
+    bool bGeneratedAtRuntime;
+#endif
 };

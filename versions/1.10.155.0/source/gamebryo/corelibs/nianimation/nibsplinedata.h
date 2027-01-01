@@ -17,6 +17,9 @@ public:
     static NiObject *CreateObject();
     NiBSplineData();
     virtual ~NiBSplineData();
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+#endif
     unsigned int InsertControlPoints(const float *pafControlPoints, unsigned int uiCount, unsigned int uiDimension);
     unsigned int InsertAndCompactControlPoints(const float *pafControlPoints, unsigned int uiCount, unsigned int uiDimension, float &fOffset, float &fHalfRange);
     const float *GetControlPoint(unsigned int kHandle, unsigned int uiIndex, unsigned int uiDimension) const;

@@ -29,6 +29,10 @@ private:
     virtual bool CreateDirectionalMinAndMaxArraysImpl(BSTArray<BSTTuple<float, AnimationSpeedInformationTypes::RequestedSpeed>, BSTArrayHeapAllocator> & arDirectionMinA, BSTArray<BSTTuple<float, AnimationSpeedInformationTypes::RequestedSpeed>, BSTArrayHeapAllocator> & arDirectionMaxA) const;
     virtual const BSFixedString & GetContourTypeImpl() const;
     virtual void LoadBinaryImpl(NiBinaryStream &, const unsigned int);
+#ifdef BETAVERSION
+    virtual void GetDebugInfoStringImpl(const unsigned int, BSStaticStringT<260> &) const;
+    virtual void SaveBinaryImpl(NiBinaryStream &) const;
+#endif
     NiPoint3 MovementDirection;  // 0x58
     BSFixedString PlaybackSpeedVariable;  // 0x68
     float fSpeed;  // 0x70
@@ -45,6 +49,10 @@ private:
     virtual bool CreateDirectionalMinAndMaxArraysImpl(BSTArray<BSTTuple<float, AnimationSpeedInformationTypes::RequestedSpeed>, BSTArrayHeapAllocator> & arDirectionMinA, BSTArray<BSTTuple<float, AnimationSpeedInformationTypes::RequestedSpeed>, BSTArrayHeapAllocator> & arDirectionMaxA) const;
     virtual const BSFixedString & GetContourTypeImpl() const;
     virtual void LoadBinaryImpl(NiBinaryStream & arStream, const unsigned int auiStreamVersionC);
+#ifdef BETAVERSION
+    virtual void GetDebugInfoStringImpl(const unsigned int, BSStaticStringT<260> &) const;
+    virtual void SaveBinaryImpl(NiBinaryStream &) const;
+#endif
     BSSpeedSampleStateData StoredSpeedData;  // 0x58
     BSTArray<BSTTuple<float, float>, BSTArrayHeapAllocator> OptimalDirectionAndSpeedA;  // 0x88
     bool DataZeroCentered;  // 0xa0
@@ -61,6 +69,11 @@ private:
     virtual bool CreateDirectionalMinAndMaxArraysImpl(BSTArray<BSTTuple<float, AnimationSpeedInformationTypes::RequestedSpeed>, BSTArrayHeapAllocator> & arDirectionMinA, BSTArray<BSTTuple<float, AnimationSpeedInformationTypes::RequestedSpeed>, BSTArrayHeapAllocator> & arDirectionMaxA) const;
     virtual const BSFixedString & GetContourTypeImpl() const;
     virtual void LoadBinaryImpl(NiBinaryStream & arStream, const unsigned int auiStreamVersionC);
+#ifdef BETAVERSION
+    virtual void GetDebugInfoStringImpl(const unsigned int, BSStaticStringT<260> &) const;
+    virtual void SaveBinaryImpl(NiBinaryStream &) const;
+    virtual void PostPrintDebugInfoImpl(const unsigned int) const;
+#endif
     AnimationSpeedInformationTypes::GraphSpeedInputResponse GetGraphSpeedForRequestedSpeedAndDirectionForSpeedContourHelper(const AnimationSpeedInformationTypes::RequestedSpeed & arRequestedSpeedC, const float afDirectionC, const BSTObjectArena<AnimationSpeedInformationTypes::AnimationStateAdjustment, BSTObjectArenaScrapAlloc, 16> & arLastStateAdjustementMadeAC, AnimationSpeedInformationTypes::GraphSpeedInput & arGraphSpeedInput, BSTObjectArena<AnimationSpeedInformationTypes::AnimationStateAdjustment, BSTObjectArenaScrapAlloc, 16> & arStateAdjustementToMakeA) const;
     AnimationSpeedInformationTypes::GraphSpeedInputResponse GetGraphSpeedForRequestedSpeedAndDirectionForDirectionContourHelper(const AnimationSpeedInformationTypes::RequestedSpeed & arRequestedSpeedC, const float afDirectionC, const BSTObjectArena<AnimationSpeedInformationTypes::AnimationStateAdjustment, BSTObjectArenaScrapAlloc, 16> & arLastStateAdjustementMadeAC, AnimationSpeedInformationTypes::GraphSpeedInput & arGraphSpeedInput, BSTObjectArena<AnimationSpeedInformationTypes::AnimationStateAdjustment, BSTObjectArenaScrapAlloc, 16> & arStateAdjustementToMakeA) const;
     BSTArray<BSTSmartPointer<AnimationSpeedContour, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator> ContourA;  // 0x58

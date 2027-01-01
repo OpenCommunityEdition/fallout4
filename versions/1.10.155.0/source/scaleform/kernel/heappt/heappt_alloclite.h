@@ -41,26 +41,30 @@ public:
         ReallocFailedAtTail,
     };
     struct SizeAccessor {
-        static unsigned __int64 GetKey(const Scaleform::HeapPT::DualTNode *);
-        static const Scaleform::HeapPT::DualTNode * GetChild(const Scaleform::HeapPT::DualTNode *, unsigned __int64);
-        static Scaleform::HeapPT::DualTNode * GetChild(Scaleform::HeapPT::DualTNode *, unsigned __int64);
-        static Scaleform::HeapPT::DualTNode ** GetChildPtr(Scaleform::HeapPT::DualTNode *, unsigned __int64);
-        static const Scaleform::HeapPT::DualTNode * GetParent(const Scaleform::HeapPT::DualTNode *);
-        static Scaleform::HeapPT::DualTNode * GetParent(Scaleform::HeapPT::DualTNode *);
-        static void SetParent(Scaleform::HeapPT::DualTNode *, Scaleform::HeapPT::DualTNode *);
-        static void SetChild(Scaleform::HeapPT::DualTNode *, unsigned __int64, Scaleform::HeapPT::DualTNode *);
-        static void ClearLinks(Scaleform::HeapPT::DualTNode *);
+        static UPInt GetKey(const DualTNode *node) { return node->Size; }
+        static DualTNode *GetChild(DualTNode *node, UPInt i) { return node->Child[i]; }
+        static const DualTNode *GetChild(const DualTNode *node, UPInt i) { return node->Child[i]; }
+        static DualTNode **GetChildPtr(DualTNode *node, UPInt i) { return &node->Child[i]; }
+
+        static DualTNode *GetParent(DualTNode *node) { return node->Parent; }
+        static const DualTNode *GetParent(const DualTNode *node) { return node->Parent; }
+
+        static void SetParent(DualTNode *node, DualTNode *parent) { node->Parent = parent; }
+        static void SetChild(DualTNode *node, UPInt i, DualTNode *child) { node->Child[i] = child; }
+        static void ClearLinks(DualTNode *node) { node->Parent = node->Child[0] = node->Child[1] = 0; }
     };
     struct AddrAccessor {
-        static unsigned __int64 GetKey(const Scaleform::HeapPT::DualTNode *);
-        static const Scaleform::HeapPT::DualTNode * GetChild(const Scaleform::HeapPT::DualTNode *, unsigned __int64);
-        static Scaleform::HeapPT::DualTNode * GetChild(Scaleform::HeapPT::DualTNode *, unsigned __int64);
-        static Scaleform::HeapPT::DualTNode ** GetChildPtr(Scaleform::HeapPT::DualTNode *, unsigned __int64);
-        static const Scaleform::HeapPT::DualTNode * GetParent(const Scaleform::HeapPT::DualTNode *);
-        static Scaleform::HeapPT::DualTNode * GetParent(Scaleform::HeapPT::DualTNode *);
-        static void SetParent(Scaleform::HeapPT::DualTNode *, Scaleform::HeapPT::DualTNode *);
-        static void SetChild(Scaleform::HeapPT::DualTNode *, unsigned __int64, Scaleform::HeapPT::DualTNode *);
-        static void ClearLinks(Scaleform::HeapPT::DualTNode *);
+        static UPInt GetKey(const DualTNode *node) { return (UPInt)node; }
+        static DualTNode *GetChild(DualTNode *node, UPInt i) { return node->AddrChild[i]; }
+        static const DualTNode *GetChild(const DualTNode *node, UPInt i) { return node->AddrChild[i]; }
+        static DualTNode **GetChildPtr(DualTNode *node, UPInt i) { return &node->AddrChild[i]; }
+
+        static DualTNode *GetParent(DualTNode *node) { return node->AddrParent; }
+        static const DualTNode *GetParent(const DualTNode *node) { return node->AddrParent; }
+
+        static void SetParent(DualTNode *node, DualTNode *parent) { node->AddrParent = parent; }
+        static void SetChild(DualTNode *node, UPInt i, DualTNode *child) { node->AddrChild[i] = child; }
+        static void ClearLinks(DualTNode *node) { node->AddrParent = node->AddrChild[0] = node->AddrChild[1] = 0; }
     };
     typedef Scaleform::HeapPT::DualTNode FreeNode;
     typedef Scaleform::RadixTreeMulti<Scaleform::HeapPT::DualTNode, Scaleform::HeapPT::AllocLite::SizeAccessor> SizeTreeType;

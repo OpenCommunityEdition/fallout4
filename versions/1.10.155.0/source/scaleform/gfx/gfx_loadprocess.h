@@ -35,85 +35,127 @@ public:
     LoadProcess(Scaleform::GFx::MovieDataDef *, Scaleform::GFx::LoadStates *, unsigned int);
     virtual ~LoadProcess();
     bool BeginSWFLoading(Scaleform::File *);
-    void SetBindProcess(Scaleform::GFx::MovieBindProcess *);
-    void SetJpegHeader(Scaleform::Render::JPEG::TablesHeader *);
-    Scaleform::Render::JPEG::TablesHeader * GetJpegHeader() const;
+    void SetBindProcess(Scaleform::GFx::MovieBindProcess * pbindProcess) { pBindProcess = pbindProcess; }
+    void SetJpegHeader(Scaleform::Render::JPEG::TablesHeader * pjpegTables) { pJpegTables = pjpegTables; }
+    Scaleform::Render::JPEG::TablesHeader * GetJpegHeader() const { return pJpegTables; }
     Scaleform::GFx::MovieDataDef * GetDataDef_Unsafe() const { return pDataDef_Unsafe; }
-    const Scaleform::GFx::SWFProcessInfo & GetProcessInfo() const;
+    const Scaleform::GFx::SWFProcessInfo & GetProcessInfo() const { return ProcessInfo; }
     Scaleform::GFx::MovieDataDef::LoadTaskData * GetLoadTaskData() const;
-    const char * GetFileURL() const;
-    unsigned int GetVersion() const;
-    unsigned int GetLoadingFrame() const;
-    unsigned int GetTotalFrames() const;
-    const Scaleform::GFx::ExporterInfo * GetExporterInfo() const;
+    const char * GetFileURL() const { return pLoadData->GetFileURL(); }
+    unsigned int GetVersion() const { return pLoadData->GetVersion(); }
+    unsigned int GetLoadingFrame() const { return pLoadData->LoadingFrame; }
+    unsigned int GetTotalFrames() const { return pLoadData->GetTotalFrames(); }
+    const Scaleform::GFx::ExporterInfo * GetExporterInfo() const { return pLoadData->GetExporterInfo(); }
     Scaleform::GFx::ResourceWeakLib * GetWeakLib() const;
-    Scaleform::GFx::LoadStates * GetLoadStates() const;
+    Scaleform::GFx::LoadStates * GetLoadStates() const { return pLoadStates; }
     Scaleform::GFx::MovieDefBindStates * GetBindStates() const;
-    Scaleform::GFx::Stream * GetStream();
-    void SetAltStream(Scaleform::GFx::Stream *);
+    Scaleform::GFx::Stream * GetStream() { return pAltStream ? pAltStream : &ProcessInfo.Stream; }
+    void SetAltStream(Scaleform::GFx::Stream * pstream) { pAltStream = pstream; }
     bool HasAltStream() const;
-    unsigned char ReadU8();
-    unsigned short ReadU16();
-    unsigned long ReadU32();
+    unsigned char ReadU8() { return GetStream()->ReadU8(); }
+    unsigned short ReadU16() { return GetStream()->ReadU16(); }
+    unsigned long ReadU32() { return GetStream()->ReadU32(); }
     char ReadS8();
-    short ReadS16();
+    short ReadS16() { return GetStream()->ReadS16(); }
     long ReadS32();
-    void AlignStream();
-    Scaleform::File * GetUnderlyingFile();
-    int GetTagEndPosition();
-    int Tell();
-    void SetPosition(int);
+    void AlignStream() { GetStream()->Align(); }
+    Scaleform::File * GetUnderlyingFile() { return GetStream()->GetUnderlyingFile(); }
+    int GetTagEndPosition() { return GetStream()->GetTagEndPosition(); }
+    int Tell() { return GetStream()->Tell(); }
+    void SetPosition(int pos) { GetStream()->SetPosition(pos); }
     void ReadRgbaTag(Scaleform::Render::Color *, Scaleform::GFx::TagType);
-    Scaleform::GFx::LogState * GetLogState() const;
-    Scaleform::Log * GetLog() const;
+    Scaleform::GFx::LogState * GetLogState() const { return pLoadStates->GetLogState(); }
+    Scaleform::Log * GetLog() const { return pLoadStates->GetLog(); }
     bool IsVerboseParse() const { return ParseFlags & 1; }
     bool IsVerboseParseShape() const;
     bool IsVerboseParseMorphShape() const;
     bool IsVerboseParseAction() const;
     bool IsLoadingImageData() const { return true; }
     bool IsLoadingFontShapes() const { return true; }
-    Scaleform::MemoryHeap * GetLoadHeap() const;
+    Scaleform::MemoryHeap * GetLoadHeap() const { return pLoadData->GetHeap(); }
     Scaleform::MemoryHeap * GetLoadImageHeap() const;
-    void SetMetadata(unsigned char *, unsigned int);
-    void SetFileAttributesA(unsigned int);
-    unsigned int GetFileAttributesA() const;
-    void * AllocTagMemory(unsigned __int64);
+    void SetMetadata(unsigned char * pdata, unsigned int size) { pLoadData->SetMetadata(pdata, size); }
+    void SetFileAttributesA(unsigned int attrs) { pLoadData->SetFileAttributesA(attrs); }
+    unsigned int GetFileAttributesA() const { return pLoadData->GetFileAttributesA(); }
+    void * AllocTagMemory(unsigned __int64 bytes) { return pLoadData->AllocTagMemory(bytes); }
     Scaleform::GFx::ResourceId GetNextGradientId();
-    Scaleform::GFx::ResourceHandle AddNewResourceHandle(Scaleform::GFx::ResourceId);
-    void AddResource(Scaleform::GFx::ResourceId, Scaleform::GFx::Resource *);
-    void AddCharacter(Scaleform::GFx::ResourceId, Scaleform::GFx::CharacterDef *);
+    Scaleform::GFx::ResourceHandle AddNewResourceHandle(Scaleform::GFx::ResourceId rid) { return pLoadData->AddNewResourceHandle(rid); }
+    void AddResource(Scaleform::GFx::ResourceId rid, Scaleform::GFx::Resource * pres) {
+        if (LoadState == LS_LoadingRoot)
+            pLoadData->AddResource(rid, pres);
+    }
+
+    void AddCharacter(Scaleform::GFx::ResourceId rid, Scaleform::GFx::CharacterDef * pdef) {
+        pdef->SetId(rid);
+        pLoadData->AddCharacter(rid, pdef);
+    }
+
     Scaleform::GFx::ResourceHandle AddDataResource(Scaleform::GFx::ResourceId, const Scaleform::GFx::ResourceData &);
     Scaleform::GFx::ResourceHandle AddFontDataResource(Scaleform::GFx::ResourceId, Scaleform::Render::Font *);
     void AddImageResource(Scaleform::GFx::ResourceId, Scaleform::Render::ImageSource *);
     void AddImportData(Scaleform::GFx::ImportData *);
-    void ExportResource(const Scaleform::String &, Scaleform::GFx::ResourceId, const Scaleform::GFx::ResourceHandle &);
-    bool GetResourceHandle(Scaleform::GFx::ResourceHandle *, Scaleform::GFx::ResourceId) const;
-    Scaleform::Render::Font * GetFontData(Scaleform::GFx::ResourceId);
+    void ExportResource(const Scaleform::String & symbol, Scaleform::GFx::ResourceId rid, const Scaleform::GFx::ResourceHandle & pres) {
+        pLoadData->ExportResource(symbol, rid, pres);
+    }
+
+    bool GetResourceHandle(Scaleform::GFx::ResourceHandle * phandle, Scaleform::GFx::ResourceId rid) const {
+        return pLoadData->GetResourceHandle(phandle, rid);
+    }
+
+    Scaleform::Render::Font * GetFontData(Scaleform::GFx::ResourceId rid) { return pLoadData->GetFontData(rid); }
     Scaleform::GFx::FrameBindData * CreateFrameBindData();
-    void EnterSpriteDef(Scaleform::GFx::TimelineIODef *);
-    void LeaveSpriteDef();
-    Scaleform::GFx::PathAllocator * GetPathAllocator() const;
-    void AddFrameName(const Scaleform::String &, Scaleform::GFx::LogState *);
-    void AddScene(const Scaleform::String &, unsigned int);
-    bool HasScenes() const;
-    Scaleform::GFx::MovieDataDef::SceneInfo * GetScene(unsigned __int64);
+    void EnterSpriteDef(Scaleform::GFx::TimelineIODef * pdef) {
+        LoadState = LS_LoadingSprite;
+        pTimelineDef = pdef;
+    }
+
+    void LeaveSpriteDef() {
+        LoadState = LS_LoadingRoot;
+        pTimelineDef = 0;
+    }
+
+    Scaleform::GFx::PathAllocator * GetPathAllocator() const { return pLoadData->GetPathAllocator(); }
+    void AddFrameName(const Scaleform::String & name, Scaleform::GFx::LogState * plog) {
+        if (LoadState == LS_LoadingSprite)
+            pTimelineDef->AddFrameName(name, plog);
+        else
+            pLoadData->AddFrameName(name, plog);
+    }
+
+    void AddScene(const Scaleform::String & name, unsigned int offset) { pLoadData->AddScene(name, offset); }
+    bool HasScenes() const { return pLoadData->HasScenes(); }
+    Scaleform::GFx::MovieDataDef::SceneInfo * GetScene(unsigned __int64 index) { return pLoadData->GetScene(index); }
     const Scaleform::GFx::MovieDataDef::SceneInfo * GetScene(unsigned __int64) const;
     Scaleform::GFx::MovieDataDef::SceneInfo * GetScenes(unsigned __int64 *);
     const Scaleform::GFx::MovieDataDef::SceneInfo * GetScenes(unsigned __int64 *) const;
-    void AddExecuteTag(Scaleform::GFx::ExecuteTag *);
-    void AddInitAction(Scaleform::GFx::ResourceId, Scaleform::GFx::ExecuteTag *);
+    void AddExecuteTag(Scaleform::GFx::ExecuteTag * ptag) { FrameTags[LoadState].PushBack(ptag); }
+    void AddInitAction(Scaleform::GFx::ResourceId spriteId, Scaleform::GFx::ExecuteTag * ptag) { InitActionTags.PushBack(ptag); }
     unsigned __int64 GetInitActionTagsNum() const;
-    unsigned int GetASInitActionTagsNum() const;
-    void IncASInitActionTagsNum();
+    unsigned int GetASInitActionTagsNum() const { return ASInitActionTagsNum; }
+    void IncASInitActionTagsNum() { ++ASInitActionTagsNum; }
     Scaleform::GFx::TimelineDef::Frame TagArrayToFrame(Scaleform::Array<Scaleform::GFx::ExecuteTag *, 2, Scaleform::ArrayConstPolicy<32, 16, 0> > &);
     void CommitFrameTags();
     void CleanupFrameTags();
-    bool FrameTagsAvailable() const;
-    void SetTempBindData(Scaleform::GFx::TempBindData *);
-    Scaleform::GFx::TempBindData * GetTempBindData() const;
-    void ReportProgress(const Scaleform::String &, const Scaleform::GFx::TagInfo &, bool);
-    virtual void Execute();
-    virtual void OnAbandon(bool);
+    bool FrameTagsAvailable() const {
+        return FrameTags[LoadState].GetSize() > 0 || (LoadState == LS_LoadingRoot && InitActionTags.GetSize() > 0);
+    }
+
+    void SetTempBindData(Scaleform::GFx::TempBindData * pdata) { pTempBindData = pdata; }
+    Scaleform::GFx::TempBindData * GetTempBindData() const { return pTempBindData; }
+    void ReportProgress(const Scaleform::String & fileUrl, const Scaleform::GFx::TagInfo & info, bool loadedAll) {
+        ProgressHandler *phandler = pLoadStates->GetProgressHandler();
+        if (phandler)
+            phandler->LoadTagUpdate(ProgressHandler::TagInfo(fileUrl, info.TagType, info.TagOffset, info.TagLength, info.TagDataOffset), loadedAll);
+    }
+
+    virtual void Execute() { pLoadData->Read(this, pBindProcess); }
+    virtual void OnAbandon(bool started) {
+        if (started)
+            pLoadData->OnMovieDataDefRelease();
+        if (pBindProcess && !started)
+            pBindProcess->SetBindState(MovieDefImpl::BS_Canceled);
+    }
+
     bool GetNextCodeOffset(int *);
 private:
     unsigned int ParseFlags;  // 0x28

@@ -1,4 +1,5 @@
 #pragma once
+#include "bscore/bscrc32.h"
 #include "bsmain/bspointerhandle.h"
 #include "bspathfinding/imovementparameters.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
@@ -22,7 +23,9 @@ public:
     void SetParameters(const float, const float, const float, const NiPoint3 &, const float);
     virtual unsigned int GetType() const;
     static unsigned int GetClassType() {
-        static unsigned int icrc = GenerateClassType("MovementParametersFixed");
+        static unsigned int icrc = 0;
+        if (!icrc)
+            BSCRC32::GenerateCRC(icrc, "MovementParametersFixed");
         return icrc;
     }
     virtual void Write(BSPathingStreamWrite & arStream) const;

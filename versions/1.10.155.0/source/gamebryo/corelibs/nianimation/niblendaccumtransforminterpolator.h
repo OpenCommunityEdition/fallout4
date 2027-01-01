@@ -66,6 +66,11 @@ protected:
     bool StoreSingleValue(float fTime, NiObjectNET *pkInterpTarget, NiQuatTransform &kValue);
     bool BlendValues(float, NiObjectNET *, NiQuatTransform &);
     virtual bool ReallocateArrays();
+#ifdef BETAVERSION
+public:
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+protected:
+#endif
     void CalculateSingleValue(float fTime, NiObjectNET *pkInterpTarget);
     void CalculateValue(unsigned char ucIndex, float fTime, NiObjectNET *pkInterpTarget);
 public:

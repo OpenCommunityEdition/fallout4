@@ -6,7 +6,7 @@ class hkpSolverResults;
 struct hkpImpulseLimitBreachedElem;
 struct hkpImpulseLimitBreachedHeader;
 
-struct hkpImpulseLimitBreachedElem {
+struct __declspec(align(16)) hkpImpulseLimitBreachedElem {
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkpImpulseLimitBreachedElem);
     unsigned short m_type;
     unsigned short m_isContact;

@@ -37,6 +37,11 @@ public:
     virtual bool IsColorAValueSupported() const;
 protected:
     virtual bool InterpolatorIsCorrectType(NiInterpolator *pkInterpolator) const;
+#ifdef BETAVERSION
+public:
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+protected:
+#endif
     bool StoreSingleValue(float fTime, NiObjectNET *pkInterpTarget, NiColorA &kValue);
     bool BlendValues(float fTime, NiObjectNET *pkInterpTarget, NiColorA &kValue);
 public:

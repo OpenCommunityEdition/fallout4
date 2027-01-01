@@ -30,6 +30,9 @@ public:
     const NiPoint3 &GetDirection() const;
     void SetDirection(const NiPoint3 &kDirection);
     virtual void ProcessClone(NiCloningProcess &kCloning);
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+#endif
 protected:
     void UpdateNoAttenuationNoDist(float fTime, NiPSysData *pkData);
     void UpdateNoAttenuationNoDirNoDist(float, NiPSysData *);

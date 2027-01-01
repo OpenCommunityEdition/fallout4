@@ -56,4 +56,7 @@ private:
     const BSPackedTaskQueue &operator=(const BSPackedTaskQueue &);
     BSTCommonScrapHeapMessageQueue<BSPackedTask> Queue;
     UNPACKFUNC pUnpackFunc;
+#ifdef BETAVERSION
+    bool bProcessing;
+#endif
 };

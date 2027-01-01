@@ -80,6 +80,9 @@ public:
     Instance();
     virtual ~Instance();
     virtual void PostLinkObject(NiStream &);
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+#endif
     void UpdateModelBound(NiBound &arBound);
     Instance *MakeClone(NiCloningProcess &arProcess);
     void SetRootParent(const NiAVObject *apParent) { pRootParent = apParent; }

@@ -5,7 +5,11 @@
 #include "bscore/bssafesleep.h"
 
 #undef BS_FILE
+#ifdef BS_ALT_BSNONREENTRANTSPINLOCK   // some objects found this header by another path
+#define BS_FILE "g:\\_f4\\code\\gamesln\\bscore\\BSNonReentrantSpinLock.h"
+#else
 #define BS_FILE "g:\\_F4\\Code\\GameSln\\BSCore/BSNonReentrantSpinLock.h"
+#endif
 
 // A lock that spins, for very short sections. Its thread must not lock it again.
 class BSNonReentrantSpinLock {

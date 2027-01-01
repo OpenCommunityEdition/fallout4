@@ -7,7 +7,7 @@ class hkpJacobianSchema;
 class hkpSolverResults;
 class hkpVelocityAccumulator;
 
-class hkpJacobianHeaderSchema {
+class __declspec(align(16)) hkpJacobianHeaderSchema {
 public:
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkpJacobianHeaderSchema);
     void initHeader(hkpConstraintInstance *, const int, const int, hkpSolverResults *, const int);

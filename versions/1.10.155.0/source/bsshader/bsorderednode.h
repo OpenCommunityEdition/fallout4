@@ -28,6 +28,9 @@ public:
     virtual void OnVisible(NiCullingProcess & arCuller);
     virtual void UpdateDownwardPass(NiUpdateData & arUpdateData, unsigned int auFlags);
     virtual void UpdateSelectedDownwardPass(NiUpdateData & arUpdateData, unsigned int auFlags);
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+#endif
 protected:
     void UpdateOrderedBound();
 public:

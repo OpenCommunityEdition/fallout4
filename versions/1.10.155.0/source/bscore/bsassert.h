@@ -12,12 +12,13 @@ void Warning(const char *pFormat, ...);
 }
 
 #ifdef BETAVERSION
+// No do { } while (0) around it: the compiler inlines functions with a loop differently, and the original has none.
 #define BSASSERT(line, condition, ...) \
-    do { \
-        bool bCondition = (condition); \
-        if (!bCondition) \
+    { \
+        bool b = (condition) ? true : false; \
+        if (!b) \
             BSCoreMessage::Assert(BS_FILE, line, __VA_ARGS__); \
-    } while (0)
+    }
 #else
 #define BSASSERT(line, condition, ...) ((void)0)
 #endif

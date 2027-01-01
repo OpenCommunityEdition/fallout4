@@ -610,7 +610,7 @@ void EntryDBBase<Traits>::OnWaitForEntry(EntryType *apEntry, bool abFlush, unsig
 template <class Traits>
 ErrorCode EntryDBBase<Traits>::Request(const char *apNameText, const ID &arNameID, HandleType &arResult, bool abCreateIfNotExist,
                                        unsigned int aPriority, const UserArgsType &arUserArgs) {
-    EntryType *pentry;
+    EntryType *pentry = 0;
     ErrorCode eresult = EC_NOT_EXIST;
     if (GetEntry(arNameID, pentry, abCreateIfNotExist)) {
         // The handle has a reference to the same entry already: it gives that back first, and gets the new one.
@@ -624,7 +624,7 @@ ErrorCode EntryDBBase<Traits>::Request(const char *apNameText, const ID &arNameI
 template <class Traits>
 ErrorCode EntryDBBase<Traits>::Demand(const char *apNameText, const ID &arNameID, HandleType &arResult, bool abCreateIfNotExist,
                                       const UserArgsType &arUserArgs) {
-    EntryType *pentry;
+    EntryType *pentry = 0;
     ErrorCode eresult = EC_NOT_EXIST;
     if (GetEntry(arNameID, pentry, abCreateIfNotExist)) {
         if (arResult == pentry)

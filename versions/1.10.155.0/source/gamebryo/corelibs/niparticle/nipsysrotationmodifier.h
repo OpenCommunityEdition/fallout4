@@ -42,6 +42,9 @@ public:
     const NiPoint3 &GetInitialAxis() const;
     void SetInitialAxis(const NiPoint3 &);
     virtual void PostLinkObject(NiStream &kStream);
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+#endif
     static const NiRTTI ms_RTTI;
 protected:
     float m_fInitialRotSpeed;

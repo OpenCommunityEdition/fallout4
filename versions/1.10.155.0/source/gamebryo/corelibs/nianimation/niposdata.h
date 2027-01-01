@@ -19,6 +19,9 @@ public:
     static NiObject *CreateObject();
     NiPosData() : m_uiNumKeys(0), m_pkKeys(0), m_eType(NiAnimationKey::NOINTERP), m_ucKeySize(0) {}
     virtual ~NiPosData();
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+#endif
     unsigned int GetNumKeys() const { return m_uiNumKeys; }
     NiPosKey *GetAnim(unsigned int &iNumKeys, NiAnimationKey::KeyType &eType, unsigned char &ucSize) const {
         iNumKeys = m_uiNumKeys;

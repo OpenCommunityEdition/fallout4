@@ -45,6 +45,9 @@ public:
     virtual void SaveBinary(NiStream &kStream);
     virtual bool IsEqual(NiObject *pkObject);
     virtual ~NiInterpolator();
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+#endif
     void ForceNextUpdate();
     void GetActiveTimeRange(float &arBeginTime, float &arEndTime, bool aZeroRangeOnError) const;
 protected:

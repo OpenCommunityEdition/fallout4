@@ -28,6 +28,9 @@ protected:
 public:
     NiPSysSpawnModifier(const char *pcName, unsigned short usNumSpawnGenerations, float fPercentageSpawned, unsigned short usMinNumToSpawn, unsigned short usMaxNumToSpawn, float fSpawnSpeedChaos, float fSpawnDirChaos, float fLifeSpan, float fLifeSpanVar);
     virtual bool Update(float, NiPSysData *, NiPoint3 *, NiPoint3 *, NiColorA *);
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+#endif
     unsigned short GetNumSpawnGenerations() const;
     void SetNumSpawnGenerations(unsigned short);
     float GetPercentageSpawned() const;

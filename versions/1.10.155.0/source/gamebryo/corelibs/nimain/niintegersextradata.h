@@ -24,6 +24,9 @@ protected:
 public:
     NiIntegersExtraData(const unsigned int uiSize, const int *piValue);
     virtual ~NiIntegersExtraData();
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+#endif
     void SetArray(const unsigned int uiSize, const int *piValue);
     void GetArray(unsigned int &uiSize, int *&piValue) const {
         uiSize = m_uiSize;

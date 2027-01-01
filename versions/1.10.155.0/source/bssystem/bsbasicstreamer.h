@@ -1,6 +1,10 @@
 #pragma once
+#include "bscore/bsassert.h"
 #include "bssystem/bsfixedstring.h"
 #include <string.h>
+
+#undef BS_FILE
+#define BS_FILE "g:\\_F4\\Code\\GameSln\\BSSystem/BSBasicStreamer.h"
 
 // Writes values one after the other into a buffer, and reads them back.
 namespace BSStreamer {
@@ -107,6 +111,7 @@ private:
     const BaseT<Allocator> &operator=(const BaseT<Allocator> &);
 
     void Write(const unsigned char *apSource, unsigned int auiSize) {
+        BSASSERT(269, pLoc + auiSize <= this->QBuffer() + this->QMaxSize(), "BasicStream:: Write past end");
         for (unsigned int i = 0; i < auiSize; ++i) {
             *pLoc = apSource[i];
             ++pLoc;
@@ -114,6 +119,7 @@ private:
     }
 
     void Read(unsigned char *apDest, unsigned int auiSize) const {
+        BSASSERT(285, pLoc + auiSize <= this->QBuffer() + this->QMaxSize(), "BasicStream:: Read past end");
         for (unsigned int i = 0; i < auiSize; ++i) {
             apDest[i] = *pLoc;
             ++pLoc;

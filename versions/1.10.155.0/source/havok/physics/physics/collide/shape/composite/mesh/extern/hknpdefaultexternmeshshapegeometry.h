@@ -9,7 +9,7 @@ class hkVector4f;
 struct hkGeometry;
 struct hkInternalClassMember;
 
-class hknpDefaultExternMeshShapeGeometry : public hknpExternMeshShapeGeometry {
+class __declspec(align(16)) hknpDefaultExternMeshShapeGeometry : public hknpExternMeshShapeGeometry {
 public:
     HK_DECLARE_CLASS_ALLOCATOR(hknpDefaultExternMeshShapeGeometry);
     static const hkClass &staticClass();

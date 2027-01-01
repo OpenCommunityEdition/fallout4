@@ -103,6 +103,10 @@ public:
     int FindCollisionProcessing(NiCollisionGroup::Intersect &kIntr, PropagationMode ePropagationMode1, PropagationMode ePropagationMode2);
     int TestCollisionProcessing(PropagationMode ePropagationMode1, PropagationMode ePropagationMode2);
     virtual void UpdateWorldData(NiUpdateData &UpdateData);
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+    virtual void AddViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+#endif
     void CreateOBB(int);
     void DestroyOBB();
     bool TestOBBCollisions(float fDeltaTime, NiCollisionData *pkTestData, NiAVObject *pThisObj, NiAVObject *pOtherObj, int iMaxDepth, int iTestMaxDepth);

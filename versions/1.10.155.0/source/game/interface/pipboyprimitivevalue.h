@@ -64,7 +64,7 @@ void PipboyPrimitiveValue<T>::Serialize(Json::Value &arSerializer) const {
 }
 
 template <>
-inline void PipboyPrimitiveValue<BSString >::Serialize(Json::Value &arSerializer) const {
+inline void PipboyPrimitiveValue<BSString>::Serialize(Json::Value &arSerializer) const {
     SerialiseString(arSerializer);
 }
 
@@ -100,7 +100,7 @@ void PipboyPrimitiveValue<T>::Serialize(BSBinarySerializer &arSerializer) const 
 }
 
 template <>
-inline void PipboyPrimitiveValue<BSString >::Serialize(BSBinarySerializer &arSerializer) const {
+inline void PipboyPrimitiveValue<BSString>::Serialize(BSBinarySerializer &arSerializer) const {
     SerialiseString(arSerializer);
 }
 
@@ -132,5 +132,5 @@ template <> inline PipboyValue::SERIALIZATION_DATA_TYPE PipboyPrimitiveValue<uns
 template <> inline PipboyValue::SERIALIZATION_DATA_TYPE PipboyPrimitiveValue<float>::GetType() const { return SDT_FLOAT; }
 template <> inline PipboyValue::SERIALIZATION_DATA_TYPE PipboyPrimitiveValue<BSFixedString>::GetType() const { return SDT_STRING; }
 template <> inline PipboyValue::SERIALIZATION_DATA_TYPE PipboyPrimitiveValue<BSFixedStringCS>::GetType() const { return SDT_STRING; }
-template <> inline PipboyValue::SERIALIZATION_DATA_TYPE PipboyPrimitiveValue<BSString >::GetType() const { return SDT_STRING; }
+template <> inline PipboyValue::SERIALIZATION_DATA_TYPE PipboyPrimitiveValue<BSString>::GetType() const { return SDT_STRING; }
 template <> inline PipboyValue::SERIALIZATION_DATA_TYPE PipboyPrimitiveValue<BGSLocalizedString>::GetType() const { return SDT_STRING; }

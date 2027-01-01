@@ -47,7 +47,7 @@ struct hknpShapeKeyPath {
     }
     unsigned int makeKey(unsigned int subkey, int sizeInBits) const {
         const int size = m_size + sizeInBits;
-        const unsigned int shiftedSubkey = ((subkey + 1) << (32 - size)) - 1;
+        const unsigned int shiftedSubkey = ((subkey + 1) << (sizeof(m_key) * 8 - size)) - 1;
         const unsigned int maskedOldKey = m_key & hknpShapeKeyPath_usedBitsMaskTable[m_size];
         return shiftedSubkey | maskedOldKey;
     }

@@ -30,6 +30,11 @@ protected:
 public:
     static const float fSplitBlend;
 protected:
+#ifdef BETAVERSION
+public:
+    bool bCurrentFrameCompute;
+protected:
+#endif
     NiPoint3A kSunVector;  // 0x200
     NiPoint3A kLastSunVector;  // 0x210
     float fSunUpdate;  // 0x220

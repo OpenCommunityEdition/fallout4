@@ -28,6 +28,9 @@ public:
     BSParticleShaderSnowEmitter * GetEnvCubeSnow() const;
     BSParticleShaderRainEmitter * GetEnvCubeRain() const;
     virtual NiTexture * GetBaseTexture() const;
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+#endif
     NiTexture * GetTexture() const { return spBaseTexture; }
     void SetTexture(NiTexture *);
     NiTexture * GetPaletteTexture() const { return spPaletteTexture; }

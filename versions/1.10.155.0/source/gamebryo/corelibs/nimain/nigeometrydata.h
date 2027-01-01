@@ -118,6 +118,9 @@ public:
     virtual void SaveBinary(NiStream &kStream);
     virtual bool IsEqual(NiObject *pkObject);
     virtual ~NiGeometryData();
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+#endif
     void CreateVertices(bool bInitialize);
     unsigned short GetVertexCount() const;
     const TConstPtrAllocation<NiPoint3> &GetVertices() const { return VertexA; }

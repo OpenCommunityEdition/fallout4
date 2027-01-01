@@ -42,6 +42,9 @@ public:
     static const BSFixedString &Tag() { return TagS; }
     static BSPositionData *CreateFromVertexIndexData(void *apVertexData, unsigned short *apIndexData, unsigned int aNumVertex, unsigned int aNumIndices, const VertexDescInfo &arVertexDesc, bool aHasSkinData);
     virtual bool KeepForExport() const { return true; }
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+#endif
     void IncUsers() { ++uiUsers; }
     void DecUsers() { --uiUsers; }
     unsigned int QUsers() const { return uiUsers; }

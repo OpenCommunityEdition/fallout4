@@ -43,5 +43,5 @@ public:
     hknpInplaceTriangleShape(float);
     hknpTriangleShape *getTriangleShape() const;
 protected:
-    unsigned char m_buffer[240];
+    __declspec(align(16)) unsigned char m_buffer[240];
 };

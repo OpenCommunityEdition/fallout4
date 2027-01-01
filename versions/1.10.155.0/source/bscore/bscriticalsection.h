@@ -14,12 +14,20 @@ public:
     void Unlock();
     bool TryLock();
     void Wait();
+#ifdef BETAVERSION
+    unsigned int QCurrentLockCount() const { return uiLockCount; }
+#endif
 
     static void OutputTrackingInfo();
     void InitWithSpinCount(unsigned long auiSpinCount);
 
 protected:
     CRITICAL_SECTION CriticalSection;
+#ifdef BETAVERSION
+    unsigned long ulThreadOwner;
+    unsigned long ulPrevOwner;
+    unsigned int uiLockCount;
+#endif
 };
 
 #include "bscore/win32/bscriticalsection_win32.inl"

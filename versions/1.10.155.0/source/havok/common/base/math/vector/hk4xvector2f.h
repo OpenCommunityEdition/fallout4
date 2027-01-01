@@ -1,9 +1,8 @@
 #pragma once
+#include "havok/common/base/math/vector/hkvector4util.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
 
 class hk4xVector2f;
-class hkSimdFloat32;
-class hkVector4fComparison;
 
 class hk4xVector2f {
 public:
@@ -15,6 +14,8 @@ public:
     void set(const hkVector4f &, const hkVector4f &, const hkVector4f &, const hkVector4f &, const hkVector4f &, const hkVector4f &, const hkVector4f &);
     void set(const hkSimdFloat32 &, const hkSimdFloat32 &);
     void transform(const hkVector4f &, const hkVector4f &, const hkVector4f &, hkVector4f &);
+    template <hkVectorPermutation::Permutation P> void setPermutation(const hk4xVector2f &a);
+    template <int M> void setSelect(const hk4xVector2f &a0, const hk4xVector2f &b0);
     void setSelect(const hkVector4fComparison &cmp, const hk4xVector2f &a0, const hk4xVector2f &b0);
     static void getFromArray(const hk4xVector2f *, unsigned int, hkSimdFloat32 &, hkSimdFloat32 &);
     static hk4xVector2f getFromArray2D(const hk4xVector2f *, unsigned int);
@@ -23,3 +24,5 @@ public:
     hkVector4f m_x;
     hkVector4f m_y;
 };
+
+#include "havok/common/base/math/vector/hk4xvector2f.inl"

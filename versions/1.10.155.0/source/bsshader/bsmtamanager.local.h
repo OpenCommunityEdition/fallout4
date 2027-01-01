@@ -65,6 +65,9 @@ public:
     void Reset();
     BSTArray<BSMTAManager::RegisterBatchRendererPassTask, BSTArrayHeapAllocator> RegisterBatchRendererPassA;  // 0x0
     BSTArray<BSMTAManager::RegisterGeometryGroupPassTask, BSTArrayHeapAllocator> RegisterGeometryGroupPassA;  // 0x18
+#ifdef BETAVERSION
+    BSShaderAccumulator::DebugStats Stats;
+#endif
     BSEventFlag FinishedEvent;  // 0x30
 };
 

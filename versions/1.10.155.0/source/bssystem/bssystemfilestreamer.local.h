@@ -33,6 +33,9 @@ struct Entry {
     ControlRequest *pWaiting;
     unsigned __int64 uiFileVersion;
     Entry *pReloadRight;
+#ifdef BETAVERSION
+    unsigned __int64 LastTouchTime;
+#endif
     unsigned int uiID;
     volatile unsigned int uiBusy;
     BSTAtomicValue<unsigned int> PinCtrl;

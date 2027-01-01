@@ -113,12 +113,23 @@ protected:
 public:
     NiGeometry();
     virtual void UpdateWorldBound();
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+#endif
     static const NiRTTI ms_RTTI;
+#ifdef BETAVERSION
+protected:
+    static unsigned int uiTotalGeometryCount;
+public:
+#endif
 protected:
     NiPointer<NiProperty> spProperties[2];
     NiPointer<NiGeometryData> m_spModelData;
     NiPointer<NiSkinInstance> m_spSkinInstance;
     void *pRendererData;
+#ifdef BETAVERSION
+    unsigned int uiContext;
+#endif
 };
 
 #include "gamebryo/corelibs/nimain/nigeometry.inl"

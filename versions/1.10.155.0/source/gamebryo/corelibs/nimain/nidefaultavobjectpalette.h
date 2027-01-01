@@ -32,6 +32,9 @@ public:
     virtual void SetAVObject(const BSFixedString &arName, NiAVObject *pkObj);
     virtual void ProcessClone(NiCloningProcess &kCloning);
     virtual void ResetAndFillFromScenegraph();
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+#endif
     unsigned int GetObjectCount();
     static const NiRTTI ms_RTTI;
 protected:

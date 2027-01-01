@@ -33,6 +33,10 @@ protected:
 public:
     NiCollisionObject(NiAVObject *pkSceneObject);
     virtual ~NiCollisionObject() = 0;
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+    virtual void AddViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+#endif
     NiAVObject *GetSceneGraphObject() const { return m_pkSceneObject; }
     static const NiRTTI ms_RTTI;
 protected:

@@ -25,6 +25,11 @@ public:
 protected:
     virtual bool InterpTargetIsCorrectType(NiObjectNET *pkTarget) const;
     virtual void GetTargetBoolValue(bool &bValue);
+#ifdef BETAVERSION
+public:
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+protected:
+#endif
 public:
     static const NiRTTI ms_RTTI;
 };

@@ -29,6 +29,9 @@ public:
     NiFloatKey *GetAnim(unsigned int &uiNumKeys, NiAnimationKey::KeyType &eType, unsigned char &ucSize) const;
     void ReplaceAnim(unsigned int uiNumKeys, NiFloatKey *pkKeys, NiAnimationKey::KeyType eType);
     virtual void ProcessClone(NiCloningProcess &kCloning);
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+#endif
     static const NiRTTI ms_RTTI;
 protected:
     unsigned int m_uiLastIdx;

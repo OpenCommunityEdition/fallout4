@@ -20,6 +20,9 @@ public:
     virtual void Setup(ImageSpaceManager *, ImageSpaceEffectParam *);
     virtual bool IsActive() const;
     virtual bool UpdateParams(ImageSpaceEffectParam *);
+#ifdef BETAVERSION
+    virtual const char *GetEffectName();
+#endif
     static unsigned int GetLocalMapTextureSize();
 private:
     static const unsigned int LOCAL_MAP_TEXTURE_SIZE;

@@ -1,4 +1,7 @@
 #pragma once
+#ifdef BETAVERSION
+#include "bscore/bsstring.h"
+#endif
 #include "bsanimation/bsanimationenums.h"
 #include "bscore/bscoremath.h"
 #include "bscore/bstarray.h"
@@ -102,6 +105,11 @@ private:
     virtual bool CreateDirectionalMinAndMaxArraysImpl(BSTArray<BSTTuple<float, AnimationSpeedInformationTypes::RequestedSpeed>, BSTArrayHeapAllocator> &, BSTArray<BSTTuple<float, AnimationSpeedInformationTypes::RequestedSpeed>, BSTArrayHeapAllocator> &) const = 0;
     virtual const BSFixedString & GetContourTypeImpl() const = 0;
     virtual void LoadBinaryImpl(NiBinaryStream &, const unsigned int) = 0;
+#ifdef BETAVERSION
+    virtual void GetDebugInfoStringImpl(const unsigned int, BSStaticStringT<260> &) const = 0;
+    virtual void SaveBinaryImpl(NiBinaryStream &) const = 0;
+    virtual void PostPrintDebugInfoImpl(const unsigned int) const;
+#endif
     AnimationSpeedContour(const AnimationSpeedContour &);
 public:
     AnimationSpeedContour();
@@ -140,4 +148,7 @@ public:
 private:
     AnimationSpeedInformation & operator=(const AnimationSpeedInformation &);
     BSTHashMap<BSFixedString, BSTSmartPointer<AnimationSpeedContour, BSTSmartPointerIntrusiveRefCount>, BSTDefaultScatterTable> SpeedCountours;  // 0x0
+#ifdef BETAVERSION
+    _FILETIME ModifyTime;
+#endif
 };

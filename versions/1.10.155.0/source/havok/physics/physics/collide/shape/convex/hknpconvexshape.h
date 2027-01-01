@@ -60,8 +60,8 @@ protected:
     hknpConvexShape(int numVertices, float radius, int sizeOfBaseClass);
 public:
     hknpConvexShape(hkFinishLoadedObjectFlag);
-    const hkRelArray<hkcdVertex> &getVertices() const;
-    hkRelArray<hkcdVertex> &accessVertices();
+    const hkRelArray<hkcdVertex> &getVertices() const { return m_vertices; }
+    hkRelArray<hkcdVertex> &accessVertices() { return m_vertices; }
     void calcAabbNoRadius(const hkTransformf &transform, hkAabb &aabbOut) const;
     void calcAabbNoRadius(hkAabb &) const;
     void getSupportingVertexRef(const hkVector4f &, hkcdVertex &) const;

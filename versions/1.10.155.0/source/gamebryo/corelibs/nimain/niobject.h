@@ -3,6 +3,9 @@
 #include "gamebryo/corelibs/nimain/nirefobject.h"
 #include "gamebryo/corelibs/nimain/nirtti.h"
 
+#ifdef BETAVERSION
+template <class T> class NiTPrimitiveArray;
+#endif
 class BSDynamicTriShape;
 class BSFadeNode;
 class BSGeometry;
@@ -88,6 +91,10 @@ public:
     unsigned int QFadeNodeDepth() const { return FadeNodeDepth; }
 
     float fTime;
+#ifdef BETAVERSION
+    unsigned int RenderUseDepth;
+    bool bParentsChecked;
+#endif
 
 protected:
     NiCamera *pCamera;
@@ -128,6 +135,9 @@ public:
     virtual bool RegisterStreamables(NiStream &stream);
     virtual void SaveBinary(NiStream &);
     virtual bool IsEqual(NiObject *pObject);
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+#endif
     virtual void ProcessClone(NiCloningProcess &kCloning);
     virtual void PostLinkObject(NiStream &);
     virtual bool StreamCanSkip();
@@ -136,6 +146,11 @@ public:
     virtual NiObjectGroup *GetGroup() const;
     virtual void SetGroup(NiObjectGroup *);
     virtual NiControllerManager *IsNiControllerManager();
+#ifdef BETAVERSION
+private:
+    virtual void AddViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+public:
+#endif
     bool IsExactKindOf(const NiRTTI *pkRTTI) const { return GetRTTI() == pkRTTI; }
     static bool IsExactKindOf(const NiRTTI *pkRTTI, const NiObject *pkObject) {
         if (!pkObject)

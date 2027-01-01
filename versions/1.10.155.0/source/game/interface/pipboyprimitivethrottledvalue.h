@@ -8,7 +8,11 @@
 // When the companion app gets the new value of a throttled value: once DelayMs have passed, or at once when Predicate(old, new) says so.
 template <class T>
 struct PipboyThrottleSettings {
-    PipboyThrottleSettings() : DelayMs(NO_DELAY) { Predicate = nullptr; }
+
+    PipboyThrottleSettings() {
+        DelayMs = NO_DELAY;
+        Predicate = nullptr;
+    }
 
     static const float NO_DELAY;
 
@@ -56,8 +60,11 @@ PipboyPrimitiveThrottledValue<T>::~PipboyPrimitiveThrottledValue() {
 
 template <class T>
 void PipboyPrimitiveThrottledValue<T>::Update() {
-    if ((DelayMs != PipboyThrottleSettings<T>::NO_DELAY && LastUpdateTimer.Check() && this->Value != LastCleanValue) ||
-        (Predicate && Predicate(LastCleanValue, this->Value))) {
+    if (DelayMs != PipboyThrottleSettings<T>::NO_DELAY && LastUpdateTimer.Check() && LastCleanValue != this->Value) {
+        LastCleanValue = this->Value;
+        LastUpdateTimer.Reset(DelayMs);
+        this->SetDirtyToCompanion();
+    } else if (Predicate && Predicate(LastCleanValue, this->Value)) {
         LastCleanValue = this->Value;
         if (DelayMs != PipboyThrottleSettings<T>::NO_DELAY)
             LastUpdateTimer.Reset(DelayMs);

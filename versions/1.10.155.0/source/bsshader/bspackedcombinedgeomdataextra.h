@@ -89,6 +89,9 @@ protected:
     unsigned int uiTotalPrims;  // 0x9c
     float fExtraLeafAnimDatas[2];  // 0xa0
     bool bOwnShapeData;  // 0xa8
+#ifdef BETAVERSION
+    bool needPickingData;
+#endif
 };
 
 class BSPackedSharedGeometryBuilder : public BSStaticTriShapeDB::Builder {

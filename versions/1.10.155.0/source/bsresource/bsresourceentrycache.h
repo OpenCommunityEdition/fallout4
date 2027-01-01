@@ -289,7 +289,8 @@ typename REntryCache<Traits>::EntryType *REntryCache<Traits>::Acquire(const ID &
 
         if (!ppresult) {
             if (TryAcquireWriteOrResetCtrl(sleeper)) {
-                unsigned int uinewSize = TableSize * 2;
+                unsigned int uioldSize = TableSize;
+                unsigned int uinewSize = uioldSize + uioldSize;
                 EntryType **ppnewTable = static_cast<EntryType **>(AllocPol::Allocate(uinewSize * sizeof(EntryType *)));
                 memset(ppnewTable, 0, uinewSize * sizeof(EntryType *));
                 for (unsigned int ui = 0; ui < TableSize; ++ui) {
@@ -300,8 +301,8 @@ typename REntryCache<Traits>::EntryType *REntryCache<Traits>::Acquire(const ID &
                 arFunctor(*presult);
                 AddToFreshTable(ppnewTable, uinewSize, presult);
                 AllocPol::Deallocate(ppTable);
-                TableSize = uinewSize;
                 ppTable = ppnewTable;
+                TableSize = uinewSize;
                 unsigned int uinewMax = uinewSize * 2 / 3;
                 MaxActive = uinewMax < 16 ? 16 : uinewMax;
                 ++Active;
@@ -362,7 +363,8 @@ typename REntryCache<Traits>::EntryType *REntryCache<Traits>::AcquireFresh(const
             }
         } else {
             if (TryAcquireWriteOrResetCtrl(sleeper)) {
-                unsigned int uinewSize = TableSize * 2;
+                unsigned int uioldSize = TableSize;
+                unsigned int uinewSize = uioldSize + uioldSize;
                 EntryType **ppnewTable = static_cast<EntryType **>(AllocPol::Allocate(uinewSize * sizeof(EntryType *)));
                 memset(ppnewTable, 0, uinewSize * sizeof(EntryType *));
                 for (unsigned int ui = 0; ui < TableSize; ++ui) {
@@ -372,8 +374,8 @@ typename REntryCache<Traits>::EntryType *REntryCache<Traits>::AcquireFresh(const
                 presult = Create(arID, static_cast<unsigned int>(RS_DATA_LOCKED) | RS_LOADING);
                 AddToFreshTable(ppnewTable, uinewSize, presult);
                 AllocPol::Deallocate(ppTable);
-                TableSize = uinewSize;
                 ppTable = ppnewTable;
+                TableSize = uinewSize;
                 ++Active;
                 ++Misses;
                 TombstoneCount = 0;
@@ -486,8 +488,9 @@ typename REntryCache<Traits>::EntryType **REntryCache<Traits>::Search(const ID &
 
 template <class Traits>
 void REntryCache<Traits>::AddToFreshTable(EntryType **appTable, unsigned int aTableSize, EntryType *apEntry) {
+    unsigned int index = apEntry->NameID.QFile();
     unsigned int mask = aTableSize - 1;
-    unsigned int index = apEntry->NameID.QFile() & mask;
+    index &= mask;
     unsigned int toexamine = mask;
     do {
         if (!appTable[index]) {

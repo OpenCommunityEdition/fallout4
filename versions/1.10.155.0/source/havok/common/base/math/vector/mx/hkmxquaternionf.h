@@ -1,4 +1,7 @@
 #pragma once
+#include "havok/common/base/math/matrix/hkrotationf.h"
+#include "havok/common/base/math/quaternion/hkquaternionf.h"
+#include "havok/common/base/math/vector/hkvector4util.h"
 #include "havok/common/base/math/vector/mx/hkmxvectorf.h"
 #include "havok/common/base/memory/router/hkmemoryrouter.h"
 
@@ -12,4 +15,8 @@ public:
     void setMulQ(const hkMxQuaternionf<N> &p, const hkMxQuaternionf<N> &q);
     void setMulInverseQ(const hkMxQuaternionf<N> &p, const hkMxQuaternionf<N> &q);
     void setInverseMulQ(const hkMxQuaternionf<N> &, const hkMxQuaternionf<N> &);
+    template <int BYTE_ADDRESS_INCREMENT> void gather(const hkQuaternionf *base);
+    template <int BYTE_ADDRESS_INCREMENT> void convertAndScatter(hkRotationf *__restrict base) const;
 };
+
+#include "havok/common/base/math/vector/mx/hkmxquaternionf.inl"

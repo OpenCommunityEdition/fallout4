@@ -25,32 +25,49 @@ namespace AS3 {
 
 class ASStringNodePtrHashFunc {
 public:
-    unsigned __int64 operator()(const Scaleform::Ptr<Scaleform::GFx::ASStringNode> &) const;
+    unsigned __int64 operator()(const Scaleform::Ptr<Scaleform::GFx::ASStringNode> & node) const { return node->HashFlags; }
 };
 
 class Slots {
+    friend class Traits;
+
 public:
     class CIterator {
-        CIterator(const Scaleform::GFx::AS3::Slots &, Scaleform::GFx::AS3::AbsoluteIndex);
+        CIterator(const Scaleform::GFx::AS3::Slots & parent, Scaleform::GFx::AS3::AbsoluteIndex ind) : Ind(ind), Parent(&parent) { }
     public:
         CIterator(const Scaleform::GFx::AS3::Slots::CIterator &);
         bool operator==(const Scaleform::GFx::AS3::Slots::CIterator &) const;
         bool operator!=(const Scaleform::GFx::AS3::Slots::CIterator &) const;
         Scaleform::GFx::AS3::Slots::CIterator operator++(int);
-        Scaleform::GFx::AS3::Slots::CIterator & operator++();
+        Scaleform::GFx::AS3::Slots::CIterator & operator++() {
+            if (Ind.Get() < 0 || Ind.Get() < Parent->GetSlotInfoNum())
+                ++Ind;
+            return *this;
+        }
+
         Scaleform::GFx::AS3::Slots::CIterator operator--(int);
-        Scaleform::GFx::AS3::Slots::CIterator & operator--();
+        Scaleform::GFx::AS3::Slots::CIterator & operator--() {
+            if (Ind.Get() >= 0)
+                --Ind;
+            return *this;
+        }
+
         bool operator<(const Scaleform::GFx::AS3::Slots::CIterator &);
-        bool operator>(const Scaleform::GFx::AS3::Slots::CIterator &);
-        bool IsEnd() const;
-        const Scaleform::GFx::AS3::SlotInfo & GetSlotInfo() const;
-        Scaleform::GFx::ASStringNode * GetSlotName() const;
+        bool operator>(const Scaleform::GFx::AS3::Slots::CIterator & other) {
+            return Parent == other.Parent && Ind.Get() > other.Ind.Get();
+        }
+
+        bool IsEnd() const { return Ind.Get() >= Parent->GetSlotInfoNum(); }
+        const Scaleform::GFx::AS3::SlotInfo & GetSlotInfo() const { return Parent->GetSlotInfo(Ind); }
+        Scaleform::GFx::ASStringNode * GetSlotName() const { return Parent->GetSlotNameNode(Ind); }
     private:
         Scaleform::GFx::AS3::AbsoluteIndex Ind;  // 0x0
         const Scaleform::GFx::AS3::Slots * Parent;  // 0x8
     };
     struct Pair {
-        Pair(const Scaleform::GFx::AS3::SlotInfo &, const Scaleform::Ptr<Scaleform::GFx::ASStringNode> &);
+        Pair(const Scaleform::GFx::AS3::SlotInfo & value, const Scaleform::Ptr<Scaleform::GFx::ASStringNode> & key) : Key(key), Prev(-1), Value(value) {
+        }
+
         Pair();
         Scaleform::Ptr<Scaleform::GFx::ASStringNode> Key;  // 0x0
         __int64 Prev;  // 0x8
@@ -98,6 +115,18 @@ struct MemberInfo {
 };
 
 class Traits : public Scaleform::GFx::AS3::GASRefCountBase, public Scaleform::GFx::AS3::Slots {
+private:
+    enum {
+        ArrayLikeOffset = 0,
+        ObjectTypeOffset,
+        IsInterfaceOffset,
+        HasTailOffset,
+        IsAbcObjectOffset,
+        IsClassOffset,
+        IsFinalOffset,
+        TmpBitOffset
+    };
+
 public:
     enum QNameFormat {
         qnfWithColons,
@@ -118,27 +147,40 @@ private:
 public:
     Traits(Scaleform::GFx::AS3::VM &, const Scaleform::GFx::AS3::Traits *, bool, bool);
     virtual ~Traits();
-    bool HasConstructorSetup() const;
+    bool HasConstructorSetup() const { return pConstructor.GetPtr() != 0; }
     Scaleform::GFx::AS3::Class & GetConstructor();
     const Scaleform::GFx::AS3::Class & GetConstructor() const;
-    const Scaleform::GFx::AS3::Traits * GetParent() const;
+    const Scaleform::GFx::AS3::Traits * GetParent() const { return pParent.GetPtr(); }
     bool IsParentOf(const Scaleform::GFx::AS3::Traits &) const;
-    Scaleform::GFx::AS3::Class & GetClass();
-    const Scaleform::GFx::AS3::Class & GetClass() const;
+    Scaleform::GFx::AS3::Class & GetClass() {
+        if (!HasConstructorSetup())
+            InitOnDemand();
+        return *pConstructor;
+    }
+
+    const Scaleform::GFx::AS3::Class & GetClass() const {
+         if (!HasConstructorSetup())
+            InitOnDemand();
+        return *pConstructor;
+    }
+
     Scaleform::GFx::AS3::BuiltinTraitsType GetTraitsType() const { return TraitsType; }
     unsigned int GetMemSize() const { return MemSize; }
-    bool IsDynamic() const;
+    bool IsDynamic() const { return ((Flags >> ObjectTypeOffset) & 1) != 0; }
     bool IsSealed() const;
-    bool IsArrayLike() const;
-    bool IsClassTraits() const;
-    bool IsInstanceTraits() const;
-    bool IsInterface() const;
+    bool IsArrayLike() const { return ((Flags >> ArrayLikeOffset) & 1) != 0; }
+    bool IsClassTraits() const { return ((Flags >> IsClassOffset) & 1) != 0; }
+    bool IsInstanceTraits() const { return ((Flags >> IsClassOffset) & 1) == 0; }
+    bool IsInterface() const { return ((Flags >> IsInterfaceOffset) & 1) != 0; }
     bool HasTail() const;
-    bool IsAbcObject() const;
-    bool IsUserDefined() const;
-    bool IsFinal() const;
-    bool IsTmpBit() const;
-    void SetTmpBit(bool) const;
+    bool IsAbcObject() const { return ((Flags >> IsAbcObjectOffset) & 1) != 0; }
+    bool IsUserDefined() const { return IsAbcObject(); }
+    bool IsFinal() const { return ((Flags >> IsFinalOffset) & 1) != 0; }
+    bool IsTmpBit() const { return ((Flags >> TmpBitOffset) & 1) != 0; }
+    void SetTmpBit(bool v) const { 
+        Flags &= ~(1 << TmpBitOffset);
+        Flags |= -__int64(v) & (1 << TmpBitOffset);
+    }
     Scaleform::GFx::AS3::Instances::fl::Namespace & GetPublicNamespace() const;
     Scaleform::GFx::AS3::VM & GetVM() const { return *pVM; }
     Scaleform::GFx::AS3::VTable & GetVT() const;
@@ -153,16 +195,30 @@ public:
     Scaleform::GFx::ASString GetASString(const Scaleform::String &) const;
     Scaleform::GFx::ASString GetASString(const char *, unsigned __int64) const;
     Scaleform::GFx::ASString GetASString(const char *) const;
-    Scaleform::GFx::AS3::CheckResult GetSlotValueUnsafe(Scaleform::GFx::AS3::Value &, Scaleform::GFx::AS3::AbsoluteIndex, Scaleform::GFx::AS3::Object * const) const;
+    Scaleform::GFx::AS3::CheckResult GetSlotValueUnsafe(Scaleform::GFx::AS3::Value & value, Scaleform::GFx::AS3::AbsoluteIndex index, Scaleform::GFx::AS3::Object * const obj) const {
+        return GetSlotInfo(index).GetSlotValueUnsafe(value, obj);
+    }
+
     Scaleform::GFx::AS3::CheckResult GetSlotValueUnsafe(Scaleform::GFx::AS3::Value &, const Scaleform::GFx::ASString &, const Scaleform::GFx::AS3::Instances::fl::Namespace &, Scaleform::GFx::AS3::Object * const) const;
-    Scaleform::GFx::AS3::CheckResult SetSlotValue(Scaleform::GFx::AS3::AbsoluteIndex, const Scaleform::GFx::AS3::Value &, Scaleform::GFx::AS3::Object * const);
+    Scaleform::GFx::AS3::CheckResult SetSlotValue(Scaleform::GFx::AS3::AbsoluteIndex index, const Scaleform::GFx::AS3::Value & value, Scaleform::GFx::AS3::Object * const obj) {
+        return GetSlotInfo(index).SetSlotValue(GetVM(), value, obj);
+    }
+
     Scaleform::GFx::AS3::CheckResult SetSlotValue(const Scaleform::GFx::ASString &, const Scaleform::GFx::AS3::Instances::fl::Namespace &, const Scaleform::GFx::AS3::Value &, Scaleform::GFx::AS3::Object * const);
     const Scaleform::GFx::AS3::SlotInfo * FindSlotInfo(Scaleform::GFx::AS3::VMAbcFile &, const Scaleform::GFx::AS3::Abc::Multiname &) const;
+
     const Scaleform::GFx::AS3::SlotInfo * FindSlotInfo(const Scaleform::GFx::AS3::Multiname &) const;
-    const Scaleform::GFx::AS3::SlotInfo * FindSlotInfo(const Scaleform::GFx::ASString &, const Scaleform::GFx::AS3::Instances::fl::Namespace &) const;
-    const Scaleform::GFx::AS3::SlotInfo & GetSlotInfo(Scaleform::GFx::AS3::AbsoluteIndex) const;
+
+    const Scaleform::GFx::AS3::SlotInfo * FindSlotInfo(const Scaleform::GFx::ASString & name, const Scaleform::GFx::AS3::Instances::fl::Namespace & ns) const {
+        return Slots::FindSlotInfo(name, ns);
+    }
+
+    const Scaleform::GFx::AS3::SlotInfo & GetSlotInfo(Scaleform::GFx::AS3::AbsoluteIndex index) const { return Slots::GetSlotInfo(index); }
 protected:
-    Scaleform::GFx::AS3::SlotInfo & GetOwnSlotInfo(Scaleform::GFx::AS3::AbsoluteIndex);
+    Scaleform::GFx::AS3::SlotInfo & GetOwnSlotInfo(Scaleform::GFx::AS3::AbsoluteIndex index) {
+        return VArray[index.Get() - FirstOwnSlotNum].Value;
+    }
+
     void SetSlot(Scaleform::GFx::AS3::AbsoluteIndex, const Scaleform::GFx::ASString &, Scaleform::Pickable<const Scaleform::GFx::AS3::Instances::fl::Namespace>, Scaleform::GFx::AS3::VMAbcFile &, const Scaleform::GFx::AS3::Abc::TraitInfo &, bool);
     void AddSlotCPP(const Scaleform::GFx::ASString &, Scaleform::Pickable<const Scaleform::GFx::AS3::Instances::fl::Namespace>, const Scaleform::GFx::AS3::ClassTraits::Traits *, Scaleform::GFx::AS3::SlotInfo::BindingType, Scaleform::GFx::AS3::AbsoluteIndex, bool);
 public:
@@ -180,19 +236,37 @@ protected:
 public:
     void * Alloc() const;
     Scaleform::GFx::AS3::GlobalSlotIndex GetNextPropertyIndex(Scaleform::GFx::AS3::GlobalSlotIndex);
-    Scaleform::GFx::AS3::AbsoluteIndex GetFirstOwnSlotIndex() const;
+    Scaleform::GFx::AS3::AbsoluteIndex GetFirstOwnSlotIndex() const { return FirstOwnSlotInd; }
     Scaleform::GFx::AS3::Slots::CIterator BeginFirstOwnSlot() const;
     void ForEachChild_GC(Scaleform::GFx::AS3::RefCountCollector<328> *, const Scaleform::GFx::AS3::Object &, void (*)(Scaleform::GFx::AS3::RefCountCollector<328> *, const Scaleform::GFx::AS3::RefCountBaseGC<328> **)) const;
     virtual void ForEachChild_GC(Scaleform::GFx::AS3::RefCountCollector<328> *, void (*)(Scaleform::GFx::AS3::RefCountCollector<328> *, const Scaleform::GFx::AS3::RefCountBaseGC<328> **)) const;
     void ForEachChild_GC_Slot(Scaleform::GFx::AS3::RefCountCollector<328> *, const Scaleform::GFx::AS3::Object &, void (*)(Scaleform::GFx::AS3::RefCountCollector<328> *, const Scaleform::GFx::AS3::RefCountBaseGC<328> **)) const;
 protected:
-    void SetArrayLike(bool);
-    void SetIsInterface(bool);
-    void SetDynamicType(bool);
-    void SetFinal(bool);
+    void SetArrayLike(bool v) { 
+        Flags &= ~(1 << ArrayLikeOffset);
+        Flags |= -__int64(v) & (1 << ArrayLikeOffset);
+    }
+    void SetIsInterface(bool v) { 
+        Flags &= ~(1 << IsInterfaceOffset);
+        Flags |= -__int64(v) & (1 << IsInterfaceOffset);
+    }
+    void SetDynamicType(bool v) { 
+        Flags &= ~(1 << ObjectTypeOffset);
+        Flags |= -__int64(v) & (1 << ObjectTypeOffset);
+    }
+    void SetFinal(bool v) { 
+        Flags &= ~(1 << IsFinalOffset);
+        Flags |= -__int64(v) & (1 << IsFinalOffset);
+    }
     void SetHasTail(bool);
-    void SetIsAbcObject(bool);
-    void SetIsClassTraits(bool);
+    void SetIsAbcObject(bool v) { 
+        Flags &= ~(1 << IsAbcObjectOffset);
+        Flags |= -__int64(v) & (1 << IsAbcObjectOffset);
+    }
+    void SetIsClassTraits(bool v) { 
+        Flags &= ~(1 << IsClassOffset);
+        Flags |= -__int64(v) & (1 << IsClassOffset);
+    }
     Scaleform::GFx::AS3::SlotInfo::BindingType GetBindingType(Scaleform::GFx::AS3::VMAbcFile &, const Scaleform::GFx::AS3::Abc::Multiname &) const;
     void SetMemSize(unsigned int memSize) { MemSize = memSize; }
     void CalculateMemSize(unsigned int);
@@ -203,10 +277,10 @@ private:
     void Add2VT(Scaleform::GFx::AS3::SlotInfo &, const Scaleform::GFx::AS3::Value &, Scaleform::GFx::AS3::SlotInfo::BindingType);
 protected:
     void Add2VT(const Scaleform::GFx::AS3::ClassInfo &, const Scaleform::GFx::AS3::ThunkInfo &);
-    void SetTraitsType(Scaleform::GFx::AS3::BuiltinTraitsType);
-    void ClearInitScope();
-    void SetConstructor(Scaleform::Pickable<Scaleform::GFx::AS3::Class>);
-    void SetConstructor(Scaleform::GFx::AS3::Class &);
+    void SetTraitsType(Scaleform::GFx::AS3::BuiltinTraitsType traitsType) { TraitsType = traitsType; }
+    void ClearInitScope() { InitScope.Clear(); }
+    void SetConstructor(Scaleform::Pickable<Scaleform::GFx::AS3::Class> c) { pConstructor = c; }
+    void SetConstructor(Scaleform::GFx::AS3::Class & class_) { pConstructor.SetPtr(&class_); }
 private:
     void Add2StoredScopeStack(const Scaleform::GFx::AS3::Value &);
     void StoreScopeStack(const unsigned __int64, const Scaleform::ArrayDH<Scaleform::GFx::AS3::Value, 2, Scaleform::ArrayDefaultPolicy> &);
@@ -223,7 +297,7 @@ protected:
     unsigned __int64 FixedValueSlotNumber;  // 0x60
 private:
     unsigned int MemSize;  // 0x68
-    __int64 Flags;  // 0x70
+    mutable __int64 Flags;  // 0x70
     Scaleform::GFx::AS3::BuiltinTraitsType TraitsType;  // 0x78
     Scaleform::GFx::AS3::VM * pVM;  // 0x80
     Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Class> pConstructor;  // 0x88
@@ -244,11 +318,12 @@ public:
     Traits(Scaleform::GFx::AS3::VM &, const Scaleform::GFx::AS3::ClassInfo &);
     virtual void ForEachChild_GC(Scaleform::GFx::AS3::RefCountCollector<328> *, void (*)(Scaleform::GFx::AS3::RefCountCollector<328> *, const Scaleform::GFx::AS3::RefCountBaseGC<328> **)) const;
     void RegisterSlots();
-    const Scaleform::GFx::AS3::ClassTraits::Traits * GetParent() const;
-    Scaleform::GFx::AS3::InstanceTraits::Traits & GetInstanceTraits() const;
-    bool IsValid() const;
+    const Scaleform::GFx::AS3::ClassTraits::Traits * GetParent() const { return static_cast<const Scaleform::GFx::AS3::ClassTraits::Traits *>(Scaleform::GFx::AS3::Traits::GetParent()); }
+    Scaleform::GFx::AS3::InstanceTraits::Traits & GetInstanceTraits() const { return *ITraits; }
+    bool IsValid() const { return ITraits.GetPtr() != 0; }
     bool IsParentTypeOf(const Scaleform::GFx::AS3::ClassTraits::Traits &) const;
     bool IsOfType(const Scaleform::GFx::AS3::ClassTraits::Traits &) const;
+
     bool CoerceValue(const Scaleform::GFx::AS3::Value &, Scaleform::GFx::AS3::Value &) const;
     virtual Scaleform::GFx::ASString GetName() const;
     virtual Scaleform::GFx::ASString GetQualifiedName(Scaleform::GFx::AS3::Traits::QNameFormat) const;

@@ -20,7 +20,7 @@ public:
     BGSObjectInstance(const BGSObjectInstance &arCopy);
     BGSObjectInstance(TESForm *apObject, TBO_InstanceData *apInstanceData);
     TESForm *QObject() const { return pObject; }
-    const TBO_InstanceData *QInstanceData() const;
+    const TBO_InstanceData *QInstanceData() const { return spInstanceData.GetPtr(); }
     const BSTSmartPointer<TBO_InstanceData, BSTSmartPointerIntrusiveRefCount> &QInstanceDataPtr() const { return spInstanceData; }
     bool IsValid() const { return pObject != 0; }
     BGSObjectInstance &operator=(const BGSObjectInstance &arCopy);

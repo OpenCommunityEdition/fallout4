@@ -30,7 +30,7 @@ public:
                 const char *apBtn1, const char *apBtn2, const char *apBtn3, const char *apBtn4, bool aEnsureUnique);
     void Create_VariableButtons(const char *apHeaderText, const char *apBodyText, IMessageBoxCallback *apCallback,
                                 WARNING_TYPES aWarningContext,
-                                const BSScrapArray<BSString > &arButtonNamesA, bool abModal,
+                                const BSScrapArray<BSString> &arButtonNamesA, bool abModal,
                                 bool aEnsureUnique);
     void CreateOKMessage(const char *apHeaderText, const char *apBodyText, IMessageBoxCallback *apCallback, WARNING_TYPES aWarningContext,
                          bool aEnsureUnique);

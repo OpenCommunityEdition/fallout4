@@ -298,9 +298,13 @@ bool PageBasics<Key, PageSize>::TryOverflowRight(InteriorNode *__restrict apRigh
 
 template <class Key, int PageSize>
 void PageBasics<Key, PageSize>::RemoveAt(InteriorNode *__restrict apNode, unsigned int auiPos) {
+    BSASSERT(622, auiPos, "Invalid deletion position.");
     unsigned int uiCount = QActiveCount(apNode) - 1;
     ShiftLeft(apNode, auiPos - 1, uiCount);
     SetActiveCount(apNode, uiCount);
+#ifdef BETAVERSION
+    apNode->uiPageIndexA[uiCount + 1] = 0xDEADBEEF;
+#endif
 }
 
 // Removes the page at auiDelPos from a node that is then less than half full: it gets a key from a sibling that can spare one, or is joined
@@ -313,17 +317,21 @@ PageBasics<Key, PageSize>::Underflow(InteriorNode *__restrict apLeft, InteriorNo
     unsigned int uiLeftCount = apLeft ? QActiveCount(apLeft) : 0;
     unsigned int uiRightCount = apRight ? QActiveCount(apRight) : 0;
     unsigned int uiCount = QActiveCount(apNode);
+    BSASSERT(649, auiDelPos, "Should never be deleting leftmost node");
     unsigned int uiDelKey = auiDelPos - 1;
     InteriorNode *pEmpty = nullptr;
     if (uiRightCount > MaxKeys / 2) {
-        --uiRightCount;
+        unsigned int uiNewRightCount = uiRightCount - 1;
         ShiftLeft(apNode, uiDelKey, uiCount - 1);
         BSmemcpy(&apNode->KeyA[uiCount - 1], sizeof(Key), &apParent->KeyA[auiParentPos], sizeof(Key));
         apNode->uiPageIndexA[uiCount] = apRight->uiPageIndexA[0];
         BSmemcpy(&apParent->KeyA[auiParentPos], sizeof(Key), apRight->KeyA, sizeof(Key));
         apRight->uiPageIndexA[0] = apRight->uiPageIndexA[1];
-        ShiftLeft(apRight, 0, uiRightCount);
-        SetActiveCount(apRight, uiRightCount);
+        ShiftLeft(apRight, 0, uiNewRightCount);
+#ifdef BETAVERSION
+        apRight->uiPageIndexA[uiRightCount] = 0xDEADBEEE;
+#endif
+        SetActiveCount(apRight, uiNewRightCount);
         aruiDirtyMask = 2;
     } else if (uiLeftCount > MaxKeys / 2) {
         ShiftRight(apNode, 0, uiDelKey);
@@ -331,6 +339,9 @@ PageBasics<Key, PageSize>::Underflow(InteriorNode *__restrict apLeft, InteriorNo
         BSmemcpy(apNode->KeyA, sizeof(Key), &apParent->KeyA[auiParentPos - 1], sizeof(Key));
         apNode->uiPageIndexA[0] = apLeft->uiPageIndexA[uiLeftCount];
         BSmemcpy(apParent->KeyA + (auiParentPos - 1), sizeof(Key), &apLeft->KeyA[uiLeftCount - 1], sizeof(Key));
+#ifdef BETAVERSION
+        apLeft->uiPageIndexA[uiLeftCount] = 0xDEADBEED;
+#endif
         SetActiveCount(apLeft, uiLeftCount - 1);
         aruiDirtyMask = 1;
     } else if (uiRightCount) {
@@ -339,6 +350,10 @@ PageBasics<Key, PageSize>::Underflow(InteriorNode *__restrict apLeft, InteriorNo
         apNode->uiPageIndexA[uiCount] = apRight->uiPageIndexA[0];
         MoveToNode(apNode, uiCount, apRight, 0, uiRightCount);
         SetActiveCount(apNode, uiCount + uiRightCount);
+#ifdef BETAVERSION
+        if (QActiveCount(apNode) < MaxKeys)
+            apNode->uiPageIndexA[QActiveCount(apNode) + 1] = 0xDEADBEEC;
+#endif
         pEmpty = apRight;
     } else if (uiLeftCount) {
         BSmemcpy(&apLeft->KeyA[uiLeftCount], sizeof(Key), &apParent->KeyA[auiParentPos - 1], sizeof(Key));
@@ -347,6 +362,10 @@ PageBasics<Key, PageSize>::Underflow(InteriorNode *__restrict apLeft, InteriorNo
         MoveToNode(apLeft, uiDest, apNode, 0, uiDelKey);
         MoveToNode(apLeft, uiDest + uiDelKey, apNode, auiDelPos, uiCount - auiDelPos);
         SetActiveCount(apLeft, uiCount + uiLeftCount);
+#ifdef BETAVERSION
+        if (QActiveCount(apLeft) < MaxKeys)
+            apLeft->uiPageIndexA[QActiveCount(apLeft) + 1] = 0xDEADBEEB;
+#endif
         aruiDirtyMask = 1;
         pEmpty = apNode;
     }
@@ -569,8 +588,8 @@ PGFSEDL<Entry, Key, PageSize>::Underflow(LeafNode *__restrict apLeft, LeafNode *
     LeafNode *pEmpty = nullptr;
     if (uiRightCount > MaxEntries / 2) {
         apParent->KeyA[auiParentPos] = apRight->EntryA[0].QKey();
-        BSmemcpy(apNode->EntryA + uiCount, sizeof(Entry), apRight->EntryA, sizeof(Entry));
         --uiRightCount;
+        MoveToNode(apNode, uiCount, apRight, 0, 1);
         ShiftLeft(apRight, 0, uiRightCount);
         SetActiveCount(apRight, uiRightCount);
         SetActiveCount(apNode, uiCount + 1);
@@ -578,7 +597,7 @@ PGFSEDL<Entry, Key, PageSize>::Underflow(LeafNode *__restrict apLeft, LeafNode *
     } else if (uiLeftCount > MaxEntries / 2) {
         --uiLeftCount;
         ShiftRight(apNode, 0, uiCount);
-        BSmemcpy(apNode->EntryA, sizeof(Entry), apLeft->EntryA + uiLeftCount, sizeof(Entry));
+        MoveToNode(apNode, 0, apLeft, uiLeftCount, 1);
         SetActiveCount(apLeft, uiLeftCount);
         SetActiveCount(apNode, uiCount + 1);
         apParent->KeyA[auiParentPos - 1] = apLeft->EntryA[uiLeftCount - 1].QKey();
@@ -599,9 +618,10 @@ PGFSEDL<Entry, Key, PageSize>::Underflow(LeafNode *__restrict apLeft, LeafNode *
 template <class Entry, class Key, int PageSize>
 void PGFSEDL<Entry, Key, PageSize>::MoveToNode(LeafNode *__restrict apDest, unsigned int auiDestPos, LeafNode *__restrict apSrc,
                                                unsigned int auiSrcPos, unsigned int auiCount) {
-    BSASSERT(2092, auiDestPos + auiCount <= MaxEntries, "Destination overflow");
-    BSASSERT(2093, auiSrcPos + auiCount <= MaxEntries, "Source overflow");
+    BSASSERT(2089, auiCount <= MaxEntries, "count overflow");
     if (auiCount) {
+        BSASSERT(2092, auiDestPos + auiCount <= MaxEntries, "Destination overflow");
+        BSASSERT(2093, auiSrcPos + auiCount <= MaxEntries, "Source overflow");
         unsigned int uiCopySize = auiCount * sizeof(Entry);
         BSmemcpy(&apDest->EntryA[auiDestPos], uiCopySize, &apSrc->EntryA[auiSrcPos], uiCopySize);
     }
@@ -725,7 +745,7 @@ public:
         };
 
         Cursor() : uiDepth(0) { memset(uiPosA, 0, sizeof(uiPosA)); }
-        ~Cursor() {}
+        ~Cursor() { BSASSERT(1246, uiDepth == 0, "Cursor going out of scope with active pages thereby leaking"); }
 
         PageEntry PageA[MaxDepth];
         unsigned int uiPosA[MaxDepth];
@@ -784,9 +804,11 @@ private:
 
 template <class Pager, class LeafType, int MaxDepth>
 BPTree<Pager, LeafType, MaxDepth>::BPTree(Pager *apFPol) : pFPol(apFPol), uiRootPageIndex(0), uiActive(0), uiDepth(0) {
+    BSASSERT(785, pFPol, "Can't have null pager.");
     void *pPage = nullptr;
     unsigned int uiFresh = 0;
     bool bAcquired = pFPol->AcquireRoot(pPage, uiRootPageIndex, uiFresh);
+    BSASSERT(789, bAcquired, "Failed to acquire root page");
     pRoot = pPage;
     if (uiFresh)
         PB::SetLeafNode(pRoot, 0);
@@ -806,6 +828,8 @@ bool BPTree<Pager, LeafType, MaxDepth>::CursorGoto(Cursor &arCursor, const KeyTy
         const InteriorNode *pNode = PB::QInteriorNode(static_cast<const void *>(arCursor.PageA[uiLevel].pPage));
         if (pNode) {
             unsigned int uiPos = PB::QPosForKey(pNode, arKey);
+            BSASSERT(827, pNode->uiPageIndexA[uiPos], "Corrupt interior node");
+            BSASSERT(828, uiLevel < uiDepth, "Depth overflow");
             arCursor.uiPosA[uiLevel] = uiPos;
             ++uiLevel;
             if (arCursor.PageA[uiLevel].uiPageIndex != pNode->uiPageIndexA[uiPos]) {
@@ -813,6 +837,7 @@ bool BPTree<Pager, LeafType, MaxDepth>::CursorGoto(Cursor &arCursor, const KeyTy
                 arCursor.PageA[uiLevel].uiPageIndex = pNode->uiPageIndexA[uiPos];
             }
         } else {
+            BSASSERT(845, uiLevel == uiDepth - 1, "Found a leaf at the wrong level");
             bResult = LeafType::Search(arCursor.PageA[uiLevel].pPage, arKey, arCursor.uiPosA[uiLevel]);
             ++uiLevel;
         }
@@ -912,6 +937,8 @@ bool BPTree<Pager, LeafType, MaxDepth>::CursorRemoveAt(Cursor &arCursor, EntryTy
             if (uiLevel > 0) {
                 bRemoved = CursorUnderflow(arCursor, pLeaf, uiLevel - 1);
             } else if (LeafType::QActiveCount(pLeaf) == 0) {
+                BSASSERT(1098, pLeaf == pRoot, "Leaf should be root");
+                BSASSERT(1099, uiActive == 0, "There should be no active entries.");
                 PB::SetLeafNode(pRoot, 0);
                 uiDepth = 1;
             }
@@ -931,11 +958,19 @@ void BPTree<Pager, LeafType, MaxDepth>::CursorClearEach(Cursor &arCursor, Functo
         }
         do {
             InteriorNode *pNode = PB::QInteriorNode(static_cast<void *>(arCursor.PageA[uiLevel].pPage));
-            arCursor.uiPosA[uiLevel] = 0;
-            ++uiLevel;
-            if (pNode && arCursor.PageA[uiLevel].uiPageIndex != pNode->uiPageIndexA[0]) {
-                GetPage(arCursor.PageA[uiLevel].pPage, pNode->uiPageIndexA[0]);
-                arCursor.PageA[uiLevel].uiPageIndex = pNode->uiPageIndexA[0];
+            if (pNode) {
+                BSASSERT(1149, pNode->uiPageIndexA[0], "Corrupt interior node");
+                BSASSERT(1150, uiLevel < uiDepth, "Depth overflow");
+                arCursor.uiPosA[uiLevel] = 0;
+                ++uiLevel;
+                if (arCursor.PageA[uiLevel].uiPageIndex != pNode->uiPageIndexA[0]) {
+                    GetPage(arCursor.PageA[uiLevel].pPage, pNode->uiPageIndexA[0]);
+                    arCursor.PageA[uiLevel].uiPageIndex = pNode->uiPageIndexA[0];
+                }
+            } else {
+                BSASSERT(1166, uiLevel == uiDepth - 1, "Found a leaf at the wrong level");
+                arCursor.uiPosA[uiLevel] = 0;
+                ++uiLevel;
             }
         } while (uiLevel < uiDepth);
         --uiLevel;
@@ -943,6 +978,7 @@ void BPTree<Pager, LeafType, MaxDepth>::CursorClearEach(Cursor &arCursor, Functo
         // Each page is returned once all below it are. The root stays.
         bool bMore = true;
         do {
+            BSASSERT(1174, uiLevel == uiDepth - 1, "Found a leaf at the wrong level");
             LeafType::ClearEach(arCursor.PageA[uiLevel].pPage, aFunctor);
             InteriorNode *pNode;
             unsigned int uiPos;
@@ -965,6 +1001,8 @@ void BPTree<Pager, LeafType, MaxDepth>::CursorClearEach(Cursor &arCursor, Functo
             if (bMore) {
                 pNode = PB::QInteriorNode(static_cast<void *>(pNode));
                 do {
+                    BSASSERT(1192, pNode->uiPageIndexA[uiPos], "Corrupt interior node");
+                    BSASSERT(1193, uiLevel < uiDepth, "Depth overflow");
                     arCursor.uiPosA[uiLevel] = uiPos;
                     ++uiLevel;
                     GetPage(arCursor.PageA[uiLevel].pPage, pNode->uiPageIndexA[uiPos]);
@@ -972,6 +1010,7 @@ void BPTree<Pager, LeafType, MaxDepth>::CursorClearEach(Cursor &arCursor, Functo
                     pNode = PB::QInteriorNode(static_cast<void *>(arCursor.PageA[uiLevel].pPage));
                     uiPos = 0;
                 } while (pNode);
+                BSASSERT(1201, uiLevel == uiDepth - 1, "Found a leaf at the wrong level");
             }
         } while (bMore);
 
@@ -1074,8 +1113,10 @@ bool BPTree<Pager, LeafType, MaxDepth>::CursorInsertSplitNonRoot(Cursor &arCurso
             }
         }
     } while (uiLevel && uiInsert);
-    if (uiInsert)
+    if (uiInsert) {
+        BSASSERT(1414, PB::QInteriorNode(static_cast<const void *>(pRoot)), "Shouldn't be a leaf here.");
         NewRoot(keySplit, uiInsertPage);
+    }
     return true;
 }
 
@@ -1089,6 +1130,8 @@ bool BPTree<Pager, LeafType, MaxDepth>::CursorUnderflow(Cursor &arCursor, LeafNo
     if (GetSiblings(pLeft, pRight, pParent, uiPos) == 0)
         return false;
 
+    BSASSERT(1436, !pLeft || LeafType::QLeafNode(static_cast<void *>(pLeft)), "Node not a leaf node");
+    BSASSERT(1437, !pRight || LeafType::QLeafNode(static_cast<void *>(pRight)), "Node not a leaf node");
     unsigned int uiDirtyMask;
     bool bNewRoot = false;
     PagePtr pNode = apLeaf;
@@ -1096,6 +1139,7 @@ bool BPTree<Pager, LeafType, MaxDepth>::CursorUnderflow(Cursor &arCursor, LeafNo
     unsigned int uiLevel = auiParentIndex + 1;
     while (pEmpty && !bNewRoot) {
         unsigned int uiDelPos = uiPos;
+        BSASSERT(1460, pEmpty != pLeft, "Merged rightwards, illegal");
         if (pEmpty == pNode) {
             arCursor.PageA[uiLevel].pPage = static_cast<void *>(nullptr);
             arCursor.PageA[uiLevel].uiPageIndex = 0;
@@ -1106,6 +1150,7 @@ bool BPTree<Pager, LeafType, MaxDepth>::CursorUnderflow(Cursor &arCursor, LeafNo
         pFPol->DeallocatePage(pEmpty);
         pLeft = static_cast<void *>(nullptr);
         pRight = static_cast<void *>(nullptr);
+        BSASSERT(1485, !uiLevel || uiDelPos, "Invalid deletion position");
         pNode = pParent;
         if (auiParentIndex > 0) {
             if (PB::QActiveCount(pParent) > PB::MaxKeys / 2) {
@@ -1115,16 +1160,21 @@ bool BPTree<Pager, LeafType, MaxDepth>::CursorUnderflow(Cursor &arCursor, LeafNo
             --auiParentIndex;
             uiPos = arCursor.uiPosA[auiParentIndex];
             pParent = arCursor.PageA[auiParentIndex].pPage;
-            if (GetSiblings(pLeft, pRight, pParent, uiPos) != 0)
+            if (GetSiblings(pLeft, pRight, pParent, uiPos) != 0) {
+                BSASSERT(1502, !pLeft || PB::QInteriorNode(static_cast<void *>(pLeft)), "Node not an interior node");
+                BSASSERT(1503, !pRight || PB::QInteriorNode(static_cast<void *>(pRight)), "Node not an interior node");
                 pEmpty = PB::Underflow(pLeft, pRight, pNode, uiDelPos, pParent, uiPos, uiDirtyMask);
+            }
             --uiLevel;
         } else {
+            BSASSERT(1512, pParent == pRoot, "Should be modifying root");
             if (PB::QActiveCount(pParent) > 1) {
                 PB::RemoveAt(pParent, uiDelPos);
             } else {
                 // The root has only one page left, which becomes the root.
                 PagePtr pChild;
                 GetPage(pChild, pParent->uiPageIndexA[0]);
+                BSASSERT(1526, uiDelPos == 1, "invalid deletion position");
                 BSmemcpy(static_cast<void *>(pRoot), PB::PageBytes, static_cast<const void *>(pChild), PB::PageBytes);
                 pFPol->DeallocatePage(pChild);
                 bNewRoot = true;
@@ -1174,6 +1224,7 @@ template <class Pager, class LeafType, int MaxDepth>
 bool BPTree<Pager, LeafType, MaxDepth>::NewPage(PagePtr &arResult, unsigned __int64 &aruiPageIndex) const {
     void *pPage = nullptr;
     bool bAllocated = pFPol->AllocatePage(pPage, aruiPageIndex);
+    BSASSERT(1622, bAllocated, "Should have acquired page.");
     arResult = pPage;
     return bAllocated;
 }
@@ -1181,6 +1232,7 @@ bool BPTree<Pager, LeafType, MaxDepth>::NewPage(PagePtr &arResult, unsigned __in
 // The root stays where it is: what was in it goes to a new page, on the left.
 template <class Pager, class LeafType, int MaxDepth>
 void BPTree<Pager, LeafType, MaxDepth>::NewRoot(const KeyType &arKey, unsigned __int64 auiRight) {
+    BSASSERT(1634, uiDepth < MaxDepth, "Depth overflow, tree corrupt.");
     PagePtr pLeft;
     unsigned __int64 uiLeft = 0;
     if (NewPage(pLeft, uiLeft)) {
@@ -1223,6 +1275,11 @@ private:
     unsigned int uiLogicalSize;
     unsigned int uiPageSize;
     unsigned int uiPageShift;
+#ifdef BETAVERSION
+    unsigned int uiSeeks;
+    unsigned int uiReads;
+    unsigned int uiWrites;
+#endif
     bool bValid;
 };
 
@@ -1253,7 +1310,15 @@ private:
     unsigned int uiTableSize;
     unsigned int uiActiveCount;
     unsigned int uiDirtyOnLRU;
+#ifdef BETAVERSION
+    unsigned int uiCacheHits;
+    unsigned int uiCacheMisses;
+    unsigned __int64 uiTotalSearchTime;
+#endif
 };
+
+#undef BS_FILE
+#define BS_FILE "g:\\_f4\\code\\gamesln\\bssystem\\BSTBTreeFile.h"
 
 // Pages of PageShift bits in memory, with what PageInfoTable knows of them.
 template <int PageShift>
@@ -1264,6 +1329,7 @@ public:
     ~PageCache() {}
 
     void Release(void *&arpPage) {
+        BSASSERT(2336, arpPage >= pMemory && arpPage < pMemory + (uiPageCount << PageShift), "Invalid address");
         PageInfo *pInfo = QPageToInfo(arpPage);
         ReleaseInfo(pInfo);
         if (!pInfo)
@@ -1284,9 +1350,17 @@ public:
     void MarkDirty(const void *apPage) { MarkInfoDirty(QPageToInfo(apPage)); }
     void IncAcquireCount(const void *apPage) { IncInfoAcquireCount(QPageToInfo(apPage)); }
 
-    void *QInfoToPage(const PageInfo *apInfo) const { return pMemory + ((apInfo - QInfoA()) << PageShift); }
+    void *QInfoToPage(const PageInfo *apInfo) const {
+        unsigned __int64 uiPageOffset = static_cast<unsigned __int64>(apInfo - QInfoA()) << PageShift;
+        BSASSERT(2420, uiPageOffset < static_cast<unsigned __int64>(uiPageCount) << PageShift, "invalid page");
+        return pMemory + uiPageOffset;
+    }
     PageInfo *QPageToInfo(const void *apPage) const {
-        return QInfoA() + (static_cast<unsigned __int64>(static_cast<const char *>(apPage) - pMemory) >> PageShift);
+        BSASSERT(2429, apPage, "Null page");
+        BSASSERT(2430, apPage >= pMemory && apPage < pMemory + (uiPageCount << PageShift), "Invalid address");
+        unsigned __int64 uiPageIndex = static_cast<unsigned __int64>(static_cast<const char *>(apPage) - pMemory) >> PageShift;
+        BSASSERT(2432, uiPageIndex < uiPageCount, "invalid page index.");
+        return QInfoA() + uiPageIndex;
     }
 
 private:
@@ -1315,6 +1389,9 @@ public:
 private:
     MemoryPager &operator=(const MemoryPager &);
     unsigned int uiPageSize;
+#ifdef BETAVERSION
+    unsigned int uiActivePages;
+#endif
 };
 
 }

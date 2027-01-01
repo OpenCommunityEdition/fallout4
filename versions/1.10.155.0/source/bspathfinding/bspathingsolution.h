@@ -1,6 +1,7 @@
 #pragma once
 #include "bscore/bstarray.h"
 #include "bscore/bstsmallarray.h"
+#include "bspathfinding/bsnavmeshsearchdata.h"
 #include "bspathfinding/bspathingnode.h"
 #include "bspathfinding/bsvirtualpathingnode.h"
 #include "bssystem/bstsmartpointer.h"
@@ -155,10 +156,19 @@ public:
 private:
     unsigned int GetVirtualPathingNodeIndex(const BSVirtualPathingNode * apVirtualNode) const;
     unsigned int GetPathingNodeIndex(const BSPathingNode *) const;
+#ifdef BETAVERSION
+public:
+    BSTArray<BSNavmeshSearchDebugData, BSTArrayHeapAllocator> DebugSearchData;
+    BSPathSmootherPOVDebugData SmoothingDebugData;
+private:
+#endif
     BSTSmallArray<BSVirtualPathingNode, 2> VirtualPathingNodes;  // 0x8
     int iFirstLoadedVirtualNodeIndex;  // 0x88
     int iLastLoadedVirtualNodeIndex;  // 0x8c
     BSTArray<BSPathingNode, BSTArrayHeapAllocator> CurrentPathingNodes;  // 0x90
+#ifdef BETAVERSION
+    BSTArray<BSPathingNode, BSTArrayHeapAllocator> PreviousPathingNodes;
+#endif
     float fGoalRadius;  // 0xa8
     bool bIncompletePath;  // 0xac
     bool bRequestGoalUnused;  // 0xad

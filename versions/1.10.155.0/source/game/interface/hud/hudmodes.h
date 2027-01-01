@@ -55,3 +55,37 @@ private:
     POWER_ARMOR_HUD_VISIBILITY_RULE ePowerArmorHUDVisibilityRule;
     bool bCanBeVisible;
 };
+
+// In which modes each part of the HUD shows.
+namespace nsHUDModes {
+
+const HUDModeType &GetCharGenHUDMode(unsigned int);
+const HUDModeInitParams &QActionPointsMeterModesA();
+const HUDModeInitParams &QActivatePromptModesA();
+const HUDModeInitParams &QActiveEffectsWidgetModesA();
+const HUDModeInitParams &QAmmoTextModesA();
+const HUDModeInitParams &QCompassModesA();
+const HUDModeInitParams &QCritMeterModesA();
+const HUDModeInitParams &QCrosshairModesA();
+const HUDModeInitParams &QDefaultModesA();
+const HUDModeInitParams &QDirectionalHitIndicatorsModesA();
+const HUDModeInitParams &QEnemyHealthMeterModesA();
+const HUDModeInitParams &QExperienceMeterModesA();
+const HUDModeInitParams &QExplosiveAmmoTextModesA();
+const HUDModeInitParams &QExplosiveIndicatorsModesA();
+const HUDModeInitParams &QFlashLightWidgetModesA();
+const HUDModeInitParams &QFQMModesA();
+const HUDModeInitParams &QHealthMeterModesA();
+const HUDModeInitParams &QHitIndicatorModesA();
+const HUDModeInitParams &QLocationTextModesA();
+const HUDModeInitParams &QMessagesModesA();
+const HUDModeInitParams &QPerkVaultBoyModesA();
+const HUDModeInitParams &QPowerArmorGeometryModesA();
+const HUDModeInitParams &QQuestUpdateModesA();
+const HUDModeInitParams &QRadiationMeterModesA();
+const HUDModeInitParams &QStealthMeterModesA();
+const HUDModeInitParams &QSubtitlesModesA();
+const HUDModeInitParams &QTutorialTextModesA();
+const HUDModeInitParams &QVaultBoyConditionImageModesA();
+
+}  // namespace nsHUDModes

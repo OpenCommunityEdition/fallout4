@@ -39,6 +39,9 @@ public:
     virtual NiTriShapeData *IsTriShapeData() { return this; }
     virtual void CalculateNormals();
     virtual void GetStripData(unsigned short &usStrips, const unsigned short *&pusStripLengths, const unsigned short *&pusTriList, unsigned int &uiStripLengthSum) const;
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+#endif
     static const NiRTTI ms_RTTI;
 protected:
     unsigned int m_uiTriListLength;

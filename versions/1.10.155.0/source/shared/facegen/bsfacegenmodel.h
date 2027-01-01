@@ -1,4 +1,5 @@
 #pragma once
+#include "bscore/bsassert.h"
 #include "bscore/bsnonreentrantspinlock.h"
 #include "bsresource/bsresourceentrydb.h"
 #include "bssystem/bsfixedstring.h"
@@ -7,6 +8,9 @@
 #include "gamebryo/corelibs/nimain/nirefobject.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/facegen/bsfacegendb.h"
+
+#undef BS_FILE
+#define BS_FILE "g:\\_f4\\code\\gamesln\\shared\\facegen\\BSFaceGenModel.h"
 
 class BSFaceGenModel;
 class BSFaceGenModelMeshData;
@@ -26,7 +30,10 @@ namespace BSSkin { class Instance; }
 
 class BSFaceGenModelMeshData : public BSIntrusiveRefCounted {
 public:
-    const BSTSmartPointer<BSFaceGenDB::TRI::TriData, BSTSmartPointerIntrusiveRefCount> &GetTri() const { return hTri->QData(); }
+    const BSTSmartPointer<BSFaceGenDB::TRI::TriData, BSTSmartPointerIntrusiveRefCount> &GetTri() const {
+        BSASSERT(78, hTri != nullptr, "hTri != nullptr");
+        return hTri->QData();
+    }
     BSFaceGenMorphData *QMorphData() const {
         if (hTri && hTri->QData())
             return hTri->QData()->QMorphData();

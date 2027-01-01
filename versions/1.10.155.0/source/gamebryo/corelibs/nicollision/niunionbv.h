@@ -28,6 +28,9 @@ public:
     virtual NiBoundingVolume *Clone() const;
     virtual bool operator==(const NiBoundingVolume &kABV) const;
     virtual bool operator!=(const NiBoundingVolume &kABV) const;
+#ifdef BETAVERSION
+    virtual void AddViewerStrings(const char *, NiTPrimitiveArray<const char *> *pkStrings) const;
+#endif
     static bool UnionOtherTestIntersect(float fTime, const NiBoundingVolume &kABV0, const NiPoint3 &kV0, const NiBoundingVolume &kABV1, const NiPoint3 &kV1);
     static bool UnionUnionTestIntersect(float fTime, const NiBoundingVolume &kABV0, const NiPoint3 &kV0, const NiBoundingVolume &kABV1, const NiPoint3 &kV1);
     static bool UnionTriTestIntersect(float fTime, const NiBoundingVolume &kABV0, const NiPoint3 &kV0, const NiPoint3 &kVert0, const NiPoint3 &kVert1, const NiPoint3 &kVert2, const NiPoint3 &kV1);

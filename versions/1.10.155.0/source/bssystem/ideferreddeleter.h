@@ -51,7 +51,7 @@ public:
             BSAutoLock<BSSpinLock> lock(OverflowLock);
             if (!OverflowA.QEmpty()) {
                 arItem = OverflowA.QFront();
-                OverflowA.ClearFront();
+                OverflowA.ClearFront(true);
                 bPopped = true;
             }
         }

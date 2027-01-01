@@ -1,4 +1,5 @@
 #pragma once
+#include "bspathfinding/imovementdebugrenderinginterface.h"
 #include "bscore/bsreadwritelock.h"
 #include "bspathfinding/imovementhandleragent.h"
 #include "bspathfinding/imovementpathmanageragent.h"
@@ -73,7 +74,11 @@ struct CheckStoppedMovingFunctor : public ICheckEndReachedFunctor {
     virtual bool IsEndReached(const PathFollowerStateUpdateData & arUpdateData) const;
 };
 
-class MovementAgentPathFollowerStandard : public MovementAgent, public IMovementPlannerAgent, public IMovementPathManagerAgent, public IMovementQueryPathFollowing, public IMovementSetPathFollowing, public IMovementPlayIdleResult, public IMovementHandlerAgent, public IMovementTweenerAgent {
+class MovementAgentPathFollowerStandard : public MovementAgent, public IMovementPlannerAgent, public IMovementPathManagerAgent, public IMovementQueryPathFollowing, public IMovementSetPathFollowing
+#ifdef BETAVERSION
+    , public IMovementDebugRenderingInterface
+#endif
+    , public IMovementPlayIdleResult, public IMovementHandlerAgent, public IMovementTweenerAgent {
 public:
     enum PROCESS_STATE_RESULT {
         PROCESS_STATE_RESULT_INVALID = -1,
@@ -194,6 +199,13 @@ private:
     virtual void OnPlayIdleResult(const unsigned int aIdleFormID, bool abResult);
     virtual void SelectIdleResultIncRef();
     virtual unsigned int SelectIdleResultDecRef();
+#ifdef BETAVERSION
+public:
+    virtual IMovementDebugRenderingInterface *GetDebugRenderingInterface();
+    virtual void EnableDebugRendering();
+    virtual void DisableDebugRendering();
+private:
+#endif
     bool IsUsingDetailedPath() const;
     bool GetCurrentGoalFaceTarget(BSPathingFaceTarget & arOutFaceTarget) const;
     void SetNextActionParameter();

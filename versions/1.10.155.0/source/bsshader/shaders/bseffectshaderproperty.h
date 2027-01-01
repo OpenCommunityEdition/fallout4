@@ -100,6 +100,11 @@ protected:
     BSEffectShaderMaterial * QEffectShaderMaterial();
     const BSEffectShaderMaterial * QEffectShaderMaterial() const;
     virtual unsigned int GetMaterialType() const { return 1; }
+#ifdef BETAVERSION
+public:
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+protected:
+#endif
 public:
     static const NiRTTI ms_RTTI;
 protected:

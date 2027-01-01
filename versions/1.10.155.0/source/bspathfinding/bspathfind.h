@@ -6,6 +6,9 @@
 #include "bscore/bstsingleton.h"
 #include "bspathfinding/bspathingnodegenerator.h"
 #include "bspathfinding/itrianglepathsplitter.h"
+#include "bspathfinding/bspathingrequest.h"
+#include "bspathfinding/bspathingsolution.h"
+#include "bssystem/bstfactory.h"
 
 class BSNavmesh;
 class BSNavmeshInfo;
@@ -18,8 +21,6 @@ class BSPathingLOSMap;
 class BSPathingLocation;
 class BSPathingLockData;
 class BSPathingNode;
-class BSPathingRequest;
-class BSPathingSolution;
 class BSTArrayHeapAllocator;
 class IPathBuilderFactoryBase;
 class NiAVObject;
@@ -86,7 +87,8 @@ private:
 };
 
 struct FindTriangleForLocationWaterFilter : public FindTriangleForLocationTraversableFilter {
-    FindTriangleForLocationWaterFilter(float afWaterHeight, const unsigned char aucTraversalFlags, float afMaxDistAbove, float afMaxDistBelow);
+    FindTriangleForLocationWaterFilter(float afWaterHeight, const unsigned char aucTraversalFlags, float afMaxDistAbove,
+                                       float afMaxDistBelow);
     virtual bool IsValidTri(const NiPoint3 & arLocation, const BSNavmesh & arNavMesh, unsigned short aiTri, const NiPoint3 & arPointOnTri);
 private:
     float fWaterHeight;  // 0x18
@@ -131,7 +133,8 @@ public:
     virtual ~BSPathing();
     virtual const BSTArray<BSNavmeshInfo *, BSTArrayHeapAllocator> * GetPotentialNavMeshInfoForLocation(const BSPathingCell &) = 0;
     virtual bool GetAllLoadedNavmeshes(BSTArray<BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator> &) = 0;
-    virtual bool GetAllLoadedNavmeshes(BSTObjectArena<BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount>, BSTObjectArenaScrapAlloc, 32> &) = 0;
+    virtual bool GetAllLoadedNavmeshes(BSTObjectArena<BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount>,
+                                       BSTObjectArenaScrapAlloc, 32> &) = 0;
     virtual bool GetAllLoadedNavmeshes(BSTArray<const BSNavmeshInfo *, BSTArrayHeapAllocator> &) = 0;
     virtual bool GetAllLoadedNavmeshes(BSScrapArray<const BSNavmeshInfo *> &) = 0;
     virtual bool GetAllLoadedNavmeshes(BSTScrapHashMap<unsigned int, BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount> > &) = 0;
@@ -139,53 +142,111 @@ public:
     virtual bool GetPathingDoorFromCollision(NiAVObject *, BSTSmartPointer<BSPathingDoor, BSTSmartPointerIntrusiveRefCount> &) = 0;
     virtual bool GetPathingDoorRefrAngle(const BSTSmartPointer<BSPathingDoor, BSTSmartPointerIntrusiveRefCount> &, NiPoint3A &) = 0;
     BSPathing();
-    bool BuildPath(const BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount> & aspRequest, const BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> & aspSolution);
-    BSPathing::UPDATE_DETAILED_PATH_RESULT UpdateSolution(const BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount> & aspRequest, const BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> & aspSolution, unsigned int aiCurrentVirtualNodeIndex, const NiPoint3 & aCurrentActorLocation);
-    BSPathing::UPDATE_DETAILED_PATH_RESULT UpdateSolutionMoveToLow(const BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount> & aspRequest, const BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> & aspSolution);
-    BSPathing::UPDATE_DETAILED_PATH_RESULT UpdateSolutionMoveToHigh(const BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount> & aspRequest, const BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> & aspSolution, unsigned int aiCurrentVirtualNodeIndex);
-    bool UpdateSolutionNewGoal(const BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount> &, const BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> &, unsigned int);
-    bool Pathfind(const BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount> & aspRequest, const BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> & aspSolution);
-    bool FindClosestEdges(BSPathingLocation & aLocation, const unsigned char aucActorTraversalFlags, unsigned int aiMaxCount, const BSTObjectArena<BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount>, BSTObjectArenaScrapAlloc, 32> & arMeshesArray, float afDistance, BSScrapArray<BSNavmeshEdgeLocation> & aRetEdges);
-    bool FindClosestEdges(BSPathingLocation & aLocation, const unsigned char aucActorTraversalFlags, unsigned int aiMaxCount, const BSScrapArray<BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount> > & arMeshesArray, float afDistance, BSScrapArray<BSNavmeshEdgeLocation> & aRetEdges);
-    BSPathing::FIND_CLOSEST_EDGES_RESULT FindClosestEdges(BSPathingLocation & aLocation, const unsigned char aucActorTraversalFlags, unsigned int aiMaxCount, BSScrapArray<BSNavmeshEdgeLocation> & aRetEdges);
-    bool FindClosestOpenEdge(const BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount> & aspMesh, const NiPoint3 & arLocation, float afMaxRadius, const unsigned char aucActorTraversalFlags, BSNavmeshEdgeLocation & arRetEdge);
-    bool FindClosestOpenEdge(BSPathingLocation & arLocation, float afMaxRadius, const unsigned char aucActorTraversalFlags, BSNavmeshEdgeLocation & arRetEdge);
-    bool FindIntersectingOpenEdges(const BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount> & aspMesh, const NiPoint3 & arLocation, float afMaxRadius, float afMaxHeightBelow, float afMaxHeightAbove, const unsigned char aucActorTraversalFlags, BSScrapArray<BSFastNavmeshEdgeLocation> & arRetEdges);
-    float ComputeApproxPathLengthFromInfoSearchResults(BSPathingLocation & arStartLoc, BSPathingLocation & arGoalLoc, const BSScrapNavmeshInfoPath & arInfoPath);
-    bool ComputeApproximatePathingDistance(BSPathingLocation & aStartLocation, BSPathingLocation & aGoalLocation, BSPathingAvoidNodeArray * apAvoidNodeArray, float * apReturnDistance, BSScrapArray<BSFastNavmeshTriLocation> * apReturnNodes);
+    bool BuildPath(const BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount> & aspRequest,
+                   const BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> & aspSolution);
+    BSPathing::UPDATE_DETAILED_PATH_RESULT UpdateSolution(const BSTSmartPointer<BSPathingRequest,
+                                                BSTSmartPointerIntrusiveRefCount> & aspRequest, const BSTSmartPointer<BSPathingSolution,
+BSTSmartPointerIntrusiveRefCount> & aspSolution, unsigned int aiCurrentVirtualNodeIndex, const NiPoint3 & aCurrentActorLocation);
+    BSPathing::UPDATE_DETAILED_PATH_RESULT UpdateSolutionMoveToLow(const BSTSmartPointer<BSPathingRequest,
+                                                BSTSmartPointerIntrusiveRefCount> & aspRequest, const BSTSmartPointer<BSPathingSolution,
+BSTSmartPointerIntrusiveRefCount> & aspSolution);
+    BSPathing::UPDATE_DETAILED_PATH_RESULT UpdateSolutionMoveToHigh(const BSTSmartPointer<BSPathingRequest,
+                                                BSTSmartPointerIntrusiveRefCount> & aspRequest, const BSTSmartPointer<BSPathingSolution,
+BSTSmartPointerIntrusiveRefCount> & aspSolution, unsigned int aiCurrentVirtualNodeIndex);
+    bool UpdateSolutionNewGoal(const BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount> &,
+                               const BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> &, unsigned int);
+    bool Pathfind(const BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount> & aspRequest,
+                  const BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> & aspSolution);
+    bool FindClosestEdges(BSPathingLocation & aLocation, const unsigned char aucActorTraversalFlags, unsigned int aiMaxCount,
+                          const BSTObjectArena<BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount>, BSTObjectArenaScrapAlloc,
+32> & arMeshesArray, float afDistance, BSScrapArray<BSNavmeshEdgeLocation> & aRetEdges);
+    bool FindClosestEdges(BSPathingLocation & aLocation, const unsigned char aucActorTraversalFlags, unsigned int aiMaxCount,
+                          const BSScrapArray<BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount> > & arMeshesArray,
+float afDistance, BSScrapArray<BSNavmeshEdgeLocation> & aRetEdges);
+    BSPathing::FIND_CLOSEST_EDGES_RESULT FindClosestEdges(BSPathingLocation & aLocation, const unsigned char aucActorTraversalFlags,
+                                                unsigned int aiMaxCount, BSScrapArray<BSNavmeshEdgeLocation> & aRetEdges);
+    bool FindClosestOpenEdge(const BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount> & aspMesh, const NiPoint3 & arLocation,
+                             float afMaxRadius, const unsigned char aucActorTraversalFlags, BSNavmeshEdgeLocation & arRetEdge);
+    bool FindClosestOpenEdge(BSPathingLocation & arLocation, float afMaxRadius, const unsigned char aucActorTraversalFlags,
+                             BSNavmeshEdgeLocation & arRetEdge);
+    bool FindIntersectingOpenEdges(const BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount> & aspMesh,
+                                   const NiPoint3 & arLocation, float afMaxRadius, float afMaxHeightBelow, float afMaxHeightAbove,
+const unsigned char aucActorTraversalFlags, BSScrapArray<BSFastNavmeshEdgeLocation> & arRetEdges);
+    float ComputeApproxPathLengthFromInfoSearchResults(BSPathingLocation & arStartLoc, BSPathingLocation & arGoalLoc,
+                                                const BSScrapNavmeshInfoPath & arInfoPath);
+    bool ComputeApproximatePathingDistance(BSPathingLocation & aStartLocation, BSPathingLocation & aGoalLocation,
+                                           BSPathingAvoidNodeArray * apAvoidNodeArray, float * apReturnDistance,
+BSScrapArray<BSFastNavmeshTriLocation> * apReturnNodes);
     bool CanCreatePath(BSPathingLocation & aStartLocation, BSPathingLocation & aGoalLocation, BSPathingAvoidNodeArray * apAvoidNodeArray);
-    bool CheckLineOfSight(BSPathingLocation & aStartLocation, const NiPoint3 & aGoalLocation, BSNavmesh * apGoalNavMesh, unsigned short ausGoalTriangle, BSPathingLocation * apReturnIntersectionLocation, BSPathing::CheckLineOfSightFilter * apFilter);
-    bool CheckLineOfSight(BSPathingLocation & aStartLocation, const NiPoint3 & aGoalLocation, BSPathingLocation * apReturnIntersectionLocation, BSPathing::CheckLineOfSightFilter * apFilter);
-    bool CheckLineOfSight(BSPathingLocation & aStartLocation, BSPathingLocation & aGoalLocation, BSPathingLocation * apReturnIntersectionLocation, BSPathing::CheckLineOfSightFilter * apFilter);
-    bool CheckLineOfSightRadius(BSPathingLocation & arStartLocation, BSPathingLocation & arGoalLocation, float afRadius, BSPathing::CheckLineOfSightFilter * apCenterFilter, BSPathing::CheckLineOfSightFilter * apSideFilter, bool abAllowExtraRaycasts);
-    bool CheckLineOfSightRadius(BSPathingLocation & arStartLocation, BSPathingLocation & arGoalLocation, float afRadius, BSPathingLocation & arOutLocation, BSPathing::CheckLineOfSightFilter * apCenterFilter, BSPathing::CheckLineOfSightFilter * apSideFilter, bool abAllowExtraRaycasts);
-    bool ComputeLineOfSightMap(BSTSmartPointer<BSPathingLOSGridMap, BSTSmartPointerIntrusiveRefCount> & aspGridMap, BSScrapArray<BSPathingLocation> & aLocations, BSScrapArray<float> * apHeadings);
-    bool ComputeLineOfSightMapForLocation(BSPathingLocation & aLocation, BSTSmartPointer<BSPathingLOSMap, BSTSmartPointerIntrusiveRefCount> & aspRetMap, bool abClearUnseen, float afSightRadius, float afHeading);
+    bool CheckLineOfSight(BSPathingLocation & aStartLocation, const NiPoint3 & aGoalLocation, BSNavmesh * apGoalNavMesh,
+                          unsigned short ausGoalTriangle, BSPathingLocation * apReturnIntersectionLocation,
+BSPathing::CheckLineOfSightFilter * apFilter);
+    bool CheckLineOfSight(BSPathingLocation & aStartLocation, const NiPoint3 & aGoalLocation,
+                          BSPathingLocation * apReturnIntersectionLocation, BSPathing::CheckLineOfSightFilter * apFilter);
+    bool CheckLineOfSight(BSPathingLocation & aStartLocation, BSPathingLocation & aGoalLocation,
+                          BSPathingLocation * apReturnIntersectionLocation, BSPathing::CheckLineOfSightFilter * apFilter);
+    bool CheckLineOfSightRadius(BSPathingLocation & arStartLocation, BSPathingLocation & arGoalLocation, float afRadius,
+                                BSPathing::CheckLineOfSightFilter * apCenterFilter, BSPathing::CheckLineOfSightFilter * apSideFilter,
+bool abAllowExtraRaycasts);
+    bool CheckLineOfSightRadius(BSPathingLocation & arStartLocation, BSPathingLocation & arGoalLocation, float afRadius,
+                                BSPathingLocation & arOutLocation, BSPathing::CheckLineOfSightFilter * apCenterFilter,
+BSPathing::CheckLineOfSightFilter * apSideFilter, bool abAllowExtraRaycasts);
+    bool ComputeLineOfSightMap(BSTSmartPointer<BSPathingLOSGridMap, BSTSmartPointerIntrusiveRefCount> & aspGridMap,
+                               BSScrapArray<BSPathingLocation> & aLocations, BSScrapArray<float> * apHeadings);
+    bool ComputeLineOfSightMapForLocation(BSPathingLocation & aLocation, BSTSmartPointer<BSPathingLOSMap,
+                                          BSTSmartPointerIntrusiveRefCount> & aspRetMap, bool abClearUnseen, float afSightRadius,
+float afHeading);
     bool GetNavmeshNormalForLocation(BSPathingLocation & aLocation, NiPoint3 & aRetNormal);
-    bool DoAABBsOverlap(const NiPoint3 & bound1Min, const NiPoint3 & bound1Max, const NiPoint3 & bound2Min, const NiPoint3 & bound2Max) const;
-    bool CheckCastSphere(BSPathingLocation & aSphereCenter, float afRadius, const unsigned char aucActorTraversalFlags, const NiPoint3 & aCastVector);
-    bool CheckArc(BSNavmesh * aspMesh, unsigned short ausTriangle, int aiEdgeIndex, Sphere & aSphere, const AngleSinCosArc & aArc, BSFastNavmeshEdgeLocation * apReturnIntersection, BSFastNavmeshTriLocation * apReturnLocation, BSPathing::CheckLineOfSightFilter * apFilter);
-    bool CheckArc(const BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount> & aspMesh, unsigned short ausTriangle, int aiEdgeIndex, Sphere & aSphere, const AngleSinCosArc & aArc, BSFastNavmeshEdgeLocation * apReturnIntersection, BSFastNavmeshTriLocation * apReturnLocation, BSPathing::CheckLineOfSightFilter * apFilter);
+    bool DoAABBsOverlap(const NiPoint3 & bound1Min, const NiPoint3 & bound1Max, const NiPoint3 & bound2Min,
+                        const NiPoint3 & bound2Max) const;
+    bool CheckCastSphere(BSPathingLocation & aSphereCenter, float afRadius, const unsigned char aucActorTraversalFlags,
+                         const NiPoint3 & aCastVector);
+    bool CheckArc(BSNavmesh * aspMesh, unsigned short ausTriangle, int aiEdgeIndex, Sphere & aSphere, const AngleSinCosArc & aArc,
+                  BSFastNavmeshEdgeLocation * apReturnIntersection, BSFastNavmeshTriLocation * apReturnLocation,
+BSPathing::CheckLineOfSightFilter * apFilter);
+    bool CheckArc(const BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount> & aspMesh, unsigned short ausTriangle,
+                  int aiEdgeIndex, Sphere & aSphere, const AngleSinCosArc & aArc, BSFastNavmeshEdgeLocation * apReturnIntersection,
+BSFastNavmeshTriLocation * apReturnLocation, BSPathing::CheckLineOfSightFilter * apFilter);
     bool GetNavMeshZForLocation(BSPathingLocation & arLocation, float & arfRetHeight);
-    NiPoint3 ComputeInitialTangentForActor(float afHeading, const BSPathingLocation & aLocation, const BSPathingLocation & aNextLocation, float afRadius);
+    NiPoint3 ComputeInitialTangentForActor(float afHeading, const BSPathingLocation & aLocation, const BSPathingLocation & aNextLocation,
+                                           float afRadius);
     NiPoint3 ComputeFinalTangentForActor(float afHeading, const BSPathingLocation & aLocation, float afRadius);
     FindTriangleForLocationFilter & QDefaultTriangleFilter();
     bool CheckSphere(BSPathingLocation & arLocation, float afRadius, const unsigned char aucActorTraversalFlags) const;
     bool CheckSphereNoWater(BSPathingLocation & arLocation, float afRadius, const unsigned char aucActorTraversalFlags) const;
-    bool MakeSimplePathFromPoints(const BSScrapArray<BSPathingLocation> & arPoints, BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> & aspRetPath) const;
-    bool MakeSimpleRequestFromPath(const BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> & aspPath, BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount> & aspRetRequest) const;
+    bool MakeSimplePathFromPoints(const BSScrapArray<BSPathingLocation> & arPoints, BSTSmartPointer<BSPathingSolution,
+                                  BSTSmartPointerIntrusiveRefCount> & aspRetPath) const;
+    bool MakeSimpleRequestFromPath(const BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> & aspPath,
+                                   BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount> & aspRetRequest) const;
     bool AdjustPathStartTangent(const BSPathingRequest & arRequest, BSPathingSolution & arPath);
     bool AdjustPathEndTangent(const BSPathingRequest & arRequest, BSPathingSolution & arPath);
-    void ForEachOpenEdgeWithinRadius(const BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount> & aspMesh, const NiPoint3 & arLocation, float afRadius, const unsigned char aucActorTraversalFlags, BSPathing::EdgeFoundVisitor & arVisitor) const;
-    void ForEachOpenEdgeWithinRadius(BSPathingLocation & arLocation, float afRadius, const unsigned char aucActorTraversalFlags, BSPathing::EdgeFoundVisitor & arVisitor) const;
+    void ForEachOpenEdgeWithinRadius(const BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount> & aspMesh,
+                                     const NiPoint3 & arLocation, float afRadius, const unsigned char aucActorTraversalFlags,
+BSPathing::EdgeFoundVisitor & arVisitor) const;
+    void ForEachOpenEdgeWithinRadius(BSPathingLocation & arLocation, float afRadius, const unsigned char aucActorTraversalFlags,
+                                     BSPathing::EdgeFoundVisitor & arVisitor) const;
     bool ComputePathTangents(BSPathingSolution & arPath, const bool abLockStartTangent, const bool abLockGoalTangent) const;
-    bool BuildStraightPath(BSPathingLocation & arStart, BSPathingLocation & arGoal, const BSPathingRequest & arRequest, BSPathing::CheckLineOfSightFilter & arFilter, BSPathingSolution * apOutPath) const;
-    bool PiecewiseSmoothPath(BSPathingRequest & arRequest, BSPathingSolution & arSolution, IPathSmootherRayCast & arPreferredRayCast, ITrianglePathSplitter & arPathSplitter, const NiPoint3 & arStartLocation, const NiPoint3 & arGoalLocation, BSScrapArray<BSFastNavmeshEdgeHandle> & arBadNodes, const BSScrapArray<BSFastNavmeshTriLocation> & arNodes, const BSScrapArray<BSFastNavmeshEdgeHandle> & arLinks) const;
-    bool PiecewiseSmoothPath(BSPathingRequest & arRequest, BSPathingSolution & arSolution, IPathSmootherRayCast & arPreferredRayCast, const NiPoint3 & arStartLocation, const NiPoint3 & arGoalLocation, BSScrapArray<BSFastNavmeshEdgeHandle> & arBadNodes, const BSScrapArray<BSFastNavmeshTriLocation> & arNodes, const BSScrapArray<BSFastNavmeshEdgeHandle> & arLinks) const;
-    bool PiecewiseSmoothPath(BSPathingRequest & arRequest, BSPathingSolution & arSolution, IPathSmootherRayCast & arPreferredRayCast, const NiPoint3 & arStartLocation, const NiPoint3 & arGoalLocation, const BSScrapArray<BSFastNavmeshTriLocation> & arNodes, const BSScrapArray<BSFastNavmeshEdgeHandle> & arLinks) const;
-    bool PiecewiseSmoothPath(BSPathingRequest & arRequest, BSPathingSolution & arSolution, const NiPoint3 & arStartLocation, const NiPoint3 & arGoalLocation, const BSScrapArray<BSFastNavmeshTriLocation> & arNodes, const BSScrapArray<BSFastNavmeshEdgeHandle> & arLinks) const;
-    bool FindBestActorLocationFromTriangleEdge(const BSFastNavmeshEdgeHandle & arEdge, float afPreferredEdgeParameter, float afActorRadius, BSFastNavmeshTriLocation & arOutLocation);
-    bool BuildNavmeshInfoPathUsingPrecomputedPaths(BSPathingLockData * apActorLockData, const NiPoint3 & arStartLocation, const BSNavmeshInfo * apStartMesh, const NiPoint3 & arGoalLocation, const BSNavmeshInfo * apGoalMesh, BSScrapNavmeshInfoPath & arOutNavmeshInfoPath, BSPathing::DOOR_LOCK_DISPOSITION aeDoorLockDisposition);
+    bool BuildStraightPath(BSPathingLocation & arStart, BSPathingLocation & arGoal, const BSPathingRequest & arRequest,
+                           BSPathing::CheckLineOfSightFilter & arFilter, BSPathingSolution * apOutPath) const;
+    bool PiecewiseSmoothPath(BSPathingRequest & arRequest, BSPathingSolution & arSolution, IPathSmootherRayCast & arPreferredRayCast,
+                             ITrianglePathSplitter & arPathSplitter, const NiPoint3 & arStartLocation, const NiPoint3 & arGoalLocation,
+BSScrapArray<BSFastNavmeshEdgeHandle> & arBadNodes, const BSScrapArray<BSFastNavmeshTriLocation> & arNodes,
+const BSScrapArray<BSFastNavmeshEdgeHandle> & arLinks) const;
+    bool PiecewiseSmoothPath(BSPathingRequest & arRequest, BSPathingSolution & arSolution, IPathSmootherRayCast & arPreferredRayCast,
+                             const NiPoint3 & arStartLocation, const NiPoint3 & arGoalLocation,
+BSScrapArray<BSFastNavmeshEdgeHandle> & arBadNodes, const BSScrapArray<BSFastNavmeshTriLocation> & arNodes,
+const BSScrapArray<BSFastNavmeshEdgeHandle> & arLinks) const;
+    bool PiecewiseSmoothPath(BSPathingRequest & arRequest, BSPathingSolution & arSolution, IPathSmootherRayCast & arPreferredRayCast,
+                             const NiPoint3 & arStartLocation, const NiPoint3 & arGoalLocation,
+const BSScrapArray<BSFastNavmeshTriLocation> & arNodes, const BSScrapArray<BSFastNavmeshEdgeHandle> & arLinks) const;
+    bool PiecewiseSmoothPath(BSPathingRequest & arRequest, BSPathingSolution & arSolution, const NiPoint3 & arStartLocation,
+                             const NiPoint3 & arGoalLocation, const BSScrapArray<BSFastNavmeshTriLocation> & arNodes,
+const BSScrapArray<BSFastNavmeshEdgeHandle> & arLinks) const;
+    bool FindBestActorLocationFromTriangleEdge(const BSFastNavmeshEdgeHandle & arEdge, float afPreferredEdgeParameter,
+                                               float afActorRadius, BSFastNavmeshTriLocation & arOutLocation);
+    bool BuildNavmeshInfoPathUsingPrecomputedPaths(BSPathingLockData * apActorLockData, const NiPoint3 & arStartLocation,
+                                                const BSNavmeshInfo * apStartMesh, const NiPoint3 & arGoalLocation,
+const BSNavmeshInfo * apGoalMesh, BSScrapNavmeshInfoPath & arOutNavmeshInfoPath, BSPathing::DOOR_LOCK_DISPOSITION aeDoorLockDisposition);
     bool TryLockExpiredNavMeshesForWrite();
     void UnlockExpiredNavMeshesForWrite();
     void LockExpiredNavMeshesForRead();
@@ -199,21 +260,35 @@ private:
 
 class IPathBuilderFactoryBase {
 public:
-    virtual ~IPathBuilderFactoryBase();
-    virtual bool BuildPath(const BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount> &, BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount>) const = 0;
+    virtual ~IPathBuilderFactoryBase() {}
+    virtual bool BuildPath(const BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount> &, BSTSmartPointer<BSPathingSolution,
+                           BSTSmartPointerIntrusiveRefCount>) const = 0;
 private:
     IPathBuilderFactoryBase(const IPathBuilderFactoryBase &);
 protected:
-    IPathBuilderFactoryBase();
+    IPathBuilderFactoryBase() {}
 private:
     const IPathBuilderFactoryBase & operator=(const IPathBuilderFactoryBase &);
 };
 
+// Makes the builder U known for requests of class T.
 template <class T, class U>
 class AutoRegisterPathBuilderFactory : public U, public IPathBuilderFactoryBase {
 public:
-    AutoRegisterPathBuilderFactory(unsigned int aIdentifier);
-    virtual bool BuildPath(const BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount> & aspRequest, BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> aspRetSolution) const;
+    AutoRegisterPathBuilderFactory(unsigned int aIdentifier) {
+        BSTFactoryManager<unsigned int, IPathBuilderFactoryBase, 48>::QInstance().RegisterFactory(aIdentifier, this);
+    }
+
+    virtual bool BuildPath(const BSTSmartPointer<BSPathingRequest> &aspRequest, BSTSmartPointer<BSPathingSolution> aspRetSolution) const {
+        bool bRet;
+        if (aspRequest && aspRequest->GetType() == T::GetClassType()) {
+            BSTSmartPointer<T> spReq(static_cast<T *>(GetPtr(aspRequest)));
+            bRet = U::BuildPath(spReq, aspRetSolution);
+        } else {
+            bRet = false;
+        }
+        return bRet;
+    }
 };
 
 struct TrianglePathWaterAndLedgeSplitter : public ITrianglePathSplitter {
@@ -222,8 +297,11 @@ private:
 public:
     TrianglePathWaterAndLedgeSplitter(const BSPathingRequest & arRequest);
     virtual ~TrianglePathWaterAndLedgeSplitter();
-    virtual bool ShouldSplit(const BSFastNavmeshTriLocation & arSourceNode, const BSFastNavmeshEdgeHandle & arLink, const BSFastNavmeshTriLocation & arDestNode, TrianglePathSplitData & arOutSplitData);
-    virtual bool GetRayValidatorAndNodeGeneratorForSegment(const TrianglePathSegment & arSegment, BSScrapArray<BSPathingNode> & arOutNodes, ISmoothingRayValidator *& arpOutValidator, IPathingNodeGenerator *& arpOutGenerator);
+    virtual bool ShouldSplit(const BSFastNavmeshTriLocation & arSourceNode, const BSFastNavmeshEdgeHandle & arLink,
+                             const BSFastNavmeshTriLocation & arDestNode, TrianglePathSplitData & arOutSplitData);
+    virtual bool GetRayValidatorAndNodeGeneratorForSegment(const TrianglePathSegment & arSegment,
+                                                BSScrapArray<BSPathingNode> & arOutNodes, ISmoothingRayValidator *& arpOutValidator,
+IPathingNodeGenerator *& arpOutGenerator);
 private:
     const TrianglePathWaterAndLedgeSplitter & operator=(const TrianglePathWaterAndLedgeSplitter &);
     const BSPathingRequest & rRequest;  // 0x8

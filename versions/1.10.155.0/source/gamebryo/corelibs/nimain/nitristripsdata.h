@@ -40,6 +40,9 @@ public:
     virtual void CalculateNormals();
     virtual void GetStripData(unsigned short &usStrips, const unsigned short *&pusStripLengths, const unsigned short *&pusTriList, unsigned int &uiStripLengthSum) const;
     virtual unsigned int GetBlockAllocationSize() const;
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+#endif
 protected:
     void CheckStrips() const {}
 public:

@@ -1,12 +1,11 @@
 #pragma once
+#include "havok/common/base/math/vector/hkvector4f.h"
+#include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/math/header/hkmathheaderenums.h"
 #include "havok/common/base/memory/router/hkmemoryrouter.h"
 
-class hkBool;
 class hkMatrixfNm;
-class hkSimdFloat32;
-class hkVector4f;
 class hkVectorNf;
 struct hkContainerHeapAllocator;
 struct hkResult;
@@ -59,3 +58,5 @@ protected:
     int m_numRows;
     int m_numCols;
 };
+
+#include "havok/common/base/math/matrix/hkmatrixfnm.inl"

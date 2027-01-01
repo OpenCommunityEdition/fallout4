@@ -1,4 +1,5 @@
 #pragma once
+#include "bspathfinding/imovementdebugrenderinginterface.h"
 #include "bscore/bstsmallarray.h"
 #include "bspathfinding/bspathingavoidnode.h"
 #include "bspathfinding/imovementpathmanageragent.h"
@@ -16,7 +17,11 @@ struct MovementPathManagerAgentReturnData;
 struct MovementPathManagerUpdateData;
 template <class T> struct BSTSmartPointerIntrusiveRefCount;
 
-class MovementPathManagerAgentStaticAvoider : public MovementPathManagerAgent, public IMovementQueryStaticAvoider, public IMovementSetStaticAvoider {
+class MovementPathManagerAgentStaticAvoider : public MovementPathManagerAgent, public IMovementQueryStaticAvoider, public IMovementSetStaticAvoider
+#ifdef BETAVERSION
+    , public IMovementDebugRenderingInterface
+#endif
+{
 public:
     enum STATE {
         IDLE,
@@ -43,6 +48,11 @@ public:
     virtual void SetTriggerPathFailure(bool abTriggerFailures);
     virtual void SaveGame(BSPathingStreamWrite & arStream) const;
     virtual void LoadGame(BSPathingStreamRead & arStream);
+#ifdef BETAVERSION
+    virtual IMovementDebugRenderingInterface *GetDebugRenderingInterface();
+    virtual void EnableDebugRendering();
+    virtual void DisableDebugRendering();
+#endif
     const MovementErrorTracker & QErrorTracker() const;
 private:
     unsigned int MyID;  // 0x30
@@ -53,4 +63,7 @@ private:
     float fErrorDistanceThreshold;  // 0xb8
     float fErrorTimeThreshold;  // 0xbc
     MovementPathManagerAgentStaticAvoider::STATE eState;  // 0xc0
+#ifdef BETAVERSION
+    NiPointer<NiNode> spDebugGeometry;
+#endif
 };

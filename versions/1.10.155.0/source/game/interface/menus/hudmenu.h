@@ -77,7 +77,8 @@ private:
 
     template <class HUDObject>
     void AddHUDObject(const char *apMemberName) {
-        HUDObjectsA.Add(std::unique_ptr<HUDComponentBase>(new HUDObject(pFilterHolder->AsGFxValue(), apMemberName)));
+        Scaleform::GFx::Value &rHolder = pFilterHolder->AsGFxValue();
+        HUDObjectsA.Add(std::unique_ptr<HUDComponentBase>(new HUDObject(rHolder, apMemberName)));
         ShaderFXObjectsA.Add(HUDObjectsA.GetLast().get());
     }
 
@@ -200,7 +201,9 @@ protected:
 
 class HUDStealthMeter : public FlashStealth {
 public:
-    HUDStealthMeter(const Scaleform::GFx::Value &arFlashObject, const char *apMemberName);
+    HUDStealthMeter(const Scaleform::GFx::Value &arFlashObject, const char *apMemberName)
+        : FlashStealth(arFlashObject, apMemberName), LastTextCRC(0) {}
+
 private:
     virtual bool ProcessHUDMessage(const HUDDataBase &arHUDDataBase);
     unsigned int LastTextCRC;
@@ -209,7 +212,10 @@ private:
 class HUDLocationText : public FlashLocationText {
 public:
     typedef BSTObjectArena<ThrottleMessageData, BSTObjectArenaHeapAlloc, 8> MessageThrottleArena;
-    HUDLocationText(const Scaleform::GFx::Value &arFlashObject, const char *apMemberName);
+
+    HUDLocationText(const Scaleform::GFx::Value &arFlashObject, const char *apMemberName)
+        : FlashLocationText(arFlashObject, apMemberName) {}
+
 private:
     virtual void UpdateDisplayObject();
     virtual bool ProcessHUDMessage(const HUDDataBase &arHUDDataBase);
@@ -220,7 +226,9 @@ private:
 
 class ExplosiveIndicators : public FlashExplosiveIndicators {
 public:
-    ExplosiveIndicators(const Scaleform::GFx::Value &arFlashObject, const char *apMemberName);
+    ExplosiveIndicators(const Scaleform::GFx::Value &arFlashObject, const char *apMemberName)
+        : FlashExplosiveIndicators(arFlashObject, apMemberName) {}
+
 private:
     virtual void UpdateDisplayObject();
     BSTValueEventSink<ExplosiveIndicatorResultEvent> CurrentExplosiveIndicatorResultEvent;
@@ -228,7 +236,9 @@ private:
 
 class DirectionalHitIndicators : public FlashDirectionalHitIndicators {
 public:
-    DirectionalHitIndicators(const Scaleform::GFx::Value &arFlashObject, const char *apMemberName);
+    DirectionalHitIndicators(const Scaleform::GFx::Value &arFlashObject, const char *apMemberName)
+        : FlashDirectionalHitIndicators(arFlashObject, apMemberName) {}
+
 private:
     virtual void UpdateDisplayObject();
     BSTValueEventSink<DirectionalHitIndicatorResultEvent> CurrentDirectionalHitIndicatorResultEvent;
@@ -236,7 +246,10 @@ private:
 
 class HUDFlashLightWidget : public HUDComponentBase {
 public:
-    HUDFlashLightWidget(const Scaleform::GFx::Value &arFlashObject, const char *apMemberName);
+
+    HUDFlashLightWidget(const Scaleform::GFx::Value &arFlashObject, const char *apMemberName)
+        : HUDComponentBase(arFlashObject, apMemberName, nsHUDModes::QFlashLightWidgetModesA()) {}
+
 private:
     virtual void UpdateDisplayObject();
     BSTValueEventSink<PipboyLightEvent> ShowPipboyLightIndicator;

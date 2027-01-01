@@ -54,6 +54,9 @@ public:
     virtual void Collapse();
     virtual void GuaranteeTimeRange(float fStartTime, float fEndTime);
     virtual NiInterpolator *GetSequenceInterpolator(float aStartTime, float aEndTime);
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+#endif
     float GetFloat();
     static const NiRTTI ms_RTTI;
 protected:

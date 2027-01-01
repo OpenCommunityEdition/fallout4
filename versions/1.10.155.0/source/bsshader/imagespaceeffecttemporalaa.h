@@ -42,6 +42,9 @@ public:
     virtual bool UpdateParams(ImageSpaceEffectParam *);
     virtual bool IsActive() const;
     virtual void Render(BSTriShape * apGeometry, ImageSpaceEffectParam * apParam);
+#ifdef BETAVERSION
+    virtual const char *GetEffectName();
+#endif
     static void SetMask(ImageSpaceEffectTemporalAA::MASK_ENUM aMask) { MaskS = aMask; }
 private:
     int GetCurrentEffect();

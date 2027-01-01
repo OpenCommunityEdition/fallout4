@@ -4,6 +4,7 @@
 #include "bscore/bstsingleton.h"
 #include "bscore/bstsmallarray.h"
 #include "bspathfinding/bspathinglocation.h"
+#include "bspathfinding/velocityobstacle.h"
 #include "bssystem/bstsmartpointer.h"
 
 class BSTArrayHeapAllocator;
@@ -12,7 +13,6 @@ class NavmeshBoundsBuildObstacleOperation;
 template <class T, template <class> class U> class BSTSmartPointer;
 template <class T> struct BSTSingletonSDMOpStaticBuffer;
 template <class T> struct BSTSmartPointerIntrusiveRefCount;
-namespace VelocityObstacle { class ObstaclePolygon; }
 
 class NavmeshBoundsBuildObstacleOperation : public BSIntrusiveRefCounted {
 public:

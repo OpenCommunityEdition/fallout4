@@ -22,5 +22,8 @@ public:
     virtual bool IsEqual(NiObject *pkObject);
     NiAVObjectPalette() {}
     virtual ~NiAVObjectPalette() {}
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+#endif
     static const NiRTTI ms_RTTI;
 };

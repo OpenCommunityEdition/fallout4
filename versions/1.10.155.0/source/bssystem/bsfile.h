@@ -174,6 +174,9 @@ protected:
     void AllocateBuffer(unsigned __int64 auiNewSize);
     void FreeBuffer();
 public:
+#ifdef BETAVERSION
+    static unsigned int iCount;
+#endif
     bool bUseAuxBuffer;
     char *m_pAuxBuffer;
     int iAuxTrueFilePos;

@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/base/container/string/hkstring.h"
 #include "havok/common/base/container/string/hkstringptr.h"
 #include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/object/hkreferencedobject.h"
@@ -35,21 +36,64 @@ public:
         COMBINE_MAX,
     };
     struct FreeListArrayOperations {
-        static void setEmpty(hknpMaterial &, unsigned int);
+        static void setEmpty(hknpMaterial &material, unsigned int next) {
+            ::new (reinterpret_cast<hkPlacementNewArg *>(&material)) hknpMaterial;
+            material.m_maxContactImpulse = -1.0f;
+            material.m_isExclusive = next;
+        }
         static unsigned int getNext(const hknpMaterial &other) { return other.m_isExclusive; }
-        static unsigned int isEmpty(const hknpMaterial &);
+        static unsigned int isEmpty(const hknpMaterial &material) { return material.m_maxContactImpulse < 0.0f; }
     };
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hknpMaterial);
     static const hkClass &staticClass();
     hknpMaterial(const hknpMaterial &);
     hknpMaterial(hkFinishLoadedObjectFlag);
     hknpMaterial();
-    bool operator==(const hknpMaterial &other) const;
+    bool operator==(const hknpMaterial &other) const {
+        return hkString::strCmp(m_name, other.m_name) == 0 && hkString::memCmp(&m_isExclusive, &other.m_isExclusive, 64) == 0;
+    }
     void synchronizeFlags();
     void mergeWith(const hknpMaterial &);
-    static hkSimdFloat32 getCombinedDynamicFriction(const hknpMaterial &matA, const hknpMaterial &matB);
-    static hkSimdFloat32 getCombinedStaticFriction(const hknpMaterial &, const hknpMaterial &);
-    static hkSimdFloat32 getCombinedRestitution(const hknpMaterial &, const hknpMaterial &);
+    static hkSimdFloat32 getCombinedDynamicFriction(const hknpMaterial &matA, const hknpMaterial &matB) {
+        const CombinePolicy policy = hkMath::max2<CombinePolicy>(matA.m_frictionCombinePolicy, matB.m_frictionCombinePolicy);
+        hkSimdFloat32 valueA;
+        valueA.load<1>(&matA.m_dynamicFriction);
+        hkSimdFloat32 valueB;
+        valueB.load<1>(&matB.m_dynamicFriction);
+        hkSimdFloat32 result;
+        if (policy == COMBINE_AVG) {
+            result = (valueA * valueB).sqrt<HK_ACC_12_BIT, HK_SQRT_SET_ZERO>();
+        } else if (policy == COMBINE_MIN) {
+            result.setMin(valueA, valueB);
+        } else {
+            result.setMax(valueA, valueB);
+        }
+        return result;
+    }
+    static hkSimdFloat32 getCombinedStaticFriction(const hknpMaterial &matA, const hknpMaterial &matB) {
+        hkSimdFloat32 valueA;
+        valueA.load<1>(&matA.m_staticFriction);
+        hkSimdFloat32 valueB;
+        valueB.load<1>(&matB.m_staticFriction);
+        valueA.setMax(valueA, valueB);
+        return valueA;
+    }
+    static hkSimdFloat32 getCombinedRestitution(const hknpMaterial &matA, const hknpMaterial &matB) {
+        const CombinePolicy policy = hkMath::max2<CombinePolicy>(matA.m_restitutionCombinePolicy, matB.m_restitutionCombinePolicy);
+        hkSimdFloat32 valueA;
+        valueA.load<1>(&matA.m_restitution);
+        hkSimdFloat32 valueB;
+        valueB.load<1>(&matB.m_restitution);
+        hkSimdFloat32 result;
+        if (policy == COMBINE_AVG) {
+            result = (valueA * valueB).sqrt<HK_ACC_12_BIT, HK_SQRT_SET_ZERO>();
+        } else if (policy == COMBINE_MIN) {
+            result.setMin(valueA, valueB);
+        } else {
+            result.setMax(valueA, valueB);
+        }
+        return result;
+    }
     static const hkInternalClassMember Members[];
     hkStringPtr m_name;
     unsigned int m_isExclusive;

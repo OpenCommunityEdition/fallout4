@@ -82,6 +82,11 @@ protected:
     bool GetUpdateTimeForItem(float &fTime, InterpArrayItem &kItem);
 private:
     virtual void GetActiveTimeRangeImpl(float &arBegin, float &arEnd) const;
+#ifdef BETAVERSION
+public:
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+private:
+#endif
 public:
     static const NiRTTI ms_RTTI;
     static const unsigned char INVALID_INDEX;

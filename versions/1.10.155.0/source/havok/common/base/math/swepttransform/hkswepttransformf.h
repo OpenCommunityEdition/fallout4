@@ -1,11 +1,10 @@
 #pragma once
+#include "havok/common/base/math/matrix/hktransformf.h"
 #include "havok/common/base/math/quaternion/hkquaternionf.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
 #include "havok/common/base/memory/router/hkmemoryrouter.h"
 
 class hkClass;
-class hkSimdFloat32;
-class hkTransformf;
 struct hkInternalClassMember;
 
 class hkSweptTransformf {
@@ -33,3 +32,5 @@ public:
     hkQuaternionf m_rotation1;
     hkVector4f m_centerOfMassLocal;
 };
+
+#include "havok/common/base/math/swepttransform/hkswepttransformf.inl"

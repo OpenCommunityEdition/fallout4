@@ -1,43 +1,51 @@
 #pragma once
+#include "havok/common/base/math/header/hkmathheaderforwarddeclarations.h"
+#include "havok/common/base/math/matrix/hkrotationd.h"
+#include "havok/common/base/math/matrix/hkrotationf.h"
+#include "havok/common/base/math/vector/hkvector4util.h"
 #include "havok/common/base/memory/router/hkmemoryrouter.h"
-
-class hkMatrix3f;
-class hkQuaternionf;
-class hkRotationf;
-class hkSimdFloat32;
-class hkVector4f;
-template <class T> class hkMatrix3UtilImpl;
 
 template <class T>
 class hkMatrix3UtilImpl {
 public:
     typedef hkMatrix3UtilImpl<T> ThisType;
+    typedef typename hkRealTypes<T>::Vector Vector;
+    typedef typename hkRealTypes<T>::Scalar Scalar;
+    typedef typename hkRealTypes<T>::Quaternion Quaternion;
+    typedef typename hkRealTypes<T>::Matrix3 Matrix3;
+    typedef typename hkRealTypes<T>::Rotation Rotation;
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkMatrix3UtilImpl);
-    static void _computeReflectedDiagonal(const hkMatrix3f &, const hkVector4f &, hkMatrix3f &);
-    static void computeReflectedDiagonal(const hkMatrix3f &, const hkVector4f &, hkMatrix3f &);
-    static void _changeBasis(const hkRotationf &, const hkVector4f &, hkMatrix3f &);
-    static void _changeBasis(const hkQuaternionf &, const hkVector4f &, hkMatrix3f &);
-    static void changeBasis(const hkRotationf &, const hkVector4f &, hkMatrix3f &);
-    static void changeBasis(const hkQuaternionf &, const hkVector4f &, hkMatrix3f &);
-    static void _computeInertiaDisplacement(const hkVector4f &, hkMatrix3f &);
-    static void computeInertiaDisplacement(const hkVector4f &, hkMatrix3f &);
-    static void _getDiagonal(const hkMatrix3f &, hkVector4f &);
-    static void getDiagonal(const hkMatrix3f &, hkVector4f &);
-    static void _getSymmetricOffDiagonal(const hkMatrix3f &, hkVector4f &);
-    static void getSymmetricOffDiagonal(const hkMatrix3f &, hkVector4f &);
-    static const hkSimdFloat32 _computeMaxAbsElement(const hkMatrix3f &);
-    static const hkSimdFloat32 computeMaxAbsElement(const hkMatrix3f &);
-    static void _computeCrossProduct(const hkMatrix3f &matrixIn, const hkVector4f &v, hkMatrix3f &matrixOut);
-    static void _computeTransposeMul(const hkMatrix3f &a, const hkMatrix3f &b, hkMatrix3f &aTb);
-    static void _computeCrossMul(const hkVector4f &v, const hkMatrix3f &src, hkMatrix3f &mtxOut);
-    static unsigned int _isApproximatelyIdentity(const hkMatrix3f &, const hkSimdFloat32 &);
-    static void _setDiagonal(const hkSimdFloat32 &, hkMatrix3f &);
-    static void _setDiagonal(const hkVector4f &, hkMatrix3f &);
-    static void _setDiagonal(const hkSimdFloat32 &, const hkSimdFloat32 &, const hkSimdFloat32 &, hkMatrix3f &);
-    static void _setDiagonal(T, T, T, hkMatrix3f &);
-    static void _setDiagonalOnly(const hkSimdFloat32 &, hkMatrix3f &);
-    static void _setDiagonalOnly(const hkVector4f &, hkMatrix3f &);
-    static void _computeMulInverse(const hkMatrix3f &, const hkRotationf &, hkMatrix3f &);
-    static void _computeOuterProduct(const hkVector4f &, const hkVector4f &, hkMatrix3f &);
-    static void _computeDisplacement(const hkVector4f &, const hkVector4f &, hkMatrix3f &);
+    static void _computeReflectedDiagonal(const Matrix3 &, const Vector &, Matrix3 &);
+    static void computeReflectedDiagonal(const Matrix3 &, const Vector &, Matrix3 &);
+    static void _changeBasis(const Rotation &, const Vector &, Matrix3 &);
+    static void _changeBasis(const Quaternion &, const Vector &, Matrix3 &);
+    static void changeBasis(const Rotation &, const Vector &, Matrix3 &);
+    static void changeBasis(const Quaternion &, const Vector &, Matrix3 &);
+    static void _computeInertiaDisplacement(const Vector &, Matrix3 &);
+    static void computeInertiaDisplacement(const Vector &, Matrix3 &);
+    static void _getDiagonal(const Matrix3 &, Vector &);
+    static void getDiagonal(const Matrix3 &, Vector &);
+    static void _getSymmetricOffDiagonal(const Matrix3 &, Vector &);
+    static void getSymmetricOffDiagonal(const Matrix3 &, Vector &);
+    static const Scalar _computeMaxAbsElement(const Matrix3 &);
+    static const Scalar computeMaxAbsElement(const Matrix3 &);
+    static void _computeCrossProduct(const Matrix3 &matrixIn, const Vector &v, Matrix3 &matrixOut);
+    static void _computeTransposeMul(const Matrix3 &a, const Matrix3 &b, Matrix3 &aTb);
+    static void _computeCrossMul(const Vector &v, const Matrix3 &src, Matrix3 &mtxOut);
+    static unsigned int _isApproximatelyIdentity(const Matrix3 &, const Scalar &);
+    static void _setDiagonal(const Scalar &, Matrix3 &);
+    static void _setDiagonal(const Vector &, Matrix3 &);
+    static void _setDiagonal(const Scalar &, const Scalar &, const Scalar &, Matrix3 &);
+    static void _setDiagonal(T, T, T, Matrix3 &);
+    static void _setDiagonalOnly(const Scalar &, Matrix3 &);
+    static void _setDiagonalOnly(const Vector &, Matrix3 &);
+    static void _computeMulInverse(const Matrix3 &, const Rotation &, Matrix3 &);
+    static void _computeOuterProduct(const Vector &, const Vector &, Matrix3 &);
+    static void _computeDisplacement(const Vector &, const Vector &, Matrix3 &);
 };
+
+typedef hkMatrix3UtilImpl<float> hkMatrix3fUtil;
+typedef hkMatrix3UtilImpl<double> hkMatrix3dUtil;
+typedef hkMatrix3UtilImpl<float> hkMatrix3Util;
+
+#include "havok/common/base/math/matrix/hkmatrix3util.inl"

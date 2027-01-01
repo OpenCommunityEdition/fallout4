@@ -42,6 +42,9 @@ public:
     static NiObject *CreateObject();
     NiMorphData();
     virtual ~NiMorphData();
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+#endif
     unsigned int GetNumTargets() const;
     unsigned int GetNumVertsPerTarget() const;
     MorphTarget *GetTargets() const;

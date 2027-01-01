@@ -57,8 +57,8 @@ public:
     hknpExternMeshShape(const hknpExternMeshShapeGeometry *, bool, float);
     virtual ~hknpExternMeshShape();
     int getTriangleIndex(unsigned int) const;
-    const hknpExternMeshShapeGeometry *getGeometry() const;
-    const hknpExternMeshShapeData *getBoundingVolumeData() const;
+    const hknpExternMeshShapeGeometry *getGeometry() const { return m_geometry; }
+    const hknpExternMeshShapeData *getBoundingVolumeData() const { return m_boundingVolumeData; }
     bool isEmpty() const;
     hkResult rebuild(hkFlags<RebuildFlagsEnum, unsigned int> flags, float degenerateTriangleTolerance);
     void swapRebuildBuffers();

@@ -36,6 +36,9 @@ public:
     unsigned int GetMeshCount() const;
     virtual void ProcessClone(NiCloningProcess &kCloning);
     virtual void PostLinkObject(NiStream &kStream);
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+#endif
     static const NiRTTI ms_RTTI;
 protected:
     NiTObjectArray<NiPointer<NiAVObject> > m_kMeshes;

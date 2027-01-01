@@ -55,6 +55,20 @@ struct SubmitJobDesc {
     int Version;
 };
 
+#ifdef BETAVERSION
+// How long the jobs of a list took, and on which threads.
+struct ThreadTracking {
+    unsigned __int64 ulSubmitTime;
+    unsigned __int64 ulStartTime;
+    unsigned __int64 ulEndTime;
+    unsigned __int64 ulWaitTime;
+    unsigned __int64 ulThreadExecTimeA[33];
+    unsigned __int64 ulThreadTotalTimeA[33];
+    unsigned int uiNumExecutedJobs;
+    unsigned int uiNumExecutedSyncs;
+};
+#endif
+
 class JobListLocal {
 public:
     enum BSJOBS_FLAGS {
@@ -150,6 +164,10 @@ private:
     unsigned int UsedThreads;
     unsigned int Flags;
     unsigned char OverallPriority;
+#ifdef BETAVERSION
+    ThreadTracking DeferredThreadStats;
+    ThreadTracking ThreadStats;
+#endif
 };
 
 class JobThread : public BSThread {

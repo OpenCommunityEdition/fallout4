@@ -44,6 +44,9 @@ public:
     virtual bool GetChannelPosed(unsigned short usChannel) const;
     virtual unsigned int GetControlHandle(unsigned short usChannel) const;
     virtual void SetControlHandle(unsigned int kControlHandle, unsigned short usChannel);
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+#endif
     static const NiRTTI ms_RTTI;
 protected:
     NiPoint3 m_kPoint3Value;

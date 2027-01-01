@@ -27,4 +27,10 @@ public:
     void Signal(unsigned int auiIndex) { SetEvent(pElements[auiIndex]); }
     bool Test(unsigned int auiIndex) const { return WaitForSingleObject(pElements[auiIndex], 0) == WAIT_OBJECT_0; }
     void Wait(unsigned int auiIndex) const { WaitForSingleObject(pElements[auiIndex], INFINITE); }
+#ifdef BETAVERSION
+private:
+    unsigned int uiCurrent;
+    unsigned int uiFlags;
+public:
+#endif
 };

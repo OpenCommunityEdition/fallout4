@@ -20,7 +20,9 @@ public:
     bool CheckStopBlocking() const;
     bool CheckShouldParry() const;
     bool CheckForThreat() const;
-    static CombatBehaviorContextBlock * GetClass(CombatBehaviorThread * apThread);
+    static CombatBehaviorContextBlock *GetClass(CombatBehaviorThread *apThread) {
+        return static_cast<CombatBehaviorContextBlock *>(CombatBehaviorContextMelee::GetClass(apThread));
+    }
 };
 
 class CombatBehaviorBlockAttack : public CombatBehaviorContextBranch<CombatBehaviorContextBlock> {

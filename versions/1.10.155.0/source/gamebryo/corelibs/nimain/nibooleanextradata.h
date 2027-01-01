@@ -23,6 +23,9 @@ protected:
 public:
     NiBooleanExtraData(const bool);
     virtual ~NiBooleanExtraData();
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+#endif
     void SetValue(const bool);
     bool GetValue() const;
     static const NiRTTI ms_RTTI;

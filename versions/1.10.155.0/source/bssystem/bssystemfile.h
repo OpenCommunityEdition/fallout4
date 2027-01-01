@@ -112,10 +112,16 @@ private:
     static const unsigned int ALLOW_NO_CACHE_SHIFT = 30;
     static const unsigned int ALLOW_NO_CACHE_MASK = 1u << ALLOW_NO_CACHE_SHIFT;
     static const unsigned int EC_MASK = ALLOW_NO_CACHE_MASK - 1;
+#ifdef BETAVERSION
+    static const unsigned int uiMaxFileNameS;
+#endif
     static bool (*spErrorCallback)(const char *, FileOperation, int);
     // The last error, and in the highest two bits the settings.
     mutable unsigned int uiFlags;
     void *hFile;
+#ifdef BETAVERSION
+    char cFileNameA[256];
+#endif
 };
 
 class BSSystemFileAsyncFunctor {

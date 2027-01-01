@@ -177,11 +177,11 @@ public:
     RadixTree<NodeType, Accessor> Tree;
 
     void Insert(NodeType *node) {
-        node->pPrev = node->pNext = node;
+        node->pNext = node->pPrev = node;
         NodeType *root = Tree.Insert(node);
         if (root) {
-            node->pPrev = root;
             node->pNext = root->pNext;
+            node->pPrev = root;
             root->pNext = node;
             node->pNext->pPrev = node;
         }

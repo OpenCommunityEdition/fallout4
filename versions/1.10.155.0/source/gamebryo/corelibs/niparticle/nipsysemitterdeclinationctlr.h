@@ -27,6 +27,11 @@ protected:
     virtual bool InterpTargetIsCorrectType(NiObjectNET *pkTarget) const;
     virtual void GetTargetFloatValue(float &fValue);
     virtual void SetTargetFloatValue(float fValue);
+#ifdef BETAVERSION
+public:
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+protected:
+#endif
 public:
     static const NiRTTI ms_RTTI;
 };

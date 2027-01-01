@@ -19,6 +19,9 @@ public:
     static NiObject *CreateObject();
     NiRotData();
     virtual ~NiRotData();
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+#endif
     unsigned int GetNumKeys() const { return m_uiNumKeys; }
     NiRotKey *GetAnim(unsigned int &iNumKeys, NiAnimationKey::KeyType &eType, unsigned char &ucSize) const {
         iNumKeys = m_uiNumKeys;

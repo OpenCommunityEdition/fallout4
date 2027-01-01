@@ -24,6 +24,9 @@ protected:
 public:
     NiBinaryExtraData(const unsigned int uiSize, char *pcBinaryData);
     virtual ~NiBinaryExtraData();
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+#endif
     void SetValue(const unsigned int uiSize, char *pcBinaryData);
     void GetValue(unsigned int &uiSize, char *&pcBinaryData) const {
         uiSize = m_uiSize;

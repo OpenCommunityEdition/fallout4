@@ -1,6 +1,10 @@
 #pragma once
+#include "bscore/bsassert.h"
 #include "bscore/bscoretypes.h"
 #include "bscore/bstbinaryheap.h"
+
+#undef BS_FILE
+#define BS_FILE "g:\\_f4\\code\\gamesln\\bscore\\BSTBinaryHeap.inl"
 
 namespace InternalBinaryHeapAlg {
 
@@ -140,6 +144,7 @@ void BSTBinaryHeap<T, Compare, Allocator>::ClearImpl(bool abFreeMemory) {
 
 template <class T, class Compare, class Allocator>
 unsigned int BSTBinaryHeap<T, Compare, Allocator>::MoveUp(unsigned int aiIndex) {
+    BSASSERT(314, aiIndex < HeapArray.QSize(), "Index passed to BSTBinaryHeap::MoveUp is out of bounds");
     if (aiIndex == 0)
         return 0;
 
@@ -162,6 +167,7 @@ unsigned int BSTBinaryHeap<T, Compare, Allocator>::MoveUp(unsigned int aiIndex) 
 
 template <class T, class Compare, class Allocator>
 unsigned int BSTBinaryHeap<T, Compare, Allocator>::MoveDown(unsigned int aiIndex) {
+    BSASSERT(354, aiIndex < HeapArray.QSize(), "Index passed to BSTBinaryHeap::MoveDown is out of bounds");
     if (aiIndex >= HeapArray.QSize() / 2)
         return aiIndex;
 

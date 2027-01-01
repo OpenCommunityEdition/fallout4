@@ -31,6 +31,9 @@ public:
         return m_pKeys;
     }
     virtual bool KeepForExporterOnly() const { return true; }
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+#endif
     static const NiRTTI ms_RTTI;
 protected:
     unsigned int m_uiNumKeys;

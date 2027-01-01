@@ -103,7 +103,7 @@ public:
     CombatBehaviorSetBlackboardData() {}
     template <class T, class U>
     CombatBehaviorSetBlackboardData(const CombatBlackboardKey<T> *apKey, const U &arData) {
-        GetCombatBlackboard()->Set(*apKey, static_cast<T>(arData()));
+        GetCombatController()->QCombatBlackboard()->Set(*apKey, arData);
     }
 };
 

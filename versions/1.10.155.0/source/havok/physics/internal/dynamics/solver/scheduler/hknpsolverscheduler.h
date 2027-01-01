@@ -37,7 +37,7 @@ struct hknpSolverSchedulerTaskData {
     unsigned short m_pad;
 };
 
-struct hknpSolverSchedulerTask : public hkTask {
+struct __declspec(align(16)) hknpSolverSchedulerTask : public hkTask {
     hknpSolverSchedulerTask(hknpSolverStepInfo *solverStepInfo, hknpSolverSchedulerTaskData::ProcessType processType, unsigned char grid, unsigned char gridEntryIndex, unsigned char cellA, unsigned char cellB);
     hknpSolverSchedulerTask();
     virtual void process();

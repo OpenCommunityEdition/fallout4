@@ -40,6 +40,9 @@ public:
     virtual ~ImageSpaceEffectVLSLight();
     virtual void Setup(ImageSpaceManager *, ImageSpaceEffectParam *);
     virtual void Render(BSTriShape * apGeometry, ImageSpaceEffectParam * apParam);
+#ifdef BETAVERSION
+    virtual const char *GetEffectName();
+#endif
     void SetShadowLight(BSShadowFrustumLight * light);
     static void SetNewFrame();
     static bool bNewFrame;
@@ -85,5 +88,8 @@ public:
     static bool SetEnabled(bool abEnabled);
     virtual void Setup(ImageSpaceManager *, ImageSpaceEffectParam *);
     virtual void Render(BSTriShape * apGeometry, ImageSpaceEffectParam * apParam);
+#ifdef BETAVERSION
+    virtual const char *GetEffectName();
+#endif
     static bool bEnable;
 };

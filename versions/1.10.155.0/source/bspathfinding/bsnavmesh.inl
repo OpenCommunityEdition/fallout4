@@ -31,7 +31,9 @@ inline BSNavmeshTriangle *BSNavmesh::GetTriangle(BSFastNavmeshTriHandle &ahTrian
 inline const BSNavmeshTriangle *BSNavmesh::GetTriangle(const BSFastNavmeshTriHandle &ahTriangle) {
     return ahTriangle.pNavMesh->GetTriangle(ahTriangle.usTriangle);
 }
-inline NiPoint3 BSNavmesh::GetCenter(const BSFastNavmeshTriHandle &ahTriangle) { return ahTriangle.pNavMesh->GetCenter(ahTriangle.usTriangle); }
+inline NiPoint3 BSNavmesh::GetCenter(const BSFastNavmeshTriHandle &ahTriangle) {
+    return ahTriangle.pNavMesh->GetCenter(ahTriangle.usTriangle);
+}
 
 inline unsigned int BSNavmesh::GetKey(const BSFastNavmeshTriHandle &arhTriangle) {
     return (arhTriangle.pNavMesh->QNavmeshID() << 16) | arhTriangle.usTriangle;

@@ -251,7 +251,11 @@ protected:
     unsigned int uiCurrentFirstPass;  // 0x348
     unsigned int uiCurrentLastPass;  // 0x34c
     bool bAutoClearPasses;  // 0x350
+#ifdef BETAVERSION
+    GeometryGroup *pGeometryGroupsA[24];
+#else
     BSBatchRenderer::GeometryGroup * pGeometryGroupsA[23];  // 0x358
+#endif
     BSBatchRenderer::GeometryGroup * pAlphaGroup;  // 0x410
 private:
     unsigned int uiGroupingAlphasGroupCount;  // 0x418

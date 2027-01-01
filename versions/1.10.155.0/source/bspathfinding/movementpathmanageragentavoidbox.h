@@ -1,4 +1,5 @@
 #pragma once
+#include "bspathfinding/imovementdebugrenderinginterface.h"
 #include "bscore/bsreadwritelock.h"
 #include "bspathfinding/imovementpathmanageragent.h"
 #include "bspathfinding/movementavoidboxquery.h"
@@ -17,7 +18,11 @@ class IMovementQueryPathFollowing;
 struct MovementPathManagerUpdateData;
 template <class T> struct BSTSmartPointerIntrusiveRefCount;
 
-class MovementPathManagerAgentAvoidBox : public MovementPathManagerAgent {
+class MovementPathManagerAgentAvoidBox : public MovementPathManagerAgent
+#ifdef BETAVERSION
+    , public IMovementDebugRenderingInterface
+#endif
+{
 public:
     enum STATE {
         IDLE,
@@ -40,6 +45,11 @@ public:
     virtual void ClearPath();
     virtual void SaveGame(BSPathingStreamWrite & arStream) const;
     virtual void LoadGame(BSPathingStreamRead & arStream);
+#ifdef BETAVERSION
+    virtual IMovementDebugRenderingInterface *GetDebugRenderingInterface();
+    virtual void EnableDebugRendering();
+    virtual void DisableDebugRendering();
+#endif
 private:
     MovementPathManagerAgentReturnData::AGENT_RESULT Update(const MovementPathManagerUpdateData &);
     bool DoMinimalDoorUpdate();
@@ -55,4 +65,7 @@ private:
     BSTSmartPointer<BSPathingLockData, BSTSmartPointerIntrusiveRefCount> spLockData;  // 0xa0
     BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> spPathingSolution;  // 0xa8
     bool bCanOpenDoors;  // 0xb0
+#ifdef BETAVERSION
+    NiPointer<NiNode> spDebugGeometry;
+#endif
 };

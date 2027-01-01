@@ -165,19 +165,27 @@ public:
     hkResult getMassProperties(hkMassProperties &) const;
     hkResult getMassProperties(hkDiagonalizedMassProperties &) const;
     bool isMutable() const;
-    hkFlags<FlagsEnum, unsigned short> getFlags() const;
+    hkFlags<FlagsEnum, unsigned short> getFlags() const { return m_flags; }
     void setFlags(hkFlags<FlagsEnum, unsigned short> flags);
     unsigned char getNumShapeKeyBits() const { return m_numShapeKeyBits; }
-    const hknpConvexShape *asConvexShape() const;
-    const hknpConvexPolytopeShape *asConvexPolytopeShape() const;
-    const hknpCompositeShape *asCompositeShape() const;
-    const hknpHeightFieldShape *asHeightFieldShape() const;
+    const hknpConvexShape *asConvexShape() const {
+        return m_flags.anyIsSet(IS_CONVEX_SHAPE) ? reinterpret_cast<const hknpConvexShape *>(this) : 0;
+    }
+    const hknpConvexPolytopeShape *asConvexPolytopeShape() const {
+        return m_flags.anyIsSet(IS_CONVEX_POLYTOPE_SHAPE) ? reinterpret_cast<const hknpConvexPolytopeShape *>(this) : 0;
+    }
+    const hknpCompositeShape *asCompositeShape() const {
+        return m_flags.anyIsSet(IS_COMPOSITE_SHAPE) ? reinterpret_cast<const hknpCompositeShape *>(this) : 0;
+    }
+    const hknpHeightFieldShape *asHeightFieldShape() const {
+        return m_flags.anyIsSet(IS_HEIGHT_FIELD_SHAPE) ? reinterpret_cast<const hknpHeightFieldShape *>(this) : 0;
+    }
 protected:
     void init(hknpCollisionDispatchType::Enum dispatchType);
 public:
     static const hkInternalClassMember Members[];
 protected:
-    hkFlags<FlagsEnum, unsigned short> m_flags;
+    __declspec(align(16)) hkFlags<FlagsEnum, unsigned short> m_flags;
     unsigned char m_numShapeKeyBits;
 public:
     hkEnum<hknpCollisionDispatchType::Enum, unsigned char> m_dispatchType;

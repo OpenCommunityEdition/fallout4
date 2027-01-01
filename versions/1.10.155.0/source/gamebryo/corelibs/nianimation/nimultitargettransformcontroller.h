@@ -58,6 +58,11 @@ public:
     void ReAllocateStorage(unsigned short usCount);
 protected:
     virtual bool InterpolatorIsCorrectType(NiInterpolator *pkInterpolator, unsigned short usIndex) const;
+#ifdef BETAVERSION
+public:
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+protected:
+#endif
     void AllocateStorage(unsigned short usCount);
 public:
     static const NiRTTI ms_RTTI;

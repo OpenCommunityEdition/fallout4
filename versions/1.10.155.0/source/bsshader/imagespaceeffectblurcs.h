@@ -27,6 +27,9 @@ public:
     virtual ~ImageSpaceEffectBlurCS();
     virtual void Setup(ImageSpaceManager *, ImageSpaceEffectParam *);
     virtual bool UpdateParams(ImageSpaceEffectParam *);
+#ifdef BETAVERSION
+    virtual const char *GetEffectName();
+#endif
     static void SetBlurRadius(float);
     static int iBlurTexSize;
     static float fSpecularMult;

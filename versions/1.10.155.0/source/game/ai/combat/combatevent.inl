@@ -35,6 +35,11 @@ void CombatEventSource::Register(const CombatDelegate<void(T &)> &arDelegate) {
 }
 
 template <class T>
+void CombatEventSource::Register(const CombatDelegate<void(const T &)> &arDelegate) {
+    Register(CombatEventUtilities::GetEventID<T>(), arDelegate);
+}
+
+template <class T>
 void CombatEventSource::Unregister(const CombatPtr &arObjectPtr) {
     Unregister(CombatEventUtilities::GetEventID<T>(), arObjectPtr);
 }

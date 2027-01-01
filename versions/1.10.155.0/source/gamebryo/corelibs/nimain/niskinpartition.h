@@ -107,6 +107,9 @@ public:
     static NiObject *CreateObject();
     NiSkinPartition();
     virtual ~NiSkinPartition();
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+#endif
     void ReplacePartitions(Partition *pkPartitions, unsigned int uiPartitions);
     bool GetGlobalVB() const;
     void UseGlobalVB(bool abTF);

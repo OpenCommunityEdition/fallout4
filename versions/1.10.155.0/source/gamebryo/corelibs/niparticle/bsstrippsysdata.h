@@ -56,6 +56,9 @@ public:
     BSStripPSysData(unsigned short ausMaxNumParticles, bool abHasColors, unsigned short ausMaxNumSegments, float afStartCapSize, float afEndCapSize, bool abDoZPrePass);
     virtual ~BSStripPSysData();
     virtual void RemoveParticle(unsigned short ausParticle);
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+#endif
     void SetStartCapSize(float);
     void SetEndCapSize(float);
     void SetDoZPrePass(bool);

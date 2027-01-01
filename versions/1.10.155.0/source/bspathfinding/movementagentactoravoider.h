@@ -1,4 +1,5 @@
 #pragma once
+#include "bspathfinding/imovementdebugrenderinginterface.h"
 #include "bscore/bstarray.h"
 #include "bspathfinding/imovementinterface.h"
 #include "bspathfinding/imovementpathmanageragent.h"
@@ -36,7 +37,11 @@ public:
     static const BSFixedString TypeString;
 };
 
-class MovementAgentActorAvoider : public MovementAgent, public IMovementPlannerAgent, public IMovementPathManagerAgent, public IMovementQueryActorAvoidance {
+class MovementAgentActorAvoider : public MovementAgent, public IMovementPlannerAgent, public IMovementPathManagerAgent, public IMovementQueryActorAvoidance
+#ifdef BETAVERSION
+    , public IMovementDebugRenderingInterface
+#endif
+{
 public:
     enum STATE {
         FULL_AVOIDANCE,
@@ -66,6 +71,11 @@ public:
     virtual bool GetSphereObstacles(BSTObjectArena<VelocityObstacle::ObstacleMovingSphere, BSTObjectArenaScrapAlloc, 32> & arMovingSphereObstacles) const;
     virtual void SaveGame(BSPathingStreamWrite & arStream) const;
     virtual void LoadGame(BSPathingStreamRead & arStream);
+#ifdef BETAVERSION
+    virtual IMovementDebugRenderingInterface *GetDebugRenderingInterface();
+    virtual void EnableDebugRendering();
+    virtual void DisableDebugRendering();
+#endif
 private:
     void UpdateAvoidActors(float afTimeDelta);
     bool IsActorOverlappingPath(const AvoidActorInfo & arInfo) const;
@@ -75,4 +85,7 @@ private:
     BSTArray<AvoidActorInfo, BSTArrayHeapAllocator> AvoidActorsA;  // 0x48
     MovementAvoidancePriority Priority;  // 0x60
     MovementAgentActorAvoider::STATE eState;  // 0x68
+#ifdef BETAVERSION
+    NiPointer<NiNode> spDebugGeometry;
+#endif
 };

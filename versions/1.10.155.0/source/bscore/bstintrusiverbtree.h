@@ -1,6 +1,10 @@
 #pragma once
+#include "bscore/bsassert.h"
 #include "bscore/bscoretypes.h"
 #include "bscore/bscoreutils.h"
+
+#undef BS_FILE
+#define BS_FILE "g:\\_F4\\Code\\GameSln\\BSCore/BSTIntrusiveRBTree.h"
 
 // A red-black tree whose links are in the nodes themselves. Access knows where: it has the static functions QKey, QMaxKeyValue, QParent,
 // QLeftChild, QRightChild, QRootPtr, IsBlack, IsRed and those that set them. QKey of nullptr is the greatest key.
@@ -42,6 +46,7 @@ private:
                     if (Direction::QThisSide(pParent) == apNode) {
                         pNext = pParent;
                     } else {
+                        BSASSERT(69, Direction::QOtherSide(pParent) == apNode, "Broken RB tree!");
                         apNode = pParent;
                         pParent = Access::QParent(pParent);
                     }
@@ -97,19 +102,27 @@ public:
             Access::SetParent(pNode, pParent);
             Access::SetBlack(pNode, false);
             Access::SetRootPtr(pNode, &arpRoot);
-            if (key < Access::QKey(pParent))
+            if (key < Access::QKey(pParent)) {
+                BSASSERT(147, !Access::QLeftChild(pParent), "Error in tree traversal");
                 Access::SetLeftChild(pParent, pNode);
-            else
+            } else {
+                BSASSERT(152, !Access::QRightChild(pParent), "Error in tree traversal");
                 Access::SetRightChild(pParent, pNode);
+            }
 
             if (Access::IsRed(pParent)) {
                 bool bDone;
                 do {
+                    BSASSERT(165, pParent && Access::IsRed(pParent), "Shouldn't have iterated");
                     T *pGrandParent = Access::QParent(pParent);
-                    if (pParent == Access::QLeftChild(pGrandParent))
+                    BSASSERT(168, pGrandParent, "A red node should never be the tree root");
+                    BSASSERT(169, Access::IsBlack(pGrandParent), "A red node must have a black parent");
+                    if (pParent == Access::QLeftChild(pGrandParent)) {
                         bDone = ResolveInsertUpwards<LeftRight>(arpRoot, pNode, pParent, pGrandParent);
-                    else
+                    } else {
+                        BSASSERT(177, pParent == Access::QRightChild(pGrandParent), "Inconsistent tree");
                         bDone = ResolveInsertUpwards<RightLeft>(arpRoot, pNode, pParent, pGrandParent);
+                    }
                 } while (!bDone);
             }
             arpFound = apNode;
@@ -143,14 +156,22 @@ public:
             if (pChild)
                 Access::SetParent(pChild, pParent);
             if (pParent) {
-                if (apNode == Access::QLeftChild(pParent))
+                BSASSERT(243, rpRoot != apNode, "Bad tree");
+                if (apNode == Access::QLeftChild(pParent)) {
+                    BSASSERT(246, Access::QRightChild(pParent) != apNode, "Bad tree");
                     Access::SetLeftChild(pParent, pChild);
-                else
+                } else {
+                    BSASSERT(251, Access::QRightChild(pParent) == apNode, "Bad tree");
                     Access::SetRightChild(pParent, pChild);
+                }
             } else {
+                BSASSERT(257, rpRoot == apNode, "Bad tree");
                 rpRoot = pChild;
             }
         } else {
+            BSASSERT(266, Access::QParent(pLeft) == apNode, "Bad child");
+            BSASSERT(269, pRight && Access::QParent(pRight) == apNode, "Bad child");
+            BSASSERT(271, !Access::QLeftChild(pReplacement), "Successor should not have a left child!");
             Access::SetParent(pLeft, pReplacement);
             Access::SetLeftChild(pReplacement, pLeft);
             if (pRight == pReplacement) {
@@ -166,11 +187,16 @@ public:
 
             T *pNodeParent = Access::QParent(apNode);
             if (pNodeParent) {
-                if (apNode == Access::QLeftChild(pNodeParent))
+                BSASSERT(296, rpRoot != apNode, "Bad tree");
+                if (apNode == Access::QLeftChild(pNodeParent)) {
+                    BSASSERT(299, Access::QRightChild(pNodeParent) != apNode, "Bad tree");
                     Access::SetLeftChild(pNodeParent, pReplacement);
-                else
+                } else {
+                    BSASSERT(304, Access::QRightChild(pNodeParent) == apNode, "Bad tree");
                     Access::SetRightChild(pNodeParent, pReplacement);
+                }
             } else {
+                BSASSERT(310, rpRoot == apNode, "Bad tree");
                 rpRoot = pReplacement;
             }
             Access::SetParent(pReplacement, pNodeParent);
@@ -185,10 +211,13 @@ public:
             do {
                 if (pChild == rpRoot || (pChild && !Access::IsBlack(pChild)))
                     break;
-                if (pChild == Access::QLeftChild(pParent))
+                if (pChild == Access::QLeftChild(pParent)) {
+                    BSASSERT(328, Access::QRightChild(pParent) != pChild, "Bad tree");
                     bDone = RebalanceAfterRemove<LeftRight>(rpRoot, pChild, pParent);
-                else
+                } else {
+                    BSASSERT(333, Access::QRightChild(pParent) == pChild, "Bad tree");
                     bDone = RebalanceAfterRemove<RightLeft>(rpRoot, pChild, pParent);
+                }
             } while (!bDone);
             if (pChild)
                 Access::SetBlack(pChild, true);
@@ -219,25 +248,34 @@ public:
 
     // Puts apNewNode, which has the same key, in the place of apOldNode.
     static void ReplaceTreeNode(T *&arpRoot, T *apOldNode, T *apNewNode) {
+        BSASSERT(389, Access::QKey(apNewNode) == Access::QKey(apOldNode), "Keys should match");
         Access::SetBlack(apNewNode, Access::IsBlack(apOldNode));
         T *pParent = Access::QParent(apOldNode);
         Access::SetParent(apNewNode, pParent);
-        if (!pParent)
+        if (!pParent) {
+            BSASSERT(396, arpRoot == apOldNode, "Bad tree");
             arpRoot = apNewNode;
-        else if (Access::QLeftChild(pParent) == apOldNode)
+        } else if (Access::QLeftChild(pParent) == apOldNode) {
+            BSASSERT(401, Access::QRightChild(pParent) != apOldNode, "Bad tree");
             Access::SetLeftChild(pParent, apNewNode);
-        else
+        } else {
+            BSASSERT(406, Access::QRightChild(pParent) == apOldNode, "Bad tree");
             Access::SetRightChild(pParent, apNewNode);
+        }
 
         T *pLeft = Access::QLeftChild(apOldNode);
         Access::SetLeftChild(apNewNode, pLeft);
-        if (pLeft)
+        if (pLeft) {
+            BSASSERT(414, Access::QParent(pLeft) == apOldNode, "Bad tree");
             Access::SetParent(pLeft, apNewNode);
+        }
 
         T *pRight = Access::QRightChild(apOldNode);
         Access::SetRightChild(apNewNode, pRight);
-        if (pRight)
+        if (pRight) {
+            BSASSERT(422, Access::QParent(pRight) == apOldNode, "Bad tree");
             Access::SetParent(pRight, apNewNode);
+        }
 
         Access::SetRootPtr(apNewNode, &arpRoot);
     }
@@ -247,19 +285,24 @@ private:
     static void Rotate(T *&arpRoot, T *apNode) {
         T *pPivot = Direction::QOtherSide(apNode);
         T *pParent = Access::QParent(apNode);
+        BSASSERT(443, Access::QParent(pPivot) == apNode, "Inconsistent tree");
         T *pChild = Direction::QThisSide(pPivot);
+        BSASSERT(449, !pChild || Access::QParent(pChild) == pPivot, "Inconsistent tree");
         Direction::SetThisSide(pPivot, apNode);
         Access::SetParent(apNode, pPivot);
         Direction::SetOtherSide(apNode, pChild);
         if (pChild)
             Access::SetParent(pChild, apNode);
 
-        if (!pParent)
+        if (!pParent) {
+            BSASSERT(465, arpRoot == apNode, "Parentless node must be at root");
             arpRoot = pPivot;
-        else if (Direction::QThisSide(pParent) == apNode)
+        } else if (Direction::QThisSide(pParent) == apNode) {
             Direction::SetThisSide(pParent, pPivot);
-        else
+        } else {
+            BSASSERT(476, Direction::QOtherSide(pParent) == apNode, "Inconsistent tree");
             Direction::SetOtherSide(pParent, pPivot);
+        }
         Access::SetParent(pPivot, pParent);
     }
 
@@ -285,10 +328,12 @@ private:
         if (arpNode == Direction::QOtherSide(arpParent)) {
             Rotate<Direction>(arpRoot, arpParent);
             BSSwap(arpNode, arpParent);
+            BSASSERT(527, Access::QParent(arpNode) == arpParent, "Rotation didn't do what we expected");
         }
         Access::SetBlack(arpParent, true);
         Access::SetBlack(apGrandParent, false);
         Rotate<typename Direction::Flipped>(arpRoot, apGrandParent);
+        BSASSERT(533, Access::QParent(arpNode) && Access::IsBlack(Access::QParent(arpNode)), "Something's odd...");
         return true;
     }
 

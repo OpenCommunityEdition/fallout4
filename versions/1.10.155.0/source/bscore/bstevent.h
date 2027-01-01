@@ -6,7 +6,11 @@
 #include "bscore/bstarrayalg.h"
 
 #undef BS_FILE
+#ifdef BS_ALT_BSTEVENT   // some objects found this header by another path
+#define BS_FILE "g:\\_F4\\Code\\GameSln\\BSCore/BSTEvent.h"
+#else
 #define BS_FILE "g:\\_f4\\code\\gamesln\\bscore\\BSTEvent.h"
+#endif
 
 template <class Event>
 class BSTEventSource;
@@ -86,9 +90,9 @@ public:
         }
 
         ++cNotifying;
-        BSASSERT(233, cNotifying != 0, "Notifying count has rolled over!");
+        BSASSERT(233, cNotifying != 0, "Notifying count has rolled over.");
         for (BSTEventSink<Event> *&pSink : pSinksA) {
-            if (pPendingUnregistersA.QEmpty() || !IsInArray(pPendingUnregistersA, pSink)) {
+            if (pPendingUnregistersA.QEmpty() || Find(pPendingUnregistersA, pSink) == -1) {
                 if (pSink->ProcessEvent(arEvent, this) != Continue)
                     break;
             }

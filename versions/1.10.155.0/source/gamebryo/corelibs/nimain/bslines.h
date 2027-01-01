@@ -17,6 +17,9 @@ public:
     unsigned int QLineCount() const { return usLineCount; }
     unsigned int QVertexCount() const;
     virtual BSLines *IsLinesGeom() { return this; }
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+#endif
     static const NiRTTI ms_RTTI;
 protected:
     unsigned short usLineCount;

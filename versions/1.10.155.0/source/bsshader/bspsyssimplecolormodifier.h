@@ -46,6 +46,9 @@ public:
     void SetColor3StartPct(float);
     float GetColor3StartPct() const;
     virtual void SetSystemPointer(NiParticleSystem * apTarget);
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+#endif
 protected:
     void EnsureUniqueMaterials();
 public:

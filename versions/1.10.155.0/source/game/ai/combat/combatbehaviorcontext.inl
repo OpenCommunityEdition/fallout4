@@ -9,10 +9,9 @@ T *CombatBehaviorContextChild<T, U>::GetContext() const {
 template <class T>
 void CombatBehaviorContext<T>::Abort() {
     CombatBehaviorThread *pThread = GetThread();
-    if (pThread->QContextAborted() && (!pThread->QParentThread() || !pThread->QParentThread()->QAborted())) {
+    if (pThread->QContextAborted() && (!pThread->QParentThread() || !pThread->QParentThread()->QAborted()))
         pThread->ClearAborted();
-        Fail();
-    }
+    Fail();
 }
 
 template <class T>
@@ -26,7 +25,7 @@ void CombatBehaviorContext<T>::Fail() {
 
 template <class T>
 T *CombatBehaviorContext<T>::GetClass(CombatBehaviorThread *apThread) {
-    const CombatBehaviorThread::ObjectPtr &contextPtr = apThread->QContext();
+    CombatBehaviorThread::ObjectPtr contextPtr = apThread->QContext();
     return contextPtr.template GetObjectA<T>();
 }
 

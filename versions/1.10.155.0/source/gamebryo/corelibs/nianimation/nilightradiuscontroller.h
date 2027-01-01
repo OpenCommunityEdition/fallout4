@@ -29,6 +29,11 @@ public:
 protected:
     virtual bool InterpTargetIsCorrectType(NiObjectNET *apTarget) const;
     virtual void GetTargetFloatValue(float &arfValue);
+#ifdef BETAVERSION
+public:
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+protected:
+#endif
 private:
     NiLightRadiusController &operator=(const NiLightRadiusController &);
 public:

@@ -48,6 +48,9 @@ public:
     void SetTexture(unsigned int auiIndex, NiTexture * apTex);
     void LoadTexture(unsigned int, const char *);
     virtual int ForEachTexture(BSShaderProperty::ForEachVisitor & arVisitor);
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+#endif
     void SetSkyObjectType(int type) { SkyObjectType = type; }
     int GetSkyObjectType() const { return SkyObjectType; }
     void SetBlendValue(float afBlend) { fBlendValue = afBlend; }

@@ -33,6 +33,9 @@ public:
     void AddCollider(NiPSysCollider *);
     void RemoveCollider(NiPSysCollider *pkCollider);
     virtual void ProcessClone(NiCloningProcess &kCloning);
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+#endif
     static const NiRTTI ms_RTTI;
 protected:
     NiPointer<NiPSysCollider> m_spColliders;

@@ -24,6 +24,9 @@ protected:
 public:
     NiStringExtraData(const BSFixedString &kString);
     virtual ~NiStringExtraData();
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+#endif
     void SetValue(const BSFixedString &kString);
     const BSFixedString &GetValue() const { return m_kString; }
     static const NiRTTI ms_RTTI;

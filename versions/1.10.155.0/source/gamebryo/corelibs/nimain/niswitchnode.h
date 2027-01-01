@@ -50,6 +50,9 @@ public:
     virtual void UpdateRigidDownwardPass(NiUpdateData &UpdateData, unsigned int uFlags);
     virtual void UpdateWorldBound();
     virtual void OnVisible(NiCullingProcess &kCuller);
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+#endif
 protected:
     void SetUpdateControllers(bool bUpdateControllers);
     bool GetUpdateControllers() const;

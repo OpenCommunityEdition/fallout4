@@ -18,6 +18,9 @@ public:
     BSSegmentedLandTriShape();
     BSSegmentedLandTriShape(unsigned short, NiGeometryData::TPtrAllocation<NiPoint3>, NiGeometryData::TPtrAllocation<NiPoint3>, NiGeometryData::TPtrAllocation<NiColorA>, NiGeometryData::TPtrAllocation<NiPoint2>, NiGeometryData::DataFlags, unsigned short, unsigned short *, unsigned int);
     virtual ~BSSegmentedLandTriShape();
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+#endif
     void SetSegment(unsigned int, unsigned int, unsigned int, unsigned int);
     unsigned int QMaskForSegment(unsigned int) const;
     static void SetSystemSingleDraw(bool);

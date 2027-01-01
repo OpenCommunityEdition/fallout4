@@ -101,6 +101,10 @@ protected:
     static char *sArchiveInvalidationFile;
     static char *sMasterArchiveList;
     static unsigned __int64 uiArchiveFileBufferSizeS;
+#ifdef BETAVERSION
+    static bool bTrackFileEntryLoading;
+    static BSTArray<BSFileEntry *, BSTArrayHeapAllocator> *pFileEntryTrackingArray;
+#endif
 };
 
 class Archive : public BSArchive, public BSFile, public NiRefObject {

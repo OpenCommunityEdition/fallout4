@@ -26,6 +26,9 @@ protected:
 public:
     NiPSysGrowFadeModifier(const char *pcName, float fGrowTime, unsigned short usGrowGeneration, float fFadeTime, unsigned short usFadeGeneration, float fBaseScale);
     virtual bool Update(float, NiPSysData *, NiPoint3 *, NiPoint3 *, NiColorA *);
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+#endif
     float GetGrowTime() const;
     void SetGrowTime(float);
     unsigned short GetGrowGeneration() const;

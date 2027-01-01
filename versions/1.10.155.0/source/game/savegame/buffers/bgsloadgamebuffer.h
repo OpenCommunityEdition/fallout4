@@ -1,6 +1,7 @@
 #pragma once
 #include "bscore/bstpoint2.h"
 #include "game/savegame/buffers/bgssaveloadbuffer.h"
+#include "shared/misc/handlemanager.h"
 
 class BGSSaveLoadFile;
 class BSFixedString;
@@ -96,6 +97,14 @@ public:
         unsigned int iFormID = 0;
         bool bResult = LoadFormID(iFormID);
         apForm = dynamic_cast<T *>(TESForm::GetFormByNumericID(iFormID));
+        return bResult;
+    }
+
+    template <class T, class U>
+    bool LoadFormID(BSPointerHandle<T, U> &arHandle) {
+        T *pObject = nullptr;
+        bool bResult = LoadFormID(pObject);
+        arHandle = BSPointerHandleManagerInterface<T, HandleManager>::GetHandle(pObject);
         return bResult;
     }
 

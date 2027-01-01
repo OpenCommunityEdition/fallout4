@@ -100,7 +100,9 @@ public:
     const NiPointer<CombatTargetLocation> & QChargeTargetLocation() const;
     void SetMoveTarget(Actor * apTarget);
     bool CheckMoveTarget() const;
-    static CombatBehaviorContextChargingMovement * GetClass(CombatBehaviorThread * apThread);
+    static CombatBehaviorContextChargingMovement *GetClass(CombatBehaviorThread *apThread) {
+        return CombatBehaviorContext<CombatBehaviorContextChargingMovement>::GetClass(apThread);
+    }
     void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer) const;
     void LoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
     void AddProblematicFlipThrowTarget(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef);
@@ -200,7 +202,8 @@ protected:
 
 class CombatBehaviorAnimate : public CombatBehaviorContextAction<CombatBehaviorContextChargingMovement> {
 public:
-    CombatBehaviorAnimate(CombatAnimation::ANIM aeAnimation, ActionInput::Data aActionData, bool abTurnTowardTarget);
+    CombatBehaviorAnimate(CombatAnimation::ANIM aeAnimation, ActionInput::Data aActionData, bool abTurnTowardTarget)
+        : eAnimation(aeAnimation), ActionData(aActionData), bTurnTowardTarget(abTurnTowardTarget) {}
     CombatBehaviorAnimate() : eAnimation(CombatAnimation::INTIMIDATE), ActionData(0), bTurnTowardTarget(true) {}
     void Enter();
     void Update();

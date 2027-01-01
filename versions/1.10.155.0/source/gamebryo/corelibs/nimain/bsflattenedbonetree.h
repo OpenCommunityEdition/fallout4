@@ -175,6 +175,9 @@ public:
     virtual void UpdateRigidDownwardPass(NiUpdateData &arUpdateData, unsigned int auFlags);
     virtual void UpdateTransformAndBounds(NiUpdateData &arData);
     virtual NiAVObject *GetObjectByName(const BSFixedString &arName);
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+#endif
     unsigned int QFlattenedBoneCount() { return iBoneCount; }
 
     // Calls the functor with the tree and the index of each child bone, until it says that it is done.

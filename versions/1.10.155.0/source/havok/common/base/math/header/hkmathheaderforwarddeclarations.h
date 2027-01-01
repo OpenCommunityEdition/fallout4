@@ -1,13 +1,23 @@
 #pragma once
 
+class hkMatrix3d;
 class hkMatrix3f;
+class hkMatrix4d;
 class hkMatrix4f;
+class hkQTransformd;
 class hkQTransformf;
+class hkQsTransformd;
 class hkQsTransformf;
+class hkQuaterniond;
 class hkQuaternionf;
+class hkRotationd;
 class hkRotationf;
+class hkSimdDouble64;
 class hkSimdFloat32;
+class hkTransformd;
 class hkTransformf;
+class hkVector4d;
+class hkVector4dComparison;
 class hkVector4f;
 class hkVector4fComparison;
 template <class T> class hkSymmetricMatrix3Impl;
@@ -30,4 +40,24 @@ struct hkRealTypes {
     typedef hkTransformf Transform;
     typedef hkQTransformf QTransform;
     typedef hkQsTransformf QsTransform;
+};
+
+template <>
+struct hkRealTypes<double> {
+    typedef hkVector4d Vector;
+    typedef const hkVector4d &VectorParameter;
+    typedef hkQuaterniond Quaternion;
+    typedef const hkQuaterniond &QuaternionParameter;
+    typedef hkSimdDouble64 Scalar;
+    typedef const hkSimdDouble64 &ScalarParameter;
+    typedef hkVector4dComparison Comparison;
+    typedef const hkVector4dComparison &ComparisonParameter;
+    typedef double Pod;
+    typedef hkMatrix3d Matrix3;
+    typedef hkSymmetricMatrix3Impl<double> SymmetricMatrix3;
+    typedef hkMatrix4d Matrix4;
+    typedef hkRotationd Rotation;
+    typedef hkTransformd Transform;
+    typedef hkQTransformd QTransform;
+    typedef hkQsTransformd QsTransform;
 };

@@ -184,7 +184,7 @@ public:
         ForEachTopicFunctor(T &arFunctor) : rFunctor(arFunctor) {}
         BSContainer::ForEachResult operator()(BGSDialogueBranch *, BSTArray<TESTopic *, BSTArrayHeapAllocator> *apArray) const {
             if (apArray)
-                return apArray->ForEach(rFunctor);
+                apArray->ForEach(rFunctor);
             return BSContainer::Continue;
         }
     private:

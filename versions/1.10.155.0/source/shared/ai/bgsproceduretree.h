@@ -1,8 +1,12 @@
 #pragma once
+#include "bscore/bsassert.h"
 #include "bscore/bstarray.h"
 #include "shared/ai/bgstypeditem.h"
 #include "shared/ai/iproceduretreeitem.h"
 #include "shared/ai/tescondition.h"
+
+#undef BS_FILE
+#define BS_FILE "g:\\_f4\\code\\gamesln\\shared\\ai\\BGSProcedureTree.h"
 
 class BGSLoadFormBuffer;
 class BGSPackageDataList;
@@ -223,7 +227,10 @@ class BGSProcedureTreeRandomExecState : public BGSTypedItem<BGSProcedureTreeRand
 public:
     BGSProcedureTreeRandomExecState();
     void CreateNewPermutation();
-    virtual unsigned int QNodeIndex() const { return iPermutationA[iPermutationArrayIndex]; }
+    virtual unsigned int QNodeIndex() const {
+        BSASSERT(532, iPermutationArrayIndex < iPermutationA.QSize(), "BGSProcedureTreeRandomExecState - accessing index out of bounds ");
+        return iPermutationA[iPermutationArrayIndex];
+    }
     unsigned int QIsDone() const { return iPermutationArrayIndex >= iPermutationA.QSize(); }
     void NextNode() { ++iPermutationArrayIndex; }
     virtual void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer, CustomActorPackageData * apCustomData);

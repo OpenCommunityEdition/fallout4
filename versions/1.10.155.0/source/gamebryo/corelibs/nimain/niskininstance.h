@@ -64,6 +64,9 @@ public:
     void *GetBoneMatrices() const;
     unsigned int GetBoneMatrixAllocatedSize() const;
     virtual void PostLinkObject(NiStream &);
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+#endif
     BSGeometrySegmentFlagData &QSegmentVisibility();
     void SetSegmentVisibility(const BSGeometrySegmentFlagData &);
 protected:

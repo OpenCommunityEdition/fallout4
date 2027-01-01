@@ -18,6 +18,9 @@ public:
     virtual bool RegisterStreamables(NiStream &stream);
     virtual void SaveBinary(NiStream &stream);
     virtual bool IsEqual(NiObject *pObject);
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+#endif
     static NiObject *CreateObject();
     NiPointLight();
     const NiPoint3 &GetWorldLocation() const { return m_kWorld.m_Translate; }

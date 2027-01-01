@@ -59,5 +59,5 @@ private:
     bool PostIntallationInitialized;
     bool ReadyToStartGame;
     float MovieDelayTimerConfig;
-    BSTArray<BSString > RandomMoviePlaylistA;
+    BSTArray<BSString> RandomMoviePlaylistA;
 };

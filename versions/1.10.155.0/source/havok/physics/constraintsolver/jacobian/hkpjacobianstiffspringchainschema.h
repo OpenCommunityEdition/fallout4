@@ -6,7 +6,7 @@ class hkpJacobianSchema;
 class hkpVelocityAccumulatorOffset;
 struct hkpConstraintChainTriple;
 
-class hkpJacobianStiffSpringChainSchema {
+class __declspec(align(16)) hkpJacobianStiffSpringChainSchema {
 public:
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkpJacobianStiffSpringChainSchema);
     void initStiffSpringChainSchema(int, hkpVelocityAccumulatorOffset *, float, float);

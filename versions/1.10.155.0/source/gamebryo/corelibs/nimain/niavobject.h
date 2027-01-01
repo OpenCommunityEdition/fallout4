@@ -175,6 +175,9 @@ public:
     void Cull(NiCullingProcess &kCuller);
     void DoSelectedUpdate(NiUpdateData &UpdateData, unsigned int uFlags);
     virtual void ProcessClone(NiCloningProcess &kCloning);
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+#endif
     bool QScenegraphChange() const { return GetBit(SCENEGRAPH_CHANGE); }
     void SetScenegraphChange() { SetBit(true, SCENEGRAPH_CHANGE); }
     void ClearScenegraphChange() { SetBit(false, SCENEGRAPH_CHANGE); }
@@ -226,6 +229,9 @@ protected:
     static const unsigned __int64 SAVE_FLAG_MASK;
     static const unsigned __int64 NO_DISMEMBER = 0x100000;
     static const unsigned __int64 NO_DISMEMBER_VALIDITY = 0x200000;
+#ifdef BETAVERSION
+    static const unsigned __int64 RENDER_USE;
+#endif
     static const unsigned __int64 MATERIALS_APPLIED = 0x800000;
     static const unsigned __int64 OLD_MESH_LOD;
     static const unsigned __int64 HIGH_DETAIL = 0x1000000;
@@ -257,6 +263,9 @@ protected:
     static const unsigned __int64 FIRST_PERSON_HIRES = 0x4000000000000;
     static const unsigned __int64 DEFERRED_ATTACHES = 0x8000000000000;
     static const unsigned __int64 FORCE_NO_LIGHTING_UPDATE = 0x10000000000000;
+#ifdef BETAVERSION
+    static unsigned int RendererUsing;
+#endif
 private:
     static NiBound NullBoundS;
 protected:

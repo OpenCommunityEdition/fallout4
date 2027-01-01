@@ -29,6 +29,9 @@ protected:
 public:
     BSAnimNote();
     virtual ~BSAnimNote() = 0;
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+#endif
     AnimNoteType QType() const { return eType; }
     float QTime() const { return fTime; }
     static const NiRTTI ms_RTTI;
@@ -50,6 +53,9 @@ public:
     void CopyMembers(BSAnimNotes *pDest, NiCloningProcess &arCloneData);
     BSAnimNotes();
     virtual ~BSAnimNotes();
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+#endif
     void SetAnimNotes(BSAnimNote **apNoteA, unsigned short ausNumNotes);
     BSAnimNote *GetNoteAt(unsigned short ausIdx);
     unsigned int GetNumNotes();

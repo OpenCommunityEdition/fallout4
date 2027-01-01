@@ -23,6 +23,9 @@ public:
     static NiObject *CreateObject();
     NiShadeProperty();
     virtual int Type() const { return 1; }
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+#endif
     static int GetType();
     static NiShadeProperty *GetDefault();
     static void _SDMInit();

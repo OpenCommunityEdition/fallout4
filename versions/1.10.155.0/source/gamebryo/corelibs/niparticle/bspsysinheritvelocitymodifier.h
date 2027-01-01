@@ -32,6 +32,9 @@ public:
     virtual void Initialize(NiPSysData *, unsigned short, NiPoint3 *);
     virtual void HandleReset();
     virtual void ProcessClone(NiCloningProcess &arCloning);
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+#endif
     static const NiRTTI ms_RTTI;
 private:
     NiAVObject *pEmitter;

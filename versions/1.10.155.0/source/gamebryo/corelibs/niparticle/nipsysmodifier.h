@@ -36,6 +36,11 @@ protected:
     NiPSysModifier(const BSFixedString &kName, unsigned int uiOrder);
     NiPSysModifier();
     virtual ~NiPSysModifier();
+#ifdef BETAVERSION
+public:
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+protected:
+#endif
 public:
     static const NiRTTI ms_RTTI;
 protected:

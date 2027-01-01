@@ -18,4 +18,7 @@ private:
     BSTSmallArray<BSNavmeshFlagFilters::FlagCosts, 4> FlagCostsA;  // 0x0
     unsigned int uiMustHaveFlags;  // 0x50
     unsigned int uiCantHaveFlags;  // 0x54
+#ifdef BETAVERSION
+    unsigned int uiAllFlags;
+#endif
 };

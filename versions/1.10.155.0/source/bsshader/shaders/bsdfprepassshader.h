@@ -27,6 +27,14 @@ public:
     static void SetDefaultZMode(BSGraphics::DepthStencilDepthMode aMode);
 protected:
     virtual unsigned int GetBonesVertexConstant() const;
+#ifdef BETAVERSION
+public:
+    virtual void CreateVertexShader(unsigned int);
+    virtual void CreateHullShader(unsigned int);
+    virtual void CreateDomainShader(unsigned int);
+    virtual void CreatePixelShader(unsigned int);
+protected:
+#endif
 public:
     static BSDFPrePassShader * pInstance;
 protected:

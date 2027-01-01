@@ -156,6 +156,11 @@ protected:
     virtual unsigned int GetMaterialType() const { return 2; }
 private:
     virtual void DoClearRenderPasses();
+#ifdef BETAVERSION
+public:
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+private:
+#endif
 public:
     static const NiRTTI ms_RTTI;
 protected:

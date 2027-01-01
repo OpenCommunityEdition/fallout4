@@ -1,4 +1,5 @@
 #pragma once
+#include "bspathfinding/imovementdebugrenderinginterface.h"
 #include "bscore/bstarray.h"
 #include "bspathfinding/imovementplannersetarbitration.h"
 #include "bspathfinding/movementarbiter.h"
@@ -26,7 +27,11 @@ template <class T> class MovementArbitrationScheme;
 template <class T> struct BSTSmartPointerIntrusiveRefCount;
 namespace VelocityObstacle { class ObstacleMovingSphere; }
 
-class MovementPlannerArbiter : public MovementArbiter, public IMovementPlannerSetArbitration {
+class MovementPlannerArbiter : public MovementArbiter, public IMovementPlannerSetArbitration
+#ifdef BETAVERSION
+    , public IMovementDebugRenderingInterface
+#endif
+{
 public:
     struct StateData {
         StateData();
@@ -60,6 +65,11 @@ public:
     virtual float GetTimeSinceLastUnblockedTranslation() const;
     virtual void SaveGame(BSPathingStreamWrite & arStream) const;
     virtual void LoadGame(BSPathingStreamRead & arStream);
+#ifdef BETAVERSION
+    virtual IMovementDebugRenderingInterface *GetDebugRenderingInterface();
+    virtual void EnableDebugRendering();
+    virtual void DisableDebugRendering();
+#endif
     void SetDataTracker(IMovementAgentDataTracker<IMovementPlannerAgent, MovementPlannerAgentReturnDataSmallDelta> & arTracker);
     static bool CheckVelocityAgainstMovingSpheres(const BSTObjectArena<VelocityObstacle::ObstacleMovingSphere, BSTObjectArenaScrapAlloc, 32> & arMovingSpheres, const NiPoint3 & arLocation, const NiPoint3 & arVelocity, bool abMovingOnly, float & arfInOutMinTOI);
 private:
@@ -71,5 +81,9 @@ private:
     BSTSmartPointer<MovementArbitrationScheme<NiPoint3>, BSTSmartPointerIntrusiveRefCount> spAngleArbitrationScheme;  // 0x50
     BSTSmartPointer<MovementArbitrationScheme<BSTSmartPointer<IMovementParameters, BSTSmartPointerIntrusiveRefCount> >, BSTSmartPointerIntrusiveRefCount> spParametersArbitrationScheme;  // 0x58
     IMovementControllerRegisterInterface * pRegisterInterface;  // 0x60
+#ifdef BETAVERSION
+    BSTArray<NiPoint3, BSTArrayHeapAllocator> Translations;
+    NiPointer<NiNode> spDebugGeometry;
+#endif
     IMovementAgentDataTracker<IMovementPlannerAgent, MovementPlannerAgentReturnDataSmallDelta> * pDataTracker;  // 0x68
 };

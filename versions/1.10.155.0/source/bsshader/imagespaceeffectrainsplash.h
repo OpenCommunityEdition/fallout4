@@ -31,6 +31,9 @@ public:
     virtual ~ImageSpaceEffectRainSplash();
     virtual void Setup(ImageSpaceManager *, ImageSpaceEffectParam *);
     virtual void Render(BSTriShape *, ImageSpaceEffectParam *);
+#ifdef BETAVERSION
+    virtual const char *GetEffectName();
+#endif
     static DirectX::XMMATRIX XmOcclusionS;
     BSTArray<BSTArray<ImageSpaceEffectRainSplash::SplashSize, BSTArrayHeapAllocator>, BSTArrayHeapAllocator> SplashSizes;  // 0xc8
     __m128 RainDir;  // 0xe0

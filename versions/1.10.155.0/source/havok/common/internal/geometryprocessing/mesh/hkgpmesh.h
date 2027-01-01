@@ -3,7 +3,10 @@
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/math/vector/hksimdfloat32.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
+#include "havok/common/base/math/vector/hkvector4util.h"
+#include "havok/common/base/container/pointermap/hkpointermap.h"
 #include "havok/common/base/memory/router/hkmemoryrouter.h"
+#include "havok/common/base/types/geometry/aabb/hkaabbutil.h"
 #include "havok/common/internal/geometryprocessing/abstractmesh/hkgpabstractmesh.h"
 #include "havok/common/internal/geometryprocessing/topology/hkgptopology.h"
 
@@ -14,8 +17,6 @@ class hkMatrix4f;
 class hkTransformf;
 class hkVector4fComparison;
 class hkgpConvexHull;
-class hkgpMesh;
-struct hkContainerHeapAllocator;
 struct hkGeometry;
 struct hkgpJobQueue;
 
@@ -49,8 +50,8 @@ struct hkgpMeshBase {
     };
     struct Triangle : public hkgpAbstractMeshDefinitions::Triangle<Triangle, BaseTriangle, Vertex *> {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Triangle);
-        const hkVector4f &position(int) const;
-        hkVector4f &position(int);
+        __forceinline const hkVector4f &position(int i) const { return vertex(i)->m_position; }
+        __forceinline hkVector4f &position(int i) { return vertex(i)->m_position; }
         hkVector4f m_plane;
         int m_partId;
         int m_planeId;
@@ -83,10 +84,10 @@ public:
     };
     struct SingleEdge {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(SingleEdge);
-        SingleEdge(const hkgpMeshBase::Vertex *, const hkgpMeshBase::Vertex *);
-        SingleEdge();
+        __forceinline SingleEdge() : m_a(0), m_b(0), m_e(0, 0), m_refs(0) {}
+        __forceinline SingleEdge(const hkgpMeshBase::Vertex *a, const hkgpMeshBase::Vertex *b) : m_a(a), m_b(b), m_e(0, 0), m_refs(0) {}
         int hash() const;
-        bool operator==(const SingleEdge &) const;
+        bool operator==(const SingleEdge &other) const;
         const hkgpMeshBase::Vertex *m_a;
         const hkgpMeshBase::Vertex *m_b;
         hkgpMeshBase::Edge m_e;
@@ -99,30 +100,32 @@ public:
         bool canCrossEdge(hkgpMesh *, const hkgpMeshBase::Edge &) const { return true; }
     };
     struct FloodFillDetachedOrMaterialBoundariesPartsPolicy {
-        bool canCrossEdge(hkgpMesh *, const hkgpMeshBase::Edge &) const;
+        bool canCrossEdge(hkgpMesh *, const hkgpMeshBase::Edge &e) const {
+            return !e.link().isValid() || e.triangle()->m_material == e.link().triangle()->m_material;
+        }
     };
     struct CollapseEdgePolicy {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(CollapseEdgePolicy);
-        bool operator()(const hkgpMeshBase::Edge &) const;
+        bool operator()(const hkgpMeshBase::Edge &e) const;
         hkgpMesh *m_mesh;
         hkgpMeshBase::Vertex *m_newVertex;
         bool m_updatePlanes;
     };
     struct FanEdgeCollector {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(FanEdgeCollector);
-        bool operator()(const hkgpMeshBase::Edge &);
+        bool operator()(const hkgpMeshBase::Edge &e);
         bool hasNakedEdges() const;
         bool hasHeterogeneousPlaneIds() const;
         int countPlanes() const;
-        void setVerticesTag(int) const;
-        void incVerticesTag(int) const;
-        int countVerticesTag(int) const;
+        void setVerticesTag(int tag) const;
+        void incVerticesTag(int value) const;
+        int countVerticesTag(int tag) const;
         hkInplaceArray<hkgpMeshBase::Edge, 16, hkContainerHeapAllocator> m_edges;
     };
     struct CollapseMetric {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(CollapseMetric);
-        CollapseMetric(hkgpMesh *, const hkVector4f &);
-        bool operator()(hkgpMeshBase::Edge);
+        CollapseMetric(hkgpMesh *mesh, const hkVector4f &position);
+        bool operator()(hkgpMeshBase::Edge e);
         hkgpMesh *m_mesh;
         hkVector4f m_position;
         hkSimdFloat32 m_minDot;
@@ -131,7 +134,11 @@ public:
     };
     struct SimplifyConfig {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(SimplifyConfig);
-        SimplifyConfig();
+        SimplifyConfig() {
+            m_maxCosAngle.setFromFloat(0.9999f);
+            m_minArea.setFromFloat(0.0001f);
+        }
+
         hkSimdFloat32 m_maxCosAngle;
         hkSimdFloat32 m_minArea;
     };
@@ -156,12 +163,12 @@ public:
     public:
         class IConvexShape {
         public:
-            virtual ~IConvexShape();
+            virtual ~IConvexShape() {}
             virtual int getMaxIndex() const;
             virtual void getSupportingVertex(const hkVector4f &, hkVector4f &) const = 0;
             virtual hkAabb getBoundingBox() const = 0;
         };
-        virtual ~IConvexOverlap();
+        virtual ~IConvexOverlap() {}
         virtual float distance(const IConvexOverlap::IConvexShape *, const IConvexOverlap::IConvexShape *, bool) const = 0;
         virtual bool checkOverlap(const IConvexOverlap::IConvexShape *, const IConvexOverlap::IConvexShape *, float) const = 0;
     };
@@ -193,14 +200,14 @@ public:
     };
     struct TriangleShape : public IConvexOverlap::IConvexShape {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(TriangleShape);
-        TriangleShape(hkgpMeshBase::Triangle *);
+        TriangleShape(hkgpMeshBase::Triangle *triangle) : m_triangle(triangle) {}
         virtual void getSupportingVertex(const hkVector4f &, hkVector4f &) const;
         virtual hkAabb getBoundingBox() const;
         hkgpMeshBase::Triangle *m_triangle;
     };
     struct ExternShape : public IConvexOverlap::IConvexShape {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(ExternShape);
-        ExternShape(const hkVector4f *, int);
+        ExternShape(const hkVector4f *vertices, int numVertices) : m_vertices(vertices), m_numVertices(numVertices) {}
         virtual void getSupportingVertex(const hkVector4f &, hkVector4f &) const;
         virtual hkAabb getBoundingBox() const;
         const hkVector4f *m_vertices;
@@ -215,7 +222,7 @@ public:
         const hkgpConvexHull *m_hull;
     };
     struct SortByArea {
-        bool operator()(const hkgpMeshBase::Triangle *, const hkgpMeshBase::Triangle *) const;
+        bool operator()(const hkgpMeshBase::Triangle *a, const hkgpMeshBase::Triangle *b) const { return getTwiceArea(a) > getTwiceArea(b); }
     };
     struct Location {
         struct Region {
@@ -226,8 +233,8 @@ public:
                 VERTEX,
             };
             HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Region);
-            Region(Location::Region::eType, hkgpMeshBase::Edge);
-            Region();
+            Region() : m_type(NONE), m_feature(hkgpMeshBase::Edge::null()) {}
+            Region(Location::Region::eType type, hkgpMeshBase::Edge feature) : m_type(type), m_feature(feature) {}
             unsigned int operator==(const Location::Region &) const;
             unsigned int operator!=(const Location::Region &) const;
             static unsigned int hasCommonSuperset(const Location::Region *const *, int);
@@ -235,13 +242,21 @@ public:
             hkgpMeshBase::Edge m_feature;
         };
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Location);
-        Location();
-        hkSimdFloat32 signedDistance() const;
+        Location() {
+            m_normal.setZero();
+            m_pseudoNormal.setZero();
+            m_coordinates.setZero();
+            m_squaredDistance = hkSimdFloat32::getConstant<HK_QUADREAL_MAX>();
+            m_inside = hkSimdFloat32::getConstant<HK_QUADREAL_MINUS1>();
+        }
+
+        // -1 inside, 1 outside
+        hkSimdFloat32 signedDistance() const { return m_squaredDistance.sqrt() * m_inside; }
         hkVector4f signedNormal() const;
-        unsigned int isInside() const;
-        unsigned int isOutside() const;
-        void setInside();
-        void setOutside();
+        unsigned int isInside() const { return m_inside.isLessZero(); }
+        unsigned int isOutside() const { return m_inside.isGreaterZero(); }
+        void setInside() { m_inside = hkSimdFloat32::getConstant<HK_QUADREAL_MINUS1>(); }
+        void setOutside() { m_inside = hkSimdFloat32::getConstant<HK_QUADREAL_1>(); }
         hkVector4f m_normal;
         hkVector4f m_pseudoNormal;
         hkVector4f m_coordinates;
@@ -260,6 +275,7 @@ public:
     bool setPlane(const hkVector4f &, const hkVector4f &, const hkVector4f &, hkVector4f &, bool);
     bool updatePlane(hkgpMeshBase::Triangle *);
     int fetchPositions(hkArray<hkVector4f, hkContainerHeapAllocator> &) const;
+    template <class POLICY> int floodFill(POLICY &policy);
     int floodFillDetachedParts();
     int floodFillDetachedOrMaterialBoundariesParts();
     int countParts() const;
@@ -339,8 +355,8 @@ public:
     void computeQEM(hkgpMeshBase::Edge);
     void simplifyQEM(int, float);
     void applyLaplacianSmoothing(float);
-    static hkSimdFloat32 getTwiceArea(const hkgpMeshBase::Triangle *);
-    static hkVector4f getCentroid(const hkgpMeshBase::Triangle *);
+    static hkSimdFloat32 getTwiceArea(const hkgpMeshBase::Triangle *t);
+    static hkVector4f getCentroid(const hkgpMeshBase::Triangle *t) { return hkGeometryProcessing::computeMedian(t->position(0), t->position(1), t->position(2)); }
     const IConvexOverlap *m_iconvexoverlap;
     void *m_trianglesTree;
     hkArray<hkVector4f, hkContainerHeapAllocator> m_randSamples;
@@ -352,3 +368,5 @@ public:
     float m_epsMinEdgeSqLength;
     float m_epsMinTwiceTriangleArea;
 };
+
+#include "havok/common/internal/geometryprocessing/mesh/hkgpmesh.inl"

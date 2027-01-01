@@ -52,7 +52,7 @@ struct hknpContactImpulseEvent : public hknpContactSolverEvent {
     void printCommand(hknpWorld *, hkOstream &) const;
     hkEnum<Status, unsigned char> m_status;
     float m_frictionFactor;
-    float m_contactImpulses[4];
+    __declspec(align(16)) float m_contactImpulses[4];
 };
 
 struct hknpContactImpulseClippedEvent : public hknpContactSolverEvent {

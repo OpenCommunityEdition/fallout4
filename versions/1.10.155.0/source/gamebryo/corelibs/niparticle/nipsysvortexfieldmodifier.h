@@ -30,6 +30,9 @@ public:
     const NiPoint3 &GetDirection() const;
     void SetDirection(const NiPoint3 &);
     virtual void ProcessClone(NiCloningProcess &kCloning);
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+#endif
 protected:
     NiPoint3 VortexDirection(NiPoint3 &kVortexPos, NiPoint3 &kDirection, NiPoint3 &kParticle);
     void UpdateNoAttenuation(float fTime, NiPSysData *pkData, const NiPoint3 *apVerts);

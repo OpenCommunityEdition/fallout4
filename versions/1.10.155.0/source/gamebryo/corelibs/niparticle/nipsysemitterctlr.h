@@ -54,6 +54,11 @@ protected:
     virtual bool InterpolatorIsCorrectType(NiInterpolator *pkInterp, unsigned short usIndex) const;
     virtual bool InterpTargetIsCorrectType(NiObjectNET *pkTarget) const;
     virtual bool TargetIsRequiredType() const;
+#ifdef BETAVERSION
+public:
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+protected:
+#endif
     void EmitParticles(float fTime, float fCurTime, float fLastTime, float fEmitStart, float fEmitStop, float fBirthRate);
 public:
     static const NiRTTI ms_RTTI;

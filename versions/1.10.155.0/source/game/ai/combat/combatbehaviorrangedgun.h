@@ -133,7 +133,7 @@ public:
 
 class CombatBehaviorGunReloadBehindCover : public CombatBehaviorGunReload {
 public:
-    CombatBehaviorGunReloadBehindCover() {}
+    CombatBehaviorGunReloadBehindCover() : StartLocation(NiPoint3::ZERO) {}
     void Enter();
     void Update();
     void Exit();

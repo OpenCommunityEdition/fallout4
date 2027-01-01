@@ -37,6 +37,9 @@ public:
     int WhichSide(const NiPoint3 &) const;
     virtual void OnVisible(NiCullingProcess &kCuller);
     virtual void UpdateWorldData(NiUpdateData *apData);
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+#endif
     void UpdateWorldPlane();
     static const NiRTTI ms_RTTI;
     NiPlane m_kModelPlane;

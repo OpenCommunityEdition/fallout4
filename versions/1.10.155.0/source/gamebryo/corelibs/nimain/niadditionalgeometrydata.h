@@ -92,6 +92,9 @@ public:
     NiAdditionalGeometryData(unsigned short, unsigned int);
     NiAdditionalGeometryData(unsigned short);
     virtual ~NiAdditionalGeometryData();
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+#endif
     unsigned short GetVertexCount();
     bool GetVBReady() const { return bIsBSPackedAGD; }
     bool SetDataBlock(unsigned char *pucData, unsigned int uiTotalSize, bool bCopyData);

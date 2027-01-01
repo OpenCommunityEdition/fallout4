@@ -79,7 +79,10 @@ __forceinline void hkSimdFloat32::setInterpolate(const hkSimdFloat32 &a, const h
 }
 
 __forceinline void hkSimdFloat32::setClamped(const hkSimdFloat32 &a, const hkSimdFloat32 &minVal, const hkSimdFloat32 &maxVal) {
-    m_real = _mm_min_ps(_mm_max_ps(a.m_real, minVal.m_real), maxVal.m_real);
+    const hkVector4fComparison maxValGtA = maxVal.greater(a);
+    hkSimdFloat32 clamped;
+    clamped.setSelect(maxValGtA, a, maxVal);
+    setMax(minVal, clamped);
 }
 
 __forceinline void hkSimdFloat32::setClampedZeroOne(const hkSimdFloat32 &a) {

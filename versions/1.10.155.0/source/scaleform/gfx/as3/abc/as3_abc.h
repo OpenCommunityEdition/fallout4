@@ -1,5 +1,6 @@
 #pragma once
 #include "scaleform/gfx/as3/abc/as3_abc_constpool.h"
+#include "scaleform/gfx/as3/as3_index.h"
 #include "scaleform/kernel/sf_array.h"
 #include "scaleform/kernel/sf_memory.h"
 #include "scaleform/kernel/sf_refcount.h"
@@ -16,6 +17,87 @@ namespace GFx {
 namespace AS3 {
 
 namespace Abc {
+
+// The numbers of an ABC file: TNumber is the unit of the code, unsigned char in the file and UPInt once the VM has unpacked it.
+template <typename TNumber> int Read8(const TNumber *code, UPInt &cp);
+template <typename TNumber> int Read16(const TNumber *code, UPInt &cp);
+template <typename TNumber> int ReadS24(const TNumber *code, UPInt &cp);
+template <typename TNumber> int ReadU30(const TNumber *code, UPInt &cp);
+template <typename TNumber> double ReadDouble(const TNumber *code, UPInt &cp);
+
+template <typename TNumber>
+inline int Read8(const TNumber *&code) {
+    return static_cast<int>(*code++);
+}
+
+template <typename TNumber> int Read16(const TNumber *&code);
+
+template <typename TNumber>
+inline int ReadS24(const TNumber *&code) {
+    return static_cast<int>(*code++);
+}
+
+template <typename TNumber>
+inline int ReadU30(const TNumber *&code) {
+    return static_cast<int>(*code++);
+}
+
+template <typename TNumber>
+inline unsigned long ReadU32(const TNumber *&code) {
+    return ReadU30(code);
+}
+
+template <typename TNumber>
+inline long ReadS32(const TNumber *&code) {
+    return ReadU30(code);
+}
+
+template <typename TNumber>
+inline UPInt ReadUPInt(const TNumber *&code) {
+    return *code++;
+}
+
+template <typename TNumber> double ReadDouble(const TNumber *&code);
+
+template <>
+inline int Read8(const unsigned char *code, UPInt &cp) {
+    return code[cp++];
+}
+
+template <>
+inline int Read8(const unsigned char *&code) {
+    return *code++;
+}
+
+template <> int Read16(const unsigned char *code, UPInt &cp);
+template <> int ReadS24(const unsigned char *code, UPInt &cp);
+template <> int ReadU30(const unsigned char *code, UPInt &cp);
+template <> double ReadDouble(const unsigned char *code, UPInt &cp);
+template <> int Read16(const unsigned char *&code);
+template <> int ReadS24(const unsigned char *&code);
+template <> int ReadU30(const unsigned char *&code);
+template <> double ReadDouble(const unsigned char *&code);
+
+class MethodInfo;
+class ValueDetail;
+
+inline bool Read8(const unsigned char *&code, unsigned char &v) {
+    v = static_cast<unsigned char>(Read8(code));
+    return true;
+}
+
+inline bool Read(const unsigned char *&code, unsigned long &v) {
+    v = ReadU30(code);
+    return true;
+}
+
+inline bool Read(const unsigned char *&code, long &v) {
+    v = ReadU30(code);
+    return true;
+}
+
+bool Read(const unsigned char *&code, ValueDetail &v);
+bool Read(const unsigned char *&code, MethodInfo &v);
 
 enum ValueKind {
     CONSTANT_Undefined,
@@ -37,7 +119,7 @@ enum ValueKind {
 
 class ValueDetail {
 public:
-    ValueDetail(long, Scaleform::GFx::AS3::Abc::ValueKind);
+    ValueDetail(long v, Scaleform::GFx::AS3::Abc::ValueKind k) : Kind(static_cast<unsigned char>(k)), ValueIndex(v) { }
     ValueDetail() : Kind(0), ValueIndex(-1) {}
     long GetIndex() const { return ValueIndex; }
     Scaleform::GFx::AS3::Abc::ValueKind GetKind() const { return static_cast<Scaleform::GFx::AS3::Abc::ValueKind>(Kind); }
@@ -75,17 +157,23 @@ public:
     bool NeedToSetDXNS() const { return (Flags >> 6) & 1; }
     static bool NeedToSetDXNS(unsigned char ch) { return (ch >> 6) & 1; }
     bool HasParamNames() const { return Flags >> 7 != 0; }
-    static bool HasParamNames(unsigned char);
-    const Scaleform::GFx::AS3::Abc::Multiname & GetReturnType(const Scaleform::GFx::AS3::Abc::ConstPool &) const;
+    static bool HasParamNames(unsigned char flags) { return (flags & fHAS_PARAM_NAMES) != 0; }
+    const Scaleform::GFx::AS3::Abc::Multiname & GetReturnType(const Scaleform::GFx::AS3::Abc::ConstPool & cp) const {
+        return cp.GetMultiname(RetTypeInd);
+    }
+
     Scaleform::StringDataPtr GetParamName(const Scaleform::GFx::AS3::Abc::ConstPool &, unsigned __int64) const;
     unsigned __int64 GetOptionalParamCount() const { return OptionalParams.GetSize(); }
-    const Scaleform::GFx::AS3::Abc::ValueDetail & GetOptionalParam(unsigned __int64) const;
-    const Scaleform::GFx::AS3::Abc::Multiname & GetParamType(const Scaleform::GFx::AS3::Abc::ConstPool &, unsigned __int64) const;
+    const Scaleform::GFx::AS3::Abc::ValueDetail & GetOptionalParam(unsigned __int64 ind) const { return OptionalParams[ind]; }
+    const Scaleform::GFx::AS3::Abc::Multiname & GetParamType(const Scaleform::GFx::AS3::Abc::ConstPool & cp, unsigned __int64 ind) const {
+        return cp.GetMultiname(ParamTypes[ind]);
+    }
+
     unsigned __int64 GetParamCount() const { return ParamTypes.GetSize(); }
     Scaleform::GFx::AS3::Abc::MbiInd GetMethodBodyInfoInd() const { return Scaleform::GFx::AS3::Abc::MbiInd(MethodBodyInfoInd); }
     const Scaleform::GFx::AS3::Abc::MethodBodyInfo & GetMethodBodyInfo(const Scaleform::GFx::AS3::Abc::MethodBodyTable &) const;
 private:
-    void SetMethodBodyInfoInd(Scaleform::GFx::AS3::Abc::MbiInd);
+    void SetMethodBodyInfoInd(Scaleform::GFx::AS3::Abc::MbiInd methodBodyInfoInd) { MethodBodyInfoInd = methodBodyInfoInd.Get(); }
 public:
     unsigned char Flags;  // 0x0
     long RetTypeInd;  // 0x4
@@ -97,10 +185,14 @@ public:
 
 class MethodTable : public Scaleform::NewOverrideBase<338> {
 public:
-    ~MethodTable();
+    ~MethodTable() {
+        for (UPInt i = 0; i < Info.GetSize(); ++i)
+            delete Info[i];
+    }
+
     unsigned __int64 GetSize() const;
-    const Scaleform::GFx::AS3::Abc::MethodInfo & Get(Scaleform::GFx::AS3::Abc::MiInd) const;
-    void Clear();
+    const Scaleform::GFx::AS3::Abc::MethodInfo & Get(Scaleform::GFx::AS3::Abc::MiInd ind) const { return *Info[ind.Get()]; }
+    void Clear() { Info.Clear(); }
 private:
     Scaleform::ArrayLH_POD<Scaleform::GFx::AS3::Abc::MethodInfo *, 338, Scaleform::ArrayDefaultPolicy> Info;  // 0x0
 };
@@ -128,10 +220,14 @@ private:
 
 class MetadataTable : public Scaleform::NewOverrideBase<338> {
 public:
-    ~MetadataTable();
+    ~MetadataTable() {
+        for (UPInt i = 0; i < Info.GetSize(); ++i)
+            delete Info[i];
+    }
+
     unsigned __int64 GetSize() const;
-    const Scaleform::GFx::AS3::Abc::MetadataInfo & Get(unsigned __int64) const;
-    void Clear();
+    const Scaleform::GFx::AS3::Abc::MetadataInfo & Get(unsigned __int64 ind) const { return *Info[ind]; }
+    void Clear() { Info.Clear(); }
 private:
     Scaleform::ArrayLH_POD<Scaleform::GFx::AS3::Abc::MetadataInfo *, 338, Scaleform::ArrayDefaultPolicy> Info;  // 0x0
 };
@@ -192,10 +288,14 @@ private:
 
 class TraitTable : public Scaleform::NewOverrideBase<338> {
 public:
-    ~TraitTable();
+    ~TraitTable() {
+        for (UPInt i = 0; i < TraitInfos.GetSize(); ++i)
+            delete TraitInfos[i];
+    }
+
     unsigned __int64 GetSize() const;
-    const Scaleform::GFx::AS3::Abc::TraitInfo & Get(unsigned __int64) const;
-    void Clear();
+    const Scaleform::GFx::AS3::Abc::TraitInfo & Get(unsigned __int64 ind) const { return *TraitInfos[ind]; }
+    void Clear() { TraitInfos.Clear(); }
 private:
     Scaleform::ArrayLH_POD<Scaleform::GFx::AS3::Abc::TraitInfo *, 338, Scaleform::ArrayDefaultPolicy> TraitInfos;  // 0x0
 };
@@ -206,7 +306,10 @@ public:
     HasTraits(const Scaleform::GFx::AS3::Abc::HasTraits &);
     HasTraits() {}
     unsigned __int64 GetTraitsCount() const { return obj_traits.GetSize(); }
-    const Scaleform::GFx::AS3::Abc::TraitInfo & GetTraitInfo(const Scaleform::GFx::AS3::Abc::TraitTable &, Scaleform::GFx::AS3::AbsoluteIndex) const;
+    const Scaleform::GFx::AS3::Abc::TraitInfo & GetTraitInfo(const Scaleform::GFx::AS3::Abc::TraitTable & tt, Scaleform::GFx::AS3::AbsoluteIndex ind) const {
+        return tt.Get(obj_traits[ind.Get()]);
+    }
+
     int GetObjectTraitsInd(Scaleform::GFx::AS3::AbsoluteIndex) const;
 private:
     Scaleform::ArrayLH_POD<long, 338, Scaleform::ArrayDefaultPolicy> & GetObjectTraits() { return obj_traits; }
@@ -217,7 +320,10 @@ class HasCode : public Scaleform::GFx::AS3::Abc::HasTraits {
 public:
     HasCode() : method_info_ind(-1) {}
     Scaleform::GFx::AS3::Abc::MiInd GetMethodInfoInd() const { return Scaleform::GFx::AS3::Abc::MiInd(method_info_ind); }
-    const Scaleform::GFx::AS3::Abc::MethodInfo & GetMethodInfo(const Scaleform::GFx::AS3::Abc::MethodTable &) const;
+    const Scaleform::GFx::AS3::Abc::MethodInfo & GetMethodInfo(const Scaleform::GFx::AS3::Abc::MethodTable & mt) const {
+        return mt.Get(MiInd(method_info_ind));
+    }
+
 private:
     long method_info_ind;  // 0x18
 };
@@ -261,9 +367,12 @@ class StaticInfo : public Scaleform::GFx::AS3::Abc::HasCode {
 
 class ClassInfo : public Scaleform::NewOverrideBase<338> {
 public:
-    bool HasSuperClass() const;
+    bool HasSuperClass() const { return inst_info.HasSuperClass(); }
     long GetNameInd() const { return inst_info.GetNameInd(); }
-    const Scaleform::GFx::AS3::Abc::Multiname & GetName(const Scaleform::GFx::AS3::Abc::ConstPool &) const;
+    const Scaleform::GFx::AS3::Abc::Multiname & GetName(const Scaleform::GFx::AS3::Abc::ConstPool & cp) const {
+        return inst_info.GetName(cp);
+    }
+
     const Scaleform::GFx::AS3::Abc::Multiname & GetSuperClassName(const Scaleform::GFx::AS3::Abc::ConstPool &) const;
 private:
     Scaleform::GFx::AS3::Abc::Instance & GetInstanceInfo() { return inst_info; }
@@ -280,10 +389,14 @@ private:
 
 class ClassTable : public Scaleform::NewOverrideBase<338> {
 public:
-    ~ClassTable();
+    ~ClassTable() {
+        for (UPInt i = 0; i < Info.GetSize(); ++i)
+            delete Info[i];
+    }
+
     unsigned __int64 GetSize() const { return Info.GetSize(); }
-    const Scaleform::GFx::AS3::Abc::ClassInfo & Get(unsigned __int64) const;
-    void Clear();
+    const Scaleform::GFx::AS3::Abc::ClassInfo & Get(unsigned __int64 ind) const { return *Info[ind]; }
+    void Clear() { Info.Clear(); }
 private:
     Scaleform::ArrayLH_POD<Scaleform::GFx::AS3::Abc::ClassInfo *, 338, Scaleform::ArrayDefaultPolicy> Info;  // 0x0
 };
@@ -293,10 +406,14 @@ class ScriptInfo : public Scaleform::GFx::AS3::Abc::HasCode {
 
 class ScriptTable : public Scaleform::NewOverrideBase<338> {
 public:
-    ~ScriptTable();
+    ~ScriptTable() {
+        for (UPInt i = 0; i < Info.GetSize(); ++i)
+            delete Info[i];
+    }
+
     unsigned __int64 GetSize() const { return Info.GetSize(); }
-    const Scaleform::GFx::AS3::Abc::ScriptInfo & Get(unsigned __int64) const;
-    void Clear();
+    const Scaleform::GFx::AS3::Abc::ScriptInfo & Get(unsigned __int64 ind) const { return *Info[ind]; }
+    void Clear() { Info.Clear(); }
 private:
     Scaleform::ArrayLH_POD<Scaleform::GFx::AS3::Abc::ScriptInfo *, 338, Scaleform::ArrayDefaultPolicy> Info;  // 0x0
 };
@@ -550,7 +667,7 @@ public:
     class Exception : public Scaleform::NewOverrideBase<338> {
     public:
         unsigned __int64 GetSize() const { return info.GetSize(); }
-        const Scaleform::GFx::AS3::Abc::MethodBodyInfo::ExceptionInfo & Get(unsigned __int64) const;
+        const Scaleform::GFx::AS3::Abc::MethodBodyInfo::ExceptionInfo & Get(unsigned __int64 ind) const { return info[ind]; }
         bool FindExceptionInfo(unsigned __int64, unsigned __int64 &) const;
     private:
         Scaleform::ArrayLH_POD<Scaleform::GFx::AS3::Abc::MethodBodyInfo::ExceptionInfo, 338, Scaleform::ArrayDefaultPolicy> info;  // 0x0
@@ -580,8 +697,8 @@ class MethodBodyTable : public Scaleform::NewOverrideBase<338> {
 public:
     ~MethodBodyTable();
     unsigned __int64 GetSize() const { return Info.GetSize(); }
-    const Scaleform::GFx::AS3::Abc::MethodBodyInfo & Get(Scaleform::GFx::AS3::Abc::MbiInd) const;
-    void Clear();
+    const Scaleform::GFx::AS3::Abc::MethodBodyInfo & Get(Scaleform::GFx::AS3::Abc::MbiInd ind) const { return *Info[ind.Get()]; }
+    void Clear() { Info.Clear(); }
 private:
     Scaleform::ArrayLH_POD<Scaleform::GFx::AS3::Abc::MethodBodyInfo *, 338, Scaleform::ArrayDefaultPolicy> Info;  // 0x0
 };
@@ -589,7 +706,7 @@ private:
 class File : public Scaleform::NewOverrideBase<338>, public Scaleform::RefCountImpl {
     File(const Scaleform::GFx::AS3::Abc::File &);
 public:
-    File();
+    File() : DataSize(0) { }
     virtual ~File();
     unsigned long GetDataSize() const;
     void SetDataSize(unsigned long dataSize) { DataSize = dataSize; }
@@ -605,7 +722,7 @@ public:
     void Clear();
     const Scaleform::String & GetSource() const { return Source; }
     const Scaleform::String & GetName() const { return Source; }
-    void SetSource(const Scaleform::String &);
+    void SetSource(const Scaleform::String & str) { Source = str; }
 private:
     Scaleform::GFx::AS3::Abc::File & operator=(const Scaleform::GFx::AS3::Abc::File &);
     unsigned long DataSize;  // 0x10
@@ -623,12 +740,17 @@ private:
 
 class Reader : public Scaleform::NewOverrideBase<338> {
 public:
-    Reader(const unsigned char *, unsigned __int64);
+    Reader(const unsigned char * cp, unsigned __int64 size) : Size(size), CP(cp) { }
     void SetCP(unsigned char *);
     bool Read8(char &);
-    bool Read8(unsigned char &);
+    bool Read8(unsigned char & v) { return Abc::Read8(CP, v); }
     bool Read16(short &);
-    bool Read16(unsigned short &);
+
+    bool Read16(unsigned short & v) {
+        v = static_cast<unsigned short>(Abc::Read16(CP));
+        return true;
+    }
+
     bool Read(Scaleform::GFx::AS3::Abc::File &);
     bool Read(Scaleform::GFx::AS3::Abc::TraitTable &, Scaleform::GFx::AS3::Abc::MethodTable &, Scaleform::GFx::AS3::Abc::MethodBodyTable &);
     bool Read(Scaleform::GFx::AS3::Abc::MethodBodyInfo::Exception &);
@@ -650,7 +772,7 @@ public:
     bool Read(Scaleform::GFx::AS3::Abc::MetadataInfo::Item &);
     bool Read(const Scaleform::GFx::AS3::Abc::ConstPool &, Scaleform::GFx::AS3::Abc::MetadataInfo &);
     bool Read(Scaleform::GFx::AS3::Abc::MethodTable &);
-    bool Read(Scaleform::GFx::AS3::Abc::MethodInfo &);
+    bool Read(Scaleform::GFx::AS3::Abc::MethodInfo & v) { return Abc::Read(CP, v); }
     bool Read(Scaleform::GFx::AS3::Abc::ValueDetail &);
     bool Read(Scaleform::GFx::AS3::Abc::ConstPool &);
     bool Read(const Scaleform::GFx::AS3::Abc::ConstPool &, Scaleform::GFx::AS3::Abc::Multiname &);
@@ -661,14 +783,26 @@ public:
     bool Read(unsigned char &);
     bool Read(short &);
     bool Read(unsigned short &);
-    bool Read(long &);
-    bool Read(unsigned long &);
+    bool Read(long & v) { return Abc::Read(CP, v); }
+    bool Read(unsigned long & v) { return Abc::Read(CP, v); }
     bool ReadTraits(Scaleform::GFx::AS3::Abc::TraitTable &, Scaleform::ArrayLH_POD<long, 338, Scaleform::ArrayDefaultPolicy> &);
 private:
     Scaleform::GFx::AS3::Abc::Reader & operator=(const Scaleform::GFx::AS3::Abc::Reader &);
     const unsigned __int64 Size;  // 0x0
     const unsigned char * CP;  // 0x8
 };
+
+inline const MethodBodyInfo &MethodInfo::GetMethodBodyInfo(const MethodBodyTable &mbt) const {
+    return mbt.Get(GetMethodBodyInfoInd());
+}
+
+inline const MetadataInfo &TraitInfo::MetaInfo::Get(const MetadataTable &mt, AbsoluteIndex ind) const {
+    return mt.Get(info[ind.Get()]);
+}
+
+inline const Multiname &Instance::Interfaces::GetName(const ConstPool &cp, AbsoluteIndex ind) const {
+    return cp.GetMultiname(info[ind.Get()]);
+}
 
 }  // namespace Abc
 

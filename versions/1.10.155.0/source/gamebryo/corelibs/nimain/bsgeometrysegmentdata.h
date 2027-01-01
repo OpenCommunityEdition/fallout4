@@ -141,6 +141,9 @@ public:
     BSGeometrySegmentData(const unsigned int auiNumSegments, const unsigned int auiTotalPrimitives, BSTSmartPointer<BSGeometrySegmentSharedData, BSTSmartPointerIntrusiveRefCount> aspSharedData);
     BSGeometrySegmentData();
     virtual ~BSGeometrySegmentData();
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+#endif
     void CopyFrom(const BSGeometrySegmentData &arOther);
     void AdjustSegmentData(const unsigned int auiSegmentIndex, const unsigned int auiSubSegmentIndex, const unsigned int auiNumPrimitives, const bool abDisableAllOtherSegments);
     bool IsValid() const;

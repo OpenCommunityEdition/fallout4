@@ -1,8 +1,14 @@
 #pragma once
+#include "bscore/bsassert.h"
 #include "bscore/bscoretypes.h"
 #include "bscore/bstscrapstlallocator.h"
 #include <functional>
 #include <utility>
+
+#undef BS_FILE
+#define BS_FILE "g:\\_F4\\Code\\GameSln\\BSCore/BSTScrapFunction.h"
+
+extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
 namespace BSCore {
 
@@ -22,10 +28,21 @@ class BSTThreadScrapFunction {
 public:
     template <class FunctorType>
     BSTThreadScrapFunction(FunctorType &&aFunctor)
-        : Functor(BSCore::CreateThreadScrapFunction<Signature>(std::forward<FunctorType>(aFunctor))) {}
+        : Functor(BSCore::CreateThreadScrapFunction<Signature>(std::forward<FunctorType>(aFunctor))) {
+#ifdef BETAVERSION
+        uiThreadID = GetCurrentThreadId();
+#endif
+    }
 
-    BSTThreadScrapFunction(BSTThreadScrapFunction<Signature> &&amOther) : Functor(std::move(amOther.Functor)) {}
-    ~BSTThreadScrapFunction() {}
+    BSTThreadScrapFunction(BSTThreadScrapFunction<Signature> &&amOther) : Functor(std::move(amOther.Functor)) {
+#ifdef BETAVERSION
+        uiThreadID = amOther.uiThreadID;
+#endif
+    }
+
+    ~BSTThreadScrapFunction() {
+        BSASSERT(97, uiThreadID == GetCurrentThreadId(), "Scrap function deallocated in a different thread then it was allocated in");
+    }
 
 private:
     BSTThreadScrapFunction<Signature> &operator=(const BSTThreadScrapFunction<Signature> &);
@@ -39,4 +56,7 @@ public:
     operator const std::function<Signature> &() const { return Functor; }
 
     std::function<Signature> Functor;
+#ifdef BETAVERSION
+    unsigned int uiThreadID;
+#endif
 };

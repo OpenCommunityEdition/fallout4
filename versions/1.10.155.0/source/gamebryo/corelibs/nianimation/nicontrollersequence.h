@@ -174,6 +174,9 @@ public:
     float GetEaseEndTime() const;
     virtual void ProcessClone(NiCloningProcess &kCloning);
     virtual void PostLinkObject(NiStream &kStream);
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+#endif
     void ChangeBlendInterpolator(NiAVObject *apRoot);
     float GetStartTime() { return m_fStartTime; }
     void SetMorphTag(char *);

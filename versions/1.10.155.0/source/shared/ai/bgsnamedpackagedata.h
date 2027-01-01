@@ -1,4 +1,5 @@
 #pragma once
+#include "bscore/bsassert.h"
 #include "bscore/bstarray.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstsmartpointer.h"
@@ -6,6 +7,9 @@
 #include "shared/ai/ipackagedata.h"
 #include "shared/fileio/tesfile.h"
 #include "shared/sharedenums.h"
+
+#undef BS_FILE
+#define BS_FILE "g:\\_f4\\code\\gamesln\\shared\\ai\\BGSNamedPackageData.h"
 
 class BGSLoadFormBuffer;
 class BGSPackageDataList;
@@ -109,6 +113,7 @@ private:
 template <class T>
 BGSNamedPackageData<T>::BGSNamedPackageData() : NameAndFlags(uiPublicFlagC) {
     new (&NameAndFlags) BSFixedString;
+    BSASSERT(217, (NameAndFlags & uiFlagMaskC) == 0, "BSFixedString's default constructor set unexpected bits");
 }
 
 template <class T>
@@ -134,6 +139,7 @@ void BGSNamedPackageData<T>::Load(TESFile *apFile) {
 
         unsigned __int64 uiname = NameAndFlags & uiNameMaskC;
         *reinterpret_cast<BSFixedString *>(&uiname) << cname;
+        BSASSERT(257, (uiname & uiFlagMaskC) == 0, "BSFixedString's << operator set unexpected bits");
         NameAndFlags = (NameAndFlags & uiFlagMaskC) | uiname;
     }
 

@@ -37,7 +37,7 @@ struct hknpShapeCollector {
     unsigned short m_shapeTags[10];
     unsigned short m_trianglesFlags[10];
     float m_convexRadius;
-    unsigned char m_shapeBuffer[2048];
+    __declspec(align(16)) unsigned char m_shapeBuffer[2048];
     int m_debugNumShapesStored;
 };
 

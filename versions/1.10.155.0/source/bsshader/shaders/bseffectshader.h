@@ -28,6 +28,12 @@ protected:
     void GeometrySetupConstantModelViewProj(unsigned int, const NiTransform &);
 private:
     virtual unsigned int GetBonesVertexConstant() const;
+#ifdef BETAVERSION
+public:
+    virtual void CreateVertexShader(unsigned int);
+    virtual void CreatePixelShader(unsigned int);
+private:
+#endif
 public:
     static BSEffectShader * pInstance;
 protected:

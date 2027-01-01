@@ -40,5 +40,8 @@ public:
     unsigned int GetTriListLength() const;
     unsigned short *GetTriList() const;
     virtual NiTriShape *IsNiTriShape() { return this; }
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+#endif
     static const NiRTTI ms_RTTI;
 };

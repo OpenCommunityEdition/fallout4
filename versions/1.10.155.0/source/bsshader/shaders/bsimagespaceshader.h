@@ -35,6 +35,13 @@ public:
     int QPixelConstantGroupCount() const;
 protected:
     virtual void Shutdown();
+#ifdef BETAVERSION
+public:
+    virtual void CreateVertexShader(unsigned int);
+    virtual void CreatePixelShader(unsigned int);
+    virtual void CreateComputeShader(unsigned int);
+protected:
+#endif
 public:
     static ImageSpaceShaderParam DefaultParam;
     static BSGraphics::AlphaBlendWriteMode kAlphaBlendWriteMode;

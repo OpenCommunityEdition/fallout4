@@ -34,6 +34,10 @@ public:
     virtual void ReloadShaders(BSIStream *) = 0;
 };
 
+#ifdef BETAVERSION
+class DebugTextureViewer;
+#endif
+
 class BSShaderManager {
 public:
     enum etRenderFlag {
@@ -141,6 +145,9 @@ public:
         float fTimerValues[6];  // 0x28
         unsigned int uiFrameCount;  // 0x40
         NiColorA LoadedRange;  // 0x44
+#ifdef BETAVERSION
+        BSRenderPass *pCurrentRenderPass;
+#endif
         bool bInterior;  // 0x54
         bool bLiteBrite;  // 0x55
         bool bDeferredRGBEmit;  // 0x56
@@ -317,6 +324,9 @@ public:
     static const char DefaultNormalMapID[0];
 private:
     static NiPointer<BSShader> pspShader[13];
+#ifdef BETAVERSION
+    static DebugTextureViewer *pDebugTextureViewer;
+#endif
     static void (*pShaderErrorCallback)(const char *, const NiAVObject *);
 public:
     static float actorVegetationCollisionsS[4][4];
@@ -335,6 +345,9 @@ public:
     static BSTHashMap<unsigned __int64, BSTArray<BSGeometry *, BSTArrayHeapAllocator> *, BSTDefaultScatterTable> IMap;
 protected:
     static float (*pTimerFunction)(int, bool);
+#ifdef BETAVERSION
+    static int iEnabledPasses;
+#endif
     static bool bInitialized;
     static const unsigned int NUM_RENDERFLAG_BITS;
     static unsigned short usRenderFlags;
@@ -395,11 +408,20 @@ public:
     static NiRect<float> kFramebufferViewport;
     static unsigned char ucCurrentMeshLODLevel;
     static bool bUseShaderPackages;
+#ifdef BETAVERSION
+    static bool bRendering;
+    static bool bRefreshedShaders;
+#endif
 protected:
     static bool bTintMipMaps;
     static bool bDirectionalMaterial;
     static bool bFullScreenMotionBlurVATS;
     static int iObjectMotionBlurCount;
+#ifdef BETAVERSION
+public:
+    static bool bIgnoreAlpha;
+protected:
+#endif
 public:
     static float fMinAmbient;
     static bool bFakeFullScreenMotionBlur;

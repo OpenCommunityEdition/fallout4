@@ -25,7 +25,7 @@ public:
     Size(const Size<T> &src) { SetSize(src.Width, src.Height); }
     Size(BoundsType bt) { SetSize(bt); }
 
-    void SetSize(T sz) { Width = Height = sz; }
+    void SetSize(T sz) { Width = sz; Height = sz; }
     void SetSize(T w, T h) { Width = w; Height = h; }
     void SetSize(const Size<T> &sz) { SetSize(sz.Width, sz.Height); }
     void SetSize(BoundsType bt) { SetSize(bt == Min ? T(0) : (std::numeric_limits<T>::max)()); }
@@ -130,11 +130,11 @@ public:
     T y;
 
     Point() { }
-    Point(T val) : x(val), y(val) { }
+    Point(T val) { SetPoint(val); }
     Point(T x2, T y2) : x(x2), y(y2) { }
     Point(const Point<T> &pt) { SetPoint(pt.x, pt.y); }
 
-    void SetPoint(T val) { y = x = val; }
+    void SetPoint(T val) { x = y = val; }
     void SetPoint(T x2, T y2) { x = x2; y = y2; }
     void SetPoint(const Point<T> &pt) { SetPoint(pt.x, pt.y); }
     void SetPoint(BoundsType bt) { SetPoint(bt == Min ? -(std::numeric_limits<T>::max)() : (std::numeric_limits<T>::max)()); }
@@ -253,7 +253,7 @@ public:
         NoInit,
     };
 
-    Rect() { x1 = y1 = x2 = y2 = 0; }
+    Rect() { SetRect(0, 0, 0, 0); }
     Rect(NoInitType) { }
     Rect(T val) { SetRect(val, val); }
     Rect(const Rect<T> &rect) { SetRect(rect.x1, rect.y1, rect.x2, rect.y2); }
@@ -271,7 +271,7 @@ public:
     void SetRect(const Rect<T> &rect) { SetRect(rect.x1, rect.y1, rect.x2, rect.y2); }
     void SetRect(const Point<T> &tl, const Point<T> &br) { SetRect(tl.x, tl.y, br.x, br.y); }
     void SetRect(T left, T top, const Size<T> &sz) { SetRect(left, top, left + sz.Width, top + sz.Height); }
-    void SetRect(const Point<T> &pt, const Size<T> &sz) { SetRect(pt.x, pt.y, pt.x + sz.Width, pt.y + sz.Height); }
+    void SetRect(const Point<T> &pt, const Size<T> &sz) { SetRect(pt.x, pt.y, sz); }
     void SetRect(BoundsType bt) {
         if (bt == Min) {
             Clear();
@@ -360,9 +360,9 @@ public:
     Rect<T> &OffsetX(T dx) { x1 += dx; x2 += dx; return *this; }
     Rect<T> &OffsetY(T dy) { y1 += dy; y2 += dy; return *this; }
 
-    Rect<T> &Expand(T l, T t, T r, T b) { x1 -= l; y1 -= t; x2 += r; y2 += b; return *this; }
-    Rect<T> &Expand(T v) { return Expand(v, v, v, v); }
-    Rect<T> &Expand(T h, T v) { return Expand(h, v, h, v); }
+    Rect<T> &Expand(T l, T t, T r, T b) { x1 -= l; x2 += r; y1 -= t; y2 += b; return *this; }
+    Rect<T> &Expand(T v) { return Expand(v, v); }
+    Rect<T> &Expand(T h, T v) { x1 -= h; x2 += h; y1 -= v; y2 += v; return *this; }
     Rect<T> &HExpand(T h) { return HExpand(h, h); }
     Rect<T> &HExpand(T l, T r) { x1 -= l; x2 += r; return *this; }
     Rect<T> &VExpand(T v) { return VExpand(v, v); }
@@ -371,9 +371,9 @@ public:
     Rect<T> &ExpandToPoint(const Point<T> &pt) { return ExpandToPoint(pt.x, pt.y); }
     Rect<T> &ExpandToPoint(T x, T y);
 
-    Rect<T> &Contract(T l, T t, T r, T b) { x1 += l; y1 += t; x2 -= r; y2 -= b; return *this; }
-    Rect<T> &Contract(T v) { return Contract(v, v, v, v); }
-    Rect<T> &Contract(T h, T v) { return Contract(h, v, h, v); }
+    Rect<T> &Contract(T l, T t, T r, T b) { x1 += l; x2 -= r; y1 += t; y2 -= b; return *this; }
+    Rect<T> &Contract(T v) { return Contract(v, v); }
+    Rect<T> &Contract(T h, T v) { x1 += h; x2 -= h; y1 += v; y2 -= v; return *this; }
     Rect<T> &HContract(T h) { return HContract(h, h); }
     Rect<T> &HContract(T l, T r) { x1 += l; x2 -= r; return *this; }
     Rect<T> &VContract(T v) { return VContract(v, v); }
@@ -409,7 +409,7 @@ public:
     }
 
     bool Contains(T x, T y) const { return x <= x2 && x >= x1 && y <= y2 && y >= y1; }
-    bool Contains(const Point<T> &pt) const { return Contains(pt.x, pt.y); }
+    bool Contains(const Point<T> &pt) const { return pt.x <= x2 && pt.x >= x1 && pt.y <= y2 && pt.y >= y1; }
     bool Contains(const Rect<T> &r) const { return x2 >= r.x2 && y2 >= r.y2 && x1 <= r.x1 && y1 <= r.y1; }
 
     bool Intersects(const Rect<T> &r) const;
@@ -513,10 +513,10 @@ inline bool Rect<T>::IntersectsEdge(const Rect<T> &r, T left, T top, T right, T 
 template <typename T>
 inline bool Rect<T>::IntersectRect(Rect<T> *pdest, const Rect<T> &r) const {
     if (Intersects(r)) {
-        pdest->x1 = Alg::Max(x1, r.x1);
-        pdest->x2 = Alg::Min(r.x2, x2);
-        pdest->y1 = Alg::Max(y1, r.y1);
-        pdest->y2 = Alg::Min(r.y2, y2);
+        pdest->x1 = x1 > r.x1 ? x1 : r.x1;
+        pdest->x2 = x2 > r.x2 ? r.x2 : x2;
+        pdest->y1 = y1 > r.y1 ? y1 : r.y1;
+        pdest->y2 = y2 > r.y2 ? r.y2 : y2;
         return true;
     }
     return false;
@@ -534,7 +534,7 @@ inline void Rect<T>::UnionRect(Rect<T> *pdest, const Rect<T> &r) const {
 template <class T>
 class RectRef : public RefCountBase<Rect<T>, 2>, public Rect<T> {
 public:
-    void operator=(const Rect<T> &src) { Rect<T>::operator=(src); }
+    void operator=(const Rect<T> &src) { this->x1 = src.x1; this->y1 = src.y1; this->x2 = src.x2; this->y2 = src.y2; }
 };
 
 }  // namespace Render

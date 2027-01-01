@@ -72,6 +72,9 @@ public:
     bool GetEnableEditorAlphaRef() const;
     bool IsEqualFast(const NiAlphaProperty &) const;
     virtual int Type() const { return 0; }
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+#endif
     static int GetType();
     static NiAlphaProperty *GetDefault() { return ms_spDefault; }
     static void _SDMInit();

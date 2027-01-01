@@ -37,6 +37,9 @@ public:
     void SetNext(NiPSysCollider *pkNext);
     void SetManager(NiPSysColliderManager *pkManager) { m_pkManager = pkManager; }
     virtual void ProcessClone(NiCloningProcess &kCloning);
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+#endif
 protected:
     NiPSysCollider();
     NiPSysCollider(float fBounce, bool bSpawnOnCollide, bool bDieOnCollide, NiPSysSpawnModifier *pkSpawnModifier);

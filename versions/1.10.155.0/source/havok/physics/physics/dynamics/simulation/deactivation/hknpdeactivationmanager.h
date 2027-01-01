@@ -113,7 +113,7 @@ public:
     hkArray<hknpCollisionCacheRange, hkContainerHeapAllocator> m_newActivatedCacheRanges;
 };
 
-struct hknpDeactivationThreadData {
+struct __declspec(align(16)) hknpDeactivationThreadData {
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hknpDeactivationThreadData);
     hkBitField m_solverVelOkToDeactivate;
 };

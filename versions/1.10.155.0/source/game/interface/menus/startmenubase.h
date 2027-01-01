@@ -94,7 +94,7 @@ public:
     virtual void PreDisplay();
     static bool QQuittingToMainMenu();
     static void InitialGetBlacklistCallback(BSPlatform::BNetResult aeResult, unsigned __int64 aRequestID,
-                                            const BSTArray<BSString > &arBlacklist);
+                                            const BSTArray<BSString> &arBlacklist);
 protected:
     bool GetHasSavedGames() const;
     void OnSaveLoadPress(Scaleform::GFx::Value &arSaveList, unsigned char auiBatchSize, bool aSetContinueCharacter);

@@ -73,6 +73,9 @@ protected:
     virtual float QRadiusMultiplier();
 public:
     virtual void ComputeInitialPositionAndVelocity(NiPoint3 &kPosition, NiPoint3 &kVelocity);
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+#endif
 protected:
     bool EmitFromVertex(BSTriShape *, NiPoint3 &, NiPoint3 &);
     bool EmitFromFace(BSTriShape *pkGeomEmitter, const BSTArray<float, BSTArrayHeapAllocator> &TriangleCDF, NiPoint3 &kPosition, NiPoint3 &kVelocity);

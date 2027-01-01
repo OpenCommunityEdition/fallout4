@@ -274,20 +274,23 @@ private:
     template <class NodeHelper>
     CREATE_ASTARNODE_RESULT GetOrCreateAStarNode(unsigned __int64 aiKey, float afCost, const NodeHelper &arHelper,
                                                  AStarNode<T, U> *&arpRetNode) {
+        CREATE_ASTARNODE_RESULT eResult;
         if (AStarNodeMap.GetAt(aiKey, arpRetNode)) {
-            if (afCost >= arpRetNode->QCost())
-                return ASTAR_OLD_COST_IS_BETTER;
-
-            SearchQueue.RemoveNode(arpRetNode);
+            if (afCost >= arpRetNode->QCost()) {
+                eResult = ASTAR_OLD_COST_IS_BETTER;
+            } else {
+                SearchQueue.RemoveNode(arpRetNode);
+                arpRetNode->SetCost(afCost);
+                eResult = ASTAR_MUST_SET_LINKDATA;
+            }
+        } else {
+            arpRetNode = arHelper.Create();
+            arpRetNode->iKey = aiKey;
             arpRetNode->SetCost(afCost);
-            return ASTAR_MUST_SET_LINKDATA;
+            AStarNodeMap.SetAt(aiKey, arpRetNode);
+            eResult = ASTAR_CREATED_NEW_NODE;
         }
-
-        arpRetNode = arHelper.Create();
-        arpRetNode->iKey = aiKey;
-        arpRetNode->SetCost(afCost);
-        AStarNodeMap.SetAt(aiKey, arpRetNode);
-        return ASTAR_CREATED_NEW_NODE;
+        return eResult;
     }
 
 protected:

@@ -45,15 +45,17 @@ struct NodeMH {
 };
 
 struct TreeNodeAccessor {
-    static unsigned __int64 GetKey(const Scaleform::HeapMH::NodeMH *);
-    static const Scaleform::HeapMH::NodeMH * GetChild(const Scaleform::HeapMH::NodeMH *, unsigned __int64);
-    static Scaleform::HeapMH::NodeMH * GetChild(Scaleform::HeapMH::NodeMH *, unsigned __int64);
-    static Scaleform::HeapMH::NodeMH ** GetChildPtr(Scaleform::HeapMH::NodeMH *, unsigned __int64);
-    static const Scaleform::HeapMH::NodeMH * GetParent(const Scaleform::HeapMH::NodeMH *);
-    static Scaleform::HeapMH::NodeMH * GetParent(Scaleform::HeapMH::NodeMH *);
-    static void SetParent(Scaleform::HeapMH::NodeMH *, Scaleform::HeapMH::NodeMH *);
-    static void SetChild(Scaleform::HeapMH::NodeMH *, unsigned __int64, Scaleform::HeapMH::NodeMH *);
-    static void ClearLinks(Scaleform::HeapMH::NodeMH *);
+    static UPInt GetKey(const NodeMH *node) { return (UPInt)node; }
+    static NodeMH *GetChild(NodeMH *node, UPInt i) { return node->Child[i]; }
+    static const NodeMH *GetChild(const NodeMH *node, UPInt i) { return node->Child[i]; }
+    static NodeMH **GetChildPtr(NodeMH *node, UPInt i) { return &node->Child[i]; }
+
+    static NodeMH *GetParent(NodeMH *node) { return node->Parent; }
+    static const NodeMH *GetParent(const NodeMH *node) { return node->Parent; }
+
+    static void SetParent(NodeMH *node, NodeMH *parent) { node->Parent = parent; }
+    static void SetChild(NodeMH *node, UPInt i, NodeMH *child) { node->Child[i] = child; }
+    static void ClearLinks(NodeMH *node) { node->Parent = node->Child[0] = node->Child[1] = 0; }
 };
 
 struct MagicHeadersInfo {

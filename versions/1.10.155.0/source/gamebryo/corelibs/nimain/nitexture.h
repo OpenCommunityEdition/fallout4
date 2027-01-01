@@ -51,6 +51,9 @@ public:
     virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
     NiTexture();
     virtual ~NiTexture();
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+#endif
     static NiTexture *Create(const BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount> &apStream, const char *apFileName, bool abIsDDXHint, bool abIsSRGB, bool aAllowDegrade);
     static NiTexture *Create(BSResourceNiBinaryStream *apStream, const char *apFileName, bool abIsDDXHint, bool abIsSRGB, bool aAllowDegrade);
     static NiTexture *Create(const BSFixedString &, bool, bool);
@@ -102,6 +105,9 @@ protected:
     static NiTexture *ms_pkTail;
     static BSCriticalSection ms_kTextureListCriticalSection;
     static bool ms_bMipmapByDefault;
+#ifdef BETAVERSION
+    static unsigned int uiTotalTextureCount;
+#endif
     BSFixedString m_kName;
     unsigned int uiFlags;
     NiTexture *m_pkPrev;

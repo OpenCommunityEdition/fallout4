@@ -21,6 +21,9 @@ public:
     virtual void SaveBinary(NiStream &kStream);
     virtual bool IsEqual(NiObject *pkObject);
     virtual ~NiTriBasedGeomData();
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+#endif
     unsigned short GetTriangleCount() const;
     void SetTriangleCount(unsigned short);
 protected:

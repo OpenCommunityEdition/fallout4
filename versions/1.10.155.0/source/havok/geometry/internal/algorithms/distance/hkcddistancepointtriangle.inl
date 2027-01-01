@@ -149,17 +149,19 @@ inline unsigned int hkcdPointTriangleProject(const hkVector4f &p, const hkVector
 
         hkVector4f lengths;
         hkVector4fUtil::dot3_3vs3(edgeAB, edgeAB, edgeBC, edgeBC, edgeCA, edgeCA, lengths);
+        hkVector4f projections;
+        hkVector4fUtil::dot3_3vs3(edgeAB, fromA, edgeBC, fromB, edgeCA, fromC, projections);
         hkVector4f fractions;
-        hkVector4fUtil::dot3_3vs3(edgeAB, fromA, edgeBC, fromB, edgeCA, fromC, fractions);
-        fractions.setDiv<HK_ACC_12_BIT, HK_DIV_SET_ZERO>(fractions, lengths);
+        fractions.setDiv<HK_ACC_12_BIT, HK_DIV_SET_ZERO>(projections, lengths);
         fractions.setClamped(fractions, lower, upper);
 
-        hkVector4f nearest;
+        hkVector4f offsetA;
         hkVector4f offsetB;
         hkVector4f offsetC;
-        nearest.setSubMul(fromA, edgeAB, fractions.getComponent<0>());
+        offsetA.setSubMul(fromA, edgeAB, fractions.getComponent<0>());
         offsetB.setSubMul(fromB, edgeBC, fractions.getComponent<1>());
         offsetC.setSubMul(fromC, edgeCA, fractions.getComponent<2>());
+        hkVector4f nearest = offsetA;
         nearest.setSelect(nearest.lengthSquared<3>().less(offsetB.lengthSquared<3>()), nearest, offsetB);
         nearest.setSelect(nearest.lengthSquared<3>().less(offsetC.lengthSquared<3>()), nearest, offsetC);
         projectionOut->setSub(p, nearest);

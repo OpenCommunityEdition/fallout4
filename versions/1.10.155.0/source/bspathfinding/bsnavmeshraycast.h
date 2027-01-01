@@ -1,4 +1,6 @@
 #pragma once
+#include "bspathfinding/bsfastnavmeshlocation.h"
+#include "bspathfinding/bsnavmesh.h"
 #include "bspathfinding/bsnavmeshdef.h"
 
 class BSNavmesh;
@@ -21,7 +23,11 @@ public:
         rGoalLocation(arGoalLocation) {
     }
 private:
-    bool FindExitEdge(BSFastNavmeshEdgeLocation & arINOUTCurrentEdge, const NiPoint3 & arRayStart, const NiPoint3 & arRayEnd);
+    bool FindExitEdge(BSFastNavmeshEdgeLocation & arINOUTCurrentEdge, const NiPoint3 & arRayStart, const NiPoint3 & arRayEnd) {
+        arINOUTCurrentEdge.iEdgeIndex = arINOUTCurrentEdge.pNavMesh->FindExitEdge(arINOUTCurrentEdge.usTriangle, arRayStart, arRayEnd,
+                                                arINOUTCurrentEdge.Location);
+        return arINOUTCurrentEdge.iEdgeIndex != -1;
+    }
     const BSNavmeshRaycast & operator=(const BSNavmeshRaycast &);
 public:
     static const float fEpsilonSC;
@@ -46,7 +52,8 @@ class FindMatchingEdgeFunctorUseHandles {
     FindMatchingEdgeFunctorUseHandles(const FindMatchingEdgeFunctorUseHandles &);
 public:
     FindMatchingEdgeFunctorUseHandles() {}
-    bool operator()(const BSFastNavmeshEdgeHandle & arSource, BSFastNavmeshEdgeHandle & arDest);
+    bool operator()(const BSFastNavmeshEdgeHandle & arSource,
+                  BSFastNavmeshEdgeHandle & arDest) { return BSNavmesh::GetMatchingEdge(arSource, arDest); }
 private:
     FindMatchingEdgeFunctorUseHandles & operator=(const FindMatchingEdgeFunctorUseHandles &);
 };
@@ -55,7 +62,7 @@ class NullEdgeTraversalFunctor {
     NullEdgeTraversalFunctor(const NullEdgeTraversalFunctor &);
 public:
     NullEdgeTraversalFunctor() {}
-    bool operator()(const BSFastNavmeshEdgeLocation &, const BSFastNavmeshEdgeHandle &, const EDGE_EXTRA_INFO_TYPE);
+    bool operator()(const BSFastNavmeshEdgeLocation &, const BSFastNavmeshEdgeHandle &, const EDGE_EXTRA_INFO_TYPE) { return true; }
 private:
     const NullEdgeTraversalFunctor & operator=(const NullEdgeTraversalFunctor &);
 };

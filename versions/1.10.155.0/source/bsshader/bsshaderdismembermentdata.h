@@ -22,6 +22,9 @@ struct Blade {
     BSTPoint3<float, BSTPointDefaultOps<float> > f3RefPoseBinormal;  // 0xa4
     BSTPoint3<float, BSTPointDefaultOps<float> > f3RefPoseTangent;  // 0xb0
     NiNode * pHitBone;  // 0xc0
+#ifdef BETAVERSION
+    NiPointer<NiAVObject> spDebugPlane;
+#endif
     float fWidth;  // 0xc8
     float fRadius;  // 0xcc
     float fBaseTessellation;  // 0xd0
@@ -34,6 +37,9 @@ public:
     BSShaderDismembermentExtraData(BSDismember::Blade & abSeveredLimb);
     BSShaderDismembermentExtraData(bool abSeveredLimb);
     virtual ~BSShaderDismembermentExtraData();
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+#endif
     void AddHitData(BSDismember::Blade & arHitData);
     const BSDismember::Blade & QHitData(unsigned int auiIndex) const;
     const unsigned int QHitCount() const { return kHitData.QSize(); }

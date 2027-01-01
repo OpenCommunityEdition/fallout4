@@ -9,6 +9,7 @@
 #include "bscore/bsthread.h"
 #include "bspathfinding/bsnavmeshdef.h"
 #include "bspathfinding/bspathfindingenums.h"
+#include "bspathfinding/bspathmanager.h"
 #include "bssystem/bstmessagequeue.h"
 #include "bssystem/bstsmartpointer.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
@@ -152,6 +153,10 @@ private:
     BSTCommonStaticMessageQueue<NiPointer<NiAVObject>, 256> PathsToRemove;  // 0x2e00
     BSReadWriteLock RequestDataMapLock;  // 0x5b00
     BSTHashMap<BSPathingRequest *, BSTSmartPointer<PathingTaskData, BSTSmartPointerIntrusiveRefCount>, BSTDefaultScatterTable> RequestToTaskletDataMap;  // 0x5b08
+#ifdef BETAVERSION
+    BSSpinLock DebugPathRequestsSpinLock;
+    BSTArray<BSPathManager::PathBuiltDebugStruct, BSTArrayHeapAllocator> DebugPathRequests;
+#endif
 };
 
 namespace {

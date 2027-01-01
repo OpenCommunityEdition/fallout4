@@ -23,6 +23,9 @@ public:
     void SetMeshAt(unsigned short usIndex, NiAVObject *pkMesh);
     virtual void SetActiveVertexCount(unsigned short usActive);
     virtual void RemoveParticle(unsigned short usParticle);
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+#endif
     NiNode *GetContainerNode() const;
     void UpdateParticles();
     static const NiRTTI ms_RTTI;

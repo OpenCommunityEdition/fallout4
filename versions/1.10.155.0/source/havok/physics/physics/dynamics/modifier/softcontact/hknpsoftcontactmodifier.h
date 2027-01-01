@@ -14,7 +14,7 @@ struct hknpStreamContactJacobian;
 
 class hknpSoftContactModifier : public hknpModifier {
 public:
-    struct SoftContactProperties {
+    struct __declspec(align(16)) SoftContactProperties {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(SoftContactProperties);
         float m_softContactSeperationVelocity;
         float m_rhsFactor;

@@ -1,9 +1,8 @@
 #pragma once
+#include "havok/common/base/math/vector/hkvector4f.h"
 #include "havok/common/base/types/hktrait.h"
 
-class hkSimdFloat32;
 class hkVector2f;
-class hkVector4f;
 
 class hkVector2f {
 public:
@@ -40,6 +39,7 @@ public:
     void setProject(const hkVector4f &, const hkVector4f &, const hkVector4f &);
     void normalize();
     float normalizeWithLength();
+    template <hkMathAccuracyMode A, hkMathNegSqrtMode S> float normalizeWithLength();
     float length() const;
     void setZero();
     unsigned int lexLess(const hkVector2f &);
@@ -49,3 +49,5 @@ public:
     float x;
     float y;
 };
+
+#include "havok/common/base/math/vector/hkvector2f.inl"

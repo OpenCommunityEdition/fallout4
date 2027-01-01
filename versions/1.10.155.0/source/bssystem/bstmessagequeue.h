@@ -72,8 +72,8 @@ bool BSTCommonMessageQueue<T>::Pop(T &aMessage) {
 
 template <class T>
 bool BSTCommonMessageQueue<T>::TryPush(const T &aMessage) {
-    bool bPushed = TryLock();
-    if (bPushed) {
+    bool bPushed = false;
+    if (TryLock()) {
         bPushed = DoTryPush(aMessage);
         Unlock();
     }
@@ -82,8 +82,8 @@ bool BSTCommonMessageQueue<T>::TryPush(const T &aMessage) {
 
 template <class T>
 bool BSTCommonMessageQueue<T>::TryPop(T &aMessage) {
-    bool bPopped = TryLock();
-    if (bPopped) {
+    bool bPopped = false;
+    if (TryLock()) {
         bPopped = DoTryPop(aMessage);
         Unlock();
     }
@@ -153,7 +153,7 @@ bool BSTCommonStaticMessageQueue<T, Size>::TryPush(const T &aMessage) {
 
 template <class T, int Size>
 bool BSTCommonStaticMessageQueue<T, Size>::Push(const T &aMessage) {
-    return TryPush(aMessage);
+    return BSTCommonStaticMessageQueue<T, Size>::TryPush(aMessage);
 }
 
 template <class T, int Size>
@@ -170,7 +170,7 @@ bool BSTCommonStaticMessageQueue<T, Size>::TryPop(T &aMessage) {
 
 template <class T, int Size>
 bool BSTCommonStaticMessageQueue<T, Size>::Pop(T &aMessage) {
-    return TryPop(aMessage);
+    return BSTCommonStaticMessageQueue<T, Size>::TryPop(aMessage);
 }
 
 // Takes each message out and puts it back at the end: the order is the same again after all of them.
@@ -259,13 +259,13 @@ bool BSTCommonLLMessageQueue<T>::DoTryPush(const T &aMessage) {
 template <class T>
 bool BSTCommonLLMessageQueue<T>::DoTryPop(T &aMessage) {
     ElemType *pElem = pHead;
-    bool bPopped = pElem != nullptr;
-    if (bPopped) {
+    if (pElem) {
         aMessage = pElem->Elem();
         pHead = pElem->pNext;
         pFreeList->Deallocate(pElem);
+        return true;
     }
-    return bPopped;
+    return false;
 }
 
 template <class T>
@@ -333,12 +333,12 @@ bool BSTCommonScrapHeapMessageQueue<T>::DoTryPush(const T &aMessage) {
 template <class T>
 bool BSTCommonScrapHeapMessageQueue<T>::DoTryPop(T &aMessage) {
     ElemType *pElem = pHead;
-    bool bPopped = pElem != nullptr;
-    if (bPopped) {
+    if (pElem) {
         aMessage = pElem->Elem;
         pHead = pElem->pNext;
         pElem->~ElemType();
         pScrapHeap->Deallocate(pElem);
+        return true;
     }
-    return bPopped;
+    return false;
 }

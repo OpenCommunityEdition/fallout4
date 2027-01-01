@@ -34,6 +34,9 @@ public:
     virtual ~BSSegmentedTriShape();
     virtual void OnVisible(NiCullingProcess &kCuller);
     virtual BSSegmentedTriShape *IsSegmentedTriShape() { return this; }
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+#endif
     static void SetSystemDisabled(bool abDisable) { bDisableSegmentedTriShapes = abDisable; }
     static bool QSystemDisabled();
     BSGeometrySegmentData &GetSegmentData() { return SegmentData; }

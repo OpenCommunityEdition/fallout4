@@ -30,6 +30,9 @@ public:
     float QGain();
     LOOKIK_STATE QState();
     virtual bool ParseTextKey(const NiTextKey *apTextKey);
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+#endif
     static const NiRTTI ms_RTTI;
 protected:
     float fGain;

@@ -17,6 +17,9 @@ public:
     virtual bool RegisterStreamables(NiStream &stream);
     virtual void SaveBinary(NiStream &stream);
     virtual bool IsEqual(NiObject *pObject);
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+#endif
     static NiObject *CreateObject();
     NiAmbientLight();
     static const NiRTTI ms_RTTI;

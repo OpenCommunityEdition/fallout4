@@ -1,4 +1,7 @@
 #pragma once
+#ifdef BETAVERSION
+#include "bscore/bsthashmap.h"
+#endif
 #include "bsshader/bsbatchrenderer.h"
 #include "bsshader/bsshadermanager.h"
 #include "gamebryo/corelibs/nimain/nialphaaccumulator.h"
@@ -30,6 +33,25 @@ struct SunOcclusionTest {
 
 class BSShaderAccumulator : public NiAlphaAccumulator {
 public:
+#ifdef BETAVERSION
+    struct DebugStats {
+        DebugStats();
+        void Reset();
+        void AppendTo(DebugStats &);
+
+        unsigned int uiTotalGeometry;
+        unsigned int uiTotalTriangles;
+        unsigned int uiTotalPasses;
+        unsigned int uiTotalPassTriangles;
+        unsigned int uiQueueMemory;
+        BSTHashMap<const BSFadeNode *, unsigned int, BSTDefaultScatterTable> kFadeNodeTriMap;
+        unsigned int uiMaxFadeNodeTri;
+        unsigned int uiSkinnedTriangles;
+        unsigned int uiTreeTriangles;
+        unsigned int uiBlendedTriangles;
+        unsigned int uiDistantLODTriangles;
+    };
+#endif
     enum WATER_SIDE {
         ABOVE_WATER,
         BELOW_WATER,
@@ -150,12 +172,24 @@ public:
     static bool (*RegisterObjectCurrent)(BSShaderAccumulator *, BSGeometry *, BSShaderProperty *);
     static void (*pFinishAccumulatingFunc[39])(BSShaderAccumulator *);
     static void (*FinishAccumulatingCurrent)(BSShaderAccumulator *);
+#ifdef BETAVERSION
+    static bool bFreezeGeometryBatch;
+    static bool bFrozenBatchAcquired;
+    static bool bFreezeCamera;
+    static NiPoint3 kFrozenCameraTranslate;
+    static bool bOverheadDebugGeometry;
+#endif
 protected:
     static bool bSimpleWaterMode;
     static bool bShowRefractionDebugTexture;
     static bool bRunBoundingSphereOcclusion;
     static bool bResetBoundingSphereOcclusion;
     static bool bShowBoundingSpheres;
+#ifdef BETAVERSION
+public:
+    DebugStats Stats;
+protected:
+#endif
     unsigned int uiSunPixelCount;  // 0x58
     bool bWaitingForSunQueury;  // 0x5c
     float fPercentSunOccludedStored;  // 0x60
@@ -173,4 +207,8 @@ protected:
     NiPointer<BSLight> spShadowLight;  // 0x568
     NiPoint3A kEyePosition;  // 0x570
     unsigned int uiDepthPassIndex;  // 0x580
+#ifdef BETAVERSION
+    BSTHashMap<NiAVObject *, bool, BSTDefaultScatterTable> kRegisterMap;
+    BSSpinLock BSCPRegisterCrit;
+#endif
 };

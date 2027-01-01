@@ -76,6 +76,10 @@ protected:
 private:
     BShkbHkxDB::hkxDBData & operator=(const BShkbHkxDB::hkxDBData &);
     hkRootLevelContainer * pContainer;  // 0x28
+#ifdef BETAVERSION
+    unsigned int uiSize;
+    bool bFromALooseFile;
+#endif
 };
 
 struct DBTraits {

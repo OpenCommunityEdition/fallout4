@@ -50,7 +50,8 @@ public:
 
     template <class EffectForm, class HitEffect>
     static HitEffect *InstantiateBipedAnimHitEffect(TESObjectREFR *apTarget, EffectForm *apForm) {
-        HitEffect *pEffect = new HitEffect(*new OwnedController(apTarget, apForm, nullptr, nullptr));
+        OwnedController *pController = new OwnedController(apTarget, apForm, nullptr, nullptr);
+        HitEffect *pEffect = new HitEffect(*pController);
         if (!InitializeBipedAnimHitEffect(pEffect)) {
             delete pEffect;
             pEffect = nullptr;

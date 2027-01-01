@@ -10,18 +10,18 @@ struct BSTHashMapTraits {
 };
 
 // The interface of the maps. How they keep their entries is the business of MapType: a scatter table or a b-tree.
-template <class Traits>
-class BSTHashMapBase : public Traits, private Traits::MapType {
+template <class MapTraits>
+class BSTHashMapBase : public MapTraits, private MapTraits::MapType {
 public:
-    typedef typename Traits::KeyType KT;
-    typedef typename Traits::ValueType VT;
-    typedef typename Traits::MapType MapType;
-    typedef typename Traits::MapType::Iterator Iterator;
-    typedef typename Traits::MapType::ConstIterator ConstIterator;
+    typedef typename MapTraits::KeyType KT;
+    typedef typename MapTraits::ValueType VT;
+    typedef typename MapTraits::MapType MapType;
+    typedef typename MapTraits::MapType::Iterator Iterator;
+    typedef typename MapTraits::MapType::ConstIterator ConstIterator;
 
     BSTHashMapBase() {}
     BSTHashMapBase(unsigned int auiBaseSize) : MapType(auiBaseSize) {}
-    BSTHashMapBase(const BSTHashMapBase &arSource) : MapType(arSource.QSize()) { arSource.ForEach(CopyKV<Traits>(this)); }
+    BSTHashMapBase(const BSTHashMapBase &arSource) : MapType(arSource.QSize()) { arSource.ForEach(CopyKV<MapTraits>(this)); }
     ~BSTHashMapBase() {}
 
     void Reserve(unsigned int auiExpectedTotalEntries) { MapType::ReserveImpl(auiExpectedTotalEntries); }

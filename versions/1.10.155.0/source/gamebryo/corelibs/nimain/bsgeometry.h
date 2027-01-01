@@ -66,6 +66,9 @@ public:
     NiAlphaProperty *QAlphaProperty() const;
     NiProperty *QProperty(unsigned int auiIndex) const { return spProperties[auiIndex]; }
     virtual void AttachProperty(NiAlphaProperty *apProp);
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+#endif
     void AttachProperty(NiShadeProperty *apProp);
     void SetProperty(NiShadeProperty *apProp);
     void *QRendererData() const { return pRendererData; }
@@ -96,6 +99,9 @@ public:
     void SetRegistered(bool aRegistered) { Registered = aRegistered; }
     bool QRegistered() const { return Registered; }
     static const NiRTTI ms_RTTI;
+#ifdef BETAVERSION
+    static unsigned int uiTotalGeometryCount;
+#endif
 protected:
     NiBound kModelBound;
     NiPointer<NiProperty> spProperties[2];
@@ -103,6 +109,11 @@ private:
     NiPointer<BSSkin::Instance> spSkinInstance;
     void *pRendererData;
     unsigned __int64 uiVertexDesc;
+#ifdef BETAVERSION
+protected:
+    unsigned int uiContext;
+private:
+#endif
 protected:
     unsigned char ucType;
     bool Registered;

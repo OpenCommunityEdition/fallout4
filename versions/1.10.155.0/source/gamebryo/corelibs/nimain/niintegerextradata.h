@@ -23,6 +23,9 @@ protected:
 public:
     NiIntegerExtraData(const int iValue);
     virtual ~NiIntegerExtraData();
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+#endif
     void SetValue(const int iValue);
     int GetValue() const { return m_iValue; }
     static const NiRTTI ms_RTTI;

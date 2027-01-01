@@ -15,6 +15,10 @@ public:
     virtual void SetupGeometry(BSRenderPass * apCurrentPass);
     virtual void RestoreGeometry(BSRenderPass * apCurrentPass);
     virtual void GetTechniqueName(unsigned int auiTechniqueID, char * apBuffer, unsigned int auiBufferSize);
+#ifdef BETAVERSION
+    virtual void CreateVertexShader(unsigned int);
+    virtual void CreatePixelShader(unsigned int);
+#endif
     static void SetFOVAdjust(float afAdjust);
     static unsigned int GetTechniqueID(unsigned int auiPass);
 protected:

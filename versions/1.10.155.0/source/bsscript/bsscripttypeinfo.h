@@ -96,7 +96,9 @@ public:
     static bool IsArrayType(RawType aeType) { return aeType > ARRAY_TYPE_START && aeType < ARRAY_TYPE_MAX; }
 
     static RawType GetArrayType(RawType aeElementType) {
-        return IsArrayType(aeElementType) ? aeElementType : static_cast<RawType>(aeElementType + ARRAY_TYPE_START);
+        if (!IsArrayType(aeElementType))
+            aeElementType = static_cast<RawType>(aeElementType + ARRAY_TYPE_START);
+        return aeElementType;
     }
 
     static RawType GetElementType(RawType aeArrayType) {

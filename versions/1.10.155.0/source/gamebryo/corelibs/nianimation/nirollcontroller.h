@@ -25,6 +25,11 @@ public:
 protected:
     NiRollController(NiFloatData *pData);
     virtual bool TargetIsRequiredType() const;
+#ifdef BETAVERSION
+public:
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+protected:
+#endif
 public:
     static const NiRTTI ms_RTTI;
 };

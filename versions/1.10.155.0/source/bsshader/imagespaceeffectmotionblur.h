@@ -21,6 +21,9 @@ public:
     virtual void Setup(ImageSpaceManager *, ImageSpaceEffectParam *);
     virtual bool UpdateParams(ImageSpaceEffectParam *);
     virtual bool IsActive() const;
+#ifdef BETAVERSION
+    virtual const char *GetEffectName();
+#endif
     static bool bEnable;
     static float fThreshold;
 };

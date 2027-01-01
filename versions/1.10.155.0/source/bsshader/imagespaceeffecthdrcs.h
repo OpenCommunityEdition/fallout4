@@ -36,6 +36,9 @@ public:
     static void ClearAdaptedLightNextRender();
     static void SetUsePipboyScreenMask(bool);
     virtual bool UpdateParams(ImageSpaceEffectParam *);
+#ifdef BETAVERSION
+    virtual const char *GetEffectName();
+#endif
     static bool bShowDebugTextures;
     static bool bEditor;
     static float fAlpha;

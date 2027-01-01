@@ -36,6 +36,9 @@ public:
     float QGain();
     GRABIK_STATE QState();
     virtual bool ParseTextKey(const NiTextKey *apTextKey);
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+#endif
     static const NiRTTI ms_RTTI;
 protected:
     GRABIK_ARM eArm;

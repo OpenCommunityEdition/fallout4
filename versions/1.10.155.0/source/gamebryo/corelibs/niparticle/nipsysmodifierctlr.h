@@ -31,6 +31,11 @@ protected:
     NiPSysModifierCtlr();
     NiPSysModifierCtlr(const BSFixedString &kModifierName);
     virtual bool InterpTargetIsCorrectType(NiObjectNET *pkTarget) const;
+#ifdef BETAVERSION
+public:
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+protected:
+#endif
 private:
     void GetModifierPointerFromName();
     void SetModifierName(const BSFixedString &kName) { m_kModifierName = kName; }

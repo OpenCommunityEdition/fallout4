@@ -36,6 +36,9 @@ public:
             m_fFrequencyUpdateTime = 1.0f / fFrequency;
     }
     virtual void ProcessClone(NiCloningProcess &kCloning);
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+#endif
 protected:
     void UpateNoAttenuationNoDistance(float, NiPSysData *);
     void UpateNoAttenuation(float, NiPSysData *, const NiPoint3 *);

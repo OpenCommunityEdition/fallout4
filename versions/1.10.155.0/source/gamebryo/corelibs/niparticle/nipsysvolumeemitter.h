@@ -31,6 +31,9 @@ protected:
     NiPSysVolumeEmitter(const char *pcName, NiAVObject *pkEmitterObj, float fSpeed, float fSpeedVar, float fDeclination, float fDeclinationVar, float fPlanarAngle, float fPlanarAngleVar, NiColorA kInitialColor, float fInitialRadius, float fLifeSpan, float fLifeSpanVar, float fRadiusVar);
 public:
     virtual void ComputeInitialPositionAndVelocity(NiPoint3 &kPosition, NiPoint3 &kVelocity);
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+#endif
     static const NiRTTI ms_RTTI;
 protected:
     NiAVObject *m_pkEmitterObj;

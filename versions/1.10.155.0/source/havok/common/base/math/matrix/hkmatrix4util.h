@@ -1,24 +1,33 @@
 #pragma once
+#include "havok/common/base/math/header/hkmathheaderforwarddeclarations.h"
+#include "havok/common/base/math/matrix/hkmatrix4d.h"
+#include "havok/common/base/math/matrix/hkmatrix4f.h"
 #include "havok/common/base/memory/router/hkmemoryrouter.h"
+#include "havok/common/base/types/hkbasetypes.h"
 
-class hkMatrix4f;
-class hkSimdFloat32;
-class hkVector4f;
 struct hkResult;
-template <class T> class hkMatrix4UtilImpl;
 
 template <class T>
 class hkMatrix4UtilImpl {
 public:
     typedef hkMatrix4UtilImpl<T> ThisType;
+    typedef typename hkRealTypes<T>::Vector Vector;
+    typedef typename hkRealTypes<T>::Scalar Scalar;
+    typedef typename hkRealTypes<T>::Matrix4 Matrix4;
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkMatrix4UtilImpl);
-    static void _computeTransposeMul(const hkMatrix4f &, const hkMatrix4f &, hkMatrix4f &);
-    static void _setMulInverseAffine(const hkMatrix4f &, const hkMatrix4f &, hkMatrix4f &);
-    static void _setMulInverse(const hkMatrix4f &, const hkMatrix4f &, hkMatrix4f &);
-    static hkResult invert(hkMatrix4f &m, const hkSimdFloat32 &epsilon);
-    static hkResult setInverse(const hkMatrix4f &, hkMatrix4f &, const hkSimdFloat32 &);
-    static void _setDiagonal(const hkSimdFloat32 &, hkMatrix4f &);
-    static void _setDiagonal(const hkVector4f &, hkMatrix4f &);
-    static void _setDiagonal3x3(const hkSimdFloat32 &, hkMatrix4f &);
-    static void _setDiagonal3x3(const hkVector4f &, hkMatrix4f &);
+    static void _computeTransposeMul(const Matrix4 &, const Matrix4 &, Matrix4 &);
+    static void _setMulInverseAffine(const Matrix4 &, const Matrix4 &, Matrix4 &);
+    static void _setMulInverse(const Matrix4 &, const Matrix4 &, Matrix4 &);
+    static hkResult invert(Matrix4 &m, const Scalar &epsilon);
+    static hkResult setInverse(const Matrix4 &, Matrix4 &, const Scalar &);
+    static void _setDiagonal(const Scalar &, Matrix4 &);
+    static void _setDiagonal(const Vector &, Matrix4 &);
+    static void _setDiagonal3x3(const Scalar &, Matrix4 &);
+    static void _setDiagonal3x3(const Vector &, Matrix4 &);
 };
+
+typedef hkMatrix4UtilImpl<float> hkMatrix4fUtil;
+typedef hkMatrix4UtilImpl<double> hkMatrix4dUtil;
+typedef hkMatrix4UtilImpl<float> hkMatrix4Util;
+
+#include "havok/common/base/math/matrix/hkmatrix4util.inl"

@@ -33,6 +33,9 @@ public:
     float *GetRotationSpeeds();
     void ReplaceRotationSpeeds(float *pfRotationSpeeds);
     virtual void RemoveParticle(unsigned short usParticle);
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+#endif
     void ClearAllParticles();
     unsigned short GetMaxNumParticles() const { return m_usVertices; }
     unsigned short GetNumParticles() const { return m_usActive; }

@@ -1,6 +1,10 @@
 #pragma once
+#include "bscore/bsassert.h"
 #include "bscore/bssemaphore.h"
 #include <windows.h>
+
+#undef BS_FILE
+#define BS_FILE "g:\\_f4\\code\\gamesln\\bscore\\Win32\\BSSemaphore_Win32.inl"
 
 inline BSSemaphoreBase::BSSemaphoreBase(int aiCount, int aiMaxCount) { hSemaphore = CreateSemaphoreA(nullptr, aiCount, aiMaxCount, nullptr); }
 inline BSSemaphoreBase::~BSSemaphoreBase() { CloseHandle(hSemaphore); }
@@ -9,6 +13,7 @@ inline int BSSemaphoreBase::Signal() { return ReleaseSemaphore(hSemaphore, 1, nu
 inline int BSSemaphoreBase::Signal(int aCount) { return ReleaseSemaphore(hSemaphore, aCount, nullptr); }
 
 inline int BSSemaphoreBase::Wait(int aTimeoutMs) {
+    BSASSERT(53, aTimeoutMs >= NO_TIMEOUT && aTimeoutMs != 0, "invalid argument 'aTimeoutMs'");
     return WaitForSingleObject(hSemaphore, aTimeoutMs != NO_TIMEOUT ? aTimeoutMs : INFINITE);
 }
 

@@ -101,9 +101,9 @@ public:
     virtual void garbageCollectThread(hkMemoryRouter &arRouter);
     virtual void garbageCollectShared();
 protected:
-    bhkThreadMemorySource ThreadMemorySource;
-    hkSolverAllocator SolverAllocator;
-    hkThreadMemory MainThreadMemory;
-    hkMemoryRouter MainRouter;
+    __declspec(align(16)) bhkThreadMemorySource ThreadMemorySource;
+    __declspec(align(16)) hkSolverAllocator SolverAllocator;
+    __declspec(align(16)) hkThreadMemory MainThreadMemory;
+    __declspec(align(16)) hkMemoryRouter MainRouter;
     hkMemorySystem::FrameInfo FrameInfoData;
 };

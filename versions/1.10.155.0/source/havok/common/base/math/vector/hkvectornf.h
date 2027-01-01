@@ -1,16 +1,15 @@
 #pragma once
+#include "havok/common/base/math/vector/hkvector4f.h"
 #include "havok/common/base/math/header/hkmathheaderenums.h"
 #include "havok/common/base/memory/router/hkmemoryrouter.h"
 
 class hkBool;
-class hkSimdFloat32;
-class hkVector4f;
 class hkVectorNf;
 
 class hkVectorNf {
 public:
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkVectorNf);
-    float *getElements() { return reinterpret_cast<float *>(m_elements); }
+    float *getElements();
     const float *getElements() const;
     const float &operator[](int) const;
     float &operator[](int);
@@ -37,15 +36,15 @@ protected:
     hkVectorNf(hkVector4f *, int);
 public:
     hkVectorNf(const hkVectorNf &);
-    hkVectorNf() : m_elements(0), m_size(0), m_flags(0) {}
+    hkVectorNf();
     hkVectorNf(const float *, int);
     hkVectorNf(int);
     void operator=(const hkVectorNf &);
     int getSize() const { return m_size; }
     int getNumVectors() const;
-    hkBool isAllocated() const { return hkBool((m_flags & ~0x7FFFFFFF) != 0); }
-    hkVector4f *getVectors() { return m_elements; }
-    const hkVector4f *getVectors() const { return m_elements; }
+    hkBool isAllocated() const;
+    hkVector4f *getVectors();
+    const hkVector4f *getVectors() const;
     void alias(hkVector4f *, int);
     void unalias();
     static void calcUnitAxes(const hkVectorNf &, const hkVectorNf &, const hkVectorNf &, hkVectorNf &, hkVectorNf &);
@@ -60,3 +59,5 @@ protected:
     int m_size;
     int m_flags;
 };
+
+#include "havok/common/base/math/vector/hkvectornf.inl"

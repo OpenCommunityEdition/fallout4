@@ -35,6 +35,9 @@ public:
         m_fMaxDistanceSqr = fMaxDistance * fMaxDistance;
     }
     virtual void ProcessClone(NiCloningProcess &kCloning);
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+#endif
     static const NiRTTI ms_RTTI;
 protected:
     NiAVObject *m_pkFieldObj;

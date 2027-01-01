@@ -18,6 +18,11 @@ public:
     virtual unsigned int GetFeature() const { return 0; }
     virtual unsigned int GetType() const { return 0; }
     virtual void ReceiveValuesFromRootMaterial(BSShaderProperty * apProp) {}
+#ifdef BETAVERSION
+    virtual unsigned __int64 Compare(const BSShaderMaterial &) const;
+    virtual bool DiffToString(const BSShaderMaterial &, unsigned __int64, char *, unsigned int) const;
+    virtual void Print() const;
+#endif
 private:
     virtual bool DoIsCopy(const BSShaderMaterial *) const;
 public:

@@ -57,6 +57,28 @@ private:
 
 class BSPathManager {
 public:
+#ifdef BETAVERSION
+    enum PATH_REQUEST_STATE {
+        PRS_INVALID = -1,
+        PRS_PENDING,
+        PRS_PENDING_HAVOK,
+        PRS_REJECTED,
+        PRS_SUCCESS,
+        PRS_FAILED,
+        PRS_COUNT,
+    };
+
+    struct PathBuiltDebugStruct {
+        PathBuiltDebugStruct();
+        ~PathBuiltDebugStruct();
+
+        BSTSmartPointer<BSPathingRequest> spRequest;
+        BSTSmartPointer<BSPathingSolution> spSolution;
+        unsigned __int64 iLastTime;
+        unsigned int iPathCount;
+        PATH_REQUEST_STATE eState;
+    };
+#endif
     BSPathManager();
     ~BSPathManager();
     static BSPathManager * QInstance();

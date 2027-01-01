@@ -38,6 +38,9 @@ public:
     float GetOffset(unsigned short usChannel) const;
     float GetHalfRange(unsigned short usChannel) const;
     virtual bool UsesCompressedControlPoints() const;
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+#endif
     static const NiRTTI ms_RTTI;
 protected:
     float m_afCompScalars[2];

@@ -24,5 +24,8 @@ protected:
 public:
     BSStripParticleSystem(unsigned short usMaxNumParticles, bool bHasColors, unsigned short usMaxNumSegments, float afStartCapSize, float afEndCapSize, bool abDoZPrePass, bool bWorldSpace);
     virtual void OnVisible(NiCullingProcess &kCuller);
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+#endif
     static const NiRTTI ms_RTTI;
 };

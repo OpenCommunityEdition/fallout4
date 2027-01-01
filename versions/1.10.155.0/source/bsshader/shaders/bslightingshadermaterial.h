@@ -21,6 +21,9 @@ namespace BSTextureDB { struct DBTraits; }
 class BSLightingShaderMaterialBase : public BSShaderMaterial {
 public:
     virtual const BSLightingShaderMaterialEnvmap * IsLightingShaderMaterialEnvmap() const { return 0; }
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+#endif
     virtual void ClearTextures();
     virtual unsigned int GetTextures(NiTexture ** apTextures, unsigned int auiArraySize) const;
     virtual void SaveBinary(NiStream & kStream);
@@ -55,6 +58,13 @@ protected:
     bool IsBaseCopy(const BSLightingShaderMaterialBase * apMaterial) const;
 private:
     virtual bool DoIsCopy(const BSShaderMaterial * apMaterial) const;
+#ifdef BETAVERSION
+public:
+    virtual unsigned __int64 Compare(const BSShaderMaterial &) const;
+    virtual bool DiffToString(const BSShaderMaterial &, unsigned __int64, char *, unsigned int) const;
+    virtual void Print() const;
+private:
+#endif
 public:
     static BSLightingShaderMaterialBase * pLightingDefault;
     NiColor kSpecularColor;  // 0x38
@@ -87,6 +97,9 @@ class BSLightingShaderMaterial : public BSLightingShaderMaterialBase {
 public:
     virtual BSShaderMaterial * Create() const;
     virtual unsigned int GetFeature() const;
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+#endif
     static void CreateDefault();
     static void DestroyDefault();
 };
@@ -111,6 +124,13 @@ private:
     virtual void OnLoadTextureSet(const BSTextureSet * apTextureSet, BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>, BSResource::EntryDBTraits<BSTextureDB::DBTraits, BSResource::EntryDB<BSTextureDB::DBTraits> >::CArgs>, BSResource::EntryDB<BSTextureDB::DBTraits> > * apInHandles);
     virtual void OnLoadTextureSet(const BSTextureSet * apTextureSet);
     virtual void DoReceiveValuesFromRootMaterial(const BSShaderData & arRootData);
+#ifdef BETAVERSION
+public:
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+    virtual unsigned __int64 Compare(const BSShaderMaterial &) const;
+    virtual bool DiffToString(const BSShaderMaterial &, unsigned __int64, char *, unsigned int) const;
+private:
+#endif
 public:
     NiPointer<NiTexture> spEnvTexture;  // 0xc0
     NiPointer<NiTexture> spEnvMaskTexture;  // 0xc8
@@ -137,6 +157,13 @@ private:
     virtual void OnPrefetchTextures(BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>, BSResource::EntryDBTraits<BSTextureDB::DBTraits, BSResource::EntryDB<BSTextureDB::DBTraits> >::CArgs>, BSResource::EntryDB<BSTextureDB::DBTraits> > * apOutHandles, const BSTextureSet * apTextureSet) const;
     virtual void OnLoadTextureSet(const BSTextureSet * apTextureSet, BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>, BSResource::EntryDBTraits<BSTextureDB::DBTraits, BSResource::EntryDB<BSTextureDB::DBTraits> >::CArgs>, BSResource::EntryDB<BSTextureDB::DBTraits> > * apInHandles);
     virtual void OnLoadTextureSet(const BSTextureSet * apTextureSet);
+#ifdef BETAVERSION
+public:
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+    virtual unsigned __int64 Compare(const BSShaderMaterial &) const;
+    virtual bool DiffToString(const BSShaderMaterial &, unsigned __int64, char *, unsigned int) const;
+private:
+#endif
 public:
     NiPointer<NiTexture> spEnvTexture;  // 0xc0
     NiPointer<NiTexture> spEnvMaskTexture;  // 0xc8
@@ -158,6 +185,13 @@ public:
 private:
     virtual void OnLoadTextureSet(const BSTextureSet * apTextureSet, BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>, BSResource::EntryDBTraits<BSTextureDB::DBTraits, BSResource::EntryDB<BSTextureDB::DBTraits> >::CArgs>, BSResource::EntryDB<BSTextureDB::DBTraits> > * apInHandles);
     virtual void OnLoadTextureSet(const BSTextureSet * apTextureSet);
+#ifdef BETAVERSION
+public:
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+    virtual unsigned __int64 Compare(const BSShaderMaterial &) const;
+    virtual bool DiffToString(const BSShaderMaterial &, unsigned __int64, char *, unsigned int) const;
+private:
+#endif
 public:
     NiPointer<NiTexture> spGlowTexture;  // 0xc0
 };
@@ -177,6 +211,13 @@ private:
     virtual void OnPrefetchTextures(BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>, BSResource::EntryDBTraits<BSTextureDB::DBTraits, BSResource::EntryDB<BSTextureDB::DBTraits> >::CArgs>, BSResource::EntryDB<BSTextureDB::DBTraits> > * apOutHandles, const BSTextureSet * apTextureSet) const;
     virtual void OnLoadTextureSet(const BSTextureSet * apTextureSet, BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>, BSResource::EntryDBTraits<BSTextureDB::DBTraits, BSResource::EntryDB<BSTextureDB::DBTraits> >::CArgs>, BSResource::EntryDB<BSTextureDB::DBTraits> > * apInHandles);
     virtual void OnLoadTextureSet(const BSTextureSet * apTextureSet);
+#ifdef BETAVERSION
+public:
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+    virtual unsigned __int64 Compare(const BSShaderMaterial &) const;
+    virtual bool DiffToString(const BSShaderMaterial &, unsigned __int64, char *, unsigned int) const;
+private:
+#endif
 public:
     NiPointer<NiTexture> spHeightTexture;  // 0xc0
 };
@@ -198,6 +239,13 @@ private:
     virtual void OnPrefetchTextures(BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>, BSResource::EntryDBTraits<BSTextureDB::DBTraits, BSResource::EntryDB<BSTextureDB::DBTraits> >::CArgs>, BSResource::EntryDB<BSTextureDB::DBTraits> > * apOutHandles, const BSTextureSet * apTextureSet) const;
     virtual void OnLoadTextureSet(const BSTextureSet * apTextureSet, BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>, BSResource::EntryDBTraits<BSTextureDB::DBTraits, BSResource::EntryDB<BSTextureDB::DBTraits> >::CArgs>, BSResource::EntryDB<BSTextureDB::DBTraits> > * apInHandles);
     virtual void OnLoadTextureSet(const BSTextureSet * apTextureSet);
+#ifdef BETAVERSION
+public:
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+    virtual unsigned __int64 Compare(const BSShaderMaterial &) const;
+    virtual bool DiffToString(const BSShaderMaterial &, unsigned __int64, char *, unsigned int) const;
+private:
+#endif
 public:
     NiPointer<NiTexture> spHeightTexture;  // 0xc0
     float fParallaxOccMaxPasses;  // 0xc8
@@ -221,6 +269,13 @@ private:
     virtual void OnPrefetchTextures(BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>, BSResource::EntryDBTraits<BSTextureDB::DBTraits, BSResource::EntryDB<BSTextureDB::DBTraits> >::CArgs>, BSResource::EntryDB<BSTextureDB::DBTraits> > * apOutHandles, const BSTextureSet * apTextureSet) const;
     virtual void OnLoadTextureSet(const BSTextureSet * apTextureSet, BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>, BSResource::EntryDBTraits<BSTextureDB::DBTraits, BSResource::EntryDB<BSTextureDB::DBTraits> >::CArgs>, BSResource::EntryDB<BSTextureDB::DBTraits> > * apInHandles);
     virtual void OnLoadTextureSet(const BSTextureSet * apTextureSet);
+#ifdef BETAVERSION
+public:
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+    virtual unsigned __int64 Compare(const BSShaderMaterial &) const;
+    virtual bool DiffToString(const BSShaderMaterial &, unsigned __int64, char *, unsigned int) const;
+private:
+#endif
 public:
     NiPointer<NiTexture> spDisplacementTexture;  // 0xc0
 };
@@ -240,6 +295,13 @@ private:
     virtual void OnPrefetchTextures(BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>, BSResource::EntryDBTraits<BSTextureDB::DBTraits, BSResource::EntryDB<BSTextureDB::DBTraits> >::CArgs>, BSResource::EntryDB<BSTextureDB::DBTraits> > * apOutHandles, const BSTextureSet * apTextureSet) const;
     virtual void OnLoadTextureSet(const BSTextureSet * apTextureSet, BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>, BSResource::EntryDBTraits<BSTextureDB::DBTraits, BSResource::EntryDB<BSTextureDB::DBTraits> >::CArgs>, BSResource::EntryDB<BSTextureDB::DBTraits> > * apInHandles);
     virtual void OnLoadTextureSet(const BSTextureSet * apTextureSet);
+#ifdef BETAVERSION
+public:
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+    virtual unsigned __int64 Compare(const BSShaderMaterial &) const;
+    virtual bool DiffToString(const BSShaderMaterial &, unsigned __int64, char *, unsigned int) const;
+private:
+#endif
 public:
     NiPointer<NiTexture> spWrinklesTexture;  // 0xc0
 };
@@ -254,6 +316,11 @@ public:
     virtual unsigned int GetFeature() const;
     virtual void SaveBinary(NiStream & kStream);
     virtual void LoadBinary(NiStream & kStream);
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+    virtual unsigned __int64 Compare(const BSShaderMaterial &) const;
+    virtual bool DiffToString(const BSShaderMaterial &, unsigned __int64, char *, unsigned int) const;
+#endif
     NiColorA kTintColor;  // 0xc0
 };
 
@@ -266,6 +333,11 @@ public:
     virtual unsigned int GetFeature() const;
     virtual void SaveBinary(NiStream & kStream);
     virtual void LoadBinary(NiStream & kStream);
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+    virtual unsigned __int64 Compare(const BSShaderMaterial &) const;
+    virtual bool DiffToString(const BSShaderMaterial &, unsigned __int64, char *, unsigned int) const;
+#endif
     NiColor kTintColor;  // 0xc0
 };
 
@@ -278,6 +350,11 @@ public:
     virtual void ClearTextures();
     virtual unsigned int GetTextures(NiTexture ** apTextures, unsigned int auiArraySize) const;
     virtual unsigned int GetFeature() const;
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+    virtual unsigned __int64 Compare(const BSShaderMaterial &) const;
+    virtual bool DiffToString(const BSShaderMaterial &, unsigned __int64, char *, unsigned int) const;
+#endif
     static void InitINISettings();
     NiTexture * QLandscapeDiffuseTexture(unsigned int uiIndex) const { return spLandscapeDiffuseTexture[uiIndex]; }
     NiTexture * QLandscapeNormalTexture(unsigned int uiIndex) const { return spLandscapeNormalTexture[uiIndex]; }
@@ -322,6 +399,11 @@ public:
     virtual void ClearTextures();
     virtual unsigned int GetTextures(NiTexture ** apTextures, unsigned int auiArraySize) const;
     virtual unsigned int GetFeature() const;
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+    virtual unsigned __int64 Compare(const BSShaderMaterial &) const;
+    virtual bool DiffToString(const BSShaderMaterial &, unsigned __int64, char *, unsigned int) const;
+#endif
     NiTexture * QParentDiffuseTexture() const;
     NiTexture * QParentNormalTexture() const;
     NiTexture * QLandscapeNoiseTexture() const { return spLandscapeNoiseTexture; }
@@ -344,6 +426,11 @@ public:
     virtual unsigned int GetFeature() const;
     virtual void SaveBinary(NiStream & kStream);
     virtual void LoadBinary(NiStream & kStream);
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+    virtual unsigned __int64 Compare(const BSShaderMaterial &) const;
+    virtual bool DiffToString(const BSShaderMaterial &, unsigned __int64, char *, unsigned int) const;
+#endif
     NiColorA kSparkleParams;  // 0xc0
 };
 
@@ -366,6 +453,13 @@ private:
     virtual void OnPrefetchTextures(BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>, BSResource::EntryDBTraits<BSTextureDB::DBTraits, BSResource::EntryDB<BSTextureDB::DBTraits> >::CArgs>, BSResource::EntryDB<BSTextureDB::DBTraits> > * apOutHandles, const BSTextureSet * apTextureSet) const;
     virtual void OnLoadTextureSet(const BSTextureSet * apTextureSet, BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>, BSResource::EntryDBTraits<BSTextureDB::DBTraits, BSResource::EntryDB<BSTextureDB::DBTraits> >::CArgs>, BSResource::EntryDB<BSTextureDB::DBTraits> > * apInHandles);
     virtual void OnLoadTextureSet(const BSTextureSet * apTextureSet);
+#ifdef BETAVERSION
+public:
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+    virtual unsigned __int64 Compare(const BSShaderMaterial &) const;
+    virtual bool DiffToString(const BSShaderMaterial &, unsigned __int64, char *, unsigned int) const;
+private:
+#endif
 public:
     NiPointer<NiTexture> spLayerTexture;  // 0xc0
     NiPointer<NiTexture> spEnvTexture;  // 0xc8

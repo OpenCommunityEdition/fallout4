@@ -37,6 +37,9 @@ public:
     virtual void Setup(ImageSpaceManager *, ImageSpaceEffectParam *);
     virtual void Render(BSTriShape * apGeometry, ImageSpaceEffectParam * apParam);
     virtual bool UpdateParams(ImageSpaceEffectParam *);
+#ifdef BETAVERSION
+    virtual const char *GetEffectName();
+#endif
     bool UpdateGeometry(BSDynamicTriShape * apGeom);
     BSDynamicTriShape * QGeometry() {
         if (UsedQuads)

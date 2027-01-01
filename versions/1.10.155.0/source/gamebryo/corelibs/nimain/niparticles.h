@@ -37,6 +37,9 @@ public:
     NiParticlesData *QModelData() { return m_spModelData; }
     void SetModelData(NiParticlesData *);
     virtual NiParticles *IsParticlesGeom();
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+#endif
     bool ShouldSort();
     static float GetGlobalEmissionScale() { return fGlobalEmissionScaleS; }
     static void SetGlobalEmissionScale(float);

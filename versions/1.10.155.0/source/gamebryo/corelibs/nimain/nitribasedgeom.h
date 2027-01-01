@@ -25,6 +25,9 @@ public:
     void SetActiveTriangleCount(unsigned short);
     unsigned short GetActiveTriangleCount() const;
     virtual NiTriBasedGeom *IsNiTriBasedGeom() { return this; }
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+#endif
     void GetTriangleIndices(unsigned short, unsigned short &, unsigned short &, unsigned short &) const;
 protected:
     NiTriBasedGeom();

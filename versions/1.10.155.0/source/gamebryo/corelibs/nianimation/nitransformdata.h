@@ -21,6 +21,9 @@ public:
     static NiObject *CreateObject();
     NiTransformData();
     virtual ~NiTransformData();
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+#endif
     unsigned int GetNumRotKeys() const { return m_usNumRotKeys; }
     NiRotKey *GetRotAnim(unsigned int &uiNumKeys, NiAnimationKey::KeyType &eType, unsigned char &ucSize) const;
     void ReplaceRotAnim(NiRotKey *pkKeys, unsigned int uiNumKeys, NiAnimationKey::KeyType eType);

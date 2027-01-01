@@ -24,6 +24,10 @@ public:
     virtual void RestoreGeometry(BSRenderPass * apCurrentPass);
     unsigned int GetShaderDeclFromID(unsigned int auiID);
     virtual void GetTechniqueName(unsigned int auiTechniqueID, char * apBuffer, unsigned int auiBufferSize);
+#ifdef BETAVERSION
+    virtual void CreateVertexShader(unsigned int);
+    virtual void CreatePixelShader(unsigned int);
+#endif
     static unsigned int GetTechniqueCount();
     BSGeometry * QScreenShape() const;
     BSGeometry * QSphereShape() const;

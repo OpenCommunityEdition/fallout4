@@ -35,6 +35,11 @@ public:
     virtual void ProcessClone(NiCloningProcess &kCloning);
 protected:
     virtual void ComputeVolumeInitialPositionAndVelocity(NiTransform &kEmitterToPSys, NiPoint3 &kPosition, NiPoint3 &kVelocity);
+#ifdef BETAVERSION
+public:
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+protected:
+#endif
 public:
     static const NiRTTI ms_RTTI;
 protected:

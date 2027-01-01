@@ -37,6 +37,9 @@ public:
     virtual void SaveBinary(NiStream &kStream);
     virtual bool IsEqual(NiObject *pkObject);
     virtual void Update(NiUpdateData &) = 0;
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+#endif
     bool GetManagerControlled() const;
     void SetManagerControlled(bool bManagerControlled);
     static void GuaranteeTimeRange(NiAVObject *pkObject, float fStartTime, float fEndTime);

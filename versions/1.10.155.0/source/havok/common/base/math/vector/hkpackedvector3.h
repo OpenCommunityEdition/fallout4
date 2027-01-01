@@ -1,4 +1,6 @@
 #pragma once
+#include "havok/common/base/math/vector/hkintvector.h"
+#include "havok/common/base/math/vector/hkvector4f.h"
 #include "havok/common/base/types/hktrait.h"
 
 class hkClass;
@@ -63,9 +65,9 @@ public:
     void pack(const hkVector4d &vIn);
     void pack(const hkVector4f &vIn);
     void unpack(hkVector4d *) const;
-    void unpack(hkVector4f *) const;
+    void unpack(hkVector4f *__restrict ) const;
     void unpackAligned16(hkVector4d *vecOut) const;
-    void unpackAligned16(hkVector4f *vecOut) const;
+    void unpackAligned16(hkVector4f *__restrict vecOut) const;
 protected:
     unsigned short m_vec[N];
 };
@@ -77,3 +79,5 @@ struct hkPackedUnitVector8 {
     void pack(const hkVector4f &);
     unsigned int m_packed;
 };
+
+#include "havok/common/base/math/vector/hkpackedvector3.inl"

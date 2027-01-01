@@ -30,6 +30,9 @@ public:
     virtual void Copy(const NiBoundingVolume &) = 0;
     virtual bool operator==(const NiBoundingVolume &) const = 0;
     virtual bool operator!=(const NiBoundingVolume &) const = 0;
+#ifdef BETAVERSION
+    virtual void AddViewerStrings(const char *, NiTPrimitiveArray<const char *> *pkStrings) const = 0;
+#endif
     static NiBoundingVolume *CreateFromStream(NiStream &kStream);
     static NiBoundingVolume *(*GetCreateFunction(unsigned int))(NiStream &);
     static bool TestIntersect(float fTime, const NiBoundingVolume &kBV0, const NiPoint3 &kVel0, const NiBoundingVolume &kBV1, const NiPoint3 &kVel1);

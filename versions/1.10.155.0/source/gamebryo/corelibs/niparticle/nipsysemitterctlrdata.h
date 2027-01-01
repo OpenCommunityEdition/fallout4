@@ -17,6 +17,9 @@ public:
     virtual bool IsEqual(NiObject *pkObject);
     static NiObject *CreateObject();
     virtual ~NiPSysEmitterCtlrData();
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+#endif
     unsigned int GetNumBirthRateKeys() const;
     NiFloatKey *GetBirthRateKeys(unsigned int &uiNumKeys, NiAnimationKey::KeyType &eType, unsigned char &ucSize) const {
         uiNumKeys = m_uiNumBirthRateKeys;

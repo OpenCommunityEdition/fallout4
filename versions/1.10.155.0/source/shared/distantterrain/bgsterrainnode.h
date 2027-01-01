@@ -1,8 +1,12 @@
 #pragma once
+#include "bscore/bsassert.h"
 #include "bsresource/bsresourceentrydb.h"
 #include "shared/distantterrain/bgsdistantobjectblock.h"
 #include "shared/distantterrain/bgsdistanttreeblock.h"
 #include "shared/distantterrain/bgsterrainchunk.h"
+
+#undef BS_FILE
+#define BS_FILE "g:\\_f4\\code\\gamesln\\shared\\distantterrain\\BGSTerrainNode.h"
 
 class BGSDistantObjectBlock;
 class BGSDistantTreeBlock;
@@ -83,7 +87,10 @@ public:
     ~BGSTerrainNode();
     BGSTerrainManager *GetManager() { return pManager; }
     bool QState(const BGSTerrainNode::NodeState aeStateBit) const { return (uiNodeState & aeStateBit) != 0; }
-    void SetDummyNode() { uiNodeState = 1; }
+    void SetDummyNode() {
+        BSASSERT(114, uiNodeState == 0, "SetDummyNode only valid on node construction");
+        uiNodeState = 1;
+    }
     void SetLandState(const BGSTerrainNode::NodeState aeStateBit);
     void SetObjectState(const BGSTerrainNode::NodeState aeStateBit);
     void SetTreeState(const BGSTerrainNode::NodeState aeStateBit);
@@ -97,7 +104,10 @@ public:
     bool QUseInvertedFadePattern() const { return !((uiNodeState & 0x8000) ? true : false); }
     BGSTerrainNode *QParent() { return pParent; }
     bool QHasChildren() { return pChildren != 0; }
-    BGSTerrainNode *QChild(const unsigned int auiChild) { return pChildren ? &pChildren[auiChild] : 0; }
+    BGSTerrainNode *QChild(const unsigned int auiChild) {
+        BSASSERT(129, auiChild < 4, "BGSTerrainNode::QChild(): Invalid Parameter.");
+        return pChildren ? &pChildren[auiChild] : 0;
+    }
     void Update(const NiPoint3 & aViewPos, TESObjectCELL * apCurrentCell, const unsigned int aeUpdateWhat);
     bool UpdateTerrain(const NiPoint3 & aViewPosition, const bool abNodeVisibleStrict, const bool abNodeVisibleLoose);
     bool UpdateBlocks(const NiPoint3 & aViewPosition, const bool abNodeVisibleStrict, const bool abNodeVisibleLoose, const bool abUpdateObjects, const bool abUpdateVisibility);

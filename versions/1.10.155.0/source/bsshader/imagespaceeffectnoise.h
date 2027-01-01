@@ -41,6 +41,9 @@ public:
     virtual bool IsActive() const { return true; }
     bool IsLoaded() { return bIsLoaded; }
     virtual bool UpdateParams(ImageSpaceEffectParam *);
+#ifdef BETAVERSION
+    virtual const char *GetEffectName();
+#endif
 private:
     float ImprovedNoise2(float x, float y, const unsigned int frequencyX, const unsigned int frequencyY, const bool tileX, const bool tileY);
     float ImprovedNoise3(float x, float y, float z, const unsigned int frequencyX, const unsigned int frequencyY, const unsigned int frequencyZ, const bool tileX, const bool tileY, const bool tileZ);

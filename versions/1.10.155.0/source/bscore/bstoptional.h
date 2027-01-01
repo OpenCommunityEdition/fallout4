@@ -5,7 +5,11 @@
 #include <type_traits>
 
 #undef BS_FILE
+#ifdef BS_ALT_BSTOPTIONAL   // some objects found this header by another path
+#define BS_FILE "g:\\_F4\\Code\\GameSln\\BSCore/BSTOptional.h"
+#else
 #define BS_FILE "g:\\_f4\\code\\gamesln\\bscore\\BSTOptional.h"
+#endif
 
 enum SetValueCondition {
     SET_VALUE,
@@ -28,10 +32,11 @@ enum ClearValueCondition {
 
 template <class T>
 bool ConditionalClearValue(T &arTarget, ClearValueCondition aeCondition) {
-    if (aeCondition == CLEAR_VALUE_IF_HAS_VALUE && !arTarget.QHasValue())
-        return false;
-    arTarget.ClearValue();
-    return true;
+    if (aeCondition == CLEAR_VALUE || arTarget.QHasValue()) {
+        arTarget.ClearValue();
+        return true;
+    }
+    return false;
 }
 
 // A value that may not be there. Its type needs no default constructor.
@@ -105,7 +110,7 @@ public:
     bool IsEqualValue(const T &arValue) const { return QHasValue() && QValue() == arValue; }
 
     const T &QValue() const {
-        BSASSERT(320, QHasValue(), "QHasValue()");
+        BSASSERT(317, QHasValue(), "QHasValue()");
         return *static_cast<const T *>(QBuffer());
     }
 

@@ -250,8 +250,7 @@ public:
         bool bres = GetChunkDataArray(pkeysBuf, uicount);
         if (bres) {
             NextChunk();
-            BSASSERT(705, GetTESChunk() == aeValueChunkID, "GetTESChunk() == aeValueChunkID");
-            bres = GetChunkDataArray(pvaluesBuf, uicount);
+            bres = GetTESChunk() == aeValueChunkID && GetChunkDataArray(pvaluesBuf, uicount);
             if (bres) {
                 for (unsigned int i = 0; i < uicount; ++i)
                     arMap.SetAt(pkeysBuf[i], pvaluesBuf[i]);

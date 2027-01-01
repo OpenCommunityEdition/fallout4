@@ -141,6 +141,9 @@ public:
     ShadowSceneNode(unsigned int auiLightQueueAddSize, unsigned int auiLightQueueRemoveSize);
     virtual ~ShadowSceneNode();
     virtual void OnVisible(NiCullingProcess & arCuller);
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+#endif
     void PreOnVisible(BSCullingProcess & arCuller);
     void PostOnVisible(BSCullingProcess & arCuller);
     void AddLight(BSLight * apLight);
@@ -245,6 +248,18 @@ protected:
     unsigned int UpdateLightList(BSTArray<NiPointer<BSLight>, BSTArrayHeapAllocator> & arLightList, BSCullingProcess * apCullingProcess);
 public:
     static const NiRTTI ms_RTTI;
+#ifdef BETAVERSION
+    static const int SSN_DBGSTAT_OBJECTROOMLIGHTING;
+    static const int SSN_DBGSTAT_OBJECTPORTALLIGHTING;
+    static const int SSN_DBGSTAT_OBJECTFULLLIGHTING;
+    static const int SSN_DBGSTAT_OBJREFACTIVE;
+    static const int SSN_DBGSTAT_OBJRECACTIVE;
+    static const int SSN_DBGSTAT_OBJREFFULL;
+    static const int SSN_DBGSTAT_OBJRECFULL;
+    static const int SSN_DBGSTAT_MISSEDLIGHTUPDATE;
+    static const int SSN_DBGSTAT_COUNT;
+    static int DebugStats[8];
+#endif
     static const float HEMISPHERE_FOV_RAD;
     static const float OMNI_FOV_RAD;
     bool bFrustumAddedToVis;  // 0x140
@@ -280,11 +295,25 @@ protected:
     unsigned int uiPrevTransformIndex;  // 0x2f4
     float fWorldWetnessLevel;  // 0x2f8
     float fWorldRainLevel;  // 0x2fc
+#ifdef BETAVERSION
+    float fForceWetness;
+#endif
 public:
     NiPoint3 kLightingOffset;  // 0x300
 protected:
     NiPoint3 kEyePosition;  // 0x30c
     bool bAllowLightRemoveQueues;  // 0x318
     NiPointer<NiTexture> spWetnessEnvMap;  // 0x320
+#ifdef BETAVERSION
+    NiPointer<BSMultiBoundNode> spSelectedMultiBound;
+    BSTArray<NiPointer<BSLight>, BSTArrayHeapAllocator> lTestLights;
+    NiPointer<NiNode> spDebugNode;
+    int iEnableDebugGeometry;
+    NiPointer<NiCamera> spFrozenCamera;
+    const NiCamera *spRestoreCamera;
+    NiPointer<BSMultiStreamInstanceTriShape> spTestCloud;
+    unsigned int kTestCloudHandle;
+    bool bUnlitPreviewMode;
+#endif
     float fWindMagnitude;  // 0x328
 };

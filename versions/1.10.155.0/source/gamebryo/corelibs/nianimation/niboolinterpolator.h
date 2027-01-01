@@ -55,6 +55,9 @@ public:
     virtual void GuaranteeTimeRange(float fStartTime, float fEndTime);
     virtual NiInterpolator *GetSequenceInterpolator(float aStartTime, float aEndTime);
     virtual NiBoolInterpolator *IsNiBoolInterpolator() { return this; }
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+#endif
     static const NiRTTI ms_RTTI;
 protected:
     unsigned char m_bBoolValue;

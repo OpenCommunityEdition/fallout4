@@ -68,8 +68,10 @@ protected:
 public:
     template <class Functor>
     void VisitTargets(Functor &arFunc) {
-        for (unsigned int i = 0; i < uiNumTargets; ++i)
-            arFunc(pTargetsA[i]);
+        for (unsigned int i = 0; i < uiNumTargets; ++i) {
+            if (arFunc(pTargetsA[i]) != BSContainer::Continue)
+                i = uiNumTargets;
+        }
     }
 protected:
     BGSLocalizedString strDisplayText;

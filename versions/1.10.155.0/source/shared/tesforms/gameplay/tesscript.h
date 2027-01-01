@@ -84,6 +84,8 @@ public:
     SCRIPT_EFFECT_DATA *m_pScriptEffectData;
 };
 
+// This compiler ends without a message when a class has more than some 1,750 members, and Script has over 1,800. The files that define or
+// use the condition functions define SCRIPT_CONDITION_FUNCTIONS, and do not get the command functions then. The class itself stays the same.
 class Script : public TESForm {
 public:
     Script();
@@ -129,15 +131,20 @@ public:
     SCRIPT_REFERENCED_OBJECT *GetReferencedObject(unsigned int aiIndex, ScriptLocals *apScriptLocals);
     const BSSimpleList<SCRIPT_REFERENCED_OBJECT *> *GetReferencedObjectList() const;
     BSSimpleList<SCRIPT_REFERENCED_OBJECT *> *GetReferencedObjectList() { return &listRefObjects; }
+#ifndef SCRIPT_CONDITION_FUNCTIONS
     static bool ParseParameters(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, unsigned int &auiOffset, TESObjectREFR *apRefObject, TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, ...);
+#endif
     static bool GetValue(float &adValue, const char *apCompiledData, unsigned int &auiDataOffset, TESObjectREFR *apRefObject, TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, bool abEndian);
     static void PutNumericIDInFloat(const unsigned int &aiID, float &adVal);
     static void GetNumericIDFromFloat(unsigned int &aiID, const float &adVal);
+#ifndef SCRIPT_CONDITION_FUNCTIONS
     static bool UnimplementedFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject, TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue, unsigned int &auiOffset);
     static bool MessageBoxFunction(const SCRIPT_PARAMETER *, const char *, TESObjectREFR *, TESObjectREFR *, Script *, ScriptLocals *, float &, unsigned int &);
     static bool BuildMessageBoxStringFromParameters(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject, TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue, unsigned int &auiOffset, const char *apText, char *apBuffer, unsigned __int64 aBufferLength);
     static bool BuildMessageBoxButtonsFromParameters(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject, TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue, unsigned int &auiOffset, BSStringT<char, -1, DynamicMemoryManagementPol> *aButtons);
+#endif
     static void HandleMessageMenu(char acButtonPressed);
+#ifndef SCRIPT_CONDITION_FUNCTIONS
     static bool MessageFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject, TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue, unsigned int &auiOffset);
     static bool ShowHelpMessageFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject, TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue, unsigned int &auiOffset);
     static bool GetButtonPressedFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject, TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue, unsigned int &auiOffset);
@@ -392,11 +399,13 @@ public:
     static bool SetAngleFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject, TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue, unsigned int &auiOffset);
     static bool ModAngleFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject, TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue, unsigned int &auiOffset);
     static bool SetAtStartFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject, TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue, unsigned int &auiOffset);
+#endif
     static void SetPosBase(TESObjectREFR *apRefObject, char acAxis, float afValue);
     static void SetAngleBase(TESObjectREFR *apRefObject, char acAxis, float afValue);
     static void SetScaleBase(TESObjectREFR *apRefObject, float afValue);
     static void SetRigidBodyMassBase(TESObjectREFR *apRefObject, float afValue);
     static void DamageObjectBase(TESObjectREFR *apRef, float afValue);
+#ifndef SCRIPT_CONDITION_FUNCTIONS
     static bool GetCurrentTimeFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject, TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue, unsigned int &auiOffset);
     static bool GetSecondsPassedFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject, TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue, unsigned int &auiOffset);
     static bool PlayGroupFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject, TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue, unsigned int &auiOffset);
@@ -585,7 +594,9 @@ public:
     static bool ToggleHDRDebugFunction(const SCRIPT_PARAMETER *, const char *, TESObjectREFR *, TESObjectREFR *, Script *, ScriptLocals *, float &, unsigned int &);
     static bool ShowRefPositionFunction(const SCRIPT_PARAMETER *, const char *, TESObjectREFR *, TESObjectREFR *, Script *, ScriptLocals *, float &, unsigned int &);
     static bool ShowPivotFunction(const SCRIPT_PARAMETER *, const char *, TESObjectREFR *, TESObjectREFR *, Script *, ScriptLocals *, float &, unsigned int &);
+#endif
     static void CheckFlagFunction(unsigned int aiFlag, TESObjectREFR *apRefObject, TESForm *apActionForm, ScriptLocals *apScriptLocals, float &afReturnValue);
+#ifndef SCRIPT_CONDITION_FUNCTIONS
     static bool OnAddFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject, TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue, unsigned int &auiOffset);
     static bool OnEquipFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject, TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue, unsigned int &auiOffset);
     static bool OnUnequipFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject, TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue, unsigned int &auiOffset);
@@ -658,7 +669,9 @@ public:
     static bool GetOpenStateFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject, TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue, unsigned int &auiOffset);
     static bool MoveToFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject, TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue, unsigned int &auiOffset);
     static bool MoveToQuestTargetFunction(const SCRIPT_PARAMETER *, const char *, TESObjectREFR *, TESObjectREFR *, Script *, ScriptLocals *, float &, unsigned int &);
+#endif
     static void MoveToFunctionBase(TESObjectREFR *apMoveRef, TESObjectREFR *apTargetRef, float afX, float afY, float afZ);
+#ifndef SCRIPT_CONDITION_FUNCTIONS
     static bool GetIsCurrentPackageFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject, TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue, unsigned int &auiOffset);
     static bool AddFaceAnimNoteFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject, TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue, unsigned int &auiOffset);
     static bool WakeUpPCFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject, TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue, unsigned int &auiOffset);
@@ -1339,7 +1352,9 @@ public:
     static bool StoreInWorkshopFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject, TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue, unsigned int &auiOffset);
     static bool ExportInstanceNamingRulesFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject, TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue, unsigned int &auiOffset);
     static bool GetOrbisModInfoFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject, TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue, unsigned int &auiOffset);
+#endif
     static bool UnimplementedConditionFunction(TESObjectREFR *, void *, void *, float &);
+#ifdef SCRIPT_CONDITION_FUNCTIONS
     static bool IsInCritStageConditionFunction(ConditionCheckParams &arData, void *apParam1, void *apParam2, float &afReturnValue);
     static bool HasBeenEatenConditionFunction(ConditionCheckParams &arData, void *apParam1, void *apParam2, float &afReturnValue);
     static bool HasBeenReadConditionFunction(ConditionCheckParams &arData, void *apParam1, void *apParam2, float &afReturnValue);
@@ -1582,7 +1597,11 @@ public:
     static bool GetFactionRelationConditionFunction(ConditionCheckParams &arData, void *apParam1, void *apParam2, float &afReturnValue);
     static bool IsLastPlayedIdleConditionFunction(ConditionCheckParams &arData, void *apParam1, void *apParam2, float &afReturnValue);
     static bool HasPerkConditionFunction(ConditionCheckParams &arData, void *apParam1, void *apParam2, float &afReturnValue);
+#endif
+#ifndef SCRIPT_CONDITION_FUNCTIONS
     static bool SetConsoleOutputFileFunction(const SCRIPT_PARAMETER *, const char *, TESObjectREFR *, TESObjectREFR *, Script *, ScriptLocals *, float &, unsigned int &);
+#endif
+#ifdef SCRIPT_CONDITION_FUNCTIONS
     static bool GetPlayerTeammateConditionFunction(ConditionCheckParams &arData, void *apParam1, void *apParam2, float &afReturnValue);
     static bool GetPlayerTeammateCountConditionFunction(ConditionCheckParams &arData, void *apParam1, void *apParam2, float &afReturnValue);
     static bool GetActorCrimePlayerEnemyConditionFunction(ConditionCheckParams &arData, void *apParam1, void *apParam2, float &afReturnValue);
@@ -1824,6 +1843,8 @@ public:
     static bool GetReanimatingConditionFunction(ConditionCheckParams &arData, void *apParam1, void *apParam2, float &afReturnValue);
     static bool IsInRobotWorkbenchConditionFunction(ConditionCheckParams &arData, void *apParam1, void *apParam2, float &afReturnValue);
     static bool DeprecatedConditionFunction(ConditionCheckParams &arData, void *apParam1, void *apParam2, float &afReturnValue);
+#endif
+#ifndef SCRIPT_CONDITION_FUNCTIONS
     static bool ForceFileCacheFunction(const SCRIPT_PARAMETER *, const char *, TESObjectREFR *, TESObjectREFR *, Script *, ScriptLocals *, float &, unsigned int &);
     static bool DumpNiUpdatesFunction(const SCRIPT_PARAMETER *, const char *, TESObjectREFR *, TESObjectREFR *, Script *, ScriptLocals *, float &, unsigned int &);
     static bool SinFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject, TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue, unsigned int &auiOffset);
@@ -1967,6 +1988,7 @@ public:
     static bool SetESRAMSetup(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject, TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue, unsigned int &auiOffset);
     static bool ToggleESRAM(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject, TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue, unsigned int &auiOffset);
     static bool CallStackTraceDepth(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject, TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue, unsigned int &auiOffset);
+#endif
     static void MatlockCapture(TESObjectREFR *, bool);
     static void AddPendingDisabledReference(TESObjectREFR *);
     static bool AddPendingEnabledReference(TESObjectREFR *apRef);

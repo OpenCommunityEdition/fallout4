@@ -18,6 +18,9 @@ public:
     virtual unsigned int GetRenderableTris(unsigned int auiLODMode);
     bool GetRenderable(unsigned int auiLODMode, unsigned int auiFadeLOD, unsigned int auiMaterial, bool abMeshLODFade);
     virtual void OnVisible(NiCullingProcess & kCuller);
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+#endif
     unsigned int GetPrimitiveCount(unsigned int) const;
     unsigned int GetStartIndex(unsigned int aLodLevel, unsigned int auiMaterial) const;
     unsigned int GetNumPrimitivesAtLodMode(unsigned int auiLODMode, unsigned int auiMaterial) const;

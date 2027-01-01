@@ -13,6 +13,9 @@ public:
     void CopyMembers(BSClearZNode * pDest, NiCloningProcess & arCloneData);
     BSClearZNode();
     virtual ~BSClearZNode();
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+#endif
     void SetFarClip(bool, float);
     void SetNearClip(bool, float);
     static const NiRTTI ms_RTTI;

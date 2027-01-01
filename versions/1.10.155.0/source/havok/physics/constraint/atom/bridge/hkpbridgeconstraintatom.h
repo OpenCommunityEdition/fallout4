@@ -24,7 +24,7 @@ struct hkpBridgeConstraintAtom : public hkpConstraintAtom {
     unsigned char m_padding[4];
 };
 
-struct hkpBridgeAtoms {
+struct __declspec(align(16)) hkpBridgeAtoms {
     static const hkClass &staticClass();
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkpBridgeAtoms);
     hkpBridgeAtoms(hkFinishLoadedObjectFlag);

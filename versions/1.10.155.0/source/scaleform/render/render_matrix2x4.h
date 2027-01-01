@@ -105,8 +105,10 @@ public:
         return *this;
     }
     Matrix2x4<T> &PrependTranslation(T dx, T dy) {
-        Tx() += Sx() * dx + Shx() * dy;
-        Ty() += Shy() * dx + Sy() * dy;
+        T tx = Sx() * dx + Shx() * dy;
+        T ty = Shy() * dx + Sy() * dy;
+        Tx() += tx;
+        Ty() += ty;
         return *this;
     }
 
@@ -154,8 +156,9 @@ public:
 
     void Transform(T *x, T *y) const {
         T tx = *x;
-        *x = tx * M[0][0] + *y * M[0][1] + M[0][3];
-        *y = tx * M[1][0] + *y * M[1][1] + M[1][3];
+        T ty = *y;
+        *x = tx * M[0][0] + ty * M[0][1] + M[0][3];
+        *y = tx * M[1][0] + ty * M[1][1] + M[1][3];
     }
     void Transform(Point<T> *presult, const Point<T> &p) const {
         presult->x = M[0][0] * p.x + M[0][1] * p.y + M[0][3];
@@ -168,8 +171,9 @@ public:
     // Without the translation.
     void Transform2x2(T *x, T *y) const {
         T tx = *x;
-        *x = tx * M[0][0] + *y * M[0][1];
-        *y = tx * M[1][0] + *y * M[1][1];
+        T ty = *y;
+        *x = tx * M[0][0] + ty * M[0][1];
+        *y = tx * M[1][0] + ty * M[1][1];
     }
     void TransformVector(Point<T> *presult, const Point<T> &v) const {
         presult->x = M[0][0] * v.x + M[0][1] * v.y;

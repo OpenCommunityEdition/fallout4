@@ -174,7 +174,7 @@ private:
 
 public:
     Streamer();
-    ~Streamer() { BSASSERT(449, TableActive == 0, " Streamer shutting down with active entries"); }
+    ~Streamer() { BSASSERT(449, pRoot == 0, " Streamer shutting down with active entries"); }
 
     bool Request(EntryType *apEntry, unsigned int aPriority, const ArgsType &arArgs);
     // Gives the requests with a priority after aNew, up to aOld, the priority aNew.

@@ -47,7 +47,7 @@ public:
     virtual bool isCollisionEnabled(hknpCollisionQueryType::Enum, hknpBodyId, hknpBodyId) const;
     virtual bool isCollisionEnabled(hknpCollisionQueryType::Enum, unsigned char) const;
     static const hkInternalClassMember Members[];
-    int m_nextFreeSystemGroup;
+    __declspec(align(16)) int m_nextFreeSystemGroup;
     unsigned int m_collisionLookupTable[32];
 };
 

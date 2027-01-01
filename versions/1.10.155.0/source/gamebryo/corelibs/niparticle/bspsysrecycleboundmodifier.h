@@ -31,6 +31,9 @@ public:
     void SetBoundOffset(const NiPoint3 &);
     void SetBoundExtents(const NiPoint3 &);
     virtual void ProcessClone(NiCloningProcess &arCloning);
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+#endif
     static const NiRTTI ms_RTTI;
     static const BSFixedString ModifierTagS;
 private:

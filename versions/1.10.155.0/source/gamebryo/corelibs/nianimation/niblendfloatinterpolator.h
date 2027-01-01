@@ -38,6 +38,11 @@ public:
     float GetFloat() { return m_fFloatValue; }
 protected:
     virtual bool InterpolatorIsCorrectType(NiInterpolator *pkInterpolator) const;
+#ifdef BETAVERSION
+public:
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+protected:
+#endif
     bool StoreSingleValue(float fTime, NiObjectNET *pkInterpTarget, float &fValue);
     bool BlendValues(float fTime, NiObjectNET *pkInterpTarget, float &fValue);
 public:

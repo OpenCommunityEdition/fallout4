@@ -24,6 +24,13 @@ public:
     static void DestroyDefault();
 private:
     virtual bool DoIsCopy(const BSShaderMaterial * apMaterial) const;
+#ifdef BETAVERSION
+public:
+    virtual void Print() const;
+    virtual unsigned __int64 Compare(const BSShaderMaterial &) const;
+    virtual bool DiffToString(const BSShaderMaterial &, unsigned __int64, char *, unsigned int) const;
+private:
+#endif
 public:
     static BSEffectShaderMaterial * pEffectDefault;
     NiColorA kFalloffData;  // 0x38

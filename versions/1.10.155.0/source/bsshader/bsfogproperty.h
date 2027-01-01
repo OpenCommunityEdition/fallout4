@@ -15,6 +15,9 @@ public:
     void CopyMembers(BSFogProperty * pDest, NiCloningProcess & arCloneData);
     BSFogProperty();
     virtual ~BSFogProperty();
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+#endif
     void SetDepth(float afDepth);
     void SetDistance(float afStart, float afEnd) {
         fStartDistance = afStart;

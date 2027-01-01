@@ -79,7 +79,10 @@ __forceinline void hkSimdDouble64::setInterpolate(const hkSimdDouble64 &a, const
 }
 
 __forceinline void hkSimdDouble64::setClamped(const hkSimdDouble64 &a, const hkSimdDouble64 &minVal, const hkSimdDouble64 &maxVal) {
-    m_real = _mm_min_pd(_mm_max_pd(a.m_real, minVal.m_real), maxVal.m_real);
+    const hkVector4dComparison maxValGtA = maxVal.greater(a);
+    hkSimdDouble64 clamped;
+    clamped.setSelect(maxValGtA, a, maxVal);
+    setMax(minVal, clamped);
 }
 
 __forceinline void hkSimdDouble64::setClampedZeroOne(const hkSimdDouble64 &a) {

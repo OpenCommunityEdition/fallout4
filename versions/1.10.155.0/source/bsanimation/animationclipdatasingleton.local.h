@@ -55,6 +55,9 @@ private:
     LoadedGraphData & operator=(const LoadedGraphData &);
 public:
     BSTHashMap<BSFixedString, const ClipGeneratorData *, BSTDefaultScatterTable> mClipGenerators;  // 0x0
+#ifdef BETAVERSION
+    _FILETIME ModifyTime;
+#endif
 };
 
 struct SubgraphClipData {
@@ -70,6 +73,9 @@ public:
     BSTArray<BSTSmartPointer<BoundAnimationData, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator> spBoundAnimHolderA;  // 0x38
     bool bPermanent;  // 0x50
     bool bBindingsAddedToSingleton;  // 0x51
+#ifdef BETAVERSION
+    _FILETIME ModifyTime;
+#endif
 };
 
 class SubgraphAndOffsetDBData : public BSAnimationDBData {

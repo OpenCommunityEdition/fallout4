@@ -5,7 +5,11 @@
 #include <new>
 
 #undef BS_FILE
+#ifdef BS_ALT_BSTSINGLETON   // some objects found this header by another path
+#define BS_FILE "g:\\_f4\\code\\gamesln\\bscore\\BSTSingleton.h"
+#else
 #define BS_FILE "g:\\_F4\\Code\\GameSln\\BSCore/BSTSingleton.h"
+#endif
 
 // Singletons whose lifetime is managed explicitly, with InitSDM and KillSDM. ("SDM": startup and shutdown manager.)
 //
@@ -80,7 +84,11 @@ struct BSTSingletonSDM : public BSTSingletonSDMBase<BSTSDMTraits<T, Factory<T> >
     typedef T InstanceType;
 
 protected:
+#ifdef BETAVERSION
+    BSTSingletonSDM() { spDebuggingInstance = (T *)this; }
+#else
     BSTSingletonSDM() {}
+#endif
 
 private:
     BSTSingletonSDM(const BSTSingletonSDM<T, Factory> &);
@@ -98,7 +106,17 @@ public:
 
     static void KillSDM() { BaseType::KillSDM(); }
     static InstanceType &QInstance() { return BaseType::QInstance(); }
+
+#ifdef BETAVERSION
+private:
+    static T *spDebuggingInstance;
+#endif
 };
+
+#ifdef BETAVERSION
+template <class T, template <class> class Factory>
+T *BSTSingletonSDM<T, Factory>::spDebuggingInstance = nullptr;
+#endif
 
 // The place of a BSTSingletonSDM: a static buffer.
 template <class T>

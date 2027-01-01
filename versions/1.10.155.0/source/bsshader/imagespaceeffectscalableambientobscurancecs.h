@@ -61,6 +61,9 @@ public:
     void ToggleSAO();
     virtual void UpdateComputeShaderParam(unsigned int aEffect);
     virtual void Render(BSTriShape * apGeometry, ImageSpaceEffectParam * apParam);
+#ifdef BETAVERSION
+    virtual const char *GetEffectName();
+#endif
     void ActivateEditorMode();
     void ActivateDownsample2X();
     void ActivateFullResolution();
@@ -74,6 +77,9 @@ public:
     static bool IsDownscaled;
     static bool IsEnableMovementBased;
     static bool RawAOCS;
+#ifdef BETAVERSION
+    static bool ForcePixelShaderForRawAOPass;
+#endif
 private:
     static bool UseAsync;
 public:

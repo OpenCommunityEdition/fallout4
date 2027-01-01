@@ -70,6 +70,11 @@ protected:
     virtual unsigned int GetMaterialType() const { return 3; }
 private:
     virtual void DoClearRenderPasses();
+#ifdef BETAVERSION
+public:
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+private:
+#endif
 public:
     static const NiRTTI ms_RTTI;
     static bool bEnabled;

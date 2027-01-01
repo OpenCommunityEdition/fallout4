@@ -20,5 +20,8 @@ public:
     virtual void Setup(ImageSpaceManager *, ImageSpaceEffectParam *);
     virtual bool UpdateParams(ImageSpaceEffectParam *);
     virtual void ReturnTextures();
+#ifdef BETAVERSION
+    virtual const char *GetEffectName();
+#endif
     static float FullScreenColorA[4];
 };

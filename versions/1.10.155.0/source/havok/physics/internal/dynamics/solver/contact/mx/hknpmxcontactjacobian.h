@@ -43,7 +43,7 @@ struct hknpContactFrictionJacobian {
     float m_maxFrictionImpulse[1];
     hkHalf m_deltaFictionRhs[3];
     hkHalf m_padding;
-    hkHalf m_friction01Lin0[8];
+    __declspec(align(16)) hkHalf m_friction01Lin0[8];
     hkHalf m_friction0Ang01[8];
     hkHalf m_friction1Ang01[8];
     hkHalf m_frictionAngularAng01[8];

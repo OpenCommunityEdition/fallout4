@@ -4,6 +4,7 @@
 #include "bscore/bsthashmap.h"
 #include "bscore/bstset.h"
 #include "bssystem/bsfixedstring.h"
+#include "game/interface/pipboyprimitivethrottledvalue.h"
 #include "game/interface/pipboyprimitivevalue.h"
 
 class BSBinarySerializer;
@@ -23,6 +24,10 @@ public:
     template <class T> const PipboyPrimitiveValue<T> *GetPrimitiveMember(const BSFixedString &arName) const;
     template <class T> T &CreateMember(const BSFixedString &arName);
     template <class T> PipboyPrimitiveValue<T> &CreateMember(const BSFixedString &arName, const T &aValue);
+
+    template <class T>
+    PipboyPrimitiveValue<T> &CreateMember(const BSFixedString &arName, const T &aValue, PipboyThrottleManager &arManager,
+                                          const PipboyThrottleSettings<T> &arSettings);
 
     void RemoveMember(const BSFixedString &arName);
     void Clear();
@@ -78,6 +83,14 @@ T &PipboyObject::CreateMember(const BSFixedString &arName) {
 template <class T>
 PipboyPrimitiveValue<T> &PipboyObject::CreateMember(const BSFixedString &arName, const T &aValue) {
     PipboyPrimitiveValue<T> *pMember = new PipboyPrimitiveValue<T>(aValue, this);
+    AddMember(arName, pMember);
+    return *pMember;
+}
+
+template <class T>
+PipboyPrimitiveValue<T> &PipboyObject::CreateMember(const BSFixedString &arName, const T &aValue, PipboyThrottleManager &arManager,
+                                                    const PipboyThrottleSettings<T> &arSettings) {
+    PipboyPrimitiveValue<T> *pMember = new PipboyPrimitiveThrottledValue<T>(arManager, aValue, this, arSettings);
     AddMember(arName, pMember);
     return *pMember;
 }

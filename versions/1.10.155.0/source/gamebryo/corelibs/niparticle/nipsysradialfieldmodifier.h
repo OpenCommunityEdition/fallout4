@@ -30,6 +30,9 @@ public:
     float GetRadialType() const;
     void SetRadialType(float fRadialType);
     virtual void ProcessClone(NiCloningProcess &kCloning);
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+#endif
 protected:
     void UpdateNoAttenuationNoDirNoDist(float fTime, NiPSysData *pkData, NiPoint3 *apVerts);
 public:

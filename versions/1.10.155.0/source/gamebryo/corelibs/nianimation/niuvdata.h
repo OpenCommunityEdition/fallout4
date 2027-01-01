@@ -17,6 +17,9 @@ public:
     static NiObject *CreateObject();
     NiUVData();
     virtual ~NiUVData();
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+#endif
     unsigned int GetNumUOffsetKeys() const;
     NiFloatKey *GetUOffsetAnim(unsigned int &, NiAnimationKey::KeyType &, unsigned char &) const;
     unsigned int GetNumVOffsetKeys() const;

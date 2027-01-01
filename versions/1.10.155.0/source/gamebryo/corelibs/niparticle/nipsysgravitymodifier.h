@@ -46,6 +46,9 @@ public:
     float GetTurbulenceScale();
     void SetTurbulenceScale(float);
     virtual void ProcessClone(NiCloningProcess &kCloning);
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+#endif
     bool GetWorldAligned() { return m_bWorldAligned; }
     void SetWorldAligned(bool);
     static const NiRTTI ms_RTTI;

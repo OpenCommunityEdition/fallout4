@@ -40,7 +40,7 @@ public:
     hkArray<hknpMaterialId, hkContainerHeapAllocator> &getPaletteMaterialsStorage();
     void onMaterialRemovedSignal(hknpMaterialId);
 protected:
-    hkArray<hknpMaterialId, hkContainerHeapAllocator> m_paletteMaterials;
+    __declspec(align(16)) hkArray<hknpMaterialId, hkContainerHeapAllocator> m_paletteMaterials;
     hkRefPtr<hknpMaterialLibrary> m_materialLibrary;
     hkMap<const hknpMaterialPalette *, PaletteInfo, hkMapOperations<const hknpMaterialPalette *>, hkContainerHeapAllocator> m_paletteMap;
     hkPointerMap<const hknpCompositeShape *, const hknpMaterialPalette *, hkContainerHeapAllocator> m_shapeMap;

@@ -43,6 +43,9 @@ public:
     virtual bool UpdateParams(ImageSpaceEffectParam *);
     virtual bool IsActive() const;
     virtual void Render(BSTriShape * apGeometry, ImageSpaceEffectParam * apParam);
+#ifdef BETAVERSION
+    virtual const char *GetEffectName();
+#endif
     void ActivateEditorMode();
     static float fRadius;
     static float fIntensity;

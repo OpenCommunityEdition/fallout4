@@ -1,5 +1,6 @@
 #pragma once
 #include <intrin.h>
+#include "bscore/bsassert.h"
 #include "bscore/bscoremath.h"
 #include "bscore/bscriticalsection.h"
 #include "bscore/bseventflags.h"
@@ -10,6 +11,9 @@
 #include "bscore/bstlocklessqueue.h"
 #include "bsmain/iomanagerdef.h"
 #include "bssystem/bstsmartpointer.h"
+
+#undef BS_FILE
+#define BS_FILE "g:\\_f4\\code\\gamesln\\bsmain\\IOManager.h"
 
 class IOManagerAutoPause;
 class IOManagerThread;
@@ -276,11 +280,23 @@ public:
     bool SwitchState(BS_TASK_STATE aCurrentState, BS_TASK_STATE aNewState) {
         return _InterlockedCompareExchange(reinterpret_cast<volatile long *>(&eState), aNewState, aCurrentState) == aCurrentState;
     }
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<volatile long *>(&iRefCount)); }
-    void DecRefCount() {
-        if (_InterlockedDecrement(reinterpret_cast<volatile long *>(&iRefCount)) == 0)
-            delete this;
+
+    void IncRefCount() {
+        _InterlockedIncrement(reinterpret_cast<volatile long *>(&iRefCount));
+        BSASSERT(480, iRefCount >= 0, "iRefCount >= 0");
+        BSASSERT(481, iRefCount < MAX_REF_COUNT, "iRefCount < MAX_REF_COUNT");
     }
+
+    void DecRefCount() {
+        int ires1 = _InterlockedDecrement(reinterpret_cast<volatile long *>(&iRefCount));
+        BSASSERT(490, ires1 >= 0, "ires1 >= 0");
+        BSASSERT(491, ires1 < MAX_REF_COUNT, "ires1 < MAX_REF_COUNT");
+        if (ires1 == 0) {
+            BSASSERT(494, iRefCount == 0, "iRefCount == 0");
+            delete this;
+        }
+    }
+
     unsigned int GetRefCount() const { return iRefCount; }
     static unsigned int GetTotalIOTaskCount();
     unsigned char GetPriority() const { return GetPriorityFromKey(iKey); }
@@ -308,7 +324,7 @@ public:
     bool QPausable() const { return bPausable; }
 private:
     IOTask &operator=(const IOTask &);
-    static const int MAX_REF_COUNT;
+    static const int MAX_REF_COUNT = 100000;
     static volatile int iTotalIOTaskCount;
 protected:
     static volatile int iStaticCounter;

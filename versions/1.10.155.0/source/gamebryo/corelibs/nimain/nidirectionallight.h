@@ -27,6 +27,11 @@ public:
     void SetEffectColor(const NiColor &aColor);
 protected:
     virtual void UpdateWorldData(NiUpdateData *apData);
+#ifdef BETAVERSION
+public:
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+protected:
+#endif
 public:
     static const NiRTTI ms_RTTI;
 protected:

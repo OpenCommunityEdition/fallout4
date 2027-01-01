@@ -41,12 +41,20 @@ private:
     BSLight ** ppSceneLights;  // 0x30
     BSRenderPass * pNext;  // 0x38
     BSRenderPass * pPassGroupNext;  // 0x40
+#ifdef BETAVERSION
+public:
+    void *pLastBatchRenderer;
+private:
+#endif
 public:
     unsigned int uiPassEnum;  // 0x48
     unsigned char eAccumulationHint;  // 0x4c
     unsigned char ucExtraParam;  // 0x4d
     unsigned char ucLODMode;  // 0x4e
     bool bFirstPerson;  // 0x4f
+#ifdef BETAVERSION
+    bool bWaitingToRender;
+#endif
 private:
     unsigned char ucNumLights;  // 0x50
 };

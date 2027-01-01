@@ -26,6 +26,9 @@ public:
     NiColorExtraData(const NiColor kColorA);
     NiColorExtraData(const NiColorA kColorA);
     virtual ~NiColorExtraData();
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+#endif
     void SetValue(const NiColor kColorA);
     void SetValue(const NiColorA kColorA);
     const NiColorA GetValue() const;

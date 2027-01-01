@@ -16,7 +16,7 @@ struct hkpConstraintRuntime;
 
 class hkpLimitedHingeConstraintData : public hkpConstraintData {
 public:
-    struct Runtime {
+    struct __declspec(align(16)) Runtime {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Runtime);
         float getCurrentPos() const;
         hkpSolverResults m_solverResults[10];

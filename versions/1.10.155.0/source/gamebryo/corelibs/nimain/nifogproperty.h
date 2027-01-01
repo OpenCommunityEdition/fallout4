@@ -53,6 +53,9 @@ public:
     float GetDepth() const;
     bool IsEqualFast(const NiFogProperty &) const;
     virtual int Type() const { return 4; }
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+#endif
     static int GetType();
     static NiFogProperty *GetDefault();
     static void _SDMInit();

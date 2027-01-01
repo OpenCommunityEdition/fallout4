@@ -25,6 +25,9 @@ public:
     NiVectorExtraData(const NiPoint3 pfVector4);
     NiVectorExtraData(const float *pfVector4);
     virtual ~NiVectorExtraData();
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+#endif
     void SetValue(const NiPoint3 pfVector4);
     void SetValue(const float *pfVector4);
     const float *GetValue() const;

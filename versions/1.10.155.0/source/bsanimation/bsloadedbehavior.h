@@ -12,4 +12,7 @@ struct LoadedBehavior {
     LoadedBehavior();
     bool operator==(const LoadedBehavior & arLoadedBehavior) const { return spLoadedBehavior == arLoadedBehavior.spLoadedBehavior; }
     BSTSmartPointer<hkbBehaviorGraph, BSTSmartPointerHavokRefCount> spLoadedBehavior;  // 0x0
+#ifdef BETAVERSION
+    bool bLoadedAsLooseFile;
+#endif
 };

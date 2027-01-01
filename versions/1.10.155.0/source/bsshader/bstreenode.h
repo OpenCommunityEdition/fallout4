@@ -34,10 +34,16 @@ public:
     virtual BSTreeNode * IsTreeNode() { return this; }
     BSMultiBoundNode * GetMultiBoundNode();
     virtual void ProcessClone(NiCloningProcess & arCloneData);
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+#endif
 private:
     void FindBones(NiAVObject * apAVObj);
 public:
     static const NiRTTI ms_RTTI;
+#ifdef BETAVERSION
+    static bool bTreesEnabled;
+#endif
     static SettingT<INIPrefSettingCollection> fTreesMidLODSwitchDist;
     static SettingT<INIPrefSettingCollection> fLeafAnimDampenDistStart;
     static SettingT<INIPrefSettingCollection> fLeafAnimDampenDistEnd;

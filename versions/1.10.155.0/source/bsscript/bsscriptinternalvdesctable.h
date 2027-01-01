@@ -36,7 +36,7 @@ public:
     unsigned int QEntryCount() const { return usTotalEntries; }
 
     BSTTuple<BSFixedString, TypeInfo> &operator[](unsigned int auiIndex) {
-        BSASSERT(69, auiIndex < usTotalEntries, "Invalid index");
+        BSASSERT(69, auiIndex < usTotalEntries, "Bad index");
         return pEntries[auiIndex];
     }
 

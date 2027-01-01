@@ -95,8 +95,8 @@ protected:
 
 class ChildSelectorBase {
 public:
-    void SaveGame(BGSSaveFormBuffer *) const;
-    void LoadGame(BGSLoadFormBuffer *);
+    void SaveGame(BGSSaveFormBuffer *) const {}
+    void LoadGame(BGSLoadFormBuffer *) {}
     static bool Validate(const CombatBehaviorTreeNode *);
     static bool ValidateChildren(const CombatBehaviorTreeNode *apNode, const BSFixedString &arChildType);
 };
@@ -295,7 +295,7 @@ class CombatBehaviorWaitForEvent : public CombatBehaviorWaitForEventBase<CombatB
 public:
     typedef CombatBehaviorWaitForEventBase<CombatBehaviorWaitForEvent<T>, T> Base;
 
-    CombatBehaviorWaitForEvent(CombatFlagsT<int> aFlags) : Base(aFlags) {}
+    CombatBehaviorWaitForEvent(CombatFlagsT<int> aFlags = SUCCESS | FAILURE) : Base(aFlags) {}
 };
 
 class CombatBehaviorWaitForCondition : public CombatBehaviorAction {

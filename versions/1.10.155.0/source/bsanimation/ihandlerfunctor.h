@@ -10,9 +10,10 @@ public:
 
     bool operator()(T &arObject, const U &arEvent) { return executeHandler(arObject, arEvent); }
 
+protected:
+    virtual bool executeHandler(T &arObject, const U &arEvent) = 0;
+
 private:
     IHandlerFunctor(const IHandlerFunctor<T, U> &);
     IHandlerFunctor<T, U> &operator=(IHandlerFunctor<T, U> &);
-
-    virtual bool executeHandler(T &arObject, const U &arEvent) = 0;
 };

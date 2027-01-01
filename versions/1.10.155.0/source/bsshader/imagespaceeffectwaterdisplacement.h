@@ -37,6 +37,9 @@ public:
     virtual void Render(BSTriShape *, ImageSpaceEffectParam *);
     virtual void Shutdown() {}
     virtual bool IsActive() const { return true; }
+#ifdef BETAVERSION
+    virtual const char *GetEffectName();
+#endif
     static float fBlendAmount;
     static float fDamp;
     static bool bWadingWater;

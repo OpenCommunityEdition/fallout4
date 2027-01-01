@@ -43,6 +43,9 @@ public:
     const NiPoint3 &GetYAxis() const;
     void SetYAxis(const NiPoint3 &);
     virtual void ProcessClone(NiCloningProcess &kCloning);
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+#endif
     static const NiRTTI ms_RTTI;
 protected:
     NiAVObject *m_pkColliderObj;

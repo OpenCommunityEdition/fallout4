@@ -45,11 +45,26 @@ public:
     virtual void getInstanceAabb(hkHandle<short, 32767, hknpShapeInstanceIdDiscriminant>, hkAabb &) const = 0;
     HK_DECLARE_CLASS_ALLOCATOR(hknpCompoundShape);
     static const hkClass &staticClass();
-    int getCapacity() const;
-    void getAllInstanceIds(hkArray<hkHandle<short, 32767, hknpShapeInstanceIdDiscriminant>, hkContainerHeapAllocator> &instanceIdsOut) const;
-    hkFreeListArray<hknpShapeInstance, hkHandle<short, 32767, hknpShapeInstanceIdDiscriminant>, 8, hknpShapeInstance>::Iterator getShapeInstanceIterator() const;
-    hkHandle<short, 32767, hknpShapeInstanceIdDiscriminant> getInstanceIdFromShapeKey(unsigned int) const;
-    unsigned int getShapeKeyFromInstanceId(hkHandle<short, 32767, hknpShapeInstanceIdDiscriminant> id) const;
+    int getCapacity() const { return m_instances.getCapacity(); }
+    void getAllInstanceIds(hkArray<hkHandle<short, 32767, hknpShapeInstanceIdDiscriminant>, hkContainerHeapAllocator> &instanceIdsOut) const {
+        const int capacity = m_instances.getCapacity();
+        instanceIdsOut.reserve(capacity);
+        for (int i = 0; i < capacity; i++) {
+            const hkHandle<short, 32767, hknpShapeInstanceIdDiscriminant> id(i);
+            if (m_instances.isAllocated(id)) {
+                instanceIdsOut.pushBackUnchecked(id);
+            }
+        }
+    }
+    hkFreeListArray<hknpShapeInstance, hkHandle<short, 32767, hknpShapeInstanceIdDiscriminant>, 8, hknpShapeInstance>::Iterator getShapeInstanceIterator() const {
+        return hkFreeListArray<hknpShapeInstance, hkHandle<short, 32767, hknpShapeInstanceIdDiscriminant>, 8, hknpShapeInstance>::Iterator(m_instances);
+    }
+    hkHandle<short, 32767, hknpShapeInstanceIdDiscriminant> getInstanceIdFromShapeKey(unsigned int shapeKey) const {
+        return hkHandle<short, 32767, hknpShapeInstanceIdDiscriminant>(shapeKey >> (32 - getNumShapeKeyBits()));
+    }
+    unsigned int getShapeKeyFromInstanceId(hkHandle<short, 32767, hknpShapeInstanceIdDiscriminant> id) const {
+        return ((id.value() + 1) << (32 - getNumShapeKeyBits())) - 1;
+    }
     const hknpShapeInstance &getInstance(hkHandle<short, 32767, hknpShapeInstanceIdDiscriminant> instanceId) const {
         return m_instances[instanceId];
     }
@@ -68,7 +83,13 @@ public:
 protected:
     hknpCompoundShape(hkFinishLoadedObjectFlag);
     hknpCompoundShape(const hknpCompoundShapeCinfo &);
-    static unsigned char calcNumShapeKeyBits(int);
+    static unsigned char calcNumShapeKeyBits(int capacity) {
+        unsigned char numBits = 0;
+        for (; capacity; capacity >>= 1) {
+            numBits++;
+        }
+        return hkMath::max2<unsigned char>(numBits, 1);
+    }
     virtual int selectLevelOfDetail(const hknpSolverInfo &, const hknpCdBody &, int) const;
     virtual ~hknpCompoundShape();
 public:

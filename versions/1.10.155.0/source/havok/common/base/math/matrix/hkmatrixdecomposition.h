@@ -27,8 +27,10 @@ struct hkMatrixDecompositionImpl {
     };
     typedef hkMatrixDecompositionImpl<T> ThisType;
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkMatrixDecompositionImpl);
-    static void decomposeMatrix(const hkMatrix3f &, hkMatrixDecompositionImpl<float>::Decomposition &);
-    static void decomposeMatrix(const hkMatrix4f &, hkMatrixDecompositionImpl<float>::Decomposition &);
-    static void decompose4x4ColTransform(const T *, hkMatrixDecompositionImpl<float>::Decomposition &);
+    static void decomposeMatrix(const hkMatrix3f &, Decomposition &);
+    static void decomposeMatrix(const hkMatrix4f &, Decomposition &);
+    static void decompose4x4ColTransform(const T *, Decomposition &);
     static hkSimdFloat32 polarDecompose(const hkMatrix3f &, hkMatrix3f &, int);
 };
+
+#include "havok/common/base/math/matrix/hkmatrixdecomposition.inl"

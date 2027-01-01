@@ -40,6 +40,11 @@ protected:
     NiBSplineInterpolator(NiBSplineData *pkData, NiBSplineBasisData *pkBasisData);
 private:
     virtual void GetActiveTimeRangeImpl(float &arBegin, float &arEnd) const;
+#ifdef BETAVERSION
+public:
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+private:
+#endif
 public:
     static const NiRTTI ms_RTTI;
 protected:

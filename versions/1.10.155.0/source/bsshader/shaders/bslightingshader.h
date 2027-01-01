@@ -82,6 +82,14 @@ protected:
     static unsigned int GetTechniqueCount();
 private:
     virtual unsigned int GetBonesVertexConstant() const;
+#ifdef BETAVERSION
+public:
+    virtual void CreateVertexShader(unsigned int);
+    virtual void CreateHullShader(unsigned int);
+    virtual void CreateDomainShader(unsigned int);
+    virtual void CreatePixelShader(unsigned int);
+private:
+#endif
 public:
     static BSLightingShader * pInstance;
 protected:

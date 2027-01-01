@@ -24,6 +24,9 @@ public:
     virtual bool QAttached() const = 0;
     virtual bool QLoaded() const = 0;
     virtual bool IsInSameSpace(const BSTSmartPointer<BSPathingCell, BSTSmartPointerIntrusiveRefCount> &) const = 0;
+#ifdef BETAVERSION
+    virtual void PrintCellName(char *, unsigned int) const = 0;
+#endif
 protected:
     BSPathingCell() {}
 };

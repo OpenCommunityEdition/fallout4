@@ -52,6 +52,9 @@ public:
     virtual BSDynamicTriShape *CreateDynamicTriShape(unsigned int, unsigned int, unsigned short *, unsigned int, NiPoint3 *, NiPoint2 *, NiColorA *, NiPoint3 *, NiPoint3 *, NiPoint3 *, NiColorA *, NiColorA *, unsigned char *, NiColorA *, NiColorA *, float *) = 0;
     virtual void IncRefDynamicTriShape(void *) = 0;
     virtual void DecRefDynamicTriShape(void *) = 0;
+#ifdef BETAVERSION
+    virtual void ConvertNiGeometry(NiAVObject *, bool) = 0;
+#endif
     virtual void ConvertBSTriShapeToBSDynamicTriShape(NiNode *, NiDefaultAVObjectPalette *) = 0;
     virtual void ApplyMaterials(NiAVObject *) = 0;
     virtual void SetTriShapeStreamDynamicFlags(unsigned int) = 0;

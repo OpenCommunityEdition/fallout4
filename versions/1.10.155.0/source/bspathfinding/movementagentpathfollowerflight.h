@@ -1,4 +1,5 @@
 #pragma once
+#include "bspathfinding/imovementdebugrenderinginterface.h"
 #include "bscore/bsreadwritelock.h"
 #include "bsmain/bsbeziercurve.h"
 #include "bspathfinding/bspathingfacetarget.h"
@@ -29,7 +30,11 @@ struct MovementPlannerUpdateDataLargeDelta;
 struct MovementPlannerUpdateDataSmallDelta;
 template <class T> struct BSTSmartPointerIntrusiveRefCount;
 
-class MovementAgentPathFollowerFlight : public MovementAgent, public IMovementSetState, public IMovementQueryState, public IMovementPlannerAgent, public IMovementPathManagerAgent, public IMovementHandlerAgent, public IMovementQueryPathFollowing, public IMovementQueryFlight {
+class MovementAgentPathFollowerFlight : public MovementAgent, public IMovementSetState, public IMovementQueryState, public IMovementPlannerAgent, public IMovementPathManagerAgent, public IMovementHandlerAgent, public IMovementQueryPathFollowing
+#ifdef BETAVERSION
+    , public IMovementDebugRenderingInterface
+#endif
+    , public IMovementQueryFlight {
 public:
     enum PATH_FOLLOWER_STATE {
         PATH_FOLLOWER_STATE_IDLE,
@@ -80,6 +85,11 @@ public:
     virtual unsigned int GetLastNodeIndex() const;
     virtual void SaveGame(BSPathingStreamWrite & arStream) const;
     virtual void LoadGame(BSPathingStreamRead & arStream);
+#ifdef BETAVERSION
+    virtual IMovementDebugRenderingInterface *GetDebugRenderingInterface();
+    virtual void EnableDebugRendering();
+    virtual void DisableDebugRendering();
+#endif
     MovementAgentPathFollowerFlight::PATH_FOLLOWER_STATE QCurrentState() const;
 private:
     bool GetStopAtGoal() const;
@@ -100,5 +110,10 @@ private:
     unsigned int MyID;  // 0xa8
     IMovementControllerRegisterInterface * pRegisterInterface;  // 0xb0
     BSReadWriteLock Lock;  // 0xb8
+#ifdef BETAVERSION
+    NiPointer<NiNode> spPathDebugGeometry;
+    NiPointer<NiNode> spRequestDebugGeometry;
+    NiPointer<NiNode> spCurrentStateDebugGeometry;
+#endif
     BSPathingFaceTarget CurrentFaceTarget;  // 0xc0
 };

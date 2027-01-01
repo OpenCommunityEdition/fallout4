@@ -1,4 +1,5 @@
 #pragma once
+#include "bscore/bsassert.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstevent.h"
 #include "bscore/bstsingleton.h"
@@ -6,6 +7,9 @@
 #include "shared/extradata/extradatalist.h"
 #include "shared/misc/bgsinventoryequipslots.h"
 #include "shared/tesforms/objects/bgsobjectinstance.h"
+
+#undef BS_FILE
+#define BS_FILE "g:\\_f4\\code\\gamesln\\shared\\misc\\BGSInventoryInterface.h"
 
 class BGSEquipSlot;
 class BGSInventoryInterface;
@@ -67,7 +71,9 @@ class BGSInventoryInterface : public BSTSingletonSDM<BGSInventoryInterface, BSTS
 public:
     struct Agent {
         Agent(const unsigned int &arHandleID, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahItemOwner, unsigned int auiListIndex)
-            : uiHandleID(arHandleID), hItemOwner(ahItemOwner), usListIndex(auiListIndex), usRefCount(1) {}
+            : uiHandleID(arHandleID), hItemOwner(ahItemOwner), usListIndex(auiListIndex), usRefCount(1) {
+            BSASSERT(119, auiListIndex <= 0xffff, "BGSInventoryInterface::Agent constructor encountered invalid data in its constructor.");
+        }
         bool operator==(const unsigned int &) const;
         unsigned int uiHandleID;  // 0x0
         BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hItemOwner;  // 0x4

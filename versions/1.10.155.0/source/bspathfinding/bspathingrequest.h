@@ -218,4 +218,9 @@ protected:
     bool bShouldMotionCorrectStartIdle;  // 0x138
     bool bRequiresPathStartIdle;  // 0x139
     bool bDisablePathEndIdle;  // 0x13a
+#ifdef BETAVERSION
+private:
+    IPathBuilderTracker *pBuilderTracker;
+protected:
+#endif
 };

@@ -26,6 +26,9 @@ protected:
 public:
     BSPSysLODModifier(const char * pcName, float afBeginLODDist, float afEndLODDist, float afEndEmitScale, float afEndSizeScale);
     virtual bool Update(float, NiPSysData *, NiPoint3 *, NiPoint3 *, NiColorA *);
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+#endif
     float QLODBeginDist() const;
     float QLODEndDist() const;
     static const NiRTTI ms_RTTI;

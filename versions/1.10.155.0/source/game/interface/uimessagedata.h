@@ -117,7 +117,7 @@ class MessageBoxData : public IUIMessageData {
     MessageBoxData(const MessageBoxData &);
 public:
     MessageBoxData(BSString &arHeader, BSString &arBody,
-                   const BSScrapArray<BSString > &arButtonText,
+                   const BSScrapArray<BSString> &arButtonText,
                    const BSTSmartPointer<IMessageBoxCallback> &arCallback, WARNING_TYPES aWarningContext,
                    UI_DEPTH_PRIORITY aeDepth, bool abModal, bool abEnsureUnique)
         : strHeaderText(arHeader), strBodyText(arBody), kButtonText(arButtonText), _WarningContext(aWarningContext), pCallback(arCallback),
@@ -129,7 +129,7 @@ private:
 public:
     BSString strHeaderText;
     BSString strBodyText;
-    BSTArray<BSString > kButtonText;
+    BSTArray<BSString> kButtonText;
     WARNING_TYPES _WarningContext;
     BSTSmartPointer<IMessageBoxCallback> pCallback;
     UI_DEPTH_PRIORITY eMenuDepth;

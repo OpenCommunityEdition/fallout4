@@ -20,6 +20,9 @@ public:
     void CopyMembers(NiBSplineBasisData *pkDest, NiCloningProcess &kCloning);
     NiBSplineBasisData();
     virtual ~NiBSplineBasisData();
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+#endif
     void SetBasis(const NiBSplineBasis<float, 3> *pkBasisDegree3);
     NiBSplineBasis<float, 3> &GetDegree3Basis();
     static const NiRTTI ms_RTTI;

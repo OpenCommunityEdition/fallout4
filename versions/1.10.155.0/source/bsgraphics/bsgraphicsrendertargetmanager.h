@@ -157,6 +157,9 @@ private:
     unsigned int RenderTargetIdA[100];  // 0xdc4
     unsigned int DepthStencilTargetIdA[12];  // 0xf54
     unsigned int CubeMapRenderTargetIdA[1];  // 0xf84
+#ifdef BETAVERSION
+    bool Creating;
+#endif
     float fDynamicWidthRatio;  // 0xf88
     float fDynamicHeightRatio;  // 0xf8c
     float fLowestWidthRatio;  // 0xf90

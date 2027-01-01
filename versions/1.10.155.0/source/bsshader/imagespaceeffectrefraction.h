@@ -26,6 +26,9 @@ public:
     virtual bool IsActive() const { return bActive; }
     virtual void Render(BSTriShape * apGeometry, ImageSpaceEffectParam * apParam);
     virtual bool UpdateParams(ImageSpaceEffectParam *);
+#ifdef BETAVERSION
+    virtual const char *GetEffectName();
+#endif
     static NiPoint3 kRenderNormalScreenSpaceBoundMin;
     static NiPoint3 kRenderNormalScreenSpaceBoundMax;
     static bool bClearedNormalsTexture;

@@ -113,7 +113,11 @@ struct BShkbAnimationGraphSwapData {
     BShkbAnimationGraphSwapData(const BShkbAnimationGraphSwapData & arInstanceDataLock);
     BShkbAnimationGraphSwapData(BSSpinLock &arInstanceDataLock) : rInstanceDataLock(arInstanceDataLock) {}
     BShkbAnimationGraphSwapData & operator=(const BShkbAnimationGraphSwapData &);
+#ifdef BETAVERSION
+    BSTArray<BehaviorGraphSwapData, BSTArrayHeapAllocator> SubBehaviorA;
+#else
     BSTArray<BehaviorGraphSwapData, BSTArrayHeapAllocator> SubBehaviorA;  // 0x0
+#endif
     hkRefPtr<hkbStateMachine> spSwapStateMachineClone;  // 0x18
     hkRefPtr<hkbBehaviorGraph> spLocalBehavior;  // 0x20
     BSSpinLock & rInstanceDataLock;  // 0x28

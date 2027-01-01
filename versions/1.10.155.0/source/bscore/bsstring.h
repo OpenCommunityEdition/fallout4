@@ -13,7 +13,11 @@
 #include <wchar.h>
 
 #undef BS_FILE
+#ifdef BS_ALT_BSSTRING   // some objects found this header by another path
+#define BS_FILE "g:\\_f4\\code\\gamesln\\bscore\\BSString.h"
+#else
 #define BS_FILE "g:\\_F4\\Code\\GameSln\\BSCore/BSString.h"
+#endif
 
 // The string functions of the C library under the names of the game.
 inline int BSstrcmp(const char *apLeft, const char *apRight) { return strcmp(apLeft, apRight); }

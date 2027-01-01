@@ -52,6 +52,9 @@ public:
     void RemoveFromPool(unsigned int uiGeneration, NiPointer<NiAVObject> &aspAVObject);
     void AddToPool(unsigned int uiGeneration, NiPointer<NiAVObject> spObject);
     virtual void ProcessClone(NiCloningProcess &kCloning);
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+#endif
     static const NiRTTI ms_RTTI;
     static const unsigned int DEFAULT_POOL_SIZE;
 protected:

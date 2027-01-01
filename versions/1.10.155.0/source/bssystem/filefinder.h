@@ -58,5 +58,8 @@ protected:
     static bool PlatformGetFileTime(const char *apFileName, _FILETIME &arFileTime);
     static FileFinder *pFinder;
     static bool bUseDDXTextures;
+#ifdef BETAVERSION
+    static int iFileLogging;
+#endif
     BSTArray<const char *, BSTArrayHeapAllocator> PathA;
 };

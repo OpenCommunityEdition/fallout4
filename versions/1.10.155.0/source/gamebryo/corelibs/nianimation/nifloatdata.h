@@ -19,6 +19,9 @@ public:
     static NiObject *CreateObject();
     NiFloatData() : m_uiNumKeys(0), m_pkKeys(0), m_eType(NiAnimationKey::NOINTERP), m_ucKeySize(0) {}
     virtual ~NiFloatData();
+#ifdef BETAVERSION
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+#endif
     unsigned int GetNumKeys() const { return m_uiNumKeys; }
     NiFloatKey *GetAnim(unsigned int &uiNumKeys, NiAnimationKey::KeyType &eType, unsigned char &ucSize) const {
         uiNumKeys = m_uiNumKeys;
