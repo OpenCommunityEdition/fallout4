@@ -1,4 +1,5 @@
 #pragma once
+#include <float.h>
 #include "bspathfinding/bspathinglocation.h"
 
 class BSPathingStart;
@@ -19,8 +20,13 @@ public:
         STARTS_MOVING = 8,
     };
     BSPathingStart(const BSPathingStart & arStart) : Location(arStart.Location), Tangent(arStart.Tangent) {}
-    BSPathingStart(const BSPathingLocation & arLocation, BSPathingStart::START_TANGENT_TYPE aeType, float aTangent);
-    BSPathingStart(BSPathingStart::START_TANGENT_TYPE aeType, float aTangent);
+    BSPathingStart(const BSPathingLocation & arLocation, BSPathingStart::START_TANGENT_TYPE aeType = START_TANGENT_NONE, float aTangent = FLT_MAX) :
+        Location(arLocation), Tangent(aTangent) {
+        SetTangentType(aeType);
+    }
+    BSPathingStart(BSPathingStart::START_TANGENT_TYPE aeType = START_TANGENT_NONE, float aTangent = FLT_MAX) : Tangent(aTangent) {
+        SetTangentType(aeType);
+    }
     ~BSPathingStart() {}
     const BSPathingStart & operator=(const BSPathingStart & arStart) {
         Location = arStart.Location;

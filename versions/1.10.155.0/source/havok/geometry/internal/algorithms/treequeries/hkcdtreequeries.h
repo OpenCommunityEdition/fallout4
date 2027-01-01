@@ -121,3 +121,5 @@ struct hkcdTreeQueries {
 
 #include "havok/geometry/internal/algorithms/treequeries/hkcdtreequeriesinternals.inl"
 #include "havok/geometry/internal/algorithms/treequeries/hkcdtreequeries.inl"
+
+typedef hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, hkcdTreeQueriesFlags::NONE> hkcdDefaultTreeQueries;

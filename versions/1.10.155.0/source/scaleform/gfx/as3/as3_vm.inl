@@ -4,6 +4,7 @@
 #include "scaleform/gfx/as3/obj/as3_obj_array.h"
 #include "scaleform/gfx/as3/obj/as3_obj_boolean.h"
 #include "scaleform/gfx/as3/obj/as3_obj_int.h"
+#include "scaleform/gfx/as3/obj/as3_obj_namespace.h"
 #include "scaleform/gfx/as3/obj/as3_obj_number.h"
 #include "scaleform/gfx/as3/obj/as3_obj_string.h"
 #include "scaleform/gfx/as3/obj/as3_obj_uint.h"
@@ -27,6 +28,8 @@ inline Class &Traits::GetConstructor() {
         InitOnDemand();
     return *pConstructor;
 }
+
+inline Instances::fl::Namespace &Multiname::GetNamespace() const { return *static_cast<Instances::fl::Namespace *>(Obj.GetPtr()); }
 
 inline void *Traits::Alloc() const {
     const AllocInfo info(337, 0, 0);

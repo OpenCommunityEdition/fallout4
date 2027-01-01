@@ -78,7 +78,7 @@ public:
     void SetBaseColor(const NiColorA & aBaseColor);
     void SetBaseColorAlpha(const float afBaseColorAlpha) { QEffectShaderMaterial()->kBaseColor.a = afBaseColorAlpha; }
     void SetBaseColorScale(float afScale);
-    virtual void SetMaterialAlpha(float afAlpha);
+    virtual void SetMaterialAlpha(float afAlpha) { pMaterial[1].kTexCoordScale[0].x = afAlpha < 0.0f ? 0.0f : afAlpha; }
     void SetSharedMaterialAlpha(float afAlpha) { QEffectShaderMaterial()->kBaseColor.a = afAlpha; }
     float QSoftFalloffDepth() const;
     void SetSoftFalloffDepth(float afDepth);

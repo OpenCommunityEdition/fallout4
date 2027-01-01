@@ -159,7 +159,7 @@ public:
     void QueueCustomizationTexturesForNPC(TESNPC * apNPC, NiAVObject * ap3D, bool abUpdateBodyTint, bool abInitialize, BSFaceGenPendingHeadData * apPendingHeadData, const BSTSmartPointer<BSFaceGenUtils::FaceGenData, BSTSmartPointerIntrusiveRefCount> & aspFaceGenData);
     void UpdateCustomizationTexturesForNPC(TESNPC * apNPC, NiAVObject * ap3D, bool abUpdateBodyTint, bool abInitialize);
     void LockPendingCustomizationTextureUpdate() { PendingCustomizationTextureUpdateLock.Lock(0); }
-    void UnlockPendingCustomizationTextureUpdate();
+    void UnlockPendingCustomizationTextureUpdate() { PendingCustomizationTextureUpdateLock.Unlock(); }
     static bool SetQueuedCustomizationTextureUpdateIsBlocking(bool abBlocking);
     bool QPlayerIsGeneratingFaceTextures() const;
 private:

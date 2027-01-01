@@ -19,6 +19,11 @@ private:
 public:
     GetFlagFunctor(unsigned int);
     ~GetFlagFunctor();
+    template <class Map>
+    BSContainer::ForEachResult operator()(unsigned int auiKey, Map *apMap) {
+        apMap->ForEach(*this);
+        return bFound ? BSContainer::Stop : BSContainer::Continue;
+    }
     BSContainer::ForEachResult operator()(unsigned int, BGSConstructCellBlocksMap *);
     BSContainer::ForEachResult operator()(unsigned int, BGSConstructFormsMap *);
 private:

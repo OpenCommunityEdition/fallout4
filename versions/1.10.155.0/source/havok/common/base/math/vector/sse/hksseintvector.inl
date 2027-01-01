@@ -510,6 +510,14 @@ __forceinline void hkIntVector::setCombineHead16To32(const hkIntVector &highShor
     m_quad = _mm_unpacklo_epi16(lowShorts.m_quad, highShorts.m_quad);
 }
 
+__forceinline void hkIntVector::setSplit8To32(const hkIntVector &bytes) {
+    hkIntVector zero;
+    zero.setZero();
+    hkIntVector i16;
+    i16.setCombineHead8To16(zero, bytes);
+    setCombineHead16To32(zero, i16);
+}
+
 __forceinline void hkIntVector::setCombineTail16To32(const hkIntVector &highShorts, const hkIntVector &lowShorts) {
     m_quad = _mm_unpackhi_epi16(lowShorts.m_quad, highShorts.m_quad);
 }
@@ -520,11 +528,6 @@ __forceinline void hkIntVector::setCombineHead8To16(const hkIntVector &highBytes
 
 __forceinline void hkIntVector::setCombineTail8To16(const hkIntVector &highBytes, const hkIntVector &lowBytes) {
     m_quad = _mm_unpackhi_epi8(lowBytes.m_quad, highBytes.m_quad);
-}
-
-__forceinline void hkIntVector::setSplit8To32(const hkIntVector &bytes) {
-    const __m128i zero = _mm_setzero_si128();
-    m_quad = _mm_unpacklo_epi16(_mm_unpacklo_epi8(bytes.m_quad, zero), zero);
 }
 
 template <>

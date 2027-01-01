@@ -7,14 +7,21 @@ namespace Scaleform {
 namespace HeapMH {
 
 struct BinNodeMH {
-    unsigned __int64 GetBlocks() const;
-    unsigned __int64 GetBytes() const;
+    unsigned __int64 GetBlocks() const { return (Next & 0xF) << 4 | (Prev & 0xF); }
+    unsigned __int64 GetBytes() const { return ((Next & 0xF) << 4 | (Prev & 0xF)) << 4; }
     unsigned __int64 GetPrevBlocks() const;
     unsigned __int64 GetPrevBytes() const;
     void SetBlocks(unsigned __int64);
     void SetBytes(unsigned __int64);
-    Scaleform::HeapMH::PageMH * GetPage();
-    void SetPage(Scaleform::HeapMH::PageMH *);
+    Scaleform::HeapMH::PageMH * GetPage() {
+        if (((Next & 0xF) << 4 | (Prev & 0xF)) > 2)
+            return Page;
+        return 0;
+    }
+    void SetPage(Scaleform::HeapMH::PageMH *apPageMH) {
+        if (((Next & 0xF) << 4 | (Prev & 0xF)) > 2)
+            Page = apPageMH;
+    }
     Scaleform::HeapMH::BinNodeMH * GetPrev() const { return reinterpret_cast<Scaleform::HeapMH::BinNodeMH *>(Prev & ~0xF); }
     Scaleform::HeapMH::BinNodeMH * GetNext() const { return reinterpret_cast<Scaleform::HeapMH::BinNodeMH *>(Next & ~0xF); }
     void SetPrev(Scaleform::HeapMH::BinNodeMH *);

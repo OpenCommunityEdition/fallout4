@@ -291,8 +291,8 @@ public:
     int getCurrentStateId() const { return m_currentStateId; }
     const hkbStateMachine::StateInfo & getStateInfoByIndex(int stateIndex) const { return *m_states.begin()[stateIndex]; }
     hkbStateMachine::StateInfo & getStateInfoByIndex(int stateIndex) { return *m_states.begin()[stateIndex]; }
-    const hkbStateMachine::StateInfo & getStateInfoById(int stateId) const;
-    hkbStateMachine::StateInfo & getStateInfoById(int stateId);
+    const hkbStateMachine::StateInfo & getStateInfoById(int stateId) const { return *m_states[getStateIndex(stateId)]; }
+    hkbStateMachine::StateInfo & getStateInfoById(int stateId) { return *m_states[getStateIndex(stateId)]; }
     bool isInTransition() const { return m_activeTransitions.getSize() > 0; }
     hkArray<hkbStateMachine::TransitionInfo, hkContainerHeapAllocator> * getTransitionsFromAnyState() const {
         if (!m_wildcardTransitions)

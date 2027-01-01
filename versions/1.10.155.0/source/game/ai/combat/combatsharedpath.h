@@ -27,6 +27,11 @@ enum FLAGS : unsigned __int64 {
 };
 
 bool FindPartner(Actor &arActor, CombatFlagsT<__int64> aParameters, BSTArray<BSPointerHandle<Actor> > &arPartnerArray);
+bool SendMovementRequest(Actor &arPartner, CombatMovementRequest *apMovementRequest);
+CombatPath *CreatePartnerPath(const Actor &arActor, Actor &arPartner, const CombatPathingRequest &arRequest,
+                              const BSPathingLocation &arStart, const BSPathingLocation &arDestination, float afSearchDistance);
+CombatPath *CreatePartnerFollowPath(Actor &arActor, Actor &arPartner, const NiPoint3 &arDestination, float afSearchDistance);
+BSPointerHandle<Actor> GetPartner(const CombatPath &arPath);
 
 // The parameters for a path that two actors share, who stay at the distance from each other.
 inline CombatFlagsT<__int64> Parameters(CombatFlagsT<__int64> aParameters, float afDistance) {

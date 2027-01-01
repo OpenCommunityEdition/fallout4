@@ -30,7 +30,7 @@ struct hkbKeyFrameControlData {
     float m_snapMaxAngularDistance;  // 0x2c
 };
 
-struct hkbRigidBodyRagdollControlData {
+struct __declspec(align(16)) hkbRigidBodyRagdollControlData {
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkbRigidBodyRagdollControlData);
     static const hkClass & staticClass();
     hkbRigidBodyRagdollControlData(hkFinishLoadedObjectFlag flag) : m_keyFrameControlData(flag) {}

@@ -7,7 +7,9 @@ namespace HeapPT {
 class BitSet1 {
 public:
     static void Clear(unsigned long *, unsigned __int64);
-    static unsigned int GetValue(const unsigned long *, unsigned __int64);
+    static unsigned int GetValue(const unsigned long *apValue, unsigned __int64 aiValue) {
+        return (apValue[aiValue >> 5] >> (aiValue & 0x1F)) & 1;
+    }
     static unsigned int SetBit(unsigned long *, unsigned __int64);
     static unsigned int ClrBit(unsigned long *, unsigned __int64);
     static void SetUsed(unsigned long *, unsigned __int64, unsigned __int64);

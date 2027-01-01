@@ -26,7 +26,7 @@ public:
         bool bHasExtraLeafAnimData;  // 0x5c
     };
     typedef BSTArray<BSMeshCombiner::ShapeEntry, BSTArrayHeapAllocator> ShapeArray;
-    BSMeshCombiner();
+    BSMeshCombiner() : bGenerateExtra(false) {}
     void AddTriShape(BSTriShape * apShape, bool abPreserveMarkers, unsigned short ausOffset, unsigned int auiPrimCount, unsigned int auiLOD, BSLeafAnimNode * apRootLeafAnim, unsigned int * apAddIndex);
     void AddLODTriShape(BSMeshLODTriShape * apShape, bool abPreserveMarkers, BSLeafAnimNode * apRootLeafAnim);
     unsigned int AddAllMeshes(NiAVObject * apObject, bool abPreserveMarkers);

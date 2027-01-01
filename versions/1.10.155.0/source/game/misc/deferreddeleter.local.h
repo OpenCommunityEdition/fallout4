@@ -57,70 +57,70 @@ private:
 
 struct AnimationQueuePolicy {
     typedef BSTSmartPointer<BSAnimationGraphManager> ItemType;
-    enum { iQueueSize = 64 };
+    enum { iQueueSize = 64, iMemContext = MC_HAVOK_BEHAVIOR };
 
     static const char *QName();
 };
 
 struct BaseObjectQueuePolicy {
     typedef TESBoundObject *ItemType;
-    enum { iQueueSize = 64 };
+    enum { iQueueSize = 64, iMemContext = MC_GAME_SYSTEM };
 
     static const char *QName();
 };
 
 struct ReferenceQueuePolicy {
     typedef BSPointerHandle<TESObjectREFR> ItemType;
-    enum { iQueueSize = 64 };
+    enum { iQueueSize = 64, iMemContext = MC_GAME_SYSTEM };
 
     static const char *QName();
 };
 
 struct Actor3DQueuePolicy {
     typedef NiPointer<NiAVObject> ItemType;
-    enum { iQueueSize = 64 };
+    enum { iQueueSize = 64, iMemContext = MC_GAME_SYSTEM };
 
     static const char *QName();
 };
 
 struct BipedAnimQueuePolicy {
     typedef BSTSmartPointer<BipedAnim> ItemType;
-    enum { iQueueSize = 64 };
+    enum { iQueueSize = 64, iMemContext = MC_GAME_SYSTEM };
 
     static const char *QName();
 };
 
 struct TempEffectQueuePolicy {
     typedef NiPointer<BSTempEffect> ItemType;
-    enum { iQueueSize = 16 };
+    enum { iQueueSize = 16, iMemContext = MC_GAME_SYSTEM };
 
     static const char *QName();
 };
 
 struct QueuedFileQueuePolicy {
     typedef NiPointer<QueuedFile> ItemType;
-    enum { iQueueSize = 64 };
+    enum { iQueueSize = 64, iMemContext = MC_GAME_SYSTEM };
 
     static const char *QName();
 };
 
 struct CloneReserverQueuePolicy {
     typedef NiPointer<BSCloneReserver> ItemType;
-    enum { iQueueSize = 64 };
+    enum { iQueueSize = 64, iMemContext = MC_GAME_SYSTEM };
 
     static const char *QName();
 };
 
 struct MuzzleFlashQueuePolicy {
     typedef const MuzzleFlash *ItemType;
-    enum { iQueueSize = 32 };
+    enum { iQueueSize = 32, iMemContext = MC_GAME_SYSTEM };
 
     static const char *QName();
 };
 
 struct MovieResourceQueuePolicy {
     typedef MovieResource ItemType;
-    enum { iQueueSize = 4 };
+    enum { iQueueSize = 4, iMemContext = MC_UI_MOVIE };
 
     static const char *QName();
 };

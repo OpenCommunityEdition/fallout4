@@ -10,6 +10,8 @@ namespace hkbInternal {
 namespace hks {
 
 class Debugger {
+    friend class DebugInstance;
+    friend class Debugger_manageEntryPC;
 public:
     enum CallBackActions {
         ACTION_CONTINUE,
@@ -77,7 +79,7 @@ private:
     void OnLuaAssertion(hkbInternal::hks::DebugInstance *, const char *);
     void HandleCallBackAction(hkbInternal::hks::DebugInstance *, const hkbInternal::hks::Debugger::CallBackActions);
 public:
-    int & getStackLevelLineNum(int);
+    int & getStackLevelLineNum(int level) { return m_stackLevelLineNumTracking[level % 64]; }
 protected:
     const hkbInternal::hksInstruction * m_entryPC;  // 0x8
 private:

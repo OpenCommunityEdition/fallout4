@@ -134,6 +134,12 @@ rg_state * parse_pattern(lua_State *, const char *, unsigned __int64, int, char 
 int rg_find(rg_state *, const char *, unsigned __int64, unsigned __int64, unsigned __int64 *, unsigned __int64 *, RegexCapture *);
 }
 
+// luastatedebuginstance.cpp
+namespace hks {
+void runSideEffects(lua_State *, lua_Debug *, int, int, int);
+void createEnvironment(lua_State *, lua_Debug *);
+}
+
 // hksstruct.cpp
 namespace hks {
 namespace StructUtil {

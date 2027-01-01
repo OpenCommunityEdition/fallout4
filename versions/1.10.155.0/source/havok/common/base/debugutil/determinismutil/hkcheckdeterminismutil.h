@@ -67,7 +67,10 @@ struct hkCheckDeterminismUtil {
     void startWriteMode(bool, const char *);
     void startCheckMode(const char *);
     void finish();
-    static void randomizeMemory(void *, int);
+    // The checks are switched off in this build.
+    template <class T> static void checkMtCrc(int id, const T *array, int numElements, int *excluded = 0) {}
+    template <class T> static void checkMt(int id, const T &value) {}
+    static void randomizeMemory(void *buffer, int numBytes) {}
     static void setMemoryScrubValues(unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int);
     static void wipeStack();
     static void initThread();

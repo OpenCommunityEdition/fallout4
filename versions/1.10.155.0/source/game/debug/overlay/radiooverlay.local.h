@@ -14,11 +14,11 @@ namespace {
 
 class TabLite : public BSIntrusiveRefCounted {
 public:
-    virtual ~TabLite();
+    virtual ~TabLite() {}
     virtual void Update() = 0;
     virtual void ShowHide(bool) = 0;
-    virtual void NextPrev(bool aNext);
-    virtual void HandleButton(unsigned int aButtonVal);
+    virtual void NextPrev(bool) {}
+    virtual void HandleButton(unsigned int) {}
 };
 
 class TabGroupLite {

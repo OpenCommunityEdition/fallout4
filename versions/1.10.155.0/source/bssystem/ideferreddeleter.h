@@ -155,7 +155,8 @@ protected:
     BSTArray<IGCQueue *, BSTArrayHeapAllocator> QueuesToPumpA;
 };
 
-// Objects of one kind that wait for their deletion. QueuePolicy has their type (ItemType), iQueueSize and QName.
+// Objects of one kind that wait for their deletion. QueuePolicy has their type (ItemType), iQueueSize,
+// iMemContext and QName.
 template <class QueuePolicy, template <class> class CleanupPolicy, template <class> class ProcessPolicy, template <class> class PostCleanupPolicy>
 class CleanupQueue : public IGCQueue, public BSTSingletonSDM<CleanupQueue<QueuePolicy, CleanupPolicy, ProcessPolicy, PostCleanupPolicy> > {
     typedef typename QueuePolicy::ItemType ItemType;
@@ -211,14 +212,14 @@ CLEANUP_QUEUE::~CleanupQueue() {
 
 CLEANUP_QUEUE_TEMPLATE
 void CLEANUP_QUEUE::Add(const ItemType &aItem) {
-    AutoMemContext context(MC_GAME_SYSTEM, false, __FILE__, __LINE__);
+    AutoMemContext context(static_cast<MEM_CONTEXT>(QueuePolicy::iMemContext), false, __FILE__, __LINE__);
     if (!ItemProcessPolicy.Push(aItem))
         ItemQueue.Push(aItem);
 }
 
 CLEANUP_QUEUE_TEMPLATE
 void CLEANUP_QUEUE::CleanupNow(const ItemType &aItem) {
-    AutoMemContext context(MC_GAME_SYSTEM, false, __FILE__, __LINE__);
+    AutoMemContext context(static_cast<MEM_CONTEXT>(QueuePolicy::iMemContext), false, __FILE__, __LINE__);
     ItemType processedItem;
     if (ItemProcessPolicy.ProcessNow(aItem, processedItem) == Success) {
         if (!ItemCleanupPolicy.CleanupItem(processedItem))
@@ -228,13 +229,13 @@ void CLEANUP_QUEUE::CleanupNow(const ItemType &aItem) {
 
 CLEANUP_QUEUE_TEMPLATE
 bool CLEANUP_QUEUE::PumpQueue() {
-    AutoMemContext context(MC_GAME_SYSTEM, false, __FILE__, __LINE__);
+    AutoMemContext context(static_cast<MEM_CONTEXT>(QueuePolicy::iMemContext), false, __FILE__, __LINE__);
     return ProcessNextItem() || CleanNextItem();
 }
 
 CLEANUP_QUEUE_TEMPLATE
 void CLEANUP_QUEUE::PostCleanup() {
-    AutoMemContext context(MC_GAME_SYSTEM, false, __FILE__, __LINE__);
+    AutoMemContext context(static_cast<MEM_CONTEXT>(QueuePolicy::iMemContext), false, __FILE__, __LINE__);
     ItemType item;
     while (ItemPostCleanupPolicy.Pop(item))
         ItemQueue.Push(item);

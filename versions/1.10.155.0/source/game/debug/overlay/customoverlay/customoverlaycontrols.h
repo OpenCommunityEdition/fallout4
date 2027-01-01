@@ -86,12 +86,15 @@ private:
 };
 
 void RegisterControlFactory(const BSFixedString &asName, IControlFactory *apFactory);
+void RemoveControlFactory(const BSFixedString &asControlName);
+std::unique_ptr<BaseControl> CreateControl(const Json::Value &aControlRoot, ICustomOverlay &aParentOverlay, BaseControl *apParentControl,
+                                           const std::function<void(const char *)> &aOutputError);
 
 // A global object of this type makes the control known under its name.
 template <class Control>
 class AutoRegisterControlFactory : private IControlFactory {
 public:
-    AutoRegisterControlFactory(const char *asControlName) { RegisterControlFactory(asControlName, this); }
+    AutoRegisterControlFactory(const char *asControlName) { RegisterControlFactory(BSFixedString(asControlName), this); }
     ~AutoRegisterControlFactory() {}
 
     virtual std::unique_ptr<BaseControl> Create(ICustomOverlay &aParentOverlay, BaseControl *apParentControl) const {

@@ -37,7 +37,7 @@ public:
     virtual hkbNode * cloneNode(hkbBehaviorGraph &) const;
     virtual void modify(const hkbContext &, hkbGeneratorOutput &);
     static const hkInternalClassMember Members[0];
-    hkbPoweredRagdollControlData m_controlData;  // 0x60
+    __declspec(align(16)) hkbPoweredRagdollControlData m_controlData;  // 0x60
     hkRefPtr<hkbBoneIndexArray> m_bones;  // 0x80
     hkbWorldFromModelModeData m_worldFromModelModeData;  // 0x88
     hkRefPtr<hkbBoneWeightArray> m_boneWeights;  // 0x90

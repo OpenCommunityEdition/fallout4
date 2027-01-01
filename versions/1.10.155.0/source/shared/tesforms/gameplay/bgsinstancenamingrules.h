@@ -17,6 +17,7 @@ class BGSInstanceNamingRules : public TESForm {
 public:
     class RuleData {
         friend class BGSInstanceNamingRules;
+        friend class BSTArray<BGSInstanceNamingRules::RuleData>;
 
     public:
         enum Operator {
@@ -78,7 +79,7 @@ public:
     template <class Functor>
     void ForEachRuleSet(const Functor &arFunctor) {
         BSContainer::ForEachResult eresult = BSContainer::Continue;
-        for (unsigned int i = 0; i < uiNumPieces && eresult == BSContainer::Continue; ++i)
+        for (unsigned int i = 0; eresult == BSContainer::Continue && i < uiNumPieces; ++i)
             eresult = arFunctor(pRuleSetA[i]);
     }
 

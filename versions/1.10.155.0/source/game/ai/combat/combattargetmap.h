@@ -95,7 +95,11 @@ protected:
 };
 
 struct CombatTargetLocationData {
-    CombatTargetLocationData(unsigned int auiTriangleKey, float afAngle, float afWidth, const NiPoint3 & arLocation);
+    CombatTargetLocationData(unsigned int auiTriangleKey, float afAngle, float afWidth, const NiPoint3 & arLocation) :
+        uiTriangleKey(auiTriangleKey),
+        Angle(afAngle, afWidth),
+        Location(arLocation) {
+    }
     CombatTargetLocationData() {}
     unsigned int uiTriangleKey;  // 0x0
     CombatTargetLocationAngle Angle;  // 0x4
@@ -229,7 +233,9 @@ public:
 class CombatPathingGoalPolicyFindTargetLocation : public CombatPathingGoalPolicyStandard {
 public:
     typedef CombatPathingGoalPolicyFindTargetLocation RepathPolicy;
-    CombatPathingGoalPolicyFindTargetLocation(CombatTargetLocationSearch * apTargetLocationSearch);
+    CombatPathingGoalPolicyFindTargetLocation(CombatTargetLocationSearch * apTargetLocationSearch) :
+        spTargetLocationSearch(apTargetLocationSearch) {
+    }
     CombatPathingGoalPolicyFindTargetLocation() {}
     void Setup(CombatNavmeshSearch * apSearch);
     bool IsGoal(const CombatNavmeshSearchNode & arNode);

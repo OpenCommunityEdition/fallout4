@@ -9,6 +9,16 @@ class TESForm;
 
 namespace CustomOverlay { namespace {
 
+enum Command {
+    Invalid,
+    Enabled,
+    State,
+    CurrentStage,
+    StageDone,
+    Priority,
+    Alias,
+};
+
 class QuestBoolProvider : public IBoolProvider {
     QuestBoolProvider(const QuestBoolProvider &);
 public:

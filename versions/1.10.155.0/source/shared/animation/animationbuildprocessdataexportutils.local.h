@@ -259,7 +259,7 @@ protected:
     virtual BSContainer::ForEachResult SubgraphClipDataOperator(const BSFixedString &, const BSFixedString &) const;
     const _FILETIME &rFileTimeToCompare;
     const BSTScrapHashMap<BSFixedString, AnimationSystemFileTimeInfo> &rLooseFileToTimeLookup;
-    bool bFoundNewerFile;
+    mutable bool bFoundNewerFile;
 };
 
 class MatchEventToClipGeneratorsFunctor : public BShkbUtils::GraphInspectionFunctor {

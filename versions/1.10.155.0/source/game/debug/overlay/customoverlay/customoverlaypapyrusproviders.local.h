@@ -9,6 +9,15 @@ class TESForm;
 
 namespace CustomOverlay { namespace {
 
+enum Command {
+    Invalid,
+    HasScript,
+    Var,
+    Timer,
+    GameTimer,
+    State,
+};
+
 class PapyrusBoolProvider : public IBoolProvider {
     PapyrusBoolProvider(const PapyrusBoolProvider &);
 public:

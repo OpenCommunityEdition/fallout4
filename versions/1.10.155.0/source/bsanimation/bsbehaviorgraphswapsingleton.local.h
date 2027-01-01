@@ -25,6 +25,8 @@ namespace {
 
 struct GlobalTransitionDataQueuePolicy {
     typedef hkRefPtr<hkbBehaviorGraph::GlobalTransitionData> ItemType;
+    enum { iQueueSize = 64, iMemContext = MC_HAVOK_BEHAVIOR };
+
     static const char * QName();
 };
 

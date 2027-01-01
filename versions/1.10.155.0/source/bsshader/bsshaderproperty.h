@@ -234,7 +234,12 @@ public:
     void InvalidateRenderPasses() { iLastRenderPassState = 0x7FFFFFFF; }
     void ClearRenderPasses();
     void DeepCopyMaterial() { SetMaterial(pMaterial, true); }
-    bool MakeUnique();
+    bool MakeUnique() {
+        bool bResult = pMaterial->uiUniqueCode == 0;
+        if (bResult)
+            SetMaterial(pMaterial, true);
+        return bResult;
+    }
     void SetMaterial(BSShaderMaterial * apMaterial, bool abUnique);
     void SetPreRegisteredMaterial(BSShaderMaterial * apMaterial);
     const BSShaderMaterial * QMaterial() const { return pMaterial; }

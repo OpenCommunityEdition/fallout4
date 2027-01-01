@@ -180,10 +180,11 @@ template <hkMathAccuracyMode A>
 struct unrollf_setReciprocal<A, HK_DIV_SET_MAX> {
     static __forceinline void apply(__m128 &self, const hkVector4f &a) {
         const __m128 equalsZero = _mm_cmpeq_ps(a.m_quad, _mm_setzero_ps());
-        hkVector4f safeA = a;
-        avoidDivideByZeroInDebug<A>(equalsZero, safeA.m_quad);
+        hkVector4f aNonZero;
+        aNonZero.m_quad = a.m_quad;
+        avoidDivideByZeroInDebug<A>(equalsZero, aNonZero.m_quad);
         __m128 e;
-        unrollf_setReciprocal<A, HK_DIV_IGNORE>::apply(e, safeA);
+        unrollf_setReciprocal<A, HK_DIV_IGNORE>::apply(e, aNonZero);
         const __m128 sign = _mm_castsi128_ps(_mm_slli_epi32(_mm_srli_epi32(_mm_castps_si128(a.m_quad), 31), 31));
         const __m128 huge = _mm_xor_ps(_mm_set_ps1(3.40282e+38f), sign);
         self = _mm_or_ps(_mm_and_ps(huge, equalsZero), _mm_andnot_ps(equalsZero, e));

@@ -58,7 +58,7 @@ private:
     int GetCurrentNumberOfChildren() const;
 public:
     static const hkInternalClassMember Members[0];
-    hkbGenerator * m_pBlenderGenerator;  // 0x90
+    __declspec(align(16)) hkbGenerator * m_pBlenderGenerator;  // 0x90
     hkbEventProperty m_EventToFreezeBlendValue;  // 0x98
     hkbEventProperty m_EventToCrossBlend;  // 0xa8
     hkbEventProperty m_TransitionOutEvent;  // 0xb8

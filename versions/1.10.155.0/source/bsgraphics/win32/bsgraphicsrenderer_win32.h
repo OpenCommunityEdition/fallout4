@@ -8,6 +8,7 @@
 #include <dxgiformat.h>
 #include <dxgitype.h>
 #include <windows.h>
+#undef small // rpcndr.h defines it, Havok has variables of this name
 #include "bscore/bscoremath.h"
 #include "bscore/bscriticalsection.h"
 #include "bscore/bsthashmap.h"

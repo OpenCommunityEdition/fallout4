@@ -23,7 +23,7 @@ public:
 
         if (iType) {
             aspRetObject = BSTCreateFactoryManager<unsigned int, T, iSize>::Create(iType);
-            BSASSERT(51, aspRetObject, "BSTPathingFactoryManager::Read() - Could not create an object of this type");
+            BSASSERT(51, aspRetObject, "Object type not recognized");
             aspRetObject->Read(arStream);
         } else {
             aspRetObject = nullptr;

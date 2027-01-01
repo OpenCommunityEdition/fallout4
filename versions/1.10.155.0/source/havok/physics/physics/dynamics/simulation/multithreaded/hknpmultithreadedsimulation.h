@@ -49,7 +49,7 @@ protected:
     hknpConstraintAtomSolverSetup::ConstraintStates m_constraintStates;
     hknpConstraintAtomSolverSetup::ConstraintGroups m_activeConstraintGroups;
     hknpConstraintAtomSolverSetup::ConstraintGroups m_reactivatedConstraintGroups;
-    hknpSolverData *m_solverData;
+    __declspec(align(16)) hknpSolverData *m_solverData;
     hkRefPtr<hknpPrepareNarrowPhaseTask> m_prepareNarrowPhaseTask;
     hkRefPtr<hknpNarrowPhaseTask> m_narrowPhaseTask;
     hkRefPtr<hknpPrepare2ndRoundNarrowPhaseTask> m_prepare2ndRoundNarrowPhaseTask;

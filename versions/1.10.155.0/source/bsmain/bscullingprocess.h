@@ -72,8 +72,8 @@ public:
     bool QEndGroupingAlphas(unsigned int auiObj) const;
     bool QNoSortGroupedAlphas(unsigned int) const;
     NiAVObject *QObj(unsigned int auiObj) const;
-    unsigned int QSize() const;
-    bool QIgnorePrecull() const;
+    unsigned int QSize() const { return uiSize; }
+    bool QIgnorePrecull() const { return bIgnorePrecull; }
     bool TestSingle(NiAVObject &aObject);
 private:
     void ProcessVectorFrustum(bool abUsePreviousResults);
@@ -143,7 +143,7 @@ public:
     void Cleanup(bool abCleanP1, bool abCleanP2);
     void Reset();
     void SetCallFadeNodeOnVisible(bool abFNOV) { bCallFadeNodeOnVisible = abFNOV; }
-    bool QCallFadeNodeOnVisible() const;
+    bool QCallFadeNodeOnVisible() const { return bCallFadeNodeOnVisible; }
     const NiCamera *QCamera() const;
     void SetIgnorePrecull(bool abIgnorePrecull) { bIgnorePrecull = abIgnorePrecull; }
     bool QIgnorePrecull() const;

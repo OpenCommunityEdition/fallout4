@@ -39,9 +39,9 @@ public:
     template <class Functor>
     void ForEachPart(const Functor &arFunctor) {
         bool bcontinue = true;
-        for (unsigned int i = 0; bcontinue && i < 26; ++i) {
+        for (unsigned int i = 0; i < 26 && bcontinue; ++i) {
             if (pPartArray[i])
-                bcontinue = arFunctor(pPartArray[i]);
+                bcontinue = arFunctor(*pPartArray[i]);
         }
     }
 

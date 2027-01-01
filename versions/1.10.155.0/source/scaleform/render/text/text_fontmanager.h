@@ -29,7 +29,7 @@ public:
         pFont(other.pFont) {
     }
     FontHandle(Scaleform::Render::Text::FontManagerBase *, Scaleform::Render::Font *, const char *, unsigned int);
-    virtual ~FontHandle();
+    virtual ~FontHandle() {}
     Font *GetFont() const { return pFont; }
     const char *GetFontName() const { return FontName.IsEmpty() ? pFont->GetName() : FontName.ToCStr(); }
     unsigned GetFontFlags() const { return pFont->GetFontFlags() | OverridenFontFlags; }

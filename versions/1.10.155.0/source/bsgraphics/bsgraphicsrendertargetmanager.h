@@ -152,6 +152,10 @@ private:
     void DestroyTarget(unsigned int aTarget, const BSGraphics::CubeMapRenderTargetProperties * apProps);
     void DestroyTarget(unsigned int aTarget, const BSGraphics::DepthStencilTargetProperties * apProps);
     void DestroyTarget(unsigned int aTarget, const BSGraphics::RenderTargetProperties * apProps);
+    template <class T>
+    void AcquireTarget(int aTarget, BSGraphics::RenderTargetManager::Persistency aPersistency, const T & arProperties, unsigned int & arId, BSGraphics::RenderTargetManager::TargetHandle *& apReservationA, BSGraphics::RenderTargetManager::TTargetHandles<T> * apTargetHandle);
+    template <class T>
+    void ReleaseTarget(int aTarget, BSGraphics::RenderTargetManager::Persistency aPersistency, unsigned int & arId, BSGraphics::RenderTargetManager::TargetHandle * apReservationA);
 public:
     static const int MAX_RENDER_TARGETS;
     static const int MAX_DEPTH_STENCIL_TARGETS;

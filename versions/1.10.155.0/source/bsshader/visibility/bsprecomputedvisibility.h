@@ -98,7 +98,7 @@ public:
     class TomeCollectionBuildTask : public IOTask {
         TomeCollectionBuildTask(const BSPrecomputedVisibility::MultiCellVisibilityData::TomeCollectionBuildTask &);
     public:
-        TomeCollectionBuildTask();
+        TomeCollectionBuildTask() : IOTask(IO_TASK_PRIORITY_MID, false) {}
         virtual void Run();
         virtual void Finish();
         virtual void GenerateKey();

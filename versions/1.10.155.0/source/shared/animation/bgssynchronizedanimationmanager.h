@@ -11,6 +11,11 @@
 #include "bssystem/bstsmartpointer.h"
 #include "gamebryo/corelibs/nimain/nitransform.h"
 #include "havok/source/behavior/behavior/generator/clip/isynchronizedanimationsingleton.h"
+#ifdef BETAVERSION
+class BSFile;
+class BSResourceNiBinaryStream;
+struct _FILETIME;
+#endif
 
 class Actor;
 class BGSActionData;
@@ -140,6 +145,13 @@ private:
     BSReadWriteLock SynchAnimALock;  // 0x30
     int AtomicSyncLock;  // 0x38
     BSSpinLock InternalsLock;  // 0x3c
+#ifdef BETAVERSION
+public:
+    bool WriteResolvedSyncAnimEntries(const char *apOutputFilebase, const char *apInputESM);
+    void WriteResolvedSyncAnimEntriesForSubgraph(BSFile &arFile, const SubgraphIdentifier &arIdentifier);
+    bool ReadInformationForSubgraph(BSResourceNiBinaryStream &arFileToReadFrom, const SubgraphIdentifier &arIdentifier, const _FILETIME &arSavedTime, const bool abShouldStoreC, const unsigned int auiVersion);
+    bool GetDataModifiedTime(const SubgraphIdentifier &arGraphIdentifier, _FILETIME &arOut) const;
+#endif
 };
 
 class SynchronizedAnimationSingleton : public ISynchronizedAnimationSingleton, public BSTSingletonSDM<SynchronizedAnimationSingleton, BSTSingletonSDMOpStaticBuffer> {

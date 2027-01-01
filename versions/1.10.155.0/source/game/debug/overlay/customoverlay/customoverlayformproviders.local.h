@@ -9,6 +9,13 @@ class TESForm;
 
 namespace CustomOverlay { namespace {
 
+enum Command {
+    Invalid,
+    ID,
+    Name,
+    Type,
+};
+
 class FormBoolProvider : public IBoolProvider {
     FormBoolProvider(const FormBoolProvider &);
 public:

@@ -1,4 +1,5 @@
 #pragma once
+#include "bspathfinding/bstpathingfactory.h"
 #include "bssystem/bstsmartpointer.h"
 
 class BSPathingNumericIDVisitor;
@@ -24,3 +25,20 @@ public:
 private:
     const MovementMessage & operator=(const MovementMessage &);
 };
+
+namespace BSPathingStream {
+
+template <>
+struct Trait<BSTSmartPointer<MovementMessage> > {
+    typedef BSTPathingFactoryManager<MovementMessage, BSTSmartPointerIntrusiveRefCount, 64> FactoryManager;
+
+    static bool Write(BSPathingStreamWrite &arStream, const BSTSmartPointer<MovementMessage> &arspVal) {
+        return FactoryManager::Write(arStream, arspVal);
+    }
+
+    static bool Read(BSPathingStreamRead &arStream, BSTSmartPointer<MovementMessage> &arspVal) {
+        return FactoryManager::Read(arStream, arspVal);
+    }
+};
+
+}  // namespace BSPathingStream

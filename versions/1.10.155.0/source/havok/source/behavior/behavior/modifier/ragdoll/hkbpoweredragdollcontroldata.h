@@ -5,7 +5,7 @@ class hkClass;
 class hkFinishLoadedObjectFlag;
 struct hkInternalClassMember;
 
-struct hkbPoweredRagdollControlData {
+struct __declspec(align(16)) hkbPoweredRagdollControlData {
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkbPoweredRagdollControlData);
     static const hkClass & staticClass();
     hkbPoweredRagdollControlData(hkFinishLoadedObjectFlag flag) {}

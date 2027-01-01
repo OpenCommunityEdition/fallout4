@@ -104,8 +104,10 @@ public:
     void ForEachSubGraphManager(Functor &arFunctor) {
         AutoMemContext memContext(MC_HAVOK_BEHAVIOR, true, BS_FILE, 194);
         BSAutoLock<BSSpinLock> lock(slDependentManagerLock);
-        for (BSTArray<DependentManagerSmartPtr>::Iterator it = spSubManagersA.begin(); it != spSubManagersA.end(); ++it)
-            arFunctor(*it);
+        for (DependentManagerSmartPtr curr : spSubManagersA) {
+            if (curr)
+                arFunctor(*curr);
+        }
     }
 
     unsigned int QNumGraphs() const { return spGraphA.QSize(); }

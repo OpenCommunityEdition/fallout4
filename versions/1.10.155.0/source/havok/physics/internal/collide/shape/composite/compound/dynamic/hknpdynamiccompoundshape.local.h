@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/physics/internal/collide/shape/composite/compound/hknpcompoundshapeinternals.h"
 #include "havok/physics/physics/collide/shape/composite/compound/dynamic/hknpdynamiccompoundshape.h"
 
 class hknpCompoundShape;
@@ -11,8 +12,12 @@ struct hknpDynamicCompoundShapeInternals : public hknpDynamicCompoundShape {
         hknpCompoundShape *m_shape;
     };
     typedef hknpDynamicCompoundShape ShapeType;
-    static const hknpDynamicCompoundShapeTree &getTree(const hknpDynamicCompoundShape &cmpShape);
-    static hknpDynamicCompoundShapeTree &getTree(hknpDynamicCompoundShape &cmpShape);
+    static hknpDynamicCompoundShapeTree &getTree(hknpDynamicCompoundShape &cmpShape) {
+        return static_cast<hknpDynamicCompoundShapeInternals &>(cmpShape).m_boundingVolumeData->m_aabbTree;
+    }
+    static const hknpDynamicCompoundShapeTree &getTree(const hknpDynamicCompoundShape &cmpShape) {
+        return getTree(const_cast<hknpDynamicCompoundShape &>(cmpShape));
+    }
 private:
     hknpDynamicCompoundShapeInternals();
 };

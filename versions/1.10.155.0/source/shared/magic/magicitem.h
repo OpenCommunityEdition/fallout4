@@ -165,6 +165,8 @@ public:
     EffectItem *GetEffect(int ai) const { return GetEffect(static_cast<unsigned int>(ai)); }
     EffectItem *GetEffect(unsigned int ai) const { return ai < listOfEffects.QSize() ? listOfEffects[ai] : 0; }
     EffectItem *QEffect(unsigned int ai) const { return listOfEffects[ai]; }
+    template <class Functor>
+    void ForEachEffectItem(const Functor &arFunctor) const { listOfEffects.ForEach(arFunctor); }
     void Traverse(MagicItemTraversalFunctor & arFunctor) const;
     static void CheckItemCost(EffectItem * apItem, MagicSystem::Delivery aeDelivery, bool abAreaOnly, EffectItem *& arpCostliestItem, int & ariMaxCost);
     bool UsesProjectile() const { return GetDelivery() == MagicSystem::AIMED; }

@@ -102,9 +102,9 @@ public:
     }
     void SetActorRadius(float aRadius) { ActorAttributes.SetRadius(aRadius); }
     float GetActorRadius() const { return ActorAttributes.QRadius(); }
-    void SetActorHeight(float aHeight);
+    void SetActorHeight(float aHeight) { ActorAttributes.SetHeight(aHeight); }
     float GetActorHeight() const { return ActorAttributes.QHeight(); }
-    void SetActorFloatHeight(float afFloatHeight);
+    void SetActorFloatHeight(float afFloatHeight) { ActorAttributes.SetFloatHeight(afFloatHeight); }
     float GetActorFloatHeight() const { return ActorAttributes.QFloatHeight(); }
     void SetGoalZDelta(float aZDelta) { Goal.SetZDelta(aZDelta); }
     float GetGoalZDelta() const { return Goal.QZDelta(); }

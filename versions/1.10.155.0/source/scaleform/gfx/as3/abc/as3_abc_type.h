@@ -40,7 +40,7 @@ public:
 
     SPtr<T> &operator=(const SPtr<T> &other) { return Set(other); }
     SPtr<T> &operator=(T *p) { return SetPtr(p); }
-    SPtr<T> &operator=(Pickable<T> p) { return Pick(p.GetPtr()); }
+    SPtr<T> &operator=(Pickable<T> p) { return Pick(p); }
 
     SPtr<T> &Pick(T *p) {
         if (p != pObject) {

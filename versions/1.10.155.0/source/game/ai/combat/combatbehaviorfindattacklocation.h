@@ -50,7 +50,13 @@ public:
         CHECK_RANGE,
         CHECK_AIM,
     };
-    CombatPathingGoalPolicyFindAttackLocation(CombatAimController * apAimController, const CombatRange & arOptimalRange, const CombatRange & arMaximumRange);
+    CombatPathingGoalPolicyFindAttackLocation(CombatAimController * apAimController, const CombatRange & arOptimalRange, const CombatRange & arMaximumRange) :
+        spAimController(apAimController),
+        OptimalRange(arOptimalRange),
+        MaximumRange(arMaximumRange),
+        LOSLocationOffset(NiPoint3::ZERO),
+        GoalLocation(NiPoint3::ZERO) {
+    }
     CombatPathingGoalPolicyFindAttackLocation() 
         : OptimalRange(0.0f, 0.0f), MaximumRange(0.0f, 0.0f), LOSLocationOffset(NiPoint3::ZERO), GoalLocation(NiPoint3::ZERO) {}
     CombatPathingGoalPolicy::RESULT IsGoal(const CombatNavmeshSearchNode & arNode);

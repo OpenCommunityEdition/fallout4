@@ -42,7 +42,7 @@ protected:
     virtual void controlDeletedCallback(hkaAnimationControl *);
     void sampleAndCombineInternal(hkQsTransformf *, unsigned int, float *, unsigned int, bool) const;
     void sampleAndCombineIndividual(unsigned int, const short *, hkQsTransformf *, unsigned int, const short *, float *) const;
-    hkArray<hkaAnimationControl *, hkContainerHeapAllocator> m_animationControls;  // 0x20
+    __declspec(align(16)) hkArray<hkaAnimationControl *, hkContainerHeapAllocator> m_animationControls;  // 0x20
     const hkaSkeleton * m_skeleton;  // 0x30
     float m_referencePoseWeightThreshold;  // 0x38
     int m_numQuantizedAnimations;  // 0x3c

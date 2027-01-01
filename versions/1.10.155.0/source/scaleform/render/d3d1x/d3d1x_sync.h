@@ -27,8 +27,18 @@ public:
 
 class FenceWrapperList : public Scaleform::Render::FenceWrapperList {
 public:
-    virtual void Shutdown();
-    void SetDevice(ID3D11Device *, ID3D11DeviceContext *);
+    virtual void Shutdown() {
+        pDevice = 0;
+        Scaleform::Render::FenceWrapperList::Shutdown();
+    }
+    void SetDevice(ID3D11Device *apID3D11Device, ID3D11DeviceContext *apID3D11DeviceContext) {
+        pDevice = apID3D11Device;
+        pDeviceCtx = apID3D11DeviceContext;
+        if (pDevice && apID3D11DeviceContext)
+            Initialize();
+        else
+            Shutdown();
+    }
     void SetDeviceContext(ID3D11DeviceContext *);
 protected:
     virtual Scaleform::Render::FenceWrapper * allocateWrapper();
@@ -41,7 +51,17 @@ public:
     RenderSync();
     bool SetDevice(ID3D11Device *, ID3D11DeviceContext *);
     virtual void BeginFrame();
-    virtual bool EndFrame();
+    virtual bool EndFrame() {
+        if (pDevice && pDeviceContext) {
+            if (!Scaleform::Render::RenderSync::EndFrame())
+                return false;
+            if (pNextEndFrameFence)
+                pNextEndFrameFence->pDeviceContext->End(pNextEndFrameFence->pQuery);
+            pNextEndFrameFence = 0;
+            return true;
+        }
+        return true;
+    }
     virtual void KickOffFences(Scaleform::Render::FenceType) {}
     void SetDeviceContext(ID3D11DeviceContext *);
 protected:

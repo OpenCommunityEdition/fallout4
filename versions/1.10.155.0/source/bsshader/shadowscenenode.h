@@ -15,6 +15,7 @@
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nitexture.h"
 #include "sdk/directx/include/d3dx9math.h"
+#undef small // rpcndr.h defines it, Havok has variables of this name
 
 class BSBitFieldHeapAllocator;
 class BSCompoundFrustum;

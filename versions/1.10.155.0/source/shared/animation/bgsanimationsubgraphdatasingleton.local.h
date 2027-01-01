@@ -50,6 +50,10 @@ private:
     SubGraphDataArray SubGraphDataArrayA[10];  // 0x0
     BSTSmallArray<unsigned int, 2> OwnedRaceA;  // 0x1e0
     unsigned char ucUseCount;  // 0x1f8
+#ifdef BETAVERSION
+public:
+    void RemapSubgraphData(const unsigned int aOriginalRaceFormID, const unsigned int aNewRaceFormID);
+#endif
 };
 
 namespace {

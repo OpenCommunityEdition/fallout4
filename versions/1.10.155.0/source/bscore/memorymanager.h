@@ -246,6 +246,12 @@ protected:
     IMemoryHeap *pDefaultHeap;
 #ifdef BETAVERSION
 public:
+    enum ThreadTrackOverRideMode {
+        TTORM_OFF,
+        TTORM_TRACKING_DISABLED,
+        TTORM_TRACKING_ENABLED,
+        TTORM_TOTAL,
+    };
     bool IsCompactableLocked(const CompactingStore::HandleType &arHandle) const;
     void ModSizeForLoadedModules();
     void WalkBlocks(IMemoryStoreBase::IBlockWalker &arBlockWalker);

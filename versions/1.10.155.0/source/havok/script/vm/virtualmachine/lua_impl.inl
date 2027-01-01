@@ -380,7 +380,7 @@ inline void hksi_lua_pushvalue(lua_State * state, int index) {
 
 inline void lua_pushvalue(lua_State * state, int index) { hksi_lua_pushvalue(state, index); }
 
-inline void hksi_lua_remove(lua_State * state, int index) {
+__forceinline void hksi_lua_remove(lua_State * state, int index) {
     HksObject * top = state->m_apistack.top;
     int i = index;
     if (index > 0) {

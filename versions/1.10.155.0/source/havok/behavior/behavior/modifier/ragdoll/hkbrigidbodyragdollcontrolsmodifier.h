@@ -29,7 +29,7 @@ public:
     virtual hkbNode * cloneNode(hkbBehaviorGraph &) const;
     virtual void modify(const hkbContext &, hkbGeneratorOutput &);
     static const hkInternalClassMember Members[0];
-    hkbRigidBodyRagdollControlData m_controlData;  // 0x60
+    __declspec(align(16)) hkbRigidBodyRagdollControlData m_controlData;  // 0x60
     hkRefPtr<hkbBoneIndexArray> m_bones;  // 0xa0
     float m_animationBlendFraction;  // 0xa8
 };

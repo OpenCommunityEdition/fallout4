@@ -12,6 +12,51 @@ namespace hks {
 class CompilerTokens {
 public:
     static const int c_firstTokenId = 0x400000;  // the characters are tokens too
+
+    enum {
+        TK_AND = c_firstTokenId + 1,
+        TK_BREAK,
+        TK_DO,
+        TK_ELSE,
+        TK_ELSEIF,
+        TK_END,
+        TK_FALSE,
+        TK_FOR,
+        TK_FUNCTION,
+        TK_IF,
+        TK_IN,
+        TK_LOCAL,
+        TK_NIL,
+        TK_NOT,
+        TK_OR,
+        TK_REPEAT,
+        TK_RETURN,
+        TK_THEN,
+        TK_TRUE,
+        TK_UNTIL,
+        TK_WHILE,
+        TK_HSTRUCTURE,
+        TK_HMAKE,
+        TK_INVALID,
+        TK_CONCAT,
+        TK_DOTS,
+        TK_EQ,
+        TK_GE,
+        TK_LE,
+        TK_NE,
+        TK_NUMBER,
+        TK_LIGHTUSERDATA,
+        TK_UI64,
+        TK_NAME,
+        TK_STRING,
+        TK_EOS,
+        TK_BOM_INVALID,
+        TK_BOM_UTF8,
+        TK_BOM_UTF16LE,
+        TK_BOM_UTF16BE,
+        TK_BOM_UTF32LE,
+        TK_BOM_UTF32BE,
+    };
 };
 
 class CompilerToken {

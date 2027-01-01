@@ -22,7 +22,7 @@ BSSimpleList<T>::~BSSimpleList() {
 
 template <class T>
 bool BSSimpleList<T>::IsEmpty() const {
-    return !m_pkNext && !m_item;
+    return !m_pkNext && m_item == 0;
 }
 
 template <class T>
@@ -35,7 +35,7 @@ bool BSSimpleList<T>::IsInList(const T &item) const {
 
 template <class T>
 void BSSimpleList<T>::SetItem(const T &item) {
-    if (item)
+    if (item != 0)
         m_item = item;
 }
 
@@ -56,8 +56,8 @@ BSSimpleList<T> *BSSimpleList<T>::GetNext() const {
 
 template <class T>
 void BSSimpleList<T>::AddHead(const T &item, BSSimpleList<T> *(*apAllocateFn)(T, void *), void *apArg) {
-    if (item) {
-        if (m_item) {
+    if (item != 0) {
+        if (m_item != 0) {
             BSSimpleList<T> *pkNode = apAllocateFn ? apAllocateFn(m_item, apArg) : new BSSimpleList<T>(m_item);
             pkNode->m_pkNext = m_pkNext;
             m_pkNext = pkNode;
@@ -70,7 +70,7 @@ void BSSimpleList<T>::AddHead(const T &item, BSSimpleList<T> *(*apAllocateFn)(T,
 
 template <class T>
 void BSSimpleList<T>::Remove(const T &item, void (*apDeallocateFn)(BSSimpleList<T> *, void *), void *apArg) {
-    if (item && !IsEmpty()) {
+    if (item != 0 && !IsEmpty()) {
         BSSimpleList<T> *pkFirst = this;
         BSSimpleList<T> *pkSecond = this;
         while (pkFirst && pkFirst->m_item != item) {
@@ -125,7 +125,7 @@ unsigned int BSSimpleList<T>::ItemsInList() const {
     unsigned int uiCount = 0;
     const BSSimpleList<T> *pkNode = this;
     while (pkNode) {
-        if (pkNode->m_item)
+        if (pkNode->m_item != 0)
             ++uiCount;
         pkNode = pkNode->m_pkNext;
     }
@@ -134,11 +134,11 @@ unsigned int BSSimpleList<T>::ItemsInList() const {
 
 template <class T>
 void BSSimpleList<T>::AddTail(const T &item, BSSimpleList<T> *(*apAllocateFn)(T, void *), void *apArg) {
-    if (item) {
+    if (item != 0) {
         BSSimpleList<T> *pkNode = this;
         while (pkNode->m_pkNext)
             pkNode = pkNode->m_pkNext;
-        if (pkNode->m_item) {
+        if (pkNode->m_item != 0) {
             if (apAllocateFn)
                 pkNode->m_pkNext = apAllocateFn(item, apArg);
             else
@@ -230,12 +230,12 @@ void BSSimpleList<T>::Sort(int (*apCompareFn)(T, T)) {
 // Puts an item in a sorted list, before those that are greater or equal.
 template <class T>
 void BSSimpleList<T>::Insert(T apNewItem, int (*apCompareFn)(T, T), BSSimpleList<T> *(*apAllocateFn)(T, void *), void *apArg) {
-    if (apNewItem) {
+    if (apNewItem != 0) {
         bool bInserted = false;
         BSSimpleList<T> *pkPrevious = nullptr;
         BSSimpleList<T> *pkNode = this;
         while (pkNode && !bInserted) {
-            if (!pkNode->m_item) {
+            if (pkNode->m_item == 0) {
                 pkNode->m_item = apNewItem;
                 bInserted = true;
             } else if (apCompareFn(apNewItem, pkNode->m_item) <= 0) {

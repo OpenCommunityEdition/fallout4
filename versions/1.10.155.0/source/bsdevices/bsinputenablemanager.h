@@ -48,7 +48,7 @@ public:
         iOldOtherEventFlag(aiOldEventFlag),
         eSenderID(aeSenderID) {
     }
-    int QOtherEventFlag() const;
+    int QOtherEventFlag() const { return iNewOtherEventFlag; }
     int QOldOtherEventFlag() const { return iOldOtherEventFlag; }
     UserEvents::SENDER_ID QSenderID() const;
 private:

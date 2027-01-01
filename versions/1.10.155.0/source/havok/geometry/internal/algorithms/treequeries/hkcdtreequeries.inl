@@ -195,7 +195,7 @@ inline void hkcdTreeQueries<STACK, STACK_SIZE, STACKLESS_FLAGS>::aabbOverlapsNoE
 
 template <template <int, class> class STACK, int STACK_SIZE, int STACKLESS_FLAGS>
 template <class TREE, class QUERY>
-inline void hkcdTreeQueries<STACK, STACK_SIZE, STACKLESS_FLAGS>::aabbOverlapsNearMiss(const TREE &tree, const hkAabb &aabb, QUERY &query,
+void hkcdTreeQueries<STACK, STACK_SIZE, STACKLESS_FLAGS>::aabbOverlapsNearMiss(const TREE &tree, const hkAabb &aabb, QUERY &query,
                                                                                       hkAabb &nearMissAabb) {
     AabbOverlapsNearMissAabbWrapper<QUERY> masterQuery(query);
     masterQuery.m_aabb = aabb;
@@ -206,7 +206,7 @@ inline void hkcdTreeQueries<STACK, STACK_SIZE, STACKLESS_FLAGS>::aabbOverlapsNea
 
 template <template <int, class> class STACK, int STACK_SIZE, int STACKLESS_FLAGS>
 template <class TREE, class QUERY>
-inline unsigned int hkcdTreeQueries<STACK, STACK_SIZE, STACKLESS_FLAGS>::visible(const TREE &tree, const hkcdRay &ray, QUERY &query) {
+unsigned int hkcdTreeQueries<STACK, STACK_SIZE, STACKLESS_FLAGS>::visible(const TREE &tree, const hkcdRay &ray, QUERY &query) {
     VisibilityWrapper<QUERY> masterQuery(query);
     masterQuery.m_ray = ray;
     unary(tree, masterQuery);
@@ -215,7 +215,7 @@ inline unsigned int hkcdTreeQueries<STACK, STACK_SIZE, STACKLESS_FLAGS>::visible
 
 template <template <int, class> class STACK, int STACK_SIZE, int STACKLESS_FLAGS>
 template <class TREE, class QUERY>
-inline void hkcdTreeQueries<STACK, STACK_SIZE, STACKLESS_FLAGS>::rayCastExternal(const TREE &tree, const hkcdRay &ray, QUERY &query) {
+void hkcdTreeQueries<STACK, STACK_SIZE, STACKLESS_FLAGS>::rayCastExternal(const TREE &tree, const hkcdRay &ray, QUERY &query) {
     RayCastWrapperExternal<QUERY> masterQuery(query);
     masterQuery.m_ray = ray;
     unary(tree, masterQuery);
@@ -223,7 +223,7 @@ inline void hkcdTreeQueries<STACK, STACK_SIZE, STACKLESS_FLAGS>::rayCastExternal
 
 template <template <int, class> class STACK, int STACK_SIZE, int STACKLESS_FLAGS>
 template <class TREE, class QUERY>
-inline void hkcdTreeQueries<STACK, STACK_SIZE, STACKLESS_FLAGS>::aabbCastExternal(const TREE &tree, const hkcdRay &ray,
+void hkcdTreeQueries<STACK, STACK_SIZE, STACKLESS_FLAGS>::aabbCastExternal(const TREE &tree, const hkcdRay &ray,
                                                                                   const hkVector4f &halfExtents, QUERY &query) {
     AabbCastWrapperExternal<QUERY> masterQuery(query);
     masterQuery.m_ray = ray;
@@ -233,7 +233,7 @@ inline void hkcdTreeQueries<STACK, STACK_SIZE, STACKLESS_FLAGS>::aabbCastExterna
 
 template <template <int, class> class STACK, int STACK_SIZE, int STACKLESS_FLAGS>
 template <class TREE, class QUERY>
-inline hkSimdFloat32 hkcdTreeQueries<STACK, STACK_SIZE, STACKLESS_FLAGS>::closest(const TREE &tree, const hkVector4f &point, QUERY &query,
+hkSimdFloat32 hkcdTreeQueries<STACK, STACK_SIZE, STACKLESS_FLAGS>::closest(const TREE &tree, const hkVector4f &point, QUERY &query,
                                                                                   const hkSimdFloat32 &initialDistanceSquared) {
     ClosestFromPointWrapper<QUERY> masterQuery(query);
     masterQuery.m_point = point;
@@ -245,7 +245,7 @@ inline hkSimdFloat32 hkcdTreeQueries<STACK, STACK_SIZE, STACKLESS_FLAGS>::closes
 
 template <template <int, class> class STACK, int STACK_SIZE, int STACKLESS_FLAGS>
 template <class TREE, class QUERY>
-inline hkSimdFloat32 hkcdTreeQueries<STACK, STACK_SIZE, STACKLESS_FLAGS>::closest(const TREE &tree, const hkAabb &aabb, QUERY &query,
+hkSimdFloat32 hkcdTreeQueries<STACK, STACK_SIZE, STACKLESS_FLAGS>::closest(const TREE &tree, const hkAabb &aabb, QUERY &query,
                                                                                   const hkSimdFloat32 &initialDistanceSquared) {
     ClosestFromAabbWrapper<QUERY> masterQuery(query);
     aabb.getCenter(masterQuery.m_center);

@@ -59,7 +59,7 @@ struct hknpShapeInstance {
         return getFlags() & SCALE_SURFACE ? hknpShape::SCALE_SURFACE : hknpShape::SCALE_VERTICES;
     }
     unsigned short getShapeTag() const { return m_shapeTag; }
-    bool isEnabled() const { return (getFlags() & IS_ENABLED) != 0; }
+    bool isEnabled() const { return (getFlags() & IS_ENABLED) ? true : false; }
     int getShapeMemorySize() const { return m_transform.getColumn<2>().getInt24W(); }
     int getLeafIndex() const { return m_transform.getColumn<3>().getInt24W(); }
     void getFullTransform(hkTransformf &) const;

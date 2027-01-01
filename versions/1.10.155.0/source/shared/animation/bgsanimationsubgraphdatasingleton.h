@@ -56,6 +56,10 @@ private:
     BSTHashMap<unsigned int, unsigned int, BSTDefaultScatterTable> RaceToSubGraphDataIndexMap;  // 0x8
     BSTArray<RaceSubGraphData, BSTArrayHeapAllocator> RaceSubGraphDataA;  // 0x38
     BSReadWriteLock DataLock;  // 0x50
+#ifdef BETAVERSION
+public:
+    void RemapSubgraphData(const unsigned int aOriginalRaceFormID, const unsigned int aNewRaceFormID);
+#endif
 };
 
 struct SubGraphData {

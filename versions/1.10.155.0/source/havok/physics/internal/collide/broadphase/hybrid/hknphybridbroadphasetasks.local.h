@@ -6,7 +6,7 @@ class hkStringBuf;
 class hknpHybridBroadPhaseTaskContext;
 struct hknpBodyIdPair;
 
-class hknpHBPUpdateDirtyBodiesTask : public hkTask {
+class __declspec(align(16)) hknpHBPUpdateDirtyBodiesTask : public hkTask {
 public:
     hknpHBPUpdateDirtyBodiesTask(hknpHybridBroadPhaseTaskContext *ctx);
     virtual void process();
@@ -33,7 +33,7 @@ public:
     hkBlockStream<hknpBodyIdPair> m_bodyPairsStream;
 };
 
-class hknpHBPFinishUpdateTask : public hkTask {
+class __declspec(align(16)) hknpHBPFinishUpdateTask : public hkTask {
 public:
     hknpHBPFinishUpdateTask(hknpHybridBroadPhaseTaskContext *ctx);
     virtual void process();

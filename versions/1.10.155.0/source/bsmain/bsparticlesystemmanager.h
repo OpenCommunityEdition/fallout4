@@ -55,7 +55,10 @@ public:
     void QueueMPS(BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits> >::CArgs>, BSResource::EntryDB<BSModelDB::DBTraits> > &aHandle, bool abAlwaysLoaded, unsigned int auiIndex, unsigned int auiParticleCap, BSValueNode *apValueNode);
     void AddMasterParticleSystem(BSMasterParticleSystem *apMasterParticleSystem) { AttachChild(apMasterParticleSystem, true); }
     void RemoveMasterParticleSystem(unsigned int auiIndex);
-    void RemoveMasterParticleSystem(BSMasterParticleSystem *auiIndex);
+    void RemoveMasterParticleSystem(BSMasterParticleSystem *auiIndex) {
+        NiPointer<NiAVObject> spPointer(0);
+        DetachChild(auiIndex, spPointer);
+    }
     BSMasterParticleSystem *GetMasterParticleSystem(unsigned int auiIndex) const;
     static BSParticleSystemManager *GetMasterParticleSystemManager() { return spInstance; }
     static void SetMasterParticleSystemManager(BSParticleSystemManager *apInstance) { spInstance = apInstance; }

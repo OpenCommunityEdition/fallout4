@@ -289,7 +289,9 @@ public:
     void SetText(const wchar_t *, unsigned __int64);
     void SetText(const char *, unsigned __int64);
     void ParseHtml(const wchar_t *, unsigned __int64, bool, Scaleform::ArrayDH<Scaleform::Render::Text::StyledText::HTMLImageTagInfo, 2, Scaleform::ArrayDefaultPolicy> *, const Scaleform::Render::Text::StyleManagerBase *, const Scaleform::Render::Text::TextFormat *, const Scaleform::Render::Text::ParagraphFormat *);
-    void ParseHtml(const char *, unsigned __int64, Scaleform::ArrayDH<Scaleform::Render::Text::StyledText::HTMLImageTagInfo, 2, Scaleform::ArrayDefaultPolicy> *, const Scaleform::Render::Text::StyleManagerBase *, const Scaleform::Render::Text::TextFormat *, const Scaleform::Render::Text::ParagraphFormat *);
+    void ParseHtml(const char *apString, unsigned __int64 aiValue, Scaleform::ArrayDH<Scaleform::Render::Text::StyledText::HTMLImageTagInfo, 2, Scaleform::ArrayDefaultPolicy> *apArrayDH, const Scaleform::Render::Text::StyleManagerBase *apStyleManagerBase, const Scaleform::Render::Text::TextFormat *apTextFormat, const Scaleform::Render::Text::ParagraphFormat *apParagraphFormat) {
+        ParseHtml(apString, aiValue, false, apArrayDH, apStyleManagerBase, apTextFormat, apParagraphFormat);
+    }
     void ParseHtml(const char *, unsigned __int64, bool, Scaleform::ArrayDH<Scaleform::Render::Text::StyledText::HTMLImageTagInfo, 2, Scaleform::ArrayDefaultPolicy> *, const Scaleform::Render::Text::StyleManagerBase *, const Scaleform::Render::Text::TextFormat *, const Scaleform::Render::Text::ParagraphFormat *);
     void ParseHtml(const Scaleform::String &, bool, Scaleform::ArrayDH<Scaleform::Render::Text::StyledText::HTMLImageTagInfo, 2, Scaleform::ArrayDefaultPolicy> *, const Scaleform::Render::Text::StyleManagerBase *, const Scaleform::Render::Text::TextFormat *, const Scaleform::Render::Text::ParagraphFormat *);
     bool MayHaveUrl() const { return pDocument->MayHaveUrl(); }

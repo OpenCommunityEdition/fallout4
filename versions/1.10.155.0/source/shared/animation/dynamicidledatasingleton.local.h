@@ -39,3 +39,8 @@ private:
     BSTHashMap<unsigned int, BSTArray<DynamicIdleDataSingletonHelper::FileInfo, BSTArrayHeapAllocator> *, BSTDefaultScatterTable> DirectoryToFileLookup;  // 0x18
     BSReadWriteLock DataLock;  // 0x48
 };
+
+// One file per directory: the name is not compared.
+inline bool operator==(const DynamicIdleDataSingletonHelper::FileInfo &arLhs, const DynamicIdleDataSingletonHelper::FileInfo &arRhs) {
+    return arLhs.FilePath == arRhs.FilePath;
+}

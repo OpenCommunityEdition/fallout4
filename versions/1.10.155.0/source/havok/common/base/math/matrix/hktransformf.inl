@@ -101,7 +101,9 @@ __forceinline void hkTransformf::_setMulInverseMul(const hkTransformf &bTa, cons
     for (int i = 3; i >= 0; i--) {
         getColumn(i)._setRotatedInverseDir(bTa.getRotation(), bTc.getColumn(i));
     }
-    m_translation._setTransformedInversePos(bTa, bTc.m_translation);
+    hkVector4f h;
+    h.setSub(bTc.m_translation, bTa.m_translation);
+    m_translation._setRotatedInverseDir(bTa.getRotation(), h);
 }
 
 __forceinline void hkTransformf::setRows4(const hkVector4f &r0, const hkVector4f &r1, const hkVector4f &r2, const hkVector4f &r3) {

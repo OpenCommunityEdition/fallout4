@@ -1211,8 +1211,9 @@ private:
 
     template <class T>
     Pickable<T> PrepareClassTraits(T *tr) {
+        VMAppDomain &domain = GetSystemAppDomain();
         InstanceTraits::Traits &itr = tr->GetInstanceTraits();
-        RegisterClassTraits(itr.GetName(), itr.GetNamespace(), *tr, GetSystemAppDomain());
+        RegisterClassTraits(itr.GetName(), itr.GetNamespace(), *tr, domain);
         return Pickable<T>(tr);
     }
 };

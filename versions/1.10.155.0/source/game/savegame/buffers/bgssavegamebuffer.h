@@ -172,7 +172,8 @@ public:
         unsigned int iNewPosition = iBufferPosition + sizeof(T);
         if (iNewPosition > iBufferSize)
             ExpandBuffer(iNewPosition);
-        *reinterpret_cast<T *>(BGSSaveLoadBufferPointer(Buffer) + iBufferPosition) = aData;
+        T *pBuffer = reinterpret_cast<T *>(BGSSaveLoadBufferPointer(Buffer) + iBufferPosition);
+        *pBuffer = aData;
         iBufferPosition = iNewPosition;
     }
 

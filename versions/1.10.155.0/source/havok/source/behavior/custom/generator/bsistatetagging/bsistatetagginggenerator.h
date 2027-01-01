@@ -32,7 +32,7 @@ public:
     virtual bool canRecycleOutput() const;
     virtual void updateSync(const hkbContext &);
     static const hkInternalClassMember Members[0];
-    hkbGenerator * m_pDefaultGenerator;  // 0x90
+    __declspec(align(16)) hkbGenerator * m_pDefaultGenerator;  // 0x90
     int m_iStateToSetAs;  // 0x98
     int m_iPriority;  // 0x9c
 };

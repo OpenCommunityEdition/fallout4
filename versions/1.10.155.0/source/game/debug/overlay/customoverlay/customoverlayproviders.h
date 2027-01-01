@@ -69,9 +69,19 @@ void RegisterProvider(const BSFixedString &asName, IFormProvider *apProvider);
 void RegisterProvider(const BSFixedString &asName, IDisplayProvider *apProvider);
 void RegisterProvider(const BSFixedString &asName, IActionProvider *apProvider);
 
+void RemoveBoolProvider(const BSFixedString &asName);
+void RemoveFormProvider(const BSFixedString &asName);
+void RemoveDisplayProvider(const BSFixedString &asName);
+void RemoveActionProvider(const BSFixedString &asName);
+
+IBoolProvider *GetBoolProvider(const BSFixedString &asName);
+IFormProvider *GetFormProvider(const BSFixedString &asName);
+IDisplayProvider *GetDisplayProvider(const BSFixedString &asName);
+IActionProvider *GetActionProvider(const BSFixedString &asName);
+
 template <class T>
 struct AutoRegisterProvider {
-    AutoRegisterProvider(const char *asName) { RegisterProvider(asName, &provider); }
+    AutoRegisterProvider(const char *asName) { RegisterProvider(BSFixedString(asName), &provider); }
 
     T provider;
 };

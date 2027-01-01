@@ -122,7 +122,12 @@ public:
 };
 
 struct HALInitParams {
-    HALInitParams(Scaleform::Render::MemoryManager * mmanager, unsigned long halConfigFlags, void * renderThreadId);
+    HALInitParams(Scaleform::Render::MemoryManager * mmanager, unsigned long halConfigFlags, void * renderThreadId) :
+        pMemoryManager(mmanager),
+        ConfigFlags(halConfigFlags),
+        RenderThreadId(renderThreadId),
+        RenderQueueSize(256) {
+    }
     Scaleform::Render::MemoryManager * pMemoryManager;  // 0x0
     unsigned int ConfigFlags;  // 0x8
     void * RenderThreadId;  // 0x10

@@ -79,7 +79,7 @@ private:
 
 class TrapEntry : public ZoneEntry {
 public:
-    TrapEntry(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef, hknpBodyId aBodyId);
+    TrapEntry(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef, hknpBodyId aBodyId) : ZoneEntry(ahRef, aBodyId) {}
     virtual void Run(const bhkWorld &arWorld, bool &abShouldDelete);
 };
 

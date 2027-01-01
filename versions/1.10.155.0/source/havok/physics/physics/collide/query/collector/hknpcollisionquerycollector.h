@@ -16,7 +16,7 @@ public:
     virtual int getNumHits() const = 0;
     virtual const hknpCollisionResult *getHits() const = 0;
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hknpCollisionQueryCollector);
-    hknpCollisionQueryCollector();
+    hknpCollisionQueryCollector() : m_hints(0) { m_earlyOutThreshold = hkSimdFloat32::getConstant<HK_QUADREAL_HIGH>(); }
     virtual ~hknpCollisionQueryCollector() {}
     const hkSimdFloat32 &getEarlyOutThreshold() const { return m_earlyOutThreshold; }
     int m_hints;

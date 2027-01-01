@@ -7,10 +7,6 @@
 #include <directxmath.h>
 #include "bsgraphics/bsgraphicstypes.h"
 #include "bsgraphics/win32/bsgraphicsrenderer_win32.h"
-#ifdef BETAVERSION
-namespace BSGraphics { struct RenderStatsEntry; }
-namespace BSGraphics { struct ShaderMacro; }
-#endif
 
 class BSDynamicTriShape;
 class BSFixedString;
@@ -28,12 +24,14 @@ class NiStream;
 class NiTexture;
 class NiTransform;
 template <class T> class BSScrapArray;
-namespace BSGraphics { class Buffer; class ByteBuffer; class CmdBuffer; class ComputeShader; class ConstantGroup; class Context; class DomainShader; class DynamicLineShape; class DynamicTriShape; class DynamicTriShapeData; class DynamicTriShapeDrawData; class HullShader; class IndexBuffer; class LineShape; class OcclusionQuery; class PixelShader; class StructuredBuffer; class Texture; class TextureAccess; class TriShape; class TriShapeDataAccess; class VertexBuffer; class VertexShader; struct ApplicationWindowProperties; struct CommandBufferPlatform; struct CommandBufferShaderResource; struct CommandBufferTexture; struct CubeMapRenderTargetProperties; struct DepthStencilTargetProperties; struct RenderTargetProperties; struct RendererInitOSData; struct RendererInitReturn; struct RendererInitWindowData; struct RendererShadowState; struct RendererSwapChainData; struct ScaleformRendererParameters; struct TextureHeader; struct TextureInfo; struct TextureStreamData; struct ViewData; }
+namespace BSGraphics { class Buffer; class ByteBuffer; class CmdBuffer; class ComputeShader; class ConstantGroup; class Context; class DomainShader; class DynamicLineShape; class DynamicTriShape; class DynamicTriShapeData; class DynamicTriShapeDrawData; class HullShader; class IndexBuffer; class LineShape; class OcclusionQuery; class PixelShader; class RenderTargetManager; class StructuredBuffer; class Texture; class TextureAccess; class TriShape; class TriShapeDataAccess; class VertexBuffer; class VertexShader; struct ApplicationWindowProperties; struct CommandBufferPlatform; struct CommandBufferShaderResource; struct CommandBufferTexture; struct CubeMapRenderTargetProperties; struct DepthStencilTargetProperties; struct RenderTargetProperties; struct RendererInitOSData; struct RendererInitReturn; struct RendererInitWindowData; struct RendererShadowState; struct RendererSwapChainData; struct ScaleformRendererParameters; struct TextureHeader; struct TextureInfo; struct TextureStreamData; struct ViewData; }
 namespace BSTextureStreamer { struct ChunkDesc; struct ChunkReadDesc; struct Stream; template <class T> struct NativeDesc; }
 
 namespace BSGraphics {
 
 class Renderer {
+    friend class RenderTargetManager;
+
 public:
     typedef void (*ResetRenderTargetsFunc)();
     Renderer();
@@ -445,32 +443,6 @@ public:
     void (*ResetRenderTargets)();  // 0x8
 private:
     BSGraphics::RendererData Data;  // 0x10
-#ifdef BETAVERSION
-public:
-    void SynchronizeCPUGPUData(BSGraphics::TriShape *apShape);
-    BSGraphics::VertexShader *CompileVertexShaderFromBuffer(const char *apBuffer, unsigned __int64 auiBufferSize);
-    BSGraphics::VertexShader *CompileVertexShaderFromBuffer(const char *apBuffer, unsigned int auiBufferSize, const char *apFilename, const char *apShaderName, const BSGraphics::ShaderMacro *apMacros, unsigned int auiID, unsigned int auiConstantCount, const char * (*apConstantNameFunc)(unsigned int));
-    BSGraphics::HullShader *CompileHullShaderFromBuffer(const char *apBuffer, unsigned int auiBufferSize, const char *apFilename, const char *apShaderName, const BSGraphics::ShaderMacro *apMacros, unsigned int auiID, unsigned int auiConstantCount, const char * (*apConstantNameFunc)(unsigned int));
-    BSGraphics::DomainShader *CompileDomainShaderFromBuffer(const char *apBuffer, unsigned int auiBufferSize, const char *apFilename, const char *apShaderName, const BSGraphics::ShaderMacro *apMacros, unsigned int auiID, unsigned int auiConstantCount, const char * (*apConstantNameFunc)(unsigned int));
-    BSGraphics::PixelShader *CompilePixelShaderFromBuffer(const char *apBuffer, unsigned __int64 auiBufferSize);
-    BSGraphics::PixelShader *CompilePixelShaderFromBuffer(const char *apBuffer, unsigned int auiBufferSize, const char *apFilename, const char *apShaderName, const BSGraphics::ShaderMacro *apMacros, unsigned int auiID, unsigned int auiConstantCount, const char * (*apConstantNameFunc)(unsigned int));
-    BSGraphics::ComputeShader *CompileComputeShaderFromBuffer(const char *apBuffer, unsigned int auiBufferSize, const char *apFilename, const char *apShaderName, const BSGraphics::ShaderMacro *apMacros, unsigned int auiID, unsigned int auiConstantCount, const char * (*apConstantNameFunc)(unsigned int));
-    void SetCurrentRenderStatsGroup(unsigned int aRSG);
-    unsigned int QCurrentRenderStatsGroup() const;
-    void SetRenderStatsGroup(BSGraphics::RenderStatsGroup aeRSG);
-    void ClearRenderStats();
-    void ClearRenderStats(BSGraphics::RenderStatsEntry *apRenderStatsA);
-    BSGraphics::RenderStatsEntry *GetRenderStatsTotal();
-    BSGraphics::RenderStatsEntry *GetRenderStatsTotal(BSGraphics::RenderStatsEntry *apRenderStatsA);
-    void AddRenderStats(unsigned int aTriCount);
-    void AddRenderStats(BSGraphics::RenderStatsEntry *apRenderStatsA, unsigned int aTriCount);
-    void SetRenderStatsTextureMemory(unsigned __int64);
-    void SetRenderStatsTextureMemory(BSGraphics::RenderStatsEntry *, unsigned __int64);
-    void AppendRenderStats(const BSGraphics::RenderStatsEntry *);
-    void AppendRenderStats(const BSGraphics::RenderStatsEntry *, BSGraphics::RenderStatsEntry *);
-    BSGraphics::RenderStatsEntry *QRenderStats(BSGraphics::RenderStatsGroup aRSG);
-    void SetPresentInterval(unsigned int aInterval);
-#endif
 };
 
 }  // namespace BSGraphics

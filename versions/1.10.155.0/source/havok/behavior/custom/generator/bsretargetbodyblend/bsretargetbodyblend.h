@@ -27,6 +27,6 @@ public:
     virtual hkbNode * cloneNode(hkbBehaviorGraph &) const;
     virtual void generate(const hkbContext &, const hkbGeneratorOutput **, hkbGeneratorOutput &, float) const;
     static const hkInternalClassMember Members[0];
-    hkbGenerator * m_pDefaultGenerator;  // 0x90
+    __declspec(align(16)) hkbGenerator * m_pDefaultGenerator;  // 0x90
     hkbGenerator * m_pTargetGenerator;  // 0xa0
 };

@@ -29,6 +29,6 @@ public:
     virtual int getMaxNumChildren(int);
     virtual void getChildren(int, hkbNode::ChildrenInfo &);
     static const hkInternalClassMember Members[0];
-    hkbModifier * m_pOnActivateModifier;  // 0x60
+    __declspec(align(16)) hkbModifier * m_pOnActivateModifier;  // 0x60
     hkbModifier * m_pOnDeactivateModifier;  // 0x70
 };

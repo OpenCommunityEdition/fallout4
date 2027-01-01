@@ -182,7 +182,7 @@ public:
     AgentFuncs m_agent2Func[64];
     int m_numAgent3Types;
     __declspec(align(16)) unsigned char m_agent3Types[35][35];
-    unsigned char m_agent3TypesPred[35][35];
+    __declspec(align(16)) unsigned char m_agent3TypesPred[35][35];
     Agent3FuncsIntern m_agent3Func[18];
     signed char m_collisionQualityTable[10][10];
     hkpCollisionQualityInfo m_collisionQualityInfo[8];

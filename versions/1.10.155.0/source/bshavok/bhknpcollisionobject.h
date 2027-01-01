@@ -212,8 +212,4 @@ public:
 private:
     NiPointer<bhkNPCollisionObject> spCollisionObject;
     NiTransform OffsetTransf;
-#ifdef BETAVERSION
-public:
-    bhkNPCollisionObject *QProxyCollisionObject() const;
-#endif
 };

@@ -20,7 +20,7 @@ private:
 public:
     ArmorRatingVisitorBase(const Actor &arActor, bool abCheckEquipped);
     float QArmorRating() const { return fRating; }
-    BSContainer::ForEachResult operator()(const BGSInventoryItem &arItem, unsigned int auiStackID);
+    BSContainer::ForEachResult operator()(const BGSInventoryItem &arItem, unsigned int auiStackID = UINT_MAX);
 private:
     ActorUtils::ArmorRatingVisitorBase &operator=(const ActorUtils::ArmorRatingVisitorBase &);
     const Actor &rActor;

@@ -71,7 +71,7 @@ protected:
 
 class CombatEquippedItem {
 public:
-    CombatEquippedItem(CombatInventoryItem * apItem);
+    CombatEquippedItem(CombatInventoryItem * apItem) : spItem(apItem), fEquippedTimeStamp(AITimer::QTimer()) {}
     CombatEquippedItem() { spItem = 0; }
     const NiPointer<CombatInventoryItem> & QItem() const { return spItem; }
     float QEquipTime() const { return fEquippedTimeStamp.ElapsedTime(); }

@@ -8,6 +8,7 @@ namespace hkbInternal {
 namespace hks {
 
 class DebugInstance {
+    friend class Debugger;
 public:
     struct RuntimeProfilerStats {
         int hksTime;  // 0x0

@@ -236,8 +236,8 @@ class ImageData {
 public:
     ImageData(Scaleform::Render::ImageFormat, unsigned long, unsigned long, unsigned __int64, unsigned char *);
     ImageData(Scaleform::Render::ImageFormat, unsigned int, bool);
-    ImageData();
-    ~ImageData();
+    ImageData() : Format(Scaleform::Render::Image_None), Use(0), Flags(0), LevelCount(0), RawPlaneCount(1), pPlanes(&Plane0) {}
+    ~ImageData() { freePlanes(); }
     Scaleform::Render::ImageData & operator=(const Scaleform::Render::ImageData &);
     void Clear();
     bool Initialize(const Scaleform::Render::ImageData &, unsigned int, unsigned int);

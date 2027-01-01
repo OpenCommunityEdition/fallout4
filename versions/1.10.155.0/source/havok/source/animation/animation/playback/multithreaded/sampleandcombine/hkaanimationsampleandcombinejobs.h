@@ -24,7 +24,7 @@ public:
 protected:
     hkaAnimationSampleAndCombineJobBase(hkaAnimationSampleAndCombineJobBase::JobSubType, unsigned short);
 public:
-    unsigned int m_bufferSize;  // 0x10
+    __declspec(align(16)) unsigned int m_bufferSize;  // 0x10
     hkaJobDoneNotifier m_jobDoneNotifier;  // 0x18
 };
 

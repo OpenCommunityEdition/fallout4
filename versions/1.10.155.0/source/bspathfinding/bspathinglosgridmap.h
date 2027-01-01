@@ -5,6 +5,7 @@
 #include "bscore/bsthashmap.h"
 #include "bspathfinding/bsnavmeshinfo.h"
 #include "bspathfinding/bspathinglocation.h"
+#include "bspathfinding/bspathingstreamhelper.h"
 #include "bspathfinding/imovementparameters.h"
 
 class BSNavmesh;
@@ -110,3 +111,40 @@ private:
     BSNavmeshInfo * pNavMeshInfo;  // 0x28
     unsigned int iNavMeshGridCellIndex;  // 0x30
 };
+
+// The grids and cells belong to the map: reading makes new ones.
+namespace BSPathingStream {
+
+template <>
+struct Trait<BSPathingLOSGridCell *> {
+    static bool Write(BSPathingStreamWrite &arStream, const BSPathingLOSGridCell *apVal) {
+        apVal->Write(arStream);
+        return true;
+    }
+
+    static bool Read(BSPathingStreamRead &arStream, BSPathingLOSGridCell *&arpVal) {
+        arpVal = new BSPathingLOSGridCell();
+        arpVal->Read(arStream);
+        return true;
+    }
+
+    static BSPathingLOSGridCell *GetDefault() { return nullptr; }
+};
+
+template <>
+struct Trait<BSPathingLOSGrid *> {
+    static bool Write(BSPathingStreamWrite &arStream, const BSPathingLOSGrid *apVal) {
+        apVal->Write(arStream);
+        return true;
+    }
+
+    static bool Read(BSPathingStreamRead &arStream, BSPathingLOSGrid *&arpVal) {
+        arpVal = new BSPathingLOSGrid();
+        arpVal->Read(arStream);
+        return true;
+    }
+
+    static BSPathingLOSGrid *GetDefault() { return nullptr; }
+};
+
+}  // namespace BSPathingStream

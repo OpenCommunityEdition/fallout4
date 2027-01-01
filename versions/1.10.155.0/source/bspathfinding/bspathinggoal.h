@@ -52,7 +52,7 @@ public:
     BSPathingGoal::GOAL_RADIUS_TYPE QRadiusType() const { return static_cast<BSPathingGoal::GOAL_RADIUS_TYPE>(Location.QClientByte() & 3); }
     void SetRadiusType(BSPathingGoal::GOAL_RADIUS_TYPE aeType) { Location.SetClientByteMasked(aeType, GOAL_RADIUS_MASK); }
     void SetGoalRadius(float afRadius, BSPathingGoal::GOAL_RADIUS_TYPE aeType);
-    void SetGoalRadius(float afRadius);
+    void SetGoalRadius(float afRadius) { fGoalRadius = afRadius <= 0.0f ? FLT_MAX : afRadius; }
     float QGoalRadius() const { return fGoalRadius; }
     BSPathingGoal::GOAL_HEIGHT_TYPE QHeightType() const {
         return static_cast<BSPathingGoal::GOAL_HEIGHT_TYPE>(Location.QClientByte() & 0x10);

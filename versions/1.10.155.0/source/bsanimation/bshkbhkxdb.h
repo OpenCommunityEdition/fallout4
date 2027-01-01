@@ -206,6 +206,15 @@ public:
     bool AddhkxRequestExtensionFixed(const char * apFilename);
     virtual void GenerateKey();
     void SetCallback(void * apArg, void (*apCallback)(void *));
+
+    // Calls arFunctor(name, handle) for the requested files until it returns Stop.
+    template <class Functor>
+    void ForEachLoadedHandle(Functor &arFunctor) const {
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        for (unsigned int i = 0; i < QRequestedHandles().QSize() && eResult == BSContainer::Continue; ++i)
+            eResult = arFunctor(QRequestedHandles()[i].Name, QRequestedHandles()[i].Handle);
+    }
+
 private:
     BShkbHkxDB::QueuedHandles & operator=(const BShkbHkxDB::QueuedHandles &);
     virtual void OnErrorImpl(const BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *, BSResource::EntryDBTraits<BShkbHkxDB::DBTraits, BSResource::EntryDB<BShkbHkxDB::DBTraits> >::CArgs>, BSResource::EntryDB<BShkbHkxDB::DBTraits> > &, const BSFixedString &, BSResource::ErrorCode);

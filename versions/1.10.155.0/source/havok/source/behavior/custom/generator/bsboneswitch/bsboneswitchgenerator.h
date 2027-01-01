@@ -36,6 +36,6 @@ public:
     virtual bool canRecycleOutput() const;
     virtual void updateSync(const hkbContext &);
     static const hkInternalClassMember Members[0];
-    hkbGenerator * m_pDefaultGenerator;  // 0x90
+    __declspec(align(16)) hkbGenerator * m_pDefaultGenerator;  // 0x90
     hkArray<BSBoneSwitchGeneratorBoneData *, hkContainerHeapAllocator> m_ChildrenA;  // 0x98
 };

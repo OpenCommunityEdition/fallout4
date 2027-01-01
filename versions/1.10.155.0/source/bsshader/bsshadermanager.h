@@ -1,6 +1,7 @@
 #pragma once
 #include <directxmath.h>
 #include <windows.h>
+#undef small // rpcndr.h defines it, Havok has variables of this name
 #include "gamebryo/corelibs/nimain/nicolor.h"
 #include "gamebryo/corelibs/nimain/nipoint2.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"

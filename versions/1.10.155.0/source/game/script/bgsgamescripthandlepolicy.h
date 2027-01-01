@@ -65,7 +65,7 @@ private:
     mutable BSSpinLock kPersistLock;
     BSTHashMap<unsigned __int64, unsigned int, BSTDefaultScatterTable> kPersistRefCount;
     BSTHashMap<unsigned __int64, bool, BSTDefaultScatterTable> kQueuedPromotes;
-    BSSpinLock RemapLock;
+    mutable BSSpinLock RemapLock;
     BSTHashMap<unsigned int, unsigned int, BSTDefaultScatterTable> ChangedFormIDs;
 };
 

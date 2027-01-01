@@ -17,9 +17,9 @@ template <class T> struct BSTSmartPointerIntrusiveRefCount;
 
 class BSPathingNode {
 public:
-    BSPathingNode(const BSPathingLocation & arLocation, const BSTSmartPointer<MovementMessage, BSTSmartPointerIntrusiveRefCount> & aspDoor, const NiPoint3 & arTangent);
+    BSPathingNode(const BSPathingLocation & arLocation, const BSTSmartPointer<MovementMessage, BSTSmartPointerIntrusiveRefCount> & aspDoor, const NiPoint3 & arTangent = NiPoint3::ZERO);
     BSPathingNode(const BSPathingLocation & arLocation, const BSTSmartPointer<BSPathingDoor, BSTSmartPointerIntrusiveRefCount> & aspDoor, const NiPoint3 & arTangent);
-    BSPathingNode(const BSPathingLocation & arLocation, const NiPoint3 & arTangent);
+    BSPathingNode(const BSPathingLocation & arLocation, const NiPoint3 & arTangent = NiPoint3::ZERO);
     BSPathingNode(const BSPathingNode & arNode);
     BSPathingNode();
     ~BSPathingNode();

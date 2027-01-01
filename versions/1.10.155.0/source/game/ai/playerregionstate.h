@@ -33,7 +33,7 @@ public:
         bool bPlayerCellFullyBorderContained;  // 0x48
         bool bLastTestInBorderRegion;  // 0x49
     };
-    PlayerRegionState(BSTEventSource<BGSActorCellEvent> * apSource);
+    PlayerRegionState(BSTEventSource<BGSActorCellEvent> * apSource = nullptr);
     virtual ~PlayerRegionState();
     virtual BSEventNotifyControl ProcessEvent(const BGSHotloadCompletedEvent &, BSTEventSource<BGSHotloadCompletedEvent> *);
     virtual BSEventNotifyControl ProcessEvent(const BGSActorCellEvent &, BSTEventSource<BGSActorCellEvent> *);

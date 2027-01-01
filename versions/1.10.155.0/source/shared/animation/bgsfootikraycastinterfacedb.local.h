@@ -3,6 +3,9 @@
 #include "bsmain/bspointerhandle.h"
 #include "havok/source/behavior/utilities/physics/interface/hkbspatialqueryinterface.h"
 #include "havok/source/physics/physics/collide/query/collector/hknpclosesthitcollector.h"
+#ifdef BETAVERSION
+class bhkPickData;
+#endif
 
 class BSTArrayHeapAllocator;
 class BShkbAnimationGraph;
@@ -56,6 +59,10 @@ private:
     bool bGraphSynced;  // 0x1e
     bool bGraphCastResults;  // 0x1f
     bool bGraphFootIKEnable;  // 0x20
+#ifdef BETAVERSION
+private:
+    static void DisplayDebugInfo(const bhkPickData &arPickData, int aiCastColor);
+#endif
 };
 
 namespace {

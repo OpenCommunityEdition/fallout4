@@ -102,6 +102,16 @@ public:
     bool GetMovementAgent(const BSFixedString & arAgentIdentifier, BSTSmartPointer<MovementAgent, BSTSmartPointerIntrusiveRefCount> & arRetAgent) const;
     unsigned int QArbiterCount() const { return spArbitersA.QSize(); }
     unsigned int QAgentCount() const { return spAgentsA.QSize(); }
+
+    template <class Functor>
+    void ForEachArbiter(Functor &arFunctor) const {
+        spArbitersA.ForEach(arFunctor);
+    }
+
+    template <class Functor>
+    void ForEachAgent(const Functor &arFunctor) const {
+        spAgentsA.ForEach(arFunctor);
+    }
 protected:
     unsigned int QID() const { return MyID; }
 private:

@@ -8,6 +8,7 @@ namespace hkbInternal {
 namespace hks {
 
 class CallStack {
+    friend class DebugInstance;
     friend class Serializer;
     friend class Visitor;
 public:

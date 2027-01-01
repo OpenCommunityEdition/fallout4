@@ -27,11 +27,19 @@ public:
         Bin.VisitUnused(apSegVisitor, MinAlignShift, auiValue);
     }
 private:
-    static void clrBit(unsigned long *, unsigned __int64);
-    static void setBit(unsigned long *, unsigned __int64);
-    static void markBusy(unsigned long *, unsigned __int64, unsigned __int64);
-    static void markFree(unsigned long *, unsigned __int64, unsigned __int64);
-    static bool isZero(const unsigned long *, unsigned __int64);
+    static void clrBit(unsigned long *apValue, unsigned __int64 aiValue) { apValue[aiValue >> 5] &= ~(1 << (aiValue & 0x1F)); }
+    static void setBit(unsigned long *apValue, unsigned __int64 aiValue) { apValue[aiValue >> 5] |= 1 << (aiValue & 0x1F); }
+    static void markBusy(unsigned long *apValue, unsigned __int64 aiValue, unsigned __int64 aiValue2) {
+        apValue[aiValue >> 5] |= 1 << (aiValue & 0x1F);
+        apValue[aiValue + (aiValue2 - 1) >> 5] |= 1 << (aiValue + (aiValue2 - 1) & 0x1F);
+    }
+    static void markFree(unsigned long *apValue, unsigned __int64 aiValue, unsigned __int64 aiValue2) {
+        apValue[aiValue >> 5] &= ~(1 << (aiValue & 0x1F));
+        apValue[aiValue + (aiValue2 - 1) >> 5] &= ~(1 << (aiValue + (aiValue2 - 1) & 0x1F));
+    }
+    static bool isZero(const unsigned long *apValue, unsigned __int64 aiValue) {
+        return (apValue[aiValue >> 5] & (1 << (aiValue & 0x1F))) == 0;
+    }
     unsigned __int64 MinAlignShift;  // 0x0
     unsigned __int64 MinAlignMask;  // 0x8
     Scaleform::HeapPT::FreeBin Bin;  // 0x10

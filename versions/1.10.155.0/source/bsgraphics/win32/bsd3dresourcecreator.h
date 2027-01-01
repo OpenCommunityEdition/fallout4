@@ -158,6 +158,8 @@ public:
 private:
     virtual unsigned int ThreadProc();
     BSD3DResourceCreator::Request * GetRequest();
+    template <class T> void AddRequestToObject(T * apObject);
+    template <class T> void FinishRequestToObject(T * apObject);
     void ConsumeRequestQueue(DeferredRequestQueue & apDeferredRequestQueue);
     void AddRequestToQueue(BSD3DResourceCreator::Request * apRequest);
     void CreateBufferRequested(BSD3DResourceCreator::BufferCreationRequest & arRequestData);
@@ -183,8 +185,8 @@ private:
 public:
     static __declspec(thread) bool bCreateBypassHeap;
 private:
-    static const unsigned __int64 MAX_RESOURCE_CREATION_REQUEST_QUEUE_SIZE;
-    static const unsigned int MAX_DEFERRED_TEXTURE_COPY_QUEUE_SIZE;
+    static const unsigned __int64 MAX_RESOURCE_CREATION_REQUEST_QUEUE_SIZE = 4096;
+    static const unsigned int MAX_DEFERRED_TEXTURE_COPY_QUEUE_SIZE = 32768;
 public:
     BSGraphics::ResourceCache<BSGraphics::Texture> TextureCache;  // 0x50
 private:

@@ -49,7 +49,7 @@ private:
     hkBool SampleOffsetData(const hkaAnimationBinding &, const hkaAnimation &, float);
 public:
     static const hkInternalClassMember Members[0];
-    hkbGenerator * m_pDefaultGenerator;  // 0x90
+    __declspec(align(16)) hkbGenerator * m_pDefaultGenerator;  // 0x90
     hkbGenerator * m_pOffsetClipGenerator;  // 0xa0
     float m_fOffsetVariable;  // 0xa8
     float m_fOffsetRangeStart;  // 0xac

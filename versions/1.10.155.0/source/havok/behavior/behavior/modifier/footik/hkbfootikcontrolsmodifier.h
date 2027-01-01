@@ -45,7 +45,7 @@ public:
     virtual void update(const hkbContext &, float);
     virtual void modify(const hkbContext &, hkbGeneratorOutput &);
     static const hkInternalClassMember Members[0];
-    hkbFootIkControlData m_controlData;  // 0x60
+    __declspec(align(16)) hkbFootIkControlData m_controlData;  // 0x60
     hkArray<hkbFootIkControlsModifier::Leg, hkContainerHeapAllocator> m_legs;  // 0xb0
     hkVector4f m_errorOutTranslation;  // 0xc0
     hkQuaternionf m_alignWithGroundRotation;  // 0xd0

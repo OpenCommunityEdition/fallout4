@@ -144,7 +144,7 @@ public:
         float fPosition;
     };
     CombatPathingSolution() : fPosition(0.0f) {}
-    CombatPathingSolution(const BSTSmartPointer<BSPathingSolution> &arspPath, float afPosition) : spPath(arspPath), fPosition(afPosition) {}
+    CombatPathingSolution(const BSTSmartPointer<BSPathingSolution> &arspPath, float afPosition = 0.0f) : spPath(arspPath), fPosition(afPosition) {}
     const BSTSmartPointer<BSPathingSolution> &QPath() const { return spPath; }
     float QPosition() const { return fPosition; }
     bool QValid() const { return spPath && spPath->GetNodeCount() >= 2; }

@@ -46,7 +46,8 @@ public:
 
     template <class U>
     explicit BSTSmartPointer(U *apRhs) : pPtr(apRhs) {
-        PolicyType::Acquire(apRhs);
+        T *pNew = apRhs;   // the policy for an owner takes a T *&
+        PolicyType::Acquire(pNew);
     }
 
     template <class U>

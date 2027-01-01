@@ -219,7 +219,7 @@ public:
     float QCurrentShaderLODLevel() const { return fCurrentShaderLODLevel; }
     float QPreviousShaderLODLevel() const { return fPreviousShaderLODLevel; }
     unsigned int QCurrentMeshLODLevel() const { return ucCurrentMeshLODLevel; }
-    bool IsMeshLODLevelChanged() const;
+    bool IsMeshLODLevelChanged() const { return m_uFlags.GetBit(0x80000000); }
     unsigned int QCurrentMeshLODFadingLevel() const;
     bool IsMeshLODFading() const { return cMeshLODFadingLevel != 2; }
     float QMeshLODFadeAmount() const { return fMeshLODFadeAmount; }

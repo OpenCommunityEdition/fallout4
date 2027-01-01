@@ -31,7 +31,7 @@ protected:
     hkbBehaviorJob(hkbBehaviorJob::JobSubType subType, unsigned short size, hkJobSpuType spuType)
         : hkJob(HK_JOB_TYPE_BEHAVIOR, subType, size, spuType), m_behaviorGenerateData(0) {}
 public:
-    hkbBehaviorGraph::GenerateWorkingData * m_behaviorGenerateData;  // 0x10
+    __declspec(align(16)) hkbBehaviorGraph::GenerateWorkingData * m_behaviorGenerateData;  // 0x10
 };
 
 class hkbGenerateBehaviorGraphJob : public hkbBehaviorJob {

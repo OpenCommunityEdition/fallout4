@@ -13,7 +13,7 @@ class hkbVariableValueSet;
 struct hkbSyncVariableSetup;
 struct hkbVariableBounds;
 
-struct hkbSyncVariableSetup {
+struct __declspec(align(16)) hkbSyncVariableSetup {
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkbSyncVariableSetup);
     void setRootBehavior(hkbBehaviorGraph &);
     void setCurrentBehavior(hkbBehaviorGraph &);

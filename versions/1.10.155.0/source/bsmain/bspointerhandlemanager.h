@@ -268,3 +268,10 @@ BSReadWriteLock BSPointerHandleManager<GenericHandle>::HandleManagerLock;
 
 template <class GenericHandle>
 typename BSPointerHandleManager<GenericHandle>::Entry BSPointerHandleManager<GenericHandle>::HandleEntries[uiNUMENTRIES];
+
+template <class T, class GenericHandle>
+bool operator==(BSPointerHandle<T, GenericHandle> ahHandle, T *apPtr) {
+    if (apPtr)
+        return BSPointerHandleManagerInterface<T, HandleManager>::GetHandle(apPtr) == ahHandle;
+    return ahHandle == GenericHandle::hNull;
+}

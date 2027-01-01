@@ -19,27 +19,43 @@ struct Codec3Axis {
     static void unpack(const hkAabb &parent, const hkcdStaticTree::Codec3Axis &childA, const hkcdStaticTree::Codec3Axis &childB,
                        hkAabb &aabbOutA, hkAabb &aabbOutB) {
         // Every byte has the distances to both sides of the parent, as the roots of a 226th.
-        hkVector4f extents;
-        extents.setSub(parent.m_max, parent.m_min);
-        extents.mul(hkVector4f::getConstant<HK_QUADREAL_INV_226>());
-        const __m128i zero = _mm_setzero_si128();
-        __m128i xyzA = _mm_castps_si128(_mm_load_ss(reinterpret_cast<const float *>(childA.m_xyz)));
-        __m128i xyzB = _mm_castps_si128(_mm_load_ss(reinterpret_cast<const float *>(childB.m_xyz)));
-        xyzA = _mm_unpacklo_epi16(_mm_unpacklo_epi8(xyzA, zero), zero);
-        xyzB = _mm_unpacklo_epi16(_mm_unpacklo_epi8(xyzB, zero), zero);
-        hkVector4f minA, maxA, minB, maxB;
-        minA.m_quad = _mm_cvtepi32_ps(_mm_srli_epi32(xyzA, 4));
-        maxA.m_quad = _mm_cvtepi32_ps(_mm_and_si128(xyzA, v_mask.m_quad));
-        minB.m_quad = _mm_cvtepi32_ps(_mm_srli_epi32(xyzB, 4));
-        maxB.m_quad = _mm_cvtepi32_ps(_mm_and_si128(xyzB, v_mask.m_quad));
+        hkVector4f extent;
+        extent.setSub(parent.m_max, parent.m_min);
+        extent.mul(hkSimdFloat32::getConstant<HK_QUADREAL_INV_226>());
+
+        hkIntVector bitsA;
+        bitsA.load<1>(reinterpret_cast<const unsigned int *>(&childA));
+        bitsA.setSplit8To32(bitsA);
+        hkIntVector bitsB;
+        bitsB.load<1>(reinterpret_cast<const unsigned int *>(&childB));
+        bitsB.setSplit8To32(bitsB);
+
+        hkIntVector iminA;
+        hkIntVector iminB;
+        iminA.setShiftRight32<4>(bitsA);
+        iminB.setShiftRight32<4>(bitsB);
+        hkIntVector imaxA;
+        hkIntVector imaxB;
+        imaxA.setAnd(bitsA, v_mask);
+        imaxB.setAnd(bitsB, v_mask);
+
+        hkVector4f minA;
+        hkVector4f maxA;
+        hkVector4f minB;
+        hkVector4f maxB;
+        iminA.convertS32ToF32(minA);
         minA.mul(minA);
+        imaxA.convertS32ToF32(maxA);
         maxA.mul(maxA);
+        iminB.convertS32ToF32(minB);
         minB.mul(minB);
+        imaxB.convertS32ToF32(maxB);
         maxB.mul(maxB);
-        aabbOutA.m_min.setAddMul(parent.m_min, minA, extents);
-        aabbOutA.m_max.setSubMul(parent.m_max, maxA, extents);
-        aabbOutB.m_min.setAddMul(parent.m_min, minB, extents);
-        aabbOutB.m_max.setSubMul(parent.m_max, maxB, extents);
+
+        aabbOutA.m_min.setAddMul(parent.m_min, minA, extent);
+        aabbOutA.m_max.setSubMul(parent.m_max, maxA, extent);
+        aabbOutB.m_min.setAddMul(parent.m_min, minB, extent);
+        aabbOutB.m_max.setSubMul(parent.m_max, maxB, extent);
     }
     static void unpack(const hkAabb &parent, const hkcdStaticTree::Codec3Axis &child, hkAabb &aabbOut);
     static const hkInternalClassMember Members[];

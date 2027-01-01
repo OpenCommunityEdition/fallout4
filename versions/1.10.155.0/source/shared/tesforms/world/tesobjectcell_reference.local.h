@@ -57,7 +57,7 @@ public:
     void PerformAttach(const NiPointer<NiNode> &, void (*)(TESObjectREFR &, NiNode *, bool)) const;
 private:
     bool VerifyChildHasNotMoved() const;
-    BSPointerHandle<TESObjectREFR> hChildRef;
+    mutable BSPointerHandle<TESObjectREFR> hChildRef;
     bool RunMultiboundTest;
 };
 

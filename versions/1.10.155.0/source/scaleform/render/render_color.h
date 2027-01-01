@@ -139,7 +139,7 @@ public:
         Channels.Blue = static_cast<__int64>(b * 255.0f);
         Channels.Alpha = static_cast<__int64>(a * 255.0f);
     }
-    void GetRGBAFloat(float *) const;
+    void GetRGBAFloat(float *apValue) const { GetRGBAFloat(apValue, &apValue[1], &apValue[2], &apValue[3]); }
     void GetRGBAFloat(float *apValue, float *apValue2, float *apValue3, float *apValue4) const {
         *apValue = Channels.Red == 0 ? 0 : static_cast<float>(Channels.Red) / 255.0f;
         *apValue2 = Channels.Green == 0 ? 0 : static_cast<float>(Channels.Green) / 255.0f;

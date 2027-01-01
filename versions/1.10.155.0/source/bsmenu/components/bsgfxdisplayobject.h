@@ -11,7 +11,7 @@ namespace Scaleform { namespace GFx { class DisplayObject; class Movie; }}
 class BSGFxDisplayObject : public BSGFxObject {
 public:
     struct DisplayObjectInit {
-        DisplayObjectInit(const char * apSymbolName);
+        explicit DisplayObjectInit(const char * apSymbolName);
         DisplayObjectInit();
         Scaleform::GFx::Value::DisplayInfo initDisplayInfo;  // 0x0
         BSFixedStringCS symbolName;  // 0xe0

@@ -41,7 +41,11 @@ public:
     unsigned __int64 GetNumFailed() const;
     unsigned int GetFailed(unsigned __int64) const;
 private:
-    static bool cmpRects(const Scaleform::Render::RectPacker::RectType &, const Scaleform::Render::RectPacker::RectType &);
+    static bool cmpRects(const Scaleform::Render::RectPacker::RectType &arRectType, const Scaleform::Render::RectPacker::RectType &arRectType2) {
+        if (arRectType2.y != arRectType.y)
+            return arRectType2.y < arRectType.y;
+        return arRectType2.x < arRectType.x;
+    }
     void packRects(unsigned int, unsigned int);
     void splitSpace(unsigned int, const Scaleform::Render::RectPacker::RectType &);
     void emitPacked();

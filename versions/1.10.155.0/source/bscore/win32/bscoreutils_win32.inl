@@ -12,6 +12,7 @@
 
 #include <shellapi.h>
 #include <shlobj.h>
+#undef small  // the headers of Windows make it a name for char, and Havok has variables of that name
 
 inline unsigned __int64 BSGetTickCount() { return GetTickCount64(); }
 inline unsigned int BSGetCurrentThreadID() { return GetCurrentThreadId(); }

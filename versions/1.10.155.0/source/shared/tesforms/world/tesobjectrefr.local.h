@@ -3,6 +3,7 @@
 #include "bscore/bstscattertable.h"
 #include "bscore/bsttuple.h"
 #include "bscore/bscoretypes.h"
+#include "bscore/bsspinlock.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstobjectarena.h"
@@ -179,6 +180,12 @@ public:
     float MaxDistSq;
     bool Active;
 };
+
+void UpdateRefrLoopingSounds();
+void RevertRefrLoopingSounds();
+
+extern BSSpinLock RefrLoopLock;
+extern BSTHashMap<BSPointerHandle<TESObjectREFR>, BSTSmartPointer<RefrLoopingSoundEntry> > RefrLoopingSoundMap;
 
 }  // namespace RefrAudioUtils
 

@@ -17,6 +17,8 @@ namespace {
 
 struct BehaviorGraphQueuePolicy {
     typedef BSTSmartPointer<hkbBehaviorGraph, BSTSmartPointerHavokRefCount> ItemType;
+    enum { iQueueSize = 64, iMemContext = MC_ANIMATION_UNIQUE_BEHAVIORS };
+
     static const char * QName();
 };
 

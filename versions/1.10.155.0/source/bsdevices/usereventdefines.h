@@ -180,4 +180,9 @@ USER_EVENT(KeyUp)
 
 #undef USER_EVENT
 
+inline const BSFixedString &QMapLookMode() {
+    static BSFixedString MapLookModeStr("MapLookMode");
+    return MapLookModeStr;
+}
+
 }  // namespace UserEvents

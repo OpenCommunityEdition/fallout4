@@ -53,7 +53,7 @@ class MeshKeySetHandle {
     void releaseCache();
     void releaseCache_NoNotify();
 public:
-    MeshKeySetHandle();
+    MeshKeySetHandle() : pKeySet(0) {}
     ~MeshKeySetHandle() { releaseCache(); }
     bool IsEmpty() const;
     bool HasKeySet() const;
@@ -75,7 +75,7 @@ private:
 class MeshKeySet : public Scaleform::ListNode<Scaleform::Render::MeshKeySet>, public Scaleform::Render::MeshProvider, public Scaleform::NewOverrideBase<65> {
 public:
     MeshKeySet(Scaleform::Render::MeshKeyManager *, Scaleform::Render::MeshProvider_KeySupport *);
-    virtual ~MeshKeySet();
+    virtual ~MeshKeySet() { DestroyAllKeys(); }
     Scaleform::Render::MeshKey * CreateKey(const float *, unsigned int);
     void DestroyKey(Scaleform::Render::MeshKey *);
     void DestroyAllKeys();

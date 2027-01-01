@@ -11,7 +11,7 @@ class hkbBoneWeightArray;
 class hkbGenerator;
 struct hkInternalClassMember;
 
-class hkbBlenderGeneratorChild : public hkbBindable {
+class __declspec(align(16)) hkbBlenderGeneratorChild : public hkbBindable {
 public:
     HK_DECLARE_CLASS_ALLOCATOR(hkbBlenderGeneratorChild);
     static const hkClass & staticClass();

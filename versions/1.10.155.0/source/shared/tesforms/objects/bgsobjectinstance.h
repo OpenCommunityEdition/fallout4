@@ -17,7 +17,7 @@ template <class T> class BGSObjectInstanceT;
 class BGSObjectInstance {
 public:
     BGSObjectInstance(const BGSObjectInstance &arCopy);
-    BGSObjectInstance(TESForm *apObject, TBO_InstanceData *apInstanceData = nullptr);
+    BGSObjectInstance(TESForm *apObject = nullptr, TBO_InstanceData *apInstanceData = nullptr);
     TESForm *QObject() const { return pObject; }
     const TBO_InstanceData *QInstanceData() const { return spInstanceData.GetPtr(); }
     const BSTSmartPointer<TBO_InstanceData> &QInstanceDataPtr() const { return spInstanceData; }

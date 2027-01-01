@@ -37,7 +37,7 @@ struct RBTNode {
     void SetRightChild(StoreBlock *);
     StoreBlock ** QRootPtr() const;
     void SetRootPtr(StoreBlock **);
-    static const unsigned __int64 uiBlackBitMaskC;
+    static const unsigned __int64 uiBlackBitMaskC = 1;
     StoreBlock * pLeft;  // 0x0
     StoreBlock * pRight;  // 0x8
     StoreBlock ** ppRoot;  // 0x10
@@ -133,15 +133,15 @@ public:
         bool TryFree(BSGraphics::Buffer * apBuffer);
     private:
         BSD3DResourceCreator::BufferAllocator::D3DBufferHeap & operator=(const BSD3DResourceCreator::BufferAllocator::D3DBufferHeap &);
-        static const unsigned int SmallBlockMinSizeC;
-        static const unsigned int SmallBlockMaxSizeC;
-        static const unsigned int SmallBlockMinAlignShiftC;
-        static const unsigned int SmallBlockMinAlignC;
-        static const unsigned int SmallBlockListTotalC;
-        static const unsigned int SmallBlockPageSizeC;
-        StoreBlock * pSmallBlockA[16];  // 0x0
-        unsigned int SmallBlockFreeeCountA[16];  // 0x80
-        unsigned int SmallBlockMaxFreeCountA[16];  // 0xc0
+        static const unsigned int SmallBlockMinSizeC = 0x100;
+        static const unsigned int SmallBlockMaxSizeC = 0x1000;
+        static const unsigned int SmallBlockMinAlignShiftC = 8;
+        static const unsigned int SmallBlockMinAlignC = 1 << SmallBlockMinAlignShiftC;
+        static const unsigned int SmallBlockListTotalC = SmallBlockMaxSizeC / SmallBlockMinSizeC;
+        static const unsigned int SmallBlockPageSizeC = 0x2000;
+        StoreBlock * pSmallBlockA[SmallBlockListTotalC];  // 0x0
+        unsigned int SmallBlockFreeeCountA[SmallBlockListTotalC];  // 0x80
+        unsigned int SmallBlockMaxFreeCountA[SmallBlockListTotalC];  // 0xc0
         StoreBlockAlloc * pStoreBlockAllocator;  // 0x100
         StoreBlock * pFreeList;  // 0x108
         StoreBlock * pActiveList;  // 0x110
@@ -155,8 +155,8 @@ public:
     bool AllocateFor(BSGraphics::Buffer * apBuffer);
     void DeallocateFor(BSGraphics::Buffer * apBuffer);
 private:
-    static const unsigned int MaxHeapC;
-    BSD3DResourceCreator::BufferAllocator::D3DBufferHeap HeapA[8];  // 0x0
+    static const unsigned int MaxHeapC = 8;
+    BSD3DResourceCreator::BufferAllocator::D3DBufferHeap HeapA[MaxHeapC];  // 0x0
     StoreBlockAlloc StoreBlockAllocator;  // 0x980
     unsigned int CurrAllocHeap;  // 0x9c0
     unsigned int HeapsInUse;  // 0x9c4

@@ -97,7 +97,7 @@ protected:
     Scaleform::Render::RBGenericImpl::RenderBufferManager * getManager() const {
         return static_cast<Scaleform::Render::RBGenericImpl::RenderBufferManager *>(pManager);
     }
-    void initTexture(Scaleform::Render::Texture *);
+    void initTexture(Scaleform::Render::Texture *apTexture) { pTexture = apTexture; }
     void initViewRect(const Scaleform::Render::Rect<int> &);
     Scaleform::Ptr<Scaleform::Render::Texture> pTexture;  // 0x68
     Scaleform::Render::RenderTargetStatus RTStatus;  // 0x70
@@ -112,7 +112,7 @@ public:
     virtual void Release();
     void onEvict();
 protected:
-    void initSurface(Scaleform::Render::DepthStencilSurface *);
+    void initSurface(Scaleform::Render::DepthStencilSurface *apDepthStencilSurface) { pSurface = apDepthStencilSurface; }
     Scaleform::Render::RBGenericImpl::RenderBufferManager * getManager() const {
         return static_cast<Scaleform::Render::RBGenericImpl::RenderBufferManager *>(pManager);
     }

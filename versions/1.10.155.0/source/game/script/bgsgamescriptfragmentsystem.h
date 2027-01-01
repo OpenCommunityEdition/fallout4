@@ -133,19 +133,19 @@ private:
     void GetOrCreatePerkFragments(unsigned int auiPerkFormID, BSTSmartPointer<PerkFragments> &apFragments);
     void GetOrCreateTerminalFragments(unsigned int auiTerminalFormID, BSTSmartPointer<TerminalFragments> &apFragments);
     BSTHashMap<unsigned int, BSTSmartPointer<QuestFragments>, BSTDefaultScatterTable> kQuestFragments;
-    BSSpinLock kQuestFragmentSpinLock;
+    mutable BSSpinLock kQuestFragmentSpinLock;
     BSTHashMap<unsigned int, BSTSmartPointer<BeginEndFragments>, BSTDefaultScatterTable> kTopicInfoFragments;
-    BSSpinLock kTopicInfoFragmentSpinLock;
+    mutable BSSpinLock kTopicInfoFragmentSpinLock;
     BSTHashMap<unsigned int, BSTSmartPointer<SceneFragments>, BSTDefaultScatterTable> kSceneFragments;
-    BSSpinLock kSceneFragmentSpinLock;
+    mutable BSSpinLock kSceneFragmentSpinLock;
     BSTHashMap<unsigned int, BSTSmartPointer<PackageFragments>, BSTDefaultScatterTable> kPackageFragments;
-    BSSpinLock kPackageFragmentSpinLock;
+    mutable BSSpinLock kPackageFragmentSpinLock;
     BSTHashMap<unsigned int, BSTSmartPointer<PerkFragments>, BSTDefaultScatterTable> kPerkFragments;
-    BSSpinLock kPerkFragmentSpinLock;
+    mutable BSSpinLock kPerkFragmentSpinLock;
     BSTHashMap<unsigned int, BSTSmartPointer<TerminalFragments>, BSTDefaultScatterTable> kTerminalFragments;
-    BSSpinLock kTerminalFragmentSpinLock;
+    mutable BSSpinLock kTerminalFragmentSpinLock;
     BSTHashMap<unsigned int, BSTSmartPointer<BSScript::BoundScript>, BSTDefaultScatterTable> kBoundScripts;
-    BSSpinLock kBindInfoSpinLock;
+    mutable BSSpinLock kBindInfoSpinLock;
 };
 
 }  // namespace GameScript
