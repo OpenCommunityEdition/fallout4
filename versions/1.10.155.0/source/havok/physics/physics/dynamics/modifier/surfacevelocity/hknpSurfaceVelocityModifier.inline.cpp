@@ -4,4 +4,3 @@ class __declspec(dllexport) hknpSurfaceVelocityModifier;
 
 #include "havok/physics/physics/dynamics/modifier/surfacevelocity/hknpsurfacevelocitymodifier.h"
 
-

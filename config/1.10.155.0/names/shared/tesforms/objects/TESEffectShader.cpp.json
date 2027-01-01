@@ -170,5 +170,25 @@
 "BSTSmartPointerPrivate_IfHelperDummy": "?IfHelperDummy@BSTSmartPointerPrivate@@YAXXZ",
 "CheckNodeFilter_f": "?CheckNodeFilter@?A0x2f5c8714@@YA_NPEAVBSEffectShaderData@@AEBVBSFixedString@@@Z",
 "__ImageBase": "_sub_140000000"
+},
+"6": {
+"?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
+"?BSStreamer_ScrapAllocator_Allocate@ScrapBuffer@f4m_140312d10@@QEAAXXZ": "?Allocate@ScrapAllocator@BSStreamer@@IEAAXXZ",
+"?BSStreamer_ScrapAllocator_Free@ScrapBuffer@f4m_140312d10@@QEAAXXZ": "?Free@ScrapAllocator@BSStreamer@@IEAAXXZ",
+"?EffectShaderData_LoadFrom@f4m_140312d10@@YAXPEAXPEAUVersionedBuffer_140312d10@1@@Z": "?LoadFrom@EffectShaderData@@QEAAXAEBVScrapStreamer@BSStreamer@@@Z",
+"?TESFile_GetChunkData@f4m_140312d10@@YA_NPEAUSaveSource_140312d10@1@PEAXI@Z": "?GetChunkData@TESFile@@QEAA_NPEAXI@Z",
+"?TESFile_GetChunkDataStructStream@f4m_140312d10@@YA_NPEAUSaveSource_140312d10@1@PEAX@Z": "??$GetChunkDataStructStream@UEffectShaderData@@@TESFile@@QEAA_NAEAUEffectShaderData@@@Z",
+"?etMemContextS@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
+},
+"7": {
+"?TESEffectShader_GetTextureBlendModeDest@f4m_140313250@@YAIPEAUC@1@@Z": "?GetTextureBlendModeDest@TESEffectShader@@QEBA?AW4_D3DBLEND@@XZ",
+"?TESEffectShader_GetTextureBlendModeSource@f4m_140313260@@YAHPEAUOwner_140313260@1@@Z": "?GetTextureBlendModeSource@TESEffectShader@@QEBA?AW4_D3DBLEND@@XZ",
+"?TESEffectShader_GetTextureZTestFunction@f4m_140313270@@YAHPEAUOwner_140313270@1@@Z": "?GetTextureZTestFunction@TESEffectShader@@QEBA?AW4_D3DCMPFUNC@@XZ",
+"?TESEffectShader_IsFlagSet@f4m_140313280@@YA_NPEAUTESEffectShader@1@I@Z": "?IsFlagSet@TESEffectShader@@QEBA_NW4Flags@1@@Z",
+"?TESEffectShader_QAmbientSound@f4m_1403132b0@@YAPEAXPEAUObj@1@@Z": "?QAmbientSound@TESEffectShader@@QEBAPEAVBGSSoundDescriptorForm@@XZ",
+"BSEffectShaderData_SetBlockOutTexture": "?SetBlockOutTexture@BSEffectShaderData@@QEAAXPEAVNiTexture@@@Z",
+"BSTSmartPointerPrivate_IfHelperDummy": "?IfHelperDummy@BSTSmartPointerPrivate@@YAXXZ",
+"CheckNodeFilter_f": "?CheckNodeFilter@?A0x2f5c8714@@YA_NPEAVBSEffectShaderData@@AEBVBSFixedString@@@Z",
+"__ImageBase": "_sub_140000000"
 }
 }

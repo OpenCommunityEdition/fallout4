@@ -4,4 +4,3 @@ class __declspec(dllexport) hkMemorySnapshotProcess;
 
 #include "havok/common/visualize/process/hkmemorysnapshotprocess.h"
 
-

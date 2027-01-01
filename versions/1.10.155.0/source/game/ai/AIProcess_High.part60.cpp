@@ -22832,34 +22832,6 @@ void AIProcess::ClearData()
 }
 }   // namespace f4m_140e605f0
 
-// @f4 0x140e610e0
-// <lambda_953a24146249ab4cc870d4d9baa2b2d5>::operator()   aiprocess.h:1380
-namespace f4m_140e610f0 {
-struct Target;
-void BSTArray_Add_2(Target* target);
-
-// Visits the target held by an iterator slot; tells the caller to continue.
-int lambda_953a2414_op_call(Target** slot)
-{
-    BSTArray_Add_2(*slot);
-    return 1;
-}
-}   // namespace f4m_140e610f0
-
-// @f4 0x140e61110
-// <lambda_a0e9cc4bcfd3b73dc5fb3527273f21f9>::operator()   aiprocess.h:1395
-namespace f4m_140e61120 {
-struct Target;
-void BSTArray_Add_3(Target* target);
-
-// Visits the target held by an iterator slot; tells the caller to continue.
-int lambda_a0e9cc4b_op_call(Target** slot)
-{
-    BSTArray_Add_3(*slot);
-    return 1;
-}
-}   // namespace f4m_140e61120
-
 // @f4 0x140e61130
 // AIProcessPriv::FindDoorsToSendYellAlarm   aiprocess_high.cpp:6827
 namespace f4m_140e61140 {
@@ -27246,47 +27218,6 @@ bool lambda_c7db568b_op_call(void* context, ManagedObject* const& object)
 }
 }   // namespace f4m_140e655d0
 
-// @f4 0x140e656d0
-// <lambda_087eb0f05ebb488900329f6655867850>::operator()   aiprocess.h:1441
-namespace f4m_140e656e0 {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
-struct Target;
-
-// A callback's captured state: the wanted type and where the result goes.  src: reasoned name
-struct TypeMatcher {
-    const uint8_t* type;
-    Target** target;
-};
-
-void BSTArray_Add_2(Target* target, Form** slot);
-
-// Passes the form to the target when it has the wanted type; always continues.
-int lambda_087eb0f0_op_call(TypeMatcher* matcher, Form** slot)
-{
-    if ((*slot)->formType == *matcher->type)
-        BSTArray_Add_2(*matcher->target, slot);
-    return 1;
-}
-}   // namespace f4m_140e656e0
-
-// @f4 0x140e65710
-// <lambda_60470389511c22331466a2858ae25e8a>::operator()   aiprocess.h:1453
-namespace f4m_140e65720 {
-void BSTArray_Add_3(void *object);
-
-int lambda_60470389_op_call(void *object) {
-  void *first = *reinterpret_cast<void **>(object);
-  void *second = *reinterpret_cast<void **>(first);
-  BSTArray_Add_3(second);
-  return 1;
-}
-}   // namespace f4m_140e65720
-
 // @f4 0x140e658a0
 // <lambda_844387d18d7a6301aedfc759ac60f999>::operator()   projectile.h:361
 namespace f4m_140e658b0 {
@@ -27329,44 +27260,6 @@ uint32_t lambda_4fd4d345_op_call(uint64_t arg1, uint64_t arg2)
     return 1;
 }
 }   // namespace f4m_140e65910
-
-// @f4 0x140e65980
-// <lambda_0ad486140cfc120559b41ce795af3c6b>::operator()   aiprocess.h:1441
-namespace f4m_140e65990 {
-struct Form_140e65990
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint16_t unk18;
-    uint8_t formType;
-};
-
-struct Collector_140e65990
-{
-    void* unk00;
-};
-
-void BSTArray_Add_3(void* collector, Form_140e65990** form);
-
-struct Functor_140e65990
-{
-    const uint8_t* formType;
-    Collector_140e65990** collector;
-
-    uint32_t operator()(Form_140e65990** form) const
-    {
-        if ((*form)->formType == *formType)
-            BSTArray_Add_3((*collector)->unk00, form);
-        return 1;
-    }
-};
-
-uint32_t lambda_0ad48614_op_call(Functor_140e65990* self, Form_140e65990** form)
-{
-    return (*self)(form);
-}
-}   // namespace f4m_140e65990
 
 // @f4 0x140e65a20
 // <lambda_898fbacaafa2ed142db8ce418d587e45>::operator()   aiprocess.h:1441
@@ -27978,71 +27871,6 @@ uint32_t ValueArray::BSTArray_ForEach_2(Visitor* visitor)
 }
 }   // namespace f4m_140e67010
 
-// @f4 0x140e67080
-// BSTArray<EquippedItem,BSTArrayHeapAllocator>::ForEach<<lambda_087eb0f05ebb488900329f6655867850> >   bstarray.h:712
-namespace f4m_140e67090 {
-struct Form
-{
-    const void* const* methods;
-    void* sourceFiles;
-    uint32_t flags;
-    uint32_t formId;
-    uint16_t loadOrder;
-    uint8_t type;
-};
-
-struct FormMatchEntry
-{
-    Form* form;
-    void* extraData;
-    void* context;
-    uint32_t count;
-    void* reference;
-};
-
-struct ScratchMatchArray;
-
-struct FormTypeFilter
-{
-    const uint8_t* type;
-    ScratchMatchArray** matches;
-};
-
-uint32_t BSTArray_Add_2(ScratchMatchArray* matches, const FormMatchEntry* entry);
-
-struct FormMatchArray
-{
-    FormMatchEntry* entries;
-    uint32_t capacity;
-    uint32_t allocationFlags;
-    uint32_t length;
-
-    const FormMatchEntry* GetIterator(uint32_t index, uint32_t count) const
-    {
-        const FormMatchEntry* iterator = 0;
-        if (count)
-            iterator = entries + index;
-        return iterator;
-    }
-
-    uint32_t BSTArray_ForEach_3(const FormTypeFilter& filter) const;
-};
-
-uint32_t FormMatchArray::BSTArray_ForEach_3(const FormTypeFilter& filter) const
-{
-    const uint32_t count = length;
-    const FormMatchEntry* entry = GetIterator(0, count);
-    const FormMatchEntry* end = GetIterator(count, count);
-
-    for (; entry != end; ++entry)
-    {
-        if (entry->form->type == *filter.type)
-            BSTArray_Add_2(*filter.matches, entry);
-    }
-    return 1;
-}
-}   // namespace f4m_140e67090
-
 // @f4 0x140e67100
 // BSTArray<BGSEquipSlot *,BSTArrayHeapAllocator>::ForEach<<lambda_4d9f81dd2da5755563063688e415a0f6> >   bstarray.h:712
 namespace f4m_140e67110 {
@@ -28471,66 +28299,6 @@ uint32_t AIProcess_ForEachEquippedItem_2(void* object, FlagValue flag, void* inp
     return result;
 }
 }   // namespace f4m_140e67560
-
-// @f4 0x140e67600
-// AIProcess::ForEachEquippedItem<<lambda_953a24146249ab4cc870d4d9baa2b2d5> >   aiprocess.h:1438
-namespace f4m_140e67610 {
-struct EntryTarget {
-    char field_00[0x1a];
-    uint8_t kind;
-};
-
-struct ListEntry {
-    EntryTarget* target;
-    char field_08[0x20];
-};
-
-// A BSTArray<ListEntry> laid out as the engine's arrays are.
-struct EntryArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-
-    ListEntry* begin() const {
-        return base.size == 0 ? 0 : static_cast<ListEntry*>(allocator.data);
-    }
-    ListEntry* end() const {
-        return base.size == 0 ? 0 : static_cast<ListEntry*>(allocator.data) + base.size;
-    }
-};
-
-BSSpinLock* AIProcess_GetEquippedItemArrayLock(void* container);
-EntryArray* AIProcess_GetEquippedItemArray(void* container);
-void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_Add_2(void* target, ListEntry* entry);
-
-int AIProcess_ForEachEquippedItem_3(void* container, uint8_t kind, void* const* context)
-{
-    BSSpinLock* lock = AIProcess_GetEquippedItemArrayLock(container);
-    if (lock) {
-        BSSpinLock_Lock(lock, NULL);
-    }
-    EntryArray* entries = AIProcess_GetEquippedItemArray(container);
-    if (entries) {
-        for (ListEntry& entry : *entries) {
-            if (entry.target->kind == kind) {
-                BSTArray_Add_2(*context, &entry);
-            }
-        }
-    }
-    if (lock) {
-        uint32_t lockCount = lock->lockCount;
-        uint32_t newCount = lockCount - 1;
-        if (newCount == 0) {
-            lock->owningThread = 0;
-            _mm_mfence();
-            _InterlockedCompareExchange((long*)&lock->lockCount, 0, lockCount);
-            return newCount + 1;
-        }
-        _InterlockedDecrement((long*)&lock->lockCount);
-    }
-    return 1;
-}
-}   // namespace f4m_140e67610
 
 // @f4 0x140e676e0
 // AIProcess::ForEachEquippedItem<<lambda_c5a9f73b3fb051e23fa9a7241309f13d> >   aiprocess.h:1438
@@ -30709,15 +30477,6 @@ void AIProcess_PendingActorHeadData_DoOnTaskFinished(void* apArg1)
 }
 }   // namespace f4m_140e6c590
 
-// @f4 0x140e6c5d0
-// AIProcess::EndMoveMessage   aiprocess.h:789
-namespace f4m_140e6c5e0 {
-// Does nothing (an empty override or callback).
-void AIProcess_EndMoveMessage()
-{
-}
-}   // namespace f4m_140e6c5e0
-
 // @f4 0x140e6c5f0
 // BSTArray<QueuedDialogueType *,BSTArrayHeapAllocator>::GetAt   bstarray.inl:481
 namespace f4m_140e6c600 {
@@ -31124,159 +30883,6 @@ bool BSTArray_SetSize_4(PointerArray_140e6dfd0* array, uint32_t count)
     return ok;
 }
 }   // namespace f4m_140e6dfd0
-
-// @f4 0x140e6e240
-// BSTArray<EquippedItem,BSTArrayHeapAllocator>::SetSize   bstarray.inl:380
-namespace f4m_140e6e250 {
-// addr: 0x140e6e250
-
-// src: PC_PDB_2019 0x140e6e250
-// src: reasoned from the shipped executable
-// SetSize of the equipped-item array.
-void BSTArray_ConstructDefaultItems_2(void* self, uint32_t auiStart, uint32_t auiCount);     // ConstructDefaultItems
-void BSTArray_DestructItems_4(void* self, uint32_t auiStart, uint32_t auiCount);
-bool BSTArrayHeapAllocator_Allocate(void* self, uint32_t auiCount, uint32_t auiItemSize);  // BSTArrayHeapAllocator::Allocate
-bool BSTArrayHeapAllocator_Reallocate(void* self, uint32_t auiMinCount, uint32_t auiFrontCount, uint32_t auiShiftCount,
-                   uint32_t auiBackCount, uint32_t auiItemSize);         // BSTArrayHeapAllocator::Reallocate
-
-// The reference-counted form that is released by deleting it once its count reaches zero.
-class EquipCountedObject_140e6e250
-{
-public:
-    virtual ~EquipCountedObject_140e6e250();
-
-    long lRefCount;             // 0x08
-};
-
-// The reference-counted form that releases itself through its own virtual call.
-class EquipInstanceObject_140e6e250
-{
-public:
-    virtual void Unused00();
-    virtual void DeleteThis();  // 0x08
-
-    long lRefCount;             // 0x08
-};
-
-// A counted pointer to an owned object; the last reference deletes it.
-class EquipOwningPointer_140e6e250
-{
-public:
-    void DecRefCount_140e6e250()
-    {
-        EquipCountedObject_140e6e250* pObject = m_pObject;
-        if (pObject != NULL)
-        {
-            long lNewCount = _InterlockedDecrement(&pObject->lRefCount);
-            if (lNewCount == 0)
-                delete pObject;
-        }
-    }
-
-    EquipCountedObject_140e6e250* m_pObject;
-};
-
-// A counted pointer to a shared instance; the last reference lets the instance go.
-class EquipInstancePointer_140e6e250
-{
-public:
-    void DecRefCount_140e6e250()
-    {
-        EquipInstanceObject_140e6e250* pObject = m_pObject;
-        if (pObject != NULL)
-        {
-            long lNewCount = _InterlockedDecrement(&pObject->lRefCount);
-            if (lNewCount == 0)
-                pObject->DeleteThis();
-        }
-    }
-
-    EquipInstanceObject_140e6e250* m_pObject;
-};
-
-// One thing an actor can have equipped.  Only the two counted pointers own a reference.
-class EquippedItem_140e6e250
-{
-public:
-    void Destroy_140e6e250()
-    {
-        pInstance.DecRefCount_140e6e250();
-        pOwner.DecRefCount_140e6e250();
-    }
-
-    uint32_t uiUnk00;               // 0x00
-    uint32_t uiUnk04;               // 0x04
-    EquipOwningPointer_140e6e250 pOwner;      // 0x08
-    uint32_t uiUnk10;               // 0x10
-    uint32_t uiUnk14;               // 0x14
-    uint32_t uiUnk18;               // 0x18
-    uint32_t uiUnk1C;               // 0x1C
-    EquipInstancePointer_140e6e250 pInstance; // 0x20
-};
-
-class EquippedArray_140e6e250 : public BSTArrayHeapAllocator, public BSTArrayBase
-{
-public:
-    bool BSTArray_SetSize_2(uint32_t aiNewSize);
-
-    __forceinline void DestructItems(uint32_t aiStartIndex, uint32_t aiCount)
-    {
-        EquippedItem_140e6e250* pItem = static_cast<EquippedItem_140e6e250*>(data) + aiStartIndex;
-        if (aiCount == 0)
-            return;
-        size_t uiLeft = aiCount;
-        do
-        {
-            pItem->Destroy_140e6e250();
-            ++pItem;
-        } while (--uiLeft);
-    }
-    
-};
-
-bool EquippedArray_140e6e250::BSTArray_SetSize_2(uint32_t aiNewSize)
-{
-    bool bResult = true;
-
-    if (aiNewSize == 0)
-    {
-        if (data != NULL)
-        {
-            DestructItems(0, size);
-            size = 0;
-        }
-    }
-    else if (aiNewSize == size)
-    {
-        bResult = true;
-    }
-    else
-    {
-        if (aiNewSize > capacity)
-        {
-            if (capacity == 0)
-                bResult = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(EquippedItem_140e6e250));
-            else
-                bResult = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(EquippedItem_140e6e250));
-
-            if (bResult)
-                BSTArray_ConstructDefaultItems_2(this, size, aiNewSize - size);
-        }
-        else if (aiNewSize < size)
-        {
-            BSTArray_DestructItems_4(this, aiNewSize, size - aiNewSize);
-        }
-        else
-        {
-            BSTArray_ConstructDefaultItems_2(this, size, aiNewSize - size);
-        }
-    }
-
-    if (bResult)
-        size = aiNewSize;
-    return bResult;
-}
-}   // namespace f4m_140e6e250
 
 // @f4 0x140e6e3c0
 // Actor::ShouldAIProcessActor   actor.h:1323

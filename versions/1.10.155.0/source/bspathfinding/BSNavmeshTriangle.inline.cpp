@@ -4,4 +4,3 @@ struct __declspec(dllexport) BSNavmeshTriangle;
 
 #include "bspathfinding/bsnavmeshtriangle.h"
 
-

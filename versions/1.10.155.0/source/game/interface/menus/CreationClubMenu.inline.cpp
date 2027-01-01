@@ -422,3 +422,8 @@ template BSTArrayIterator<BSPlatform::BSLegalDocument> BSTArray<BSPlatform::BSLe
 template BSTArrayConstIterator<BSPlatform::BSLegalDocument> BSTArray<BSPlatform::BSLegalDocument, BSTArrayHeapAllocator>::end() const;
 template char * std::unique_ptr<char[], std::default_delete<char[]>>::get() const;
 template std::default_delete<char[]> & std::_Unique_ptr_base<char, std::default_delete<char[]>, 1>::get_deleter();
+
+#ifdef BETAVERSION
+template void ClearArray<CreationClub::DownloadCreationData, BSTArrayHeapAllocator>(BSTArray<CreationClub::DownloadCreationData *, BSTArrayHeapAllocator> &, bool);
+template bool BSTArray<BSPlatform::BSLegalDocument, BSTArrayHeapAllocator>::CopyTo<BSPlatform::BSLegalDocument, BSTArrayHeapAllocator>(BSTArray<BSPlatform::BSLegalDocument, BSTArrayHeapAllocator> &) const;
+#endif

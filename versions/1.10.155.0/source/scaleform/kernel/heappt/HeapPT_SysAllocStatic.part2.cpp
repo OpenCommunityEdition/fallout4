@@ -1,25 +1,6 @@
 #include "f4_common.h"
 
 
-// @f4 0x14203aa30
-// Scaleform::SysAllocPaged::SysAllocPaged   sf_sysalloc.h:166
-namespace f4m_14203aa40 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-};
-
-extern unsigned char DAT_142eb8f08[];
-
-Object* Scaleform_SysAllocPaged_ctor(Object* apArg1)
-{
-    apArg1->m0 = DAT_142eb8f08;
-    return apArg1;
-}
-}   // namespace f4m_14203aa40
-
 // @f4 0x14203aa40
 // Scaleform::SysAllocStatic::SysAllocStatic   heappt_sysallocstatic.cpp:34
 namespace f4m_14203aa50 {
@@ -91,27 +72,6 @@ Object_14203ab20* Scaleform_SysAllocStatic_ctor_2(Object_14203ab20* self, void* 
     return self;
 }
 }   // namespace f4m_14203ab20
-
-// @f4 0x14203ab70
-// Scaleform::SysAllocPaged::`scalar deleting destructor'
-namespace f4m_14203ab80 {
-void op_delete(void *object);
-
-extern void *DAT_142c54c78;
-
-struct UnkObject {
-    void *vftable;   // 00
-};
-
-// Releases the object when the delete flag is set.
-UnkObject *Scaleform_SysAllocPaged_scalar_deleting_destructor(UnkObject *object, unsigned char flags)
-{
-    object->vftable = &DAT_142c54c78;
-    if (flags & 1)
-        op_delete(object);
-    return object;
-}
-}   // namespace f4m_14203ab80
 
 // @f4 0x14203aba0
 // Scaleform::SysAllocStatic::`scalar deleting destructor'

@@ -4,4 +4,3 @@ class __declspec(dllexport) NiBSplineCompPoint3Interpolator;
 
 #include "gamebryo/corelibs/nianimation/nibsplinecomppoint3interpolator.h"
 
-

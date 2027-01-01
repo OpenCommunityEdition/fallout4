@@ -1,0 +1,23 @@
+// The inline functions and templates of headers that the original's compiler wrote out for LuaConsole.cpp, because its code used them.
+// Once the code there uses them itself, their lines can go.
+#ifdef BETAVERSION
+#include "bscore/bsstring.h"
+#include "bscore/bsthashmap.h"
+#include "bscore/bstscattertable.h"
+#include "bscore/bstscraphashmap.h"
+#include "bscore/bstsingleton.h"
+#include "bssystem/bsfixedstring.h"
+#include "game/interface/menus/consolelog.h"
+#endif
+
+#ifdef BETAVERSION
+template BSTDefaultScrapScatterTable<BSFixedString, unsigned int>::BSTDefaultScrapScatterTable(unsigned int);
+template BSTHashMapBase<BSTHashMapTraits<BSFixedString, unsigned int, BSTDefaultScrapScatterTable<BSFixedString, unsigned int>>>::BSTHashMapBase(unsigned int);
+template BSTScrapHashMap<BSFixedString, unsigned int>::BSTScrapHashMap(unsigned int);
+template BSStaticStringT<256> & BSStaticStringT<256>::operator+=(char const *);
+template void BSStringT<char, 128, FixedLengthMemoryManagementPol>::MakeLower();
+template bool BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>::QContainsKey(BSTScatterTableEntry<BSFixedString, unsigned int, BSTScatterTableDefaultKVStorage> const *, unsigned int, BSFixedString const &) const;
+template bool BSTSingletonSDMBase<BSTSDMTraits<ConsoleLog, BSTSingletonSDMOpStaticBuffer<ConsoleLog>>>::QInitialized();
+template unsigned __int64 BSStringT<char, 256, FixedLengthMemoryManagementPol>::QLength() const;
+template unsigned int BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>::RoundUp(unsigned int);
+#endif

@@ -4,4 +4,3 @@ class __declspec(dllexport) NiSwitchStringExtraData;
 
 #include "gamebryo/corelibs/nimain/niswitchstringextradata.h"
 
-

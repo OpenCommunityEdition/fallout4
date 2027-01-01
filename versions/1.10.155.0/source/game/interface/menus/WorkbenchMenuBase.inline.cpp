@@ -3,7 +3,6 @@
 #include "bscore/bstarray.h"
 #include "bscore/bsttuple.h"
 #include "shared/formcomponents/tesform.h"
-#include "shared/misc/bgsinventoryitem.h"
 #include "shared/tesforms/character/bgsperk.h"
 
 template void BSTArray<BSTTuple<BGSPerk *, unsigned int>, BSTArrayHeapAllocator>::ConstructItems<BSTTuple<BGSPerk *, unsigned int> const &>(unsigned int, unsigned int, BSTTuple<BGSPerk *, unsigned int> const &);
@@ -30,4 +29,3 @@ template void BSTArray<TESForm *, BSTArrayHeapAllocator>::RemoveLast();
 template void BSTTuple<BGSPerk *, unsigned int>::Set(BSTTuple<BGSPerk *, unsigned int> const &);
 template bool BSTArray<BSTTuple<BGSPerk *, unsigned int>, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 template bool BSTArray<BSTTuple<BGSPerk *, unsigned int>, BSTArrayHeapAllocator>::SetSize(unsigned int);
-template void BSTArray<BGSInventoryItem, BSTArrayHeapAllocator>::Swap(unsigned int, unsigned int);

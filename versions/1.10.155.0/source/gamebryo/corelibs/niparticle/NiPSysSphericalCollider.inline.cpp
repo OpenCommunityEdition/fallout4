@@ -4,4 +4,3 @@ class __declspec(dllexport) NiPSysSphericalCollider;
 
 #include "gamebryo/corelibs/niparticle/nipsyssphericalcollider.h"
 
-

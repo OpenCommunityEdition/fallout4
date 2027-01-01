@@ -10,6 +10,9 @@ class __declspec(dllexport) hkbVariableBindingSet;
 #include "havok/source/behavior/behavior/variables/hkbvariablebindingset.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
+#ifdef BETAVERSION
+#include "havok/common/base/reflection/hkclassmember.h"
+#endif
 
 template void hkArrayUtil::constructWithCopy<hkbVariableBindingSet::Binding>(hkbVariableBindingSet::Binding *, int, hkbVariableBindingSet::Binding const &, hkTrait::TraitBool<0>);
 template void hkArrayUtil::destruct<hkbVariableBindingSet::Binding>(hkbVariableBindingSet::Binding *, int, hkTrait::TraitBool<0>);
@@ -28,3 +31,7 @@ template short hkFlags<hkbRoleAttribute::RoleFlags, short>::get() const;
 template int hkArrayBase<hkbVariableBindingSet::Binding>::getCapacity() const;
 template void hkArray<hkbVariableBindingSet::Binding, hkContainerHeapAllocator>::pushBack(hkbVariableBindingSet::Binding const &);
 template void hkArrayBase<hkbVariableBindingSet::Binding>::removeAt(int);
+
+#ifdef BETAVERSION
+template void hkEnum<hkClassMember::Type, unsigned char>::operator=(hkClassMember::Type);
+#endif

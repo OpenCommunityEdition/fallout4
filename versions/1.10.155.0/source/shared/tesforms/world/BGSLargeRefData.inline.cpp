@@ -6,14 +6,11 @@
 #include "bscore/bsthashmaputils.h"
 #include "bscore/bstscattertable.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
-#include "shared/formcomponents/tesform.h"
 #include "shared/tesforms/world/bgslargerefdata.h"
 #include "shared/tesforms/world/bgslargerefdata.local.h"
 #include "shared/tesforms/world/bgslocation.h"
-#include "shared/tesforms/world/tesobjectcell.h"
 
 template void AllocateSufficient<BGSLargeRefData::REF_CELL_DATA, BSTArrayHeapAllocator>(BSTArray<BGSLargeRefData::REF_CELL_DATA, BSTArrayHeapAllocator> &, unsigned int);
-template TESObjectCELL * BSBetaDyncast<TESObjectCELL *, TESForm *>(TESForm *);
 template void BSTHashMapBase<BSTHashMapTraits<unsigned int, BSTArray<BGSLargeRefData::REF_CELL_DATA, BSTArrayHeapAllocator> *, BSTDefaultScatterTable<unsigned int, BSTArray<BGSLargeRefData::REF_CELL_DATA, BSTArrayHeapAllocator> *>>>::ClearEach<BSContainer::HashMapDeleter<unsigned int, BSTArray<BGSLargeRefData::REF_CELL_DATA, BSTArrayHeapAllocator> *>>(BSContainer::HashMapDeleter<unsigned int, BSTArray<BGSLargeRefData::REF_CELL_DATA, BSTArrayHeapAllocator> *> &, bool);
 template void BSTScatterTableBase<BSTScatterTableTraits<unsigned int, BSTArray<BGSLargeRefData::REF_CELL_DATA, BSTArrayHeapAllocator> *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSTArray<BGSLargeRefData::REF_CELL_DATA, BSTArrayHeapAllocator> *, BSTScatterTableDefaultKVStorage>>, 8>>::ClearEachImpl<BSContainer::HashMapDeleter<unsigned int, BSTArray<BGSLargeRefData::REF_CELL_DATA, BSTArrayHeapAllocator> *>>(BSContainer::HashMapDeleter<unsigned int, BSTArray<BGSLargeRefData::REF_CELL_DATA, BSTArrayHeapAllocator> *> &, bool);
 template void BSContainer::ClearHashMap<BSTHashMapTraits<unsigned int, BSTArray<BGSLargeRefData::REF_CELL_DATA, BSTArrayHeapAllocator> *, BSTDefaultScatterTable<unsigned int, BSTArray<BGSLargeRefData::REF_CELL_DATA, BSTArrayHeapAllocator> *>>>(BSTHashMapBase<BSTHashMapTraits<unsigned int, BSTArray<BGSLargeRefData::REF_CELL_DATA, BSTArrayHeapAllocator> *, BSTDefaultScatterTable<unsigned int, BSTArray<BGSLargeRefData::REF_CELL_DATA, BSTArrayHeapAllocator> *>>> &, bool);

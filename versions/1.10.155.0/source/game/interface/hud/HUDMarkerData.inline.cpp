@@ -4,4 +4,3 @@ class __declspec(dllexport) HUDMarkerData;
 
 #include "game/interface/hud/hudmarkerdata.h"
 
-

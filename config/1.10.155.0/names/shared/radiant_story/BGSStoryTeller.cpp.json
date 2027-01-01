@@ -341,5 +341,30 @@
 "TESQuest_ClearPartialQuestData": "?ClearPartialQuestData@TESQuest@@SAXXZ",
 "lambda_76fa7e9d_op_call": "<lambda_76fa7e9d89abab6aa2786d9e6ebce79e>::operator()",
 "lambda_a8a72435_op_call": "<lambda_a8a72435dee92868712dd62a2b0925ec>::operator()"
+},
+"5": {
+"?AddUninitialized@BSTArrayBase@@QEAAIAEAUIAllocatorFunctor@1@II@Z": "?AddUninitialized@BSTArrayBase@@QEAAIAEBUIAllocatorFunctor@1@II@Z",
+"?DEG_15_f@f4m_142a6b530@@3MA": "DEG_15",
+"?DEG_1_f@f4m_142a6b550@@3MA": "DEG_1",
+"?DEG_1_f@f4m_142a6b570@@3MA": "DEG_1",
+"?Movement_Constants_init_fMaxAngleToConsiderForwardC@f4m_142a6b530@@YAXXZ": "Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''",
+"?Movement_Constants_init_fSmallAngleS@f4m_142a6b550@@YAXXZ": "Movement::Constants::`dynamic initializer for 'fSmallAngleS''",
+"?Movement_Constants_init_fSmallAngleSpeedS@f4m_142a6b570@@YAXXZ": "Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''",
+"?fMaxAngleToConsiderForwardC_f@f4m_142a6b530@@3MA": "fMaxAngleToConsiderForwardC",
+"?fSmallAngleS_f@f4m_142a6b550@@3MA": "fSmallAngleS",
+"?fSmallAngleSpeedS_f@f4m_142a6b570@@3MA": "fSmallAngleSpeedS",
+"BGSSaveGameBuffer_ExpandBuffer": "?ExpandBuffer@BGSSaveGameBuffer@@IEAAXI@Z",
+"BGSSaveGameBuffer_SaveVariableSizedValue": "?SaveVariableSizedValue@BGSSaveGameBuffer@@QEAAXI@Z",
+"BGSStoryEventManager_ProcessEvents": "?ProcessEvents@BGSStoryEventManager@@QEAAXXZ",
+"BGSStoryManager_Revert": "?Revert@BGSStoryManager@@QEAAXXZ",
+"BGSStoryTeller_FindQuestsForEvents": "?FindQuestsForEvents@BGSStoryTeller@@QEAAXXZ",
+"BGSStoryTeller_ShutDownQuestHelper": "?ShutDownQuestHelper@BGSStoryTeller@@IEAAXAEAVTESQuest@@@Z",
+"BSTSingletonImplicit_QInstance": "?QInstance@?$BSTSingletonImplicit@VBGSStoryEventManager@@@@SAAEAVBGSStoryEventManager@@XZ",
+"DAT_14374b0a0": "?bUseTimedFind@?A0x875da9bc@@3_NA",
+"DAT_1458cd038": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VPathing@@U?$BSTSingletonSDMOpStaticBuffer@VPathing@@@@@@@@CAAEAPEAVPathing@@XZ@4PEAV3@EA",
+"DAT_1458d32f8": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VBGSStoryManager@@U?$BSTSingletonSDMOpStaticBuffer@VBGSStoryManager@@@@@@@@CAAEAPEAVBGSStoryManager@@XZ@4PEAV3@EA",
+"TESQuest_ClearPartialQuestData": "?ClearPartialQuestData@TESQuest@@SAXXZ",
+"lambda_76fa7e9d_op_call": "<lambda_76fa7e9d89abab6aa2786d9e6ebce79e>::operator()",
+"lambda_a8a72435_op_call": "<lambda_a8a72435dee92868712dd62a2b0925ec>::operator()"
 }
 }

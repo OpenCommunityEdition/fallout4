@@ -4,4 +4,3 @@ class __declspec(dllexport) BSParentVelocityModifier;
 
 #include "bsmain/bsparentvelocitymodifier.h"
 
-

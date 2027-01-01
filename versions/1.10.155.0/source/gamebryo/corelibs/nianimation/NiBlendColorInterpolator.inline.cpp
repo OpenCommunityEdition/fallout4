@@ -6,4 +6,3 @@ class __declspec(dllexport) NiBlendColorInterpolator;
 #include "gamebryo/corelibs/nianimation/niblendcolorinterpolator.h"
 #include "gamebryo/corelibs/nimain/nicolor.h"
 
-

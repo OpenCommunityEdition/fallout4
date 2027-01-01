@@ -12,3 +12,7 @@ template BSTArray<BSCullingGroup, BSScrapArrayAllocator>::BSTArray(unsigned int,
 template BSCullingGroup * BSTArrayIterator<BSCullingGroup>::operator->() const;
 template bool BSTArray<BSCullingGroup, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 template BSTArrayIterator<BSCullingGroup> BSTArray<BSCullingGroup, BSScrapArrayAllocator>::begin();
+
+#ifdef BETAVERSION
+template bool BSTArray<BSCullingGroup, BSScrapArrayAllocator>::InitialSetup(unsigned int, unsigned int);
+#endif

@@ -4,4 +4,3 @@ class __declspec(dllexport) NiBSplineCompColorInterpolator;
 
 #include "gamebryo/corelibs/nianimation/nibsplinecompcolorinterpolator.h"
 
-

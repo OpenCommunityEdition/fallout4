@@ -4,4 +4,3 @@ class __declspec(dllexport) NiAmbientLight;
 
 #include "gamebryo/corelibs/nimain/niambientlight.h"
 
-

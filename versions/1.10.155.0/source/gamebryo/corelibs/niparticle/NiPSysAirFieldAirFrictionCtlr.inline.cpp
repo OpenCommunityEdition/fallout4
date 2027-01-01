@@ -6,4 +6,3 @@ class __declspec(dllexport) NiPSysAirFieldAirFrictionCtlr;
 #include "gamebryo/corelibs/niparticle/nipsysairfieldairfrictionctlr.h"
 #include "gamebryo/corelibs/niparticle/nipsysairfieldmodifier.h"
 
-

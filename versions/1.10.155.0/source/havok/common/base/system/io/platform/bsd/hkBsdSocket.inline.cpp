@@ -4,4 +4,3 @@ class __declspec(dllexport) hkBsdSocket;
 
 #include "havok/common/base/system/io/platform/bsd/hkbsdsocket.h"
 
-

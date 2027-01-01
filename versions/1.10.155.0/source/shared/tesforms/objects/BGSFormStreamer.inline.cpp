@@ -4,3 +4,7 @@
 
 template BSStreamer::BaseT<BSStreamer::ScrapAllocator> const & BSStreamer::BaseT<BSStreamer::ScrapAllocator>::operator>>(char *) const;
 template BSStreamer::BaseT<BSStreamer::ScrapAllocator> & BSStreamer::BaseT<BSStreamer::ScrapAllocator>::operator<<(char const *);
+
+#ifdef BETAVERSION
+template unsigned int const BSStreamer::BaseT<BSStreamer::ScrapAllocator>::InBuffer() const;
+#endif

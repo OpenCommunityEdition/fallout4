@@ -1569,30 +1569,3 @@ void IPackageDataPtrArrayScrap::BSScrapArray_dtor()
     BSTArrayBase_dtor(this);
 }
 }   // namespace f4m_1406a8770
-
-// @f4 0x1406a8d90
-// BSTCreateFactoryManager<BSFixedString,IPackageData,256>::Create   bstcreatefactory.h:79
-namespace f4m_1406a8da0 {
-class BSFixedString;
-class FactoryManager_1406a8da0;
-
-class FactoryCreator_1406a8da0
-{
-public:
-    virtual ~FactoryCreator_1406a8da0();
-    virtual void* Create();
-};
-
-FactoryManager_1406a8da0* BSTSingletonImplicit_QInstance();
-FactoryCreator_1406a8da0* BSTFactoryManager_GetFactory(FactoryManager_1406a8da0* manager, const BSFixedString& name);
-
-// src: reasoned name (singleton creator table lookup by name, then the creator's Create slot)
-void* CreateByName_1406a8da0(const BSFixedString& name)
-{
-    void* result = 0;
-    FactoryCreator_1406a8da0* creator = BSTFactoryManager_GetFactory(BSTSingletonImplicit_QInstance(), name);
-    if (creator)
-        result = creator->Create();
-    return result;
-}
-}   // namespace f4m_1406a8da0

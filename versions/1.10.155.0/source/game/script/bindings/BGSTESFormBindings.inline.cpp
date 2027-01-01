@@ -32,3 +32,7 @@ template void * BSTObjectArena<BGSKeyword const *, BSTObjectArenaScrapAlloc, 32>
 template TESForm * BSScript::SelfTraits<TESForm>::TypeToPointer(TESForm *&);
 template BSTObjectArena<BGSKeyword const *, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<BGSKeyword const *, BSTObjectArenaScrapAlloc, 32>::begin() const;
 template BSTObjectArena<BGSKeyword const *, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<BGSKeyword const *, BSTObjectArenaScrapAlloc, 32>::end() const;
+
+#ifdef BETAVERSION
+template void BSTObjectArena<BGSKeyword const *, BSTObjectArenaScrapAlloc, 32>::ClearFront(bool);
+#endif

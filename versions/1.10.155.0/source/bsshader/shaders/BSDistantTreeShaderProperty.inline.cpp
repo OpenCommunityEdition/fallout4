@@ -6,4 +6,3 @@ class __declspec(dllexport) BSShaderManager;
 #include "bsshader/bsshadermanager.h"
 #include "bsshader/shaders/bsdistanttreeshaderproperty.h"
 
-

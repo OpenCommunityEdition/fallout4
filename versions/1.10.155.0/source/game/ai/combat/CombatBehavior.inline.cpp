@@ -6,4 +6,3 @@ class __declspec(dllexport) CombatBehaviorThread;
 #include "game/ai/combat/combatbehaviorthread.h"
 #include "game/ai/combat/combatbehaviortreenode.h"
 
-

@@ -4,4 +4,3 @@ class __declspec(dllexport) MovementVector;
 
 #include "bspathfinding/movementtypes.h"
 
-

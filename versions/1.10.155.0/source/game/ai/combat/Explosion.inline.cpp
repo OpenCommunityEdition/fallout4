@@ -73,3 +73,7 @@ template void BSTScrapSet<hknpBodyId>::Entry::SetValue(hknpBodyId const &);
 template void BSTBTreePolicy<hknpBodyId, hknpBodyId, BSTScrapSet<hknpBodyId>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::ShiftRight(BSTBTreePolicy<hknpBodyId, hknpBodyId, BSTScrapSet<hknpBodyId>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node *, unsigned int, unsigned int);
 template BSTArrayIterator<BSSoundHandle> BSTArray<BSSoundHandle, BSTSmallArrayHeapAllocator<32>>::begin();
 template BSTArrayIterator<BSSoundHandle> BSTArray<BSSoundHandle, BSTSmallArrayHeapAllocator<32>>::end();
+
+#ifdef BETAVERSION
+template bool BSTBTreePolicy<hknpBodyId, hknpBodyId, BSTScrapSet<hknpBodyId>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::SetAtImpl(hknpBodyId const &, hknpBodyId const &);
+#endif

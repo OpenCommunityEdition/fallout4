@@ -4,4 +4,3 @@ class __declspec(dllexport) NiBoolKey;
 
 #include "gamebryo/corelibs/nianimation/niboolkey.h"
 
-

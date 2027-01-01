@@ -4,4 +4,3 @@ class __declspec(dllexport) BSRetargetBodyBlend;
 
 #include "havok/behavior/custom/generator/bsretargetbodyblend/bsretargetbodyblend.h"
 
-

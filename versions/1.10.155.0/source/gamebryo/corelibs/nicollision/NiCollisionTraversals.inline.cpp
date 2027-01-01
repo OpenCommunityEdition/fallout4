@@ -11,8 +11,16 @@ class __declspec(dllexport) NiAVObject;
 #include "gamebryo/corelibs/nicollision/nicollisiontraversals.h"
 #include "gamebryo/corelibs/nicollision/nipick.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
+#include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nitarray.h"
 #include "gamebryo/corelibs/nimain/nitcollection.h"
+
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
 
 template bool BSTSmartPointer<NiCollisionTraversals::IFindIntersections, BSTSmartPointerIntrusiveRefCount>::operator==<NiCollisionTraversals::IFindIntersections, BSTSmartPointerIntrusiveRefCount>(BSTSmartPointer<NiCollisionTraversals::IFindIntersections, BSTSmartPointerIntrusiveRefCount> const &) const;
 template void BSTArray<BSTSmartPointer<NiCollisionTraversals::IFindIntersections, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::ConstructItems<BSTSmartPointer<NiCollisionTraversals::IFindIntersections, BSTSmartPointerIntrusiveRefCount> const &>(unsigned int, unsigned int, BSTSmartPointer<NiCollisionTraversals::IFindIntersections, BSTSmartPointerIntrusiveRefCount> const &);
@@ -50,6 +58,8 @@ template void BSTArray<BSTSmartPointer<NiCollisionTraversals::IFindIntersections
 template void BSTSmartPointerIntrusiveRefCount<NiCollisionTraversals::IFindIntersections>::Release(NiCollisionTraversals::IFindIntersections *);
 template void BSTArray<BSTSmartPointer<NiCollisionTraversals::IFindIntersections, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 template unsigned int NiTArray<NiPick::Record *, NiTScrapHeapInterface<NiPick::Record *>>::SetAtGrow(unsigned int, NiPick::Record *const &);
+template struct Emit<void (NiPick::Record::*)(float), &NiPick::Record::SetDistance>;
+template struct Emit<void (NiPick::Record::*)(const NiPoint3 &), &NiPick::Record::SetIntersection>;
 template void NiTArray<NiPick::Record *, NiTScrapHeapInterface<NiPick::Record *>>::SetSize(unsigned int);
 template BSTArrayIterator<BSTSmartPointer<NiCollisionTraversals::IFindIntersections, BSTSmartPointerIntrusiveRefCount>> BSTArray<BSTSmartPointer<NiCollisionTraversals::IFindIntersections, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::begin();
 template BSTArrayIterator<BSTSmartPointer<NiCollisionTraversals::IFindIntersections, BSTSmartPointerIntrusiveRefCount>> BSTArray<BSTSmartPointer<NiCollisionTraversals::IFindIntersections, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::end();

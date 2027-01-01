@@ -4,4 +4,3 @@ class __declspec(dllexport) TESImageSpaceModifiableForm;
 
 #include "shared/formcomponents/tesimagespacemodifiableform.h"
 
-

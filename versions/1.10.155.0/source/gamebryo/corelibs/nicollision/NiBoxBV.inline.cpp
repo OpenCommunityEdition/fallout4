@@ -10,4 +10,3 @@ class __declspec(dllexport) NiSphereBV;
 #include "gamebryo/corelibs/nicollision/nicapsulebv.h"
 #include "gamebryo/corelibs/nicollision/nispherebv.h"
 
-

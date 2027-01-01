@@ -4,4 +4,3 @@ class __declspec(dllexport) NiTriStrips;
 
 #include "gamebryo/corelibs/nimain/nitristrips.h"
 
-

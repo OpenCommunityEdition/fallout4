@@ -9,5 +9,13 @@ class __declspec(dllexport) NiOBBLeaf;
 #include "gamebryo/corelibs/nicollision/niobbnode.h"
 #include "gamebryo/corelibs/nicollision/niobbroot.h"
 #include "gamebryo/corelibs/nicollision/nipick.h"
+#include "gamebryo/corelibs/nimain/nipoint3.h"
 
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
 
+template struct Emit<void (NiPick::Record::*)(const NiPoint3 &), &NiPick::Record::SetNormal>;

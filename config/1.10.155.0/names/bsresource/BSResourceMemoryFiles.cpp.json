@@ -46,7 +46,6 @@
 "5": {
 "??0AttributeEntry@f4m_141b8dda0@@QEAA@PEAXAEBVBSFixedString@1@@Z": "??0MemoryFileBuffer@BSResource@@QEAA@_KAEBVBSFixedString@@@Z",
 "??0BSFixedString@f4m_141b8dda0@@QEAA@AEBV01@@Z": "??0BSFixedString@@QEAA@AEBV0@@Z",
-"?BSCRC32_GenerateCRC@f4m_141b8ec10@@YAXPEAIPEBXII@Z": "?GenerateCRC@BSCRC32@@YAXAEAIPEIBXII@Z",
 "?BSFixedString_ctor@f4m_141b8ced0@@YAX_J0@Z": "??0BSFixedString@@QEAA@PEBD@Z",
 "?BSFixedString_ctor_2@f4m_141b8d4e0@@YAX_K0@Z": "??0BSFixedString@@QEAA@AEBV0@@Z",
 "?BSFixedString_dtor@f4m_141b8d730@@YAXPEAX@Z": "??1BSFixedString@@QEAA@XZ",
@@ -110,7 +109,6 @@
 "?MemoryManager_UpdateInitState@f4m_141b8e320@@YAXPEAVMemoryManager@@PEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "?ScalarDeletingDestructor@f4m_141b8e320@@YAPEAXPEAVMemoryFileStream@BSResource@1@I@Z": "??_EMemoryFileStream@BSResource@@UEAAPEAXI@Z",
 "?SetAt@ScatterTable@f4m_141b8d840@@QEAA_NPEAUScatterEntry@2@IAEBUScatterKey@2@AEBUSmartBufPtr@2@PEAX@Z": "??$SetAt@UNoOpPreviousValueFunctor@?$BSTScatterTableKernel@U?$BSTScatterTableTraits@UID@BSResource@@V?$BSTSmartPointer@VMemoryFileBuffer@BSResource@@UBSTSmartPointerIntrusiveRefCount@@@@UBSTScatterTableDefaultKVStorage@@U?$BSTScatterTableDefaultHashPolicy@UID@BSResource@@@@U?$BSTScatterTableHeapAllocator@U?$BSTScatterTableEntry@UID@BSResource@@V?$BSTSmartPointer@VMemoryFileBuffer@BSResource@@UBSTSmartPointerIntrusiveRefCount@@@@UBSTScatterTableDefaultKVStorage@@@@@@$07@@@@@?$BSTScatterTableKernel@U?$BSTScatterTableTraits@UID@BSResource@@V?$BSTSmartPointer@VMemoryFileBuffer@BSResource@@UBSTSmartPointerIntrusiveRefCount@@@@UBSTScatterTableDefaultKVStorage@@U?$BSTScatterTableDefaultHashPolicy@UID@BSResource@@@@U?$BSTScatterTableHeapAllocator@U?$BSTScatterTableEntry@UID@BSResource@@V?$BSTSmartPointer@VMemoryFileBuffer@BSResource@@UBSTSmartPointerIntrusiveRefCount@@@@UBSTScatterTableDefaultKVStorage@@@@@@$07@@@@QEAA_NPEAU?$BSTScatterTableEntry@UID@BSResource@@V?$BSTSmartPointer@VMemoryFileBuffer@BSResource@@UBSTSmartPointerIntrusiveRefCount@@@@UBSTScatterTableDefaultKVStorage@@@@IAEBUID@BSResource@@AEBV?$BSTSmartPointer@VMemoryFileBuffer@BSResource@@UBSTSmartPointerIntrusiveRefCount@@@@AEAUNoOpPreviousValueFunctor@0@@Z",
-"?SetAt@ScatterTable_141b8ec10@f4m_141b8ec10@@QEAA_NPEAUScatterEntry_141b8ec10@2@I0@Z": "?SetAt@?$BSTScatterTableKernel@U?$BSTScatterTableTraits@UID@BSResource@@V?$BSTSmartPointer@VMemoryFileBuffer@BSResource@@UBSTSmartPointerIntrusiveRefCount@@@@UBSTScatterTableDefaultKVStorage@@U?$BSTScatterTableDefaultHashPolicy@UID@BSResource@@@@U?$BSTScatterTableHeapAllocator@U?$BSTScatterTableEntry@UID@BSResource@@V?$BSTSmartPointer@VMemoryFileBuffer@BSResource@@UBSTSmartPointerIntrusiveRefCount@@@@UBSTScatterTableDefaultKVStorage@@@@@@$07@@@@QEAA_NPEAU?$BSTScatterTableEntry@UID@BSResource@@V?$BSTSmartPointer@VMemoryFileBuffer@BSResource@@UBSTSmartPointerIntrusiveRefCount@@@@UBSTScatterTableDefaultKVStorage@@@@I0@Z",
 "BSCRC32_GenerateCRC": "?GenerateCRC@BSCRC32@@YAXAEAIPEIBXII@Z",
 "BSFixedString_dtor": "??1BSFixedString@@QEAA@XZ",
 "BSResource_MemoryFileLocation_dtor": "??1MemoryFileLocation@BSResource@@UEAA@XZ",

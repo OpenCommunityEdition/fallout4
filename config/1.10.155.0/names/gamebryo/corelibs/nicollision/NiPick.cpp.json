@@ -23,7 +23,6 @@
 "?MemoryManager_UpdateInitState@f4m_141bdbf60@@YAXPEAVMemoryManager@@PEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "?NiBSScrapAdapter_AllocateFromBSScrap@f4m_141bdbc50@@YAPEAXI@Z": "?AllocateFromBSScrap@NiBSScrapAdapter@@YAPEAXI@Z",
 "?NiBSScrapAdapter_DeallocateFromScrap@f4m_141bdbfd0@@YAXPEAX@Z": "?DeallocateFromScrap@NiBSScrapAdapter@@YAXPEAX@Z",
-"?NiPick_Record_Initialize@f4m_141bdc130@@YAXPEAUObservedLayout1@1@_K@Z": "?Initialize@Record@NiPick@@QEAAXPEAVNiAVObject@@@Z",
 "?NiPick_Record_dtor@PointerPair_141bdbcf0@f4m_141bdbcf0@@QEAAXXZ": "??1Record@NiPick@@QEAA@XZ",
 "?NiPick_Record_scalar_deleting_destructor@f4m_141bdbed0@@YAPEAXPEAUObject@1@H@Z": "??_GRecord@NiPick@@QEAAPEAXI@Z",
 "?NiPick_Results_ClearArray@Results@NiPick@f4m_141bdbfd0@@QEAAX_N@Z": "?ClearArray@Results@NiPick@@QEAAX_N@Z",

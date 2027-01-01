@@ -8,4 +8,3 @@ class __declspec(dllexport) NiPSysEmitter;
 #include "bsmain/bspsysmultitargetemitterctlr.h"
 #include "gamebryo/corelibs/niparticle/nipsysemitter.h"
 
-

@@ -1633,33 +1633,6 @@ template bool BSTList<BGSImpactManager::CollisionSoundHistoryItem, BSTListHeapAl
     const BGSImpactManager::CollisionSoundHistoryItem& aValue);
 }   // namespace f4m_140d1cb50
 
-// @f4 0x140d1cf50
-// BGSImpactData::GetDecalDepth   bgsimpactdata.h:156
-namespace f4m_140d1cf60 {
-float BGSImpactData_GetDecalDepth(const void* self)
-{
-    return *reinterpret_cast<const float*>(static_cast<const unsigned char*>(self) + 0xa8);
-}
-}   // namespace f4m_140d1cf60
-
-// @f4 0x140d1cf60
-// BGSImpactData::GetDecalMaxHeight   bgsimpactdata.h:152
-namespace f4m_140d1cf70 {
-float BGSImpactData_GetDecalMaxHeight(const void* self)
-{
-    return *reinterpret_cast<const float*>(static_cast<const unsigned char*>(self) + 0xa4);
-}
-}   // namespace f4m_140d1cf70
-
-// @f4 0x140d1cf70
-// BGSImpactData::GetDecalMinHeight   bgsimpactdata.h:148
-namespace f4m_140d1cf80 {
-float BGSImpactData_GetDecalMinHeight(const void* self)
-{
-    return *reinterpret_cast<const float*>(static_cast<const unsigned char*>(self) + 0xa0);
-}
-}   // namespace f4m_140d1cf80
-
 // @f4 0x140d1d000
 // `anonymous namespace'::PlayOneShot   bgsimpactmanager.cpp:197
 namespace f4m_140d1d010 {

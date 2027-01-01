@@ -5685,29 +5685,6 @@ void NiNode::CompactChildArray() {
 }
 }   // namespace f4m_1401c87c0
 
-// @f4 0x1401c8890
-// BSFlattenedBoneRef::DemandBoneNode   bsflattenedbonetree.h:437
-namespace f4m_1401c88a0 {
-struct Object
-{
-    void* unknown000;
-    int32_t unknown008;
-};
-
-void BSFlattenedBoneTree_GetOrCreateBoneNode(void* target, int32_t index, bool* flag);
-
-void BSFlattenedBoneRef_DemandBoneNode(Object* object)
-{
-    void* target = object->unknown000;
-    int32_t index = object->unknown008;
-    if (index >= 0 && target != nullptr)
-    {
-        bool flag = false;
-        BSFlattenedBoneTree_GetOrCreateBoneNode(target, index, &flag);
-    }
-}
-}   // namespace f4m_1401c88a0
-
 // @f4 0x1401c8c00
 // BGSTextureSet::QHasMaterial   bgstextureset.h:79
 namespace f4m_1401c8c10 {
@@ -5746,18 +5723,6 @@ void NiCloningProcess_SetScale(Object* apThis, float afArg1)
 	apThis->f68 = afArg1;
 }
 }   // namespace f4m_1401c8ec0
-
-// @f4 0x1401c8ec0
-// BSModelDB::HandleListHead::Swap   bsmodeldb.h:403
-namespace f4m_1401c8ed0 {
-// src: REASONED exchanges the selected fields after reading both values.
-void ExchangeQwordFieldsAt0And0(uint64_t* a, uint64_t* b) {
-    const uint64_t first = a[0];
-    const uint64_t second = b[0];
-    b[0] = first;
-    a[0] = second;
-}
-}   // namespace f4m_1401c8ed0
 
 // @f4 0x1401c8f00
 // TESRace::UseBipedObjectFor1stPerson   tesrace.h:586

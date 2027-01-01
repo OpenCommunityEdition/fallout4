@@ -4255,38 +4255,6 @@ ErrorCode StreamBuffer<LooseFileSBTraits>::ReadAt(void* apBuffer, uint64_t auiPo
 }
 }   // namespace f4m_141b87580
 
-// @f4 0x141b87900
-// BSSystemFile::SetEndOfFile   bssystemfile.h:135
-namespace f4m_141b87910 {
-extern "C" {
-    
-    int32_t BSSystemFile_DoSetEndOfFile();
-}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-void BSSystemFile_SetEndOfFile(int32_t* out_val) {
-    int32_t result = BSSystemFile_DoSetEndOfFile();
-    
-    
-    out_val[0] &= 0x80000000;
-    
-    
-    out_val[0] |= result;
-}
-}   // namespace f4m_141b87910
-
 // @f4 0x141b87920
 // BSResource::`anonymous namespace'::LooseFileAsyncBase::StartPacketAlignedBufferedRead   bsresourceloosefiles.cpp:401
 namespace f4m_141b87930 {
@@ -4555,38 +4523,6 @@ void BSResource_TranslatedPath_TranslatePath(const char* src, char* dst, const c
     *outEnd = cur;
 }
 }   // namespace f4m_141b87af0
-
-// @f4 0x141b87b60
-// BSSystemFile::Truncate   bssystemfile.h:148
-namespace f4m_141b87b70 {
-extern "C" {
-    
-    int32_t BSSystemFile_DoTruncate();
-}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-void BSSystemFile_Truncate(int32_t* out_val) {
-    int32_t result = BSSystemFile_DoTruncate();
-    
-    
-    out_val[0] &= 0x80000000;
-    
-    
-    out_val[0] |= result;
-}
-}   // namespace f4m_141b87b70
 
 // @f4 0x141b87b80
 // BSResource::`anonymous namespace'::LooseFileAsyncBase::Truncate   bsresourceloosefiles.cpp:451

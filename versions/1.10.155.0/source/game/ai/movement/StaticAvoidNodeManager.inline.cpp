@@ -107,3 +107,7 @@ template void BSTScatterTableDefaultKVStorage<BSNavmeshInfo const *, StaticAvoid
 template void BSTScatterTableEntry<BSNavmeshInfo const *, StaticAvoidNodeArray *, BSTScatterTableDefaultKVStorage>::SetValue(StaticAvoidNodeArray *const &);
 template BSTArrayConstIterator<StaticAvoidNode> BSTArray<StaticAvoidNode, BSTArrayHeapAllocator>::begin() const;
 template BSTArrayConstIterator<StaticAvoidNode> BSTArray<StaticAvoidNode, BSTArrayHeapAllocator>::end() const;
+
+#ifdef BETAVERSION
+template bool BSTArray<StaticAvoidNode, BSTArrayHeapAllocator>::CopyTo<StaticAvoidNode, BSScrapArrayAllocator>(BSTArray<StaticAvoidNode, BSScrapArrayAllocator> &) const;
+#endif

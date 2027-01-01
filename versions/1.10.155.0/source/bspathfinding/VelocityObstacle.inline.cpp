@@ -85,3 +85,7 @@ template BSTArrayConstIterator<BSFastNavmeshVertHandle> BSTArray<BSFastNavmeshVe
 template BSTArrayConstIterator<NiPoint3> BSTArray<NiPoint3, BSTSmallArrayHeapAllocator<120>>::begin() const;
 template BSTArrayConstIterator<BSFastNavmeshVertHandle> BSTArray<BSFastNavmeshVertHandle, BSScrapArrayAllocator>::end() const;
 template BSTArrayConstIterator<NiPoint3> BSTArray<NiPoint3, BSTSmallArrayHeapAllocator<120>>::end() const;
+
+#ifdef BETAVERSION
+template bool BSTArray<BSFastNavmeshVertHandle, BSScrapArrayAllocator>::AppendTo<BSFastNavmeshVertHandle, BSScrapArrayAllocator>(BSTArray<BSFastNavmeshVertHandle, BSScrapArrayAllocator> &) const;
+#endif

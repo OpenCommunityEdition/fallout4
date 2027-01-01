@@ -4,4 +4,3 @@ class __declspec(dllexport) BSLODMultiIndexTriShape;
 
 #include "bsshader/bslodmultiindextrishape.h"
 
-

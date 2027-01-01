@@ -62,3 +62,14 @@ template void hkArrayBase<hknpHybridAabbTree<unsigned int, unsigned int, hkAabb1
 template void hkArray<hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::Node const *, hkContainerHeapAllocator>::pushBack(hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::Node const *const &);
 template void hkArrayBase<hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::Node const *>::pushBackUnchecked(hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::Node const *const &);
 template hkBool hkLocalArray<hkAabb16>::wasReallocated() const;
+
+#ifdef BETAVERSION
+template void hkArrayUtil::construct<hkArray<int, hkContainerHeapAllocator>>(hkArray<int, hkContainerHeapAllocator> *, int, hkTrait::TraitBool<0>);
+template void hkAlgorithm::swap<int>(int &, int &);
+template hkResult hkArrayBase<hkArray<int, hkContainerHeapAllocator>>::_reserve(hkMemoryAllocator &, int);
+template void hkArrayBase<hkArray<int, hkContainerHeapAllocator>>::_setSize(hkMemoryAllocator &, int);
+template int const * hkArrayBase<int>::begin() const;
+template void hkArrayBase<int>::pushBackUnchecked(int const &);
+template hkResult hkArray<int, hkContainerHeapAllocator>::reserve(int);
+template void hkArray<hkArray<int, hkContainerHeapAllocator>, hkContainerHeapAllocator>::setSize(int);
+#endif

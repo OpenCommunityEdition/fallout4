@@ -121,3 +121,7 @@ template BSTArrayIterator<BSTEventSink<PlayerWeaponReloadEvent> *> BSTArray<BSTE
 template std::default_delete<HUDData> & std::_Unique_ptr_base<HUDData, std::default_delete<HUDData>, 1>::get_deleter();
 template HUDData * std::pointer_traits<HUDData *>::pointer_to(HUDData &);
 template HUDData * std::unique_ptr<HUDData, std::default_delete<HUDData>>::release();
+
+#ifdef BETAVERSION
+template HUDData * std::unique_ptr<HUDData, std::default_delete<HUDData>>::get() const;
+#endif

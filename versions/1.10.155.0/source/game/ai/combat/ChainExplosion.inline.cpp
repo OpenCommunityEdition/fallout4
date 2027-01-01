@@ -4,4 +4,3 @@ class __declspec(dllexport) BGSExplosion;
 
 #include "shared/tesforms/objects/bgsexplosion.h"
 
-

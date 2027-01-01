@@ -88,43 +88,6 @@ void BSTArray_dtor(RefCountedArray* array)
 }
 }   // namespace f4m_140772d70
 
-// @f4 0x140773110
-// BSTSmartPointer<PathingCell,BSTSmartPointerIntrusiveRefCount>::operator=   bstsmartpointer.h:194
-namespace f4m_140773120 {
-// A reference-counted object; slot 0 is its deleting destructor.
-struct RefCounted140773120 {
-    virtual void DeleteThis(uint32_t flags);
-    long refCount;  // 08
-};
-
-// NiPointer / BSTSmartPointer.
-struct SmartPointer140773120 {
-    RefCounted140773120* object;
-
-    SmartPointer140773120* BSTSmartPointer_op_assign_2(const SmartPointer140773120& other);
-};
-
-// operator=: take a reference to the other pointer's object and release the old one.
-SmartPointer140773120* SmartPointer140773120::BSTSmartPointer_op_assign_2(const SmartPointer140773120& other)
-{
-    RefCounted140773120* newObject = other.object;
-    RefCounted140773120* oldObject = object;
-    if (newObject != oldObject)
-    {
-        if (newObject != NULL)
-        {
-            _InterlockedIncrement(&newObject->refCount);
-        }
-        object = newObject;
-        if (oldObject != NULL && _InterlockedDecrement(&oldObject->refCount) == 0)
-        {
-            oldObject->DeleteThis(1);
-        }
-    }
-    return this;
-}
-}   // namespace f4m_140773120
-
 // @f4 0x140773150
 // BSTSmartPointer<PathingCell,BSTSmartPointerIntrusiveRefCount>::operator=   bstsmartpointer.h:175
 namespace f4m_140773160 {

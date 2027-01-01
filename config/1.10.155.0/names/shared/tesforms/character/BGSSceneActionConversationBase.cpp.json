@@ -100,7 +100,6 @@
 "?GetFile@TESForm@f4m_1402c0fd0@@QEAAPEAVTESFile@2@H@Z": "?GetFile@TESForm@@QEBAPEAVTESFile@@H@Z",
 "?GetThreadScrapHeap@MemoryManager@f4m_1402c0dc0@@QEAAPEAVScrapHeap@2@XZ": "?GetThreadScrapHeap@MemoryManager@@QEAAPEAVScrapHeap@@XZ",
 "?InitItem@BGSSceneActionConversationBase@f4m_1402c0fd0@@UEAAXPEAVBGSScene@2@@Z": "?InitItem@BGSSceneActionConversationBase@@UEAAXPEAVBGSScene@@@Z",
-"?Insert_1402c2410@Table_1402c2410@f4m_1402c2410@@QEAA_NPEAUEntry_1402c2410@2@IAEBUItem_1402c2410@2@@Z": "?SetAt@?$BSTScatterTableKernel@U?$BSTScatterTableTraits@PEBVTESTopic@@PEAVBGSScene@@UBSTScatterTableDefaultKVStorage@@U?$BSTScatterTableDefaultHashPolicy@PEBVTESTopic@@@@U?$BSTScatterTableHeapAllocator@U?$BSTScatterTableEntry@PEBVTESTopic@@PEAVBGSScene@@UBSTScatterTableDefaultKVStorage@@@@@@$07@@@@QEAA_NPEAU?$BSTScatterTableEntry@PEBVTESTopic@@PEAVBGSScene@@UBSTScatterTableDefaultKVStorage@@@@I0@Z",
 "?LoadConversationChunk@BGSSceneActionConversationBase@f4m_1402c0dc0@@QEAA_NPEAVTESFile@2@@Z": "?LoadChunk@BGSSceneActionConversationBase@@QEAA_NPEAVTESFile@@@Z",
 "?MemoryManager_Deallocate@f4m_1402c1ec0@@YAXPEAX0I@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
 "?MemoryManager_Deallocate@f4m_1402c1f10@@YAPEAXPEAXPEAUObject@1@H@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",

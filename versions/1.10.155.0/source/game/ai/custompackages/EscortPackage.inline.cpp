@@ -4,4 +4,3 @@ class __declspec(dllexport) EscortActorPackageData;
 
 #include "game/ai/custompackages/escortpackage.h"
 
-

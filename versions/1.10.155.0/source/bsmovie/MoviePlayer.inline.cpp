@@ -2,6 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) Movie;
 
+#include "bsaudio/bsaudiomanager.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstevent.h"
 #include "bscore/bstglobalevent.h"
@@ -10,8 +11,10 @@ class __declspec(dllexport) Movie;
 template void BSTGlobalEvent::Notify<BinkMovieStoppedPlayingEvent>(BinkMovieStoppedPlayingEvent const &);
 template BSTArrayConstIterator<BSTEventSink<BinkMovieStoppedPlayingEvent> *>::BSTArrayConstIterator(BSTEventSink<BinkMovieStoppedPlayingEvent> *const *);
 template BSTArrayIterator<BSTEventSink<BinkMovieStoppedPlayingEvent> *>::BSTArrayIterator(BSTEventSink<BinkMovieStoppedPlayingEvent> **);
+template BSTEventSink<BSAudioUtil::MasterVolumeChangedEvent>::BSTEventSink<BSAudioUtil::MasterVolumeChangedEvent>();
 template BSTArrayConstIterator<BSTEventSink<BinkMovieStoppedPlayingEvent> *>::~BSTArrayConstIterator<BSTEventSink<BinkMovieStoppedPlayingEvent> *>();
 template BSTArrayIterator<BSTEventSink<BinkMovieStoppedPlayingEvent> *>::~BSTArrayIterator<BSTEventSink<BinkMovieStoppedPlayingEvent> *>();
+template BSTEventSink<BSAudioUtil::MasterVolumeChangedEvent>::~BSTEventSink<BSAudioUtil::MasterVolumeChangedEvent>();
 template bool BSTArrayConstIterator<BSTEventSink<BinkMovieStoppedPlayingEvent> *>::operator!=(BSTArrayConstIterator<BSTEventSink<BinkMovieStoppedPlayingEvent> *> const &) const;
 template BSTEventSink<BinkMovieStoppedPlayingEvent> *& BSTArrayIterator<BSTEventSink<BinkMovieStoppedPlayingEvent> *>::operator*() const;
 template BSTArrayIterator<BSTEventSink<BinkMovieStoppedPlayingEvent> *> & BSTArrayIterator<BSTEventSink<BinkMovieStoppedPlayingEvent> *>::operator++();

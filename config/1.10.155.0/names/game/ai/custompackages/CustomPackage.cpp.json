@@ -118,5 +118,16 @@
 "?lambda_c50e543d_op_call@f4m_140f52650@@YA_NPEAXPEAPEAX@Z": "<lambda_c50e543d0b5a178958b4774f77866030>::operator()",
 "?lambda_d0851694_op_call@f4m_140f52410@@YAHPEAPEAUTarget@1@@Z": "<lambda_d08516949f9d64a9d08bc6ff29ab6cc2>::operator()",
 "?lambda_f1ff24dc_op_call@f4m_140f52760@@YAIPEAUFunctor_140f52760@1@PEAPEAUForm_140f52760@1@@Z": "<lambda_f1ff24dc546c8d6d50877477e680166b>::operator()"
+},
+"4": {
+"?CustomActorPackageData_GetPackageType@f4m_140f52800@@YAIPEBVCustomActorPackageData@1@@Z": "?GetPackageType@CustomActorPackageData@@UEAA?AW4PTYPE@@XZ",
+"?DEG_15_f@f4m_142ab1960@@3MA": "DEG_15",
+"?DEG_1_f@f4m_142ab1960@@3MA": "DEG_1",
+"?DEG_1_f@f4m_142ab1980@@3MA": "DEG_1",
+"?DEG_TO_RAD@f4m_142ab1980@@3MA": "DEG_TO_RAD",
+"?Deallocate@MemoryManager@@QEAAXPEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
+"?TESCustomPackageData_QVersion@f4m_140f52810@@YAIPEAUUnkObject@1@@Z": "?QVersion@TESCustomPackageData@@QEBAIXZ",
+"?init_DEG_15@f4m_142ab1960@@YAXXZ": "`dynamic initializer for 'DEG_15''",
+"?init_DEG_1@f4m_142ab1980@@YAXXZ": "`dynamic initializer for 'DEG_1''"
 }
 }

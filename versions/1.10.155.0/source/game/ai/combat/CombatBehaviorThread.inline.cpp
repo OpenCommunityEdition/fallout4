@@ -57,3 +57,8 @@ template void BSTArray<CombatBehaviorThread *, BSTSmallArrayHeapAllocator<32>>::
 template struct Emit<CombatBehaviorThread * (CombatBehaviorThread::ObjectPtr::*)() const, &CombatBehaviorThread::ObjectPtr::QThread>;
 template void BSTArray<CombatBehaviorThread *, BSTSmallArrayHeapAllocator<32>>::Remove(unsigned int, unsigned int);
 template void BSTArray<BSTTuple<CombatBehaviorTreeNode const *, unsigned int>, BSTSmallArrayHeapAllocator<256>>::RemoveLast();
+
+#ifdef BETAVERSION
+template unsigned int Find<CombatBehaviorThread *, ArrayEqualFunctor<CombatBehaviorThread *, CombatBehaviorThread const *>, BSTArrayHeapAllocator, CombatBehaviorThread const *>(BSTArray<CombatBehaviorThread *, BSTArrayHeapAllocator> const &, CombatBehaviorThread const *const &, unsigned int, ArrayEqualFunctor<CombatBehaviorThread *, CombatBehaviorThread const *> const &);
+template unsigned int Find<CombatBehaviorThread *, BSTArrayHeapAllocator, CombatBehaviorThread const *>(BSTArray<CombatBehaviorThread *, BSTArrayHeapAllocator> const &, CombatBehaviorThread const *const &);
+#endif

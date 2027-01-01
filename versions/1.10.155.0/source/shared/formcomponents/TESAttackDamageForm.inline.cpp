@@ -4,4 +4,3 @@ class __declspec(dllexport) TESAttackDamageForm;
 
 #include "shared/formcomponents/tesattackdamageform.h"
 
-

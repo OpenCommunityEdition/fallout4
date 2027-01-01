@@ -17,6 +17,11 @@ class __declspec(dllexport) BSSystemMonitorMessageMemOps;
 #include "bscore/bstsingleton.h"
 #include "bssystemmonitor/bssystemmonitor.h"
 #include "bssystemmonitor/bssystemmonitormessage.h"
+#ifdef BETAVERSION
+#include "bscore/bscorememory.h"
+#include "bscore/bsscraparray.h"
+#include "bscore/bstobjectarena.h"
+#endif
 
 template void BSTArray<BSTEventSink<BSSysMonFrameCaptured> *, BSTArrayHeapAllocator>::ConstructItems<BSTEventSink<BSSysMonFrameCaptured> *const &>(unsigned int, unsigned int, BSTEventSink<BSSysMonFrameCaptured> *const &);
 template unsigned int Find<BSTEventSink<BSSysMonFrameCaptured> *, ArrayEqualFunctor<BSTEventSink<BSSysMonFrameCaptured> *, BSTEventSink<BSSysMonFrameCaptured> *>, BSTArrayHeapAllocator, BSTEventSink<BSSysMonFrameCaptured> *>(BSTArray<BSTEventSink<BSSysMonFrameCaptured> *, BSTArrayHeapAllocator> const &, BSTEventSink<BSSysMonFrameCaptured> *const &, unsigned int, ArrayEqualFunctor<BSTEventSink<BSSysMonFrameCaptured> *, BSTEventSink<BSSysMonFrameCaptured> *> const &);
@@ -64,3 +69,23 @@ template void BSTLocklessQueue::PtrMultiProdCons<BSSystemMonitorMessageMemOps::M
 template void BSTEventSource<BSSysMonFrameCaptured>::UnregisterSink(BSTEventSink<BSSysMonFrameCaptured> *);
 template BSTArrayIterator<BSTEventSink<BSSysMonFrameCaptured> *> BSTArray<BSTEventSink<BSSysMonFrameCaptured> *, BSTArrayHeapAllocator>::begin();
 template BSTArrayIterator<BSTEventSink<BSSysMonFrameCaptured> *> BSTArray<BSTEventSink<BSSysMonFrameCaptured> *, BSTArrayHeapAllocator>::end();
+
+#ifdef BETAVERSION
+template BSScrapArray<AddressSpaceInfo::PAGE_STATE>::BSScrapArray<AddressSpaceInfo::PAGE_STATE>();
+template BSTArray<AddressSpaceInfo::PAGE_STATE, BSScrapArrayAllocator>::BSTArray<AddressSpaceInfo::PAGE_STATE, BSScrapArrayAllocator>();
+template BSTObjectArena<AddressSpaceInfo, BSTObjectArenaScrapAlloc, 32>::BSTObjectArena<AddressSpaceInfo, BSTObjectArenaScrapAlloc, 32>();
+template BSTObjectArena<AddressSpaceInfo, BSTObjectArenaScrapAlloc, 32>::Iterator::Iterator(AddressSpaceInfo *, BSTObjectArena<AddressSpaceInfo, BSTObjectArenaScrapAlloc, 32>::Page *);
+template BSTObjectArena<AddressSpaceInfo, BSTObjectArenaScrapAlloc, 32>::Iterator::Iterator(BSTObjectArena<AddressSpaceInfo, BSTObjectArenaScrapAlloc, 32>::Iterator const &);
+template BSTArray<AddressSpaceInfo::PAGE_STATE, BSScrapArrayAllocator>::~BSTArray<AddressSpaceInfo::PAGE_STATE, BSScrapArrayAllocator>();
+template bool BSTObjectArena<AddressSpaceInfo, BSTObjectArenaScrapAlloc, 32>::Iterator::operator==(BSTObjectArena<AddressSpaceInfo, BSTObjectArenaScrapAlloc, 32>::Iterator const &) const;
+template bool BSTObjectArena<AddressSpaceInfo, BSTObjectArenaScrapAlloc, 32>::Iterator::operator!=(BSTObjectArena<AddressSpaceInfo, BSTObjectArenaScrapAlloc, 32>::Iterator const &) const;
+template AddressSpaceInfo::PAGE_STATE & BSTArray<AddressSpaceInfo::PAGE_STATE, BSScrapArrayAllocator>::operator[](unsigned int);
+template BSTObjectArena<AddressSpaceInfo, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<AddressSpaceInfo, BSTObjectArenaScrapAlloc, 32>::Begin() const;
+template void BSTArray<AddressSpaceInfo::PAGE_STATE, BSScrapArrayAllocator>::Clear(bool);
+template void BSTObjectArena<AddressSpaceInfo, BSTObjectArenaScrapAlloc, 32>::ClearFront(bool);
+template void BSTArray<AddressSpaceInfo::PAGE_STATE, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
+template BSTObjectArena<AddressSpaceInfo, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<AddressSpaceInfo, BSTObjectArenaScrapAlloc, 32>::End() const;
+template char const * BSTObjectArena<AddressSpaceInfo, BSTObjectArenaScrapAlloc, 32>::PageEnd(BSTObjectArena<AddressSpaceInfo, BSTObjectArenaScrapAlloc, 32>::Page const *);
+template AddressSpaceInfo const * BSTObjectArena<AddressSpaceInfo, BSTObjectArenaScrapAlloc, 32>::PageEndT(BSTObjectArena<AddressSpaceInfo, BSTObjectArenaScrapAlloc, 32>::Page const *);
+template bool BSTObjectArena<AddressSpaceInfo, BSTObjectArenaScrapAlloc, 32>::QEmpty() const;
+#endif

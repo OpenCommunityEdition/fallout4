@@ -88,6 +88,7 @@ template BSFlattenedBoneRef const & BSTScatterTableDefaultKVStorage<NiPointer<Ni
 template BSFlattenedBoneRef const & BSTScatterTableEntry<NiPointer<NiAVObject>, BSFlattenedBoneRef, BSTScatterTableDefaultKVStorage>::QValue() const;
 template void BSTScatterTableBase<BSTScatterTableTraits<NiPointer<NiAVObject>, BSFlattenedBoneRef, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NiPointer<NiAVObject>>, BSTStaticHashMapBase<NiPointer<NiAVObject>, BSFlattenedBoneRef, 256, BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<NiPointer<NiAVObject>, BSFlattenedBoneRef, BSTScatterTableDefaultKVStorage>>, 256>>::Rehash();
 template bool BSTHashMapBase<BSTHashMapTraits<NiPointer<NiAVObject>, BSFlattenedBoneRef, BSTStaticHashMapBase<NiPointer<NiAVObject>, BSFlattenedBoneRef, 256, BSTScatterTableDefaultHashPolicy>::ScatterTableType<NiPointer<NiAVObject>, BSFlattenedBoneRef>>>::SetAt(NiPointer<NiAVObject> const &, BSFlattenedBoneRef const &);
+template bool BSTScatterTableKernel<BSTScatterTableTraits<NiPointer<NiAVObject>, BSFlattenedBoneRef, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NiPointer<NiAVObject>>, BSTStaticHashMapBase<NiPointer<NiAVObject>, BSFlattenedBoneRef, 256, BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<NiPointer<NiAVObject>, BSFlattenedBoneRef, BSTScatterTableDefaultKVStorage>>, 256>>::SetAt(BSTScatterTableEntry<NiPointer<NiAVObject>, BSFlattenedBoneRef, BSTScatterTableDefaultKVStorage> *, unsigned int, BSTScatterTableEntry<NiPointer<NiAVObject>, BSFlattenedBoneRef, BSTScatterTableDefaultKVStorage> *);
 template bool BSTScatterTableBase<BSTScatterTableTraits<NiPointer<NiAVObject>, BSFlattenedBoneRef, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NiPointer<NiAVObject>>, BSTStaticHashMapBase<NiPointer<NiAVObject>, BSFlattenedBoneRef, 256, BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<NiPointer<NiAVObject>, BSFlattenedBoneRef, BSTScatterTableDefaultKVStorage>>, 256>>::SetAtImpl(NiPointer<NiAVObject> const &, BSFlattenedBoneRef const &);
 template void BSTScatterTableKernel<BSTScatterTableTraits<NiPointer<NiAVObject>, BSFlattenedBoneRef, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NiPointer<NiAVObject>>, BSTStaticHashMapBase<NiPointer<NiAVObject>, BSFlattenedBoneRef, 256, BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<NiPointer<NiAVObject>, BSFlattenedBoneRef, BSTScatterTableDefaultKVStorage>>, 256>>::SetTableCounters(unsigned int);
 template void BSTScatterTableDefaultKVStorage<NiPointer<NiAVObject>, BSFlattenedBoneRef>::SetValue(BSFlattenedBoneRef const &);
@@ -96,3 +97,14 @@ template BSTArrayIterator<BSGeometry *> BSTArray<BSGeometry *, BSScrapArrayAlloc
 template BSTArrayConstIterator<NiAVObject *> BSTArray<NiAVObject *, BSScrapArrayAllocator>::begin() const;
 template BSTArrayIterator<BSGeometry *> BSTArray<BSGeometry *, BSScrapArrayAllocator>::end();
 template BSTArrayConstIterator<NiAVObject *> BSTArray<NiAVObject *, BSScrapArrayAllocator>::end() const;
+
+#ifdef BETAVERSION
+template BSTArray<BSConnectPoint::Parent, BSTArrayHeapAllocator>::BSTArray(unsigned int);
+template BSTArray<BSConnectPoint::Parent, BSTArrayHeapAllocator>::~BSTArray<BSConnectPoint::Parent, BSTArrayHeapAllocator>();
+template BSConnectPoint::Parent & BSTArray<BSConnectPoint::Parent, BSTArrayHeapAllocator>::operator[](unsigned int);
+template unsigned int BSTArray<BSConnectPoint::Parent, BSTArrayHeapAllocator>::AddUninitialized();
+template void BSTArray<BSConnectPoint::Parent, BSTArrayHeapAllocator>::Clear(bool);
+template void BSTArray<BSConnectPoint::Parent, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
+template bool BSTArray<BSConnectPoint::Parent, BSTArrayHeapAllocator>::InitialReserve(unsigned int);
+template bool BSTArray<BSTSmartPointer<BSConnectPoint::Parent, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::SetSize(unsigned int);
+#endif

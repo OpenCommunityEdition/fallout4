@@ -43,3 +43,13 @@ template void hkArrayBase<hkbVariableInfo>::_clearAndDeallocate(hkMemoryAllocato
 template void hkArrayBase<hkbVariableInfo>::clear();
 template void hkArray<hkbVariableInfo, hkContainerHeapAllocator>::clearAndDeallocate();
 template int hkArrayBase<hkbCharacterStringData::FileNameMeshNamePair>::getSize() const;
+
+#ifdef BETAVERSION
+template void hkArrayUtil::constructWithCopy<hkbVariableInfo>(hkbVariableInfo *, int, hkbVariableInfo const &, hkTrait::TraitBool<0>);
+template hkbVariableInfo const * hkAddByteOffsetConst<hkbVariableInfo>(hkbVariableInfo const *, __int64);
+template hkArray<short, hkContainerHeapAllocator>::hkArray(hkFinishLoadedObjectFlag);
+template hkArrayBase<short>::hkArrayBase(hkFinishLoadedObjectFlag);
+template hkFlags<hkbRoleAttribute::RoleFlags, short>::hkFlags(short);
+template void hkArrayBase<hkbVariableInfo>::_pushBack(hkMemoryAllocator &, hkbVariableInfo const &);
+template void hkArray<hkbVariableInfo, hkContainerHeapAllocator>::pushBack(hkbVariableInfo const &);
+#endif

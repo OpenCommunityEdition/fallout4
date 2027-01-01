@@ -4,4 +4,3 @@ namespace Scaleform { class __declspec(dllexport) SysAllocMapper; }
 
 #include "scaleform/src/kernel/heappt/heappt_sysallocmapper.h"
 
-

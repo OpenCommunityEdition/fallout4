@@ -4,4 +4,3 @@ class __declspec(dllexport) hkaPredictiveCompressedAnimation;
 
 #include "havok/animation/animation/animation/predictivecompressed/hkapredictivecompressedanimation.h"
 
-

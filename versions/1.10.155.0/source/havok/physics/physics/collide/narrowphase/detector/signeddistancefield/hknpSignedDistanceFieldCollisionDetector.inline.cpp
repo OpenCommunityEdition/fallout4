@@ -4,4 +4,3 @@ class __declspec(dllexport) hkHalf;
 
 #include "havok/common/base/types/hkbasetypes.h"
 
-

@@ -6,4 +6,3 @@ class __declspec(dllexport) OldScreenEffectControl;
 #include "bscore/bstimer.h"
 #include "shared/misc/oldscreeneffectcontrol.h"
 
-

@@ -1,0 +1,29 @@
+// The inline functions and templates of headers that the original's compiler wrote out for hkpRigidBody.cpp, because its code used them.
+// Once the code there uses them itself, their lines can go.
+#ifdef BETAVERSION
+class __declspec(dllexport) hkReferencedObject;
+#endif
+
+#ifdef BETAVERSION
+#include "havok/common/base/container/array/hkarrayutil.h"
+#include "havok/common/base/container/hkcontainerallocators.h"
+#include "havok/common/base/math/vector/hksimdfloat32.h"
+#include "havok/common/base/memory/allocator/hkmemoryallocator.h"
+#include "havok/common/base/object/hkreferencedobject.h"
+#include "havok/common/base/types/hkbasetypes.h"
+#include "havok/common/base/types/hktrait.h"
+#include "havok/source/common/base/container/array/hkarray.h"
+#include "havok/source/common/base/types/properties/hksimpleproperty.h"
+#endif
+
+#ifdef BETAVERSION
+template void hkArrayUtil::constructWithArray<hkSimpleProperty>(hkSimpleProperty *, int, hkSimpleProperty const *, hkTrait::TraitBool<0>);
+template void hkArrayUtil::destruct<hkSimpleProperty>(hkSimpleProperty *, int, hkTrait::TraitBool<0>);
+template hkSimdFloat32 const hkSimdFloat32::getConstant<21>();
+template hkArray<hkSimpleProperty, hkContainerHeapAllocator> & hkArray<hkSimpleProperty, hkContainerHeapAllocator>::operator=(hkArray<hkSimpleProperty, hkContainerHeapAllocator> const &);
+template hkResult hkArrayBase<hkSimpleProperty>::_reserve(hkMemoryAllocator &, int);
+template void hkArrayBase<hkSimpleProperty>::copy(hkSimpleProperty *, hkSimpleProperty const *, int);
+template hkArrayBase<hkSimpleProperty> & hkArrayBase<hkSimpleProperty>::copyFromArray(hkMemoryAllocator &, hkArrayBase<hkSimpleProperty> const &, hkTrait::TraitBool<0>);
+template int hkArrayBase<hkSimpleProperty>::getCapacity() const;
+template int hkArrayBase<hkSimpleProperty>::getSize() const;
+#endif

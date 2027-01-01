@@ -4,4 +4,3 @@ class __declspec(dllexport) BSWaterShaderProperty;
 
 #include "bsshader/shaders/bswatershaderproperty.h"
 
-

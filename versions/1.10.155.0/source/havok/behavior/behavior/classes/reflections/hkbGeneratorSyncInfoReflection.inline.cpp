@@ -5,4 +5,3 @@ class __declspec(dllexport) hkbReferencedGeneratorSyncInfo;
 
 #include "havok/source/behavior/behavior/generator/hkbgeneratorsyncinfo.h"
 
-

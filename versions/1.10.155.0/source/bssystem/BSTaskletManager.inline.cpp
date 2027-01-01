@@ -12,4 +12,3 @@ class __declspec(dllexport) BSTasklet;
 #include "bssystem/bstaskletgroupdata.h"
 #include "bssystem/bstaskletmanager.h"
 
-

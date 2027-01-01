@@ -4,4 +4,3 @@ class __declspec(dllexport) BSLagBoneController;
 
 #include "bsmain/bslagbonecontroller.h"
 
-

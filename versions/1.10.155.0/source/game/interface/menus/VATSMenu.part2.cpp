@@ -4254,63 +4254,6 @@ VATSMenuPrivate::VatsMenuObj::FXPartInfo::FXPartInfo(BSGFxDisplayObject& arParen
 }
 }   // namespace f4m_140be38d0
 
-// @f4 0x140be45f0
-// HUDActionPointData::~HUDActionPointData
-namespace f4m_140be4600 {
-class BSFixedString {
-public:
-    ~BSFixedString();
-    const char* data;
-};
-
-class UIMessage {
-public:
-    virtual ~UIMessage();
-    uint8_t pad08[0x10];
-};
-
-class IUIMessageData : public UIMessage {
-public:
-    virtual ~IUIMessageData() {}
-};
-
-extern "C" void BSTArrayBase_dtor(BSTArrayBase*);
-
-class BSTSmallArrayHeapAllocatorCore {
-public:
-    void Deallocate();
-
-    uint32_t capacityAndFlags;
-    uint32_t pad04;
-    union {
-        void* heapPtr;
-        uint8_t localBuf[0x40];
-    };
-    __forceinline void* GetData() {
-        return (capacityAndFlags & 0x80000000) ? static_cast<void*>(localBuf) : heapPtr;
-    }
-};
-
-struct SmallArray : BSTSmallArrayHeapAllocatorCore, BSTArrayBase {
-    ~SmallArray() {
-        if (GetData()) {
-            Deallocate();
-            size = 0;
-        }
-        BSTArrayBase_dtor(this);
-    }
-};
-
-struct __declspec(novtable) DerivedMsg : IUIMessageData {
-    ~DerivedMsg();
-    BSFixedString str18;
-    uint64_t pad20;
-    SmallArray arr28;
-};
-
-DerivedMsg::~DerivedMsg() {}
-}   // namespace f4m_140be4600
-
 // @f4 0x140be59b0
 // BSTArray<BSTSmallArray<VATSMenuPrivate::ActionInfo,3>,BSTSmallArrayHeapAllocator<2944> >::Add   bstarray.inl:584
 namespace f4m_140be59c0 {

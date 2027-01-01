@@ -215,3 +215,7 @@ template void BSTScatterTableDefaultKVStorage<unsigned int, BGSLocalizedString>:
 template void BSTScatterTableEntry<unsigned int, TESObjectACTIDefs::RadioReceiverData *, BSTScatterTableDefaultKVStorage>::SetValue(TESObjectACTIDefs::RadioReceiverData *const &);
 template void BSTScatterTableEntry<unsigned int, TESCondition *, BSTScatterTableDefaultKVStorage>::SetValue(TESCondition *const &);
 template void BSTScatterTableEntry<unsigned int, BGSLocalizedString, BSTScatterTableDefaultKVStorage>::SetValue(BGSLocalizedString const &);
+
+#ifdef BETAVERSION
+template bool BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, TESObjectACTIDefs::RadioReceiverData *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, TESObjectACTIDefs::RadioReceiverData *, BSTScatterTableDefaultKVStorage>>, 8>>::QContainsKey(BSTScatterTableEntry<unsigned int, TESObjectACTIDefs::RadioReceiverData *, BSTScatterTableDefaultKVStorage> const *, unsigned int, unsigned int const &) const;
+#endif

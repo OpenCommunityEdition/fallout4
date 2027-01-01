@@ -4,4 +4,3 @@ class __declspec(dllexport) TESResponse;
 
 #include "shared/tesforms/character/tesresponse.h"
 
-

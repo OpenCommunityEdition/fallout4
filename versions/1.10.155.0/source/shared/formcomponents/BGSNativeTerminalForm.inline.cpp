@@ -4,4 +4,3 @@ class __declspec(dllexport) BGSNativeTerminalForm;
 
 #include "shared/formcomponents/bgsnativeterminalform.h"
 
-

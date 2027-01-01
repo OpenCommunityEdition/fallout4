@@ -4,4 +4,3 @@ class __declspec(dllexport) TESEnchantableForm;
 
 #include "shared/formcomponents/tesenchantableform.h"
 
-

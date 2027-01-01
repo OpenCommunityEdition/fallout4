@@ -4,4 +4,3 @@ class __declspec(dllexport) hkMemoryRouter;
 
 #include "havok/common/base/memory/router/hkmemoryrouter.h"
 
-

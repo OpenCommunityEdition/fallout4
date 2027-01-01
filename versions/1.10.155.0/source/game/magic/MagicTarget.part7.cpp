@@ -12515,17 +12515,6 @@ int MagicTarget_GetTargetStatsObject(const MagicTarget*)
 }
 }   // namespace f4m_140c72dc0
 
-// @f4 0x140c72dc0
-// EffectSetting::HasConditions   effectsetting.h:463
-namespace f4m_140c72dd0 {
-struct Obj {
-    char m_pad_0x0[0x1a8];
-    void* m_value;
-};
-
-bool EffectSetting_HasConditions(Obj* self) { return self->m_value != 0; }
-}   // namespace f4m_140c72dd0
-
 // @f4 0x140c72ef0
 // ActiveEffectList::IsInList   magictarget.h:79
 namespace f4m_140c72f00 {

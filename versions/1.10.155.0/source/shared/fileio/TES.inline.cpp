@@ -20,6 +20,7 @@
 #include "bsresource/bsresourceentrycache.h"
 #include "bsresource/bsresourceentrydb.h"
 #include "bsresource/bsresourceentryqueue.h"
+#include "bsresource/bsresourceid.h"
 #include "bsresource/bsresourcestream.h"
 #include "bsresource/bsresourcestreamer.h"
 #include "bsshader/bsshaderdata.h"
@@ -28,7 +29,6 @@
 #include "game/ai/bgsplayerevents.h"
 #include "game/interface/menucontrols.h"
 #include "game/interface/menus/messageboxmenu.h"
-#include "game/interface/pipboydatamanager.h"
 #include "game/interface/subtitlemanager.h"
 #include "game/misc/calendar.h"
 #include "gamebryo/corelibs/nimain/nitarray.h"
@@ -42,7 +42,6 @@
 #include "shared/fileio/modelloader.h"
 #include "shared/fileio/tes.h"
 #include "shared/fileio/tes.local.h"
-#include "shared/fileio/tesdatahandler.h"
 #include "shared/fileio/tesmodeldb.h"
 #include "shared/havok/exteriorcellsingleton.h"
 #include "shared/havok/focollisionlistener.h"
@@ -53,7 +52,6 @@
 #include "shared/tesforms/gameplay/bgsdefaultobject.h"
 #include "shared/tesforms/objects/bgsaddonnode.h"
 #include "shared/tesforms/objects/tesobject.h"
-#include "shared/tesforms/world/tesobjectcell.h"
 #include "shared/water/bgsautowater.h"
 #include "shared/water/teswater.h"
 
@@ -65,53 +63,31 @@ template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
 template unsigned int BSTArray<BSTTuple<TESActorBase *, unsigned short>, BSTArrayHeapAllocator>::Add<TESActorBase *, unsigned short>(TESActorBase *, unsigned short);
-template unsigned int AddUnique<TESObjectCELL *, BSScrapArrayAllocator>(BSTArray<TESObjectCELL *, BSScrapArrayAllocator> &, TESObjectCELL *const &);
 template __int64 BSAbs<__int64>(__int64);
 template void BSSwap<BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSMaterialDB::DBTraits>>, 8192>::StreamRequest *>(BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSMaterialDB::DBTraits>>, 8192>::StreamRequest *&, BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSMaterialDB::DBTraits>>, 8192>::StreamRequest *&);
-template void BSTArray<BSTEventSink<CellAttachDetachEvent> *, BSTArrayHeapAllocator>::ConstructItems<BSTEventSink<CellAttachDetachEvent> *const &>(unsigned int, unsigned int, BSTEventSink<CellAttachDetachEvent> *const &);
 template void BSTArray<BSTEventSink<LoadingStatusChanged::Event> *, BSTArrayHeapAllocator>::ConstructItems<BSTEventSink<LoadingStatusChanged::Event> *const &>(unsigned int, unsigned int, BSTEventSink<LoadingStatusChanged::Event> *const &);
-template void BSTArray<TESObjectCELL *, BSScrapArrayAllocator>::ConstructItems<TESObjectCELL *const &>(unsigned int, unsigned int, TESObjectCELL *const &);
 template void BSTArray<BSTTuple<TESActorBase *, unsigned short>, BSTArrayHeapAllocator>::ConstructItems<TESActorBase *, unsigned short>(unsigned int, unsigned int, TESActorBase *, unsigned short);
-template unsigned int Find<BSTEventSink<CellAttachDetachEvent> *, ArrayEqualFunctor<BSTEventSink<CellAttachDetachEvent> *, BSTEventSink<CellAttachDetachEvent> *>, BSTArrayHeapAllocator, BSTEventSink<CellAttachDetachEvent> *>(BSTArray<BSTEventSink<CellAttachDetachEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<CellAttachDetachEvent> *const &, unsigned int, ArrayEqualFunctor<BSTEventSink<CellAttachDetachEvent> *, BSTEventSink<CellAttachDetachEvent> *> const &);
-template unsigned int Find<BSTEventSink<CellAttachDetachEvent> *, BSTArrayHeapAllocator, BSTEventSink<CellAttachDetachEvent> *>(BSTArray<BSTEventSink<CellAttachDetachEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<CellAttachDetachEvent> *const &);
 template unsigned int Find<BSTEventSink<LoadingStatusChanged::Event> *, ArrayEqualFunctor<BSTEventSink<LoadingStatusChanged::Event> *, BSTEventSink<LoadingStatusChanged::Event> *>, BSTArrayHeapAllocator, BSTEventSink<LoadingStatusChanged::Event> *>(BSTArray<BSTEventSink<LoadingStatusChanged::Event> *, BSTArrayHeapAllocator> const &, BSTEventSink<LoadingStatusChanged::Event> *const &, unsigned int, ArrayEqualFunctor<BSTEventSink<LoadingStatusChanged::Event> *, BSTEventSink<LoadingStatusChanged::Event> *> const &);
 template unsigned int Find<BSTEventSink<LoadingStatusChanged::Event> *, BSTArrayHeapAllocator, BSTEventSink<LoadingStatusChanged::Event> *>(BSTArray<BSTEventSink<LoadingStatusChanged::Event> *, BSTArrayHeapAllocator> const &, BSTEventSink<LoadingStatusChanged::Event> *const &);
 template unsigned int Find<TESBoundObject *, ArrayEqualFunctor<TESBoundObject *, TESBoundObject *>, BSScrapArrayAllocator, TESBoundObject *>(BSTArray<TESBoundObject *, BSScrapArrayAllocator> const &, TESBoundObject *const &, unsigned int, ArrayEqualFunctor<TESBoundObject *, TESBoundObject *> const &);
 template unsigned int Find<TESBoundObject *, BSScrapArrayAllocator, TESBoundObject *>(BSTArray<TESBoundObject *, BSScrapArrayAllocator> const &, TESBoundObject *const &);
-template unsigned int Find<TESObjectCELL *, ArrayEqualFunctor<TESObjectCELL *, TESObjectCELL *>, BSScrapArrayAllocator, TESObjectCELL *>(BSTArray<TESObjectCELL *, BSScrapArrayAllocator> const &, TESObjectCELL *const &, unsigned int, ArrayEqualFunctor<TESObjectCELL *, TESObjectCELL *> const &);
-template unsigned int Find<TESObjectCELL *, ArrayEqualFunctor<TESObjectCELL *, TESObjectCELL *>, BSTArrayHeapAllocator, TESObjectCELL *>(BSTArray<TESObjectCELL *, BSTArrayHeapAllocator> const &, TESObjectCELL *const &, unsigned int, ArrayEqualFunctor<TESObjectCELL *, TESObjectCELL *> const &);
-template unsigned int Find<TESObjectCELL *, BSScrapArrayAllocator, TESObjectCELL *>(BSTArray<TESObjectCELL *, BSScrapArrayAllocator> const &, TESObjectCELL *const &);
-template unsigned int Find<TESObjectCELL *, BSTArrayHeapAllocator, TESObjectCELL *>(BSTArray<TESObjectCELL *, BSTArrayHeapAllocator> const &, TESObjectCELL *const &);
-template bool IsInArray<BSTEventSink<CellAttachDetachEvent> *, ArrayEqualFunctor<BSTEventSink<CellAttachDetachEvent> *, BSTEventSink<CellAttachDetachEvent> *>, BSTArrayHeapAllocator, BSTEventSink<CellAttachDetachEvent> *>(BSTArray<BSTEventSink<CellAttachDetachEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<CellAttachDetachEvent> *const &, ArrayEqualFunctor<BSTEventSink<CellAttachDetachEvent> *, BSTEventSink<CellAttachDetachEvent> *> const &);
-template bool IsInArray<BSTEventSink<CellAttachDetachEvent> *, BSTArrayHeapAllocator, BSTEventSink<CellAttachDetachEvent> *>(BSTArray<BSTEventSink<CellAttachDetachEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<CellAttachDetachEvent> *const &);
 template bool IsInArray<BSTEventSink<LoadingStatusChanged::Event> *, ArrayEqualFunctor<BSTEventSink<LoadingStatusChanged::Event> *, BSTEventSink<LoadingStatusChanged::Event> *>, BSTArrayHeapAllocator, BSTEventSink<LoadingStatusChanged::Event> *>(BSTArray<BSTEventSink<LoadingStatusChanged::Event> *, BSTArrayHeapAllocator> const &, BSTEventSink<LoadingStatusChanged::Event> *const &, ArrayEqualFunctor<BSTEventSink<LoadingStatusChanged::Event> *, BSTEventSink<LoadingStatusChanged::Event> *> const &);
 template bool IsInArray<BSTEventSink<LoadingStatusChanged::Event> *, BSTArrayHeapAllocator, BSTEventSink<LoadingStatusChanged::Event> *>(BSTArray<BSTEventSink<LoadingStatusChanged::Event> *, BSTArrayHeapAllocator> const &, BSTEventSink<LoadingStatusChanged::Event> *const &);
-template bool IsInArray<TESObjectCELL *, ArrayEqualFunctor<TESObjectCELL *, TESObjectCELL *>, BSTArrayHeapAllocator, TESObjectCELL *>(BSTArray<TESObjectCELL *, BSTArrayHeapAllocator> const &, TESObjectCELL *const &, ArrayEqualFunctor<TESObjectCELL *, TESObjectCELL *> const &);
-template bool IsInArray<TESObjectCELL *, BSTArrayHeapAllocator, TESObjectCELL *>(BSTArray<TESObjectCELL *, BSTArrayHeapAllocator> const &, TESObjectCELL *const &);
-template bool RemoveFirstEqualFast<TESObjectCELL *, ArrayEqualFunctor<TESObjectCELL *, TESObjectCELL *>, BSTArrayHeapAllocator, TESObjectCELL *>(BSTArray<TESObjectCELL *, BSTArrayHeapAllocator> &, TESObjectCELL *const &, ArrayEqualFunctor<TESObjectCELL *, TESObjectCELL *> const &);
-template bool RemoveFirstEqualFast<TESObjectCELL *, BSTArrayHeapAllocator, TESObjectCELL *>(BSTArray<TESObjectCELL *, BSTArrayHeapAllocator> &, TESObjectCELL *const &);
 template void BSTIntrusiveRBTree<BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSMaterialDB::DBTraits>>, 8192>::StreamRequest, BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSMaterialDB::DBTraits>>, 8192>::StreamRequestKey, BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSMaterialDB::DBTraits>>, 8192>::RBTNodeAccess>::Rotate<BSTIntrusiveRBTree<BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSMaterialDB::DBTraits>>, 8192>::StreamRequest, BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSMaterialDB::DBTraits>>, 8192>::StreamRequestKey, BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSMaterialDB::DBTraits>>, 8192>::RBTNodeAccess>::LeftRight>(BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSMaterialDB::DBTraits>>, 8192>::StreamRequest *&, BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSMaterialDB::DBTraits>>, 8192>::StreamRequest *);
 template void BSTIntrusiveRBTree<BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSMaterialDB::DBTraits>>, 8192>::StreamRequest, BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSMaterialDB::DBTraits>>, 8192>::StreamRequestKey, BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSMaterialDB::DBTraits>>, 8192>::RBTNodeAccess>::Rotate<BSTIntrusiveRBTree<BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSMaterialDB::DBTraits>>, 8192>::StreamRequest, BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSMaterialDB::DBTraits>>, 8192>::StreamRequestKey, BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSMaterialDB::DBTraits>>, 8192>::RBTNodeAccess>::RightLeft>(BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSMaterialDB::DBTraits>>, 8192>::StreamRequest *&, BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSMaterialDB::DBTraits>>, 8192>::StreamRequest *);
+template BSResource::EntryCacheTryReleaseResult BSResource::REntryCache<BSResource::EntryCacheTraits<BGSDistantObjectBlock *, BSResource::EntryDBTraits<BGSBtoDB::DBTraits, BSResource::EntryDB<BGSBtoDB::DBTraits>>::CArgs, BSResource::DAP, 64>>::TryRelease<bool (BSResource::ID const &, BGSDistantObjectBlock *const &)>(BSResource::Entry<BGSDistantObjectBlock *, BSResource::EntryDBTraits<BGSBtoDB::DBTraits, BSResource::EntryDB<BGSBtoDB::DBTraits>>::CArgs> *, bool (&)(BSResource::ID const &, BGSDistantObjectBlock *const &), bool);
+template BSResource::EntryCacheTryReleaseResult BSResource::REntryCache<BSResource::EntryCacheTraits<BGSDistantTreeBlock *, BSResource::EntryDBTraits<BGSBttDB::DBTraits, BSResource::EntryDB<BGSBttDB::DBTraits>>::CArgs, BSResource::DAP, 64>>::TryRelease<bool (BSResource::ID const &, BGSDistantTreeBlock *const &)>(BSResource::Entry<BGSDistantTreeBlock *, BSResource::EntryDBTraits<BGSBttDB::DBTraits, BSResource::EntryDB<BGSBttDB::DBTraits>>::CArgs> *, bool (&)(BSResource::ID const &, BGSDistantTreeBlock *const &), bool);
+template BSResource::EntryCacheTryReleaseResult BSResource::REntryCache<BSResource::EntryCacheTraits<BGSTerrainChunk *, BSResource::EntryDBTraits<BGSBtrDB::DBTraits, BSResource::EntryDB<BGSBtrDB::DBTraits>>::CArgs, BSResource::DAP, 64>>::TryRelease<bool (BSResource::ID const &, BGSTerrainChunk *const &)>(BSResource::Entry<BGSTerrainChunk *, BSResource::EntryDBTraits<BGSBtrDB::DBTraits, BSResource::EntryDB<BGSBtrDB::DBTraits>>::CArgs> *, bool (&)(BSResource::ID const &, BGSTerrainChunk *const &), bool);
 template BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSMaterialDB::DBTraits>>, 8192>::StreamRequest *&& std::move<BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSMaterialDB::DBTraits>>, 8192>::StreamRequest *&>(BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSMaterialDB::DBTraits>>, 8192>::StreamRequest *&);
-template TESObjectCELL *&& std::move<TESObjectCELL *&>(TESObjectCELL *&);
 template BSAutoQueuedResourceCollection<TESModelDB::TESQueuedHandles>::BSAutoQueuedResourceCollection(IO_TASK_PRIORITY, QueuedFile *);
-template BSScrapArray<TESObjectCELL *>::BSScrapArray(unsigned int);
-template BSTArray<BSTEventSink<CellAttachDetachEvent> *, BSTArrayHeapAllocator>::BSTArray<BSTEventSink<CellAttachDetachEvent> *, BSTArrayHeapAllocator>();
 template BSTArray<BSTEventSink<LoadingStatusChanged::Event> *, BSTArrayHeapAllocator>::BSTArray<BSTEventSink<LoadingStatusChanged::Event> *, BSTArrayHeapAllocator>();
-template BSTArray<TESObjectCELL *, BSScrapArrayAllocator>::BSTArray(unsigned int);
-template BSTArray<TESObjectCELL *, BSTArrayHeapAllocator>::BSTArray<TESObjectCELL *, BSTArrayHeapAllocator>();
 template BSTArray<BSTTuple<TESActorBase *, unsigned short>, BSTArrayHeapAllocator>::BSTArray<BSTTuple<TESActorBase *, unsigned short>, BSTArrayHeapAllocator>();
-template BSTArrayConstIterator<BSTEventSink<CellAttachDetachEvent> *>::BSTArrayConstIterator(BSTEventSink<CellAttachDetachEvent> *const *);
 template BSTArrayConstIterator<BSTEventSink<LoadingStatusChanged::Event> *>::BSTArrayConstIterator(BSTEventSink<LoadingStatusChanged::Event> *const *);
-template BSTArrayConstIterator<TESObjectCELL *>::BSTArrayConstIterator(TESObjectCELL *const *);
 template BSTArrayConstIterator<BSTTuple<TESActorBase *, unsigned short>>::BSTArrayConstIterator(BSTTuple<TESActorBase *, unsigned short> const *);
 template BSTArrayConstIterator<BSTTuple<TESActorBase *, unsigned short>>::BSTArrayConstIterator(BSTArrayConstIterator<BSTTuple<TESActorBase *, unsigned short>> const &);
-template BSTArrayIterator<BSTEventSink<CellAttachDetachEvent> *>::BSTArrayIterator(BSTEventSink<CellAttachDetachEvent> **);
 template BSTArrayIterator<BSTEventSink<LoadingStatusChanged::Event> *>::BSTArrayIterator(BSTEventSink<LoadingStatusChanged::Event> **);
-template BSTArrayIterator<TESObjectCELL *>::BSTArrayIterator(TESObjectCELL **);
 template BSTArrayIterator<BSTTuple<TESActorBase *, unsigned short>>::BSTArrayIterator(BSTTuple<TESActorBase *, unsigned short> *);
 template BSTArrayIterator<BSTTuple<TESActorBase *, unsigned short>>::BSTArrayIterator(BSTArrayIterator<BSTTuple<TESActorBase *, unsigned short>> const &);
-template BSTEventSource<CellAttachDetachEvent>::BSTEventSource<CellAttachDetachEvent>();
 template BSTEventSource<LoadingStatusChanged::Event>::BSTEventSource<LoadingStatusChanged::Event>();
 template BSTSingletonImplicit<CellAttachDetachEventSource::CellAttachDetachEventSourceSingleton>::BSTSingletonImplicit<CellAttachDetachEventSource::CellAttachDetachEventSourceSingleton>();
 template BSTSmartPointer<TESModelDB::TESQueuedHandles, BSTSmartPointerGamebryoRefCount>::BSTSmartPointer(TESModelDB::TESQueuedHandles *);
@@ -125,22 +101,14 @@ template BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BS
 template BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSMaterialDB::DBTraits>>, 8192>::StreamRequestKey::StreamRequestKey(BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSMaterialDB::DBTraits>>, 8192>::StreamRequestKey const &);
 template BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSMaterialDB::DBTraits>>, 8192>::StreamRequestKey::StreamRequestKey(BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSMaterialDB::DBTraits>>, 8192>::StreamRequest const *);
 template BSAutoQueuedResourceCollection<TESModelDB::TESQueuedHandles>::~BSAutoQueuedResourceCollection<TESModelDB::TESQueuedHandles>();
-template BSTArray<BSTEventSink<CellAttachDetachEvent> *, BSTArrayHeapAllocator>::~BSTArray<BSTEventSink<CellAttachDetachEvent> *, BSTArrayHeapAllocator>();
 template BSTArray<BSTEventSink<LoadingStatusChanged::Event> *, BSTArrayHeapAllocator>::~BSTArray<BSTEventSink<LoadingStatusChanged::Event> *, BSTArrayHeapAllocator>();
 template BSTArray<BGSDefaultObject *, BSTArrayHeapAllocator>::~BSTArray<BGSDefaultObject *, BSTArrayHeapAllocator>();
-template BSTArray<TESObjectCELL *, BSScrapArrayAllocator>::~BSTArray<TESObjectCELL *, BSScrapArrayAllocator>();
-template BSTArray<TESObjectCELL *, BSTArrayHeapAllocator>::~BSTArray<TESObjectCELL *, BSTArrayHeapAllocator>();
 template BSTArray<BSTTuple<TESActorBase *, unsigned short>, BSTArrayHeapAllocator>::~BSTArray<BSTTuple<TESActorBase *, unsigned short>, BSTArrayHeapAllocator>();
-template BSTArrayConstIterator<BSTEventSink<CellAttachDetachEvent> *>::~BSTArrayConstIterator<BSTEventSink<CellAttachDetachEvent> *>();
 template BSTArrayConstIterator<BSTEventSink<LoadingStatusChanged::Event> *>::~BSTArrayConstIterator<BSTEventSink<LoadingStatusChanged::Event> *>();
-template BSTArrayConstIterator<TESObjectCELL *>::~BSTArrayConstIterator<TESObjectCELL *>();
 template BSTArrayConstIterator<BSTTuple<TESActorBase *, unsigned short>>::~BSTArrayConstIterator<BSTTuple<TESActorBase *, unsigned short>>();
-template BSTArrayIterator<BSTEventSink<CellAttachDetachEvent> *>::~BSTArrayIterator<BSTEventSink<CellAttachDetachEvent> *>();
 template BSTArrayIterator<BSTEventSink<LoadingStatusChanged::Event> *>::~BSTArrayIterator<BSTEventSink<LoadingStatusChanged::Event> *>();
-template BSTArrayIterator<TESObjectCELL *>::~BSTArrayIterator<TESObjectCELL *>();
 template BSTArrayIterator<BSTTuple<TESActorBase *, unsigned short>>::~BSTArrayIterator<BSTTuple<TESActorBase *, unsigned short>>();
 template BSTEventSink<PositionPlayerEvent>::~BSTEventSink<PositionPlayerEvent>();
-template BSTEventSource<CellAttachDetachEvent>::~BSTEventSource<CellAttachDetachEvent>();
 template BSTSingletonImplicit<CellAttachDetachEventSource::CellAttachDetachEventSourceSingleton>::~BSTSingletonImplicit<CellAttachDetachEventSource::CellAttachDetachEventSourceSingleton>();
 template BSTSmartPointer<TESModelDB::TESQueuedHandles, BSTSmartPointerGamebryoRefCount>::~BSTSmartPointer<TESModelDB::TESQueuedHandles, BSTSmartPointerGamebryoRefCount>();
 template BSResource::Entry<BGSDistantObjectBlock *, BSResource::EntryDBTraits<BGSBtoDB::DBTraits, BSResource::EntryDB<BGSBtoDB::DBTraits>>::CArgs>::~Entry<BGSDistantObjectBlock *, BSResource::EntryDBTraits<BGSBtoDB::DBTraits, BSResource::EntryDB<BGSBtoDB::DBTraits>>::CArgs>();
@@ -155,73 +123,47 @@ template BSTArrayIterator<BSTTuple<TESActorBase *, unsigned short>> const & BSTA
 template BSTSmartPointer<TESModelDB::TESQueuedHandles, BSTSmartPointerGamebryoRefCount> const & BSTSmartPointer<TESModelDB::TESQueuedHandles, BSTSmartPointerGamebryoRefCount>::operator=(TESModelDB::TESQueuedHandles *);
 template BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs const & BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs::operator=(BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs const &);
 template bool BSTSmartPointer<TESModelDB::TESQueuedHandles, BSTSmartPointerGamebryoRefCount>::operator!() const;
-template bool BSTArrayConstIterator<BSTEventSink<CellAttachDetachEvent> *>::operator!=(BSTArrayConstIterator<BSTEventSink<CellAttachDetachEvent> *> const &) const;
 template bool BSTArrayConstIterator<BSTEventSink<LoadingStatusChanged::Event> *>::operator!=(BSTArrayConstIterator<BSTEventSink<LoadingStatusChanged::Event> *> const &) const;
-template bool BSTArrayConstIterator<TESObjectCELL *>::operator!=(BSTArrayConstIterator<TESObjectCELL *> const &) const;
 template bool BSTArrayConstIterator<BSTTuple<TESActorBase *, unsigned short>>::operator!=(BSTArrayConstIterator<BSTTuple<TESActorBase *, unsigned short>> const &) const;
-template BSTEventSink<CellAttachDetachEvent> *const & BSTArray<BSTEventSink<CellAttachDetachEvent> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template BSTEventSink<LoadingStatusChanged::Event> *const & BSTArray<BSTEventSink<LoadingStatusChanged::Event> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template TESBoundObject *const & BSTArray<TESBoundObject *, BSScrapArrayAllocator>::operator[](unsigned int) const;
-template TESObjectCELL *& BSTArray<TESObjectCELL *, BSScrapArrayAllocator>::operator[](unsigned int);
-template TESObjectCELL *const & BSTArray<TESObjectCELL *, BSScrapArrayAllocator>::operator[](unsigned int) const;
-template TESObjectCELL *const & BSTArray<TESObjectCELL *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template BSTTuple<TESActorBase *, unsigned short> & BSTArray<BSTTuple<TESActorBase *, unsigned short>, BSTArrayHeapAllocator>::operator[](unsigned int);
 template TESModelDB::TESQueuedHandles * BSTSmartPointer<TESModelDB::TESQueuedHandles, BSTSmartPointerGamebryoRefCount>::operator->() const;
-template TESObjectCELL *const & BSTArrayConstIterator<TESObjectCELL *>::operator*() const;
-template BSTEventSink<CellAttachDetachEvent> *& BSTArrayIterator<BSTEventSink<CellAttachDetachEvent> *>::operator*() const;
 template BSTEventSink<LoadingStatusChanged::Event> *& BSTArrayIterator<BSTEventSink<LoadingStatusChanged::Event> *>::operator*() const;
-template TESObjectCELL *& BSTArrayIterator<TESObjectCELL *>::operator*() const;
 template BSTTuple<TESActorBase *, unsigned short> & BSTArrayIterator<BSTTuple<TESActorBase *, unsigned short>>::operator*() const;
-template BSTArrayConstIterator<TESObjectCELL *> & BSTArrayConstIterator<TESObjectCELL *>::operator++();
-template BSTArrayIterator<BSTEventSink<CellAttachDetachEvent> *> & BSTArrayIterator<BSTEventSink<CellAttachDetachEvent> *>::operator++();
 template BSTArrayIterator<BSTEventSink<LoadingStatusChanged::Event> *> & BSTArrayIterator<BSTEventSink<LoadingStatusChanged::Event> *>::operator++();
-template BSTArrayIterator<TESObjectCELL *> & BSTArrayIterator<TESObjectCELL *>::operator++();
 template BSTArrayIterator<BSTTuple<TESActorBase *, unsigned short>> & BSTArrayIterator<BSTTuple<TESActorBase *, unsigned short>>::operator++();
 template bool BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSMaterialDB::DBTraits>>, 8192>::StreamRequestKey::operator<(BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSMaterialDB::DBTraits>>, 8192>::StreamRequestKey const &) const;
 template bool BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSMaterialDB::DBTraits>>, 8192>::StreamRequestKey::operator>(BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSMaterialDB::DBTraits>>, 8192>::StreamRequestKey const &) const;
-template bool ArrayEqualFunctor<BSTEventSink<CellAttachDetachEvent> *, BSTEventSink<CellAttachDetachEvent> *>::operator()(BSTEventSink<CellAttachDetachEvent> *const &, BSTEventSink<CellAttachDetachEvent> *const &) const;
 template bool ArrayEqualFunctor<BSTEventSink<LoadingStatusChanged::Event> *, BSTEventSink<LoadingStatusChanged::Event> *>::operator()(BSTEventSink<LoadingStatusChanged::Event> *const &, BSTEventSink<LoadingStatusChanged::Event> *const &) const;
 template bool ArrayEqualFunctor<TESBoundObject *, TESBoundObject *>::operator()(TESBoundObject *const &, TESBoundObject *const &) const;
-template bool ArrayEqualFunctor<TESObjectCELL *, TESObjectCELL *>::operator()(TESObjectCELL *const &, TESObjectCELL *const &) const;
 template TESModelDB::TESQueuedHandles * BSTSmartPointerGamebryoRefCount<TESModelDB::TESQueuedHandles>::Acquire(TESModelDB::TESQueuedHandles *);
 template BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs> * BSResource::RHandleType<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSMaterialDB::DBTraits>>::Acquire(BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs> *const &);
 template BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs> * BSResource::Streamer<BSResource::RHandleType<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSMaterialDB::DBTraits>>, 8192>::AcquireEntry(BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSMaterialDB::DBTraits>>, 8192>::StreamRequest *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs &);
-template unsigned int BSTArray<BSTEventSink<CellAttachDetachEvent> *, BSTArrayHeapAllocator>::Add(BSTEventSink<CellAttachDetachEvent> *const &);
 template unsigned int BSTArray<BSTEventSink<LoadingStatusChanged::Event> *, BSTArrayHeapAllocator>::Add(BSTEventSink<LoadingStatusChanged::Event> *const &);
-template unsigned int BSTArray<TESObjectCELL *, BSScrapArrayAllocator>::Add(TESObjectCELL *const &);
 template void BSTLocklessQueue::PtrMultiProdCons<BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSMaterialDB::DBTraits>>, 8192>::StreamRequest, 16384, 0>::Add(BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSMaterialDB::DBTraits>>, 8192>::StreamRequest *);
-template unsigned int BSTArray<BSTEventSink<CellAttachDetachEvent> *, BSTArrayHeapAllocator>::AddUninitialized();
 template unsigned int BSTArray<BSTEventSink<LoadingStatusChanged::Event> *, BSTArrayHeapAllocator>::AddUninitialized();
-template unsigned int BSTArray<TESObjectCELL *, BSScrapArrayAllocator>::AddUninitialized();
 template unsigned int BSTArray<BSTTuple<TESActorBase *, unsigned short>, BSTArrayHeapAllocator>::AddUninitialized();
 template void BSResource::EntryDBBase<BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>>::CallFactoryCreate(BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount> &, char const *, BSMaterialDB::DBTraits::ArgsType const &, BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs> *, BSIntToType<0>);
-template void BSTArray<BSTEventSink<CellAttachDetachEvent> *, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTArray<BSTEventSink<LoadingStatusChanged::Event> *, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTArray<BGSDefaultObject *, BSTArrayHeapAllocator>::Clear(bool);
-template void BSTArray<TESObjectCELL *, BSScrapArrayAllocator>::Clear(bool);
-template void BSTArray<TESObjectCELL *, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTArray<BSTTuple<TESActorBase *, unsigned short>, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTArray<BSTTuple<TESActorBase *, unsigned short>, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned int, unsigned int);
 template BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSMaterialDB::DBTraits>>, 8192>::StreamRequest * BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSMaterialDB::DBTraits>>, 8192>::StreamRequest, 16384, 0>, BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSMaterialDB::DBTraits>>, 8192>::StreamRequest, 8192, 0>::Consume();
 template bool BSResource::Streamer<BSResource::RHandleType<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSMaterialDB::DBTraits>>, 8192>::ConsumeToSchedule(BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSMaterialDB::DBTraits>>, 8192>::StreamRequest **);
 template BGSAutoWater * BSTSingletonSDMOpStaticBuffer<BGSAutoWater>::Create();
 template ModelLoader * BSTSingletonSDMOpStaticBuffer<ModelLoader>::Create();
-template TESDataHandler * BSTSingletonSDMOpStaticBuffer<TESDataHandler>::Create();
 template TESIdleManager * BSTSingletonSDMOpStaticBuffer<TESIdleManager>::Create();
 template TESWaterSystem * BSTSingletonSDMOpStaticBuffer<TESWaterSystem>::Create();
 template void BSTSingletonSDMOpStaticBuffer<BGSAutoWater>::Destroy(BGSAutoWater *);
 template void BSTSingletonSDMOpStaticBuffer<ModelLoader>::Destroy(ModelLoader *);
-template void BSTSingletonSDMOpStaticBuffer<TESDataHandler>::Destroy(TESDataHandler *);
 template void BSTSingletonSDMOpStaticBuffer<TESIdleManager>::Destroy(TESIdleManager *);
 template void BSTSingletonSDMOpStaticBuffer<TESWaterSystem>::Destroy(TESWaterSystem *);
 template void BSResource::REntryCache<BSResource::EntryCacheTraits<BGSDistantObjectBlock *, BSResource::EntryDBTraits<BGSBtoDB::DBTraits, BSResource::EntryDB<BGSBtoDB::DBTraits>>::CArgs, BSResource::DAP, 64>>::Destroy(BSResource::Entry<BGSDistantObjectBlock *, BSResource::EntryDBTraits<BGSBtoDB::DBTraits, BSResource::EntryDB<BGSBtoDB::DBTraits>>::CArgs> *);
 template void BSResource::REntryCache<BSResource::EntryCacheTraits<BGSDistantTreeBlock *, BSResource::EntryDBTraits<BGSBttDB::DBTraits, BSResource::EntryDB<BGSBttDB::DBTraits>>::CArgs, BSResource::DAP, 64>>::Destroy(BSResource::Entry<BGSDistantTreeBlock *, BSResource::EntryDBTraits<BGSBttDB::DBTraits, BSResource::EntryDB<BGSBttDB::DBTraits>>::CArgs> *);
 template void BSResource::REntryCache<BSResource::EntryCacheTraits<BGSTerrainChunk *, BSResource::EntryDBTraits<BGSBtrDB::DBTraits, BSResource::EntryDB<BGSBtrDB::DBTraits>>::CArgs, BSResource::DAP, 64>>::Destroy(BSResource::Entry<BGSTerrainChunk *, BSResource::EntryDBTraits<BGSBtrDB::DBTraits, BSResource::EntryDB<BGSBtrDB::DBTraits>>::CArgs> *);
-template void BSTArray<BSTEventSink<CellAttachDetachEvent> *, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 template void BSTArray<BSTEventSink<LoadingStatusChanged::Event> *, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 template void BSTArray<BGSDefaultObject *, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
-template void BSTArray<TESObjectCELL *, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
-template void BSTArray<TESObjectCELL *, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 template void BSTArray<BSTTuple<TESActorBase *, unsigned short>, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 template unsigned int BSResource::Streamer<BSResource::RHandleType<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSMaterialDB::DBTraits>>, 8192>::EntryToTableIndex(BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs> const *);
 template void BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSMaterialDB::DBTraits>>, 8192>::StreamRequest, 16384, 0>, BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSMaterialDB::DBTraits>>, 8192>::StreamRequest, 8192, 0>::FreeObject(BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSMaterialDB::DBTraits>>, 8192>::StreamRequest *);
@@ -234,37 +176,28 @@ template unsigned int NiTArray<BGSAddonNode *, NiTMallocInterface<BGSAddonNode *
 template BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSMaterialDB::DBTraits>>, 8192>::StreamRequest * BSTIntrusiveRBTree<BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSMaterialDB::DBTraits>>, 8192>::StreamRequest, BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSMaterialDB::DBTraits>>, 8192>::StreamRequestKey, BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSMaterialDB::DBTraits>>, 8192>::RBTNodeAccess>::GetSuccessor(BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSMaterialDB::DBTraits>>, 8192>::StreamRequest *);
 template void BSTSingletonSDM<BGSAutoWater, BSTSingletonSDMOpStaticBuffer>::InitSDM();
 template void BSTSingletonSDM<ModelLoader, BSTSingletonSDMOpStaticBuffer>::InitSDM();
-template void BSTSingletonSDM<TESDataHandler, BSTSingletonSDMOpStaticBuffer>::InitSDM();
 template void BSTSingletonSDM<TESIdleManager, BSTSingletonSDMOpStaticBuffer>::InitSDM();
 template void BSTSingletonSDM<TESWaterSystem, BSTSingletonSDMOpStaticBuffer>::InitSDM();
 template void BSTSingletonSDMBase<BSTSDMTraits<BGSAutoWater, BSTSingletonSDMOpStaticBuffer<BGSAutoWater>>>::InitSDM();
 template void BSTSingletonSDMBase<BSTSDMTraits<ModelLoader, BSTSingletonSDMOpStaticBuffer<ModelLoader>>>::InitSDM();
-template void BSTSingletonSDMBase<BSTSDMTraits<TESDataHandler, BSTSingletonSDMOpStaticBuffer<TESDataHandler>>>::InitSDM();
 template void BSTSingletonSDMBase<BSTSDMTraits<TESIdleManager, BSTSingletonSDMOpStaticBuffer<TESIdleManager>>>::InitSDM();
 template void BSTSingletonSDMBase<BSTSDMTraits<TESWaterSystem, BSTSingletonSDMOpStaticBuffer<TESWaterSystem>>>::InitSDM();
-template bool BSTArray<TESObjectCELL *, BSScrapArrayAllocator>::InitialReserve(unsigned int);
-template bool BSTArray<TESObjectCELL *, BSTArrayHeapAllocator>::Insert(unsigned int, TESObjectCELL *&&);
-template bool BSTArray<TESObjectCELL *, BSTArrayHeapAllocator>::InsertUninitialized(unsigned int);
 template bool BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSMaterialDB::DBTraits>>, 8192>::RBTNodeAccess::IsBlack(BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSMaterialDB::DBTraits>>, 8192>::StreamRequest const *);
 template bool BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSMaterialDB::DBTraits>>, 8192>::RBTNodeAccess::IsRed(BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSMaterialDB::DBTraits>>, 8192>::StreamRequest const *);
 template void BSTSingletonSDM<BGSAutoWater, BSTSingletonSDMOpStaticBuffer>::KillSDM();
 template void BSTSingletonSDM<ModelLoader, BSTSingletonSDMOpStaticBuffer>::KillSDM();
-template void BSTSingletonSDM<TESDataHandler, BSTSingletonSDMOpStaticBuffer>::KillSDM();
 template void BSTSingletonSDM<TESIdleManager, BSTSingletonSDMOpStaticBuffer>::KillSDM();
 template void BSTSingletonSDM<TESWaterSystem, BSTSingletonSDMOpStaticBuffer>::KillSDM();
 template void BSTSingletonSDMBase<BSTSDMTraits<BGSAutoWater, BSTSingletonSDMOpStaticBuffer<BGSAutoWater>>>::KillSDM();
 template void BSTSingletonSDMBase<BSTSDMTraits<ModelLoader, BSTSingletonSDMOpStaticBuffer<ModelLoader>>>::KillSDM();
-template void BSTSingletonSDMBase<BSTSDMTraits<TESDataHandler, BSTSingletonSDMOpStaticBuffer<TESDataHandler>>>::KillSDM();
 template void BSTSingletonSDMBase<BSTSDMTraits<TESIdleManager, BSTSingletonSDMOpStaticBuffer<TESIdleManager>>>::KillSDM();
 template void BSTSingletonSDMBase<BSTSDMTraits<TESWaterSystem, BSTSingletonSDMOpStaticBuffer<TESWaterSystem>>>::KillSDM();
+template bool BSResource::EntryDBBase<BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>>::LoadEntryFromQueue(BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs> *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs const &, bool);
 template void BSResource::Streamer<BSResource::RHandleType<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSMaterialDB::DBTraits>>, 8192>::MaybePrefetch(BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs> *, unsigned int);
 template void BSResource::Streamer<BSResource::RHandleType<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSMaterialDB::DBTraits>>, 8192>::MaybePrefetch(BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs> *, unsigned int, BSIntToType<0>);
-template void BSTArray<BSTEventSink<CellAttachDetachEvent> *, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 template void BSTArray<BSTEventSink<LoadingStatusChanged::Event> *, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
-template void BSTArray<TESObjectCELL *, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 template void BSTArray<BSTTuple<TESActorBase *, unsigned short>, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 template BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSMaterialDB::DBTraits>>, 8192>::StreamRequest * BSTLocklessQueue::PtrMultiProdCons<BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSMaterialDB::DBTraits>>, 8192>::StreamRequest, 16384, 0>::Next();
-template void BSTEventSource<CellAttachDetachEvent>::Notify(CellAttachDetachEvent const &);
 template void BSTEventSource<LoadingStatusChanged::Event>::Notify(LoadingStatusChanged::Event const &);
 template void BSResource::EntryQueue<BSResource::Entry<BGSDistantObjectBlock *, BSResource::EntryDBTraits<BGSBtoDB::DBTraits, BSResource::EntryDB<BGSBtoDB::DBTraits>>::CArgs>>::Push(BSResource::Entry<BGSDistantObjectBlock *, BSResource::EntryDBTraits<BGSBtoDB::DBTraits, BSResource::EntryDB<BGSBtoDB::DBTraits>>::CArgs> *);
 template void BSResource::EntryQueue<BSResource::Entry<BGSDistantTreeBlock *, BSResource::EntryDBTraits<BGSBttDB::DBTraits, BSResource::EntryDB<BGSBttDB::DBTraits>>::CArgs>>::Push(BSResource::Entry<BGSDistantTreeBlock *, BSResource::EntryDBTraits<BGSBttDB::DBTraits, BSResource::EntryDB<BGSBttDB::DBTraits>>::CArgs> *);
@@ -274,10 +207,8 @@ template void BSResource::EntryBucketQueue<BSResource::Entry<BGSDistantTreeBlock
 template void BSResource::EntryBucketQueue<BSResource::Entry<BGSTerrainChunk *, BSResource::EntryDBTraits<BGSBtrDB::DBTraits, BSResource::EntryDB<BGSBtrDB::DBTraits>>::CArgs>, 128>::PushAbsolute(BSResource::Entry<BGSTerrainChunk *, BSResource::EntryDBTraits<BGSBtrDB::DBTraits, BSResource::EntryDB<BGSBtrDB::DBTraits>>::CArgs> *, unsigned int);
 template void * BSTSingletonSDMOpStaticBuffer<BGSAutoWater>::QBuffer();
 template void * BSTSingletonSDMOpStaticBuffer<ModelLoader>::QBuffer();
-template void * BSTSingletonSDMOpStaticBuffer<TESDataHandler>::QBuffer();
 template void * BSTSingletonSDMOpStaticBuffer<TESIdleManager>::QBuffer();
 template void * BSTSingletonSDMOpStaticBuffer<TESWaterSystem>::QBuffer();
-template bool BSTSingletonSDMBase<BSTSDMTraits<TESDataHandler, BSTSingletonSDMOpStaticBuffer<TESDataHandler>>>::QInitialized();
 template ExteriorCellSingleton & BSTSingletonExplicit<ExteriorCellSingleton>::QInstance();
 template CellAttachDetachEventSource::CellAttachDetachEventSourceSingleton & BSTSingletonImplicit<CellAttachDetachEventSource::CellAttachDetachEventSourceSingleton>::QInstance();
 template BGSAutoWater & BSTSingletonSDM<BGSAutoWater, BSTSingletonSDMOpStaticBuffer>::QInstance();
@@ -288,7 +219,6 @@ template MenuControls & BSTSingletonSDM<MenuControls, BSTSingletonSDMOpStaticBuf
 template MessageMenuManager & BSTSingletonSDM<MessageMenuManager, BSTSingletonSDMOpStaticBuffer>::QInstance();
 template BSPrecomputedVisibility::MultiCellVisibilityData & BSTSingletonSDM<BSPrecomputedVisibility::MultiCellVisibilityData, BSTSingletonSDMOpStaticBuffer>::QInstance();
 template NavMeshObstacleManager & BSTSingletonSDM<NavMeshObstacleManager, BSTSingletonSDMOpStaticBuffer>::QInstance();
-template PipboyDataManager & BSTSingletonSDM<PipboyDataManager, BSTSingletonSDMOpStaticBuffer>::QInstance();
 template SubtitleManager & BSTSingletonSDM<SubtitleManager, BSTSingletonSDMOpStaticBuffer>::QInstance();
 template TESWaterSystem & BSTSingletonSDM<TESWaterSystem, BSTSingletonSDMOpStaticBuffer>::QInstance();
 template UIMessageQueue & BSTSingletonSDM<UIMessageQueue, BSTSingletonSDMOpStaticBuffer>::QInstance();
@@ -300,7 +230,6 @@ template MenuControls & BSTSingletonSDMBase<BSTSDMTraits<MenuControls, BSTSingle
 template MessageMenuManager & BSTSingletonSDMBase<BSTSDMTraits<MessageMenuManager, BSTSingletonSDMOpStaticBuffer<MessageMenuManager>>>::QInstance();
 template BSPrecomputedVisibility::MultiCellVisibilityData & BSTSingletonSDMBase<BSTSDMTraits<BSPrecomputedVisibility::MultiCellVisibilityData, BSTSingletonSDMOpStaticBuffer<BSPrecomputedVisibility::MultiCellVisibilityData>>>::QInstance();
 template NavMeshObstacleManager & BSTSingletonSDMBase<BSTSDMTraits<NavMeshObstacleManager, BSTSingletonSDMOpStaticBuffer<NavMeshObstacleManager>>>::QInstance();
-template PipboyDataManager & BSTSingletonSDMBase<BSTSDMTraits<PipboyDataManager, BSTSingletonSDMOpStaticBuffer<PipboyDataManager>>>::QInstance();
 template SubtitleManager & BSTSingletonSDMBase<BSTSDMTraits<SubtitleManager, BSTSingletonSDMOpStaticBuffer<SubtitleManager>>>::QInstance();
 template TESWaterSystem & BSTSingletonSDMBase<BSTSDMTraits<TESWaterSystem, BSTSingletonSDMOpStaticBuffer<TESWaterSystem>>>::QInstance();
 template UIMessageQueue & BSTSingletonSDMBase<BSTSDMTraits<UIMessageQueue, BSTSingletonSDMOpStaticBuffer<UIMessageQueue>>>::QInstance();
@@ -312,7 +241,6 @@ template MenuControls *& BSTSingletonSDMBase<BSTSDMTraits<MenuControls, BSTSingl
 template MessageMenuManager *& BSTSingletonSDMBase<BSTSDMTraits<MessageMenuManager, BSTSingletonSDMOpStaticBuffer<MessageMenuManager>>>::QInstancePtr();
 template BSPrecomputedVisibility::MultiCellVisibilityData *& BSTSingletonSDMBase<BSTSDMTraits<BSPrecomputedVisibility::MultiCellVisibilityData, BSTSingletonSDMOpStaticBuffer<BSPrecomputedVisibility::MultiCellVisibilityData>>>::QInstancePtr();
 template NavMeshObstacleManager *& BSTSingletonSDMBase<BSTSDMTraits<NavMeshObstacleManager, BSTSingletonSDMOpStaticBuffer<NavMeshObstacleManager>>>::QInstancePtr();
-template PipboyDataManager *& BSTSingletonSDMBase<BSTSDMTraits<PipboyDataManager, BSTSingletonSDMOpStaticBuffer<PipboyDataManager>>>::QInstancePtr();
 template SubtitleManager *& BSTSingletonSDMBase<BSTSDMTraits<SubtitleManager, BSTSingletonSDMOpStaticBuffer<SubtitleManager>>>::QInstancePtr();
 template TESIdleManager *& BSTSingletonSDMBase<BSTSDMTraits<TESIdleManager, BSTSingletonSDMOpStaticBuffer<TESIdleManager>>>::QInstancePtr();
 template TESWaterSystem *& BSTSingletonSDMBase<BSTSDMTraits<TESWaterSystem, BSTSingletonSDMOpStaticBuffer<TESWaterSystem>>>::QInstancePtr();
@@ -335,7 +263,6 @@ template BSResource::Entry<BGSDistantObjectBlock *, BSResource::EntryDBTraits<BG
 template BSResource::Entry<BGSDistantTreeBlock *, BSResource::EntryDBTraits<BGSBttDB::DBTraits, BSResource::EntryDB<BGSBttDB::DBTraits>>::CArgs> * BSResource::REntryCache<BSResource::EntryCacheTraits<BGSDistantTreeBlock *, BSResource::EntryDBTraits<BGSBttDB::DBTraits, BSResource::EntryDB<BGSBttDB::DBTraits>>::CArgs, BSResource::DAP, 64>>::QTombstone();
 template BSResource::Entry<BGSTerrainChunk *, BSResource::EntryDBTraits<BGSBtrDB::DBTraits, BSResource::EntryDB<BGSBtrDB::DBTraits>>::CArgs> * BSResource::REntryCache<BSResource::EntryCacheTraits<BGSTerrainChunk *, BSResource::EntryDBTraits<BGSBtrDB::DBTraits, BSResource::EntryDB<BGSBtrDB::DBTraits>>::CArgs, BSResource::DAP, 64>>::QTombstone();
 template ExteriorCellSingleton *& BSTSingletonExplicit<ExteriorCellSingleton>::QinstancePtr();
-template void BSTEventSource<CellAttachDetachEvent>::RegisterSink(BSTEventSink<CellAttachDetachEvent> *);
 template void BSTEventSource<LoadingStatusChanged::Event>::RegisterSink(BSTEventSink<LoadingStatusChanged::Event> *);
 template void BSTSmartPointerGamebryoRefCount<TESModelDB::TESQueuedHandles>::Release(TESModelDB::TESQueuedHandles *);
 template void BSResource::EntryDBBase<BSResource::EntryDBTraits<BGSBtoDB::DBTraits, BSResource::EntryDB<BGSBtoDB::DBTraits>>>::ReleaseEntry(BSResource::Entry<BGSDistantObjectBlock *, BSResource::EntryDBTraits<BGSBtoDB::DBTraits, BSResource::EntryDB<BGSBtoDB::DBTraits>>::CArgs> *, unsigned int);
@@ -346,12 +273,9 @@ template void BSResource::Streamer<BSResource::RHandleType<BSResource::Entry<BSS
 template void BSResource::REntryCache<BSResource::EntryCacheTraits<BGSDistantObjectBlock *, BSResource::EntryDBTraits<BGSBtoDB::DBTraits, BSResource::EntryDB<BGSBtoDB::DBTraits>>::CArgs, BSResource::DAP, 64>>::ReleaseWriteCtrl();
 template void BSResource::REntryCache<BSResource::EntryCacheTraits<BGSDistantTreeBlock *, BSResource::EntryDBTraits<BGSBttDB::DBTraits, BSResource::EntryDB<BGSBttDB::DBTraits>>::CArgs, BSResource::DAP, 64>>::ReleaseWriteCtrl();
 template void BSResource::REntryCache<BSResource::EntryCacheTraits<BGSTerrainChunk *, BSResource::EntryDBTraits<BGSBtrDB::DBTraits, BSResource::EntryDB<BGSBtrDB::DBTraits>>::CArgs, BSResource::DAP, 64>>::ReleaseWriteCtrl();
-template void BSTArray<TESObjectCELL *, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 template void BSTArray<BSTTuple<TESActorBase *, unsigned short>, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 template BSTArrayIterator<BSTTuple<TESActorBase *, unsigned short>> BSTArray<BSTTuple<TESActorBase *, unsigned short>, BSTArrayHeapAllocator>::RemoveAt(BSTArrayIterator<BSTTuple<TESActorBase *, unsigned short>>);
-template void BSTArray<BSTEventSink<CellAttachDetachEvent> *, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 template void BSTArray<BSTEventSink<LoadingStatusChanged::Event> *, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
-template void BSTArray<TESObjectCELL *, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 template BSTArrayIterator<BSTTuple<TESActorBase *, unsigned short>> BSTArray<BSTTuple<TESActorBase *, unsigned short>, BSTArrayHeapAllocator>::RemoveFast(BSTArrayIterator<BSTTuple<TESActorBase *, unsigned short>>);
 template void BSTArray<BSTTuple<TESActorBase *, unsigned short>, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 template void BSResource::EntryDB<BSMaterialDB::DBTraits>::Reschedule(BSResource::RHandleType<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSMaterialDB::DBTraits>> const &, unsigned int);
@@ -372,16 +296,9 @@ template void BSTLocklessQueue::PtrMultiProdCons<BSResource::StreamerTraits<BSRe
 template BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSMaterialDB::DBTraits>>, 8192>::StreamRequest * BSResource::Streamer<BSResource::RHandleType<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSMaterialDB::DBTraits>>, 8192>::TableFind(BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs> const *);
 template void BSResource::Streamer<BSResource::RHandleType<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSMaterialDB::DBTraits>>, 8192>::TableInsert(BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSMaterialDB::DBTraits>>, 8192>::StreamRequest *);
 template void BSResource::Streamer<BSResource::RHandleType<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSMaterialDB::DBTraits>>, 8192>::TableRemove(BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSMaterialDB::DBTraits>>, 8192>::StreamRequest *);
-template void BSTEventSource<CellAttachDetachEvent>::UnregisterSink(BSTEventSink<CellAttachDetachEvent> *);
 template void BSTEventSource<LoadingStatusChanged::Event>::UnregisterSink(BSTEventSink<LoadingStatusChanged::Event> *);
 template void BSResource::Streamer<BSResource::RHandleType<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSMaterialDB::DBTraits>>, 8192>::UnscheduleRequest(BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSMaterialDB::DBTraits>>, 8192>::StreamRequest *);
-template BSTArrayIterator<BSTEventSink<CellAttachDetachEvent> *> BSTArray<BSTEventSink<CellAttachDetachEvent> *, BSTArrayHeapAllocator>::begin();
 template BSTArrayIterator<BSTEventSink<LoadingStatusChanged::Event> *> BSTArray<BSTEventSink<LoadingStatusChanged::Event> *, BSTArrayHeapAllocator>::begin();
-template BSTArrayIterator<TESObjectCELL *> BSTArray<TESObjectCELL *, BSTArrayHeapAllocator>::begin();
-template BSTArrayConstIterator<TESObjectCELL *> BSTArray<TESObjectCELL *, BSTArrayHeapAllocator>::begin() const;
 template BSTArrayIterator<BSTTuple<TESActorBase *, unsigned short>> BSTArray<BSTTuple<TESActorBase *, unsigned short>, BSTArrayHeapAllocator>::begin();
-template BSTArrayIterator<BSTEventSink<CellAttachDetachEvent> *> BSTArray<BSTEventSink<CellAttachDetachEvent> *, BSTArrayHeapAllocator>::end();
 template BSTArrayIterator<BSTEventSink<LoadingStatusChanged::Event> *> BSTArray<BSTEventSink<LoadingStatusChanged::Event> *, BSTArrayHeapAllocator>::end();
-template BSTArrayIterator<TESObjectCELL *> BSTArray<TESObjectCELL *, BSTArrayHeapAllocator>::end();
-template BSTArrayConstIterator<TESObjectCELL *> BSTArray<TESObjectCELL *, BSTArrayHeapAllocator>::end() const;
 template BSTArrayIterator<BSTTuple<TESActorBase *, unsigned short>> BSTArray<BSTTuple<TESActorBase *, unsigned short>, BSTArrayHeapAllocator>::end();

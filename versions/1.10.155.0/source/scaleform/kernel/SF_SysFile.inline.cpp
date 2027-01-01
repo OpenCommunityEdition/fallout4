@@ -4,4 +4,3 @@ namespace Scaleform { class __declspec(dllexport) DelegatedFile; }
 
 #include "scaleform/kernel/sf_file.h"
 
-

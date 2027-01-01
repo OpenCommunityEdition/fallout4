@@ -7459,24 +7459,6 @@ void ExtraDataBuffer::BSTDataBuffer_FreeBuffer()
 }
 }   // namespace f4m_1400434b0
 
-// @f4 0x140043820
-// BSGeometrySegmentData::GetNumSegments   bsgeometrysegmentdata.h:226
-namespace f4m_140043820 {
-struct S {
-    uint8_t unk00[0x2c];
-    uint32_t field2c;
-    uint8_t unk30[0xd];
-    uint8_t flag3d;
-};
-
-uint32_t BSGeometrySegmentData_GetNumSegments(S* self)
-{
-    if (self->flag3d != 0)
-        return 1;
-    return self->field2c;
-}
-}   // namespace f4m_140043820
-
 // @f4 0x140043850
 // Actor::GetRace   actor.h:1240
 namespace f4m_140043850 {
@@ -7633,24 +7615,6 @@ void Attachment_LoadDataT_Push(Holder* self, RefObj* obj)
     old->fn1();
 }
 }   // namespace f4m_140043aa0
-
-// @f4 0x140043ae0
-// BGSBodyPart::QActorValue   bgsbodypart.h:161
-namespace f4m_140043ae0 {
-// Object holding a pointer at +0x100.
-struct Owner140043ae0 {
-    uint8_t unk000[0x100];
-    void* pointer100;
-
-    void* BGSBodyPart_QActorValue();
-};
-
-// Returns the pointer stored at +0x100.
-void* Owner140043ae0::BGSBodyPart_QActorValue()
-{
-    return pointer100;
-}
-}   // namespace f4m_140043ae0
 
 // @f4 0x140043af0
 // BSTArray<BGSMod::Attachment::Mod const *,BSScrapArrayAllocator>::QAllocSize   bstarray.inl:367

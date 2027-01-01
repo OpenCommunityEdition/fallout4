@@ -732,3 +732,7 @@ template void bnet::UniquePtr<bnet::_impl::Vector<bnet::Entitlements::Item>>::sw
 template void bnet::UniquePtr<bnet::AccountLinkingResult>::swap(bnet::UniquePtr<bnet::AccountLinkingResult> &);
 template void bnet::UniquePtr<bnet::AccountResult>::swap(bnet::UniquePtr<bnet::AccountResult> &);
 template void bnet::UniquePtr<bnet::User>::swap(bnet::UniquePtr<bnet::User> &);
+
+#ifdef BETAVERSION
+template bool BSTArray<BSPlatform::BSEntitlement, BSTArrayHeapAllocator>::CopyTo<BSPlatform::BSEntitlement, BSTArrayHeapAllocator>(BSTArray<BSPlatform::BSEntitlement, BSTArrayHeapAllocator> &) const;
+#endif

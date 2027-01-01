@@ -6,4 +6,3 @@ class __declspec(dllexport) NiPSysFieldAttenuationCtlr;
 #include "gamebryo/corelibs/niparticle/nipsysfieldattenuationctlr.h"
 #include "gamebryo/corelibs/niparticle/nipsysfieldmodifier.h"
 
-

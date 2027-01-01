@@ -4,4 +4,3 @@ class __declspec(dllexport) hkbTimerModifier;
 
 #include "havok/behavior/behavior/modifier/timer/hkbtimermodifier.h"
 
-

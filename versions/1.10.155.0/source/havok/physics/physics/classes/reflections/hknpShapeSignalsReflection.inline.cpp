@@ -4,4 +4,3 @@ class __declspec(dllexport) hknpShapeSignals;
 
 #include "havok/source/physics/physics/collide/shape/hknpshapesignals.h"
 
-

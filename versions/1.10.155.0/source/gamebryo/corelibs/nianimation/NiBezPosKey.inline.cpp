@@ -6,4 +6,3 @@ class __declspec(dllexport) NiBezPosKey;
 #include "gamebryo/corelibs/nianimation/nibezposkey.h"
 #include "gamebryo/corelibs/nianimation/niposkey.h"
 
-

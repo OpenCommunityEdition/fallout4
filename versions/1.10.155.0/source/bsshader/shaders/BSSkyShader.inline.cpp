@@ -4,4 +4,3 @@ class __declspec(dllexport) BSSkyShaderProperty;
 
 #include "bsshader/shaders/bsskyshaderproperty.h"
 
-

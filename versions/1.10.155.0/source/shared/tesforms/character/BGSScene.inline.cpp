@@ -6,7 +6,6 @@
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
 #include "gamebryo/corelibs/nimain/niflags.h"
-#include "shared/fileio/tesfile.h"
 #include "shared/formcomponents/bgskeywordform.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesformdef.h"
@@ -45,7 +44,6 @@ template BSContainer::ForEachResult BSTArray<BGSSceneAction *, BSTArrayHeapAlloc
 template bool BSTScatterTableKernel<BSTScatterTableTraits<BGSScene const *, BGSKeywordForm *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSScene const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSScene const *, BGSKeywordForm *, BSTScatterTableDefaultKVStorage>>, 8>>::GetAt<BGSKeywordForm *>(BSTScatterTableEntry<BGSScene const *, BGSKeywordForm *, BSTScatterTableDefaultKVStorage> const *, unsigned int, BGSScene const *const &, BGSKeywordForm *&) const;
 template bool BSTScatterTableKernel<BSTScatterTableTraits<BGSSceneActionDialogue *, FOVDATA, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSSceneActionDialogue *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSSceneActionDialogue *, FOVDATA, BSTScatterTableDefaultKVStorage>>, 8>>::GetAt<FOVDATA>(BSTScatterTableEntry<BGSSceneActionDialogue *, FOVDATA, BSTScatterTableDefaultKVStorage> const *, unsigned int, BGSSceneActionDialogue *const &, FOVDATA &) const;
 template bool BSTScatterTableKernel<BSTScatterTableTraits<BGSScene const *, SCENE_QUESTSTAGEDATA, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSScene const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSScene const *, SCENE_QUESTSTAGEDATA, BSTScatterTableDefaultKVStorage>>, 8>>::GetAt<SCENE_QUESTSTAGEDATA>(BSTScatterTableEntry<BGSScene const *, SCENE_QUESTSTAGEDATA, BSTScatterTableDefaultKVStorage> const *, unsigned int, BGSScene const *const &, SCENE_QUESTSTAGEDATA &) const;
-template bool TESFile::GetChunkDataStruct<SCENE_QUESTSTAGEDATA>(SCENE_QUESTSTAGEDATA &);
 template bool TESForm::InitItemT<BGSScene>(BGSScene *&, unsigned int &);
 template bool TESForm::InitItemT<BGSScene>(BGSScene *&, unsigned int &, TESForm *);
 template bool TESForm::InitItemTT<BGSScene, TESForm::DefaultFormIDResolver<BGSScene>>(BGSScene *&, unsigned int &, TESForm *);

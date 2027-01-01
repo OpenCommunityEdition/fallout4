@@ -4,4 +4,3 @@ class __declspec(dllexport) BGSChangeFlags;
 
 #include "game/savegame/bgschangeflags.h"
 
-

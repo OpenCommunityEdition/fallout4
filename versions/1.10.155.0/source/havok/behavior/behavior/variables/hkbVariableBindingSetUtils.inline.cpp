@@ -8,6 +8,9 @@ class __declspec(dllexport) hkbBehaviorGraph;
 #include "havok/source/behavior/behavior/variables/hkbvariablevalue.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
+#ifdef BETAVERSION
+#include "havok/common/base/types/hkrefvariant.h"
+#endif
 
 template signed char hkbVariableValue::get<signed char>() const;
 template short hkbVariableValue::get<short>() const;
@@ -16,3 +19,7 @@ template void hkbVariableValue::set<short>(short);
 template unsigned int hkFlags<hkbVariableBindingSet::Binding::InternalBindingFlags, signed char>::anyIsSet(signed char) const;
 template hkbVariableBounds * hkArrayBase<hkbVariableBounds>::begin();
 template hkbVariableInfo * hkArrayBase<hkbVariableInfo>::begin();
+
+#ifdef BETAVERSION
+template hkRefVariant const & hkArrayBase<hkRefVariant>::operator[](int) const;
+#endif

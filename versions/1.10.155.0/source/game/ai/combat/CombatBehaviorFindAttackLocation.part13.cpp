@@ -1645,38 +1645,6 @@ CallResult CombatBehaviorSetBlackboardData_ctor(const uint32_t& key, const Value
 }
 }   // namespace f4m_14110a480
 
-// @f4 0x14110a4e0
-// CombatBehaviorExpression<CombatBehaviorFunc<float (__cdecl*)(void)> >::operator<AITimeStamp> AITimeStamp   combatbehaviorexpression.h:63
-namespace f4m_14110a4f0 {
-// src: reasoned layout from this function: an object whose first field is a function taking it
-struct FloatCallback {
-    float (*compute)(FloatCallback* self);   // 00
-};
-
-// src: the function's name is not known. Stores the callback's result through the second argument and returns it.
-float* CombatBehaviorExpression_op_lessAITimeStamp(FloatCallback* callback, float* result)
-{
-    *result = callback->compute(callback);
-    return result;
-}
-}   // namespace f4m_14110a4f0
-
-// @f4 0x14110a500
-// CombatBehaviorFunc<float (__cdecl*)(void)>::operator<AITimeStamp> AITimeStamp   combatbehaviorexpression.h:86
-namespace f4m_14110a510 {
-// src: reasoned layout from this function: an object whose first field is a function taking it
-struct FloatCallback {
-    float (*compute)(FloatCallback* self);   // 00
-};
-
-// src: the function's name is not known. Stores the callback's result through the second argument and returns it.
-float* CombatBehaviorFunc_op_lessAITimeStamp(FloatCallback* callback, float* result)
-{
-    *result = callback->compute(callback);
-    return result;
-}
-}   // namespace f4m_14110a510
-
 // @f4 0x14110a680
 // CombatBehaviorStack::Allocate<CombatBehaviorFindAttackLocation>   combatbehaviorstack.inl:74
 namespace f4m_14110a690 {
@@ -3422,18 +3390,6 @@ uint32_t CombatBehaviorStackUtilities_GetObjectSize()
     return val;
 }
 }   // namespace f4m_14110bdc0
-
-// @f4 0x14110bf30
-// CombatBlackboard::Set<AITimeStamp,CombatBehaviorExpression<CombatBehaviorFunc<float (__cdecl*)(void)> > >   combatblackboard.h:101
-namespace f4m_14110bf40 {
-void CombatBlackboard_Set(void* a, void* b, float* value);
-
-void FUN_0x14110bf40(void* a, void* b, float (**fn)(void*, void*))
-{
-    float value = (*fn)(a, b);
-    CombatBlackboard_Set(a, b, &value);
-}
-}   // namespace f4m_14110bf40
 
 // @f4 0x14110c150
 // BSTScatterTableBase<BSTScatterTableTraits<unsigned int,CombatNavmeshSearchNode,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<unsigned int>,BSTScatterTableHeapAllocator<BSTScatterTab   bstscattertable.h:1058
@@ -10702,33 +10658,6 @@ void ReturnToParent(CombatBehaviorTreeNodeObjectBase<CombatBehaviorFindLateralAt
 }
 }   // namespace f4m_14110ffb0
 
-// @f4 0x14110ffd0
-// CombatBehaviorTreeNodeObjectBase<CombatBehaviorSetBlackboardData>::Abort   combatbehaviortreenode.inl:48
-namespace f4m_14110ffe0 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager DAT_1438cc980;  // the heap manager singleton
-extern int DAT_1438cce00;            // its construction state, 2 once constructed
-
-class CombatBehaviorSetBlackboardData;
-
-template <class T> class CombatBehaviorTreeNodeObjectBase;
-
-struct CombatBehaviorThread;
-
-// src: reasoned name. The behavior-tree thread this OS thread is running, in .tls (offset 0x8f0).
-extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
-
-void CombatBehaviorThread_Ascend(CombatBehaviorThread* thread);  // makes the current node's parent the current node
-
-// src: RTTI (slot 5 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorSetBlackboardData>'s vtable) and a reasoned name: the node is done, so the running behavior
-// thread goes back to its parent node.
-void ReturnToParent(CombatBehaviorTreeNodeObjectBase<CombatBehaviorSetBlackboardData>* node)
-{
-    CombatBehaviorThread_Ascend(CombatBehaviorController_pCurrentThread);
-}
-}   // namespace f4m_14110ffe0
-
 // @f4 0x141110000
 // BSTSmartPointerIntrusiveRefCount<CombatPathingRequestGeneric<CombatPathingGoalPolicyFindAttackLocation,CombatPathingSearchPolicyStandard> >::Acquire   bstsmartpointer.h:416
 namespace f4m_141110010 {
@@ -12160,42 +12089,6 @@ void CombatBehaviorTreeNodeObjectBase_Exit_2(void* owner, PopStack16* stack)
 }
 }   // namespace f4m_141112290
 
-// @f4 0x141112320
-// CombatBehaviorTreeNodeObjectBase<CombatBehaviorSetBlackboardData>::Exit   combatbehaviortreenode.inl:25
-namespace f4m_141112330 {
-class CombatBehaviorSetBlackboardData;
-
-// Stand-in for the behavior tree node base template (RTTI); only virtual slot 3 is needed here.
-template <typename T>
-class CombatBehaviorTreeNodeObjectBase
-{
-public:
-    virtual void slot00();
-    virtual void slot01();
-    virtual void slot02();
-    virtual void AdjustChildCount(void* node);
-};
-
-// Node data adjusted by AdjustChildCount; the child counter sits at +0x0C.
-struct CombatBehaviorNodeData
-{
-    int unk00;
-    int unk04;
-    int unk08;
-    int childCount;
-};
-
-static_assert(offsetof(CombatBehaviorNodeData, childCount) == 0x0C, "child counter offset");
-
-// src: RTTI
-// Virtual slot 3 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorSetBlackboardData>:
-// shrinks the child counter of the given node data by four.
-void CombatBehaviorTreeNodeObjectBase<CombatBehaviorSetBlackboardData>::AdjustChildCount(void* node)
-{
-    static_cast<CombatBehaviorNodeData*>(node)->childCount -= 4;
-}
-}   // namespace f4m_141112330
-
 // @f4 0x141112330
 // CombatBehaviorContext<CombatBehaviorContextFindAttackLocation>::Fail   combatbehaviorcontext.inl:35
 namespace f4m_141112340 {
@@ -12469,27 +12362,6 @@ void* CombatBehaviorTreeNodeObjectBase_GetClassType_4()
     return DAT_145ad91d8;
 }
 }   // namespace f4m_141112640
-
-// @f4 0x141112690
-// CombatBehaviorTreeNodeObjectBase<CombatBehaviorSetBlackboardData>::GetClassType   combatbehaviortreenode.h:92
-namespace f4m_1411126a0 {
-extern int DAT_145ad9220;
-extern unsigned char DAT_145ad9218[];
-void BSFixedString_ctor(void*, const char*);
-void atexit_f(void (*)());
-void GetClassType_2_destroy_type_5();
-
-void* CombatBehaviorTreeNodeObjectBase_GetClassType_5()
-{
-    if ((DAT_145ad9220 & 1) == 0)
-    {
-        DAT_145ad9220 = DAT_145ad9220 | 1;
-        BSFixedString_ctor(DAT_145ad9218, "CombatBehaviorTreeNodeObject");
-        atexit_f(GetClassType_2_destroy_type_5);
-    }
-    return DAT_145ad9218;
-}
-}   // namespace f4m_1411126a0
 
 // @f4 0x1411126f0
 // CombatPathRequestGeneric<CombatPathingGoalPolicyFindAttackLocation,CombatPathingSearchPolicyStandard>::GetClassType   combatpath.h:488
@@ -13535,43 +13407,6 @@ BSFixedString* CombatBehaviorTreeNodeObjectBase_GetType_4()
     return &DAT_145ad91d8;
 }
 }   // namespace f4m_141114000
-
-// @f4 0x141114050
-// CombatBehaviorTreeNodeObjectBase<CombatBehaviorSetBlackboardData>::GetType   combatbehaviortreenode.h:91
-namespace f4m_141114060 {
-// Interned engine string (BSFixedString: one pointer into the string pool).
-struct FixedString
-{
-    const char* data;
-};
-
-extern uint32_t DAT_145ad9220;
-extern FixedString DAT_145ad9218;
-
-void BSFixedString_ctor(FixedString* string, const char* text);
-int atexit_f(void (*function)());
-void GetClassType_2_destroy_type_7();
-
-// Combat behavior tree node object (CombatBehaviorTreeNodeObjectBase<CombatBehaviorSetBlackboardData...>).
-struct CombatBehaviorNodeObject
-{
-    void* vtable;
-
-    const FixedString* CombatBehaviorTreeNodeObjectBase_GetType_5() const;
-};
-
-// The node type name, built on first use and released at exit.
-const FixedString* CombatBehaviorNodeObject::CombatBehaviorTreeNodeObjectBase_GetType_5() const
-{
-    if (!(DAT_145ad9220 & 1))
-    {
-        DAT_145ad9220 |= 1;
-        BSFixedString_ctor(&DAT_145ad9218, "CombatBehaviorTreeNodeObject");
-        atexit_f(GetClassType_2_destroy_type_7);
-    }
-    return &DAT_145ad9218;
-}
-}   // namespace f4m_141114060
 
 // @f4 0x1411140b0
 // CombatPathingRequestGeneric<CombatPathingGoalPolicyFindAttackLocation,CombatPathingSearchPolicyStandard>::GetType   combatpathingrequestgeneric.h:71
@@ -15133,15 +14968,6 @@ void CombatBehaviorFindLateralAttackLocation_ReportLocation(void* self, Behavior
 }
 }   // namespace f4m_141115b00
 
-// @f4 0x141115b40
-// CombatBehaviorTreeNodeObjectBase<CombatBehaviorSetBlackboardData>::SaveGame   combatbehaviortreenode.inl:59
-namespace f4m_141115b50 {
-// Does nothing (an empty override or callback).
-void CombatBehaviorTreeNodeObjectBase_SaveGame_2()
-{
-}
-}   // namespace f4m_141115b50
-
 // @f4 0x141115b50
 // CombatPathRequest<CombatPathingRequestGeneric<CombatPathingGoalPolicyFindAttackLocation,CombatPathingSearchPolicyStandard> >::SaveGame   combatpath.inl:175
 namespace f4m_141115b60 {
@@ -16697,28 +16523,6 @@ void BehaviorTreeNode141116ee0::CombatBehaviorTreeNodeObjectBase_Update_4(Behavi
 }
 }   // namespace f4m_141116ee0
 
-// @f4 0x141116ee0
-// CombatBehaviorTreeNodeObjectBase<CombatBehaviorSetBlackboardData>::Update   combatbehaviortreenode.inl:38
-namespace f4m_141116ef0 {
-struct CombatBehaviorThread;
-
-class CombatBehaviorTreeNodeObjectBase;
-
-// src: reasoned name. The behavior thread this OS thread is running, a thread
-// local whose slot sits at 0x8f0.
-extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
-
-// Moves a behavior thread to the current node's parent node.
-void CombatBehaviorThread_Ascend(CombatBehaviorThread* thread);
-
-// Slot 5 of the node's vtable: the node is done, so the running behavior thread
-// goes back to its parent node.
-void CombatBehaviorTreeNodeObjectBase_Update_5(CombatBehaviorTreeNodeObjectBase* node)
-{
-    CombatBehaviorThread_Ascend(CombatBehaviorController_pCurrentThread);
-}
-}   // namespace f4m_141116ef0
-
 // @f4 0x141116f10
 // CombatBehaviorTreeCreateContextNode<CombatBehaviorContextFindAttackLocation>::UpdateContext   combatbehaviortreenode.inl:271
 namespace f4m_141116f20 {
@@ -16957,24 +16761,6 @@ bool CombatBehaviorTreeNodeObjectBase_Validate_4(CombatBehaviorTreeNodeObjectBas
     return CombatBehaviorAction_Validate(thread);
 }
 }   // namespace f4m_141117050
-
-// @f4 0x141117050
-// CombatBehaviorTreeNodeObjectBase<CombatBehaviorSetBlackboardData>::Validate   combatbehaviortreenode.h:89
-namespace f4m_141117060 {
-class CombatBehaviorSetBlackboardData;
-
-template <class T> class CombatBehaviorTreeNodeObjectBase;
-
-struct CombatBehaviorThread;
-
-bool CombatBehaviorAction_Validate(CombatBehaviorThread* thread);  // whether the thread's state (+0x20) is 0
-
-// src: RTTI (slot 8 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorSetBlackboardData>'s vtable); the function's name is not known. It answers whether the thread's state (+0x20) is 0.
-bool CombatBehaviorTreeNodeObjectBase_Validate_5(CombatBehaviorTreeNodeObjectBase<CombatBehaviorSetBlackboardData>* node, CombatBehaviorThread* thread)
-{
-    return CombatBehaviorAction_Validate(thread);
-}
-}   // namespace f4m_141117060
 
 // @f4 0x142abd2d0
 // `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615

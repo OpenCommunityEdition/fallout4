@@ -4,4 +4,3 @@ class __declspec(dllexport) BGSMaterialType;
 
 #include "shared/tesforms/gameplay/bgsmaterialtype.h"
 
-

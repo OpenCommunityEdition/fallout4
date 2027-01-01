@@ -4,4 +4,3 @@ class __declspec(dllexport) hkbEventsFromRangeModifierInternalState;
 
 #include "havok/behavior/behavior/modifier/eventsfromrange/hkbeventsfromrangemodifierinternalstate.h"
 
-

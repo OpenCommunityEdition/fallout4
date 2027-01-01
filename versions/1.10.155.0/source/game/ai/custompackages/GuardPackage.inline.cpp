@@ -4,4 +4,3 @@ class __declspec(dllexport) GuardActorPackageData;
 
 #include "game/ai/custompackages/guardpackage.h"
 
-

@@ -4,4 +4,3 @@ class __declspec(dllexport) hkbBoneIndexArray;
 
 #include "havok/source/behavior/behavior/character/hkbboneindexarray.h"
 
-

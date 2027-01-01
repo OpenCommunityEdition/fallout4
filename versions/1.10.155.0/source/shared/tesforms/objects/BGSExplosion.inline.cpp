@@ -3,7 +3,6 @@
 class __declspec(dllexport) BGSExplosion;
 
 #include "bssystem/bsbasicstreamer.h"
-#include "shared/fileio/tesfile.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesformdef.h"
 #include "shared/tesforms/objects/bgsexplosion.h"
@@ -12,7 +11,6 @@ class __declspec(dllexport) BGSExplosion;
 
 template BSStreamer::BaseT<BSStreamer::ScrapAllocator> const & BSStreamer::BaseT<BSStreamer::ScrapAllocator>::operator>><SOUND_LEVEL>(SOUND_LEVEL &) const;
 template BSStreamer::BaseT<BSStreamer::ScrapAllocator> const & BSStreamer::BaseT<BSStreamer::ScrapAllocator>::operator>><STAGGER_MAGNITUDE>(STAGGER_MAGNITUDE &) const;
-template bool TESFile::GetChunkDataStructStream<BGSExplosionData>(BGSExplosionData &);
 template bool TESForm::InitItemT<TESBoundObject>(TESBoundObject *&, unsigned int &);
 template ConcreteFormFactory<BGSExplosion, 90>::ConcreteFormFactory(char const *);
 template ConcreteObjectFormFactory<BGSExplosion, 90, 34, 6>::ConcreteObjectFormFactory(char const *);

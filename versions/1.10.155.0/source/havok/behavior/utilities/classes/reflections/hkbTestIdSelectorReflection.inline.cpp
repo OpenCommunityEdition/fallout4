@@ -4,4 +4,3 @@ class __declspec(dllexport) hkbTestIdSelector;
 
 #include "havok/behavior/utilities/utils/hkbtestidselector.h"
 
-

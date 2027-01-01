@@ -4,4 +4,3 @@ class __declspec(dllexport) NiTexture;
 
 #include "gamebryo/corelibs/nimain/nitexture.h"
 
-

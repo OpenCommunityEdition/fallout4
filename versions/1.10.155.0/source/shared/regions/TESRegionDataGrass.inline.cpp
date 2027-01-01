@@ -6,4 +6,3 @@ class __declspec(dllexport) TESRegionData;
 #include "shared/regions/tesregiondata.h"
 #include "shared/regions/tesregiondatagrass.h"
 
-

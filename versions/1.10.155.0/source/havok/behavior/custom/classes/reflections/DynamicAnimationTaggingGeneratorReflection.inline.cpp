@@ -4,4 +4,3 @@ class __declspec(dllexport) DynamicAnimationTaggingGenerator;
 
 #include "havok/source/behavior/custom/generator/dynamicanimationtagginggenerator/dynamicanimationtagginggenerator.h"
 
-

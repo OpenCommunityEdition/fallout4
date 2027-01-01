@@ -4,4 +4,3 @@ class __declspec(dllexport) hkbnpRagdollRigidBodyController;
 
 #include "havok/behavior/physicsbridge/ragdollcontroller/rigidbody/hkbnpragdollrigidbodycontroller.h"
 
-

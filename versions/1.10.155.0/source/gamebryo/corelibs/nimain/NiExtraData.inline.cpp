@@ -25,3 +25,7 @@ template BSTArrayIterator<NiPointer<NiExtraData>> BSTArray<NiPointer<NiExtraData
 template BSTArrayConstIterator<NiPointer<NiExtraData>> BSTArray<NiPointer<NiExtraData>, BSTArrayHeapAllocator>::begin() const;
 template BSTArrayIterator<NiPointer<NiExtraData>> BSTArray<NiPointer<NiExtraData>, BSTArrayHeapAllocator>::end();
 template BSTArrayConstIterator<NiPointer<NiExtraData>> BSTArray<NiPointer<NiExtraData>, BSTArrayHeapAllocator>::end() const;
+
+#ifdef BETAVERSION
+template bool BSTArray<NiPointer<NiExtraData>, BSTArrayHeapAllocator>::AppendTo<NiPointer<NiExtraData>, BSTArrayHeapAllocator>(BSTArray<NiPointer<NiExtraData>, BSTArrayHeapAllocator> &) const;
+#endif

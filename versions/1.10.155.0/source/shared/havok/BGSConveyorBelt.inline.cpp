@@ -1,10 +1,10 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BGSConveyorBelt.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) BSFlattenedBoneRef;
 class __declspec(dllexport) hkSimdFloat32;
 class __declspec(dllexport) MemoryManager;
 class __declspec(dllexport) NiAVObject;
 class __declspec(dllexport) BSUtilities;
-class __declspec(dllexport) BSFlattenedBoneRef;
 class __declspec(dllexport) hkReferencedObject;
 
 #include "bscore/memorymanager.h"

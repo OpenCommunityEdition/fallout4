@@ -4,4 +4,3 @@ class __declspec(dllexport) hkxAnimatedQuaternion;
 
 #include "havok/source/common/scenedata/attributes/hkxanimatedquaternion.h"
 
-

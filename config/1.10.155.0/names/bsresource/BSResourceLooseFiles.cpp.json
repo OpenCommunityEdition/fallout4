@@ -248,8 +248,6 @@
 "?BSSystemFile_DoWriteAsync@AsyncFile@f4m_141b84c70@@QEAAIPEBXI_KPEAX@Z": "?DoWriteAsync@BSSystemFile@@AEBA?AW4ErrorCode@1@PEBX_K1AEAVBSSystemFileAsyncFunctor@@@Z",
 "?BSSystemFile_DoWriteAsync@f4m_141b86870@@YAIPEAIPEAX11PEAUInner_141b86870@1@@Z": "?DoWriteAsync@BSSystemFile@@AEBA?AW4ErrorCode@1@PEBX_K1AEAVBSSystemFileAsyncFunctor@@@Z",
 "?BSSystemFile_DoWriteAsync@f4m_141b87a90@@YAIPEAIPEAX111@Z": "?DoWriteAsync@BSSystemFile@@AEBA?AW4ErrorCode@1@PEBX_K1AEAVBSSystemFileAsyncFunctor@@@Z",
-"?BSSystemFile_SetEndOfFile@f4m_141b87910@@YAXPEAH@Z": "?SetEndOfFile@BSSystemFile@@QEBA?AW4ErrorCode@1@XZ",
-"?BSSystemFile_Truncate@f4m_141b87b70@@YAXPEAH@Z": "?Truncate@BSSystemFile@@QEBA?AW4ErrorCode@1@_K@Z",
 "?BSSystemFile_ctor@f4m_141b85b80@@YA_KPEAX@Z": "??0BSSystemFile@@QEAA@XZ",
 "?BSSystemFile_ctor@f4m_141b85f00@@YAPEAUResourceHandle@1@PEAU21@@Z": "??0BSSystemFile@@QEAA@XZ",
 "?BSSystemFile_dtor@f4m_141b85b80@@YAXPEAX@Z": "??1BSSystemFile@@QEAA@XZ",

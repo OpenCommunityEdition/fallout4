@@ -14,6 +14,9 @@ class __declspec(dllexport) hkbEventBase;
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/container/pointermap/hkpointermap.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
+#ifdef BETAVERSION
+#include "havok/source/common/base/container/queue/hkqueue.h"
+#endif
 
 template unsigned __int64 hkPointerMap<hkbNode const *, int, hkContainerHeapAllocator>::StoreCast<hkbNode const *>(hkbNode const *);
 template void hkArrayUtil::constructWithCopy<hkbSharedEventQueue::QueueEntry>(hkbSharedEventQueue::QueueEntry *, int, hkbSharedEventQueue::QueueEntry const &, hkTrait::TraitBool<0>);
@@ -24,3 +27,10 @@ template unsigned int hkFlags<hkbNodeInfo::Flags, signed char>::anyIsSet(signed 
 template int hkArrayBase<hkbSharedEventQueue::QueueEntry>::getCapacity() const;
 template hkBool hkPointerMap<hkbNode const *, int, hkContainerHeapAllocator>::hasKey(hkbNode const *) const;
 template void hkArray<hkbSharedEventQueue::QueueEntry, hkContainerHeapAllocator>::pushBack(hkbSharedEventQueue::QueueEntry const &);
+
+#ifdef BETAVERSION
+template hkbEvent * hkAllocateChunk<hkbEvent>(int, int);
+template void hkQueue<hkbEvent>::enqueue(hkbEvent const &);
+template void hkQueue<hkbEvent>::increaseCapacity();
+template void hkQueue<hkbEvent>::setCapacity(int);
+#endif

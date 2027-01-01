@@ -6295,51 +6295,6 @@ uint32_t IntArray::BSTArray_Add_4(int value)
 }
 }   // namespace f4m_1406091e0
 
-// @f4 0x140609230
-// AddUnique<BGSTextureSet *,BSTArrayHeapAllocator>   bstarrayalg.h:351
-namespace f4m_140609240 {
-// Adds a pointer to an array unless it is already there; returns the pointer's index (or -1 when it could not be
-// added).
-
-struct PointerArray
-{
-	uint32_t AddUnique_f(void* const& a_item);
-
-	uint32_t PushBack(void* const& a_item)
-	{
-		BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-		uint32_t index = base.AddUninitialized(functor, allocator.capacity, sizeof(void*));
-		if (index != 0xFFFFFFFF) {
-			void** slot = &static_cast<void**>(allocator.data)[index];
-			if (slot)
-				*slot = a_item;
-		}
-		return index;
-	}
-
-	uint32_t IndexOf(void* const& a_item) const
-	{
-		uint32_t found = 0xFFFFFFFF;
-		for (uint32_t i = 0; i < base.size && found == 0xFFFFFFFF; ++i) {
-			if (static_cast<void**>(allocator.data)[i] == a_item)
-				found = i;
-		}
-		return found;
-	}
-
-	BSTArrayHeapAllocator allocator;  // 00
-	BSTArrayBase base;                // 10
-};
-
-uint32_t PointerArray::AddUnique_f(void* const& a_item)
-{
-	uint32_t index = IndexOf(a_item);
-	if (index == 0xFFFFFFFF)
-		index = PushBack(a_item);
-	return index;
-}
-}   // namespace f4m_140609240
-
 // @f4 0x1406093e0
 // BSCRC32::CRC<TESRace const *>   bscrc32.h:107
 namespace f4m_1406093f0 {
@@ -6551,46 +6506,6 @@ void BSTArray_ConstructItems_2(SlotArrayOwner_1406098e0* owner, uint32_t index, 
     }
 }
 }   // namespace f4m_1406098e0
-
-// @f4 0x140609bb0
-// Find<BGSTextureSet *,ArrayEqualFunctor<BGSTextureSet *,BGSTextureSet *>,BSTArrayHeapAllocator,BGSTextureSet *>   bstarrayalg.h:197
-namespace f4m_140609bc0 {
-struct BSTPointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-int32_t Find_6(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
-    int32_t index = -1;
-    for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
-            index = i;
-        }
-    }
-    return index;
-}
-}   // namespace f4m_140609bc0
-
-// @f4 0x140609c00
-// Find<BGSTextureSet *,BSTArrayHeapAllocator,BGSTextureSet *>   bstarrayalg.h:220
-namespace f4m_140609c10 {
-struct PointerArray {
-    void** elements;
-    uint32_t capacity;
-    uint32_t field_c;
-    uint32_t size;
-};
-int32_t Find_7(PointerArray* array, void* const& item)
-{
-    int32_t index = -1;
-    for (uint32_t i = 0; i < array->size && index == -1; ++i) {
-        if (array->elements[i] == item) {
-            index = i;
-        }
-    }
-    return index;
-}
-}   // namespace f4m_140609c10
 
 // @f4 0x140609c90
 // Find<EquipSlotData,ArrayEqualFunctor<EquipSlotData,BGSEquipSlot *>,BSTArrayHeapAllocator,BGSEquipSlot *>   bstarrayalg.h:197
@@ -8303,21 +8218,6 @@ void BSTScatterTableBase_SetAtImpl_4(ScatterTable* table, const uint64_t* key, u
 }
 }   // namespace f4m_14060b910
 
-// @f4 0x14060bb20
-// BSTArray<BGSTextureSet *,BSTArrayHeapAllocator>::BSTArray<BGSTextureSet *,BSTArrayHeapAllocator>   bstarray.inl:43
-namespace f4m_14060bb30 {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_ctor_4(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace f4m_14060bb30
-
 // @f4 0x14060bbf0
 // BSTArray<EquipSlotData,BSTArrayHeapAllocator>::BSTArray<EquipSlotData,BSTArrayHeapAllocator>   bstarray.inl:43
 namespace f4m_14060bc00 {
@@ -8943,32 +8843,6 @@ void _14060c910_Arr::Clear() {
     BSTArrayBase_dtor(&size);
 }
 }   // namespace f4m_14060c910
-
-// @f4 0x14060c9e0
-// BSTArray<BGSTextureSet *,BSTArrayHeapAllocator>::~BSTArray<BGSTextureSet *,BSTArrayHeapAllocator>   bstarray.inl:155
-namespace f4m_14060c9f0 {
-struct BGSTextureSet;  // BGSTextureSet
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BGSTextureSet*, BSTArrayHeapAllocator>
-struct BGSTextureSetPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_3();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BGSTextureSetPtrArray::BSTArray_dtor_3()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace f4m_14060c9f0
 
 // @f4 0x14060cb10
 // BSTArray<EquipSlotData,BSTArrayHeapAllocator>::~BSTArray<EquipSlotData,BSTArrayHeapAllocator>   bstarray.inl:155
@@ -9672,54 +9546,6 @@ void* TESRace_scalar_deleting_destructor(void* object, uint32_t flags)
 }
 }   // namespace f4m_14060e0e0
 
-// @f4 0x14060e2b0
-// BSTArray<BGSTextureSet *,BSTArrayHeapAllocator>::Add   bstarray.inl:602
-namespace f4m_14060e2c0 {
-// The element type: the array holds pointers to keywords.
-struct Keyword;
-
-// The array object: the heap block and its capacity, followed by the element count.
-struct KeywordPointerArray_14060e2c0
-{
-    BSTArrayHeapAllocator storage;  // 0x00
-    BSTArrayBase base;              // 0x10
-};
-
-// Appends one keyword pointer, growing the array first when it is full, and returns its index.
-uint32_t BSTArray_Add_9(KeywordPointerArray_14060e2c0* array, Keyword* const& keyword)
-{
-    const uint32_t capacity = array->storage.capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array->storage);
-    const uint32_t index = array->base.AddUninitialized(allocator, capacity, 8);
-    new (static_cast<Keyword**>(array->storage.data) + index) Keyword*(keyword);
-    return index;
-}
-}   // namespace f4m_14060e2c0
-
-// @f4 0x14060e310
-// BSTArray<BGSTextureSet *,BSTArrayHeapAllocator>::Add   bstarray.inl:584
-namespace f4m_14060e320 {
-// Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_Add_10(PointerArray* array, void* const& item) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (index != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[index];
-        if (slot) {
-            *slot = item;
-        }
-    }
-    return index;
-}
-}   // namespace f4m_14060e320
-
 // @f4 0x14060e430
 // BSTArray<TESRace::MOVEMENT_SPEED_OVERRIDE,BSTArrayHeapAllocator>::Add   bstarray.inl:584
 namespace f4m_14060e440 {
@@ -9781,25 +9607,6 @@ void Owner_14060e5b0::BGSCharacterMorph_FacialBoneRegion_AddAssociatedMorphSlide
 }
 }   // namespace f4m_14060e5b0
 
-// @f4 0x14060e680
-// BSTArray<BGSTextureSet *,BSTArrayHeapAllocator>::AddUninitialized   bstarray.inl:731
-namespace f4m_14060e690 {
-struct BGSTextureSet;  // BGSTextureSet
-
-// BSTArray<BGSTextureSet*, BSTArrayHeapAllocator>
-struct BGSTextureSetPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BGSTextureSetPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BGSTextureSet*));
-}
-}   // namespace f4m_14060e690
-
 // @f4 0x14060e740
 // BSTArray<EquipSlotData,BSTArrayHeapAllocator>::AddUninitialized   bstarray.inl:731
 namespace f4m_14060e750 {
@@ -9859,28 +9666,6 @@ void* BSTScatterTableHeapAllocator_Allocate_2(ArrayAllocator*, uint32_t count)
     return MemoryManager_Allocate(&DAT_1438cc980, count * elementSize, 0, false);
 }
 }   // namespace f4m_14060e860
-
-// @f4 0x14060e9a0
-// BSTArray<BGSTextureSet *,BSTArrayHeapAllocator>::Clear   bstarray.inl:1188
-namespace f4m_14060e9b0 {
-struct BGSTextureSet;  // BGSTextureSet
-
-// BSTArray<BGSTextureSet*, BSTArrayHeapAllocator>
-struct BGSTextureSetPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BGSTextureSetPtrArray::Clear(bool freeMemory)
-{
-    if (data) {
-        if (freeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace f4m_14060e9b0
 
 // @f4 0x14060eaa0
 // BSTArray<EquipSlotData,BSTArrayHeapAllocator>::Clear   bstarray.inl:1188
@@ -10437,23 +10222,6 @@ uint32_t BSTScatterTableDefaultHashPolicy_Hash(void* unused, const uint64_t* val
 }
 }   // namespace f4m_14060f870
 
-// @f4 0x14060fab0
-// BSTArray<BGSTextureSet *,BSTArrayHeapAllocator>::MoveItems   bstarray.inl:1478
-namespace f4m_14060fac0 {
-struct BGSTextureSet;  // BGSTextureSet
-
-// BSTArray<BGSTextureSet*, BSTArrayHeapAllocator>
-struct BGSTextureSetPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BGSTextureSetPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
-{
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BGSTextureSet*));
-}
-}   // namespace f4m_14060fac0
-
 // @f4 0x14060fb40
 // BSTArray<EquipSlotData,BSTArrayHeapAllocator>::MoveItems   bstarray.inl:1478
 namespace f4m_14060fb50 {
@@ -10497,19 +10265,6 @@ void BSTScatterTableKernel_NoOpFunctor_2()
 }
 }   // namespace f4m_14060fbc0
 
-// @f4 0x14060fbf0
-// AnimationClipDataSingleton::AnimationClipData::QAnimData   animationclipdatasingleton.h:88
-namespace f4m_14060fc00 {
-struct UnkObject {
-    uint64_t unk00;
-    void* unk08;
-};
-
-void* AnimationClipDataSingleton_AnimationClipData_QAnimData(UnkObject* self) {
-    return self->unk08;
-}
-}   // namespace f4m_14060fc00
-
 // @f4 0x14060fc10
 // FixedStrings::QAttackWinStart   globalfunc.h:633
 namespace f4m_14060fc20 {
@@ -10521,28 +10276,6 @@ void* FixedStrings_QAttackWinStart()
     return FixedStrings_strAttackWinStart;
 }
 }   // namespace f4m_14060fc20
-
-// @f4 0x14060fc60
-// BoundAnimationData::QDuration   animationclipdatasingleton.h:345
-namespace f4m_14060fc70 {
-// The object whose float value this accessor exposes; only the fields before
-// the returned one are named here.
-struct UnkFloatSource_14060fc70
-{
-    void* vtable;      // 00
-    uint64_t unk08;    // 08
-    uint64_t unk10;    // 10
-    uint64_t unk18;    // 18
-    uint64_t unk20;    // 20
-    uint64_t unk28;    // 28
-    float unk30;       // 30
-};
-
-float BoundAnimationData_QDuration(UnkFloatSource_14060fc70* self)
-{
-    return self->unk30;
-}
-}   // namespace f4m_14060fc70
 
 // @f4 0x14060fcc0
 // BSTScatterTableDefaultKVStorage<TESRace const *,IDLE_CHATTER_VALUE>::QKey   bstscattertable.h:1615
@@ -10657,28 +10390,6 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_2() {
     }
 }
 }   // namespace f4m_140610050
-
-// @f4 0x140610470
-// BSTArray<BGSTextureSet *,BSTArrayHeapAllocator>::Remove   bstarray.inl:1040
-namespace f4m_140610480 {
-void BSTArray_Remove_4(void* storage, uint32_t first, uint32_t count)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-
-    if (count == array->elements.size) {
-        if (array->allocator.data)
-            array->elements.size = 0;
-    } else {
-        array->elements.MoveItems(array->allocator.data, first, first + count,
-                                  array->elements.size - first - count, 8);
-        array->elements.size -= count;
-    }
-}
-}   // namespace f4m_140610480
 
 // @f4 0x140610590
 // BSTArray<EquipSlotData,BSTArrayHeapAllocator>::Remove   bstarray.inl:1040
@@ -10898,26 +10609,6 @@ void InsertHashedName(HashedNameTable* table, const char** name)
 }
 }   // namespace f4m_140610a00
 
-// @f4 0x140610a40
-// BSTArray<BGSTextureSet *,BSTArrayHeapAllocator>::SetAllocSize   bstarray.inl:451
-namespace f4m_140610a50 {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    void BSTArray_SetAllocSize(uint32_t count);
-};
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Resizes to the count, growing through the allocator.
-void Array::BSTArray_SetAllocSize(uint32_t count)
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, count, 8);
-}
-}   // namespace f4m_140610a50
-
 // @f4 0x140610ca0
 // BSTScatterTableKernel<BSTScatterTableTraits<TESRace const *,IDLE_CHATTER_VALUE,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<TESRace const *>,BSTScatterTableHeapAllocator<BSTScatter   bstscattertable.h:370
 namespace f4m_140610cb0 {
@@ -11027,17 +10718,6 @@ void TESRace_SetNeckFatAdjustmentScales(Race* self, int32_t sex, const NiPoint3&
     d->c = scales.z;
 }
 }   // namespace f4m_140611790
-
-// @f4 0x1429d7940
-// `dynamic initializer for 'TESRace::AllIdleChatterMinMaxMap''   tesrace.cpp:194
-namespace f4m_1429d7950 {
-extern uint8_t destroy_AllIdleChatterMinMaxMap;
-void* atexit_f(void*);
-
-void* init_AllIdleChatterMinMaxMap(void) {
-    return atexit_f(&destroy_AllIdleChatterMinMaxMap);
-}
-}   // namespace f4m_1429d7950
 
 // @f4 0x1429d7950
 // `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615
@@ -11359,16 +11039,6 @@ void destroy_HandleEntries()
     }
 }
 }   // namespace f4m_142b6f440
-
-// @f4 0x142b6f490
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::
-namespace f4m_142b6f4a0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_7()
-{
-}
-}   // namespace f4m_142b6f4a0
 
 // @f4 0x142b6f4a0
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::

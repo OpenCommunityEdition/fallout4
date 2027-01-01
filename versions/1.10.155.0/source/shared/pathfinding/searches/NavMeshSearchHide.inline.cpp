@@ -4,4 +4,3 @@ class __declspec(dllexport) PathingRequestHide;
 
 #include "shared/pathfinding/searches/pathingrequesthide.h"
 
-

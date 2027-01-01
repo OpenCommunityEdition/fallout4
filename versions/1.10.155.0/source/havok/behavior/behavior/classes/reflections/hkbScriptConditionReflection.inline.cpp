@@ -4,4 +4,3 @@ class __declspec(dllexport) hkbScriptCondition;
 
 #include "havok/behavior/behavior/condition/script/hkbscriptcondition.h"
 
-

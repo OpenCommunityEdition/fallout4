@@ -4,4 +4,3 @@ class __declspec(dllexport) hkbSequenceInternalState;
 
 #include "havok/behavior/behavior/sequence/hkbsequenceinternalstate.h"
 
-

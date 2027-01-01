@@ -6,4 +6,3 @@ class __declspec(dllexport) hkbEventProperty;
 
 #include "havok/source/behavior/behavior/event/hkbevent.h"
 
-

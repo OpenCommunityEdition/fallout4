@@ -5,4 +5,3 @@ class __declspec(dllexport) BGSLOSQuadExterior;
 
 #include "shared/los/bgslosquad.h"
 
-

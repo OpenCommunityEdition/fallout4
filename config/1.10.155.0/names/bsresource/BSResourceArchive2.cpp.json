@@ -304,7 +304,6 @@
 "?BSBTreeFile_PageBasics_MoveRight@f4m_141b7bf60@@YAXPEAUArchiveTreePage@1@III@Z": "?MoveRight@?$PageBasics@UID@BSResource@@$0BAAA@@BSBTreeFile@@SAXPEAUInteriorNode@12@III@Z",
 "?BSBTreeFile_PageBasics_MoveToNode@f4m_141b7bf60@@YAXPEAUArchiveTreePage@1@IPEBU21@II@Z": "?MoveToNode@?$PageBasics@UID@BSResource@@$0BAAA@@BSBTreeFile@@SAXPEIAUInteriorNode@12@I0II@Z",
 "?BSBTreeFile_PageBasics_QPosForKey@f4m_141b77a90@@YAIPEAUResourceNode@1@AEBUResourceId@1@@Z": "?QPosForKey@?$PageBasics@UID@BSResource@@$0BAAA@@BSBTreeFile@@SAIPEBUInteriorNode@12@AEBUID@BSResource@@@Z",
-"?BSBTreeFile_PageBasics_ShiftRight@f4m_141b7ba90@@YAXPEAUInteriorNode_141b7ba90@1@II@Z": "?ShiftRight@?$PageBasics@UID@BSResource@@$0BAAA@@BSBTreeFile@@SAXPEAUInteriorNode@12@II@Z",
 "?BSBTreeFile_PageBasics_ShiftRight@f4m_141b7bf60@@YAXPEAUArchiveTreePage@1@II@Z": "?ShiftRight@?$PageBasics@UID@BSResource@@$0BAAA@@BSBTreeFile@@SAXPEAUInteriorNode@12@II@Z",
 "?BSBTreeFile_PageBasics_TryOverflowRight@f4m_141b7bf60@@YA_NPEIAUArchiveTreePage@1@PEAU21@AEBUTreeKey@1@1I1I@Z": "?TryOverflowRight@?$PageBasics@UID@BSResource@@$0BAAA@@BSBTreeFile@@SA_NPEIAUInteriorNode@12@0AEBUID@BSResource@@_KI0I@Z",
 "?BSContainer_ArrayElementDeleter_op_call@f4m_141b75f40@@YAIPEAXPEAUArg1@1@@Z": "??R?$ArrayElementDeleter@VCursor@SDirectory2@BSResource@@@BSContainer@@QEAA?AW4ForEachResult@1@PEAVCursor@SDirectory2@BSResource@@@Z",

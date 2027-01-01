@@ -45,3 +45,7 @@ template void * BSTObjectArena<PipboyObject *, BSTObjectArenaScrapAlloc, 32>::Re
 template void PipboyPrimitiveValue<BSFixedString>::SerialiseString(BSBinarySerializer &) const;
 template void PipboyPrimitiveValue<BSFixedString>::SerialiseString(Json::Value &) const;
 template void PipboyPrimitiveValue<BSFixedString>::SerializeChanges(BSBinarySerializer &, bool);
+
+#ifdef BETAVERSION
+template void BSTObjectArena<PipboyObject *, BSTObjectArenaScrapAlloc, 32>::ClearFront(bool);
+#endif

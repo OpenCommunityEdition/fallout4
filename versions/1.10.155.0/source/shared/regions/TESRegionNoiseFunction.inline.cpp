@@ -4,4 +4,3 @@ class __declspec(dllexport) TESRegionPoint;
 
 #include "shared/regions/tesregionpoint.h"
 
-

@@ -4,4 +4,3 @@ class __declspec(dllexport) NiPSysSpawnModifier;
 
 #include "gamebryo/corelibs/niparticle/nipsysspawnmodifier.h"
 
-

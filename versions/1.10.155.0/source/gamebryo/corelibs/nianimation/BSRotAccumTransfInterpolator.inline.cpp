@@ -4,4 +4,3 @@ class __declspec(dllexport) BSRotAccumTransfInterpolator;
 
 #include "gamebryo/corelibs/nianimation/bsrotaccumtransfinterpolator.h"
 
-

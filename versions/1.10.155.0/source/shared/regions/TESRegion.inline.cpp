@@ -2,10 +2,8 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) TESRegionDataWeather;
 class __declspec(dllexport) TESRegion;
-class __declspec(dllexport) TESDataHandler;
 
 #include "bscore/bssimplelist.h"
-#include "shared/fileio/tesdatahandler.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesformdef.h"
 #include "shared/regions/tesregion.h"

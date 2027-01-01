@@ -4,4 +4,3 @@ class __declspec(dllexport) hkDefaultError;
 
 #include "havok/common/base/system/error/hkdefaulterror.h"
 
-

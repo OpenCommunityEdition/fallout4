@@ -4,4 +4,3 @@ class __declspec(dllexport) hkbManualSelectorTransitionEffectInternalState;
 
 #include "havok/behavior/behavior/transitioneffect/manualselector/hkbmanualselectortransitioneffectinternalstate.h"
 
-

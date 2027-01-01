@@ -4,4 +4,3 @@ class __declspec(dllexport) NiMeshPSysData;
 
 #include "gamebryo/corelibs/niparticle/nimeshpsysdata.h"
 
-

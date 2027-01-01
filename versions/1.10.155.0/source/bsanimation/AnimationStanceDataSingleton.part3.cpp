@@ -534,33 +534,6 @@ void* AnimationStanceDataSingletonDBData_scalar_deleting_destructor(Object* apAr
 }
 }   // namespace f4m_1416ac9d0
 
-// @f4 0x1416acbf0
-// BSTCreateFactoryManager<BSFixedString,IAnimationStanceData,4>::Create   bstcreatefactory.h:79
-namespace f4m_1416acc00 {
-class BSFixedString;
-class FactoryManager_1416acc00;
-
-class FactoryCreator_1416acc00
-{
-public:
-    virtual ~FactoryCreator_1416acc00();
-    virtual void* Create();
-};
-
-FactoryManager_1416acc00* BSTSingletonImplicit_QInstance_2();
-FactoryCreator_1416acc00* BSTFactoryManager_GetFactory(FactoryManager_1416acc00* manager, const BSFixedString& name);
-
-// src: reasoned name (singleton creator table lookup by name, then the creator's Create slot)
-void* CreateByName_1416acc00(const BSFixedString& name)
-{
-    void* result = 0;
-    FactoryCreator_1416acc00* creator = BSTFactoryManager_GetFactory(BSTSingletonImplicit_QInstance_2(), name);
-    if (creator)
-        result = creator->Create();
-    return result;
-}
-}   // namespace f4m_1416acc00
-
 // @f4 0x1416acd20
 // BSTSingletonSDMOpStaticBuffer<AnimationStanceDataHelperSingleton>::Destroy   bstsingleton.h:225
 namespace f4m_1416acd30 {

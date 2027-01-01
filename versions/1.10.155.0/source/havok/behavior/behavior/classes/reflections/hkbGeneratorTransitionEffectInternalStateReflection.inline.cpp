@@ -4,4 +4,3 @@ class __declspec(dllexport) hkbGeneratorTransitionEffectInternalState;
 
 #include "havok/behavior/behavior/transitioneffect/generator/hkbgeneratortransitioneffectinternalstate.h"
 
-

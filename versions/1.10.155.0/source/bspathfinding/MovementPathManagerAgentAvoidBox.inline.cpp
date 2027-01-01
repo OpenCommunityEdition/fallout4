@@ -32,6 +32,7 @@ template AutoRegisterMovementAgentCreator<MovementPathManagerAgentAvoidBox>::~Au
 template BSTDerivedCreator<MovementPathManagerAgentAvoidBox, MovementAgent>::~BSTDerivedCreator<MovementPathManagerAgentAvoidBox, MovementAgent>();
 template BSTSmartPointer<MovementMessageActivateDoor, BSTSmartPointerIntrusiveRefCount>::~BSTSmartPointer<MovementMessageActivateDoor, BSTSmartPointerIntrusiveRefCount>();
 template BSTSmartPointer<BSPathingLockData, BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<BSPathingLockData, BSTSmartPointerIntrusiveRefCount>::operator=(BSPathingLockData *);
+template BSPathingLockData * BSTCreateFactoryManager<unsigned int, BSPathingLockData, 64>::Create(unsigned int const &);
 template MovementAgent * BSTDerivedCreator<MovementPathManagerAgentAvoidBox, MovementAgent>::Create() const;
 template void BSTDerivedCreator<MovementPathManagerAgentAvoidBox, MovementAgent>::Destroy(MovementAgent const *) const;
 template bool BSTHashMapBase<BSTHashMapTraits<unsigned int, IBSTCreator<BSPathingLockData> const *, BSTStaticHashMapBase<unsigned int, IBSTCreator<BSPathingLockData> const *, 64, BSTScatterTableDefaultHashPolicy>::ScatterTableType<unsigned int, IBSTCreator<BSPathingLockData> const *>>>::GetAt(unsigned int const &, IBSTCreator<BSPathingLockData> const *&) const;
@@ -40,5 +41,6 @@ template bool BSTScatterTableBase<BSTScatterTableTraits<unsigned int, IBSTCreato
 template IBSTCreator<BSPathingLockData> const * BSTFactoryManager<unsigned int, IBSTCreator<BSPathingLockData>, 64, BSTSingletonImplicit>::GetFactory(unsigned int const &);
 template BSTScatterTableEntry<unsigned int, IBSTCreator<BSPathingLockData> const *, BSTScatterTableDefaultKVStorage> const * BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, IBSTCreator<BSPathingLockData> const *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTStaticHashMapBase<unsigned int, IBSTCreator<BSPathingLockData> const *, 64, BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<unsigned int, IBSTCreator<BSPathingLockData> const *, BSTScatterTableDefaultKVStorage>>, 64>>::HashToEntry(BSTScatterTableEntry<unsigned int, IBSTCreator<BSPathingLockData> const *, BSTScatterTableDefaultKVStorage> const *, unsigned int) const;
 template bool BSTSingletonSDMBase<BSTSDMTraits<MovementAvoidBoxManager, BSTSingletonSDMOpStaticBuffer<MovementAvoidBoxManager>>>::QInitialized();
+template bool BSTPathingFactoryManager<BSPathingLockData, BSTSmartPointerIntrusiveRefCount, 64>::Read(BSPathingStreamRead &, BSTSmartPointer<BSPathingLockData, BSTSmartPointerIntrusiveRefCount> &);
 template void BSTSmartPointerIntrusiveRefCount<MovementMessageActivateDoor>::Release(MovementMessageActivateDoor *);
 template bool BSTPathingFactoryManager<BSPathingLockData, BSTSmartPointerIntrusiveRefCount, 64>::Write(BSPathingStreamWrite &, BSTSmartPointer<BSPathingLockData, BSTSmartPointerIntrusiveRefCount> const &);

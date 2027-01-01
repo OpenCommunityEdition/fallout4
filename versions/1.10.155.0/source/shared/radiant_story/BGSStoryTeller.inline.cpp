@@ -1,7 +1,6 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BGSStoryTeller.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) PeriodicUpdateTimer;
-class __declspec(dllexport) TESRace;
 class __declspec(dllexport) BGSRegisteredStoryEvent;
 
 #include "bscore/bsprecisiontimer.h"
@@ -13,7 +12,6 @@ class __declspec(dllexport) BGSRegisteredStoryEvent;
 #include "shared/events/bgsstoryevent.h"
 #include "shared/events/bgsstoryeventmanager.h"
 #include "shared/radiant_story/bgsstoryteller.h"
-#include "shared/tesforms/character/tesrace.h"
 #include "shared/tesforms/character/testopicinfo.h"
 
 template bool operator==<unsigned int, unsigned int>(BSTTuple<unsigned int, unsigned int> const &, BSTTuple<unsigned int, unsigned int> const &);

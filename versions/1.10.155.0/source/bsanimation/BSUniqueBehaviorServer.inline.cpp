@@ -1,5 +1,10 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BSUniqueBehaviorServer.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+#ifdef BETAVERSION
+class __declspec(dllexport) hkbBehaviorGraphStringData;
+class __declspec(dllexport) hkbBehaviorGraphData;
+#endif
+
 #include "bsanimation/bsloadedbehavior.h"
 #include "bsanimation/bsuniquebehaviorserver.local.h"
 #include "bscore/bscoretypes.h"
@@ -14,6 +19,21 @@
 #include "bssystem/ideferreddeleter.h"
 #include "havok/source/behavior/behavior/behaviorgraph/hkbbehaviorgraph.h"
 #include "havok/source/common/base/types/hkrefptr.h"
+#ifdef BETAVERSION
+#include "bscore/bsthashmap.h"
+#include "havok/common/base/container/array/hkarrayutil.h"
+#include "havok/common/base/container/hkcontainerallocators.h"
+#include "havok/common/base/container/string/hkstringptr.h"
+#include "havok/common/base/memory/allocator/hkmemoryallocator.h"
+#include "havok/common/base/types/hkbasetypes.h"
+#include "havok/common/base/types/hktrait.h"
+#include "havok/source/behavior/behavior/behaviorgraph/hkbbehaviorgraphdata.h"
+#include "havok/source/behavior/behavior/behaviorgraph/hkbbehaviorgraphstringdata.h"
+#include "havok/source/behavior/behavior/event/hkbeventinfo.h"
+#include "havok/source/behavior/behavior/variables/hkbvariableinfo.h"
+#include "havok/source/behavior/behavior/variables/hkbvariablevalue.h"
+#include "havok/source/common/base/container/array/hkarray.h"
+#endif
 
 template unsigned int BSTArray<LoadedBehavior, BSTSmallArrayHeapAllocator<8>>::Add<hkRefPtr<hkbBehaviorGraph>>(hkRefPtr<hkbBehaviorGraph>);
 template unsigned int BSCRC32::CRC<hkbBehaviorGraph *>(hkbBehaviorGraph *const &, unsigned int);
@@ -166,3 +186,45 @@ template void BSTScatterTableEntry<hkbBehaviorGraph *, UniqueBehaviorServerHelpe
 template void BSTLocklessQueue::PtrMultiProdCons<BSTSmartPointer<hkbBehaviorGraph, BSTSmartPointerHavokRefCount>, 128, 0>::Sync(BSIntToType<0>);
 template BSTArrayConstIterator<LoadedBehavior> BSTArray<LoadedBehavior, BSTSmallArrayHeapAllocator<8>>::begin() const;
 template BSTArrayConstIterator<LoadedBehavior> BSTArray<LoadedBehavior, BSTSmallArrayHeapAllocator<8>>::end() const;
+
+#ifdef BETAVERSION
+template hkbVariableBounds * hkMemoryAllocator::_bufAlloc<hkbVariableBounds>(int &);
+template void hkMemoryAllocator::_bufFree<hkbVariableBounds>(void *, int);
+template void hkArrayUtil::constructWithArray<hkStringPtr>(hkStringPtr *, int, hkStringPtr const *, hkTrait::TraitBool<0>);
+template void hkArrayUtil::constructWithArray<hkbEventInfo>(hkbEventInfo *, int, hkbEventInfo const *, hkTrait::TraitBool<0>);
+template void hkArrayUtil::constructWithArray<hkbVariableInfo>(hkbVariableInfo *, int, hkbVariableInfo const *, hkTrait::TraitBool<0>);
+template void hkArrayUtil::destruct<hkbEventInfo>(hkbEventInfo *, int, hkTrait::TraitBool<0>);
+template void hkArrayUtil::destruct<hkbVariableInfo>(hkbVariableInfo *, int, hkTrait::TraitBool<0>);
+template hkRefPtr<hkbBehaviorGraphData>::hkRefPtr<hkbBehaviorGraphData>();
+template hkRefPtr<hkbBehaviorGraphStringData>::hkRefPtr<hkbBehaviorGraphStringData>();
+template BSTHashMap<hkbBehaviorGraph *, hkbBehaviorGraph *, BSTDefaultScatterTable>::~BSTHashMap<hkbBehaviorGraph *, hkbBehaviorGraph *, BSTDefaultScatterTable>();
+template BSTHashMap<hkbBehaviorGraph *, UniqueBehaviorServerHelper::BehaviorGraphData, BSTDefaultScatterTable>::~BSTHashMap<hkbBehaviorGraph *, UniqueBehaviorServerHelper::BehaviorGraphData, BSTDefaultScatterTable>();
+template BSTHashMapBase<BSTHashMapTraits<hkbBehaviorGraph *, hkbBehaviorGraph *, BSTDefaultScatterTable<hkbBehaviorGraph *, hkbBehaviorGraph *>>>::~BSTHashMapBase<BSTHashMapTraits<hkbBehaviorGraph *, hkbBehaviorGraph *, BSTDefaultScatterTable<hkbBehaviorGraph *, hkbBehaviorGraph *>>>();
+template BSTHashMapBase<BSTHashMapTraits<hkbBehaviorGraph *, UniqueBehaviorServerHelper::BehaviorGraphData, BSTDefaultScatterTable<hkbBehaviorGraph *, UniqueBehaviorServerHelper::BehaviorGraphData>>>::~BSTHashMapBase<BSTHashMapTraits<hkbBehaviorGraph *, UniqueBehaviorServerHelper::BehaviorGraphData, BSTDefaultScatterTable<hkbBehaviorGraph *, UniqueBehaviorServerHelper::BehaviorGraphData>>>();
+template hkRefPtr<hkbBehaviorGraphStringData>::~hkRefPtr<hkbBehaviorGraphStringData>();
+template hkArray<hkbVariableBounds, hkContainerHeapAllocator> & hkArray<hkbVariableBounds, hkContainerHeapAllocator>::operator=(hkArray<hkbVariableBounds, hkContainerHeapAllocator> const &);
+template hkArray<hkStringPtr, hkContainerHeapAllocator> & hkArray<hkStringPtr, hkContainerHeapAllocator>::operator=(hkArray<hkStringPtr, hkContainerHeapAllocator> const &);
+template hkArray<hkbEventInfo, hkContainerHeapAllocator> & hkArray<hkbEventInfo, hkContainerHeapAllocator>::operator=(hkArray<hkbEventInfo, hkContainerHeapAllocator> const &);
+template hkArray<hkbVariableInfo, hkContainerHeapAllocator> & hkArray<hkbVariableInfo, hkContainerHeapAllocator>::operator=(hkArray<hkbVariableInfo, hkContainerHeapAllocator> const &);
+template hkbBehaviorGraphStringData * hkRefPtr<hkbBehaviorGraphStringData>::operator->() const;
+template bool BSTScatterTableKernel<BSTScatterTableTraits<hkbBehaviorGraph *, UniqueBehaviorServerHelper::BehaviorGraphData, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<hkbBehaviorGraph *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<hkbBehaviorGraph *, UniqueBehaviorServerHelper::BehaviorGraphData, BSTScatterTableDefaultKVStorage>>, 8>>::QContainsKey(BSTScatterTableEntry<hkbBehaviorGraph *, UniqueBehaviorServerHelper::BehaviorGraphData, BSTScatterTableDefaultKVStorage> const *, unsigned int, hkbBehaviorGraph *const &) const;
+template bool BSTHashMapBase<BSTHashMapTraits<hkbBehaviorGraph *, hkbBehaviorGraph *, BSTDefaultScatterTable<hkbBehaviorGraph *, hkbBehaviorGraph *>>>::SetAt(hkbBehaviorGraph *const &, hkbBehaviorGraph *const &);
+template bool BSTHashMapBase<BSTHashMapTraits<hkbBehaviorGraph *, UniqueBehaviorServerHelper::BehaviorGraphData, BSTDefaultScatterTable<hkbBehaviorGraph *, UniqueBehaviorServerHelper::BehaviorGraphData>>>::SetAt(hkbBehaviorGraph *const &, UniqueBehaviorServerHelper::BehaviorGraphData const &);
+template hkResult hkArrayBase<hkbEventInfo>::_reserve(hkMemoryAllocator &, int);
+template hkResult hkArrayBase<hkbVariableInfo>::_reserve(hkMemoryAllocator &, int);
+template BSTArrayConstIterator<LoadedBehavior> BSTArray<LoadedBehavior, BSTSmallArrayHeapAllocator<16>>::begin() const;
+template void hkArrayBase<hkbVariableBounds>::copy(hkbVariableBounds *, hkbVariableBounds const *, int);
+template void hkArrayBase<hkStringPtr>::copy(hkStringPtr *, hkStringPtr const *, int);
+template void hkArrayBase<hkbEventInfo>::copy(hkbEventInfo *, hkbEventInfo const *, int);
+template void hkArrayBase<hkbVariableInfo>::copy(hkbVariableInfo *, hkbVariableInfo const *, int);
+template hkArrayBase<hkbVariableBounds> & hkArrayBase<hkbVariableBounds>::copyFromArray(hkMemoryAllocator &, hkArrayBase<hkbVariableBounds> const &, hkTrait::TraitBool<1>);
+template hkArrayBase<hkStringPtr> & hkArrayBase<hkStringPtr>::copyFromArray(hkMemoryAllocator &, hkArrayBase<hkStringPtr> const &, hkTrait::TraitBool<0>);
+template hkArrayBase<hkbEventInfo> & hkArrayBase<hkbEventInfo>::copyFromArray(hkMemoryAllocator &, hkArrayBase<hkbEventInfo> const &, hkTrait::TraitBool<0>);
+template hkArrayBase<hkbVariableInfo> & hkArrayBase<hkbVariableInfo>::copyFromArray(hkMemoryAllocator &, hkArrayBase<hkbVariableInfo> const &, hkTrait::TraitBool<0>);
+template int hkArrayBase<hkbVariableBounds>::getCapacity() const;
+template int hkArrayBase<hkbEventInfo>::getCapacity() const;
+template int hkArrayBase<hkbVariableInfo>::getCapacity() const;
+template int hkArrayBase<hkbEventInfo>::getSize() const;
+template void hkRefPtr<hkbBehaviorGraphData>::setAndDontIncrementRefCount(hkbBehaviorGraphData *);
+template void hkRefPtr<hkbBehaviorGraphStringData>::setAndDontIncrementRefCount(hkbBehaviorGraphStringData *);
+#endif

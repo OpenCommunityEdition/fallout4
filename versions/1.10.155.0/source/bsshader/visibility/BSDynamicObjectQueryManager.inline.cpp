@@ -49,3 +49,8 @@ template void * BSTObjectArena<BSDynamicObjectQueryManager::RemoveFencedLightsTa
 template bool BSTArray<BSPreCulledObjects::ObjectRecord, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 template bool BSTArray<BSDynamicObjectQueryManager::QueryData, BSScrapArrayAllocator>::SetAllocSize(unsigned int);
 template bool BSTArray<Umbra::Vector3, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
+
+#ifdef BETAVERSION
+template void BSTObjectArena<BSDynamicObjectQueryManager::AddFadeNodeToLightTask, BSTObjectArenaHeapAlloc, 512>::ClearFront(bool);
+template void BSTObjectArena<BSDynamicObjectQueryManager::RemoveFencedLightsTask, BSTObjectArenaHeapAlloc, 512>::ClearFront(bool);
+#endif

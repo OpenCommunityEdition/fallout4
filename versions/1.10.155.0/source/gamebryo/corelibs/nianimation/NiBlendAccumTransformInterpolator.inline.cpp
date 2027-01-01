@@ -4,4 +4,3 @@ class __declspec(dllexport) NiQuaternion;
 
 #include "gamebryo/corelibs/nimain/niquaternion.h"
 
-

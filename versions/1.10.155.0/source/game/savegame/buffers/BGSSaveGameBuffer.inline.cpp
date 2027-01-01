@@ -4,4 +4,3 @@ class __declspec(dllexport) BGSSaveGameBuffer;
 
 #include "game/savegame/buffers/bgssavegamebuffer.h"
 
-

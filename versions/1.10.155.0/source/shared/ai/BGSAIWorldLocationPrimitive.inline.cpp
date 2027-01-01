@@ -6,11 +6,9 @@
 #include "bsmain/bspointerhandle.h"
 #include "bsmain/bspointerhandlemanager.h"
 #include "bssystem/bsfixedstring.h"
-#include "bssystem/bstsmartpointer.h"
 #include "shared/ai/bgsaiworldlocation.h"
 #include "shared/ai/bgsaiworldlocationprimitive.h"
 #include "shared/ai/bgstypeditem.h"
-#include "shared/extradata/extradatalist.h"
 #include "shared/pathfinding/pathing/pathfind.h"
 
 template BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy>::BSAutoLock(BSReadWriteLock &);
@@ -19,7 +17,6 @@ template BSUntypedPointerHandle<21, 5>::BSUntypedPointerHandle<21, 5>();
 template BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy>::~BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy>();
 template BSAutoLockWriteLockPolicy<BSReadWriteLock>::~BSAutoLockWriteLockPolicy<BSReadWriteLock>();
 template bool BSUntypedPointerHandle<21, 5>::operator==(BSUntypedPointerHandle<21, 5> const &) const;
-template ExtraDataList * BSTSmartPointer<ExtraDataList, BSTSmartPointerIntrusiveRefCount>::GetPtr() const;
 template void BSPointerHandleManager<BSUntypedPointerHandle<21, 5>>::Entry::IncrementAge();
 template bool BSUntypedPointerHandle<21, 5>::IsBitwiseNull() const;
 template unsigned int BSPointerHandleManager<BSUntypedPointerHandle<21, 5>>::Entry::IsInUse() const;

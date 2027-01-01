@@ -219,3 +219,9 @@ template void BSTArray<BSPathSmootherPOVLink, BSScrapArrayAllocator>::Swap(unsig
 template void BSTArray<BSPathSmootherPOVNode, BSScrapArrayAllocator>::Swap(unsigned int, unsigned int);
 template BSTArrayIterator<BSPathSmootherPOV *> BSTArray<BSPathSmootherPOV *, BSScrapArrayAllocator>::begin();
 template BSTArrayIterator<BSPathSmootherPOV *> BSTArray<BSPathSmootherPOV *, BSScrapArrayAllocator>::end();
+
+#ifdef BETAVERSION
+template AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink> * AStarSearch<BSPathSmootherPOVNode, BSPathSmootherPOVLink, 12>::AddStartNode(unsigned __int64, BSPathSmootherPOVNode const &, float);
+template AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink> * AStarSearch<BSPathSmootherPOVNode, BSPathSmootherPOVLink, 12>::AddStartNode(unsigned __int64, BSPathSmootherPOVNode const &, float, float);
+template bool BSTBTreePolicy<unsigned __int64, AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink> *, AStarSearch<BSPathSmootherPOVNode, BSPathSmootherPOVLink, 12>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>::SetAtImpl(unsigned __int64 const &, AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink> *const &);
+#endif

@@ -4,4 +4,3 @@ class __declspec(dllexport) hkpVelocityConstraintMotor;
 
 #include "havok/source/physics/constraint/motor/velocity/hkpvelocityconstraintmotor.h"
 
-

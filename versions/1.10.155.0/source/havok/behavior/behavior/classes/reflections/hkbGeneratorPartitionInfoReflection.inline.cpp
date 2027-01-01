@@ -4,4 +4,3 @@ class __declspec(dllexport) hkbGeneratorPartitionInfo;
 
 #include "havok/source/behavior/behavior/generator/hkbgeneratorpartitioninfo.h"
 
-

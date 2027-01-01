@@ -6,4 +6,3 @@ class __declspec(dllexport) NiAnimationKey;
 #include "gamebryo/corelibs/nianimation/nianimationkey.h"
 #include "gamebryo/corelibs/nianimation/nieulerrotkey.h"
 
-

@@ -68,5 +68,15 @@
 "SettingT_InitCollection": "?InitCollection@?$SettingT@VGameSettingCollection@@@@KAXXZ",
 "SettingT_pCollection": "?pCollection@?$SettingT@VGameSettingCollection@@@@1PEAVGameSettingCollection@@EA",
 "Setting_dtor": "??1Setting@@UEAA@XZ"
+},
+"4": {
+"?TESFile_GetChunkData@f4m_1404bcc80@@YAXPEAX0H@Z": "?GetChunkData@TESFile@@QEAA_NPEAXI@Z",
+"?TESFile_GetChunkDataStruct@f4m_1404bcc80@@YAXPEAX0@Z": "??$GetChunkDataStruct@UReverbParams@BGSReverbParameters@@@TESFile@@QEAA_NAEAUReverbParams@BGSReverbParameters@@@Z",
+"DAT_142c4a918": "??_7?$SettingT@VGameSettingCollection@@@@6B@",
+"DAT_1436efdd8": "?uiReverbClassCount@?A0x8ad486ae@@3V?$SettingT@VGameSettingCollection@@@@A",
+"DAT_1436efde0": "?uiReverbClassCount@?A0x8ad486ae@@3V?$SettingT@VGameSettingCollection@@@@A+0x8",
+"SettingT_InitCollection": "?InitCollection@?$SettingT@VGameSettingCollection@@@@KAXXZ",
+"SettingT_pCollection": "?pCollection@?$SettingT@VGameSettingCollection@@@@1PEAVGameSettingCollection@@EA",
+"Setting_dtor": "??1Setting@@UEAA@XZ"
 }
 }

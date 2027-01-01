@@ -4,4 +4,3 @@ class __declspec(dllexport) hkbPoseMatchingGeneratorInternalState;
 
 #include "havok/source/behavior/behavior/generator/posematching/hkbposematchinggeneratorinternalstate.h"
 
-

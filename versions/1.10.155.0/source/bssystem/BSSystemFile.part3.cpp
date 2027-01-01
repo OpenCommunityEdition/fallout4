@@ -184,61 +184,6 @@ void* ScalarDeletingDestructor(BSSystemFileAsyncFunctor* object, unsigned int fl
 }
 }   // namespace f4m_141b472f0
 
-// @f4 0x141b47330
-// BSSystemFile::ReadAsync   bssystemfile.h:144
-namespace f4m_141b47340 {
-// Async file-read request object.  The high bit of status marks a usable handle,
-// the remaining bits carry the result of the most recent read.  src: reasoned name
-// from the ReadFileEx call in the callee at 0x141b47b80.
-struct AsyncFileRead {
-    uint32_t status;      // +0x00
-    uint32_t reserved;    // +0x04
-    void* handle;         // +0x08
-};
-
-// Overlapped I/O block used with ReadFileEx; the extra tail fields are request
-// bookkeeping written by the callee.  src: reasoned name from the ReadFileEx call.
-struct ReadOverlapped {
-    uintptr_t internal;        // +0x00
-    uintptr_t internalHigh;    // +0x08
-    uint32_t offset;           // +0x10
-    uint32_t offsetHigh;       // +0x14
-    void* hEvent;              // +0x18
-    uint32_t bytesTransferred; // +0x20
-    uint32_t offsetTail;       // +0x24
-    ReadOverlapped* self;      // +0x28
-};
-
-uint32_t BSSystemFile_DoReadAsync(AsyncFileRead* request, void* buffer, uint32_t bytes, uint64_t offset, ReadOverlapped* overlapped);
-
-uint32_t BSSystemFile_ReadAsync(AsyncFileRead* request, void* buffer, uint32_t bytes, uint64_t offset, ReadOverlapped* overlapped) {
-    uint32_t result = BSSystemFile_DoReadAsync(request, buffer, bytes, offset, overlapped);
-    request->status = (request->status & 0x80000000u) | result;
-    return result;
-}
-}   // namespace f4m_141b47340
-
-// @f4 0x141b47360
-// BSSystemFile::WriteAsync   bssystemfile.h:146
-namespace f4m_141b47370 {
-struct Object;
-
-struct Object
-{
-	unsigned int u0;
-};
-
-unsigned __int64 BSSystemFile_DoWriteAsync(Object*, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64);
-
-void BSSystemFile_WriteAsync(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4)
-{
-	unsigned __int64 r0 = BSSystemFile_DoWriteAsync(apThis, auiArg1, auiArg2, auiArg3, auiArg4);
-	unsigned __int64 v0 = r0;
-	apThis->u0 = apThis->u0 & 0x80000000;
-	apThis->u0 = apThis->u0 | (unsigned int)v0;
-}
-}   // namespace f4m_141b47370
-
 // @f4 0x142aee040
 // `anonymous namespace'::`dynamic initializer for 'ErrorCallbackLock''   bssystemfile.cpp:15
 namespace f4m_142aee050 {

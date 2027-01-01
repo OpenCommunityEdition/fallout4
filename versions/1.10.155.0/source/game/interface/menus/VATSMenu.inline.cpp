@@ -1,5 +1,20 @@
 // The inline functions and templates of headers that the original's compiler wrote out for VATSMenu.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) HUDActionPointData;
+namespace Scaleform { class __declspec(dllexport) RefCountImplCore; }
+class __declspec(dllexport) ShowingVATSCritAnim;
+class __declspec(dllexport) VATSCommandTargetEvent;
+class __declspec(dllexport) VATSForcedEnemyHealthPercentEvent;
+class __declspec(dllexport) PlayerControls;
+class __declspec(dllexport) ScreenSplatter;
+class __declspec(dllexport) BGSBodyPart;
+class __declspec(dllexport) ActorValue;
+namespace VATSCamera { class __declspec(dllexport) BaseCamera; }
+class __declspec(dllexport) VatsEffectTarget;
+class __declspec(dllexport) BGSProjectile;
+class __declspec(dllexport) BGSEquipIndex;
+class __declspec(dllexport) PlayerCamera;
+
 #include <memory>
 #include <xmemory0>
 #include "bscore/bsscraparray.h"
@@ -9,20 +24,30 @@
 #include "bscore/bstsmallarray.h"
 #include "bscore/bsttuple.h"
 #include "bscore/bstvalueevent.h"
+#include "bscore/bsweightedrandom.h"
 #include "bsmenu/bsmenuenums.h"
 #include "bsmenu/bsuimessagedata.h"
 #include "bsmenu/iuimessagedata.h"
 #include "bsmenu/uimessagequeue.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstsmartpointer.h"
+#include "game/ai/camera/playercamera.h"
+#include "game/ai/camera/vatscamera.h"
+#include "game/ai/movement/playercontrols.h"
 #include "game/interface/hud/hudevents.h"
 #include "game/interface/uimessagedata.h"
 #include "scaleform/gfx/gfx_player.h"
 #include "scaleform/kernel/sf_refcount.h"
+#include "shared/ai/actorvalue.h"
+#include "shared/misc/screensplatter.h"
 #include "shared/misc/vatseffectcontrol.h"
+#include "shared/tesforms/character/bgsbodypart.h"
+#include "shared/tesforms/character/bgsbodypartdefs.h"
+#include "shared/tesforms/character/bgsequipindex.h"
 #include "shared/tesforms/character/bgsperk.h"
 #include "shared/tesforms/gameplay/bgsdefaultobject.h"
 #include "shared/tesforms/gameplay/bgsmaterialtype.h"
+#include "shared/tesforms/objects/bgsprojectile.h"
 
 template void UIMessageQueue::AddMessage<HUDActionPointData>(BSFixedString const &, UI_MESSAGE_TYPE, std::unique_ptr<HUDActionPointData, std::default_delete<HUDActionPointData>> &);
 template BSUIScaleformData * BSBetaDyncast<BSUIScaleformData *, IUIMessageData *>(IUIMessageData *);
@@ -63,6 +88,7 @@ template BSTSmallArrayHeapAllocator<2944>::BSTSmallArrayHeapAllocator<2944>();
 template BSTSmartPointer<VatsEffectTarget, BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer<VatsEffectTarget, BSTSmartPointerIntrusiveRefCount>();
 template BSTTuple<float, bool>::BSTTuple<float, bool>();
 template BSTValueEventSource<ShowingVATSCritAnim>::BSTValueEventSource(bool const &);
+template BSWeightedRandom<BGSBodyPartDefs::LIMB_ENUM, 26>::BSWeightedRandom<BGSBodyPartDefs::LIMB_ENUM, 26>();
 template Scaleform::RefCountBase<Scaleform::GFx::FunctionHandler, 2>::RefCountBase<Scaleform::GFx::FunctionHandler, 2>();
 template Scaleform::RefCountBaseStatImpl<Scaleform::RefCountImpl, 2>::RefCountBaseStatImpl<Scaleform::RefCountImpl, 2>();
 template std::_Unique_ptr_base<HUDActionPointData, std::default_delete<HUDActionPointData>, 1>::_Unique_ptr_base(HUDActionPointData *);
@@ -86,6 +112,7 @@ template BSTArrayIterator<BSTTuple<float, bool>>::~BSTArrayIterator<BSTTuple<flo
 template BSTEventSink<BSTValueRequestEvent<ShowingVATSCritAnim>>::~BSTEventSink<BSTValueRequestEvent<ShowingVATSCritAnim>>();
 template BSTSmallArray<float, 16>::~BSTSmallArray<float, 16>();
 template BSTValueEventSource<ShowingVATSCritAnim>::~BSTValueEventSource<ShowingVATSCritAnim>();
+template BSWeightedRandom<BGSBodyPartDefs::LIMB_ENUM, 26>::~BSWeightedRandom<BGSBodyPartDefs::LIMB_ENUM, 26>();
 template Scaleform::RefCountBase<Scaleform::GFx::FunctionHandler, 2>::~RefCountBase<Scaleform::GFx::FunctionHandler, 2>();
 template Scaleform::RefCountBaseStatImpl<Scaleform::RefCountImpl, 2>::~RefCountBaseStatImpl<Scaleform::RefCountImpl, 2>();
 template std::unique_ptr<HUDActionPointData, std::default_delete<HUDActionPointData>>::~unique_ptr<HUDActionPointData, std::default_delete<HUDActionPointData>>();
@@ -112,6 +139,7 @@ template BSTArrayIterator<BSTTuple<float, bool>> & BSTArrayIterator<BSTTuple<flo
 template void std::default_delete<HUDActionPointData>::operator()(HUDActionPointData *) const;
 template unsigned int BSTArray<float, BSTSmallArrayHeapAllocator<64>>::Add(float const &);
 template unsigned int BSTArray<float, BSTSmallArrayHeapAllocator<64>>::AddUninitialized();
+template bool BSWeightedRandom<BGSBodyPartDefs::LIMB_ENUM, 26>::AddWeightedResult(BGSBodyPartDefs::LIMB_ENUM, unsigned int);
 template bool BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<26>>::Allocate(unsigned int, unsigned int) const;
 template bool BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<896>>::Allocate(unsigned int, unsigned int) const;
 template bool BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<168>>::Allocate(unsigned int, unsigned int) const;
@@ -173,3 +201,24 @@ template BSTArrayIterator<BSTTuple<float, bool>> BSTArray<BSTTuple<float, bool>,
 template std::default_delete<HUDActionPointData> & std::_Unique_ptr_base<HUDActionPointData, std::default_delete<HUDActionPointData>, 1>::get_deleter();
 template HUDActionPointData * std::pointer_traits<HUDActionPointData *>::pointer_to(HUDActionPointData &);
 template HUDActionPointData * std::unique_ptr<HUDActionPointData, std::default_delete<HUDActionPointData>>::release();
+
+#ifdef BETAVERSION
+template BSTArray<int, BSTSmallArrayHeapAllocator<64>>::BSTArray<int, BSTSmallArrayHeapAllocator<64>>();
+template BSTArray<BSTSmallArray<unsigned int, 2>, BSTSmallArrayHeapAllocator<384>>::BSTArray<BSTSmallArray<unsigned int, 2>, BSTSmallArrayHeapAllocator<384>>();
+template BSTArrayConstIterator<BSTSmallArray<unsigned int, 2>>::BSTArrayConstIterator(BSTSmallArray<unsigned int, 2> const *);
+template BSTArrayIterator<BSTSmallArray<unsigned int, 2>>::BSTArrayIterator(BSTSmallArray<unsigned int, 2> *);
+template BSTSmallArray<int, 16>::BSTSmallArray<int, 16>();
+template BSTSmallArray<BSTSmallArray<unsigned int, 2>, 16>::BSTSmallArray<BSTSmallArray<unsigned int, 2>, 16>();
+template BSTArrayConstIterator<BSTSmallArray<unsigned int, 2>>::~BSTArrayConstIterator<BSTSmallArray<unsigned int, 2>>();
+template BSTArrayIterator<BSTSmallArray<unsigned int, 2>>::~BSTArrayIterator<BSTSmallArray<unsigned int, 2>>();
+template bool BSTArrayConstIterator<BSTSmallArray<unsigned int, 2>>::operator!=(BSTArrayConstIterator<BSTSmallArray<unsigned int, 2>> const &) const;
+template BSTSmallArray<unsigned int, 2> & BSTArrayIterator<BSTSmallArray<unsigned int, 2>>::operator*() const;
+template BSTArrayIterator<BSTSmallArray<unsigned int, 2>> & BSTArrayIterator<BSTSmallArray<unsigned int, 2>>::operator++();
+template unsigned int BSTArray<int, BSTSmallArrayHeapAllocator<64>>::Add(int &&);
+template unsigned int BSTArray<int, BSTSmallArrayHeapAllocator<64>>::AddUninitialized();
+template void BSTArray<BSTSmallArray<unsigned int, 2>, BSTSmallArrayHeapAllocator<384>>::ConstructDefaultItems(unsigned int, unsigned int);
+template void BSTArray<int, BSTSmallArrayHeapAllocator<64>>::DestructItems(unsigned int, unsigned int);
+template BSTArrayIterator<BSTSmallArray<unsigned int, 2>> BSTArray<BSTSmallArray<unsigned int, 2>, BSTSmallArrayHeapAllocator<384>>::begin();
+template BSTArrayIterator<BSTSmallArray<unsigned int, 2>> BSTArray<BSTSmallArray<unsigned int, 2>, BSTSmallArrayHeapAllocator<384>>::end();
+template HUDActionPointData * std::unique_ptr<HUDActionPointData, std::default_delete<HUDActionPointData>>::get() const;
+#endif

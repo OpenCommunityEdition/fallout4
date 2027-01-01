@@ -4,4 +4,3 @@ class __declspec(dllexport) hkSimdFloat32;
 
 #include "havok/common/base/math/vector/hksimdfloat32.h"
 
-

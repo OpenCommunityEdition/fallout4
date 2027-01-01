@@ -24,9 +24,20 @@ class __declspec(dllexport) BSDynPosData;
 #include "gamebryo/corelibs/nimain/nibinaryextradata.h"
 #include "gamebryo/corelibs/nimain/nigeometry.h"
 #include "gamebryo/corelibs/nimain/niparticlesdata.h"
+#include "gamebryo/corelibs/nimain/nipoint2.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nitarray.h"
 #include "gamebryo/corelibs/nimain/nitcollection.h"
+#ifdef BETAVERSION
+#include "gamebryo/corelibs/nimain/nigeometrydata.h"
+#endif
+
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
 
 template unsigned int BSTArray<NiAVObject const *, BSTArrayHeapAllocator>::Add<NiAVObject *>(NiAVObject *);
 template void BSTArray<BSTriShape *, BSScrapArrayAllocator>::ConstructItems<BSTriShape *const &>(unsigned int, unsigned int, BSTriShape *const &);
@@ -89,5 +100,12 @@ template void * BSTObjectArena<BSTriShape *, BSTObjectArenaScrapAlloc, 32>::Rese
 template bool BSStringT<char, 10, FixedLengthMemoryManagementPol>::Set(char const *, unsigned __int64);
 template void BSStringT<char, 10, FixedLengthMemoryManagementPol>::SetLength(unsigned __int64);
 template void BSStringT<char, 10, FixedLengthMemoryManagementPol>::SetMaxLength(unsigned __int64);
+template struct Emit<void (NiPick::Record::*)(const NiPoint2 &), &NiPick::Record::SetTexture>;
+template struct Emit<void (NiPick::Record::*)(unsigned short), &NiPick::Record::SetTriangleIndex>;
 template BSTObjectArena<BSTriShape *, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<BSTriShape *, BSTObjectArenaScrapAlloc, 32>::begin() const;
 template BSTObjectArena<BSTriShape *, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<BSTriShape *, BSTObjectArenaScrapAlloc, 32>::end() const;
+
+#ifdef BETAVERSION
+template void BSTObjectArena<BSTriShape *, BSTObjectArenaScrapAlloc, 32>::ClearFront(bool);
+template NiGeometryData * NiPointer<NiGeometryData>::getPtr() const;
+#endif

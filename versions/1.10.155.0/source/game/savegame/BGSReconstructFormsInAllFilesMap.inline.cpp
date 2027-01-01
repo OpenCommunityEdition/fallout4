@@ -4,4 +4,3 @@ struct __declspec(dllexport) ConstructFormData;
 
 #include "shared/misc/bgsconstructformsinallfilesmap.h"
 
-

@@ -6,4 +6,3 @@ class __declspec(dllexport) NiTextKey;
 #include "gamebryo/corelibs/nianimation/nitextkey.h"
 #include "gamebryo/corelibs/nianimation/nitextkeyextradata.h"
 
-

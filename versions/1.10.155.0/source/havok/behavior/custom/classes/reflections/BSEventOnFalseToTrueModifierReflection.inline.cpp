@@ -4,4 +4,3 @@ class __declspec(dllexport) BSEventOnFalseToTrueModifier;
 
 #include "havok/behavior/custom/modifier/bseventonfalsetotrue/bseventonfalsetotruemodifier.h"
 
-

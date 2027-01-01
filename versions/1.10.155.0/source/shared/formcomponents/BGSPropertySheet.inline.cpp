@@ -4,4 +4,3 @@ class __declspec(dllexport) BGSPropertySheet;
 
 #include "shared/formcomponents/bgspropertysheet.h"
 
-

@@ -6,4 +6,3 @@ class __declspec(dllexport) hknpVehicleSteering;
 #include "havok/physics/physics/extensions/vehicle/steering/default/hknpvehicledefaultsteering.h"
 #include "havok/physics/physics/extensions/vehicle/steering/hknpvehiclesteering.h"
 
-

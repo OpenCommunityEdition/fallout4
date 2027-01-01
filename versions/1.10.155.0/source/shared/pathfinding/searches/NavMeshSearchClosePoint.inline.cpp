@@ -196,3 +196,9 @@ template void AStarSearch<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle, 3>:
 template void BSTBTreePolicy<unsigned __int64, AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle> *, AStarSearch<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle, 3>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>::ShiftRight(BSTBTreePolicy<unsigned __int64, AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle> *, AStarSearch<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle, 3>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>::Node *, unsigned int, unsigned int);
 template void BSTArray<BSFastNavmeshEdgeHandle, BSScrapArrayAllocator>::Swap(unsigned int, unsigned int);
 template void BSTArray<BSFastNavmeshTriLocation, BSScrapArrayAllocator>::Swap(unsigned int, unsigned int);
+
+#ifdef BETAVERSION
+template BSTBTree<unsigned __int64, AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle> *, AStarSearch<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle, 3>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0> * AStarSearch<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle, 3>::QAStarNodeMap();
+template unsigned int BSTSmallArrayHeapAllocator<256>::QAllocSize() const;
+template bool BSTBTreePolicy<unsigned __int64, AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle> *, AStarSearch<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle, 3>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>::SetAtImpl(unsigned __int64 const &, AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle> *const &);
+#endif

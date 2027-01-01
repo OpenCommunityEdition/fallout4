@@ -3,9 +3,6 @@
 class __declspec(dllexport) BGSEquipIndex;
 class __declspec(dllexport) BGSBodyPart;
 
-#include "bscore/bstarray.h"
 #include "shared/tesforms/character/bgsbodypart.h"
 #include "shared/tesforms/character/bgsequipindex.h"
-#include "shared/tesforms/character/tesrace.h"
 
-template EquipSlotData const & BSTArray<EquipSlotData, BSTArrayHeapAllocator>::operator[](unsigned int) const;

@@ -4,4 +4,3 @@ class __declspec(dllexport) BSLimbIKModifier;
 
 #include "havok/source/behavior/custom/modifier/bslimbik/bslimbikmodifier.h"
 
-

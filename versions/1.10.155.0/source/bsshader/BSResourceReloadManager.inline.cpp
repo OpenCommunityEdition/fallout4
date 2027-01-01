@@ -74,3 +74,13 @@ template BSTListIterator<BSFixedString> BSTList<BSFixedString, BSTListHeapAlloca
 template bool BSTList<NiAVObject *, BSTListHeapAllocator>::QEmpty() const;
 template void BSTList<NiAVObject *, BSTListHeapAllocator>::Remove(BSTListNode<NiAVObject *> *);
 template void BSTList<NiAVObject *, BSTListHeapAllocator>::RemoveFirst();
+
+#ifdef BETAVERSION
+template BSTListConstIterator<BSFixedString>::BSTListConstIterator(BSTListConstIterator<BSFixedString> const &);
+template BSTListIterator<BSFixedString>::BSTListIterator(BSTListIterator<BSFixedString> const &);
+template BSTListConstIterator<BSFixedString> const & BSTListConstIterator<BSFixedString>::operator=(BSTListConstIterator<BSFixedString> const &);
+template BSTListIterator<BSFixedString> const & BSTListIterator<BSFixedString>::operator=(BSTListIterator<BSFixedString> const &);
+template bool BSTList<BSResourceReloadManager::MaterialReloadData, BSTListHeapAllocator>::QEmpty() const;
+template void BSTList<BSFixedString, BSTListHeapAllocator>::Remove(BSTListNode<BSFixedString> *);
+template BSTListIterator<BSFixedString> BSTList<BSFixedString, BSTListHeapAllocator>::RemoveAt(BSTListIterator<BSFixedString>);
+#endif

@@ -4,4 +4,3 @@ class __declspec(dllexport) BSNiNode;
 
 #include "bsmain/bsninode.h"
 
-

@@ -4,4 +4,3 @@ class __declspec(dllexport) NiDirectionalLight;
 
 #include "gamebryo/corelibs/nimain/nidirectionallight.h"
 
-

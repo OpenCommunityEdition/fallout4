@@ -4,4 +4,3 @@ class __declspec(dllexport) BSMultiBoundSphere;
 
 #include "bsmain/bsmultiboundsphere.h"
 
-

@@ -4,4 +4,3 @@ class __declspec(dllexport) hkbMoveCharacterModifierInternalState;
 
 #include "havok/behavior/behavior/modifier/movecharacter/hkbmovecharactermodifierinternalstate.h"
 
-

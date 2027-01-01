@@ -2,7 +2,6 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) TESFileContainer;
 class __declspec(dllexport) TESForm;
-class __declspec(dllexport) TESObjectCELL;
 class __declspec(dllexport) IOTask;
 namespace BSResource { class __declspec(dllexport) IEntryDB; }
 
@@ -22,7 +21,6 @@ namespace BSResource { class __declspec(dllexport) IEntryDB; }
 #include "shared/formcomponents/tesform.h"
 #include "shared/misc/bgsdynamicpersistencemanager.h"
 #include "shared/tesforms/world/bgslocation.h"
-#include "shared/tesforms/world/tesobjectcell.h"
 
 template unsigned int BSTArray<NiPointer<QueuedPromoteReferencesTask>, BSTArrayHeapAllocator>::Add<QueuedPromoteReferencesTask *>(QueuedPromoteReferencesTask *);
 template void BSTBTreePolicy<unsigned int, unsigned int, BSTScrapSet<unsigned int>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::ClearEachImpl<BSTBTreePolicy<unsigned int, unsigned int, BSTScrapSet<unsigned int>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor>(BSTBTreePolicy<unsigned int, unsigned int, BSTScrapSet<unsigned int>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor &, bool);
@@ -143,3 +141,8 @@ template BSTArrayConstIterator<UnloadedRefData> BSTArray<UnloadedRefData, BSTArr
 template BSTArrayIterator<NiPointer<QueuedPromoteReferencesTask>> BSTArray<NiPointer<QueuedPromoteReferencesTask>, BSScrapArrayAllocator>::end();
 template BSTArrayConstIterator<NiPointer<QueuedPromoteReferencesTask>> BSTArray<NiPointer<QueuedPromoteReferencesTask>, BSTArrayHeapAllocator>::end() const;
 template BSTObjectArena<UnloadedRefData const *, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<UnloadedRefData const *, BSTObjectArenaScrapAlloc, 32>::end() const;
+
+#ifdef BETAVERSION
+template void BSTObjectArena<UnloadedRefData const *, BSTObjectArenaScrapAlloc, 32>::ClearFront(bool);
+template bool BSTBTreePolicy<unsigned int, unsigned int, BSTScrapSet<unsigned int>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::SetAtIfNotPresentImpl(unsigned int const &, unsigned int const &);
+#endif

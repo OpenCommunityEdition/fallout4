@@ -1,12 +1,10 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BGSTransform.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
-#include "shared/fileio/tesfile.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesformdef.h"
 #include "shared/tesforms/gameplay/bgstransform.h"
 #include "shared/tesforms/objects/tesobjectdef.h"
 
-template bool TESFile::GetChunkDataStruct<BGSTransform::TransformData>(BGSTransform::TransformData &);
 template ConcreteFormFactory<BGSTransform, 7>::ConcreteFormFactory(char const *);
 template ConcreteObjectFormFactory<BGSTransform, 7, 112, 4>::ConcreteObjectFormFactory(char const *);
 template ConcreteFormFactory<BGSTransform, 7>::~ConcreteFormFactory<BGSTransform, 7>();

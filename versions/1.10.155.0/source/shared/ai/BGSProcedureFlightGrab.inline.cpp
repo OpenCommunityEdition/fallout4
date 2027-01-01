@@ -2,6 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) BGSVisitProceduresInitActorLocation;
 class __declspec(dllexport) PathingRequestFlyAction;
+class __declspec(dllexport) PathingRequestFly;
 
 #include "bssystem/bstsmartpointer.h"
 #include "shared/ai/bgsprocesscontext.h"

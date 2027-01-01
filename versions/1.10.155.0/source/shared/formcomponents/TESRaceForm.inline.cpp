@@ -4,4 +4,3 @@ class __declspec(dllexport) TESRaceForm;
 
 #include "shared/formcomponents/tesraceform.h"
 
-

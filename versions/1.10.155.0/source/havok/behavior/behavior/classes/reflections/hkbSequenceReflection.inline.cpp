@@ -4,4 +4,3 @@ class __declspec(dllexport) hkbSequence;
 
 #include "havok/behavior/behavior/sequence/hkbsequence.h"
 
-

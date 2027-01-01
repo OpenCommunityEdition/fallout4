@@ -40,6 +40,10 @@
 #include "havok/source/physics/physics/dynamics/body/hknpbodyid.h"
 #include "havok/source/physics/physics/dynamics/material/hknpmaterialid.h"
 #include "shared/misc/xgamesetting.h"
+#ifdef BETAVERSION
+#include "bspathfinding/bsnavmeshrender.h"
+#include "gamebryo/corelibs/nimain/niflags.h"
+#endif
 
 template void BSClamp<float>(float &, float, float);
 template float BSLimit<float>(float, float, float);
@@ -181,18 +185,29 @@ template BSTBTreePolicy<BSFixedString, Setting *, SettingCollectionMap<Setting>:
 template BSTBTreePolicy<BSFixedString, Setting *, SettingCollectionMap<Setting>::Entry, BSTObjectArenaHeapAlloc, 128, 0>::Node * BSTBTreePolicy<BSFixedString, Setting *, SettingCollectionMap<Setting>::Entry, BSTObjectArenaHeapAlloc, 128, 0>::Node::QRightEntryNode(unsigned int) const;
 template Setting * SettingCollectionMap<Setting>::Entry::QValue() const;
 template BSPathing *& BSTSingletonExplicit<BSPathing>::QinstancePtr();
+template bool BSPathingStream::Trait<BSPathingLocation>::Read(BSPathingStreamRead &, BSPathingLocation &);
 template bool SettingCollection<Setting>::ReadSettings();
 template bool SettingCollectionList<Setting>::ReadSettings();
 template bool SettingCollectionMap<Setting>::ReadSettings();
 template bool SettingCollection<Setting>::ReadSettingsFromProfile();
+template bool BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>::Reallocate(unsigned int, unsigned int, unsigned int, unsigned int, unsigned int) const;
 template void BSTEventSource<MovementMessageUpdateRequestImmediate>::RegisterSink(BSTEventSink<MovementMessageUpdateRequestImmediate> *);
 template void NiPointer<NiAVObject>::Release(NiAVObject *);
 template void NiPointer<NiNode>::Release(NiNode *);
 template bool BSTHashMapBase<BSTHashMapTraits<BSFixedString, Setting *, BSTBTreePolicy<BSFixedString, Setting *, SettingCollectionMap<Setting>::Entry, BSTObjectArenaHeapAlloc, 128, 0>>>::Remove(BSFixedString const &);
+template void BSSimpleList<Setting *>::RemoveAll(void (*)(BSSimpleList<Setting *> *, void *), void *);
+template void BSTBTreePolicy<BSFixedString, Setting *, SettingCollectionMap<Setting>::Entry, BSTObjectArenaHeapAlloc, 128, 0>::RemoveEntryFromNonLeaf(BSTBTreePolicy<BSFixedString, Setting *, SettingCollectionMap<Setting>::Entry, BSTObjectArenaHeapAlloc, 128, 0>::Node *, BSTBTreePolicy<BSFixedString, Setting *, SettingCollectionMap<Setting>::Entry, BSTObjectArenaHeapAlloc, 128, 0>::Node *, unsigned int &, unsigned int);
 template void BSTArray<BSTEventSink<MovementMessageUpdateRequestImmediate> *, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 template bool BSTBTreePolicy<BSFixedString, Setting *, SettingCollectionMap<Setting>::Entry, BSTObjectArenaHeapAlloc, 128, 0>::RemoveImpl(BSFixedString const &);
+template void SettingCollectionMap<Setting>::Entry::Set(BSFixedString const &, Setting *);
+template bool BSTHashMapBase<BSTHashMapTraits<BSFixedString, Setting *, BSTBTreePolicy<BSFixedString, Setting *, SettingCollectionMap<Setting>::Entry, BSTObjectArenaHeapAlloc, 128, 0>>>::SetAt(BSFixedString const &, Setting *const &);
+template bool BSTBTreePolicy<BSFixedString, Setting *, SettingCollectionMap<Setting>::Entry, BSTObjectArenaHeapAlloc, 128, 0>::SetAtImpl(BSFixedString const &, Setting *const &);
 template void BSTBTreePolicy<BSFixedString, Setting *, SettingCollectionMap<Setting>::Entry, BSTObjectArenaHeapAlloc, 128, 0>::Node::SetFromAccum(unsigned int, BSTBTreePolicy<BSFixedString, Setting *, SettingCollectionMap<Setting>::Entry, BSTObjectArenaHeapAlloc, 128, 0>::EntryAccum const &);
+template void BSTBTreePolicy<BSFixedString, Setting *, SettingCollectionMap<Setting>::Entry, BSTObjectArenaHeapAlloc, 128, 0>::Node::SetLeftEntryNode(unsigned int, BSTBTreePolicy<BSFixedString, Setting *, SettingCollectionMap<Setting>::Entry, BSTObjectArenaHeapAlloc, 128, 0>::Node *);
+template void BSTBTreePolicy<BSFixedString, Setting *, SettingCollectionMap<Setting>::Entry, BSTObjectArenaHeapAlloc, 128, 0>::Node::SetRightEntryNode(unsigned int, BSTBTreePolicy<BSFixedString, Setting *, SettingCollectionMap<Setting>::Entry, BSTObjectArenaHeapAlloc, 128, 0>::Node *);
 template void SettingCollectionMap<Setting>::Entry::SetValue(Setting *);
+template void BSTBTreePolicy<BSFixedString, Setting *, SettingCollectionMap<Setting>::Entry, BSTObjectArenaHeapAlloc, 128, 0>::ShiftLeft(BSTBTreePolicy<BSFixedString, Setting *, SettingCollectionMap<Setting>::Entry, BSTObjectArenaHeapAlloc, 128, 0>::Node *, unsigned int, unsigned int);
+template void BSTBTreePolicy<BSFixedString, Setting *, SettingCollectionMap<Setting>::Entry, BSTObjectArenaHeapAlloc, 128, 0>::ShiftRight(BSTBTreePolicy<BSFixedString, Setting *, SettingCollectionMap<Setting>::Entry, BSTObjectArenaHeapAlloc, 128, 0>::Node *, unsigned int, unsigned int);
 template void BSAutoLockDefaultPolicy<BSSpinLock>::Unlock(BSSpinLock &);
 template void BSAutoLockReadLockPolicy<BSReadWriteLock>::Unlock(BSReadWriteLock &);
 template void BSTEventSource<MovementMessageUpdateRequestImmediate>::UnregisterSink(BSTEventSink<MovementMessageUpdateRequestImmediate> *);
@@ -207,3 +222,14 @@ template hkHandle<unsigned short, 65535, hknpMaterialIdBaseDiscriminant> hkHandl
 template hkHandle<unsigned int, 2147483647, hknpBodyIdBaseDiscriminant> hkHandle<unsigned int, 2147483647, hknpBodyIdBaseDiscriminant>::invalid();
 template unsigned short hkHandle<unsigned short, 65535, hknpMaterialIdBaseDiscriminant>::valueUnchecked() const;
 template unsigned int hkHandle<unsigned int, 2147483647, hknpBodyIdBaseDiscriminant>::valueUnchecked() const;
+
+#ifdef BETAVERSION
+template NiPointer<NiNode> & NiPointer<NiNode>::operator=(NiNode *);
+template bool SettingT<INISettingCollection>::operator!() const;
+template NiNode * NiPointer<NiNode>::operator->() const;
+template NiNode * NiPointer<NiNode>::Acquire(NiNode *);
+template void BSTBTreePolicy<BSFixedString, Setting *, SettingCollectionMap<Setting>::Entry, BSTObjectArenaHeapAlloc, 128, 0>::MoveLeft(BSTBTreePolicy<BSFixedString, Setting *, SettingCollectionMap<Setting>::Entry, BSTObjectArenaHeapAlloc, 128, 0>::Node *, unsigned int, unsigned int, unsigned int);
+template void BSTBTreePolicy<BSFixedString, Setting *, SettingCollectionMap<Setting>::Entry, BSTObjectArenaHeapAlloc, 128, 0>::MoveRight(BSTBTreePolicy<BSFixedString, Setting *, SettingCollectionMap<Setting>::Entry, BSTObjectArenaHeapAlloc, 128, 0>::Node *, unsigned int, unsigned int, unsigned int);
+template BSNavmeshRender *& BSTSingletonSDMBase<BSTSDMTraits<BSNavmeshRender, BSTSingletonSDMOpStaticBuffer<BSNavmeshRender>>>::QInstancePtr();
+template void NiTFlags<unsigned __int64, NiAVObject>::SetBit(bool, unsigned __int64);
+#endif

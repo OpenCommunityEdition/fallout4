@@ -18,6 +18,9 @@
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstcreatefactory.h"
 #include "bssystem/bstfactory.h"
+#ifdef BETAVERSION
+#include "bspathfinding/bspathingdebugmanager.h"
+#endif
 
 template void BSTArray<IMovementHandlerAgent *, BSTArrayHeapAllocator>::ConstructItems<IMovementHandlerAgent *const &>(unsigned int, unsigned int, IMovementHandlerAgent *const &);
 template unsigned int Find<IMovementHandlerAgent *, bool (IMovementHandlerAgent *, BSFixedString const &), BSTArrayHeapAllocator, BSFixedString>(BSTArray<IMovementHandlerAgent *, BSTArrayHeapAllocator> const &, BSFixedString const &, unsigned int, bool (&)(IMovementHandlerAgent *, BSFixedString const &));
@@ -78,3 +81,7 @@ template void BSTScatterTableEntry<BSFixedString, IBSTCreator<MovementArbiter> c
 template void BSTArray<IMovementHandlerAgent *, BSTArrayHeapAllocator>::Swap(unsigned int, unsigned int);
 template void MovementAgentNullTracker<IMovementHandlerAgent, MovementHandlerOutputDataSmallDelta>::TrackAgentData(IMovementHandlerAgent const &, MovementHandlerOutputDataSmallDelta const &);
 template void MovementAgentNullTracker<IMovementHandlerAgent, MovementHandlerUpdateDataSmallDelta>::TrackAgentData(IMovementHandlerAgent const &, MovementHandlerUpdateDataSmallDelta const &);
+
+#ifdef BETAVERSION
+template bool BSTSingletonSDMBase<BSTSDMTraits<BSPathingDebugManager, BSTSingletonSDMOpStaticBuffer<BSPathingDebugManager>>>::QInitialized();
+#endif

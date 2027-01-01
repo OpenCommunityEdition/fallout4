@@ -2920,58 +2920,6 @@ int32_t BSTArray_ForEach_3(EntryArray14029eb70* array, Visitor14029eb70* visitor
 }
 }   // namespace f4m_14029eb70
 
-// @f4 0x14029ec50
-// BSFlattenedBoneTree::ForEachChild<std::function<enum BSContainer::ForEachResult __cdecl(BSFlattenedBoneTree const &,int)> >   bsflattenedbonetree.h:353
-namespace f4m_14029ec60 {
-namespace BSContainer
-{
-    enum ForEachResult { kAbort = 0, kContinue = 1 };
-}
-
-class BSFlattenedBoneTree
-{
-public:
-    struct FlattenedBone
-    {
-        char pad00[0x82];
-        uint16_t firstChild;     // 0x82
-        uint16_t childCount;    // 0x84
-        uint16_t nextSibling;    // 0x86
-        char pad88[0xa0 - 0x88];
-    };
-
-    template <class F>
-    BSContainer::ForEachResult ForEachChild(int aBoneIndex, const F& arFunctor) const;
-
-    char pad00[0x148];
-    FlattenedBone* pBoneA;      // 0x148
-};
-
-// src: PC_PDB_2019 0x14029ec60
-template <class F>
-BSContainer::ForEachResult BSFlattenedBoneTree::ForEachChild(int aBoneIndex, const F& arFunctor) const
-{
-    BSContainer::ForEachResult result = BSContainer::kContinue;
-    const FlattenedBone& bone = pBoneA[aBoneIndex];
-    int count = bone.childCount;
-    if (count)
-    {
-        uint16_t child = bone.firstChild;
-        for (int i = 0; i < count; ++i)
-        {
-            const FlattenedBone& current = pBoneA[(int16_t)child];
-            result = arFunctor(*this, (int16_t)child);
-            if (result == BSContainer::kAbort)
-                break;
-            child = current.nextSibling;
-        }
-    }
-    return result;
-}
-
-template BSContainer::ForEachResult BSFlattenedBoneTree::ForEachChild<std::function<BSContainer::ForEachResult (const BSFlattenedBoneTree&, int)> >(int, const std::function<BSContainer::ForEachResult (const BSFlattenedBoneTree&, int)>&) const;
-}   // namespace f4m_14029ec60
-
 // @f4 0x14029ed10
 // BGSBodyPartData::ForEachPart<<lambda_fd9da5dd8443d2262bef46937ec3954a> >   bgsbodypartdata.h:75
 namespace f4m_14029ed20 {
@@ -4381,19 +4329,6 @@ void* BSStringT_op_convert(S_1402a0520* self)
 }
 }   // namespace f4m_1402a0520
 
-// @f4 0x1402a0530
-// BSTSmartPointer<BSGeometrySegmentSharedData,BSTSmartPointerIntrusiveRefCount>::operator void (__cdecl*)(void)   bstsmartpointer.h:264
-namespace f4m_1402a0540 {
-extern void BSTSmartPointerPrivate_IfHelperDummy();
-struct S_1402a0540 { void* p; };
-void (*BSTSmartPointer_op_convert(S_1402a0540* self))()
-{
-    void (*r)() = &BSTSmartPointerPrivate_IfHelperDummy;
-    if (!self->p) r = 0;
-    return r;
-}
-}   // namespace f4m_1402a0540
-
 // @f4 0x1402a0550
 // NiPointer<BSSubIndexTriShape>::operator BSSubIndexTriShape *   nismartpointer.h:125
 namespace f4m_1402a0560 {
@@ -4884,40 +4819,6 @@ void BSTObjectArena_1402a1170::BSTObjectArena_ClearFront(bool abFreeMemory) {
 }
 }   // namespace f4m_1402a1170
 
-// @f4 0x1402a12a0
-// BSGeometrySegmentSharedData::ClearValidCutOffsets   bsgeometrysegmentdata.h:142
-namespace f4m_1402a12b0 {
-struct FloatRecordCache
-{
-    void* allocator;
-    void* allocation;
-    uint32_t capacity;
-    uint32_t count;
-    size_t allocatedBytes;
-    float* values;
-
-    void BSGeometrySegmentSharedData_ClearValidCutOffsets();
-};
-
-void FloatRecordCache::BSGeometrySegmentSharedData_ClearValidCutOffsets()
-{
-    // Reset the cached values while retaining the first two fields of each record.
-    for (uint32_t index = 0; index < count; ++index)
-    {
-        const size_t valuesPerRecord = 10;
-        const size_t start = static_cast<size_t>(index) * valuesPerRecord;
-        values[start + 2] = FLT_MAX;
-        values[start + 3] = FLT_MAX;
-        values[start + 4] = FLT_MAX;
-        values[start + 5] = FLT_MAX;
-        values[start + 6] = FLT_MAX;
-        values[start + 7] = FLT_MAX;
-        values[start + 8] = FLT_MAX;
-        values[start + 9] = FLT_MAX;
-    }
-}
-}   // namespace f4m_1402a12b0
-
 // @f4 0x1402a13d0
 // BSTArray<BSDismember::ConnectedTRI,BSScrapArrayAllocator>::DestructItems   bstarray.inl:1452
 namespace f4m_1402a13e0 {
@@ -4963,60 +4864,6 @@ void BSTArray<BSDismember::ConnectedTRI, BSScrapArrayAllocator>::DestructItems(
         next->~ConnectedTRI();
 }
 }   // namespace f4m_1402a13e0
-
-// @f4 0x1402a1630
-// BSFlattenedBoneRef::GetName   bsflattenedbonetree.h:449
-namespace f4m_1402a1640 {
-struct Object;
-struct Object2;
-struct Object3;
-
-struct Object
-{
-    Object2* m0; // +0x0
-    int m8; // +0x8
-};
-
-struct Object2
-{
-    uint8_t pad0[0x10];
-    unsigned char m10; // +0x10
-    uint8_t pad11[0x137];
-    Object3* m148; // +0x148
-};
-
-struct Object3
-{
-    uint8_t pad0[0x90];
-    unsigned char m90; // +0x90
-};
-
-extern int DAT_1458d4178;
-extern unsigned char DAT_142c4bb83[];
-extern unsigned char DAT_1458d4170[];
-void* BSFixedString_ctor(void*, void*);
-void* atexit_f(void (*)());
-void QEmptyString_2_destroy_empty();
-
-void* BSFlattenedBoneRef_GetName(Object* apArg1)
-{
-    if ((DAT_1458d4178 & 1) == 0)
-    {
-        DAT_1458d4178 = DAT_1458d4178 | 1;
-        BSFixedString_ctor(DAT_1458d4170, DAT_142c4bb83);
-        atexit_f(QEmptyString_2_destroy_empty);
-    }
-    if (apArg1->m0 != 0)
-    {
-        if (apArg1->m8 >= 0)
-        {
-            return (uint8_t*)&apArg1->m0->m148->m90 + ((__int64)apArg1->m8 * 160);
-        }
-        return &apArg1->m0->m10;
-    }
-    return DAT_1458d4170;
-}
-}   // namespace f4m_1402a1640
 
 // @f4 0x1402a1770
 // BSDismember::MeatCapData::Init   bsdismember.h:101
@@ -5108,31 +4955,6 @@ struct Owner_1402a1900 {
 int BSDismember_FindLoopFunctor_QConnected(Owner_1402a1900* p) { return p->value; }
 }   // namespace f4m_1402a1900
 
-// @f4 0x1402a1930
-// BSDismember::DismembermentData::QIndex   bsdismember.h:386
-namespace f4m_1402a1940 {
-// Reasoned: entry i of the 16-bit table at 0x347130.
-struct FUN_1402a1940_Object
-{
-    uint16_t BSDismember_DismembermentData_QIndex(uint32_t index) const;
-
-    uint8_t   unk000000[0x347130];
-    uint16_t* table; // 0x347130
-};
-
-uint16_t FUN_1402a1940_Object::BSDismember_DismembermentData_QIndex(uint32_t index) const
-{
-    return table[index];
-}
-}   // namespace f4m_1402a1940
-
-// @f4 0x1402a1950
-// BSDismember::DismembermentData::QMeatCapData   bsdismember.h:383
-namespace f4m_1402a1960 {
-// Returns the object itself.
-void* BSDismember_DismembermentData_QMeatCapData(void* self) { return self; }
-}   // namespace f4m_1402a1960
-
 // @f4 0x1402a1980
 // BSSkin::Instance::QNumBones   bsskininstance.h:145
 namespace f4m_1402a1990 {
@@ -5146,17 +4968,6 @@ struct Owner_1402a1990 {
 int BSSkin_Instance_QNumBones(Owner_1402a1990* p) { return p->value; }
 }   // namespace f4m_1402a1990
 
-// @f4 0x1402a19a0
-// BSDismember::DismembermentData::QOriginalTri   bsdismember.h:380
-namespace f4m_1402a19b0 {
-struct Obj {
-    char m_pad_0x0[0x347110];
-    void* m_value;
-};
-
-void* BSDismember_DismembermentData_QOriginalTri(Obj* self) { return self->m_value; }
-}   // namespace f4m_1402a19b0
-
 // @f4 0x1402a19b0
 // BSGeometrySegmentData::QProcessedCutOffsets   bsgeometrysegmentdata.h:278
 namespace f4m_1402a19c0 {
@@ -5167,37 +4978,6 @@ uint32_t BSGeometrySegmentData_QProcessedCutOffsets(S_1402a19c0* self)
     return self->o ? self->o->flag : 0;
 }
 }   // namespace f4m_1402a19c0
-
-// @f4 0x1402a19f0
-// BSDismember::DismembermentData::QStride   bsdismember.h:393
-namespace f4m_1402a1a00 {
-unsigned int BSDismember_DismembermentData_QStride(void* self)
-{
-    return *(unsigned int*)((char*)self + 0x347150);
-}
-}   // namespace f4m_1402a1a00
-
-// @f4 0x1402a1a30
-// BSDismember::DismembermentData::QVertexDesc   bsdismember.h:392
-namespace f4m_1402a1a40 {
-struct Obj {
-    char m_pad_0x0[0x347148];
-    void* m_value;
-};
-
-void* BSDismember_DismembermentData_QVertexDesc(Obj* self) { return self->m_value; }
-}   // namespace f4m_1402a1a40
-
-// @f4 0x1402a1a40
-// BSDismember::DismembermentData::QVertices   bsdismember.h:385
-namespace f4m_1402a1a50 {
-struct Obj {
-    char m_pad_0x0[0x347128];
-    void* m_value;
-};
-
-void* BSDismember_DismembermentData_QVertices(Obj* self) { return self->m_value; }
-}   // namespace f4m_1402a1a50
 
 // @f4 0x1402a2200
 // std::_Func_impl<std::_Callable_obj<<lambda_df3f751e4063cc55eb9b1b40f2ea0816>,0>,std::allocator<std::_Func_class<enum BSContainer::ForEachResult,BSFlattenedBoneTree const &,int,std::_Nil,std::_Nil,std:   functional:239

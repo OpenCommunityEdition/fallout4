@@ -1,15 +1,23 @@
 // The inline functions and templates of headers that the original's compiler wrote out for CombatPath.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) PathingRequestFlyHover;
+class __declspec(dllexport) AITimer;
+class __declspec(dllexport) PathingRequestFlyOrbit;
+class __declspec(dllexport) PathingRequestFlyLand;
+
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bscore/bsttuple.h"
 #include "bspathfinding/bspathinggoal.h"
 #include "bspathfinding/bspathingstream.h"
+#include "game/ai/aitimer.h"
 #include "game/ai/combat/combatdefs.h"
 #include "game/ai/combat/combatdelegate.h"
 #include "game/ai/combat/combatevent.h"
 #include "game/ai/combat/combatevents.h"
-#include "game/ai/combat/combatpathingrequest.h"
+#include "shared/pathfinding/searches/pathingrequestflyhover.h"
+#include "shared/pathfinding/searches/pathingrequestflyland.h"
+#include "shared/pathfinding/searches/pathingrequestflyorbit.h"
 #include "shared/tesforms/world/bgsworldlocation.h"
 
 template bool CombatEventSource::IsEventRegistered<CombatPathStateChangeEvent const>() const;
@@ -22,11 +30,9 @@ template BSTArrayConstIterator<BSTTuple<BGSWorldLocation, float>>::~BSTArrayCons
 template bool BSTArrayConstIterator<BSTTuple<BGSWorldLocation, float>>::operator!=(BSTArrayConstIterator<BSTTuple<BGSWorldLocation, float>> const &) const;
 template BSTTuple<BGSWorldLocation, float> & BSTArray<BSTTuple<BGSWorldLocation, float>, BSTArrayHeapAllocator>::operator[](unsigned int);
 template BSTTuple<BGSWorldLocation, float> const & BSTArray<BSTTuple<BGSWorldLocation, float>, BSTArrayHeapAllocator>::operator[](unsigned int) const;
-template CombatPathingLocationWeightedGoal & BSTArray<CombatPathingLocationWeightedGoal, BSTArrayHeapAllocator>::operator[](unsigned int);
 template BSTTuple<BGSWorldLocation, float> const & BSTArrayConstIterator<BSTTuple<BGSWorldLocation, float>>::operator*() const;
 template BSTArrayConstIterator<BSTTuple<BGSWorldLocation, float>> & BSTArrayConstIterator<BSTTuple<BGSWorldLocation, float>>::operator++();
 template void CombatDelegate<void (CombatPathStateChangeEvent const &)>::operator()(CombatPathStateChangeEvent const &) const;
-template unsigned int BSTArray<CombatPathingLocationWeightedGoal, BSTArrayHeapAllocator>::AddUninitialized();
 template void BSTArray<BSTTuple<BGSWorldLocation, float>, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTArray<BSTTuple<BGSWorldLocation, float>, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 template __int64 CombatFlagsT<__int64>::GetMasked(__int64) const;

@@ -6,65 +6,6 @@
 #include "BSHandleRefObject.h"
 #include "NiPointer.h"
 
-// @f4 0x1406cbb60
-// <lambda_3917b636d00e7b1a4c4f23c1c804481b>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1406cbb70 {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
-extern OwnerStandIn* DAT_1458cd0a0;
-void BSResource_Streamer_RescheduleEntry(void* queue, uint64_t value, uint32_t key);
-
-// Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_3917b636_op_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry(&DAT_1458cd0a0->field_0200, *value, *key);
-    }
-    return false;
-}
-}   // namespace f4m_1406cbb70
-
-// @f4 0x1406cbbb0
-// <lambda_4b8419320259b2f2cc53891aa22d910e>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1406cbbc0 {
-// Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
-// dispatcher's sink, then reports success.
-
-struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
-};
-
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
-};
-
-extern Dispatcher* DAT_1458cd0a0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(DispatchSink* sink, Record* record);
-
-bool lambda_4b841932_op_call(void* unused, Record** recordSlot) {
-    Record* record = *recordSlot;
-    Dispatcher* dispatcher = DAT_1458cd0a0;
-    uint32_t kind = record->flags & 0x70000000;
-    if (kind == 0x10000000 || kind == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(&dispatcher->sink, record);
-        record->flags;
-    }
-    return true;
-}
-}   // namespace f4m_1406cbbc0
-
 // @f4 0x1406cbc00
 // BGSProcedureEat::GetNumParamsExpected   bgsprocedureeat.cpp:82
 namespace f4m_1406cbc10 {
@@ -395,34 +336,6 @@ void BGSProcedureEatExecState::BGSProcedureEatExecState_InitLoadGame()
 {
 }
 }   // namespace f4m_1406cc170
-
-// @f4 0x1406cc4d0
-// <lambda_a9777aedb83b0e2eeadab834c09f3de1>::operator()   aiprocess.h:1380
-namespace f4m_1406cc4e0 {
-struct Target;
-void BSTArray_Add(Target* target);
-
-// Visits the target held by an iterator slot; tells the caller to continue.
-int lambda_a9777aed_op_call(Target** slot)
-{
-    BSTArray_Add(*slot);
-    return 1;
-}
-}   // namespace f4m_1406cc4e0
-
-// @f4 0x1406cc500
-// <lambda_1472332c9c04bf8d6c2cfb2615f82674>::operator()   aiprocess.h:1395
-namespace f4m_1406cc510 {
-struct Target;
-void BSTArray_Add_2(Target* target);
-
-// Visits the target held by an iterator slot; tells the caller to continue.
-int lambda_1472332c_op_call(Target** slot)
-{
-    BSTArray_Add_2(*slot);
-    return 1;
-}
-}   // namespace f4m_1406cc510
 
 // @f4 0x1406cc520
 // <lambda_ab951320936cac50ae0ee49ad257b884>::operator()   bgsbasealias.h:166
@@ -805,75 +718,6 @@ bool lambda_150bdeea_op_call(void* unused, Record** recordSlot)
 }
 }   // namespace f4m_1406cc990
 
-// @f4 0x1406cc9d0
-// <lambda_150bdeea24b0e6b6e678ffd3c071d7c2>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1406cc9e0 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1458cd0a0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_150bdeea(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1458cd0a0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_1406cc9e0
-
-// @f4 0x1406cca50
-// <lambda_cedc862baa66ade386a76ce7fb9a5518>::operator()   aiprocess.h:1441
-namespace f4m_1406cca60 {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
-struct Target;
-
-// A callback's captured state: the wanted type and where the result goes.  src: reasoned name
-struct TypeMatcher {
-    const uint8_t* type;
-    Target** target;
-};
-
-void BSTArray_Add(Target* target, Form** slot);
-
-// Passes the form to the target when it has the wanted type; always continues.
-int lambda_cedc862b_op_call(TypeMatcher* matcher, Form** slot)
-{
-    if ((*slot)->formType == *matcher->type)
-        BSTArray_Add(*matcher->target, slot);
-    return 1;
-}
-}   // namespace f4m_1406cca60
-
-// @f4 0x1406cca90
-// <lambda_e5bbe01a505bc10e745e16e8d3b5e9ce>::operator()   aiprocess.h:1453
-namespace f4m_1406ccaa0 {
-void BSTArray_Add_2(void* apArg1);
-
-int lambda_e5bbe01a_op_call(void* apArg1)
-{
-    apArg1 = *(void**)*(void**)(apArg1);
-    BSTArray_Add_2(apArg1);
-    return 1;
-}
-}   // namespace f4m_1406ccaa0
-
 // @f4 0x1406ccad0
 // <lambda_c57f90eec5bb9c94763e2542c000f2fa>::operator()   tesobjectrefr.h:1042
 namespace f4m_1406ccae0 {
@@ -945,34 +789,6 @@ unsigned int lambda_c57f90ee_op_call(EatContainerFunctor_1406ccae0* apThis, EatC
     return uiResult;
 }
 }   // namespace f4m_1406ccae0
-
-// @f4 0x1406ccb80
-// <lambda_75fb3ff499b9f2b1150fad4fec679e3e>::operator()   aiprocess.h:1441
-namespace f4m_1406ccb90 {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
-struct Target;
-
-// A callback's captured state: the wanted type and where the result goes.  src: reasoned name
-struct TypeMatcher {
-    const uint8_t* type;
-    Target*** target;
-};
-
-void BSTArray_Add_2(Target* target, Form** slot);
-
-// Passes the form to the target when it has the wanted type; always continues.
-int lambda_75fb3ff4_op_call(TypeMatcher* matcher, Form** slot)
-{
-    if ((*slot)->formType == *matcher->type)
-        BSTArray_Add_2(**matcher->target, slot);
-    return 1;
-}
-}   // namespace f4m_1406ccb90
 
 // @f4 0x1406ccbb0
 // BSTArray<BGSInventoryItem,BSTArrayHeapAllocator>::ForEach<<lambda_1f523da62d11c61fdae61f6b2b4a7903> >   bstarray.h:712
@@ -1567,17 +1383,6 @@ bool BGSProcedureEat::BGSProcedureEat_GetCanSucceed()
 }
 }   // namespace f4m_1406cd230
 
-// @f4 0x1406cd230
-// AIProcess::GetItemBeingUsed   aiprocess.h:767
-namespace f4m_1406cd240 {
-struct Obj {
-    char m_pad_0x0[0xa8];
-    void* m_value;
-};
-
-void* AIProcess_GetItemBeingUsed(Obj* self) { return self->m_value; }
-}   // namespace f4m_1406cd240
-
 // @f4 0x1406cd240
 // BGSProcedureTyped<BGSProcedureBase,&kProcedureEatParamTypes>::GetParamRequired   bgsprocedure.h:354
 namespace f4m_1406cd250 {
@@ -1727,28 +1532,6 @@ void* init_HandleManagerLock(void) {
     return BSReadWriteLock_ctor(&BSPointerHandleManager_HandleManagerLock);
 }
 }   // namespace f4m_142a59090
-
-// @f4 0x142a59090
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryD   bsresourcestreamer.h:162
-namespace f4m_142a590a0 {
-extern uint8_t destroy_MaxKeyValue;
-void* atexit_f(void*);
-
-void* init_MaxKeyValue(void) {
-    return atexit_f(&destroy_MaxKeyValue);
-}
-}   // namespace f4m_142a590a0
-
-// @f4 0x142a590a0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
-namespace f4m_142a590b0 {
-extern uint8_t destroy_MaxKeyValue_2;
-void* atexit_f(void*);
-
-void* init_MaxKeyValue_2(void) {
-    return atexit_f(&destroy_MaxKeyValue_2);
-}
-}   // namespace f4m_142a590b0
 
 // @f4 0x142a590b0
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimDB::DBT   bsresourcestreamer.h:162
@@ -2020,31 +1803,6 @@ void init_TypeName_13()
 }
 }   // namespace f4m_142a592c0
 
-// @f4 0x142a592d0
-// `dynamic initializer for 'DEG_15''   bscoremath.h:47
-namespace f4m_142a592e0 {
-extern float DEG_1_f;
-extern float DAT_142c494e8;
-extern float DEG_15_f;
-
-void init_DEG_15()
-{
-	DEG_15_f = DAT_142c494e8 * DEG_1_f;
-}
-}   // namespace f4m_142a592e0
-
-// @f4 0x142a592f0
-// `dynamic initializer for 'DEG_1''   bscoremath.h:44
-namespace f4m_142a59300 {
-extern float DEG_TO_RAD;
-extern float DEG_1_f;
-
-void init_DEG_1()
-{
-    DEG_1_f = DEG_TO_RAD;
-}
-}   // namespace f4m_142a59300
-
 // @f4 0x142a59310
 // SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
 namespace f4m_142a59320 {
@@ -2220,26 +1978,6 @@ void DestroyNiPtrArray_142bb9890() {
     }
 }
 }   // namespace f4m_142bb9890
-
-// @f4 0x142bb98e0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::
-namespace f4m_142bb98f0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_5()
-{
-}
-}   // namespace f4m_142bb98f0
-
-// @f4 0x142bb98f0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::
-namespace f4m_142bb9900 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_6()
-{
-}
-}   // namespace f4m_142bb9900
 
 // @f4 0x142bb9900
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimD

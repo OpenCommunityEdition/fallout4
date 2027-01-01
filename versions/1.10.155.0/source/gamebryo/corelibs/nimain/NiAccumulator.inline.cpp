@@ -4,4 +4,3 @@ class __declspec(dllexport) NiAccumulator;
 
 #include "gamebryo/corelibs/nimain/niaccumulator.h"
 
-

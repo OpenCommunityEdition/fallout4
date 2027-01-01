@@ -4,4 +4,3 @@ class __declspec(dllexport) BSMsgDialogSystemUtility;
 
 #include "bssystemutilities/bsmsgdialogsystemutility.h"
 
-

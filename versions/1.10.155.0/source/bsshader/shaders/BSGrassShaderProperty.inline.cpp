@@ -4,4 +4,3 @@ class __declspec(dllexport) BSGrassShaderProperty;
 
 #include "bsshader/shaders/bsgrassshaderproperty.h"
 
-

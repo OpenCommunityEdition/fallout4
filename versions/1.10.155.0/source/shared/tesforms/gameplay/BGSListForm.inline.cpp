@@ -16,3 +16,7 @@ template char const * ConcreteFormFactory<BGSListForm, 94>::GetFormName() const;
 template OBJECT_CATEGORY_TYPE ConcreteObjectFormFactory<BGSListForm, 94, 38, 4>::GetObjectCategory() const;
 template char const * ConcreteObjectFormFactory<BGSListForm, 94, 38, 4>::GetObjectName() const;
 template OBJECT_TYPE ConcreteObjectFormFactory<BGSListForm, 94, 38, 4>::GetObjectType() const;
+
+#ifdef BETAVERSION
+template TESForm * ConcreteFormFactory<BGSListForm, 94>::Create();
+#endif

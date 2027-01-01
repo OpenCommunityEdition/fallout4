@@ -35,3 +35,7 @@ template void BSTArray<BSDynamicTriShape *, BSScrapArrayAllocator>::DestructItem
 template void BSTArray<hkRefPtr<hclClothInstance>, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 template BSTArrayIterator<hkRefPtr<hclClothInstance>> BSTArray<hkRefPtr<hclClothInstance>, BSTArrayHeapAllocator>::begin();
 template BSTArrayIterator<hkRefPtr<hclClothInstance>> BSTArray<hkRefPtr<hclClothInstance>, BSTArrayHeapAllocator>::end();
+
+#ifdef BETAVERSION
+template void hkRefPtr<hclClothInstance>::operator delete(void *, void *);
+#endif

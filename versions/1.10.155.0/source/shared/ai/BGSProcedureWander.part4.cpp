@@ -2364,63 +2364,6 @@ void* BGSProcedureTyped_QTypeS()
 }
 }   // namespace f4m_140716bf0
 
-// @f4 0x140716c30
-// PathingRequestClosePoint::SetMinDistanceLocation   pathingrequestclosepoint.h:121
-namespace f4m_140716c40 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x148];
-    unsigned char m8; // +0x8
-};
-
-void BSPathingLocation_op_assign(void*);
-
-void PathingRequestClosePoint_SetMinDistanceLocation(Object* apArg1)
-{
-    BSPathingLocation_op_assign(&apArg1->m8);
-}
-}   // namespace f4m_140716c40
-
-// @f4 0x140716c40
-// PathingRequestClosePoint::SetNonPreferredTrisOnly   pathingrequestclosepoint.h:135
-namespace f4m_140716c50 {
-struct Object
-{
-    uint8_t unknown000[0x180];
-    uint8_t unknown180;
-    uint8_t unknown181;
-};
-
-void PathingRequestClosePoint_SetNonPreferredTrisOnly(Object* object, uint8_t value)
-{
-    object->unknown181 = value;
-    if (value != 0)
-    {
-        object->unknown180 = 0;
-    }
-}
-}   // namespace f4m_140716c50
-
-// @f4 0x140716c60
-// PathingRequestClosePoint::SetPreferredTrisOnly   pathingrequestclosepoint.h:129
-namespace f4m_140716c70 {
-struct Object
-{
-    uint8_t unknown000[0x180];
-    uint8_t unknown180;
-    uint8_t unknown181;
-};
-
-void PathingRequestClosePoint_SetPreferredTrisOnly(Object* object, uint8_t value)
-{
-    object->unknown180 = value;
-    if (value != 0)
-        object->unknown181 = 0;
-}
-}   // namespace f4m_140716c70
-
 // @f4 0x142a61fb0
 // `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615
 namespace f4m_142a61fc0 {

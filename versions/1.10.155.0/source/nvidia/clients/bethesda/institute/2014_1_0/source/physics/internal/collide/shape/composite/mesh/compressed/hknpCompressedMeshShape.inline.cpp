@@ -7,6 +7,9 @@
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/types/hktrait.h"
 #include "havok/source/common/base/container/pointermap/hkpointermap.h"
+#ifdef BETAVERSION
+#include "havok/common/base/math/header/hkmathheaderenums.h"
+#endif
 
 template unsigned __int64 hkPointerMap<unsigned __int64, unsigned __int64, hkContainerHeapAllocator>::LoadCast<unsigned __int64>(unsigned __int64);
 template unsigned __int64 hkPointerMap<unsigned __int64, unsigned __int64, hkContainerHeapAllocator>::StoreCast<unsigned __int64>(unsigned __int64);
@@ -23,3 +26,8 @@ template hkSimdFloat32 const hkSimdFloat32::getConstant<4>();
 template hkSimdFloat32 const hkSimdFloat32::getConstant<6>();
 template hkSimdFloat32 const hkSimdFloat32::getConstant<10>();
 template hkSimdFloat32 const hkSimdFloat32::getConstant<20>();
+
+#ifdef BETAVERSION
+template hkVector4ComparisonMask::Mask hkVector4fComparison::getMask<1>() const;
+template void hkMemUtil::memCpyOneAligned<12, 4>(void *, void const *);
+#endif

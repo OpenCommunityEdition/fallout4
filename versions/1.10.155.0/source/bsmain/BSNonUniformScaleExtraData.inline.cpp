@@ -4,4 +4,3 @@ class __declspec(dllexport) BSNonUniformScaleExtraData;
 
 #include "bsmain/bsnonuniformscaleextradata.h"
 
-

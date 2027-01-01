@@ -6,4 +6,3 @@ struct __declspec(dllexport) BGSSaveLoadFormInfo;
 #include "game/savegame/bgssaveloadstructs.h"
 #include "game/savegame/buffers/bgssaveformbuffer.h"
 
-

@@ -30,6 +30,12 @@ class __declspec(dllexport) HavokError;
 #include "shared/havok/havokerror.h"
 #include "shared/havok/ragdollfurniturelistener.h"
 #include "shared/tesforms/gameplay/bgscollisionlayer.h"
+#ifdef BETAVERSION
+#include "bscore/bstarray.h"
+#include "bscore/bstarrayalg.h"
+#include "bscore/bstevent.h"
+#include "game/ai/bgsplayerevents.h"
+#endif
 
 template int hkPointerMap<int, int, hkContainerHeapAllocator>::LoadCast<int>(unsigned __int64);
 template unsigned __int64 hkPointerMap<int, int, hkContainerHeapAllocator>::StoreCast<int>(int);
@@ -82,3 +88,20 @@ template void hkArrayBase<HavokError::hkFileLine>::removeAt(int);
 template void hkSingleton<hkError>::replaceInstance(hkError *);
 template void hkSingleton<hkFileSystem>::replaceInstance(hkFileSystem *);
 template void hkMap<unsigned __int64, unsigned __int64, hkMapOperations<unsigned __int64>, hkContainerHeapAllocator>::reserve(int);
+
+#ifdef BETAVERSION
+template void BSTArray<BSTEventSink<PositionPlayerEvent> *, BSTArrayHeapAllocator>::ConstructItems<BSTEventSink<PositionPlayerEvent> *const &>(unsigned int, unsigned int, BSTEventSink<PositionPlayerEvent> *const &);
+template unsigned int Find<BSTEventSink<PositionPlayerEvent> *, ArrayEqualFunctor<BSTEventSink<PositionPlayerEvent> *, BSTEventSink<PositionPlayerEvent> *>, BSTArrayHeapAllocator, BSTEventSink<PositionPlayerEvent> *>(BSTArray<BSTEventSink<PositionPlayerEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<PositionPlayerEvent> *const &, unsigned int, ArrayEqualFunctor<BSTEventSink<PositionPlayerEvent> *, BSTEventSink<PositionPlayerEvent> *> const &);
+template unsigned int Find<BSTEventSink<PositionPlayerEvent> *, BSTArrayHeapAllocator, BSTEventSink<PositionPlayerEvent> *>(BSTArray<BSTEventSink<PositionPlayerEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<PositionPlayerEvent> *const &);
+template bool IsInArray<BSTEventSink<PositionPlayerEvent> *, ArrayEqualFunctor<BSTEventSink<PositionPlayerEvent> *, BSTEventSink<PositionPlayerEvent> *>, BSTArrayHeapAllocator, BSTEventSink<PositionPlayerEvent> *>(BSTArray<BSTEventSink<PositionPlayerEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<PositionPlayerEvent> *const &, ArrayEqualFunctor<BSTEventSink<PositionPlayerEvent> *, BSTEventSink<PositionPlayerEvent> *> const &);
+template bool IsInArray<BSTEventSink<PositionPlayerEvent> *, BSTArrayHeapAllocator, BSTEventSink<PositionPlayerEvent> *>(BSTArray<BSTEventSink<PositionPlayerEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<PositionPlayerEvent> *const &);
+template BSTEventSink<PositionPlayerEvent> *const & BSTArray<BSTEventSink<PositionPlayerEvent> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template bool ArrayEqualFunctor<BSTEventSink<PositionPlayerEvent> *, BSTEventSink<PositionPlayerEvent> *>::operator()(BSTEventSink<PositionPlayerEvent> *const &, BSTEventSink<PositionPlayerEvent> *const &) const;
+template unsigned int BSTArray<BSTEventSink<PositionPlayerEvent> *, BSTArrayHeapAllocator>::Add(BSTEventSink<PositionPlayerEvent> *const &);
+template unsigned int BSTArray<BSTEventSink<PositionPlayerEvent> *, BSTArrayHeapAllocator>::AddUninitialized();
+template void BSTArray<BSTEventSink<PositionPlayerEvent> *, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
+template void BSTArray<BSTEventSink<PositionPlayerEvent> *, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
+template void BSTEventSource<PositionPlayerEvent>::RegisterSink(BSTEventSink<PositionPlayerEvent> *);
+template void BSTArray<BSTEventSink<PositionPlayerEvent> *, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
+template hkError & hkSingleton<hkError>::getInstance();
+#endif

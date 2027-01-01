@@ -4,4 +4,3 @@ class __declspec(dllexport) hknpVehicleDriverInputAnalogStatus;
 
 #include "havok/physics/physics/extensions/vehicle/driverinput/default/hknpvehicledefaultanalogdriverinput.h"
 
-

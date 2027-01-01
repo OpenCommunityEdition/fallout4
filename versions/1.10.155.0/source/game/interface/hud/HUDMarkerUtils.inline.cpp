@@ -18,3 +18,7 @@ template unsigned int BSTObjectArena<HUDMarkerData, BSTObjectArenaHeapAlloc, 48>
 template BSTArrayIterator<unsigned int> BSTArray<unsigned int, BSTArrayHeapAllocator>::RemoveFast(BSTArrayIterator<unsigned int>);
 template void BSTObjectArena<HUDMarkerData, BSTObjectArenaHeapAlloc, 48>::RemoveHeadPage(bool);
 template void * BSTObjectArena<HUDMarkerData, BSTObjectArenaHeapAlloc, 48>::Reserve();
+
+#ifdef BETAVERSION
+template void BSTObjectArena<HUDMarkerData, BSTObjectArenaHeapAlloc, 48>::ClearFront(bool);
+#endif

@@ -6,4 +6,3 @@ class __declspec(dllexport) NiPSysEmitterDeclinationCtlr;
 #include "gamebryo/corelibs/niparticle/nipsysemitter.h"
 #include "gamebryo/corelibs/niparticle/nipsysemitterdeclinationctlr.h"
 
-

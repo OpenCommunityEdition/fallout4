@@ -4,4 +4,3 @@ class __declspec(dllexport) NiPSysDragFieldModifier;
 
 #include "gamebryo/corelibs/niparticle/nipsysdragfieldmodifier.h"
 
-

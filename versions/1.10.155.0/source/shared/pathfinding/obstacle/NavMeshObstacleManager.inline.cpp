@@ -22,7 +22,10 @@ class __declspec(dllexport) BSSafeSleep;
 #include "shared/pathfinding/obstacle/navmeshobstaclemanager.h"
 #include "shared/pathfinding/obstacle/navmeshobstacletask.h"
 #include "shared/tesforms/gameplay/bgscollisionlayer.h"
-#include "shared/tesforms/world/tesobjectcell.h"
+#ifdef BETAVERSION
+#include "gamebryo/corelibs/nimain/bsdynamictrishape.h"
+#include "gamebryo/corelibs/nimain/nismartpointer.h"
+#endif
 
 template unsigned int BSCRC32::CRC<bhkNPCollisionObject const *>(bhkNPCollisionObject const *const &, unsigned int);
 template unsigned int BSCRC32::CRC<bhkNPCollisionObject const *>(bhkNPCollisionObject const *const &, unsigned int, BSIntToType<8>);
@@ -44,10 +47,8 @@ template void BSTScatterTableBase<BSTScatterTableTraits<unsigned int, ObstacleTa
 template void BSTScatterTableBase<BSTScatterTableTraits<bhkNPCollisionObject const *, bhkNPCollisionObject const *, BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<bhkNPCollisionObject const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<bhkNPCollisionObject const *, bhkNPCollisionObject const *, BSTSetKeyValuePolicy>>, 8>>::KillTable<void (bhkNPCollisionObject const *const &, bhkNPCollisionObject const *const &)>(void (&)(bhkNPCollisionObject const *const &, bhkNPCollisionObject const *const &), bool);
 template bool RemoveFirstEqualFast<unsigned int, ArrayEqualFunctor<unsigned int, unsigned int>, BSTArrayHeapAllocator, unsigned int>(BSTArray<unsigned int, BSTArrayHeapAllocator> &, unsigned int const &, ArrayEqualFunctor<unsigned int, unsigned int> const &);
 template bool RemoveFirstEqualFast<unsigned int, BSTArrayHeapAllocator, unsigned int>(BSTArray<unsigned int, BSTArrayHeapAllocator> &, unsigned int const &);
-template BSScrapArray<TESObjectCELL *>::BSScrapArray<TESObjectCELL *>();
 template BSScrapArray<BSTSmartPointer<NavMesh, BSTSmartPointerIntrusiveRefCount>>::BSScrapArray<BSTSmartPointer<NavMesh, BSTSmartPointerIntrusiveRefCount>>();
 template BSTArray<ObstacleTaskData *, BSTArrayHeapAllocator>::BSTArray<ObstacleTaskData *, BSTArrayHeapAllocator>();
-template BSTArray<TESObjectCELL *, BSScrapArrayAllocator>::BSTArray<TESObjectCELL *, BSScrapArrayAllocator>();
 template BSTArray<bhkNPCollisionObject const *, BSTArrayHeapAllocator>::BSTArray<bhkNPCollisionObject const *, BSTArrayHeapAllocator>();
 template BSTArray<BSTSmartPointer<NavMesh, BSTSmartPointerIntrusiveRefCount>, BSScrapArrayAllocator>::BSTArray<BSTSmartPointer<NavMesh, BSTSmartPointerIntrusiveRefCount>, BSScrapArrayAllocator>();
 template BSTDefaultScatterTable<unsigned int, ObstacleTaskData *>::BSTDefaultScatterTable<unsigned int, ObstacleTaskData *>();
@@ -200,6 +201,7 @@ template bool BSTScatterTableBase<BSTScatterTableTraits<unsigned int, ObstacleTa
 template bool BSTScatterTableBase<BSTScatterTableTraits<bhkNPCollisionObject const *, bhkNPCollisionObject const *, BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<bhkNPCollisionObject const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<bhkNPCollisionObject const *, bhkNPCollisionObject const *, BSTSetKeyValuePolicy>>, 8>>::RemoveImpl(bhkNPCollisionObject const *const &);
 template bool BSTHashMapBase<BSTHashMapTraits<unsigned int, ObstacleTaskData *, BSTDefaultScatterTable<unsigned int, ObstacleTaskData *>>>::SetAt(unsigned int const &, ObstacleTaskData *const &);
 template bool BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, ObstacleTaskData *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, ObstacleTaskData *, BSTScatterTableDefaultKVStorage>>, 8>>::SetAt(BSTScatterTableEntry<unsigned int, ObstacleTaskData *, BSTScatterTableDefaultKVStorage> *, unsigned int, BSTScatterTableEntry<unsigned int, ObstacleTaskData *, BSTScatterTableDefaultKVStorage> *);
+template bool BSTScatterTableKernel<BSTScatterTableTraits<bhkNPCollisionObject const *, bhkNPCollisionObject const *, BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<bhkNPCollisionObject const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<bhkNPCollisionObject const *, bhkNPCollisionObject const *, BSTSetKeyValuePolicy>>, 8>>::SetAt(BSTScatterTableEntry<bhkNPCollisionObject const *, bhkNPCollisionObject const *, BSTSetKeyValuePolicy> *, unsigned int, BSTScatterTableEntry<bhkNPCollisionObject const *, bhkNPCollisionObject const *, BSTSetKeyValuePolicy> *);
 template bool BSTScatterTableBase<BSTScatterTableTraits<unsigned int, ObstacleTaskData *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, ObstacleTaskData *, BSTScatterTableDefaultKVStorage>>, 8>>::SetAtImpl(unsigned int const &, ObstacleTaskData *const &);
 template bool BSTScatterTableBase<BSTScatterTableTraits<bhkNPCollisionObject const *, bhkNPCollisionObject const *, BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<bhkNPCollisionObject const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<bhkNPCollisionObject const *, bhkNPCollisionObject const *, BSTSetKeyValuePolicy>>, 8>>::SetAtImpl(bhkNPCollisionObject const *const &, bhkNPCollisionObject const *const &);
 template void BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, ObstacleTaskData *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, ObstacleTaskData *, BSTScatterTableDefaultKVStorage>>, 8>>::SetTableCounters(unsigned int);
@@ -208,7 +210,20 @@ template void BSTScatterTableDefaultKVStorage<unsigned int, ObstacleTaskData *>:
 template void BSTScatterTableEntry<unsigned int, ObstacleTaskData *, BSTScatterTableDefaultKVStorage>::SetValue(ObstacleTaskData *const &);
 template void BSTScatterTableEntry<bhkNPCollisionObject const *, bhkNPCollisionObject const *, BSTSetKeyValuePolicy>::SetValue(bhkNPCollisionObject const *const &);
 template void BSTSetKeyValuePolicy<bhkNPCollisionObject const *, bhkNPCollisionObject const *>::SetValue(bhkNPCollisionObject const *const &);
-template BSTArrayIterator<TESObjectCELL *> BSTArray<TESObjectCELL *, BSScrapArrayAllocator>::begin();
 template BSTArrayIterator<BSTSmartPointer<NavMesh, BSTSmartPointerIntrusiveRefCount>> BSTArray<BSTSmartPointer<NavMesh, BSTSmartPointerIntrusiveRefCount>, BSScrapArrayAllocator>::begin();
-template BSTArrayIterator<TESObjectCELL *> BSTArray<TESObjectCELL *, BSScrapArrayAllocator>::end();
 template BSTArrayIterator<BSTSmartPointer<NavMesh, BSTSmartPointerIntrusiveRefCount>> BSTArray<BSTSmartPointer<NavMesh, BSTSmartPointerIntrusiveRefCount>, BSScrapArrayAllocator>::end();
+
+#ifdef BETAVERSION
+template BSTArrayConstIterator<ObstacleTaskData *>::BSTArrayConstIterator(ObstacleTaskData *const *);
+template BSTArrayIterator<ObstacleTaskData *>::BSTArrayIterator(ObstacleTaskData **);
+template BSTArrayConstIterator<ObstacleTaskData *>::~BSTArrayConstIterator<ObstacleTaskData *>();
+template BSTArrayIterator<ObstacleTaskData *>::~BSTArrayIterator<ObstacleTaskData *>();
+template NiPointer<BSDynamicTriShape> & NiPointer<BSDynamicTriShape>::operator=(BSDynamicTriShape *);
+template bool BSTArrayConstIterator<ObstacleTaskData *>::operator!=(BSTArrayConstIterator<ObstacleTaskData *> const &) const;
+template ObstacleTaskData *& BSTArrayIterator<ObstacleTaskData *>::operator*() const;
+template BSTArrayIterator<ObstacleTaskData *> & BSTArrayIterator<ObstacleTaskData *>::operator++();
+template BSDynamicTriShape * NiPointer<BSDynamicTriShape>::Acquire(BSDynamicTriShape *);
+template void NiPointer<BSDynamicTriShape>::Release(BSDynamicTriShape *);
+template BSTArrayIterator<ObstacleTaskData *> BSTArray<ObstacleTaskData *, BSTArrayHeapAllocator>::begin();
+template BSTArrayIterator<ObstacleTaskData *> BSTArray<ObstacleTaskData *, BSTArrayHeapAllocator>::end();
+#endif

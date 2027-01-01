@@ -4,4 +4,3 @@ class __declspec(dllexport) hkbComputeWorldFromModelModifier;
 
 #include "havok/behavior/utilities/modifier/computeworldfrommodel/hkbcomputeworldfrommodelmodifier.h"
 
-

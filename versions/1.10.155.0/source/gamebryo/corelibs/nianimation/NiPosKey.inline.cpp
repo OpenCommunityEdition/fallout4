@@ -4,4 +4,3 @@ class __declspec(dllexport) NiPosKey;
 
 #include "gamebryo/corelibs/nianimation/niposkey.h"
 
-

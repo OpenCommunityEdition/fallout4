@@ -8,6 +8,9 @@ class __declspec(dllexport) NiControllerSequence;
 class __declspec(dllexport) BSIRagdollDriver;
 class __declspec(dllexport) NiAVObject;
 class __declspec(dllexport) hkbNode;
+#ifdef BETAVERSION
+class __declspec(dllexport) NiTimeController;
+#endif
 
 #include "bsanimation/bsanimationgraphvisitation.h"
 #include "bsanimation/bsanimationstream.h"
@@ -24,6 +27,9 @@ class __declspec(dllexport) hkbNode;
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "shared/animation/bgsfootikraycastinterfacedb.h"
 #include "shared/misc/bipedanim.h"
+#ifdef BETAVERSION
+#include "gamebryo/corelibs/nimain/nitimecontroller.h"
+#endif
 
 template bool BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount>::operator!=<BipedAnim, BSTSmartPointerIntrusiveRefCount>(BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount> const &) const;
 template void BSTArray<BSStaticStringT<260>, BSScrapArrayAllocator>::ConstructItems<BSStaticStringT<260> const &>(unsigned int, unsigned int, BSStaticStringT<260> const &);

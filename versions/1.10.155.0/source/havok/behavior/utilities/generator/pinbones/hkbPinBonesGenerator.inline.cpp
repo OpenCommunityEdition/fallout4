@@ -4,4 +4,3 @@ class __declspec(dllexport) hkbPinBonesGenerator;
 
 #include "havok/behavior/utilities/generator/pinbones/hkbpinbonesgenerator.h"
 
-

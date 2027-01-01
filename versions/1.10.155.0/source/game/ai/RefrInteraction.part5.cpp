@@ -2508,33 +2508,6 @@ void* ScalarDeletingDestructor(SyncQueueObj* object, unsigned int flags)
 }
 }   // namespace f4m_140f1e400
 
-// @f4 0x140f1e440
-// BSTCreateFactoryManager<enum RefrInteraction::INTERACT_METHOD,RefrInteraction,2>::Create   bstcreatefactory.h:79
-namespace f4m_140f1e450 {
-class BSFixedString;
-class FactoryManager_140f1e450;
-
-class FactoryCreator_140f1e450
-{
-public:
-    virtual ~FactoryCreator_140f1e450();
-    virtual void* Create();
-};
-
-FactoryManager_140f1e450* BSTSingletonImplicit_QInstance_2();
-FactoryCreator_140f1e450* BSTFactoryManager_GetFactory(FactoryManager_140f1e450* manager, const BSFixedString& name);
-
-// src: reasoned name (singleton creator table lookup by name, then the creator's Create slot)
-void* CreateByName_140f1e450(const BSFixedString& name)
-{
-    void* result = 0;
-    FactoryCreator_140f1e450* creator = BSTFactoryManager_GetFactory(BSTSingletonImplicit_QInstance_2(), name);
-    if (creator)
-        result = creator->Create();
-    return result;
-}
-}   // namespace f4m_140f1e450
-
 // @f4 0x142aadc50
 // `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615
 namespace f4m_142aadc60 {

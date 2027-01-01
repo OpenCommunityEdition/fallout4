@@ -155,3 +155,7 @@ template void AStarSearch<BSFastNavmeshTriLocation, void *, 3>::MapEntry::SetVal
 template void BSTBTreePolicy<unsigned __int64, AStarNode<BSFastNavmeshTriLocation, void *> *, AStarSearch<BSFastNavmeshTriLocation, void *, 3>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>::ShiftRight(BSTBTreePolicy<unsigned __int64, AStarNode<BSFastNavmeshTriLocation, void *> *, AStarSearch<BSFastNavmeshTriLocation, void *, 3>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>::Node *, unsigned int, unsigned int);
 template void BSTArray<void *, BSTArrayHeapAllocator>::Swap(unsigned int, unsigned int);
 template void BSTArray<BSFastNavmeshTriLocation, BSTArrayHeapAllocator>::Swap(unsigned int, unsigned int);
+
+#ifdef BETAVERSION
+template bool BSTBTreePolicy<unsigned __int64, AStarNode<BSFastNavmeshTriLocation, void *> *, AStarSearch<BSFastNavmeshTriLocation, void *, 3>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>::SetAtImpl(unsigned __int64 const &, AStarNode<BSFastNavmeshTriLocation, void *> *const &);
+#endif

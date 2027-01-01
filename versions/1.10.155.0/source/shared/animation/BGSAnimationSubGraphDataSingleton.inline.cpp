@@ -3,6 +3,9 @@
 struct __declspec(dllexport) SubgraphIdentifier;
 class __declspec(dllexport) TESForm;
 class __declspec(dllexport) BSScrapArrayAllocator;
+#ifdef BETAVERSION
+class __declspec(dllexport) BSReadWriteLock;
+#endif
 
 #include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bscoretypes.h"
@@ -20,6 +23,9 @@ class __declspec(dllexport) BSScrapArrayAllocator;
 #include "shared/formcomponents/ikeywordformbase.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/tesforms/character/bgskeyword.h"
+#ifdef BETAVERSION
+#include "bscore/bsreadwritelock.h"
+#endif
 
 template bool BSTArray<BSFixedString, BSTSmallArrayHeapAllocator<8>>::AppendTo<BSFixedString, BSTObjectArenaScrapAlloc, 32>(BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 32> &) const;
 template unsigned int BSCRC32::CRC<unsigned int>(unsigned int const &, unsigned int);
@@ -210,6 +216,7 @@ template bool BSTArray<BGSKeyword const *, BSTSmallArrayHeapAllocator<8>>::SetAl
 template bool BSTArray<BSFixedString, BSTSmallArrayHeapAllocator<8>>::SetAllocSize(unsigned int);
 template bool BSTArray<BSFixedString, BSScrapArrayAllocator>::SetAllocSize(unsigned int);
 template bool BSTHashMapBase<BSTHashMapTraits<unsigned int, unsigned int, BSTDefaultScatterTable<unsigned int, unsigned int>>>::SetAt(unsigned int const &, unsigned int const &);
+template bool BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>::SetAt(BSTScatterTableEntry<unsigned int, unsigned int, BSTScatterTableDefaultKVStorage> *, unsigned int, BSTScatterTableEntry<unsigned int, unsigned int, BSTScatterTableDefaultKVStorage> *);
 template bool BSTScatterTableBase<BSTScatterTableTraits<unsigned int, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>::SetAtImpl(unsigned int const &, unsigned int const &);
 template void BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>::SetTableCounters(unsigned int);
 template void BSTScatterTableDefaultKVStorage<unsigned int, unsigned int>::SetValue(unsigned int const &);
@@ -229,3 +236,8 @@ template BSTArrayIterator<SubGraphData> BSTArray<SubGraphData, BSTArrayHeapAlloc
 template BSTArrayConstIterator<SubGraphData> BSTArray<SubGraphData, BSTArrayHeapAllocator>::end() const;
 template BSTArrayIterator<RaceSubGraphData> BSTArray<RaceSubGraphData, BSTArrayHeapAllocator>::end();
 template BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 32>::end() const;
+
+#ifdef BETAVERSION
+template bool BSTArray<BGSKeyword const *, BSTSmallArrayHeapAllocator<8>>::AppendTo<BGSKeyword const *, BSTSmallArrayHeapAllocator<8>>(BSTArray<BGSKeyword const *, BSTSmallArrayHeapAllocator<8>> &) const;
+template bool BSTArray<BSFixedString, BSTSmallArrayHeapAllocator<8>>::AppendTo<BSFixedString, BSTSmallArrayHeapAllocator<8>>(BSTArray<BSFixedString, BSTSmallArrayHeapAllocator<8>> &) const;
+#endif

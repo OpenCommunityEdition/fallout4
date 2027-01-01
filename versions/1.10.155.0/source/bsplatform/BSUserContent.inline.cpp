@@ -151,3 +151,15 @@ template unsigned __int64 bnet::_impl::FixedVector<bnet::MediaImage, 10, 1, bnet
 template unsigned __int64 bnet::_impl::FixedVector<bnet::VCCS::Price, 8, 1, bnet::_impl::StdAllocator<bnet::VCCS::Price>>::size() const;
 template unsigned __int64 bnet::_impl::FixedVector<bnet::UgcReleaseNote, 10, 1, bnet::_impl::StdAllocator<bnet::UgcReleaseNote>>::size() const;
 template unsigned __int64 bnet::_impl::FixedVector<bnet::Platform, 10, 1, bnet::_impl::StdAllocator<bnet::Platform>>::size() const;
+
+#ifdef BETAVERSION
+template bool bnet::_impl::_detail::FixedString<char, 32, 1, 1, bnet::_impl::StdAllocator<char>>::IsUsingDynamicBuffer() const;
+template bool bnet::_impl::_detail::FixedString<char, 40, 1, 1, bnet::_impl::StdAllocator<char>>::IsUsingDynamicBuffer() const;
+template bool bnet::_impl::_detail::FixedString<char, 70, 1, 1, bnet::_impl::StdAllocator<char>>::IsUsingDynamicBuffer() const;
+template bool BSTArray<BSPlatform::BNetImage, BSTArrayHeapAllocator>::SetSize(unsigned int);
+template char const * bnet::_impl::_detail::FixedString<char, 32, 1, 1, bnet::_impl::StdAllocator<char>>::c_str() const;
+template char const * bnet::_impl::_detail::FixedString<char, 40, 1, 1, bnet::_impl::StdAllocator<char>>::c_str() const;
+template char const * bnet::_impl::_detail::FixedString<char, 70, 1, 1, bnet::_impl::StdAllocator<char>>::c_str() const;
+template unsigned __int64 std::vector<char, bnet::_impl::StdAllocator<char>>::capacity() const;
+template char const * std::vector<char, bnet::_impl::StdAllocator<char>>::data() const;
+#endif

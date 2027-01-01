@@ -4,4 +4,3 @@ class __declspec(dllexport) NiPSysModifierCtlr;
 
 #include "gamebryo/corelibs/niparticle/nipsysmodifierctlr.h"
 
-

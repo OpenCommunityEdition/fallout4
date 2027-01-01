@@ -4,4 +4,3 @@ class __declspec(dllexport) TESPackageData;
 
 #include "shared/ai/packagedata.h"
 
-

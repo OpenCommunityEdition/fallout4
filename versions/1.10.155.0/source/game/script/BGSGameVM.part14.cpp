@@ -8478,95 +8478,6 @@ GameScript::FragmentSystem* GameScript_FragmentSystem_ctor(GameScript::FragmentS
 }
 }   // namespace f4m_14137d810
 
-// @f4 0x14137d950
-// GameScript::HandlePolicy::HandlePolicy
-namespace f4m_14137d960 {
-extern "C" const unsigned char DAT_142d924a8[];
-extern "C" unsigned char DAT_143815174[];
-extern "C" unsigned char DAT_14380b2ac[];
-extern "C" unsigned char DAT_1436cdad4[];
-
-namespace GameScript {
-namespace {
-
-// Recursive spin lock: the owner id and the count, plus the combined value
-// read back after the two halves are published.
-union SpinLock {
-    struct {
-        volatile uint32_t owningThread;
-        volatile uint32_t lockCount;
-    };
-    volatile uint64_t combined;
-};
-
-// BSTHashMap's scatter-table storage in this build. The count fields, the
-// terminator pointer and the table pointer are published independently.
-#pragma pack(push, 1)
-struct ScatterTable {
-    uint8_t reserved00[12];
-    volatile uint64_t uiSizeAndFree;
-    volatile uint32_t uiLastFree;
-    void* volatile pTerminator;
-    uint8_t reserved20[8];
-    void* volatile pTable;
-};
-
-struct ScatterTableChanged {
-    uint8_t reserved00[12];
-    volatile uint64_t uiSizeAndFree;
-    uint32_t uiLastFree;
-    void* pTerminator;
-    uint8_t reserved20[8];
-    void* pTable;
-};
-#pragma pack(pop)
-
-class HandlePolicy {
-public:
-    HandlePolicy();
-
-private:
-    const unsigned char* vftable;
-    SpinLock kPersistLock;
-    ScatterTable kPersistRefCount;
-    ScatterTable kQueuedPromotes;
-    SpinLock remapLock;
-    ScatterTableChanged changedFormIDs;
-};
-
-} // namespace
-} // namespace GameScript
-
-// src: PC_PDB_2019 0x14137d960
-GameScript::HandlePolicy::HandlePolicy()
-{
-    vftable = DAT_142d924a8;
-
-    kPersistLock.owningThread = 0;
-    kPersistLock.lockCount = 0;
-    static_cast<void>(kPersistLock.combined);
-
-    kPersistRefCount.uiSizeAndFree = 0;
-    kPersistRefCount.uiLastFree = 0;
-    kPersistRefCount.pTable = nullptr;
-    kPersistRefCount.pTerminator = DAT_143815174;
-
-    kQueuedPromotes.uiSizeAndFree = 0;
-    kQueuedPromotes.uiLastFree = 0;
-    kQueuedPromotes.pTable = nullptr;
-    kQueuedPromotes.pTerminator = DAT_14380b2ac;
-
-    remapLock.owningThread = 0;
-    remapLock.lockCount = 0;
-    static_cast<void>(remapLock.combined);
-
-    changedFormIDs.uiSizeAndFree = 0;
-    changedFormIDs.pTerminator = DAT_1436cdad4;
-    changedFormIDs.uiLastFree = 0;
-    changedFormIDs.pTable = nullptr;
-}
-}   // namespace f4m_14137d960
-
 // @f4 0x14137d9d0
 // BSScript::IClientVM::IClientVM
 namespace f4m_14137d9e0 {
@@ -8988,30 +8899,6 @@ LatentCallback::LatentCallback()
 
 } // anonymous namespace
 }   // namespace f4m_14137db60
-
-// @f4 0x14137dbe0
-// GameScript::Logger::Logger   bgsgamescriptlogger.h:39
-namespace f4m_14137dbf0 {
-extern "C" void BSScript_ErrorLogger_ctor(void* self);
-extern "C" void BSFixedString_ctor_2(void* self, const char* str);
-extern "C" void* DAT_142d8f788;
-
-struct Logger_14137dbf0 {
-    void* vtable;
-    uint8_t unk08[0x98];
-    void* unkA0;
-    uint64_t unkA8;
-};
-
-extern "C" Logger_14137dbf0* GameScript_Logger_ctor(Logger_14137dbf0* self, const char* name, const char* name2)
-{
-    BSScript_ErrorLogger_ctor(self);
-    self->vtable = &DAT_142d8f788;
-    BSFixedString_ctor_2(&self->unkA0, name2);
-    self->unkA8 = 0;
-    return self;
-}
-}   // namespace f4m_14137dbf0
 
 // @f4 0x14137dc60
 // GameScript::ObjectBindPolicy::ObjectBindPolicy   bgsgamescriptobjectbindpolicy.h:28
@@ -9848,48 +9735,6 @@ uint64_t GameScript_FragmentSystem_dtor(uint64_t arg1)
     return BSTScatterTableBase_KillTable_6(arg1 + 0x8, reinterpret_cast<uintptr_t>(BSTScatterTableKernel_NoOpFunctor_11), 1);
 }
 }   // namespace f4m_14137ef30
-
-// @f4 0x14137efc0
-// GameScript::HandlePolicy::~HandlePolicy   bgsgamescripthandlepolicy.h:29
-namespace f4m_14137efd0 {
-struct Member18
-{
-	char data[0x30];
-};
-
-struct Member48
-{
-	char data[0x38];
-};
-
-struct Member80
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	void** pVtable;
-	char pad08[0x10];
-	Member18 k18;
-	Member48 k48;
-	Member80 k80;
-};
-extern void* DAT_142d924a8[];
-void BSTScatterTableBase_dtor_2(void* apThis);
-void BSTScatterTableBase_dtor_3(void* apThis);
-void BSTScatterTableBase_dtor_4(void* apThis);
-extern void* DAT_142d92298[];
-
-void GameScript_HandlePolicy_dtor(Object* apThis)
-{
-	apThis->pVtable = DAT_142d924a8;
-	BSTScatterTableBase_dtor_2(&apThis->k80);
-	BSTScatterTableBase_dtor_3(&apThis->k48);
-	BSTScatterTableBase_dtor_4(&apThis->k18);
-	apThis->pVtable = DAT_142d92298;
-}
-}   // namespace f4m_14137efd0
 
 // @f4 0x14137f020
 // `anonymous namespace'::LatentCallback::~LatentCallback
@@ -11436,59 +11281,6 @@ void* GameVM_scalar_deleting_destructor(void* apArg1, int apArg2)
 }
 }   // namespace f4m_141380840
 
-// @f4 0x141380890
-// GameScript::HandlePolicy::`scalar deleting destructor'
-namespace f4m_1413808a0 {
-extern MemoryManager DAT_1438cc980;
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
-
-struct Member18
-{
-	char data[0x30];
-};
-
-struct Member48
-{
-	char data[0x38];
-};
-
-struct Member80
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	void** pVtable;
-	char pad08[0x10];
-	Member18 k18;
-	Member48 k48;
-	Member80 k80;
-};
-extern void* DAT_142d924a8[];
-void BSTScatterTableBase_dtor_2(void* apThis);
-void BSTScatterTableBase_dtor_3(void* apThis);
-void BSTScatterTableBase_dtor_4(void* apThis);
-extern void* DAT_142d92298[];
-
-Object* GameScript_HandlePolicy_scalar_deleting_destructor(Object* apThis, unsigned int auiFlags)
-{
-	apThis->pVtable = DAT_142d924a8;
-	BSTScatterTableBase_dtor_2(&apThis->k80);
-	BSTScatterTableBase_dtor_3(&apThis->k48);
-	BSTScatterTableBase_dtor_4(&apThis->k18);
-	apThis->pVtable = DAT_142d92298;
-	if (auiFlags & 1)
-	{
-		if (DAT_1438cce00 != 2)
-			MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-		DAT_1438cc980.Deallocate(apThis, false);
-	}
-	return apThis;
-}
-}   // namespace f4m_1413808a0
-
 // @f4 0x141380910
 // BSScript::IClientVM::`scalar deleting destructor'
 namespace f4m_141380920 {
@@ -12499,67 +12291,6 @@ int GameScript_ObjectBindPolicy_GetExtraInfoSize()
     return 0;
 }
 }   // namespace f4m_1413821c0
-
-// @f4 0x141382240
-// GameScript::HandlePolicy::GetPersistCount   bgsgamescripthandlepolicy.h:108
-namespace f4m_141382250 {
-struct SpinLock
-{
-    uint32_t owner;
-    volatile long depth;
-};
-
-void BSSpinLock_Lock(SpinLock* lock, uint32_t spinCount);
-
-struct SpinLockScope
-{
-    SpinLock* lock;
-
-    void Enter(SpinLock* acquiredLock)
-    {
-        lock = acquiredLock;
-        BSSpinLock_Lock(lock, 0);
-    }
-
-    void Leave()
-    {
-        if (lock)
-        {
-            const long depth = lock->depth;
-            const long remaining = depth - 1;
-            if (remaining == 0)
-            {
-                lock->owner = 0;
-                _mm_mfence();
-                _InterlockedCompareExchange(&lock->depth, remaining, depth);
-            }
-            else
-            {
-                _InterlockedDecrement(&lock->depth);
-            }
-        }
-    }
-};
-
-struct LockedTable
-{
-    void* vtable;
-    SpinLock lock;
-    void* allocator;
-    uint32_t growth;
-    uint32_t capacity;
-    uint32_t freeCount;
-};
-
-uint32_t GameScript_HandlePolicy_GetPersistCount(LockedTable* table)
-{
-    SpinLockScope scope;
-    scope.Enter(&table->lock);
-    const uint32_t used = table->capacity - table->freeCount;
-    scope.Leave();
-    return used;
-}
-}   // namespace f4m_141382250
 
 // @f4 0x1413822a0
 // `anonymous namespace'::EventCallbackAdapter::HasCallback   bgsgamevm.cpp:345

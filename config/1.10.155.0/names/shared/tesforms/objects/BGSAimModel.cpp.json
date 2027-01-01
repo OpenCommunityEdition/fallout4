@@ -42,5 +42,14 @@
 "IFormFactory_dtor": "??1IFormFactory@@UEAA@XZ",
 "TESForm_ctor": "??0TESForm@@QEAA@XZ",
 "sAimModelFactory_f": "sAimModelFactory"
+},
+"2": {
+"?TESFile_GetChunkDataStruct@f4m_1402e4f30@@YAXPEAX0@Z": "??$GetChunkDataStruct@UData@BGSAimModel@@@TESFile@@QEAA_NAEAUData@BGSAimModel@@@Z",
+"?TESFile_GetChunkData_2@f4m_1402e4f30@@YAXPEAX0H@Z": "?GetChunkData@TESFile@@QEAA_NPEAXI@Z",
+"DAT_142c6eb78": "??_7?$ConcreteFormFactory@VBGSAimModel@@$0IN@@@6B@",
+"IFormFactory_UnregisterFormFactory": "?UnregisterFormFactory@IFormFactory@@SAXE@Z",
+"IFormFactory_dtor": "??1IFormFactory@@UEAA@XZ",
+"TESForm_ctor": "??0TESForm@@QEAA@XZ",
+"sAimModelFactory_f": "sAimModelFactory"
 }
 }

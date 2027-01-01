@@ -8,4 +8,3 @@ namespace BSScript { class __declspec(dllexport) Stack; }
 #include "bsscript/bsscriptinternalvdesctable.h"
 #include "bsscript/bsscriptstack.h"
 
-

@@ -23,3 +23,7 @@ template bool BSTArray<BSFastNavmeshEdgeHandle, BSTArrayHeapAllocator>::InitialR
 template bool BSTArray<BSFastNavmeshTriLocation, BSTArrayHeapAllocator>::InitialReserve(unsigned int);
 template bool BSTArray<BSFastNavmeshEdgeHandle, BSTArrayHeapAllocator>::InitialSetup(unsigned int, unsigned int);
 template bool BSTArray<BSFastNavmeshTriLocation, BSTArrayHeapAllocator>::InitialSetup(unsigned int, unsigned int);
+
+#ifdef BETAVERSION
+template bool BSTSmartPointer<PathingRequestLOS, BSTSmartPointerIntrusiveRefCount>::operator!() const;
+#endif

@@ -4,4 +4,3 @@ namespace BSScript { class __declspec(dllexport) Struct; }
 
 #include "bsscript/bsscriptstruct.h"
 
-

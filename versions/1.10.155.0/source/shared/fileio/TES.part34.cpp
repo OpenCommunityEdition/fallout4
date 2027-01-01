@@ -1,234 +1,65 @@
-// @f4 0x140104fc0
-// BSResource::REntryCache<BSResource::EntryCacheTraits<BGSDistantTreeBlock *,BSResource::EntryDBTraits<BGSBttDB::DBTraits,BSResource::EntryDB<BGSBttDB::DBTraits> >::CArgs,BSResource::DAP,64> >::TryRelea   bsresourceentrycache.h:646
-// src: PC_PDB_2019 0x140104fd0 (function name, parameter names)
-// src: PDB 1.10.155 (class, member, method and enumerator names, layouts)
 #include "f4_common.h"
 #include <intrin.h>
+#include "BSScrapArray.h"
+#include "BSTArray.h"
+#include "MemoryManager.h"
+#include <windows.h>
+#include <stdint.h>
 
-extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
-
-// Private stand-ins until include/ has the types.
-
-// src: PDB 1.10.155 (member, CAS, AtomicSet)
-template <class T>
-class BSTAtomicValue
-{
-public:
-    T CAS(T aNewValue, T aCompareValue)
-    {
-        return _InterlockedCompareExchange((long*)&Value, aNewValue, aCompareValue);
-    }
-    void AtomicSet(T aValue) { _InterlockedExchange((long*)&Value, aValue); }
-
-    T Value;
+// @f4 0x1401062e0
+// BSTArray<TESObjectCELL *,BSScrapArrayAllocator>::~BSTArray<TESObjectCELL *,BSScrapArrayAllocator>   bstarray.inl:155
+namespace f4m_1401062f0 {
+// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
+struct ArrayCount {
+    uint32_t size;
 };
 
-// src: PDB 1.10.155 (member, the constructor, Sleep)
-class BSSafeSleep
-{
-public:
-    BSSafeSleep() : uiCounter(0) {}
-    void Sleep()
-    {
-        if (uiCounter < 10000)
-        {
-            ++uiCounter;
-            ::Sleep(0);
-        }
-        else
-        {
-            ::Sleep(1);
-        }
-    }
+struct AllocatorArray {
+    void* allocator;
+    void* data;
+    uint32_t capacity;
+    uint32_t unknown014;
+    ArrayCount count;
 
-    unsigned int uiCounter;
+    void BSTArray_dtor_4();
 };
 
-extern unsigned char DAT_1436d4fcc[4];
+void BSScrapArrayAllocator_Deallocate(AllocatorArray* array);
+void BSTArrayBase_dtor(ArrayCount* count);
 
-class BGSDistantTreeBlock;
-
-namespace BGSBttDB
+// Frees the array's block, empties it and destroys the count.
+void AllocatorArray::BSTArray_dtor_4()
 {
-    struct DBTraits;
-}
-
-namespace BSResource
-{
-    // src: PDB 1.10.155 (enumerators)
-    enum ResourceState
-    {
-        RS_NON_EXISTENT = 0,
-        RS_SEARCHING = 0x10000000,
-        RS_LOADING = 0x20000000,
-        RS_AVAILABLE = 0x30000000,
-        RS_RELEASING = 0x40000000,
-        RS_FAILED = 0x50000000,
-        RS_NOT_SEEN = 0x60000000,
-        RS_DESTROYING = 0x70000000,
-        RS_MASK = 0x70000000
-    };
-
-    // src: PDB 1.10.155 (enumerators)
-    enum EntryCacheTryReleaseResult
-    {
-        ECTRR_SUCCESS = 0,
-        ECTRR_NO_LOCK = 1,
-        ECTRR_NO_RELEASE = 2,
-        ECTRR_NOT_FOUND = 3
-    };
-
-    // src: PDB 1.10.155 (members)
-    struct FileID
-    {
-        unsigned int uiFile;
-        unsigned int uiExt;
-    };
-
-    // src: PDB 1.10.155 (member)
-    struct ID : public FileID
-    {
-        unsigned int uiDir;
-    };
-
-    // src: PDB 1.10.155 (members, CASCtrl, QNameID)
-    struct EntryBase
-    {
-        unsigned int CASCtrl(unsigned int auiNewValue, unsigned int auiCompareValue)
-        {
-            return Ctrl.CAS(auiNewValue, auiCompareValue);
-        }
-        const ID& QNameID() const { return NameID; }
-
-        ID NameID;
-        BSTAtomicValue<volatile unsigned int> Ctrl;  // 0C
-        uint8_t unknown010[0x8];
-    };
-
-    // src: PDB 1.10.155 (members, QData)
-    template <class T, class Args>
-    class Entry : public EntryBase
-    {
-    public:
-        const T& QData() const { return Data; }
-
-        Entry* pNext;  // 18
-        T Data;        // 20
-        unsigned int UserFlags;
-    };
-
-    struct DAP;
-
-    template <class Traits>
-    class EntryDB;
-
-    template <class Traits, class Database>
-    struct EntryDBTraits
-    {
-        struct CArgs;
-    };
-
-    template <class T, class Args, class Policy, unsigned int Count>
-    struct EntryCacheTraits;
-
-    template <class Traits>
-    class REntryCache;
-
-    typedef Entry<BGSDistantTreeBlock*,
-                  EntryDBTraits<BGSBttDB::DBTraits, EntryDB<BGSBttDB::DBTraits> >::CArgs>
-        BGSDistantTreeBlockEntry;
-
-    typedef EntryCacheTraits<BGSDistantTreeBlock*,
-                             EntryDBTraits<BGSBttDB::DBTraits, EntryDB<BGSBttDB::DBTraits> >::CArgs,
-                             DAP, 64>
-        BGSDistantTreeBlockCacheTraits;
-
-    // src: PDB 1.10.155 (WRITE_MARK, members, QTombstone, ReleaseWriteCtrl, TryRelease)
-    template <>
-    class REntryCache<BGSDistantTreeBlockCacheTraits>
-    {
-    public:
-        static const unsigned int WRITE_MARK = 0x80000000;
-
-        template <class IsReleasable>
-        EntryCacheTryReleaseResult TryRelease(BGSDistantTreeBlockEntry* apEntry, IsReleasable& arIsReleasable, bool abWaitLock);
-
-    private:
-        static BGSDistantTreeBlockEntry* QTombstone()
-        {
-            // The function-local static deadbeef (four bytes, DE AD BE EF), read through its placeholder because the
-            // checker cannot bind it. src: PDB 1.10.155 (the static's name)
-            return reinterpret_cast<BGSDistantTreeBlockEntry*>(DAT_1436d4fcc);
-        }
-        void ReleaseWriteCtrl()
-        {
-            _mm_mfence();
-            Ctrl.AtomicSet(0);
-        }
-
-        BSTAtomicValue<volatile unsigned int> Ctrl;
-        BGSDistantTreeBlockEntry** ppTable;
-        unsigned int TableSize;
-        unsigned int TombstoneCount;
-        unsigned int Active;
-        unsigned int MaxActive;
-        unsigned int Misses;
-        uint8_t unknown024[0x5C];
-    };
-
-    typedef REntryCache<BGSDistantTreeBlockCacheTraits> BGSDistantTreeBlockCache;
-
-    typedef bool BGSDistantTreeBlockIsReleasable(const ID& arID, BGSDistantTreeBlock* const& arData);
-}
-
-namespace BSResource
-{
-    // src: PC_PDB_2019 0x140104fd0
-    template <>
-    EntryCacheTryReleaseResult BGSDistantTreeBlockCache::TryRelease<BGSDistantTreeBlockIsReleasable>(BGSDistantTreeBlockEntry* apEntry,
-                                                                                BGSDistantTreeBlockIsReleasable& arIsReleasable,
-                                                                                bool abWaitLock)
-    {
-        EntryCacheTryReleaseResult result = ECTRR_NO_LOCK;
-        BSSafeSleep sleeper;
-        bool retry = abWaitLock;
-        do
-        {
-            if (Ctrl.CAS(WRITE_MARK, 0) == 0)
-            {
-                _mm_mfence();
-                result = ECTRR_NO_RELEASE;
-                if (arIsReleasable(apEntry->QNameID(), apEntry->QData()) && apEntry->CASCtrl(RS_DESTROYING, RS_RELEASING) == RS_RELEASING)
-                {
-                unsigned int count = TableSize;
-                unsigned int mask = TableSize - 1;
-                unsigned int index = apEntry->QNameID().uiFile & mask;
-                result = ECTRR_NOT_FOUND;
-                do
-                {
-                    BGSDistantTreeBlockEntry* pEntry = ppTable[index];
-                    if (pEntry == apEntry)
-                    {
-                        ppTable[index] = QTombstone();
-                        ++TombstoneCount;
-                        --Active;
-                        result = ECTRR_SUCCESS;
-                        break;
-                    }
-                    if (!pEntry)
-                        count = 1;
-                    else
-                        index = (index * 5 + 1) & mask;
-                } while (--count != 0);
-                }
-                ReleaseWriteCtrl();
-                retry = false;
-            }
-            else if (retry)
-            {
-                sleeper.Sleep();
-            }
-        } while (retry);
-        return result;
+    if (data) {
+        BSScrapArrayAllocator_Deallocate(this);
+        count.size = 0;
     }
+    BSTArrayBase_dtor(&count);
 }
+}   // namespace f4m_1401062f0
+
+// @f4 0x140106310
+// BSTArray<TESObjectCELL *,BSTArrayHeapAllocator>::~BSTArray<TESObjectCELL *,BSTArrayHeapAllocator>   bstarray.inl:155
+namespace f4m_140106320 {
+struct TESObjectCELL;  // TESObjectCELL
+// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
+void BSTArrayBase_dtor(BSTArrayBase* array);
+// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
+void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
+
+// BSTArray<TESObjectCELL*, BSTArrayHeapAllocator>
+struct TESObjectCELLPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
+    void BSTArray_dtor_5();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
+};
+
+// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
+void TESObjectCELLPtrArray::BSTArray_dtor_5()
+{
+    if (data) {
+        Deallocate();
+        size = 0;
+    }
+    BSTArrayBase_dtor(this);
+    BSTArrayHeapAllocator_dtor(this);
+}
+}   // namespace f4m_140106320

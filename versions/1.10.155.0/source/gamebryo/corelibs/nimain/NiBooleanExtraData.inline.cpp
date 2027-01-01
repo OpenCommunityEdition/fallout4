@@ -4,4 +4,3 @@ class __declspec(dllexport) NiBooleanExtraData;
 
 #include "gamebryo/corelibs/nimain/nibooleanextradata.h"
 
-

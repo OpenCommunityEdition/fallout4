@@ -18,6 +18,9 @@ class __declspec(dllexport) BSTimer;
 #include "shared/nvflex/nvflex.local.h"
 #include "shared/tesforms/objects/bgsexplosion.h"
 #include "shared/tesforms/objects/bgsprojectile.h"
+#ifdef BETAVERSION
+#include "gamebryo/corelibs/nimain/nicolor.h"
+#endif
 
 template void BSTArray<NVFlex::SpawnCreatureEvent, BSTArrayHeapAllocator>::ConstructItems<NVFlex::SpawnCreatureEvent const &>(unsigned int, unsigned int, NVFlex::SpawnCreatureEvent const &);
 template void BSTArray<NVFlex::SpawnDebrisEvent, BSTArrayHeapAllocator>::ConstructItems<NVFlex::SpawnDebrisEvent const &>(unsigned int, unsigned int, NVFlex::SpawnDebrisEvent const &);
@@ -78,3 +81,11 @@ template BSTArrayIterator<NVFlex::SpawnExplosionEvent> BSTArray<NVFlex::SpawnExp
 template BSTArrayIterator<NVFlex::SpawnCreatureEvent> BSTArray<NVFlex::SpawnCreatureEvent, BSTArrayHeapAllocator>::end();
 template BSTArrayIterator<NVFlex::SpawnDebrisEvent> BSTArray<NVFlex::SpawnDebrisEvent, BSTArrayHeapAllocator>::end();
 template BSTArrayIterator<NVFlex::SpawnExplosionEvent> BSTArray<NVFlex::SpawnExplosionEvent, BSTArrayHeapAllocator>::end();
+
+#ifdef BETAVERSION
+template BSTArray<unsigned short, BSTArrayHeapAllocator>::BSTArray<unsigned short, BSTArrayHeapAllocator>();
+template BSTArray<NiColorA, BSTArrayHeapAllocator>::BSTArray<NiColorA, BSTArrayHeapAllocator>();
+template BSTArray<NiColorA, BSTArrayHeapAllocator>::~BSTArray<NiColorA, BSTArrayHeapAllocator>();
+template void BSTArray<NiColorA, BSTArrayHeapAllocator>::Clear(bool);
+template void BSTArray<NiColorA, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
+#endif

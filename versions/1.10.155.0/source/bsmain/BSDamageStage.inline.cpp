@@ -4,4 +4,3 @@ class __declspec(dllexport) BSDamageStage;
 
 #include "bsmain/bsdamagestage.h"
 
-

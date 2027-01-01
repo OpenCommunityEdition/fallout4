@@ -6,4 +6,3 @@ class __declspec(dllexport) NiFloatsExtraDataController;
 #include "gamebryo/corelibs/nianimation/niextradatacontroller.h"
 #include "gamebryo/corelibs/nianimation/nifloatsextradatacontroller.h"
 
-

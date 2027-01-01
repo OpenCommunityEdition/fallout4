@@ -8,6 +8,10 @@ class __declspec(dllexport) BSMultiIndexTriShape;
 #include "bsshader/bsshaderproperty.h"
 #include "gamebryo/corelibs/nimain/niproperty.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
+#ifdef BETAVERSION
+#include "bscore/bscoretypes.h"
+#include "bsshader/bsmultiindextrishapeutils.local.h"
+#endif
 
 template BSTArrayConstIterator<NiPointer<NiProperty>>::BSTArrayConstIterator(NiPointer<NiProperty> const *);
 template BSTArrayIterator<NiPointer<NiProperty>>::BSTArrayIterator(NiPointer<NiProperty> *);
@@ -26,3 +30,7 @@ template void NiPointer<BSMultiIndexTriShape>::Release(BSMultiIndexTriShape *);
 template BSTArrayIterator<NiPointer<NiProperty>> BSTArray<NiPointer<NiProperty>, BSTArrayHeapAllocator>::begin();
 template BSTArrayIterator<NiPointer<NiProperty>> BSTArray<NiPointer<NiProperty>, BSTArrayHeapAllocator>::end();
 template NiProperty * NiPointer<NiProperty>::getPtr() const;
+
+#ifdef BETAVERSION
+template BSContainer::ForEachResult BSTArray<NiPointer<NiProperty>, BSTArrayHeapAllocator>::ForEach<BSMultiIndexTriShapeUtils::DoSetShaderProperty>(BSMultiIndexTriShapeUtils::DoSetShaderProperty &);
+#endif

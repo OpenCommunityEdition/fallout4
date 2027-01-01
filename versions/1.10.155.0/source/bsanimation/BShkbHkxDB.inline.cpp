@@ -2,6 +2,9 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) BSAnimationDBData;
 class __declspec(dllexport) hkLoader;
+#ifdef BETAVERSION
+namespace BSResource { class __declspec(dllexport) Stream; }
+#endif
 
 #include "bsanimation/bsanimationdbdata.h"
 #include "bsanimation/bshkbglobaltransitiondata.h"
@@ -111,6 +114,7 @@ template bool BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCou
 template BSTScatterTableEntry<BSFixedString, IBSTCreator<BSAnimationDBData> const *, BSTScatterTableDefaultKVStorage> * StaticAllocator<BSTScatterTableEntry<BSFixedString, IBSTCreator<BSAnimationDBData> const *, BSTScatterTableDefaultKVStorage>, 32>::Allocate(unsigned int) const;
 template void BSTArray<LoadedBehavior, BSTSmallArrayHeapAllocator<8>>::Clear(bool);
 template void BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, IBSTCreator<BSAnimationDBData> const *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTStaticHashMapBase<BSFixedString, IBSTCreator<BSAnimationDBData> const *, 32, BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<BSFixedString, IBSTCreator<BSAnimationDBData> const *, BSTScatterTableDefaultKVStorage>>, 32>>::ConstructEntry(BSTScatterTableEntry<BSFixedString, IBSTCreator<BSAnimationDBData> const *, BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<BSFixedString, IBSTCreator<BSAnimationDBData> const *, BSTScatterTableDefaultKVStorage> *, BSFixedString const &, IBSTCreator<BSAnimationDBData> const *const &);
+template BSAnimationDBData * BSTCreateFactoryManager<BSFixedString, BSAnimationDBData, 32>::Create(BSFixedString const &);
 template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned short, hkbStateMachine *, BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<unsigned short, hkbStateMachine *, BSTScatterTableDefaultKVStorage> *) const;
 template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, int, BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<BSFixedString, int, BSTScatterTableDefaultKVStorage> *) const;
 template void StaticAllocator<BSTScatterTableEntry<BSFixedString, IBSTCreator<BSAnimationDBData> const *, BSTScatterTableDefaultKVStorage>, 32>::Deallocate(BSTScatterTableEntry<BSFixedString, IBSTCreator<BSAnimationDBData> const *, BSTScatterTableDefaultKVStorage> *) const;

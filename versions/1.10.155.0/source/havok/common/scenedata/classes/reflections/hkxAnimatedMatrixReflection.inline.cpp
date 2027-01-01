@@ -4,4 +4,3 @@ class __declspec(dllexport) hkxAnimatedMatrix;
 
 #include "havok/source/common/scenedata/attributes/hkxanimatedmatrix.h"
 
-

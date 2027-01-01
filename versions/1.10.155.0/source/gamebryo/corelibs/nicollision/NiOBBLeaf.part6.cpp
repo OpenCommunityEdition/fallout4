@@ -405,25 +405,3 @@ int NiOBBLeaf::FaceFaceCollision(NiOBBLeaf* pTestLeaf, NiAVObject* pkRoot0, NiAV
     return 0;
 }
 }   // namespace f4m_141c07460
-
-// @f4 0x141c07630
-// NiPick::Record::SetNormal   nipick.inl:285
-namespace f4m_141c07640 {
-struct Components
-{
-    float first;
-    float second;
-    float third;
-};
-
-struct ParameterBlock
-{
-    unsigned char header[0x14];
-    Components components;
-};
-
-void NiPick_Record_SetNormal(ParameterBlock* block, const Components& components)
-{
-    block->components = components;
-}
-}   // namespace f4m_141c07640

@@ -4,4 +4,3 @@ class __declspec(dllexport) BSEyeCenterExtraData;
 
 #include "bsshader/bseyecenterextradata.h"
 
-

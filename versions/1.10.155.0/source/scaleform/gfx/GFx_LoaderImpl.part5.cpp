@@ -1336,30 +1336,6 @@ namespace Scaleform
 }
 }   // namespace f4m_14212b530
 
-// @f4 0x14212b7c0
-// Scaleform::GFx::LogBase<Scaleform::GFx::LoaderImpl>::`scalar deleting destructor'
-namespace f4m_14212b7d0 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-};
-
-extern unsigned char DAT_142eb9f38[];
-void op_delete(Object*, unsigned char);
-
-void* GFx_LogBase_scalar_deleting_destructor(Object* apArg1, unsigned char apArg2)
-{
-    apArg1->m0 = DAT_142eb9f38;
-    if ((apArg2 & 1) != 0)
-    {
-        op_delete(apArg1, apArg2);
-    }
-    return apArg1;
-}
-}   // namespace f4m_14212b7d0
-
 // @f4 0x14212b7f0
 // Scaleform::RefCountBase<Scaleform::GFx::LoaderImpl,2>::`scalar deleting destructor'
 namespace f4m_14212b800 {
@@ -2655,16 +2631,6 @@ void* Obj_14212dc90::GFx_LoadStates_GetZlibSupport()
 }
 }   // namespace f4m_14212dc90
 
-// @f4 0x14212e570
-// Scaleform::GFx::LogBase<Scaleform::GFx::LoaderImpl>::IsVerboseActionErrors   gfx_log.h:183
-namespace f4m_14212e580 {
-// Constant affirmative answer for the interior-cell world location query.
-bool GFx_LogBase_IsVerboseActionErrors()
-{
-    return true;
-}
-}   // namespace f4m_14212e580
-
 // @f4 0x14212e580
 // Scaleform::GFx::ParseControl::IsVerboseParse   gfx_loader.h:680
 namespace f4m_14212e590 {
@@ -2863,40 +2829,6 @@ void Scaleform_Log_LogMessage(Formatter_14212e760* self, const char* format, ...
     self->format(&flags, format, args);
 }
 }   // namespace f4m_14212e760
-
-// @f4 0x14212e790
-// Scaleform::GFx::LogBase<Scaleform::GFx::Stream>::LogParse   gfx_log.h:252
-namespace f4m_14212e7a0 {
-// src: PC_PDB_2019 0x14212e7a0
-
-namespace Scaleform
-{
-    namespace GFx
-    {
-        class Stream
-        {
-        };
-
-        // A log sink; the parse log takes printf-style arguments.
-        template <class T>
-        class LogBase
-        {
-        public:
-            void LogParse(char const* pfmt, ...) const;
-        };
-
-        template <class T>
-        void LogBase<T>::LogParse(char const* pfmt, ...) const
-        {
-            va_list args;
-            va_start(args, pfmt);
-            va_end(args);
-        }
-
-        template class LogBase<Stream>;
-    }
-}
-}   // namespace f4m_14212e7a0
 
 // @f4 0x14212e7b0
 // Scaleform::GFx::MovieImageLoadTask::OnAbandon   gfx_loaderimpl.cpp:670

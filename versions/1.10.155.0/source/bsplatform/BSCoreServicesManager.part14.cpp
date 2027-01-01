@@ -1031,46 +1031,6 @@ void std_allocator_deallocate_2(void*, void* block)
 }
 }   // namespace f4m_1425ddd20
 
-// @f4 0x142984c40
-// `bnet::CallbackFactory::Create<bnet::CallbackBind<bnet::Callback<bnet::UniquePtr<bnet::Status::ExtServerStatusResult>,bnet::HttpResponseInfo>,BSPlatform::BSCoreServicesManager>,bnet::CallbackBind<bnet
-namespace f4m_142b462b0 {
-extern void* DAT_1438bbd88;
-void* impl_StringUtil_CodePointLength(const char*);
-
-void Create_1_dtor_1()
-{
-    DAT_1438bbd88 = impl_StringUtil_CodePointLength(":");
-}
-}   // namespace f4m_142b462b0
-
-// @f4 0x142984db0
-// `bnet::_impl::_detail::FixedString<char,50,1,1,bnet::_impl::StdAllocator<char> >::FixedString<char,50,1,1,bnet::_impl::StdAllocator<char> >'::`1'::dtor$0
-namespace f4m_142b46420 {
-void destroy_Generic_object();
-int atexit_f(void (*fn)());
-
-// src: RTTI (the destroyed object std_Error_objects_Generic_object is statically initialised with the std::_Generic_error_category vtable)
-// Registers the exit-time destructor of that std::_Generic_error_category object (this unit's copy of the registration).
-int RegisterExitDestructor_std_Generic_error_category_142b46420()
-{
-    return atexit_f(destroy_Generic_object);
-}
-}   // namespace f4m_142b46420
-
-// @f4 0x142984dc0
-// `bnet::_impl::_detail::FixedString<char,64,1,1,bnet::_impl::StdAllocator<char> >::FixedString<char,64,1,1,bnet::_impl::StdAllocator<char> >'::`1'::dtor$0
-namespace f4m_142b46430 {
-void destroy_Iostream_object();
-int atexit_f(void (*fn)());
-
-// src: RTTI (the destroyed object std_Error_objects_Iostream_object is statically initialised with the std::_Iostream_error_category vtable)
-// Registers the exit-time destructor of that std::_Iostream_error_category object (this unit's copy of the registration).
-int RegisterExitDestructor_std_Iostream_error_category_142b46430()
-{
-    return atexit_f(destroy_Iostream_object);
-}
-}   // namespace f4m_142b46430
-
 // @f4 0x142984dd0
 // `std::function<void __cdecl(enum BSPlatform::BNetResult,unsigned __int64,BSPlatform::BSExternalServerStatusInfo const &)>::function<void __cdecl(enum BSPlatform::BNetResult,unsigned __int64,BSPlatform
 namespace f4m_142b46440 {
@@ -1134,84 +1094,6 @@ int RegisterExitDestructor_std_Iostream_error_category_142b46480()
     return atexit_f(DAT_142c06810);
 }
 }   // namespace f4m_142b46480
-
-// @f4 0x142984e20
-// `bnet::Callback<bnet::UniquePtr<bnet::_impl::FixedVector<bnet::CMS::Message,5,1,bnet::_impl::StdAllocator<bnet::CMS::Message> > >,bnet::HttpResponseInfo>::~Callback<bnet::UniquePtr<bnet::_impl::FixedV
-namespace f4m_142b46490 {
-void DAT_142c06820();
-int atexit_f(void (*fn)());
-
-// src: RTTI (the destroyed object std_Error_objects_System_object is statically initialised with the std::_System_error_category vtable)
-// Registers the exit-time destructor of that std::_System_error_category object (this unit's copy of the registration).
-int RegisterExitDestructor_std_System_error_category_142b46490()
-{
-    return atexit_f(DAT_142c06820);
-}
-}   // namespace f4m_142b46490
-
-// @f4 0x142984e30
-// `bnet::Callback<bnet::UniquePtr<bnet::Status::ExtServerStatusResult>,bnet::HttpResponseInfo>::~Callback<bnet::UniquePtr<bnet::Status::ExtServerStatusResult>,bnet::HttpResponseInfo>'::`1'::dtor$0
-namespace f4m_142b464a0 {
-extern void* std_num_put_id;
-
-void Callback_1_dtor_0()
-{
-    std_num_put_id = 0;
-}
-}   // namespace f4m_142b464a0
-
-// @f4 0x142984e40
-// `bnet::CallbackBind<bnet::Callback<bnet::UniquePtr<bnet::_impl::FixedVector<bnet::CMS::Message,5,1,bnet::_impl::StdAllocator<bnet::CMS::Message> > >,bnet::HttpResponseInfo>,BSPlatform::BSCoreServicesM
-namespace f4m_142b464b0 {
-extern __int64 std_num_put_id_2;
-
-void CallbackBind_1_dtor_1()
-{
-	std_num_put_id_2 = 0;
-}
-}   // namespace f4m_142b464b0
-
-// @f4 0x142984e50
-// `bnet::CallbackBind<bnet::Callback<bnet::UniquePtr<bnet::Status::ExtServerStatusResult>,bnet::HttpResponseInfo>,BSPlatform::BSCoreServicesManager>::~CallbackBind<bnet::Callback<bnet::UniquePtr<bnet::S
-namespace f4m_142b464c0 {
-void DAT_142c06830();
-int atexit_f(void (*fn)());
-
-// src: RTTI (the destroyed object std_Error_objects_Generic_object is statically initialised with the std::_Generic_error_category vtable)
-// Registers the exit-time destructor of that std::_Generic_error_category object (this unit's copy of the registration).
-int RegisterExitDestructor_std_Generic_error_category_142b464c0()
-{
-    return atexit_f(DAT_142c06830);
-}
-}   // namespace f4m_142b464c0
-
-// @f4 0x142984e60
-// `bnet::Callback<bnet::UniquePtr<bnet::_impl::FixedVector<bnet::CMS::Message,5,1,bnet::_impl::StdAllocator<bnet::CMS::Message> > >,bnet::HttpResponseInfo>::`scalar deleting destructor''::`1'::dtor$0
-namespace f4m_142b464d0 {
-void DAT_142c06840();
-int atexit_f(void (*fn)());
-
-// src: RTTI (the destroyed object std_Error_objects_Iostream_object is statically initialised with the std::_Iostream_error_category vtable)
-// Registers the exit-time destructor of that std::_Iostream_error_category object (this unit's copy of the registration).
-int RegisterExitDestructor_std_Iostream_error_category_142b464d0()
-{
-    return atexit_f(DAT_142c06840);
-}
-}   // namespace f4m_142b464d0
-
-// @f4 0x142984e70
-// `bnet::Callback<bnet::UniquePtr<bnet::Status::ExtServerStatusResult>,bnet::HttpResponseInfo>::`scalar deleting destructor''::`1'::dtor$0
-namespace f4m_142b464e0 {
-void DAT_142c06850();
-int atexit_f(void (*fn)());
-
-// src: RTTI (the destroyed object std_Error_objects_System_object is statically initialised with the std::_System_error_category vtable)
-// Registers the exit-time destructor of that std::_System_error_category object (this unit's copy of the registration).
-int RegisterExitDestructor_std_System_error_category_142b464e0()
-{
-    return atexit_f(DAT_142c06850);
-}
-}   // namespace f4m_142b464e0
 
 // @f4 0x142984e80
 // `bnet::CallbackBind<bnet::Callback<bnet::UniquePtr<bnet::_impl::FixedVector<bnet::CMS::Message,5,1,bnet::_impl::StdAllocator<bnet::CMS::Message> > >,bnet::HttpResponseInfo>,BSPlatform::BSCoreServicesM

@@ -4,4 +4,3 @@ class __declspec(dllexport) BSGetTimeStepModifier;
 
 #include "havok/behavior/custom/modifier/bsgettimestep/bsgettimestepmodifier.h"
 
-

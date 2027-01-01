@@ -1,6 +1,8 @@
 // The inline functions and templates of headers that the original's compiler wrote out for GFx_LoaderImpl.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 #include "scaleform/gfx/gfx_loaderimpl.h"
+#include "scaleform/gfx/gfx_log.h"
+#include "scaleform/gfx/gfx_stream.h"
 #include "scaleform/kernel/sf_allocator.h"
 #include "scaleform/kernel/sf_array.h"
 #include "scaleform/kernel/sf_hash.h"
@@ -16,6 +18,7 @@ template Scaleform::HashSetBase<Scaleform::GFx::StateBagImpl::StatePtr, Scalefor
 template Scaleform::ArrayBase<Scaleform::ArrayData<unsigned long, Scaleform::AllocatorGH<unsigned long, 2>, Scaleform::ArrayDefaultPolicy>>::~ArrayBase<Scaleform::ArrayData<unsigned long, Scaleform::AllocatorGH<unsigned long, 2>, Scaleform::ArrayDefaultPolicy>>();
 template Scaleform::ArrayData<unsigned long, Scaleform::AllocatorGH<unsigned long, 2>, Scaleform::ArrayDefaultPolicy>::~ArrayData<unsigned long, Scaleform::AllocatorGH<unsigned long, 2>, Scaleform::ArrayDefaultPolicy>();
 template Scaleform::ArrayDataBase<unsigned long, Scaleform::AllocatorGH<unsigned long, 2>, Scaleform::ArrayDefaultPolicy>::~ArrayDataBase<unsigned long, Scaleform::AllocatorGH<unsigned long, 2>, Scaleform::ArrayDefaultPolicy>();
+template Scaleform::GFx::LogBase<Scaleform::GFx::LoaderImpl>::~LogBase<Scaleform::GFx::LoaderImpl>();
 template Scaleform::Array<unsigned long, 2, Scaleform::ArrayDefaultPolicy> const & Scaleform::Array<unsigned long, 2, Scaleform::ArrayDefaultPolicy>::operator=(Scaleform::Array<unsigned long, 2, Scaleform::ArrayDefaultPolicy> const &);
 template Scaleform::ArrayBase<Scaleform::ArrayData<unsigned long, Scaleform::AllocatorGH<unsigned long, 2>, Scaleform::ArrayDefaultPolicy>> const & Scaleform::ArrayBase<Scaleform::ArrayData<unsigned long, Scaleform::AllocatorGH<unsigned long, 2>, Scaleform::ArrayDefaultPolicy>>::operator=(Scaleform::ArrayBase<Scaleform::ArrayData<unsigned long, Scaleform::AllocatorGH<unsigned long, 2>, Scaleform::ArrayDefaultPolicy>> const &);
 template void Scaleform::HashSet<Scaleform::GFx::StateBagImpl::StatePtr, Scaleform::GFx::StateBagImpl::StatePtrHashOp, Scaleform::GFx::StateBagImpl::StatePtrHashOp, Scaleform::AllocatorGH<Scaleform::GFx::StateBagImpl::StatePtr, 2>, Scaleform::HashsetCachedEntry<Scaleform::GFx::StateBagImpl::StatePtr, Scaleform::GFx::StateBagImpl::StatePtrHashOp>>::operator=(Scaleform::HashSet<Scaleform::GFx::StateBagImpl::StatePtr, Scaleform::GFx::StateBagImpl::StatePtrHashOp, Scaleform::GFx::StateBagImpl::StatePtrHashOp, Scaleform::AllocatorGH<Scaleform::GFx::StateBagImpl::StatePtr, 2>, Scaleform::HashsetCachedEntry<Scaleform::GFx::StateBagImpl::StatePtr, Scaleform::GFx::StateBagImpl::StatePtrHashOp>> const &);
@@ -41,8 +44,12 @@ template unsigned __int64 Scaleform::ArrayBase<Scaleform::ArrayData<unsigned lon
 template unsigned __int64 Scaleform::HashSetBase<Scaleform::GFx::StateBagImpl::StatePtr, Scaleform::GFx::StateBagImpl::StatePtrHashOp, Scaleform::GFx::StateBagImpl::StatePtrHashOp, Scaleform::AllocatorGH<Scaleform::GFx::StateBagImpl::StatePtr, 2>, Scaleform::HashsetCachedEntry<Scaleform::GFx::StateBagImpl::StatePtr, Scaleform::GFx::StateBagImpl::StatePtrHashOp>>::GetSize() const;
 template bool Scaleform::HashSetBase<Scaleform::GFx::StateBagImpl::StatePtr, Scaleform::GFx::StateBagImpl::StatePtrHashOp, Scaleform::GFx::StateBagImpl::StatePtrHashOp, Scaleform::AllocatorGH<Scaleform::GFx::StateBagImpl::StatePtr, 2>, Scaleform::HashsetCachedEntry<Scaleform::GFx::StateBagImpl::StatePtr, Scaleform::GFx::StateBagImpl::StatePtrHashOp>>::IsEmpty() const;
 template bool Scaleform::HashSetBase<Scaleform::GFx::StateBagImpl::StatePtr, Scaleform::GFx::StateBagImpl::StatePtrHashOp, Scaleform::GFx::StateBagImpl::StatePtrHashOp, Scaleform::AllocatorGH<Scaleform::GFx::StateBagImpl::StatePtr, 2>, Scaleform::HashsetCachedEntry<Scaleform::GFx::StateBagImpl::StatePtr, Scaleform::GFx::StateBagImpl::StatePtrHashOp>>::ConstIterator::IsEnd() const;
+template bool Scaleform::GFx::LogBase<Scaleform::GFx::Stream>::IsLogNotNull() const;
 template bool Scaleform::ConstructorMov<unsigned long>::IsMovable();
 template bool Scaleform::List<Scaleform::GFx::LoadProcessNode, Scaleform::GFx::LoadProcessNode>::IsNull(Scaleform::GFx::LoadProcessNode const *) const;
+template bool Scaleform::GFx::LogBase<Scaleform::GFx::LoaderImpl>::IsVerboseActionErrors() const;
+template void Scaleform::GFx::LogBase<Scaleform::GFx::Stream>::LogParse(char const *, ...) const;
+template bool Scaleform::GFx::LogBase<Scaleform::GFx::Stream>::P_IsVerboseParse() const;
 template void Scaleform::ArrayBase<Scaleform::ArrayData<unsigned long, Scaleform::AllocatorGH<unsigned long, 2>, Scaleform::ArrayDefaultPolicy>>::PushBack(unsigned long const &);
 template void Scaleform::ArrayData<unsigned long, Scaleform::AllocatorGH<unsigned long, 2>, Scaleform::ArrayDefaultPolicy>::PushBack(unsigned long const &);
 template void Scaleform::List<Scaleform::GFx::LoadProcessNode, Scaleform::GFx::LoadProcessNode>::PushBack(Scaleform::GFx::LoadProcessNode *);

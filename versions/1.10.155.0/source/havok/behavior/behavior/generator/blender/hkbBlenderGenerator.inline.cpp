@@ -103,3 +103,8 @@ template void hkArray<hkbBlenderGenerator::ChildInternalState, hkContainerHeapAl
 template hkbBoneWeightArray * hkRefPtr<hkbBoneWeightArray>::val() const;
 template hkBool hkLocalArray<hkbGenerator *>::wasReallocated() const;
 template hkBool hkLocalArray<hkbGeneratorSyncInfo *>::wasReallocated() const;
+
+#ifdef BETAVERSION
+template void hkArrayBase<float>::_pushBack(hkMemoryAllocator &, float const &);
+template void hkArray<float, hkContainerHeapAllocator>::pushBack(float const &);
+#endif

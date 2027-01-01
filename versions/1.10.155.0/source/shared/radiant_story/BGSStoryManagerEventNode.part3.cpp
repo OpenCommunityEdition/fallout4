@@ -243,47 +243,6 @@ const char* BGSStoryManagerEventNode::BGSStoryManagerEventNode_GetFormEditorID()
 }
 }   // namespace f4m_1407f19d0
 
-// @f4 0x1407f1b40
-// BGSStoryManagerEventNode::~BGSStoryManagerEventNode   bgsstorymanagereventnode.h:38
-namespace f4m_1407f1b50 {
-extern void* DAT_142d03cc8[];
-void BGSStoryManagerNodeBase_ClearData(void* apThis);
-void BGSStoryManagerBranchNode_dtor(void* apThis);
-
-void BGSStoryManagerEventNode_dtor(void** apThis)
-{
-	*apThis = DAT_142d03cc8;
-	BGSStoryManagerNodeBase_ClearData(apThis);
-	BGSStoryManagerBranchNode_dtor(apThis);
-}
-}   // namespace f4m_1407f1b50
-
-// @f4 0x1407f1c50
-// BGSStoryManagerEventNode::`scalar deleting destructor'
-namespace f4m_1407f1c60 {
-void BGSStoryManagerNodeBase_ClearData(void* object);
-extern const void* const DAT_142d03cc8[];
-void BGSStoryManagerBranchNode_dtor(void* object);
-extern unsigned char DAT_1438cc980[];
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
-
-// src: RTTI BGSStoryManagerEventNode; REASONED destroys the object and conditionally releases its storage.
-void* DeleteBGSStoryManagerEventNode(void* object, uint32_t flags) {
-    *static_cast<const void* const**>(object) = DAT_142d03cc8;
-    BGSStoryManagerNodeBase_ClearData(object);
-    BGSStoryManagerBranchNode_dtor(object);
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, object, false);
-    }
-    return object;
-}
-}   // namespace f4m_1407f1c60
-
 // @f4 0x142a6b210
 // `anonymous namespace'::`dynamic initializer for 'sStoryEventNodeFactory''   bgsstorymanagereventnode.cpp:17
 namespace f4m_142a6b220 {

@@ -378,8 +378,6 @@
 "?NiObjectNET_GetExtraData@f4m_141d2b4b0@@YA_K_K0@Z": "?GetExtraData@NiObjectNET@@QEBAPEAVNiExtraData@@AEBVBSFixedString@@@Z",
 "?NiObjectNET_SetName@f4m_141d28150@@YAXPEAVNiObjectNET@1@$$QEAVBSFixedString@@@Z": "?SetName@NiObjectNET@@QEAAXAEBVBSFixedString@@@Z",
 "?NiPSysMeshEmitter_ms_RTTI@f4m_141d2d3b0@@3VNiRTTI@1@B": "?ms_RTTI@NiPSysMeshEmitter@@2VNiRTTI@@B",
-"?NiPick_Record_SetTexture@Unk141d30700@f4m_141d30700@@QEAAXPEBUUnk141d30700Pair@2@@Z": "?SetTexture@Record@NiPick@@QEAAXAEBVNiPoint2@@@Z",
-"?NiPick_Record_SetTriangleIndex@F4_141d30710@f4m_141d30710@@QEAAXG@Z": "?SetTriangleIndex@Record@NiPick@@QEAAXG@Z",
 "?PackVertexData@Utility@BSGraphics@f4m_141d23c10@@YA_KIPEAVNiPoint3@@PEAVNiPoint2@@PEAVNiColorA@3@00022PEAE22PEAMPEADAEAIPEAGI7I@Z": "?PackVertexData@Utility@BSGraphics@@YA_KIPEAVNiPoint3@@PEAVNiPoint2@@PEAVNiColorA@@00022PEAE22PEAMPEADAEAIPEAGI7I@Z",
 "?PackVertexData@Utility@BSGraphics@f4m_141d26960@@YA_KIPEAVNiPoint3@@PEAVNiPoint2@3@PEAVNiColorA@3@00022PEAE22PEAMPEADAEAIPEAGI7I@Z": "?PackVertexData@Utility@BSGraphics@@YA_KIPEAVNiPoint3@@PEAVNiPoint2@@PEAVNiColorA@@00022PEAE22PEAMPEADAEAIPEAGI7I@Z",
 "?PackVertexData@Utility@BSGraphics@f4m_141d26d40@@YA_KIPEAVNiPoint3@@PEAVNiPoint2@3@PEAVNiColorA@3@00022PEAE22PEAMPEADAEAIPEAGI7I@Z": "?PackVertexData@Utility@BSGraphics@@YA_KIPEAVNiPoint3@@PEAVNiPoint2@@PEAVNiColorA@@00022PEAE22PEAMPEADAEAIPEAGI7I@Z",

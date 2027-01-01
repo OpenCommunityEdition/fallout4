@@ -186,44 +186,6 @@ uint32_t TESForm_GetFormID(Source14* self)
 }
 }   // namespace f4m_1400234c0
 
-// @f4 0x140026160
-// BSTBTreePolicy<BSFixedString,Setting *,SettingCollectionMap<Setting>::Entry,BSTObjectArenaHeapAlloc,128,0>::SetAtImpl   bstbtree.h:259
-namespace f4m_140026160 {
-struct Chunk {
-    char pad[0x40];
-    Chunk* next;
-    char pad2[0x20];
-    uint32_t zero;
-};
-struct S {
-    uint32_t a;
-    uint32_t count;
-    Chunk* cur;
-    Chunk* free;
-};
-extern Chunk* BSTObjectArenaHeapAlloc_Allocate(void*, uint32_t);
-extern void BSTBTreePolicy_InsertEntry(S*, Chunk**, void*, void*, void*, bool);
-
-void BSTBTreePolicy_SetAtImpl_2(S* self, void* a, void* b)
-{
-    if (self->cur == nullptr) {
-        Chunk* chunk;
-        if (self->free) {
-            chunk = self->free;
-            self->free = chunk->next;
-        } else {
-            chunk = BSTObjectArenaHeapAlloc_Allocate(self, 0x80);
-            self->count += 4;
-        }
-        chunk->zero = 0;
-        self->cur = chunk;
-        chunk->next = nullptr;
-    }
-    void* tmp;
-    BSTBTreePolicy_InsertEntry(self, &self->cur, a, b, &tmp, false);
-}
-}   // namespace f4m_140026160
-
 // @f4 0x140026ed0
 // hkBaseObject::__first_virtual_table_function__   hkbaseobject.h:38
 namespace f4m_140026ed0 {

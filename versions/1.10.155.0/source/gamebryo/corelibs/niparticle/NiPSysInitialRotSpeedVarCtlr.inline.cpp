@@ -6,4 +6,3 @@ class __declspec(dllexport) NiPSysInitialRotSpeedVarCtlr;
 #include "gamebryo/corelibs/niparticle/nipsysinitialrotspeedvarctlr.h"
 #include "gamebryo/corelibs/niparticle/nipsysrotationmodifier.h"
 
-

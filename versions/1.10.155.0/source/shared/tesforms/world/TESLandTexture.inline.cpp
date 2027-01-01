@@ -23,3 +23,7 @@ template char const * ConcreteObjectFormFactory<TESLandTexture, 23, 24, 4>::GetO
 template OBJECT_TYPE ConcreteObjectFormFactory<TESLandTexture, 23, 24, 4>::GetObjectType() const;
 template bool BSSimpleList<TESGrass *>::IsInList(TESGrass *const &) const;
 template void BSSimpleList<TESGrass *>::SetItem(TESGrass *const &);
+
+#ifdef BETAVERSION
+template TESForm * ConcreteFormFactory<TESLandTexture, 23>::Create();
+#endif

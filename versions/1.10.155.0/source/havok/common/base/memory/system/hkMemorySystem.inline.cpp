@@ -4,4 +4,3 @@ class __declspec(dllexport) hkMemorySystem;
 
 #include "havok/source/common/base/memory/system/hkmemorysystem.h"
 
-

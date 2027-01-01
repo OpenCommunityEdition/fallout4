@@ -73,25 +73,3 @@ void bhkPickData::SetStartDirectionLen(NiPoint3 const& arStart, NiPoint3 const& 
 	npCastQuery.m_ray.setOriginDirection(start, dir, len);
 }
 }   // namespace f4m_140c6a020
-
-// @f4 0x140c6a120
-// MagicItem::UsesFixedCastDuration   magicitem.h:223
-namespace f4m_140c6a130 {
-class MagicItem
-{
-public:
-    // Slot 109.
-    float GetFixedCastDuration() const { return (*reinterpret_cast<float (***)(const MagicItem*)>(const_cast<MagicItem*>(this)))[109](this); }
-    bool UsesFixedCastDuration(float* apfCastDurationOut) const;
-};
-
-// src: PC_PDB_2019 0x140c6a130
-bool MagicItem::UsesFixedCastDuration(float* apfCastDurationOut) const
-{
-    const float fcd = GetFixedCastDuration();
-    if (apfCastDurationOut) {
-        *apfCastDurationOut = fcd;
-    }
-    return fcd > 0.0f;
-}
-}   // namespace f4m_140c6a130

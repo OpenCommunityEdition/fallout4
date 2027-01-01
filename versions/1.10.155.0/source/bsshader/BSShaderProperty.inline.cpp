@@ -10,4 +10,3 @@ class __declspec(dllexport) BSShaderPropertyLightData;
 #include "bsshader/bsshaderproperty.h"
 #include "bsshader/bsshaderpropertylightdata.h"
 
-

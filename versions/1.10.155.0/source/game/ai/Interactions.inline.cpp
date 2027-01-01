@@ -23,3 +23,7 @@ template RefrInteraction * BSTDerivedCreator<MountInteraction, RefrInteraction>:
 template void BSTDerivedCreator<MountInteraction, RefrInteraction>::Destroy(RefrInteraction const *) const;
 template void BSTArray<BSTSmartPointer<BSAnimationGraphChannel, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 template bool BSTArray<BSTSmartPointer<BSAnimationGraphChannel, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::InitialReserve(unsigned int);
+
+#ifdef BETAVERSION
+template unsigned int BSTArray<BSTSmartPointer<BSAnimationGraphChannel, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::QAllocSize() const;
+#endif

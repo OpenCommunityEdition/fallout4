@@ -3350,27 +3350,6 @@ unsigned char BSSystemFileStreamer_Streamer_QEnabled(void* self, void* a2)
 }
 }   // namespace f4m_141b4c160
 
-// @f4 0x141b4c450
-// BSSystemFile::ReadAt   bssystemfile.h:127
-namespace f4m_141b4c460 {
-struct Object;
-
-struct Object
-{
-	unsigned int u0;
-};
-
-unsigned __int64 BSSystemFile_DoReadAt(Object*, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64);
-
-void BSSystemFile_ReadAt(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4)
-{
-	unsigned __int64 r0 = BSSystemFile_DoReadAt(apThis, auiArg1, auiArg2, auiArg3, auiArg4);
-	unsigned __int64 v0 = r0;
-	apThis->u0 = apThis->u0 & 0x80000000;
-	apThis->u0 = apThis->u0 | (unsigned int)v0;
-}
-}   // namespace f4m_141b4c460
-
 // @f4 0x141b4c480
 // BSSystemFileStreamer::Streamer::ReadAt   bssystemfilestreamer.cpp:1193
 namespace f4m_141b4c490 {

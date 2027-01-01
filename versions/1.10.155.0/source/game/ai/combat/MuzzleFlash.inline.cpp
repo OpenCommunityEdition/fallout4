@@ -6,4 +6,3 @@ class __declspec(dllexport) BSLight;
 #include "bsshader/bslight.h"
 #include "shared/tesforms/objects/bgsprojectile.h"
 
-

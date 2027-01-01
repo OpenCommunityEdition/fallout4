@@ -4,4 +4,3 @@ class __declspec(dllexport) BSSceneGraph;
 
 #include "bsmain/bsscenegraph.h"
 
-

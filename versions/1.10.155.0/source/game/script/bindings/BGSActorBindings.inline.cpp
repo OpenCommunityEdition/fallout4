@@ -1,5 +1,8 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BGSActorBindings.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+namespace GameScript { class __declspec(dllexport) DelayFunctor; }
+namespace GameScript { class __declspec(dllexport) DelayFunctorFactory; }
+
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstsingleton.h"

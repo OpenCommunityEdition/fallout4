@@ -4,4 +4,3 @@ class __declspec(dllexport) ImageSpaceEffectNoise;
 
 #include "bsshader/imagespaceeffectnoise.h"
 
-

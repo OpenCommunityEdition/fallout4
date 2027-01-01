@@ -4,4 +4,3 @@ class __declspec(dllexport) BGSProcedureCleanUpContext;
 
 #include "shared/ai/bgsprocesscontext.h"
 
-

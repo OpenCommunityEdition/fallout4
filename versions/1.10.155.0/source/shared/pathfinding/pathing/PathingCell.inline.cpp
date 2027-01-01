@@ -1,5 +1,6 @@
 // The inline functions and templates of headers that the original's compiler wrote out for PathingCell.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) PathingStreamMasterFileRead;
 class __declspec(dllexport) BSPathingStreamRead;
 class __declspec(dllexport) BSPathingStreamWrite;
 
@@ -15,6 +16,7 @@ class __declspec(dllexport) BSPathingStreamWrite;
 #include "bssystem/bstsmartpointer.h"
 #include "shared/pathfinding/pathing/pathingcell.h"
 #include "shared/pathfinding/pathing/pathingspace.h"
+#include "shared/pathfinding/pathing/pathingstreammasterfile.h"
 
 template BSTSmartPointer<BSPathingSpace, BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<BSPathingSpace, BSTSmartPointerIntrusiveRefCount>::operator=<PathingSpace>(BSTSmartPointer<PathingSpace, BSTSmartPointerIntrusiveRefCount> const &);
 template bool BSTSmartPointer<BSPathingCell, BSTSmartPointerIntrusiveRefCount>::operator==<PathingCell>(PathingCell const *) const;
@@ -69,3 +71,8 @@ template bool BSTScatterTableBase<BSTScatterTableTraits<unsigned int, IBSTCreato
 template void BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, IBSTCreator<BSPathingCell> const *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTStaticHashMapBase<unsigned int, IBSTCreator<BSPathingCell> const *, 64, BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<unsigned int, IBSTCreator<BSPathingCell> const *, BSTScatterTableDefaultKVStorage>>, 64>>::SetTableCounters(unsigned int);
 template void BSTScatterTableDefaultKVStorage<unsigned int, IBSTCreator<BSPathingCell> const *>::SetValue(IBSTCreator<BSPathingCell> const *const &);
 template void BSTScatterTableEntry<unsigned int, IBSTCreator<BSPathingCell> const *, BSTScatterTableDefaultKVStorage>::SetValue(IBSTCreator<BSPathingCell> const *const &);
+
+#ifdef BETAVERSION
+template bool BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, IBSTCreator<BSPathingCell> const *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTStaticHashMapBase<unsigned int, IBSTCreator<BSPathingCell> const *, 64, BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<unsigned int, IBSTCreator<BSPathingCell> const *, BSTScatterTableDefaultKVStorage>>, 64>>::GetAt<IBSTCreator<BSPathingCell> const *>(BSTScatterTableEntry<unsigned int, IBSTCreator<BSPathingCell> const *, BSTScatterTableDefaultKVStorage> const *, unsigned int, unsigned int const &, IBSTCreator<BSPathingCell> const *&) const;
+template BSTScatterTableEntry<unsigned int, IBSTCreator<BSPathingCell> const *, BSTScatterTableDefaultKVStorage> const * BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, IBSTCreator<BSPathingCell> const *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTStaticHashMapBase<unsigned int, IBSTCreator<BSPathingCell> const *, 64, BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<unsigned int, IBSTCreator<BSPathingCell> const *, BSTScatterTableDefaultKVStorage>>, 64>>::HashToEntry(BSTScatterTableEntry<unsigned int, IBSTCreator<BSPathingCell> const *, BSTScatterTableDefaultKVStorage> const *, unsigned int) const;
+#endif

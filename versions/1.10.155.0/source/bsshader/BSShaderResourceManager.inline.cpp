@@ -4,4 +4,3 @@ class __declspec(dllexport) BSFadeNode;
 
 #include "bsshader/bsfadenode.h"
 
-

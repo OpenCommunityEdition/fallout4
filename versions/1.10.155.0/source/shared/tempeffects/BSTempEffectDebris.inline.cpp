@@ -4,4 +4,3 @@ class __declspec(dllexport) BSTempEffectDebris;
 
 #include "shared/tempeffects/bstempeffectdebris.h"
 
-

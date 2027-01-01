@@ -4,4 +4,3 @@ class __declspec(dllexport) hkbAttachmentModifier;
 
 #include "havok/behavior/behavior/modifier/attachment/hkbattachmentmodifier.h"
 
-

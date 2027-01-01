@@ -149,6 +149,7 @@ template bool BSTSmallArrayHeapAllocator<1760>::Reallocate(unsigned int, unsigne
 template void BSTScatterTableBase<BSTScatterTableTraits<NiPointer<bhkPhysicsSystem>, NiPointer<bhkPhysicsSystem>, BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<NiPointer<bhkPhysicsSystem>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiPointer<bhkPhysicsSystem>, NiPointer<bhkPhysicsSystem>, BSTSetKeyValuePolicy>>, 8>>::Rehash();
 template void NiPointer<bhkPhysicsSystem>::Release(bhkPhysicsSystem *);
 template void BSTScrapSet<bhkPhysicsSystem *>::Entry::Set(bhkPhysicsSystem *const &, bhkPhysicsSystem *const &);
+template bool BSTScatterTableKernel<BSTScatterTableTraits<NiPointer<bhkPhysicsSystem>, NiPointer<bhkPhysicsSystem>, BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<NiPointer<bhkPhysicsSystem>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiPointer<bhkPhysicsSystem>, NiPointer<bhkPhysicsSystem>, BSTSetKeyValuePolicy>>, 8>>::SetAt(BSTScatterTableEntry<NiPointer<bhkPhysicsSystem>, NiPointer<bhkPhysicsSystem>, BSTSetKeyValuePolicy> *, unsigned int, BSTScatterTableEntry<NiPointer<bhkPhysicsSystem>, NiPointer<bhkPhysicsSystem>, BSTSetKeyValuePolicy> *);
 template bool BSTHashMapBase<BSTHashMapTraits<bhkPhysicsSystem *, bhkPhysicsSystem *, BSTBTreePolicy<bhkPhysicsSystem *, bhkPhysicsSystem *, BSTScrapSet<bhkPhysicsSystem *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>>>::SetAtIfNotPresent(bhkPhysicsSystem *const &, bhkPhysicsSystem *const &);
 template bool BSTScatterTableBase<BSTScatterTableTraits<NiPointer<bhkPhysicsSystem>, NiPointer<bhkPhysicsSystem>, BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<NiPointer<bhkPhysicsSystem>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiPointer<bhkPhysicsSystem>, NiPointer<bhkPhysicsSystem>, BSTSetKeyValuePolicy>>, 8>>::SetAtIfNotPresentImpl(NiPointer<bhkPhysicsSystem> const &, NiPointer<bhkPhysicsSystem> const &);
 template void BSTBTreePolicy<bhkPhysicsSystem *, bhkPhysicsSystem *, BSTScrapSet<bhkPhysicsSystem *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node::SetFromAccum(unsigned int, BSTBTreePolicy<bhkPhysicsSystem *, bhkPhysicsSystem *, BSTScrapSet<bhkPhysicsSystem *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::EntryAccum const &);
@@ -168,3 +169,18 @@ template int hkArrayBase<hkaBone>::getSize() const;
 template hkResult hkArray<unsigned int, hkContainerHeapAllocator>::reserve(int);
 template void hkArray<unsigned int, hkContainerHeapAllocator>::setSize(int);
 template BSRagdollContactListenerModifier * hkRefPtr<BSRagdollContactListenerModifier>::val() const;
+
+#ifdef BETAVERSION
+template BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<1920>>::BSTArrayAllocatorFunctor(BSTSmallArrayHeapAllocator<1920> *);
+template BSTSmallArrayHeapAllocator<1920>::BSTSmallArrayHeapAllocator<1920>();
+template BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<1920>>::~BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<1920>>();
+template bool BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<1920>>::Allocate(unsigned int, unsigned int) const;
+template bool BSTSmallArrayHeapAllocator<1920>::Allocate(unsigned int, unsigned int);
+template void BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<1920>>::Deallocate() const;
+template void BSTSmallArrayHeapAllocator<1920>::Deallocate();
+template unsigned int BSTSmallArrayHeapAllocator<1920>::QAllocSize() const;
+template void * BSTSmallArrayHeapAllocator<1920>::QBuffer();
+template bool BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<1920>>::Reallocate(unsigned int, unsigned int, unsigned int, unsigned int, unsigned int) const;
+template bool BSTSmallArrayHeapAllocator<1920>::Reallocate(unsigned int, unsigned int, unsigned int, unsigned int, unsigned int);
+template bool BSTBTreePolicy<bhkPhysicsSystem *, bhkPhysicsSystem *, BSTScrapSet<bhkPhysicsSystem *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::SetAtIfNotPresentImpl(bhkPhysicsSystem *const &, bhkPhysicsSystem *const &);
+#endif

@@ -18,3 +18,8 @@ template NiTFlags<unsigned __int64, NiAVObject>::NiTFlags(unsigned __int64 const
 template NiTFlags<unsigned __int64, NiAVObject> & NiTFlags<unsigned __int64, NiAVObject>::operator=(unsigned __int64 const &);
 template NiTFlags<unsigned __int64, NiAVObject>::operator unsigned __int64() const;
 template NiCollisionObject * NiPointer<NiCollisionObject>::getPtr() const;
+
+#ifdef BETAVERSION
+template NiPointer<NiCollisionObject>::~NiPointer<NiCollisionObject>();
+template unsigned __int64 const & NiTFlags<unsigned __int64, NiAVObject>::QFlags() const;
+#endif

@@ -6,4 +6,3 @@ class __declspec(dllexport) hkTrackerTypeTreeCache;
 #include "havok/common/base/memory/tracker/layoutcalculator/hktrackerlayoutcalculator.h"
 #include "havok/common/base/reflection/typetree/hktrackertypetreecache.h"
 
-

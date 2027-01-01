@@ -4,4 +4,3 @@ class __declspec(dllexport) hkVectorNf;
 
 #include "havok/common/base/math/vector/hkvectornf.h"
 
-

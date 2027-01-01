@@ -4,6 +4,10 @@ class __declspec(dllexport) NiPoint3;
 class __declspec(dllexport) BSMultiBoundSphere;
 class __declspec(dllexport) BSPortal;
 class __declspec(dllexport) BGSPrimitive;
+class __declspec(dllexport) BGSPrimitiveSphere;
+#ifdef BETAVERSION
+class __declspec(dllexport) NiColorA;
+#endif
 
 #include "bsmain/bsmultiboundsphere.h"
 #include "bsmain/bsportal.h"
@@ -11,6 +15,11 @@ class __declspec(dllexport) BGSPrimitive;
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/misc/bgsprimitive.h"
+#ifdef BETAVERSION
+#include "gamebryo/corelibs/nimain/bsgeometry.h"
+#include "gamebryo/corelibs/nimain/nialphaproperty.h"
+#include "gamebryo/corelibs/nimain/nicolor.h"
+#endif
 
 template NiPointer<BSFadeNode>::NiPointer<BSFadeNode>();
 template NiPointer<BSPortalSharedNode>::NiPointer<BSPortalSharedNode>();
@@ -18,3 +27,13 @@ template NiPointer<BSPortalSharedNode>::~NiPointer<BSPortalSharedNode>();
 template NiPointer<BSPortalSharedNode> & NiPointer<BSPortalSharedNode>::operator=(BSPortalSharedNode *);
 template BSPortalSharedNode * NiPointer<BSPortalSharedNode>::Acquire(BSPortalSharedNode *);
 template void NiPointer<BSPortalSharedNode>::Release(BSPortalSharedNode *);
+
+#ifdef BETAVERSION
+template NiPointer<BSGeometry>::NiPointer<BSGeometry>();
+template NiPointer<BSGeometry>::~NiPointer<BSGeometry>();
+template NiPointer<BSGeometry> & NiPointer<BSGeometry>::operator=(BSGeometry *);
+template NiPointer<NiAlphaProperty> & NiPointer<NiAlphaProperty>::operator=(NiAlphaProperty *);
+template BSGeometry * NiPointer<BSGeometry>::operator->() const;
+template BSGeometry * NiPointer<BSGeometry>::Acquire(BSGeometry *);
+template void NiPointer<BSGeometry>::Release(BSGeometry *);
+#endif

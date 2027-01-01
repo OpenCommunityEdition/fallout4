@@ -5,4 +5,3 @@ namespace Scaleform { namespace Render { struct __declspec(dllexport) RQPrepareB
 
 #include "scaleform/render/render_queue.h"
 
-

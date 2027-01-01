@@ -1,0 +1,7 @@
+// The inline functions and templates of headers that the original's compiler wrote out for GFx_ResourceHandle.cpp, because its code used them.
+// Once the code there uses them itself, their lines can go.
+#include "scaleform/gfx/gfx_resourcehandle.h"
+
+template Scaleform::GFx::ResourceBindData * Scaleform::Construct<Scaleform::GFx::ResourceBindData>(void *);
+template void Scaleform::ConstructArray<Scaleform::GFx::ResourceBindData>(void *, unsigned __int64);
+template void Scaleform::DestructArray<Scaleform::GFx::ResourceBindData>(Scaleform::GFx::ResourceBindData *, unsigned __int64);

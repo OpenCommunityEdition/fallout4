@@ -5,3 +5,7 @@
 
 template BSTSmartPointer<PathingRequestSafeStraightLine, BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(PathingRequestSafeStraightLine *);
 template PathingRequestSafeStraightLine * BSTSmartPointerIntrusiveRefCount<PathingRequestSafeStraightLine>::Acquire(PathingRequestSafeStraightLine *);
+
+#ifdef BETAVERSION
+template bool BSTSmartPointer<PathingRequestSafeStraightLine, BSTSmartPointerIntrusiveRefCount>::operator!() const;
+#endif

@@ -6,4 +6,3 @@ class __declspec(dllexport) NiPSysAirFieldInheritVelocityCtlr;
 #include "gamebryo/corelibs/niparticle/nipsysairfieldinheritvelocityctlr.h"
 #include "gamebryo/corelibs/niparticle/nipsysairfieldmodifier.h"
 
-

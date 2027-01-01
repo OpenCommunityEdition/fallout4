@@ -2070,39 +2070,6 @@ void BSResource_EntryBucketQueue_Process_3(SlotRing* ring, Owner* owner)
 }
 }   // namespace f4m_1407c43c0
 
-// @f4 0x1407c4580
-// BGSTerrainUpdateManager::BGSTerrainUpdateManager
-namespace f4m_1407c4590 {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BGSTerrainUpdateManager_ctor(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace f4m_1407c4590
-
-// @f4 0x1407c4650
-// BGSTerrainUpdateManager::~BGSTerrainUpdateManager
-namespace f4m_1407c4660 {
-struct Arr : BSTArrayHeapAllocator { BSTArrayBase base; };
-void BSTArrayBase_dtor(BSTArrayBase* base);
-void BSTArrayHeapAllocator_dtor(Arr* self);
-// Frees the array's block, zeroes its size, and runs the base destructors.
-void BGSTerrainUpdateManager_dtor(Arr* self)
-{
-    if (self->data) {
-        self->Deallocate();
-        self->base.size = 0;
-    }
-    BSTArrayBase_dtor(&self->base);
-    BSTArrayHeapAllocator_dtor(self);
-}
-}   // namespace f4m_1407c4660
-
 // @f4 0x1407c4700
 // BGSTerrainNode::`scalar deleting destructor'
 namespace f4m_1407c4710 {

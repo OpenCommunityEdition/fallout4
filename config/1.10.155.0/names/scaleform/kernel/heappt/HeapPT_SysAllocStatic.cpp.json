@@ -1,11 +1,9 @@
 {
 "2": {
 "?AddMemSegment@SysAllocStatic@Scaleform@f4m_14203abe0@@QEAAXPEAX_K@Z": "?AddMemSegment@SysAllocStatic@Scaleform@@QEAAXPEAX_K@Z",
-"?DAT_142c54c78@f4m_14203ab80@@3PEAXEA": "??_7SysAllocBase@Scaleform@@6B@",
 "?DAT_142c54c78@f4m_14203abb0@@3PAEA": "??_7SysAllocBase@Scaleform@@6B@",
 "?DAT_142eae470@f4m_14203aa50@@3PAEA": "??_7SysAllocStatic@Scaleform@@6B@",
 "?DAT_142eae470@f4m_14203ab20@@3PEAXEA": "??_7SysAllocStatic@Scaleform@@6B@",
-"?DAT_142eb8f08@f4m_14203aa40@@3PAEA": "??_7SysAllocPaged@Scaleform@@6B@",
 "?Free@SysAllocStatic@Scaleform@f4m_14203ac80@@UEAA_NPEAX_K1@Z": "?Free@SysAllocStatic@Scaleform@@UEAA_NPEAX_K1@Z",
 "?GetFreeBytes@AllocLite@HeapPT@Scaleform@f4m_14203ad80@@QEBA_KXZ": "?GetFreeBytes@AllocLite@HeapPT@Scaleform@@QEBA_KXZ",
 "?GetSize@SysAllocStatic@Scaleform@f4m_14203add0@@UEBA_KXZ": "?GetSize@SysAllocStatic@Scaleform@@UEBA_KXZ",
@@ -16,8 +14,6 @@
 "?InitSegment@AllocLite@HeapPT@Scaleform@f4m_14203abe0@@QEAAXPEAUTreeSeg@234@@Z": "?InitSegment@AllocLite@HeapPT@Scaleform@@QEAAXPEAUTreeSeg@23@@Z",
 "?ReallocInPlace@AllocLite@HeapPT@Scaleform@f4m_14203ae80@@QEAA?AW4ReallocResult@1234@PEAUTreeSeg@234@PEAX_K22@Z": "?ReallocInPlace@AllocLite@HeapPT@Scaleform@@QEAA?AW4ReallocResult@123@PEAUTreeSeg@23@PEAX_K22@Z",
 "?ReallocInPlace@SysAllocStatic@Scaleform@f4m_14203ae80@@UEAA_NPEAX_K11@Z": "?ReallocInPlace@SysAllocStatic@Scaleform@@UEAA_NPEAX_K11@Z",
-"?Scaleform_SysAllocPaged_ctor@f4m_14203aa40@@YAPEAUObject@1@PEAU21@@Z": "??0SysAllocPaged@Scaleform@@QEAA@XZ",
-"?Scaleform_SysAllocPaged_scalar_deleting_destructor@f4m_14203ab80@@YAPEAUUnkObject@1@PEAU21@E@Z": "??_ESysAllocPaged@Scaleform@@UEAAPEAXI@Z",
 "?Scaleform_SysAllocStatic_AddMemSegment@f4m_14203aa50@@YAX_K00@Z": "?AddMemSegment@SysAllocStatic@Scaleform@@QEAAXPEAX_K@Z",
 "?Scaleform_SysAllocStatic_Alloc@f4m_14203ac50@@YAXPEAUObject@1@PEAX1@Z": "?Alloc@SysAllocStatic@Scaleform@@UEAAPEAX_K0@Z",
 "?Scaleform_SysAllocStatic_GetBase@f4m_14203ad20@@YA_KPEAUContainer_14203ad20@1@@Z": "?GetBase@SysAllocStatic@Scaleform@@UEBA_KXZ",
@@ -28,7 +24,6 @@
 "?Scaleform_SysAllocStatic_ctor@f4m_14203aa50@@YAPEA_KPEA_K_J_K121212@Z": "??0SysAllocStatic@Scaleform@@QEAA@PEAX_K010101@Z",
 "?Scaleform_SysAllocStatic_ctor_2@f4m_14203ab20@@YAPEAUObject_14203ab20@1@PEAU21@PEAX@Z": "??0SysAllocStatic@Scaleform@@QEAA@_K@Z",
 "?Scaleform_SysAllocStatic_scalar_deleting_destructor@f4m_14203abb0@@YAPEAXPEAUObject@1@E@Z": "??_ESysAllocStatic@Scaleform@@UEAAPEAXI@Z",
-"?op_delete@f4m_14203ab80@@YAXPEAX@Z": "??3@YAXPEAX@Z",
 "?op_delete@f4m_14203abb0@@YAXPEAUObject@1@E@Z": "??3@YAXPEAX@Z",
 "HeapPT_AllocLite_Free": "?Free@AllocLite@HeapPT@Scaleform@@QEAAXPEAUTreeSeg@23@PEAX_K2@Z"
 }

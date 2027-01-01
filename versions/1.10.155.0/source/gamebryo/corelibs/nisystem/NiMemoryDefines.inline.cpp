@@ -4,4 +4,3 @@ class __declspec(dllexport) NiMemManager;
 
 #include "gamebryo/corelibs/nisystem/nimemmanager.h"
 
-

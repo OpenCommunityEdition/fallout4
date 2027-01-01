@@ -3319,78 +3319,6 @@ L_a5:
 }
 }   // namespace f4m_14076d7b0
 
-// @f4 0x14076d9f0
-// BSTScatterTableKernel<BSTScatterTableTraits<PathingCellInfo,BSTSmartPointer<PathingCell,BSTSmartPointerIntrusiveRefCount>,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<PathingCellIn   bstscattertable.h:606
-namespace f4m_14076da00 {
-struct CellKey_14076da00 {
-    uint32_t a;
-    uint32_t b;
-};
-
-struct RefObj_14076da00 {
-    virtual ~RefObj_14076da00();
-    volatile long refCount;
-};
-
-struct SmartPtr_14076da00 {
-    RefObj_14076da00* ptr;
-    __forceinline ~SmartPtr_14076da00() {
-        RefObj_14076da00* p = ptr;
-        if (p && (_InterlockedExchangeAdd(&p->refCount, -1) - 1) == 0) {
-            delete p;
-        }
-    }
-};
-
-struct ScatterEntry_14076da00 {
-    CellKey_14076da00 key;
-    SmartPtr_14076da00 value;
-    ScatterEntry_14076da00* next;
-    __forceinline ~ScatterEntry_14076da00() { next = 0; }
-};
-
-struct AlwaysMatch_14076da00 {};
-
-struct ScatterTable_14076da00 {
-    uint32_t flagsOrReserved;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t lastFreeIndex;
-    ScatterEntry_14076da00* sentinel;
-    bool ConditionalRemoveAt(ScatterEntry_14076da00* entries, uint32_t hash, const CellKey_14076da00* key, AlwaysMatch_14076da00* pred);
-};
-
-// src: PC_PDB_2019 0x14076da00
-bool ScatterTable_14076da00::ConditionalRemoveAt(ScatterEntry_14076da00* entries, uint32_t hash, const CellKey_14076da00* key, AlwaysMatch_14076da00* pred) {
-    bool removed = false;
-    if (entries) {
-        ScatterEntry_14076da00* cur = &entries[hash & (capacity - 1)];
-        if (cur->next) {
-            ScatterEntry_14076da00* prev = 0;
-            do {
-                if (cur->key.a == key->a && cur->key.b == key->b) {
-                    ScatterEntry_14076da00* next = cur->next;
-                    removed = true;
-                    if (next == sentinel) {
-                        if (prev) prev->next = sentinel;
-                        cur->~ScatterEntry_14076da00();
-                    } else {
-                        cur->~ScatterEntry_14076da00();
-                        memcpy_s(cur, sizeof(ScatterEntry_14076da00), next, sizeof(ScatterEntry_14076da00));
-                        next->next = 0;
-                    }
-                    ++freeCount;
-                } else {
-                    prev = cur;
-                    cur = cur->next;
-                }
-            } while (!removed && cur != sentinel);
-        }
-    }
-    return removed;
-}
-}   // namespace f4m_14076da00
-
 // @f4 0x14076dd90
 // BSTArray<BSPathingAvoidNode,BSTArrayHeapAllocator>::ConstructItems<NiPoint3 const &,float,float>   bstarray.inl:1380
 namespace f4m_14076dda0 {
@@ -4682,73 +4610,6 @@ void NavMeshArray::NavMeshArray_ForEachNonDeleted_4(FetchNavmeshPtrIntoScrapMap&
     NavMeshArray_ArrayAccessLock.UnlockRead();
 }
 }   // namespace f4m_140771840
-
-// @f4 0x1407718b0
-// BSTScatterTableKernel<BSTScatterTableTraits<PathingCellInfo,BSTSmartPointer<PathingCell,BSTSmartPointerIntrusiveRefCount>,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<PathingCellIn   bstscattertable.h:342
-namespace f4m_1407718c0 {
-// Refcount at +0x08, first virtual releases the object. src: reasoned from lock inc/dec and the virtual call.
-struct RefCounted {
-    virtual void Destroy(int flags) = 0;
-    volatile long refCount;
-};
-
-// 24-byte chained bucket: two key dwords, a refcounted pointer, then next.
-// src: reasoned from the 24-byte stride and the compares at +0x00, +0x04 and +0x10.
-struct PairHashEntry {
-    uint32_t keyA;
-    uint32_t keyB;
-    RefCounted* value;
-    PairHashEntry* next;
-};
-
-struct PairKey {
-    uint32_t a;
-    uint32_t b;
-};
-
-// capacity at +0x04, sentinel at +0x10. src: reasoned from the mask and the chain end.
-class PairHashMap {
-public:
-    uint32_t unk00;
-    uint32_t capacity;
-    uint64_t unk08;
-    PairHashEntry* sentinel;
-
-    bool BSTScatterTableKernel_GetAt(PairHashEntry* buckets, uint32_t hash, const PairKey* key, RefCounted** slot);
-};
-
-bool PairHashMap::BSTScatterTableKernel_GetAt(PairHashEntry* buckets, uint32_t hash, const PairKey* key, RefCounted** slot) {
-    PairHashEntry* found = nullptr;
-    if (buckets) {
-        PairHashEntry* entry = &buckets[hash & (capacity - 1u)];
-        if (entry && entry->next) {
-            do {
-                if (entry->keyA == key->a && entry->keyB == key->b) {
-                    found = entry;
-                    break;
-                }
-                entry = entry->next;
-                if (!entry || entry == sentinel)
-                    break;
-            } while (true);
-        }
-    }
-
-    bool hit = found != nullptr;
-    if (hit) {
-        RefCounted* next = found->value;
-        RefCounted* prev = *slot;
-        if (next != prev) {
-            if (next)
-                _InterlockedIncrement(&next->refCount);
-            *slot = next;
-            if (prev && _InterlockedDecrement(&prev->refCount) == 0)
-                prev->Destroy(1);
-        }
-    }
-    return hit;
-}
-}   // namespace f4m_1407718c0
 
 // @f4 0x140771a50
 // BSTScatterTableKernel<BSTScatterTableTraits<unsigned int,BSTSmartPointer<BSNavmesh,BSTSmartPointerIntrusiveRefCount>,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<unsigned int>,BSTS   bstscattertable.h:438
@@ -6232,50 +6093,6 @@ bool BSTHashMapBase_GetAt(TableOwner* owner, void* const& key, void*& value)
     return owner->table.Lookup(key, value);
 }
 }   // namespace f4m_140774b70
-
-// @f4 0x140774bc0
-// BSTScatterTableKernel<BSTScatterTableTraits<PathingCellInfo,BSTSmartPointer<PathingCell,BSTSmartPointerIntrusiveRefCount>,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<PathingCellIn   bstscattertable.h:301
-namespace f4m_140774bd0 {
-struct FormPair {
-    __forceinline bool operator==(const FormPair& rhs) const { return first == rhs.first && second == rhs.second; }
-
-    uint32_t first;
-    uint32_t second;
-};
-
-struct PairEntry {
-    FormPair key;
-    void* value;
-    PairEntry* next;
-};
-
-struct PairMap {
-    PairEntry* BSTScatterTableKernel_GetAt_2(PairEntry* entries, uint32_t hash, const FormPair* key);
-
-    uint32_t unk00;
-    uint32_t capacity;
-    uint64_t unk08;
-    PairEntry* sentinel;
-};
-
-// Finds the entry for key in its hash chain.
-PairEntry* PairMap::BSTScatterTableKernel_GetAt_2(PairEntry* entries, uint32_t hash, const FormPair* key) {
-    PairEntry* result = 0;
-    if (entries) {
-        PairEntry* entry = &entries[hash & (capacity - 1)];
-        if (entry && entry->next) {
-            do {
-                if (entry->key == *key) {
-                    result = entry;
-                    break;
-                }
-                entry = entry->next;
-            } while (entry && entry != sentinel);
-        }
-    }
-    return result;
-}
-}   // namespace f4m_140774bd0
 
 // @f4 0x140774c30
 // BSTScatterTableBase<BSTScatterTableTraits<PathingCellInfo,BSTSmartPointer<PathingCell,BSTSmartPointerIntrusiveRefCount>,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<PathingCellInfo   bstscattertable.h:1133

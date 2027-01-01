@@ -56,3 +56,17 @@ template int hkArrayBase<hknpIdxRange>::getCapacity() const;
 template int hkArrayBase<hknpSolverSchedulerTask>::getCapacity() const;
 template void hkArray<hkHandle<unsigned short, 65535, hkTaskGraph::TaskIdDiscriminant>, hkContainerHeapAllocator>::setSize(int, hkHandle<unsigned short, 65535, hkTaskGraph::TaskIdDiscriminant> const &);
 template hkBool hkLocalArray<hkHandle<unsigned short, 65535, hkTaskGraph::TaskIdDiscriminant>>::wasReallocated() const;
+
+#ifdef BETAVERSION
+template void hkArrayUtil::constructWithCopy<hkHandle<unsigned short, 65535, hkTaskGraph::TaskIdDiscriminant>>(hkHandle<unsigned short, 65535, hkTaskGraph::TaskIdDiscriminant> *, int, hkHandle<unsigned short, 65535, hkTaskGraph::TaskIdDiscriminant> const &, hkTrait::TraitBool<1>);
+template void hkArrayUtil::destruct<hkHandle<unsigned short, 65535, hkTaskGraph::TaskIdDiscriminant>>(hkHandle<unsigned short, 65535, hkTaskGraph::TaskIdDiscriminant> *, int, hkTrait::TraitBool<1>);
+template hkArray<hkHandle<unsigned short, 65535, hkTaskGraph::TaskIdDiscriminant>, hkContainerHeapAllocator>::hkArray<hkHandle<unsigned short, 65535, hkTaskGraph::TaskIdDiscriminant>, hkContainerHeapAllocator>();
+template hkArrayBase<hkHandle<unsigned short, 65535, hkTaskGraph::TaskIdDiscriminant>>::hkArrayBase<hkHandle<unsigned short, 65535, hkTaskGraph::TaskIdDiscriminant>>();
+template hkArray<hkHandle<unsigned short, 65535, hkTaskGraph::TaskIdDiscriminant>, hkContainerHeapAllocator>::~hkArray<hkHandle<unsigned short, 65535, hkTaskGraph::TaskIdDiscriminant>, hkContainerHeapAllocator>();
+template hkArrayBase<hkHandle<unsigned short, 65535, hkTaskGraph::TaskIdDiscriminant>>::~hkArrayBase<hkHandle<unsigned short, 65535, hkTaskGraph::TaskIdDiscriminant>>();
+template void hkArrayBase<hkHandle<unsigned short, 65535, hkTaskGraph::TaskIdDiscriminant>>::_clearAndDeallocate(hkMemoryAllocator &);
+template hkResult hkArrayBase<hkHandle<unsigned short, 65535, hkTaskGraph::TaskIdDiscriminant>>::_reserve(hkMemoryAllocator &, int);
+template void hkArrayBase<hkHandle<unsigned short, 65535, hkTaskGraph::TaskIdDiscriminant>>::clear();
+template void hkArray<hkHandle<unsigned short, 65535, hkTaskGraph::TaskIdDiscriminant>, hkContainerHeapAllocator>::clearAndDeallocate();
+template int hkArrayBase<hkHandle<unsigned short, 65535, hkTaskGraph::TaskIdDiscriminant>>::getCapacity() const;
+#endif

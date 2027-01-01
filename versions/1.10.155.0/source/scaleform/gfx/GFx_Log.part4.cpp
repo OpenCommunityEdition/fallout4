@@ -80,27 +80,6 @@ void GFx_LogState_dtor(Object* apArg1)
 }
 }   // namespace f4m_142129c30
 
-// @f4 0x142129c80
-// Scaleform::GFx::LogBase<Scaleform::GFx::LogState>::`scalar deleting destructor'
-namespace f4m_142129c90 {
-void op_delete(void *object);
-
-extern void *DAT_142eb9e08;
-
-struct UnkObject {
-    void *vftable;   // 00
-};
-
-// Releases the object when the delete flag is set.
-UnkObject *GFx_LogBase_scalar_deleting_destructor(UnkObject *object, unsigned char flags)
-{
-    object->vftable = &DAT_142eb9e08;
-    if (flags & 1)
-        op_delete(object);
-    return object;
-}
-}   // namespace f4m_142129c90
-
 // @f4 0x142129cb0
 // Scaleform::GFx::LogState::`scalar deleting destructor'
 namespace f4m_142129cc0 {
@@ -270,16 +249,6 @@ void* GFx_StateBag_GetLogState(Object* apArg1, Object2* apArg2)
     return apArg2;
 }
 }   // namespace f4m_14212a020
-
-// @f4 0x14212a030
-// Scaleform::GFx::LogBase<Scaleform::GFx::LogState>::IsVerboseActionErrors   gfx_log.h:183
-namespace f4m_14212a040 {
-// Constant affirmative answer for the interior-cell world location query.
-bool GFx_LogBase_IsVerboseActionErrors()
-{
-    return true;
-}
-}   // namespace f4m_14212a040
 
 // @f4 0x14212a040
 // Scaleform::GFx::LogState::LogMessageByType   gfx_log.cpp:40

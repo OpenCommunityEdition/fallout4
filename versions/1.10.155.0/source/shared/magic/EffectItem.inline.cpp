@@ -9,14 +9,11 @@ class __declspec(dllexport) ActorValueInfo;
 #include "bsmain/setting.h"
 #include "game/savegame/buffers/bgsloadgamebuffer.h"
 #include "shared/ai/actorvalue.h"
-#include "shared/fileio/tesfile.h"
 #include "shared/formcomponents/tesfullname.h"
-#include "shared/magic/effectitem.local.h"
 #include "shared/magic/effectsetting.h"
 #include "shared/misc/xgamesetting.h"
 #include "shared/tesforms/gameplay/tesglobal.h"
 
-template bool TESFile::GetChunkDataStruct<EFFECT_ITEM_PRE_22>(EFFECT_ITEM_PRE_22 &);
 template bool BGSLoadGameBuffer::LoadFormID<EffectSetting>(EffectSetting *&);
 template BSStringT<char, -1, DynamicMemoryManagementPol>::BSStringT<char, -1, DynamicMemoryManagementPol>();
 template DynamicMemoryManagementPol<char, -1>::DynamicMemoryManagementPol<char, -1>();

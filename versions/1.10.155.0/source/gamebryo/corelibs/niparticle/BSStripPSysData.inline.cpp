@@ -4,4 +4,3 @@ class __declspec(dllexport) BSStripPSysData;
 
 #include "gamebryo/corelibs/niparticle/bsstrippsysdata.h"
 
-

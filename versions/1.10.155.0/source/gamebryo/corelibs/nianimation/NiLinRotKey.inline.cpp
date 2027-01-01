@@ -4,4 +4,3 @@ class __declspec(dllexport) NiLinRotKey;
 
 #include "gamebryo/corelibs/nianimation/nilinrotkey.h"
 
-

@@ -95,3 +95,11 @@ template DialogueMenuUtils::DialogueMessageData * std::unique_ptr<DialogueMenuUt
 template LoadingMenuData * std::unique_ptr<LoadingMenuData, std::default_delete<LoadingMenuData>>::release();
 template RefHandleUIData * std::unique_ptr<RefHandleUIData, std::default_delete<RefHandleUIData>>::release();
 template TESFormUIData * std::unique_ptr<TESFormUIData, std::default_delete<TESFormUIData>>::release();
+
+#ifdef BETAVERSION
+template FaderData * std::unique_ptr<FaderData, std::default_delete<FaderData>>::get() const;
+template DialogueMenuUtils::DialogueMessageData * std::unique_ptr<DialogueMenuUtils::DialogueMessageData, std::default_delete<DialogueMenuUtils::DialogueMessageData>>::get() const;
+template LoadingMenuData * std::unique_ptr<LoadingMenuData, std::default_delete<LoadingMenuData>>::get() const;
+template RefHandleUIData * std::unique_ptr<RefHandleUIData, std::default_delete<RefHandleUIData>>::get() const;
+template TESFormUIData * std::unique_ptr<TESFormUIData, std::default_delete<TESFormUIData>>::get() const;
+#endif

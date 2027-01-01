@@ -4,8 +4,8 @@ class __declspec(dllexport) BGSQueuedTerrainUpdate;
 class __declspec(dllexport) BGSQueuedObjectInitialLoad;
 class __declspec(dllexport) BGSQueuedTerrainInitialLoad;
 class __declspec(dllexport) BGSQueuedObjectDowngrade;
-class __declspec(dllexport) BGSQueuedObjectUpgrade;
 class __declspec(dllexport) BGSQueuedTerrainDowngrade;
+class __declspec(dllexport) BGSQueuedObjectUpgrade;
 class __declspec(dllexport) BGSQueuedTerrainUpgrade;
 class __declspec(dllexport) BGSTerrainNode;
 

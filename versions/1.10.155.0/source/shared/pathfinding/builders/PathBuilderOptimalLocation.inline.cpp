@@ -12,3 +12,7 @@ template PathingRequestOptimalLocation * BSTSmartPointer<PathingRequestOptimalLo
 template PathingRequestOptimalLocation & BSTSmartPointer<PathingRequestOptimalLocation, BSTSmartPointerIntrusiveRefCount>::operator*() const;
 template PathingRequestOptimalLocation * BSTSmartPointerIntrusiveRefCount<PathingRequestOptimalLocation>::Acquire(PathingRequestOptimalLocation *);
 template void BSTSmartPointerIntrusiveRefCount<PathingRequestOptimalLocation>::Release(PathingRequestOptimalLocation *);
+
+#ifdef BETAVERSION
+template bool BSTSmartPointer<PathingRequestOptimalLocation, BSTSmartPointerIntrusiveRefCount>::operator!() const;
+#endif

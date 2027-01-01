@@ -8803,43 +8803,6 @@ char* VATSMenuPrivate_ActionInfo_ctor(char* arg0, char* arg1)
 }
 }   // namespace f4m_140be3750
 
-// @f4 0x140be3c10
-// HUDActionPointData::HUDActionPointData   uimessagedata.h:88
-namespace f4m_140be3c20 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-    uint8_t pad8[0x10];
-    unsigned char m18; // +0x18
-    uint8_t pad19[0x7];
-    int m20; // +0x20
-    uint8_t pad24[0x4];
-    unsigned int m28; // +0x28
-    uint8_t pad2c[0x44];
-    unsigned char m70; // +0x70
-};
-
-extern unsigned char DAT_142d1a078[];
-extern unsigned char DAT_142d276b0[];
-void BSTArrayBase_ctor(void*);
-void BSFixedString_ctor(void*, int);
-void UIMessage_ctor(void*);
-
-void* HUDActionPointData_ctor(Object* apArg1)
-{
-    UIMessage_ctor(apArg1);
-    apArg1->m0 = DAT_142d1a078;
-    BSFixedString_ctor(&apArg1->m18, 0);
-    apArg1->m20 = 2;
-    (&apArg1->m0)[0] = DAT_142d276b0;
-    apArg1->m28 = 0x80000000;
-    BSTArrayBase_ctor(&apArg1->m70);
-    return apArg1;
-}
-}   // namespace f4m_140be3c20
-
 // @f4 0x140be3cb0
 // VATSMenuPrivate::VatsMenuObj::FXPartInfo::PartInfoInit::PartInfoInit   vatsmenu.cpp:1045
 namespace f4m_140be3cc0 {
@@ -9538,58 +9501,6 @@ _140be48e0_Ptr* __fastcall _140be48e0_Ptr::MoveAssign(_140be48e0_Ptr* rhs) {
 }
 }   // namespace f4m_140be48e0
 
-// @f4 0x140be4e20
-// Scaleform::RefCountImplCore::`vector deleting destructor'
-namespace f4m_140be4e30 {
-struct MemoryManager
-{
-	void MemoryManager_UpdateInitState(int32_t* a_state) throw();  // one-time singleton setup
-	void Deallocate(void* a_block, bool a_aligned) throw();
-
-	static MemoryManager& GetSingleton();
-};
-
-extern MemoryManager DAT_1438cc980;  // the MemoryManager singleton
-extern int32_t DAT_1438cce00;        // its init state (2 = ready)
-
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-	if (DAT_1438cce00 != 2)
-		DAT_1438cc980.MemoryManager_UpdateInitState(&DAT_1438cce00);
-	return DAT_1438cc980;
-}
-
-// src: reasoned - vector deleting destructor of a 16-byte element type (count stored 8 bytes before the array).
-struct PooledElement
-{
-	~PooledElement() { Scaleform_RefCountImplCore_dtor(); }
-
-	void Scaleform_RefCountImplCore_dtor() throw();  // destructor body
-	void* Scaleform_RefCountImplCore_vector_deleting_destructor(uint32_t a_flags);
-
-	uint64_t unk00;  // 00
-	uint64_t unk08;  // 08
-};
-
-void* PooledElement::Scaleform_RefCountImplCore_vector_deleting_destructor(uint32_t a_flags)
-{
-	if (a_flags & 2) {
-		int32_t* header = reinterpret_cast<int32_t*>(this) - 2;
-		int32_t count = *header;
-		PooledElement* element = this + count;
-		while (--count >= 0)
-			(--element)->~PooledElement();
-		if (a_flags & 1)
-			MemoryManager::GetSingleton().Deallocate(header, false);
-		return header;
-	}
-	this->~PooledElement();
-	if (a_flags & 1)
-		MemoryManager::GetSingleton().Deallocate(this, false);
-	return this;
-}
-}   // namespace f4m_140be4e30
-
 // @f4 0x140be50f0
 // BSTFunction<VATSMenuPrivate::VatsMenuObj>::`scalar deleting destructor'
 namespace f4m_140be5100 {
@@ -9887,67 +9798,6 @@ void* GFx_FunctionHandler_scalar_deleting_destructor(Object* apArg1, int apArg2)
     return apArg1;
 }
 }   // namespace f4m_140be5470
-
-// @f4 0x140be54b0
-// HUDActionPointData::`scalar deleting destructor'
-namespace f4m_140be54c0 {
-// src: PC_PDB_2019 0x140be54c0
-
-extern "C" {
-    extern char DAT_1438cc980[];        // cbuffer
-    extern unsigned int DAT_1438cce00;  // uiinitFence
-    extern char DAT_142c9c110[];        // ??_7IUIMessageData@@6B@
-    void MemoryManager_UpdateInitState(char*, unsigned int*);   // MemoryManager::UpdateInitState
-    void Deallocate(char*, void*, bool);     // MemoryManager::Deallocate
-    void BSTArrayBase_dtor(void*);                  // BSTArrayBase::~BSTArrayBase
-    void BSTSmallArrayHeapAllocatorCore_Deallocate(void*);                  // BSTSmallArrayHeapAllocatorCore::Deallocate
-    void BSFixedString_dtor(void*);                  // BSFixedString::~BSFixedString
-    void UIMessage_dtor(void*);                  // UIMessage::~UIMessage
-}
-
-inline MemoryManager& MemMgr()
-{
-    if (DAT_1438cce00 != 2)
-        MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-    return *(MemoryManager*)DAT_1438cc980;
-}
-
-struct SmallAlloc
-{
-    unsigned int m_uiCapacity;
-    union {
-        void* m_pHeap;
-        char  m_pInline[0x40];
-    };
-    unsigned int m_uiCount;   // +0x48 within the allocator = +0x70 on the object
-};
-
-struct Obj
-{
-    void* m_vptr;                 // +0x00
-    char  m_pad08[0x10];          // +0x08
-    void* m_name;                 // +0x18
-    char  m_pad20[0x08];          // +0x20
-    SmallAlloc SegmentWidths;     // +0x28
-};
-
-void* HUDActionPointData_scalar_deleting_destructor(Obj* p, unsigned int flags)
-{
-    SmallAlloc* a = &p->SegmentWidths;
-    void* data = (a->m_uiCapacity & 0x80000000u) ? (void*)a->m_pInline : a->m_pHeap;
-    if (data != 0) {
-        BSTSmallArrayHeapAllocatorCore_Deallocate(a);
-        a->m_uiCount = 0;
-    }
-    BSTArrayBase_dtor(&a->m_uiCount);
-    BSFixedString_dtor(&p->m_name);
-    p->m_vptr = DAT_142c9c110;
-    UIMessage_dtor(p);
-    if (flags & 1)
-        MemMgr().Deallocate(p, false);
-    return p;
-}
-}   // namespace f4m_140be54c0
 
 // @f4 0x140be5560
 // VATSMenuPrivate::PartInfo::`scalar deleting destructor'
@@ -10312,56 +10162,6 @@ uint32_t BSTArray<VATSMenuPrivate::ActionInfo, BSTSmallArrayHeapAllocator<168 >>
     return index;
 }
 }   // namespace f4m_140be5940
-
-// @f4 0x140be5a50
-// HUDActionPointData::AddSegment   uimessagedata.h:90
-namespace f4m_140be5a60 {
-template <unsigned int N>
-class BSTSmallArrayHeapAllocator {
-public:
-    enum { kLocal = 0x80000000 };
-    void* GetData() { return (capacity & kLocal) ? static_cast<void*>(&local) : heap; }
-    uint32_t capacity;   // 00
-    union {
-        void* heap;
-        struct { uint64_t q[N / 8]; } local;
-    };                   // 08
-};
-template <class T, unsigned int N>
-class BSTSmallArray : public BSTSmallArrayHeapAllocator<sizeof(T) * N>, public BSTArrayBase {
-public:
-    typedef BSTSmallArrayHeapAllocator<sizeof(T) * N> Allocator;
-    uint32_t AddUninitialized() {
-        uint32_t uiCapacity = this->capacity;
-        BSTArrayAllocatorFunctor<Allocator> kFunctor(this);
-        return BSTArrayBase::AddUninitialized(kFunctor, uiCapacity & 0x7fffffff, sizeof(T));
-    }
-    void Add(const T& aItem) {
-        uint32_t uiIndex = AddUninitialized();
-        if (uiIndex != uint32_t(-1))
-            new (&static_cast<T*>(this->GetData())[uiIndex]) T(aItem);
-    }
-};
-class HUDDataBase {
-public:
-    virtual ~HUDDataBase();
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-};
-class HUDActionPointData : public HUDDataBase {
-public:
-    void AddSegment(float afWidth);
-    BSTSmallArray<float, 16> SegmentWidths;   // 28
-};
-
-// src: PC_PDB_2019 0x140be5a60
-void HUDActionPointData::AddSegment(float afWidth) {
-    if (SegmentWidths.size < 16)
-        SegmentWidths.Add(afWidth);
-}
-}   // namespace f4m_140be5a60
 
 // @f4 0x140be5b10
 // BSTArray<BSTTuple<TESObjectREFR *,BGSBodyPart const *>,BSScrapArrayAllocator>::AddUninitialized   bstarray.inl:731
@@ -11811,109 +11611,6 @@ bool PartInfo::VATSMenuPrivate_PartInfo_ProcessOcclusionQueries() const
 }
 }   // namespace f4m_140be7790
 
-// @f4 0x140be7a60
-// ActorValue::QAP_RATE_MULT   actorvalue.h:278
-namespace f4m_140be7a70 {
-// ActorValue_QAP_RATE_MULT: the pointer at +0x2B0 of the object BSTSingletonImplicit_QInstance returns.
-// src: reasoned (name unknown)
-struct Inner_140be7a70 {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
-    uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
-    uint64_t unk50;  // 50
-    uint64_t unk58;  // 58
-    uint64_t unk60;  // 60
-    uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
-    uint64_t unk78;  // 78
-    uint64_t unk80;  // 80
-    uint64_t unk88;  // 88
-    uint64_t unk90;  // 90
-    uint64_t unk98;  // 98
-    uint64_t unkA0;  // A0
-    uint64_t unkA8;  // A8
-    uint64_t unkB0;  // B0
-    uint64_t unkB8;  // B8
-    uint64_t unkC0;  // C0
-    uint64_t unkC8;  // C8
-    uint64_t unkD0;  // D0
-    uint64_t unkD8;  // D8
-    uint64_t unkE0;  // E0
-    uint64_t unkE8;  // E8
-    uint64_t unkF0;  // F0
-    uint64_t unkF8;  // F8
-    uint64_t unk100;  // 100
-    uint64_t unk108;  // 108
-    uint64_t unk110;  // 110
-    uint64_t unk118;  // 118
-    uint64_t unk120;  // 120
-    uint64_t unk128;  // 128
-    uint64_t unk130;  // 130
-    uint64_t unk138;  // 138
-    uint64_t unk140;  // 140
-    uint64_t unk148;  // 148
-    uint64_t unk150;  // 150
-    uint64_t unk158;  // 158
-    uint64_t unk160;  // 160
-    uint64_t unk168;  // 168
-    uint64_t unk170;  // 170
-    uint64_t unk178;  // 178
-    uint64_t unk180;  // 180
-    uint64_t unk188;  // 188
-    uint64_t unk190;  // 190
-    uint64_t unk198;  // 198
-    uint64_t unk1A0;  // 1A0
-    uint64_t unk1A8;  // 1A8
-    uint64_t unk1B0;  // 1B0
-    uint64_t unk1B8;  // 1B8
-    uint64_t unk1C0;  // 1C0
-    uint64_t unk1C8;  // 1C8
-    uint64_t unk1D0;  // 1D0
-    uint64_t unk1D8;  // 1D8
-    uint64_t unk1E0;  // 1E0
-    uint64_t unk1E8;  // 1E8
-    uint64_t unk1F0;  // 1F0
-    uint64_t unk1F8;  // 1F8
-    uint64_t unk200;  // 200
-    uint64_t unk208;  // 208
-    uint64_t unk210;  // 210
-    uint64_t unk218;  // 218
-    uint64_t unk220;  // 220
-    uint64_t unk228;  // 228
-    uint64_t unk230;  // 230
-    uint64_t unk238;  // 238
-    uint64_t unk240;  // 240
-    uint64_t unk248;  // 248
-    uint64_t unk250;  // 250
-    uint64_t unk258;  // 258
-    uint64_t unk260;  // 260
-    uint64_t unk268;  // 268
-    uint64_t unk270;  // 270
-    uint64_t unk278;  // 278
-    uint64_t unk280;  // 280
-    uint64_t unk288;  // 288
-    uint64_t unk290;  // 290
-    uint64_t unk298;  // 298
-    uint64_t unk2A0;  // 2A0
-    uint64_t unk2A8;  // 2A8
-    void*    value;  // 2B0
-};
-
-Inner_140be7a70* BSTSingletonImplicit_QInstance();
-
-void* ActorValue_QAP_RATE_MULT()
-{
-    return BSTSingletonImplicit_QInstance()->value;
-}
-}   // namespace f4m_140be7a70
-
 // @f4 0x140be7ac0
 // UserEvents::QApplyCritical   usereventdefines.h:103
 namespace f4m_140be7ad0 {
@@ -12102,23 +11799,6 @@ void* UserEvents_QPrevTarget()
     return DAT_145a69060;
 }
 }   // namespace f4m_140be7f80
-
-// @f4 0x140be8040
-// ActorValue::QVANS_PERK   actorvalue.h:269
-namespace f4m_140be8050 {
-// The global object returned by the singleton accessor; its exact type is not modelled by the shared headers.
-struct GlobalService {
-    char reserved[0x268];
-    void* dependent;  // +0x268
-};
-
-extern "C" GlobalService* BSTSingletonImplicit_QInstance();
-
-// Look up the dependent object held by the global service singleton.
-void* ActorValue_QVANS_PERK() {
-    return BSTSingletonImplicit_QInstance()->dependent;
-}
-}   // namespace f4m_140be8050
 
 // @f4 0x140be83c0
 // BSTArray<BSTSmallArray<VATSMenuPrivate::ActionInfo,3>,BSTSmallArrayHeapAllocator<2944> >::Remove   bstarray.inl:1040

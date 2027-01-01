@@ -1,0 +1,31 @@
+// The inline functions and templates of headers that the original's compiler wrote out for hkMemoryMeshSystem.cpp, because its code used them.
+// Once the code there uses them itself, their lines can go.
+#ifdef BETAVERSION
+#include "havok/common/base/container/hkcontainerallocators.h"
+#include "havok/common/base/types/hkbasetypes.h"
+#include "havok/common/geometryutilities/mesh/hkmeshbody.h"
+#include "havok/common/geometryutilities/mesh/hkmeshvertexbuffer.h"
+#include "havok/source/common/base/container/pointermap/hkpointermap.h"
+#include "havok/source/common/base/types/hkbasetypes.h"
+#endif
+
+#ifdef BETAVERSION
+template int hkPointerMap<hkMeshBody *, int, hkContainerHeapAllocator>::LoadCast<int>(unsigned __int64);
+template hkMeshBody * hkPointerMap<hkMeshBody *, int, hkContainerHeapAllocator>::LoadCast<hkMeshBody *>(unsigned __int64);
+template unsigned __int64 hkPointerMap<hkMeshBody *, int, hkContainerHeapAllocator>::StoreCast<int>(int);
+template unsigned __int64 hkPointerMap<hkMeshBody *, int, hkContainerHeapAllocator>::StoreCast<hkMeshBody *>(hkMeshBody *);
+template hkPointerMap<hkMeshBody *, int, hkContainerHeapAllocator>::hkPointerMap<hkMeshBody *, int, hkContainerHeapAllocator>();
+template hkPointerMap<hkMeshBody *, int, hkContainerHeapAllocator>::~hkPointerMap<hkMeshBody *, int, hkContainerHeapAllocator>();
+template hkMeshBody * hkPointerMapCast<hkMeshBody *, unsigned __int64>::LoadCast(unsigned __int64);
+template unsigned __int64 hkPointerMapCast<hkMeshBody *, unsigned __int64>::StoreCast(hkMeshBody *);
+template Dummy * hkPointerMap<hkMeshBody *, int, hkContainerHeapAllocator>::findKey(hkMeshBody *) const;
+template unsigned char hkFlags<hkVertexFormat::HintFlags, unsigned char>::get() const;
+template Dummy * hkPointerMap<hkMeshBody *, int, hkContainerHeapAllocator>::getIterator() const;
+template hkMeshBody * hkPointerMap<hkMeshBody *, int, hkContainerHeapAllocator>::getKey(Dummy *) const;
+template int hkPointerMap<hkMeshBody *, int, hkContainerHeapAllocator>::getSize() const;
+template int hkPointerMap<hkMeshBody *, int, hkContainerHeapAllocator>::getValue(Dummy *) const;
+template unsigned int hkPointerMap<hkMeshBody *, int, hkContainerHeapAllocator>::insert(hkMeshBody *, int);
+template hkBool hkPointerMap<hkMeshBody *, int, hkContainerHeapAllocator>::isValid(Dummy *) const;
+template hkResult hkPointerMap<hkMeshBody *, int, hkContainerHeapAllocator>::remove(hkMeshBody *);
+template void hkPointerMap<hkMeshBody *, int, hkContainerHeapAllocator>::setValue(Dummy *, int);
+#endif

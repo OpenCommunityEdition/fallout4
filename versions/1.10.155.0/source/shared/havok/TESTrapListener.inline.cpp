@@ -2,14 +2,12 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) BSPrecisionTimeStamp;
 class __declspec(dllexport) BSPrecisionTimer;
-class __declspec(dllexport) TESRace;
 
 #include "bscore/bsprecisiontimer.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bstsmallarray.h"
 #include "havok/source/physics/physics/dynamics/body/hknpbodyid.h"
-#include "shared/tesforms/character/tesrace.h"
 
 template unsigned int AddUnique<hknpBodyId, BSTSmallArrayHeapAllocator<4>>(BSTArray<hknpBodyId, BSTSmallArrayHeapAllocator<4>> &, hknpBodyId const &);
 template void BSTArray<hknpBodyId, BSTSmallArrayHeapAllocator<4>>::ConstructItems<hknpBodyId const &>(unsigned int, unsigned int, hknpBodyId const &);

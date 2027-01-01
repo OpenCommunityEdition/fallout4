@@ -4,4 +4,3 @@ class __declspec(dllexport) hkbReferencePoseGenerator;
 
 #include "havok/source/behavior/behavior/generator/referencepose/hkbreferenceposegenerator.h"
 
-

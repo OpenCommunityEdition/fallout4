@@ -73,3 +73,9 @@ template BSTArrayConstIterator<BSPathingLocation> BSTArray<BSPathingLocation, BS
 template BSTArrayConstIterator<BSPathingLocation> BSTArray<BSPathingLocation, BSTArrayHeapAllocator>::begin() const;
 template BSTArrayConstIterator<BSPathingLocation> BSTArray<BSPathingLocation, BSScrapArrayAllocator>::end() const;
 template BSTArrayConstIterator<BSPathingLocation> BSTArray<BSPathingLocation, BSTArrayHeapAllocator>::end() const;
+
+#ifdef BETAVERSION
+template bool BSTArray<BSPathingLocation, BSScrapArrayAllocator>::CopyTo<BSPathingLocation, BSTArrayHeapAllocator>(BSTArray<BSPathingLocation, BSTArrayHeapAllocator> &) const;
+template bool BSTArray<BSPathingLocation, BSTArrayHeapAllocator>::CopyTo<BSPathingLocation, BSTArrayHeapAllocator>(BSTArray<BSPathingLocation, BSTArrayHeapAllocator> &) const;
+template bool BSTSmartPointer<PathingRequestClosestGoal, BSTSmartPointerIntrusiveRefCount>::operator!() const;
+#endif

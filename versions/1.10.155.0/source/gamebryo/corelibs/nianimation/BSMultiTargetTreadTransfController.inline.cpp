@@ -6,4 +6,3 @@ class __declspec(dllexport) BSBlendTreadTransfInterpolator;
 #include "gamebryo/corelibs/nianimation/bsblendtreadtransfinterpolator.h"
 #include "gamebryo/corelibs/nianimation/bsmultitargettreadtransfcontroller.h"
 
-

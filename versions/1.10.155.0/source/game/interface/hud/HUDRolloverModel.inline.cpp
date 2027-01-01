@@ -16,7 +16,6 @@
 #include "game/gameenums.h"
 #include "game/interface/hud/hudevents.h"
 #include "game/interface/menus/hudtypes.h"
-#include "game/interface/pipboymanager.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/misc/bgslocalizedstring.h"
 #include "shared/tesforms/character/bgskeyword.h"
@@ -651,7 +650,6 @@ template bool BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<BSTVa
 template bool BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<BSTValueRequestEvent<PickRefStateChangedEvent>>, BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<BSTValueRequestEvent<PickRefStateChangedEvent>>>>>::QInitialized();
 template bool BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<BSTValueRequestEvent<CompanionMenuEnabled>>, BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<BSTValueRequestEvent<CompanionMenuEnabled>>>>>::QInitialized();
 template bool BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<PipboyLightEvent>, BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<PipboyLightEvent>>>>::QInitialized();
-template bool BSTSingletonSDMBase<BSTSDMTraits<PipboyManager, BSTSingletonSDMOpStaticBuffer<PipboyManager>>>::QInitialized();
 template BSTGlobalEvent::EventSource<HUDCommmandModeEvent> & BSTSingletonSDM<BSTGlobalEvent::EventSource<HUDCommmandModeEvent>, BSTSingletonSDMOpStaticBuffer>::QInstance();
 template BSTGlobalEvent::EventSource<HUDReinitializedEvent> & BSTSingletonSDM<BSTGlobalEvent::EventSource<HUDReinitializedEvent>, BSTSingletonSDMOpStaticBuffer>::QInstance();
 template BSTGlobalEvent::EventSource<BSTValueRequestEvent<AutoLoadDoorRolloverEvent>> & BSTSingletonSDM<BSTGlobalEvent::EventSource<BSTValueRequestEvent<AutoLoadDoorRolloverEvent>>, BSTSingletonSDMOpStaticBuffer>::QInstance();

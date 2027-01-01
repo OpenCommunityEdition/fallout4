@@ -4,15 +4,12 @@ class __declspec(dllexport) BGSSoundOutput;
 
 #include "bsaudio/bsisoundoutputmodel.h"
 #include "bscore/bstobjectarena.h"
-#include "shared/fileio/tesfile.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesformdef.h"
 #include "shared/tesforms/gameplay/bgsaudioeffectchain.h"
 #include "shared/tesforms/gameplay/bgssoundoutput.h"
 #include "shared/tesforms/objects/tesobjectdef.h"
 
-template bool TESFile::GetChunkDataStruct<BGSSoundOutput::DynamicAttenuationCharacteristics::DataType>(BGSSoundOutput::DynamicAttenuationCharacteristics::DataType &);
-template bool TESFile::GetChunkFormID<BGSAudioEffectChain>(BGSAudioEffectChain *&);
 template bool TESForm::InitItemT<BGSAudioEffectChain>(BGSAudioEffectChain *&, unsigned int &);
 template bool TESForm::InitItemT<BGSAudioEffectChain>(BGSAudioEffectChain *&, unsigned int &, TESForm *);
 template bool TESForm::InitItemTT<BGSAudioEffectChain, TESForm::DefaultFormIDResolver<BGSAudioEffectChain>>(BGSAudioEffectChain *&, unsigned int &, TESForm *);
@@ -44,3 +41,7 @@ template bool BSTObjectArena<BSISoundOutputModel::BSAttenuationCurvePoint, BSTOb
 template unsigned int BSTObjectArena<BSISoundOutputModel::BSAttenuationCurvePoint, BSTObjectArenaScrapAlloc, 32>::QSize() const;
 template void BSTObjectArena<BSISoundOutputModel::BSAttenuationCurvePoint, BSTObjectArenaScrapAlloc, 32>::RemoveHeadPage(bool);
 template void * BSTObjectArena<BSISoundOutputModel::BSAttenuationCurvePoint, BSTObjectArenaScrapAlloc, 32>::Reserve();
+
+#ifdef BETAVERSION
+template void BSTObjectArena<BSISoundOutputModel::BSAttenuationCurvePoint, BSTObjectArenaScrapAlloc, 32>::ClearFront(bool);
+#endif

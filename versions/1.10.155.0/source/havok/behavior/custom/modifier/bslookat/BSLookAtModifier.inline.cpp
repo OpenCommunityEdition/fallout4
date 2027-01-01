@@ -4,4 +4,3 @@ class __declspec(dllexport) BSILookAtModifierSingleton;
 
 #include "havok/source/behavior/custom/modifier/bslookat/bsilookatmodifiersingleton.h"
 
-

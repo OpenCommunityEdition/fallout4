@@ -6,4 +6,3 @@ class __declspec(dllexport) NiHalfSpaceBV;
 #include "gamebryo/corelibs/nicollision/nicapsulebv.h"
 #include "gamebryo/corelibs/nicollision/nihalfspacebv.h"
 
-

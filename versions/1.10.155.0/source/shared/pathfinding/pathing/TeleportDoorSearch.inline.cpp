@@ -142,3 +142,7 @@ template void AStarSearch<ParentSpaceNode, TeleportLink, 1>::MapEntry::SetValue(
 template void BSTBTreePolicy<unsigned __int64, AStarNode<ParentSpaceNode, TeleportLink> *, AStarSearch<ParentSpaceNode, TeleportLink, 1>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>::ShiftRight(BSTBTreePolicy<unsigned __int64, AStarNode<ParentSpaceNode, TeleportLink> *, AStarSearch<ParentSpaceNode, TeleportLink, 1>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>::Node *, unsigned int, unsigned int);
 template void BSTArray<ParentSpaceNode, BSTArrayHeapAllocator>::Swap(unsigned int, unsigned int);
 template void BSTArray<TeleportLink, BSTArrayHeapAllocator>::Swap(unsigned int, unsigned int);
+
+#ifdef BETAVERSION
+template bool BSTBTreePolicy<unsigned __int64, AStarNode<ParentSpaceNode, TeleportLink> *, AStarSearch<ParentSpaceNode, TeleportLink, 1>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>::SetAtImpl(unsigned __int64 const &, AStarNode<ParentSpaceNode, TeleportLink> *const &);
+#endif

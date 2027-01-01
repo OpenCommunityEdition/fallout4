@@ -6,4 +6,3 @@ class __declspec(dllexport) NiParticlesData;
 #include "gamebryo/corelibs/nimain/niparticlesdata.h"
 #include "gamebryo/corelibs/niparticle/nipsysdata.h"
 
-

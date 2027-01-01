@@ -9,6 +9,10 @@
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/physics/physics/collide/shape/hknpshapekeymask.h"
 #include "havok/source/physics/physics/collide/shape/hknpshapetype.h"
+#ifdef BETAVERSION
+#include "havok/common/base/container/array/hkarrayutil.h"
+#include "havok/common/base/types/hktrait.h"
+#endif
 
 template unsigned short * hkAllocateStack<unsigned short>(int, char const *);
 template void hkDeallocateStack<unsigned short>(unsigned short *, int);
@@ -31,3 +35,9 @@ template void hkArrayBase<unsigned short>::removeAt(int);
 template void hkArray<unsigned short, hkContainerHeapAllocator>::setSize(int, unsigned short const &);
 template void hkArray<unsigned short, hkContainerHeapAllocator>::swap(hkArray<unsigned short, hkContainerHeapAllocator> &);
 template hkBool hkLocalArray<unsigned short>::wasReallocated() const;
+
+#ifdef BETAVERSION
+template void hkArrayUtil::constructWithArray<unsigned short>(unsigned short *, int, unsigned short const *, hkTrait::TraitBool<1>);
+template void hkArrayBase<unsigned short>::_append(hkMemoryAllocator &, unsigned short const *, int);
+template void hkArray<unsigned short, hkContainerHeapAllocator>::append(unsigned short const *, int);
+#endif

@@ -3,6 +3,9 @@
 class __declspec(dllexport) IGamebryoSequenceGeneratorHolderSingleton;
 class __declspec(dllexport) BGSGamebryoSequenceGenerator;
 class __declspec(dllexport) hkbEventProperty;
+#ifdef BETAVERSION
+class __declspec(dllexport) hkbNode;
+#endif
 
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
@@ -17,6 +20,10 @@ class __declspec(dllexport) hkbEventProperty;
 #include "havok/source/behavior/custom/generator/gamebryosequence/igamebryosequencegeneratorholdersingleton.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "shared/animation/bgsgamebryosequencegeneratorholdersingleton.h"
+#ifdef BETAVERSION
+#include "havok/source/behavior/behavior/node/hkbnode.h"
+#include "havok/source/common/base/types/hkbasetypes.h"
+#endif
 
 template bool BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, int, BSTScatterTableDefaultKVStorage>>, 8>>::GetAt<int>(BSTScatterTableEntry<BSFixedString, int, BSTScatterTableDefaultKVStorage> const *, unsigned int, BSFixedString const &, int &) const;
 template void hkArrayUtil::constructWithCopy<BGSGamebryoSequenceTrigger>(BGSGamebryoSequenceTrigger *, int, BGSGamebryoSequenceTrigger const &, hkTrait::TraitBool<0>);
@@ -39,3 +46,7 @@ template int const & BSTScatterTableEntry<BSFixedString, int, BSTScatterTableDef
 template void hkArrayBase<BGSGamebryoSequenceTrigger>::_pushBack(hkMemoryAllocator &, BGSGamebryoSequenceTrigger const &);
 template int hkArrayBase<BGSGamebryoSequenceTrigger>::getCapacity() const;
 template void hkArray<BGSGamebryoSequenceTrigger, hkContainerHeapAllocator>::pushBack(BGSGamebryoSequenceTrigger const &);
+
+#ifdef BETAVERSION
+template hkEnum<hkbNode::CloneState, signed char>::operator hkbNode::CloneState() const;
+#endif

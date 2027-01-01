@@ -4,4 +4,3 @@ class __declspec(dllexport) hkbStateDependentModifier;
 
 #include "havok/behavior/utilities/modifier/statedependent/hkbstatedependentmodifier.h"
 
-

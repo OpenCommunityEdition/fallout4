@@ -4,4 +4,3 @@ class __declspec(dllexport) BSRandomAlarmModifier;
 
 #include "havok/behavior/custom/modifier/bsrandomalarm/bsrandomalarmmodifier.h"
 
-

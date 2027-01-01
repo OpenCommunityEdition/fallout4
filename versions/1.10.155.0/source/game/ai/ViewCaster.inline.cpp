@@ -173,3 +173,8 @@ template bool BSTValueEventSource<ViewCasterUpdateEvent>::SetValueIfDifferent(Vi
 template void BSTEventSource<BSTValueRequestEvent<ViewCasterUpdateEvent>>::UnregisterSink(BSTEventSink<BSTValueRequestEvent<ViewCasterUpdateEvent>> *);
 template BSTArrayIterator<BSTEventSink<ViewCasterUpdateEvent> *> BSTArray<BSTEventSink<ViewCasterUpdateEvent> *, BSTArrayHeapAllocator>::begin();
 template BSTArrayIterator<BSTEventSink<ViewCasterUpdateEvent> *> BSTArray<BSTEventSink<ViewCasterUpdateEvent> *, BSTArrayHeapAllocator>::end();
+
+#ifdef BETAVERSION
+template bool BSTOptional<ViewCasterUpdateData>::IsEqualValue(ViewCasterUpdateData const &) const;
+template bool BSTOptional<ViewCasterUpdateData>::SetValueIfDifferent(ViewCasterUpdateData const &);
+#endif

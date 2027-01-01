@@ -4,4 +4,3 @@ class __declspec(dllexport) NiBezFloatKey;
 
 #include "gamebryo/corelibs/nianimation/nibezfloatkey.h"
 
-

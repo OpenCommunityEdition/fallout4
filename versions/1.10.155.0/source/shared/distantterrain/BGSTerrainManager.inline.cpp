@@ -4,6 +4,7 @@ class __declspec(dllexport) BSSceneGraph;
 class __declspec(dllexport) TES;
 class __declspec(dllexport) BGSTerrainNode;
 class __declspec(dllexport) BGSTerrainUtils;
+class __declspec(dllexport) BGSTerrainUpdateManager;
 class __declspec(dllexport) BSSubIndexTriShape;
 
 #include "bscore/bstarray.h"

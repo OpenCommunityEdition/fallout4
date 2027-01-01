@@ -1,0 +1,12 @@
+// The inline functions and templates of headers that the original's compiler wrote out for hkpConstraintConstructionKit.cpp, because its code used them.
+// Once the code there uses them itself, their lines can go.
+#ifdef BETAVERSION
+#include "havok/common/base/container/hkcontainerallocators.h"
+#include "havok/source/common/base/container/array/hkarray.h"
+#include "havok/source/physics/constraint/motor/hkpconstraintmotor.h"
+#endif
+
+#ifdef BETAVERSION
+template int const * hkArrayBase<int>::end() const;
+template void hkArray<hkpConstraintMotor *, hkContainerHeapAllocator>::pushBack(hkpConstraintMotor *const &);
+#endif

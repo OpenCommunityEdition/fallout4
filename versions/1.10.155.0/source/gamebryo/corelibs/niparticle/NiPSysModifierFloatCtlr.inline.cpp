@@ -4,4 +4,3 @@ class __declspec(dllexport) NiPSysModifierFloatCtlr;
 
 #include "gamebryo/corelibs/niparticle/nipsysmodifierfloatctlr.h"
 
-

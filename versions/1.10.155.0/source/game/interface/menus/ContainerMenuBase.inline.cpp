@@ -1,6 +1,5 @@
 // The inline functions and templates of headers that the original's compiler wrote out for ContainerMenuBase.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
-class __declspec(dllexport) Inventory3DManager;
 class __declspec(dllexport) IMenu;
 
 #include <memory>
@@ -8,7 +7,6 @@ class __declspec(dllexport) IMenu;
 #include "bsmenu/components/bsgfxobject.h"
 #include "bsmenu/components/bsgfxshaderfxtarget.h"
 #include "bsmenu/imenu.h"
-#include "game/interface/inventory3dmanager.h"
 #include "scaleform/gfx/gfx_player.h"
 #include "shared/tesforms/objects/tesobject.h"
 

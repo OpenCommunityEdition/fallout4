@@ -1,5 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for PathingRequestLOS.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) PathingRequestLOS;
+
 #include "bscore/bstarray.h"
 #include "bspathfinding/bspathinglosgridmap.h"
 #include "bspathfinding/bspathingrequest.h"
@@ -36,3 +38,7 @@ template bool BSTArray<NiPoint3, BSTArrayHeapAllocator>::SetAllocSize(unsigned i
 template bool BSPathingStream::Trait<BSTArray<NiPoint3, BSTArrayHeapAllocator>>::Write(BSPathingStreamWrite &, BSTArray<NiPoint3, BSTArrayHeapAllocator> const &);
 template BSTArrayConstIterator<NiPoint3> BSTArray<NiPoint3, BSTArrayHeapAllocator>::begin() const;
 template BSTArrayConstIterator<NiPoint3> BSTArray<NiPoint3, BSTArrayHeapAllocator>::end() const;
+
+#ifdef BETAVERSION
+template bool BSTArray<NiPoint3, BSTArrayHeapAllocator>::CopyTo<NiPoint3, BSTArrayHeapAllocator>(BSTArray<NiPoint3, BSTArrayHeapAllocator> &) const;
+#endif

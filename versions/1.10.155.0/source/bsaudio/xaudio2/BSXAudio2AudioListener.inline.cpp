@@ -4,4 +4,3 @@ struct __declspec(dllexport) D3DXVECTOR3;
 
 #include "sdk/directx/include/d3dx9math.h"
 
-

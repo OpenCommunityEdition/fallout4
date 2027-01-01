@@ -7,4 +7,3 @@ struct __declspec(dllexport) CONDITION_ITEM_DATA;
 #include "shared/ai/tescondition.h"
 #include "shared/ai/tesconditionitem.h"
 
-

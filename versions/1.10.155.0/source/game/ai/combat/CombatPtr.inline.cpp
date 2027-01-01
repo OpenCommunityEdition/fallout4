@@ -4,4 +4,3 @@ class __declspec(dllexport) CombatBehaviorStack;
 
 #include "game/ai/combat/combatbehaviorstack.h"
 
-

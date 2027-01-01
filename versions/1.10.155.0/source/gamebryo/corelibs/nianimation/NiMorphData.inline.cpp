@@ -4,4 +4,3 @@ class __declspec(dllexport) NiMorphData;
 
 #include "gamebryo/corelibs/nianimation/nimorphdata.h"
 
-

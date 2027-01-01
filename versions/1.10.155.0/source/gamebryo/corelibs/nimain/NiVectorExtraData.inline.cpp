@@ -4,4 +4,3 @@ class __declspec(dllexport) NiVectorExtraData;
 
 #include "gamebryo/corelibs/nimain/nivectorextradata.h"
 
-

@@ -234,3 +234,7 @@ template BSTArrayConstIterator<BSPlatform::BSUserContent::ReleaseNote> BSTArray<
 template BSTArrayConstIterator<BSPlatform::BNetPlatform> BSTArray<BSPlatform::BNetPlatform, BSTArrayHeapAllocator>::end() const;
 template BSTArrayIterator<BSPlatform::BSUserContent::DLC> BSTArray<BSPlatform::BSUserContent::DLC, BSTArrayHeapAllocator>::end();
 template BSTArrayConstIterator<BSPlatform::BSUserContent::DLC> BSTArray<BSPlatform::BSUserContent::DLC, BSTArrayHeapAllocator>::end() const;
+
+#ifdef BETAVERSION
+template unsigned int Find<BSStringT<char, -1, DynamicMemoryManagementPol>, BSTArrayHeapAllocator, BSStringT<char, -1, DynamicMemoryManagementPol>>(BSTArray<BSStringT<char, -1, DynamicMemoryManagementPol>, BSTArrayHeapAllocator> const &, BSStringT<char, -1, DynamicMemoryManagementPol> const &);
+#endif

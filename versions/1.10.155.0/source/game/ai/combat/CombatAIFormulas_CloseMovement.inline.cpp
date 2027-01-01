@@ -4,4 +4,3 @@ class __declspec(dllexport) TESCombatStyle;
 
 #include "shared/tesforms/objects/tescombatstyle.h"
 
-

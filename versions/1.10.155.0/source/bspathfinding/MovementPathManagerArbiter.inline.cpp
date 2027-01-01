@@ -77,3 +77,7 @@ template void BSTSmartPointerIntrusiveRefCount<MovementMessagePathComplete>::Rel
 template void BSTSmartPointerIntrusiveRefCount<MovementMessagePathFailed>::Release(MovementMessagePathFailed *);
 template void BSTSmartPointerIntrusiveRefCount<MovementMessageSetStaticPath>::Release(MovementMessageSetStaticPath *);
 template void BSTArray<IMovementPathManagerAgent *, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
+
+#ifdef BETAVERSION
+template bool BSTArray<MovementPathManagerAgentReturnData, BSScrapArrayAllocator>::InitialSetup(unsigned int, unsigned int);
+#endif

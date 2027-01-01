@@ -4,4 +4,3 @@ class __declspec(dllexport) NiPSysVortexFieldModifier;
 
 #include "gamebryo/corelibs/niparticle/nipsysvortexfieldmodifier.h"
 
-

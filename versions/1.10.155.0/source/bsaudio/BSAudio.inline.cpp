@@ -4,4 +4,3 @@ class __declspec(dllexport) BSAudioListener;
 
 #include "bsaudio/bsaudiolistener.h"
 
-

@@ -76,3 +76,8 @@ template void BSTArray<BSTEventSink<SFRendererInitializedEvent> *, BSTArrayHeapA
 template void Scaleform::Render::Matrix2x4<float>::SetMatrix(Scaleform::Render::Matrix2x4<float> const &);
 template BSTArrayIterator<BSTEventSink<SFRendererInitializedEvent> *> BSTArray<BSTEventSink<SFRendererInitializedEvent> *, BSTArrayHeapAllocator>::begin();
 template BSTArrayIterator<BSTEventSink<SFRendererInitializedEvent> *> BSTArray<BSTEventSink<SFRendererInitializedEvent> *, BSTArrayHeapAllocator>::end();
+
+#ifdef BETAVERSION
+template void Scaleform::NewOverrideBase<72>::operator delete(void *, Scaleform::MemAddressStub *);
+template void Scaleform::RefCountBaseStatImpl<Scaleform::RefCountImpl, 65>::operator delete(void *);
+#endif

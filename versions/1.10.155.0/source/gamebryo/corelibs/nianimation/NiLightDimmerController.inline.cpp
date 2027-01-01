@@ -4,4 +4,3 @@ class __declspec(dllexport) NiLightDimmerController;
 
 #include "gamebryo/corelibs/nianimation/nilightdimmercontroller.h"
 
-

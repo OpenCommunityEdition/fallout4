@@ -4,4 +4,3 @@ class __declspec(dllexport) NiBlendQuaternionInterpolator;
 
 #include "gamebryo/corelibs/nianimation/niblendquaternioninterpolator.h"
 
-

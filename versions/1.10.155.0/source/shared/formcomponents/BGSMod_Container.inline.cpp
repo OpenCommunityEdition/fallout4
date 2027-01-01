@@ -1,7 +1,11 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BGSMod_Container.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
-class __declspec(dllexport) Setting;
 namespace BGSMod { namespace Property { class __declspec(dllexport) Mod; } }
+class __declspec(dllexport) Setting;
+#ifdef BETAVERSION
+class __declspec(dllexport) TESForm;
+namespace BGSMod { namespace Attachment { class __declspec(dllexport) Mod; } }
+#endif
 
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
@@ -92,3 +96,7 @@ template void * BSTObjectArena<BGSMod::Attachment::Instance, BSTObjectArenaScrap
 template void BSStreamer::BaseT<BSStreamer::ScrapAllocator>::Write(unsigned char const *, unsigned int);
 template BSTArrayConstIterator<unsigned int> BSTArray<unsigned int, BSScrapArrayAllocator>::begin() const;
 template BSTArrayConstIterator<unsigned int> BSTArray<unsigned int, BSScrapArrayAllocator>::end() const;
+
+#ifdef BETAVERSION
+template BSTTuple<BGSKeyword *, unsigned int> const & BSTArray<BSTTuple<BGSKeyword *, unsigned int>, BSScrapArrayAllocator>::operator[](unsigned int) const;
+#endif

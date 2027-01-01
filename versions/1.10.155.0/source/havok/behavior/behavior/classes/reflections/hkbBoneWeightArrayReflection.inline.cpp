@@ -4,4 +4,3 @@ class __declspec(dllexport) hkbBoneWeightArray;
 
 #include "havok/behavior/behavior/character/hkbboneweightarray.h"
 
-

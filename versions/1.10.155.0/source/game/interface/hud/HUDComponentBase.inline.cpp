@@ -8,4 +8,3 @@ class __declspec(dllexport) HUDComponentBase;
 #include "game/interface/hud/hudcomponentbase.h"
 #include "game/interface/hud/hudmodes.h"
 
-

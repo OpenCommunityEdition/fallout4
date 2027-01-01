@@ -11,6 +11,13 @@ namespace Scaleform { namespace GFx { class __declspec(dllexport) Resource; } }
 #include "scaleform/kernel/sf_memoryheap.h"
 #include "scaleform/kernel/sf_refcount.h"
 
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
+
 template void Scaleform::HashSetBase<Scaleform::GFx::Resource *, Scaleform::GFx::ResourceLib::ResourcePtrHashFunc, Scaleform::GFx::ResourceLib::ResourcePtrHashFunc, Scaleform::AllocatorGH<Scaleform::GFx::Resource *, 2>, Scaleform::HashsetEntry<Scaleform::GFx::Resource *, Scaleform::GFx::ResourceLib::ResourcePtrHashFunc>>::Remove<Scaleform::GFx::Resource *>(Scaleform::GFx::Resource *const &);
 template void Scaleform::HashSetBase<Scaleform::GFx::ResourceWeakLib::ResourceNode, Scaleform::GFx::ResourceWeakLib::ResourceNode::HashOp, Scaleform::GFx::ResourceWeakLib::ResourceNode::HashOp, Scaleform::AllocatorGH<Scaleform::GFx::ResourceWeakLib::ResourceNode, 2>, Scaleform::HashsetCachedEntry<Scaleform::GFx::ResourceWeakLib::ResourceNode, Scaleform::GFx::ResourceWeakLib::ResourceNode::HashOp>>::Remove<Scaleform::GFx::ResourceKey>(Scaleform::GFx::ResourceKey const &);
 template void Scaleform::HashSetBase<Scaleform::GFx::ResourceWeakLib::ResourceNode, Scaleform::GFx::ResourceWeakLib::ResourceNode::HashOp, Scaleform::GFx::ResourceWeakLib::ResourceNode::HashOp, Scaleform::AllocatorGH<Scaleform::GFx::ResourceWeakLib::ResourceNode, 2>, Scaleform::HashsetCachedEntry<Scaleform::GFx::ResourceWeakLib::ResourceNode, Scaleform::GFx::ResourceWeakLib::ResourceNode::HashOp>>::add<Scaleform::GFx::ResourceWeakLib::ResourceNode>(void *, Scaleform::GFx::ResourceWeakLib::ResourceNode const &, unsigned __int64);
@@ -80,6 +87,7 @@ template void Scaleform::HashsetCachedEntry<Scaleform::GFx::ResourceWeakLib::Res
 template void Scaleform::HashsetEntry<Scaleform::GFx::Resource *, Scaleform::GFx::ResourceLib::ResourcePtrHashFunc>::Free();
 template unsigned __int64 Scaleform::HashsetCachedEntry<Scaleform::GFx::ResourceWeakLib::ResourceNode, Scaleform::GFx::ResourceWeakLib::ResourceNode::HashOp>::GetCachedHash(unsigned __int64) const;
 template unsigned __int64 Scaleform::ArrayDataBase<Scaleform::Ptr<Scaleform::GFx::Resource>, Scaleform::AllocatorGH<Scaleform::Ptr<Scaleform::GFx::Resource>, 2>, Scaleform::ArrayDefaultPolicy>::GetCapacity() const;
+template struct Emit<const Scaleform::GFx::ResourceKey & (Scaleform::GFx::ResourceLib::ResourceSlot::*)() const, &Scaleform::GFx::ResourceLib::ResourceSlot::GetKey>;
 template void Scaleform::AtomicInt<long>::Increment_NoSync();
 template bool Scaleform::HashsetCachedEntry<Scaleform::GFx::ResourceWeakLib::ResourceNode, Scaleform::GFx::ResourceWeakLib::ResourceNode::HashOp>::IsEmpty() const;
 template bool Scaleform::HashsetEntry<Scaleform::GFx::Resource *, Scaleform::GFx::ResourceLib::ResourcePtrHashFunc>::IsEmpty() const;
@@ -88,6 +96,7 @@ template bool Scaleform::HashSetBase<Scaleform::GFx::ResourceWeakLib::ResourceNo
 template bool Scaleform::HashsetCachedEntry<Scaleform::GFx::ResourceWeakLib::ResourceNode, Scaleform::GFx::ResourceWeakLib::ResourceNode::HashOp>::IsEndOfChain() const;
 template bool Scaleform::HashsetEntry<Scaleform::GFx::Resource *, Scaleform::GFx::ResourceLib::ResourcePtrHashFunc>::IsEndOfChain() const;
 template bool Scaleform::ConstructorMov<Scaleform::Ptr<Scaleform::GFx::Resource>>::IsMovable();
+template struct Emit<bool (Scaleform::GFx::ResourceWeakLib::ResourceNode::*)() const, &Scaleform::GFx::ResourceWeakLib::ResourceNode::IsResource>;
 template void Scaleform::ArrayDataBase<Scaleform::Ptr<Scaleform::GFx::Resource>, Scaleform::AllocatorGH<Scaleform::Ptr<Scaleform::GFx::Resource>, 2>, Scaleform::ArrayDefaultPolicy>::Reserve(void const *, unsigned __int64);
 template void Scaleform::HashsetCachedEntry<Scaleform::GFx::ResourceWeakLib::ResourceNode, Scaleform::GFx::ResourceWeakLib::ResourceNode::HashOp>::SetCachedHash(unsigned __int64);
 template void Scaleform::HashsetEntry<Scaleform::GFx::Resource *, Scaleform::GFx::ResourceLib::ResourcePtrHashFunc>::SetCachedHash(unsigned __int64);

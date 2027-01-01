@@ -4,4 +4,3 @@ class __declspec(dllexport) HUDMeter;
 
 #include "game/interface/hud/hudmeterbase.h"
 
-

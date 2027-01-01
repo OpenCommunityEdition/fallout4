@@ -4,4 +4,3 @@ class __declspec(dllexport) BSSoundMessage;
 
 #include "bsaudio/bssoundmessage.h"
 
-

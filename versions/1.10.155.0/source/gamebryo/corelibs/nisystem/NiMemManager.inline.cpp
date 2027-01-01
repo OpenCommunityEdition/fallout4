@@ -4,4 +4,3 @@ class __declspec(dllexport) NiStaticDataManager;
 
 #include "gamebryo/corelibs/nisystem/nistaticdatamanager.h"
 
-

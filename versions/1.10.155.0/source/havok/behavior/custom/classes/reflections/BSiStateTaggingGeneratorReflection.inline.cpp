@@ -5,4 +5,3 @@ class __declspec(dllexport) BSiStateTaggingStateListener;
 
 #include "havok/source/behavior/custom/generator/bsistatetagging/bsistatetagginggenerator.h"
 
-

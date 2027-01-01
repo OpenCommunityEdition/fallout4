@@ -39,3 +39,7 @@ template void hkArrayBase<unsigned int>::popBack(int);
 template void hkArrayBase<unsigned int>::pushBackUnchecked(unsigned int const &);
 template void hkArrayBase<unsigned int>::removeAt(int);
 template void hkArray<unsigned int, hkContainerHeapAllocator>::swap(hkArray<unsigned int, hkContainerHeapAllocator> &);
+
+#ifdef BETAVERSION
+template void hkVector4fComparison::set<7>();
+#endif

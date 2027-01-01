@@ -139,3 +139,15 @@ template BSTArrayIterator<BSTEventSink<ButtonBarMenuUpdateEvent> *> BSTArray<BST
 template std::default_delete<ButtonHintDataVector> & std::_Unique_ptr_base<ButtonHintDataVector, std::default_delete<ButtonHintDataVector>, 1>::get_deleter();
 template std::default_delete<ButtonHintDataWithClone> & std::_Unique_ptr_base<ButtonHintDataWithClone, std::default_delete<ButtonHintDataWithClone>, 1>::get_deleter();
 template ButtonHintDataVector * std::unique_ptr<ButtonHintDataVector, std::default_delete<ButtonHintDataVector>>::release();
+
+#ifdef BETAVERSION
+template void BSGFxObject::make_unique_ptr<ButtonHintDataVector, Scaleform::GFx::Movie>(std::unique_ptr<ButtonHintDataVector, std::default_delete<ButtonHintDataVector>> &, Scaleform::GFx::Movie &);
+template std::unique_ptr<ButtonHintDataVector, std::default_delete<ButtonHintDataVector>>::~unique_ptr<ButtonHintDataVector, std::default_delete<ButtonHintDataVector>>();
+template std::unique_ptr<ButtonHintDataVector, std::default_delete<ButtonHintDataVector>> & std::unique_ptr<ButtonHintDataVector, std::default_delete<ButtonHintDataVector>>::operator=(std::unique_ptr<ButtonHintDataVector, std::default_delete<ButtonHintDataVector>> &&);
+template void std::default_delete<ButtonHintDataVector>::operator()(ButtonHintDataVector *) const;
+template void std::unique_ptr<ButtonHintDataVector, std::default_delete<ButtonHintDataVector>>::_Delete();
+template ButtonHintBar * std::unique_ptr<ButtonHintBar, std::default_delete<ButtonHintBar>>::get() const;
+template ButtonHintDataVector * std::unique_ptr<ButtonHintDataVector, std::default_delete<ButtonHintDataVector>>::get() const;
+template ButtonHintDataWithClone * std::unique_ptr<ButtonHintDataWithClone, std::default_delete<ButtonHintDataWithClone>>::get() const;
+template void std::unique_ptr<ButtonHintDataVector, std::default_delete<ButtonHintDataVector>>::reset(ButtonHintDataVector *);
+#endif

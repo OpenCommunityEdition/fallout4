@@ -12,8 +12,12 @@ class __declspec(dllexport) BGSProcessContext;
 class __declspec(dllexport) BGSProcessParams;
 class __declspec(dllexport) BSScrapArrayAllocator;
 class __declspec(dllexport) BSTArrayHeapAllocator;
+class __declspec(dllexport) EquippedItem;
 class __declspec(dllexport) AITimer;
 class __declspec(dllexport) IAITarget;
+#ifdef BETAVERSION
+class __declspec(dllexport) NiColorA;
+#endif
 
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
@@ -25,15 +29,17 @@ class __declspec(dllexport) IAITarget;
 #include "bsresource/bsresourceentrycache.h"
 #include "bsresource/bsresourceentrydb.h"
 #include "bsresource/bsresourceentryqueue.h"
+#include "bsresource/bsresourceid.h"
 #include "bsresource/bsresourcestreamer.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstcreatefactory.h"
 #include "bssystem/bstfactory.h"
 #include "bssystem/bstsmartpointer.h"
+#include "game/ai/aiprocess.h"
 #include "game/ai/aitimer.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nirefobject.h"
-#include "shared/ai/bgsnamedpackagedata.h"
+#include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/ai/bgsprocesscontext.h"
 #include "shared/ai/iaitarget.h"
 #include "shared/ai/ipackagedata.h"
@@ -42,11 +48,17 @@ class __declspec(dllexport) IAITarget;
 #include "shared/misc/lipsynchanimdb.h"
 #include "shared/tesforms/objects/bgsobjectinstance.h"
 #include "shared/tesforms/objects/tesobject.h"
+#ifdef BETAVERSION
+#include "gamebryo/corelibs/nimain/nicolor.h"
+#endif
 
 template float BSAbs<float>(float);
 template IAITarget * BSBetaDyncast<IAITarget *, IPackageData *>(IPackageData *);
+template void BSTArray<EquippedItem, BSScrapArrayAllocator>::ConstructItems<EquippedItem const &>(unsigned int, unsigned int, EquippedItem const &);
+template void BSTArray<EquippedWeapon, BSScrapArrayAllocator>::ConstructItems<EquippedWeapon const &>(unsigned int, unsigned int, EquippedWeapon const &);
 template bool BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, IBSTCreator<IProcedure> const *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTStaticHashMapBase<BSFixedString, IBSTCreator<IProcedure> const *, 256, BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<BSFixedString, IBSTCreator<IProcedure> const *, BSTScatterTableDefaultKVStorage>>, 256>>::GetAt<IBSTCreator<IProcedure> const *>(BSTScatterTableEntry<BSFixedString, IBSTCreator<IProcedure> const *, BSTScatterTableDefaultKVStorage> const *, unsigned int, BSFixedString const &, IBSTCreator<IProcedure> const *&) const;
 template void BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, IBSTCreator<IProcedure> const *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTStaticHashMapBase<BSFixedString, IBSTCreator<IProcedure> const *, 256, BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<BSFixedString, IBSTCreator<IProcedure> const *, BSTScatterTableDefaultKVStorage>>, 256>>::KillTable<void (BSFixedString const &, IBSTCreator<IProcedure> const *const &)>(void (&)(BSFixedString const &, IBSTCreator<IProcedure> const *const &), bool);
+template BSResource::EntryCacheTryReleaseResult BSResource::REntryCache<BSResource::EntryCacheTraits<LipSynchAnim *, BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits, BSResource::EntryDB<LipSynchAnimDB::DBTraits>>::CArgs, BSResource::DAP, 64>>::TryRelease<bool (BSResource::ID const &, LipSynchAnim *const &)>(BSResource::Entry<LipSynchAnim *, BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits, BSResource::EntryDB<LipSynchAnimDB::DBTraits>>::CArgs> *, bool (&)(BSResource::ID const &, LipSynchAnim *const &), bool);
 template BSTArrayAllocatorFunctor<BSScrapArrayAllocator>::BSTArrayAllocatorFunctor(BSScrapArrayAllocator *);
 template BSTFactoryManager<BSFixedString, IBSTCreator<IProcedure>, 256, BSTSingletonImplicit>::BSTFactoryManager<BSFixedString, IBSTCreator<IProcedure>, 256, BSTSingletonImplicit>();
 template BSTHashMap<BSFixedString, IBSTCreator<IProcedure> const *, BSTStaticHashMapBase<BSFixedString, IBSTCreator<IProcedure> const *, 256, BSTScatterTableDefaultHashPolicy>::ScatterTableType>::BSTHashMap<BSFixedString, IBSTCreator<IProcedure> const *, BSTStaticHashMapBase<BSFixedString, IBSTCreator<IProcedure> const *, 256, BSTScatterTableDefaultHashPolicy>::ScatterTableType>();
@@ -57,6 +69,7 @@ template BSTScatterTableDefaultKVStorage<BSFixedString, IBSTCreator<IProcedure> 
 template BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, IBSTCreator<IProcedure> const *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTStaticHashMapBase<BSFixedString, IBSTCreator<IProcedure> const *, 256, BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<BSFixedString, IBSTCreator<IProcedure> const *, BSTScatterTableDefaultKVStorage>>, 256>>::BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, IBSTCreator<IProcedure> const *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTStaticHashMapBase<BSFixedString, IBSTCreator<IProcedure> const *, 256, BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<BSFixedString, IBSTCreator<IProcedure> const *, BSTScatterTableDefaultKVStorage>>, 256>>();
 template BSTSingletonImplicit<BSTFactoryManager<BSFixedString, IBSTCreator<IProcedure>, 256, BSTSingletonImplicit>>::BSTSingletonImplicit<BSTFactoryManager<BSFixedString, IBSTCreator<IProcedure>, 256, BSTSingletonImplicit>>();
 template BSTStaticHashMap<BSFixedString, IBSTCreator<IProcedure> const *, 256, BSTScatterTableDefaultHashPolicy>::BSTStaticHashMap<BSFixedString, IBSTCreator<IProcedure> const *, 256, BSTScatterTableDefaultHashPolicy>();
+template NiPointer<EquippedItemData>::NiPointer(NiPointer<EquippedItemData> const &);
 template BSTStaticHashMapBase<BSFixedString, IBSTCreator<IProcedure> const *, 256, BSTScatterTableDefaultHashPolicy>::ScatterTableType<BSFixedString, IBSTCreator<IProcedure> const *>::ScatterTableType<BSFixedString, IBSTCreator<IProcedure> const *>();
 template BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *, BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits, BSResource::EntryDB<LipSynchAnimDB::DBTraits>>::CArgs>, BSResource::EntryDB<LipSynchAnimDB::DBTraits>>, 64>::StreamRequest::StreamRequest();
 template BSTArrayAllocatorFunctor<BSScrapArrayAllocator>::~BSTArrayAllocatorFunctor<BSScrapArrayAllocator>();
@@ -73,11 +86,18 @@ template BSTSmartPointer<TBO_InstanceData, BSTSmartPointerIntrusiveRefCount>::~B
 template BSTStaticHashMap<BSFixedString, IBSTCreator<IProcedure> const *, 256, BSTScatterTableDefaultHashPolicy>::~BSTStaticHashMap<BSFixedString, IBSTCreator<IProcedure> const *, 256, BSTScatterTableDefaultHashPolicy>();
 template BSResource::Entry<LipSynchAnim *, BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits, BSResource::EntryDB<LipSynchAnimDB::DBTraits>>::CArgs>::~Entry<LipSynchAnim *, BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits, BSResource::EntryDB<LipSynchAnimDB::DBTraits>>::CArgs>();
 template IBSTCreator<IProcedure>::~IBSTCreator<IProcedure>();
+template NiPointer<EquippedItemData>::~NiPointer<EquippedItemData>();
 template BSTStaticHashMapBase<BSFixedString, IBSTCreator<IProcedure> const *, 256, BSTScatterTableDefaultHashPolicy>::ScatterTableType<BSFixedString, IBSTCreator<IProcedure> const *>::~ScatterTableType<BSFixedString, IBSTCreator<IProcedure> const *>();
 template BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *, BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits, BSResource::EntryDB<LipSynchAnimDB::DBTraits>>::CArgs>, BSResource::EntryDB<LipSynchAnimDB::DBTraits>>, 64>::StreamRequest::~StreamRequest();
+template EquippedItemData * NiPointer<EquippedItemData>::Acquire(EquippedItemData *);
+template unsigned int BSTArray<EquippedItem, BSScrapArrayAllocator>::Add(EquippedItem const &);
+template unsigned int BSTArray<EquippedWeapon, BSScrapArrayAllocator>::Add(EquippedWeapon const &);
+template unsigned int BSTArray<EquippedItem, BSScrapArrayAllocator>::AddUninitialized();
+template unsigned int BSTArray<EquippedWeapon, BSScrapArrayAllocator>::AddUninitialized();
 template bool BSTArrayAllocatorFunctor<BSScrapArrayAllocator>::Allocate(unsigned int, unsigned int) const;
 template BSTScatterTableEntry<BSFixedString, IBSTCreator<IProcedure> const *, BSTScatterTableDefaultKVStorage> * StaticAllocator<BSTScatterTableEntry<BSFixedString, IBSTCreator<IProcedure> const *, BSTScatterTableDefaultKVStorage>, 256>::Allocate(unsigned int) const;
 template void BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, IBSTCreator<IProcedure> const *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTStaticHashMapBase<BSFixedString, IBSTCreator<IProcedure> const *, 256, BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<BSFixedString, IBSTCreator<IProcedure> const *, BSTScatterTableDefaultKVStorage>>, 256>>::ConstructEntry(BSTScatterTableEntry<BSFixedString, IBSTCreator<IProcedure> const *, BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<BSFixedString, IBSTCreator<IProcedure> const *, BSTScatterTableDefaultKVStorage> *, BSFixedString const &, IBSTCreator<IProcedure> const *const &);
+template IProcedure * BSTCreateFactoryManager<BSFixedString, IProcedure, 256>::Create(BSFixedString const &);
 template void BSTArrayAllocatorFunctor<BSScrapArrayAllocator>::Deallocate() const;
 template void StaticAllocator<BSTScatterTableEntry<BSFixedString, IBSTCreator<IProcedure> const *, BSTScatterTableDefaultKVStorage>, 256>::Deallocate(BSTScatterTableEntry<BSFixedString, IBSTCreator<IProcedure> const *, BSTScatterTableDefaultKVStorage> *) const;
 template void BSResource::REntryCache<BSResource::EntryCacheTraits<LipSynchAnim *, BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits, BSResource::EntryDB<LipSynchAnimDB::DBTraits>>::CArgs, BSResource::DAP, 64>>::Destroy(BSResource::Entry<LipSynchAnim *, BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits, BSResource::EntryDB<LipSynchAnimDB::DBTraits>>::CArgs> *);
@@ -99,15 +119,17 @@ template BSFixedString const & BSTScatterTableDefaultKVStorage<BSFixedString, IB
 template BSFixedString const & BSTScatterTableEntry<BSFixedString, IBSTCreator<IProcedure> const *, BSTScatterTableDefaultKVStorage>::QKey() const;
 template BSTScatterTableEntry<BSFixedString, IBSTCreator<IProcedure> const *, BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, IBSTCreator<IProcedure> const *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTStaticHashMapBase<BSFixedString, IBSTCreator<IProcedure> const *, 256, BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<BSFixedString, IBSTCreator<IProcedure> const *, BSTScatterTableDefaultKVStorage>>, 256>>::QTerminatorAddr();
 template BSResource::Entry<LipSynchAnim *, BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits, BSResource::EntryDB<LipSynchAnimDB::DBTraits>>::CArgs> * BSResource::REntryCache<BSResource::EntryCacheTraits<LipSynchAnim *, BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits, BSResource::EntryDB<LipSynchAnimDB::DBTraits>>::CArgs, BSResource::DAP, 64>>::QTombstone();
-template bool BGSNamedPackageData<IPackageData>::QUserFlag() const;
 template IBSTCreator<IProcedure> const *const & BSTScatterTableDefaultKVStorage<BSFixedString, IBSTCreator<IProcedure> const *>::QValue() const;
 template IBSTCreator<IProcedure> const *const & BSTScatterTableEntry<BSFixedString, IBSTCreator<IProcedure> const *, BSTScatterTableDefaultKVStorage>::QValue() const;
+template bool BSTArrayAllocatorFunctor<BSScrapArrayAllocator>::Reallocate(unsigned int, unsigned int, unsigned int, unsigned int, unsigned int) const;
 template bool BSTFactoryManager<BSFixedString, IBSTCreator<IProcedure>, 256, BSTSingletonImplicit>::RegisterFactory(BSFixedString const &, IBSTCreator<IProcedure> const *);
 template void BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, IBSTCreator<IProcedure> const *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTStaticHashMapBase<BSFixedString, IBSTCreator<IProcedure> const *, 256, BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<BSFixedString, IBSTCreator<IProcedure> const *, BSTScatterTableDefaultKVStorage>>, 256>>::Rehash();
 template void BSTSmartPointerIntrusiveRefCount<TBO_InstanceData>::Release(TBO_InstanceData *);
+template void NiPointer<EquippedItemData>::Release(EquippedItemData *);
 template void BSResource::EntryDBBase<BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits, BSResource::EntryDB<LipSynchAnimDB::DBTraits>>>::ReleaseEntry(BSResource::Entry<LipSynchAnim *, BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits, BSResource::EntryDB<LipSynchAnimDB::DBTraits>>::CArgs> *, unsigned int);
 template void BSResource::REntryCache<BSResource::EntryCacheTraits<LipSynchAnim *, BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits, BSResource::EntryDB<LipSynchAnimDB::DBTraits>>::CArgs, BSResource::DAP, 64>>::ReleaseWriteCtrl();
 template bool BSTHashMapBase<BSTHashMapTraits<BSFixedString, IBSTCreator<IProcedure> const *, BSTStaticHashMapBase<BSFixedString, IBSTCreator<IProcedure> const *, 256, BSTScatterTableDefaultHashPolicy>::ScatterTableType<BSFixedString, IBSTCreator<IProcedure> const *>>>::SetAt(BSFixedString const &, IBSTCreator<IProcedure> const *const &);
+template bool BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, IBSTCreator<IProcedure> const *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTStaticHashMapBase<BSFixedString, IBSTCreator<IProcedure> const *, 256, BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<BSFixedString, IBSTCreator<IProcedure> const *, BSTScatterTableDefaultKVStorage>>, 256>>::SetAt(BSTScatterTableEntry<BSFixedString, IBSTCreator<IProcedure> const *, BSTScatterTableDefaultKVStorage> *, unsigned int, BSTScatterTableEntry<BSFixedString, IBSTCreator<IProcedure> const *, BSTScatterTableDefaultKVStorage> *);
 template bool BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, IBSTCreator<IProcedure> const *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTStaticHashMapBase<BSFixedString, IBSTCreator<IProcedure> const *, 256, BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<BSFixedString, IBSTCreator<IProcedure> const *, BSTScatterTableDefaultKVStorage>>, 256>>::SetAtImpl(BSFixedString const &, IBSTCreator<IProcedure> const *const &);
 template void BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, IBSTCreator<IProcedure> const *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTStaticHashMapBase<BSFixedString, IBSTCreator<IProcedure> const *, 256, BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<BSFixedString, IBSTCreator<IProcedure> const *, BSTScatterTableDefaultKVStorage>>, 256>>::SetTableCounters(unsigned int);
 template void BSTScatterTableDefaultKVStorage<BSFixedString, IBSTCreator<IProcedure> const *>::SetValue(IBSTCreator<IProcedure> const *const &);

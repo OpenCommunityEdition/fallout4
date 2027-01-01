@@ -18,3 +18,7 @@ template NiTimeController * NiPointer<NiTimeController>::operator->() const;
 template BSStaticStringT<256> & BSStaticStringT<256>::operator+=(char const *);
 template BSStringT<char, 256, FixedLengthMemoryManagementPol> & BSStringT<char, 256, FixedLengthMemoryManagementPol>::operator+=(char const *);
 template unsigned __int64 BSStringT<char, 256, FixedLengthMemoryManagementPol>::QLength() const;
+
+#ifdef BETAVERSION
+template NiPointer<NiExtraData>::NiPointer(NiPointer<NiExtraData> const &);
+#endif

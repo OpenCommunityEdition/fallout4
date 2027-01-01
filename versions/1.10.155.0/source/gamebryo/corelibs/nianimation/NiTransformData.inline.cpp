@@ -4,4 +4,3 @@ class __declspec(dllexport) NiTransformData;
 
 #include "gamebryo/corelibs/nianimation/nitransformdata.h"
 
-

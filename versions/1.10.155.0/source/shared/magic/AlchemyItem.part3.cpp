@@ -1086,28 +1086,6 @@ bool TESForm_GetRandomAnim(Self14006ae90* self)
 }
 }   // namespace f4m_14006ae90
 
-// @f4 0x14006af30
-// MagicItem::IsAutoCalc   magicitem.h:195
-namespace f4m_14006af30 {
-// src: PC_PDB_2019 0x14006af30 (declaration types; members are read and written at byte offsets)
-
-struct Data14006af30
-{
-    int32_t costOverride;
-    uint32_t flags;
-    bool IsFlagSet(uint32_t bit) const { return bit < 32 && (flags & (1u << bit)) != 0; }
-};
-
-bool MagicItem_IsAutoCalc(uint8_t* self)
-{
-    uint64_t t0;
-    Data14006af30* data;
-    t0 = *(uint64_t*)(self);
-    data = ((Data14006af30* (*)(uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)t0 + 0x400))(self);
-    return !data->IsFlagSet(0);
-}
-}   // namespace f4m_14006af30
-
 // @f4 0x14006b0d0
 // TESForm::LoadEdit   tesform.h:298
 namespace f4m_14006b0d0 {

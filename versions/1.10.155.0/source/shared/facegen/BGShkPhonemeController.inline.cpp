@@ -2,6 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) BShkFloatController;
 class __declspec(dllexport) BShkNonTransformController;
+class __declspec(dllexport) BSFaceGenAnimationData;
 
 #include "bsanimation/bshkfloatcontroller.h"
 #include "bsanimation/bshknontransformcontroller.h"
@@ -15,6 +16,7 @@ class __declspec(dllexport) BShkNonTransformController;
 #include "gamebryo/corelibs/nimain/nirefobject.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/facegen/bgshkphonemecontroller.local.h"
+#include "shared/facegen/bsfacegenanimationdata.h"
 
 template void BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, IBSTCreator<BShkNonTransformController> const *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTStaticHashMapBase<BSFixedString, IBSTCreator<BShkNonTransformController> const *, 32, BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<BSFixedString, IBSTCreator<BShkNonTransformController> const *, BSTScatterTableDefaultKVStorage>>, 32>>::KillTable<void (BSFixedString const &, IBSTCreator<BShkNonTransformController> const *const &)>(void (&)(BSFixedString const &, IBSTCreator<BShkNonTransformController> const *const &), bool);
 template AutoRegisterCreator<BGShkPhonemeController, BSTCreateFactoryManager<BSFixedString, BShkNonTransformController, 32>>::AutoRegisterCreator(BSFixedString const &);
@@ -73,3 +75,8 @@ template void BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, IBSTCre
 template void BSTScatterTableDefaultKVStorage<BSFixedString, IBSTCreator<BShkNonTransformController> const *>::SetValue(IBSTCreator<BShkNonTransformController> const *const &);
 template void BSTScatterTableEntry<BSFixedString, IBSTCreator<BShkNonTransformController> const *, BSTScatterTableDefaultKVStorage>::SetValue(IBSTCreator<BShkNonTransformController> const *const &);
 template NiRefObject * NiPointer<NiRefObject>::getPtr() const;
+
+#ifdef BETAVERSION
+template bool BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, IBSTCreator<BShkNonTransformController> const *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTStaticHashMapBase<BSFixedString, IBSTCreator<BShkNonTransformController> const *, 32, BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<BSFixedString, IBSTCreator<BShkNonTransformController> const *, BSTScatterTableDefaultKVStorage>>, 32>>::GetAt<IBSTCreator<BShkNonTransformController> const *>(BSTScatterTableEntry<BSFixedString, IBSTCreator<BShkNonTransformController> const *, BSTScatterTableDefaultKVStorage> const *, unsigned int, BSFixedString const &, IBSTCreator<BShkNonTransformController> const *&) const;
+template BSTScatterTableEntry<BSFixedString, IBSTCreator<BShkNonTransformController> const *, BSTScatterTableDefaultKVStorage> const * BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, IBSTCreator<BShkNonTransformController> const *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTStaticHashMapBase<BSFixedString, IBSTCreator<BShkNonTransformController> const *, 32, BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<BSFixedString, IBSTCreator<BShkNonTransformController> const *, BSTScatterTableDefaultKVStorage>>, 32>>::HashToEntry(BSTScatterTableEntry<BSFixedString, IBSTCreator<BShkNonTransformController> const *, BSTScatterTableDefaultKVStorage> const *, unsigned int) const;
+#endif

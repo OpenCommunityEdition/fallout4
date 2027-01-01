@@ -4,4 +4,3 @@ class __declspec(dllexport) hclAction;
 
 #include "havok/source/cloth/cloth/action/hclaction.h"
 
-

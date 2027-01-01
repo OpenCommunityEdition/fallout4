@@ -8,4 +8,3 @@ class __declspec(dllexport) TESWeightForm;
 #include "shared/tesforms/objects/tesobjectarmo.h"
 #include "shared/tesforms/objects/tesobjectweap.h"
 
-

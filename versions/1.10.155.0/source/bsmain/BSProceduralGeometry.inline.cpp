@@ -48,3 +48,7 @@ template BSLightingShaderProperty * std::unique_ptr<BSLightingShaderProperty, st
 template std::default_delete<BSLightingShaderProperty> & std::_Unique_ptr_base<BSLightingShaderProperty, std::default_delete<BSLightingShaderProperty>, 1>::get_deleter();
 template BSLightingShaderProperty * std::pointer_traits<BSLightingShaderProperty *>::pointer_to(BSLightingShaderProperty &);
 template BSLightingShaderProperty * std::unique_ptr<BSLightingShaderProperty, std::default_delete<BSLightingShaderProperty>>::release();
+
+#ifdef BETAVERSION
+template bool BSTArray<BSProceduralGeometry::Lightning::Instance::BranchInfo, BSTArrayHeapAllocator>::CopyTo<BSProceduralGeometry::Lightning::Instance::BranchInfo, BSTArrayHeapAllocator>(BSTArray<BSProceduralGeometry::Lightning::Instance::BranchInfo, BSTArrayHeapAllocator> &) const;
+#endif

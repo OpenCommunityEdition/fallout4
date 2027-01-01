@@ -4,4 +4,3 @@ class __declspec(dllexport) BSIPassByTargetTriggerModifierSingleton;
 
 #include "havok/source/behavior/custom/modifier/bspassbytargettrigger/bsipassbytargettriggermodifiersingleton.h"
 
-

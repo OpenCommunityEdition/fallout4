@@ -19,3 +19,7 @@ template char const * ConcreteObjectFormFactory<BGSOutfit, 128, 83, 1>::GetObjec
 template OBJECT_TYPE ConcreteObjectFormFactory<BGSOutfit, 128, 83, 1>::GetObjectType() const;
 template unsigned int BSTArray<TESForm *, BSTArrayHeapAllocator>::QAllocSize() const;
 template bool BSTArray<TESForm *, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
+
+#ifdef BETAVERSION
+template TESForm * ConcreteFormFactory<BGSOutfit, 128>::Create();
+#endif

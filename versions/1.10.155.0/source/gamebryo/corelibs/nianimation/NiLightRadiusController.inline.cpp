@@ -4,4 +4,3 @@ class __declspec(dllexport) NiLightRadiusController;
 
 #include "gamebryo/corelibs/nianimation/nilightradiuscontroller.h"
 
-

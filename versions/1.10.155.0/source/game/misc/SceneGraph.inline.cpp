@@ -4,4 +4,3 @@ class __declspec(dllexport) SceneGraph;
 
 #include "game/misc/scenegraph.h"
 
-

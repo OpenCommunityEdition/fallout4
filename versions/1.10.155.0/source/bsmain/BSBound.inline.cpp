@@ -4,4 +4,3 @@ class __declspec(dllexport) BSBound;
 
 #include "bsmain/bsbound.h"
 
-

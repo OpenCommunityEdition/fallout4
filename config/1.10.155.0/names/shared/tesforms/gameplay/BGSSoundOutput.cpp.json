@@ -143,5 +143,15 @@
 "BGSSoundOutput_DynamicAttenuationCharacteristics_ucDefaultFadeInAS": "?ucDefaultFadeInAS@DynamicAttenuationCharacteristics@BGSSoundOutput@@2QBEB",
 "BGSSoundOutput_DynamicAttenuationCharacteristics_ucDefaultFadeOutAS": "?ucDefaultFadeOutAS@DynamicAttenuationCharacteristics@BGSSoundOutput@@2QBEB",
 "DAT_142c925f0": "??_7DynamicAttenuationCharacteristics@BGSSoundOutput@@6B@"
+},
+"5": {
+"?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
+"?TESFile_GetChunkData_2@f4m_1404c0c00@@YA_K_K0I@Z": "?GetChunkData@TESFile@@QEAA_NPEAXI@Z",
+"?TESFile_GetChunkFormID@f4m_1404c0c00@@YA_K_K0@Z": "??$GetChunkFormID@VBGSAudioEffectChain@@@TESFile@@QEAA_NAEAPEAVBGSAudioEffectChain@@@Z",
+"BGSAudioMonitors_QBigRumbleMonitor": "?QBigRumbleMonitor@BGSAudioMonitors@@YAIXZ",
+"BGSAudioMonitors_QSmallRumbleMonitor": "?QSmallRumbleMonitor@BGSAudioMonitors@@YAIXZ",
+"BGSSoundOutput_DynamicAttenuationCharacteristics_ucDefaultFadeInAS": "?ucDefaultFadeInAS@DynamicAttenuationCharacteristics@BGSSoundOutput@@2QBEB",
+"BGSSoundOutput_DynamicAttenuationCharacteristics_ucDefaultFadeOutAS": "?ucDefaultFadeOutAS@DynamicAttenuationCharacteristics@BGSSoundOutput@@2QBEB",
+"DAT_142c925f0": "??_7DynamicAttenuationCharacteristics@BGSSoundOutput@@6B@"
 }
 }

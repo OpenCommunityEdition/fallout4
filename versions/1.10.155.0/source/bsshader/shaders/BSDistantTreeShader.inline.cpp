@@ -6,4 +6,3 @@ class __declspec(dllexport) BSFogProperty;
 #include "bsshader/bsfogproperty.h"
 #include "gamebryo/corelibs/nimain/nifogproperty.h"
 
-

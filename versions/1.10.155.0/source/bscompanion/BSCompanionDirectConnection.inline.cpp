@@ -6,4 +6,3 @@ class __declspec(dllexport) BSCompanionDirectConnection;
 #include "bscompanion/bscompaniondirectconnection.h"
 #include "bscompanion/bscompanionsocket.h"
 
-

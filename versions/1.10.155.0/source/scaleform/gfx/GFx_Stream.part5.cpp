@@ -157,30 +157,6 @@ void GFx_Stream_dtor(ResourceHolder_1422f9f80* holder)
 }
 }   // namespace f4m_1422f9f80
 
-// @f4 0x1422f9fe0
-// Scaleform::GFx::LogBase<Scaleform::GFx::Stream>::`scalar deleting destructor'
-namespace f4m_1422f9ff0 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-};
-
-extern unsigned char DAT_142ee9088[];
-void op_delete(Object*, unsigned char);
-
-void* GFx_LogBase_scalar_deleting_destructor(Object* apArg1, unsigned char apArg2)
-{
-    apArg1->m0 = DAT_142ee9088;
-    if ((apArg2 & 1) != 0)
-    {
-        op_delete(apArg1, apArg2);
-    }
-    return apArg1;
-}
-}   // namespace f4m_1422f9ff0
-
 // @f4 0x1422fa010
 // Scaleform::GFx::Stream::`scalar deleting destructor'
 namespace f4m_1422fa020 {
@@ -538,16 +514,6 @@ void Stream::Initialize(File* pinput, Log* plog, ParseControl* pparseControl)
 } // namespace GFx
 } // namespace Scaleform
 }   // namespace f4m_1422fa220
-
-// @f4 0x1422fa2e0
-// Scaleform::GFx::LogBase<Scaleform::GFx::Stream>::IsVerboseActionErrors   gfx_log.h:183
-namespace f4m_1422fa2f0 {
-// Constant affirmative answer for the interior-cell world location query.
-bool GFx_LogBase_IsVerboseActionErrors()
-{
-    return true;
-}
-}   // namespace f4m_1422fa2f0
 
 // @f4 0x1422fa2f0
 // Scaleform::GFx::Stream::IsVerboseParse   gfx_stream.cpp:740

@@ -4,4 +4,3 @@ class __declspec(dllexport) hkbCharacterController;
 
 #include "havok/behavior/utilities/physics/interface/hkbcharactercontroller.h"
 
-

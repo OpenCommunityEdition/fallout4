@@ -1,19 +1,10 @@
 // The inline functions and templates of headers that the original's compiler wrote out for CombatTargetSelector.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
-class __declspec(dllexport) CombatTargetSelector;
-class __declspec(dllexport) CombatTargetSelectorFixed;
-class __declspec(dllexport) CombatTargetSelectorPreferred;
-class __declspec(dllexport) CombatTargetSelectorRandom;
-class __declspec(dllexport) CombatTargetSelectorStandard;
-class __declspec(dllexport) CombatInventory;
-class __declspec(dllexport) CombatUnreachableTargetAddedEvent;
-
 #include "bssystem/bstcreatefactory.h"
 #include "bssystem/bstfactory.h"
 #include "game/ai/combat/combatdelegate.h"
 #include "game/ai/combat/combatevent.h"
 #include "game/ai/combat/combatevents.h"
-#include "game/ai/combat/combatinventory.h"
 #include "game/ai/combat/combatobject.h"
 #include "game/ai/combat/combatptr.h"
 #include "game/ai/combat/combattargetselector.h"

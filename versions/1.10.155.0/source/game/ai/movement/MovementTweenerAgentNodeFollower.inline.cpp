@@ -15,3 +15,7 @@ template AutoRegisterFactory<BSTDerivedCreator<MovementTweenerAgentNodeFollower,
 template AutoRegisterMovementAgentCreator<MovementTweenerAgentNodeFollower>::~AutoRegisterMovementAgentCreator<MovementTweenerAgentNodeFollower>();
 template BSTDerivedCreator<MovementTweenerAgentNodeFollower, MovementAgent>::~BSTDerivedCreator<MovementTweenerAgentNodeFollower, MovementAgent>();
 template void BSTDerivedCreator<MovementTweenerAgentNodeFollower, MovementAgent>::Destroy(MovementAgent const *) const;
+
+#ifdef BETAVERSION
+template MovementAgent * BSTDerivedCreator<MovementTweenerAgentNodeFollower, MovementAgent>::Create() const;
+#endif

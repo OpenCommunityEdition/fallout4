@@ -799,36 +799,6 @@ extern "C" void* PathingRequestClosePoint_scalar_deleting_destructor(void* self,
 }
 }   // namespace f4m_14078edd0
 
-// @f4 0x14078eed0
-// PathingRequestClosePoint::SetValidateGoalFunctor   pathingrequestclosepoint.h:67
-namespace f4m_14078eee0 {
-struct RefCounted_14078eee0 {
-    void* vtable;
-    long refCount;
-};
-
-extern "C" void PathingRequestClosePoint_SetValidateGoalFunctor(uint8_t* self, RefCounted_14078eee0** src)
-{
-    RefCounted_14078eee0* incoming = *src;
-    RefCounted_14078eee0* current = *reinterpret_cast<RefCounted_14078eee0**>(self + 0x140);
-    if (incoming == current) {
-        return;
-    }
-    if (incoming != nullptr) {
-        _InterlockedIncrement(&incoming->refCount);
-    }
-    *reinterpret_cast<RefCounted_14078eee0**>(self + 0x140) = incoming;
-    if (current != nullptr) {
-        if (_InterlockedDecrement(&current->refCount) == 0) {
-            void** vtbl = *reinterpret_cast<void***>(current);
-            typedef void (*ReleaseFunc)(RefCounted_14078eee0*, int);
-            ReleaseFunc release = reinterpret_cast<ReleaseFunc>(vtbl[0]);
-            release(current, 1);
-        }
-    }
-}
-}   // namespace f4m_14078eee0
-
 // @f4 0x142a65e40
 // `anonymous namespace'::`dynamic initializer for 'autoRegisterPathingRequestClosePoint''   pathingrequestclosepoint.cpp:19
 namespace f4m_142a65e50 {

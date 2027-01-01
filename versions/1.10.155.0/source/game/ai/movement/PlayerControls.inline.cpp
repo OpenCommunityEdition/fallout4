@@ -16,6 +16,9 @@ class __declspec(dllexport) BSInputEventUser;
 #include "game/ai/movement/playercontrols.h"
 #include "game/interface/companionlistener.h"
 #include "game/interface/hud/hudevents.h"
+#ifdef BETAVERSION
+#include "bscore/bstsmallarray.h"
+#endif
 
 template HeldStateHandler * BSBetaDyncast<HeldStateHandler *, PlayerInputHandler *>(PlayerInputHandler *);
 template ButtonEvent const * BSBetaDyncast<ButtonEvent const *, InputEvent const *>(InputEvent const *);
@@ -108,3 +111,15 @@ template BSTArrayIterator<BSTEventSink<SpellAttack::Event> *> BSTArray<BSTEventS
 template BSTArrayIterator<BSTEventSink<MeleeAttackJustReleasedEvent> *> BSTArray<BSTEventSink<MeleeAttackJustReleasedEvent> *, BSTArrayHeapAllocator>::end();
 template BSTArrayIterator<HeldStateHandler *> BSTArray<HeldStateHandler *, BSTArrayHeapAllocator>::end();
 template BSTArrayIterator<PlayerInputHandler *> BSTArray<PlayerInputHandler *, BSTArrayHeapAllocator>::end();
+
+#ifdef BETAVERSION
+template BSTArray<PlayerControlsData, BSTSmallArrayHeapAllocator<76>>::BSTArray<PlayerControlsData, BSTSmallArrayHeapAllocator<76>>();
+template BSTSmallArray<PlayerControlsData, 1>::BSTSmallArray<PlayerControlsData, 1>();
+template BSTSmallArrayHeapAllocator<76>::BSTSmallArrayHeapAllocator<76>();
+template bool BSTSmallArrayHeapAllocator<76>::Allocate(unsigned int, unsigned int);
+template void BSTSmallArrayHeapAllocator<76>::Deallocate();
+template void BSTArray<PlayerControlsData, BSTSmallArrayHeapAllocator<76>>::DestructItems(unsigned int, unsigned int);
+template unsigned int BSTSmallArrayHeapAllocator<76>::QAllocSize() const;
+template void * BSTSmallArrayHeapAllocator<76>::QBuffer();
+template bool BSTSmallArrayHeapAllocator<76>::Reallocate(unsigned int, unsigned int, unsigned int, unsigned int, unsigned int);
+#endif

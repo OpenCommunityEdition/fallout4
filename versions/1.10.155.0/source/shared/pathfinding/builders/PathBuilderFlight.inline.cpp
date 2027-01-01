@@ -89,3 +89,10 @@ template void BSTSmartPointerIntrusiveRefCount<PathingRequestFlyTakeOff>::Releas
 template void BSTArray<NiPoint3, BSScrapArrayAllocator>::RemoveLast();
 template bool BSTArray<BSPathingNode, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 template bool BSTArray<BSVirtualPathingNode, BSTSmallArrayHeapAllocator<112>>::SetAllocSize(unsigned int);
+
+#ifdef BETAVERSION
+template bool BSTSmartPointer<PathingRequestFly, BSTSmartPointerIntrusiveRefCount>::operator!() const;
+template bool BSTSmartPointer<PathingRequestFlyAction, BSTSmartPointerIntrusiveRefCount>::operator!() const;
+template bool BSTSmartPointer<PathingRequestFlyHover, BSTSmartPointerIntrusiveRefCount>::operator!() const;
+template bool BSTSmartPointer<PathingRequestFlyOrbit, BSTSmartPointerIntrusiveRefCount>::operator!() const;
+#endif

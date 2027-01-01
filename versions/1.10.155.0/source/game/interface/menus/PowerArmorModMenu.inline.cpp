@@ -6,8 +6,6 @@
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
 #include "bscore/bstscraphashmap.h"
-#include "bssystem/bstsmartpointer.h"
-#include "shared/extradata/extradatalist.h"
 #include "shared/tesforms/character/bgskeyword.h"
 #include "shared/tesforms/objects/bgsmod_object.h"
 #include "shared/tesforms/objects/tesobject.h"
@@ -37,9 +35,7 @@ template BSTScatterTableEntry<BGSKeyword *, unsigned int, BSTScatterTableDefault
 template BSTScatterTableKernel<BSTScatterTableTraits<BGSKeyword *, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSKeyword *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BGSKeyword *, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>::~BSTScatterTableKernel<BSTScatterTableTraits<BGSKeyword *, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSKeyword *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BGSKeyword *, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>();
 template BSTScatterTableScrapAllocator<BSTScatterTableEntry<BGSKeyword *, unsigned int, BSTScatterTableDefaultKVStorage>>::~BSTScatterTableScrapAllocator<BSTScatterTableEntry<BGSKeyword *, unsigned int, BSTScatterTableDefaultKVStorage>>();
 template BSTScrapHashMap<BGSKeyword *, unsigned int>::~BSTScrapHashMap<BGSKeyword *, unsigned int>();
-template BSTSmartPointer<ExtraDataList const, BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<ExtraDataList const, BSTSmartPointerIntrusiveRefCount>::operator=(ExtraDataList const *);
 template BGSMod::Attachment::Mod *const & BSTArray<BGSMod::Attachment::Mod *, BSScrapArrayAllocator>::operator[](unsigned int) const;
-template ExtraDataList const & BSTSmartPointer<ExtraDataList const, BSTSmartPointerIntrusiveRefCount>::operator*() const;
 template bool ArrayEqualFunctor<BGSMod::Attachment::Mod *, BGSMod::Attachment::Mod *>::operator()(BGSMod::Attachment::Mod *const &, BGSMod::Attachment::Mod *const &) const;
 template bool ArrayEqualFunctor<BGSMod::Attachment::Mod *, BGSMod::Attachment::Mod const *>::operator()(BGSMod::Attachment::Mod *const &, BGSMod::Attachment::Mod const *const &) const;
 template BSTScatterTableEntry<TESBoundObject *, unsigned int, BSTScatterTableDefaultKVStorage> * BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESBoundObject *, unsigned int, BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;

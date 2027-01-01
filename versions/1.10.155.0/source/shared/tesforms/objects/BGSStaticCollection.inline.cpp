@@ -116,3 +116,7 @@ template void BSStringT<char, 260, FixedLengthMemoryManagementPol>::SetChar(unsi
 template void BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits>>::CArgs>::SetData(NiPointer<NiNode> const &);
 template BSTObjectArena<NiPointer<NiNode>, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<NiPointer<NiNode>, BSTObjectArenaScrapAlloc, 32>::begin() const;
 template BSTObjectArena<NiPointer<NiNode>, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<NiPointer<NiNode>, BSTObjectArenaScrapAlloc, 32>::end() const;
+
+#ifdef BETAVERSION
+template void BSTObjectArena<COL_LAYER, BSTObjectArenaScrapAlloc, 32>::ClearFront(bool);
+#endif

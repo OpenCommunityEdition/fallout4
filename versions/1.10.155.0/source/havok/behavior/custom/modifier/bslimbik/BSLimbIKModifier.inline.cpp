@@ -6,4 +6,3 @@ class __declspec(dllexport) BSILimbIKModifierSingleton;
 #include "havok/source/behavior/custom/modifier/bslimbik/bsilimbikmodifiersingleton.h"
 #include "havok/source/behavior/custom/modifier/bslimbik/bslimbikmodifier.h"
 
-

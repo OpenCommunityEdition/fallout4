@@ -72,3 +72,7 @@ template void BSTBTreePolicy<NiAVObject *, NiAVObject *, BSTScrapSet<NiAVObject 
 template void BSTBTreePolicy<NiAVObject *, NiAVObject *, BSTScrapSet<NiAVObject *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node::SetRightEntryNode(unsigned int, BSTBTreePolicy<NiAVObject *, NiAVObject *, BSTScrapSet<NiAVObject *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node *);
 template void BSTScrapSet<NiAVObject *>::Entry::SetValue(NiAVObject *const &);
 template void BSTBTreePolicy<NiAVObject *, NiAVObject *, BSTScrapSet<NiAVObject *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::ShiftRight(BSTBTreePolicy<NiAVObject *, NiAVObject *, BSTScrapSet<NiAVObject *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node *, unsigned int, unsigned int);
+
+#ifdef BETAVERSION
+template bool BSTBTreePolicy<NiAVObject *, NiAVObject *, BSTScrapSet<NiAVObject *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::SetAtImpl(NiAVObject *const &, NiAVObject *const &);
+#endif

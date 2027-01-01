@@ -4,4 +4,3 @@ class __declspec(dllexport) NiInterpController;
 
 #include "gamebryo/corelibs/nianimation/niinterpcontroller.h"
 
-

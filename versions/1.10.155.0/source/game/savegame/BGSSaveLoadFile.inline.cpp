@@ -6,4 +6,3 @@ class __declspec(dllexport) BGSSaveLoadManager;
 #include "game/savegame/bgssaveloadfile.h"
 #include "game/savegame/bgssaveloadmanager.h"
 
-

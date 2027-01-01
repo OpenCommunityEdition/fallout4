@@ -12,6 +12,12 @@ class __declspec(dllexport) hkbNode;
 class __declspec(dllexport) hkbGenerator;
 class __declspec(dllexport) hkbSequence;
 class __declspec(dllexport) hkbStateMachine;
+#ifdef BETAVERSION
+class __declspec(dllexport) hkbEventBase;
+struct __declspec(dllexport) hkbNodeChildInfo;
+class __declspec(dllexport) hkaAnimationControl;
+class __declspec(dllexport) hkbBehaviorReferenceGenerator;
+#endif
 
 #include "havok/behavior/behavior/sequence/hkbsequence.h"
 #include "havok/behavior/behavior/statemachine/hkbstatelistener.h"
@@ -45,6 +51,14 @@ class __declspec(dllexport) hkbStateMachine;
 #include "havok/source/common/base/container/stringmap/hkstringmap.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/types/hkrefptr.h"
+#ifdef BETAVERSION
+#include "havok/common/base/container/localarray/hklocalbuffer.h"
+#include "havok/common/base/container/pointermap/hkmap.h"
+#include "havok/common/base/object/hkreferencedobject.h"
+#include "havok/source/animation/animation/animation/hkaanimationbinding.h"
+#include "havok/source/animation/animation/playback/control/hkaanimationcontrol.h"
+#include "havok/source/behavior/behavior/generator/behaviorreference/hkbbehaviorreferencegenerator.h"
+#endif
 
 template <class Function, Function pFunction>
 struct Emit {
@@ -288,3 +302,76 @@ template void hkFlags<hkbNodeInfo::Flags, signed char>::setWithMask(signed char,
 template hkBool hkLocalArray<hkbNodeInfo *>::wasReallocated() const;
 template hkBool hkLocalArray<hkbNode *>::wasReallocated() const;
 template hkBool hkLocalArray<hkbStateListener *>::wasReallocated() const;
+
+#ifdef BETAVERSION
+template unsigned __int64 hkPointerMap<unsigned short, hkbStateMachine *, hkContainerHeapAllocator>::StoreCast<unsigned short>(unsigned short);
+template unsigned __int64 hkPointerMap<int, hkArray<int, hkContainerHeapAllocator> *, hkContainerHeapAllocator>::StoreCast<int>(int);
+template unsigned __int64 hkPointerMap<int, hkArray<int, hkContainerHeapAllocator> *, hkContainerHeapAllocator>::StoreCast<hkArray<int, hkContainerHeapAllocator> *>(hkArray<int, hkContainerHeapAllocator> *);
+template unsigned __int64 hkPointerMap<unsigned short, hkbStateMachine *, hkContainerHeapAllocator>::StoreCast<hkbStateMachine *>(hkbStateMachine *);
+template void hkArrayUtil::construct<hkbNodeChildInfo>(hkbNodeChildInfo *, int, hkTrait::TraitBool<0>);
+template void hkArrayUtil::constructWithArray<short>(short *, int, short const *, hkTrait::TraitBool<1>);
+template void hkArrayUtil::constructWithCopy<hkbBehaviorGraph::StateMachineInfo>(hkbBehaviorGraph::StateMachineInfo *, int, hkbBehaviorGraph::StateMachineInfo const &, hkTrait::TraitBool<0>);
+template void hkArrayUtil::destruct<hkbBehaviorGraph::StateMachineInfo>(hkbBehaviorGraph::StateMachineInfo *, int, hkTrait::TraitBool<0>);
+template hkbBehaviorGraph::StateMachineInfo const * hkAddByteOffsetConst<hkbBehaviorGraph::StateMachineInfo>(hkbBehaviorGraph::StateMachineInfo const *, __int64);
+template float * hkAllocateStack<float>(int, char const *);
+template void hkDeallocateStack<float>(float *, int);
+template hkArray<short, hkContainerHeapAllocator>::hkArray<short, hkContainerHeapAllocator>();
+template hkArray<hkbBehaviorGraph::StateMachineInfo, hkContainerHeapAllocator>::hkArray<hkbBehaviorGraph::StateMachineInfo, hkContainerHeapAllocator>();
+template hkArrayBase<hkbBehaviorGraph::StateMachineInfo>::hkArrayBase<hkbBehaviorGraph::StateMachineInfo>();
+template hkFixedArray<float>::hkFixedArray<float>();
+template hkLocalBuffer<float>::hkLocalBuffer(int, char const *);
+template hkMap<unsigned __int64, unsigned __int64, hkMapOperations<unsigned __int64>, hkContainerHeapAllocator>::hkMap(hkMap<unsigned __int64, unsigned __int64, hkMapOperations<unsigned __int64>, hkContainerHeapAllocator>::InternalInitializer);
+template hkMapBase<unsigned __int64, unsigned __int64, hkMapOperations<unsigned __int64>>::hkMapBase(hkMapBase<unsigned __int64, unsigned __int64, hkMapOperations<unsigned __int64>>::InternalInitializer);
+template hkPadSpu<float *>::hkPadSpu<float *>();
+template hkPointerMap<unsigned short, hkbStateMachine *, hkContainerHeapAllocator>::hkPointerMap<unsigned short, hkbStateMachine *, hkContainerHeapAllocator>();
+template hkPointerMap<int, short, hkContainerHeapAllocator>::hkPointerMap<int, short, hkContainerHeapAllocator>();
+template hkPointerMap<int, hkArray<int, hkContainerHeapAllocator> *, hkContainerHeapAllocator>::hkPointerMap<int, hkArray<int, hkContainerHeapAllocator> *, hkContainerHeapAllocator>();
+template hkPointerMap<hkbStateMachine *, int, hkContainerHeapAllocator>::hkPointerMap<hkbStateMachine *, int, hkContainerHeapAllocator>();
+template hkRefPtr<hkbBehaviorGraph::GlobalTransitionData>::hkRefPtr(hkbBehaviorGraph::GlobalTransitionData *);
+template hkArray<short, hkContainerHeapAllocator>::~hkArray<short, hkContainerHeapAllocator>();
+template hkArray<hkbBehaviorGraph::StateMachineInfo, hkContainerHeapAllocator>::~hkArray<hkbBehaviorGraph::StateMachineInfo, hkContainerHeapAllocator>();
+template hkArrayBase<hkbBehaviorGraph::StateMachineInfo>::~hkArrayBase<hkbBehaviorGraph::StateMachineInfo>();
+template hkLocalBuffer<float>::~hkLocalBuffer<float>();
+template hkPointerMap<unsigned short, hkbStateMachine *, hkContainerHeapAllocator>::~hkPointerMap<unsigned short, hkbStateMachine *, hkContainerHeapAllocator>();
+template hkPointerMap<int, hkArray<int, hkContainerHeapAllocator> *, hkContainerHeapAllocator>::~hkPointerMap<int, hkArray<int, hkContainerHeapAllocator> *, hkContainerHeapAllocator>();
+template hkPointerMap<hkbStateMachine *, int, hkContainerHeapAllocator>::~hkPointerMap<hkbStateMachine *, int, hkContainerHeapAllocator>();
+template hkRefPtr<hkbBehaviorGraph::GlobalTransitionData>::~hkRefPtr<hkbBehaviorGraph::GlobalTransitionData>();
+template void * hkArrayBase<short>::operator new(unsigned __int64);
+template void * hkArrayBase<int>::operator new(unsigned __int64);
+template void * hkPointerMap<int, short, hkContainerHeapAllocator>::operator new(unsigned __int64);
+template void hkEnum<hkbNodeType, unsigned char>::operator=(hkbNodeType);
+template void hkPadSpu<float *>::operator=(float *);
+template hkBool hkEnum<hkbStateMachine::StartStateMode, signed char>::operator!=(hkbStateMachine::StartStateMode) const;
+template hkbBehaviorGraph::StateMachineInfo & hkArrayBase<hkbBehaviorGraph::StateMachineInfo>::operator[](int);
+template float & hkFixedArray<float>::operator[](int);
+template hkPadSpu<float *>::operator float *() const;
+template hkRefPtr<hkaAnimationBinding const>::operator hkaAnimationBinding const *() const;
+template hkbBehaviorGraph::GlobalTransitionData * hkRefPtr<hkbBehaviorGraph::GlobalTransitionData>::operator->() const;
+template unsigned __int64 hkPointerMapCast<unsigned short, unsigned __int64>::StoreCast(unsigned short);
+template unsigned __int64 hkPointerMapCast<hkArray<int, hkContainerHeapAllocator> *, unsigned __int64>::StoreCast(hkArray<int, hkContainerHeapAllocator> *);
+template void hkArrayBase<hkbBehaviorGraph::StateMachineInfo>::_clearAndDeallocate(hkMemoryAllocator &);
+template void hkArrayBase<hkbBehaviorGraph::StateMachineInfo>::_pushBack(hkMemoryAllocator &, hkbBehaviorGraph::StateMachineInfo const &);
+template hkResult hkArrayBase<short>::_reserve(hkMemoryAllocator &, int);
+template hkResult hkArrayBase<hkbNodeChildInfo>::_reserve(hkMemoryAllocator &, int);
+template hkResult hkArrayBase<int>::_reserveExactly(hkMemoryAllocator &, int);
+template void hkArrayBase<hkbNodeChildInfo>::_setSize(hkMemoryAllocator &, int);
+template float * hkFixedArray<float>::begin();
+template void hkArrayBase<hkbBehaviorGraph::StateMachineInfo>::clear();
+template void hkArray<short, hkContainerHeapAllocator>::clearAndDeallocate();
+template void hkArray<hkbBehaviorGraph::StateMachineInfo, hkContainerHeapAllocator>::clearAndDeallocate();
+template int hkArrayBase<hkbBehaviorGraph::StateMachineInfo>::getCapacity() const;
+template int hkMapBase<unsigned __int64, unsigned __int64, hkMapOperations<unsigned __int64>>::getSize() const;
+template hkArray<int, hkContainerHeapAllocator> * hkPointerMap<int, hkArray<int, hkContainerHeapAllocator> *, hkContainerHeapAllocator>::getWithDefault(int, hkArray<int, hkContainerHeapAllocator> *) const;
+template unsigned int hkPointerMap<unsigned short, hkbStateMachine *, hkContainerHeapAllocator>::insert(unsigned short, hkbStateMachine *);
+template unsigned int hkPointerMap<int, short, hkContainerHeapAllocator>::insert(int, short);
+template unsigned int hkPointerMap<int, hkArray<int, hkContainerHeapAllocator> *, hkContainerHeapAllocator>::insert(int, hkArray<int, hkContainerHeapAllocator> *);
+template unsigned int hkPointerMap<hkbStateMachine *, int, hkContainerHeapAllocator>::insert(hkbStateMachine *, int);
+template void hkArray<hkbBehaviorGraph::StateMachineInfo, hkContainerHeapAllocator>::pushBack(hkbBehaviorGraph::StateMachineInfo const &);
+template hkResult hkArray<int, hkContainerHeapAllocator>::reserveExactly(int);
+template void hkRefPtr<hkbBehaviorGraph::GlobalTransitionData>::setAndDontIncrementRefCount(hkbBehaviorGraph::GlobalTransitionData *);
+template void hkRefPtr<hkReferencedObject>::setAndDontIncrementRefCount(hkReferencedObject *);
+template void hkArray<hkbNodeChildInfo, hkContainerHeapAllocator>::setSize(int);
+template float * hkPadSpu<float *>::val() const;
+template hkaAnimationBinding const * hkRefPtr<hkaAnimationBinding const>::val() const;
+template hkbBehaviorGraph::GlobalTransitionData * hkRefPtr<hkbBehaviorGraph::GlobalTransitionData>::val() const;
+#endif

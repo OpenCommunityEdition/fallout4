@@ -4,4 +4,3 @@ class __declspec(dllexport) SafeZoneMenu;
 
 #include "game/interface/menus/safezonemenu.h"
 
-

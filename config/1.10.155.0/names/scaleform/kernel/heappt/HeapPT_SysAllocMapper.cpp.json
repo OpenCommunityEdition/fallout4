@@ -1,6 +1,5 @@
 {
 "2": {
-"?DAT_142c54c78@f4m_1422ef040@@3PAEA": "??_7SysAllocBase@Scaleform@@6B@",
 "?DAT_142ee8b90@f4m_1422eef60@@3PAEA": "??_7SysAllocMapper@Scaleform@@6B@",
 "?FindFreeSize@BitSet1@HeapPT@Scaleform@f4m_1422ef100@@SA_KPEBK_K@Z": "?FindFreeSize@BitSet1@HeapPT@Scaleform@@SA_KPEBK_K@Z",
 "?FindFreeSize@BitSet1@HeapPT@Scaleform@f4m_1422ef470@@SA_KPEBK_K@Z": "?FindFreeSize@BitSet1@HeapPT@Scaleform@@SA_KPEBK_K@Z",
@@ -35,7 +34,6 @@
 "?Scaleform_SysAllocMapper_freeMem@f4m_1422ef390@@YA_KPEAUTable_1422ef390@1@PEAX_K2@Z": "?freeMem@SysAllocMapper@Scaleform@@AEAA_KPEAX_K@Z",
 "?Scaleform_SysAllocMapper_releaseSegment@f4m_1422ef390@@YAXPEAUTable_1422ef390@1@_K@Z": "?releaseSegment@SysAllocMapper@Scaleform@@AEAAX_K@Z",
 "?Scaleform_SysAllocMapper_reserveSegment@f4m_1422ef070@@YA_K_K0@Z": "?reserveSegment@SysAllocMapper@Scaleform@@AEAA_N_K@Z",
-"?Scaleform_SysAllocMapper_scalar_deleting_destructor@f4m_1422ef040@@YAPEAXPEAUObject@1@E@Z": "??_ESysAllocMapper@Scaleform@@UEAAPEAXI@Z",
 "?SetFree@BitSet1@HeapPT@Scaleform@f4m_1422ef5e0@@SAXPEAK_K1@Z": "?SetFree@BitSet1@HeapPT@Scaleform@@SAXPEAK_K1@Z",
 "?SetFree@BitSet1@HeapPT@Scaleform@f4m_1422efc80@@SAXPEAK_K1@Z": "?SetFree@BitSet1@HeapPT@Scaleform@@SAXPEAK_K1@Z",
 "?SetUsed@BitSet1@HeapPT@Scaleform@f4m_1422ef470@@SAXPEAK_K1@Z": "?SetUsed@BitSet1@HeapPT@Scaleform@@SAXPEAK_K1@Z",
@@ -47,7 +45,6 @@
 "?findSegment@SysAllocMapper@Scaleform@f4m_1422efbd0@@QEBA_KPEBE@Z": "?findSegment@SysAllocMapper@Scaleform@@AEBA_KPEBE@Z",
 "?findSegment@SysAllocMapper@Scaleform@f4m_1422efc80@@AEBA_KPEBE@Z": "?findSegment@SysAllocMapper@Scaleform@@AEBA_KPEBE@Z",
 "?freeMem@SysAllocMapper@Scaleform@f4m_1422efc80@@QEAA_KPEAX_K@Z": "?freeMem@SysAllocMapper@Scaleform@@AEAA_KPEAX_K@Z",
-"?op_delete@f4m_1422ef040@@YAXPEAUObject@1@E@Z": "??3@YAXPEAX@Z",
 "?releaseSegment@SysAllocMapper@Scaleform@f4m_1422efe30@@AEAAX_K@Z": "?releaseSegment@SysAllocMapper@Scaleform@@AEAAX_K@Z",
 "?reserveSegment@SysAllocMapper@Scaleform@f4m_1422eff30@@QEAA_N_K@Z": "?reserveSegment@SysAllocMapper@Scaleform@@AEAA_N_K@Z",
 "__ImageBase": "_sub_140000000",

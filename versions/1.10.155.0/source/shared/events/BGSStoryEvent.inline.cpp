@@ -4,4 +4,3 @@ class __declspec(dllexport) BGSRegisteredStoryEvent;
 
 #include "shared/events/bgsstoryeventmanager.h"
 
-

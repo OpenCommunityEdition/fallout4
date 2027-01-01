@@ -349,3 +349,11 @@ template BSTArrayConstIterator<IGCQueue *> BSTArray<IGCQueue *, BSTArrayHeapAllo
 template BSTArrayIterator<BSTEventSink<DeferredDeleter::QueueStatusEvent> *> BSTArray<BSTEventSink<DeferredDeleter::QueueStatusEvent> *, BSTArrayHeapAllocator>::end();
 template BSTArrayIterator<IGCQueue *> BSTArray<IGCQueue *, BSTArrayHeapAllocator>::end();
 template BSTArrayConstIterator<IGCQueue *> BSTArray<IGCQueue *, BSTArrayHeapAllocator>::end() const;
+
+#ifdef BETAVERSION
+template BSTLocklessQueue::ObjMultiProdCons<NiPointer<QueuedFile>, 64, 0>::~ObjMultiProdCons<NiPointer<QueuedFile>, 64, 0>();
+template BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<NiPointer<QueuedFile>, 128, 0>, NiPointer<QueuedFile>, 64, 0>::~ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<NiPointer<QueuedFile>, 128, 0>, NiPointer<QueuedFile>, 64, 0>();
+template void BSTObjectArena<TESBoundObject *, BSTObjectArenaHeapAlloc, 256>::ClearFront(bool);
+template void BSTObjectArena<MuzzleFlash const *, BSTObjectArenaHeapAlloc, 256>::ClearFront(bool);
+template void BSTObjectArena<MovieResource, BSTObjectArenaHeapAlloc, 256>::ClearFront(bool);
+#endif

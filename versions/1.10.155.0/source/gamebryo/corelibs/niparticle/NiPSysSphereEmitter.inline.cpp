@@ -4,4 +4,3 @@ class __declspec(dllexport) NiPSysSphereEmitter;
 
 #include "gamebryo/corelibs/niparticle/nipsyssphereemitter.h"
 
-

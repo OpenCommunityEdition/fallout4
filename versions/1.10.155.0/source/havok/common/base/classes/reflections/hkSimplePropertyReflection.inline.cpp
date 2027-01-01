@@ -4,4 +4,3 @@ class __declspec(dllexport) hkSimpleProperty;
 
 #include "havok/source/common/base/types/properties/hksimpleproperty.h"
 
-

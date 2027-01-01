@@ -3687,26 +3687,6 @@ void PointerPair_141c19030::NiControllerSequence_InterpArrayItem_dtor()
 }
 }   // namespace f4m_141c19030
 
-// @f4 0x141c19380
-// NiControllerSequence::IDTag::operator=   nicontrollersequence.inl:76
-namespace f4m_141c19390 {
-void BSFixedString_op_assign(void*, void*);
-
-void* NiControllerSequence_IDTag_op_assign(void* apArg1, void* apArg2)
-{
-    BSFixedString_op_assign(apArg1, apArg2);
-    BSFixedString_op_assign(reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(apArg1) + 8),
-                   reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(apArg2) + 8));
-    BSFixedString_op_assign(reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(apArg1) + 0x10),
-                   reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(apArg2) + 0x10));
-    BSFixedString_op_assign(reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(apArg1) + 0x18),
-                   reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(apArg2) + 0x18));
-    BSFixedString_op_assign(reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(apArg1) + 0x20),
-                   reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(apArg2) + 0x20));
-    return apArg1;
-}
-}   // namespace f4m_141c19390
-
 // @f4 0x141c193e0
 // NiControllerSequence::InterpArrayItem::operator=
 namespace f4m_141c193f0 {
@@ -3952,33 +3932,6 @@ void* NiMultiTargetTransformController_scalar_deleting_destructor(void* apArg1, 
 }
 }   // namespace f4m_141c19b20
 
-// @f4 0x141c19e10
-// NiControllerSequence::IDTag::AreValuesClear   nicontrollersequence.inl:153
-namespace f4m_141c19e20 {
-// Interned engine string (BSFixedString: one pointer into the string pool).
-struct FixedString
-{
-    const char* data;
-};
-
-// Five names that must all be resolved.
-struct NameSet
-{
-    FixedString names[5];
-
-    bool NiControllerSequence_IDTag_AreValuesClear();
-};
-
-bool op_equals(FixedString* name, bool create);
-
-// True when every one of the five names resolves.
-bool NameSet::NiControllerSequence_IDTag_AreValuesClear()
-{
-    return op_equals(&names[0], false) && op_equals(&names[1], false) && op_equals(&names[2], false) &&
-           op_equals(&names[3], false) && op_equals(&names[4], false);
-}
-}   // namespace f4m_141c19e20
-
 // @f4 0x141c19ea0
 // NiControllerSequence::IDTag::ClearValues   nicontrollersequence.inl:144
 namespace f4m_141c19eb0 {
@@ -4017,54 +3970,6 @@ void NiControllerSequence_IDTag_ClearValues(Target_141c19eb0* target)
     BSFixedString_dtor(&temp);
 }
 }   // namespace f4m_141c19eb0
-
-// @f4 0x141c19f60
-// NiControllerSequence::InterpArrayItem::ClearValues   nicontrollersequence.inl:30
-namespace f4m_141c19f70 {
-struct InterlockedWord4At8 {
-    uint8_t precedingFields[8];
-    volatile long value;
-};
-class DispatchInterface141c19f70_42 {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
-};
-class DispatchInterface141c19f70_25 {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
-};
-
-extern uint8_t NiBlendInterpolator_INVALID_INDEX;
-
-uint32_t NiControllerSequence_InterpArrayItem_ClearValues(uint64_t arg1)
-{
-    const uint64_t value131 = *reinterpret_cast<const uint64_t*>(arg1);
-    if (!(value131 == 0)) {
-        *reinterpret_cast<uint64_t*>(arg1) = 0;
-        const uint32_t atomicValue281 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value131)->value));
-        if (!(atomicValue281 != 0)) {
-            const uint64_t value341 = *reinterpret_cast<const uint64_t*>(value131);
-            reinterpret_cast<DispatchInterface141c19f70_25*>(value131)->Invoke();
-        }
-    }
-    const uint64_t value401 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
-    if (!(value401 == 0)) {
-        *reinterpret_cast<uint64_t*>(arg1 + 0x8) = 0;
-        const uint32_t atomicValue571 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value401)->value));
-        if (!(atomicValue571 != 0)) {
-            const uint64_t value631 = *reinterpret_cast<const uint64_t*>(value401);
-            reinterpret_cast<DispatchInterface141c19f70_42*>(value401)->Invoke();
-        }
-    }
-    *reinterpret_cast<uint64_t*>(arg1 + 0x10) = 0;
-    const uint8_t value771 = NiBlendInterpolator_INVALID_INDEX;
-    *reinterpret_cast<uint8_t*>(arg1 + 0x19) = 0xff;
-    *reinterpret_cast<uint8_t*>(arg1 + 0x18) = static_cast<uint8_t>(static_cast<uint32_t>(value771));
-    return static_cast<uint32_t>(value771);
-}
-}   // namespace f4m_141c19f70
 
 // @f4 0x141c1a190
 // NiTextKeyMatch::IsKeyMatch   nitextkeymatch.inl:28

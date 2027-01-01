@@ -6,4 +6,3 @@ class __declspec(dllexport) hknpVehicleEngine;
 #include "havok/physics/physics/extensions/vehicle/engine/default/hknpvehicledefaultengine.h"
 #include "havok/physics/physics/extensions/vehicle/engine/hknpvehicleengine.h"
 
-

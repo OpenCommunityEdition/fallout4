@@ -4,4 +4,3 @@ class __declspec(dllexport) BSIStateManagerModifier;
 
 #include "havok/source/behavior/custom/modifier/bsistatemanager/bsistatemanagermodifier.h"
 
-

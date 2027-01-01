@@ -4,4 +4,3 @@ class __declspec(dllexport) PackageEventAction;
 
 #include "shared/ai/packageeventaction.h"
 
-

@@ -18,8 +18,6 @@
 "?BSSystemFile_DeleteFileA@f4m_140046330@@YAIPEBD@Z": "?DeleteFileA@BSSystemFile@@SA?AW4ErrorCode@1@PEBD@Z",
 "?BSSystemFile_DoFlush@f4m_140046330@@YAIPEAUBSSystemFile@1@@Z": "?DoFlush@BSSystemFile@@AEBA?AW4ErrorCode@1@XZ",
 "?BSSystemFile_DoWrite@f4m_140046330@@YAIPEAUBSSystemFile@1@PEBXIPEA_K@Z": "?DoWrite@BSSystemFile@@AEBA?AW4ErrorCode@1@PEBX_KAEA_K@Z",
-"?BSSystemFile_Flush@f4m_140046b00@@YAXPEAI@Z": "?Flush@BSSystemFile@@QEBA?AW4ErrorCode@1@XZ",
-"?BSSystemFile_Write@f4m_140046cf0@@YAXPEAUS@1@@Z": "?Write@BSSystemFile@@QEBA?AW4ErrorCode@1@PEBX_KAEA_K@Z",
 "?BSSystemFile_ctor@f4m_140046330@@YAXPEAUBSSystemFile@1@PEBDII_N_K2@Z": "??0BSSystemFile@@QEAA@PEBDW4AccessMode@0@W4OpenMode@0@_N_K3@Z",
 "?BSSystemFile_dtor@f4m_140046330@@YAXPEAUBSSystemFile@1@@Z": "??1BSSystemFile@@QEAA@XZ",
 "?BSUtilities_pLocalAppDataPath@f4m_140046330@@3QBDB": "?pLocalAppDataPath@BSUtilities@@1PADA",

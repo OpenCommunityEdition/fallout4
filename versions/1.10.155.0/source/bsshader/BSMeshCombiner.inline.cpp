@@ -167,3 +167,7 @@ template BSTArrayIterator<BSMeshCombiner::DescEntry> BSTArray<BSMeshCombiner::De
 template BSTArrayIterator<NiPointer<BSTriShape>> BSTArray<NiPointer<BSTriShape>, BSTArrayHeapAllocator>::begin();
 template BSTArrayIterator<BSMeshCombiner::DescEntry> BSTArray<BSMeshCombiner::DescEntry, BSTArrayHeapAllocator>::end();
 template BSTArrayIterator<NiPointer<BSTriShape>> BSTArray<NiPointer<BSTriShape>, BSTArrayHeapAllocator>::end();
+
+#ifdef BETAVERSION
+template bool BSTBTreePolicy<BSTriShape const *, BSTriShape const *, BSTScrapSet<BSTriShape const *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::SetAtIfNotPresentImpl(BSTriShape const *const &, BSTriShape const *const &);
+#endif

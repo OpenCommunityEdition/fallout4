@@ -4,4 +4,3 @@ struct __declspec(dllexport) hkSubString;
 
 #include "havok/common/base/container/substring/hksubstring.h"
 
-

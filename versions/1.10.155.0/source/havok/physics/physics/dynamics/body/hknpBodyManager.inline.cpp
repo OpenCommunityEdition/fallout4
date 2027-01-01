@@ -1,5 +1,9 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hknpBodyManager.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+#ifdef BETAVERSION
+class __declspec(dllexport) hkBitField;
+#endif
+
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/container/pointermap/hkmap.h"
@@ -14,6 +18,9 @@
 #include "havok/source/physics/physics/dynamics/body/hknpbodyid.h"
 #include "havok/source/physics/physics/dynamics/body/hknpbodymanager.h"
 #include "havok/source/physics/physics/dynamics/body/hknpbodyqualityid.h"
+#ifdef BETAVERSION
+#include "havok/source/common/base/container/bitfield/hkbitfield.h"
+#endif
 
 template unsigned char * hkMemoryAllocator::_blockAlloc<unsigned char>(int);
 template void hkArrayUtil::construct<hkAabb16>(hkAabb16 *, int, hkTrait::TraitBool<0>);

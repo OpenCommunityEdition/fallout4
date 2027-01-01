@@ -158,3 +158,8 @@ template BSTArrayIterator<BSTEventSink<ExplosiveIndicatorResultEvent> *> BSTArra
 template BSTArrayConstIterator<HUDExplosiveIndicatorData> BSTArray<HUDExplosiveIndicatorData, BSTArrayHeapAllocator>::begin() const;
 template BSTArrayIterator<BSTEventSink<ExplosiveIndicatorResultEvent> *> BSTArray<BSTEventSink<ExplosiveIndicatorResultEvent> *, BSTArrayHeapAllocator>::end();
 template BSTArrayConstIterator<HUDExplosiveIndicatorData> BSTArray<HUDExplosiveIndicatorData, BSTArrayHeapAllocator>::end() const;
+
+#ifdef BETAVERSION
+template bool CompareArrays<HUDExplosiveIndicatorData, ArrayEqualFunctor<HUDExplosiveIndicatorData, HUDExplosiveIndicatorData>, BSTArrayHeapAllocator, BSTArrayHeapAllocator>(BSTArray<HUDExplosiveIndicatorData, BSTArrayHeapAllocator> const &, BSTArray<HUDExplosiveIndicatorData, BSTArrayHeapAllocator> const &, ArrayEqualFunctor<HUDExplosiveIndicatorData, HUDExplosiveIndicatorData> const &);
+template bool BSTArray<HUDExplosiveIndicatorData, BSTArrayHeapAllocator>::CopyTo<HUDExplosiveIndicatorData, BSTArrayHeapAllocator>(BSTArray<HUDExplosiveIndicatorData, BSTArrayHeapAllocator> &) const;
+#endif

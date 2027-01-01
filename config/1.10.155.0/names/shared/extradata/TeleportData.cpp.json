@@ -113,5 +113,18 @@
 "BSPointerHandleManagerInterface_GetSmartPointer": "?GetSmartPointer@?$BSPointerHandleManagerInterface@VTESObjectREFR@@VHandleManager@@@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BF@$04@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z",
 "BSTSmartPointerPrivate_IfHelperDummy": "?IfHelperDummy@BSTSmartPointerPrivate@@YAXXZ",
 "DoorTeleportData_GetTeleportCell": "?GetTeleportCell@DoorTeleportData@@QEAAPEAVTESObjectCELL@@XZ"
+},
+"5": {
+"??_R0?AVTESObjectCELL@f4m_1400e0b60@@@8": "??_R0?AVTESObjectCELL@@@8",
+"??_R0?AVTESObjectCELL@f4m_1400e0bf0@@@8": "??_R0?AVTESObjectCELL@@@8",
+"?TESForm_AddCompileIndex@f4m_1400e0b60@@YAXAEAIPEAVTESFile@1@@Z": "?AddCompileIndex@TESForm@@SAXAEAIPEAVTESFile@@@Z",
+"?TESForm_DefaultFormIDResolver_op_call@f4m_1400e0bf0@@YAPEAVTESObjectCELL@1@PEAXPEAUFormRequest@1@@Z": "??R?$DefaultFormIDResolver@VTESObjectCELL@@@TESForm@@QEAAPEAVTESObjectCELL@@AEAI@Z",
+"?TESForm_GetFile@f4m_1400e0b60@@YAPEAVTESFile@1@PEAVTESForm@@H@Z": "?GetFile@TESForm@@QEBAPEAVTESFile@@H@Z",
+"?TESForm_GetFormByNumericID@f4m_1400e0b60@@YAPEAVTESForm@@I@Z": "?GetFormByNumericID@TESForm@@SAPEAV1@I@Z",
+"?TESForm_GetFormByNumericID@f4m_1400e0bf0@@YAPEAVTESForm@@H@Z": "?GetFormByNumericID@TESForm@@SAPEAV1@I@Z",
+"?TESForm_InitItemTT@f4m_1400e0b60@@YA_NAEAT?$FormReference@VTESObjectCELL@f4m_1400e0b60@@@1@AEAIPEAVTESForm@@@Z": "??$InitItemTT@VTESObjectCELL@@U?$DefaultFormIDResolver@VTESObjectCELL@@@TESForm@@@TESForm@@SA_NAEAPEAVTESObjectCELL@@AEAIPEAV0@@Z",
+"BSPointerHandleManagerInterface_GetSmartPointer": "?GetSmartPointer@?$BSPointerHandleManagerInterface@VTESObjectREFR@@VHandleManager@@@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BF@$04@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z",
+"BSTSmartPointerPrivate_IfHelperDummy": "?IfHelperDummy@BSTSmartPointerPrivate@@YAXXZ",
+"DoorTeleportData_GetTeleportCell": "?GetTeleportCell@DoorTeleportData@@QEAAPEAVTESObjectCELL@@XZ"
 }
 }

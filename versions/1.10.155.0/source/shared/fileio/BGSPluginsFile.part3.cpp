@@ -214,30 +214,3 @@ namespace PluginsFile
     }
 }
 }   // namespace f4m_140046330
-
-// @f4 0x140046b00
-// BSSystemFile::Flush   bssystemfile.h:141
-namespace f4m_140046b00 {
-extern "C" uint32_t BSSystemFile_DoFlush();
-
-void BSSystemFile_Flush(uint32_t* self)
-{
-    uint32_t v = BSSystemFile_DoFlush();
-    *self = (*self & 0x80000000u) | v;
-}
-}   // namespace f4m_140046b00
-
-// @f4 0x140046cf0
-// BSSystemFile::Write   bssystemfile.h:129
-namespace f4m_140046cf0 {
-extern "C" uint32_t BSSystemFile_DoWrite();
-
-struct S { uint32_t v; };
-
-void BSSystemFile_Write(S* self)
-{
-    uint32_t r = BSSystemFile_DoWrite();
-    self->v &= 0x80000000;
-    self->v |= r;
-}
-}   // namespace f4m_140046cf0

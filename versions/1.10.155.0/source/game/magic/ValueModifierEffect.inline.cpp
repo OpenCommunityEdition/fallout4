@@ -4,4 +4,3 @@ class __declspec(dllexport) ActorValue;
 
 #include "shared/ai/actorvalue.h"
 
-

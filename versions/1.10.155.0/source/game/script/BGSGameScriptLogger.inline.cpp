@@ -6,4 +6,3 @@ namespace BSScript { class __declspec(dllexport) ErrorLogger; }
 #include "bsmain/bslog.h"
 #include "bsscript/bsscripterrorlogger.h"
 
-

@@ -4,4 +4,3 @@ class __declspec(dllexport) hkBufferedStreamWriter;
 
 #include "havok/common/base/system/io/writer/buffered/hkbufferedstreamwriter.h"
 
-

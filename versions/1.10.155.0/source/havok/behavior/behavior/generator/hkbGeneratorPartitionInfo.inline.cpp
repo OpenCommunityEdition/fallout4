@@ -15,3 +15,8 @@ template short & hkFixedArray<short>::operator[](int);
 template hkPadSpu<short *>::operator short *() const;
 template short * hkFixedArray<short>::begin();
 template short * hkPadSpu<short *>::val() const;
+
+#ifdef BETAVERSION
+template short * hkAllocateStack<short>(int, char const *);
+template void hkDeallocateStack<short>(short *, int);
+#endif

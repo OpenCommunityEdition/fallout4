@@ -58,6 +58,7 @@ template BSTArrayIterator<BSIAudioEffectParameters *> & BSTArrayIterator<BSIAudi
 template unsigned int BSTArray<BSIAudioEffectParameters *, BSTArrayHeapAllocator>::Add(BSIAudioEffectParameters *const &);
 template unsigned int BSTArray<BSIAudioEffectParameters *, BSTArrayHeapAllocator>::AddUninitialized();
 template void BSTArray<BSIAudioEffectParameters *, BSTArrayHeapAllocator>::Clear(bool);
+template BSIAudioEffectParameters * BSTCreateFactoryManager<unsigned int, BSIAudioEffectParameters, 3>::Create(unsigned int const &);
 template void StaticAllocator<BSTScatterTableEntry<unsigned int, IBSTCreator<BSIAudioEffectParameters> const *, BSTScatterTableDefaultKVStorage>, 8>::Deallocate(BSTScatterTableEntry<unsigned int, IBSTCreator<BSIAudioEffectParameters> const *, BSTScatterTableDefaultKVStorage> *) const;
 template void BSTCreateFactoryManager<unsigned int, BSIAudioEffectParameters, 3>::Destroy(unsigned int const &, BSIAudioEffectParameters const *);
 template void BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, IBSTCreator<BSIAudioEffectParameters> const *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTStaticHashMapBase<unsigned int, IBSTCreator<BSIAudioEffectParameters> const *, 3, BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<unsigned int, IBSTCreator<BSIAudioEffectParameters> const *, BSTScatterTableDefaultKVStorage>>, 8>>::DestructEntry(BSTScatterTableEntry<unsigned int, IBSTCreator<BSIAudioEffectParameters> const *, BSTScatterTableDefaultKVStorage> *);
@@ -84,3 +85,7 @@ template BSTArrayIterator<BSIAudioEffectParameters *> BSTArray<BSIAudioEffectPar
 template BSTArrayConstIterator<BSIAudioEffectParameters *> BSTArray<BSIAudioEffectParameters *, BSTArrayHeapAllocator>::begin() const;
 template BSTArrayIterator<BSIAudioEffectParameters *> BSTArray<BSIAudioEffectParameters *, BSTArrayHeapAllocator>::end();
 template BSTArrayConstIterator<BSIAudioEffectParameters *> BSTArray<BSIAudioEffectParameters *, BSTArrayHeapAllocator>::end() const;
+
+#ifdef BETAVERSION
+template TESForm * ConcreteFormFactory<BGSAudioEffectChain, 149>::Create();
+#endif

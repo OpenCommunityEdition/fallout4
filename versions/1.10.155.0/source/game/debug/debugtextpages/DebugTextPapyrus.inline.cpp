@@ -1,0 +1,19 @@
+// The inline functions and templates of headers that the original's compiler wrote out for DebugTextPapyrus.cpp, because its code used them.
+// Once the code there uses them itself, their lines can go.
+#ifdef BETAVERSION
+#include "bscore/bstarray.h"
+#include "bscore/bstevent.h"
+#include "bsscript/bsscripterrorlogger.h"
+#include "bsscript/bsscriptevents.h"
+#endif
+
+#ifdef BETAVERSION
+template BSTArray<BSScript::ErrorLogger::Severity, BSTArrayHeapAllocator>::BSTArray<BSScript::ErrorLogger::Severity, BSTArrayHeapAllocator>();
+template BSTArray<BSScript::ErrorLogger::Severity, BSTArrayHeapAllocator>::~BSTArray<BSScript::ErrorLogger::Severity, BSTArrayHeapAllocator>();
+template BSTEventSink<BSScript::LogEvent>::~BSTEventSink<BSScript::LogEvent>();
+template BSScript::ErrorLogger::Severity & BSTArray<BSScript::ErrorLogger::Severity, BSTArrayHeapAllocator>::operator[](unsigned int);
+template void BSTArray<BSScript::ErrorLogger::Severity, BSTArrayHeapAllocator>::Clear(bool);
+template void BSTArray<BSScript::ErrorLogger::Severity, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned int, unsigned int);
+template void BSTArray<BSScript::ErrorLogger::Severity, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
+template bool BSTArray<BSScript::ErrorLogger::Severity, BSTArrayHeapAllocator>::SetSize(unsigned int);
+#endif

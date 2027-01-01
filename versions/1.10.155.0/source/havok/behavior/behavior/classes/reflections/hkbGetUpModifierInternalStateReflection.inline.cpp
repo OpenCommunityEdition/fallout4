@@ -4,4 +4,3 @@ class __declspec(dllexport) hkbGetUpModifierInternalState;
 
 #include "havok/behavior/behavior/modifier/getup/hkbgetupmodifierinternalstate.h"
 
-

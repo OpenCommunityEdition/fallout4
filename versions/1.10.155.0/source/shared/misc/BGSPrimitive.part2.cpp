@@ -410,15 +410,3 @@ void BGSPrimitiveEllipsoid::SetRadii(const NiPoint3& aRadii)
     radii = NiPoint3(fabsf(aRadii.x), fabsf(aRadii.y), fabsf(aRadii.z));
 }
 }   // namespace f4m_1401bcce0
-
-// @f4 0x1401bd470
-// BGSPrimitiveSphere::SetRadii   bgsprimitive.h:167
-namespace f4m_1401bd480 {
-// src: RTTI for BGSPrimitiveSphere, reasoned uniform extents from the first
-// coordinate.
-void SetSphereExtents(void *sphere, const float *extents) {
-  float *dimensions =
-      reinterpret_cast<float *>(static_cast<uint8_t *>(sphere) + 0xC);
-  dimensions[0] = dimensions[1] = dimensions[2] = fabsf(extents[0]);
-}
-}   // namespace f4m_1401bd480

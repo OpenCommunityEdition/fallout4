@@ -10,6 +10,9 @@ class __declspec(dllexport) hkbHandIkSceneModifier;
 class __declspec(dllexport) hkbRagdollSceneModifier;
 class __declspec(dllexport) hkbSharedEventQueue;
 class __declspec(dllexport) hkbSceneModifier;
+#ifdef BETAVERSION
+class __declspec(dllexport) hkbBehaviorGraph;
+#endif
 
 #include "havok/behavior/behavior/event/hkbeventqueue.h"
 #include "havok/behavior/behavior/event/hkbsharedeventqueue.h"
@@ -27,6 +30,10 @@ class __declspec(dllexport) hkbSceneModifier;
 #include "havok/source/common/base/thread/jobqueue/hkjobqueue.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/types/hkrefptr.h"
+#ifdef BETAVERSION
+#include "havok/common/base/container/stringmap/hkstringmap.h"
+#include "havok/source/behavior/behavior/behaviorgraph/hkbbehaviorgraph.h"
+#endif
 
 template void hkArrayUtil::constructWithCopy<hkbSceneCharacters::SceneCharacterInfo *>(hkbSceneCharacters::SceneCharacterInfo **, int, hkbSceneCharacters::SceneCharacterInfo *const &, hkTrait::TraitBool<1>);
 template void hkArrayUtil::constructWithCopy<hkbWorldListener *>(hkbWorldListener **, int, hkbWorldListener *const &, hkTrait::TraitBool<1>);
@@ -108,3 +115,7 @@ template void hkArrayBase<hkbWorldListener *>::removeAt(int);
 template hkbSceneModifier ** hkPadSpu<hkbSceneModifier **>::val() const;
 template hkbSceneCharacters::SceneCharacterInfo * hkPadSpu<hkbSceneCharacters::SceneCharacterInfo *>::val() const;
 template hkbSceneModifier * hkRefPtr<hkbSceneModifier>::val() const;
+
+#ifdef BETAVERSION
+template int hkStringMap<int, hkContainerHeapAllocator>::getWithDefault(char const *, int) const;
+#endif

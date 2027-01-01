@@ -82,5 +82,16 @@
 "NiNode_AttachChild": "?AttachChild@NiNode@@UEAAXPEAVNiAVObject@@_N@Z",
 "NiNode_ms_RTTI": "?ms_RTTI@NiNode@@2VNiRTTI@@B",
 "NiRTTI_ctor": "??0NiRTTI@@QEAA@PEBDPEBV0@@Z"
+},
+"5": {
+"?AddUninitialized@BSTArrayBase@@QEAAIAEAUIAllocatorFunctor@1@II@Z": "?AddUninitialized@BSTArrayBase@@QEAAIAEBUIAllocatorFunctor@1@II@Z",
+"?BSTempEffectGeometryDecal_IsFading@f4m_14018b380@@YAEPEAX0@Z": "?IsFading@BSTempEffectGeometryDecal@@QEBA?B_NXZ",
+"BGSDecalNode_FadeSkinnedDecalAtIndex": "?FadeSkinnedDecalAtIndex@BGSDecalNode@@QEAAXI@Z",
+"BGSDecalNode_ms_RTTI": "?ms_RTTI@BGSDecalNode@@2VNiRTTI@@B",
+"BSTempEffectGeometryDecal_StartFading": "?StartFading@BSTempEffectGeometryDecal@@QEAAXXZ",
+"BSTempEffectGeometryDecal_ms_RTTI": "?ms_RTTI@BSTempEffectGeometryDecal@@2VNiRTTI@@B",
+"NiNode_AttachChild": "?AttachChild@NiNode@@UEAAXPEAVNiAVObject@@_N@Z",
+"NiNode_ms_RTTI": "?ms_RTTI@NiNode@@2VNiRTTI@@B",
+"NiRTTI_ctor": "??0NiRTTI@@QEAA@PEBDPEBV0@@Z"
 }
 }

@@ -131,3 +131,12 @@ template void hkArrayBase<hkHandle<unsigned short, 65535, hknpIslandIdDiscrimina
 template void hkArray<hknpDeactivatedIsland *, hkContainerHeapAllocator>::pushBack(hknpDeactivatedIsland *const &);
 template void hkArray<hknpCollisionCacheRange, hkContainerHeapAllocator>::pushBack(hknpCollisionCacheRange const &);
 template hkResult hkPointerMap<unsigned __int64, int, hkContainerHeapAllocator>::remove(unsigned __int64);
+
+#ifdef BETAVERSION
+template int hkPointerMap<unsigned __int64, int, hkContainerHeapAllocator>::LoadCast<int>(unsigned __int64);
+template unsigned __int64 hkPointerMap<unsigned __int64, int, hkContainerHeapAllocator>::StoreCast<int>(int);
+template unsigned __int64 hkPointerMap<unsigned __int64, int, hkContainerHeapAllocator>::StoreCast<unsigned __int64>(unsigned __int64);
+template hkPadSpu<int *>::operator int *() const;
+template int * hkFixedArray<int>::begin();
+template int hkPointerMap<unsigned __int64, int, hkContainerHeapAllocator>::getWithDefault(unsigned __int64, int) const;
+#endif

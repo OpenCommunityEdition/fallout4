@@ -1,21 +1,22 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BGSObjectInstanceExtra.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
-class __declspec(dllexport) BSExtraData;
 class __declspec(dllexport) NiAVObject;
 class __declspec(dllexport) NiPoint4;
 class __declspec(dllexport) MemoryManager;
 class __declspec(dllexport) TESForm;
 class __declspec(dllexport) BSGeometrySegmentData;
 class __declspec(dllexport) BGSBodyPart;
-class __declspec(dllexport) ExtraDataList;
 class __declspec(dllexport) TESModel;
 class __declspec(dllexport) NiObjectNET;
 class __declspec(dllexport) BGSLoadGameBuffer;
 namespace BGSMod { namespace Template { class __declspec(dllexport) Item; } }
 class __declspec(dllexport) BGSDefaultObject;
 namespace BSConnectPoint { class __declspec(dllexport) ChildOrigin; }
-class __declspec(dllexport) TESRace;
 class __declspec(dllexport) BGSSaveGameBuffer;
+#ifdef BETAVERSION
+class __declspec(dllexport) NiRefObject;
+class __declspec(dllexport) TES;
+#endif
 
 #include "bscore/bscoretypes.h"
 #include "bscore/bsscraparray.h"
@@ -43,7 +44,6 @@ class __declspec(dllexport) BGSSaveGameBuffer;
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nitarray.h"
 #include "gamebryo/corelibs/nimain/nitcollection.h"
-#include "shared/extradata/extradatalist.h"
 #include "shared/fileio/modelloader.h"
 #include "shared/formcomponents/bgsattachparentarray.h"
 #include "shared/formcomponents/bgsinstancenamingrulesform.h"
@@ -53,9 +53,16 @@ class __declspec(dllexport) BGSSaveGameBuffer;
 #include "shared/formcomponents/tesmodel.h"
 #include "shared/tesforms/character/bgsbodypart.h"
 #include "shared/tesforms/character/bgskeyword.h"
-#include "shared/tesforms/character/tesrace.h"
 #include "shared/tesforms/gameplay/bgsdefaultobject.h"
 #include "shared/tesforms/objects/tesobject.h"
+#ifdef BETAVERSION
+#include "bscore/bstobjectarena.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsresource/bsresourceentry.h"
+#include "bsresource/bsresourceentrydb.h"
+#include "gamebryo/corelibs/nimain/nirefobject.h"
+#include "shared/fileio/tes.h"
+#endif
 
 template unsigned int BSTArray<BGSKeyword const *, BSScrapArrayAllocator>::Add<BGSKeyword *>(BGSKeyword *);
 template unsigned int BSTArray<BGSMod::Container const *, BSScrapArrayAllocator>::Add<BGSMod::Template::Item const *>(BGSMod::Template::Item const *);
@@ -96,7 +103,6 @@ template BSTScrapHashMap<BGSKeyword *, BGSAttachParentArray const *>::BSTScrapHa
 template BSTSmartPointer<TBO_InstanceData, BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer<TBO_InstanceData, BSTSmartPointerIntrusiveRefCount>();
 template NiPointer<NiAVObject>::NiPointer<NiAVObject>();
 template NiPointer<NiNode>::NiPointer(NiNode *);
-template BSScrapArray<BSTTuple<BGSKeyword *, unsigned int>>::~BSScrapArray<BSTTuple<BGSKeyword *, unsigned int>>();
 template BSTArray<BGSKeyword *, BSScrapArrayAllocator>::~BSTArray<BGSKeyword *, BSScrapArrayAllocator>();
 template BSTArray<BGSMod::Container const *, BSScrapArrayAllocator>::~BSTArray<BGSMod::Container const *, BSScrapArrayAllocator>();
 template BSTArray<BSTTuple<BGSKeyword *, unsigned int>, BSScrapArrayAllocator>::~BSTArray<BSTTuple<BGSKeyword *, unsigned int>, BSScrapArrayAllocator>();
@@ -174,3 +180,24 @@ template void BSTScatterTableDefaultKVStorage<BGSKeyword *, BGSAttachParentArray
 template void BSTScatterTableEntry<BGSKeyword *, BGSAttachParentArray const *, BSTScatterTableDefaultKVStorage>::SetValue(BGSAttachParentArray const *const &);
 template BSTArrayConstIterator<BSFadeNode::FlattenedGeometryData> BSTArray<BSFadeNode::FlattenedGeometryData, BSTArrayHeapAllocator>::begin() const;
 template BSTArrayConstIterator<BSFadeNode::FlattenedGeometryData> BSTArray<BSFadeNode::FlattenedGeometryData, BSTArrayHeapAllocator>::end() const;
+
+#ifdef BETAVERSION
+template BSTObjectArena<BGSMod::Attachment::Instance, BSTObjectArenaScrapAlloc, 32>::BSTObjectArena<BGSMod::Attachment::Instance, BSTObjectArenaScrapAlloc, 32>();
+template BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSModelDB::DBTraits>>::RHandleType<BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSModelDB::DBTraits>>();
+template BSTObjectArena<BGSMod::Attachment::Instance const *, BSTObjectArenaScrapAlloc, 32>::Iterator::Iterator(BGSMod::Attachment::Instance const **, BSTObjectArena<BGSMod::Attachment::Instance const *, BSTObjectArenaScrapAlloc, 32>::Page *);
+template BSTObjectArena<BGSMod::Attachment::Instance const *, BSTObjectArenaScrapAlloc, 32>::Iterator::Iterator(BSTObjectArena<BGSMod::Attachment::Instance const *, BSTObjectArenaScrapAlloc, 32>::Iterator const &);
+template BSTObjectArena<BGSMod::Attachment::Instance, BSTObjectArenaScrapAlloc, 32>::Page::Page(BSTObjectArena<BGSMod::Attachment::Instance, BSTObjectArenaScrapAlloc, 32>::Page **&);
+template bool BSTObjectArena<BGSMod::Attachment::Instance const *, BSTObjectArenaScrapAlloc, 32>::Iterator::operator==(BSTObjectArena<BGSMod::Attachment::Instance const *, BSTObjectArenaScrapAlloc, 32>::Iterator const &) const;
+template bool BSTObjectArena<BGSMod::Attachment::Instance const *, BSTObjectArenaScrapAlloc, 32>::Iterator::operator!=(BSTObjectArena<BGSMod::Attachment::Instance const *, BSTObjectArenaScrapAlloc, 32>::Iterator const &) const;
+template unsigned int BSTObjectArena<BGSMod::Attachment::Instance, BSTObjectArenaScrapAlloc, 32>::Add(BGSMod::Attachment::Instance const &);
+template BSTObjectArena<BGSMod::Attachment::Instance const *, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<BGSMod::Attachment::Instance const *, BSTObjectArenaScrapAlloc, 32>::Begin() const;
+template void BSTObjectArena<BGSMod::Attachment::Instance, BSTObjectArenaScrapAlloc, 32>::ClearFront(bool);
+template BSTObjectArena<BGSMod::Attachment::Instance const *, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<BGSMod::Attachment::Instance const *, BSTObjectArenaScrapAlloc, 32>::End() const;
+template char const * BSTObjectArena<BGSMod::Attachment::Instance const *, BSTObjectArenaScrapAlloc, 32>::PageEnd(BSTObjectArena<BGSMod::Attachment::Instance const *, BSTObjectArenaScrapAlloc, 32>::Page const *);
+template char const * BSTObjectArena<BGSMod::Attachment::Instance, BSTObjectArenaScrapAlloc, 32>::PageEnd(BSTObjectArena<BGSMod::Attachment::Instance, BSTObjectArenaScrapAlloc, 32>::Page const *);
+template BGSMod::Attachment::Instance const *const * BSTObjectArena<BGSMod::Attachment::Instance const *, BSTObjectArenaScrapAlloc, 32>::PageEndT(BSTObjectArena<BGSMod::Attachment::Instance const *, BSTObjectArenaScrapAlloc, 32>::Page const *);
+template bool BSTObjectArena<BGSMod::Attachment::Instance, BSTObjectArenaScrapAlloc, 32>::QEmpty() const;
+template unsigned int BSTObjectArena<BGSMod::Attachment::Instance, BSTObjectArenaScrapAlloc, 32>::QSize() const;
+template BSTObjectArena<BGSMod::Attachment::Instance const *, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<BGSMod::Attachment::Instance const *, BSTObjectArenaScrapAlloc, 32>::begin() const;
+template BSTObjectArena<BGSMod::Attachment::Instance const *, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<BGSMod::Attachment::Instance const *, BSTObjectArenaScrapAlloc, 32>::end() const;
+#endif

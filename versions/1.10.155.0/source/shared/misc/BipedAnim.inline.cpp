@@ -1,6 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BipedAnim.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 namespace BSModelDB { class __declspec(dllexport) HandleListHead; }
+class __declspec(dllexport) BSFlattenedBoneRef;
 class __declspec(dllexport) NiObject;
 class __declspec(dllexport) BipedAnim;
 class __declspec(dllexport) TESModel;
@@ -8,7 +9,6 @@ class __declspec(dllexport) TESObjectLIGH;
 class __declspec(dllexport) NiStringExtraData;
 class __declspec(dllexport) Main;
 class __declspec(dllexport) TESObjectARMA;
-class __declspec(dllexport) TESRace;
 class __declspec(dllexport) BGSEquipIndex;
 class __declspec(dllexport) BGSTextureSet;
 class __declspec(dllexport) NiAVObject;
@@ -17,6 +17,7 @@ namespace BSSkin { class __declspec(dllexport) Instance; }
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstobjectarena.h"
+#include "bscore/bstsingleton.h"
 #include "bshavok/bsconnectpoint.h"
 #include "bsmain/bsmodeldb.h"
 #include "bsresource/bsresourceentry.h"
@@ -25,6 +26,7 @@ namespace BSSkin { class __declspec(dllexport) Instance; }
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstsmartpointer.h"
 #include "game/misc/main.h"
+#include "gamebryo/corelibs/nimain/bsflattenedbonetree.h"
 #include "gamebryo/corelibs/nimain/bsskininstance.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/nilight.h"
@@ -39,9 +41,9 @@ namespace BSSkin { class __declspec(dllexport) Instance; }
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesmodel.h"
 #include "shared/misc/bipedanim.h"
+#include "shared/tempeffects/bsdismember.h"
 #include "shared/tesforms/character/bgsequipindex.h"
 #include "shared/tesforms/character/bgskeyword.h"
-#include "shared/tesforms/character/tesrace.h"
 #include "shared/tesforms/gameplay/bgstextureset.h"
 #include "shared/tesforms/objects/bgsobjectinstance.h"
 #include "shared/tesforms/objects/teslight.h"
@@ -49,6 +51,9 @@ namespace BSSkin { class __declspec(dllexport) Instance; }
 #include "shared/tesforms/objects/tesobjectarma.h"
 #include "shared/tesforms/objects/tesobjectarmo.h"
 #include "shared/tesforms/objects/tesobjectweap.h"
+#ifdef BETAVERSION
+#include "bscore/bstarrayalg.h"
+#endif
 
 template bool BGSObjectInstance::operator==<TESForm const>(TESForm const *) const;
 template bool BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount>::operator==<BipedAnim, BSTSmartPointerIntrusiveRefCount>(BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount> const &) const;
@@ -110,10 +115,17 @@ template void NiTNewInterface<NiPointer<NiAVObject>>::Deallocate(NiPointer<NiAVO
 template void BSTArray<NiPointer<NiAVObject>, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
 template bool BSTArray<NiPointer<NiAVObject>, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 template unsigned int BSTArray<BSTSmartPointer<BSConnectPoint::Parent, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::QAllocSize() const;
+template BGSDismembermentManager & BSTSingletonSDM<BGSDismembermentManager, BSTSingletonSDMOpStaticBuffer>::QInstance();
+template BGSDismembermentManager & BSTSingletonSDMBase<BSTSDMTraits<BGSDismembermentManager, BSTSingletonSDMOpStaticBuffer<BGSDismembermentManager>>>::QInstance();
 template TESObjectWEAP::InstanceData const * BGSObjectInstanceT<TESObjectWEAP>::QInstanceData() const;
+template BGSDismembermentManager *& BSTSingletonSDMBase<BSTSDMTraits<BGSDismembermentManager, BSTSingletonSDMOpStaticBuffer<BGSDismembermentManager>>>::QInstancePtr();
 template TESObjectARMO * BGSObjectInstanceT<TESObjectARMO>::QObject() const;
 template void NiPointer<NiObject>::Release(NiObject *);
 template bool BSTArray<BSTSmartPointer<BSConnectPoint::Parent, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 template void NiTArray<NiPointer<NiAVObject>, NiTNewInterface<NiPointer<NiAVObject>>>::UpdateSize();
 template BSTArrayConstIterator<NiAVObject const *> BSTArray<NiAVObject const *, BSTArrayHeapAllocator>::begin() const;
 template BSTArrayConstIterator<NiAVObject const *> BSTArray<NiAVObject const *, BSTArrayHeapAllocator>::end() const;
+
+#ifdef BETAVERSION
+template bool IsInArray<BGSObjectInstance, ArrayEqualFunctor<BGSObjectInstance, BGSObjectInstance>, BSTArrayHeapAllocator, BGSObjectInstance>(BSTArray<BGSObjectInstance, BSTArrayHeapAllocator> const &, BGSObjectInstance const &, ArrayEqualFunctor<BGSObjectInstance, BGSObjectInstance> const &);
+#endif

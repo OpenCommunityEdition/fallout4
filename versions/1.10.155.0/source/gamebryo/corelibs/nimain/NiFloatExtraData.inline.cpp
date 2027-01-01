@@ -4,4 +4,3 @@ class __declspec(dllexport) NiFloatExtraData;
 
 #include "gamebryo/corelibs/nimain/nifloatextradata.h"
 
-

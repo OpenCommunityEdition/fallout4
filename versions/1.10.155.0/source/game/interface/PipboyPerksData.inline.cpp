@@ -58,3 +58,7 @@ template void BSTBTreePolicy<BGSPerk const *, BGSPerk const *, BSTScrapSet<BGSPe
 template void BSTBTreePolicy<BGSPerk const *, BGSPerk const *, BSTScrapSet<BGSPerk const *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node::SetRightEntryNode(unsigned int, BSTBTreePolicy<BGSPerk const *, BGSPerk const *, BSTScrapSet<BGSPerk const *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node *);
 template void BSTScrapSet<BGSPerk const *>::Entry::SetValue(BGSPerk const *const &);
 template void BSTBTreePolicy<BGSPerk const *, BGSPerk const *, BSTScrapSet<BGSPerk const *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::ShiftRight(BSTBTreePolicy<BGSPerk const *, BGSPerk const *, BSTScrapSet<BGSPerk const *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node *, unsigned int, unsigned int);
+
+#ifdef BETAVERSION
+template bool BSTBTreePolicy<BGSPerk const *, BGSPerk const *, BSTScrapSet<BGSPerk const *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::SetAtImpl(BGSPerk const *const &, BGSPerk const *const &);
+#endif

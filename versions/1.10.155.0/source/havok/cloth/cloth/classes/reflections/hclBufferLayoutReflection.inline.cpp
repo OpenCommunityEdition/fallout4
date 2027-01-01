@@ -4,4 +4,3 @@ struct __declspec(dllexport) hclBufferLayout;
 
 #include "havok/source/cloth/cloth/buffer/hclbufferlayout.h"
 
-

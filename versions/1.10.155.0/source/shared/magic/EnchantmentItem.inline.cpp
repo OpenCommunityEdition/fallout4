@@ -11,7 +11,6 @@ class __declspec(dllexport) TESObjectWEAP;
 #include "bscore/bstarrayalg.h"
 #include "bssystem/bsbasicstreamer.h"
 #include "shared/ai/actorvalue.h"
-#include "shared/fileio/tesfile.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesformdef.h"
 #include "shared/magic/effectsetting.h"
@@ -34,7 +33,6 @@ template BSStreamer::BaseT<BSStreamer::ScrapAllocator> const & BSStreamer::BaseT
 template BSStreamer::BaseT<BSStreamer::ScrapAllocator> const & BSStreamer::BaseT<BSStreamer::ScrapAllocator>::operator>><MagicSystem::Delivery>(MagicSystem::Delivery &) const;
 template BSStreamer::BaseT<BSStreamer::ScrapAllocator> const & BSStreamer::BaseT<BSStreamer::ScrapAllocator>::operator>><MagicSystem::SpellType>(MagicSystem::SpellType &) const;
 template void BSTArray<EnchantmentItem *, BSTArrayHeapAllocator>::ConstructItems<EnchantmentItem *const &>(unsigned int, unsigned int, EnchantmentItem *const &);
-template bool TESFile::GetChunkDataStructStream<EnchantmentItem::Data>(EnchantmentItem::Data &);
 template bool TESForm::InitItemT<BGSListForm>(BGSListForm *&, unsigned int &);
 template bool TESForm::InitItemT<BGSListForm>(BGSListForm *&, unsigned int &, TESForm *);
 template bool TESForm::InitItemT<EnchantmentItem>(EnchantmentItem *&, unsigned int &);

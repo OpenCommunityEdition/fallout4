@@ -21,3 +21,8 @@ template void hkArrayBase<hkaDefaultAnimationControlListener *>::clear();
 template void hkArray<hkaDefaultAnimationControlListener *, hkContainerHeapAllocator>::clearAndDeallocate();
 template int hkArrayBase<hkaDefaultAnimationControlListener *>::getCapacity() const;
 template int hkArrayBase<hkaDefaultAnimationControlListener *>::getSize() const;
+
+#ifdef BETAVERSION
+template hkaAnimationBinding const * hkRefPtr<hkaAnimationBinding const>::operator->() const;
+template short * hkArrayBase<short>::begin();
+#endif

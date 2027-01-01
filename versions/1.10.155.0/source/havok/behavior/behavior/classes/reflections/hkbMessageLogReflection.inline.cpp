@@ -4,4 +4,3 @@ class __declspec(dllexport) hkbMessageLog;
 
 #include "havok/behavior/behavior/utils/hkbmessagelog.h"
 
-

@@ -4,4 +4,3 @@ class __declspec(dllexport) BSGeometry;
 
 #include "gamebryo/corelibs/nimain/bsgeometry.h"
 
-

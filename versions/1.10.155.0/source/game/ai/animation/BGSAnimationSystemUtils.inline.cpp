@@ -140,3 +140,7 @@ template BSTObjectArena<BSTTuple<BSTTuple<BSFixedString, bool>, SubgraphIdentifi
 template int hkArrayBase<hkRefPtr<hkReferencedObject const>>::getSize() const;
 template hkReferencedObject const * hkRefPtr<hkReferencedObject const>::val() const;
 template hkbRagdollInterface * hkRefPtr<hkbRagdollInterface>::val() const;
+
+#ifdef BETAVERSION
+template void BSTObjectArena<SubgraphHandle, BSTObjectArenaScrapAlloc, 32>::ClearFront(bool);
+#endif

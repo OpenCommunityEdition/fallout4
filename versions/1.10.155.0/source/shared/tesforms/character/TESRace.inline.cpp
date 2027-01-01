@@ -5,11 +5,16 @@ struct __declspec(dllexport) SubgraphIdentifier;
 class __declspec(dllexport) BGSBodyPart;
 class __declspec(dllexport) BGSAttackData;
 class __declspec(dllexport) BGSMovementType;
+class __declspec(dllexport) BoundAnimationData;
 namespace BGSCharacterMorph { struct __declspec(dllexport) Slider; }
 class __declspec(dllexport) ActorValue;
 namespace BGSCharacterMorph { class __declspec(dllexport) FacialBoneRegion; }
 class __declspec(dllexport) BGSHeadPart;
+#ifdef BETAVERSION
+class __declspec(dllexport) BGSAttackDataMap;
+#endif
 
+#include "bsanimation/animationclipdatasingleton.h"
 #include "bsanimation/animationstancedata.h"
 #include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bscoretypes.h"
@@ -29,7 +34,6 @@ class __declspec(dllexport) BGSHeadPart;
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/ai/actorvalue.h"
 #include "shared/ai/bgsattackdata.h"
-#include "shared/fileio/tesfile.h"
 #include "shared/formcomponents/ikeywordformbase.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/misc/bgsinteractionutils.h"
@@ -37,14 +41,25 @@ class __declspec(dllexport) BGSHeadPart;
 #include "shared/sharedenums.h"
 #include "shared/tesforms/character/bgsbodypart.h"
 #include "shared/tesforms/character/bgscharactermorph.h"
-#include "shared/tesforms/character/bgscharactertint.h"
 #include "shared/tesforms/character/bgsheadpart.h"
 #include "shared/tesforms/character/bgskeyword.h"
 #include "shared/tesforms/character/bgsmovementtype.h"
-#include "shared/tesforms/character/tesnpc.h"
 #include "shared/tesforms/gameplay/bgscolorform.h"
+#include "shared/tesforms/gameplay/bgstextureset.h"
 #include "shared/tesforms/objects/bgsdebris.h"
 #include "shared/tesforms/objects/tesobjectweap.h"
+#ifdef BETAVERSION
+#include "bscore/bsstring.h"
+#include "bscore/bstpoint2.h"
+#include "bscore/bstpointbase.h"
+#endif
+
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
 
 template BSStreamer::BaseT<BSStreamer::ScrapAllocator> const & BSStreamer::BaseT<BSStreamer::ScrapAllocator>::operator>><short>(short &) const;
 template BSStreamer::BaseT<BSStreamer::ScrapAllocator> const & BSStreamer::BaseT<BSStreamer::ScrapAllocator>::operator>><BIPED_OBJECT>(BIPED_OBJECT &) const;
@@ -52,6 +67,7 @@ template BSStreamer::BaseT<BSStreamer::ScrapAllocator> const & BSStreamer::BaseT
 template unsigned int BSTArray<BSFixedString, BSTArrayHeapAllocator>::Add<char const *>(char const *);
 template unsigned int BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 32>::Add<char const *>(char const *);
 template unsigned int BSTArray<IKeywordFormBase const *, BSScrapArrayAllocator>::Add<TESObjectWEAP const *>(TESObjectWEAP const *);
+template unsigned int AddUnique<BGSTextureSet *, BSTArrayHeapAllocator>(BSTArray<BGSTextureSet *, BSTArrayHeapAllocator> &, BGSTextureSet *const &);
 template void BSTHashMapBase<BSTHashMapTraits<BSFixedString, BGSCharacterMorph::BONE_MODIFIER_MIN_MAX *, BSTDefaultScatterTable<BSFixedString, BGSCharacterMorph::BONE_MODIFIER_MIN_MAX *>>>::ClearEach<BSContainer::HashMapDeleter<BSFixedString, BGSCharacterMorph::BONE_MODIFIER_MIN_MAX *>>(BSContainer::HashMapDeleter<BSFixedString, BGSCharacterMorph::BONE_MODIFIER_MIN_MAX *> &, bool);
 template void BSTHashMapBase<BSTHashMapTraits<BSFixedString, BGSCharacterMorph::BoneBaseScales *, BSTDefaultScatterTable<BSFixedString, BGSCharacterMorph::BoneBaseScales *>>>::ClearEach<BSContainer::HashMapDeleter<BSFixedString, BGSCharacterMorph::BoneBaseScales *>>(BSContainer::HashMapDeleter<BSFixedString, BGSCharacterMorph::BoneBaseScales *> &, bool);
 template void BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, BGSCharacterMorph::BONE_MODIFIER_MIN_MAX *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BGSCharacterMorph::BONE_MODIFIER_MIN_MAX *, BSTScatterTableDefaultKVStorage>>, 8>>::ClearEachImpl<BSContainer::HashMapDeleter<BSFixedString, BGSCharacterMorph::BONE_MODIFIER_MIN_MAX *>>(BSContainer::HashMapDeleter<BSFixedString, BGSCharacterMorph::BONE_MODIFIER_MIN_MAX *> &, bool);
@@ -60,8 +76,8 @@ template void BSContainer::ClearHashMap<BSTHashMapTraits<BSFixedString, BGSChara
 template void BSContainer::ClearHashMap<BSTHashMapTraits<BSFixedString, BGSCharacterMorph::BoneBaseScales *, BSTDefaultScatterTable<BSFixedString, BGSCharacterMorph::BoneBaseScales *>>>(BSTHashMapBase<BSTHashMapTraits<BSFixedString, BGSCharacterMorph::BoneBaseScales *, BSTDefaultScatterTable<BSFixedString, BGSCharacterMorph::BoneBaseScales *>>> &, bool);
 template void BSTArray<BGSCharacterMorph::Group *, BSTArrayHeapAllocator>::ConstructItems<BGSCharacterMorph::Group *const &>(unsigned int, unsigned int, BGSCharacterMorph::Group *const &);
 template void BSTArray<BGSColorForm *, BSTArrayHeapAllocator>::ConstructItems<BGSColorForm *const &>(unsigned int, unsigned int, BGSColorForm *const &);
+template void BSTArray<BGSTextureSet *, BSTArrayHeapAllocator>::ConstructItems<BGSTextureSet *const &>(unsigned int, unsigned int, BGSTextureSet *const &);
 template void BSTArray<BGSCharacterMorph::FacialBoneRegion *, BSTArrayHeapAllocator>::ConstructItems<BGSCharacterMorph::FacialBoneRegion *const &>(unsigned int, unsigned int, BGSCharacterMorph::FacialBoneRegion *const &);
-template void BSTArray<TESNPC *, BSTArrayHeapAllocator>::ConstructItems<TESNPC *const &>(unsigned int, unsigned int, TESNPC *const &);
 template void BSTArray<BGSCharacterMorph::Preset, BSTArrayHeapAllocator>::ConstructItems<BGSCharacterMorph::Preset const &>(unsigned int, unsigned int, BGSCharacterMorph::Preset const &);
 template void BSTArray<BSFixedString, BSTArrayHeapAllocator>::ConstructItems<char const *>(unsigned int, unsigned int, char const *);
 template void BSTArray<IKeywordFormBase const *, BSScrapArrayAllocator>::ConstructItems<TESObjectWEAP const *>(unsigned int, unsigned int, TESObjectWEAP const *);
@@ -70,10 +86,11 @@ template unsigned int Find<BGSCharacterMorph::Group *, ArrayEqualFunctor<BGSChar
 template unsigned int Find<BGSCharacterMorph::Group *, BSTArrayHeapAllocator, BGSCharacterMorph::Group *>(BSTArray<BGSCharacterMorph::Group *, BSTArrayHeapAllocator> const &, BGSCharacterMorph::Group *const &);
 template unsigned int Find<BGSCharacterMorph::Group *, BSTArrayHeapAllocator, BGSCharacterMorph::Group const *>(BSTArray<BGSCharacterMorph::Group *, BSTArrayHeapAllocator> const &, BGSCharacterMorph::Group const *const &);
 template unsigned int Find<BGSHeadPart *, BSTArrayHeapAllocator, BGSHeadPart *>(BSTArray<BGSHeadPart *, BSTArrayHeapAllocator> const &, BGSHeadPart *const &);
+template unsigned int Find<BGSTextureSet *, ArrayEqualFunctor<BGSTextureSet *, BGSTextureSet *>, BSTArrayHeapAllocator, BGSTextureSet *>(BSTArray<BGSTextureSet *, BSTArrayHeapAllocator> const &, BGSTextureSet *const &, unsigned int, ArrayEqualFunctor<BGSTextureSet *, BGSTextureSet *> const &);
+template unsigned int Find<BGSTextureSet *, BSTArrayHeapAllocator, BGSTextureSet *>(BSTArray<BGSTextureSet *, BSTArrayHeapAllocator> const &, BGSTextureSet *const &);
 template unsigned int Find<BSTTuple<unsigned int, AnimationStanceNodeLocationData<NiPoint3>>, TupleUtils::FirstObjectComparisonFunctor<unsigned int, AnimationStanceNodeLocationData<NiPoint3>>, BSTArrayHeapAllocator, unsigned int>(BSTArray<BSTTuple<unsigned int, AnimationStanceNodeLocationData<NiPoint3>>, BSTArrayHeapAllocator> const &, unsigned int const &, unsigned int, TupleUtils::FirstObjectComparisonFunctor<unsigned int, AnimationStanceNodeLocationData<NiPoint3>> const &);
 template bool BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, BGSCharacterMorph::BONE_MODIFIER_MIN_MAX *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BGSCharacterMorph::BONE_MODIFIER_MIN_MAX *, BSTScatterTableDefaultKVStorage>>, 8>>::GetAt<BGSCharacterMorph::BONE_MODIFIER_MIN_MAX *>(BSTScatterTableEntry<BSFixedString, BGSCharacterMorph::BONE_MODIFIER_MIN_MAX *, BSTScatterTableDefaultKVStorage> const *, unsigned int, BSFixedString const &, BGSCharacterMorph::BONE_MODIFIER_MIN_MAX *&) const;
 template bool BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, BGSCharacterMorph::Slider *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BGSCharacterMorph::Slider *, BSTScatterTableDefaultKVStorage>>, 8>>::GetAt<BGSCharacterMorph::Slider *>(BSTScatterTableEntry<unsigned int, BGSCharacterMorph::Slider *, BSTScatterTableDefaultKVStorage> const *, unsigned int, unsigned int const &, BGSCharacterMorph::Slider *&) const;
-template bool TESFile::GetChunkDataArray<int>(int *, unsigned int);
 template bool TESForm::InitItemT<BGSDebris>(BGSDebris *&, unsigned int &);
 template bool TESForm::InitItemT<BGSDebris>(BGSDebris *&, unsigned int &, TESForm *);
 template bool TESForm::InitItemT<BGSMovementType>(BGSMovementType *&, unsigned int &);
@@ -93,9 +110,8 @@ template BSScrapArray<InteractionUtils::InteractionCombatData>::BSScrapArray<Int
 template BSTArray<BGSCharacterMorph::Group *, BSTArrayHeapAllocator>::BSTArray<BGSCharacterMorph::Group *, BSTArrayHeapAllocator>();
 template BSTArray<BGSColorForm *, BSTArrayHeapAllocator>::BSTArray<BGSColorForm *, BSTArrayHeapAllocator>();
 template BSTArray<BGSKeyword *, BSScrapArrayAllocator>::BSTArray(unsigned int);
+template BSTArray<BGSTextureSet *, BSTArrayHeapAllocator>::BSTArray<BGSTextureSet *, BSTArrayHeapAllocator>();
 template BSTArray<BGSCharacterMorph::FacialBoneRegion *, BSTArrayHeapAllocator>::BSTArray<BGSCharacterMorph::FacialBoneRegion *, BSTArrayHeapAllocator>();
-template BSTArray<BGSCharacterTint::Template::Group *, BSTArrayHeapAllocator>::BSTArray<BGSCharacterTint::Template::Group *, BSTArrayHeapAllocator>();
-template BSTArray<TESNPC *, BSTArrayHeapAllocator>::BSTArray<TESNPC *, BSTArrayHeapAllocator>();
 template BSTArray<IKeywordFormBase const *, BSScrapArrayAllocator>::BSTArray<IKeywordFormBase const *, BSScrapArrayAllocator>();
 template BSTArray<BSTTuple<unsigned int, AnimationStanceNodeLocationData<NiPoint3>>, BSTArrayHeapAllocator>::BSTArray<BSTTuple<unsigned int, AnimationStanceNodeLocationData<NiPoint3>>, BSTArrayHeapAllocator>();
 template BSTArray<InteractionUtils::InteractionCombatData, BSScrapArrayAllocator>::BSTArray<InteractionUtils::InteractionCombatData, BSScrapArrayAllocator>();
@@ -142,8 +158,8 @@ template TupleUtils::FirstObjectComparisonFunctor<unsigned int, AnimationStanceN
 template NiPointer<BGSAttackData>::NiPointer<BGSAttackData>();
 template BSTArray<BGSCharacterMorph::Group *, BSTArrayHeapAllocator>::~BSTArray<BGSCharacterMorph::Group *, BSTArrayHeapAllocator>();
 template BSTArray<BGSColorForm *, BSTArrayHeapAllocator>::~BSTArray<BGSColorForm *, BSTArrayHeapAllocator>();
+template BSTArray<BGSTextureSet *, BSTArrayHeapAllocator>::~BSTArray<BGSTextureSet *, BSTArrayHeapAllocator>();
 template BSTArray<BGSCharacterMorph::FacialBoneRegion *, BSTArrayHeapAllocator>::~BSTArray<BGSCharacterMorph::FacialBoneRegion *, BSTArrayHeapAllocator>();
-template BSTArray<TESNPC *, BSTArrayHeapAllocator>::~BSTArray<TESNPC *, BSTArrayHeapAllocator>();
 template BSTArray<BSTTuple<unsigned int, AnimationStanceNodeLocationData<NiPoint3>>, BSTArrayHeapAllocator>::~BSTArray<BSTTuple<unsigned int, AnimationStanceNodeLocationData<NiPoint3>>, BSTArrayHeapAllocator>();
 template BSTArray<InteractionUtils::InteractionCombatData, BSScrapArrayAllocator>::~BSTArray<InteractionUtils::InteractionCombatData, BSScrapArrayAllocator>();
 template BSTArray<BGSCharacterMorph::Preset, BSTArrayHeapAllocator>::~BSTArray<BGSCharacterMorph::Preset, BSTArrayHeapAllocator>();
@@ -193,7 +209,8 @@ template bool BSTArrayConstIterator<BGSCharacterMorph::Group *>::operator!=(BSTA
 template bool BSTArrayConstIterator<BGSCharacterMorph::FacialBoneRegion *>::operator!=(BSTArrayConstIterator<BGSCharacterMorph::FacialBoneRegion *> const &) const;
 template BGSCharacterMorph::Group *const & BSTArray<BGSCharacterMorph::Group *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template BGSColorForm *& BSTArray<BGSColorForm *, BSTArrayHeapAllocator>::operator[](unsigned int);
-template TESNPC *& BSTArray<TESNPC *, BSTArrayHeapAllocator>::operator[](unsigned int);
+template BGSTextureSet *& BSTArray<BGSTextureSet *, BSTArrayHeapAllocator>::operator[](unsigned int);
+template BGSTextureSet *const & BSTArray<BGSTextureSet *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template BSTTuple<unsigned int, AnimationStanceNodeLocationData<NiPoint3>> const & BSTArray<BSTTuple<unsigned int, AnimationStanceNodeLocationData<NiPoint3>>, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template IAnimationStanceData * BSTSmartPointer<IAnimationStanceData, BSTSmartPointerIntrusiveRefCount>::operator->() const;
 template BGSCharacterMorph::Group *& BSTArrayIterator<BGSCharacterMorph::Group *>::operator*() const;
@@ -211,21 +228,22 @@ template unsigned int BSTArray<BGSCharacterMorph::Group *, BSTArrayHeapAllocator
 template unsigned int BSTArray<BGSColorForm *, BSTArrayHeapAllocator>::Add(BGSColorForm *const &);
 template unsigned int BSTArray<BGSHeadPart *, BSTArrayHeapAllocator>::Add(BGSHeadPart *&&);
 template unsigned int BSTArray<BGSKeyword *, BSScrapArrayAllocator>::Add(BGSKeyword *&&);
+template unsigned int BSTArray<BGSTextureSet *, BSTArrayHeapAllocator>::Add(BGSTextureSet *&&);
+template unsigned int BSTArray<BGSTextureSet *, BSTArrayHeapAllocator>::Add(BGSTextureSet *const &);
 template unsigned int BSTArray<BGSCharacterMorph::FacialBoneRegion *, BSTArrayHeapAllocator>::Add(BGSCharacterMorph::FacialBoneRegion *const &);
-template unsigned int BSTArray<TESNPC *, BSTArrayHeapAllocator>::Add(TESNPC *const &);
 template unsigned int BSTArray<BGSCharacterMorph::Preset, BSTArrayHeapAllocator>::Add(BGSCharacterMorph::Preset const &);
 template unsigned int BSTArray<BGSCharacterMorph::Group *, BSTArrayHeapAllocator>::AddUninitialized();
 template unsigned int BSTArray<BGSColorForm *, BSTArrayHeapAllocator>::AddUninitialized();
+template unsigned int BSTArray<BGSTextureSet *, BSTArrayHeapAllocator>::AddUninitialized();
 template unsigned int BSTArray<BGSCharacterMorph::FacialBoneRegion *, BSTArrayHeapAllocator>::AddUninitialized();
-template unsigned int BSTArray<TESNPC *, BSTArrayHeapAllocator>::AddUninitialized();
 template unsigned int BSTArray<BGSCharacterMorph::Preset, BSTArrayHeapAllocator>::AddUninitialized();
 template BSTScatterTableEntry<unsigned int, BGSCharacterMorph::Slider *, BSTScatterTableDefaultKVStorage> * BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BGSCharacterMorph::Slider *, BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 template BSTScatterTableEntry<BSFixedString, BGSCharacterMorph::BONE_MODIFIER_MIN_MAX *, BSTScatterTableDefaultKVStorage> * BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BGSCharacterMorph::BONE_MODIFIER_MIN_MAX *, BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 template BSTScatterTableEntry<BSFixedString, BGSCharacterMorph::BoneBaseScales *, BSTScatterTableDefaultKVStorage> * BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BGSCharacterMorph::BoneBaseScales *, BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 template void BSTArray<BGSCharacterMorph::Group *, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTArray<BGSColorForm *, BSTArrayHeapAllocator>::Clear(bool);
+template void BSTArray<BGSTextureSet *, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTArray<BGSCharacterMorph::FacialBoneRegion *, BSTArrayHeapAllocator>::Clear(bool);
-template void BSTArray<TESNPC *, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTArray<BSTTuple<unsigned int, AnimationStanceNodeLocationData<NiPoint3>>, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTArray<InteractionUtils::InteractionCombatData, BSScrapArrayAllocator>::Clear(bool);
 template void BSTArray<BGSCharacterMorph::Preset, BSTArrayHeapAllocator>::Clear(bool);
@@ -243,14 +261,14 @@ template void BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, BGSChar
 template void BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, BGSCharacterMorph::TransformMinMax *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BGSCharacterMorph::TransformMinMax *, BSTScatterTableDefaultKVStorage>>, 8>>::DestructEntry(BSTScatterTableEntry<BSFixedString, BGSCharacterMorph::TransformMinMax *, BSTScatterTableDefaultKVStorage> *);
 template void BSTArray<BGSCharacterMorph::Group *, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 template void BSTArray<BGSColorForm *, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
+template void BSTArray<BGSTextureSet *, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 template void BSTArray<BGSCharacterMorph::FacialBoneRegion *, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
-template void BSTArray<TESNPC *, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 template void BSTArray<BSTTuple<unsigned int, AnimationStanceNodeLocationData<NiPoint3>>, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 template void BSTArray<InteractionUtils::InteractionCombatData, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
 template void BSTArray<BGSCharacterMorph::Preset, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 template BGSCharacterMorph::Group *const & BSTArray<BGSCharacterMorph::Group *, BSTArrayHeapAllocator>::GetAt(unsigned int) const;
+template BGSTextureSet *const & BSTArray<BGSTextureSet *, BSTArrayHeapAllocator>::GetAt(unsigned int) const;
 template BGSCharacterMorph::FacialBoneRegion *const & BSTArray<BGSCharacterMorph::FacialBoneRegion *, BSTArrayHeapAllocator>::GetAt(unsigned int) const;
-template TESNPC *const & BSTArray<TESNPC *, BSTArrayHeapAllocator>::GetAt(unsigned int) const;
 template BSTTuple<unsigned int, AnimationStanceNodeLocationData<NiPoint3>> const & BSTArray<BSTTuple<unsigned int, AnimationStanceNodeLocationData<NiPoint3>>, BSTArrayHeapAllocator>::GetAt(unsigned int) const;
 template InteractionUtils::InteractionCombatData const & BSTArray<InteractionUtils::InteractionCombatData, BSScrapArrayAllocator>::GetAt(unsigned int) const;
 template bool BSTHashMapBase<BSTHashMapTraits<unsigned int, BGSCharacterMorph::Slider *, BSTDefaultScatterTable<unsigned int, BGSCharacterMorph::Slider *>>>::GetAt(unsigned int const &, BGSCharacterMorph::Slider *&) const;
@@ -276,12 +294,13 @@ template void BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, BGSChar
 template void BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, BGSCharacterMorph::BoneBaseScales *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BGSCharacterMorph::BoneBaseScales *, BSTScatterTableDefaultKVStorage>>, 8>>::InitializeTable(BSTScatterTableEntry<BSFixedString, BGSCharacterMorph::BoneBaseScales *, BSTScatterTableDefaultKVStorage> *);
 template void BSTArray<BGSCharacterMorph::Group *, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 template void BSTArray<BGSColorForm *, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
+template void BSTArray<BGSTextureSet *, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 template void BSTArray<BGSCharacterMorph::FacialBoneRegion *, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
-template void BSTArray<TESNPC *, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 template void BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, BGSCharacterMorph::Slider *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BGSCharacterMorph::Slider *, BSTScatterTableDefaultKVStorage>>, 8>>::NoOpFunctor(unsigned int const &, BGSCharacterMorph::Slider *const &);
 template void BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, BGSCharacterMorph::BONE_MODIFIER_MIN_MAX *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BGSCharacterMorph::BONE_MODIFIER_MIN_MAX *, BSTScatterTableDefaultKVStorage>>, 8>>::NoOpFunctor(BSFixedString const &, BGSCharacterMorph::BONE_MODIFIER_MIN_MAX *const &);
 template void BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, BGSCharacterMorph::BoneBaseScales *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BGSCharacterMorph::BoneBaseScales *, BSTScatterTableDefaultKVStorage>>, 8>>::NoOpFunctor(BSFixedString const &, BGSCharacterMorph::BoneBaseScales *const &);
 template void BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, BGSCharacterMorph::TransformMinMax *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BGSCharacterMorph::TransformMinMax *, BSTScatterTableDefaultKVStorage>>, 8>>::NoOpFunctor(BSFixedString const &, BGSCharacterMorph::TransformMinMax *const &);
+template struct Emit<const BoundAnimationData * (AnimationClipDataSingleton::AnimationClipData::*)() const, &AnimationClipDataSingleton::AnimationClipData::QAnimData>;
 template unsigned int const & BSTScatterTableDefaultKVStorage<unsigned int, BGSCharacterMorph::Slider *>::QKey() const;
 template BSFixedString const & BSTScatterTableDefaultKVStorage<BSFixedString, BGSCharacterMorph::BONE_MODIFIER_MIN_MAX *>::QKey() const;
 template unsigned int const & BSTScatterTableEntry<unsigned int, BGSCharacterMorph::Slider *, BSTScatterTableDefaultKVStorage>::QKey() const;
@@ -292,6 +311,7 @@ template unsigned int BSTHashMapBase<BSTHashMapTraits<BSFixedString, BGSCharacte
 template unsigned int BSTScatterTableBase<BSTScatterTableTraits<unsigned int, BGSCharacterMorph::Slider *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BGSCharacterMorph::Slider *, BSTScatterTableDefaultKVStorage>>, 8>>::QSizeImpl() const;
 template unsigned int BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, BGSCharacterMorph::BONE_MODIFIER_MIN_MAX *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BGSCharacterMorph::BONE_MODIFIER_MIN_MAX *, BSTScatterTableDefaultKVStorage>>, 8>>::QSizeImpl() const;
 template unsigned int BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, BGSCharacterMorph::BoneBaseScales *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BGSCharacterMorph::BoneBaseScales *, BSTScatterTableDefaultKVStorage>>, 8>>::QSizeImpl() const;
+template NiPoint3 const & AnimationStanceNodeLocationData<NiPoint3>::QStanceLocation(unsigned int) const;
 template BSTScatterTableEntry<unsigned int, BGSCharacterMorph::Slider *, BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, BGSCharacterMorph::Slider *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BGSCharacterMorph::Slider *, BSTScatterTableDefaultKVStorage>>, 8>>::QTerminatorAddr();
 template BSTScatterTableEntry<BSFixedString, BGSCharacterMorph::BONE_MODIFIER_MIN_MAX *, BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, BGSCharacterMorph::BONE_MODIFIER_MIN_MAX *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BGSCharacterMorph::BONE_MODIFIER_MIN_MAX *, BSTScatterTableDefaultKVStorage>>, 8>>::QTerminatorAddr();
 template BSTScatterTableEntry<BSFixedString, BGSCharacterMorph::BoneBaseScales *, BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, BGSCharacterMorph::BoneBaseScales *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BGSCharacterMorph::BoneBaseScales *, BSTScatterTableDefaultKVStorage>>, 8>>::QTerminatorAddr();
@@ -307,13 +327,15 @@ template void BSTSmartPointerIntrusiveRefCount<IAnimationStanceData>::Release(IA
 template void NiPointer<BGSAttackData>::Release(BGSAttackData *);
 template void BSTArray<BGSCharacterMorph::Group *, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 template void BSTArray<BGSColorForm *, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
+template void BSTArray<BGSTextureSet *, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 template void BSTArray<BGSCharacterMorph::FacialBoneRegion *, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
-template void BSTArray<TESNPC *, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 template BSTArrayIterator<BGSCharacterMorph::FacialBoneRegion *> BSTArray<BGSCharacterMorph::FacialBoneRegion *, BSTArrayHeapAllocator>::RemoveAt(BSTArrayIterator<BGSCharacterMorph::FacialBoneRegion *>);
 template BSTArrayIterator<BGSCharacterMorph::FacialBoneRegion *> BSTArray<BGSCharacterMorph::FacialBoneRegion *, BSTArrayHeapAllocator>::RemoveFast(BSTArrayIterator<BGSCharacterMorph::FacialBoneRegion *>);
 template void BSTArray<BGSCharacterMorph::FacialBoneRegion *, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
+template bool BSTArray<BGSTextureSet *, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 template bool BSTArray<BGSCharacterMorph::Preset, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 template void BSTArray<BGSHeadPart *, BSTArrayHeapAllocator>::SetAt(unsigned int, BGSHeadPart *const &);
+template void BSTArray<BGSTextureSet *, BSTArrayHeapAllocator>::SetAt(unsigned int, BGSTextureSet *const &);
 template bool BSTHashMapBase<BSTHashMapTraits<unsigned int, BGSCharacterMorph::Slider *, BSTDefaultScatterTable<unsigned int, BGSCharacterMorph::Slider *>>>::SetAt(unsigned int const &, BGSCharacterMorph::Slider *const &);
 template bool BSTHashMapBase<BSTHashMapTraits<BSFixedString, BGSCharacterMorph::BONE_MODIFIER_MIN_MAX *, BSTDefaultScatterTable<BSFixedString, BGSCharacterMorph::BONE_MODIFIER_MIN_MAX *>>>::SetAt(BSFixedString const &, BGSCharacterMorph::BONE_MODIFIER_MIN_MAX *const &);
 template bool BSTHashMapBase<BSTHashMapTraits<BSFixedString, BGSCharacterMorph::BoneBaseScales *, BSTDefaultScatterTable<BSFixedString, BGSCharacterMorph::BoneBaseScales *>>>::SetAt(BSFixedString const &, BGSCharacterMorph::BoneBaseScales *const &);
@@ -336,3 +358,71 @@ template BSTArrayIterator<BGSCharacterMorph::Group *> BSTArray<BGSCharacterMorph
 template BSTArrayIterator<BGSCharacterMorph::FacialBoneRegion *> BSTArray<BGSCharacterMorph::FacialBoneRegion *, BSTArrayHeapAllocator>::begin();
 template BSTArrayIterator<BGSCharacterMorph::Group *> BSTArray<BGSCharacterMorph::Group *, BSTArrayHeapAllocator>::end();
 template BSTArrayIterator<BGSCharacterMorph::FacialBoneRegion *> BSTArray<BGSCharacterMorph::FacialBoneRegion *, BSTArrayHeapAllocator>::end();
+
+#ifdef BETAVERSION
+template bool BSTArray<unsigned int, BSTArrayHeapAllocator>::AppendTo<unsigned int, BSScrapArrayAllocator>(BSTArray<unsigned int, BSScrapArrayAllocator> &) const;
+template void BSTArray<BSTTuple<float, BGSAttackData *>, BSScrapArrayAllocator>::ConstructItems<BSTTuple<float, BGSAttackData *> const &>(unsigned int, unsigned int, BSTTuple<float, BGSAttackData *> const &);
+template unsigned int Find<BSTTuple<unsigned int, AnimationStanceFireLocationData<NiPoint3>>, TupleUtils::FirstObjectComparisonFunctor<unsigned int, AnimationStanceFireLocationData<NiPoint3>>, BSTArrayHeapAllocator, unsigned int>(BSTArray<BSTTuple<unsigned int, AnimationStanceFireLocationData<NiPoint3>>, BSTArrayHeapAllocator> const &, unsigned int const &, unsigned int, TupleUtils::FirstObjectComparisonFunctor<unsigned int, AnimationStanceFireLocationData<NiPoint3>> const &);
+template unsigned int FindFirstGreaterEqualSorted<BSTTuple<float, BGSAttackData *>, TupleUtils::FirstObjectSortingFunctor<float, BGSAttackData *>, BSScrapArrayAllocator, BSTTuple<float, BGSAttackData *>>(BSTArray<BSTTuple<float, BGSAttackData *>, BSScrapArrayAllocator> const &, BSTTuple<float, BGSAttackData *> const &, TupleUtils::FirstObjectSortingFunctor<float, BGSAttackData *> const &);
+template unsigned int FindFirstGreaterEqualSorted<BSTTuple<float, BGSAttackData *>, TupleUtils::FirstObjectSortingFunctor<float, BGSAttackData *>, BSScrapArrayAllocator, BSTTuple<float, BGSAttackData *>>(BSTArray<BSTTuple<float, BGSAttackData *>, BSScrapArrayAllocator> const &, BSTTuple<float, BGSAttackData *> const &, TupleUtils::FirstObjectSortingFunctor<float, BGSAttackData *> const &, bool &);
+template bool IsInArray<BSTTuple<unsigned int, AnimationStanceFireLocationData<NiPoint3>>, TupleUtils::FirstObjectComparisonFunctor<unsigned int, AnimationStanceFireLocationData<NiPoint3>>, BSTArrayHeapAllocator, unsigned int>(BSTArray<BSTTuple<unsigned int, AnimationStanceFireLocationData<NiPoint3>>, BSTArrayHeapAllocator> const &, unsigned int const &, TupleUtils::FirstObjectComparisonFunctor<unsigned int, AnimationStanceFireLocationData<NiPoint3>> const &);
+template unsigned int SortedInsert<BSTTuple<float, BGSAttackData *>, TupleUtils::FirstObjectSortingFunctor<float, BGSAttackData *>, BSScrapArrayAllocator>(BSTArray<BSTTuple<float, BGSAttackData *>, BSScrapArrayAllocator> &, BSTTuple<float, BGSAttackData *> const &, TupleUtils::FirstObjectSortingFunctor<float, BGSAttackData *> const &);
+template BSScrapArray<BSTTuple<float, BGSAttackData *>>::BSScrapArray<BSTTuple<float, BGSAttackData *>>();
+template BSTArray<BSTTuple<unsigned int, AnimationStanceFireLocationData<NiPoint3>>, BSTArrayHeapAllocator>::BSTArray<BSTTuple<unsigned int, AnimationStanceFireLocationData<NiPoint3>>, BSTArrayHeapAllocator>();
+template BSTArray<BSTTuple<float, BGSAttackData *>, BSScrapArrayAllocator>::BSTArray<BSTTuple<float, BGSAttackData *>, BSScrapArrayAllocator>();
+template BSTArrayConstIterator<BSTTuple<unsigned int, AnimationStanceFireLocationData<NiPoint3>>>::BSTArrayConstIterator(BSTTuple<unsigned int, AnimationStanceFireLocationData<NiPoint3>> const *);
+template BSTArrayConstIterator<BSTTuple<unsigned int, AnimationStanceNodeLocationData<NiPoint3>>>::BSTArrayConstIterator(BSTTuple<unsigned int, AnimationStanceNodeLocationData<NiPoint3>> const *);
+template BSTArrayConstIterator<BSStringT<char, -1, DynamicMemoryManagementPol>>::BSTArrayConstIterator(BSStringT<char, -1, DynamicMemoryManagementPol> const *);
+template BSTArrayIterator<BSTTuple<unsigned int, AnimationStanceFireLocationData<NiPoint3>>>::BSTArrayIterator(BSTTuple<unsigned int, AnimationStanceFireLocationData<NiPoint3>> *);
+template BSTArrayIterator<BSTTuple<unsigned int, AnimationStanceNodeLocationData<NiPoint3>>>::BSTArrayIterator(BSTTuple<unsigned int, AnimationStanceNodeLocationData<NiPoint3>> *);
+template BSTArrayIterator<BSStringT<char, -1, DynamicMemoryManagementPol>>::BSTArrayIterator(BSStringT<char, -1, DynamicMemoryManagementPol> *);
+template BSTTuple<float, BGSAttackData *>::BSTTuple(float const &, BGSAttackData *const &);
+template BSTTuple<float, BGSAttackData *>::BSTTuple(BSTTuple<float, BGSAttackData *> const &);
+template TupleUtils::FirstObjectComparisonFunctor<unsigned int, AnimationStanceFireLocationData<NiPoint3>>::FirstObjectComparisonFunctor<unsigned int, AnimationStanceFireLocationData<NiPoint3>>();
+template TupleUtils::FirstObjectSortingFunctor<float, BGSAttackData *>::FirstObjectSortingFunctor<float, BGSAttackData *>();
+template BSTArray<BSTTuple<unsigned int, AnimationStanceFireLocationData<NiPoint3>>, BSTArrayHeapAllocator>::~BSTArray<BSTTuple<unsigned int, AnimationStanceFireLocationData<NiPoint3>>, BSTArrayHeapAllocator>();
+template BSTArray<BSTTuple<float, BGSAttackData *>, BSScrapArrayAllocator>::~BSTArray<BSTTuple<float, BGSAttackData *>, BSScrapArrayAllocator>();
+template BSTArrayConstIterator<BSTTuple<unsigned int, AnimationStanceFireLocationData<NiPoint3>>>::~BSTArrayConstIterator<BSTTuple<unsigned int, AnimationStanceFireLocationData<NiPoint3>>>();
+template BSTArrayConstIterator<BSTTuple<unsigned int, AnimationStanceNodeLocationData<NiPoint3>>>::~BSTArrayConstIterator<BSTTuple<unsigned int, AnimationStanceNodeLocationData<NiPoint3>>>();
+template BSTArrayConstIterator<BSStringT<char, -1, DynamicMemoryManagementPol>>::~BSTArrayConstIterator<BSStringT<char, -1, DynamicMemoryManagementPol>>();
+template BSTArrayIterator<BSTTuple<unsigned int, AnimationStanceFireLocationData<NiPoint3>>>::~BSTArrayIterator<BSTTuple<unsigned int, AnimationStanceFireLocationData<NiPoint3>>>();
+template BSTArrayIterator<BSTTuple<unsigned int, AnimationStanceNodeLocationData<NiPoint3>>>::~BSTArrayIterator<BSTTuple<unsigned int, AnimationStanceNodeLocationData<NiPoint3>>>();
+template BSTArrayIterator<BSStringT<char, -1, DynamicMemoryManagementPol>>::~BSTArrayIterator<BSStringT<char, -1, DynamicMemoryManagementPol>>();
+template BSTTuple<unsigned int, AnimationStanceFireLocationData<NiPoint3>>::~BSTTuple<unsigned int, AnimationStanceFireLocationData<NiPoint3>>();
+template NiPointer<BGSAttackData> & NiPointer<BGSAttackData>::operator=(NiPointer<BGSAttackData> const &);
+template bool BSTSmartPointer<IAnimationStanceData, BSTSmartPointerIntrusiveRefCount>::operator!() const;
+template bool BSTArrayConstIterator<BSTTuple<unsigned int, AnimationStanceFireLocationData<NiPoint3>>>::operator!=(BSTArrayConstIterator<BSTTuple<unsigned int, AnimationStanceFireLocationData<NiPoint3>>> const &) const;
+template bool BSTArrayConstIterator<BSTTuple<unsigned int, AnimationStanceNodeLocationData<NiPoint3>>>::operator!=(BSTArrayConstIterator<BSTTuple<unsigned int, AnimationStanceNodeLocationData<NiPoint3>>> const &) const;
+template bool BSTArrayConstIterator<BSStringT<char, -1, DynamicMemoryManagementPol>>::operator!=(BSTArrayConstIterator<BSStringT<char, -1, DynamicMemoryManagementPol>> const &) const;
+template BSTTuple<unsigned int, AnimationStanceFireLocationData<NiPoint3>> const & BSTArray<BSTTuple<unsigned int, AnimationStanceFireLocationData<NiPoint3>>, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template BSTTuple<float, BGSAttackData *> & BSTArray<BSTTuple<float, BGSAttackData *>, BSScrapArrayAllocator>::operator[](unsigned int);
+template BSTTuple<float, BGSAttackData *> const & BSTArray<BSTTuple<float, BGSAttackData *>, BSScrapArrayAllocator>::operator[](unsigned int) const;
+template BSTTuple<unsigned int, AnimationStanceFireLocationData<NiPoint3>> & BSTArrayIterator<BSTTuple<unsigned int, AnimationStanceFireLocationData<NiPoint3>>>::operator*() const;
+template BSTTuple<unsigned int, AnimationStanceNodeLocationData<NiPoint3>> & BSTArrayIterator<BSTTuple<unsigned int, AnimationStanceNodeLocationData<NiPoint3>>>::operator*() const;
+template BSStringT<char, -1, DynamicMemoryManagementPol> & BSTArrayIterator<BSStringT<char, -1, DynamicMemoryManagementPol>>::operator*() const;
+template BSTArrayIterator<BSTTuple<unsigned int, AnimationStanceFireLocationData<NiPoint3>>> & BSTArrayIterator<BSTTuple<unsigned int, AnimationStanceFireLocationData<NiPoint3>>>::operator++();
+template BSTArrayIterator<BSTTuple<unsigned int, AnimationStanceNodeLocationData<NiPoint3>>> & BSTArrayIterator<BSTTuple<unsigned int, AnimationStanceNodeLocationData<NiPoint3>>>::operator++();
+template BSTArrayIterator<BSStringT<char, -1, DynamicMemoryManagementPol>> & BSTArrayIterator<BSStringT<char, -1, DynamicMemoryManagementPol>>::operator++();
+template bool TupleUtils::FirstObjectComparisonFunctor<unsigned int, AnimationStanceFireLocationData<NiPoint3>>::operator()(BSTTuple<unsigned int, AnimationStanceFireLocationData<NiPoint3>> const &, unsigned int const &) const;
+template int TupleUtils::FirstObjectSortingFunctor<float, BGSAttackData *>::operator()(BSTTuple<float, BGSAttackData *> const &, BSTTuple<float, BGSAttackData *> const &) const;
+template BGSAttackData * NiPointer<BGSAttackData>::Acquire(BGSAttackData *);
+template unsigned int BSTArray<BSStringT<char, -1, DynamicMemoryManagementPol>, BSScrapArrayAllocator>::Add();
+template void BSTArray<BSTTuple<unsigned int, AnimationStanceFireLocationData<NiPoint3>>, BSTArrayHeapAllocator>::Clear(bool);
+template void BSTArray<BSTTuple<float, BGSAttackData *>, BSScrapArrayAllocator>::Clear(bool);
+template void BSTArray<BSStringT<char, -1, DynamicMemoryManagementPol>, BSScrapArrayAllocator>::ConstructDefaultItems(unsigned int, unsigned int);
+template void BSTArray<BSTTuple<unsigned int, AnimationStanceFireLocationData<NiPoint3>>, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
+template void BSTArray<BSTTuple<float, BGSAttackData *>, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
+template bool BSTArray<BSTTuple<float, BGSAttackData *>, BSScrapArrayAllocator>::Insert(unsigned int, BSTTuple<float, BGSAttackData *> const &);
+template bool BSTArray<BSTTuple<float, BGSAttackData *>, BSScrapArrayAllocator>::InsertUninitialized(unsigned int);
+template NiPoint3 const & AnimationStanceFireLocationData<NiPoint3>::QFireLocation(BSTPoint2<char, BSTPointDefaultOps<char>> const &) const;
+template NiPoint3 const & AnimationStanceFireLocationData<NiPoint3>::QFireLocation() const;
+template BSTPoint2<char, BSTPointDefaultOps<char>> const & AnimationStanceFireLocationData<NiPoint3>::QGridExtents() const;
+template unsigned int AnimationStanceFireLocationData<NiPoint3>::QGridOffset(BSTPoint2<char, BSTPointDefaultOps<char>> const &) const;
+template bool AnimationStanceFireLocationData<NiPoint3>::QHasGrid() const;
+template BSTArrayIterator<BSTTuple<unsigned int, AnimationStanceFireLocationData<NiPoint3>>> BSTArray<BSTTuple<unsigned int, AnimationStanceFireLocationData<NiPoint3>>, BSTArrayHeapAllocator>::begin();
+template BSTArrayIterator<BSTTuple<unsigned int, AnimationStanceNodeLocationData<NiPoint3>>> BSTArray<BSTTuple<unsigned int, AnimationStanceNodeLocationData<NiPoint3>>, BSTArrayHeapAllocator>::begin();
+template BSTArrayIterator<BSStringT<char, -1, DynamicMemoryManagementPol>> BSTArray<BSStringT<char, -1, DynamicMemoryManagementPol>, BSScrapArrayAllocator>::begin();
+template BSTArrayIterator<BSTTuple<unsigned int, AnimationStanceFireLocationData<NiPoint3>>> BSTArray<BSTTuple<unsigned int, AnimationStanceFireLocationData<NiPoint3>>, BSTArrayHeapAllocator>::end();
+template BSTArrayIterator<BSTTuple<unsigned int, AnimationStanceNodeLocationData<NiPoint3>>> BSTArray<BSTTuple<unsigned int, AnimationStanceNodeLocationData<NiPoint3>>, BSTArrayHeapAllocator>::end();
+template BSTArrayIterator<BSStringT<char, -1, DynamicMemoryManagementPol>> BSTArray<BSStringT<char, -1, DynamicMemoryManagementPol>, BSScrapArrayAllocator>::end();
+#endif

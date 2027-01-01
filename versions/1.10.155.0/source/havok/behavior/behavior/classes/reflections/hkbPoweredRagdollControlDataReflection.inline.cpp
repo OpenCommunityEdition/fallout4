@@ -4,4 +4,3 @@ struct __declspec(dllexport) hkbPoweredRagdollControlData;
 
 #include "havok/source/behavior/behavior/modifier/ragdoll/hkbpoweredragdollcontroldata.h"
 
-

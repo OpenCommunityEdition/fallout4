@@ -887,33 +887,6 @@ extern "C" void* BGSMusicTrackFormWrapper_scalar_deleting_destructor(BGSMusicTra
 }
 }   // namespace f4m_1404bae40
 
-// @f4 0x1404baee0
-// BSTCreateFactoryManager<unsigned int,BSIMusicTrack,8>::Create   bstcreatefactory.h:79
-namespace f4m_1404baef0 {
-class BSFixedString;
-class FactoryManager_1404baef0;
-
-class FactoryCreator_1404baef0
-{
-public:
-    virtual ~FactoryCreator_1404baef0();
-    virtual void* Create();
-};
-
-FactoryManager_1404baef0* BSTSingletonImplicit_QInstance();
-FactoryCreator_1404baef0* BSTFactoryManager_GetFactory(FactoryManager_1404baef0* manager, const BSFixedString& name);
-
-// src: reasoned name (singleton creator table lookup by name, then the creator's Create slot)
-void* CreateByName_1404baef0(const BSFixedString& name)
-{
-    void* result = 0;
-    FactoryCreator_1404baef0* creator = BSTFactoryManager_GetFactory(BSTSingletonImplicit_QInstance(), name);
-    if (creator)
-        result = creator->Create();
-    return result;
-}
-}   // namespace f4m_1404baef0
-
 // @f4 0x1404bb1e0
 // BSIMusicTrack::GetTrackType   bsimusictrack.h:59
 namespace f4m_1404bb1f0 {

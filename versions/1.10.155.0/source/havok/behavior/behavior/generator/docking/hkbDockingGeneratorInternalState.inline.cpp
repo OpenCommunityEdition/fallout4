@@ -4,4 +4,3 @@ class __declspec(dllexport) hkbDockingGeneratorInternalState;
 
 #include "havok/behavior/behavior/generator/docking/hkbdockinggeneratorinternalstate.h"
 
-

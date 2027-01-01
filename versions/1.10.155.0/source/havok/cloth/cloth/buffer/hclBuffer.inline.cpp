@@ -6,4 +6,3 @@ struct __declspec(dllexport) hclVectorBuffer;
 #include "havok/source/cloth/cloth/buffer/hcltrianglebuffer.h"
 #include "havok/source/cloth/cloth/buffer/hclvectorbuffer.h"
 
-

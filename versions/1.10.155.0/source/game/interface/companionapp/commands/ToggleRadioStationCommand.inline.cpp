@@ -1,12 +1,10 @@
 // The inline functions and templates of headers that the original's compiler wrote out for ToggleRadioStationCommand.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
-class __declspec(dllexport) PipboyDataManager;
 class __declspec(dllexport) PipboyRadioController;
 
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
 #include "bssystem/bsfixedstring.h"
-#include "game/interface/pipboydatamanager.h"
 #include "game/interface/pipboyprimitivevalue.h"
 #include "game/interface/pipboyradiocontroller.h"
 #include "game/interface/pipboyvalue.h"

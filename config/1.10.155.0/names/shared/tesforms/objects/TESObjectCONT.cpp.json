@@ -314,5 +314,12 @@
 "DAT_1458e3a94": "vHk2BSScaleSC+0x4",
 "DAT_1458e3a98": "vHk2BSScaleSC+0x8",
 "vHk2BSScaleSC_f": "vHk2BSScaleSC"
+},
+"6": {
+"?TESFile_GetChunkData@f4m_14033a870@@YA_NPEAXPEAII@Z": "?GetChunkData@TESFile@@QEAA_NPEAXI@Z",
+"?TESFile_GetChunkFormID@f4m_14033a870@@YA_NPEAXPEA_K@Z": "??$GetChunkFormID@VBGSListForm@@@TESFile@@QEAA_NAEAPEAVBGSListForm@@@Z",
+"DAT_1458e3a94": "vHk2BSScaleSC+0x4",
+"DAT_1458e3a98": "vHk2BSScaleSC+0x8",
+"vHk2BSScaleSC_f": "vHk2BSScaleSC"
 }
 }

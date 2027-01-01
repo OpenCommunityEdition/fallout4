@@ -1,12 +1,15 @@
 // The inline functions and templates of headers that the original's compiler wrote out for Archive.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) BSArchive;
+class __declspec(dllexport) BSDirectoryEntry;
+class __declspec(dllexport) BSFileEntry;
 class __declspec(dllexport) BSHash;
 class __declspec(dllexport) BSArchiveHeader;
+class __declspec(dllexport) Archive;
+class __declspec(dllexport) ArchiveFile;
 class __declspec(dllexport) BSFile;
 class __declspec(dllexport) ArchiveManager;
 class __declspec(dllexport) NiFile;
-class __declspec(dllexport) BSDirectoryEntry;
-class __declspec(dllexport) BSFileEntry;
 
 #include "bscore/bssimplelist.h"
 #include "bscore/bstarray.h"
@@ -16,6 +19,13 @@ class __declspec(dllexport) BSFileEntry;
 #include "bssystem/bsfile.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nisystem/nifile.h"
+
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
 
 template unsigned int BSTArray<NiPointer<Archive>, BSTArrayHeapAllocator>::Add<Archive *>(Archive *);
 template void BSTArray<NiPointer<Archive>, BSTArrayHeapAllocator>::ConstructItems<Archive *>(unsigned int, unsigned int, Archive *);
@@ -45,6 +55,7 @@ template bool BSTArrayConstIterator<NiPointer<Archive>>::operator!=(BSTArrayCons
 template bool NiPointer<Archive>::operator!=(NiPointer<Archive> const &) const;
 template bool NiPointer<Archive>::operator!=(Archive *) const;
 template NiPointer<Archive> const & BSTArray<NiPointer<Archive>, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template NiPointer<Archive>::operator Archive *() const;
 template Archive * NiPointer<Archive>::operator->() const;
 template NiPointer<Archive> & BSTArrayIterator<NiPointer<Archive>>::operator*() const;
 template BSTArrayIterator<NiPointer<Archive>> & BSTArrayIterator<NiPointer<Archive>>::operator++();
@@ -53,6 +64,7 @@ template Archive * NiPointer<Archive>::Acquire(Archive *);
 template unsigned int BSTArray<BSHash *, BSTArrayHeapAllocator>::Add(BSHash *&&);
 template unsigned int BSTArray<BSHash *, BSTArrayHeapAllocator>::AddUninitialized();
 template unsigned int BSTArray<NiPointer<Archive>, BSTArrayHeapAllocator>::AddUninitialized();
+template struct Emit<unsigned int (BSArchiveHeader::ArchiveFlag::*)(unsigned int) const, &BSArchiveHeader::ArchiveFlag::CheckFlag>;
 template void BSTArray<BSHash *, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTArray<NiPointer<Archive>, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTArray<BSHash *, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
@@ -64,5 +76,35 @@ template unsigned int BSSimpleList<char const *>::ItemsInList() const;
 template void BSTArray<NiPointer<Archive>, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 template void NiPointer<Archive>::Release(Archive *);
 template void BSTArray<NiPointer<Archive>, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
+template struct Emit<void (BSArchiveHeader::ArchiveFlag::*)(unsigned int, bool), &BSArchiveHeader::ArchiveFlag::SetFlag>;
 template BSTArrayIterator<NiPointer<Archive>> BSTArray<NiPointer<Archive>, BSTArrayHeapAllocator>::begin();
 template BSTArrayIterator<NiPointer<Archive>> BSTArray<NiPointer<Archive>, BSTArrayHeapAllocator>::end();
+
+#ifdef BETAVERSION
+template void BSTArray<Archive *, BSTArrayHeapAllocator>::ConstructItems<Archive *const &>(unsigned int, unsigned int, Archive *const &);
+template void BSTArray<BSFileEntry *, BSTArrayHeapAllocator>::ConstructItems<BSFileEntry *const &>(unsigned int, unsigned int, BSFileEntry *const &);
+template unsigned int Find<Archive *, ArrayEqualFunctor<Archive *, Archive *>, BSTArrayHeapAllocator, Archive *>(BSTArray<Archive *, BSTArrayHeapAllocator> const &, Archive *const &, unsigned int, ArrayEqualFunctor<Archive *, Archive *> const &);
+template unsigned int Find<Archive *, BSTArrayHeapAllocator, Archive *>(BSTArray<Archive *, BSTArrayHeapAllocator> const &, Archive *const &);
+template BSTArray<Archive *, BSTArrayHeapAllocator>::BSTArray<Archive *, BSTArrayHeapAllocator>();
+template BSTArray<BSFileEntry *, BSTArrayHeapAllocator>::BSTArray(unsigned int, unsigned int);
+template BSTArray<Archive *, BSTArrayHeapAllocator>::~BSTArray<Archive *, BSTArrayHeapAllocator>();
+template BSTArray<BSFileEntry *, BSTArrayHeapAllocator>::~BSTArray<BSFileEntry *, BSTArrayHeapAllocator>();
+template Archive *const & BSTArray<Archive *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template bool ArrayEqualFunctor<Archive *, Archive *>::operator()(Archive *const &, Archive *const &) const;
+template unsigned int BSTArray<Archive *, BSTArrayHeapAllocator>::Add(Archive *const &);
+template unsigned int BSTArray<BSFileEntry *, BSTArrayHeapAllocator>::Add(BSFileEntry *const &);
+template unsigned int BSTArray<Archive *, BSTArrayHeapAllocator>::AddUninitialized();
+template unsigned int BSTArray<BSFileEntry *, BSTArrayHeapAllocator>::AddUninitialized();
+template void BSTArray<Archive *, BSTArrayHeapAllocator>::Clear(bool);
+template void BSTArray<BSFileEntry *, BSTArrayHeapAllocator>::Clear(bool);
+template void BSTArray<Archive *, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned int, unsigned int);
+template void BSTArray<BSFileEntry *, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned int, unsigned int);
+template void BSTArray<Archive *, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
+template void BSTArray<BSFileEntry *, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
+template Archive *const & BSTArray<Archive *, BSTArrayHeapAllocator>::GetAt(unsigned int) const;
+template BSFileEntry *const & BSTArray<BSFileEntry *, BSTArrayHeapAllocator>::GetAt(unsigned int) const;
+template bool BSTArray<BSFileEntry *, BSTArrayHeapAllocator>::InitialReserve(unsigned int);
+template bool BSTArray<BSFileEntry *, BSTArrayHeapAllocator>::InitialSetup(unsigned int, unsigned int);
+template void BSTArray<Archive *, BSTArrayHeapAllocator>::SetAt(unsigned int, Archive *const &);
+template bool BSTArray<Archive *, BSTArrayHeapAllocator>::SetSize(unsigned int);
+#endif

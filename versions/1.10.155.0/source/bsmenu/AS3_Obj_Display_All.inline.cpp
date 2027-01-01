@@ -52,6 +52,13 @@
 #include "scaleform/render/render_matrix2x4.h"
 #include "scaleform/render/render_types2d.h"
 
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
+
 template Scaleform::GFx::AS3::Value & Scaleform::GFx::AS3::Value::operator=<Scaleform::GFx::AS3::Instances::fl_display::BitmapData>(Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_display::BitmapData> const &);
 template void Scaleform::GFx::AS3::Value::Assign<Scaleform::GFx::AS3::Instances::fl_display::BitmapData>(Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_display::BitmapData> const &);
 template void Scaleform::GFx::AS3::Value::AssignUnsafe<Scaleform::GFx::AS3::Instances::fl_accessibility::AccessibilityProperties>(Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_accessibility::AccessibilityProperties> const &);
@@ -1050,6 +1057,7 @@ template Scaleform::GFx::AS3::VM & Scaleform::GFx::AS3::UnboxArgV0<Scaleform::GF
 template Scaleform::GFx::AS3::VM & Scaleform::GFx::AS3::UnboxArgV0<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_vec::Vector_uint>>::GetVM() const;
 template long Scaleform::Render::Rect<long>::Height() const;
 template bool Scaleform::GFx::AS3::RefCountCollector<328>::IsDisableOp(void (*)(Scaleform::GFx::AS3::RefCountCollector<328> *, Scaleform::GFx::AS3::RefCountBaseGC<328> const **));
+template struct Emit<bool (Scaleform::GFx::AS3::Instances::fl_display::MovieClip::FrameScript::*)() const, &Scaleform::GFx::AS3::Instances::fl_display::MovieClip::FrameScript::IsEmpty>;
 template bool Scaleform::ConstructorCPP<Scaleform::GFx::AS3::Instances::fl_display::MovieClip::FrameScript::Descr>::IsMovable();
 template bool Scaleform::ConstructorMov<long>::IsMovable();
 template bool Scaleform::ConstructorMov<double>::IsMovable();

@@ -4,4 +4,3 @@ class __declspec(dllexport) BSAssignVariablesModifier;
 
 #include "havok/behavior/custom/modifier/bsassignvariables/bsassignvariablesmodifier.h"
 
-

@@ -1604,42 +1604,6 @@ void BSResource_EntryBucketQueue_Process(SlotRing* ring, Owner* owner)
 }
 }   // namespace f4m_1407c9e30
 
-// @f4 0x1407ca6a0
-// BGSQueuedObjectDowngrade::CheckValid   bgsterrainupdatemanager.h:131
-namespace f4m_1407ca6b0 {
-struct Object;
-struct Type1_8;
-
-struct Object
-{
-	char pad00[0x8];
-	Type1_8* p8;
-	char pad10[0x4];
-	unsigned char u14;
-};
-
-struct Type1_8
-{
-	char pad00[0x40];
-	unsigned int u40;
-};
-
-
-
-unsigned char BGSQueuedObjectDowngrade_CheckValid(Object* apThis)
-{
-	Type1_8* v0 = apThis->p8;
-	if (((unsigned char)(apThis->p8->u40 >> 6) & 1))
-	{
-	if (!apThis->u14)
-	{
-	return 1;
-	}
-	}
-	return 0;
-}
-}   // namespace f4m_1407ca6b0
-
 // @f4 0x1407ca6c0
 // BGSQueuedObjectInitialLoad::CheckValid   bgsterrainupdatemanager.h:147
 namespace f4m_1407ca6d0 {
@@ -1785,42 +1749,6 @@ bool BGSQueuedObjectUpgrade::CheckValid() {
     return false;
 }
 }   // namespace f4m_1407ca730
-
-// @f4 0x1407ca780
-// BGSQueuedTerrainDowngrade::CheckValid   bgsterrainupdatemanager.h:84
-namespace f4m_1407ca790 {
-struct Object;
-struct Type1_8;
-
-struct Object
-{
-	char pad00[0x8];
-	Type1_8* p8;
-	char pad10[0x4];
-	unsigned char u14;
-};
-
-struct Type1_8
-{
-	char pad00[0x40];
-	unsigned int u40;
-};
-
-
-
-unsigned char BGSQueuedTerrainDowngrade_CheckValid(Object* apThis)
-{
-	Type1_8* v0 = apThis->p8;
-	if (((unsigned char)(apThis->p8->u40 >> 3) & 1))
-	{
-	if (!apThis->u14)
-	{
-	return 1;
-	}
-	}
-	return 0;
-}
-}   // namespace f4m_1407ca790
 
 // @f4 0x1407ca7a0
 // BGSQueuedTerrainInitialLoad::CheckValid   bgsterrainupdatemanager.h:100

@@ -6,4 +6,3 @@ namespace Scaleform { namespace HeapPT { class __declspec(dllexport) HeapRoot; }
 #include "scaleform/kernel/heappt/heappt_allocbitset2.h"
 #include "scaleform/kernel/heappt/heappt_root.h"
 
-

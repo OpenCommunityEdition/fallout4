@@ -10,6 +10,7 @@ class __declspec(dllexport) NiQuatTransform;
 #include "bssystem/bsfixedstring.h"
 #include "gamebryo/corelibs/nianimation/nicontrollermanager.h"
 #include "gamebryo/corelibs/nianimation/nicontrollersequence.h"
+#include "gamebryo/corelibs/nianimation/niinterpolator.h"
 #include "gamebryo/corelibs/nianimation/niquattransform.h"
 #include "gamebryo/corelibs/nimain/niavobjectpalette.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
@@ -62,6 +63,7 @@ template bool NiPointer<NiControllerSequence>::operator==(NiPointer<NiController
 template bool NiPointer<NiControllerSequence>::operator==(NiControllerSequence *) const;
 template bool NiPointer<NiControllerSequence>::operator!=(NiPointer<NiControllerSequence> const &) const;
 template bool BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, NiControllerSequence *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, NiControllerSequence *, BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::operator!=(BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, NiControllerSequence *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, NiControllerSequence *, BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator const &) const;
+template NiPointer<NiInterpolator>::operator NiInterpolator *() const;
 template NiAVObjectPalette * NiPointer<NiAVObjectPalette>::operator->() const;
 template NiControllerSequence * NiPointer<NiControllerSequence>::operator->() const;
 template BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, NiControllerSequence *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, NiControllerSequence *, BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator const & BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, NiControllerSequence *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, NiControllerSequence *, BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::operator++();

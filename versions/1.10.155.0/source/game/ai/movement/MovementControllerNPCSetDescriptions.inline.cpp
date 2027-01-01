@@ -19,6 +19,11 @@ template void BSTArray<BSFixedString, BSTSmallArrayHeapAllocator<256>>::Construc
 template void BSTArray<BSFixedString, BSTSmallArrayHeapAllocator<24>>::ConstructItems<BSFixedString const &>(unsigned int, unsigned int, BSFixedString const &);
 template void BSTArray<BSFixedString, BSTSmallArrayHeapAllocator<40>>::ConstructItems<BSFixedString const &>(unsigned int, unsigned int, BSFixedString const &);
 template void BSTArray<BSFixedString, BSTSmallArrayHeapAllocator<64>>::ConstructItems<BSFixedString const &>(unsigned int, unsigned int, BSFixedString const &);
+template bool BSPathingStreamWrite::Write<BSTSmallArray<BSFixedString, 1>>(BSTSmallArray<BSFixedString, 1> const &);
+template bool BSPathingStreamWrite::Write<BSTSmallArray<BSFixedString, 2>>(BSTSmallArray<BSFixedString, 2> const &);
+template bool BSPathingStreamWrite::Write<BSTSmallArray<BSFixedString, 3>>(BSTSmallArray<BSFixedString, 3> const &);
+template bool BSPathingStreamWrite::Write<BSTSmallArray<BSFixedString, 4>>(BSTSmallArray<BSFixedString, 4> const &);
+template bool BSPathingStreamWrite::Write<BSTSmallArray<BSFixedString, 5>>(BSTSmallArray<BSFixedString, 5> const &);
 template bool BSPathingStreamWrite::WriteEnum<MovementAgentActorState::FACE_TARGET_PRIORITY>(MovementAgentActorState::FACE_TARGET_PRIORITY);
 template bool BSPathingStreamWrite::WriteEnum<MovementHandlerAgentSprintActionTrigger::SPRINT_AGENT_STATE>(MovementHandlerAgentSprintActionTrigger::SPRINT_AGENT_STATE);
 template bool BSPathingStreamWrite::WriteEnum<MovementAgentActorAvoider::STATE>(MovementAgentActorAvoider::STATE);
@@ -101,3 +106,8 @@ template bool BSPathingStream::Trait<BSTArray<BSFixedString, BSTSmallArrayHeapAl
 template bool BSPathingStream::Trait<BSTArray<BSFixedString, BSTSmallArrayHeapAllocator<24>>>::Write(BSPathingStreamWrite &, BSTArray<BSFixedString, BSTSmallArrayHeapAllocator<24>> const &);
 template bool BSPathingStream::Trait<BSTArray<BSFixedString, BSTSmallArrayHeapAllocator<32>>>::Write(BSPathingStreamWrite &, BSTArray<BSFixedString, BSTSmallArrayHeapAllocator<32>> const &);
 template bool BSPathingStream::Trait<BSTArray<BSFixedString, BSTSmallArrayHeapAllocator<40>>>::Write(BSPathingStreamWrite &, BSTArray<BSFixedString, BSTSmallArrayHeapAllocator<40>> const &);
+template bool BSPathingStream::Trait<BSTSmallArray<BSFixedString, 1>>::Write(BSPathingStreamWrite &, BSTSmallArray<BSFixedString, 1> const &);
+template bool BSPathingStream::Trait<BSTSmallArray<BSFixedString, 2>>::Write(BSPathingStreamWrite &, BSTSmallArray<BSFixedString, 2> const &);
+template bool BSPathingStream::Trait<BSTSmallArray<BSFixedString, 3>>::Write(BSPathingStreamWrite &, BSTSmallArray<BSFixedString, 3> const &);
+template bool BSPathingStream::Trait<BSTSmallArray<BSFixedString, 4>>::Write(BSPathingStreamWrite &, BSTSmallArray<BSFixedString, 4> const &);
+template bool BSPathingStream::Trait<BSTSmallArray<BSFixedString, 5>>::Write(BSPathingStreamWrite &, BSTSmallArray<BSFixedString, 5> const &);

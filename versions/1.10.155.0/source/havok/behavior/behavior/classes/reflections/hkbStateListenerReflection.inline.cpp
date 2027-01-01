@@ -4,4 +4,3 @@ class __declspec(dllexport) hkbStateListener;
 
 #include "havok/behavior/behavior/statemachine/hkbstatelistener.h"
 
-

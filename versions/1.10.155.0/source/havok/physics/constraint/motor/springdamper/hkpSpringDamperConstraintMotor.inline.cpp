@@ -4,4 +4,3 @@ class __declspec(dllexport) hkpSpringDamperConstraintMotor;
 
 #include "havok/source/physics/constraint/motor/springdamper/hkpspringdamperconstraintmotor.h"
 
-

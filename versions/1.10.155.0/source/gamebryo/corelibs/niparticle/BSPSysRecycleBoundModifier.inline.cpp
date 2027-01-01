@@ -4,4 +4,3 @@ class __declspec(dllexport) BSPSysRecycleBoundModifier;
 
 #include "gamebryo/corelibs/niparticle/bspsysrecycleboundmodifier.h"
 
-

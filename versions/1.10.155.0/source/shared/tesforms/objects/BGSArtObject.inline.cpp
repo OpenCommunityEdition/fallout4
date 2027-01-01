@@ -36,3 +36,7 @@ template void BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits
 template void BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>, 1>::ForceLoad();
 template void BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>, 1>::OnErrorImpl(BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSModelDB::DBTraits>> const &, BSFixedString const &, BSResource::ErrorCode);
 template BSTSmallArray<BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>, 1>::HandleEntry, 1> & BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>, 1>::QRequestedHandles();
+
+#ifdef BETAVERSION
+template unsigned int BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>, 1>::DoGetBusyHandleCount();
+#endif

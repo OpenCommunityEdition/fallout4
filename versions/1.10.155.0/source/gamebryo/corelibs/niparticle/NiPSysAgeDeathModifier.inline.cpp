@@ -6,4 +6,3 @@ class __declspec(dllexport) NiParticleInfo;
 #include "gamebryo/corelibs/niparticle/niparticleinfo.h"
 #include "gamebryo/corelibs/niparticle/nipsysagedeathmodifier.h"
 
-

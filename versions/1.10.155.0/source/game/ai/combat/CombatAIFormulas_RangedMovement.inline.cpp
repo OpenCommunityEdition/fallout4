@@ -4,4 +4,3 @@ class __declspec(dllexport) CombatInventory;
 
 #include "game/ai/combat/combatinventory.h"
 
-

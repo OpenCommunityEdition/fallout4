@@ -15,10 +15,8 @@ class __declspec(dllexport) BGSProcedureTreeStackedExecState;
 #include "shared/ai/bgsproceduretree.h"
 #include "shared/ai/bgsprocesscontext.h"
 #include "shared/ai/bgstypeditem.h"
-#include "shared/fileio/tesfile.h"
 
 template void BSTArray<BGSProcedureTreeSimultaneousExecState::ChildInfo, BSTArrayHeapAllocator>::ConstructItems<BGSProcedureTreeSimultaneousExecState::ChildInfo const &>(unsigned int, unsigned int, BGSProcedureTreeSimultaneousExecState::ChildInfo const &);
-template bool TESFile::GetChunkDataStruct<BGSProcedureTreeBranch::PROCEDURE_TREE_BRANCH_DATA>(BGSProcedureTreeBranch::PROCEDURE_TREE_BRANCH_DATA &);
 template BGSTypedItem<BGSProcedureTreeProcedure, BGSProcedureTreeConditionalItem>::BGSTypedItem<BGSProcedureTreeProcedure, BGSProcedureTreeConditionalItem>();
 template BGSTypedItem<BGSProcedureTreeProcedure, BGSProcedureTreeConditionalItem>::~BGSTypedItem<BGSProcedureTreeProcedure, BGSProcedureTreeConditionalItem>();
 template BGSProcedureTreeSimultaneousExecState::ChildInfo & BSTArray<BGSProcedureTreeSimultaneousExecState::ChildInfo, BSTArrayHeapAllocator>::operator[](unsigned int);

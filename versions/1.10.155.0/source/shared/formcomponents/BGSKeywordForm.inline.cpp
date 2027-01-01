@@ -4,4 +4,3 @@ class __declspec(dllexport) BGSKeywordForm;
 
 #include "shared/formcomponents/bgskeywordform.h"
 
-

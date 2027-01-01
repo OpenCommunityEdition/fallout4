@@ -168,5 +168,12 @@
 "TESWaterForm_SetWaterMaterial": "?SetWaterMaterial@TESWaterForm@@QEAAXPEAVBSWaterShaderMaterial@@@Z",
 "TESWaterForm_TryReleaseWaterMaterial": "?TryReleaseWaterMaterial@TESWaterForm@@QEAAXXZ",
 "__ImageBase": "_sub_140000000"
+},
+"4": {
+"?BSStreamer_ScrapAllocator_Allocate@ScrapBuffer@f4m_14048b500@@QEAAXXZ": "?Allocate@ScrapAllocator@BSStreamer@@IEAAXXZ",
+"?BSStreamer_ScrapAllocator_Free@ScrapBuffer@f4m_14048b500@@QEAAXXZ": "?Free@ScrapAllocator@BSStreamer@@IEAAXXZ",
+"?TESFile_GetChunkData@f4m_14048b500@@YA_NPEAUSaveSource_14048b500@1@PEAXI@Z": "?GetChunkData@TESFile@@QEAA_NPEAXI@Z",
+"?TESFile_GetChunkDataStructStream@f4m_14048b500@@YA_NPEAUSaveSource_14048b500@1@PEAX@Z": "??$GetChunkDataStructStream@UWaterShaderData@@@TESFile@@QEAA_NAEAUWaterShaderData@@@Z",
+"?WaterShaderData_LoadFrom@f4m_14048b500@@YAXPEAXPEAUVersionedBuffer_14048b500@1@@Z": "?LoadFrom@WaterShaderData@@QEAAXAEBVScrapStreamer@BSStreamer@@@Z"
 }
 }

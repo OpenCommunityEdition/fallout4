@@ -13,3 +13,7 @@ template BSTSingletonSDM<BackgroundScreenModel, BSTSingletonSDMOpStaticBuffer>::
 template BSTSingletonSDMBase<BSTSDMTraits<BackgroundScreenModel, BSTSingletonSDMOpStaticBuffer<BackgroundScreenModel>>>::~BSTSingletonSDMBase<BSTSDMTraits<BackgroundScreenModel, BSTSingletonSDMOpStaticBuffer<BackgroundScreenModel>>>();
 template BSTSingletonSDMOpStaticBuffer<BackgroundScreenModel>::~BSTSingletonSDMOpStaticBuffer<BackgroundScreenModel>();
 template BackgroundScreenModel *& BSTSingletonSDMBase<BSTSDMTraits<BackgroundScreenModel, BSTSingletonSDMOpStaticBuffer<BackgroundScreenModel>>>::QInstancePtr();
+
+#ifdef BETAVERSION
+template bool BSTSingletonSDMBase<BSTSDMTraits<BackgroundScreenModel, BSTSingletonSDMOpStaticBuffer<BackgroundScreenModel>>>::QInitialized();
+#endif

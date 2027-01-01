@@ -277,30 +277,3 @@ bool BShkNonTransformController::FindTarget(char const * apName, NiAVObject * ap
     return *(int64_t *)(self + 0x10) != 0;
 }
 }   // namespace f4m_1416e6bd0
-
-// @f4 0x1416e6cd0
-// BSTCreateFactoryManager<BSFixedString,BShkNonTransformController,32>::Create   bstcreatefactory.h:79
-namespace f4m_1416e6ce0 {
-class BSFixedString;
-class FactoryManager_1416e6ce0;
-
-class FactoryCreator_1416e6ce0
-{
-public:
-    virtual ~FactoryCreator_1416e6ce0();
-    virtual void* Create();
-};
-
-FactoryManager_1416e6ce0* BSTSingletonImplicit_QInstance();
-FactoryCreator_1416e6ce0* BSTFactoryManager_GetFactory(FactoryManager_1416e6ce0* manager, const BSFixedString& name);
-
-// src: reasoned name (singleton creator table lookup by name, then the creator's Create slot)
-void* CreateByName_1416e6ce0(const BSFixedString& name)
-{
-    void* result = 0;
-    FactoryCreator_1416e6ce0* creator = BSTFactoryManager_GetFactory(BSTSingletonImplicit_QInstance(), name);
-    if (creator)
-        result = creator->Create();
-    return result;
-}
-}   // namespace f4m_1416e6ce0

@@ -21,48 +21,6 @@
 #include <cstdint>
 #include "BaseFormComponent.h"
 
-// @f4 0x140e6e760
-// <lambda_3917b636d00e7b1a4c4f23c1c804481b>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140e6e770 {
-extern unsigned char* DAT_1458cd0a0;
-void BSResource_Streamer_RescheduleEntry(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_3917b636_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry(DAT_1458cd0a0 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_140e6e770
-
-// @f4 0x140e6e7b0
-// <lambda_4b8419320259b2f2cc53891aa22d910e>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140e6e7c0 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1458cd0a0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1458cd0a0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140e6e7c0
-
 // @f4 0x140e6e800
 // EquippedItem::SaveGame   aiprocess_middlehigh.cpp:663
 namespace f4m_140e6e810 {
@@ -15863,34 +15821,6 @@ extern "C" void* AIProcess_AccessClothExtraDataCache(Cls_140e839e0* self, void* 
 }
 }   // namespace f4m_140e839e0
 
-// @f4 0x140e83f50
-// <lambda_18ba0da57a9fc322f42465810a6a0d1c>::operator()   aiprocess.h:1380
-namespace f4m_140e83f60 {
-struct Target;
-void BSTArray_Add_2(Target* target);
-
-// Visits the target held by an iterator slot; tells the caller to continue.
-int lambda_18ba0da5_op_call(Target** slot)
-{
-    BSTArray_Add_2(*slot);
-    return 1;
-}
-}   // namespace f4m_140e83f60
-
-// @f4 0x140e83f80
-// <lambda_a9325546b981a7998c5a656762c4b385>::operator()   aiprocess.h:1395
-namespace f4m_140e83f90 {
-struct Target;
-void BSTArray_Add_3(Target* target);
-
-// Visits the target held by an iterator slot; tells the caller to continue.
-int lambda_a9325546_op_call(Target** slot)
-{
-    BSTArray_Add_3(*slot);
-    return 1;
-}
-}   // namespace f4m_140e83f90
-
 // @f4 0x140e84940
 // MiddleHighProcessData::~MiddleHighProcessData   aiprocess_middlehigh.cpp:1159
 namespace f4m_140e84950 {
@@ -17226,33 +17156,6 @@ extern "C" bool lambda_b16b6260(TargetStruct* self)
 }
 }   // namespace f4m_140e86190
 
-// @f4 0x140e861a0
-// <lambda_b16b6260333e268f8acbbaf987841c6a>::operator bool (__cdecl*)(SubGraphIdleRootData const &,unsigned int)   aiprocess_middlehigh.cpp:1987
-namespace f4m_140e861b0 {
-extern "C" void lambda_b16b6260();
-
-// src: reasoned - return the address bound at lambda_b16b6260
-void* lambda_b16b6260_op_convert()
-{
-    return (void*)&lambda_b16b6260;
-}
-}   // namespace f4m_140e861b0
-
-// @f4 0x140e861b0
-// <lambda_13756b5e0cef6223bd1f8b6d42647e90>::<lambda_13756b5e0cef6223bd1f8b6d42647e90>   aiprocess_middlehigh.cpp:2093
-namespace f4m_140e861c0 {
-struct UnkObject_140e861c0 {
-    void* unk00;
-};
-
-// Stores a pointer in the object and returns the object.
-UnkObject_140e861c0* lambda_13756b5e_ctor(UnkObject_140e861c0* obj, void* value)
-{
-    obj->unk00 = value;
-    return obj;
-}
-}   // namespace f4m_140e861c0
-
 // @f4 0x140e861c0
 // <lambda_13756b5e0cef6223bd1f8b6d42647e90>::operator()   aiprocess_middlehigh.cpp:2090
 namespace f4m_140e861d0 {
@@ -18311,75 +18214,6 @@ bool lambda_bef645e3_op_call(void* context, ManagedObject* const& object)
 }
 }   // namespace f4m_140e87e80
 
-// @f4 0x140e87ec0
-// <lambda_bef645e392f4150625d3ee178765888b>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140e87ed0 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1458cd0a0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_bef645e3(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1458cd0a0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140e87ed0
-
-// @f4 0x140e87f80
-// <lambda_75c03154f5317af743439297161334fd>::operator()   aiprocess.h:1441
-namespace f4m_140e87f90 {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
-struct Target;
-
-// A callback's captured state: the wanted type and where the result goes.  src: reasoned name
-struct TypeMatcher {
-    const uint8_t* type;
-    Target** target;
-};
-
-void BSTArray_Add_2(Target* target, Form** slot);
-
-// Passes the form to the target when it has the wanted type; always continues.
-int lambda_75c03154_op_call(TypeMatcher* matcher, Form** slot)
-{
-    if ((*slot)->formType == *matcher->type)
-        BSTArray_Add_2(*matcher->target, slot);
-    return 1;
-}
-}   // namespace f4m_140e87f90
-
-// @f4 0x140e87fc0
-// <lambda_ff7ce290d18da5e586eb718d75e520dd>::operator()   aiprocess.h:1453
-namespace f4m_140e87fd0 {
-void BSTArray_Add_3(void* apArg1);
-
-int lambda_ff7ce290_op_call(void* apArg1)
-{
-    apArg1 = *(void**)*(void**)(apArg1);
-    BSTArray_Add_3(apArg1);
-    return 1;
-}
-}   // namespace f4m_140e87fd0
-
 // @f4 0x140e88050
 // <lambda_b0ccfa3fc6b75fb6191ae534292a3eac>::operator()   tesobjectrefr.h:1015
 namespace f4m_140e88060 {
@@ -18560,44 +18394,6 @@ uint32_t lambda_8f8fe562_op_call(void* owner, ReleasedValueEvent* event)
     return 1;
 }
 }   // namespace f4m_140e88270
-
-// @f4 0x140e882b0
-// <lambda_67d2b1501a11955fbeb4e2c86a039369>::operator()   aiprocess.h:1441
-namespace f4m_140e882c0 {
-struct Form_140e882c0
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint16_t unk18;
-    uint8_t formType;
-};
-
-struct Collector_140e882c0
-{
-    void* unk00;
-};
-
-void BSTArray_Add_3(void* collector, Form_140e882c0** form);
-
-struct Functor_140e882c0
-{
-    const uint8_t* formType;
-    Collector_140e882c0** collector;
-
-    uint32_t operator()(Form_140e882c0** form) const
-    {
-        if ((*form)->formType == *formType)
-            BSTArray_Add_3((*collector)->unk00, form);
-        return 1;
-    }
-};
-
-uint32_t lambda_67d2b150_op_call(Functor_140e882c0* self, Form_140e882c0** form)
-{
-    return (*self)(form);
-}
-}   // namespace f4m_140e882c0
 
 // @f4 0x140e88350
 // <lambda_f28200fbd777c2adb0a6c5ca502364e3>::operator()   aiprocess.h:1441
@@ -21572,21 +21368,6 @@ Obj* BSTArray_ctor_5(Obj* self)
 }
 }   // namespace f4m_140e8b460
 
-// @f4 0x140e8b470
-// BSTArray<EquippedItem,BSTArrayHeapAllocator>::BSTArray<EquippedItem,BSTArrayHeapAllocator>   bstarray.inl:43
-namespace f4m_140e8b480 {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_ctor_6(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace f4m_140e8b480
-
 // @f4 0x140e8b530
 // BSTEventSource<ActorInventoryEvent>::BSTEventSource<ActorInventoryEvent>   bstevent.h:126
 namespace f4m_140e8b540 {
@@ -21946,98 +21727,6 @@ public:
 // src: PC_PDB_2019 0x140e8bb80
 template class BSTArray<SubGraphIdleRootData, BSTArrayHeapAllocator>;
 }   // namespace f4m_140e8bb80
-
-// @f4 0x140e8bbe0
-// BSTArray<EquippedItem,BSTArrayHeapAllocator>::~BSTArray<EquippedItem,BSTArrayHeapAllocator>   bstarray.inl:155
-namespace f4m_140e8bbf0 {
-struct Object;
-struct Object2;
-struct Object3;
-struct Object4;
-struct Object5;
-
-struct Object
-{
-    Object2* m0; // +0x0
-    uint8_t pad8[0x8];
-    int m10; // +0x10
-};
-
-struct Object2
-{
-    uint8_t pad0[0x8];
-    unsigned char m8; // +0x8
-};
-
-struct Object3
-{
-    Object5* m0; // +0x0
-    uint8_t pad8[0x10];
-    Object4* m18; // +0x18
-};
-
-struct Object4
-{
-    virtual void vf0();
-    virtual void vf1();
-    int m8; // +0x8
-};
-
-struct Object5
-{
-    virtual void vf0(int);
-    int m8; // +0x8
-};
-
-
-void BSTArrayBase_dtor(void*);
-void BSTArrayHeapAllocator_Deallocate(Object*);
-void BSTArrayHeapAllocator_dtor(Object*);
-
-void BSTArray_dtor_3(Object* apArg1)
-{
-    Object3* value11 = (Object3*)apArg1->m0;
-    if (apArg1->m0 != 0)
-    {
-        Object3* value9 = (Object3*)apArg1->m0;
-        if (apArg1->m10 != 0)
-        {
-            void* value = &apArg1->m0->m8;
-            int value2 = apArg1->m10;
-            Object3* cur = (Object3*)value;
-            unsigned __int64 cur2 = (unsigned int)value2;
-            do
-            {
-                if (cur->m18 != 0)
-                {
-                    Object4* value5 = cur->m18;
-                    long count0 = _InterlockedDecrement((long*)&cur->m18->m8);
-                    if (count0 == 0)
-                    {
-                        value5->vf1();
-                    }
-                }
-                if (cur->m0 != 0)
-                {
-                    Object5* value7 = cur->m0;
-                    if (_InterlockedDecrement((long*)&cur->m0->m8) == 0)
-                    {
-                        value7->vf0(1);
-                    }
-                }
-                cur = (Object3*)((uint8_t*)cur + 0x28);
-                cur2 = cur2 - 1;
-            } while ((cur2) != 0);
-            value9 = cur;
-        }
-        BSTArrayHeapAllocator_Deallocate(apArg1);
-        apArg1->m10 = 0;
-        value11 = value9;
-    }
-    BSTArrayBase_dtor(&apArg1->m10);
-    BSTArrayHeapAllocator_dtor(apArg1);
-}
-}   // namespace f4m_140e8bbf0
 
 // @f4 0x140e8bcf0
 // BSTEventSource<ActorInventoryEvent>::~BSTEventSource<ActorInventoryEvent>
@@ -24329,19 +24018,6 @@ Cursor* BSTObjectArena_begin(Container* container, Cursor* result)
     return result;
 }
 }   // namespace f4m_140e8eda0
-
-// @f4 0x142aa8880
-// `dynamic initializer for 'MiddleHighProcessData::DoorRefListCrime''   aiprocess_middlehigh.cpp:201
-namespace f4m_142aa8890 {
-void destroy_DoorRefListCrime();
-void atexit_f(void (*cleanup)());
-
-// Registers the static object's teardown with the engine atexit helper.
-void init_DoorRefListCrime()
-{
-    atexit_f(destroy_DoorRefListCrime);
-}
-}   // namespace f4m_142aa8890
 
 // @f4 0x142aa8890
 // `dynamic initializer for '`anonymous namespace'::EditorDeadClothCacheExtraData::ExtraDataStr''   aiprocess_middlehigh.cpp:10069

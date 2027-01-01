@@ -13,6 +13,10 @@ class __declspec(dllexport) hkbScriptAssetLoader;
 #include "havok/source/behavior/utilities/utils/hkbassetloader.h"
 #include "havok/source/common/base/container/pointermap/hkpointermap.h"
 #include "havok/source/common/base/types/hkrefptr.h"
+#ifdef BETAVERSION
+#include "havok/source/behavior/behavior/utils/hkbutils.h"
+#include "havok/source/common/base/container/array/hkarray.h"
+#endif
 
 template hkRefPtr<hkbAssetLoader>::hkRefPtr<hkbAssetLoader>();
 template hkRefPtr<hkbRagdollInterface>::hkRefPtr(hkbRagdollInterface *);
@@ -42,3 +46,13 @@ template void hkRefPtr<hkbScriptAssetLoader>::setAndDontIncrementRefCount(hkbScr
 template void hkStringMap<hkbBehaviorGraph *, hkContainerHeapAllocator>::setValue(Dummy *, hkbBehaviorGraph *);
 template hkbAssetLoader * hkRefPtr<hkbAssetLoader>::val() const;
 template hkbScriptAssetLoader * hkRefPtr<hkbScriptAssetLoader>::val() const;
+
+#ifdef BETAVERSION
+template hkArray<hkbUtils::NodeBehaviorPair, hkContainerHeapAllocator>::hkArray<hkbUtils::NodeBehaviorPair, hkContainerHeapAllocator>();
+template hkPointerMap<void *, int, hkContainerHeapAllocator>::hkPointerMap<void *, int, hkContainerHeapAllocator>();
+template hkArray<hkbUtils::NodeBehaviorPair, hkContainerHeapAllocator>::~hkArray<hkbUtils::NodeBehaviorPair, hkContainerHeapAllocator>();
+template hkPointerMap<void *, int, hkContainerHeapAllocator>::~hkPointerMap<void *, int, hkContainerHeapAllocator>();
+template void hkArray<hkbUtils::NodeBehaviorPair, hkContainerHeapAllocator>::clearAndDeallocate();
+template hkbBehaviorGraph * hkStringMap<hkbBehaviorGraph *, hkContainerHeapAllocator>::getWithDefault(char const *, hkbBehaviorGraph *) const;
+template void hkStringMap<hkbBehaviorGraph *, hkContainerHeapAllocator>::insert(char const *, hkbBehaviorGraph *);
+#endif

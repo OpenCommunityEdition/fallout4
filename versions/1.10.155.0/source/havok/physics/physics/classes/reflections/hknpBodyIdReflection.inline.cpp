@@ -4,4 +4,3 @@ class __declspec(dllexport) hknpBodyReference;
 
 #include "havok/source/physics/physics/dynamics/body/hknpbodyid.h"
 
-

@@ -4,4 +4,3 @@ class __declspec(dllexport) hkbBlenderGenerator;
 
 #include "havok/behavior/behavior/generator/blender/hkbblendergenerator.h"
 
-

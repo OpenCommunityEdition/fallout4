@@ -6,4 +6,3 @@ class __declspec(dllexport) NiParticleSystem;
 #include "bsshader/bspsyslodmodifier.h"
 #include "gamebryo/corelibs/niparticle/niparticlesystem.h"
 
-

@@ -4,4 +4,3 @@ class __declspec(dllexport) hkaAnimationPreviewColorContainer;
 
 #include "havok/animation/animation/animation/util/hkaanimationpreviewcolor.h"
 
-

@@ -12,109 +12,6 @@
 #include <intrin.h>
 #include "BSScrapArray.h"
 
-// @f4 0x14070ecb0
-// <lambda_3763db3ea44bebb6b5a5ba80abe5d030>::<lambda_3763db3ea44bebb6b5a5ba80abe5d030>   bsmodeldb.h:365
-namespace f4m_14070ecc0 {
-uint64_t *lambda_3763db3e_ctor(uint64_t *destination, uint64_t first,
-                        uint64_t second) {
-  destination[0] = first;
-  destination[1] = second;
-  return destination;
-}
-}   // namespace f4m_14070ecc0
-
-// @f4 0x14070ecd0
-// <lambda_3763db3ea44bebb6b5a5ba80abe5d030>::operator()   bsmodeldb.h:365
-namespace f4m_14070ece0 {
-extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
-
-struct HolderStub
-{
-    void **current;
-    void **slot;
-
-    // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
-    // entry into the slot when the two picks agree.
-    bool lambda_3763db3e_op_call(void **item);
-};
-
-bool HolderStub::lambda_3763db3e_op_call(void **item)
-{
-    void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (*item == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-
-    if (incoming == existing)
-        *this->slot = item;
-
-    return *this->slot == 0;
-}
-}   // namespace f4m_14070ece0
-
-// @f4 0x14070ed10
-// <lambda_3917b636d00e7b1a4c4f23c1c804481b>::<lambda_3917b636d00e7b1a4c4f23c1c804481b>   bsqueuedresourcecollection.h:216
-namespace f4m_14070ed20 {
-// Copies the tracked counter into this cell and returns the cell.
-unsigned int* lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
-{
-    *self = *source;
-    return self;
-}
-}   // namespace f4m_14070ed20
-
-// @f4 0x14070ed20
-// <lambda_3917b636d00e7b1a4c4f23c1c804481b>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_14070ed30 {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
-extern OwnerStandIn* DAT_1458cd0a0;
-void BSResource_Streamer_RescheduleEntry(void* queue, uint64_t value, uint32_t key);
-
-// Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_3917b636_op_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry(&DAT_1458cd0a0->field_0200, *value, *key);
-    }
-    return false;
-}
-}   // namespace f4m_14070ed30
-
-// @f4 0x14070ed70
-// <lambda_4b8419320259b2f2cc53891aa22d910e>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_14070ed80 {
-// An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
-struct Entry14070ed80 {
-    char pad00[0xc];
-    volatile uint32_t flags;  // 0C
-};
-
-struct EntryManager14070ed80 {
-    char pad000[0x100];
-    char pending[1];  // 100
-};
-
-extern EntryManager14070ed80* DAT_1458cd0a0;
-// Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, Entry14070ed80* entry);
-
-// Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_4b841932_op_call(void* context, Entry14070ed80** item)
-{
-    EntryManager14070ed80* manager = DAT_1458cd0a0;
-    Entry14070ed80* entry = *item;
-    uint32_t state = entry->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000)
-    {
-        BSResource_EntryDBBase_ForceLoadEntry(manager->pending, entry);
-        entry->flags;
-    }
-    return true;
-}
-}   // namespace f4m_14070ed80
-
 // @f4 0x14070edc0
 // BGSProcedureUseWeapon::GetNumParamsExpected   bgsprocedureuseweapon.cpp:215
 namespace f4m_14070edd0 {
@@ -1779,30 +1676,6 @@ void BGSProcedureUseWeaponExecState_InitLoadGame(Object* apThis, unsigned __int6
 }
 }   // namespace f4m_1407121d0
 
-// @f4 0x140712220
-// <lambda_72c298def8ded941d20503b92ba8dc31>::operator()   aiprocess.h:1380
-namespace f4m_140712230 {
-void BSTArray_Add(void* target);
-
-int32_t lambda_72c298de_op_call(void** owner)
-{
-    BSTArray_Add(*owner);
-    return true;
-}
-}   // namespace f4m_140712230
-
-// @f4 0x140712250
-// <lambda_d1af22c5f02de0bb14a3c3c3ac3c9a87>::operator()   aiprocess.h:1395
-namespace f4m_140712260 {
-void BSTArray_Add_2(void* target);
-
-int32_t lambda_d1af22c5_op_call(void** owner)
-{
-    BSTArray_Add_2(*owner);
-    return true;
-}
-}   // namespace f4m_140712260
-
 // @f4 0x140712270
 // <lambda_44e31d9363935ce4eea659aa6944e4c3>::operator()   bgsbasealias.h:166
 namespace f4m_140712280 {
@@ -2228,89 +2101,6 @@ bool lambda_48558cb6(ManagedObject* const& object)
     return true;
 }
 }   // namespace f4m_1407129a0
-
-// @f4 0x140712a10
-// <lambda_e8f67e45be97c293885cc3bb00698956>::operator()   aiprocess.h:1441
-namespace f4m_140712a20 {
-// src: modding community (TESForm_140712a20, formType at 0x1A)
-struct TESForm_140712a20
-{
-    uint64_t vtable;
-    uint64_t unk08;
-    uint32_t unk10;
-    uint32_t unk14;
-    uint16_t unk18;
-    uint8_t formType;
-};
-
-void BSTArray_Add(void* array, TESForm_140712a20* const& form);
-
-struct FormTypeFilter_140712a20
-{
-    const uint8_t* formType;
-    void** array;
-};
-
-uint32_t lambda_e8f67e45_op_call(const FormTypeFilter_140712a20* filter, TESForm_140712a20* const& form)
-{
-    if (form->formType == *filter->formType)
-    {
-        BSTArray_Add(*filter->array, form);
-    }
-    return 1;
-}
-}   // namespace f4m_140712a20
-
-// @f4 0x140712a50
-// <lambda_6ced74c966475748a590af05660cb95b>::operator()   aiprocess.h:1453
-namespace f4m_140712a60 {
-void BSTArray_Add_2(void* apArg1);
-
-int lambda_6ced74c9_op_call(void* apArg1)
-{
-    apArg1 = *(void**)*(void**)(apArg1);
-    BSTArray_Add_2(apArg1);
-    return 1;
-}
-}   // namespace f4m_140712a60
-
-// @f4 0x140712bb0
-// <lambda_447064fae2e6a79bc2eb166552b29631>::operator()   aiprocess.h:1441
-namespace f4m_140712bc0 {
-struct Form_140712bc0
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint16_t unk18;
-    uint8_t formType;
-};
-
-struct Collector_140712bc0
-{
-    void* unk00;
-};
-
-void BSTArray_Add_2(void* collector, Form_140712bc0** form);
-
-struct Functor_140712bc0
-{
-    const uint8_t* formType;
-    Collector_140712bc0** collector;
-
-    uint32_t operator()(Form_140712bc0** form) const
-    {
-        if ((*form)->formType == *formType)
-            BSTArray_Add_2((*collector)->unk00, form);
-        return 1;
-    }
-};
-
-uint32_t lambda_447064fa_op_call(Functor_140712bc0* self, Form_140712bc0** form)
-{
-    return (*self)(form);
-}
-}   // namespace f4m_140712bc0
 
 // @f4 0x140712d60
 // Find<InteractionUtils::InteractionCombatData,<lambda_462fdddb444bead400786d1fb7711db2>,BSScrapArrayAllocator,BSFixedString>   bstarrayalg.h:197
@@ -2908,33 +2698,6 @@ void EquippedWeapon_dtor(uint64_t arg1)
     }
 }
 }   // namespace f4m_140713530
-
-// @f4 0x140713570
-// NiPointer<EquippedItemData>::operator=   nismartpointer.h:143
-namespace f4m_140713580 {
-class OwnedRef {
-public:
-    virtual ~OwnedRef();
-    virtual void OnLastReference();
-    volatile long referenceCount;
-};
-
-// src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_op_assign(OwnedRef** destination, OwnedRef* const* source) {
-    auto next = *source;
-    auto previous = *destination;
-    if (previous != next) {
-        if (next) {
-            _InterlockedIncrement(&next->referenceCount);
-        }
-        *destination = next;
-        if (previous && _InterlockedDecrement(&previous->referenceCount) == 0) {
-            previous->OnLastReference();
-        }
-    }
-    return destination;
-}
-}   // namespace f4m_140713580
 
 // @f4 0x1407135b0
 // EquippedItem::operator=
@@ -3777,32 +3540,6 @@ void init_HandleManagerLock()
 }
 }   // namespace f4m_142a61250
 
-// @f4 0x142a61250
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryD   bsresourcestreamer.h:162
-namespace f4m_142a61260 {
-void destroy_MaxKeyValue();
-void atexit_f(void (*cleanup)());
-
-// Registers the static object's teardown with the engine atexit helper.
-void init_MaxKeyValue()
-{
-    atexit_f(destroy_MaxKeyValue);
-}
-}   // namespace f4m_142a61260
-
-// @f4 0x142a61260
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
-namespace f4m_142a61270 {
-void destroy_MaxKeyValue_2();
-void atexit_f(void (*cleanup)());
-
-// Registers the static object's teardown with the engine atexit helper.
-void init_MaxKeyValue_2()
-{
-    atexit_f(destroy_MaxKeyValue_2);
-}
-}   // namespace f4m_142a61270
-
 // @f4 0x142a61270
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimDB::DBT   bsresourcestreamer.h:162
 namespace f4m_142a61280 {
@@ -4441,26 +4178,6 @@ void DestroyNiPtrArray_142bbc210() {
     }
 }
 }   // namespace f4m_142bbc210
-
-// @f4 0x142bbc260
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::
-namespace f4m_142bbc270 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue()
-{
-}
-}   // namespace f4m_142bbc270
-
-// @f4 0x142bbc270
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::
-namespace f4m_142bbc280 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_2()
-{
-}
-}   // namespace f4m_142bbc280
 
 // @f4 0x142bbc280
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimD

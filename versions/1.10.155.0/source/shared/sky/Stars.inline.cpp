@@ -6,4 +6,3 @@ class __declspec(dllexport) NiAVObject;
 #include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/nicolor.h"
 
-

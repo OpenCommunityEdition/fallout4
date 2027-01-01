@@ -8,7 +8,9 @@
 #include "bsmain/bstexturearray.h"
 #include "bssystem/bstsmartpointer.h"
 #include "gamebryo/corelibs/nicollision/nipick.h"
+#include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/niintegersextradata.h"
+#include "gamebryo/corelibs/nimain/nipoint2.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nitarray.h"
 #include "gamebryo/corelibs/nimain/nitcollection.h"
@@ -18,14 +20,22 @@
 #include "shared/facegen/bsfacegenutils.h"
 #include "shared/facegen/bsfacegenutils.local.h"
 #include "shared/tesforms/character/bgscharactermorph.h"
-#include "shared/tesforms/character/bgscharactertint.h"
 #include "shared/tesforms/character/bgsheadpart.h"
-#include "shared/tesforms/character/tesrace.h"
-#include "shared/tesforms/gameplay/bgsdefaultobject.h"
+#ifdef BETAVERSION
+#include "bscore/bsthashmap.h"
+#include "bscore/bstscattertable.h"
+#include "shared/tesforms/character/bgscharactertintdef.h"
+#endif
+
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
 
 template void AllocateSufficient<BGSHeadPart *, BSScrapArrayAllocator>(BSTArray<BGSHeadPart *, BSScrapArrayAllocator> &, unsigned int);
 template void BGSHeadPart::ForEachExtraHeadPart<BSFaceGenUtils::RemoveHeadPartOnActorFunctor>(BSFaceGenUtils::RemoveHeadPartOnActorFunctor const &);
-template TESRace * BGSDefaultObject::QFormT<TESRace>() const;
 template float * std::_Allocate<float>(unsigned __int64, float *);
 template float * std::_Fill_n<float *, unsigned __int64, float>(float *, unsigned __int64, float const &);
 template float * std::_Move<float *, float *>(float *, float *, float *);
@@ -73,8 +83,12 @@ template std::_Vector_const_iterator<std::_Vector_val<std::_Simple_types<float>>
 template std::_Vector_iterator<std::_Vector_val<std::_Simple_types<float>>> & std::_Vector_iterator<std::_Vector_val<std::_Simple_types<float>>>::operator+=(__int64);
 template NiIntegersExtraData * NiPointer<NiIntegersExtraData>::Acquire(NiIntegersExtraData *);
 template BSTextureArray::StaticTextureIndexed * NiPointer<BSTextureArray::StaticTextureIndexed>::Acquire(BSTextureArray::StaticTextureIndexed *);
-template BGSCharacterTint::Entry *const & BSTArray<BGSCharacterTint::Entry *, BSTArrayHeapAllocator>::GetAt(unsigned int) const;
+template struct Emit<NiAVObject * (NiPick::Record::*)(), &NiPick::Record::GetAVObject>;
 template NiPick::Record *const & NiTArray<NiPick::Record *, NiTScrapHeapInterface<NiPick::Record *>>::GetAt(unsigned int) const;
+template struct Emit<NiPick::Record * (NiPick::Results::*)(unsigned int) const, &NiPick::Results::GetAt>;
+template struct Emit<unsigned int (NiPick::Results::*)() const, &NiPick::Results::GetSize>;
+template struct Emit<const NiPoint2 & (NiPick::Record::*)() const, &NiPick::Record::GetTexture>;
+template struct Emit<unsigned short (NiPick::Record::*)() const, &NiPick::Record::GetTriangleIndex>;
 template unsigned int BSTArray<BGSHeadPart *, BSScrapArrayAllocator>::QAllocSize() const;
 template void NiPointer<NiIntegersExtraData>::Release(NiIntegersExtraData *);
 template bool BSTArray<BGSHeadPart *, BSScrapArrayAllocator>::SetAllocSize(unsigned int);
@@ -101,3 +115,20 @@ template unsigned __int64 std::allocator_traits<std::allocator<float>>::max_size
 template unsigned __int64 std::vector<float, std::allocator<float>>::max_size() const;
 template void std::vector<float, std::allocator<float>>::push_back(float &&);
 template unsigned __int64 std::vector<float, std::allocator<float>>::size() const;
+
+#ifdef BETAVERSION
+template void BGSHeadPart::ForEachExtraHeadPart<BSFaceGenUtils::AddHeadPartOnActorFunctor>(BSFaceGenUtils::AddHeadPartOnActorFunctor const &);
+template bool BSTScatterTableKernel<BSTScatterTableTraits<unsigned short, BGSCharacterTint::BlendOp, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned short>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned short, BGSCharacterTint::BlendOp, BSTScatterTableDefaultKVStorage>>, 8>>::GetAt<BGSCharacterTint::BlendOp>(BSTScatterTableEntry<unsigned short, BGSCharacterTint::BlendOp, BSTScatterTableDefaultKVStorage> const *, unsigned int, unsigned short const &, BGSCharacterTint::BlendOp &) const;
+template BSTScatterTableDefaultKVStorage<unsigned short, BGSCharacterTint::BlendOp>::BSTScatterTableDefaultKVStorage(unsigned short const &, BGSCharacterTint::BlendOp const &);
+template BSTScatterTableEntry<unsigned short, BGSCharacterTint::BlendOp, BSTScatterTableDefaultKVStorage> * BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned short, BGSCharacterTint::BlendOp, BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
+template void BSTScatterTableKernel<BSTScatterTableTraits<unsigned short, BGSCharacterTint::BlendOp, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned short>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned short, BGSCharacterTint::BlendOp, BSTScatterTableDefaultKVStorage>>, 8>>::ConstructEntry(BSTScatterTableEntry<unsigned short, BGSCharacterTint::BlendOp, BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<unsigned short, BGSCharacterTint::BlendOp, BSTScatterTableDefaultKVStorage> *, unsigned short const &, BGSCharacterTint::BlendOp const &);
+template BSTScatterTableEntry<unsigned short, BGSCharacterTint::BlendOp, BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<unsigned short, BGSCharacterTint::BlendOp, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned short>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned short, BGSCharacterTint::BlendOp, BSTScatterTableDefaultKVStorage>>, 8>>::GetNewEntry(BSTScatterTableEntry<unsigned short, BGSCharacterTint::BlendOp, BSTScatterTableDefaultKVStorage> *);
+template BSTScatterTableEntry<unsigned short, BGSCharacterTint::BlendOp, BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<unsigned short, BGSCharacterTint::BlendOp, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned short>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned short, BGSCharacterTint::BlendOp, BSTScatterTableDefaultKVStorage>>, 8>>::HashToEntry(BSTScatterTableEntry<unsigned short, BGSCharacterTint::BlendOp, BSTScatterTableDefaultKVStorage> *, unsigned int);
+template BSTScatterTableEntry<unsigned short, BGSCharacterTint::BlendOp, BSTScatterTableDefaultKVStorage> const * BSTScatterTableKernel<BSTScatterTableTraits<unsigned short, BGSCharacterTint::BlendOp, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned short>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned short, BGSCharacterTint::BlendOp, BSTScatterTableDefaultKVStorage>>, 8>>::HashToEntry(BSTScatterTableEntry<unsigned short, BGSCharacterTint::BlendOp, BSTScatterTableDefaultKVStorage> const *, unsigned int) const;
+template unsigned int BSTScatterTableKernel<BSTScatterTableTraits<unsigned short, BGSCharacterTint::BlendOp, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned short>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned short, BGSCharacterTint::BlendOp, BSTScatterTableDefaultKVStorage>>, 8>>::HashToIndex(unsigned int) const;
+template void BSTScatterTableKernel<BSTScatterTableTraits<unsigned short, BGSCharacterTint::BlendOp, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned short>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned short, BGSCharacterTint::BlendOp, BSTScatterTableDefaultKVStorage>>, 8>>::InitializeTable(BSTScatterTableEntry<unsigned short, BGSCharacterTint::BlendOp, BSTScatterTableDefaultKVStorage> *);
+template bool BSTHashMapBase<BSTHashMapTraits<unsigned short, BGSCharacterTint::BlendOp, BSTDefaultScatterTable<unsigned short, BGSCharacterTint::BlendOp>>>::SetAt(unsigned short const &, BGSCharacterTint::BlendOp const &);
+template void BSTScatterTableKernel<BSTScatterTableTraits<unsigned short, BGSCharacterTint::BlendOp, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned short>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned short, BGSCharacterTint::BlendOp, BSTScatterTableDefaultKVStorage>>, 8>>::SetTableCounters(unsigned int);
+template void BSTScatterTableDefaultKVStorage<unsigned short, BGSCharacterTint::BlendOp>::SetValue(BGSCharacterTint::BlendOp const &);
+template void BSTScatterTableEntry<unsigned short, BGSCharacterTint::BlendOp, BSTScatterTableDefaultKVStorage>::SetValue(BGSCharacterTint::BlendOp const &);
+#endif

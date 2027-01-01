@@ -4,4 +4,3 @@ class __declspec(dllexport) PackageSchedule;
 
 #include "shared/ai/packageschedule.h"
 
-

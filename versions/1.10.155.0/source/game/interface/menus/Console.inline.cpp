@@ -16,6 +16,10 @@ class __declspec(dllexport) ConsoleLog;
 #include "game/interface/menus/console.local.h"
 #include "game/interface/menus/consolelog.h"
 #include "gamebryo/corelibs/nicollision/nipick.h"
+#ifdef BETAVERSION
+#include "bsmenu/bsguioverlay.h"
+#include "bssystem/bstsmartpointer.h"
+#endif
 
 template BSTArray<ConsoleCommand, BSTArrayHeapAllocator>::BSTArray<ConsoleCommand, BSTArrayHeapAllocator>();
 template BSTArrayConstIterator<ConsoleCommand>::BSTArrayConstIterator(ConsoleCommand const *);
@@ -36,3 +40,9 @@ template BSTArrayIterator<ConsoleCommand> BSTArray<ConsoleCommand, BSTArrayHeapA
 template BSTArrayIterator<BSStringT<char, -1, DynamicMemoryManagementPol>> BSTArray<BSStringT<char, -1, DynamicMemoryManagementPol>, BSScrapArrayAllocator>::begin();
 template BSTArrayIterator<ConsoleCommand> BSTArray<ConsoleCommand, BSTArrayHeapAllocator>::end();
 template BSTArrayIterator<BSStringT<char, -1, DynamicMemoryManagementPol>> BSTArray<BSStringT<char, -1, DynamicMemoryManagementPol>, BSScrapArrayAllocator>::end();
+
+#ifdef BETAVERSION
+template BSTSmartPointer<BSGUIOverlay, BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<BSGUIOverlay, BSTSmartPointerIntrusiveRefCount>::operator=(BSGUIOverlay *);
+template BSGUIOverlay & BSTSmartPointer<BSGUIOverlay, BSTSmartPointerIntrusiveRefCount>::operator*() const;
+template BSGUIOverlay * BSTSmartPointerIntrusiveRefCount<BSGUIOverlay>::Acquire(BSGUIOverlay *);
+#endif

@@ -698,33 +698,3 @@ extern "C" TESRegionObject_140295870* TESRegionObject_scalar_deleting_destructor
     return self;
 }
 }   // namespace f4m_140295870
-
-// @f4 0x140295a00
-// TESRegionObject::SetColorFalloff   tesregionobject.h:239
-namespace f4m_140295a10 {
-struct S {
-    char pad00[0x38];
-    uint32_t f38;
-};
-
-void TESRegionObject_SetColorFalloff(S* self, uint32_t v)
-{
-    uint32_t cur = self->f38;
-    self->f38 = ((v << 24) | 0xffffff) & (cur | 0xff000000);
-}
-}   // namespace f4m_140295a10
-
-// @f4 0x140295a40
-// TESRegionObject::SetVertColor   tesregionobject.h:246
-namespace f4m_140295a50 {
-struct S {
-    char pad00[0x38];
-    uint32_t f38;
-};
-
-void TESRegionObject_SetVertColor(S* self, uint32_t v)
-{
-    uint32_t cur = self->f38;
-    self->f38 = (v | 0xff000000) & (cur | 0xffffff);
-}
-}   // namespace f4m_140295a50

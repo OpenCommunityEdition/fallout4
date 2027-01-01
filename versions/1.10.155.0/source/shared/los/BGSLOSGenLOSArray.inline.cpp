@@ -1,0 +1,15 @@
+// The inline functions and templates of headers that the original's compiler wrote out for BGSLOSGenLOSArray.cpp, because its code used them.
+// Once the code there uses them itself, their lines can go.
+#ifdef BETAVERSION
+#include "bscore/bstpoint2.h"
+#include "bscore/bstpoint3.h"
+#include "bscore/bstpointbase.h"
+#endif
+
+#ifdef BETAVERSION
+template BSTPoint3<int, BSTPointDefaultOps<int>> BSTPoint3<int, BSTPointDefaultOps<int>>::operator>>(unsigned int) const;
+template bool BSTPoint2<int, BSTPointDefaultOps<int>>::operator!=(BSTPoint2<int, BSTPointDefaultOps<int>> const &) const;
+template float BSTPoint3<int, BSTPointDefaultOps<int>>::Length() const;
+template int BSTPoint3<int, BSTPointDefaultOps<int>>::SqrLength() const;
+template float BSTPointDefaultOps<int>::SquareRoot(int);
+#endif

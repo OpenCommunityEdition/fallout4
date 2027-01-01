@@ -3,3 +3,7 @@
 #include "havok/source/common/base/types/hkbasetypes.h"
 
 template void hkPadSpu<int>::operator|=(int);
+
+#ifdef BETAVERSION
+template int hkPadSpu<int>::val() const;
+#endif

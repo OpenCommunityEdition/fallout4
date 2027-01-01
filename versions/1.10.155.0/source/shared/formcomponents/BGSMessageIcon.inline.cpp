@@ -4,4 +4,3 @@ class __declspec(dllexport) BGSMessageIcon;
 
 #include "shared/formcomponents/bgsmessageicon.h"
 
-

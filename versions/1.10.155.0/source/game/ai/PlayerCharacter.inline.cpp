@@ -22,7 +22,6 @@
 #include "game/ai/bgsactorevents.h"
 #include "game/ai/bgsplayerevents.h"
 #include "game/ai/custompackages/alarmpackage.h"
-#include "game/ai/playercharacter.local.h"
 #include "game/interface/hud/hudevents.h"
 #include "game/interface/hud/hudnotificationevents.h"
 #include "game/interface/hud/xpchangedata.h"
@@ -41,7 +40,6 @@
 #include "shared/events/bgsstoryeventmanager.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/magic/magicitem.h"
-#include "shared/misc/bgsinventorylist.h"
 #include "shared/tesforms/character/bgsinstancedquestobjective.h"
 #include "shared/tesforms/character/tesfaction.h"
 #include "shared/tesforms/character/tesquesttarget.h"
@@ -55,6 +53,9 @@
 #include "shared/tesforms/objects/tesobjectweap.h"
 #include "shared/tesforms/world/imagespacemodifierinstance.h"
 #include "shared/tesforms/world/tesimagespacemodifier.h"
+#ifdef BETAVERSION
+#include "shared/tesforms/character/tesqueststage.h"
+#endif
 
 template bool operator==<NiPointer<NiLight>, bool>(BSTTuple<NiPointer<NiLight>, bool> const &, BSTTuple<NiPointer<NiLight>, bool> const &);
 template bool BGSObjectInstance::operator==<TESAmmo>(TESAmmo *) const;
@@ -83,7 +84,6 @@ template unsigned int Find<MagicItem *, BSTSmallArrayHeapAllocator<32>, MagicIte
 template unsigned int Find<BSTTuple<NiPointer<NiLight>, bool>, ArrayEqualFunctor<BSTTuple<NiPointer<NiLight>, bool>, BSTTuple<NiPointer<NiLight>, bool>>, BSTArrayHeapAllocator, BSTTuple<NiPointer<NiLight>, bool>>(BSTArray<BSTTuple<NiPointer<NiLight>, bool>, BSTArrayHeapAllocator> const &, BSTTuple<NiPointer<NiLight>, bool> const &, unsigned int, ArrayEqualFunctor<BSTTuple<NiPointer<NiLight>, bool>, BSTTuple<NiPointer<NiLight>, bool>> const &);
 template unsigned int Find<BSTTuple<NiPointer<NiLight>, bool>, BSTArrayHeapAllocator, BSTTuple<NiPointer<NiLight>, bool>>(BSTArray<BSTTuple<NiPointer<NiLight>, bool>, BSTArrayHeapAllocator> const &, BSTTuple<NiPointer<NiLight>, bool> const &);
 template unsigned int Find<BSTSmartPointer<TESCameraState, BSTSmartPointerIntrusiveRefCount>, ArrayEqualFunctor<BSTSmartPointer<TESCameraState, BSTSmartPointerIntrusiveRefCount>, TESCameraState const *>, BSTSmallArrayHeapAllocator<104>, TESCameraState const *>(BSTArray<BSTSmartPointer<TESCameraState, BSTSmartPointerIntrusiveRefCount>, BSTSmallArrayHeapAllocator<104>> const &, TESCameraState const *const &, unsigned int, ArrayEqualFunctor<BSTSmartPointer<TESCameraState, BSTSmartPointerIntrusiveRefCount>, TESCameraState const *> const &);
-template void BGSInventoryList::ForEach<StatInventoryVisitor>(StatInventoryVisitor &) const;
 template TESGlobal * GetFormAsTypeChecked<TESGlobal>(TESForm *);
 template bool IsInArray<BSTSmartPointer<TESCameraState, BSTSmartPointerIntrusiveRefCount>, ArrayEqualFunctor<BSTSmartPointer<TESCameraState, BSTSmartPointerIntrusiveRefCount>, TESCameraState const *>, BSTSmallArrayHeapAllocator<104>, TESCameraState const *>(BSTArray<BSTSmartPointer<TESCameraState, BSTSmartPointerIntrusiveRefCount>, BSTSmallArrayHeapAllocator<104>> const &, TESCameraState const *const &, ArrayEqualFunctor<BSTSmartPointer<TESCameraState, BSTSmartPointerIntrusiveRefCount>, TESCameraState const *> const &);
 template bool IsInArray<BSTSmartPointer<TESCameraState, BSTSmartPointerIntrusiveRefCount>, BSTSmallArrayHeapAllocator<104>, TESCameraState const *>(BSTArray<BSTSmartPointer<TESCameraState, BSTSmartPointerIntrusiveRefCount>, BSTSmallArrayHeapAllocator<104>> const &, TESCameraState const *const &);
@@ -315,3 +315,9 @@ template BSTArrayIterator<BSTEventSink<HUDExperienceUpdateEvent> *> BSTArray<BST
 template BSTArrayIterator<MagicItem *> BSTArray<MagicItem *, BSTSmallArrayHeapAllocator<32>>::end();
 template BSTArrayIterator<BSTTuple<NiPointer<NiLight>, bool>> BSTArray<BSTTuple<NiPointer<NiLight>, bool>, BSTArrayHeapAllocator>::end();
 template BSTArrayConstIterator<BGSInstancedQuestObjective> BSTArray<BGSInstancedQuestObjective, BSTArrayHeapAllocator>::end() const;
+
+#ifdef BETAVERSION
+template bool BSSimpleList<TESQuestStageItem *>::IsEmpty() const;
+template BSTArrayIterator<BGSInstancedQuestObjective> BSTArray<BGSInstancedQuestObjective, BSTArrayHeapAllocator>::RemoveAt(BSTArrayIterator<BGSInstancedQuestObjective>);
+template BSTArrayIterator<BGSInstancedQuestObjective> BSTArray<BGSInstancedQuestObjective, BSTArrayHeapAllocator>::RemoveFast(BSTArrayIterator<BGSInstancedQuestObjective>);
+#endif

@@ -3566,24 +3566,6 @@ void* BGSProcedureTyped_QTypeS_2()
 }
 }   // namespace f4m_140701ff0
 
-// @f4 0x140702010
-// PathingRequestFlyLand::SetLandingRef   pathingrequestflyland.h:108
-namespace f4m_140702020 {
-struct Object_140702020
-{
-    void PathingRequestFlyLand_SetLandingRef(const uint32_t& value);
-
-    uint8_t unk00[0x160];
-    uint32_t value; // 0x160
-};
-
-// Sets the value.
-void Object_140702020::PathingRequestFlyLand_SetLandingRef(const uint32_t& value)
-{
-    this->value = value;
-}
-}   // namespace f4m_140702020
-
 // @f4 0x142a5f990
 // `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615
 namespace f4m_142a5f9a0 {

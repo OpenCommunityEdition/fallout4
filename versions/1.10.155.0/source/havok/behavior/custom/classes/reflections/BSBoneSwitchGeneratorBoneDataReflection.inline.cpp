@@ -4,4 +4,3 @@ class __declspec(dllexport) BSBoneSwitchGeneratorBoneData;
 
 #include "havok/source/behavior/custom/generator/bsboneswitch/bsboneswitchgeneratorbonedata.h"
 
-

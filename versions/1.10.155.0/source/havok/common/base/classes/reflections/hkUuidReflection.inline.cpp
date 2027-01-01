@@ -4,4 +4,3 @@ class __declspec(dllexport) hkUuid;
 
 #include "havok/common/base/types/uuid/hkuuid.h"
 
-

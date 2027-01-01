@@ -5,4 +5,3 @@ class __declspec(dllexport) BGSProcessParams;
 
 #include "shared/ai/bgsprocesscontext.h"
 
-

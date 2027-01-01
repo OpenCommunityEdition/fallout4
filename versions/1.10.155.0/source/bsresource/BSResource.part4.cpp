@@ -5102,60 +5102,6 @@ void Registry::BSResource_GlobalPaths_RemovePath(RegistryEntry* entry)
 }
 }   // namespace f4m_141b83530
 
-// @f4 0x141b835a0
-// BSTScatterTableKernel<BSTScatterTableTraits<unsigned int,BSResource::IEntryDB *,BSTScatterTableDefaultKVStorage,BSResource::Hash::HPol<unsigned int>,BSTStaticHashMapBase<unsigned int,BSResource::IEntr   bstscattertable.h:370
-namespace f4m_141b835b0 {
-struct HashEntry
-{
-    uint32_t key;
-    uintptr_t value;
-    HashEntry* next;
-};
-
-struct HashTable
-{
-    uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    HashEntry* chainEnd;
-};
-
-extern HashEntry* BSTScatterTableKernel_GetNewEntry(HashTable* table);
-
-// Inserts an entry into a chained scatter table using the supplied hash.
-bool BSTScatterTableKernel_SetAt_2(HashTable* table, HashEntry* entries, uint32_t hash, const HashEntry* entry)
-{
-    bool inserted = false;
-    if (entries) {
-        HashEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
-        if (!bucket->next) {
-            memcpy_s(bucket, sizeof(*bucket), entry, sizeof(*entry));
-            bucket->next = table->chainEnd;
-            --table->freeCount;
-            inserted = true;
-        } else {
-            HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry(table);
-            HashEntry* home = &entries[size_t(bucket->key) & (table->capacity - 1)];
-            if (bucket == home) {
-                memcpy_s(freeEntry, sizeof(*freeEntry), entry, sizeof(*entry));
-                freeEntry->next = bucket->next;
-                bucket->next = freeEntry;
-            } else {
-                while (home->next != bucket)
-                    home = home->next;
-                memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
-                home->next = freeEntry;
-                memcpy_s(bucket, sizeof(*bucket), entry, sizeof(*entry));
-                bucket->next = table->chainEnd;
-            }
-            inserted = true;
-        }
-    }
-    return inserted;
-}
-}   // namespace f4m_141b835b0
-
 // @f4 0x141b83760
 // BSResource::`anonymous namespace'::ExtensionToDB::Unregister   bsresource.cpp:1054
 namespace f4m_141b83770 {

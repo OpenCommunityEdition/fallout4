@@ -11,3 +11,7 @@ template BSTArrayConstIterator<BSPathingAvoidNode> & BSTArrayConstIterator<BSPat
 template unsigned int BSTArray<BSPathingAvoidNode, BSTArrayHeapAllocator>::QAllocSize() const;
 template BSTArrayConstIterator<BSPathingAvoidNode> BSTArray<BSPathingAvoidNode, BSTArrayHeapAllocator>::begin() const;
 template BSTArrayConstIterator<BSPathingAvoidNode> BSTArray<BSPathingAvoidNode, BSTArrayHeapAllocator>::end() const;
+
+#ifdef BETAVERSION
+template bool BSTArray<BSPathingAvoidNode, BSTArrayHeapAllocator>::CopyTo<BSPathingAvoidNode, BSTArrayHeapAllocator>(BSTArray<BSPathingAvoidNode, BSTArrayHeapAllocator> &) const;
+#endif

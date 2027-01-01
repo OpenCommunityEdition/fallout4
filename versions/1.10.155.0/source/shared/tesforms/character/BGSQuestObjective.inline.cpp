@@ -81,3 +81,7 @@ template BSTObjectArena<BGSQuestObjective *, BSTObjectArenaScrapAlloc, 32>::Iter
 template BSTArrayIterator<BSTEventSink<ObjectiveState::Event> *> BSTArray<BSTEventSink<ObjectiveState::Event> *, BSTArrayHeapAllocator>::end();
 template BSTArrayConstIterator<TESQuestTarget *> BSTArray<TESQuestTarget *, BSScrapArrayAllocator>::end() const;
 template BSTObjectArena<BGSQuestObjective *, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<BGSQuestObjective *, BSTObjectArenaScrapAlloc, 32>::end() const;
+
+#ifdef BETAVERSION
+template void BSTObjectArena<BGSQuestObjective *, BSTObjectArenaScrapAlloc, 32>::ClearFront(bool);
+#endif

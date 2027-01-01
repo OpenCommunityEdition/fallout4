@@ -4,4 +4,3 @@ class __declspec(dllexport) BGSBlockBashData;
 
 #include "shared/formcomponents/bgsblockbashdata.h"
 
-

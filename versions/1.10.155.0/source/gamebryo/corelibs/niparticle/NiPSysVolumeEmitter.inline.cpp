@@ -4,4 +4,3 @@ class __declspec(dllexport) NiPSysVolumeEmitter;
 
 #include "gamebryo/corelibs/niparticle/nipsysvolumeemitter.h"
 
-

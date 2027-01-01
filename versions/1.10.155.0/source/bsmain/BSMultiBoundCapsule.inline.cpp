@@ -4,4 +4,3 @@ class __declspec(dllexport) BSMultiBoundCapsule;
 
 #include "bsmain/bsmultiboundcapsule.h"
 
-

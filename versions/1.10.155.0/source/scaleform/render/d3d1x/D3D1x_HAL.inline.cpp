@@ -15,6 +15,9 @@ namespace Scaleform { namespace Render { class __declspec(dllexport) RenderQueue
 namespace Scaleform { namespace Render { class __declspec(dllexport) RenderTarget; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) DepthStencilBuffer; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) Texture; } }
+#ifdef BETAVERSION
+namespace Scaleform { namespace Render { class __declspec(dllexport) RenderEvent; } }
+#endif
 
 #include <d3d11.h>
 #include "scaleform/kernel/sf_allocator.h"
@@ -48,6 +51,9 @@ namespace Scaleform { namespace Render { class __declspec(dllexport) Texture; } 
 #include "scaleform/render/render_sync.h"
 #include "scaleform/render/render_types2d.h"
 #include "scaleform/render/render_vertex.h"
+#ifdef BETAVERSION
+#include "scaleform/render/render_events.h"
+#endif
 
 template Scaleform::Render::D3D1x::Uniform::UniformType const Scaleform::Alg::Max<Scaleform::Render::D3D1x::Uniform::UniformType>(Scaleform::Render::D3D1x::Uniform::UniformType, Scaleform::Render::D3D1x::Uniform::UniformType);
 template void Scaleform::Alg::Swap<Scaleform::Ptr<Scaleform::Render::RenderTarget>>(Scaleform::Ptr<Scaleform::Render::RenderTarget> &, Scaleform::Ptr<Scaleform::Render::RenderTarget> &);
@@ -284,3 +290,7 @@ template void Scaleform::Render::PagedItemBuffer<Scaleform::Render::VertexElemen
 template void Scaleform::Render::ShaderHAL<Scaleform::Render::D3D1x::ShaderManager, Scaleform::Render::D3D1x::ShaderInterface>::setBatchUnitSquareVertexStreamPerDraw();
 template void Scaleform::Render::ShaderHAL<Scaleform::Render::D3D1x::ShaderManager, Scaleform::Render::D3D1x::ShaderInterface>::setInstancedStreamSource(unsigned __int64, unsigned __int64);
 template void Scaleform::Render::ShaderHAL<Scaleform::Render::D3D1x::ShaderManager, Scaleform::Render::D3D1x::ShaderInterface>::setLinearStreamSource(Scaleform::Render::PrimitiveBatch::BatchType);
+
+#ifdef BETAVERSION
+template int mbstowcs_s<256>(unsigned __int64 *, wchar_t (&)[256], char const *, unsigned __int64);
+#endif

@@ -8,4 +8,3 @@ class __declspec(dllexport) NiAVObject;
 #include "gamebryo/corelibs/nimain/nicullingprocess.h"
 #include "gamebryo/corelibs/nimain/nifrustumplanes.h"
 
-

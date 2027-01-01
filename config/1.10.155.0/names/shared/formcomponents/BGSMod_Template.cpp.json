@@ -232,5 +232,29 @@
 "TESFullName_LoadFullNameChunk": "?LoadFullNameChunk@TESFullName@@SAXPEAV1@PEAVTESFile@@@Z",
 "Template_Items_Add": "?Add@Items@Template@BGSMod@@QEAAPEAVItem@23@AEAUData@423@@Z",
 "Template_Items_InitializeDataComponent": "?InitializeDataComponent@Items@Template@BGSMod@@UEAAXXZ"
+},
+"6": {
+"?AddUninitialized@BSTArrayBase@@QEAAIAEAUIAllocatorFunctor@1@II@Z": "?AddUninitialized@BSTArrayBase@@QEAAIAEBUIAllocatorFunctor@1@II@Z",
+"?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
+"?Deallocate@MemoryManager@@QEAAXPEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
+"?TESFile_GetFormVersion@Object140052970@f4m_140052970@@QEAAGXZ": "?GetFormVersion@TESFile@@QEAAGXZ",
+"BGSLocalizedString_QLength": "?QLength@BGSLocalizedString@@QEBAIXZ",
+"BGSMod_Container_GetData": "?GetData@Container@BGSMod@@QEBAAEAUData@12@AEAU312@@Z",
+"BSFixedStringCS_dtor": "??1BSFixedStringCS@@QEAA@XZ",
+"BSStreamer_ScrapAllocator_Allocate": "?Allocate@ScrapAllocator@BSStreamer@@IEAAXXZ",
+"BSStreamer_ScrapAllocator_Free": "?Free@ScrapAllocator@BSStreamer@@IEAAXXZ",
+"DAT_142c4bf38": "??_7BaseFormComponent@@6B@",
+"DAT_1438cc980": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
+"DAT_1438cce00": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
+"Item_Data_Load": "?Load@Data@Item@Template@BGSMod@@QEAAXAEAVScrapStreamer@BSStreamer@@@Z",
+"MemoryManager_Deallocate": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
+"MemoryManager_UpdateInitState": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
+"TESFile_GetChunkData": "?GetChunkData@TESFile@@QEAA_NPEAXI@Z",
+"TESFile_GetTESChunk": "?GetTESChunk@TESFile@@QEAA?AW4CHUNK_ID@@XZ",
+"TESFile_NextChunk": "?NextChunk@TESFile@@QEAA_NXZ",
+"TESFullName_CopyComponent": "?CopyComponent@TESFullName@@UEAAXPEAVBaseFormComponent@@@Z",
+"TESFullName_LoadFullNameChunk": "?LoadFullNameChunk@TESFullName@@SAXPEAV1@PEAVTESFile@@@Z",
+"Template_Items_Add": "?Add@Items@Template@BGSMod@@QEAAPEAVItem@23@AEAUData@423@@Z",
+"Template_Items_InitializeDataComponent": "?InitializeDataComponent@Items@Template@BGSMod@@UEAAXXZ"
 }
 }

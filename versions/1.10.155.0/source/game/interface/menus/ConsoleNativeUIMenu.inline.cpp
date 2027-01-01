@@ -4,4 +4,3 @@ class __declspec(dllexport) ConsoleNativeUIMenu;
 
 #include "game/interface/menus/consolenativeuimenu.h"
 
-

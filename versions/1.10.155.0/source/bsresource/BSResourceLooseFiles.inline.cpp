@@ -3,9 +3,10 @@
 namespace BSResource { class __declspec(dllexport) StreamBase; }
 namespace BSResource { class __declspec(dllexport) Stream; }
 namespace BSResource { class __declspec(dllexport) LooseFileLocation; }
+class __declspec(dllexport) BSSystemFile;
 
 #include "bsresource/bsresourceloosefiles.h"
 #include "bsresource/bsresourcestream.h"
 #include "bsresource/bsresourcestreambase.h"
-
+#include "bssystem/bssystemfile.h"
 

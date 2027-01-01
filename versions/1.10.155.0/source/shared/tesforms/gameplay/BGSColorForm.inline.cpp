@@ -14,3 +14,7 @@ template char const * ConcreteFormFactory<BGSColorForm, 137>::GetFormName() cons
 template OBJECT_CATEGORY_TYPE ConcreteObjectFormFactory<BGSColorForm, 137, 101, 4>::GetObjectCategory() const;
 template char const * ConcreteObjectFormFactory<BGSColorForm, 137, 101, 4>::GetObjectName() const;
 template OBJECT_TYPE ConcreteObjectFormFactory<BGSColorForm, 137, 101, 4>::GetObjectType() const;
+
+#ifdef BETAVERSION
+template TESForm * ConcreteFormFactory<BGSColorForm, 137>::Create();
+#endif

@@ -2,6 +2,9 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) BSGFxObject;
 class __declspec(dllexport) ButtonHintBar;
+#ifdef BETAVERSION
+namespace Scaleform { namespace GFx { class __declspec(dllexport) Value; } }
+#endif
 
 #include <memory>
 #include "bscore/bstarray.h"

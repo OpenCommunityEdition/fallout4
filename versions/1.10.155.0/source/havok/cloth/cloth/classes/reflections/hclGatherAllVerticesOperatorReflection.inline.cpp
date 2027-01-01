@@ -4,4 +4,3 @@ class __declspec(dllexport) hclGatherAllVerticesOperator;
 
 #include "havok/cloth/cloth/operator/vertexgather/hclgatherallverticesoperator.h"
 
-

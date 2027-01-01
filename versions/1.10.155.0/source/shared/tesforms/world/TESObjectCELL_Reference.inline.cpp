@@ -1,7 +1,6 @@
 // The inline functions and templates of headers that the original's compiler wrote out for TESObjectCELL_Reference.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) BSFadeNode;
-class __declspec(dllexport) TESObjectCELL;
 class __declspec(dllexport) NiAVObject;
 class __declspec(dllexport) BSFaceGenNiNode;
 class __declspec(dllexport) BSNonReentrantSpinLock;
@@ -24,8 +23,10 @@ class __declspec(dllexport) BSNonReentrantSpinLock;
 #include "gamebryo/corelibs/nimain/nitpointerallocator.h"
 #include "gamebryo/corelibs/nimain/nitpointerlistbase.h"
 #include "shared/facegen/bsfacegenninode.h"
-#include "shared/tesforms/world/tesobjectcell.h"
 #include "shared/tesforms/world/tesobjectcell_priv.h"
+#ifdef BETAVERSION
+#include "bscore/bstarrayalg.h"
+#endif
 
 template unsigned int BSCRC32::CRC<BSMultiBoundNode *>(BSMultiBoundNode *const &, unsigned int);
 template unsigned int BSCRC32::CRC<BSMultiBoundNode *>(BSMultiBoundNode *const &, unsigned int, BSIntToType<8>);
@@ -47,3 +48,10 @@ template unsigned int NiTArray<NiPointer<NiAVObject>, NiTNewInterface<NiPointer<
 template unsigned int BSTScatterTableDefaultHashPolicy<BSMultiBoundNode *>::Hash(BSMultiBoundNode *const &) const;
 template NiTListItem<BSPortal *> * NiTPointerListBase<NiTPointerAllocator<unsigned __int64>, BSPortal *>::NewItem();
 template NiTListItem<NiPointer<BSMultiBound>> * NiTPointerListBase<NiTPointerAllocator<unsigned __int64>, NiPointer<BSMultiBound>>::NewItem();
+
+#ifdef BETAVERSION
+template unsigned int AddUnique<LOADED_CELL_DATA::AnimatedRefObject, BSTArrayHeapAllocator>(BSTArray<LOADED_CELL_DATA::AnimatedRefObject, BSTArrayHeapAllocator> &, LOADED_CELL_DATA::AnimatedRefObject const &);
+template bool RemoveFirstEqual<LOADED_CELL_DATA::AnimatedRefObject, ArrayEqualFunctor<LOADED_CELL_DATA::AnimatedRefObject, LOADED_CELL_DATA::AnimatedRefObject>, BSTArrayHeapAllocator, LOADED_CELL_DATA::AnimatedRefObject>(BSTArray<LOADED_CELL_DATA::AnimatedRefObject, BSTArrayHeapAllocator> &, LOADED_CELL_DATA::AnimatedRefObject const &, ArrayEqualFunctor<LOADED_CELL_DATA::AnimatedRefObject, LOADED_CELL_DATA::AnimatedRefObject> const &);
+template bool NiPointer<BSMultiBound>::operator==(NiPointer<BSMultiBound> const &) const;
+template void * NiTPointerListBase<NiTPointerAllocator<unsigned __int64>, NiPointer<BSMultiBound>>::FindPos(NiPointer<BSMultiBound> const &, void *) const;
+#endif

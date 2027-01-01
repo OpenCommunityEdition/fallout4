@@ -114,3 +114,8 @@ template BSTArrayIterator<BSTTuple<BSFixedString, BSFixedString>> BSTArray<BSTTu
 template BSTArrayConstIterator<BSTSmartPointer<BSAnimationGraphChannel, BSTSmartPointerIntrusiveRefCount>> BSTArray<BSTSmartPointer<BSAnimationGraphChannel, BSTSmartPointerIntrusiveRefCount>, BSScrapArrayAllocator>::end() const;
 template BSTArrayIterator<BSTSmartPointer<BSAnimationGraphChannel, BSTSmartPointerIntrusiveRefCount>> BSTArray<BSTSmartPointer<BSAnimationGraphChannel, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::end();
 template BSTArrayConstIterator<BSTSmartPointer<BSAnimationGraphChannel, BSTSmartPointerIntrusiveRefCount>> BSTArray<BSTSmartPointer<BSAnimationGraphChannel, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::end() const;
+
+#ifdef BETAVERSION
+template bool BSTSmartPointer<BSAnimationGraphChannel, BSTSmartPointerIntrusiveRefCount>::operator==(BSAnimationGraphChannel const *) const;
+template bool BSTSmartPointer<BSAnimationGraphChannel, BSTSmartPointerIntrusiveRefCount>::operator!=(BSAnimationGraphChannel const *) const;
+#endif

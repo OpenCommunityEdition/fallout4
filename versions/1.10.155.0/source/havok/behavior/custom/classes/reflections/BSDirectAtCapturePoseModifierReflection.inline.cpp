@@ -4,4 +4,3 @@ class __declspec(dllexport) BSDirectAtCapturePoseModifier;
 
 #include "havok/behavior/custom/modifier/bsdirectatcapturepose/bsdirectatcaptureposemodifier.h"
 
-

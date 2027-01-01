@@ -4,4 +4,3 @@ class __declspec(dllexport) hkbCameraShakeEventPayload;
 
 #include "havok/behavior/utilities/payload/camerashake/hkbcamerashakeeventpayload.h"
 
-

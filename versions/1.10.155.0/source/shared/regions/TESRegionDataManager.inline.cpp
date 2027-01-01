@@ -4,4 +4,3 @@ class __declspec(dllexport) TESRegionDataManager;
 
 #include "shared/regions/tesregiondatamanager.h"
 
-

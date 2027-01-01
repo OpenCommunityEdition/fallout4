@@ -22,3 +22,7 @@ template void std::unique_ptr<BSUIScaleformData, std::default_delete<BSUIScalefo
 template std::default_delete<BSUIScaleformData> & std::_Unique_ptr_base<BSUIScaleformData, std::default_delete<BSUIScaleformData>, 1>::get_deleter();
 template BSUIScaleformData * std::pointer_traits<BSUIScaleformData *>::pointer_to(BSUIScaleformData &);
 template BSUIScaleformData * std::unique_ptr<BSUIScaleformData, std::default_delete<BSUIScaleformData>>::release();
+
+#ifdef BETAVERSION
+template BSUIScaleformData * std::unique_ptr<BSUIScaleformData, std::default_delete<BSUIScaleformData>>::get() const;
+#endif

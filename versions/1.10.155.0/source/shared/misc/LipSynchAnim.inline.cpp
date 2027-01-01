@@ -1,8 +1,11 @@
 // The inline functions and templates of headers that the original's compiler wrote out for LipSynchAnim.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 namespace BSResource { struct __declspec(dllexport) EntryDBBaseUtil; }
-struct __declspec(dllexport) BSIntrusiveRefCounted;
 class __declspec(dllexport) LipSynchAnim;
+struct __declspec(dllexport) BSIntrusiveRefCounted;
+#ifdef BETAVERSION
+class __declspec(dllexport) DialogueResponse;
+#endif
 
 #include "bscore/bscoremath.h"
 #include "bscore/bscoretypes.h"
@@ -23,6 +26,10 @@ class __declspec(dllexport) LipSynchAnim;
 #include "bssystem/bstsmartpointer.h"
 #include "shared/misc/lipsynchanim.h"
 #include "shared/misc/lipsynchanimdb.h"
+#ifdef BETAVERSION
+#include "bsresource/bsresourcestream.h"
+#include "game/dialogue/dialogueresponse.h"
+#endif
 
 template void BSSwap<BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *, BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits, BSResource::EntryDB<LipSynchAnimDB::DBTraits>>::CArgs>, BSResource::EntryDB<LipSynchAnimDB::DBTraits>>, 64>::StreamRequest *>(BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *, BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits, BSResource::EntryDB<LipSynchAnimDB::DBTraits>>::CArgs>, BSResource::EntryDB<LipSynchAnimDB::DBTraits>>, 64>::StreamRequest *&, BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *, BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits, BSResource::EntryDB<LipSynchAnimDB::DBTraits>>::CArgs>, BSResource::EntryDB<LipSynchAnimDB::DBTraits>>, 64>::StreamRequest *&);
 template void BSTIntrusiveRBTree<BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *, BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits, BSResource::EntryDB<LipSynchAnimDB::DBTraits>>::CArgs>, BSResource::EntryDB<LipSynchAnimDB::DBTraits>>, 64>::StreamRequest, BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *, BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits, BSResource::EntryDB<LipSynchAnimDB::DBTraits>>::CArgs>, BSResource::EntryDB<LipSynchAnimDB::DBTraits>>, 64>::StreamRequestKey, BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *, BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits, BSResource::EntryDB<LipSynchAnimDB::DBTraits>>::CArgs>, BSResource::EntryDB<LipSynchAnimDB::DBTraits>>, 64>::RBTNodeAccess>::Rotate<BSTIntrusiveRBTree<BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *, BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits, BSResource::EntryDB<LipSynchAnimDB::DBTraits>>::CArgs>, BSResource::EntryDB<LipSynchAnimDB::DBTraits>>, 64>::StreamRequest, BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *, BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits, BSResource::EntryDB<LipSynchAnimDB::DBTraits>>::CArgs>, BSResource::EntryDB<LipSynchAnimDB::DBTraits>>, 64>::StreamRequestKey, BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *, BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits, BSResource::EntryDB<LipSynchAnimDB::DBTraits>>::CArgs>, BSResource::EntryDB<LipSynchAnimDB::DBTraits>>, 64>::RBTNodeAccess>::LeftRight>(BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *, BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits, BSResource::EntryDB<LipSynchAnimDB::DBTraits>>::CArgs>, BSResource::EntryDB<LipSynchAnimDB::DBTraits>>, 64>::StreamRequest *&, BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *, BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits, BSResource::EntryDB<LipSynchAnimDB::DBTraits>>::CArgs>, BSResource::EntryDB<LipSynchAnimDB::DBTraits>>, 64>::StreamRequest *);
@@ -182,3 +189,9 @@ template void BSResource::Streamer<BSResource::RHandleType<BSResource::Entry<Lip
 template void BSResource::Streamer<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *, BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits, BSResource::EntryDB<LipSynchAnimDB::DBTraits>>::CArgs>, BSResource::EntryDB<LipSynchAnimDB::DBTraits>>, 64>::UnscheduleRequest(BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *, BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits, BSResource::EntryDB<LipSynchAnimDB::DBTraits>>::CArgs>, BSResource::EntryDB<LipSynchAnimDB::DBTraits>>, 64>::StreamRequest *);
 template unsigned int BSResource::EntryBucketQueue<BSResource::Entry<LipSynchAnim *, BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits, BSResource::EntryDB<LipSynchAnimDB::DBTraits>>::CArgs>, 2>::UpdateStep();
 template unsigned int BSResource::EntryDB<LipSynchAnimDB::DBTraits>::UserFlush(BSResource::IEntryDB::NotifyLoadDone *, unsigned int);
+
+#ifdef BETAVERSION
+template void BSResource::EntryDBBase<BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits, BSResource::EntryDB<LipSynchAnimDB::DBTraits>>>::CallFactoryCreate(BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount> &, char const *, LipSynchAnimDB::DBTraits::ArgsType const &, BSResource::Entry<LipSynchAnim *, BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits, BSResource::EntryDB<LipSynchAnimDB::DBTraits>>::CArgs> *, BSIntToType<0>);
+template void BSTObjectArena<BSResource::Entry<LipSynchAnim *, BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits, BSResource::EntryDB<LipSynchAnimDB::DBTraits>>::CArgs> *, BSTObjectArenaScrapAlloc, 128>::ClearFront(bool);
+template bool BSResource::EntryDBBase<BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits, BSResource::EntryDB<LipSynchAnimDB::DBTraits>>>::LoadEntryFromQueue(BSResource::Entry<LipSynchAnim *, BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits, BSResource::EntryDB<LipSynchAnimDB::DBTraits>>::CArgs> *, BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits, BSResource::EntryDB<LipSynchAnimDB::DBTraits>>::CArgs const &, bool);
+#endif

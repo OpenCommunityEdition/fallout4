@@ -1634,18 +1634,6 @@ void* IngredientItem::IngredientItem_scalar_deleting_destructor(unsigned int fla
 }
 }   // namespace f4m_140076bf0
 
-// @f4 0x140076fa0
-// IngredientItem::GetIngredientEffectLearned   ingredientitem.h:113
-namespace f4m_140076fa0 {
-// Tests a single bit in a 16-bit flag field. // src: reasoned name
-
-bool TestFlag(void* self, unsigned int bit)
-{
-    unsigned short flags = *(unsigned short*)((char*)self + 0x180);
-    return (flags & (1u << bit)) != 0;
-}
-}   // namespace f4m_140076fa0
-
 // @f4 0x140076fb0
 // BSTSetBase<BSTSetTraits<unsigned __int64,BSTScatterTableDefaultHashPolicy,BSTScatterTableHeapAllocator> >::GetIsElement   bstset.h:68
 namespace f4m_140076fb0 {
@@ -1690,88 +1678,6 @@ bool ScatterSetContains_140076fb0(Owner_140076fb0* owner, const uint64_t& key)
     return owner->table.find(key) ? true : false;
 }
 }   // namespace f4m_140076fb0
-
-// @f4 0x1400771c0
-// IngredientItem::IsFood   ingredientitem.h:84
-namespace f4m_1400771c0 {
-struct FakeVtbl { void* pad[128]; void* (*vf)(void*); };
-struct S { FakeVtbl* vtbl; };
-uint32_t IngredientItem_IsFood(S* self)
-{
-    void* p = self->vtbl->vf(self);
-    return (*(uint8_t*)((char*)p + 4) >> 1) & 1;
-}
-}   // namespace f4m_1400771c0
-
-// @f4 0x140077370
-// BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64,unsigned __int64,BSTSetKeyValuePolicy,BSTScatterTableDefaultHashPolicy<unsigned __int64>,BSTScatterTableHeapAllocator<BSTScatterTableEntry<   bstscattertable.h:370
-namespace f4m_140077370 {
-struct SetEntry
-{
-    uint64_t key;
-    SetEntry* next;
-};
-
-struct SetTable
-{
-    uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    SetEntry* chainEnd;
-};
-
-extern void BSCRC32_GenerateCRC(uint32_t* result, uint64_t key, uint32_t seed);
-
-inline SetEntry* GetFreeEntry(SetTable* table, SetEntry* entries)
-{
-    SetEntry* result = 0;
-    if (table->freeCount) {
-        do {
-            table->freeCursor = (table->freeCursor - 1) & (table->capacity - 1);
-            SetEntry* entry = &entries[table->freeCursor];
-            if (!entry->next) {
-                result = entry;
-            }
-        } while (!result);
-        --table->freeCount;
-    }
-    return result;
-}
-
-// Inserts a copy of value at its hash slot; a slot held by another chain's entry is moved to a free slot first.
-bool BSTScatterTableKernel_SetAt_2(SetTable* table, SetEntry* entries, uint32_t hash, const SetEntry* value)
-{
-    if (entries) {
-    SetEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
-    if (!bucket->next) {
-        memcpy_s(bucket, sizeof(*bucket), value, sizeof(*value));
-        bucket->next = table->chainEnd;
-        --table->freeCount;
-        return true;
-    }
-    SetEntry* freeEntry = GetFreeEntry(table, entries);
-    uint32_t residentHash;
-    BSCRC32_GenerateCRC(&residentHash, bucket->key, 0);
-    SetEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
-    if (bucket == home) {
-        memcpy_s(freeEntry, sizeof(*freeEntry), value, sizeof(*value));
-        freeEntry->next = bucket->next;
-        bucket->next = freeEntry;
-    } else {
-        while (home->next != bucket) {
-            home = home->next;
-        }
-        memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
-        home->next = freeEntry;
-        memcpy_s(bucket, sizeof(*bucket), value, sizeof(*value));
-        bucket->next = table->chainEnd;
-    }
-    return true;
-    }
-    return false;
-}
-}   // namespace f4m_140077370
 
 // @f4 0x1429a4300
 // `anonymous namespace'::`dynamic initializer for 'KnownFailures''   ingredientitem.cpp:44

@@ -4,4 +4,3 @@ class __declspec(dllexport) ManualCountdownTimer;
 
 #include "game/interface/countdowntimer.h"
 
-

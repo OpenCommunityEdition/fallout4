@@ -62,7 +62,12 @@ template void BSTArray<BSTEventSink<BSResource::ArchiveRegisteredEvent> *, BSTAr
 template void BSBTreeFile::PageBasics<BSResource::ID, 4096>::SetActiveCount(BSBTreeFile::PageBasics<BSResource::ID, 4096>::InteriorNode *, unsigned int);
 template void BSBTreeFile::PageBasics<BSResource::ID, 4096>::SetAt(BSBTreeFile::PageBasics<BSResource::ID, 4096>::InteriorNode *, BSResource::ID const &, unsigned __int64, unsigned int);
 template void BSBTreeFile::PageBasics<BSResource::ID, 4096>::SetLeafNode(void *, unsigned int);
+template void BSBTreeFile::PageBasics<BSResource::ID, 4096>::ShiftRight(BSBTreeFile::PageBasics<BSResource::ID, 4096>::InteriorNode *, unsigned int, unsigned int);
 template bool BSBTreeFile::PageBasics<BSResource::ID, 4096>::TryInsertAt(BSBTreeFile::PageBasics<BSResource::ID, 4096>::InteriorNode *, BSResource::ID const &, unsigned __int64, unsigned int);
 template void BSTEventSource<BSResource::ArchiveRegisteredEvent>::UnregisterSink(BSTEventSink<BSResource::ArchiveRegisteredEvent> *);
 template BSTArrayIterator<BSTEventSink<BSResource::ArchiveRegisteredEvent> *> BSTArray<BSTEventSink<BSResource::ArchiveRegisteredEvent> *, BSTArrayHeapAllocator>::begin();
 template BSTArrayIterator<BSTEventSink<BSResource::ArchiveRegisteredEvent> *> BSTArray<BSTEventSink<BSResource::ArchiveRegisteredEvent> *, BSTArrayHeapAllocator>::end();
+
+#ifdef BETAVERSION
+template bool BSBTreeFile::PageBasics<BSResource::ID, 4096>::TryOverflowLeft(BSBTreeFile::PageBasics<BSResource::ID, 4096>::InteriorNode *__restrict, BSBTreeFile::PageBasics<BSResource::ID, 4096>::InteriorNode *__restrict, BSResource::ID const &, unsigned __int64, unsigned int, BSBTreeFile::PageBasics<BSResource::ID, 4096>::InteriorNode *__restrict, unsigned int);
+#endif

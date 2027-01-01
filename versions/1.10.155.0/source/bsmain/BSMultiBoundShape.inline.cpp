@@ -6,4 +6,3 @@ class __declspec(dllexport) BSOcclusionShape;
 #include "bsmain/bsmultiboundshape.h"
 #include "bsmain/bsocclusionshape.h"
 
-

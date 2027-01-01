@@ -1953,67 +1953,6 @@ bool CalculateIntersection<AABB>(const LineSegment& segment, const Shape& shape,
 }
 }   // namespace f4m_14091d2b0
 
-// @f4 0x140987eb0
-// RemoveAllEqual<CombatMathUtilities::GenericShape,bool (__cdecl*)(CombatMathUtilities::GenericShape const &,unsigned short),BSTSmallArrayHeapAllocator<320>,unsigned short>   bstarrayalg.h:428
-namespace f4m_140987ec0 {
-// The block of a BSTSmallArray: up to N bytes stored inline, else on the heap.  src: RTTI (class key)
-template <uint32_t N>
-class BSTSmallArrayHeapAllocator
-{
-public:
-    uint32_t capacity : 31;     // 0x00
-    uint32_t isLocal : 1;       // bit 31: elements stored inline
-    union
-    {
-        void* heap;
-        char local[N];
-    };                          // 0x08
-};
-
-struct Element_140987ec0
-{
-    char data[0xa0];
-};
-
-typedef bool (*ElementPredicate_140987ec0)(Element_140987ec0* element, uint16_t key);
-
-struct ElementArray_140987ec0 : public BSTSmallArrayHeapAllocator<0x140>
-{
-    BSTArrayBase base;          // 0x148
-
-    Element_140987ec0* Data() { return (Element_140987ec0*)(isLocal ? (void*)local : heap); }
-    Element_140987ec0* begin() { return base.size == 0 ? 0 : Data(); }
-
-    uint32_t RemoveAllEqual_f(const uint16_t& key, const ElementPredicate_140987ec0& predicate);
-};
-
-// Removes every element the predicate accepts; returns how many were removed.
-uint32_t ElementArray_140987ec0::RemoveAllEqual_f(const uint16_t& key, const ElementPredicate_140987ec0& predicate)
-{
-    uint32_t oldSize = base.size;
-    Element_140987ec0* it = begin();
-    for (;;) {
-        if (it == (base.size == 0 ? 0 : (isLocal ? (Element_140987ec0*)local : (Element_140987ec0*)heap) + base.size))
-            break;
-        if (predicate(it, key)) {
-            uint32_t index = (uint32_t)(it - (isLocal ? (Element_140987ec0*)local : (Element_140987ec0*)heap));
-            if (base.size == 1) {
-                if ((isLocal ? (Element_140987ec0*)local : (Element_140987ec0*)heap))
-                    base.size = 0;
-            } else {
-                uint32_t count = base.size - index - 1;
-                base.MoveItems((isLocal ? (Element_140987ec0*)local : (Element_140987ec0*)heap), index, index + 1, count, sizeof(Element_140987ec0));
-                --base.size;
-            }
-            it = base.size == 0 ? 0 : (isLocal ? (Element_140987ec0*)local : (Element_140987ec0*)heap) + index;
-        } else {
-            ++it;
-        }
-    }
-    return oldSize - base.size;
-}
-}   // namespace f4m_140987ec0
-
 // @f4 0x1409891d0
 // CombatMathUtilities::SweptShape<CombatMathUtilities::Cylinder>::SweptShape<CombatMathUtilities::Cylinder>   combatmathutilities.h:250
 namespace f4m_1409891e0 {

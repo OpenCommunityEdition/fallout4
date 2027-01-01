@@ -4,4 +4,3 @@ class __declspec(dllexport) hknpBSBroadPhaseConfig;
 
 #include "bshavok/hknpbsbroadphaseconfig.h"
 
-

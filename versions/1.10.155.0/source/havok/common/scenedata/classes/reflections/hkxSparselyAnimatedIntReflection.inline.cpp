@@ -4,4 +4,3 @@ class __declspec(dllexport) hkxSparselyAnimatedInt;
 
 #include "havok/source/common/scenedata/attributes/hkxsparselyanimatedint.h"
 
-

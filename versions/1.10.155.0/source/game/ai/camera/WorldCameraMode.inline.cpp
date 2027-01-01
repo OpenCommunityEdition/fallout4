@@ -4,4 +4,3 @@ class __declspec(dllexport) BSTimer;
 
 #include "bscore/bstimer.h"
 
-

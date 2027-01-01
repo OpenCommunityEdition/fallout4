@@ -6,4 +6,3 @@ class __declspec(dllexport) NiStream;
 #include "gamebryo/corelibs/nimain/niskindata.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
 
-

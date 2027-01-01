@@ -6,4 +6,3 @@ class __declspec(dllexport) IBehaviorGraphSwapSingleton;
 #include "havok/source/behavior/custom/generator/bsbehaviorgraphswap/bsbehaviorgraphswapgenerator.h"
 #include "havok/source/behavior/custom/generator/bsbehaviorgraphswap/ibehaviorgraphswapsingleton.h"
 
-

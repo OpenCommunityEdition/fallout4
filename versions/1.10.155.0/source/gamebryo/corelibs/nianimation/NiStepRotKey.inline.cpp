@@ -4,4 +4,3 @@ class __declspec(dllexport) NiStepRotKey;
 
 #include "gamebryo/corelibs/nianimation/nisteprotkey.h"
 
-

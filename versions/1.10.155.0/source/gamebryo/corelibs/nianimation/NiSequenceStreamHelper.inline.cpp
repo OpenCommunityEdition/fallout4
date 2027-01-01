@@ -4,4 +4,3 @@ class __declspec(dllexport) NiSequenceStreamHelper;
 
 #include "gamebryo/corelibs/nianimation/nisequencestreamhelper.h"
 
-

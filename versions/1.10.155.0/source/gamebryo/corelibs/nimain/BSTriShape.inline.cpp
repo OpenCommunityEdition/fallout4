@@ -6,4 +6,3 @@ class __declspec(dllexport) BSTriShape;
 #include "gamebryo/corelibs/nimain/bsdynposdata.h"
 #include "gamebryo/corelibs/nimain/bstrishape.h"
 
-

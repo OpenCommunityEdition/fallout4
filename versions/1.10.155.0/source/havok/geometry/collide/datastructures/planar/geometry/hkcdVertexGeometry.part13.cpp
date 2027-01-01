@@ -1664,69 +1664,6 @@ void hkArray<Elem_141fe94b0, Alloc_141fe94b0>::setSize(int n) {
 }
 }   // namespace f4m_141fe94b0
 
-// @f4 0x141fe96a0
-// hkArray<hkcdVertexGeometry::Edge,hkContainerHeapAllocator>::swap   hkarray.inl:590
-namespace f4m_141fe96b0 {
-void hkArray_swap(uint64_t *argument1,uint64_t *argument2)
-{
-  uint32_t value1;
-  uint64_t value2;
-
-  value2 = *argument1;
-  *argument1 = *argument2;
-  *argument2 = value2;
-  value1 = *(uint32_t *)(argument1 + 1);
-  *(uint32_t *)(argument1 + 1) = *(uint32_t *)(argument2 + 1);
-  *(uint32_t *)(argument2 + 1) = value1;
-  value1 = *(uint32_t *)((int64_t)argument1 + 0xc);
-  *(uint32_t *)((int64_t)argument1 + 0xc) = *(uint32_t *)((int64_t)argument2 + 0xc);
-  *(uint32_t *)((int64_t)argument2 + 0xc) = value1;
-  return;
-}
-}   // namespace f4m_141fe96b0
-
-// @f4 0x141fe96d0
-// hkArray<hkcdVertexGeometry::Line,hkContainerHeapAllocator>::swap   hkarray.inl:590
-namespace f4m_141fe96e0 {
-void hkArray_swap_2(uint64_t *argument1,uint64_t *argument2)
-{
-  uint32_t value1;
-  uint64_t value2;
-
-  value2 = *argument1;
-  *argument1 = *argument2;
-  *argument2 = value2;
-  value1 = *(uint32_t *)(argument1 + 1);
-  *(uint32_t *)(argument1 + 1) = *(uint32_t *)(argument2 + 1);
-  *(uint32_t *)(argument2 + 1) = value1;
-  value1 = *(uint32_t *)((int64_t)argument1 + 0xc);
-  *(uint32_t *)((int64_t)argument1 + 0xc) = *(uint32_t *)((int64_t)argument2 + 0xc);
-  *(uint32_t *)((int64_t)argument2 + 0xc) = value1;
-  return;
-}
-}   // namespace f4m_141fe96e0
-
-// @f4 0x141fe9700
-// hkArray<hkcdVertexGeometry::Vertex,hkContainerHeapAllocator>::swap   hkarray.inl:590
-namespace f4m_141fe9710 {
-void hkArray_swap_3(uint64_t *argument1,uint64_t *argument2)
-{
-  uint32_t value1;
-  uint64_t value2;
-
-  value2 = *argument1;
-  *argument1 = *argument2;
-  *argument2 = value2;
-  value1 = *(uint32_t *)(argument1 + 1);
-  *(uint32_t *)(argument1 + 1) = *(uint32_t *)(argument2 + 1);
-  *(uint32_t *)(argument2 + 1) = value1;
-  value1 = *(uint32_t *)((int64_t)argument1 + 0xc);
-  *(uint32_t *)((int64_t)argument1 + 0xc) = *(uint32_t *)((int64_t)argument2 + 0xc);
-  *(uint32_t *)((int64_t)argument2 + 0xc) = value1;
-  return;
-}
-}   // namespace f4m_141fe9710
-
 // @f4 0x141fe9750
 // hkHandle<unsigned int,4294967295,hkcdVertexGeometry::EdgeIdDiscriminant>::value   hkhandle.h:67
 namespace f4m_141fe9760 {

@@ -9,6 +9,9 @@
 #include "havok/common/geometryutilities/misc/hkgeometryutils.local.h"
 #include "havok/source/common/base/algorithm/sort/hkradixsort.h"
 #include "havok/source/common/base/container/array/hkarray.h"
+#ifdef BETAVERSION
+#include "havok/common/base/math/vector/hksimdfloat32.h"
+#endif
 
 template hkRadixSort::SortData32 * hkMemoryAllocator::_bufAlloc<hkRadixSort::SortData32>(int &);
 template weldVerticesVirtualNs::VertexRef * hkMemoryAllocator::_bufAlloc<weldVerticesVirtualNs::VertexRef>(int &);
@@ -50,3 +53,7 @@ template int hkArrayBase<triInfo>::getSize() const;
 template void hkArray<hkGeometry::Triangle, hkContainerHeapAllocator>::pushBack(hkGeometry::Triangle const &);
 template void hkArrayBase<triInfo>::removeAt(int);
 template void hkArray<hkGeometry::Triangle, hkContainerHeapAllocator>::swap(hkArray<hkGeometry::Triangle, hkContainerHeapAllocator> &);
+
+#ifdef BETAVERSION
+template hkSimdFloat32 const hkSimdFloat32::getConstant<22>();
+#endif

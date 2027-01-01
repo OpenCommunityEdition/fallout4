@@ -4,4 +4,3 @@ class __declspec(dllexport) BSMeshCombinerComputeShader;
 
 #include "bsshader/bsmeshcombinercomputeshader.h"
 
-

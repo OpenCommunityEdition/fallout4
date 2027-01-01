@@ -8,4 +8,3 @@ class __declspec(dllexport) BSWin32TaskletData;
 #include "bssystem/win32/bswin32taskletdata.h"
 #include "bssystem/win32/bswin32taskletgroupdata.h"
 
-

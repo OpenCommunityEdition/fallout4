@@ -61,8 +61,6 @@
 #include "game/interface/menus/looksmenu.h"
 #include "game/interface/menus/messageboxmenu.h"
 #include "game/interface/menus/multiactivatemenu.h"
-#include "game/interface/pipboydatamanager.h"
-#include "game/interface/pipboymanager.h"
 #include "game/interface/subtitlemanager.h"
 #include "game/interface/ui3dscenemanager.h"
 #include "game/interface/uiblurmanager.h"
@@ -79,12 +77,17 @@
 #include "shared/fileio/tesdatahandler.h"
 #include "shared/havok/focollisionlistener.h"
 #include "shared/misc/bgsgrassmanager.h"
-#include "shared/misc/bgsinventoryinterface.h"
 #include "shared/pathfinding/obstacle/navmeshobstaclemanager.h"
 #include "shared/pathfinding/pathing/pathfind.h"
 #include "shared/radiant_story/bgsstorymanager.h"
 #include "shared/radiant_story/bgsstoryteller.h"
 #include "shared/speedtree/bstreemanager.h"
+#include "shared/tempeffects/bsdismember.h"
+#ifdef BETAVERSION
+#include "bsshader/bsfogproperty.h"
+#include "game/misc/scenegraph.h"
+#include "gamebryo/corelibs/nimain/nismartpointer.h"
+#endif
 
 template unsigned int AddUnique<BSTPoint2<int, BSTPointDefaultOps<int>>, BSScrapArrayAllocator>(BSTArray<BSTPoint2<int, BSTPointDefaultOps<int>>, BSScrapArrayAllocator> &, BSTPoint2<int, BSTPointDefaultOps<int>> const &);
 template void BSTArray<BSTEventSink<BGSFootstepEvent> *, BSTArrayHeapAllocator>::ConstructItems<BSTEventSink<BGSFootstepEvent> *const &>(unsigned int, unsigned int, BSTEventSink<BGSFootstepEvent> *const &);
@@ -114,13 +117,10 @@ template void BSTGlobalEvent::Notify<HUDSubtitleDisplayEvent>(HUDSubtitleDisplay
 template void BSTGlobalEvent::RegisterSink<BSTValueRequestEvent<HUDSubtitleDisplayEvent>>(BSTEventSink<BSTValueRequestEvent<HUDSubtitleDisplayEvent>> *);
 template void BSTGlobalEvent::UnregisterSink<BSTValueRequestEvent<HUDSubtitleDisplayEvent>>(BSTEventSink<BSTValueRequestEvent<HUDSubtitleDisplayEvent>> *);
 template BSScrapArray<BSTPoint2<int, BSTPointDefaultOps<int>>>::BSScrapArray<BSTPoint2<int, BSTPointDefaultOps<int>>>();
-template BSTArray<BSTEventSink<InventoryInterface::CountChangedEvent> *, BSTArrayHeapAllocator>::BSTArray<BSTEventSink<InventoryInterface::CountChangedEvent> *, BSTArrayHeapAllocator>();
 template BSTArray<BSTEventSink<ActorEquipManagerEvent::Event> *, BSTArrayHeapAllocator>::BSTArray<BSTEventSink<ActorEquipManagerEvent::Event> *, BSTArrayHeapAllocator>();
-template BSTArray<BSTEventSink<InventoryInterface::FavoriteChangedEvent> *, BSTArrayHeapAllocator>::BSTArray<BSTEventSink<InventoryInterface::FavoriteChangedEvent> *, BSTArrayHeapAllocator>();
 template BSTArray<BSTEventSink<MainStatus::StageEvent> *, BSTArrayHeapAllocator>::BSTArray<BSTEventSink<MainStatus::StageEvent> *, BSTArrayHeapAllocator>();
 template BSTArray<BSTEventSink<TESDataHandlerPostBuildFileListEvent> *, BSTArrayHeapAllocator>::BSTArray<BSTEventSink<TESDataHandlerPostBuildFileListEvent> *, BSTArrayHeapAllocator>();
 template BSTArray<BSTEventSink<LooksMenuEvent> *, BSTArrayHeapAllocator>::BSTArray<BSTEventSink<LooksMenuEvent> *, BSTArrayHeapAllocator>();
-template BSTArray<BGSInventoryInterface::Agent, BSTArrayHeapAllocator>::BSTArray<BGSInventoryInterface::Agent, BSTArrayHeapAllocator>();
 template BSTArray<BGSImpactManagerDebugDatum, BSTArrayHeapAllocator>::BSTArray<BGSImpactManagerDebugDatum, BSTArrayHeapAllocator>();
 template BSTArray<SubtitleInfo, BSTArrayHeapAllocator>::BSTArray<SubtitleInfo, BSTArrayHeapAllocator>();
 template BSTArray<BSTPoint2<int, BSTPointDefaultOps<int>>, BSScrapArrayAllocator>::BSTArray<BSTPoint2<int, BSTPointDefaultOps<int>>, BSScrapArrayAllocator>();
@@ -140,9 +140,7 @@ template BSTEventSink<BGSCollisionSoundEvent>::BSTEventSink<BGSCollisionSoundEve
 template BSTEventSink<BGSCombatImpactEvent>::BSTEventSink<BGSCombatImpactEvent>();
 template BSTEventSink<BGSFootstepEvent>::BSTEventSink<BGSFootstepEvent>();
 template BSTEventSink<BSTValueRequestEvent<HUDSubtitleDisplayEvent>>::BSTEventSink<BSTValueRequestEvent<HUDSubtitleDisplayEvent>>();
-template BSTEventSource<InventoryInterface::CountChangedEvent>::BSTEventSource<InventoryInterface::CountChangedEvent>();
 template BSTEventSource<ActorEquipManagerEvent::Event>::BSTEventSource<ActorEquipManagerEvent::Event>();
-template BSTEventSource<InventoryInterface::FavoriteChangedEvent>::BSTEventSource<InventoryInterface::FavoriteChangedEvent>();
 template BSTEventSource<MainStatus::StageEvent>::BSTEventSource<MainStatus::StageEvent>();
 template BSTEventSource<TESDataHandlerPostBuildFileListEvent>::BSTEventSource<TESDataHandlerPostBuildFileListEvent>();
 template BSTEventSource<LooksMenuEvent>::BSTEventSource<LooksMenuEvent>();
@@ -158,7 +156,6 @@ template BSTSingletonExplicit<TESDataHandlerPostBuildFileListSource>::BSTSinglet
 template BSTSingletonSDM<MovementControllerSetDescriptions, BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM<MovementControllerSetDescriptions, BSTSingletonSDMOpStaticBuffer>();
 template BSTSingletonSDM<ActorEquipManager, BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM<ActorEquipManager, BSTSingletonSDMOpStaticBuffer>();
 template BSTSingletonSDM<BGSImpactManager, BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM<BGSImpactManager, BSTSingletonSDMOpStaticBuffer>();
-template BSTSingletonSDM<BGSInventoryInterface, BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM<BGSInventoryInterface, BSTSingletonSDMOpStaticBuffer>();
 template BSTSingletonSDM<BGSSceneFillerSingleton, BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM<BGSSceneFillerSingleton, BSTSingletonSDMOpStaticBuffer>();
 template BSTSingletonSDM<BSGFxEventBuffer, BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM<BSGFxEventBuffer, BSTSingletonSDMOpStaticBuffer>();
 template BSTSingletonSDM<ConsoleLog, BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM<ConsoleLog, BSTSingletonSDMOpStaticBuffer>();
@@ -169,7 +166,6 @@ template BSTSingletonSDM<UISaveLoadManager, BSTSingletonSDMOpStaticBuffer>::BSTS
 template BSTSingletonSDMBase<BSTSDMTraits<MovementControllerSetDescriptions, BSTSingletonSDMOpStaticBuffer<MovementControllerSetDescriptions>>>::BSTSingletonSDMBase<BSTSDMTraits<MovementControllerSetDescriptions, BSTSingletonSDMOpStaticBuffer<MovementControllerSetDescriptions>>>();
 template BSTSingletonSDMBase<BSTSDMTraits<ActorEquipManager, BSTSingletonSDMOpStaticBuffer<ActorEquipManager>>>::BSTSingletonSDMBase<BSTSDMTraits<ActorEquipManager, BSTSingletonSDMOpStaticBuffer<ActorEquipManager>>>();
 template BSTSingletonSDMBase<BSTSDMTraits<BGSImpactManager, BSTSingletonSDMOpStaticBuffer<BGSImpactManager>>>::BSTSingletonSDMBase<BSTSDMTraits<BGSImpactManager, BSTSingletonSDMOpStaticBuffer<BGSImpactManager>>>();
-template BSTSingletonSDMBase<BSTSDMTraits<BGSInventoryInterface, BSTSingletonSDMOpStaticBuffer<BGSInventoryInterface>>>::BSTSingletonSDMBase<BSTSDMTraits<BGSInventoryInterface, BSTSingletonSDMOpStaticBuffer<BGSInventoryInterface>>>();
 template BSTSingletonSDMBase<BSTSDMTraits<BGSSceneFillerSingleton, BSTSingletonSDMOpStaticBuffer<BGSSceneFillerSingleton>>>::BSTSingletonSDMBase<BSTSDMTraits<BGSSceneFillerSingleton, BSTSingletonSDMOpStaticBuffer<BGSSceneFillerSingleton>>>();
 template BSTSingletonSDMBase<BSTSDMTraits<BSGFxEventBuffer, BSTSingletonSDMOpStaticBuffer<BSGFxEventBuffer>>>::BSTSingletonSDMBase<BSTSDMTraits<BSGFxEventBuffer, BSTSingletonSDMOpStaticBuffer<BSGFxEventBuffer>>>();
 template BSTSingletonSDMBase<BSTSDMTraits<ConsoleLog, BSTSingletonSDMOpStaticBuffer<ConsoleLog>>>::BSTSingletonSDMBase<BSTSDMTraits<ConsoleLog, BSTSingletonSDMOpStaticBuffer<ConsoleLog>>>();
@@ -180,7 +176,6 @@ template BSTSingletonSDMBase<BSTSDMTraits<UISaveLoadManager, BSTSingletonSDMOpSt
 template BSTSingletonSDMOpStaticBuffer<MovementControllerSetDescriptions>::BSTSingletonSDMOpStaticBuffer<MovementControllerSetDescriptions>();
 template BSTSingletonSDMOpStaticBuffer<ActorEquipManager>::BSTSingletonSDMOpStaticBuffer<ActorEquipManager>();
 template BSTSingletonSDMOpStaticBuffer<BGSImpactManager>::BSTSingletonSDMOpStaticBuffer<BGSImpactManager>();
-template BSTSingletonSDMOpStaticBuffer<BGSInventoryInterface>::BSTSingletonSDMOpStaticBuffer<BGSInventoryInterface>();
 template BSTSingletonSDMOpStaticBuffer<BGSSceneFillerSingleton>::BSTSingletonSDMOpStaticBuffer<BGSSceneFillerSingleton>();
 template BSTSingletonSDMOpStaticBuffer<BSGFxEventBuffer>::BSTSingletonSDMOpStaticBuffer<BSGFxEventBuffer>();
 template BSTSingletonSDMOpStaticBuffer<ConsoleLog>::BSTSingletonSDMOpStaticBuffer<ConsoleLog>();
@@ -192,16 +187,13 @@ template BSTValueEvent<HUDSubtitleDisplayData>::BSTValueEvent(HUDSubtitleDisplay
 template BSTValueEvent<HUDSubtitleDisplayData>::BSTValueEvent<HUDSubtitleDisplayData>();
 template BSTValueEventSource<HUDSubtitleDisplayEvent>::BSTValueEventSource<HUDSubtitleDisplayEvent>();
 template BSScrapHeapQueueElem<BSPackedTask>::~BSScrapHeapQueueElem<BSPackedTask>();
-template BSTArray<BSTEventSink<InventoryInterface::CountChangedEvent> *, BSTArrayHeapAllocator>::~BSTArray<BSTEventSink<InventoryInterface::CountChangedEvent> *, BSTArrayHeapAllocator>();
 template BSTArray<BSTEventSink<ActorEquipManagerEvent::Event> *, BSTArrayHeapAllocator>::~BSTArray<BSTEventSink<ActorEquipManagerEvent::Event> *, BSTArrayHeapAllocator>();
-template BSTArray<BSTEventSink<InventoryInterface::FavoriteChangedEvent> *, BSTArrayHeapAllocator>::~BSTArray<BSTEventSink<InventoryInterface::FavoriteChangedEvent> *, BSTArrayHeapAllocator>();
 template BSTArray<BSTEventSink<MainStatus::StageEvent> *, BSTArrayHeapAllocator>::~BSTArray<BSTEventSink<MainStatus::StageEvent> *, BSTArrayHeapAllocator>();
 template BSTArray<BSTEventSink<TESDataHandlerPostBuildFileListEvent> *, BSTArrayHeapAllocator>::~BSTArray<BSTEventSink<TESDataHandlerPostBuildFileListEvent> *, BSTArrayHeapAllocator>();
 template BSTArray<BSTEventSink<InputEnableLayerDestroyedEvent> *, BSTArrayHeapAllocator>::~BSTArray<BSTEventSink<InputEnableLayerDestroyedEvent> *, BSTArrayHeapAllocator>();
 template BSTArray<BSTEventSink<LooksMenuEvent> *, BSTArrayHeapAllocator>::~BSTArray<BSTEventSink<LooksMenuEvent> *, BSTArrayHeapAllocator>();
 template BSTArray<BSTEventSink<OtherEventEnabledEvent> *, BSTArrayHeapAllocator>::~BSTArray<BSTEventSink<OtherEventEnabledEvent> *, BSTArrayHeapAllocator>();
 template BSTArray<BSTEventSink<UserEventEnabledEvent> *, BSTArrayHeapAllocator>::~BSTArray<BSTEventSink<UserEventEnabledEvent> *, BSTArrayHeapAllocator>();
-template BSTArray<BGSInventoryInterface::Agent, BSTArrayHeapAllocator>::~BSTArray<BGSInventoryInterface::Agent, BSTArrayHeapAllocator>();
 template BSTArray<BGSImpactManagerDebugDatum, BSTArrayHeapAllocator>::~BSTArray<BGSImpactManagerDebugDatum, BSTArrayHeapAllocator>();
 template BSTArray<MovementControllerActiveSetDescription::Description, BSTSmallArrayHeapAllocator<256>>::~BSTArray<MovementControllerActiveSetDescription::Description, BSTSmallArrayHeapAllocator<256>>();
 template BSTArray<MovementControllerActiveSetDescription::Description, BSTSmallArrayHeapAllocator<1024>>::~BSTArray<MovementControllerActiveSetDescription::Description, BSTSmallArrayHeapAllocator<1024>>();
@@ -226,9 +218,7 @@ template BSTEventSink<BGSCollisionSoundEvent>::~BSTEventSink<BGSCollisionSoundEv
 template BSTEventSink<BGSCombatImpactEvent>::~BSTEventSink<BGSCombatImpactEvent>();
 template BSTEventSink<BGSFootstepEvent>::~BSTEventSink<BGSFootstepEvent>();
 template BSTEventSink<BSTValueRequestEvent<HUDSubtitleDisplayEvent>>::~BSTEventSink<BSTValueRequestEvent<HUDSubtitleDisplayEvent>>();
-template BSTEventSource<InventoryInterface::CountChangedEvent>::~BSTEventSource<InventoryInterface::CountChangedEvent>();
 template BSTEventSource<ActorEquipManagerEvent::Event>::~BSTEventSource<ActorEquipManagerEvent::Event>();
-template BSTEventSource<InventoryInterface::FavoriteChangedEvent>::~BSTEventSource<InventoryInterface::FavoriteChangedEvent>();
 template BSTEventSource<InputEnableLayerDestroyedEvent>::~BSTEventSource<InputEnableLayerDestroyedEvent>();
 template BSTEventSource<LooksMenuEvent>::~BSTEventSource<LooksMenuEvent>();
 template BSTEventSource<OtherEventEnabledEvent>::~BSTEventSource<OtherEventEnabledEvent>();
@@ -263,7 +253,6 @@ template BSTSingletonExplicit<TESDataHandlerPostBuildFileListSource>::~BSTSingle
 template BSTSingletonSDM<MovementControllerSetDescriptions, BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM<MovementControllerSetDescriptions, BSTSingletonSDMOpStaticBuffer>();
 template BSTSingletonSDM<ActorEquipManager, BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM<ActorEquipManager, BSTSingletonSDMOpStaticBuffer>();
 template BSTSingletonSDM<BGSImpactManager, BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM<BGSImpactManager, BSTSingletonSDMOpStaticBuffer>();
-template BSTSingletonSDM<BGSInventoryInterface, BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM<BGSInventoryInterface, BSTSingletonSDMOpStaticBuffer>();
 template BSTSingletonSDM<BGSSceneFillerSingleton, BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM<BGSSceneFillerSingleton, BSTSingletonSDMOpStaticBuffer>();
 template BSTSingletonSDM<BSGFxEventBuffer, BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM<BSGFxEventBuffer, BSTSingletonSDMOpStaticBuffer>();
 template BSTSingletonSDM<BSInputEnableManager, BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM<BSInputEnableManager, BSTSingletonSDMOpStaticBuffer>();
@@ -275,7 +264,6 @@ template BSTSingletonSDM<UISaveLoadManager, BSTSingletonSDMOpStaticBuffer>::~BST
 template BSTSingletonSDMBase<BSTSDMTraits<MovementControllerSetDescriptions, BSTSingletonSDMOpStaticBuffer<MovementControllerSetDescriptions>>>::~BSTSingletonSDMBase<BSTSDMTraits<MovementControllerSetDescriptions, BSTSingletonSDMOpStaticBuffer<MovementControllerSetDescriptions>>>();
 template BSTSingletonSDMBase<BSTSDMTraits<ActorEquipManager, BSTSingletonSDMOpStaticBuffer<ActorEquipManager>>>::~BSTSingletonSDMBase<BSTSDMTraits<ActorEquipManager, BSTSingletonSDMOpStaticBuffer<ActorEquipManager>>>();
 template BSTSingletonSDMBase<BSTSDMTraits<BGSImpactManager, BSTSingletonSDMOpStaticBuffer<BGSImpactManager>>>::~BSTSingletonSDMBase<BSTSDMTraits<BGSImpactManager, BSTSingletonSDMOpStaticBuffer<BGSImpactManager>>>();
-template BSTSingletonSDMBase<BSTSDMTraits<BGSInventoryInterface, BSTSingletonSDMOpStaticBuffer<BGSInventoryInterface>>>::~BSTSingletonSDMBase<BSTSDMTraits<BGSInventoryInterface, BSTSingletonSDMOpStaticBuffer<BGSInventoryInterface>>>();
 template BSTSingletonSDMBase<BSTSDMTraits<BGSSceneFillerSingleton, BSTSingletonSDMOpStaticBuffer<BGSSceneFillerSingleton>>>::~BSTSingletonSDMBase<BSTSDMTraits<BGSSceneFillerSingleton, BSTSingletonSDMOpStaticBuffer<BGSSceneFillerSingleton>>>();
 template BSTSingletonSDMBase<BSTSDMTraits<BSGFxEventBuffer, BSTSingletonSDMOpStaticBuffer<BSGFxEventBuffer>>>::~BSTSingletonSDMBase<BSTSDMTraits<BSGFxEventBuffer, BSTSingletonSDMOpStaticBuffer<BSGFxEventBuffer>>>();
 template BSTSingletonSDMBase<BSTSDMTraits<BSInputEnableManager, BSTSingletonSDMOpStaticBuffer<BSInputEnableManager>>>::~BSTSingletonSDMBase<BSTSDMTraits<BSInputEnableManager, BSTSingletonSDMOpStaticBuffer<BSInputEnableManager>>>();
@@ -287,7 +275,6 @@ template BSTSingletonSDMBase<BSTSDMTraits<UISaveLoadManager, BSTSingletonSDMOpSt
 template BSTSingletonSDMOpStaticBuffer<MovementControllerSetDescriptions>::~BSTSingletonSDMOpStaticBuffer<MovementControllerSetDescriptions>();
 template BSTSingletonSDMOpStaticBuffer<ActorEquipManager>::~BSTSingletonSDMOpStaticBuffer<ActorEquipManager>();
 template BSTSingletonSDMOpStaticBuffer<BGSImpactManager>::~BSTSingletonSDMOpStaticBuffer<BGSImpactManager>();
-template BSTSingletonSDMOpStaticBuffer<BGSInventoryInterface>::~BSTSingletonSDMOpStaticBuffer<BGSInventoryInterface>();
 template BSTSingletonSDMOpStaticBuffer<BGSSceneFillerSingleton>::~BSTSingletonSDMOpStaticBuffer<BGSSceneFillerSingleton>();
 template BSTSingletonSDMOpStaticBuffer<BSGFxEventBuffer>::~BSTSingletonSDMOpStaticBuffer<BSGFxEventBuffer>();
 template BSTSingletonSDMOpStaticBuffer<BSInputEnableManager>::~BSTSingletonSDMOpStaticBuffer<BSInputEnableManager>();
@@ -351,10 +338,10 @@ template ActorMediator * BSTSingletonSDMOpStaticBuffer<ActorMediator>::Create();
 template AttractionObjectLOSManager * BSTSingletonSDMOpStaticBuffer<AttractionObjectLOSManager>::Create();
 template BGSAIOperationsMeter * BSTSingletonSDMOpStaticBuffer<BGSAIOperationsMeter>::Create();
 template BGSCreatedObjectManager * BSTSingletonSDMOpStaticBuffer<BGSCreatedObjectManager>::Create();
+template BGSDismembermentManager * BSTSingletonSDMOpStaticBuffer<BGSDismembermentManager>::Create();
 template BGSFootstepManager * BSTSingletonSDMOpStaticBuffer<BGSFootstepManager>::Create();
 template BGSGrassManager * BSTSingletonSDMOpStaticBuffer<BGSGrassManager>::Create();
 template BGSImpactManager * BSTSingletonSDMOpStaticBuffer<BGSImpactManager>::Create();
-template BGSInventoryInterface * BSTSingletonSDMOpStaticBuffer<BGSInventoryInterface>::Create();
 template BGSSceneFillerSingleton * BSTSingletonSDMOpStaticBuffer<BGSSceneFillerSingleton>::Create();
 template BGSStoryManager * BSTSingletonSDMOpStaticBuffer<BGSStoryManager>::Create();
 template BGSStoryTeller * BSTSingletonSDMOpStaticBuffer<BGSStoryTeller>::Create();
@@ -387,8 +374,6 @@ template MovementAvoidanceManager * BSTSingletonSDMOpStaticBuffer<MovementAvoida
 template MultiActivateManager * BSTSingletonSDMOpStaticBuffer<MultiActivateManager>::Create();
 template NavMeshObstacleManager * BSTSingletonSDMOpStaticBuffer<NavMeshObstacleManager>::Create();
 template Pathing * BSTSingletonSDMOpStaticBuffer<Pathing>::Create();
-template PipboyDataManager * BSTSingletonSDMOpStaticBuffer<PipboyDataManager>::Create();
-template PipboyManager * BSTSingletonSDMOpStaticBuffer<PipboyManager>::Create();
 template PlayerControls * BSTSingletonSDMOpStaticBuffer<PlayerControls>::Create();
 template ProcessLists * BSTSingletonSDMOpStaticBuffer<ProcessLists>::Create();
 template StaticAvoidNodeManager * BSTSingletonSDMOpStaticBuffer<StaticAvoidNodeManager>::Create();
@@ -401,10 +386,10 @@ template void BSTSingletonSDMOpStaticBuffer<ActorEquipManager>::Destroy(ActorEqu
 template void BSTSingletonSDMOpStaticBuffer<ActorMediator>::Destroy(ActorMediator *);
 template void BSTSingletonSDMOpStaticBuffer<AttractionObjectLOSManager>::Destroy(AttractionObjectLOSManager *);
 template void BSTSingletonSDMOpStaticBuffer<BGSAIOperationsMeter>::Destroy(BGSAIOperationsMeter *);
+template void BSTSingletonSDMOpStaticBuffer<BGSDismembermentManager>::Destroy(BGSDismembermentManager *);
 template void BSTSingletonSDMOpStaticBuffer<BGSFootstepManager>::Destroy(BGSFootstepManager *);
 template void BSTSingletonSDMOpStaticBuffer<BGSGrassManager>::Destroy(BGSGrassManager *);
 template void BSTSingletonSDMOpStaticBuffer<BGSImpactManager>::Destroy(BGSImpactManager *);
-template void BSTSingletonSDMOpStaticBuffer<BGSInventoryInterface>::Destroy(BGSInventoryInterface *);
 template void BSTSingletonSDMOpStaticBuffer<BGSSceneFillerSingleton>::Destroy(BGSSceneFillerSingleton *);
 template void BSTSingletonSDMOpStaticBuffer<BGSStoryManager>::Destroy(BGSStoryManager *);
 template void BSTSingletonSDMOpStaticBuffer<BGSStoryTeller>::Destroy(BGSStoryTeller *);
@@ -441,8 +426,6 @@ template void BSTSingletonSDMOpStaticBuffer<MovementAvoidanceManager>::Destroy(M
 template void BSTSingletonSDMOpStaticBuffer<MultiActivateManager>::Destroy(MultiActivateManager *);
 template void BSTSingletonSDMOpStaticBuffer<NavMeshObstacleManager>::Destroy(NavMeshObstacleManager *);
 template void BSTSingletonSDMOpStaticBuffer<Pathing>::Destroy(Pathing *);
-template void BSTSingletonSDMOpStaticBuffer<PipboyDataManager>::Destroy(PipboyDataManager *);
-template void BSTSingletonSDMOpStaticBuffer<PipboyManager>::Destroy(PipboyManager *);
 template void BSTSingletonSDMOpStaticBuffer<PlayerControls>::Destroy(PlayerControls *);
 template void BSTSingletonSDMOpStaticBuffer<ProcessLists>::Destroy(ProcessLists *);
 template void BSTSingletonSDMOpStaticBuffer<StaticAvoidNodeManager>::Destroy(StaticAvoidNodeManager *);
@@ -476,10 +459,10 @@ template void BSTSingletonSDM<ActorMediator, BSTSingletonSDMOpStaticBuffer>::Ini
 template void BSTSingletonSDM<AttractionObjectLOSManager, BSTSingletonSDMOpStaticBuffer>::InitSDM();
 template void BSTSingletonSDM<BGSAIOperationsMeter, BSTSingletonSDMOpStaticBuffer>::InitSDM();
 template void BSTSingletonSDM<BGSCreatedObjectManager, BSTSingletonSDMOpStaticBuffer>::InitSDM();
+template void BSTSingletonSDM<BGSDismembermentManager, BSTSingletonSDMOpStaticBuffer>::InitSDM();
 template void BSTSingletonSDM<BGSFootstepManager, BSTSingletonSDMOpStaticBuffer>::InitSDM();
 template void BSTSingletonSDM<BGSGrassManager, BSTSingletonSDMOpStaticBuffer>::InitSDM();
 template void BSTSingletonSDM<BGSImpactManager, BSTSingletonSDMOpStaticBuffer>::InitSDM();
-template void BSTSingletonSDM<BGSInventoryInterface, BSTSingletonSDMOpStaticBuffer>::InitSDM();
 template void BSTSingletonSDM<BGSSceneFillerSingleton, BSTSingletonSDMOpStaticBuffer>::InitSDM();
 template void BSTSingletonSDM<BGSStoryManager, BSTSingletonSDMOpStaticBuffer>::InitSDM();
 template void BSTSingletonSDM<BGSStoryTeller, BSTSingletonSDMOpStaticBuffer>::InitSDM();
@@ -512,8 +495,6 @@ template void BSTSingletonSDM<MovementAvoidanceManager, BSTSingletonSDMOpStaticB
 template void BSTSingletonSDM<MultiActivateManager, BSTSingletonSDMOpStaticBuffer>::InitSDM();
 template void BSTSingletonSDM<NavMeshObstacleManager, BSTSingletonSDMOpStaticBuffer>::InitSDM();
 template void BSTSingletonSDM<Pathing, BSTSingletonSDMOpStaticBuffer>::InitSDM();
-template void BSTSingletonSDM<PipboyDataManager, BSTSingletonSDMOpStaticBuffer>::InitSDM();
-template void BSTSingletonSDM<PipboyManager, BSTSingletonSDMOpStaticBuffer>::InitSDM();
 template void BSTSingletonSDM<PlayerControls, BSTSingletonSDMOpStaticBuffer>::InitSDM();
 template void BSTSingletonSDM<ProcessLists, BSTSingletonSDMOpStaticBuffer>::InitSDM();
 template void BSTSingletonSDM<StaticAvoidNodeManager, BSTSingletonSDMOpStaticBuffer>::InitSDM();
@@ -527,10 +508,10 @@ template void BSTSingletonSDMBase<BSTSDMTraits<ActorMediator, BSTSingletonSDMOpS
 template void BSTSingletonSDMBase<BSTSDMTraits<AttractionObjectLOSManager, BSTSingletonSDMOpStaticBuffer<AttractionObjectLOSManager>>>::InitSDM();
 template void BSTSingletonSDMBase<BSTSDMTraits<BGSAIOperationsMeter, BSTSingletonSDMOpStaticBuffer<BGSAIOperationsMeter>>>::InitSDM();
 template void BSTSingletonSDMBase<BSTSDMTraits<BGSCreatedObjectManager, BSTSingletonSDMOpStaticBuffer<BGSCreatedObjectManager>>>::InitSDM();
+template void BSTSingletonSDMBase<BSTSDMTraits<BGSDismembermentManager, BSTSingletonSDMOpStaticBuffer<BGSDismembermentManager>>>::InitSDM();
 template void BSTSingletonSDMBase<BSTSDMTraits<BGSFootstepManager, BSTSingletonSDMOpStaticBuffer<BGSFootstepManager>>>::InitSDM();
 template void BSTSingletonSDMBase<BSTSDMTraits<BGSGrassManager, BSTSingletonSDMOpStaticBuffer<BGSGrassManager>>>::InitSDM();
 template void BSTSingletonSDMBase<BSTSDMTraits<BGSImpactManager, BSTSingletonSDMOpStaticBuffer<BGSImpactManager>>>::InitSDM();
-template void BSTSingletonSDMBase<BSTSDMTraits<BGSInventoryInterface, BSTSingletonSDMOpStaticBuffer<BGSInventoryInterface>>>::InitSDM();
 template void BSTSingletonSDMBase<BSTSDMTraits<BGSSceneFillerSingleton, BSTSingletonSDMOpStaticBuffer<BGSSceneFillerSingleton>>>::InitSDM();
 template void BSTSingletonSDMBase<BSTSDMTraits<BGSStoryManager, BSTSingletonSDMOpStaticBuffer<BGSStoryManager>>>::InitSDM();
 template void BSTSingletonSDMBase<BSTSDMTraits<BGSStoryTeller, BSTSingletonSDMOpStaticBuffer<BGSStoryTeller>>>::InitSDM();
@@ -563,8 +544,6 @@ template void BSTSingletonSDMBase<BSTSDMTraits<MovementAvoidanceManager, BSTSing
 template void BSTSingletonSDMBase<BSTSDMTraits<MultiActivateManager, BSTSingletonSDMOpStaticBuffer<MultiActivateManager>>>::InitSDM();
 template void BSTSingletonSDMBase<BSTSDMTraits<NavMeshObstacleManager, BSTSingletonSDMOpStaticBuffer<NavMeshObstacleManager>>>::InitSDM();
 template void BSTSingletonSDMBase<BSTSDMTraits<Pathing, BSTSingletonSDMOpStaticBuffer<Pathing>>>::InitSDM();
-template void BSTSingletonSDMBase<BSTSDMTraits<PipboyDataManager, BSTSingletonSDMOpStaticBuffer<PipboyDataManager>>>::InitSDM();
-template void BSTSingletonSDMBase<BSTSDMTraits<PipboyManager, BSTSingletonSDMOpStaticBuffer<PipboyManager>>>::InitSDM();
 template void BSTSingletonSDMBase<BSTSDMTraits<PlayerControls, BSTSingletonSDMOpStaticBuffer<PlayerControls>>>::InitSDM();
 template void BSTSingletonSDMBase<BSTSDMTraits<ProcessLists, BSTSingletonSDMOpStaticBuffer<ProcessLists>>>::InitSDM();
 template void BSTSingletonSDMBase<BSTSDMTraits<StaticAvoidNodeManager, BSTSingletonSDMOpStaticBuffer<StaticAvoidNodeManager>>>::InitSDM();
@@ -577,10 +556,10 @@ template void BSTSingletonSDM<ActorEquipManager, BSTSingletonSDMOpStaticBuffer>:
 template void BSTSingletonSDM<ActorMediator, BSTSingletonSDMOpStaticBuffer>::KillSDM();
 template void BSTSingletonSDM<AttractionObjectLOSManager, BSTSingletonSDMOpStaticBuffer>::KillSDM();
 template void BSTSingletonSDM<BGSAIOperationsMeter, BSTSingletonSDMOpStaticBuffer>::KillSDM();
+template void BSTSingletonSDM<BGSDismembermentManager, BSTSingletonSDMOpStaticBuffer>::KillSDM();
 template void BSTSingletonSDM<BGSFootstepManager, BSTSingletonSDMOpStaticBuffer>::KillSDM();
 template void BSTSingletonSDM<BGSGrassManager, BSTSingletonSDMOpStaticBuffer>::KillSDM();
 template void BSTSingletonSDM<BGSImpactManager, BSTSingletonSDMOpStaticBuffer>::KillSDM();
-template void BSTSingletonSDM<BGSInventoryInterface, BSTSingletonSDMOpStaticBuffer>::KillSDM();
 template void BSTSingletonSDM<BGSSceneFillerSingleton, BSTSingletonSDMOpStaticBuffer>::KillSDM();
 template void BSTSingletonSDM<BGSStoryManager, BSTSingletonSDMOpStaticBuffer>::KillSDM();
 template void BSTSingletonSDM<BGSStoryTeller, BSTSingletonSDMOpStaticBuffer>::KillSDM();
@@ -617,8 +596,6 @@ template void BSTSingletonSDM<MovementAvoidanceManager, BSTSingletonSDMOpStaticB
 template void BSTSingletonSDM<MultiActivateManager, BSTSingletonSDMOpStaticBuffer>::KillSDM();
 template void BSTSingletonSDM<NavMeshObstacleManager, BSTSingletonSDMOpStaticBuffer>::KillSDM();
 template void BSTSingletonSDM<Pathing, BSTSingletonSDMOpStaticBuffer>::KillSDM();
-template void BSTSingletonSDM<PipboyDataManager, BSTSingletonSDMOpStaticBuffer>::KillSDM();
-template void BSTSingletonSDM<PipboyManager, BSTSingletonSDMOpStaticBuffer>::KillSDM();
 template void BSTSingletonSDM<PlayerControls, BSTSingletonSDMOpStaticBuffer>::KillSDM();
 template void BSTSingletonSDM<ProcessLists, BSTSingletonSDMOpStaticBuffer>::KillSDM();
 template void BSTSingletonSDM<StaticAvoidNodeManager, BSTSingletonSDMOpStaticBuffer>::KillSDM();
@@ -633,10 +610,10 @@ template void BSTSingletonSDMBase<BSTSDMTraits<ActorEquipManager, BSTSingletonSD
 template void BSTSingletonSDMBase<BSTSDMTraits<ActorMediator, BSTSingletonSDMOpStaticBuffer<ActorMediator>>>::KillSDM();
 template void BSTSingletonSDMBase<BSTSDMTraits<AttractionObjectLOSManager, BSTSingletonSDMOpStaticBuffer<AttractionObjectLOSManager>>>::KillSDM();
 template void BSTSingletonSDMBase<BSTSDMTraits<BGSAIOperationsMeter, BSTSingletonSDMOpStaticBuffer<BGSAIOperationsMeter>>>::KillSDM();
+template void BSTSingletonSDMBase<BSTSDMTraits<BGSDismembermentManager, BSTSingletonSDMOpStaticBuffer<BGSDismembermentManager>>>::KillSDM();
 template void BSTSingletonSDMBase<BSTSDMTraits<BGSFootstepManager, BSTSingletonSDMOpStaticBuffer<BGSFootstepManager>>>::KillSDM();
 template void BSTSingletonSDMBase<BSTSDMTraits<BGSGrassManager, BSTSingletonSDMOpStaticBuffer<BGSGrassManager>>>::KillSDM();
 template void BSTSingletonSDMBase<BSTSDMTraits<BGSImpactManager, BSTSingletonSDMOpStaticBuffer<BGSImpactManager>>>::KillSDM();
-template void BSTSingletonSDMBase<BSTSDMTraits<BGSInventoryInterface, BSTSingletonSDMOpStaticBuffer<BGSInventoryInterface>>>::KillSDM();
 template void BSTSingletonSDMBase<BSTSDMTraits<BGSSceneFillerSingleton, BSTSingletonSDMOpStaticBuffer<BGSSceneFillerSingleton>>>::KillSDM();
 template void BSTSingletonSDMBase<BSTSDMTraits<BGSStoryManager, BSTSingletonSDMOpStaticBuffer<BGSStoryManager>>>::KillSDM();
 template void BSTSingletonSDMBase<BSTSDMTraits<BGSStoryTeller, BSTSingletonSDMOpStaticBuffer<BGSStoryTeller>>>::KillSDM();
@@ -673,8 +650,6 @@ template void BSTSingletonSDMBase<BSTSDMTraits<MovementAvoidanceManager, BSTSing
 template void BSTSingletonSDMBase<BSTSDMTraits<MultiActivateManager, BSTSingletonSDMOpStaticBuffer<MultiActivateManager>>>::KillSDM();
 template void BSTSingletonSDMBase<BSTSDMTraits<NavMeshObstacleManager, BSTSingletonSDMOpStaticBuffer<NavMeshObstacleManager>>>::KillSDM();
 template void BSTSingletonSDMBase<BSTSDMTraits<Pathing, BSTSingletonSDMOpStaticBuffer<Pathing>>>::KillSDM();
-template void BSTSingletonSDMBase<BSTSDMTraits<PipboyDataManager, BSTSingletonSDMOpStaticBuffer<PipboyDataManager>>>::KillSDM();
-template void BSTSingletonSDMBase<BSTSDMTraits<PipboyManager, BSTSingletonSDMOpStaticBuffer<PipboyManager>>>::KillSDM();
 template void BSTSingletonSDMBase<BSTSDMTraits<PlayerControls, BSTSingletonSDMOpStaticBuffer<PlayerControls>>>::KillSDM();
 template void BSTSingletonSDMBase<BSTSDMTraits<ProcessLists, BSTSingletonSDMOpStaticBuffer<ProcessLists>>>::KillSDM();
 template void BSTSingletonSDMBase<BSTSDMTraits<StaticAvoidNodeManager, BSTSingletonSDMOpStaticBuffer<StaticAvoidNodeManager>>>::KillSDM();
@@ -700,10 +675,10 @@ template void * BSTSingletonSDMOpStaticBuffer<ActorMediator>::QBuffer();
 template void * BSTSingletonSDMOpStaticBuffer<AttractionObjectLOSManager>::QBuffer();
 template void * BSTSingletonSDMOpStaticBuffer<BGSAIOperationsMeter>::QBuffer();
 template void * BSTSingletonSDMOpStaticBuffer<BGSCreatedObjectManager>::QBuffer();
+template void * BSTSingletonSDMOpStaticBuffer<BGSDismembermentManager>::QBuffer();
 template void * BSTSingletonSDMOpStaticBuffer<BGSFootstepManager>::QBuffer();
 template void * BSTSingletonSDMOpStaticBuffer<BGSGrassManager>::QBuffer();
 template void * BSTSingletonSDMOpStaticBuffer<BGSImpactManager>::QBuffer();
-template void * BSTSingletonSDMOpStaticBuffer<BGSInventoryInterface>::QBuffer();
 template void * BSTSingletonSDMOpStaticBuffer<BGSSceneFillerSingleton>::QBuffer();
 template void * BSTSingletonSDMOpStaticBuffer<BGSStoryManager>::QBuffer();
 template void * BSTSingletonSDMOpStaticBuffer<BGSStoryTeller>::QBuffer();
@@ -738,8 +713,6 @@ template void * BSTSingletonSDMOpStaticBuffer<MovementAvoidanceManager>::QBuffer
 template void * BSTSingletonSDMOpStaticBuffer<MultiActivateManager>::QBuffer();
 template void * BSTSingletonSDMOpStaticBuffer<NavMeshObstacleManager>::QBuffer();
 template void * BSTSingletonSDMOpStaticBuffer<Pathing>::QBuffer();
-template void * BSTSingletonSDMOpStaticBuffer<PipboyDataManager>::QBuffer();
-template void * BSTSingletonSDMOpStaticBuffer<PipboyManager>::QBuffer();
 template void * BSTSingletonSDMOpStaticBuffer<PlayerControls>::QBuffer();
 template void * BSTSingletonSDMOpStaticBuffer<PlayerRegionState>::QBuffer();
 template void * BSTSingletonSDMOpStaticBuffer<ProcessLists>::QBuffer();
@@ -810,3 +783,8 @@ template BSTArrayIterator<BSTEventSink<DoBeforeNewOrLoadCompletedEvent> *> BSTAr
 template BSTArrayIterator<BSTEventSink<PlayerUpdateEvent> *> BSTArray<BSTEventSink<PlayerUpdateEvent> *, BSTArrayHeapAllocator>::end();
 template BSTArrayIterator<BSTEventSink<MainStatus::StageEvent> *> BSTArray<BSTEventSink<MainStatus::StageEvent> *, BSTArrayHeapAllocator>::end();
 template BSTArrayIterator<BSTEventSink<HUDSubtitleDisplayEvent> *> BSTArray<BSTEventSink<HUDSubtitleDisplayEvent> *, BSTArrayHeapAllocator>::end();
+
+#ifdef BETAVERSION
+template NiPointer<BSFogProperty>::NiPointer(BSFogProperty *);
+template NiPointer<SceneGraph>::NiPointer(SceneGraph *);
+#endif

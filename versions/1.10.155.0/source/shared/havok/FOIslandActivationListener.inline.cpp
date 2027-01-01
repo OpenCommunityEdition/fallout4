@@ -4,4 +4,3 @@ class __declspec(dllexport) BSShaderManager;
 
 #include "bsshader/bsshadermanager.h"
 
-

@@ -4,4 +4,3 @@ class __declspec(dllexport) PipboyCommandResult;
 
 #include "game/interface/companionapp/commands/pipboycommandresult.h"
 
-

@@ -1,0 +1,17 @@
+// The inline functions and templates of headers that the original's compiler wrote out for BGSLOSGenQuadGrid.cpp, because its code used them.
+// Once the code there uses them itself, their lines can go.
+#ifdef BETAVERSION
+#include "bscore/bsscraparray.h"
+#include "bscore/bstarray.h"
+#include "gamebryo/corelibs/nimain/nicolor.h"
+#include "gamebryo/corelibs/nimain/nipoint3.h"
+#endif
+
+#ifdef BETAVERSION
+template unsigned char & BSTArray<unsigned char, BSScrapArrayAllocator>::operator[](unsigned int);
+template void BSTArray<unsigned char, BSScrapArrayAllocator>::ConstructDefaultItems(unsigned int, unsigned int);
+template unsigned short const & BSTArray<unsigned short, BSTArrayHeapAllocator>::GetAt(unsigned int) const;
+template bool BSTArray<unsigned char, BSScrapArrayAllocator>::SetSize(unsigned int);
+template bool BSTArray<NiColorA, BSScrapArrayAllocator>::SetSize(unsigned int);
+template bool BSTArray<NiPoint3, BSScrapArrayAllocator>::SetSize(unsigned int);
+#endif

@@ -64,3 +64,8 @@ template hkbStateMachine::ActiveTransitionInfo & hkArray<hkbStateMachine::Active
 template int hkArrayBase<hkbStateMachine::ActiveTransitionInfo>::getCapacity() const;
 template hkBool hkArrayBase<hkbStateMachine::TransitionInfo>::isEmpty() const;
 template hkbBehaviorGraph::GlobalTransitionData const * hkRefPtr<hkbBehaviorGraph::GlobalTransitionData const>::val() const;
+
+#ifdef BETAVERSION
+template hkBool hkEnum<hkbLayerGenerator::LayerInternalState::FadingState, signed char>::operator!=(hkbLayerGenerator::LayerInternalState::FadingState) const;
+template bool hkFlags<hkbStateMachine::TransitionInfo::TransitionFlags, short>::allAreSet(short) const;
+#endif

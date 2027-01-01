@@ -4,4 +4,3 @@ class __declspec(dllexport) BSShadowFrustumLight;
 
 #include "bsshader/bsshadowfrustumlight.h"
 
-

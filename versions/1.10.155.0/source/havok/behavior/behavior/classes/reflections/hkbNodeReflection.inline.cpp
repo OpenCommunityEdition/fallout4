@@ -4,4 +4,3 @@ class __declspec(dllexport) hkbNode;
 
 #include "havok/source/behavior/behavior/node/hkbnode.h"
 
-

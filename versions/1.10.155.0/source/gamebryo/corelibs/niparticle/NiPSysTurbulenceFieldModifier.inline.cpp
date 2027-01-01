@@ -4,4 +4,3 @@ class __declspec(dllexport) NiPSysTurbulenceFieldModifier;
 
 #include "gamebryo/corelibs/niparticle/nipsysturbulencefieldmodifier.h"
 
-

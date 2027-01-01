@@ -10,4 +10,3 @@ class __declspec(dllexport) BGSSaveLoadScrapBuffer;
 #include "game/savegame/buffers/bgssaveloadbuffer.h"
 #include "game/savegame/buffers/bgsunloadedformbuffer.h"
 
-

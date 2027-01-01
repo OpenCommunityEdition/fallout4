@@ -7,13 +7,11 @@
 #include "bspathfinding/bsfastnavmeshhandles.h"
 #include "bspathfinding/bspathinglocation.h"
 #include "bspathfinding/bspathingnode.h"
-#include "bssystem/bstsmartpointer.h"
 #include "game/ai/combat/combatcontroller.h"
 #include "game/ai/combat/combatdefs.h"
 #include "game/ai/combat/combatdelegate.h"
 #include "game/ai/combat/combatmathutilities.h"
 #include "game/ai/combat/combatobject.h"
-#include "game/ai/combat/combatpathingrequest.h"
 #include "game/ai/combat/combatptr.h"
 #include "game/ai/combat/combattacticalutilities.h"
 #include "game/savegame/buffers/bgsloadgamebuffer.h"
@@ -46,7 +44,6 @@ template BSTArray<BSTTuple<NiPoint3, float>, BSScrapArrayAllocator>::~BSTArray<B
 template BSTArray<CombatMathUtilities::GenericShape, BSTSmallArrayHeapAllocator<320>>::~BSTArray<CombatMathUtilities::GenericShape, BSTSmallArrayHeapAllocator<320>>();
 template BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<320>>::~BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<320>>();
 template BSTArrayConstIterator<BSFastNavmeshEdgeHandle>::~BSTArrayConstIterator<BSFastNavmeshEdgeHandle>();
-template bool BSTSmartPointer<CombatPathingRequest, BSTSmartPointerIntrusiveRefCount>::operator!() const;
 template bool BSTArrayConstIterator<BSFastNavmeshEdgeHandle>::operator!=(BSTArrayConstIterator<BSFastNavmeshEdgeHandle> const &) const;
 template BSTTuple<NiPoint3, float> & BSTArray<BSTTuple<NiPoint3, float>, BSScrapArrayAllocator>::operator[](unsigned int);
 template BSFastNavmeshEdgeHandle & BSTArray<BSFastNavmeshEdgeHandle, BSTArrayHeapAllocator>::operator[](unsigned int);
@@ -83,3 +80,8 @@ template bool BSTArray<CombatMathUtilities::GenericShape, BSTSmallArrayHeapAlloc
 template void CombatObjectT<CombatObject, CombatObjectSaveLoadManager, BGSSaveGameBuffer, BGSLoadGameBuffer>::SkipLoad(BGSLoadGameBuffer *);
 template BSTArrayConstIterator<BSFastNavmeshEdgeHandle> BSTArray<BSFastNavmeshEdgeHandle, BSScrapArrayAllocator>::begin() const;
 template BSTArrayConstIterator<BSFastNavmeshEdgeHandle> BSTArray<BSFastNavmeshEdgeHandle, BSScrapArrayAllocator>::end() const;
+
+#ifdef BETAVERSION
+template void CombatMathUtilities::ShapeCollection::AddShape<CombatMathUtilities::GenericShape>(CombatMathUtilities::GenericShape const &);
+template bool BSTArray<BSFastNavmeshEdgeHandle, BSScrapArrayAllocator>::AppendTo<BSFastNavmeshEdgeHandle, BSScrapArrayAllocator>(BSTArray<BSFastNavmeshEdgeHandle, BSScrapArrayAllocator> &) const;
+#endif

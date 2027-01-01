@@ -12,3 +12,7 @@ template unsigned int BSTArray<NiPointer<QueuedFile>, BSTSmallArrayHeapAllocator
 template unsigned int BSTArray<NiPointer<QueuedFile>, BSTSmallArrayHeapAllocator<40>>::AddUninitialized();
 template void BSTArray<NiPointer<QueuedFile>, BSTSmallArrayHeapAllocator<40>>::DestructItems(unsigned int, unsigned int);
 template NiPointer<QueuedFile> const & BSTArray<NiPointer<QueuedFile>, BSTSmallArrayHeapAllocator<40>>::GetAt(unsigned int) const;
+
+#ifdef BETAVERSION
+template BSTArray<NiPointer<QueuedFile>, BSTSmallArrayHeapAllocator<40>>::~BSTArray<NiPointer<QueuedFile>, BSTSmallArrayHeapAllocator<40>>();
+#endif

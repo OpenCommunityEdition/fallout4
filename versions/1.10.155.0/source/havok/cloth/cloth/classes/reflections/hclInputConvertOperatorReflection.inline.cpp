@@ -4,4 +4,3 @@ class __declspec(dllexport) hclInputConvertOperator;
 
 #include "havok/cloth/cloth/operator/convert/hclinputconvertoperator.h"
 
-

@@ -4,4 +4,3 @@ class __declspec(dllexport) NiPSysRotationModifier;
 
 #include "gamebryo/corelibs/niparticle/nipsysrotationmodifier.h"
 
-

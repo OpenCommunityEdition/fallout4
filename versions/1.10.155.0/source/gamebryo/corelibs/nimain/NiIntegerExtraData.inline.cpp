@@ -4,4 +4,3 @@ class __declspec(dllexport) NiIntegerExtraData;
 
 #include "gamebryo/corelibs/nimain/niintegerextradata.h"
 
-

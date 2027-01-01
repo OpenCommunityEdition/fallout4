@@ -394,7 +394,6 @@
 "?EffectItem_IsHostile@EffectItem@f4m_140c703b0@@QEBA_NXZ": "?IsHostile@EffectItem@@QEAA_NXZ",
 "?EffectItem_IsUsageMonitorEffect@f4m_140c6e050@@YA_K_K00@Z": "?IsUsageMonitorEffect@EffectItem@@QEAA_NXZ",
 "?EffectSetting_GetResistanceVariable@f4m_140c6f150@@YAPEAXPEAUEffectOwner@1@@Z": "?GetResistanceVariable@EffectSetting@@QEBAPEBVActorValueInfo@@XZ",
-"?EffectSetting_HasConditions@f4m_140c72dd0@@YA_NPEAUObj@1@@Z": "?HasConditions@EffectSetting@@QEBA_NXZ",
 "?EmptyIdentifierSC_f@f4m_142a96e80@@3PAEA": "EmptyIdentifierSC",
 "?ExtraDataList_GetEnchantment@f4m_140c71d40@@YAPEAXPEAUOwner@1@@Z": "?GetEnchantment@ExtraDataList@@QEBAPEAVEnchantmentItem@@XZ",
 "?ExtraDataList_GetInstanceData@f4m_140c71d40@@YAPEAUNode@1@PEAUOwner@1@@Z": "?GetInstanceData@ExtraDataList@@QEBAPEAVTBO_InstanceData@@XZ",

@@ -526,15 +526,6 @@ void* BGSAIWorldLocationInteriorCell_scalar_deleting_destructor(void* object, ui
 }
 }   // namespace f4m_140007ac0
 
-// @f4 0x140007b80
-// BGSAIWorldLocationInteriorCell::GetPathingOrientAtEndTolerance   bgsaiworldlocationcell.h:62
-namespace f4m_140007b80 {
-float BGSAIWorldLocationInteriorCell_GetPathingOrientAtEndTolerance()
-{
-    return 3.402823466e+38f;
-}
-}   // namespace f4m_140007b80
-
 // @f4 0x14299fde0
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryD   bsresourcestreamer.h:162
 namespace f4m_14299fdf0 {

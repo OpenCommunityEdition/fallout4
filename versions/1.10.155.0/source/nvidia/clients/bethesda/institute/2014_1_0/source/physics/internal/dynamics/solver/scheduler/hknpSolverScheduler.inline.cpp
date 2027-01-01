@@ -11,6 +11,9 @@ struct __declspec(dllexport) hknpSolverSchedulerTaskData;
 #include "havok/source/common/base/thread/task/hktaskgraph.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/physics/physics/dynamics/solver/hknpconstraintsolver.h"
+#ifdef BETAVERSION
+#include "havok/source/common/base/types/hkhandle.h"
+#endif
 
 template hkTaskGraph::Dependency * hkAllocateStack<hkTaskGraph::Dependency>(int, char const *);
 template void hkDeallocateStack<hkTaskGraph::Dependency>(hkTaskGraph::Dependency *, int);
@@ -22,3 +25,9 @@ template hkTaskGraph::Dependency & hkArrayBase<hkTaskGraph::Dependency>::operato
 template unsigned int hkFlags<hknpCsJacGridSchedulerInfo::FlagBits, int>::anyIsSet(int) const;
 template int hkArrayBase<hknpSolverSchedulerTask>::getSize() const;
 template hkBool hkLocalArray<hkTaskGraph::Dependency>::wasReallocated() const;
+
+#ifdef BETAVERSION
+template hkHandle<unsigned short, 65535, hkTaskGraph::TaskIdDiscriminant> & hkArrayBase<hkHandle<unsigned short, 65535, hkTaskGraph::TaskIdDiscriminant>>::operator[](int);
+template int hkArrayBase<hkTaskGraph::Dependency>::getSize() const;
+template unsigned short hkHandle<unsigned short, 65535, hkTaskGraph::TaskIdDiscriminant>::value() const;
+#endif

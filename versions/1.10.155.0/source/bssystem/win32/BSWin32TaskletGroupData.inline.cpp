@@ -4,4 +4,3 @@ class __declspec(dllexport) BSTaskletGroup;
 
 #include "bssystem/bstaskletgroup.h"
 
-

@@ -6,4 +6,3 @@ class __declspec(dllexport) NiMatrix3;
 #include "bsmain/bsocclusionplane.h"
 #include "gamebryo/corelibs/nimain/nimatrix3.h"
 
-

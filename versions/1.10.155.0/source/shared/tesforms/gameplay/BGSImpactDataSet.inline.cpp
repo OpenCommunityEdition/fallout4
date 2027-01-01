@@ -163,3 +163,8 @@ template void BSTScrapSet<BGSImpactData *>::Entry::SetValue(BGSImpactData *const
 template void BSTScrapSet<BGSTextureSet *>::Entry::SetValue(BGSTextureSet *const &);
 template void BSTBTreePolicy<BGSImpactData *, BGSImpactData *, BSTScrapSet<BGSImpactData *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::ShiftRight(BSTBTreePolicy<BGSImpactData *, BGSImpactData *, BSTScrapSet<BGSImpactData *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node *, unsigned int, unsigned int);
 template void BSTBTreePolicy<BGSTextureSet *, BGSTextureSet *, BSTScrapSet<BGSTextureSet *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::ShiftRight(BSTBTreePolicy<BGSTextureSet *, BGSTextureSet *, BSTScrapSet<BGSTextureSet *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node *, unsigned int, unsigned int);
+
+#ifdef BETAVERSION
+template bool BSTBTreePolicy<BGSImpactData *, BGSImpactData *, BSTScrapSet<BGSImpactData *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::SetAtIfNotPresentImpl(BGSImpactData *const &, BGSImpactData *const &);
+template bool BSTBTreePolicy<BGSTextureSet *, BGSTextureSet *, BSTScrapSet<BGSTextureSet *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::SetAtIfNotPresentImpl(BGSTextureSet *const &, BGSTextureSet *const &);
+#endif

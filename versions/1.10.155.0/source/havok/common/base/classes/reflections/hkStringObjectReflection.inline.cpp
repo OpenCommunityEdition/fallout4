@@ -4,4 +4,3 @@ class __declspec(dllexport) hkStringObject;
 
 #include "havok/common/base/container/string/hkstringobject.h"
 
-

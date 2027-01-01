@@ -4,4 +4,3 @@ class __declspec(dllexport) hkcdShape;
 
 #include "havok/geometry/collide/shapes/hkcdshape.h"
 
-

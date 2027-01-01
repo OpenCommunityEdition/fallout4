@@ -6,4 +6,3 @@ class __declspec(dllexport) NiPSysEmitterInitialRadiusCtlr;
 #include "gamebryo/corelibs/niparticle/nipsysemitter.h"
 #include "gamebryo/corelibs/niparticle/nipsysemitterinitialradiusctlr.h"
 
-

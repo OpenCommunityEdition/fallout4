@@ -4,4 +4,3 @@ class __declspec(dllexport) NiLinColorKey;
 
 #include "gamebryo/corelibs/nianimation/nilincolorkey.h"
 
-

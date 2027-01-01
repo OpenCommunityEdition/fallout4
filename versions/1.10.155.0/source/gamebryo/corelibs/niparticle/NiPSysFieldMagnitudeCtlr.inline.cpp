@@ -6,4 +6,3 @@ class __declspec(dllexport) NiPSysFieldMagnitudeCtlr;
 #include "gamebryo/corelibs/niparticle/nipsysfieldmagnitudectlr.h"
 #include "gamebryo/corelibs/niparticle/nipsysfieldmodifier.h"
 
-

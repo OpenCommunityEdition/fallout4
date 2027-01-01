@@ -329,5 +329,25 @@
 "InitSDM_2_destroy_autoRegBGSProcedureForceGreet": "`BGSProcedureForceGreet::InitSDM'::`2'::`dynamic atexit destructor for 'autoRegBGSProcedureForceGreet''",
 "atexit_f": "atexit",
 "autoRegBGSProcedureForceGreet_f": "autoRegBGSProcedureForceGreet"
+},
+"4": {
+"?BGSPackageDataTopic_QData@f4m_1406e19e0@@YAPEAXPEAUUnkObject@1@@Z": "?QData@BGSPackageDataTopic@@QEBAAEBVBGSTopicSubtypeUnion@@XZ",
+"BGSProcedureForceGreet_InitActorLocation": "?InitActorLocation@BGSProcedureForceGreet@@UEBAXAEAVBGSProcessContext@@AEAVBGSVisitProceduresInitActorLocation@@@Z",
+"BGSProcedureTyped_ProcedureTypeName": "?ProcedureTypeName@?$BGSProcedureTyped@VBGSProcedureBase@@$1?kProcedureForceGreetParamTypes@@3QBUBGSProcedureParamInfo@@B@@1VBSFixedString@@A",
+"BGSProcedureTyped_QExpectedParamType": "?QExpectedParamType@?$BGSProcedureTyped@VBGSProcedureBase@@$1?kProcedureForceGreetParamTypes@@3QBUBGSProcedureParamInfo@@B@@EEBAAEBVIPackageDataTypeCheck@@I@Z",
+"BGSVisitProceduresInitActorLocation_SetInitialLocation": "?SetInitialLocation@BGSVisitProceduresInitActorLocation@@QEAAXPEBVIAIWorldLocation@@@Z",
+"BSCRC32_GenerateCRC": "?GenerateCRC@BSCRC32@@YAXAEAI_KI@Z",
+"BSFixedString_ctor_2": "??0BSFixedString@@QEAA@PEBD@Z",
+"BSFixedString_dtor": "??1BSFixedString@@QEAA@XZ",
+"BSFixedString_op_assign": "??4BSFixedString@@QEAAAEAV0@$$QEAV0@@Z",
+"BSTScatterTableBase_Rehash": "?Rehash@?$BSTScatterTableBase@U?$BSTScatterTableTraits@VBSFixedString@@PEBU?$IBSTCreator@VIProcedure@@@@UBSTScatterTableDefaultKVStorage@@U?$BSTScatterTableDefaultHashPolicy@VBSFixedString@@@@U?$Allocator@U?$BSTScatterTableEntry@VBSFixedString@@PEBU?$IBSTCreator@VIProcedure@@@@UBSTScatterTableDefaultKVStorage@@@@@?$BSTStaticHashMapBase@VBSFixedString@@PEBU?$IBSTCreator@VIProcedure@@@@$0BAA@UBSTScatterTableDefaultHashPolicy@@@@$0BAA@@@@@AEAAXXZ",
+"BSTScatterTableKernel_SetAt": "??$SetAt@UNoOpPreviousValueFunctor@?$BSTScatterTableKernel@U?$BSTScatterTableTraits@VBSFixedString@@PEBU?$IBSTCreator@VIProcedure@@@@UBSTScatterTableDefaultKVStorage@@U?$BSTScatterTableDefaultHashPolicy@VBSFixedString@@@@U?$Allocator@U?$BSTScatterTableEntry@VBSFixedString@@PEBU?$IBSTCreator@VIProcedure@@@@UBSTScatterTableDefaultKVStorage@@@@@?$BSTStaticHashMapBase@VBSFixedString@@PEBU?$IBSTCreator@VIProcedure@@@@$0BAA@UBSTScatterTableDefaultHashPolicy@@@@$0BAA@@@@@@?$BSTScatterTableKernel@U?$BSTScatterTableTraits@VBSFixedString@@PEBU?$IBSTCreator@VIProcedure@@@@UBSTScatterTableDefaultKVStorage@@U?$BSTScatterTableDefaultHashPolicy@VBSFixedString@@@@U?$Allocator@U?$BSTScatterTableEntry@VBSFixedString@@PEBU?$IBSTCreator@VIProcedure@@@@UBSTScatterTableDefaultKVStorage@@@@@?$BSTStaticHashMapBase@VBSFixedString@@PEBU?$IBSTCreator@VIProcedure@@@@$0BAA@UBSTScatterTableDefaultHashPolicy@@@@$0BAA@@@@@QEAA_NPEAU?$BSTScatterTableEntry@VBSFixedString@@PEBU?$IBSTCreator@VIProcedure@@@@UBSTScatterTableDefaultKVStorage@@@@IAEBVBSFixedString@@AEBQEBU?$IBSTCreator@VIProcedure@@@@AEAUNoOpPreviousValueFunctor@0@@Z",
+"BSTSingletonImplicit_QInstance_2": "?QInstance@?$BSTSingletonImplicit@V?$BSTFactoryManager@VBSFixedString@@U?$IBSTCreator@VIProcedure@@@@$0BAA@VBSTSingletonImplicit@@@@@@SAAEAV?$BSTFactoryManager@VBSFixedString@@U?$IBSTCreator@VIProcedure@@@@$0BAA@VBSTSingletonImplicit@@@@XZ",
+"BSTSmartPointerPrivate_IfHelperDummy": "?IfHelperDummy@BSTSmartPointerPrivate@@YAXXZ",
+"DAT_14373e338": "?kProcedureForceGreetParamTypes@@3QBUBGSProcedureParamInfo@@B+0x8",
+"DAT_145a05448": "$S14",
+"InitSDM_2_destroy_autoRegBGSProcedureForceGreet": "`BGSProcedureForceGreet::InitSDM'::`2'::`dynamic atexit destructor for 'autoRegBGSProcedureForceGreet''",
+"atexit_f": "atexit",
+"autoRegBGSProcedureForceGreet_f": "autoRegBGSProcedureForceGreet"
 }
 }

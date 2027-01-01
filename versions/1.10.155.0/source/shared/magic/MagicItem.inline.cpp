@@ -1,7 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for MagicItem.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
-namespace BSModelDB { class __declspec(dllexport) QueuedHandles; }
 class __declspec(dllexport) MagicItemTraversalFunctor;
+namespace BSModelDB { class __declspec(dllexport) QueuedHandles; }
 class __declspec(dllexport) ActorValueInfo;
 class __declspec(dllexport) MagicItemFindFunctor;
 class __declspec(dllexport) IOTask;
@@ -64,3 +64,8 @@ template void BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits
 template void * BSTSmallArrayHeapAllocator<48>::QBuffer();
 template struct Emit<int (MagicItem::Data::*)() const, &MagicItem::Data::QCostOverride>;
 template void BSTSmartPointerGamebryoRefCount<QueuedFile>::Release(QueuedFile *);
+
+#ifdef BETAVERSION
+template unsigned int BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>, 2>::DoGetBusyHandleCount();
+template unsigned int BSTSmallArrayHeapAllocator<48>::QAllocSize() const;
+#endif

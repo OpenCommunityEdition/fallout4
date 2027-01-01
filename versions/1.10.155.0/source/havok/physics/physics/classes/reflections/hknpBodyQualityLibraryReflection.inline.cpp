@@ -4,4 +4,3 @@ class __declspec(dllexport) hknpBodyQualityLibrary;
 
 #include "havok/physics/physics/dynamics/body/hknpbodyqualitylibrary.h"
 
-

@@ -4,4 +4,3 @@ class __declspec(dllexport) hknpMaterialLibrary;
 
 #include "havok/source/physics/physics/dynamics/material/hknpmateriallibrary.h"
 
-

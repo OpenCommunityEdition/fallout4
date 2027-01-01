@@ -555,15 +555,3 @@ int lambda_e926cdb3_op_call(Target* self, void* ctx)
     return 1;
 }
 }   // namespace f4m_140888e40
-
-// @f4 0x14088d7f0
-// CombatBlackboardMember<CombatBlackboardMemberBase,AITimeStamp>::MergeObjects   combatblackboard.inl:470
-namespace f4m_14088d800 {
-// src: reasoned name (std::max on floats, written out; the first parameter is unused). Keeps the larger of the two
-// values in the first.
-void CombatBlackboardMember_MergeObjects(void* owner, float* value, const float* other)
-{
-    const float* larger = (*value < *other) ? other : value;
-    *value = *larger;
-}
-}   // namespace f4m_14088d800

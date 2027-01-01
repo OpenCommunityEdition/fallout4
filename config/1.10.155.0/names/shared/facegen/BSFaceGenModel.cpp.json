@@ -73,8 +73,6 @@
 "?BSFaceGenModelExtraData_sTag@f4m_142a53ab0@@3_KA": "?sTag@BSFaceGenModelExtraData@@2VBSFixedString@@A",
 "?BSFaceGenModelExtraData_sTag@f4m_142bb7430@@3DA": "?sTag@BSFaceGenModelExtraData@@2VBSFixedString@@A",
 "?BSFaceGenModelExtraData_scalar_deleting_destructor@f4m_14067fbe0@@YAPEAXPEAUObject@1@H@Z": "??_EBSFaceGenModelExtraData@@UEAAPEAXI@Z",
-"?BSFaceGenModelMeshData_GetTri@Object_14067fd20@f4m_14067fd20@@QEAAPEAUPart_14067fd20@2@XZ": "?GetTri@BSFaceGenModelMeshData@@QEBAAEBV?$BSTSmartPointer@VTriData@TRI@BSFaceGenDB@@UBSTSmartPointerIntrusiveRefCount@@@@XZ",
-"?BSFaceGenModelMeshData_QTriData@f4m_14067fd60@@YA_KPEAUObject@1@@Z": "?QTriData@BSFaceGenModelMeshData@@QEBAAEBUFffTriFileDataS@@XZ",
 "?BSFaceGenModel_ApplyMorphToExistingMesh@f4m_14067eeb0@@YA_NPEAUActionContext@1@PEAUActionSource@1@PEAUActionArgument@1@PEAUActionTarget@1@M_N@Z": "?ApplyMorphToExistingMesh@BSFaceGenModel@@QEAA_NAEBVBSFixedString@@PEAVTESModelTri@@AEAV?$NiPointer@VBSTriShape@@@@M_N@Z",
 "?BSFaceGenModel_ApplyMorphToNewMesh@f4m_14067eeb0@@YA_NPEAUActionContext@1@PEAUActionSource@1@PEAUActionArgument@1@PEAUActionTarget@1@M@Z": "?ApplyMorphToNewMesh@BSFaceGenModel@@QEAA_NAEBVBSFixedString@@PEAVTESModelTri@@AEAV?$NiPointer@VBSTriShape@@@@M@Z",
 "?BSFaceGenModel_CreateNewMesh@f4m_14067eeb0@@YA_NPEAUActionContext@1@PEAUActionTarget@1@@Z": "?CreateNewMesh@BSFaceGenModel@@QEAA_NAEAV?$NiPointer@VBSTriShape@@@@@Z",

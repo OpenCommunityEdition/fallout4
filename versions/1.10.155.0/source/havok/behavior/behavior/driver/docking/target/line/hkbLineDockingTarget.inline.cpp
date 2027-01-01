@@ -4,4 +4,3 @@ class __declspec(dllexport) hkbDockingTarget;
 
 #include "havok/source/behavior/behavior/driver/docking/target/hkbdockingtarget.h"
 
-

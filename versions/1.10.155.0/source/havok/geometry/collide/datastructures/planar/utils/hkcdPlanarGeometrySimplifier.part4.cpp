@@ -342,59 +342,6 @@ void hkArrayBase_pushBack(PtrArray_141ff0b40* array, void* lock, void** value)
 }
 }   // namespace f4m_141ff0b40
 
-// @f4 0x141ff0b90
-// hkArrayBase<hkHandle<unsigned int,0,hkcdVertexGeometry::VPolygonCollectionBase::VPolygonIdDiscriminant> >::_reserve   hkarray.inl:76
-namespace f4m_141ff0ba0 {
-namespace hkcdVertexGeometry {
-class VPolygonCollectionBase {
-public:
-    struct VPolygonIdDiscriminant;
-};
-}
-
-class hkMemoryAllocator;
-
-struct hkResult {
-    enum Enum { HK_SUCCESS = 0, HK_FAILURE = 1 };
-    Enum m_enum;
-    ~hkResult() {}
-};
-
-struct hkArrayUtil {
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int capacity, int elementSize);
-};
-
-template <typename T, int N, typename D>
-struct hkHandle;
-
-template <typename T>
-class hkArrayBase {
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    hkResult _reserve(hkMemoryAllocator& alloc, int n);
-};
-
-template <>
-// src: PC_PDB_2019 0x141ff0ba0
-hkResult hkArrayBase<hkHandle<unsigned int, 0, hkcdVertexGeometry::VPolygonCollectionBase::VPolygonIdDiscriminant> >::_reserve(hkMemoryAllocator& alloc, int n)
-{
-    int capacity = m_capacityAndFlags & 0x3fffffff;
-    if (capacity < n) {
-        int newCapacity = n;
-        if (n < capacity * 2) {
-            newCapacity = capacity * 2;
-        }
-        return hkArrayUtil::_reserve(alloc, this, newCapacity, 4);
-    }
-    hkResult result;
-    result.m_enum = hkResult::HK_SUCCESS;
-    return result;
-}
-}   // namespace f4m_141ff0ba0
-
 // @f4 0x141ff0be0
 // hkArrayBase<hkndPlanarSimplificationImpl::EdgePolyPair>::_reserve   hkarray.inl:76
 namespace f4m_141ff0bf0 {
@@ -430,42 +377,6 @@ HashSlot_141ff0bf0* hkArrayBase_reserve(HashTable_141ff0bf0* table, HashSlot_141
     return slot;
 }
 }   // namespace f4m_141ff0bf0
-
-// @f4 0x141ff0c30
-// hkArrayBase<hkHandle<unsigned int,0,hkcdVertexGeometry::VPolygonCollectionBase::VPolygonIdDiscriminant> >::_setSize   hkarray.inl:310
-namespace f4m_141ff0c40 {
-class hkMemoryAllocator {};
-struct hkResult {
-    int m_enum;
-    hkResult(int e = 0) : m_enum(e) {}
-};
-struct hkArrayUtil {
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
-};
-struct Elem_141ff0c40 {
-    uint8_t unk00[4];
-};
-template <typename T>
-class hkArrayBase {
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-    void _setSize(hkMemoryAllocator& alloc, int n);
-};
-
-// src: PC_PDB_2019 0x141ff0c40
-template <>
-void hkArrayBase<Elem_141ff0c40>::_setSize(hkMemoryAllocator& alloc, int n) {
-    int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < n) {
-        int cap2 = 2 * cap;
-        int newCap = (n < cap2) ? cap2 : n;
-        hkArrayUtil::_reserve(alloc, this, newCap, static_cast<int>(sizeof(Elem_141ff0c40)));
-    }
-    m_size = n;
-}
-}   // namespace f4m_141ff0c40
 
 // @f4 0x141ff0c90
 // hkArrayBase<hkndPlanarSimplificationImpl::EdgePolyPair>::_setSize   hkarray.inl:310
@@ -655,89 +566,6 @@ void hkArray_pushBack(EntryArray_141ff0f90* array, const uint64_t* value)
     ++array->size;
 }
 }   // namespace f4m_141ff0f90
-
-// @f4 0x141ff0fe0
-// hkArray<hkHandle<unsigned int,0,hkcdVertexGeometry::VPolygonCollectionBase::VPolygonIdDiscriminant>,hkContainerHeapAllocator>::reserve   hkarray.h:346
-namespace f4m_141ff0ff0 {
-struct HashSlot_141ff0bf0;
-struct HashTable_141ff0bf0;
-
-struct HashSlot
-{
-    uint32_t value;
-};
-
-struct HashTable
-{
-    int unk00;
-    int unk04;
-    int unk08;
-    uint32_t count;
-};
-extern uint32_t hkContainerHeapAllocator_s_alloc;
-void hkArrayUtil_reserve(HashSlot_141ff0bf0*,void*,HashTable_141ff0bf0*,int,int);
-
-HashSlot* hkArray_reserve(HashTable* table, HashSlot* slot, int capacity)
-{
-    const int count = table->count & 0x3FFFFFFF;
-    if (count < capacity)
-    {
-        const int doubled = count * 2;
-        if (capacity < doubled)
-            capacity = doubled;
-        hkArrayUtil_reserve((HashSlot_141ff0bf0*)slot, &hkContainerHeapAllocator_s_alloc, (HashTable_141ff0bf0*)table, capacity, 4);
-    }
-    else
-    {
-        slot->value = 0;
-    }
-    return slot;
-}
-}   // namespace f4m_141ff0ff0
-
-// @f4 0x141ff1040
-// hkArray<hkHandle<unsigned int,0,hkcdVertexGeometry::VPolygonCollectionBase::VPolygonIdDiscriminant>,hkContainerHeapAllocator>::setSize   hkarray.h:348
-namespace f4m_141ff1050 {
-class hkMemoryAllocator {};
-struct hkResult {
-    int m_enum;
-    hkResult(int e = 0) : m_enum(e) {}
-};
-struct hkArrayUtil {
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
-};
-extern "C" hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-struct Alloc_141ff1050 {
-    static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
-};
-struct Elem_141ff1050 {
-    uint8_t unk00[4];
-};
-template <typename T>
-class hkArrayBase {
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-template <typename T, typename Alloc>
-class hkArray : public hkArrayBase<T> {
-public:
-    void setSize(int n);
-};
-
-// src: PC_PDB_2019 0x141ff1050
-template <>
-void hkArray<Elem_141ff1050, Alloc_141ff1050>::setSize(int n) {
-    int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < n) {
-        int cap2 = 2 * cap;
-        int newCap = (n < cap2) ? cap2 : n;
-        hkArrayUtil::_reserve(Alloc_141ff1050::get(), this, newCap, static_cast<int>(sizeof(Elem_141ff1050)));
-    }
-    m_size = n;
-}
-}   // namespace f4m_141ff1050
 
 // @f4 0x141ff10a0
 // hkArray<hkndPlanarSimplificationImpl::EdgePolyPair,hkContainerHeapAllocator>::setSize   hkarray.h:348

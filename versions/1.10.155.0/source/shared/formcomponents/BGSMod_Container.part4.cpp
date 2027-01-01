@@ -2721,30 +2721,6 @@ S* BSTDataBuffer_ctor(S* self)
 }
 }   // namespace f4m_14004db00
 
-// @f4 0x14004dca0
-// BGSMod::Property::Mod::Mod   bgsmod_property.h:158
-namespace f4m_14004dca0 {
-struct Obj_14004dca0
-{
-    char pad00[8];
-    uint32_t index : 11;    // 0x08
-    uint32_t extra : 5;
-    uint32_t high : 16;
-    uint16_t word0c;        // 0x0c
-};
-
-void Property_Mod_ClearData(Obj_14004dca0* self);
-
-Obj_14004dca0* Property_Mod_ctor(Obj_14004dca0* self, uint32_t value)
-{
-    self->index = value;
-    self->extra = 0;
-    self->word0c = 0;
-    Property_Mod_ClearData(self);
-    return self;
-}
-}   // namespace f4m_14004dca0
-
 // @f4 0x14004dd10
 // BSScrapArray<BSTTuple<BGSKeyword const *,unsigned int> >::~BSScrapArray<BSTTuple<BGSKeyword const *,unsigned int> >
 namespace f4m_14004dd10 {

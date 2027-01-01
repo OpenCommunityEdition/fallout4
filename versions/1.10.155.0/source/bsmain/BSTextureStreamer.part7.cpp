@@ -11813,50 +11813,6 @@ bool BSTextureStreamer_Manager_TryAddToBatch(uint8_t* self, uint8_t* a1, uint8_t
 }
 }   // namespace f4m_141cbad00
 
-// @f4 0x141cbadd0
-// BSBTreeFile::PGFSEDL<BSTextureStreamer::NativeDesc<BSGraphics::TextureHeader>,BSResource::ID,4096>::TryInsertAt   bstbtreefile.h:1837
-namespace f4m_141cbade0 {
-struct Element_141cbade0
-{
-    char data[0x80];
-};
-
-struct Source_141cbade0;
-
-void BSTextureStreamer_NativeDesc_ctor(Element_141cbade0* element, const Source_141cbade0* source) throw();
-
-struct Table_141cbade0
-{
-    bool BSBTreeFile_PGFSEDL_TryInsertAt(const Source_141cbade0* source, uint32_t index);
-
-    Element_141cbade0 elements[0x1f];   // 0x00
-    char pad[0x7c];
-    uint32_t count : 31;                // 0xffc
-    uint32_t flag : 1;
-};
-
-bool Table_141cbade0::BSBTreeFile_PGFSEDL_TryInsertAt(const Source_141cbade0* source, uint32_t index)
-{
-    uint32_t used = count;
-    if (used < 30)
-    {
-        uint32_t tail = used - index;
-        if (tail != 0)
-        {
-            Element_141cbade0* from = &elements[index];
-            memmove_s(from + 1, tail << 7, from, tail << 7);
-        }
-        Element_141cbade0* slot = &elements[index];
-        if (slot)
-            BSTextureStreamer_NativeDesc_ctor(slot, source);
-        count = used + 1;
-        flag = 1;
-        return true;
-    }
-    return false;
-}
-}   // namespace f4m_141cbade0
-
 // @f4 0x141cbae60
 // BSBTreeFile::PGFSEDL<BSTextureStreamer::NativeDesc<BSGraphics::TextureHeader>,BSResource::ID,4096>::TryRemoveAt   bstbtreefile.h:1990
 namespace f4m_141cbae70 {

@@ -6,4 +6,3 @@ class __declspec(dllexport) hknpPrepareNarrowPhaseTask;
 #include "havok/physics/physics/dynamics/simulation/multithreaded/hknppreparenarrowphasetask.h"
 #include "havok/physics/physics/dynamics/solver/hknpsolverdata.h"
 
-

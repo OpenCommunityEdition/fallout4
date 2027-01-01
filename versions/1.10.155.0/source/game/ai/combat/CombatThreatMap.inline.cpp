@@ -22,6 +22,10 @@ class __declspec(dllexport) BGSAttackData;
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/ai/bgsattackdata.h"
+#ifdef BETAVERSION
+#include "bscore/bstarrayalg.h"
+#include "game/ai/combat/combatthreatmap.local.h"
+#endif
 
 template bool BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, NiPointer<CombatThreat>, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, NiPointer<CombatThreat>, BSTScatterTableDefaultKVStorage>>, 8>>::ConditionalRemoveAt<BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, NiPointer<CombatThreat>, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, NiPointer<CombatThreat>, BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchExtractValueFunctor>(BSTScatterTableEntry<unsigned int, NiPointer<CombatThreat>, BSTScatterTableDefaultKVStorage> *, unsigned int, unsigned int const &, BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, NiPointer<CombatThreat>, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, NiPointer<CombatThreat>, BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchExtractValueFunctor &);
 template void BSTArray<NiPointer<CombatThreat>, BSScrapArrayAllocator>::ConstructItems<NiPointer<CombatThreat> const &>(unsigned int, unsigned int, NiPointer<CombatThreat> const &);
@@ -150,3 +154,20 @@ template bool BSTScatterTableBase<BSTScatterTableTraits<unsigned int, NiPointer<
 template void BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, NiPointer<CombatThreat>, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, NiPointer<CombatThreat>, BSTScatterTableDefaultKVStorage>>, 8>>::SetTableCounters(unsigned int);
 template void BSTScatterTableDefaultKVStorage<unsigned int, NiPointer<CombatThreat>>::SetValue(NiPointer<CombatThreat> const &);
 template void BSTScatterTableEntry<unsigned int, NiPointer<CombatThreat>, BSTScatterTableDefaultKVStorage>::SetValue(NiPointer<CombatThreat> const &);
+
+#ifdef BETAVERSION
+template bool BSTArray<NiPointer<CombatThreat>, BSTArrayHeapAllocator>::CopyTo<NiPointer<CombatThreat>, BSScrapArrayAllocator>(BSTArray<NiPointer<CombatThreat>, BSScrapArrayAllocator> &) const;
+template unsigned int Find<NiPointer<CombatThreat>, ArrayEqualFunctor<NiPointer<CombatThreat>, NiPointer<CombatThreat>>, BSScrapArrayAllocator, NiPointer<CombatThreat>>(BSTArray<NiPointer<CombatThreat>, BSScrapArrayAllocator> const &, NiPointer<CombatThreat> const &, unsigned int, ArrayEqualFunctor<NiPointer<CombatThreat>, NiPointer<CombatThreat>> const &);
+template unsigned int FindFirstGreaterEqualSorted<NiPointer<CombatThreat>, SortThreatFunctor, BSScrapArrayAllocator, NiPointer<CombatThreat>>(BSTArray<NiPointer<CombatThreat>, BSScrapArrayAllocator> const &, NiPointer<CombatThreat> const &, SortThreatFunctor const &);
+template bool IsInArray<NiPointer<CombatThreat>, ArrayEqualFunctor<NiPointer<CombatThreat>, NiPointer<CombatThreat>>, BSScrapArrayAllocator, NiPointer<CombatThreat>>(BSTArray<NiPointer<CombatThreat>, BSScrapArrayAllocator> const &, NiPointer<CombatThreat> const &, ArrayEqualFunctor<NiPointer<CombatThreat>, NiPointer<CombatThreat>> const &);
+template bool IsInArray<NiPointer<CombatThreat>, BSScrapArrayAllocator, NiPointer<CombatThreat>>(BSTArray<NiPointer<CombatThreat>, BSScrapArrayAllocator> const &, NiPointer<CombatThreat> const &);
+template unsigned int SortedInsert<NiPointer<CombatThreat>, SortThreatFunctor, BSScrapArrayAllocator>(BSTArray<NiPointer<CombatThreat>, BSScrapArrayAllocator> &, NiPointer<CombatThreat> const &, SortThreatFunctor const &);
+template unsigned int BSTArray<NiPointer<CombatThreat>, BSScrapArrayAllocator>::Add(NiPointer<CombatThreat> const &);
+template unsigned int BSTArray<NiPointer<CombatThreat>, BSScrapArrayAllocator>::AddUninitialized();
+template void BSTArray<NiPointer<CombatThreat>, BSScrapArrayAllocator>::ConstructDefaultItems(unsigned int, unsigned int);
+template unsigned int BSTArray<NiPointer<CombatThreat>, BSScrapArrayAllocator>::QAllocSize() const;
+template bool BSTArray<NiPointer<CombatThreat>, BSScrapArrayAllocator>::SetAllocSize(unsigned int);
+template bool BSTArray<NiPointer<CombatThreat>, BSScrapArrayAllocator>::SetSize(unsigned int);
+template BSTArrayConstIterator<NiPointer<CombatThreat>> BSTArray<NiPointer<CombatThreat>, BSTArrayHeapAllocator>::begin() const;
+template BSTArrayConstIterator<NiPointer<CombatThreat>> BSTArray<NiPointer<CombatThreat>, BSTArrayHeapAllocator>::end() const;
+#endif

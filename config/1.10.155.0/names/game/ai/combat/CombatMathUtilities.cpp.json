@@ -832,7 +832,6 @@
 "?NiPoint3_ZERO@f4m_1408c8ed0@@3VNiPoint3@1@B": "?ZERO@NiPoint3@@2V1@B",
 "?QueryPair_1408c4f40@f4m_1408c4f40@@YAXPEAX0@Z": "?CheckIntersection@CombatMathUtilities@@YA_NAEBVLine@1@AEBVBox@1@@Z",
 "?QueryPair_1408c51a0@f4m_1408c51a0@@YAXPEAX0@Z": "?CheckIntersection@CombatMathUtilities@@YA_NAEBVLineSegment@1@AEBVBox@1@@Z",
-"?RemoveAllEqual_f@ElementArray_140987ec0@f4m_140987ec0@@QEAAIAEBGAEBQ6A_NPEAUElement_140987ec0@2@G@Z@Z": "??$RemoveAllEqual@VGenericShape@CombatMathUtilities@@P6A_NAEBV12@G@ZV?$BSTSmallArrayHeapAllocator@$0BEA@@@G@@YAIAEAV?$BSTArray@VGenericShape@CombatMathUtilities@@V?$BSTSmallArrayHeapAllocator@$0BEA@@@@@AEBGAEBQ6A_NAEBVGenericShape@CombatMathUtilities@@G@Z@Z",
 "?RotateVector@BSUtilities@f4m_1408c4520@@SAXAEBVNiPoint3@2@MAEAV32@I@Z": "?RotateVector@BSUtilities@@SAXAEBVNiPoint3@@MAEAV2@I@Z",
 "?Save@CombatMathUtilities@f4m_1408c9cb0@@YAXPEAVBGSSaveGameBuffer@2@AEBVShape@12@@Z": "?Save@CombatMathUtilities@@YAXPEAVBGSSaveGameBuffer@@AEBVShape@1@@Z",
 "?SaveGame@?$CombatFlagsT@D@f4m_1408c9cb0@@QEBAXPEAVBGSSaveGameBuffer@2@@Z": "?SaveGame@?$CombatFlagsT@D@@QEBAXPEAVBGSSaveGameBuffer@@@Z",

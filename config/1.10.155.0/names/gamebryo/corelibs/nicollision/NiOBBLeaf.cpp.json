@@ -38,7 +38,6 @@
 "?NiOBBox_TestIntersection@Bounds@f4m_141c05ca0@@QEAAHAEBU12@@Z": "?TestIntersection@NiOBBox@@QEAAHAEBV1@@Z",
 "?NiOBBox_Transform@Bounds@f4m_141c05b50@@QEAAXPEAX@Z": "?Transform@NiOBBox@@QEAAXAEBVNiTransform@@@Z",
 "?NiOBBox_Transform@Bounds@f4m_141c05ca0@@QEAAXAEBUTransform@2@@Z": "?Transform@NiOBBox@@QEAAXAEBVNiTransform@@@Z",
-"?NiPick_Record_SetNormal@f4m_141c07640@@YAXPEAUParameterBlock@1@AEBUComponents@1@@Z": "?SetNormal@Record@NiPick@@QEAAXAEBVNiPoint3@@@Z",
 "?NiPoint3_ZERO@f4m_141c07460@@3MA": "?ZERO@NiPoint3@@2V1@B",
 "?TestEdgeTri@NiOBBLeaf@f4m_141c07050@@KAHAEBVNiPoint3@2@0QEAPEBV32@0M0MAEAMAEAV32@@Z": "?TestEdgeTri@NiOBBLeaf@@KAHAEBVNiPoint3@@0QEAPEBV2@0M0MAEAMAEAV2@@Z"
 }

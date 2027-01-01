@@ -364,5 +364,22 @@
 "DAT_1458cd038": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VPathing@@U?$BSTSingletonSDMOpStaticBuffer@VPathing@@@@@@@@CAAEAPEAVPathing@@XZ@4PEAV3@EA",
 "HitData_ClearVATSCommand": "?ClearVATSCommand@HitData@@QEAAXXZ",
 "lambda_86cde355_op_call": "<lambda_86cde3556b99907f66e79f12c3ac3a61>::operator()"
+},
+"9": {
+"?BSTSingletonImplicit_QInstance@f4m_140fc2f10@@YAPEB_KXZ": "?QInstance@?$BSTSingletonImplicit@VActorValue@@@@SAAEAVActorValue@@XZ",
+"?BSTSingletonImplicit_QInstance@f4m_140fc2f30@@YAPEB_KXZ": "?QInstance@?$BSTSingletonImplicit@VActorValue@@@@SAAEAVActorValue@@XZ",
+"?ReadSharedQwordSlot1E8@f4m_140fc2f10@@YA_KXZ": "?QREFLECT_DAMAGE@ActorValue@@SAAEBVActorValueInfo@@XZ",
+"?ReadSharedQwordSlot218@f4m_140fc2f30@@YA_KXZ": "?QSHIELD_PERKS@ActorValue@@SAAEBVActorValueInfo@@XZ",
+"BGSEntryPoint_HandleEntryPoint": "?HandleEntryPoint@BGSEntryPoint@@SA_NW4ENTRY_POINT@1@PEAVActor@@ZZ",
+"BGSObjectInstance_ctor": "??0BGSObjectInstance@@QEAA@PEAVTESForm@@PEAVTBO_InstanceData@@@Z",
+"BSPointerHandleManagerInterface_GetSmartPointer": "?GetSmartPointer@?$BSPointerHandleManagerInterface@VTESObjectREFR@@VHandleManager@@@@SA_NAEAV?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BF@$04@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z",
+"BSPointerHandleManagerInterface_GetSmartPointer_2": "?GetSmartPointer@?$BSPointerHandleManagerInterface@VActor@@VHandleManager@@@@SA_NAEBV?$BSPointerHandle@VActor@@V?$BSUntypedPointerHandle@$0BF@$04@@@@AEAV?$NiPointer@VActor@@@@@Z",
+"BSRandom_Float0To1": "?Float0To1@BSRandom@@YAMXZ",
+"BSRandom_UnsignedInt": "?UnsignedInt@BSRandom@@YAII@Z",
+"BSTSmartPointerIntrusiveRefCount_Release": "?Release@?$BSTSmartPointerIntrusiveRefCount@VVATSCommand@@@@SAXPEAVVATSCommand@@@Z",
+"CombatFormulas_GetCriticalChance": "?GetCriticalChance@CombatFormulas@@SAMPEAVActor@@@Z",
+"DAT_1458cd038": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VPathing@@U?$BSTSingletonSDMOpStaticBuffer@VPathing@@@@@@@@CAAEAPEAVPathing@@XZ@4PEAV3@EA",
+"HitData_ClearVATSCommand": "?ClearVATSCommand@HitData@@QEAAXXZ",
+"lambda_86cde355_op_call": "<lambda_86cde3556b99907f66e79f12c3ac3a61>::operator()"
 }
 }

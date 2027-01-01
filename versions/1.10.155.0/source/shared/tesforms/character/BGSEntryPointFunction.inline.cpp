@@ -13,12 +13,9 @@ class __declspec(dllexport) BGSEntryPointFunctionDataTwoValue;
 
 #include "bscore/bstarray.h"
 #include "bscore/bstsmallarray.h"
-#include "shared/fileio/tesfile.h"
-#include "shared/tesforms/character/bgsentrypoint.h"
 #include "shared/tesforms/character/bgsentrypointfunction.h"
 #include "shared/tesforms/character/bgsperk.h"
 
 template void BSTArray<BGSEntryPointFunctionDataActivateChoice *, BSTSmallArrayHeapAllocator<32>>::ConstructItems<BGSEntryPointFunctionDataActivateChoice *const &>(unsigned int, unsigned int, BGSEntryPointFunctionDataActivateChoice *const &);
-template bool TESFile::GetChunkDataStruct<BGSEntryPoint::TwoValues>(BGSEntryPoint::TwoValues &);
 template unsigned int BSTArray<BGSEntryPointFunctionDataActivateChoice *, BSTSmallArrayHeapAllocator<32>>::Add(BGSEntryPointFunctionDataActivateChoice *const &);
 template unsigned int BSTArray<BGSEntryPointFunctionDataActivateChoice *, BSTSmallArrayHeapAllocator<32>>::AddUninitialized();

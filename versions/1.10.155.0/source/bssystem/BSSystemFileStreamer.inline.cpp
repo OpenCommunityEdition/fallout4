@@ -1,6 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BSSystemFileStreamer.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 namespace BSSystemFileStreamer { struct __declspec(dllexport) AsyncParams; }
+class __declspec(dllexport) BSSystemFile;
 
 #include "bscore/bscoremath.h"
 #include "bscore/bscoretypes.h"
@@ -11,6 +12,7 @@ namespace BSSystemFileStreamer { struct __declspec(dllexport) AsyncParams; }
 #include "bscore/bstscattertable.h"
 #include "bscore/bstsingleton.h"
 #include "bssystem/bsfixedstring.h"
+#include "bssystem/bssystemfile.h"
 #include "bssystem/bssystemfilestreamer.h"
 #include "bssystem/bssystemfilestreamer.local.h"
 
@@ -85,3 +87,7 @@ template bool BSTArray<unsigned __int64, BSTArrayHeapAllocator>::SetSize(unsigne
 template void BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>::SetTableCounters(unsigned int);
 template unsigned int BSTAtomicValue<unsigned int>::Sub(unsigned int);
 template void BSTLocklessQueue::PtrMultiProdCons<BSSystemFileStreamer::ControlRequest, 16384, 0>::Sync(BSIntToType<0>);
+
+#ifdef BETAVERSION
+template BSSystemFileStreamer::ControlRequest * BSTIntrusiveRBTree<BSSystemFileStreamer::ControlRequest, unsigned __int64, BSSystemFileStreamer::ControlRequestTree::PrioAccess>::GetSuccessor(BSSystemFileStreamer::ControlRequest *);
+#endif

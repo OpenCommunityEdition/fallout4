@@ -14,3 +14,7 @@ template char const * ConcreteFormFactory<TESWordOfPower, 122>::GetFormName() co
 template OBJECT_CATEGORY_TYPE ConcreteObjectFormFactory<TESWordOfPower, 122, 78, 9>::GetObjectCategory() const;
 template char const * ConcreteObjectFormFactory<TESWordOfPower, 122, 78, 9>::GetObjectName() const;
 template OBJECT_TYPE ConcreteObjectFormFactory<TESWordOfPower, 122, 78, 9>::GetObjectType() const;
+
+#ifdef BETAVERSION
+template TESForm * ConcreteFormFactory<TESWordOfPower, 122>::Create();
+#endif

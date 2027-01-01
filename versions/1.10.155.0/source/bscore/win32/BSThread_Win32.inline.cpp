@@ -4,4 +4,3 @@ class __declspec(dllexport) BSThread;
 
 #include "bscore/bsthread.h"
 
-

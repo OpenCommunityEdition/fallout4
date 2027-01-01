@@ -4,4 +4,3 @@ class __declspec(dllexport) NiFile;
 
 #include "gamebryo/corelibs/nisystem/nifile.h"
 
-

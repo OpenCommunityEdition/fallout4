@@ -4,4 +4,3 @@ class __declspec(dllexport) BGSProjectile;
 
 #include "shared/tesforms/objects/bgsprojectile.h"
 
-

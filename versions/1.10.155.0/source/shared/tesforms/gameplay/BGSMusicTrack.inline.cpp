@@ -4,4 +4,3 @@ class __declspec(dllexport) BSIMusicTrack;
 
 #include "bsmusic/bsimusictrack.h"
 
-

@@ -4,4 +4,3 @@ class __declspec(dllexport) ImageSpaceTexture;
 
 #include "bsshader/imagespacetexture.h"
 
-

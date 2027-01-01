@@ -1,12 +1,10 @@
 // The inline functions and templates of headers that the original's compiler wrote out for TESScriptCompiler.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) CExpression;
-class __declspec(dllexport) Script;
 
 #include "bscore/bssimplelist.h"
 #include "bscore/bsstring.h"
 #include "shared/tesforms/gameplay/expression.h"
-#include "shared/tesforms/gameplay/tesscript.h"
 #include "shared/tesforms/gameplay/tesscriptcompiler.h"
 
 template BSSimpleList<SCRIPT_LINE *>::BSSimpleList(SCRIPT_LINE *const &);

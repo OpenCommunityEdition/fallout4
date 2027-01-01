@@ -991,33 +991,6 @@ BGSSoundDescriptorForm* BGSSoundDescriptorForm_ScalarDeletingDestructor(BGSSound
 }
 }   // namespace f4m_1404bf680
 
-// @f4 0x1404bf6f0
-// BSTCreateFactoryManager<unsigned int,BGSSoundDescriptor,8>::Create   bstcreatefactory.h:79
-namespace f4m_1404bf700 {
-class BSFixedString;
-class FactoryManager_1404bf700;
-
-class FactoryCreator_1404bf700
-{
-public:
-    virtual ~FactoryCreator_1404bf700();
-    virtual void* Create();
-};
-
-FactoryManager_1404bf700* BSTSingletonImplicit_QInstance();
-FactoryCreator_1404bf700* BSTFactoryManager_GetFactory(FactoryManager_1404bf700* manager, const BSFixedString& name);
-
-// src: reasoned name (singleton creator table lookup by name, then the creator's Create slot)
-void* CreateByName_1404bf700(const BSFixedString& name)
-{
-    void* result = 0;
-    FactoryCreator_1404bf700* creator = BSTFactoryManager_GetFactory(BSTSingletonImplicit_QInstance(), name);
-    if (creator)
-        result = creator->Create();
-    return result;
-}
-}   // namespace f4m_1404bf700
-
 // @f4 0x1404bf730
 // ConcreteFormFactory<BGSSoundDescriptorForm,132>::Create   tesform.h:210
 namespace f4m_1404bf740 {

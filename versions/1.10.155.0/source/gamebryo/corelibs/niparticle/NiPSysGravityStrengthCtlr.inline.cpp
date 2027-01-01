@@ -6,4 +6,3 @@ class __declspec(dllexport) NiPSysGravityModifier;
 #include "gamebryo/corelibs/niparticle/nipsysgravitymodifier.h"
 #include "gamebryo/corelibs/niparticle/nipsysgravitystrengthctlr.h"
 
-

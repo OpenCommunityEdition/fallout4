@@ -4,8 +4,13 @@ namespace DirectX { struct __declspec(dllexport) XMFLOAT4; }
 class __declspec(dllexport) NiColorA;
 namespace DirectX { struct __declspec(dllexport) XMMATRIX; }
 class __declspec(dllexport) BSLight;
+#ifdef BETAVERSION
+class __declspec(dllexport) BSShadowLight;
+#endif
 
 #include "bsshader/bslight.h"
 #include "gamebryo/corelibs/nimain/nicolor.h"
-
+#ifdef BETAVERSION
+#include "bsshader/bsshadowlight.h"
+#endif
 

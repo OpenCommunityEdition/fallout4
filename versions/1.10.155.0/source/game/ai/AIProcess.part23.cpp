@@ -15,39 +15,104 @@
 #include "NiPoint3.h"
 #include "BSScrapArray.h"
 
-// @f4 0x140e33e10
-// BGSVisitProceduresProcess::`scalar deleting destructor'
-namespace f4m_140e33e20 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager DAT_1438cc980;  // the heap manager singleton
-extern int DAT_1438cce00;            // its construction state, 2 once constructed
-
-// src: RTTI (.?AVIVisitProcedures@@)
-class IVisitProcedures {
-public:
-    virtual ~IVisitProcedures() {}
+// @f4 0x140e32b90
+// BSTArray<BGSInventoryItem,BSTArrayHeapAllocator>::ForEach<AIProcessPriv::AddIfHelper>   bstarray.h:688
+namespace f4m_140e32ba0 {
+// A 16-byte element; its fields are not used by this function.
+struct Entry {
+    uint64_t field_00;
+    uint64_t field_08;
 };
 
-// src: RTTI (.?AVBGSVisitProceduresProcess@@)
-class BGSVisitProceduresProcess : public IVisitProcedures {
-public:
-    virtual ~BGSVisitProceduresProcess() {}
+// The engine array as the shared header lays it out: allocator (data, capacity), then the count.
+struct EntryArray {
+    BSTArrayHeapAllocator allocator;
+    BSTArrayBase base;
 
-    void* ScalarDeletingDestructor(unsigned int flags);
+    Entry* begin() const { return base.size == 0 ? 0 : static_cast<Entry*>(allocator.data); }
+    Entry* end() const { return base.size == 0 ? 0 : static_cast<Entry*>(allocator.data) + base.size; }
 };
 
-// src: RTTI (slot 0 of BGSVisitProceduresProcess's vtable: its scalar deleting destructor, written out). Runs the destructor chain,
-// which only restores the base vtable, and returns the memory to the engine heap when bit 0 of flags is set.
-void* BGSVisitProceduresProcess::ScalarDeletingDestructor(unsigned int flags)
+uint32_t AIProcessPriv_AddIfHelper_op_call(void* context, Entry* entry);
+
+// Calls the check for each entry in order and stops at the first result other than 1.
+uint32_t BSTArray_ForEach_4(EntryArray* entries, void* context)
 {
-    this->BGSVisitProceduresProcess::~BGSVisitProceduresProcess();
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        DAT_1438cc980.Deallocate(this, false);
+    uint32_t result = 1;
+    for (Entry& entry : *entries) {
+        result = AIProcessPriv_AddIfHelper_op_call(context, &entry);
+        if (result != 1)
+            break;
     }
-    return this;
+    return result;
 }
-}   // namespace f4m_140e33e20
+}   // namespace f4m_140e32ba0
+
+// @f4 0x140e32c00
+// BGSInventoryList::ForEach<AIProcessPriv::AddIfHelper>   bgsinventorylist.h:147
+namespace f4m_140e32c10 {
+// The engine's read/write lock (BSReadWriteLock).
+struct ReadWriteLock140e32c10 {
+    uint32_t writerThread;
+    uint32_t lockCount;
+};
+void BSReadWriteLock_LockForRead(ReadWriteLock140e32c10* lock) throw();  // lock for reading
+void BSReadWriteLock_UnlockRead(ReadWriteLock140e32c10* lock);          // unlock after reading
+
+// Holds a read lock for the lifetime of the scope.
+struct ReadLockGuard140e32c10 {
+    explicit ReadLockGuard140e32c10(ReadWriteLock140e32c10* lock) : lock(lock) { BSReadWriteLock_LockForRead(lock); }
+    ~ReadLockGuard140e32c10() { if (lock) BSReadWriteLock_UnlockRead(lock); }
+    ReadWriteLock140e32c10* lock;
+};
+
+struct Collection140e32c10 {
+    char pad00[0x58];
+    char items[0x20];             // 58
+    ReadWriteLock140e32c10 lock;  // 78
+
+    void BGSInventoryList_ForEach(void* argument);
+};
+// Work on the items with `argument`.
+void BSTArray_ForEach_4(void* items, void* argument) throw();
+
+// Run BSTArray_ForEach_4 on the items under the read lock.
+void Collection140e32c10::BGSInventoryList_ForEach(void* argument)
+{
+    ReadLockGuard140e32c10 guard(&lock);
+    BSTArray_ForEach_4(items, argument);
+}
+}   // namespace f4m_140e32c10
+
+// @f4 0x140e32c50
+// BSTArray<BGSInventoryItem,BSTArrayHeapAllocator>::ForEach<BuildMultiTargetObjectListFunctor>   bstarray.h:688
+namespace f4m_140e32c60 {
+// A 16-byte element; its fields are not used by this function.
+struct Entry {
+    uint64_t field_00;
+    uint64_t field_08;
+};
+
+// The engine array as the shared header lays it out: allocator (data, capacity), then the count.
+struct EntryArray {
+    BSTArrayHeapAllocator allocator;
+    BSTArrayBase base;
+
+    Entry* begin() const { return base.size == 0 ? 0 : static_cast<Entry*>(allocator.data); }
+    Entry* end() const { return base.size == 0 ? 0 : static_cast<Entry*>(allocator.data) + base.size; }
+};
+
+uint32_t BuildMultiTargetObjectListFunctor_op_call(void* context, Entry* entry);
+
+// Calls the check for each entry in order and stops at the first result other than 1.
+uint32_t BSTArray_ForEach_5(EntryArray* entries, void* context)
+{
+    uint32_t result = 1;
+    for (Entry& entry : *entries) {
+        result = BuildMultiTargetObjectListFunctor_op_call(context, &entry);
+        if (result != 1)
+            break;
+    }
+    return result;
+}
+}   // namespace f4m_140e32c60

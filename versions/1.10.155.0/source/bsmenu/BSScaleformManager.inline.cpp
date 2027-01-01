@@ -1,6 +1,11 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BSScaleformManager.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+namespace Scaleform { class __declspec(dllexport) SysMemMapper; }
 namespace Scaleform { namespace GFx { class __declspec(dllexport) Translator; } }
+#ifdef BETAVERSION
+namespace Scaleform { class __declspec(dllexport) RefCountNTSImpl; }
+namespace Scaleform { namespace Render { class __declspec(dllexport) Color; } }
+#endif
 
 #include "bscore/bstevent.h"
 #include "bscore/bsthashmap.h"
@@ -16,8 +21,13 @@ namespace Scaleform { namespace GFx { class __declspec(dllexport) Translator; } 
 #include "scaleform/gfx/gfx_player.h"
 #include "scaleform/kernel/sf_log.h"
 #include "scaleform/kernel/sf_refcount.h"
+#include "scaleform/kernel/sf_sysalloc.h"
 #include "scaleform/render/render_matrix2x4.h"
 #include "scaleform/src/gfx/gfx_drawtext.h"
+#ifdef BETAVERSION
+#include "scaleform/render/render_color.h"
+#include "scaleform/render/render_types2d.h"
+#endif
 
 template void BSTScatterTableBase<BSTScatterTableTraits<BSFixedStringWCS, BSFixedStringWCS, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedStringWCS>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedStringWCS, BSFixedStringWCS, BSTScatterTableDefaultKVStorage>>, 8>>::KillTable<void (BSFixedStringWCS const &, BSFixedStringWCS const &)>(void (&)(BSFixedStringWCS const &, BSFixedStringWCS const &), bool);
 template BSTDefaultScatterTable<BSFixedStringWCS, BSFixedStringWCS>::BSTDefaultScatterTable<BSFixedStringWCS, BSFixedStringWCS>();
@@ -85,3 +95,15 @@ template BSFixedStringWCS const & BSTScatterTableEntry<BSFixedStringWCS, BSFixed
 template void BSTEventSource<SFRendererInitializedEvent>::RegisterSink(BSTEventSink<SFRendererInitializedEvent> *);
 template void BSTEventSource<SFRendererInitializedEvent>::UnregisterSink(BSTEventSink<SFRendererInitializedEvent> *);
 template float Scaleform::Render::Matrix2x4<float>::_sqrt(float);
+
+#ifdef BETAVERSION
+template Scaleform::Ptr<Scaleform::GFx::FontLib>::Ptr(Scaleform::GFx::FontLib &);
+template Scaleform::Ptr<Scaleform::GFx::FontMap>::Ptr(Scaleform::GFx::FontMap &);
+template Scaleform::Ptr<Scaleform::GFx::MovieDef>::Ptr<Scaleform::GFx::MovieDef>();
+template Scaleform::Render::Rect<float>::Rect(float, float, float, float);
+template Scaleform::Ptr<Scaleform::GFx::ASSupport>::~Ptr<Scaleform::GFx::ASSupport>();
+template Scaleform::Ptr<Scaleform::GFx::FontLib>::~Ptr<Scaleform::GFx::FontLib>();
+template Scaleform::Ptr<Scaleform::GFx::FontMap>::~Ptr<Scaleform::GFx::FontMap>();
+template Scaleform::Ptr<Scaleform::GFx::MovieDef>::~Ptr<Scaleform::GFx::MovieDef>();
+template void Scaleform::RefCountBaseStatImpl<Scaleform::RefCountNTSImpl, 2>::operator delete(void *);
+#endif

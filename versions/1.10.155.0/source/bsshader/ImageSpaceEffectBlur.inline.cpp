@@ -6,4 +6,3 @@ class __declspec(dllexport) ImageSpaceEffectBlur;
 #include "bsshader/bsshadermanager.h"
 #include "bsshader/imagespaceeffectblur.h"
 
-

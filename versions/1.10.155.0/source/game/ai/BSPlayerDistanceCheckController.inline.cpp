@@ -4,4 +4,3 @@ class __declspec(dllexport) BSPlayerDistanceCheckController;
 
 #include "game/ai/bsplayerdistancecheckcontroller.h"
 
-

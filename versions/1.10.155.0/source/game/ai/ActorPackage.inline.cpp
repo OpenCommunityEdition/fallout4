@@ -6,4 +6,3 @@ class __declspec(dllexport) TESPackage;
 #include "shared/ai/bgsprocesscontext.h"
 #include "shared/ai/package.h"
 
-

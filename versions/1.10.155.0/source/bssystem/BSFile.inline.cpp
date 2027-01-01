@@ -1,10 +1,15 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BSFile.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) BSFile;
+class __declspec(dllexport) BSSystemFile;
 namespace BSBTreeFile { class __declspec(dllexport) PageInfoTable; }
+#ifdef BETAVERSION
+class __declspec(dllexport) BSSystemFileAsyncFunctor;
+#endif
 
 #include "bscore/bsstring.h"
 #include "bssystem/bsfile.h"
+#include "bssystem/bssystemfile.h"
 #include "bssystem/bstbtreefile.h"
 #include "bssystem/bstsmartpointer.h"
 

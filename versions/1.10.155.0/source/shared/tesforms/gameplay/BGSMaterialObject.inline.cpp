@@ -3,7 +3,6 @@
 class __declspec(dllexport) NiStream;
 
 #include "bscore/bstarray.h"
-#include "bsmain/bsmaterialobject.h"
 #include "gamebryo/corelibs/nimain/nialphaproperty.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/niproperty.h"
@@ -13,7 +12,6 @@ class __declspec(dllexport) NiStream;
 #include "gamebryo/corelibs/nimain/nitcollection.h"
 #include "gamebryo/corelibs/nimain/nitlargearray.h"
 #include "shared/fileio/tesdatahandler.h"
-#include "shared/fileio/tesfile.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesformdef.h"
 #include "shared/tesforms/gameplay/bgsmaterialobject.h"
@@ -26,7 +24,6 @@ template void BSTArray<NiPointer<NiProperty>, BSTArrayHeapAllocator>::ConstructI
 template void BSTArray<NiPointer<NiProperty>, BSTArrayHeapAllocator>::ConstructItems<NiAlphaProperty *>(unsigned int, unsigned int, NiAlphaProperty *);
 template void BSTArray<NiPointer<NiProperty>, BSTArrayHeapAllocator>::ConstructItems<NiShadeProperty *>(unsigned int, unsigned int, NiShadeProperty *);
 template void TESDataHandler::ForEachFormOfType<BGSMaterialObject::PropertyFreeFunc>(ENUM_FORM_ID, BGSMaterialObject::PropertyFreeFunc &);
-template bool TESFile::GetChunkDataStruct<BSMaterialObject::DIRECTIONAL_DATA>(BSMaterialObject::DIRECTIONAL_DATA &);
 template BSTArray<BGSMaterialObject::FILE_DATA, BSTArrayHeapAllocator>::BSTArray<BGSMaterialObject::FILE_DATA, BSTArrayHeapAllocator>();
 template BSTArray<NiPointer<NiProperty>, BSTArrayHeapAllocator>::BSTArray<NiPointer<NiProperty>, BSTArrayHeapAllocator>();
 template ConcreteFormFactory<BGSMaterialObject, 130>::ConcreteFormFactory(char const *);

@@ -8,4 +8,3 @@ class __declspec(dllexport) TESAmmo;
 #include "shared/tesforms/objects/tesammo.h"
 #include "shared/tesforms/objects/tesobjectarmo.h"
 
-

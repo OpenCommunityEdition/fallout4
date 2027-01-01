@@ -4,4 +4,3 @@ class __declspec(dllexport) NiBSplineBasisData;
 
 #include "gamebryo/corelibs/nianimation/nibsplinebasisdata.h"
 
-

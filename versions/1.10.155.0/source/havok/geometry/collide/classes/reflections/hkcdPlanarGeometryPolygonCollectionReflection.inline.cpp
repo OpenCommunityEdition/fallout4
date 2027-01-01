@@ -4,4 +4,3 @@ class __declspec(dllexport) hkcdPlanarGeometryPolygonCollection;
 
 #include "havok/geometry/collide/datastructures/planar/memory/hkcdplanargeometrypolygoncollection.h"
 
-

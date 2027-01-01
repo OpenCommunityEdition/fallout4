@@ -4,4 +4,3 @@ class __declspec(dllexport) NiOBBRoot;
 
 #include "gamebryo/corelibs/nicollision/niobbroot.h"
 
-

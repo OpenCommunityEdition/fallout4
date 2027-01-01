@@ -9459,39 +9459,6 @@ bool KeyedTable::BSBTreeFile_PGFSEDL_Search(const EntryKey& key, uint32_t* index
 }
 }   // namespace f4m_141b7b8d0
 
-// @f4 0x141b7ba80
-// BSBTreeFile::PageBasics<BSResource::ID,4096>::ShiftRight   bstbtreefile.h:269
-namespace f4m_141b7ba90 {
-struct ResourceID_141b7ba90
-{
-    uint32_t id;
-    uint32_t type;
-    uint32_t flags;
-};
-
-struct InteriorNode_141b7ba90
-{
-    ResourceID_141b7ba90 KeyA[204];
-    uint8_t pad0990[8];
-    uint64_t uiPageIndexA[205];
-};
-
-extern "C" void* imp_memmove_s;
-
-// src: PC_PDB_2019 0x141b7ba90
-void BSBTreeFile_PageBasics_ShiftRight(InteriorNode_141b7ba90* apNode, unsigned int auiStart, unsigned int auiEnd)
-{
-    unsigned int count = auiEnd - auiStart;
-    if (count)
-    {
-        unsigned int keyBytes = count * sizeof(ResourceID_141b7ba90);
-        unsigned int indexBytes = count * sizeof(uint64_t);
-        ((errno_t (*)(void*, size_t, const void*, size_t))imp_memmove_s)(apNode->KeyA + auiStart + 1, keyBytes, apNode->KeyA + auiStart, keyBytes);
-        ((errno_t (*)(void*, size_t, const void*, size_t))imp_memmove_s)(apNode->uiPageIndexA + auiStart + 1, indexBytes, apNode->uiPageIndexA + auiStart, indexBytes);
-    }
-}
-}   // namespace f4m_141b7ba90
-
 // @f4 0x141b7bb40
 // BSBTreeFile::PGFSEDL<BSResource::Archive2::Index::Entry,BSResource::ID,4096>::TryInsertAt   bstbtreefile.h:1837
 #pragma push_macro("memmove_s")

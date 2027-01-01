@@ -8,4 +8,3 @@ class __declspec(dllexport) NiParticleSystem;
 #include "gamebryo/corelibs/niparticle/niparticlesystem.h"
 #include "gamebryo/corelibs/niparticle/nipsysboundupdatemodifier.h"
 
-

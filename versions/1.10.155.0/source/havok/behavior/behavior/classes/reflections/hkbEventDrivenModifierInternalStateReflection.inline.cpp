@@ -4,4 +4,3 @@ class __declspec(dllexport) hkbEventDrivenModifierInternalState;
 
 #include "havok/behavior/behavior/modifier/eventdriven/hkbeventdrivenmodifierinternalstate.h"
 
-

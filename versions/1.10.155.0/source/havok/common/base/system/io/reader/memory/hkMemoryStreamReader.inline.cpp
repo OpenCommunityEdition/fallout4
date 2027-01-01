@@ -4,4 +4,3 @@ class __declspec(dllexport) hkMemoryStreamReader;
 
 #include "havok/source/common/base/system/io/reader/memory/hkmemorystreamreader.h"
 
-

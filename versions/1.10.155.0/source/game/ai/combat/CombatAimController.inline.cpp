@@ -10,6 +10,9 @@
 #include "game/savegame/buffers/bgssavegamebuffer.h"
 #include "gamebryo/corelibs/nimain/nipoint2.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
+#ifdef BETAVERSION
+#include "bscore/bscoretypes.h"
+#endif
 
 template void BGSSaveGameBuffer::SaveSimpleData<NiPoint2>(NiPoint2);
 template BSContainer::ArrayElementDeleter<CombatProjectileDebugData::ProjectileData>::ArrayElementDeleter<CombatProjectileDebugData::ProjectileData>();
@@ -102,3 +105,21 @@ template bool BSTArray<CombatProjectileDebugData::ProjectileData *, BSTArrayHeap
 template bool BSTArray<BSTTuple<NiPoint3, NiPoint3>, BSTArrayHeapAllocator>::SetSize(unsigned int);
 template BSTArrayIterator<CombatProjectileDebugData::ProjectileData *> BSTArray<CombatProjectileDebugData::ProjectileData *, BSTArrayHeapAllocator>::begin();
 template BSTArrayIterator<CombatProjectileDebugData::ProjectileData *> BSTArray<CombatProjectileDebugData::ProjectileData *, BSTArrayHeapAllocator>::end();
+
+#ifdef BETAVERSION
+template unsigned int BSTArray<BSTTuple<NiPoint3, NiPoint3>, BSTArrayHeapAllocator>::Add<NiPoint3, NiPoint3>(NiPoint3, NiPoint3);
+template void ClearArray<CombatProjectileDebugData::ProjectileData, BSTArrayHeapAllocator>(BSTArray<CombatProjectileDebugData::ProjectileData *, BSTArrayHeapAllocator> &, bool);
+template void BSTArray<BSTTuple<NiPoint3, NiPoint3>, BSTArrayHeapAllocator>::ConstructItems<NiPoint3, NiPoint3>(unsigned int, unsigned int, NiPoint3, NiPoint3);
+template CombatProjectileDebugData::ProjectileData *&& std::move<CombatProjectileDebugData::ProjectileData *&>(CombatProjectileDebugData::ProjectileData *&);
+template BSTTuple<NiPoint3, NiPoint3>::BSTTuple(NiPoint3 const &, NiPoint3 const &);
+template CombatProjectileDebugData::ProjectileData *const & BSTArrayConstIterator<CombatProjectileDebugData::ProjectileData *>::operator*() const;
+template BSTArrayConstIterator<CombatProjectileDebugData::ProjectileData *> & BSTArrayConstIterator<CombatProjectileDebugData::ProjectileData *>::operator++();
+template BSContainer::ForEachResult BSContainer::ArrayElementDeleter<CombatProjectileDebugData::ProjectileData>::operator()(CombatProjectileDebugData::ProjectileData *);
+template unsigned int BSTArray<CombatProjectileDebugData::ProjectileData *, BSTArrayHeapAllocator>::Add(CombatProjectileDebugData::ProjectileData *&&);
+template unsigned int BSTArray<CombatProjectileDebugData::ProjectileData *, BSTArrayHeapAllocator>::AddUninitialized();
+template unsigned int BSTArray<BSTTuple<NiPoint3, NiPoint3>, BSTArrayHeapAllocator>::AddUninitialized();
+template CombatProjectileDebugData::ProjectileData *& BSTArray<CombatProjectileDebugData::ProjectileData *, BSTArrayHeapAllocator>::GetFirst();
+template BSTTuple<NiPoint3, NiPoint3> & BSTArray<BSTTuple<NiPoint3, NiPoint3>, BSTArrayHeapAllocator>::GetFirst();
+template BSTArrayConstIterator<CombatProjectileDebugData::ProjectileData *> BSTArray<CombatProjectileDebugData::ProjectileData *, BSTArrayHeapAllocator>::begin() const;
+template BSTArrayConstIterator<CombatProjectileDebugData::ProjectileData *> BSTArray<CombatProjectileDebugData::ProjectileData *, BSTArrayHeapAllocator>::end() const;
+#endif

@@ -1,9 +1,11 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BSScriptStack.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 namespace BSScript { class __declspec(dllexport) MemoryPage; }
+namespace BSScript { namespace Internal { class __declspec(dllexport) ScriptFunction; } }
 namespace BSScript { namespace Internal { class __declspec(dllexport) VDescTable; } }
 namespace BSScript { class __declspec(dllexport) StackFrame; }
 namespace BSScript { class __declspec(dllexport) Stack; }
+namespace BSScript { namespace UnlinkedTypes { class __declspec(dllexport) Function; } }
 
 #include <functional>
 #include <xtr1common>
@@ -16,10 +18,12 @@ namespace BSScript { class __declspec(dllexport) Stack; }
 #include "bscore/bsttuple.h"
 #include "bsscript/bsscripterrorlogger.h"
 #include "bsscript/bsscriptinternalcodetasklet.h"
+#include "bsscript/bsscriptinternalscriptfunction.h"
 #include "bsscript/bsscriptinternalvdesctable.h"
 #include "bsscript/bsscriptmemorypagepolicy.h"
 #include "bsscript/bsscriptstack.h"
 #include "bsscript/bsscripttypeinfo.h"
+#include "bsscript/bsscriptunlinkedtypes.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstsmartpointer.h"
 
@@ -84,3 +88,7 @@ template void BSTSmartPointerIntrusiveRefCount<BSScript::Internal::CodeTasklet>:
 template bool std::_Func_class<bool, BSFixedString const &, BSScript::TypeInfo &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::_Local() const;
 template void std::_Func_class<bool, BSFixedString const &, BSScript::TypeInfo &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::_Set(std::_Func_base<bool, BSFixedString const &, BSScript::TypeInfo &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil> *);
 template void std::_Func_class<bool, BSFixedString const &, BSScript::TypeInfo &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::_Tidy();
+
+#ifdef BETAVERSION
+template BSTArray<BSScript::Stack::MemoryPageData, BSTSmallArrayHeapAllocator<48>>::~BSTArray<BSScript::Stack::MemoryPageData, BSTSmallArrayHeapAllocator<48>>();
+#endif

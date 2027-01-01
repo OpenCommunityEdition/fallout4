@@ -739,3 +739,7 @@ template BSTArrayIterator<BSTEventSink<HUDQuestVaultBoySwfName> *> BSTArray<BSTE
 template BSTArrayIterator<BSTEventSink<HUDTutorialTextEvent> *> BSTArray<BSTEventSink<HUDTutorialTextEvent> *, BSTArrayHeapAllocator>::end();
 template BSTArrayIterator<BSTEventSink<ShowingExperienceEvent> *> BSTArray<BSTEventSink<ShowingExperienceEvent> *, BSTArrayHeapAllocator>::end();
 template BSTArrayIterator<nsHUDTypes::NotificationInfo> BSTArray<nsHUDTypes::NotificationInfo, BSTArrayHeapAllocator>::end();
+
+#ifdef BETAVERSION
+template void BSTObjectArena<ExperienceModelData, BSTObjectArenaHeapAlloc, 32>::ClearFront(bool);
+#endif

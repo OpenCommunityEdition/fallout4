@@ -6,4 +6,3 @@ class __declspec(dllexport) BGSInstancedQuestObjective;
 #include "shared/tesforms/character/bgsinstancedquestobjective.h"
 #include "shared/tesforms/character/bgsquestobjective.h"
 
-

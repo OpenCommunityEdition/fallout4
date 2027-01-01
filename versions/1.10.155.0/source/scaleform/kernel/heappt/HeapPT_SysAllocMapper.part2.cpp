@@ -40,30 +40,6 @@ uint64_t * Scaleform_SysAllocMapper_ctor(uint64_t *argument1,uint64_t *argument2
 }
 }   // namespace f4m_1422eef60
 
-// @f4 0x1422ef030
-// Scaleform::SysAllocMapper::`scalar deleting destructor'
-namespace f4m_1422ef040 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-};
-
-extern unsigned char DAT_142c54c78[];
-void op_delete(Object*, unsigned char);
-
-void* Scaleform_SysAllocMapper_scalar_deleting_destructor(Object* apArg1, unsigned char apArg2)
-{
-    apArg1->m0 = DAT_142c54c78;
-    if ((apArg2 & 1) != 0)
-    {
-        op_delete(apArg1, apArg2);
-    }
-    return apArg1;
-}
-}   // namespace f4m_1422ef040
-
 // @f4 0x1422ef060
 // Scaleform::SysAllocMapper::Alloc   heappt_sysallocmapper.cpp:360
 namespace f4m_1422ef070 {

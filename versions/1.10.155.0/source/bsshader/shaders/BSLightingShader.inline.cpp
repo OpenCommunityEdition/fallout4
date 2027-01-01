@@ -8,4 +8,3 @@ class __declspec(dllexport) BSShadowLight;
 #include "bsshader/bsshadowlight.h"
 #include "bsshader/shaders/bslightingshaderproperty.h"
 
-

@@ -14,3 +14,7 @@ template BSTSingletonSDM<HUDScreenModel, BSTSingletonSDMOpStaticBuffer>::~BSTSin
 template BSTSingletonSDMBase<BSTSDMTraits<HUDScreenModel, BSTSingletonSDMOpStaticBuffer<HUDScreenModel>>>::~BSTSingletonSDMBase<BSTSDMTraits<HUDScreenModel, BSTSingletonSDMOpStaticBuffer<HUDScreenModel>>>();
 template BSTSingletonSDMOpStaticBuffer<HUDScreenModel>::~BSTSingletonSDMOpStaticBuffer<HUDScreenModel>();
 template HUDScreenModel *& BSTSingletonSDMBase<BSTSDMTraits<HUDScreenModel, BSTSingletonSDMOpStaticBuffer<HUDScreenModel>>>::QInstancePtr();
+
+#ifdef BETAVERSION
+template bool BSTSingletonSDMBase<BSTSDMTraits<HUDScreenModel, BSTSingletonSDMOpStaticBuffer<HUDScreenModel>>>::QInitialized();
+#endif

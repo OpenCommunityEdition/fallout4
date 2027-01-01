@@ -5,7 +5,6 @@ namespace nsUIDebug { class __declspec(dllexport) UIDebugLogger_NoOp; }
 class __declspec(dllexport) MultiActivateManager;
 class __declspec(dllexport) ButtonEvent;
 
-#include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bstevent.h"
@@ -27,10 +26,8 @@ class __declspec(dllexport) ButtonEvent;
 #include "game/gameenums.h"
 #include "game/interface/hud/hudevents.h"
 #include "game/interface/menus/multiactivatemenu.h"
-#include "shared/extradata/extradatalist.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesformdef.h"
-#include "shared/misc/bgsinventoryitem.h"
 
 template void BSTArray<unsigned short, BSTSmallArrayHeapAllocator<8>>::ConstructItems<unsigned short const &>(unsigned int, unsigned int, unsigned short const &);
 template void BSTArray<BSTEventSink<BSTValueRequestEvent<BlockPipboyOpeningEvent>> *, BSTArrayHeapAllocator>::ConstructItems<BSTEventSink<BSTValueRequestEvent<BlockPipboyOpeningEvent>> *const &>(unsigned int, unsigned int, BSTEventSink<BSTValueRequestEvent<BlockPipboyOpeningEvent>> *const &);
@@ -38,7 +35,6 @@ template void BSTArray<BSTEventSink<BSTValueRequestEvent<IsPipboyActiveEvent>> *
 template void BSTArray<BSTEventSink<BlockPipboyOpeningEvent> *, BSTArrayHeapAllocator>::ConstructItems<BSTEventSink<BlockPipboyOpeningEvent> *const &>(unsigned int, unsigned int, BSTEventSink<BlockPipboyOpeningEvent> *const &);
 template void BSTArray<BSTEventSink<IsPipboyActiveEvent> *, BSTArrayHeapAllocator>::ConstructItems<BSTEventSink<IsPipboyActiveEvent> *const &>(unsigned int, unsigned int, BSTEventSink<IsPipboyActiveEvent> *const &);
 template void BSTArray<BSTEventSink<MenuModeChangeEvent> *, BSTArrayHeapAllocator>::ConstructItems<BSTEventSink<MenuModeChangeEvent> *const &>(unsigned int, unsigned int, BSTEventSink<MenuModeChangeEvent> *const &);
-template void BSTArray<BSTTuple<BGSInventoryItem::Stack const *, BSTSmallArray<unsigned short, 4>>, BSScrapArrayAllocator>::ConstructItems<BSTTuple<BGSInventoryItem::Stack const *, BSTSmallArray<unsigned short, 4>> const &>(unsigned int, unsigned int, BSTTuple<BGSInventoryItem::Stack const *, BSTSmallArray<unsigned short, 4>> const &);
 template BSTGlobalEvent::EventSource<BSTValueRequestEvent<BlockPipboyOpeningEvent>> * BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<BSTValueRequestEvent<BlockPipboyOpeningEvent>>>::Create<BSTGlobalEvent::KillSDMEventSource *>(BSTGlobalEvent::KillSDMEventSource *);
 template BSTGlobalEvent::EventSource<BSTValueRequestEvent<IsPipboyActiveEvent>> * BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<BSTValueRequestEvent<IsPipboyActiveEvent>>>::Create<BSTGlobalEvent::KillSDMEventSource *>(BSTGlobalEvent::KillSDMEventSource *);
 template BSTGlobalEvent::EventSource<BlockPipboyOpeningEvent> * BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<BlockPipboyOpeningEvent>>::Create<BSTGlobalEvent::KillSDMEventSource *>(BSTGlobalEvent::KillSDMEventSource *);
@@ -87,24 +83,20 @@ template void BSTGlobalEvent::UnregisterSink<ViewCasterUpdateEvent>(BSTEventSink
 template MultiActivateManager::ButtonInfo && std::move<MultiActivateManager::ButtonInfo &>(MultiActivateManager::ButtonInfo &);
 template ENUM_FORM_ID && std::move<ENUM_FORM_ID &>(ENUM_FORM_ID &);
 template QuickContainerMode && std::move<QuickContainerMode &>(QuickContainerMode &);
-template BSScrapArray<BSTTuple<BGSInventoryItem::Stack const *, BSTSmallArray<unsigned short, 4>>>::BSScrapArray<BSTTuple<BGSInventoryItem::Stack const *, BSTSmallArray<unsigned short, 4>>>();
 template BSTArray<unsigned short, BSTSmallArrayHeapAllocator<8>>::BSTArray(BSTArray<unsigned short, BSTSmallArrayHeapAllocator<8>> const &);
 template BSTArray<unsigned short, BSTSmallArrayHeapAllocator<8>>::BSTArray<unsigned short, BSTSmallArrayHeapAllocator<8>>();
 template BSTArray<BSTEventSink<BSTValueRequestEvent<BlockPipboyOpeningEvent>> *, BSTArrayHeapAllocator>::BSTArray<BSTEventSink<BSTValueRequestEvent<BlockPipboyOpeningEvent>> *, BSTArrayHeapAllocator>();
 template BSTArray<BSTEventSink<BSTValueRequestEvent<IsPipboyActiveEvent>> *, BSTArrayHeapAllocator>::BSTArray<BSTEventSink<BSTValueRequestEvent<IsPipboyActiveEvent>> *, BSTArrayHeapAllocator>();
 template BSTArray<BSTEventSink<BlockPipboyOpeningEvent> *, BSTArrayHeapAllocator>::BSTArray<BSTEventSink<BlockPipboyOpeningEvent> *, BSTArrayHeapAllocator>();
 template BSTArray<BSTEventSink<IsPipboyActiveEvent> *, BSTArrayHeapAllocator>::BSTArray<BSTEventSink<IsPipboyActiveEvent> *, BSTArrayHeapAllocator>();
-template BSTArray<BSTTuple<BGSInventoryItem::Stack const *, BSTSmallArray<unsigned short, 4>>, BSScrapArrayAllocator>::BSTArray<BSTTuple<BGSInventoryItem::Stack const *, BSTSmallArray<unsigned short, 4>>, BSScrapArrayAllocator>();
 template BSTArray<MultiActivateManager::ButtonInfo, BSTSmallArrayHeapAllocator<128>>::BSTArray<MultiActivateManager::ButtonInfo, BSTSmallArrayHeapAllocator<128>>();
 template BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<120>>::BSTArrayAllocatorFunctor(BSTSmallArrayHeapAllocator<120> *);
 template BSTArrayConstIterator<BSTEventSink<BSTValueRequestEvent<IsPipboyActiveEvent>> *>::BSTArrayConstIterator(BSTEventSink<BSTValueRequestEvent<IsPipboyActiveEvent>> *const *);
 template BSTArrayConstIterator<BSTEventSink<BSTValueRequestEvent<ViewCasterUpdateEvent>> *>::BSTArrayConstIterator(BSTEventSink<BSTValueRequestEvent<ViewCasterUpdateEvent>> *const *);
 template BSTArrayConstIterator<BSTEventSink<BlockPipboyOpeningEvent> *>::BSTArrayConstIterator(BSTEventSink<BlockPipboyOpeningEvent> *const *);
-template BSTArrayConstIterator<BSTTuple<BGSInventoryItem::Stack const *, BSTSmallArray<unsigned short, 4>>>::BSTArrayConstIterator(BSTTuple<BGSInventoryItem::Stack const *, BSTSmallArray<unsigned short, 4>> const *);
 template BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<IsPipboyActiveEvent>> *>::BSTArrayIterator(BSTEventSink<BSTValueRequestEvent<IsPipboyActiveEvent>> **);
 template BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<ViewCasterUpdateEvent>> *>::BSTArrayIterator(BSTEventSink<BSTValueRequestEvent<ViewCasterUpdateEvent>> **);
 template BSTArrayIterator<BSTEventSink<BlockPipboyOpeningEvent> *>::BSTArrayIterator(BSTEventSink<BlockPipboyOpeningEvent> **);
-template BSTArrayIterator<BSTTuple<BGSInventoryItem::Stack const *, BSTSmallArray<unsigned short, 4>>>::BSTArrayIterator(BSTTuple<BGSInventoryItem::Stack const *, BSTSmallArray<unsigned short, 4>> *);
 template BSTEventSink<BSTValueRequestEvent<BlockPipboyOpeningEvent>>::BSTEventSink<BSTValueRequestEvent<BlockPipboyOpeningEvent>>();
 template BSTEventSink<IsPipboyActiveEvent>::BSTEventSink<IsPipboyActiveEvent>();
 template BSTEventSink<ViewCasterUpdateEvent>::BSTEventSink<ViewCasterUpdateEvent>();
@@ -136,10 +128,7 @@ template BSTSmallArray<unsigned short, 4>::BSTSmallArray<unsigned short, 4>();
 template BSTSmallArray<MultiActivateManager::ButtonInfo, 4>::BSTSmallArray<MultiActivateManager::ButtonInfo, 4>();
 template BSTSmallArrayHeapAllocator<120>::BSTSmallArrayHeapAllocator<120>();
 template BSTSmallArrayHeapAllocator<128>::BSTSmallArrayHeapAllocator<128>();
-template BSTSmartPointer<ExtraDataList const, BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer<ExtraDataList const, BSTSmartPointerIntrusiveRefCount>();
 template BSTSmartPointer<IMultiActivateUser, BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(BSTSmartPointer<IMultiActivateUser, BSTSmartPointerIntrusiveRefCount> const &);
-template BSTTuple<BGSInventoryItem::Stack const *, BSTSmallArray<unsigned short, 4>>::BSTTuple(BSTTuple<BGSInventoryItem::Stack const *, BSTSmallArray<unsigned short, 4>> const &);
-template BSTTuple<BGSInventoryItem::Stack const *, BSTSmallArray<unsigned short, 4>>::BSTTuple<BGSInventoryItem::Stack const *, BSTSmallArray<unsigned short, 4>>();
 template BSTValueEventSink<IsPipboyActiveEvent>::BSTValueEventSink<IsPipboyActiveEvent>();
 template BSTValueEventSink<ViewCasterUpdateEvent>::BSTValueEventSink<ViewCasterUpdateEvent>();
 template BSTValueEventSource<BlockPipboyOpeningEvent>::BSTValueEventSource(bool const &);
@@ -158,17 +147,14 @@ template BSTArray<BSTEventSink<BSTValueRequestEvent<IsPipboyActiveEvent>> *, BST
 template BSTArray<BSTEventSink<BlockPipboyOpeningEvent> *, BSTArrayHeapAllocator>::~BSTArray<BSTEventSink<BlockPipboyOpeningEvent> *, BSTArrayHeapAllocator>();
 template BSTArray<BSTEventSink<IsPipboyActiveEvent> *, BSTArrayHeapAllocator>::~BSTArray<BSTEventSink<IsPipboyActiveEvent> *, BSTArrayHeapAllocator>();
 template BSTArray<BSTTuple<float, TESForm *>, BSTArrayHeapAllocator>::~BSTArray<BSTTuple<float, TESForm *>, BSTArrayHeapAllocator>();
-template BSTArray<BSTTuple<BGSInventoryItem::Stack const *, BSTSmallArray<unsigned short, 4>>, BSScrapArrayAllocator>::~BSTArray<BSTTuple<BGSInventoryItem::Stack const *, BSTSmallArray<unsigned short, 4>>, BSScrapArrayAllocator>();
 template BSTArray<MultiActivateManager::ButtonInfo, BSTSmallArrayHeapAllocator<128>>::~BSTArray<MultiActivateManager::ButtonInfo, BSTSmallArrayHeapAllocator<128>>();
 template BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<120>>::~BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<120>>();
 template BSTArrayConstIterator<BSTEventSink<BSTValueRequestEvent<IsPipboyActiveEvent>> *>::~BSTArrayConstIterator<BSTEventSink<BSTValueRequestEvent<IsPipboyActiveEvent>> *>();
 template BSTArrayConstIterator<BSTEventSink<BSTValueRequestEvent<ViewCasterUpdateEvent>> *>::~BSTArrayConstIterator<BSTEventSink<BSTValueRequestEvent<ViewCasterUpdateEvent>> *>();
 template BSTArrayConstIterator<BSTEventSink<BlockPipboyOpeningEvent> *>::~BSTArrayConstIterator<BSTEventSink<BlockPipboyOpeningEvent> *>();
-template BSTArrayConstIterator<BSTTuple<BGSInventoryItem::Stack const *, BSTSmallArray<unsigned short, 4>>>::~BSTArrayConstIterator<BSTTuple<BGSInventoryItem::Stack const *, BSTSmallArray<unsigned short, 4>>>();
 template BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<IsPipboyActiveEvent>> *>::~BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<IsPipboyActiveEvent>> *>();
 template BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<ViewCasterUpdateEvent>> *>::~BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<ViewCasterUpdateEvent>> *>();
 template BSTArrayIterator<BSTEventSink<BlockPipboyOpeningEvent> *>::~BSTArrayIterator<BSTEventSink<BlockPipboyOpeningEvent> *>();
-template BSTArrayIterator<BSTTuple<BGSInventoryItem::Stack const *, BSTSmallArray<unsigned short, 4>>>::~BSTArrayIterator<BSTTuple<BGSInventoryItem::Stack const *, BSTSmallArray<unsigned short, 4>>>();
 template BSTEventSink<ClearQuickContainerEvent>::~BSTEventSink<ClearQuickContainerEvent>();
 template BSTEventSink<BSTValueRequestEvent<BlockPipboyOpeningEvent>>::~BSTEventSink<BSTValueRequestEvent<BlockPipboyOpeningEvent>>();
 template BSTEventSink<IsPipboyActiveEvent>::~BSTEventSink<IsPipboyActiveEvent>();
@@ -196,9 +182,7 @@ template BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<BSTValueReque
 template BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<BSTValueRequestEvent<IsPipboyActiveEvent>>>::~BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<BSTValueRequestEvent<IsPipboyActiveEvent>>>();
 template BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<BlockPipboyOpeningEvent>>::~BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<BlockPipboyOpeningEvent>>();
 template BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<IsPipboyActiveEvent>>::~BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<IsPipboyActiveEvent>>();
-template BSTSmallArray<unsigned short, 4>::~BSTSmallArray<unsigned short, 4>();
 template BSTSmartPointer<IMultiActivateUser, BSTSmartPointerIntrusiveRefCount>::~BSTSmartPointer<IMultiActivateUser, BSTSmartPointerIntrusiveRefCount>();
-template BSTTuple<BGSInventoryItem::Stack const *, BSTSmallArray<unsigned short, 4>>::~BSTTuple<BGSInventoryItem::Stack const *, BSTSmallArray<unsigned short, 4>>();
 template BSTValueEventSink<IsPipboyActiveEvent>::~BSTValueEventSink<IsPipboyActiveEvent>();
 template BSTValueEventSink<ViewCasterUpdateEvent>::~BSTValueEventSink<ViewCasterUpdateEvent>();
 template BSTValueEventSource<BlockPipboyOpeningEvent>::~BSTValueEventSource<BlockPipboyOpeningEvent>();
@@ -213,7 +197,6 @@ template BSTSmartPointer<IMultiActivateUser, BSTSmartPointerIntrusiveRefCount> c
 template bool BSTArrayConstIterator<BSTEventSink<BSTValueRequestEvent<IsPipboyActiveEvent>> *>::operator!=(BSTArrayConstIterator<BSTEventSink<BSTValueRequestEvent<IsPipboyActiveEvent>> *> const &) const;
 template bool BSTArrayConstIterator<BSTEventSink<BSTValueRequestEvent<ViewCasterUpdateEvent>> *>::operator!=(BSTArrayConstIterator<BSTEventSink<BSTValueRequestEvent<ViewCasterUpdateEvent>> *> const &) const;
 template bool BSTArrayConstIterator<BSTEventSink<BlockPipboyOpeningEvent> *>::operator!=(BSTArrayConstIterator<BSTEventSink<BlockPipboyOpeningEvent> *> const &) const;
-template bool BSTArrayConstIterator<BSTTuple<BGSInventoryItem::Stack const *, BSTSmallArray<unsigned short, 4>>>::operator!=(BSTArrayConstIterator<BSTTuple<BGSInventoryItem::Stack const *, BSTSmallArray<unsigned short, 4>>> const &) const;
 template unsigned short & BSTArray<unsigned short, BSTSmallArrayHeapAllocator<8>>::operator[](unsigned int);
 template unsigned short const & BSTArray<unsigned short, BSTSmallArrayHeapAllocator<8>>::operator[](unsigned int) const;
 template BSTEventSink<BSTValueRequestEvent<BlockPipboyOpeningEvent>> *const & BSTArray<BSTEventSink<BSTValueRequestEvent<BlockPipboyOpeningEvent>> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
@@ -225,31 +208,26 @@ template MultiActivateManager::ButtonInfo & BSTArray<MultiActivateManager::Butto
 template BSTEventSink<BSTValueRequestEvent<IsPipboyActiveEvent>> *& BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<IsPipboyActiveEvent>> *>::operator*() const;
 template BSTEventSink<BSTValueRequestEvent<ViewCasterUpdateEvent>> *& BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<ViewCasterUpdateEvent>> *>::operator*() const;
 template BSTEventSink<BlockPipboyOpeningEvent> *& BSTArrayIterator<BSTEventSink<BlockPipboyOpeningEvent> *>::operator*() const;
-template BSTTuple<BGSInventoryItem::Stack const *, BSTSmallArray<unsigned short, 4>> & BSTArrayIterator<BSTTuple<BGSInventoryItem::Stack const *, BSTSmallArray<unsigned short, 4>>>::operator*() const;
 template BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<IsPipboyActiveEvent>> *> & BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<IsPipboyActiveEvent>> *>::operator++();
 template BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<ViewCasterUpdateEvent>> *> & BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<ViewCasterUpdateEvent>> *>::operator++();
 template BSTArrayIterator<BSTEventSink<BlockPipboyOpeningEvent> *> & BSTArrayIterator<BSTEventSink<BlockPipboyOpeningEvent> *>::operator++();
-template BSTArrayIterator<BSTTuple<BGSInventoryItem::Stack const *, BSTSmallArray<unsigned short, 4>>> & BSTArrayIterator<BSTTuple<BGSInventoryItem::Stack const *, BSTSmallArray<unsigned short, 4>>>::operator++();
 template bool ArrayEqualFunctor<BSTEventSink<BSTValueRequestEvent<BlockPipboyOpeningEvent>> *, BSTEventSink<BSTValueRequestEvent<BlockPipboyOpeningEvent>> *>::operator()(BSTEventSink<BSTValueRequestEvent<BlockPipboyOpeningEvent>> *const &, BSTEventSink<BSTValueRequestEvent<BlockPipboyOpeningEvent>> *const &) const;
 template bool ArrayEqualFunctor<BSTEventSink<BSTValueRequestEvent<IsPipboyActiveEvent>> *, BSTEventSink<BSTValueRequestEvent<IsPipboyActiveEvent>> *>::operator()(BSTEventSink<BSTValueRequestEvent<IsPipboyActiveEvent>> *const &, BSTEventSink<BSTValueRequestEvent<IsPipboyActiveEvent>> *const &) const;
 template bool ArrayEqualFunctor<BSTEventSink<BlockPipboyOpeningEvent> *, BSTEventSink<BlockPipboyOpeningEvent> *>::operator()(BSTEventSink<BlockPipboyOpeningEvent> *const &, BSTEventSink<BlockPipboyOpeningEvent> *const &) const;
 template bool ArrayEqualFunctor<BSTEventSink<IsPipboyActiveEvent> *, BSTEventSink<IsPipboyActiveEvent> *>::operator()(BSTEventSink<IsPipboyActiveEvent> *const &, BSTEventSink<IsPipboyActiveEvent> *const &) const;
 template bool ArrayEqualFunctor<BSTEventSink<MenuModeChangeEvent> *, BSTEventSink<MenuModeChangeEvent> *>::operator()(BSTEventSink<MenuModeChangeEvent> *const &, BSTEventSink<MenuModeChangeEvent> *const &) const;
-template ExtraDataList const * BSTSmartPointerIntrusiveRefCount<ExtraDataList const>::Acquire(ExtraDataList const *);
 template unsigned int BSTArray<unsigned short, BSTSmallArrayHeapAllocator<8>>::Add(unsigned short const &);
 template unsigned int BSTArray<BSTEventSink<BSTValueRequestEvent<BlockPipboyOpeningEvent>> *, BSTArrayHeapAllocator>::Add(BSTEventSink<BSTValueRequestEvent<BlockPipboyOpeningEvent>> *const &);
 template unsigned int BSTArray<BSTEventSink<BSTValueRequestEvent<IsPipboyActiveEvent>> *, BSTArrayHeapAllocator>::Add(BSTEventSink<BSTValueRequestEvent<IsPipboyActiveEvent>> *const &);
 template unsigned int BSTArray<BSTEventSink<BlockPipboyOpeningEvent> *, BSTArrayHeapAllocator>::Add(BSTEventSink<BlockPipboyOpeningEvent> *const &);
 template unsigned int BSTArray<BSTEventSink<IsPipboyActiveEvent> *, BSTArrayHeapAllocator>::Add(BSTEventSink<IsPipboyActiveEvent> *const &);
 template unsigned int BSTArray<BSTEventSink<MenuModeChangeEvent> *, BSTArrayHeapAllocator>::Add(BSTEventSink<MenuModeChangeEvent> *const &);
-template unsigned int BSTArray<BSTTuple<BGSInventoryItem::Stack const *, BSTSmallArray<unsigned short, 4>>, BSScrapArrayAllocator>::Add(BSTTuple<BGSInventoryItem::Stack const *, BSTSmallArray<unsigned short, 4>> const &);
 template unsigned int BSTArray<unsigned short, BSTSmallArrayHeapAllocator<8>>::AddUninitialized();
 template unsigned int BSTArray<BSTEventSink<BSTValueRequestEvent<BlockPipboyOpeningEvent>> *, BSTArrayHeapAllocator>::AddUninitialized();
 template unsigned int BSTArray<BSTEventSink<BSTValueRequestEvent<IsPipboyActiveEvent>> *, BSTArrayHeapAllocator>::AddUninitialized();
 template unsigned int BSTArray<BSTEventSink<BlockPipboyOpeningEvent> *, BSTArrayHeapAllocator>::AddUninitialized();
 template unsigned int BSTArray<BSTEventSink<IsPipboyActiveEvent> *, BSTArrayHeapAllocator>::AddUninitialized();
 template unsigned int BSTArray<BSTEventSink<MenuModeChangeEvent> *, BSTArrayHeapAllocator>::AddUninitialized();
-template unsigned int BSTArray<BSTTuple<BGSInventoryItem::Stack const *, BSTSmallArray<unsigned short, 4>>, BSScrapArrayAllocator>::AddUninitialized();
 template bool BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<120>>::Allocate(unsigned int, unsigned int) const;
 template bool BSTSmallArrayHeapAllocator<120>::Allocate(unsigned int, unsigned int);
 template void BSTValueEventSource<BlockPipboyOpeningEvent>::BroadcastEvent();
@@ -259,7 +237,6 @@ template void BSTArray<BSTEventSink<BSTValueRequestEvent<IsPipboyActiveEvent>> *
 template void BSTArray<BSTEventSink<BlockPipboyOpeningEvent> *, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTArray<BSTEventSink<IsPipboyActiveEvent> *, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTArray<BSTTuple<float, TESForm *>, BSTArrayHeapAllocator>::Clear(bool);
-template void BSTArray<BSTTuple<BGSInventoryItem::Stack const *, BSTSmallArray<unsigned short, 4>>, BSScrapArrayAllocator>::Clear(bool);
 template void BSTArray<MultiActivateManager::ButtonInfo, BSTSmallArrayHeapAllocator<128>>::Clear(bool);
 template void BSTOptional<int>::ClearValue();
 template void BSTOptional<char const *>::ClearValue();
@@ -290,7 +267,6 @@ template void BSTArray<BSTEventSink<BlockPipboyOpeningEvent> *, BSTArrayHeapAllo
 template void BSTArray<BSTEventSink<IsPipboyActiveEvent> *, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 template void BSTArray<BSTEventSink<MenuModeChangeEvent> *, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 template void BSTArray<BSTTuple<float, TESForm *>, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
-template void BSTArray<BSTTuple<BGSInventoryItem::Stack const *, BSTSmallArray<unsigned short, 4>>, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
 template void BSTArray<MultiActivateManager::ButtonInfo, BSTSmallArrayHeapAllocator<128>>::DestructItems(unsigned int, unsigned int);
 template void BSTOptional<int>::DestructValue();
 template void BSTOptional<char const *>::DestructValue();
@@ -420,9 +396,7 @@ template BSTArrayConstIterator<unsigned short> BSTArray<unsigned short, BSTSmall
 template BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<IsPipboyActiveEvent>> *> BSTArray<BSTEventSink<BSTValueRequestEvent<IsPipboyActiveEvent>> *, BSTArrayHeapAllocator>::begin();
 template BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<ViewCasterUpdateEvent>> *> BSTArray<BSTEventSink<BSTValueRequestEvent<ViewCasterUpdateEvent>> *, BSTArrayHeapAllocator>::begin();
 template BSTArrayIterator<BSTEventSink<BlockPipboyOpeningEvent> *> BSTArray<BSTEventSink<BlockPipboyOpeningEvent> *, BSTArrayHeapAllocator>::begin();
-template BSTArrayIterator<BSTTuple<BGSInventoryItem::Stack const *, BSTSmallArray<unsigned short, 4>>> BSTArray<BSTTuple<BGSInventoryItem::Stack const *, BSTSmallArray<unsigned short, 4>>, BSScrapArrayAllocator>::begin();
 template BSTArrayConstIterator<unsigned short> BSTArray<unsigned short, BSTSmallArrayHeapAllocator<8>>::end() const;
 template BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<IsPipboyActiveEvent>> *> BSTArray<BSTEventSink<BSTValueRequestEvent<IsPipboyActiveEvent>> *, BSTArrayHeapAllocator>::end();
 template BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<ViewCasterUpdateEvent>> *> BSTArray<BSTEventSink<BSTValueRequestEvent<ViewCasterUpdateEvent>> *, BSTArrayHeapAllocator>::end();
 template BSTArrayIterator<BSTEventSink<BlockPipboyOpeningEvent> *> BSTArray<BSTEventSink<BlockPipboyOpeningEvent> *, BSTArrayHeapAllocator>::end();
-template BSTArrayIterator<BSTTuple<BGSInventoryItem::Stack const *, BSTSmallArray<unsigned short, 4>>> BSTArray<BSTTuple<BGSInventoryItem::Stack const *, BSTSmallArray<unsigned short, 4>>, BSScrapArrayAllocator>::end();

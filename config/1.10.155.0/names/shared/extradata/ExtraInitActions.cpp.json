@@ -137,5 +137,15 @@
 "DAT_142c4bdf0": "??_7BSExtraData@@6B@",
 "DAT_142c4be60": "??_7ExtraInitActions@@6B@",
 "InitActionI_Append": "?Append@InitActionI@@KAXAEAV?$unique_ptr@VInitActionI@@U?$default_delete@VInitActionI@@@std@@@std@@V23@@Z"
+},
+"5": {
+"?LockForWrite@BSReadWriteLock@f4m_140046150@@QEAAXXZ": "?LockForWrite@BSReadWriteLock@@QEAAXXZ",
+"?RemoveExtra@BaseExtraList@f4m_140046150@@QEAAXPEAVBSExtraData@2@_N@Z": "?RemoveExtra@BaseExtraList@@QEAAXPEAVBSExtraData@@_N@Z",
+"?RemoveExtra@ExtraDataList@f4m_140046150@@QEAAXPEAVBSExtraData@2@_N@Z": "?RemoveExtra@ExtraDataList@@QEAAXPEAVBSExtraData@@_N@Z",
+"?UnlockWrite@BSReadWriteLock@f4m_140046150@@QEAAXXZ": "?UnlockWrite@BSReadWriteLock@@QEAAXXZ",
+"BSCRC32_GenerateCRC": "?GenerateCRC@BSCRC32@@YAXAEAIII@Z",
+"DAT_142c4bdf0": "??_7BSExtraData@@6B@",
+"DAT_142c4be60": "??_7ExtraInitActions@@6B@",
+"InitActionI_Append": "?Append@InitActionI@@KAXAEAV?$unique_ptr@VInitActionI@@U?$default_delete@VInitActionI@@@std@@@std@@V23@@Z"
 }
 }

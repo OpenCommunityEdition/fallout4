@@ -4,4 +4,3 @@ class __declspec(dllexport) NiBlendBoolInterpolator;
 
 #include "gamebryo/corelibs/nianimation/niblendboolinterpolator.h"
 
-

@@ -2,15 +2,12 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) InventoryUpdateData;
 namespace Scaleform { class __declspec(dllexport) Memory; }
-class __declspec(dllexport) TESDataHandler;
 namespace Scaleform { namespace GFx { class __declspec(dllexport) Value; } }
-class __declspec(dllexport) BGSInventoryItem;
 class __declspec(dllexport) IMenu;
 class __declspec(dllexport) UIMessage;
 
 #include <memory>
 #include <xmemory0>
-#include "bscore/bscoretypes.h"
 #include "bscore/bstarray.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
@@ -27,14 +24,9 @@ class __declspec(dllexport) UIMessage;
 #include "scaleform/gfx/gfx_player.h"
 #include "scaleform/kernel/sf_memory.h"
 #include "scaleform/kernel/sf_refcount.h"
-#include "shared/fileio/tesdatahandler.h"
-#include "shared/misc/bgsinventoryinterface.h"
-#include "shared/misc/bgsinventoryitem.h"
 #include "shared/tesforms/objects/tesobject.h"
 
 template void UIMessageQueue::AddMessage<InventoryUpdateData>(BSFixedString const &, UI_MESSAGE_TYPE, std::unique_ptr<InventoryUpdateData, std::default_delete<InventoryUpdateData>> &);
-template unsigned int BSCRC32::CRC<InventoryInterface::Handle>(InventoryInterface::Handle const &, unsigned int);
-template unsigned int BSCRC32::CRC<InventoryInterface::Handle>(InventoryInterface::Handle const &, unsigned int, BSIntToType<4>);
 template void BSTArray<TESBoundObject const *, BSTArrayHeapAllocator>::ConstructItems<TESBoundObject const *const &>(unsigned int, unsigned int, TESBoundObject const *const &);
 template bool BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, int, BSTScatterTableDefaultKVStorage>>, 8>>::GetAt<int>(BSTScatterTableEntry<unsigned int, int, BSTScatterTableDefaultKVStorage> const *, unsigned int, unsigned int const &, int &) const;
 template bool IsInSortedArray<TESBoundObject const *, BSTArrayHeapAllocator>(BSTArray<TESBoundObject const *, BSTArrayHeapAllocator> const &, TESBoundObject const *const &);
@@ -49,7 +41,6 @@ template BSTHashMap<unsigned int, int, BSTDefaultScatterTable>::BSTHashMap<unsig
 template BSTHashMapBase<BSTHashMapTraits<unsigned int, int, BSTDefaultScatterTable<unsigned int, int>>>::BSTHashMapBase<BSTHashMapTraits<unsigned int, int, BSTDefaultScatterTable<unsigned int, int>>>();
 template BSTScatterTable<unsigned int, int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy, BSTScatterTableHeapAllocator, 8>::BSTScatterTable<unsigned int, int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy, BSTScatterTableHeapAllocator, 8>();
 template BSTScatterTableBase<BSTScatterTableTraits<unsigned int, int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, int, BSTScatterTableDefaultKVStorage>>, 8>>::BSTScatterTableBase<BSTScatterTableTraits<unsigned int, int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, int, BSTScatterTableDefaultKVStorage>>, 8>>();
-template BSTScatterTableDefaultHashPolicy<InventoryInterface::Handle const>::BSTScatterTableDefaultHashPolicy<InventoryInterface::Handle const>();
 template BSTScatterTableDefaultKVStorage<unsigned int, int>::BSTScatterTableDefaultKVStorage(unsigned int const &, int const &);
 template BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, int, BSTScatterTableDefaultKVStorage>>::BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, int, BSTScatterTableDefaultKVStorage>>();
 template BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, int, BSTScatterTableDefaultKVStorage>>, 8>>::BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, int, BSTScatterTableDefaultKVStorage>>, 8>>();
@@ -64,7 +55,6 @@ template BSTHashMap<unsigned int, int, BSTDefaultScatterTable>::~BSTHashMap<unsi
 template BSTHashMapBase<BSTHashMapTraits<unsigned int, int, BSTDefaultScatterTable<unsigned int, int>>>::~BSTHashMapBase<BSTHashMapTraits<unsigned int, int, BSTDefaultScatterTable<unsigned int, int>>>();
 template BSTScatterTable<unsigned int, int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy, BSTScatterTableHeapAllocator, 8>::~BSTScatterTable<unsigned int, int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy, BSTScatterTableHeapAllocator, 8>();
 template BSTScatterTableBase<BSTScatterTableTraits<unsigned int, int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, int, BSTScatterTableDefaultKVStorage>>, 8>>::~BSTScatterTableBase<BSTScatterTableTraits<unsigned int, int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, int, BSTScatterTableDefaultKVStorage>>, 8>>();
-template BSTScatterTableDefaultHashPolicy<InventoryInterface::Handle const>::~BSTScatterTableDefaultHashPolicy<InventoryInterface::Handle const>();
 template BSTScatterTableEntry<unsigned int, int, BSTScatterTableDefaultKVStorage>::~BSTScatterTableEntry<unsigned int, int, BSTScatterTableDefaultKVStorage>();
 template BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, int, BSTScatterTableDefaultKVStorage>>::~BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, int, BSTScatterTableDefaultKVStorage>>();
 template BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, int, BSTScatterTableDefaultKVStorage>>, 8>>::~BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, int, BSTScatterTableDefaultKVStorage>>, 8>>();
@@ -95,7 +85,6 @@ template BSTScatterTableEntry<unsigned int, int, BSTScatterTableDefaultKVStorage
 template bool BSTScatterTableBase<BSTScatterTableTraits<unsigned int, int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, int, BSTScatterTableDefaultKVStorage>>, 8>>::GetAtImpl(unsigned int const &, int &) const;
 template BSTScatterTableEntry<unsigned int, int, BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, int, BSTScatterTableDefaultKVStorage>>, 8>>::GetNewEntry(BSTScatterTableEntry<unsigned int, int, BSTScatterTableDefaultKVStorage> *);
 template BSTScatterTableEntry<unsigned int, int, BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, int, BSTScatterTableDefaultKVStorage>>, 8>>::GetOccupied(BSTScatterTableEntry<unsigned int, int, BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<unsigned int, int, BSTScatterTableDefaultKVStorage> const *);
-template unsigned int BSTScatterTableDefaultHashPolicy<InventoryInterface::Handle const>::Hash(InventoryInterface::Handle const &) const;
 template BSTScatterTableEntry<unsigned int, int, BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, int, BSTScatterTableDefaultKVStorage>>, 8>>::HashToEntry(BSTScatterTableEntry<unsigned int, int, BSTScatterTableDefaultKVStorage> *, unsigned int);
 template BSTScatterTableEntry<unsigned int, int, BSTScatterTableDefaultKVStorage> const * BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, int, BSTScatterTableDefaultKVStorage>>, 8>>::HashToEntry(BSTScatterTableEntry<unsigned int, int, BSTScatterTableDefaultKVStorage> const *, unsigned int) const;
 template unsigned int BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, int, BSTScatterTableDefaultKVStorage>>, 8>>::HashToIndex(unsigned int) const;
@@ -120,6 +109,7 @@ template BSTScatterTableBase<BSTScatterTableTraits<unsigned int, int, BSTScatter
 template void BSTScatterTableDefaultKVStorage<unsigned int, int>::Set(unsigned int const &, int const &);
 template void BSTScatterTableDefaultKVStorage<unsigned int, int>::Set(BSTScatterTableDefaultKVStorage<unsigned int, int> const &);
 template bool BSTHashMapBase<BSTHashMapTraits<unsigned int, int, BSTDefaultScatterTable<unsigned int, int>>>::SetAt(unsigned int const &, int const &);
+template bool BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, int, BSTScatterTableDefaultKVStorage>>, 8>>::SetAt(BSTScatterTableEntry<unsigned int, int, BSTScatterTableDefaultKVStorage> *, unsigned int, BSTScatterTableEntry<unsigned int, int, BSTScatterTableDefaultKVStorage> *);
 template bool BSTScatterTableBase<BSTScatterTableTraits<unsigned int, int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, int, BSTScatterTableDefaultKVStorage>>, 8>>::SetAtImpl(unsigned int const &, int const &);
 template void BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, int, BSTScatterTableDefaultKVStorage>>, 8>>::SetTableCounters(unsigned int);
 template void BSTScatterTableDefaultKVStorage<unsigned int, int>::SetValue(int const &);

@@ -1,7 +1,5 @@
 {
 "2": {
-"?BSCRC32_GenerateCRC@f4m_141d834b0@@YAXPEAI_KI@Z": "?GenerateCRC@BSCRC32@@YAXAEAI_KI@Z",
-"?BSTScatterTableKernel_SetAt@f4m_141d834b0@@YA_NPEAUSetTable@1@PEAUSetEntry@1@IPEBU31@@Z": "?SetAt@?$BSTScatterTableKernel@U?$BSTScatterTableTraits@V?$NiPointer@VbhkNPCollisionObjectUnlinked@@@@V1@UBSTSetKeyValuePolicy@@U?$BSTScatterTableDefaultHashPolicy@V?$NiPointer@VbhkNPCollisionObjectUnlinked@@@@@@U?$BSTScatterTableHeapAllocator@U?$BSTScatterTableEntry@V?$NiPointer@VbhkNPCollisionObjectUnlinked@@@@V1@UBSTSetKeyValuePolicy@@@@@@$07@@@@QEAA_NPEAU?$BSTScatterTableEntry@V?$NiPointer@VbhkNPCollisionObjectUnlinked@@@@V1@UBSTSetKeyValuePolicy@@@@I0@Z",
 "?bhkNPCollisionObjectBase_LockMotion@f4m_141d83210@@YAXPEAUObject@1@@Z": "?LockMotion@bhkNPCollisionObjectBase@@QEAAXXZ",
 "bhkNPCollisionObjectBase_NotifyTransChange": "?NotifyTransChange@bhkNPCollisionObjectBase@@IEAAXI@Z",
 "bhkNPCollisionObjectBase_pTransChangeFunc": "?pTransChangeFunc@bhkNPCollisionObjectBase@@1P6AXPEAV1@I@ZEA"

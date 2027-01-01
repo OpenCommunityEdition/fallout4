@@ -4,4 +4,3 @@ namespace hkcdPlanarGeometryPrimitives { struct __declspec(dllexport) Plane; }
 
 #include "havok/geometry/collide/datastructures/planar/primitives/hkcdplanargeometryprimitives.h"
 
-

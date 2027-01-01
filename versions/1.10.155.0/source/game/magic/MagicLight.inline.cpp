@@ -4,4 +4,3 @@ class __declspec(dllexport) NiColor;
 
 #include "gamebryo/corelibs/nimain/nicolor.h"
 
-

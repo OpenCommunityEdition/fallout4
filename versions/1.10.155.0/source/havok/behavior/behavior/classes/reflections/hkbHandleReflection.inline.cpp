@@ -4,4 +4,3 @@ class __declspec(dllexport) hkbHandle;
 
 #include "havok/source/behavior/behavior/utils/hkbhandle.h"
 
-

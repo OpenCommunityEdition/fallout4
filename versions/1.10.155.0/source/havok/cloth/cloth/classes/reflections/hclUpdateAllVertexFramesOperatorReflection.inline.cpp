@@ -4,4 +4,3 @@ class __declspec(dllexport) hclUpdateAllVertexFramesOperator;
 
 #include "havok/cloth/cloth/operator/updatevertexframes/hclupdateallvertexframesoperator.h"
 
-

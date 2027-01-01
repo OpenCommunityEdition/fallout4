@@ -1177,34 +1177,6 @@ void ActorEquipManager_RestoreLastOneHandItem(__int64 a0, __int64 a1, __int64 a2
 }
 }   // namespace f4m_140e1d250
 
-// @f4 0x140e1d360
-// <lambda_78001456f873dda7d294c370389cc6ab>::operator()   aiprocess.h:1380
-namespace f4m_140e1d370 {
-struct Target;
-void BSTArray_Add(Target* target);
-
-// Visits the target held by an iterator slot; tells the caller to continue.
-int lambda_78001456_op_call(Target** slot)
-{
-    BSTArray_Add(*slot);
-    return 1;
-}
-}   // namespace f4m_140e1d370
-
-// @f4 0x140e1d390
-// <lambda_3de4ed3c7048f1ecedd54a3132213561>::operator()   aiprocess.h:1395
-namespace f4m_140e1d3a0 {
-struct Target;
-void BSTArray_Add_2(Target* target);
-
-// Visits the target held by an iterator slot; tells the caller to continue.
-int lambda_3de4ed3c_op_call(Target** slot)
-{
-    BSTArray_Add_2(*slot);
-    return 1;
-}
-}   // namespace f4m_140e1d3a0
-
 // @f4 0x140e1d400
 // <lambda_cc268e977fe3c109bf528894bcc5ef68>::operator()   actorequipmanager.cpp:239
 namespace f4m_140e1d410 {
@@ -1656,47 +1628,6 @@ bool lambda_b258a645(void* apArg)
 }
 }   // namespace f4m_140e1de10
 
-// @f4 0x140e1dea0
-// <lambda_b97f6098836ce97ea7df9b2d76c0bf8c>::operator()   aiprocess.h:1441
-namespace f4m_140e1deb0 {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
-struct Target;
-
-// A callback's captured state: the wanted type and where the result goes.  src: reasoned name
-struct TypeMatcher {
-    const uint8_t* type;
-    Target** target;
-};
-
-void BSTArray_Add(Target* target, Form** slot);
-
-// Passes the form to the target when it has the wanted type; always continues.
-int lambda_b97f6098_op_call(TypeMatcher* matcher, Form** slot)
-{
-    if ((*slot)->formType == *matcher->type)
-        BSTArray_Add(*matcher->target, slot);
-    return 1;
-}
-}   // namespace f4m_140e1deb0
-
-// @f4 0x140e1dee0
-// <lambda_c0685737b110ab68a866b948659a68d1>::operator()   aiprocess.h:1453
-namespace f4m_140e1def0 {
-void BSTArray_Add_2(void* apArg1);
-
-int lambda_c0685737_op_call(void* apArg1)
-{
-    apArg1 = *(void**)*(void**)(apArg1);
-    BSTArray_Add_2(apArg1);
-    return 1;
-}
-}   // namespace f4m_140e1def0
-
 // @f4 0x140e1df70
 // <lambda_0dd7b51047f1f81285978c35c1eaf128>::operator()   actorequipmanager.cpp:713
 namespace f4m_140e1df80 {
@@ -2067,44 +1998,6 @@ int lambda_66e60d31_op_call(void** self, void* arg2) {
     return 1;
 }
 }   // namespace f4m_140e1e2e0
-
-// @f4 0x140e1e340
-// <lambda_9d24211732527e464db3e890e91c6453>::operator()   aiprocess.h:1441
-namespace f4m_140e1e350 {
-struct Form_140e1e350
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint16_t unk18;
-    uint8_t formType;
-};
-
-struct Collector_140e1e350
-{
-    void* unk00;
-};
-
-void BSTArray_Add_2(void* collector, Form_140e1e350** form);
-
-struct Functor_140e1e350
-{
-    const uint8_t* formType;
-    Collector_140e1e350** collector;
-
-    uint32_t operator()(Form_140e1e350** form) const
-    {
-        if ((*form)->formType == *formType)
-            BSTArray_Add_2((*collector)->unk00, form);
-        return 1;
-    }
-};
-
-uint32_t lambda_9d242117_op_call(Functor_140e1e350* self, Form_140e1e350** form)
-{
-    return (*self)(form);
-}
-}   // namespace f4m_140e1e350
 
 // @f4 0x140e1f170
 // BSTArray<BGSEquipSlot *,BSTArrayHeapAllocator>::ForEach<<lambda_0ca8c5cb3fa75f3dd94d9430b3863cf1> >   bstarray.h:712

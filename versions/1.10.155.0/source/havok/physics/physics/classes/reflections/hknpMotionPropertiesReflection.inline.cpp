@@ -4,4 +4,3 @@ class __declspec(dllexport) hknpMotionProperties;
 
 #include "havok/source/physics/physics/dynamics/motion/hknpmotionproperties.h"
 
-

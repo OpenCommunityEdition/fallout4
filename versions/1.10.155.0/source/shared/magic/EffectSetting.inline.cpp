@@ -13,7 +13,6 @@ class __declspec(dllexport) BGSReferenceEffect;
 #include "bscore/bstarray.h"
 #include "bssystem/bsbasicstreamer.h"
 #include "shared/ai/actorvalue.h"
-#include "shared/fileio/tesfile.h"
 #include "shared/formcomponents/bgskeywordform.h"
 #include "shared/formcomponents/bgsmenudisplayobject.h"
 #include "shared/formcomponents/tesform.h"
@@ -62,7 +61,6 @@ template void TESForm::CopyMember<TESImageSpaceModifier>(TESImageSpaceModifier *
 template void TESForm::CopyMember<TESImageSpaceModifier>(TESImageSpaceModifier *, TESImageSpaceModifier *&, TESForm *);
 template void TESForm::CopyMember<TESObjectLIGH>(TESObjectLIGH *, TESObjectLIGH *&);
 template void TESForm::CopyMember<TESObjectLIGH>(TESObjectLIGH *, TESObjectLIGH *&, TESForm *);
-template bool TESFile::GetChunkDataStruct<EffectSettingDataSaveStruct>(EffectSettingDataSaveStruct &);
 template bool TESForm::InitItemT<ActorValueInfo>(ActorValueInfo *&, unsigned int &);
 template bool TESForm::InitItemT<ActorValueInfo>(ActorValueInfo *&, unsigned int &, TESForm *);
 template bool TESForm::InitItemT<BGSDualCastData>(BGSDualCastData *&, unsigned int &);

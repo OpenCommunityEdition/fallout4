@@ -2563,32 +2563,6 @@ void BSTScatterTableBase_SetAtImpl(ScatterTable* table, const uint64_t* key, uin
 }
 }   // namespace f4m_1402e9780
 
-// @f4 0x1402e9a70
-// BGSTypedKeywordValueArray<9>::~BGSTypedKeywordValueArray<9>   bgskeyword.h:377
-namespace f4m_1402e9a80 {
-struct Object
-{
-    void* link;
-    uint32_t unknown008;
-};
-
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-
-void MemoryManager_UpdateInitState(unsigned char* manager, int* counter);
-void MemoryManager_Deallocate(unsigned char* manager, void* link, void* context);
-
-void BGSTypedKeywordValueArray_dtor(Object* object)
-{
-    void* link = object->link;
-    if (DAT_1438cce00 != 2)
-        MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-    MemoryManager_Deallocate(DAT_1438cc980, link, NULL);
-    object->link = NULL;
-    object->unknown008 = 0;
-}
-}   // namespace f4m_1402e9a80
-
 // @f4 0x1402e9b30
 // BSTScatterTableBase<BSTScatterTableTraits<BGSConstructibleObject const *,BGSArtObject *,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BGSConstructibleObject const *>,BSTScatterTable   bstscattertable.h:1024
 namespace f4m_1402e9b40 {
@@ -2933,32 +2907,6 @@ void* BGSConstructibleObjectBGSArtObjectEntryAllocator::BSTScatterTableHeapAlloc
 }
 }   // namespace f4m_1402ea080
 
-// @f4 0x1402ea0d0
-// BGSTypedKeywordValueArray<9>::Clear   bgskeyword.h:383
-namespace f4m_1402ea0e0 {
-struct Object
-{
-    void* link;
-    uint32_t unknown008;
-};
-
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-
-void MemoryManager_UpdateInitState(unsigned char* manager, int* counter);
-void MemoryManager_Deallocate(unsigned char* manager, void* link, void* context);
-
-void BGSTypedKeywordValueArray_Clear(Object* object)
-{
-    void* link = object->link;
-    if (DAT_1438cce00 != 2)
-        MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-    MemoryManager_Deallocate(DAT_1438cc980, link, NULL);
-    object->link = NULL;
-    object->unknown008 = 0;
-}
-}   // namespace f4m_1402ea0e0
-
 // @f4 0x1402ea1a0
 // BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSConstructibleObject const *,BGSArtObject *,BSTScatterTableDefaultKVStorage> >::Deallocate   bstscattertable.h:1666
 namespace f4m_1402ea1b0 {
@@ -3102,45 +3050,6 @@ BGSConstructibleObjectBGSArtObjectEntry* BGSConstructibleObjectBGSArtObjectEntry
     return entry;
 }
 }   // namespace f4m_1402ea340
-
-// @f4 0x1402ea460
-// BGSTypedKeywordValue<9>::Load   bgskeyword.h:261
-namespace f4m_1402ea470 {
-// BGSTypedKeywordValue_Load: resolves a keyword form ID read from a file (adjusted for the file) and stores
-// the keyword's type-9 index in this record. The raw ID doubles as the keyword pointer until it is
-// resolved (the original keeps both in one form-or-ID slot).
-
-class BGSKeyword : public TESForm
-{
-};
-
-class TESFile;
-
-void* TESForm_GetFile(TESFile* a_file, int a_index);
-void TESForm_AddCompileIndex(uint32_t* a_formID, void* a_fileInfo);
-TESForm* TESForm_GetFormByNumericID(uint32_t a_formID);
-uint16_t BGSKeyword_GetIndexForTypedKeyword(BGSKeyword* a_keyword, uint32_t a_type);
-
-struct KeywordIndexRecord
-{
-    void BGSTypedKeywordValue_Load(uint32_t a_formID, TESFile* a_file);
-
-    uint16_t index;
-};
-
-void KeywordIndexRecord::BGSTypedKeywordValue_Load(uint32_t a_formID, TESFile* a_file)
-{
-    BGSKeyword* keyword = reinterpret_cast<BGSKeyword*>(static_cast<uint64_t>(a_formID));
-    uint32_t formID = static_cast<uint32_t>(reinterpret_cast<uint64_t>(keyword));
-    if (formID && a_file) {
-        TESForm_AddCompileIndex(&formID, TESForm_GetFile(a_file, -1));
-        keyword = dynamic_cast<BGSKeyword*>(TESForm_GetFormByNumericID(formID));
-    }
-    if (keyword) {
-        index = BGSKeyword_GetIndexForTypedKeyword(keyword, 9);
-    }
-}
-}   // namespace f4m_1402ea470
 
 // @f4 0x1402ea680
 // BSTScatterTableKernel<BSTScatterTableTraits<BGSConstructibleObject const *,BGSArtObject *,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BGSConstructibleObject const *>,BSTScatterTab   bstscattertable.h:148

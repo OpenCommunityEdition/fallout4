@@ -4,4 +4,3 @@ class __declspec(dllexport) hkbPoweredRagdollControlsModifier;
 
 #include "havok/behavior/behavior/modifier/ragdoll/hkbpoweredragdollcontrolsmodifier.h"
 
-

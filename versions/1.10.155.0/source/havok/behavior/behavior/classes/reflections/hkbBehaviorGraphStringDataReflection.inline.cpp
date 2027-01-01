@@ -4,4 +4,3 @@ class __declspec(dllexport) hkbBehaviorGraphStringData;
 
 #include "havok/source/behavior/behavior/behaviorgraph/hkbbehaviorgraphstringdata.h"
 
-

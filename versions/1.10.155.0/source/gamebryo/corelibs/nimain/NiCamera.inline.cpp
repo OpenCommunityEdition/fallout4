@@ -4,4 +4,3 @@ class __declspec(dllexport) NiCamera;
 
 #include "gamebryo/corelibs/nimain/nicamera.h"
 
-

@@ -4,4 +4,3 @@ class __declspec(dllexport) hclTransformSetDefinition;
 
 #include "havok/source/cloth/cloth/transformset/hcltransformsetdefinition.h"
 
-

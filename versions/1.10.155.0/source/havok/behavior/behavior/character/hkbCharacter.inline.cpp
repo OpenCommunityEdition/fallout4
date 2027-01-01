@@ -23,3 +23,7 @@ template void hkRefPtr<hkbRagdollInterface>::operator=(hkbRagdollInterface *);
 template hkbWorldListener *const & hkArrayBase<hkbWorldListener *>::operator[](int) const;
 template int hkArrayBase<hkbWorldListener *>::getSize() const;
 template void hkArrayBase<hkReferencedObject *>::removeAt(int);
+
+#ifdef BETAVERSION
+template hkRefPtr<hkbBehaviorGraph>::hkRefPtr(hkRefPtr<hkbBehaviorGraph> const &);
+#endif

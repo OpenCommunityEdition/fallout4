@@ -247,3 +247,15 @@ template hkaAnimation * hkRefPtr<hkaAnimation>::val() const;
 template hkaAnimationBinding * hkRefPtr<hkaAnimationBinding>::val() const;
 template hkbGenerator * hkRefPtr<hkbGenerator>::val() const;
 template hkbStateMachine * hkRefPtr<hkbStateMachine>::val() const;
+
+#ifdef BETAVERSION
+template bool IsInObjectArena<unsigned int, BSTObjectArenaScrapAlloc, unsigned int, 32>(BSTObjectArena<unsigned int, BSTObjectArenaScrapAlloc, 32> const &, unsigned int const &);
+template void BSTObjectArena<unsigned int, BSTObjectArenaScrapAlloc, 32>::ClearFront(bool);
+template BSBehaviorGraphSwapSingleton * BSTSingletonSDMOpStaticBuffer<BSBehaviorGraphSwapSingleton>::Create();
+template void BSTSingletonSDM<BSBehaviorGraphSwapSingleton, BSTSingletonSDMOpStaticBuffer>::InitSDM();
+template void BSTSingletonSDMBase<BSTSDMTraits<BSBehaviorGraphSwapSingleton, BSTSingletonSDMOpStaticBuffer<BSBehaviorGraphSwapSingleton>>>::InitSDM();
+template BSTObjectArena<unsigned int, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<unsigned int, BSTObjectArenaScrapAlloc, 32>::begin() const;
+template BSTObjectArena<unsigned int, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<unsigned int, BSTObjectArenaScrapAlloc, 32>::end() const;
+template int hkPointerMap<int, short, hkContainerHeapAllocator>::getSize() const;
+template hkBool hkPointerMap<unsigned short, hkbStateMachine *, hkContainerHeapAllocator>::hasKey(unsigned short) const;
+#endif

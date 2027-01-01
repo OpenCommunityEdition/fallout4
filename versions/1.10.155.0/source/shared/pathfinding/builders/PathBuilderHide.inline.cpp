@@ -9,3 +9,7 @@ template PathingRequestHide * BSTSmartPointer<PathingRequestHide, BSTSmartPointe
 template PathingRequestHide & BSTSmartPointer<PathingRequestHide, BSTSmartPointerIntrusiveRefCount>::operator*() const;
 template PathingRequestHide * BSTSmartPointerIntrusiveRefCount<PathingRequestHide>::Acquire(PathingRequestHide *);
 template void BSTSmartPointerIntrusiveRefCount<PathingRequestHide>::Release(PathingRequestHide *);
+
+#ifdef BETAVERSION
+template bool BSTSmartPointer<PathingRequestHide, BSTSmartPointerIntrusiveRefCount>::operator!() const;
+#endif

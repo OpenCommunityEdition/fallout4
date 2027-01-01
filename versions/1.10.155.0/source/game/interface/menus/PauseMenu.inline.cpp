@@ -58,3 +58,7 @@ template void std::unique_ptr<BSUIMessageData, std::default_delete<BSUIMessageDa
 template std::default_delete<BSUIMessageData> & std::_Unique_ptr_base<BSUIMessageData, std::default_delete<BSUIMessageData>, 1>::get_deleter();
 template BSUIMessageData * std::pointer_traits<BSUIMessageData *>::pointer_to(BSUIMessageData &);
 template BSUIMessageData * std::unique_ptr<BSUIMessageData, std::default_delete<BSUIMessageData>>::release();
+
+#ifdef BETAVERSION
+template BSUIMessageData * std::unique_ptr<BSUIMessageData, std::default_delete<BSUIMessageData>>::get() const;
+#endif

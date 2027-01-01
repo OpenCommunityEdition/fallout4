@@ -2,6 +2,10 @@
 // Once the code there uses them itself, their lines can go.
 #include "havok/common/base/container/localarray/hklocalbuffer.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
+#ifdef BETAVERSION
+#include "havok/common/base/container/hkcontainerallocators.h"
+#include "havok/common/base/container/stringmap/hkstringmap.h"
+#endif
 
 template char const ** hkAllocateStack<char const *>(int, char const *);
 template void hkDeallocateStack<char const *>(char const **, int);
@@ -14,3 +18,7 @@ template char const *& hkFixedArray<char const *>::operator[](int);
 template hkPadSpu<char const **>::operator char const **() const;
 template char const ** hkFixedArray<char const *>::begin();
 template char const ** hkPadSpu<char const **>::val() const;
+
+#ifdef BETAVERSION
+template void hkStringMap<int, hkContainerHeapAllocator>::insert(char const *, int);
+#endif

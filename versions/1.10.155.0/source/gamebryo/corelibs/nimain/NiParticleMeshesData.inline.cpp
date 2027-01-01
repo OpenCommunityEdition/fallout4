@@ -4,4 +4,3 @@ class __declspec(dllexport) NiParticleMeshesData;
 
 #include "gamebryo/corelibs/nimain/niparticlemeshesdata.h"
 
-

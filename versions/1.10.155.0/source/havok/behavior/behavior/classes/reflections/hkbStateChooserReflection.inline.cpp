@@ -6,4 +6,3 @@ class __declspec(dllexport) hkbStateChooserWrapper;
 #include "havok/behavior/behavior/statemachine/hkbstatechooser.h"
 #include "havok/behavior/behavior/utils/hkbcustomidselector.h"
 
-

@@ -4,4 +4,3 @@ class __declspec(dllexport) BSOrderedNode;
 
 #include "bsshader/bsorderednode.h"
 
-

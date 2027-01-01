@@ -4,4 +4,3 @@ struct __declspec(dllexport) hkbFootIkGains;
 
 #include "havok/behavior/behavior/modifier/footik/hkbfootikgains.h"
 
-

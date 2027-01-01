@@ -4,4 +4,3 @@ class __declspec(dllexport) BSLight;
 
 #include "bsshader/bslight.h"
 
-

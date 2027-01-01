@@ -12,4 +12,3 @@ class __declspec(dllexport) NiParticleInfo;
 #include "gamebryo/corelibs/niparticle/niparticlesystem.h"
 #include "gamebryo/corelibs/niparticle/nipsysemitter.h"
 
-

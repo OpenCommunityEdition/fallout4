@@ -6,4 +6,3 @@ struct __declspec(dllexport) hkbAiControlControlDataNonBlendable;
 
 #include "havok/behavior/behavior/modifier/aicontrol/hkbaicontrolcontroldata.h"
 
-

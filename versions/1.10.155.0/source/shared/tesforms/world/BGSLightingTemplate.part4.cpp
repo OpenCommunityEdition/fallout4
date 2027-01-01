@@ -1170,16 +1170,6 @@ Result1* ConcreteFormFactory_Create()
 }
 }   // namespace f4m_140379840
 
-// @f4 0x140379910
-// BGSDirectionalAmbientLightingColors::QColor   bgsdirectionalambientlightingcolors.h:53
-namespace f4m_140379920 {
-// Indexed read of a 32-bit element from a contiguous array; the index is signed.
-int BGSDirectionalAmbientLightingColors_QColor(const int* elements, int index)
-{
-    return elements[index];
-}
-}   // namespace f4m_140379920
-
 // @f4 0x1429cac90
 // `anonymous namespace'::`dynamic initializer for 'sLightingTemplateFactory''   bgslightingtemplate.cpp:20
 namespace f4m_1429caca0 {

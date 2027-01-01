@@ -15,6 +15,9 @@
 #include "sdk/nvidia/include/flex.h"
 #include "shared/nvflex/pinnedarrayallocator.h"
 #include "shared/nvflex/utility.h"
+#ifdef BETAVERSION
+#include "gamebryo/corelibs/nimain/nicolor.h"
+#endif
 
 template unsigned int BSCRC32::CRC<NiPoint3>(NiPoint3 const &, unsigned int);
 template unsigned int BSCRC32::CRC<NiPoint3, BSIntToType<12>>(NiPoint3 const &, unsigned int, BSIntToType<12>);
@@ -137,3 +140,13 @@ template int hkArrayBase<hkGeometry::Triangle>::getCapacity() const;
 template int hkArrayBase<int>::getSize() const;
 template int hkArrayBase<hkGeometry::Triangle>::getSize() const;
 template void hkArray<int, hkContainerHeapAllocator>::pushBack(int const &);
+
+#ifdef BETAVERSION
+template void BSTArray<NiColorA, BSTArrayHeapAllocator>::ConstructItems<NiColorA const &>(unsigned int, unsigned int, NiColorA const &);
+template unsigned short && std::move<unsigned short &>(unsigned short &);
+template NiColorA & BSTArray<NiColorA, BSTArrayHeapAllocator>::operator[](unsigned int);
+template unsigned int BSTArray<unsigned short, BSTArrayHeapAllocator>::Add(unsigned short &&);
+template unsigned int BSTArray<NiColorA, BSTArrayHeapAllocator>::Add(NiColorA const &);
+template unsigned int BSTArray<unsigned short, BSTArrayHeapAllocator>::AddUninitialized();
+template unsigned int BSTArray<NiColorA, BSTArrayHeapAllocator>::AddUninitialized();
+#endif

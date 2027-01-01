@@ -7,6 +7,9 @@ class __declspec(dllexport) BSIMusicType;
 #include "bscore/bstevent.h"
 #include "bsmusic/bsimusictype.h"
 #include "bsmusic/bsmusicevent.h"
+#ifdef BETAVERSION
+#include "bscore/bsscraparray.h"
+#endif
 
 template void BSTArray<BSTEventSink<BSMusicEvent> *, BSTArrayHeapAllocator>::ConstructItems<BSTEventSink<BSMusicEvent> *const &>(unsigned int, unsigned int, BSTEventSink<BSMusicEvent> *const &);
 template void BSTArray<BSIMusicType *, BSTArrayHeapAllocator>::ConstructItems<BSIMusicType *const &>(unsigned int, unsigned int, BSIMusicType *const &);
@@ -50,3 +53,30 @@ template void BSTArray<BSIMusicType *, BSTArrayHeapAllocator>::Swap(unsigned int
 template void BSTEventSource<BSMusicEvent>::UnregisterSink(BSTEventSink<BSMusicEvent> *);
 template BSTArrayIterator<BSTEventSink<BSMusicEvent> *> BSTArray<BSTEventSink<BSMusicEvent> *, BSTArrayHeapAllocator>::begin();
 template BSTArrayIterator<BSTEventSink<BSMusicEvent> *> BSTArray<BSTEventSink<BSMusicEvent> *, BSTArrayHeapAllocator>::end();
+
+#ifdef BETAVERSION
+template void BSTArray<BSIMusicType *, BSScrapArrayAllocator>::ConstructItems<BSIMusicType *const &>(unsigned int, unsigned int, BSIMusicType *const &);
+template BSScrapArray<BSIMusicType *>::BSScrapArray(unsigned int);
+template BSTArray<BSIMusicType *, BSScrapArrayAllocator>::BSTArray(unsigned int);
+template BSTArrayConstIterator<BSIMusicType *>::BSTArrayConstIterator(BSIMusicType *const *);
+template BSTArrayIterator<BSIMusicType *>::BSTArrayIterator(BSIMusicType **);
+template BSTArray<BSIMusicType *, BSScrapArrayAllocator>::~BSTArray<BSIMusicType *, BSScrapArrayAllocator>();
+template BSTArrayConstIterator<BSIMusicType *>::~BSTArrayConstIterator<BSIMusicType *>();
+template BSTArrayIterator<BSIMusicType *>::~BSTArrayIterator<BSIMusicType *>();
+template bool BSTArrayConstIterator<BSIMusicType *>::operator!=(BSTArrayConstIterator<BSIMusicType *> const &) const;
+template BSIMusicType *& BSTArray<BSIMusicType *, BSScrapArrayAllocator>::operator[](unsigned int);
+template BSIMusicType *const & BSTArrayConstIterator<BSIMusicType *>::operator*() const;
+template BSIMusicType *& BSTArrayIterator<BSIMusicType *>::operator*() const;
+template BSTArrayConstIterator<BSIMusicType *> & BSTArrayConstIterator<BSIMusicType *>::operator++();
+template BSTArrayIterator<BSIMusicType *> & BSTArrayIterator<BSIMusicType *>::operator++();
+template unsigned int BSTArray<BSIMusicType *, BSScrapArrayAllocator>::Add(BSIMusicType *const &);
+template unsigned int BSTArray<BSIMusicType *, BSScrapArrayAllocator>::AddUninitialized();
+template void BSTArray<BSIMusicType *, BSScrapArrayAllocator>::Clear(bool);
+template void BSTArray<BSIMusicType *, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
+template bool BSTArray<BSIMusicType *, BSScrapArrayAllocator>::InitialReserve(unsigned int);
+template void BSTArray<BSIMusicType *, BSScrapArrayAllocator>::Swap(unsigned int, unsigned int);
+template BSTArrayIterator<BSIMusicType *> BSTArray<BSIMusicType *, BSScrapArrayAllocator>::begin();
+template BSTArrayConstIterator<BSIMusicType *> BSTArray<BSIMusicType *, BSTArrayHeapAllocator>::begin() const;
+template BSTArrayIterator<BSIMusicType *> BSTArray<BSIMusicType *, BSScrapArrayAllocator>::end();
+template BSTArrayConstIterator<BSIMusicType *> BSTArray<BSIMusicType *, BSTArrayHeapAllocator>::end() const;
+#endif

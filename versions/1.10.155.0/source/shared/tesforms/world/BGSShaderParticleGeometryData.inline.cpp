@@ -13,13 +13,11 @@ class __declspec(dllexport) BSEffectShaderProperty;
 #include "bsshader/shaders/bseffectshaderproperty.h"
 #include "gamebryo/corelibs/nimain/bsgeometry.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
-#include "shared/fileio/tesfile.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesformdef.h"
 #include "shared/tesforms/objects/tesobjectdef.h"
 #include "shared/tesforms/world/bgsshaderparticlegeometrydata.h"
 
-template bool TESFile::GetChunkDataArray<SETTING_VALUE>(SETTING_VALUE *, unsigned int);
 template BSTArray<SETTING_VALUE, BSTArrayHeapAllocator>::BSTArray<SETTING_VALUE, BSTArrayHeapAllocator>();
 template ConcreteFormFactory<BGSShaderParticleGeometryData, 59>::ConcreteFormFactory(char const *);
 template ConcreteObjectFormFactory<BGSShaderParticleGeometryData, 59, 88, 7>::ConcreteObjectFormFactory(char const *);
@@ -53,3 +51,7 @@ template OBJECT_CATEGORY_TYPE ConcreteObjectFormFactory<BGSShaderParticleGeometr
 template char const * ConcreteObjectFormFactory<BGSShaderParticleGeometryData, 59, 88, 7>::GetObjectName() const;
 template OBJECT_TYPE ConcreteObjectFormFactory<BGSShaderParticleGeometryData, 59, 88, 7>::GetObjectType() const;
 template bool BSTArray<SETTING_VALUE, BSTArrayHeapAllocator>::SetSize(unsigned int);
+
+#ifdef BETAVERSION
+template TESForm * ConcreteFormFactory<BGSShaderParticleGeometryData, 59>::Create();
+#endif

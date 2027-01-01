@@ -4,4 +4,3 @@ struct __declspec(dllexport) hclTransformSetUsage;
 
 #include "havok/source/cloth/cloth/transformset/usage/hcltransformsetusage.h"
 
-

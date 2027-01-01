@@ -4,4 +4,3 @@ class __declspec(dllexport) NiPSysResetOnLoopCtlr;
 
 #include "gamebryo/corelibs/niparticle/nipsysresetonloopctlr.h"
 
-

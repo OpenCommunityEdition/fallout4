@@ -23,3 +23,7 @@ template bool BSTArray<MovementErrorFrame, BSTArrayHeapAllocator>::SetAllocSize(
 template bool BSTArray<MovementErrorFrame, BSTArrayHeapAllocator>::SetSize(unsigned int);
 template bool BSPathingStream::Trait<MovementErrorFrame>::Write(BSPathingStreamWrite &, MovementErrorFrame const &);
 template bool BSPathingStream::Trait<BSTArray<MovementErrorFrame, BSTArrayHeapAllocator>>::Write(BSPathingStreamWrite &, BSTArray<MovementErrorFrame, BSTArrayHeapAllocator> const &);
+
+#ifdef BETAVERSION
+template void BSTArray<MovementErrorFrame, BSTArrayHeapAllocator>::RemoveLast();
+#endif

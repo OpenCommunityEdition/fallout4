@@ -1,6 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for GFx_SpriteDef.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 #include "scaleform/gfx/gfx_characterdef.h"
+#include "scaleform/gfx/gfx_moviedef.h"
 #include "scaleform/gfx/gfx_spritedef.h"
 #include "scaleform/kernel/sf_allocator.h"
 #include "scaleform/kernel/sf_array.h"
@@ -9,6 +10,13 @@
 #include "scaleform/kernel/sf_listalloc.h"
 #include "scaleform/kernel/sf_string.h"
 #include "scaleform/kernel/sf_stringhash.h"
+
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
 
 template bool Scaleform::StringLH_HashNode<unsigned int, Scaleform::String::NoCaseHashFunctor>::operator==<Scaleform::StringLH_HashNode<unsigned int, Scaleform::String::NoCaseHashFunctor>::NodeRef>(Scaleform::StringLH_HashNode<unsigned int, Scaleform::String::NoCaseHashFunctor>::NodeRef const &) const;
 template bool Scaleform::StringLH_HashNode<unsigned int, Scaleform::String::NoCaseHashFunctor>::operator==<Scaleform::String>(Scaleform::String const &) const;
@@ -37,6 +45,7 @@ template Scaleform::GFx::TimelineDef::Frame const & Scaleform::ArrayBase<Scalefo
 template Scaleform::GFx::TimelineSnapshot::SnapshotElement *& Scaleform::ArrayBase<Scaleform::ArrayDataDH<Scaleform::GFx::TimelineSnapshot::SnapshotElement *, Scaleform::AllocatorDH_POD<Scaleform::GFx::TimelineSnapshot::SnapshotElement *, 2>, Scaleform::ArrayDefaultPolicy>>::operator[](unsigned __int64);
 template Scaleform::GFx::TimelineSnapshot::SnapshotElement *const & Scaleform::ArrayBase<Scaleform::ArrayDataDH<Scaleform::GFx::TimelineSnapshot::SnapshotElement *, Scaleform::AllocatorDH_POD<Scaleform::GFx::TimelineSnapshot::SnapshotElement *, 2>, Scaleform::ArrayDefaultPolicy>>::operator[](unsigned __int64) const;
 template Scaleform::StringLH_HashNode<unsigned int, Scaleform::String::NoCaseHashFunctor>::NodeRef::operator Scaleform::String const &() const;
+template struct Emit<void (Scaleform::GFx::TimelineSnapshot::SourceTags::*)(Scaleform::GFx::GFxPlaceObjectBase *), &Scaleform::GFx::TimelineSnapshot::SourceTags::Assign>;
 template void Scaleform::ArrayBase<Scaleform::ArrayDataDH<Scaleform::GFx::TimelineSnapshot::SnapshotElement *, Scaleform::AllocatorDH_POD<Scaleform::GFx::TimelineSnapshot::SnapshotElement *, 2>, Scaleform::ArrayDefaultPolicy>>::Clear();
 template void Scaleform::ConstructorPOD<Scaleform::GFx::TimelineSnapshot::SnapshotElement *>::Construct(void *, Scaleform::GFx::TimelineSnapshot::SnapshotElement *const &);
 template void Scaleform::ConstructorPOD<Scaleform::GFx::TimelineSnapshot::SnapshotElement *>::ConstructArray(void *, unsigned __int64);
@@ -48,6 +57,7 @@ template unsigned __int64 Scaleform::ArrayDataBase<Scaleform::GFx::TimelineDef::
 template Scaleform::GFx::TimelineSnapshot::SnapshotElement const * Scaleform::List<Scaleform::GFx::TimelineSnapshot::SnapshotElement, Scaleform::GFx::TimelineSnapshot::SnapshotElement>::GetNext(Scaleform::GFx::TimelineSnapshot::SnapshotElement const *);
 template unsigned __int64 Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::GFx::TimelineDef::Frame, Scaleform::AllocatorLH<Scaleform::GFx::TimelineDef::Frame, 264>, Scaleform::ArrayDefaultPolicy>>::GetSize() const;
 template unsigned __int64 Scaleform::ArrayBase<Scaleform::ArrayDataDH<Scaleform::GFx::TimelineSnapshot::SnapshotElement *, Scaleform::AllocatorDH_POD<Scaleform::GFx::TimelineSnapshot::SnapshotElement *, 2>, Scaleform::ArrayDefaultPolicy>>::GetSize() const;
+template struct Emit<bool (Scaleform::GFx::TimelineSnapshot::SourceTags::*)(), &Scaleform::GFx::TimelineSnapshot::SourceTags::HasMainTag>;
 template void Scaleform::ArrayBase<Scaleform::ArrayDataDH<Scaleform::GFx::TimelineSnapshot::SnapshotElement *, Scaleform::AllocatorDH_POD<Scaleform::GFx::TimelineSnapshot::SnapshotElement *, 2>, Scaleform::ArrayDefaultPolicy>>::InsertAt(unsigned __int64, Scaleform::GFx::TimelineSnapshot::SnapshotElement *const &);
 template bool Scaleform::List<Scaleform::GFx::TimelineSnapshot::SnapshotElement, Scaleform::GFx::TimelineSnapshot::SnapshotElement>::IsEmpty() const;
 template bool Scaleform::List<Scaleform::GFx::TimelineSnapshot::SnapshotElement, Scaleform::GFx::TimelineSnapshot::SnapshotElement>::IsLast(Scaleform::GFx::TimelineSnapshot::SnapshotElement const *) const;

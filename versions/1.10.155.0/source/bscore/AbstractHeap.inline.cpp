@@ -4,4 +4,3 @@ class __declspec(dllexport) HeapBlock;
 
 #include "bscore/heapblocks.h"
 
-

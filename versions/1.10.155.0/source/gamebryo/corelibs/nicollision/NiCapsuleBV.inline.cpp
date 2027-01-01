@@ -4,4 +4,3 @@ class __declspec(dllexport) NiCapsuleBV;
 
 #include "gamebryo/corelibs/nicollision/nicapsulebv.h"
 
-

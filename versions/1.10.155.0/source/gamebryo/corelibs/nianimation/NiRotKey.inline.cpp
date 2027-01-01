@@ -4,4 +4,3 @@ class __declspec(dllexport) NiRotKey;
 
 #include "gamebryo/corelibs/nianimation/nirotkey.h"
 
-

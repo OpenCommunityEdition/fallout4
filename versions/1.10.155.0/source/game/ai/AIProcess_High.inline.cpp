@@ -4,6 +4,7 @@ namespace AnimationSpeedInformationTypes { struct __declspec(dllexport) Animatio
 class __declspec(dllexport) TESPackage;
 struct __declspec(dllexport) SubgraphIdentifier;
 class __declspec(dllexport) DetectionListener;
+class __declspec(dllexport) AIProcess;
 class __declspec(dllexport) BGSLoadedReferenceCollection;
 class __declspec(dllexport) FleePackage;
 class __declspec(dllexport) ActorMover;
@@ -22,12 +23,12 @@ class __declspec(dllexport) BSFaceGenPendingHeadData;
 class __declspec(dllexport) ActorValue;
 class __declspec(dllexport) BGSAttractionRule;
 class __declspec(dllexport) DialoguePackage;
-class __declspec(dllexport) TESRace;
 namespace Movement { struct __declspec(dllexport) TypeData; }
 class __declspec(dllexport) PathingRequestCover;
 class __declspec(dllexport) DialogueItem;
 class __declspec(dllexport) BSFaceGenNiNode;
 class __declspec(dllexport) PathingRequestFlyLand;
+class __declspec(dllexport) BSFaceGenAnimationData;
 class __declspec(dllexport) BSPathingRequest;
 class __declspec(dllexport) BSPathingGoal;
 
@@ -52,6 +53,7 @@ class __declspec(dllexport) BSPathingGoal;
 #include "bsresource/bsresourceentry.h"
 #include "bsresource/bsresourceentrydb.h"
 #include "bssystem/bstsmartpointer.h"
+#include "game/ai/aiprocess.h"
 #include "game/ai/aitimer.h"
 #include "game/ai/custompackages/alarmpackage.h"
 #include "game/ai/custompackages/dialoguepackage.h"
@@ -72,7 +74,7 @@ class __declspec(dllexport) BSPathingGoal;
 #include "shared/ai/package.h"
 #include "shared/ai/packagedatapatrol.h"
 #include "shared/ai/packagedatauseweapon.h"
-#include "shared/extradata/extradatalist.h"
+#include "shared/facegen/bsfacegenanimationdata.h"
 #include "shared/facegen/bsfacegenmanager.h"
 #include "shared/facegen/bsfacegenninode.h"
 #include "shared/misc/bgsinteractionutils.h"
@@ -85,7 +87,6 @@ class __declspec(dllexport) BSPathingGoal;
 #include "shared/tesforms/character/bgsattractionrule.h"
 #include "shared/tesforms/character/bgskeyword.h"
 #include "shared/tesforms/character/tesidleform.h"
-#include "shared/tesforms/character/tesrace.h"
 #include "shared/tesforms/gameplay/bgsdefaultobjectmanager.h"
 #include "shared/tesforms/gameplay/bgslistform.h"
 #include "shared/tesforms/objects/tesfurniture.h"
@@ -229,7 +230,6 @@ template bool BSTScatterTableBase<BSTScatterTableTraits<BGSKeyword const *, AITi
 template SubgraphIdentifier & BSTArray<SubgraphIdentifier, BSTSmallArrayHeapAllocator<16>>::GetFirst();
 template unsigned int BSTArray<BSTTuple<unsigned int, NiPointer<ActorKnowledge>>, BSTArrayHeapAllocator>::GetIndex(BSTArrayIterator<BSTTuple<unsigned int, NiPointer<ActorKnowledge>>>);
 template BSTScatterTableEntry<BGSKeyword const *, AITimeStamp, BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<BGSKeyword const *, AITimeStamp, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSKeyword const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSKeyword const *, AITimeStamp, BSTScatterTableDefaultKVStorage>>, 8>>::GetNewEntry(BSTScatterTableEntry<BGSKeyword const *, AITimeStamp, BSTScatterTableDefaultKVStorage> *);
-template ExtraDataList const * BSTSmartPointer<ExtraDataList const, BSTSmartPointerIntrusiveRefCount>::GetPtr() const;
 template BSTScatterTableEntry<BGSKeyword const *, AITimeStamp, BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<BGSKeyword const *, AITimeStamp, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSKeyword const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSKeyword const *, AITimeStamp, BSTScatterTableDefaultKVStorage>>, 8>>::HashToEntry(BSTScatterTableEntry<BGSKeyword const *, AITimeStamp, BSTScatterTableDefaultKVStorage> *, unsigned int);
 template BSTScatterTableEntry<BGSKeyword const *, AITimeStamp, BSTScatterTableDefaultKVStorage> const * BSTScatterTableKernel<BSTScatterTableTraits<BGSKeyword const *, AITimeStamp, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSKeyword const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSKeyword const *, AITimeStamp, BSTScatterTableDefaultKVStorage>>, 8>>::HashToEntry(BSTScatterTableEntry<BGSKeyword const *, AITimeStamp, BSTScatterTableDefaultKVStorage> const *, unsigned int) const;
 template unsigned int BSTScatterTableKernel<BSTScatterTableTraits<BGSKeyword const *, AITimeStamp, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSKeyword const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSKeyword const *, AITimeStamp, BSTScatterTableDefaultKVStorage>>, 8>>::HashToIndex(unsigned int) const;
@@ -268,6 +268,7 @@ template bool BSTScatterTableKernel<BSTScatterTableTraits<BGSKeyword const *, AI
 template bool BSTScatterTableBase<BSTScatterTableTraits<BGSKeyword const *, AITimeStamp, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSKeyword const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSKeyword const *, AITimeStamp, BSTScatterTableDefaultKVStorage>>, 8>>::SetAtImpl(BGSKeyword const *const &, AITimeStamp const &);
 template bool BSTArray<BSTTuple<unsigned int, NiPointer<ActorKnowledge>>, BSTArrayHeapAllocator>::SetSize(unsigned int);
 template bool BSTArray<SubgraphIdentifier, BSTSmallArrayHeapAllocator<16>>::SetSize(unsigned int);
+template bool BSTArray<EquippedItem, BSTArrayHeapAllocator>::SetSize(unsigned int);
 template void BSTScatterTableKernel<BSTScatterTableTraits<BGSKeyword const *, AITimeStamp, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSKeyword const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSKeyword const *, AITimeStamp, BSTScatterTableDefaultKVStorage>>, 8>>::SetTableCounters(unsigned int);
 template void BSTScatterTableDefaultKVStorage<BGSKeyword const *, AITimeStamp>::SetValue(AITimeStamp const &);
 template void BSTScatterTableEntry<BGSKeyword const *, AITimeStamp, BSTScatterTableDefaultKVStorage>::SetValue(AITimeStamp const &);

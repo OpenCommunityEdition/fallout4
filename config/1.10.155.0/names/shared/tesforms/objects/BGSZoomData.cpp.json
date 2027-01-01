@@ -64,5 +64,16 @@
 "DAT_142c745f8": "??_7BGSZoomData@@6B@",
 "TESForm_CopyAllComponents": "?CopyAllComponents@TESForm@@QEAAXPEAV1@@Z",
 "TESForm_ctor": "??0TESForm@@QEAA@XZ"
+},
+"4": {
+"?TESFile_GetChunkDataStruct@f4m_140309ed0@@YAXPEAX0@Z": "??$GetChunkDataStruct@UData@BGSZoomData@@@TESFile@@QEAA_NAEAUData@BGSZoomData@@@Z",
+"?TESFile_GetChunkData_2@f4m_140309ed0@@YAXPEAX0H@Z": "?GetChunkData@TESFile@@QEAA_NPEAXI@Z",
+"BGSZoomData_Copy": "?Copy@BGSZoomData@@UEAAXPEAVTESForm@@@Z",
+"BGSZoomData_Data_ctor": "??0Data@BGSZoomData@@QEAA@AEBU01@@Z",
+"BGSZoomData_Data_op_assign": "??4Data@BGSZoomData@@QEAAAEAU01@AEBU01@@Z",
+"BGSZoomData_ctor": "??0BGSZoomData@@QEAA@XZ",
+"DAT_142c745f8": "??_7BGSZoomData@@6B@",
+"TESForm_CopyAllComponents": "?CopyAllComponents@TESForm@@QEAAXPEAV1@@Z",
+"TESForm_ctor": "??0TESForm@@QEAA@XZ"
 }
 }

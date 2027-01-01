@@ -4,4 +4,3 @@ class __declspec(dllexport) ImageSpaceManager;
 
 #include "bsshader/imagespacemanager.h"
 
-

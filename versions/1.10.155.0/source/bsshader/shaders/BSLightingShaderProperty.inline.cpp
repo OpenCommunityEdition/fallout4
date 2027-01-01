@@ -26,3 +26,7 @@ template unsigned int BSTArray<NiColor, BSTArrayHeapAllocator>::Add(NiColor cons
 template unsigned int BSTArray<NiColor, BSTArrayHeapAllocator>::AddUninitialized();
 template void BSTArray<NiColor, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTArray<NiColor, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
+
+#ifdef BETAVERSION
+template NiColor const & BSTArray<NiColor, BSTArrayHeapAllocator>::GetAt(unsigned int) const;
+#endif

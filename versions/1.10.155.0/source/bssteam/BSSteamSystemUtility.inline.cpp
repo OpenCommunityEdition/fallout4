@@ -6,4 +6,3 @@ class __declspec(dllexport) BSSystemUtility;
 #include "bssystemutilities/bssystemutility.h"
 #include "sdk/steamworks/public/steam/steam_api.h"
 
-

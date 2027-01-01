@@ -4,4 +4,3 @@ class __declspec(dllexport) hkaBone;
 
 #include "havok/source/animation/animation/rig/hkabone.h"
 
-

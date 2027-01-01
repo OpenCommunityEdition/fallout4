@@ -169,5 +169,19 @@
 "fBS2HkScaleSC_f": "fBS2HkScaleSC",
 "vBS2HkScaleSC_f": "vBS2HkScaleSC",
 "vHk2BSScaleSC_f": "vHk2BSScaleSC"
+},
+"6": {
+"?AddUninitialized@BSTArrayBase@@QEAAIAEAUIAllocatorFunctor@1@II@Z": "?AddUninitialized@BSTArrayBase@@QEAAIAEBUIAllocatorFunctor@1@II@Z",
+"?Find_f@f4m_1401d4140@@YAHPEAUSearchArray@1@PEAUSearchValue@1@I@Z": "??$Find@VQueuedAttach@GridCellArray@@U?$ArrayEqualFunctor@VQueuedAttach@GridCellArray@@PEAVTESObjectCELL@@@@VBSTArrayHeapAllocator@@PEAVTESObjectCELL@@@@YAIAEBV?$BSTArray@VQueuedAttach@GridCellArray@@VBSTArrayHeapAllocator@@@@AEBQEAVTESObjectCELL@@IAEBU?$ArrayEqualFunctor@VQueuedAttach@GridCellArray@@PEAVTESObjectCELL@@@@@Z",
+"?RemoveFirstEqual_2@f4m_1401d4370@@YA_NPEAUEntryArray1401d4370@1@PEBQEAX@Z": "??$RemoveFirstEqual@VQueuedAttach@GridCellArray@@VBSTArrayHeapAllocator@@PEAVTESObjectCELL@@@@YA_NAEAV?$BSTArray@VQueuedAttach@GridCellArray@@VBSTArrayHeapAllocator@@@@AEBQEAVTESObjectCELL@@@Z",
+"?RemoveFirstEqual_f@PairArray@f4m_1401d42d0@@QEAA_NAEBQEAX@Z": "??$RemoveFirstEqual@VQueuedAttach@GridCellArray@@U?$ArrayEqualFunctor@VQueuedAttach@GridCellArray@@PEAVTESObjectCELL@@@@VBSTArrayHeapAllocator@@PEAVTESObjectCELL@@@@YA_NAEAV?$BSTArray@VQueuedAttach@GridCellArray@@VBSTArrayHeapAllocator@@@@AEBQEAVTESObjectCELL@@AEBU?$ArrayEqualFunctor@VQueuedAttach@GridCellArray@@PEAVTESObjectCELL@@@@@Z",
+"DAT_1458d5574": "vHk2BSScaleSC+0x4",
+"DAT_1458d5578": "vHk2BSScaleSC+0x8",
+"DAT_1458d5584": "vBS2HkScaleSC+0x4",
+"DAT_1458d5588": "vBS2HkScaleSC+0x8",
+"TESObjectCELL_RunReferenceMovement": "?RunReferenceMovement@TESObjectCELL@@QEAAXAEAV?$BSScrapArray@V?$NiPointer@VTESObjectREFR@@@@@@@Z",
+"fBS2HkScaleSC_f": "fBS2HkScaleSC",
+"vBS2HkScaleSC_f": "vBS2HkScaleSC",
+"vHk2BSScaleSC_f": "vHk2BSScaleSC"
 }
 }

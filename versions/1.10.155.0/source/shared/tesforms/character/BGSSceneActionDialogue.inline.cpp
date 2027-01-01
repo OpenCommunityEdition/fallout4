@@ -2,10 +2,8 @@
 // Once the code there uses them itself, their lines can go.
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
-#include "shared/fileio/tesfile.h"
 #include "shared/tesforms/character/bgssceneactiondialogue.h"
 
-template bool TESFile::GetChunkDataStruct<FOVDATA>(FOVDATA &);
 template void BSTScatterTableBase<BSTScatterTableTraits<BGSSceneActionDialogue *, FOVDATA, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSSceneActionDialogue *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSSceneActionDialogue *, FOVDATA, BSTScatterTableDefaultKVStorage>>, 8>>::KillTable<void (BGSSceneActionDialogue *const &, FOVDATA const &)>(void (&)(BGSSceneActionDialogue *const &, FOVDATA const &), bool);
 template BSTDefaultScatterTable<BGSSceneActionDialogue *, FOVDATA>::BSTDefaultScatterTable<BGSSceneActionDialogue *, FOVDATA>();
 template BSTHashMap<BGSSceneActionDialogue *, FOVDATA, BSTDefaultScatterTable>::BSTHashMap<BGSSceneActionDialogue *, FOVDATA, BSTDefaultScatterTable>();

@@ -1,0 +1,17 @@
+// The inline functions and templates of headers that the original's compiler wrote out for hkpStorageSampledHeightFieldShape.cpp, because its code used them.
+// Once the code there uses them itself, their lines can go.
+#ifdef BETAVERSION
+#include "havok/common/base/container/hkcontainerallocators.h"
+#include "havok/common/base/memory/allocator/hkmemoryallocator.h"
+#include "havok/source/common/base/container/array/hkarray.h"
+#endif
+
+#ifdef BETAVERSION
+template float * hkMemoryAllocator::_bufAlloc<float>(int &);
+template void hkMemoryAllocator::_bufFree<float>(void *, int);
+template float & hkArrayBase<float>::operator[](int);
+template void hkArrayBase<float>::_setSize(hkMemoryAllocator &, int);
+template void hkArrayBase<float>::copy(float *, float const *, int);
+template int hkArrayBase<float>::getSize() const;
+template void hkArray<float, hkContainerHeapAllocator>::setSize(int);
+#endif

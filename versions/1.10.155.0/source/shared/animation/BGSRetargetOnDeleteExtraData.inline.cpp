@@ -6,4 +6,3 @@ class __declspec(dllexport) NiObject;
 #include "gamebryo/corelibs/nimain/niextradata.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 
-

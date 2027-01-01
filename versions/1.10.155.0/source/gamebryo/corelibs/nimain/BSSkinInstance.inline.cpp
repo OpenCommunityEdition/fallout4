@@ -1,14 +1,26 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BSSkinInstance.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) BSFlattenedBoneRef;
 namespace BSSkin { class __declspec(dllexport) Instance; }
 namespace BSSkin { class __declspec(dllexport) BoneData; }
+#ifdef BETAVERSION
+class __declspec(dllexport) NiSkinData;
+class __declspec(dllexport) NiSkinPartition;
+class __declspec(dllexport) BSTriShape;
+#endif
 
 #include "bscore/bstalignedheaparrayallocator.h"
 #include "bscore/bstarray.h"
+#include "gamebryo/corelibs/nimain/bsflattenedbonetree.h"
 #include "gamebryo/corelibs/nimain/bsskininstance.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nitransform.h"
+#ifdef BETAVERSION
+#include "gamebryo/corelibs/nimain/bstrishape.h"
+#include "gamebryo/corelibs/nimain/niskindata.h"
+#include "gamebryo/corelibs/nimain/niskinpartition.h"
+#endif
 
 template BSTArray<NiAVObject const *, BSTArrayHeapAllocator>::BSTArray<NiAVObject const *, BSTArrayHeapAllocator>();
 template BSTArray<NiTransform const *, BSTArrayHeapAllocator>::BSTArray<NiTransform const *, BSTArrayHeapAllocator>();
@@ -62,3 +74,7 @@ template BSTArrayIterator<BSSkin::BoundTransform> BSTArray<BSSkin::BoundTransfor
 template BSTArrayIterator<NiAVObject const *> BSTArray<NiAVObject const *, BSTArrayHeapAllocator>::end();
 template BSTArrayIterator<NiTransform const *> BSTArray<NiTransform const *, BSTArrayHeapAllocator>::end();
 template BSTArrayIterator<BSSkin::BoundTransform> BSTArray<BSSkin::BoundTransform, BSTAlignedHeapArrayAllocator<16>::Allocator>::end();
+
+#ifdef BETAVERSION
+template BSSkin::BoundTransform & BSTArray<BSSkin::BoundTransform, BSTAlignedHeapArrayAllocator<16>::Allocator>::operator[](unsigned int);
+#endif

@@ -1916,42 +1916,6 @@ void* BGSProcedureTyped_QTypeS()
 }
 }   // namespace f4m_1406da320
 
-// @f4 0x1406da390
-// PathingRequestFly::SetRef   pathingrequestfly.h:100
-namespace f4m_1406da3a0 {
-struct Object_1406da3a0
-{
-    void PathingRequestFly_SetRef(const uint32_t& value);
-
-    uint8_t unk00[0x140];
-    uint32_t value; // 0x140
-};
-
-// Sets the value.
-void Object_1406da3a0::PathingRequestFly_SetRef(const uint32_t& value)
-{
-    this->value = value;
-}
-}   // namespace f4m_1406da3a0
-
-// @f4 0x1406da3a0
-// PathingRequestFlyAction::SetTarget   pathingrequestflyaction.h:123
-namespace f4m_1406da3b0 {
-struct Object_1406da3b0
-{
-    void PathingRequestFlyAction_SetTarget(const uint32_t& value);
-
-    uint8_t unk00[0x164];
-    uint32_t value; // 0x164
-};
-
-// Sets the value.
-void Object_1406da3b0::PathingRequestFlyAction_SetTarget(const uint32_t& value)
-{
-    this->value = value;
-}
-}   // namespace f4m_1406da3b0
-
 // @f4 0x142a5aa60
 // `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615
 namespace f4m_142a5aa70 {

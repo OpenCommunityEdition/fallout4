@@ -23,11 +23,9 @@ class __declspec(dllexport) BGSLocation;
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/events/bgsmiscevents.h"
 #include "shared/events/bgsstoryeventmanager.h"
-#include "shared/fileio/tesfile.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesformdef.h"
 #include "shared/tesforms/character/tesfaction.h"
-#include "shared/tesforms/character/tesnpc.h"
 #include "shared/tesforms/gameplay/bgsmusictype.h"
 #include "shared/tesforms/objects/tesobjectdef.h"
 #include "shared/tesforms/world/bgsencounterzone.h"
@@ -66,17 +64,12 @@ template bool BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, BSTArray
 template bool BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, BGSLocation::EnableParentData, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BGSLocation::EnableParentData, BSTScatterTableDefaultKVStorage>>, 8>>::GetAt<BGSLocation::EnableParentData>(BSTScatterTableEntry<unsigned int, BGSLocation::EnableParentData, BSTScatterTableDefaultKVStorage> const *, unsigned int, unsigned int const &, BGSLocation::EnableParentData &) const;
 template bool BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, SpecialRefMetaData, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, SpecialRefMetaData, BSTScatterTableDefaultKVStorage>>, 8>>::GetAt<SpecialRefMetaData>(BSTScatterTableEntry<unsigned int, SpecialRefMetaData, BSTScatterTableDefaultKVStorage> const *, unsigned int, unsigned int const &, SpecialRefMetaData &) const;
 template bool BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, bool, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, bool, BSTScatterTableDefaultKVStorage>>, 8>>::GetAt<bool>(BSTScatterTableEntry<unsigned int, bool, BSTScatterTableDefaultKVStorage> const *, unsigned int, unsigned int const &, bool &) const;
-template bool TESFile::GetChunkDataStructArray<BGSLocation::FileEnableParentData>(BGSLocation::FileEnableParentData *, unsigned int);
-template bool TESFile::GetChunkDataStructArray<UnloadedRefData>(UnloadedRefData *, unsigned int);
 template BGSLocationRefType * GetFormAsTypeChecked<BGSLocationRefType>(TESForm *);
 template bool TESForm::InitItemT<BGSLocationRefType>(BGSLocationRefType *&, unsigned int &);
 template bool TESForm::InitItemT<BGSMusicType>(BGSMusicType *&, unsigned int &);
 template bool TESForm::InitItemT<TESFaction>(TESFaction *&, unsigned int &);
 template bool TESForm::InitItemT<TESFaction>(TESFaction *&, unsigned int &, TESForm *);
-template bool TESForm::InitItemT<TESNPC>(TESNPC *&, unsigned int &);
-template bool TESForm::InitItemT<TESNPC>(TESNPC *&, unsigned int &, TESForm *);
 template bool TESForm::InitItemTT<TESFaction, TESForm::DefaultFormIDResolver<TESFaction>>(TESFaction *&, unsigned int &, TESForm *);
-template bool TESForm::InitItemTT<TESNPC, TESForm::DefaultFormIDResolver<TESNPC>>(TESNPC *&, unsigned int &, TESForm *);
 template bool IsInArray<BSTEventSink<LocationCleared::Event> *, ArrayEqualFunctor<BSTEventSink<LocationCleared::Event> *, BSTEventSink<LocationCleared::Event> *>, BSTArrayHeapAllocator, BSTEventSink<LocationCleared::Event> *>(BSTArray<BSTEventSink<LocationCleared::Event> *, BSTArrayHeapAllocator> const &, BSTEventSink<LocationCleared::Event> *const &, ArrayEqualFunctor<BSTEventSink<LocationCleared::Event> *, BSTEventSink<LocationCleared::Event> *> const &);
 template bool IsInArray<BSTEventSink<LocationCleared::Event> *, BSTArrayHeapAllocator, BSTEventSink<LocationCleared::Event> *>(BSTArray<BSTEventSink<LocationCleared::Event> *, BSTArrayHeapAllocator> const &, BSTEventSink<LocationCleared::Event> *const &);
 template bool IsInArray<BSTEventSink<LocationLinked::Event> *, ArrayEqualFunctor<BSTEventSink<LocationLinked::Event> *, BSTEventSink<LocationLinked::Event> *>, BSTArrayHeapAllocator, BSTEventSink<LocationLinked::Event> *>(BSTArray<BSTEventSink<LocationLinked::Event> *, BSTArrayHeapAllocator> const &, BSTEventSink<LocationLinked::Event> *const &, ArrayEqualFunctor<BSTEventSink<LocationLinked::Event> *, BSTEventSink<LocationLinked::Event> *> const &);
@@ -246,7 +239,6 @@ template bool ArrayEqualFunctor<BSTEventSink<LocationLinked::Event> *, BSTEventS
 template bool ArrayEqualFunctor<BSTTuple<BGSLocationRefType *, unsigned int>, BSTTuple<BGSLocationRefType *, unsigned int>>::operator()(BSTTuple<BGSLocationRefType *, unsigned int> const &, BSTTuple<BGSLocationRefType *, unsigned int> const &) const;
 template bool TupleUtils::BothObjectsComparisonFunctor<unsigned int, unsigned int>::operator()(BSTTuple<unsigned int, unsigned int> const &, BSTTuple<unsigned int, unsigned int> const &) const;
 template TESFaction * TESForm::DefaultFormIDResolver<TESFaction>::operator()(unsigned int &);
-template TESNPC * TESForm::DefaultFormIDResolver<TESNPC>::operator()(unsigned int &);
 template BSContainer::ForEachResult BSContainer::HashMapDeleter<unsigned int, BSTArray<BSTTuple<unsigned int, unsigned int>, BSTArrayHeapAllocator> *>::operator()(unsigned int const &, BSTArray<BSTTuple<unsigned int, unsigned int>, BSTArrayHeapAllocator> *);
 template bool BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, BSTArray<BSTTuple<unsigned int, unsigned int>, BSTArrayHeapAllocator> *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSTArray<BSTTuple<unsigned int, unsigned int>, BSTArrayHeapAllocator> *, BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchFunctor::operator()(unsigned int const &, BSTArray<BSTTuple<unsigned int, unsigned int>, BSTArrayHeapAllocator> *const &) const;
 template bool BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, SpecialRefMetaData, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, SpecialRefMetaData, BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchFunctor::operator()(unsigned int const &, SpecialRefMetaData const &) const;

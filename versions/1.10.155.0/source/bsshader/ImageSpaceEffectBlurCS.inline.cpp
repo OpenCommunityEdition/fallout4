@@ -4,4 +4,3 @@ class __declspec(dllexport) ImageSpaceEffectBlurCS;
 
 #include "bsshader/imagespaceeffectblurcs.h"
 
-

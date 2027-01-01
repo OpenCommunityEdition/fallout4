@@ -5,4 +5,3 @@ namespace BSScript { namespace Internal { class __declspec(dllexport) AutoPropSe
 
 #include "bsscript/bsscriptpropertytypeinfo.h"
 
-

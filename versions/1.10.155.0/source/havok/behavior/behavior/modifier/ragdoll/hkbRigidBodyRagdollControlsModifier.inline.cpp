@@ -7,4 +7,3 @@ class __declspec(dllexport) hkbRigidBodyRagdollControlsModifier;
 #include "havok/behavior/behavior/modifier/ragdoll/hkbrigidbodyragdollcontroldata.h"
 #include "havok/behavior/behavior/modifier/ragdoll/hkbrigidbodyragdollcontrolsmodifier.h"
 
-

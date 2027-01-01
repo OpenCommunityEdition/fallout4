@@ -26,3 +26,8 @@ template BSTArrayConstIterator<ParentSpaceNode> BSTArray<ParentSpaceNode, BSTArr
 template BSTArrayConstIterator<TeleportLink> BSTArray<TeleportLink, BSTArrayHeapAllocator>::begin() const;
 template BSTArrayConstIterator<ParentSpaceNode> BSTArray<ParentSpaceNode, BSTArrayHeapAllocator>::end() const;
 template BSTArrayConstIterator<TeleportLink> BSTArray<TeleportLink, BSTArrayHeapAllocator>::end() const;
+
+#ifdef BETAVERSION
+template bool BSTArray<ParentSpaceNode, BSTArrayHeapAllocator>::CopyTo<ParentSpaceNode, BSTArrayHeapAllocator>(BSTArray<ParentSpaceNode, BSTArrayHeapAllocator> &) const;
+template bool BSTArray<TeleportLink, BSTArrayHeapAllocator>::CopyTo<TeleportLink, BSTArrayHeapAllocator>(BSTArray<TeleportLink, BSTArrayHeapAllocator> &) const;
+#endif

@@ -4,4 +4,3 @@ class __declspec(dllexport) hkbExtractRagdollPoseModifier;
 
 #include "havok/behavior/behavior/modifier/ragdoll/hkbextractragdollposemodifier.h"
 
-

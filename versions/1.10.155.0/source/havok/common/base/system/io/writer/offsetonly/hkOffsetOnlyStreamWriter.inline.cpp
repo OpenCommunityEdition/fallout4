@@ -4,4 +4,3 @@ class __declspec(dllexport) hkOffsetOnlyStreamWriter;
 
 #include "havok/common/base/system/io/writer/offsetonly/hkoffsetonlystreamwriter.h"
 
-

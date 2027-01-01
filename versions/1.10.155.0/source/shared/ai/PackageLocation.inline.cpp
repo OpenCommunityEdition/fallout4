@@ -6,4 +6,3 @@ class __declspec(dllexport) AIWorldLocationContext;
 #include "shared/ai/iaiworldlocation.h"
 #include "shared/ai/packagelocation.h"
 
-

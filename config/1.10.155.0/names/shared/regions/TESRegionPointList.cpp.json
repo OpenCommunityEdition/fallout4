@@ -124,8 +124,6 @@
 "?TESRegionPointList_Clear@BufferOwner@f4m_140297040@@QEAAXXZ": "?Clear@TESRegionPointList@@QEAAXXZ",
 "?TESRegionPointList_Copy@f4m_140297f70@@YAPEAUTESRegionPointList@1@PEAU21@0@Z": "?Copy@TESRegionPointList@@QEAAPEAV1@PEAV1@@Z",
 "?TESRegionPointList_Find@TESRegionPointList@f4m_140297670@@QEAAPEAVTESRegionPoint@2@PEAV32@M@Z": "?Find@TESRegionPointList@@QEBAPEAVTESRegionPoint@@PEAV2@M@Z",
-"?TESRegionPointList_Find@f4m_140298e00@@YAPEAXXZ": "?Find@TESRegionPointList@@QEBAPEAVTESRegionPoint@@PEAV2@M@Z",
-"?TESRegionPointList_Find_2@f4m_140298e00@@YA_NXZ": "?Find@TESRegionPointList@@QEBA_NPEBVTESRegionPoint@@M@Z",
 "?TESRegionPointList_GetDistanceInsideAtMax@f4m_1402972c0@@YAHPEAUOwner_1402972c0@1@@Z": "?GetDistanceInsideAtMax@TESRegionPointList@@QEBAIXZ",
 "?TESRegionPointList_GetMaxY@f4m_140297bd0@@YAMPEAUObject@1@@Z": "?GetMaxY@TESRegionPointList@@QEBAMXZ",
 "?TESRegionPointList_GetMinX@f4m_140297b10@@YAMPEAUList@1@@Z": "?GetMinX@TESRegionPointList@@QEBAMXZ",

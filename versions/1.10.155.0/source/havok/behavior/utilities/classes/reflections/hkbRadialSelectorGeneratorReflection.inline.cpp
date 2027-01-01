@@ -4,4 +4,3 @@ class __declspec(dllexport) hkbRadialSelectorGenerator;
 
 #include "havok/behavior/utilities/generator/radialselector/hkbradialselectorgenerator.h"
 
-

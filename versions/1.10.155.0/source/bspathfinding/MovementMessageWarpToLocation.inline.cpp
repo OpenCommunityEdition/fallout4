@@ -15,3 +15,7 @@ template AutoRegisterFactory<BSTDerivedCreator<MovementMessageWarpToLocation, Mo
 template AutoRegisterPathing<MovementMessageWarpToLocation, BSTSmartPointerPathingFactoryManager<MovementMessage, 64>>::~AutoRegisterPathing<MovementMessageWarpToLocation, BSTSmartPointerPathingFactoryManager<MovementMessage, 64>>();
 template BSTDerivedCreator<MovementMessageWarpToLocation, MovementMessage>::~BSTDerivedCreator<MovementMessageWarpToLocation, MovementMessage>();
 template void BSTDerivedCreator<MovementMessageWarpToLocation, MovementMessage>::Destroy(MovementMessage const *) const;
+
+#ifdef BETAVERSION
+template MovementMessage * BSTDerivedCreator<MovementMessageWarpToLocation, MovementMessage>::Create() const;
+#endif

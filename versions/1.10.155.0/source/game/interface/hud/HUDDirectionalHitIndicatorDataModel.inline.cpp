@@ -198,3 +198,8 @@ template BSTArrayIterator<BSTEventSink<DirectionalHitIndicatorResultEvent> *> BS
 template BSTArrayConstIterator<HUDDirectionalHitIndicatorData> BSTArray<HUDDirectionalHitIndicatorData, BSTArrayHeapAllocator>::begin() const;
 template BSTArrayIterator<BSTEventSink<DirectionalHitIndicatorResultEvent> *> BSTArray<BSTEventSink<DirectionalHitIndicatorResultEvent> *, BSTArrayHeapAllocator>::end();
 template BSTArrayConstIterator<HUDDirectionalHitIndicatorData> BSTArray<HUDDirectionalHitIndicatorData, BSTArrayHeapAllocator>::end() const;
+
+#ifdef BETAVERSION
+template bool CompareArrays<HUDDirectionalHitIndicatorData, ArrayEqualFunctor<HUDDirectionalHitIndicatorData, HUDDirectionalHitIndicatorData>, BSTArrayHeapAllocator, BSTArrayHeapAllocator>(BSTArray<HUDDirectionalHitIndicatorData, BSTArrayHeapAllocator> const &, BSTArray<HUDDirectionalHitIndicatorData, BSTArrayHeapAllocator> const &, ArrayEqualFunctor<HUDDirectionalHitIndicatorData, HUDDirectionalHitIndicatorData> const &);
+template bool BSTArray<HUDDirectionalHitIndicatorData, BSTArrayHeapAllocator>::CopyTo<HUDDirectionalHitIndicatorData, BSTArrayHeapAllocator>(BSTArray<HUDDirectionalHitIndicatorData, BSTArrayHeapAllocator> &) const;
+#endif

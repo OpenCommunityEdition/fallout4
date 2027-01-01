@@ -1,32 +1,6 @@
 #include "f4_common.h"
 
 
-// @f4 0x1421ecd70
-// Scaleform::DestructArray<Scaleform::GFx::ResourceBindData>   sf_allocator.h:119
-namespace f4m_1421ecd80 {
-void GFx_Resource_Release(void* object);
-
-struct Entry16_1421ecd80
-{
-    void* unk00;
-    void* unk08;
-};
-
-void Scaleform_DestructArray(Entry16_1421ecd80* items, uint64_t count)
-{
-    if (count == 0)
-        return;
-    Entry16_1421ecd80* cursor = items;
-    do {
-        void* item = cursor->unk00;
-        if (item != 0)
-            GFx_Resource_Release(item);
-        cursor += 1;
-        --count;
-    } while (count != 0);
-}
-}   // namespace f4m_1421ecd80
-
 // @f4 0x1421ecdb0
 // Scaleform::GFx::ResourceBindData::ResourceBindData   gfx_resourcehandle.h:200
 namespace f4m_1421ecdc0 {
@@ -117,33 +91,6 @@ void GFx_ResourceBinding_dtor(Object* apArg1)
     Scaleform_Lock_dtor(&apArg1->m18);
 }
 }   // namespace f4m_1421ece40
-
-// @f4 0x1421ece50
-// Scaleform::GFx::ResourceBindData::`scalar deleting destructor'
-namespace f4m_1421ece60 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-};
-
-void op_delete(void*);
-void GFx_Resource_Release(void*, int);
-
-void* GFx_ResourceBindData_scalar_deleting_destructor(Object* apArg1, int apArg2)
-{
-    if (apArg1->m0 != 0)
-    {
-        GFx_Resource_Release(apArg1->m0, apArg2);
-    }
-    if ((apArg2 & 1) != 0)
-    {
-        op_delete(apArg1);
-    }
-    return apArg1;
-}
-}   // namespace f4m_1421ece60
 
 // @f4 0x1421ece90
 // Scaleform::GFx::ResourceBinding::Destroy   gfx_resourcehandle.cpp:39

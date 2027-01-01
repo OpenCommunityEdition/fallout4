@@ -4,4 +4,3 @@ class __declspec(dllexport) BSWindModifier;
 
 #include "bsmain/bswindmodifier.h"
 
-

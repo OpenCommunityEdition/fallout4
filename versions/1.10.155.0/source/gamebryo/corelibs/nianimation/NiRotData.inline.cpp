@@ -4,4 +4,3 @@ class __declspec(dllexport) NiRotData;
 
 #include "gamebryo/corelibs/nianimation/nirotdata.h"
 
-

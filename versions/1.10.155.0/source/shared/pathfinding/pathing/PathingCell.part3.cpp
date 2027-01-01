@@ -1134,22 +1134,6 @@ BSPathingCell* BSTDerivedCreator<PathingCell, BSPathingCell>::Create() const
 }
 }   // namespace f4m_1407772b0
 
-// @f4 0x140777340
-// PathingStreamMasterFileRead::GetClassType   pathingstreammasterfile.h:50
-namespace f4m_140777350 {
-extern int DAT_145a060e8;
-void BSCRC32_GenerateCRC(void*, const char*, int, int);
-
-int PathingStreamMasterFileRead_GetClassType()
-{
-    if (DAT_145a060e8 == 0)
-    {
-        BSCRC32_GenerateCRC(&DAT_145a060e8, "PathingStreamMasterFileRead", 0, 0);
-    }
-    return DAT_145a060e8;
-}
-}   // namespace f4m_140777350
-
 // @f4 0x142a65480
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryD   bsresourcestreamer.h:162
 namespace f4m_142a65490 {

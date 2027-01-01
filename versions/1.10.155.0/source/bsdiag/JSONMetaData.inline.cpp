@@ -54,3 +54,7 @@ template void BSTBTreePolicy<Json::Value *, Json::Value *, BSTScrapSet<Json::Val
 template void BSTBTreePolicy<Json::Value *, Json::Value *, BSTScrapSet<Json::Value *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node::SetRightEntryNode(unsigned int, BSTBTreePolicy<Json::Value *, Json::Value *, BSTScrapSet<Json::Value *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node *);
 template void BSTScrapSet<Json::Value *>::Entry::SetValue(Json::Value *const &);
 template void BSTBTreePolicy<Json::Value *, Json::Value *, BSTScrapSet<Json::Value *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::ShiftRight(BSTBTreePolicy<Json::Value *, Json::Value *, BSTScrapSet<Json::Value *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node *, unsigned int, unsigned int);
+
+#ifdef BETAVERSION
+template bool BSTBTreePolicy<Json::Value *, Json::Value *, BSTScrapSet<Json::Value *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::SetAtImpl(Json::Value *const &, Json::Value *const &);
+#endif

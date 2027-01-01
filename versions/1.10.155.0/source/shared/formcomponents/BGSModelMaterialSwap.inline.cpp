@@ -22,14 +22,11 @@ class __declspec(dllexport) NiAVObject;
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nirtti.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
-#include "shared/fileio/tesdatahandler.h"
-#include "shared/fileio/tesfile.h"
 #include "shared/formcomponents/bgsmodelmaterialswap.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesmodel.h"
 #include "shared/tesforms/gameplay/bgsmaterialswap.h"
 
-template bool TESFile::GetChunkData<float>(float &);
 template bool TESForm::InitItemT<BGSMaterialSwap>(BGSMaterialSwap *&, unsigned int &, TESForm *);
 template bool TESForm::InitItemTT<BGSMaterialSwap, TESForm::DefaultFormIDResolver<BGSMaterialSwap>>(BGSMaterialSwap *&, unsigned int &, TESForm *);
 template BSTArrayConstIterator<BGSMaterialSwap *>::BSTArrayConstIterator(BGSMaterialSwap *const *);
@@ -49,11 +46,8 @@ template void BSResource::EntryQueue<BSResource::Entry<BSShaderData *, BSResourc
 template void BSResource::EntryBucketQueue<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, 32>::PushAbsolute(BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs> *, unsigned int);
 template BSShaderData *const & BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>::QData() const;
 template BSResource::EntryDB<BSMaterialDB::DBTraits> & BSTSingletonSDM<BSResource::EntryDB<BSMaterialDB::DBTraits>, BSTSingletonSDMOpStaticBuffer>::QInstance();
-template TESDataHandler & BSTSingletonSDM<TESDataHandler, BSTSingletonSDMOpStaticBuffer>::QInstance();
 template BSResource::EntryDB<BSMaterialDB::DBTraits> & BSTSingletonSDMBase<BSTSDMTraits<BSResource::EntryDB<BSMaterialDB::DBTraits>, BSTSingletonSDMOpStaticBuffer<BSResource::EntryDB<BSMaterialDB::DBTraits>>>>::QInstance();
-template TESDataHandler & BSTSingletonSDMBase<BSTSDMTraits<TESDataHandler, BSTSingletonSDMOpStaticBuffer<TESDataHandler>>>::QInstance();
 template BSResource::EntryDB<BSMaterialDB::DBTraits> *& BSTSingletonSDMBase<BSTSDMTraits<BSResource::EntryDB<BSMaterialDB::DBTraits>, BSTSingletonSDMOpStaticBuffer<BSResource::EntryDB<BSMaterialDB::DBTraits>>>>::QInstancePtr();
-template TESDataHandler *& BSTSingletonSDMBase<BSTSDMTraits<TESDataHandler, BSTSingletonSDMOpStaticBuffer<TESDataHandler>>>::QInstancePtr();
 template void BSResource::EntryDBBase<BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>>::QueueRelease(BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs> *);
 template void BSResource::EntryDBBase<BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>>::Release(BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs> *);
 template void BSResource::RHandleType<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSMaterialDB::DBTraits>>::Release(BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs> *);

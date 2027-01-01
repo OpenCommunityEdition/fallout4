@@ -4237,30 +4237,6 @@ uint64_t* BSScript_TypeTraits_QTypeInfo_3(uint64_t* out, void* obj)
 }
 }   // namespace f4m_14144d0c0
 
-// @f4 0x14144d140
-// GameScript::QuestCallbackMgr::WaitForQuestStart   bgsgamescriptquestcallbackmgr.h:41
-namespace f4m_14144d150 {
-uint64_t GameScript_QuestCallbackMgr_WaitForQuestStartImpl(uint64_t, uint64_t, uint8_t, uint32_t, uint32_t, uint64_t);
-
-uint64_t GameScript_QuestCallbackMgr_WaitForQuestStart(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4, uint64_t arg5)
-{
-    const uint64_t callResult1 = GameScript_QuestCallbackMgr_WaitForQuestStartImpl(arg1, arg2, 1, static_cast<uint32_t>(arg3), static_cast<uint32_t>(arg4), arg5);
-    return callResult1;
-}
-}   // namespace f4m_14144d150
-
-// @f4 0x14144d170
-// GameScript::QuestCallbackMgr::WaitForQuestStart   bgsgamescriptquestcallbackmgr.h:45
-namespace f4m_14144d180 {
-void* GameScript_QuestCallbackMgr_WaitForQuestStartImpl(void* a, void* b, void* c, void* d, unsigned int e, void* f);
-
-// src: reasoned; forwards to GameScript_QuestCallbackMgr_WaitForQuestStartImpl with two null arguments in between. Name unknown.
-void* GameScript_QuestCallbackMgr_WaitForQuestStart_2(void* a, void* b, unsigned int e, void* f)
-{
-    return GameScript_QuestCallbackMgr_WaitForQuestStartImpl(a, b, 0, 0, e, f);
-}
-}   // namespace f4m_14144d180
-
 // @f4 0x142adc9d0
 // SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
 namespace f4m_142adc9e0 {

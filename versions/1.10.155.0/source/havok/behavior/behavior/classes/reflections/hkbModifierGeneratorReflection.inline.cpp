@@ -4,4 +4,3 @@ class __declspec(dllexport) hkbModifierGenerator;
 
 #include "havok/source/behavior/behavior/generator/modifier/hkbmodifiergenerator.h"
 
-

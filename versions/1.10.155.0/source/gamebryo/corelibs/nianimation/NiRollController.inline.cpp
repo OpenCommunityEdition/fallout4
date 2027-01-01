@@ -6,4 +6,3 @@ class __declspec(dllexport) NiRollController;
 #include "gamebryo/corelibs/nianimation/nifloatcontroller.h"
 #include "gamebryo/corelibs/nianimation/nirollcontroller.h"
 
-

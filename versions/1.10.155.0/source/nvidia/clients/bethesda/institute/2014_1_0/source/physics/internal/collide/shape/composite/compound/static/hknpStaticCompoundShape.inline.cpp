@@ -11,6 +11,9 @@ struct __declspec(dllexport) hknpShapeKeyMask;
 #include "havok/common/base/types/hktrait.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/physics/physics/collide/shape/hknpshapekeymask.h"
+#ifdef BETAVERSION
+#include "havok/source/common/base/types/hkbasetypes.h"
+#endif
 
 template unsigned __int64 * hkMemoryAllocator::_bufAlloc<unsigned __int64>(int &);
 template void hkMemoryAllocator::_bufFree<unsigned __int64>(void *, int);
@@ -68,3 +71,8 @@ template void hkArray<unsigned int, hkContainerHeapAllocator>::setSize(int, unsi
 template void hkArray<hknpShapeKeyMask *, hkContainerHeapAllocator>::setSize(int, hknpShapeKeyMask *const &);
 template void hkArray<unsigned __int64, hkContainerHeapAllocator>::setSize(int, unsigned __int64 const &);
 template void hkArray<unsigned __int64, hkContainerHeapAllocator>::swap(hkArray<unsigned __int64, hkContainerHeapAllocator> &);
+
+#ifdef BETAVERSION
+template hkPadSpu<int>::hkPadSpu<int>();
+template void hkPadSpu<int>::operator=(int);
+#endif

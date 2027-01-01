@@ -54,3 +54,8 @@ template bool BSTScatterTableBase<BSTScatterTableTraits<TESForm *, BGSLoadGameSu
 template void BSTScatterTableKernel<BSTScatterTableTraits<TESForm *, BGSLoadGameSubBuffer, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESForm *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESForm *, BGSLoadGameSubBuffer, BSTScatterTableDefaultKVStorage>>, 8>>::SetTableCounters(unsigned int);
 template void BSTScatterTableDefaultKVStorage<TESForm *, BGSLoadGameSubBuffer>::SetValue(BGSLoadGameSubBuffer const &);
 template void BSTScatterTableEntry<TESForm *, BGSLoadGameSubBuffer, BSTScatterTableDefaultKVStorage>::SetValue(BGSLoadGameSubBuffer const &);
+
+#ifdef BETAVERSION
+template bool BSTScatterTableKernel<BSTScatterTableTraits<TESForm *, BGSLoadGameSubBuffer, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESForm *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESForm *, BGSLoadGameSubBuffer, BSTScatterTableDefaultKVStorage>>, 8>>::GetAt<BGSLoadGameSubBuffer>(BSTScatterTableEntry<TESForm *, BGSLoadGameSubBuffer, BSTScatterTableDefaultKVStorage> const *, unsigned int, TESForm *const &, BGSLoadGameSubBuffer &) const;
+template BSTScatterTableEntry<TESForm *, BGSLoadGameSubBuffer, BSTScatterTableDefaultKVStorage> const * BSTScatterTableKernel<BSTScatterTableTraits<TESForm *, BGSLoadGameSubBuffer, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESForm *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESForm *, BGSLoadGameSubBuffer, BSTScatterTableDefaultKVStorage>>, 8>>::HashToEntry(BSTScatterTableEntry<TESForm *, BGSLoadGameSubBuffer, BSTScatterTableDefaultKVStorage> const *, unsigned int) const;
+#endif

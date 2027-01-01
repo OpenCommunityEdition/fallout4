@@ -1,11 +1,17 @@
 // The inline functions and templates of headers that the original's compiler wrote out for NiBlendInterpolator.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) NiBlendInterpolator;
+#ifdef BETAVERSION
+class __declspec(dllexport) NiInterpolator;
+#endif
 
 #include "gamebryo/corelibs/nianimation/niblendinterpolator.h"
 #include "gamebryo/corelibs/nimain/niflags.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
 #include "gamebryo/corelibs/nisystem/nibinarystream.h"
+#ifdef BETAVERSION
+#include "gamebryo/corelibs/nianimation/niinterpolator.h"
+#endif
 
 template void NiBinaryStreamLoad<NiTFlags<unsigned char, NiBlendInterpolator>>(NiBinaryStream &, NiTFlags<unsigned char, NiBlendInterpolator> *, unsigned int);
 template void NiBinaryStreamSave<NiTFlags<unsigned char, NiBlendInterpolator>>(NiBinaryStream &, NiTFlags<unsigned char, NiBlendInterpolator> const *, unsigned int);
@@ -14,3 +20,7 @@ template void NiStreamLoadBinary<NiTFlags<unsigned char, NiBlendInterpolator>>(N
 template void NiStreamSaveBinary<char>(NiStream &, char const &);
 template void NiStreamSaveBinary<NiTFlags<unsigned char, NiBlendInterpolator>>(NiStream &, NiTFlags<unsigned char, NiBlendInterpolator> const &);
 template NiTFlags<unsigned char, NiBlendInterpolator>::NiTFlags(unsigned char const &);
+
+#ifdef BETAVERSION
+template bool NiTFlags<unsigned char, NiBlendInterpolator>::GetBit(unsigned char) const;
+#endif

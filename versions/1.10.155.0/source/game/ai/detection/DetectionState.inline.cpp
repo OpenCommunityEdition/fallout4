@@ -4,4 +4,3 @@ class __declspec(dllexport) DetectionState;
 
 #include "game/ai/detection/detectionstate.h"
 
-

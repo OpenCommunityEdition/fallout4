@@ -6,12 +6,10 @@ class __declspec(dllexport) TESTopicInfo;
 #include "bscore/bscoretypes.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
-#include "shared/fileio/tesfile.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/tesforms/character/bgskeyword.h"
 #include "shared/tesforms/character/tesidleform.h"
 #include "shared/tesforms/character/tesresponse.h"
-#include "shared/tesforms/character/tesresponse.local.h"
 #include "shared/tesforms/character/testopicinfo.h"
 #include "shared/tesforms/gameplay/bgscamerapath.h"
 #include "shared/tesforms/gameplay/bgssounddescriptorform.h"
@@ -28,7 +26,6 @@ template bool BSTScatterTableKernel<BSTScatterTableTraits<TESResponse const *, B
 template bool BSTScatterTableKernel<BSTScatterTableTraits<TESResponse const *, BGSSoundDescriptorForm *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESResponse const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESResponse const *, BGSSoundDescriptorForm *, BSTScatterTableDefaultKVStorage>>, 8>>::GetAt<BGSSoundDescriptorForm *>(BSTScatterTableEntry<TESResponse const *, BGSSoundDescriptorForm *, BSTScatterTableDefaultKVStorage> const *, unsigned int, TESResponse const *const &, BGSSoundDescriptorForm *&) const;
 template bool BSTScatterTableKernel<BSTScatterTableTraits<TESResponse const *, TESIdleForm *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESResponse const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESResponse const *, TESIdleForm *, BSTScatterTableDefaultKVStorage>>, 8>>::GetAt<TESIdleForm *>(BSTScatterTableEntry<TESResponse const *, TESIdleForm *, BSTScatterTableDefaultKVStorage> const *, unsigned int, TESResponse const *const &, TESIdleForm *&) const;
 template bool BSTScatterTableKernel<BSTScatterTableTraits<TESResponse const *, bool, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESResponse const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESResponse const *, bool, BSTScatterTableDefaultKVStorage>>, 8>>::GetAt<bool>(BSTScatterTableEntry<TESResponse const *, bool, BSTScatterTableDefaultKVStorage> const *, unsigned int, TESResponse const *const &, bool &) const;
-template bool TESFile::GetChunkDataStruct<RESPONSE_DATA_OLD>(RESPONSE_DATA_OLD &);
 template TESTopicInfo * GetFormAsTypeChecked<TESTopicInfo>(TESForm *);
 template bool TESForm::InitItemT<TESIdleForm>(TESIdleForm *&, unsigned int &, TESForm *);
 template bool TESForm::InitItemTT<TESIdleForm, TESForm::DefaultFormIDResolver<TESIdleForm>>(TESIdleForm *&, unsigned int &, TESForm *);

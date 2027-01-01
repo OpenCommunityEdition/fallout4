@@ -27,5 +27,6 @@ template Scaleform::Ptr<Scaleform::GFx::ParseControl>::~Ptr<Scaleform::GFx::Pars
 template Scaleform::Ptr<Scaleform::GFx::ZlibSupportBase>::~Ptr<Scaleform::GFx::ZlibSupportBase>();
 template Scaleform::RefCountBase<Scaleform::GFx::State, 2>::~RefCountBase<Scaleform::GFx::State, 2>();
 template Scaleform::Ptr<Scaleform::GFx::ResourceWeakLib> const & Scaleform::Ptr<Scaleform::GFx::ResourceWeakLib>::operator=(Scaleform::GFx::ResourceWeakLib *);
+template Scaleform::Ptr<Scaleform::Log>::operator Scaleform::Log *() const;
 template Scaleform::GFx::FileOpenerBase * Scaleform::Ptr<Scaleform::GFx::FileOpenerBase>::operator->() const;
 template struct Emit<unsigned __int64 (Scaleform::String::DataDesc::*)() const, &Scaleform::String::DataDesc::GetSize>;

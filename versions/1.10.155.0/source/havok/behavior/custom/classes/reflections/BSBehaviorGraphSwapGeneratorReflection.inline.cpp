@@ -4,4 +4,3 @@ class __declspec(dllexport) BSBehaviorGraphSwapGenerator;
 
 #include "havok/source/behavior/custom/generator/bsbehaviorgraphswap/bsbehaviorgraphswapgenerator.h"
 
-

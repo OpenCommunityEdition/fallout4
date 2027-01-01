@@ -184,3 +184,7 @@ template BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<ShowingWideSubtitleE
 template BSTArrayConstIterator<float> BSTArray<float, BSTSmallArrayHeapAllocator<64>>::end() const;
 template BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<ShowingWideSubtitleEvent>> *> BSTArray<BSTEventSink<BSTValueRequestEvent<ShowingWideSubtitleEvent>> *, BSTArrayHeapAllocator>::end();
 template std::default_delete<BSGFxShaderFXTarget> & std::_Unique_ptr_base<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget>, 1>::get_deleter();
+
+#ifdef BETAVERSION
+template BSGFxShaderFXTarget * std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget>>::get() const;
+#endif

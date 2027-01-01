@@ -6,4 +6,3 @@ class __declspec(dllexport) ImageSpaceEffectRefraction;
 #include "bsshader/imagespaceeffectrefraction.h"
 #include "bsshader/imagespacemanager.h"
 
-

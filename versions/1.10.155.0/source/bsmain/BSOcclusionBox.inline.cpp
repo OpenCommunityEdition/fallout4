@@ -8,4 +8,3 @@ class __declspec(dllexport) BSOcclusionShape;
 #include "bsmain/bsocclusionshape.h"
 #include "gamebryo/corelibs/nimain/nifrustumplanes.h"
 
-

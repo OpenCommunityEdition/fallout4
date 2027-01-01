@@ -6,4 +6,3 @@ class __declspec(dllexport) NiTriShapeData;
 #include "gamebryo/corelibs/nimain/nitribasedgeomdata.h"
 #include "gamebryo/corelibs/nimain/nitrishapedata.h"
 
-

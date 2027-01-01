@@ -60,3 +60,7 @@ template FlatScreenModel *& BSTSingletonSDMBase<BSTSDMTraits<FlatScreenModel, BS
 template void BSTEventSource<UIAdvanceMenusFunctionCompleteEvent>::RegisterSink(BSTEventSink<UIAdvanceMenusFunctionCompleteEvent> *);
 template void BSTArray<BSTEventSink<UIAdvanceMenusFunctionCompleteEvent> *, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 template void BSTEventSource<UIAdvanceMenusFunctionCompleteEvent>::UnregisterSink(BSTEventSink<UIAdvanceMenusFunctionCompleteEvent> *);
+
+#ifdef BETAVERSION
+template bool BSTSingletonSDMBase<BSTSDMTraits<FlatScreenModel, BSTSingletonSDMOpStaticBuffer<FlatScreenModel>>>::QInitialized();
+#endif

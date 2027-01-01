@@ -4,4 +4,3 @@ class __declspec(dllexport) NiTriBasedGeom;
 
 #include "gamebryo/corelibs/nimain/nitribasedgeom.h"
 
-

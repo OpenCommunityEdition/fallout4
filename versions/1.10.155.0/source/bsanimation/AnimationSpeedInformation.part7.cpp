@@ -1360,36 +1360,6 @@ void* AnimationSpeedContour_scalar_deleting_destructor(void* apArg1, int apArg2)
 }
 }   // namespace f4m_1416edd90
 
-// @f4 0x1416ee100
-// BSTCreateFactoryManager<BSFixedString,AnimationSpeedContour,32>::Create   bstcreatefactory.h:79
-namespace f4m_1416ee110 {
-struct BSFixedString;
-struct AnimationSpeedContourManager;
-struct AnimationSpeedContour;
-
-struct AnimationSpeedContourVTable {
-    void* destructor;
-    AnimationSpeedContour* (__fastcall *Create)(AnimationSpeedContour* contour);  // src: PDB 1.10.155
-};
-
-struct AnimationSpeedContour {
-    AnimationSpeedContourVTable* vftable;
-};
-
-AnimationSpeedContourManager* BSTSingletonImplicit_QInstance();  // BSTSingletonImplicit<...>::QInstance  // src: PDB 1.10.155
-AnimationSpeedContour* BSTFactoryManager_GetFactory(AnimationSpeedContourManager* manager, const BSFixedString* identifier);  // BSTFactoryManager<...>::GetFactory  // src: PDB 1.10.155
-
-// BSTCreateFactoryManager<BSFixedString, AnimationSpeedContour, 32>::Create  // src: PDB 1.10.155
-AnimationSpeedContour* BSTCreateFactoryManager_Create(const BSFixedString* arIdentifier)
-{
-    AnimationSpeedContour* contour = BSTFactoryManager_GetFactory(BSTSingletonImplicit_QInstance(), arIdentifier);
-    AnimationSpeedContour* result = contour;
-    if (contour != nullptr)
-        result = contour->vftable->Create(contour);
-    return result;
-}
-}   // namespace f4m_1416ee110
-
 // @f4 0x1416ee270
 // BSTHashMapBase<BSTHashMapTraits<BSFixedString,BSTSmartPointer<AnimationSpeedContour,BSTSmartPointerIntrusiveRefCount>,BSTDefaultScatterTable<BSFixedString,BSTSmartPointer<AnimationSpeedContour,BSTSmar   bsthashmap.h:211
 namespace f4m_1416ee280 {

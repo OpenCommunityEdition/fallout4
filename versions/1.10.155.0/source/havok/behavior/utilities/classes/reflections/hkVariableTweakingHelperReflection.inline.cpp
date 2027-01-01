@@ -4,4 +4,3 @@ class __declspec(dllexport) hkVariableTweakingHelper;
 
 #include "havok/behavior/utilities/variables/hkvariabletweakinghelper.h"
 
-

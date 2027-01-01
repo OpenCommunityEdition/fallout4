@@ -4,4 +4,3 @@ class __declspec(dllexport) BSFogProperty;
 
 #include "bsshader/bsfogproperty.h"
 
-

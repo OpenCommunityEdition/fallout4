@@ -13,102 +13,6 @@
 #include <windows.h>
 #include <emmintrin.h>
 
-// @f4 0x14110a520
-// BSTArray<BSTTuple<BGSWorldLocation,float>,BSScrapArrayAllocator>::Add<BGSWorldLocation,float>   bstarray.inl:641
-namespace f4m_14110a530 {
-// A point in space.  src: Gamebryo naming
-class NiPoint3 {
-public:
-    NiPoint3(const NiPoint3& other) throw() : x(other.x), y(other.y), z(other.z) {}
-
-    float x;
-    float y;
-    float z;
-};
-
-// Where something is and what it relates to.
-struct Placement {
-    NiPoint3 position;
-    void* reference;
-};
-
-// A placement with a size.
-struct SizedPlacement {
-    SizedPlacement(const Placement& placement, float size) throw()
-        : position(placement.position), reference(placement.reference), size(size)
-    {
-    }
-
-    NiPoint3 position;
-    void* reference;
-    float size;
-};
-
-struct SizedPlacementArray : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t BSTArray_Add(const Placement& placement, float size);
-};
-
-// Appends the placement with the given size and returns its index, or 0xFFFFFFFF when the array cannot grow.
-uint32_t SizedPlacementArray::BSTArray_Add(const Placement& placement, float size)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    uint32_t index = AddUninitialized(functor, capacity, sizeof(SizedPlacement));
-    if (index != 0xFFFFFFFF) {
-        SizedPlacement item(placement, size);
-        new (&static_cast<SizedPlacement*>(data)[index]) SizedPlacement(item);
-    }
-    return index;
-}
-}   // namespace f4m_14110a530
-
-// @f4 0x14110ad30
-// BSTArray<BSTTuple<BGSWorldLocation,float>,BSScrapArrayAllocator>::ConstructItems<BGSWorldLocation,float>   bstarray.inl:1366
-namespace f4m_14110ad40 {
-class NiPoint3 {
-public:
-    float x, y, z;
-    NiPoint3(const NiPoint3& pt) : x(pt.x), y(pt.y), z(pt.z) {}
-};
-
-class TESForm;
-class BGSWorldLocation {
-public:
-    NiPoint3 Point;
-    TESForm* pSpace;
-};
-
-class ScrapHeap;
-class BSScrapArrayAllocator {
-public:
-    ScrapHeap* pScrapHeap;
-    void* pBuffer;
-    unsigned uiAllocSize;
-};
-
-template<class A, class B>
-struct BSTTuple {
-    A first;
-    B second;
-    BSTTuple(const A& a, const B& b) : first(a), second(b) {}
-};
-typedef BSTTuple<BGSWorldLocation, float> LocationTuple;
-
-template<class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-    template<class P, class Q> void ConstructItems(unsigned aiStartIndex, unsigned aiCount, P aP0, Q aP1);
-};
-
-template<> template<>
-// src: PC_PDB_2019 0x14110ad40
-void BSTArray<LocationTuple, BSScrapArrayAllocator>::ConstructItems<BGSWorldLocation, float>(
-    unsigned aiStartIndex, unsigned aiCount, BGSWorldLocation aP0, float aP1)
-{
-    LocationTuple* next = static_cast<LocationTuple*>(pBuffer) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) LocationTuple(aP0, aP1);
-}
-}   // namespace f4m_14110ad40
-
 // @f4 0x14110be70
 // BSTScatterTableBase<BSTScatterTableTraits<unsigned int,CombatNavmeshSearchNode,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<unsigned int>,BSTScatterTableHeapAllocator<BSTScatterTab   bstscattertable.h:962
 namespace f4m_14110be80 {
@@ -151,46 +55,6 @@ void BSTScatterTableBase_KillTable(uint8_t* self, void (*fn)(void*, void*), bool
     *reinterpret_cast<uint32_t*>(self + 0xc) = cap;
 }
 }   // namespace f4m_14110be80
-
-// @f4 0x14110ca90
-// BSScrapArray<BSTTuple<BGSWorldLocation,float> >::BSScrapArray<BSTTuple<BGSWorldLocation,float> >   bsscraparray.inl:23
-namespace f4m_14110caa0 {
-struct InitializedOwner14110caa0 { void* first; void* second; uint32_t count; uintptr_t childStorage; };
-void BSTArrayBase_ctor(void* child);
-
-InitializedOwner14110caa0* BSScrapArray_ctor(InitializedOwner14110caa0* self)
-{
-    self->first = nullptr;
-    self->second = nullptr;
-    self->count = 0;
-    BSTArrayBase_ctor(&self->childStorage);
-    return self;
-}
-}   // namespace f4m_14110caa0
-
-// @f4 0x14110cac0
-// BSTArray<BSTTuple<BGSWorldLocation,float>,BSScrapArrayAllocator>::BSTArray<BSTTuple<BGSWorldLocation,float>,BSScrapArrayAllocator>   bstarray.inl:43
-namespace f4m_14110cad0 {
-// Zeroes the three plain fields and constructs the embedded array.
-// src: reasoned name (list constructor)
-
-struct PointerListB {
-    void* unk00;                      // 0x00
-    BSTArrayHeapAllocator allocator;  // 0x08 data, 0x10 capacity
-    BSTArrayBase base;                // 0x18 size
-};
-
-void* BSTArrayBase_ctor(BSTArrayBase* base);
-
-PointerListB* BSTArray_ctor(PointerListB* self)
-{
-    self->unk00 = 0;
-    self->allocator.data = 0;
-    self->allocator.capacity = 0;
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace f4m_14110cad0
 
 // @f4 0x14110caf0
 // BSTDefaultScatterTable<unsigned int,CombatNavmeshSearchNode>::BSTDefaultScatterTable<unsigned int,CombatNavmeshSearchNode>   bstscattertable.h:1679
@@ -374,38 +238,6 @@ BSTScatterTableBase<CombatNavmeshTableTraits>::BSTScatterTableBase(unsigned int 
 }
 }   // namespace f4m_14110cc90
 
-// @f4 0x14110e1d0
-// BSTArray<BSTTuple<BGSWorldLocation,float>,BSScrapArrayAllocator>::~BSTArray<BSTTuple<BGSWorldLocation,float>,BSScrapArrayAllocator>   bstarray.inl:155
-namespace f4m_14110e1e0 {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
-struct AllocatorArray {
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t unknown014;
-    ArrayCount count;
-
-    void BSTArray_dtor();
-};
-
-void BSScrapArrayAllocator_Deallocate(AllocatorArray* array);
-void BSTArrayBase_dtor(ArrayCount* count);
-
-// Frees the array's block, empties it and destroys the count.
-void AllocatorArray::BSTArray_dtor()
-{
-    if (data) {
-        BSScrapArrayAllocator_Deallocate(this);
-        count.size = 0;
-    }
-    BSTArrayBase_dtor(&count);
-}
-}   // namespace f4m_14110e1e0
-
 // @f4 0x14110e290
 // BSTScatterTableBase<BSTScatterTableTraits<unsigned int,CombatNavmeshSearchNode,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<unsigned int>,BSTScatterTableHeapAllocator<BSTScatterTab   bstscattertable.h:1024
 namespace f4m_14110e2a0 {
@@ -444,33 +276,6 @@ void BSTScatterTableBase_dtor(uint8_t* self)
     }
 }
 }   // namespace f4m_14110e2a0
-
-// @f4 0x14110ea60
-// NiPointer<CombatAimController>::operator=   nismartpointer.h:143
-namespace f4m_14110ea70 {
-class OwnedRef {
-public:
-    virtual ~OwnedRef();
-    virtual void OnLastReference();
-    volatile long referenceCount;
-};
-
-// src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_op_assign(OwnedRef** destination, OwnedRef* const* source) {
-    auto next = *source;
-    auto previous = *destination;
-    if (previous != next) {
-        if (next) {
-            _InterlockedIncrement(&next->referenceCount);
-        }
-        *destination = next;
-        if (previous && _InterlockedDecrement(&previous->referenceCount) == 0) {
-            previous->OnLastReference();
-        }
-    }
-    return destination;
-}
-}   // namespace f4m_14110ea70
 
 // @f4 0x14110eae0
 // BSTHashMapBase<BSTHashMapTraits<unsigned int,CombatNavmeshSearchNode,BSTDefaultScatterTable<unsigned int,CombatNavmeshSearchNode> > >::CopyKV<BSTHashMapTraits<unsigned int,CombatNavmeshSearchNode,BSTD   bsthashmap.h:435
@@ -512,26 +317,6 @@ void* BSTScatterTableEntry_scalar_deleting_destructor(void** self, uint32_t flag
 }
 }   // namespace f4m_14110f2e0
 
-// @f4 0x141110c60
-// BSTArray<BSTTuple<BGSWorldLocation,float>,BSScrapArrayAllocator>::AddUninitialized   bstarray.inl:731
-namespace f4m_141110c70 {
-struct BSTTupleBGSWorldLocationFloat;  // BSTTuple<BGSWorldLocation,float>
-class ScrapHeap;
-
-// BSTArray<BSTTuple<BGSWorldLocation,float>, BSScrapArrayAllocator>
-struct BSTTupleBGSWorldLocationFloatArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTTupleBGSWorldLocationFloatArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 32  /* sizeof(BSTTuple<BGSWorldLocation,float>) */);
-}
-}   // namespace f4m_141110c70
-
 // @f4 0x141110ca0
 // BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int,CombatNavmeshSearchNode,BSTScatterTableDefaultKVStorage> >::Allocate   bstscattertable.h:1665
 namespace f4m_141110cb0 {
@@ -553,33 +338,6 @@ void* BSTScatterTableHeapAllocator_Allocate(ArrayAllocator*, uint32_t count)
     return MemoryManager_Allocate(&DAT_1438cc980, count * elementSize, 0, false);
 }
 }   // namespace f4m_141110cb0
-
-// @f4 0x141110ff0
-// BSTArray<BSTTuple<BGSWorldLocation,float>,BSScrapArrayAllocator>::Clear   bstarray.inl:1188
-namespace f4m_141111000 {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
-};
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_Clear(bool enable);
-};
-
-void NiCamera::BSTArray_Clear(bool enable)
-{
-    if (unk08) {
-        if (enable) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
-}   // namespace f4m_141111000
 
 // @f4 0x141111130
 // BSTScatterTableKernel<BSTScatterTableTraits<unsigned int,CombatNavmeshSearchNode,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<unsigned int>,BSTScatterTableHeapAllocator<BSTScatterT   bstscattertable.h:209
@@ -682,15 +440,6 @@ void BSTScatterTableKernel_DestructEntry(Self141111de0* self)
     self->value = nullptr;
 }
 }   // namespace f4m_141111de0
-
-// @f4 0x141111de0
-// BSTArray<BSTTuple<BGSWorldLocation,float>,BSScrapArrayAllocator>::DestructItems   bstarray.inl:1452
-namespace f4m_141111df0 {
-// Does nothing (an empty override or callback).
-void BSTArray_DestructItems()
-{
-}
-}   // namespace f4m_141111df0
 
 // @f4 0x141111df0
 // BSTScatterTableBase<BSTScatterTableTraits<unsigned int,CombatNavmeshSearchNode,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<unsigned int>,BSTScatterTableHeapAllocator<BSTScatterTab   bstscattertable.h:1340
@@ -1052,41 +801,3 @@ void BSTScatterTableBase_SetAtImpl_4(HashMap_141116a40* map, const uint32_t* key
     }
 }
 }   // namespace f4m_141116a40
-
-// @f4 0x142abd340
-// `dynamic initializer for 'DEG_15''   bscoremath.h:47
-namespace f4m_142abd350 {
-extern float DEG_1_f;
-extern float DEG_15_f;
-
-// Derives one global setting from another at startup.
-void init_DEG_15()
-{
-    DEG_15_f = DEG_1_f * 15.0f;
-}
-}   // namespace f4m_142abd350
-
-// @f4 0x142abd360
-// `dynamic initializer for 'DEG_1''   bscoremath.h:44
-namespace f4m_142abd370 {
-extern float DEG_TO_RAD;
-extern float DEG_1_f;
-
-void init_DEG_1()
-{
-    DEG_1_f = DEG_TO_RAD;
-}
-}   // namespace f4m_142abd370
-
-// @f4 0x142abd380
-// `dynamic initializer for 'DEG_60''   bscoremath.h:50
-namespace f4m_142abd390 {
-extern float DEG_1_f;
-extern float DEG_60_f;
-
-// Derives one global setting from another at startup.
-void init_DEG_60()
-{
-    DEG_60_f = DEG_1_f * 60.0f;
-}
-}   // namespace f4m_142abd390

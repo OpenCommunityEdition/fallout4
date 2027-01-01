@@ -195,3 +195,24 @@ template bool CombatBehaviorTreeNodeObjectBase<CombatBehaviorRetargetAttack>::Va
 template bool CombatBehaviorTreeNodeObjectBase<CombatBehaviorSpecialAttack>::Validate(CombatBehaviorTreeNode const *) const;
 template BSTArrayIterator<CombatAttackData> BSTArray<CombatAttackData, BSTArrayHeapAllocator>::begin();
 template BSTArrayIterator<CombatAttackData> BSTArray<CombatAttackData, BSTArrayHeapAllocator>::end();
+
+#ifdef BETAVERSION
+template unsigned int BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatMeleeDebugData>>, BSTArrayHeapAllocator>::Add<float, NiPointer<CombatMeleeDebugData>>(float, NiPointer<CombatMeleeDebugData>);
+template void BSTArray<NiPointer<CombatMeleeDebugData>, BSScrapArrayAllocator>::ConstructItems<NiPointer<CombatMeleeDebugData> const &>(unsigned int, unsigned int, NiPointer<CombatMeleeDebugData> const &);
+template void BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatMeleeDebugData>>, BSTArrayHeapAllocator>::ConstructItems<float, NiPointer<CombatMeleeDebugData>>(unsigned int, unsigned int, float, NiPointer<CombatMeleeDebugData>);
+template CombatMeleeDebugData::AttackData && std::move<CombatMeleeDebugData::AttackData &>(CombatMeleeDebugData::AttackData &);
+template BSScrapArray<NiPointer<CombatMeleeDebugData>>::BSScrapArray<NiPointer<CombatMeleeDebugData>>();
+template BSTArray<NiPointer<CombatMeleeDebugData>, BSScrapArrayAllocator>::BSTArray<NiPointer<CombatMeleeDebugData>, BSScrapArrayAllocator>();
+template BSTTuple<AITimeStamp, NiPointer<CombatMeleeDebugData>>::BSTTuple(AITimeStamp const &, NiPointer<CombatMeleeDebugData> const &);
+template NiPointer<CombatMeleeDebugData>::NiPointer(NiPointer<CombatMeleeDebugData> const &);
+template BSTArray<NiPointer<CombatMeleeDebugData>, BSScrapArrayAllocator>::~BSTArray<NiPointer<CombatMeleeDebugData>, BSScrapArrayAllocator>();
+template unsigned int BSTArray<CombatMeleeDebugData::AttackData, BSTArrayHeapAllocator>::Add(CombatMeleeDebugData::AttackData &&);
+template unsigned int BSTArray<NiPointer<CombatMeleeDebugData>, BSScrapArrayAllocator>::Add(NiPointer<CombatMeleeDebugData> const &);
+template unsigned int BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatMeleeDebugData>>, BSTArrayHeapAllocator>::AddUninitialized();
+template unsigned int BSTArray<NiPointer<CombatMeleeDebugData>, BSScrapArrayAllocator>::AddUninitialized();
+template void BSTArray<NiPointer<CombatMeleeDebugData>, BSScrapArrayAllocator>::Clear(bool);
+template CombatObjectBase * BSTDerivedCreator<CombatMeleeDebugData, CombatObjectBase>::Create() const;
+template void BSTArray<NiPointer<CombatMeleeDebugData>, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
+template void BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatMeleeDebugData>>, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
+template void BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatMeleeDebugData>>, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
+#endif

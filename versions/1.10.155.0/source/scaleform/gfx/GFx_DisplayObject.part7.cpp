@@ -163,6 +163,16 @@ bool GFx_DisplayObjectBase_IsUsedAsMask()
 }
 }   // namespace f4m_1421e7300
 
+// @f4 0x1421e7350
+// Scaleform::GFx::LogBase<Scaleform::GFx::DisplayObjectBase>::IsVerboseActionErrors   gfx_log.h:183
+namespace f4m_1421e7360 {
+// Constant affirmative answer for the interior-cell world location query.
+bool GFx_LogBase_IsVerboseActionErrors()
+{
+    return true;
+}
+}   // namespace f4m_1421e7360
+
 // @f4 0x1421e7a00
 // Scaleform::GFx::DisplayObjectBase::OnEvent   gfx_displayobject.h:567
 namespace f4m_1421e7a10 {

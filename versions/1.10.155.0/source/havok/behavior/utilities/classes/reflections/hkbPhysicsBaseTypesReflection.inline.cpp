@@ -6,4 +6,3 @@ struct __declspec(dllexport) hkbShapeSetup;
 
 #include "havok/source/behavior/utilities/physics/hkbphysicsbasetypes.h"
 
-

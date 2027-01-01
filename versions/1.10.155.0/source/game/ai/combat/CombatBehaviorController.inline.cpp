@@ -150,3 +150,9 @@ template void BSTScatterTableDefaultKVStorage<unsigned int, CombatBehaviorThread
 template void BSTScatterTableDefaultKVStorage<BSFixedString, CombatBehaviorResource *>::SetValue(CombatBehaviorResource *const &);
 template void BSTScatterTableEntry<unsigned int, CombatBehaviorThread *, BSTScatterTableDefaultKVStorage>::SetValue(CombatBehaviorThread *const &);
 template void BSTScatterTableEntry<BSFixedString, CombatBehaviorResource *, BSTScatterTableDefaultKVStorage>::SetValue(CombatBehaviorResource *const &);
+
+#ifdef BETAVERSION
+template bool IsInArray<CombatBehaviorThread *, ArrayEqualFunctor<CombatBehaviorThread *, CombatBehaviorThread *>, BSTArrayHeapAllocator, CombatBehaviorThread *>(BSTArray<CombatBehaviorThread *, BSTArrayHeapAllocator> const &, CombatBehaviorThread *const &, ArrayEqualFunctor<CombatBehaviorThread *, CombatBehaviorThread *> const &);
+template bool IsInArray<CombatBehaviorThread *, BSTArrayHeapAllocator, CombatBehaviorThread *>(BSTArray<CombatBehaviorThread *, BSTArrayHeapAllocator> const &, CombatBehaviorThread *const &);
+template CombatBehaviorThread *const & BSTArray<CombatBehaviorThread *, BSTArrayHeapAllocator>::GetAt(unsigned int) const;
+#endif

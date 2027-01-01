@@ -4,4 +4,3 @@ class __declspec(dllexport) BGSBodyPart;
 
 #include "shared/tesforms/character/bgsbodypart.h"
 
-

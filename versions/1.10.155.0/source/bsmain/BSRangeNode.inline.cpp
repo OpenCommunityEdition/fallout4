@@ -4,4 +4,3 @@ class __declspec(dllexport) BSRangeNode;
 
 #include "bsmain/bsrangenode.h"
 
-

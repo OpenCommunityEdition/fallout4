@@ -9,6 +9,7 @@
 #include "havok/geometry/collide/datastructures/planar/csg/hkcdplanarcsgoperand.h"
 #include "havok/geometry/collide/datastructures/planar/csg/hkcdplanarcsgoperand.local.h"
 #include "havok/geometry/collide/datastructures/planar/geometry/hkcdplanargeometry.h"
+#include "havok/geometry/collide/datastructures/planar/geometry/hkcdvertexgeometry.h"
 #include "havok/geometry/collide/datastructures/planar/hkcdplanarentity.h"
 #include "havok/geometry/collide/datastructures/planar/memory/hkcdconvexcellscollection.h"
 #include "havok/geometry/collide/datastructures/planar/memory/hkcdplanargeometrypolygoncollection.h"
@@ -35,6 +36,7 @@ template void hkArrayUtil::constructWithCopy<hkRefPtr<hkcdPlanarSolid>>(hkRefPtr
 template void hkArrayUtil::destruct<hkFreeListArrayElement<hkcdPlanarSolid::ArraySlot>>(hkFreeListArrayElement<hkcdPlanarSolid::ArraySlot> *, int, hkTrait::TraitBool<1>);
 template void hkArrayUtil::destruct<hkHandle<unsigned int, 0, hkcdConvexCellsCollection::CellIdDiscriminant>>(hkHandle<unsigned int, 0, hkcdConvexCellsCollection::CellIdDiscriminant> *, int, hkTrait::TraitBool<1>);
 template void hkArrayUtil::destruct<hkHandle<unsigned int, 0, hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant>>(hkHandle<unsigned int, 0, hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant> *, int, hkTrait::TraitBool<1>);
+template void hkArrayUtil::destruct<hkHandle<unsigned int, 0, hkcdVertexGeometry::VPolygonCollectionBase::VPolygonIdDiscriminant>>(hkHandle<unsigned int, 0, hkcdVertexGeometry::VPolygonCollectionBase::VPolygonIdDiscriminant> *, int, hkTrait::TraitBool<1>);
 template void hkArrayUtil::destruct<hkcdPlanarCsgOperand::GeomSource>(hkcdPlanarCsgOperand::GeomSource *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::destruct<hkcdOperandImpl::SrcPoly>(hkcdOperandImpl::SrcPoly *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::destruct<hkArray<hkHandle<unsigned int, 0, hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant>, hkContainerHeapAllocator>>(hkArray<hkHandle<unsigned int, 0, hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant>, hkContainerHeapAllocator> *, int, hkTrait::TraitBool<0>);
@@ -45,6 +47,7 @@ template void hkAlgorithm::quickSort<hkcdOperandImpl::SrcPoly, bool (*)(hkcdOper
 template hkArray<hkFreeListArrayElement<hkcdPlanarSolid::ArraySlot>, hkContainerHeapAllocator>::hkArray<hkFreeListArrayElement<hkcdPlanarSolid::ArraySlot>, hkContainerHeapAllocator>();
 template hkArray<hkHandle<unsigned int, 0, hkcdConvexCellsCollection::CellIdDiscriminant>, hkContainerHeapAllocator>::hkArray<hkHandle<unsigned int, 0, hkcdConvexCellsCollection::CellIdDiscriminant>, hkContainerHeapAllocator>();
 template hkArray<hkHandle<unsigned int, 0, hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant>, hkContainerHeapAllocator>::hkArray<hkHandle<unsigned int, 0, hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant>, hkContainerHeapAllocator>();
+template hkArray<hkHandle<unsigned int, 0, hkcdVertexGeometry::VPolygonCollectionBase::VPolygonIdDiscriminant>, hkContainerHeapAllocator>::hkArray<hkHandle<unsigned int, 0, hkcdVertexGeometry::VPolygonCollectionBase::VPolygonIdDiscriminant>, hkContainerHeapAllocator>();
 template hkArray<hkcdPlanarCsgOperand::GeomSource, hkContainerHeapAllocator>::hkArray(hkFinishLoadedObjectFlag);
 template hkArray<hkcdPlanarCsgOperand::GeomSource, hkContainerHeapAllocator>::hkArray<hkcdPlanarCsgOperand::GeomSource, hkContainerHeapAllocator>();
 template hkArray<hkcdOperandImpl::SrcPoly, hkContainerHeapAllocator>::hkArray<hkcdOperandImpl::SrcPoly, hkContainerHeapAllocator>();
@@ -53,6 +56,7 @@ template hkArray<hkRefPtr<hkcdPlanarSolid>, hkContainerHeapAllocator>::hkArray<h
 template hkArrayBase<hkFreeListArrayElement<hkcdPlanarSolid::ArraySlot>>::hkArrayBase<hkFreeListArrayElement<hkcdPlanarSolid::ArraySlot>>();
 template hkArrayBase<hkHandle<unsigned int, 0, hkcdConvexCellsCollection::CellIdDiscriminant>>::hkArrayBase<hkHandle<unsigned int, 0, hkcdConvexCellsCollection::CellIdDiscriminant>>();
 template hkArrayBase<hkHandle<unsigned int, 0, hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant>>::hkArrayBase<hkHandle<unsigned int, 0, hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant>>();
+template hkArrayBase<hkHandle<unsigned int, 0, hkcdVertexGeometry::VPolygonCollectionBase::VPolygonIdDiscriminant>>::hkArrayBase<hkHandle<unsigned int, 0, hkcdVertexGeometry::VPolygonCollectionBase::VPolygonIdDiscriminant>>();
 template hkArrayBase<hkcdPlanarCsgOperand::GeomSource>::hkArrayBase(hkFinishLoadedObjectFlag);
 template hkArrayBase<hkcdPlanarCsgOperand::GeomSource>::hkArrayBase<hkcdPlanarCsgOperand::GeomSource>();
 template hkArrayBase<hkcdOperandImpl::SrcPoly>::hkArrayBase<hkcdOperandImpl::SrcPoly>();
@@ -75,6 +79,7 @@ template hkRefPtr<hkcdPlanarSolid>::hkRefPtr(hkFinishLoadedObjectFlag);
 template hkArray<hkFreeListArrayElement<hkcdPlanarSolid::ArraySlot>, hkContainerHeapAllocator>::~hkArray<hkFreeListArrayElement<hkcdPlanarSolid::ArraySlot>, hkContainerHeapAllocator>();
 template hkArray<hkHandle<unsigned int, 0, hkcdConvexCellsCollection::CellIdDiscriminant>, hkContainerHeapAllocator>::~hkArray<hkHandle<unsigned int, 0, hkcdConvexCellsCollection::CellIdDiscriminant>, hkContainerHeapAllocator>();
 template hkArray<hkHandle<unsigned int, 0, hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant>, hkContainerHeapAllocator>::~hkArray<hkHandle<unsigned int, 0, hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant>, hkContainerHeapAllocator>();
+template hkArray<hkHandle<unsigned int, 0, hkcdVertexGeometry::VPolygonCollectionBase::VPolygonIdDiscriminant>, hkContainerHeapAllocator>::~hkArray<hkHandle<unsigned int, 0, hkcdVertexGeometry::VPolygonCollectionBase::VPolygonIdDiscriminant>, hkContainerHeapAllocator>();
 template hkArray<hkcdPlanarCsgOperand::GeomSource, hkContainerHeapAllocator>::~hkArray<hkcdPlanarCsgOperand::GeomSource, hkContainerHeapAllocator>();
 template hkArray<hkcdOperandImpl::SrcPoly, hkContainerHeapAllocator>::~hkArray<hkcdOperandImpl::SrcPoly, hkContainerHeapAllocator>();
 template hkArray<hkArray<hkHandle<unsigned int, 0, hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant>, hkContainerHeapAllocator>, hkContainerHeapAllocator>::~hkArray<hkArray<hkHandle<unsigned int, 0, hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant>, hkContainerHeapAllocator>, hkContainerHeapAllocator>();
@@ -82,6 +87,7 @@ template hkArray<hkRefPtr<hkcdPlanarSolid>, hkContainerHeapAllocator>::~hkArray<
 template hkArrayBase<hkFreeListArrayElement<hkcdPlanarSolid::ArraySlot>>::~hkArrayBase<hkFreeListArrayElement<hkcdPlanarSolid::ArraySlot>>();
 template hkArrayBase<hkHandle<unsigned int, 0, hkcdConvexCellsCollection::CellIdDiscriminant>>::~hkArrayBase<hkHandle<unsigned int, 0, hkcdConvexCellsCollection::CellIdDiscriminant>>();
 template hkArrayBase<hkHandle<unsigned int, 0, hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant>>::~hkArrayBase<hkHandle<unsigned int, 0, hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant>>();
+template hkArrayBase<hkHandle<unsigned int, 0, hkcdVertexGeometry::VPolygonCollectionBase::VPolygonIdDiscriminant>>::~hkArrayBase<hkHandle<unsigned int, 0, hkcdVertexGeometry::VPolygonCollectionBase::VPolygonIdDiscriminant>>();
 template hkArrayBase<hkcdPlanarCsgOperand::GeomSource>::~hkArrayBase<hkcdPlanarCsgOperand::GeomSource>();
 template hkArrayBase<hkcdOperandImpl::SrcPoly>::~hkArrayBase<hkcdOperandImpl::SrcPoly>();
 template hkArrayBase<hkArray<hkHandle<unsigned int, 0, hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant>, hkContainerHeapAllocator>>::~hkArrayBase<hkArray<hkHandle<unsigned int, 0, hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant>, hkContainerHeapAllocator>>();
@@ -128,6 +134,7 @@ template void hkArrayBase<hkcdPlanarCsgOperand::GeomSource>::_append(hkMemoryAll
 template void hkArrayBase<hkFreeListArrayElement<hkcdPlanarSolid::ArraySlot>>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<hkHandle<unsigned int, 0, hkcdConvexCellsCollection::CellIdDiscriminant>>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<hkHandle<unsigned int, 0, hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant>>::_clearAndDeallocate(hkMemoryAllocator &);
+template void hkArrayBase<hkHandle<unsigned int, 0, hkcdVertexGeometry::VPolygonCollectionBase::VPolygonIdDiscriminant>>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<hkcdPlanarCsgOperand::GeomSource>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<hkcdOperandImpl::SrcPoly>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<hkArray<hkHandle<unsigned int, 0, hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant>, hkContainerHeapAllocator>>::_clearAndDeallocate(hkMemoryAllocator &);
@@ -155,6 +162,7 @@ template hkcdOperandImpl::SrcPoly * hkArrayBase<hkcdOperandImpl::SrcPoly>::begin
 template void hkArrayBase<hkFreeListArrayElement<hkcdPlanarSolid::ArraySlot>>::clear();
 template void hkArrayBase<hkHandle<unsigned int, 0, hkcdConvexCellsCollection::CellIdDiscriminant>>::clear();
 template void hkArrayBase<hkHandle<unsigned int, 0, hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant>>::clear();
+template void hkArrayBase<hkHandle<unsigned int, 0, hkcdVertexGeometry::VPolygonCollectionBase::VPolygonIdDiscriminant>>::clear();
 template void hkArrayBase<hkcdPlanarCsgOperand::GeomSource>::clear();
 template void hkArrayBase<hkcdOperandImpl::SrcPoly>::clear();
 template void hkArrayBase<hkArray<hkHandle<unsigned int, 0, hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant>, hkContainerHeapAllocator>>::clear();
@@ -162,6 +170,7 @@ template void hkArrayBase<hkRefPtr<hkcdPlanarSolid>>::clear();
 template void hkArray<hkFreeListArrayElement<hkcdPlanarSolid::ArraySlot>, hkContainerHeapAllocator>::clearAndDeallocate();
 template void hkArray<hkHandle<unsigned int, 0, hkcdConvexCellsCollection::CellIdDiscriminant>, hkContainerHeapAllocator>::clearAndDeallocate();
 template void hkArray<hkHandle<unsigned int, 0, hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant>, hkContainerHeapAllocator>::clearAndDeallocate();
+template void hkArray<hkHandle<unsigned int, 0, hkcdVertexGeometry::VPolygonCollectionBase::VPolygonIdDiscriminant>, hkContainerHeapAllocator>::clearAndDeallocate();
 template void hkArray<hkcdPlanarCsgOperand::GeomSource, hkContainerHeapAllocator>::clearAndDeallocate();
 template void hkArray<hkcdOperandImpl::SrcPoly, hkContainerHeapAllocator>::clearAndDeallocate();
 template void hkArray<hkArray<hkHandle<unsigned int, 0, hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant>, hkContainerHeapAllocator>, hkContainerHeapAllocator>::clearAndDeallocate();
@@ -172,6 +181,7 @@ template hkRefPtr<hkcdPlanarGeometryPolygonCollection> & hkArray<hkRefPtr<hkcdPl
 template int hkArrayBase<hkFreeListArrayElement<hkcdPlanarSolid::ArraySlot>>::getCapacity() const;
 template int hkArrayBase<hkHandle<unsigned int, 0, hkcdConvexCellsCollection::CellIdDiscriminant>>::getCapacity() const;
 template int hkArrayBase<hkHandle<unsigned int, 0, hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant>>::getCapacity() const;
+template int hkArrayBase<hkHandle<unsigned int, 0, hkcdVertexGeometry::VPolygonCollectionBase::VPolygonIdDiscriminant>>::getCapacity() const;
 template int hkArrayBase<hkcdPlanarCsgOperand::GeomSource>::getCapacity() const;
 template int hkArrayBase<hkcdOperandImpl::SrcPoly>::getCapacity() const;
 template int hkArrayBase<hkArray<hkHandle<unsigned int, 0, hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant>, hkContainerHeapAllocator>>::getCapacity() const;

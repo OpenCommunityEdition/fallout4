@@ -4,4 +4,3 @@ class __declspec(dllexport) hkbBehaviorReferenceGenerator;
 
 #include "havok/source/behavior/behavior/generator/behaviorreference/hkbbehaviorreferencegenerator.h"
 
-

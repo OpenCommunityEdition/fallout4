@@ -18,3 +18,7 @@ template hkArrayBase<hkbAnimationBindingWithTriggers::Trigger>::~hkArrayBase<hkb
 template hkDebugOnlyMember<hkStringPtr>::~hkDebugOnlyMember<hkStringPtr>();
 template hkRefPtr<hkaAnimationBinding>::~hkRefPtr<hkaAnimationBinding>();
 template hkbAnimationBindingWithTriggers *& hkArrayBase<hkbAnimationBindingWithTriggers *>::operator[](int);
+
+#ifdef BETAVERSION
+template int hkArrayBase<hkbAnimationBindingWithTriggers::Trigger>::getCapacity() const;
+#endif

@@ -4,4 +4,3 @@ class __declspec(dllexport) IOTask;
 
 #include "bsmain/iomanager.h"
 
-

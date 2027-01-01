@@ -19,6 +19,9 @@
 #include "havok/source/common/base/types/hkhandle.h"
 #include "havok/source/common/base/types/hkrefptr.h"
 #include "havok/source/physics/physics/dynamics/solver/hknpconstraintsolver.h"
+#ifdef BETAVERSION
+#include "havok/source/common/base/container/blockstream/hkblockstreambaseblock.h"
+#endif
 
 template void hkArrayUtil::construct<hkTaskGraph::Dependency>(hkTaskGraph::Dependency *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::constructWithCopy<hkBlockStreamBase::Range const *>(hkBlockStreamBase::Range const **, int, hkBlockStreamBase::Range const *const &, hkTrait::TraitBool<1>);
@@ -87,3 +90,7 @@ template hknpPrepareConstraintsTask * hkRefPtr<hknpPrepareConstraintsTask>::val(
 template hknpPrepareNarrowPhaseTask * hkRefPtr<hknpPrepareNarrowPhaseTask>::val() const;
 template hkBool hkLocalArray<hkBlockStreamBase::Range const *>::wasReallocated() const;
 template hkBool hkLocalArray<hknpCsContactJacRange const *>::wasReallocated() const;
+
+#ifdef BETAVERSION
+template int hkArrayBase<hkBlockStreamBase::Block *>::getSize() const;
+#endif

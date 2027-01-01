@@ -4,4 +4,3 @@ class __declspec(dllexport) NiFrustumPlanes;
 
 #include "gamebryo/corelibs/nimain/nifrustumplanes.h"
 
-

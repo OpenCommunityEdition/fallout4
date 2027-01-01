@@ -4,4 +4,3 @@ class __declspec(dllexport) PatrolActorPackageData;
 
 #include "game/ai/custompackages/patrolpackage.h"
 
-

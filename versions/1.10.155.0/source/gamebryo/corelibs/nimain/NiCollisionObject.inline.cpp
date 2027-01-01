@@ -4,4 +4,3 @@ class __declspec(dllexport) NiCollisionObject;
 
 #include "gamebryo/corelibs/nimain/nicollisionobject.h"
 
-

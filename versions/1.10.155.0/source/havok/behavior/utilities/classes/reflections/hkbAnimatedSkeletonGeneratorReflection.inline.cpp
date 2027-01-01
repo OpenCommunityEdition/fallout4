@@ -4,4 +4,3 @@ class __declspec(dllexport) hkbAnimatedSkeletonGenerator;
 
 #include "havok/behavior/utilities/generator/animatedskeleton/hkbanimatedskeletongenerator.h"
 
-

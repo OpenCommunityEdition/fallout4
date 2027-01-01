@@ -975,37 +975,6 @@ void *ObjectStub::LoggingDisabler_scalar_deleting_destructor(unsigned int flag)
 }
 }   // namespace f4m_142112d70
 
-// @f4 0x142112da0
-// Scaleform::SysMemMapper::`scalar deleting destructor'
-namespace f4m_142112db0 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-};
-
-extern int DAT_1438cce00;
-extern unsigned char DAT_142eb8f88[];
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
-void* Scaleform_SysMemMapper_scalar_deleting_destructor(Object* apArg1, unsigned char apArg2)
-{
-    apArg1->m0 = DAT_142eb8f88;
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_142112db0
-
 // @f4 0x142112df0
 // Scaleform::GFx::Translator::`scalar deleting destructor'
 namespace f4m_142112e00 {

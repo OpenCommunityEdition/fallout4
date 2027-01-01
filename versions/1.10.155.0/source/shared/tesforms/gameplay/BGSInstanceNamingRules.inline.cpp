@@ -22,3 +22,5 @@ template ConcreteObjectFormFactory<BGSInstanceNamingRules, 147, 114, 4>::Concret
 template BSTArray<BGSInstanceNamingRules const *, BSTArrayHeapAllocator>::~BSTArray<BGSInstanceNamingRules const *, BSTArrayHeapAllocator>();
 template BSTArray<BGSInstanceNamingRules::RuleData, BSTArrayHeapAllocator>::~BSTArray<BGSInstanceNamingRules::RuleData, BSTArrayHeapAllocator>();
 template BSTArrayConstIterator<BGSInstanceNamingRules const *>::~BSTArrayConstIterator<BGSInstanceNamingRules const *>();
+template BSTArrayConstIterator<BGSInstanceNamingRules::RuleData>::~BSTArrayConstIterator<BGSInstanceNamingRules::RuleData>();
+template BSTArrayIterator<BGSInstanceNamingRules const *>::~BSTArrayIterator<BGSInstanceNamingRules const *>();

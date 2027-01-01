@@ -557,35 +557,3 @@ uint8_t MasterFilePathingStreamGetSize_DoWrite(uint64_t arg1, uint64_t arg2)
     return 1;
 }
 }   // namespace f4m_14077c7a0
-
-// @f4 0x14077c7b0
-// MasterFilePathingStreamGetSize::GetClassType   pathingstreammasterfile.h:151
-namespace f4m_14077c7c0 {
-extern int DAT_145a07450;
-void BSCRC32_GenerateCRC(void*, const char*, int, int);
-
-int MasterFilePathingStreamGetSize_GetClassType()
-{
-    if (DAT_145a07450 == 0)
-    {
-        BSCRC32_GenerateCRC(&DAT_145a07450, "MasterFilePathingStreamGetSize", 0, 0);
-    }
-    return DAT_145a07450;
-}
-}   // namespace f4m_14077c7c0
-
-// @f4 0x14077c7f0
-// MasterFilePathingStreamWriteToBuffer::GetClassType   pathingstreammasterfile.h:101
-namespace f4m_14077c800 {
-extern int DAT_145a0744c;
-void BSCRC32_GenerateCRC(void*, const char*, int, int);
-
-int MasterFilePathingStreamWriteToBuffer_GetClassType()
-{
-    if (DAT_145a0744c == 0)
-    {
-        BSCRC32_GenerateCRC(&DAT_145a0744c, "MasterFilePathingStreamWriteToBuffer", 0, 0);
-    }
-    return DAT_145a0744c;
-}
-}   // namespace f4m_14077c800

@@ -4,4 +4,3 @@ class __declspec(dllexport) BGSGamebryoSequenceGenerator;
 
 #include "havok/source/behavior/custom/generator/gamebryosequence/bgsgamebryosequencegenerator.h"
 
-

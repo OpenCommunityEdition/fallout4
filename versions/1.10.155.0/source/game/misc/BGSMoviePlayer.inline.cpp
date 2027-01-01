@@ -5,4 +5,3 @@ class __declspec(dllexport) BGSMoviePlayer;
 
 #include "game/misc/bgsmovieplayer.h"
 
-

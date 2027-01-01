@@ -675,30 +675,6 @@ void BShkNonTransformController_FindTarget(Object* apThis, Arg1* apArg1)
 }
 }   // namespace f4m_140667710
 
-// @f4 0x140667710
-// BSFaceGenAnimationData::GetMorphValue   bsfacegenanimationdata.h:162
-namespace f4m_140667720 {
-extern "C" {
-    extern float DAT_142c4b1f0;
-}
-
-struct TargetStruct
-{
-    uint8_t unk00[0x18];
-    float data[54];
-};
-
-extern "C" float BSFaceGenAnimationData_GetMorphValue(TargetStruct* self, uint32_t index)
-{
-    if (index < 0x36)
-    {
-        return self->data[index];
-    }
-
-    return DAT_142c4b1f0;
-}
-}   // namespace f4m_140667720
-
 // @f4 0x1406677c0
 // BShkNonTransformController::Init   bshknontransformcontroller.h:102
 namespace f4m_1406677d0 {

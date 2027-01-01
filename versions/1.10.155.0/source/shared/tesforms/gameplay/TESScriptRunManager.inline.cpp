@@ -4,4 +4,3 @@ class __declspec(dllexport) ScriptRunner;
 
 #include "shared/tesforms/gameplay/tesscriptrunmanager.h"
 
-

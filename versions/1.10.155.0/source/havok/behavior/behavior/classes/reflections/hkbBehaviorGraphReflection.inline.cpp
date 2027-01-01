@@ -4,4 +4,3 @@ class __declspec(dllexport) hkbBehaviorGraph;
 
 #include "havok/source/behavior/behavior/behaviorgraph/hkbbehaviorgraph.h"
 
-

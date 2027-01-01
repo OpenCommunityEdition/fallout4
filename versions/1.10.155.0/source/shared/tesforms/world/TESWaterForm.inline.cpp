@@ -5,7 +5,6 @@ class __declspec(dllexport) TESWaterForm;
 #include "bscore/bstsingleton.h"
 #include "bsshader/bsmaterialmanager.h"
 #include "bssystem/bsbasicstreamer.h"
-#include "shared/fileio/tesfile.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesformdef.h"
 #include "shared/tesforms/gameplay/bgsmaterialtype.h"
@@ -13,7 +12,6 @@ class __declspec(dllexport) TESWaterForm;
 #include "shared/tesforms/world/tesimagespace.h"
 #include "shared/tesforms/world/teswaterform.h"
 
-template bool TESFile::GetChunkDataStructStream<WaterShaderData>(WaterShaderData &);
 template bool TESForm::InitItemT<BGSMaterialType>(BGSMaterialType *&, unsigned int &);
 template bool TESForm::InitItemT<BGSMaterialType>(BGSMaterialType *&, unsigned int &, TESForm *);
 template bool TESForm::InitItemT<TESImageSpace>(TESImageSpace *&, unsigned int &);

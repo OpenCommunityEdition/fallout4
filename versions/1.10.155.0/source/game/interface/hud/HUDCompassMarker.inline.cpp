@@ -44,3 +44,7 @@ template std::default_delete<BSGFxDisplayObject> & std::_Unique_ptr_base<BSGFxDi
 template BSGFxDisplayObject * std::pointer_traits<BSGFxDisplayObject *>::pointer_to(BSGFxDisplayObject &);
 template BSGFxDisplayObject * std::unique_ptr<BSGFxDisplayObject, std::default_delete<BSGFxDisplayObject>>::release();
 template void std::unique_ptr<BSGFxDisplayObject, std::default_delete<BSGFxDisplayObject>>::reset(BSGFxDisplayObject *);
+
+#ifdef BETAVERSION
+template BSGFxDisplayObject * std::unique_ptr<BSGFxDisplayObject, std::default_delete<BSGFxDisplayObject>>::get() const;
+#endif

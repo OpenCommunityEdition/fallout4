@@ -4,4 +4,3 @@ class __declspec(dllexport) hknpDefaultBroadPhaseConfig;
 
 #include "havok/source/physics/physics/collide/broadphase/hknpbroadphaseconfig.h"
 
-

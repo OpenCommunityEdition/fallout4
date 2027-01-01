@@ -4,4 +4,3 @@ class __declspec(dllexport) NiPSysGravityFieldModifier;
 
 #include "gamebryo/corelibs/niparticle/nipsysgravityfieldmodifier.h"
 
-

@@ -4,4 +4,3 @@ class __declspec(dllexport) hkbStringCondition;
 
 #include "havok/behavior/behavior/condition/string/hkbstringcondition.h"
 
-

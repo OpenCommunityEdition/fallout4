@@ -2,6 +2,9 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) BSNodeReferences;
 class __declspec(dllexport) BSReference;
+#ifdef BETAVERSION
+class __declspec(dllexport) NiStream;
+#endif
 
 #include "bscore/bstscattertable.h"
 #include "bsmain/bsreference.h"
@@ -11,6 +14,9 @@ class __declspec(dllexport) BSReference;
 #include "gamebryo/corelibs/nimain/nitarray.h"
 #include "gamebryo/corelibs/nimain/nitcollection.h"
 #include "gamebryo/corelibs/nisystem/nibinarystream.h"
+#ifdef BETAVERSION
+#include "gamebryo/corelibs/nimain/nistream.h"
+#endif
 
 template BSTSmartPointer<NiBinaryStream, BSTSmartPointerAutoPtr>::BSTSmartPointer<NiBinaryStream, BSTSmartPointerAutoPtr>();
 template NiPointer<BSReference>::NiPointer<BSReference>();

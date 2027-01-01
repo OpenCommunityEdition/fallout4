@@ -1,7 +1,6 @@
 // The inline functions and templates of headers that the original's compiler wrote out for AnimationEventHandlers.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 namespace RagdollSystemUtils { struct __declspec(dllexport) GetRagdollPhysicsWorldFunctor; }
-class __declspec(dllexport) PipboyManager;
 class __declspec(dllexport) ActorValue;
 class __declspec(dllexport) BGSIronSights;
 class __declspec(dllexport) BSTerrainEffect;
@@ -11,7 +10,6 @@ class __declspec(dllexport) PlayerCamera;
 #include "game/ai/combat/combatdelegate.h"
 #include "game/ai/combat/combatevent.h"
 #include "game/ai/combat/combatevents.h"
-#include "game/interface/pipboymanager.h"
 #include "shared/ai/actorvalue.h"
 #include "shared/animation/ragdollsystemutils.h"
 #include "shared/events/bgsmiscevents.h"

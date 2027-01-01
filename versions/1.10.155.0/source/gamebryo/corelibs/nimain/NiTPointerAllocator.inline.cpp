@@ -4,4 +4,3 @@ class __declspec(dllexport) MemoryManager;
 
 #include "bscore/memorymanager.h"
 
-

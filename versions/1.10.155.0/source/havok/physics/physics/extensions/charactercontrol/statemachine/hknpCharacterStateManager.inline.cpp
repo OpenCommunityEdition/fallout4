@@ -4,4 +4,3 @@ class __declspec(dllexport) hknpCharacterStateManager;
 
 #include "havok/source/physics/physics/extensions/charactercontrol/statemachine/hknpcharacterstatemanager.h"
 
-

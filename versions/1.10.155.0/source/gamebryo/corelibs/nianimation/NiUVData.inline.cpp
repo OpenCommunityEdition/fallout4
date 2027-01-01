@@ -4,4 +4,3 @@ class __declspec(dllexport) NiUVData;
 
 #include "gamebryo/corelibs/nianimation/niuvdata.h"
 
-

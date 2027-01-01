@@ -6,4 +6,3 @@ class __declspec(dllexport) TESTexture;
 #include "shared/formcomponents/tesmodel.h"
 #include "shared/formcomponents/testexture.h"
 
-

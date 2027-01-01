@@ -2,10 +2,17 @@
 // Once the code there uses them itself, their lines can go.
 namespace BSResource { class __declspec(dllexport) Stream; }
 namespace BSResource { struct __declspec(dllexport) EntryDBBaseUtil; }
+#ifdef BETAVERSION
+namespace BSResource { class __declspec(dllexport) StreamBase; }
+#endif
 
 #include "bsresource/bsresourceentrydb.h"
 #include "bsresource/bsresourceentryqueue.h"
 #include "bsresource/bsresourcestream.h"
+#ifdef BETAVERSION
+#include "bsresource/bsresourcestreambase.h"
+#include "bssystem/bstsmartpointer.h"
+#endif
 
 template BSResource::EntryBucketQueue<BSResource::IEntryDB::PostFlushNotify, 8>::EntryBucketQueue<BSResource::IEntryDB::PostFlushNotify, 8>();
 template BSResource::EntryQueue<BSResource::IEntryDB::PostFlushNotify>::EntryQueue<BSResource::IEntryDB::PostFlushNotify>();
@@ -19,3 +26,8 @@ template bool BSResource::EntryQueue<BSResource::IEntryDB::PostFlushNotify>::Pop
 template bool BSResource::EntryQueue<BSResource::IEntryDB::PostFlushNotify>::PopAll(BSResource::IEntryDB::PostFlushNotify *&, BSResource::IEntryDB::PostFlushNotify **&);
 template void BSResource::EntryQueue<BSResource::IEntryDB::PostFlushNotify>::Push(BSResource::IEntryDB::PostFlushNotify *);
 template void BSResource::EntryBucketQueue<BSResource::IEntryDB::PostFlushNotify, 8>::PushAbsolute(BSResource::IEntryDB::PostFlushNotify *, unsigned int);
+
+#ifdef BETAVERSION
+template bool BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount>::operator==<BSResource::Stream, BSTSmartPointerIntrusiveRefCount>(BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount> const &) const;
+template bool BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount>::operator!=<BSResource::Stream, BSTSmartPointerIntrusiveRefCount>(BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount> const &) const;
+#endif

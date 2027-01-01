@@ -1,5 +1,9 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BSPortalGraph.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+#ifdef BETAVERSION
+class __declspec(dllexport) BSCompoundFrustum;
+#endif
+
 #include "bscore/bscoretypes.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
@@ -104,3 +108,12 @@ template void BSTScatterTableDefaultKVStorage<void const *, BSCompoundFrustum *>
 template void BSTScatterTableEntry<void const *, BSCompoundFrustum *, BSTScatterTableDefaultKVStorage>::SetValue(BSCompoundFrustum *const &);
 template BSTArrayConstIterator<NiPointer<BSMultiBoundRoom>> BSTArray<NiPointer<BSMultiBoundRoom>, BSTArrayHeapAllocator>::begin() const;
 template BSTArrayConstIterator<NiPointer<BSMultiBoundRoom>> BSTArray<NiPointer<BSMultiBoundRoom>, BSTArrayHeapAllocator>::end() const;
+
+#ifdef BETAVERSION
+template BSTArrayIterator<NiPointer<BSMultiBoundRoom>>::BSTArrayIterator(NiPointer<BSMultiBoundRoom> *);
+template BSTArrayIterator<NiPointer<BSMultiBoundRoom>>::~BSTArrayIterator<NiPointer<BSMultiBoundRoom>>();
+template NiPointer<BSMultiBoundRoom> & BSTArrayIterator<NiPointer<BSMultiBoundRoom>>::operator*() const;
+template BSTArrayIterator<NiPointer<BSMultiBoundRoom>> & BSTArrayIterator<NiPointer<BSMultiBoundRoom>>::operator++();
+template BSTArrayIterator<NiPointer<BSMultiBoundRoom>> BSTArray<NiPointer<BSMultiBoundRoom>, BSTArrayHeapAllocator>::begin();
+template BSTArrayIterator<NiPointer<BSMultiBoundRoom>> BSTArray<NiPointer<BSMultiBoundRoom>, BSTArrayHeapAllocator>::end();
+#endif

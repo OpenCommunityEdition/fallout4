@@ -12,6 +12,7 @@
 #include "bscore/bsttuple.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstsmartpointer.h"
+#include "game/ai/aiprocess.h"
 #include "game/ai/aiprocess_middlehigh.local.h"
 #include "game/savegame/buffers/bgsloadgamebuffer.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
@@ -20,8 +21,6 @@
 #include "shared/events/bgsmiscevents.h"
 #include "shared/events/bgsstoryeventmanager.h"
 #include "shared/formcomponents/ikeywordformbase.h"
-#include "shared/misc/bgsinventoryitem.h"
-#include "shared/misc/bgsinventorylist.h"
 #include "shared/tesforms/character/bgsperk.h"
 #include "shared/tesforms/objects/tesammo.h"
 
@@ -32,16 +31,14 @@ template unsigned int BSTObjectArena<BGSBehaviorRootData, BSTObjectArenaScrapAll
 template unsigned int BGSStoryEventManager::AddEvent<BGSArrestEvent>(BGSArrestEvent const &);
 template void AllocateSufficient<IKeywordFormBase const *, BSScrapArrayAllocator>(BSTArray<IKeywordFormBase const *, BSScrapArrayAllocator> &, unsigned int);
 template unsigned int Find<BSTTuple<unsigned int, AnimationStanceFireLocationData<NiPoint3>>, TupleUtils::FirstObjectComparisonFunctor<unsigned int, AnimationStanceFireLocationData<NiPoint3>>, BSTArrayHeapAllocator, unsigned int>(BSTArray<BSTTuple<unsigned int, AnimationStanceFireLocationData<NiPoint3>>, BSTArrayHeapAllocator> const &, unsigned int const &, unsigned int, TupleUtils::FirstObjectComparisonFunctor<unsigned int, AnimationStanceFireLocationData<NiPoint3>> const &);
-template BSContainer::ForEachResult BSTArray<BGSInventoryItem, BSTArrayHeapAllocator>::ForEach<BGSInventoryList::CanUnequipObjectFunctor>(BGSInventoryList::CanUnequipObjectFunctor &) const;
-template void BGSInventoryList::ForEach<BGSInventoryList::CanUnequipObjectFunctor>(BGSInventoryList::CanUnequipObjectFunctor &) const;
 template BSContainer::ForEachResult BSTArray<BGSPerkEntry *, BSTArrayHeapAllocator>::ForEach<PerkEntryVisitor>(PerkEntryVisitor &);
-template void BGSInventoryList::ForEach<SetAmmoItemInfoFunctor>(SetAmmoItemInfoFunctor &) const;
 template bool IsInObjectArena<SubgraphIdentifier, ArrayEqualFunctor<SubgraphIdentifier, SubgraphIdentifier>, BSTObjectArenaScrapAlloc, SubgraphIdentifier, 32>(BSTObjectArena<SubgraphIdentifier, BSTObjectArenaScrapAlloc, 32> const &, SubgraphIdentifier const &, ArrayEqualFunctor<SubgraphIdentifier, SubgraphIdentifier> const &);
 template bool IsInObjectArena<SubgraphIdentifier, BSTObjectArenaScrapAlloc, SubgraphIdentifier, 32>(BSTObjectArena<SubgraphIdentifier, BSTObjectArenaScrapAlloc, 32> const &, SubgraphIdentifier const &);
 template bool BGSLoadGameBuffer::LoadFormID<TESAmmo>(TESAmmo *&);
 template BSBitField<BSBitFieldHeapAllocator>::BSBitField(unsigned int, bool);
 template BSTArray<BSTTuple<unsigned int, AnimationStanceFireLocationData<NiPoint3>>, BSTArrayHeapAllocator>::BSTArray<BSTTuple<unsigned int, AnimationStanceFireLocationData<NiPoint3>>, BSTArrayHeapAllocator>();
 template BSTArray<CommandedActorData, BSTArrayHeapAllocator>::BSTArray<CommandedActorData, BSTArrayHeapAllocator>();
+template BSTArray<EquippedItem, BSTArrayHeapAllocator>::BSTArray<EquippedItem, BSTArrayHeapAllocator>();
 template BSTArrayConstIterator<CommandedActorData>::BSTArrayConstIterator(CommandedActorData const *);
 template BSTArrayIterator<CommandedActorData>::BSTArrayIterator(CommandedActorData *);
 template BSTObjectArena<SubGraphData, BSTObjectArenaScrapAlloc, 32>::BSTObjectArena<SubGraphData, BSTObjectArenaScrapAlloc, 32>();
@@ -53,6 +50,7 @@ template BSTObjectArena<BGSBehaviorRootData, BSTObjectArenaScrapAlloc, 32>::Page
 template BSTObjectArena<SubgraphIdentifier, BSTObjectArenaScrapAlloc, 32>::Page::Page(BSTObjectArena<SubgraphIdentifier, BSTObjectArenaScrapAlloc, 32>::Page **&);
 template BSTArray<BSTTuple<unsigned int, AnimationStanceFireLocationData<NiPoint3>>, BSTArrayHeapAllocator>::~BSTArray<BSTTuple<unsigned int, AnimationStanceFireLocationData<NiPoint3>>, BSTArrayHeapAllocator>();
 template BSTArray<CommandedActorData, BSTArrayHeapAllocator>::~BSTArray<CommandedActorData, BSTArrayHeapAllocator>();
+template BSTArray<EquippedItem, BSTArrayHeapAllocator>::~BSTArray<EquippedItem, BSTArrayHeapAllocator>();
 template BSTArrayConstIterator<CommandedActorData>::~BSTArrayConstIterator<CommandedActorData>();
 template BSTArrayIterator<CommandedActorData>::~BSTArrayIterator<CommandedActorData>();
 template BSTObjectArena<SubGraphData, BSTObjectArenaScrapAlloc, 32>::~BSTObjectArena<SubGraphData, BSTObjectArenaScrapAlloc, 32>();
@@ -105,3 +103,7 @@ template BSTObjectArena<SubgraphIdentifier, BSTObjectArenaScrapAlloc, 32>::Itera
 template BSTArrayIterator<CommandedActorData> BSTArray<CommandedActorData, BSTArrayHeapAllocator>::end();
 template BSTArrayIterator<SubgraphIdentifier> BSTArray<SubgraphIdentifier, BSTSmallArrayHeapAllocator<16>>::end();
 template BSTObjectArena<SubgraphIdentifier, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<SubgraphIdentifier, BSTObjectArenaScrapAlloc, 32>::end() const;
+
+#ifdef BETAVERSION
+template void BSTObjectArena<SubgraphIdentifier, BSTObjectArenaScrapAlloc, 32>::ClearFront(bool);
+#endif

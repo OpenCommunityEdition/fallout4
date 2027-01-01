@@ -1,0 +1,18 @@
+// The inline functions and templates of headers that the original's compiler wrote out for hkpConstraintSolverSetup.cpp, because its code used them.
+// Once the code there uses them itself, their lines can go.
+#ifdef BETAVERSION
+class __declspec(dllexport) hkMemoryRouter;
+#endif
+
+#ifdef BETAVERSION
+#include "havok/common/base/memory/allocator/hkmemoryallocator.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
+#include "havok/physics/constraintsolver/solve/hkpsolve.h"
+#endif
+
+#ifdef BETAVERSION
+template void hkMemoryAllocator::_bufFree<char>(void *, int);
+template hkpImpulseLimitBreachedHeader * hkAddByteOffset<hkpImpulseLimitBreachedHeader>(hkpImpulseLimitBreachedHeader *, __int64);
+template char * hkMemSolverBufAlloc<char>(int &);
+template void hkMemSolverBufFree<char>(char *, int);
+#endif

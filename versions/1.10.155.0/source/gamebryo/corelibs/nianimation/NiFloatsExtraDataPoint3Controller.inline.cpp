@@ -4,4 +4,3 @@ class __declspec(dllexport) NiFloatsExtraDataPoint3Controller;
 
 #include "gamebryo/corelibs/nianimation/nifloatsextradatapoint3controller.h"
 
-

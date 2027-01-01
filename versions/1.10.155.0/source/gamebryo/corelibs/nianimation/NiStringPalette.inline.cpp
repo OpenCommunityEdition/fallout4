@@ -4,4 +4,3 @@ class __declspec(dllexport) NiStringPalette;
 
 #include "gamebryo/corelibs/nianimation/nistringpalette.h"
 
-

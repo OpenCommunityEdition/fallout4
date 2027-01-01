@@ -4,4 +4,3 @@ class __declspec(dllexport) NiSpotLight;
 
 #include "gamebryo/corelibs/nimain/nispotlight.h"
 
-

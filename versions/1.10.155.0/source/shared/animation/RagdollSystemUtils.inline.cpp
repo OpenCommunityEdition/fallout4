@@ -4,4 +4,3 @@ class __declspec(dllexport) BSIRagdollDriver;
 
 #include "bsanimation/bsiragdolldriver.h"
 
-

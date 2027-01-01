@@ -138,3 +138,13 @@ template void Scaleform::Render::Size<unsigned long>::SetSize(Scaleform::Render:
 template void Scaleform::AtomicOps<int>::Store_Release(int volatile *, int);
 template void Scaleform::AtomicValueBase<int>::Store_Release(int);
 template void Scaleform::AtomicValueBase<Scaleform::Render::Texture *>::Store_Release(Scaleform::Render::Texture *);
+
+#ifdef BETAVERSION
+template unsigned char const Scaleform::Alg::Min<unsigned char>(unsigned char, unsigned char);
+template Scaleform::Render::Matrix2x4<float>::Matrix2x4(float, float, float, float, float, float, float, float);
+template Scaleform::Render::Size<unsigned long>::Size(unsigned long, unsigned long);
+template Scaleform::Render::Rect<unsigned long> const & Scaleform::Render::Rect<unsigned long>::operator=(Scaleform::Render::Rect<unsigned long> const &);
+template void Scaleform::Render::Matrix2x4<float>::SetMatrix(float, float, float, float, float, float, float, float);
+template void Scaleform::Render::Rect<unsigned long>::SetRect(Scaleform::Render::Rect<unsigned long> const &);
+template void Scaleform::Render::Size<unsigned long>::SetSize(unsigned long, unsigned long);
+#endif

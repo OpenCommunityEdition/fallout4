@@ -4,4 +4,3 @@ class __declspec(dllexport) NiLinPosKey;
 
 #include "gamebryo/corelibs/nianimation/nilinposkey.h"
 
-

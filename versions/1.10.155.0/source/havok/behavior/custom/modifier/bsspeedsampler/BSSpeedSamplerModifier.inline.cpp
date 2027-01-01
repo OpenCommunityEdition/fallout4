@@ -4,4 +4,3 @@ class __declspec(dllexport) BSSpeedSamplerModifier;
 
 #include "havok/behavior/custom/modifier/bsspeedsampler/bsspeedsamplermodifier.h"
 
-

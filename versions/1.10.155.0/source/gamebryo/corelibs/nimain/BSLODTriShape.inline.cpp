@@ -4,4 +4,3 @@ class __declspec(dllexport) BSLODTriShape;
 
 #include "gamebryo/corelibs/nimain/bslodtrishape.h"
 
-

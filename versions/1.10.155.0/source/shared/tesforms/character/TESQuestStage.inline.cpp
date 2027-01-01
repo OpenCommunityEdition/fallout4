@@ -5,12 +5,13 @@ class __declspec(dllexport) TESQuestStageItem;
 
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
-#include "shared/fileio/tesfile.h"
 #include "shared/tesforms/character/tesqueststage.h"
+#ifdef BETAVERSION
+#include "bscore/bscoretypes.h"
+#endif
 
 template void BSTArray<TESQuestStageItem *, BSTArrayHeapAllocator>::ConstructItems<TESQuestStageItem *const &>(unsigned int, unsigned int, TESQuestStageItem *const &);
 template unsigned int Find<TESQuestStageItem *, ArrayEqualFunctor<TESQuestStageItem *, TESQuestStageItem *>, BSTArrayHeapAllocator, TESQuestStageItem *>(BSTArray<TESQuestStageItem *, BSTArrayHeapAllocator> const &, TESQuestStageItem *const &, unsigned int, ArrayEqualFunctor<TESQuestStageItem *, TESQuestStageItem *> const &);
-template bool TESFile::GetChunkDataStruct<QUEST_STAGE_DATA>(QUEST_STAGE_DATA &);
 template bool RemoveFirstEqual<TESQuestStageItem *, ArrayEqualFunctor<TESQuestStageItem *, TESQuestStageItem *>, BSTArrayHeapAllocator, TESQuestStageItem *>(BSTArray<TESQuestStageItem *, BSTArrayHeapAllocator> &, TESQuestStageItem *const &, ArrayEqualFunctor<TESQuestStageItem *, TESQuestStageItem *> const &);
 template bool RemoveFirstEqual<TESQuestStageItem *, BSTArrayHeapAllocator, TESQuestStageItem *>(BSTArray<TESQuestStageItem *, BSTArrayHeapAllocator> &, TESQuestStageItem *const &);
 template BSContainer::ArrayElementDeleter<TESQuestStageItem>::ArrayElementDeleter<TESQuestStageItem>();
@@ -30,3 +31,8 @@ template void BSTArray<TESQuestStageItem *, BSTArrayHeapAllocator>::MoveItems(un
 template void BSTArray<TESQuestStageItem *, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 template BSTArrayIterator<TESQuestStageItem *> BSTArray<TESQuestStageItem *, BSTArrayHeapAllocator>::begin();
 template BSTArrayIterator<TESQuestStageItem *> BSTArray<TESQuestStageItem *, BSTArrayHeapAllocator>::end();
+
+#ifdef BETAVERSION
+template void ClearArray<TESQuestStageItem, BSTArrayHeapAllocator>(BSTArray<TESQuestStageItem *, BSTArrayHeapAllocator> &, bool);
+template BSContainer::ForEachResult BSContainer::ArrayElementDeleter<TESQuestStageItem>::operator()(TESQuestStageItem *);
+#endif

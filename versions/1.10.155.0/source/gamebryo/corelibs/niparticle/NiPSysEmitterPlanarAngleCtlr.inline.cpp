@@ -6,4 +6,3 @@ class __declspec(dllexport) NiPSysEmitterPlanarAngleCtlr;
 #include "gamebryo/corelibs/niparticle/nipsysemitter.h"
 #include "gamebryo/corelibs/niparticle/nipsysemitterplanaranglectlr.h"
 
-

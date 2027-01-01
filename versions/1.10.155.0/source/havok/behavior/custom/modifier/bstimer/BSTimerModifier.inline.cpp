@@ -4,4 +4,3 @@ class __declspec(dllexport) BSTimerModifier;
 
 #include "havok/source/behavior/custom/modifier/bstimer/bstimermodifier.h"
 
-

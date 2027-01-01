@@ -2,6 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) BSFaceGenModelExtraData;
 namespace BSFaceGenDB { namespace TRI { class __declspec(dllexport) TriData; } }
+class __declspec(dllexport) BSFaceGenModelMeshData;
 
 #include "bsresource/bsresourceentry.h"
 #include "bsresource/bsresourceentrydb.h"

@@ -656,33 +656,6 @@ void* BSMemStorageScrapAllocator_Allocate(size_t bytes)
 }
 }   // namespace f4m_1402cacc0
 
-// @f4 0x1402cad30
-// BSTCreateFactoryManager<unsigned int,BSIAudioEffectParameters,3>::Create   bstcreatefactory.h:79
-namespace f4m_1402cad40 {
-class BSFixedString;
-class FactoryManager_1402cad40;
-
-class FactoryCreator_1402cad40
-{
-public:
-    virtual ~FactoryCreator_1402cad40();
-    virtual void* Create();
-};
-
-FactoryManager_1402cad40* BSTSingletonImplicit_QInstance();
-FactoryCreator_1402cad40* BSTFactoryManager_GetFactory(FactoryManager_1402cad40* manager, const BSFixedString& name);
-
-// src: reasoned name (singleton creator table lookup by name, then the creator's Create slot)
-void* CreateByName_1402cad40(const BSFixedString& name)
-{
-    void* result = 0;
-    FactoryCreator_1402cad40* creator = BSTFactoryManager_GetFactory(BSTSingletonImplicit_QInstance(), name);
-    if (creator)
-        result = creator->Create();
-    return result;
-}
-}   // namespace f4m_1402cad40
-
 // @f4 0x1402cae60
 // BSMemStorageScrapAllocator::Destroy   bsmemstorage.h:102
 namespace f4m_1402cae70 {

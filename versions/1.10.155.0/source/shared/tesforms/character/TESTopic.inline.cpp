@@ -141,3 +141,7 @@ template void BSTScatterTableDefaultKVStorage<TESTopic *, unsigned int>::SetValu
 template void BSTScatterTableEntry<TESTopic *, unsigned int, BSTScatterTableDefaultKVStorage>::SetValue(unsigned int const &);
 template BSTObjectArena<TESTopicInfo *, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<TESTopicInfo *, BSTObjectArenaScrapAlloc, 32>::begin() const;
 template BSTObjectArena<TESTopicInfo *, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<TESTopicInfo *, BSTObjectArenaScrapAlloc, 32>::end() const;
+
+#ifdef BETAVERSION
+template void BSTObjectArena<TESTopicInfo *, BSTObjectArenaScrapAlloc, 32>::ClearFront(bool);
+#endif

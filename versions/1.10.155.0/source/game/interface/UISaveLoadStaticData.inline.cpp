@@ -1,0 +1,12 @@
+// The inline functions and templates of headers that the original's compiler wrote out for UISaveLoadStaticData.cpp, because its code used them.
+// Once the code there uses them itself, their lines can go.
+#ifdef BETAVERSION
+#include "bscore/bstsingleton.h"
+#include "game/interface/helpmessagemanager.h"
+#include "game/interface/menus/holotapemenu.h"
+#endif
+
+#ifdef BETAVERSION
+template bool BSTSingletonSDMBase<BSTSDMTraits<HelpMessageManager, BSTSingletonSDMOpStaticBuffer<HelpMessageManager>>>::QInitialized();
+template bool BSTSingletonSDMBase<BSTSDMTraits<HolotapeDataManager, BSTSingletonSDMOpStaticBuffer<HolotapeDataManager>>>::QInitialized();
+#endif

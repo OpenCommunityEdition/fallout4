@@ -4,4 +4,3 @@ class __declspec(dllexport) BSCyclicBlendTransitionGenerator;
 
 #include "havok/source/behavior/custom/generator/bscyclicblendtransition/bscyclicblendtransitiongenerator.h"
 
-

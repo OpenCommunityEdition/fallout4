@@ -4,4 +4,3 @@ class __declspec(dllexport) hkbDelayedModifierInternalState;
 
 #include "havok/behavior/behavior/modifier/delayed/hkbdelayedmodifierinternalstate.h"
 
-

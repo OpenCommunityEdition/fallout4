@@ -4,4 +4,3 @@ class __declspec(dllexport) HeapBlockFreeHead;
 
 #include "bscore/heapblocks.h"
 
-

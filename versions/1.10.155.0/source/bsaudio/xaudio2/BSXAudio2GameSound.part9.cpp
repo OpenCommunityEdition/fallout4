@@ -2259,38 +2259,6 @@ void BSTScatterTableBase_SetAtImpl(Object* object, uint32_t* id, void* arg, void
 }
 }   // namespace f4m_141aff250
 
-// @f4 0x141aff340
-// BSScrapArray<BSXAudio2DataSrc::StreamPacket *>::BSScrapArray<BSXAudio2DataSrc::StreamPacket *>   bsscraparray.inl:23
-namespace f4m_141aff350 {
-struct InitializedOwner141aff350 { void* first; void* second; uint32_t count; uintptr_t childStorage; };
-void BSTArrayBase_ctor(void* child);
-
-InitializedOwner141aff350* BSScrapArray_ctor(InitializedOwner141aff350* self)
-{
-    self->first = nullptr;
-    self->second = nullptr;
-    self->count = 0;
-    BSTArrayBase_ctor(&self->childStorage);
-    return self;
-}
-}   // namespace f4m_141aff350
-
-// @f4 0x141aff370
-// BSTArray<BSXAudio2DataSrc::StreamPacket *,BSScrapArrayAllocator>::BSTArray<BSXAudio2DataSrc::StreamPacket *,BSScrapArrayAllocator>   bstarray.inl:43
-namespace f4m_141aff380 {
-struct InitializedOwner141aff380 { void* first; void* second; uint32_t count; uintptr_t childStorage; };
-void BSTArrayBase_ctor(void* child);
-
-InitializedOwner141aff380* BSTArray_ctor(InitializedOwner141aff380* self)
-{
-    self->first = nullptr;
-    self->second = nullptr;
-    self->count = 0;
-    BSTArrayBase_ctor(&self->childStorage);
-    return self;
-}
-}   // namespace f4m_141aff380
-
 // @f4 0x141aff6d0
 // BSScrapArray<BSXAudio2DataSrc::StreamPacket *>::~BSScrapArray<BSXAudio2DataSrc::StreamPacket *>
 namespace f4m_141aff6e0 {
@@ -2322,74 +2290,6 @@ void AllocatorArray::BSScrapArray_dtor()
     BSTArrayBase_dtor(&count);
 }
 }   // namespace f4m_141aff6e0
-
-// @f4 0x141aff700
-// BSTArray<BSXAudio2DataSrc::StreamPacket *,BSScrapArrayAllocator>::~BSTArray<BSXAudio2DataSrc::StreamPacket *,BSScrapArrayAllocator>   bstarray.inl:155
-namespace f4m_141aff710 {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
-struct AllocatorArray {
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t unknown014;
-    ArrayCount count;
-
-    void BSTArray_dtor();
-};
-
-void BSScrapArrayAllocator_Deallocate(AllocatorArray* array);
-void BSTArrayBase_dtor(ArrayCount* count);
-
-// Frees the array's block, empties it and destroys the count.
-void AllocatorArray::BSTArray_dtor()
-{
-    if (data) {
-        BSScrapArrayAllocator_Deallocate(this);
-        count.size = 0;
-    }
-    BSTArrayBase_dtor(&count);
-}
-}   // namespace f4m_141aff710
-
-// @f4 0x141aff980
-// BSTSmartPointer<BSXAudio2StreamState,BSTSmartPointerIntrusiveRefCount>::~BSTSmartPointer<BSXAudio2StreamState,BSTSmartPointerIntrusiveRefCount>   bstsmartpointer.h:165
-namespace f4m_141aff990 {
-struct MemoryManager;
-struct AudioResource
-{
-    long references;
-};
-
-extern MemoryManager DAT_1438cc980;
-extern int32_t DAT_1438cce00;
-
-void BSXAudio2StreamState_dtor(AudioResource* resource);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* buffer, bool aligned);
-
-struct AudioResourceReference
-{
-    AudioResource* resource;
-
-    void BSTSmartPointer_dtor();
-};
-
-void AudioResourceReference::BSTSmartPointer_dtor()
-{
-    AudioResource* held = resource;
-    if (held && !_InterlockedDecrement(&held->references))
-    {
-        BSXAudio2StreamState_dtor(held);
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(&DAT_1438cc980, held, false);
-    }
-}
-}   // namespace f4m_141aff990
 
 // @f4 0x141aff9e0
 // BSTSmartPointer<BSAudioDataSrcBase,BSTSmartPointerIntrusiveRefCount>::operator=   bstsmartpointer.h:194
@@ -2427,88 +2327,6 @@ SmartPointer141aff9f0* SmartPointer141aff9f0::BSTSmartPointer_op_assign_2(const 
     return this;
 }
 }   // namespace f4m_141aff9f0
-
-// @f4 0x141affa20
-// BSTSmartPointer<BSXAudio2StreamState,BSTSmartPointerIntrusiveRefCount>::operator=   bstsmartpointer.h:194
-namespace f4m_141affa30 {
-struct SharedResource
-{
-    volatile long references;
-};
-
-struct MemoryManager;
-extern MemoryManager DAT_1438cc980;
-extern int32_t DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager*, int32_t*);
-void MemoryManager_Deallocate(MemoryManager*, void*, bool);
-void BSXAudio2StreamState_dtor(SharedResource* resource);
-
-struct ResourcePtr
-{
-    SharedResource* resource;
-
-    ResourcePtr& BSTSmartPointer_op_assign(const ResourcePtr& source);
-};
-
-ResourcePtr& ResourcePtr::BSTSmartPointer_op_assign(const ResourcePtr& source)
-{
-    SharedResource* replacement = source.resource;
-    SharedResource* previous = resource;
-    if (replacement != previous)
-    {
-        if (replacement)
-            _InterlockedIncrement(&replacement->references);
-        resource = replacement;
-        if (previous && !_InterlockedDecrement(&previous->references))
-        {
-            BSXAudio2StreamState_dtor(previous);
-            if (DAT_1438cce00 != 2)
-                MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-            MemoryManager_Deallocate(&DAT_1438cc980, previous, false);
-        }
-    }
-    return *this;
-}
-}   // namespace f4m_141affa30
-
-// @f4 0x141affaa0
-// BSTSmartPointer<BSXAudio2StreamState,BSTSmartPointerIntrusiveRefCount>::operator=   bstsmartpointer.h:175
-namespace f4m_141affab0 {
-extern char DAT_1438cc980;
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(void* manager, int* state);
-void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
-
-struct Shared_FUN_141af7390 {
-    ~Shared_FUN_141af7390() throw();
-    volatile long refCount;
-    static void operator delete(void* memory)
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(&DAT_1438cc980, memory, false);
-    }
-};
-
-struct Ptr_FUN_141affab0 {
-    Shared_FUN_141af7390* object;
-    Ptr_FUN_141affab0* BSTSmartPointer_op_assign_3(Shared_FUN_141af7390* other);
-};
-
-Ptr_FUN_141affab0* Ptr_FUN_141affab0::BSTSmartPointer_op_assign_3(Shared_FUN_141af7390* other)
-{
-    Shared_FUN_141af7390* old = object;
-    if (other != old) {
-        if (other)
-            _InterlockedIncrement(&other->refCount);
-        object = other;
-        if (old && _InterlockedDecrement(&old->refCount) == 0) {
-            delete old;
-        }
-    }
-    return this;
-}
-}   // namespace f4m_141affab0
 
 // @f4 0x141affc60
 // BSIAudioEffectVisitor<std::reference_wrapper<<lambda_f37815d38aa05819f55cde481fa665d1> const > >::operator()   bsiaudioeffect.h:61
@@ -2555,40 +2373,6 @@ BSXAudio2GameSound::~BSXAudio2GameSound()
 }
 }   // namespace f4m_141affc7c
 
-// @f4 0x141affc80
-// BSTEventSink<BSXAudio2StreamEvent>::`scalar deleting destructor'
-namespace f4m_141affc90 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager DAT_1438cc980;  // the heap manager singleton
-extern int DAT_1438cce00;            // its construction state, 2 once constructed
-
-struct BSXAudio2StreamEvent;
-
-template <class TEvent> class BSTEventSink;
-
-// src: RTTI (.?AV?$BSTEventSink@UBSXAudio2StreamEvent@@@@)
-template <>
-class BSTEventSink<BSXAudio2StreamEvent> {
-public:
-    virtual ~BSTEventSink() {}
-};
-
-// src: RTTI (slot 0 of BSTEventSink<BSXAudio2StreamEvent>'s vtable: its scalar deleting destructor, written out). Runs the destructor
-// chain, which only restores the base vtable, and returns the memory to the engine heap when bit 0 of flags is set.
-void* ScalarDeletingDestructor(BSTEventSink<BSXAudio2StreamEvent>* object, unsigned int flags)
-{
-    object->BSTEventSink<BSXAudio2StreamEvent>::~BSTEventSink();
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        DAT_1438cc980.Deallocate(object, false);
-    }
-    return object;
-}
-}   // namespace f4m_141affc90
-
 // @f4 0x141affcd0
 // BSXAudio2GameSound::`scalar deleting destructor'
 namespace f4m_141affce0 {
@@ -2612,30 +2396,6 @@ void* BSXAudio2GameSound_scalar_deleting_destructor(void* apArg1, int apArg2)
     return apArg1;
 }
 }   // namespace f4m_141affce0
-
-// @f4 0x141affd30
-// BSXAudio2StreamState::`scalar deleting destructor'
-namespace f4m_141affd40 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void BSXAudio2StreamState_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
-void* BSXAudio2StreamState_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    BSXAudio2StreamState_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_141affd40
 
 // @f4 0x141affdf0
 // BSCXAPOWrapper::ApplyParams   bsxaudio2audioeffect.h:40
@@ -2718,21 +2478,6 @@ void SlotPool::BSTObjectArena_ClearFront(bool releaseBlock)
     --count;
 }
 }   // namespace f4m_141b00010
-
-// @f4 0x141b00260
-// BSTSmartPointer<BSAudioDataSrcBase,BSTSmartPointerIntrusiveRefCount>::GetPtr   bstsmartpointer.h:76
-namespace f4m_141b00270 {
-struct Object_141b00270
-{
-    uint64_t value; // 0x00
-};
-
-// Returns the 64-bit field at offset 0x0.
-uint64_t BSTSmartPointer_GetPtr(const Object_141b00270* object)
-{
-    return object->value;
-}
-}   // namespace f4m_141b00270
 
 // @f4 0x141b00270
 // BSISoundOutputModel::GetReverbSendLevel   bsisoundoutputmodel.h:70
@@ -3116,119 +2861,3 @@ void BSXAudio2DataSrc_StreamPacket_QueueRelease(S_141b004e0_Counter* counter)
     _InterlockedIncrement(&counter->unk10);
 }
 }   // namespace f4m_141b004e0
-
-// @f4 0x141b004e0
-// BSAudioDataSrc<BSXAudio2DataSrc>::QueuedSyncOpen   bsaudiodatasrc.h:162
-namespace f4m_141b004f0 {
-void BSXAudio2DataSrc_DoQueuedSyncOpen();
-
-void BSAudioDataSrc_QueuedSyncOpen(void)
-{
-    BSXAudio2DataSrc_DoQueuedSyncOpen();
-    return;
-}
-}   // namespace f4m_141b004f0
-
-// @f4 0x141b005c0
-// BSTSmartPointerIntrusiveRefCount<BSXAudio2StreamState>::Release   bstsmartpointer.h:428
-namespace f4m_141b005d0 {
-struct MemoryManager;
-
-struct SharedResource
-{
-    volatile long references;
-};
-
-extern MemoryManager DAT_1438cc980;
-extern int32_t DAT_1438cce00;
-
-void BSXAudio2StreamState_dtor(SharedResource* resource);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* allocation, uint32_t alignment);
-
-inline void FreeResource(SharedResource* resource)
-{
-    if (DAT_1438cce00 != 2)
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-    MemoryManager_Deallocate(&DAT_1438cc980, resource, 0);
-}
-
-void BSTSmartPointerIntrusiveRefCount_Release(SharedResource* resource)
-{
-    if (resource && !_InterlockedDecrement(&resource->references))
-    {
-        BSXAudio2StreamState_dtor(resource);
-        FreeResource(resource);
-    }
-}
-}   // namespace f4m_141b005d0
-
-// @f4 0x141b00780
-// BSTScatterTableKernel<BSTScatterTableTraits<unsigned int,float,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<unsigned int>,BSTScatterTableScrapAllocator<BSTScatterTableEntry<unsigne   bstscattertable.h:370
-namespace f4m_141b00790 {
-struct SetEntry
-{
-    uint32_t key;
-    SetEntry* next;
-};
-
-struct SetTable
-{
-    uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    SetEntry* chainEnd;
-};
-
-extern void BSCRC32_GenerateCRC(uint32_t* result, uint32_t key, uint32_t seed);
-
-inline SetEntry* GetFreeEntry(SetTable* table, SetEntry* entries)
-{
-    SetEntry* result = 0;
-    if (table->freeCount) {
-        do {
-            table->freeCursor = (table->freeCursor - 1) & (table->capacity - 1);
-            SetEntry* entry = &entries[table->freeCursor];
-            if (!entry->next) {
-                result = entry;
-            }
-        } while (!result);
-        --table->freeCount;
-    }
-    return result;
-}
-
-// Inserts a copy of value at its hash slot; a slot held by another chain's entry is moved to a free slot first.
-bool BSTScatterTableKernel_SetAt_2(SetTable* table, SetEntry* entries, uint32_t hash, const SetEntry* value)
-{
-    if (entries) {
-    SetEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
-    if (!bucket->next) {
-        memcpy_s(bucket, sizeof(*bucket), value, sizeof(*value));
-        bucket->next = table->chainEnd;
-        --table->freeCount;
-        return true;
-    }
-    SetEntry* freeEntry = GetFreeEntry(table, entries);
-    uint32_t residentHash;
-    BSCRC32_GenerateCRC(&residentHash, bucket->key, 0);
-    SetEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
-    if (bucket == home) {
-        memcpy_s(freeEntry, sizeof(*freeEntry), value, sizeof(*value));
-        freeEntry->next = bucket->next;
-        bucket->next = freeEntry;
-    } else {
-        while (home->next != bucket) {
-            home = home->next;
-        }
-        memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
-        home->next = freeEntry;
-        memcpy_s(bucket, sizeof(*bucket), value, sizeof(*value));
-        bucket->next = table->chainEnd;
-    }
-    return true;
-    }
-    return false;
-}
-}   // namespace f4m_141b00790

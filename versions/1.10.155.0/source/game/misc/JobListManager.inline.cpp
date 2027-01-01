@@ -1,7 +1,6 @@
 // The inline functions and templates of headers that the original's compiler wrote out for JobListManager.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) BSSystemUtility;
-class __declspec(dllexport) PipboyDataManager;
 
 #include <memory>
 #include <xmemory0>
@@ -13,18 +12,20 @@ class __declspec(dllexport) PipboyDataManager;
 #include "bsresource/bsresourceentrycache.h"
 #include "bsresource/bsresourceentrydb.h"
 #include "bsresource/bsresourceentryqueue.h"
+#include "bsresource/bsresourceid.h"
 #include "bsshader/bsshaderdata.h"
 #include "bssystem/bsthreadstages.h"
 #include "bssystemutilities/bssystemutility.h"
 #include "game/ai/attractionobjectlos.h"
 #include "game/ai/movement/movementavoidancemanager.h"
-#include "game/interface/pipboydatamanager.h"
 #include "game/misc/joblistmanager.local.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "shared/tempeffects/bsdismember.h"
 #include "shared/water/bgswateraudio.h"
 
 template void BSTArray<JobListManager::ManagerJL *, BSTArrayHeapAllocator>::ConstructItems<JobListManager::ManagerJL *const &>(unsigned int, unsigned int, JobListManager::ManagerJL *const &);
+template BSResource::EntryCacheTryReleaseResult BSResource::REntryCache<BSResource::EntryCacheTraits<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs, BSResource::DAP, 64>>::TryRelease<bool (BSResource::ID const &, BSShaderData *const &)>(BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs> *, bool (&)(BSResource::ID const &, BSShaderData *const &), bool);
 template JobListManager::ManagerJL * std::addressof<JobListManager::ManagerJL>(JobListManager::ManagerJL &);
 template JobListManager::ManagerJL *&& std::move<JobListManager::ManagerJL *&>(JobListManager::ManagerJL *&);
 template BSTArray<JobListManager::ManagerJL *, BSTArrayHeapAllocator>::BSTArray<JobListManager::ManagerJL *, BSTArrayHeapAllocator>();
@@ -69,6 +70,7 @@ template void BSTSingletonSDM<JobListManager::ServingThread, BSTSingletonSDMOpSt
 template void BSTSingletonSDMBase<BSTSDMTraits<JobListManager::ServingThread, BSTSingletonSDMOpStaticBuffer<JobListManager::ServingThread>>>::KillSDM();
 template bool BSResource::EntryQueue<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>>::Pop(BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs> *&);
 template void * BSTSingletonSDMOpStaticBuffer<JobListManager::ServingThread>::QBuffer();
+template bool BSTSingletonSDMBase<BSTSDMTraits<BGSDismembermentManager, BSTSingletonSDMOpStaticBuffer<BGSDismembermentManager>>>::QInitialized();
 template bool BSTSingletonSDMBase<BSTSDMTraits<BGSWaterAudio, BSTSingletonSDMOpStaticBuffer<BGSWaterAudio>>>::QInitialized();
 template bool BSTSingletonSDMBase<BSTSDMTraits<JobListManager::ServingThread, BSTSingletonSDMOpStaticBuffer<JobListManager::ServingThread>>>::QInitialized();
 template AttractionObjectLOSManager & BSTSingletonSDM<AttractionObjectLOSManager, BSTSingletonSDMOpStaticBuffer>::QInstance();

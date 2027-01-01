@@ -4,4 +4,3 @@ class __declspec(dllexport) BSClearZNode;
 
 #include "bsshader/bsclearznode.h"
 
-

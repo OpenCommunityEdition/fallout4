@@ -2926,42 +2926,6 @@ uint64_t BGSPackageDataSaveableTemplate_ctor(uint64_t arg1)
 }
 }   // namespace f4m_1406ab320
 
-// @f4 0x1406ab3c0
-// BSTScatterTableDefaultKVStorage<BSFixedString,IBSTCreator<IPackageData> const *>::BSTScatterTableDefaultKVStorage<BSFixedString,IBSTCreator<IPackageData> const *>   bstscattertable.h:1611
-namespace f4m_1406ab3d0 {
-void BSFixedString_ctor_2(void*, void*, void*);
-
-void* BSTScatterTableDefaultKVStorage_ctor(void* apArg1, void* apArg2, void* apArg3)
-{
-    BSFixedString_ctor_2(apArg1, apArg2, apArg3);
-    *(void**)((uint8_t*)apArg1 + 8) = *(void**)(apArg3);
-    return apArg1;
-}
-}   // namespace f4m_1406ab3d0
-
-// @f4 0x1406ab3f0
-// BSTScatterTableEntry<BSFixedString,IBSTCreator<IPackageData> const *,BSTScatterTableDefaultKVStorage>::BSTScatterTableEntry<BSFixedString,IBSTCreator<IPackageData> const *,BSTScatterTableDefaultKVStor   bstscattertable.h:70
-namespace f4m_1406ab400 {
-extern "C" {
-void BSFixedString_ctor_2(void* dst, const void* src);
-}
-
-struct PairItem {
-    const char* name;
-    uint64_t val;
-    uint64_t unk10;
-
-    PairItem* BSTScatterTableEntry_ctor(uint64_t a, const void* s, const uint64_t& v);
-};
-
-PairItem* PairItem::BSTScatterTableEntry_ctor(uint64_t a, const void* s, const uint64_t& v) {
-    BSFixedString_ctor_2(&name, s);
-    val = v;
-    unk10 = a;
-    return this;
-}
-}   // namespace f4m_1406ab400
-
 // @f4 0x1406ab440
 // BGSPackageDataBool::BGSPackageDataBool
 namespace f4m_1406ab450 {
@@ -4659,39 +4623,6 @@ IBSTCreator<IPackageData>* BSTDerivedCreator_BGSPackageDataTargetSelector_Scalar
 }
 }   // namespace f4m_1406ac860
 
-// @f4 0x1406ac8a0
-// IBSTCreator<IPackageData>::`scalar deleting destructor'
-namespace f4m_1406ac8b0 {
-class IPackageData;
-
-// Interface for factory creators producing objects of type T.
-template <class T>
-class IBSTCreator
-{
-public:
-    virtual ~IBSTCreator() {}
-};
-
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int DAT_1438cce00;
-extern uint8_t DAT_1438cc980[];
-
-// src: RTTI (IBSTCreator<IPackageData> vtable slot 0, the scalar deleting destructor)
-IBSTCreator<IPackageData>* IBSTCreator_IPackageData_ScalarDeletingDestructor(IBSTCreator<IPackageData>* creator, uint32_t flags)
-{
-    creator->IBSTCreator<IPackageData>::~IBSTCreator();
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, creator, 0);
-    }
-    return creator;
-}
-}   // namespace f4m_1406ac8b0
-
 // @f4 0x1406ac8f0
 // BGSPackageDataBool::`scalar deleting destructor'
 namespace f4m_1406ac900 {
@@ -5494,32 +5425,6 @@ bool BGSPackageDataPointerTemplate<IPackageDataAIWorldLocationHandle, PackageLoc
 }
 }   // namespace f4m_1406ad1a0
 
-// @f4 0x1406ad230
-// BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString,IBSTCreator<IPackageData> const *,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BSFixedString>,BSTStaticHashMapBase<BSFixed   bstscattertable.h:209
-namespace f4m_1406ad240 {
-// Stand-in for the object being set up: a link and a payload pointer after the two leading
-// dwords.
-struct ChainTarget
-{
-    uint32_t unk00;
-    uint32_t unk04;
-    void* unk08;
-    void* unk10;
-};
-
-void BSFixedString_ctor_2(ChainTarget* target, void* key);
-
-// Stores the key, links the target and copies the value the caller points at.
-void BSTScatterTableKernel_ConstructEntry(ChainTarget* target, void* payload, void* key, void** link)
-{
-    if (target == 0)
-        return;
-    BSFixedString_ctor_2(target, key);
-    target->unk08 = *link;
-    target->unk10 = payload;
-}
-}   // namespace f4m_1406ad240
-
 // @f4 0x1406ad280
 // BGSNamedPackageData<IAITarget>::Copy   bgsnamedpackagedata.h:229
 namespace f4m_1406ad290 {
@@ -6113,32 +6018,6 @@ PackageTargetSelector* BSTDerivedCreator_Create()
 }
 }   // namespace f4m_1406ad840
 
-// @f4 0x1406ad8a0
-// BSTCreateFactoryManager<BSFixedString,IAIWorldLocation,16>::Destroy   bstcreatefactory.h:92
-namespace f4m_1406ad8b0 {
-struct BSFixedString;
-struct IAIWorldLocation;
-
-// Factory creator for world locations; Destroy is the third virtual slot.
-struct WorldLocationCreator {
-    virtual void ReserveSlot0() = 0;
-    virtual void ReserveSlot1() = 0;
-    virtual void Destroy(const IAIWorldLocation* aCreatedObject) = 0;
-};
-
-void* BSTSingletonImplicit_QInstance(void);
-WorldLocationCreator* BSTFactoryManager_GetFactory(void* aManager, const BSFixedString* aIdentifier);
-
-// BSTCreateFactoryManager<BSFixedString,IAIWorldLocation,16>::Destroy  // src: PDB 1.10.155
-void BSTCreateFactoryManager_Destroy(const BSFixedString* arIdentifier, const IAIWorldLocation* apCreatedObject)
-{
-    void* manager = BSTSingletonImplicit_QInstance();
-    WorldLocationCreator* factory = BSTFactoryManager_GetFactory(manager, arIdentifier);
-    if (factory)
-        factory->Destroy(apCreatedObject);
-}
-}   // namespace f4m_1406ad8b0
-
 // @f4 0x1406ad8e0
 // BSTDerivedCreator<BGSPackageDataBool,IPackageData>::Destroy   bstcreatefactory.h:111
 #pragma push_macro("IPackageData_DESTRUCTOR_DECLARED")
@@ -6324,45 +6203,6 @@ namespace f4m_1406ada30 {
 int IAITarget_GetIterInterface() { return 0; }
 }   // namespace f4m_1406ada30
 
-// @f4 0x1406ada30
-// BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString,IBSTCreator<IPackageData> const *,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BSFixedString>,BSTStaticHashMapBase<BSFixed   bstscattertable.h:236
-namespace f4m_1406ada40 {
-// One slot of a scatter (open hash) table holding 16-byte key/value pairs; next is the chain link.
-struct ScatterEntry24 {
-    uint64_t key;          // 00
-    uint64_t value;        // 08
-    ScatterEntry24* next;  // 10  NULL = free slot; the table's sentinel ends a chain
-};
-
-// Header of the table (only the members these functions touch).
-struct ScatterTable24 {
-    uint32_t pad00;            // 00
-    uint32_t capacity;         // 04  power of two
-    uint32_t freeCount;        // 08
-    uint32_t freeIndex;        // 0C  where the search for a free slot resumes
-    ScatterEntry24* sentinel;  // 10  end-of-chain marker
-};
-
-// src: reasoned name. Finds a free slot by walking down from the last one handed out, and counts it as used.
-ScatterEntry24* BSTScatterTableKernel_GetNewEntry(ScatterTable24* table, ScatterEntry24* entries)
-{
-    ScatterEntry24* result = NULL;
-    const uint32_t freeCount = table->freeCount;
-    if (freeCount) {
-        const uint32_t mask = table->capacity - 1;
-        do {
-            table->freeIndex = (table->freeIndex - 1) & mask;
-            ScatterEntry24* entry = &entries[table->freeIndex];
-            if (!entry->next) {
-                result = entry;
-            }
-        } while (!result);
-        table->freeCount = freeCount - 1;
-    }
-    return result;
-}
-}   // namespace f4m_1406ada40
-
 // @f4 0x1406adab0
 // BGSNamedPackageData<IAITarget>::InitItem   bgsnamedpackagedata.h:226
 namespace f4m_1406adac0 {
@@ -6433,32 +6273,6 @@ void Owner::BGSPackageDataPointerTemplate_InitItem_2()
         PackageLocation_InitItem(part);
 }
 }   // namespace f4m_1406adb00
-
-// @f4 0x1406adb10
-// BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString,IBSTCreator<IPackageData> const *,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BSFixedString>,BSTStaticHashMapBase<BSFixed   bstscattertable.h:701
-namespace f4m_1406adb20 {
-struct ArrayObject
-{
-    int32_t unk0;   
-    int32_t count;  
-};
-
-void BSTScatterTableKernel_InitializeTable(ArrayObject* obj, void** data)
-{
-    if (!data)
-        return;
-    if (obj->count == 0)
-        return;
-
-    void** p = (void**)((uint8_t*)data + 0x10);
-    int count = obj->count;
-    while (count--)
-    {
-        *p = nullptr;
-        p = (void**)((uint8_t*)p + 0x18);
-    }
-}
-}   // namespace f4m_1406adb20
 
 // @f4 0x1406adb30
 // BGSPackageDataSaveableTemplate<IPackageData,int,kPackageDataIntTypeName,&iPackageDataIntDefault>::InternalLoad   bgsnamedpackagedata.h:431
@@ -7010,174 +6824,6 @@ void* BGSPackageDataPointerTemplate_QTypeS()
     return &kPackageDataLocationTypeName_f;
 }
 }   // namespace f4m_1406ae030
-
-// @f4 0x1406ae030
-// BSTFactoryManager<BSFixedString,IBSTCreator<IPackageData>,256,BSTSingletonImplicit>::RegisterFactory   bstfactory.h:100
-namespace f4m_1406ae040 {
-struct Obj { void* f0; void* f8; };
-void BSTScatterTableBase_SetAtImpl_2(void* slot, void* b, void* pc);
-// Forwards the slot and the by-reference argument to the handler.
-bool BSTFactoryManager_RegisterFactory(Obj* a, void* b, void* c)
-{
-    BSTScatterTableBase_SetAtImpl_2(&a->f8, b, &c);
-    return true;
-}
-}   // namespace f4m_1406ae040
-
-// @f4 0x1406ae050
-// BSTScatterTableBase<BSTScatterTableTraits<BSFixedString,IBSTCreator<IPackageData> const *,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BSFixedString>,BSTStaticHashMapBase<BSFixedSt   bstscattertable.h:916
-namespace f4m_1406ae060 {
-extern void BSCRC32_GenerateCRC(uint32_t* outHash, uint64_t key, uint32_t seed);
-extern void BSTScatterTableKernel_SetAt_2(void* table, void* entries, uint32_t hash, void* entry);
-
-void BSTScatterTableBase_Rehash(void* self)
-{
-    uint8_t* base = static_cast<uint8_t*>(self);
-    uint32_t oldCap = *reinterpret_cast<uint32_t*>(base + 0x4);
-    uint8_t* oldEntries = *reinterpret_cast<uint8_t**>(base + 0x1818);
-    uint32_t newCap = (oldCap != 0) ? (oldCap * 2) : 0x100;
-    uint8_t* newEntries = base + 0x18;
-    *reinterpret_cast<uint32_t*>(base + 0x4) = newCap;
-    *reinterpret_cast<uint32_t*>(base + 0x8) = newCap;
-    *reinterpret_cast<uint8_t**>(base + 0x1818) = newEntries;
-    *reinterpret_cast<uint32_t*>(base + 0xc) = newCap;
-    if (newEntries != nullptr && newCap != 0) {
-        uint8_t* p = newEntries + 0x10;
-        uint32_t n = newCap;
-        do {
-            *reinterpret_cast<void**>(p) = nullptr;
-            p += 0x18;
-            --n;
-        } while (n != 0);
-    }
-    if (oldEntries != nullptr && oldCap != 0) {
-        uint32_t n = oldCap;
-        do {
-            --n;
-            if (*reinterpret_cast<void**>(oldEntries + 0x10) != nullptr) {
-                uint32_t hash;
-                BSCRC32_GenerateCRC(&hash, *reinterpret_cast<uint64_t*>(oldEntries), 0);
-                BSTScatterTableKernel_SetAt_2(self, *reinterpret_cast<void**>(base + 0x1818), hash, oldEntries);
-            }
-            oldEntries += 0x18;
-        } while (n != 0);
-    }
-}
-}   // namespace f4m_1406ae060
-
-// @f4 0x1406ae120
-// BSTHashMapBase<BSTHashMapTraits<BSFixedString,IBSTCreator<IPackageData> const *,BSTStaticHashMapBase<BSFixedString,IBSTCreator<IPackageData> const *,256,BSTScatterTableDefaultHashPolicy>::ScatterTable   bsthashmap.h:182
-namespace f4m_1406ae130 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x8];
-    unsigned char m8; // +0x8
-};
-
-void BSTScatterTableBase_SetAtImpl_2(void*);
-
-void BSTHashMapBase_SetAt(Object* apArg1)
-{
-    BSTScatterTableBase_SetAtImpl_2(&apArg1->m8);
-}
-}   // namespace f4m_1406ae130
-
-// @f4 0x1406ae130
-// BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString,IBSTCreator<IPackageData> const *,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BSFixedString>,BSTStaticHashMapBase<BSFixed   bstscattertable.h:370
-namespace f4m_1406ae140 {
-struct HashEntry
-{
-    uint64_t key;
-    uint64_t value;
-    HashEntry* next;
-};
-
-struct HashTable
-{
-    uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    HashEntry* chainEnd;
-};
-
-extern HashEntry* BSTScatterTableKernel_GetNewEntry(HashTable* table, HashEntry* entries);
-extern void BSCRC32_GenerateCRC(uint32_t* result, uint64_t key, uint32_t seed);
-
-bool BSTScatterTableKernel_SetAt_2(HashTable* table, HashEntry* entries, uint32_t hash, const HashEntry* entry)
-{
-    bool inserted = false;
-    if (entries) {
-        HashEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
-        if (!bucket->next) {
-            memcpy_s(bucket, sizeof(*bucket), entry, sizeof(*entry));
-            bucket->next = table->chainEnd;
-            --table->freeCount;
-        } else {
-            HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry(table, entries);
-            uint32_t residentHash;
-            BSCRC32_GenerateCRC(&residentHash, bucket->key, 0);
-            HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
-            if (bucket == home) {
-                memcpy_s(freeEntry, sizeof(*freeEntry), entry, sizeof(*entry));
-                freeEntry->next = bucket->next;
-                bucket->next = freeEntry;
-            } else {
-                while (home->next != bucket)
-                    home = home->next;
-                memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
-                home->next = freeEntry;
-                memcpy_s(bucket, sizeof(*bucket), entry, sizeof(*entry));
-                bucket->next = table->chainEnd;
-            }
-        }
-        inserted = true;
-    }
-    return inserted;
-}
-}   // namespace f4m_1406ae140
-
-// @f4 0x1406ae280
-// BSTScatterTableBase<BSTScatterTableTraits<BSFixedString,IBSTCreator<IPackageData> const *,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BSFixedString>,BSTStaticHashMapBase<BSFixedSt   bstscattertable.h:1077
-namespace f4m_1406ae290 {
-// Hash table with 256 entries of inline storage; each entry is key, value, next.
-struct ScatterEntry
-{
-    void* key;
-    void* value;
-    ScatterEntry* next;
-};
-
-struct FixedScatterTable
-{
-    uint32_t unk00;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeIndex;
-    void* sentinel;
-    ScatterEntry storage[256];
-    ScatterEntry* entries;
-};
-
-void BSCRC32_GenerateCRC(uint32_t* hash, void* key, uint32_t seed);
-bool BSTScatterTableKernel_SetAt(FixedScatterTable* table, ScatterEntry* entries, uint32_t hash, void** key, void* value, bool* result);
-void BSTScatterTableBase_Rehash(FixedScatterTable* table);
-
-// Inserts key/value, growing the table until the insert succeeds.
-void BSTScatterTableBase_SetAtImpl_2(FixedScatterTable* table, void** key, void* value)
-{
-    bool result;
-    uint32_t hash;
-    BSCRC32_GenerateCRC(&hash, *key, 0);
-    const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt(table, table->entries, keyHash, key, value, &result))
-    {
-        BSTScatterTableBase_Rehash(table);
-    }
-}
-}   // namespace f4m_1406ae290
 
 // @f4 0x1406ae360
 // BGSPackageDataBasicTemplate<IAITarget,BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,kPackageDataRefTypeName,0>::Validate   bgsnamedpackagedata.h:380

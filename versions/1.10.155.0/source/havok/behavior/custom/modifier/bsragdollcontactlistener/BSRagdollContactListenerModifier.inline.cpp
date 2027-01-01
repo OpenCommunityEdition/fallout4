@@ -4,4 +4,3 @@ class __declspec(dllexport) BSRagdollContactListenerModifier;
 
 #include "havok/source/behavior/custom/modifier/bsragdollcontactlistener/bsragdollcontactlistenermodifier.h"
 
-

@@ -6,4 +6,3 @@ class __declspec(dllexport) hknpVehicleVelocityDamper;
 #include "havok/physics/physics/extensions/vehicle/velocitydamper/default/hknpvehicledefaultvelocitydamper.h"
 #include "havok/physics/physics/extensions/vehicle/velocitydamper/hknpvehiclevelocitydamper.h"
 
-

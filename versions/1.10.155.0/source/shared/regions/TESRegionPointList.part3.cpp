@@ -973,20 +973,6 @@ Cls140298d00* Cls140298d00::BSSimpleList_scalar_deleting_destructor(int flags)
 }
 }   // namespace f4m_140298d00
 
-// @f4 0x140298df0
-// TESRegionPointList::Find   tesregionpointlist.h:85
-namespace f4m_140298e00 {
-// TESRegionPointList_Find_2: 20 bytes.
-// Nullary predicate: reports whether the callee returns a non-null result.
-
-void* TESRegionPointList_Find();
-
-bool TESRegionPointList_Find_2()
-{
-    return TESRegionPointList_Find() != 0;
-}
-}   // namespace f4m_140298e00
-
 // @f4 0x140298e80
 // BSSimpleList<TESRegionPoint *>::Remove   bssimplelist.inl:125
 namespace f4m_140298e90 {

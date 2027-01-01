@@ -81,3 +81,7 @@ template void BSTOptional<BSTValueEventSink<PlayerActivatePickRefEvent>::BSTEven
 template void BSTOptional<BSTValueEventSink<VATSCommandTargetEvent>::BSTEventValueData>::SetValue(BSTValueEventSink<VATSCommandTargetEvent>::BSTEventValueData &&);
 template void BSTOptional<BSTValueEventSink<VATSForcedEnemyHealthPercentEvent>::BSTEventValueData>::SetValue(BSTValueEventSink<VATSForcedEnemyHealthPercentEvent>::BSTEventValueData &&);
 template void BSTOptional<EnemyHealthTargetType>::SetValue(EnemyHealthTargetType &&);
+
+#ifdef BETAVERSION
+template bool BSTValueEventSource<HUDEnemyHealthDisplayEvent>::SetValueIfDifferent(HUDEnemyHealthDisplayData const &);
+#endif

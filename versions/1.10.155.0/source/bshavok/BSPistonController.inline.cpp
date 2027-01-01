@@ -4,4 +4,3 @@ class __declspec(dllexport) BSPistonController;
 
 #include "bshavok/bspistoncontroller.h"
 
-

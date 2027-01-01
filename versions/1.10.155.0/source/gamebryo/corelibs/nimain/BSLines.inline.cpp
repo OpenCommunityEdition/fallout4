@@ -4,4 +4,3 @@ class __declspec(dllexport) BSLines;
 
 #include "gamebryo/corelibs/nimain/bslines.h"
 
-

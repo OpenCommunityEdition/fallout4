@@ -10,7 +10,6 @@ class __declspec(dllexport) IOManager;
 class __declspec(dllexport) BGSUnloadedFormBuffer;
 class __declspec(dllexport) TESForm;
 class __declspec(dllexport) BGSSaveLoadFile;
-class __declspec(dllexport) TESDataHandler;
 class __declspec(dllexport) BGSLoadFormBuffer;
 
 #include "bscore/bsscraparray.h"
@@ -28,7 +27,6 @@ class __declspec(dllexport) BGSLoadFormBuffer;
 #include "game/savegame/bgssaveloadstructs.h"
 #include "game/savegame/buffers/bgsloadformbuffer.h"
 #include "game/savegame/buffers/bgsunloadedformbuffer.h"
-#include "shared/fileio/tesdatahandler.h"
 #include "shared/formcomponents/tesform.h"
 
 template bool BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, BGSFormChanges, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BGSFormChanges, BSTScatterTableDefaultKVStorage>>, 8>>::ConditionalRemoveAt<BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, BGSFormChanges, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BGSFormChanges, BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchFunctor>(BSTScatterTableEntry<unsigned int, BGSFormChanges, BSTScatterTableDefaultKVStorage> *, unsigned int, unsigned int const &, BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, BGSFormChanges, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BGSFormChanges, BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchFunctor &);

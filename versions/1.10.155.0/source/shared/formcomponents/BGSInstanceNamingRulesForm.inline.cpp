@@ -4,4 +4,3 @@ class __declspec(dllexport) BGSInstanceNamingRulesForm;
 
 #include "shared/formcomponents/bgsinstancenamingrulesform.h"
 
-

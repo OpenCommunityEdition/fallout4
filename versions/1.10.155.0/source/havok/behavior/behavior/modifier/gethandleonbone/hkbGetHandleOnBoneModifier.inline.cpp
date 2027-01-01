@@ -4,4 +4,3 @@ class __declspec(dllexport) hkbGetHandleOnBoneModifier;
 
 #include "havok/behavior/behavior/modifier/gethandleonbone/hkbgethandleonbonemodifier.h"
 
-

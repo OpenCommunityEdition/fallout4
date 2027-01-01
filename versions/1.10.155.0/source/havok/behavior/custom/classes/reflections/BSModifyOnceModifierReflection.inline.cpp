@@ -4,4 +4,3 @@ class __declspec(dllexport) BSModifyOnceModifier;
 
 #include "havok/behavior/custom/modifier/bsmodifyonce/bsmodifyoncemodifier.h"
 
-

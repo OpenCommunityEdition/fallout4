@@ -4,4 +4,3 @@ class __declspec(dllexport) hkMemoryMeshVertexBuffer;
 
 #include "havok/common/geometryutilities/mesh/memory/hkmemorymeshvertexbuffer.h"
 
-

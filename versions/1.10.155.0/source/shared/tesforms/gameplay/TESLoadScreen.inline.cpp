@@ -1,13 +1,11 @@
 // The inline functions and templates of headers that the original's compiler wrote out for TESLoadScreen.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
-#include "shared/fileio/tesfile.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesformdef.h"
 #include "shared/tesforms/gameplay/bgstransform.h"
 #include "shared/tesforms/gameplay/tesloadscreen.h"
 #include "shared/tesforms/objects/tesobjectdef.h"
 
-template bool TESFile::GetChunkDataArray<short>(short *, unsigned int);
 template bool TESForm::InitItemT<BGSTransform>(BGSTransform *&, unsigned int &);
 template ConcreteFormFactory<TESLoadScreen, 84>::ConcreteFormFactory(char const *);
 template ConcreteObjectFormFactory<TESLoadScreen, 84, 26, 4>::ConcreteObjectFormFactory(char const *);

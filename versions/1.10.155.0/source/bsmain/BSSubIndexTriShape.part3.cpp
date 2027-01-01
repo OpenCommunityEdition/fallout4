@@ -941,64 +941,6 @@ FUN_141cd5730_Object* BSSubIndexTriShape_scalar_deleting_destructor(FUN_141cd573
 }
 }   // namespace f4m_141cd5730
 
-// @f4 0x141cd57d0
-// BSGeometrySegmentData::ClampTotalNumPrimitives   bsgeometrysegmentdata.h:255
-namespace f4m_141cd57e0 {
-// src: PC_PDB_2019 0x141cd57e0 (BSMain/BSSubIndexTriShape.cpp)
-
-template <class T>
-inline T NiMin(T a, T b)
-{
-    return a < b ? a : b;
-}
-
-// src: PC_PDB_2019 (BSGeometrySegmentData, reduced)
-class BSGeometrySegmentData
-{
-public:
-    struct Segment
-    {
-        unsigned int uiStartIndex;       // 00
-        unsigned int uiNumPrimitives;    // 04
-        unsigned int uiParentArrayIndex; // 08
-        unsigned int uiNumSubSegments;   // 0c
-        unsigned int uiFirstSubSegment;  // 10
-    };
-
-    bool ClampTotalNumPrimitives(unsigned int auiTriShapePrimitives);
-
-    char pad00[0x18];
-    Segment* pSegments;                  // 18
-    void* pSegmentDrawData;              // 20
-    unsigned int uiNumDraws;             // 28
-    unsigned int uiNumSegments;          // 2c
-    unsigned int uiTotalNumSegments;     // 30
-    unsigned int uiTotalNumPrimitives;   // 34
-};
-
-bool BSGeometrySegmentData::ClampTotalNumPrimitives(unsigned int auiTriShapePrimitives)
-{
-    bool bClamped = false;
-    if (uiTotalNumPrimitives > auiTriShapePrimitives)
-    {
-        bClamped = true;
-        uiTotalNumPrimitives = NiMin(uiTotalNumPrimitives, auiTriShapePrimitives);
-    }
-    for (unsigned int i = 0; i < uiTotalNumSegments; ++i)
-    {
-        Segment& kSegment = pSegments[i];
-        unsigned int uiEnd = kSegment.uiStartIndex + kSegment.uiNumPrimitives * 3;
-        unsigned int uiMaxIndex = auiTriShapePrimitives * 3;
-        if (uiEnd > uiMaxIndex)
-        {
-            bClamped = true;
-            kSegment.uiNumPrimitives -= (uiEnd - uiMaxIndex) / 3;
-        }
-    }
-    return bClamped;
-}
-}   // namespace f4m_141cd57e0
-
 // @f4 0x141cd5880
 // BSSubIndexTriShape::GetSegmentData   bssubindextrishape.h:61
 namespace f4m_141cd5890 {
@@ -1009,17 +951,6 @@ struct Obj {
 
 void* BSSubIndexTriShape_GetSegmentData(Obj* self) { return self->m_value; }
 }   // namespace f4m_141cd5890
-
-// @f4 0x141cd58a0
-// BSGeometrySegmentData::QSharedData   bsgeometrysegmentdata.h:318
-namespace f4m_141cd58b0 {
-// lea rax, [rcx + 0x10]. // src: reasoned name
-
-void* BSGeometrySegmentData_QSharedData(void* self)
-{
-    return (char*)self + 0x10;
-}
-}   // namespace f4m_141cd58b0
 
 // @f4 0x141cd58b0
 // BSSubIndexTriShape::SetSegmentData   bssubindextrishape.h:63

@@ -4,4 +4,3 @@ class __declspec(dllexport) hkbDetectCloseToGroundModifier;
 
 #include "havok/behavior/behavior/modifier/detectclosetoground/hkbdetectclosetogroundmodifier.h"
 
-

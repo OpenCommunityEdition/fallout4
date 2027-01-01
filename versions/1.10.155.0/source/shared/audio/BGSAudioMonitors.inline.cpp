@@ -4,4 +4,3 @@ namespace BSAudioMonitor { class __declspec(dllexport) Receiver; }
 
 #include "bsaudio/bsaudio.h"
 
-

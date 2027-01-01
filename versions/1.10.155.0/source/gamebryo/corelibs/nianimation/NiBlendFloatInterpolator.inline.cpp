@@ -4,4 +4,3 @@ class __declspec(dllexport) NiBlendFloatInterpolator;
 
 #include "gamebryo/corelibs/nianimation/niblendfloatinterpolator.h"
 
-

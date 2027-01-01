@@ -1,5 +1,10 @@
 // The inline functions and templates of headers that the original's compiler wrote out for GFx_FontMap.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+#ifdef BETAVERSION
+namespace Scaleform { class __declspec(dllexport) StringLH; }
+namespace Scaleform { class __declspec(dllexport) String; }
+#endif
+
 #include "scaleform/gfx/gfx_loader.h"
 #include "scaleform/kernel/sf_allocator.h"
 #include "scaleform/kernel/sf_hash.h"

@@ -1,8 +1,6 @@
 // The inline functions and templates of headers that the original's compiler wrote out for PipboyMenu.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
-class __declspec(dllexport) Inventory3DManager;
 namespace Interface3D { class __declspec(dllexport) Renderer; }
-class __declspec(dllexport) PipboyManager;
 class __declspec(dllexport) PipboyRadioMenu;
 class __declspec(dllexport) PipboyMapMenu;
 
@@ -11,10 +9,8 @@ class __declspec(dllexport) PipboyMapMenu;
 #include "bscore/bstscattertable.h"
 #include "game/interface/bsidleinputwatcher.h"
 #include "game/interface/interface3drenderer.h"
-#include "game/interface/inventory3dmanager.h"
 #include "game/interface/menus/pipboymapmenu.h"
 #include "game/interface/menus/pipboyradiomenu.h"
-#include "game/interface/pipboymanager.h"
 
 template bool BSTScatterTableKernel<BSTScatterTableTraits<unsigned short, char const *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned short>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned short, char const *, BSTScatterTableDefaultKVStorage>>, 8>>::GetAt<char const *>(BSTScatterTableEntry<unsigned short, char const *, BSTScatterTableDefaultKVStorage> const *, unsigned int, unsigned short const &, char const *&) const;
 template void BSTScatterTableBase<BSTScatterTableTraits<unsigned short, char const *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned short>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned short, char const *, BSTScatterTableDefaultKVStorage>>, 8>>::KillTable<void (unsigned short const &, char const *const &)>(void (&)(unsigned short const &, char const *const &), bool);

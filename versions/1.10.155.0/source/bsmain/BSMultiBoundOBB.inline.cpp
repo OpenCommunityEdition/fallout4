@@ -4,4 +4,3 @@ class __declspec(dllexport) BSMultiBoundOBB;
 
 #include "bsmain/bsmultiboundobb.h"
 
-

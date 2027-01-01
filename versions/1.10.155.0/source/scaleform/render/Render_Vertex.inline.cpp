@@ -4,4 +4,3 @@ namespace Scaleform { namespace SIMD { namespace SSE { class __declspec(dllexpor
 
 #include "scaleform/kernel/sf_simd_sse.h"
 
-

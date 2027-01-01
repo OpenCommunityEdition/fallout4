@@ -4,4 +4,3 @@ class __declspec(dllexport) BSSysInfoSystemUtility;
 
 #include "bssystemutilities/bssysinfosystemutility.h"
 
-

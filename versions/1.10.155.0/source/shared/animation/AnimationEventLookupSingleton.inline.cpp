@@ -16,6 +16,9 @@ class __declspec(dllexport) BSTSmallArrayHeapAllocatorCore;
 #include "bsresource/bsresourcestreambase.h"
 #include "bssystem/bsfixedstring.h"
 #include "shared/animation/animationeventlookupsingleton.h"
+#ifdef BETAVERSION
+#include <windows.h>
+#endif
 
 template unsigned int BSTArray<BSFixedString, BSTSmallArrayHeapAllocator<8>>::Add<char *>(char *);
 template void BSSwap<unsigned int>(unsigned int &, unsigned int &);
@@ -183,3 +186,7 @@ template BSTArrayIterator<ImportantEventData> BSTArray<ImportantEventData, BSTAr
 template BSTArrayConstIterator<BSFixedString> BSTArray<BSFixedString, BSTSmallArrayHeapAllocator<8>>::begin() const;
 template BSTArrayIterator<ImportantEventData> BSTArray<ImportantEventData, BSTArrayHeapAllocator>::end();
 template BSTArrayConstIterator<BSFixedString> BSTArray<BSFixedString, BSTSmallArrayHeapAllocator<8>>::end() const;
+
+#ifdef BETAVERSION
+template _FILETIME && std::move<_FILETIME &>(_FILETIME &);
+#endif

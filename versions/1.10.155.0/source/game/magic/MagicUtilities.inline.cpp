@@ -6,4 +6,3 @@ class __declspec(dllexport) ActorValue;
 #include "game/magic/magicutilities.h"
 #include "shared/ai/actorvalue.h"
 
-

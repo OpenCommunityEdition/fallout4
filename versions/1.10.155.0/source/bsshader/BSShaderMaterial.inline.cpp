@@ -4,4 +4,3 @@ class __declspec(dllexport) BSShaderMaterial;
 
 #include "bsshader/bsshadermaterial.h"
 
-

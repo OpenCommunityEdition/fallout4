@@ -6,4 +6,3 @@ class __declspec(dllexport) BSFadeNode;
 #include "bsmain/bsmergeinstancedtrishape.h"
 #include "bsshader/bsfadenode.h"
 
-

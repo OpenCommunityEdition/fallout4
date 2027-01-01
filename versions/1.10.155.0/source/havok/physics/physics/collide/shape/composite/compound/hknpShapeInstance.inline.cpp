@@ -4,4 +4,3 @@ class __declspec(dllexport) hkVector4fComparison;
 
 #include "havok/common/base/math/vector/hkvector4fcomparison.h"
 
-

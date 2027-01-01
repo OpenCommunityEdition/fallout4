@@ -27,3 +27,7 @@ template OBJECT_TYPE ConcreteObjectFormFactory<BGSEquipSlot, 124, 81, 5>::GetObj
 template void BSTArray<BGSEquipSlot *, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 template void BSTArray<BGSEquipSlot *, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 template bool BSTArray<BGSEquipSlot *, BSTArrayHeapAllocator>::SetSize(unsigned int);
+
+#ifdef BETAVERSION
+template TESForm * ConcreteFormFactory<BGSEquipSlot, 124>::Create();
+#endif

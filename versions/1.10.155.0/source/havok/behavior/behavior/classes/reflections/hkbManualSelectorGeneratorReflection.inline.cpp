@@ -4,4 +4,3 @@ class __declspec(dllexport) hkbManualSelectorGenerator;
 
 #include "havok/source/behavior/behavior/generator/manualselector/hkbmanualselectorgenerator.h"
 
-

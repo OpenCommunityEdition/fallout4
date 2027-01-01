@@ -4,4 +4,3 @@ class __declspec(dllexport) BSIsActiveModifier;
 
 #include "havok/behavior/custom/modifier/bsisactive/bsisactivemodifier.h"
 
-

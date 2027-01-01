@@ -4,4 +4,3 @@ class __declspec(dllexport) BSLeafAnimNode;
 
 #include "bsshader/bsleafanimnode.h"
 
-

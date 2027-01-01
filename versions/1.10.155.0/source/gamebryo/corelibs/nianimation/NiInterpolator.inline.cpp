@@ -4,4 +4,3 @@ class __declspec(dllexport) NiInterpolator;
 
 #include "gamebryo/corelibs/nianimation/niinterpolator.h"
 
-

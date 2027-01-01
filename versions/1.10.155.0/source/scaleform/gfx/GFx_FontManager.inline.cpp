@@ -1,10 +1,19 @@
 // The inline functions and templates of headers that the original's compiler wrote out for GFx_FontManager.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+#include "scaleform/gfx/gfx_fontlib.h"
 #include "scaleform/gfx/gfx_fontmanager.h"
+#include "scaleform/gfx/gfx_player.h"
 #include "scaleform/kernel/sf_allocator.h"
 #include "scaleform/kernel/sf_hash.h"
 #include "scaleform/kernel/sf_msgformat.h"
 #include "scaleform/kernel/sf_string.h"
+
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
 
 template unsigned __int64 Scaleform::Format<char const *, char const *>(Scaleform::MsgFormat::Sink const &, char const *, char const *const &, char const *const &);
 template unsigned __int64 Scaleform::Format<char const *, char const *, Scaleform::String>(Scaleform::MsgFormat::Sink const &, char const *, char const *const &, char const *const &, Scaleform::String const &);
@@ -43,6 +52,7 @@ template Scaleform::HashSetBase<Scaleform::String, Scaleform::String::NoCaseHash
 template Scaleform::HashSetBase<Scaleform::String, Scaleform::String::NoCaseHashFunctor, Scaleform::String::NoCaseHashFunctor, Scaleform::AllocatorGH<Scaleform::String, 2>, Scaleform::HashsetCachedEntry<Scaleform::String, Scaleform::String::NoCaseHashFunctor>>::ConstIterator Scaleform::HashSetBase<Scaleform::String, Scaleform::String::NoCaseHashFunctor, Scaleform::String::NoCaseHashFunctor, Scaleform::AllocatorGH<Scaleform::String, 2>, Scaleform::HashsetCachedEntry<Scaleform::String, Scaleform::String::NoCaseHashFunctor>>::End() const;
 template void Scaleform::HashsetCachedEntry<Scaleform::GFx::FontManager::NodePtr, Scaleform::GFx::FontManager::NodePtrHashOp>::Free();
 template unsigned __int64 Scaleform::HashsetCachedEntry<Scaleform::GFx::FontManager::NodePtr, Scaleform::GFx::FontManager::NodePtrHashOp>::GetCachedHash(unsigned __int64) const;
+template struct Emit<Scaleform::GFx::MovieDef * (Scaleform::GFx::FontLib::FontResult::*)() const, &Scaleform::GFx::FontLib::FontResult::GetMovieDef>;
 template unsigned __int64 Scaleform::HashSetBase<Scaleform::GFx::FontManager::NodePtr, Scaleform::GFx::FontManager::NodePtrHashOp, Scaleform::GFx::FontManager::NodePtrHashOp, Scaleform::AllocatorLH<Scaleform::GFx::FontManager::NodePtr, 2>, Scaleform::HashsetCachedEntry<Scaleform::GFx::FontManager::NodePtr, Scaleform::GFx::FontManager::NodePtrHashOp>>::GetSize() const;
 template unsigned __int64 Scaleform::HashSetBase<Scaleform::String, Scaleform::String::NoCaseHashFunctor, Scaleform::String::NoCaseHashFunctor, Scaleform::AllocatorGH<Scaleform::String, 2>, Scaleform::HashsetCachedEntry<Scaleform::String, Scaleform::String::NoCaseHashFunctor>>::GetSize() const;
 template bool Scaleform::HashsetCachedEntry<Scaleform::GFx::FontManager::NodePtr, Scaleform::GFx::FontManager::NodePtrHashOp>::IsEmpty() const;

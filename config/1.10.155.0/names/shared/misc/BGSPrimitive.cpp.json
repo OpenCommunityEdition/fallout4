@@ -13,7 +13,6 @@
 "?SetRadii@BGSPrimitiveBox@f4m_1401bc660@@UEAAXAEBVNiPoint3@2@@Z": "?SetRadii@BGSPrimitiveBox@@UEAAXAEBVNiPoint3@@@Z",
 "?SetRadii@BGSPrimitiveEllipsoid@f4m_1401bcce0@@UEAAXAEBVNiPoint3@2@@Z": "?SetRadii@BGSPrimitiveEllipsoid@@UEAAXAEBVNiPoint3@@@Z",
 "?SetRadii@BGSPrimitiveLine@f4m_1401bcad0@@UEAAXAEBVNiPoint3@2@@Z": "?SetRadii@BGSPrimitiveLine@@UEAAXAEBVNiPoint3@@@Z",
-"?SetSphereExtents@f4m_1401bd480@@YAXPEAXPEBM@Z": "?SetRadii@BGSPrimitiveSphere@@UEAAXAEBVNiPoint3@@@Z",
 "?SetUniformPrimitiveRadius@f4m_1401bcb70@@YAXPEAXM@Z": "?SetRadius@BGSPrimitiveSphere@@QEAAXM@Z",
 "?UpdateInitState@MemoryManager@f4m_1401bbf60@@KAXPEADPEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "?etMemContextS@f4m_1401bbf60@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A"

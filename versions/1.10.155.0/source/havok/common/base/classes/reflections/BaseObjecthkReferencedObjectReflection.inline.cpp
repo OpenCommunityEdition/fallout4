@@ -4,4 +4,3 @@ class __declspec(dllexport) hkReferencedObject;
 
 #include "havok/common/base/object/hkreferencedobject.h"
 
-

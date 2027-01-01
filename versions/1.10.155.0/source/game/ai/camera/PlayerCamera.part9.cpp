@@ -5725,44 +5725,6 @@ uint64_t BleedoutCameraState_dtor(uint64_t arg1)
 }
 }   // namespace f4m_14124f6f0
 
-// @f4 0x14124f760
-// PlayerCameraTransitionState::~PlayerCameraTransitionState
-namespace f4m_14124f770 {
-extern "C" void* DAT_142c5fba8;
-
-struct RefCounted_14124f770 {
-    void* vtable;
-    uint8_t unk08[8];
-    volatile long refCount;
-};
-
-struct Cls_14124f770 {
-    void* vtable;
-    uint8_t unk08[0x30];
-    RefCounted_14124f770* ptr38;
-    RefCounted_14124f770* ptr40;
-};
-
-extern "C" void PlayerCameraTransitionState_dtor(Cls_14124f770* self)
-{
-    RefCounted_14124f770* p40 = self->ptr40;
-    if (p40 != nullptr) {
-        if (_InterlockedDecrement(&p40->refCount) == 0) {
-            void** vt = *reinterpret_cast<void***>(p40);
-            reinterpret_cast<void(__fastcall*)(void*, int)>(vt[0])(p40, 1);
-        }
-    }
-    RefCounted_14124f770* p38 = self->ptr38;
-    if (p38 != nullptr) {
-        if (_InterlockedDecrement(&p38->refCount) == 0) {
-            void** vt = *reinterpret_cast<void***>(p38);
-            reinterpret_cast<void(__fastcall*)(void*, int)>(vt[0])(p38, 1);
-        }
-    }
-    self->vtable = &DAT_142c5fba8;
-}
-}   // namespace f4m_14124f770
-
 // @f4 0x14124f7c0
 // hkRefPtr<hknpBSWorld>::operator=   hkrefptr.inl:109
 namespace f4m_14124f7d0 {

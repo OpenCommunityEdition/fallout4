@@ -7,4 +7,3 @@ class __declspec(dllexport) hkbRagdollSceneModifier;
 
 #include "havok/behavior/behavior/utils/hkbscenemodifierutils.h"
 
-

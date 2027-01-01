@@ -2,7 +2,6 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) BGSCraftingUseSound;
 
-#include "shared/fileio/tesfile.h"
 #include "shared/formcomponents/bgscraftingusesound.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesformdef.h"
@@ -11,8 +10,6 @@ class __declspec(dllexport) BGSCraftingUseSound;
 #include "shared/tesforms/objects/tesobjectdef.h"
 #include "shared/tesforms/objects/tesobjectmisc.h"
 
-template bool TESFile::GetChunkFormID<TESGlobal>(TESGlobal *&);
-template bool TESFile::GetChunkFormID<TESObjectMISC>(TESObjectMISC *&);
 template bool TESForm::InitItemT<TESGlobal>(TESGlobal *&, unsigned int &);
 template bool TESForm::InitItemT<TESObjectMISC>(TESObjectMISC *&, unsigned int &);
 template bool TESForm::InitItemT<TESObjectMISC>(TESObjectMISC *&, unsigned int &, TESForm *);

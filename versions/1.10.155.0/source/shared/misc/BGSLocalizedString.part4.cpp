@@ -1638,19 +1638,6 @@ PairItem* PairItem::BSTScatterTableEntry_ctor_3(uint64_t a, const void* s, const
 }
 }   // namespace f4m_1401b5680
 
-// @f4 0x1401b5ce0
-// BGSLocalizedStrings::ScrapStringBuffer::ScrapStringBuffer   bgslocalizedstring.h:207
-namespace f4m_1401b5cf0 {
-void MemoryManager_AutoScrapBuffer_ctor_2(void*);
-
-void* BGSLocalizedStrings_ScrapStringBuffer_ctor(void* apArg1)
-{
-    MemoryManager_AutoScrapBuffer_ctor_2(apArg1);
-    *reinterpret_cast<uintptr_t*>(reinterpret_cast<uint8_t*>(apArg1) + 8) = 0;
-    return apArg1;
-}
-}   // namespace f4m_1401b5cf0
-
 // @f4 0x1401b5d00
 // BGSLocalizedStrings::ScrapStringBuffer::ScrapStringBuffer   bgslocalizedstring.h:214
 namespace f4m_1401b5d10 {

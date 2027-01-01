@@ -4,4 +4,3 @@ class __declspec(dllexport) NiPSysGrowFadeModifier;
 
 #include "gamebryo/corelibs/niparticle/nipsysgrowfademodifier.h"
 
-

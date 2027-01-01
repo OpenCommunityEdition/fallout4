@@ -1,7 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BGSLocalizedString.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
-namespace BSResource { class __declspec(dllexport) Stream; }
 namespace BGSLocalizedStrings { struct __declspec(dllexport) ScrapStringBuffer; }
+namespace BSResource { class __declspec(dllexport) Stream; }
 
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
@@ -68,3 +68,7 @@ template void BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, BSFixedS
 template void BSTScatterTableDefaultKVStorage<unsigned int, BSFixedStringCS>::SetValue(BSFixedStringCS const &);
 template void BSTScatterTableEntry<unsigned int, BSFixedStringCS, BSTScatterTableDefaultKVStorage>::SetValue(BSFixedStringCS const &);
 template struct Emit<void (MemoryManager::AutoScrapBuffer::*)(MemoryManager::AutoScrapBuffer &), &MemoryManager::AutoScrapBuffer::Swap>;
+
+#ifdef BETAVERSION
+template bool BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, BSFixedStringCS, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSFixedStringCS, BSTScatterTableDefaultKVStorage>>, 8>>::QContainsKey(BSTScatterTableEntry<unsigned int, BSFixedStringCS, BSTScatterTableDefaultKVStorage> const *, unsigned int, unsigned int const &) const;
+#endif

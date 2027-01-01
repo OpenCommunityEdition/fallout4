@@ -1,13 +1,13 @@
 // The inline functions and templates of headers that the original's compiler wrote out for ActorEquipManager.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) BGSInventoryEquipSlots;
-class __declspec(dllexport) PipboyManager;
 class __declspec(dllexport) BGSEquipSlot;
 
+#include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstevent.h"
 #include "game/ai/actorequipmanager.h"
-#include "game/interface/pipboymanager.h"
+#include "game/ai/aiprocess.h"
 #include "game/savegame/buffers/bgsloadgamebuffer.h"
 #include "shared/magic/spellitem.h"
 #include "shared/misc/bgsinventoryequipslots.h"
@@ -29,4 +29,6 @@ template BSTArrayIterator<BSTEventSink<ActorEquipManagerEvent::Event> *> & BSTAr
 template void BSTEventSource<ActorEquipManagerEvent::Event>::Notify(ActorEquipManagerEvent::Event const &);
 template TESBoundObject::InstanceData const * BGSObjectInstanceT<TESBoundObject>::QInstanceData() const;
 template BSTArrayIterator<BSTEventSink<ActorEquipManagerEvent::Event> *> BSTArray<BSTEventSink<ActorEquipManagerEvent::Event> *, BSTArrayHeapAllocator>::begin();
+template BSTArrayConstIterator<EquippedItem> BSTArray<EquippedItem, BSScrapArrayAllocator>::begin() const;
 template BSTArrayIterator<BSTEventSink<ActorEquipManagerEvent::Event> *> BSTArray<BSTEventSink<ActorEquipManagerEvent::Event> *, BSTArrayHeapAllocator>::end();
+template BSTArrayConstIterator<EquippedItem> BSTArray<EquippedItem, BSScrapArrayAllocator>::end() const;

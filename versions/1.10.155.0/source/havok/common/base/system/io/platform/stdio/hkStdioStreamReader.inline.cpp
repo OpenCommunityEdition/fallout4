@@ -4,4 +4,3 @@ class __declspec(dllexport) hkSeekableStreamReader;
 
 #include "havok/source/common/base/system/io/reader/hkstreamreader.h"
 
-

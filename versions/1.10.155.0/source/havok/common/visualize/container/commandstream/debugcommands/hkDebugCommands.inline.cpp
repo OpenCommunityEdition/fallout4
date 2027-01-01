@@ -4,4 +4,3 @@ class __declspec(dllexport) hkDebugDisplayProcess;
 
 #include "havok/common/visualize/process/hkdebugdisplayprocess.h"
 
-

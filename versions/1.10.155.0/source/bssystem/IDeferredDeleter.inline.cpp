@@ -14,3 +14,8 @@ template unsigned int BSTArray<IGCQueue *, BSTArrayHeapAllocator>::Add(IGCQueue 
 template unsigned int BSTArray<IGCQueue *, BSTArrayHeapAllocator>::AddUninitialized();
 template void BSTArray<IGCQueue *, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 template void BSTArray<IGCQueue *, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
+
+#ifdef BETAVERSION
+template bool IsInArray<IGCQueue *, ArrayEqualFunctor<IGCQueue *, IGCQueue *>, BSTArrayHeapAllocator, IGCQueue *>(BSTArray<IGCQueue *, BSTArrayHeapAllocator> const &, IGCQueue *const &, ArrayEqualFunctor<IGCQueue *, IGCQueue *> const &);
+template bool IsInArray<IGCQueue *, BSTArrayHeapAllocator, IGCQueue *>(BSTArray<IGCQueue *, BSTArrayHeapAllocator> const &, IGCQueue *const &);
+#endif

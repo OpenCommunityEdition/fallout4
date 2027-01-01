@@ -125,3 +125,8 @@ template BSTObjectArena<BSStaticTriShapeDB::Builder::DataListElem *, BSTObjectAr
 template BSTArrayIterator<BSPackedCombinedGeomDataExtra::GeomData> BSTArray<BSPackedCombinedGeomDataExtra::GeomData, BSTAlignedHeapArrayAllocator<16>::Allocator>::end();
 template BSTArrayConstIterator<BSPackedCombinedGeomDataExtra::ShapeData> BSTArray<BSPackedCombinedGeomDataExtra::ShapeData, BSTArrayHeapAllocator>::end() const;
 template BSTObjectArena<BSStaticTriShapeDB::Builder::DataListElem *, BSTObjectArenaHeapAlloc, 1024>::Iterator BSTObjectArena<BSStaticTriShapeDB::Builder::DataListElem *, BSTObjectArenaHeapAlloc, 1024>::end() const;
+
+#ifdef BETAVERSION
+template unsigned int BSTHashMapBase<BSTHashMapTraits<BSStaticTriShapeDB::CpuBuffer *, unsigned int, BSTDefaultScatterTable<BSStaticTriShapeDB::CpuBuffer *, unsigned int>>>::QSize() const;
+template unsigned int BSTScatterTableBase<BSTScatterTableTraits<BSStaticTriShapeDB::CpuBuffer *, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSStaticTriShapeDB::CpuBuffer *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSStaticTriShapeDB::CpuBuffer *, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>::QSizeImpl() const;
+#endif

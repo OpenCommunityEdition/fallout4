@@ -31,3 +31,8 @@ template bool BSTArray<ShortVert, BSScrapArrayAllocator>::InitialReserve(unsigne
 template bool BSTArray<char, BSScrapArrayAllocator>::InitialSetup(unsigned int, unsigned int);
 template bool BSTArray<ShortVert, BSScrapArrayAllocator>::InitialSetup(unsigned int, unsigned int);
 template bool BSTArray<short, BSTArrayHeapAllocator>::SetSize(unsigned int);
+
+#ifdef BETAVERSION
+template bool BSTArray<FffTriDiffMorphS, BSTArrayHeapAllocator>::SetSize(unsigned int);
+template bool BSTArray<FffTriStatMorphS, BSTArrayHeapAllocator>::SetSize(unsigned int);
+#endif

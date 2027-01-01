@@ -4,4 +4,3 @@ class __declspec(dllexport) NiTCBFloatKey;
 
 #include "gamebryo/corelibs/nianimation/nitcbfloatkey.h"
 
-

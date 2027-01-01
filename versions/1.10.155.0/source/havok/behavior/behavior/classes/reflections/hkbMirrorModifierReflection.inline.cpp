@@ -4,4 +4,3 @@ class __declspec(dllexport) hkbMirrorModifier;
 
 #include "havok/behavior/behavior/modifier/mirror/hkbmirrormodifier.h"
 
-

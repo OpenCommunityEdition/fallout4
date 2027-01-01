@@ -1311,9 +1311,6 @@
 "6": {
 "??_7hkBaseObject@f4m_14001f820@@6B@": "??_7hkBaseObject@@6B@",
 "?AddUninitialized@BSTArrayBase@@QEAAIAEAUIAllocatorFunctor@1@II@Z": "?AddUninitialized@BSTArrayBase@@QEAAIAEBUIAllocatorFunctor@1@II@Z",
-"?BSTBTreePolicy_InsertEntry@f4m_140026160@@YAXPEAUS@1@PEAPEAUChunk@1@PEAX22_N@Z": "??$InsertEntry@UNoOpFunctor@?$BSTBTreePolicy@VBSFixedString@@PEAVSetting@@UEntry@?$SettingCollectionMap@VSetting@@@@UBSTObjectArenaHeapAlloc@@$0IA@$0A@@@@?$BSTBTreePolicy@VBSFixedString@@PEAVSetting@@UEntry@?$SettingCollectionMap@VSetting@@@@UBSTObjectArenaHeapAlloc@@$0IA@$0A@@@AEAA_NAEAPEAUNode@0@AEBVBSFixedString@@AEBQEAVSetting@@AEAUNoOpFunctor@0@_N@Z",
-"?BSTBTreePolicy_SetAtImpl_2@f4m_140026160@@YAXPEAUS@1@PEAX1@Z": "?SetAtImpl@?$BSTBTreePolicy@VBSFixedString@@PEAVSetting@@UEntry@?$SettingCollectionMap@VSetting@@@@UBSTObjectArenaHeapAlloc@@$0IA@$0A@@@QEAA_NAEBVBSFixedString@@AEBQEAVSetting@@@Z",
-"?BSTObjectArenaHeapAlloc_Allocate@f4m_140026160@@YAPEAUChunk@1@PEAXI@Z": "?Allocate@BSTObjectArenaHeapAlloc@@QEBAPEAXI@Z",
 "?BSTObjectArenaScrapAllocBase_ctor@f4m_14001f380@@YAXPEAX@Z": "??0BSTObjectArenaScrapAllocBase@@QEAA@XZ",
 "?BSTObjectArenaScrapAllocBase_dtor@f4m_1400202d0@@YAXXZ": "??1BSTObjectArenaScrapAllocBase@@QEAA@XZ",
 "?BSTObjectArenaScrapAlloc_ctor@f4m_14001f380@@YAPEAXPEAX@Z": "??0BSTObjectArenaScrapAlloc@@QEAA@XZ",

@@ -170,5 +170,26 @@
 "fBS2HkScaleSC_f": "fBS2HkScaleSC",
 "vBS2HkScaleSC_f": "vBS2HkScaleSC",
 "vHk2BSScaleSC_f": "vHk2BSScaleSC"
+},
+"7": {
+"?AddUninitialized@BSTArrayBase@@QEAAIAEAUIAllocatorFunctor@1@II@Z": "?AddUninitialized@BSTArrayBase@@QEAAIAEBUIAllocatorFunctor@1@II@Z",
+"?BGSInventoryList_ForEach@Owner_14030b550@f4m_14030b550@@QEAAXPEAX@Z": "??$ForEach@VGatherKeysFunctor@@@BGSInventoryList@@QEBAXAEAVGatherKeysFunctor@@@Z",
+"?BSReadWriteLock_LockForRead@BSReadWriteLock_14030b550@f4m_14030b550@@QEAAXXZ": "?LockForRead@BSReadWriteLock@@QEAAXXZ",
+"?BSReadWriteLock_UnlockRead@BSReadWriteLock_14030b550@f4m_14030b550@@QEAAXXZ": "?UnlockRead@BSReadWriteLock@@QEAAXXZ",
+"?BSTArray_ForEach@Table_14030b550@f4m_14030b550@@QEAAXPEAX@Z": "??$ForEach@VGatherKeysFunctor@@@?$BSTArray@VBGSInventoryItem@@VBSTArrayHeapAllocator@@@@QEBA?AW4ForEachResult@BSContainer@@AEAVGatherKeysFunctor@@@Z",
+"ActorLockData_dtor": "??1ActorLockData@@QEAA@XZ",
+"BSTSmartPointerPrivate_IfHelperDummy": "?IfHelperDummy@BSTSmartPointerPrivate@@YAXXZ",
+"DAT_1438cc980": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
+"DAT_1438cce00": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
+"DAT_1458cd038": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VPathing@@U?$BSTSingletonSDMOpStaticBuffer@VPathing@@@@@@@@CAAEAPEAVPathing@@XZ@4PEAV3@EA",
+"DAT_1458e3214": "vHk2BSScaleSC+0x4",
+"DAT_1458e3218": "vHk2BSScaleSC+0x8",
+"DAT_1458e3224": "vBS2HkScaleSC+0x4",
+"DAT_1458e3228": "vBS2HkScaleSC+0x8",
+"MemoryManager_Deallocate": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
+"MemoryManager_UpdateInitState": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
+"fBS2HkScaleSC_f": "fBS2HkScaleSC",
+"vBS2HkScaleSC_f": "vBS2HkScaleSC",
+"vHk2BSScaleSC_f": "vHk2BSScaleSC"
 }
 }

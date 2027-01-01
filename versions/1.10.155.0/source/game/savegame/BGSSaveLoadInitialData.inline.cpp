@@ -6,4 +6,3 @@ class __declspec(dllexport) BGSLoadFormData;
 #include "game/savegame/bgssaveloadinitialdata.h"
 #include "game/savegame/buffers/bgsloadformbuffer.h"
 
-

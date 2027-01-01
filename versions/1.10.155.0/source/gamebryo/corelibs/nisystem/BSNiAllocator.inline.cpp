@@ -6,4 +6,3 @@ class __declspec(dllexport) MemoryManager;
 #include "bscore/memorymanager.h"
 #include "gamebryo/corelibs/nisystem/niallocator.h"
 
-

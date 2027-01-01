@@ -4,4 +4,3 @@ class __declspec(dllexport) BGSLOSData;
 
 #include "shared/los/bgslosdata.h"
 
-

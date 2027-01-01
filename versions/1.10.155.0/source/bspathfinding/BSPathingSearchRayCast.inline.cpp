@@ -33,3 +33,7 @@ template void BSTArray<BSNavmeshEdgeLocation, BSTArrayHeapAllocator>::Remove(uns
 template void BSTArray<BSPathingNode, BSTSmallArrayHeapAllocator<576>>::Swap(unsigned int, unsigned int);
 template BSTArrayConstIterator<BSPathingNode> BSTArray<BSPathingNode, BSTSmallArrayHeapAllocator<576>>::begin() const;
 template BSTArrayConstIterator<BSPathingNode> BSTArray<BSPathingNode, BSTSmallArrayHeapAllocator<576>>::end() const;
+
+#ifdef BETAVERSION
+template bool BSTArray<BSPathingNode, BSTSmallArrayHeapAllocator<576>>::CopyTo<BSPathingNode, BSTArrayHeapAllocator>(BSTArray<BSPathingNode, BSTArrayHeapAllocator> &) const;
+#endif

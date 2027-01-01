@@ -4,4 +4,3 @@ class __declspec(dllexport) BSPathingGoal;
 
 #include "bspathfinding/bspathinggoal.h"
 
-

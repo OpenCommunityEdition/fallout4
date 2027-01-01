@@ -4,4 +4,3 @@ class __declspec(dllexport) BGSSkinForm;
 
 #include "shared/formcomponents/bgsskinform.h"
 
-

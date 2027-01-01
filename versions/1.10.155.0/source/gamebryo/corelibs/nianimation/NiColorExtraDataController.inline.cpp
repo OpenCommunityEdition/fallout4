@@ -4,4 +4,3 @@ class __declspec(dllexport) NiColorExtraDataController;
 
 #include "gamebryo/corelibs/nianimation/nicolorextradatacontroller.h"
 
-

@@ -10,8 +10,16 @@ class __declspec(dllexport) NiPick;
 #include "bscore/bstscattertable.h"
 #include "bssystem/bsfixedstring.h"
 #include "gamebryo/corelibs/nicollision/nipick.h"
+#include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/tesforms/objects/tesobjectdoor.h"
+
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
 
 template bool BSTScatterTableKernel<BSTScatterTableTraits<BSFixedStringCS, char, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedStringCS>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedStringCS, char, BSTScatterTableDefaultKVStorage>>, 8>>::GetAt<char>(BSTScatterTableEntry<BSFixedStringCS, char, BSTScatterTableDefaultKVStorage> const *, unsigned int, BSFixedStringCS const &, char &) const;
 template TESObjectDOOR * GetFormAsTypeChecked<TESObjectDOOR>(TESForm *);
@@ -41,7 +49,9 @@ template void BSTScatterTableKernel<BSTScatterTableTraits<BSFixedStringCS, char,
 template bool BSTHashMapBase<BSTHashMapTraits<BSFixedStringCS, char, BSTDefaultScatterTable<BSFixedStringCS, char>>>::GetAt(BSFixedStringCS const &, char &) const;
 template BSTScatterTableEntry<BSFixedStringCS, char, BSTScatterTableDefaultKVStorage> const * BSTScatterTableKernel<BSTScatterTableTraits<BSFixedStringCS, char, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedStringCS>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedStringCS, char, BSTScatterTableDefaultKVStorage>>, 8>>::GetAt(BSTScatterTableEntry<BSFixedStringCS, char, BSTScatterTableDefaultKVStorage> const *, unsigned int, BSFixedStringCS const &) const;
 template bool BSTScatterTableBase<BSTScatterTableTraits<BSFixedStringCS, char, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedStringCS>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedStringCS, char, BSTScatterTableDefaultKVStorage>>, 8>>::GetAtImpl(BSFixedStringCS const &, char &) const;
+template struct Emit<const NiPoint3 & (NiPick::Record::*)() const, &NiPick::Record::GetIntersection>;
 template BSTScatterTableEntry<BSFixedStringCS, char, BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<BSFixedStringCS, char, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedStringCS>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedStringCS, char, BSTScatterTableDefaultKVStorage>>, 8>>::GetNewEntry(BSTScatterTableEntry<BSFixedStringCS, char, BSTScatterTableDefaultKVStorage> *);
+template struct Emit<const NiPoint3 & (NiPick::Record::*)() const, &NiPick::Record::GetNormal>;
 template BSTScatterTableEntry<BSFixedStringCS, char, BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<BSFixedStringCS, char, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedStringCS>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedStringCS, char, BSTScatterTableDefaultKVStorage>>, 8>>::HashToEntry(BSTScatterTableEntry<BSFixedStringCS, char, BSTScatterTableDefaultKVStorage> *, unsigned int);
 template BSTScatterTableEntry<BSFixedStringCS, char, BSTScatterTableDefaultKVStorage> const * BSTScatterTableKernel<BSTScatterTableTraits<BSFixedStringCS, char, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedStringCS>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedStringCS, char, BSTScatterTableDefaultKVStorage>>, 8>>::HashToEntry(BSTScatterTableEntry<BSFixedStringCS, char, BSTScatterTableDefaultKVStorage> const *, unsigned int) const;
 template unsigned int BSTScatterTableKernel<BSTScatterTableTraits<BSFixedStringCS, char, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedStringCS>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedStringCS, char, BSTScatterTableDefaultKVStorage>>, 8>>::HashToIndex(unsigned int) const;

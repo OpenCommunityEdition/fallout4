@@ -1138,33 +1138,6 @@ EnchantmentItem* EnchantmentItem_ScalarDeletingDestructor(EnchantmentItem* objec
 }
 }   // namespace f4m_140074920
 
-// @f4 0x140074c40
-// MagicItem::IsPoison   magicitem.h:315
-namespace f4m_140074c40 {
-// MagicItem_IsPoison: 24 bytes.
-// Read it with `python3 f4check.py --disasm 0x140074c40` (from your own executable),
-// write it below, then check with `python3 f4check.py starter.cpp --pack .`
-
-// The object is an EnchantmentItem (src: RTTI); only its vtable pointer is modelled,
-// the shared headers do not define the class yet.
-struct EnchantmentItem;
-
-struct EnchantmentItemVTable
-{
-    int (*entries[104])(EnchantmentItem*);
-};
-
-struct EnchantmentItem
-{
-    EnchantmentItemVTable* vtable;
-};
-
-bool MagicItem_IsPoison(EnchantmentItem* item)
-{
-    return item->vtable->entries[103](item) == 5;
-}
-}   // namespace f4m_140074c40
-
 // @f4 0x1429a4170
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryD   bsresourcestreamer.h:162
 namespace f4m_1429a4180 {

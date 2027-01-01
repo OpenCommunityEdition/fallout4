@@ -69,3 +69,7 @@ template void BSTEventSource<BinkMovieStoppedPlayingEvent>::UnregisterSink(BSTEv
 template void std::unique_ptr<nsPlayBinkMenu::InitDataMessage, std::default_delete<nsPlayBinkMenu::InitDataMessage>>::_Delete();
 template std::default_delete<nsPlayBinkMenu::InitDataMessage> & std::_Unique_ptr_base<nsPlayBinkMenu::InitDataMessage, std::default_delete<nsPlayBinkMenu::InitDataMessage>, 1>::get_deleter();
 template nsPlayBinkMenu::InitDataMessage * std::unique_ptr<nsPlayBinkMenu::InitDataMessage, std::default_delete<nsPlayBinkMenu::InitDataMessage>>::release();
+
+#ifdef BETAVERSION
+template nsPlayBinkMenu::InitDataMessage * std::unique_ptr<nsPlayBinkMenu::InitDataMessage, std::default_delete<nsPlayBinkMenu::InitDataMessage>>::get() const;
+#endif

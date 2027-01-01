@@ -1,5 +1,9 @@
 // The inline functions and templates of headers that the original's compiler wrote out for MovementControllerAI.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+#ifdef BETAVERSION
+class __declspec(dllexport) MovementAgent;
+#endif
+
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstobjectarena.h"
@@ -115,3 +119,7 @@ template void BSTPointerAndFlags<BSTSmartPointer<MovementAgent, BSTSmartPointerI
 template void BSTPointerAndFlags<BSTSmartPointer<MovementArbiter, BSTSmartPointerIntrusiveRefCount>, 1>::SetFlag(unsigned int, bool);
 template BSTArrayConstIterator<BSTTuple<unsigned int, unsigned int>> BSTArray<BSTTuple<unsigned int, unsigned int>, BSScrapArrayAllocator>::begin() const;
 template BSTArrayConstIterator<BSTTuple<unsigned int, unsigned int>> BSTArray<BSTTuple<unsigned int, unsigned int>, BSScrapArrayAllocator>::end() const;
+
+#ifdef BETAVERSION
+template bool BSTArray<BSTTuple<unsigned int, unsigned int>, BSScrapArrayAllocator>::AppendTo<BSTTuple<unsigned int, unsigned int>, BSScrapArrayAllocator>(BSTArray<BSTTuple<unsigned int, unsigned int>, BSScrapArrayAllocator> &) const;
+#endif

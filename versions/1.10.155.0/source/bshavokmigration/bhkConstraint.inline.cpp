@@ -1,0 +1,20 @@
+// The inline functions and templates of headers that the original's compiler wrote out for bhkConstraint.cpp, because its code used them.
+// Once the code there uses them itself, their lines can go.
+#ifdef BETAVERSION
+class __declspec(dllexport) hkpSpringDamperConstraintMotor;
+class __declspec(dllexport) hkpVelocityConstraintMotor;
+#endif
+
+#ifdef BETAVERSION
+#include "gamebryo/corelibs/nimain/nistream.h"
+#include "gamebryo/corelibs/nisystem/nibinarystream.h"
+#include "havok/source/common/base/types/hkbasetypes.h"
+#include "havok/source/physics/constraint/motor/hkpconstraintmotor.h"
+#include "havok/source/physics/constraint/motor/springdamper/hkpspringdamperconstraintmotor.h"
+#include "havok/source/physics/constraint/motor/velocity/hkpvelocityconstraintmotor.h"
+#endif
+
+#ifdef BETAVERSION
+template void NiBinaryStreamSave<hkEnum<hkpConstraintMotor::MotorType, signed char>>(NiBinaryStream &, hkEnum<hkpConstraintMotor::MotorType, signed char> const *, unsigned int);
+template void NiStreamSaveBinary<hkEnum<hkpConstraintMotor::MotorType, signed char>>(NiStream &, hkEnum<hkpConstraintMotor::MotorType, signed char> const &);
+#endif

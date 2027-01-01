@@ -4,4 +4,3 @@ class __declspec(dllexport) BSDoorHavokController;
 
 #include "game/ai/bsdoorhavokcontroller.h"
 
-

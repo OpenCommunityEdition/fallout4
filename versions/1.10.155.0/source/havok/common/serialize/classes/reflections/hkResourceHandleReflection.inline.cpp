@@ -5,4 +5,3 @@ class __declspec(dllexport) hkMemoryResourceHandle;
 
 #include "havok/common/serialize/resourcedatabase/hkresourcehandle.h"
 
-

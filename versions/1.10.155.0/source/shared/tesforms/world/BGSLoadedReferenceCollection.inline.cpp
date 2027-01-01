@@ -6,10 +6,8 @@ class __declspec(dllexport) NiPoint3;
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
-#include "shared/misc/bgsinventorylist.h"
 #include "shared/tesforms/world/bgsloadedreferencecollection.h"
 
-template void BGSInventoryList::ForEach<FindObjectIterator>(FindObjectIterator &) const;
 template LoadedReferenceMap *&& std::move<LoadedReferenceMap *&>(LoadedReferenceMap *&);
 template BSScrapArray<LoadedReferenceMap *>::BSScrapArray(unsigned int);
 template BSScrapArray<FindObjectIterator::ObjectData>::BSScrapArray<FindObjectIterator::ObjectData>();

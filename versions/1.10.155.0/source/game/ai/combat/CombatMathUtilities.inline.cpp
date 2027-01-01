@@ -1334,6 +1334,7 @@ template void CombatMathUtilities::LoadShape<CombatMathUtilities::Cone>(BGSLoadG
 template void CombatMathUtilities::LoadShape<CombatMathUtilities::HalfSpace>(BGSLoadGameBuffer *, CombatMathUtilities::Shape &);
 template void CombatMathUtilities::LoadShape<CombatMathUtilities::Point>(BGSLoadGameBuffer *, CombatMathUtilities::Shape &);
 template void CombatMathUtilities::LoadShape<CombatMathUtilities::Sphere>(BGSLoadGameBuffer *, CombatMathUtilities::Shape &);
+template unsigned int RemoveAllEqual<CombatMathUtilities::GenericShape, bool (*)(CombatMathUtilities::GenericShape const &, unsigned short), BSTSmallArrayHeapAllocator<320>, unsigned short>(BSTArray<CombatMathUtilities::GenericShape, BSTSmallArrayHeapAllocator<320>> &, unsigned short const &, bool (*const &)(CombatMathUtilities::GenericShape const &, unsigned short));
 template void CombatMathUtilities::SaveShape<CombatMathUtilities::SweptShape<CombatMathUtilities::SweptShape<CombatMathUtilities::AABB>>>(BGSSaveGameBuffer *, CombatMathUtilities::Shape const &);
 template void CombatMathUtilities::SaveShape<CombatMathUtilities::SweptShape<CombatMathUtilities::SweptShape<CombatMathUtilities::Box>>>(BGSSaveGameBuffer *, CombatMathUtilities::Shape const &);
 template void CombatMathUtilities::SaveShape<CombatMathUtilities::SweptShape<CombatMathUtilities::SweptShape<CombatMathUtilities::Capsule>>>(BGSSaveGameBuffer *, CombatMathUtilities::Shape const &);

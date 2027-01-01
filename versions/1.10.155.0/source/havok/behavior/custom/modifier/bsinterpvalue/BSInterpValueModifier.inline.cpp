@@ -4,4 +4,3 @@ class __declspec(dllexport) BSInterpValueModifier;
 
 #include "havok/behavior/custom/modifier/bsinterpvalue/bsinterpvaluemodifier.h"
 
-

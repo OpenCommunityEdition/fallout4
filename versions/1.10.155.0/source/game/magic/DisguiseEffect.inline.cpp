@@ -4,4 +4,3 @@ class __declspec(dllexport) DetectionListener;
 
 #include "game/ai/detection/detectionlistener.h"
 
-

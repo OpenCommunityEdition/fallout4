@@ -1609,76 +1609,6 @@ void* BSTArray_scalar_deleting_destructor(void* object, uint32_t flags)
 }
 }   // namespace f4m_140174150
 
-// @f4 0x1401741a0
-// BSTScatterTableEntry<NiPointer<NiAVObject>,BSTArray<NiPointer<NiAVObject>,BSTArrayHeapAllocator> *,BSTScatterTableDefaultKVStorage>::`scalar deleting destructor'
-namespace f4m_1401741b0 {
-extern MemoryManager DAT_1438cc980;
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-	volatile long m_uiRefCount;
-};
-
-struct Object
-{
-	NiRefObject* p0;
-	char pad08[0x8];
-	unsigned __int64 u10;
-};
-
-
-Object* BSTScatterTableEntry_scalar_deleting_destructor(Object* apThis, unsigned int auiFlags)
-{
-	apThis->u10 = 0;
-	if (NiRefObject* p0 = apThis->p0)
-	{
-		if (_InterlockedDecrement(&p0->m_uiRefCount) == 0)
-			p0->DeleteThis();
-	}
-	if (auiFlags & 1)
-	{
-		if (DAT_1438cce00 != 2)
-			MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-		DAT_1438cc980.Deallocate(apThis, false);
-	}
-	return apThis;
-}
-}   // namespace f4m_1401741b0
-
-// @f4 0x140174270
-// NiPointer<NiAVObject>::`scalar deleting destructor'
-namespace f4m_140174280 {
-extern "C" {
-extern uint32_t DAT_1438cce00;
-extern uint8_t DAT_1438cc980[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
-static inline void HeapFree(void* ptr) {
-    if (DAT_1438cce00 != 2) {
-        MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-    }
-    MemoryManager_Deallocate(DAT_1438cc980, ptr, 0);
-}
-
-void* NiPointer_scalar_deleting_destructor(void** self, uint32_t flags) {
-    void** ref = static_cast<void**>(self[0]);
-    if (ref != nullptr && _InterlockedDecrement(reinterpret_cast<long*>(reinterpret_cast<uint8_t*>(ref) + 8)) == 0) {
-        typedef void (*ReleaseFn)(void*);
-        reinterpret_cast<ReleaseFn*>(ref[0])[1](ref);
-    }
-    if (flags & 1) {
-        HeapFree(self);
-    }
-    return self;
-}
-}   // namespace f4m_140174280
-
 // @f4 0x1401742e0
 // BGSHavokGeometryAttach::ActionPolicy::`scalar deleting destructor'
 namespace f4m_1401742f0 {
@@ -2473,46 +2403,6 @@ void* BGSNamedNodeAttach_GetNodeFromSuffix(Owner* self)
     return NULL;
 }
 }   // namespace f4m_140175060
-
-// @f4 0x1401750d0
-// BSFlattenedBoneRef::GetWorldTransform   bsflattenedbonetree.h:799
-namespace f4m_1401750e0 {
-extern "C" char NiTransform_IDENTITY;
-
-struct Entry
-{
-    char pad000[0x88];
-    void* m_p88;
-};
-
-struct Owner
-{
-    char pad000[0x148];
-    char* m_pTable;
-};
-
-struct Self
-{
-    Owner* m_p0;
-    int m_iIndex;
-};
-
-char* BSFlattenedBoneRef_GetWorldTransform(Self* self)
-{
-    Owner* p = self->m_p0;
-    if (p != NULL)
-    {
-        int index = self->m_iIndex;
-        if (index >= 0)
-        {
-            Entry* e = (Entry*)(p->m_pTable + (long long)index * 0xA0);
-            return e->m_p88 != NULL ? (char*)e->m_p88 + 0x70 : (char*)e + 0x40;
-        }
-        return (char*)p + 0x70;
-    }
-    return &NiTransform_IDENTITY;
-}
-}   // namespace f4m_1401750e0
 
 // @f4 0x1401751b0
 // BGSMultiTechniqueAttach::Instantiate   bgsattachtechniques.cpp:955

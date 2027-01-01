@@ -4,4 +4,3 @@ class __declspec(dllexport) NiColorKey;
 
 #include "gamebryo/corelibs/nianimation/nicolorkey.h"
 
-

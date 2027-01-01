@@ -2,19 +2,11 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) TESCombatStyle;
 
-#include "shared/fileio/tesfile.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesformdef.h"
 #include "shared/tesforms/objects/tescombatstyle.h"
 #include "shared/tesforms/objects/tesobjectdef.h"
 
-template bool TESFile::GetChunkDataStruct<CombatStyleCloseRangeData>(CombatStyleCloseRangeData &);
-template bool TESFile::GetChunkDataStruct<CombatStyleCoverData>(CombatStyleCoverData &);
-template bool TESFile::GetChunkDataStruct<CombatStyleFlightData>(CombatStyleFlightData &);
-template bool TESFile::GetChunkDataStruct<CombatStyleGeneralData>(CombatStyleGeneralData &);
-template bool TESFile::GetChunkDataStruct<CombatStyleLongRangeData>(CombatStyleLongRangeData &);
-template bool TESFile::GetChunkDataStruct<CombatStyleMeleeData>(CombatStyleMeleeData &);
-template bool TESFile::GetChunkDataStruct<CombatStyleRangedData>(CombatStyleRangedData &);
 template ConcreteFormFactory<TESCombatStyle, 83>::ConcreteFormFactory(char const *);
 template ConcreteObjectFormFactory<TESCombatStyle, 83, 25, 4>::ConcreteObjectFormFactory(char const *);
 template ConcreteFormFactory<TESCombatStyle, 83>::~ConcreteFormFactory<TESCombatStyle, 83>();

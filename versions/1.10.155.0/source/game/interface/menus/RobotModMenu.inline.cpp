@@ -13,23 +13,19 @@ namespace BuildABot { class __declspec(dllexport) ModTreeNode; }
 #include "bsmenu/bsuimessagedata.h"
 #include "bsmenu/iuimessagedata.h"
 #include "game/interface/buildabot.h"
-#include "game/interface/menus/workbenchmenubase.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
 #include "shared/ai/actorvalue.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/tesforms/character/bgskeyword.h"
 #include "shared/tesforms/gameplay/bgsdamagetype.h"
-#include "shared/tesforms/objects/bgsconstructibleobject.h"
 #include "shared/tesforms/objects/bgsmod_object.h"
 #include "shared/tesforms/objects/tesobject.h"
 #include "shared/tesforms/objects/tesobjectweap.h"
 
-template unsigned int BSTArray<WorkbenchMenuBase::ModChoiceData, BSTArrayHeapAllocator>::Add<BGSConstructibleObject *, BGSMod::Attachment::Mod *, unsigned char, unsigned char>(BGSConstructibleObject *, BGSMod::Attachment::Mod *, unsigned char, unsigned char);
 template unsigned int BSTArray<BSTTuple<TESObjectWEAP *, unsigned int>, BSTArrayHeapAllocator>::Add<TESObjectWEAP *, unsigned int>(TESObjectWEAP *, unsigned int);
 template BGSDamageType * BSBetaDyncast<BGSDamageType *, TESForm *>(TESForm *);
 template BSUIMessageData const * BSBetaDyncast<BSUIMessageData const *, IUIMessageData const *>(IUIMessageData const *);
 template void BSTArray<BSTTuple<unsigned int, float>, BSScrapArrayAllocator>::ConstructItems<BSTTuple<unsigned int, float> const &>(unsigned int, unsigned int, BSTTuple<unsigned int, float> const &);
-template void BSTArray<WorkbenchMenuBase::ModChoiceData, BSTArrayHeapAllocator>::ConstructItems<BGSConstructibleObject *, BGSMod::Attachment::Mod *, unsigned char, unsigned char>(unsigned int, unsigned int, BGSConstructibleObject *, BGSMod::Attachment::Mod *, unsigned char, unsigned char);
 template void BSTArray<BSTTuple<TESObjectWEAP *, unsigned int>, BSTArrayHeapAllocator>::ConstructItems<TESObjectWEAP *, unsigned int>(unsigned int, unsigned int, TESObjectWEAP *, unsigned int);
 template unsigned int Find<BuildABot::ModTreeNode *, ArrayEqualFunctor<BuildABot::ModTreeNode *, BuildABot::ModTreeNode *>, BSTObjectArenaScrapAlloc, BuildABot::ModTreeNode *, 32>(BSTObjectArena<BuildABot::ModTreeNode *, BSTObjectArenaScrapAlloc, 32> const &, BuildABot::ModTreeNode *const &, ArrayEqualFunctor<BuildABot::ModTreeNode *, BuildABot::ModTreeNode *> const &);
 template unsigned int Find<BuildABot::ModTreeNode *, BSTObjectArenaScrapAlloc, BuildABot::ModTreeNode *, 32>(BSTObjectArena<BuildABot::ModTreeNode *, BSTObjectArenaScrapAlloc, 32> const &, BuildABot::ModTreeNode *const &);
@@ -51,7 +47,6 @@ template BSTTuple<NiAVObject *, BGSKeyword const *> && std::move<BSTTuple<NiAVOb
 template BSTArray<BSTTuple<unsigned int, float>, BSTArrayHeapAllocator>::BSTArray<BSTTuple<unsigned int, float>, BSTArrayHeapAllocator>();
 template BSTArray<BSTTuple<TESBoundObject *, unsigned int>, BSTArrayHeapAllocator>::BSTArray(BSTArray<BSTTuple<TESBoundObject *, unsigned int>, BSTArrayHeapAllocator> const &);
 template BSTArray<BSTTuple<TESObjectWEAP *, unsigned int>, BSTArrayHeapAllocator>::BSTArray<BSTTuple<TESObjectWEAP *, unsigned int>, BSTArrayHeapAllocator>();
-template BSTArray<WorkbenchMenuBase::ModChoiceData, BSTArrayHeapAllocator>::BSTArray<WorkbenchMenuBase::ModChoiceData, BSTArrayHeapAllocator>();
 template BSTDefaultScatterTable<NiAVObject *, BuildABot::ModTreeNode *>::BSTDefaultScatterTable<NiAVObject *, BuildABot::ModTreeNode *>();
 template BSTDefaultScatterTable<BGSKeyword const *, unsigned int>::BSTDefaultScatterTable<BGSKeyword const *, unsigned int>();
 template BSTHashMap<NiAVObject *, BuildABot::ModTreeNode *, BSTDefaultScatterTable>::BSTHashMap<NiAVObject *, BuildABot::ModTreeNode *, BSTDefaultScatterTable>();
@@ -79,7 +74,6 @@ template BSTObjectArena<BuildABot::ModTreeNode *, BSTObjectArenaScrapAlloc, 32>:
 template BSTObjectArena<BuildABot::ModTreeNode *, BSTObjectArenaScrapAlloc, 32>::Iterator::Iterator(BSTObjectArena<BuildABot::ModTreeNode *, BSTObjectArenaScrapAlloc, 32>::Iterator const &);
 template BSTObjectArena<BuildABot::ModTreeNode *, BSTObjectArenaScrapAlloc, 32>::Page::Page(BSTObjectArena<BuildABot::ModTreeNode *, BSTObjectArenaScrapAlloc, 32>::Page **&);
 template BSTArray<BSTTuple<TESObjectWEAP *, unsigned int>, BSTArrayHeapAllocator>::~BSTArray<BSTTuple<TESObjectWEAP *, unsigned int>, BSTArrayHeapAllocator>();
-template BSTArray<WorkbenchMenuBase::ModChoiceData, BSTArrayHeapAllocator>::~BSTArray<WorkbenchMenuBase::ModChoiceData, BSTArrayHeapAllocator>();
 template BSTDefaultScatterTable<NiAVObject *, BuildABot::ModTreeNode *>::~BSTDefaultScatterTable<NiAVObject *, BuildABot::ModTreeNode *>();
 template BSTDefaultScatterTable<BGSKeyword const *, unsigned int>::~BSTDefaultScatterTable<BGSKeyword const *, unsigned int>();
 template BSTHashMap<NiAVObject *, BuildABot::ModTreeNode *, BSTDefaultScatterTable>::~BSTHashMap<NiAVObject *, BuildABot::ModTreeNode *, BSTDefaultScatterTable>();
@@ -188,3 +182,7 @@ template BSTObjectArena<BuildABot::ModTreeNode *, BSTObjectArenaScrapAlloc, 32>:
 template BSTArrayConstIterator<BGSMod::Attachment::Mod const *> BSTArray<BGSMod::Attachment::Mod const *, BSTArrayHeapAllocator>::end() const;
 template BSTArrayIterator<BSTTuple<unsigned int, float>> BSTArray<BSTTuple<unsigned int, float>, BSTArrayHeapAllocator>::end();
 template BSTObjectArena<BuildABot::ModTreeNode *, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<BuildABot::ModTreeNode *, BSTObjectArenaScrapAlloc, 32>::end() const;
+
+#ifdef BETAVERSION
+template void BSTObjectArena<BuildABot::ModTreeNode *, BSTObjectArenaScrapAlloc, 32>::ClearFront(bool);
+#endif

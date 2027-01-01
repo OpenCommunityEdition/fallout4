@@ -1,5 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BGSTESQuestBindings.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+namespace GameScript { class __declspec(dllexport) QuestCallbackMgr; }
+
 #include "bscore/bstsingleton.h"
 #include "game/script/eventhandlers/bgsgamescriptquestcallbackmgr.h"
 

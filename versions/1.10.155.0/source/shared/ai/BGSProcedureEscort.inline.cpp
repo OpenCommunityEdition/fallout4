@@ -27,3 +27,7 @@ template PathingRequest * BSTSmartPointer<PathingRequest, BSTSmartPointerIntrusi
 template PathingRequest * BSTSmartPointerIntrusiveRefCount<PathingRequest>::Acquire(PathingRequest *);
 template PathingRequest * BSTSmartPointer<PathingRequest, BSTSmartPointerIntrusiveRefCount>::GetPtr() const;
 template void BSTSmartPointerIntrusiveRefCount<PathingRequest>::Release(PathingRequest *);
+
+#ifdef BETAVERSION
+template bool BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount>::operator==(BSPathingRequest const *) const;
+#endif

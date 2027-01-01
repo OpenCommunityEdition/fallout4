@@ -10,11 +10,9 @@ class __declspec(dllexport) OldScreenEffectControl;
 #include "bscore/bstglobalevent.h"
 #include "bscore/bstpoint2.h"
 #include "bscore/bstpointbase.h"
-#include "bscore/bstsingleton.h"
 #include "bscore/bstvalueevent.h"
 #include "game/interface/hud/hudevents.h"
 #include "game/interface/interface3drenderer.h"
-#include "game/interface/pipboymanager.h"
 #include "shared/misc/oldscreeneffectcontrol.h"
 
 template void BSTGlobalEvent::Notify<IsPipboyActiveEvent>(IsPipboyActiveEvent const &);
@@ -27,16 +25,10 @@ template BSTPoint2<float, BSTPointDefaultOps<float>>::BSTPoint2(float, float);
 template BSTPoint2<float, BSTPointDefaultOps<float>>::BSTPoint2<float, BSTPointDefaultOps<float>>();
 template BSTPoint2Base<float>::BSTPoint2Base(float, float);
 template BSTPoint2Base<float>::BSTPoint2Base<float>();
-template BSTSingletonSDM<PipboyManager, BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM<PipboyManager, BSTSingletonSDMOpStaticBuffer>();
-template BSTSingletonSDMBase<BSTSDMTraits<PipboyManager, BSTSingletonSDMOpStaticBuffer<PipboyManager>>>::BSTSingletonSDMBase<BSTSDMTraits<PipboyManager, BSTSingletonSDMOpStaticBuffer<PipboyManager>>>();
-template BSTSingletonSDMOpStaticBuffer<PipboyManager>::BSTSingletonSDMOpStaticBuffer<PipboyManager>();
 template BSTValueEventSource<IsPipboyActiveEvent>::BSTValueEventSource(bool const &);
 template BSTArrayConstIterator<BSTEventSink<IsPipboyActiveEvent> *>::~BSTArrayConstIterator<BSTEventSink<IsPipboyActiveEvent> *>();
 template BSTArrayIterator<BSTEventSink<IsPipboyActiveEvent> *>::~BSTArrayIterator<BSTEventSink<IsPipboyActiveEvent> *>();
 template BSTEventSink<BSTValueRequestEvent<IsPipboyActiveEvent>>::~BSTEventSink<BSTValueRequestEvent<IsPipboyActiveEvent>>();
-template BSTSingletonSDM<PipboyManager, BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM<PipboyManager, BSTSingletonSDMOpStaticBuffer>();
-template BSTSingletonSDMBase<BSTSDMTraits<PipboyManager, BSTSingletonSDMOpStaticBuffer<PipboyManager>>>::~BSTSingletonSDMBase<BSTSDMTraits<PipboyManager, BSTSingletonSDMOpStaticBuffer<PipboyManager>>>();
-template BSTSingletonSDMOpStaticBuffer<PipboyManager>::~BSTSingletonSDMOpStaticBuffer<PipboyManager>();
 template BSTValueEventSource<IsPipboyActiveEvent>::~BSTValueEventSource<IsPipboyActiveEvent>();
 template bool BSTArrayConstIterator<BSTEventSink<IsPipboyActiveEvent> *>::operator!=(BSTArrayConstIterator<BSTEventSink<IsPipboyActiveEvent> *> const &) const;
 template BSTEventSink<IsPipboyActiveEvent> *& BSTArrayIterator<BSTEventSink<IsPipboyActiveEvent> *>::operator*() const;

@@ -4,4 +4,3 @@ class __declspec(dllexport) hkMemoryTracker;
 
 #include "havok/common/base/memory/tracker/hkmemorytracker.h"
 
-

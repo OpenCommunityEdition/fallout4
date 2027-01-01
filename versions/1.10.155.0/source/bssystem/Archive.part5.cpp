@@ -3252,24 +3252,6 @@ void QuickSortHashArray(BSHash** apHashArray, int aiLeft, int aiRight)
 }
 }   // namespace f4m_141b5f6a0
 
-// @f4 0x141b5fac0
-// BSArchive::BSArchive   bsarchive.h:436
-namespace f4m_141b5fad0 {
-struct Object
-{
-	char pad00[0x28];
-	unsigned __int64 u28;
-};
-void BSArchiveHeader_ctor(Object* apThis);
-
-Object* BSArchive_ctor(Object* apThis)
-{
-	BSArchiveHeader_ctor(apThis);
-	apThis->u28 = 0;
-	return apThis;
-}
-}   // namespace f4m_141b5fad0
-
 // @f4 0x141b5fd60
 // BSTArray<BSHash *,BSTArrayHeapAllocator>::`scalar deleting destructor'
 namespace f4m_141b5fd70 {
@@ -3329,60 +3311,6 @@ void* BSTArray_scalar_deleting_destructor_2(void* apArg1, int apArg2)
     return apArg1;
 }
 }   // namespace f4m_141b5fdf0
-
-// @f4 0x141b5feb0
-// Archive::`scalar deleting destructor'
-namespace f4m_141b5fec0 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager DAT_1438cc980;  // the heap manager singleton
-extern int DAT_1438cce00;            // its construction state, 2 once constructed
-
-class Archive;
-
-void Archive_dtor(Archive* object);  // Archive's destructor
-
-// src: RTTI (slot 0 of Archive's vtable, .?AVArchive@@: its scalar deleting destructor, written out). Destroys the object and
-// returns its memory to the engine heap when bit 0 of flags is set.
-void* ScalarDeletingDestructor(Archive* object, unsigned int flags)
-{
-    Archive_dtor(object);
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        DAT_1438cc980.Deallocate(object, false);
-    }
-    return object;
-}
-}   // namespace f4m_141b5fec0
-
-// @f4 0x141b5ff10
-// ArchiveFile::`scalar deleting destructor'
-namespace f4m_141b5ff20 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager DAT_1438cc980;  // the heap manager singleton
-extern int DAT_1438cce00;            // its construction state, 2 once constructed
-
-class ArchiveFile;
-
-void ArchiveFile_dtor(ArchiveFile* object);  // ArchiveFile's destructor
-
-// src: RTTI (slot 0 of ArchiveFile's vtable, .?AVArchiveFile@@: its scalar deleting destructor, written out). Destroys the object and
-// returns its memory to the engine heap when bit 0 of flags is set.
-void* ScalarDeletingDestructor(ArchiveFile* object, unsigned int flags)
-{
-    ArchiveFile_dtor(object);
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        DAT_1438cc980.Deallocate(object, false);
-    }
-    return object;
-}
-}   // namespace f4m_141b5ff20
 
 // @f4 0x141b5ff70
 // CompressedArchiveFile::`scalar deleting destructor'
@@ -3450,42 +3378,6 @@ bool Object141b60600::IsSkipped() const
 }
 }   // namespace f4m_141b60600
 
-// @f4 0x141b60670
-// ArchiveManager::QMasterFilePath   archive.h:156
-namespace f4m_141b60680 {
-extern char ArchiveManager_sMasterFilePath;
-
-class BGSProcedureRangeExecState
-{
-public:
-    const void* ArchiveManager_QMasterFilePath() const;
-};
-
-const void* BGSProcedureRangeExecState::ArchiveManager_QMasterFilePath() const
-{
-    return &ArchiveManager_sMasterFilePath;
-}
-}   // namespace f4m_141b60680
-
-// @f4 0x141b60680
-// BSArchive::QRetainDirectoryNames   bsarchive.h:448
-namespace f4m_141b60690 {
-struct Object_141b60690
-{
-    uint32_t BSArchive_QRetainDirectoryNames() const;
-
-    uint8_t unk00[0xC];
-    uint32_t unkBits : 3; // 0x0C
-    uint32_t flag : 1;    // bit 3
-};
-
-// Returns flag bit 3.
-uint32_t Object_141b60690::BSArchive_QRetainDirectoryNames() const
-{
-    return flag;
-}
-}   // namespace f4m_141b60690
-
 // @f4 0x141b60690
 // Archive::QRetainDirectoryStringTable   archive.h:241
 namespace f4m_141b606a0 {
@@ -3496,44 +3388,6 @@ bool Archive_QRetainDirectoryStringTable(const char* self) {
     return ArchiveManager_iRetainDirectoryStringTable ? true : false;
 }
 }   // namespace f4m_141b606a0
-
-// @f4 0x141b606c0
-// BSArchive::QRetainFileNameOffsets   bsarchive.h:452
-namespace f4m_141b606d0 {
-struct Object_141b606d0
-{
-    uint32_t BSArchive_QRetainFileNameOffsets() const;
-
-    uint8_t unk00[0xC];
-    uint32_t unkBits : 5; // 0x0C
-    uint32_t flag : 1;    // bit 5
-};
-
-// Returns flag bit 5.
-uint32_t Object_141b606d0::BSArchive_QRetainFileNameOffsets() const
-{
-    return flag;
-}
-}   // namespace f4m_141b606d0
-
-// @f4 0x141b606d0
-// BSArchive::QRetainFileNames   bsarchive.h:450
-namespace f4m_141b606e0 {
-struct Object_141b606e0
-{
-    uint32_t BSArchive_QRetainFileNames() const;
-
-    uint8_t unk00[0xC];
-    uint32_t unkBits : 4; // 0x0C
-    uint32_t flag : 1;    // bit 4
-};
-
-// Returns flag bit 4.
-uint32_t Object_141b606e0::BSArchive_QRetainFileNames() const
-{
-    return flag;
-}
-}   // namespace f4m_141b606e0
 
 // @f4 0x141b606e0
 // Archive::QRetainFilenameOffsetTable   archive.h:243
@@ -3567,25 +3421,6 @@ bool Archive::QRetainFilenameStringTable()
     return result;
 }
 }   // namespace f4m_141b60720
-
-// @f4 0x141b60740
-// BSArchive::QRetainStringsDuringStartup   bsarchive.h:456
-namespace f4m_141b60750 {
-struct Object_141b60750
-{
-    uint32_t BSArchive_QRetainStringsDuringStartup() const;
-
-    uint8_t unk00[0xC];
-    uint32_t unkBits : 7; // 0x0C
-    uint32_t flag : 1;    // bit 7
-};
-
-// Returns flag bit 7.
-uint32_t Object_141b60750::BSArchive_QRetainStringsDuringStartup() const
-{
-    return flag;
-}
-}   // namespace f4m_141b60750
 
 // @f4 0x141b609f0
 // BSHash::WildCardCompare   bsarchive.h:126

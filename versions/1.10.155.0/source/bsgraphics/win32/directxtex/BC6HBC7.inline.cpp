@@ -4,4 +4,3 @@ namespace DirectX { class __declspec(dllexport) INTColor; }
 
 #include "bsgraphics/win32/directxtex/bc.h"
 
-

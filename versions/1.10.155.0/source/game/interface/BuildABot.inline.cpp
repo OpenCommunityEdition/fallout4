@@ -6,6 +6,7 @@ class __declspec(dllexport) BGSLoadGameBuffer;
 class __declspec(dllexport) BGSSaveGameBuffer;
 class __declspec(dllexport) ButtonEvent;
 namespace BGSMod { namespace Attachment { class __declspec(dllexport) Mod; } }
+class __declspec(dllexport) EquippedItem;
 class __declspec(dllexport) NiAVObject;
 class __declspec(dllexport) BSInputEventUser;
 class __declspec(dllexport) IDEvent;
@@ -27,6 +28,7 @@ class __declspec(dllexport) BGSLoadFormData;
 #include "bsdevices/controlmap.h"
 #include "bshavok/bsconnectpoint.h"
 #include "bsshader/bsfadenode.h"
+#include "game/ai/aiprocess.h"
 #include "game/interface/buildabot.h"
 #include "game/savegame/buffers/bgsloadformbuffer.h"
 #include "game/savegame/buffers/bgsloadgamebuffer.h"
@@ -37,6 +39,9 @@ class __declspec(dllexport) BGSLoadFormData;
 #include "shared/tesforms/character/bgskeyword.h"
 #include "shared/tesforms/objects/bgsmod_object.h"
 #include "shared/tesforms/objects/tesobject.h"
+#ifdef BETAVERSION
+#include "bscore/bsstring.h"
+#endif
 
 template bool operator==<BGSMod::Attachment::Mod const *, unsigned char>(BSTTuple<BGSMod::Attachment::Mod const *, unsigned char> const &, BSTTuple<BGSMod::Attachment::Mod const *, unsigned char> const &);
 template unsigned int BSTArray<BGSMod::Attachment::Mod const *, BSTArrayHeapAllocator>::Add<std::nullptr_t>(std::nullptr_t);
@@ -396,6 +401,10 @@ template void * BSTObjectArena<NiPointer<BSGeometry>, BSTObjectArenaScrapAlloc, 
 template void BSTTuple<BGSMod::Attachment::Mod const *, unsigned char>::Set(BSTTuple<BGSMod::Attachment::Mod const *, unsigned char> const &);
 template bool BSTArray<BSTTuple<BGSMod::Attachment::Mod const *, unsigned char>, BSScrapArrayAllocator>::SetAllocSize(unsigned int);
 template bool BSTHashMapBase<BSTHashMapTraits<unsigned int, unsigned char, BSTDefaultScatterTable<unsigned int, unsigned char>>>::SetAt(unsigned int const &, unsigned char const &);
+template bool BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, unsigned char, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, unsigned char, BSTScatterTableDefaultKVStorage>>, 8>>::SetAt(BSTScatterTableEntry<unsigned int, unsigned char, BSTScatterTableDefaultKVStorage> *, unsigned int, BSTScatterTableEntry<unsigned int, unsigned char, BSTScatterTableDefaultKVStorage> *);
+template bool BSTScatterTableKernel<BSTScatterTableTraits<BGSKeyword const *, BGSKeyword const *, BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<BGSKeyword const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSKeyword const *, BGSKeyword const *, BSTSetKeyValuePolicy>>, 8>>::SetAt(BSTScatterTableEntry<BGSKeyword const *, BGSKeyword const *, BSTSetKeyValuePolicy> *, unsigned int, BSTScatterTableEntry<BGSKeyword const *, BGSKeyword const *, BSTSetKeyValuePolicy> *);
+template bool BSTScatterTableKernel<BSTScatterTableTraits<BGSMod::Attachment::Mod const *, BGSMod::Attachment::Mod const *, BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<BGSMod::Attachment::Mod const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSMod::Attachment::Mod const *, BGSMod::Attachment::Mod const *, BSTSetKeyValuePolicy>>, 8>>::SetAt(BSTScatterTableEntry<BGSMod::Attachment::Mod const *, BGSMod::Attachment::Mod const *, BSTSetKeyValuePolicy> *, unsigned int, BSTScatterTableEntry<BGSMod::Attachment::Mod const *, BGSMod::Attachment::Mod const *, BSTSetKeyValuePolicy> *);
+template bool BSTScatterTableKernel<BSTScatterTableTraits<NiPointer<BSGeometry>, NiPointer<BSGeometry>, BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<NiPointer<BSGeometry>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiPointer<BSGeometry>, NiPointer<BSGeometry>, BSTSetKeyValuePolicy>>, 8>>::SetAt(BSTScatterTableEntry<NiPointer<BSGeometry>, NiPointer<BSGeometry>, BSTSetKeyValuePolicy> *, unsigned int, BSTScatterTableEntry<NiPointer<BSGeometry>, NiPointer<BSGeometry>, BSTSetKeyValuePolicy> *);
 template bool BSTScatterTableBase<BSTScatterTableTraits<unsigned int, unsigned char, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, unsigned char, BSTScatterTableDefaultKVStorage>>, 8>>::SetAtImpl(unsigned int const &, unsigned char const &);
 template bool BSTScatterTableBase<BSTScatterTableTraits<BGSKeyword const *, BGSKeyword const *, BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<BGSKeyword const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSKeyword const *, BGSKeyword const *, BSTSetKeyValuePolicy>>, 8>>::SetAtImpl(BGSKeyword const *const &, BGSKeyword const *const &);
 template bool BSTScatterTableBase<BSTScatterTableTraits<BGSMod::Attachment::Mod const *, BGSMod::Attachment::Mod const *, BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<BGSMod::Attachment::Mod const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSMod::Attachment::Mod const *, BGSMod::Attachment::Mod const *, BSTSetKeyValuePolicy>>, 8>>::SetAtImpl(BGSMod::Attachment::Mod const *const &, BGSMod::Attachment::Mod const *const &);
@@ -429,3 +438,31 @@ template BSTObjectArena<BSConnectPoint::ChildOrigin const *, BSTObjectArenaScrap
 template BSTObjectArena<BSTTuple<BGSMod::Attachment::Mod const *, unsigned char>, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<BSTTuple<BGSMod::Attachment::Mod const *, unsigned char>, BSTObjectArenaScrapAlloc, 32>::end() const;
 template BSTObjectArena<NiPointer<BSFadeNode>, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<NiPointer<BSFadeNode>, BSTObjectArenaScrapAlloc, 32>::end() const;
 template BSTObjectArena<NiPointer<BSGeometry>, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<NiPointer<BSGeometry>, BSTObjectArenaScrapAlloc, 32>::end() const;
+
+#ifdef BETAVERSION
+template BSScrapArray<BuildABot::ModTreeNode *>::BSScrapArray(unsigned int);
+template BSStringT<char, 1600, FixedLengthMemoryManagementPol>::BSStringT<char, 1600, FixedLengthMemoryManagementPol>();
+template BSTArray<BuildABot::ModTreeNode *, BSScrapArrayAllocator>::BSTArray(unsigned int);
+template FixedLengthMemoryManagementPol<char, 1600>::FixedLengthMemoryManagementPol<char, 1600>();
+template BSStringT<char, 1600, FixedLengthMemoryManagementPol>::~BSStringT<char, 1600, FixedLengthMemoryManagementPol>();
+template BSTArray<BuildABot::ModTreeNode *, BSScrapArrayAllocator>::~BSTArray<BuildABot::ModTreeNode *, BSScrapArrayAllocator>();
+template FixedLengthMemoryManagementPol<char, 1600>::~FixedLengthMemoryManagementPol<char, 1600>();
+template BuildABot::ModTreeNode *& BSTArray<BuildABot::ModTreeNode *, BSScrapArrayAllocator>::operator[](unsigned int);
+template unsigned __int64 FixedLengthMemoryManagementPol<char, 1600>::Allocate(unsigned __int64, char *&);
+template void BSTArray<BuildABot::ModTreeNode *, BSScrapArrayAllocator>::Clear(bool);
+template void BSTObjectArena<BSConnectPoint::ChildOrigin const *, BSTObjectArenaScrapAlloc, 32>::ClearFront(bool);
+template void BSTObjectArena<BSTTuple<BGSMod::Attachment::Mod const *, unsigned char>, BSTObjectArenaScrapAlloc, 32>::ClearFront(bool);
+template void BSStringT<char, 1600, FixedLengthMemoryManagementPol>::CopyFrom(unsigned __int64, char const *, unsigned __int64);
+template void FixedLengthMemoryManagementPol<char, 1600>::Deallocate(char *&);
+template void BSTArray<BuildABot::ModTreeNode *, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
+template void BSStringT<char, 1600, FixedLengthMemoryManagementPol>::Init();
+template bool BSTArray<BuildABot::ModTreeNode *, BSScrapArrayAllocator>::InitialReserve(unsigned int);
+template bool BSStringT<char, 1600, FixedLengthMemoryManagementPol>::IsEmpty() const;
+template unsigned __int64 BSStringT<char, 1600, FixedLengthMemoryManagementPol>::QLength() const;
+template unsigned __int64 BSStringT<char, 1600, FixedLengthMemoryManagementPol>::QMaxLength() const;
+template char const * BSStringT<char, 1600, FixedLengthMemoryManagementPol>::QString() const;
+template void BSStringT<char, 1600, FixedLengthMemoryManagementPol>::SetLength(unsigned __int64);
+template void BSStringT<char, 1600, FixedLengthMemoryManagementPol>::SetMaxLength(unsigned __int64);
+template BSTArrayIterator<BuildABot::ModTreeNode *> BSTArray<BuildABot::ModTreeNode *, BSScrapArrayAllocator>::begin();
+template BSTArrayIterator<BuildABot::ModTreeNode *> BSTArray<BuildABot::ModTreeNode *, BSScrapArrayAllocator>::end();
+#endif

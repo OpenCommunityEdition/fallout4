@@ -57,30 +57,6 @@ RefCell42a* NiPointer_op_assign(RefCell42a* self, RefCounted42a* next)
 }
 }   // namespace f4m_140d48a30
 
-// @f4 0x140d49670
-// BGSDismembermentManager::`scalar deleting destructor'
-namespace f4m_140d49680 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void BGSDismembermentManager_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
-void* BGSDismembermentManager_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    BGSDismembermentManager_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_140d49680
-
 // @f4 0x140d4ce60
 // BSAudioCallbacks::DoNothingPostProcessFunc   bsaudiodefines.h:46
 namespace f4m_140d4ce70 {
@@ -142,69 +118,3 @@ unsigned char IOManager_GetPaused(void* self, void* a2)
     return *(unsigned char*)((char*)self + 0x1438);
 }
 }   // namespace f4m_140d4d1f0
-
-// @f4 0x140d4d500
-// BSTSingletonSDM<BGSDismembermentManager,BSTSingletonSDMOpStaticBuffer>::InitSDM   bstsingleton.h:184
-namespace f4m_140d4d510 {
-struct Singleton;
-struct SingletonSource;
-extern Singleton* DAT_1458d4bd0;
-extern SingletonSource DAT_145aaac60;
-Singleton* BGSDismembermentManager_ctor(SingletonSource* source);
-
-// Creates the global object on first use.
-void BSTSingletonSDM_InitSDM_11()
-{
-    if (!DAT_1458d4bd0)
-        DAT_1458d4bd0 = BGSDismembermentManager_ctor(&DAT_145aaac60);
-}
-}   // namespace f4m_140d4d510
-
-// @f4 0x140d4e190
-// BSTSingletonSDMBase<BSTSDMTraits<BGSDismembermentManager,BSTSingletonSDMOpStaticBuffer<BGSDismembermentManager> > >::InitSDM   bstsingleton.h:101
-namespace f4m_140d4e1a0 {
-struct Singleton;
-struct SingletonSource;
-extern Singleton* DAT_1458d4bd0;
-extern SingletonSource DAT_145aaac60;
-Singleton* BGSDismembermentManager_ctor(SingletonSource* source);
-
-// Creates the global object on first use.
-void BSTSingletonSDMBase_InitSDM_12()
-{
-    if (!DAT_1458d4bd0)
-        DAT_1458d4bd0 = BGSDismembermentManager_ctor(&DAT_145aaac60);
-}
-}   // namespace f4m_140d4e1a0
-
-// @f4 0x140d4eee0
-// BSTSingletonSDM<BGSDismembermentManager,BSTSingletonSDMOpStaticBuffer>::KillSDM   bstsingleton.h:197
-namespace f4m_140d4eef0 {
-extern void* DAT_1458d4bd0;
-void BGSDismembermentManager_dtor(void*);
-
-void BSTSingletonSDM_KillSDM_6()
-{
-    if (DAT_1458d4bd0 != 0)
-    {
-        BGSDismembermentManager_dtor(DAT_1458d4bd0);
-        DAT_1458d4bd0 = 0;
-    }
-}
-}   // namespace f4m_140d4eef0
-
-// @f4 0x140d4fc40
-// BSTSingletonSDMBase<BSTSDMTraits<BGSDismembermentManager,BSTSingletonSDMOpStaticBuffer<BGSDismembermentManager> > >::KillSDM   bstsingleton.h:128
-namespace f4m_140d4fc50 {
-extern void* DAT_1458d4bd0;
-void BGSDismembermentManager_dtor(void*);
-
-void BSTSingletonSDMBase_KillSDM_6()
-{
-    if (DAT_1458d4bd0 != 0)
-    {
-        BGSDismembermentManager_dtor(DAT_1458d4bd0);
-        DAT_1458d4bd0 = 0;
-    }
-}
-}   // namespace f4m_140d4fc50

@@ -4,4 +4,3 @@ class __declspec(dllexport) BSBloodSplatterShaderProperty;
 
 #include "bsshader/shaders/bsbloodsplattershaderproperty.h"
 
-

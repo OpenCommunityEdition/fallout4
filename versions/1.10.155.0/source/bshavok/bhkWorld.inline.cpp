@@ -25,6 +25,9 @@
 #include "havok/source/common/base/thread/task/hktaskqueue.h"
 #include "havok/source/common/base/types/hkrefptr.h"
 #include "havok/source/physics/physics/collide/broadphase/hknpbroadphaseconfig.h"
+#ifdef BETAVERSION
+#include "havok/common/base/types/hkbasetypes.h"
+#endif
 
 template unsigned int Find<bhkIWorldStepListener *, ArrayEqualFunctor<bhkIWorldStepListener *, bhkIWorldStepListener *>, BSTArrayHeapAllocator, bhkIWorldStepListener *>(BSTArray<bhkIWorldStepListener *, BSTArrayHeapAllocator> const &, bhkIWorldStepListener *const &, unsigned int, ArrayEqualFunctor<bhkIWorldStepListener *, bhkIWorldStepListener *> const &);
 template unsigned int Find<bhkIWorldStepListener *, BSTArrayHeapAllocator, bhkIWorldStepListener *>(BSTArray<bhkIWorldStepListener *, BSTArrayHeapAllocator> const &, bhkIWorldStepListener *const &);
@@ -116,3 +119,7 @@ template int hkArrayBase<hclClothInstance *>::indexOf(hclClothInstance *const &,
 template void hkRefPtr<hkTaskQueue>::setAndDontIncrementRefCount(hkTaskQueue *);
 template void hkRefPtr<hknpBroadPhaseConfig>::setAndDontIncrementRefCount(hknpBroadPhaseConfig *);
 template hclClothInstance * hkRefPtr<hclClothInstance>::val() const;
+
+#ifdef BETAVERSION
+template hkBool hkArrayBase<hclFullClothJob>::isEmpty() const;
+#endif

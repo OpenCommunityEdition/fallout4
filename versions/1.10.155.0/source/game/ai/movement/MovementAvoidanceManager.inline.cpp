@@ -46,3 +46,7 @@ template bool BSTArray<IMovementAvoidanceManager::AvoidanceData, BSTArrayHeapAll
 template void BSTArray<BSTTuple<IMovementAvoidanceManager::AvoidanceData, float>, BSScrapArrayAllocator>::Swap(unsigned int, unsigned int);
 template BSTArrayConstIterator<IMovementAvoidanceManager::AvoidanceData> BSTArray<IMovementAvoidanceManager::AvoidanceData, BSScrapArrayAllocator>::begin() const;
 template BSTArrayConstIterator<IMovementAvoidanceManager::AvoidanceData> BSTArray<IMovementAvoidanceManager::AvoidanceData, BSScrapArrayAllocator>::end() const;
+
+#ifdef BETAVERSION
+template unsigned int BSTArray<IMovementAvoidanceManager::AvoidanceData, BSTArrayHeapAllocator>::Add(IMovementAvoidanceManager::AvoidanceData const &);
+#endif

@@ -4,4 +4,3 @@ class __declspec(dllexport) hkbScriptGenerator;
 
 #include "havok/behavior/behavior/generator/script/hkbscriptgenerator.h"
 
-

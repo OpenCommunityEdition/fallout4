@@ -12,6 +12,9 @@ class __declspec(dllexport) hknpConstraintManager;
 #include "havok/source/physics/physics/dynamics/simulation/deactivation/hknpdeactivationmanager.h"
 #include "havok/source/physics/physics/dynamics/solver/hknpconstraintsolver.h"
 #include "havok/source/physics/physics/dynamics/solver/hknpsolvervelocity.h"
+#ifdef BETAVERSION
+#include "havok/source/common/base/container/blockstream/hkblockstreambaseblock.h"
+#endif
 
 template hkFlags<hknpCsJacGridSchedulerInfo::FlagBits, int>::hkFlags<hknpCsJacGridSchedulerInfo::FlagBits, int>();
 template hknpCsAtomJacRange & hkArrayBase<hknpCsAtomJacRange>::operator[](int);
@@ -19,3 +22,7 @@ template hknpDeactivationThreadData * hkPadSpu<hknpDeactivationThreadData *>::op
 template hkAabb16 const * hkArrayBase<hkAabb16>::begin() const;
 template int hkArrayBase<hknpSolverVelocity>::getSize() const;
 template hkBool hkArrayBase<hknpDeactivatedIsland *>::isEmpty() const;
+
+#ifdef BETAVERSION
+template hkBlockStreamBase::Block *const & hkArrayBase<hkBlockStreamBase::Block *>::operator[](int) const;
+#endif

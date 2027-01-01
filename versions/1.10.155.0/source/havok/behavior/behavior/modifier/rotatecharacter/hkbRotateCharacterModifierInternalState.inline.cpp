@@ -4,4 +4,3 @@ class __declspec(dllexport) hkbRotateCharacterModifierInternalState;
 
 #include "havok/behavior/behavior/modifier/rotatecharacter/hkbrotatecharactermodifierinternalstate.h"
 
-

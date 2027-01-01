@@ -4,4 +4,3 @@ class __declspec(dllexport) BSEventEveryNEventsModifier;
 
 #include "havok/behavior/custom/modifier/bseventeverynevents/bseventeveryneventsmodifier.h"
 
-

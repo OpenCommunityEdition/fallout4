@@ -4,4 +4,3 @@ class __declspec(dllexport) NiStringExtraData;
 
 #include "gamebryo/corelibs/nimain/nistringextradata.h"
 
-

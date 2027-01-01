@@ -4,4 +4,3 @@ class __declspec(dllexport) BSPSysStripUpdateModifier;
 
 #include "bsmain/bspsysstripupdatemodifier.h"
 
-

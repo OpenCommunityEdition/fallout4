@@ -6,4 +6,3 @@ class __declspec(dllexport) NiBSPNode;
 #include "gamebryo/corelibs/nimain/nibspnode.h"
 #include "gamebryo/corelibs/nimain/niplane.h"
 
-

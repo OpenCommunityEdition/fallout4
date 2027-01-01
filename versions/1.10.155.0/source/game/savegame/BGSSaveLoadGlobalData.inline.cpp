@@ -1,6 +1,5 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BGSSaveLoadGlobalData.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
-class __declspec(dllexport) TESDataHandler;
 class __declspec(dllexport) ImageSpaceModifierInstance;
 class __declspec(dllexport) TES;
 
@@ -10,7 +9,6 @@ class __declspec(dllexport) TES;
 #include "bscore/bstscraphashmap.h"
 #include "game/savegame/buffers/bgsloadgamebuffer.h"
 #include "shared/fileio/tes.h"
-#include "shared/fileio/tesdatahandler.h"
 #include "shared/tesforms/gameplay/tesglobal.h"
 #include "shared/tesforms/world/imagespacemodifierinstance.h"
 #include "shared/tesforms/world/tesimagespacemodifier.h"

@@ -5,13 +5,11 @@ class __declspec(dllexport) TESAmmo;
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bshavok/bhkutilfunctions.h"
-#include "shared/fileio/tesfile.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesformdef.h"
 #include "shared/tesforms/objects/tesammo.h"
 #include "shared/tesforms/objects/tesobjectdef.h"
 
-template bool TESFile::GetChunkDataStruct<AMMO_SAVE_DATA>(AMMO_SAVE_DATA &);
 template BSScrapArray<bhkUtilFunctions::SystemIndexData>::BSScrapArray(unsigned int);
 template BSTArray<bhkUtilFunctions::SystemIndexData, BSScrapArrayAllocator>::BSTArray(unsigned int);
 template BSTArrayConstIterator<bhkUtilFunctions::SystemIndexData>::BSTArrayConstIterator(bhkUtilFunctions::SystemIndexData const *);

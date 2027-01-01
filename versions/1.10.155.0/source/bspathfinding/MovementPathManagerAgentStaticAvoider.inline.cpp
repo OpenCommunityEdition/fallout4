@@ -14,7 +14,9 @@ class __declspec(dllexport) MovementErrorTracker;
 #include "bssystem/bstcreatefactory.h"
 #include "bssystem/bstfactory.h"
 
+template bool BSPathingStreamRead::Read<BSTSmallArray<BSPathingAvoidNode, 1>>(BSTSmallArray<BSPathingAvoidNode, 1> &);
 template bool BSPathingStreamRead::ReadEnum<MovementPathManagerAgentStaticAvoider::STATE>(MovementPathManagerAgentStaticAvoider::STATE &);
+template bool BSPathingStreamWrite::Write<BSTSmallArray<BSPathingAvoidNode, 1>>(BSTSmallArray<BSPathingAvoidNode, 1> const &);
 template bool BSPathingStreamWrite::WriteEnum<MovementPathManagerAgentStaticAvoider::STATE>(MovementPathManagerAgentStaticAvoider::STATE);
 template AutoRegisterCreator<MovementPathManagerAgentStaticAvoider, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::AutoRegisterCreator(BSFixedString const &);
 template AutoRegisterFactory<BSTDerivedCreator<MovementPathManagerAgentStaticAvoider, MovementAgent>, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::AutoRegisterFactory(BSFixedString const &);
@@ -35,6 +37,12 @@ template MovementAgent * BSTDerivedCreator<MovementPathManagerAgentStaticAvoider
 template void BSTDerivedCreator<MovementPathManagerAgentStaticAvoider, MovementAgent>::Destroy(MovementAgent const *) const;
 template void BSTArray<BSPathingAvoidNode, BSTSmallArrayHeapAllocator<36>>::DestructItems(unsigned int, unsigned int);
 template bool BSPathingStream::Trait<BSTArray<BSPathingAvoidNode, BSTSmallArrayHeapAllocator<36>>>::Read(BSPathingStreamRead &, BSTArray<BSPathingAvoidNode, BSTSmallArrayHeapAllocator<36>> &);
+template bool BSPathingStream::Trait<BSTSmallArray<BSPathingAvoidNode, 1>>::Read(BSPathingStreamRead &, BSTSmallArray<BSPathingAvoidNode, 1> &);
 template bool BSPathingStream::Trait<BSPathingAvoidNode>::Read(BSPathingStreamRead &, BSPathingAvoidNode &);
 template bool BSPathingStream::Trait<BSTArray<BSPathingAvoidNode, BSTSmallArrayHeapAllocator<36>>>::Write(BSPathingStreamWrite &, BSTArray<BSPathingAvoidNode, BSTSmallArrayHeapAllocator<36>> const &);
+template bool BSPathingStream::Trait<BSTSmallArray<BSPathingAvoidNode, 1>>::Write(BSPathingStreamWrite &, BSTSmallArray<BSPathingAvoidNode, 1> const &);
 template bool BSPathingStream::Trait<BSPathingAvoidNode>::Write(BSPathingStreamWrite &, BSPathingAvoidNode const &);
+
+#ifdef BETAVERSION
+template MovementErrorFrame const & BSTArray<MovementErrorFrame, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+#endif

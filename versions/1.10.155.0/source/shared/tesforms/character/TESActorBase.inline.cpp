@@ -7,4 +7,3 @@ class __declspec(dllexport) MobIterOperator;
 #include "game/ai/processlists.h"
 #include "shared/ai/actorvalue.h"
 
-

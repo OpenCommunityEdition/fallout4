@@ -6,4 +6,3 @@ class __declspec(dllexport) NiPSysFieldMaxDistanceCtlr;
 #include "gamebryo/corelibs/niparticle/nipsysfieldmaxdistancectlr.h"
 #include "gamebryo/corelibs/niparticle/nipsysfieldmodifier.h"
 
-

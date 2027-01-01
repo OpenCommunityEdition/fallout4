@@ -39,7 +39,10 @@ def pdb_name(name):
 
 def family(name):
     """What kind of name that no two compilations share a function has, and the part of it that they do: lambdas have a hash in theirs, and so have unnamed
-    namespaces; the PDB writes initializers of static members of templates in another way. None for an ordinary name."""
+    namespaces; the PDB writes initializers of static members of templates and cleanup code in another way. None for an ordinary name."""
+    found = re.match(r"\?(dtor|catch|filt|fin)\$\d+@", name) or re.search(r"'::(?:`\d+'::)?(dtor|catch|filt|fin)\$\d+", name)
+    if found:  # the code that cleans up after an exception, which the compiler numbers
+        return "funclet", found[1]
     if "<lambda_" in name:
         last = name.split("@<lambda_")[0] if name.startswith("?") else name.rsplit("::", 1)[-1]
         return "lambda", "call" if re.match(r"\?\?R|operator\(\)", last) else ""

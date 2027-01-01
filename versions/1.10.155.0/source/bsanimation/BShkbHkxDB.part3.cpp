@@ -964,33 +964,6 @@ void SlotPool::BSTObjectArena_ClearFront(bool releaseBlock)
 }
 }   // namespace f4m_1414abb60
 
-// @f4 0x1414abc30
-// BSTCreateFactoryManager<BSFixedString,BSAnimationDBData,32>::Create   bstcreatefactory.h:79
-namespace f4m_1414abc40 {
-class BSFixedString;
-class FactoryManager_1414abc40;
-
-class FactoryCreator_1414abc40
-{
-public:
-    virtual ~FactoryCreator_1414abc40();
-    virtual void* Create();
-};
-
-FactoryManager_1414abc40* BSTSingletonImplicit_QInstance();
-FactoryCreator_1414abc40* BSTFactoryManager_GetFactory(FactoryManager_1414abc40* manager, const BSFixedString& name);
-
-// src: reasoned name (singleton creator table lookup by name, then the creator's Create slot)
-void* CreateByName_1414abc40(const BSFixedString& name)
-{
-    void* result = 0;
-    FactoryCreator_1414abc40* creator = BSTFactoryManager_GetFactory(BSTSingletonImplicit_QInstance(), name);
-    if (creator)
-        result = creator->Create();
-    return result;
-}
-}   // namespace f4m_1414abc40
-
 // @f4 0x1414abc70
 // BSTDerivedCreator<BShkbHkxDB::ProjectDBData,BSAnimationDBData>::Create   bstcreatefactory.h:110
 namespace f4m_1414abc80 {

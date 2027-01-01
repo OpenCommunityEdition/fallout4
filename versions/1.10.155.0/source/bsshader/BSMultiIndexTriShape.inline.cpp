@@ -11,3 +11,7 @@ template NiPointer<BSShaderProperty>::~NiPointer<BSShaderProperty>();
 template NiPointer<BSShaderProperty> & NiPointer<BSShaderProperty>::operator=(BSShaderProperty *);
 template BSShaderProperty * NiPointer<BSShaderProperty>::Acquire(BSShaderProperty *);
 template void NiPointer<BSShaderProperty>::Release(BSShaderProperty *);
+
+#ifdef BETAVERSION
+template bool NiPointer<BSShaderProperty>::operator==(BSShaderProperty *) const;
+#endif

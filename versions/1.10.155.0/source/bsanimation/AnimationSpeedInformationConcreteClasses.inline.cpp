@@ -21,6 +21,9 @@ namespace AnimationSpeedInformationTypes { struct __declspec(dllexport) Requeste
 #include "bssystem/bstfactory.h"
 #include "bssystem/bstsmartpointer.h"
 #include "gamebryo/corelibs/nimain/nipoint2.h"
+#ifdef BETAVERSION
+#include "gamebryo/corelibs/nisystem/nibinarystream.h"
+#endif
 
 template unsigned int BSTObjectArena<AnimationSpeedInformationTypes::AnimationStateAdjustment, BSTObjectArenaScrapAlloc, 16>::Add<BSFixedString const &, float>(BSFixedString const &, float);
 template unsigned int BSTArray<BSTTuple<float, AnimationSpeedInformationTypes::RequestedSpeed>, BSTArrayHeapAllocator>::Add<float, AnimationSpeedInformationTypes::RequestedSpeed>(float, AnimationSpeedInformationTypes::RequestedSpeed);
@@ -133,3 +136,24 @@ template BSTArrayConstIterator<BSTSmartPointer<AnimationSpeedContour, BSTSmartPo
 template BSTArrayConstIterator<BSTTuple<float, float>> BSTArray<BSTTuple<float, float>, BSTArrayHeapAllocator>::end() const;
 template BSTArrayConstIterator<BSSpeedSampleStateData::DirectionSampleData> BSTArray<BSSpeedSampleStateData::DirectionSampleData, BSTArrayHeapAllocator>::end() const;
 template BSTArrayConstIterator<BSTSmartPointer<AnimationSpeedContour, BSTSmartPointerIntrusiveRefCount>> BSTArray<BSTSmartPointer<AnimationSpeedContour, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::end() const;
+
+#ifdef BETAVERSION
+template void BSTArray<BSTTuple<float, float>, BSTArrayHeapAllocator>::ConstructItems<BSTTuple<float, float> const &>(unsigned int, unsigned int, BSTTuple<float, float> const &);
+template bool BSTArray<BSTTuple<float, float>, BSScrapArrayAllocator>::CopyTo<BSTTuple<float, float>, BSTArrayHeapAllocator>(BSTArray<BSTTuple<float, float>, BSTArrayHeapAllocator> &) const;
+template bool BSTArray<BSTSmartPointer<AnimationSpeedContour, BSTSmartPointerIntrusiveRefCount>, BSScrapArrayAllocator>::CopyTo<BSTSmartPointer<AnimationSpeedContour, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>(BSTArray<BSTSmartPointer<AnimationSpeedContour, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator> &) const;
+template void NiStreamSaveBinary<float>(NiBinaryStream &, float &);
+template BSTTuple<float, float> & BSTTuple<float, float>::operator=(BSTTuple<float, float> const &);
+template BSTSmartPointer<AnimationSpeedContour, BSTSmartPointerIntrusiveRefCount> & BSTArray<BSTSmartPointer<AnimationSpeedContour, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::operator[](unsigned int);
+template unsigned int BSTArray<BSTTuple<float, float>, BSTArrayHeapAllocator>::Add(BSTTuple<float, float> const &);
+template unsigned int BSTArray<BSTTuple<float, float>, BSTArrayHeapAllocator>::AddUninitialized();
+template void BSTArray<BSTSmartPointer<AnimationSpeedContour, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned int, unsigned int);
+template unsigned int BSTArray<BSTTuple<float, float>, BSTArrayHeapAllocator>::QAllocSize() const;
+template unsigned int BSTArray<BSTSmartPointer<AnimationSpeedContour, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::QAllocSize() const;
+template void BSTTuple<float, float>::Set(BSTTuple<float, float> const &);
+template bool BSTArray<BSTTuple<float, float>, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
+template bool BSTArray<BSTSmartPointer<AnimationSpeedContour, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::SetSize(unsigned int);
+template BSTArrayConstIterator<BSTTuple<float, float>> BSTArray<BSTTuple<float, float>, BSScrapArrayAllocator>::begin() const;
+template BSTArrayConstIterator<BSTSmartPointer<AnimationSpeedContour, BSTSmartPointerIntrusiveRefCount>> BSTArray<BSTSmartPointer<AnimationSpeedContour, BSTSmartPointerIntrusiveRefCount>, BSScrapArrayAllocator>::begin() const;
+template BSTArrayConstIterator<BSTTuple<float, float>> BSTArray<BSTTuple<float, float>, BSScrapArrayAllocator>::end() const;
+template BSTArrayConstIterator<BSTSmartPointer<AnimationSpeedContour, BSTSmartPointerIntrusiveRefCount>> BSTArray<BSTSmartPointer<AnimationSpeedContour, BSTSmartPointerIntrusiveRefCount>, BSScrapArrayAllocator>::end() const;
+#endif

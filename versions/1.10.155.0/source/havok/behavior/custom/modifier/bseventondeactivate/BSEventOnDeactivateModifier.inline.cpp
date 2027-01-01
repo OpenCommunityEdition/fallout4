@@ -4,4 +4,3 @@ class __declspec(dllexport) BSEventOnDeactivateModifier;
 
 #include "havok/behavior/custom/modifier/bseventondeactivate/bseventondeactivatemodifier.h"
 
-

@@ -16,7 +16,6 @@ class __declspec(dllexport) BSTempEffectParticle;
 class __declspec(dllexport) BSMultiBoundAABB;
 class __declspec(dllexport) BSMultiBoundOBB;
 class __declspec(dllexport) BGSDecalNode;
-class __declspec(dllexport) BSTempEffectGeometryDecal;
 namespace BSResource { struct __declspec(dllexport) FileID; }
 class __declspec(dllexport) BSGeometry;
 class __declspec(dllexport) BSLightingShaderProperty;
@@ -52,7 +51,6 @@ class __declspec(dllexport) NiTransform;
 #include "gamebryo/corelibs/nimain/nitransform.h"
 #include "shared/misc/bgsdecalnode.h"
 #include "shared/tempeffects/bstempeffect.h"
-#include "shared/tempeffects/bstempeffectgeometrydecal.h"
 #include "shared/tempeffects/bstempeffectparticle.h"
 #include "shared/tesforms/gameplay/bgsimpactdata.h"
 #include "shared/tesforms/gameplay/decaldata.h"
@@ -76,7 +74,6 @@ template NiPointer<BGSDecalNode>::NiPointer(BGSDecalNode *);
 template NiPointer<BSTempEffect>::NiPointer(NiPointer<BSTempEffect> const &);
 template NiPointer<BSTempEffect>::NiPointer(BSTempEffect *);
 template NiPointer<BSTempEffect>::NiPointer<BSTempEffect>();
-template NiPointer<BSTempEffectGeometryDecal>::NiPointer(BSTempEffectGeometryDecal *);
 template NiPointer<BSTempEffectParticle>::NiPointer<BSTempEffectParticle>();
 template NiPointer<BSTriShape>::NiPointer(NiPointer<BSTriShape> const &);
 template NiPointer<BSTriShape>::NiPointer<BSTriShape>();
@@ -91,7 +88,6 @@ template BSTArrayIterator<NiPointer<BGSDecalNode>>::~BSTArrayIterator<NiPointer<
 template BSTArrayIterator<NiPointer<BSTempEffect>>::~BSTArrayIterator<NiPointer<BSTempEffect>>();
 template NiPointer<BGSDecalNode>::~NiPointer<BGSDecalNode>();
 template NiPointer<BSTempEffect>::~NiPointer<BSTempEffect>();
-template NiPointer<BSTempEffectGeometryDecal>::~NiPointer<BSTempEffectGeometryDecal>();
 template NiPointer<BSTempEffectParticle>::~NiPointer<BSTempEffectParticle>();
 template NiPointer<BSTriShape>::~NiPointer<BSTriShape>();
 template BSTArrayIterator<NiPointer<BGSDecalNode>> const & BSTArrayIterator<NiPointer<BGSDecalNode>>::operator=(BSTArrayIterator<NiPointer<BGSDecalNode>> const &);
@@ -110,7 +106,6 @@ template NiPointer<BGSDecalNode> & BSTArray<NiPointer<BGSDecalNode>, BSTArrayHea
 template NiPointer<BSSkin::Instance>::operator BSSkin::Instance *() const;
 template BGSDecalNode * NiPointer<BGSDecalNode>::operator->() const;
 template BSTempEffect * NiPointer<BSTempEffect>::operator->() const;
-template BSTempEffectGeometryDecal * NiPointer<BSTempEffectGeometryDecal>::operator->() const;
 template BSTempEffectParticle * NiPointer<BSTempEffectParticle>::operator->() const;
 template BSTriShape * NiPointer<BSTriShape>::operator->() const;
 template NiPointer<BSTempEffect> const & BSTArrayConstIterator<NiPointer<BSTempEffect>>::operator*() const;
@@ -121,7 +116,6 @@ template BSTArrayIterator<NiPointer<BGSDecalNode>> & BSTArrayIterator<NiPointer<
 template BSTArrayIterator<NiPointer<BSTempEffect>> & BSTArrayIterator<NiPointer<BSTempEffect>>::operator++();
 template BGSDecalNode * NiPointer<BGSDecalNode>::Acquire(BGSDecalNode *);
 template BSTempEffect * NiPointer<BSTempEffect>::Acquire(BSTempEffect *);
-template BSTempEffectGeometryDecal * NiPointer<BSTempEffectGeometryDecal>::Acquire(BSTempEffectGeometryDecal *);
 template BSTempEffectParticle * NiPointer<BSTempEffectParticle>::Acquire(BSTempEffectParticle *);
 template BSTriShape * NiPointer<BSTriShape>::Acquire(BSTriShape *);
 template unsigned int BSTArray<NiPointer<BGSDecalNode>, BSTArrayHeapAllocator>::Add(NiPointer<BGSDecalNode> &&);
@@ -142,7 +136,6 @@ template unsigned int BSTArray<NiPointer<BSTempEffect>, BSTArrayHeapAllocator>::
 template NiPointer<NiTexture> const & BSResource::Entry<NiPointer<NiTexture>, BSResource::EntryDBTraits<BSTextureDB::DBTraits, BSResource::EntryDB<BSTextureDB::DBTraits>>::CArgs>::QData() const;
 template void NiPointer<BGSDecalNode>::Release(BGSDecalNode *);
 template void NiPointer<BSTempEffect>::Release(BSTempEffect *);
-template void NiPointer<BSTempEffectGeometryDecal>::Release(BSTempEffectGeometryDecal *);
 template void NiPointer<BSTempEffectParticle>::Release(BSTempEffectParticle *);
 template void NiPointer<BSTriShape>::Release(BSTriShape *);
 template void BSTArray<NiPointer<BGSDecalNode>, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);

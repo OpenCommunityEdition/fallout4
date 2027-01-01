@@ -4,4 +4,3 @@ class __declspec(dllexport) BSShadowParabolicLight;
 
 #include "bsshader/bsshadowparaboliclight.h"
 
-

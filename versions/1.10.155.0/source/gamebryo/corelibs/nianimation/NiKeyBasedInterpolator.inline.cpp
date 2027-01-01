@@ -4,4 +4,3 @@ class __declspec(dllexport) NiKeyBasedInterpolator;
 
 #include "gamebryo/corelibs/nianimation/nikeybasedinterpolator.h"
 
-

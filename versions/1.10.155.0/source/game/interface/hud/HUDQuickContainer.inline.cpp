@@ -135,3 +135,7 @@ template void BSTArray<BSTEventSink<ControlsRemappedEvent> *, BSTArrayHeapAlloca
 template void BSTEventSource<ControlsRemappedEvent>::UnregisterSink(BSTEventSink<ControlsRemappedEvent> *);
 template BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<ControlsRemappedEvent>> *> BSTArray<BSTEventSink<BSTValueRequestEvent<ControlsRemappedEvent>> *, BSTArrayHeapAllocator>::begin();
 template BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<ControlsRemappedEvent>> *> BSTArray<BSTEventSink<BSTValueRequestEvent<ControlsRemappedEvent>> *, BSTArrayHeapAllocator>::end();
+
+#ifdef BETAVERSION
+template unsigned int BSTSmallArrayHeapAllocator<120>::QAllocSize() const;
+#endif

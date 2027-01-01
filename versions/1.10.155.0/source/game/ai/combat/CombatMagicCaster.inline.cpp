@@ -846,3 +846,7 @@ template bool BSTScatterTableBase<BSTScatterTableTraits<unsigned __int64, Combat
 template void BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64, CombatMagicEffectData *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, CombatMagicEffectData *, BSTScatterTableDefaultKVStorage>>, 8>>::SetTableCounters(unsigned int);
 template void BSTScatterTableDefaultKVStorage<unsigned __int64, CombatMagicEffectData *>::SetValue(CombatMagicEffectData *const &);
 template void BSTScatterTableEntry<unsigned __int64, CombatMagicEffectData *, BSTScatterTableDefaultKVStorage>::SetValue(CombatMagicEffectData *const &);
+
+#ifdef BETAVERSION
+template bool BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64, CombatMagicEffectData *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, CombatMagicEffectData *, BSTScatterTableDefaultKVStorage>>, 8>>::QContainsKey(BSTScatterTableEntry<unsigned __int64, CombatMagicEffectData *, BSTScatterTableDefaultKVStorage> const *, unsigned int, unsigned __int64 const &) const;
+#endif

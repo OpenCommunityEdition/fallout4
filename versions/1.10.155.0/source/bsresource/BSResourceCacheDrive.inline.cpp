@@ -4,4 +4,3 @@ namespace BSResource { class __declspec(dllexport) Stream; }
 
 #include "bsresource/bsresourcestream.h"
 
-

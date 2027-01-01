@@ -5,4 +5,3 @@ struct __declspec(dllexport) hkbRigidBodyRagdollControlData;
 
 #include "havok/behavior/behavior/modifier/ragdoll/hkbrigidbodyragdollcontroldata.h"
 
-

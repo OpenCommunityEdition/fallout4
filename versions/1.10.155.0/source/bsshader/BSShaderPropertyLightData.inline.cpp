@@ -9,3 +9,8 @@ template bool RemoveFirstEqual<BSLight *, BSTArrayHeapAllocator, BSLight *>(BSTA
 template BSLight *& BSTArray<BSLight *, BSTArrayHeapAllocator>::operator[](unsigned int);
 template bool BSTArray<BSLight *, BSTArrayHeapAllocator>::Insert(unsigned int, BSLight *const &);
 template bool BSTArray<BSLight *, BSTArrayHeapAllocator>::InsertUninitialized(unsigned int);
+
+#ifdef BETAVERSION
+template bool IsInArray<BSLight *, ArrayEqualFunctor<BSLight *, BSLight *>, BSTArrayHeapAllocator, BSLight *>(BSTArray<BSLight *, BSTArrayHeapAllocator> const &, BSLight *const &, ArrayEqualFunctor<BSLight *, BSLight *> const &);
+template bool IsInArray<BSLight *, BSTArrayHeapAllocator, BSLight *>(BSTArray<BSLight *, BSTArrayHeapAllocator> const &, BSLight *const &);
+#endif

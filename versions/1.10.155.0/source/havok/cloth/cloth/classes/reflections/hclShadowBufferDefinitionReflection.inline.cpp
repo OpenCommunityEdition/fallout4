@@ -4,4 +4,3 @@ class __declspec(dllexport) hclShadowBufferDefinition;
 
 #include "havok/cloth/cloth/buffer/shadow/hclshadowbufferdefinition.h"
 
-

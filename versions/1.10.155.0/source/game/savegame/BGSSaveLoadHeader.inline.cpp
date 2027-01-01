@@ -7,10 +7,7 @@ class __declspec(dllexport) BGSSaveLoadFileEntry;
 #include "bscore/bstpointbase.h"
 #include "game/savegame/bgssaveloadfile.h"
 #include "game/savegame/bgssaveloadmanager.h"
-#include "shared/formcomponents/tesform.h"
-#include "shared/tesforms/character/tesrace.h"
 
-template TESRace * BSBetaDyncast<TESRace *, TESForm *>(TESForm *);
 template BSTPoint2Base<unsigned int>::BSTPoint2Base(BSTPoint2Base<unsigned int> const &);
 template bool BSTPoint2<unsigned int, BSTPointDefaultOps<unsigned int>>::operator==(BSTPoint2<unsigned int, BSTPointDefaultOps<unsigned int>> const &) const;
 template bool BSTPoint2<unsigned int, BSTPointDefaultOps<unsigned int>>::operator!=(BSTPoint2<unsigned int, BSTPointDefaultOps<unsigned int>> const &) const;

@@ -9,3 +9,7 @@ template void BSTArray<VelocityObstacle::ObstaclePolygon, BSTSmallArrayHeapAlloc
 template void BSTSmallArrayHeapAllocator<672>::Deallocate();
 template void BSTArray<VelocityObstacle::ObstaclePolygon, BSTSmallArrayHeapAllocator<672>>::DestructItems(unsigned int, unsigned int);
 template void * BSTSmallArrayHeapAllocator<672>::QBuffer();
+
+#ifdef BETAVERSION
+template unsigned int BSTSmallArrayHeapAllocator<672>::QAllocSize() const;
+#endif
