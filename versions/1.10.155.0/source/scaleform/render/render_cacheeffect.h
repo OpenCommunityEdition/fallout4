@@ -19,7 +19,7 @@ public:
     virtual bool Update(const Scaleform::Render::State *) = 0;
     virtual void ChainNext(Scaleform::Render::BundleEntryRange *, Scaleform::Render::BundleEntryRange *) = 0;
     virtual void GetRange(Scaleform::Render::BundleEntryRange *) = 0;
-    CacheEffect(Scaleform::Render::CacheEffect *);
+    CacheEffect(Scaleform::Render::CacheEffect *apCacheEffect) : pNext(apCacheEffect), Length(0) {}
 protected:
     void ChainNextDefault(Scaleform::Render::BundleEntryRange *, Scaleform::Render::BundleEntry &, Scaleform::Render::BundleEntry &);
     Scaleform::Render::CacheEffect * pNext;  // 0x8
@@ -32,7 +32,10 @@ public:
     ~CacheEffectChain();
     bool IsEmpty() const { return pEffect == 0; }
     bool UpdateEffects(Scaleform::Render::TreeCacheNode *, unsigned int);
-    void UpdateBundleChain(Scaleform::Render::BundleEntryRange *, Scaleform::Render::BundleEntryRange *);
+    void UpdateBundleChain(Scaleform::Render::BundleEntryRange *apBundleEntryRange, Scaleform::Render::BundleEntryRange *apBundleEntryRange2) {
+        if (pEffect)
+            updateBundleChain(pEffect, apBundleEntryRange, apBundleEntryRange2);
+    }
     bool GetRange(Scaleform::Render::BundleEntryRange *);
 private:
     void updateBundleChain(Scaleform::Render::CacheEffect *, Scaleform::Render::BundleEntryRange *, Scaleform::Render::BundleEntryRange *);

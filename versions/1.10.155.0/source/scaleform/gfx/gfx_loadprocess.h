@@ -9,6 +9,7 @@
 #include "scaleform/kernel/sf_hash.h"
 #include "scaleform/kernel/sf_memory.h"
 #include "scaleform/kernel/sf_refcount.h"
+#include "scaleform/render/imagefiles/jpeg_imagefile.h"
 
 namespace Scaleform { class File; class Log; class MemoryHeap; class String; template <class T, class U> class HashsetCachedEntry; template <class T> class FixedSizeHash; template <int T, int U, int V> struct ArrayConstPolicy; }
 namespace Scaleform { namespace GFx { class CharacterDef; class ExecuteTag; class ImportData; class LoadProcess; class LoadStates; class LogState; class MovieBindProcess; class MovieDefBindStates; class PathAllocator; class Resource; class ResourceData; class ResourceHandle; class ResourceId; class ResourceWeakLib; class Stream; class TimelineIODef; struct ExporterInfo; struct FontDataUseNode; struct FrameBindData; struct ImageFileInfo; struct ResourceBindData; struct ResourceDataNode; struct SubImageResourceInfo; struct TagInfo; struct TempBindData; }}

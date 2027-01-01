@@ -47,15 +47,15 @@ public:
         virtual void Visit(const Scaleform::GFx::ASString &, Scaleform::GFx::InteractiveObject *) = 0;
     };
     struct DepthToIndexMapElem {
-        DepthToIndexMapElem(int, unsigned int);
+        DepthToIndexMapElem(int aiValue, unsigned int auiValue) : Depth(aiValue), Index(auiValue) {}
         int Depth;  // 0x0
         unsigned int Index;  // 0x4
     };
     struct DepthToIndexContainer : public Scaleform::NewOverrideBase<322> {
         void SetElement(unsigned __int64, int, unsigned int);
         void SetSize(unsigned __int64);
-        const Scaleform::GFx::DisplayList::DepthToIndexMapElem & operator[](unsigned __int64) const;
-        Scaleform::GFx::DisplayList::DepthToIndexMapElem & operator[](unsigned __int64);
+        const Scaleform::GFx::DisplayList::DepthToIndexMapElem &operator[](unsigned __int64 aiValue) const { return Array[aiValue]; }
+        Scaleform::GFx::DisplayList::DepthToIndexMapElem &operator[](unsigned __int64 aiValue) { return Array[aiValue]; }
         unsigned __int64 GetSize() const { return Array.GetSize(); }
         Scaleform::ArrayLH<Scaleform::GFx::DisplayList::DepthToIndexMapElem, 2, Scaleform::ArrayDefaultPolicy> Array;  // 0x0
     };
@@ -100,8 +100,8 @@ public:
     unsigned __int64 GetCount() const { return DisplayObjectArray.GetSize(); }
     Scaleform::GFx::DisplayObjectBase * GetDisplayObject(unsigned __int64) const;
     Scaleform::GFx::DisplayObjectBase * GetCharacterAtDepth(int, Scaleform::GFx::ResourceId, unsigned __int64 *) const;
-    Scaleform::GFx::DisplayList::DisplayEntry & GetDisplayEntry(unsigned __int64);
-    const Scaleform::GFx::DisplayList::DisplayEntry & GetDisplayEntry(unsigned __int64) const;
+    Scaleform::GFx::DisplayList::DisplayEntry &GetDisplayEntry(unsigned __int64 aiValue) { return DisplayObjectArray[aiValue]; }
+    const Scaleform::GFx::DisplayList::DisplayEntry &GetDisplayEntry(unsigned __int64 aiValue) const { return DisplayObjectArray[aiValue]; }
     Scaleform::GFx::DisplayObjectBase * GetDisplayObjectAtDepth(int, bool *) const;
     Scaleform::GFx::DisplayObjectBase * GetDisplayObjectAtDepthAndUnmark(Scaleform::GFx::DisplayObjectBase *, int);
     Scaleform::GFx::DisplayObject * GetDisplayObjectByName(const Scaleform::GFx::ASString &, bool) const;

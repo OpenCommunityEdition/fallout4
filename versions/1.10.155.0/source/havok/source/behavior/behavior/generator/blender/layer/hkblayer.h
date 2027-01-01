@@ -23,7 +23,11 @@ public:
     hkbLayer();
 
     virtual ~hkbLayer();
-    float getBoneWeight(int) const;
+    float getBoneWeight(int aiValue) const {
+        if (m_boneWeights && m_boneWeights->m_boneWeights.getSize() > aiValue)
+            return m_boneWeights->m_boneWeights[aiValue];
+        return 1.0f;
+    }
     static const hkInternalClassMember Members[0];
     hkbGenerator * m_generator;  // 0x30
     float m_weight;  // 0x38

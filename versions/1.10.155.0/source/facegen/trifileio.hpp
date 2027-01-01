@@ -11,7 +11,34 @@ template <class T> class FR2Vect3TC;
 namespace CompactingStore { class Accessor; }
 
 struct FffTriHeaderS {
-    FffTriHeaderS();
+    FffTriHeaderS() :
+        numVtx(0),
+        numTri(0),
+        numQuad(0),
+        numVtxLabel(0),
+        numSurfLabel(0),
+        numTexPts(0),
+        extraInfo(0),
+        numDiffMorphs(0),
+        numStatMorphs(0),
+        numStatMorphVtx(0) {
+        reserve[0] = 0;
+        reserve[1] = 0;
+        reserve[2] = 0;
+        reserve[3] = 0;
+        reserve[4] = 0;
+        reserve[5] = 0;
+        reserve[6] = 0;
+        reserve[7] = 0;
+        reserve[8] = 0;
+        reserve[9] = 0;
+        reserve[10] = 0;
+        reserve[11] = 0;
+        reserve[12] = 0;
+        reserve[13] = 0;
+        reserve[14] = 0;
+        reserve[15] = 0;
+    }
     unsigned int numVtx;  // 0x0
     unsigned int numTri;  // 0x4
     unsigned int numQuad;  // 0x8
@@ -53,7 +80,11 @@ struct FffTriDiffMorphS : public FffTriMorphS {
     float QScale() const { return fScale; }
     unsigned int QVertexCount() const { return uiVertCount; }
     unsigned int QDestVertexCount() const { return uiDestVertCount; }
-    const short * AccessVertexBuffer(CompactingStore::Accessor & arAccessor) const;
+    const short * AccessVertexBuffer(CompactingStore::Accessor & arAccessor) const {
+        if (vtxDelta.QSize() != 0)
+            return &vtxDelta[0];
+        return 0;
+    }
     const char * AccessRunBuffer(CompactingStore::Accessor & arAccessor) const;
     unsigned int QRunCount() const { return uiRunCount; }
     CSArray<short> vtxDelta;  // 0x10
@@ -66,8 +97,12 @@ struct FffTriDiffMorphS : public FffTriMorphS {
 struct FffTriStatMorphS : public FffTriMorphS {
     FffTriStatMorphS(const FffTriStatMorphS &);
     FffTriStatMorphS();
-    unsigned int QVertexCount() const;
-    const unsigned int * AccessVertexBuffer(CompactingStore::Accessor & arAccessor) const;
+    unsigned int QVertexCount() const { return vtxIdxList.QSize(); }
+    const unsigned int * AccessVertexBuffer(CompactingStore::Accessor & arAccessor) const {
+        if (vtxIdxList.QSize() != 0)
+            return &vtxIdxList[0];
+        return 0;
+    }
     unsigned int QFirstVertex() const { return firstVtxOffset; }
     unsigned int firstVtxOffset;  // 0x10
     CSArray<unsigned int> vtxIdxList;  // 0x18

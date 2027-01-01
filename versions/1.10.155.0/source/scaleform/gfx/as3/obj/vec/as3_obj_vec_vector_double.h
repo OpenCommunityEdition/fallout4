@@ -65,10 +65,10 @@ public:
 protected:
     Vector_double(Scaleform::GFx::AS3::InstanceTraits::Traits &);
 public:
-    void Append(const Scaleform::ArrayDH<double, 2, Scaleform::ArrayDefaultPolicy> &);
+    void Append(const Scaleform::ArrayDH<double, 2, Scaleform::ArrayDefaultPolicy> &arArrayDH) { V.Append(arArrayDH); }
     void Append(const Scaleform::GFx::AS3::Instances::fl::Array &);
     void Append(unsigned int, const Scaleform::GFx::AS3::Value * const);
-    void Append(const Scaleform::GFx::AS3::Instances::fl_vec::Vector_double &);
+    void Append(const Scaleform::GFx::AS3::Instances::fl_vec::Vector_double &arVector_double) { V.Append(arVector_double.V); }
     bool AppendCoerce(const Scaleform::GFx::AS3::Value &);
     void AppendCoerce(const Scaleform::GFx::AS3::Instances::fl::Array &);
     void PushBack(double);

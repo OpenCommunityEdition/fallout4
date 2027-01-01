@@ -18,7 +18,7 @@ public:
     int getSize() const { return m_queue.getSize(); }
     void enqueueWithInternalId(const hkbEventProperty &, hkbNode *, const hkbSymbolIdMap *);
     void enqueueWithInternalId(hkbEvent, const hkbSymbolIdMap *);
-    void enqueueWithExternalId(hkbEvent);
+    void enqueueWithExternalId(hkbEvent aHkbEvent) { m_queue.enqueue(aHkbEvent); }
     void enqueueAll(hkbEventQueue &);
     const hkbEvent dequeue();
     bool contains(const hkbEvent);

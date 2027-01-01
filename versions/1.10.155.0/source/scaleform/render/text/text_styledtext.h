@@ -40,7 +40,7 @@ public:
     class TextBuffer {
     public:
         TextBuffer(const Scaleform::Render::Text::Paragraph::TextBuffer &, Scaleform::Render::Text::Allocator *);
-        TextBuffer();
+        TextBuffer() : pText(0), Size(0), Allocated(0) {}
     private:
         TextBuffer(const Scaleform::Render::Text::Paragraph::TextBuffer &);
     public:
@@ -96,7 +96,11 @@ public:
     };
     struct CharacterInfo {
         CharacterInfo(wchar_t, unsigned __int64, Scaleform::Render::Text::TextFormat *);
-        CharacterInfo();
+        CharacterInfo() {
+            pFormat = 0;
+            Index = 0;
+            Character = 0;
+        }
         Scaleform::Ptr<Scaleform::Render::Text::TextFormat> pFormat;  // 0x0
         unsigned __int64 Index;  // 0x8
         wchar_t Character;  // 0x10
@@ -126,7 +130,7 @@ public:
     };
     typedef Scaleform::RangeDataArray<Scaleform::Ptr<Scaleform::Render::Text::TextFormat>, Scaleform::ArrayLH<Scaleform::RangeData<Scaleform::Ptr<Scaleform::Render::Text::TextFormat> >, 2, Scaleform::ArrayDefaultPolicy> > TextFormatArrayType;
     typedef Scaleform::RangeData<Scaleform::Ptr<Scaleform::Render::Text::TextFormat> > TextFormatRunType;
-    void SetStartIndex(unsigned __int64);
+    void SetStartIndex(unsigned __int64 aiValue) { StartIndex = aiValue; }
     Scaleform::Render::Text::TextFormat * GetTextFormatPtr(unsigned __int64) const;
     void SetFormat(Scaleform::Render::Text::Allocator *, const Scaleform::Render::Text::ParagraphFormat &);
     void SetFormat(const Scaleform::Render::Text::ParagraphFormat *);
@@ -219,7 +223,11 @@ public:
         unsigned char Alignment;  // 0x3c
     };
     struct CharacterInfo {
-        CharacterInfo();
+        CharacterInfo() {
+            pOriginalFormat = 0;
+            Index = 0;
+            Character = 0;
+        }
         Scaleform::Ptr<Scaleform::Render::Text::TextFormat> pOriginalFormat;  // 0x0
         Scaleform::Render::Text::Paragraph * pParagraph;  // 0x8
         unsigned __int64 Index;  // 0x10
@@ -311,7 +319,7 @@ public:
     void ClearNewLine0D();
     bool IsNewLine0D() const { return (RTFlags >> 1) & 1; }
     unsigned char NewLineChar() const { return (RTFlags & 2) != 0 ? 13 : 10; }
-    const char * NewLineStr() const;
+    const char * NewLineStr() const { return (RTFlags & 2) != 0 ? "\r" : "\n"; }
     void CheckIntegrity() const {}
     Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::Text::StyledText::ParagraphPtrWrapper, Scaleform::AllocatorLH<Scaleform::Render::Text::StyledText::ParagraphPtrWrapper, 2>, Scaleform::ArrayDefaultPolicy> >::Iterator GetParagraphByIndex(unsigned __int64, unsigned __int64 *) const;
     Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::Text::StyledText::ParagraphPtrWrapper, Scaleform::AllocatorLH<Scaleform::Render::Text::StyledText::ParagraphPtrWrapper, 2>, Scaleform::ArrayDefaultPolicy> >::Iterator GetParagraphByIndex(unsigned __int64, unsigned __int64 *);

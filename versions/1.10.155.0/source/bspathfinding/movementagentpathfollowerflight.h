@@ -43,7 +43,7 @@ public:
         PATH_FOLLOWER_STATE_PATH_COMPLETE,
     };
     struct StateData {
-        StateData();
+        StateData() : ePathFollowerState(MovementAgentPathFollowerFlight::PATH_FOLLOWER_STATE_IDLE), fCurveDistanceTraveled(0.0f) {}
         MovementAgentPathFollowerFlight::PATH_FOLLOWER_STATE ePathFollowerState;  // 0x0
         float fCurveDistanceTraveled;  // 0x4
     };

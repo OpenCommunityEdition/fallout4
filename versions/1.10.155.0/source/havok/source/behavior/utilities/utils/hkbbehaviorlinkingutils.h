@@ -60,7 +60,9 @@ public:
     static void copyIdMappersAndAnimationBindings(hkbBehaviorGraph *, hkbBehaviorGraph *);
     static void compileExpressions(hkbBehaviorGraph *, bool);
     static void precomputeNodeTemplates(hkbContext &, hkbBehaviorGraph *);
-    static void publicLinkSubBehavior(hkbBehaviorGraph & rootBehavior, hkbBehaviorGraph & subBehavior, hkbSymbolLinker * attributeLinker, hkbSymbolLinker * variableLinker, hkbSymbolLinker * eventLinker, hkbSymbolLinker * characterPropertyLinker);
+    static void publicLinkSubBehavior(hkbBehaviorGraph & rootBehavior, hkbBehaviorGraph & subBehavior, hkbSymbolLinker * attributeLinker, hkbSymbolLinker * variableLinker, hkbSymbolLinker * eventLinker, hkbSymbolLinker * characterPropertyLinker) {
+        linkSubBehavior(rootBehavior, subBehavior, attributeLinker, variableLinker, eventLinker, characterPropertyLinker);
+    }
     static void publicCompileExpressionConditions(const hkbContext & arContext, hkArray<hkbStateMachine::TransitionInfo, hkContainerHeapAllocator> & arTransitions) {
         compileExpressionConditions(arContext, arTransitions);
     }

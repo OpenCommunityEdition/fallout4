@@ -44,7 +44,7 @@ public:
     virtual BSShaderProperty::RenderPassArray * GetRenderPasses(BSGeometry * apGeom, unsigned int auiRenderMode, BSShaderAccumulator * apAccumulator);
     void SetTextureFile(const BSFixedString & aFilename);
     virtual NiTexture * GetBaseTexture() const;
-    NiTexture * GetTexture(unsigned int auiIndex) const;
+    NiTexture * GetTexture(unsigned int auiIndex) const { return spTexture[auiIndex]; }
     void SetTexture(unsigned int auiIndex, NiTexture * apTex);
     void LoadTexture(unsigned int, const char *);
     virtual int ForEachTexture(BSShaderProperty::ForEachVisitor & arVisitor);

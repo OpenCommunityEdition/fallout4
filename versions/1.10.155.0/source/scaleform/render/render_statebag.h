@@ -67,12 +67,18 @@ public:
     static void InitDefaultStates_ForceLink();
 protected:
     StateData(const Scaleform::Render::StateData &);
-    StateData(Scaleform::Render::StateData::Interface *, void *);
+    StateData(Scaleform::Render::StateData::Interface *apInterface, void *apBuffer) : pInterface(apInterface), pData(apBuffer) {}
     Scaleform::Render::StateData::Interface * getInterface() const;
     Scaleform::Render::StateData::Interface * getInterface_Unsafe() const { return pInterface; }
     void initSingleItem(Scaleform::Render::StateData::Interface *, void *);
-    void initArrayItem(Scaleform::Render::StateData::Interface *, void *);
-    void initArray(Scaleform::Render::StateData::ArrayData *, unsigned __int64);
+    void initArrayItem(Scaleform::Render::StateData::Interface *apInterface, void *apBuffer) {
+        pInterface = apInterface;
+        pData = apBuffer;
+    }
+    void initArray(Scaleform::Render::StateData::ArrayData *apArrayData, unsigned __int64 aiValue) {
+        pData = apArrayData;
+        pInterface = reinterpret_cast<Scaleform::Render::StateData::Interface *>(aiValue * 2);
+    }
     bool isEmpty() const { return !pInterface; }
     bool isSingleItem() const;
     unsigned __int64 getArraySize() const;
@@ -107,13 +113,15 @@ public:
 class StateBag : private Scaleform::Render::StateData {
 public:
     StateBag(const Scaleform::Render::StateBag &);
-    StateBag();
+    StateBag() : Scaleform::Render::StateData(0, 0) {}
     ~StateBag();
     void operator=(const Scaleform::Render::StateBag &);
     const Scaleform::Render::State * GetState(Scaleform::Render::StateType) const;
     void SetStateVoid(Scaleform::Render::StateData::Interface *, void *);
     void SetState(const Scaleform::Render::State &);
-    void SetState(Scaleform::Render::StateData::Interface *, Scaleform::RefCountImpl *);
+    void SetState(Scaleform::Render::StateData::Interface *apInterface, Scaleform::RefCountImpl *apRefCountImpl) {
+        SetStateVoid(apInterface, apRefCountImpl);
+    }
     bool RemoveState(Scaleform::Render::StateType);
     bool IsEmpty() const { return !pInterface; }
     unsigned __int64 GetSize() const;

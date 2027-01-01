@@ -127,7 +127,9 @@ public:
     bool DumpObject(hkbInternal::LuaPlus::LuaStateOutFile &, hkbInternal::LuaPlus::LuaObject &, hkbInternal::LuaPlus::LuaObject &, unsigned int, int, unsigned int);
     operator hkbInternal::lua_State *();
     hkbInternal::lua_State * GetCState() const;
-    static hkbInternal::LuaPlus::LuaState * CastState(hkbInternal::lua_State *);
+    static hkbInternal::LuaPlus::LuaState *CastState(hkbInternal::lua_State *apLua_State) {
+        return reinterpret_cast<hkbInternal::LuaPlus::LuaState *>(apLua_State);
+    }
     hkbInternal::LuaPlus::LuaStackObject BoxPointer(void *);
     void * UnBoxPointer(int);
     void SetFEnv(int);

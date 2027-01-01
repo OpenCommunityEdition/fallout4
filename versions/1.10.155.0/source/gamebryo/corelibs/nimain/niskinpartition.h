@@ -34,7 +34,7 @@ public:
     public:
         Partition();
         ~Partition();
-        bool QGlobalVB() const;
+        bool QGlobalVB() const { return m_bGlobalVB; }
         void MakeGlobalIndex();
         void LoadBinary(NiStream &kStream, void *apVB, bool abDynamicPos);
         void SaveBinary(NiStream &kStream, unsigned int auiVertexCount);
@@ -130,7 +130,18 @@ public:
 };
 
 struct SkinRenderData {
-    SkinRenderData(BSShader *apShader, BSGeometry *apGeom, void *apDecl, unsigned int auiSingleLevelLOD, unsigned int auiLODIndex);
+    SkinRenderData(BSShader *apShader, BSGeometry *apGeom, void *apDecl, unsigned int auiSingleLevelLOD, unsigned int auiLODIndex) :
+        pShader(apShader),
+        pGeometry(apGeom),
+        pDecl(apDecl),
+        uiSingleLevelLOD(auiSingleLevelLOD),
+        uiLODIndex(auiLODIndex),
+        fSkinLODLevel(0.0f),
+        uiDynamicOffset(-1),
+        bSetupBones(false),
+        bDisableSubIndex(false),
+        pVisData(0) {}
+
     BSShader *pShader;
     BSGeometry *pGeometry;
     void *pDecl;

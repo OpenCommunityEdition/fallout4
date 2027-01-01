@@ -167,7 +167,7 @@ public:
     Scaleform::GFx::AS3::NamespaceSet & GetInternedNamespaceSet(unsigned __int64);
     Scaleform::GFx::ASString GetInternedString(unsigned __int64);
     Scaleform::GFx::AS3::InstanceTraits::Traits & GetActivationInstanceTraits(const Scaleform::GFx::AS3::Abc::MbiInd);
-    void RegisterLoadedClass(const Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::ClassTraits::Traits> &);
+    void RegisterLoadedClass(const Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::ClassTraits::Traits> & tr) { LoadedClasses.PushBack(tr); }
     Scaleform::GFx::AS3::VMAppDomain & GetAppDomain() const { return *AppDomain; }
     Scaleform::GFx::AS3::VM & GetVM() const { return VMRef; }
 protected:
@@ -213,11 +213,20 @@ public:
     const Scaleform::GFx::AS3::Abc::MetadataTable & GetMetadata() const { return File->GetMetadata(); }
     const Scaleform::GFx::AS3::Abc::TraitTable & GetTraits() const { return File->GetTraits(); }
     const Scaleform::GFx::AS3::Abc::MethodBodyTable & GetMethodBody() const { return File->GetMethodBodyTable(); }
-    const Scaleform::GFx::AS3::Abc::MethodInfo & GetMethodInfo(Scaleform::GFx::AS3::Abc::MiInd) const;
-    Scaleform::GFx::AS3::Abc::MbiInd GetMethodBodyInfoInd(Scaleform::GFx::AS3::Abc::MiInd) const;
-    const Scaleform::GFx::AS3::Abc::MethodBodyInfo & GetMethodBodyInfo(Scaleform::GFx::AS3::Abc::MiInd) const;
+    const Scaleform::GFx::AS3::Abc::MethodInfo & GetMethodInfo(Scaleform::GFx::AS3::Abc::MiInd ind) const { return GetMethods().Get(ind); }
+    Scaleform::GFx::AS3::Abc::MbiInd GetMethodBodyInfoInd(Scaleform::GFx::AS3::Abc::MiInd ind) const {
+        return GetMethodInfo(ind).GetMethodBodyInfoInd();
+    }
+
+    const Scaleform::GFx::AS3::Abc::MethodBodyInfo & GetMethodBodyInfo(Scaleform::GFx::AS3::Abc::MiInd ind) const {
+        return GetMethodBody().Get(GetMethodBodyInfoInd(ind));
+    }
+
     const Scaleform::ArrayLH_POD<unsigned __int64, 338, Scaleform::ArrayDefaultPolicy> & GetOpCode(const Scaleform::GFx::AS3::CallFrame &);
-    const Scaleform::GFx::AS3::Abc::MethodBodyInfo::Exception & GetException(Scaleform::GFx::AS3::Abc::MbiInd) const;
+    const Scaleform::GFx::AS3::Abc::MethodBodyInfo::Exception & GetException(Scaleform::GFx::AS3::Abc::MbiInd ind) const {
+        return MethodInfoArray[ind.Get()].Exception;
+    }
+
     const Scaleform::HashSetLH<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::GlobalObjectScript>, Scaleform::FixedSizeHash<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::GlobalObjectScript> >, Scaleform::FixedSizeHash<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::GlobalObjectScript> >, 2, Scaleform::HashsetCachedEntry<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::GlobalObjectScript>, Scaleform::FixedSizeHash<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::GlobalObjectScript> > > > & GetGOScripts() const;
 private:
     virtual Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl::Namespace> MakeInternedNamespace(unsigned __int64) const;
@@ -243,20 +252,24 @@ private:
 };
 
 class CallFrame : public Scaleform::NewOverrideBase<330> {
+    friend class VM;
+
 public:
     CallFrame(Scaleform::MemoryHeap *);
     CallFrame(const Scaleform::GFx::AS3::CallFrame &);
-    CallFrame(const Scaleform::GFx::AS3::Value &, Scaleform::GFx::AS3::VMAbcFile &, Scaleform::GFx::AS3::Abc::MbiInd, bool, const Scaleform::ArrayDH<Scaleform::GFx::AS3::Value, 2, Scaleform::ArrayDefaultPolicy> &, const Scaleform::GFx::AS3::Traits &);
+    CallFrame(const Scaleform::GFx::AS3::Value & invoker, Scaleform::GFx::AS3::VMAbcFile & file, Scaleform::GFx::AS3::Abc::MbiInd mbiInd, bool discardResult, const Scaleform::ArrayDH<Scaleform::GFx::AS3::Value, 2, Scaleform::ArrayDefaultPolicy> & savedScope, const Scaleform::GFx::AS3::Traits & originationTraits);
+
     Scaleform::GFx::AS3::CallFrame & operator=(const Scaleform::GFx::AS3::CallFrame &);
     ~CallFrame();
     Scaleform::GFx::AS3::Abc::MbiInd GetMethodBodyInd() const { return Scaleform::GFx::AS3::Abc::MbiInd(MBIIndex.Get()); }
     const Scaleform::GFx::AS3::Abc::MethodBodyInfo & GetMethodBodyInfo() const;
     const Scaleform::GFx::AS3::Abc::MethodBodyInfo::Exception & GetException() const;
     const Scaleform::GFx::AS3::Abc::Multiname & GetReturnType() const;
-    const Scaleform::ArrayLH_POD<unsigned __int64, 338, Scaleform::ArrayDefaultPolicy> & GetCode() const { return pFile->GetOpCode(*this); }
-    const unsigned __int64 * GetCP() const;
+
+    const Scaleform::ArrayLH_POD<unsigned __int64, 338, Scaleform::ArrayDefaultPolicy> & GetCode() const;
+    const unsigned __int64 * GetCP() const { return CP; }
     const Scaleform::ArrayDH<Scaleform::GFx::AS3::Value, 2, Scaleform::ArrayDefaultPolicy> & GetSavedScope() const { return *pSavedScope; }
-    Scaleform::GFx::AS3::Value & GetRegister(unsigned __int64) const;
+    Scaleform::GFx::AS3::Value & GetRegister(unsigned __int64 ind) const { return pRegisterFile->At(ind); }
     const Scaleform::GFx::AS3::Value & GetThis() const;
     unsigned __int64 GetScopeStackBaseInd() const { return ScopeStackBaseInd; }
     bool NeedToDiscardResult() const { return DiscardResult; }
@@ -267,11 +280,11 @@ public:
     Scaleform::GFx::AS3::Instances::fl::Namespace * GetDefXMLNamespace() const { return DefXMLNamespace; }
     Scaleform::GFx::AS3::Instances::fl::GlobalObjectScript * GetGlobalObject() const;
     void ClearOpStack();
-    void ClearScopeStack();
-    void SetACopy();
+    void ClearScopeStack() { pScopeStack->Resize(ScopeStackBaseInd); }
+    void SetACopy() { ACopy = true; }
 private:
     void SetCP(const unsigned __int64 * cp) { CP = cp; }
-    void SetRegister(unsigned __int64, const Scaleform::GFx::AS3::Value &);
+    void SetRegister(unsigned __int64 ind, const Scaleform::GFx::AS3::Value & value) { pRegisterFile->At(ind).Assign(value); }
     void SetRegisterPickUnsafe(unsigned __int64, Scaleform::GFx::AS3::Value &);
     void SwapRegister(unsigned __int64, Scaleform::GFx::AS3::Value &);
     void SetupRegisters(const Scaleform::GFx::AS3::Abc::MethodInfo &, const Scaleform::GFx::AS3::Value &, unsigned int, const Scaleform::GFx::AS3::Value *);
@@ -315,7 +328,7 @@ public:
     virtual const Scaleform::GFx::AS3::ClassTraits::Traits * GetClassTraitsXMLList() const;
     virtual Scaleform::GFx::AS3::InstanceTraits::Traits * GetITraitsXMLList() const;
 protected:
-    XMLSupport(Scaleform::GFx::AS3::VM &, bool);
+    XMLSupport(Scaleform::GFx::AS3::VM & vm, bool enabled);
 public:
     virtual ~XMLSupport();
     virtual void ForEachChild_GC(Scaleform::GFx::AS3::RefCountCollector<328> *, void (*)(Scaleform::GFx::AS3::RefCountCollector<328> *, const Scaleform::GFx::AS3::RefCountBaseGC<328> **)) const;
@@ -330,17 +343,23 @@ public:
     virtual ~VMAppDomain();
     void AddChild(Scaleform::GFx::AS3::VMAppDomain &);
     Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::VMAppDomain> AddNewChild(Scaleform::GFx::AS3::VM &);
-    Scaleform::GFx::AS3::VMAppDomain * GetParent() const;
+    Scaleform::GFx::AS3::VMAppDomain * GetParent() const { return ParentDomain; }
     bool RemoveChild(Scaleform::GFx::AS3::VMAppDomain &);
     Scaleform::GFx::AS3::ClassTraits::Traits ** GetClassTrait(const Scaleform::GFx::AS3::Multiname &);
     Scaleform::GFx::AS3::ClassTraits::Traits ** GetClassTrait(const Scaleform::GFx::ASString &, const Scaleform::GFx::AS3::Instances::fl::Namespace &);
     Scaleform::GFx::AS3::ClassTraits::Traits ** GetClassTraitNoParent(const Scaleform::GFx::ASString &, const Scaleform::GFx::AS3::Instances::fl::Namespace &);
-    void AddClassTrait(const Scaleform::GFx::ASString &, const Scaleform::GFx::AS3::Instances::fl::Namespace &, Scaleform::GFx::AS3::ClassTraits::Traits *);
+    void AddClassTrait(const Scaleform::GFx::ASString & name, const Scaleform::GFx::AS3::Instances::fl::Namespace & ns, Scaleform::GFx::AS3::ClassTraits::Traits * ctr) {
+        ClassTraitsSet.Add(name, ns, ctr);
+    }
+
     void SetClassTrait(const Scaleform::GFx::ASString &, const Scaleform::GFx::AS3::Instances::fl::Namespace &, Scaleform::GFx::AS3::ClassTraits::Traits *);
-    void RemoveClassTrait(const Scaleform::GFx::ASString &, const Scaleform::GFx::AS3::Instances::fl::Namespace &);
-    void RemoveClassTraitValue(Scaleform::GFx::AS3::ClassTraits::Traits *);
+    void RemoveClassTrait(const Scaleform::GFx::ASString & name, const Scaleform::GFx::AS3::Instances::fl::Namespace & ns) {
+        ClassTraitsSet.Remove(name, ns);
+    }
+
+    void RemoveClassTraitValue(Scaleform::GFx::AS3::ClassTraits::Traits * ctr) { ClassTraitsSet.RemoveValue(ctr); }
     void GetMultinames(Scaleform::Array<Scaleform::GFx::AS3::SPtr<const Scaleform::GFx::AS3::Instances::fl::Namespace>, 2, Scaleform::ArrayDefaultPolicy> &) const;
-    bool IsEmpty() const;
+    bool IsEmpty() const { return ClassTraitsSet.IsEmpty() && ChildDomains.GetSize() == 0; }
     virtual void ForEachChild_GC(Scaleform::GFx::AS3::RefCountCollector<328> *, void (*)(Scaleform::GFx::AS3::RefCountCollector<328> *, const Scaleform::GFx::AS3::RefCountBaseGC<328> **)) const;
     static void SetEnabled(bool);
     static bool IsEnabled() { return Enabled; }
@@ -352,6 +371,10 @@ private:
 };
 
 class VM : public Scaleform::NewOverrideBase<329> {
+    friend class CallFrame;
+    friend class InitializerGuard;
+    friend class StackReader;
+
 public:
     enum ErrorID {
         eOutOfMemoryError = 1000,
@@ -540,10 +563,10 @@ public:
     };
     class GCGuard {
     public:
-        GCGuard(Scaleform::GFx::AS3::ASRefCountCollector &);
-        ~GCGuard();
+        GCGuard(Scaleform::GFx::AS3::ASRefCountCollector & gc) : GC(gc) { }
+        ~GCGuard() { ForceCollect(); }
         Scaleform::GFx::AS3::ASRefCountCollector & GetGC() const { return GC; }
-        void ForceCollect();
+        void ForceCollect() { GC.ForceCollect(NULL, 1); }
     private:
         Scaleform::GFx::AS3::VM::GCGuard & operator=(const Scaleform::GFx::AS3::VM::GCGuard &);
         Scaleform::GFx::AS3::ASRefCountCollector & GC;  // 0x0
@@ -818,15 +841,31 @@ public:
 private:
     void RegisterClassTraits(Scaleform::GFx::AS3::ClassTraits::Traits &, Scaleform::GFx::AS3::VMAppDomain &);
 public:
-    void RegisterClassTraits(const Scaleform::GFx::ASString &, const Scaleform::GFx::AS3::Instances::fl::Namespace &, Scaleform::GFx::AS3::ClassTraits::Traits &, Scaleform::GFx::AS3::VMAppDomain &);
-    void RegisterGlobalObject(Scaleform::GFx::AS3::Instances::fl::GlobalObject &);
+    void RegisterClassTraits(const Scaleform::GFx::ASString & name, const Scaleform::GFx::AS3::Instances::fl::Namespace & ns, Scaleform::GFx::AS3::ClassTraits::Traits & ctr, Scaleform::GFx::AS3::VMAppDomain & appDomain) {
+        appDomain.AddClassTrait(name, ns, &ctr);
+    }
+
+    void RegisterGlobalObject(Scaleform::GFx::AS3::Instances::fl::GlobalObject & obj) { GlobalObjects.PushBack(&obj); }
     void UnregisterGlobalObject(Scaleform::GFx::AS3::Instances::fl::GlobalObject &);
     bool IsOfType(const Scaleform::GFx::AS3::Value &, const Scaleform::GFx::AS3::ClassTraits::Traits &) const;
     bool IsOfType(const Scaleform::GFx::AS3::Value &, const char *, Scaleform::GFx::AS3::VMAppDomain &);
 private:
     int ExecuteCode(unsigned int);
     bool HasFinished() const;
-    void AddFrame(const Scaleform::GFx::AS3::Value &, Scaleform::GFx::AS3::VMAbcFile &, Scaleform::GFx::AS3::Abc::MbiInd, const Scaleform::GFx::AS3::Value &, int, const Scaleform::GFx::AS3::Value *, bool, const Scaleform::ArrayDH<Scaleform::GFx::AS3::Value, 2, Scaleform::ArrayDefaultPolicy> &, const Scaleform::GFx::AS3::Traits &);
+    void AddFrame(const Scaleform::GFx::AS3::Value & invoker, Scaleform::GFx::AS3::VMAbcFile & file, Scaleform::GFx::AS3::Abc::MbiInd mbiInd, const Scaleform::GFx::AS3::Value & _this, int argc, const Scaleform::GFx::AS3::Value * argv, bool discardResult, const Scaleform::ArrayDH<Scaleform::GFx::AS3::Value, 2, Scaleform::ArrayDefaultPolicy> & savedScope, const Scaleform::GFx::AS3::Traits & originationTraits) {
+        if (CallStack.GetSize() == 128) {
+            ThrowError(Error(eStackOverflowError, *this));
+            return;
+        }
+        CallFrame cf(invoker, file, mbiInd, discardResult, savedScope, originationTraits);
+        const Abc::MethodInfo &mi = file.GetMethodInfo(cf.GetMethodBodyInfo().GetMethodInfoInd());
+        cf.SetupRegisters(mi, _this, argc, argv);
+        if (IsException())
+            cf.SetACopy();
+        else
+            CallStack.PushBack(cf);
+    }
+
 public:
     Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl::Object> MakeObject() const;
     Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl::Array> MakeArray() const;
@@ -838,10 +877,10 @@ public:
     Scaleform::GFx::AS3::Traits & GetValueTraits(const Scaleform::GFx::AS3::Value &) const;
     Scaleform::GFx::AS3::StringManager & GetStringManager() const { return StringManagerRef; }
     Scaleform::GFx::ASString AsString(const Scaleform::GFx::AS3::Value &);
-    const Scaleform::GFx::AS3::ValueStack & GetOpStack() const;
-    unsigned __int64 GetScopeStackBaseInd() const;
+    const Scaleform::GFx::AS3::ValueStack & GetOpStack() const { return OpStack; }
+    unsigned __int64 GetScopeStackBaseInd() const { return CallStack.GetSize() == 0 ? 0 : GetCurrCallFrame().GetScopeStackBaseInd(); }
     unsigned __int64 GetOpStackBaseInd() const;
-    const Scaleform::GFx::AS3::CallFrame & GetCurrCallFrame() const;
+    const Scaleform::GFx::AS3::CallFrame & GetCurrCallFrame() const { return CallStack.Back(); }
     const Scaleform::GFx::AS3::Value & GetThis() const;
     const Scaleform::ArrayPagedCC<Scaleform::GFx::AS3::CallFrame, 6, 64, 329> & GetCallStack() const { return CallStack; }
     bool IsInitialized() const;
@@ -854,40 +893,50 @@ public:
 private:
     Scaleform::GFx::AS3::ValueRegisterFile & GetRegisters() { return RegisterFile; }
 public:
-    const Scaleform::GFx::AS3::ValueRegisterFile & GetRegisters() const;
+    const Scaleform::GFx::AS3::ValueRegisterFile & GetRegisters() const { return RegisterFile; }
 private:
     Scaleform::ArrayDH<Scaleform::GFx::AS3::Value, 2, Scaleform::ArrayDefaultPolicy> & GetScopeStack() { return ScopeStack; }
 public:
     const Scaleform::ArrayDH<Scaleform::GFx::AS3::Value, 2, Scaleform::ArrayDefaultPolicy> & GetScopeStack() const { return ScopeStack; }
 private:
-    Scaleform::GFx::AS3::Value & GetRegister(Scaleform::GFx::AS3::AbsoluteIndex);
+    Scaleform::GFx::AS3::Value & GetRegister(Scaleform::GFx::AS3::AbsoluteIndex ind) { return RegisterFile.At(ind.Get()); }
 public:
-    const Scaleform::GFx::AS3::Value & GetRegister(Scaleform::GFx::AS3::AbsoluteIndex) const;
+    const Scaleform::GFx::AS3::Value & GetRegister(Scaleform::GFx::AS3::AbsoluteIndex ind) const { return RegisterFile.At(ind.Get()); }
 private:
-    void SetRegister(Scaleform::GFx::AS3::AbsoluteIndex, const Scaleform::GFx::AS3::Value &);
-    void SetRegisterPick(Scaleform::GFx::AS3::AbsoluteIndex, Scaleform::GFx::AS3::Value &);
+    void SetRegister(Scaleform::GFx::AS3::AbsoluteIndex ind, const Scaleform::GFx::AS3::Value & value) {
+        RegisterFile.At(ind.Get()).Assign(value);
+    }
+
+    void SetRegisterPick(Scaleform::GFx::AS3::AbsoluteIndex ind, Scaleform::GFx::AS3::Value & value) {
+        RegisterFile.At(ind.Get()).Pick(value);
+    }
+
     void SetRegisterPickUnsafe(Scaleform::GFx::AS3::AbsoluteIndex, Scaleform::GFx::AS3::Value &);
     void SwapRegister(Scaleform::GFx::AS3::AbsoluteIndex, Scaleform::GFx::AS3::Value &);
 public:
     Scaleform::GFx::AS3::FlashUI & GetUI() const { return UI; }
-    Scaleform::GFx::AS3::ASRefCountCollector & GetGC() const;
+    Scaleform::GFx::AS3::ASRefCountCollector & GetGC() const { return GC.GetGC(); }
     const Scaleform::ArrayLH<Scaleform::GFx::AS3::Instances::fl::GlobalObject *, 2, Scaleform::ArrayDefaultPolicy> & GetGlobalObjects() const {
         return GlobalObjects;
     }
     Scaleform::MemoryHeap * GetMemoryHeap() const { return MHeap; }
     bool IsInAS3VMDestructor() const { return InDestructor; }
     bool IsClassClass(const Scaleform::GFx::AS3::ClassTraits::Traits &) const;
-    bool IsObject(const Scaleform::GFx::AS3::ClassTraits::Traits &) const;
+    bool IsObject(const Scaleform::GFx::AS3::ClassTraits::Traits & tr) const { return &tr == TraitsObject.GetPtr(); }
     Scaleform::GFx::AS3::Classes::ClassClass & GetClassClass() const;
+
     const Scaleform::GFx::AS3::ClassTraits::ClassClass & GetClassTraitsClassClass() const { return *TraitsClassClass; }
     Scaleform::GFx::AS3::InstanceTraits::Traits & GetITraitsClass() const;
     Scaleform::GFx::AS3::Classes::fl::Object & GetClassObject() const;
+
     Scaleform::GFx::AS3::ClassTraits::fl::Object & GetClassTraitsObject() const { return *TraitsObject; }
     Scaleform::GFx::AS3::InstanceTraits::Traits & GetITraitsObject() const;
     Scaleform::GFx::AS3::Classes::fl::Namespace & GetClassNamespace() const;
+
     const Scaleform::GFx::AS3::ClassTraits::fl::Namespace & GetClassTraitsNamespace() const { return *TraitsNamespace; }
     Scaleform::GFx::AS3::InstanceTraits::Traits & GetITraitsNamespace() const;
     Scaleform::GFx::AS3::Classes::Function & GetClassFunction() const;
+
     const Scaleform::GFx::AS3::ClassTraits::Function & GetClassTraitsFunction() const { return *TraitsFunction; }
     Scaleform::GFx::AS3::InstanceTraits::Traits & GetITraitsFunction() const;
     Scaleform::GFx::AS3::Classes::fl::Boolean & GetClassBoolean() const;
@@ -971,32 +1020,54 @@ public:
     bool IsException() const { return HandleException; }
     const Scaleform::GFx::AS3::Value & GetExceptionValue() const { return ExceptionObj; }
     void IgnoreException() { HandleException = false; }
-    void OutputAndIgnoreException();
+    void OutputAndIgnoreException() {
+        IgnoreException();
+        OutputError(ExceptionObj);
+        ExceptionObj.SetUndefined();
+    }
+
     Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl::Namespace> MakeNamespace(Scaleform::GFx::AS3::Abc::NamespaceKind, const Scaleform::GFx::ASString &, const Scaleform::GFx::AS3::Value &) const;
-    Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl::Namespace> MakeNamespace(Scaleform::GFx::AS3::Abc::NamespaceKind);
+    Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl::Namespace> MakeNamespace(Scaleform::GFx::AS3::Abc::NamespaceKind kind) {
+        return MakeNamespace(kind, GetStringManager().CreateEmptyString(), Value::GetUndefined());
+    }
+
     Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl::Namespace> MakeInternedNamespace(const Scaleform::GFx::AS3::AOT::NamespaceInfo &) const;
     Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl::Namespace> MakeInternedNamespace(const Scaleform::GFx::AS3::Abc::NamespaceInfo &) const;
     Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl::Namespace> MakeInternedNamespace(Scaleform::GFx::AS3::Abc::NamespaceKind, const Scaleform::GFx::ASString &) const;
     Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl::Namespace> MakeInternedNamespace(Scaleform::GFx::AS3::Abc::NamespaceKind, const Scaleform::StringDataPtr &) const;
     Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl::Namespace> MakeInternedNamespace(Scaleform::GFx::AS3::Abc::NamespaceKind, const char *) const;
-    Scaleform::GFx::AS3::Instances::fl::Namespace & GetInternedNamespace(const Scaleform::GFx::AS3::Abc::NamespaceInfo &) const;
+    Scaleform::GFx::AS3::Instances::fl::Namespace & GetInternedNamespace(const Scaleform::GFx::AS3::Abc::NamespaceInfo & info) const {
+        return GetInternedNamespace(info.GetKind(), info.GetNameURI());
+    }
+
     Scaleform::GFx::AS3::Instances::fl::Namespace & GetInternedNamespace(Scaleform::GFx::AS3::Abc::NamespaceKind, const Scaleform::StringDataPtr &) const;
     Scaleform::GFx::AS3::Instances::fl::Namespace & GetInternedNamespace(Scaleform::GFx::AS3::Abc::NamespaceKind, const Scaleform::GFx::ASString &) const;
     Scaleform::GFx::AS3::Instances::fl::Namespace & GetInternedNamespace(Scaleform::GFx::AS3::Abc::NamespaceKind, const char *) const;
     Scaleform::GFx::AS3::Instances::fl::Namespace & GetPublicNamespace() const { return *PublicNamespace; }
-    Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl::Namespace> MakePublicNamespace() const;
+    Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl::Namespace> MakePublicNamespace() const {
+        return Pickable<Instances::fl::Namespace>(PublicNamespace.GetPtr(), PickValue);
+    }
+
     Scaleform::GFx::AS3::Instances::fl::Namespace & GetAS3Namespace() const { return *AS3Namespace; }
     Scaleform::GFx::AS3::Instances::fl::Namespace & GetVectorNamespace() const { return *VectorNamespace; }
     Scaleform::GFx::AS3::Instances::fl::Namespace & GetProxyNamespace() const { return *ProxyNamespace; }
     Scaleform::GFx::AS3::Instances::fl::Namespace & GetXMLNamespace() const { return *XMLNamespace; }
     Scaleform::GFx::AS3::Instances::fl::Namespace * GetDefXMLNamespace() const { return DefXMLNamespace; }
-    void SetDefXMLNamespace(const Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::Namespace> &);
+    void SetDefXMLNamespace(const Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::Namespace> & ns) { DefXMLNamespace = ns; }
     Scaleform::GFx::AS3::Instances::fl::GlobalObjectScript * GetGlobalObject() const;
     Scaleform::GFx::AS3::Instances::fl::GlobalObjectCPP & GetGlobalObjectCPP() { return *GlobalObject; }
     const Scaleform::GFx::AS3::Instances::fl::GlobalObjectCPP & GetGlobalObjectCPP() const;
     Scaleform::GFx::AS3::Class * GetClass(const Scaleform::StringDataPtr &, Scaleform::GFx::AS3::VMAppDomain &);
     bool GetClassUnsafe(const Scaleform::StringDataPtr &, Scaleform::GFx::AS3::VMAppDomain &, Scaleform::GFx::AS3::Value &);
-    Scaleform::GFx::AS3::CheckResult CreateObject(const char *, Scaleform::GFx::AS3::VMAppDomain &, Scaleform::GFx::AS3::Value &, unsigned int, const Scaleform::GFx::AS3::Value *);
+    Scaleform::GFx::AS3::CheckResult CreateObject(const char * name, Scaleform::GFx::AS3::VMAppDomain & appDomain, Scaleform::GFx::AS3::Value & result, unsigned int argc, const Scaleform::GFx::AS3::Value * argv) {
+        const bool needExecute = Construct(name, appDomain, result, argc, argv, false);
+        if (IsException())
+            return false;
+        if (needExecute)
+            ExecuteCode(1);
+        return !IsException();
+    }
+
     // Makes an object of a class of the player.
     template <class T>
     CheckResult ConstructBuiltinObject(SPtr<T> &result, const char *className, unsigned argc = 0, const Value *argv = 0) {
@@ -1004,7 +1075,11 @@ public:
     }
 
     Scaleform::GFx::AS3::CheckResult ConstructBuiltinValue(Scaleform::GFx::AS3::Value &, const Scaleform::GFx::AS3::TypeInfo &, unsigned int, const Scaleform::GFx::AS3::Value *);
-    Scaleform::GFx::AS3::CheckResult ConstructBuiltinValue(Scaleform::GFx::AS3::Value &, const char *, unsigned int, const Scaleform::GFx::AS3::Value *);
+    Scaleform::GFx::AS3::CheckResult ConstructBuiltinValue(Scaleform::GFx::AS3::Value & result, const char * name, unsigned int argc, const Scaleform::GFx::AS3::Value * argv) {
+        Construct(name, *CurrentDomain, result, argc, argv, true);
+        return !IsException() && !result.IsNullOrUndefined();
+    }
+
     void RegisterClassInfoTable(const Scaleform::GFx::AS3::ClassInfo **);
 private:
     bool Construct(const char *, Scaleform::GFx::AS3::VMAppDomain &, Scaleform::GFx::AS3::Value &, unsigned int, const Scaleform::GFx::AS3::Value *, bool);
@@ -1019,15 +1094,39 @@ private:
     bool NeedToStepInto(unsigned __int64, Scaleform::GFx::AS3::VM::State &);
     int OnException(unsigned __int64, Scaleform::GFx::AS3::CallFrame &);
     void DropCallFrame();
-    void PushResult(Scaleform::GFx::AS3::Value &);
-    void PickPushResult(Scaleform::GFx::AS3::Value &);
-    void PickResult(Scaleform::GFx::AS3::Value &);
-    void PickResultUnsafe(Scaleform::GFx::AS3::Value &);
-    void ExecuteAndRetrieveResult(Scaleform::GFx::AS3::Value &);
+    void PushResult(Scaleform::GFx::AS3::Value & result) { OpStack.PushBack(result); }
+    void PickPushResult(Scaleform::GFx::AS3::Value & result) { OpStack.PickPushBack(result); }
+    void PickResult(Scaleform::GFx::AS3::Value & result) {
+        result.Release();
+        PickResultUnsafe(result);
+    }
+
+    void PickResultUnsafe(Scaleform::GFx::AS3::Value & result) {
+        ::new (&result) Value(OpStack.Back(), Value::NotRefCounted);
+        OpStack.Release0();
+    }
+
+    void ExecuteAndRetrieveResult(Scaleform::GFx::AS3::Value & result) {
+        if (!IsException()) {
+            ExecuteCode(1);
+            if (!IsException())
+                PickResult(result);
+        }
+    }
+
 public:
-    void Execute(const Scaleform::GFx::AS3::Value &, const Scaleform::GFx::AS3::Value &, Scaleform::GFx::AS3::Value &, unsigned int, const Scaleform::GFx::AS3::Value *);
+    void Execute(const Scaleform::GFx::AS3::Value & func, const Scaleform::GFx::AS3::Value & _this, Scaleform::GFx::AS3::Value & result, unsigned int argc, const Scaleform::GFx::AS3::Value * argv) {
+        Value r;
+        ExecuteInternalUnsafe(func, _this, r, argc, argv, false);
+        result.Swap(r);
+    }
+
 private:
-    void Execute(const Scaleform::GFx::AS3::Value &, const Scaleform::GFx::AS3::Value &, unsigned int, const Scaleform::GFx::AS3::Value *, bool);
+    void Execute(const Scaleform::GFx::AS3::Value & func, const Scaleform::GFx::AS3::Value & _this, unsigned int argc, const Scaleform::GFx::AS3::Value * argv, bool discardResult) {
+        Value result(Value::GetUndefined());
+        ExecuteInternalUnsafe(func, _this, result, argc, argv, !discardResult);
+    }
+
     void ExecuteVTableIndUnsafe(unsigned long, const Scaleform::GFx::AS3::Traits &, Scaleform::GFx::AS3::Value &, unsigned int, const Scaleform::GFx::AS3::Value *);
     void ExecuteThunkUnsafe(const Scaleform::GFx::AS3::ThunkInfo &, const Scaleform::GFx::AS3::Value &, Scaleform::GFx::AS3::Value &, unsigned int, const Scaleform::GFx::AS3::Value *, bool);
     void ExecuteMethodIndUnsafe(const Scaleform::GFx::AS3::Value &, const Scaleform::GFx::AS3::Value &, const Scaleform::GFx::AS3::Value &, Scaleform::GFx::AS3::Value &, unsigned int, const Scaleform::GFx::AS3::Value *, bool);
@@ -1035,7 +1134,10 @@ private:
     void Coerce2ReturnType(const Scaleform::GFx::AS3::Value &, Scaleform::GFx::AS3::Value &);
     void FindProperty(Scaleform::GFx::AS3::PropRef &, const Scaleform::GFx::AS3::Multiname &, const Scaleform::ArrayDH<Scaleform::GFx::AS3::Value, 2, Scaleform::ArrayDefaultPolicy> &, Scaleform::GFx::AS3::VMAppDomain &);
 public:
-    void ExecuteUnsafe(const Scaleform::GFx::AS3::Value &, const Scaleform::GFx::AS3::Value &, Scaleform::GFx::AS3::Value &, unsigned int, const Scaleform::GFx::AS3::Value *);
+    void ExecuteUnsafe(const Scaleform::GFx::AS3::Value & func, const Scaleform::GFx::AS3::Value & _this, Scaleform::GFx::AS3::Value & result, unsigned int argc, const Scaleform::GFx::AS3::Value * argv) {
+        ExecuteInternalUnsafe(func, _this, result, argc, argv, false);
+    }
+
     void ExecuteFunction(const Scaleform::GFx::AS3::Value &, unsigned int, const Scaleform::GFx::AS3::Value *);
     void ExecuteFunction(const Scaleform::GFx::AS3::Value &, Scaleform::GFx::AS3::Value &, unsigned int, const Scaleform::GFx::AS3::Value *);
     void Execute_IgnoreExceptionUnsafe(const Scaleform::GFx::AS3::Value &, const Scaleform::GFx::AS3::Value &, Scaleform::GFx::AS3::Value &, unsigned int, const Scaleform::GFx::AS3::Value *);
@@ -1117,12 +1219,116 @@ private:
 
 class InitializerGuard {
 public:
-    InitializerGuard(Scaleform::GFx::AS3::VM &);
-    ~InitializerGuard();
+    InitializerGuard(Scaleform::GFx::AS3::VM & vm) : Resource(vm) {
+        
+            ++Resource.InInitializer;
+        
+    }
+
+    ~InitializerGuard() { --Resource.InInitializer; }
 private:
     Scaleform::GFx::AS3::InitializerGuard & operator=(const Scaleform::GFx::AS3::InitializerGuard &);
     Scaleform::GFx::AS3::VM & Resource;  // 0x0
 };
+
+}  // namespace AS3
+
+}  // namespace GFx
+
+}  // namespace Scaleform
+
+#include "scaleform/gfx/as3/obj/as3_obj_classclass.h"
+#include "scaleform/gfx/as3/obj/as3_obj_function.h"
+#include "scaleform/gfx/as3/obj/as3_obj_object.h"
+
+namespace Scaleform {
+
+namespace GFx {
+
+namespace AS3 {
+
+inline CallFrame::CallFrame(const Scaleform::GFx::AS3::Value & invoker, Scaleform::GFx::AS3::VMAbcFile & file, Scaleform::GFx::AS3::Abc::MbiInd mbiInd, bool discardResult, const Scaleform::ArrayDH<Scaleform::GFx::AS3::Value, 2, Scaleform::ArrayDefaultPolicy> & savedScope, const Scaleform::GFx::AS3::Traits & originationTraits) : DiscardResult(discardResult), ACopy(false), ScopeStackBaseInd(file.GetVM().GetScopeStack().GetSize()), CP(NULL),
+    pRegisterFile(&file.GetVM().GetRegisters()), pHeap(file.GetVM().GetMemoryHeap()), pFile(&file), MBIIndex(mbiInd),
+    pSavedScope(&savedScope), OriginationTraits(&originationTraits), pScopeStack(&file.GetVM().GetScopeStack()),
+    Invoker(invoker) {
+    ValueStack &opStack = file.GetVM().OpStack;
+    PrevInitialStackPos = opStack.GetCurrent();
+    PrevFirstStackPos = opStack.GetFirst();
+    const Abc::MethodBodyInfo &mbi = GetMethodBodyInfo();
+    opStack.Reserve(static_cast<UInt16>(mbi.GetMaxStackSize() + 1));
+    pRegisterFile->Reserve(static_cast<UInt16>(mbi.GetMaxLocalRegisterIndex()));
+    VM &vm = GetVM();
+    if (vm.GetDefXMLNamespace()) {
+        DefXMLNamespace = vm.GetDefXMLNamespace();
+        vm.SetDefXMLNamespace(SPtr<Instances::fl::Namespace>());
+    }
+    
+}
+
+inline const Scaleform::GFx::AS3::Abc::MethodBodyInfo & CallFrame::GetMethodBodyInfo() const {
+    return pFile->GetMethodBody().Get(MBIIndex);
+}
+
+inline const Scaleform::GFx::AS3::Abc::MethodBodyInfo::Exception & CallFrame::GetException() const {
+    return pFile->GetException(MBIIndex);
+}
+
+inline const Scaleform::GFx::AS3::Abc::Multiname & CallFrame::GetReturnType() const {
+    return pFile->GetMethods().Get(GetMethodBodyInfo().GetMethodInfoInd()).GetReturnType(pFile->GetConstPool());
+}
+
+inline Scaleform::GFx::AS3::VM & CallFrame::GetVM() const {
+    return pFile->GetVM();
+}
+
+inline const Scaleform::ArrayLH_POD<unsigned __int64, 338, Scaleform::ArrayDefaultPolicy> & CallFrame::GetCode() const {
+    return pFile->GetOpCode(*this);
+}
+
+inline Scaleform::GFx::AS3::Classes::ClassClass & VM::GetClassClass() const {
+    return static_cast<Classes::ClassClass &>(GetITraitsClass().GetClass());
+}
+
+inline Scaleform::GFx::AS3::InstanceTraits::Traits & VM::GetITraitsClass() const {
+    return TraitsClassClass->GetInstanceTraits();
+}
+
+inline Scaleform::GFx::AS3::Classes::fl::Object & VM::GetClassObject() const {
+    return static_cast<Classes::fl::Object &>(GetITraitsObject().GetClass());
+}
+
+inline Scaleform::GFx::AS3::InstanceTraits::Traits & VM::GetITraitsObject() const {
+    return TraitsObject->GetInstanceTraits();
+}
+
+inline Scaleform::GFx::AS3::Classes::fl::Namespace & VM::GetClassNamespace() const {
+    return static_cast<Classes::fl::Namespace &>(GetITraitsNamespace().GetConstructor());
+}
+
+inline Scaleform::GFx::AS3::InstanceTraits::Traits & VM::GetITraitsNamespace() const {
+    return TraitsNamespace->GetInstanceTraits();
+}
+
+inline Scaleform::GFx::AS3::Classes::Function & VM::GetClassFunction() const {
+    return static_cast<Classes::Function &>(GetITraitsFunction().GetClass());
+}
+
+inline Scaleform::GFx::AS3::InstanceTraits::Traits & VM::GetITraitsFunction() const {
+    return TraitsFunction->GetInstanceTraits();
+}
+
+inline void VMFile::AddClassTrait(const ASString &name, const Instances::fl::Namespace &ns, ClassTraits::Traits *ctr) {
+    GetAppDomain().AddClassTrait(name, ns, ctr);
+}
+
+inline void VMFile::RemoveClassTrait(const ASString &name, const Instances::fl::Namespace &ns) {
+    GetAppDomain().RemoveClassTrait(name, ns);
+}
+
+inline void VMFile::RemoveClassTraitValue(ClassTraits::Traits *ctr) { GetAppDomain().RemoveClassTraitValue(ctr); }
+
+inline XMLSupport::XMLSupport(Scaleform::GFx::AS3::VM & vm, bool enabled) : GASRefCountBase(&vm.GetGC()), Enabled(enabled) {
+}
 
 }  // namespace AS3
 

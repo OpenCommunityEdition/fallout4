@@ -95,6 +95,14 @@ public:
     void LoadBipedAnimationGraphs();
     static bool FadeNodeOrParentCulled(NiAVObject * apObj);
     BIPOBJECT *QBufferedObjects() { return bufferedObjects; }
+
+    // Calls visitor(object type, object) until it returns false.
+    template <class Visitor>
+    void ForEachBipedObject(const Visitor &visitor) const {
+        bool bcontinue = true;
+        for (unsigned int i = 0; i < 44 && bcontinue; ++i)
+            bcontinue = visitor(static_cast<BIPED_OBJECT>(i), object[i]);
+    }
     void SetBipedWeapon(const BGSObjectInstanceT<TESObjectWEAP> & arWeapon, BGSEquipIndex aEquipIndex);
     void AttachBipedWeapon(const BGSObjectInstanceT<TESObjectWEAP> & arWeapon, BGSEquipIndex aEquipIndex);
     void RemoveBipedWeapon(BIPED_OBJECT aeBipedObject, bool abQueue3DTasks);

@@ -39,7 +39,10 @@ struct UIShaderColors {
 };
 
 struct UIShaderFXInfo {
-    UIShaderFXInfo(const NiRect<float> & arRenderQuad, const UIShaderColors & arShaderFX);
+    UIShaderFXInfo(const NiRect<float> & arRenderQuad, const UIShaderColors & arShaderFX) :
+        RenderQuad(arRenderQuad),
+        ShaderFX(arShaderFX) {
+    }
     UIShaderFXInfo();
     NiRect<float> QScreenSpaceBackgroundRect() const;
     NiRect<float> RenderQuad;  // 0x0

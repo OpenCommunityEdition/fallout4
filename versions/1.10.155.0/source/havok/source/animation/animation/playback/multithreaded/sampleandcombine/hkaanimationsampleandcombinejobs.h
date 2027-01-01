@@ -33,7 +33,7 @@ public:
     struct AnimationData {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(AnimationData);
         AnimationData();
-        ~AnimationData();
+        ~AnimationData() {}
         void init();
         hkBool isValid() const;
         unsigned int m_frameIndex;  // 0x0

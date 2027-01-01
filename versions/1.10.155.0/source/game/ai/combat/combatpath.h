@@ -634,7 +634,7 @@ public:
     virtual void DisplayDebugText(const CombatDebugText &) const;
 #endif
     CombatPathController *QNextController() const { return spNextController; }
-    void SetNextController(CombatPathController *apPathController);
+    void SetNextController(CombatPathController *apPathController) { spNextController = apPathController; }
     virtual void SaveGame(BGSSaveGameBuffer *apSaveGameBuffer) const;
     virtual void LoadGame(BGSLoadGameBuffer *apLoadGameBuffer);
 protected:

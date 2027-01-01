@@ -33,7 +33,9 @@ class hkSimdDouble64 {
 public:
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkSimdDouble64);
     HK_DECLARE_POD_TYPE();
+#ifndef HK_DISABLE_MATH_CONSTRUCTORS
     hkSimdDouble64() {}
+#endif
     static const hkSimdDouble64 convert(const __m128d &x);
     static hkSimdDouble64 fromFloat(const double &x);
     static hkSimdDouble64 fromHalf(const hkHalf &a);

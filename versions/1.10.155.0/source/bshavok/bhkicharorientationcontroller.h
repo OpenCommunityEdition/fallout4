@@ -31,11 +31,15 @@ public:
         return AdjustCastBasedOnSupportImpl(arCharCon, arContactPosC, arCastFrom);
     }
     void AddToClosestSupport(const hkVector4f &arPosC) { AddToClosestSupportImpl(arPosC); }
-    void AdjustMovingBumpedObject(bhkCharacterController &arCharCon, const hkVector4f &arPosC, float afImpulseMag, hkVector4f &arImpulse);
+    void AdjustMovingBumpedObject(bhkCharacterController &arCharCon, const hkVector4f &arPosC, float afImpulseMag, hkVector4f &arImpulse) {
+        AdjustMovingBumpedObjectImpl(arCharCon, arPosC, afImpulseMag, arImpulse);
+    }
     void ApplyRotationForBumpedCharacter(bhkCharacterController &arCharCon, const hkContactPoint &arContactC, bhkCharacterController &arCharConHit) {
         ApplyRotationForBumpedCharacterImpl(arCharCon, arContactC, arCharConHit);
     }
-    bool IsContactPointTooHigh(bhkCharacterController &arCharCon, float afStepHeightAdjust, float afHitz, int aiClosestIdx, bool &arbStairMaterialOnly);
+    bool IsContactPointTooHigh(bhkCharacterController &arCharCon, float afStepHeightAdjust, float afHitz, int aiClosestIdx, bool &arbStairMaterialOnly) {
+        return IsContactPointTooHighImpl(arCharCon, afStepHeightAdjust, afHitz, aiClosestIdx, arbStairMaterialOnly);
+    }
     void ResetSupport() { ResetSupportImpl(); }
     bool IsReleasable() { return IsReleasableImpl(); }
     void UpdateSupported(bool &arSupported) { UpdateSupportedImpl(arSupported); }

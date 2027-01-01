@@ -13,18 +13,18 @@ template <class T, class U> class hkArray;
 
 class hkaSkeletonUtils {
 public:
-    static void transformLocalPoseToModelPose(int, const short *, const hkQsTransformf *, hkQsTransformf *);
+    static void transformLocalPoseToModelPose(int, const short *, const hkQsTransformf * __restrict, hkQsTransformf * __restrict);
     static void transformLocalBoneToModelBone(int, const short *, const hkQsTransformf *, hkQsTransformf &);
-    static void transformModelPoseToLocalPose(int, const short *, const hkQsTransformf *, hkQsTransformf *);
-    static void transformModelPoseToWorldPose(int, const hkQsTransformf &, const hkQsTransformf *, hkQsTransformf *);
-    static void transformWorldPoseToModelPose(int, const hkQsTransformf &, const hkQsTransformf *, hkQsTransformf *);
-    static void transformLocalPoseToWorldPose(int, const short *, const hkQsTransformf &, const hkQsTransformf *, hkQsTransformf *);
-    static void transformWorldPoseToLocalPose(int, const short *, const hkQsTransformf &, const hkQsTransformf *, hkQsTransformf *);
-    static void blendPoses(unsigned int, const hkQsTransformf *, const hkQsTransformf *, const float, hkQsTransformf *);
-    static void blendPoses(unsigned int, const hkQsTransformf *, const hkQsTransformf *, const float *, hkQsTransformf *);
-    static void blendPosesNoAlias(unsigned int, const hkQsTransformf *, const hkQsTransformf *, const float, hkQsTransformf *);
-    static void blendPosesNoAlias(unsigned int, const hkQsTransformf *, const hkQsTransformf *, const float *, hkQsTransformf *);
-    static void blendPartialPoses(unsigned int, short *, const hkQsTransformf *, const hkQsTransformf *, const float, hkQsTransformf *);
+    static void transformModelPoseToLocalPose(int, const short *, const hkQsTransformf * __restrict, hkQsTransformf * __restrict);
+    static void transformModelPoseToWorldPose(int, const hkQsTransformf &, const hkQsTransformf * __restrict, hkQsTransformf * __restrict);
+    static void transformWorldPoseToModelPose(int, const hkQsTransformf &, const hkQsTransformf * __restrict, hkQsTransformf * __restrict);
+    static void transformLocalPoseToWorldPose(int, const short *, const hkQsTransformf &, const hkQsTransformf * __restrict, hkQsTransformf * __restrict);
+    static void transformWorldPoseToLocalPose(int, const short *, const hkQsTransformf &, const hkQsTransformf * __restrict, hkQsTransformf * __restrict);
+    static void blendPoses(unsigned int, const hkQsTransformf * __restrict, const hkQsTransformf *, const float, hkQsTransformf *);
+    static void blendPoses(unsigned int, const hkQsTransformf * __restrict, const hkQsTransformf *, const float * __restrict, hkQsTransformf *);
+    static void blendPosesNoAlias(unsigned int, const hkQsTransformf * __restrict, const hkQsTransformf * __restrict, const float, hkQsTransformf * __restrict);
+    static void blendPosesNoAlias(unsigned int, const hkQsTransformf * __restrict, const hkQsTransformf * __restrict, const float * __restrict, hkQsTransformf * __restrict);
+    static void blendPartialPoses(unsigned int, short *, const hkQsTransformf * __restrict, const hkQsTransformf * __restrict, const float, hkQsTransformf * __restrict);
     static void enforceSkeletonConstraintsLocalSpace(const hkaSkeleton &, hkQsTransformf *);
     static void enforceSkeletonConstraintsModelSpace(const hkaSkeleton &, hkQsTransformf *);
     static void enforcePoseConstraintsLocalSpace(const hkaSkeleton &, const hkQsTransformf *, hkQsTransformf *);

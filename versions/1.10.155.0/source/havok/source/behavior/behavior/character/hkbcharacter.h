@@ -93,10 +93,10 @@ public:
     void allocateOutput();
     hkbGeneratorOutput * getGeneratorOutput() const { return m_generatorOutput; }
     void setWorldFromModel(const hkQsTransformf &);
-    const hkQsTransformf & getWorldFromModel() const;
-    hkQsTransformf & accessWorldFromModel() const;
-    const hkQsTransformf * getPoseLocal() const;
-    hkQsTransformf * accessPoseLocal() const;
+    const hkQsTransformf & getWorldFromModel() const { return m_generatorOutput->getWorldFromModel(); }
+    hkQsTransformf & accessWorldFromModel() const { return m_generatorOutput->accessWorldFromModel(); }
+    const hkQsTransformf * getPoseLocal() const { return m_generatorOutput->getPoseLocal(); }
+    hkQsTransformf * accessPoseLocal() const { return m_generatorOutput->accessPoseLocal(); }
     int getNumPoseLocal() const {
         if (m_generatorOutput->getTracks()->m_masterHeader.m_numTracks > 2 && (m_generatorOutput->getTracks()[1].m_trackHeaders[0].m_flags.get() & 0x10) == 0)
             return m_generatorOutput->getTracks()[1].m_trackHeaders[0].m_numData;
@@ -109,7 +109,11 @@ public:
     hkbDockingDriver * getDockingDriver() const { return m_dockingDriver; }
     hkbAiControlDriver * getAiControlDriver() const;
     void setAiControlDriver(hkbAiControlDriver *);
-    float getWorldFromModelFeedback() const;
+    float getWorldFromModelFeedback() const {
+        if (m_footIkDriver)
+            return m_footIkDriver->getWorldFromModelFeedback();
+        return 0.0f;
+    }
     int getCapabilities() const {
         int iM_effectiveCapabilities = m_effectiveCapabilities;
         clearUnsupportedBits(iM_effectiveCapabilities, false);

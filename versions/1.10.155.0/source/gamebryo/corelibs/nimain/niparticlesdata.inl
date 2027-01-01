@@ -25,3 +25,7 @@ inline NiColorA *NiParticlesData::GetSubTextureOffsets() {
 inline unsigned int NiParticlesData::GetSubTextureOffsetCount() const {
     return m_uiSubTextureOffsetCount;
 }
+
+inline void NiParticlesData::SetActiveVertexCount(unsigned short usActive) {
+    m_usActive = usActive <= m_usVertices ? usActive : m_usVertices;
+}

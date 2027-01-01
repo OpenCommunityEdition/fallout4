@@ -31,7 +31,12 @@ protected:
 
 class BSOrientedBoxConstructor : public BSShapeConstructor {
 public:
-    BSOrientedBoxConstructor(const NiPoint3 &arLeftVertex, const NiPoint3 &arRightVertex, float afDepth, float afHeight);
+    BSOrientedBoxConstructor(const NiPoint3 &arLeftVertex, const NiPoint3 &arRightVertex, float afDepth, float afHeight) :
+        LeftVertex(arLeftVertex),
+        RightVertex(arRightVertex),
+        fDepth(afDepth),
+        fHeight(afHeight) {
+    }
     virtual bool CreateTriangleData(BSScrapArray<NiPoint3> &arVertexArray, BSScrapArray<NiColorA> &arColorArray, BSScrapArray<unsigned short> &arIndicesArray);
     virtual bool CreateWireData(BSScrapArray<NiPoint3> &arVertexArray, BSScrapArray<NiColorA> &arColorArray, BSScrapArray<unsigned char> &arBoolArray);
 protected:
@@ -87,7 +92,7 @@ protected:
 
 class BSArrowConstructor : public BSShapeConstructor {
 public:
-    BSArrowConstructor(float afSize, const NiPoint3 &arVector);
+    BSArrowConstructor(float afSize, const NiPoint3 &arVector) : fSize(afSize), Vector(arVector) {}
     virtual bool CreateTriangleData(BSScrapArray<NiPoint3> &arVertexArray, BSScrapArray<NiColorA> &arColorArray, BSScrapArray<unsigned short> &arIndicesArray);
 protected:
     float fSize;

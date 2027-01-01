@@ -13,7 +13,8 @@ public:
     BSTInterpolator() : fDuration(0.0f), fStartTime(0.0f), bFinished(true) {}
 
     void StartInterpolation(T aStart, T aFinish, float afMilliseconds, float afStartPercent);
-    void StartInterpolation(InterpFunc &aInterpFunc, CurrFunc<T> &aCurrFunc, T aStart, T aFinish, float afMilliseconds, float afStartPercent);
+    void StartInterpolation(InterpFunc &aInterpFunc, CurrFunc<T> &aCurrFunc, T aStart, T aFinish, float afMilliseconds,
+                            float afStartPercent);
     void GetCurrent(T &aCurrent);
     float GetPercent();
 

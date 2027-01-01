@@ -144,7 +144,13 @@ public:
     int getExternalEventId(int internalEventId) const;
     int getMirroredExternalEventId(int) const;
     bool isLinked() const { return m_isLinked; }
-    void setIsLinked(bool linked);
+    void setIsLinked(bool linked) {
+        m_isLinked = linked;
+        if (!linked) {
+            m_id = 0;
+            m_nextUniqueId = 0;
+        }
+    }
     hkArray<hkbNodeInfo *, hkContainerHeapAllocator> & getActiveNodes() { return *m_activeNodes; }
     const hkArray<hkbNodeInfo *, hkContainerHeapAllocator> & getActiveNodes() const { return *m_activeNodes; }
     void preGenerate(hkbBehaviorGraph::GenerateWorkingData &, bool, bool);

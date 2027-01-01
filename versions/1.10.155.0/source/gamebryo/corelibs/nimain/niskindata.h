@@ -56,3 +56,5 @@ protected:
     BoneData *m_pkBoneData;
     unsigned int m_uiBones;
 };
+
+#include "gamebryo/corelibs/nimain/niskindata.inl"

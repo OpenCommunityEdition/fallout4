@@ -38,7 +38,7 @@ public:
     };
     struct DeferredHkObjectInteractionsCmd {
         DeferredHkObjectInteractionsCmd(const DeferredHkObjectInteractionsCmd &rhs);
-        DeferredHkObjectInteractionsCmd();
+        DeferredHkObjectInteractionsCmd() {}
         hknpCharacterProxy *pHkCharacterProxy;
         hkArray<hknpCharacterProxy::ObjectInteraction, hkContainerHeapAllocator> ObjectInteractionsA;
     };

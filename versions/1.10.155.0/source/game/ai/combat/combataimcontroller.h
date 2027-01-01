@@ -3,6 +3,7 @@
 #include "bscore/bstarrayalg.h"
 #include "bsmain/bspointerhandle.h"
 #include "bssystem/bsfixedstring.h"
+#include "game/ai/actor.h"
 #include "game/ai/aitimer.h"
 #include "game/ai/combat/combatcontroller.h"
 #include "game/ai/combat/combatdefs.h"
@@ -394,7 +395,7 @@ public:
     };
     CombatProjectileDebugData(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ahAttacker, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahTarget, const NiPoint3 & arAnticipatedAttackerLocation, const NiPoint3 & arAnticipatedAttackerRotation, const NiPoint2 & arAnticipatedAimAngles, const NiPoint3 & arAnticipatedFireLocation, const NiPoint3 & arAnticipatedTargetLocation, const NiPoint3 & arAimLocation, const NiPoint3 & arImpactLocation, float afFireTime, float afImpactTime);
     CombatProjectileDebugData() {}
-    virtual ~CombatProjectileDebugData() { BSContainer::ClearArray(ProjectileArray); }
+    virtual ~CombatProjectileDebugData() { ClearArray(ProjectileArray, true); }
     virtual void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer) const;
     virtual void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer);
     virtual unsigned int GetObjectType() const { return GetClassType(); }

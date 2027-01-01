@@ -27,7 +27,7 @@ public:
     const wchar_t * ToWStr() const;
     unsigned __int64 GetLength() const { return Length; }
     wchar_t * GetBuffer() const { return pText; }
-    wchar_t & operator[](unsigned __int64);
+    wchar_t &operator[](unsigned __int64 aiValue) { return pText[aiValue]; }
     wchar_t operator[](unsigned __int64) const;
     Scaleform::WStringBuffer & operator=(const char *);
     Scaleform::WStringBuffer & operator=(const wchar_t *);

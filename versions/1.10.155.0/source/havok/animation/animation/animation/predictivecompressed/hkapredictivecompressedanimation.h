@@ -46,7 +46,11 @@ public:
         float getDynamicScaleTolerance(int) const;
         float getDynamicFloatTolerance(int) const;
     private:
-        unsigned int getTransformTrackPaletteIndex(int) const;
+        unsigned int getTransformTrackPaletteIndex(int aiValue) const {
+            if (m_trackIndexToPaletteIndex.getSize() > aiValue)
+                return m_trackIndexToPaletteIndex[aiValue];
+            return 0;
+        }
         unsigned int getFloatTrackPaletteIndex(int) const;
     public:
         hkArray<hkaPredictiveCompressedAnimation::TrackCompressionParams, hkContainerHeapAllocator> m_parameterPalette;  // 0x0
@@ -105,11 +109,17 @@ public:
 private:
     void build(const hkaAnimationBinding &, const hkaSkeleton &, const hkaPredictiveCompressedAnimation::CompressionParams &);
     void computeMaxCompressedBytesPerFrame();
-    static int storageIsDynamic(hkaPredictiveCompressedAnimation::StorageClass);
+    static int storageIsDynamic(hkaPredictiveCompressedAnimation::StorageClass aeStorageClass) {
+        return static_cast<unsigned int>(aeStorageClass - 2) <= 1 ? 1 : 0;
+    }
     void getCompressedDataOffset(unsigned int, unsigned int &, unsigned int &) const;
     unsigned int getCompressedDataOffsetForFirstFloatBlock(unsigned int) const;
-    const float * getArray(hkaPredictiveCompressedAnimation::FloatArrayID) const;
-    const unsigned short * getArray(hkaPredictiveCompressedAnimation::IntArrayID) const;
+    const float *getArray(hkaPredictiveCompressedAnimation::FloatArrayID aeFloatArrayID) const {
+        return &m_floatData[m_floatArrayOffsets[aeFloatArrayID]];
+    }
+    const unsigned short *getArray(hkaPredictiveCompressedAnimation::IntArrayID aeIntArrayID) const {
+        return &m_intData[m_intArrayOffsets[aeIntArrayID]];
+    }
     int getArrayLength(hkaPredictiveCompressedAnimation::FloatArrayID) const;
     int getArrayLength(hkaPredictiveCompressedAnimation::IntArrayID) const;
     void addArray(const hkArrayBase<float> &, hkaPredictiveCompressedAnimation::FloatArrayID);

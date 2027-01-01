@@ -74,7 +74,12 @@ public:
     void SetUseEmotionCondition(bool);
     unsigned int GetListCount();
     TESResponse *QNext() const { return pNext; }
-    void AddTail(TESResponse *apResp);
+    void AddTail(TESResponse *apResp) {
+        TESResponse *plast = this;
+        while (plast->pNext)
+            plast = plast->pNext;
+        plast->pNext = apResp;
+    }
     TESResponse *Remove(TESResponse *apResp);
     void SetNext(TESResponse *apResp) { pNext = apResp; }
     unsigned short GetInterruptPercent() const { return Data.uiPercent; }

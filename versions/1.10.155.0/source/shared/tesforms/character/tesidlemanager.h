@@ -76,7 +76,7 @@ private:
     static void GetBehaviorGraphNameForForm(TESForm *apForm, BSFixedString &aOutName, const NiAVObject *ap3d);
     static void GetBehaviorGraphNameFromModelAnd3D(const char *apInDir, const NiAVObject *ap3d, BSFixedString &arOutName);
     TESIdleForm *GetIdleForSequence(BGSActionData *apActionData, TESObjectREFR *apRef, TESObjectREFR *apTarget);
-    static const BGSActionData *pCurrentActionData;
+    static __declspec(thread) const BGSActionData *pCurrentActionData;
     BSTCaseInsensitiveStringMap<IDLE_ANIM_ROOT *> IdleArrayMap;
     BSTArray<TESIdleForm *, BSTArrayHeapAllocator> LoadedIdleArray;
 };

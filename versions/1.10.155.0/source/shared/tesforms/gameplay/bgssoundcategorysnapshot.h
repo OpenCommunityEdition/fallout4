@@ -12,8 +12,8 @@ class BGSSoundCategorySnapshot : public TESForm {
 public:
     struct CategoryMapTESFileHelper {
         CategoryMapTESFileHelper(BGSSoundCategory *apCategory, float afMultiplier);
-        CategoryMapTESFileHelper();
-        BGSSoundCategory *QCategoryAsForm();
+        CategoryMapTESFileHelper() : uiCategoryFormID(0), fMultiplier(1.0f) {}
+        BGSSoundCategory *QCategoryAsForm() { return reinterpret_cast<BGSSoundCategory *>(static_cast<size_t>(uiCategoryFormID)); }
         void LoadFrom(const BSStreamer::ScrapStreamer &arStreamer);
         unsigned int uiCategoryFormID;
         float fMultiplier;

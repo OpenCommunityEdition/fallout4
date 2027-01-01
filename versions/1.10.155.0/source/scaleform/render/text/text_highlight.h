@@ -56,7 +56,10 @@ struct HighlightInfo : public Scaleform::NewOverrideBase<74> {
     Scaleform::Render::Color GetBackgroundColor() const;
     void ClearBackgroundColor();
     bool HasBackgroundColor() const;
-    void SetTextColor(const Scaleform::Render::Color &);
+    void SetTextColor(const Scaleform::Render::Color &arColor) {
+        Flags |= 0x10;
+        TextColor.Raw = arColor.Raw;
+    }
     Scaleform::Render::Color GetTextColor() const;
     void ClearTextColor();
     bool HasTextColor() const;
@@ -73,8 +76,10 @@ struct HighlightInfo : public Scaleform::NewOverrideBase<74> {
 struct HighlightDesc {
     HighlightDesc(__int64, unsigned __int64);
     HighlightDesc();
-    bool ContainsPos(unsigned __int64) const;
-    bool ContainsIndex(unsigned __int64) const;
+    bool ContainsPos(unsigned __int64 aiValue) const { return Length != 0 && aiValue >= StartPos && aiValue < StartPos + Length; }
+    bool ContainsIndex(unsigned __int64 aiValue) const {
+        return GlyphNum != 0 && aiValue >= AdjStartPos && aiValue < AdjStartPos + GlyphNum;
+    }
     bool IsEmpty() const { return Length == 0; }
     unsigned __int64 StartPos;  // 0x0
     unsigned __int64 Length;  // 0x8

@@ -26,7 +26,7 @@ public:
         static const hkClass &staticClass();
         Atoms(hkFinishLoadedObjectFlag);
         Atoms();
-        const hkpConstraintAtom *getAtoms() const;
+        const hkpConstraintAtom *getAtoms() const { return &m_transforms; }
         int getSizeOfAllAtoms() const { return 336; }
         static const hkInternalClassMember Members[];
         hkpSetLocalTransformsConstraintAtom m_transforms;
@@ -41,7 +41,12 @@ public:
     void setInWorldSpace(const hkTransformf &, const hkTransformf &, const hkTransformf &, const hkTransformf &);
     void setLinearLimit(float);
     void setLinearOffset(const hkVector4f &);
-    void setLinearStrength(const hkSymmetricMatrix3Impl<float> &, const hkSymmetricMatrix3Impl<float> &);
+    void setLinearStrength(const hkSymmetricMatrix3Impl<float> &arSymmetricMatrix3Impl, const hkSymmetricMatrix3Impl<float> &arSymmetricMatrix3Impl2) {
+        m_atoms.m_lin.m_yieldStrengthDiag = arSymmetricMatrix3Impl.m_diag;
+        m_atoms.m_lin.m_yieldStrengthOffDiag = arSymmetricMatrix3Impl.m_offDiag;
+        m_atoms.m_lin.m_ultimateStrengthDiag = arSymmetricMatrix3Impl2.m_diag;
+        m_atoms.m_lin.m_ultimateStrengthOffDiag = arSymmetricMatrix3Impl2.m_offDiag;
+    }
     void setAngularLimit(float);
     void setAngularOffset(const hkQuaternionf &);
     void setAngularStrength(const hkSymmetricMatrix3Impl<float> &, const hkSymmetricMatrix3Impl<float> &);

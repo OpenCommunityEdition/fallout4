@@ -14,6 +14,15 @@ public:
     T M[3][4];
 };
 
+// Floats are aligned for SSE.
+template <>
+class Matrix3x4Data<float> {
+public:
+    static const unsigned int Rows;
+
+    __declspec(align(16)) float M[3][4];
+};
+
 template <class T>
 class Matrix3x4 : public Scaleform::Render::Matrix3x4Data<T> {
 public:

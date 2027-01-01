@@ -49,14 +49,17 @@ enum DICommandType {
 
 struct DICommandContext {
     DICommandContext(Scaleform::Render::ThreadCommandQueue *);
-    DICommandContext();
+    DICommandContext() : pR2D(0), pHAL(0) {}
     Scaleform::Render::Renderer2D * pR2D;  // 0x0
     Scaleform::Render::HAL * pHAL;  // 0x8
 };
 
 struct DISourceImages {
-    DISourceImages();
-    Scaleform::Render::Image * operator[](unsigned int) const;
+    DISourceImages() {
+        pImages[0] = 0;
+        pImages[1] = 0;
+    }
+    Scaleform::Render::Image *operator[](unsigned int auiValue) const { return pImages[auiValue]; }
     static const unsigned int MaximumSources;
     Scaleform::Render::Image * pImages[2];  // 0x0
 };
@@ -96,12 +99,12 @@ struct DICommandImpl : public Scaleform::Render::DICommand {
 };
 
 struct DIQueuePage : public Scaleform::ListNode<Scaleform::Render::DIQueuePage>, public Scaleform::NewOverrideBase<2> {
-    DIQueuePage();
+    DIQueuePage() : Offset(0), CaptureFrameId(0) {}
     Scaleform::Render::DICommand * getFirst();
     Scaleform::Render::DICommand * getNext(Scaleform::Render::DICommand *);
     Scaleform::Render::DICommand * destroyAndGetNext(Scaleform::Render::DICommand *);
     void * AllocSize(unsigned int);
-    bool HasFreeSize(unsigned int);
+    bool HasFreeSize(unsigned int auiValue) { return auiValue <= 496 - Offset; }
     unsigned char Buffer[496];  // 0x10
     unsigned int Offset;  // 0x200
     unsigned int CaptureFrameId;  // 0x204
@@ -115,7 +118,7 @@ enum DICommandSetType {
 class DICommandSet {
 public:
     DICommandSet(Scaleform::Render::DICommandQueue *);
-    ~DICommandSet();
+    ~DICommandSet() {}
     void ExecuteCommandsRT(Scaleform::Render::DICommandContext &);
     bool IsEmpty() const;
 private:
@@ -155,7 +158,7 @@ protected:
     Scaleform::Render::DIQueuePage * allocPage();
     void freePage(Scaleform::Render::DIQueuePage *);
     void popCommandSet(Scaleform::Render::DICommandSet *, Scaleform::Render::DICommandSetType);
-    Scaleform::Render::DICommandQueue * getThis();
+    Scaleform::Render::DICommandQueue * getThis() { return this; }
     void updateCPUModifiedImagesRT();
     void updateGPUModifiedImagesRT();
     void lockCommandSetAndWait(Scaleform::Render::DICommandSet **);

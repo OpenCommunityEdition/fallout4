@@ -14,10 +14,22 @@ struct BSPathingFaceTarget {
         FACE_TARGET_POINT,
         FACE_TARGET_POINT_HEADING,
     };
-    BSPathingFaceTarget(float afAngle, float afToleranceCCW, float afToleranceCW);
+    BSPathingFaceTarget(float afAngle, float afToleranceCCW, float afToleranceCW) :
+        eType(FACE_TARGET_ANGLE),
+        Point(NiPoint3::INFINITY_POINT3),
+        fAngle(afAngle),
+        fAngleToleranceCCW(afToleranceCCW),
+        fAngleToleranceCW(afToleranceCW) {
+    }
     BSPathingFaceTarget(const NiPoint3 & arPoint, float afToleranceCCW, float afToleranceCW, bool abHeadingOnly);
     BSPathingFaceTarget(const BSPathingFaceTarget &);
-    BSPathingFaceTarget();
+    BSPathingFaceTarget() :
+        eType(FACE_TARGET_NONE),
+        Point(NiPoint3::INFINITY_POINT3),
+        fAngle(0.0f),
+        fAngleToleranceCCW(FLT_MAX),
+        fAngleToleranceCW(FLT_MAX) {
+    }
     const BSPathingFaceTarget & operator=(const BSPathingFaceTarget & arTarget) {
         eType = arTarget.eType;
         fAngle = arTarget.fAngle;

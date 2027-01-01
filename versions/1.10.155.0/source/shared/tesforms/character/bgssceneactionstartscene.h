@@ -13,7 +13,11 @@ class TESQuest;
 struct STARTSCENEACTIONDATA;
 
 struct STARTSCENEACTIONDATA {
-    STARTSCENEACTIONDATA(TESQuest *apParent);
+    STARTSCENEACTIONDATA(TESQuest *apParent) {
+        pScene = 0;
+        pParentQuest = apParent;
+        usSceneStartPhase = 0;
+    }
     void Copy(STARTSCENEACTIONDATA *apCopy);
     void SetSceneStartPhase(unsigned short);
     unsigned short QSceneStartPhase() const;

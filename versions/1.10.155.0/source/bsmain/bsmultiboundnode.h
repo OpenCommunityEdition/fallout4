@@ -55,6 +55,9 @@ public:
     float QLastAccumTime();
     void SetLastAccumTime(float afTime);
     static const NiRTTI ms_RTTI;
+#ifdef BETAVERSION
+    static bool bOverrideMultibounds;
+#endif
 protected:
     NiPointer<BSMultiBound> spMultiBound;
     BSCullingProcess::BSCPCullingType CullingMode;

@@ -12,27 +12,60 @@ namespace AS3 {
 class VSBase {
 public:
     typedef Scaleform::GFx::AS3::Value ValueType;
-    VSBase(Scaleform::GFx::AS3::Value *);
+    VSBase(Scaleform::GFx::AS3::Value * pstack) : pCurrent(pstack - 1), pStack(pstack) { }
     Scaleform::GFx::AS3::Value * GetCurrent() const { return pCurrent; }
     unsigned __int64 GetSize() const;
     Scaleform::GFx::AS3::Value & Top0() const { return *pCurrent; }
-    Scaleform::GFx::AS3::Value & Top1() const;
-    Scaleform::GFx::AS3::Value & TopN(unsigned short) const;
+    Scaleform::GFx::AS3::Value & Top1() const { return *(pCurrent - 1); }
+    Scaleform::GFx::AS3::Value & TopN(unsigned short n) const { return *(pCurrent - n); }
     Scaleform::GFx::AS3::Value & Back() { return *pCurrent; }
-    const Scaleform::GFx::AS3::Value & Back() const;
+    const Scaleform::GFx::AS3::Value & Back() const { return *pCurrent; }
     void PushBack(unsigned int);
-    void PushBack(const Scaleform::GFx::AS3::Value &);
+    void PushBack(const Scaleform::GFx::AS3::Value & v) {
+        ++pCurrent;
+        ::new (pCurrent) Value(v);
+    }
+
     void PushBack();
-    void PickPushBack(Scaleform::GFx::AS3::Value &);
-    void PushBackNRC(Scaleform::GFx::AS3::Value &);
-    void PopBack(unsigned int);
-    void PopBack();
-    void PopBack2();
-    void PopBack3();
-    void Release0();
-    void ReleaseN(unsigned __int64);
-    void Acquire1();
-    void SwapTop();
+    void PickPushBack(Scaleform::GFx::AS3::Value & v) {
+        ++pCurrent;
+        ::new (pCurrent) Value(v, PickValue);
+    }
+
+    void PushBackNRC(Scaleform::GFx::AS3::Value & v) {
+        ++pCurrent;
+        ::new (pCurrent) Value(v, Value::NotRefCounted);
+    }
+
+    void PopBack(unsigned int num) {
+        while (num--)
+            PopBack();
+    }
+
+    void PopBack() {
+        pCurrent->Release();
+        --pCurrent;
+    }
+
+    void PopBack2() {
+        PopBack();
+        PopBack();
+    }
+
+    void PopBack3() {
+        PopBack();
+        PopBack();
+        PopBack();
+    }
+
+    void Release0() { --pCurrent; }
+    void ReleaseN(unsigned __int64 n) { pCurrent -= n; }
+    void Acquire1() {
+        ++pCurrent;
+        *reinterpret_cast<UInt64 *>(pCurrent) = Value::kUndefined;
+    }
+
+    void SwapTop() { Top0().Swap(Top1()); }
 protected:
     Scaleform::GFx::AS3::Value * pCurrent;  // 0x0
     Scaleform::GFx::AS3::Value * pStack;  // 0x8
@@ -66,11 +99,11 @@ private:
 class VRFBase {
 public:
     typedef Scaleform::GFx::AS3::Value ValueType;
-    VRFBase(Scaleform::GFx::AS3::Value *, unsigned short);
-    Scaleform::GFx::AS3::Value & operator[](unsigned __int64);
-    const Scaleform::GFx::AS3::Value & operator[](unsigned __int64) const;
-    Scaleform::GFx::AS3::Value & At(unsigned __int64);
-    const Scaleform::GFx::AS3::Value & At(unsigned __int64) const;
+    VRFBase(Scaleform::GFx::AS3::Value * prf, unsigned short reservedNum) : ReservedNum(reservedNum), pRF(prf) { }
+    Scaleform::GFx::AS3::Value & operator[](unsigned __int64 ind) { return pRF[ind]; }
+    const Scaleform::GFx::AS3::Value & operator[](unsigned __int64 ind) const { return pRF[ind]; }
+    Scaleform::GFx::AS3::Value & At(unsigned __int64 ind) { return pRF[ind]; }
+    const Scaleform::GFx::AS3::Value & At(unsigned __int64 ind) const { return pRF[ind]; }
 protected:
     unsigned short ReservedNum;  // 0x0
     Scaleform::GFx::AS3::Value * pRF;  // 0x8
@@ -79,8 +112,16 @@ protected:
 class ValueRegisterFile : public Scaleform::GFx::AS3::VRFBase {
 public:
     struct Page {
-        unsigned short PopSize();
-        void PushSize(unsigned short);
+        unsigned short PopSize() {
+            --CurrPos;
+            return reinterpret_cast<unsigned short *>(&Values[PageSize])[CurrPos];
+        }
+
+        void PushSize(unsigned short size) {
+            reinterpret_cast<unsigned short *>(&Values[PageSize])[CurrPos] = size;
+            ++CurrPos;
+        }
+
         unsigned short CurrPos;  // 0x0
         unsigned short PageSize;  // 0x2
         unsigned short ReservedNum;  // 0x4
@@ -94,7 +135,7 @@ public:
     ~ValueRegisterFile();
     void Reserve(unsigned short);
     void ReleaseReserved(unsigned short);
-    unsigned short GetSize() const;
+    unsigned short GetSize() const { return static_cast<unsigned short>(ReservedNum - (pRF - pCurrentPage->Values)); }
 private:
     Scaleform::GFx::AS3::ValueRegisterFile::Page * AllocPage(unsigned short);
     Scaleform::GFx::AS3::ValueRegisterFile::Page * NewPage(unsigned short);

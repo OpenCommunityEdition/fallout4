@@ -26,7 +26,7 @@ public:
     const hkTrackerTypeTreeNode *getNamedNode(const char *) const;
     const char *newText(const char *);
     void clear();
-    const hkTrackerTypeTreeNode *getBuiltInType(hkTrackerTypeTreeNode::Type) const;
+    const hkTrackerTypeTreeNode *getBuiltInType(hkTrackerTypeTreeNode::Type aeType) const { return m_builtInTypes[aeType]; }
     hkTrackerTypeTreeCache();
 protected:
     const hkTrackerTypeTreeNode *m_builtInTypes[21];

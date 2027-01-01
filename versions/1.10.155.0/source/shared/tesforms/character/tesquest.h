@@ -370,7 +370,7 @@ public:
 #ifndef BETAVERSION
     virtual unsigned int GetFormEditorIDLength() const;
     virtual const char *GetFormEditorID() const;
-    virtual bool SetFormEditorID(const char *);
+    virtual bool SetFormEditorID(const char *apEditorID);
 #endif
     TESQuestStage *GetStage(unsigned short ausIndex) const;
     virtual void SaveGame(BGSSaveFormBuffer *apSaveGameBuffer);

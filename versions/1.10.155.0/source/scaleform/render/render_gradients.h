@@ -12,8 +12,8 @@ namespace Render {
 
 class GradientRecord {
 public:
-    GradientRecord(unsigned char, Scaleform::Render::Color);
-    GradientRecord();
+    GradientRecord(unsigned char aucValue, Scaleform::Render::Color aColor) : Ratio(aucValue) { ColorV.Raw = aColor.Raw; }
+    GradientRecord() : Ratio(0) {}
     Scaleform::Render::GradientRecord LerpTo(const Scaleform::Render::GradientRecord &, float) const;
     unsigned int GetHashValue() const { return ColorV.Raw >> 16 ^ Ratio ^ ColorV.Raw; }
     bool operator==(const Scaleform::Render::GradientRecord &) const;
@@ -37,15 +37,15 @@ public:
     bool SetRecordCount(unsigned short, bool);
     unsigned short GetRecordCount() const { return RecordCount; }
     const Scaleform::Render::GradientRecord * GetRecords() const { return pRecords; }
-    void SetFocalRatio(float);
+    void SetFocalRatio(float afValue) { FocalRatio = afValue; }
     float GetFocalRatio() const { return FocalRatio; }
     bool IsLinearRGB() const { return LinearRGB; }
     void SetLinearRGB(bool);
     Scaleform::Render::GradientType GetGradientType() const { return static_cast<Scaleform::Render::GradientType>(Type); }
     void SetLerp(const Scaleform::Render::GradientData *, const Scaleform::Render::GradientData *, float);
     unsigned int CalcImageSize() const;
-    const Scaleform::Render::GradientRecord & At(unsigned int) const;
-    Scaleform::Render::GradientRecord & At(unsigned int);
+    const Scaleform::Render::GradientRecord &At(unsigned int auiValue) const { return pRecords[auiValue]; }
+    Scaleform::Render::GradientRecord &At(unsigned int auiValue) { return pRecords[auiValue]; }
     unsigned __int64 GetHashValue(float) const;
     bool operator==(const Scaleform::Render::GradientData &) const;
 

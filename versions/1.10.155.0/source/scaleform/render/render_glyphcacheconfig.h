@@ -7,7 +7,24 @@ namespace Scaleform {
 namespace Render {
 
 struct GlyphCacheParams {
-    GlyphCacheParams(unsigned int, unsigned int, unsigned int, unsigned int);
+    GlyphCacheParams(unsigned int auiValue, unsigned int auiValue2, unsigned int auiValue3, unsigned int auiValue4) :
+        TextureWidth(auiValue2),
+        TextureHeight(auiValue3),
+        NumTextures(auiValue),
+        MaxSlotHeight(auiValue4),
+        SlotPadding(2),
+        TexUpdWidth(256),
+        TexUpdHeight(512),
+        MaxRasterScale(1.0f),
+        MaxVectorCacheSize(500),
+        FauxItalicAngle(0.25f),
+        FauxBoldRatio(0.045f),
+        OutlineRatio(0.01f),
+        ShadowQuality(1.0f),
+        UseAutoFit(true),
+        UseVectorOnFullCache(true),
+        FenceWaitOnFullCache(true) {
+    }
     unsigned int TextureWidth;  // 0x0
     unsigned int TextureHeight;  // 0x4
     unsigned int NumTextures;  // 0x8

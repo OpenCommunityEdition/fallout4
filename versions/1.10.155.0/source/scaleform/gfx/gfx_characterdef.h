@@ -41,7 +41,7 @@ public:
     virtual Scaleform::Render::Rect<float> GetRectBoundsLocal(float) const;
     virtual unsigned int GetVersion() const { return 0; }
     CharacterDef();
-    virtual ~CharacterDef();
+    virtual ~CharacterDef() {}
     Scaleform::GFx::ResourceId GetId() const;
     void SetId(Scaleform::GFx::ResourceId);
 private:
@@ -51,8 +51,8 @@ private:
 class TimelineDef : public Scaleform::GFx::CharacterDef {
 public:
     struct Frame {
-        Frame(const Scaleform::GFx::TimelineDef::Frame &);
-        Frame();
+        Frame(const Scaleform::GFx::TimelineDef::Frame &arFrame) : pTagPtrList(arFrame.pTagPtrList), TagCount(arFrame.TagCount) {}
+        Frame() : pTagPtrList(0), TagCount(0) {}
         Scaleform::GFx::TimelineDef::Frame & operator=(const Scaleform::GFx::TimelineDef::Frame & frame) {
             pTagPtrList = frame.pTagPtrList;
             TagCount = frame.TagCount;
@@ -60,7 +60,7 @@ public:
         }
         void DestroyTags();
         unsigned int GetTagCount() const { return TagCount; }
-        Scaleform::GFx::ExecuteTag * GetTag(unsigned int) const;
+        Scaleform::GFx::ExecuteTag *GetTag(unsigned int auiValue) const { return pTagPtrList[auiValue]; }
         Scaleform::GFx::ExecuteTag ** pTagPtrList;  // 0x0
         unsigned int TagCount;  // 0x8
     };

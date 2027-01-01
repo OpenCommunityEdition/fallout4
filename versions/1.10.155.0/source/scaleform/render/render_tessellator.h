@@ -31,7 +31,7 @@ public:
         ChainEndsAtScanline,
     };
     struct SrcVertexType {
-        SrcVertexType(float, float);
+        SrcVertexType(float afValue, float afValue2) : x(afValue), y(afValue2) {}
         SrcVertexType();
         float x;  // 0x0
         float y;  // 0x4
@@ -181,11 +181,11 @@ public:
     typedef Scaleform::Render::ArrayJagged<Scaleform::Render::Tessellator::TriangleType, 4, 16> TriangleArray;
     typedef Scaleform::Render::ArrayUnsafe<Scaleform::Render::Tessellator::EdgeAAType> EdgeFanArray;
 private:
-    static bool isLeft(unsigned int);
+    static bool isLeft(unsigned int auiValue) { return auiValue >> 31 != 0; }
     static bool isRight(unsigned int);
-    static unsigned int verIdx(unsigned int);
-    static unsigned short styleIdx(unsigned int);
-    static unsigned int styleIsLeft(unsigned int);
+    static unsigned int verIdx(unsigned int auiValue) { return auiValue & 0xFFFFFFF; }
+    static unsigned short styleIdx(unsigned int auiValue) { return auiValue & 0x7FFF; }
+    static unsigned int styleIsLeft(unsigned int auiValue) { return auiValue & 0x8000; }
     unsigned long isComplex(unsigned int, unsigned int) const;
 public:
     Tessellator(Scaleform::Render::LinearHeap *, Scaleform::Render::LinearHeap *);
@@ -249,7 +249,9 @@ private:
     void replaceMonotone(Scaleform::Render::Tessellator::PendingEndType *, unsigned int);
     void replaceMonotone(Scaleform::Render::Tessellator::ScanChainType *, unsigned int);
     static int pendingMonotoneStyle(const Scaleform::Render::Tessellator::PendingEndType *);
-    static int startingMonotoneStyle(const Scaleform::Render::Tessellator::ScanChainType *);
+    static int startingMonotoneStyle(const Scaleform::Render::Tessellator::ScanChainType *apScanChainType) {
+        return apScanChainType->chain->rightAbove;
+    }
     void connectPendingToLeft(Scaleform::Render::Tessellator::ScanChainType *, unsigned int);
     void connectPendingToRight(Scaleform::Render::Tessellator::ScanChainType *, unsigned int);
     void connectStartingToPending(Scaleform::Render::Tessellator::ScanChainType *, Scaleform::Render::Tessellator::BaseLineType *);

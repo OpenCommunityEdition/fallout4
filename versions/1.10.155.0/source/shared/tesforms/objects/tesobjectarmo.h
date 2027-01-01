@@ -85,7 +85,7 @@ public:
     };
     class ArmorAddon {
     public:
-        ArmorAddon(unsigned short aiValue, TESObjectARMA *apAA);
+        ArmorAddon(unsigned short aiValue, TESObjectARMA *apAA) : usIndex(aiValue), pArmorAddon(apAA) {}
         ArmorAddon(TESObjectARMA *);
         ArmorAddon();
         bool operator==(const TESObjectARMO::ArmorAddon &);
@@ -114,7 +114,7 @@ public:
     virtual void Copy(TESForm *apCopy);
     void CopyHelper(TESObjectARMO *apCopy);
     void CopyFromTemplate();
-    virtual TESFile *GetDescriptionOwnerFile() const;
+    virtual TESFile *GetDescriptionOwnerFile() const { return pTemplate ? pTemplate->GetFile(-1) : GetFile(-1); }
     virtual void InitItemImpl();
     static void AddToBiped(const BGSObjectInstanceT<TESObjectARMO> &arArmor, TESRace *apRace, const BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount> &aspBiped, SEX aeSex, unsigned short auiIndex);
     void BuildDefaultModelList(BSSimpleList<const char *> &arList, SEX aeSex);
@@ -123,7 +123,7 @@ public:
     bool UseModel(TESRace *apRace, int aiIndex);
     bool GetShield(BIPED_OBJECT aeShieldObject) const;
     virtual BGSKeyword *GetDefaultKeyword() const;
-    float GetArmorRating(const TESObjectARMO::InstanceData *apinst) const;
+    float GetArmorRating(const TESObjectARMO::InstanceData *apinst) const { return apinst ? apinst->usRating : data.usRating; }
     bool Protects(const ActorValueInfo &arCondition, bool abOnly) const;
     unsigned short GetCalculatedArmorRating(const TESObjectARMO::InstanceData *apinst) const {
         return apinst ? apinst->usRating : data.usRating;

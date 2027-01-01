@@ -27,7 +27,13 @@ namespace Render {
 struct RasterGlyphVertex {
     RasterGlyphVertex(float, float, float, float, unsigned long);
     RasterGlyphVertex() {}
-    void Set(float, float, float, float, unsigned long);
+    void Set(float afValue, float afValue2, float afValue3, float afValue4, unsigned long aiValue) {
+        x = afValue;
+        Clr = aiValue;
+        y = afValue2;
+        u = afValue3;
+        v = afValue4;
+    }
     static Scaleform::Render::VertexElement Elements[4];
     static Scaleform::Render::VertexFormat Format;
     float x;  // 0x0
@@ -164,8 +170,10 @@ public:
     bool UpdatePinList();
     void AddToInUseList(Scaleform::Render::TextMeshProvider *);
     void PinSlot(Scaleform::Render::GlyphSlot *);
-    void UnpinSlot(Scaleform::Render::GlyphSlot *, Scaleform::Render::Fence *);
-    void RemoveNotifier(Scaleform::Render::TextNotifier *);
+    void UnpinSlot(Scaleform::Render::GlyphSlot *apGlyphSlot, Scaleform::Render::Fence *apFence) {
+        Scaleform::Render::GlyphQueue::UnpinSlot(apGlyphSlot, apFence);
+    }
+    void RemoveNotifier(Scaleform::Render::TextNotifier *apTextNotifier) { Queue.RemoveNotifier(apTextNotifier); }
     int CmpFills(unsigned int, unsigned int) const;
     Scaleform::Render::PrimitiveFill * GetFill(Scaleform::Render::TextLayerType, unsigned int);
     Scaleform::Render::Image * GetImage(unsigned int);

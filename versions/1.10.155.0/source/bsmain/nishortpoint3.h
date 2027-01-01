@@ -89,9 +89,9 @@ public:
     short SqrXYLength() const;
     short Dot(const NiNPShortPoint3 &) const;
     NiNPShortPoint3 Cross(const NiNPShortPoint3 &) const;
-    float GetFloatX() const;
-    float GetFloatY() const;
-    float GetFloatZ() const;
+    float GetFloatX() const { return static_cast<float>(x); }
+    float GetFloatY() const { return static_cast<float>(y); }
+    float GetFloatZ() const { return static_cast<float>(z); }
     void SetFloatX(float afX) { x = static_cast<int>(afX); }
     void SetFloatY(float afY) { y = static_cast<int>(afY); }
     void SetFloatZ(float afZ) { z = static_cast<int>(afZ); }

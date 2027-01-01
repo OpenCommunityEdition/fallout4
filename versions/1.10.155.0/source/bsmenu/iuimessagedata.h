@@ -1,4 +1,5 @@
 #pragma once
+#include "bscore/memorymanager.h"
 #include <memory>
 #include "bsmenu/uimessage.h"
 

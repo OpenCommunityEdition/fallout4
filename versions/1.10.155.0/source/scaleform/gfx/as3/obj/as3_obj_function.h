@@ -205,7 +205,7 @@ public:
     virtual void ForEachChild_GC(Scaleform::GFx::AS3::RefCountCollector<328> *, void (*)(Scaleform::GFx::AS3::RefCountCollector<328> *, const Scaleform::GFx::AS3::RefCountBaseGC<328> **)) const;
     Scaleform::GFx::AS3::InstanceTraits::Thunk & GetThunkTraits() const;
     Scaleform::GFx::AS3::InstanceTraits::ThunkFunction & GetThunkFunctionTraits() const;
-    Scaleform::GFx::AS3::InstanceTraits::MethodInd & GetMethodIndTraits() const;
+    Scaleform::GFx::AS3::InstanceTraits::MethodInd & GetMethodIndTraits() const { return *MethodIndTraits; }
     Scaleform::GFx::AS3::InstanceTraits::VTableInd & GetVTableTraits() const;
     virtual bool Coerce(const Scaleform::GFx::AS3::Value &, Scaleform::GFx::AS3::Value &) const;
     bool CoerceValue(const Scaleform::GFx::AS3::Value &, Scaleform::GFx::AS3::Value &) const;

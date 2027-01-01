@@ -180,7 +180,9 @@ public:
     BGSGodRays *QGodRays() const { return pGodRays; }
     void SetGodRays(BGSGodRays *);
     bool GetShadow() const;
-    bool GetNoFlicker() const;
+    bool GetNoFlicker() const {
+        return !((data.flags & 0x8) ? true : false) && !((data.flags & 0x40) ? true : false) && !((data.flags & 0x80) ? true : false) && !((data.flags & 0x100) ? true : false);
+    }
     void SetNoFlicker();
     const char *GetFlickerEffectText();
     NiColor *GetEmittanceColor() { return &EmittanceColor; }

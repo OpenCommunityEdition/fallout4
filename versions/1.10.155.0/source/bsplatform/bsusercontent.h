@@ -14,7 +14,7 @@ class BNetImage {
 public:
     BNetImage(const char * apImageURL, unsigned __int64 auiImageSize);
     BNetImage();
-    const char * QURL() const;
+    const char *QURL() const { return sImageURL.QString(); }
     void SetURL(const char * apURL) { sImageURL.Set(apURL, 0); }
     unsigned __int64 QSize() const { return uiImageSize; }
     void SetSize(unsigned __int64 auiSize) { uiImageSize = auiSize; }
@@ -50,10 +50,10 @@ public:
     public:
         ReleaseNote(const bnet::UgcReleaseNote & arReleaseNote);
         ReleaseNote();
-        const char * QDescription() const;
-        const char * QVersionName() const;
-        const char * QPublishedDate() const;
-        const char * QUpdatedDate() const;
+        const char *QDescription() const { return sDescription.QString(); }
+        const char *QVersionName() const { return sVersionName.QString(); }
+        const char *QPublishedDate() const { return sPublished.QString(); }
+        const char *QUpdatedDate() const { return sUpdated.QString(); }
         void SetReleaseNote(const bnet::UgcReleaseNote & arReleaseNote);
         void Clear();
     private:
@@ -68,13 +68,13 @@ public:
     BSUserContent();
     bool IsBrief() const;
     bool IsDownloadable() const;
-    const char * QTitle() const;
+    const char *QTitle() const { return sTitle.QString(); }
     void SetTitle(const char *);
-    const char * QDescription() const;
+    const char *QDescription() const { return sDescription.QString(); }
     void SetDescription(const char *);
-    const char * QAuthorName() const;
+    const char *QAuthorName() const { return sAuthorName.QString(); }
     const char * QAuthorId() const;
-    const char * QContentIdString() const;
+    const char *QContentIdString() const { return sContentId.QString(); }
     void SetContentIdString(const char * apContentId);
     int QContentId() const;
     int QEntitlementId() const;
@@ -110,7 +110,7 @@ public:
     int QFollowerCount() const { return iFollowerCount; }
     int QTotalDownloadCount() const { return iTotalDownloadCount; }
     int QWeekDownloadCount() const;
-    const char * QPreviewImageURL() const;
+    const char *QPreviewImageURL() const { return PreviewImage.QURL(); }
     unsigned __int64 QPreviewImageSize() const { return PreviewImage.QSize(); }
     unsigned int QNumDetailedImages() const { return DetailedImages.QSize(); }
     const char * GetDetailedImageURL(unsigned int auiImage) const;
@@ -166,15 +166,15 @@ public:
     void SetIsOwned(bool abIsOwned) { bIsOwned = abIsOwned; }
     bool IsBundle() const { return bIsBundle; }
     void SetBundle(bool);
-    const char * QTitle() const;
+    const char *QTitle() const { return sTitle.QString(); }
     void SetTitle(const char *);
-    const char * QDescription() const;
+    const char *QDescription() const { return sDescription.QString(); }
     void SetDescription(const char *);
-    const char * QAuthorName() const;
+    const char *QAuthorName() const { return sAuthorName.QString(); }
     void SetAuthorName(const char *);
-    const char * QAuthorEmail() const;
+    const char *QAuthorEmail() const { return sAuthorEmail.QString(); }
     void SetAuthorEmail(const char *);
-    const char * QPreviewImageURL() const;
+    const char *QPreviewImageURL() const { return PreviewImage.QURL(); }
     unsigned __int64 QPreviewImageSize() const { return PreviewImage.QSize(); }
     unsigned int QNumDetailedImages() const { return DetailedImages.QSize(); }
     const char * GetDetailedImageURL(unsigned int auiImage) const;
@@ -185,11 +185,11 @@ public:
     void RemoveCategory(const char * apCategory);
     void GetCategories(BSTArray<BSStringT<char, -1, DynamicMemoryManagementPol>, BSTArrayHeapAllocator> & arCategoriesOut) const;
     void ClearCategories();
-    const char * QContentIdString() const;
+    const char *QContentIdString() const { return sContentId.QString(); }
     void SetContentIdString(const char * apContentId);
     int QContentId() const;
     int QEntitlementId() const;
-    const char * QCatalogItemId() const;
+    const char *QCatalogItemId() const { return sCatalogItemId.QString(); }
     bool IsPublished() const;
     bool IsPublic() const;
     bool IsDownloadable() const;
@@ -255,16 +255,16 @@ public:
         BNET_DATE_UPDATED,
         BNET_ALPHABETICAL,
     };
-    BSSearchParams();
+    BSSearchParams() : iPage(1), iCount(500), eSearchOrder(BNET_UNORDERED) {}
     int QPage() const { return iPage; }
     void SetPage(int aiPage) { iPage = aiPage > 0 ? aiPage : 1; }
     int QCount() const { return iCount; }
     void SetCount(int aiCount) { iCount = aiCount > 0 ? aiCount : 1; }
     BSPlatform::BSSearchParams::SearchOrder QSearchOrder() const { return eSearchOrder; }
     void SetSearchOrder(BSPlatform::BSSearchParams::SearchOrder aeSearchOrder) { eSearchOrder = aeSearchOrder; }
-    const char * QSearchText() const;
+    const char *QSearchText() const { return sSearchText.QString(); }
     void SetSearchText(const char * apSearchText) { sSearchText.Set(apSearchText, 0); }
-    const char * QSearchAuthor() const;
+    const char *QSearchAuthor() const { return sSearchAuthor.QString(); }
     void SetSearchAuthor(const char *);
     void AddCategory(const char * apCategory);
     void GetCategories(BSTArray<BSStringT<char, -1, DynamicMemoryManagementPol>, BSTArrayHeapAllocator> & arCategoriesOut) const;

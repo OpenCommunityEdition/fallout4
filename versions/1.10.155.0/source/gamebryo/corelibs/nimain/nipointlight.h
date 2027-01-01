@@ -30,8 +30,18 @@ public:
     float GetLinearAttenuation() const;
     void SetQuadraticAttenuation(float fQ);
     float GetQuadraticAttenuation() const;
-    void SetAnimOffsets(float afOffset0, float afOffset1, float afOffset2);
-    void GetAnimOffsets(float &afOffset0, float &afOffset1, float &afOffset2);
+    void SetAnimOffsets(float afOffset0, float afOffset1, float afOffset2) {
+        fAnimOffset[0] = afOffset0;
+        fAnimOffset[1] = afOffset1;
+        fAnimOffset[2] = afOffset2;
+    }
+
+    void GetAnimOffsets(float &afOffset0, float &afOffset1, float &afOffset2) {
+        afOffset0 = fAnimOffset[0];
+        afOffset1 = fAnimOffset[1];
+        afOffset2 = fAnimOffset[2];
+    }
+
     static const NiRTTI ms_RTTI;
 protected:
     float m_fAtten0;

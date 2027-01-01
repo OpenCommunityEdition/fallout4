@@ -80,7 +80,7 @@ public:
     typedef Scaleform::Render::ArrayPaged<Scaleform::Render::Hairliner::SrcVertexType, 4, 16> SrcVertexArray;
     Hairliner(Scaleform::Render::LinearHeap *);
     void SetToleranceParam(const Scaleform::Render::ToleranceParams &);
-    void SetWidth(float);
+    void SetWidth(float afValue) { Width = afValue * 2.0f; }
     virtual void Clear();
     virtual float GetLastX() const;
     virtual float GetLastY() const;

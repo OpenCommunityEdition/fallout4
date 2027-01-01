@@ -36,9 +36,14 @@ public:
     unsigned int GetThreadIndexByThreadID(unsigned int auiThreadID);
     unsigned int GetCurrentThreadIndex();
     void SetMemContext(MEM_CONTEXT aeContext);
-    void SetMemContextByThreadIndex(unsigned int auiThreadIndex, MEM_CONTEXT aeContext);
+    void SetMemContextByThreadIndex(unsigned int auiThreadIndex, MEM_CONTEXT aeContext) {
+        if (auiThreadIndex < uiMAX_THREADS)
+            iMemContextA[auiThreadIndex] = aeContext;
+    }
     MEM_CONTEXT GetMemContext();
-    MEM_CONTEXT GetMemContextByThreadIndex(unsigned int auiThreadIndex);
+    MEM_CONTEXT GetMemContextByThreadIndex(unsigned int auiThreadIndex) {
+        return auiThreadIndex < uiMAX_THREADS ? iMemContextA[auiThreadIndex] : MC_CORE_UNKNOWN;
+    }
     bool IsMemContextChangable();
     bool IsMemContextChangableByThreadIndex(unsigned int auiThreadIndex);
     void SetMemContextChangable(bool abChangable);
@@ -54,7 +59,7 @@ private:
     void Initialize();
 
 public:
-    static const unsigned int uiMAX_THREADS;
+    static const unsigned int uiMAX_THREADS = 96;
 
 private:
     MEM_CONTEXT iMemContextA[96];
@@ -111,6 +116,9 @@ public:
     void RegisterSink(BSTEventSink<MemoryManagement::PMPEvent> *apSink);
     void UnregisterSink(BSTEventSink<MemoryManagement::PMPEvent> *);
     static MemoryManager &Instance();
+#ifdef BETAVERSION
+    MemoryContextTracker &GetContextTracker() { return kContextTracker; }
+#endif
 protected:
     void *Allocate(unsigned __int64 aSize, unsigned int auiAlignment, bool abAlignmentRequired);
 public:

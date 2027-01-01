@@ -9,7 +9,7 @@ class MovementParameters : public IMovementParameters {
 public:
     MovementParameters(const float afMaxSpeedC, const float afAccelerationC, const float afDecelerationC, const NiPoint3 & arMaxRotationSpeedMultC, const float afAngleAccelerationC);
     MovementParameters();
-    virtual ~MovementParameters();
+    virtual ~MovementParameters() {}
     virtual float GetMaxSpeed() const { return fMaxSpeed; }
     virtual float GetAcceleration() const { return fAcceleration; }
     virtual float GetDeceleration() const { return fDeceleration; }

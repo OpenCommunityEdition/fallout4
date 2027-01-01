@@ -30,11 +30,11 @@ public:
     Token advance();
     hkSubString getLexeme(int, int) const;
     hkSubString getLexeme() const;
-    int getLexemeStartIndex() const;
+    int getLexemeStartIndex() const { return m_buffer.getLexemeStartIndex(); }
     int getLexemeEndIndex() const;
     void bufferCommit() { m_buffer.bufferCommit(); }
     static hkBool isLetter(char);
-    static hkBool isDigit(char);
+    static hkBool isDigit(char acValue) { return hkBool(static_cast<unsigned char>(acValue - 48) <= 9); }
     static hkBool isHexDigit(char);
     static hkBool isAlphaNumeric(char);
     static hkBool isWhiteSpace(char);

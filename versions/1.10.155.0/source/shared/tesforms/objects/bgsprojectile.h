@@ -181,8 +181,8 @@ public:
     bool IsFlagSet(BGSProjectile::BGSProjectileFlags aeFlag) const { return (Data.iFlags & aeFlag) != 0; }
     void SetFlag(BGSProjectile::BGSProjectileFlags aeFlag, bool abValue);
     ENUM_FORM_ID GetProjectileRefFormType();
-    bool IsMine() const;
-    bool IsGrenade() const;
+    bool IsMine() const { return ((Data.iFlags & 0x4) ? true : false) && Data.fExplosionProximity > 0.0f; }
+    bool IsGrenade() const { return ((Data.iFlags & 0x4) ? true : false) && Data.fExplosionTimer > 0.0f; }
     static bool UsesCollisionRadius(BGSProjectile::BGSProjectileFlags aeMotionFlag);
     int GetSoundLevelValue() const;
     virtual bool Activate(TESObjectREFR *apItemActivated, TESObjectREFR *apActionRef, TESBoundObject *apObjecttoGet, int aiCount);

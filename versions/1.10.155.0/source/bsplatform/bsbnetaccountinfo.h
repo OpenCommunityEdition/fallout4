@@ -10,9 +10,9 @@ namespace BSPlatform {
 class BSBNetAccountInfo {
 public:
     BSBNetAccountInfo();
-    const char * QEmailAddress() const;
+    const char * QEmailAddress() const { return sEmailAddress.QString(); }
     void SetEmailAddress(const char * apEmailAddress) { sEmailAddress.Set(apEmailAddress, 0); }
-    const char * QUsername() const;
+    const char * QUsername() const { return sUsername.QString(); }
     void SetUsername(const char * apUsername);
     bool QNewsOptIn() const { return bNewsOptIn; }
     void SetNewsOptIn(bool abNewsOptIn) { bNewsOptIn = abNewsOptIn; }

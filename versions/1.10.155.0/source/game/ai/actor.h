@@ -436,6 +436,12 @@ struct ActorCPMEvent {
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hevtSrc;  // 0x0
 };
 
+namespace PowerArmor {
+
+bool QActorInPowerArmor(const Actor &arActor);
+
+}  // namespace PowerArmor
+
 class Actor : public TESObjectREFR, public MagicTarget, public ActorState, public BSTEventSink<BSMovementDataChangedEvent>, public BSTEventSink<BSTransformDeltaEvent>, public BSTEventSink<BSSubGraphActivationUpdate>, public BSTEventSink<bhkCharacterMoveFinishEvent>, public BSTEventSink<bhkNonSupportContactEvent>, public BSTEventSink<bhkCharacterStateChangeEvent>, public IPostAnimationChannelUpdateFunctor, public BSTEventSource<MovementMessageUpdateRequestImmediate>, public BSTEventSource<PerkValueEvents::PerkValueChangedEvent>, public BSTEventSource<PerkValueEvents::PerkEntryUpdatedEvent>, public BSTEventSource<ActorCPMEvent> {
 public:
     struct RagdollInstantData {
@@ -733,7 +739,11 @@ public:
     bool IsRunning() const;
     bool CanRun() const;
     void ResetConditionPreventsRun();
-    bool IsSneaking() const;
+
+    bool IsSneaking() const {
+        return GetStance() == STANCE_SNEAKING && (!GetSwimming() || PowerArmor::QActorInPowerArmor(*this)) && !IsOnMount();
+    }
+
     void StopSneaking();
     void StopSprinting();
     bool IsFightingOrAlarmed() const;
@@ -1163,7 +1173,7 @@ public:
         else
             uiFlags &= ~BOOL_SET_ON_DEATH;
     }
-    bool CanEssentialDownSpeak() const { return (uiFlags >> 9) & 1; }
+    bool CanEssentialDownSpeak() const { return (uiFlags & 0x200) ? true : false; }
     void SetEssentialDownSpeak(bool abFlag) {
         if (abFlag)
             uiFlags |= BOOL_IN_TEMP_CHANGE_LIST;
@@ -1996,7 +2006,7 @@ public:
     virtual void SetExclusiveBranch(BGSDialogueBranch * apExclusiveBranch) { pExclusiveBranch = apExclusiveBranch; }
     TESAmmo * GetCurrentAmmo(BGSEquipIndex aEquipIndex) const;
     bool IsHorse() const;
-    bool IsMount() const { return (uiFlags >> 1) & 1; }
+    bool IsMount() const { return (uiFlags & 0x2) ? true : false; }
     bool QSupportsMountDirectControl() const;
     bool QMountCanEnterCombat() const;
     void SetIsMount(bool abFlags) {

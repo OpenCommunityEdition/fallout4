@@ -33,7 +33,7 @@ public:
     hknpBodyQualityLibrary(hkFinishLoadedObjectFlag);
     hknpBodyQualityLibrary();
     void initialize(const hknpBodyQualityLibraryCinfo &);
-    const hknpBodyQuality *getBuffer() const;
+    const hknpBodyQuality *getBuffer() const { return m_qualities; }
     int getCapacity() const { return 32; }
     const hknpBodyQuality &getEntry(hknpBodyQualityId) const;
     void updateEntry(hknpBodyQualityId id, const hknpBodyQuality &quality);

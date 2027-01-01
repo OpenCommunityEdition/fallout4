@@ -12,7 +12,7 @@ class BSBezierCurve {
 public:
     class Sample {
     public:
-        Sample();
+        Sample() : Position(NiPoint3::ZERO), fApproximateDistance(0.0f) {}
         const BSBezierCurve::Sample & operator=(const BSBezierCurve::Sample &);
         void SetPosition(const NiPoint3 &arPos) {
             Position.x = arPos.x;

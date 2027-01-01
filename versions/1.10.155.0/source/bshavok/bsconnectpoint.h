@@ -126,6 +126,10 @@ public:
     static const BSFixedString &Tag() { return TagS; }
     static BSConnectPoint::Parents *FindWritable(const NiAVObject *apObject);
     static const BSConnectPoint::Parents *Find(const NiAVObject *apObject);
+    template <class Functor>
+    void ForEach(const Functor &arFunctor) const {
+        pParentA.ForEach(arFunctor);
+    }
     virtual bool KeepForExport() const { return true; }
     static const NiRTTI ms_RTTI;
 protected:

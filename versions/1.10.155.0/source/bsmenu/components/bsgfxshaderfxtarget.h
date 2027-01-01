@@ -51,7 +51,7 @@ struct GameColorData {
 class BSGFxShaderFXTarget : public BSGFxDisplayObject, public BSTEventSink<ApplyColorUpdateEvent> {
 public:
     struct ShaderFXBounds {
-        ShaderFXBounds(const NiRect<float> & arBounds, float aAlpha);
+        ShaderFXBounds(const NiRect<float> & arBounds, float aAlpha) : Bounds(arBounds), Alpha(aAlpha) {}
         NiRect<float> Bounds;  // 0x0
         float Alpha;  // 0x10
     };

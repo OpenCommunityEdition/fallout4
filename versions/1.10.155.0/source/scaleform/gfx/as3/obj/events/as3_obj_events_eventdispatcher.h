@@ -40,8 +40,8 @@ public:
     };
     struct Listener {
         Listener(unsigned int, const Scaleform::GFx::AS3::Value &);
-        Listener();
-        ~Listener();
+        Listener() : Priority(0) {}
+        ~Listener() {}
         unsigned int Priority;  // 0x0
         Scaleform::GFx::AS3::Value mFunction;  // 0x8
     };

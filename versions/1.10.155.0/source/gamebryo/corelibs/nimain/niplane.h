@@ -8,11 +8,20 @@ public:
     NiPlane(const NiPoint3 &kP0, const NiPoint3 &kP1, const NiPoint3 &kP2);
     NiPlane(const NiPoint3 &kNormal, const NiPoint3 &fConstant);
     NiPlane(const NiPoint3 &kNormal, float fConstant);
-    NiPlane() {}
+    NiPlane();
     bool operator==(const NiPlane &kPlane);
     bool operator!=(const NiPlane &kPlane);
     NiPlane operator-() const;
-    static int WhichSideDistance(float afDistance);
+    static int WhichSideDistance(float afDistance) {
+        if (afDistance < 0.0f) {
+            return NEGATIVE_SIDE;
+        } else if (afDistance > 0.0f) {
+            return POSITIVE_SIDE;
+        }
+
+        return NO_SIDE;
+    }
+
     void SetNormal(const NiPoint3 &kNormal);
     const NiPoint3 &GetNormal() const;
     void SetConstant(float fConstant);

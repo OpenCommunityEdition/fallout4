@@ -27,7 +27,8 @@ public:
     // Follows the ray from triangle to triangle. The first functor finds the edge on the other side of an edge, the second one says
     // whether the ray may cross there. Returns whether the ray came to its end; arOutLocation is the last place on it.
     template <class FindMatchingEdgeFunctor, class TraverseFunctor>
-    bool Cast(FindMatchingEdgeFunctor &arFindMatchingEdgeFunctor, TraverseFunctor &arTraverseFunctor, BSFastNavmeshEdgeLocation &arOutLocation) {
+    bool Cast(FindMatchingEdgeFunctor &arFindMatchingEdgeFunctor, TraverseFunctor &arTraverseFunctor,
+              BSFastNavmeshEdgeLocation &arOutLocation) {
         bool bRes = rStartLocation.pNavMesh != nullptr;
         if (bRes) {
             NiPoint3 RayStart(rStartLocation.Location);
@@ -54,7 +55,8 @@ public:
                 if (EdgeType != -1) {
                     NiPoint3 EdgeVert0;
                     NiPoint3 EdgeVert1;
-                    bRes = hMatchingEdge.pNavMesh->GetEdgeVertices(hMatchingEdge.usTriangle, hMatchingEdge.iEdgeIndex, &EdgeVert0, &EdgeVert1);
+                    bRes = hMatchingEdge.pNavMesh->GetEdgeVertices(hMatchingEdge.usTriangle, hMatchingEdge.iEdgeIndex, &EdgeVert0,
+                                                &EdgeVert1);
                     if (!bRes)
                         break;
 

@@ -47,3 +47,5 @@ struct hclFloatVectorAccessor {
     static void _getVector(const hclVectorBuffer &, unsigned short, hkVector4f &);
     static void _getVector(const hclVectorBuffer &, unsigned int, hkVector4f &);
 };
+
+#include "havok/cloth/cloth/buffer/utils/hclbufferutils.inl"

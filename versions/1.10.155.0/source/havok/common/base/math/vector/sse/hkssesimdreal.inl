@@ -17,13 +17,17 @@ __forceinline const hkSimdFloat32 hkSimdFloat32::getConstant() {
     return hkSimdFloat32::convert(g_vectorfConstants[vectorConstant]);
 }
 
+#ifndef HK_DISABLE_MATH_CONSTRUCTORS
 __forceinline hkSimdFloat32::hkSimdFloat32(const float &x) {
     m_real = _mm_load_ps1(&x);
 }
+#endif
 
+#ifndef HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION
 __forceinline hkSimdFloat32::operator float() const {
     return _mm_cvtss_f32(m_real);
 }
+#endif
 
 __forceinline float hkSimdFloat32::getReal() const {
     return _mm_cvtss_f32(m_real);
@@ -84,6 +88,7 @@ __forceinline const hkSimdFloat32 hkSimdFloat32::operator*(const hkSimdFloat32 &
     return hkSimdFloat32::convert(_mm_mul_ps(m_real, a.m_real));
 }
 
+#ifdef HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION
 __forceinline bool hkSimdFloat32::operator<(const hkSimdFloat32 &a) const {
     return _mm_ucomilt_ss(m_real, a.m_real) ? true : false;
 }
@@ -107,6 +112,7 @@ __forceinline bool hkSimdFloat32::operator==(const hkSimdFloat32 &a) const {
 __forceinline bool hkSimdFloat32::operator!=(const hkSimdFloat32 &a) const {
     return _mm_ucomineq_ss(m_real, a.m_real) ? true : false;
 }
+#endif
 
 __forceinline const hkSimdFloat32 hkSimdFloat32::operator-() const {
     return hkSimdFloat32::convert(_mm_sub_ps(_mm_setzero_ps(), m_real));

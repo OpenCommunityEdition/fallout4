@@ -252,7 +252,7 @@ public:
     void SetTopmostEntity(Scaleform::GFx::InteractiveObject *);
     void SetMouseButtonDownEntity(unsigned int, Scaleform::GFx::InteractiveObject *);
     bool IsTopmostEntityChanged() const;
-    void SetMouseInsideEntityLast(bool);
+    void SetMouseInsideEntityLast(bool abValue) { MouseInsideEntityLast = abValue; }
     bool IsMouseInsideEntityLast() const { return MouseInsideEntityLast; }
     bool IsActivated() const { return Activated; }
     void ResetPrevButtonsState() { PrevButtonsState = CurButtonsState; }
@@ -354,8 +354,26 @@ public:
         Event_COUNT = 64,
     };
     EventId(unsigned long, unsigned long, unsigned char, unsigned long, unsigned char);
-    EventId(unsigned long);
-    EventId();
+    EventId(unsigned long aiValue) :
+        Id(aiValue),
+        RollOverCnt(0),
+        ControllerIndex(-1) {
+        KeysState.States = 0;
+        MouseWheelDelta = 0;
+        WcharCode = 0;
+        KeyCode = 0;
+        AsciiCode = 0;
+    }
+    EventId() :
+        RollOverCnt(0),
+        ControllerIndex(-1) {
+        KeysState.States = 0;
+        MouseWheelDelta = 0;
+        Id = 0;
+        WcharCode = 0;
+        KeyCode = 0;
+        AsciiCode = 0;
+    }
     bool IsButtonEvent() const;
     bool IsKeyEvent() const;
     bool operator==(const Scaleform::GFx::EventId &) const;

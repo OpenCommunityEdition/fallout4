@@ -66,7 +66,7 @@ public:
     unsigned int addClothState(const hclClothState *);
     const hclClothState * getClothState(unsigned int index) const { return m_clothStateDatas.begin()[static_cast<int>(index)]; }
     unsigned int addSimClothData(const hclSimClothData *);
-    const hclSimClothData * getSimClothData(unsigned int) const;
+    const hclSimClothData *getSimClothData(unsigned int auiValue) const { return m_simClothDatas[static_cast<int>(auiValue)]; }
     int findMeshBufferIndex(const char *, int, int) const;
     int findClothState(const char *) const;
     void addAction(const hclAction *);

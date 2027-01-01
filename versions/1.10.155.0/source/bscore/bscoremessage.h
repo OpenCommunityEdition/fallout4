@@ -3,6 +3,7 @@
 #include "bscore/bscoretypes.h"
 #include "bscore/bscriticalsection.h"
 #include "bscore/bstevent.h"
+#include <memory>
 
 enum WARNING_TYPES {
     WARN_DEFAULT,
@@ -90,3 +91,40 @@ template <>
 struct BSTEventSourceLockTypeTraits<BSCoreMessage::Event> {
     typedef BSCriticalSection LockType;
 };
+
+#undef BS_FILE
+#define BS_FILE "g:\\_f4\\code\\gamesln\\bscore\\BSCoreMessage.h"
+
+// mustDeref(p) is *p. The beta first looks if the pointer is null or a pattern that debug heaps write into memory.
+#ifdef BETAVERSION
+namespace mustDerefHelper {
+
+inline bool PassesPatternTest(const void *p) {
+    return (p != (const void *)0xABABABABABABABABULL) & (p != nullptr) & (p != (const void *)0xEFEFEFEFEFEFEFEFULL) &
+           (p != (const void *)0xABADCAFEABADCAFEULL) & (p != (const void *)0xBAADF00DBAADF00DULL) &
+           (p != (const void *)0xCCCCCCCCCCCCCCCCULL) & (p != (const void *)0xCDCDCDCDCDCDCDCDULL) &
+           (p != (const void *)0xFDFDFDFDFDFDFDFDULL) & (p != (const void *)0xFEEEFEEEFEEEFEEEULL);
+}
+
+inline void TestPointer(const void *p, const char *szVarName) {
+    BSASSERT(389, PassesPatternTest(p), "Attempting to Dereference Bad Pointer [0x%p] for [%s]!", p, szVarName);
+}
+
+template <class T>
+inline T &mustDerefT(T *p, const char *szVarName) {
+    TestPointer(p, szVarName);
+    return *p;
+}
+
+template <class T>
+inline T &mustDerefT(const std::unique_ptr<T> &p, const char *szVarName) {
+    TestPointer(p.get(), szVarName);
+    return *p;
+}
+
+}  // namespace mustDerefHelper
+
+#define mustDeref(p) mustDerefHelper::mustDerefT(p, #p)
+#else
+#define mustDeref(p) (*(p))
+#endif

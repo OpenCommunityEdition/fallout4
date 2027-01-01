@@ -27,8 +27,8 @@ public:
     };
     RectPacker();
     unsigned __int64 GetNumBytes() const;
-    void SetWidth(unsigned int);
-    void SetHeight(unsigned int);
+    void SetWidth(unsigned int auiValue) { Width = auiValue; }
+    void SetHeight(unsigned int auiValue) { Height = auiValue; }
     unsigned int GetWidth() const;
     unsigned int GetHeight() const;
     void Clear();

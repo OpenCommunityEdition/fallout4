@@ -37,3 +37,22 @@ inline NiAlphaProperty::TestFunction NiAlphaProperty::GetTestMode() const {
 inline bool NiAlphaProperty::GetNoSorter() const {
     return GetBit(NO_SORTER_MASK);
 }
+
+inline NiAlphaProperty::NiAlphaProperty() :
+    m_uFlags((ALPHA_SRCALPHA << SRC_BLEND_MODE_POS) | (ALPHA_INVSRCALPHA << DEST_BLEND_MODE_POS)), m_ucAlphaTestRef(0) {}
+
+inline void NiAlphaProperty::SetAlphaTesting(bool bAlpha) {
+    SetBit(bAlpha, ALPHA_TESTING_MASK);
+}
+
+inline void NiAlphaProperty::SetNoSorter(bool bNoSort) {
+    SetBit(bNoSort, NO_SORTER_MASK);
+}
+
+inline void NiAlphaProperty::SetEnableEditorAlphaRef(bool abEditorAlphaRef) {
+    SetBit(abEditorAlphaRef, EDITOR_ALPHA_REF_MASK);
+}
+
+inline bool NiAlphaProperty::GetEnableEditorAlphaRef() const {
+    return GetBit(EDITOR_ALPHA_REF_MASK);
+}

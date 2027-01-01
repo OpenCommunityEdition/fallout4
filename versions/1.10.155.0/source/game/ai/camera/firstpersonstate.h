@@ -15,7 +15,11 @@ template <class T> struct BSTSmartPointerIntrusiveRefCount;
 
 class FirstPersonState : public TESCameraState {
 public:
-    FirstPersonState(TESCamera & arCamera, unsigned int auiID);
+    FirstPersonState(TESCamera &arCamera, unsigned int auiID)
+        : TESCameraState(arCamera, auiID), LastPosition(FLT_MAX, FLT_MAX, FLT_MAX), LastFrameSpringVelocity(0.0f, 0.0f, 0.0f), p1stPersonCameraObj(0), p1stPersonFOVControl(0),
+          fSittingRotation(0.0f), fSittingPitch(0.0f), fCurrPitchOffsetMult(1.0f), fPrevPitchOffsetMult(1.0f), fCurrentPitchOffset(0.0f), fTargetPitchOffset(0.0f),
+          fIronSightsAnim(0.0f), DampeningWeight(1.0f), bCameraOverride(false), bCameraPitchOverride(false), bIsOffsettingPitch(true),
+          bTogglePOVPressRegistered(false), bPrevInIronSights(false) {}
     virtual ~FirstPersonState();
     virtual void Begin();
     virtual void End();

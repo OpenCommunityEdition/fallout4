@@ -54,15 +54,18 @@ public:
     void RenderShadowMap(BSShadowLight::ShadowMapData & aData);
     unsigned int QMapCount() const { return uiShadowMapCount; }
     int QShadowMap(unsigned int auiMapIndex) const;
-    int QShadowMapIndex(unsigned int auiMapIndex) const;
+    int QShadowMapIndex(unsigned int auiMapIndex) const { return lShadowMapData[auiMapIndex].iShadowMapIndex; }
     virtual void GetProjection(unsigned int auiMapIndex, DirectX::XMFLOAT4X4A & aProjection) const;
     void QClipPlanes(unsigned int auiMapIndex, NiFrustumPlanes & akPlanes) const;
     const float * QClipPlanesForD3D(unsigned int auiMapIndex) const;
-    NiCamera * QCamera(unsigned int auiMapIndex);
-    BSShaderAccumulator * QAccumulator(unsigned int auiMapIndex);
-    BSCullingProcess * QCullingProcess(unsigned int auiMapIndex) const;
-    void QShadowMapRange(unsigned int auiMapIndex, unsigned int & akX, unsigned int & akY) const;
-    void QShadowMapRect(unsigned int auiMapIndex, NiRect<unsigned int> & arRect);
+    NiCamera * QCamera(unsigned int auiMapIndex) { return lShadowMapData[auiMapIndex].spCamera; }
+    BSShaderAccumulator * QAccumulator(unsigned int auiMapIndex) { return lShadowMapData[auiMapIndex].spAccumulator; }
+    BSCullingProcess * QCullingProcess(unsigned int auiMapIndex) const { return lShadowMapData[auiMapIndex].pCullingProcess; }
+    void QShadowMapRange(unsigned int auiMapIndex, unsigned int & akX, unsigned int & akY) const {
+        akX = lShadowMapData[auiMapIndex].kShadowMapRect.m_right - lShadowMapData[auiMapIndex].kShadowMapRect.m_left;
+        akY = lShadowMapData[auiMapIndex].kShadowMapRect.m_top - lShadowMapData[auiMapIndex].kShadowMapRect.m_bottom;
+    }
+    void QShadowMapRect(unsigned int auiMapIndex, NiRect<unsigned int> & arRect) { arRect = lShadowMapData[auiMapIndex].kShadowMapRect; }
     void SetMaskIndex(unsigned int auiMaskIndex) { uiMaskIndex = auiMaskIndex; }
     unsigned int QMaskIndex();
     void SetShadowBias(float afBias) { fShadowBias = afBias; }

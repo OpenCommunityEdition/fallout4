@@ -170,7 +170,7 @@ public:
     };
     typedef BSTTuple<CombatAreaHoldPosition::HOLD_AREA, CombatAreaHoldPosition::Area> AreaData;
     CombatAreaHoldPosition(CombatController * apCombatController, CombatAreaHoldPosition::Area * arHoldAreaArray);
-    CombatAreaHoldPosition();
+    CombatAreaHoldPosition() {}
     virtual ~CombatAreaHoldPosition();
     virtual void Update();
     virtual void ClearCombatController();

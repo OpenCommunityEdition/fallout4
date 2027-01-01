@@ -27,11 +27,15 @@ public:
     static bool FindCharWithFlags(unsigned int, wchar_t, unsigned int);
     static bool IsAsianChar(unsigned int, wchar_t);
     static bool IsNonStartingChar(unsigned int, wchar_t);
-    static bool IsNonTerminatingChar(unsigned int, wchar_t);
+    static bool IsNonTerminatingChar(unsigned int auiValue, wchar_t aiValue) { return FindCharWithFlags(auiValue, aiValue, 2); }
     static bool IsWhiteSpaceChar(wchar_t);
-    static bool IsLineFeedChar(wchar_t);
+    static bool IsLineFeedChar(wchar_t aiValue) { return aiValue == 10; }
     static bool IsLineBreakOpportunityAt(unsigned int, wchar_t, wchar_t);
-    static bool IsLineBreakOpportunityAt(unsigned int, const wchar_t *, unsigned __int64);
+    static bool IsLineBreakOpportunityAt(unsigned int auiValue, const wchar_t *apValue, unsigned __int64 aiValue) {
+        if (aiValue == 0)
+            return static_cast<unsigned char>(aiValue) != 0;
+        return IsLineBreakOpportunityAt(auiValue, apValue[aiValue + -1], apValue[aiValue]);
+    }
     static unsigned __int64 FindNextNonWhiteSpace(const wchar_t *, unsigned __int64, unsigned __int64);
     static unsigned __int64 FindPrevNonWhiteSpace(const wchar_t *, unsigned __int64);
     static bool IsVowel(wchar_t);

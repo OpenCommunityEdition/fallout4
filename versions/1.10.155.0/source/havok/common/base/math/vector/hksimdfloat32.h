@@ -31,9 +31,11 @@ class hkSimdFloat32 {
 public:
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkSimdFloat32);
     HK_DECLARE_POD_TYPE();
+#ifndef HK_DISABLE_MATH_CONSTRUCTORS
     hkSimdFloat32() {}
     explicit hkSimdFloat32(const float &x);
     explicit hkSimdFloat32(const __m128 &x) : m_real(x) {}
+#endif
     static const hkSimdFloat32 convert(const __m128 &x);
     static hkSimdFloat32 fromFloat(const float &x);
     static hkSimdFloat32 fromHalf(const hkHalf &a);
@@ -48,7 +50,9 @@ public:
     void setFromUint8(const unsigned char &x);
     void setFromInt32(const int &a);
     void setZero();
+#ifndef HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION
     operator float() const;
+#endif
     float getReal() const;
     void storeSaturateInt32(int *result) const;
     void storeSaturateUint16(unsigned short *a) const;
@@ -86,12 +90,15 @@ public:
     void setAddMul(const hkSimdFloat32 &a, const hkSimdFloat32 &b, const hkSimdFloat32 &c);
     void setSubMul(const hkSimdFloat32 &a, const hkSimdFloat32 &b, const hkSimdFloat32 &c);
     void setInterpolate(const hkSimdFloat32 &a, const hkSimdFloat32 &b, const hkSimdFloat32 &c);
+    // The objects that allow the conversion to float compare with functions outside of the class instead.
+#ifdef HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION
     bool operator<(const hkSimdFloat32 &r) const;
     bool operator<=(const hkSimdFloat32 &r) const;
     bool operator>(const hkSimdFloat32 &a) const;
     bool operator>=(const hkSimdFloat32 &r) const;
     bool operator==(const hkSimdFloat32 &a) const;
     bool operator!=(const hkSimdFloat32 &a) const;
+#endif
     unsigned int isSignBitSet() const;
     unsigned int isSignBitClear() const;
     unsigned int isLess(const hkSimdFloat32 &a) const;
@@ -153,12 +160,22 @@ __forceinline int isNegative(const hkSimdFloat32 &r) {
 
 }  // namespace hkMath
 
+#ifndef HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION
+
+__forceinline unsigned int operator<(const hkSimdFloat32 &a, const hkSimdFloat32 &b) {
+    return a.isLess(b);
+}
+
 __forceinline unsigned int operator<(const hkSimdFloat32 &a, float b) {
     return a.getReal() < b;
 }
 
 __forceinline unsigned int operator<(float a, const hkSimdFloat32 &b) {
     return a < b.getReal();
+}
+
+__forceinline bool operator<=(const hkSimdFloat32 &a, const hkSimdFloat32 &b) {
+    return a.isLessEqual(b) ? true : false;
 }
 
 __forceinline bool operator<=(const hkSimdFloat32 &a, float b) {
@@ -169,12 +186,20 @@ __forceinline bool operator<=(float a, const hkSimdFloat32 &b) {
     return a <= b.getReal();
 }
 
+__forceinline unsigned int operator>(const hkSimdFloat32 &a, const hkSimdFloat32 &b) {
+    return a.isGreater(b);
+}
+
 __forceinline unsigned int operator>(const hkSimdFloat32 &a, float b) {
     return a.getReal() > b;
 }
 
 __forceinline unsigned int operator>(float a, const hkSimdFloat32 &b) {
     return a > b.getReal();
+}
+
+__forceinline bool operator>=(const hkSimdFloat32 &a, const hkSimdFloat32 &b) {
+    return a.isGreaterEqual(b) ? true : false;
 }
 
 __forceinline bool operator>=(const hkSimdFloat32 &a, float b) {
@@ -184,3 +209,5 @@ __forceinline bool operator>=(const hkSimdFloat32 &a, float b) {
 __forceinline bool operator>=(float a, const hkSimdFloat32 &b) {
     return a >= b.getReal();
 }
+
+#endif

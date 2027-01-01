@@ -11,8 +11,10 @@ class hkQuaternionf {
 public:
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkQuaternionf);
     HK_DECLARE_POD_TYPE();
+#ifndef HK_DISABLE_MATH_CONSTRUCTORS
     hkQuaternionf() {}
     hkQuaternionf(float ix, float iy, float iz, float r);
+#endif
     void operator=(const hkQuaternionf &q);
     void set(const hkRotationf &);
     void set(const hkSimdFloat32 &x, const hkSimdFloat32 &y, const hkSimdFloat32 &z, const hkSimdFloat32 &w);

@@ -172,7 +172,7 @@ public:
             float fDelay;  // 0x4
         };
         Manager() {}
-        ~Manager();
+        ~Manager() {}
         void Add(Explosion * apExplosion);
         void Remove(Explosion * apExplosion);
         void RemoveAll();

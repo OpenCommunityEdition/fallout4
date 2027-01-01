@@ -46,7 +46,7 @@ class MenuOpenCloseEvent {
 public:
     MenuOpenCloseEvent(const BSFixedString & arName, bool abOpening) : MenuName(arName), bOpening(abOpening) {}
     MenuOpenCloseEvent();
-    const BSFixedString & QMenuName() const;
+    const BSFixedString & QMenuName() const { return MenuName; }
     bool QMenuOpening() const { return bOpening; }
     bool QMenuClosing() const { return !bOpening; }
 protected:
@@ -57,7 +57,7 @@ protected:
 class TutorialEvent {
 public:
     TutorialEvent(const BSFixedString & arName, const BGSMessage * apAssocMsg) : EventName(arName), pAssocMsg(apAssocMsg) {}
-    const BSFixedString & QEventName() const;
+    const BSFixedString & QEventName() const { return EventName; }
     const BGSMessage * QAssocMsg() const { return pAssocMsg; }
 protected:
     BSFixedString EventName;  // 0x0
@@ -78,7 +78,7 @@ protected:
 class MenuModeCounterChangedEvent {
 public:
     MenuModeCounterChangedEvent(const BSFixedString & arName, bool aIncrementing) : MenuName(arName), Incrementing(aIncrementing) {}
-    const BSFixedString & QMenuName() const;
+    const BSFixedString & QMenuName() const { return MenuName; }
     bool QIncrementing() const { return Incrementing; }
 protected:
     BSFixedString MenuName;  // 0x0

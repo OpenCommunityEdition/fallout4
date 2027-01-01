@@ -218,16 +218,16 @@ public:
     static void RegisterStreamables();
     static void CreateTangentSpaceSimple(BSGeometry *, bool);
     static void (*GetShaderErrorCallback())(const char *, const NiAVObject *);
-    static void SetShaderErrorCallback(void (*apErrorFunc)(const char *, const NiAVObject *));
+    static void SetShaderErrorCallback(void (*apErrorFunc)(const char *, const NiAVObject *)) { pShaderErrorCallback = apErrorFunc; }
     static void ReportError(const char * apErrorString, const NiAVObject * apObject) {}
     static void GarbageCollectorAdd(NiAVObject * apObject);
-    static void SetGarbageCollectorAddCallback(void (*apGarbageFunc)(NiAVObject *));
+    static void SetGarbageCollectorAddCallback(void (*apGarbageFunc)(NiAVObject *)) { pGarbageCollectorCallback = apGarbageFunc; }
     static bool QGarbageCollectorCallbackSet();
-    static void SetTimerFunc(float (*apFunc)(int, bool));
+    static void SetTimerFunc(float (*apFunc)(int, bool)) { pTimerFunction = apFunc; }
     static void UpdateTimers(bool abMenuMode);
     static float GetTimer(BSShaderManager::BSShaderTimerMode bDelta);
     static float GetTimer(bool bDelta);
-    static unsigned int GetFrameCount();
+    static unsigned int GetFrameCount() { return St.uiFrameCount; }
     static void SetStencilRenderTarget(unsigned int);
     static unsigned int QStencilRenderTarget();
     static BSShaderManager::State & QState() { return St; }
@@ -244,19 +244,19 @@ public:
     static float GetWindFrequency() { return fWindFrequency; }
     static void SetWindFrequency(float afFrequency) { fWindFrequency = afFrequency; }
     static float GetWindShaderMultiplier() { return 3e+02f; }
-    static unsigned int QPipboyScreenTarget();
-    static void SetPipboyScreenTarget(unsigned int auiTarget);
+    static unsigned int QPipboyScreenTarget() { return St.uiPipboyScreenTarget; }
+    static void SetPipboyScreenTarget(unsigned int auiTarget) { St.uiPipboyScreenTarget = auiTarget; }
     static NiTexture * QPipboyFXTexture();
-    static void SetPipboyFXTexture(NiTexture * apTexture);
+    static void SetPipboyFXTexture(NiTexture * apTexture) { St.spPipboyFXTexture = apTexture; }
     static void SetEmittanceRecurse(NiAVObject * apObject, const NiColor & aColor);
     static void SetExternalEmittanceRecurse(NiAVObject * apObject, NiColor * apColor);
     static bool GetLiteBrite();
-    static unsigned int QTextureTransformBufferIndex();
+    static unsigned int QTextureTransformBufferIndex() { return St.uiTextureTransformCurrentBuffer; }
     static unsigned int QTextureTransformFlipMode();
-    static void FlipTextureTransformBufferIndex();
-    static void SetLiteBrite(bool abLiteBrite);
+    static void FlipTextureTransformBufferIndex() { St.uiTextureTransformCurrentBuffer ^= 1; }
+    static void SetLiteBrite(bool abLiteBrite) { St.bLiteBrite = abLiteBrite; }
     static void SetCurrentSceneGraph(unsigned char acSceneGraph);
-    static unsigned char GetCurrentSceneGraph();
+    static unsigned char GetCurrentSceneGraph() { return St.cSceneGraph; }
     static void SetShadowSceneNode(int aiIndex, ShadowSceneNode * apSSN);
     static ShadowSceneNode * GetShadowSceneNode(int aiIndex);
     static void SetFogProperty(int aiShadowSceneNode, BSFogProperty * apFog);
@@ -267,7 +267,7 @@ public:
     static bool IsDepthRenderMode(unsigned int auiMode) { return auiMode + 4294967283 <= 4; }
     static bool IsSilhouetteRenderMode(unsigned int auiRenderMode) { return auiRenderMode + 4294967274 <= 1; }
     static unsigned int GetRenderMode() { return usRenderMode; }
-    static void SetDebugMode(BSShaderManager::etRenderMode aeDebugMode);
+    static void SetDebugMode(BSShaderManager::etRenderMode aeDebugMode) { St.usDebugMode = aeDebugMode; }
     static void SetDebugChannels(unsigned int auiWriteMask);
     static BSShaderManager::etRenderMode GetDebugMode();
     static unsigned int GetDebugChannels();
@@ -277,9 +277,9 @@ public:
     static void GetDirectionalAmbientColors(NiColor (*aOutColorsA)[2], bool abOriginalSettings);
     static void SetLocalDirectionalAmbientColors(const NiColor (*aColorA)[2]);
     static void GetLocalDirectionalAmbientColors(NiColor (*aOutColorsA)[2], bool abOriginalSettings);
-    static const NiTransform & QDirectionalAmbientTransform();
-    static const NiTransform & QLocalDirectionalAmbientTransform();
-    static const NiColorA & QAmbientSpecular();
+    static const NiTransform & QDirectionalAmbientTransform() { return St.DirectionalAmbientTransform; }
+    static const NiTransform & QLocalDirectionalAmbientTransform() { return St.LocalDirectionalAmbientTransform; }
+    static const NiColorA & QAmbientSpecular() { return St.AmbientSpecular; }
     static bool QAmbientSpecularEnabled();
     static bool GetRenderFlag(unsigned int);
     static void SetRenderFlag(unsigned int, bool);
@@ -297,11 +297,11 @@ public:
     static void RegisterShaderLoader(const char * apFXPFilename, BSReloadShaderI * apShaderLoader);
     static void UnregisterShaderLoader(const char * apFXPFilename);
     static void SetLoadedRange(tagRECT * apLoadedRect);
-    static NiColorA * GetLoadedRange();
+    static NiColorA * GetLoadedRange() { return &St.LoadedRange; }
     static void ClearAllRenderPasses();
     static bool GetFullScreenMotionBlur() { return true; }
     static void SetFullScreenMotionBlurVATS(bool);
-    static void AddMotionBluredObject();
+    static void AddMotionBluredObject() { ++iObjectMotionBlurCount; }
     static void RemoveMotionBluredObject();
     static void ResetMotionBluredObject() { iObjectMotionBlurCount = 0; }
     static bool AreThereMotionBlurredObjects();
@@ -312,9 +312,22 @@ public:
     static void SetFOV(float afFOV);
     static void SetUseHardDriveCache(bool abUseCache) { bUseHardDriveCache = abUseCache; }
     static bool GetUseHardDriveCache();
-    static void ForceDisableSSRGodraysDirLight(bool abDisableSSR, bool abDisableGodrays, bool abDisableDirLight);
-    static void ResetForceDisable();
-    static void UpdateForceDisableFromPending();
+    static void ForceDisableSSRGodraysDirLight(bool abDisableSSR, bool abDisableGodrays, bool abDisableDirLight) {
+        St.PendingForceDisableSSR = abDisableSSR;
+        St.PendingForceDisableGodrays = abDisableGodrays;
+        St.uiForceDisableFrame = St.uiFrameCount;
+        St.PendingForceDisableDirLights = abDisableDirLight;
+    }
+    static void ResetForceDisable() {
+        St.PendingForceDisableSSR = false;
+        St.PendingForceDisableGodrays = false;
+        St.PendingForceDisableDirLights = false;
+    }
+    static void UpdateForceDisableFromPending() {
+        St.ForceDisableSSR = St.PendingForceDisableSSR;
+        St.ForceDisableGodrays = St.PendingForceDisableGodrays;
+        St.ForceDisableDirLights = St.PendingForceDisableDirLights;
+    }
     static bool StartMapForInstancing();
     static void AddToMapForInstancing(NiNode * apSceneRoot);
     static void FinishInstancing();

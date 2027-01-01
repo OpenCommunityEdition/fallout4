@@ -42,7 +42,7 @@ public:
         BSTSmallArray<BSAudioMonitor::Request, 3> MonitorsA;  // 0x30
     };
     struct ExtraResolutionData {
-        ExtraResolutionData(unsigned int auiTypeID, void * apPayload);
+        ExtraResolutionData(unsigned int auiTypeID, void * apPayload) : uiTypeID(auiTypeID), pPayload(apPayload) {}
         unsigned int uiTypeID;  // 0x0
         void * pPayload;  // 0x8
     };

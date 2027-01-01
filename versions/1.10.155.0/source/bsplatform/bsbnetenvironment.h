@@ -11,11 +11,11 @@ public:
     BSBNetEnvironment();
     void SetEnvironment(const char * apEnvironment, bool abAllowINIOverrides, bool abEditor, int aiIssuerId);
     BSPlatform::EnvironmentType QEnvironment() const { return eEnvironment; }
-    const char * QBeamKey() const;
-    const char * QOAuthId() const;
+    const char * QBeamKey() const { return sBeamKey.QString(); }
+    const char * QOAuthId() const { return sOAuthId.QString(); }
     int QEntitlementsProductId() const { return iEntitlementsProductId; }
     int QMotdProductId() const { return iMotdProductId; }
-    const char * QLoggingKey() const;
+    const char * QLoggingKey() const { return sLoggingKey.QString(); }
     int QLoggingProductId() const { return iLoggingProductId; }
     bool QEnableLogging() const { return bEnableLogging; }
     int QMinHttpResonseStatusToLog() const;

@@ -60,7 +60,7 @@ public:
     Scaleform::GFx::AS3::CheckResult RegisterSlots();
     virtual Scaleform::GFx::AS3::CheckResult SetupSlotValues(Scaleform::GFx::AS3::Object &) const;
     virtual Scaleform::GFx::AS3::Instances::fl::GlobalObjectScript * GetGlobalObjectScript() const;
-    Scaleform::GFx::AS3::VMAbcFile & GetFile() const;
+    Scaleform::GFx::AS3::VMAbcFile & GetFile() const { return *File; }
     const Scaleform::GFx::AS3::Abc::ClassInfo & GetClassInfo() const;
     Scaleform::GFx::AS3::CheckResult Initialize();
 private:
@@ -80,7 +80,7 @@ public:
     UserDefined(Scaleform::GFx::AS3::ClassTraits::UserDefined &);
     virtual ~UserDefined();
     static void * operator new(unsigned __int64 value, void * ptr) { return ptr; }
-    static void operator delete(void *);
+    static void operator delete(void *apBuffer) { Scaleform::Memory::pGlobalHeap->Free(apBuffer); }
     static void operator delete(void *, void *);
     Scaleform::GFx::AS3::VMAbcFile & GetFile() const;
     const Scaleform::GFx::AS3::Abc::ClassInfo & GetClassInfo() const;

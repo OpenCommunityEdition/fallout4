@@ -33,9 +33,16 @@ enum MeshUseStatus {
 };
 
 struct MeshStagingNode : public Scaleform::ListNode<Scaleform::Render::MeshStagingNode> {
-    virtual ~MeshStagingNode();
+    virtual ~MeshStagingNode() {}
     virtual void OnStagingNodeEvict();
-    MeshStagingNode();
+    MeshStagingNode() :
+        StagingBufferSize(0),
+        StagingBufferOffset(0),
+        StagingBufferIndexOffset(0),
+        PinCount(0),
+        VertexCount(0),
+        IndexCount(0) {
+    }
     unsigned __int64 StagingBufferSize;  // 0x18
     unsigned __int64 StagingBufferOffset;  // 0x20
     unsigned __int64 StagingBufferIndexOffset;  // 0x28
@@ -56,7 +63,7 @@ struct Scale9GridData : public Scaleform::RefCountBase<Scaleform::Render::Scale9
 
 class MeshProvider {
 public:
-    virtual ~MeshProvider();
+    virtual ~MeshProvider() {}
     virtual void AddRef();
     virtual void Release();
     virtual bool GetData(Scaleform::Render::MeshBase *, Scaleform::Render::VertexOutput *, unsigned int) = 0;
@@ -250,7 +257,7 @@ public:
     Scaleform::Render::Color GetSolidColor() const;
     Scaleform::Render::Texture * GetTexture(unsigned int) const;
     Scaleform::Render::ImageFillMode GetFillMode(unsigned int) const;
-    const Scaleform::Render::VertexFormat * GetVertexFormat() const;
+    const Scaleform::Render::VertexFormat * GetVertexFormat() const { return Data.pFormat; }
     unsigned char GetTextureCount() const;
     unsigned char GetTextureMatrixCount() const;
     unsigned __int64 GetHashValue() const;
@@ -258,7 +265,7 @@ public:
     static bool IsSolid(Scaleform::Render::PrimitiveFillType);
     static bool HasTexture(Scaleform::Render::PrimitiveFillType);
     const Scaleform::Render::PrimitiveFillData & GetData() const;
-    void SetManager(Scaleform::Render::PrimitiveFillManager *);
+    void SetManager(Scaleform::Render::PrimitiveFillManager *apPrimitiveFillManager) { pManager = apPrimitiveFillManager; }
     Scaleform::Render::PrimitiveFillManager * GetManager() const;
     friend bool operator==(const PrimitiveFill *a, const PrimitiveFillData &b);
 
@@ -278,7 +285,7 @@ public:
     Scaleform::Render::PrimitiveFill * CreateFill(const Scaleform::Render::FillData &, Scaleform::Ptr<Scaleform::Render::Image> *, Scaleform::Render::TextureManager *, float);
     Scaleform::Render::PrimitiveFill * CreateFill(const Scaleform::Render::PrimitiveFillData &);
     Scaleform::Render::PrimitiveFill * CreateMergedFill(unsigned int, const Scaleform::Render::VertexFormat *, const Scaleform::Render::FillData *, const Scaleform::Render::FillData *, Scaleform::Ptr<Scaleform::Render::Image> *, Scaleform::Ptr<Scaleform::Render::Image> *, Scaleform::Render::TextureManager *, float);
-    Scaleform::Render::HAL * GetHAL() const;
+    Scaleform::Render::HAL * GetHAL() const { return pHAL; }
     unsigned __int64 GetNumGradients() const;
 private:
     void removeFill(Scaleform::Render::PrimitiveFill *);
@@ -290,7 +297,15 @@ private:
 };
 
 struct DistFieldUniforms {
-    DistFieldUniforms();
+    DistFieldUniforms() :
+        Width(9.0f) {
+        ShadowOffset[3] = 0.0f;
+        ShadowWidth = 0.0f;
+        ShadowOffset[1] = 0.0f;
+        ShadowOffset[2] = 0.0f;
+        ShadowOffset[0] = 0.0f;
+        ShadowEnable = 0.0f;
+    }
     float ShadowColor[4];  // 0x0
     float ShadowEnable;  // 0x10
     float padding[3];  // 0x14
@@ -302,7 +317,7 @@ struct DistFieldUniforms {
 
 class CacheBase {
 public:
-    virtual ~CacheBase();
+    virtual ~CacheBase() {}
     virtual void UnlockBuffers() = 0;
 };
 
@@ -316,7 +331,9 @@ class RQCacheInterface {
 public:
     RQCacheInterface();
     Scaleform::Render::CacheBase * GetCache(Scaleform::Render::CacheType) const;
-    void SetCache(Scaleform::Render::CacheType, Scaleform::Render::CacheBase *);
+    void SetCache(Scaleform::Render::CacheType aeCacheType, Scaleform::Render::CacheBase *apCacheBase) {
+        pCaches[aeCacheType] = apCacheBase;
+    }
     bool AreCachesLocked() const;
     void UnlockCaches();
     void SetCacheLocked(Scaleform::Render::CacheType);
@@ -334,20 +351,29 @@ public:
     };
     class Interface {
     public:
-        virtual ~Interface();
+        virtual ~Interface() {}
         virtual Scaleform::Render::RenderQueueItem::QIPrepareResult Prepare(Scaleform::Render::RenderQueueItem &, Scaleform::Render::RenderQueueProcessor &, bool);
         virtual void EmitToHAL(Scaleform::Render::RenderQueueItem &, Scaleform::Render::RenderQueueProcessor &);
     };
     RenderQueueItem(const Scaleform::Render::RenderQueueItem &);
-    RenderQueueItem(Scaleform::Render::RenderQueueItem::Interface *, void *);
+    RenderQueueItem(Scaleform::Render::RenderQueueItem::Interface *apInterface, void *apBuffer) : pImpl(apInterface), Data(apBuffer) {}
     RenderQueueItem();
-    void Clear();
+    void Clear() {
+        pImpl = 0;
+        Data = 0;
+    }
     void Init(Scaleform::Render::RenderQueueItem::Interface *, void *);
-    Scaleform::Render::RenderQueueItem & operator=(const Scaleform::Render::RenderQueueItem &);
-    void * GetData() const;
+    Scaleform::Render::RenderQueueItem &operator=(const Scaleform::Render::RenderQueueItem &arRenderQueueItem) {
+        pImpl = arRenderQueueItem.pImpl;
+        Data = arRenderQueueItem.Data;
+        return *this;
+    }
+    void * GetData() const { return Data; }
     Scaleform::Render::RenderQueueItem::Interface * GetInterface() const;
-    Scaleform::Render::RenderQueueItem::QIPrepareResult Prepare(Scaleform::Render::RenderQueueProcessor &, bool);
-    void EmitToHAL(Scaleform::Render::RenderQueueProcessor &);
+    Scaleform::Render::RenderQueueItem::QIPrepareResult Prepare(Scaleform::Render::RenderQueueProcessor &arRenderQueueProcessor, bool abValue) {
+        return pImpl->Prepare(*this, arRenderQueueProcessor, abValue);
+    }
+    void EmitToHAL(Scaleform::Render::RenderQueueProcessor &arRenderQueueProcessor) { pImpl->EmitToHAL(*this, arRenderQueueProcessor); }
 protected:
     Scaleform::Render::RenderQueueItem::Interface * pImpl;  // 0x0
     void * Data;  // 0x8
@@ -373,7 +399,7 @@ public:
     Scaleform::Render::MatrixPoolImpl::HMatrix & GetMatrix(unsigned int);
     virtual Scaleform::Render::RenderQueueItem::QIPrepareResult Prepare(Scaleform::Render::RenderQueueItem &, Scaleform::Render::RenderQueueProcessor &, bool);
     virtual void EmitToHAL(Scaleform::Render::RenderQueueItem &, Scaleform::Render::RenderQueueProcessor &);
-    void VerifyMeshIndices();
+    void VerifyMeshIndices() {}
     void UpdateMeshIndicies();
 protected:
     Scaleform::Render::RenderQueueItem::QIPrepareResult prepare(void *, Scaleform::Render::PrimitivePrepareBuffer *, Scaleform::Render::PrimitiveEmitBuffer *, Scaleform::Render::HAL *, Scaleform::Render::MeshCache *, bool);
@@ -412,7 +438,7 @@ public:
     Scaleform::Render::Primitive * GetPrimitive() const;
     void ClearCacheItem();
     Scaleform::Render::MeshCacheItem * GetCacheItem() const;
-    void SetCacheItem(Scaleform::Render::MeshCacheItem *);
+    void SetCacheItem(Scaleform::Render::MeshCacheItem *apMeshCacheItem) { MeshNode.SetMeshItem(apMeshCacheItem); }
     bool IsVirtual() const;
     bool IsInstanced() const;
     static Scaleform::Render::PrimitiveBatch * Create(Scaleform::Render::Primitive *, Scaleform::Render::PrimitiveBatch::BatchType, unsigned int, unsigned int);
@@ -433,7 +459,10 @@ protected:
 class ComplexMesh : public Scaleform::Render::MeshBase {
 public:
     struct UpdateNode : public Scaleform::ListNode<Scaleform::Render::ComplexMesh::UpdateNode> {
-        UpdateNode();
+        UpdateNode() {
+            pPrev = 0;
+            pNext = 0;
+        }
         Scaleform::Render::ComplexMesh * GetMesh();
     };
     struct FillRecord {
@@ -566,7 +595,7 @@ private:
 class ProjectionMatrix3DPrimitive : public Scaleform::RefCountBase<Scaleform::Render::ProjectionMatrix3DPrimitive, 67>, public Scaleform::Render::RenderQueueItem::Interface {
 public:
     ProjectionMatrix3DPrimitive();
-    virtual ~ProjectionMatrix3DPrimitive();
+    virtual ~ProjectionMatrix3DPrimitive() {}
     void SetProjectionMatrix3D(const Scaleform::Render::Matrix4x4<float> &);
     const Scaleform::Render::Matrix4x4<float> & GetProjectionMatrix3D();
     void ClearProjectionMatrix3D();

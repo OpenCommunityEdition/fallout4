@@ -13,3 +13,17 @@ inline void NiSwitchNode::SetUpdateControllers(bool bUpdateControllers) {
 inline bool NiSwitchNode::GetUpdateControllers() const {
     return GetBit(UPDATE_CONTROLLERS_MASK);
 }
+
+inline NiAVObject *NiSwitchNode::GetActiveChild() const {
+    return m_iIndex >= 0 && m_iIndex < (int)m_kChildren.GetSize() ? m_kChildren.GetAt(m_iIndex) : 0;
+}
+
+inline void NiSwitchNode::SetIndex(int aIndex) {
+    if (aIndex >= -1 && aIndex < (int)m_kChildren.GetSize()) {
+        if (m_iIndex != aIndex) {
+            SetScenegraphChange();
+        }
+
+        m_iIndex = aIndex;
+    }
+}

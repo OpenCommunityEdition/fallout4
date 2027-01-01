@@ -1,6 +1,7 @@
 #pragma once
 #include "scaleform/gfx/gfx_characterdef.h"
 #include "scaleform/gfx/gfx_charposinfo.h"
+#include "scaleform/gfx/gfx_imagecreator.h"
 #include "scaleform/gfx/gfx_loader.h"
 #include "scaleform/gfx/gfx_loaderimpl.h"
 #include "scaleform/gfx/gfx_player.h"
@@ -15,6 +16,8 @@
 #include "scaleform/kernel/sf_stringhash.h"
 #include "scaleform/kernel/sf_threads.h"
 #include "scaleform/render/render_color.h"
+#include "scaleform/render/render_font.h"
+#include "scaleform/render/render_twips.h"
 #include "scaleform/src/gfx/gfx_moviedef.h"
 
 namespace Scaleform { class File; class Log; class MemoryHeap; class StatBag; struct ArrayDefaultPolicy; template <class T, class U> class HashsetCachedEntry; template <class T, class U> class HashsetCachedNodeEntry; template <class T, int U, class V> class Array; template <class T, int U, class V> class ArrayLH; template <class T, int U> struct AllocatorGH; template <class T> class FixedSizeHash; }
@@ -34,7 +37,14 @@ public:
     };
     ImportData(const char *, unsigned int);
     ImportData();
-    void AddSymbol(const char *, int, unsigned int);
+    void AddSymbol(const char * name, int characterId, unsigned int bindIndex) {
+        Symbol symbol;
+        symbol.SymbolName = name;
+        symbol.CharacterId = characterId;
+        symbol.BindIndex = bindIndex;
+        Imports.PushBack(symbol);
+    }
+
     Scaleform::ArrayLH<Scaleform::GFx::ImportData::Symbol, 2, Scaleform::ArrayDefaultPolicy> Imports;
     Scaleform::StringLH SourceUrl;
     unsigned int Frame;
@@ -85,7 +95,17 @@ private:
 public:
     DataAllocator(Scaleform::MemoryHeap *);
     ~DataAllocator();
-    void * Alloc(unsigned __int64);
+    void * Alloc(unsigned __int64 bytes) {
+        const UPInt size = (bytes + 7) & ~UPInt(7);
+        if (size <= BytesLeft) {
+            void *presult = pCurrent;
+            pCurrent += size;
+            BytesLeft -= size;
+            return presult;
+        }
+        return OverflowAlloc(size);
+    }
+
     void * AllocIndividual(unsigned __int64);
 private:
     unsigned char * pCurrent;
@@ -176,6 +196,7 @@ public:
     };
     class LoadTaskData : public Scaleform::GFx::MovieDataDef::LoadTaskDataBase {
         friend class Scaleform::GFx::LoadProcess;
+        friend class Scaleform::GFx::MovieDataDef;
 
     public:
         struct ResourceLocker {
@@ -204,11 +225,11 @@ public:
         Scaleform::MemoryHeap * GetHeap() const { return pHeap; }
         Scaleform::MemoryHeap * GetImageHeap();
         Scaleform::GFx::PathAllocator * GetPathAllocator() { return pPathAllocator; }
-        const char * GetFileURL() const;
+        const char * GetFileURL() const { return FileURL.ToCStr(); }
         unsigned int GetTotalFrames() const { return Header.FrameCount; }
         unsigned int GetVersion() const { return Header.Version; }
-        const Scaleform::GFx::ExporterInfo * GetExporterInfo() const;
-        Scaleform::GFx::LoadUpdateSync * GetFrameUpdateSync() const;
+        const Scaleform::GFx::ExporterInfo * GetExporterInfo() const { return Header.mExporterInfo.GetExporterInfo(); }
+        Scaleform::GFx::LoadUpdateSync * GetFrameUpdateSync() const { return pFrameUpdate; }
         void BeginSWFLoading(const Scaleform::GFx::MovieHeaderData &);
         void Read(Scaleform::GFx::LoadProcess *, Scaleform::GFx::MovieBindProcess *);
         bool FinishLoadingFrame(Scaleform::GFx::LoadProcess *, bool);
@@ -216,15 +237,27 @@ public:
         void NotifyFrameUpdated();
         void WaitForLoadFinish();
         void WaitForFrame(unsigned int);
-        unsigned int GetMetadata(char *, unsigned int) const;
+        unsigned int GetMetadata(char * pbuff, unsigned int buffSize) const {
+            if (!pbuff)
+                return MetadataSize;
+            const unsigned size = MetadataSize < buffSize ? MetadataSize : buffSize;
+            if (pMetadata)
+                memcpy(pbuff, pMetadata, size);
+            return size;
+        }
+
         void SetMetadata(unsigned char *, unsigned int);
         void SetFileAttributesA(unsigned int fileAttributes) { FileAttributes = fileAttributes; }
         unsigned int GetFileAttributesA() const { return FileAttributes; }
-        void * AllocTagMemory(unsigned __int64);
+        void * AllocTagMemory(unsigned __int64 bytes) { return TagMemAllocator.Alloc(bytes); }
         Scaleform::GFx::ResourceId GetNextGradientId();
         Scaleform::GFx::ResourceHandle AddNewResourceHandle(Scaleform::GFx::ResourceId);
         void AddResource(Scaleform::GFx::ResourceId, Scaleform::GFx::Resource *);
-        void AddCharacter(Scaleform::GFx::ResourceId, Scaleform::GFx::CharacterDef *);
+        void AddCharacter(Scaleform::GFx::ResourceId rid, Scaleform::GFx::CharacterDef * pdef) {
+            pdef->SetId(rid);
+            AddResource(rid, pdef);
+        }
+
         void ExportResource(const Scaleform::String &, Scaleform::GFx::ResourceId, const Scaleform::GFx::ResourceHandle &);
         bool GetResourceHandle(Scaleform::GFx::ResourceHandle *, Scaleform::GFx::ResourceId) const;
         Scaleform::Render::Font * GetFontData(Scaleform::GFx::ResourceId);
@@ -235,7 +268,7 @@ public:
         const Scaleform::String * GetFrameLabel(unsigned int, unsigned int *) const;
         Scaleform::Array<Scaleform::String, 2, Scaleform::ArrayDefaultPolicy> * GetFrameLabels(unsigned int, Scaleform::Array<Scaleform::String, 2, Scaleform::ArrayDefaultPolicy> *) const;
         void AddScene(const Scaleform::String &, unsigned int);
-        bool HasScenes() const;
+        bool HasScenes() const { return Scenes.GetPtr() != NULL; }
         Scaleform::GFx::MovieDataDef::SceneInfo * GetScene(unsigned __int64);
         const Scaleform::GFx::MovieDataDef::SceneInfo * GetScene(unsigned __int64) const;
         Scaleform::GFx::MovieDataDef::SceneInfo * GetScenes(unsigned __int64 *);
@@ -279,54 +312,80 @@ public:
         Scaleform::AutoPtr<Scaleform::ArrayLH<Scaleform::GFx::MovieDataDef::SceneInfo, 2, Scaleform::ArrayDefaultPolicy> > Scenes;
     };
     typedef Scaleform::HashUncachedLH<Scaleform::GFx::ResourceId, Scaleform::GFx::ResourceHandle, Scaleform::GFx::ResourceId::HashOp, 2> ResourceHash;
-    virtual unsigned int GetLoadingFrame() const;
-    virtual unsigned int GetSWFFlags() const;
+    virtual unsigned int GetLoadingFrame() const { return pData->LoadingFrame; }
+    virtual unsigned int GetSWFFlags() const { return pData->Header.SWFFlags; }
     MovieDataDef(const Scaleform::GFx::ResourceKey &, Scaleform::GFx::MovieDataDef::MovieDataType, const char *, Scaleform::MemoryHeap *, bool, unsigned __int64);
     virtual ~MovieDataDef();
     virtual Scaleform::GFx::CharacterDef::CharacterDefType GetType() const { return Scaleform::GFx::CharacterDef::MovieData; }
-    static Scaleform::GFx::MovieDataDef * Create(const Scaleform::GFx::ResourceKey &, Scaleform::GFx::MovieDataDef::MovieDataType, const char *, Scaleform::MemoryHeap *, bool, unsigned __int64);
-    Scaleform::MemoryHeap * GetHeap() const;
-    Scaleform::MemoryHeap * GetImageHeap();
+    static Scaleform::GFx::MovieDataDef * Create(const Scaleform::GFx::ResourceKey & creationKey, Scaleform::GFx::MovieDataDef::MovieDataType type, const char * purl, Scaleform::MemoryHeap * pheap, bool fullyLoaded, unsigned __int64 memoryArena) {
+        return SF_HEAP_NEW(pheap ? pheap : Memory::GetGlobalHeap()) MovieDataDef(creationKey, type, purl, pheap, fullyLoaded, memoryArena);
+    }
+
+    Scaleform::MemoryHeap * GetHeap() const { return pData->GetHeap(); }
+    Scaleform::MemoryHeap * GetImageHeap() { return pData->GetImageHeap(); }
     void InitEmptyMovieDef();
-    bool InitImageFileMovieDef(unsigned int, Scaleform::GFx::ImageResource *, Scaleform::GFx::ImageCreator *, Scaleform::Log *, bool);
-    void WaitForLoadFinish(bool) const;
-    void WaitForFrame(unsigned int) const;
-    float GetFrameRate() const;
-    const Scaleform::Render::Rect<float> & GetFrameRectInTwips() const;
-    Scaleform::Render::Rect<float> GetFrameRect() const;
-    float GetWidth() const;
-    float GetHeight() const;
-    virtual unsigned int GetVersion() const;
-    Scaleform::GFx::MovieDataDef::MovieLoadState GetLoadState() const;
-    unsigned long GetFileBytes() const;
-    unsigned int GetTagCount() const;
-    const char * GetFileURL() const;
-    virtual unsigned int GetFrameCount() const;
-    const Scaleform::GFx::ExporterInfo * GetExporterInfo() const;
-    void GetMovieInfo(Scaleform::GFx::MovieInfo *) const;
-    int GetASVersion() const;
+    bool InitImageFileMovieDef(unsigned int fileLength, Scaleform::GFx::ImageResource * pimageResource, Scaleform::GFx::ImageCreator * pimageCreator, Scaleform::Log * plog, bool bilinear) {
+        return pData->InitImageFileMovieDef(fileLength, pimageResource, pimageCreator, plog, bilinear);
+    }
+
+    void WaitForLoadFinish(bool cancel) const {
+        if (cancel && pData->LoadState <= LS_LoadingFrames)
+            pData->LoadingCanceled = true;
+        pData->WaitForLoadFinish();
+    }
+
+    void WaitForFrame(unsigned int frame) const { pData->WaitForFrame(frame); }
+    float GetFrameRate() const { return pData->Header.FPS; }
+    const Scaleform::Render::Rect<float> & GetFrameRectInTwips() const { return pData->Header.FrameRect; }
+    Scaleform::Render::Rect<float> GetFrameRect() const { return Render::TwipsToPixels(pData->Header.FrameRect); }
+    float GetWidth() const { return ceilf(Render::TwipsToPixels(pData->Header.FrameRect.Width())); }
+    float GetHeight() const { return ceilf(Render::TwipsToPixels(pData->Header.FrameRect.Height())); }
+    virtual unsigned int GetVersion() const { return pData->Header.Version; }
+    Scaleform::GFx::MovieDataDef::MovieLoadState GetLoadState() const { return pData->LoadState; }
+    unsigned long GetFileBytes() const { return pData->Header.FileLength; }
+    unsigned int GetTagCount() const { return pData->TagCount; }
+    const char * GetFileURL() const { return pData->GetFileURL(); }
+    virtual unsigned int GetFrameCount() const { return pData->Header.FrameCount; }
+    const Scaleform::GFx::ExporterInfo * GetExporterInfo() const { return pData->GetExporterInfo(); }
+    void GetMovieInfo(Scaleform::GFx::MovieInfo * pinfo) const { pData->Header.GetMovieInfo(pinfo); }
+    int GetASVersion() const { return (pData->FileAttributes & 8) ? 3 : 2; }
     Scaleform::Ptr<Scaleform::GFx::ASSupport> GetASSupport() const;
-    unsigned int GetFileAttributesA() const;
-    unsigned int GetMetadata(char *, unsigned int) const;
-    virtual bool GetLabeledFrame(const char *, unsigned int *, bool) const;
-    virtual const Scaleform::String * GetFrameLabel(unsigned int, unsigned int *) const;
-    virtual Scaleform::Array<Scaleform::String, 2, Scaleform::ArrayDefaultPolicy> * GetFrameLabels(unsigned int, Scaleform::Array<Scaleform::String, 2, Scaleform::ArrayDefaultPolicy> *) const;
-    const Scaleform::GFx::MovieDataDef::SceneInfo * GetScenes(unsigned __int64 *) const;
-    bool GetResourceHandle(Scaleform::GFx::ResourceHandle *, Scaleform::GFx::ResourceId) const;
-    Scaleform::GFx::FontDataUseNode * GetFirstFont() const;
-    Scaleform::GFx::ImportData * GetFirstImport() const;
+    unsigned int GetFileAttributesA() const { return pData->FileAttributes; }
+    unsigned int GetMetadata(char * pbuff, unsigned int buffSize) const { return pData->GetMetadata(pbuff, buffSize); }
+    virtual bool GetLabeledFrame(const char * label, unsigned int * frameNumber, bool translateNumbers) const {
+        return pData->GetLabeledFrame(label, frameNumber, translateNumbers);
+    }
+
+    virtual const Scaleform::String * GetFrameLabel(unsigned int frameNumber, unsigned int * pframeLabelNumber) const {
+        return pData->GetFrameLabel(frameNumber, pframeLabelNumber);
+    }
+
+    virtual Scaleform::Array<Scaleform::String, 2, Scaleform::ArrayDefaultPolicy> * GetFrameLabels(unsigned int frameNumber, Scaleform::Array<Scaleform::String, 2, Scaleform::ArrayDefaultPolicy> * pdestArr) const {
+        return pData->GetFrameLabels(frameNumber, pdestArr);
+    }
+
+    const Scaleform::GFx::MovieDataDef::SceneInfo * GetScenes(unsigned __int64 * pcount) const { return pData->GetScenes(pcount); }
+    bool GetResourceHandle(Scaleform::GFx::ResourceHandle * phandle, Scaleform::GFx::ResourceId rid) const {
+        return pData->GetResourceHandle(phandle, rid);
+    }
+
+    Scaleform::GFx::FontDataUseNode * GetFirstFont() const { return pData->BindData.pFonts; }
+    Scaleform::GFx::ImportData * GetFirstImport() const { return pData->BindData.pImports; }
     static bool TranslateFrameString(const Scaleform::StringHashLH<unsigned int, 2, Scaleform::String::NoCaseHashFunctor, Scaleform::StringLH_HashNode<unsigned int, Scaleform::String::NoCaseHashFunctor>, Scaleform::HashsetCachedNodeEntry<Scaleform::StringLH_HashNode<unsigned int, Scaleform::String::NoCaseHashFunctor>, Scaleform::StringLH_HashNode<unsigned int, Scaleform::String::NoCaseHashFunctor>::NodeHashF> > &, const char *, unsigned int *, bool);
     static const Scaleform::String * TranslateNumberToFrameString(const Scaleform::StringHashLH<unsigned int, 2, Scaleform::String::NoCaseHashFunctor, Scaleform::StringLH_HashNode<unsigned int, Scaleform::String::NoCaseHashFunctor>, Scaleform::HashsetCachedNodeEntry<Scaleform::StringLH_HashNode<unsigned int, Scaleform::String::NoCaseHashFunctor>, Scaleform::StringLH_HashNode<unsigned int, Scaleform::String::NoCaseHashFunctor>::NodeHashF> > &, unsigned int, unsigned int *);
-    virtual const Scaleform::GFx::TimelineDef::Frame GetPlaylist(int) const;
-    unsigned int GetInitActionListSize() const;
-    bool HasInitActions() const;
-    virtual bool GetInitActions(Scaleform::GFx::TimelineDef::Frame *, int) const;
+    virtual const Scaleform::GFx::TimelineDef::Frame GetPlaylist(int frame) const { return pData->GetPlaylist(frame); }
+    unsigned int GetInitActionListSize() const { return pData->GetInitActionListSize(); }
+    bool HasInitActions() const { return pData->InitActionsCnt > 0; }
+    virtual bool GetInitActions(Scaleform::GFx::TimelineDef::Frame * pframe, int frame) const {
+        return pData->GetInitActions(pframe, frame);
+    }
+
     static Scaleform::GFx::ResourceKey CreateMovieFileKey(const char *, __int64, Scaleform::GFx::FileOpener *, Scaleform::GFx::ImageCreator *);
-    virtual Scaleform::GFx::ResourceKey GetKey();
+    virtual Scaleform::GFx::ResourceKey GetKey() { return mResourceKey; }
     virtual unsigned int GetResourceTypeCode() const { return 0x8000; }
-    virtual Scaleform::GFx::ResourceReport * GetResourceReport();
+    virtual Scaleform::GFx::ResourceReport * GetResourceReport() { return this; }
     virtual Scaleform::String GetResourceName() const;
-    virtual Scaleform::MemoryHeap * GetResourceHeap() const;
+    virtual Scaleform::MemoryHeap * GetResourceHeap() const { return GetHeap(); }
     virtual void GetStats(Scaleform::StatBag *, bool) { }
     Scaleform::GFx::ResourceKey mResourceKey;
     Scaleform::GFx::MovieDataDef::MovieDataType MovieType;
@@ -429,6 +488,8 @@ public:
         BSF_LastFrameLoaded = 512,
     };
     class BindTaskData : public Scaleform::RefCountBase<Scaleform::GFx::MovieDefImpl::BindTaskData, 2> {
+        friend class Scaleform::GFx::MovieDefImpl;
+
     public:
         BindTaskData(Scaleform::MemoryHeap *, Scaleform::GFx::MovieDataDef *, Scaleform::GFx::MovieDefImpl *, unsigned int, bool);
         virtual ~BindTaskData();
@@ -493,39 +554,43 @@ public:
     virtual Scaleform::GFx::MemoryContext * CreateMemoryContext(const char *, const Scaleform::GFx::MemoryParams &, bool);
     virtual Scaleform::GFx::Movie * CreateInstance(Scaleform::GFx::MemoryContext *, bool, Scaleform::GFx::ActionControl *, Scaleform::Render::ThreadCommandQueue *);
     virtual Scaleform::GFx::Movie * CreateInstance(const Scaleform::GFx::MemoryParams &, bool, Scaleform::GFx::ActionControl *, Scaleform::Render::ThreadCommandQueue *);
-    virtual Scaleform::MemoryHeap * GetLoadDataHeap() const;
-    virtual Scaleform::MemoryHeap * GetBindDataHeap() const;
-    virtual Scaleform::MemoryHeap * GetImageHeap() const;
-    virtual Scaleform::GFx::Resource * GetMovieDataResource() const;
+    virtual Scaleform::MemoryHeap * GetLoadDataHeap() const { return GetDataDef()->GetHeap(); }
+    virtual Scaleform::MemoryHeap * GetBindDataHeap() const { return pBindData->pHeap; }
+    virtual Scaleform::MemoryHeap * GetImageHeap() const { return GetDataDef()->GetImageHeap(); }
+    virtual Scaleform::GFx::Resource * GetMovieDataResource() const { return GetDataDef(); }
     static Scaleform::GFx::ResourceKey CreateMovieKey(Scaleform::GFx::MovieDataDef *, Scaleform::GFx::MovieDefBindStates *);
-    Scaleform::GFx::MovieDataDef * GetDataDef() const;
-    virtual unsigned int GetFrameCount() const;
-    virtual float GetFrameRate() const;
-    virtual Scaleform::Render::Rect<float> GetFrameRect() const;
-    virtual float GetWidth() const;
-    virtual float GetHeight() const;
-    virtual unsigned int GetVersion() const;
-    virtual unsigned int GetSWFFlags() const;
-    virtual const char * GetFileURL() const;
-    unsigned long GetFileBytes() const;
-    virtual unsigned int GetLoadingFrame() const;
-    unsigned long GetBytesLoaded() const;
-    Scaleform::GFx::MovieDataDef::MovieLoadState GetLoadState() const;
-    unsigned int GetTagCount() const;
-    unsigned int GetLoadFlags() const;
-    virtual void WaitForLoadFinish(bool) const;
-    virtual void WaitForFrame(unsigned int) const;
-    virtual const Scaleform::GFx::ExporterInfo * GetExporterInfo() const;
-    Scaleform::Render::Rect<float> GetFrameRectInTwips() const;
-    Scaleform::GFx::ResourceWeakLib * GetWeakLib() const;
-    virtual Scaleform::GFx::StateBag * GetStateBagImpl() const;
-    virtual unsigned int GetMetadata(char *, unsigned int) const;
-    virtual unsigned int GetFileAttributesA() const;
+    Scaleform::GFx::MovieDataDef * GetDataDef() const { return pBindData->pDataDef; }
+    virtual unsigned int GetFrameCount() const { return GetDataDef()->GetFrameCount(); }
+    virtual float GetFrameRate() const { return GetDataDef()->GetFrameRate(); }
+    virtual Scaleform::Render::Rect<float> GetFrameRect() const { return GetDataDef()->GetFrameRect(); }
+    virtual float GetWidth() const { return GetDataDef()->GetWidth(); }
+    virtual float GetHeight() const { return GetDataDef()->GetHeight(); }
+    virtual unsigned int GetVersion() const { return GetDataDef()->GetVersion(); }
+    virtual unsigned int GetSWFFlags() const { return GetDataDef()->GetSWFFlags(); }
+    virtual const char * GetFileURL() const { return GetDataDef()->GetFileURL(); }
+    unsigned long GetFileBytes() const { return GetDataDef()->GetFileBytes(); }
+    virtual unsigned int GetLoadingFrame() const { return pBindData->BindingFrame; }
+    unsigned long GetBytesLoaded() const { return pBindData->BytesLoaded; }
+    Scaleform::GFx::MovieDataDef::MovieLoadState GetLoadState() const { return GetDataDef()->GetLoadState(); }
+    unsigned int GetTagCount() const { return GetDataDef()->GetTagCount(); }
+    unsigned int GetLoadFlags() const { return pBindData->LoadFlags; }
+    virtual void WaitForLoadFinish(bool cancel) const {
+        GetDataDef()->WaitForLoadFinish(cancel);
+        pBindData->pBindUpdate->WaitForLoadFinished();
+    }
+
+    virtual void WaitForFrame(unsigned int frame) const { GetDataDef()->WaitForFrame(frame); }
+    virtual const Scaleform::GFx::ExporterInfo * GetExporterInfo() const { return GetDataDef()->GetExporterInfo(); }
+    Scaleform::Render::Rect<float> GetFrameRectInTwips() const { return GetDataDef()->GetFrameRectInTwips(); }
+    Scaleform::GFx::ResourceWeakLib * GetWeakLib() const { return pLoaderImpl->GetWeakLib(); }
+    virtual Scaleform::GFx::StateBag * GetStateBagImpl() const { return pStateBag.GetPtr(); }
+    virtual unsigned int GetMetadata(char * pbuff, unsigned int buffSize) const { return GetDataDef()->GetMetadata(pbuff, buffSize); }
+    virtual unsigned int GetFileAttributesA() const { return GetDataDef()->GetFileAttributesA(); }
     void LogError(const char *, ...);
-    bool WaitForBindStateFlags(unsigned int);
+    bool WaitForBindStateFlags(unsigned int flags) { return pBindData->WaitForBindStateFlags(flags); }
     Scaleform::GFx::CharacterCreateInfo GetCharacterCreateInfo(Scaleform::GFx::ResourceId);
-    Scaleform::GFx::ResourceBinding & GetResourceBinding();
-    const Scaleform::GFx::ResourceBinding & GetResourceBinding() const;
+    Scaleform::GFx::ResourceBinding & GetResourceBinding() { return pBindData->ResourceBinding; }
+    const Scaleform::GFx::ResourceBinding & GetResourceBinding() const { return pBindData->ResourceBinding; }
     virtual void VisitImportedMovies(Scaleform::GFx::MovieDef::ImportVisitor *);
     virtual void VisitResources(Scaleform::GFx::MovieDef::ResourceVisitor *, unsigned int);
     virtual Scaleform::GFx::Resource * GetResource(const char *) const;
@@ -534,7 +599,7 @@ public:
     Scaleform::GFx::ResourceId GetExportedResourceIdByName(const Scaleform::String &) const;
     Scaleform::Ptr<Scaleform::GFx::ASSupport> GetASSupport() const;
     bool DoesDirectlyImport(const Scaleform::GFx::MovieDefImpl *);
-    virtual Scaleform::GFx::ResourceKey GetKey();
+    virtual Scaleform::GFx::ResourceKey GetKey() { return CreateMovieKey(GetDataDef(), pBindStates); }
     virtual unsigned int GetResourceTypeCode() const { return 768; }
     Scaleform::Ptr<Scaleform::GFx::StateBagImpl> pStateBag;
     Scaleform::Ptr<Scaleform::GFx::LoaderImpl> pLoaderImpl;
@@ -599,15 +664,20 @@ public:
         int Depth;
         Scaleform::GFx::ResourceId Id;
     };
-    virtual ~ExecuteTag();
+    virtual ~ExecuteTag() { }
     virtual void Execute(Scaleform::GFx::DisplayObjContainer *) { }
-    virtual void ExecuteWithPriority(Scaleform::GFx::DisplayObjContainer *, Scaleform::GFx::ActionPriority::Priority);
+    virtual void ExecuteWithPriority(Scaleform::GFx::DisplayObjContainer * pdisplayObjContainer, Scaleform::GFx::ActionPriority::Priority prio) {
+        Execute(pdisplayObjContainer);
+    }
+
     virtual bool IsRemoveTag() const { return false; }
     virtual bool IsActionTag() const { return false; }
     virtual bool IsInitImportActionsTag() const { return false; }
     virtual void AddToTimelineSnapshot(Scaleform::GFx::TimelineSnapshot *, unsigned int) { }
     virtual void Trace(const char *) { }
-    static void LoadData(Scaleform::GFx::Stream *, unsigned char *, unsigned __int64, unsigned __int64);
+    static void LoadData(Scaleform::GFx::Stream * pin, unsigned char * pdata, unsigned __int64 size, unsigned __int64 offset) {
+        pin->ReadToBuffer(pdata + offset, static_cast<unsigned>(size));
+    }
 };
 
 class GFxPlaceObjectBase : public Scaleform::GFx::ExecuteTag {

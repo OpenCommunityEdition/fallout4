@@ -56,7 +56,7 @@ public:
     virtual unsigned __int64 GetNextInvokeTime() const = 0;
     virtual void SetId(int) = 0;
     virtual int GetId() const = 0;
-    virtual ~ASIntervalTimerIntf();
+    virtual ~ASIntervalTimerIntf() {}
 };
 
 struct FocusGroupDescr {
@@ -249,7 +249,11 @@ public:
     bool IsDraggingMouseIndex(unsigned int) const;
     void SetDragStateTopmostEntity(unsigned int, Scaleform::GFx::InteractiveObject *);
     void UpdateAllRenderNodes();
-    Scaleform::GFx::MouseState * GetMouseState(unsigned int);
+    Scaleform::GFx::MouseState *GetMouseState(unsigned int auiValue) {
+        if (auiValue >= 1)
+            return 0;
+        return &mMouseState[auiValue];
+    }
     const Scaleform::GFx::MouseState * GetMouseState(unsigned int) const;
     virtual void GetMouseState(unsigned int, float *, float *, unsigned int *);
     virtual void SetMouseCursorCount(unsigned int);
@@ -318,7 +322,7 @@ public:
     bool IsShutdowning() const;
     virtual Scaleform::GFx::MovieDef * GetMovieDef() const;
     Scaleform::GFx::LoaderImpl * GetLoaderImpl() const;
-    Scaleform::GFx::MovieDefImpl * GetMovieDefImpl() const;
+    Scaleform::GFx::MovieDefImpl * GetMovieDefImpl() const { return pMainMovieDef; }
     void SetMovieDefImpl(Scaleform::GFx::MovieDefImpl *);
     virtual unsigned int GetCurrentFrame() const;
     virtual bool HasLooped() const;
@@ -568,8 +572,8 @@ private:
 
 class DoublePrecisionGuard {
 public:
-    DoublePrecisionGuard();
-    ~DoublePrecisionGuard();
+    DoublePrecisionGuard() {}
+    ~DoublePrecisionGuard() {}
 };
 
 }  // namespace GFx

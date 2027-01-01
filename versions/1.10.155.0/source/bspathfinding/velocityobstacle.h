@@ -13,9 +13,17 @@ namespace VelocityObstacle { class Polygon; struct MovingSphere; }
 namespace VelocityObstacle {
 
 struct MovingSphere : public Sphere {
-    MovingSphere(const VelocityObstacle::MovingSphere & arSphere);
-    MovingSphere(const NiPoint3 & arCenter, float afRadius, const NiPoint3 & arVelocity);
-    MovingSphere();
+    MovingSphere(const VelocityObstacle::MovingSphere & arSphere) {
+        Center = arSphere.Center;
+        fRadius = arSphere.fRadius;
+        Velocity = arSphere.Velocity;
+    }
+    MovingSphere(const NiPoint3 & arCenter, float afRadius, const NiPoint3 & arVelocity) {
+        Center = arCenter;
+        fRadius = afRadius;
+        Velocity = arVelocity;
+    }
+    MovingSphere() {}
     const VelocityObstacle::MovingSphere & operator=(const VelocityObstacle::MovingSphere & arSphere) {
         Center.x = arSphere.Center.x;
         Center.y = arSphere.Center.y;

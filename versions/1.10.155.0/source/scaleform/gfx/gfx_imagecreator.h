@@ -22,7 +22,16 @@ public:
         Create_ExportImage,
         Create_SourceImage,
     };
-    ImageCreateInfo(Scaleform::GFx::ImageCreateInfo::CreateType, Scaleform::MemoryHeap *, unsigned int, Scaleform::GFx::Resource::ResourceUse);
+    ImageCreateInfo(Scaleform::GFx::ImageCreateInfo::CreateType aeCreateType, Scaleform::MemoryHeap *apMemoryHeap, unsigned int auiValue, Scaleform::GFx::Resource::ResourceUse aeResourceUse) :
+        Type(aeCreateType),
+        pHeap(apMemoryHeap),
+        Use(auiValue),
+        RUse(aeResourceUse),
+        pLog(0),
+        pFileOpener(0),
+        pIFHRegistry(0),
+        pMovie(0) {
+    }
     void SetStates(Scaleform::Log * plog, Scaleform::GFx::FileOpener * pfileOpener, Scaleform::GFx::ImageFileHandlerRegistry * pifhRegistry) {
         pFileOpener = pfileOpener;
         pLog = plog;

@@ -20,7 +20,7 @@ public:
     void setStrength(float);
     float getStrength() const;
     void setBoneStrength(int, float);
-    float getBoneStrength(int) const;
+    float getBoneStrength(int aiValue) const { return m_boneStrengths[aiValue]; }
 protected:
     hknpRagdollController(hknpRagdoll *, bool);
     hknpRagdoll * m_ragdoll;  // 0x10

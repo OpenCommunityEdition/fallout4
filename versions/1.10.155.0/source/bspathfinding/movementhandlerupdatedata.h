@@ -36,8 +36,18 @@ public:
 };
 
 struct MovementHandlerUpdateDataLargeDelta {
-    MovementHandlerUpdateDataLargeDelta(const MovementHandlerUpdateDataLargeDelta & afTimeDelta);
-    MovementHandlerUpdateDataLargeDelta(float afTimeDelta);
+    MovementHandlerUpdateDataLargeDelta(const MovementHandlerUpdateDataLargeDelta & afTimeDelta) :
+        fTimeDelta(afTimeDelta.fTimeDelta),
+        fMaxAcceleration(afTimeDelta.fMaxAcceleration),
+        fMaxDeceleration(afTimeDelta.fMaxDeceleration),
+        fMaxRotationSpeed(afTimeDelta.fMaxRotationSpeed) {
+    }
+    MovementHandlerUpdateDataLargeDelta(float afTimeDelta) :
+        fTimeDelta(afTimeDelta),
+        fMaxAcceleration(0.0f),
+        fMaxDeceleration(0.0f),
+        fMaxRotationSpeed(0.0f) {
+    }
     MovementHandlerUpdateDataLargeDelta();
 private:
     const MovementHandlerUpdateDataLargeDelta & operator=(const MovementHandlerUpdateDataLargeDelta &);

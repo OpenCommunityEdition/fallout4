@@ -1,9 +1,11 @@
 #pragma once
 #include "gamebryo/corelibs/nisystem/nimemorydefines.h"
 #include "gamebryo/corelibs/nimain/nibound.h"
+#include "gamebryo/corelibs/nimain/nicollisionobject.h"
 #include "gamebryo/corelibs/nimain/niflags.h"
 #include "gamebryo/corelibs/nimain/niobjectnet.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "gamebryo/corelibs/nimain/nitimecontroller.h"
 #include "gamebryo/corelibs/nimain/niquaternion.h"
 #include "gamebryo/corelibs/nimain/nitransform.h"
 
@@ -179,7 +181,7 @@ public:
     virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
 #endif
     bool QScenegraphChange() const { return GetBit(SCENEGRAPH_CHANGE); }
-    void SetScenegraphChange() { SetBit(true, SCENEGRAPH_CHANGE); }
+    void SetScenegraphChange();
     void ClearScenegraphChange() { SetBit(false, SCENEGRAPH_CHANGE); }
     bool QNeedsRendererData() const { return GetBit(NEEDS_RENDERER_DATA); }
     void SetNeedsRendererData(bool abTF) { SetBit(abTF, NEEDS_RENDERER_DATA); }

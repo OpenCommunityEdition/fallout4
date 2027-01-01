@@ -97,7 +97,7 @@ public:
     int getEnumValue(const void *) const;
     void setEnumValue(void *, int) const;
     int getOffset() const { return m_offset; }
-    void setOffset(int);
+    void setOffset(int aiValue) { m_offset = static_cast<unsigned short>(aiValue); }
     hkFlags<FlagValues, unsigned short> &getFlags();
     const hkFlags<FlagValues, unsigned short> &getFlags() const;
     const hkVariant *getAttribute(const char *) const;

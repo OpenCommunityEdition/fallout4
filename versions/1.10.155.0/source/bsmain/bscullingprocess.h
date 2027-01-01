@@ -28,7 +28,13 @@ namespace CullingJob { struct SubGroup; struct SubGroupAlloc; }
 class BSCuller {
 public:
     struct GeometryFlags {
-        GeometryFlags();
+        GeometryFlags() :
+            bCullResults(false),
+            bAlwaysRender(false),
+            bBeginGroupingAlphas(false),
+            bEndGroupingAlphas(false),
+            bNoSortGroupedAlphas(false) {
+        }
         bool bCullResults;
         bool bAlwaysRender;
         bool bBeginGroupingAlphas;
@@ -40,11 +46,21 @@ public:
     void SetClipPlanes(const DirectX::XMFLOAT4A *apPlanes);
     void SetClipPlanes(const NiFrustumPlanes &apPlanes);
     const DirectX::XMFLOAT4A *QPlanes() const;
-    void SetCompoundFrustum(BSCompoundFrustum *apCompoundFrustum);
+    void SetCompoundFrustum(BSCompoundFrustum *apCompoundFrustum) { pCompoundFrustum = apCompoundFrustum; }
     int Add(NiAVObject *apObj, const NiBound &aBound, int aiCombinedStart);
-    void StartGroupingAlphas(bool abNoSort);
-    void StopGroupingAlphas();
-    void IgnorePrecull(bool abIgnorePrecull);
+    void StartGroupingAlphas(bool abNoSort) {
+        bBeginGroupingAlphas = true;
+        bNoSortGroupedAlphas = abNoSort;
+    }
+    void StopGroupingAlphas() {
+        if (bBeginGroupingAlphas) {
+            bBeginGroupingAlphas = false;
+            bNoSortGroupedAlphas = false;
+        } else {
+            bEndGroupingAlphas = true;
+        }
+    }
+    void IgnorePrecull(bool abIgnorePrecull) { bIgnorePrecull = abIgnorePrecull; }
     void Process(bool abUsePreviousResults);
     bool QVis(unsigned int auiObj) const;
     bool QBeginGroupingAlphas(unsigned int auiObj) const;
@@ -101,7 +117,7 @@ public:
     typedef BSTObjectArena<BSCuller, BSCullingGroup::CullerArenaAlloc, 1>::Iterator CullerIter;
     typedef BSTObjectArena<CullingJob::SubGroup, BSCullingGroup::CullerArenaAlloc, 16> SubGroupArena;
     typedef BSTObjectArena<CullingJob::SubGroup, BSCullingGroup::CullerArenaAlloc, 16>::Iterator SubGroupIter;
-    static void *operator new(unsigned __int64, void *);
+    static void *operator new(unsigned __int64 aiValue, void *apBuffer) { return apBuffer; }
     static void *operator new(unsigned __int64 apPtr);
     static void operator delete(void *, void *);
     static void operator delete(void *ptr);
@@ -110,19 +126,19 @@ public:
     void SetCamera(const NiCamera *apCamera);
     void SetClipPlanes(const NiFrustumPlanes &apPlanes);
     void SetCompoundFrustum(BSCompoundFrustum *apCompoundFrustum);
-    void SetUseExistingVisibility(bool abReuse);
+    void SetUseExistingVisibility(bool abReuse) { bUseExistingVis = abReuse; }
     void StartAdding(const NiCamera *apCamera);
     void Add(NiAVObject *apObj, const NiBound &aBound, const unsigned int aFlags);
-    void Add(NiAVObject *apObj, const NiBound &aBound);
+    void Add(NiAVObject *apObj, const NiBound &aBound) { Add(apObj, aBound, 0); }
     void Add(NiAVObject *apObj);
     void Process(bool abFirstStageOnly);
     void AccumulatePasses(BSShaderAccumulator *apAccumulator) const;
     void Cleanup(bool abCleanP1, bool abCleanP2);
     void Reset();
-    void SetCallFadeNodeOnVisible(bool abFNOV);
+    void SetCallFadeNodeOnVisible(bool abFNOV) { bCallFadeNodeOnVisible = abFNOV; }
     bool QCallFadeNodeOnVisible() const;
     const NiCamera *QCamera() const;
-    void SetIgnorePrecull(bool abIgnorePrecull);
+    void SetIgnorePrecull(bool abIgnorePrecull) { bIgnorePrecull = abIgnorePrecull; }
     bool QIgnorePrecull() const;
     static void InitSDM();
     static void KillSDM();

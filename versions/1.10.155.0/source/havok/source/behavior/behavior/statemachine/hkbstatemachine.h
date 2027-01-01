@@ -375,5 +375,7 @@ protected:
     hkBool m_stateOrTransitionChanged;  // 0x140
     hkBool m_echoNextUpdate;  // 0x141
     hkBool m_hasEventlessWildcardTransitions;  // 0x142
+#if HK_SOURCE_STATE != 1  // not in the older sources
     unsigned short m_sCurrentStateIndexAndEntered;  // 0x144
+#endif
 };

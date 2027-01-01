@@ -34,7 +34,7 @@ struct MeanderSettingsData {
         MT_StartLeft,
         MT_StartRight,
     };
-    MeanderSettingsData();
+    MeanderSettingsData() : eType(MT_None) {}
     MeanderSettingsData::MeanderType eType;  // 0x0
     NiPoint2 AmplitudeRange;  // 0x4
     NiPoint2 WavelengthRange;  // 0xc
@@ -66,34 +66,42 @@ public:
     bool QMustQueue() const;
     void SetMustQueue(bool abRH);
     void SetOrigin(const BSPathingLocation & arOrigin) { Start.SetLocation(arOrigin); }
-    BSPathingLocation & GetOrigin();
-    const BSPathingLocation & GetOrigin() const;
-    void ClearOriginTriangleData();
+    BSPathingLocation & GetOrigin() { return Start.QLocation(); }
+    const BSPathingLocation & GetOrigin() const { return Start.QLocation(); }
+    void ClearOriginTriangleData() { Start.QLocation().ClearTriangleData(); }
     bool ResolveOriginNavMeshInfo();
-    bool ResolveOriginNavMeshInfo(FindTriangleForLocationFilter & arFilter);
+    bool ResolveOriginNavMeshInfo(FindTriangleForLocationFilter & arFilter) { return Start.QLocation().ResolveNavMeshInfo(arFilter); }
     bool ResolveOriginToClosestNavmeshAndTriangle();
-    bool ResolveOriginToClosestNavmeshAndTriangle(FindTriangleForLocationFilter & arFilter);
+    bool ResolveOriginToClosestNavmeshAndTriangle(FindTriangleForLocationFilter & arFilter) {
+        return Start.QLocation().ResolveToClosestNavmeshAndTriangle(arFilter);
+    }
     void SetDestination(const BSPathingLocation & aDestination);
     void SetNoDestination();
     BSPathingLocation & GetDestination();
-    const BSPathingLocation & GetDestination() const;
-    void ClearDestinationTriangleData();
+    const BSPathingLocation & GetDestination() const { return Goal.QLocation(); }
+    void ClearDestinationTriangleData() { Goal.QLocation().ClearTriangleData(); }
     bool ResolveDestinationNavMeshInfo();
-    bool ResolveDestinationNavMeshInfo(FindTriangleForLocationFilter & arFilter);
+    bool ResolveDestinationNavMeshInfo(FindTriangleForLocationFilter & arFilter) { return Goal.QLocation().ResolveNavMeshInfo(arFilter); }
     bool ResolveDestinationToClosestNavmeshAndTriangle();
-    bool ResolveDestinationToClosestNavmeshAndTriangle(FindTriangleForLocationFilter & arFilter);
+    bool ResolveDestinationToClosestNavmeshAndTriangle(FindTriangleForLocationFilter & arFilter) {
+        return Goal.QLocation().ResolveToClosestNavmeshAndTriangle(arFilter);
+    }
     void SetActorRadius(float aRadius) { ActorAttributes.SetRadius(aRadius); }
     float GetActorRadius() const { return ActorAttributes.QRadius(); }
     void SetActorHeight(float aHeight);
-    float GetActorHeight() const;
+    float GetActorHeight() const { return ActorAttributes.QHeight(); }
     void SetActorFloatHeight(float afFloatHeight);
-    float GetActorFloatHeight() const;
-    void SetGoalZDelta(float aZDelta);
+    float GetActorFloatHeight() const { return ActorAttributes.QFloatHeight(); }
+    void SetGoalZDelta(float aZDelta) { Goal.SetZDelta(aZDelta); }
     float GetGoalZDelta() const;
     void SetTargetRadius(float afTargetRadius);
-    float GetTargetRadius() const;
+    float GetTargetRadius() const { return Goal.QGoalRadius(); }
     void SetCenterRadius(const NiPoint3 & arCenter, float afOriginRadius);
-    float GetCenterRadius() const;
+    float GetCenterRadius() const {
+        if (Restrictions.AreaRestrictions.fRadius == FLT_MAX)
+            return 0.0f;
+        return Restrictions.AreaRestrictions.fRadius;
+    }
     const NiPoint3 & GetCenter() const;
     void SetActorLockData(const BSTSmartPointer<BSPathingLockData, BSTSmartPointerIntrusiveRefCount> & aspLockData);
     const BSTSmartPointer<BSPathingLockData, BSTSmartPointerIntrusiveRefCount> & GetActorLockData() const;
@@ -103,13 +111,13 @@ public:
     void ClearGoalFaceTarget() { Goal.ClearFaceTarget(); }
     bool GetFaceTargetAtGoal() const;
     float GetGoalAngleToFace(float afOnFailureValue) const;
-    bool HasGoalAngleToFace() const;
+    bool HasGoalAngleToFace() const { return (Goal.QLocation().QClientByte() & 0xC) == 4; }
     void SetNormalizedSpeedAtGoal(float afSpeed) { Goal.SetNormalizedSpeedAtGoal(afSpeed); }
     float QNormalizedSpeedAtGoal() const { return Goal.QNormalizedSpeedAtGoal(); }
     void SetStartsMoving(bool aStartsMoving);
     bool QStartsMoving() const;
-    NiPointer<BSPathingAvoidNodeArray> & GetAvoidNodeArray();
-    const NiPointer<BSPathingAvoidNodeArray> & GetAvoidNodeArray() const;
+    NiPointer<BSPathingAvoidNodeArray> & GetAvoidNodeArray() { return Restrictions.spAvoidNodeArray; }
+    const NiPointer<BSPathingAvoidNodeArray> & GetAvoidNodeArray() const { return Restrictions.spAvoidNodeArray; }
     void SetAvoidNodeArray(const NiPointer<BSPathingAvoidNodeArray> & aspAvoidNodeArray);
     void RemoveAvoidNodes(BSPathingAvoidNode::AVOID_NODE_TYPE aeType);
     unsigned char QTraversalFlags() const { return ActorAttributes.QTraversalFlags(); }
@@ -128,7 +136,7 @@ public:
     void SetGoalHeightFixed(bool abIsHeightFixed);
     bool QCantOpenDoors() const;
     void SetCantOpenDoors(bool abCantOpenDoors);
-    bool GetCanWalk() const;
+    bool GetCanWalk() const { return (ActorAttributes.QTraversalFlags() & BSPathingActorAttributes::CAN_WALK) != 0; }
     void SetCanWalk(bool);
     bool GetCanSwim() const;
     void SetCanSwim(bool abCanSwim);
@@ -142,8 +150,8 @@ public:
     void SetWaitIfPlayerWaits(bool abAbort);
     void SetInitialPathHeading(float afInitialPathHeading);
     void ClearInitialPathHeading();
-    bool GetFirstTangentUsesHeading() const;
-    float GetInitialPathHeading() const;
+    bool GetFirstTangentUsesHeading() const { return (Start.QLocation().QClientByte() & 3) == 1; }
+    float GetInitialPathHeading() const { return Start.QTangent(); }
     bool GetGoDirectIfPathingFails() const;
     void SetGoDirectIfPathingFails(bool);
     bool GetCanShortcut() const;
@@ -181,11 +189,11 @@ public:
     IPathBuilderTracker & GetPathBuilderTracker() const;
     bool IsValid() const;
     void SetDisableRepathing(bool abDisable);
-    bool QDisableRepathing() const;
+    bool QDisableRepathing() const { return ActorAttributes.QDisableRepathing(); }
     void SetStaticPathing(bool abIsStatic);
-    bool QStaticPathing() const;
+    bool QStaticPathing() const { return ActorAttributes.QStaticPathing(); }
     void SetSkipRepathRestrictions(bool abSkip);
-    bool QSkipRepathRestrictions() const;
+    bool QSkipRepathRestrictions() const { return ActorAttributes.QSkipRepathRestrictions(); }
     void SetAllowWarpOnConsecutiveFailure(bool abAllow);
     bool QAllowWarpOnConsecutiveFailure() const;
     void SetPathAsLargeCreature(bool abLarge);

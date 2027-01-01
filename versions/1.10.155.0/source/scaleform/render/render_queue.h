@@ -44,8 +44,8 @@ private:
 };
 
 struct RQPrepareBuffer {
-    bool IsProcessing(void *) const;
-    void StartProcessing(void *);
+    bool IsProcessing(void *apBuffer) const { return apBuffer == pItem; }
+    void StartProcessing(void *apBuffer) { pItem = apBuffer; }
     void ClearItem() { pItem = 0; }
     void * GetItem() const { return pItem; }
 private:
@@ -53,8 +53,8 @@ private:
 };
 
 struct RQEmitBuffer {
-    bool IsEmitting(void *) const;
-    void StartEmitting(void *);
+    bool IsEmitting(void *apBuffer) const { return apBuffer == pItem; }
+    void StartEmitting(void *apBuffer) { pItem = apBuffer; }
     void ClearItem() { pItem = 0; }
     void * GetItem() const { return pItem; }
 private:
@@ -82,7 +82,9 @@ public:
     Scaleform::Render::RenderQueueProcessor::QueueProcessFilter GetQueuePrepareFilter() const { return QueuePrepareFilter; }
     void SetQueuePrepareFilter(Scaleform::Render::RenderQueueProcessor::QueueProcessFilter);
     Scaleform::Render::RenderQueueProcessor::QueueProcessFilter GetQueueEmitFilter() const { return QueueEmitFilter; }
-    void SetQueueEmitFilter(Scaleform::Render::RenderQueueProcessor::QueueProcessFilter);
+    void SetQueueEmitFilter(Scaleform::Render::RenderQueueProcessor::QueueProcessFilter aeQueueProcessFilter) {
+        QueueEmitFilter = aeQueueProcessFilter;
+    }
     Scaleform::Render::RQPrepareBuffer * GetPrepareItemBuffer() { return &PrepareItemBuffer; }
     Scaleform::Render::RQEmitBuffer * GetEmitItemBuffer() { return &EmitItemBuffer; }
     Scaleform::Render::RQCacheInterface & GetQueueCachesRef() { return Caches; }

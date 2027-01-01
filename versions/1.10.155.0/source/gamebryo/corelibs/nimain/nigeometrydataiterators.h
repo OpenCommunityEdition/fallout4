@@ -1,5 +1,6 @@
 #pragma once
 #include "gamebryo/corelibs/nimain/nitconvertingstrideiterator.h"
+#include "gamebryo/corelibs/nimain/nipoint3.h"
 
 class NiColorA;
 class NiPoint2;
@@ -64,9 +65,9 @@ public:
 class NiGeometryDataIteratorNiPoint3 : public NiTConvertingStrideIterator<NiPoint3> {
 public:
     NiGeometryDataIteratorNiPoint3(void *, unsigned __int64, __int64, bool);
-    NiGeometryDataIteratorNiPoint3();
-    void Get(NiPoint3 &kValue);
-    void Get(__int64 iIndex, NiPoint3 &kValue) const;
+    NiGeometryDataIteratorNiPoint3() {}
+    void Get(NiPoint3 &kValue) { kValue = *(const NiPoint3 *)m_pvCurrentPosition; }
+    void Get(__int64 iIndex, NiPoint3 &kValue) const { kValue = *(const NiPoint3 *)((const char *)m_pvCurrentPosition + m_iStride * iIndex); }
     void Set(const NiPoint3 &);
     void Set(__int64, const NiPoint3 &);
 };

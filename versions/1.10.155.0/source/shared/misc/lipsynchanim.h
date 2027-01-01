@@ -46,7 +46,11 @@ public:
     float GetPhonemeValue(OC3Ent::Face::FxPhoneme aePhoneme) const;
 private:
     int QStartingFrame() const;
-    float GetStartingDelay() const;
+    float GetStartingDelay() const {
+        if (iStartingFrame < 0)
+            return static_cast<float>(-iStartingFrame) * 0.033333335f;
+        return 0.0f;
+    }
     static LipSynchAnim * Scatter(const char * pBuffer, unsigned int nBufferSize, bool abHasGestures, bool abVariableTargets);
     bool Gather(char * pBuffer, unsigned int nBufferSize, bool abCompress) const;
     static bool Decompress(BSIStream & arStream, char * apDest, unsigned int aiBufferSize, unsigned int aiDecompSize);

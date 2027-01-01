@@ -493,21 +493,24 @@ public:
     Scaleform::MemoryHeap * GetHeap() const { return Heap; }
     const Scaleform::GFx::AS3::TR::Block & GetFirstBlock() const { return *Blocks.GetFirst(); }
     const Scaleform::GFx::AS3::TR::Block & GetCurrBlock() const;
-    Scaleform::GFx::AS3::VMAbcFile & GetFile() const;
+    Scaleform::GFx::AS3::VMAbcFile & GetFile() const { return CF.GetFile(); }
     const Scaleform::GFx::AS3::Abc::MethodBodyInfo::Exception & GetException() const;
-    Scaleform::GFx::AS3::Abc::MbiInd GetMethodBodyInd() const;
-    const Scaleform::GFx::AS3::Abc::MethodBodyInfo & GetMethodBodyInfo() const;
+    Scaleform::GFx::AS3::Abc::MbiInd GetMethodBodyInd() const { return CF.GetMethodBodyInd(); }
+    const Scaleform::GFx::AS3::Abc::MethodBodyInfo & GetMethodBodyInfo() const { return CF.GetMethodBodyInfo(); }
     const Scaleform::GFx::AS3::Abc::MethodInfo & GetMethodInfo() const;
     bool NeedToDiscardResult() const;
-    const Scaleform::ArrayDH<Scaleform::GFx::AS3::Value, 2, Scaleform::ArrayDefaultPolicy> & GetSavedScope() const;
-    const Scaleform::GFx::AS3::Traits & GetOriginationTraits() const;
-    const Scaleform::GFx::AS3::Abc::File & GetAbcFile() const;
-    Scaleform::GFx::AS3::VM & GetVM() const;
+    const Scaleform::ArrayDH<Scaleform::GFx::AS3::Value, 2, Scaleform::ArrayDefaultPolicy> & GetSavedScope() const {
+        return CF.GetSavedScope();
+    }
+
+    const Scaleform::GFx::AS3::Traits & GetOriginationTraits() const { return CF.GetOriginationTraits(); }
+    const Scaleform::GFx::AS3::Abc::File & GetAbcFile() const { return GetFile().GetAbcFile(); }
+    Scaleform::GFx::AS3::VM & GetVM() const { return GetFile().GetVM(); }
     const Scaleform::GFx::AS3::Traits * GetValueTraits(const Scaleform::GFx::AS3::Value &, const bool) const;
     const Scaleform::GFx::AS3::InstanceTraits::Traits & GetInstanceTraits(const Scaleform::GFx::AS3::Value &) const;
     unsigned __int64 GetPrintOffset() const;
 private:
-    Scaleform::GFx::AS3::TR::State & GetState(const Scaleform::GFx::AS3::TR::Block &);
+    Scaleform::GFx::AS3::TR::State & GetState(const Scaleform::GFx::AS3::TR::Block & block) { return block.GetState(); }
 public:
     const Scaleform::GFx::AS3::TR::State & GetState(const Scaleform::GFx::AS3::TR::Block &) const;
     const Scaleform::GFx::AS3::Value & GetThis() const;
@@ -517,14 +520,23 @@ private:
     int GetNextU30(unsigned __int64) const;
     void SkipOrigOpCode(unsigned __int64 &, unsigned __int64);
     void RegisterOrigOpCode(unsigned __int64);
-    Scaleform::GFx::AS3::Abc::Code::OpCode GetCurrOrigOpCode(unsigned __int64) const;
-    Scaleform::GFx::AS3::Abc::Code::OpCode GetNextOrigOpCode(unsigned __int64) const;
+    Scaleform::GFx::AS3::Abc::Code::OpCode GetCurrOrigOpCode(unsigned __int64 pos) const {
+        return static_cast<Abc::Code::OpCode>(pCode[pos]);
+    }
+
+    Scaleform::GFx::AS3::Abc::Code::OpCode GetNextOrigOpCode(unsigned __int64 pos) const {
+        return static_cast<Abc::Code::OpCode>(pCode[pos]);
+    }
+
     Scaleform::GFx::AS3::Abc::Code::OpCode GetOrigPrevOpCode(unsigned __int64) const;
     Scaleform::GFx::AS3::Abc::Code::OpCode GetOrigPrevOpCode2(unsigned __int64) const;
     Scaleform::GFx::AS3::Abc::Code::OpCode GetOrigValueConsumer(unsigned __int64) const;
     unsigned __int64 GetNextSwitchStmt(unsigned __int64 &) const;
     static bool IsOrigPropGetter(Scaleform::GFx::AS3::Abc::Code::OpCode);
-    static bool IsOrigPropSetter(Scaleform::GFx::AS3::Abc::Code::OpCode);
+    static bool IsOrigPropSetter(Scaleform::GFx::AS3::Abc::Code::OpCode opcode) {
+        return opcode == Abc::Code::op_setproperty || opcode == Abc::Code::op_initproperty;
+    }
+
     static bool IsOrigCall(Scaleform::GFx::AS3::Abc::Code::OpCode);
     static bool IsOrigConstruct(Scaleform::GFx::AS3::Abc::Code::OpCode);
     void StoreOffset(unsigned __int64, const Scaleform::GFx::AS3::TR::State &, long, int);
@@ -550,23 +562,23 @@ private:
     void MarkAllBlocks();
     void SkipDeadCode(unsigned __int64 &);
     void TraceBlock(unsigned __int64, const Scaleform::GFx::AS3::TR::Block &);
-    Scaleform::GFx::AS3::InstanceTraits::Traits & GetObjectType() const;
-    Scaleform::GFx::AS3::InstanceTraits::Traits & GetClassType() const;
-    Scaleform::GFx::AS3::InstanceTraits::Traits & GetFunctionType() const;
-    Scaleform::GFx::AS3::InstanceTraits::Traits & GetArrayType() const;
-    Scaleform::GFx::AS3::InstanceTraits::Traits & GetStringType() const;
-    Scaleform::GFx::AS3::InstanceTraits::Traits & GetNumberType() const;
-    Scaleform::GFx::AS3::InstanceTraits::Traits & GetSIntType() const;
-    Scaleform::GFx::AS3::InstanceTraits::Traits & GetUIntType() const;
-    Scaleform::GFx::AS3::InstanceTraits::Traits & GetBooleanType() const;
-    Scaleform::GFx::AS3::InstanceTraits::Traits & GetNamespaceType() const;
+    Scaleform::GFx::AS3::InstanceTraits::Traits & GetObjectType() const { return GetVM().GetITraitsObject(); }
+    Scaleform::GFx::AS3::InstanceTraits::Traits & GetClassType() const { return GetVM().GetITraitsClass(); }
+    Scaleform::GFx::AS3::InstanceTraits::Traits & GetFunctionType() const { return GetVM().GetITraitsFunction(); }
+    Scaleform::GFx::AS3::InstanceTraits::Traits & GetArrayType() const { return GetVM().GetITraitsArray(); }
+    Scaleform::GFx::AS3::InstanceTraits::Traits & GetStringType() const { return GetVM().GetITraitsString(); }
+    Scaleform::GFx::AS3::InstanceTraits::Traits & GetNumberType() const { return GetVM().GetITraitsNumber(); }
+    Scaleform::GFx::AS3::InstanceTraits::Traits & GetSIntType() const { return GetVM().GetITraitsSInt(); }
+    Scaleform::GFx::AS3::InstanceTraits::Traits & GetUIntType() const { return GetVM().GetITraitsUInt(); }
+    Scaleform::GFx::AS3::InstanceTraits::Traits & GetBooleanType() const { return GetVM().GetITraitsBoolean(); }
+    Scaleform::GFx::AS3::InstanceTraits::Traits & GetNamespaceType() const { return GetVM().GetITraitsNamespace(); }
     Scaleform::GFx::AS3::InstanceTraits::Traits & GetVectorSIntType() const;
     Scaleform::GFx::AS3::InstanceTraits::Traits & GetVectorUIntType() const;
     Scaleform::GFx::AS3::InstanceTraits::Traits & GetVectorNumberType() const;
     Scaleform::GFx::AS3::InstanceTraits::Traits & GetVectorStringType() const;
-    Scaleform::GFx::AS3::InstanceTraits::Traits & GetXMLListType() const;
-    Scaleform::GFx::AS3::InstanceTraits::Traits & GetNullType() const;
-    Scaleform::GFx::AS3::InstanceTraits::Traits & GetVoidType() const;
+    Scaleform::GFx::AS3::InstanceTraits::Traits & GetXMLListType() const { return *GetVM().GetXMLSupport().GetITraitsXMLList(); }
+    Scaleform::GFx::AS3::InstanceTraits::Traits & GetNullType() const { return GetVM().GetITraitsNull(); }
+    Scaleform::GFx::AS3::InstanceTraits::Traits & GetVoidType() const { return GetVM().GetITraitsVoid(); }
 public:
     bool IsAnyType(const Scaleform::GFx::AS3::Traits *) const;
     bool IsPrimitiveType(const Scaleform::GFx::AS3::Traits *) const;
@@ -574,22 +586,28 @@ public:
     bool IsNotRefCountedType(const Scaleform::GFx::AS3::Traits *) const;
     bool IsNotObjectType(const Scaleform::GFx::AS3::Traits *) const;
     bool IsNotNullableType(const Scaleform::GFx::AS3::InstanceTraits::Traits *) const;
-    bool IsStringType(const Scaleform::GFx::AS3::Value &) const;
-    bool IsStringType(const Scaleform::GFx::AS3::Traits *) const;
-    bool IsBooleanType(const Scaleform::GFx::AS3::Value &) const;
-    bool IsBooleanType(const Scaleform::GFx::AS3::Traits *) const;
-    bool IsSIntType(const Scaleform::GFx::AS3::Value &) const;
-    bool IsSIntType(const Scaleform::GFx::AS3::Traits *) const;
-    bool IsUIntType(const Scaleform::GFx::AS3::Value &) const;
-    bool IsUIntType(const Scaleform::GFx::AS3::Traits *) const;
-    bool IsNumberType(const Scaleform::GFx::AS3::Value &) const;
-    bool IsNumberType(const Scaleform::GFx::AS3::Traits *) const;
+    bool IsStringType(const Scaleform::GFx::AS3::Value & v) const { return IsStringType(GetValueTraits(v, false)); }
+    bool IsStringType(const Scaleform::GFx::AS3::Traits * tr) const { return tr == &GetStringType(); }
+    bool IsBooleanType(const Scaleform::GFx::AS3::Value & v) const { return IsBooleanType(GetValueTraits(v, false)); }
+    bool IsBooleanType(const Scaleform::GFx::AS3::Traits * tr) const { return tr == &GetBooleanType(); }
+    bool IsSIntType(const Scaleform::GFx::AS3::Value & v) const { return IsSIntType(GetValueTraits(v, false)); }
+    bool IsSIntType(const Scaleform::GFx::AS3::Traits * tr) const { return tr == &GetSIntType(); }
+    bool IsUIntType(const Scaleform::GFx::AS3::Value & v) const { return IsUIntType(GetValueTraits(v, false)); }
+    bool IsUIntType(const Scaleform::GFx::AS3::Traits * tr) const { return tr == &GetUIntType(); }
+    bool IsNumberType(const Scaleform::GFx::AS3::Value & v) const { return IsNumberType(GetValueTraits(v, false)); }
+    bool IsNumberType(const Scaleform::GFx::AS3::Traits * tr) const { return tr == &GetNumberType(); }
     bool IsNamespaceType(const Scaleform::GFx::AS3::Value &) const;
-    bool IsNamespaceType(const Scaleform::GFx::AS3::Traits *) const;
-    bool IsNullType(const Scaleform::GFx::AS3::Traits *) const;
-    bool ValueIsOfType(const Scaleform::GFx::AS3::Value &, const Scaleform::GFx::AS3::InstanceTraits::Traits &) const;
+    bool IsNamespaceType(const Scaleform::GFx::AS3::Traits * tr) const { return tr == &GetNamespaceType(); }
+    bool IsNullType(const Scaleform::GFx::AS3::Traits * tr) const { return tr == &GetNullType(); }
+    bool ValueIsOfType(const Scaleform::GFx::AS3::Value & v, const Scaleform::GFx::AS3::InstanceTraits::Traits & tr) const {
+        return GetInstanceTraits(v).IsOfType(tr);
+    }
+
     bool ValueIsOfType(const Scaleform::GFx::AS3::Value &, const Scaleform::GFx::AS3::ClassTraits::Traits &) const;
-    Scaleform::GFx::AS3::Value::TraceNullType CanBeNull(const Scaleform::GFx::AS3::InstanceTraits::Traits &) const;
+    Scaleform::GFx::AS3::Value::TraceNullType CanBeNull(const Scaleform::GFx::AS3::InstanceTraits::Traits & tr) const {
+        return &tr == &GetSIntType() || &tr == &GetUIntType() || &tr == &GetNumberType() || &tr == &GetBooleanType() ? Value::NotNull : Value::NullOrNot;
+    }
+
     Scaleform::GFx::AS3::Value::TraceNullType CanBeNull(const Scaleform::GFx::AS3::Value &) const;
 private:
     Scaleform::GFx::AS3::CheckResult MergeValues(unsigned __int64, Scaleform::GFx::AS3::TR::State &, const Scaleform::GFx::AS3::TR::State &, Scaleform::GFx::AS3::TR::MergeSet);
@@ -701,6 +719,27 @@ inline Scaleform::GFx::AS3::Value::TraceNullType State::CanBeNull(const Scalefor
 }
 
 }  // namespace TR
+
+inline const AS3::Traits *TR::State::GetValueTraits(const Value &v) const {
+    const AS3::Traits *tr;
+    switch (v.GetKind()) {
+    case Value::kUndefined:
+        tr = &GetVM().GetITraitsVoid();
+        break;
+    case Value::kInstanceTraits:
+        tr = &v.GetInstanceTraits();
+        break;
+    case Value::kClassTraits:
+        tr = &v.GetClassTraits();
+        break;
+    default:
+        tr = &GetVM().GetValueTraits(v);
+        break;
+    }
+    if (tr && tr == &GetVM().GetClassTraitsClassClass())
+        return &GetVM().GetClassTraitsObject();
+    return tr;
+}
 
 }  // namespace AS3
 

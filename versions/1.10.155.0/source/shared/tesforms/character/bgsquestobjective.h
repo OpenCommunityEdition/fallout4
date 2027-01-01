@@ -45,7 +45,7 @@ public:
     void ClearTargetList();
     bool GetCompleted() const { return cState == QOS_COMPLETED || cState == QOS_COMPLETED_DISPLAYED; }
     bool GetFailed() const { return cState == QOS_FAILED || cState == QOS_FAILED_DISPLAYED; }
-    bool GetDisplayed() const;
+    bool GetDisplayed() const { return cState == 1 || cState == 3 || cState == 5; }
     bool CheckState(QUEST_OBJECTIVE_STATE) const;
     void SetState(QUEST_OBJECTIVE_STATE aeNewState);
     void SetStateSimple(QUEST_OBJECTIVE_STATE aeState) { cState = aeState; }

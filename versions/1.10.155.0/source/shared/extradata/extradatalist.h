@@ -450,7 +450,10 @@ public:
         BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> l(ExtraRWLock);
         ExtraData.RemoveAllDefault(abDelete);
     }
-    BSExtraData *AddExtra(BSExtraData *apExtra);
+    BSExtraData *AddExtra(BSExtraData *apExtra) {
+        BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> l(ExtraRWLock);
+        return ExtraData.AddExtra(apExtra);
+    }
     bool RemoveExtra(unsigned char acType) {
         BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> l(ExtraRWLock);
         return ExtraData.RemoveExtra(acType);
@@ -468,7 +471,10 @@ public:
         BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> l(ExtraRWLock);
         return ExtraData.GetExtraData(acType);
     }
-    unsigned int ItemsInList() const;
+    unsigned int ItemsInList() const {
+        BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> l(ExtraRWLock);
+        return ExtraData.ItemsInList();
+    }
     bool HasExtra(unsigned char acType) const {
         BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> l(ExtraRWLock);
         return ExtraData.HasExtra(acType);
@@ -941,7 +947,10 @@ public:
     SeenData *GetSeenData() const;
     void SetSeenData(SeenData *apData);
     void RemoveStartingPositionPtr();
-    void RemoveAnimationGraphManager();
+    void RemoveAnimationGraphManager() {
+        BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> l(ExtraRWLock);
+        ExtraData.RemoveExtra(EXTRA_HAVOKANIM);
+    }
     void RemoveScriptedAnimDependentRefr(TESObjectREFR &arRefr);
     void RemoveBipedPtr();
     void RemoveLightPtr();
@@ -1186,7 +1195,10 @@ public:
     void AddExtraInvestedGold(unsigned int aInvestment);
     void CreateFurnitureEntryData(const IKeywordFormBase &arRefrC, IO_TASK_PRIORITY arParent);
     void CreateFurnitureEntryData(const IKeywordFormBase &arRefrC, QueuedFile &arParent);
-    void ClearFurnitureEntryData();
+    void ClearFurnitureEntryData() {
+        BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> l(ExtraRWLock);
+        ExtraData.RemoveExtra(EXTRA_REF_FURNITURE_ENTRY_DATA);
+    }
     void SetOverrideVoiceType(BGSVoiceType *apVoiceType);
     BGSVoiceType *GetOverrideVoiceType() const;
     BSTHashMap<BSFixedString, NiPoint3, BSTDefaultScatterTable> *GetBoneScaleMap() const;

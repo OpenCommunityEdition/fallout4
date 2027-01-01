@@ -65,7 +65,17 @@ struct OBJ_BOOK {
             cFlags &= ~(1 << aeFlag);
         }
     }
-    static bool IsTeachingFlag(OBJ_BOOK::Flag aeFlag);
+    static bool IsTeachingFlag(OBJ_BOOK::Flag aeFlag) {
+        bool bres = false;
+        switch (aeFlag) {
+        case 0:
+        case 2:
+        case 4:
+            bres = true;
+            break;
+        }
+        return bres;
+    }
     void TurnOffTeachingFlagsExcept(OBJ_BOOK::Flag aeException) {
         for (int eflag = 0; eflag < BOOKFLAG_COUNT; ++eflag) {
             if (IsTeachingFlag(static_cast<Flag>(eflag)) && eflag != aeException)

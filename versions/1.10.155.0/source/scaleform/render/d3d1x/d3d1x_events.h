@@ -15,7 +15,10 @@ namespace D3D1x {
 
 class RenderEvent : public Scaleform::Render::RenderEvent {
 public:
-    static void InitializeEvents(ID3D11DeviceContext *);
+    static void InitializeEvents(ID3D11DeviceContext *apID3D11DeviceContext) {
+        pContext = apID3D11DeviceContext;
+        apID3D11DeviceContext->AddRef();
+    }
     static void ShutdownEvents() {
         pContext->Release();
         pContext = 0;

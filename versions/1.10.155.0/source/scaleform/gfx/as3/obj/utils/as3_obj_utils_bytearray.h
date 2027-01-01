@@ -97,11 +97,13 @@ protected:
     static Scaleform::GFx::AS3::Instances::fl_utils::ByteArray::EndianType GetNativeEndian() { return endianLittle; }
     static Scaleform::GFx::AS3::Instances::fl_utils::ByteArray::EndianType GetDefaultEndian() { return endianBig; }
     Scaleform::GFx::AS3::Instances::fl_utils::ByteArray::EndianType GetEndian() const;
-    static bool IsUTF8BOM(const char *);
-    static bool IsUTF16BE(const char *);
-    static bool IsUTF16LE(const char *);
+    static bool IsUTF8BOM(const char *apString) { return *apString == -17 && apString[1] == -69 && apString[2] == -65; }
+    static bool IsUTF16BE(const char *apString) { return *apString == -2 && apString[1] == -1; }
+    static bool IsUTF16LE(const char *apString) { return *apString == -1 && apString[1] == -2; }
     Scaleform::GFx::AS3::CheckResult Read(void *, unsigned long);
-    Scaleform::GFx::AS3::CheckResult CanRead(unsigned long);
+    Scaleform::GFx::AS3::CheckResult CanRead(unsigned long aiValue) {
+        return Scaleform::GFx::AS3::CheckResult(Position + aiValue <= Data.GetSize());
+    }
     void Write(short);
     void Write(unsigned short);
     void Write(char);

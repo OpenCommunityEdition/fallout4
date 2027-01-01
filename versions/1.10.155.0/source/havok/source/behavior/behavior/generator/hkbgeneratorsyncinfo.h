@@ -66,7 +66,9 @@ public:
     hkBool m_isMirrored;  // 0x8e
     hkBool m_isAdditive;  // 0x8f
     hkbGeneratorSyncInfo::ActiveInterval m_activeInterval;  // 0x90
+#if HK_SOURCE_STATE != 1  // not in the older sources
     float m_nativePlaybackSpeed;  // 0xa4
+#endif
 };
 
 class hkbReferencedGeneratorSyncInfo : public hkReferencedObject {

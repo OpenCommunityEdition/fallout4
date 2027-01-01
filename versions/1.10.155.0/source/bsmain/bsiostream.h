@@ -30,7 +30,7 @@ public:
     BSIStream(const BSTSmartPointer<BSResource::Stream> &arspSream, bool abFullReadHint);
     BSIStream(const char *apNameText, BSResource::Location *apOptionalStart, bool abFullReadHint);
     virtual ~BSIStream();
-    unsigned int Seek(int aiOffset, BSResource::SeekMode aeSeekMode);
+    unsigned int Seek(int aiOffset, BSResource::SeekMode aeSeekMode) { return BSIOStreamTraits::Seek(aiOffset, aeSeekMode); }
 };
 
 class BSOStream : public BSTIOStream::TOStream<BSIOStreamTraits> {

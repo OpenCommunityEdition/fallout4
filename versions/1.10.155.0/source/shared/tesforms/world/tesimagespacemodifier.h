@@ -76,7 +76,7 @@ public:
     TESImageSpaceModifier();
     virtual ~TESImageSpaceModifier();
 #ifndef BETAVERSION
-    virtual bool SetFormEditorID(const char *);
+    virtual bool SetFormEditorID(const char *apEditorID);
     virtual const char *GetFormEditorID() const;
 #endif
     bool GetAnimatable() const { return Data.bAnimatable; }

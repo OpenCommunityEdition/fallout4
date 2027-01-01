@@ -8,7 +8,12 @@ struct hkInternalClassMember;
 struct hkRangeRealAttribute {
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkRangeRealAttribute);
     static const hkClass &staticClass();
-    hkRangeRealAttribute(float, float, float, float);
+    hkRangeRealAttribute(float afValue, float afValue2, float afValue3, float afValue4) :
+        m_absmin(afValue),
+        m_absmax(afValue2),
+        m_softmin(afValue3),
+        m_softmax(afValue4) {
+    }
     static const hkInternalClassMember Members[];
     float m_absmin;
     float m_absmax;

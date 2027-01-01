@@ -45,7 +45,11 @@ public:
         bool bHidden;
     };
     struct GroupAttachTask {
-        GroupAttachTask(BSMultiStreamInstanceTriShape *apTriShape, BSMultiStreamInstanceTriShape::InstanceGroup *apInstanceGroup, BSTArray<unsigned int, BSTArrayHeapAllocator> *apHandles);
+        GroupAttachTask(BSMultiStreamInstanceTriShape *apTriShape, BSMultiStreamInstanceTriShape::InstanceGroup *apInstanceGroup, BSTArray<unsigned int, BSTArrayHeapAllocator> *apHandles) :
+            pTriShape(apTriShape),
+            pGroup(apInstanceGroup),
+            pHandles(apHandles) {
+        }
         GroupAttachTask();
         BSMultiStreamInstanceTriShape *pTriShape;
         BSMultiStreamInstanceTriShape::InstanceGroup *pGroup;

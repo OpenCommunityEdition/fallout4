@@ -144,7 +144,9 @@ public:
     bool CheckChildInfoSaid(const TESTopicInfo &arInfo);
     void SetChildInfoSaid(const TESTopicInfo &arInfo);
     void ClearChildInfoSaidData();
-    bool QHasCustomOutputModel() const;
+    bool QHasCustomOutputModel() const {
+        return ((m_Data.usFlags & 0x2000) ? true : false) || (pDataInfo && ((pDataInfo->m_Data.usFlags & 0x2000) ? true : false));
+    }
     bool QOwnsCustomOutputModel() const { return (m_Data.usFlags >> 13) & 1; }
     void SetOwnsCustomOutputModel(bool abVal) {
         if (abVal)
@@ -152,7 +154,7 @@ public:
         else
             m_Data.usFlags &= ~0x2000;
     }
-    float QTimeUntilReset() const;
+    float QTimeUntilReset() const { return m_Data.usTimeUntilReset / 65535.0f; }
     bool QHasTimeUntilReset() const { return m_Data.usTimeUntilReset != 0 || pResetGlobal; }
     void SetTimeUntilReset(float afVal) {
         BSASSERT(411, afVal >= 0.0f && afVal <= 1.0f, "Attempting to set dialog reset time outside of valid range.");

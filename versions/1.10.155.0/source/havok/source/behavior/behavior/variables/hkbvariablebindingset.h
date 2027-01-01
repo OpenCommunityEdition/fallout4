@@ -63,7 +63,7 @@ public:
     const hkbVariableBindingSet::Binding & getBinding(int index) { return m_bindings.begin()[index]; }
     const hkbVariableBindingSet::Binding * findBindingByMemberPath(const char *) const;
     int getIndexOfBindingToEnable() { return m_indexOfBindingToEnable; }
-    unsigned int hasOutputBinding();
+    unsigned int hasOutputBinding() { return m_hasOutputBinding; }
     void initMemberOffsets(hkbBindable *);
 private:
     void initMemberOffsetsInternal(hkbVariableBindingSet::Binding &, hkbBindable *);

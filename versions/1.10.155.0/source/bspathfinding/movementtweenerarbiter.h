@@ -26,7 +26,12 @@ template <class T> struct BSTSmartPointerIntrusiveRefCount;
 class MovementTweenerArbiter : public MovementArbiter, public IMovementSetTweener, public IMovementQueryTweener {
 public:
     struct StateData {
-        StateData();
+        StateData() :
+            AccumTranslation(NiPoint3::ZERO),
+            AccumRotation(NiPoint3::ZERO),
+            LastFrameSpeedVector(NiPoint3::ZERO),
+            fLastFrameRotationSpeed(0.0f) {
+        }
         NiPoint3 AccumTranslation;  // 0x0
         NiPoint3 AccumRotation;  // 0xc
         NiPoint3 LastFrameSpeedVector;  // 0x18

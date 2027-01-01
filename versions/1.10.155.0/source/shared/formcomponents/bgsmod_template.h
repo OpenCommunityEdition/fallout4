@@ -58,10 +58,26 @@ public:
     Item(const BGSMod::Template::Item &arData);
     Item(BGSMod::Template::Item::Data &arData);
     Item();
-    virtual ~Item();
-    BGSMod::Template::Item::Data &GetData(BGSMod::Template::Item::Data &arDest) const;
+    virtual ~Item() {
+        cKeywords = 0;
+        delete[] pNameKeywordA;
+        pNameKeywordA = 0;
+    }
+    BGSMod::Template::Item::Data &GetData(BGSMod::Template::Item::Data &arDest) const {
+        arDest.cKeywords = cKeywords;
+        arDest.pNameKeywordA = pNameKeywordA;
+        arDest.usLevelMin = cLevelMin;
+        arDest.usLevelMax = cLevelMax;
+        arDest.usParent = usParent;
+        arDest.cTierStartLevel = cTierStartLevel;
+        arDest.cAltLevelsPerTier = cAltLevelsPerTier;
+        arDest.bFullNameEditorOnly = bFullNameEditorOnly;
+        arDest.bDefault = bDefault;
+        BGSMod::Container::GetData(arDest);
+        return arDest;
+    }
     bool HasNameKeyword(const BGSKeyword *apKeyword) const;
-    void SetFullNameEditorOnly(bool abTF);
+    void SetFullNameEditorOnly(bool abTF) { bFullNameEditorOnly = abTF; }
     bool QFullNameEditorOnly() const { return bFullNameEditorOnly; }
     bool PassesFilter(const INSTANCE_FILTER &arFilter) const;
     void SetName(BGSMod::Template::Item::Data &arData);

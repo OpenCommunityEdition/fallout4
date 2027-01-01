@@ -178,7 +178,9 @@ public:
     const Scaleform::Render::Rect<float> & GetBounds() const { return Bounds; }
     const Scaleform::Render::Rect<float> & GetClipBox() const { return ClipBox; }
     const Scaleform::Render::TextFieldParam & GetParam() const { return Param; }
-    Scaleform::Render::TextLayout::RecordType GetRecordType(const Scaleform::Render::TextLayout::Record &) const;
+    Scaleform::Render::TextLayout::RecordType GetRecordType(const Scaleform::Render::TextLayout::Record &arRecord) const {
+        return static_cast<Scaleform::Render::TextLayout::RecordType>(arRecord.mChar.Tag);
+    }
     unsigned __int64 ReadNext(unsigned __int64, Scaleform::Render::TextLayout::Record *) const;
 private:
     void operator=(const Scaleform::Render::TextLayout &);

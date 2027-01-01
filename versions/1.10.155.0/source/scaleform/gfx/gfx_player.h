@@ -403,7 +403,7 @@ public:
         return pObjectInterface->RemoveElements(const_cast<char *>(mValue.pString), idx, count);
     }
     bool RemoveElement(unsigned int idx) { return pObjectInterface->RemoveElements(const_cast<char *>(mValue.pString), idx, 1); }
-    bool ClearElements();
+    bool ClearElements() { return pObjectInterface->RemoveElements(const_cast<char *>(mValue.pString), 0, -1); }
     bool IsInstanceOf(const char *) const;
     bool IsByteArray() const;
     unsigned int GetByteArraySize() const;
@@ -419,7 +419,9 @@ public:
     bool SetDisplayInfo(const Scaleform::GFx::Value::DisplayInfo & info) {
         return pObjectInterface->SetDisplayInfo(const_cast<char *>(mValue.pString), info);
     }
-    bool GetWorldMatrix(Scaleform::Render::Matrix2x4<float> *) const;
+    bool GetWorldMatrix(Scaleform::Render::Matrix2x4<float> *apMatrix2x4) const {
+        return pObjectInterface->GetWorldMatrix(const_cast<char *>(mValue.pString), apMatrix2x4);
+    }
     bool GetDisplayMatrix(Scaleform::Render::Matrix2x4<float> *) const;
     bool SetDisplayMatrix(const Scaleform::Render::Matrix2x4<float> &);
     bool GetMatrix3D(Scaleform::Render::Matrix3x4<float> *) const;

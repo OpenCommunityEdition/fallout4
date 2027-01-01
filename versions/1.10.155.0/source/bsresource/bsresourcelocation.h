@@ -48,15 +48,27 @@ public:
     }
     unsigned int QBufferHint() const { return DoQBufferHint(); }
     unsigned int GetMinimumAsyncPacketSize() const { return DoGetMinimumAsyncPacketSize(); }
-    BSResource::ErrorCode CreateStream(const char *apPath, BSTSmartPointer<BSResource::AsyncStream, BSTSmartPointerIntrusiveRefCount> &arpResult, BSResource::Location *&arpLocation, bool abWritable, BSResource::LocationTraverser *apTraverser);
+    BSResource::ErrorCode CreateStream(const char *apPath, BSTSmartPointer<BSResource::AsyncStream, BSTSmartPointerIntrusiveRefCount> &arpResult, BSResource::Location *&arpLocation, bool abWritable, BSResource::LocationTraverser *apTraverser) {
+        if (apPath)
+            return DoCreateAsyncStream(apPath, arpResult, arpLocation, abWritable, apTraverser);
+        return BSResource::EC_INVALID_PATH;
+    }
     BSResource::ErrorCode CreateStream(const char *, BSTSmartPointer<BSResource::AsyncStream, BSTSmartPointerIntrusiveRefCount> &, BSResource::LocationTraverser *);
     BSResource::ErrorCode CreateStream(const char *apPath, BSTSmartPointer<BSResource::AsyncStream, BSTSmartPointerIntrusiveRefCount> &arpResult, bool abWritable, BSResource::LocationTraverser *apTraverser);
     BSResource::ErrorCode CreateStream(const char *apPath, BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount> &arpResult, BSResource::Location *&abWritable, BSResource::LocationTraverser *apTraverser);
-    BSResource::ErrorCode CreateStream(const char *apPath, BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount> &arpResult, BSResource::Location *&arpLocation, bool abWritable, BSResource::LocationTraverser *apTraverser);
+    BSResource::ErrorCode CreateStream(const char *apPath, BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount> &arpResult, BSResource::Location *&arpLocation, bool abWritable, BSResource::LocationTraverser *apTraverser) {
+        if (apPath)
+            return DoCreateStream(apPath, arpResult, arpLocation, abWritable, apTraverser);
+        return BSResource::EC_INVALID_PATH;
+    }
     BSResource::ErrorCode CreateStream(const char *, BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount> &, BSResource::LocationTraverser *);
     BSResource::ErrorCode CreateStream(const char *apPath, BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount> &arpResult, bool abWritable, BSResource::LocationTraverser *apTraverser);
     BSResource::ErrorCode CreateAsyncStream(const char *apPath, BSTSmartPointer<BSResource::AsyncStream, BSTSmartPointerIntrusiveRefCount> &arpResult, BSResource::Location *&abWritable, BSResource::LocationTraverser *apTraverser);
-    BSResource::ErrorCode CreateAsyncStream(const char *apPath, BSTSmartPointer<BSResource::AsyncStream, BSTSmartPointerIntrusiveRefCount> &arpResult, BSResource::Location *&arpLocation, bool abWritable, BSResource::LocationTraverser *apTraverser);
+    BSResource::ErrorCode CreateAsyncStream(const char *apPath, BSTSmartPointer<BSResource::AsyncStream, BSTSmartPointerIntrusiveRefCount> &arpResult, BSResource::Location *&arpLocation, bool abWritable, BSResource::LocationTraverser *apTraverser) {
+        if (apPath)
+            return DoCreateAsyncStream(apPath, arpResult, arpLocation, abWritable, apTraverser);
+        return BSResource::EC_INVALID_PATH;
+    }
     BSResource::ErrorCode CreateAsyncStream(const char *, BSTSmartPointer<BSResource::AsyncStream, BSTSmartPointerIntrusiveRefCount> &, BSResource::LocationTraverser *);
     BSResource::ErrorCode CreateAsyncStream(const char *apPath, BSTSmartPointer<BSResource::AsyncStream, BSTSmartPointerIntrusiveRefCount> &arpResult, bool abWritable, BSResource::LocationTraverser *apTraverser);
     BSResource::ErrorCode TraversePrefix(const char *apPrefix, BSResource::LocationTraverser &arTraverser) {

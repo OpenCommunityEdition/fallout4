@@ -51,8 +51,28 @@ private:
     void createPersistReference();
     void createUnpersistReference();
 public:
-    Serializer(hkbInternal::lua_State *, const char * (*)(hkbInternal::lua_State *, void *, unsigned __int64 *), void *);
-    Serializer(hkbInternal::lua_State *, int (*)(hkbInternal::lua_State *, const void *, unsigned __int64, void *), void *);
+    Serializer(hkbInternal::lua_State *apLua_State, const char *(*apValue)(hkbInternal::lua_State *, void *, unsigned __int64 *), void *apBuffer) :
+        m_state(apLua_State),
+        m_reader(apValue),
+        m_writer(0),
+        m_readerData(apBuffer),
+        m_writerData(0),
+        m_reference(0),
+        m_buffer(0),
+        m_bufferSize(0),
+        m_bufferPos(0) {
+    }
+    Serializer(hkbInternal::lua_State *apLua_State, int (*apValue)(hkbInternal::lua_State *, const void *, unsigned __int64, void *), void *apBuffer) :
+        m_state(apLua_State),
+        m_reader(0),
+        m_writer(apValue),
+        m_readerData(0),
+        m_writerData(apBuffer),
+        m_reference(0),
+        m_buffer(0),
+        m_bufferSize(0),
+        m_bufferPos(0) {
+    }
     void persist();
     void unpersist();
 private:

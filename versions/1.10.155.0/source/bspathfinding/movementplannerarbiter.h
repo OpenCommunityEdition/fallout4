@@ -37,7 +37,7 @@ class MovementPlannerArbiter : public MovementArbiter, public IMovementPlannerSe
 {
 public:
     struct StateData {
-        StateData();
+        StateData() : fTimeSinceLastUnblockedTranslation(0.0f), bArbitrateResults(true) {}
         float fTimeSinceLastUnblockedTranslation;  // 0x0
         bool bArbitrateResults;  // 0x4
     };

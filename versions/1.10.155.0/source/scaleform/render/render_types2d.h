@@ -237,6 +237,16 @@ public:
     T y2;
 };
 
+// Floats are aligned for SSE.
+template <>
+class RectData<float> {
+public:
+    __declspec(align(16)) float x1;
+    float y1;
+    float x2;
+    float y2;
+};
+
 template <class T>
 class Rect : public RectData<T> {
 public:

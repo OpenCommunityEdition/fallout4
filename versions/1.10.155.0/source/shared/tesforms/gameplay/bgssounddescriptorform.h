@@ -20,7 +20,7 @@ public:
     bool GetIsLoop() const;
     bool HasChildForm(const TESForm *apFormToLookFor, unsigned int auiRecursionLimit) const;
 #ifndef BETAVERSION
-    virtual bool SetFormEditorID(const char *);
+    virtual bool SetFormEditorID(const char *apEditorID);
 #endif
 protected:
     virtual bool DoAudibilityTest(float afDistance) const;

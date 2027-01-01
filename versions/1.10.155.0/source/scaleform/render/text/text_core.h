@@ -177,16 +177,19 @@ public:
     }
     unsigned int GetRefCount() const;
     Scaleform::Render::Text::Allocator * GetAllocator() const;
-    void SetAlignment(Scaleform::Render::Text::ParagraphFormat::AlignType);
-    void ClearAlignment();
-    bool IsAlignmentSet() const;
+    void SetAlignment(Scaleform::Render::Text::ParagraphFormat::AlignType aeAlignType) {
+        PresentMask &= ~0x600;
+        PresentMask |= (static_cast<unsigned short>(aeAlignType) & 3) << 9 | 1;
+    }
+    void ClearAlignment() { PresentMask &= ~0x601; }
+    bool IsAlignmentSet() const { return (PresentMask & 1) != 0; }
     bool IsLeftAlignment() const;
     bool IsRightAlignment() const;
     bool IsCenterAlignment() const;
     bool IsJustifyAlignment() const;
     Scaleform::Render::Text::ParagraphFormat::AlignType GetAlignment() const;
     void SetBullet(bool);
-    void ClearBullet();
+    void ClearBullet() { PresentMask &= ~0x8080; }
     bool IsBulletSet() const;
     bool IsBullet() const;
     void SetBlockIndent(unsigned int);
@@ -199,7 +202,10 @@ public:
     bool IsIndentSet() const;
     void SetLeading(int);
     int GetLeading() const;
-    void ClearLeading();
+    void ClearLeading() {
+        Leading = 0;
+        PresentMask &= ~0x8;
+    }
     bool IsLeadingSet() const;
     void SetLeftMargin(unsigned int);
     unsigned int GetLeftMargin() const;
@@ -207,7 +213,10 @@ public:
     bool IsLeftMarginSet() const;
     void SetRightMargin(unsigned int);
     unsigned int GetRightMargin() const;
-    void ClearRightMargin();
+    void ClearRightMargin() {
+        RightMargin = 0;
+        PresentMask &= ~0x20;
+    }
     bool IsRightMarginSet() const;
     void SetTabStops(const unsigned int *);
     void SetTabStops(unsigned int, ...);

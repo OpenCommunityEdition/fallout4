@@ -52,7 +52,14 @@ public:
 struct DBTraits {
     class ArgsType {
     public:
-        ArgsType(const BSTextureDB::DBTraits::ArgsType &aRhs);
+        ArgsType(const BSTextureDB::DBTraits::ArgsType &aRhs) :
+            uiLoadLevel(aRhs.uiLoadLevel),
+            bIsCubeMap(aRhs.bIsCubeMap),
+            bReplicateCubeMap(aRhs.bReplicateCubeMap),
+            bIsDDX(aRhs.bIsDDX),
+            bIsSRGB(aRhs.bIsSRGB),
+            AllowDegrade(aRhs.AllowDegrade) {
+        }
         ArgsType(unsigned int auiLoadLevel, bool abIsCubeMap, bool abReplicateCubeMap, bool abIsDDX, bool abIsSRGB, bool aAllowDegrade);
         ArgsType() : uiLoadLevel(0), bIsCubeMap(false), bReplicateCubeMap(false), bIsDDX(false), bIsSRGB(false), AllowDegrade(true) {}
         ~ArgsType() {}

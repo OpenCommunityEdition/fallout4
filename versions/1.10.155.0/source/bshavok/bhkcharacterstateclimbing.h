@@ -6,7 +6,7 @@ class bhkCharacterController;
 
 class bhkCharacterStateClimbing : public bhkCharacterState {
 public:
-    bhkCharacterStateClimbing();
+    bhkCharacterStateClimbing() {}
     virtual hknpCharacterState::hknpCharacterStateType getType() const;
     virtual void Update(bhkCharacterController &arInput);
 };

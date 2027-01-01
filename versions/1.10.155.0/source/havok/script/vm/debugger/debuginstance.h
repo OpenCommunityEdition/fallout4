@@ -45,7 +45,7 @@ public:
 private:
     void SteppingCallHandler(hkbInternal::lua_State *);
     void activeState(hkbInternal::lua_State *value) { m_activeState = value; }
-    void activePC(const hkbInternal::hksInstruction *);
+    void activePC(const hkbInternal::hksInstruction *apHksInstruction) { m_activePC = apHksInstruction; }
     DebugInstance(hkbInternal::hks::Debugger *, hkbInternal::lua_State *);
     ~DebugInstance();
 public:

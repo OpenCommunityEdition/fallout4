@@ -58,7 +58,7 @@ public:
         BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits> >::CArgs>, BSResource::EntryDB<BSModelDB::DBTraits> > RootHandle;
     };
     struct REF_COL_DATA {
-        REF_COL_DATA(int);
+        REF_COL_DATA(int aiValue) : Location(NiPoint3::ZERO), Angle(NiPoint3::ZERO), fScale(-1.0f) {}
         REF_COL_DATA();
         bool operator==(const BGSStaticCollection::REF_COL_DATA &data) const { return memcmp(this, &data, 28) == 0; }
         bool operator!=(const BGSStaticCollection::REF_COL_DATA &data) const { return memcmp(this, &data, 28) != 0; }

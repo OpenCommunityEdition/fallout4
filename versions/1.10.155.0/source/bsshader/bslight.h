@@ -107,7 +107,11 @@ public:
     bool QAmbientLight() const { return bAmbientLight; }
     void SetDynamic(bool abDynamic) { bDynamicLight = abDynamic; }
     bool GetDynamic() const { return bDynamicLight; }
-    void SetDynamicPosition(NiPoint3 abDynamicPosition);
+    void SetDynamicPosition(NiPoint3 abDynamicPosition) {
+        bPointPosition.x = abDynamicPosition.x;
+        bPointPosition.y = abDynamicPosition.y;
+        bPointPosition.z = abDynamicPosition.z;
+    }
     NiPoint3A GetDynamicPosition() const;
     float GetLODDimmer() const { return fLODDimmer; }
     unsigned int GetFrustumCull() { return usFrustumCull; }
@@ -136,9 +140,17 @@ public:
     bool QDoLODFade() const { return bLODFade; }
     void SetLODFade(bool abLODFade) { bLODFade = abLODFade; }
     bool QSpecular() const { return bSpecular; }
-    void SetSpecular(bool abSpecular);
+    void SetSpecular(bool abSpecular) {
+        bSpecular = abSpecular;
+        if (abSpecular)
+            bAttenuationOnly = false;
+    }
     bool QAttenuationOnly() const { return bAttenuationOnly; }
-    void SetAttenuationOnly(bool abAttenuationOnly);
+    void SetAttenuationOnly(bool abAttenuationOnly) {
+        bAttenuationOnly = abAttenuationOnly;
+        if (abAttenuationOnly)
+            bSpecular = false;
+    }
     bool QIgnoreRoughness() const { return bIgnoreRoughness; }
     void SetIgnoreRoughness(bool abIgnoreRoughness) { bIgnoreRoughness = abIgnoreRoughness; }
     bool QIgnoreRim() const { return bIgnoreRim; }
@@ -159,7 +171,7 @@ public:
     void SetCosSpotlightAngle(float afAngle) { fCenterAndHalfExtents[1] = afAngle; }
     float QCosSpotlightAngle() const { return fCenterAndHalfExtents[1]; }
     void SetGoboTexture(NiTexture * apGoboTexture);
-    NiTexture * QGoboTexture();
+    NiTexture * QGoboTexture() { return spGoboTexture; }
     void SetShapeCenterAndScale(float aCx, float aCy, float aCz, float aSx, float aSy, float aSz);
     const NiPoint3A QShapeCenter();
     const NiPoint3A QShapeScale();

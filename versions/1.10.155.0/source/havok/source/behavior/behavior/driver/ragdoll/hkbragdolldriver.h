@@ -63,7 +63,9 @@ public:
     hkbWorldFromModelModeData m_worldFromModelModeData;  // 0x14
     hkBool m_autoAddRemoveRagdollToWorld;  // 0x1c
     hkBool m_useAsynchronousStepping;  // 0x1d
+#if HK_SOURCE_STATE != 1  // not in the older sources
     hkBool m_wroteTransformToCharacter;  // 0x1e
+#endif
 protected:
     hkQsTransformf m_lastWorldFromModel;  // 0x20
     hkbWorldFromModelModeData m_worldFromModelModeDataInternal;  // 0x50
@@ -88,7 +90,9 @@ protected:
     hkBool m_isRigidBodyControllerEnabled;  // 0xb9
     hkBool m_ragdollPoseWasUsed;  // 0xba
     hkBool m_allBonesKeyframed;  // 0xbb
+#if HK_SOURCE_STATE != 1  // not in the older sources
     hkBool m_lastDriveHadPoweredRagdoll;  // 0xbc
+#endif
 };
 
 class BSIRagdollDriverSingleton {

@@ -36,9 +36,22 @@ protected:
 
 class Fence {
 public:
-    bool IsPending(Scaleform::Render::FenceType) const;
-    void WaitFence(Scaleform::Render::FenceType) const;
-    bool operator>(const Scaleform::Render::Fence &);
+    bool IsPending(Scaleform::Render::FenceType aeFenceType) const {
+        if (HasData != 0 && Data)
+            return Data->IsPending(aeFenceType);
+        return false;
+    }
+    void WaitFence(Scaleform::Render::FenceType aeFenceType) const {
+        if (HasData != 0 && Data)
+            Data->WaitFence(aeFenceType);
+    }
+    bool operator>(const Scaleform::Render::Fence &arFence) {
+        if (!Data)
+            return false;
+        if (!arFence.Data)
+            return true;
+        return *Data > *arFence.Data;
+    }
     const Scaleform::Render::FenceImpl * GetFencePtr() const {
         if (HasData != 0)
             return Data;

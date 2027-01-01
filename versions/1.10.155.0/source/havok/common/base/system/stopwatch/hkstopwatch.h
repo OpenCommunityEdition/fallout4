@@ -11,7 +11,14 @@ public:
     hkStopwatch(const char *);
     void start();
     void stop();
-    void reset();
+    void reset() {
+        m_ticks_at_start = 0;
+        m_ticks_total = 0;
+        m_ticks_at_split = 0;
+        m_split_total = 0;
+        m_running_flag = false;
+        m_num_timings = 0;
+    }
     hkBool isRunning() const { return m_running_flag; }
     const char *getName() const;
     float getElapsedSeconds() const;

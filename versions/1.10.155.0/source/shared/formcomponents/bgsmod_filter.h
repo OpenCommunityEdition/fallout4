@@ -115,7 +115,7 @@ public:
     virtual void InitializeDataComponent();
     virtual void ClearDataComponent();
     virtual void CopyComponent(BaseFormComponent *apCompareFC);
-    const char *QBuffer() const;
+    const char *QBuffer() const { return cBuffer.QString(); }
     void Set(const char *);
     static const unsigned int uiComponentType = 'IFMC';
 private:

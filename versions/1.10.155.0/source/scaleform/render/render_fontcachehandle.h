@@ -35,7 +35,10 @@ private:
 
 class FontCacheHandle : public Scaleform::ListNode<Scaleform::Render::FontCacheHandle>, public Scaleform::NewOverrideBase<75> {
 public:
-    FontCacheHandle(Scaleform::Render::FontCacheHandleManager *, Scaleform::Render::Font *);
+    FontCacheHandle(Scaleform::Render::FontCacheHandleManager *apFontCacheHandleManager, Scaleform::Render::Font *apFont) :
+        pManager(apFontCacheHandleManager),
+        pFont(apFont) {
+    }
     Scaleform::Render::FontCacheHandleManager * pManager;  // 0x10
     Scaleform::Render::Font * pFont;  // 0x18
 };

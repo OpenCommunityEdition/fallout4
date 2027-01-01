@@ -114,7 +114,8 @@ private:
 class BGSEntryPointFunctionDataOneValue : public BGSEntryPointFunctionData {
     BGSEntryPointFunctionDataOneValue();
 public:
-    BGSEntryPointFunctionDataOneValue(BGSPerk *apParent, unsigned short ausID);
+    BGSEntryPointFunctionDataOneValue(BGSPerk *apParent, unsigned short ausID)
+        : BGSEntryPointFunctionData(apParent, ausID), fValue(0.0f) {}
     virtual BGSEntryPointFunctionData::ENTRY_POINT_FUNCTION_DATA GetType() const { return BGSEntryPointFunctionData::ONE_VALUE; }
     float GetValue() { return fValue; }
 private:
@@ -125,7 +126,8 @@ private:
 class BGSEntryPointFunctionDataTwoValue : public BGSEntryPointFunctionData {
     BGSEntryPointFunctionDataTwoValue();
 public:
-    BGSEntryPointFunctionDataTwoValue(BGSPerk *apParent, unsigned short ausID);
+    BGSEntryPointFunctionDataTwoValue(BGSPerk *apParent, unsigned short ausID)
+        : BGSEntryPointFunctionData(apParent, ausID), fValue1(0.0f), fValue2(0.0f) {}
     virtual BGSEntryPointFunctionData::ENTRY_POINT_FUNCTION_DATA GetType() const { return BGSEntryPointFunctionData::TWO_VALUE; }
     virtual BGSEntryPointFunctionData *CheckConvert(unsigned char aucFunction) const;
     float GetValue1() { return fValue1; }
@@ -139,7 +141,8 @@ private:
 class BGSEntryPointFunctionDataAVAndValue : public BGSEntryPointFunctionData {
     BGSEntryPointFunctionDataAVAndValue();
 public:
-    BGSEntryPointFunctionDataAVAndValue(BGSPerk *apParent, unsigned short ausID);
+    BGSEntryPointFunctionDataAVAndValue(BGSPerk *apParent, unsigned short ausID)
+        : BGSEntryPointFunctionData(apParent, ausID), pActorValue(0), fValue(0.0f) {}
     virtual BGSEntryPointFunctionData::ENTRY_POINT_FUNCTION_DATA GetType() const { return BGSEntryPointFunctionData::AV_AND_VALUE; }
     const ActorValueInfo *QActorValue() const { return pActorValue; }
     float QValue() { return fValue; }
@@ -155,7 +158,8 @@ private:
 class BGSEntryPointFunctionDataLeveledList : public BGSEntryPointFunctionData {
     BGSEntryPointFunctionDataLeveledList();
 public:
-    BGSEntryPointFunctionDataLeveledList(BGSPerk *apParent, unsigned short ausID);
+    BGSEntryPointFunctionDataLeveledList(BGSPerk *apParent, unsigned short ausID)
+        : BGSEntryPointFunctionData(apParent, ausID), pLeveledList(0) {}
     virtual BGSEntryPointFunctionData::ENTRY_POINT_FUNCTION_DATA GetType() const { return BGSEntryPointFunctionData::LEVELED_LIST; }
     virtual void InitItem(TESForm *apOwner);
     TESLevItem *GetLeveledList() { return pLeveledList; }
@@ -167,7 +171,7 @@ private:
 class BGSEntryPointFunctionDataSpellItem : public BGSEntryPointFunctionData {
     BGSEntryPointFunctionDataSpellItem();
 public:
-    BGSEntryPointFunctionDataSpellItem(BGSPerk *apParent, unsigned short ausID);
+    BGSEntryPointFunctionDataSpellItem(BGSPerk *apParent, unsigned short ausID) : BGSEntryPointFunctionData(apParent, ausID), pSpell(0) {}
     virtual BGSEntryPointFunctionData::ENTRY_POINT_FUNCTION_DATA GetType() const { return BGSEntryPointFunctionData::SPELL; }
     virtual void InitItem(TESForm *apOwner);
     SpellItem *QSpell() { return pSpell; }
@@ -179,7 +183,7 @@ private:
 class BGSEntryPointFunctionDataBooleanGraphVariable : public BGSEntryPointFunctionData {
     BGSEntryPointFunctionDataBooleanGraphVariable();
 public:
-    BGSEntryPointFunctionDataBooleanGraphVariable(BGSPerk *apParent, unsigned short ausID);
+    BGSEntryPointFunctionDataBooleanGraphVariable(BGSPerk *apParent, unsigned short ausID) : BGSEntryPointFunctionData(apParent, ausID) {}
     virtual BGSEntryPointFunctionData::ENTRY_POINT_FUNCTION_DATA GetType() const {
         return BGSEntryPointFunctionData::BOOLEAN_GRAPH_VARIABLE;
     }
@@ -193,7 +197,7 @@ private:
 class BGSEntryPointFunctionDataText : public BGSEntryPointFunctionData {
     BGSEntryPointFunctionDataText();
 public:
-    BGSEntryPointFunctionDataText(BGSPerk *apParent, unsigned short ausID);
+    BGSEntryPointFunctionDataText(BGSPerk *apParent, unsigned short ausID) : BGSEntryPointFunctionData(apParent, ausID) {}
     virtual BGSEntryPointFunctionData::ENTRY_POINT_FUNCTION_DATA GetType() const { return BGSEntryPointFunctionData::TEXT; }
     const char *QText() { return cText.QString(); }
 private:

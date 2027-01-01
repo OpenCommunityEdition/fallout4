@@ -49,54 +49,87 @@ public:
     };
     class GlyphEntry {
     protected:
-        void SetNegAdvance();
-        void ClearNegAdvance();
+        void SetNegAdvance() { Flags |= 0x40; }
+        void ClearNegAdvance() { Flags &= ~0x40; }
         bool IsNegAdvance() const;
     public:
         GlyphEntry();
-        void Init();
-        void SetIndex(unsigned int);
-        unsigned int GetIndex() const;
-        unsigned int GetLength() const;
-        void SetLength(unsigned int);
-        void SetFontSize(float);
-        void SetFontSize(unsigned int);
+        void Init() {
+            Index = 0;
+            Advance = 0;
+            LenAndFontSize = 0;
+            Flags = 0;
+        }
+        void SetIndex(unsigned int auiValue) { Index = static_cast<unsigned short>(auiValue); }
+        unsigned int GetIndex() const {
+            if (Index < 0xFFFF)
+                return Index;
+            return 0xFFFFFFFF;
+        }
+        unsigned int GetLength() const { return LenAndFontSize >> 12; }
+        void SetLength(unsigned int auiValue) {
+            LenAndFontSize &= ~0xF000;
+            LenAndFontSize |= static_cast<unsigned short>(auiValue) << 12;
+        }
+        void SetFontSize(float afValue) {
+            __int64 iValue;
+            if (256.0f > afValue) {
+                __int64 iValue2;
+                if ((static_cast<unsigned char>(static_cast<__int64>(afValue * 16.0f)) & 0xF) != 0) {
+                    Flags |= 0x10;
+                    iValue2 = static_cast<__int64>(afValue * 16.0f);
+                } else {
+                    Flags &= ~0x10;
+                    iValue2 = static_cast<__int64>(afValue);
+                }
+                iValue = iValue2;
+            } else {
+                Flags &= ~0x10;
+                iValue = static_cast<__int64>(afValue);
+            }
+            LenAndFontSize &= ~0xFFF;
+            LenAndFontSize |= static_cast<unsigned short>(iValue) & 0xFFF;
+        }
+        void SetFontSize(unsigned int auiValue) {
+            LenAndFontSize &= ~0xFFF;
+            LenAndFontSize |= static_cast<unsigned short>(auiValue) & 0xFFF;
+        }
         void SetFontSizeInFixp(unsigned int);
         float GetFontSize() const;
-        void SetComposStrGlyph();
+        void SetComposStrGlyph() { Flags |= 4; }
         void ClearComposStrGlyph();
         bool IsComposStrGlyph() const;
-        void SetNextFormat();
+        void SetNextFormat() { Flags |= 0x4000; }
         void ClearNextFormat();
         bool IsNextFormat() const;
-        void SetFmtHasFont();
+        void SetFmtHasFont() { Flags |= 0x2000; }
         void ClearFmtHasFont();
         bool HasFmtFont() const;
-        void SetFmtHasColor();
+        void SetFmtHasColor() { Flags |= 0x1000; }
         void ClearFmtHasColor();
         bool HasFmtColor() const;
-        void SetFmtHasImage();
+        void SetFmtHasImage() { Flags |= 0x800; }
         void ClearFmtHasImage();
         bool HasFmtImage() const;
-        void ClearFmtData();
+        void ClearFmtData() { Flags &= ~0x7800; }
         unsigned int GetFormatDataElementsCount() const;
-        void SetUnderline();
-        void ClearUnderline();
+        void SetUnderline() { Flags |= 0x400; }
+        void ClearUnderline() { Flags &= ~0x400; }
         bool IsUnderline() const;
-        void SetInvisibleChar();
+        void SetInvisibleChar() { Flags |= 0x200; }
         void ClearInvisibleChar();
         bool IsCharInvisible() const;
         void SetNewLineChar();
         void ClearNewLineChar();
         bool IsNewLineChar() const;
         bool IsEOFChar() const;
-        void SetUrl();
-        void ClearUrl();
+        void SetUrl() { Flags |= 0x80; }
+        void ClearUrl() { Flags &= ~0x80; }
         bool IsUrl() const;
         void SetWordWrapSeparator();
         void ClearWordWrapSeparator();
         bool IsWordWrapSeparator() const;
-        void SetSpaceChar();
+        void SetSpaceChar() { Flags |= 2; }
         void ClearSpaceChar();
         bool IsSpaceChar() const;
         void SetAdvance(int);
@@ -123,15 +156,15 @@ public:
         bool IsFinished() const;
         void operator++();
         Scaleform::Render::Font * GetFont() const;
-        Scaleform::Render::Text::FontHandle * GetFontHandle() const;
+        Scaleform::Render::Text::FontHandle * GetFontHandle() const { return pFontHandle; }
         bool IsFauxBold() const;
         bool IsFauxItalic() const;
         bool IsFauxBoldItalic() const;
         unsigned int GetFauxFontStyle();
         bool IsAutoFitDisabled() const;
-        Scaleform::Render::Color GetColor() const;
-        Scaleform::Render::Text::LineBuffer::GlyphEntry & GetGlyph() const;
-        Scaleform::Render::Text::ImageDesc * GetImage() const;
+        Scaleform::Render::Color GetColor() const { return Scaleform::Render::Color(ColorV); }
+        Scaleform::Render::Text::LineBuffer::GlyphEntry & GetGlyph() const { return *pGlyphs; }
+        Scaleform::Render::Text::ImageDesc * GetImage() const { return pImage; }
         bool HasImage() const;
         bool IsUnderline() const;
         bool IsSingleUnderline() const;
@@ -162,19 +195,35 @@ public:
         GlyphInserter(const Scaleform::Render::Text::LineBuffer::GlyphInserter &);
         GlyphInserter(Scaleform::Render::Text::LineBuffer::GlyphEntry *, unsigned int, Scaleform::Render::Text::LineBuffer::FormatDataEntry *);
         GlyphInserter();
-        Scaleform::Render::Text::LineBuffer::GlyphInserter & operator=(const Scaleform::Render::Text::LineBuffer::GlyphInserter &);
-        void Reset();
+        Scaleform::Render::Text::LineBuffer::GlyphInserter &operator=(const Scaleform::Render::Text::LineBuffer::GlyphInserter &arGlyphInserter) {
+            pGlyphs = arGlyphInserter.pGlyphs;
+            pNextFormatData = arGlyphInserter.pNextFormatData;
+            GlyphIndex = arGlyphInserter.GlyphIndex;
+            GlyphsCount = arGlyphInserter.GlyphsCount;
+            FormatDataIndex = arGlyphInserter.FormatDataIndex;
+            return *this;
+        }
+        void Reset() {
+            FormatDataIndex = 0;
+            GlyphIndex = 0;
+        }
         bool IsFinished() const;
         void operator++(int);
-        void operator++();
+        void operator++() {
+            if (pGlyphs && GlyphIndex < GlyphsCount)
+                ++GlyphIndex;
+        }
         Scaleform::Render::Text::LineBuffer::GlyphEntry & GetGlyph();
         void AddFont(Scaleform::Render::Text::FontHandle *);
         void AddColor(Scaleform::Render::Color);
         void AddImage(Scaleform::Render::Text::ImageDesc *);
-        unsigned int GetFormatDataElementsCount() const;
-        unsigned int GetGlyphIndex() const;
+        unsigned int GetFormatDataElementsCount() const { return FormatDataIndex; }
+        unsigned int GetGlyphIndex() const { return GlyphIndex; }
         void ResetTo(const Scaleform::Render::Text::LineBuffer::GlyphInserter &);
-        Scaleform::Render::Text::LineBuffer::GlyphEntry * GetReadyGlyphs(unsigned int *);
+        Scaleform::Render::Text::LineBuffer::GlyphEntry *GetReadyGlyphs(unsigned int *apValue) {
+            *apValue = GlyphIndex;
+            return pGlyphs;
+        }
     private:
         Scaleform::Render::Text::LineBuffer::GlyphEntry * pGlyphs;  // 0x0
         Scaleform::Render::Text::LineBuffer::FormatDataEntry * pNextFormatData;  // 0x8
@@ -183,33 +232,49 @@ public:
         unsigned int FormatDataIndex;  // 0x18
     };
     struct LineData32 {
-        void Init();
-        static unsigned int GetLineStructSize();
-        unsigned int GetTextPos() const;
-        void SetTextPos(unsigned int);
+        void Init() {
+            GlyphsCount = 0;
+            TextPos = 0;
+            BaseLineOffset = 0;
+            Leading = 0;
+            OffsetX = 0;
+            OffsetY = 0;
+            Width = 0;
+            Height = 0;
+            TextLength = 0;
+        }
+        static unsigned int GetLineStructSize() { return 38; }
+        unsigned int GetTextPos() const { return TextPos; }
+        void SetTextPos(unsigned int auiValue) { TextPos = auiValue; }
         unsigned int GetNumGlyphs() const;
-        void SetNumGlyphs(unsigned int);
+        void SetNumGlyphs(unsigned int auiValue) { GlyphsCount = auiValue; }
         Scaleform::Render::Text::LineBuffer::GlyphEntry * GetGlyphs() const;
-        void SetTextLength(unsigned int);
-        unsigned int GetTextLength() const;
+        void SetTextLength(unsigned int auiValue) { TextLength = auiValue; }
+        unsigned int GetTextLength() const { return TextLength; }
         void SetBaseLineOffset(float);
         float GetBaseLineOffset() const;
         void SetLeading(int);
-        int GetLeading() const;
+        int GetLeading() const { return Leading; }
         int GetNonNegLeading() const;
-        void SetDimensions(int, int);
-        int GetWidth() const;
+        void SetDimensions(int aiValue, int aiValue2) {
+            Width = aiValue;
+            Height = aiValue2;
+        }
+        int GetWidth() const { return Width; }
         int GetHeight() const;
-        void SetOffset(int, int);
+        void SetOffset(int aiValue, int aiValue2) {
+            OffsetX = aiValue;
+            OffsetY = aiValue2;
+        }
         Scaleform::Render::Point<int> GetOffset() const;
         int GetOffsetX() const;
         int GetOffsetY() const;
-        void SetOffsetX(int);
-        void SetOffsetY(int);
+        void SetOffsetX(int aiValue) { OffsetX = aiValue; }
+        void SetOffsetY(int aiValue) { OffsetY = aiValue; }
         unsigned int GetParagraphId() const;
-        void SetParagraphId(unsigned int);
-        unsigned short GetParagraphModId() const;
-        void SetParagraphModId(unsigned short);
+        void SetParagraphId(unsigned int auiValue) { ParagraphId = auiValue; }
+        unsigned short GetParagraphModId() const { return ParagraphModId; }
+        void SetParagraphModId(unsigned short ausValue) { ParagraphModId = ausValue; }
         unsigned long GlyphsCount;  // 0x0
         unsigned long TextPos;  // 0x4
         long OffsetX;  // 0x8
@@ -225,31 +290,40 @@ public:
     struct LineData8 {
         void Init();
         static unsigned int GetLineStructSize();
-        unsigned int GetTextPos() const;
-        void SetTextPos(unsigned int);
+        unsigned int GetTextPos() const { return (TextPosAndLength & 0xFFFFFF) == 0xFFFFFF ? -1 : TextPosAndLength & 0xFFFFFF; }
+        void SetTextPos(unsigned int auiValue) {
+            TextPosAndLength &= ~0xFFFFFF;
+            TextPosAndLength |= auiValue & 0xFFFFFF;
+        }
         unsigned int GetNumGlyphs() const;
-        void SetNumGlyphs(unsigned int);
+        void SetNumGlyphs(unsigned int auiValue) { GlyphsCount = static_cast<unsigned char>(auiValue); }
         Scaleform::Render::Text::LineBuffer::GlyphEntry * GetGlyphs() const;
         void SetTextLength(unsigned int);
         unsigned int GetTextLength() const;
         void SetBaseLineOffset(float);
         float GetBaseLineOffset() const;
-        void SetLeading(int);
-        int GetLeading() const;
+        void SetLeading(int aiValue) { Leading = aiValue; }
+        int GetLeading() const { return Leading; }
         int GetNonNegLeading() const;
-        void SetDimensions(int, int);
-        int GetWidth() const;
+        void SetDimensions(int aiValue, int aiValue2) {
+            Width = static_cast<unsigned short>(aiValue);
+            Height = static_cast<unsigned short>(aiValue2);
+        }
+        int GetWidth() const { return Width; }
         int GetHeight() const;
-        void SetOffset(int, int);
+        void SetOffset(int aiValue, int aiValue2) {
+            OffsetX = aiValue;
+            OffsetY = aiValue2;
+        }
         Scaleform::Render::Point<int> GetOffset() const;
         int GetOffsetX() const;
         int GetOffsetY() const;
-        void SetOffsetX(int);
-        void SetOffsetY(int);
+        void SetOffsetX(int aiValue) { OffsetX = aiValue; }
+        void SetOffsetY(int aiValue) { OffsetY = aiValue; }
         unsigned int GetParagraphId() const;
-        void SetParagraphId(unsigned int);
-        unsigned short GetParagraphModId() const;
-        void SetParagraphModId(unsigned short);
+        void SetParagraphId(unsigned int auiValue) { ParagraphId = auiValue; }
+        unsigned short GetParagraphModId() const { return ParagraphModId; }
+        void SetParagraphModId(unsigned short ausValue) { ParagraphModId = ausValue; }
         unsigned long ParagraphId;  // 0x0
         unsigned long TextPosAndLength;  // 0x4
         long OffsetX;  // 0x8
@@ -279,18 +353,33 @@ public:
         };
         Line();
         void InitLine8();
-        void InitLine32();
-        void ClearInitialized();
+        void InitLine32() {
+            MemSize &= ~0xF8000000;
+            MemSize |= 0x40000000;
+            Data8.ParagraphId = 0;
+            Data8.TextPosAndLength = 0;
+            Data32.BaseLineOffset = 0;
+            Data32.Leading = 0;
+            Data8.OffsetX = 0;
+            Data8.OffsetY = 0;
+            Data32.Width = 0;
+            Data32.Height = 0;
+            Data32.TextLength = 0;
+        }
+        void ClearInitialized() { MemSize &= ~0x40000000; }
         bool IsInitialized() const;
         static unsigned int GetLineStructSize(Scaleform::Render::Text::LineBuffer::LineType);
         void Release();
         bool IsData8() const;
         bool IsData32() const;
         void SetMemSize(unsigned int);
-        unsigned int GetMemSize() const;
-        void SetRightToLeft();
+        unsigned int GetMemSize() const { return MemSize & 0x7FFFFFF; }
+        void SetRightToLeft() { MemSize |= 0x20000000; }
         bool IsRightToLeft() const;
-        void SetAlignment(Scaleform::Render::Text::LineBuffer::Line::Alignment);
+        void SetAlignment(Scaleform::Render::Text::LineBuffer::Line::Alignment aeAlignment) {
+            MemSize &= ~0x18000000;
+            MemSize |= (aeAlignment & 3) << 27;
+        }
         Scaleform::Render::Text::LineBuffer::Line::Alignment GetAlignment() const;
         bool IsLeftAlignment() const;
         bool IsRightAlignment() const;
@@ -317,8 +406,8 @@ public:
         Scaleform::Render::Point<int> GetOffset() const;
         int GetOffsetX() const;
         int GetOffsetY() const;
-        void SetOffsetX(int);
-        void SetOffsetY(int);
+        void SetOffsetX(int aiValue) { Data8.OffsetX = aiValue; }
+        void SetOffsetY(int aiValue) { Data8.OffsetY = aiValue; }
         unsigned int GetParagraphId() const;
         unsigned short GetParagraphModId() const;
         void SetParagraphId(unsigned int);
@@ -349,16 +438,20 @@ public:
     private:
         ConstIterator(const Scaleform::Render::Text::LineBuffer &);
     public:
-        bool IsFinished() const;
+        bool IsFinished() const { return !pLineBuffer || CurrentPos >= pLineBuffer->Lines.GetSize() || static_cast<int>(CurrentPos) < 0; }
         bool IsVisible() const;
         Scaleform::Render::Text::LineBuffer::ConstIterator operator++(int);
-        Scaleform::Render::Text::LineBuffer::ConstIterator & operator++();
+        Scaleform::Render::Text::LineBuffer::ConstIterator & operator++() {
+            if (CurrentPos < pLineBuffer->Lines.GetSize())
+                ++CurrentPos;
+            return *this;
+        }
         Scaleform::Render::Text::LineBuffer::ConstIterator operator--(int);
         Scaleform::Render::Text::LineBuffer::ConstIterator & operator--();
         Scaleform::Render::Text::LineBuffer::ConstIterator operator+(unsigned int) const;
         Scaleform::Render::Text::LineBuffer::ConstIterator operator-(unsigned int) const;
-        const Scaleform::Render::Text::LineBuffer::Line & operator*() const;
-        const Scaleform::Render::Text::LineBuffer::Line * operator->() const;
+        const Scaleform::Render::Text::LineBuffer::Line & operator*() const { return *pLineBuffer->Lines[CurrentPos]; }
+        const Scaleform::Render::Text::LineBuffer::Line * operator->() const { return pLineBuffer->Lines[CurrentPos]; }
         const Scaleform::Render::Text::LineBuffer::Line * GetPtr() const;
         unsigned int GetIndex() const;
         void SetHighlighter(const Scaleform::Render::Text::Highlighter *);
@@ -372,26 +465,50 @@ public:
     };
     class Iterator {
     public:
-        Iterator(const Scaleform::Render::Text::LineBuffer::Iterator &);
-        Iterator();
+        Iterator(const Scaleform::Render::Text::LineBuffer::Iterator &arIterator) :
+            pLineBuffer(arIterator.pLineBuffer),
+            pHighlight(arIterator.pHighlight),
+            CurrentPos(arIterator.CurrentPos),
+            YOffset(arIterator.YOffset),
+            StaticText(arIterator.StaticText) {
+        }
+        Iterator() : pLineBuffer(0), pHighlight(0), CurrentPos(0), YOffset(0.0f), StaticText(false) {}
     private:
         Iterator(Scaleform::Render::Text::LineBuffer &, unsigned int, float);
         Iterator(Scaleform::Render::Text::LineBuffer &);
     public:
         bool IsFinished() const;
-        bool IsVisible() const;
+        bool IsVisible() const {
+            if (pLineBuffer && CurrentPos < pLineBuffer->Lines.GetSize() && static_cast<int>(CurrentPos) >= 0) {
+                if (StaticText)
+                    return true;
+                return pLineBuffer->IsLineVisible(CurrentPos, YOffset);
+            }
+            return false;
+        }
         Scaleform::Render::Text::LineBuffer::Iterator operator++(int);
-        Scaleform::Render::Text::LineBuffer::Iterator & operator++();
+        Scaleform::Render::Text::LineBuffer::Iterator & operator++() {
+            if (CurrentPos < pLineBuffer->Lines.GetSize())
+                ++CurrentPos;
+            return *this;
+        }
         Scaleform::Render::Text::LineBuffer::Iterator operator--(int);
-        Scaleform::Render::Text::LineBuffer::Iterator & operator--();
+        Scaleform::Render::Text::LineBuffer::Iterator & operator--() {
+            if (static_cast<int>(CurrentPos) >= 0)
+                --CurrentPos;
+            return *this;
+        }
         Scaleform::Render::Text::LineBuffer::Line & operator*() const;
-        Scaleform::Render::Text::LineBuffer::Line * operator->() const;
-        Scaleform::Render::Text::LineBuffer::Line * GetPtr() const;
-        void Remove(unsigned int);
+        Scaleform::Render::Text::LineBuffer::Line * operator->() const { return pLineBuffer->Lines[CurrentPos]; }
+        Scaleform::Render::Text::LineBuffer::Line * GetPtr() const { return pLineBuffer->Lines[CurrentPos]; }
+        void Remove(unsigned int auiValue) {
+            if (pLineBuffer && CurrentPos < pLineBuffer->Lines.GetSize() && static_cast<int>(CurrentPos) >= 0)
+                pLineBuffer->RemoveLines(CurrentPos, auiValue);
+        }
         Scaleform::Render::Text::LineBuffer::Iterator operator+(unsigned int) const;
         Scaleform::Render::Text::LineBuffer::Iterator operator-(unsigned int) const;
         Scaleform::Render::Text::LineBuffer::Line * InsertNewLine(unsigned int, unsigned int, Scaleform::Render::Text::LineBuffer::LineType);
-        unsigned int GetIndex() const;
+        unsigned int GetIndex() const { return static_cast<int>(CurrentPos) >= 0 ? CurrentPos : -1; }
         void SetHighlighter(const Scaleform::Render::Text::Highlighter *);
         const Scaleform::Render::Text::Highlighter * GetHighlighter() const;
         Scaleform::Render::Text::LineBuffer::ConstIterator GetConstIterator() const;
@@ -412,8 +529,8 @@ public:
     LineBuffer();
     ~LineBuffer();
     void CreateVisibleTextLayout(Scaleform::Render::TextLayout::Builder &, const Scaleform::Render::Text::Highlighter *, const Scaleform::Render::TextFieldParam &);
-    const Scaleform::Render::Text::LineBuffer::Line & operator[](unsigned int) const;
-    Scaleform::Render::Text::LineBuffer::Line & operator[](unsigned int);
+    const Scaleform::Render::Text::LineBuffer::Line &operator[](unsigned int auiValue) const { return *Lines[auiValue]; }
+    Scaleform::Render::Text::LineBuffer::Line &operator[](unsigned int auiValue) { return *Lines[auiValue]; }
     unsigned int GetSize() const;
     void ResetCache();
     void ClearLines();

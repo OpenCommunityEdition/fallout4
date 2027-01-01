@@ -1,4 +1,5 @@
 #pragma once
+#include "scaleform/kernel/sf_memory.h"
 #include "scaleform/gfx/as3/as3_avmdisplayobj.h"
 #include "scaleform/gfx/gfx_displayobject.h"
 #include "scaleform/kernel/sf_refcount.h"
@@ -36,27 +37,7 @@ public:
     Scaleform::GFx::AS3::Instances::fl_display::BitmapData * GetBitmapData() const;
     void SetImage(Scaleform::GFx::ImageResource *);
     Scaleform::Render::TreeNode * RecreateRenderNode() const;
-    static void * operator new(unsigned __int64, Scaleform::MemAddressStub *, int, const char *, int);
-    static void * operator new(unsigned __int64, Scaleform::MemoryHeap *, int, const char *, int);
-    static void * operator new(unsigned __int64, int, const char *, int);
-    static void * operator new(unsigned __int64, Scaleform::MemAddressStub *, const char *, int);
-    static void * operator new(unsigned __int64, Scaleform::MemoryHeap *, const char *, int);
-    static void * operator new(unsigned __int64, const char *, int);
-    static void * operator new(unsigned __int64, Scaleform::MemAddressStub *);
-    static void * operator new(unsigned __int64, Scaleform::MemoryHeap *, int);
-    static void * operator new(unsigned __int64, Scaleform::MemoryHeap *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, Scaleform::MemAddressStub *, int, const char *, int);
-    static void operator delete(void *, Scaleform::MemAddressStub *, const char *, int);
-    static void operator delete(void *, Scaleform::MemAddressStub *, int);
-    static void operator delete(void *, Scaleform::MemAddressStub *);
-    static void operator delete(void *, Scaleform::MemoryHeap *, int, const char *, int);
-    static void operator delete(void *, Scaleform::MemoryHeap *, const char *, int);
-    static void operator delete(void *, Scaleform::MemoryHeap *, int);
-    static void operator delete(void *, Scaleform::MemoryHeap *);
-    static void operator delete(void *, int, const char *, int);
-    static void operator delete(void *, const char *, int);
-    static void operator delete(void *);
+    SF_MEMORY_REDEFINE_NEW(AvmBitmap, 2)
 protected:
     virtual Scaleform::Ptr<Scaleform::Render::TreeNode> CreateRenderNode(Scaleform::Render::ContextImpl::Context &) const;
     bool CreateBitmapShape() const;

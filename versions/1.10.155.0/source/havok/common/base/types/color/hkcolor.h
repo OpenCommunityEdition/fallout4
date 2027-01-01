@@ -18,7 +18,7 @@ public:
     static unsigned int getSpectrumColor(float);
     static unsigned int getPaletteColor(int, unsigned char);
     static char getAlphaAsChar(unsigned int);
-    static float getAlphaAsFloat(unsigned int);
+    static float getAlphaAsFloat(unsigned int auiValue) { return static_cast<float>(auiValue >> 24) * 0.003921569f; }
     static char getRedAsChar(unsigned int);
     static float getRedAsFloat(unsigned int);
     static char getGreenAsChar(unsigned int);
@@ -30,7 +30,7 @@ public:
     static unsigned int darken(unsigned int, int);
     static int lighten(unsigned int, int);
     static unsigned int fromArgb(unsigned char, unsigned char, unsigned char, unsigned char);
-    static unsigned int replaceAlpha(unsigned char, unsigned int);
+    static unsigned int replaceAlpha(unsigned char aucValue, unsigned int auiValue) { return aucValue << 24 | (auiValue & 0xFFFFFF); }
 private:
     static const hkInternalClassMember Members[];
 public:

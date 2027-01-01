@@ -414,10 +414,16 @@ public:
     bool IsThrownWeapon() const { return WeaponData.eType == WEAPON_GRENADE || WeaponData.eType == WEAPON_MINE; }
     bool GetIgnoreResist(const TESObjectWEAP::InstanceData *apData) const;
     void SetIgnoreResist(bool abVal);
-    virtual bool GetPlayable(const TBO_InstanceData *apData) const;
-    bool GetIsPlayable(const TESObjectWEAP::InstanceData *apData) const;
+    virtual bool GetPlayable(const TBO_InstanceData *apData) const {
+        return GetIsPlayable(static_cast<const TESObjectWEAP::InstanceData *>(apData));
+    }
+    bool GetIsPlayable(const TESObjectWEAP::InstanceData *apData) const {
+        return !(apData ? ((apData->uiFlags & 0x100000) ? true : false) : ((WeaponData.uiFlags & 0x100000) ? true : false));
+    }
     void SetIsPlayable(bool abVal);
-    bool GetIsPlayerOnly(const TESObjectWEAP::InstanceData *apData) const;
+    bool GetIsPlayerOnly(const TESObjectWEAP::InstanceData *apData) const {
+        return apData ? ((apData->uiFlags & 0x1) ? true : false) : ((WeaponData.uiFlags & 0x1) ? true : false);
+    }
     void SetIsPlayerOnly(bool abVal);
     bool GetIsMinorCrime(const TESObjectWEAP::InstanceData *apData) const {
         return apData ? ((apData->uiFlags & 0x10) ? true : false) : ((WeaponData.uiFlags & 0x10) ? true : false);
@@ -499,13 +505,17 @@ public:
         return apData ? ((apData->uiFlags & 0x400000) ? true : false) : ((WeaponData.uiFlags & 0x400000) ? true : false);
     }
     void SetBoltAction(bool abVal);
-    bool QDisableShells(const TESObjectWEAP::InstanceData *apData) const;
+    bool QDisableShells(const TESObjectWEAP::InstanceData *apData) const {
+        return apData ? ((apData->uiFlags & 0x1000000) ? true : false) : ((WeaponData.uiFlags & 0x1000000) ? true : false);
+    }
     void SetDisableShells(bool);
     bool QHoldInputToPower(const TESObjectWEAP::InstanceData *apData) const {
         return apData ? ((apData->uiFlags & 0x800) ? true : false) : ((WeaponData.uiFlags & 0x800) ? true : false);
     }
     void SetHoldInputToPower(bool);
-    bool QRepeatableSingleFire(const TESObjectWEAP::InstanceData *apData) const;
+    bool QRepeatableSingleFire(const TESObjectWEAP::InstanceData *apData) const {
+        return apData ? ((apData->uiFlags & 0x10000) ? true : false) : ((WeaponData.uiFlags & 0x10000) ? true : false);
+    }
     void SetRepeatableSingleFire(bool);
     bool QSecondaryWeapon(const TESObjectWEAP::InstanceData *apData) const {
         return apData ? ((apData->uiFlags & 0x800000) ? true : false) : ((WeaponData.uiFlags & 0x800000) ? true : false);

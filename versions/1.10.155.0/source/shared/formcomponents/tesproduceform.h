@@ -33,7 +33,10 @@ public:
     void SetProduceItem(TESBoundObject *apObj) { pProduceItem = apObj; }
     unsigned char GetProductionChance(SEASON) const;
     void SetProductionChance(SEASON, unsigned char);
-    void SetAllProductionChances(unsigned char *apiChances);
+    void SetAllProductionChances(unsigned char *apiChances) {
+        if (apiChances)
+            *reinterpret_cast<unsigned int *>(iProduceChance) = *reinterpret_cast<unsigned int *>(apiChances);
+    }
     BGSSoundDescriptorForm *QHarvestSound() const;
     void SetHarvestSound(BGSSoundDescriptorForm *apSound) { pHarvestSound = apSound; }
     bool HandleActivate(TESObjectREFR *apItemActivated, TESObjectREFR *apActionRef) const;

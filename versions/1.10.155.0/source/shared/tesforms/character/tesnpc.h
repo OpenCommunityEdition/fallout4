@@ -113,8 +113,21 @@ public:
     class InstanceData : public TBO_InstanceData {
         InstanceData();
     public:
-        InstanceData(const TESNPC &arNPC);
-        virtual ~InstanceData();
+        InstanceData(const TESNPC &arNPC) :
+            pForcedInventory(0),
+            pEnchantments(0),
+            pMaterialSwapA(0),
+            pKeywords(0),
+            fColorRemappingIndex(FLT_MAX),
+            sXPOffset(arNPC.actorData.sXPValueOffset) {
+        }
+        virtual ~InstanceData() {
+            delete pForcedInventory;
+            delete pEnchantments;
+            delete pMaterialSwapA;
+            delete pKeywords;
+            pKeywords = 0;
+        }
         const TESNPC::InstanceData &operator=(const TESNPC::InstanceData &arData);
         virtual void PostAttach3D(NiAVObject *ap3D, TESObjectREFR *apRef) const;
         virtual BGSKeywordForm *GetKeywordData() const;

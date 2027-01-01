@@ -38,7 +38,7 @@ public:
     virtual unsigned __int64 TextPos2GlyphPos(unsigned __int64) = 0;
     virtual unsigned __int64 GlyphPos2TextPos(unsigned __int64) = 0;
     virtual Scaleform::Render::Text::CompositionStringBase * GetCompositionString() = 0;
-    virtual ~EditorKitBase();
+    virtual ~EditorKitBase() {}
 };
 
 class DocView : public Scaleform::RefCountBase<Scaleform::Render::Text::DocView, 74> {

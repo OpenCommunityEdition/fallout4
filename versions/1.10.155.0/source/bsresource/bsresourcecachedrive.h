@@ -233,6 +233,9 @@ private:
     void PostValidate(unsigned __int64);
 public:
     static const unsigned int PRIORITY_LOWEST;
+#ifdef BETAVERSION
+    static bool bShowFileCachingOutput;
+#endif
 private:
     BSTSmartPointer<BSResource::CacheDrive::Impl, BSTSmartPointerIntrusiveRefCount> spImpl;
     unsigned int uiMinimumAsyncPacketSize;

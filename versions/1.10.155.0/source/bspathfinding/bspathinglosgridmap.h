@@ -37,7 +37,7 @@ public:
     void SetSightRadius(float afSightRadius) { fSightRadius = afSightRadius; }
     bool IsValid() { return 0.0f < fRadius; }
     const BSPathingLocation & GetCenter() const;
-    NiPoint3 GetCenterPoint() const;
+    NiPoint3 GetCenterPoint() const { return Center.GetLocation(); }
     float GetRadius() const { return fRadius; }
     float GetSightRadius() const { return fSightRadius; }
     bool IsLocationSeen(const BSPathingLocation & arLocation) const;

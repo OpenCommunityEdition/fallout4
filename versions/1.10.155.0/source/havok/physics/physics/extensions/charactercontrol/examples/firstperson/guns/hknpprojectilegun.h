@@ -36,7 +36,7 @@ public:
     void destroy(hknpWorld *);
     bool wasHit() const;
     void clearHit();
-    hknpBodyId getRigidBodyId() const;
+    hknpBodyId getRigidBodyId() const { return m_bodyId; }
     float getExistenceTime() const { return m_existenceTime; }
     bool isHitListening();
     void setHitListening(hknpWorld *, bool);

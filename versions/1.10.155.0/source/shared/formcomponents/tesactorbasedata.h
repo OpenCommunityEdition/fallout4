@@ -87,7 +87,7 @@ public:
     static bool HasCircularTemplateHierarchy(TESActorBase *apBase);
     static bool IsActorBaseInTemplateHierarchy(TESActorBase *apCheckBase, TESActorBase *apBase);
     static TESForm *GetLeveledTemplateForFlagInHierarchy(TESActorBase *apBase, TESActorBaseData::TEMPLATE_USE_FLAG aeFlag);
-    int *GetFlags();
+    int *GetFlags() { return &actorData.iActorBaseFlags; }
     void SetFlags(int aiNewFlags);
     bool GetFlagBit(int aiFlag) const { return (actorData.iActorBaseFlags & aiFlag) != 0; }
     void SetFlagBit(int aiFlag, bool abVal, bool abAddChange);
@@ -102,10 +102,14 @@ public:
     }
     bool GetNotEffectStealthMeter() { return (actorData.iActorBaseFlags >> 6) & 1; }
     void SetNotEffectStealthMeter(bool);
-    bool GetNoActivation() const { return (actorData.iActorBaseFlags >> 23) & 1; }
+    bool GetNoActivation() const { return (actorData.iActorBaseFlags & 0x800000) ? true : false; }
     void SetNoActivation(bool);
     bool GetProtected() { return (actorData.iActorBaseFlags >> 11) & 1; }
-    void SetProtected(bool abVal);
+    void SetProtected(bool abVal) {
+        if (abVal)
+            SetFlagBit(0x2, false, true);
+        SetFlagBit(0x800, abVal, true);
+    }
     bool GetSimple() const { return (actorData.iActorBaseFlags >> 20) & 1; }
     void SetSimple(bool);
     bool QUnique() const { return (actorData.iActorBaseFlags >> 5) & 1; }

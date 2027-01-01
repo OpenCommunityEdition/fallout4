@@ -98,7 +98,7 @@ public:
     unsigned __int64 GetSize() const { return List.GetSize(); }
     unsigned long ForEachChild(const Scaleform::GFx::AS3::Multiname &, Scaleform::GFx::AS3::Instances::fl::XMLList::CallBack &);
     Scaleform::GFx::AS3::Instances::fl::Object * GetTargetObject() const;
-    void SetTargetObject(Scaleform::GFx::AS3::Instances::fl::Object *);
+    void SetTargetObject(Scaleform::GFx::AS3::Instances::fl::Object *apObject) { TargetObject.SetPtr(apObject); }
     Scaleform::GFx::ASStringNode * GetTargetProperty() const { return TargetProperty; }
     void SetTargetProperty(Scaleform::GFx::ASStringNode *);
     Scaleform::GFx::AS3::Instances::fl::Namespace & GetTargetNamespace() const;

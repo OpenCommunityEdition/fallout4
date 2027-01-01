@@ -83,6 +83,7 @@ public:
     virtual unsigned int GetBlockAllocCheckPoint(const void *apBlock) const;
     virtual void SetBlockAllocStackTrace(const void *apBlock, unsigned int auiCallStackRecord);
     virtual unsigned int GetBlockAllocStackTrace(const void *apBlock) const;
+    static bhkThreadMemorySource *spDebuggingInstance;
 #endif
 private:
     bool QPtrInSource(const void *apPtr) const;

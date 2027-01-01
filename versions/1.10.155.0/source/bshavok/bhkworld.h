@@ -332,6 +332,9 @@ protected:
     static BSTArray<hkRefPtr<hclBSClothParameterizedWindAction>, BSTArrayHeapAllocator> WindActionPoolA;
     static unsigned int uiactionPoolSize;
     static WindUpdateData CachedWindValues;
+#ifdef BETAVERSION
+    static float fCurrentHavokWindMultiplier;
+#endif
     static bool bWorldUpdatedLastFrame;
     static float fDeltaTimeS;
     static float fStepTimeS;

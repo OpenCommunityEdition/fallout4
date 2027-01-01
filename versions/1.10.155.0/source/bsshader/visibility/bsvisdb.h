@@ -29,7 +29,7 @@ private:
 
 struct DBTraits {
     struct ArgsType {
-        ArgsType();
+        ArgsType() {}
     };
     typedef BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData, BSTSmartPointerIntrusiveRefCount> StorageType;
     static void Create(BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount> &, const char *, const BSPrecomputedVisibility::BSVisDB::DBTraits::ArgsType &, BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData, BSTSmartPointerIntrusiveRefCount> &);

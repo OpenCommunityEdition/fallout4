@@ -58,7 +58,7 @@ protected:
     bool HasParent() const { return pParentFmt != 0; }
     const Scaleform::MsgFormat & GetParent() const;
     Scaleform::MsgFormat & GetParent() { return *pParentFmt; }
-    void SetConverted(bool);
+    void SetConverted(bool abValue) { IsConverted = abValue; }
 private:
     Scaleform::Formatter & operator=(const Scaleform::Formatter &);
     Scaleform::MsgFormat * pParentFmt;  // 0x8
@@ -100,14 +100,14 @@ class NumericBase {
 public:
     NumericBase();
     char * ToCStr() const { return ValueStr; }
-    void SetPrecision(unsigned int);
+    void SetPrecision(unsigned int auiValue) { Precision = auiValue; }
     void SetWidth(unsigned int);
     void SetShowSign(bool);
     void SetPrefixChar(char);
     void SetSeparatorChar(char);
-    void SetBigLetters(bool);
+    void SetBigLetters(bool abValue) { BigLetters = abValue; }
     void SetBlankPrefix(bool);
-    void SetAlignLeft(bool);
+    void SetAlignLeft(bool abValue) { AlignLeft = abValue; }
     void SetSharpSign(bool);
 protected:
     void ReadPrintFormat(Scaleform::StringDataPtr);
@@ -148,10 +148,16 @@ public:
     Scaleform::LongFormatter & SetPrecision(unsigned int);
     Scaleform::LongFormatter & SetWidth(unsigned int);
     Scaleform::LongFormatter & SetShowSign(bool);
-    Scaleform::LongFormatter & SetBase(unsigned int);
+    Scaleform::LongFormatter &SetBase(unsigned int auiValue) {
+        Base = auiValue;
+        return *this;
+    }
     Scaleform::LongFormatter & SetPrefixChar(char);
     Scaleform::LongFormatter & SetSeparatorChar(char);
-    Scaleform::LongFormatter & SetBigLetters(bool);
+    Scaleform::LongFormatter &SetBigLetters(bool abValue) {
+        BigLetters = abValue;
+        return *this;
+    }
 private:
     void AppendSignCharLeft(bool);
     Scaleform::LongFormatter & operator=(const Scaleform::LongFormatter &);
@@ -177,8 +183,14 @@ public:
     virtual Scaleform::StringDataPtr GetResult() const;
     virtual unsigned __int64 GetSize() const;
     virtual void InitString(char *, unsigned __int64) const;
-    Scaleform::DoubleFormatter & SetType(Scaleform::DoubleFormatter::PresentationType);
-    Scaleform::DoubleFormatter & SetPrecision(unsigned int);
+    Scaleform::DoubleFormatter &SetType(Scaleform::DoubleFormatter::PresentationType aePresentationType) {
+        Type = aePresentationType;
+        return *this;
+    }
+    Scaleform::DoubleFormatter &SetPrecision(unsigned int auiValue) {
+        Precision = auiValue;
+        return *this;
+    }
     Scaleform::DoubleFormatter & SetWidth(unsigned int);
     Scaleform::DoubleFormatter & SetShowSign(bool);
     Scaleform::DoubleFormatter & SetPrefixChar(char);
@@ -333,7 +345,7 @@ public:
         union SinkDataType {
             SinkDataType(const Scaleform::StringDataPtr &);
             SinkDataType(Scaleform::StringBuffer &);
-            SinkDataType(Scaleform::String &);
+            SinkDataType(Scaleform::String &arString) : pStr(&arString) {}
             union {
                 Scaleform::String * pStr;  // 0x0
                 Scaleform::StringBuffer * pStrBuffer;  // 0x0
@@ -416,7 +428,7 @@ public:
     void FormatF(const Scaleform::StringDataPtr &, char *);
     bool ReplaceFormatter(Scaleform::Formatter *, Scaleform::Formatter *, bool);
     unsigned char GetFirstArgNum() const { return FirstArgNum; }
-    void SetFirstArgNum(unsigned char);
+    void SetFirstArgNum(unsigned char aucValue) { FirstArgNum = aucValue; }
     const Scaleform::LocaleProvider * GetLocaleProvider() const { return pLocaleProvider; }
     Scaleform::StackMemPool<512, 8, Scaleform::MemPoolImmediateFree> & GetMemoryPool() { return MemPool; }
     unsigned __int64 GetStrSize() const { return StrSize; }

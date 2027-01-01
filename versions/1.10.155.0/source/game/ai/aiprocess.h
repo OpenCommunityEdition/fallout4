@@ -571,7 +571,7 @@ public:
     bool IsPackageDone(Actor *) const;
     ActorPackage & GetActorPackage() { return CurrentPackage; }
     const ActorPackage & GetActorPackage() const;
-    const TESPackage * GetCurrentPackage() const;
+    const TESPackage * GetCurrentPackage() const { return CurrentPackage.GetTESPackage(); }
     TESPackage * GetCurrentPackage() { return const_cast<TESPackage *>(CurrentPackage.GetTESPackage()); }
     void SetCurrentPackage(TESPackage * apNewPackage, Actor * apMob);
     void ClearCurrentPackage(Actor & arActor);
@@ -1089,9 +1089,12 @@ public:
     // Only the items whose form is of the given type
     template <class Functor>
     BSContainer::ForEachResult ForEachEquippedItem(unsigned char aeFormType, const Functor &arFunctor) const {
-        return ForEachEquippedItem([&](const EquippedItem &arItem) -> BSContainer::ForEachResult {
+        BSAutoLock<BSSpinLock> equippedArrayLock(GetEquippedItemArrayLock());
+        const BSTArray<EquippedItem> *parray = GetEquippedItemArray();
+        return parray ? parray->ForEach([&](const EquippedItem &arItem) -> BSContainer::ForEachResult {
             return arItem.QItem()->GetFormType() == aeFormType ? arFunctor(arItem) : BSContainer::Continue;
-        });
+        })
+                      : BSContainer::Continue;
     }
 
     template <class Functor>

@@ -97,7 +97,7 @@ public:
     bool Resume();
     bool QIdle();
     void SetUpdateTime(float afTime);
-    void ClearUpdateTime();
+    void ClearUpdateTime() { UpdateTimer.Clear(); }
     bool CheckUpdateTime() const;
     float QUpdateTimeRemaining() const;
     void CancelCurrentPathsAndPause();

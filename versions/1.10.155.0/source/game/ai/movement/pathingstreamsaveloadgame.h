@@ -32,7 +32,7 @@ struct IMovementPlayIdleResultDummyFactory {
 struct PathingStreamScrapMaps {
     PathingStreamScrapMaps();
     ~PathingStreamScrapMaps();
-    static PathingStreamScrapMaps & QInstance();
+    static PathingStreamScrapMaps &QInstance() { return *pInstance; }
     static bool QInitialized();
 private:
     static PathingStreamScrapMaps * pInstance;

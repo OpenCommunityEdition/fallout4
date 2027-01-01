@@ -200,7 +200,7 @@ public:
                                  const ValidationFunctor &arValidationFunc, const SortingFunctor &arSortingFunc) {
         bool bShouldUpdateWeaponData = false;
         bool bShouldUpdateArmorData = false;
-        for (auto pObject : arUpdateItemsA) {
+        for (const auto &pObject : arUpdateItemsA) {
             if (pObject) {
                 bShouldUpdateWeaponData =
                     bShouldUpdateWeaponData || pObject->GetFormType() == WEAP_ID || pObject->GetFormType() == ARMO_ID;

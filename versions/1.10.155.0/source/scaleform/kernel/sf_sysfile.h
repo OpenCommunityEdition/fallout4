@@ -20,7 +20,7 @@ protected:
     SysFile(const Scaleform::SysFile &);
 public:
     bool Open(const Scaleform::String &, int, int);
-    bool Create(const Scaleform::String &, int);
+    bool Create(const Scaleform::String &arString, int aiValue) { return Open(arString, 11, aiValue); }
     static bool GetFileStat(Scaleform::FileStat *, const Scaleform::String &);
     virtual int GetErrorCode();
     virtual bool IsValid();

@@ -19,7 +19,7 @@ public:
     virtual bool GetNodeConnections(const AStarNode<const BSNavmeshInfo *, BSTSmartPointer<BSPathingDoor, BSTSmartPointerIntrusiveRefCount> > * apNode, BSTSmallArray<AStarNode<const BSNavmeshInfo *, BSTSmartPointer<BSPathingDoor, BSTSmartPointerIntrusiveRefCount> > *, 22> & aRetNodes);
     virtual bool IsGoalNode(const AStarNode<const BSNavmeshInfo *, BSTSmartPointer<BSPathingDoor, BSTSmartPointerIntrusiveRefCount> > * apNode);
     bool Pathfind(BSPathingLockData * apActorLockData, const NiPoint3 & aStartLocation, const BSNavmeshInfo * apStartMesh, const NiPoint3 & aGoalLocation, const BSNavmeshInfo * apGoalMesh, BSScrapNavmeshInfoPath & arReturnPath, BSPathing::DOOR_LOCK_DISPOSITION aeDoorLockDisposition, bool abReverseDoorLockCheck);
-    void SetRestrictToLoadedArea(bool abRestrict);
+    void SetRestrictToLoadedArea(bool abRestrict) { bRestrictToLoadedArea = abRestrict; }
 private:
     NiPoint3 StartLocation;  // 0x200
     const BSNavmeshInfo * pStartMesh;  // 0x210

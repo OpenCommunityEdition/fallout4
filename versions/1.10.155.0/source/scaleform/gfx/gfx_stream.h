@@ -3,6 +3,7 @@
 #include "scaleform/gfx/gfx_tags.h"
 #include "scaleform/kernel/sf_refcount.h"
 #include "scaleform/kernel/sf_string.h"
+#include "scaleform/render/render_color.h"
 
 namespace Scaleform { class File; class Log; class MemoryHeap; class String; }
 namespace Scaleform { namespace GFx { class ParseControl; class Stream; struct TagInfo; }}
@@ -30,32 +31,67 @@ public:
     unsigned int ReadUInt(unsigned int);
     int ReadSInt(unsigned int);
     unsigned int ReadUInt1();
-    unsigned char ReadU8();
-    char ReadS8();
-    unsigned short ReadU16();
-    short ReadS16();
+    unsigned char ReadU8() {
+        EnsureBufferSize1();
+        return pBuffer[Pos++];
+    }
+
+    char ReadS8() { return static_cast<char>(ReadU8()); }
+    unsigned short ReadU16() {
+        EnsureBufferSize(2);
+        const UInt16 value = UInt16(pBuffer[Pos] | (pBuffer[Pos + 1] << 8));
+        Pos += 2;
+        return value;
+    }
+
+    short ReadS16() { return static_cast<short>(ReadU16()); }
     bool ReadU32(unsigned long *);
-    unsigned long ReadU32();
-    long ReadS32();
-    float ReadFloat();
+    unsigned long ReadU32() {
+        EnsureBufferSize(4);
+        const UInt32 value = (((((UInt32(pBuffer[Pos + 3]) << 8) | pBuffer[Pos + 2]) << 8) | pBuffer[Pos + 1]) << 8) | pBuffer[Pos];
+        Pos += 4;
+        return value;
+    }
+
+    long ReadS32() { return static_cast<long>(ReadU32()); }
+    float ReadFloat() {
+        union {
+            UInt32 Bits;
+            float Value;
+        } value;
+        value.Bits = ReadU32();
+        return value.Value;
+    }
+
     unsigned long ReadVU32();
     unsigned long ReadVU30();
     long ReadVS32();
     double ReadDouble();
-    int Tell();
+    int Tell() { return FilePos - DataSize + Pos; }
     int GetTagEndPosition();
     void SetPosition(int);
     Scaleform::GFx::TagType OpenTag(Scaleform::GFx::TagInfo *);
     Scaleform::GFx::TagType OpenTag();
     void CloseTag();
-    unsigned int ReadVariableCount();
-    Scaleform::File * GetUnderlyingFile();
+    unsigned int ReadVariableCount() {
+        unsigned count = ReadU8();
+        if (count == 0xFF)
+            count = ReadU16();
+        return count;
+    }
+
+    Scaleform::File * GetUnderlyingFile() {
+        SyncFileStream();
+        ResyncFile = true;
+        return pInput;
+    }
+
     char * ReadString(Scaleform::MemoryHeap *);
     bool ReadString(Scaleform::String *);
     char * ReadStringWithLength(Scaleform::MemoryHeap *);
     bool ReadStringWithLength(Scaleform::String *);
     void SyncFileStream();
-    Scaleform::String & GetFileName();
+    Scaleform::String & GetFileName() { return FileName; }
     void ReadMatrix(Scaleform::Render::Matrix2x4<float> *);
     void ReadCxformRgb(Scaleform::Render::Cxform *);
     void ReadCxformRgba(Scaleform::Render::Cxform *);
@@ -69,16 +105,28 @@ public:
     bool IsVerboseParseShape() const;
     bool IsVerboseParseMorphShape() const;
     bool IsVerboseParseAction() const;
-    void LogTagBytes();
-    void LogParseClass(const Scaleform::Render::Matrix2x4<float> &);
-    void LogParseClass(const Scaleform::Render::Cxform &);
-    void LogParseClass(const Scaleform::Render::Rect<float> &);
-    void LogParseClass(Scaleform::Render::Color);
+    void LogTagBytes() { }
+    void LogParseClass(const Scaleform::Render::Matrix2x4<float> &) { }
+    void LogParseClass(const Scaleform::Render::Cxform &) { }
+    void LogParseClass(const Scaleform::Render::Rect<float> &) { }
+    void LogParseClass(Scaleform::Render::Color) { }
     Scaleform::GFx::ParseControl * GetParseControl() const { return pParseControl; }
-    Scaleform::MemoryHeap * GetHeap() const;
+    Scaleform::MemoryHeap * GetHeap() const { return FileName.GetHeap(); }
 private:
-    bool EnsureBufferSize1();
-    bool EnsureBufferSize(int);
+    bool EnsureBufferSize1() {
+        Align();
+        if (static_cast<int>(DataSize - Pos) < 1)
+            return PopulateBuffer1();
+        return true;
+    }
+
+    bool EnsureBufferSize(int size) {
+        Align();
+        if (static_cast<int>(DataSize - Pos) < size)
+            return PopulateBuffer(size);
+        return true;
+    }
+
     bool PopulateBuffer(int);
     bool PopulateBuffer1();
     Scaleform::Log * pLog;  // 0x8

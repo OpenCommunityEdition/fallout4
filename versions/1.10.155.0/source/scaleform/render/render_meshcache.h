@@ -96,11 +96,11 @@ public:
         unsigned __int64 Size;  // 0x10
     };
     MeshCacheListSet(Scaleform::Render::MeshCache *);
-    ~MeshCacheListSet();
+    ~MeshCacheListSet() {}
     void PushFront(Scaleform::Render::MeshCacheListType, Scaleform::Render::MeshCacheItem *);
     void RemoveNode(Scaleform::Render::MeshCacheItem *);
     void PushListToFront(Scaleform::Render::MeshCacheListType, Scaleform::Render::MeshCacheListType);
-    Scaleform::Render::MeshCache * GetCache() const;
+    Scaleform::Render::MeshCache * GetCache() const { return pCache; }
     Scaleform::Render::MeshCacheListSet::ListSlot & GetSlot(Scaleform::Render::MeshCacheListType);
     Scaleform::Render::MeshCacheListSet::ListSlot * GetSlots();
     unsigned __int64 GetSlotSize(Scaleform::Render::MeshCacheListType) const;
@@ -123,7 +123,7 @@ public:
     ~MeshStagingBuffer();
     bool Initialize(Scaleform::MemoryHeap *, unsigned __int64);
     void Reset();
-    unsigned char * GetBuffer() const;
+    unsigned char * GetBuffer() const { return pBuffer; }
     unsigned __int64 GetBufferSize() const;
     bool IsCached(Scaleform::Render::MeshBase *);
     void PinMesh(Scaleform::Render::MeshBase *);
@@ -145,9 +145,14 @@ public:
         AT_Chunk,
         AT_Direct,
     };
-    virtual ~MeshBuffer();
-    MeshBuffer(unsigned __int64, Scaleform::Render::MeshBuffer::AllocType, unsigned int);
-    Scaleform::Render::MeshBuffer::AllocType GetType() const;
+    virtual ~MeshBuffer() {}
+    MeshBuffer(unsigned __int64 aiValue, Scaleform::Render::MeshBuffer::AllocType aeAllocType, unsigned int auiValue) :
+        Arena(auiValue),
+        Type(aeAllocType),
+        Size(aiValue),
+        pData(0) {
+    }
+    Scaleform::Render::MeshBuffer::AllocType GetType() const { return Type; }
     unsigned __int64 GetSize() const;
     unsigned int GetArena() const;
     unsigned int Arena;  // 0x18
@@ -198,12 +203,12 @@ public:
         };
         MeshResult(const Scaleform::Render::MeshCache::MeshResult &);
         MeshResult(Scaleform::Render::MeshCache::MeshResult::ResultType);
-        bool operator==(Scaleform::Render::MeshCache::MeshResult::ResultType);
+        bool operator==(Scaleform::Render::MeshCache::MeshResult::ResultType aeResultType) { return Value == aeResultType; }
         bool operator==(const Scaleform::Render::MeshCache::MeshResult &);
-        bool operator!=(Scaleform::Render::MeshCache::MeshResult::ResultType);
+        bool operator!=(Scaleform::Render::MeshCache::MeshResult::ResultType aeResultType) { return Value != aeResultType; }
         bool operator!=(const Scaleform::Render::MeshCache::MeshResult &);
-        bool IsLargeMesh() const;
-        bool Succeded() const;
+        bool IsLargeMesh() const { return (Value & 1) != 0; }
+        bool Succeded() const { return Value <= Success_LargeMesh; }
         Scaleform::Render::MeshCache::MeshResult::ResultType Value;  // 0x0
     };
     enum StatType {
@@ -214,7 +219,22 @@ public:
         MeshBuffer_StatCount = 7,
     };
     struct Stats {
-        Stats();
+        Stats() {
+            UsedSize[0] = 0;
+            TotalSize[0] = 0;
+            UsedSize[1] = 0;
+            TotalSize[1] = 0;
+            UsedSize[2] = 0;
+            TotalSize[2] = 0;
+            UsedSize[3] = 0;
+            TotalSize[3] = 0;
+            UsedSize[4] = 0;
+            TotalSize[4] = 0;
+            UsedSize[5] = 0;
+            TotalSize[5] = 0;
+            UsedSize[6] = 0;
+            TotalSize[6] = 0;
+        }
         unsigned __int64 GetTotal(int) const;
         unsigned __int64 GetUsed(int) const;
         unsigned __int64 TotalSize[7];  // 0x0

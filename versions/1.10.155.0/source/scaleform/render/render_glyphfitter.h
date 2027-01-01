@@ -28,7 +28,7 @@ public:
         unsigned int NumVertices;  // 0x4
     };
     GlyphFitter(Scaleform::MemoryHeap *, int);
-    void SetNominalFontHeight(int);
+    void SetNominalFontHeight(int aiValue) { NominalFontHeight = aiValue; }
     virtual void Clear();
     void MoveTo(float, float);
     void LineTo(float, float);
@@ -61,7 +61,7 @@ private:
     void computeBounds();
     void detectEvents(Scaleform::Render::GlyphFitter::FitDir);
     void computeLerpRamp(Scaleform::Render::GlyphFitter::FitDir, int, int, int, int);
-    int snapToPixel(int, int);
+    int snapToPixel(int aiValue, int aiValue2) { return (SnappedHeight + aiValue) / aiValue2 * aiValue2 - SnappedHeight; }
     int NominalFontHeight;  // 0x8
     Scaleform::Render::LinearHeap LHeap;  // 0x10
     Scaleform::Render::ArrayPaged<Scaleform::Render::GlyphFitter::ContourType, 2, 4> Contours;  // 0x38

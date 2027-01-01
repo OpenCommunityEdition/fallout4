@@ -36,3 +36,5 @@ protected:
     unsigned int m_uiBasePlaneStates;
     unsigned int m_Pad[2];
 };
+
+#include "gamebryo/corelibs/nimain/nifrustumplanes.inl"

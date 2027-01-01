@@ -24,7 +24,7 @@ public:
     class SqrLengthFromPointFunctor {
         SqrLengthFromPointFunctor(const BSPathingSpline::SqrLengthFromPointFunctor & arPoint);
     public:
-        SqrLengthFromPointFunctor(const NiPoint3 & arPoint);
+        SqrLengthFromPointFunctor(const NiPoint3 & arPoint) : rPoint(arPoint) {}
         float SqrLength(const NiPoint3 & arLocation) const;
     private:
         const BSPathingSpline::SqrLengthFromPointFunctor & operator=(const BSPathingSpline::SqrLengthFromPointFunctor &);

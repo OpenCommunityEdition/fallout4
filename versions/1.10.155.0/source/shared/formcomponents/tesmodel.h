@@ -64,7 +64,7 @@ public:
     void QueueMaterials(BSAutoQueuedResourceCollection<BSMaterialDB::QueuedHandles> &arQueuedTask) const;
     void QueueTextures(BSAutoQueuedResourceCollection<BSTextureDB::QueuedHandles> &arQueuedTask, unsigned int auiLoadLevel) const;
 protected:
-    void SetModelFixedString(const char *apModel);
+    void SetModelFixedString(const char *apModel) { cModel << apModel; }
 public:
     static const unsigned int uiComponentType = 'LDMC';
 private:

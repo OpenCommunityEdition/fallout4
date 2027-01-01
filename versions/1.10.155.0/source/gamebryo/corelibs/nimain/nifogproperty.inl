@@ -13,3 +13,11 @@ inline void NiFogProperty::SetFogFunction(FogFunction eFunc) {
 inline NiFogProperty::FogFunction NiFogProperty::GetFogFunction() const {
     return (FogFunction)GetField(FOG_FUNCTION_MASK, FOG_FUNCTION_POS);
 }
+
+inline NiFogProperty::NiFogProperty() {
+    m_uFlags = 0;
+    m_fDepth = 1.0f;
+    SetFogFunction(FOG_Z_LINEAR);
+    m_kNearColor = NiColor::BLACK;
+    m_kFarColor = NiColor::BLACK;
+}

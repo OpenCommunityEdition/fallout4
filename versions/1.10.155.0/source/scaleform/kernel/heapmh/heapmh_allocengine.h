@@ -16,8 +16,11 @@ public:
     ~AllocEngineMH();
     bool IsValid() const { return true; }
     void FreeAll();
-    unsigned __int64 SetLimit(unsigned __int64);
-    void SetLimitHandler(void *);
+    unsigned __int64 SetLimit(unsigned __int64 aiValue) {
+        Limit = aiValue;
+        return aiValue;
+    }
+    void SetLimitHandler(void *apBuffer) { pLimHandler = apBuffer; }
     void * Alloc(unsigned __int64, unsigned __int64, Scaleform::HeapMH::PageInfoMH *, bool);
     void * Alloc(unsigned __int64, Scaleform::HeapMH::PageInfoMH *, bool);
     void * ReallocInPage(Scaleform::HeapMH::PageMH *, void *, unsigned __int64, Scaleform::HeapMH::PageInfoMH *, bool);

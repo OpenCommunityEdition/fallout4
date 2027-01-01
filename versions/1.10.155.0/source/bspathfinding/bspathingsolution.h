@@ -25,7 +25,13 @@ template <class T, template <class> class U> class BSTSmartPointer;
 template <class T> struct BSTSmartPointerIntrusiveRefCount;
 
 struct DistanceFromPointToPathInfo {
-    DistanceFromPointToPathInfo();
+    DistanceFromPointToPathInfo() :
+        PointOnPath(NiPoint3::INFINITY_POINT3),
+        fDistanceToPath(FLT_MAX),
+        fDistanceToPathXY(FLT_MAX),
+        fDistanceToStart(FLT_MAX),
+        fDistanceToGoal(FLT_MAX) {
+    }
     NiPoint3 PointOnPath;  // 0x0
     float fDistanceToPath;  // 0xc
     float fDistanceToPathXY;  // 0x10
@@ -45,7 +51,7 @@ public:
     static unsigned int GetClassType();
     void Clear();
     bool IsValid() const;
-    bool IsIncomplete() const;
+    bool IsIncomplete() const { return bIncompletePath; }
     unsigned int GetVirtualNodeCount() const;
     const BSVirtualPathingNode * GetVirtualNode(unsigned int aiIndex) const;
     BSVirtualPathingNode * GetVirtualNode(unsigned int aiIndex);
@@ -56,7 +62,7 @@ public:
     const BSVirtualPathingNode * GetFirstLoadedVirtualNode() const;
     const BSVirtualPathingNode * GetLastLoadedVirtualNode() const;
     bool QFirstVirtualNodeLoaded() const;
-    bool QLastVirtualNodeLoaded() const;
+    bool QLastVirtualNodeLoaded() const { return iLastLoadedVirtualNodeIndex == VirtualPathingNodes.QSize() - 1; }
     unsigned int GetNodeCount() const { return CurrentPathingNodes.QSize(); }
     const BSPathingNode * GetNode(unsigned int aiIndex) const { return &CurrentPathingNodes[aiIndex]; }
     BSPathingNode * GetNode(unsigned int aiIndex) { return &CurrentPathingNodes[aiIndex]; }
@@ -85,8 +91,8 @@ public:
             return &CurrentPathingNodes[CurrentPathingNodes.QSize() - 1];
     }
     void SetLoadedVirtualNodeIndices(int aiFirst, int aiLast);
-    int GetFirstLoadedVirtualNodeIndex() const;
-    int GetLastLoadedVirtualNodeIndex() const;
+    int GetFirstLoadedVirtualNodeIndex() const { return iFirstLoadedVirtualNodeIndex; }
+    int GetLastLoadedVirtualNodeIndex() const { return iLastLoadedVirtualNodeIndex; }
     void ClearCurrentDetailedPath();
     float ComputeVirtualPathLength(unsigned int aiFirstNode, unsigned int aiLastNode) const;
     float ComputeVirtualPathLength() const;
@@ -128,26 +134,26 @@ public:
     unsigned int AddVirtualPathingNode(const BSNavmeshInfo * apNavMeshInfo, const NiPoint3 & arLocation, const BSTSmartPointer<BSPathingDoor, BSTSmartPointerIntrusiveRefCount> & aspDoor);
     unsigned int AddVirtualPathingNode(const NiPoint3 & arLocation, const BSTSmartPointer<BSPathingCell, BSTSmartPointerIntrusiveRefCount> & aucFlags);
     unsigned int AddVirtualPathingNode(const NiPoint3 & arLocation, const BSNavmeshInfo * aucFlags);
-    unsigned int AddVirtualPathingNode(const BSNavmeshInfo * apNavMeshInfo);
+    unsigned int AddVirtualPathingNode(const BSNavmeshInfo * apNavMeshInfo) { return VirtualPathingNodes.Add(apNavMeshInfo); }
     unsigned int AddVirtualPathingNode(const BSPathingLocation & apNavMeshInfo);
     void PresizePathingNodes(unsigned int auiSize);
-    unsigned int AddPathingNode(const BSPathingNode & arNode);
+    unsigned int AddPathingNode(const BSPathingNode & arNode) { return CurrentPathingNodes.Add(arNode); }
     unsigned int AddPathingNode(const BSPathingLocation &, const BSTSmartPointer<BSPathingDoor, BSTSmartPointerIntrusiveRefCount> &, const NiPoint3 &);
     unsigned int AddPathingNode(const BSPathingLocation & arLocation, const NiPoint3 & arTangent);
     unsigned int InsertPathingNode(const unsigned int auiIndex, const BSPathingNode & arNode);
-    void RemoveNode(unsigned int aiIndex);
-    void RemoveLastNode();
+    void RemoveNode(unsigned int aiIndex) { CurrentPathingNodes.Remove(aiIndex, 1); }
+    void RemoveLastNode() { CurrentPathingNodes.Remove(CurrentPathingNodes.QSize() - 1, 1); }
     void ClearCurrentPathingNodes();
     unsigned int GetPreviousNodeCount() const;
     const BSPathingNode * GetPreviousNode(unsigned int aiIndex) const;
     BSPathingNode * GetPreviousNode(unsigned int aiIndex);
     unsigned int AddPreviousPathingNode(const BSPathingLocation & arLocation, const NiPoint3 & arTangent);
-    void ClearPreviousPathingNodes();
-    void SetIncomplete(bool abIncomplete);
-    void SetRequestGoalUnused(bool abValue);
-    bool QRequestGoalUnused() const;
-    void SetGoalRadius(float afValue);
-    float QGoalRadius() const;
+    void ClearPreviousPathingNodes() {}
+    void SetIncomplete(bool abIncomplete) { bIncompletePath = abIncomplete; }
+    void SetRequestGoalUnused(bool abValue) { bRequestGoalUnused = abValue; }
+    bool QRequestGoalUnused() const { return bRequestGoalUnused; }
+    void SetGoalRadius(float afValue) { fGoalRadius = afValue; }
+    float QGoalRadius() const { return fGoalRadius; }
     void MakeSplineForNodes(unsigned int auiFirstNodeIndex, BSPathingSpline & arOutSpline) const;
     void SmoothHeights(const BSPathingRequest * apRequest);
     void SpliceStart(const float afSplicePoint, const BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> & arspPreviousSolution, const bool aLockGoalTangent);

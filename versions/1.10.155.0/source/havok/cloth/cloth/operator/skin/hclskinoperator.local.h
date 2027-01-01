@@ -38,59 +38,59 @@ public:
 
 class SimdSkinInput {
 public:
-    static void prefetchNext(const void *, unsigned int);
-    static void getCurrentVector(const void *, hkVector4f &);
-    static void next(const void *&, unsigned int);
+    static void prefetchNext(const void * __restrict, unsigned int);
+    static void getCurrentVector(const void * __restrict, hkVector4f &);
+    static void next(const void * __restrict &, unsigned int);
     static void nextPtr(hkVector4f *&);
 };
 
 class SimdSkinOutput {
 public:
-    static void prefetchNext(const void *, unsigned int);
+    static void prefetchNext(const void * __restrict, unsigned int);
     static void initBlend(hkVector4f &);
     static void transformPosition(const hkVector4f &, const hkMatrix4f &, hkVector4f &);
     static void transformDirection(const hkVector4f &, const hkQuaternionf &, hkVector4f &);
     static void transformDirection(const hkVector4f &, const hkQuaternionf &, const hkQuaternionf &, const hkVector4f &, hkQuaternionf &);
     static void transformDirection(const hkVector4f &, const hkMatrix4f &, hkVector4f &);
     static void blendTransformed(hkVector4f &, const hkVector4f &, const hkVector4f &);
-    static void storeBlend(void *, const hkVector4f &);
-    static void next(void *&, unsigned int);
+    static void storeBlend(void * __restrict, const hkVector4f &);
+    static void next(void * __restrict &, unsigned int);
     static void nextPtr(int *&);
 };
 
 class EmptySkinInputOutput {
 public:
-    static void prefetchNext(const void *, unsigned int);
-    static void getCurrentVector(const void *, hkVector4f &);
-    static void next(void *&, unsigned int);
-    static void next(const void *&, unsigned int);
+    static void prefetchNext(const void * __restrict, unsigned int);
+    static void getCurrentVector(const void * __restrict, hkVector4f &);
+    static void next(void * __restrict &, unsigned int);
+    static void next(const void * __restrict &, unsigned int);
     static void initBlend(hkVector4f &);
     static void transformPosition(const hkVector4f &, const hkMatrix4f &, hkVector4f &);
     static void transformDirection(const hkVector4f &, const hkQuaternionf &, hkVector4f &);
     static void transformDirection(const hkVector4f &, const hkQuaternionf &, const hkQuaternionf &, const hkVector4f &, hkQuaternionf &);
     static void transformDirection(const hkVector4f &, const hkMatrix4f &, hkVector4f &);
     static void blendTransformed(hkVector4f &, const hkVector4f &, const hkVector4f &);
-    static void storeBlend(void *, const hkVector4f &);
+    static void storeBlend(void * __restrict, const hkVector4f &);
     static void nextPtr(hkVector4f *&);
     static void nextPtr(int *&);
 };
 
 class FloatSkinInput {
 public:
-    static void prefetchNext(const void *, unsigned int);
-    static void getCurrentVector(const void *, hkVector4f &);
-    static void next(const void *&, unsigned int);
+    static void prefetchNext(const void * __restrict, unsigned int);
+    static void getCurrentVector(const void * __restrict, hkVector4f &);
+    static void next(const void * __restrict &, unsigned int);
 };
 
 class FloatSkinOutput {
 public:
-    static void prefetchNext(const void *, unsigned int);
+    static void prefetchNext(const void * __restrict, unsigned int);
     static void initBlend(hkVector4f &);
     static void transformPosition(const hkVector4f &, const hkMatrix4f &, hkVector4f &);
     static void transformDirection(const hkVector4f &, const hkQuaternionf &, hkVector4f &);
     static void transformDirection(const hkVector4f &, const hkQuaternionf &, const hkQuaternionf &, const hkVector4f &, hkQuaternionf &);
     static void transformDirection(const hkVector4f &, const hkMatrix4f &, hkVector4f &);
     static void blendTransformed(hkVector4f &, const hkVector4f &, const hkVector4f &);
-    static void storeBlend(void *, const hkVector4f &);
-    static void next(void *&, unsigned int);
+    static void storeBlend(void * __restrict, const hkVector4f &);
+    static void next(void * __restrict &, unsigned int);
 };

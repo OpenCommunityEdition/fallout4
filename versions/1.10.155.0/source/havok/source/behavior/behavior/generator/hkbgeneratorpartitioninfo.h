@@ -35,7 +35,10 @@ public:
     short getMaxNumPartitions() const { return m_numMaxPartitions; }
     const unsigned int * getUsedPartitionMask() const { return m_partitionMask; }
     const unsigned int * getUsedBoneMask() const;
-    void setNumBones(const hkaSkeleton &, short);
+    void setNumBones(const hkaSkeleton &arHkaSkeleton, short asValue) {
+        m_numBones = asValue;
+        truncateMasksToLOD(arHkaSkeleton);
+    }
 private:
     void truncateMasksToLOD(const hkaSkeleton &);
     void truncateBoneMaskToNumBones(int);

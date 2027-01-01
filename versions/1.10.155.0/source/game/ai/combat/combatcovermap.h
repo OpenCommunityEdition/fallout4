@@ -20,7 +20,7 @@ template <class T> struct BSTSingletonSDMOpStaticBuffer;
 
 class CombatCoverSegment {
 public:
-    CombatCoverSegment(float afStart, float afEnd);
+    CombatCoverSegment(float afStart, float afEnd) : pCoverLocation(0), fStart(afStart), fEnd(afEnd) {}
     CombatCoverSegment() {}
     bool CheckFree(float afWidth) const;
     bool CheckOffset(float afOffset, float afWidth) const;

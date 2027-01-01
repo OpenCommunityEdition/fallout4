@@ -190,7 +190,11 @@ public:
     hkbGeneratorPartitionInfo & accessPartitionInfo();
     void setPoseAdditive(signed char);
     bool isPoseAdditive() const;
-    signed char getPoseAdditive() const;
+    signed char getPoseAdditive() const {
+        if ((m_tracks[1].m_trackHeaders[0].m_flags.get() & 3) != 0)
+            return (m_tracks[1].m_trackHeaders[0].m_flags.get() & 1) != 0 ? 1 : 2;
+        return 0;
+    }
     void setPoseLocalDense();
     void clearPoseData();
 private:

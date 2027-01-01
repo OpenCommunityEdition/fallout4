@@ -66,7 +66,12 @@ protected:
 
 class CombatTargetLocation : public CombatObject {
 public:
-    CombatTargetLocation(unsigned int auiTargetID, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ahOwner, const CombatTargetLocationAngle & arAngle, const NiPoint3 & arLocationOffset);
+    CombatTargetLocation(unsigned int auiTargetID, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ahOwner, const CombatTargetLocationAngle & arAngle, const NiPoint3 & arLocationOffset) :
+        hOwner(ahOwner),
+        uiTargetID(auiTargetID),
+        Angle(arAngle),
+        LocationOffset(arLocationOffset) {
+    }
     CombatTargetLocation() {}
     virtual ~CombatTargetLocation();
     unsigned int QTargetID() const { return uiTargetID; }
@@ -106,7 +111,7 @@ public:
         SUCCESS,
     };
     CombatTargetLocationSearch(Actor * apAttacker, Actor * apTarget, float afDistance);
-    CombatTargetLocationSearch();
+    CombatTargetLocationSearch() {}
     void Clear();
     bool FindGoal(const BSFastNavmeshTriLocation & arTriangleLocation, const CombatNavmeshSearch * apSearch);
     bool CalculateGoalLocations(const CombatNavmeshSearch * apSearch);

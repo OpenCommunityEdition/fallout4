@@ -18,7 +18,7 @@ class hkcdStaticAabbTree : public hkReferencedObject {
 public:
     typedef unsigned int TreeHandle;
     static const hkClass & staticClass();
-    static void * operator new(unsigned __int64, void *);
+    static void *operator new(unsigned __int64 aiValue, void *apBuffer) { return apBuffer; }
     static void * operator new(unsigned __int64 p);
     static void operator delete(void * p, void * nbytes);
     static void operator delete(void * p, unsigned __int64 nbytes);

@@ -76,7 +76,7 @@ public:
     }
 
     bool GetReanimating() const { return bReanimating != 0; }
-    bool GetWeaponMagicDrawn() const { return nWeaponState >= WEAPON_DRAWN; }
+    bool GetWeaponMagicDrawn() const { return GetWeaponState() >= WEAPON_DRAWN; }
     WEAPON_STATE GetWeaponState() const { return static_cast<WEAPON_STATE>(nWeaponState); }
     bool IsDrawingWeapon() const { return nWeaponState - 1 <= 1; }
 

@@ -10,18 +10,14 @@ inline NiPosKey *NiPoint3Interpolator::GetKeys(unsigned int &uiNumKeys, NiAnimat
 }
 
 inline void NiPoint3Interpolator::SetKeys(NiPosKey *pkKeys, unsigned int uiNumKeys, NiAnimationKey::KeyType eType) {
-    if (uiNumKeys == 0) {
-        if (m_spPoint3Data) {
-            m_spPoint3Data->SetAnim(0, 0, NiAnimationKey::NOINTERP);
+    if (uiNumKeys > 0) {
+        if (!m_spPoint3Data) {
+            m_spPoint3Data = NiNew NiPosData;
         }
 
-        return;
+        m_spPoint3Data->SetAnim(pkKeys, uiNumKeys, eType);
+        m_uiLastIdx = 0;
+    } else if (m_spPoint3Data) {
+        m_spPoint3Data->SetAnim(0, 0, NiAnimationKey::NOINTERP);
     }
-
-    if (!m_spPoint3Data) {
-        m_spPoint3Data = NiNew NiPosData;
-    }
-
-    m_spPoint3Data->SetAnim(pkKeys, uiNumKeys, eType);
-    m_uiLastIdx = 0;
 }

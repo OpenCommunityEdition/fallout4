@@ -1,4 +1,5 @@
 #pragma once
+#include "bscore/bstcachedcalculation.h"
 #ifdef BETAVERSION
 #include "bscore/bsstring.h"
 #include "bscore/bstobjectarena.h"
@@ -35,3 +36,8 @@ protected:
 #endif
 
 }  // namespace nsUIDebug
+
+// A variable for the cached result of a lambda.
+//
+//     UI_DEBUG_CALCULATION(spPickRef, [&]() { return TESObjectREFRPtr(hPickRef()); });
+#define UI_DEBUG_CALCULATION(name, ...) auto name = ConstructCachedCalculation(__VA_ARGS__)

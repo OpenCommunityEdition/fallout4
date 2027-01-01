@@ -61,7 +61,13 @@ struct MovementErrorFrame {
         fFrameDelta = arError.fFrameDelta;
     }
     MovementErrorFrame(const NiPoint3 & arPredictedLocation, const NiPoint3 & arActualLocation, const NiPoint3 & arLastLocation, float afFrameDelta);
-    MovementErrorFrame();
+    MovementErrorFrame() :
+        PredictedLocation(NiPoint3::INFINITY_POINT3),
+        ActualLocation(NiPoint3::INFINITY_POINT3),
+        PredictedDisplacement(NiPoint3::INFINITY_POINT3),
+        ActualDisplacement(NiPoint3::INFINITY_POINT3),
+        fFrameDelta(FLT_MAX) {
+    }
     const MovementErrorFrame & operator=(const MovementErrorFrame & arError) {
         PredictedLocation.x = arError.PredictedLocation.x;
         PredictedLocation.y = arError.PredictedLocation.y;

@@ -101,7 +101,34 @@ public:
         SSN_CHILDNODE_COUNT,
     };
     struct LIGHT_CREATE_PARAMS {
-        LIGHT_CREATE_PARAMS();
+        LIGHT_CREATE_PARAMS() :
+            bDynamic(false),
+            bShadowLight(false),
+            bPortalStrict(false),
+            bAffectLand(true),
+            bAffectWater(true),
+            bLODFade(true),
+            fFOV(1.0f),
+            fFalloff(1.0f),
+            fNearPlane(5.0f),
+            fShadowBias(0.05f),
+            fRadius(128.0f),
+            pRestrictedScene(0),
+            bSpecular(true),
+            bAttenuationOnly(false),
+            bIgnoreRoughness(false),
+            bIgnoreRim(false),
+            bAmbientOnly(false),
+            bVolumetric(false),
+            fVolumetricIntensity(0.0f),
+            bIsGodrayEmitter(false),
+            fGodrayIntensity(1.0f),
+            fGodrayNearClipDistance(-1.0f),
+            uiGodrayGridResolution(1),
+            pLensFlare(0),
+            kShape(BSLight::BSL_SHAPE_SPHERE),
+            pGoboTexture(0) {
+        }
         bool bDynamic;  // 0x0
         bool bShadowLight;  // 0x1
         bool bPortalStrict;  // 0x2
@@ -180,12 +207,12 @@ public:
     BSShadowLight * GetShadowLight(unsigned int auiIndex) const;
     BSLight * GetAmbientLight(unsigned int auiIndex) const;
     void SetWetnessEnvMap(const NiPointer<NiTexture> & wetnessEnvMap);
-    NiTexture * GetWetnessEnvMap();
+    NiTexture * GetWetnessEnvMap() { return spWetnessEnvMap; }
     BSDeferredDecal::BSDFDecal * GetDecal(unsigned int);
-    BSLight * GetSunLight() const;
+    BSLight * GetSunLight() const { return pSunLight; }
     BSLight * GetCloudSunLight() const;
-    BSShadowDirectionalLight * GetShadowSunLight() const;
-    BSLight * GetLocalSunLight() const;
+    BSShadowDirectionalLight * GetShadowSunLight() const { return pSunShadowLight; }
+    BSLight * GetLocalSunLight() const { return pLocalSunLight; }
     void SetSceneGraphIndex(unsigned char acSceneGraphIndex);
     unsigned char GetSceneGraphIndex();
     float GetLuminanceAtPoint(NiPoint3 apPoint, int & inumberlights, float & afAmbientLum, float & afDirectionalLum, NiLight * apIgnore, const BSBitField<BSBitFieldHeapAllocator> * apShadowLightMask);
@@ -202,14 +229,14 @@ public:
     bool IsShadowLightActive(NiLight * apLight);
     unsigned int Q1stPersonShadowMask() const;
     void Set1stPersonShadowMask(unsigned int);
-    unsigned int QVisibleNonShadowLightCount();
-    unsigned int QVisibleShadowLightCount();
-    unsigned int QVisibleAmbientLightCount();
+    unsigned int QVisibleNonShadowLightCount() { return uiVisibleNonShadowLights; }
+    unsigned int QVisibleShadowLightCount() { return uiVisibleShadowLights; }
+    unsigned int QVisibleAmbientLightCount() { return uiVisibleAmbientLights; }
     void FindAndCullLight(NiNode * apNode, bool abCull, bool abRemove);
     bool GetDisableLightUpdate();
     void SetDisableLightUpdate(bool abDisableLightUpdate);
     bool QAlwaysUpdateLights();
-    void SetAlwaysUpdateLights(bool abValue);
+    void SetAlwaysUpdateLights(bool abValue) { bAlwaysUpdateLights = abValue; }
     void EnableTestLight(unsigned int auiIndex, NiCamera * apCamera, float afRadius, float afMagnitude);
     void ClearVisibilityData();
     void UpdateRoomAndPortalVisibility(BSMultiBoundRoom * apRoom, BSCullingProcess * apCullProc, const NiFrustumPlanes & apPlanes, bool abFirstRoom, bool abSimple);
@@ -220,27 +247,27 @@ public:
     bool QWireframe() const;
     void SetWireframe(bool abTF);
     bool QOpaqueWireframe() const;
-    void SetOpaqueWireframe(bool abTF);
+    void SetOpaqueWireframe(bool abTF) { bOpaqueWireframe = abTF; }
     void ToggleWireframe();
     void SetFogProperty(BSFogProperty * apFog);
-    BSFogProperty * GetFogProperty();
+    BSFogProperty * GetFogProperty() { return spFog; }
     void ComputeAverageLightPos(const NiPoint3 & aTargetCenter, const NiPoint3 & aTargetDir);
     const NiPoint3 & QAverageLightPos() const;
     BSMultiBoundNode * QSelectedMultiBound();
     void SetSelectedMultiBound(BSMultiBoundNode * apMultiBound);
-    BSPortalGraph * QPortalGraph();
+    BSPortalGraph * QPortalGraph() { return pBSPortalGraph; }
     void SetPortalGraph(BSPortalGraph * apBSPortalGraph);
-    void SetLightingOffset(const NiPoint3 & kOffset);
-    const NiPoint3 & QLightingOffset() const;
-    void SetEyePosition(const NiPoint3 & aPosition);
+    void SetLightingOffset(const NiPoint3 & kOffset) { kLightingOffset = kOffset; }
+    const NiPoint3 & QLightingOffset() const { return kLightingOffset; }
+    void SetEyePosition(const NiPoint3 & aPosition) { kEyePosition = aPosition; }
     const NiPoint3 & QEyePosition();
     void SetWetnessLevel(float afWetnessLevel);
-    float QWetnessLevel() const;
-    void SetRainLevel(float afRainLevel);
-    float QRainLevel() const;
+    float QWetnessLevel() const { return fWorldWetnessLevel; }
+    void SetRainLevel(float afRainLevel) { fWorldRainLevel = afRainLevel; }
+    float QRainLevel() const { return fWorldRainLevel; }
     static void RemoveFadeNodeFromPropertyLights(BSFadeNode * apFadeNode);
-    void SetWindMagnitude(float afValue);
-    float QWindMagnitude() const;
+    void SetWindMagnitude(float afValue) { fWindMagnitude = afValue; }
+    float QWindMagnitude() const { return fWindMagnitude; }
 protected:
     void RemoveQueuedObject(NiAVObject * apObject);
     void RemoveObjectRecurse(NiNode * apNode);

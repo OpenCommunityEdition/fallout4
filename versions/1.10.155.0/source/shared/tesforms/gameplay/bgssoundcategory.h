@@ -49,8 +49,8 @@ public:
     float QRawCategoryVolume() const { return fVolumeMult; }
     void SetStaticMultiplier(float afNewMult) { usStaticMult = static_cast<__int64>(afNewMult * 65535.0f); }
     void SetDefaultMenuValue(float);
-    float QStaticMultiplier() const;
-    float QDefaultMenuValue() const;
+    float QStaticMultiplier() const { return usStaticMult / 65535.0f; }
+    float QDefaultMenuValue() const { return usDefaultMenuValue / 65535.0f; }
     float QSnapshotMultiplier() const { return fSnapshotMult; }
     void SetSnapshotMultiplier(float afNewMult) { fSnapshotMult = afNewMult; }
     float QCurrCompressionMult() const;

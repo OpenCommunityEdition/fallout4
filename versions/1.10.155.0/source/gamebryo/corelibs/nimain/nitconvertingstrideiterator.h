@@ -9,7 +9,7 @@ public:
     typedef NiTConvertingStrideIterator<T> this_type;
     NiTConvertingStrideIterator(const NiTConvertingStrideIterator<T> &arRHS);
     NiTConvertingStrideIterator(void *, unsigned __int64, __int64, bool);
-    NiTConvertingStrideIterator();
+    NiTConvertingStrideIterator() : m_pvCurrentPosition(0), m_iStride(0), m_bCompressed(false) {}
     NiTConvertingStrideIterator<T> &operator=(const NiTConvertingStrideIterator<T> &);
     bool operator==(const NiTConvertingStrideIterator<T> &) const;
     bool operator!=(const NiTConvertingStrideIterator<T> &) const;

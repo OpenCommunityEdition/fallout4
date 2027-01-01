@@ -68,25 +68,58 @@ struct GlyphParam {
     bool IsKnockOut() const { return (Flags >> 5) & 1; }
     bool IsHiddenObject() const;
     bool IsFineBlur() const;
-    float GetBlurX() const;
-    float GetBlurY() const;
-    float GetBlurStrength() const;
+    float GetBlurX() const { return static_cast<float>(BlurX) * 0.0625f; }
+    float GetBlurY() const { return static_cast<float>(BlurY) * 0.0625f; }
+    float GetBlurStrength() const { return static_cast<float>(BlurStrength) * 0.0625f; }
     unsigned int GetOutline() const { return Flags >> 12; }
     void SetFontSize(float);
-    void SetOptRead(bool);
-    void SetAutoFit(bool);
-    void SetStretch(bool);
-    void SetUseRaster(bool);
-    void SetFauxBold(bool);
-    void SetFauxItalic(bool);
+    void SetOptRead(bool abValue) {
+        if (abValue)
+            Flags |= OptRead;
+        else
+            Flags &= ~OptRead;
+    }
+    void SetAutoFit(bool abValue) {
+        if (abValue)
+            Flags |= AutoFit;
+        else
+            Flags &= ~AutoFit;
+    }
+    void SetStretch(bool abValue) {
+        if (abValue)
+            Flags |= Stretch;
+        else
+            Flags &= ~Stretch;
+    }
+    void SetUseRaster(bool abValue) {
+        if (abValue)
+            Flags |= UseRaster;
+        else
+            Flags &= ~UseRaster;
+    }
+    void SetFauxBold(bool abValue) {
+        if (abValue)
+            Flags |= FauxBold;
+        else
+            Flags &= ~FauxBold;
+    }
+    void SetFauxItalic(bool abValue) {
+        if (abValue)
+            Flags |= FauxItalic;
+        else
+            Flags &= ~FauxItalic;
+    }
     void SetKnockOut(bool);
     void SetHideObject(bool);
     void SetFineBlur(bool);
-    void SetBlurX(float);
-    void SetBlurY(float);
-    void SetBlurStrength(float);
+    void SetBlurX(float afValue) { BlurX = static_cast<unsigned short>(static_cast<__int64>(afValue * 16.0f + 0.5f)); }
+    void SetBlurY(float afValue) { BlurY = static_cast<unsigned short>(static_cast<__int64>(afValue * 16.0f + 0.5f)); }
+    void SetBlurStrength(float afValue) { BlurStrength = static_cast<unsigned short>(static_cast<__int64>(afValue * 16.0f + 0.5f)); }
     void SetBitmapFont(bool);
-    void SetOutline(unsigned int);
+    void SetOutline(unsigned int auiValue) {
+        Flags &= ~OutlineMask;
+        Flags |= static_cast<unsigned short>(auiValue) << 12;
+    }
     Scaleform::Render::FontCacheHandle * pFont;  // 0x0
     unsigned short GlyphIndex;  // 0x8
     unsigned short FontSize;  // 0xa

@@ -19,8 +19,8 @@ class BSCompoundFrustum {
 public:
     class AutoAllocateFromCache {
     public:
-        AutoAllocateFromCache();
-        ~AutoAllocateFromCache();
+        AutoAllocateFromCache() { BSCompoundFrustum::bAllocateFromCache = true; }
+        ~AutoAllocateFromCache() { BSCompoundFrustum::bAllocateFromCache = false; }
     };
     enum BSCFOperator {
         BSCF_OP_NOOP,

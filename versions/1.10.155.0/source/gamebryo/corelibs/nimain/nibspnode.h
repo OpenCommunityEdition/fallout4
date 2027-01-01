@@ -45,3 +45,5 @@ public:
     NiPlane m_kModelPlane;
     NiPlane m_kWorldPlane;
 };
+
+#include "gamebryo/corelibs/nimain/nibspnode.inl"

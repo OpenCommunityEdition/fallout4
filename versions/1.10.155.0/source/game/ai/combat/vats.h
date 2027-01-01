@@ -46,7 +46,13 @@ template <int T, int U> class BSUntypedPointerHandle;
 
 class VATSCommand : public BSIntrusiveRefCounted {
 public:
-    unsigned int DecRef();
+
+    unsigned int DecRef() {
+        if (QRefCount() == 2 && hitData.QVATSCommand() == this)
+            hitData.ClearVATSCommand();
+        return BSIntrusiveRefCounted::DecRef();
+    }
+
     VATSCommand(const VATSCommand & arCommand);
     VATSCommand();
     ~VATSCommand();

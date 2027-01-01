@@ -46,7 +46,12 @@ public:
     hkbVariableBindingSet * getVariableBindings() const { return m_variableBindingSet; }
     bool hasBindings() const { return m_variableBindingSet != 0; }
     bool hasEnableChanged() const { return m_hasEnableChanged; }
-    void orHasEnableChanged(bool);
+    void orHasEnableChanged(bool abValue) {
+        if (!m_hasEnableChanged && !abValue)
+            m_hasEnableChanged = abValue;
+        else
+            m_hasEnableChanged = true;
+    }
     void clearHasEnableChanged() { m_hasEnableChanged = false; }
 protected:
     static unsigned int copyVariablesToMembersInternal(hkbBindable *, hkbSyncVariableSetup &, hkbVariableBindingSet &, hkbBehaviorGraph &, bool);

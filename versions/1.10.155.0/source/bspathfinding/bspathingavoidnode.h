@@ -30,9 +30,25 @@ public:
         fCost = aAvoidNode.fCost;
         eType = aAvoidNode.eType;
     }
-    BSPathingAvoidNode(const NiPoint3 & arPoint1, const NiPoint3 & arPoint2, float afRadius, float afCost);
-    BSPathingAvoidNode(const NiPoint3 & arPoint1, float arPoint2, float afRadius, BSPathingAvoidNode::AVOID_NODE_TYPE afCost);
-    BSPathingAvoidNode(const NiPoint3 & arPoint, float afRadius, float afCost);
+    BSPathingAvoidNode(const NiPoint3 & arPoint1, const NiPoint3 & arPoint2, float afRadius, float afCost) :
+        Point1(arPoint1),
+        Point2(arPoint2),
+        fRadius(afRadius),
+        fCost(afCost),
+        eType(AVOID_NODE_CYLINDER) {
+    }
+    BSPathingAvoidNode(const NiPoint3 & arPoint1, float arPoint2, float afRadius, BSPathingAvoidNode::AVOID_NODE_TYPE afCost) :
+        Point1(arPoint1),
+        fRadius(arPoint2),
+        fCost(afRadius),
+        eType(afCost) {
+    }
+    BSPathingAvoidNode(const NiPoint3 & arPoint, float afRadius, float afCost) :
+        Point1(arPoint),
+        fRadius(afRadius),
+        fCost(afCost),
+        eType(AVOID_NODE_SPHERE) {
+    }
     BSPathingAvoidNode() {}
     float GetCostForPoint(const NiPoint3 & arPoint) const;
     BSPathingAvoidNode::AVOID_NODE_TYPE GetType() const { return eType; }

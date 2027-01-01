@@ -1,4 +1,5 @@
 #pragma once
+#include "scaleform/kernel/sf_memory.h"
 #include "scaleform/gfx/as3/as3_avmdisplayobjcontainer.h"
 #include "scaleform/gfx/gfx_displayobjcontainer.h"
 
@@ -20,27 +21,7 @@ public:
     virtual const char * GetDefaultASClassName() const { return "flash.display.Loader"; }
     virtual Scaleform::String & GetASClassName(Scaleform::String *) const;
     virtual Scaleform::GFx::CharacterDef * GetCharacterDef() const { return 0; }
-    static void * operator new(unsigned __int64, Scaleform::MemAddressStub *, int, const char *, int);
-    static void * operator new(unsigned __int64, Scaleform::MemoryHeap *, int, const char *, int);
-    static void * operator new(unsigned __int64, int, const char *, int);
-    static void * operator new(unsigned __int64, Scaleform::MemAddressStub *, const char *, int);
-    static void * operator new(unsigned __int64, Scaleform::MemoryHeap *, const char *, int);
-    static void * operator new(unsigned __int64, const char *, int);
-    static void * operator new(unsigned __int64, Scaleform::MemAddressStub *);
-    static void * operator new(unsigned __int64, Scaleform::MemoryHeap *, int);
-    static void * operator new(unsigned __int64, Scaleform::MemoryHeap *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, Scaleform::MemAddressStub *, int, const char *, int);
-    static void operator delete(void *, Scaleform::MemAddressStub *, const char *, int);
-    static void operator delete(void *, Scaleform::MemAddressStub *, int);
-    static void operator delete(void *, Scaleform::MemAddressStub *);
-    static void operator delete(void *, Scaleform::MemoryHeap *, int, const char *, int);
-    static void operator delete(void *, Scaleform::MemoryHeap *, const char *, int);
-    static void operator delete(void *, Scaleform::MemoryHeap *, int);
-    static void operator delete(void *, Scaleform::MemoryHeap *);
-    static void operator delete(void *, int, const char *, int);
-    static void operator delete(void *, const char *, int);
-    static void operator delete(void *);
+    SF_MEMORY_REDEFINE_NEW(AvmLoader, 2)
 };
 
 }  // namespace AS3

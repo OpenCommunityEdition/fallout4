@@ -9,9 +9,18 @@ struct MovementHandlerOutputDataLargeDelta;
 struct MovementHandlerOutputDataSmallDelta;
 
 struct MovementData {
-    MovementData(const MovementData & arData);
+    MovementData(const MovementData & arData) :
+        MovementRotation(arData.MovementRotation),
+        RotationSpeed(arData.RotationSpeed),
+        fMovementSpeed(arData.fMovementSpeed) {
+    }
     MovementData();
-    const MovementData & operator=(const MovementData & arData);
+    const MovementData & operator=(const MovementData & arData) {
+        MovementRotation = arData.MovementRotation;
+        RotationSpeed = arData.RotationSpeed;
+        fMovementSpeed = arData.fMovementSpeed;
+        return *this;
+    }
     void Clear();
     NiPoint3A MovementRotation;  // 0x0
     NiPoint3A RotationSpeed;  // 0x10
@@ -22,7 +31,13 @@ struct MovementHandlerOutputDataSmallDelta : public MovementData {
     MovementHandlerOutputDataSmallDelta(const MovementHandlerOutputDataSmallDelta & afTimeDelta);
     MovementHandlerOutputDataSmallDelta(float afTimeDelta);
     MovementHandlerOutputDataSmallDelta();
-    const MovementHandlerOutputDataSmallDelta & operator=(const MovementHandlerOutputDataSmallDelta & arData);
+    const MovementHandlerOutputDataSmallDelta & operator=(const MovementHandlerOutputDataSmallDelta & arData) {
+        MovementRotation = arData.MovementRotation;
+        RotationSpeed = arData.RotationSpeed;
+        fMovementSpeed = arData.fMovementSpeed;
+        fTimeDelta = arData.fTimeDelta;
+        return *this;
+    }
     void Clear();
     float fTimeDelta;  // 0x30
 };

@@ -90,7 +90,7 @@ public:
         float getNumericValue() const { return m_data.m_numericValue; }
         void setInfo(int);
         void setInfoABC(unsigned int, unsigned int, unsigned int);
-        void setAux(int);
+        void setAux(int aiValue) { m_data.d.m_aux = aiValue; }
         void setNumericValue(float);
         void setProto(const hkbInternal::hks::StructProto *);
         const hkbInternal::hks::StructProto * getProto() const { return m_data.d.m_proto; }

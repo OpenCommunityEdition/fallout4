@@ -259,7 +259,8 @@ inline void Renderer::SetVSTexture(unsigned int auiStage, Texture *apTexture) {
 }
 
 inline void Renderer::SetVSTextureRenderTarget(unsigned int auiStage, int aiRenderTarget, bool abCopy) {
-    ID3D11ShaderResourceView *pView = abCopy ? Data.pRenderTargetsA[aiRenderTarget].pCopySRView : Data.pRenderTargetsA[aiRenderTarget].pSRView;
+    ID3D11ShaderResourceView *pView =
+        abCopy ? Data.pRenderTargetsA[aiRenderTarget].pCopySRView : Data.pRenderTargetsA[aiRenderTarget].pSRView;
     RendererShadowState &rState = GetRendererShadowState();
     if (rState.pVSTexture[auiStage] != pView) {
         rState.pVSTexture[auiStage] = pView;
@@ -394,7 +395,8 @@ inline void Renderer::SetCSTexture(unsigned int auiStage, Texture *apTexture) {
 }
 
 inline void Renderer::SetTextureRenderTarget(unsigned int auiStage, int aiRenderTarget, bool abCopy) {
-    ID3D11ShaderResourceView *pView = abCopy ? Data.pRenderTargetsA[aiRenderTarget].pCopySRView : Data.pRenderTargetsA[aiRenderTarget].pSRView;
+    ID3D11ShaderResourceView *pView =
+        abCopy ? Data.pRenderTargetsA[aiRenderTarget].pCopySRView : Data.pRenderTargetsA[aiRenderTarget].pSRView;
     RendererShadowState &rState = GetRendererShadowState();
     if (rState.pPSTexture[auiStage] != pView) {
         rState.pPSTexture[auiStage] = pView;
@@ -408,7 +410,8 @@ inline void Renderer::SetTextureRenderTarget(unsigned int auiStage, int aiRender
 }
 
 inline void Renderer::SetCSTextureRenderTarget(unsigned int auiStage, unsigned int aiRenderTarget, bool abCopy) {
-    ID3D11ShaderResourceView *pView = abCopy ? Data.pRenderTargetsA[aiRenderTarget].pCopySRView : Data.pRenderTargetsA[aiRenderTarget].pSRView;
+    ID3D11ShaderResourceView *pView =
+        abCopy ? Data.pRenderTargetsA[aiRenderTarget].pCopySRView : Data.pRenderTargetsA[aiRenderTarget].pSRView;
     RendererShadowState &rState = GetRendererShadowState();
     if (rState.pCSTexture[auiStage] != pView) {
         rState.pCSTexture[auiStage] = pView;

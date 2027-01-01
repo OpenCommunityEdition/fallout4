@@ -14,7 +14,7 @@ class hclTaperedCapsuleShape : public hclShape {
 public:
     struct BoundingVolume {
         BoundingVolume(const hclTaperedCapsuleShape &, const hkSimdFloat32 &, const hkTransformf &);
-        unsigned int containsPoint(const hkVector4f &) const;
+        unsigned int containsPoint(const hkVector4f &arVector4f) const { return m_aabb.containsPoint(arVector4f); }
         hkAabb m_aabb;  // 0x0
     };
     HK_DECLARE_CLASS_ALLOCATOR(hclTaperedCapsuleShape);

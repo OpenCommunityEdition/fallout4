@@ -16,7 +16,7 @@ public:
     virtual void buildGeometry();
     virtual void getWireframeGeometry(hkArrayBase<hkVector4f> &, hkMemoryAllocator &);
     static void buildIcosahedron(hkGeometry &, const hkSimdFloat32 &);
-    void getSphere(hkSphere &) const;
+    void getSphere(hkSphere &arSphere) const { arSphere = m_sphere; }
     int getSubdivisions() { return m_subdivisions; }
 protected:
     hkSphere m_sphere;

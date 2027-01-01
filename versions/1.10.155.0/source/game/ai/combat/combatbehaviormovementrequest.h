@@ -25,7 +25,10 @@ public:
     void Exit();
     const NiPointer<CombatMovementRequest> & QRequest() const { return spRequest; }
     void SetRequest(CombatMovementRequest * apRequest);
-    bool ClearRequest();
+    bool ClearRequest() {
+        SetRequest(0);
+        return false;
+    }
     void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer) const;
     void LoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
 protected:

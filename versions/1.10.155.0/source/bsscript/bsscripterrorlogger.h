@@ -5,9 +5,11 @@
 #include "bscore/bstevent.h"
 #include "bscore/bsthashmap.h"
 #include "bssystem/bsfixedstring.h"
+#include "bssystem/bstsmartpointer.h"
 
 namespace BSScript {
 class ICachedErrorMessage;
+class Stack;
 struct LogEvent;
 }
 
@@ -86,6 +88,14 @@ private:
     BSSpinLock DataLock;
     BSTHashMap<unsigned int, PerThreadErrorCounts, BSTDefaultScatterTable> ThreadErrors;
 };
+
+// Writes an error with what the stack was calling. apStack can be null.
+void FormatError(Stack *apStack, const char *asText, ErrorLogger::Severity aeSeverity, char *apOut, unsigned int auiOutSize);
+
+inline void FormatError(const BSTSmartPointer<Stack> &apStack, const char *asText, ErrorLogger::Severity aeSeverity, char *apOut,
+                        unsigned int auiOutSize) {
+    FormatError(apStack.GetPtr(), asText, aeSeverity, apOut, auiOutSize);
+}
 
 namespace Internal {
 

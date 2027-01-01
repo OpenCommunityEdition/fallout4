@@ -11,10 +11,26 @@ namespace Render {
 class ScreenToWorld {
 public:
     ScreenToWorld();
-    void SetNormalizedScreenCoords(float, float);
+    void SetNormalizedScreenCoords(float afValue, float afValue2) {
+        Sx = afValue;
+        Sy = -afValue2;
+    }
     void SetView(const Scaleform::Render::Matrix3x4<float> &);
     void SetProjection(const Scaleform::Render::Matrix4x4<float> &);
-    void SetWorld(const Scaleform::Render::Matrix3x4<float> &);
+    void SetWorld(const Scaleform::Render::Matrix3x4<float> &arMatrix3x4) {
+        MatWorld.M[0][0] = arMatrix3x4.M[0][0];
+        MatWorld.M[0][1] = arMatrix3x4.M[0][1];
+        MatWorld.M[0][2] = arMatrix3x4.M[0][2];
+        MatWorld.M[0][3] = arMatrix3x4.M[0][3];
+        MatWorld.M[1][0] = arMatrix3x4.M[1][0];
+        MatWorld.M[1][1] = arMatrix3x4.M[1][1];
+        MatWorld.M[1][2] = arMatrix3x4.M[1][2];
+        MatWorld.M[1][3] = arMatrix3x4.M[1][3];
+        MatWorld.M[2][0] = arMatrix3x4.M[2][0];
+        MatWorld.M[2][1] = arMatrix3x4.M[2][1];
+        MatWorld.M[2][2] = arMatrix3x4.M[2][2];
+        MatWorld.M[2][3] = arMatrix3x4.M[2][3];
+    }
     void GetWorldPoint(Scaleform::Render::Point3<float> *);
     void GetWorldPoint(Scaleform::Render::Point<float> *);
     Scaleform::Render::Point<float> GetLastWorldPoint() const;

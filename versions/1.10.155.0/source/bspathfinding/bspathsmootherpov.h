@@ -23,7 +23,7 @@ template <class T, class U> class AStarNode;
 template <class T, int U> class BSTSmallArray;
 
 struct BSPathSmootherPOVNode {
-    BSPathSmootherPOVNode(const BSPathSmootherPOVNode & arPOVNode);
+    BSPathSmootherPOVNode(const BSPathSmootherPOVNode & arPOVNode) : rPOV(arPOVNode.rPOV), eDir(arPOVNode.eDir) {}
     BSPathSmootherPOVNode(const BSPathSmootherPOV & arPOV, ANGLE_DIRECTION aeDir) : rPOV(arPOV), eDir(aeDir) {}
 private:
     const BSPathSmootherPOVNode & operator=(const BSPathSmootherPOVNode &);

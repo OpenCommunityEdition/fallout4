@@ -90,7 +90,7 @@ public:
     Scaleform::HeapMH::PageMH * ResolveAddress(unsigned __int64) const;
     Scaleform::HeapMH::NodeMH * AddToGlobalTree(unsigned char *, unsigned __int64, unsigned __int64, Scaleform::MemoryHeapMH *);
     Scaleform::HeapMH::NodeMH * FindNodeInGlobalTree(unsigned char *);
-    void RemoveFromGlobalTree(Scaleform::HeapMH::NodeMH *);
+    void RemoveFromGlobalTree(Scaleform::HeapMH::NodeMH *apNodeMH) { HeapTree.Remove(apNodeMH); }
 private:
     bool allocPagePool();
     static void setMagic(unsigned char *, unsigned int);

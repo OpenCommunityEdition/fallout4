@@ -79,7 +79,7 @@ class MaskEntry : public BGSCharacterTint::Entry {
 protected:
     MaskEntry(const BGSCharacterTint::MaskEntry &ausIDLink);
 public:
-    MaskEntry(unsigned short ausIDLink);
+    MaskEntry(unsigned short ausIDLink) : BGSCharacterTint::Entry(ausIDLink) {}
     virtual BGSCharacterTint::EntryType GetType() const;
 protected:
     BGSCharacterTint::MaskEntry &operator=(const BGSCharacterTint::MaskEntry &);
@@ -89,7 +89,7 @@ class PaletteEntry : public BGSCharacterTint::MaskEntry {
 protected:
     PaletteEntry(const BGSCharacterTint::PaletteEntry &ausIDLink);
 public:
-    PaletteEntry(unsigned short ausIDLink);
+    PaletteEntry(unsigned short ausIDLink) : BGSCharacterTint::MaskEntry(ausIDLink), uiTintingColor(0xFFFFFFFF), usSwatchID(0xFFFF) {}
     virtual bool GetIsIdentical(const BGSCharacterTint::Entry &arCompare) const;
     virtual void CopyData(const BGSCharacterTint::Entry &arCopy);
     virtual BGSCharacterTint::EntryType GetType() const;
@@ -110,7 +110,7 @@ class TextureSetEntry : public BGSCharacterTint::Entry {
 protected:
     TextureSetEntry(const BGSCharacterTint::TextureSetEntry &ausIDLink);
 public:
-    TextureSetEntry(unsigned short ausIDLink);
+    TextureSetEntry(unsigned short ausIDLink) : BGSCharacterTint::Entry(ausIDLink) {}
     virtual BGSCharacterTint::EntryType GetType() const;
 protected:
     BGSCharacterTint::TextureSetEntry &operator=(const BGSCharacterTint::TextureSetEntry &);
@@ -189,7 +189,8 @@ protected:
 class Mask : public BGSCharacterTint::Template::Entry {
     Mask(const BGSCharacterTint::Template::Mask &);
 public:
-    Mask(BGSCharacterTint::EntrySlot aeSlot, unsigned short ausID);
+    Mask(BGSCharacterTint::EntrySlot aeSlot, unsigned short ausID)
+        : Entry(aeSlot, ausID), eBlendOp(static_cast<BGSCharacterTint::BlendOp>(0)) {}
     const char *QMaskTextureName() const { return cMaskTextureName.QString(); }
     void SetMaskTextureName(const char *);
     BGSCharacterTint::BlendOp QBlendOp() const;
@@ -244,7 +245,8 @@ private:
 class TextureSet : public BGSCharacterTint::Template::Entry {
     TextureSet(const BGSCharacterTint::Template::TextureSet &);
 public:
-    TextureSet(BGSCharacterTint::EntrySlot aeSlot, unsigned short ausID);
+    TextureSet(BGSCharacterTint::EntrySlot aeSlot, unsigned short ausID)
+        : Entry(aeSlot, ausID), eDiffuseBlendOp(static_cast<BGSCharacterTint::BlendOp>(0)), fDefaultValue(0.0f) {}
     const char *QDiffuseTextureName() const { return cDiffuseTextureName.QString(); }
     void SetDiffuseTextureName(const char *);
     const char *QNormalTextureName() const { return cNormalTextureName.QString(); }

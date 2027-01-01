@@ -347,9 +347,9 @@ template <>
 inline void hkInt64Vector4::setUnsignedMul_128<2>(const hkInt64Vector4 &a, const hkInt64Vector4 &b) {
     const __m128i va = _mm_castpd_si128(_mm_unpackhi_pd(_mm_castsi128_pd(a.m_quad.zw), _mm_castsi128_pd(a.m_quad.xy)));
     const __m128i vb = _mm_castpd_si128(_mm_unpackhi_pd(_mm_castsi128_pd(b.m_quad.zw), _mm_castsi128_pd(b.m_quad.xy)));
+    const __m128i p00 = _mm_mul_epu32(vb, va);
     const __m128i highA = _mm_srli_epi64(va, 32);
     const __m128i highB = _mm_srli_epi64(vb, 32);
-    const __m128i p00 = _mm_mul_epu32(vb, va);
     const __m128i p11 = _mm_mul_epu32(highB, highA);
     const __m128i p10 = _mm_mul_epu32(highA, vb);
     const __m128i p01 = _mm_mul_epu32(highB, va);

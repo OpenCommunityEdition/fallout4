@@ -101,7 +101,8 @@ private:
 
 class LoadData : public BGSMod::Attachment::LoadDataT<100> {
 public:
-    LoadData(TESObjectREFR *apOwner, NiNode *apParent, const BSModelDB::DBTraits::ArgsType &arArgs, BSModelDB::HandleListHead *apHandleList);
+    LoadData(TESObjectREFR *apOwner, NiNode *apParent, const BSModelDB::DBTraits::ArgsType &arArgs, BSModelDB::HandleListHead *apHandleList)
+        : BGSMod::Attachment::LoadDataT<100>(apOwner, apParent, arArgs, apHandleList) {}
 };
 
 class Mod : public TESForm, public TESFullName, public TESDescription, public BGSModelMaterialSwap, public BGSMod::Container {
@@ -127,7 +128,15 @@ public:
     Mod(const BGSMod::Attachment::Mod::Data &arData);
     Mod();
     virtual ~Mod();
-    BGSMod::Attachment::Mod::Data &GetData(BGSMod::Attachment::Mod::Data &arDest) const;
+    BGSMod::Attachment::Mod::Data &GetData(BGSMod::Attachment::Mod::Data &arDest) const {
+        arDest.bOptional = bOptional;
+        arDest.bChildrenExclusive = bChildrenExclusive;
+        arDest.cTargetFormType = cTargetFormType;
+        arDest.cMaxRank = cMaxRank;
+        arDest.cLvlsPerTierScaledOffset = cLvlsPerTierScaledOffset;
+        BGSMod::Container::GetData(arDest);
+        return arDest;
+    }
     void Set(const BGSMod::Attachment::Mod::Data &arData);
     ENUM_FORM_ID QTarget() const { return static_cast<ENUM_FORM_ID>(cTargetFormType); }
     void SetTarget(ENUM_FORM_ID aeTarget) { cTargetFormType = aeTarget; }
@@ -141,7 +150,7 @@ public:
     bool QOptional() const { return bOptional; }
     void SetOptional(bool abTF) { bOptional = abTF; }
     bool QChildrenExclusive() const { return bChildrenExclusive; }
-    void SetChildrenExclusive(bool abTF);
+    void SetChildrenExclusive(bool abTF) { bChildrenExclusive = abTF; }
     bool CanBeUsedOnForm(TESForm *apForm, const ExtraDataList &arExtra) const;
     bool HasAttachParent(BGSKeyword *apAttachPoint) const;
     const BGSAttachParentArray &QAttachParents() const { return AttachParents; }

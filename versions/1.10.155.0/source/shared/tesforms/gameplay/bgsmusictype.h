@@ -24,7 +24,7 @@ public:
 #else
     virtual unsigned int GetFormEditorIDLength() const { return cFormEditorID.QLength(); }
     virtual const char *GetFormEditorID() const;
-    virtual bool SetFormEditorID(const char *);
+    virtual bool SetFormEditorID(const char *apEditorID);
 #endif
     static const unsigned int uiTypeID = MUSC_ID;
 private:

@@ -18,8 +18,15 @@ namespace Scaleform {
 namespace Render {
 
 struct VectorGlyphKey {
-    VectorGlyphKey(Scaleform::Render::FontCacheHandle *, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int);
-    VectorGlyphKey();
+    VectorGlyphKey(Scaleform::Render::FontCacheHandle *apFontCacheHandle, unsigned int auiValue, unsigned int auiValue2, unsigned int auiValue3, unsigned int auiValue4, unsigned int auiValue5) :
+        pFont(apFontCacheHandle),
+        GlyphIndex(static_cast<unsigned short>(auiValue)),
+        HintedVector(static_cast<unsigned char>(auiValue2)),
+        HintedRaster(static_cast<unsigned char>(auiValue3)),
+        Flags(static_cast<unsigned short>(auiValue4) & 3),
+        Outline(static_cast<unsigned short>(auiValue5)) {
+    }
+    VectorGlyphKey() : pFont(0), GlyphIndex(0), HintedVector(0), HintedRaster(0), Flags(0), Outline(0) {}
     unsigned __int64 GetHashValue() const {
         return (UPInt)pFont ^ ((UPInt)pFont >> 6) ^ (UPInt)GlyphIndex ^ (UPInt)HintedVector ^ (UPInt)HintedRaster ^ (UPInt)Flags ^ (UPInt)Outline;
     }
@@ -203,7 +210,7 @@ public:
         BF_DistField = 512,
     };
     struct CmpEntries {
-        CmpEntries(Scaleform::Render::GlyphCache *);
+        CmpEntries(Scaleform::Render::GlyphCache *apGlyphCache) : pCache(apGlyphCache) {}
         bool operator()(const Scaleform::Render::TmpTextMeshEntry &, const Scaleform::Render::TmpTextMeshEntry &) const;
         const Scaleform::Render::GlyphCache * pCache;  // 0x0
     };
@@ -216,12 +223,24 @@ public:
     virtual ~TextMeshProvider();
     void Clear();
     void ClearEntries();
-    Scaleform::Render::TextMeshLayer & GetLayer(unsigned int);
-    const Scaleform::Render::TextMeshLayer & GetLayer(unsigned int) const;
-    const Scaleform::Render::TextMeshEntry & GetEntry(const Scaleform::Render::TextMeshLayer &, unsigned int) const;
+    Scaleform::Render::TextMeshLayer &GetLayer(unsigned int auiValue) { return Layers[auiValue]; }
+    const Scaleform::Render::TextMeshLayer &GetLayer(unsigned int auiValue) const { return Layers[auiValue]; }
+    const Scaleform::Render::TextMeshEntry &GetEntry(const Scaleform::Render::TextMeshLayer &arTextMeshLayer, unsigned int auiValue) const {
+        return Entries[arTextMeshLayer.Start + auiValue];
+    }
     void AddNotifier(Scaleform::Render::TextNotifier *);
-    void SetInUseList(bool);
-    void SetInPinList(bool);
+    void SetInUseList(bool abValue) {
+        if (abValue)
+            Flags |= BF_InUseList;
+        else
+            Flags &= ~BF_InUseList;
+    }
+    void SetInPinList(bool abValue) {
+        if (abValue)
+            Flags |= BF_InPinList;
+        else
+            Flags &= ~BF_InPinList;
+    }
     void ClearInList() { Flags &= ~0x6; }
     bool IsInUseList() const;
     bool IsInPinList() const;
@@ -250,7 +269,10 @@ public:
         pBundle = 0;
         pBundleEntry = 0;
     }
-    void SetBundle(Scaleform::Render::TextPrimitiveBundle *, Scaleform::Render::BundleEntry *);
+    void SetBundle(Scaleform::Render::TextPrimitiveBundle *apTextPrimitiveBundle, Scaleform::Render::BundleEntry *apBundleEntry) {
+        pBundle = apTextPrimitiveBundle;
+        pBundleEntry = apBundleEntry;
+    }
     Scaleform::Render::MeshUseStatus GetMeshUseStatus() const;
     bool HasMask() const { return (Flags >> 8) & 1; }
     Scaleform::Render::MatrixPoolImpl::HMatrix UpdateMaskClearBounds(Scaleform::Render::MatrixPoolImpl::HMatrix);

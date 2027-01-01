@@ -277,7 +277,7 @@ public:
     void RunAnimations(const RunAnimationsParams &arParams) const;
     virtual const char *GetFormEditorID() const;
 #ifndef BETAVERSION
-    virtual bool SetFormEditorID(const char *);
+    virtual bool SetFormEditorID(const char *apEditorID);
 #endif
     bool GetPersistentCell() const;
     void SetPersistentCell(bool abVal);

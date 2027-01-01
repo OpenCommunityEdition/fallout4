@@ -13,7 +13,10 @@ protected:
     virtual bool doGetAllGameDataAvailable();
 public:
     static BSGameStreamUtility & QInstance();
-    void Initialize(bool aSkipStreamInstall, bool aFakeInstallEnabled, unsigned int aFakeInstallETA, unsigned int aFirstChunkId, unsigned int aLastChunkId, bool aSetHighInstallPriority, bool aEmulationMode);
+    void Initialize(bool aSkipStreamInstall, bool aFakeInstallEnabled, unsigned int aFakeInstallETA, unsigned int aFirstChunkId, unsigned int aLastChunkId, bool aSetHighInstallPriority, bool aEmulationMode) {
+        doInitialize(aSkipStreamInstall, aFakeInstallEnabled, aFakeInstallETA, aFirstChunkId, aLastChunkId, aSetHighInstallPriority,
+            aEmulationMode);
+    }
     void Destroy() { doDestroy(); }
     float GetInstallProgress() { return doGetInstallProgress(); }
     bool IsAllGameDataAvailable() { return doGetAllGameDataAvailable(); }

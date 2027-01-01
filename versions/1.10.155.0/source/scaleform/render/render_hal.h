@@ -31,7 +31,13 @@ enum StereoDisplay {
 };
 
 struct StereoParams {
-    StereoParams();
+    StereoParams() :
+        DisplayWidthCm(0.0f),
+        Distortion(0.75f),
+        DisplayDiagInches(52.0f),
+        DisplayAspectRatio(0.5625f),
+        EyeSeparationCm(6.4f) {
+    }
     float DisplayWidthCm;  // 0x0
     float Distortion;  // 0x4
     float DisplayDiagInches;  // 0x8
@@ -101,9 +107,12 @@ enum HALNotifyType {
 
 class HALNotify : public Scaleform::ListNode<Scaleform::Render::HALNotify> {
 public:
-    virtual ~HALNotify();
+    virtual ~HALNotify() {}
     virtual void OnHALEvent(Scaleform::Render::HALNotifyType) = 0;
-    HALNotify();
+    HALNotify() {
+        pNext = 0;
+        pPrev = 0;
+    }
 };
 
 struct HALInitParams {

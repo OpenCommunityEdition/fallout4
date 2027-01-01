@@ -480,7 +480,7 @@ public:
             return cFormEditorID.QString();
         return "";
     }
-    virtual bool SetFormEditorID(const char *);
+    virtual bool SetFormEditorID(const char *apEditorID);
 #endif
     void GetAttackAnimationArray(SEX aeSex, const IKeywordFormBase *apActor, const BSScrapArray<const IKeywordFormBase *> &arEquipmentArray, BSScrapArray<InteractionUtils::InteractionCombatData> &arAttackAnimationArray) const;
     float CalculateMeleeAttackTime(const TESObjectWEAP *apWeapon) const;

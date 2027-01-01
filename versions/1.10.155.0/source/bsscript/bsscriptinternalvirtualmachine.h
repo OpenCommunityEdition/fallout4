@@ -324,6 +324,12 @@ public:
     bool StartScriptExecution(Stack *apStack);
     FunctionCallStatus AttemptFunctionCall(Stack *apStack, const BSTSmartPointer<IFuncCallQuery> &apQuery, bool abInScriptTasklet);
     bool AttemptFunctionReturn(Stack *apStack, bool abPopFrame, bool abInScriptTasklet);
+    template <class T>
+    void ForEachLoadedType(T &arkFunctor) const {
+        BSAutoLock<BSSpinLock> kLock(kTypeInfoLock);
+        kObjectTypeMap.ForEach(arkFunctor);
+    }
+
     void PushTask(CodeTasklet *apTask) {
         BSAutoLock<BSSpinLock> kLock(kFuncQueueLock);
         VMTaskA.Add(apTask);
@@ -415,7 +421,7 @@ private:
     IStackCallbackSaveInterface &rkStackCallbackSaveInterface;
     IProfilePolicy *pProfilePolicy;
     ISavePatcherInterface &rkSavePatcherInterface;
-    BSSpinLock kTypeInfoLock;
+    mutable BSSpinLock kTypeInfoLock;
     LinkerProcessor kLinker;
     BSTHashMap<BSFixedString, BSTSmartPointer<ObjectTypeInfo>, BSTDefaultScatterTable> kObjectTypeMap;
     BSTHashMap<BSFixedString, BSTSmartPointer<StructTypeInfo>, BSTDefaultScatterTable> kStructTypeMap;

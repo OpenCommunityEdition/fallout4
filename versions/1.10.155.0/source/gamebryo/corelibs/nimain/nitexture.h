@@ -1,5 +1,7 @@
 #pragma once
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "bscore/bscriticalsection.h"
+#include "bsresource/bsresourcestream.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstsmartpointer.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
@@ -37,8 +39,8 @@ public:
     virtual void SetTexture(NiTexture *) = 0;
     virtual bool GetTexture(const char *, NiPointer<NiTexture> &) = 0;
     virtual void Demand(const char *, NiPointer<NiTexture> &, bool, bool, NITEXTURE_READ_LEVEL, bool, bool, bool) = 0;
-    static void Install(ITextureDB *apHandler);
-    static void Uninstall(ITextureDB *apHandler);
+    static void Install(ITextureDB *apHandler) { pHandler = apHandler; }
+    static void Uninstall(ITextureDB *apHandler) { pHandler = 0; }
     static ITextureDB &QInstance() { return *pHandler; }
     static ITextureDB *QInstancePtr() { return pHandler; }
 private:
@@ -71,14 +73,21 @@ public:
     static void SetLoadLevel(unsigned int aiLoadLevel);
     static unsigned int QLoadLevel();
     static void SetAllowDegrade(bool aAllowDegrade);
-    void SetFlag(unsigned int aiFlag, bool abValue);
+    void SetFlag(unsigned int aiFlag, bool abValue) {
+        if (abValue) {
+            uiFlags |= aiFlag;
+        } else {
+            uiFlags &= ~aiFlag;
+        }
+    }
+
     unsigned int QWantState() { return uiFlags & 7; }
     void SetWantState(unsigned int auiState) {
         uiFlags &= ~0x7;
         uiFlags |= auiState &7;
     }
     const BSFixedString &GetName() const { return m_kName; }
-    void SetName(const BSFixedString &arName);
+    void SetName(const BSFixedString &arName) { m_kName = arName; }
     NiTexture *GetListNext();
     NiTexture *GetListPrev();
     static NiTexture *GetListHead();
@@ -92,8 +101,8 @@ public:
     void SetDesiredDegradeLevel(unsigned int auiDesiredDegradeLevel) { DesiredDegradeLevel = auiDesiredDegradeLevel; }
     void SaveDesiredDegradeLevel() { SavedDegradeLevel = DesiredDegradeLevel; }
     unsigned int QSavedDegradeLevel() const { return SavedDegradeLevel; }
-    bool QIsDDX() const;
-    bool QIsSRGB() const;
+    bool QIsDDX() const { return m_bIsDDX; }
+    bool QIsSRGB() const { return m_bIsSRGB; }
     BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount> &QStream() { return spStream; }
 protected:
     void AddTextureToList();

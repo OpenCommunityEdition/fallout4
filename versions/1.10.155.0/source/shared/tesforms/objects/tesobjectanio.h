@@ -20,7 +20,7 @@ public:
             return cFormEditorID.QString();
         return "";
     }
-    virtual bool SetFormEditorID(const char *);
+    virtual bool SetFormEditorID(const char *apEditorID);
 #endif
 private:
 #ifndef BETAVERSION

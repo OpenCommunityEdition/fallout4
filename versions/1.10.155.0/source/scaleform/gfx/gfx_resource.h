@@ -34,21 +34,30 @@ public:
     };
     class HashOp {
     public:
-        unsigned __int64 operator()(const Scaleform::GFx::ResourceId &);
+        unsigned __int64 operator()(const Scaleform::GFx::ResourceId & id) { return id.Id ^ (UPInt(id.Id) >> 8); }
     };
-    ResourceId(const Scaleform::GFx::ResourceId &);
-    ResourceId(unsigned long);
+    ResourceId(const Scaleform::GFx::ResourceId & other) : Id(other.Id) { }
+    ResourceId(unsigned long id) : Id(id) { }
     ResourceId() : Id(0x40000) {}
-    Scaleform::GFx::ResourceId operator=(const Scaleform::GFx::ResourceId &);
+    Scaleform::GFx::ResourceId operator=(const Scaleform::GFx::ResourceId & other) {
+        Id = other.Id;
+        return *this;
+    }
+
     bool operator==(unsigned long value) const { return Id == value; }
-    bool operator==(const Scaleform::GFx::ResourceId &) const;
+    bool operator==(const Scaleform::GFx::ResourceId & other) const { return Id == other.Id; }
     bool operator!=(unsigned long value) const { return Id != value; }
-    bool operator!=(const Scaleform::GFx::ResourceId &) const;
+    bool operator!=(const Scaleform::GFx::ResourceId & other) const { return Id != other.Id; }
     unsigned long GetIdValue() const { return Id; }
-    unsigned int GetIdIndex() const;
+    unsigned int GetIdIndex() const { return Id & IdType_Bit_IndexMask; }
     Scaleform::GFx::ResourceId::IdType GetIdType() const { return Scaleform::GFx::ResourceId::IdType(Id & 0xFFF0000); }
     unsigned int GenerateIdString(char *, unsigned __int64, char) const;
-    Scaleform::GFx::ResourceId GenerateNextId();
+    Scaleform::GFx::ResourceId GenerateNextId() {
+        ResourceId id(*this);
+        ++Id;
+        return id;
+    }
+
 private:
     unsigned long Id;  // 0x0
 };
@@ -105,7 +114,7 @@ public:
     };
     class KeyInterface {
     public:
-        virtual ~KeyInterface();
+        virtual ~KeyInterface() { }
         virtual void AddRef(void *) = 0;
         virtual void Release(void *) = 0;
         virtual Scaleform::GFx::ResourceKey::KeyType GetKeyType(void *) const = 0;
@@ -115,20 +124,27 @@ public:
     };
     class HashOp {
     public:
-        unsigned __int64 operator()(const Scaleform::GFx::ResourceKey &);
+        unsigned __int64 operator()(const Scaleform::GFx::ResourceKey & key) {
+            return key.pKeyInterface ? key.pKeyInterface->GetHashCode(key.hKeyData) : 0;
+        }
     };
     typedef void * KeyHandle;
     ResourceKey(const Scaleform::GFx::ResourceKey &);
     ResourceKey(Scaleform::GFx::ResourceKey::KeyInterface *, void *);
-    ResourceKey();
+    ResourceKey() : pKeyInterface(NULL), hKeyData(NULL) { }
     Scaleform::GFx::ResourceKey & operator=(const Scaleform::GFx::ResourceKey &);
     ~ResourceKey() {
         if (pKeyInterface)
             pKeyInterface->Release(hKeyData);
     }
-    Scaleform::GFx::ResourceKey::KeyType GetKeyType() const;
-    const char * GetFileURL() const;
-    bool operator==(const Scaleform::GFx::ResourceKey &) const;
+    Scaleform::GFx::ResourceKey::KeyType GetKeyType() const { return pKeyInterface ? pKeyInterface->GetKeyType(hKeyData) : Key_None; }
+    const char * GetFileURL() const { return pKeyInterface ? pKeyInterface->GetFileURL(hKeyData) : NULL; }
+    bool operator==(const Scaleform::GFx::ResourceKey & other) const {
+        if (pKeyInterface && other.pKeyInterface)
+            return pKeyInterface->KeyEquals(hKeyData, other);
+        return false;
+    }
+
     Scaleform::GFx::ResourceKey::KeyInterface * GetKeyInterface() const { return pKeyInterface; }
     void * GetKeyData() const { return hKeyData; }
 protected:
@@ -188,9 +204,18 @@ public:
     }
     void UnpinResource();
     void SetOwnerResourceLib(Scaleform::GFx::ResourceLibBase * plib) { pLib = plib; }
-    Scaleform::GFx::Resource::ResourceType GetResourceType() const;
-    Scaleform::GFx::Resource::ResourceUse GetResourceUse() const;
-    static unsigned int MakeTypeCode(Scaleform::GFx::Resource::ResourceType, Scaleform::GFx::Resource::ResourceUse);
+    Scaleform::GFx::Resource::ResourceType GetResourceType() const {
+        return static_cast<ResourceType>((GetResourceTypeCode() & RT_TypeCode_Mask) >> RT_TypeCode_Shift);
+    }
+
+    Scaleform::GFx::Resource::ResourceUse GetResourceUse() const {
+        return static_cast<ResourceUse>(GetResourceTypeCode() & Use_TypeCode_Mask);
+    }
+
+    static unsigned int MakeTypeCode(Scaleform::GFx::Resource::ResourceType rtype, Scaleform::GFx::Resource::ResourceUse ruse) {
+        return (rtype << RT_TypeCode_Shift) | ruse;
+    }
+
 private:
     Scaleform::AtomicInt<long> RefCount;  // 0x8
     Scaleform::GFx::ResourceLibBase * pLib;  // 0x10
@@ -208,7 +233,10 @@ class ResourceLib : public Scaleform::RefCountBase<Scaleform::GFx::ResourceLib, 
 public:
     struct ResourcePtrHashFunc {
         typedef Scaleform::GFx::Resource * C;
-        unsigned __int64 operator()(Scaleform::GFx::Resource * const &) const;
+        unsigned __int64 operator()(Scaleform::GFx::Resource * const & presource) const {
+            return (reinterpret_cast<UPInt>(presource) >> 6) ^ reinterpret_cast<UPInt>(presource);
+        }
+
         static unsigned __int64 GetCachedHash(Scaleform::GFx::Resource * const &);
         static void SetCachedHash(Scaleform::GFx::Resource *&, unsigned __int64);
         static Scaleform::GFx::Resource * const & GetValue(Scaleform::GFx::Resource * const &);
@@ -246,17 +274,23 @@ public:
     };
     class BindHandle {
     public:
-        BindHandle();
-        ~BindHandle();
+        BindHandle() : State(RS_Unbound), pResource(NULL) { }
+        ~BindHandle() {
+            if (State == RS_Available)
+                pResource->Release();
+            else if (State >= RS_WaitingResolve)
+                pSlot->Release();
+        }
+
         void Clear();
-        Scaleform::GFx::ResourceLib::ResolveState GetState() const;
-        bool IsAvailable() const;
-        bool NeedsResolve() const;
+        Scaleform::GFx::ResourceLib::ResolveState GetState() const { return State; }
+        bool IsAvailable() const { return State == RS_Available; }
+        bool NeedsResolve() const { return State == RS_NeedsResolve; }
         Scaleform::GFx::Resource * WaitForResolve();
         Scaleform::GFx::Resource * GetResource() const;
-        const char * GetResolveError() const;
-        void ResolveResource(Scaleform::GFx::Resource *);
-        void CancelResolve(const char *);
+        const char * GetResolveError() const { return State >= RS_WaitingResolve ? pSlot->GetError() : ""; }
+        void ResolveResource(Scaleform::GFx::Resource * presource) { pSlot->Resolve(presource); }
+        void CancelResolve(const char * pstr) { pSlot->CancelResolve(pstr); }
         Scaleform::GFx::ResourceLib::ResolveState State;  // 0x0
         union {
             Scaleform::GFx::Resource * pResource;  // 0x8
@@ -286,12 +320,17 @@ public:
             Node_Resolver,
         };
         struct HashOp {
-            unsigned __int64 operator()(const Scaleform::GFx::ResourceKey &) const;
-            unsigned __int64 operator()(const Scaleform::GFx::ResourceWeakLib::ResourceNode &) const;
+            unsigned __int64 operator()(const Scaleform::GFx::ResourceKey & key) const { return ResourceKey::HashOp()(key); }
+            unsigned __int64 operator()(const Scaleform::GFx::ResourceWeakLib::ResourceNode & node) const {
+                return operator()(node.Type == Node_Resource ? node.pResource->GetKey() : node.pResolver->GetKey());
+            }
         };
         bool IsResource() const { return Type == Node_Resource; }
-        bool operator==(const Scaleform::GFx::ResourceKey &) const;
-        bool operator!=(const Scaleform::GFx::ResourceKey &) const;
+        bool operator==(const Scaleform::GFx::ResourceKey & other) const {
+            return Type == Node_Resource ? pResource->GetKey() == other : pResolver->GetKey() == other;
+        }
+
+        bool operator!=(const Scaleform::GFx::ResourceKey & other) const { return !operator==(other); }
         Scaleform::GFx::ResourceWeakLib::ResourceNode::NodeType Type;  // 0x0
         union {
             Scaleform::GFx::ResourceLib::ResourceSlot * pResolver;  // 0x8
@@ -316,6 +355,10 @@ private:
     Scaleform::HashSet<Scaleform::GFx::ResourceWeakLib::ResourceNode, Scaleform::GFx::ResourceWeakLib::ResourceNode::HashOp, Scaleform::GFx::ResourceWeakLib::ResourceNode::HashOp, Scaleform::AllocatorGH<Scaleform::GFx::ResourceWeakLib::ResourceNode, 2>, Scaleform::HashsetCachedEntry<Scaleform::GFx::ResourceWeakLib::ResourceNode, Scaleform::GFx::ResourceWeakLib::ResourceNode::HashOp> > Resources;  // 0x40
     Scaleform::Ptr<Scaleform::MemoryHeap> pImageHeap;  // 0x48
 };
+
+inline void ResourceLib::UnpinAll() {
+    pWeakLib->UnpinAll();
+}
 
 }  // namespace GFx
 

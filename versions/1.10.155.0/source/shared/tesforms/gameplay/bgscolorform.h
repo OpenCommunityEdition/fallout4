@@ -14,7 +14,11 @@ public:
     virtual bool Load(TESFile *apFile);
     unsigned int QColor() const { return (uiFlags & 0x2) ? 0 : uiColor; }
     void SetColor(unsigned int);
-    float QRemappingIndex() const;
+    float QRemappingIndex() const {
+        if ((uiFlags & 2) != 0)
+            return fRemappingIndex;
+        return FLT_MAX;
+    }
     void SetRemappingIndex(float);
     bool QPlayable() const { return uiFlags & 1; }
     void SetPlayable(bool);

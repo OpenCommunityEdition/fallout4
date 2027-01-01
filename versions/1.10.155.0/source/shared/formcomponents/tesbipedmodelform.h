@@ -22,7 +22,7 @@ public:
     virtual void InitComponent(TESForm *apOwner);
     virtual void CopyComponent(BaseFormComponent *apCopyFC);
     static TESBipedModelForm *GetFormAsBipedModel(TESForm *apForm);
-    const char *GetBipedConstraint();
+    const char *GetBipedConstraint() { return ConstraintTemplate.GetModel(); }
     const char *GetIcon(SEX aeSex);
     static const char *GetIcon(TESForm *apObj, TESObjectREFR *apRef);
     const char *GetMessageIcon(SEX aeSex);

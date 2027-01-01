@@ -238,10 +238,9 @@ public:
 
     int VSPrintF(const T *apFormat, va_list aList) {
         T acBuffer[4096];
-        if (BSstrlen(apFormat) > sizeof(acBuffer)) {
-            BSASSERT(785, false, "String passed to VSPrintF has overflowed its max size");
+        BSASSERT(785, BSstrlen(apFormat) <= sizeof(acBuffer), "String passed to VSPrintF has overflowed its max size");
+        if (BSstrlen(apFormat) > sizeof(acBuffer))
             const_cast<T *>(apFormat)[sizeof(acBuffer) - 1] = 0;
-        }
         int iResult = vsprintf_s(acBuffer, sizeof(acBuffer), apFormat, aList);
         BSASSERT(795, iResult >= 0, "String processing error.");
         Set(acBuffer);

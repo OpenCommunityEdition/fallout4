@@ -69,7 +69,14 @@ struct hknpSpaceSplitterData {
         __int64 m_values[4];
     };
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hknpSpaceSplitterData);
-    void reset();
+    void reset() {
+        for (unsigned int i = 0; i < 16; ++i) {
+            m_cellCenter[i].m_values[0] = 0;
+            m_cellCenter[i].m_values[1] = 0;
+            m_cellCenter[i].m_values[2] = 0;
+            m_cellCenter[i].m_values[3] = 0;
+        }
+    }
     Int64Vector4 m_cellCenter[16];
 };
 

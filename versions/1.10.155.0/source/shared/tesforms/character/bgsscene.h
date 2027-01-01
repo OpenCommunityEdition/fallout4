@@ -303,7 +303,9 @@ public:
     bool QRadioStationActive() const { return (uiFlags & 0x80) ? true : false; }
     bool QBroadCastScene() const { return (uiFlags & 0x100) ? true : false; }
     bool QPauseActorsCurrentSceneinDialogue() const;
-    bool QAllowDialogueCamera() const;
+    bool QAllowDialogueCamera() const {
+        return QPlayerDialogueScene() ? !((uiFlags & 0x800) ? true : false) : ((uiFlags & 0x800) ? true : false);
+    }
     bool QNoFollowerIdleChatter() const { return (uiFlags & 0x1000) ? true : false; }
     bool QLookAhead() const { return (uiFlags & 0x400) ? true : false; }
     void SetLookAhead(bool abFlag) {
@@ -340,7 +342,11 @@ public:
         else
             DialogueCameraDistanceOverrideMap.SetAt(this, afDistance);
     }
-    float GetMaxDialogueDistanceRaw();
+    float GetMaxDialogueDistanceRaw() {
+        float fdistance = 0.0f;
+        PlayerDialogueDistanceOverrideMap.GetAt(this, fdistance);
+        return fdistance;
+    }
     float GetMaxDialogueDistance();
     void SetMaxDialogueDistance(float afDistance) {
         if (afDistance <= 0.0f)

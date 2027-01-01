@@ -97,10 +97,13 @@ public:
     void SetTryPlayThroughController(bool);
     void SetVoiceCausesDucking(bool);
     void SetVoiceAvoidsDucking(bool);
-    void SetReverbSendLevel(unsigned char aNewLevel);
+    void SetReverbSendLevel(unsigned char aNewLevel) {
+        uiFlags &= 0xFFFFFF;
+        uiFlags |= aNewLevel << 24;
+    }
     void SetStaticAttenuation(unsigned short);
     const BGSSoundOutput::DynamicAttenuationCharacteristics *QAttenuation() const;
-    float GetMaxAudibleDistance() const;
+    float GetMaxAudibleDistance() const { return pAttenuation ? pAttenuation->GetMaxDistance() : FLT_MAX; }
 protected:
     virtual bool DoGetUsesHRTF() const;
     virtual bool DoGetHasSpeakerBias() const;

@@ -24,7 +24,7 @@ public:
     NiDirectionalLight();
     const NiPoint3 &GetWorldDirection() const;
     const NiColor &GetEffectColor() const { return kEffectColor; }
-    void SetEffectColor(const NiColor &aColor);
+    void SetEffectColor(const NiColor &aColor) { kEffectColor = aColor; }
 protected:
     virtual void UpdateWorldData(NiUpdateData *apData);
 #ifdef BETAVERSION

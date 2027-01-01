@@ -55,7 +55,11 @@ public:
     virtual void LoadGame(BGSLoadFormBuffer *apLoadGameBuffer);
     virtual void InitLoadGame(BGSLoadFormBuffer *apLoadGameBuffer);
     static const BGSRelationship *GetRelationship(const TESNPC *apNPC1, const TESNPC *apNPC2);
-    static unsigned __int64 GetRelationshipKey(unsigned int apNPC1, unsigned int apNPC2);
+    static unsigned __int64 GetRelationshipKey(unsigned int apNPC1, unsigned int apNPC2) {
+        if (apNPC1 < apNPC2)
+            BSSwap(apNPC1, apNPC2);
+        return (static_cast<unsigned __int64>(apNPC1) << 32) | apNPC2;
+    }
     static unsigned __int64 GetRelationshipKey(const TESNPC *apNPC1, const TESNPC *apNPC2);
     static void ClearRelationshipMap();
     static const char *pRelationshipText[9];

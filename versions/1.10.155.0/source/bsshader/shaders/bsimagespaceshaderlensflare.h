@@ -35,7 +35,17 @@ struct BSLensFlareSpriteData {
         ROTATES = 1,
         SHRINKS,
     };
-    BSLensFlareSpriteData();
+    BSLensFlareSpriteData() {
+        Color.r = 1.0f;
+        Color.g = 1.0f;
+        Color.b = 1.0f;
+        fWidth = 0.1f;
+        fHeight = 0.1f;
+        fPosition = 1.0f;
+        fAngularFade = 0.0f;
+        fOpacity = 1.0f;
+        uiFlags = ROTATES;
+    }
     NiColor Color;  // 0x0
     float fWidth;  // 0xc
     float fHeight;  // 0x10
@@ -67,7 +77,7 @@ class BSLensFlareRenderData {
 public:
     BSLensFlareRenderData();
     const BSLensFlareSpriteRenderData * QSprite(int) const;
-    BSTArray<NiPointer<BSLensFlareSpriteRenderData>, BSTArrayHeapAllocator> & QSprites();
+    BSTArray<NiPointer<BSLensFlareSpriteRenderData>, BSTArrayHeapAllocator> & QSprites() { return Sprites; }
     void LoadTextures();
     void ClearTextures();
     float FadeDistRadiusScale;  // 0x0
@@ -105,7 +115,7 @@ public:
     static void InitLensFlare();
     static void ShutdownLensFlare();
     static void SetSolarLensFlareDO(BSLensFlareRenderData * apSolarLensFlare_DO);
-    static void SetWeatherColor(const NiColor & aColor);
+    static void SetWeatherColor(const NiColor & aColor) { WeatherColor = aColor; }
 private:
     void SetupStaticParameters();
     bool SetupLensFlare(const NiCamera & arCamera, const BSLight * apLight);

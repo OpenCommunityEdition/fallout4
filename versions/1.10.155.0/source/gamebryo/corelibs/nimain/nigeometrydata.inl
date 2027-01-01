@@ -23,3 +23,19 @@ inline unsigned short NiGeometryData::GetActiveVertexCount() const {
 inline NiAdditionalGeometryData *NiGeometryData::GetAdditionalGeometryData() const {
     return m_spAdditionalGeomData;
 }
+
+inline NiGeometryData::DataFlags NiGeometryData::GetNormalBinormalTangentMethod() const {
+    return (DataFlags)(m_usDataFlags & NBT_METHOD_MASK);
+}
+
+inline void NiGeometryData::SetNormalBinormalTangentMethod(DataFlags eNBTMethod) {
+    m_usDataFlags = (m_usDataFlags & ~NBT_METHOD_MASK) | (unsigned short)eNBTMethod;
+}
+
+inline unsigned short NiGeometryData::GetTextureSets() const {
+    return m_usDataFlags & TEXTURE_SET_MASK;
+}
+
+inline void NiGeometryData::SetNumTextureSets(unsigned short usNumTextureSets) {
+    m_usDataFlags = (m_usDataFlags & ~TEXTURE_SET_MASK) | (usNumTextureSets & TEXTURE_SET_MASK);
+}

@@ -1,4 +1,5 @@
 #pragma once
+#include "gamebryo/corelibs/nisystem/nimemorydefines.h"
 
 class NiObjectGroup {
 public:
@@ -14,3 +15,5 @@ private:
     void *m_pvFree;
     unsigned int m_uiRefCount;
 };
+
+#include "gamebryo/corelibs/nimain/niobjectgroup.inl"

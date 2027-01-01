@@ -33,8 +33,8 @@ public:
     virtual void SetAutoCalc(bool abAC);
     unsigned short GetActorLevel();
     virtual float GetActorValue(const ActorValueInfo &arInfo) const;
-    virtual float GetPermanentActorValue(const ActorValueInfo &arInfo) const;
-    virtual float GetBaseActorValue(const ActorValueInfo &arInfo) const;
+    virtual float GetPermanentActorValue(const ActorValueInfo &arInfo) const { return GetActorValue(arInfo); }
+    virtual float GetBaseActorValue(const ActorValueInfo &arInfo) const { return GetActorValue(arInfo); }
     virtual void SetBaseActorValue(const ActorValueInfo &arInfo, float afValue);
     virtual void ModActorValue(ACTOR_VALUE_MODIFIER, const ActorValueInfo &, float) {}
     virtual bool GetIsPlayerOwner() const;

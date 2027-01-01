@@ -63,8 +63,8 @@ protected:
     bhkNPCollisionObjectBase();
     void SetField(unsigned short, unsigned short, unsigned short);
     unsigned short GetField(unsigned short, unsigned short) const;
-    void SetBit(bool bVal, unsigned short uMask);
-    bool GetBit(unsigned short uMask) const;
+    void SetBit(bool bVal, unsigned short uMask) { m_uFlags.SetBit(bVal, uMask); }
+    bool GetBit(unsigned short uMask) const { return (m_uFlags.QFlags() & uMask) != 0; }
     void NotifyTransChange(unsigned int auiFlags);
     void SetSceneGraphTransformAndNotify(const NiTransform &arTransf);
 public:
@@ -99,14 +99,14 @@ public:
     virtual bool RegisterStreamables(NiStream &arStream);
     virtual void SaveBinary(NiStream &arStream);
     static NiObject *CreateObject();
-    void SetReset(bool abTF);
+    void SetReset(bool abTF) { m_uFlags.SetBit(abTF, 64); }
     bool QReset() const;
     bool QSyncOnUpdate() const;
-    void SetSyncOnUpdate(bool abTF);
+    void SetSyncOnUpdate(bool abTF) { m_uFlags.SetBit(abTF, 128); }
     bool QDismemberedLimb() const;
-    void SetDismemberdLimb(bool abTF);
+    void SetDismemberdLimb(bool abTF) { m_uFlags.SetBit(abTF, 2048); }
     bool QAnimTargeted() const;
-    void SetAnimTargeted(bool abTF);
+    void SetAnimTargeted(bool abTF) { m_uFlags.SetBit(abTF, 1024); }
     void SetMotionType(hknpMotionPropertiesId::Preset aeType) const;
     void ForceNoSync();
     bhkNPCollisionObject(unsigned int auiSystemBodyIdx, bhkPhysicsSystem &arSystem);

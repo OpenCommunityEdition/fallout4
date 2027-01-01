@@ -81,3 +81,5 @@ protected:
     NiRect<float> m_kPort;
     float m_fLODAdjust;
 };
+
+#include "gamebryo/corelibs/nimain/nicamera.inl"

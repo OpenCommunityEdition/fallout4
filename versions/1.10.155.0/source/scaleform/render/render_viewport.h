@@ -16,9 +16,14 @@ public:
     void SetScissorRect(int, int, int, int);
     bool IsValid() const { return BufferWidth != 0 && BufferHeight != 0; }
     bool GetCullRectF(Scaleform::Render::Rect<float> *, bool) const;
-    static float scaleX(int, int, float);
-    static float scaleY(int, int, float);
-    bool operator==(const Scaleform::Render::Viewport &) const;
+    static float scaleX(int aiValue, int aiValue2, float afValue) { return (afValue + 1.0f) * static_cast<float>(aiValue2) * 0.5f; }
+    static float scaleY(int aiValue, int aiValue2, float afValue) { return (1.0f - afValue) * static_cast<float>(aiValue2) * 0.5f; }
+    bool operator==(const Scaleform::Render::Viewport &arViewport) const {
+        return BufferWidth == arViewport.BufferWidth && BufferHeight == arViewport.BufferHeight && Left == arViewport.Left &&
+            Top == arViewport.Top && Width == arViewport.Width && Height == arViewport.Height &&
+                ScissorLeft == arViewport.ScissorLeft && ScissorTop == arViewport.ScissorTop &&
+                    ScissorWidth == arViewport.ScissorWidth && ScissorHeight == arViewport.ScissorHeight && Flags == arViewport.Flags;
+    }
     bool operator!=(const Scaleform::Render::Viewport &) const;
     void SetStereoViewport(unsigned int);
     int BufferWidth;  // 0x0

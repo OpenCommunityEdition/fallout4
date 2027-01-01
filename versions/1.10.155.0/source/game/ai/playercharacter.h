@@ -6,6 +6,7 @@
 #include "bscore/bstarray.h"
 #include "bscore/bstevent.h"
 #include "bscore/bsthashmap.h"
+#include "bscore/bstimer.h"
 #include "bscore/bstoptional.h"
 #include "bscore/bstsmallarray.h"
 #include "bscore/bstvalueevent.h"
@@ -38,6 +39,8 @@ class ActiveEffect;
 class Actor;
 class ActorValueInfo;
 class AimModel;
+extern BSTimer appTimer;
+
 class AlchemyItem;
 class BGSConstructibleObject;
 class BGSEquipIndex;
@@ -669,7 +672,10 @@ struct PlayerCoverData {
 };
 
 struct PLAYER_TARGET_LOC {
-    PLAYER_TARGET_LOC();
+    PLAYER_TARGET_LOC()
+        : pWorld(0), pInterior(0), pTransitionTel(0), Location(NiPoint3::ZERO), Angle(NiPoint3::ZERO), pWalkThroughDoor(0), pfnArrivalFunc(0), iArrivalFuncData(0),
+          hFurnitureRef(BSUntypedPointerHandle<>::hNull), hFastTravelMarker(BSUntypedPointerHandle<>::hNull), fFastTravelDist(0.0f), bResetWeather(false),
+          bAllowAutoSave(true), bPreventLoadMenu(false), bSkyTransition(false), bIsValid(true) {}
     bool QIsValid() const { return bIsValid; }
     void SaveData(BGSSaveFormBuffer * apSaveGameBuffer) const;
     void LoadData(BGSLoadFormBuffer * apLoadGameBuffer);
@@ -1243,10 +1249,10 @@ public:
     COMMAND_TYPE QCurrentTargetCommandType() const { return eCurrentCommand; }
     void ClearCurrentTargetCommandType();
     COMMAND_TYPE QCommandType() const;
-    void ClearCommandType();
+    void ClearCommandType() { PlayerCurrentCommandType.SetValueIfDifferent(COMMAND_NONE); }
     float QCommandTimer() const;
     void SetCommandTimer(float afTimer) { fCommandTimer = afTimer; }
-    void UpdateCommandTimer() { fCommandTimer -= BSTimer::GetCurrentGlobalTimer().QDelta(); }
+    void UpdateCommandTimer() { fCommandTimer -= appTimer.QDeltaSeconds(); }
     void SayCommand();
     void EvaluateAndSetCommandTypeForTarget(TESObjectREFR * apTarget);
     COMMAND_TYPE EvaluateForCommandType(Actor * apActor, TESObjectREFR * apTarget) const;
@@ -1310,7 +1316,7 @@ public:
     BGSTextureSet * QComplexionTextureSet() const;
     void SetCharGenRace(TESRace * apRace) { pCharGenRace = apRace; }
     TESRace * QCharGenRace() const { return pCharGenRace; }
-    virtual bool QCanUpdateSync() const;
+    virtual bool QCanUpdateSync() const { return !bPositioning; }
     void RefreshMagicForUI();
     bool IsPlayerMovingIntoNewSpace() { return bPositioning || bTransporting; }
     unsigned char QPerkCount() const { return _PerkCount; }

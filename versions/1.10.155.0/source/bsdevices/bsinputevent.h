@@ -258,3 +258,31 @@ class BSInputEventSingleUser : public BSInputEventReceiver, public BSInputEventU
 protected:
     virtual void PerformInputProcessing(const InputEvent * apQueueHead);
 };
+
+inline void BSInputEventUser::HandleInputEvent(const InputEvent *apEvent) {
+    if (InputEventHandlingEnabled && apEvent && !apEvent->QStopped() && ShouldHandleEvent(apEvent)) {
+        switch (apEvent->QEventType()) {
+        case IET_BUTTON:
+            HandleEvent(static_cast<const ButtonEvent *>(apEvent));
+            break;
+        case IET_CHAR:
+            HandleEvent(static_cast<const CharacterEvent *>(apEvent));
+            break;
+        case IET_MOUSE_MOVE:
+            HandleEvent(static_cast<const MouseMoveEvent *>(apEvent));
+            break;
+        case IET_CURSOR_MOVE:
+            HandleEvent(static_cast<const CursorMoveEvent *>(apEvent));
+            break;
+        case IET_THUMBSTICK:
+            HandleEvent(static_cast<const ThumbstickEvent *>(apEvent));
+            break;
+        case IET_DEVICE_CONNECT:
+            HandleEvent(static_cast<const DeviceConnectEvent *>(apEvent));
+            break;
+        case IET_KINECT:
+            HandleEvent(static_cast<const KinectEvent *>(apEvent));
+            break;
+        }
+    }
+}

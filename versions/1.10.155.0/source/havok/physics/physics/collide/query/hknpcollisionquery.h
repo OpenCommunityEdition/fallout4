@@ -123,6 +123,7 @@ struct hknpRayCastQuery : public hknpCollisionQuery {
     hkFlags<hkcdRayQueryFlags::Enum, unsigned int> m_flags;
 };
 
+// HK_SOURCE_STATE is set for the objects that were built from older sources than the rest: 1 for the oldest, 2 for those in between.
 struct hknpShapeCastQuery : public hknpCollisionQuery {
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hknpShapeCastQuery);
     hknpShapeCastQuery(const hknpBody &body, const hkVector4f &end);
@@ -131,7 +132,9 @@ struct hknpShapeCastQuery : public hknpCollisionQuery {
         m_body = 0;
         m_accuracy = 0.001f;
         m_startTolerance = 0.0f;
+#if HK_SOURCE_STATE != 1
         m_hitTolerance = 0.0f;
+#endif
         m_ray.setEndPoints(start, end, hkSimdFloat32::getConstant<HK_QUADREAL_1>());
     }
     hknpShapeCastQuery() {
@@ -139,13 +142,17 @@ struct hknpShapeCastQuery : public hknpCollisionQuery {
         m_body = 0;
         m_accuracy = 0.001f;
         m_startTolerance = 0.0f;
+#if HK_SOURCE_STATE != 1
         m_hitTolerance = 0.0f;
+#endif
     }
     hkPadSpu<const hknpShape *> m_shape;
     hkcdRay m_ray;
     hkPadSpu<float> m_accuracy;
     hkPadSpu<float> m_startTolerance;
+#if HK_SOURCE_STATE != 1
     hkPadSpu<float> m_hitTolerance;
+#endif
     hkPadSpu<const hknpBody *> m_body;
 };
 

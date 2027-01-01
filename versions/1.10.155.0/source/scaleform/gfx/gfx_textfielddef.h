@@ -28,43 +28,108 @@ struct TextFieldDef : public Scaleform::GFx::CharacterDef {
     TextFieldDef();
     virtual ~TextFieldDef();
     virtual Scaleform::GFx::CharacterDef::CharacterDefType GetType() const { return Scaleform::GFx::CharacterDef::TextField; }
-    void SetWordWrap(bool);
+    void SetWordWrap(bool abValue) {
+        if (abValue)
+            Flags |= Use_Bitmap;
+        else
+            Flags &= ~Use_Bitmap;
+    }
     void ClearWordWrap();
     bool IsWordWrap() const { return Flags & 1; }
-    void SetMultiline(bool);
+    void SetMultiline(bool abValue) {
+        if (abValue)
+            Flags |= Use_Gradient;
+        else
+            Flags &= ~Use_Gradient;
+    }
     void ClearMultiline();
     bool IsMultiline() const { return (Flags >> 1) & 1; }
-    void SetPassword(bool);
+    void SetPassword(bool abValue) {
+        if (abValue)
+            Flags |= Use_SoundSample;
+        else
+            Flags &= ~Use_SoundSample;
+    }
     void ClearPassword();
     bool IsPassword() const { return (Flags >> 2) & 1; }
-    void SetReadOnly(bool);
+    void SetReadOnly(bool abValue) {
+        if (abValue)
+            Flags |= 8;
+        else
+            Flags &= ~0x8;
+    }
     void ClearReadOnly();
     bool IsReadOnly() const { return (Flags >> 3) & 1; }
-    void SetAutoSize(bool);
+    void SetAutoSize(bool abValue) {
+        if (abValue)
+            Flags |= 0x10;
+        else
+            Flags &= ~0x10;
+    }
     void ClearAutoSize();
     bool IsAutoSize() const { return (Flags >> 4) & 1; }
-    void SetSelectable(bool);
+    void SetSelectable(bool abValue) {
+        if (abValue)
+            Flags |= 0x20;
+        else
+            Flags &= ~0x20;
+    }
     void ClearSelectable();
     bool IsSelectable() const { return (Flags >> 5) & 1; }
-    void SetBorder(bool);
+    void SetBorder(bool abValue) {
+        if (abValue)
+            Flags |= 0x40;
+        else
+            Flags &= ~0x40;
+    }
     void ClearBorder();
     bool IsBorder() const { return (Flags >> 6) & 1; }
-    void SetHtml(bool);
+    void SetHtml(bool abValue) {
+        if (abValue)
+            Flags |= 0x80;
+        else
+            Flags &= ~0x80;
+    }
     void ClearHtml();
     bool IsHtml() const { return (Flags >> 7) & 1; }
-    void SetUseDeviceFont(bool);
+    void SetUseDeviceFont(bool abValue) {
+        if (abValue)
+            Flags |= 0x100;
+        else
+            Flags &= ~0x100;
+    }
     void ClearUseDeviceFont();
     bool DoesUseDeviceFont() const { return (Flags >> 8) & 1; }
-    void SetHasLayout(bool);
+    void SetHasLayout(bool abValue) {
+        if (abValue)
+            Flags |= 0x200;
+        else
+            Flags &= ~0x200;
+    }
     void ClearHasLayout();
     bool HasLayout() const { return (Flags >> 9) & 1; }
-    void SetAAForReadability(bool);
+    void SetAAForReadability(bool abValue) {
+        if (abValue)
+            Flags |= 0x400;
+        else
+            Flags &= ~0x400;
+    }
     void ClearAAForReadability();
     bool IsAAForReadability() const { return (Flags >> 10) & 1; }
-    void SetEmptyTextDef(bool);
+    void SetEmptyTextDef(bool abValue) {
+        if (abValue)
+            Flags |= 0x800;
+        else
+            Flags &= ~0x800;
+    }
     void ClearEmptyTextDef();
     bool IsEmptyTextDef() const { return (Flags >> 11) & 1; }
-    void SetWasStatic(bool);
+    void SetWasStatic(bool abValue) {
+        if (abValue)
+            Flags |= 0x1000;
+        else
+            Flags &= ~0x1000;
+    }
     void ClearWasStatic();
     bool WasStatic() const { return (Flags >> 12) & 1; }
     void InitEmptyTextDef();
@@ -120,10 +185,20 @@ class StaticTextDef : public Scaleform::GFx::CharacterDef {
 public:
     StaticTextDef();
     virtual Scaleform::GFx::CharacterDef::CharacterDefType GetType() const { return Scaleform::GFx::CharacterDef::StaticText; }
-    void SetAAForReadability(bool);
+    void SetAAForReadability(bool abValue) {
+        if (abValue)
+            Flags |= Use_Bitmap;
+        else
+            Flags &= ~Use_Bitmap;
+    }
     void ClearAAForReadability();
     bool IsAAForReadability() const { return Flags & 1; }
-    void SetHasInstances(bool);
+    void SetHasInstances(bool abValue) {
+        if (abValue)
+            Flags |= Use_Gradient;
+        else
+            Flags &= ~Use_Gradient;
+    }
     void ClearHasInstances();
     bool HasInstances() const { return (Flags >> 1) & 1; }
     void Read(Scaleform::GFx::LoadProcess *, Scaleform::GFx::TagType);

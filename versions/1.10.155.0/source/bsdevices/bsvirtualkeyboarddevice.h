@@ -4,7 +4,16 @@
 class BSVirtualKeyboardDevice : public BSKeyboardDevice {
 public:
     struct kbInfo {
-        kbInfo();
+        kbInfo() :
+            pDefault(0),
+            pfCbDone(0),
+            pfCbUserCancel(0),
+            pCbData(0),
+            maxLen(64),
+            vOffset(0),
+            LengthIndicatorVisibility(false),
+            IsPasswordField(false) {
+        }
         const char * pDefault;  // 0x0
         void (*pfCbDone)(void *, const char *);  // 0x8
         void (*pfCbUserCancel)(void *, const char *);  // 0x10

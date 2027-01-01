@@ -105,7 +105,7 @@ public:
     virtual void ClearData();
 #ifndef BETAVERSION
     virtual const char *GetFormEditorID() const;
-    virtual bool SetFormEditorID(const char *);
+    virtual bool SetFormEditorID(const char *apEditorID);
 #endif
     virtual TESForm *CreateDuplicateForm(bool abCreateEditorID, BSTHashMap<TESForm *, TESForm *, BSTDefaultScatterTable> *apCopyMap);
     virtual bool Load(TESFile *apFile);

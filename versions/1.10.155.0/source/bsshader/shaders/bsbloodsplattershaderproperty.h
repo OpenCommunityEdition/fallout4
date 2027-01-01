@@ -31,7 +31,7 @@ public:
     void SetClampNI(BSGraphics::TextureAddressMode);
     NiTexture * QTexture(unsigned int auiIndex) const;
     void SetTexture(unsigned int auiIndex, NiTexture * apTex);
-    float GetAlpha() const;
+    float GetAlpha() const { return *pfFadeAlpha * fAlpha; }
     void SetAlphaSource(float * pfAlphaSource) { pfFadeAlpha = pfAlphaSource; }
     static void SetFadeSourceRecurse(NiAVObject * apObject, float * apfAlphaSource);
     static const NiRTTI ms_RTTI;

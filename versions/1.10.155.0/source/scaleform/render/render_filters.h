@@ -89,8 +89,12 @@ class ColorMatrixFilter : public Scaleform::Render::Filter {
 public:
     ColorMatrixFilter();
     virtual ~ColorMatrixFilter();
-    float & operator[](unsigned int);
-    float operator[](unsigned int) const;
+    float &operator[](unsigned int auiValue) { return MatrixData[auiValue]; }
+    float operator[](unsigned int auiValue) const {
+        if (auiValue < 20)
+            return MatrixData[auiValue];
+        return 0.0f;
+    }
     virtual Scaleform::Render::Filter * Clone(Scaleform::MemoryHeap *) const;
     Scaleform::Render::ColorMatrixFilter & operator=(const Scaleform::Render::ColorMatrixFilter &);
     virtual bool IsContributing() const;

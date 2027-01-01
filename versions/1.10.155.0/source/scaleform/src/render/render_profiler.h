@@ -11,7 +11,7 @@ namespace Scaleform {
 
 namespace Render {
 
-#ifndef BETAVERSION  // for the beta they are in scaleform/render/render_profiler.h
+#ifdef SF_BUILD_SHIPPING  // otherwise they are in scaleform/render/render_profiler.h
 class ProfileModifierOverdraw : public Scaleform::Render::ProfileModifier {
 public:
     ProfileModifierOverdraw();

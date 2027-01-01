@@ -41,7 +41,8 @@ public:
 
 class ExtraCombinedRefs : public BSExtraData {
 public:
-    ExtraCombinedRefs(unsigned int auiInitialRefCount, unsigned int auiInitialKeyCount);
+    ExtraCombinedRefs(unsigned int auiInitialRefCount, unsigned int auiInitialKeyCount)
+        : BSExtraData(EXTRA_CELL_COMBINEDREFS), CombinedRefIDMap(auiInitialRefCount), KeyA(auiInitialKeyCount) {}
     void Clear();
     BSTHashMap<unsigned int, unsigned int, BSTDefaultScatterTable> CombinedRefIDMap;
     BSTArray<unsigned int, BSTArrayHeapAllocator> KeyA;
@@ -50,7 +51,7 @@ public:
 
 class ExtraPreVisRefs : public BSExtraData {
 public:
-    ExtraPreVisRefs(unsigned int auiInitialRefCount);
+    ExtraPreVisRefs(unsigned int auiInitialRefCount) : BSExtraData(EXTRA_CELL_PREVISREFS), PreVisRefIDSet(auiInitialRefCount) {}
     void Clear();
     BSTSet<unsigned int, BSTScatterTableDefaultHashPolicy> PreVisRefIDSet;
 };
@@ -149,7 +150,7 @@ public:
 class ExtraGIDBuffer : public BSExtraData {
 public:
     ExtraGIDBuffer() : BSExtraData(EXTRA_GID_BUFFER), pBuffer(0), uiBufferSize(0) {}
-    virtual ~ExtraGIDBuffer();
+    virtual ~ExtraGIDBuffer() { delete[] pBuffer; }
     unsigned char *pBuffer;
     unsigned int uiBufferSize;
 };

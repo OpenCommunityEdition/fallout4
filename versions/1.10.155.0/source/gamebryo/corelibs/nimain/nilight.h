@@ -57,3 +57,5 @@ protected:
     NiBound ModelBound;
     void *m_pvRendererData;
 };
+
+#include "gamebryo/corelibs/nimain/nilight.inl"

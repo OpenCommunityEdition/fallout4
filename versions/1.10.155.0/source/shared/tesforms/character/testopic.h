@@ -152,7 +152,7 @@ public:
 #ifndef BETAVERSION
     virtual unsigned int GetFormEditorIDLength() const { return cFormEditorID.QLength(); }
     virtual const char *GetFormEditorID() const;
-    virtual bool SetFormEditorID(const char *);
+    virtual bool SetFormEditorID(const char *apEditorID);
 #endif
     BGSDialogueBranch *QOwnerBranch() const { return pOwnerBranch; }
     void SetOwnerBranch(BGSDialogueBranch *apBranch);

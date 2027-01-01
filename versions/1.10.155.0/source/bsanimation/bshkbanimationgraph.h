@@ -97,50 +97,42 @@ public:
     static void operator delete(void * ptr);
     BShkbAnimationGraph(unsigned __int64 auiHolderID, bool abSetupBoneLOD);
     virtual ~BShkbAnimationGraph();
-    bool Init(const char * apFilename) { return InitImpl(apFilename); }
-    bool Activate() { return ActivateImpl(); }
-    const BSFixedString & GetProjectName() const { return GetProjectNameImpl(); }
-    void Update(const BSAnimationUpdateData & arUpdateData) { UpdateImpl(arUpdateData); }
+    bool Init(const char * apFilename);
+    bool Activate();
+    const BSFixedString & GetProjectName() const;
+    void Update(const BSAnimationUpdateData & arUpdateData);
     bool ShouldBroadcastEvents();
 
-    void BroadcastQueuedEvents(const BSScrapArray<BSTTuple<BSFixedString, BSFixedString> > & arEvents) {
-        BroadcastQueuedEventsImpl(arEvents);
-    }
+    void BroadcastQueuedEvents(const BSScrapArray<BSTTuple<BSFixedString, BSFixedString> > & arEvents);
 
-    void Generate(BSScrapArray<BSTTuple<BSFixedString, BSFixedString> > * apEventQueue) { GenerateImpl(apEventQueue); }
+    void Generate(BSScrapArray<BSTTuple<BSFixedString, BSFixedString> > * apEventQueue);
 
-    void ReceiveChannels(const BSTArray<BSTSmartPointer<BSAnimationGraphChannel, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator> & arChannelA) {
-        ReceiveChannelsImpl(arChannelA);
-    }
+    void ReceiveChannels(const BSTArray<BSTSmartPointer<BSAnimationGraphChannel, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator> & arChannelA);
 
-    bool ReceiveRequest(const BSFixedString & arRequest, BSScrapArray<BSTTuple<BSFixedString, BSFixedString> > * apEventQueue) {
-        return ReceiveRequestImpl(arRequest, apEventQueue);
-    }
+    bool ReceiveRequest(const BSFixedString & arRequest, BSScrapArray<BSTTuple<BSFixedString, BSFixedString> > * apEventQueue);
 
-    bool ClearCachedEvent(const BSFixedString & arg0) { return ClearCachedEventImpl(arg0); }
-    void PublishChannels(BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 32> & arChannels) { PublishChannelsImpl(arChannels); }
+    bool ClearCachedEvent(const BSFixedString & arg0);
+    void PublishChannels(BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 32> & arChannels);
 
-    bool QueryAnimations(float afDeltaTime, BSTObjectArena<AnimationGraphData::WeightedClipData, BSTObjectArenaScrapAlloc, 32> & arAnimationsA) const {
-        return QueryAnimationsImpl(afDeltaTime, arAnimationsA);
-    }
+    bool QueryAnimations(float afDeltaTime, BSTObjectArena<AnimationGraphData::WeightedClipData, BSTObjectArenaScrapAlloc, 32> & arAnimationsA) const;
 
-    void SetTarget(NiAVObject & arRoot, const bool abMapBonesC) { SetTargetImpl(arRoot, abMapBonesC); }
-    NiAVObject * GetTarget() const { return GetTargetImpl(); }
-    bool GetState(BSFixedString & arState) const { return GetStateImpl(arState); }
-    bool Save(IAnimationStreamWrite & arWriteTo, bool abSaveClipInfo) const { return SaveImpl(arWriteTo, abSaveClipInfo); }
-    bool Load(IAnimationStreamRead & arReadFrom) { return LoadImpl(arReadFrom); }
-    bool Deactivate(BSScrapArray<BSTTuple<BSFixedString, BSFixedString> > * apEventQueue) { return DeactivateImpl(apEventQueue); }
-    const BSFixedString & GetGraphType() const { return GetGraphTypeImpl(); }
-    void SceneGraphChanged() { SceneGraphChangedImpl(); }
-    bool GetRootTransform(NiTransform & arTransf) const { return GetRootTransformImpl(arTransf); }
-    void SyncFromTarget() { SyncFromTargetImpl(); }
-    unsigned __int64 GetHolderID() const { return GetHolderIDImpl(); }
+    void SetTarget(NiAVObject & arRoot, const bool abMapBonesC);
+    NiAVObject * GetTarget() const;
+    bool GetState(BSFixedString & arState) const;
+    bool Save(IAnimationStreamWrite & arWriteTo, bool abSaveClipInfo) const;
+    bool Load(IAnimationStreamRead & arReadFrom);
+    bool Deactivate(BSScrapArray<BSTTuple<BSFixedString, BSFixedString> > * apEventQueue);
+    const BSFixedString & GetGraphType() const;
+    void SceneGraphChanged();
+    bool GetRootTransform(NiTransform & arTransf) const;
+    void SyncFromTarget();
+    unsigned __int64 GetHolderID() const;
 
     template <class T>
-    bool SetVariable(const BSFixedString &arVarName, const T &arVal) { return SetVariableImpl(arVarName, arVal); }
+    bool SetVariable(const BSFixedString &arVarName, const T &arVal);
 
     template <class T>
-    bool GetVariable(const BSFixedString &arVarName, T &arVal) const { return GetVariableImpl(arVarName, arVal); }
+    bool GetVariable(const BSFixedString &arVarName, T &arVal) const;
 
     hkbVariableValue * GetVariableSlot(const BSFixedString & arVarName) const;
     hkbCharacter & QCharacter() const { return const_cast<hkbCharacter &>(CharacterInstance); }
@@ -314,3 +306,5 @@ private:
     bool bFootIKEnabled;  // 0x3c9
     bool bQueuedRelinkGlobalTransitions;  // 0x3ca
 };
+
+#include "bsanimation/bsanimationgraphpublicfunctions.inl"

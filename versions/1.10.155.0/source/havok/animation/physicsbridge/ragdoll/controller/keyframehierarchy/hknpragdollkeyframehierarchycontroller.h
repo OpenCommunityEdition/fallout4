@@ -24,7 +24,10 @@ public:
     void updateControlData(const hknpRagdollKeyFrameHierarchyUtility::ControlData &);
     void reinitialize(int);
     void reinitialize();
-    void update(const hkQsTransformf &, float);
+    void update(const hkQsTransformf &arQsTransformf, float afValue) {
+        m_keyFrameData.m_worldFromRoot = arQsTransformf;
+        m_ragdollControl.m_deltaTime = afValue;
+    }
     virtual void driveToPose();
 private:
     void init(hknpRagdoll *, hknpWorld *, bool);

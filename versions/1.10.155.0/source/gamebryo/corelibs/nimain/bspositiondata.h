@@ -1,5 +1,6 @@
 #pragma once
 #include "gamebryo/corelibs/nimain/niextradata.h"
+#include "gamebryo/corelibs/nimain/niobjectnet.h"
 
 class BSFixedString;
 class BSGeometry;
@@ -37,7 +38,7 @@ public:
     void *QSkinningDataForWrite() { return pSkinningData; }
     unsigned int QSkinningDataSize() const;
     static BSPositionData *CreateFromEarlyVersion(BSGeometry &arGeom, NiStream &arStream);
-    static const BSPositionData *Find(const NiObjectNET *apObject);
+    static const BSPositionData *Find(const NiObjectNET *apObject) { return apObject ? (BSPositionData *)apObject->GetExtraData(TagS) : 0; }
     void RemoveFrom(NiObjectNET &);
     static const BSFixedString &Tag() { return TagS; }
     static BSPositionData *CreateFromVertexIndexData(void *apVertexData, unsigned short *apIndexData, unsigned int aNumVertex, unsigned int aNumIndices, const VertexDescInfo &arVertexDesc, bool aHasSkinData);

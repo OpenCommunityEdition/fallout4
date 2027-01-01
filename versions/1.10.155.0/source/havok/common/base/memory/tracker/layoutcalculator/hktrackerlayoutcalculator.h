@@ -52,7 +52,12 @@ struct hkTrackerLayoutTypeInfo {
 
 struct hkTrackerLayoutBlock {
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkTrackerLayoutBlock);
-    hkTrackerLayoutBlock(const hkTrackerTypeTreeNode *, const void *, unsigned __int64, int);
+    hkTrackerLayoutBlock(const hkTrackerTypeTreeNode *apTrackerTypeTreeNode, const void *apBuffer, unsigned __int64 aiValue, int aiValue2) :
+        m_type(apTrackerTypeTreeNode),
+        m_start(apBuffer),
+        m_size(aiValue),
+        m_arraySize(aiValue2) {
+    }
     const hkTrackerTypeTreeNode *m_type;
     const void *m_start;
     unsigned __int64 m_size;

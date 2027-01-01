@@ -22,7 +22,7 @@ public:
     virtual void init() {}
     virtual void step(float) {}
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkProcess);
-    hkProcess(hkBool);
+    hkProcess(hkBool aBool) : m_selectable(aBool) {}
     bool isLocalViewer() const;
     hkBool m_selectable;
     hkDisplaySerializeIStream *m_inStream;

@@ -31,7 +31,7 @@ public:
     bool QRequiresLOS() const { return Data.bRequiresLOS; }
     bool QCombatTarget() const { return Data.bCombatTarget; }
 #ifndef BETAVERSION
-    virtual bool SetFormEditorID(const char *);
+    virtual bool SetFormEditorID(const char *apEditorID);
     virtual const char *GetFormEditorID() const { return cFormEditorID.QString(); }
 #endif
     static const unsigned int uiTypeID = AORU_ID;

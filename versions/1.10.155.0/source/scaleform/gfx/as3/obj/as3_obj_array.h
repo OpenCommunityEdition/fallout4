@@ -42,9 +42,15 @@ class CompareAsNumber {
 public:
     typedef Scaleform::GFx::AS3::Impl::Triple<double, const Scaleform::GFx::AS3::Value *, unsigned long> DataType;
     typedef double KeyType;
-    CompareAsNumber(bool);
-    bool operator()(const Scaleform::GFx::AS3::Impl::Triple<double, const Scaleform::GFx::AS3::Value *, unsigned long> &, const Scaleform::GFx::AS3::Impl::Triple<double, const Scaleform::GFx::AS3::Value *, unsigned long> &) const;
-    bool Equal(const Scaleform::GFx::AS3::Impl::Triple<double, const Scaleform::GFx::AS3::Value *, unsigned long> &, const Scaleform::GFx::AS3::Impl::Triple<double, const Scaleform::GFx::AS3::Value *, unsigned long> &) const;
+    CompareAsNumber(bool desc) : Desc(desc) { }
+    bool operator()(const Scaleform::GFx::AS3::Impl::Triple<double, const Scaleform::GFx::AS3::Value *, unsigned long> & l, const Scaleform::GFx::AS3::Impl::Triple<double, const Scaleform::GFx::AS3::Value *, unsigned long> & r) const {
+        return Desc ? l.First > r.First : r.First > l.First;
+    }
+
+    bool Equal(const Scaleform::GFx::AS3::Impl::Triple<double, const Scaleform::GFx::AS3::Value *, unsigned long> & l, const Scaleform::GFx::AS3::Impl::Triple<double, const Scaleform::GFx::AS3::Value *, unsigned long> & r) const {
+        return l.First == r.First;
+    }
+
 private:
     Scaleform::GFx::AS3::Impl::CompareAsNumber & operator=(const Scaleform::GFx::AS3::Impl::CompareAsNumber &);
     const bool Desc;  // 0x0
@@ -54,9 +60,17 @@ class CompareAsString {
 public:
     typedef Scaleform::GFx::AS3::Impl::Triple<Scaleform::GFx::ASString, const Scaleform::GFx::AS3::Value *, unsigned long> DataType;
     typedef Scaleform::GFx::ASString KeyType;
-    CompareAsString(bool, bool, bool);
-    bool operator()(const Scaleform::GFx::AS3::Impl::Triple<Scaleform::GFx::ASString, const Scaleform::GFx::AS3::Value *, unsigned long> &, const Scaleform::GFx::AS3::Impl::Triple<Scaleform::GFx::ASString, const Scaleform::GFx::AS3::Value *, unsigned long> &) const;
-    bool Equal(const Scaleform::GFx::AS3::Impl::Triple<Scaleform::GFx::ASString, const Scaleform::GFx::AS3::Value *, unsigned long> &, const Scaleform::GFx::AS3::Impl::Triple<Scaleform::GFx::ASString, const Scaleform::GFx::AS3::Value *, unsigned long> &) const;
+    CompareAsString(bool desc, bool caseInsensitive, bool useLocale) : Desc(desc), CaseInsensitive(caseInsensitive), UseLocale(useLocale) {
+    }
+
+    bool operator()(const Scaleform::GFx::AS3::Impl::Triple<Scaleform::GFx::ASString, const Scaleform::GFx::AS3::Value *, unsigned long> & l, const Scaleform::GFx::AS3::Impl::Triple<Scaleform::GFx::ASString, const Scaleform::GFx::AS3::Value *, unsigned long> & r) const {
+        return Compare(l.First, r.First) < 0;
+    }
+
+    bool Equal(const Scaleform::GFx::AS3::Impl::Triple<Scaleform::GFx::ASString, const Scaleform::GFx::AS3::Value *, unsigned long> & l, const Scaleform::GFx::AS3::Impl::Triple<Scaleform::GFx::ASString, const Scaleform::GFx::AS3::Value *, unsigned long> & r) const {
+        return Compare(l.First, r.First) == 0;
+    }
+
 private:
     Scaleform::GFx::AS3::Impl::CompareAsString & operator=(const Scaleform::GFx::AS3::Impl::CompareAsString &);
     int Compare(const Scaleform::GFx::ASString &, const Scaleform::GFx::ASString &) const;
@@ -69,9 +83,15 @@ class CompareValuePtr {
 public:
     typedef Scaleform::Pair<const Scaleform::GFx::AS3::Value *, unsigned long> DataType;
     typedef Scaleform::Pair<const Scaleform::GFx::AS3::Value *, unsigned long> KeyType;
-    CompareValuePtr(Scaleform::GFx::AS3::VM &, const Scaleform::GFx::AS3::Value &, bool);
-    bool operator()(const Scaleform::Pair<const Scaleform::GFx::AS3::Value *, unsigned long> &, const Scaleform::Pair<const Scaleform::GFx::AS3::Value *, unsigned long> &) const;
-    bool Equal(const Scaleform::Pair<const Scaleform::GFx::AS3::Value *, unsigned long> &, const Scaleform::Pair<const Scaleform::GFx::AS3::Value *, unsigned long> &) const;
+    CompareValuePtr(Scaleform::GFx::AS3::VM & vm, const Scaleform::GFx::AS3::Value & func, bool desc) : Desc(desc), Vm(vm), Func(func) { }
+    bool operator()(const Scaleform::Pair<const Scaleform::GFx::AS3::Value *, unsigned long> & l, const Scaleform::Pair<const Scaleform::GFx::AS3::Value *, unsigned long> & r) const {
+        return Desc ? Compare(*r.First, *l.First) < 0 : Compare(*l.First, *r.First) < 0;
+    }
+
+    bool Equal(const Scaleform::Pair<const Scaleform::GFx::AS3::Value *, unsigned long> & l, const Scaleform::Pair<const Scaleform::GFx::AS3::Value *, unsigned long> & r) const {
+        return Compare(*l.First, *r.First) == 0;
+    }
+
     Scaleform::GFx::AS3::VM & GetVM() const { return Vm; }
 private:
     Scaleform::GFx::AS3::Impl::CompareValuePtr & operator=(const Scaleform::GFx::AS3::Impl::CompareValuePtr &);
@@ -85,9 +105,17 @@ class CompareOn {
 public:
     typedef Scaleform::Pair<const Scaleform::GFx::AS3::Value *, unsigned long> DataType;
     typedef Scaleform::Pair<const Scaleform::GFx::AS3::Value *, unsigned long> KeyType;
-    CompareOn(Scaleform::GFx::AS3::VM &, const Scaleform::ArrayDH<Scaleform::GFx::AS3::Value, 2, Scaleform::ArrayDefaultPolicy> &, const Scaleform::ArrayDH<unsigned long, 2, Scaleform::ArrayDefaultPolicy> &);
-    bool operator()(const Scaleform::Pair<const Scaleform::GFx::AS3::Value *, unsigned long> &, const Scaleform::Pair<const Scaleform::GFx::AS3::Value *, unsigned long> &) const;
-    bool Equal(const Scaleform::Pair<const Scaleform::GFx::AS3::Value *, unsigned long> &, const Scaleform::Pair<const Scaleform::GFx::AS3::Value *, unsigned long> &) const;
+    CompareOn(Scaleform::GFx::AS3::VM & vm, const Scaleform::ArrayDH<Scaleform::GFx::AS3::Value, 2, Scaleform::ArrayDefaultPolicy> & fields, const Scaleform::ArrayDH<unsigned long, 2, Scaleform::ArrayDefaultPolicy> & flags) : Vm(vm), Fields(fields), Flags(flags) {
+    }
+
+    bool operator()(const Scaleform::Pair<const Scaleform::GFx::AS3::Value *, unsigned long> & l, const Scaleform::Pair<const Scaleform::GFx::AS3::Value *, unsigned long> & r) const {
+        return Compare(*l.First, *r.First) < 0;
+    }
+
+    bool Equal(const Scaleform::Pair<const Scaleform::GFx::AS3::Value *, unsigned long> & l, const Scaleform::Pair<const Scaleform::GFx::AS3::Value *, unsigned long> & r) const {
+        return Compare(*l.First, *r.First) == 0;
+    }
+
     Scaleform::GFx::AS3::VM & GetVM() const { return Vm; }
 private:
     double Compare(const Scaleform::GFx::AS3::Value &, const Scaleform::GFx::AS3::Value &) const;
@@ -112,7 +140,11 @@ public:
     typedef Scaleform::GFx::AS3::RefCountCollector<328> Collector;
     typedef Scaleform::HashDH<unsigned __int64, Scaleform::GFx::AS3::Value, Scaleform::FixedSizeHash<unsigned __int64>, 2, Scaleform::HashNode<unsigned __int64, Scaleform::GFx::AS3::Value, Scaleform::FixedSizeHash<unsigned __int64> >, Scaleform::HashsetCachedNodeEntry<Scaleform::HashNode<unsigned __int64, Scaleform::GFx::AS3::Value, Scaleform::FixedSizeHash<unsigned __int64> >, Scaleform::HashNode<unsigned __int64, Scaleform::GFx::AS3::Value, Scaleform::FixedSizeHash<unsigned __int64> >::NodeHashF> > ValueHashDH;
     SparseArray(Scaleform::MemoryHeap *);
-    Scaleform::GFx::AS3::Impl::SparseArray & operator=(const Scaleform::GFx::AS3::Impl::SparseArray &);
+    Scaleform::GFx::AS3::Impl::SparseArray & operator=(const Scaleform::GFx::AS3::Impl::SparseArray & other) {
+        Assign(other);
+        return *this;
+    }
+
     void AppendN(unsigned __int64);
     void Append(unsigned int, const Scaleform::GFx::AS3::Value *);
     void Append(const Scaleform::GFx::AS3::Impl::SparseArray &, unsigned __int64, unsigned __int64);
@@ -134,7 +166,16 @@ public:
             RemoveMultipleAt(Length - 1, 1, opCut);
     }
     void Reverse();
-    void ShiftLeft();
+    void ShiftLeft() {
+        if (Length != 0) {
+            if (ValueA.GetSize() > 0)
+                ValueA.RemoveAt(0);
+            CutHash(0, 1, NULL);
+            Optimize();
+            --Length;
+        }
+    }
+
     unsigned __int64 GetSize() const { return Length; }
     bool IsSparse() const { return Length > ValueA.GetSize(); }
     Scaleform::GFx::AS3::AbsoluteIndex GetNextArrayIndex(Scaleform::GFx::AS3::AbsoluteIndex) const;
@@ -161,7 +202,9 @@ private:
 
 class ValuePtrCollector : public Scaleform::GFx::AS3::Impl::ArrayFunc {
 public:
-    ValuePtrCollector(Scaleform::ArrayDH<Scaleform::Pair<const Scaleform::GFx::AS3::Value *, unsigned long>, 2, Scaleform::ArrayDefaultPolicy> &);
+    ValuePtrCollector(Scaleform::ArrayDH<Scaleform::Pair<const Scaleform::GFx::AS3::Value *, unsigned long>, 2, Scaleform::ArrayDefaultPolicy> & pairs) : Pairs(pairs) {
+    }
+
     virtual void operator()(unsigned long, const Scaleform::GFx::AS3::Value &);
 private:
     Scaleform::GFx::AS3::Impl::ValuePtrCollector & operator=(const Scaleform::GFx::AS3::Impl::ValuePtrCollector &);
@@ -170,7 +213,9 @@ private:
 
 class Value2StrCollector : public Scaleform::GFx::AS3::Impl::ArrayFunc {
 public:
-    Value2StrCollector(Scaleform::GFx::AS3::VM &, Scaleform::ArrayDH<Scaleform::GFx::AS3::Impl::Triple<Scaleform::GFx::ASString, const Scaleform::GFx::AS3::Value *, unsigned long>, 2, Scaleform::ArrayDefaultPolicy> &);
+    Value2StrCollector(Scaleform::GFx::AS3::VM & vm, Scaleform::ArrayDH<Scaleform::GFx::AS3::Impl::Triple<Scaleform::GFx::ASString, const Scaleform::GFx::AS3::Value *, unsigned long>, 2, Scaleform::ArrayDefaultPolicy> & pairs) : Vm(vm), Pairs(pairs) {
+    }
+
     virtual void operator()(unsigned long, const Scaleform::GFx::AS3::Value &);
 private:
     Scaleform::GFx::AS3::Impl::Value2StrCollector & operator=(const Scaleform::GFx::AS3::Impl::Value2StrCollector &);
@@ -181,7 +226,9 @@ private:
 
 class Value2NumberCollector : public Scaleform::GFx::AS3::Impl::ArrayFunc {
 public:
-    Value2NumberCollector(Scaleform::ArrayDH<Scaleform::GFx::AS3::Impl::Triple<double, const Scaleform::GFx::AS3::Value *, unsigned long>, 2, Scaleform::ArrayDefaultPolicy> &);
+    Value2NumberCollector(Scaleform::ArrayDH<Scaleform::GFx::AS3::Impl::Triple<double, const Scaleform::GFx::AS3::Value *, unsigned long>, 2, Scaleform::ArrayDefaultPolicy> & pairs) : Pairs(pairs) {
+    }
+
     virtual void operator()(unsigned long, const Scaleform::GFx::AS3::Value &);
 private:
     Scaleform::GFx::AS3::Impl::Value2NumberCollector & operator=(const Scaleform::GFx::AS3::Impl::Value2NumberCollector &);
@@ -237,19 +284,28 @@ public:
     void Resize(unsigned __int64 value) { SA.Resize(value); }
     void PushBack(const Scaleform::GFx::AS3::Value & value) { SA.PushBack(value); }
     void AppendN(unsigned __int64);
-    void Append(unsigned int, const Scaleform::GFx::AS3::Value *);
-    void Append(const Scaleform::GFx::AS3::Instances::fl::Array &);
-    void Append(const Scaleform::GFx::AS3::Instances::fl::Array &, unsigned __int64, unsigned __int64);
+    void Append(unsigned int value, const Scaleform::GFx::AS3::Value * pvalue) { SA.Append(value, pvalue); }
+    void Append(const Scaleform::GFx::AS3::Instances::fl::Array & other) { SA.Append(other.SA, 0, other.SA.GetSize()); }
+    void Append(const Scaleform::GFx::AS3::Instances::fl::Array & array, unsigned __int64 value, unsigned __int64 value2) {
+        SA.Append(array.SA, value, value2);
+    }
     void Append(const Scaleform::GFx::AS3::Impl::SparseArray &, unsigned __int64, unsigned __int64);
     void Append(const Scaleform::ArrayLH<Scaleform::GFx::AS3::Value, 2, Scaleform::ArrayDefaultPolicy> &, unsigned __int64, unsigned __int64);
     void Append(const Scaleform::ArrayDH<Scaleform::GFx::AS3::Value, 2, Scaleform::ArrayDefaultPolicy> &);
     void Pick(Scaleform::GFx::AS3::ValueStack & valueStack, unsigned __int64 value) { SA.Pick(valueStack, value); }
-    void Assign(const Scaleform::GFx::AS3::Instances::fl::Array &);
+    void Assign(const Scaleform::GFx::AS3::Instances::fl::Array & other) {
+        if (this != &other)
+            SA.Assign(other.SA);
+    }
+
     void Insert(unsigned __int64 value, unsigned int value1, const Scaleform::GFx::AS3::Value * pvalue) {
         SA.Insert(value, value1, pvalue);
     }
     void RemoveMultipleAt(unsigned __int64, unsigned __int64);
-    void CutMultipleAt(unsigned __int64, unsigned __int64, Scaleform::GFx::AS3::Instances::fl::Array *);
+    void CutMultipleAt(unsigned __int64 pos, unsigned __int64 num, Scaleform::GFx::AS3::Instances::fl::Array * array) {
+        SA.CutMultipleAt(pos, num, array ? &array->SA : NULL);
+    }
+
     const Scaleform::GFx::AS3::Value & At(unsigned __int64 value) const { return SA.At(value); }
     const Scaleform::GFx::AS3::Value & Top() const { return SA.At(SA.GetSize() - 1); }
     void Set(unsigned __int64 value, const Scaleform::GFx::AS3::Value & value1) { SA.Set(value, value1); }
@@ -259,10 +315,10 @@ public:
             SA.RemoveMultipleAt(SA.GetSize() - 1, 1, Scaleform::GFx::AS3::Impl::SparseArray::opCut);
     }
     void Reverse() { SA.Reverse(); }
-    void ShiftLeft();
-    bool IsSparse() const;
+    void ShiftLeft() { SA.ShiftLeft(); }
+    bool IsSparse() const { return SA.IsSparse(); }
     unsigned __int64 GetSize() const { return SA.GetSize(); }
-    Scaleform::GFx::AS3::AbsoluteIndex GetNextArrayIndex(Scaleform::GFx::AS3::AbsoluteIndex) const;
+    Scaleform::GFx::AS3::AbsoluteIndex GetNextArrayIndex(Scaleform::GFx::AS3::AbsoluteIndex ind) const { return SA.GetNextArrayIndex(ind); }
     const Scaleform::ArrayDH<Scaleform::GFx::AS3::Value, 2, Scaleform::ArrayDefaultPolicy> & GetContiguousPart() const {
         return SA.GetContiguousPart();
     }

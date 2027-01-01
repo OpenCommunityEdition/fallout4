@@ -16,6 +16,7 @@
 #include "shared/ai/actorvalueowner.h"
 #include "shared/animation/ianimationgraphmanagerholder.h"
 #include "shared/formcomponents/ikeywordformbase.h"
+#include "shared/formcomponents/tescontainer.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesformdef.h"
 #include "shared/magic/magicsystemdefs.h"

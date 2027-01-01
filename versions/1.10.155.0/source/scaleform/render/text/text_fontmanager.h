@@ -52,7 +52,7 @@ public:
     virtual Scaleform::Render::Text::FontHandle * CreateFontHandle(const char *, unsigned int, bool, Scaleform::Render::Text::FontManagerBase::FontSearchPathInfo *) = 0;
     virtual Scaleform::Render::Text::FontHandle * GetEmptyFont() = 0;
     virtual void CleanCache() = 0;
-    virtual ~FontManagerBase();
+    virtual ~FontManagerBase() {}
     Scaleform::Render::Text::FontHandle * CreateFontHandle(const char *, bool, bool, bool, bool, Scaleform::Render::Text::FontManagerBase::FontSearchPathInfo *);
 };
 

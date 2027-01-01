@@ -8,7 +8,7 @@ class hkVector4f;
 class hkPseudoRandomGenerator {
 public:
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkPseudoRandomGenerator);
-    hkPseudoRandomGenerator(int);
+    hkPseudoRandomGenerator(int aiValue) : m_seed(aiValue), m_current(aiValue) {}
     void setSeed(int s) {
         m_seed = s;
         m_current = s;
@@ -20,7 +20,10 @@ public:
         m_current = uiM_current * 0x19660D + 0x3C6EF35F;
         return uiM_current * 0x19660D + 0x3C6EF35F;
     }
-    unsigned int getRandChar(int);
+    unsigned int getRandChar(int aiValue) {
+        m_current = m_current * 0x19660D + 0x3C6EF35F;
+        return (m_current >> 13) % aiValue;
+    }
     unsigned int getRandInt16(int);
     float getRandReal01();
     float getRandReal11() { return getRandReal01() * 2.0f - 1.0f; }

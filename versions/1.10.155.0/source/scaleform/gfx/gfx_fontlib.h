@@ -16,7 +16,7 @@ public:
     class FontResult {
         void SetResult(Scaleform::GFx::MovieDef *, Scaleform::GFx::FontResource *);
     public:
-        FontResult();
+        FontResult() : pMovieDef(0), pFontResource(0) {}
         ~FontResult();
         Scaleform::GFx::MovieDef * GetMovieDef() const { return pMovieDef; }
         Scaleform::GFx::FontResource * GetFontResource() const { return pFontResource; }

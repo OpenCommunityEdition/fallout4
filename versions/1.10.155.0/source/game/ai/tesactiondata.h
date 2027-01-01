@@ -19,5 +19,5 @@ public:
     virtual BGSAnimationSequencer * GetAnimationSequencer() const;
     virtual bool DoIt();
 protected:
-    void CopyTo(BGSActionData & arDest) const;
+    void CopyTo(BGSActionData &arDest) const { BGSActionData::CopyTo(arDest); }
 };

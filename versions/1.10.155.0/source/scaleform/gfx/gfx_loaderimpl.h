@@ -34,9 +34,13 @@ public:
         SI.ExportFlags = 0;
         SI.Version = 0;
     }
-    const Scaleform::GFx::ExporterInfoImpl & operator=(const Scaleform::GFx::ExporterInfoImpl &);
+    const Scaleform::GFx::ExporterInfoImpl & operator=(const Scaleform::GFx::ExporterInfoImpl & src) {
+        SetData(src.SI.Version, src.SI.Format, src.SI.pSWFName, src.SI.pPrefix, src.SI.ExportFlags, NULL);
+        return *this;
+    }
+
     void SetData(unsigned short, Scaleform::GFx::FileTypeConstants::FileFormatType, const char *, const char *, unsigned int, const Scaleform::Array<unsigned long, 2, Scaleform::ArrayDefaultPolicy> *);
-    const Scaleform::GFx::ExporterInfo * GetExporterInfo() const;
+    const Scaleform::GFx::ExporterInfo * GetExporterInfo() const { return SI.Format == FileTypeConstants::File_Unopened ? NULL : &SI; }
     void ReadExporterInfoTag(Scaleform::GFx::Stream *, Scaleform::GFx::TagType);
 private:
     Scaleform::GFx::ExporterInfo SI;  // 0x0
@@ -47,8 +51,25 @@ public:
 };
 
 struct MovieHeaderData {
-    MovieHeaderData();
-    void GetMovieInfo(Scaleform::GFx::MovieInfo *) const;
+    MovieHeaderData() : FileLength(0), Version(-1), FrameRect(0), FPS(1.0f), SWFFlags(0) { FrameCount = 1; }
+    void GetMovieInfo(Scaleform::GFx::MovieInfo * pinfo) const {
+        pinfo->Version = Version;
+        pinfo->Flags = SWFFlags;
+        pinfo->FPS = FPS;
+        pinfo->FrameCount = FrameCount;
+        pinfo->Width = int(FrameRect.Width() / 20.0f + 0.5f);
+        pinfo->Height = int(FrameRect.Height() / 20.0f + 0.5f);
+        const ExporterInfo *pexporter = mExporterInfo.GetExporterInfo();
+        if (pexporter) {
+            pinfo->ExporterVersion = pexporter->Version;
+            pinfo->ExporterFlags = pexporter->ExportFlags;
+        }
+        else {
+            pinfo->ExporterVersion = 0;
+            pinfo->ExporterFlags = 0;
+        }
+    }
+
     unsigned long FileLength;  // 0x0
     int Version;  // 0x4
     Scaleform::Render::Rect<float> FrameRect;  // 0x10
@@ -59,7 +80,7 @@ struct MovieHeaderData {
 };
 
 struct SWFProcessInfo {
-    SWFProcessInfo(Scaleform::MemoryHeap *);
+    SWFProcessInfo(Scaleform::MemoryHeap * pheap) : Stream(NULL, pheap, NULL, NULL), FileAttributes(0) { }
     bool Initialize(Scaleform::File *, Scaleform::GFx::LogState *, Scaleform::GFx::ZlibSupportBase *, Scaleform::GFx::ParseControl *, bool);
     void ShutDown() { Stream.ShutDown(); }
     Scaleform::GFx::Stream Stream;  // 0x0
@@ -73,35 +94,82 @@ struct SWFProcessInfo {
 class StateBagImpl : public Scaleform::RefCountBase<Scaleform::GFx::StateBagImpl, 2>, public Scaleform::GFx::StateBag, public Scaleform::GFx::LogBase<Scaleform::GFx::StateBagImpl> {
 public:
     struct StatePtr {
-        StatePtr(const Scaleform::GFx::StateBagImpl::StatePtr &);
+        StatePtr(const Scaleform::GFx::StateBagImpl::StatePtr & other) : pState(other.pState) { }
         StatePtr(const Scaleform::Ptr<Scaleform::GFx::State> &);
-        StatePtr(Scaleform::GFx::State *);
+        StatePtr(Scaleform::GFx::State * pstate) : pState(pstate) { }
         StatePtr();
-        bool operator==(const Scaleform::GFx::StateBagImpl::StatePtr &) const;
-        bool operator==(Scaleform::GFx::State::StateType) const;
+        bool operator==(const Scaleform::GFx::StateBagImpl::StatePtr & other) const {
+            return pState->GetStateType() == other.pState->GetStateType();
+        }
+
+        bool operator==(Scaleform::GFx::State::StateType state) const { return pState->GetStateType() == state; }
         bool operator!=(const Scaleform::GFx::StateBagImpl::StatePtr &) const;
         bool operator!=(Scaleform::GFx::State::StateType) const;
         Scaleform::Ptr<Scaleform::GFx::State> pState;  // 0x0
     };
     struct StatePtrHashOp {
-        unsigned __int64 operator()(Scaleform::GFx::State::StateType) const;
+        unsigned __int64 operator()(Scaleform::GFx::State::StateType state) const { return static_cast<UPInt>(state); }
         unsigned __int64 operator()(const Scaleform::GFx::State *) const;
         unsigned __int64 operator()(const Scaleform::Ptr<Scaleform::GFx::State> &) const;
-        unsigned __int64 operator()(const Scaleform::GFx::StateBagImpl::StatePtr &) const;
+        unsigned __int64 operator()(const Scaleform::GFx::StateBagImpl::StatePtr & other) const {
+            return static_cast<UPInt>(other.pState->GetStateType());
+        }
     };
     typedef Scaleform::HashSet<Scaleform::GFx::StateBagImpl::StatePtr, Scaleform::GFx::StateBagImpl::StatePtrHashOp, Scaleform::GFx::StateBagImpl::StatePtrHashOp, Scaleform::AllocatorGH<Scaleform::GFx::StateBagImpl::StatePtr, 2>, Scaleform::HashsetCachedEntry<Scaleform::GFx::StateBagImpl::StatePtr, Scaleform::GFx::StateBagImpl::StatePtrHashOp> > StateHash;
-    StateBagImpl(Scaleform::GFx::StateBagImpl *);
-    virtual ~StateBagImpl();
-    void SetDelegate(Scaleform::GFx::StateBagImpl *);
+    StateBagImpl(Scaleform::GFx::StateBagImpl * pdelegate) : StateLock(0) { pDelegate = pdelegate; }
+    virtual ~StateBagImpl() { }
+    void SetDelegate(Scaleform::GFx::StateBagImpl * pdelegate) { pDelegate = pdelegate; }
     Scaleform::GFx::StateBagImpl * GetDelegate() const { return pDelegate; }
-    void CopyStatesFrom(Scaleform::GFx::StateBagImpl *);
-    virtual void SetState(Scaleform::GFx::State::StateType, Scaleform::GFx::State *);
-    virtual Scaleform::GFx::State * GetStateAddRef(Scaleform::GFx::State::StateType) const;
-    virtual void GetStatesAddRef(Scaleform::GFx::State **, const Scaleform::GFx::State::StateType *, unsigned int) const;
+    void CopyStatesFrom(Scaleform::GFx::StateBagImpl * pbag) {
+        Lock::Locker lock(&StateLock);
+        Lock::Locker bagLock(&pbag->StateLock);
+        States = pbag->States;
+    }
+
+    virtual void SetState(Scaleform::GFx::State::StateType state, Scaleform::GFx::State * pstate) {
+        Lock::Locker lock(&StateLock);
+        if (pstate)
+            States.Set(StatePtr(pstate));
+        else
+            States.RemoveAlt(state);
+    }
+
+    virtual Scaleform::GFx::State * GetStateAddRef(Scaleform::GFx::State::StateType state) const {
+        {
+            Lock::Locker lock(&StateLock);
+            const StatePtr *pptr = States.GetAlt(state);
+            if (pptr) {
+                pptr->pState->AddRef();
+                return pptr->pState;
+            }
+        }
+        return pDelegate ? pDelegate->GetStateAddRef(state) : NULL;
+    }
+
+    virtual void GetStatesAddRef(Scaleform::GFx::State ** pstateList, const Scaleform::GFx::State::StateType * pstates, unsigned int count) const {
+        bool missing = false;
+        {
+            Lock::Locker lock(&StateLock);
+            for (unsigned i = 0; i < count; ++i) {
+                if (pstateList[i])
+                    continue;
+                const StatePtr *pptr = States.GetAlt(pstates[i]);
+                if (pptr) {
+                    pptr->pState->AddRef();
+                    pstateList[i] = pptr->pState;
+                }
+                else
+                    missing = true;
+            }
+        }
+        if (missing && pDelegate)
+            pDelegate->GetStatesAddRef(pstateList, pstates, count);
+    }
+
 protected:
     Scaleform::Ptr<Scaleform::GFx::StateBagImpl> pDelegate;  // 0x20
     Scaleform::HashSet<Scaleform::GFx::StateBagImpl::StatePtr, Scaleform::GFx::StateBagImpl::StatePtrHashOp, Scaleform::GFx::StateBagImpl::StatePtrHashOp, Scaleform::AllocatorGH<Scaleform::GFx::StateBagImpl::StatePtr, 2>, Scaleform::HashsetCachedEntry<Scaleform::GFx::StateBagImpl::StatePtr, Scaleform::GFx::StateBagImpl::StatePtrHashOp> > States;  // 0x28
-    Scaleform::Lock StateLock;  // 0x30
+    mutable Scaleform::Lock StateLock;  // 0x30
 };
 
 class LoaderTask : public Scaleform::GFx::Task {
@@ -113,14 +181,14 @@ protected:
 };
 
 struct LoadProcessNode : public Scaleform::ListNode<Scaleform::GFx::LoadProcessNode>, public Scaleform::NewOverrideBase<2> {
-    LoadProcessNode(Scaleform::GFx::LoaderTask *);
+    LoadProcessNode(Scaleform::GFx::LoaderTask * ptask) : pTask(ptask) { }
     Scaleform::GFx::LoaderTask * pTask;  // 0x10
 };
 
 class LoaderImpl : public Scaleform::RefCountBase<Scaleform::GFx::LoaderImpl, 2>, public Scaleform::GFx::StateBag, public Scaleform::GFx::LogBase<Scaleform::GFx::LoaderImpl> {
 public:
     struct LoadStackItem {
-        LoadStackItem(Scaleform::GFx::MovieDefImpl *);
+        LoadStackItem(Scaleform::GFx::MovieDefImpl * pdefImpl) : pDefImpl(pdefImpl), pNext(NULL) { }
         Scaleform::GFx::MovieDefImpl * pDefImpl;  // 0x0
         Scaleform::GFx::LoaderImpl::LoadStackItem * pNext;  // 0x8
     };
@@ -130,7 +198,7 @@ public:
     };
     typedef void (*LoaderFunction)(Scaleform::GFx::LoadProcess *, const Scaleform::GFx::TagInfo &);
 private:
-    virtual Scaleform::GFx::StateBag * GetStateBagImpl() const;
+    virtual Scaleform::GFx::StateBag * GetStateBagImpl() const { return pStateBag.GetPtr(); }
     static Scaleform::GFx::MovieDefImpl * CreateMovieDefImpl(Scaleform::GFx::LoadStates *, Scaleform::GFx::MovieDataDef *, unsigned int, Scaleform::GFx::MovieBindProcess **, bool, Scaleform::GFx::LoaderImpl::LoadStackItem *, unsigned __int64);
     LoaderImpl(const Scaleform::GFx::LoaderImpl &);
 public:
@@ -138,7 +206,7 @@ public:
     LoaderImpl(Scaleform::GFx::LoaderImpl *);
     LoaderImpl(Scaleform::GFx::ResourceLib *, bool);
     virtual ~LoaderImpl();
-    void SetWeakResourceLib(Scaleform::GFx::ResourceWeakLib *);
+    void SetWeakResourceLib(Scaleform::GFx::ResourceWeakLib * plib) { pWeakResourceLib = plib; }
     bool GetMovieInfo(const char *, Scaleform::GFx::MovieInfo *, bool, unsigned int);
     bool IsMovieLoaded(const char *, unsigned int);
     Scaleform::GFx::MovieDef * CreateMovie(const char *, unsigned int, unsigned __int64);

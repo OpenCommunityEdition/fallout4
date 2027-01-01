@@ -88,7 +88,12 @@ protected:
     WingedEdgeStatus findVisibleTriangles(Triangle * initialTriangle, const hkVector4f & pointOfView, hkPadSpu<int> & chainLength, hkPadSpu<Edge *> & edgeChain);
     void allocateTriangles(int numRequired, Triangle ** newTrianglesBuffer);
     WingedEdgeStatus initializePolytopeExpansion(Triangle ** newTriangles, int numTriangles, Edge * edgeChain, Vertex *& v);
-    void resetTriangleAndVertexStates();
+    void resetTriangleAndVertexStates() {
+        for (int i = 0; i < m_numTriangles.val(); ++i)
+            m_triangles[i].m_state = hkcdWingedEdge::Triangle::HKCD_NOT_VISITED;
+        for (int j = 0; j < m_numVertices.val(); ++j)
+            m_vertex[j].m_referee = 0;
+    }
     void addTetrahedron();
     void validate() {}
 public:

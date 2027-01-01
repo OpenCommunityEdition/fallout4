@@ -133,7 +133,10 @@ public:
     virtual unsigned int ThreadProc();
     void Pause();
     void Resume();
-    void AddTask(IOTask *apTask);
+    void AddTask(IOTask *apTask) {
+        ProcessTaskQueue.Push(apTask);
+        SignalTask();
+    }
     unsigned int GetTotalCount() { return iRunningCount + ProcessTaskQueue.GetCount(); }
 private:
     void SignalPause();
@@ -185,10 +188,10 @@ public:
     void DisplayBackgroundLoadDebugText(int aiFontHeight, int *aiLeftHeight, int *aiRightHeight, bool abShowList);
     void DisplayDebugLoadingText();
     void Shutdown();
-    void AddBackgroundProcessTask(IOTask *apTask);
+    void AddBackgroundProcessTask(IOTask *apTask) { pBackgroundProcessThread->AddTask(apTask); }
     void RemoveReferenceFromMap(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef);
     bool IsProcessing() const;
-    unsigned int GetBackgroundProcessingCount();
+    unsigned int GetBackgroundProcessingCount() { return pBackgroundProcessThread->GetTotalCount(); }
     unsigned int GetQueuedReferenceCount() const;
     unsigned int GetDelayedQueuedReferenceCount() const;
     unsigned int GetQueuedHelmetCount() const;
@@ -207,7 +210,7 @@ public:
 private:
     void DebugMessage(const char *apMessage, ...);
     void CancelReferenceHelper(TESObjectREFR *apRef, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef, QueuedReference *apTask);
-    static unsigned int uiTextureLoadLevel;
+    static __declspec(thread) unsigned int uiTextureLoadLevel;
     static bool bRemoveReferencesFromMap;
     BSTHashMap<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, NiPointer<QueuedReference>, BSTDefaultScatterTable> QueuedReferences;
     BSTHashMap<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, NiPointer<QueuedReference>, BSTDefaultScatterTable> DelayedQueue;

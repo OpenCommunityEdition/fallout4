@@ -64,10 +64,10 @@ public:
 protected:
     Vector_int(Scaleform::GFx::AS3::InstanceTraits::Traits &);
 public:
-    void Append(const Scaleform::ArrayDH<long, 2, Scaleform::ArrayDefaultPolicy> &);
+    void Append(const Scaleform::ArrayDH<long, 2, Scaleform::ArrayDefaultPolicy> &arArrayDH) { V.Append(arArrayDH); }
     void Append(const Scaleform::GFx::AS3::Instances::fl::Array &);
     void Append(unsigned int, const Scaleform::GFx::AS3::Value * const);
-    void Append(const Scaleform::GFx::AS3::Instances::fl_vec::Vector_int &);
+    void Append(const Scaleform::GFx::AS3::Instances::fl_vec::Vector_int &arVector_int) { V.Append(arVector_int.V); }
     bool AppendCoerce(const Scaleform::GFx::AS3::Value &);
     void AppendCoerce(const Scaleform::GFx::AS3::Instances::fl::Array &);
     void PushBack(long);

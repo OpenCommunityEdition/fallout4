@@ -57,26 +57,54 @@ public:
     HK_DECLARE_CLASS_ALLOCATOR(hkbPhysicsInterface);
     virtual hkBool castRay(const hkVector4f &, const hkVector4f &, unsigned int, float &, hkVector4f &) = 0;
     virtual hkBool castRay(const hkVector4f &, const hkVector4f &, float &, hkVector4f &) = 0;
-    void getRigidBodyCenterOfMass(hkReferencedObject *, hkVector4f &) const;
-    void setRigidBodyTransform(hkReferencedObject *, const hkQsTransformf &) const;
-    void getRigidBodyTransform(hkReferencedObject *, hkQsTransformf &) const;
-    void getRigidBodyFutureTransform(hkReferencedObject *, float, hkQsTransformf &) const;
-    const hkLocalFrame * getRigidBodyLocalFrame(hkReferencedObject *) const;
-    void setRigidBodyAngularVelocity(hkReferencedObject *, const hkVector4f &) const;
-    void getRigidBodyAngularVelocity(hkReferencedObject *, hkVector4f &) const;
-    void setRigidBodyLinearVelocity(hkReferencedObject *, const hkVector4f &) const;
-    void getRigidBodyLinearVelocity(hkReferencedObject *, hkVector4f &) const;
-    hkbRigidBodySetup::Type getRigidBodyType(hkReferencedObject *) const;
+    void getRigidBodyCenterOfMass(hkReferencedObject *apReferencedObject, hkVector4f &arVector4f) const {
+        getRigidBodyCenterOfMassImpl(apReferencedObject, arVector4f);
+    }
+    void setRigidBodyTransform(hkReferencedObject *apReferencedObject, const hkQsTransformf &arQsTransformf) const {
+        setRigidBodyTransformImpl(apReferencedObject, arQsTransformf);
+    }
+    void getRigidBodyTransform(hkReferencedObject *apReferencedObject, hkQsTransformf &arQsTransformf) const {
+        getRigidBodyTransformImpl(apReferencedObject, arQsTransformf);
+    }
+    void getRigidBodyFutureTransform(hkReferencedObject *apReferencedObject, float afValue, hkQsTransformf &arQsTransformf) const {
+        getRigidBodyFutureTransformImpl(apReferencedObject, afValue, arQsTransformf);
+    }
+    const hkLocalFrame *getRigidBodyLocalFrame(hkReferencedObject *apReferencedObject) const {
+        return getRigidBodyLocalFrameImpl(apReferencedObject);
+    }
+    void setRigidBodyAngularVelocity(hkReferencedObject *apReferencedObject, const hkVector4f &arVector4f) const {
+        setRigidBodyAngularVelocityImpl(apReferencedObject, arVector4f);
+    }
+    void getRigidBodyAngularVelocity(hkReferencedObject *apReferencedObject, hkVector4f &arVector4f) const {
+        getRigidBodyAngularVelocityImpl(apReferencedObject, arVector4f);
+    }
+    void setRigidBodyLinearVelocity(hkReferencedObject *apReferencedObject, const hkVector4f &arVector4f) const {
+        setRigidBodyLinearVelocityImpl(apReferencedObject, arVector4f);
+    }
+    void getRigidBodyLinearVelocity(hkReferencedObject *apReferencedObject, hkVector4f &arVector4f) const {
+        getRigidBodyLinearVelocityImpl(apReferencedObject, arVector4f);
+    }
+    hkbRigidBodySetup::Type getRigidBodyType(hkReferencedObject *apReferencedObject) const {
+        return getRigidBodyTypeImpl(apReferencedObject);
+    }
     void setRigidBodyType(hkReferencedObject * rigidBody, hkbRigidBodySetup::Type type, hkbRagdollInterface * ragdollInterface) const {
         setRigidBodyTypeImpl(rigidBody, type, ragdollInterface);
     }
-    unsigned int getRigidBodyCollisionFilterInfo(hkReferencedObject *) const;
-    void setRigidBodyCollisionFilterInfo(hkReferencedObject *, unsigned int) const;
-    void disableRigidBodyCollision(hkReferencedObject *, hkReferencedObject *, int) const;
+    unsigned int getRigidBodyCollisionFilterInfo(hkReferencedObject *apReferencedObject) const {
+        return getRigidBodyCollisionFilterInfoImpl(apReferencedObject);
+    }
+    void setRigidBodyCollisionFilterInfo(hkReferencedObject *apReferencedObject, unsigned int auiValue) const {
+        setRigidBodyCollisionFilterInfoImpl(apReferencedObject, auiValue);
+    }
+    void disableRigidBodyCollision(hkReferencedObject *apReferencedObject, hkReferencedObject *apReferencedObject2, int aiValue) const {
+        disableRigidBodyCollisionImpl(apReferencedObject, apReferencedObject2, aiValue);
+    }
     hkSimplePropertyValue getRigidBodyProperty(hkReferencedObject *, unsigned short) const;
     void setRigidBodyProperty(hkReferencedObject *, unsigned short, hkSimplePropertyValue) const;
-    hkReferencedObject * createConstraint(const hkbConstraintSetup &, const hkbConstraintInstanceSetup &);
-    void removeConstraint(hkReferencedObject *);
+    hkReferencedObject *createConstraint(const hkbConstraintSetup &arHkbConstraintSetup, const hkbConstraintInstanceSetup &arHkbConstraintInstanceSetup) {
+        return createConstraintImpl(arHkbConstraintSetup, arHkbConstraintInstanceSetup);
+    }
+    void removeConstraint(hkReferencedObject *apReferencedObject) { removeConstraintImpl(apReferencedObject); }
     void markForWrite() {}
     void unmarkForWrite() {}
     void markForRead() const {}

@@ -41,9 +41,14 @@ public:
     };
     struct FlattenedGeometryData {
         FlattenedGeometryData();
-        void SetFlags(unsigned int auiFlags, bool abTF);
-        bool GetFlags(unsigned int auiFlags) const;
-        unsigned int QFlags() const;
+        void SetFlags(unsigned int auiFlags, bool abTF) {
+            if (abTF)
+                uiFlags |= auiFlags;
+            else
+                uiFlags &= ~auiFlags;
+        }
+        bool GetFlags(unsigned int auiFlags) const { return (uiFlags & auiFlags) != 0; }
+        unsigned int QFlags() const { return uiFlags; }
         const NiBound & QBound() const;
         void SetBound(const NiBound & arBound);
         const NiPointer<BSGeometry> & QGeometry() const;
@@ -95,8 +100,15 @@ public:
     void SetRange(float afNearDist, float afFarDist);
     void SetLODMultType(ENUM_LOD_MULT aeMultType);
     void ForceLODMultType(ENUM_LOD_MULT aeMultType) { eMultType = aeMultType; }
-    void SetIgnoreFade(bool abIgnoreFade);
-    void SetGeomArrayDirty();
+    void SetIgnoreFade(bool abIgnoreFade) {
+        if (abIgnoreFade) {
+            m_uFlags.SetBit(true, 0x8000);
+            fCurrentFade = 1.0f;
+        } else {
+            m_uFlags.SetBit(false, 0x8000);
+        }
+    }
+    void SetGeomArrayDirty() { m_uFlags.SetBit(true, 0x20000000); }
     bool IsVisible() const;
     bool IsFullyVisible() const;
     static void SetDrawFadingEnabled(bool abVal) { bDrawFadingEnabled = abVal; }
@@ -106,24 +118,35 @@ public:
         iFadeEnableCounter = 0;
     }
     static bool GetFadeEnabled() { return bFadeEnabled; }
-    static void ProcessFadeEnable();
+    static void ProcessFadeEnable() {
+        if (!bFadeEnabled) {
+            ++iFadeEnableCounter;
+            if (iFadeEnableCounter > 20) {
+                bFadeEnabled = true;
+                bDrawFadingEnabled = true;
+                iFadeEnableCounter = 0;
+            }
+        }
+    }
     static bool GetDrawFadeEnabled() { return bDrawFadingEnabled; }
     bool CheckFadeRadius(NiCamera * apCamera);
     static void SetMinNearDistance(int);
     static int QMinNearDistance();
     static float QFadeOutMultiplier(ENUM_LOD_MULT aeType);
-    static void SetFadeOutMultiplier(ENUM_LOD_MULT aeType, float afValue);
+    static void SetFadeOutMultiplier(ENUM_LOD_MULT aeType, float afValue) { pfFadeOutMultiplierA[aeType] = afValue; }
     static const float * QFadeOutMultiplierAddr() { return &*BSFadeNode::pfFadeOutMultiplierA; }
     static const float * QMeshLODLevel1FadeAddr() { return &*BSFadeNode::fMeshLODLevel1Fade; }
     static const float * QMeshLODLevel2FadeAddr() { return &*BSFadeNode::fMeshLODLevel2Fade; }
     static float QMaxFadeIncrement() { return maxFadeIncrement; }
-    void SetHasMovingSound(bool abVal);
+    void SetHasMovingSound(bool abVal) { m_uFlags.SetBit(abVal, 0x2000000000000); }
     bool QHasMovingSound();
     static void AddMovingSoundCallback(NiAVObject * apObj);
     static void InitSDM();
     static void KillSDM();
     static void SetupSettings();
-    static void SetApplicationDefinedFrustrumTestFunc(BSFadeNode::AppFrustrumResult (*apFn)(BSFadeNode *));
+    static void SetApplicationDefinedFrustrumTestFunc(BSFadeNode::AppFrustrumResult (*apFn)(BSFadeNode *)) {
+        pApplicationDefinedFrustrumTest = apFn;
+    }
     static void SetFadeInTime(float afFadeTime) { fFadeInTime = afFadeTime; }
     static void SetFadeOutTime(float afFadeTime) { fFadeOutTime = afFadeTime; }
     static void SetFadeInThreshold(float afFadeIn) { fFadeInAlphaThreshold = afFadeIn; }
@@ -135,8 +158,18 @@ public:
     static float QFadeOutTime() { return fFadeOutTime; }
     static float QDistanceMultiplier() { return fDistanceMultiplier; }
     static void SetMeshLODEnabled(bool aEnabeld) { bMeshLODEnabled = aEnabeld; }
-    void TurnFadeNodeOn();
-    void TurnFadeNodeOff();
+    void TurnFadeNodeOn() {
+        fPreviousMaxA = 1.0f;
+        fCurrentDecalFade = 1.0f;
+        fCurrentFade = 1.0f;
+        m_uFlags.SetBit(true, 0x2000000000);
+    }
+    void TurnFadeNodeOff() {
+        fPreviousMaxA = 1.0f;
+        fCurrentFade = 0.0f;
+        fCurrentDecalFade = 0.0f;
+        m_uFlags.SetBit(false, 0x2000000000);
+    }
     bool QFadingFlag();
     static void IncFadeCounter();
     static void SetFadeCounter(int);
@@ -159,18 +192,18 @@ public:
     void SetFadeAmount(float afLevel) { fCurrentShaderLODLevel = afLevel; }
     bool QForceFadeOut() const;
     void ForceFadeOut();
-    void SetNeedsLightingUpdate(bool abTF);
+    void SetNeedsLightingUpdate(bool abTF) { m_uFlags.SetBit(abTF, 0x200000000); }
     bool QNeedsLightingUpdate() const;
-    void SetForceNoLightingUpdate(bool abTF);
+    void SetForceNoLightingUpdate(bool abTF) { m_uFlags.SetBit(abTF, 0x8000000000000); }
     bool QForceNoLightingUpdate() const;
     void SetMeshLODUseBoundScale(bool abTF);
     bool QMeshLODUseBoundScale() const;
-    void SetMeshLODLevelChanged(bool abTF);
+    void SetMeshLODLevelChanged(bool abTF) { m_uFlags.SetBit(abTF, 0x80000000); }
     bool QMeshLODLevelChanged() const;
     bool QMandatoryUpdate() const;
     void SetMandatoryUpdate(bool abVal);
     bool QFirstPersonHiRes() const;
-    void SetFirstPersonHiRes(bool abVal);
+    void SetFirstPersonHiRes(bool abVal) { m_uFlags.SetBit(abVal, 0x4000000000000); }
     float GetFarDistanceSqr() const;
     float GetBoundRadius() const;
     float QCurrentFade() const { return fCurrentFade; }

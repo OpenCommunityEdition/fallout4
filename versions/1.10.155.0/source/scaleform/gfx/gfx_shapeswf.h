@@ -39,8 +39,8 @@ public:
     virtual Scaleform::GFx::ShapeDataBase * Clone() const = 0;
     virtual void BindResourcesInStyles(const Scaleform::GFx::ResourceBinding &) { }
     ShapeDataBase(Scaleform::GFx::ShapeDataBase::EmptyShape);
-    ShapeDataBase(const Scaleform::GFx::ShapeDataBase &);
-    ShapeDataBase();
+    ShapeDataBase(const Scaleform::GFx::ShapeDataBase &arShapeDataBase) : Paths(arShapeDataBase.Paths), Flags(arShapeDataBase.Flags) {}
+    ShapeDataBase() : Paths(0), Flags(0) {}
     void ComputeBound(Scaleform::Render::Rect<float> *) const;
     bool DefPointTestLocal(Scaleform::Render::ShapeMeshProvider *, const Scaleform::Render::Point<float> &, bool, const Scaleform::GFx::DisplayObjectBase *) const;
     unsigned long ComputeGeometryHash() const;
@@ -52,7 +52,12 @@ public:
 protected:
     void Read(Scaleform::GFx::LoadProcess *, Scaleform::GFx::TagType, unsigned int, bool, Scaleform::Array<Scaleform::Render::FillStyleType, 259, Scaleform::ArrayDefaultPolicy> *, Scaleform::Array<Scaleform::Render::StrokeStyleType, 259, Scaleform::ArrayDefaultPolicy> *, Scaleform::GFx::PathAllocator *);
 public:
-    void SetValidBoundsFlag(bool);
+    void SetValidBoundsFlag(bool abValue) {
+        if (abValue)
+            Flags |= 0x10;
+        else
+            Flags &= ~0x10;
+    }
     bool HasValidBounds() const;
     unsigned char GetFlags() const { return Flags; }
     void SetNeedsResolving() { Flags |= 4; }

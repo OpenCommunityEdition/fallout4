@@ -290,7 +290,7 @@ public:
     };
     typedef BSTTuple<BSNavmeshTriLocation, BSNavmeshTriLocation> TriangleData;
     typedef BSTTuple<BSTTuple<BSNavmeshTriLocation, BSNavmeshTriLocation>, BSTTuple<unsigned char, unsigned char> > GoalData;
-    CombatPathingDebugData(const BSFixedString &arName);
+    CombatPathingDebugData(const BSFixedString &arName = BSFixedString::QEmptyString());
     virtual ~CombatPathingDebugData();
     virtual void SaveGame(BGSSaveGameBuffer *apSaveGameBuffer) const;
     virtual void LoadGame(BGSLoadGameBuffer *apLoadGameBuffer);

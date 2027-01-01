@@ -13,7 +13,7 @@ public:
     static void unpackSignedQuaternion16(const unsigned char *, hkQuaternionf *);
     static void unpackSignedQuaternion24(const unsigned char *, hkQuaternionf *);
     static void unpackSignedQuaternion32(const unsigned char *, hkQuaternionf *);
-    static void unpackSignedQuaternion40(const unsigned char *, hkQuaternionf *);
+    static void unpackSignedQuaternion40(const unsigned char * __restrict, hkQuaternionf * __restrict);
     static void unpackSignedQuaternion48(const unsigned char *, hkQuaternionf *);
     static void unpackSignedQuaternion128(const unsigned char *, hkQuaternionf *);
     static void handleEndianSignedQuaternion24(unsigned char *);

@@ -27,8 +27,8 @@ public:
     void SetSPData(const NiPointer<NiAVObject> & arspIn);
     NiPoint3 GetVector3() const;
     void SetVector3(const NiPoint3 &);
-    unsigned short GetCurveValue(unsigned int auiIndex) const;
-    void SetCurveValue(unsigned int auiIndex, unsigned short ausValue);
+    unsigned short GetCurveValue(unsigned int auiIndex) const { return curve[auiIndex]; }
+    void SetCurveValue(unsigned int auiIndex, unsigned short ausValue) { curve[auiIndex] = ausValue; }
     const BSSoundMessage & operator=(const BSSoundMessage & arCopy);
     void SetNext(BSSoundMessage * apNextMsg) { pNext = apNextMsg; }
     void SetPrev(BSSoundMessage * apPrevMsg) { pPrev = apPrevMsg; }

@@ -145,7 +145,13 @@ protected:
     const LEVELED_OBJECT *GetLeveledList() const;
     LEVELED_OBJECT *GetLeveledList() { return pLeveledListA; }
     void CalculateCurrentForm(unsigned short asLevel, TESForm *&apOutForm, unsigned short &asOutCount, ContainerItemExtra *&apOutExtra, INSTANCE_FILTER &arOutInstanceFilter, bool abRecurse, LeveledListAllBelowForce aeAllBelowForce, bool abEpicLoot, bool abClampToPlayer);
-    void AllocateNewLeveledListArray(unsigned char auiCount);
+    void AllocateNewLeveledListArray(unsigned char auiCount) {
+        if (!pLeveledListA) {
+            pLeveledListA = new LEVELED_OBJECT[auiCount];
+            memset(pLeveledListA, 0, auiCount * sizeof(LEVELED_OBJECT));
+            ucBaseListCount = auiCount;
+        }
+    }
 public:
     // Goes into the lists that are in this one.
     template <class Functor>

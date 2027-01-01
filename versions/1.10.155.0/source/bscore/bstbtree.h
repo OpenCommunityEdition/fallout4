@@ -105,7 +105,7 @@ public:
 
     BSTBTreePolicy() : uiActiveEntry(0), uiAllocatedSize(EntryPerNode), pRoot(nullptr), pAvailNodes(nullptr) {
         Node *pNode = static_cast<Node *>(Allocator::Allocate(uiNodeSize));
-        BSASSERT(215, pNode, "Out of memory");
+        BSASSERT(215, pNode, "Failed on node allocation");
         pNode->uiUsedEntries = 0;
         pNode->SetLeftEntryNode(0, nullptr);
         pRoot = pNode;
@@ -443,7 +443,7 @@ private:
 
     // The entries move with the nodes to their right.
     static void ShiftRight(Node *apNode, unsigned int auiStart, unsigned int auiEnd) {
-        BSASSERT(884, auiStart <= auiEnd, "Invalid shift right");
+        BSASSERT(884, auiEnd >= auiStart, "Invalid shift right");
         unsigned int uiToMove = auiEnd - auiStart;
         BSASSERT(886, uiToMove < EntryPerNode, "Invalid shift right");
         if (uiToMove) {

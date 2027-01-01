@@ -38,8 +38,11 @@ public:
         Buffer_Index,
     };
     struct LockList {
-        LockList();
-        void Add(Scaleform::Render::D3D1x::MeshBuffer *);
+        LockList() : pFirst(0) {}
+        void Add(Scaleform::Render::D3D1x::MeshBuffer *apMeshBuffer) {
+            apMeshBuffer->pNextLock = pFirst;
+            pFirst = apMeshBuffer;
+        }
         void UnlockAll(ID3D11DeviceContext *);
         Scaleform::Render::D3D1x::MeshBuffer * pFirst;  // 0x0
     };
@@ -61,12 +64,12 @@ public:
     virtual ~MeshBufferSet();
     virtual Scaleform::Render::D3D1x::MeshBuffer * CreateBuffer(unsigned __int64, Scaleform::Render::MeshBuffer::AllocType, unsigned int, Scaleform::MemoryHeap *, ID3D11Device *) = 0;
     MeshBufferSet(Scaleform::MemoryHeap *, unsigned __int64);
-    void SetGranularity(unsigned __int64);
+    void SetGranularity(unsigned __int64 aiValue) { Granularity = aiValue; }
     Scaleform::AllocAddr & GetAllocator() { return Allocator; }
     unsigned __int64 GetGranularity() const { return Granularity; }
     unsigned __int64 GetTotalSize() const { return TotalSize; }
     void DestroyBuffers(Scaleform::Render::MeshBuffer::AllocType);
-    static unsigned __int64 SizeToAllocatorUnit(unsigned __int64);
+    static unsigned __int64 SizeToAllocatorUnit(unsigned __int64 aiValue) { return aiValue + 15 >> 4; }
     void DestroyBuffer(Scaleform::Render::D3D1x::MeshBuffer *, bool);
     bool Alloc(unsigned __int64, Scaleform::Render::D3D1x::MeshBuffer **, unsigned __int64 *);
     unsigned __int64 Free(unsigned __int64, Scaleform::Render::D3D1x::MeshBuffer *, unsigned __int64);

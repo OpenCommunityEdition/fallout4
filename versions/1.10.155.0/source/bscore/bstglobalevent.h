@@ -1,4 +1,5 @@
 #pragma once
+#include "bscore/bscoremessage.h"
 #include "bscore/bstevent.h"
 #include "bscore/bstsingleton.h"
 
@@ -39,11 +40,11 @@ public:
                         public BSTEventSink<BSTGlobalEvent::KillSDMEvent>,
                         public BSTEventSource<Event> {
     public:
-        EventSource(BSTGlobalEvent::KillSDMEventSource *apEventSourceSDMKiller) { apEventSourceSDMKiller->RegisterSink(this); }
+        EventSource(BSTGlobalEvent::KillSDMEventSource *apEventSourceSDMKiller) { mustDeref(apEventSourceSDMKiller).RegisterSink(this); }
 
         virtual BSEventNotifyControl ProcessEvent(const BSTGlobalEvent::KillSDMEvent &arEvent,
                                                   BSTEventSource<BSTGlobalEvent::KillSDMEvent> *apEventSource) {
-            apEventSource->UnregisterSink(this);
+            mustDeref(apEventSource).UnregisterSink(this);
             EventSource<Event>::KillSDM();
             return Continue;
         }

@@ -35,7 +35,7 @@ public:
         AllowedAnimations = aCopy.AllowedAnimations;
     }
     BSFurnitureMarker(const NiPoint3 &, float);
-    BSFurnitureMarker();
+    BSFurnitureMarker() : Position(NiPoint3::ZERO), pActorMustHaveKeyword(0), Heading(0.0f), AllowedAnimations(0xFFFFFFFF) {}
     ~BSFurnitureMarker() {}
     const BSFurnitureMarker & operator=(const BSFurnitureMarker & aRhs) {
         Position.x = aRhs.Position.x;

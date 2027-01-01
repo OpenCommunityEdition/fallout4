@@ -219,10 +219,7 @@ inline int NiAVObject::IsVisualObjectI() const {
 }
 
 inline int NiAVObject::IsUnCulledVisualObject() const {
-    unsigned __int64 uFlags = m_uFlags;
-    if ((uFlags & ALWAYS_DRAW) || (m_kWorldBound.GetRadius() != 0.0f && !(uFlags & APP_CULLED_MASK)))
-        return 1;
-    return 0;
+    return (QAlwaysDraw() || (m_kWorldBound.GetRadius() != 0.0f && !GetAppCulled())) ? 1 : 0;
 }
 
 inline void NiAVObject::DoSelectedUpdate(NiUpdateData &UpdateData, unsigned int uFlags) {
@@ -244,4 +241,20 @@ inline bool NiAVObject::GetDisplayObject() const {
 
 inline NiCollisionObject *NiAVObject::GetCollisionObject() const {
     return m_spCollisionObject;
+}
+
+inline void NiAVObject::UpdateObjectControllers(NiUpdateData &UpdateData) {
+    if (UpdateData.GetFlag(UF_UPDATE_CONTROLLERS)) {
+        for (NiTimeController *pkControl = GetControllers(); pkControl; pkControl = pkControl->GetNext()) {
+            pkControl->Update(UpdateData);
+        }
+    }
+}
+
+inline void NiAVObject::SetCollisionObject(NiCollisionObject *pkCollisionObject) {
+    m_spCollisionObject = pkCollisionObject;
+
+    if (m_spCollisionObject && m_spCollisionObject->GetSceneGraphObject() != this) {
+        m_spCollisionObject->SetSceneGraphObject(this);
+    }
 }

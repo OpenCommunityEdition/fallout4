@@ -11,8 +11,12 @@ struct BSNavmeshTriangleEdgePortal;
 template <class T> struct BSTSmartPointerIntrusiveRefCount;
 
 struct BSNavmeshTriangleEdgePortal {
-    BSNavmeshTriangleEdgePortal(const BSNavmeshTriangleEdgePortal & arPortal);
-    BSNavmeshTriangleEdgePortal();
+    BSNavmeshTriangleEdgePortal(const BSNavmeshTriangleEdgePortal & arPortal) :
+        OtherMeshID(arPortal.OtherMeshID),
+        sTriangle(arPortal.sTriangle),
+        EdgeIndex(arPortal.EdgeIndex) {
+    }
+    BSNavmeshTriangleEdgePortal() : OtherMeshID(0), sTriangle(0xFFFF), EdgeIndex(3) {}
     void Write(BSPathingStreamWrite & arStream) const;
     void Read(BSPathingStreamRead & arStream);
     void FixupNumericID(BSPathingNumericIDVisitor & arVisitor);

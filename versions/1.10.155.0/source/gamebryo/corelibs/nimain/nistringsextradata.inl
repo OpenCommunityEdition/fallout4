@@ -4,3 +4,8 @@ inline NiStringsExtraData::~NiStringsExtraData() {
     NiFree(m_ppcValue);
     m_ppcValue = nullptr;
 }
+
+inline NiStringsExtraData::NiStringsExtraData() {
+    m_ppcValue = 0;
+    m_uiSize = 0;
+}

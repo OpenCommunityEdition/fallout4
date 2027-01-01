@@ -323,7 +323,7 @@ public:
     static int DateFromTime(double);
     static double MakeTime(double, double, double, double);
     static double MakeDay(double, double, double);
-    static double MakeDate(double, double);
+    static double MakeDate(double adValue, double adValue2) { return adValue * 86400000.0 + adValue2; }
     static double TimeClip(double);
     static double HourFromTime(double);
     static double MinFromTime(double);

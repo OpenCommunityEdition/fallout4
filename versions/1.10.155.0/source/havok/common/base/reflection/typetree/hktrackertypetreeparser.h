@@ -47,7 +47,7 @@ public:
 protected:
     static hkBool _parseTokens(const hkSubString &, TokenContainer &);
     static hkBool _isLetter(char);
-    static hkBool _isDigit(char);
+    static hkBool _isDigit(char acValue) { return hkBool(static_cast<unsigned char>(acValue - 48) <= 9); }
     static hkTrackerTypeTreeNode::Type _calcBuiltInType(const hkSubString &);
     static const hkTrackerTypeTreeNode *_parseType(TokenRange &, hkTrackerTypeTreeCache &);
     static const hkTrackerTypeTreeNode *_parseTerminalType(TokenRange &, hkTrackerTypeTreeCache &, const hkStringBuf &);

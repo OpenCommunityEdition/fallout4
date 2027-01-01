@@ -141,7 +141,7 @@ protected:
     XML(Scaleform::GFx::AS3::InstanceTraits::Traits &);
 public:
     virtual ~XML();
-    Scaleform::GFx::AS3::Instances::fl::XML * GetParent() const;
+    Scaleform::GFx::AS3::Instances::fl::XML * GetParent() const { return Parent; }
     void SetParent(Scaleform::GFx::AS3::Instances::fl::XML * pxml) { Parent.SetPtr(pxml); }
     Scaleform::GFx::AS3::Instances::fl::XML * ResolveValue() { return this; }
     Scaleform::GFx::ASString & GetText() { return Text; }
@@ -407,8 +407,8 @@ public:
     Scaleform::ArrayLH<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::XML>, 2, Scaleform::ArrayDefaultPolicy> & GetElementChildren() {
         return Children;
     }
-    Scaleform::GFx::AS3::Instances::fl::XMLAttr * GetAttr(unsigned __int64) const;
-    Scaleform::GFx::AS3::Instances::fl::XML * GetChild(unsigned __int64) const;
+    Scaleform::GFx::AS3::Instances::fl::XMLAttr *GetAttr(unsigned __int64 aiValue) const { return Attrs[aiValue]; }
+    Scaleform::GFx::AS3::Instances::fl::XML *GetChild(unsigned __int64 aiValue) const { return Children[aiValue]; }
     virtual const Scaleform::ArrayLH<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::Namespace>, 2, Scaleform::ArrayDefaultPolicy> * GetInScopeNamespaces() const;
     virtual void AddInScopeNamespace(const Scaleform::GFx::AS3::Instances::fl::Namespace &);
     virtual Scaleform::GFx::AS3::CheckResult AppendChild(const Scaleform::GFx::AS3::Value &);

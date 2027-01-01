@@ -48,15 +48,19 @@ private:
     float computeError(float);
     static void computeAxis(const float, const hkVector4f &, hkVector4f &);
     hkArray<hkbFootIkDriver::InternalLegData, hkContainerHeapAllocator> m_internalLegData;  // 0x10
+#if HK_SOURCE_STATE != 1  // not in the older sources
     hkVector4f m_errorOutTranslation;  // 0x20
     hkQuaternionf m_alignWithGroundRotation;  // 0x30
     hkArray<hkQuaternionf, hkContainerHeapAllocator> m_prevAnkleRotLSA;  // 0x40
     hkBitField m_prevSetup;  // 0x50
+#endif
     float m_worldFromModelFeedback;  // 0x68
     float m_prevIsFootIkEnabled;  // 0x6c
     hkBool m_isSetUp;  // 0x70
     hkBool m_isGroundPositionValid;  // 0x71
+#if HK_SOURCE_STATE != 1  // not in the older sources
     hkBool m_isDisabled;  // 0x72
     float m_timeStep;  // 0x74
     float m_worldFromModelFeedbackGainGain;  // 0x78
+#endif
 };

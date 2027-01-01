@@ -72,7 +72,7 @@ namespace Lightning {
 class Instance {
 public:
     struct BranchInfo {
-        BranchInfo();
+        BranchInfo() : iParentIndex(-1), uiVertOffset(0), usSubdivisions(0), usNumBranches(0), usDepth(0) {}
         int iParentIndex;
         unsigned short uiVertOffset;
         unsigned short usSubdivisions;

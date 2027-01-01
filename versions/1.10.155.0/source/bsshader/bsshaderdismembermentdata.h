@@ -41,7 +41,7 @@ public:
     virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
 #endif
     void AddHitData(BSDismember::Blade & arHitData);
-    const BSDismember::Blade & QHitData(unsigned int auiIndex) const;
+    const BSDismember::Blade & QHitData(unsigned int auiIndex) const { return kHitData[auiIndex]; }
     const unsigned int QHitCount() const { return kHitData.QSize(); }
     const bool QSeveredLimb() const;
     void ChangeHitBone(unsigned int auiIndex, NiNode * apBone);

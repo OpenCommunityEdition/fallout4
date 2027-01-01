@@ -48,7 +48,15 @@ public:
     void SetRadius(float afRadius) { fRadius = afRadius; }
     bool IsSet() const { return fRadius >= 0.0f; }
     bool IsValid() const;
-    void Clear();
+
+    void Clear() {
+        hRef = BSUntypedPointerHandle<>::hNull;
+        Object = BGSObjectInstance(0, 0);
+        fRadius = -1.0f;
+        Location = NiPoint3::ZERO;
+        fAngle = -FLT_MAX;
+    }
+
     void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer) const;
     void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer);
     void DisplayDebugText(const CombatDebugText & arDebugText) const;
@@ -78,8 +86,8 @@ public:
     }
 
     bool QHasSecondaryObject() const { return SecondaryObject.IsSet(); }
-    void SetObject(const CombatAcquireObject & arObject);
-    void SetSecondaryObject(const CombatAcquireObject & arObject);
+    void SetObject(const CombatAcquireObject &arObject) { Object = arObject; }
+    void SetSecondaryObject(const CombatAcquireObject &arObject) { SecondaryObject = arObject; }
 
     void ClearObject(const CombatAcquireObject &arObject) {
         if (arObject.QObject() == Object.QObject())
@@ -157,8 +165,8 @@ class CombatBehaviorAcquireItem : public CombatBehaviorContextAction<CombatBehav
 protected:
     CombatBehaviorAcquireItem(CombatBehaviorAcquireItem & arItem);
 public:
-    CombatBehaviorAcquireItem(const CombatAcquireObject & arItem);
-    CombatBehaviorAcquireItem();
+    CombatBehaviorAcquireItem(const CombatAcquireObject &arItem) : Item(arItem) {}
+    CombatBehaviorAcquireItem() {}
     void Enter();
     void Update();
     void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer) const;
@@ -175,8 +183,8 @@ class CombatBehaviorAcquireFurniture : public CombatBehaviorAction {
 protected:
     CombatBehaviorAcquireFurniture(CombatBehaviorAcquireFurniture & arFurniture);
 public:
-    CombatBehaviorAcquireFurniture(const CombatAcquireObject & arFurniture);
-    CombatBehaviorAcquireFurniture();
+    CombatBehaviorAcquireFurniture(const CombatAcquireObject &arFurniture) : Furniture(arFurniture) {}
+    CombatBehaviorAcquireFurniture() {}
     void Enter();
     void Update();
     void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer) const;
@@ -203,7 +211,7 @@ class CombatAcquireSearchDebugData : public CombatObject {
 public:
     struct ObjectData {
         ObjectData(const CombatAcquireObject & arObject, const CombatAcquireObject & arSecondaryObject, float afScore, ACQUIRE_RESULT aeResult);
-        ObjectData();
+        ObjectData() {}
         CombatAcquireObject Object;  // 0x0
         CombatAcquireObject SecondaryObject;  // 0x30
         float fScore;  // 0x60

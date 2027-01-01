@@ -24,10 +24,14 @@ template <class T> struct BSTSmartPointerIntrusiveRefCount;
 class UserEventEnabledEvent {
     UserEventEnabledEvent(const UserEventEnabledEvent &);
 public:
-    UserEventEnabledEvent(int aiEventFlag, int aiOldEventFlag, UserEvents::SENDER_ID aeSenderID);
-    int QUserEventFlag() const;
-    int QOldUserEventFlag() const;
-    UserEvents::SENDER_ID QSenderID() const;
+    UserEventEnabledEvent(int aiEventFlag, int aiOldEventFlag, UserEvents::SENDER_ID aeSenderID) :
+        iNewUserEventFlag(aiEventFlag),
+        iOldUserEventFlag(aiOldEventFlag),
+        eSenderID(aeSenderID) {
+    }
+    int QUserEventFlag() const { return iNewUserEventFlag; }
+    int QOldUserEventFlag() const { return iOldUserEventFlag; }
+    UserEvents::SENDER_ID QSenderID() const { return eSenderID; }
 private:
     UserEventEnabledEvent & operator=(const UserEventEnabledEvent &);
     int iNewUserEventFlag;  // 0x0
@@ -38,7 +42,11 @@ private:
 class OtherEventEnabledEvent {
     OtherEventEnabledEvent(const OtherEventEnabledEvent &);
 public:
-    OtherEventEnabledEvent(int aiEventFlag, int aiOldEventFlag, UserEvents::SENDER_ID aeSenderID);
+    OtherEventEnabledEvent(int aiEventFlag, int aiOldEventFlag, UserEvents::SENDER_ID aeSenderID) :
+        iNewOtherEventFlag(aiEventFlag),
+        iOldOtherEventFlag(aiOldEventFlag),
+        eSenderID(aeSenderID) {
+    }
     int QOtherEventFlag() const;
     int QOldOtherEventFlag() const;
     UserEvents::SENDER_ID QSenderID() const;
@@ -52,8 +60,8 @@ private:
 class InputEnableLayerDestroyedEvent {
     InputEnableLayerDestroyedEvent(const InputEnableLayerDestroyedEvent & auiLayerID);
 public:
-    InputEnableLayerDestroyedEvent(unsigned int auiLayerID);
-    unsigned int QLayerID() const;
+    InputEnableLayerDestroyedEvent(unsigned int auiLayerID) : uiLayerID(auiLayerID) {}
+    unsigned int QLayerID() const { return uiLayerID; }
 private:
     InputEnableLayerDestroyedEvent & operator=(const InputEnableLayerDestroyedEvent &);
     unsigned int uiLayerID;  // 0x0
@@ -79,6 +87,8 @@ enum OTHER_EVENT_FLAG {
 }  // namespace OtherInputEvents
 
 class BSInputEnableManager : public BSTSingletonSDM<BSInputEnableManager, BSTSingletonSDMOpStaticBuffer>, private BSTEventSource<UserEventEnabledEvent>, private BSTEventSource<OtherEventEnabledEvent>, private BSTEventSource<InputEnableLayerDestroyedEvent> {
+    friend class BSInputEnableLayer;
+
 public:
     class IDebugNameFunctor {
     public:
@@ -172,20 +182,22 @@ private:
 
 class BSInputEnableLayer {
 public:
-    unsigned int QLayerID() const;
+    unsigned int QLayerID() const { return uiLayerID; }
     bool UserEventEnabled(unsigned int auiUserEventFlags) const;
-    void EnableUserEvent(unsigned int auiUserEventFlags, bool abEnable, UserEvents::SENDER_ID aeSenderID) const;
+    void EnableUserEvent(unsigned int auiUserEventFlags, bool abEnable, UserEvents::SENDER_ID aeSenderID) const {
+        BSInputEnableManager::QInstance().EnableUserEvent(uiLayerID, auiUserEventFlags, abEnable, aeSenderID);
+    }
     bool OtherEventEnabled(unsigned int auiOtherEventFlags) const;
     void EnableOtherEvent(unsigned int auiOtherEventFlags, bool abEnable, UserEvents::SENDER_ID aeSenderID);
     void GetDebugName(BSFixedString & arsDebugName) const;
     void Reset() const;
     void IncRef();
     unsigned int DecRef();
-    bool QInUse() const;
+    bool QInUse() const { return uiRefCount > 1; }
 private:
     BSInputEnableLayer(const BSInputEnableLayer & auiLayerID);
 protected:
-    BSInputEnableLayer(unsigned int auiLayerID);
+    BSInputEnableLayer(unsigned int auiLayerID) : uiLayerID(auiLayerID), uiRefCount(0) {}
 private:
     BSInputEnableLayer & operator=(const BSInputEnableLayer &);
 public:

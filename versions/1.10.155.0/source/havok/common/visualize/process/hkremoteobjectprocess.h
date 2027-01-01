@@ -24,7 +24,7 @@ public:
     virtual ~hkRemoteObjectClientSideListener() {}
     virtual void receiveObjectCallback(hkReferencedObject *, const hkClass *) = 0;
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkRemoteObjectClientSideListener);
-    hkRemoteObjectClientSideListener(void (*)(hkReferencedObject *));
+    hkRemoteObjectClientSideListener(void (*apValue)(hkReferencedObject *)) : m_sendFunc(apValue) {}
     void sendObject(hkReferencedObject *);
 private:
     void (*m_sendFunc)(hkReferencedObject *);

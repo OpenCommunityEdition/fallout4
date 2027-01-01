@@ -1,6 +1,8 @@
 #pragma once
+#include <windows.h>
 #include "gamebryo/corelibs/nimain/nifrustum.h"
 #include "gamebryo/corelibs/nimain/nifrustumplanes.h"
+#include "gamebryo/corelibs/nimain/niavobject.h"
 
 class BSDynamicTriShape;
 class BSFadeNode;
@@ -60,7 +62,7 @@ public:
     virtual void Process(const NiCamera *pkCamera, NiAVObject *pkScene, NiVisibleArray *pkVisibleSet);
 protected:
     virtual void Process(NiAVObject *pkObject);
-    virtual void AppendVirtual(BSGeometry &);
+    virtual void AppendVirtual(BSGeometry &) { DebugBreak(); }
 public:
     bool IsExactKindOf(const NiRTTI *pkRTTI) const { return GetRTTI() == pkRTTI; }
     static bool IsExactKindOf(const NiRTTI *pkRTTI, const NiCullingProcess *pkObject);
@@ -83,7 +85,12 @@ public:
     const NiFrustumPlanes &GetFrustumPlanes() const { return m_kPlanes; }
     void SetUpdateAccumulateFlag(bool abUpdate) { bUpdateAccumulateFlag = abUpdate; }
     const NiCamera *GetCamera() const { return m_pkCamera; }
-    void SetAccumulated(NiAVObject &arObject, bool abAccumulated);
+    void SetAccumulated(NiAVObject &arObject, bool abAccumulated) {
+        if (bUpdateAccumulateFlag) {
+            arObject.SetAccumulated(abAccumulated);
+        }
+    }
+
     void SetIgnorePreprocess(bool abIgnore) { bIgnorePreprocess = abIgnore; }
     bool QIgnorePreprocess() const;
     const NiFrustumPlanes *GetPlanes() { return &m_kPlanes; }
@@ -93,7 +100,7 @@ public:
     bool QCameraRelatedUpdates() { return m_bCameraRelatedUpdates; }
     void SetUseCustomCullPlanes(bool abUseCustom) { bCustomCullPlanes = abUseCustom; }
     bool QUseCustomCullPlanes() const { return bCustomCullPlanes; }
-    void SetCustomCullPlanes(const NiFrustumPlanes &arPlanes);
+    void SetCustomCullPlanes(const NiFrustumPlanes &arPlanes) { kCustomCullPlanes = arPlanes; }
     const NiFrustumPlanes &QCustomCullPlanes() const { return kCustomCullPlanes; }
     NiFrustumPlanes &QCustomCullPlanes() { return kCustomCullPlanes; }
 protected:

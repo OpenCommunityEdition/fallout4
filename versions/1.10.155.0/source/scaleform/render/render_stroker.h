@@ -69,12 +69,12 @@ private:
 public:
     Stroker(Scaleform::Render::LinearHeap *);
     void SetToleranceParam(const Scaleform::Render::ToleranceParams &);
-    void SetWidth(float);
-    void SetLineJoin(Scaleform::Render::StrokerTypes::LineJoinType);
+    void SetWidth(float afValue) { Width = afValue * 0.5f; }
+    void SetLineJoin(Scaleform::Render::StrokerTypes::LineJoinType aeLineJoinType) { LineJoin = aeLineJoinType; }
     void SetLineCap(Scaleform::Render::StrokerTypes::LineCapType);
-    void SetStartLineCap(Scaleform::Render::StrokerTypes::LineCapType);
-    void SetEndLineCap(Scaleform::Render::StrokerTypes::LineCapType);
-    void SetMiterLimit(float);
+    void SetStartLineCap(Scaleform::Render::StrokerTypes::LineCapType aeLineCapType) { StartLineCap = aeLineCapType; }
+    void SetEndLineCap(Scaleform::Render::StrokerTypes::LineCapType aeLineCapType) { EndLineCap = aeLineCapType; }
+    void SetMiterLimit(float afValue) { MiterLimit = afValue; }
     virtual void Clear();
     virtual float GetLastX() const;
     virtual float GetLastY() const;
@@ -113,7 +113,13 @@ private:
 
 class StrokeScaler : public Scaleform::Render::TessBase {
 public:
-    StrokeScaler(Scaleform::Render::Stroker &, float, float);
+    StrokeScaler(Scaleform::Render::Stroker &arStroker, float afValue, float afValue2) :
+        Str(arStroker),
+        ScaleX(afValue),
+        ScaleY(afValue2),
+        LastX(0.0f),
+        LastY(0.0f) {
+    }
     virtual void Clear() {}
     virtual float GetLastX() const { return LastX; }
     virtual float GetLastY() const { return LastY; }

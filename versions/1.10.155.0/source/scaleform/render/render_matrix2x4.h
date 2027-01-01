@@ -15,6 +15,15 @@ public:
     T M[2][4];
 };
 
+// Floats are aligned for SSE.
+template <>
+class Matrix2x4Data<float> {
+public:
+    static const unsigned Rows;
+
+    __declspec(align(16)) float M[2][4];
+};
+
 // A 2D transformation: columns 0 and 1 are the linear part and column 3 is the translation. Column 2 is always 0, and makes
 // each row a vector for SSE and the shaders.
 template <class T>

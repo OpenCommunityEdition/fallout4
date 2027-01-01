@@ -1,5 +1,6 @@
 #pragma once
 #include "gamebryo/corelibs/nimain/niextradata.h"
+#include "gamebryo/corelibs/nimain/niobjectnet.h"
 
 class BSDynPosData;
 class BSFixedString;
@@ -19,8 +20,8 @@ public:
         pBuffer = nullptr;
     }
     char *QData() const { return pBuffer; }
-    static BSDynPosData *Find(const NiObjectNET *apObject);
-    void RemoveFrom(NiObjectNET &arObject);
+    static BSDynPosData *Find(const NiObjectNET *apObject) { return apObject ? (BSDynPosData *)apObject->GetExtraData(TagS) : 0; }
+    void RemoveFrom(NiObjectNET &arObject) { arObject.RemoveExtraData(TagS); }
     const BSFixedString &Tag();
     static const NiRTTI ms_RTTI;
 private:

@@ -27,7 +27,7 @@ public:
     virtual void PrintInfo(char *) = 0;
     virtual ImageSpaceModifierInstanceForm *IsForm() { return 0; }
     ImageSpaceModifierInstance(float afStrength, NiAVObject *apTarget);
-    virtual ~ImageSpaceModifierInstance();
+    virtual ~ImageSpaceModifierInstance() { spTarget = 0; }
     void SetStrength(float afStrength) { fStrength = afStrength; }
     float QStrength() const { return fStrength; }
     void SetAge(float afAge) { fAge = afAge; }

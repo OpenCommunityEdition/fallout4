@@ -79,6 +79,7 @@ public:
     struct ImpactSoundDebugData {
         ImpactSoundDebugData(const TESForm *apInitiatingForm, const BGSMaterialType *apImpactedMat, const BGSImpactDataSet *apImpactDataSet,
                              BGSImpactManager::ISDD_LOG_LEVEL aeLogLevel) {}
+
 #ifdef BETAVERSION
         const TESForm *pInitiatingForm;
         const BGSMaterialType *pImpactedMaterial;

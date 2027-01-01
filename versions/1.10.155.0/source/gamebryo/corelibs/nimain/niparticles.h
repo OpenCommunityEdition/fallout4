@@ -1,5 +1,6 @@
 #pragma once
 #include "gamebryo/corelibs/nimain/bsgeometry.h"
+#include "gamebryo/corelibs/nimain/niparticlesdata.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 
 class NiCloningProcess;
@@ -28,7 +29,7 @@ protected:
 public:
     NiParticles(NiParticlesData *pModelData);
     virtual ~NiParticles();
-    unsigned int GetActiveVertexCount() const;
+    unsigned int GetActiveVertexCount() const { return m_spModelData->GetActiveVertexCount(); }
     float *GetRadii();
     float *GetSizes();
     NiQuaternion *GetRotations();
@@ -61,3 +62,5 @@ protected:
     unsigned short sNearFadeBegin;
     unsigned short sNearFadeEnd;
 };
+
+#include "gamebryo/corelibs/nimain/niparticles.inl"

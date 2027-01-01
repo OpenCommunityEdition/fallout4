@@ -311,7 +311,7 @@ public:
     void RecalcAttenuationCurve() { RecalcAttenuationCurveImpl(); }
     float GetMaxDistance() const;
     void SetFrequency(float afNewFrequency);
-    float GetFrequency() const;
+    float GetFrequency() const { return static_cast<float>(ucFreqBase) * 0.01f; }
     void CalcInitialFrequency();
     bool IsInCategory(const BSISoundCategory * apCategory, bool abExclusive) const;
     const BSISoundCategory * QCategory() const { return pCategory; }

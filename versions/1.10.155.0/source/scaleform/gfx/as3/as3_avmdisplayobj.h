@@ -1,6 +1,8 @@
 #pragma once
 #include "scaleform/gfx/as3/abc/as3_abc_type.h"
+#include "scaleform/gfx/as3/obj/display/as3_obj_display_displayobject.h"
 #include "scaleform/gfx/gfx_displayobject.h"
+#include "scaleform/gfx/gfx_shape.h"
 #include "scaleform/kernel/sf_memory.h"
 #include "scaleform/kernel/sf_refcount.h"
 
@@ -25,6 +27,10 @@ public:
         Collectible,
     };
 private:
+    enum {
+        Flag_RemovedFromStage = 1,
+        Flag_FirstFrameCalled
+    };
     virtual void Bind(Scaleform::GFx::DisplayObject * pdispObj) { pDispObj = pdispObj; }
 public:
     virtual void OnRemoved(bool);
@@ -37,8 +43,16 @@ public:
     virtual bool GetObjectsUnderPoint(Scaleform::ArrayDH<Scaleform::Ptr<Scaleform::GFx::DisplayObjectBase>, 2, Scaleform::ArrayDefaultPolicy> *, const Scaleform::Render::Point<float> &) const;
     virtual bool DetachChild(Scaleform::GFx::DisplayObjectBase *) { return false; }
 private:
-    void SetAS3ObjRaw(Scaleform::GFx::AS3::Instances::fl_display::DisplayObject *);
-    void SetAS3ObjCollectible(Scaleform::GFx::AS3::Instances::fl_display::DisplayObject *);
+    void SetAS3ObjRaw(Scaleform::GFx::AS3::Instances::fl_display::DisplayObject * obj) {
+        pAS3RawPtr = obj;
+        pAS3CollectiblePtr = NULL;
+    }
+
+    void SetAS3ObjCollectible(Scaleform::GFx::AS3::Instances::fl_display::DisplayObject * obj) {
+        pAS3CollectiblePtr = obj;
+        pAS3RawPtr = NULL;
+    }
+
 public:
     AvmDisplayObj(Scaleform::GFx::DisplayObject *);
     virtual ~AvmDisplayObj();
@@ -56,20 +70,29 @@ public:
     Scaleform::GFx::DisplayObject * GetDispObj() const { return pDispObj; }
     Scaleform::GFx::AS3::MovieRoot * GetAS3Root() const;
     Scaleform::MemoryHeap * GetHeap() const;
-    Scaleform::GFx::InteractiveObject * GetParent() const;
+    Scaleform::GFx::InteractiveObject * GetParent() const { return pDispObj->GetParent(); }
     Scaleform::GFx::AS3::AvmInteractiveObj * GetAvmParent() const;
     Scaleform::GFx::AS3::Instances::fl_display::DisplayObject * GetAS3Parent() const;
-    Scaleform::GFx::ASString GetName() const;
+    Scaleform::GFx::ASString GetName() const { return pDispObj->GetName(); }
     bool CreateASInstanceNoCtor();
     unsigned int CallCtor(bool);
-    Scaleform::GFx::AS3::Instances::fl_display::DisplayObject * GetAS3Obj() const;
-    Scaleform::GFx::AS3::Instances::fl_display::DisplayObject * GetAS3ObjSafe() const;
+    Scaleform::GFx::AS3::Instances::fl_display::DisplayObject * GetAS3Obj() const {
+        if (pAS3RawPtr)
+            return pAS3RawPtr;
+        Instances::fl_display::DisplayObject *pobj = pAS3CollectiblePtr.GetPtr();
+        // Bit 0 marks a pointer that the collector has freed.
+        if (UPInt(pobj) & 1)
+            pobj = reinterpret_cast<Instances::fl_display::DisplayObject *>(UPInt(pobj) - 1);
+        return pobj;
+    }
+
+    Scaleform::GFx::AS3::Instances::fl_display::DisplayObject * GetAS3ObjSafe() const { return GetAS3Obj(); }
     Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_display::DisplayObject> * GetCollectibleAS3Ptr() {
         return &pAS3CollectiblePtr;
     }
     void SetAS3Obj(Scaleform::GFx::AS3::Instances::fl_display::DisplayObject *);
     void SwitchAS3ObjPtrType(Scaleform::GFx::AS3::AvmDisplayObj::AS3ObjPtrType);
-    bool HasAS3Obj() const;
+    bool HasAS3Obj() const { return pAS3RawPtr || pAS3CollectiblePtr; }
     Scaleform::GFx::AS3::ASVM * GetAVM();
     void ReleaseAS3Obj();
     void OnDetachFromTimeline();
@@ -84,7 +107,13 @@ public:
     Scaleform::GFx::AS3::VMAppDomain & GetAppDomain() const { return *AppDomain; }
     void SetAppDomain(Scaleform::GFx::AS3::VMAppDomain &);
     bool DoesAbcBelongTo(Scaleform::GFx::MovieDefImpl *);
-    void SetFirstFrameCalledFlag(bool);
+    void SetFirstFrameCalledFlag(bool v) {
+        if (v)
+            Flags |= Flag_FirstFrameCalled;
+        else
+            Flags &= ~Flag_FirstFrameCalled;
+    }
+
     bool IsFirstFrameCalledFlagSet() const { return (Flags >> 1) & 1; }
     static void * operator new(unsigned __int64 value, void * ptr) { return ptr; }
     static void operator delete(void *) { }
@@ -104,9 +133,12 @@ class ShapeObject : public Scaleform::GFx::DisplayObject, public Scaleform::GFx:
 public:
     ShapeObject(Scaleform::GFx::CharacterDef *, Scaleform::GFx::ASMovieRootBase *, Scaleform::GFx::InteractiveObject *, Scaleform::GFx::ResourceId);
     virtual ~ShapeObject();
-    virtual Scaleform::GFx::CharacterDef * GetCharacterDef() const;
+    virtual Scaleform::GFx::CharacterDef * GetCharacterDef() const { return pDef; }
     virtual Scaleform::Render::Rect<float> GetBounds(const Scaleform::Render::Matrix2x4<float> &) const;
-    virtual Scaleform::Render::Rect<float> GetRectBounds(const Scaleform::Render::Matrix2x4<float> &) const;
+    virtual Scaleform::Render::Rect<float> GetRectBounds(const Scaleform::Render::Matrix2x4<float> & transform) const {
+        return transform.EncloseTransform(pDef->GetRectBoundsLocal(0));
+    }
+
     virtual bool PointTestLocal(const Scaleform::Render::Point<float> &, unsigned char) const;
     virtual Scaleform::GFx::DisplayObjectBase::TopMostResult GetTopMostMouseEntity(const Scaleform::Render::Point<float> &, Scaleform::GFx::DisplayObjectBase::TopMostDescr *);
     virtual Scaleform::GFx::DrawingContext * GetDrawingContext();
@@ -115,27 +147,7 @@ public:
     Scaleform::GFx::InteractiveObject * GetParent() const { return pParent; }
     virtual float GetRatio() const;
     virtual void SetRatio(float);
-    static void * operator new(unsigned __int64, Scaleform::MemAddressStub *, int, const char *, int);
-    static void * operator new(unsigned __int64, Scaleform::MemoryHeap *, int, const char *, int);
-    static void * operator new(unsigned __int64, int, const char *, int);
-    static void * operator new(unsigned __int64, Scaleform::MemAddressStub *, const char *, int);
-    static void * operator new(unsigned __int64, Scaleform::MemoryHeap *, const char *, int);
-    static void * operator new(unsigned __int64, const char *, int);
-    static void * operator new(unsigned __int64, Scaleform::MemAddressStub *);
-    static void * operator new(unsigned __int64, Scaleform::MemoryHeap *, int);
-    static void * operator new(unsigned __int64, Scaleform::MemoryHeap *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, Scaleform::MemAddressStub *, int, const char *, int);
-    static void operator delete(void *, Scaleform::MemAddressStub *, const char *, int);
-    static void operator delete(void *, Scaleform::MemAddressStub *, int);
-    static void operator delete(void *, Scaleform::MemAddressStub *);
-    static void operator delete(void *, Scaleform::MemoryHeap *, int, const char *, int);
-    static void operator delete(void *, Scaleform::MemoryHeap *, const char *, int);
-    static void operator delete(void *, Scaleform::MemoryHeap *, int);
-    static void operator delete(void *, Scaleform::MemoryHeap *);
-    static void operator delete(void *, int, const char *, int);
-    static void operator delete(void *, const char *, int);
-    static void operator delete(void *);
+    SF_MEMORY_REDEFINE_NEW(ShapeObject, 2)
 private:
     Scaleform::Ptr<Scaleform::GFx::ShapeBaseCharacterDef> pDef;  // 0xc8
     Scaleform::Ptr<Scaleform::GFx::DrawingContext> pDrawing;  // 0xd0

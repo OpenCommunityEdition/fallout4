@@ -13,7 +13,7 @@ struct BSPathingSearchAreaRestrictions {
         Center.z = arCenter.z;
         fRadius = afRadius;
     }
-    BSPathingSearchAreaRestrictions();
+    BSPathingSearchAreaRestrictions() : Center(NiPoint3::INFINITY_POINT3), fRadius(FLT_MAX) {}
     const BSPathingSearchAreaRestrictions & operator=(const BSPathingSearchAreaRestrictions & arArea) {
         Center.x = arArea.Center.x;
         Center.y = arArea.Center.y;
@@ -21,7 +21,7 @@ struct BSPathingSearchAreaRestrictions {
         fRadius = arArea.fRadius;
         return *this;
     }
-    bool QNoRestrictions() const;
+    bool QNoRestrictions() const { return FLT_MAX == fRadius; }
     void Write(BSPathingStreamWrite & arStream) const;
     void Read(BSPathingStreamRead & arStream);
     NiPoint3 Center;  // 0x0

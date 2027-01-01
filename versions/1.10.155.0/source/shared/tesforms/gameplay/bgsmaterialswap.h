@@ -13,7 +13,7 @@ namespace BGSMod { namespace Property { class Mod; }}
 class BGSMaterialSwap : public TESForm {
 public:
     struct Entry {
-        Entry();
+        Entry() : fColorRemappingIndex(FLT_MAX) {}
         BSFixedString cSwapMaterial;
         float fColorRemappingIndex;
     };

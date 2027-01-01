@@ -93,7 +93,7 @@ protected:
 class CombatBehaviorSearchLocation : public CombatBehaviorSearchAction {
 public:
     CombatBehaviorSearchLocation(unsigned int auiPriority);
-    CombatBehaviorSearchLocation();
+    CombatBehaviorSearchLocation() {}
     void Enter();
     void Update();
     void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer) const;

@@ -31,8 +31,8 @@ public:
     virtual void GetTechniqueName(unsigned int auiTechniqueID, char * apBuffer, unsigned int auiBufferSize);
     virtual void Render(BSTriShape * apGeometry, ImageSpaceEffectParam * apParam);
     virtual void Dispatch(ImageSpaceEffectParam * apParam, bool aUseAsyncPipe, unsigned int aEffect, ImageSpaceEffect::EffectDesc * apEffectDesc);
-    int QVertexConstantGroupCount() const;
-    int QPixelConstantGroupCount() const;
+    int QVertexConstantGroupCount() const { return VertexConstantNamesA.QSize() - 1; }
+    int QPixelConstantGroupCount() const { return PixelConstantNamesA.QSize(); }
 protected:
     virtual void Shutdown();
 #ifdef BETAVERSION

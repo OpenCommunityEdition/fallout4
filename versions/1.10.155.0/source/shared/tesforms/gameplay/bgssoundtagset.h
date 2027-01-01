@@ -13,8 +13,10 @@ class BGSSoundTagSet : public TESForm {
 public:
     struct TagMapTESFileHelper {
         TagMapTESFileHelper(const BSFixedString &asTag, BGSSoundDescriptorForm *apDescriptor);
-        TagMapTESFileHelper();
-        BGSSoundDescriptorForm *QDescriptorAsForm();
+        TagMapTESFileHelper() : uiDescriptorFormID(0) {}
+        BGSSoundDescriptorForm *QDescriptorAsForm() {
+            return reinterpret_cast<BGSSoundDescriptorForm *>(static_cast<size_t>(uiDescriptorFormID));
+        }
         void Load(TESFile &arFile);
         BSFixedString sTag;
         unsigned int uiDescriptorFormID;

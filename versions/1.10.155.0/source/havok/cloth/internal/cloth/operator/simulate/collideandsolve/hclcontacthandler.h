@@ -12,8 +12,8 @@ class hkVector4fComparison;
 class hclRegularContactHandler {
 public:
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hclRegularContactHandler);
-    static void _solveContact(const hclCollidable *, const hkSimdFloat32 &, const hkVector4f &, const hkVector4f &, const hkSimdFloat32 &, const hkSimdFloat32 &, hkVector4f *, hkVector4f *);
-    void handle1Contact(unsigned short, float, const hclCollidable *, const hkVector4f &, const hkVector4f &, const hkSimdFloat32 &, const hkSimdFloat32 &, hkVector4f *, hkVector4f *, const hkSimdFloat32 &);
+    static void _solveContact(const hclCollidable *, const hkSimdFloat32 &, const hkVector4f &, const hkVector4f &, const hkSimdFloat32 &, const hkSimdFloat32 &, hkVector4f * __restrict, hkVector4f * __restrict);
+    void handle1Contact(unsigned short, float, const hclCollidable *, const hkVector4f &, const hkVector4f &, const hkSimdFloat32 &, const hkSimdFloat32 &, hkVector4f * __restrict, hkVector4f * __restrict, const hkSimdFloat32 &);
     void modifySignedDistanceForPinchDetection(hkVector4f &, const hkVector4f &) {}
     void modifySignedDistanceForPinchDetection(hkSimdFloat32 &, const hkSimdFloat32 &) {}
 };
@@ -24,9 +24,9 @@ public:
     hclPinchedContactHandlerCPU(hclSimClothInstance *, unsigned short);
     void modifySignedDistanceForPinchDetection(hkVector4f &, const hkVector4f &);
     void modifySignedDistanceForPinchDetection(hkSimdFloat32 &, const hkSimdFloat32 &);
-    static void solveContact(hkVector4f *, hkVector4f *, const hkVector4f &, const hkVector4f &, const hkSimdFloat32 &, const hkSimdFloat32 &, const hkVector4f &, const hkSimdFloat32 &);
+    static void solveContact(hkVector4f * __restrict, hkVector4f * __restrict, const hkVector4f &, const hkVector4f &, const hkSimdFloat32 &, const hkSimdFloat32 &, const hkVector4f &, const hkSimdFloat32 &);
     void pinchedContactLogic(unsigned short, const hkSimdFloat32 &, const hkVector4f &, const hkVector4f &, const hkVector4f &, const hkSimdFloat32 &, signed char);
-    void handle1Contact(unsigned short, float, const hclCollidable *, const hkVector4f &, const hkVector4f &, const hkSimdFloat32 &, const hkSimdFloat32 &, hkVector4f *, hkVector4f *, const hkSimdFloat32 &);
+    void handle1Contact(unsigned short, float, const hclCollidable *, const hkVector4f &, const hkVector4f &, const hkSimdFloat32 &, const hkSimdFloat32 &, hkVector4f * __restrict, hkVector4f * __restrict, const hkSimdFloat32 &);
     void handle4PotentialContacts(unsigned short, unsigned short, unsigned short, unsigned short, const hkVector4f &, const hkVector4fComparison &, const hclCollidable *, const hkVector4f *, const hkVector4f *, const hkVector4f &, const hkVector4f &, hkVector4f **, hkVector4f **, const hkSimdFloat32 &);
 private:
     hkBool * m_contactEnabledInOut;  // 0x0

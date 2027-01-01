@@ -204,3 +204,5 @@ inline void S_API_STACK_PUSH_KR(hkbInternal::lua_State * state, hkbInternal::Hks
 }  // namespace hks
 
 }  // namespace hkbInternal
+
+#include "havok/script/vm/virtualmachine/kernel/callstack.inl"

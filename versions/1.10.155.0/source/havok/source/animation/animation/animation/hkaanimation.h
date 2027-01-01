@@ -30,7 +30,10 @@ public:
     };
     struct DataChunk {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(DataChunk);
-        void setRaw(const unsigned char *, unsigned int);
+        void setRaw(const unsigned char *apValue, unsigned int auiValue) {
+            m_data = apValue;
+            m_size = auiValue;
+        }
         void * getDMAStart() const;
         int getDMASize() const;
         void setDMAStart(void *);

@@ -47,18 +47,62 @@ struct TransformArgs {
     TransformArgs(const Scaleform::Render::TransformArgs &, const Scaleform::Render::Matrix3x4<float> &);
     TransformArgs(const Scaleform::Render::TransformArgs &, const Scaleform::Render::Matrix2x4<float> &);
     TransformArgs(const Scaleform::Render::TransformArgs &);
-    void SetMatrix3D(const Scaleform::Render::Matrix3x4<float> &, const Scaleform::Render::Matrix3x4<float> &);
-    void SetMatrix3D(const Scaleform::Render::Matrix3x4<float> &);
+    void SetMatrix3D(const Scaleform::Render::Matrix3x4<float> &arMatrix3x4, const Scaleform::Render::Matrix3x4<float> &arMatrix3x42) {
+        Mat3D.MultiplyMatrix(arMatrix3x4, arMatrix3x42);
+    }
+    void SetMatrix3D(const Scaleform::Render::Matrix3x4<float> &arMatrix3x4) {
+        Mat3D.M[0][0] = arMatrix3x4.M[0][0];
+        Mat3D.M[0][1] = arMatrix3x4.M[0][1];
+        Mat3D.M[0][2] = arMatrix3x4.M[0][2];
+        Mat3D.M[0][3] = arMatrix3x4.M[0][3];
+        Mat3D.M[1][0] = arMatrix3x4.M[1][0];
+        Mat3D.M[1][1] = arMatrix3x4.M[1][1];
+        Mat3D.M[1][2] = arMatrix3x4.M[1][2];
+        Mat3D.M[1][3] = arMatrix3x4.M[1][3];
+        Mat3D.M[2][0] = arMatrix3x4.M[2][0];
+        Mat3D.M[2][1] = arMatrix3x4.M[2][1];
+        Mat3D.M[2][2] = arMatrix3x4.M[2][2];
+        Mat3D.M[2][3] = arMatrix3x4.M[2][3];
+    }
     void AppendMatrix3D(const Scaleform::Render::Matrix3x4<float> &);
-    void PrependMatrix3D(const Scaleform::Render::Matrix3x4<float> &);
+    void PrependMatrix3D(const Scaleform::Render::Matrix3x4<float> &arMatrix3x4) { Mat3D.Prepend(arMatrix3x4); }
     void GetMatrix3D(Scaleform::Render::TransformFlags, Scaleform::Render::Matrix3x4<float> *) const;
     const Scaleform::Render::Matrix3x4<float> & GetMat3DDirect() const { return Mat3D; }
     const Scaleform::Render::Matrix4x4<float> & GetViewProj() const;
     void SetViewProj(const Scaleform::Render::TreeNode::NodeData *, const Scaleform::Render::TransformArgs *);
-    void SetViewProj(const Scaleform::Render::ViewMatrix3DState *, const Scaleform::Render::ProjectionMatrix3DState *);
+    void SetViewProj(const Scaleform::Render::ViewMatrix3DState *apViewMatrix3DState, const Scaleform::Render::ProjectionMatrix3DState *apProjectionMatrix3DState) {
+        if (apViewMatrix3DState) {
+            viewState = apViewMatrix3DState;
+            bRecomputeViewProj = true;
+        }
+        if (apProjectionMatrix3DState) {
+            projState = apProjectionMatrix3DState;
+            bRecomputeViewProj = true;
+        }
+    }
 private:
     Scaleform::Render::TransformArgs & operator=(const Scaleform::Render::TransformArgs &);
-    void CopyViewProj(const Scaleform::Render::TransformArgs &);
+    void CopyViewProj(const Scaleform::Render::TransformArgs &arTransformArgs) {
+        viewState = arTransformArgs.viewState;
+        projState = arTransformArgs.projState;
+        bRecomputeViewProj = arTransformArgs.bRecomputeViewProj;
+        ViewProj.M[0][0] = arTransformArgs.ViewProj.M[0][0];
+        ViewProj.M[0][1] = arTransformArgs.ViewProj.M[0][1];
+        ViewProj.M[0][2] = arTransformArgs.ViewProj.M[0][2];
+        ViewProj.M[0][3] = arTransformArgs.ViewProj.M[0][3];
+        ViewProj.M[1][0] = arTransformArgs.ViewProj.M[1][0];
+        ViewProj.M[1][1] = arTransformArgs.ViewProj.M[1][1];
+        ViewProj.M[1][2] = arTransformArgs.ViewProj.M[1][2];
+        ViewProj.M[1][3] = arTransformArgs.ViewProj.M[1][3];
+        ViewProj.M[2][0] = arTransformArgs.ViewProj.M[2][0];
+        ViewProj.M[2][1] = arTransformArgs.ViewProj.M[2][1];
+        ViewProj.M[2][2] = arTransformArgs.ViewProj.M[2][2];
+        ViewProj.M[2][3] = arTransformArgs.ViewProj.M[2][3];
+        ViewProj.M[3][0] = arTransformArgs.ViewProj.M[3][0];
+        ViewProj.M[3][1] = arTransformArgs.ViewProj.M[3][1];
+        ViewProj.M[3][2] = arTransformArgs.ViewProj.M[3][2];
+        ViewProj.M[3][3] = arTransformArgs.ViewProj.M[3][3];
+    }
 public:
     Scaleform::Render::Rect<float> CullRect;  // 0x0
 private:
@@ -94,13 +138,18 @@ public:
     virtual void forceUpdateImages() {}
     TreeCacheNode(Scaleform::Render::TreeNode *, Scaleform::Render::Renderer2DImpl *, unsigned int);
     unsigned int GetFlags() const { return Flags; }
-    void SetFlags(unsigned int);
-    void ApplyFlags(unsigned int, unsigned int);
+    void SetFlags(unsigned int auiValue) { Flags = static_cast<unsigned short>(auiValue); }
+    void ApplyFlags(unsigned int auiValue, unsigned int auiValue2) {
+        Flags = (~static_cast<unsigned short>(auiValue) & Flags) | static_cast<unsigned short>(auiValue2);
+    }
     bool IsMaskNode() const { return (Flags >> 5) & 1; }
     bool IsDrawn() const { return (Flags & 3) == 1 || (Flags & 0x40) != 0; }
     bool HasMask() const { return pMask != 0; }
     Scaleform::Render::TreeCacheNode * GetMask() const { return pMask; }
-    void SetMask(Scaleform::Render::TreeCacheNode *);
+    void SetMask(Scaleform::Render::TreeCacheNode *apTreeCacheNode) {
+        Flags |= 0x10;
+        pMask = apTreeCacheNode;
+    }
     void ClearMask() {
         pMask = 0;
         Flags &= ~0x10;
@@ -109,7 +158,7 @@ public:
     static Scaleform::Render::EdgeAAMode CalcEdgeAAMode(const Scaleform::Render::TreeNode::NodeData *, Scaleform::Render::TreeCacheNode *);
     Scaleform::Render::TreeNode * GetNode() const { return pNode; }
     const Scaleform::Render::TreeNode::NodeData * GetNodeData() const;
-    void SetParent(Scaleform::Render::TreeCacheNode *);
+    void SetParent(Scaleform::Render::TreeCacheNode *apTreeCacheNode) { pParent = apTreeCacheNode; }
     Scaleform::Render::TreeCacheNode * GetParent() const { return pParent; }
     Scaleform::Render::HAL * GetHAL() const;
     Scaleform::Render::PrimitiveFillManager & GetPrimitiveFillManager() const;

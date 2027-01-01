@@ -28,7 +28,7 @@ public:
     ~AllocEngine();
     bool IsValid() const { return Valid; }
     unsigned __int64 SetLimit(unsigned __int64);
-    void SetLimitHandler(void *);
+    void SetLimitHandler(void *apBuffer) { pLimHandler = apBuffer; }
     void FreeAll();
     void * Alloc(unsigned __int64, unsigned __int64);
     void * Alloc(unsigned __int64);

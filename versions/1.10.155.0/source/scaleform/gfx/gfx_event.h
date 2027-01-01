@@ -47,7 +47,10 @@ public:
         IME,
     };
     Event(Scaleform::GFx::Event::EventType, Scaleform::KeyModifiers);
-    Event(Scaleform::GFx::Event::EventType eventType);
+    Event(Scaleform::GFx::Event::EventType eventType) {
+        Modifiers.States = 0;
+        Type = eventType;
+    }
     Scaleform::GFx::Event::EventType Type;  // 0x0
     Scaleform::KeyModifiers Modifiers;  // 0x4
 };

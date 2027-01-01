@@ -4,6 +4,7 @@
 #include "gamebryo/corelibs/nianimation/nikeybasedinterpolator.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "gamebryo/corelibs/nisystem/nimemorydefines.h"
 
 class NiCloningProcess;
 class NiColorA;

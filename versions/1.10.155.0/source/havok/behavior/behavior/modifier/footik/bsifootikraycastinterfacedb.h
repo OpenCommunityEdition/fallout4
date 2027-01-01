@@ -11,7 +11,11 @@ private:
     virtual hkbSpatialQueryInterface * RequestImpl(const hkbCharacter *) = 0;
     virtual float GetPhysicsToAnimConversionImpl() const = 0;
 public:
-    static hkbSpatialQueryInterface * Request(const hkbCharacter *);
+    static hkbSpatialQueryInterface *Request(const hkbCharacter *apHkbCharacter) {
+        if (pInstanceS)
+            return pInstanceS->RequestImpl(apHkbCharacter);
+        return 0;
+    }
     static float GetPhysicsToAnimConversion() {
         if (pInstanceS)
             return pInstanceS->GetPhysicsToAnimConversionImpl();

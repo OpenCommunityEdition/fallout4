@@ -32,7 +32,7 @@ public:
     }
     TESForm *operator->() const { return pObject; }
     const TESForm &operator*() const;
-    operator void *() const;
+    operator void *() const { return pObject; }
     template <class T>
     operator T *() const { return static_cast<T *>(pObject); }
     template <class T>
@@ -55,7 +55,7 @@ class BGSObjectInstanceT : public BGSObjectInstance {
 public:
     BGSObjectInstanceT(const BGSObjectInstance &arObjectInstance)
         : BGSObjectInstance(arObjectInstance.QObject(), const_cast<TBO_InstanceData *>(arObjectInstance.QInstanceData())) {}
-    BGSObjectInstanceT(T *apObject, TBO_InstanceData *apInstanceData) : BGSObjectInstance(apObject, apInstanceData) {}
+    BGSObjectInstanceT(T *apObject = nullptr, TBO_InstanceData *apInstanceData = nullptr) : BGSObjectInstance(apObject, apInstanceData) {}
     T *QObject() const { return static_cast<T *>(pObject); }
     const typename T::InstanceData *QInstanceData() const {
         return static_cast<const typename T::InstanceData *>(spInstanceData.GetPtr());

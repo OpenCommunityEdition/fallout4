@@ -153,7 +153,7 @@ public:
     virtual void LoadPreviewTransform(TESFile *apFile);
     virtual BGSMod::Template::Items *GetObjectTemplate() { return &ObjectTemplate; }
     virtual BGSPreviewTransform *GetPreviewTransform() { return &PreviewTransform; }
-    void SetPreviewTransform(BGSPreviewTransform *pTransform);
+    void SetPreviewTransform(BGSPreviewTransform *pTransform) { PreviewTransform = *pTransform; }
     virtual BGSSoundTagComponent *GetSoundTagComponent();
     void Clone3DMarker(TESObjectREFR *, NiPointer<NiAVObject> &, const BSFixedString &, const char *, float);
     virtual void Clone3D(TESObjectREFR *apRequester, NiPointer<NiAVObject> &arsp3d, bool aDeepCopy);

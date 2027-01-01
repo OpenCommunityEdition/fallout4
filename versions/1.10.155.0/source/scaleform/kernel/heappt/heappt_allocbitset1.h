@@ -16,12 +16,16 @@ public:
     unsigned __int64 GetBitSetBytes(unsigned __int64) const;
     void InitSegment(Scaleform::Heap::HeapSegment *);
     void ReleaseSegment(Scaleform::Heap::HeapSegment *);
-    unsigned __int64 AlignSize(unsigned __int64) const;
+    unsigned __int64 AlignSize(unsigned __int64 aiValue) const { return MinAlignMask + aiValue & ~MinAlignMask; }
     void * Alloc(unsigned __int64, Scaleform::Heap::HeapSegment **);
     void Free(Scaleform::Heap::HeapSegment *, void *, unsigned __int64);
     unsigned __int64 GetTotalFreeSpace() const;
-    void VisitMem(Scaleform::Heap::MemVisitor *, Scaleform::Heap::MemVisitor::Category) const;
-    void VisitUnused(Scaleform::Heap::SegVisitor *, unsigned int) const;
+    void VisitMem(Scaleform::Heap::MemVisitor *apMemVisitor, Scaleform::Heap::MemVisitor::Category aeCategory) const {
+        Bin.VisitMem(apMemVisitor, MinAlignShift, aeCategory);
+    }
+    void VisitUnused(Scaleform::Heap::SegVisitor *apSegVisitor, unsigned int auiValue) const {
+        Bin.VisitUnused(apSegVisitor, MinAlignShift, auiValue);
+    }
 private:
     static void clrBit(unsigned long *, unsigned __int64);
     static void setBit(unsigned long *, unsigned __int64);

@@ -113,9 +113,15 @@ public:
     }
 
     void AddChildThread(CombatBehaviorThread *apChildThread) { ChildThreadArray.Add(apChildThread); }
-    void RemoveChildThread(CombatBehaviorThread *apChildThread);
-    unsigned int GetChildThreadIndex(const CombatBehaviorThread *apChildThread) const;
-    unsigned int GetChildIndex() const;
+
+    void RemoveChildThread(CombatBehaviorThread *apChildThread) {
+        unsigned int uiindex = GetChildThreadIndex(apChildThread);
+        if (uiindex != 0xffffffff)
+            ChildThreadArray.Remove(uiindex);
+    }
+
+    unsigned int GetChildThreadIndex(const CombatBehaviorThread *apChildThread) const { return Find(ChildThreadArray, apChildThread); }
+    unsigned int GetChildIndex() const { return pParentThread ? pParentThread->GetChildThreadIndex(this) : 0xffffffff; }
 
     unsigned int QStackPosition() const { return uiStackPosition; }
     const CombatBehaviorTreeNode *QStackNode(unsigned int auiIndex) const { return StackFrameArray[auiIndex].First; }

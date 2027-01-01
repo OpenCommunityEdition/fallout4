@@ -64,26 +64,22 @@ inline void NiTimeController::SetNext(NiTimeController *pkNext) {
 }
 
 inline bool NiTimeController::DontDoUpdate(float fTime) {
-    if (!GetActive()) {
-        return true;
-    }
+    if (GetActive() && (fTime != m_fLastTime || GetForceUpdate())) {
+        if (GetComputeScaledTime()) {
+            float fScaledTime = ComputeScaledTime(fTime);
 
-    if (fTime == m_fLastTime && !GetForceUpdate()) {
-        return true;
-    }
+            if (fScaledTime == m_fScaledTime && !GetForceUpdate()) {
+                return true;
+            }
 
-    if (GetComputeScaledTime()) {
-        float fScaledTime = ComputeScaledTime(fTime);
-
-        if (fScaledTime == m_fScaledTime && !GetForceUpdate()) {
-            return true;
+            m_fScaledTime = fScaledTime;
         }
 
-        m_fScaledTime = fScaledTime;
+        SetForceUpdate(false);
+        return false;
     }
 
-    SetForceUpdate(false);
-    return false;
+    return true;
 }
 
 inline void NiTimeController::SetMandatoryUpdate(bool abUpdate) {

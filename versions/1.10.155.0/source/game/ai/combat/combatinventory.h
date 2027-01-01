@@ -84,10 +84,20 @@ protected:
 
 class CombatInventoryItemDataMap {
 public:
-    void SetCount(const BGSObjectInstance & arItem, unsigned int auiCount);
-    unsigned int GetCount(const BGSObjectInstance & arItem) const;
-    void DecrementCount(const BGSObjectInstance & arItem);
-    void Clear();
+    void SetCount(const BGSObjectInstance &arItem, unsigned int auiCount) { Map.SetAt(arItem, auiCount); }
+
+    unsigned int GetCount(const BGSObjectInstance &arItem) const {
+        unsigned int uicount = 0;
+        return Map.GetAt(arItem, uicount) ? uicount : 0xffffffff;
+    }
+
+    void DecrementCount(const BGSObjectInstance &arItem) {
+        unsigned int uicount;
+        if (Map.GetAt(arItem, uicount))
+            Map.SetAt(arItem, uicount - 1);
+    }
+
+    void Clear() { Map.Clear(); }
     void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer) const;
     void LoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
 protected:
@@ -142,7 +152,11 @@ public:
     }
     unsigned int QItemCount(CombatInventoryItem::CATEGORY) const;
     CombatInventoryItem * GetItem(const BGSObjectInstance & arItem) const;
-    CombatInventoryItem * GetItem(CombatInventoryItem::CATEGORY aeCategory, unsigned int auiIndex) const;
+
+    CombatInventoryItem *GetItem(CombatInventoryItem::CATEGORY aeCategory, unsigned int auiIndex) const {
+        return auiIndex < InventoryArray[aeCategory].QSize() ? InventoryArray[aeCategory][auiIndex] : NiPointer<CombatInventoryItem>();
+    }
+
     bool HasItem(const BGSObjectInstance & arItem) const;
     bool CanEquip(unsigned int auiSlot, CombatInventoryItem * apItem);
     void Equip(unsigned int auiSlot, CombatInventoryItem * apItem);
@@ -213,7 +227,7 @@ protected:
     void SetupItemRestrictions();
     void CalculateAvailableEquipSlots();
     void SetupDefaultEquipment();
-    bool IsDefaultEquipment(const BGSObjectInstance & arItem) const;
+    bool IsDefaultEquipment(const BGSObjectInstance &arItem) const { return IsInArray(DefaultEquipmentArray, arItem); }
     bool CheckItemRestricted(const CombatInventoryItem * apItem) const;
     CombatController * pCombatController;  // 0x0
     BSTArray<NiPointer<CombatInventoryItem>, BSTArrayHeapAllocator> InventoryArray[7];  // 0x8

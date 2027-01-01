@@ -104,7 +104,7 @@ public:
 #ifndef BETAVERSION
     virtual unsigned int GetFormEditorIDLength() const;
     virtual const char *GetFormEditorID() const;
-    virtual bool SetFormEditorID(const char *);
+    virtual bool SetFormEditorID(const char *apEditorID);
 #endif
 protected:
     NiFormArray *GetIdleArray();

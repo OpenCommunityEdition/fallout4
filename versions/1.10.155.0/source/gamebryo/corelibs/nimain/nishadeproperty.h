@@ -34,3 +34,5 @@ public:
 protected:
     static NiPointer<NiShadeProperty> ms_spDefault;
 };
+
+#include "gamebryo/corelibs/nimain/nishadeproperty.inl"

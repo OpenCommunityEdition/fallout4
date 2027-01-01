@@ -4,7 +4,7 @@
 #include "scaleform/render/render_states.h"
 
 namespace Scaleform { namespace Render { class Color; class ComplexMesh; class Cxform; class HAL; class Primitive; class ProfileModifier; }}
-#ifdef BETAVERSION
+#ifndef SF_BUILD_SHIPPING
 #include "scaleform/render/render_color.h"
 #include "scaleform/render/render_cxform.h"
 #include "scaleform/render/render_matrixpool.h"
@@ -66,7 +66,7 @@ protected:
     unsigned int FillFlags;  // 0x8
 };
 
-#ifdef BETAVERSION
+#ifndef SF_BUILD_SHIPPING
 class ProfileModifierOverdraw : public Scaleform::Render::ProfileModifier {
 public:
     ProfileModifierOverdraw();
@@ -162,7 +162,7 @@ public:
     void SetHighlightedBatch(unsigned int);
     void BeginScene(Scaleform::Render::HAL *);
 protected:
-#ifdef BETAVERSION
+#ifndef SF_BUILD_SHIPPING
     ProfilerModes ProfileMode;  // 0x8
     ProfilerModes NextProfileMode;  // 0xc
     unsigned int ProfileFlags;  // 0x10
@@ -183,7 +183,7 @@ template <class T>
 class ProfilerHAL : public T {
     // TODO ProfilerHAL: DEPENDENT ProfilerHAL(Scaleform::Render::ThreadCommandQueue *)
     // TODO ~ProfilerHAL: DEPENDENT ~ProfilerHAL()
-#ifdef BETAVERSION
+#ifndef SF_BUILD_SHIPPING
 public:
     virtual bool BeginScene();
     virtual void beginDisplay(BeginDisplayData *);

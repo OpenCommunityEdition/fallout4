@@ -1,5 +1,6 @@
 #pragma once
 #include "gamebryo/corelibs/nimain/nigeometry.h"
+#include "gamebryo/corelibs/nimain/nitribasedgeomdata.h"
 
 class NiCloningProcess;
 class NiGeometryData;
@@ -35,3 +36,5 @@ protected:
 public:
     static const NiRTTI ms_RTTI;
 };
+
+#include "gamebryo/corelibs/nimain/nitribasedgeom.inl"

@@ -49,12 +49,16 @@ template <class T> class BSScrapArray;
 template <class T> struct BSPathfindingTemporary;
 template <class T> struct BSTSmartPointerIntrusiveRefCount;
 
+// A request or solution on the stack. It counts one reference to itself, so that no smart pointer deletes it.
 template <class T>
 struct BSPathfindingTemporary : public T {
-    BSPathfindingTemporary(const T &);
+    BSPathfindingTemporary() { this->IncRef(); }
+    template <class U>
+    BSPathfindingTemporary(const U &aRhs) : T(aRhs) {
+        this->IncRef();
+    }
     BSPathfindingTemporary(const BSPathfindingTemporary<T> &);
-    BSPathfindingTemporary();
-    virtual ~BSPathfindingTemporary();
+    virtual ~BSPathfindingTemporary() { this->DecRef(); }
 };
 
 struct FindTriangleForLocationFilter {
@@ -63,8 +67,11 @@ struct FindTriangleForLocationFilter {
 };
 
 struct FindTriangleForLocationFilterCheckDeltaZ : public FindTriangleForLocationFilter {
-    FindTriangleForLocationFilterCheckDeltaZ(float afMaxDistAbove, float afMaxDistBelow);
-    FindTriangleForLocationFilterCheckDeltaZ();
+    FindTriangleForLocationFilterCheckDeltaZ(float afMaxDistAbove, float afMaxDistBelow) :
+        fMaxDistAbove(afMaxDistAbove),
+        fMaxDistBelow(afMaxDistBelow) {
+    }
+    FindTriangleForLocationFilterCheckDeltaZ() : fMaxDistAbove(FLT_MAX), fMaxDistBelow(FLT_MAX) {}
     void Setup(float afMaxDistAbove, float afMaxDistBelow) {
         fMaxDistAbove = afMaxDistAbove;
         fMaxDistBelow = afMaxDistBelow;
@@ -312,7 +319,7 @@ private:
 };
 
 struct CheckLineOfSightFilterMisc : public BSPathing::CheckLineOfSightFilter {
-    CheckLineOfSightFilterMisc(bool abIsLargeCreature);
+    CheckLineOfSightFilterMisc(bool abIsLargeCreature) : bIsLargeCreature(abIsLargeCreature) {}
     virtual bool CanCrossEdge(const BSFastNavmeshEdgeHandle &, const BSFastNavmeshEdgeHandle &);
     bool bIsLargeCreature;  // 0x8
 };
@@ -323,8 +330,8 @@ struct ExpiredNavmeshesAutoReadLock {
 };
 
 struct ExpiredNavmeshesReadLock {
-    ExpiredNavmeshesReadLock();
-    ~ExpiredNavmeshesReadLock();
+    ExpiredNavmeshesReadLock() : bLocked(false) {}
+    ~ExpiredNavmeshesReadLock() { Unlock(); }
     void Lock();
     void Unlock();
     bool bLocked;  // 0x0

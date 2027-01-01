@@ -50,7 +50,7 @@ public:
     void SaveGame(BGSSaveGameBuffer *apSaveGameBuffer);
     void LoadGame(BGSLoadGameBuffer *apLoadGameBuffer);
     void InitLoadGame(BGSLoadGameBuffer *);
-    void SetLinkedDoor(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahDoor);
+    void SetLinkedDoor(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahDoor) { hLinkedDoor = ahDoor; }
 private:
     TESObjectCELL *pTransitionCell;
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hLinkedDoor;

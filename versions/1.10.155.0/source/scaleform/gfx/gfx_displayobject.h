@@ -1,4 +1,5 @@
 #pragma once
+#include "scaleform/gfx/gfx_asmovierootbase.h"
 #include "scaleform/gfx/gfx_asstring.h"
 #include "scaleform/gfx/gfx_asutils.h"
 #include "scaleform/gfx/gfx_characterdef.h"
@@ -12,6 +13,7 @@
 #include "scaleform/render/render_states.h"
 #include "scaleform/render/render_treenode.h"
 #include "scaleform/render/render_types2d.h"
+#include "scaleform/render/render_point3.h"
 
 namespace Scaleform { class Log; class MemoryHeap; class String; struct MemAddressStub; }
 namespace Scaleform { namespace GFx { class ASMovieRootBase; class ASString; class ASStringManager; class AvmButtonBase; class AvmDisplayObjBase; class AvmDisplayObjContainerBase; class AvmInteractiveObjBase; class AvmSpriteBase; class AvmTextFieldBase; class CharacterHandle; class DisplayObjContainer; class DisplayObject; class DisplayObjectBase; class DrawingContext; class EventId; class FontManager; class InteractiveObject; class MovieDefImpl; class MovieImpl; class ResourceBinding; class ResourceId; class Sprite; }}
@@ -36,10 +38,15 @@ public:
     virtual void OnEventLoad() = 0;
     virtual void OnEventUnload() = 0;
     virtual bool OnUnloading(bool) = 0;
-    const Scaleform::GFx::AvmInteractiveObjBase * ToAvmInteractiveObjBase() const;
-    const Scaleform::GFx::AvmSpriteBase * ToAvmSpriteBase() const;
-    const Scaleform::GFx::AvmButtonBase * ToAvmButttonBase() const;
-    const Scaleform::GFx::AvmTextFieldBase * ToAvmTextFieldBase() const;
+    const Scaleform::GFx::AvmInteractiveObjBase * ToAvmInteractiveObjBase() const {
+        return const_cast<AvmDisplayObjBase *>(this)->ToAvmInteractiveObjBase();
+    }
+
+    const Scaleform::GFx::AvmSpriteBase * ToAvmSpriteBase() const { return const_cast<AvmDisplayObjBase *>(this)->ToAvmSpriteBase(); }
+    const Scaleform::GFx::AvmButtonBase * ToAvmButttonBase() const { return const_cast<AvmDisplayObjBase *>(this)->ToAvmButttonBase(); }
+    const Scaleform::GFx::AvmTextFieldBase * ToAvmTextFieldBase() const {
+         return const_cast<AvmDisplayObjBase *>(this)->ToAvmTextFieldBase();
+    }
 };
 
 class DisplayObjectBase : public Scaleform::RefCountBaseWeakSupport<Scaleform::GFx::DisplayObjectBase, 322>, public Scaleform::GFx::LogBase<Scaleform::GFx::DisplayObjectBase> {
@@ -55,7 +62,7 @@ public:
         StateChanged_Translator = 8,
     };
     struct GeomDataType : public Scaleform::NewOverrideBase<322> {
-        GeomDataType();
+        GeomDataType() : X(0), Y(0), XScale(100), YScale(100), Rotation(0), Z(0), ZScale(100), XRotation(0), YRotation(0) { }
         int X;  // 0x0
         int Y;  // 0x4
         double XScale;  // 0x8
@@ -72,8 +79,14 @@ public:
         bool IsOrig3D;  // 0x30
     };
     struct PerspectiveDataType : public Scaleform::NewOverrideBase<322> {
-        PerspectiveDataType();
-        bool UpdateViewAndPerspectiveFromData() const;
+        PerspectiveDataType() : FieldOfView(0), FocalLength(0) {
+            
+                ProjectionCenter.x = float(NumberUtil::NaN());
+                ProjectionCenter.y = float(NumberUtil::NaN());
+            
+        }
+
+        bool UpdateViewAndPerspectiveFromData() const { return FieldOfView != 0 || FocalLength != 0; }
         double FieldOfView;  // 0x0
         double FocalLength;  // 0x8
         Scaleform::Render::Point<float> ProjectionCenter;  // 0x10
@@ -99,7 +112,7 @@ public:
         Mask_IndirectTransform = 0x8000,
     };
     struct TopMostDescr {
-        TopMostDescr();
+        TopMostDescr() : pIgnoreMC(NULL), pHitArea(NULL), ControllerIdx(0), TestAll(false) { }
         Scaleform::GFx::InteractiveObject * pResult;  // 0x0
         Scaleform::Render::Point<float> LocalPt;  // 0x8
         const Scaleform::GFx::InteractiveObject * pIgnoreMC;  // 0x10
@@ -129,7 +142,7 @@ public:
     virtual void ClearViewMatrix3D();
     virtual void UpdateViewAndPerspective();
     virtual void UpdateTransform3D();
-    virtual bool Has3D();
+    virtual bool Has3D() { return Is3D(); }
     virtual Scaleform::Render::BlendMode GetBlendMode() const;
     virtual void SetBlendMode(Scaleform::Render::BlendMode);
     virtual float GetRatio() const { return 0.0f; }
@@ -173,20 +186,33 @@ public:
     virtual void SetCacheAsBitmap(bool);
     virtual void SetFilters(const Scaleform::Render::FilterSet *);
     virtual const Scaleform::Render::FilterSet * GetFilters() const;
-    virtual void SetVisible(bool);
+    virtual void SetVisible(bool visible) {
+        SetVisibleFlag(visible);
+        SetDirtyFlag();
+    }
+
     virtual bool GetVisible() const { return (Flags >> 14) & 1; }
     virtual void ForceShutdown() { }
-    virtual Scaleform::Render::Rect<float> GetBounds(const Scaleform::Render::Matrix2x4<float> &) const;
-    virtual Scaleform::Render::Rect<float> GetRectBounds(const Scaleform::Render::Matrix2x4<float> &) const;
+    virtual Scaleform::Render::Rect<float> GetBounds(const Scaleform::Render::Matrix2x4<float> & transform) const {
+        return Render::Rect<float>(0);
+    }
+
+    virtual Scaleform::Render::Rect<float> GetRectBounds(const Scaleform::Render::Matrix2x4<float> & transform) const {
+        return Render::Rect<float>(0);
+    }
+
     virtual bool PointTestLocal(const Scaleform::Render::Point<float> &, unsigned char) const { return false; }
     virtual Scaleform::GFx::DisplayObjectBase::TopMostResult GetTopMostMouseEntity(const Scaleform::Render::Point<float> & point, Scaleform::GFx::DisplayObjectBase::TopMostDescr * ptopMostDescr) {
         ptopMostDescr->pResult = 0;
         return TopMost_FoundNothing;
     }
     virtual Scaleform::GFx::CharacterDef * GetCharacterDef() const = 0;
-    virtual Scaleform::GFx::MovieDefImpl * GetResourceMovieDef() const;
-    virtual Scaleform::GFx::FontManager * GetFontManager() const;
-    virtual Scaleform::GFx::InteractiveObject * GetTopParent(bool) const;
+    virtual Scaleform::GFx::MovieDefImpl * GetResourceMovieDef() const { return pParentChar ? pParentChar->GetResourceMovieDef() : NULL; }
+    virtual Scaleform::GFx::FontManager * GetFontManager() const { return pParentChar ? pParentChar->GetFontManager() : NULL; }
+    virtual Scaleform::GFx::InteractiveObject * GetTopParent(bool ignoreLockRoot) const {
+        return !pParentChar ? NULL : pParentChar->GetTopParent(ignoreLockRoot);
+    }
+
     virtual Scaleform::Render::TreeContainer * GetRenderContainer() { return 0; }
     virtual void Restart() { }
     virtual void AdvanceFrame(bool, float) { }
@@ -220,23 +246,29 @@ public:
     bool HasAvmObject() const { return AvmObjOffset != 0; }
     // The object of ActionScript is in the same block of memory, AvmObjOffset * 4 bytes behind this one.
     const Scaleform::GFx::AvmDisplayObjBase * GetAvmObjImpl() const {
-        return reinterpret_cast<const Scaleform::GFx::AvmDisplayObjBase *>(reinterpret_cast<const unsigned char *>(this) + (AvmObjOffset << 2));
+        return reinterpret_cast<const Scaleform::GFx::AvmDisplayObjBase *>(reinterpret_cast<const unsigned char *>(this) + AvmObjOffset * 4);
     }
 
     Scaleform::GFx::AvmDisplayObjBase * GetAvmObjImpl() {
-        return reinterpret_cast<Scaleform::GFx::AvmDisplayObjBase *>(reinterpret_cast<unsigned char *>(this) + (AvmObjOffset << 2));
+        return reinterpret_cast<Scaleform::GFx::AvmDisplayObjBase *>(reinterpret_cast<unsigned char *>(this) + AvmObjOffset * 4);
     }
 
-    void SetTopmostLevelFlag(bool);
-    void ClearTopmostLevelFlag();
-    Scaleform::GFx::ResourceId GetId() const;
+    void SetTopmostLevelFlag(bool v) {
+        if (v)
+            Flags |= Mask_TopmostLevel;
+        else
+            Flags &= ~Mask_TopmostLevel;
+    }
+
+    void ClearTopmostLevelFlag() { SetTopmostLevelFlag(false); }
+    Scaleform::GFx::ResourceId GetId() const { return Id; }
     Scaleform::GFx::InteractiveObject * GetParent() const { return pParent; }
     void SetParent(Scaleform::GFx::InteractiveObject * pparent) { pParent = pparent; }
     int GetDepth() const { return Depth; }
     void SetDepth(int depth) { Depth = depth; }
     unsigned int GetCreateFrame() const { return CreateFrame; }
     void SetCreateFrame(unsigned int createFrame) { CreateFrame = createFrame; }
-    bool Is3D() const;
+    bool Is3D() const { return pRenNode && pRenNode->Is3D(); }
     bool Is3D(bool) const;
     void Clear3D(bool);
     const Scaleform::Render::Cxform & GetCxform() const;
@@ -246,10 +278,16 @@ public:
     unsigned short GetClipDepth() const { return ClipDepth; }
     void SetClipDepth(unsigned short clipDepth) { ClipDepth = clipDepth; }
     bool IsAncestor(Scaleform::GFx::DisplayObjectBase *) const;
-    void SetScale9GridExists(bool);
+    void SetScale9GridExists(bool v) {
+        if (v)
+            Flags |= Mask_Scale9GridExists;
+        else
+            Flags &= ~Mask_Scale9GridExists;
+    }
+
     bool DoesScale9GridExist() const { return Flags & 1; }
     Scaleform::Render::Rect<float> GetScale9Grid() const;
-    bool HasScale9Grid() const;
+    bool HasScale9Grid() const { return !GetScale9Grid().IsEmpty(); }
     Scaleform::Render::Scale9GridInfo * CreateScale9Grid() const;
     bool IsTopmostLevelFlagSet() const { return (Flags >> 1) & 1; }
     void SetAlpha(double);
@@ -258,27 +296,72 @@ public:
     bool WasLastHitPositive() const;
     void SetLastHitResult(float, float, bool) const;
     void InvalidateHitResult() const;
-    void SetLoaded(bool);
-    void SetUnloaded(bool);
-    void SetJustLoaded(bool);
-    bool IsLoaded() const;
+    void SetLoaded(bool v) {
+        if (v)
+            Flags |= Mask_Loaded;
+        else
+            Flags &= ~Mask_Loaded;
+    }
+
+    void SetUnloaded(bool v) {
+        if (v) {
+            Flags |= Mask_Unloaded;
+        }
+        else {
+            SetUnloading(false);
+            Flags &= ~Mask_Unloaded;
+        }
+    }
+
+    void SetJustLoaded(bool v) {
+        if (v)
+            Flags |= Mask_JustLoaded;
+        else
+            Flags &= ~Mask_JustLoaded;
+    }
+
+    bool IsLoaded() const { return (Flags & Mask_Loaded) != 0; }
     bool IsUnloaded() const { return (Flags >> 4) & 1; }
-    bool IsJustLoaded() const;
-    void SetUnloading(bool);
+    bool IsJustLoaded() const { return (Flags & Mask_JustLoaded) != 0; }
+    void SetUnloading(bool v) {
+        if (v)
+            Flags |= Mask_Unloading;
+        else
+            Flags &= ~Mask_Unloading;
+    }
+
     bool IsUnloading() const { return (Flags & Mask_Unloading) != 0 || Depth < -1; }
     bool IsUnloadQueuedUp() const { return Depth < -1; }
-    Scaleform::Render::Matrix2x4<float> GetWorldMatrix() const;
+    Scaleform::Render::Matrix2x4<float> GetWorldMatrix() const {
+        Render::Matrix2x4<float> m;
+        GetWorldMatrix(&m);
+        return m;
+    }
+
     void GetWorldMatrix(Scaleform::Render::Matrix2x4<float> *) const;
-    Scaleform::Render::Matrix3x4<float> GetWorldMatrix3D() const;
+    Scaleform::Render::Matrix3x4<float> GetWorldMatrix3D() const {
+        Render::Matrix3x4<float> m;
+        GetWorldMatrix3D(&m);
+        return m;
+    }
+
     void GetWorldMatrix3D(Scaleform::Render::Matrix3x4<float> *) const;
     Scaleform::Render::Cxform GetWorldCxform() const;
     void GetWorldCxform(Scaleform::Render::Cxform *) const;
-    Scaleform::Render::Matrix2x4<float> GetLevelMatrix() const;
+    Scaleform::Render::Matrix2x4<float> GetLevelMatrix() const {
+        Render::Matrix2x4<float> m;
+        GetLevelMatrix(&m);
+        return m;
+    }
+
     void GetLevelMatrix(Scaleform::Render::Matrix2x4<float> *) const;
     Scaleform::Render::Matrix3x4<float> GetLocalMatrix3D() const;
     void GetLocalMatrix3D(Scaleform::Render::Matrix3x4<float> *) const;
     Scaleform::Render::Point<float> Local3DToGlobal(const Scaleform::Render::Point3<float> &) const;
-    Scaleform::Render::Point<float> LocalToGlobal(const Scaleform::Render::Point<float> &) const;
+    Scaleform::Render::Point<float> LocalToGlobal(const Scaleform::Render::Point<float> & pt) const {
+        return Local3DToGlobal(Render::Point3<float>(pt.x, pt.y, 0));
+    }
+
     Scaleform::Render::Point<float> GlobalToLocal(const Scaleform::Render::Point<float> &) const;
     Scaleform::Render::Point3<float> GlobalToLocal3D(const Scaleform::Render::Point<float> &) const;
     Scaleform::Render::BlendMode GetActiveBlendMode() const;
@@ -295,43 +378,70 @@ public:
     void OnUnload() { OnEventUnload(); }
     virtual bool IsVerboseActionErrors() const;
     bool IsInteractiveObject() const { return (Flags >> 7) & 1; }
-    const Scaleform::GFx::InteractiveObject * CharToInteractiveObject() const;
-    Scaleform::GFx::InteractiveObject * CharToInteractiveObject();
-    const Scaleform::GFx::InteractiveObject * CharToInteractiveObject_Unsafe() const;
-    Scaleform::GFx::InteractiveObject * CharToInteractiveObject_Unsafe();
+    const Scaleform::GFx::InteractiveObject * CharToInteractiveObject() const {
+        return IsInteractiveObject() ? CharToInteractiveObject_Unsafe() : NULL;
+    }
+
+    Scaleform::GFx::InteractiveObject * CharToInteractiveObject() {
+        return IsInteractiveObject() ? CharToInteractiveObject_Unsafe() : NULL;
+    }
+
+    const Scaleform::GFx::InteractiveObject * CharToInteractiveObject_Unsafe() const {
+        return reinterpret_cast<const InteractiveObject *>(this);
+    }
+
+    Scaleform::GFx::InteractiveObject * CharToInteractiveObject_Unsafe() { return reinterpret_cast<InteractiveObject *>(this); }
     bool IsScriptableObject() const { return (Flags >> 8) & 1; }
-    const Scaleform::GFx::DisplayObject * CharToScriptableObject() const;
-    Scaleform::GFx::DisplayObject * CharToScriptableObject();
-    const Scaleform::GFx::DisplayObject * CharToScriptableObject_Unsafe() const;
-    Scaleform::GFx::DisplayObject * CharToScriptableObject_Unsafe();
+    const Scaleform::GFx::DisplayObject * CharToScriptableObject() const {
+        return IsScriptableObject() ? CharToScriptableObject_Unsafe() : NULL;
+    }
+
+    Scaleform::GFx::DisplayObject * CharToScriptableObject() { return IsScriptableObject() ? CharToScriptableObject_Unsafe() : NULL; }
+    const Scaleform::GFx::DisplayObject * CharToScriptableObject_Unsafe() const { return reinterpret_cast<const DisplayObject *>(this); }
+    Scaleform::GFx::DisplayObject * CharToScriptableObject_Unsafe() { return reinterpret_cast<DisplayObject *>(this); }
     bool IsDisplayObjContainer() const { return (Flags >> 9) & 1; }
-    const Scaleform::GFx::DisplayObjContainer * CharToDisplayObjContainer() const;
-    Scaleform::GFx::DisplayObjContainer * CharToDisplayObjContainer();
-    const Scaleform::GFx::DisplayObjContainer * CharToDisplayObjContainer_Unsafe() const;
-    Scaleform::GFx::DisplayObjContainer * CharToDisplayObjContainer_Unsafe();
+    const Scaleform::GFx::DisplayObjContainer * CharToDisplayObjContainer() const {
+        return IsDisplayObjContainer() ? CharToDisplayObjContainer_Unsafe() : NULL;
+    }
+
+    Scaleform::GFx::DisplayObjContainer * CharToDisplayObjContainer() {
+        return IsDisplayObjContainer() ? CharToDisplayObjContainer_Unsafe() : NULL;
+    }
+
+    const Scaleform::GFx::DisplayObjContainer * CharToDisplayObjContainer_Unsafe() const {
+        return reinterpret_cast<const DisplayObjContainer *>(this);
+    }
+
+    Scaleform::GFx::DisplayObjContainer * CharToDisplayObjContainer_Unsafe() { return reinterpret_cast<DisplayObjContainer *>(this); }
     bool IsSprite() const { return (Flags >> 10) & 1; }
-    const Scaleform::GFx::Sprite * CharToSprite() const;
-    Scaleform::GFx::Sprite * CharToSprite();
-    const Scaleform::GFx::Sprite * CharToSprite_Unsafe() const;
-    Scaleform::GFx::Sprite * CharToSprite_Unsafe();
+    const Scaleform::GFx::Sprite * CharToSprite() const { return IsSprite() ? CharToSprite_Unsafe() : NULL; }
+    Scaleform::GFx::Sprite * CharToSprite() { return IsSprite() ? CharToSprite_Unsafe() : NULL; }
+    const Scaleform::GFx::Sprite * CharToSprite_Unsafe() const { return reinterpret_cast<const Sprite *>(this); }
+    Scaleform::GFx::Sprite * CharToSprite_Unsafe() { return reinterpret_cast<Sprite *>(this); }
     void SetMovieClipFlag() { Flags |= 0x800; }
     bool IsMovieClip() const { return (Flags >> 11) & 1; }
     const Scaleform::GFx::DisplayObjectBase::IndirectTransformDataType * GetIndirectTransformData() const { return pIndXFormData; }
     bool HasIndirectTransform() const { return Flags >> 15 != 0; }
     bool IsMarkedForRemove() const { return (Flags >> 6) & 1; }
     bool CanAdvanceChar() const { return (~(Flags >> 6) & 1) != 0; }
-    void MarkForRemove(bool);
-    void ClearMarkForRemove();
+    void MarkForRemove(bool v) {
+        if (v)
+            Flags |= Mask_MarkedForRemove;
+        else
+            Flags &= ~Mask_MarkedForRemove;
+    }
+
+    void ClearMarkForRemove() { MarkForRemove(false); }
     Scaleform::GFx::DisplayObjectBase::GeomDataType & GetGeomData(Scaleform::GFx::DisplayObjectBase::GeomDataType &) const;
     void SetGeomData(const Scaleform::GFx::DisplayObjectBase::GeomDataType &);
     Scaleform::GFx::DisplayObjectBase::GeomDataType * GetGeomDataPtr() { return pGeomData; }
     const Scaleform::GFx::DisplayObjectBase::PerspectiveDataType * GetPerspectiveDataPtr() const { return pPerspectiveData; }
     Scaleform::GFx::InteractiveObject * GetTopMostMouseEntityDef(Scaleform::GFx::CharacterDef *, const Scaleform::Render::Point<float> &, bool, const Scaleform::GFx::InteractiveObject *);
-    Scaleform::GFx::MovieImpl * GetMovieImpl() const;
-    Scaleform::GFx::ASMovieRootBase * GetASMovieRoot() const;
-    int GetAVMVersion() const;
-    bool IsAVM1() const;
-    bool IsAVM2() const;
+    Scaleform::GFx::MovieImpl * GetMovieImpl() const { return pASRoot->GetMovieImpl(); }
+    Scaleform::GFx::ASMovieRootBase * GetASMovieRoot() const { return pASRoot; }
+    int GetAVMVersion() const { return pASRoot->GetAVMVersion(); }
+    bool IsAVM1() const { return GetAVMVersion() == 1; }
+    bool IsAVM2() const { return GetAVMVersion() == 2; }
     void SetDirtyFlag();
     void SetRendererString(const char *);
     const char * GetRendererString();
@@ -339,29 +449,9 @@ public:
     float GetRendererFloat();
     void DisableBatching(bool);
     bool IsBatchingDisabled();
-    static void * operator new(unsigned __int64, Scaleform::MemAddressStub *, int, const char *, int);
-    static void * operator new(unsigned __int64, Scaleform::MemoryHeap *, int, const char *, int);
-    static void * operator new(unsigned __int64, int, const char *, int);
-    static void * operator new(unsigned __int64, Scaleform::MemAddressStub *, const char *, int);
-    static void * operator new(unsigned __int64, Scaleform::MemoryHeap *, const char *, int);
-    static void * operator new(unsigned __int64, const char *, int);
-    static void * operator new(unsigned __int64, Scaleform::MemAddressStub *);
-    static void * operator new(unsigned __int64, Scaleform::MemoryHeap *, int);
-    static void * operator new(unsigned __int64, Scaleform::MemoryHeap *);
-    static void * operator new(unsigned __int64);
-    static void * operator new(unsigned __int64 value, void * ptr) { return ptr; }
-    static void operator delete(void *, Scaleform::MemAddressStub *, int, const char *, int);
-    static void operator delete(void *, Scaleform::MemAddressStub *, const char *, int);
-    static void operator delete(void *, Scaleform::MemAddressStub *, int);
-    static void operator delete(void *, Scaleform::MemAddressStub *);
-    static void operator delete(void *, Scaleform::MemoryHeap *, int, const char *, int);
-    static void operator delete(void *, Scaleform::MemoryHeap *, const char *, int);
-    static void operator delete(void *, Scaleform::MemoryHeap *, int);
-    static void operator delete(void *, Scaleform::MemoryHeap *);
-    static void operator delete(void *, int, const char *, int);
-    static void operator delete(void *, const char *, int);
-    static void operator delete(void *);
-    static void operator delete(void *, void *);
+    SF_MEMORY_REDEFINE_NEW(DisplayObjectBase, 322)
+    static void *operator new(Scaleform::UPInt, void *ptr) { return ptr; }
+    static void operator delete(void *, void *) { }
 protected:
     Scaleform::GFx::ASMovieRootBase * pASRoot;  // 0x20
     Scaleform::GFx::ResourceId Id;  // 0x28
@@ -390,13 +480,18 @@ public:
     ~CharacterHandle();
     const Scaleform::GFx::ASString & GetName() const { return Name; }
     const Scaleform::GFx::ASString & GetNamePath() const { return NamePath; }
-    Scaleform::GFx::DisplayObject * GetCharacter() const;
+    Scaleform::GFx::DisplayObject * GetCharacter() const { return pCharacter; }
     const Scaleform::GFx::ASString & GetOriginalName() const { return OriginalName; }
-    void SetOriginalName(const Scaleform::GFx::ASString &);
+    void SetOriginalName(const Scaleform::GFx::ASString & name) { OriginalName = name; }
     Scaleform::GFx::DisplayObject * ResolveCharacter(Scaleform::GFx::MovieImpl *) const;
     Scaleform::GFx::DisplayObject * ForceResolveCharacter(Scaleform::GFx::MovieImpl *) const;
     void AddRef() { ++RefCount; }
-    void Release(unsigned int refCount = 1);
+    void Release(unsigned int refCount = 1) {
+        --RefCount;
+        if (RefCount <= 0)
+            delete this;
+    }
+
     void ChangeName(const Scaleform::GFx::ASString &, Scaleform::GFx::DisplayObject *);
     void ResetName(Scaleform::GFx::ASStringManager *);
 private:
@@ -447,27 +542,51 @@ public:
     virtual const Scaleform::Render::Matrix3x4<float> & GetMatrix3D() const;
     virtual void SetMatrix3D(const Scaleform::Render::Matrix3x4<float> &);
     const char * GetAbsolutePath(Scaleform::String *) const;
-    void SetAcceptAnimMovesFlag(bool);
-    void ClearAcceptAnimMovesFlag();
+    void SetAcceptAnimMovesFlag(bool v) {
+        if (v)
+            Flags |= Mask_AcceptAnimMoves;
+        else
+            Flags &= ~Mask_AcceptAnimMoves;
+    }
+
+    void ClearAcceptAnimMovesFlag() { SetAcceptAnimMovesFlag(false); }
     bool IsAcceptAnimMovesFlagSet() const { return (Flags >> 3) & 1; }
-    void SetContinueAnimationFlag(bool);
-    void ClearContinueAnimationFlag();
+    void SetContinueAnimationFlag(bool v) {
+        if (v)
+            Flags |= Mask_ContinueAnimation;
+        else
+            Flags &= ~Mask_ContinueAnimation;
+    }
+
+    void ClearContinueAnimationFlag() { SetContinueAnimationFlag(false); }
     bool IsContinueAnimationFlagSet() const { return (Flags >> 4) & 1; }
     virtual bool GetContinueAnimationFlag() const { return (Flags >> 4) & 1; }
-    void SetInstanceBasedNameFlag(bool);
+    void SetInstanceBasedNameFlag(bool v) {
+        if (v)
+            Flags |= Mask_InstanceBasedName;
+        else
+            Flags &= ~Mask_InstanceBasedName;
+    }
+
     void ClearInstanceBasedNameFlag() { Flags &= ~0x2; }
     bool IsInstanceBasedNameFlagSet() const { return (Flags >> 1) & 1; }
-    void SetUsedAsMask(bool);
-    void ClearUsedAsMask();
+    void SetUsedAsMask(bool v) {
+        if (v)
+            Flags |= Mask_UsedAsMask;
+        else
+            Flags &= ~Mask_UsedAsMask;
+    }
+
+    void ClearUsedAsMask() { SetUsedAsMask(false); }
     virtual bool IsUsedAsMask() const { return (Flags >> 2) & 1; }
     void SetExecutionAborted() { Flags |= 0x20; }
     bool IsExecutionAborted() const { return (Flags >> 5) & 1; }
-    Scaleform::GFx::MovieImpl * GetMovieImpl() const;
+    Scaleform::GFx::MovieImpl * GetMovieImpl() const { return pASRoot->GetMovieImpl(); }
     Scaleform::GFx::ASMovieRootBase * GetASMovieRoot() const { return pASRoot; }
-    int GetAVMVersion() const;
-    bool IsAVM1() const;
-    bool IsAVM2() const;
-    Scaleform::GFx::CharacterHandle * GetCharacterHandle() const;
+    int GetAVMVersion() const { return pASRoot->GetAVMVersion(); }
+    bool IsAVM1() const { return GetAVMVersion() == 1; }
+    bool IsAVM2() const { return GetAVMVersion() == 2; }
+    Scaleform::GFx::CharacterHandle * GetCharacterHandle() const { return pNameHandle ? pNameHandle.GetPtr() : CreateCharacterHandle(); }
     bool HasEventHandler(const Scaleform::GFx::EventId &) const;
     virtual void OnEventLoad();
     virtual void OnEventUnload();
@@ -480,7 +599,7 @@ public:
     const Scaleform::Render::Rect<double> * GetScrollRect() const {
         return reinterpret_cast<const Scaleform::Render::Rect<double> *>(pScrollRect);
     }
-    const Scaleform::GFx::DisplayObject::ScrollRectInfo * GetScrollRectInfo() const;
+    const Scaleform::GFx::DisplayObject::ScrollRectInfo * GetScrollRectInfo() const { return pScrollRect; }
     bool HasScrollRect() const { return pScrollRect != 0; }
     virtual double GetMouseX() const;
     virtual double GetMouseY() const;
@@ -491,7 +610,13 @@ public:
     bool HasInstanceBasedName() const { return (Flags >> 1) & 1; }
     virtual bool GetAcceptAnimMoves() const { return (Flags >> 3) & 1; }
     virtual void SetAcceptAnimMoves(bool);
-    void SetTimelineObjectFlag(bool);
+    void SetTimelineObjectFlag(bool v) {
+        if (v)
+            Flags |= Mask_TimelineObject;
+        else
+            Flags &= ~Mask_TimelineObject;
+    }
+
     bool IsTimelineObjectFlagSet() const { return Flags & 1; }
     bool TransformPointToLocalAndCheckBounds(Scaleform::Render::Point<float> *, const Scaleform::Render::Point<float> &, bool, const Scaleform::Render::Matrix2x4<float> *) const;
 protected:

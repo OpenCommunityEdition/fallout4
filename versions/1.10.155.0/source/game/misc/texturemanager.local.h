@@ -74,6 +74,10 @@ protected:
     static NiPoint3 WorldCenter;
     static PeriodicUpdateTimer Timer;
     static unsigned int uiFrameS;
+#ifdef BETAVERSION
+    static unsigned int uiObjectTotalS;
+    static unsigned int uiTextureTotalS;
+#endif
     static unsigned int uiUpdateStageS;
     static bool bRoundToggleS;
     static bool bEnabledS;

@@ -75,7 +75,14 @@ public:
     };
     Mod(unsigned int auiTarget) : uiTarget(auiTarget), eOp(OP_SET), eType(T_INT), sStep(0) { ClearData(); }
     void Init(TESForm *apOwner);
-    void Init(unsigned int auiTarget, BGSMod::Property::TYPE aeType, BGSMod::Property::OP aeOp, int aiMin, int aiMax, float afStep);
+    void Init(unsigned int auiTarget, BGSMod::Property::TYPE aeType, BGSMod::Property::OP aeOp, int aiMin, int aiMax, float afStep) {
+        uiTarget = auiTarget;
+        eOp = aeOp;
+        eType = aeType;
+        Data.mm.Min.i = aiMin;
+        Data.mm.Max.i = aiMax;
+        sStep = static_cast<short>(afStep * 100.0f);
+    }
     BGSMod::Property::OP QOp() const { return static_cast<BGSMod::Property::OP>(eOp); }
     BGSMod::Property::TYPE QType() const { return static_cast<BGSMod::Property::TYPE>(eType); }
     unsigned int QTarget() const { return uiTarget; }

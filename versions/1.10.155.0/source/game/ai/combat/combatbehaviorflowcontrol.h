@@ -114,7 +114,7 @@ public:
 
 class RandomChanceChildSelector : public ChildSelectorBase {
 public:
-    RandomChanceChildSelector();
+    RandomChanceChildSelector() : uiSelectedChildren(0) {}
     unsigned int SelectChild(const CombatBehaviorTreeNode *apNode, unsigned int auiCurrentChild);
     void SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) const;
     void LoadGame(BGSLoadFormBuffer *apLoadGameBuffer);
@@ -125,7 +125,7 @@ protected:
 
 class WeightedRandomChildSelector : public ChildSelectorBase {
 public:
-    WeightedRandomChildSelector();
+    WeightedRandomChildSelector() : uiSelectedChildren(0) {}
     unsigned int SelectChild(const CombatBehaviorTreeNode *apNode, unsigned int auiCurrentChild);
     void SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) const;
     void LoadGame(BGSLoadFormBuffer *apLoadGameBuffer);

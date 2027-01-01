@@ -23,7 +23,7 @@ public:
     SEX GetSex();
     void SetSex(SEX aeSex);
 #ifndef BETAVERSION
-    virtual bool SetFormEditorID(const char *);
+    virtual bool SetFormEditorID(const char *apEditorID);
     virtual const char *GetFormEditorID() const;
 #endif
     static BGSVoiceType *QDefaultVoiceType(SEX aeSex);

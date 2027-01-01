@@ -1,4 +1,5 @@
 #pragma once
+#include "scaleform/gfx/as3/as3_index.h"
 #include "scaleform/gfx/as3/abc/as3_abc_type.h"
 #include "scaleform/kernel/sf_array.h"
 #include "scaleform/kernel/sf_memory.h"
@@ -48,7 +49,7 @@ enum AbcKind {
 
 class NamespaceInfo {
 public:
-    NamespaceInfo(Scaleform::GFx::AS3::Abc::NamespaceKind, const Scaleform::StringDataPtr &);
+    NamespaceInfo(Scaleform::GFx::AS3::Abc::NamespaceKind kind, const Scaleform::StringDataPtr & nameURI) : Kind(kind), NameURI(nameURI) { }
     NamespaceInfo() : Kind(Scaleform::GFx::AS3::Abc::NS_Undefined) {}
     bool HasKind() const;
     Scaleform::GFx::AS3::Abc::NamespaceKind GetKind() const { return Kind; }
@@ -98,11 +99,11 @@ public:
     Scaleform::GFx::AS3::Abc::MultinameKind GetKind() const { return Scaleform::GFx::AS3::Abc::MultinameKind(Kind); }
     bool isValidKind() const;
     Scaleform::GFx::AS3::Abc::MultinameKindBits getNamespaceBits() const { return Scaleform::GFx::AS3::Abc::MultinameKindBits(Kind & 3); }
-    bool IsNameLate() const;
+    bool IsNameLate() const { return (Kind & MN_NameLate) != 0; }
     bool IsAttr() const;
-    bool IsQName() const;
+    bool IsQName() const { return getNamespaceBits() == MN_NS_Qualified || getNamespaceBits() == MN_NS_Runtime; }
     bool IsRunTime() const { return (Kind & 3) == 1; }
-    bool IsCompileTime() const;
+    bool IsCompileTime() const { return getNamespaceBits() != MN_NS_Runtime || IsNameLate(); }
     bool IsMultiname() const { return (Kind & 3) == 2; }
     bool IsTypename() const;
     long GetNameInd() const { return NameIndex; }
@@ -136,7 +137,7 @@ public:
 
 class StringView {
 public:
-    StringView(const unsigned char *);
+    StringView(const unsigned char * data) : Data(data) { }
     StringView() : Data(&Empty) {}
     Scaleform::StringDataPtr ToStringDataPtr() const;
     operator Scaleform::StringDataPtr() const;
@@ -156,24 +157,35 @@ public:
     ConstPool();
     const Scaleform::GFx::AS3::Abc::ConstPool & GetSelf() const;
     Scaleform::GFx::AS3::Abc::ConstPool & GetSelf();
-    long GetInt(unsigned __int64) const;
+    long GetInt(unsigned __int64 ind) const { return ConstInt[ind]; }
     unsigned __int64 GetIntCount() const;
-    unsigned long GetUInt(unsigned __int64) const;
+    unsigned long GetUInt(unsigned __int64 ind) const { return ConstUInt[ind]; }
     unsigned __int64 GetUIntCount() const;
     double GetDouble(unsigned __int64) const;
     unsigned __int64 GetDoubleCount() const;
-    Scaleform::StringDataPtr GetString(Scaleform::GFx::AS3::AbsoluteIndex) const;
+    Scaleform::StringDataPtr GetString(Scaleform::GFx::AS3::AbsoluteIndex ind) const { return ConstStr[ind.Get()].ToStringDataPtr(); }
     unsigned __int64 GetStringCount() const;
     const Scaleform::ArrayLH<Scaleform::GFx::AS3::Abc::StringView, 339, Scaleform::ArrayDefaultPolicy> & GetStrings() const;
-    const Scaleform::GFx::AS3::Abc::NamespaceInfo & GetNamespace(unsigned __int64) const;
+    const Scaleform::GFx::AS3::Abc::NamespaceInfo & GetNamespace(unsigned __int64 ind) const {
+        return ind == 0 ? any_namespace : ConstNamespace[ind];
+    }
+
     unsigned __int64 GetNamespaceCount() const;
-    const Scaleform::GFx::AS3::Abc::NamespaceSetInfo & GetNamespaceSet(unsigned __int64) const;
+    const Scaleform::GFx::AS3::Abc::NamespaceSetInfo & GetNamespaceSet(unsigned __int64 ind) const { return const_ns_set[ind]; }
     unsigned __int64 GetNamespaceSetCount() const;
     const Scaleform::ArrayLH<Scaleform::GFx::AS3::Abc::Multiname, 339, Scaleform::ArrayDefaultPolicy> & GetMultinames() const;
-    const Scaleform::GFx::AS3::Abc::Multiname & GetMultiname(unsigned __int64) const;
+    const Scaleform::GFx::AS3::Abc::Multiname & GetMultiname(unsigned __int64 ind) const { return const_multiname[ind]; }
     unsigned __int64 GetMultinameCount() const;
     const Scaleform::GFx::AS3::Abc::NamespaceInfo & GetAnyNamespace() const { return any_namespace; }
-    void Clear();
+    void Clear() {
+        ConstInt.Clear();
+        ConstUInt.Clear();
+        ConstStr.Clear();
+        ConstNamespace.Clear();
+        const_ns_set.Clear();
+        const_multiname.Clear();
+    }
+
 private:
     Scaleform::GFx::AS3::Abc::ConstPool & operator=(const Scaleform::GFx::AS3::Abc::ConstPool &);
     unsigned long DoubleCount;  // 0x0
@@ -186,6 +198,14 @@ private:
     Scaleform::ArrayLH<Scaleform::GFx::AS3::Abc::Multiname, 339, Scaleform::ArrayDefaultPolicy> const_multiname;  // 0x88
     const Scaleform::GFx::AS3::Abc::NamespaceInfo any_namespace;  // 0xa0
 };
+
+inline Scaleform::StringDataPtr Multiname::GetName(const ConstPool &cp) const { return cp.GetString(AbsoluteIndex(NameIndex)); }
+
+inline const NamespaceInfo &Multiname::GetNamespace(const ConstPool &cp) const { return cp.GetNamespace(Ind); }
+
+inline const NamespaceSetInfo &Multiname::GetNamespaceSetInfo(const ConstPool &cp) const { return cp.GetNamespaceSet(Ind); }
+
+inline const Multiname &Multiname::GetNextMultiname(const ConstPool &cp) const { return cp.GetMultiname(NextIndex); }
 
 }  // namespace Abc
 

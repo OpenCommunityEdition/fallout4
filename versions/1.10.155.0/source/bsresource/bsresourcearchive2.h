@@ -31,8 +31,8 @@ public:
 };
 
 struct ClearRegistryEvent {
-    ClearRegistryEvent();
-    ~ClearRegistryEvent();
+    ClearRegistryEvent() {}
+    ~ClearRegistryEvent() {}
 };
 
 class IPathStringIterator {
@@ -85,7 +85,7 @@ private:
 public:
     BSResource::Archive2::DataReader & operator=(BSResource::Archive2::DataReader && amRhs);
     BSResource::ErrorCode Reset() const;
-    unsigned int QTotalFiles() const;
+    unsigned int QTotalFiles() const { return TotalFiles; }
     BSResource::ErrorCode GetData(void *apBuffer, unsigned __int64 aSize) const;
     bool QHasStringData() const;
     BSResource::ErrorCode NextString() const;

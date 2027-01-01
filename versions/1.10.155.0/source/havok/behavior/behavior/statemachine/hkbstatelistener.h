@@ -18,8 +18,14 @@ public:
     static const hkClass & staticClass();
     hkbStateListener(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag) {}
     hkbStateListener() {}
-    void onEnter(const hkbContext &, hkbStateMachine &);
-    void onUpdate(const hkbContext &, float, hkbStateMachine &);
-    void onExit(const hkbContext &, hkbStateMachine &);
+    void onEnter(const hkbContext &arHkbContext, hkbStateMachine &arHkbStateMachine) {
+        onEnterImplementation(arHkbContext, arHkbStateMachine);
+    }
+    void onUpdate(const hkbContext &arHkbContext, float afValue, hkbStateMachine &arHkbStateMachine) {
+        onUpdateImplementation(arHkbContext, afValue, arHkbStateMachine);
+    }
+    void onExit(const hkbContext &arHkbContext, hkbStateMachine &arHkbStateMachine) {
+        onExitImplementation(arHkbContext, arHkbStateMachine);
+    }
     static const hkInternalClassMember Members[0];
 };

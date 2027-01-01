@@ -202,7 +202,7 @@ public:
     Scaleform::GFx::ResourceBinding * GetBinding() const { return pBinding; }
     bool MatchFont(const char *, unsigned int) const;
     bool MatchFontFlags(unsigned int) const;
-    const char * GetName() const;
+    const char * GetName() const { return pFont->GetName(); }
     unsigned int GetGlyphShapeCount() const;
     int GetGlyphIndex(unsigned short) const;
     bool IsHintedVectorGlyph(unsigned int, unsigned int) const;

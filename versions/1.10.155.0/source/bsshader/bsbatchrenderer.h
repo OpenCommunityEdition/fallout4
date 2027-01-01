@@ -69,8 +69,8 @@ public:
     };
     class PassGroup {
     public:
-        PassGroup();
-        ~PassGroup();
+        PassGroup() : pPassHead(0), uiPassEnum(0), usNextPassGroup(0xFFFF), usCommandBufferPasses(0xFFFF) {}
+        ~PassGroup() {}
         void Clear(bool abReportNotEmpty, bool abFreePasses);
         void AddUnsorted(BSRenderPass * apRenderPass);
         BSRenderPass * GetHead() const { return pPassHead; }
@@ -90,7 +90,7 @@ public:
         static unsigned int QKeyHash(const BSTArray<BSBatchRenderer::PassGroup, BSTArrayHeapAllocator> & arGroupA, unsigned int auiIndex);
     };
     struct SimpleListCache {
-        SimpleListCache();
+        SimpleListCache() : pHead(0) {}
         BSSimpleList<unsigned int> * pHead;  // 0x0
     };
     enum GEOMETRY_GROUP_ENUM {
@@ -125,7 +125,15 @@ public:
         enum etFlags {
             BSSA_GEOMETRYGROUPFLAG_NOSORT,
         };
-        GeometryGroup(int auiGroup);
+        GeometryGroup(int auiGroup) {
+            PassList.pHead = 0;
+            PassList.pTail = 0;
+            ucFlags = 0;
+            pBatchRenderer = 0;
+            fDepth = 0.0f;
+            uiCount = 0;
+            ucGroup = static_cast<unsigned char>(auiGroup);
+        }
         ~GeometryGroup();
         bool GetFlag(unsigned int auiFlag);
         void SetFlag(unsigned int auiFlag, bool abSetFlag);

@@ -53,7 +53,7 @@ struct NavmeshSearchDistFromCenterFilter {
 private:
     NavmeshSearchDistFromCenterFilter(const NavmeshSearchDistFromCenterFilter &);
 public:
-    NavmeshSearchDistFromCenterFilter(const NiPoint3 & arCenter, float afRadius);
+    NavmeshSearchDistFromCenterFilter(const NiPoint3 & arCenter, float afRadius) : rCenter(arCenter), fSqrRadius(afRadius * afRadius) {}
     bool CanCrossEdge(const NavmeshSearchTraversalData &, float &);
 private:
     const NavmeshSearchDistFromCenterFilter & operator=(const NavmeshSearchDistFromCenterFilter &);
@@ -74,7 +74,10 @@ struct NavmeshSearchBadNodeFilter {
 private:
     NavmeshSearchBadNodeFilter(const NavmeshSearchBadNodeFilter &);
 public:
-    NavmeshSearchBadNodeFilter(const BSScrapArray<BSFastNavmeshEdgeHandle> & arBadEdges, float afBadEdgeCostMultiplier);
+    NavmeshSearchBadNodeFilter(const BSScrapArray<BSFastNavmeshEdgeHandle> & arBadEdges, float afBadEdgeCostMultiplier) :
+        rBadNodes(arBadEdges),
+        fBadNodeCostMultiplier(afBadEdgeCostMultiplier) {
+    }
     bool CanCrossEdge(const NavmeshSearchTraversalData & arTraversalData, float & arfInOutCost);
 private:
     const NavmeshSearchBadNodeFilter & operator=(const NavmeshSearchBadNodeFilter &);
@@ -105,7 +108,7 @@ private:
 };
 
 struct NavmeshSearchEdgeLengthFilter {
-    NavmeshSearchEdgeLengthFilter(float afMaxEdgeLength);
+    NavmeshSearchEdgeLengthFilter(float afMaxEdgeLength) : fMaxEdgeLength(afMaxEdgeLength) {}
     bool CanCrossEdge(const NavmeshSearchTraversalData & arTraversalData, float & arfInOutCost);
 private:
     float fMaxEdgeLength;  // 0x0
@@ -117,7 +120,7 @@ struct INavmeshSearchFilterSet {
 private:
     INavmeshSearchFilterSet(const INavmeshSearchFilterSet &);
 public:
-    INavmeshSearchFilterSet();
+    INavmeshSearchFilterSet() {}
 private:
     const INavmeshSearchFilterSet & operator=(const INavmeshSearchFilterSet &);
 };

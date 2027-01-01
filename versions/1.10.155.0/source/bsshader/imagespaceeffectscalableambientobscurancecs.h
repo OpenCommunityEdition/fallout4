@@ -71,9 +71,21 @@ public:
     static void SetUseAsync(bool aUseAsync) { UseAsync = aUseAsync; }
     static bool QUseAsync() { return UseAsync; }
     bool QDepthBufferRendering() const;
-    void SetDepthBufferRendering(bool aValue);
+    void SetDepthBufferRendering(bool aValue) {
+        DepthBufferRendering = aValue;
+        if (!aValue && AOEnabled == aValue)
+            bIsActive = aValue;
+        else
+            bIsActive = true;
+    }
     bool QAOEnabled() const { return AOEnabled; }
-    void SetAOEnabled(bool aValue);
+    void SetAOEnabled(bool aValue) {
+        AOEnabled = aValue;
+        if (!DepthBufferRendering && !aValue)
+            bIsActive = aValue;
+        else
+            bIsActive = true;
+    }
     static bool IsDownscaled;
     static bool IsEnableMovementBased;
     static bool RawAOCS;

@@ -63,7 +63,7 @@ public:
         State_AS2Support,
         State_AS3Support,
     };
-    State(Scaleform::GFx::State::StateType);
+    State(Scaleform::GFx::State::StateType stype) : SType(stype) { }
     virtual ~State() {}
     Scaleform::GFx::State::StateType GetStateType() const { return SType; }
 protected:
@@ -90,7 +90,7 @@ public:
     };
     class TranslateInfo {
     public:
-        TranslateInfo();
+        TranslateInfo() : pKey(NULL), pResult(NULL), pInstanceName(NULL), Flags(0) { }
         const wchar_t * GetKey() const { return pKey; }
         bool IsKeyHtml() const;
         const char * GetInstanceName() const;
@@ -122,12 +122,12 @@ public:
     virtual void Translate(Scaleform::GFx::Translator::TranslateInfo * ptranslateInfo) {}
     virtual bool OnWordWrapping(Scaleform::GFx::Translator::LineFormatDesc *);
     virtual bool OnBidirectionalText(const wchar_t *, unsigned __int64, wchar_t *, unsigned int *, bool *);
-    Translator(unsigned int);
-    Translator();
+    Translator(unsigned int wwMode) : State(State_Translator), WWMode(wwMode) { }
+    Translator() : State(State_Translator), WWMode(WWT_Default) { }
     bool CanReceiveHtml() const { return (GetCaps() & 1) != 0; }
-    bool NeedStripNewLines() const;
+    bool NeedStripNewLines() const { return (GetCaps() & Cap_StripTrailingNewLines) != 0; }
     bool HandlesCustomWordWrapping() const { return WWMode != 0; }
-    bool HandlesBidirectionalText() const;
+    bool HandlesBidirectionalText() const { return (GetCaps() & Cap_BidirectionalText) != 0; }
     unsigned int WWMode;  // 0x18
 };
 
@@ -207,13 +207,15 @@ public:
         Url_Method_Post,
     };
     struct LocationInfo {
-        LocationInfo(Scaleform::GFx::URLBuilder::FileUse, const Scaleform::String &, const Scaleform::String &);
+        LocationInfo(Scaleform::GFx::URLBuilder::FileUse use, const Scaleform::String & fileName, const Scaleform::String & parentPath) : Use(use), FileName(fileName), ParentPath(parentPath) {
+        }
+
         Scaleform::GFx::URLBuilder::FileUse Use;  // 0x0
         Scaleform::String FileName;  // 0x8
         Scaleform::String ParentPath;  // 0x10
     };
     virtual void BuildURL(Scaleform::String *, const Scaleform::GFx::URLBuilder::LocationInfo &);
-    URLBuilder();
+    URLBuilder() : State(State_URLBuilder) { }
     static bool IsPathAbsolute(const char *);
     static bool ExtractFilePath(Scaleform::String *);
     static bool IsProtocol(const Scaleform::String &);
@@ -231,8 +233,8 @@ public:
         VerboseParseAllShapes = 48,
         VerboseParseAll = 51,
     };
-    ParseControl(unsigned int);
-    void SetParseFlags(unsigned int);
+    ParseControl(unsigned int parseFlags) : State(State_ParseControl), ParseFlags(parseFlags) { }
+    void SetParseFlags(unsigned int parseFlags) { ParseFlags = parseFlags; }
     unsigned int GetParseFlags() const { return ParseFlags; }
     bool IsVerboseParse() const { return ParseFlags & 1; }
     bool IsVerboseParseShape() const;
@@ -245,7 +247,9 @@ protected:
 class ProgressHandler : public Scaleform::GFx::State {
 public:
     struct Info {
-        Info(const Scaleform::String &, unsigned int, unsigned int, unsigned int, unsigned int);
+        Info(const Scaleform::String & fileUrl, unsigned int bytesLoaded, unsigned int totalBytes, unsigned int frameLoading, unsigned int totalFrames) : FileUrl(fileUrl), BytesLoaded(bytesLoaded), TotalBytes(totalBytes), FrameLoading(frameLoading), TotalFrames(totalFrames) {
+        }
+
         Scaleform::String FileUrl;  // 0x0
         unsigned int BytesLoaded;  // 0x8
         unsigned int TotalBytes;  // 0xc
@@ -253,7 +257,9 @@ public:
         unsigned int TotalFrames;  // 0x14
     };
     struct TagInfo {
-        TagInfo(const Scaleform::String &, int, int, int, int);
+        TagInfo(const Scaleform::String & fileUrl, int tagType, int tagOffset, int tagLength, int tagDataOffset) : FileUrl(fileUrl), TagType(tagType), TagOffset(tagOffset), TagLength(tagLength), TagDataOffset(tagDataOffset) {
+        }
+
         Scaleform::String FileUrl;  // 0x0
         int TagType;  // 0x8
         int TagOffset;  // 0xc
@@ -262,13 +268,13 @@ public:
     };
     virtual void ProgressUpdate(const Scaleform::GFx::ProgressHandler::Info &) = 0;
     virtual void LoadTagUpdate(const Scaleform::GFx::ProgressHandler::TagInfo &, bool);
-    ProgressHandler();
+    ProgressHandler() : State(State_ProgressHandler) { }
 };
 
 class FontPackParams : public Scaleform::GFx::State {
 public:
     struct TextureConfig {
-        TextureConfig();
+        TextureConfig() : NominalSize(48), PadPixels(3), TextureWidth(1024), TextureHeight(1024) { }
         int NominalSize;  // 0x0
         int PadPixels;  // 0x4
         int TextureWidth;  // 0x8
@@ -332,12 +338,27 @@ public:
     };
     class MapEntry {
     public:
-        MapEntry(const Scaleform::GFx::FontMap::MapEntry &);
-        MapEntry(const Scaleform::String &, Scaleform::GFx::FontMap::MapFontFlags, float);
-        MapEntry();
-        Scaleform::GFx::FontMap::MapEntry & operator=(const Scaleform::GFx::FontMap::MapEntry &);
-        unsigned int UpdateFontFlags(unsigned int);
-        unsigned int GetOverridenFlags() const;
+        MapEntry(const Scaleform::GFx::FontMap::MapEntry & other) : Name(other.Name), ScaleFactor(other.ScaleFactor), Flags(other.Flags) { }
+        MapEntry(const Scaleform::String & name, Scaleform::GFx::FontMap::MapFontFlags flags, float scaleFactor) : Name(name), ScaleFactor(scaleFactor), Flags(flags) {
+        }
+
+        MapEntry() : ScaleFactor(1.0f), Flags(MFF_Original) { }
+        Scaleform::GFx::FontMap::MapEntry & operator=(const Scaleform::GFx::FontMap::MapEntry & other) {
+            Name = other.Name;
+            ScaleFactor = other.ScaleFactor;
+            Flags = other.Flags;
+            return *this;
+        }
+
+        unsigned int UpdateFontFlags(unsigned int fontFlags) {
+            return Flags == MFF_Original ? fontFlags : (fontFlags & ~MFF_BoldItalic) | (Flags & ~MFF_FauxBoldItalic);
+        }
+
+        unsigned int GetOverridenFlags() const {
+            const unsigned faux = (Flags & MFF_FauxBoldItalic) ? Flags >> 2 : 0;
+            return (faux & MFF_BoldItalic) | (Flags & MFF_NoAutoFit);
+        }
+
         Scaleform::String Name;  // 0x0
         float ScaleFactor;  // 0x8
         Scaleform::GFx::FontMap::MapFontFlags Flags;  // 0xc
@@ -419,7 +440,9 @@ public:
         State_Up,
     };
     struct KeyMapEntry {
-        KeyMapEntry(Scaleform::GFx::TextKeyMap::KeyAction, unsigned int, unsigned char, Scaleform::GFx::TextKeyMap::KeyState);
+        KeyMapEntry(Scaleform::GFx::TextKeyMap::KeyAction action, unsigned int keyCode, unsigned char specKeysPressed, Scaleform::GFx::TextKeyMap::KeyState state) : Action(action), KeyCode(keyCode), SpecKeysPressed(specKeysPressed), mState(state) {
+        }
+
         KeyMapEntry() : KeyCode(0xFFFFFFFF) {}
         Scaleform::GFx::TextKeyMap::KeyAction Action;  // 0x0
         unsigned int KeyCode;  // 0x4
@@ -494,7 +517,7 @@ public:
     virtual void DoInitActionLoader(Scaleform::GFx::LoadProcess *, const Scaleform::GFx::TagInfo &) = 0;
     virtual void ReadButtonActions(Scaleform::GFx::LoadProcess *, Scaleform::GFx::ButtonDef *, Scaleform::GFx::TagType) = 0;
     virtual void ReadButton2ActionConditions(Scaleform::GFx::LoadProcess *, Scaleform::GFx::ButtonDef *, Scaleform::GFx::TagType) = 0;
-    ASSupport(Scaleform::GFx::State::StateType);
+    ASSupport(Scaleform::GFx::State::StateType stype) : State(stype) { }
 };
 
 class UrlNavigator : public Scaleform::GFx::State {
@@ -508,25 +531,54 @@ protected:
     virtual Scaleform::GFx::StateBag * GetStateBagImpl() const { return 0; }
 public:
     virtual ~StateBag() {}
-    virtual void SetState(Scaleform::GFx::State::StateType, Scaleform::GFx::State *);
-    virtual Scaleform::GFx::State * GetStateAddRef(Scaleform::GFx::State::StateType) const;
-    virtual void GetStatesAddRef(Scaleform::GFx::State **, const Scaleform::GFx::State::StateType *, unsigned int) const;
+    virtual void SetState(Scaleform::GFx::State::StateType state, Scaleform::GFx::State * pstate) {
+        StateBag *pimpl = GetStateBagImpl();
+        if (pimpl)
+            pimpl->SetState(state, pstate);
+    }
+
+    virtual Scaleform::GFx::State * GetStateAddRef(Scaleform::GFx::State::StateType state) const {
+        const StateBag *pimpl = GetStateBagImpl();
+        return pimpl ? pimpl->GetStateAddRef(state) : NULL;
+    }
+
+    virtual void GetStatesAddRef(Scaleform::GFx::State ** pstateList, const Scaleform::GFx::State::StateType * pstates, unsigned int count) const {
+        const StateBag *pimpl = GetStateBagImpl();
+        if (pimpl)
+            pimpl->GetStatesAddRef(pstateList, pstates, count);
+    }
+
     void SetLog(Scaleform::Log *);
     Scaleform::Ptr<Scaleform::Log> GetLog() const;
     void SetLogState(Scaleform::GFx::LogState *);
     Scaleform::Ptr<Scaleform::GFx::LogState> GetLogState() const;
     void SetTranslator(Scaleform::GFx::Translator * ptr) { SetState(Scaleform::GFx::State::State_Translator, ptr); }
-    Scaleform::Ptr<Scaleform::GFx::Translator> GetTranslator() const;
+    Scaleform::Ptr<Scaleform::GFx::Translator> GetTranslator() const {
+        return *static_cast<Translator *>(GetStateAddRef(State::State_Translator));
+    }
+
     void SetImageFileHandlerRegistry(Scaleform::GFx::ImageFileHandlerRegistry *);
     Scaleform::Ptr<Scaleform::GFx::ImageFileHandlerRegistry> GetImageFileHandlerRegistry() const;
-    void SetActionControl(Scaleform::GFx::ActionControl *);
-    Scaleform::Ptr<Scaleform::GFx::ActionControl> GetActionControl() const;
-    void SetUserEventHandler(Scaleform::GFx::UserEventHandler *);
-    Scaleform::Ptr<Scaleform::GFx::UserEventHandler> GetUserEventHandler() const;
-    void SetFSCommandHandler(Scaleform::GFx::FSCommandHandler *);
-    Scaleform::Ptr<Scaleform::GFx::FSCommandHandler> GetFSCommandHandler() const;
-    void SetTestStream(Scaleform::GFx::TestStream *);
-    Scaleform::Ptr<Scaleform::GFx::TestStream> GetTestStream() const;
+    void SetActionControl(Scaleform::GFx::ActionControl * ptr) { SetState(State::State_ActionControl, ptr); }
+    Scaleform::Ptr<Scaleform::GFx::ActionControl> GetActionControl() const {
+        return *static_cast<ActionControl *>(GetStateAddRef(State::State_ActionControl));
+    }
+
+    void SetUserEventHandler(Scaleform::GFx::UserEventHandler * ptr) { SetState(State::State_UserEventHandler, ptr); }
+    Scaleform::Ptr<Scaleform::GFx::UserEventHandler> GetUserEventHandler() const {
+        return *static_cast<UserEventHandler *>(GetStateAddRef(State::State_UserEventHandler));
+    }
+
+    void SetFSCommandHandler(Scaleform::GFx::FSCommandHandler * ptr) { SetState(State::State_FSCommandHandler, ptr); }
+    Scaleform::Ptr<Scaleform::GFx::FSCommandHandler> GetFSCommandHandler() const {
+        return *static_cast<FSCommandHandler *>(GetStateAddRef(State::State_FSCommandHandler));
+    }
+
+    void SetTestStream(Scaleform::GFx::TestStream * ptr) { SetState(State::State_TestStream, ptr); }
+    Scaleform::Ptr<Scaleform::GFx::TestStream> GetTestStream() const {
+        return *static_cast<TestStream *>(GetStateAddRef(State::State_TestStream));
+    }
+
     void SetExternalInterface(Scaleform::GFx::ExternalInterface *);
     Scaleform::Ptr<Scaleform::GFx::ExternalInterface> GetExternalInterface() const;
     void SetExtensionContextInterface(Scaleform::GFx::ExtensionContextInterface *);
@@ -539,54 +591,92 @@ public:
     Scaleform::Ptr<Scaleform::GFx::AccelerometerInterface> GetAccelerometerInterface() const;
     void SetGeolocationInterface(Scaleform::GFx::GeolocationInterface *);
     Scaleform::Ptr<Scaleform::GFx::GeolocationInterface> GetGeolocationInterface() const;
-    void SetFileOpener(Scaleform::GFx::FileOpenerBase *);
-    Scaleform::Ptr<Scaleform::GFx::FileOpenerBase> GetFileOpener() const;
+    void SetFileOpener(Scaleform::GFx::FileOpenerBase * ptr) { SetState(State::State_FileOpener, ptr); }
+    Scaleform::Ptr<Scaleform::GFx::FileOpenerBase> GetFileOpener() const {
+        return *static_cast<FileOpenerBase *>(GetStateAddRef(State::State_FileOpener));
+    }
+
     Scaleform::File * OpenFileEx(const char *, Scaleform::Log *);
     Scaleform::File * OpenFile(const char *);
-    void SetURLBuilder(Scaleform::GFx::URLBuilder *);
-    Scaleform::Ptr<Scaleform::GFx::URLBuilder> GetURLBuilder() const;
+    void SetURLBuilder(Scaleform::GFx::URLBuilder * ptr) { SetState(State::State_URLBuilder, ptr); }
+    Scaleform::Ptr<Scaleform::GFx::URLBuilder> GetURLBuilder() const {
+        return *static_cast<URLBuilder *>(GetStateAddRef(State::State_URLBuilder));
+    }
+
     void SetImageCreator(Scaleform::GFx::ImageCreator * ptr);
     Scaleform::Ptr<Scaleform::GFx::ImageCreator> GetImageCreator() const;
-    void SetParseControl(Scaleform::GFx::ParseControl *);
-    Scaleform::Ptr<Scaleform::GFx::ParseControl> GetParseControl() const;
-    void SetProgressHandler(Scaleform::GFx::ProgressHandler *);
-    Scaleform::Ptr<Scaleform::GFx::ProgressHandler> GetProgressHandler() const;
+    void SetParseControl(Scaleform::GFx::ParseControl * ptr) { SetState(State::State_ParseControl, ptr); }
+    Scaleform::Ptr<Scaleform::GFx::ParseControl> GetParseControl() const {
+        return *static_cast<ParseControl *>(GetStateAddRef(State::State_ParseControl));
+    }
+
+    void SetProgressHandler(Scaleform::GFx::ProgressHandler * ptr) { SetState(State::State_ProgressHandler, ptr); }
+    Scaleform::Ptr<Scaleform::GFx::ProgressHandler> GetProgressHandler() const {
+        return *static_cast<ProgressHandler *>(GetStateAddRef(State::State_ProgressHandler));
+    }
+
     void SetImportVisitor(Scaleform::GFx::ImportVisitor *);
     Scaleform::Ptr<Scaleform::GFx::ImportVisitor> GetImportVisitor() const;
-    void SetFontPackParams(Scaleform::GFx::FontPackParams *);
-    Scaleform::Ptr<Scaleform::GFx::FontPackParams> GetFontPackParams() const;
+    void SetFontPackParams(Scaleform::GFx::FontPackParams * ptr) { SetState(State::State_FontPackParams, ptr); }
+    Scaleform::Ptr<Scaleform::GFx::FontPackParams> GetFontPackParams() const {
+        return *static_cast<FontPackParams *>(GetStateAddRef(State::State_FontPackParams));
+    }
+
     void SetFontLib(Scaleform::GFx::FontLib * pri);
     Scaleform::Ptr<Scaleform::GFx::FontLib> GetFontLib() const;
     void SetDefaultFontLibName(const char *);
     const char * GetDefaultFontLibName() const;
-    void SetFontProvider(Scaleform::GFx::FontProvider *);
-    Scaleform::Ptr<Scaleform::GFx::FontProvider> GetFontProvider() const;
+    void SetFontProvider(Scaleform::GFx::FontProvider * ptr) { SetState(State::State_FontProvider, ptr); }
+    Scaleform::Ptr<Scaleform::GFx::FontProvider> GetFontProvider() const {
+        return *static_cast<FontProvider *>(GetStateAddRef(State::State_FontProvider));
+    }
+
     void SetFontMap(Scaleform::GFx::FontMap * ptr) { SetState(Scaleform::GFx::State::State_FontMap, ptr); }
-    Scaleform::Ptr<Scaleform::GFx::FontMap> GetFontMap() const;
+    Scaleform::Ptr<Scaleform::GFx::FontMap> GetFontMap() const { return *static_cast<FontMap *>(GetStateAddRef(State::State_FontMap)); }
     void SetImagePackParams(Scaleform::GFx::ImagePackParams *);
     Scaleform::Ptr<Scaleform::GFx::ImagePackParams> GetImagePackerParams() const;
     void SetTaskManager(Scaleform::GFx::TaskManager *);
     Scaleform::Ptr<Scaleform::GFx::TaskManager> GetTaskManager() const;
-    void SetClipboard(Scaleform::GFx::Clipboard *);
-    Scaleform::Ptr<Scaleform::GFx::Clipboard> GetClipboard() const;
-    void SetTextKeyMap(Scaleform::GFx::TextKeyMap *);
-    Scaleform::Ptr<Scaleform::GFx::TextKeyMap> GetTextKeyMap() const;
+    void SetClipboard(Scaleform::GFx::Clipboard * ptr) { SetState(State::State_Clipboard, ptr); }
+    Scaleform::Ptr<Scaleform::GFx::Clipboard> GetClipboard() const {
+        return *static_cast<Clipboard *>(GetStateAddRef(State::State_Clipboard));
+    }
+
+    void SetTextKeyMap(Scaleform::GFx::TextKeyMap * ptr) { SetState(State::State_TextKeyMap, ptr); }
+    Scaleform::Ptr<Scaleform::GFx::TextKeyMap> GetTextKeyMap() const {
+        return *static_cast<TextKeyMap *>(GetStateAddRef(State::State_TextKeyMap));
+    }
+
     void SetIMEManager(Scaleform::GFx::IMEManagerBase *);
     Scaleform::Ptr<Scaleform::GFx::IMEManagerBase> GetIMEManager() const;
     void SetXMLSupport(Scaleform::GFx::XML::SupportBase *);
     Scaleform::Ptr<Scaleform::GFx::XML::SupportBase> GetXMLSupport() const;
-    void SetZlibSupport(Scaleform::GFx::ZlibSupportBase *);
-    Scaleform::Ptr<Scaleform::GFx::ZlibSupportBase> GetZlibSupport() const;
-    void SetFontCompactorParams(Scaleform::GFx::FontCompactorParams *);
-    Scaleform::Ptr<Scaleform::GFx::FontCompactorParams> GetFontCompactorParams() const;
+    void SetZlibSupport(Scaleform::GFx::ZlibSupportBase * ptr) { SetState(State::State_ZlibSupport, ptr); }
+    Scaleform::Ptr<Scaleform::GFx::ZlibSupportBase> GetZlibSupport() const {
+        return *static_cast<ZlibSupportBase *>(GetStateAddRef(State::State_ZlibSupport));
+    }
+
+    void SetFontCompactorParams(Scaleform::GFx::FontCompactorParams * ptr) { SetState(State::State_FontCompactorParams, ptr); }
+    Scaleform::Ptr<Scaleform::GFx::FontCompactorParams> GetFontCompactorParams() const {
+        return *static_cast<FontCompactorParams *>(GetStateAddRef(State::State_FontCompactorParams));
+    }
+
     void SetSharedObjectManager(Scaleform::GFx::SharedObjectManagerBase *);
     Scaleform::Ptr<Scaleform::GFx::SharedObjectManagerBase> GetSharedObjectManager() const;
-    void SetUrlNavigator(Scaleform::GFx::UrlNavigator *);
-    Scaleform::Ptr<Scaleform::GFx::UrlNavigator> GetUrlNavigator() const;
-    void SetAS2Support(Scaleform::GFx::ASSupport *);
-    Scaleform::Ptr<Scaleform::GFx::ASSupport> GetAS2Support() const;
+    void SetUrlNavigator(Scaleform::GFx::UrlNavigator * ptr) { SetState(State::State_UrlNavigator, ptr); }
+    Scaleform::Ptr<Scaleform::GFx::UrlNavigator> GetUrlNavigator() const {
+        return *static_cast<UrlNavigator *>(GetStateAddRef(State::State_UrlNavigator));
+    }
+
+    void SetAS2Support(Scaleform::GFx::ASSupport * ptr) { SetState(State::State_AS2Support, ptr); }
+    Scaleform::Ptr<Scaleform::GFx::ASSupport> GetAS2Support() const {
+        return *static_cast<ASSupport *>(GetStateAddRef(State::State_AS2Support));
+    }
+
     void SetAS3Support(Scaleform::GFx::ASSupport * ptr) { SetState(Scaleform::GFx::State::State_AS3Support, ptr); }
-    Scaleform::Ptr<Scaleform::GFx::ASSupport> GetAS3Support() const;
+    Scaleform::Ptr<Scaleform::GFx::ASSupport> GetAS3Support() const {
+        return *static_cast<ASSupport *>(GetStateAddRef(State::State_AS3Support));
+    }
 };
 
 struct MovieInfo {
@@ -648,7 +738,9 @@ public:
     };
     struct LoaderConfig {
         LoaderConfig(const Scaleform::GFx::Loader::LoaderConfig &);
-        LoaderConfig(unsigned int, const Scaleform::Ptr<Scaleform::GFx::FileOpenerBase> &, const Scaleform::Ptr<Scaleform::GFx::ZlibSupportBase> &);
+        LoaderConfig(unsigned int loadFlags, const Scaleform::Ptr<Scaleform::GFx::FileOpenerBase> & pfileOpener, const Scaleform::Ptr<Scaleform::GFx::ZlibSupportBase> & pzlib) : DefLoadFlags(loadFlags), pFileOpener(pfileOpener), pZLibSupport(pzlib) {
+        }
+
         unsigned int DefLoadFlags;  // 0x0
         Scaleform::Ptr<Scaleform::GFx::FileOpenerBase> pFileOpener;  // 0x8
         Scaleform::Ptr<Scaleform::GFx::ZlibSupportBase> pZLibSupport;  // 0x10

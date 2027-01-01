@@ -24,8 +24,12 @@ public:
     unsigned __int64 GetUsableSize(const Scaleform::Heap::HeapSegment *, const void *) const;
     unsigned __int64 GetAlignShift(const Scaleform::Heap::HeapSegment *, const void *, unsigned __int64) const;
     unsigned __int64 GetTotalFreeSpace() const;
-    void VisitMem(Scaleform::Heap::MemVisitor *, Scaleform::Heap::MemVisitor::Category) const;
-    void VisitUnused(Scaleform::Heap::SegVisitor *, unsigned int) const;
+    void VisitMem(Scaleform::Heap::MemVisitor *apMemVisitor, Scaleform::Heap::MemVisitor::Category aeCategory) const {
+        Bin.VisitMem(apMemVisitor, MinAlignShift, aeCategory);
+    }
+    void VisitUnused(Scaleform::Heap::SegVisitor *apSegVisitor, unsigned int auiValue) const {
+        Bin.VisitUnused(apSegVisitor, MinAlignShift, auiValue);
+    }
     void CheckIntegrity() const { Bin.CheckIntegrity(MinAlignShift); }
 private:
     unsigned __int64 MinAlignShift;  // 0x0

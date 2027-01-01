@@ -487,7 +487,13 @@ public:
         };
         MemOp(const BSSystemMonitorMessageMemOps::MemOp &);
         MemOp(BSSystemMonitorMessageMemOps::MemOp::TYPE aeType, unsigned __int64 auiAddress, unsigned __int64 auiSize, MEM_CONTEXT aeContext);
-        MemOp();
+        MemOp() {
+            StackTrace.uiNumFrames = 0;
+            uiAddress = 0;
+            uiSize = 0;
+            eType = TYPE_ALLOC;
+            eContext = MC_CORE_UNKNOWN;
+        }
         const BSCoreUtils::StackTrace & QStackTrace() const;
         unsigned __int64 QAddress() const;
         unsigned __int64 QSize() const;

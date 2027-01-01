@@ -10,7 +10,9 @@ namespace AnimationSystemUtils { class TESModelAndAnimationHandles; }
 class BGSPreloadable : public BaseFormComponent {
     virtual void QueueModelsImpl(BSAutoQueuedResourceCollection<AnimationSystemUtils::TESModelAndAnimationHandles> &, IO_TASK_PRIORITY, QueuedFile *, const TBO_InstanceData *) = 0;
 public:
-    void QueueModels(BSAutoQueuedResourceCollection<AnimationSystemUtils::TESModelAndAnimationHandles> &arQueued, IO_TASK_PRIORITY aePriority, QueuedFile *apParent, const TBO_InstanceData *apData);
+    void QueueModels(BSAutoQueuedResourceCollection<AnimationSystemUtils::TESModelAndAnimationHandles> &arQueued, IO_TASK_PRIORITY aePriority, QueuedFile *apParent, const TBO_InstanceData *apData) {
+        QueueModelsImpl(arQueued, aePriority, apParent, apData);
+    }
     virtual void InitializeDataComponent() {}
     virtual void ClearDataComponent() {}
     virtual void CopyComponent(BaseFormComponent *) {}

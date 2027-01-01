@@ -23,6 +23,8 @@ enum class Platform {
     IOS = 4,
 };
 
+Platform GetCurrentPlatform();
+
 inline const char *PlatformEnumToString(Platform platform) {
     switch (platform) {
     case Platform::GOOGLEPLAY:

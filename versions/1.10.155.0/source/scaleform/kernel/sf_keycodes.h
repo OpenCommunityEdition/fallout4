@@ -16,9 +16,24 @@ public:
     bool IsExtendedKey() const { return (States >> 6) & 1; }
     bool IsSpecialKeyPressed() const { return (States & 0x7) != 0; }
     void SetShiftPressed(bool);
-    void SetCtrlPressed(bool);
-    void SetAltPressed(bool);
-    void SetCapsToggled(bool);
+    void SetCtrlPressed(bool abValue) {
+        if (abValue)
+            States |= 2;
+        else
+            States &= ~0x2;
+    }
+    void SetAltPressed(bool abValue) {
+        if (abValue)
+            States |= 4;
+        else
+            States &= ~0x4;
+    }
+    void SetCapsToggled(bool abValue) {
+        if (abValue)
+            States |= 8;
+        else
+            States &= ~0x8;
+    }
     void SetNumToggled(bool);
     void SetScrollToggled(bool);
     void SetExtendedKey(bool);

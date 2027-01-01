@@ -14,7 +14,7 @@ public:
         RFCT_INHERIT_ROTATION = 4,
     };
     struct Data {
-        Data();
+        Data() : pArtObject(0), pEffectShader(0), uiFlags(0) {}
         void Clear();
         void Endian();
         void LoadFrom(const BSStreamer::ScrapStreamer &arStreamer);

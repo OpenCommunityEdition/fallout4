@@ -32,7 +32,7 @@ public:
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkClassEnum);
     static const hkClass &staticClass();
     hkClassEnum(const char *, const Item *, int);
-    const char *getName() const;
+    const char *getName() const { return m_name; }
     int getNumItems() const { return m_numItems; }
     const Item &getItem(int) const;
     hkResult getNameOfValue(int, const char **) const;

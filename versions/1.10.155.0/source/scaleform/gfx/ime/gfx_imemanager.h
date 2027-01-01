@@ -16,12 +16,16 @@ namespace GFx {
 
 class IMECandidateListStyle : public Scaleform::NewOverrideBase<327> {
 public:
-    IMECandidateListStyle();
+    IMECandidateListStyle() : Flags(0) {}
     void SetTextColor(unsigned long textColor) {
         Flags |= 1;
         TextColor = textColor;
     }
-    unsigned long GetTextColor() const;
+    unsigned long GetTextColor() const {
+        if ((Flags & 1) != 0)
+            return TextColor;
+        return 0;
+    }
     void ClearTextColor();
     bool HasTextColor() const { return Flags & 1; }
     void SetBackgroundColor(unsigned long backgroundColor) {

@@ -58,7 +58,12 @@ public:
     }
     static void ModKeywords(TBO_InstanceData &arData, const BGSMod::Property::Mod &arMod, const TESBoundObject *apObj, unsigned char acRank);
 private:
-    bool ContainsKeyword(const BGSKeyword *apKW) const;
+    bool ContainsKeyword(const BGSKeyword *apKW) const {
+        bool bfound = false;
+        for (unsigned int i = 0; i < uiNumKeywords && !bfound; ++i)
+            bfound = pKeywordsA[i] == apKW;
+        return bfound;
+    }
 public:
     static const unsigned int uiComponentType = 'DWKC';
 private:

@@ -324,5 +324,7 @@ protected:
     hkEnum<hknpWorldCinfo::SimulationType, unsigned char> m_simulationType;
     hkBool m_mergeEventsBeforeDispatch;
     hkEnum<hknpWorldCinfo::LeavingBroadPhaseBehavior, unsigned char> m_leavingBroadPhaseBehavior;
+#if !HK_SOURCE_STATE
     hknpThreadSafetyCheck m_threadSafetyCheck;
+#endif
 };

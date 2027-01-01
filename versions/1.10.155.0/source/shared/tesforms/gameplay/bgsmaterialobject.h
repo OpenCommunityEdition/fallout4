@@ -12,7 +12,7 @@ class BGSMaterialObject : public TESForm, public TESModel, public BSMaterialObje
 public:
     struct FILE_DATA {
         FILE_DATA() : pBuffer(0), uiBufferSize(0) {}
-        ~FILE_DATA();
+        ~FILE_DATA() { delete[] pBuffer; }
         char *pBuffer;
         unsigned int uiBufferSize;
     };

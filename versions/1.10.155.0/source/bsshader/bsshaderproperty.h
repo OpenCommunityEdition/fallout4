@@ -80,8 +80,8 @@ public:
     };
     class RenderPassArray {
     public:
-        RenderPassArray();
-        ~RenderPassArray();
+        RenderPassArray() : pPassList(0) {}
+        ~RenderPassArray() { Clear(); }
         void Clear();
         void ClearAfter(BSRenderPass * apStart);
         bool IsEmpty() const { return !pPassList; }

@@ -94,13 +94,13 @@ public:
     Scaleform::Render::ContextImpl::EntryData * GetNative() const;
     void ClearNative() { pNative = 0; }
     Scaleform::Render::TreeCacheNode * GetRenderData() const { return pRenderer; }
-    void SetRenderData(Scaleform::Render::TreeCacheNode *);
+    void SetRenderData(Scaleform::Render::TreeCacheNode *apTreeCacheNode) { pRenderer = apTreeCacheNode; }
     Scaleform::Render::TreeCacheNode * GetRenderDataClean() const;
     void SetRenderDataAsBAD();
     unsigned int CalcDepth() const;
     void AddToPropagate();
     Scaleform::Render::ContextImpl::Entry * GetParent() const { return pParent; }
-    void SetParent(Scaleform::Render::ContextImpl::Entry *);
+    void SetParent(Scaleform::Render::ContextImpl::Entry *apEntry) { pParent = apEntry; }
     void AddRef() { ++RefCount; }
     void Release() {
         if (--RefCount == 0)
@@ -156,8 +156,11 @@ public:
     virtual void Destroy() = 0;
     virtual bool PropagateUp(Scaleform::Render::ContextImpl::Entry *) const { return false; }
     EntryData(Scaleform::Render::ContextImpl::NonlocalCloneArg<Scaleform::Render::ContextImpl::EntryData>);
-    EntryData(const Scaleform::Render::ContextImpl::EntryData &);
-    EntryData(Scaleform::Render::ContextImpl::EntryData::EntryType, unsigned short);
+    EntryData(const Scaleform::Render::ContextImpl::EntryData &arEntryData) : Type(arEntryData.Type), Flags(arEntryData.Flags) {}
+    EntryData(Scaleform::Render::ContextImpl::EntryData::EntryType aeEntryType, unsigned short ausValue) :
+        Type(static_cast<unsigned short>(aeEntryType)),
+        Flags(ausValue) {
+    }
     Scaleform::Render::ContextImpl::EntryData::EntryType GetType() const {
         return static_cast<Scaleform::Render::ContextImpl::EntryData::EntryType>(Type);
     }
@@ -275,7 +278,7 @@ class EntryTable {
     void FreeEntryPage(Scaleform::Render::ContextImpl::EntryPage *);
 public:
     EntryTable(Scaleform::Render::ContextImpl::Context *, Scaleform::MemoryHeap *);
-    void SetActiveSnapshot(Scaleform::Render::ContextImpl::Snapshot *);
+    void SetActiveSnapshot(Scaleform::Render::ContextImpl::Snapshot *apSnapshot) { pActiveSnapshot = apSnapshot; }
     Scaleform::Render::ContextImpl::Entry * AllocEntry(Scaleform::Render::ContextImpl::EntryData *);
     void FreeEntry(Scaleform::Render::ContextImpl::Entry *);
     void GetActiveSnapshotPages(Scaleform::List<Scaleform::Render::ContextImpl::SnapshotPage, Scaleform::Render::ContextImpl::SnapshotPage> *);

@@ -11,7 +11,22 @@ namespace Render {
 
 struct ShapePosInfo {
     ShapePosInfo(unsigned int);
-    ShapePosInfo();
+    ShapePosInfo() :
+        Pos(0),
+        StartX(0),
+        StartY(0),
+        LastX(0),
+        LastY(0),
+        FillBase(0),
+        StrokeBase(0),
+        NumFillBits(0),
+        NumStrokeBits(0),
+        Fill0(0),
+        Fill1(0),
+        Stroke(0),
+        Sfactor(1.0f),
+        Initialized(false) {
+    }
     unsigned int Pos;  // 0x0
     int StartX;  // 0x4
     int StartY;  // 0x8

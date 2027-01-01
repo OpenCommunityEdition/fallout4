@@ -50,12 +50,33 @@ public:
     unsigned int GetSubTextureOffsetCount() const;
     float QAspectRatio() const { return fAspectRatio; }
     void SetAspectRatio(float afRatio) { fAspectRatio = afRatio; }
-    bool QVelocityOrientation() const;
-    void SetVelocityOrientation(bool abVelocityOrientation);
-    bool QInitialRotationFromVelocity() const;
-    void SetInitialRotationFromVelocity(bool abInitialRotationFromVelocity);
-    bool QSpeedToAspectEnabled() const;
-    void SetSpeedToAspectEnabled(bool abEnabled);
+    bool QVelocityOrientation() const { return (usFlags & usVelocityOrientationFlag) != 0; }
+    void SetVelocityOrientation(bool abVelocityOrientation) {
+        if (abVelocityOrientation) {
+            usFlags |= usVelocityOrientationFlag;
+        } else {
+            usFlags &= ~usVelocityOrientationFlag;
+        }
+    }
+
+    bool QInitialRotationFromVelocity() const { return (usFlags & usInitialRotationFromVelocityFlag) != 0; }
+    void SetInitialRotationFromVelocity(bool abInitialRotationFromVelocity) {
+        if (abInitialRotationFromVelocity) {
+            usFlags |= usInitialRotationFromVelocityFlag;
+        } else {
+            usFlags &= ~usInitialRotationFromVelocityFlag;
+        }
+    }
+
+    bool QSpeedToAspectEnabled() const { return (usFlags & usSpeedToAspectFlag) != 0; }
+    void SetSpeedToAspectEnabled(bool abEnabled) {
+        if (abEnabled) {
+            usFlags |= usSpeedToAspectFlag;
+        } else {
+            usFlags &= ~usSpeedToAspectFlag;
+        }
+    }
+
     float QSpeedToAspectAspect2() const { return fSpeedToAspectAspect2; }
     void SetSpeedToAspectAspect2(float afAspect2) { fSpeedToAspectAspect2 = afAspect2; }
     float QSpeedToAspectSpeed1() const { return fSpeedToAspectSpeed1; }
@@ -90,9 +111,9 @@ public:
     static const NiRTTI ms_RTTI;
     static const unsigned int MAX_SUBTEXTURE_COUNT;
 protected:
-    static const unsigned short usVelocityOrientationFlag;
-    static const unsigned short usInitialRotationFromVelocityFlag;
-    static const unsigned short usSpeedToAspectFlag;
+    static const unsigned short usVelocityOrientationFlag = 1;
+    static const unsigned short usInitialRotationFromVelocityFlag = 2;
+    static const unsigned short usSpeedToAspectFlag = 0x100;
 public:
     bool m_bIsOldRotatingParticlesObject;
 protected:

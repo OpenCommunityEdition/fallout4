@@ -1,6 +1,8 @@
 #pragma once
+#include <chrono>
 #include <functional>
 #include <memory>
+#include "bscore/bscrc32.h"
 #include "bscore/bsstring.h"
 #include "bsplatform/bsplatformenums.h"
 #include "bssystem/bsfixedstring.h"
@@ -20,12 +22,24 @@ public:
 private:
     BSAsyncRequestBase(const BSPlatform::BSAsyncRequestBase & rhs);
 public:
-    BSAsyncRequestBase(BSPlatform::BSAsyncRequestBase && rhs);
-    BSAsyncRequestBase(bnet::AsyncOperationProxy && rhs);
+    BSAsyncRequestBase(BSAsyncRequestBase &&rhs) :
+        asyncProxy(std::move(rhs.asyncProxy)), iCreateTime(rhs.iCreateTime), sName(rhs.sName), uNameCrc32(rhs.uNameCrc32) {}
+    BSAsyncRequestBase(bnet::AsyncOperationProxy &&rhs) : asyncProxy(std::move(rhs)), iCreateTime(0), uNameCrc32(0) {
+        auto now = std::chrono::system_clock::now();
+        iCreateTime = std::chrono::duration_cast<std::chrono::milliseconds>(now.time_since_epoch()).count();
+    }
 private:
     BSPlatform::BSAsyncRequestBase & operator=(const BSPlatform::BSAsyncRequestBase & rhs);
 public:
-    BSPlatform::BSAsyncRequestBase & operator=(BSPlatform::BSAsyncRequestBase && rhs);
+    BSAsyncRequestBase &operator=(BSAsyncRequestBase &&rhs) {
+        if (this != &rhs) {
+            asyncProxy = std::move(rhs.asyncProxy);
+            iCreateTime = rhs.iCreateTime;
+            sName = rhs.sName;
+            uNameCrc32 = rhs.uNameCrc32;
+        }
+        return *this;
+    }
     unsigned __int64 GetRequestId() const;
     float GetRequestProgress() const { return asyncProxy.GetProgress(); }
     void CancelRequest() { asyncProxy.Cancel(); }
@@ -34,7 +48,11 @@ public:
     const char * GetName() const;
     unsigned int GetNameCrc32() const { return uNameCrc32; }
 protected:
-    void SetName(const char * apName);
+    void SetName(const char *apName) {
+        sName = BSFixedString(apName);
+        BSCRC32::GenerateCRC(uNameCrc32, sName.QString(), BSCRC32::FORCE_CASE_NONE, 0);
+    }
+
     bnet::AsyncOperationProxy asyncProxy;  // 0x8
     __int64 iCreateTime;  // 0x28
     BSFixedString sName;  // 0x30
@@ -44,9 +62,18 @@ protected:
 template <class T>
 class BSAsyncRequest : public BSPlatform::BSAsyncRequestBase {
 public:
-    BSAsyncRequest(BSPlatform::BSAsyncRequest<T> && rhs);
-    BSAsyncRequest(bnet::AsyncOperationProxy && aAsyncProxy, T && aCallback);
-    BSPlatform::BSAsyncRequest<T> & operator=(BSPlatform::BSAsyncRequest<T> && rhs);
+    BSAsyncRequest(BSAsyncRequest<T> &&rhs) : BSAsyncRequestBase(std::move(rhs)), callback(std::move(rhs.callback)) {}
+    BSAsyncRequest(bnet::AsyncOperationProxy &&aAsyncProxy, T &&aCallback) :
+        BSAsyncRequestBase(std::move(aAsyncProxy)), callback(std::move(aCallback)) {}
+
+    BSAsyncRequest<T> &operator=(BSAsyncRequest<T> &&rhs) {
+        if (this != &rhs) {
+            BSAsyncRequestBase::operator=(std::move(rhs));
+            callback = std::move(rhs.callback);
+        }
+        return *this;
+    }
+
     T callback;
 };
 

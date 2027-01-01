@@ -92,6 +92,10 @@ private:
     static const BSFixedString RadioObjectKeySC;
     static const BSFixedString PlayerInfoObjectKeySC;
     static const BSFixedString StatusObjectKeySC;
+#ifdef BETAVERSION
+    static const BSFixedString LogNameSC;
+    static const BSFixedString LogDirectorySC;
+#endif
     PipboyObject RootObject;
     PipboyStatsData StatsData;
     PipboySpecialData SpecialData;

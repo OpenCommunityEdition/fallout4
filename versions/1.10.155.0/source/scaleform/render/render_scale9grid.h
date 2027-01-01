@@ -36,7 +36,12 @@ struct Scale9GridInfo : public Scaleform::RefCountBase<Scaleform::Render::Scale9
 };
 
 struct Image9GridVertex {
-    void Set(float, float, float, float);
+    void Set(float afValue, float afValue2, float afValue3, float afValue4) {
+        x = afValue;
+        y = afValue2;
+        v = afValue4;
+        u = afValue3;
+    }
     static Scaleform::Render::VertexElement Elements[3];
     static Scaleform::Render::VertexFormat Format;
     float x;  // 0x0

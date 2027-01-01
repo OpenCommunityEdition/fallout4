@@ -28,7 +28,23 @@ public:
         EMIT_TOTAL,
     };
     struct ParticleData {
-        ParticleData();
+        ParticleData() :
+            fXPos(0.0f),
+            fYPos(0.0f),
+            fZPos(0.0f),
+            fAge(0.0f),
+            fXVel(0.0f),
+            fYVel(0.0f),
+            fZVel(0.0f),
+            fLifeAdjust(0.0f),
+            fRotationStart(0.0f),
+            fRotationSpeed(0.0f),
+            fSpeedMult(0.0f),
+            ucTexCoordU(0),
+            ucTexCoordV(0),
+            ucVertexX(0),
+            ucVertexY(0) {
+        }
         float fXPos;  // 0x0
         float fYPos;  // 0x4
         float fZPos;  // 0x8

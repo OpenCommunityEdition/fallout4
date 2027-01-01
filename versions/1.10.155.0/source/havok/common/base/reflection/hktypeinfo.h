@@ -8,7 +8,14 @@ public:
     typedef void (*FinishLoadedObjectFunction)(void *, int);
     typedef void (*CleanupLoadedObjectFunction)(void *);
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkTypeInfo);
-    hkTypeInfo(const char *, const char *, void (*)(void *, int), void (*)(void *), const void *, unsigned __int64);
+    hkTypeInfo(const char *apString, const char *apString2, void (*apValue)(void *, int), void (*apValue2)(void *), const void *apBuffer, unsigned __int64 aiValue) :
+        m_typeName(apString),
+        m_scopedName(apString2),
+        m_finishLoadedObjectFunction(apValue),
+        m_cleanupLoadedObjectFunction(apValue2),
+        m_vtable(apBuffer),
+        m_size(aiValue) {
+    }
     const char *getTypeName() const { return m_typeName; }
     const char *getScopedName() const;
     const void *getVtable() const { return m_vtable; }

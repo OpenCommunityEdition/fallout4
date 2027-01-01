@@ -23,7 +23,8 @@ inline void NiSequence::SetName(const char *apcName) {
     m_pcName = 0;
 
     if (apcName) {
-        m_pcName = NiAlloc(char, strlen(apcName) + 1);
-        strcpy_s(m_pcName, strlen(apcName) + 1, apcName);
+        size_t stLen = strlen(apcName) + 1;
+        m_pcName = NiAlloc(char, stLen);
+        strcpy_s(m_pcName, stLen, apcName);
     }
 }

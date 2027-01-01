@@ -43,7 +43,11 @@ public:
     hkaDefaultAnimationControl::EaseStatus getEaseStatus() const;
     void addDefaultControlListener(hkaDefaultAnimationControlListener *);
     void removeDefaultControlListener(hkaDefaultAnimationControlListener *);
-    void setCropStartAmountLocalTime(float);
+    void setCropStartAmountLocalTime(float afValue) {
+        m_cropStartAmountLocalTime = afValue;
+        if (afValue > m_localTime)
+            m_localTime = afValue;
+    }
     void setCropEndAmountLocalTime(float);
     float getCropStartAmountLocalTime() { return m_cropStartAmountLocalTime; }
     float getCropEndAmountLocalTime();

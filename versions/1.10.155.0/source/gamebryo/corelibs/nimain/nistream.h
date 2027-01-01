@@ -74,9 +74,16 @@ public:
     bool GetSaveAsLittleEndian();
     void SetSaveAsLittleEndian(bool bLittle);
     bool GetSourceIsLittleEndian();
-    bool IsFlagSet(unsigned int aFlags) const;
-    void SetFlag(unsigned int aFlags, bool abTF);
-    bool ShouldLoadTextures() const;
+    bool IsFlagSet(unsigned int aFlags) const { return (StreamFlags & aFlags) != 0; }
+    void SetFlag(unsigned int aFlags, bool abTF) {
+        if (abTF) {
+            StreamFlags |= aFlags;
+        } else {
+            StreamFlags &= ~aFlags;
+        }
+    }
+
+    bool ShouldLoadTextures() const { return IsFlagSet(LOAD_TEXTURES); }
     static unsigned int GetVersionFromString(const char *pcVersionString);
     static unsigned int GetVersion(unsigned int uiMajor, unsigned int uiMinor, unsigned int uiPatch, unsigned int uiInternal);
     unsigned int GetFileVersion() const;
@@ -122,9 +129,9 @@ public:
     static void _SDMInit();
     static void _SDMShutdown();
     static NiObject *CreateObjectByRTTI(const char *pcRTTI);
-    const char *GetFileName();
+    const char *GetFileName() { return m_acFileName; }
     void SetFilePath(const char *pcFilePath);
-    static void ResetSearchPath();
+    static void ResetSearchPath() { bUseDefaultPath = true; }
     bool GetNextSearchPath(char *, unsigned int);
 protected:
     void FreeLoadData();

@@ -1,6 +1,7 @@
 #pragma once
 #include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/nigeometrydata.h"
+#include "gamebryo/corelibs/nimain/niproperty.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 
 class BSMultiIndexTriShape;
@@ -92,12 +93,12 @@ public:
     virtual void UpdateSelectedDownwardPass(NiUpdateData &UpdateData, unsigned int uFlags);
     virtual void UpdateRigidDownwardPass(NiUpdateData &UpdateData, unsigned int uFlags);
     void UpdatePropertyControllers(NiUpdateData &UpdateData);
-    NiShadeProperty *QNiShadeProperty() const;
+    NiShadeProperty *QNiShadeProperty() const { return reinterpret_cast<NiShadeProperty *>(spProperties[1].getPtr()); }
     BSShaderProperty *QShaderProperty() const;
-    NiAlphaProperty *QAlphaProperty() const;
+    NiAlphaProperty *QAlphaProperty() const { return reinterpret_cast<NiAlphaProperty *>(spProperties[0].getPtr()); }
     NiProperty *QProperty(unsigned int) const;
-    virtual void AttachProperty(NiAlphaProperty *apProp);
-    void AttachProperty(NiShadeProperty *apProp);
+    virtual void AttachProperty(NiAlphaProperty *apProp) { spProperties[0] = reinterpret_cast<NiProperty *>(apProp); }
+    void AttachProperty(NiShadeProperty *apProp) { spProperties[1] = reinterpret_cast<NiProperty *>(apProp); }
     virtual NiGeometry *IsNiGeometry() { return this; }
     NiGeometryData *GetModelData() const;
     NiGeometryData::Consistency GetConsistency() const;

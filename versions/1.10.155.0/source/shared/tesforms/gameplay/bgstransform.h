@@ -8,7 +8,7 @@ class TESFile;
 class BGSTransform : public TESForm {
 public:
     struct TransformData {
-        TransformData();
+        TransformData() : Position(NiPoint3::ZERO), Rotation(NiPoint3::ZERO), fScale(1.0f), MinZoom(-1.0f), MaxZoom(1.0f) {}
         NiPoint3 Position;
         NiPoint3 Rotation;
         float fScale;

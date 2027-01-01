@@ -43,9 +43,11 @@ public:
     virtual float GetMinSlope() const { return static_cast<float>(Data.cMinSlopeDegrees) * 0.017453292f; }
     virtual float GetMaxSlope() const { return static_cast<float>(Data.cMaxSlopeDegrees) * 0.017453292f; }
     virtual unsigned short GetDistanceFromWaterLevel() const { return Data.sDistanceFromWaterLevel; }
-    virtual void SetDistanceFromWaterLevel(const unsigned short asDistanceFromWaterLevel);
+    virtual void SetDistanceFromWaterLevel(const unsigned short asDistanceFromWaterLevel) {
+        Data.sDistanceFromWaterLevel = asDistanceFromWaterLevel;
+    }
     virtual TESGrass::GRASS_WATER_STATE GetUnderwaterState() const { return Data.eUnderwater; }
-    virtual void SetUnderwaterState(const TESGrass::GRASS_WATER_STATE aeUnderwater);
+    virtual void SetUnderwaterState(const TESGrass::GRASS_WATER_STATE aeUnderwater) { Data.eUnderwater = aeUnderwater; }
     virtual float GetPositionRange() const { return Data.fPositionRange; }
     virtual bool SetPositionRange(const float afRange);
     virtual float GetHeightRange() const { return Data.fHeightRange; }

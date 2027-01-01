@@ -41,7 +41,7 @@ class MovementMessageUpdateRequestImmediate : public MovementMessageNewPath {
 public:
     MovementMessageUpdateRequestImmediate(const BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount> & aspRequest, const BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> & arspPath);
     MovementMessageUpdateRequestImmediate();
-    virtual ~MovementMessageUpdateRequestImmediate();
+    virtual ~MovementMessageUpdateRequestImmediate() {}
     virtual unsigned int GetType() const;
     static unsigned int GetClassType();
 };

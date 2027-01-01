@@ -50,7 +50,10 @@ public:
         hkArray<Alloc, hkContainerTempAllocator> allocs;
     };
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkDataObjectToNative);
-    hkDataObjectToNative(const hkClassNameRegistry *, unsigned int);
+    hkDataObjectToNative(const hkClassNameRegistry *apClassNameRegistry, unsigned int auiValue) :
+        m_classReg(apClassNameRegistry),
+        m_allocatedOnHeap(auiValue) {
+    }
     hkVariant allocateObject(const hkDataObject &, CopyInfoOut &);
     hkResult fillNativeMembers(void *, const hkDataObject &, CopyInfoOut &);
 protected:

@@ -132,23 +132,59 @@ public:
     bool IsPixelAligned() const { return (Flags >> 15) & 1; }
     bool IsResolved() const { return (~(Flags >> 6) & 1) != 0; }
     void SetNotResolvedFlag() { Flags |= 0x40; }
-    static bool MatchFontFlags_Static(unsigned int, unsigned int);
+    static bool MatchFontFlags_Static(unsigned int auiValue, unsigned int auiValue2) {
+        return ((((auiValue2 & 0x300) != 0 ? 768 : 0) | (auiValue2 & 0x10) | 3) & auiValue) == (auiValue2 & 0x313);
+    }
     bool IsCJK(unsigned short) const;
-    bool MatchFontFlags(unsigned int) const;
+    bool MatchFontFlags(unsigned int auiValue) const {
+        return ((((auiValue & 0x300) != 0 ? 768 : 0) | (auiValue & 0x10) | 3) & Flags) == (auiValue & 0x313);
+    }
     bool MatchFont(const char *, unsigned int) const;
     unsigned short GetLowerCaseTop(Scaleform::Render::GlyphCache *);
     unsigned short GetUpperCaseTop(Scaleform::Render::GlyphCache *);
 protected:
     unsigned short calcTopBound(unsigned short);
     void calcLowerUpperTop(Scaleform::Render::GlyphCache *);
-    void SetFontMetrics(float, float, float);
-    void SetItalic(bool);
-    void SetBold(bool);
-    void SetCodePage(Scaleform::Render::Font::FontFlags);
+    void SetFontMetrics(float afValue, float afValue2, float afValue3) {
+        Leading = afValue;
+        Ascent = afValue2;
+        Descent = afValue3;
+    }
+    void SetItalic(bool abValue) {
+        if (abValue)
+            Flags |= FF_Italic;
+        else
+            Flags &= ~FF_Italic;
+    }
+    void SetBold(bool abValue) {
+        if (abValue)
+            Flags |= FF_Bold;
+        else
+            Flags &= ~FF_Bold;
+    }
+    void SetCodePage(Scaleform::Render::Font::FontFlags aeFontFlags) {
+        Flags &= ~FF_CodePage_Mask;
+        Flags |= aeFontFlags & 0x300;
+    }
     void SetGlyphShapesStripped() { Flags |= 0x1000; }
-    void SetHasLayout(bool);
-    void SetWideCodes(bool);
-    void SetPixelAligned(bool);
+    void SetHasLayout(bool abValue) {
+        if (abValue)
+            Flags |= FF_HasLayout;
+        else
+            Flags &= ~FF_HasLayout;
+    }
+    void SetWideCodes(bool abValue) {
+        if (abValue)
+            Flags |= FF_WideCodes;
+        else
+            Flags &= ~FF_WideCodes;
+    }
+    void SetPixelAligned(bool abValue) {
+        if (abValue)
+            Flags |= FF_PixelAligned;
+        else
+            Flags &= ~FF_PixelAligned;
+    }
     float Ascent;  // 0x10
     float Descent;  // 0x14
     float Leading;  // 0x18

@@ -111,8 +111,8 @@ public:
     hclObjectSpaceDeformer() {}
     void flagVerticesWritten(hclBufferUsageTracker &, unsigned int, hclBufferUsage::Component) const;
     void flagTransformsRead(hclTransformSetUsageTracker &, unsigned int) const;
-    static void _buildCompositeMatricesCpu(const hkMatrix4f &, const hkMatrix4f *, const hkMatrix4f *, unsigned int, hkMatrix4f *);
-    static void _buildCompositeMatricesSubsetCpu(const hkMatrix4f &, const hkMatrix4f *, const unsigned short *, const hkMatrix4f *, unsigned int, hkMatrix4f *);
+    static void _buildCompositeMatricesCpu(const hkMatrix4f &, const hkMatrix4f * __restrict, const hkMatrix4f * __restrict, unsigned int, hkMatrix4f * __restrict);
+    static void _buildCompositeMatricesSubsetCpu(const hkMatrix4f &, const hkMatrix4f * __restrict, const unsigned short * __restrict, const hkMatrix4f * __restrict, unsigned int, hkMatrix4f * __restrict);
     static const hkInternalClassMember Members[0];
     hkArray<hclObjectSpaceDeformer::FourBlendEntryBlock, hkContainerHeapAllocator> m_fourBlendEntries;  // 0x0
     hkArray<hclObjectSpaceDeformer::ThreeBlendEntryBlock, hkContainerHeapAllocator> m_threeBlendEntries;  // 0x10

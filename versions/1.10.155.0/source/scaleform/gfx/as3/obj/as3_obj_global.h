@@ -55,7 +55,7 @@ private:
 };
 
 struct ConstStringKey {
-    ConstStringKey(const char *);
+    ConstStringKey(const char *apString) : pChar(apString) {}
     bool operator==(const Scaleform::GFx::AS3::Instances::fl::ConstStringKey &) const;
     bool operator!=(const Scaleform::GFx::AS3::Instances::fl::ConstStringKey &) const;
     const char * pChar;  // 0x0
@@ -63,7 +63,13 @@ struct ConstStringKey {
 
 class ConstStringHashFn {
 public:
-    unsigned __int64 operator()(const Scaleform::GFx::AS3::Instances::fl::ConstStringKey &) const;
+    unsigned __int64 operator()(const Scaleform::GFx::AS3::Instances::fl::ConstStringKey &arConstStringKey) const {
+        unsigned __int64 uiValue = 0xFFFFFFFFFFFFFFFF;
+        do {
+            ++uiValue;
+        } while (arConstStringKey.pChar[uiValue] != 0);
+        return Scaleform::String::BernsteinHashFunction(arConstStringKey.pChar, uiValue, 0x1505);
+    }
 };
 
 template <class T>

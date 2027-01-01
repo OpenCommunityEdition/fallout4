@@ -2,6 +2,7 @@
 #include "scaleform/gfx/gfx_resource.h"
 #include "scaleform/kernel/sf_refcount.h"
 #include "scaleform/render/render_cxform.h"
+#include "scaleform/render/render_filters.h"
 #include "scaleform/render/render_matrix2x4.h"
 #include "scaleform/render/render_states.h"
 
@@ -12,8 +13,8 @@ namespace Scaleform {
 namespace GFx {
 
 struct CharPosInfoFlags {
-    CharPosInfoFlags(unsigned short);
-    CharPosInfoFlags();
+    CharPosInfoFlags(unsigned short ausValue) : Flags(ausValue) {}
+    CharPosInfoFlags() : Flags(0) {}
     void SetMatrixFlag() { Flags |= 4; }
     void SetCxFormFlag() { Flags |= 8; }
     void SetBlendModeFlag() { Flags |= 0x80; }

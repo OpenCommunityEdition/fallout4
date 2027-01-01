@@ -163,7 +163,11 @@ public:
     };
     class ImpactData {
     public:
-        ImpactData();
+        ImpactData()
+            : kLocation(NiPoint3::ZERO), kNormal(NiPoint3::ZERO), hCollidee(BSUntypedPointerHandle<>::hNull), pMaterialType(0),
+                  eDamageLimb(static_cast<BGSBodyPartDefs::LIMB_ENUM>(-1)), eCollisionLayer(static_cast<COL_LAYER>(0)), eResultOverride(static_cast<ImpactResult>(0)), fDecalSize(0.0f),
+                  iCollisionShapeKey(0xffffffff), sTargetWorldObjectCount(0), sTargetWorldObjectIndex(0), bProcessed(false), bSpellCast(false),
+                  bEffectSpawned(false), bBackface(false) {}
         ~ImpactData();
         void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer);
         void LoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
@@ -584,7 +588,7 @@ class HealthDamageFunctor : public MagicItemTraversalFunctor {
 public:
     HealthDamageFunctor(TESObjectREFR *apCaster, TESObjectREFR *apTarget) : pCaster(apCaster), pTarget(apTarget) {}
     virtual BSContainer::ForEachResult operator()(EffectItem * apItem);
-    float QDamage() const;
+    float QDamage() const { return QFloatResult(); }
 protected:
     TESObjectREFR * pCaster;  // 0x10
     TESObjectREFR * pTarget;  // 0x18

@@ -15,7 +15,7 @@ public:
     HK_DECLARE_CLASS_ALLOCATOR(hknpVehicleDriverInputAnalogStatus);
     static const hkClass &staticClass();
     hknpVehicleDriverInputAnalogStatus(hkFinishLoadedObjectFlag);
-    hknpVehicleDriverInputAnalogStatus();
+    hknpVehicleDriverInputAnalogStatus() {}
     virtual ~hknpVehicleDriverInputAnalogStatus() {}
     virtual hknpVehicleDriverInputStatus *clone() const;
     static const hkInternalClassMember Members[];

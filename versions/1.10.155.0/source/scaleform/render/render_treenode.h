@@ -41,14 +41,31 @@ public:
         void Clear3D() { Flags &= ~0x200; }
         unsigned int GetFlags() const { return Flags; }
         Scaleform::Render::EdgeAAMode GetEdgeAAMode() const { return static_cast<Scaleform::Render::EdgeAAMode>(Flags & 0xC); }
-        void SetEdgeAAMode(Scaleform::Render::EdgeAAMode);
+        void SetEdgeAAMode(Scaleform::Render::EdgeAAMode aeEdgeAAMode) {
+            Flags &= ~0xC;
+            Flags |= static_cast<unsigned short>(aeEdgeAAMode);
+        }
         Scaleform::Render::TreeNode * GetMaskOwner() const;
         Scaleform::Render::Matrix2x4<float> & M2D();
         const Scaleform::Render::Matrix2x4<float> & M2D() const;
         Scaleform::Render::Matrix3x4<float> & M3D();
         const Scaleform::Render::Matrix3x4<float> & M3D() const { return M34; }
         void SetMatrix(const Scaleform::Render::Matrix2x4<float> &);
-        void SetMatrix3D(const Scaleform::Render::Matrix3x4<float> &);
+        void SetMatrix3D(const Scaleform::Render::Matrix3x4<float> &arMatrix3x4) {
+            M34.M[0][0] = arMatrix3x4.M[0][0];
+            M34.M[0][1] = arMatrix3x4.M[0][1];
+            M34.M[0][2] = arMatrix3x4.M[0][2];
+            M34.M[0][3] = arMatrix3x4.M[0][3];
+            M34.M[1][0] = arMatrix3x4.M[1][0];
+            M34.M[1][1] = arMatrix3x4.M[1][1];
+            M34.M[1][2] = arMatrix3x4.M[1][2];
+            M34.M[1][3] = arMatrix3x4.M[1][3];
+            M34.M[2][0] = arMatrix3x4.M[2][0];
+            M34.M[2][1] = arMatrix3x4.M[2][1];
+            M34.M[2][2] = arMatrix3x4.M[2][2];
+            M34.M[2][3] = arMatrix3x4.M[2][3];
+            Flags |= 0x200;
+        }
     private:
         Scaleform::Render::Matrix3x4<float> M34;  // 0x10
     public:
@@ -130,16 +147,22 @@ public:
         unsigned __int64 Size;  // 0x8
         Scaleform::Render::TreeNode * pNodes[2];  // 0x10
     };
-    static bool hasArrayDataBit(unsigned __int64);
-    static Scaleform::Render::TreeNodeArray::ArrayData * toArrayData(unsigned __int64);
+    static bool hasArrayDataBit(unsigned __int64 aiValue) { return (static_cast<unsigned int>(aiValue) & 1) != 0; }
+    static Scaleform::Render::TreeNodeArray::ArrayData *toArrayData(unsigned __int64 aiValue) {
+        return reinterpret_cast<Scaleform::Render::TreeNodeArray::ArrayData *>(aiValue & ~0x1);
+    }
     bool hasArrayData() const;
     Scaleform::Render::TreeNodeArray::ArrayData * getArrayData() const;
     unsigned __int64 getCapacity() const;
     void setArrayData(Scaleform::Render::TreeNodeArray::ArrayData *, unsigned __int64);
-    void setCapacity(unsigned __int64);
-    unsigned __int64 roundUpSize(unsigned __int64);
-    unsigned __int64 calcIncreasedCapacity(unsigned __int64);
-    unsigned __int64 calcRemoveCapacity(unsigned __int64, unsigned __int64);
+    void setCapacity(unsigned __int64 aiValue) { pNodes[1] = reinterpret_cast<Scaleform::Render::TreeNode *>(aiValue); }
+    unsigned __int64 roundUpSize(unsigned __int64 aiValue) { return (aiValue + 1 & ~0x3) + 2; }
+    unsigned __int64 calcIncreasedCapacity(unsigned __int64 aiValue) { return ((aiValue >> 1) + 1 + aiValue & ~0x3) + 2; }
+    unsigned __int64 calcRemoveCapacity(unsigned __int64 aiValue, unsigned __int64 aiValue2) {
+        if (aiValue >> 1 >= aiValue2 && aiValue > 10)
+            return (aiValue2 + 1 & ~0x3) + 2;
+        return aiValue;
+    }
     Scaleform::Render::TreeNodeArray::ArrayData * allocByCapacity(unsigned __int64, unsigned __int64);
     TreeNodeArray(const Scaleform::Render::TreeNodeArray &);
     TreeNodeArray() {

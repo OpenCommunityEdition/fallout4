@@ -1,13 +1,10 @@
 #pragma once
+#include "bsresource/bsresourcestream.h"
 #include "bsscript/bsscriptistore.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bsstorage.h"
 #include "bssystem/bssystemenums.h"
 #include "bssystem/bstsmartpointer.h"
-
-namespace BSResource {
-class Stream;
-}
 
 namespace GameScript {
 

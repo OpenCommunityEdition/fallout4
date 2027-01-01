@@ -1,4 +1,5 @@
 #pragma once
+#include "scaleform/gfx/as3/as3_index.h"
 #include "scaleform/gfx/as3/abc/as3_abc_type.h"
 #include "scaleform/kernel/sf_array.h"
 #include "scaleform/kernel/sf_hash.h"
@@ -18,6 +19,8 @@ namespace GFx {
 namespace AS3 {
 
 class SlotInfo {
+    friend class Traits;
+
 public:
     enum Attribute {
         aNone,
@@ -64,14 +67,22 @@ public:
     bool IsDontDelete() const;
     bool IsInternal() const;
     bool IsCppBinding() const { return CppBinding != 0; }
-    bool IsCode() const;
+    bool IsCode() const { return BindType > BT_ConstChar; }
     bool IsMethod() const { return BindType == 11; }
-    bool IsGetter() const;
-    bool IsSetter() const;
+    bool IsGetter() const { 
+        switch (BindType) {
+        case BT_Get:
+        case BT_GetSet:
+            return true;
+        default:
+            return false;
+        }
+    }
+    bool IsSetter() const { return BindType > BT_Get; }
     bool IsConst() const;
     bool IsClass() const;
     bool IsClassOrConst() const;
-    static bool IsValidCodeBT(Scaleform::GFx::AS3::SlotInfo::BindingType);
+    static bool IsValidCodeBT(Scaleform::GFx::AS3::SlotInfo::BindingType bt) { return bt == BT_Unknown || bt >= BT_Code; }
     Scaleform::GFx::AS3::CheckResult GetSlotValueUnsafe(Scaleform::GFx::AS3::VM &, Scaleform::GFx::AS3::Value &, const Scaleform::GFx::AS3::Value &, const Scaleform::GFx::AS3::VTable *, Scaleform::GFx::AS3::SlotInfo::ValTarget) const;
     Scaleform::GFx::AS3::CheckResult GetSlotValueUnsafe(Scaleform::GFx::AS3::Value &, Scaleform::GFx::AS3::Object *) const;
     Scaleform::GFx::AS3::CheckResult SetSlotValue(Scaleform::GFx::AS3::VM &, const Scaleform::GFx::AS3::Value &, const Scaleform::GFx::AS3::Value &, const Scaleform::GFx::AS3::VTable *) const;
@@ -84,19 +95,30 @@ public:
     void ForEachChild_GC(Scaleform::GFx::AS3::RefCountCollector<328> *, const Scaleform::GFx::AS3::Object &, void (*)(Scaleform::GFx::AS3::RefCountCollector<328> *, const Scaleform::GFx::AS3::RefCountBaseGC<328> **)) const;
     void ForEachChild_GC(Scaleform::GFx::AS3::RefCountCollector<328> *, void (*)(Scaleform::GFx::AS3::RefCountCollector<328> *, const Scaleform::GFx::AS3::RefCountBaseGC<328> **)) const;
 private:
-    void Bind(Scaleform::GFx::AS3::SlotInfo::BindingType, Scaleform::GFx::AS3::AbsoluteIndex);
+    void Bind(Scaleform::GFx::AS3::SlotInfo::BindingType bt, Scaleform::GFx::AS3::AbsoluteIndex ind) {
+        BindType = bt;
+        ValueInd = ind.Get();
+    }
+
 public:
     const Scaleform::GFx::AS3::Instances::fl::Namespace & GetNamespace() const { return *pNs; }
-    Scaleform::GFx::AS3::SlotInfo::BindingType GetBindingType() const;
+    Scaleform::GFx::AS3::SlotInfo::BindingType GetBindingType() const { return static_cast<BindingType>(BindType); }
     long GetValueInd() const { return ValueInd; }
-    Scaleform::GFx::AS3::AbsoluteIndex GetAValueInd() const;
+    Scaleform::GFx::AS3::AbsoluteIndex GetAValueInd() const { return AbsoluteIndex(ValueInd); }
 private:
     void setNamespace(const Scaleform::GFx::AS3::Instances::fl::Namespace &);
     void DestroyPrimitiveMember(Scaleform::GFx::AS3::Object &) const;
     void ConstructPrimitiveMember(Scaleform::GFx::AS3::Object &) const;
-    void SetBindingType(Scaleform::GFx::AS3::SlotInfo::BindingType);
-    void SetValueInd(Scaleform::GFx::AS3::AbsoluteIndex);
-    void SetFlagsFromInt(int);
+    void SetBindingType(Scaleform::GFx::AS3::SlotInfo::BindingType bt) { BindType = bt; }
+    void SetValueInd(Scaleform::GFx::AS3::AbsoluteIndex ind) { ValueInd = ind.Get(); }
+    void SetFlagsFromInt(int flags) {
+        ReadOnly = (flags & aReadOnly) != 0;
+        DontEnum = (flags & aDontEnum) != 0;
+        DontDelete = (flags & aDontDelete) != 0;
+        Internal = (flags & aInternal) != 0;
+        CppBinding = (flags & aCppBinding) != 0;
+    }
+
     long ReadOnly : 2;  // 0x0
     long DontEnum : 2;  // 0x0
     long DontDelete : 2;  // 0x0
@@ -119,7 +141,9 @@ public:
 class SlotContainerType {
 public:
     struct Pair {
-        Pair(const Scaleform::GFx::AS3::SlotInfo &, const Scaleform::Ptr<Scaleform::GFx::ASStringNode> &);
+        Pair(const Scaleform::GFx::AS3::SlotInfo & value, const Scaleform::Ptr<Scaleform::GFx::ASStringNode> & key) : Key(key), Prev(-1), Value(value) {
+        }
+
         Pair();
         Scaleform::Ptr<Scaleform::GFx::ASStringNode> Key;  // 0x0
         __int64 Prev;  // 0x8
@@ -131,19 +155,19 @@ public:
     typedef Scaleform::GFx::AS3::RefCountCollector<328> Collector;
     typedef Scaleform::ArrayLH<Scaleform::GFx::AS3::SlotContainerType::Pair, 332, Scaleform::ArrayDefaultPolicy> VArrayType;
     SlotContainerType();
-    const Scaleform::GFx::AS3::SlotInfo & operator[](Scaleform::GFx::AS3::AbsoluteIndex) const;
-    Scaleform::GFx::AS3::SlotInfo & operator[](Scaleform::GFx::AS3::AbsoluteIndex);
-    unsigned __int64 GetSize() const;
+    const Scaleform::GFx::AS3::SlotInfo & operator[](Scaleform::GFx::AS3::AbsoluteIndex ind) const { return VArray[ind.Get()].Value; }
+    Scaleform::GFx::AS3::SlotInfo & operator[](Scaleform::GFx::AS3::AbsoluteIndex ind) { return VArray[ind.Get()].Value; }
+    unsigned __int64 GetSize() const { return VArray.GetSize(); }
     Scaleform::GFx::AS3::AbsoluteIndex FindFirst(const Scaleform::GFx::ASString &) const;
-    __int64 GetPrevInd(__int64) const;
+    __int64 GetPrevInd(__int64 ind) const { return VArray[ind].Prev; }
     Scaleform::GFx::AS3::AbsoluteIndex Find(const Scaleform::GFx::ASString &) const;
-    const __int64 * FindValues(const Scaleform::GFx::ASString &) const;
+    const __int64 * FindValues(const Scaleform::GFx::ASString & name) const { return KVHashSet.Get(name.GetNode()); }
     const Scaleform::GFx::AS3::SlotInfo & Get(const Scaleform::GFx::ASString &) const;
-    Scaleform::GFx::ASStringNode * GetKey(Scaleform::GFx::AS3::AbsoluteIndex) const;
+    Scaleform::GFx::ASStringNode * GetKey(Scaleform::GFx::AS3::AbsoluteIndex ind) const { return VArray[ind.Get()].Key; }
     void SetKey(Scaleform::GFx::AS3::AbsoluteIndex, const Scaleform::GFx::ASString &);
     Scaleform::GFx::AS3::AbsoluteIndex Add(const Scaleform::GFx::ASString &, const Scaleform::GFx::AS3::SlotInfo &);
     Scaleform::GFx::AS3::AbsoluteIndex FindAdd(const Scaleform::GFx::ASString &, const Scaleform::GFx::AS3::SlotInfo &);
-    bool IsEmpty() const;
+    bool IsEmpty() const { return VArray.GetSize() == 0; }
     void ForEachChild_GC(Scaleform::GFx::AS3::RefCountCollector<328> *, void (*)(Scaleform::GFx::AS3::RefCountCollector<328> *, const Scaleform::GFx::AS3::RefCountBaseGC<328> **)) const;
 private:
     unsigned __int64 Size;  // 0x0

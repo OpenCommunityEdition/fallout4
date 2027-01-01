@@ -84,6 +84,41 @@ public:
     void ForceTrailingAnd();
     bool IsTrue(ConditionCheckParams & aParamData) const;
     bool IsTrue(TESObjectREFR * apActionRef, TESObjectREFR * apTargetRef) const;
+
+    // True if all items are; those with the "or" flag form a block with the next one, of which one must be true.
+    template <class Functor>
+    bool IsTrue(ConditionCheckParams &aParamData, const Functor &arIsTrueFunc) const {
+        const TESConditionItem *pitem = pHead;
+        bool bretval = true;
+        aParamData.bOutDispFailure = false;
+        if (pitem) {
+            bool bblockval = false;
+            bool borblock = false;
+            ScriptScopeData scopeData(aParamData);
+            while (pitem) {
+                if (borblock) {
+                    if (!bblockval)
+                        bblockval = arIsTrueFunc(*pitem, aParamData);
+                    if (!pitem->GetOr()) {
+                        borblock = false;
+                        bretval &= bblockval;
+                    }
+                } else {
+                    bblockval = arIsTrueFunc(*pitem, aParamData);
+                    if (pitem->GetOr())
+                        borblock = true;
+                    else
+                        bretval &= bblockval;
+                }
+                if (!(borblock | bretval))
+                    break;
+                pitem = pitem->QNext();
+            }
+            if (borblock)
+                bretval &= bblockval;
+        }
+        return bretval;
+    }
     bool IsTrueForAllButFunction(ConditionCheckParams & aParamData, unsigned int aiFunction) const;
     static const char * GetComparisonConditionSymbol(ENUM_COMPARISON_CONDITION aiComp);
     static bool CheckValue(ENUM_COMPARISON_CONDITION aiCondition, float afVal1, float afVal2);

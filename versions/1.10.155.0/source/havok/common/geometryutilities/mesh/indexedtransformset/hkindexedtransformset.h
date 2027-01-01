@@ -18,7 +18,7 @@ struct hkMeshBoneIndexMapping {
     static const hkClass &staticClass();
     hkMeshBoneIndexMapping(const hkMeshBoneIndexMapping &);
     hkMeshBoneIndexMapping(hkFinishLoadedObjectFlag);
-    hkMeshBoneIndexMapping();
+    hkMeshBoneIndexMapping() {}
     void operator=(const hkMeshBoneIndexMapping &);
     static const hkInternalClassMember Members[];
     hkArray<short, hkContainerHeapAllocator> m_mapping;

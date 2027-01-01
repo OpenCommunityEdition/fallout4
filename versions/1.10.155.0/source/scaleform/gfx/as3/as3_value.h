@@ -78,6 +78,9 @@ enum StrongRefType {
 bool StrictEqual(const Value &l, const Value &r);
 
 class Value {
+    friend class VSBase;
+    friend class VM;
+
     friend class STPtr;
 
 public:

@@ -13,7 +13,7 @@ struct hkbFootIkControlData {
     hkbFootIkControlData(hkFinishLoadedObjectFlag flag) : m_gains(flag) {}
     hkbFootIkControlData() {}
     hkBinaryReal getEnabled(int);
-    void setEnabled(int, float);
+    void setEnabled(int aiValue, float afValue) { m_enabled[aiValue] = afValue; }
     static const hkInternalClassMember Members[0];
     hkbFootIkGains m_gains;  // 0x0
 protected:

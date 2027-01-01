@@ -22,10 +22,14 @@ template <class T, class U> class hkArray;
 
 class hkbRagdollUtils {
 public:
-    static hkbRagdollInterface * warnRagdollInterface(const hkbRagdollInterface *);
+    static hkbRagdollInterface *warnRagdollInterface(const hkbRagdollInterface *apHkbRagdollInterface) {
+        return const_cast<hkbRagdollInterface *>(apHkbRagdollInterface);
+    }
     static hkbRagdollInterface * warnRagdollInterface(const hkbCharacter *);
     static hkbRagdollInterface * warnRagdollInterface(const hkbContext &);
-    static hkbRagdollInterface * requireRagdollInterface(const hkbRagdollInterface *);
+    static hkbRagdollInterface *requireRagdollInterface(const hkbRagdollInterface *apHkbRagdollInterface) {
+        return const_cast<hkbRagdollInterface *>(apHkbRagdollInterface);
+    }
     static hkbRagdollInterface * requireRagdollInterface(const hkbCharacter *);
     static hkbRagdollInterface * requireRagdollInterface(const hkbContext &);
     static void requireCorrectBufferSize(hkbRagdollInterface *, int) {}

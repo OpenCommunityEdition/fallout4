@@ -13,8 +13,18 @@ public:
 };
 
 struct Interfaces {
-    Interfaces(const Scaleform::Render::Interfaces &);
-    Interfaces(Scaleform::Render::TextureManager *, Scaleform::Render::HAL *, Scaleform::Render::Renderer2D *, void *);
+    Interfaces(const Scaleform::Render::Interfaces &arInterfaces) :
+        pTextureManager(arInterfaces.pTextureManager),
+        pHAL(arInterfaces.pHAL),
+        pRenderer2D(arInterfaces.pRenderer2D),
+        RenderThreadID(arInterfaces.RenderThreadID) {
+    }
+    Interfaces(Scaleform::Render::TextureManager *apTextureManager, Scaleform::Render::HAL *apHAL, Scaleform::Render::Renderer2D *apRenderer2D, void *apBuffer) :
+        pTextureManager(apTextureManager),
+        pHAL(apHAL),
+        pRenderer2D(apRenderer2D),
+        RenderThreadID(apBuffer) {
+    }
     void Clear();
     Scaleform::Render::TextureManager * pTextureManager;  // 0x0
     Scaleform::Render::HAL * pHAL;  // 0x8

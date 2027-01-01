@@ -14,7 +14,7 @@ struct MovementTweenerAgentOutputData;
 class MovementTweenerAgentFixedDelta : public MovementTweenerAgent, public IMovementSetCorrectionData, public IMovementQueryTweenerState {
 public:
     struct StateData {
-        StateData();
+        StateData() : fCurrentTime(0.0f) {}
         void Init() { fCurrentTime = 0.0f; }
         float fCurrentTime;  // 0x0
     };

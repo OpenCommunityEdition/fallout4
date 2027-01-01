@@ -24,6 +24,10 @@ namespace BSPlatform { class BSAsyncRequestBase; class BSBNetAccountInfo; class 
 namespace BSPlatform {
 
 class BSBethesdaPlatform : public BSTSingletonSDM<BSPlatform::BSBethesdaPlatform, BSTSingletonSDMOpStaticBuffer> {
+    friend class BSBNetAccountManager;
+    friend class BSCreationClubManager;
+    friend class BSModsManager;
+
 public:
     virtual ~BSBethesdaPlatform();
     static void InitSDM();
@@ -161,7 +165,7 @@ public:
     unsigned __int64 GetExternalServerStatusAsync(std::function<void __cdecl(enum BSPlatform::BNetResult,unsigned __int64,BSPlatform::BSExternalServerStatusInfo const &)> aCallback);
     void InitFakeSteamPurchase(BSPlatform::Steam::Dev::CcPackType aCcPackType);
     void FinalizeFakeSteamPurchase();
-    const char * GetCountryCode() const;
+    const char * GetCountryCode() const { return sCountryCode.QString(); }
     const char * GetLanguageCode() const;
     const char * GetAccountsURL() const;
     const char * GetModsURL() const;

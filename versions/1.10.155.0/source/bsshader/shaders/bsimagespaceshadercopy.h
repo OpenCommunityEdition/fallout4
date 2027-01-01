@@ -9,8 +9,8 @@ namespace BSGraphics { struct ShaderMacro; }
 
 class BSImagespaceShaderCopyParam : public ImageSpaceEffectParam {
 public:
-    BSImagespaceShaderCopyParam(bool aUseMainCopyRendertarget);
-    virtual ~BSImagespaceShaderCopyParam();
+    BSImagespaceShaderCopyParam(bool aUseMainCopyRendertarget) : UseMainCopyRendertarget(aUseMainCopyRendertarget) {}
+    virtual ~BSImagespaceShaderCopyParam() {}
     bool UseMainCopyRendertarget;  // 0x8
 };
 

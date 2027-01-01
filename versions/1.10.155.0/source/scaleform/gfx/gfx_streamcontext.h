@@ -24,7 +24,12 @@ struct StreamContext {
     void ReadCxformRgb(Scaleform::Render::Cxform *);
     void ReadCxformRgba(Scaleform::Render::Cxform *);
     void Align();
-    void Skip(unsigned long);
+    void Skip(unsigned long aiValue) {
+        if (CurBitIndex != 0)
+            ++CurByteIndex;
+        CurBitIndex = 0;
+        CurByteIndex += aiValue;
+    }
     const unsigned char * pData;  // 0x0
     unsigned __int64 DataSize;  // 0x8
     unsigned __int64 CurByteIndex;  // 0x10

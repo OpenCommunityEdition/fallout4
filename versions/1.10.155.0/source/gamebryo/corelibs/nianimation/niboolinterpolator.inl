@@ -10,18 +10,14 @@ inline NiBoolKey *NiBoolInterpolator::GetKeys(unsigned int &uiNumKeys, NiAnimati
 }
 
 inline void NiBoolInterpolator::ReplaceKeys(NiBoolKey *pkKeys, NiAnimationKey::KeyType eType, unsigned int uiNumKeys) {
-    if (uiNumKeys == 0) {
-        if (m_spBoolData) {
-            m_spBoolData->ReplaceAnim(0, 0, NiAnimationKey::NOINTERP);
+    if (uiNumKeys > 0) {
+        if (!m_spBoolData) {
+            m_spBoolData = NiNew NiBoolData;
         }
 
-        return;
+        m_spBoolData->ReplaceAnim(pkKeys, uiNumKeys, eType);
+        m_uiLastIdx = 0;
+    } else if (m_spBoolData) {
+        m_spBoolData->ReplaceAnim(0, 0, NiAnimationKey::NOINTERP);
     }
-
-    if (!m_spBoolData) {
-        m_spBoolData = NiNew NiBoolData;
-    }
-
-    m_spBoolData->ReplaceAnim(pkKeys, uiNumKeys, eType);
-    m_uiLastIdx = 0;
 }

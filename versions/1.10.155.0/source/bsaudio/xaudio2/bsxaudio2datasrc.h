@@ -24,7 +24,7 @@ public:
         AOS_COUNT,
     };
     struct XAud2SoundBuffer {
-        XAud2SoundBuffer();
+        XAud2SoundBuffer() : uiSize(0), pbBuffer(0) {}
         unsigned int uiSize;  // 0x0
         unsigned char * pbBuffer;  // 0x8
     };

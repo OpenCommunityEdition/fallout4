@@ -184,7 +184,7 @@ public:
     float GetWorldCellX() const;
     float GetWorldCellY() const;
     TESWorldSpace *GetWorldSpace();
-    virtual TESObjectCELL *GetSaveParentCell() const;
+    virtual TESObjectCELL *GetSaveParentCell() const { return pParentCell; }
     TESObjectCELL *GetParentCell() const { return pParentCell; }
     void SetCell(TESObjectCELL *apCell);
     bool GetLandRemapped() const;

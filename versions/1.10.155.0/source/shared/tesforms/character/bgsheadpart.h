@@ -85,7 +85,7 @@ public:
             return cFormEditorID.QString();
         return "";
     }
-    virtual bool SetFormEditorID(const char *);
+    virtual bool SetFormEditorID(const char *apEditorID);
     const BSFixedString &QFormEditorIDFixedString() const { return cFormEditorID; }
 #endif
 protected:

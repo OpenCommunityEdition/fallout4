@@ -148,7 +148,7 @@ private:
 
 class DIPixelProvider {
 public:
-    virtual ~DIPixelProvider();
+    virtual ~DIPixelProvider() {}
     virtual unsigned __int64 GetLength() const = 0;
     virtual unsigned long ReadNextPixel() = 0;
     virtual void WriteNextPixel(unsigned long) = 0;

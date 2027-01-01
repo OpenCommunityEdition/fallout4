@@ -23,7 +23,7 @@ public:
     hclAabb16Sorter(const hkAabb &);
     static void setEndMarker(hkAabb16 &);
     void setAabb16(const hkAabb &, unsigned short, hkAabb16 &);
-    static void sort(int, hkAabb16 *);
+    static void sort(int, hkAabb16 * __restrict);
 private:
     hkAabb m_clothAabb;  // 0x0
     int m_majorAxis;  // 0x20

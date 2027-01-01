@@ -44,7 +44,7 @@ public:
     virtual void InitItemImpl();
     virtual void InitializeData();
 #ifndef BETAVERSION
-    virtual bool SetFormEditorID(const char *);
+    virtual bool SetFormEditorID(const char *apEditorID);
 #endif
     virtual void Clone3D(TESObjectREFR *apRequester, NiPointer<NiAVObject> &arsp3d);
     virtual void UnClone3D(TESObjectREFR *apRequester);

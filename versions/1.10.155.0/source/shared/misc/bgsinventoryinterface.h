@@ -113,7 +113,11 @@ public:
     void SetQuickkeyIndex(const unsigned int & arHandleID, unsigned int auiStackID, char acSetting);
     void ToggleFavorite(const unsigned int & arHandleID, unsigned int auiStackID);
     bool ForceMergeStacks(const unsigned int & arHandleID);
-    int operator()(const unsigned int & arTargetID, const BGSInventoryInterface::Agent & arCompareObj) const;
+    int operator()(const unsigned int & arTargetID, const BGSInventoryInterface::Agent & arCompareObj) const {
+        if (arTargetID < arCompareObj.uiHandleID)
+            return -1;
+        return arTargetID > arCompareObj.uiHandleID ? 1 : 0;
+    }
     void RemoveAllAgents(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahListOwner);
     void HandleItemRemoval(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahListOwner, unsigned int auiRemovedIndex, unsigned int auiMaxIndex);
 protected:

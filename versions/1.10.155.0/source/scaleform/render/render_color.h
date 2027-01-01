@@ -62,7 +62,12 @@ public:
         unsigned char Red;  // 0x2
         unsigned char Alpha;  // 0x3
     };
-    Color(unsigned char, unsigned char, unsigned char, unsigned char);
+    Color(unsigned char aucValue, unsigned char aucValue2, unsigned char aucValue3, unsigned char aucValue4) {
+        Channels.Red = aucValue;
+        Channels.Green = aucValue2;
+        Channels.Alpha = aucValue4;
+        Channels.Blue = aucValue3;
+    }
     Color(unsigned long, unsigned char);
     Color(unsigned long raw32) : Raw(raw32) {}
     Color(const Scaleform::Render::Color &, Scaleform::Render::Color);
@@ -70,7 +75,10 @@ public:
     Color(const Scaleform::Render::Color & raw32) : Raw(raw32.Raw) {}
     Color() {}
     void SetColor(unsigned char, unsigned char, unsigned char, unsigned char);
-    void SetColor(unsigned long, unsigned char);
+    void SetColor(unsigned long aiValue, unsigned char aucValue) {
+        Raw = aiValue;
+        Channels.Alpha = aucValue;
+    }
     void SetColor(unsigned long raw) { Raw = raw; }
     void SetColor(const Scaleform::Render::Color &, Scaleform::Render::Color);
     void SetColor(const Scaleform::Render::Color &, unsigned char);
@@ -86,10 +94,28 @@ public:
     static Scaleform::Render::Color FromGreen(unsigned char);
     static Scaleform::Render::Color FromBlue(unsigned char);
     static Scaleform::Render::Color FromAlpha(unsigned char);
-    void SetRGB(unsigned char, unsigned char, unsigned char);
-    void GetRGB(unsigned char *, unsigned char *, unsigned char *) const;
-    void SetRGBA(unsigned char, unsigned char, unsigned char, unsigned char);
-    void GetRGBA(unsigned char *, unsigned char *, unsigned char *, unsigned char *) const;
+    void SetRGB(unsigned char aucValue, unsigned char aucValue2, unsigned char aucValue3) {
+        Channels.Red = aucValue;
+        Channels.Green = aucValue2;
+        Channels.Blue = aucValue3;
+    }
+    void GetRGB(unsigned char *apValue, unsigned char *apValue2, unsigned char *apValue3) const {
+        *apValue = Channels.Red;
+        *apValue2 = Channels.Green;
+        *apValue3 = Channels.Blue;
+    }
+    void SetRGBA(unsigned char aucValue, unsigned char aucValue2, unsigned char aucValue3, unsigned char aucValue4) {
+        Channels.Red = aucValue;
+        Channels.Green = aucValue2;
+        Channels.Alpha = aucValue4;
+        Channels.Blue = aucValue3;
+    }
+    void GetRGBA(unsigned char *apValue, unsigned char *apValue2, unsigned char *apValue3, unsigned char *apValue4) const {
+        *apValue = Channels.Red;
+        *apValue2 = Channels.Green;
+        *apValue3 = Channels.Blue;
+        *apValue4 = Channels.Alpha;
+    }
     void SetRGBFloat(float r, float g, float b) {
         Channels.Red = static_cast<__int64>(r * 255.0f);
         Channels.Green = static_cast<__int64>(g * 255.0f);
@@ -163,10 +189,13 @@ public:
     static Scaleform::Render::Color Inverse(Scaleform::Render::Color);
     Scaleform::Render::Color & InverseRGB();
     static Scaleform::Render::Color InverseRGB(Scaleform::Render::Color);
-    bool operator==(Scaleform::Render::Color) const;
-    bool operator!=(Scaleform::Render::Color) const;
+    bool operator==(Scaleform::Render::Color aColor) const { return Raw == aColor.Raw; }
+    bool operator!=(Scaleform::Render::Color aColor) const { return Raw != aColor.Raw; }
     Scaleform::Render::Color operator~() const;
-    const Scaleform::Render::Color & operator=(const Scaleform::Render::Color &);
+    const Scaleform::Render::Color &operator=(const Scaleform::Render::Color &arColor) {
+        Raw = arColor.Raw;
+        return *this;
+    }
     const Scaleform::Render::Color & operator^=(Scaleform::Render::Color);
     const Scaleform::Render::Color & operator|=(Scaleform::Render::Color);
     const Scaleform::Render::Color & operator&=(Scaleform::Render::Color);

@@ -232,7 +232,11 @@ private:
 class bhkNonSupportContactEvent {
     bhkNonSupportContactEvent(const bhkNonSupportContactEvent &);
 public:
-    bhkNonSupportContactEvent(const hkVector4f &arContactPoint, const hknpBodyId &arOtherBodyId, const hknpBSWorld *apWorld);
+    bhkNonSupportContactEvent(const hkVector4f &arContactPoint, const hknpBodyId &arOtherBodyId, const hknpBSWorld *apWorld) :
+        m_contactPoint(arContactPoint),
+        m_obstacleId(arOtherBodyId),
+        m_pWorld(apWorld) {
+    }
     const hkVector4f &QContactPoint() const { return m_contactPoint; }
     const hknpBodyId &QObstacleId() const { return m_obstacleId; }
     const hknpBSWorld *QWorld() const { return m_pWorld; }
@@ -246,7 +250,10 @@ private:
 class bhkCharacterStateChangeEvent {
     bhkCharacterStateChangeEvent(const bhkCharacterStateChangeEvent &);
 public:
-    bhkCharacterStateChangeEvent(hknpCharacterState::hknpCharacterStateType aeFromState, hknpCharacterState::hknpCharacterStateType aeToState);
+    bhkCharacterStateChangeEvent(hknpCharacterState::hknpCharacterStateType aeFromState, hknpCharacterState::hknpCharacterStateType aeToState) :
+        eFromState(aeFromState),
+        eToState(aeToState) {
+    }
     hknpCharacterState::hknpCharacterStateType QTo() const { return eToState; }
     hknpCharacterState::hknpCharacterStateType QFrom() const { return eFromState; }
 private:
@@ -312,23 +319,23 @@ public:
     virtual ~bhkCharacterController();
     static void InitSDM();
     static void KillSDM();
-    float GetKeepDistance() const;
+    float GetKeepDistance() const { return GetKeepDistanceImpl(); }
     void GetPosition(NiPoint3A &arPos) const;
     void GetPosition(NiPoint3 &arPos) const;
-    void GetPosition(hkVector4f &arPos, bool abApplyCenterOffset) const;
+    void GetPosition(hkVector4f &arPos, bool abApplyCenterOffset) const { GetPositionImpl(arPos, abApplyCenterOffset); }
     void SetPosition(const NiPoint3A &arPos);
     void SetPosition(const NiPoint3 &arPos);
     void SetPosition(const hkVector4f &arPosC, bool abApplyCenterOffset, bool abForceWarp);
     void GetPredictedPosition(NiPoint3 &arPos) const;
-    void GetPredictedPosition(hkVector4f &arPos, bool abApplyCenterOffset) const;
-    void GetTransform(hkTransformf &arTransform) const;
+    void GetPredictedPosition(hkVector4f &arPos, bool abApplyCenterOffset) const { GetPredictedPositionImpl(arPos, abApplyCenterOffset); }
+    void GetTransform(hkTransformf &arTransform) const { GetTransformImpl(arTransform); }
     void SetTransform(const hkTransformf &arTransformC);
     void GetLinearVelocity(NiPoint3 &arLinVel) const;
     void GetLinearVelocity(NiPoint3A &arLinVel) const;
-    void GetLinearVelocity(hkVector4f &arLinVel) const;
+    void GetLinearVelocity(hkVector4f &arLinVel) const { GetLinearVelocityImpl(arLinVel); }
     void SetLinearVelocity(const NiPoint3 &arLinVel);
     void SetLinearVelocity(const NiPoint3A &arLinVel);
-    void SetLinearVelocity(const hkVector4f &arLinVel);
+    void SetLinearVelocity(const hkVector4f &arLinVel) { SetLinearVelocityImpl(arLinVel); }
     void ClearPreviousStepCachedData();
     const NiPoint3 &QCachedLinearVelocity() const { return CachedLinearVelocity; }
     void SetCachedLinearVelocity(const NiPoint3 &arLinearVelocity) {
@@ -337,13 +344,15 @@ public:
         CachedLinearVelocity.z = arLinearVelocity.z;
     }
     bool CheckPenetration();
-    void SendEventOnNonSupportContacts(BSTEventSink<bhkNonSupportContactEvent> &arSink, bool abReceiveEvent);
+    void SendEventOnNonSupportContacts(BSTEventSink<bhkNonSupportContactEvent> &arSink, bool abReceiveEvent) {
+        SendEventOnNonSupportContactsImpl(arSink, abReceiveEvent);
+    }
     bool CheckGoodPos(const NiPoint3 &arPosition, const CheckGoodType &arCheckType, bool abCastToPoint);
-    void Rotate(const hkTransformf &arTransf, bool abForceWarp);
+    void Rotate(const hkTransformf &arTransf, bool abForceWarp) { RotateImpl(arTransf, abForceWarp); }
     hknpBodyId GetBodyId() const;
-    const hknpBody *GetBody() const;
+    const hknpBody *GetBody() const { return GetBodyImpl(); }
     void SetWorld(bhkWorld *apWorld);
-    bhkWorld *GetWorld() const;
+    bhkWorld *GetWorld() const { return GetWorldImpl(); }
     CHARACTER_SIZE QSizeFlag() { return eSize; }
     void Jump(float afHeight);
     void Swim(bool);
@@ -354,7 +363,7 @@ public:
     void ClearCollectorData();
     const hkVector4f &QSupportNormal() { return hkSupportNorm; }
     const hkVector4f &QSupportNormal() const;
-    void SetSupportNormal(const hkVector4f &arNormal);
+    void SetSupportNormal(const hkVector4f &arNormal) { hkSupportNorm = arNormal; }
     const hkVector4f &GetSurfaceVelocity() const { return SurfaceInfo.m_surfaceVelocity; }
     void GetSurfaceVelocity(NiPoint3 &) const;
     void GetOutVelocity(NiPoint3 &arVel) const;
@@ -370,10 +379,15 @@ public:
     bool QInAirPreMove() const { return bInAirPreMove; }
     bool QUseZ() const;
     bool IsFlagSet(unsigned int auiFlags) const { return (iFlags & auiFlags) != 0; }
-    unsigned int GetFlag(unsigned int auiFlags) const;
+    unsigned int GetFlag(unsigned int auiFlags) const { return iFlags & auiFlags; }
     void MarkFlag(unsigned int auiFlags) { iFlags |= auiFlags; }
-    void ClearFlag(unsigned int auiFlags);
-    void SetFlag(unsigned int auiFlags, bool abMark);
+    void ClearFlag(unsigned int auiFlags) { iFlags &= ~auiFlags; }
+    void SetFlag(unsigned int auiFlags, bool abMark) {
+        if (abMark)
+            iFlags |= auiFlags;
+        else
+            iFlags &= ~auiFlags;
+    }
     void ClearFallStartHeight() { fFallStartHeight = 0; }
     float GetRadius() const;
     void SetRadius(float);
@@ -390,7 +404,7 @@ public:
     bool IsRBController() const;
     void SetImmobile(bool abImmobile);
 protected:
-    void SetBSReference();
+    void SetBSReference() { SetBSReference(1001, this); }
 public:
     void SetBSReference(unsigned int aiKey, void *apObject);
     void *GetBSReference(unsigned int aiKey) const;
@@ -411,20 +425,28 @@ public:
     const hkVector4f &QSurfaceNormal() const { return SurfaceInfo.m_surfaceNormal; }
     unsigned int QSupportMaterial() const { return eSupportMaterial; }
     COL_LAYER QSupportLayer() const { return eSupportLayer; }
-    void ClearSupportMaterial();
+    void ClearSupportMaterial() {
+        eSupportMaterial = 0;
+        eSupportLayer = L_UNIDENTIFIED;
+    }
     void SetUp(hkVector4f &);
     const hkVector4f &GetUp() const { return hkUp; }
     void Reset();
-    bool StuckToSomeone();
-    void SetStickyCollisions(bool abSticky, unsigned int auiGroup);
+    bool StuckToSomeone() { return bStickyCollisions && iNumCollisions > 0; }
+    void SetStickyCollisions(bool abSticky, unsigned int auiGroup) {
+        bStickyCollisions = abSticky;
+        if (!abSticky || auiGroup != uiStickyCollisionGroup)
+            iNumCollisions = 0;
+        uiStickyCollisionGroup = auiGroup;
+    }
     bool GetCurrentCollisions(BSScrapArray<const hknpBody *> &arColA);
     bool HasPhysicsStepSubscriptions() const;
-    bool AddPhysicsStepSubscriptions();
-    bool RemovePhysicsStepSubscriptions();
+    bool AddPhysicsStepSubscriptions() { return AddPhysicsStepSubscriptionsImpl(); }
+    bool RemovePhysicsStepSubscriptions() { return RemovePhysicsStepSubscriptionsImpl(); }
     void UpdateState();
     void UpdateFalling();
     bhkCharacterState *GetCurrentState();
-    float GetJumpMoveGain() const;
+    float GetJumpMoveGain() const { return fJumpMoveMult * fAcrobatics + fJumpMoveBase; }
     float QAcrobatics() const { return fAcrobatics; }
     float QGravity() const { return fGravity; }
     float QActorHeight() const { return fActorHeight; }
@@ -473,12 +495,12 @@ public:
     bhkCharacterController *GetBumpedCharacterController() const;
     void SetCalculatePitch(bool abCalculatePitch) { bCalculatePitch = abCalculatePitch; }
     void ResetCalculatePitchTimer() { fCalculatePitchTimer = fCalculatePitchTimeOut; }
-    bool QShouldCalulatePitch() const;
+    bool QShouldCalulatePitch() const { return 0.0f < fCalculatePitchTimer && bCalculatePitch; }
     bool CalculatePitchAndRoll();
     void ApplyRotation(const hkQuaternionf &arRotZ, bool abForceWarp);
     void SetFakeSupport(bool abSupported) { bFakeSupport = abSupported; }
     bool QFakeSupport() const { return bFakeSupport; }
-    void SetFakeSupportStart(const hkVector4f &arStartPos);
+    void SetFakeSupportStart(const hkVector4f &arStartPos) { FakeSupportStart = arStartPos; }
     void GetFakeSupportStart(hkVector4f &arFakeSupportStart) const;
     bool CheckInsideOfObject();
     const BSBound &QCollisionBound() const;
@@ -525,9 +547,9 @@ protected:
     void InitContext(bhkCharacterControllerCinfo *);
     void InitShapes(NiPoint3 &, float, float);
     void InitShapes(const bhkCharacterControllerCinfo &arInfo);
-    void InitPhysicsSystem(const bhkCharacterControllerCinfo &arInfo);
+    void InitPhysicsSystem(const bhkCharacterControllerCinfo &arInfo) { InitPhysicsSystemImpl(arInfo); }
     void CreateBoundFromAABB(const hkAabb &arAABB, BSBound &arBound);
-    bool SetShape(hknpShape *apShape, const hkVector4f &arPos);
+    bool SetShape(hknpShape *apShape, const hkVector4f &arPos) { return SetShapeImpl(apShape, arPos); }
     void SetSupportMaterial(const hknpCharacterProxy::Contact &arResultC);
     bool IsStep(const hknpCharacterProxy::Contact &arResult);
     static bool IsShapeConsideredPenetrating(const hknpBSWorld *apWorld, const hknpShape *apShape, bool abPenetrating, bool abStairsMaterialOnly, unsigned int auiShapeKey);

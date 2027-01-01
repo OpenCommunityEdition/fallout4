@@ -32,7 +32,12 @@ public:
         Scaleform::Ptr<Scaleform::Render::DepthStencilBuffer> pDepthStencilBuffer;  // 0x10
         unsigned __int64 CacheID;  // 0x18
     };
-    RenderBuffer(Scaleform::Render::RenderBufferManager *, Scaleform::Render::RenderBufferType, const Scaleform::Render::Size<unsigned long> &);
+    RenderBuffer(Scaleform::Render::RenderBufferManager *apRenderBufferManager, Scaleform::Render::RenderBufferType aeRenderBufferType, const Scaleform::Render::Size<unsigned long> &arSize) :
+        Type(aeRenderBufferType),
+        pManager(apRenderBufferManager),
+        pRenderTargetData(0),
+        BufferSize(arSize) {
+    }
     virtual ~RenderBuffer() {
         if (pRenderTargetData) {
             delete pRenderTargetData;

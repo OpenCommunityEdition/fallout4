@@ -53,7 +53,8 @@ public:
     void SetRadius(float afRadius) { fRadius = afRadius; }
     void SetHeight(float afHeight);
     void SetFloatHeight(float afFloatHeight);
-    void SetLockData(BSPathingActorAttributes::LOCK_HANDLING_TYPE aeType, const BSTSmartPointer<BSPathingLockData, BSTSmartPointerIntrusiveRefCount> & aspLock);
+    void SetLockData(BSPathingActorAttributes::LOCK_HANDLING_TYPE aeType, const BSTSmartPointer<BSPathingLockData,
+                     BSTSmartPointerIntrusiveRefCount> & aspLock);
     const BSTSmartPointer<BSPathingLockData, BSTSmartPointerIntrusiveRefCount> & QLockData() const;
     BSPathingActorAttributes::LOCK_HANDLING_TYPE QLockHandlingType() const;
     void SetLockHandlingType(BSPathingActorAttributes::LOCK_HANDLING_TYPE aeType) {
@@ -102,6 +103,7 @@ inline bool TraversalFlagsAreCompatible(unsigned char aucActorTraversalFlags, un
     bool bActorCanSwim = (aucActorTraversalFlags & BSPathingActorAttributes::CAN_SWIM) != 0;
     bool bNavmeshIsNoLargeCreature = (aucNavmeshTraversalFlags & 1) != 0;
     bool bNavmeshIsWater = (aucNavmeshTraversalFlags & 4) != 0;
-    return (!(aucNavmeshTraversalFlags & 16) || bActorCanTraverseFloat) && (!bNavmeshIsNoLargeCreature || bActorCanTraverseNoLargeCreature) &&
+    return (!(aucNavmeshTraversalFlags & 16) || bActorCanTraverseFloat) &&
+           (!bNavmeshIsNoLargeCreature || bActorCanTraverseNoLargeCreature) &&
            (!bNavmeshIsWater || bActorCanSwim || bActorCanTraverseFloat);
 }

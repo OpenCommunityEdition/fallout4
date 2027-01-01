@@ -121,17 +121,47 @@ enum ImageFormatSupport {
 };
 
 struct ImagePlane {
-    ImagePlane(const Scaleform::Render::ImagePlane &);
-    ImagePlane(const Scaleform::Render::Size<unsigned long> &, unsigned __int64, unsigned __int64, unsigned char *);
+    ImagePlane(const Scaleform::Render::ImagePlane &arImagePlane) :
+        Width(arImagePlane.Width),
+        Height(arImagePlane.Height),
+        Pitch(arImagePlane.Pitch),
+        DataSize(arImagePlane.DataSize),
+        pData(arImagePlane.pData) {
+    }
+    ImagePlane(const Scaleform::Render::Size<unsigned long> &arSize, unsigned __int64 aiValue, unsigned __int64 aiValue2, unsigned char *apValue) :
+        Width(arSize.Width),
+        Height(arSize.Height),
+        Pitch(aiValue),
+        DataSize(aiValue2),
+        pData(apValue) {
+    }
     ImagePlane(unsigned long, unsigned long, unsigned __int64, unsigned __int64, unsigned char *);
-    ImagePlane();
+    ImagePlane() : Width(0), Height(0), Pitch(0), DataSize(0), pData(0) {}
     void SetData(const Scaleform::Render::Size<unsigned long> &, unsigned __int64, unsigned __int64, unsigned char *);
-    void SetData(unsigned long, unsigned long, unsigned __int64, unsigned __int64, unsigned char *);
+    void SetData(unsigned long aiValue, unsigned long aiValue2, unsigned __int64 aiValue3, unsigned __int64 aiValue4, unsigned char *apValue) {
+        Width = aiValue;
+        Height = aiValue2;
+        DataSize = aiValue4;
+        Pitch = aiValue3;
+        pData = apValue;
+    }
     Scaleform::Render::Size<unsigned long> GetSize() const;
     void SetSize(unsigned long, unsigned long);
-    void SetSize(const Scaleform::Render::Size<unsigned long> &);
-    void SetNextMipSize();
-    void operator=(const Scaleform::Render::ImagePlane &);
+    void SetSize(const Scaleform::Render::Size<unsigned long> &arSize) {
+        Width = arSize.Width;
+        Height = arSize.Height;
+    }
+    void SetNextMipSize() {
+        Width = Width >> 1 < 1 ? 1 : Width >> 1;
+        Height = Height >> 1 < 1 ? 1 : Height >> 1;
+    }
+    void operator=(const Scaleform::Render::ImagePlane &arImagePlane) {
+        Width = arImagePlane.Width;
+        Height = arImagePlane.Height;
+        Pitch = arImagePlane.Pitch;
+        DataSize = arImagePlane.DataSize;
+        pData = arImagePlane.pData;
+    }
     bool MatchSizes(const Scaleform::Render::ImagePlane &);
     void GetMipLevel(Scaleform::Render::ImageFormat, unsigned int, Scaleform::Render::ImagePlane *, unsigned int) const;
     const unsigned char * GetScanline(unsigned int) const;
@@ -163,7 +193,7 @@ public:
     unsigned int GetColorCount() const { return ColorCount; }
     const Scaleform::Render::Color * GetColors() const;
     const Scaleform::Render::Color & operator[](unsigned int) const;
-    Scaleform::Render::Color & operator[](unsigned int);
+    Scaleform::Render::Color &operator[](unsigned int auiValue) { return Colors[auiValue]; }
     void AddRef() { RefCount++; }
     void Release() {
         if (RefCount.ExchangeAdd_NoSync(-1) == 1)
@@ -198,9 +228,9 @@ public:
     void Initialize(Scaleform::Render::ImageFormat, unsigned long, unsigned long, unsigned __int64, unsigned __int64, unsigned char *);
     void Initialize(Scaleform::Render::ImageFormat, unsigned int, Scaleform::Render::ImagePlane *, unsigned int, bool);
     bool Initialize(Scaleform::Render::ImageFormat, unsigned int, bool);
-    Scaleform::Render::Palette * GetColorMap() const;
+    Scaleform::Render::Palette * GetColorMap() const { return pPalette; }
     void SetPlane(unsigned int, const Scaleform::Render::Size<unsigned long> &, unsigned __int64, unsigned __int64, unsigned char *);
-    void SetPlane(unsigned int, const Scaleform::Render::ImagePlane &);
+    void SetPlane(unsigned int auiValue, const Scaleform::Render::ImagePlane &arImagePlane) { pPlanes[auiValue] = arImagePlane; }
     unsigned int GetPlaneCount() const;
     void GetPlane(unsigned int, Scaleform::Render::ImagePlane *) const;
     const Scaleform::Render::ImagePlane & GetPlaneRef(unsigned int) const;
@@ -251,7 +281,7 @@ private:
 
 class ImageSwizzler {
 public:
-    virtual ~ImageSwizzler();
+    virtual ~ImageSwizzler() {}
     virtual void Initialize(Scaleform::Render::ImageSwizzlerContext &) {}
     virtual void CacheScanline(Scaleform::Render::ImageSwizzlerContext &, unsigned int);
     virtual void SetPixelInScanline(Scaleform::Render::ImageSwizzlerContext &, unsigned int, Scaleform::Render::Color);
@@ -261,8 +291,8 @@ public:
 
 struct ImageSwizzlerContext {
     ImageSwizzlerContext(Scaleform::Render::ImageSwizzler &, Scaleform::Render::ImageData *);
-    void CacheScanline(unsigned int);
-    void SetPixelInScanline(unsigned int, unsigned long);
+    void CacheScanline(unsigned int auiValue) { Swizzler.CacheScanline(*this, auiValue); }
+    void SetPixelInScanline(unsigned int auiValue, unsigned long aiValue) { Swizzler.SetPixelInScanline(*this, auiValue, aiValue); }
     void SetPixelInScanline(unsigned int, Scaleform::Render::Color);
     Scaleform::Render::Color GetPixelInScanline(unsigned int);
     Scaleform::Render::ImageSwizzlerContext & operator=(const Scaleform::Render::ImageSwizzlerContext &);
@@ -377,7 +407,7 @@ public:
 
 class ImageUpdateSync {
 public:
-    virtual ~ImageUpdateSync();
+    virtual ~ImageUpdateSync() {}
     virtual void UpdateImage(Scaleform::Render::Image *) = 0;
     virtual void UpdateImage(Scaleform::Render::ImageUpdate *) = 0;
 };
@@ -568,9 +598,22 @@ public:
 
 struct ImageCreateArgs {
     ImageCreateArgs(Scaleform::Render::TextureManager *);
-    ImageCreateArgs(Scaleform::Render::ImageFormat, unsigned int, Scaleform::MemoryHeap *, Scaleform::Render::TextureManager *, Scaleform::Render::ImageUpdateSync *);
+    ImageCreateArgs(Scaleform::Render::ImageFormat aeImageFormat, unsigned int auiValue, Scaleform::MemoryHeap *apMemoryHeap, Scaleform::Render::TextureManager *apTextureManager, Scaleform::Render::ImageUpdateSync *apImageUpdateSync) :
+        Use(auiValue),
+        pHeap(apMemoryHeap),
+        pManager(apTextureManager),
+        pUpdateSync(apImageUpdateSync),
+        Format(aeImageFormat) {
+    }
     Scaleform::MemoryHeap * GetHeap() const;
-    Scaleform::Render::ImageUpdateSync * GetUpdateSync() const;
+    Scaleform::Render::ImageUpdateSync * GetUpdateSync() const {
+        if (!pUpdateSync) {
+            if (pManager)
+                return pManager;
+            return 0;
+        }
+        return pUpdateSync;
+    }
     unsigned int Use;  // 0x0
     Scaleform::MemoryHeap * pHeap;  // 0x8
     Scaleform::Render::TextureManager * pManager;  // 0x10
@@ -688,8 +731,8 @@ enum MipmapMode {
 struct ImageFillMode {
     ImageFillMode(const Scaleform::Render::ImageFillMode &);
     ImageFillMode(Scaleform::Render::WrapMode, Scaleform::Render::SampleMode);
-    ImageFillMode();
-    void operator=(const Scaleform::Render::ImageFillMode &);
+    ImageFillMode() : Fill(0) {}
+    void operator=(const Scaleform::Render::ImageFillMode &arImageFillMode) { Fill = arImageFillMode.Fill; }
     bool operator==(const ImageFillMode &other) const { return Fill == other.Fill; }
     bool operator!=(const Scaleform::Render::ImageFillMode &) const;
     void Set(Scaleform::Render::WrapMode, Scaleform::Render::SampleMode);
@@ -701,7 +744,7 @@ struct ImageFillMode {
 };
 
 struct TextureFormat : public Scaleform::NewOverrideBase<72> {
-    virtual ~TextureFormat();
+    virtual ~TextureFormat() {}
     virtual Scaleform::Render::ImageFormat GetImageFormat() const = 0;
     virtual ImageBase::CopyScanlineFunc GetScanlineCopyFn() const = 0;
     virtual ImageBase::CopyScanlineFunc GetScanlineUncopyFn() const { return 0; }

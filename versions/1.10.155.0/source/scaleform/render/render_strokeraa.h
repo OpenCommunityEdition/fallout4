@@ -53,7 +53,71 @@ public:
         bool rightSideCalc;  // 0x39
     };
     struct JoinParamType {
-        JoinParamType();
+        JoinParamType() :
+            dx1SolidL(0.0f),
+            dy1SolidL(0.0f),
+            dx1TotalL(0.0f),
+            dy1TotalL(0.0f),
+            dx2SolidL(0.0f),
+            dy2SolidL(0.0f),
+            dx2TotalL(0.0f),
+            dy2TotalL(0.0f),
+            dx3SolidL(0.0f),
+            dy3SolidL(0.0f),
+            dx3TotalL(0.0f),
+            dy3TotalL(0.0f),
+            dx1SolidR(0.0f),
+            dy1SolidR(0.0f),
+            dx1TotalR(0.0f),
+            dy1TotalR(0.0f),
+            dx2SolidR(0.0f),
+            dy2SolidR(0.0f),
+            dx2TotalR(0.0f),
+            dy2TotalR(0.0f),
+            dx3SolidR(0.0f),
+            dy3SolidR(0.0f),
+            dx3TotalR(0.0f),
+            dy3TotalR(0.0f),
+            dbSolidL(0.0f),
+            dbTotalL(0.0f),
+            dbSolidR(0.0f),
+            dbTotalR(0.0f),
+            xMiterPrevL(0.0f),
+            yMiterPrevL(0.0f),
+            xMiterPrevR(0.0f),
+            yMiterPrevR(0.0f),
+            dMiterPrevL(0.0f),
+            dMiterPrevR(0.0f),
+            xMiterThisL(0.0f),
+            yMiterThisL(0.0f),
+            xMiterThisR(0.0f),
+            yMiterThisR(0.0f),
+            dMiterThisL(0.0f),
+            dMiterThisR(0.0f),
+            xMiterNextL(0.0f),
+            yMiterNextL(0.0f),
+            xMiterNextR(0.0f),
+            yMiterNextR(0.0f),
+            dMiterNextL(0.0f),
+            dMiterNextR(0.0f),
+            xSolidMiterL(0.0f),
+            ySolidMiterL(0.0f),
+            xSolidMiterR(0.0f),
+            ySolidMiterR(0.0f),
+            dSolidMiterL(0.0f),
+            dSolidMiterR(0.0f),
+            badMiterPrevL(false),
+            badMiterPrevR(false),
+            badMiterThisL(false),
+            badMiterThisR(false),
+            badMiterNextL(false),
+            badMiterNextR(false),
+            rightTurnPrev(false),
+            rightTurnThis(false),
+            rightTurnNext(false),
+            overlapPrev(false),
+            overlapThis(false) {
+        }
         float dx1SolidL;  // 0x0
         float dy1SolidL;  // 0x4
         float dx1TotalL;  // 0x8
@@ -120,19 +184,28 @@ public:
     };
     StrokerAA(Scaleform::Render::LinearHeap *);
     void SetToleranceParam(const Scaleform::Render::ToleranceParams &);
-    void SetStyleLeft(int);
-    void SetStyleRight(int);
-    void SetSolidWidth(float);
+    void SetStyleLeft(int aiValue) { StyleLeft = aiValue; }
+    void SetStyleRight(int aiValue) { StyleRight = aiValue; }
+    void SetSolidWidth(float afValue) {
+        WidthRight = afValue * 0.5f;
+        WidthLeft = WidthRight;
+    }
     void SetSolidWidthLeft(float);
     void SetSolidWidthRight(float);
-    void SetEdgeAAWidth(float);
+    void SetEdgeAAWidth(float afValue) {
+        AaWidthRight = afValue * 2.0f;
+        AaWidthLeft = AaWidthRight;
+    }
     void SetEdgeAAWidthLeft(float);
     void SetEdgeAAWidthRight(float);
-    void SetLineJoin(Scaleform::Render::StrokerTypes::LineJoinType);
-    void SetLineCap(Scaleform::Render::StrokerTypes::LineCapType);
-    void SetStartLineCap(Scaleform::Render::StrokerTypes::LineCapType);
-    void SetEndLineCap(Scaleform::Render::StrokerTypes::LineCapType);
-    void SetMiterLimit(float);
+    void SetLineJoin(Scaleform::Render::StrokerTypes::LineJoinType aeLineJoinType) { LineJoin = aeLineJoinType; }
+    void SetLineCap(Scaleform::Render::StrokerTypes::LineCapType aeLineCapType) {
+        EndLineCap = aeLineCapType;
+        StartLineCap = aeLineCapType;
+    }
+    void SetStartLineCap(Scaleform::Render::StrokerTypes::LineCapType aeLineCapType) { StartLineCap = aeLineCapType; }
+    void SetEndLineCap(Scaleform::Render::StrokerTypes::LineCapType aeLineCapType) { EndLineCap = aeLineCapType; }
+    void SetMiterLimit(float afValue) { MiterLimit = afValue; }
     virtual void Clear();
     virtual float GetLastX() const;
     virtual float GetLastY() const;

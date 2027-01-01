@@ -15,7 +15,7 @@ struct MovementTweenerAgentOutputData;
 class MovementTweenerAgentTargetPosAndVel : public MovementTweenerAgent, public IMovementSetCorrectionData, public IMovementQueryTweenerState {
 public:
     struct StateData {
-        StateData();
+        StateData() : PreviousLocation(NiPoint3::ZERO), PreviousEuler(NiPoint3::ZERO), fCurrentTime(0.0f) {}
         void Init() {
             fCurrentTime = 0.0f;
             PreviousLocation.x = NiPoint3::ZERO.x;

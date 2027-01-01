@@ -1,4 +1,5 @@
 #pragma once
+#include "scaleform/kernel/sf_memory.h"
 #include "scaleform/kernel/sf_refcount.h"
 #include "scaleform/kernel/sf_string.h"
 
@@ -14,29 +15,9 @@ namespace AS3 {
 class AbcDataBuffer : public Scaleform::RefCountBase<Scaleform::GFx::AS3::AbcDataBuffer, 263> {
 public:
     AbcDataBuffer(const Scaleform::String &, unsigned int, unsigned int);
-    static void * operator new(unsigned __int64, Scaleform::MemAddressStub *, int, const char *, int);
-    static void * operator new(unsigned __int64, Scaleform::MemoryHeap *, int, const char *, int);
-    static void * operator new(unsigned __int64, int, const char *, int);
-    static void * operator new(unsigned __int64, Scaleform::MemAddressStub *, const char *, int);
-    static void * operator new(unsigned __int64, Scaleform::MemoryHeap *, const char *, int);
-    static void * operator new(unsigned __int64, const char *, int);
-    static void * operator new(unsigned __int64, Scaleform::MemAddressStub *);
-    static void * operator new(unsigned __int64, Scaleform::MemoryHeap *, int);
-    static void * operator new(unsigned __int64, Scaleform::MemoryHeap *);
-    static void * operator new(unsigned __int64);
-    static void * operator new(unsigned __int64 value, void * ptr) { return ptr; }
-    static void operator delete(void *, Scaleform::MemAddressStub *, int, const char *, int);
-    static void operator delete(void *, Scaleform::MemAddressStub *, const char *, int);
-    static void operator delete(void *, Scaleform::MemAddressStub *, int);
-    static void operator delete(void *, Scaleform::MemAddressStub *);
-    static void operator delete(void *, Scaleform::MemoryHeap *, int, const char *, int);
-    static void operator delete(void *, Scaleform::MemoryHeap *, const char *, int);
-    static void operator delete(void *, Scaleform::MemoryHeap *, int);
-    static void operator delete(void *, Scaleform::MemoryHeap *);
-    static void operator delete(void *, int, const char *, int);
-    static void operator delete(void *, const char *, int);
-    static void operator delete(void *);
-    static void operator delete(void *, void *);
+    SF_MEMORY_REDEFINE_NEW(AbcDataBuffer, 2)
+    static void *operator new(Scaleform::UPInt, void *ptr) { return ptr; }
+    static void operator delete(void *, void *) { }
     bool IsNull() const;
     unsigned int GetLength() const;
     const unsigned char * GetBufferPtr() const;

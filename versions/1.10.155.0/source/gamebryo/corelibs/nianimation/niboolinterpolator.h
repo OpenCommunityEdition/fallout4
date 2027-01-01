@@ -3,6 +3,7 @@
 #include "gamebryo/corelibs/nianimation/nianimationkey.h"
 #include "gamebryo/corelibs/nianimation/nikeybasedinterpolator.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "gamebryo/corelibs/nisystem/nimemorydefines.h"
 
 class NiBoolData;
 class NiBoolInterpolator;

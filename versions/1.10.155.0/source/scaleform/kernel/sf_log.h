@@ -1,4 +1,5 @@
 #pragma once
+#include <stdarg.h>
 #include "scaleform/kernel/sf_refcount.h"
 
 namespace Scaleform { class Log; class LogMessageId; }
@@ -28,10 +29,10 @@ enum LogChannel {
 
 class LogMessageId {
 public:
-    LogMessageId(const Scaleform::LogMessageId &);
-    LogMessageId(int);
+    LogMessageId(int id) : Id(id) { }
+    LogMessageId(const LogMessageId &src) : Id(src.Id) { }
     Scaleform::LogMessageId & operator=(Scaleform::LogMessageId &);
-    Scaleform::LogMessageId & operator=(int);
+    LogMessageId &operator=(int id) { Id = id; return *this; }
     operator int() const;
     Scaleform::LogMessageType GetMessageType() const { return static_cast<Scaleform::LogMessageType>(Id & 0xF0000); }
     Scaleform::LogChannel GetChannel() const;
@@ -57,9 +58,24 @@ public:
     void LogMessageById(Scaleform::LogMessageId, const char *, ...);
     static void FormatLog(char *, unsigned int, Scaleform::LogMessageId, const char *, char *);
     static void DefaultLogMessageVarg(Scaleform::LogMessageId, const char *, char *);
-    void LogMessage(const char *, ...);
-    void LogError(const char *, ...);
-    void LogWarning(const char *, ...);
+    void LogMessage(const char *fmt, ...) {
+        va_list args;
+        va_start(args, fmt);
+        LogMessageVarg(Log_Message, fmt, args);
+        va_end(args);
+    }
+    void LogError(const char *fmt, ...) {
+        va_list args;
+        va_start(args, fmt);
+        LogMessageVarg(Log_Error, fmt, args);
+        va_end(args);
+    }
+    void LogWarning(const char *fmt, ...) {
+        va_list args;
+        va_start(args, fmt);
+        LogMessageVarg(Log_Warning, fmt, args);
+        va_end(args);
+    }
     static void SetGlobalLog(Scaleform::Log *);
     static Scaleform::Log * GetGlobalLog();
     static Scaleform::Log * GetDefaultLog();

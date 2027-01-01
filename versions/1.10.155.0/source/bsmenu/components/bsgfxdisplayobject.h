@@ -20,8 +20,8 @@ public:
         Scaleform::GFx::MemberValueSet initArgs;  // 0xf8
     };
     struct InitialDisplayState {
-        InitialDisplayState(float aOriginalWidth, float aOriginalHeight);
-        InitialDisplayState();
+        InitialDisplayState(float aOriginalWidth, float aOriginalHeight) : OriginalWidth(aOriginalWidth), OriginalHeight(aOriginalHeight) {}
+        InitialDisplayState() : OriginalWidth(0.0f), OriginalHeight(0.0f) {}
         float OriginalWidth;  // 0x0
         float OriginalHeight;  // 0x4
     };

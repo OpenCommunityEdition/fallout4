@@ -29,11 +29,16 @@ class Waitable : public Scaleform::RefCountBase<Scaleform::Waitable, 2> {
 public:
     class HandlerStruct {
     public:
-        HandlerStruct(const Scaleform::Waitable::HandlerStruct &);
-        HandlerStruct(void (*)(void *), void *);
-        HandlerStruct();
+        HandlerStruct(const Scaleform::Waitable::HandlerStruct &arHandlerStruct) :
+            Handler(arHandlerStruct.Handler),
+            pUserData(arHandlerStruct.pUserData) {
+        }
+        HandlerStruct(void (*apValue)(void *), void *apBuffer) : Handler(apValue), pUserData(apBuffer) {}
+        HandlerStruct() : Handler(0), pUserData(0) {}
         Scaleform::Waitable::HandlerStruct & operator=(const Scaleform::Waitable::HandlerStruct &);
-        bool operator==(const Scaleform::Waitable::HandlerStruct &);
+        bool operator==(const Scaleform::Waitable::HandlerStruct &arHandlerStruct) {
+            return Handler == arHandlerStruct.Handler && pUserData == arHandlerStruct.pUserData;
+        }
         void (*Handler)(void *);  // 0x0
         void * pUserData;  // 0x8
     };
@@ -50,8 +55,11 @@ public:
     };
     class CallableHandlers {
     public:
-        CallableHandlers();
-        void CallWaitHandlers();
+        CallableHandlers() { pArray = 0; }
+        void CallWaitHandlers() {
+            if (pArray)
+                pArray->CallWaitHandlers();
+        }
     private:
         Scaleform::Ptr<Scaleform::Waitable::HandlerArray> pArray;  // 0x0
     };
@@ -75,7 +83,7 @@ public:
     class Locker {
     public:
         Locker(Scaleform::Mutex *);
-        ~Locker();
+        ~Locker() { pMutex->Unlock(); }
         Scaleform::Mutex * pMutex;  // 0x0
     };
     Mutex(bool, bool);
@@ -177,7 +185,14 @@ public:
         IdlePriority,
     };
     struct CreateParams {
-        CreateParams(int (*)(Scaleform::Thread *, void *), void *, unsigned __int64, int, Scaleform::Thread::ThreadState, Scaleform::Thread::ThreadPriority);
+        CreateParams(int (*apValue)(Scaleform::Thread *, void *), void *apBuffer, unsigned __int64 aiValue, int aiValue2, Scaleform::Thread::ThreadState aeThreadState, Scaleform::Thread::ThreadPriority aeThreadPriority) :
+            threadFunction(apValue),
+            userHandle(apBuffer),
+            stackSize(aiValue),
+            processor(aiValue2),
+            initialState(aeThreadState),
+            priority(aeThreadPriority) {
+        }
         int (*threadFunction)(Scaleform::Thread *, void *);  // 0x0
         void * userHandle;  // 0x8
         unsigned __int64 stackSize;  // 0x10

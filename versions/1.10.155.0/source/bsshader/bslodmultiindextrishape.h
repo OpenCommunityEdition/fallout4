@@ -25,7 +25,9 @@ public:
     unsigned int GetStartIndex(unsigned int aLodLevel, unsigned int auiMaterial) const;
     unsigned int GetNumPrimitivesAtLodMode(unsigned int auiLODMode, unsigned int auiMaterial) const;
     unsigned int QNumIndicesAtLevel(unsigned int auiLevel, unsigned int auiMaterial) const;
-    void SetNumLODIndicesAtLevel(unsigned int auiLevel, unsigned int auiMaterial, unsigned int auiNumIndeices);
+    void SetNumLODIndicesAtLevel(unsigned int auiLevel, unsigned int auiMaterial, unsigned int auiNumIndeices) {
+        uiNumPrimitivesA[auiLevel][auiMaterial] = auiNumIndeices;
+    }
     unsigned int GetWhichLevel(unsigned int, unsigned int) const;
     static const NiRTTI ms_RTTI;
     static const unsigned int MAX_MATERIALS;

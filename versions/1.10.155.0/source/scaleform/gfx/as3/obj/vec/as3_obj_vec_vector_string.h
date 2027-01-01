@@ -58,10 +58,12 @@ public:
 protected:
     Vector_String(Scaleform::GFx::AS3::InstanceTraits::Traits &);
 public:
-    void Append(const Scaleform::ArrayDH<Scaleform::Ptr<Scaleform::GFx::ASStringNode>, 2, Scaleform::ArrayDefaultPolicy> &);
+    void Append(const Scaleform::ArrayDH<Scaleform::Ptr<Scaleform::GFx::ASStringNode>, 2, Scaleform::ArrayDefaultPolicy> &arArrayDH) {
+        V.Append(arArrayDH);
+    }
     void Append(const Scaleform::GFx::AS3::Instances::fl::Array &);
     void Append(unsigned int, const Scaleform::GFx::AS3::Value * const);
-    void Append(const Scaleform::GFx::AS3::Instances::fl_vec::Vector_String &);
+    void Append(const Scaleform::GFx::AS3::Instances::fl_vec::Vector_String &arVector_String) { V.Append(arVector_String.V); }
     bool AppendCoerce(const Scaleform::GFx::AS3::Value &);
     void AppendCoerce(const Scaleform::GFx::AS3::Instances::fl::Array &);
     void PushBack(Scaleform::GFx::ASStringNode *);
@@ -71,7 +73,7 @@ public:
     Scaleform::GFx::AS3::AbsoluteIndex GetNextArrayIndex(Scaleform::GFx::AS3::AbsoluteIndex) const;
     void GetNextValue(Scaleform::GFx::AS3::Value &, Scaleform::GFx::AS3::GlobalSlotIndex) const;
     Scaleform::GFx::AS3::CheckResult Set(unsigned long, const Scaleform::GFx::AS3::Value &, const Scaleform::GFx::AS3::ClassTraits::Traits &);
-    void Get(unsigned long, Scaleform::GFx::AS3::Value &) const;
+    void Get(unsigned long aiValue, Scaleform::GFx::AS3::Value &arValue) const { V.Get(aiValue, arValue); }
     Scaleform::GFx::AS3::CheckResult RemoveAt(unsigned long);
     virtual void GetNextPropertyName(Scaleform::GFx::AS3::Value &, Scaleform::GFx::AS3::GlobalSlotIndex) const;
     virtual Scaleform::GFx::AS3::GlobalSlotIndex GetNextDynPropIndex(Scaleform::GFx::AS3::GlobalSlotIndex) const;

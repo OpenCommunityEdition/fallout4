@@ -18,7 +18,11 @@ class hkbAnimationBindingWithTriggers : public hkReferencedObject {
 public:
     struct Trigger {
         float m_time;  // 0x0
+#if HK_SOURCE_STATE != 1  // not in the older sources
         hkbEventProperty m_eventId;  // 0x8
+#else
+        int m_eventId;  // 0x4
+#endif
     };
     HK_DECLARE_CLASS_ALLOCATOR(hkbAnimationBindingWithTriggers);
     virtual ~hkbAnimationBindingWithTriggers();

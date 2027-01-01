@@ -83,7 +83,7 @@ struct Transform {
     bool operator==(const BGSCharacterMorph::Transform &arComp) const;
     void operator+=(const BGSCharacterMorph::Transform &arAddend);
     void operator*=(float afScalar);
-    bool GetIsIdentity() const;
+    bool GetIsIdentity() const { return kPosition == NiPoint3::ZERO && kRotation == NiPoint3::ZERO && kScale == NiPoint3::ZERO; }
     void SaveTo(BSStreamer::ScrapStreamer &arStream) const;
     void LoadFrom(const BSStreamer::ScrapStreamer &arStream);
     NiPoint3 kPosition;
@@ -105,7 +105,7 @@ public:
     void SetName(const char *apName) { Name.SetString(apName); }
     BGSLocalizedString &QNameAsLocalizedString() { return Name; }
     const BSFixedString &QAssociatedMorphGroupName() const { return cAssociatedMorphGroupName; }
-    void SetAssociatedMorphGroupName(const char *apName);
+    void SetAssociatedMorphGroupName(const char *apName) { cAssociatedMorphGroupName << apName; }
     const BGSCharacterTint::EntrySlot &QAssociatedTintSlot() const { return AssociatedTintSlot; }
     void SetAssociatedTintSlot(BGSCharacterTint::EntrySlot aSlot) { AssociatedTintSlot = aSlot; }
     BGSHeadPart::HeadPartType QAssociatedHeadPartType() const { return eAssociatedHeadPartType; }
@@ -119,7 +119,7 @@ public:
     void RemoveAllBones();
     void RemoveBone(const BSFixedString &);
     const BSTArray<unsigned int, BSTArrayHeapAllocator> &QAssociatedMorphSliders() const { return AssociatedMorphSlidersA; }
-    void AddAssociatedMorphSlider(unsigned int auiID);
+    void AddAssociatedMorphSlider(unsigned int auiID) { AssociatedMorphSlidersA.Add(auiID); }
     unsigned int GetEffectiveAxes() const;
 private:
     BGSCharacterMorph::Transform DefaultTransform;

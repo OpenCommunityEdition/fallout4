@@ -102,6 +102,9 @@ protected:
 private:
     static unsigned int PrimaryLoadingThreadID;
     static bool bPrimaryLoadingThreadActive;
+#ifdef BETAVERSION
+    static bool bDisplayStallHazardWarning;
+#endif
 
     EntryBucketQueue<PostFlushNotify, 8> PostFlushNotifyQueue;
 };

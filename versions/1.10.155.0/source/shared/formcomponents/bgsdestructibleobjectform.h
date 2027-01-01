@@ -192,7 +192,10 @@ public:
 protected:
     void ClearStages();
     void CreateData();
-    void RemoveData();
+    void RemoveData() {
+        delete pData;
+        pData = 0;
+    }
 public:
     template <class Functor>
     void ForEachDamageType(const Functor &arFunc) const {

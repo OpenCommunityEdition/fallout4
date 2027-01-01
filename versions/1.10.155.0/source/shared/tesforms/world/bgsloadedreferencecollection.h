@@ -27,7 +27,10 @@ public:
     ~LoadedReferenceMap();
     void AddReference(TESObjectREFR *apRef);
     bool RemoveReference(TESObjectREFR *apRef);
-    unsigned int GetCount();
+    unsigned int GetCount() {
+        BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> autolock(Lock);
+        return ReferenceMap.QSize();
+    }
 
     template <class Functor>
     void ForEach(Functor &arFunctor) const {
@@ -72,7 +75,7 @@ public:
     FindObjectIterator(TESBoundObject *aeFormType, TESObjectREFR *apActivatingRef, const NiPoint3 &arSearchCenter, float afSearchRadius);
     FindObjectIterator(ENUM_FORM_ID aeFormType, TESObjectREFR *apActivatingRef, const NiPoint3 &arSearchCenter, float afSearchRadius);
     unsigned int QCount() const { return ObjectArray.QSize(); }
-    const FindObjectIterator::ObjectData &QObject(unsigned int auiIndex);
+    const FindObjectIterator::ObjectData &QObject(unsigned int auiIndex) { return ObjectArray[auiIndex]; }
     bool IsValidObject(TESBoundObject *apObject) const;
     BSContainer::ForEachResult operator()(const BGSInventoryItem &arItem);
 protected:

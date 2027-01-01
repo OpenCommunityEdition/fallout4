@@ -25,7 +25,7 @@ struct GlyphRect {
 
 class GlyphEvictNotifier {
 public:
-    virtual ~GlyphEvictNotifier();
+    virtual ~GlyphEvictNotifier() {}
     virtual void Evict(Scaleform::Render::TextMeshProvider *) = 0;
     virtual void ApplyInUseList() = 0;
     virtual bool UpdatePinList() = 0;
@@ -100,8 +100,8 @@ public:
 };
 
 struct GlyphParamHash {
-    GlyphParamHash(const Scaleform::Render::GlyphParam *);
-    GlyphParamHash();
+    GlyphParamHash(const Scaleform::Render::GlyphParam *apGlyphParam) : Param(apGlyphParam) {}
+    GlyphParamHash() : Param(0) {}
     unsigned __int64 operator()(const Scaleform::Render::GlyphParamHash &) const;
     bool operator==(const Scaleform::Render::GlyphParamHash &) const;
     const Scaleform::Render::GlyphParam * Param;  // 0x0

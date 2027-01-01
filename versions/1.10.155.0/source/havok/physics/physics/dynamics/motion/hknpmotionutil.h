@@ -23,8 +23,13 @@ template <class T, class U> class hkArray;
 class hknpMotionUtil {
 public:
     static void convertAngleToAngularTIM(const hkSimdFloat32 &, int *);
-    static int convertAngleToAngularTIM(float);
-    static float convertAngularTimToAngle(int);
+    static int convertAngleToAngularTIM(float afValue) {
+        if (static_cast<int>(afValue * 510.0f * 0.31830987f + 0.5f) < 0)
+            return 0;
+        return static_cast<int>(afValue * 510.0f * 0.31830987f + 0.5f) > 255 ? 255 :
+            static_cast<int>(afValue * 510.0f * 0.31830987f + 0.5f);
+    }
+    static float convertAngularTimToAngle(int aiValue) { return static_cast<float>(aiValue) * 0.006159986f; }
     static int calcAngleAndConvertToAngularTIM(const hkVector4f &a, const hkVector4f &b);
     static hkSimdFloat32 calcCosAngularTIM(int);
     static void convertDistanceToLinearTIM(const hknpSolverInfo &, const hkSimdFloat32 &, unsigned short &);

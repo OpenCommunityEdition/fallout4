@@ -11,7 +11,12 @@ class TESFile;
 class TESLoadScreen : public TESForm {
 public:
     struct LoadNIFData {
-        LoadNIFData();
+        LoadNIFData() : pLoadNIF(0), pTransform(0) {
+            pRotationConstraintsA[0] = -180;
+            pRotationConstraintsA[1] = 180;
+            pZoomConstraintsA[0] = -1.0f;
+            pZoomConstraintsA[1] = 1.0f;
+        }
         TESBoundObject *pLoadNIF;
         short pRotationConstraintsA[2];
         TESModel CameraPath;

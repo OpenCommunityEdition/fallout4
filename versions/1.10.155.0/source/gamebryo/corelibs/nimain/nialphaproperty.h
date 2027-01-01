@@ -67,7 +67,7 @@ public:
     unsigned char GetTestRef() const { return m_ucAlphaTestRef; }
     void SetNoSorter(bool bNoSort);
     bool GetNoSorter() const;
-    void SetUnique();
+    void SetUnique() { SetBit(true, UNIQUE_MASK); }
     void SetEnableEditorAlphaRef(bool abEditorAlphaRef);
     bool GetEnableEditorAlphaRef() const;
     bool IsEqualFast(const NiAlphaProperty &) const;
@@ -98,6 +98,8 @@ protected:
         TEST_MODE_MASK = 0x1c00,
         TEST_MODE_POS = 10,
         NO_SORTER_MASK = 0x2000,
+        UNIQUE_MASK = 0x4000,
+        EDITOR_ALPHA_REF_MASK = 0x8000,
     };
 };
 

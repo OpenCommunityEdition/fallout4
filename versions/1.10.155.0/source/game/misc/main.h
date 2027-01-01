@@ -253,6 +253,9 @@ protected:
     static bool bSaveDataMenuPauseActive;
     static unsigned int uiFrameCaptureCount;
     static unsigned int uiFrameCaptureDelay;
+#ifdef BETAVERSION
+    static char gpCommandLine[260];
+#endif
     BSTArray<BSTTuple<float, BSPointerHandle<Actor> > > sortedVisibleHighActorsA;
     unsigned int uiLocalMapRenderDelay;
     bool bQuitGame;

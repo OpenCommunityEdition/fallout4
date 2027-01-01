@@ -11,4 +11,6 @@ enum FLAGS {
     ALL = 6,
 };
 
+bool Match(const char *apString, const char *apPattern, unsigned int aFlags);
+
 }

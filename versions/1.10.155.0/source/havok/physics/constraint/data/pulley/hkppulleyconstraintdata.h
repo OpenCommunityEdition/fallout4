@@ -24,7 +24,7 @@ public:
         static const hkClass &staticClass();
         Atoms(hkFinishLoadedObjectFlag);
         Atoms();
-        const hkpConstraintAtom *getAtoms() const;
+        const hkpConstraintAtom *getAtoms() const { return &m_translations; }
         int getSizeOfAllAtoms() const { return 112; }
         static const hkInternalClassMember Members[];
         hkpSetLocalTranslationsConstraintAtom m_translations;

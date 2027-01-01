@@ -61,9 +61,9 @@ private:
     int isFlagOn(int boneIdx, unsigned int enumToCheck) const { return m_boneFlags.begin()[boneIdx] & enumToCheck; }
     void setFlag(int, unsigned int) const;
     void clearFlag(int, unsigned int) const;
-    int isFlagOnExplicit(unsigned int, unsigned int) const;
-    void setFlagExplicit(unsigned int &, unsigned int) const;
-    void clearFlagExplicit(unsigned int &, unsigned int) const;
+    int isFlagOnExplicit(unsigned int auiValue, unsigned int auiValue2) const { return auiValue & auiValue2; }
+    void setFlagExplicit(unsigned int &arValue, unsigned int auiValue) const { arValue |= auiValue; }
+    void clearFlagExplicit(unsigned int &arValue, unsigned int auiValue) const { arValue &= ~auiValue; }
     void clearInternalFlags() const;
     void makeAllChildrenLocalSpace(int) const;
     void makeFirstChildrenModelSpace(int) const;

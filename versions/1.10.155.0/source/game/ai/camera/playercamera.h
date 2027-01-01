@@ -63,7 +63,7 @@ public:
     virtual void SetCameraRoot(NiNode * apCameraRoot);
     void UpdateCamera();
     void UpdateFreeCamera();
-    void UpdateNonTrailerCamera();
+    void UpdateNonTrailerCamera() { spCurrentState->Update(spCurrentState); }
     void SetBowZoom(bool abZoomIn) { bBowZoomedIn = abZoomIn; }
     bool QBowZoom() { return bBowZoomedIn; }
     virtual void PerformInputProcessing(const InputEvent * apQueueHead);
@@ -108,13 +108,17 @@ public:
     bool QIsInPipboyMode() const { return bPipboyMode; }
     void StartPipboyMode(bool abForcePipboyModeC);
     void StopPipboyMode();
-    bool IsInVATSState() const;
+    bool IsInVATSState() const { return QCameraEquals(CS_VATS) || Find(TempReturnStatesA, QCameraState(CS_VATS)) != 0xffffffff; }
     void StartVATSMode();
     void ForceVATSMode();
     void StopVATSMode();
     void SetSpecialCameraPosition(const NiPoint3 & arNewPosition);
     void SetSpecialCameraRotation(float afXRot, float afYRot, float afZRot);
-    bool GetVATSReturnsTo1stPerson();
+
+    bool GetVATSReturnsTo1stPerson() {
+        return QCameraEquals(CS_VATS) && Find(TempReturnStatesA, QCameraState(CS_FIRSTPERSON)) != 0xffffffff;
+    }
+
     void StartPlayerDeathCamera();
     bool QIsInDialogueMode() const { return QCameraEquals(12); }
     void StartDialogueMode(bool abIsResume);
@@ -131,13 +135,13 @@ public:
     bool IsInFurnitureMode() const;
     void StartFurnitureMode(const TESObjectREFR * apFurnitureREFR);
     void StopFurnitureMode(bool abOnFurnitureEnter);
-    bool QIsInTweenMenuMode() const;
+    bool QIsInTweenMenuMode() const { return spCurrentState != 0 && spCurrentState == CameraStatesA[6]; }
     void StartTweenMenuMode();
     void SetTweenCameraRotation(TweenMenuCameraState::TWEEN_CAMERA_POSITION aePosition);
     void ZoomInAndCloseTweenCamera();
     void StopTweenMenuMode();
     void StopTweenMenuModeForced();
-    bool QIsInMountMode() const;
+    bool QIsInMountMode() const { return spCurrentState != 0 && spCurrentState == CameraStatesA[10]; }
     void StartMountMode(const NiPointer<Actor> & arspMount);
     void StopMountMode();
     bool QIsInBleedoutMode() const { return QCameraEquals(11); }

@@ -174,6 +174,9 @@ public:
         TASK_CLOSE_PIPBOY,
         TASK_TOGGLE_PIPBOY_LIGHT,
         TASK_SET_TIME_SLOWDOWN,
+#ifdef BETAVERSION
+        TASK_CHARACTER_APPLYJSONDATA,
+#endif
         TASK_THROW_LOOKSMENU_PICK,
         TASK_SYNC_POWER_ARMOR_VISUALS,
         TASK_ADD_FOLLOWER,
@@ -384,6 +387,9 @@ private:
     void QueueIfActive(const BSPackedTask &arTask);
     static bool bActive;
     static unsigned int ThreadID;
+#ifdef BETAVERSION
+    static const char *pTaskTypeNamesA[0];
+#endif
     static TaskQueueInterface *pInstance;
     BSPackedTaskQueue *pQueue;
     BSPackedTaskQueue *pSecondaryQueue;

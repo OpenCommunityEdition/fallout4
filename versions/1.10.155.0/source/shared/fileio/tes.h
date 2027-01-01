@@ -111,12 +111,16 @@ extern float CELL_WIDTH_FLOAT;
 
 // A cell is 4096 units wide: between coordinates in the world and those of cells.
 inline int WorldToCellCoord(float afVal) { return static_cast<int>(afVal < 0.0f ? afVal - 1.0f : afVal) >> 12; }
+inline int WorldToCellCoordInt(int aiVal) { return aiVal >> 12; }
 inline float CellToWorldCoord(int aiVal) { return static_cast<float>(aiVal << 12); }
+inline int CellToWorldCoordInt(int aiVal) { return aiVal << 12; }
 
 template <class T>
 int WorldToIntSectionCoord(T aVal) { return (aVal - 2048) >> 12; }
 template <class T>
 int IntSectionToWorldCoord(T aVal) { return (aVal << 12) + 2048; }
+inline float IntSectionToWorldCoordf(int x) { return static_cast<float>(IntSectionToWorldCoord(x)); }
+inline float ScaleHalfCellWidthf(int x) { return static_cast<float>(x << 11); }
 
 class TES : public BSTEventSink<BSResource::Archive2::StreamOpenedEvent>, public BSTEventSink<PositionPlayerEvent> {
 public:
@@ -418,7 +422,7 @@ public:
     void AddTemporaryParticleObjectToCache(NiAVObject *apObject);
     unsigned int GetUnusedCachedParticleObject(NiAVObject *apModel, NiPointer<NiAVObject> &arInstance);
     void CleanupTemporaryParticleCache();
-    static bool GetSelectivePurgeUnusedOnFastTravel();
+    static bool GetSelectivePurgeUnusedOnFastTravel() { return bSelectivePurgeUnusedOnFastTravel.Bool(); }
     void SetAllowUnusedPurge(bool abAllow);
     bool GetAllowUnusedPurge() { return bAllowUnusedPurge; }
     NavMeshInfoMap *GetNavMeshInfoMap();

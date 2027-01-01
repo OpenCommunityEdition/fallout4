@@ -21,7 +21,7 @@ public:
         unsigned int iIndex;
         Actor *pActor;
     };
-    BGSSceneActionPackage();
+    BGSSceneActionPackage() : iCurrentPackIndex(0) {}
     virtual bool Load(TESFile *apFile);
     virtual void InitItem(BGSScene *apParentScene);
     virtual SCENE_ACTION_TYPE GetActionType() const;

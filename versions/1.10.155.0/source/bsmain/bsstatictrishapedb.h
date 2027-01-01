@@ -78,8 +78,20 @@ public:
 
 struct DBTraits {
     struct ArgsType {
-        ArgsType(unsigned int aOffset, unsigned __int64 aVertexDesc, unsigned int aVertexCount, unsigned int aIndexCount, bool abCreateSRV);
-        ArgsType(const BSStaticTriShapeDB::DBTraits::ArgsType &arRhs);
+        ArgsType(unsigned int aOffset, unsigned __int64 aVertexDesc, unsigned int aVertexCount, unsigned int aIndexCount, bool abCreateSRV) :
+            VertexDesc(aVertexDesc),
+            Offset(aOffset),
+            VertexCount(aVertexCount),
+            IndexCount(aIndexCount),
+            bCreateSRV(abCreateSRV) {
+        }
+        ArgsType(const BSStaticTriShapeDB::DBTraits::ArgsType &arRhs) :
+            VertexDesc(arRhs.VertexDesc),
+            Offset(arRhs.Offset),
+            VertexCount(arRhs.VertexCount),
+            IndexCount(arRhs.IndexCount),
+            bCreateSRV(arRhs.bCreateSRV) {
+        }
         ArgsType() {}
         ~ArgsType() {}
         const BSStaticTriShapeDB::DBTraits::ArgsType & operator=(const BSStaticTriShapeDB::DBTraits::ArgsType & arRhs) {
@@ -144,8 +156,8 @@ public:
         unsigned int DataSize;
     };
     struct DataList {
-        DataList(const BSStaticTriShapeDB::Builder::DataList &aRhs);
-        DataList();
+        DataList(const BSStaticTriShapeDB::Builder::DataList &aRhs) : pList(aRhs.pList), Count(aRhs.Count) {}
+        DataList() : pList(0), Count(0) {}
         const BSStaticTriShapeDB::Builder::DataList & operator=(const BSStaticTriShapeDB::Builder::DataList & aRhs) {
             pList = aRhs.pList;
             Count = aRhs.Count;
@@ -166,7 +178,7 @@ public:
             Value.pList = aValue.pList;
             Value.Count = aValue.Count;
         }
-        const BSSHA1::Value &QKey() const;
+        const BSSHA1::Value &QKey() const { return Key; }
         const BSStaticTriShapeDB::Builder::DataList &QValue() const { return Value; }
         BSSHA1::Value Key;
         BSStaticTriShapeDB::Builder::DataList Value;

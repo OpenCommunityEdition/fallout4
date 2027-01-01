@@ -20,7 +20,10 @@ public:
         BSASSERT(36, CheckSpace(pSpace), "Space on BGSWorldLocation is invalid");
     }
     BGSWorldLocation() : Point(NiPoint3::ZERO), pSpace(0) {}
-    void Clear();
+    void Clear() {
+        Point = NiPoint3::ZERO;
+        pSpace = 0;
+    }
     void SetPoint(const NiPoint3 &arPoint) {
         Point.x = arPoint.x;
         Point.y = arPoint.y;

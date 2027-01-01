@@ -4,3 +4,9 @@ inline NiSwitchStringExtraData::~NiSwitchStringExtraData() {
     NiFree(m_ppcValue);
     m_ppcValue = nullptr;
 }
+
+inline NiSwitchStringExtraData::NiSwitchStringExtraData() {
+    m_ppcValue = 0;
+    m_uiSize = 0;
+    m_iIndex = -1;
+}

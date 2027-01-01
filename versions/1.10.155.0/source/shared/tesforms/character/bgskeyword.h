@@ -58,7 +58,7 @@ public:
     }
     static void ClearTypedKeywordArrays();
 #ifndef BETAVERSION
-    virtual bool SetFormEditorID(const char *);
+    virtual bool SetFormEditorID(const char *apEditorID);
     virtual const char *GetFormEditorID() const { return cFormEditorID.QString(); }
 #endif
 

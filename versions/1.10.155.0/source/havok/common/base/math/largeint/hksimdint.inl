@@ -420,3 +420,171 @@ inline void hkSimdInt<N>::setUnsignedAdd(const hkSimdInt<N / 2> &a, const hkSimd
     m_high.m_low = carry.m_low;
     m_high.m_high.setZero();
 }
+
+// Takes away multiples of b, which are too small by the bits under its highest one, as long as that leaves something above them.
+inline void hkSimdInt<128>::setUnsignedDiv(const hkSimdInt<128> &a, const hkSimdInt<128> &b) {
+    const int numBits = 127 - b.countLeadingZeros();
+    hkSimdInt<128> mask;
+    mask.setFromInt32(-1);
+    mask.setShiftLeft(mask, numBits + 1);
+    hkSimdInt<128> above;
+    above.setAnd(a, mask);
+    hkSimdInt<128> quotient;
+    quotient.setZero();
+    hkSimdInt<128> remainder = a;
+    while (!above.equalZero().anyIsSet()) {
+        hkSimdInt<128> part;
+        part.setShiftRight(remainder, numBits + 1);
+        quotient.setAdd(quotient, part);
+        hkSimdInt<256> product;
+        product.setUnsignedMul(b, part);
+        remainder.setSub(remainder, product.m_low);
+        above.setAnd(remainder, mask);
+    }
+
+    hkSimdInt<128> minusB;
+    minusB.setNeg(b);
+    remainder.setAdd(remainder, minusB);
+    while (!remainder.lessZero().anyIsSet()) {
+        quotient.increment();
+        remainder.setAdd(remainder, minusB);
+    }
+    *this = quotient;
+}
+
+template <int N>
+inline void hkSimdInt<N>::computeUnsignedDivMod(const hkSimdInt<N> &numerator, const hkSimdInt<N> &denominator, hkSimdInt<N> &quotient,
+                                                hkSimdInt<N> &remainder) {
+    const int numBits = N - 1 - denominator.countLeadingZeros();
+    hkSimdInt<N> mask;
+    mask.setFromInt32(-1);
+    mask.setShiftLeft(mask, numBits + 1);
+    hkSimdInt<N> above;
+    above.setAnd(numerator, mask);
+    hkSimdInt<N> q;
+    q.setZero();
+    hkSimdInt<N> r = numerator;
+    while (!above.equalZero().anyIsSet()) {
+        hkSimdInt<N> part;
+        part.setShiftRight(r, numBits + 1);
+        q.setAdd(q, part);
+        part.setUnsignedMul(denominator, part);
+        r.setSub(r, part);
+        above.setAnd(r, mask);
+    }
+
+    hkSimdInt<N> minusDenominator;
+    minusDenominator.setNeg(denominator);
+    remainder = r;
+    r.setAdd(r, minusDenominator);
+    while (!r.lessZero().anyIsSet()) {
+        q.increment();
+        remainder = r;
+        r.setAdd(r, minusDenominator);
+    }
+    quotient = q;
+}
+
+// -1, 0 or 1. The signs and zeros decide if they can, otherwise the quotients, and if they are equal the remainders, upside down.
+template <int N>
+inline int hkSimdInt<N>::compareFractions(const hkSimdInt<N> &numA, const hkSimdInt<N> &denA, const hkSimdInt<N> &numB,
+                                          const hkSimdInt<N> &denB) {
+    hkVector4fComparison negA;
+    hkVector4fComparison negB;
+    negA.setXor(numA.lessZero(), denA.lessZero());
+    negB.setXor(numB.lessZero(), denB.lessZero());
+    hkVector4fComparison cmpA;
+    hkVector4fComparison cmpB;
+    cmpA.setSelect<hkVector4ComparisonMask::MASK_X>(negA, numA.equalZero());
+    cmpB.setSelect<hkVector4ComparisonMask::MASK_Z>(negB, numB.equalZero());
+    cmpA.setSelect<hkVector4ComparisonMask::MASK_XY>(cmpA, cmpB);
+    const int signs = cmpA.getMask();
+    const int bySign = (0x5252ae03 >> (signs * 2)) & 3;
+    if (bySign != 3) {
+        return bySign - 1;
+    }
+
+    int flip = signs == (hkVector4ComparisonMask::MASK_X | hkVector4ComparisonMask::MASK_Z);
+    hkSimdInt<N> nA;
+    hkSimdInt<N> dA;
+    hkSimdInt<N> nB;
+    hkSimdInt<N> dB;
+    nA.setAbs(numA);
+    dA.setAbs(denA);
+    nB.setAbs(numB);
+    dB.setAbs(denB);
+    for (;;) {
+        hkSimdInt<N> quotA;
+        hkSimdInt<N> quotB;
+        hkSimdInt<N> remA;
+        hkSimdInt<N> remB;
+        computeUnsignedDivMod(nA, dA, quotA, remA);
+        computeUnsignedDivMod(nB, dB, quotB, remB);
+        hkSimdInt<N> diff;
+        diff.setSub(quotA, quotB);
+        if (!diff.equalZero().anyIsSet()) {
+            const int result = diff.lessZero().anyIsSet() ? -1 : 1;
+            return flip ? -result : result;
+        }
+
+        hkVector4fComparison zero;
+        zero.setSelect<hkVector4ComparisonMask::MASK_X>(remA.equalZero(), remB.equalZero());
+        // The original table gives 0, not 1, if only the second division has no remainder: 7/2 and 3/1 count as equal.
+        const int byRemainder = ((0x53 >> ((zero.getMask() & 3) * 2)) & 3) - 1;
+        if (byRemainder != 2) {
+            return flip ? -byRemainder : byRemainder;
+        }
+        flip = 1 - flip;
+        nA = dA;
+        dA = remA;
+        nB = dB;
+        dB = remB;
+    }
+}
+
+template <int N>
+inline int hkSimdInt<N>::computeDiv32(const hkSimdInt<N> &numerator, const hkSimdInt<N> &denominator) {
+    hkSimdInt<N> remainder;
+    hkSimdInt<N> divisor;
+    remainder.setAbs(numerator);
+    divisor.setAbs(denominator);
+    const int numBits = N - 1 - divisor.countLeadingZeros();
+    hkSimdInt<N> mask;
+    mask.setFromInt32(-1);
+    mask.setShiftLeft(mask, numBits + 1);
+    hkSimdInt<N> above;
+    above.setAnd(remainder, mask);
+    int quotient = 0;
+    while (!above.equalZero().anyIsSet()) {
+        hkSimdInt<N> part;
+        part.setShiftRight(remainder, numBits + 1);
+        const int part32 = part.m_low.template getWord<0>();
+        quotient += part32;
+        hkSimdInt<N> product;
+        product.setUnsignedMul(divisor, part32);
+        remainder.setSub(remainder, product);
+        above.setAnd(remainder, mask);
+    }
+
+    hkSimdInt<N> minusDivisor;
+    minusDivisor.setNeg(divisor);
+    remainder.setAdd(remainder, minusDivisor);
+    while (!remainder.lessZero().anyIsSet()) {
+        quotient++;
+        remainder.setAdd(remainder, minusDivisor);
+    }
+
+    const hkVector4fComparison negN = numerator.lessZero();
+    const hkVector4fComparison negD = denominator.lessZero();
+    hkVector4fComparison notPositiveN;
+    hkVector4fComparison notPositiveD;
+    notPositiveN.setOr(numerator.equalZero(), negN);
+    notPositiveD.setOr(denominator.equalZero(), negD);
+    hkVector4fComparison onlyN;
+    hkVector4fComparison onlyD;
+    onlyN.setAndNot(negN, notPositiveD);
+    onlyD.setAndNot(negD, notPositiveN);
+    onlyN.setOr(onlyN, onlyD);
+    const int negative = onlyN.getMask() & 1;
+    return (1 - negative * 2) * quotient;
+}
